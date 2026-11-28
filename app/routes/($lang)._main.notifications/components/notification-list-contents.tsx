@@ -180,7 +180,7 @@ export function NotificationListContents() {
       value: "COIN",
       label: t("コイン", "Coins"),
       icon: CoinsIcon,
-      count: 0,
+      count: unreadCounts.support ?? 0,
     },
     {
       value: "MESSAGE",
@@ -641,6 +641,7 @@ const unreadCountsQuery = graphql(
         message
         moderation
         request
+        support
       }
     }
   }`,

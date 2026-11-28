@@ -98,3 +98,32 @@ test("ベルの数字", () => {
   expect(toBadgeText(100)).toBe("99+")
   expect(toBadgeText(3)).toBe("3")
 })
+
+describe("推されたお知らせの未読", () => {
+  const coin = (id: string, message: string) => ({
+    id,
+    kind: "coin" as const,
+    workId: null,
+    createdAt: NOW,
+    message,
+  })
+
+  test("推されたお知らせだけ support の数だけ未読にする（コインの付与は未読にしない）", () => {
+    const rows = toNotificationRows(
+      [
+        coin("1", "Aさんがあなたを推しました（フリーコイン 10）"),
+        coin("2", "ログインボーナスでフリーコインを 10 枚受け取りました"),
+        coin("3", "Bさんがあなたを推しました（プレミアムコイン 5）"),
+        coin("4", "Cさんがあなたを推しました（フリーコイン 10）"),
+      ],
+      { ...EMPTY_UNREAD_COUNTS, support: 2 },
+    )
+    expect(rows.map((row) => row.isUnread)).toEqual([true, false, true, false])
+  })
+
+  test("ベルの数字に推されたお知らせを含める", () => {
+    expect(toUnreadTotal({ ...EMPTY_UNREAD_COUNTS, liked: 1, support: 2 })).toBe(
+      3,
+    )
+  })
+})

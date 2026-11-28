@@ -5909,7 +5909,7 @@ input UnmuteUserInput {
   userId: ID!
 }
 
-"""未読の通知の数（種類ごと）。コインの付与・失効はベルの数字に入れない"""
+"""未読の通知の数（種類ごと）。コインの付与・失効はベルの数字に入れない（ユーザーへの推しは support で数える）"""
 type UnreadNotificationCountsNode {
   award: Int!
   comment: Int!
@@ -5921,6 +5921,9 @@ type UnreadNotificationCountsNode {
 
   """有料リクエストの通知（まだ確認していない人は全部）"""
   request: Int!
+
+  """ユーザーへの推しのお知らせ（通知の「コイン」タブ）。確認した時刻はいいねと同じ（ベルを開くとまとめて確認済みになる）"""
+  support: Int!
 }
 
 input UnwatchAlbumInput {

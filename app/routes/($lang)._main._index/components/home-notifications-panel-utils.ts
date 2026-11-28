@@ -20,6 +20,8 @@ export type UnreadCounts = {
   message: number
   moderation: number
   request: number
+  /** ユーザーへの推しのお知らせ（「コイン」タブ） */
+  support: number
 }
 
 export const EMPTY_UNREAD_COUNTS: UnreadCounts = {
@@ -31,9 +33,10 @@ export const EMPTY_UNREAD_COUNTS: UnreadCounts = {
   message: 0,
   moderation: 0,
   request: 0,
+  support: 0,
 }
 
-/** ベルの数字（コインの付与・失効は含まない） */
+/** ベルの数字（コインの付与・失効は含まない。推されたお知らせは含む） */
 export const toUnreadTotal = (counts: UnreadCounts) =>
   counts.liked +
   counts.comment +
@@ -42,7 +45,22 @@ export const toUnreadTotal = (counts: UnreadCounts) =>
   counts.award +
   counts.message +
   counts.moderation +
-  counts.request
+  counts.request +
+  (counts.support ?? 0)
+
+/** ユーザーへの推しのお知らせの文面に必ず入る言葉（aipictors-api lib/coin-support/notify.ts） */
+export const SUPPORT_NOTIFICATION_PHRASE = "あなたを推しました"
+
+/** 未読の数を数える種類（コインのお知らせは推されたものだけ support で数える） */
+const toUnreadKind = (item: {
+  kind: NotificationPanelKind
+  message?: string | null
+}): keyof UnreadCounts | null => {
+  if (item.kind !== "coin") return item.kind
+  return (item.message ?? "").includes(SUPPORT_NOTIFICATION_PHRASE)
+    ? "support"
+    : null
+}
 
 export const toBadgeText = (count: number) =>
   count > 99 ? "99+" : String(count)
@@ -52,6 +70,7 @@ type RowInput = {
   kind: NotificationPanelKind
   createdAt: number
   workId?: string | null
+  message?: string | null
 }
 
 export type NotificationRow<T extends RowInput> = {
@@ -84,9 +103,10 @@ export function toNotificationRows<T extends RowInput>(
   const likedRows = new Map<string, NotificationRow<T>>()
 
   for (const item of items) {
-    const isUnread = item.kind !== "coin" && remaining[item.kind] > 0
-    if (isUnread && item.kind !== "coin") {
-      remaining[item.kind] -= 1
+    const unreadKind = toUnreadKind(item)
+    const isUnread = unreadKind !== null && (remaining[unreadKind] ?? 0) > 0
+    if (isUnread && unreadKind !== null) {
+      remaining[unreadKind] -= 1
     }
 
     if (item.kind === "liked" && item.workId) {

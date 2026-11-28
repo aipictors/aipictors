@@ -707,6 +707,7 @@ export const viewerUnreadNotificationCountsQuery = graphql(
         message
         moderation
         request
+        support
       }
     }
   }`,

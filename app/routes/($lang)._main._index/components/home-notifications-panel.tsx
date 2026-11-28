@@ -106,7 +106,7 @@ export function HomeNotificationsPanel(props: Props) {
       value: "COIN",
       label: t("コイン", "Coins"),
       icon: CoinsIcon,
-      count: 0,
+      count: props.unread.support ?? 0,
     },
     {
       value: "MESSAGE",
