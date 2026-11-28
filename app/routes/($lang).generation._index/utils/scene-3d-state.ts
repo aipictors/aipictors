@@ -1,0 +1,62 @@
+import type { SceneCamera } from "~/routes/($lang).generation._index/components/scene-3d/scene-3d-engine.client"
+import {
+  createStandingPose,
+  type ScenePerson,
+} from "~/routes/($lang).generation._index/utils/scene-3d"
+
+/** 3D で作ったものを生成にどう使うか */
+export type Scene3dOutput = "pose" | "depth" | "angle"
+
+/** 3D で構図を作る画面の中身（閉じても次に開いたとき続きから） */
+export type Scene3dState = {
+  people: ScenePerson[]
+  selectedId: string | null
+  camera: SceneCamera
+  output: Scene3dOutput
+  /** ControlNet の強さ */
+  weight: number
+  /** ポーズ・奥行きのときもアングルの言葉をプロンプトに足すか */
+  isAddAngleTags: boolean
+}
+
+export const maxScenePeople = 5
+
+let personCounter = 0
+
+/**
+ * 人形を 1 体作る（いる人形の右に並べる）
+ */
+export const createScenePerson = (existing: ScenePerson[]): ScenePerson => {
+  personCounter += 1
+  const rightmost = existing.reduce(
+    (max, person) => Math.max(max, person.x),
+    Number.NEGATIVE_INFINITY,
+  )
+  return {
+    id: `person-${Date.now().toString(36)}-${personCounter}`,
+    x: existing.length === 0 ? 0 : rightmost + 0.7,
+    z: 0,
+    yaw: 0,
+    height: 1.6,
+    pose: createStandingPose(),
+  }
+}
+
+export const createInitialScene3dState = (): Scene3dState => {
+  const person = createScenePerson([])
+  return {
+    people: [person],
+    selectedId: person.id,
+    camera: {
+      azimuth: 20,
+      elevation: 8,
+      distance: 4.2,
+      fov: 35,
+      roll: 0,
+      target: { x: 0, y: 0.85, z: 0 },
+    },
+    output: "pose",
+    weight: 1,
+    isAddAngleTags: true,
+  }
+}

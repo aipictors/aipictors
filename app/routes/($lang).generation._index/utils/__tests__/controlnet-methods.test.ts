@@ -1,0 +1,69 @@
+import { describe, expect, test } from "bun:test"
+import {
+  findControlNet3dModelName,
+  findControlNetDisplay,
+  findControlNetModelName,
+  listControlNetMethods,
+} from "~/routes/($lang).generation._index/utils/controlnet-methods"
+
+describe("listControlNetMethods", () => {
+  test("写真からのポーズは SD1.5 だけ（SDXL は 3D のポーズで使う）", () => {
+    const sd1 = listControlNetMethods("SD1").map((method) => method.module)
+    const sdxl = listControlNetMethods("SDXL").map((method) => method.module)
+    expect(sd1).toContain("dw_openpose_full")
+    expect(sdxl).not.toContain("dw_openpose_full")
+    expect(findControlNet3dModelName("pose", "SDXL")).toBe(
+      "diffusion_pytorch_model_twins [590eff90]",
+    )
+  })
+
+  test("SD1.5 ではモデルの無い softedge を出さない", () => {
+    const sd1 = listControlNetMethods("SD1").map((method) => method.module)
+    expect(sd1).not.toContain("softedge_pidinet")
+    expect(
+      listControlNetMethods("SDXL").map((method) => method.module),
+    ).toContain("softedge_pidinet")
+  })
+
+  test("reference_only 以外はモデル名がある", () => {
+    for (const modelType of ["SD1", "SDXL"]) {
+      for (const method of listControlNetMethods(modelType)) {
+        const model = findControlNetModelName(method.module, modelType)
+        if (method.module === "reference_only") {
+          expect(model).toBe("")
+        } else {
+          expect(model).not.toBe("")
+        }
+      }
+    }
+  })
+})
+
+describe("findControlNetModelName", () => {
+  test("今までと同じモデル名", () => {
+    expect(findControlNetModelName("canny", "SDXL")).toBe(
+      "diffusers_xl_canny_mid [112a778d]",
+    )
+    expect(findControlNetModelName("canny", "SD1")).toBe(
+      "control_v11p_sd15_canny [d14c016b]",
+    )
+  })
+})
+
+describe("findControlNetDisplay", () => {
+  test("3D のポーズ・奥行き", () => {
+    expect(
+      findControlNetDisplay("none", findControlNet3dModelName("pose", "SDXL"))
+        ?.label,
+    ).toBe("3D のポーズ")
+    expect(
+      findControlNetDisplay("none", findControlNet3dModelName("depth", "SD1"))
+        ?.label,
+    ).toBe("3D の奥行き")
+  })
+
+  test("未設定は null、知らない module はそのまま", () => {
+    expect(findControlNetDisplay(null, null)).toBeNull()
+    expect(findControlNetDisplay("lineart", "x")?.label).toBe("lineart")
+  })
+})
