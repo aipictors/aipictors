@@ -53,6 +53,7 @@ const PanelAwardFragment = graphql(
     createdAt
     message
     work { id title enTitle smallThumbnailImageURL }
+    user { id name iconUrl }
   }`,
 )
 

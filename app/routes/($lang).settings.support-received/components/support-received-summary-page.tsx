@@ -49,6 +49,11 @@ import { isEmptyComment } from "~/utils/empty-comment"
 
 type ReceivedTransferHistoryItem = {
   senderUserId: string
+  isAnonymous?: boolean
+  /** 推してくれた人（匿名の推しは null） */
+  senderName?: string | null
+  senderIconUrl?: string | null
+  senderLogin?: string | null
   coinType: "FREE" | "PREMIUM"
   coinAmount: number
   ptAmount: number
@@ -344,21 +349,24 @@ export function SupportReceivedSummaryPage() {
                       key={`${item.createdAt}-${item.senderUserId}-${index}`}
                       className="flex flex-col gap-1 rounded-lg border p-3 sm:flex-row sm:items-center sm:justify-between"
                     >
-                      <div className="min-w-0">
-                        <p className="font-medium text-sm">
-                          {item.coinType === "PREMIUM"
-                            ? t(
-                                "プレミアム応援を受け取り",
-                                "Received premium support",
-                              )
-                            : t(
-                                "フリー応援を受け取り",
-                                "Received free support",
-                              )}
-                        </p>
-                        <p className="text-muted-foreground text-xs">
-                          {formatDateTime(item.createdAt)}
-                        </p>
+                      <div className="flex min-w-0 items-center gap-3">
+                        <ReceivedTransferSender item={item} />
+                        <div className="min-w-0">
+                          <p className="font-medium text-sm">
+                            {item.coinType === "PREMIUM"
+                              ? t(
+                                  "プレミアム応援を受け取り",
+                                  "Received premium support",
+                                )
+                              : t(
+                                  "フリー応援を受け取り",
+                                  "Received free support",
+                                )}
+                          </p>
+                          <p className="text-muted-foreground text-xs">
+                            {formatDateTime(item.createdAt)}
+                          </p>
+                        </div>
                       </div>
                       <div className="flex flex-wrap items-center gap-x-4 gap-y-1 text-sm">
                         {(() => {
@@ -602,3 +610,37 @@ const receivedWorkCommentsQuery = graphql(
     }
   }`,
 )
+
+/** 受け取り履歴の、推してくれた人（アイコンと名前。匿名の推しは「匿名のユーザー」） */
+function ReceivedTransferSender(props: { item: ReceivedTransferHistoryItem }) {
+  const t = useTranslation()
+  const { item } = props
+  if (item.isAnonymous || !item.senderName) {
+    return (
+      <div className="flex min-w-0 shrink-0 items-center gap-2">
+        <span className="size-8 shrink-0 rounded-full bg-muted" />
+        <span className="max-w-32 truncate text-muted-foreground text-sm">
+          {item.isAnonymous
+            ? t("匿名のユーザー", "Anonymous")
+            : t("ユーザー", "User")}
+        </span>
+      </div>
+    )
+  }
+  return (
+    <Link
+      to={`/users/${item.senderLogin ?? item.senderUserId}`}
+      className="flex min-w-0 shrink-0 items-center gap-2 hover:underline"
+    >
+      <img
+        src={toIconImageUrl(item.senderIconUrl)}
+        alt=""
+        loading="lazy"
+        className="size-8 shrink-0 rounded-full object-cover"
+      />
+      <span className="max-w-32 truncate font-medium text-sm">
+        {item.senderName}
+      </span>
+    </Link>
+  )
+}

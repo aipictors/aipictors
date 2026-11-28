@@ -1,6 +1,7 @@
 import type { LoaderFunctionArgs } from "@remix-run/cloudflare"
 import { verifyViewerFromGraphQL } from "~/lib/server/auth.server"
 import { getServerEnvValue } from "~/lib/server/env.server"
+import { enrichReceivedTransfers } from "~/lib/server/support-ranking-enrichment.server"
 import { toJsonResponse } from "~/lib/server/json-response.server"
 
 export async function loader({ request, context, params }: LoaderFunctionArgs) {
@@ -89,5 +90,13 @@ export async function loader({ request, context, params }: LoaderFunctionArgs) {
     )
   }
 
-  return toJsonResponse({ error: null, data: apiJson.data }, 200)
+  // 受け取り履歴に、誰からの推しかを出す（匿名の推しは出さない）
+  const data = apiJson.data as { recentReceivedTransfers?: unknown }
+  if (Array.isArray(data.recentReceivedTransfers)) {
+    data.recentReceivedTransfers = await enrichReceivedTransfers(
+      data.recentReceivedTransfers as { senderUserId: string }[],
+    ).catch(() => data.recentReceivedTransfers)
+  }
+
+  return toJsonResponse({ error: null, data }, 200)
 }

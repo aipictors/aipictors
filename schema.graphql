@@ -7415,6 +7415,9 @@ type WorkAwardNotificationNode implements Node {
   """種別"""
   type: String!
 
+  """ユーザーへの推しのお知らせで、推してくれた人（匿名の推し・ほかのお知らせ・送った人を記録する前のお知らせは null）"""
+  user: UserNode
+
   """作品"""
   work: WorkNode
   workId: ID

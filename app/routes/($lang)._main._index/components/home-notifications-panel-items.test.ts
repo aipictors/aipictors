@@ -139,6 +139,12 @@ test("行のリンク先", () => {
     "/achievements",
   )
   expect(toRowHref(item({ kind: "coin", message: "コイン" }))).toBeNull()
+  // 推しのお知らせは推してくれた人のページへ
+  expect(
+    toRowHref(
+      item({ kind: "coin", message: "あいさんがあなたを推しました", user }),
+    ),
+  ).toBe("/users/2")
   expect(toRowHref(item({ work }))).toBe("/posts/9")
   expect(
     toRowHref(

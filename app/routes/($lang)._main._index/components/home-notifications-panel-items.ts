@@ -171,6 +171,8 @@ export const toRowHref = (item: PanelItem) => {
     return requestNotificationPath(item.requestId)
   }
   if (item.kind === "coin") {
+    // 推しのお知らせは推してくれた人のページへ（匿名・送った人を記録する前のものは user がない）
+    if (item.user) return `/users/${item.user.id}`
     return item.message?.startsWith("🏅") ? "/achievements" : null
   }
   // 「今日の人気作品に選ばれました」は、その日の人気作品の一覧へ

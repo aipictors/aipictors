@@ -122,8 +122,8 @@ describe("推されたお知らせの未読", () => {
   })
 
   test("ベルの数字に推されたお知らせを含める", () => {
-    expect(toUnreadTotal({ ...EMPTY_UNREAD_COUNTS, liked: 1, support: 2 })).toBe(
-      3,
-    )
+    expect(
+      toUnreadTotal({ ...EMPTY_UNREAD_COUNTS, liked: 1, support: 2 }),
+    ).toBe(3)
   })
 })
