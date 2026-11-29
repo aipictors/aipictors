@@ -1,6 +1,10 @@
 import { CoinIcon } from "~/components/coin-icon"
 import { Badge } from "~/components/ui/badge"
 import { useTranslation } from "~/hooks/use-translation"
+import {
+  isMossCoinModel,
+  mossImageGenerationCoinMultiplier,
+} from "~/routes/($lang).generation._index/utils/generation-submit-coin"
 import { toResizedImageUrl } from "~/utils/resized-image-url"
 
 type Props = {
@@ -82,6 +86,10 @@ export function ImageModelCard(props: Props) {
       props.displayName === "Gemini 3.1"
     ) {
       return 100
+    }
+
+    if (isMossCoinModel({ modelName: props.displayName })) {
+      return 10 * mossImageGenerationCoinMultiplier
     }
 
     return 10

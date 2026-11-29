@@ -1,4 +1,5 @@
 import { generationPixelsPerCoinUnit } from "~/routes/($lang).generation._index/types/generation-size"
+import { findDitModelLabel } from "~/routes/($lang).generation._index/utils/dit-models"
 
 const standardImageGenerationCoinCost = 10
 const imageEditGenerationCoinCost = 50
@@ -6,6 +7,26 @@ const geminiNanoBananaCoinCost = 50
 const geminiNanoBanana2CoinCost = 100
 const fluxSchnellCoinCost = 30
 const fluxProCoinCost = 50
+/**
+ * MOSS Image 系（公式の MOSS Image・Jib Mix Moss・みんなのモデルの MOSS）は 1 枚 3 倍
+ * （サーバーの lib/image-generation-coins.ts の mossImageGenerationCoinMultiplier と同じ。1 枚に SDXL の 5〜8 倍の時間がかかる）
+ */
+export const mossImageGenerationCoinMultiplier = 3
+
+/**
+ * MOSS Image 系か。みんなのモデルのチェックポイントを選んでいるときはそのベースモデル
+ * （userCheckpointBaseModel。公式モデルのときは null / undefined）で、公式モデルは名前で見る
+ */
+export const isMossCoinModel = (props: {
+  modelName: string | null | undefined
+  userCheckpointBaseModel?: string | null
+}) => {
+  if (props.userCheckpointBaseModel) {
+    return props.userCheckpointBaseModel === "MOSS"
+  }
+  const label = findDitModelLabel(props.modelName)
+  return label === "MOSS Image" || label === "Jib Mix Moss"
+}
 
 export type CoinSummaryResponse = {
   error: string | null
@@ -75,6 +96,7 @@ export const calcGenerationModelCoinCost = (props: {
   generationType: "IMAGE_TO_IMAGE" | "TEXT_TO_IMAGE"
   upscaleSize: number | null
   sizeType?: string
+  userCheckpointBaseModel?: string | null
 }) => {
   const sizeMultiplier = getGenerationSizeMultiplier(props.sizeType)
   const normalizedModelKey = props.modelKey.toLowerCase()
@@ -106,5 +128,17 @@ export const calcGenerationModelCoinCost = (props: {
   // 高解像度は 1 枚 2 倍（サーバーの lib/image-generation-coins.ts と同じ）
   const multiplier = props.upscaleSize !== null && props.upscaleSize > 1 ? 2 : 1
 
-  return standardImageGenerationCoinCost * multiplier * sizeMultiplier
+  const modelMultiplier = isMossCoinModel({
+    modelName: props.modelKey,
+    userCheckpointBaseModel: props.userCheckpointBaseModel,
+  })
+    ? mossImageGenerationCoinMultiplier
+    : 1
+
+  return (
+    standardImageGenerationCoinCost *
+    multiplier *
+    sizeMultiplier *
+    modelMultiplier
+  )
 }

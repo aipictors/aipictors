@@ -698,6 +698,7 @@ export function GenerationSubmissionView(props: Props) {
     generationType: selectedGenerationType,
     upscaleSize: context.config.upscaleSize,
     sizeType: context.config.sizeType,
+    userCheckpointBaseModel: userModelSelection.checkpoint?.baseModel ?? null,
   })
 
   /**

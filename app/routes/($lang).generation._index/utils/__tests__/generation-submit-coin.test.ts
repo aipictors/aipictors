@@ -79,3 +79,22 @@ describe("toGenerationCoinBalance", () => {
     expect(toGenerationCoinBalance(summary, false)).toBe(530)
   })
 })
+
+describe("MOSS Image 系は 1 枚 3 倍", () => {
+  test("公式の MOSS Image・Jib Mix Moss", () => {
+    expect(cost("moss_image")).toBe(30)
+    expect(cost("moss_image.safetensors")).toBe(30)
+    expect(cost("moss_jibmix_v3")).toBe(30)
+    expect(cost("moss_image", { upscaleSize: 2 })).toBe(60)
+  })
+
+  test("みんなのモデルはベースモデルで見る", () => {
+    expect(cost("moss_image", { userCheckpointBaseModel: "SDXL" })).toBe(10)
+    expect(cost("animagine-xl", { userCheckpointBaseModel: "MOSS" })).toBe(30)
+  })
+
+  test("ほかのモデル・画像から生成は今までどおり", () => {
+    expect(cost("animaPencilXL_v310")).toBe(10)
+    expect(cost("moss_image", { generationType: "IMAGE_TO_IMAGE" })).toBe(50)
+  })
+})

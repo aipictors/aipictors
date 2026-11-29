@@ -37,6 +37,7 @@ import {
 } from "~/routes/($lang).generation._index/components/prompt-view/prompt-tag-textarea"
 import { useGenerationContext } from "~/routes/($lang).generation._index/hooks/use-generation-context"
 import { useImagesPerRequest } from "~/routes/($lang).generation._index/hooks/use-max-images-per-request"
+import { useUserModelSelection } from "~/routes/($lang).generation._index/hooks/use-user-model-selection"
 import { parseGenerationSize } from "~/routes/($lang).generation._index/types/generation-size"
 import { useGenerationCoinSummaryValue } from "~/routes/($lang).generation._index/utils/generation-coin-store"
 import { calcGenerationModelCoinCost } from "~/routes/($lang).generation._index/utils/generation-submit-coin"
@@ -89,6 +90,7 @@ export function GenerationPromptComposer({
       ? "IMAGE_TO_IMAGE"
       : "TEXT_TO_IMAGE"
   const imagesPerRequest = useImagesPerRequest()
+  const userModelSelection = useUserModelSelection()
   const coinCost =
     calcGenerationModelCoinCost({
       modelKey:
@@ -100,6 +102,7 @@ export function GenerationPromptComposer({
       generationType,
       upscaleSize: context.config.upscaleSize,
       sizeType: context.config.sizeType,
+      userCheckpointBaseModel: userModelSelection.checkpoint?.baseModel ?? null,
     }) *
     imagesPerRequest.count *
     Math.max(1, context.config.generationCount)

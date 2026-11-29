@@ -103,7 +103,10 @@ export function GenerationModelSection(props: Props) {
       ? baseModelLabel(officialBase)
       : (officialModel?.type ?? null)
 
-  const coinCost = modelCoinCost(officialModel?.name)
+  const coinCost = modelCoinCost(
+    officialModel?.name,
+    userCheckpoint?.baseModel ?? null,
+  )
   const isNoQueue =
     !userCheckpoint && isNoQueueModel(officialModel?.name, officialModel?.type)
   const isLiteOnly = !userCheckpoint && isLiteOnlyModel(officialModel?.name)

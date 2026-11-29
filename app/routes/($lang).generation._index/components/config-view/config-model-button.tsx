@@ -3,6 +3,10 @@ import { CoinIcon } from "~/components/coin-icon"
 import { Badge } from "~/components/ui/badge"
 import { Button } from "~/components/ui/button"
 import { useTranslation } from "~/hooks/use-translation"
+import {
+  isMossCoinModel,
+  mossImageGenerationCoinMultiplier,
+} from "~/routes/($lang).generation._index/utils/generation-submit-coin"
 
 type Props = {
   imageURL: string
@@ -18,12 +22,18 @@ type Props = {
 /**
  * モデルの生成に必要なコイン数
  */
-export const modelCoinCost = (name: string | undefined): number => {
+export const modelCoinCost = (
+  name: string | undefined,
+  userCheckpointBaseModel?: string | null,
+): number => {
   if (name === "Gemini 2.5" || name === "GeminiNanoBanana") {
     return 50
   }
   if (name === "Gemini 3.1" || name === "GeminiNanoBanana2") {
     return 100
+  }
+  if (isMossCoinModel({ modelName: name, userCheckpointBaseModel })) {
+    return 10 * mossImageGenerationCoinMultiplier
   }
   return 10
 }
