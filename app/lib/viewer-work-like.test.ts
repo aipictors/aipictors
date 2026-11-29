@@ -48,6 +48,17 @@ describe("fetchViewerWorkLike", () => {
     expect(await pending).toBe(true)
   })
 
+  test("投稿から 1 日たっていない作品も返るように isNowCreatedAt を付けて問い合わせる", async () => {
+    const { client, query } = createClient({ g1: true })
+    expect(await fetchViewerWorkLike(client, "u8", "g1")).toBe(true)
+    const where = (
+      query.mock.calls[0]?.[0] as unknown as {
+        variables: { where: { isNowCreatedAt?: boolean } }
+      }
+    ).variables.where
+    expect(where.isNowCreatedAt).toBe(true)
+  })
+
   test("取れなかった作品は null（表示を変えない）", async () => {
     const { client } = createClient({})
     expect(await fetchViewerWorkLike(client, "u4", "d1")).toBeNull()

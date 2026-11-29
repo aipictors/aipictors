@@ -49,8 +49,13 @@ const flush = async (client: Client, userId: string) => {
           query: viewerWorkLikesQuery,
           variables: {
             limit: ids.length,
-            // 指定しないと R18 の作品が返らない
-            where: { ids, ratings: ["G", "R15", "R18", "R18G"] },
+            // 指定しないと R18 の作品が返らない。isNowCreatedAt がないと投稿から 1 日たっていない作品が返らず、
+            // 一覧でいいねしたはずの新しい作品のハートが白いままになる
+            where: {
+              ids,
+              ratings: ["G", "R15", "R18", "R18G"],
+              isNowCreatedAt: true,
+            },
           },
           fetchPolicy: "no-cache",
         })
