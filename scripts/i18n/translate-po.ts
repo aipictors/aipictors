@@ -11,7 +11,13 @@
  * 書き込んだあとは bun run i18n:extract で PO の形を整える。
  */
 import { createHash } from "node:crypto"
-import { readFileSync, writeFileSync, mkdirSync } from "node:fs"
+import {
+  existsSync,
+  mkdirSync,
+  readFileSync,
+  rmSync,
+  writeFileSync,
+} from "node:fs"
 import { join } from "node:path"
 import { compileMessage } from "@lingui/message-utils/compileMessage"
 import { entryKey, type PoEntry, readPo, writePoTranslations } from "./po-file"
@@ -86,13 +92,31 @@ export const checkTranslation = (msgid: string, translation: string) => {
 /**
  * 訳の表記をそろえる（用語集の固定の表記）。下訳には日本語のまま残ったマスコットの名前・中黒があった
  */
+const glossary = JSON.parse(readFileSync(GLOSSARY_PATH, "utf8")) as {
+  fixed: { ja: string; [locale: string]: string }[]
+  keepJapanese: string[]
+}
+
+/** 日本語のまま残してよいもの（改ページの記号・タグ名）を除いた文 */
+const withoutKeptJapanese = (text: string) =>
+  glossary.keepJapanese.reduce((rest, kept) => rest.split(kept).join(""), text)
+
 export const normalizeTranslation = (locale: string, text: string) => {
-  let next = text.replace(/ぴくたーちゃん/g, "Pictor-chan")
+  // 日本語のまま残すもの（#ぴくたーちゃん のタグなど）は置き換えない
+  const kept: string[] = []
+  let next = glossary.keepJapanese.reduce(
+    (rest, item) => rest.split(item).join(`\uE000${kept.push(item) - 1}\uE000`),
+    text,
+  )
+  next = next.replace(/ぴくたーちゃん/g, "Pictor-chan")
   // 台湾の文では中黒を使わない
   // （行頭の箇条書きの・は残す）
   if (locale === "zh-Hant")
     next = next.replace(/(?<=\S)[ \t]*・[ \t]*(?=\S)/g, "、")
-  return next
+  return next.replace(
+    /\uE000(\d+)\uE000/g,
+    (_, index: string) => kept[Number(index)],
+  )
 }
 
 /** 訳に残った日本語のかな（マスコットの名前などの訳し忘れ） */
@@ -271,9 +295,6 @@ const runImport = (locale: string, files: string[]) => {
 
 /** 用語集の固定の表記（サービス名など）が訳に入っているか */
 const checkGlossary = (locale: string, entries: PoEntry[]) => {
-  const glossary = JSON.parse(readFileSync(GLOSSARY_PATH, "utf8")) as {
-    fixed: { ja: string; [locale: string]: string }[]
-  }
   const problems: string[] = []
   for (const term of glossary.fixed) {
     const expected = term[locale]
@@ -281,7 +302,7 @@ const checkGlossary = (locale: string, entries: PoEntry[]) => {
     for (const entry of entries) {
       if (
         entry.msgstr !== "" &&
-        entry.msgid.includes(term.ja) &&
+        withoutKeptJapanese(entry.msgid).includes(term.ja) &&
         !entry.msgstr.includes(expected)
       ) {
         problems.push(
@@ -317,7 +338,7 @@ const runCheckFile = (
     const translation = normalizeTranslation(locale, value)
     const problem =
       checkTranslation(item.ja, translation) ??
-      (KANA.test(translation) ? "かなが残っている" : null)
+      (KANA.test(withoutKeptJapanese(translation)) ? "かなが残っている" : null)
     if (problem) problems.push(`${key}\t${problem}`)
   }
   console.log(problems.length === 0 ? "OK" : problems.slice(0, 50).join("\n"))
@@ -351,7 +372,9 @@ const runVerify = (locales: string[]) => {
         entry.msgstr === ""
           ? "訳がない"
           : (checkTranslation(entry.msgid, entry.msgstr) ??
-            (KANA.test(entry.msgstr) ? "かなが残っている" : null))
+            (KANA.test(withoutKeptJapanese(entry.msgstr))
+              ? "かなが残っている"
+              : null))
       if (problem)
         problems.push(
           `${shortKey(entry)}\t${problem}\t${entry.msgid.slice(0, 40).replace(/\n/g, " ")}`,
@@ -367,6 +390,10 @@ const runVerify = (locales: string[]) => {
         [...problems, ...glossaryProblems].join("\n"),
       )
       console.log(`  一覧: /tmp/i18n-verify-${locale}.txt`)
+    }
+    if (problems.length + glossaryProblems.length === 0) {
+      const path = `/tmp/i18n-verify-${locale}.txt`
+      if (existsSync(path)) rmSync(path)
     }
     total += problems.length
   }
