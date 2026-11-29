@@ -1,3 +1,10 @@
+import type { I18n, MessageDescriptor } from "@lingui/core"
+import { msg, plural } from "@lingui/core/macro"
+import {
+  DEFAULT_LOCALE,
+  getLocaleConfig,
+  type SupportedLocale,
+} from "~/lib/i18n/locales"
 import { getViewerRequestHeaders } from "~/lib/viewer-request-headers"
 
 /**
@@ -200,196 +207,94 @@ export const requestsPost = async <T>(
   )
 }
 
-/** エラーの文言（isEnglish で英語） */
-export const requestErrorMessage = (error: unknown, isEnglish = false) => {
+/** エラーの文言（画面の言語で） */
+export const requestErrorMessage = (error: unknown, i18n: I18n) => {
   const code = error instanceof RequestsApiError ? error.code : ""
-  const messages: Record<string, { ja: string; en: string }> = {
-    INSUFFICIENT_COINS: { ja: "コインが足りません", en: "Not enough coins" },
-    INVALID_REACTION: {
-      ja: "このリアクションは使えません",
-      en: "This reaction is not available",
-    },
-    PREMIUM_ONLY: {
-      ja: "このリクエストはプレミアムコインのみで受け付けています",
-      en: "This creator only accepts premium coins for this request",
-    },
-    SELF_REQUEST: {
-      ja: "自分にはリクエストできません",
-      en: "You cannot send a request to yourself",
-    },
-    PLAN_NOT_FOUND: {
-      ja: "このプランは見つかりませんでした",
-      en: "This plan could not be found",
-    },
-    NOT_ACCEPTING: {
-      ja: "いまはリクエストを受け付けていません",
-      en: "Not accepting requests right now",
-    },
-    PRICE_CHANGED: {
-      ja: "プランの価格が変わりました。画面を更新してください",
-      en: "The plan price has changed. Please reload the page",
-    },
-    FULL: {
-      ja: "受付の上限に達しています。しばらくしてからお試しください",
-      en: "The request limit has been reached. Please try again later",
-    },
-    TOO_MANY_PENDING: {
-      ja: "このクリエイターへの承諾待ちのリクエストが多すぎます",
-      en: "You have too many pending requests to this creator",
-    },
-    BELOW_MINIMUM: {
-      ja: "最低コインより少ない金額です",
-      en: "The amount is below the minimum coins",
-    },
-    R18_NOT_ALLOWED: {
-      ja: "このクリエイターは R18 のリクエストを受け付けていません",
-      en: "This creator does not accept R18 requests",
-    },
-    BLOCKED: {
-      ja: "このユーザーにはリクエストできません",
-      en: "You cannot send a request to this user",
-    },
-    BODY_REQUIRED: {
-      ja: "リクエストの内容を書いてください",
-      en: "Please describe your request",
-    },
-    INVALID_PRICE: {
-      ja: "金額は 100〜100,000 コインで指定してください",
-      en: "The amount must be between 100 and 100,000 coins",
-    },
-    INVALID_STATE: {
-      ja: "状態が変わりました。画面を更新してください",
-      en: "The status has changed. Please reload the page",
-    },
-    NOT_OVERDUE: {
-      ja: "納期を過ぎるまでキャンセルできません",
-      en: "You cannot cancel until the due date has passed",
-    },
-    NO_REVISIONS_LEFT: {
-      ja: "修正の回数が残っていません",
-      en: "No revisions left",
-    },
-    DELIVERY_REQUIRED: {
-      ja: "納品する画像を選んでください",
-      en: "Please select images to deliver",
-    },
-    MESSAGE_REQUIRED: {
-      ja: "メッセージを書いてください",
-      en: "Please write a message",
-    },
-    TITLE_REQUIRED: {
-      ja: "タイトルを入れてください",
-      en: "Please enter a title",
-    },
-    DESCRIPTION_REQUIRED: {
-      ja: "説明を入れてください",
-      en: "Please enter a description",
-    },
-    TOO_MANY_PLANS: {
-      ja: "プランは 20 個までです",
-      en: "You can have up to 20 plans",
-    },
-    DISABLED: {
-      ja: "リクエストはいま停止中です",
-      en: "Requests are currently paused",
-    },
-    Unauthorized: { ja: "ログインしてください", en: "Please log in" },
-    CANNOT_UNSEND: {
-      ja: "納品と修正のお願いは取り消せません",
-      en: "Deliveries and revision requests can't be unsent",
-    },
-    MESSAGE_NOT_FOUND: {
-      ja: "メッセージが見つかりません",
-      en: "Message not found",
-    },
-    REASON_REQUIRED: {
-      ja: "理由を書いてください",
-      en: "Please enter a reason",
-    },
+  const messages: Record<string, MessageDescriptor> = {
+    INSUFFICIENT_COINS: msg`コインが足りません`,
+    INVALID_REACTION: msg`このリアクションは使えません`,
+    PREMIUM_ONLY: msg`このリクエストはプレミアムコインのみで受け付けています`,
+    SELF_REQUEST: msg`自分にはリクエストできません`,
+    PLAN_NOT_FOUND: msg`このプランは見つかりませんでした`,
+    NOT_ACCEPTING: msg`いまはリクエストを受け付けていません`,
+    PRICE_CHANGED: msg`プランの価格が変わりました。画面を更新してください`,
+    FULL: msg`受付の上限に達しています。しばらくしてからお試しください`,
+    TOO_MANY_PENDING: msg`このクリエイターへの承諾待ちのリクエストが多すぎます`,
+    BELOW_MINIMUM: msg`最低コインより少ない金額です`,
+    R18_NOT_ALLOWED: msg`このクリエイターは R18 のリクエストを受け付けていません`,
+    BLOCKED: msg`このユーザーにはリクエストできません`,
+    BODY_REQUIRED: msg`リクエストの内容を書いてください`,
+    INVALID_PRICE: msg`金額は 100〜100,000 コインで指定してください`,
+    INVALID_STATE: msg`状態が変わりました。画面を更新してください`,
+    NOT_OVERDUE: msg`納期を過ぎるまでキャンセルできません`,
+    NO_REVISIONS_LEFT: msg`修正の回数が残っていません`,
+    DELIVERY_REQUIRED: msg`納品する画像を選んでください`,
+    MESSAGE_REQUIRED: msg`メッセージを書いてください`,
+    TITLE_REQUIRED: msg`タイトルを入れてください`,
+    DESCRIPTION_REQUIRED: msg`説明を入れてください`,
+    TOO_MANY_PLANS: msg`プランは 20 個までです`,
+    DISABLED: msg`リクエストはいま停止中です`,
+    Unauthorized: msg`ログインしてください`,
+    CANNOT_UNSEND: msg`納品と修正のお願いは取り消せません`,
+    MESSAGE_NOT_FOUND: msg`メッセージが見つかりません`,
+    REASON_REQUIRED: msg`理由を書いてください`,
   }
-  const pair = messages[code] ?? {
-    ja: "うまくいきませんでした。時間をおいてお試しください",
-    en: "Something went wrong. Please try again later",
-  }
-  return isEnglish ? pair.en : pair.ja
+  const message =
+    messages[code] ?? msg`うまくいきませんでした。時間をおいてお試しください`
+  return i18n._(message)
 }
 
-const PLAN_CATEGORY_TEXT: Record<string, { ja: string; en: string }> = {
-  ILLUSTRATION: { ja: "イラスト", en: "Illustration" },
-  ICON: { ja: "アイコン", en: "Icon" },
-  CHARACTER: { ja: "キャラクター", en: "Character" },
-  BACKGROUND: { ja: "背景", en: "Background" },
-  WALLPAPER: { ja: "壁紙", en: "Wallpaper" },
-  OTHER: { ja: "その他", en: "Other" },
+/** プランのカテゴリの表示名（キーの順に並べて出す） */
+export const PLAN_CATEGORY_LABELS: Record<string, MessageDescriptor> = {
+  ILLUSTRATION: msg`イラスト`,
+  ICON: msg`アイコン`,
+  CHARACTER: msg`キャラクター`,
+  BACKGROUND: msg`背景`,
+  WALLPAPER: msg`壁紙`,
+  OTHER: msg({ message: `その他`, context: "Other" }),
 }
-
-const pickLabels = <K extends string>(
-  text: Record<K, { ja: string; en: string }>,
-  lang: "ja" | "en",
-) =>
-  Object.fromEntries(
-    Object.entries<{ ja: string; en: string }>(text).map(([key, value]) => [
-      key,
-      value[lang],
-    ]),
-  ) as Record<K, string>
-
-export const PLAN_CATEGORY_LABELS = pickLabels(PLAN_CATEGORY_TEXT, "ja")
-
-export const PLAN_CATEGORY_LABELS_EN = pickLabels(PLAN_CATEGORY_TEXT, "en")
 
 /** カテゴリの表示名（未知のカテゴリはそのまま） */
-export const planCategoryLabel = (category: string, isEnglish = false) =>
-  (isEnglish ? PLAN_CATEGORY_LABELS_EN : PLAN_CATEGORY_LABELS)[category] ??
-  category
-
-const REQUEST_STATUS_TEXT: Record<RequestStatus, { ja: string; en: string }> = {
-  PENDING: { ja: "承諾待ち", en: "Pending" },
-  ACCEPTED: { ja: "制作中", en: "In progress" },
-  DELIVERED: { ja: "納品済み", en: "Delivered" },
-  COMPLETED: { ja: "完了", en: "Completed" },
-  DECLINED: { ja: "お断り", en: "Declined" },
-  CANCELED: { ja: "キャンセル", en: "Canceled" },
-  EXPIRED: { ja: "期限切れ", en: "Expired" },
-  ADMIN_CANCELED: { ja: "運営がキャンセル", en: "Canceled by staff" },
-  ADMIN_COMPLETED: { ja: "運営が完了", en: "Completed by staff" },
+export const planCategoryLabel = (category: string, i18n: I18n) => {
+  const label = PLAN_CATEGORY_LABELS[category]
+  return label ? i18n._(label) : category
 }
 
-export const REQUEST_STATUS_LABELS = pickLabels(REQUEST_STATUS_TEXT, "ja")
+const REQUEST_STATUS_LABELS: Record<RequestStatus, MessageDescriptor> = {
+  PENDING: msg`承諾待ち`,
+  ACCEPTED: msg`制作中`,
+  DELIVERED: msg`納品済み`,
+  COMPLETED: msg({ message: `完了`, context: "Completed" }),
+  DECLINED: msg`お断り`,
+  CANCELED: msg({ message: `キャンセル`, context: "Canceled" }),
+  EXPIRED: msg`期限切れ`,
+  ADMIN_CANCELED: msg`運営がキャンセル`,
+  ADMIN_COMPLETED: msg`運営が完了`,
+}
 
-export const REQUEST_STATUS_LABELS_EN = pickLabels(REQUEST_STATUS_TEXT, "en")
-
-export const requestStatusLabel = (status: RequestStatus, isEnglish = false) =>
-  (isEnglish ? REQUEST_STATUS_LABELS_EN : REQUEST_STATUS_LABELS)[status] ??
-  status
+export const requestStatusLabel = (status: RequestStatus, i18n: I18n) => {
+  const label = REQUEST_STATUS_LABELS[status]
+  return label ? i18n._(label) : status
+}
 
 export const REQUEST_FEE_RATE = 0.1
 
-export const formatCoins = (n: number, isEnglish = false) =>
-  `${n.toLocaleString(isEnglish ? "en-US" : "ja-JP")}`
+export const formatCoins = (
+  n: number,
+  locale: SupportedLocale = DEFAULT_LOCALE,
+) => n.toLocaleString(getLocaleConfig(locale).intlLocale)
 
 /** 残り時間（「あと 2 日」「あと 5 時間」「期限切れ」） */
-export const formatRemaining = (
-  unixSeconds: number | null,
-  isEnglish = false,
-) => {
+export const formatRemaining = (unixSeconds: number | null, i18n: I18n) => {
   if (!unixSeconds) return ""
-  const pick = (text: { ja: string; en: string }) =>
-    isEnglish ? text.en : text.ja
   const diff = unixSeconds - Math.floor(Date.now() / 1000)
-  if (diff <= 0) return pick({ ja: "期限を過ぎています", en: "Past due" })
+  if (diff <= 0) return i18n._(msg`期限を過ぎています`)
   const days = Math.floor(diff / 86400)
   if (days >= 1) {
-    return pick({
-      ja: `あと ${days} 日`,
-      en: `${days} ${days === 1 ? "day" : "days"} left`,
-    })
+    return i18n._(msg`${plural(days, { other: `あと ${days} 日` })}`)
   }
   const hours = Math.max(1, Math.floor(diff / 3600))
-  return pick({
-    ja: `あと ${hours} 時間`,
-    en: `${hours} ${hours === 1 ? "hour" : "hours"} left`,
-  })
+  return i18n._(msg`${plural(hours, { other: `あと ${hours} 時間` })}`)
 }
 
 export const formatDateTime = (unixSeconds: number | null) => {

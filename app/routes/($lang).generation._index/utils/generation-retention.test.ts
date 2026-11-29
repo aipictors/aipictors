@@ -1,4 +1,6 @@
 import { describe, expect, test } from "bun:test"
+import { createCatalogI18n } from "~/lib/i18n/__tests__/catalog-i18n"
+import { getLinguiI18n } from "~/lib/i18n/lingui"
 import {
   isInfoOnlyHistory,
   RETENTION_ENFORCE_FROM,
@@ -111,9 +113,13 @@ describe("toRestorePlan", () => {
 })
 
 test("toRetentionPeriodLabel", () => {
-  expect(toRetentionPeriodLabel("FREE", false)).toBe("3か月")
-  expect(toRetentionPeriodLabel("STANDARD", false)).toBe("1年")
-  expect(toRetentionPeriodLabel("PREMIUM", true)).toBe("2 years")
+  const ja = getLinguiI18n("ja")
+  const en = createCatalogI18n("en")
+  expect(toRetentionPeriodLabel("FREE", ja)).toBe("3か月")
+  expect(toRetentionPeriodLabel("STANDARD", ja)).toBe("1年")
+  expect(toRetentionPeriodLabel("PREMIUM", en)).toBe("2 years")
+  expect(toRetentionPeriodLabel("STANDARD", en)).toBe("1 year")
+  expect(toRetentionPeriodLabel("FREE", en)).toBe("3 months")
 })
 
 test("isInfoOnlyHistory: 期限から 30 日過ぎて画像がないものだけ", () => {

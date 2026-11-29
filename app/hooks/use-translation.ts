@@ -1,4 +1,5 @@
 import { useLocation } from "@remix-run/react"
+import { DEFAULT_LOCALE } from "~/lib/i18n/locales"
 import { getPathLocale } from "~/utils/locale-path"
 
 const JAPANESE = /[\p{Script=Hiragana}\p{Script=Katakana}\p{Script=Han}]/u
@@ -39,6 +40,18 @@ export const createContentText = (isEnglish: boolean) => {
     tag: (name: string, enName: EnText) =>
       isEnglish ? toEnglish(name, enName) : name,
   }
+}
+
+/** 投稿者が書いた文の表示（createContentText） */
+export type ContentText = ReturnType<typeof createContentText>
+
+/**
+ * 投稿者が書いた文（作品のタイトル・説明・タグ・お題・API の日英の値）を画面の言語で出す。
+ * 日本語の画面は日本語、ほかの言語は英語の訳（日本語・英語以外の言語に訳がなければ英語。docs/i18n.md）
+ */
+export function useContentText(): ContentText {
+  const { pathname } = useLocation()
+  return createContentText(getPathLocale(pathname) !== DEFAULT_LOCALE)
 }
 
 export function useTranslation(): TranslationFn {

@@ -1,3 +1,4 @@
+import { useLingui } from "@lingui/react/macro"
 import { BadgeCheck } from "lucide-react"
 import { cn } from "~/lib/utils"
 
@@ -12,11 +13,12 @@ type Props = {
  * 公式アカウント（運営）は青いチェック、モデレーターはオレンジのチェック
  */
 export function OfficialBadge(props: Props) {
+  const { t } = useLingui()
   if (!props.isOfficial && !props.isModerator) {
     return null
   }
 
-  const label = props.isOfficial ? "公式アカウント" : "モデレーター"
+  const label = props.isOfficial ? t`公式アカウント` : t`モデレーター`
 
   return (
     <span

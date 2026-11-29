@@ -2,7 +2,6 @@ import { useLingui } from "@lingui/react/macro"
 import { ChevronRight, SearchIcon, XIcon } from "lucide-react"
 import { useMemo } from "react"
 import { Input } from "~/components/ui/input"
-import { useTranslation } from "~/hooks/use-translation"
 import { Link, useNavigate } from "~/lib/app/locale-router"
 import { searchSettings } from "~/routes/($lang).settings._index/utils/settings-search"
 
@@ -61,10 +60,12 @@ type ResultsProps = {
  * 検索結果（設定の一覧）。入力中は各ページの中身の代わりに出す
  */
 export function SettingsSearchResults(props: ResultsProps) {
-  const t = useTranslation()
-  const { t: tl } = useLingui()
+  const { t: tl, i18n } = useLingui()
 
-  const results = useMemo(() => searchSettings(props.query), [props.query])
+  const results = useMemo(
+    () => searchSettings(props.query, i18n),
+    [props.query, i18n],
+  )
 
   if (results.length === 0) {
     return (
@@ -81,7 +82,7 @@ export function SettingsSearchResults(props: ResultsProps) {
       </p>
       <ul className="divide-y overflow-hidden rounded-xl border">
         {results.map((entry) => (
-          <li key={`${entry.href}:${entry.ja}`}>
+          <li key={`${entry.href}:${entry.label.message}`}>
             <Link
               to={entry.href}
               onClick={props.onSelect}
@@ -89,11 +90,11 @@ export function SettingsSearchResults(props: ResultsProps) {
             >
               <span className="min-w-0 flex-1">
                 <span className="block font-medium text-sm">
-                  {t(entry.ja, entry.en)}
+                  {i18n._(entry.label)}
                 </span>
-                {entry.pageJa !== undefined && (
+                {entry.page !== undefined && (
                   <span className="block truncate text-muted-foreground text-xs">
-                    {t(entry.pageJa, entry.pageEn ?? entry.pageJa)}
+                    {i18n._(entry.page)}
                   </span>
                 )}
               </span>
@@ -109,8 +110,9 @@ export function SettingsSearchResults(props: ResultsProps) {
 /** Enter で最初の結果を開く */
 export function useOpenFirstSettingsResult() {
   const navigate = useNavigate()
+  const { i18n } = useLingui()
   return (query: string) => {
-    const first = searchSettings(query)[0]
+    const first = searchSettings(query, i18n)[0]
     if (first === undefined) return false
     navigate(first.href)
     return true

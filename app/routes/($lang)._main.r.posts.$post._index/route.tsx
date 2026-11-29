@@ -1,4 +1,3 @@
-import { redirectToWorkRatingPath } from "~/utils/work-rating-redirect"
 import {
   type HeadersFunction,
   json,
@@ -28,9 +27,9 @@ import {
   sensitiveWorkArticleFragment,
   type workArticleFragment,
 } from "~/routes/($lang)._main.posts.$post._index/components/work-article"
-import { SensitiveWorkContainer } from "~/routes/($lang)._main.r.posts.$post._index/components/sensitive-work-container"
 import { fetchWorkDiscovery } from "~/routes/($lang)._main.posts.$post._index/utils/work-discovery.server"
 import { buildWorkMetaDescription } from "~/routes/($lang)._main.posts.$post._index/utils/work-meta-description"
+import { SensitiveWorkContainer } from "~/routes/($lang)._main.r.posts.$post._index/components/sensitive-work-container"
 import { createSensitiveMeta } from "~/utils/create-sensitive-meta"
 import {
   isEnglishLang,
@@ -40,6 +39,7 @@ import {
   isIndexableSensitiveWork,
   isSuggestableSensitiveTag,
 } from "~/utils/sensitive-tag-filter"
+import { redirectToWorkRatingPath } from "~/utils/work-rating-redirect"
 
 /**
  * 予約投稿などで見つからないときは、持ち主なら下書き表示に移す
@@ -164,6 +164,9 @@ export const headers: HeadersFunction = ({ loaderHeaders }) => {
 
 export const meta: MetaFunction = (props) => {
   if (!props.data) {
+    if (props.params.lang === "en") {
+      return [{ title: "Aipictors works page" }]
+    }
     return [{ title: "Aipictorsの作品ページ" }]
   }
 

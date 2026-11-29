@@ -1,10 +1,10 @@
 import { useLingui } from "@lingui/react/macro"
-import { useTranslation } from "~/hooks/use-translation"
 import { cn } from "~/lib/utils"
-import type {
-  HelpBubblePosition,
-  HelpMangaPanel,
-  HelpText,
+import {
+  type HelpBubblePosition,
+  type HelpMangaPanel,
+  type HelpText,
+  toHelpText,
 } from "~/routes/($lang)._main.help._index/components/help-sections"
 
 /** 4 コマの絵の置き場所（public/images/help-manga/） */
@@ -38,20 +38,19 @@ export function HelpFourKoma(props: {
   /** 最初の章だけ画像を先に読む */
   isEager?: boolean
 }) {
-  const t = useTranslation()
-  const { t: lt } = useLingui()
+  const { t: lt, i18n } = useLingui()
 
   return (
     <figure className="overflow-hidden rounded-2xl border-2 border-slate-800 bg-[#fffaf0] p-3 shadow-sm sm:p-4 dark:border-slate-300 dark:bg-slate-900">
       <figcaption className="mb-3 text-center font-bold text-lg text-orange-500 tracking-wide sm:text-xl">
-        {t(props.title.ja, props.title.en)}
+        {toHelpText(i18n, props.title)}
         <span className="block font-normal text-muted-foreground text-xs sm:ml-2 sm:inline sm:align-middle">
           {lt`ぴくたーちゃんの4コマ`}
         </span>
       </figcaption>
       <ol className="grid gap-3 md:grid-cols-2">
         {props.panels.map((panel, index) => {
-          const caption = t(panel.caption.ja, panel.caption.en)
+          const caption = toHelpText(i18n, panel.caption)
           return (
             <li
               key={panel.image}
@@ -82,14 +81,14 @@ export function HelpFourKoma(props: {
               </p>
               {panel.bubbles.map((bubble) => (
                 <p
-                  key={bubble.ja}
+                  key={bubble.text.message}
                   className={cn(
                     "absolute max-w-[42%] rounded-2xl border-2 border-slate-800 bg-white px-2 py-1 text-center font-bold text-[11px] text-slate-800 leading-snug shadow-sm sm:max-w-[44%] sm:rounded-[1.4rem] sm:border-[3px] sm:px-3 sm:py-1.5 sm:text-sm md:text-[13px] lg:text-[15px]",
                     BUBBLE_POSITION_CLASS[bubble.at],
                     panel.captionAt === "bottom" ? "" : "mt-6 sm:mt-8",
                   )}
                 >
-                  {t(bubble.ja, bubble.en)}
+                  {toHelpText(i18n, bubble.text)}
                   <span
                     aria-hidden
                     className={cn(

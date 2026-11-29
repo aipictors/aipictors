@@ -1,3 +1,5 @@
+import type { MessageDescriptor } from "@lingui/core"
+import { msg } from "@lingui/core/macro"
 import type { UserModelBaseModel } from "~/lib/user-models/types"
 
 /**
@@ -80,8 +82,10 @@ export const isLoraUsableWith = (
   return lora === checkpoint
 }
 
-export const loraFamilyLabel = (family: CheckpointLoraFamily): string => {
-  if (family === "SD1") return "SD1.5"
-  if (family === "SDXL") return "SDXL系"
-  return "LoRA非対応"
+export const loraFamilyLabel = (
+  family: CheckpointLoraFamily,
+): MessageDescriptor => {
+  if (family === "SD1") return msg`SD1.5`
+  if (family === "SDXL") return msg`SDXL系`
+  return msg`LoRA非対応`
 }

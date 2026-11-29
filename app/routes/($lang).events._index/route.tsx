@@ -1,5 +1,7 @@
-import { useLingui } from "@lingui/react/macro"
 import { gql } from "@apollo/client/index"
+import type { MessageDescriptor } from "@lingui/core"
+import { msg } from "@lingui/core/macro"
+import { useLingui } from "@lingui/react/macro"
 import type { HeadersFunction, LoaderFunctionArgs } from "@remix-run/cloudflare"
 import {
   Form,
@@ -27,8 +29,10 @@ import {
 import { Button } from "~/components/ui/button"
 import { Input } from "~/components/ui/input"
 import { config, META } from "~/config"
-import { DEFAULT_LOCALE } from "~/lib/i18n/locales"
+import { createContentText } from "~/hooks/use-translation"
 import { Link } from "~/lib/app/locale-router"
+import { getLinguiI18n, getLinguiI18nForLang } from "~/lib/i18n/lingui"
+import { DEFAULT_LOCALE } from "~/lib/i18n/locales"
 import { loaderClient } from "~/lib/loader-client"
 import { cn } from "~/lib/utils"
 import {
@@ -227,11 +231,11 @@ const buildVisiblePages = (currentPage: number, hasNextPage: boolean) => {
   return [...pages].filter((page) => page >= 0).sort((a, b) => a - b)
 }
 
-const STATUS_TITLES: Record<EventStatusTab, { ja: string; en: string }> = {
-  ONGOING: { ja: "開催中のイベント・企画", en: "Ongoing events" },
-  UPCOMING: { ja: "開催予定のイベント・企画", en: "Upcoming events" },
-  ENDED: { ja: "終了したイベント・企画", en: "Past events" },
-  ALL: { ja: "イベント・企画の検索結果", en: "Event search results" },
+const STATUS_TITLES: Record<EventStatusTab, MessageDescriptor> = {
+  ONGOING: msg`開催中のイベント・企画`,
+  UPCOMING: msg`開催予定のイベント・企画`,
+  ENDED: msg`終了したイベント・企画`,
+  ALL: msg`イベント・企画の検索結果`,
 }
 
 export const meta: MetaFunction<typeof loader> = (props) => {
@@ -241,7 +245,12 @@ export const meta: MetaFunction<typeof loader> = (props) => {
   }
 
   const status = data.filters.status
-  const titles = STATUS_TITLES[status]
+  const title = getLinguiI18n(DEFAULT_LOCALE)._(STATUS_TITLES[status])
+  const enTitle = getLinguiI18nForLang(props.params.lang)._(
+    STATUS_TITLES[status],
+  )
+  // 投稿者の文（イベント名）は、英語などでは日本語を含まないときだけ出す
+  const content = createContentText(true)
   const events = [...data.events]
   const names = events
     .slice(0, 4)
@@ -249,7 +258,8 @@ export const meta: MetaFunction<typeof loader> = (props) => {
     .join("、")
   const enNames = events
     .slice(0, 4)
-    .map((event) => event.title)
+    .map((event) => content.text(event.title))
+    .filter((name) => name !== "")
     .join(", ")
   const cover = events.find((event) => !event.isR18Only)?.thumbnailImageUrl
   const pageSuffix = data.page > 0 ? `（${data.page + 1}ページ）` : ""
@@ -261,8 +271,8 @@ export const meta: MetaFunction<typeof loader> = (props) => {
       title:
         status === "ONGOING"
           ? `AIイラストのイベント・コンテスト一覧（開催中${data.ongoingSummary.ongoingEventCount}件）${pageSuffix}`
-          : `${titles.ja}${pageSuffix}`,
-      enTitle: `${titles.en} - AI art events & contests${enPageSuffix}`,
+          : `${title}${pageSuffix}`,
+      enTitle: `${enTitle} - AI art events & contests${enPageSuffix}`,
       description: `Aipictors で${
         status === "ENDED"
           ? "過去に開催された"
@@ -272,7 +282,7 @@ export const meta: MetaFunction<typeof loader> = (props) => {
       }AIイラストのイベント・コンテスト・ユーザー企画。${
         names ? `${names}など。` : ""
       }タグを付けて投稿するだけで参加でき、ランキングや入賞作品も見られます。`,
-      enDescription: `${titles.en} on Aipictors.${
+      enDescription: `${enTitle} on Aipictors.${
         enNames ? ` ${enNames}.` : ""
       } Join AI art events and contests by posting with the event tag.`,
       url: cover ?? config.defaultOgpImageUrl,
@@ -512,8 +522,7 @@ export default function EventsIndexPage() {
   const selectClassName =
     "h-10 rounded-full border bg-background px-4 py-2 text-sm"
 
-  const statusTitle =
-    params.lang === "en" ? STATUS_TITLES[status].en : STATUS_TITLES[status].ja
+  const statusTitle = i18n._(STATUS_TITLES[status])
 
   const jsonLdPath =
     status === "ONGOING" || status === "ALL"

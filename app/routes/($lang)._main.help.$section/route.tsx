@@ -5,8 +5,13 @@ import type {
 } from "@remix-run/cloudflare"
 import { useLoaderData } from "@remix-run/react"
 import { META } from "~/config"
+import { getLinguiI18n, getLinguiI18nForLang } from "~/lib/i18n/lingui"
+import { DEFAULT_LOCALE } from "~/lib/i18n/locales"
 import { HelpSectionPage } from "~/routes/($lang)._main.help._index/components/help-section-page"
-import { findHelpSection } from "~/routes/($lang)._main.help._index/components/help-sections"
+import {
+  findHelpSection,
+  toHelpText,
+} from "~/routes/($lang)._main.help._index/components/help-sections"
 import { createMeta } from "~/utils/create-meta"
 
 /**
@@ -43,12 +48,14 @@ export const meta: MetaFunction<typeof loader> = (props) => {
       { name: "robots", content: "noindex" },
     ]
   }
+  const ja = getLinguiI18n(DEFAULT_LOCALE)
+  const i18n = getLinguiI18nForLang(props.params.lang)
   return createMeta(
     {
-      title: `${section.title.ja}｜使い方ガイド`,
-      enTitle: `${section.title.en} | User Guide`,
-      description: `${section.summary.ja}。${section.lead.ja}`,
-      enDescription: `${section.summary.en}. ${section.lead.en}`,
+      title: `${toHelpText(ja, section.title)}｜使い方ガイド`,
+      enTitle: `${toHelpText(i18n, section.title)} | User Guide`,
+      description: `${toHelpText(ja, section.summary)}。${toHelpText(ja, section.lead)}`,
+      enDescription: `${toHelpText(i18n, section.summary)}. ${toHelpText(i18n, section.lead)}`,
       image: META.HELP.image,
       isIndex: true,
     },

@@ -22,6 +22,7 @@ import {
 import { SensitiveToggle } from "~/components/sensitive/sensitive-toggle"
 import { Button } from "~/components/ui/button"
 import { useHideCoinSupport } from "~/hooks/use-hide-coin-support"
+import { useLocale } from "~/hooks/use-locale"
 import { Link, useNavigate } from "~/lib/app/locale-router"
 import { cn } from "~/lib/utils"
 import {
@@ -31,6 +32,7 @@ import {
   getWeeksInMonth,
 } from "~/utils/get-weeks-in-month"
 import { toPopularWorksPath } from "~/utils/popular-works-date"
+import { toCalendarDateText } from "~/utils/to-calendar-date-text"
 
 type Props = {
   /** 上の見どころがない日付別のページでは、この日付をページの見出し（h1）にする */
@@ -51,6 +53,7 @@ type Props = {
 
 export function RankingHeader(props: Props) {
   const { t } = useLingui()
+  const locale = useLocale()
   // 推しを表示しない設定の人には「推し・貢献度」の切り替えを出さない
   const isHideCoinSupport = useHideCoinSupport()
 
@@ -401,12 +404,13 @@ export function RankingHeader(props: Props) {
         ? t`ユーザーランキング`
         : t`ランキング`
 
+  const monthText = toCalendarDateText(locale, { year, month })
   const periodLabel =
     viewType === "デイリー" && day
-      ? `${year}年${month}月${day}日`
+      ? toCalendarDateText(locale, { year, month, day })
       : viewType === "ウィークリー"
-        ? `${year}年${month}月 第${weekIndex}週`
-        : `${year}年${month}月`
+        ? t`${monthText} 第${weekIndex}週`
+        : monthText
 
   const chipClassName = (isActive: boolean) =>
     cn(appFilterChipClassName(isActive), "h-9 gap-1.5 px-3.5")

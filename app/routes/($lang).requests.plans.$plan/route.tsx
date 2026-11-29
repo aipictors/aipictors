@@ -35,7 +35,6 @@ import {
 import { Button } from "~/components/ui/button"
 import { config, META } from "~/config"
 import { AuthContext } from "~/contexts/auth-context"
-import { useTranslation } from "~/hooks/use-translation"
 import { Link } from "~/lib/app/locale-router"
 import {
   planCategoryLabel,
@@ -89,8 +88,7 @@ export default function RequestPlanPage() {
     showcaseR18Count = 0,
   } = useLoaderData<typeof loader>()
   const auth = useContext(AuthContext)
-  const t = useTranslation()
-  const { t: tl } = useLingui()
+  const { t: tl, i18n } = useLingui()
   const creator = users[plan.userId]
   const [imageIndex, setImageIndex] = useState(0)
   const images = planImageUrls(plan)
@@ -107,7 +105,7 @@ export default function RequestPlanPage() {
       await requestsPost({ op: "report-plan", id: plan.id, reason })
       toast.success(tl`通報しました。運営が確認します`)
     } catch (error) {
-      toast.error(requestErrorMessage(error, t.isEnglish))
+      toast.error(requestErrorMessage(error, i18n))
     }
   }
 
@@ -164,7 +162,7 @@ export default function RequestPlanPage() {
         <div className="flex flex-col gap-4">
           <div className="flex flex-wrap items-center gap-2">
             <span className="rounded-full bg-muted px-3 py-1 font-bold text-xs">
-              {planCategoryLabel(plan.category, t.isEnglish)}
+              {planCategoryLabel(plan.category, i18n)}
             </span>
             {plan.allowsR18 && (
               <span className="rounded-full bg-rose-500 px-2.5 py-1 font-bold text-white text-xs">

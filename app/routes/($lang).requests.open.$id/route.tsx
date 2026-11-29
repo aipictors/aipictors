@@ -1,3 +1,4 @@
+import { msg } from "@lingui/core/macro"
 import { useLingui } from "@lingui/react/macro"
 import type { MetaFunction } from "@remix-run/cloudflare"
 import { useParams, useSearchParams } from "@remix-run/react"
@@ -42,8 +43,8 @@ import { Input } from "~/components/ui/input"
 import { Switch } from "~/components/ui/switch"
 import { Textarea } from "~/components/ui/textarea"
 import { AuthContext } from "~/contexts/auth-context"
-import { useTranslation } from "~/hooks/use-translation"
 import { Link } from "~/lib/app/locale-router"
+import { getLinguiI18nForLang } from "~/lib/i18n/lingui"
 import {
   isOpenRequestAwarded,
   type OpenRequest,
@@ -56,8 +57,12 @@ import {
 import { formatDateTime, formatRemaining } from "~/lib/requests-api"
 import { cn } from "~/lib/utils"
 
-export const meta: MetaFunction = () => [
-  { title: "募集リクエスト | Aipictors" },
+export const meta: MetaFunction = (props) => [
+  {
+    title: getLinguiI18nForLang(props.params.lang)._(
+      msg`募集リクエスト | Aipictors`,
+    ),
+  },
 ]
 
 const PROPOSALS_PER_USER = 3
@@ -67,8 +72,7 @@ const PROPOSALS_PER_USER = 3
  * 依頼者は提案を 1 件採用でき、ほかの人は提案・いいね・コメントができる
  */
 export default function OpenRequestPage() {
-  const t = useTranslation()
-  const { t: tl } = useLingui()
+  const { t: tl, i18n } = useLingui()
   const auth = useContext(AuthContext)
   const params = useParams()
   const [searchParams] = useSearchParams()
@@ -175,7 +179,7 @@ export default function OpenRequestPage() {
       await reload()
       return true
     } catch (error) {
-      toast.error(openRequestErrorMessage(error, t.isEnglish))
+      toast.error(openRequestErrorMessage(error, i18n))
       return false
     } finally {
       setBusy(false)
@@ -219,7 +223,7 @@ export default function OpenRequestPage() {
           {isOpen && (
             <span className="inline-flex items-center gap-1 text-muted-foreground text-xs">
               <Clock className="size-3.5" />
-              {formatRemaining(request.deadlineAt, t.isEnglish)}（
+              {formatRemaining(request.deadlineAt, i18n)}（
               {formatDateTime(request.deadlineAt)}）
             </span>
           )}
@@ -593,8 +597,7 @@ function ProposalForm(props: {
   remaining: number
   onDone: () => Promise<void>
 }) {
-  const t = useTranslation()
-  const { t: tl } = useLingui()
+  const { t: tl, i18n } = useLingui()
   const [imageUrls, setImageUrls] = useState<string[]>([])
   const [workUrl, setWorkUrl] = useState("")
   const [message, setMessage] = useState("")
@@ -622,7 +625,7 @@ function ProposalForm(props: {
       setMessage("")
       await props.onDone()
     } catch (error) {
-      toast.error(openRequestErrorMessage(error, t.isEnglish))
+      toast.error(openRequestErrorMessage(error, i18n))
     } finally {
       setSubmitting(false)
     }

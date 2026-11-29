@@ -1,5 +1,4 @@
 import { useLingui } from "@lingui/react/macro"
-import { Link } from "~/lib/app/locale-router"
 import {
   ChevronLeftIcon,
   ChevronRightIcon,
@@ -12,6 +11,8 @@ import {
 import { useEffect, useState } from "react"
 import { Avatar, AvatarFallback, AvatarImage } from "~/components/ui/avatar"
 import { Button } from "~/components/ui/button"
+import { useContentText } from "~/hooks/use-translation"
+import { Link } from "~/lib/app/locale-router"
 import { DEFAULT_LOCALE } from "~/lib/i18n/locales"
 import { cn } from "~/lib/utils"
 import { getJstDate } from "~/utils/jst-date"
@@ -20,6 +21,7 @@ import { toResizedImageUrl } from "~/utils/resized-image-url"
 type ThemeHeroTheme = {
   id: string
   title: string
+  enTitle?: string | null
   year: number
   month: number
   day: number
@@ -52,6 +54,11 @@ const WEEK_DAYS_EN = ["Sun", "Mon", "Tue", "Wed", "Thu", "Fri", "Sat"]
  */
 export function ThemeHero(props: Props) {
   const { t: tl, i18n } = useLingui()
+  const content = useContentText()
+  const themeTitle = props.theme
+    ? content.tag(props.theme.title, props.theme.enTitle)
+    : null
+  const themeNote = content.text(props.theme?.note)
 
   const weekDay = new Date(props.year, props.month - 1, props.day).getDay()
   const { month, day } = props
@@ -150,10 +157,10 @@ export function ThemeHero(props: Props) {
       </div>
 
       <h2 className="mt-4 break-words font-black text-3xl leading-tight tracking-tight drop-shadow-sm md:text-5xl">
-        {props.theme ? (
+        {themeTitle !== null ? (
           <>
             <span className="mr-1 font-bold text-white/70">「</span>
-            {props.theme.title}
+            {themeTitle}
             <span className="ml-1 font-bold text-white/70">」</span>
           </>
         ) : (
@@ -163,9 +170,9 @@ export function ThemeHero(props: Props) {
         )}
       </h2>
 
-      {props.theme?.note && props.theme.note.trim().length > 0 && (
+      {themeNote.trim().length > 0 && (
         <p className="mt-3 line-clamp-3 max-w-2xl whitespace-pre-wrap text-sm text-white/90 leading-relaxed">
-          {props.theme.note}
+          {themeNote}
         </p>
       )}
 

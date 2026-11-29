@@ -8,7 +8,7 @@ import {
 import { AppBreadcrumbScript } from "~/components/app/app-breadcrumb-script"
 import { AppJsonLdScript } from "~/components/app/app-jsonld-script"
 import { CoinHelpContent } from "~/components/coin-help-content"
-import { useTranslation } from "~/hooks/use-translation"
+import { useLocale } from "~/hooks/use-locale"
 import { Link } from "~/lib/app/locale-router"
 import { HelpFourKoma } from "~/routes/($lang)._main.help._index/components/help-four-koma"
 import {
@@ -22,30 +22,29 @@ import {
 import {
   getAdjacentHelpSections,
   type HelpSection,
+  toHelpText,
 } from "~/routes/($lang)._main.help._index/components/help-sections"
 
 /**
  * 使い方ガイドの章のページ（/help/coins など）。4 コマ・ポイント・ここから使う・その章のよくある質問・前後の章
  */
 export function HelpSectionPage(props: { section: HelpSection }) {
-  const t = useTranslation()
-  const { t: tl } = useLingui()
+  const { t: tl, i18n } = useLingui()
+  const locale = useLocale()
   const { section } = props
   const { prev, next } = getAdjacentHelpSections(section.id)
-  const title = t(section.title.ja, section.title.en)
+  const title = toHelpText(i18n, section.title)
 
   return (
     <div className="container mx-auto max-w-5xl space-y-8 px-3 py-6 sm:px-6 sm:py-8">
       <AppBreadcrumbScript
-        breadcrumb={createHelpBreadcrumb(t.isEnglish, [
+        breadcrumb={createHelpBreadcrumb(locale, [
           { name: tl`使い方ガイド`, path: "/help" },
           { name: title, path: helpSectionPath(section) },
         ])}
       />
       {section.faqs.length > 0 && (
-        <AppJsonLdScript
-          jsonLd={createHelpFaqJsonLd(t.isEnglish, section.faqs)}
-        />
+        <AppJsonLdScript jsonLd={createHelpFaqJsonLd(i18n, section.faqs)} />
       )}
 
       <HelpBreadcrumbNav items={[{ label: title }]} />
@@ -64,7 +63,7 @@ export function HelpSectionPage(props: { section: HelpSection }) {
               </span>
             )}
           </h1>
-          <p className="leading-7">{t(section.lead.ja, section.lead.en)}</p>
+          <p className="leading-7">{toHelpText(i18n, section.lead)}</p>
         </header>
 
         <HelpFourKoma
@@ -78,11 +77,11 @@ export function HelpSectionPage(props: { section: HelpSection }) {
             <h2 className="font-semibold">{tl`ポイント`}</h2>
             <ul className="space-y-2 text-sm leading-6">
               {section.points.map((point) => (
-                <li key={point.ja} className="flex gap-2">
+                <li key={point.message} className="flex gap-2">
                   <span aria-hidden className="text-orange-500">
                     ●
                   </span>
-                  <span>{t(point.ja, point.en)}</span>
+                  <span>{toHelpText(i18n, point)}</span>
                 </li>
               ))}
             </ul>
@@ -101,7 +100,7 @@ export function HelpSectionPage(props: { section: HelpSection }) {
                     to={link.to}
                     className="flex items-center justify-between gap-2 rounded-lg px-2 py-1.5 text-sm hover:bg-muted"
                   >
-                    {t(link.label.ja, link.label.en)}
+                    {toHelpText(i18n, link.label)}
                     <ArrowRightIcon
                       aria-hidden
                       className="size-4 shrink-0 text-muted-foreground"
@@ -142,7 +141,7 @@ export function HelpSectionPage(props: { section: HelpSection }) {
             </h2>
             <div className="divide-y rounded-2xl border bg-card">
               {section.faqs.map((faq) => (
-                <HelpFaqItem key={faq.q.ja} faq={faq} />
+                <HelpFaqItem key={faq.q.message} faq={faq} />
               ))}
             </div>
             <Link
@@ -168,7 +167,7 @@ export function HelpSectionPage(props: { section: HelpSection }) {
                 {tl`前の章`}
               </span>
               <span className="block truncate font-semibold">
-                {prev.emoji} {t(prev.title.ja, prev.title.en)}
+                {prev.emoji} {toHelpText(i18n, prev.title)}
               </span>
             </span>
           </Link>
@@ -185,7 +184,7 @@ export function HelpSectionPage(props: { section: HelpSection }) {
                 {tl`次の章`}
               </span>
               <span className="block truncate font-semibold">
-                {next.emoji} {t(next.title.ja, next.title.en)}
+                {next.emoji} {toHelpText(i18n, next.title)}
               </span>
             </span>
             <ArrowRightIcon aria-hidden className="size-5 shrink-0" />

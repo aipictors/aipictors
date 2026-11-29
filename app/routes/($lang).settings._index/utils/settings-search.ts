@@ -1,3 +1,5 @@
+import type { I18n, MessageDescriptor } from "@lingui/core"
+import { msg } from "@lingui/core/macro"
 /**
  * 設定の検索（設定の上の検索欄）
  *
@@ -8,17 +10,15 @@
 
 export type SettingsSearchEntry = {
   href: string
-  ja: string
-  en: string
+  label: MessageDescriptor
   /** 項目のとき、入っているページの名前 */
-  pageJa?: string
-  pageEn?: string
+  page?: MessageDescriptor
   /** 読み・言い換え（日本語・英語どちらでもよい） */
   keywords?: string[]
 }
 
-type Page = Omit<SettingsSearchEntry, "pageJa" | "pageEn"> & {
-  items?: Omit<SettingsSearchEntry, "href" | "pageJa" | "pageEn">[]
+type Page = Omit<SettingsSearchEntry, "page"> & {
+  items?: Omit<SettingsSearchEntry, "href" | "page">[]
   /** 項目が別の URL にあるとき（アカウントの下の階層など） */
   itemHrefs?: Record<string, string>
 }
@@ -26,38 +26,31 @@ type Page = Omit<SettingsSearchEntry, "pageJa" | "pageEn"> & {
 const PAGES: Page[] = [
   {
     href: "/settings/profile",
-    ja: "プロフィール",
-    en: "Profile",
+    label: msg`プロフィール`,
     keywords: ["ぷろふぃーる", "自己紹介", "じこしょうかい", "bio"],
     items: [
       {
-        ja: "ニックネーム",
-        en: "Nickname",
+        label: msg`ニックネーム`,
         keywords: ["名前", "なまえ", "表示名", "ひょうじめい", "name"],
       },
       {
-        ja: "プロフィール画像",
-        en: "Profile Image",
+        label: msg`プロフィール画像`,
         keywords: ["アイコン", "画像", "がぞう", "icon", "avatar"],
       },
       {
-        ja: "ヘッダー画像",
-        en: "Header Image",
+        label: msg`ヘッダー画像`,
         keywords: ["背景", "はいけい", "カバー", "cover", "banner"],
       },
       {
-        ja: "自己紹介",
-        en: "Introduction",
+        label: msg({ message: `自己紹介`, context: "Introduction" }),
         keywords: ["じこしょうかい", "プロフィール文", "bio", "about"],
       },
       {
-        ja: "英語プロフィール",
-        en: "English Profile",
+        label: msg`英語プロフィール`,
         keywords: ["えいご", "英語", "english"],
       },
       {
-        ja: "リンク・連絡先",
-        en: "Links & Contact",
+        label: msg`リンク・連絡先`,
         keywords: [
           "れんらくさき",
           "Webサイト",
@@ -71,18 +64,15 @@ const PAGES: Page[] = [
         ],
       },
       {
-        ja: "ピックアップ作品",
-        en: "Pickups",
+        label: msg`ピックアップ作品`,
         keywords: ["さくひん", "作品", "おすすめ", "pickup", "works"],
       },
       {
-        ja: "アイコン枠",
-        en: "Avatar Frame",
+        label: msg`アイコン枠`,
         keywords: ["わく", "枠", "フレーム", "ガチャ", "frame", "gacha"],
       },
       {
-        ja: "ヘッダー枠",
-        en: "Header Frame",
+        label: msg`ヘッダー枠`,
         keywords: [
           "へっだーわく",
           "わく",
@@ -94,16 +84,14 @@ const PAGES: Page[] = [
         ],
       },
       {
-        ja: "R18 のプロフィール",
-        en: "R18 profile",
+        label: msg`R18 のプロフィール`,
         keywords: ["センシティブ", "FANZA", "ファンザ", "sensitive", "adult"],
       },
     ],
   },
   {
     href: "/settings/account",
-    ja: "アカウント設定",
-    en: "Account Settings",
+    label: msg`アカウント設定`,
     keywords: ["あかうんと", "account"],
     itemHrefs: {
       ユーザID: "/settings/account/login",
@@ -112,23 +100,19 @@ const PAGES: Page[] = [
     },
     items: [
       {
-        ja: "ユーザID",
-        en: "User ID",
+        label: msg`ユーザID`,
         keywords: ["ゆーざーid", "ユーザーID", "ログインID", "id", "login"],
       },
       {
-        ja: "パスワード",
-        en: "Password",
+        label: msg`パスワード`,
         keywords: ["ぱすわーど", "password", "pass"],
       },
       {
-        ja: "メールアドレス",
-        en: "Email address",
+        label: msg`メールアドレス`,
         keywords: ["めーる", "mail", "email", "確認メール"],
       },
       {
-        ja: "SNSアカウント紐付け",
-        en: "Link SNS Accounts",
+        label: msg`SNSアカウント紐付け`,
         keywords: [
           "ひもづけ",
           "紐づけ",
@@ -145,8 +129,7 @@ const PAGES: Page[] = [
         ],
       },
       {
-        ja: "退会",
-        en: "Withdraw Account",
+        label: msg`退会`,
         keywords: [
           "たいかい",
           "アカウント削除",
@@ -162,34 +145,28 @@ const PAGES: Page[] = [
   },
   {
     href: "/settings/discord",
-    ja: "Discord 連携",
-    en: "Discord",
+    label: msg`Discord 連携`,
     keywords: ["でぃすこーど", "ディスコード", "れんけい", "ロール", "role"],
   },
   {
     href: "/settings/points",
-    ja: "コイン",
-    en: "Coins",
+    label: msg`コイン`,
     keywords: ["こいん", "ポイント", "point", "coin"],
     items: [
       {
-        ja: "フリーコイン",
-        en: "Free coins",
+        label: msg`フリーコイン`,
         keywords: ["毎日のコイン", "まいにち", "daily"],
       },
       {
-        ja: "プレミアムコイン",
-        en: "Premium coins",
+        label: msg`プレミアムコイン`,
         keywords: ["購入", "こうにゅう", "課金", "かきん", "buy"],
       },
       {
-        ja: "コインの履歴",
-        en: "Coin history",
+        label: msg`コインの履歴`,
         keywords: ["りれき", "履歴", "使った", "もらった", "history"],
       },
       {
-        ja: "推しポイント・貢献度",
-        en: "Support & Contribution Points",
+        label: msg`推しポイント・貢献度`,
         keywords: [
           "おし",
           "推し",
@@ -203,8 +180,7 @@ const PAGES: Page[] = [
   },
   {
     href: "/settings/support-received",
-    ja: "応援コイン受け取り",
-    en: "Received Support Coins",
+    label: msg`応援コイン受け取り`,
     keywords: [
       "おうえん",
       "うけとり",
@@ -222,8 +198,10 @@ const PAGES: Page[] = [
     },
     items: [
       {
-        ja: "推しの受け取り（受け取り拒否）",
-        en: "Receiving support (decline coins)",
+        label: msg({
+          message: `推しの受け取り（受け取り拒否）`,
+          context: "Receiving support (decline coins)",
+        }),
         keywords: [
           "拒否",
           "きょひ",
@@ -246,8 +224,7 @@ const PAGES: Page[] = [
   },
   {
     href: "/settings/creator-rewards",
-    ja: "収益の受け取り（クリエイター報酬）",
-    en: "Rewards payout (Creator Rewards)",
+    label: msg`収益の受け取り（クリエイター報酬）`,
     keywords: [
       "しゅうえき",
       "ほうしゅう",
@@ -273,8 +250,7 @@ const PAGES: Page[] = [
   },
   {
     href: "/requests/my-plans",
-    ja: "リクエストとプラン",
-    en: "Requests & Plans",
+    label: msg`リクエストとプラン`,
     keywords: [
       "りくえすと",
       "ぷらん",
@@ -286,28 +262,29 @@ const PAGES: Page[] = [
   },
   {
     href: "/settings/notification",
-    ja: "通知・いいね",
-    en: "Notifications & Likes",
+    label: msg`通知・いいね`,
     keywords: ["つうち", "おしらせ", "お知らせ", "notification"],
     items: [
       {
-        ja: "コメントの通知を受け取る",
-        en: "Receive comment notifications",
+        label: msg({
+          message: `コメントの通知を受け取る`,
+          context: "Receive comment notifications",
+        }),
         keywords: ["こめんと", "つうち", "comment"],
       },
       {
-        ja: "いいねの通知を受け取る",
-        en: "Receive notifications for likes",
+        label: msg`いいねの通知を受け取る`,
         keywords: ["いいね", "つうち", "like"],
       },
       {
-        ja: "匿名いいねの通知を受け取る",
-        en: "Receive anonymous like notifications",
+        label: msg({
+          message: `匿名いいねの通知を受け取る`,
+          context: "Receive anonymous like notifications",
+        }),
         keywords: ["とくめい", "つうち", "anonymous"],
       },
       {
-        ja: "いいねを匿名にする",
-        en: "Make likes anonymous",
+        label: msg`いいねを匿名にする`,
         keywords: [
           "とくめい",
           "いいねの表示",
@@ -325,8 +302,7 @@ const PAGES: Page[] = [
   },
   {
     href: "/settings/push-notification",
-    ja: "Push通知",
-    en: "Push Notifications",
+    label: msg({ message: `Push通知`, context: "Push Notifications" }),
     keywords: [
       "ぷっしゅ",
       "プッシュ通知",
@@ -340,13 +316,14 @@ const PAGES: Page[] = [
   },
   {
     href: "/settings/restriction",
-    ja: "表示コンテンツ",
-    en: "Display Content",
+    label: msg`表示コンテンツ`,
     keywords: ["ひょうじ", "こんてんつ", "年齢制限", "ねんれい", "display"],
     items: [
       {
-        ja: "R18作品を見られるようにする（18歳以上）",
-        en: "Allow R18 works (18+)",
+        label: msg({
+          message: `R18作品を見られるようにする（18歳以上）`,
+          context: "Allow R18 works (18+)",
+        }),
         keywords: [
           "R18",
           "成人向け",
@@ -362,18 +339,18 @@ const PAGES: Page[] = [
         ],
       },
       {
-        ja: "R15作品を表示する",
-        en: "Show R15 works",
+        label: msg`R15作品を表示する`,
         keywords: ["R15", "R-15"],
       },
       {
-        ja: "R18G作品を表示する",
-        en: "Show R18G works",
+        label: msg`R18G作品を表示する`,
         keywords: ["R18G", "グロ", "ぐろ", "gore"],
       },
       {
-        ja: "ヘッダーに「全年齢／R18」の切り替えを表示する",
-        en: "Show the All ages / R18 switch in the header",
+        label: msg({
+          message: `ヘッダーに「全年齢／R18」の切り替えを表示する`,
+          context: "Show the All ages / R18 switch in the header",
+        }),
         keywords: [
           "ぜんねんれい",
           "切り替え",
@@ -386,8 +363,7 @@ const PAGES: Page[] = [
   },
   {
     href: "/settings/oshi-display",
-    ja: "推しの表示",
-    en: "Oshi display",
+    label: msg`推しの表示`,
     keywords: [
       "推し表示設定",
       "推しの表示設定",
@@ -400,8 +376,7 @@ const PAGES: Page[] = [
     ],
     items: [
       {
-        ja: "推し・推しランキングを表示しない",
-        en: "Hide Oshi and Oshi rankings",
+        label: msg`推し・推しランキングを表示しない`,
         keywords: [
           "推しを表示しない",
           "推しを非表示",
@@ -433,32 +408,27 @@ const PAGES: Page[] = [
   },
   {
     href: "/settings/color",
-    ja: "カラーテーマ",
-    en: "Color Theme",
+    label: msg`カラーテーマ`,
     keywords: ["からー", "色", "いろ", "テーマ", "theme", "color", "colour"],
     items: [
       {
-        ja: "ダークモード",
-        en: "Dark mode",
+        label: msg`ダークモード`,
         keywords: ["だーく", "黒", "くろ", "暗い", "くらい", "夜", "dark"],
       },
       {
-        ja: "ライトモード",
-        en: "Light mode",
+        label: msg`ライトモード`,
         keywords: ["らいと", "白", "しろ", "明るい", "あかるい", "light"],
       },
     ],
   },
   {
     href: "/settings/followed/tags",
-    ja: "お気に入りタグ",
-    en: "Followed Tags",
+    label: msg({ message: `お気に入りタグ`, context: "Followed Tags" }),
     keywords: ["おきにいり", "たぐ", "フォロー", "follow", "favorite", "tag"],
   },
   {
     href: "/settings/muted/users",
-    ja: "ユーザミュート",
-    en: "Muted Users",
+    label: msg`ユーザミュート`,
     keywords: [
       "ゆーざー",
       "ユーザー",
@@ -471,8 +441,7 @@ const PAGES: Page[] = [
   },
   {
     href: "/settings/blocked/users",
-    ja: "ユーザブロック",
-    en: "Blocked Users",
+    label: msg`ユーザブロック`,
     keywords: [
       "ゆーざー",
       "ユーザー",
@@ -485,39 +454,34 @@ const PAGES: Page[] = [
   },
   {
     href: "/settings/muted/tags",
-    ja: "タグミュート",
-    en: "Muted Tags",
+    label: msg`タグミュート`,
     keywords: ["たぐ", "みゅーと", "非表示", "ひひょうじ", "mute", "tag"],
   },
   {
     href: "/settings/sticker",
-    ja: "スタンプ",
-    en: "Stickers",
+    label: msg({ message: `スタンプ`, context: "Stickers" }),
     keywords: ["すたんぷ", "ステッカー", "sticker", "stamp"],
     items: [
       {
-        ja: "デフォルトのスタンプを表示しない",
-        en: "Hide default stickers",
+        label: msg`デフォルトのスタンプを表示しない`,
         keywords: ["でふぉると", "既定", "きてい", "default"],
       },
     ],
   },
   {
     href: "/models/library?section=mine",
-    ja: "自分のモデル",
-    en: "My Models",
+    label: msg`自分のモデル`,
     keywords: ["じぶん", "もでる", "LoRA", "ろら", "model"],
   },
 ]
 
 export const SETTINGS_SEARCH_ENTRIES: SettingsSearchEntry[] = PAGES.flatMap(
   (page) => [
-    { href: page.href, ja: page.ja, en: page.en, keywords: page.keywords },
+    { href: page.href, label: page.label, keywords: page.keywords },
     ...(page.items ?? []).map((item) => ({
       ...item,
-      href: page.itemHrefs?.[item.ja] ?? page.href,
-      pageJa: page.ja,
-      pageEn: page.en,
+      href: page.itemHrefs?.[item.label.message ?? ""] ?? page.href,
+      page: page.label,
     })),
   ],
 )
@@ -533,12 +497,21 @@ export const normalizeSettingsSearchText = (value: string) =>
     // 長音も外す（「ユーザ」と「ユーザー」を同じにする）
     .replace(/[\s・･\-‐ー〜~_（）()「」『』【】／/、。,.!?！？&＆]/g, "")
 
-const scoreEntry = (entry: SettingsSearchEntry, terms: string[]): number => {
-  const titles = [entry.ja, entry.en].map(normalizeSettingsSearchText)
+/** 元の日本語と、画面の言語の文（どちらでも見つかるように） */
+const toSearchTexts = (i18n: I18n, text: MessageDescriptor | undefined) =>
+  text === undefined ? [] : [text.message ?? "", i18n._(text)]
+
+const scoreEntry = (
+  entry: SettingsSearchEntry,
+  terms: string[],
+  i18n: I18n,
+): number => {
+  const titles = toSearchTexts(i18n, entry.label).map(
+    normalizeSettingsSearchText,
+  )
   const others = [
     ...(entry.keywords ?? []),
-    entry.pageJa ?? "",
-    entry.pageEn ?? "",
+    ...toSearchTexts(i18n, entry.page),
   ].map(normalizeSettingsSearchText)
   let score = 0
   for (const term of terms) {
@@ -558,12 +531,13 @@ const scoreEntry = (entry: SettingsSearchEntry, terms: string[]): number => {
     }
   }
   // 同じくらいならページを先に
-  return entry.pageJa === undefined ? score + 1 : score
+  return entry.page === undefined ? score + 1 : score
 }
 
 /** 検索する（空白区切りの語をすべて含むもの、よく当たる順） */
 export const searchSettings = (
   query: string,
+  i18n: I18n,
   entries: SettingsSearchEntry[] = SETTINGS_SEARCH_ENTRIES,
 ): SettingsSearchEntry[] => {
   const terms = query
@@ -573,7 +547,11 @@ export const searchSettings = (
     .filter((term) => term !== "")
   if (terms.length === 0) return []
   return entries
-    .map((entry, index) => ({ entry, index, score: scoreEntry(entry, terms) }))
+    .map((entry, index) => ({
+      entry,
+      index,
+      score: scoreEntry(entry, terms, i18n),
+    }))
     .filter((item) => item.score > 0)
     .sort((a, b) => b.score - a.score || a.index - b.index)
     .map((item) => item.entry)

@@ -12,8 +12,6 @@ import {
   PICTOR_RUN_STAGES,
   toPictorRunStageFile,
 } from "~/components/pictor-run/pictor-run-stages"
-import { useLocale } from "~/hooks/use-locale"
-import { DEFAULT_LOCALE } from "~/lib/i18n/locales"
 import { Link } from "~/lib/app/locale-router"
 import { PictorChanReveal } from "~/routes/($lang)._main.pictor-chan._index/components/pictor-chan-reveal"
 
@@ -31,8 +29,7 @@ type Props = Readonly<{
  * ミニゲーム「ぴくたーちゃんラン」の紹介（15 ステージの景色が流れる）
  */
 export function PictorChanGameSection(props: Props): React.ReactNode {
-  const locale = useLocale()
-  const { t: tl } = useLingui()
+  const { t: tl, i18n } = useLingui()
 
   const features: { icon: React.ReactNode; title: string; text: string }[] = [
     {
@@ -116,7 +113,7 @@ export function PictorChanGameSection(props: Props): React.ReactNode {
                   <span className="mr-2 text-amber-300">
                     {String((index % stages.length) + 1).padStart(2, "0")}
                   </span>
-                  {locale === DEFAULT_LOCALE ? stage.ja : stage.en}
+                  {i18n._(stage.name)}
                 </figcaption>
               </figure>
             ))}

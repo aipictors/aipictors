@@ -3,6 +3,9 @@
  * 画面（three.js を読み込まない側）からも使うので、ステージの作りとは別のファイルにしている
  */
 
+import type { MessageDescriptor } from "@lingui/core"
+import { msg } from "@lingui/core/macro"
+
 /** 1 つのステージの長さ（m） */
 export const PICTOR_RUN_STAGE_LENGTH = 80
 
@@ -12,24 +15,23 @@ export const PICTOR_RUN_STAGE_LENGTH = 80
  */
 export const PICTOR_RUN_STAGES: readonly {
   id: number
-  ja: string
-  en: string
+  name: MessageDescriptor
 }[] = [
-  { id: 1, ja: "はじまりの草原", en: "Meadow of Beginnings" },
-  { id: 14, ja: "じゃがいも畑", en: "Potato Field" },
-  { id: 2, ja: "さくら並木", en: "Cherry Blossom Lane" },
-  { id: 3, ja: "まぶしい海辺", en: "Sunny Beach" },
-  { id: 4, ja: "夕やけの砂漠", en: "Sunset Desert" },
-  { id: 5, ja: "きのこの森", en: "Mushroom Forest" },
-  { id: 6, ja: "雪の村", en: "Snow Village" },
-  { id: 7, ja: "夜のネオン街", en: "Neon City" },
-  { id: 15, ja: "デジタルワールド", en: "Digital World" },
-  { id: 8, ja: "おかしの国", en: "Candy Land" },
-  { id: 9, ja: "紅葉の里", en: "Autumn Village" },
-  { id: 10, ja: "海の底", en: "Under the Sea" },
-  { id: 11, ja: "溶岩の火山", en: "Lava Volcano" },
-  { id: 12, ja: "星の世界", en: "Starry Space" },
-  { id: 13, ja: "空の美術館", en: "Sky Gallery" },
+  { id: 1, name: msg`はじまりの草原` },
+  { id: 14, name: msg`じゃがいも畑` },
+  { id: 2, name: msg`さくら並木` },
+  { id: 3, name: msg`まぶしい海辺` },
+  { id: 4, name: msg`夕やけの砂漠` },
+  { id: 5, name: msg`きのこの森` },
+  { id: 6, name: msg`雪の村` },
+  { id: 7, name: msg`夜のネオン街` },
+  { id: 15, name: msg`デジタルワールド` },
+  { id: 8, name: msg`おかしの国` },
+  { id: 9, name: msg`紅葉の里` },
+  { id: 10, name: msg`海の底` },
+  { id: 11, name: msg`溶岩の火山` },
+  { id: 12, name: msg`星の世界` },
+  { id: 13, name: msg`空の美術館` },
 ]
 
 /** ステージの絵のファイル名に付ける番号（2 けた） */

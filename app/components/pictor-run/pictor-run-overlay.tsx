@@ -72,7 +72,6 @@ import {
 } from "~/components/pictor-run/pictor-run-wardrobe"
 import { AuthContext } from "~/contexts/auth-context"
 import { requestAchievementCheck } from "~/lib/achievements/achievement-ui"
-import { DEFAULT_LOCALE } from "~/lib/i18n/locales"
 import { cn } from "~/lib/utils"
 
 type Props = Readonly<{
@@ -1217,8 +1216,7 @@ export default function PictorRunOverlay(props: Props): React.ReactNode {
 
   /** ステージの名前（見ている人の言語で） */
   const toStageNameText = (index: number) => {
-    const item = toPictorRunStageName(index)
-    return i18n.locale === DEFAULT_LOCALE ? item.ja : item.en
+    return i18n._(toPictorRunStageName(index).name)
   }
   const stageName = toStageNameText(stage)
   const stageNumber = stage + 1
@@ -2214,7 +2212,7 @@ export default function PictorRunOverlay(props: Props): React.ReactNode {
               <div aria-hidden="true" className="flex items-center gap-1">
                 {PICTOR_RUN_STAGES.map((item, index) => (
                   <span
-                    key={item.en}
+                    key={item.id}
                     className={cn(
                       "rounded-full",
                       index === stage % PICTOR_RUN_STAGES.length

@@ -159,7 +159,7 @@ export default function RequestPlansPage() {
               className={appPillTabClassName(category === value)}
               onClick={() => setParam("category", value)}
             >
-              {planCategoryLabel(value, t.isEnglish)}
+              {planCategoryLabel(value, i18n)}
             </button>
           ))}
         </div>

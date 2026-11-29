@@ -10,13 +10,15 @@ import {
   RankingPodium,
 } from "~/components/ranking/ranking-awards-view"
 import { Skeleton } from "~/components/ui/skeleton"
-import { DEFAULT_LOCALE } from "~/lib/i18n/locales"
+import { useLocale } from "~/hooks/use-locale"
 import { Link } from "~/lib/app/locale-router"
+import { DEFAULT_LOCALE } from "~/lib/i18n/locales"
 import { cn } from "~/lib/utils"
 import type {
   HomeRankingPeriod,
   HomeRankingResponse,
 } from "~/routes/api.home-rankings/route"
+import { toCalendarDateText } from "~/utils/to-calendar-date-text"
 
 const PERIODS: HomeRankingPeriod[] = ["daily", "weekly", "monthly"]
 
@@ -36,6 +38,7 @@ export function HomeRankingTabContent(props: {
   isSensitive?: boolean
 }) {
   const { t: tl, i18n } = useLingui()
+  const locale = useLocale()
   const loadedRankings = props.isSensitive
     ? loadedRankingsByRating.r18
     : loadedRankingsByRating.all
@@ -77,13 +80,14 @@ export function HomeRankingTabContent(props: {
   }
 
   const periodTitle = (ranking: HomeRankingResponse) => {
-    if (ranking.day !== undefined) {
-      return `${ranking.month}月${ranking.day}日`
+    const { year, month, day, weekIndex } = ranking
+    if (day !== undefined) {
+      return toCalendarDateText(locale, { month, day })
     }
-    if (ranking.weekIndex !== undefined) {
-      return `${ranking.month}月 第${ranking.weekIndex}週`
+    if (weekIndex !== undefined) {
+      const monthText = toCalendarDateText(locale, { month })
+      return tl`${monthText} 第${weekIndex}週`
     }
-    const { year, month } = ranking
     return tl`${year}年${month}月`
   }
 

@@ -1,4 +1,3 @@
-import { loaderClient } from "~/lib/loader-client"
 import type {
   HeadersFunction,
   LoaderFunctionArgs,
@@ -7,11 +6,12 @@ import type {
 import { useLoaderData } from "@remix-run/react"
 import { graphql } from "gql.tada"
 import { PhotoAlbumWorkFragment } from "~/components/responsive-photo-works-album"
-import { ThemeWorkFragment } from "~/routes/($lang)._main.themes.$year.$month.$day._index/components/theme-article"
-import { getJstDate } from "~/utils/jst-date"
-import { SensitiveThemeContainer } from "~/routes/($lang)._main.themes._index/components/sensitive-theme-container"
 import { config, META } from "~/config"
+import { loaderClient } from "~/lib/loader-client"
+import { SensitiveThemeContainer } from "~/routes/($lang)._main.themes._index/components/sensitive-theme-container"
+import { ThemeWorkFragment } from "~/routes/($lang)._main.themes.$year.$month.$day._index/components/theme-article"
 import { createSensitiveMeta } from "~/utils/create-sensitive-meta"
+import { getJstDate } from "~/utils/jst-date"
 import { toListWorks } from "~/utils/to-list-works"
 
 export async function loader(props: LoaderFunctionArgs) {
@@ -168,7 +168,11 @@ export async function loader(props: LoaderFunctionArgs) {
 }
 
 export const meta: MetaFunction = (props) => {
-  return createSensitiveMeta(META.SENSITIVE_THEMES, undefined, props.params.lang)
+  return createSensitiveMeta(
+    META.SENSITIVE_THEMES,
+    undefined,
+    props.params.lang,
+  )
 }
 
 export const headers: HeadersFunction = () => ({
@@ -210,6 +214,7 @@ const dailyThemesQuery = graphql(
     dailyThemes(offset: $offset, limit: $limit, where: $where) {
       id
       title
+      enTitle
       note
       dateText
       year

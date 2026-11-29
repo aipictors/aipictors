@@ -19,19 +19,24 @@ import { Button } from "~/components/ui/button"
 import { AuthContext } from "~/contexts/auth-context"
 import { useContentMode } from "~/hooks/use-content-mode"
 import { Link } from "~/lib/app/locale-router"
+import { getLinguiI18nForLang } from "~/lib/i18n/lingui"
 import { type OpenRequest, openRequestsGet } from "~/lib/open-requests-api"
 import { cn } from "~/lib/utils"
 import { HomeHeaderContentToggle } from "~/routes/($lang)._main._index/components/home-header-content-toggle"
 import { writeContentMode } from "~/utils/content-mode"
 
-export const meta: MetaFunction = () => [
-  { title: "募集リクエスト | Aipictors" },
-  {
-    name: "description",
-    content:
-      "描いてほしい絵をプレミアムコインの報酬つきで募集。誰でも画像で提案でき、採用された人に報酬が届きます。",
-  },
-]
+export const meta: MetaFunction = (props) => {
+  const i18n = getLinguiI18nForLang(props.params.lang)
+  return [
+    { title: i18n._(msg`募集リクエスト | Aipictors`) },
+    {
+      name: "description",
+      content: i18n._(
+        msg`描いてほしい絵をプレミアムコインの報酬つきで募集。誰でも画像で提案でき、採用された人に報酬が届きます。`,
+      ),
+    },
+  ]
+}
 
 const TABS = [
   { value: "open", label: msg`募集中` },

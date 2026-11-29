@@ -1,12 +1,14 @@
 import { expect, test } from "bun:test"
 import { existsSync } from "node:fs"
 import { join } from "node:path"
+import { createCatalogI18n } from "~/lib/i18n/__tests__/catalog-i18n"
 import { matchesHelpSearch, toHelpSearchTokens } from "./help-search"
 import {
   HELP_GROUPS,
   HELP_SECTIONS,
   LEGACY_TAB_TO_SECTION,
   TOP_HELP_FAQS,
+  toHelpText,
 } from "./help-sections"
 
 const PUBLIC_DIR = join(import.meta.dir, "../../../../public")
@@ -42,12 +44,14 @@ test("英語の文に日本語が混ざらず、円の金額にはドルの目�
     ...s.points,
     ...s.links.map((l) => l.label),
     ...s.faqs.flatMap((f) => [f.q, f.a]),
-    ...s.panels.flatMap((p) => [p.caption, ...p.bubbles]),
+    ...s.panels.flatMap((p) => [p.caption, ...p.bubbles.map((b) => b.text)]),
   ])
+  const i18n = createCatalogI18n("en")
   for (const text of texts) {
-    expect(text.en).not.toMatch(/[\p{Script=Hiragana}\p{Script=Katakana}]/u)
-    if (text.en.includes("¥")) {
-      expect(text.en).toContain("$")
+    const en = toHelpText(i18n, text)
+    expect(en).not.toMatch(/[\p{Script=Hiragana}\p{Script=Katakana}]/u)
+    if (en.includes("¥")) {
+      expect(en).toContain("$")
     }
   }
 })

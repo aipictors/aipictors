@@ -1,6 +1,6 @@
+import { useQuery } from "@apollo/client/index"
 import { msg } from "@lingui/core/macro"
 import { useLingui } from "@lingui/react/macro"
-import { useQuery } from "@apollo/client/index"
 import type { MetaFunction } from "@remix-run/cloudflare"
 import { useSearchParams } from "@remix-run/react"
 import { graphql } from "gql.tada"
@@ -84,7 +84,7 @@ export default function RequestsPage() {
     setError(null)
     requestsGet<ListData>({ op: "list", role, status })
       .then((d) => alive && setData(d))
-      .catch((e) => alive && setError(requestErrorMessage(e, t.isEnglish)))
+      .catch((e) => alive && setError(requestErrorMessage(e, i18n)))
     return () => {
       alive = false
     }
@@ -185,8 +185,7 @@ function RequestRow(props: {
   users: RequestUsers
   role: "received" | "sent"
 }) {
-  const t = useTranslation()
-  const { t: tl } = useLingui()
+  const { t: tl, i18n } = useLingui()
   const r = props.request
   const other =
     props.users[props.role === "received" ? r.requesterUserId : r.creatorUserId]
@@ -224,7 +223,7 @@ function RequestRow(props: {
         </div>
         {deadline?.at ? (
           <p className="text-muted-foreground text-xs">
-            {deadline.label}: {formatRemaining(deadline.at, t.isEnglish)}
+            {deadline.label}: {formatRemaining(deadline.at, i18n)}
           </p>
         ) : null}
       </div>

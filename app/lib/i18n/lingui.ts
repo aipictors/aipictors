@@ -1,6 +1,10 @@
 import { type I18n, type Messages, setupI18n } from "@lingui/core"
 import { compileMessage } from "@lingui/message-utils/compileMessage"
-import { DEFAULT_LOCALE, type SupportedLocale } from "~/lib/i18n/locales"
+import {
+  DEFAULT_LOCALE,
+  type SupportedLocale,
+  toLocaleFromPathPrefix,
+} from "~/lib/i18n/locales"
 
 /**
  * 画面の文言（Lingui）の言語ごとの設定。
@@ -53,3 +57,10 @@ export function getLinguiI18n(locale: SupportedLocale): I18n {
   instances.set(locale, i18n)
   return i18n
 }
+
+/**
+ * meta・loader など hook を使えないところで使う I18n。ルートの言語の接頭辞（params.lang）から決める。
+ * 訳はページを描画する前に読んでいる（entry.server.tsx・entry.client.tsx）
+ */
+export const getLinguiI18nForLang = (lang: string | undefined): I18n =>
+  getLinguiI18n(toLocaleFromPathPrefix(lang) ?? DEFAULT_LOCALE)

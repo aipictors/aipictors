@@ -1,12 +1,12 @@
-import { loaderClient } from "~/lib/loader-client"
 import type { HeadersFunction, LoaderFunctionArgs } from "@remix-run/cloudflare"
 import { useLoaderData } from "@remix-run/react"
 import { graphql } from "gql.tada"
 import { PhotoAlbumWorkFragment } from "~/components/responsive-photo-works-album"
-import { ThemeWorkFragment } from "~/routes/($lang)._main.themes.$year.$month.$day._index/components/theme-article"
-import { ThemeContainer } from "~/routes/($lang)._main.themes._index/components/theme-container"
-import { getJstDate } from "~/utils/jst-date"
 import { config } from "~/config"
+import { loaderClient } from "~/lib/loader-client"
+import { ThemeContainer } from "~/routes/($lang)._main.themes._index/components/theme-container"
+import { ThemeWorkFragment } from "~/routes/($lang)._main.themes.$year.$month.$day._index/components/theme-article"
+import { getJstDate } from "~/utils/jst-date"
 import { toListWorks } from "~/utils/to-list-works"
 
 export async function loader(props: LoaderFunctionArgs) {
@@ -199,6 +199,7 @@ const dailyThemesQuery = graphql(
     dailyThemes(offset: $offset, limit: $limit, where: $where) {
       id
       title
+      enTitle
       note
       dateText
       year

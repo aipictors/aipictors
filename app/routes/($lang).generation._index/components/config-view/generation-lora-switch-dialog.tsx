@@ -35,7 +35,7 @@ type Props = {
  * 生成の邪魔にならないよう「外して切り替える」をいちばん押しやすくし、つけたままも選べるようにする
  */
 export function GenerationLoraSwitchDialog(props: Props) {
-  const { t } = useLingui()
+  const { t, i18n } = useLingui()
   const pending = props.pending
 
   const isNoLora = pending?.family === "NONE"
@@ -59,7 +59,7 @@ export function GenerationLoraSwitchDialog(props: Props) {
             {pending &&
               (isNoLora
                 ? t`「${pending.modelName}」は LoRA に対応していないモデルです。LoRA を外して切り替えますか？`
-                : t`「${pending.modelName}」は ${loraFamilyLabel(pending.family)} のモデルです。種類の違う LoRA は生成に反映されません。LoRA を外して切り替えますか？`)}
+                : t`「${pending.modelName}」は ${i18n._(loraFamilyLabel(pending.family))} のモデルです。種類の違う LoRA は生成に反映されません。LoRA を外して切り替えますか？`)}
           </DialogDescription>
         </DialogHeader>
 

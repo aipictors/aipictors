@@ -288,15 +288,15 @@ export function MonthlyBars(props: {
   )
 }
 
-/** ja は key と title（ポップアップ）に使う */
+/** ヒートマップの行の曜日（0=日） */
 const WEEKDAYS = [
-  { ja: "日", label: msg({ message: `日`, context: "Sun" }) },
-  { ja: "月", label: msg({ message: `月`, context: "Mon" }) },
-  { ja: "火", label: msg({ message: `火`, context: "Tue" }) },
-  { ja: "水", label: msg({ message: `水`, context: "Wed" }) },
-  { ja: "木", label: msg({ message: `木`, context: "Thu" }) },
-  { ja: "金", label: msg({ message: `金`, context: "Fri" }) },
-  { ja: "土", label: msg({ message: `土`, context: "Sat" }) },
+  msg({ message: `日`, context: "Sun" }),
+  msg({ message: `月`, context: "Mon" }),
+  msg({ message: `火`, context: "Tue" }),
+  msg({ message: `水`, context: "Wed" }),
+  msg({ message: `木`, context: "Thu" }),
+  msg({ message: `金`, context: "Fri" }),
+  msg({ message: `土`, context: "Sat" }),
 ]
 
 /**
@@ -321,24 +321,29 @@ export function WeekHourHeatmap(props: { values: number[][] }) {
               {hour % 3 === 0 ? hour : ""}
             </span>
           ))}
-          {props.values.map((row, weekday) => (
-            <div key={WEEKDAYS[weekday]?.ja} className="contents">
-              <span className="pr-1 text-right text-muted-foreground text-xs leading-5">
-                {WEEKDAYS[weekday] ? i18n._(WEEKDAYS[weekday].label) : ""}
-              </span>
-              {row.map((value, hour) => (
-                <span
-                  // biome-ignore lint/suspicious/noArrayIndexKey: 時間は固定の 24 列
-                  key={hour}
-                  title={`${WEEKDAYS[weekday]?.ja} ${hour}:00 ${formatNumber(value)}`}
-                  className="h-5 rounded-sm bg-fuchsia-500"
-                  style={{
-                    opacity: 0.08 + Math.min(1, value / max) * 0.92,
-                  }}
-                />
-              ))}
-            </div>
-          ))}
+          {props.values.map((row, weekday) => {
+            const weekdayLabel = WEEKDAYS[weekday]
+              ? i18n._(WEEKDAYS[weekday])
+              : ""
+            return (
+              <div key={weekdayLabel} className="contents">
+                <span className="pr-1 text-right text-muted-foreground text-xs leading-5">
+                  {weekdayLabel}
+                </span>
+                {row.map((value, hour) => (
+                  <span
+                    // biome-ignore lint/suspicious/noArrayIndexKey: 時間は固定の 24 列
+                    key={hour}
+                    title={`${weekdayLabel} ${hour}:00 ${formatNumber(value)}`}
+                    className="h-5 rounded-sm bg-fuchsia-500"
+                    style={{
+                      opacity: 0.08 + Math.min(1, value / max) * 0.92,
+                    }}
+                  />
+                ))}
+              </div>
+            )
+          })}
         </div>
       </div>
     </div>

@@ -32,6 +32,7 @@ import { Switch } from "~/components/ui/switch"
 import { Textarea } from "~/components/ui/textarea"
 import { META } from "~/config"
 import { AuthContext } from "~/contexts/auth-context"
+import { useLocale } from "~/hooks/use-locale"
 import { useTranslation } from "~/hooks/use-translation"
 import { Link, useNavigate } from "~/lib/app/locale-router"
 import { DEFAULT_LOCALE } from "~/lib/i18n/locales"
@@ -87,6 +88,7 @@ export default function NewRequestPage() {
   const auth = useContext(AuthContext)
   const t = useTranslation()
   const { t: tl, i18n } = useLingui()
+  const locale = useLocale()
   const planId = searchParams.get("plan")
   const creatorParam = searchParams.get("creator")
   const target = planId ? `plan-${planId}` : `creator-${creatorParam ?? ""}`
@@ -145,7 +147,7 @@ export default function NewRequestPage() {
           setLoadError(tl`リクエスト先が指定されていません`)
         }
       } catch (error) {
-        if (!canceled) setLoadError(requestErrorMessage(error, t.isEnglish))
+        if (!canceled) setLoadError(requestErrorMessage(error, i18n))
       }
     }
     void load()
@@ -252,9 +254,9 @@ export default function NewRequestPage() {
   /** プレミアムコインで払うときに足りない分（購入の案内に使う） */
   const premiumShortage = balance ? Math.max(0, price - balance.premium) : 0
   const isDefaultLocale = i18n.locale === DEFAULT_LOCALE
-  const minCoinsText = formatCoins(minCoins, !isDefaultLocale)
-  const remainingText = formatCoins(payable - price, !isDefaultLocale)
-  const shortageText = formatCoins(shortage, !isDefaultLocale)
+  const minCoinsText = formatCoins(minCoins, locale)
+  const remainingText = formatCoins(payable - price, locale)
+  const shortageText = formatCoins(shortage, locale)
   const planDeliveryDays = plan?.deliveryDays ?? 0
   const planImageCount = plan?.imageCount ?? 0
   const planRevisionCount = plan?.revisionCount ?? 0
@@ -313,7 +315,7 @@ export default function NewRequestPage() {
         await reloadBalance()
         openPurchase()
       }
-      toast.error(requestErrorMessage(error, t.isEnglish))
+      toast.error(requestErrorMessage(error, i18n))
     } finally {
       setSubmitting(false)
     }
@@ -438,7 +440,7 @@ export default function NewRequestPage() {
                       "border-foreground bg-foreground text-background",
                   )}
                 >
-                  {formatCoins(n, t.isEnglish)}
+                  {formatCoins(n, locale)}
                 </button>
               ))}
           </div>
@@ -568,7 +570,7 @@ export default function NewRequestPage() {
                   ? balance.free
                   : balance.premium
             const amountText =
-              amount === null ? "" : formatCoins(amount, !isDefaultLocale)
+              amount === null ? "" : formatCoins(amount, locale)
             return (
               <button
                 key={type}

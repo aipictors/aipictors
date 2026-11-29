@@ -1,3 +1,7 @@
+import type { I18n } from "@lingui/core"
+import { msg, plural } from "@lingui/core/macro"
+import { DEFAULT_LOCALE } from "~/lib/i18n/locales"
+import { getPlanSpec } from "~/routes/($lang)._main.plus._index/utils/plan-specs"
 /**
  * 生成画像の保存期間（aipictors-api の src/lib/generation-retention.ts と同じ値）
  *
@@ -149,28 +153,20 @@ export function toRetentionLockedTaskIds(
   })
 }
 
-export function toRetentionPlanLabel(
-  plan: RetentionPlan,
-  isEnglish: boolean,
-): string {
-  const labels: Record<RetentionPlan, [string, string]> = {
-    FREE: ["無料", "Free"],
-    LITE: ["ライト", "Lite"],
-    STANDARD: ["スタンダード", "Standard"],
-    PREMIUM: ["プレミアム", "Premium"],
-  }
-  return labels[plan][isEnglish ? 1 : 0]
+export function toRetentionPlanLabel(plan: RetentionPlan, i18n: I18n): string {
+  const spec = getPlanSpec(plan)
+  return i18n.locale === DEFAULT_LOCALE ? spec.name : spec.enName
 }
 
 /** 保存期間の書き方（3か月・1年など） */
 export function toRetentionPeriodLabel(
   plan: RetentionPlan,
-  isEnglish: boolean,
+  i18n: I18n,
 ): string {
   const months = Math.round(RETENTION_DAYS[plan] / 30.4)
   if (months % 12 === 0) {
     const years = months / 12
-    return isEnglish ? `${years} year${years > 1 ? "s" : ""}` : `${years}年`
+    return i18n._(msg`${plural(years, { other: `${years}年` })}`)
   }
-  return isEnglish ? `${months} months` : `${months}か月`
+  return i18n._(msg`${months}か月`)
 }

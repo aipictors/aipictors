@@ -1,3 +1,4 @@
+import { useLingui } from "@lingui/react/macro"
 import { useQueries } from "@tanstack/react-query"
 import { useContext } from "react"
 import { officialBaseModel } from "~/components/model-library/model-library-utils"
@@ -92,6 +93,7 @@ export const pickLoraRecommendedModels = <
  * 選択中の LoRA と今のモデルの相性、LoRA に合うおすすめモデル
  */
 export function useLoraCompatibility() {
+  const { i18n } = useLingui()
   const context = useGenerationContext()
   const authContext = useContext(AuthContext)
   const userModelSelection = useUserModelSelection()
@@ -158,7 +160,7 @@ export function useLoraCompatibility() {
       name,
       displayName: name,
       family,
-      label: loraFamilyLabel(family),
+      label: i18n._(loraFamilyLabel(family)),
       baseModel: null,
       isUsable: isLoraUsableWith(family, checkpointFamily),
     }

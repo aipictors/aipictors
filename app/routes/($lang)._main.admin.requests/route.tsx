@@ -1,4 +1,5 @@
 import { gql, useQuery } from "@apollo/client/index"
+import { useLingui } from "@lingui/react/macro"
 import type { LoaderFunctionArgs, MetaFunction } from "@remix-run/cloudflare"
 import { HandCoinsIcon } from "lucide-react"
 import { useCallback, useContext, useEffect, useState } from "react"
@@ -73,6 +74,7 @@ export async function loader(_props: LoaderFunctionArgs) {
 }
 
 export default function AdminRequestsPage() {
+  const { i18n } = useLingui()
   const authContext = useContext(AuthContext)
   const { data: viewerData, loading } = useQuery(viewerQuery, {
     skip: authContext.isLoading || authContext.isNotLoggedIn,
@@ -92,7 +94,7 @@ export default function AdminRequestsPage() {
         }),
       )
     } catch (e) {
-      toast.error(requestErrorMessage(e))
+      toast.error(requestErrorMessage(e, i18n))
     }
   }, [filter])
 
@@ -232,6 +234,7 @@ export default function AdminRequestsPage() {
 }
 
 function AdminRequestDetail(props: { id: string; onChanged: () => void }) {
+  const { i18n } = useLingui()
   const [request, setRequest] = useState<CoinRequest | null>(null)
   const [users, setUsers] = useState<RequestUsers>({})
   const [reason, setReason] = useState("")
@@ -250,7 +253,7 @@ function AdminRequestDetail(props: { id: string; onChanged: () => void }) {
   }, [props.id])
 
   useEffect(() => {
-    void load().catch((e) => toast.error(requestErrorMessage(e)))
+    void load().catch((e) => toast.error(requestErrorMessage(e, i18n)))
   }, [load])
 
   const act = async (action: "cancel" | "complete") => {
@@ -264,7 +267,7 @@ function AdminRequestDetail(props: { id: string; onChanged: () => void }) {
       await load()
       props.onChanged()
     } catch (e) {
-      toast.error(requestErrorMessage(e))
+      toast.error(requestErrorMessage(e, i18n))
     } finally {
       setBusy(false)
     }

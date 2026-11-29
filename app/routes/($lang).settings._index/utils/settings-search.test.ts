@@ -1,11 +1,17 @@
 import { describe, expect, test } from "bun:test"
+import { createCatalogI18n } from "~/lib/i18n/__tests__/catalog-i18n"
+import { getLinguiI18n } from "~/lib/i18n/lingui"
 import {
   normalizeSettingsSearchText,
   searchSettings,
 } from "~/routes/($lang).settings._index/utils/settings-search"
 
-const firstHref = (query: string) => searchSettings(query)[0]?.href
-const firstJa = (query: string) => searchSettings(query)[0]?.ja
+const ja = getLinguiI18n("ja")
+const en = createCatalogI18n("en")
+/** 日本語の画面で見つからなければ英語の画面で（英語の語は英語の画面で探す） */
+const firstHref = (query: string) =>
+  (searchSettings(query, ja)[0] ?? searchSettings(query, en)[0])?.href
+const firstJa = (query: string) => searchSettings(query, ja)[0]?.label.message
 
 describe("設定の検索", () => {
   test("カタカナ・ひらがな・全角半角・大文字小文字・長音をそろえる", () => {
@@ -56,7 +62,7 @@ describe("設定の検索", () => {
   })
 
   test("言い換えでも見つかる", () => {
-    expect(searchSettings("R18").map((e) => e.href)).toContain(
+    expect(searchSettings("R18", ja).map((e) => e.href)).toContain(
       "/settings/restriction",
     )
     expect(firstHref("ブロック")).toBe("/settings/blocked/users")
@@ -69,8 +75,8 @@ describe("設定の検索", () => {
   })
 
   test("空や当たらない語は空", () => {
-    expect(searchSettings("")).toEqual([])
-    expect(searchSettings("   ")).toEqual([])
-    expect(searchSettings("zzzzz")).toEqual([])
+    expect(searchSettings("", ja)).toEqual([])
+    expect(searchSettings("   ", ja)).toEqual([])
+    expect(searchSettings("zzzzz", en)).toEqual([])
   })
 })

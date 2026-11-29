@@ -3,7 +3,7 @@ import { useSearchParams } from "@remix-run/react"
 import { useMemo, useState } from "react"
 import { AppBreadcrumbScript } from "~/components/app/app-breadcrumb-script"
 import { AppJsonLdScript } from "~/components/app/app-jsonld-script"
-import { useTranslation } from "~/hooks/use-translation"
+import { useLocale } from "~/hooks/use-locale"
 import { Link } from "~/lib/app/locale-router"
 import {
   createHelpBreadcrumb,
@@ -20,7 +20,11 @@ import {
   matchesHelpSearch,
   toHelpSearchTokens,
 } from "~/routes/($lang)._main.help._index/components/help-search"
-import { HELP_SECTIONS } from "~/routes/($lang)._main.help._index/components/help-sections"
+import {
+  HELP_SECTIONS,
+  toHelpSearchTexts,
+  toHelpText,
+} from "~/routes/($lang)._main.help._index/components/help-sections"
 
 const ALL_FAQS = HELP_SECTIONS.flatMap((section) => section.faqs)
 
@@ -28,8 +32,8 @@ const ALL_FAQS = HELP_SECTIONS.flatMap((section) => section.faqs)
  * よくある質問の一覧（/help/faq）。数字の早見表と、章ごとの質問。検索欄で絞り込む（?q= でも開ける）
  */
 export function HelpFaqPage() {
-  const t = useTranslation()
-  const { t: tl } = useLingui()
+  const { t: tl, i18n } = useLingui()
+  const locale = useLocale()
   const [searchParams] = useSearchParams()
   const [query, setQuery] = useState(searchParams.get("q") ?? "")
   const tokens = useMemo(() => toHelpSearchTokens(query), [query])
@@ -37,7 +41,7 @@ export function HelpFaqPage() {
   const groups = HELP_SECTIONS.map((section) => ({
     section,
     faqs: section.faqs.filter((faq) =>
-      matchesHelpSearch(tokens, [faq.q.ja, faq.q.en, faq.a.ja, faq.a.en]),
+      matchesHelpSearch(tokens, toHelpSearchTexts(i18n, [faq.q, faq.a])),
     ),
   })).filter((group) => group.faqs.length > 0)
   const matchedCount = groups.reduce((sum, group) => sum + group.faqs.length, 0)
@@ -45,12 +49,12 @@ export function HelpFaqPage() {
   return (
     <div className="container mx-auto max-w-5xl space-y-8 px-3 py-6 sm:px-6 sm:py-8">
       <AppBreadcrumbScript
-        breadcrumb={createHelpBreadcrumb(t.isEnglish, [
+        breadcrumb={createHelpBreadcrumb(locale, [
           { name: tl`使い方ガイド`, path: "/help" },
           { name: tl`よくある質問`, path: "/help/faq" },
         ])}
       />
-      <AppJsonLdScript jsonLd={createHelpFaqJsonLd(t.isEnglish, ALL_FAQS)} />
+      <AppJsonLdScript jsonLd={createHelpFaqJsonLd(i18n, ALL_FAQS)} />
 
       <HelpBreadcrumbNav items={[{ label: tl`よくある質問` }]} />
 
@@ -87,7 +91,7 @@ export function HelpFaqPage() {
               href={`#faq-${section.id}`}
               className="rounded-full border bg-card px-3 py-1 text-sm hover:bg-muted"
             >
-              {section.emoji} {t(section.title.ja, section.title.en)}
+              {section.emoji} {toHelpText(i18n, section.title)}
             </a>
           ))}
         </nav>
@@ -116,7 +120,7 @@ export function HelpFaqPage() {
               className="flex items-center gap-2 font-bold text-xl"
             >
               <span aria-hidden>{section.emoji}</span>
-              {t(section.title.ja, section.title.en)}
+              {toHelpText(i18n, section.title)}
             </h2>
             <Link
               to={helpSectionPath(section)}
@@ -128,7 +132,7 @@ export function HelpFaqPage() {
           <div className="divide-y rounded-2xl border bg-card">
             {faqs.map((faq) => (
               <HelpFaqItem
-                key={faq.q.ja}
+                key={faq.q.message}
                 faq={faq}
                 isOpen={tokens.length > 0}
               />

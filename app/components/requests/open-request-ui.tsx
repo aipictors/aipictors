@@ -1,3 +1,4 @@
+import { useLingui } from "@lingui/react/macro"
 import { Clock, Images, MessageSquareText, Trophy } from "lucide-react"
 import {
   CoinPrice,
@@ -5,7 +6,6 @@ import {
   RequestUserChip,
 } from "~/components/requests/request-ui"
 import { useAutoTranslation } from "~/hooks/use-auto-translation"
-import { useTranslation } from "~/hooks/use-translation"
 import { Link } from "~/lib/app/locale-router"
 import {
   isOpenRequestAwarded,
@@ -22,7 +22,7 @@ export function OpenRequestStatusBadge(props: {
   status: OpenRequestStatus
   className?: string
 }) {
-  const t = useTranslation()
+  const { i18n } = useLingui()
   const color =
     props.status === "OPEN"
       ? "bg-amber-100 text-amber-800 dark:bg-amber-500/20 dark:text-amber-300"
@@ -38,7 +38,7 @@ export function OpenRequestStatusBadge(props: {
       )}
     >
       {isOpenRequestAwarded(props.status) && <Trophy className="size-3" />}
-      {openRequestStatusLabel(props.status, t.isEnglish)}
+      {openRequestStatusLabel(props.status, i18n)}
     </span>
   )
 }
@@ -48,7 +48,7 @@ export function OpenRequestCard(props: {
   request: OpenRequest
   user?: RequestUser | null
 }) {
-  const t = useTranslation()
+  const { i18n } = useLingui()
   const { request } = props
   const title = useAutoTranslation(request.title).text
   const images = request.previewImageUrls ?? []
@@ -103,7 +103,7 @@ export function OpenRequestCard(props: {
             {request.status === "OPEN" && (
               <span className="inline-flex items-center gap-0.5">
                 <Clock className="size-3.5" />
-                {formatRemaining(request.deadlineAt, t.isEnglish)}
+                {formatRemaining(request.deadlineAt, i18n)}
               </span>
             )}
           </span>

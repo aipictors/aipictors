@@ -24,6 +24,7 @@ import { Switch } from "~/components/ui/switch"
 import { Textarea } from "~/components/ui/textarea"
 import { config, META } from "~/config"
 import { AuthContext } from "~/contexts/auth-context"
+import { useLocale } from "~/hooks/use-locale"
 import { useTranslation } from "~/hooks/use-translation"
 import { Link } from "~/lib/app/locale-router"
 import {
@@ -111,7 +112,7 @@ const toDraft = (plan: RequestPlan): PlanDraft => ({
 export default function MyRequestPlansPage() {
   const auth = useContext(AuthContext)
   const t = useTranslation()
-  const { t: tl } = useLingui()
+  const { t: tl, i18n } = useLingui()
   const [profile, setProfile] = useState<CreatorRequestProfile | null>(null)
   const [draft, setDraft] = useState<PlanDraft | null>(null)
   const [searchParams, setSearchParams] = useSearchParams()
@@ -126,7 +127,7 @@ export default function MyRequestPlansPage() {
         }),
       )
     } catch (e) {
-      toast.error(requestErrorMessage(e, t.isEnglish))
+      toast.error(requestErrorMessage(e, i18n))
     }
   }, [auth.userId, t.isEnglish])
 
@@ -279,8 +280,7 @@ function PlanRow(props: {
   onChanged: () => void
 }) {
   const { plan } = props
-  const t = useTranslation()
-  const { t: tl } = useLingui()
+  const { t: tl, i18n } = useLingui()
   const [busy, setBusy] = useState(false)
   const save = async (patch: Partial<PlanDraft>, message: string) => {
     setBusy(true)
@@ -289,7 +289,7 @@ function PlanRow(props: {
       toast.success(message)
       props.onChanged()
     } catch (e) {
-      toast.error(requestErrorMessage(e, t.isEnglish))
+      toast.error(requestErrorMessage(e, i18n))
     } finally {
       setBusy(false)
     }
@@ -307,7 +307,7 @@ function PlanRow(props: {
       toast.success(tl`削除しました`)
       props.onChanged()
     } catch (e) {
-      toast.error(requestErrorMessage(e, t.isEnglish))
+      toast.error(requestErrorMessage(e, i18n))
     } finally {
       setBusy(false)
     }
@@ -346,7 +346,7 @@ function PlanRow(props: {
               context: "{0}-day delivery",
             })}
           </span>
-          <span>{planCategoryLabel(plan.category, t.isEnglish)}</span>
+          <span>{planCategoryLabel(plan.category, i18n)}</span>
           {hidden ? (
             <span>{tl({ message: `非公開`, context: "Hidden" })}</span>
           ) : plan.isAccepting ? (
@@ -459,8 +459,8 @@ function PlanEditor(props: {
   onClose: () => void
   onSaved: () => void
 }) {
-  const t = useTranslation()
-  const { t: tl } = useLingui()
+  const { t: tl, i18n } = useLingui()
+  const locale = useLocale()
   const [d, setD] = useState<PlanDraft>(props.draft)
   const [saving, setSaving] = useState(false)
   // 書きかけの内容があるかどうか（開いたときの内容と比べる）
@@ -492,7 +492,7 @@ function PlanEditor(props: {
       )
       props.onSaved()
     } catch (e) {
-      toast.error(requestErrorMessage(e, t.isEnglish))
+      toast.error(requestErrorMessage(e, i18n))
     } finally {
       setSaving(false)
     }
@@ -542,7 +542,7 @@ function PlanEditor(props: {
                       : "text-muted-foreground",
                   )}
                 >
-                  {planCategoryLabel(value, t.isEnglish)}
+                  {planCategoryLabel(value, i18n)}
                 </button>
               ))}
             </div>
@@ -612,7 +612,7 @@ function PlanEditor(props: {
             {tl`完了で受け取る分:`}{" "}
             <b>
               {Number.isFinite(receive) && receive > 0
-                ? formatCoins(receive, t.isEnglish)
+                ? formatCoins(receive, locale)
                 : "-"}
             </b>{" "}
             {tl`コイン相当（手数料 10% を引いた分）`}
@@ -682,8 +682,7 @@ function FreeRequestSettings(props: {
   settings: RequestSettings
   onSaved: () => void
 }) {
-  const t = useTranslation()
-  const { t: tl } = useLingui()
+  const { t: tl, i18n } = useLingui()
   const [s, setS] = useState(props.settings)
   const [saving, setSaving] = useState(false)
   useEffect(() => setS(props.settings), [props.settings])
@@ -694,7 +693,7 @@ function FreeRequestSettings(props: {
       toast.success(tl({ message: `保存しました`, context: "Saved" }))
       props.onSaved()
     } catch (e) {
-      toast.error(requestErrorMessage(e, t.isEnglish))
+      toast.error(requestErrorMessage(e, i18n))
     } finally {
       setSaving(false)
     }

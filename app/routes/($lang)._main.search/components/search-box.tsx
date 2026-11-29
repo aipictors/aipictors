@@ -1,5 +1,5 @@
-import { useLingui } from "@lingui/react/macro"
 import { useQuery } from "@apollo/client/index"
+import { useLingui } from "@lingui/react/macro"
 import {
   ArrowUpLeftIcon,
   HashIcon,
@@ -304,7 +304,11 @@ export function SearchBox(props: Props) {
                     <SearchIcon className="size-5" />
                   </span>
                   <span className="min-w-0 truncate text-[15px]">
-                    <span className="font-extrabold">「{text}」</span>
+                    <span className="font-extrabold">
+                      {i18n.locale === DEFAULT_LOCALE
+                        ? `「${text}」`
+                        : `"${text}"`}
+                    </span>
                     {i18n.locale === DEFAULT_LOCALE ? " で検索" : ""}
                   </span>
                 </button>

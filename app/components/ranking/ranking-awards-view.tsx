@@ -116,6 +116,8 @@ function PodiumCard(props: {
   isHidden?: boolean
 }) {
   const t = useTranslation()
+  const { t: tl } = useLingui()
+  const { rank } = props
   const work = props.item.work
   if (!work) return <div />
   const style = RANK_MEDAL_STYLES[props.rank]
@@ -169,7 +171,7 @@ function PodiumCard(props: {
       <Link
         to={`/posts/${work.id}`}
         className="absolute inset-0 z-0"
-        aria-label={`${props.rank}位 ${title}`}
+        aria-label={tl`${rank}位 ${title}`}
       />
       <RankCrown
         rank={props.rank}
@@ -286,6 +288,8 @@ function RankingListItem(props: {
   isHidden?: boolean
 }) {
   const t = useTranslation()
+  const { t: tl } = useLingui()
+  const { rank } = props
   const work = props.item.work
   if (!work) return null
   const title = t.workTitle(work.title, work.enTitle)
@@ -310,7 +314,7 @@ function RankingListItem(props: {
       <Link
         to={`/posts/${work.id}`}
         className="absolute inset-0 z-0 rounded-2xl"
-        aria-label={`${props.rank}位 ${title}`}
+        aria-label={tl`${rank}位 ${title}`}
       />
       {/* スマホ: 左の大きな番号 */}
       <span

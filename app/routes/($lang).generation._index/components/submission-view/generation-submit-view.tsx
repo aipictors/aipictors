@@ -1,10 +1,10 @@
-import { useLingui } from "@lingui/react/macro"
 import {
   useApolloClient,
   useMutation,
   useQuery,
   useSuspenseQuery,
 } from "@apollo/client/index"
+import { useLingui } from "@lingui/react/macro"
 import { useSearchParams } from "@remix-run/react"
 import { useContext, useEffect, useState } from "react"
 import { toast } from "sonner"
@@ -204,7 +204,7 @@ export function GenerationSubmissionView(props: Props) {
   const onSignTerms = async () => {
     try {
       await signTerms({ variables: { input: { version: 1 } } })
-      toast("画像生成の利用規約に同意しました")
+      toast(tl`画像生成の利用規約に同意しました`)
       window.location.reload()
     } catch (error) {
       if (error instanceof Error) {
@@ -244,7 +244,7 @@ export function GenerationSubmissionView(props: Props) {
     const generationParamsJson = JSON.stringify(generationParams)
     if (beforeGenerationParams === generationParamsJson) {
       toast(
-        "前回と同じ生成条件での連続生成はできません。Seedを変更してください。",
+        tl`前回と同じ生成条件での連続生成はできません。Seedを変更してください。`,
       )
       return true
     }
@@ -271,7 +271,7 @@ export function GenerationSubmissionView(props: Props) {
         source: "GenerationSubmit",
         message: "Viewer token missing for ControlNet upload",
       })
-      toast("認証エラーが発生しました。ログインし直してください。")
+      toast(tl`認証エラーが発生しました。ログインし直してください。`)
       return null
     }
 
@@ -319,7 +319,7 @@ export function GenerationSubmissionView(props: Props) {
     })
 
     if (generationMaintenance.enabled) {
-      toast("画像生成はメンテナンス中です")
+      toast(tl`画像生成はメンテナンス中です`)
       return
     }
 
@@ -355,7 +355,7 @@ export function GenerationSubmissionView(props: Props) {
       })
       await refetchPass()
       if (!pass?.viewer?.currentPass?.type) {
-        toast("本人確認が完了していません。本人確認を完了してください。")
+        toast(tl`本人確認が完了していません。本人確認を完了してください。`)
         openVerificationModal()
         return
       }
@@ -393,13 +393,17 @@ export function GenerationSubmissionView(props: Props) {
     if (submitBlock !== null) {
       logWarn({ source: "GenerationSubmit", ...submitBlock.log })
       if (submitBlock.planGate) {
-        openGenerationPlanUpgrade(submitBlock.planGate)
+        openGenerationPlanUpgrade({
+          ...submitBlock.planGate,
+          title: i18n._(submitBlock.planGate.title),
+          description: i18n._(submitBlock.planGate.description),
+        })
         return
       }
       if (submitBlock.isTopCenterOnMobile && !isDesktop) {
-        toast(submitBlock.toast, { position: "top-center" })
+        toast(i18n._(submitBlock.toast), { position: "top-center" })
       } else {
-        toast(submitBlock.toast)
+        toast(i18n._(submitBlock.toast))
       }
       return
     }
@@ -426,7 +430,7 @@ export function GenerationSubmissionView(props: Props) {
         source: "GenerationSubmit",
         message: "Blocked: model not found",
       })
-      toast("モデルが見つかりません、再度モデルを選択しなおしてください。")
+      toast(tl`モデルが見つかりません、再度モデルを選択しなおしてください。`)
       return
     }
 
@@ -439,7 +443,7 @@ export function GenerationSubmissionView(props: Props) {
         message: "Blocked: flux.1 requires STANDARD+",
         details: { model: model.name },
       })
-      toast("flux.1は、STANDARD以上のプランで生成可能です。")
+      toast(tl`flux.1は、STANDARD以上のプランで生成可能です。`)
       return
     }
 
@@ -559,7 +563,7 @@ export function GenerationSubmissionView(props: Props) {
               source: "GenerationSubmit",
               message: "Viewer token missing for IMG2IMG upload",
             })
-            toast("認証エラーが発生しました。ログインし直してください。")
+            toast(tl`認証エラーが発生しました。ログインし直してください。`)
             return ""
           }
 
@@ -768,7 +772,7 @@ export function GenerationSubmissionView(props: Props) {
             source: "GenerationSubmit",
             message: "Missing user nanoid after tasks",
           })
-          toast("画面更新して再度お試し下さい。")
+          toast(tl`画面更新して再度お試し下さい。`)
           return
         }
       },

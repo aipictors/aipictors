@@ -158,7 +158,7 @@ function UserLoraItem(
  * 生成画面の LoRA 欄（選択中の LoRA とウェイト、ライブラリから追加）
  */
 export function GenerationLoraSection() {
-  const { t } = useLingui()
+  const { t, i18n } = useLingui()
   const context = useGenerationContext()
   const library = useModelLibraryLauncher()
   const compat = useLoraCompatibility()
@@ -198,7 +198,7 @@ export function GenerationLoraSection() {
           {compat.checkpointFamily === "NONE"
             ? t`今のモデルは LoRA に対応していません`
             : compat.checkpointFamily !== null
-              ? t`画風やキャラクターを足せます（今のモデルには ${loraFamilyLabel(compat.checkpointFamily)} 用の LoRA が効きます）`
+              ? t`画風やキャラクターを足せます（今のモデルには ${i18n._(loraFamilyLabel(compat.checkpointFamily))} 用の LoRA が効きます）`
               : t`画風やキャラクターを足せます`}
         </p>
       ) : (
@@ -263,7 +263,7 @@ export function GenerationLoraSection() {
 function LoraCompatPanel(props: {
   compat: ReturnType<typeof useLoraCompatibility>
 }) {
-  const { t: tl } = useLingui()
+  const { t: tl, i18n } = useLingui()
   const context = useGenerationContext()
   const library = useModelLibraryLauncher()
   const [isExpanded, setIsExpanded] = useState(false)
@@ -298,7 +298,7 @@ function LoraCompatPanel(props: {
       .map((lora) => `「${lora.displayName}」`)
       .join("")
     const target = compat.targetFamily
-      ? loraFamilyLabel(compat.targetFamily)
+      ? i18n._(loraFamilyLabel(compat.targetFamily))
       : null
     const targetName = target ?? tl`別の種類`
     const { checkpointName } = compat

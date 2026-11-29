@@ -1,11 +1,12 @@
 import { useLingui } from "@lingui/react/macro"
-import { Button } from "~/components/ui/button"
-import { createCalendarCells } from "~/routes/($lang)._main.themes._index/utils/create-calendar-cells"
-import { Link } from "~/lib/app/locale-router"
 import { type FragmentOf, graphql } from "gql.tada"
 import { ChevronLeftIcon, ChevronRightIcon, LockIcon } from "lucide-react"
-import { cn } from "~/lib/utils"
 import { Avatar, AvatarFallback, AvatarImage } from "~/components/ui/avatar"
+import { Button } from "~/components/ui/button"
+import { useContentText } from "~/hooks/use-translation"
+import { Link } from "~/lib/app/locale-router"
+import { cn } from "~/lib/utils"
+import { createCalendarCells } from "~/routes/($lang)._main.themes._index/utils/create-calendar-cells"
 import { getJstDate } from "~/utils/jst-date"
 import { getRenderNow } from "~/utils/render-now"
 
@@ -22,6 +23,7 @@ type Props = {
  */
 export function ThemeList(props: Props) {
   const { t } = useLingui()
+  const content = useContentText()
 
   const basePath = props.basePath ?? "/themes"
 
@@ -112,7 +114,8 @@ export function ThemeList(props: Props) {
             !isFuture && !props.isSensitive
               ? (theme?.firstWork?.smallThumbnailImageURL ?? null)
               : null
-          const title = isHidden ? null : (theme?.title ?? null)
+          const title =
+            isHidden || !theme ? null : content.tag(theme.title, theme.enTitle)
 
           return (
             <div
@@ -229,6 +232,7 @@ export const ThemeListItemFragment = graphql(
   `fragment ThemeListItem on DailyThemeNode @_unmask {
     id
     title
+    enTitle
     note
     dateText
     year

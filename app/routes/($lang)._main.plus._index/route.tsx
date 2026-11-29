@@ -1,70 +1,72 @@
+import type { I18n } from "@lingui/core"
+import { msg } from "@lingui/core/macro"
 import { useLingui } from "@lingui/react/macro"
 import type {
   HeadersFunction,
   LoaderFunctionArgs,
   MetaFunction,
 } from "@remix-run/cloudflare"
-import { Link } from "~/lib/app/locale-router"
 import { CheckIcon, ChevronDownIcon } from "lucide-react"
 import { useContext, useEffect } from "react"
+import type { Product, WithContext } from "schema-dts"
+import { AppJsonLdScript } from "~/components/app/app-jsonld-script"
+import { InviteLinkRow } from "~/components/invite-link-row"
 import { Button } from "~/components/ui/button"
 import { config, META } from "~/config"
 import { AuthContext } from "~/contexts/auth-context"
 import { useLiteOffer } from "~/hooks/use-lite-offer"
 import { usePlusStatus } from "~/hooks/use-plus-status"
+import { Link } from "~/lib/app/locale-router"
 import { DEFAULT_LOCALE } from "~/lib/i18n/locales"
 import { PlusAbout } from "~/routes/($lang)._main.plus._index/components/plus-about"
-import { PlusCoinUses } from "~/routes/($lang)._main.plus._index/components/plus-coin-uses"
-import { PlusPersonaBenefits } from "~/routes/($lang)._main.plus._index/components/plus-persona-benefits"
 import { PlusCoinGuide } from "~/routes/($lang)._main.plus._index/components/plus-coin-guide"
+import { PlusCoinUses } from "~/routes/($lang)._main.plus._index/components/plus-coin-uses"
 import { PlusComparisonTable } from "~/routes/($lang)._main.plus._index/components/plus-comparison-table"
 import { PlusFaq } from "~/routes/($lang)._main.plus._index/components/plus-faq"
-import { PlusPromotionShowcase } from "~/routes/($lang)._main.plus._index/components/plus-promotion-showcase"
-import { PlusFrameShowcase } from "~/routes/($lang)._main.plus._index/components/plus-frame-showcase"
 import { PlusForm } from "~/routes/($lang)._main.plus._index/components/plus-form"
+import { PlusFrameShowcase } from "~/routes/($lang)._main.plus._index/components/plus-frame-showcase"
 import { PlusHero } from "~/routes/($lang)._main.plus._index/components/plus-hero"
 import { PlusNoteList } from "~/routes/($lang)._main.plus._index/components/plus-note-list"
+import { PlusPersonaBenefits } from "~/routes/($lang)._main.plus._index/components/plus-persona-benefits"
+import { PlusPromotionShowcase } from "~/routes/($lang)._main.plus._index/components/plus-promotion-showcase"
+import { getPlanSpec } from "~/routes/($lang)._main.plus._index/utils/plan-specs"
 import { createMeta } from "~/utils/create-meta"
 import { toApproxUsdText } from "~/utils/to-approx-usd-text"
 import { trackGrowthEvent } from "~/utils/track-growth-event"
-import { AppJsonLdScript } from "~/components/app/app-jsonld-script"
-import { InviteLinkRow } from "~/components/invite-link-row"
-import type { Product, WithContext } from "schema-dts"
 
 /**
  * 料金プランの構造化データ（検索結果やAIの回答で価格が正しく伝わるように）
  */
-const plusJsonLd: WithContext<Product> = {
+const createPlusJsonLd = (i18n: I18n): WithContext<Product> => ({
   "@context": "https://schema.org",
   "@type": "Product",
   name: "Aipictors+",
-  description:
-    "Aipictors のAI画像生成・投稿サイトの有料プラン。1回のクリックで4枚生成、毎日のフリーコインで1日最大200枚、広告の非表示、画像から生成など。",
+  description: i18n._(
+    msg`Aipictors のAI画像生成・投稿サイトの有料プラン。1回のクリックで4枚生成、毎日のフリーコインで1日最大200枚、広告の非表示、画像から生成など。`,
+  ),
   brand: { "@type": "Brand", name: "Aipictors" },
   url: `${config.siteURL}/plus`,
-  offers: [
-    { name: "ライト", price: 480 },
-    { name: "スタンダード", price: 1980 },
-    { name: "プレミアム", price: 3980 },
-  ].map((plan) => ({
-    "@type": "Offer" as const,
-    name: plan.name,
-    price: plan.price,
-    priceCurrency: "JPY",
-    availability: "https://schema.org/InStock" as const,
-    url: `${config.siteURL}/plus`,
-    priceSpecification: {
-      "@type": "UnitPriceSpecification" as const,
-      price: plan.price,
+  offers: (["LITE", "STANDARD", "PREMIUM"] as const)
+    .map((plan) => getPlanSpec(plan))
+    .map((spec) => ({
+      "@type": "Offer" as const,
+      name: i18n.locale === DEFAULT_LOCALE ? spec.name : spec.enName,
+      price: spec.price,
       priceCurrency: "JPY",
-      referenceQuantity: {
-        "@type": "QuantitativeValue" as const,
-        value: 1,
-        unitCode: "MON",
+      availability: "https://schema.org/InStock" as const,
+      url: `${config.siteURL}/plus`,
+      priceSpecification: {
+        "@type": "UnitPriceSpecification" as const,
+        price: spec.price,
+        priceCurrency: "JPY",
+        referenceQuantity: {
+          "@type": "QuantitativeValue" as const,
+          value: 1,
+          unitCode: "MON",
+        },
       },
-    },
-  })),
-}
+    })),
+})
 
 export const meta: MetaFunction = (props) => {
   return createMeta(META.PLUS, undefined, props.params.lang)
@@ -112,7 +114,7 @@ export default function Plus() {
   return (
     // スマホは画面下に申込みボタンを固定で出すので、その分だけ下を空ける
     <div className="mx-auto w-full max-w-6xl space-y-10 pb-28 md:space-y-16 md:pb-8">
-      <AppJsonLdScript jsonLd={plusJsonLd} />
+      <AppJsonLdScript jsonLd={createPlusJsonLd(i18n)} />
       <PlusHero />
       <section id="plans" className="scroll-mt-24 space-y-4">
         <div className="space-y-1">

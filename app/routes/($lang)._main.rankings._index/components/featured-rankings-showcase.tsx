@@ -1,7 +1,6 @@
+import type { I18n } from "@lingui/core"
+import { msg } from "@lingui/core/macro"
 import { useLingui } from "@lingui/react/macro"
-import { toResizedImageUrl } from "~/utils/resized-image-url"
-import { type TranslationFn, useTranslation } from "~/hooks/use-translation"
-import { Link } from "~/lib/app/locale-router"
 import {
   CrownIcon,
   EyeIcon,
@@ -10,7 +9,10 @@ import {
   SparklesIcon,
 } from "lucide-react"
 import { Avatar, AvatarFallback, AvatarImage } from "~/components/ui/avatar"
+import { type ContentText, useContentText } from "~/hooks/use-translation"
+import { Link } from "~/lib/app/locale-router"
 import { cn } from "~/lib/utils"
+import { toResizedImageUrl } from "~/utils/resized-image-url"
 import { withIconUrlFallback } from "~/utils/with-icon-url-fallback"
 
 type RankingWork = {
@@ -64,7 +66,8 @@ type Props = {
 }
 
 function createStandardCardData(
-  t: TranslationFn,
+  i18n: I18n,
+  content: ContentText,
   item: StandardRankingItem,
   options: {
     sectionTitle: string
@@ -75,22 +78,21 @@ function createStandardCardData(
     return null
   }
 
+  const rank = item.index
+  const { rankLabelPrefix } = options
   return {
     id: item.work.id,
     href: `/posts/${item.work.id}`,
-    title: t.workTitle(item.work.title, item.work.enTitle),
+    title: content.workTitle(item.work.title, item.work.enTitle),
     imageUrl:
       item.work.largeThumbnailImageURL ?? item.work.smallThumbnailImageURL,
-    userName: item.work.user?.name ?? t("不明なユーザー", "Unknown user"),
+    userName: item.work.user?.name ?? i18n._(msg`不明なユーザー`),
     userIconUrl: withIconUrlFallback(item.work.user?.iconUrl ?? null),
     likesCount: item.snapshotLikedCount ?? item.work.likesCount,
     commentsCount: item.work.commentsCount,
     viewsCount: item.work.viewsCount,
     rank: item.index,
-    rankLabel: t(
-      `${options.rankLabelPrefix} ${item.index}位`,
-      `${options.rankLabelPrefix} #${item.index}`,
-    ),
+    rankLabel: i18n._(msg`${rankLabelPrefix} ${rank}位`),
     kindLabel: options.sectionTitle,
     badgeClassName:
       "border-slate-200/80 bg-white/90 text-slate-700 dark:border-white/15 dark:bg-slate-900/80 dark:text-slate-100",
@@ -98,27 +100,29 @@ function createStandardCardData(
 }
 
 function createAiCardData(
-  t: TranslationFn,
+  i18n: I18n,
+  content: ContentText,
   item: AiRankingItem,
 ): FeaturedWorkCardData | null {
   if (!item.work) {
     return null
   }
 
+  const rank = item.index
   return {
     id: item.work.id,
     href: `/posts/${item.work.id}`,
-    title: t.workTitle(item.work.title, item.work.enTitle),
+    title: content.workTitle(item.work.title, item.work.enTitle),
     imageUrl:
       item.work.largeThumbnailImageURL ?? item.work.smallThumbnailImageURL,
-    userName: item.work.user?.name ?? t("不明なユーザー", "Unknown user"),
+    userName: item.work.user?.name ?? i18n._(msg`不明なユーザー`),
     userIconUrl: withIconUrlFallback(item.work.user?.iconUrl ?? null),
     likesCount: item.work.likesCount,
     commentsCount: item.work.commentsCount,
     viewsCount: item.work.viewsCount,
     rank: item.index,
-    rankLabel: t(`AIランキング ${item.index}位`, `AI ranking #${item.index}`),
-    kindLabel: t("AIランキング", "AI ranking"),
+    rankLabel: i18n._(msg`AIランキング ${rank}位`),
+    kindLabel: i18n._(msg`AIランキング`),
     badgeClassName:
       "border-amber-200/80 bg-white/90 text-amber-700 dark:border-white/15 dark:bg-amber-950/70 dark:text-amber-100",
   }
@@ -293,22 +297,22 @@ function FeaturedRankingBlock(props: {
 }
 
 export function FeaturedRankingsShowcase(props: Props) {
-  const t = useTranslation()
-  const { t: tl } = useLingui()
+  const content = useContentText()
+  const { t: tl, i18n } = useLingui()
   const standardSectionTitle = props.standardSectionTitle ?? tl`通常ランキング`
   const standardRankLabelPrefix =
     props.standardRankLabelPrefix ?? standardSectionTitle
 
   const standardItems = props.standardRankings
     .map((item) =>
-      createStandardCardData(t, item, {
+      createStandardCardData(i18n, content, item, {
         sectionTitle: standardSectionTitle,
         rankLabelPrefix: standardRankLabelPrefix,
       }),
     )
     .filter((item): item is FeaturedWorkCardData => item !== null)
   const aiItems = props.aiRankings
-    .map((item) => createAiCardData(t, item))
+    .map((item) => createAiCardData(i18n, content, item))
     .filter((item): item is FeaturedWorkCardData => item !== null)
 
   if (standardItems.length === 0 && aiItems.length === 0) {

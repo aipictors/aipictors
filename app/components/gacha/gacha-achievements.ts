@@ -2,6 +2,8 @@
  * ガチャの実績。サイトの実績（aipictors-system の achievement-catalog.ts の SPECIALS）と同じキー・ランクにする。
  * 達成の判定はここだけに置き、ガチャの API ができたらサーバーでも同じ関数で判定する
  */
+import type { MessageDescriptor } from "@lingui/core"
+import { msg } from "@lingui/core/macro"
 import {
   completedGachaSets,
   type GachaCollection,
@@ -19,8 +21,8 @@ export type GachaAchievement = {
   /** lucide のアイコン名（バッジの絵柄） */
   icon: string
   isHidden: boolean
-  name: { ja: string; en: string }
-  description: { ja: string; en: string }
+  name: MessageDescriptor
+  description: MessageDescriptor
   isUnlocked: (
     collection: GachaCollection,
     pool: readonly GachaPrize[],
@@ -33,8 +35,8 @@ export const GACHA_ACHIEVEMENTS: readonly GachaAchievement[] = [
     tier: 1,
     icon: "gift",
     isHidden: false,
-    name: { ja: "はじめてのガチャ", en: "First Pull" },
-    description: { ja: "ガチャを引く", en: "Pull the gacha" },
+    name: msg`はじめてのガチャ`,
+    description: msg`ガチャを引く`,
     isUnlocked: (c) => c.stats.pulls >= 1,
   },
   {
@@ -42,8 +44,8 @@ export const GACHA_ACHIEVEMENTS: readonly GachaAchievement[] = [
     tier: 1,
     icon: "layers",
     isHidden: false,
-    name: { ja: "10 連デビュー", en: "Ten-Pull Debut" },
-    description: { ja: "10 連ガチャを引く", en: "Do a ten-pull" },
+    name: msg`10 連デビュー`,
+    description: msg`10 連ガチャを引く`,
     isUnlocked: (c) => c.stats.tenPulls >= 1,
   },
   {
@@ -51,11 +53,8 @@ export const GACHA_ACHIEVEMENTS: readonly GachaAchievement[] = [
     tier: 2,
     icon: "dices",
     isHidden: false,
-    name: { ja: "ガチャ好き", en: "Gacha Fan" },
-    description: {
-      ja: "ガチャを合計 100 回引く",
-      en: "Pull 100 times in total",
-    },
+    name: msg`ガチャ好き`,
+    description: msg`ガチャを合計 100 回引く`,
     isUnlocked: (c) => c.stats.pulls >= 100,
   },
   {
@@ -63,11 +62,8 @@ export const GACHA_ACHIEVEMENTS: readonly GachaAchievement[] = [
     tier: 4,
     icon: "dices",
     isHidden: false,
-    name: { ja: "ガチャの達人", en: "Gacha Master" },
-    description: {
-      ja: "ガチャを合計 500 回引く",
-      en: "Pull 500 times in total",
-    },
+    name: msg`ガチャの達人`,
+    description: msg`ガチャを合計 500 回引く`,
     isUnlocked: (c) => c.stats.pulls >= 500,
   },
   {
@@ -75,8 +71,8 @@ export const GACHA_ACHIEVEMENTS: readonly GachaAchievement[] = [
     tier: 2,
     icon: "star",
     isHidden: false,
-    name: { ja: "金色の輝き", en: "Golden Glow" },
-    description: { ja: "SSR を引く", en: "Pull an SSR" },
+    name: msg`金色の輝き`,
+    description: msg`SSR を引く`,
     isUnlocked: (c) => c.stats.rarityCounts.SSR >= 1,
   },
   {
@@ -84,8 +80,8 @@ export const GACHA_ACHIEVEMENTS: readonly GachaAchievement[] = [
     tier: 4,
     icon: "sparkles",
     isHidden: false,
-    name: { ja: "虹の向こうへ", en: "Over the Rainbow" },
-    description: { ja: "UR を引く", en: "Pull a UR" },
+    name: msg`虹の向こうへ`,
+    description: msg`UR を引く`,
     isUnlocked: (c) => c.stats.rarityCounts.UR >= 1,
   },
   {
@@ -93,11 +89,8 @@ export const GACHA_ACHIEVEMENTS: readonly GachaAchievement[] = [
     tier: 3,
     icon: "shield-check",
     isHidden: false,
-    name: { ja: "天井まで", en: "Hit the Ceiling" },
-    description: {
-      ja: "交換 pt で好きな景品と交換する",
-      en: "Trade exchange points for a prize of your choice",
-    },
+    name: msg`天井まで`,
+    description: msg`交換 pt で好きな景品と交換する`,
     isUnlocked: (c) => c.stats.pointExchanges >= 1,
   },
   {
@@ -105,11 +98,8 @@ export const GACHA_ACHIEVEMENTS: readonly GachaAchievement[] = [
     tier: 5,
     icon: "zap",
     isHidden: true,
-    name: { ja: "奇跡の一枚", en: "Miracle Pull" },
-    description: {
-      ja: "1 回引きで UR を引く",
-      en: "Pull a UR with a single pull",
-    },
+    name: msg`奇跡の一枚`,
+    description: msg`1 回引きで UR を引く`,
     isUnlocked: (c) => c.stats.singleUrs >= 1,
   },
   {
@@ -117,11 +107,8 @@ export const GACHA_ACHIEVEMENTS: readonly GachaAchievement[] = [
     tier: 4,
     icon: "flame",
     isHidden: true,
-    name: { ja: "神引き", en: "Divine Luck" },
-    description: {
-      ja: "1 回の 10 連で SSR 以上を 2 つ引く",
-      en: "Get two SSR or better in one ten-pull",
-    },
+    name: msg`神引き`,
+    description: msg`1 回の 10 連で SSR 以上を 2 つ引く`,
     isUnlocked: (c) => c.stats.bestTenHighCount >= 2,
   },
   {
@@ -129,11 +116,8 @@ export const GACHA_ACHIEVEMENTS: readonly GachaAchievement[] = [
     tier: 2,
     icon: "link",
     isHidden: false,
-    name: { ja: "おそろいコーデ", en: "Matching Set" },
-    description: {
-      ja: "SR 以上で、同じ名前のアイコン枠とヘッダー枠をそろえる",
-      en: "Collect a matching SR+ icon frame and header frame",
-    },
+    name: msg`おそろいコーデ`,
+    description: msg`SR 以上で、同じ名前のアイコン枠とヘッダー枠をそろえる`,
     isUnlocked: (c, pool) =>
       completedGachaSets(c, pool).some(
         (set) => gachaRarityRank(set.icon.rarity) >= gachaRarityRank("SR"),
@@ -144,11 +128,8 @@ export const GACHA_ACHIEVEMENTS: readonly GachaAchievement[] = [
     tier: 1,
     icon: "repeat",
     isHidden: false,
-    name: { ja: "かけら職人", en: "Shard Crafter" },
-    description: {
-      ja: "かぶりでたまったかけらで景品と交換する",
-      en: "Exchange shards for a prize",
-    },
+    name: msg`かけら職人`,
+    description: msg`かぶりでたまったかけらで景品と交換する`,
     isUnlocked: (c) => c.stats.exchanges >= 1,
   },
   {
@@ -156,11 +137,8 @@ export const GACHA_ACHIEVEMENTS: readonly GachaAchievement[] = [
     tier: 3,
     icon: "library",
     isHidden: false,
-    name: { ja: "コレクター", en: "Collector" },
-    description: {
-      ja: "ガチャの景品を半分そろえる",
-      en: "Collect half of the gacha prizes",
-    },
+    name: msg`コレクター`,
+    description: msg`ガチャの景品を半分そろえる`,
     isUnlocked: (c, pool) =>
       pool.length > 0 && ownedPrizeCount(c, pool) * 2 >= pool.length,
   },
@@ -169,11 +147,8 @@ export const GACHA_ACHIEVEMENTS: readonly GachaAchievement[] = [
     tier: 6,
     icon: "crown",
     isHidden: false,
-    name: { ja: "コンプリート", en: "Complete Collection" },
-    description: {
-      ja: "ガチャの景品を全部そろえる",
-      en: "Collect every gacha prize",
-    },
+    name: msg`コンプリート`,
+    description: msg`ガチャの景品を全部そろえる`,
     isUnlocked: (c, pool) =>
       pool.length > 0 && ownedPrizeCount(c, pool) === pool.length,
   },

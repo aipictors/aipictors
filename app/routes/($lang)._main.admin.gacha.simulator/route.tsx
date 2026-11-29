@@ -1,3 +1,4 @@
+import { useLingui } from "@lingui/react/macro"
 import type { MetaFunction } from "@remix-run/cloudflare"
 import { Dices, RotateCcw } from "lucide-react"
 import { useMemo, useState } from "react"
@@ -125,6 +126,7 @@ const expectedPullsToUr = (urRatePercent: number, pityCount: number) => {
 }
 
 export default function AdminGachaSimulatorPage() {
+  const { i18n } = useLingui()
   const pool = useMemo(() => GACHA_PRIZES.filter((prize) => prize.inPool), [])
   const [settings, setSettings] = useState<GachaSettings>(
     DEFAULT_GACHA_SETTINGS,
@@ -233,7 +235,7 @@ export default function AdminGachaSimulatorPage() {
       setPerformanceItems(items)
     } else {
       for (const item of achievements) {
-        toast.success(`実績を達成：${item.name.ja}`)
+        toast.success(`実績を達成：${i18n._(item.name)}`)
       }
     }
   }
@@ -261,7 +263,7 @@ export default function AdminGachaSimulatorPage() {
     setSession({ ...session, collection: next })
     toast.success(`かけらで「${prize.name}」と交換しました`)
     for (const item of achievements) {
-      toast.success(`実績を達成：${item.name.ja}`)
+      toast.success(`実績を達成：${i18n._(item.name)}`)
     }
   }
 
@@ -692,13 +694,14 @@ function ResultExtra(props: {
   session: Session
   pity: ReturnType<typeof toPityProgress>
 }) {
+  const { i18n } = useLingui()
   const { session } = props
   return (
     <div className="space-y-1.5">
       {session.lastAchievements.length > 0 && (
         <p className="mx-auto w-fit max-w-full truncate rounded-full bg-gradient-to-r from-amber-300 to-pink-400 px-3 py-1 font-black text-slate-900 text-xs shadow-lg">
           🏅 実績を達成：
-          {session.lastAchievements.map((item) => item.name.ja).join("・")}
+          {session.lastAchievements.map((item) => i18n._(item.name)).join("・")}
         </p>
       )}
       {session.lastShards > 0 && (
@@ -809,6 +812,7 @@ function AchievementsCard(props: {
   pool: readonly GachaPrize[]
   collection: GachaCollection
 }) {
+  const { i18n } = useLingui()
   const sets = completedGachaSets(props.collection, props.pool).length
   return (
     <Card className={ADMIN_GACHA_CARD}>
@@ -830,13 +834,13 @@ function AchievementsCard(props: {
               >
                 <span className="text-lg">{isUnlocked ? "🏅" : "🔒"}</span>
                 <span>
-                  <span className="font-bold">{item.name.ja}</span>
+                  <span className="font-bold">{i18n._(item.name)}</span>
                   <span className="ml-1.5 text-[10px] text-slate-400">
                     {TIER_LABEL[item.tier]}
                     {item.isHidden && "・隠し"}
                   </span>
                   <span className="block text-slate-400 text-xs">
-                    {item.description.ja}
+                    {i18n._(item.description)}
                   </span>
                 </span>
               </li>

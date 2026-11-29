@@ -3,8 +3,9 @@
  * canonical・hreflang・og:locale・robots）を 2 つのサーバーで比べる。
  * 文言の仕組みを置き換えるとき（docs/i18n.md）に、見た目の文言が変わっていないことを確かめる。
  *
- *   bun scripts/i18n-snapshot.ts <変更前の URL> <変更後の URL> [--out <dir>]
+ *   bun scripts/i18n-snapshot.ts <変更前の URL> <変更後の URL> [--out <dir>] [--paths /help,/help/faq]
  *   例: bun scripts/i18n-snapshot.ts https://www.aipictors.com http://localhost:8789
+ *   --paths を付けると、代表的なページの代わりにそのページ（カンマ区切り）を比べる
  *
  * 2 つのサーバーを同じページごとに同時に開くので、新着などの一覧の中身の違いは出にくい。
  * 開くたびに中身が変わるページ（トップ・タグ一覧のおすすめなど）は、変更前を 2 回開いて
@@ -189,22 +190,29 @@ function commonLines(a: string[], b: string[]) {
 
 async function main() {
   const args = process.argv.slice(2)
-  const outIndex = args.indexOf("--out")
-  const outDir = outIndex >= 0 ? args[outIndex + 1] : null
+  const optionIndexes = ["--out", "--paths"].flatMap((name) => {
+    const index = args.indexOf(name)
+    return index >= 0 ? [index, index + 1] : []
+  })
+  const optionValue = (name: string) => {
+    const index = args.indexOf(name)
+    return index >= 0 ? args[index + 1] : null
+  }
+  const outDir = optionValue("--out")
+  const paths = optionValue("--paths")?.split(",") ?? PATHS
   const [beforeBase, afterBase] = args.filter(
-    (_, index) =>
-      outIndex < 0 || (index !== outIndex && index !== outIndex + 1),
+    (_, index) => !optionIndexes.includes(index),
   )
   if (!beforeBase || !afterBase) {
     console.error(
-      "使い方: bun scripts/i18n-snapshot.ts <変更前の URL> <変更後の URL> [--out <dir>]",
+      "使い方: bun scripts/i18n-snapshot.ts <変更前の URL> <変更後の URL> [--out <dir>] [--paths /a,/b]",
     )
     process.exit(2)
   }
 
   let changedPages = 0
   for (const locale of LOCALES) {
-    for (const path of PATHS) {
+    for (const path of paths) {
       const pagePath = `${locale.prefix}${path === "/" && locale.prefix ? "" : path}`
       const [before, after, beforeAgain] = await Promise.all([
         snapshot(`${beforeBase}${pagePath}`, locale.acceptLanguage),

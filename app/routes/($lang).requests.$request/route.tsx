@@ -42,7 +42,7 @@ import { AuthContext } from "~/contexts/auth-context"
 import { useLocale } from "~/hooks/use-locale"
 import { useTranslation } from "~/hooks/use-translation"
 import { Link } from "~/lib/app/locale-router"
-import { DEFAULT_LOCALE, getLocaleConfig } from "~/lib/i18n/locales"
+import { getLocaleConfig } from "~/lib/i18n/locales"
 import {
   type CoinRequest,
   formatCoins,
@@ -66,6 +66,7 @@ export default function RequestDetailPage() {
   const auth = useContext(AuthContext)
   const t = useTranslation()
   const { t: tl, i18n } = useLingui()
+  const locale = useLocale()
   const id = String(params.request ?? "")
   const [request, setRequest] = useState<CoinRequest | null>(null)
   const [users, setUsers] = useState<RequestUsers>({})
@@ -81,7 +82,7 @@ export default function RequestDetailPage() {
       setRequest(data.request)
       setUsers(data.users)
     } catch (e) {
-      setError(requestErrorMessage(e, t.isEnglish))
+      setError(requestErrorMessage(e, i18n))
     }
   }, [id, t.isEnglish])
 
@@ -107,7 +108,7 @@ export default function RequestDetailPage() {
       if (success) toast.success(success)
       return true
     } catch (e) {
-      toast.error(requestErrorMessage(e, t.isEnglish))
+      toast.error(requestErrorMessage(e, i18n))
       await load()
       return false
     } finally {
@@ -144,14 +145,10 @@ export default function RequestDetailPage() {
     request.status === "ACCEPTED" &&
     request.dueAt !== null &&
     now > request.dueAt
-  const isDefaultLocale = i18n.locale === DEFAULT_LOCALE
-  const escrowFreeText = formatCoins(
-    request.escrow?.freeCoins ?? 0,
-    !isDefaultLocale,
-  )
+  const escrowFreeText = formatCoins(request.escrow?.freeCoins ?? 0, locale)
   const escrowPremiumText = formatCoins(
     request.escrow?.premiumCoins ?? 0,
-    !isDefaultLocale,
+    locale,
   )
 
   return (
@@ -394,8 +391,7 @@ function ShowcaseSettings(props: {
 }
 
 function Deadline(props: { request: CoinRequest; isCreator: boolean }) {
-  const t = useTranslation()
-  const { t: tl } = useLingui()
+  const { t: tl, i18n } = useLingui()
   const r = props.request
   const line = (() => {
     if (r.status === "PENDING")
@@ -426,7 +422,7 @@ function Deadline(props: { request: CoinRequest; isCreator: boolean }) {
         <CalendarClock className="size-4" />
         {line.label} {formatDateTime(line.at)}
       </span>
-      <span className="font-bold">{formatRemaining(line.at, t.isEnglish)}</span>
+      <span className="font-bold">{formatRemaining(line.at, i18n)}</span>
     </div>
   )
 }
@@ -445,7 +441,8 @@ function ActionPanel(props: {
   act: ActFn
 }) {
   const { request: r, isCreator, act, busy } = props
-  const { t: tl, i18n } = useLingui()
+  const { t: tl } = useLingui()
+  const locale = useLocale()
   const [mode, setMode] = useState<null | "decline" | "deliver" | "revise">(
     null,
   )
@@ -727,10 +724,7 @@ function ActionPanel(props: {
           : tl`期限までに承諾されませんでした。`,
       ADMIN_CANCELED: tl`運営がキャンセルしました。`,
     }
-    const refundCoinsText = formatCoins(
-      r.priceCoins,
-      i18n.locale !== DEFAULT_LOCALE,
-    )
+    const refundCoinsText = formatCoins(r.priceCoins, locale)
     const refund = isCreator
       ? ""
       : tl`${refundCoinsText} コインは全額戻っています。`
@@ -761,7 +755,6 @@ function Panel(props: {
 }
 
 function Settlement(props: { request: CoinRequest; isCreator: boolean }) {
-  const t = useTranslation()
   const { t: tl } = useLingui()
   const locale = useLocale()
   const s = props.request.settlement
@@ -769,7 +762,7 @@ function Settlement(props: { request: CoinRequest; isCreator: boolean }) {
   const earnedYenText = s.earnedYen.toLocaleString(
     getLocaleConfig(locale).intlLocale,
   )
-  const feeCoinsText = formatCoins(s.feeCoins, locale !== DEFAULT_LOCALE)
+  const feeCoinsText = formatCoins(s.feeCoins, locale)
   if (!props.isCreator) {
     return (
       <Panel
@@ -791,17 +784,13 @@ function Settlement(props: { request: CoinRequest; isCreator: boolean }) {
         {s.premiumCoins > 0 && (
           <div className="flex justify-between">
             <dt>{tl`プレミアムコイン`}</dt>
-            <dd className="font-bold">
-              {formatCoins(s.premiumCoins, t.isEnglish)}
-            </dd>
+            <dd className="font-bold">{formatCoins(s.premiumCoins, locale)}</dd>
           </div>
         )}
         {s.freeCoins > 0 && (
           <div className="flex justify-between">
             <dt>{tl`無料コイン`}</dt>
-            <dd className="font-bold">
-              {formatCoins(s.freeCoins, t.isEnglish)}
-            </dd>
+            <dd className="font-bold">{formatCoins(s.freeCoins, locale)}</dd>
           </div>
         )}
         <div className="flex justify-between text-muted-foreground text-xs">

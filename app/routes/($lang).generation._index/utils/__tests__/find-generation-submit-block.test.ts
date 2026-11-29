@@ -45,9 +45,9 @@ describe("findGenerationSubmitBlock", () => {
 
   test("画像から生成はライト以上。GEMINI はプランを問わない", () => {
     const i2iImageBase64 = "base64"
-    expect(find({ i2iImageBase64 }, { passType: null })?.toast).toContain(
-      "img2img",
-    )
+    expect(
+      find({ i2iImageBase64 }, { passType: null })?.toast.message,
+    ).toContain("img2img")
     expect(find({ i2iImageBase64 }, { passType: "LITE" })).toBeNull()
     expect(
       find({ i2iImageBase64, modelType: "GEMINI" }, { passType: null }),
@@ -61,7 +61,7 @@ describe("findGenerationSubmitBlock", () => {
     expect(find({ generationCount: 2 }, { passType: "STANDARD" })).toBeNull()
     expect(
       find({}, { passType: "LITE", inProgressImageGenerationTasksCount: 1 })
-        ?.toast,
+        ?.toast.message,
     ).toContain("複数枚同時生成")
   })
 
@@ -70,7 +70,7 @@ describe("findGenerationSubmitBlock", () => {
       generationType: "IMAGE_TO_IMAGE" as const,
       inProgressImageGenerationTasksCount: 2,
     }
-    expect(find({ generationCount: 2 }, props)?.toast).toBe(
+    expect(find({ generationCount: 2 }, props)?.toast.message).toBe(
       "同時生成枚数の上限です。",
     )
     expect(find({ generationCount: 1 }, props)).toBeNull()
@@ -78,9 +78,9 @@ describe("findGenerationSubmitBlock", () => {
 
   test("ControlNet の組み合わせ", () => {
     expect(
-      find({ generationCount: 2, controlNetImageBase64: "cn" })?.toast,
+      find({ generationCount: 2, controlNetImageBase64: "cn" })?.toast.message,
     ).toContain("1枚ずつ")
-    expect(find({ controlNetImageBase64: "cn" })?.toast).toContain(
+    expect(find({ controlNetImageBase64: "cn" })?.toast.message).toContain(
       "詳細設定が完了していません",
     )
     expect(
@@ -146,8 +146,8 @@ describe("findGenerationSubmitBlock", () => {
       find(cn, { modelName: "z_image_turbo.safetensors" })?.log.message,
     ).toBe("Blocked: ControlNet with DiT model")
     expect(
-      find(cn, { modelName: "z_image_turbo.safetensors" })?.toast,
-    ).toContain("Z-Image Turbo")
+      find(cn, { modelName: "z_image_turbo.safetensors" })?.toast.values,
+    ).toEqual({ ditModelLabel: "Z-Image Turbo" })
     expect(
       find(cn, { modelName: "animagineXL40_v4Opt.safetensors" }),
     ).toBeNull()

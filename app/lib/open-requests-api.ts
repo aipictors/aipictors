@@ -1,3 +1,5 @@
+import type { I18n, MessageDescriptor } from "@lingui/core"
+import { msg } from "@lingui/core/macro"
 import { RequestsApiError } from "~/lib/requests-api"
 import { getViewerRequestHeaders } from "~/lib/viewer-request-headers"
 
@@ -139,90 +141,40 @@ export const openRequestsPost = async <T>(
   )
 }
 
-/** エラーの文言（isEnglish で英語） */
-export const openRequestErrorMessage = (error: unknown, isEnglish = false) => {
+/** エラーの文言（画面の言語で） */
+export const openRequestErrorMessage = (error: unknown, i18n: I18n) => {
   const code = error instanceof RequestsApiError ? error.code : ""
-  const messages: Record<string, { ja: string; en: string }> = {
-    INSUFFICIENT_COINS: {
-      ja: "購入したプレミアムコインが足りません",
-      en: "Not enough purchased premium coins",
-    },
-    INVALID_REWARD: {
-      ja: "報酬は 100〜100,000 コインで指定してください",
-      en: "The reward must be between 100 and 100,000 coins",
-    },
-    TITLE_REQUIRED: {
-      ja: "タイトルを入れてください",
-      en: "Please enter a title",
-    },
-    BODY_REQUIRED: {
-      ja: "内容を書いてください",
-      en: "Please write the details",
-    },
-    TOO_MANY_OPEN: {
-      ja: "同時に出せる募集は 5 件までです",
-      en: "You can have up to 5 open requests",
-    },
-    SELF_PROPOSAL: {
-      ja: "自分の募集には提案できません",
-      en: "You cannot submit to your own request",
-    },
-    TOO_MANY_PROPOSALS: {
-      ja: "1 つの募集に提案できるのは 3 件までです",
-      en: "You can submit up to 3 entries per request",
-    },
-    IMAGE_REQUIRED: {
-      ja: "画像を選んでください",
-      en: "Please select an image",
-    },
-    WORK_NOT_FOUND: {
-      ja: "その作品は使えません（自分の公開中の作品だけ選べます）",
-      en: "That work cannot be used (only your own public works)",
-    },
-    R18_NOT_ALLOWED: {
-      ja: "全年齢の募集に R18 の作品は出せません",
-      en: "R18 works cannot be submitted to an all-ages request",
-    },
-    CLOSED: { ja: "この募集は締め切られました", en: "This request is closed" },
-    HAS_PROPOSALS: {
-      ja: "提案が届いたあとは取り下げられません",
-      en: "You cannot cancel after receiving entries",
-    },
-    SELF_LIKE: {
-      ja: "自分の提案にはいいねできません",
-      en: "You cannot like your own entry",
-    },
-    BLOCKED: {
-      ja: "このユーザーには操作できません",
-      en: "You cannot interact with this user",
-    },
-    TOO_MANY_COMMENTS: {
-      ja: "この提案のコメントは上限に達しました",
-      en: "This entry has reached the comment limit",
-    },
-    INVALID_STATE: {
-      ja: "状態が変わりました。画面を更新してください",
-      en: "The status has changed. Please reload the page",
-    },
-    REASON_REQUIRED: {
-      ja: "理由を書いてください",
-      en: "Please enter a reason",
-    },
-    DISABLED: {
-      ja: "募集リクエストはいま停止中です",
-      en: "Open requests are currently paused",
-    },
-    NOT_FOUND: {
-      ja: "この募集は見つかりませんでした",
-      en: "This request could not be found",
-    },
-    Unauthorized: { ja: "ログインしてください", en: "Please log in" },
+  const messages: Record<string, MessageDescriptor> = {
+    INSUFFICIENT_COINS: msg`購入したプレミアムコインが足りません`,
+    INVALID_REWARD: msg`報酬は 100〜100,000 コインで指定してください`,
+    TITLE_REQUIRED: msg`タイトルを入れてください`,
+    BODY_REQUIRED: msg`内容を書いてください`,
+    TOO_MANY_OPEN: msg`同時に出せる募集は 5 件までです`,
+    SELF_PROPOSAL: msg`自分の募集には提案できません`,
+    TOO_MANY_PROPOSALS: msg`1 つの募集に提案できるのは 3 件までです`,
+    IMAGE_REQUIRED: msg({
+      message: `画像を選んでください`,
+      context: "Please select an image",
+    }),
+    WORK_NOT_FOUND: msg`その作品は使えません（自分の公開中の作品だけ選べます）`,
+    R18_NOT_ALLOWED: msg`全年齢の募集に R18 の作品は出せません`,
+    CLOSED: msg`この募集は締め切られました`,
+    HAS_PROPOSALS: msg`提案が届いたあとは取り下げられません`,
+    SELF_LIKE: msg({
+      message: `自分の提案にはいいねできません`,
+      context: "You cannot like your own entry",
+    }),
+    BLOCKED: msg`このユーザーには操作できません`,
+    TOO_MANY_COMMENTS: msg`この提案のコメントは上限に達しました`,
+    INVALID_STATE: msg`状態が変わりました。画面を更新してください`,
+    REASON_REQUIRED: msg`理由を書いてください`,
+    DISABLED: msg`募集リクエストはいま停止中です`,
+    NOT_FOUND: msg`この募集は見つかりませんでした`,
+    Unauthorized: msg`ログインしてください`,
   }
-  const pair = messages[code] ?? {
-    ja: "うまくいきませんでした。時間をおいてお試しください",
-    en: "Something went wrong. Please try again later",
-  }
-  return isEnglish ? pair.en : pair.ja
+  const message =
+    messages[code] ?? msg`うまくいきませんでした。時間をおいてお試しください`
+  return i18n._(message)
 }
 
 export const isOpenRequestAwarded = (status: OpenRequestStatus) =>
@@ -232,18 +184,21 @@ export const isOpenRequestAwarded = (status: OpenRequestStatus) =>
 
 export const openRequestStatusLabel = (
   status: OpenRequestStatus,
-  isEnglish = false,
+  i18n: I18n,
 ) => {
-  const labels: Record<OpenRequestStatus, { ja: string; en: string }> = {
-    OPEN: { ja: "募集中", en: "Open" },
-    AWARDED: { ja: "採用済み", en: "Awarded" },
-    AUTO_AWARDED: { ja: "採用済み（自動）", en: "Awarded (auto)" },
-    ADMIN_AWARDED: { ja: "採用済み", en: "Awarded" },
-    EXPIRED: { ja: "終了（返却済み）", en: "Ended (refunded)" },
-    CANCELED: { ja: "取り下げ", en: "Canceled" },
-    ADMIN_CANCELED: { ja: "運営がキャンセル", en: "Canceled by admin" },
+  const labels: Record<OpenRequestStatus, MessageDescriptor> = {
+    OPEN: msg`募集中`,
+    AWARDED: msg`採用済み`,
+    AUTO_AWARDED: msg`採用済み（自動）`,
+    ADMIN_AWARDED: msg`採用済み`,
+    EXPIRED: msg`終了（返却済み）`,
+    CANCELED: msg`取り下げ`,
+    ADMIN_CANCELED: msg({
+      message: `運営がキャンセル`,
+      context: "Canceled by admin",
+    }),
   }
-  return isEnglish ? labels[status].en : labels[status].ja
+  return i18n._(labels[status])
 }
 
 /** 通知の requestId: マイナスなら募集リクエスト（/requests/open/:id） */

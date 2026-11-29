@@ -5,7 +5,7 @@ import { CalendarClock, Check, Images, RefreshCcw } from "lucide-react"
 import { PremiumCoinIcon } from "~/components/premium-coin-icon"
 import { RequestMediaThumb } from "~/components/requests/request-media-thumb"
 import { useAutoTranslation } from "~/hooks/use-auto-translation"
-import { useTranslation } from "~/hooks/use-translation"
+import { useLocale } from "~/hooks/use-locale"
 import { Link } from "~/lib/app/locale-router"
 import {
   type CoinRequest,
@@ -67,7 +67,7 @@ export function RequestUserChip(props: {
 }
 
 export function CoinPrice(props: { coins: number; className?: string }) {
-  const t = useTranslation()
+  const locale = useLocale()
   return (
     <span
       className={cn(
@@ -76,7 +76,7 @@ export function CoinPrice(props: { coins: number; className?: string }) {
       )}
     >
       <PremiumCoinIcon className="size-4" />
-      {formatCoins(props.coins, t.isEnglish)}
+      {formatCoins(props.coins, locale)}
     </span>
   )
 }
@@ -88,8 +88,7 @@ export function RequestPlanCard(props: {
   compact?: boolean
   showStatus?: boolean
 }) {
-  const t = useTranslation()
-  const { t: tl } = useLingui()
+  const { t: tl, i18n } = useLingui()
   const { plan } = props
   const { deliveryDays, imageCount, revisionCount } = plan
   // 英語の画面では日本語のタイトルを自動で英語にする（カードの中なので切り替えは詳しいページで）
@@ -120,7 +119,7 @@ export function RequestPlanCard(props: {
           </div>
         )}
         <span className="absolute top-2 left-2 rounded-full bg-background/90 px-2.5 py-1 font-bold text-[11px] backdrop-blur">
-          {planCategoryLabel(plan.category, t.isEnglish)}
+          {planCategoryLabel(plan.category, i18n)}
         </span>
         {plan.allowsR18 && (
           <span className="absolute top-2 right-2 rounded-full bg-rose-500 px-2 py-0.5 font-bold text-[10px] text-white">
@@ -180,7 +179,7 @@ const STATUS_COLORS: Record<RequestStatus, string> = {
 }
 
 export function RequestStatusBadge(props: { status: RequestStatus }) {
-  const t = useTranslation()
+  const { i18n } = useLingui()
   return (
     <span
       className={cn(
@@ -188,7 +187,7 @@ export function RequestStatusBadge(props: { status: RequestStatus }) {
         STATUS_COLORS[props.status],
       )}
     >
-      {requestStatusLabel(props.status, t.isEnglish)}
+      {requestStatusLabel(props.status, i18n)}
     </span>
   )
 }

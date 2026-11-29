@@ -1,3 +1,4 @@
+import type { I18n } from "@lingui/core"
 import { useLingui } from "@lingui/react/macro"
 import {
   ChevronRightIcon,
@@ -8,7 +9,7 @@ import {
 import { useEffect, useMemo, useState } from "react"
 import { AppBreadcrumbScript } from "~/components/app/app-breadcrumb-script"
 import { AppJsonLdScript } from "~/components/app/app-jsonld-script"
-import { useTranslation } from "~/hooks/use-translation"
+import { useLocale } from "~/hooks/use-locale"
 import { Link, useNavigate } from "~/lib/app/locale-router"
 import { HELP_RECENT_CHANGES } from "~/routes/($lang)._main.help._index/components/help-guide-meta"
 import {
@@ -30,28 +31,28 @@ import {
   type HelpSection,
   LEGACY_TAB_TO_SECTION,
   TOP_HELP_FAQS,
+  toHelpSearchTexts,
+  toHelpText,
 } from "~/routes/($lang)._main.help._index/components/help-sections"
 
 /** 検索結果に出す件数の上限（多すぎると探しにくいので、続きは全 FAQ のページで） */
 const MAX_FAQ_RESULTS = 12
 
-const sectionSearchTexts = (section: HelpSection) => [
-  section.title.ja,
-  section.title.en,
-  section.summary.ja,
-  section.summary.en,
-  section.lead.ja,
-  section.lead.en,
-  ...section.points.flatMap((point) => [point.ja, point.en]),
-]
+const sectionSearchTexts = (i18n: I18n, section: HelpSection) =>
+  toHelpSearchTexts(i18n, [
+    section.title,
+    section.summary,
+    section.lead,
+    ...section.points,
+  ])
 
 /**
  * 使い方ガイドの入口（/help）。検索・章のカード・よくある質問の上位・最近の変更・困ったとき・規約へのリンク
  * 4 コマの絵は章のページだけで読む（入口は軽くする）
  */
 export function HelpArticle() {
-  const t = useTranslation()
   const { t: tl, i18n } = useLingui()
+  const locale = useLocale()
   const navigate = useNavigate()
   const [query, setQuery] = useState("")
   const tokens = useMemo(() => toHelpSearchTokens(query), [query])
@@ -66,27 +67,25 @@ export function HelpArticle() {
 
   const matchedSections = tokens.length
     ? HELP_SECTIONS.filter((section) =>
-        matchesHelpSearch(tokens, sectionSearchTexts(section)),
+        matchesHelpSearch(tokens, sectionSearchTexts(i18n, section)),
       )
     : []
   const matchedFaqs = tokens.length
     ? HELP_SECTIONS.flatMap((section) =>
         section.faqs.map((faq) => ({ faq, section })),
       ).filter(({ faq }) =>
-        matchesHelpSearch(tokens, [faq.q.ja, faq.q.en, faq.a.ja, faq.a.en]),
+        matchesHelpSearch(tokens, toHelpSearchTexts(i18n, [faq.q, faq.a])),
       )
     : []
 
   return (
     <div className="container mx-auto max-w-5xl space-y-8 px-3 py-6 sm:px-6 sm:py-8">
       <AppBreadcrumbScript
-        breadcrumb={createHelpBreadcrumb(t.isEnglish, [
+        breadcrumb={createHelpBreadcrumb(locale, [
           { name: tl`使い方ガイド`, path: "/help" },
         ])}
       />
-      <AppJsonLdScript
-        jsonLd={createHelpFaqJsonLd(t.isEnglish, TOP_HELP_FAQS)}
-      />
+      <AppJsonLdScript jsonLd={createHelpFaqJsonLd(i18n, TOP_HELP_FAQS)} />
 
       {/* 見出しと検索 */}
       <header className="space-y-4 rounded-3xl bg-linear-to-br from-orange-100 via-pink-100 to-sky-100 p-5 sm:p-8 dark:from-orange-950 dark:via-pink-950 dark:to-sky-950">
@@ -126,7 +125,7 @@ export function HelpArticle() {
           {matchedFaqs.length > 0 && (
             <div className="divide-y rounded-2xl border bg-card">
               {matchedFaqs.slice(0, MAX_FAQ_RESULTS).map(({ faq, section }) => (
-                <HelpFaqItem key={faq.q.ja} faq={faq} section={section} />
+                <HelpFaqItem key={faq.q.message} faq={faq} section={section} />
               ))}
             </div>
           )}
@@ -183,7 +182,11 @@ export function HelpArticle() {
             </div>
             <div className="divide-y rounded-2xl border bg-card">
               {TOP_HELP_FAQS.map((faq) => (
-                <HelpFaqItem key={faq.q.ja} faq={faq} section={faq.section} />
+                <HelpFaqItem
+                  key={faq.q.message}
+                  faq={faq}
+                  section={faq.section}
+                />
               ))}
             </div>
           </section>
@@ -220,7 +223,7 @@ export function HelpArticle() {
               </h2>
               <ul className="space-y-1.5 text-sm leading-6">
                 {HELP_RECENT_CHANGES.map((change) => (
-                  <li key={change.text.ja} className="flex gap-2">
+                  <li key={change.text.message} className="flex gap-2">
                     <time
                       dateTime={change.date}
                       className="shrink-0 text-muted-foreground tabular-nums"
@@ -229,10 +232,10 @@ export function HelpArticle() {
                     </time>
                     {change.to ? (
                       <Link to={change.to} className="hover:underline">
-                        {t(change.text.ja, change.text.en)}
+                        {toHelpText(i18n, change.text)}
                       </Link>
                     ) : (
-                      <span>{t(change.text.ja, change.text.en)}</span>
+                      <span>{toHelpText(i18n, change.text)}</span>
                     )}
                   </li>
                 ))}
@@ -266,7 +269,7 @@ export function HelpArticle() {
 }
 
 function HelpSectionCard(props: { section: HelpSection }) {
-  const t = useTranslation()
+  const { i18n } = useLingui()
   const { section } = props
   return (
     <Link
@@ -278,7 +281,7 @@ function HelpSectionCard(props: { section: HelpSection }) {
       </span>
       <span className="min-w-0 flex-1">
         <span className="flex flex-wrap items-center gap-1.5 font-semibold">
-          {t(section.title.ja, section.title.en)}
+          {toHelpText(i18n, section.title)}
           {section.isNew && (
             <span className="rounded bg-pink-500 px-1 font-bold text-[10px] text-white leading-4">
               NEW
@@ -286,7 +289,7 @@ function HelpSectionCard(props: { section: HelpSection }) {
           )}
         </span>
         <span className="block text-muted-foreground text-xs leading-5">
-          {t(section.summary.ja, section.summary.en)}
+          {toHelpText(i18n, section.summary)}
         </span>
       </span>
       <ChevronRightIcon

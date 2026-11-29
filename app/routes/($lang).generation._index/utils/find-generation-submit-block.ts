@@ -1,3 +1,5 @@
+import type { MessageDescriptor } from "@lingui/core"
+import { msg } from "@lingui/core/macro"
 import type { GenerationConfigState } from "~/routes/($lang).generation._index/machines/models/generation-config-state"
 import {
   freeGenerationMaxPixels,
@@ -23,7 +25,7 @@ type Props = {
  */
 export type GenerationSubmitBlock = {
   log: { message: string; details?: Record<string, unknown> }
-  toast: string
+  toast: MessageDescriptor
   /**
    * スマホでは上に出す
    */
@@ -33,8 +35,8 @@ export type GenerationSubmitBlock = {
    */
   planGate?: {
     requiredPlan: "LITE" | "STANDARD"
-    title: string
-    description: string
+    title: MessageDescriptor
+    description: MessageDescriptor
     source: string
   }
 }
@@ -71,8 +73,7 @@ export const findGenerationSubmitBlock = (
           plan: passType ?? null,
         },
       },
-      toast:
-        "Gemini Nano Banana はライト以上、Nano Banana 2 はスタンダード以上のプランで利用できます。",
+      toast: msg`Gemini Nano Banana はライト以上、Nano Banana 2 はスタンダード以上のプランで利用できます。`,
       planGate: {
         requiredPlan:
           config.modelId === "gemini-3.1-flash-image-preview"
@@ -80,10 +81,9 @@ export const findGenerationSubmitBlock = (
             : "LITE",
         title:
           config.modelId === "gemini-3.1-flash-image-preview"
-            ? "Nano Banana 2 はスタンダード以上で使えます"
-            : "Gemini Nano Banana はライト以上で使えます",
-        description:
-          "プランに入ると、このモデルですぐ生成できます。ほかのモデルは無料のまま使えます。",
+            ? msg`Nano Banana 2 はスタンダード以上で使えます`
+            : msg`Gemini Nano Banana はライト以上で使えます`,
+        description: msg`プランに入ると、このモデルですぐ生成できます。ほかのモデルは無料のまま使えます。`,
         source: "gemini",
       },
     }
@@ -97,12 +97,11 @@ export const findGenerationSubmitBlock = (
   ) {
     return {
       log: { message: "Blocked: IMG2IMG requires LITE+" },
-      toast: "img2imgはLITE以上のプランでご利用いただけます。",
+      toast: msg`img2imgはLITE以上のプランでご利用いただけます。`,
       planGate: {
         requiredPlan: "LITE",
-        title: "画像から生成（img2img）はライト以上で使えます",
-        description:
-          "プランに入ると、選んだ画像からそのまま生成できます。無料のまま作るときは、画像を外してください。",
+        title: msg`画像から生成（img2img）はライト以上で使えます`,
+        description: msg`プランに入ると、選んだ画像からそのまま生成できます。無料のまま作るときは、画像を外してください。`,
         source: "i2i",
       },
     }
@@ -114,12 +113,11 @@ export const findGenerationSubmitBlock = (
         message: "Blocked: multi-count requires STANDARD+",
         details: { count: config.generationCount },
       },
-      toast: "STANDARD以上のプランで生成回数をまとめて指定できます。",
+      toast: msg`STANDARD以上のプランで生成回数をまとめて指定できます。`,
       planGate: {
         requiredPlan: "STANDARD",
-        title: "続けて生成（予約生成）はスタンダード以上で使えます",
-        description:
-          "同じ設定で何回も続けて生成できます。無料のまま作るときは、回数を1回にしてください。",
+        title: msg`続けて生成（予約生成）はスタンダード以上で使えます`,
+        description: msg`同じ設定で何回も続けて生成できます。無料のまま作るときは、回数を1回にしてください。`,
         source: "repeat",
       },
     }
@@ -132,12 +130,11 @@ export const findGenerationSubmitBlock = (
         message: "Blocked: concurrent generation requires STANDARD+",
         details: { inProgressImageGenerationTasksCount },
       },
-      toast: "STANDARD以上のプランで複数枚同時生成可能です。",
+      toast: msg`STANDARD以上のプランで複数枚同時生成可能です。`,
       planGate: {
         requiredPlan: "STANDARD",
-        title: "生成中に次の生成を始めるのはスタンダード以上で使えます",
-        description:
-          "スタンダード以上なら、待たずに続けて生成できます（優先生成つき）。今の生成が終わるのを待てば、無料のままでも次を作れます。",
+        title: msg`生成中に次の生成を始めるのはスタンダード以上で使えます`,
+        description: msg`スタンダード以上なら、待たずに続けて生成できます（優先生成つき）。今の生成が終わるのを待てば、無料のままでも次を作れます。`,
         source: "concurrent",
       },
     }
@@ -157,14 +154,14 @@ export const findGenerationSubmitBlock = (
           maxTasksCount,
         },
       },
-      toast: "同時生成枚数の上限です。",
+      toast: msg`同時生成枚数の上限です。`,
     }
   }
 
   if (config.generationCount > 1 && config.controlNetImageBase64 !== null) {
     return {
       log: { message: "Blocked: ControlNet with multi-count not allowed" },
-      toast: "ControlNetを使用する場合は1枚ずつ生成下さい。",
+      toast: msg`ControlNetを使用する場合は1枚ずつ生成下さい。`,
     }
   }
 
@@ -172,7 +169,7 @@ export const findGenerationSubmitBlock = (
   if (config.modelType === "FLUX") {
     return {
       log: { message: "Blocked: FLUX discontinued" },
-      toast: "FLUXモデルは提供を終了しました。ほかのモデルを選んでください。",
+      toast: msg`FLUXモデルは提供を終了しました。ほかのモデルを選んでください。`,
       isTopCenterOnMobile: true,
     }
   }
@@ -192,14 +189,12 @@ export const findGenerationSubmitBlock = (
           message: "Blocked: size over free limit",
           details: { width, height, scale },
         },
-        toast:
-          "サブスクに入っていない場合、出力サイズは 2048×2048（約4メガピクセル）までです",
+        toast: msg`サブスクに入っていない場合、出力サイズは 2048×2048（約4メガピクセル）までです`,
         isTopCenterOnMobile: true,
         planGate: {
           requiredPlan: "LITE",
-          title: "このサイズはライト以上で使えます",
-          description:
-            "無料の出力サイズは 2048×2048（約4メガピクセル）までです。プランに入ると、このまま大きいサイズで生成できます。",
+          title: msg`このサイズはライト以上で使えます`,
+          description: msg`無料の出力サイズは 2048×2048（約4メガピクセル）までです。プランに入ると、このまま大きいサイズで生成できます。`,
           source: "size",
         },
       }
@@ -209,8 +204,7 @@ export const findGenerationSubmitBlock = (
   if (config.upscaleSize === 2 && config.i2iImageBase64) {
     return {
       log: { message: "Blocked: HighRes with IMG2IMG" },
-      toast:
-        "高解像度とi2iの組み合わせは現在一時停止しております、申し訳ございません",
+      toast: msg`高解像度とi2iの組み合わせは現在一時停止しております、申し訳ございません`,
       isTopCenterOnMobile: true,
     }
   }
@@ -223,8 +217,7 @@ export const findGenerationSubmitBlock = (
         message: "Blocked: ControlNet with SD2 model",
         details: { model: props.modelName ?? null },
       },
-      toast:
-        "SD2 のモデルでは ControlNet（ポーズ・線画などの指定）を使えません。画像を外すか、ほかのモデルを選んでください。",
+      toast: msg`SD2 のモデルでは ControlNet（ポーズ・線画などの指定）を使えません。画像を外すか、ほかのモデルを選んでください。`,
       isTopCenterOnMobile: true,
     }
   }
@@ -237,7 +230,7 @@ export const findGenerationSubmitBlock = (
         message: "Blocked: ControlNet with DiT model",
         details: { model: props.modelName },
       },
-      toast: `${ditModelLabel} では ControlNet（ポーズ・線画などの指定）を使えません。画像を外すか、ほかのモデルを選んでください。`,
+      toast: msg`${ditModelLabel} では ControlNet（ポーズ・線画などの指定）を使えません。画像を外すか、ほかのモデルを選んでください。`,
       isTopCenterOnMobile: true,
     }
   }
@@ -248,8 +241,7 @@ export const findGenerationSubmitBlock = (
   ) {
     return {
       log: { message: "Blocked: ControlNet settings incomplete" },
-      toast:
-        "ControlNetの画像が設定されていますが、詳細設定が完了していません。画像を消すか、設定を完了して下さい。",
+      toast: msg`ControlNetの画像が設定されていますが、詳細設定が完了していません。画像を消すか、設定を完了して下さい。`,
     }
   }
 

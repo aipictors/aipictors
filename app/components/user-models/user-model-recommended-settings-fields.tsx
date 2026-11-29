@@ -1,3 +1,4 @@
+import { useLingui } from "@lingui/react/macro"
 import { useEffect, useState } from "react"
 import { Input } from "~/components/ui/input"
 import { Label } from "~/components/ui/label"
@@ -88,6 +89,7 @@ function NumberField(props: {
  * チェックポイントのおすすめ生成設定。入れた項目だけ、生成画面の「おすすめ設定を使う」で反映される
  */
 export function UserModelRecommendedSettingsFields(props: Props) {
+  const { t } = useLingui()
   const value = props.value ?? EMPTY
 
   const update = (patch: Partial<UserModelRecommendedSettings>) => {
@@ -107,9 +109,9 @@ export function UserModelRecommendedSettingsFields(props: Props) {
   return (
     <div className="space-y-3 rounded-md border p-3">
       <div className="space-y-1">
-        <p className="font-semibold text-sm">おすすめの生成設定（任意）</p>
+        <p className="font-semibold text-sm">{t`おすすめの生成設定（任意）`}</p>
         <p className="text-muted-foreground text-xs leading-relaxed">
-          このモデルに合う設定を入れておくと、生成画面で「おすすめ設定を使う」を押すだけで使えます。分からない項目は空欄のままで大丈夫です。
+          {t`このモデルに合う設定を入れておくと、生成画面で「おすすめ設定を使う」を押すだけで使えます。分からない項目は空欄のままで大丈夫です。`}
         </p>
       </div>
       <div className="grid grid-cols-1 gap-3 sm:grid-cols-2">
@@ -121,11 +123,11 @@ export function UserModelRecommendedSettingsFields(props: Props) {
               update({ sampler: next === NONE ? null : next })
             }
           >
-            <SelectTrigger aria-label="おすすめの Sampler">
-              <SelectValue>{value.sampler ?? "指定しない"}</SelectValue>
+            <SelectTrigger aria-label={t`おすすめの Sampler`}>
+              <SelectValue>{value.sampler ?? t`指定しない`}</SelectValue>
             </SelectTrigger>
             <SelectContent>
-              <SelectItem value={NONE}>指定しない</SelectItem>
+              <SelectItem value={NONE}>{t`指定しない`}</SelectItem>
               {GENERATION_SAMPLER_OPTIONS.map((option) => (
                 <SelectItem key={option.value} value={option.value}>
                   {option.value}
@@ -142,13 +144,13 @@ export function UserModelRecommendedSettingsFields(props: Props) {
               update({ scheduler: next === NONE ? null : next })
             }
           >
-            <SelectTrigger aria-label="おすすめの Schedule type">
+            <SelectTrigger aria-label={t`おすすめの Schedule type`}>
               <SelectValue>
-                {value.scheduler ?? "指定しない（自動）"}
+                {value.scheduler ?? t`指定しない（自動）`}
               </SelectValue>
             </SelectTrigger>
             <SelectContent>
-              <SelectItem value={NONE}>指定しない（自動）</SelectItem>
+              <SelectItem value={NONE}>{t`指定しない（自動）`}</SelectItem>
               {GENERATION_SCHEDULER_OPTIONS.filter(
                 (option) => option.value !== null,
               ).map((option) => (
@@ -164,7 +166,7 @@ export function UserModelRecommendedSettingsFields(props: Props) {
           label="CFG Scale（1〜15）"
           min={1}
           max={15}
-          placeholder="例: 7"
+          placeholder={t`例: 7`}
           value={value.cfgScale}
           onChange={(next) => update({ cfgScale: next })}
         />
@@ -173,7 +175,7 @@ export function UserModelRecommendedSettingsFields(props: Props) {
           label="Steps（4〜30）"
           min={4}
           max={30}
-          placeholder="例: 20"
+          placeholder={t`例: 20`}
           value={value.steps}
           onChange={(next) => update({ steps: next })}
         />
@@ -182,20 +184,20 @@ export function UserModelRecommendedSettingsFields(props: Props) {
           label="Clip skip（1〜12）"
           min={1}
           max={12}
-          placeholder="例: 2"
+          placeholder={t`例: 2`}
           value={value.clipSkip}
           onChange={(next) => update({ clipSkip: next })}
         />
       </div>
       <div className="space-y-1.5">
         <Label className="text-xs" htmlFor="recommended-quality-prompt">
-          品質プロンプト（生成時に先頭へ足します）
+          {t`品質プロンプト（生成時に先頭へ足します）`}
         </Label>
         <Textarea
           id="recommended-quality-prompt"
           rows={2}
           maxLength={2000}
-          placeholder="例: masterpiece, best quality"
+          placeholder={t`例: masterpiece, best quality`}
           value={value.qualityPrompt ?? ""}
           onChange={(event) =>
             update({ qualityPrompt: event.target.value || null })
@@ -204,13 +206,13 @@ export function UserModelRecommendedSettingsFields(props: Props) {
       </div>
       <div className="space-y-1.5">
         <Label className="text-xs" htmlFor="recommended-negative-prompt">
-          ネガティブプロンプト
+          {t({ message: `ネガティブプロンプト`, context: "Negative Prompt" })}
         </Label>
         <Textarea
           id="recommended-negative-prompt"
           rows={3}
           maxLength={2000}
-          placeholder="例: lowres, bad anatomy, bad hands, watermark"
+          placeholder={t`例: lowres, bad anatomy, bad hands, watermark`}
           value={value.negativePrompt ?? ""}
           onChange={(event) =>
             update({ negativePrompt: event.target.value || null })
@@ -220,9 +222,9 @@ export function UserModelRecommendedSettingsFields(props: Props) {
       {value.source && (
         <p className="text-muted-foreground text-xs leading-relaxed">
           {value.source === "civitai"
-            ? "今の内容は Civitai の作例から自動で作りました。"
-            : "今の内容はベースモデルの定番を自動で入れました。"}
-          変更して保存すると、あなたのおすすめとして表示されます。
+            ? t`今の内容は Civitai の作例から自動で作りました。`
+            : t`今の内容はベースモデルの定番を自動で入れました。`}
+          {t`変更して保存すると、あなたのおすすめとして表示されます。`}
         </p>
       )}
     </div>

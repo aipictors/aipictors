@@ -1,6 +1,7 @@
-import { useLingui } from "@lingui/react/macro"
 import { gql, useLazyQuery, useMutation, useQuery } from "@apollo/client/index"
-import { Link, useNavigate } from "~/lib/app/locale-router"
+import type { I18n } from "@lingui/core"
+import { msg } from "@lingui/core/macro"
+import { useLingui } from "@lingui/react/macro"
 import {
   addDays,
   addMonths,
@@ -10,7 +11,6 @@ import {
   startOfDay,
   startOfMonth,
 } from "date-fns"
-import { ja } from "date-fns/locale"
 import {
   AlertTriangleIcon,
   ArrowLeftIcon,
@@ -31,10 +31,17 @@ import { Input } from "~/components/ui/input"
 import { Switch } from "~/components/ui/switch"
 import { Textarea } from "~/components/ui/textarea"
 import { AuthContext } from "~/contexts/auth-context"
-import { DEFAULT_LOCALE } from "~/lib/i18n/locales"
+import { useLocale } from "~/hooks/use-locale"
+import { useContentText } from "~/hooks/use-translation"
+import { Link, useNavigate } from "~/lib/app/locale-router"
+import { DEFAULT_LOCALE, type SupportedLocale } from "~/lib/i18n/locales"
 import { cn } from "~/lib/utils"
 import { createCalendarCells } from "~/routes/($lang)._main.themes._index/utils/create-calendar-cells"
 import { getJstDate } from "~/utils/jst-date"
+import {
+  toCalendarDateText,
+  toWeekdayText,
+} from "~/utils/to-calendar-date-text"
 
 type MutationData = {
   createThemeProposal: {
@@ -47,6 +54,7 @@ type MutationData = {
 type DailyTheme = {
   id: string
   title: string
+  enTitle: string | null
   dateText: string
   year: number
   month: number
@@ -82,6 +90,15 @@ type CalendarThemeProposalsQueryData = {
 
 type DayState = "official" | "open" | "proposed" | "adopted" | "closed"
 
+/** 日付と曜日（日本語は「11月28日（土）」、英語は「Sat, 11/28」） */
+const toDayLabel = (i18n: I18n, locale: SupportedLocale, dateText: string) => {
+  const date = parseISO(dateText)
+  const month = date.getMonth() + 1
+  const day = date.getDate()
+  const weekDayText = toWeekdayText(locale, date)
+  return i18n._(msg`${month}月${day}日（${weekDayText}）`)
+}
+
 type CalendarDay = {
   day: number
   dateText: string
@@ -105,6 +122,8 @@ const THEME_PROPOSAL_MAX_MONTHS_AHEAD = 3
 
 export default function NewThemeProposalPage() {
   const { t: tl, i18n } = useLingui()
+  const locale = useLocale()
+  const content = useContentText()
   const navigate = useNavigate()
   const authContext = useContext(AuthContext)
   const today = startOfDay(getJstDate(new Date()))
@@ -307,7 +326,7 @@ export default function NewThemeProposalPage() {
     }
   }
 
-  const dateLabel = format(parseISO(date), "M月d日（EEE）", { locale: ja })
+  const dateLabel = toDayLabel(i18n, locale, date)
   const isDefaultLocale = i18n.locale === DEFAULT_LOCALE
   // 英語の文は日付をそのまま（yyyy-MM-dd）出す
   const proposalDateText = isDefaultLocale ? dateLabel : date
@@ -459,9 +478,7 @@ export default function NewThemeProposalPage() {
                           : "border-emerald-300 bg-emerald-50 text-emerald-800 hover:border-emerald-500 dark:border-emerald-800 dark:bg-emerald-950/40 dark:text-emerald-200",
                       )}
                     >
-                      {format(parseISO(item.dateText), "M/d (EEE)", {
-                        locale: ja,
-                      })}
+                      {`${format(parseISO(item.dateText), "M/d")} (${toWeekdayText(locale, parseISO(item.dateText))})`}
                     </button>
                   ))}
                 </div>
@@ -614,8 +631,9 @@ export default function NewThemeProposalPage() {
                       }
                     }}
                     aria-pressed={isSelected}
-                    aria-label={format(parseISO(item.dateText), "M月d日", {
-                      locale: ja,
+                    aria-label={toCalendarDateText(locale, {
+                      month: parseISO(item.dateText).getMonth() + 1,
+                      day: parseISO(item.dateText).getDate(),
                     })}
                     className={cn(
                       "relative flex h-14 flex-col items-center justify-start gap-0.5 overflow-hidden rounded-xl border p-1 text-left transition md:h-20 md:items-stretch md:p-1.5",
@@ -641,7 +659,8 @@ export default function NewThemeProposalPage() {
                       )}
                     >
                       {item.state === "official" && item.theme
-                        ? item.theme.title
+                        ? (content.tag(item.theme.title, item.theme.enTitle) ??
+                          "")
                         : item.state === "adopted"
                           ? (item.proposals.find(
                               (proposal) => proposal.status === "ADOPTED",
@@ -772,8 +791,13 @@ function DayDetail(props: {
   onSelect(): void
 }) {
   const { t: tl, i18n } = useLingui()
+  const locale = useLocale()
+  const content = useContentText()
 
   const day = props.day
+  const themeTitle = day.theme
+    ? content.tag(day.theme.title, day.theme.enTitle)
+    : null
   const deadlineText = format(
     addDays(parseISO(day.dateText), -(THEME_PROPOSAL_DEADLINE_DAYS + 1)),
     i18n.locale === DEFAULT_LOCALE ? "M月d日" : "MMM d",
@@ -786,9 +810,7 @@ function DayDetail(props: {
   return (
     <div className="space-y-2 rounded-2xl bg-muted/50 p-3">
       <div className="flex items-center justify-between gap-2">
-        <p className="font-bold">
-          {format(parseISO(day.dateText), "M月d日（EEE）", { locale: ja })}
-        </p>
+        <p className="font-bold">{toDayLabel(i18n, locale, day.dateText)}</p>
         {day.isSelectable && !props.isSelected && (
           <Button
             size="sm"
@@ -811,7 +833,9 @@ function DayDetail(props: {
           className="block text-sm hover:underline"
         >
           {tl`お題`}:{" "}
-          <span className="font-semibold">「{day.theme.title}」</span>
+          {themeTitle !== null && (
+            <span className="font-semibold">「{themeTitle}」</span>
+          )}
         </Link>
       )}
 
@@ -843,9 +867,11 @@ function DayDetail(props: {
               className="flex items-center justify-between gap-2 rounded-xl bg-background px-3 py-2 text-sm"
             >
               <span className="min-w-0">
-                <span className="block truncate font-medium">
-                  「{proposal.inputTheme}」
-                </span>
+                {content.tag(proposal.inputTheme, null) !== null && (
+                  <span className="block truncate font-medium">
+                    「{content.tag(proposal.inputTheme, null)}」
+                  </span>
+                )}
                 <span className="block truncate text-muted-foreground text-xs">
                   {proposal.proposerName}
                   {proposal.status === "ADOPTED" && ` ・ ${tl`採用`}`}
@@ -904,6 +930,7 @@ const DailyThemesQuery = gql`
     dailyThemes(offset: $offset, limit: $limit, where: $where) {
       id
       title
+      enTitle
       dateText
       year
       month

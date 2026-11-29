@@ -1,3 +1,4 @@
+import { useLingui } from "@lingui/react/macro"
 import { useSearchParams } from "@remix-run/react"
 import { useEffect, useRef } from "react"
 import { toast } from "sonner"
@@ -24,6 +25,7 @@ import { useUserModelSelection } from "~/routes/($lang).generation._index/hooks/
  * - ?model=<id> 公式モデル、?lora=<name> 公式 LoRA（モデルライブラリの「生成に使う」）
  */
 export function GenerationUserModelFromUrl() {
+  const { t, i18n } = useLingui()
   const [searchParams, setSearchParams] = useSearchParams()
   const userModelId = searchParams.get("userModel")
   const officialModelId = searchParams.get("model")
@@ -68,15 +70,18 @@ export function GenerationUserModelFromUrl() {
       selection.clearCheckpoint({ restore: false })
     }
     context.updateModelId(next.id, next.type)
+    const { loraName } = props
+    const familyLabel = i18n._(loraFamilyLabel(props.family))
+    const modelName = next.displayName ?? next.name
     toast(
-      `LoRA「${props.loraName}」は ${loraFamilyLabel(props.family)} 用なので、モデルを「${next.displayName ?? next.name}」に切り替えました`,
+      t`LoRA「${loraName}」は ${familyLabel} 用なので、モデルを「${modelName}」に切り替えました`,
       {
         position: "top-center",
         duration: 8000,
         action:
           current && !previousCheckpoint
             ? {
-                label: "元に戻す",
+                label: t`元に戻す`,
                 onClick: () => context.updateModelId(current.id, current.type),
               }
             : undefined,
@@ -92,7 +97,7 @@ export function GenerationUserModelFromUrl() {
 
   useEffect(() => {
     if (!userModelId || error === null) return
-    toast("モデルを読み込めませんでした。削除された可能性があります")
+    toast(t`モデルを読み込めませんでした。削除された可能性があります`)
     removeParams(["userModel"])
   }, [error])
 
@@ -102,17 +107,18 @@ export function GenerationUserModelFromUrl() {
     appliedRef.current = userModelId
 
     if (model.status !== "READY") {
-      toast("このモデルはまだ生成に使えません")
+      toast(t`このモデルはまだ生成に使えません`)
       removeParams(["userModel"])
       return
     }
 
+    const modelName = model.name
     if (model.kind === "CHECKPOINT") {
       selection.selectCheckpoint(model)
-      toast(`「${model.name}」を選択しました`, { position: "top-center" })
+      toast(t`「${modelName}」を選択しました`, { position: "top-center" })
     } else if (!selection.selectedLoraIds.includes(model.id)) {
       selection.toggleLora(model)
-      toast(`LoRA「${model.name}」を追加しました`, { position: "top-center" })
+      toast(t`LoRA「${modelName}」を追加しました`, { position: "top-center" })
       switchModelForLora({
         loraName: model.name,
         family: userModelLoraFamily(model.baseModel),
@@ -138,7 +144,8 @@ export function GenerationUserModelFromUrl() {
           selection.clearCheckpoint({ restore: false })
         }
         context.updateModelId(official.id, official.type)
-        toast(`「${official.displayName ?? official.name}」を選択しました`, {
+        const modelName = official.displayName ?? official.name
+        toast(t`「${modelName}」を選択しました`, {
           position: "top-center",
         })
       }
@@ -153,8 +160,9 @@ export function GenerationUserModelFromUrl() {
         if (
           context.promptLoraModels.length >= context.availableLoraModelsCount
         ) {
+          const limit = context.availableLoraModelsCount
           toast(
-            `LoRA は ${context.availableLoraModelsCount} 個まで使えます。どれかを外してから追加してください`,
+            t`LoRA は ${limit} 個まで使えます。どれかを外してから追加してください`,
           )
         } else {
           context.changeLoraModel(
@@ -163,7 +171,8 @@ export function GenerationUserModelFromUrl() {
               ? lora.triggerWord
               : undefined,
           )
-          toast(`LoRA「${lora.name}」を追加しました`, {
+          const modelName = lora.name
+          toast(t`LoRA「${modelName}」を追加しました`, {
             position: "top-center",
           })
           switchModelForLora({

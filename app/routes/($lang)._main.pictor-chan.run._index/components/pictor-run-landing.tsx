@@ -8,8 +8,6 @@ import {
   PICTOR_RUN_STAGES,
   toPictorRunStageFile,
 } from "~/components/pictor-run/pictor-run-stages"
-import { useLocale } from "~/hooks/use-locale"
-import { DEFAULT_LOCALE } from "~/lib/i18n/locales"
 import { Link } from "~/lib/app/locale-router"
 import { PictorChanGameSection } from "~/routes/($lang)._main.pictor-chan._index/components/pictor-chan-game-section"
 import { PictorChanLobbySection } from "~/routes/($lang)._main.pictor-chan._index/components/pictor-chan-lobby-section"
@@ -52,7 +50,6 @@ export const PICTOR_RUN_FAQ: readonly {
  */
 export function PictorRunLanding(): React.ReactNode {
   const { t: tl, i18n } = useLingui()
-  const locale = useLocale()
   /** ゲームを開いているか（lobby = ロビーから始める） */
   const [game, setGame] = useState<"run" | "lobby" | null>(null)
   const [crowd, setCrowd] = useState<{ lobby: number; playing: number } | null>(
@@ -181,10 +178,10 @@ export function PictorRunLanding(): React.ReactNode {
         <ol className="mt-5 grid grid-cols-2 gap-3 sm:grid-cols-3 md:grid-cols-4">
           {PICTOR_RUN_STAGES.map((stage, index) => {
             const stageNumber = index + 1
-            const stageName = locale === DEFAULT_LOCALE ? stage.ja : stage.en
+            const stageName = i18n._(stage.name)
             return (
               <li
-                key={stage.ja}
+                key={stage.id}
                 className="overflow-hidden rounded-2xl border bg-card"
               >
                 <img

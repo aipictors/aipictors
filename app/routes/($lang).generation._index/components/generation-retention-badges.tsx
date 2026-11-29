@@ -1,8 +1,5 @@
 import { useLingui } from "@lingui/react/macro"
 import { ClockIcon, CrownIcon, LockIcon } from "lucide-react"
-import { useLocale } from "~/hooks/use-locale"
-import { useTranslation } from "~/hooks/use-translation"
-import { DEFAULT_LOCALE } from "~/lib/i18n/locales"
 import { Link } from "~/lib/app/locale-router"
 import { cn } from "~/lib/utils"
 import {
@@ -49,14 +46,10 @@ export function GenerationRetentionExpiredOverlay(props: {
   /** 下の履歴を押せるようにする（選択中や、プランで戻せないもの）。このときは案内だけ出す */
   isEditMode: boolean
 }) {
-  const t = useTranslation()
-  const { t: tl } = useLingui()
+  const { t: tl, i18n } = useLingui()
   const plan = props.restorePlan
-  const planLabel = plan ? toRetentionPlanLabel(plan, t.isEnglish) : null
-  const locale = useLocale()
-  const period = plan
-    ? toRetentionPeriodLabel(plan, locale !== DEFAULT_LOCALE)
-    : ""
+  const planLabel = plan ? toRetentionPlanLabel(plan, i18n) : null
+  const period = plan ? toRetentionPeriodLabel(plan, i18n) : ""
 
   return (
     <div

@@ -1,13 +1,16 @@
-import { useTranslation } from "~/hooks/use-translation"
 import { useQuery } from "@apollo/client/index"
-import { Link } from "~/lib/app/locale-router"
+import type { MessageDescriptor } from "@lingui/core"
+import { msg } from "@lingui/core/macro"
+import { useLingui } from "@lingui/react/macro"
 import type { FragmentOf } from "gql.tada"
 import { graphql } from "gql.tada"
 import { useContext, useEffect, useRef, useState } from "react"
-import { Avatar, AvatarFallback, AvatarImage } from "~/components/ui/avatar"
 import { CroppedWorkSquare } from "~/components/cropped-work-square"
 import { LikeButton } from "~/components/like-button"
+import { Avatar, AvatarFallback, AvatarImage } from "~/components/ui/avatar"
 import { AuthContext } from "~/contexts/auth-context"
+import { useTranslation } from "~/hooks/use-translation"
+import { Link } from "~/lib/app/locale-router"
 import { UserNameBadge } from "~/routes/($lang)._main._index/components/user-name-badge"
 import { withIconUrlFallback } from "~/utils/with-icon-url-fallback"
 
@@ -22,18 +25,18 @@ type Props = {
   isSensitive?: boolean
 }
 
-function toAwardLabel(awardTier: string) {
+function toAwardLabel(awardTier: string): MessageDescriptor {
   switch (awardTier) {
     case "FIRST":
-      return "1位"
+      return msg({ message: `1位`, context: "#1" })
     case "TOP3":
-      return "TOP3"
+      return msg`TOP3`
     case "TOP10":
-      return "TOP10"
+      return msg`TOP10`
     case "TOP30":
-      return "TOP30"
+      return msg`TOP30`
     default:
-      return "ランクイン"
+      return msg`ランクイン`
   }
 }
 
@@ -55,6 +58,9 @@ function RankingCommentPreview(props: {
   awardTier: string
   generatedAt: number | null | undefined
 }) {
+  const { t: tl, i18n } = useLingui()
+  const awardLabel = i18n._(toAwardLabel(props.awardTier))
+  const { score } = props
   return (
     <div className="rounded-[28px] border border-orange-200/80 bg-linear-to-br from-orange-50 via-white to-amber-50 p-4 shadow-sm dark:border-orange-900/60 dark:from-stone-900 dark:via-stone-950 dark:to-orange-950/60">
       <div className="flex items-start gap-3">
@@ -63,7 +69,7 @@ function RankingCommentPreview(props: {
             <AvatarImage
               resizeWidth={240}
               src={PICTOR_CHAN_ICON_URL}
-              alt="ぴくたーちゃん"
+              alt={tl`ぴくたーちゃん`}
             />
             <AvatarFallback>ぴ</AvatarFallback>
           </Avatar>
@@ -75,10 +81,10 @@ function RankingCommentPreview(props: {
               to="/pictor-chan"
               className="font-semibold text-foreground text-sm hover:underline dark:text-zinc-100"
             >
-              ぴくたーちゃん
+              {tl`ぴくたーちゃん`}
             </Link>
             <span className="rounded-full bg-orange-100 px-2 py-0.5 font-medium text-[11px] text-orange-700 dark:bg-orange-950/70 dark:text-orange-200">
-              {toAwardLabel(props.awardTier)} / {props.score}点
+              {tl`${awardLabel} / ${score}点`}
             </span>
             {formatGeneratedAt(props.generatedAt) && (
               <span className="text-[11px] text-muted-foreground">
@@ -107,16 +113,24 @@ function RankingWorkCard(props: {
   featured?: boolean
 }) {
   const t = useTranslation()
+  const { t: tl, i18n } = useLingui()
   const { workItem, featured = false } = props
 
   if (!workItem.work) {
     return null
   }
+  const { overallScore } = workItem
 
   return (
     <article className="group overflow-hidden rounded-[28px] border border-border/40 bg-background/90 shadow-sm transition-all duration-300 hover:-translate-y-1 hover:shadow-xl">
       <div className={featured ? "p-4 sm:p-5" : "p-3 sm:p-4"}>
-        <div className={featured ? "grid gap-4 sm:gap-5 lg:grid-cols-[minmax(0,220px)_minmax(0,1fr)] lg:items-start" : "space-y-3"}>
+        <div
+          className={
+            featured
+              ? "grid gap-4 sm:gap-5 lg:grid-cols-[minmax(0,220px)_minmax(0,1fr)] lg:items-start"
+              : "space-y-3"
+          }
+        >
           <div className="space-y-3">
             <div className="relative overflow-hidden rounded-[24px] bg-muted/30">
               <CroppedWorkSquare
@@ -124,7 +138,9 @@ function RankingWorkCard(props: {
                 workId={workItem.work.id}
                 subWorksCount={workItem.work.subWorksCount}
                 imageUrl={workItem.work.smallThumbnailImageURL}
-                thumbnailImagePosition={workItem.work.thumbnailImagePosition ?? 0}
+                thumbnailImagePosition={
+                  workItem.work.thumbnailImagePosition ?? 0
+                }
                 size="auto"
                 imageWidth={workItem.work.smallThumbnailImageWidth}
                 imageHeight={workItem.work.smallThumbnailImageHeight}
@@ -132,7 +148,7 @@ function RankingWorkCard(props: {
                 commentsCount={workItem.work.commentsCount}
               />
               <div className="absolute top-3 left-3 rounded-full bg-black/75 px-3 py-1 font-bold text-white text-xs shadow-lg">
-                {workItem.overallScore}点
+                {tl`${overallScore}点`}
               </div>
               <div className="absolute right-2 bottom-2">
                 <LikeButton
@@ -148,12 +164,18 @@ function RankingWorkCard(props: {
             </div>
 
             <div className="space-y-2">
-              <p className={featured ? "line-clamp-2 font-bold text-base text-foreground sm:text-lg" : "line-clamp-2 font-bold text-sm text-foreground sm:text-base"}>
+              <p
+                className={
+                  featured
+                    ? "line-clamp-2 font-bold text-base text-foreground sm:text-lg"
+                    : "line-clamp-2 font-bold text-sm text-foreground sm:text-base"
+                }
+              >
                 {t.workTitle(workItem.work.title, workItem.work.enTitle)}
               </p>
               <div className="flex flex-wrap items-center gap-2 text-xs">
                 <span className="rounded-full bg-amber-100 px-2.5 py-1 font-semibold text-amber-700 dark:bg-amber-950/60 dark:text-amber-200">
-                  {toAwardLabel(workItem.awardTier)}
+                  {i18n._(toAwardLabel(workItem.awardTier))}
                 </span>
                 <span className="rounded-full bg-slate-100 px-2.5 py-1 text-slate-600 dark:bg-zinc-800 dark:text-zinc-300">
                   #{workItem.index}
@@ -164,7 +186,9 @@ function RankingWorkCard(props: {
             {workItem.work.user && (
               <UserNameBadge
                 userId={workItem.work.user.id}
-                userIconImageURL={withIconUrlFallback(workItem.work.user.iconUrl)}
+                userIconImageURL={withIconUrlFallback(
+                  workItem.work.user.iconUrl,
+                )}
                 name={workItem.work.user.name}
                 width={"md"}
                 likesCount={workItem.work.likesCount}
@@ -172,21 +196,26 @@ function RankingWorkCard(props: {
             )}
           </div>
 
-          {featured && <div className="min-w-0 space-y-4">
-            {workItem.index <= 5 && workItem.pictorComment ? (
-              <RankingCommentPreview
-                title={t.workTitle(workItem.work.title, workItem.work.enTitle)}
-                comment={workItem.pictorComment}
-                score={workItem.overallScore}
-                awardTier={workItem.awardTier}
-                generatedAt={workItem.pictorCommentGeneratedAt}
-              />
-            ) : (
-              <div className="flex h-full min-h-40 items-center justify-center rounded-[28px] border border-dashed border-border/50 bg-muted/20 px-6 py-10 text-center text-muted-foreground text-sm">
-                コメントはまだ生成されていません。
-              </div>
-            )}
-          </div>}
+          {featured && (
+            <div className="min-w-0 space-y-4">
+              {workItem.index <= 5 && workItem.pictorComment ? (
+                <RankingCommentPreview
+                  title={t.workTitle(
+                    workItem.work.title,
+                    workItem.work.enTitle,
+                  )}
+                  comment={workItem.pictorComment}
+                  score={workItem.overallScore}
+                  awardTier={workItem.awardTier}
+                  generatedAt={workItem.pictorCommentGeneratedAt}
+                />
+              ) : (
+                <div className="flex h-full min-h-40 items-center justify-center rounded-[28px] border border-dashed border-border/50 bg-muted/20 px-6 py-10 text-center text-muted-foreground text-sm">
+                  {tl`コメントはまだ生成されていません。`}
+                </div>
+              )}
+            </div>
+          )}
         </div>
       </div>
     </article>

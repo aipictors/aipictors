@@ -1,3 +1,4 @@
+import { msg } from "@lingui/core/macro"
 import { useLingui } from "@lingui/react/macro"
 import type { MetaFunction } from "@remix-run/cloudflare"
 import { useLocation, useSearchParams } from "@remix-run/react"
@@ -14,21 +15,26 @@ import { Switch } from "~/components/ui/switch"
 import { Textarea } from "~/components/ui/textarea"
 import { AuthContext } from "~/contexts/auth-context"
 import { useContentMode } from "~/hooks/use-content-mode"
-import { useTranslation } from "~/hooks/use-translation"
+import { useLocale } from "~/hooks/use-locale"
 import { Link, useNavigate } from "~/lib/app/locale-router"
+import { getLinguiI18nForLang } from "~/lib/i18n/lingui"
+import { DEFAULT_LOCALE } from "~/lib/i18n/locales"
 import {
   type OpenRequestConfig,
   openRequestErrorMessage,
   openRequestsGet,
   openRequestsPost,
 } from "~/lib/open-requests-api"
-import { DEFAULT_LOCALE } from "~/lib/i18n/locales"
 import { formatCoins } from "~/lib/requests-api"
 import { getViewerRequestHeaders } from "~/lib/viewer-request-headers"
 import { LazyPurchasePremiumCoinsDialog as PurchasePremiumCoinsDialog } from "~/routes/($lang).settings.points/components/lazy-purchase-premium-coins-dialog"
 
-export const meta: MetaFunction = () => [
-  { title: "募集する | 募集リクエスト | Aipictors" },
+export const meta: MetaFunction = (props) => [
+  {
+    title: getLinguiI18nForLang(props.params.lang)._(
+      msg`募集する | 募集リクエスト | Aipictors`,
+    ),
+  },
   { name: "robots", content: "noindex" },
 ]
 
@@ -71,8 +77,8 @@ const loadDraft = (): Draft => {
 
 /** 募集リクエストを出す */
 export default function NewOpenRequestPage() {
-  const t = useTranslation()
   const { t: tl, i18n } = useLingui()
+  const locale = useLocale()
   const auth = useContext(AuthContext)
   const navigate = useNavigate()
   const location = useLocation()
@@ -153,14 +159,14 @@ export default function NewOpenRequestPage() {
   const maxCoins = config?.maxCoins ?? 100000
   const feeRate = (config?.feePpm ?? 100000) / 1000000
   const isDefaultLocale = i18n.locale === DEFAULT_LOCALE
-  const minCoinsText = formatCoins(minCoins, !isDefaultLocale)
-  const maxCoinsText = formatCoins(maxCoins, !isDefaultLocale)
+  const minCoinsText = formatCoins(minCoins, locale)
+  const maxCoinsText = formatCoins(maxCoins, locale)
   const feePercent = Math.round(feeRate * 100)
   const receivedCoinsText = formatCoins(
     Math.floor(draft.rewardCoins * (1 - feeRate)),
-    !isDefaultLocale,
+    locale,
   )
-  const shortageText = formatCoins(shortage, !isDefaultLocale)
+  const shortageText = formatCoins(shortage, locale)
   const rewardOk =
     draft.rewardCoins >= minCoins && draft.rewardCoins <= maxCoins
   const canSubmit =
@@ -192,7 +198,7 @@ export default function NewOpenRequestPage() {
       toast.success(tl`募集を出しました`)
       navigate(`/requests/open/${data.requestId}`)
     } catch (error) {
-      toast.error(openRequestErrorMessage(error, t.isEnglish))
+      toast.error(openRequestErrorMessage(error, i18n))
     } finally {
       setSubmitting(false)
     }
@@ -267,7 +273,7 @@ export default function NewOpenRequestPage() {
                 className={appFilterChipClassName(draft.rewardCoins === n)}
                 onClick={() => setDraft((d) => ({ ...d, rewardCoins: n }))}
               >
-                {formatCoins(n, t.isEnglish)}
+                {formatCoins(n, locale)}
               </button>
             ))}
           </div>

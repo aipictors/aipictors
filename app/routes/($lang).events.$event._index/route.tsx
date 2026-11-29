@@ -1,15 +1,10 @@
 import { useLingui } from "@lingui/react/macro"
-import { toSafeUserEventDescriptionHtml } from "~/utils/user-event-description-html"
-import { isR18Work } from "~/lib/is-r18-work"
-import { UserEventReportDialog } from "~/routes/($lang).events.$event._index/components/user-event-report-dialog"
 import type {
   HeadersFunction,
   LoaderFunctionArgs,
   MetaFunction,
 } from "@remix-run/cloudflare"
 import { useLoaderData, useParams, useSearchParams } from "@remix-run/react"
-import { Link } from "~/lib/app/locale-router"
-import { DEFAULT_LOCALE } from "~/lib/i18n/locales"
 import { format } from "date-fns"
 import { graphql } from "gql.tada"
 import {
@@ -30,7 +25,16 @@ import {
   Trophy,
 } from "lucide-react"
 import React, { useContext, useEffect, useId } from "react"
+import type { Thing, WithContext } from "schema-dts"
 import { toast } from "sonner"
+import { AppJsonLdScript } from "~/components/app/app-jsonld-script"
+import { appPillTabClassName } from "~/components/app/app-pill-tab"
+import {
+  isMedalRank,
+  RANK_MEDAL_STYLES,
+  RankCrown,
+  RankMedalBadge,
+} from "~/components/ranking/ranking-medal"
 import { SensitiveToggle } from "~/components/sensitive/sensitive-toggle"
 import { Avatar, AvatarFallback, AvatarImage } from "~/components/ui/avatar"
 import { Button } from "~/components/ui/button"
@@ -44,8 +48,11 @@ import { Switch } from "~/components/ui/switch"
 import { config, META } from "~/config"
 import { AuthContext } from "~/contexts/auth-context"
 import { usePersistentState } from "~/hooks/use-persistent-state"
-import { useTranslation } from "~/hooks/use-translation"
+import { createContentText, useTranslation } from "~/hooks/use-translation"
+import { Link } from "~/lib/app/locale-router"
+import { DEFAULT_LOCALE, toLocaleFromPathPrefix } from "~/lib/i18n/locales"
 import type { IntrospectionEnum } from "~/lib/introspection-enum"
+import { isR18Work } from "~/lib/is-r18-work"
 import { loaderClient } from "~/lib/loader-client"
 import { cn } from "~/lib/utils"
 import { CopyWorkUrlButton } from "~/routes/($lang)._main.posts.$post._index/components/work-action-copy-url"
@@ -58,18 +65,11 @@ import {
   EventWorkList,
   EventWorkListItemFragment,
 } from "~/routes/($lang).events.$event._index/components/event-work-list"
+import { UserEventReportDialog } from "~/routes/($lang).events.$event._index/components/user-event-report-dialog"
 import type { SortType } from "~/types/sort-type"
 import { createMeta } from "~/utils/create-meta"
 import { toJstDisplayDate } from "~/utils/to-jst-display-date"
-import type { Thing, WithContext } from "schema-dts"
-import { AppJsonLdScript } from "~/components/app/app-jsonld-script"
-import { appPillTabClassName } from "~/components/app/app-pill-tab"
-import {
-  isMedalRank,
-  RANK_MEDAL_STYLES,
-  RankCrown,
-  RankMedalBadge,
-} from "~/components/ranking/ranking-medal"
+import { toSafeUserEventDescriptionHtml } from "~/utils/user-event-description-html"
 import { toIconImageUrl } from "~/utils/with-icon-url-fallback"
 
 const DEFAULT_WORK_ORDER_BY: IntrospectionEnum<"WorkOrderBy"> = "DATE_CREATED"
@@ -523,11 +523,22 @@ export const headers: HeadersFunction = () => ({
 })
 
 export const meta: MetaFunction<typeof loader> = ({ data, params }) => {
+  const locale = toLocaleFromPathPrefix(params.lang) ?? DEFAULT_LOCALE
+  const isJapanese = locale === DEFAULT_LOCALE
   if (!data) {
-    return [{ title: "イベントが見つかりませんでした" }]
+    return [
+      {
+        title: isJapanese
+          ? "イベントが見つかりませんでした"
+          : "Event not found",
+      },
+    ]
   }
 
   const appEvent = data.appEvent as NormalizedEvent
+  // 投稿者の文は、英語などでは日本語を含まないときだけ出す
+  const content = createContentText(!isJapanese)
+  const enEventTitle = content.text(appEvent.title)
 
   const plainDescription = toPlainText(appEvent.description)
 
@@ -546,18 +557,21 @@ export const meta: MetaFunction<typeof loader> = ({ data, params }) => {
     META.EVENTS_INDEX,
     {
       title: `${appEvent.title}（${statusText}・${period}）AIイラストイベント`,
-      enTitle: `${appEvent.title} (${period}) - AI art event`,
+      enTitle: enEventTitle
+        ? `${enEventTitle} (${period}) - AI art event`
+        : `AI art event (${period})`,
       description: `【${statusText}】${period}開催のAIイラストイベント「${appEvent.title}」。${tagText}参加作品${appEvent.worksCount.toLocaleString()}件。${plainDescription}`,
-      enDescription: `AI art event "${appEvent.title}" (${period}). ${appEvent.worksCount.toLocaleString()} entries. ${plainDescription}`,
+      enDescription: `AI art event${enEventTitle ? ` "${enEventTitle}"` : ""} (${period}). ${appEvent.worksCount.toLocaleString()} entries. ${content.text(plainDescription)}`,
       url: appEvent.thumbnailImageUrl || config.defaultOgpImageUrl,
     },
     params.lang,
   )
 
+  const imageAlt = isJapanese ? appEvent.title : enEventTitle || "AI art event"
   return [
     ...meta,
-    { property: "og:image:alt", content: appEvent.title },
-    { name: "twitter:image:alt", content: appEvent.title },
+    { property: "og:image:alt", content: imageAlt },
+    { name: "twitter:image:alt", content: imageAlt },
   ]
 }
 
@@ -604,6 +618,9 @@ const createEventJsonLd = (props: {
 }): Array<WithContext<Thing>> => {
   const event = props.event
   const prefix = props.lang === "en" ? "/en" : ""
+  const isJapanese =
+    (toLocaleFromPathPrefix(props.lang) ?? DEFAULT_LOCALE) === DEFAULT_LOCALE
+  const content = createContentText(!isJapanese)
   const pageUrl = `${config.siteURL}${prefix}/events/${event.slug}`
   const works = (event.works as EventWork[]).filter(
     (work) => work.rating !== "R18" && work.rating !== "R18G",
@@ -665,13 +682,17 @@ const createEventJsonLd = (props: {
           {
             "@context": "https://schema.org" as const,
             "@type": "ItemList" as const,
-            name: `${event.title} の参加作品`,
+            name: isJapanese
+              ? `${event.title} の参加作品`
+              : `Entries for ${content.text(event.title) || "the event"}`,
             numberOfItems: event.worksCount,
             itemListElement: works.slice(0, 20).map((work, index) => ({
               "@type": "ListItem" as const,
               position: index + 1,
               url: `${config.siteURL}${prefix}/posts/${work.id}`,
-              name: work.title || `${event.title} #${index + 1}`,
+              name: work.title
+                ? content.workTitle(work.title, work.enTitle)
+                : `${content.text(event.title) || event.title} #${index + 1}`,
               ...(work.smallThumbnailImageURL && {
                 image: work.smallThumbnailImageURL,
               }),

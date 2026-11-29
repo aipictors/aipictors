@@ -1,3 +1,4 @@
+import { msg } from "@lingui/core/macro"
 import { useLingui } from "@lingui/react/macro"
 import {
   BrushIcon,
@@ -35,45 +36,36 @@ const PANELS: [HelpMangaPanel, HelpMangaPanel, HelpMangaPanel, HelpMangaPanel] =
   [
     {
       image: "coinuse-1",
-      caption: {
-        ja: "毎日届くコイン。生成しない日はどうする？",
-        en: "Coins arrive every day. Not generating today?",
-      },
+      caption: msg`毎日届くコイン。生成しない日はどうする？`,
       bubbles: [
         {
-          ja: "生成しないと使い道ない…？",
-          en: "No use if I don't generate…?",
+          text: msg`生成しないと使い道ない…？`,
           at: "tr",
         },
       ],
     },
     {
       image: "coinuse-2",
-      caption: {
-        ja: "好きなクリエイターを「推し」て応援。購入コインならクリエイターの報酬に",
-        en: "Support creators you love. Bought coins become creator rewards",
-      },
-      bubbles: [{ ja: "推しにエール！", en: "Go, fave!", at: "tr" }],
+      caption: msg`好きなクリエイターを「推し」て応援。購入コインならクリエイターの報酬に`,
+      bubbles: [
+        {
+          text: msg({ message: `推しにエール！`, context: "Go, fave!" }),
+          at: "tr",
+        },
+      ],
     },
     {
       image: "coinuse-3",
-      caption: {
-        ja: "アイコン枠を買ったり、限定枠ガチャを引いたり",
-        en: "Buy avatar frames or pull the frame gacha",
-      },
+      caption: msg`アイコン枠を買ったり、限定枠ガチャを引いたり`,
       captionAt: "bottom",
-      bubbles: [{ ja: "URきて〜！", en: "Come on, UR!", at: "tl" }],
+      bubbles: [{ text: msg`URきて〜！`, at: "tl" }],
     },
     {
       image: "coinuse-4",
-      caption: {
-        ja: "作品の宣伝枠や、クリエイターへのリクエストにも",
-        en: "Promote your work or send a paid request",
-      },
+      caption: msg`作品の宣伝枠や、クリエイターへのリクエストにも`,
       bubbles: [
         {
-          ja: "使い道いっぱい！",
-          en: "So many ways to use them!",
+          text: msg`使い道いっぱい！`,
           at: "tr",
         },
       ],
@@ -191,7 +183,10 @@ export function PlusCoinUses() {
       </div>
 
       <HelpFourKoma
-        title={{ ja: "コインの使い道", en: "What can coins do?" }}
+        title={msg({
+          message: `コインの使い道`,
+          context: "What can coins do?",
+        })}
         panels={PANELS}
       />
 

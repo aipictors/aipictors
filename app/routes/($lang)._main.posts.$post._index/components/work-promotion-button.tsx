@@ -1,5 +1,5 @@
-import { useLingui } from "@lingui/react/macro"
 import { useLazyQuery, useMutation } from "@apollo/client/index"
+import { useLingui } from "@lingui/react/macro"
 import { graphql } from "gql.tada"
 import { Loader2Icon, MegaphoneIcon } from "lucide-react"
 import { useContext, useState } from "react"
@@ -15,6 +15,12 @@ import {
 } from "~/components/ui/dialog"
 import { AuthContext } from "~/contexts/auth-context"
 import { useCoinBalance } from "~/hooks/use-coin-balance"
+import { useLocale } from "~/hooks/use-locale"
+import {
+  DEFAULT_LOCALE,
+  getLocaleConfig,
+  type SupportedLocale,
+} from "~/lib/i18n/locales"
 import { toWorkPromotionSlotState } from "~/routes/($lang)._main.posts.$post._index/utils/work-promotion-slot"
 import { LazyPurchasePremiumCoinsDialog as PurchasePremiumCoinsDialog } from "~/routes/($lang).settings.points/components/lazy-purchase-premium-coins-dialog"
 
@@ -27,14 +33,17 @@ type Props = {
   isSensitive?: boolean
 }
 
-const toDateTimeText = (unixSeconds: number) =>
-  new Date(unixSeconds * 1000).toLocaleString("ja-JP", {
-    month: "numeric",
-    day: "numeric",
-    hour: "2-digit",
-    minute: "2-digit",
-    timeZone: "Asia/Tokyo",
-  })
+const toDateTimeText = (unixSeconds: number, locale: SupportedLocale) =>
+  new Date(unixSeconds * 1000).toLocaleString(
+    getLocaleConfig(locale).intlLocale,
+    {
+      month: "numeric",
+      day: "numeric",
+      hour: "2-digit",
+      minute: "2-digit",
+      timeZone: "Asia/Tokyo",
+    },
+  )
 
 /**
  * 自分の作品をプレミアムコインで宣伝枠に出すボタン（プランがなくても使える）。
@@ -42,6 +51,7 @@ const toDateTimeText = (unixSeconds: number) =>
  */
 export function WorkPromotionButton(props: Props) {
   const { t: tl } = useLingui()
+  const locale = useLocale()
   const authContext = useContext(AuthContext)
   const [isOpen, setIsOpen] = useState(false)
   const [isCoinPurchaseOpen, setIsCoinPurchaseOpen] = useState(false)
@@ -74,7 +84,7 @@ export function WorkPromotionButton(props: Props) {
         variables: { input: { workId: props.workId } },
       })
       const endsAt = result.data?.purchaseWorkPromotion.endsAt
-      const endsAtText = endsAt ? toDateTimeText(endsAt) : null
+      const endsAtText = endsAt ? toDateTimeText(endsAt, locale) : null
       toast(
         endsAtText !== null
           ? tl`宣伝枠に出しました（${endsAtText} まで）`
@@ -83,11 +93,15 @@ export function WorkPromotionButton(props: Props) {
       setIsOpen(false)
     } catch (error) {
       const message = error instanceof Error ? error.message : ""
+      // コイン不足はサーバーのエラー文で見分ける（エラーのコードがないため）
       if (message.includes("プレミアムコインが足りません")) {
         setIsCoinPurchaseOpen(true)
         return
       }
-      toast(message || tl`宣伝枠に出せませんでした`)
+      // サーバーのエラー文は日本語なので、ほかの言語では固定の文を出す
+      toast(
+        (locale === DEFAULT_LOCALE && message) || tl`宣伝枠に出せませんでした`,
+      )
       void refetch()
     }
   }
@@ -135,11 +149,11 @@ export function WorkPromotionButton(props: Props) {
             </div>
           ) : state.kind === "THIS_WORK" ? (
             <p className="rounded-lg bg-muted p-3 text-sm">
-              {tl`この作品は宣伝中です（${toDateTimeText(state.endsAt)} まで）`}
+              {tl`この作品は宣伝中です（${toDateTimeText(state.endsAt, locale)} まで）`}
             </p>
           ) : state.kind === "OTHER_WORK" ? (
             <p className="rounded-lg bg-muted p-3 text-sm">
-              {tl`${slotLabel}は別の作品で使っています（${toDateTimeText(state.endsAt)} まで）。終わってから出せます`}
+              {tl`${slotLabel}は別の作品で使っています（${toDateTimeText(state.endsAt, locale)} まで）。終わってから出せます`}
             </p>
           ) : (
             <Button
