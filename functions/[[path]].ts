@@ -58,6 +58,40 @@ const loadCriticalCssSource = async () =>
   // @ts-ignore - remix vite:build が書き出す（vite.config.ts の criticalCssSource）
   (await import("../build/critical-css-source.json")).default
 
+const loadLinguiCatalogUrls = async (): Promise<Record<string, string>> =>
+  // @ts-ignore - remix vite:build が書き出す（vite.config.ts の linguiCatalogUrls）
+  (await import("../build/lingui-catalogs.json")).default
+
+/**
+ * 日本語以外のページは、その言語の画面の文言の訳を、ほかの JS と一緒に先読みさせる
+ * （app/entry.client.tsx は訳を読んでから hydration する。JS を読み終えてから読み始めると、そのぶん遅れる）。
+ * 後の deferHydration が、ほかの modulepreload と同じく hydration を始めるときまで読み込みを待たせる
+ */
+const withLinguiCatalogPreload = async (
+  response: Response,
+  pathname: string,
+): Promise<Response> => {
+  const locale = getPathLocale(pathname)
+  if (
+    locale === "ja" ||
+    !(response.headers.get("Content-Type") ?? "").includes("text/html")
+  ) {
+    return response
+  }
+  const url = (await loadLinguiCatalogUrls().catch(() => null))?.[locale]
+  if (!url) return response
+  return new HTMLRewriter()
+    .on("head", {
+      element(element) {
+        element.append(
+          `<link rel="modulepreload" href="${escapeHtml(url)}" />`,
+          { html: true },
+        )
+      },
+    })
+    .transform(response)
+}
+
 // デプロイごとにキャッシュのキーを変える
 const edgePageCache = createEdgePageCache(
   String(buildVersion.version),
@@ -1149,7 +1183,10 @@ export const onRequest: PagesFunction = async (ctx) => {
       // 外していたときは /__ctx が保存したデータを見つけられずにページを描き直すことが多く、
       // 描き直したデータ（ランダムなタグの並び・数）が HTML と食い違って hydration をやり直していた（React #418/#425）。
       // /__ctx の応答は、キャッシュに残っている古い HTML のために残す
-      deferHydration(rendered, requestUrl.pathname),
+      deferHydration(
+        await withLinguiCatalogPreload(rendered, requestUrl.pathname),
+        requestUrl.pathname,
+      ),
       (await loadCriticalCssSource()) as CriticalCssSource,
       { deferStylesheets: shouldWaitForInteraction(requestUrl.pathname) },
     )

@@ -42,6 +42,31 @@ const criticalCssSource = (): Plugin => ({
 })
 
 /**
+ * 言語ごとの画面の文言の訳（app/locales/<言語>/messages.po）のビルド後のファイルを build/lingui-catalogs.json に書き出す。
+ * 日本語以外のページでは、配信時に HTML の <head> で先読みさせる（functions/[[path]].ts）。
+ * ほかの JS を読み終えてから訳を読み始めると、そのぶん hydration が遅れるため
+ */
+const linguiCatalogUrls = (): Plugin => ({
+  name: "aipictors-lingui-catalog-urls",
+  apply: "build",
+  writeBundle(options, bundle) {
+    if (!options.dir?.endsWith(join("build", "client"))) return
+    const urls: Record<string, string> = {}
+    for (const file of Object.values(bundle)) {
+      if (file.type !== "chunk" || !file.facadeModuleId) continue
+      const locale = file.facadeModuleId.match(
+        /\/app\/locales\/([\w-]+)\/messages\.po(?:\?|$)/,
+      )?.[1]
+      if (locale) urls[locale] = `/${file.fileName}`
+    }
+    writeFileSync(
+      join(options.dir, "..", "lingui-catalogs.json"),
+      JSON.stringify(urls),
+    )
+  },
+})
+
+/**
  * @fontsource の CSS から woff の指定を外す。どのブラウザも woff2 を読めるので、
  * woff のファイル（フォント 1 つで数千個、合計 90MB）が配布物に入らないようにする
  */
@@ -123,6 +148,7 @@ export default defineConfig({
     tsconfigPaths(),
     tailwindcss(),
     criticalCssSource(),
+    linguiCatalogUrls(),
     fontsourceWoff2Only(),
     stripClientOnlyImportsFromServer(),
   ],
