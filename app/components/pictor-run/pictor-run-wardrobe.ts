@@ -1,3 +1,5 @@
+import type { MessageDescriptor } from "@lingui/core"
+import { msg } from "@lingui/core/macro"
 /**
  * ミニゲーム「ぴくたーちゃんラン」のきせかえ。
  * 走って集めたコインをためて、ぼうし・せなかのかざり・服の色を買い、身につける。
@@ -9,13 +11,12 @@ export type PictorRunWardrobeSlot = "head" | "back" | "shirt" | "skirt"
 
 export const PICTOR_RUN_WARDROBE_SLOTS: readonly {
   slot: PictorRunWardrobeSlot
-  ja: string
-  en: string
+  label: MessageDescriptor
 }[] = [
-  { slot: "head", ja: "あたま", en: "Head" },
-  { slot: "back", ja: "せなか", en: "Back" },
-  { slot: "shirt", ja: "シャツ", en: "Shirt" },
-  { slot: "skirt", ja: "スカート", en: "Skirt" },
+  { slot: "head", label: msg`あたま` },
+  { slot: "back", label: msg`せなか` },
+  { slot: "shirt", label: msg`シャツ` },
+  { slot: "skirt", label: msg`スカート` },
 ]
 
 export type PictorRunWardrobeItem = {
@@ -23,8 +24,7 @@ export type PictorRunWardrobeItem = {
   id: string
   slot: PictorRunWardrobeSlot
   icon: string
-  ja: string
-  en: string
+  label: MessageDescriptor
   price: number
   /** 服の色（シャツ・スカート）。一覧の色見本にも使う */
   color?: number
@@ -35,64 +35,56 @@ export const PICTOR_RUN_WARDROBE_ITEMS: readonly PictorRunWardrobeItem[] = [
     id: "ribbon",
     slot: "head",
     icon: "🎀",
-    ja: "リボン",
-    en: "Ribbon",
+    label: msg`リボン`,
     price: 30,
   },
   {
     id: "catears",
     slot: "head",
     icon: "🐱",
-    ja: "ねこみみ",
-    en: "Cat ears",
+    label: msg`ねこみみ`,
     price: 100,
   },
   {
     id: "hat",
     slot: "head",
     icon: "🧙",
-    ja: "とんがりぼうし",
-    en: "Pointy hat",
+    label: msg`とんがりぼうし`,
     price: 120,
   },
   {
     id: "halo",
     slot: "head",
     icon: "😇",
-    ja: "てんしのわ",
-    en: "Halo",
+    label: msg`てんしのわ`,
     price: 300,
   },
   {
     id: "crown",
     slot: "head",
     icon: "👑",
-    ja: "おうかん",
-    en: "Crown",
+    label: msg`おうかん`,
     price: 500,
   },
   {
     id: "bag",
     slot: "back",
     icon: "🎒",
-    ja: "ランドセル",
-    en: "School bag",
+    label: msg`ランドセル`,
     price: 150,
   },
   {
     id: "wings",
     slot: "back",
     icon: "🪽",
-    ja: "てんしのはね",
-    en: "Angel wings",
+    label: msg`てんしのはね`,
     price: 300,
   },
   {
     id: "s-pink",
     slot: "shirt",
     icon: "👚",
-    ja: "ピンクのシャツ",
-    en: "Pink shirt",
+    label: msg`ピンクのシャツ`,
     price: 50,
     color: 0xffa9c6,
   },
@@ -100,8 +92,7 @@ export const PICTOR_RUN_WARDROBE_ITEMS: readonly PictorRunWardrobeItem[] = [
     id: "s-sky",
     slot: "shirt",
     icon: "👕",
-    ja: "みずいろのシャツ",
-    en: "Sky blue shirt",
+    label: msg`みずいろのシャツ`,
     price: 50,
     color: 0x9fd4ff,
   },
@@ -109,8 +100,7 @@ export const PICTOR_RUN_WARDROBE_ITEMS: readonly PictorRunWardrobeItem[] = [
     id: "s-lemon",
     slot: "shirt",
     icon: "👕",
-    ja: "レモンのシャツ",
-    en: "Lemon shirt",
+    label: msg`レモンのシャツ`,
     price: 50,
     color: 0xffe98a,
   },
@@ -118,8 +108,7 @@ export const PICTOR_RUN_WARDROBE_ITEMS: readonly PictorRunWardrobeItem[] = [
     id: "s-mint",
     slot: "shirt",
     icon: "👕",
-    ja: "ミントのシャツ",
-    en: "Mint shirt",
+    label: msg`ミントのシャツ`,
     price: 50,
     color: 0xa6ecc8,
   },
@@ -127,8 +116,7 @@ export const PICTOR_RUN_WARDROBE_ITEMS: readonly PictorRunWardrobeItem[] = [
     id: "s-black",
     slot: "shirt",
     icon: "👕",
-    ja: "くろいシャツ",
-    en: "Black shirt",
+    label: msg`くろいシャツ`,
     price: 80,
     color: 0x4a4a58,
   },
@@ -136,8 +124,7 @@ export const PICTOR_RUN_WARDROBE_ITEMS: readonly PictorRunWardrobeItem[] = [
     id: "k-red",
     slot: "skirt",
     icon: "👗",
-    ja: "あかいスカート",
-    en: "Red skirt",
+    label: msg`あかいスカート`,
     price: 50,
     color: 0xd8434f,
   },
@@ -145,8 +132,7 @@ export const PICTOR_RUN_WARDROBE_ITEMS: readonly PictorRunWardrobeItem[] = [
     id: "k-pink",
     slot: "skirt",
     icon: "👗",
-    ja: "ピンクのスカート",
-    en: "Pink skirt",
+    label: msg`ピンクのスカート`,
     price: 50,
     color: 0xff8fb4,
   },
@@ -154,8 +140,7 @@ export const PICTOR_RUN_WARDROBE_ITEMS: readonly PictorRunWardrobeItem[] = [
     id: "k-green",
     slot: "skirt",
     icon: "👗",
-    ja: "みどりのスカート",
-    en: "Green skirt",
+    label: msg`みどりのスカート`,
     price: 50,
     color: 0x3f9a6a,
   },
@@ -163,8 +148,7 @@ export const PICTOR_RUN_WARDROBE_ITEMS: readonly PictorRunWardrobeItem[] = [
     id: "k-beige",
     slot: "skirt",
     icon: "👗",
-    ja: "ベージュのスカート",
-    en: "Beige skirt",
+    label: msg`ベージュのスカート`,
     price: 50,
     color: 0xd9bf94,
   },

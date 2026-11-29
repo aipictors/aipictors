@@ -1,3 +1,4 @@
+import { msg } from "@lingui/core/macro"
 import { useLingui } from "@lingui/react/macro"
 import { useQuery } from "@apollo/client/index"
 import type {
@@ -32,6 +33,7 @@ import { config, META } from "~/config"
 import { AuthContext } from "~/contexts/auth-context"
 import { useTranslation } from "~/hooks/use-translation"
 import { Link } from "~/lib/app/locale-router"
+import { DEFAULT_LOCALE } from "~/lib/i18n/locales"
 import type { IntrospectionEnum } from "~/lib/introspection-enum"
 import { loaderClient } from "~/lib/loader-client"
 import { cn } from "~/lib/utils"
@@ -131,31 +133,22 @@ const LIMITED_ACHIEVEMENTS = [
   {
     key: "limited-anniversary-4th-visit",
     tier: 3,
-    name: { ja: "4周年おめでとう！", en: "Happy 4th Anniversary!" },
-    how: {
-      ja: "期間中にAipictorsを開く（ログインが必要です）",
-      en: "Open Aipictors during the event (sign in required)",
-    },
+    name: msg`4周年おめでとう！`,
+    how: msg`期間中にAipictorsを開く（ログインが必要です）`,
     isSecret: false,
   },
   {
     key: "limited-anniversary-4th-post",
     tier: 4,
-    name: { ja: "4周年の記念作品", en: "4th Anniversary Artwork" },
-    how: {
-      ja: `「${TAG}」タグを付けて作品を投稿する`,
-      en: `Post a work tagged "${TAG}"`,
-    },
+    name: msg`4周年の記念作品`,
+    how: msg`「${TAG}」タグを付けて作品を投稿する`,
     isSecret: false,
   },
   {
     key: "limited-anniversary-4th-pioneer",
     tier: 5,
-    name: { ja: "？？？", en: "???" },
-    how: {
-      ja: "ひみつの実績。ずっと前からAipictorsにいる人は…？",
-      en: "A secret achievement. Maybe for those who have been here a long time…?",
-    },
+    name: msg`？？？`,
+    how: msg`ひみつの実績。ずっと前からAipictorsにいる人は…？`,
     isSecret: true,
   },
 ] as const
@@ -165,9 +158,11 @@ const LIMITED_ACHIEVEMENTS = [
  */
 export default function Aipictors4thAnniversary() {
   const t = useTranslation()
-  const { t: tl } = useLingui()
+  const { t: tl, i18n } = useLingui()
+  const isJapanese = i18n.locale === DEFAULT_LOCALE
   const data = useLoaderData<typeof loader>()
   const stats = ANNIVERSARY_4TH_STATS
+  const asOfText = isJapanese ? stats.asOf.replaceAll("-", "/") : stats.asOf
   const authContext = useContext(AuthContext)
   const [galleryTab, setGalleryTab] = useState<"event" | "prelude">("event")
   // 記念作品ギャラリーは全年齢だけを出し、ボタンを押した人にだけ R15・R18・R18G も出す
@@ -310,10 +305,7 @@ export default function Aipictors4thAnniversary() {
           <SectionTitle
             icon={<BarChart3Icon className="size-6" />}
             title={tl`4年間でつくったもの`}
-            note={t(
-              `${stats.asOf.replaceAll("-", "/")} 時点`,
-              `As of ${stats.asOf}`,
-            )}
+            note={tl`${asOfText} 時点`}
           />
           <div className="grid grid-cols-2 gap-3 md:grid-cols-4">
             {stats.totals.map((item, index) => (
@@ -330,12 +322,14 @@ export default function Aipictors4thAnniversary() {
                   {item.value >= 100_000_000 ? (
                     <CountUp
                       value={item.value}
-                      format={(value) =>
-                        t(
-                          `${(value / 100_000_000).toFixed(2)}億`,
-                          `${Math.round(value / 1_000_000)}M`,
-                        )
-                      }
+                      format={(value) => {
+                        const hundredMillions = (value / 100_000_000).toFixed(2)
+                        // 英語は百万の単位（日本語では使わない）
+                        const millions = isJapanese
+                          ? ""
+                          : String(Math.round(value / 1_000_000))
+                        return tl`${hundredMillions}億${millions}`
+                      }}
                     />
                   ) : (
                     <CountUp value={item.value} />
@@ -499,7 +493,7 @@ export default function Aipictors4thAnniversary() {
                     label: t(group.label, group.enLabel),
                     items: group.items,
                   }))}
-                  unit={t("回", "")}
+                  unit={isJapanese ? "回" : ""}
                   thumbnails={stats.modelThumbnails}
                 />
               </ChartCard>
@@ -512,7 +506,7 @@ export default function Aipictors4thAnniversary() {
                     label: t(group.label, group.enLabel),
                     items: group.items,
                   }))}
-                  unit={t("作品", "")}
+                  unit={isJapanese ? "作品" : ""}
                   thumbnails={stats.modelThumbnails}
                 />
               </ChartCard>
@@ -654,7 +648,7 @@ export default function Aipictors4thAnniversary() {
                     achievementKey={
                       isConcealed ? `hidden-${item.key}` : item.key
                     }
-                    name={t(item.name.ja, item.name.en)}
+                    name={i18n._(item.name)}
                     tier={item.tier}
                     isHidden={isConcealed}
                     isUnlocked={isUnlocked || !isConcealed}
@@ -664,12 +658,12 @@ export default function Aipictors4thAnniversary() {
                     <div className="font-bold">
                       {isUnlocked && item.isSecret
                         ? tl`はじまりの仲間`
-                        : t(item.name.ja, item.name.en)}
+                        : i18n._(item.name)}
                     </div>
                     <div className="text-muted-foreground text-xs leading-relaxed">
                       {isUnlocked && item.isSecret
                         ? tl`2022年からの仲間に贈る実績です`
-                        : t(item.how.ja, item.how.en)}
+                        : i18n._(item.how)}
                     </div>
                     {isUnlocked ? (
                       <span className="inline-flex items-center gap-1 font-bold text-emerald-600 text-xs dark:text-emerald-400">

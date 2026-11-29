@@ -22,12 +22,12 @@ describe("getHomeNavigationSections の Aipictors+", () => {
       const [item, ...rest] = findPlus(status, "trial")
       expect(rest).toHaveLength(0)
       expect(item.section).toBe("main")
-      expect(item.label[0]).toBe("Aipictors+")
+      expect(item.label.message).toBe("Aipictors+")
       // メニューは幅が狭いので短く書く（長いとサービス名が切れる）
-      expect(item.badge?.[0]).toBe("7日間無料")
+      expect(item.badge?.message).toBe("7日間無料")
       expect(item.growthEvent).toBe("plus_nav_click")
     }
-    expect(findPlus("free", "half")[0].badge?.[0]).toBe("初月半額")
+    expect(findPlus("free", "half")[0].badge?.message).toBe("初月半額")
     expect(findPlus("free", "unknown")[0].badge).toBeUndefined()
   })
 
@@ -35,7 +35,7 @@ describe("getHomeNavigationSections の Aipictors+", () => {
     const [item, ...rest] = findPlus("member")
     expect(rest).toHaveLength(0)
     expect(item.section).toBe("more")
-    expect(item.label[0]).toBe("プランの管理")
+    expect(item.label.message).toBe("プランの管理")
     expect(item.badge).toBeUndefined()
     expect(item.growthEvent).toBeUndefined()
   })

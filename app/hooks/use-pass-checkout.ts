@@ -3,7 +3,7 @@ import { useMutation } from "@apollo/client/index"
 import { graphql } from "gql.tada"
 import { useState } from "react"
 import { toast } from "sonner"
-import { useTranslation } from "~/hooks/use-translation"
+import { DEFAULT_LOCALE } from "~/lib/i18n/locales"
 import { createTrialCheckout } from "~/lib/trial-api"
 import {
   hasViewerRequestSession,
@@ -25,8 +25,7 @@ export type CheckoutPassType = "LITE" | "STANDARD" | "PREMIUM"
  * /plus を経由せず、生成画面のダイアログなどからそのまま決済に進めるようにするため
  */
 export function usePassCheckout() {
-  const t = useTranslation()
-  const { t: tl } = useLingui()
+  const { t: tl, i18n } = useLingui()
 
   const [mutation] = useMutation(createPassCheckoutSessionMutation)
 
@@ -65,11 +64,11 @@ export function usePassCheckout() {
       rememberCheckoutLocale()
       window.location.assign(url)
     } catch (error) {
+      // 日本語ではエラーの文を出す
       toast(
-        t(
-          error instanceof Error ? error.message : "エラーが発生しました。",
-          "Something went wrong. Please try again.",
-        ),
+        i18n.locale === DEFAULT_LOCALE && error instanceof Error
+          ? error.message
+          : tl`エラーが発生しました。`,
       )
     } finally {
       setLoadingKey(null)

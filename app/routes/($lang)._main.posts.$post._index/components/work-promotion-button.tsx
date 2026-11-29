@@ -15,7 +15,6 @@ import {
 } from "~/components/ui/dialog"
 import { AuthContext } from "~/contexts/auth-context"
 import { useCoinBalance } from "~/hooks/use-coin-balance"
-import { useTranslation } from "~/hooks/use-translation"
 import { toWorkPromotionSlotState } from "~/routes/($lang)._main.posts.$post._index/utils/work-promotion-slot"
 import { LazyPurchasePremiumCoinsDialog as PurchasePremiumCoinsDialog } from "~/routes/($lang).settings.points/components/lazy-purchase-premium-coins-dialog"
 
@@ -42,7 +41,6 @@ const toDateTimeText = (unixSeconds: number) =>
  * 今から 7 日間トップの「おすすめ作品」の先頭に PR の印付きで出る。枠は全年齢と R18 で 1 作品ずつ
  */
 export function WorkPromotionButton(props: Props) {
-  const t = useTranslation()
   const { t: tl } = useLingui()
   const authContext = useContext(AuthContext)
   const [isOpen, setIsOpen] = useState(false)
@@ -76,11 +74,11 @@ export function WorkPromotionButton(props: Props) {
         variables: { input: { workId: props.workId } },
       })
       const endsAt = result.data?.purchaseWorkPromotion.endsAt
+      const endsAtText = endsAt ? toDateTimeText(endsAt) : null
       toast(
-        t(
-          `宣伝枠に出しました（${endsAt ? toDateTimeText(endsAt) : `${days}日後`} まで）`,
-          "Your work is now promoted",
-        ),
+        endsAtText !== null
+          ? tl`宣伝枠に出しました（${endsAtText} まで）`
+          : tl`宣伝枠に出しました（${days}日後 まで）`,
       )
       setIsOpen(false)
     } catch (error) {

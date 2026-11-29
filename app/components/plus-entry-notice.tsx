@@ -5,7 +5,6 @@ import { useEffect, useState } from "react"
 import { toFirstMonthPrice } from "~/hooks/use-first-month-offer"
 import { TRIAL_DAYS, useLiteOffer } from "~/hooks/use-lite-offer"
 import { usePlusStatus } from "~/hooks/use-plus-status"
-import { useTranslation } from "~/hooks/use-translation"
 import { Link } from "~/lib/app/locale-router"
 import { getPlanSpec } from "~/routes/($lang)._main.plus._index/utils/plan-specs"
 import { buildLocalePath } from "~/utils/locale-path"
@@ -58,7 +57,6 @@ function usePlusEntryTarget() {
  * 画面に重ねて出すので、出てもページの中身はずれない
  */
 export function PlusMobileNotice() {
-  const t = useTranslation()
   const { t: tl } = useLingui()
   const liteOffer = useLiteOffer()
   // お試しか初月半額かが分かってから出す（出た後に文言が変わらないように）
@@ -66,6 +64,7 @@ export function PlusMobileNotice() {
   const [isScrolled, setIsScrolled] = useState(false)
   const [isClosed, setIsClosed] = useState(true)
   const lite = getPlanSpec("LITE")
+  const firstMonthPrice = toMoneyNumberText(toFirstMonthPrice(lite.price))
 
   useEffect(() => {
     if (!isTarget) return
@@ -106,10 +105,7 @@ export function PlusMobileNotice() {
                 ? liteOffer.isGuest
                   ? tl`はじめての方は${TRIAL_DAYS}日間無料`
                   : tl`ライトを${TRIAL_DAYS}日間無料で`
-                : t(
-                    `初月半額・ライトは初月¥${toMoneyNumberText(toFirstMonthPrice(lite.price))}`,
-                    "Half price first month",
-                  )}
+                : tl`初月半額・ライトは初月¥${firstMonthPrice}`}
             </span>
           </span>
           <span className="shrink-0 font-bold text-violet-700 dark:text-violet-300">

@@ -1,3 +1,4 @@
+import { msg } from "@lingui/core/macro"
 import { useLingui } from "@lingui/react/macro"
 import { useQuery } from "@apollo/client/index"
 import { useSearchParams } from "@remix-run/react"
@@ -32,6 +33,7 @@ import {
   DialogTitle,
 } from "~/components/ui/dialog"
 import { AuthContext } from "~/contexts/auth-context"
+import { useLocale } from "~/hooks/use-locale"
 import { useTranslation } from "~/hooks/use-translation"
 import {
   ACHIEVEMENT_CATEGORIES,
@@ -39,6 +41,7 @@ import {
   formatRarity,
   getAchievementTier,
 } from "~/lib/achievements/achievement-ui"
+import { getLocaleConfig } from "~/lib/i18n/locales"
 import { cn } from "~/lib/utils"
 
 type Achievement = ResultOf<
@@ -55,8 +58,7 @@ type CategoryValue = (typeof ACHIEVEMENT_CATEGORIES)[number]["value"]
  * 実績ページ（自分のときは進み具合と「もうすぐ達成」も出す）
  */
 export function AchievementsPage() {
-  const t = useTranslation()
-  const { t: tl } = useLingui()
+  const { t: tl, i18n } = useLingui()
   const authContext = useContext(AuthContext)
   const [searchParams] = useSearchParams()
 
@@ -166,7 +168,7 @@ export function AchievementsPage() {
                   : "bg-card hover:bg-muted",
               )}
             >
-              {t(item.ja, item.en)}
+              {i18n._(item.label)}
               <span className="ml-1.5 font-normal text-xs opacity-70">
                 {unlocked.length}/{count.length}
               </span>
@@ -557,7 +559,7 @@ function AchievementSeriesList(props: {
   onSelect: (achievement: Achievement) => void
 }) {
   const t = useTranslation()
-  const { t: tl } = useLingui()
+  const { t: tl, i18n } = useLingui()
 
   const groups = useMemo(() => {
     const map = new Map<string, Achievement[]>()
@@ -606,15 +608,15 @@ function AchievementSeriesList(props: {
   return (
     <div ref={listRef} className="space-y-4">
       {groups.map(([groupKey, items]) => {
+        const seriesLabel = ACHIEVEMENT_SERIES_LABELS[groupKey]
         const label =
           groupKey === "limited"
-            ? { ja: "限定実績", en: "Limited" }
+            ? tl`限定実績`
             : groupKey === "special"
-              ? { ja: "特別な実績", en: "Special" }
-              : (ACHIEVEMENT_SERIES_LABELS[groupKey] ?? {
-                  ja: groupKey,
-                  en: groupKey,
-                })
+              ? tl`特別な実績`
+              : seriesLabel
+                ? i18n._(seriesLabel)
+                : groupKey
         const unlockedCount = items.filter((item) => item.isUnlocked).length
         const nextIndex = items.findIndex((item) => !item.isUnlocked)
         return (
@@ -628,7 +630,7 @@ function AchievementSeriesList(props: {
           >
             <div className="mb-3 flex items-baseline justify-between gap-2">
               <h2 className="font-bold">
-                {t(label.ja, label.en)}
+                {label}
                 {groupKey === "limited" && (
                   <span className="ml-2 font-normal text-muted-foreground text-xs">
                     {tl`期間中だけ手に入る実績です`}
@@ -750,11 +752,11 @@ function ProgressRing(props: { ratio: number }) {
 
 function rarityLabel(rarity: number | null) {
   if (rarity === null) return null
-  if (rarity < 0.01) return { ja: "伝説級", en: "Legendary" }
-  if (rarity < 0.05) return { ja: "超レア", en: "Ultra rare" }
-  if (rarity < 0.15) return { ja: "レア", en: "Rare" }
-  if (rarity < 0.4) return { ja: "アンコモン", en: "Uncommon" }
-  return { ja: "コモン", en: "Common" }
+  if (rarity < 0.01) return msg`伝説級`
+  if (rarity < 0.05) return msg`超レア`
+  if (rarity < 0.15) return msg`レア`
+  if (rarity < 0.4) return msg`アンコモン`
+  return msg`コモン`
 }
 
 function AchievementDetailDialog(props: {
@@ -764,11 +766,17 @@ function AchievementDetailDialog(props: {
   onClose: () => void
 }) {
   const t = useTranslation()
-  const { t: tl } = useLingui()
+  const { t: tl, i18n } = useLingui()
+  const locale = useLocale()
   const item = props.achievement
   const tier = item ? getAchievementTier(item.tier) : null
   const rarity = item ? formatRarity(item.rarity) : null
   const rarityName = item ? rarityLabel(item.rarity ?? null) : null
+  const unlockedDate = item?.unlockedAt
+    ? new Date(item.unlockedAt * 1000).toLocaleDateString(
+        getLocaleConfig(locale).intlLocale,
+      )
+    : null
 
   return (
     <Dialog
@@ -831,11 +839,7 @@ function AchievementDetailDialog(props: {
           <div className="relative space-y-3">
             {item.isUnlocked ? (
               <p className="text-center text-muted-foreground text-sm">
-                {item.unlockedAt &&
-                  t(
-                    `${new Date(item.unlockedAt * 1000).toLocaleDateString("ja-JP")} に達成`,
-                    `Unlocked on ${new Date(item.unlockedAt * 1000).toLocaleDateString("en-US")}`,
-                  )}
+                {unlockedDate !== null && tl`${unlockedDate} に達成`}
               </p>
             ) : (
               props.isViewer &&
@@ -880,7 +884,7 @@ function AchievementDetailDialog(props: {
                 <p className="font-bold">{rarity ?? "-"}</p>
                 {rarityName && (
                   <p className="text-[10px] text-muted-foreground">
-                    {t(rarityName.ja, rarityName.en)}
+                    {i18n._(rarityName)}
                   </p>
                 )}
               </div>

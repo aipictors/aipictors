@@ -1,3 +1,6 @@
+import type { MessageDescriptor } from "@lingui/core"
+import { msg } from "@lingui/core/macro"
+
 /**
  * 実績の表示に使うもの（ランクの名前と色・種類の名前・バッジ画像）
  */
@@ -81,57 +84,45 @@ export function getAchievementTier(tier: number): AchievementTierInfo {
 }
 
 /** 種類の名前（実績ページの見出し） */
-export const ACHIEVEMENT_SERIES_LABELS: Record<
-  string,
-  { ja: string; en: string }
-> = {
-  works: { ja: "作品を投稿する", en: "Post works" },
-  "likes-received": { ja: "いいねをもらう", en: "Receive likes" },
-  "views-received": { ja: "作品を見てもらう", en: "Get views" },
-  followers: { ja: "フォロワーを増やす", en: "Gain followers" },
-  awards: { ja: "ランキングに入賞する", en: "Win rankings" },
-  themes: { ja: "お題に参加する", en: "Join daily themes" },
-  generations: { ja: "画像を生成する", en: "Generate images" },
-  "likes-given": { ja: "いいねで応援する", en: "Cheer with likes" },
-  "views-given": { ja: "作品を見て回る", en: "Explore works" },
-  "comments-given": { ja: "感想を書く", en: "Write comments" },
-  following: { ja: "クリエイターをフォローする", en: "Follow creators" },
-  "login-days": { ja: "ログインする", en: "Log in" },
-  "login-streak": { ja: "毎日続けて来る", en: "Keep a streak" },
-  "account-age": { ja: "Aipictors と過ごす", en: "Time with Aipictors" },
-  "first-places": { ja: "ランキングで1位になる", en: "Take 1st place" },
-  novels: { ja: "小説を投稿する", en: "Post novels" },
-  series: { ja: "シリーズを作る", en: "Create series" },
-  "stickers-created": { ja: "スタンプを作る", en: "Create stickers" },
-  "bookmarks-received": { ja: "ブックマークされる", en: "Get bookmarked" },
-  "post-days": { ja: "投稿した日を増やす", en: "Days you posted" },
-  "post-streak": { ja: "毎日投稿を続ける", en: "Daily posting streak" },
-  "achievements-unlocked": { ja: "実績を集める", en: "Collect achievements" },
-  "achievement-level": { ja: "実績レベルを上げる", en: "Raise your level" },
-  "supports-sent": { ja: "推しを送る", en: "Send support" },
-  "supports-received": {
-    ja: "推しをもらう",
-    en: "Receive support",
-  },
-  "bookmarks-given": { ja: "ブックマークする", en: "Bookmark works" },
-  "stickers-used": { ja: "スタンプを使う", en: "Use stickers" },
-  "support-pt-sent": {
-    ja: "推しコインで貢献する",
-    en: "Contribute support coins",
-  },
-  "support-pt-received": {
-    ja: "推しコインを受け取る",
-    en: "Receive support coins",
-  },
+export const ACHIEVEMENT_SERIES_LABELS: Record<string, MessageDescriptor> = {
+  works: msg({ message: `作品を投稿する`, context: "Post works" }),
+  "likes-received": msg`いいねをもらう`,
+  "views-received": msg`作品を見てもらう`,
+  followers: msg`フォロワーを増やす`,
+  awards: msg`ランキングに入賞する`,
+  themes: msg`お題に参加する`,
+  generations: msg`画像を生成する`,
+  "likes-given": msg`いいねで応援する`,
+  "views-given": msg`作品を見て回る`,
+  "comments-given": msg`感想を書く`,
+  following: msg`クリエイターをフォローする`,
+  "login-days": msg`ログインする`,
+  "login-streak": msg`毎日続けて来る`,
+  "account-age": msg`Aipictors と過ごす`,
+  "first-places": msg`ランキングで1位になる`,
+  novels: msg`小説を投稿する`,
+  series: msg`シリーズを作る`,
+  "stickers-created": msg`スタンプを作る`,
+  "bookmarks-received": msg`ブックマークされる`,
+  "post-days": msg`投稿した日を増やす`,
+  "post-streak": msg`毎日投稿を続ける`,
+  "achievements-unlocked": msg`実績を集める`,
+  "achievement-level": msg`実績レベルを上げる`,
+  "supports-sent": msg`推しを送る`,
+  "supports-received": msg`推しをもらう`,
+  "bookmarks-given": msg`ブックマークする`,
+  "stickers-used": msg`スタンプを使う`,
+  "support-pt-sent": msg`推しコインで貢献する`,
+  "support-pt-received": msg`推しコインを受け取る`,
 }
 
 export const ACHIEVEMENT_CATEGORIES = [
-  { value: "ALL", ja: "すべて", en: "All" },
-  { value: "CREATE", ja: "創作", en: "Create" },
-  { value: "COMMUNITY", ja: "閲覧・交流", en: "Community" },
-  { value: "LOGIN", ja: "ログイン", en: "Login" },
-  { value: "MASTERY", ja: "やり込み", en: "Mastery" },
-  { value: "SPECIAL", ja: "特別", en: "Special" },
+  { value: "ALL", label: msg`すべて` },
+  { value: "CREATE", label: msg`創作` },
+  { value: "COMMUNITY", label: msg`閲覧・交流` },
+  { value: "LOGIN", label: msg({ message: `ログイン`, context: "Login" }) },
+  { value: "MASTERY", label: msg`やり込み` },
+  { value: "SPECIAL", label: msg`特別` },
 ] as const
 
 /**

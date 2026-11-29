@@ -49,9 +49,9 @@ export function WorkPromotionBanner(props: {
   userName?: string
   isPreview?: boolean
 }) {
-  const t = useTranslation()
   const { t: tl } = useLingui()
   const url = isValidUrl(props.relatedUrl) ? props.relatedUrl : null
+  const userName = props.userName
 
   return (
     <div className={PROMOTION_FRAME_CLASS}>
@@ -59,10 +59,9 @@ export function WorkPromotionBanner(props: {
         <div className="flex min-w-0 flex-1 items-center gap-2">
           <WorkPromotionMark className="shrink-0" />
           <p className="min-w-0 text-sm">
-            {t(
-              `${props.userName ?? "作者"}さんの宣伝作品です`,
-              `Promoted by ${props.userName ?? "the creator"}`,
-            )}
+            {userName != null
+              ? tl`${userName}さんの宣伝作品です`
+              : tl`作者さんの宣伝作品です`}
           </p>
         </div>
         {url && (

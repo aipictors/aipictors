@@ -71,8 +71,8 @@ import {
   savePictorRunWardrobe,
 } from "~/components/pictor-run/pictor-run-wardrobe"
 import { AuthContext } from "~/contexts/auth-context"
-import { useTranslation } from "~/hooks/use-translation"
 import { requestAchievementCheck } from "~/lib/achievements/achievement-ui"
+import { DEFAULT_LOCALE } from "~/lib/i18n/locales"
 import { cn } from "~/lib/utils"
 
 type Props = Readonly<{
@@ -276,8 +276,7 @@ const mergeMessages = (
  * 開いたときに初めて、ゲーム本体（three.js）と 3D モデルを読み込む
  */
 export default function PictorRunOverlay(props: Props): React.ReactNode {
-  const t = useTranslation()
-  const { t: tl } = useLingui()
+  const { t: tl, i18n } = useLingui()
   const auth = useContext(AuthContext)
   // 開発中だけ: ログインできない確認用のブラウザで、ログイン中の見た目を確かめるための仮の利用者
   const debugViewer =
@@ -362,7 +361,7 @@ export default function PictorRunOverlay(props: Props): React.ReactNode {
     const preset = /^#(\d+)$/.exec(value)
     if (!preset) return value
     const item = PICTOR_RUN_LOBBY_STATUSES[Number(preset[1])]
-    return item ? `${item.icon} ${t(item.ja, item.en)}` : null
+    return item ? `${item.icon} ${i18n._(item.label)}` : null
   }
   const toStatusTextRef = useRef(toStatusText)
   toStatusTextRef.current = toStatusText
@@ -985,7 +984,7 @@ export default function PictorRunOverlay(props: Props): React.ReactNode {
   /** スタンプの文字（見ている人の言語で） */
   const toStampText = (index: number) => {
     const stamp = PICTOR_RUN_LOBBY_STAMPS[index]
-    return stamp ? `${stamp.icon} ${t(stamp.ja, stamp.en)}` : null
+    return stamp ? `${stamp.icon} ${i18n._(stamp.label)}` : null
   }
   /**
    * あいさつのスタンプを出す。ロビーでは、自分の頭の上と、ほかの人の画面に出る。
@@ -1109,7 +1108,7 @@ export default function PictorRunOverlay(props: Props): React.ReactNode {
               <span aria-hidden="true" className="text-xs md:text-base">
                 {item.icon}
               </span>
-              <span>{isOn && isSit ? tl`立つ` : t(item.ja, item.en)}</span>
+              <span>{isOn && isSit ? tl`立つ` : i18n._(item.label)}</span>
             </button>
           </li>
         )
@@ -1123,7 +1122,7 @@ export default function PictorRunOverlay(props: Props): React.ReactNode {
       className="pointer-events-auto grid w-full max-w-sm grid-cols-4 gap-1 md:flex md:w-auto md:max-w-none md:flex-wrap md:justify-center md:gap-2"
     >
       {PICTOR_RUN_LOBBY_STAMPS.map((stamp, index) => (
-        <li key={stamp.ja} className="min-w-0">
+        <li key={stamp.icon} className="min-w-0">
           <button
             type="button"
             onClick={(event) => {
@@ -1136,7 +1135,7 @@ export default function PictorRunOverlay(props: Props): React.ReactNode {
             <span aria-hidden="true" className="text-xs md:text-base">
               {stamp.icon}
             </span>
-            <span>{t(stamp.ja, stamp.en)}</span>
+            <span>{i18n._(stamp.label)}</span>
           </button>
         </li>
       ))}
@@ -1216,13 +1215,17 @@ export default function PictorRunOverlay(props: Props): React.ReactNode {
     gameRef.current?.setLobbyInput(0, 0)
   }
 
-  const stageName = toPictorRunStageName(stage)
+  /** ステージの名前（見ている人の言語で） */
+  const toStageNameText = (index: number) => {
+    const item = toPictorRunStageName(index)
+    return i18n.locale === DEFAULT_LOCALE ? item.ja : item.en
+  }
+  const stageName = toStageNameText(stage)
+  const stageNumber = stage + 1
+  const runDistance = Math.max(0, score - coins * 10)
   // シェアすると、得点（ログイン中ならアイコンと名前も）の入ったカードの画像が出る
   const shareUrl = `https://x.com/intent/post?text=${encodeURIComponent(
-    t(
-      `ぴくたーちゃんランで ${score} 点！（${Math.max(0, score - coins * 10)}m・ステージ ${stage + 1}「${stageName.ja}」） #Aipictors #ぴくたーちゃんラン`,
-      `I scored ${score} in Pictor-chan Run! (${Math.max(0, score - coins * 10)}m, stage ${stage + 1}: ${stageName.en}) #Aipictors`,
-    ),
+    tl`ぴくたーちゃんランで ${score} 点！（${runDistance}m・ステージ ${stageNumber}「${stageName}」） #Aipictors #ぴくたーちゃんラン`,
   )}&url=${encodeURIComponent(
     toPictorRunSharePageUrl({ score, coins, stage, userId: viewerId }),
   )}`
@@ -1413,10 +1416,7 @@ export default function PictorRunOverlay(props: Props): React.ReactNode {
             <div className="w-44 rounded-2xl bg-white/85 px-3 py-1.5 shadow-sm md:w-60">
               <p className="flex items-baseline justify-between gap-2 font-bold text-[11px] md:text-xs">
                 <span className="truncate">
-                  {t(
-                    `${stage + 1}. ${stageName.ja}`,
-                    `${stage + 1}. ${stageName.en}`,
-                  )}
+                  {`${stageNumber}. ${stageName}`}
                 </span>
                 <span className="shrink-0 text-slate-500 tabular-nums">
                   {tl`あと ${Math.max(1, Math.ceil((1 - progress) * PICTOR_RUN_STAGE_LENGTH))}m`}
@@ -1469,10 +1469,7 @@ export default function PictorRunOverlay(props: Props): React.ReactNode {
               STAGE {stageBanner + 1}
             </p>
             <p className="rounded-full bg-slate-900/45 px-6 py-1.5 font-black text-2xl text-white md:px-8 md:py-2 md:text-4xl">
-              {t(
-                toPictorRunStageName(stageBanner).ja,
-                toPictorRunStageName(stageBanner).en,
-              )}
+              {toStageNameText(stageBanner)}
             </p>
           </div>
         )}
@@ -1754,7 +1751,7 @@ export default function PictorRunOverlay(props: Props): React.ReactNode {
                   className="fade-in zoom-in-95 grid animate-in grid-cols-2 gap-1 rounded-3xl bg-white/90 p-1.5 shadow-lg duration-150"
                 >
                   {PICTOR_RUN_LOBBY_STAMPS.map((stamp, index) => (
-                    <li key={stamp.ja}>
+                    <li key={stamp.icon}>
                       <button
                         type="button"
                         onClick={(event) => {
@@ -1766,7 +1763,7 @@ export default function PictorRunOverlay(props: Props): React.ReactNode {
                         <span aria-hidden="true" className="text-base">
                           {stamp.icon}
                         </span>
-                        {t(stamp.ja, stamp.en)}
+                        {i18n._(stamp.label)}
                         {isDesktop && (
                           <span className="ml-auto pl-1 text-[10px] text-slate-400">
                             {index + 1}
@@ -1899,7 +1896,7 @@ export default function PictorRunOverlay(props: Props): React.ReactNode {
                   </p>
                   <ul className="grid grid-cols-2 gap-1.5">
                     {PICTOR_RUN_LOBBY_STATUSES.map((item, index) => (
-                      <li key={item.ja}>
+                      <li key={item.icon}>
                         <button
                           type="button"
                           aria-pressed={status === `#${index}`}
@@ -1912,9 +1909,7 @@ export default function PictorRunOverlay(props: Props): React.ReactNode {
                           )}
                         >
                           <span aria-hidden="true">{item.icon}</span>
-                          <span className="truncate">
-                            {t(item.ja, item.en)}
-                          </span>
+                          <span className="truncate">{i18n._(item.label)}</span>
                         </button>
                       </li>
                     ))}
@@ -2085,7 +2080,7 @@ export default function PictorRunOverlay(props: Props): React.ReactNode {
                         : "bg-slate-100 text-slate-700 hover:bg-slate-200",
                     )}
                   >
-                    {t(item.ja, item.en)}
+                    {i18n._(item.label)}
                   </button>
                 ))}
               </div>
@@ -2120,7 +2115,7 @@ export default function PictorRunOverlay(props: Props): React.ReactNode {
                         {item.color === undefined ? item.icon : ""}
                       </span>
                       <span className="font-bold text-xs">
-                        {t(item.ja, item.en)}
+                        {i18n._(item.label)}
                       </span>
                       {isOwned ? (
                         <button
@@ -2213,10 +2208,7 @@ export default function PictorRunOverlay(props: Props): React.ReactNode {
                 {tl`コイン ${coins} まい ・ ベスト ${best} m`}
               </p>
               <p className="font-bold text-slate-600 text-sm">
-                {t(
-                  `ステージ ${stage + 1}「${stageName.ja}」まで到達`,
-                  `Reached stage ${stage + 1}: ${stageName.en}`,
-                )}
+                {tl`ステージ ${stageNumber}「${stageName}」まで到達`}
               </p>
               {/* 15 ステージのうち、今回どこまで来たか */}
               <div aria-hidden="true" className="flex items-center gap-1">

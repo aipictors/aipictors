@@ -10,7 +10,8 @@ import {
   useMemberPlanChange,
   useStandardUpgradeOffer,
 } from "~/hooks/use-member-plan-change"
-import { useTranslation } from "~/hooks/use-translation"
+import { useLocale } from "~/hooks/use-locale"
+import { DEFAULT_LOCALE, getLocaleConfig } from "~/lib/i18n/locales"
 import { createPremiumCoinCheckoutUrl } from "~/lib/start-premium-coin-checkout"
 import { cn } from "~/lib/utils"
 import { getPlanSpec } from "~/routes/($lang)._main.plus._index/utils/plan-specs"
@@ -39,8 +40,8 @@ const EXTRA_DAY_PRICE_YEN = 800
  * 上のプランは、新しく契約せずに今の契約を変える（差額はその日に精算。先に今日の請求額を見せる）
  */
 export function MemberLimitUpsell(props: Props) {
-  const t = useTranslation()
   const { t: tl } = useLingui()
+  const locale = useLocale()
 
   // アプリのストア（App Store・Google Play）で入ったプランはここでは変えられないので /plus へ案内する
   const { data: passData } = useQuery(viewerPassProviderQuery)
@@ -79,16 +80,17 @@ export function MemberLimitUpsell(props: Props) {
       window.location.assign(url)
     } catch (error) {
       toast(
-        t(
-          error instanceof Error
-            ? error.message
-            : "決済画面を開けませんでした。",
-          "We couldn't open checkout. Please try again.",
-        ),
+        locale === DEFAULT_LOCALE && error instanceof Error
+          ? error.message
+          : tl`決済画面を開けませんでした。`,
       )
       setIsCoinLoading(false)
     }
   }
+
+  const extraCoins = EXTRA_DAY_COINS.toLocaleString(
+    getLocaleConfig(locale).intlLocale,
+  )
 
   const extraCoinsButton = (primary: boolean) => (
     <button
@@ -106,10 +108,7 @@ export function MemberLimitUpsell(props: Props) {
         <span>
           <span className="block font-bold text-sm">{tl`今日だけ +100枚`}</span>
           <span className="block text-muted-foreground text-xs">
-            {t(
-              `${EXTRA_DAY_COINS.toLocaleString("ja-JP")}コイン・会員はおまけ付き。余った分も3か月使えます`,
-              `${EXTRA_DAY_COINS.toLocaleString("en-US")} coins, member bonus included. Leftovers last 3 months`,
-            )}
+            {tl`${extraCoins}コイン・会員はおまけ付き。余った分も3か月使えます`}
           </span>
         </span>
       </span>
@@ -144,43 +143,33 @@ export function MemberLimitUpsell(props: Props) {
     )
   }
 
-  const benefits: [string, string][] =
+  const nextName = locale === DEFAULT_LOCALE ? next.name : next.enName
+  const offerPrice = offer ? toYen(offer.firstMonthYen) : ""
+  const dailyImages = next.dailyImages
+  const dailyRatio = next.dailyImages / current.dailyImages
+  const concurrentTasks = next.concurrentTasks
+  const modelSlots = next.modelSlots
+  const currentModelSlots = current.modelSlots
+  const benefits: string[] =
     target === "STANDARD"
       ? [
-          [
-            `1日${next.dailyImages}枚（今の${next.dailyImages / current.dailyImages}倍）`,
-            `${next.dailyImages} a day (${next.dailyImages / current.dailyImages}x now)`,
-          ],
-          ["生成がいちばん先", "First in the queue"],
-          [
-            `同時に${next.concurrentTasks}本・予約生成`,
-            `${next.concurrentTasks} at once · queued runs`,
-          ],
-          ["Nano Banana 2・高速モード", "Nano Banana 2 · fast mode"],
+          tl`1日${dailyImages}枚（今の${dailyRatio}倍）`,
+          tl`生成がいちばん先`,
+          tl`同時に${concurrentTasks}本・予約生成`,
+          tl`Nano Banana 2・高速モード`,
         ]
       : [
-          [
-            `1日${next.dailyImages}枚（今の${next.dailyImages / current.dailyImages}倍）`,
-            `${next.dailyImages} a day (${next.dailyImages / current.dailyImages}x now)`,
-          ],
-          ["生成画像の保存 2年（今は1年）", "Images kept 2 years (now 1)"],
-          [
-            `モデル登録 毎月${next.modelSlots}GB（今は${current.modelSlots}GB）`,
-            `${next.modelSlots}GB of model uploads a month (now ${current.modelSlots}GB)`,
-          ],
-          [
-            `同時に${next.concurrentTasks}本まで`,
-            `Up to ${next.concurrentTasks} at once`,
-          ],
+          tl`1日${dailyImages}枚（今の${dailyRatio}倍）`,
+          tl`生成画像の保存 2年（今は1年）`,
+          tl`モデル登録 毎月${modelSlots}GB（今は${currentModelSlots}GB）`,
+          tl`同時に${concurrentTasks}本まで`,
         ]
 
   return (
     <div className="space-y-2">
       <div className="rounded-2xl border-2 border-violet-500 bg-gradient-to-br from-violet-500/10 to-sky-500/10 p-4 dark:border-violet-400">
         <div className="flex items-center justify-between gap-2">
-          <p className="font-bold leading-tight">
-            {t(`${next.name}なら`, `With ${next.enName}`)}
-          </p>
+          <p className="font-bold leading-tight">{tl`${nextName}なら`}</p>
           {offer && (
             <span className="whitespace-nowrap rounded-md bg-fuchsia-600 px-1.5 py-0.5 font-bold text-white text-xs">
               {tl`ライトの方だけ`}
@@ -188,10 +177,10 @@ export function MemberLimitUpsell(props: Props) {
           )}
         </div>
         <ul className="mt-2 grid grid-cols-1 gap-y-1 text-sm">
-          {benefits.map(([ja, en]) => (
-            <li key={ja} className="flex items-start gap-1.5">
+          {benefits.map((benefit) => (
+            <li key={benefit} className="flex items-start gap-1.5">
               <Check className="mt-0.5 size-3.5 shrink-0 text-violet-500" />
-              <span>{t(ja, en)}</span>
+              <span>{benefit}</span>
             </li>
           ))}
         </ul>
@@ -234,12 +223,9 @@ export function MemberLimitUpsell(props: Props) {
           {change.loading === "preview" ? (
             <Loader2 className="size-4 animate-spin" />
           ) : offer ? (
-            t(
-              `初月${toYen(offer.firstMonthYen)}で${next.name}にする`,
-              `Switch to ${next.enName} for ${toYen(offer.firstMonthYen)}`,
-            )
+            tl`初月${offerPrice}で${nextName}にする`
           ) : (
-            t(`${next.name}にする`, `Switch to ${next.enName}`)
+            tl`${nextName}にする`
           )}
         </Button>
         <p className="mt-2 text-center text-[11px] text-muted-foreground">
@@ -259,18 +245,22 @@ export function PlanChangeConfirm(props: {
   currentPassType: MemberPassType
   source: string
 }) {
-  const t = useTranslation()
   const { t: tl } = useLingui()
+  const locale = useLocale()
   const change = props.change
   const preview = change.preview
   if (preview === null) return null
   const current = getPlanSpec(props.currentPassType)
   const next = getPlanSpec(preview.passType)
+  const isJapanese = locale === DEFAULT_LOCALE
+  const currentName = isJapanese ? current.name : current.enName
+  const nextName = isJapanese ? next.name : next.enName
+  const offerPrice = preview.upgradeOffer
+    ? toYen(preview.upgradeOffer.firstMonthYen)
+    : ""
   return (
     <div className="space-y-3 rounded-2xl border-2 border-violet-500 p-4">
-      <p className="font-bold">
-        {t(`${next.name}プランに変更します`, `Switch to ${next.enName}`)}
-      </p>
+      <p className="font-bold">{tl`${nextName}プランに変更します`}</p>
       <dl className="space-y-1 text-sm">
         <div className="flex justify-between gap-2">
           <dt className="text-muted-foreground">{tl`今日のお支払い`}</dt>
@@ -288,14 +278,8 @@ export function PlanChangeConfirm(props: {
       </dl>
       <p className="text-muted-foreground text-xs">
         {preview.upgradeOffer
-          ? t(
-              `初月${toYen(preview.upgradeOffer.firstMonthYen)}から、${current.name}の残りの日数分を差し引いています。今日から1か月が新しい期間になります。`,
-              `${toYen(preview.upgradeOffer.firstMonthYen)} for the first month, minus the unused days of ${current.enName}. Your new month starts today.`,
-            )
-          : t(
-              `今日の金額は、次の更新日までの差額です。${next.name}の特典はすぐ使えます。`,
-              `Today's charge covers the difference until your next renewal. ${next.enName} perks start right away.`,
-            )}
+          ? tl`初月${offerPrice}から、${currentName}の残りの日数分を差し引いています。今日から1か月が新しい期間になります。`
+          : tl`今日の金額は、次の更新日までの差額です。${nextName}の特典はすぐ使えます。`}
       </p>
       <Button
         disabled={change.loading !== null}

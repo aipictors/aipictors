@@ -3,7 +3,6 @@ import { useNavigation, useSearchParams } from "@remix-run/react"
 import { Link } from "~/lib/app/locale-router"
 import type { FragmentOf } from "gql.tada"
 import { ResponsivePagination } from "~/components/responsive-pagination"
-import { useTranslation } from "~/hooks/use-translation"
 import { cn } from "~/lib/utils"
 import {
   StickerList,
@@ -27,8 +26,7 @@ type Props = {
  * 公開スタンプの一覧: 並び順、件数、ページ送り（どれも URL に残る）
  */
 export function StickerListSection(props: Props) {
-  const t = useTranslation()
-  const { t: tl } = useLingui()
+  const { t: tl, i18n } = useLingui()
 
   const navigation = useNavigation()
 
@@ -76,7 +74,7 @@ export function StickerListSection(props: Props) {
                   : "border-transparent text-muted-foreground hover:text-foreground",
               )}
             >
-              {t(STICKER_SORTS[sort].ja, STICKER_SORTS[sort].en)}
+              {i18n._(STICKER_SORTS[sort].label)}
             </Link>
           ))}
         </nav>

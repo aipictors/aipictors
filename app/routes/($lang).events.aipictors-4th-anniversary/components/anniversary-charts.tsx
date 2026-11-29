@@ -1,6 +1,6 @@
+import { msg } from "@lingui/core/macro"
 import { useLingui } from "@lingui/react/macro"
 import { useState } from "react"
-import { useTranslation } from "~/hooks/use-translation"
 import { cn } from "~/lib/utils"
 
 const numberFormat = new Intl.NumberFormat("ja-JP")
@@ -236,20 +236,20 @@ export function MonthlyBars(props: {
   colorClassName: string
   unit?: string
 }) {
-  const t = useTranslation()
   const { t: tl } = useLingui()
   const [hovered, setHovered] = useState<MonthlyPoint | null>(null)
   const points = toCumulative(props.points)
   const max = Math.max(...points.map((point) => point.value), 1)
   const shown = hovered ?? points[points.length - 1] ?? null
+  // 英語も「2024年05」の形（「月まで」だけ出さない）
+  const shownMonthText = shown?.month.replace("-", "年") ?? ""
   return (
     <div>
       <div className="mb-2 h-5 text-muted-foreground text-xs">
         {shown && (
           <>
             <span className="font-bold text-foreground">
-              {shown.month.replace("-", "年")}
-              {t("月まで", "")}
+              {tl`${shownMonthText}月まで`}
             </span>{" "}
             {tl`累計`} {formatNumber(shown.value)}
             {props.unit ?? ""}
@@ -288,16 +288,22 @@ export function MonthlyBars(props: {
   )
 }
 
-const WEEKDAYS = {
-  ja: ["日", "月", "火", "水", "木", "金", "土"],
-  en: ["Sun", "Mon", "Tue", "Wed", "Thu", "Fri", "Sat"],
-}
+/** ja は key と title（ポップアップ）に使う */
+const WEEKDAYS = [
+  { ja: "日", label: msg({ message: `日`, context: "Sun" }) },
+  { ja: "月", label: msg({ message: `月`, context: "Mon" }) },
+  { ja: "火", label: msg({ message: `火`, context: "Tue" }) },
+  { ja: "水", label: msg({ message: `水`, context: "Wed" }) },
+  { ja: "木", label: msg({ message: `木`, context: "Thu" }) },
+  { ja: "金", label: msg({ message: `金`, context: "Fri" }) },
+  { ja: "土", label: msg({ message: `土`, context: "Sat" }) },
+]
 
 /**
  * 曜日 × 時間帯のヒートマップ（JST、values[曜日 0=日][時 0〜23]）
  */
 export function WeekHourHeatmap(props: { values: number[][] }) {
-  const t = useTranslation()
+  const { i18n } = useLingui()
   // 予約投稿の既定の 0 時に集まって他が見えなくなるので、上位 3% は同じ濃さにする
   const sorted = props.values.flat().sort((a, b) => a - b)
   const max = Math.max(sorted[Math.floor(sorted.length * 0.97)] ?? 1, 1)
@@ -316,15 +322,15 @@ export function WeekHourHeatmap(props: { values: number[][] }) {
             </span>
           ))}
           {props.values.map((row, weekday) => (
-            <div key={WEEKDAYS.ja[weekday]} className="contents">
+            <div key={WEEKDAYS[weekday]?.ja} className="contents">
               <span className="pr-1 text-right text-muted-foreground text-xs leading-5">
-                {t(WEEKDAYS.ja[weekday] ?? "", WEEKDAYS.en[weekday] ?? "")}
+                {WEEKDAYS[weekday] ? i18n._(WEEKDAYS[weekday].label) : ""}
               </span>
               {row.map((value, hour) => (
                 <span
                   // biome-ignore lint/suspicious/noArrayIndexKey: 時間は固定の 24 列
                   key={hour}
-                  title={`${WEEKDAYS.ja[weekday]} ${hour}:00 ${formatNumber(value)}`}
+                  title={`${WEEKDAYS[weekday]?.ja} ${hour}:00 ${formatNumber(value)}`}
                   className="h-5 rounded-sm bg-fuchsia-500"
                   style={{
                     opacity: 0.08 + Math.min(1, value / max) * 0.92,

@@ -437,6 +437,8 @@ function render(message: string) {
     .join("")
 }
 
+const isIcuMessage = (text: string) => /\{\w+, (plural|select|selectordinal),/.test(text)
+
 function fill() {
   const pending: PendingEntry[] = existsSync(PENDING_PATH)
     ? JSON.parse(readFileSync(PENDING_PATH, "utf8"))
@@ -455,6 +457,25 @@ function fill() {
     const entry = byKey.get(key)
     if (!entry) continue
     byKey.delete(key)
+    // 複数形などの ICU の文（段階 3 で手で移した文）は、読めるかだけ確かめる
+    if (isIcuMessage(entry.message) || isIcuMessage(entry.en)) {
+      for (const text of [entry.message, entry.en]) {
+        try {
+          compileMessage(text)
+        } catch {
+          problems.push(`ICU の文として読めない: ${text}`)
+        }
+      }
+      if (item.msgstr[0] && item.msgstr[0] !== entry.en) {
+        problems.push(
+          `すでに別の英語がある: ${entry.message} → ${item.msgstr[0]} / ${entry.en}`,
+        )
+        continue
+      }
+      item.msgstr = [entry.en]
+      filled++
+      continue
+    }
     // 表示したときに、元の日本語・英語と同じ文になるか（{ } や ' の解釈で崩れないか）
     const expectedJa = entry.message.replace(/\{(\w+)\}/g, "«$1»")
     const expectedEn = entry.en.replace(/\{(\w+)\}/g, "«$1»")

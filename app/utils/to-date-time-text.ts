@@ -1,5 +1,6 @@
 import { formatDate } from "~/utils/format-date"
-import { useTranslation } from "~/hooks/use-translation"
+import { useLocale } from "~/hooks/use-locale"
+import { DEFAULT_LOCALE } from "~/lib/i18n/locales"
 import { toJstDisplayDate } from "~/utils/to-jst-display-date"
 
 /**
@@ -10,13 +11,10 @@ export const toDateTimeText: (time: number, isSimple?: boolean) => string = (
   time: number,
   isSimple?: boolean,
 ): string => {
-  const t = useTranslation()
+  const locale = useLocale()
 
   const date = toJstDisplayDate(time * 1000)
-  return isSimple
-    ? t(formatDate(date, "yyyy/MM/dd HH:mm"), formatDate(date, "yyyy/MM/dd HH:mm"))
-    : t(
-        formatDate(date, "yyyy年MM月dd日 HH時mm分"),
-        formatDate(date, "yyyy/MM/dd HH:mm"),
-      )
+  return isSimple || locale !== DEFAULT_LOCALE
+    ? formatDate(date, "yyyy/MM/dd HH:mm")
+    : formatDate(date, "yyyy年MM月dd日 HH時mm分")
 }

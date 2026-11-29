@@ -1,6 +1,6 @@
 import { useLingui } from "@lingui/react/macro"
-import { useTranslation } from "~/hooks/use-translation"
 import { Link } from "~/lib/app/locale-router"
+import { DEFAULT_LOCALE } from "~/lib/i18n/locales"
 import { ALBUM_WORKS_LIMIT } from "~/routes/($lang)._main.help._index/components/help-guide-meta"
 import {
   GENERATION_COIN_COST,
@@ -17,9 +17,11 @@ const toNumber = (value: number) => value.toLocaleString("en-US")
  * 数字の早見表。値はプランのページ・生成画面・サーバーと同じ定数から取る（ここに数字を直書きしない）
  */
 export function HelpQuickFacts() {
-  const t = useTranslation()
-  const { t: tl } = useLingui()
+  const { t: tl, i18n } = useLingui()
+  const isJapanese = i18n.locale === DEFAULT_LOCALE
   const specs = PLAN_KEYS.map((plan) => getPlanSpec(plan))
+  // 英語の文だけにあるドルの目安（日本語の文では空）
+  const toUsd = (yen: number) => (isJapanese ? "" : toApproxUsdText(yen))
 
   const retentionText = (plan: PlanKey) => {
     const days = RETENTION_DAYS[plan]
@@ -28,17 +30,16 @@ export function HelpQuickFacts() {
 
   const yesNo = (value: boolean) => (value ? "○" : "—")
 
+  const coinUsd = toUsd(80)
+
   const planRows: Array<{ label: string; value: (plan: PlanKey) => string }> = [
     {
       label: tl`月額（税込）`,
       value: (plan) => {
         const price = getPlanSpec(plan).price
-        return price === 0
-          ? tl`無料`
-          : t(
-              `${toNumber(price)}円`,
-              `¥${toNumber(price)} (${toApproxUsdText(price)})`,
-            )
+        const priceText = toNumber(price)
+        const usd = toUsd(price)
+        return price === 0 ? tl`無料` : tl`${priceText}円${usd}`
       },
     },
     {
@@ -140,10 +141,7 @@ export function HelpQuickFacts() {
     },
     {
       label: tl`プレミアムコインの購入`,
-      value: t(
-        "100 枚 80 円から。1,000 枚以上は 1 割おまけ",
-        `From 100 for ${toApproxUsdText(80)} (¥80); 10% extra on 1,000+`,
-      ),
+      value: tl`100 枚 80 円から。1,000 枚以上は 1 割おまけ${coinUsd}`,
     },
     {
       label: tl`推しの pt`,
@@ -202,7 +200,7 @@ export function HelpQuickFacts() {
                   scope="col"
                   className="p-2 text-center font-semibold"
                 >
-                  {t(spec.name, spec.enName)}
+                  {isJapanese ? spec.name : spec.enName}
                 </th>
               ))}
             </tr>

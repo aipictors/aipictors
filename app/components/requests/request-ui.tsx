@@ -1,3 +1,5 @@
+import type { MessageDescriptor } from "@lingui/core"
+import { msg, plural } from "@lingui/core/macro"
 import { useLingui } from "@lingui/react/macro"
 import { CalendarClock, Check, Images, RefreshCcw } from "lucide-react"
 import { PremiumCoinIcon } from "~/components/premium-coin-icon"
@@ -89,6 +91,7 @@ export function RequestPlanCard(props: {
   const t = useTranslation()
   const { t: tl } = useLingui()
   const { plan } = props
+  const { deliveryDays, imageCount, revisionCount } = plan
   // 英語の画面では日本語のタイトルを自動で英語にする（カードの中なので切り替えは詳しいページで）
   const title = useAutoTranslation(plan.title).text
   const full =
@@ -142,25 +145,14 @@ export function RequestPlanCard(props: {
           <CoinPrice coins={plan.priceCoins} className="text-base" />
           <span className="flex items-center gap-1 text-muted-foreground text-xs">
             <CalendarClock className="size-3.5" />
-            {t(
-              `${plan.deliveryDays}日`,
-              `${plan.deliveryDays} ${plan.deliveryDays === 1 ? "day" : "days"}`,
-            )}
+            {tl`${plural(deliveryDays, { other: `${deliveryDays}日` })}`}
           </span>
         </div>
         <div className="flex gap-3 text-[11px] text-muted-foreground">
-          <span>
-            {t(
-              `${plan.imageCount}枚`,
-              `${plan.imageCount} ${plan.imageCount === 1 ? "image" : "images"}`,
-            )}
-          </span>
+          <span>{tl`${plural(imageCount, { other: `${imageCount}枚` })}`}</span>
           <span className="inline-flex items-center gap-0.5">
             <RefreshCcw className="size-3" />
-            {t(
-              `修正${plan.revisionCount}回`,
-              `${plan.revisionCount} ${plan.revisionCount === 1 ? "revision" : "revisions"}`,
-            )}
+            {tl`${plural(revisionCount, { other: `修正${revisionCount}回` })}`}
           </span>
           {plan.completedCount > 0 && (
             <span>{tl`実績 ${plan.completedCount}件`}</span>
@@ -201,16 +193,16 @@ export function RequestStatusBadge(props: { status: RequestStatus }) {
   )
 }
 
-const STEPS: Array<{ key: string; label: string; enLabel: string }> = [
-  { key: "PENDING", label: "申し込み", enLabel: "Requested" },
-  { key: "ACCEPTED", label: "制作中", enLabel: "In progress" },
-  { key: "DELIVERED", label: "納品", enLabel: "Delivered" },
-  { key: "COMPLETED", label: "完了", enLabel: "Done" },
+const STEPS: Array<{ key: string; label: MessageDescriptor }> = [
+  { key: "PENDING", label: msg`申し込み` },
+  { key: "ACCEPTED", label: msg`制作中` },
+  { key: "DELIVERED", label: msg({ message: `納品`, context: "Delivered" }) },
+  { key: "COMPLETED", label: msg`完了` },
 ]
 
 /** 進み具合（申し込み → 制作中 → 納品 → 完了） */
 export function RequestSteps(props: { request: CoinRequest }) {
-  const t = useTranslation()
+  const { i18n } = useLingui()
   const order = ["PENDING", "ACCEPTED", "DELIVERED", "COMPLETED"]
   const status =
     props.request.status === "ADMIN_COMPLETED"
@@ -243,7 +235,7 @@ export function RequestSteps(props: { request: CoinRequest }) {
                   current ? "font-bold" : "text-muted-foreground",
                 )}
               >
-                {t(step.label, step.enLabel)}
+                {i18n._(step.label)}
               </span>
             </div>
             {i < STEPS.length - 1 && (

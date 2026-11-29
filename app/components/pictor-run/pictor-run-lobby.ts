@@ -1,3 +1,5 @@
+import type { MessageDescriptor } from "@lingui/core"
+import { msg } from "@lingui/core/macro"
 import { getViewerRequestHeaders } from "~/lib/viewer-request-headers"
 
 /**
@@ -40,17 +42,16 @@ export const PICTOR_RUN_LOBBY_START = { x: 0.8, z: 5.4 }
  */
 export const PICTOR_RUN_LOBBY_STAMPS: readonly {
   icon: string
-  ja: string
-  en: string
+  label: MessageDescriptor
 }[] = [
-  { icon: "👋", ja: "こんにちは", en: "Hello" },
-  { icon: "😊", ja: "よろしく", en: "Hi there" },
-  { icon: "👍", ja: "いいね", en: "Nice" },
-  { icon: "👏", ja: "おつかれ", en: "Good job" },
-  { icon: "🙏", ja: "ありがとう", en: "Thanks" },
-  { icon: "😂", ja: "あはは", en: "Haha" },
-  { icon: "🏃", ja: "走ろう！", en: "Let's run" },
-  { icon: "🌙", ja: "またね", en: "See you" },
+  { icon: "👋", label: msg`こんにちは` },
+  { icon: "😊", label: msg`よろしく` },
+  { icon: "👍", label: msg({ message: `いいね`, context: "Nice" }) },
+  { icon: "👏", label: msg`おつかれ` },
+  { icon: "🙏", label: msg({ message: `ありがとう`, context: "Thanks" }) },
+  { icon: "😂", label: msg`あはは` },
+  { icon: "🏃", label: msg`走ろう！` },
+  { icon: "🌙", label: msg`またね` },
 ]
 
 /**
@@ -68,28 +69,24 @@ export const PICTOR_RUN_LOBBY_EMOTE = {
 export const PICTOR_RUN_LOBBY_EMOTES: readonly {
   emote: number
   icon: string
-  ja: string
-  en: string
+  label: MessageDescriptor
 }[] = [
   {
     emote: PICTOR_RUN_LOBBY_EMOTE.wave,
     icon: "🙋",
-    ja: "手をふる",
-    en: "Wave",
+    label: msg`手をふる`,
   },
   {
     emote: PICTOR_RUN_LOBBY_EMOTE.dance,
     icon: "💃",
-    ja: "おどる",
-    en: "Dance",
+    label: msg`おどる`,
   },
   {
     emote: PICTOR_RUN_LOBBY_EMOTE.spin,
     icon: "🌀",
-    ja: "くるくる",
-    en: "Spin",
+    label: msg`くるくる`,
   },
-  { emote: PICTOR_RUN_LOBBY_EMOTE.sit, icon: "🪑", ja: "すわる", en: "Sit" },
+  { emote: PICTOR_RUN_LOBBY_EMOTE.sit, icon: "🪑", label: msg`すわる` },
 ]
 
 /**
@@ -98,17 +95,16 @@ export const PICTOR_RUN_LOBBY_EMOTES: readonly {
  */
 export const PICTOR_RUN_LOBBY_STATUSES: readonly {
   icon: string
-  ja: string
-  en: string
+  label: MessageDescriptor
 }[] = [
-  { icon: "💻", ja: "作業中", en: "Working" },
-  { icon: "🎨", ja: "お絵かき中", en: "Drawing" },
-  { icon: "☕", ja: "休憩中", en: "On a break" },
-  { icon: "🍚", ja: "ごはん中", en: "Eating" },
-  { icon: "💬", ja: "話しかけてOK", en: "Up for a chat" },
-  { icon: "👀", ja: "見てるだけ", en: "Just watching" },
-  { icon: "🚪", ja: "離席中", en: "Away" },
-  { icon: "💤", ja: "ねおち", en: "Asleep" },
+  { icon: "💻", label: msg`作業中` },
+  { icon: "🎨", label: msg`お絵かき中` },
+  { icon: "☕", label: msg`休憩中` },
+  { icon: "🍚", label: msg`ごはん中` },
+  { icon: "💬", label: msg`話しかけてOK` },
+  { icon: "👀", label: msg`見てるだけ` },
+  { icon: "🚪", label: msg`離席中` },
+  { icon: "💤", label: msg`ねおち` },
 ]
 
 /** 自分で書くステータスの長さ */

@@ -5,7 +5,6 @@ import { Heart, MessageCircle, X } from "lucide-react"
 import { useContext, useEffect, useState } from "react"
 import { Button } from "~/components/ui/button"
 import { AuthContext } from "~/contexts/auth-context"
-import { useTranslation } from "~/hooks/use-translation"
 import { Link } from "~/lib/app/locale-router"
 import { trackGrowthEvent } from "~/utils/track-growth-event"
 
@@ -46,7 +45,6 @@ export function summarizeNewcomerReactions(works: Work[], nowSeconds: number) {
 }
 
 export function HomeNewcomerReactionsCard() {
-  const t = useTranslation()
   const { t: tl } = useLingui()
   const authContext = useContext(AuthContext)
 
@@ -98,6 +96,9 @@ export function HomeNewcomerReactionsCard() {
     setDismissedTotal(summary.total)
   }
 
+  const newcomerDays = NEWCOMER_DAYS
+  const { otherWorksCount } = summary
+
   return (
     <div className="relative flex items-center gap-3 rounded-lg border border-pink-300 bg-pink-50 p-3 pr-10 dark:border-pink-900 dark:bg-pink-950/40">
       <Link to={`/posts/${summary.firstPost.id}`} className="shrink-0">
@@ -122,10 +123,7 @@ export function HomeNewcomerReactionsCard() {
           </span>
           {summary.otherWorksCount > 0 && (
             <span className="text-xs opacity-70">
-              {t(
-                `初投稿とこの${NEWCOMER_DAYS}日の作品${summary.otherWorksCount}件の合計`,
-                `Your first post and ${summary.otherWorksCount} recent works`,
-              )}
+              {tl`初投稿とこの${newcomerDays}日の作品${otherWorksCount}件の合計`}
             </span>
           )}
         </p>

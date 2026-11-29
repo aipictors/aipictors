@@ -62,10 +62,10 @@ export function WorkDiscoverySections(props: {
           <SectionHeader
             title={
               discovery.tagName
-                ? t(
-                    `#${discovery.tagName} のおすすめ`,
-                    tagLabel ? `More #${tagLabel}` : "Recommended works",
-                  )
+                ? // 日本語の画面では tagLabel は元のタグ名（英語の画面で英語名がなければ null）
+                  tagLabel != null
+                  ? tl`#${tagLabel} のおすすめ`
+                  : tl`おすすめ作品`
                 : tl`新着作品`
             }
             to={
@@ -112,10 +112,11 @@ export function WorkDiscoverySections(props: {
       {discovery.theme && discovery.themeWorks.length > 0 && (
         <section className="space-y-3 border-t pt-6">
           <SectionHeader
-            title={t(
-              `お題「${discovery.theme.title}」の作品`,
-              themeLabel ? `Theme: ${themeLabel}` : "Works for the same theme",
-            )}
+            title={
+              themeLabel != null
+                ? tl`お題「${themeLabel}」の作品`
+                : tl`同じお題の作品`
+            }
             to={`/themes/${discovery.theme.dateText.replace(/-/g, "/")}`}
           />
           <ResponsivePhotoWorksAlbum

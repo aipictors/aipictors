@@ -1,3 +1,5 @@
+import type { MessageDescriptor } from "@lingui/core"
+import { msg } from "@lingui/core/macro"
 import { toApproxUsdText } from "~/utils/to-approx-usd-text"
 
 /** 日本語と英語の組。英語の画面では en を出す（金額は円にドルの目安を添える） */
@@ -42,13 +44,14 @@ export type HelpSection = {
 
 export type HelpGroupId = "start" | "share" | "create" | "support" | "more"
 
-export const HELP_GROUPS: Array<{ id: HelpGroupId; label: HelpText }> = [
-  { id: "start", label: { ja: "はじめる", en: "Get started" } },
-  { id: "share", label: { ja: "投稿・交流", en: "Share & connect" } },
-  { id: "create", label: { ja: "AIで描く", en: "Create with AI" } },
-  { id: "support", label: { ja: "応援・収益", en: "Support & earn" } },
-  { id: "more", label: { ja: "もっと楽しむ", en: "More" } },
-]
+export const HELP_GROUPS: Array<{ id: HelpGroupId; label: MessageDescriptor }> =
+  [
+    { id: "start", label: msg`はじめる` },
+    { id: "share", label: msg`投稿・交流` },
+    { id: "create", label: msg`AIで描く` },
+    { id: "support", label: msg`応援・収益` },
+    { id: "more", label: msg`もっと楽しむ` },
+  ]
 
 /** 英語の金額はドルで出し、請求・振込の通貨の円を添える（例: about $3.1 (¥500)） */
 const usd = (yen: number) =>

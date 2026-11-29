@@ -3,6 +3,7 @@ import { ChevronLeftIcon, ChevronRightIcon, HeartIcon } from "lucide-react"
 import { useEffect, useRef, useState } from "react"
 import { useTranslation } from "~/hooks/use-translation"
 import { Link } from "~/lib/app/locale-router"
+import { DEFAULT_LOCALE } from "~/lib/i18n/locales"
 import { cn } from "~/lib/utils"
 import type { Anniversary4thGalleryWork } from "~/routes/($lang).events.aipictors-4th-anniversary/anniversary-4th-gallery"
 import { formatNumber } from "~/routes/($lang).events.aipictors-4th-anniversary/components/anniversary-charts"
@@ -348,7 +349,7 @@ export function MonthlyTimeline(props: {
   milestones: TimelineMilestone[]
 }) {
   const t = useTranslation()
-  const { t: tl } = useLingui()
+  const { t: tl, i18n } = useLingui()
   const scrollerRef = useRef<HTMLDivElement>(null)
   const [progress, setProgress] = useState(0)
 
@@ -385,6 +386,9 @@ export function MonthlyTimeline(props: {
       >
         {props.items.map((item, index) => {
           const [year, month] = item.month.split("-")
+          // 日本語は「5月」、英語は「05/2024」
+          const monthText =
+            i18n.locale === DEFAULT_LOCALE ? String(Number(month)) : month
           const isNewYear = month === "01" || index === 0
           const milestones = milestonesByMonth.get(item.month) ?? []
           return (
@@ -402,7 +406,7 @@ export function MonthlyTimeline(props: {
                 <span className="h-0.5 flex-1 bg-gradient-to-r from-fuchsia-500/60 to-violet-500/20" />
               </div>
               <div className="font-bold text-muted-foreground text-xs">
-                {t(`${year}年${Number(month)}月`, `${month}/${year}`)}
+                {tl`${year}年${monthText}月`}
               </div>
               <Link
                 to={`/posts/${item.work.id}`}

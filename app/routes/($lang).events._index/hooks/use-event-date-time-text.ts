@@ -1,5 +1,6 @@
+import { useLingui } from "@lingui/react/macro"
 import { format } from "date-fns"
-import { useTranslation } from "~/hooks/use-translation"
+import { DEFAULT_LOCALE } from "~/lib/i18n/locales"
 import { toJstDisplayDate } from "~/utils/to-jst-display-date"
 
 /**
@@ -9,12 +10,14 @@ import { toJstDisplayDate } from "~/utils/to-jst-display-date"
  * @returns
  */
 export function useEventDateTimeText(time: number) {
-  const t = useTranslation()
+  const { i18n } = useLingui()
 
   const japanTime = toJstDisplayDate((time - 9 * 60 * 60) * 1000)
 
-  return t(
-    format(japanTime, "yyyy年MM月dd日 HH時mm分"),
-    format(japanTime, "yyyy/MM/dd HH:mm"),
+  return format(
+    japanTime,
+    i18n.locale === DEFAULT_LOCALE
+      ? "yyyy年MM月dd日 HH時mm分"
+      : "yyyy/MM/dd HH:mm",
   )
 }

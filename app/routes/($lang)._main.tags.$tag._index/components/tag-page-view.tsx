@@ -37,6 +37,7 @@ import {
   type TagPageRating,
   toTagPageSearch,
 } from "~/routes/($lang)._main.tags.$tag._index/tag-page-query"
+import { DEFAULT_LOCALE } from "~/lib/i18n/locales"
 import { getPathLocale } from "~/utils/locale-path"
 import { toResizedImageUrl } from "~/utils/resized-image-url"
 import { withIconUrlFallback } from "~/utils/with-icon-url-fallback"
@@ -230,8 +231,8 @@ export function TagPageView(props: Props) {
     "@context": "https://schema.org",
     "@type": "CollectionPage",
     name: props.isSensitive
-      ? t(`${props.tag}のR18 AIイラスト`, `${tagLabel} R18 AI art`)
-      : t(`${props.tag}のAIイラスト・画像`, `${tagLabel} AI art`),
+      ? tl`${tagLabel}のR18 AIイラスト`
+      : tl`${tagLabel}のAIイラスト・画像`,
     url: pageUrl,
     inLanguage: locale,
     ...(props.isSensitive && { isFamilyFriendly: false }),
@@ -267,6 +268,31 @@ export function TagPageView(props: Props) {
 
   const topWork = props.works[0]
   const relatedNames = relatedTags.slice(0, 5).map((tag) => tag.label)
+
+  // このタグについての説明（日本語は文と文の間に空白を入れない）
+  const isJapanese = locale === DEFAULT_LOCALE
+  const worksCount = props.worksCount.toLocaleString()
+  const topWorkTitle = topWork
+    ? t.workTitle(topWork.title, topWork.enTitle)
+    : ""
+  const topWorkUserName = topWork?.user?.name
+  const relatedList = isJapanese
+    ? relatedNames.map((name) => `「${name}」`).join("")
+    : relatedNames.map((name) => `"${name}"`).join(", ")
+  const aboutText = [
+    tl`Aipictors には「${tagLabel}」タグが付いたAIイラスト・AI画像が${worksCount}件投稿されています。`,
+    topWork
+      ? topWorkUserName != null
+        ? tl`いま人気の作品は「${topWorkTitle}」（${topWorkUserName}）などです。`
+        : tl`いま人気の作品は「${topWorkTitle}」などです。`
+      : null,
+    relatedNames.length > 0
+      ? tl`一緒に付けられることが多いタグは${relatedList}です。`
+      : null,
+    tl`プロンプトが公開されている作品では、使われたモデルや生成の設定も確認できます。`,
+  ]
+    .filter((sentence) => sentence !== null)
+    .join(isJapanese ? "" : " ")
 
   return (
     <div className="mx-auto flex w-full max-w-[1600px] flex-col gap-5 pb-10">
@@ -542,32 +568,12 @@ export function TagPageView(props: Props) {
         >
           <div className="space-y-3">
             <h2 id="tag-about-heading" className="font-bold text-lg">
-              {t(
-                `「${props.tag}」の${props.isSensitive ? "R18 " : ""}AIイラストについて`,
-                `About "${tagLabel}" AI art`,
-              )}
+              {props.isSensitive
+                ? tl`「${tagLabel}」のR18 AIイラストについて`
+                : tl`「${tagLabel}」のAIイラストについて`}
             </h2>
             <p className="text-muted-foreground text-sm leading-relaxed">
-              {t(
-                `Aipictors には「${props.tag}」タグが付いたAIイラスト・AI画像が${props.worksCount.toLocaleString()}件投稿されています。${
-                  topWork
-                    ? `いま人気の作品は「${t.workTitle(topWork.title, topWork.enTitle)}」${topWork.user ? `（${topWork.user.name}）` : ""}などです。`
-                    : ""
-                }${
-                  relatedNames.length > 0
-                    ? `一緒に付けられることが多いタグは${relatedNames.map((name) => `「${name}」`).join("")}です。`
-                    : ""
-                }プロンプトが公開されている作品では、使われたモデルや生成の設定も確認できます。`,
-                `Aipictors hosts ${props.worksCount.toLocaleString()} AI illustrations and images tagged "${tagLabel}".${
-                  topWork
-                    ? ` A popular one right now is "${t.workTitle(topWork.title, topWork.enTitle)}"${topWork.user ? ` by ${topWork.user.name}` : ""}.`
-                    : ""
-                }${
-                  relatedNames.length > 0
-                    ? ` It is often used together with ${relatedNames.map((name) => `"${name}"`).join(", ")}.`
-                    : ""
-                } Works with public prompts also show the model and generation settings.`,
-              )}
+              {aboutText}
             </p>
             <div className="flex flex-wrap gap-2 pt-1">
               <Button

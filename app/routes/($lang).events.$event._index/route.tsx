@@ -9,6 +9,7 @@ import type {
 } from "@remix-run/cloudflare"
 import { useLoaderData, useParams, useSearchParams } from "@remix-run/react"
 import { Link } from "~/lib/app/locale-router"
+import { DEFAULT_LOCALE } from "~/lib/i18n/locales"
 import { format } from "date-fns"
 import { graphql } from "gql.tada"
 import {
@@ -437,15 +438,12 @@ function LinkifiedTextBlock(props: {
 const toEventDisplayDate = (time: number) =>
   toJstDisplayDate((time - 9 * 60 * 60) * 1000)
 
-const formatEventDateTimeText = (
-  time: number,
-  t: ReturnType<typeof useTranslation>,
-) => {
+const formatEventDateTimeText = (time: number, locale: string) => {
   const japanTime = toEventDisplayDate(time)
 
-  return t(
-    format(japanTime, "yyyy年M月d日 HH:mm"),
-    format(japanTime, "MMM d, yyyy HH:mm"),
+  return format(
+    japanTime,
+    locale === DEFAULT_LOCALE ? "yyyy年M月d日 HH:mm" : "MMM d, yyyy HH:mm",
   )
 }
 
@@ -710,7 +708,7 @@ const createEventJsonLd = (props: {
 
 export default function EventDetailPage() {
   const t = useTranslation()
-  const { t: tl } = useLingui()
+  const { t: tl, i18n } = useLingui()
   const params = useParams()
   const authContext = useContext(AuthContext)
   const data = useLoaderData<typeof loader>()
@@ -824,6 +822,9 @@ export default function EventDetailPage() {
       : event.worksCount <= works.length
         ? participants.length
         : 0
+  const participantCountText = participantCount.toLocaleString()
+  const worksCountText = event.worksCount.toLocaleString()
+  const mainTag = event.mainTag
 
   // 自分の参加作品（ログイン後にわかる。サーバーの描画では出さない）
   const myWorks =
@@ -851,21 +852,14 @@ export default function EventDetailPage() {
 
   const pageUrl = `${config.siteURL}${params.lang === "en" ? "/en" : ""}/events/${event.slug}`
 
+  const eventTitle = event.title
+  const joinedTagText = event.mainTag ? ` #${event.mainTag}` : ""
+  const mainTagText = event.mainTag ? `#${event.mainTag}` : ""
   const shareText = hasJoined
-    ? t("「{{title}}」に参加しました！{{tag}}", 'I joined "{{title}}"! {{tag}}')
-        .replace("{{title}}", event.title)
-        .replace("{{tag}}", event.mainTag ? ` #${event.mainTag}` : "")
+    ? tl`「${eventTitle}」に参加しました！${joinedTagText}`
     : isEnded
-      ? t(
-          "「{{title}}」の参加作品を見る",
-          'See the entries of "{{title}}"',
-        ).replace("{{title}}", event.title)
-      : t(
-          "AIイラスト企画「{{title}}」開催中！{{tag}} を付けて投稿すると参加できます",
-          'AI art event "{{title}}" is on! Post with {{tag}} to join',
-        )
-          .replace("{{title}}", event.title)
-          .replace("{{tag}}", event.mainTag ? `#${event.mainTag}` : "")
+      ? tl`「${eventTitle}」の参加作品を見る`
+      : tl`AIイラスト企画「${eventTitle}」開催中！${mainTagText} を付けて投稿すると参加できます`
 
   const xShareUrl = `https://x.com/intent/tweet?${new URLSearchParams({
     text: shareText,
@@ -873,16 +867,15 @@ export default function EventDetailPage() {
     hashtags: "Aipictors",
   }).toString()}`
 
+  const endAtText = formatEventDateTimeText(event.endAt, i18n.locale)
+  const startAtText = formatEventDateTimeText(event.startAt, i18n.locale)
   const countdown = (() => {
     if (event.status === "ONGOING") {
       return {
         label: tl`締切まで`,
         number: event.remainingDays > 0 ? event.remainingDays : null,
         today: tl`今日まで`,
-        sub: t("{{date}} まで", "Until {{date}}").replace(
-          "{{date}}",
-          formatEventDateTimeText(event.endAt, t),
-        ),
+        sub: tl`${endAtText} まで`,
         isUrgent: event.remainingDays <= 3,
       }
     }
@@ -891,10 +884,7 @@ export default function EventDetailPage() {
         label: tl({ message: `開始`, context: "Starts" }),
         number: null,
         today: tl({ message: `もうすぐ`, context: "Soon" }),
-        sub: t("{{date}} から", "From {{date}}").replace(
-          "{{date}}",
-          formatEventDateTimeText(event.startAt, t),
-        ),
+        sub: tl`${startAtText} から`,
         isUrgent: false,
       }
     }
@@ -902,10 +892,7 @@ export default function EventDetailPage() {
       label: tl`結果`,
       number: null,
       today: tl`終了しました`,
-      sub: t("{{date}} に終了", "Ended {{date}}").replace(
-        "{{date}}",
-        formatEventDateTimeText(event.endAt, t),
-      ),
+      sub: tl`${endAtText} に終了`,
       isUrgent: false,
     }
   })()
@@ -1076,8 +1063,7 @@ export default function EventDetailPage() {
             </div>
             <p className="flex items-center gap-1.5 text-sm text-white/80">
               <CalendarDays className="size-4 shrink-0" aria-hidden="true" />
-              {formatEventDateTimeText(event.startAt, t)} 〜{" "}
-              {formatEventDateTimeText(event.endAt, t)}
+              {startAtText} 〜 {endAtText}
             </p>
 
             {participants.length > 0 && (
@@ -1100,10 +1086,9 @@ export default function EventDetailPage() {
                 </span>
                 <span className="font-bold text-sm">
                   {participantCount > 0
-                    ? (isEnded
-                        ? t("{{count}}人が参加", "{{count}} joined")
-                        : t("{{count}}人が参加中", "{{count}} joining")
-                      ).replace("{{count}}", participantCount.toLocaleString())
+                    ? isEnded
+                      ? tl`${participantCountText}人が参加`
+                      : tl`${participantCountText}人が参加中`
                     : tl`みんなが参加中`}
                 </span>
               </a>
@@ -1305,10 +1290,7 @@ export default function EventDetailPage() {
                   {tl`参加方法`}
                 </h2>
                 <p className="text-sm leading-7">
-                  {t(
-                    "投稿するときにタグ「#{{tag}}」を付けるだけで参加できます。",
-                    "Just add the tag #{{tag}} when you post.",
-                  ).replace("{{tag}}", event.mainTag)}
+                  {tl`投稿するときにタグ「#${mainTag}」を付けるだけで参加できます。`}
                 </p>
               </section>
             )}
@@ -1425,10 +1407,7 @@ export default function EventDetailPage() {
           <h2 className="font-bold text-xl md:text-2xl">
             {tl`参加作品`}
             <span className="ml-2 font-normal text-base text-muted-foreground">
-              {t("{{count}}件", "{{count}}").replace(
-                "{{count}}",
-                event.worksCount.toLocaleString(),
-              )}
+              {tl`${worksCountText}件`}
             </span>
           </h2>
           {event.slug && (
@@ -1530,10 +1509,7 @@ export default function EventDetailPage() {
           </h2>
           {event.mainTag && (
             <p className="text-sm text-white/90">
-              {t(
-                "投稿時にタグ「#{{tag}}」を付けると参加できます",
-                "Add the tag #{{tag}} when posting to join",
-              ).replace("{{tag}}", event.mainTag)}
+              {tl`投稿時にタグ「#${mainTag}」を付けると参加できます`}
             </p>
           )}
           <Link

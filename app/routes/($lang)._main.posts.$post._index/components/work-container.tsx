@@ -435,12 +435,10 @@ export function WorkContainer(props: Props) {
               <div className="space-y-3">
                 <div className="flex items-center justify-between gap-3">
                   <h2 className="truncate font-bold text-base">
-                    {t(
-                      `#${randomTag} のおすすめ`,
-                      randomTagLabel
-                        ? `More #${randomTagLabel}`
-                        : "Recommended works",
-                    )}
+                    {/* 日本語の画面では randomTagLabel は元のタグ名 */}
+                    {randomTagLabel != null
+                      ? tl`#${randomTagLabel} のおすすめ`
+                      : tl`おすすめ作品`}
                   </h2>
                   <Link
                     to={`/tags/${encodeURIComponent(randomTag)}`}

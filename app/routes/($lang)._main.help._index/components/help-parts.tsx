@@ -155,7 +155,9 @@ export function HelpFaqItem(props: {
   isOpen?: boolean
 }) {
   const t = useTranslation()
+  const { t: tl } = useLingui()
   const { faq, section } = props
+  const sectionTitle = section ? t(section.title.ja, section.title.en) : ""
   return (
     <details className="group p-4" open={props.isOpen}>
       <summary className="flex cursor-pointer list-none items-start justify-between gap-3 font-semibold">
@@ -173,8 +175,7 @@ export function HelpFaqItem(props: {
           to={helpSectionPath(section)}
           className="mt-2 inline-flex items-center gap-1 text-orange-600 text-xs hover:underline dark:text-orange-300"
         >
-          {section.emoji} {t(section.title.ja, section.title.en)}
-          {t(" の章を読む", "")}
+          {section.emoji} {tl`${sectionTitle} の章を読む`}
           <ChevronRightIcon aria-hidden className="size-3" />
         </Link>
       )}

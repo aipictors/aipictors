@@ -2,6 +2,7 @@ import { useLingui } from "@lingui/react/macro"
 import { type FragmentOf, graphql, readFragment } from "gql.tada"
 import { ChevronRightIcon } from "lucide-react"
 import { containsJapanese, useTranslation } from "~/hooks/use-translation"
+import { DEFAULT_LOCALE } from "~/lib/i18n/locales"
 import { Link } from "~/lib/app/locale-router"
 import { isEmptyComment } from "~/utils/empty-comment"
 import { toResizedImageUrl } from "~/utils/resized-image-url"
@@ -19,7 +20,7 @@ type Props = {
  */
 export function HomeNewCommentsSection(props: Props) {
   const t = useTranslation()
-  const { t: tl } = useLingui()
+  const { t: tl, i18n } = useLingui()
 
   // コメントは毎回翻訳すると翻訳の回数の上限に届くので、英語の画面では日本語のものを出さない
   const comments = readFragment(HomeNewCommentsFragment, props.comments).filter(
@@ -79,10 +80,9 @@ export function HomeNewCommentsSection(props: Props) {
                     <span className="truncate">{comment.user?.name}</span>
                     <span className="shrink-0">
                       ·{" "}
-                      {t(
-                        toElapsedTimeText(comment.createdAt),
-                        toElapsedTimeEnText(comment.createdAt),
-                      )}
+                      {i18n.locale === DEFAULT_LOCALE
+                        ? toElapsedTimeText(comment.createdAt)
+                        : toElapsedTimeEnText(comment.createdAt)}
                     </span>
                   </p>
                 </div>

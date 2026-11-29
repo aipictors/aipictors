@@ -27,7 +27,7 @@ import {
 import { Button } from "~/components/ui/button"
 import { Input } from "~/components/ui/input"
 import { config, META } from "~/config"
-import { useTranslation } from "~/hooks/use-translation"
+import { DEFAULT_LOCALE } from "~/lib/i18n/locales"
 import { Link } from "~/lib/app/locale-router"
 import { loaderClient } from "~/lib/loader-client"
 import { cn } from "~/lib/utils"
@@ -409,8 +409,7 @@ export default function EventsIndexPage() {
 
   const location = useLocation()
 
-  const t = useTranslation()
-  const { t: tl } = useLingui()
+  const { t: tl, i18n } = useLingui()
 
   // ユーザー企画・公式の絞り込みは画面の中だけで切り替える（ページを読み直さない）
   const [kind, setKind] = useState<EventKind>(data.filters.kind)
@@ -574,7 +573,7 @@ export default function EventsIndexPage() {
                 <span className="font-black text-sm tabular-nums">
                   {data.ongoingSummary.ongoingEventCount.toLocaleString()}
                 </span>
-                {t("件", "")}
+                {i18n.locale === DEFAULT_LOCALE ? "件" : ""}
               </span>
               <span className="flex items-center gap-1.5 rounded-full bg-white/20 px-3 py-1.5 backdrop-blur-sm">
                 {tl`参加作品`}

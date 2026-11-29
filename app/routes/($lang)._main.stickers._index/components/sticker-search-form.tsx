@@ -1,30 +1,30 @@
+import { msg } from "@lingui/core/macro"
 import { useLingui } from "@lingui/react/macro"
 import { Button } from "~/components/ui/button"
 import { Input } from "~/components/ui/input"
 import { Link, useNavigate } from "~/lib/app/locale-router"
 import { SearchIcon } from "lucide-react"
 import { useState } from "react"
-import { useTranslation } from "~/hooks/use-translation" // 翻訳フックをインポート
 
 type Props = {
   text?: string
 }
 
+/** 検索する語（日本語のまま）と、表示する文 */
 const QUICK_SEARCH_TERMS = [
-  { ja: "ありがとう", en: "Thank you" },
-  { ja: "嬉しい", en: "Happy" },
-  { ja: "すごい", en: "Amazing" },
-  { ja: "かわいい", en: "Cute" },
-  { ja: "いいね", en: "Nice" },
-  { ja: "お疲れ様", en: "Good job" },
+  { query: "ありがとう", label: msg`ありがとう` },
+  { query: "嬉しい", label: msg`嬉しい` },
+  { query: "すごい", label: msg`すごい` },
+  { query: "かわいい", label: msg`かわいい` },
+  { query: "いいね", label: msg({ message: `いいね`, context: "Nice" }) },
+  { query: "お疲れ様", label: msg`お疲れ様` },
 ]
 
 /**
  * 検索フォーム
  */
 export function StickerSearchForm(props: Props) {
-  const t = useTranslation()
-  const { t: tl } = useLingui() // 翻訳フックの使用
+  const { t: tl, i18n } = useLingui()
   const [searchTerm, setSearchTerm] = useState(props.text || "")
 
   const navigate = useNavigate()
@@ -63,11 +63,11 @@ export function StickerSearchForm(props: Props) {
       <div className="-mx-2 flex gap-1.5 overflow-x-auto px-2 pb-1 [scrollbar-width:none]">
         {QUICK_SEARCH_TERMS.map((term) => (
           <Link
-            key={term.ja}
-            to={`/stickers/search/${encodeURIComponent(term.ja)}`}
+            key={term.query}
+            to={`/stickers/search/${encodeURIComponent(term.query)}`}
             className="shrink-0 rounded-full bg-muted px-3 py-1.5 text-xs transition-colors hover:bg-muted/70"
           >
-            {t(term.ja, term.en)}
+            {i18n._(term.label)}
           </Link>
         ))}
       </div>

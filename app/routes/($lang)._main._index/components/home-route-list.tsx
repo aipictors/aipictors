@@ -20,7 +20,6 @@ import { AuthContext } from "~/contexts/auth-context"
 import { useSidebar } from "~/contexts/sidebar-context"
 import { useLiteOffer } from "~/hooks/use-lite-offer"
 import { usePlusStatus } from "~/hooks/use-plus-status"
-import { useTranslation } from "~/hooks/use-translation"
 import { Link } from "~/lib/app/locale-router"
 import { cn } from "~/lib/utils"
 import { getHomeNavigationSections } from "~/routes/($lang)._main._index/components/home-navigation-sections"
@@ -46,8 +45,7 @@ export function HomeRouteList({ title: propTitle, onClickMenuItem }: Props) {
   )
   const navigation = useNavigation()
   const location = useLocation()
-  const t = useTranslation()
-  const { t: tl } = useLingui()
+  const { t: tl, i18n } = useLingui()
   const { sidebarState, toggleSidebar, minimizeSidebar } = useSidebar()
   const [isExtraMenuOpen, setIsExtraMenuOpen] = useState(false)
   const plusStatus = usePlusStatus()
@@ -154,7 +152,7 @@ export function HomeRouteList({ title: propTitle, onClickMenuItem }: Props) {
                       className="mt-3 mr-1 ml-3 flex w-[calc(100%-1rem)] items-center justify-between rounded-lg px-2.5 py-1.5 font-semibold text-[11px] text-muted-foreground tracking-wide transition-colors hover:bg-muted hover:text-foreground"
                       aria-expanded={isExtraMenuOpen}
                     >
-                      <span>{t(...section.title)}</span>
+                      <span>{i18n._(section.title)}</span>
                       {isExtraMenuOpen ? (
                         <ChevronUpIcon className="size-3.5" />
                       ) : (
@@ -163,7 +161,7 @@ export function HomeRouteList({ title: propTitle, onClickMenuItem }: Props) {
                     </button>
                   ) : (
                     <p className="mt-3 ml-3 px-2.5 py-1.5 font-semibold text-[11px] text-muted-foreground tracking-wide">
-                      {t(...section.title)}
+                      {i18n._(section.title)}
                     </p>
                   )
                 ) : (
@@ -176,7 +174,7 @@ export function HomeRouteList({ title: propTitle, onClickMenuItem }: Props) {
                     href={item.href}
                     icon={item.icon}
                     isExternal={item.isExternal}
-                    badge={item.badge ? t(...item.badge) : undefined}
+                    badge={item.badge ? i18n._(item.badge) : undefined}
                     isAccent={item.isAccent}
                     onClick={() => {
                       if (item.growthEvent) {
@@ -185,7 +183,7 @@ export function HomeRouteList({ title: propTitle, onClickMenuItem }: Props) {
                       closeHeaderMenu()
                     }}
                   >
-                    {t(...item.label)}
+                    {i18n._(item.label)}
                   </SidebarNavigationButton>
                 ))}
             </div>

@@ -1,3 +1,4 @@
+import { msg } from "@lingui/core/macro"
 import { useLingui } from "@lingui/react/macro"
 import { useMutation, useQuery } from "@apollo/client/index"
 import { graphql } from "gql.tada"
@@ -17,7 +18,7 @@ import { toast } from "sonner"
 import { AutoTranslationToggle } from "~/components/auto-translated-text"
 import { Button } from "~/components/ui/button"
 import { useAutoTranslation } from "~/hooks/use-auto-translation"
-import { useTranslation } from "~/hooks/use-translation"
+import { DEFAULT_LOCALE } from "~/lib/i18n/locales"
 import { cn } from "~/lib/utils"
 import { AiEvaluationRadarChart } from "~/routes/($lang)._main.posts.$post._index/components/ai-evaluation-radar-chart"
 
@@ -85,35 +86,30 @@ const AVATARS: Record<string, string> = {
 const toScoreBand = (score: number) => {
   if (score >= 90)
     return {
-      ja: "圧巻",
-      en: "Outstanding",
+      label: msg`圧巻`,
       ring: "#d946ef",
       text: "text-fuchsia-600 dark:text-fuchsia-400",
     }
   if (score >= 80)
     return {
-      ja: "とても良い",
-      en: "Excellent",
+      label: msg`とても良い`,
       ring: "#f59e0b",
       text: "text-amber-600 dark:text-amber-400",
     }
   if (score >= 70)
     return {
-      ja: "良い",
-      en: "Great",
+      label: msg`良い`,
       ring: "#10b981",
       text: "text-emerald-600 dark:text-emerald-400",
     }
   if (score >= 60)
     return {
-      ja: "いい感じ",
-      en: "Good",
+      label: msg`いい感じ`,
       ring: "#0ea5e9",
       text: "text-sky-600 dark:text-sky-400",
     }
   return {
-    ja: "伸びしろあり",
-    en: "Room to grow",
+    label: msg`伸びしろあり`,
     ring: "#94a3b8",
     text: "text-slate-600 dark:text-slate-300",
   }
@@ -263,8 +259,7 @@ function AiEvaluationComment(props: {
 }
 
 export function AiEvaluationDisplay(props: Props) {
-  const t = useTranslation()
-  const { t: tl } = useLingui()
+  const { t: tl, i18n } = useLingui()
   const [isExpanded, setIsExpanded] = useState(false)
   const [isHidden, setIsHidden] = useState(false)
 
@@ -498,22 +493,26 @@ export function AiEvaluationDisplay(props: Props) {
           </p>
           {band && (
             <p className={cn("font-bold text-base leading-tight", band.text)}>
-              {t(band.ja, band.en)}
+              {i18n._(band.label)}
             </p>
           )}
           {strengths.length > 0 && (
             <p className="flex flex-wrap gap-1">
-              {strengths.map((item) => (
-                <span
-                  key={item.key}
-                  className="rounded-full bg-muted px-2 py-0.5 text-[11px] leading-4"
-                >
-                  {t(
-                    `${item.label}が光る`,
-                    `Strong ${item.label.toLowerCase()}`,
-                  )}
-                </span>
-              ))}
+              {strengths.map((item) => {
+                // 英語の文では小文字にする（Strong composition）
+                const strengthLabel =
+                  i18n.locale === DEFAULT_LOCALE
+                    ? item.label
+                    : item.label.toLowerCase()
+                return (
+                  <span
+                    key={item.key}
+                    className="rounded-full bg-muted px-2 py-0.5 text-[11px] leading-4"
+                  >
+                    {tl`${strengthLabel}が光る`}
+                  </span>
+                )
+              })}
             </p>
           )}
         </div>

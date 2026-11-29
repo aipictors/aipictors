@@ -1,3 +1,5 @@
+import type { MessageDescriptor } from "@lingui/core"
+import { msg } from "@lingui/core/macro"
 import {
   AwardIcon,
   BanknoteIcon,
@@ -34,12 +36,12 @@ import { toR18Path } from "~/utils/content-mode"
 type HomeNavigationItem = {
   key: string
   href: string
-  label: [string, string]
+  label: MessageDescriptor
   icon: LucideIcon
   /** 外部サイト */
   isExternal?: boolean
   /** ラベルの横に出す小さな印（初月半額など） */
-  badge?: [string, string]
+  badge?: MessageDescriptor
   /** 目立たせる項目（Aipictors+） */
   isAccent?: boolean
   /** 押した回数を /api/growth-event で数えるときのイベント名 */
@@ -49,7 +51,7 @@ type HomeNavigationItem = {
 type HomeNavigationSection = {
   key: string
   /** 見出し（なければ見出しなし） */
-  title?: [string, string]
+  title?: MessageDescriptor
   items: HomeNavigationItem[]
   /** 「もっと見る」で開く */
   isCollapsible?: boolean
@@ -83,25 +85,25 @@ export function getHomeNavigationSections(
         {
           key: "home",
           href: options.isSensitive ? "/r" : "/",
-          label: ["ホーム", "Home"],
+          label: msg`ホーム`,
           icon: HomeIcon,
         },
         {
           key: "search",
           href: link("/search"),
-          label: ["検索", "Search"],
+          label: msg`検索`,
           icon: SearchIcon,
         },
         {
           key: "rankings",
           href: link("/rankings"),
-          label: ["ランキング", "Ranking"],
+          label: msg({ message: `ランキング`, context: "Ranking" }),
           icon: AwardIcon,
         },
         {
           key: "follow",
           href: link("/follow-user-works"),
-          label: ["フォロー新着", "Following"],
+          label: msg({ message: `フォロー新着`, context: "Following" }),
           icon: UsersIcon,
         },
         // プランのページへの入口がユーザーメニューの中にしかなく、ほとんど開かれていなかった
@@ -110,14 +112,14 @@ export function getHomeNavigationSections(
               {
                 key: "plus",
                 href: "/plus",
-                label: ["Aipictors+", "Aipictors+"] as [string, string],
+                label: msg`Aipictors+`,
                 icon: SparklesIcon,
                 badge:
                   options.liteOffer === "trial"
                     ? // メニューは幅が狭いので短く書く（長いとサービス名が切れる。対象は /plus に書いてある）
-                      (["7日間無料", "Free trial"] as [string, string])
+                      msg`7日間無料`
                     : options.liteOffer === "half"
-                      ? (["初月半額", "50% off"] as [string, string])
+                      ? msg({ message: `初月半額`, context: "50% off" })
                       : undefined,
                 isAccent: true,
                 growthEvent: "plus_nav_click",
@@ -128,110 +130,110 @@ export function getHomeNavigationSections(
     },
     {
       key: "discover",
-      title: ["見つける", "Discover"],
+      title: msg`見つける`,
       items: [
         {
           key: "archive",
           href: link("/archive"),
-          label: ["過去の名作", "Past Masterpieces"],
+          label: msg`過去の名作`,
           icon: HistoryIcon,
         },
         {
           key: "themes",
           href: link("/themes"),
-          label: ["お題", "Themes"],
+          label: msg({ message: `お題`, context: "Themes" }),
           icon: LightbulbIcon,
         },
         {
           key: "tags",
           href: link("/tags"),
-          label: ["タグ", "Tags"],
+          label: msg`タグ`,
           icon: TagIcon,
         },
         {
           key: "albums",
           href: link("/albums"),
-          label: ["シリーズ", "Series"],
+          label: msg`シリーズ`,
           icon: LibraryBigIcon,
         },
         {
           key: "events",
           href: link("/events"),
-          label: ["イベント", "Events"],
+          label: msg`イベント`,
           icon: StarIcon,
         },
         {
           key: "illust",
           href: link("/posts/2d"),
-          label: ["イラスト", "Illust"],
+          label: msg({ message: `イラスト`, context: "Illust" }),
           icon: ImageIcon,
         },
         {
           key: "photo",
           href: link("/posts/3d"),
-          label: ["フォト", "Photo"],
+          label: msg`フォト`,
           icon: BookImageIcon,
         },
         {
           key: "novels",
           href: link("/novels"),
-          label: ["小説", "Novels"],
+          label: msg({ message: `小説`, context: "Novels" }),
           icon: BookOpenIcon,
         },
         {
           key: "notes",
           href: link("/notes"),
-          label: ["コラム", "Columns"],
+          label: msg`コラム`,
           icon: NewspaperIcon,
         },
       ],
     },
     {
       key: "create",
-      title: ["つくる", "Create"],
+      title: msg`つくる`,
       items: [
         {
           key: "generation",
           href: "/generation",
-          label: ["画像生成", "Generate"],
+          label: msg({ message: `画像生成`, context: "Generate" }),
           icon: WandSparklesIcon,
         },
         {
           key: "post",
           href: "/new/image",
-          label: ["作品を投稿", "Post"],
+          label: msg({ message: `作品を投稿`, context: "Post" }),
           icon: ImagePlusIcon,
         },
         // リクエストの入口が右上のメニューとマイページにしかなく、プランを探す人がたどり着けなかった
         {
           key: "requests",
           href: "/requests",
-          label: ["リクエスト", "Requests"],
+          label: msg`リクエスト`,
           icon: HandCoinsIcon,
         },
         {
           key: "models",
           href: "/models",
-          label: ["モデル", "Models"],
+          label: msg({ message: `モデル`, context: "Models" }),
           icon: BoxesIcon,
         },
         {
           key: "stickers",
           href: link("/stickers"),
-          label: ["スタンプ広場", "Stickers"],
+          label: msg({ message: `スタンプ広場`, context: "Stickers" }),
           icon: StampIcon,
         },
         {
           key: "creator-rewards",
           href: "/settings/creator-rewards",
-          label: ["収益の受け取り", "Rewards payout"],
+          label: msg`収益の受け取り`,
           icon: BanknoteIcon,
         },
       ],
     },
     {
       key: "more",
-      title: ["その他", "More"],
+      title: msg`その他`,
       isCollapsible: true,
       items: [
         // 加入中の人には案内を出さず、管理の入口だけ置く
@@ -240,7 +242,7 @@ export function getHomeNavigationSections(
               {
                 key: "plus",
                 href: "/plus",
-                label: ["プランの管理", "Manage plan"] as [string, string],
+                label: msg`プランの管理`,
                 icon: GemIcon,
               },
             ]
@@ -248,25 +250,25 @@ export function getHomeNavigationSections(
         {
           key: "releases",
           href: "/releases",
-          label: ["お知らせ", "Announcements"],
+          label: msg`お知らせ`,
           icon: RocketIcon,
         },
         {
           key: "help",
           href: "/help",
-          label: ["使い方ガイド", "User Guide"],
+          label: msg`使い方ガイド`,
           icon: HelpCircleIcon,
         },
         {
           key: "about",
           href: "/about",
-          label: ["概要", "About"],
+          label: msg`概要`,
           icon: InfoIcon,
         },
         {
           key: "pictor-chan",
           href: "/pictor-chan",
-          label: ["ぴくたーちゃん", "Pictor-chan"],
+          label: msg`ぴくたーちゃん`,
           icon: HeartIcon,
         },
       ],
@@ -276,12 +278,12 @@ export function getHomeNavigationSections(
   if (options.isModerator && !options.isSensitive) {
     sections.push({
       key: "admin",
-      title: ["管理", "Admin"],
+      title: msg({ message: `管理`, context: "Admin" }),
       items: [
         {
           key: "admin",
           href: "/admin",
-          label: ["管理画面", "Admin"],
+          label: msg`管理画面`,
           icon: Shield,
         },
       ],

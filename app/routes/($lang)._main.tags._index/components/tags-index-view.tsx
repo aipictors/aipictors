@@ -8,6 +8,7 @@ import { Button } from "~/components/ui/button"
 import { Input } from "~/components/ui/input"
 import { config } from "~/config"
 import { useTranslation } from "~/hooks/use-translation"
+import { DEFAULT_LOCALE } from "~/lib/i18n/locales"
 import { getPathLocale } from "~/utils/locale-path"
 
 type TagName = { name: string; enName: string | null }
@@ -148,7 +149,7 @@ export function TagsIndexView(props: Props) {
             <Link to="/search" className="text-primary hover:underline">
               {tl({ message: `作品検索`, context: "Search" })}
             </Link>
-            {t("へ", "")}
+            {locale === DEFAULT_LOCALE ? "へ" : ""}
           </p>
         </div>
       </header>

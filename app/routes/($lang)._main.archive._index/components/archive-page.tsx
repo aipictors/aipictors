@@ -1,3 +1,5 @@
+import type { MessageDescriptor } from "@lingui/core"
+import { msg } from "@lingui/core/macro"
 import { useLingui } from "@lingui/react/macro"
 import { useQuery } from "@apollo/client/index"
 import { useLocation, useSearchParams } from "@remix-run/react"
@@ -8,7 +10,6 @@ import { useContext, useEffect, useMemo, useState } from "react"
 import { ResponsivePhotoWorksAlbum } from "~/components/responsive-photo-works-album"
 import { Button } from "~/components/ui/button"
 import { AuthContext } from "~/contexts/auth-context"
-import { useTranslation } from "~/hooks/use-translation"
 import { cn } from "~/lib/utils"
 import { getLocalePrefix } from "~/routes/($lang)._main._index/utils/content-rating-path"
 import {
@@ -24,11 +25,11 @@ const SHOW_COUNT = 24
 
 const PICTOR_CHAN_ICON_URL = "https://assets.aipictors.com/pictorchanicon.webp"
 
-const SEASON_LABELS: Record<ArchiveSeason, [string, string]> = {
-  spring: ["春", "Spring"],
-  summer: ["夏", "Summer"],
-  autumn: ["秋", "Autumn"],
-  winter: ["冬", "Winter"],
+const SEASON_LABELS: Record<ArchiveSeason, MessageDescriptor> = {
+  spring: msg`春`,
+  summer: msg`夏`,
+  autumn: msg`秋`,
+  winter: msg`冬`,
 }
 
 /**
@@ -40,8 +41,7 @@ export function ArchivePage(props: {
 }) {
   const { data } = props
   const isSensitive = props.isSensitive === true
-  const t = useTranslation()
-  const { t: tl } = useLingui()
+  const { t: tl, i18n } = useLingui()
   const location = useLocation()
   const basePath = `${getLocalePrefix(location.pathname)}${isSensitive ? "/r" : ""}/archive`
   const [searchParams] = useSearchParams()
@@ -93,18 +93,19 @@ export function ArchivePage(props: {
     return query === "" ? basePath : `${basePath}?${query}`
   }
 
+  const toYearText = (year: number) => tl`${year}年`
+
   const { year, season } = data.period
-  const seasonLabel = season === null ? null : SEASON_LABELS[season]
+  const seasonName = season === null ? null : i18n._(SEASON_LABELS[season])
 
   const heading =
-    year === null && seasonLabel === null
-      ? tl`殿堂`
-      : year === null && seasonLabel !== null
-        ? t(`歴代の${seasonLabel[0]}`, `${seasonLabel[1]} of every year`)
-        : t(
-            `${year}年${seasonLabel ? `の${seasonLabel[0]}` : ""}`,
-            `${seasonLabel ? `${seasonLabel[1]} ` : ""}${year}`,
-          )
+    year === null
+      ? seasonName === null
+        ? tl`殿堂`
+        : tl`歴代の${seasonName}`
+      : seasonName === null
+        ? toYearText(year)
+        : tl`${year}年の${seasonName}`
 
   const chipClassName = (isActive: boolean) =>
     cn(
@@ -158,7 +159,7 @@ export function ArchivePage(props: {
               className={chipClassName(year === item)}
               aria-current={year === item ? "page" : undefined}
             >
-              {t(`${item}年`, String(item))}
+              {toYearText(item)}
             </Link>
           ))}
         </div>
@@ -177,7 +178,7 @@ export function ArchivePage(props: {
               className={chipClassName(season === item)}
               aria-current={season === item ? "page" : undefined}
             >
-              {t(...SEASON_LABELS[item])}
+              {i18n._(SEASON_LABELS[item])}
             </Link>
           ))}
         </div>

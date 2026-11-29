@@ -1,3 +1,5 @@
+import type { MessageDescriptor } from "@lingui/core"
+import { msg } from "@lingui/core/macro"
 import { useLingui } from "@lingui/react/macro"
 import { useLocation } from "@remix-run/react"
 import type { ResultOf } from "gql.tada"
@@ -54,10 +56,10 @@ const SORT_LABELS: Record<PostsIndexSort, readonly [string, string]> = {
   popular: ["歴代の人気", "All time"],
 }
 
-const LIST_TITLES: Record<PostsIndexSort, readonly [string, string]> = {
-  new: ["新着の作品", "Latest works"],
-  week: ["今週の人気作品", "Most liked this week"],
-  popular: ["歴代の人気作品", "Most liked of all time"],
+const LIST_TITLES: Record<PostsIndexSort, MessageDescriptor> = {
+  new: msg({ message: `新着の作品`, context: "Latest works" }),
+  week: msg`今週の人気作品`,
+  popular: msg`歴代の人気作品`,
 }
 
 const HINTS = [
@@ -76,14 +78,17 @@ const HINTS = [
 ] as const
 
 /** 作品を探す別の入口 */
-const EXPLORE_LINKS = [
-  { path: "/rankings", label: ["ランキング", "Rankings"] },
-  { path: "/tags", label: ["タグ", "Tags"] },
-  { path: "/themes", label: ["お題", "Themes"] },
-  { path: "/archive", label: ["過去の名作", "Past masterpieces"] },
-  { path: "/albums", label: ["シリーズ", "Series"] },
-  { path: "/search", label: ["検索", "Search"] },
-] as const
+const EXPLORE_LINKS: { path: string; label: MessageDescriptor }[] = [
+  { path: "/rankings", label: msg`ランキング` },
+  { path: "/tags", label: msg`タグ` },
+  { path: "/themes", label: msg({ message: `お題`, context: "Themes" }) },
+  {
+    path: "/archive",
+    label: msg({ message: `過去の名作`, context: "Past masterpieces" }),
+  },
+  { path: "/albums", label: msg`シリーズ` },
+  { path: "/search", label: msg`検索` },
+]
 
 /**
  * すべての作品の入口（/posts）
@@ -92,7 +97,7 @@ const EXPLORE_LINKS = [
  */
 export function PostsIndexView(props: Props) {
   const t = useTranslation()
-  const { t: tl } = useLingui()
+  const { t: tl, i18n } = useLingui()
   const location = useLocation()
   const { data } = props
 
@@ -104,50 +109,44 @@ export function PostsIndexView(props: Props) {
   const toHref = (page: number) =>
     `${toPath("/posts")}${toWorksIndexSearch({ sort: sortParam, page })}`
 
-  const novelsCount = data.entries?.novelsCount ?? 0
-  const columnsCount = data.entries?.columnsCount ?? 0
+  const novelsCount = (data.entries?.novelsCount ?? 0).toLocaleString()
+  const columnsCount = (data.entries?.columnsCount ?? 0).toLocaleString()
 
   const entries: {
     key: CoverKey
     path: string
-    label: readonly [string, string]
-    caption: readonly [string, string]
+    label: string
+    caption: string
   }[] = [
     {
       key: "2d",
       path: "/posts/2d",
-      label: ["2D", "2D"],
-      caption: ["イラスト・アニメ調", "Illustration & anime"],
+      label: "2D",
+      caption: tl`イラスト・アニメ調`,
     },
     {
       key: "2.5d",
       path: "/posts/2.5d",
-      label: ["2.5D", "2.5D"],
-      caption: ["セミリアル", "Semi-realistic"],
+      label: "2.5D",
+      caption: tl({ message: `セミリアル`, context: "Semi-realistic" }),
     },
     {
       key: "3d",
       path: "/posts/3d",
-      label: ["3D", "3D"],
-      caption: ["フォト・実写風", "Photo-realistic"],
+      label: "3D",
+      caption: tl`フォト・実写風`,
     },
     {
       key: "novel",
       path: "/novels",
-      label: ["小説", "Novels"],
-      caption: [
-        `${novelsCount.toLocaleString()}作品`,
-        `${novelsCount.toLocaleString()} works`,
-      ],
+      label: tl({ message: `小説`, context: "Novels" }),
+      caption: tl`${novelsCount}作品`,
     },
     {
       key: "column",
       path: "/notes",
-      label: ["コラム", "Columns"],
-      caption: [
-        `${columnsCount.toLocaleString()}作品`,
-        `${columnsCount.toLocaleString()} works`,
-      ],
+      label: tl`コラム`,
+      caption: tl`${columnsCount}作品`,
     },
   ]
 
@@ -246,10 +245,10 @@ export function PostsIndexView(props: Props) {
                     <span className="absolute inset-0 bg-gradient-to-t from-black/75 via-black/15 to-transparent" />
                     <span className="absolute inset-x-0 bottom-0 p-2 md:p-2.5">
                       <span className="block font-bold text-sm text-white drop-shadow md:text-base">
-                        {t(entry.label[0], entry.label[1])}
+                        {entry.label}
                       </span>
                       <span className="block truncate text-[11px] text-white/85">
-                        {t(entry.caption[0], entry.caption[1])}
+                        {entry.caption}
                       </span>
                     </span>
                   </Link>
@@ -267,7 +266,7 @@ export function PostsIndexView(props: Props) {
                 to={toPath(item.path)}
                 className="inline-flex h-10 shrink-0 items-center rounded-full border bg-card px-4 font-medium text-sm transition hover:bg-muted active:scale-95"
               >
-                {t(item.label[0], item.label[1])}
+                {i18n._(item.label)}
               </Link>
             ))}
           </nav>
@@ -277,7 +276,7 @@ export function PostsIndexView(props: Props) {
       <section aria-labelledby="posts-list-heading" className="space-y-4">
         <div className="flex flex-wrap items-center justify-between gap-2">
           <h2 id="posts-list-heading" className="font-bold text-lg md:text-xl">
-            {t(LIST_TITLES[data.sort][0], LIST_TITLES[data.sort][1])}
+            {i18n._(LIST_TITLES[data.sort])}
           </h2>
           <WorksIndexSortTabs
             label={tl`並び順`}

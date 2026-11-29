@@ -18,9 +18,9 @@ import {
 } from "~/components/responsive-photo-works-album"
 import { AuthContext } from "~/contexts/auth-context"
 import { useGridLayout } from "~/hooks/use-grid-layout"
-import { useTranslation } from "~/hooks/use-translation"
 import { useViewerHiddenUserIds } from "~/hooks/use-viewer-hidden-user-ids"
 import { useViewerRatings } from "~/hooks/use-viewer-ratings"
+import { DEFAULT_LOCALE } from "~/lib/i18n/locales"
 import { Link } from "~/lib/app/locale-router"
 import { HomeGuestJoinCard } from "~/routes/($lang)._main._index/components/home-guest-join-card"
 import { HomeNewWorksSkeleton } from "~/routes/($lang)._main._index/components/home-new-works-skeleton"
@@ -57,8 +57,7 @@ type Props = {
  * ログイン中はフォロー・いいねの傾向に合わせた並び、ログインしていなければ反応の勢いと新しさの並び
  */
 export function RecommendedFeedContents(props: Props) {
-  const t = useTranslation()
-  const { t: tl } = useLingui()
+  const { t: tl, i18n } = useLingui()
   const authContext = useContext(AuthContext)
   const viewerRatings = useViewerRatings()
   const isSquare = useGridLayout().gridLayout === "square"
@@ -186,7 +185,7 @@ export function RecommendedFeedContents(props: Props) {
       setHiddenIds((current) => new Set(current).add(workId))
       toast(tl`この作品を表示しないようにしました。似た作品も出にくくなります`)
     },
-    [feedEvents, t],
+    [feedEvents, tl],
   )
 
   const onSelect = props.onSelect
@@ -389,7 +388,7 @@ export function RecommendedFeedContents(props: Props) {
           >
             {tl`新着`}
           </Link>
-          {t("へ", "")}
+          {i18n.locale === DEFAULT_LOCALE ? "へ" : ""}
         </p>
       )}
     </div>

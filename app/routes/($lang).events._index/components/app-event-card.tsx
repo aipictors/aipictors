@@ -1,7 +1,7 @@
 import { useLingui } from "@lingui/react/macro"
 import { CalendarDays, ImageIcon, Sparkles, Trophy, Users } from "lucide-react"
 import { Avatar, AvatarFallback, AvatarImage } from "~/components/ui/avatar"
-import { useTranslation } from "~/hooks/use-translation"
+import { DEFAULT_LOCALE } from "~/lib/i18n/locales"
 import { Link } from "~/lib/app/locale-router"
 import { cn } from "~/lib/utils"
 import { useEventDateTimeText } from "~/routes/($lang).events._index/hooks/use-event-date-time-text"
@@ -133,8 +133,7 @@ const DAY_MS = 1000 * 60 * 60 * 24
 export function AppEventCard(props: Props) {
   const appEvent = props.appEvent
 
-  const t = useTranslation()
-  const { t: tl } = useLingui()
+  const { t: tl, i18n } = useLingui()
 
   // endAt / startAt は日本時間の壁時計を UTC として扱った値なので、いまも同じ形式にする。
   // hydration が終わるまではサーバーの描画時刻を使う（ずれると日数が食い違う）
@@ -174,6 +173,9 @@ export function AppEventCard(props: Props) {
     : isUpcoming
       ? tl`開催予定`
       : tl`終了`
+
+  // 英語では数だけ出す
+  const personUnit = i18n.locale === DEFAULT_LOCALE ? "人" : ""
 
   const participantIcons = appEvent.isOfficial
     ? []
@@ -220,7 +222,7 @@ export function AppEventCard(props: Props) {
                   participantCount={appEvent.participantCount}
                   max={3}
                   size="sm"
-                  unit={t("人", "")}
+                  unit={personUnit}
                 />
               ) : (
                 <span className="min-w-0 truncate">
@@ -432,7 +434,7 @@ export function AppEventCard(props: Props) {
                 participantCount={appEvent.participantCount}
                 max={5}
                 size="md"
-                unit={t("人", "")}
+                unit={personUnit}
                 label={isEnded ? tl`が参加` : tl`が参加中`}
               />
             </div>

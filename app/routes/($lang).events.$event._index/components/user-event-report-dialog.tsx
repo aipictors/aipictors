@@ -1,3 +1,4 @@
+import { msg } from "@lingui/core/macro"
 import { useLingui } from "@lingui/react/macro"
 import { gql, useMutation } from "@apollo/client/index"
 import { FlagIcon } from "lucide-react"
@@ -23,17 +24,36 @@ import {
 } from "~/components/ui/select"
 import { Textarea } from "~/components/ui/textarea"
 import { AuthContext } from "~/contexts/auth-context"
-import { useTranslation } from "~/hooks/use-translation"
 
 type Props = {
   eventId: string
 }
 
+/** reportText は運営に送る文（表示の言語によらず日本語のまま） */
 const REASONS = [
-  { value: "HARASSMENT", ja: "特定の人への誹謗中傷・名指し", en: "Harassment" },
-  { value: "SPAM", ja: "宣伝・勧誘・スパム・同じお題の乱立", en: "Spam" },
-  { value: "PROHIBITED", ja: "禁止されている内容", en: "Prohibited content" },
-  { value: "OTHER", ja: "その他", en: "Other" },
+  {
+    value: "HARASSMENT",
+    reportText: "特定の人への誹謗中傷・名指し",
+    label: msg({
+      message: `特定の人への誹謗中傷・名指し`,
+      context: "Harassment",
+    }),
+  },
+  {
+    value: "SPAM",
+    reportText: "宣伝・勧誘・スパム・同じお題の乱立",
+    label: msg`宣伝・勧誘・スパム・同じお題の乱立`,
+  },
+  {
+    value: "PROHIBITED",
+    reportText: "禁止されている内容",
+    label: msg`禁止されている内容`,
+  },
+  {
+    value: "OTHER",
+    reportText: "その他",
+    label: msg({ message: `その他`, context: "Other" }),
+  },
 ]
 
 /**
@@ -41,8 +61,7 @@ const REASONS = [
  */
 export function UserEventReportDialog(props: Props) {
   const authContext = useContext(AuthContext)
-  const t = useTranslation()
-  const { t: tl } = useLingui()
+  const { t: tl, i18n } = useLingui()
   const [open, setOpen] = useState(false)
   const [reason, setReason] = useState("")
   const [details, setDetails] = useState("")
@@ -63,7 +82,9 @@ export function UserEventReportDialog(props: Props) {
         variables: {
           input: {
             eventId: props.eventId,
-            reason: [selected.ja, details.trim()].filter(Boolean).join("\n"),
+            reason: [selected.reportText, details.trim()]
+              .filter(Boolean)
+              .join("\n"),
           },
         },
       })
@@ -106,7 +127,7 @@ export function UserEventReportDialog(props: Props) {
             <SelectGroup>
               {REASONS.map((item) => (
                 <SelectItem key={item.value} value={item.value}>
-                  {t(item.ja, item.en)}
+                  {i18n._(item.label)}
                 </SelectItem>
               ))}
             </SelectGroup>

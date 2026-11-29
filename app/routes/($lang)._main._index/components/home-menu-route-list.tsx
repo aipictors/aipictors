@@ -8,7 +8,6 @@ import { Button } from "~/components/ui/button"
 import { AuthContext } from "~/contexts/auth-context"
 import { useLiteOffer } from "~/hooks/use-lite-offer"
 import { usePlusStatus } from "~/hooks/use-plus-status"
-import { useTranslation } from "~/hooks/use-translation"
 import { Link, useNavigate } from "~/lib/app/locale-router"
 import { HomeHeaderNotLoggedInMenu } from "~/routes/($lang)._main._index/components/home-header-not-logged-in-menu"
 import { HomeMenuNavigationButton } from "~/routes/($lang)._main._index/components/home-menu-navigation-button"
@@ -56,8 +55,7 @@ export function HomeMenuRouteList({
 
   const navigate = useNavigate()
 
-  const t = useTranslation()
-  const { t: tl } = useLingui()
+  const { t: tl, i18n } = useLingui()
   const [isExtraMenuOpen, setIsExtraMenuOpen] = useState(false)
   const plusStatus = usePlusStatus()
   const liteOffer = useLiteOffer().offer
@@ -121,7 +119,7 @@ export function HomeMenuRouteList({
                   className="flex w-full items-center justify-between px-3 pt-4 pb-1 font-semibold text-[11px] text-muted-foreground tracking-wide"
                   aria-expanded={isExtraMenuOpen}
                 >
-                  <span>{t(...section.title)}</span>
+                  <span>{i18n._(section.title)}</span>
                   {isExtraMenuOpen ? (
                     <ChevronUpIcon className="size-3.5" />
                   ) : (
@@ -130,7 +128,7 @@ export function HomeMenuRouteList({
                 </button>
               ) : (
                 <p className="px-3 pt-4 pb-1 font-semibold text-[11px] text-muted-foreground tracking-wide">
-                  {t(...section.title)}
+                  {i18n._(section.title)}
                 </p>
               ))}
             {isOpen &&
@@ -145,14 +143,14 @@ export function HomeMenuRouteList({
                     onClick={closeHeaderMenu}
                   >
                     <item.icon className="size-5 shrink-0" />
-                    <span className="ml-3">{t(...item.label)}</span>
+                    <span className="ml-3">{i18n._(item.label)}</span>
                   </Link>
                 ) : (
                   <HomeMenuNavigationButton
                     key={item.key}
                     href={item.href}
                     icon={item.icon}
-                    badge={item.badge ? t(...item.badge) : undefined}
+                    badge={item.badge ? i18n._(item.badge) : undefined}
                     isAccent={item.isAccent}
                     onClick={() => {
                       if (item.growthEvent) {
@@ -161,7 +159,7 @@ export function HomeMenuRouteList({
                       closeHeaderMenu()
                     }}
                   >
-                    {t(...item.label)}
+                    {i18n._(item.label)}
                   </HomeMenuNavigationButton>
                 ),
               )}

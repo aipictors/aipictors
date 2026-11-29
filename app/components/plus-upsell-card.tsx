@@ -9,7 +9,7 @@ import {
 } from "~/hooks/use-first-month-offer"
 import { TRIAL_DAYS, useLiteOffer } from "~/hooks/use-lite-offer"
 import { Button } from "~/components/ui/button"
-import { useTranslation } from "~/hooks/use-translation"
+import { DEFAULT_LOCALE } from "~/lib/i18n/locales"
 import { cn } from "~/lib/utils"
 import { getPlanSpec } from "~/routes/($lang)._main.plus._index/utils/plan-specs"
 import { toApproxUsdText } from "~/utils/to-approx-usd-text"
@@ -36,9 +36,12 @@ type Props = {
  * ダイアログなどに置く Aipictors+ の小さな案内
  */
 export function PlusUpsellCard(props: Props) {
-  const t = useTranslation()
-  const { t: tl } = useLingui()
+  const { t: tl, i18n } = useLingui()
   const lite = getPlanSpec("LITE")
+  const litePrice = toMoneyNumberText(lite.price)
+  const firstMonthPrice = toMoneyNumberText(toFirstMonthPrice(lite.price))
+  // 英語の文だけにある円とドルの目安（日本語の文では空）
+  const usd = i18n.locale === DEFAULT_LOCALE ? "" : toApproxUsdText(lite.price)
   const premium = getPlanSpec("PREMIUM")
   const free = getPlanSpec("FREE")
   const isCreateLead = props.lead === "create"
@@ -111,14 +114,8 @@ export function PlusUpsellCard(props: Props) {
       {isTrial && <TrialTerms isGuest={liteOffer.isGuest} />}
       <p className={cn("text-muted-foreground text-xs", isTrial && "hidden")}>
         {isFirstMonthOffer
-          ? t(
-              `ライトは初月¥${toMoneyNumberText(toFirstMonthPrice(lite.price))}、2か月目から¥${toMoneyNumberText(lite.price)}/月。いつでも解約できます`,
-              `Lite is ¥${toMoneyNumberText(toFirstMonthPrice(lite.price))} for the first month, then ¥${toMoneyNumberText(lite.price)}/mo (${toApproxUsdText(lite.price)}, charged in JPY). Cancel anytime.`,
-            )
-          : t(
-              `ライトは¥${toMoneyNumberText(lite.price)}/月。いつでも解約できます`,
-              `Lite is ¥${toMoneyNumberText(lite.price)}/mo (${toApproxUsdText(lite.price)}, charged in JPY). Cancel anytime.`,
-            )}
+          ? tl`ライトは初月¥${firstMonthPrice}、2か月目から¥${litePrice}/月。いつでも解約できます${usd}`
+          : tl`ライトは¥${litePrice}/月。いつでも解約できます${usd}`}
       </p>
       {isCreateLead && (
         <Button

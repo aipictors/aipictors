@@ -51,7 +51,7 @@ const sectionSearchTexts = (section: HelpSection) => [
  */
 export function HelpArticle() {
   const t = useTranslation()
-  const { t: tl } = useLingui()
+  const { t: tl, i18n } = useLingui()
   const navigate = useNavigate()
   const [query, setQuery] = useState("")
   const tokens = useMemo(() => toHelpSearchTokens(query), [query])
@@ -146,7 +146,7 @@ export function HelpArticle() {
             {HELP_GROUPS.map((group) => (
               <section key={group.id} className="space-y-2">
                 <h2 className="font-semibold text-muted-foreground text-sm">
-                  {t(group.label.ja, group.label.en)}
+                  {i18n._(group.label)}
                 </h2>
                 <ul className="grid gap-2 sm:grid-cols-2 lg:grid-cols-3">
                   {HELP_SECTIONS.filter(

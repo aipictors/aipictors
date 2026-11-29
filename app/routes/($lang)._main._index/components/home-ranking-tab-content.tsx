@@ -10,7 +10,7 @@ import {
   RankingPodium,
 } from "~/components/ranking/ranking-awards-view"
 import { Skeleton } from "~/components/ui/skeleton"
-import { useTranslation } from "~/hooks/use-translation"
+import { DEFAULT_LOCALE } from "~/lib/i18n/locales"
 import { Link } from "~/lib/app/locale-router"
 import { cn } from "~/lib/utils"
 import type {
@@ -26,22 +26,6 @@ const loadedRankingsByRating = {
   r18: new Map<HomeRankingPeriod, HomeRankingResponse>(),
 }
 
-const periodTitle = (
-  t: ReturnType<typeof useTranslation>,
-  ranking: HomeRankingResponse,
-) => {
-  if (ranking.day !== undefined) {
-    return `${ranking.month}月${ranking.day}日`
-  }
-  if (ranking.weekIndex !== undefined) {
-    return `${ranking.month}月 第${ranking.weekIndex}週`
-  }
-  return t(
-    `${ranking.year}年${ranking.month}月`,
-    `${ranking.year}/${ranking.month}`,
-  )
-}
-
 /**
  * トップの「ランキング」タブ（ページを移らずにタブの中で出す）
  *
@@ -51,8 +35,7 @@ export function HomeRankingTabContent(props: {
   /** R18 のトップ（R18 の集計を出し、リンクを /r に） */
   isSensitive?: boolean
 }) {
-  const t = useTranslation()
-  const { t: tl } = useLingui()
+  const { t: tl, i18n } = useLingui()
   const loadedRankings = props.isSensitive
     ? loadedRankingsByRating.r18
     : loadedRankingsByRating.all
@@ -93,6 +76,22 @@ export function HomeRankingTabContent(props: {
     monthly: tl`マンスリー`,
   }
 
+  const periodTitle = (ranking: HomeRankingResponse) => {
+    if (ranking.day !== undefined) {
+      return `${ranking.month}月${ranking.day}日`
+    }
+    if (ranking.weekIndex !== undefined) {
+      return `${ranking.month}月 第${ranking.weekIndex}週`
+    }
+    const { year, month } = ranking
+    return tl`${year}年${month}月`
+  }
+
+  const periodLabel =
+    i18n.locale === DEFAULT_LOCALE
+      ? labels[period]
+      : labels[period].toLowerCase()
+
   return (
     <section
       aria-label={tl`ランキング`}
@@ -111,7 +110,7 @@ export function HomeRankingTabContent(props: {
               {tl`ランキング`}
             </h2>
             <p className="truncate font-bold text-muted-foreground text-xs">
-              {ranking ? periodTitle(t, ranking) : " "}
+              {ranking ? periodTitle(ranking) : " "}
             </p>
           </div>
         </div>
@@ -151,10 +150,7 @@ export function HomeRankingTabContent(props: {
               to={ranking.href}
               className="flex h-12 items-center justify-center gap-1 rounded-2xl bg-muted font-bold text-sm transition-colors hover:bg-muted/70"
             >
-              {t(
-                `${labels[period]}ランキングを 200 位まで見る`,
-                `See the full ${labels[period].toLowerCase()} ranking`,
-              )}
+              {tl`${periodLabel}ランキングを 200 位まで見る`}
               <ChevronRightIcon className="size-4" />
             </Link>
           </div>

@@ -2,7 +2,7 @@ import { useLingui } from "@lingui/react/macro"
 import { ChevronDownIcon } from "lucide-react"
 import { useState } from "react"
 import { Avatar, AvatarFallback, AvatarImage } from "~/components/ui/avatar"
-import { useTranslation } from "~/hooks/use-translation"
+import { DEFAULT_LOCALE } from "~/lib/i18n/locales"
 import { Link } from "~/lib/app/locale-router"
 import { cn } from "~/lib/utils"
 import { toLikedUserEntries } from "~/routes/($lang)._main._index/components/home-notification-liked-users-utils"
@@ -19,8 +19,7 @@ export function NotificationLikedUsers(props: {
   group: PanelItem[]
   onClose: () => void
 }) {
-  const t = useTranslation()
-  const { t: tl } = useLingui()
+  const { t: tl, i18n } = useLingui()
   const [open, setOpen] = useState(false)
   const entries = toLikedUserEntries(props.group)
 
@@ -60,10 +59,9 @@ export function NotificationLikedUsers(props: {
                   {entry.user?.name ?? tl`匿名のユーザー`}
                 </span>
                 <span className="shrink-0 text-[11px] text-muted-foreground">
-                  {t(
-                    toElapsedTimeText(entry.createdAt),
-                    toElapsedTimeEnText(entry.createdAt),
-                  )}
+                  {i18n.locale === DEFAULT_LOCALE
+                    ? toElapsedTimeText(entry.createdAt)
+                    : toElapsedTimeEnText(entry.createdAt)}
                 </span>
               </>
             )

@@ -4,7 +4,7 @@ import { useMemo, useState } from "react"
 import { FeedLoadError } from "~/components/feed-load-error"
 import { Avatar, AvatarFallback, AvatarImage } from "~/components/ui/avatar"
 import { useHideCoinSupport } from "~/hooks/use-hide-coin-support"
-import { useTranslation } from "~/hooks/use-translation"
+import { DEFAULT_LOCALE } from "~/lib/i18n/locales"
 import { Link } from "~/lib/app/locale-router"
 import { cn } from "~/lib/utils"
 import { NotificationRowView } from "~/routes/($lang)._main._index/components/home-notification-row"
@@ -237,8 +237,7 @@ export function MessageList(props: {
   unread: UnreadCounts
   onClose: () => void
 }) {
-  const t = useTranslation()
-  const { t: tl } = useLingui()
+  const { t: tl, i18n } = useLingui()
   const { data, loading } = useQuery(panelMessagesQuery, {
     variables: { limit: 20 },
     fetchPolicy: "cache-and-network",
@@ -288,10 +287,9 @@ export function MessageList(props: {
               {message.text}
             </p>
             <p className="text-[11px] text-muted-foreground">
-              {t(
-                toElapsedTimeText(message.createdAt),
-                toElapsedTimeEnText(message.createdAt),
-              )}
+              {i18n.locale === DEFAULT_LOCALE
+                ? toElapsedTimeText(message.createdAt)
+                : toElapsedTimeEnText(message.createdAt)}
             </p>
           </div>
         </Link>

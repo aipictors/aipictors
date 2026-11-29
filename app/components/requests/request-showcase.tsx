@@ -1,3 +1,4 @@
+import { plural } from "@lingui/core/macro"
 import { useLingui } from "@lingui/react/macro"
 import { BadgeCheck, ChevronRight, EyeOff, Loader2 } from "lucide-react"
 import { useState } from "react"
@@ -8,7 +9,6 @@ import {
 import { Button } from "~/components/ui/button"
 import { Checkbox } from "~/components/ui/checkbox"
 import { Dialog, DialogContent, DialogTitle } from "~/components/ui/dialog"
-import { useTranslation } from "~/hooks/use-translation"
 import { Link } from "~/lib/app/locale-router"
 import { type RequestShowcaseItem, requestsGet } from "~/lib/requests-api"
 import { cn } from "~/lib/utils"
@@ -209,7 +209,6 @@ export function RequestShowcaseR18Section(props: {
   showCreator?: boolean
   scroll?: boolean
 }) {
-  const t = useTranslation()
   const { t: tl } = useLingui()
   const [confirming, setConfirming] = useState(false)
   const [remember, setRemember] = useState(true)
@@ -218,6 +217,7 @@ export function RequestShowcaseR18Section(props: {
   const [users, setUsers] = useState<RequestUsers>(props.users ?? {})
 
   if (props.count <= 0) return null
+  const { count } = props
 
   const load = async () => {
     setLoading(true)
@@ -272,10 +272,7 @@ export function RequestShowcaseR18Section(props: {
         )}
         <span className="flex-1">
           <b>
-            {t(
-              `R18 の実績が ${props.count} 件あります`,
-              `${props.count} R18 work${props.count === 1 ? "" : "s"}`,
-            )}
+            {tl`${plural(count, { other: `R18 の実績が ${count} 件あります` })}`}
           </b>
           <span className="block text-muted-foreground text-xs">
             {tl`18 歳以上であることを確認してから表示します`}

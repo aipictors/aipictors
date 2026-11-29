@@ -1,20 +1,19 @@
+import { msg } from "@lingui/core/macro"
+
 export const STICKERS_PER_PAGE = 42
 
 export const STICKER_SORTS = {
-  new: { ja: "新着", en: "New", where: {} },
+  new: { label: msg`新着`, where: {} },
   old: {
-    ja: "古い順",
-    en: "Oldest",
+    label: msg`古い順`,
     where: { orderBy: "DATE_CREATED", sort: "ASC" },
   },
   popular: {
-    ja: "人気",
-    en: "Popular",
+    label: msg`人気`,
     where: { orderBy: "DATE_DOWNLOADED", sort: "DESC" },
   },
   used: {
-    ja: "よく使われる",
-    en: "Most used",
+    label: msg`よく使われる`,
     where: { orderBy: "DATE_USED", sort: "DESC" },
   },
 } as const

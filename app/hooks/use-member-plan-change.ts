@@ -1,8 +1,10 @@
+import type { MessageDescriptor } from "@lingui/core"
+import { msg } from "@lingui/core/macro"
 import { useLingui } from "@lingui/react/macro"
 import { useContext, useEffect, useState } from "react"
 import { toast } from "sonner"
 import { AuthContext } from "~/contexts/auth-context"
-import { useTranslation } from "~/hooks/use-translation"
+import { DEFAULT_LOCALE } from "~/lib/i18n/locales"
 import {
   getViewerRequestHeaders,
   postAsViewer,
@@ -25,10 +27,10 @@ export type PlanChangePreview = {
   } | null
 }
 
-const PLAN_NAMES: Record<MemberPassType, [string, string]> = {
-  LITE: ["ライト", "Lite"],
-  STANDARD: ["スタンダード", "Standard"],
-  PREMIUM: ["プレミアム", "Premium"],
+const PLAN_NAMES: Record<MemberPassType, MessageDescriptor> = {
+  LITE: msg({ message: `ライト`, context: "Lite" }),
+  STANDARD: msg`スタンダード`,
+  PREMIUM: msg`プレミアム`,
 }
 
 /**
@@ -37,8 +39,7 @@ const PLAN_NAMES: Record<MemberPassType, [string, string]> = {
  * 今日の請求額を先に見せてから変える（/plus のプラン変更と同じ /api/stripe/subscription-change-plan）
  */
 export function useMemberPlanChange(currentPassType: string | null) {
-  const t = useTranslation()
-  const { t: tl } = useLingui()
+  const { t: tl, i18n } = useLingui()
 
   const [preview, setPreview] = useState<PlanChangePreview | null>(null)
   const [loading, setLoading] = useState<"preview" | "commit" | null>(null)
@@ -57,11 +58,11 @@ export function useMemberPlanChange(currentPassType: string | null) {
         data: PlanChangePreview | null
       } | null
       if (!response.ok || !json?.data) {
+        // 日本語ではサーバーのエラーの文を出す
         toast(
-          t(
-            json?.error ?? "プラン変更の内容を確かめられませんでした。",
-            "We couldn't load the details of the plan change.",
-          ),
+          i18n.locale === DEFAULT_LOCALE && json?.error != null
+            ? json.error
+            : tl`プラン変更の内容を確かめられませんでした。`,
         )
         return
       }
@@ -101,10 +102,9 @@ export function useMemberPlanChange(currentPassType: string | null) {
       } | null
       if (!response.ok || !json?.data) {
         toast(
-          t(
-            json?.error ?? "プラン変更に失敗しました。",
-            "We couldn't change your plan.",
-          ),
+          i18n.locale === DEFAULT_LOCALE && json?.error != null
+            ? json.error
+            : tl`プラン変更に失敗しました。`,
         )
         return
       }
@@ -120,13 +120,8 @@ export function useMemberPlanChange(currentPassType: string | null) {
         )
         return
       }
-      const [ja, en] = PLAN_NAMES[preview.passType]
-      toast(
-        t(
-          `${ja}プランになりました。今日のコインも差額分が増えます。`,
-          `You're now on ${en}. Today's coins go up by the difference.`,
-        ),
-      )
+      const planName = i18n._(PLAN_NAMES[preview.passType])
+      toast(tl`${planName}プランになりました。今日のコインも差額分が増えます。`)
       setTimeout(() => window.location.reload(), 1200)
     } catch (_error) {
       toast(tl`プラン変更に失敗しました。`)

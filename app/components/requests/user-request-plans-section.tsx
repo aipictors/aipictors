@@ -14,8 +14,8 @@ import {
 import { Button } from "~/components/ui/button"
 import { AuthContext } from "~/contexts/auth-context"
 import { useIsWaitingForViewer } from "~/hooks/use-is-waiting-for-viewer"
-import { useTranslation } from "~/hooks/use-translation"
 import { Link } from "~/lib/app/locale-router"
+import { DEFAULT_LOCALE } from "~/lib/i18n/locales"
 import {
   type CreatorRequestProfile,
   formatCoins,
@@ -27,8 +27,7 @@ import {
  * プランも自由リクエストも実績もない人には何も出さない（本人には作る入口だけ小さく出す）
  */
 export function UserRequestPlansSection(props: { userId: string }) {
-  const t = useTranslation()
-  const { t: tl } = useLingui()
+  const { t: tl, i18n } = useLingui()
   const auth = useContext(AuthContext)
   const [profile, setProfile] = useState<
     (CreatorRequestProfile & { users: RequestUsers }) | null
@@ -58,6 +57,10 @@ export function UserRequestPlansSection(props: { userId: string }) {
   const showcase = profile.showcase ?? []
   const showcaseCount = profile.showcaseCount ?? showcase.length
   const showcaseR18Count = profile.showcaseR18Count ?? 0
+  const minCoins = formatCoins(
+    profile.settings.minCoins,
+    i18n.locale !== DEFAULT_LOCALE,
+  )
 
   if (
     plans.length === 0 &&
@@ -171,10 +174,7 @@ export function UserRequestPlansSection(props: { userId: string }) {
               />
             ) : (
               <p className="truncate text-muted-foreground text-xs">
-                {t(
-                  `${formatCoins(profile.settings.minCoins)} コインから受け付けています`,
-                  `From ${formatCoins(profile.settings.minCoins, true)} coins`,
-                )}
+                {tl`${minCoins} コインから受け付けています`}
               </p>
             )}
           </div>

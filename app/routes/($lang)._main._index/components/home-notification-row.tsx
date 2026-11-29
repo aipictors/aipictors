@@ -24,6 +24,7 @@ import {
 } from "~/hooks/use-creator-reward-earnings"
 import { useHideCoinSupport } from "~/hooks/use-hide-coin-support"
 import { useTranslation } from "~/hooks/use-translation"
+import { DEFAULT_LOCALE } from "~/lib/i18n/locales"
 import { Link } from "~/lib/app/locale-router"
 import { cn } from "~/lib/utils"
 import { NotificationLikedUsers } from "~/routes/($lang)._main._index/components/home-notification-liked-users"
@@ -63,7 +64,7 @@ export function NotificationRowView(props: {
   footer?: React.ReactNode
 }) {
   const t = useTranslation()
-  const { t: tl } = useLingui()
+  const { t: tl, i18n } = useLingui()
   const { item, group, isUnread } = props.row
   const href = toRowHref(item)
   const rewardEarnings = useContext(CreatorRewardEarningsContext)
@@ -146,10 +147,9 @@ export function NotificationRowView(props: {
           />
         )}
         <p className="flex items-center gap-1.5 text-[11px] text-muted-foreground">
-          {t(
-            toElapsedTimeText(item.createdAt),
-            toElapsedTimeEnText(item.createdAt),
-          )}
+          {i18n.locale === DEFAULT_LOCALE
+            ? toElapsedTimeText(item.createdAt)
+            : toElapsedTimeEnText(item.createdAt)}
           {item.kind === "reply" && (
             <span className="rounded-full bg-indigo-500/15 px-1.5 py-0.5 font-medium text-indigo-700 dark:text-indigo-300">
               {tl`返信`}
@@ -238,10 +238,10 @@ function ParentCommentQuote(props: {
   comment: PanelParentComment
   isExpanded?: boolean
 }) {
-  const t = useTranslation()
   const { t: tl } = useLingui()
   const authContext = useContext(AuthContext)
   const { comment } = props
+  const userName = comment.user?.name ?? tl`匿名のユーザー`
   const isMine =
     comment.user?.id !== undefined && comment.user.id === authContext.userId
   const stickerUrl = comment.sticker?.imageUrl
@@ -249,12 +249,7 @@ function ParentCommentQuote(props: {
   return (
     <div className="space-y-1 border-l-2 pl-2 text-muted-foreground text-xs">
       <p className="font-medium">
-        {isMine
-          ? tl`あなたのコメント`
-          : t(
-              `${comment.user?.name ?? "匿名のユーザー"}さんのコメント`,
-              `${comment.user?.name ?? "Someone"}'s comment`,
-            )}
+        {isMine ? tl`あなたのコメント` : tl`${userName}さんのコメント`}
       </p>
       {comment.text && (
         <p

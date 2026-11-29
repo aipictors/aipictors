@@ -5,12 +5,11 @@ import { Alert, AlertDescription } from "~/components/ui/alert"
 import { Card, CardContent, CardHeader, CardTitle } from "~/components/ui/card"
 import { Separator } from "~/components/ui/separator"
 import { Tabs, TabsContent, TabsList, TabsTrigger } from "~/components/ui/tabs"
-import { useTranslation } from "~/hooks/use-translation"
 import { Link } from "~/lib/app/locale-router"
+import { DEFAULT_LOCALE } from "~/lib/i18n/locales"
 
 export function GuidelineArticle() {
-  const t = useTranslation()
-  const { t: tl } = useLingui()
+  const { t: tl, i18n } = useLingui()
 
   return (
     <div className="container mx-auto max-w-4xl space-y-8 py-8">
@@ -342,7 +341,7 @@ export function GuidelineArticle() {
                     >
                       {tl`お問い合わせフォーム`}
                     </Link>
-                    {t("からご連絡", "")}
+                    {i18n.locale === DEFAULT_LOCALE ? "からご連絡" : ""}
                   </li>
                 </ol>
               </div>
