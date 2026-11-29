@@ -13,6 +13,8 @@ import { formatFileSize, MAX_VIDEO_FILE_SIZE_BYTES } from "~/utils/file-size"
 import { notifyRejectedFiles } from "~/utils/notify-rejected-files"
 import {
   getVideoUploadLimits,
+  isVideoDurationWithinLimit,
+  toVideoDurationSeconds,
   type VideoUploadPassType,
 } from "~/utils/video-upload-limit"
 
@@ -108,7 +110,12 @@ export function PostFormItemVideo(props: Props) {
               videoHeight: video.videoHeight,
             })
 
-            if (video.duration > videoUploadLimits.maxDurationSeconds) {
+            if (
+              !isVideoDurationWithinLimit(
+                video.duration,
+                videoUploadLimits.maxDurationSeconds,
+              )
+            ) {
               toast(
                 t(
                   `動画は${videoUploadLimits.maxDurationSeconds}秒以下にしてください`,
@@ -118,7 +125,7 @@ export function PostFormItemVideo(props: Props) {
               return
             }
 
-            props.onVideoChange(file, Math.ceil(video.duration))
+            props.onVideoChange(file, toVideoDurationSeconds(video.duration))
 
             void captureVideoThumbnail(video)
               .then((thumbnailUrl) => {

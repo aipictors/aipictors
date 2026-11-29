@@ -52,6 +52,8 @@ import { notifyRejectedFiles } from "~/utils/notify-rejected-files"
 import { toPostImageDataUrl } from "~/utils/to-post-image-data-url"
 import {
   getVideoUploadLimits,
+  isVideoDurationWithinLimit,
+  toVideoDurationSeconds,
   type VideoUploadPassType,
 } from "~/utils/video-upload-limit"
 
@@ -330,7 +332,12 @@ export function PostImageFormUploader(props: Props) {
 
     await new Promise<void>((resolve, reject) => {
       video.onloadedmetadata = () => {
-        if (video.duration > videoUploadLimits.maxDurationSeconds) {
+        if (
+          !isVideoDurationWithinLimit(
+            video.duration,
+            videoUploadLimits.maxDurationSeconds,
+          )
+        ) {
           reject(
             new Error(
               t(
@@ -368,7 +375,7 @@ export function PostImageFormUploader(props: Props) {
           payload: video.videoWidth > video.videoHeight,
         })
 
-        props.onVideoChange?.(file, Math.ceil(video.duration))
+        props.onVideoChange?.(file, toVideoDurationSeconds(video.duration))
         props.onChangeMediaType("video")
         resolve()
       }
