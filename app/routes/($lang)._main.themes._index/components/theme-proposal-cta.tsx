@@ -49,8 +49,8 @@ export function ThemeProposalCta(props: Props) {
           </p>
           <p className="text-muted-foreground text-sm">
             {t(
-              "8日後以降のお題を誰でも提案できます。いいねが多い案ほど採用されやすくなります。",
-              "Anyone can propose themes from 8 days ahead. Proposals with more likes are more likely to be picked.",
+              "31日後〜3か月先のお題を誰でも提案できます。お題の日の30日前に締め切り、いいねがいちばん多い案を採用します。",
+              "Anyone can propose themes 31 days to 3 months ahead. Proposals close 30 days before, and the most-liked one is adopted.",
             )}
           </p>
           {proposals.length > 0 && (

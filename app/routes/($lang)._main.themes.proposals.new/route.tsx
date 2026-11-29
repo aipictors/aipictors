@@ -87,6 +87,8 @@ type CalendarDay = {
   theme?: DailyTheme
   proposals: CalendarThemeProposal[]
   state: DayState
+  /** 提案できる最後の日より先（まだ受付前） */
+  isTooLate: boolean
   isSelectable: boolean
 }
 
@@ -94,12 +96,19 @@ const PICTOR_CHAN_ICON_URL = "https://assets.aipictors.com/pictorchanicon.webp"
 
 const MAX_THEME_LENGTH = 80
 
+/** お題の日の何日前に提案を締め切って選ぶか（aipictors-system の THEME_PROPOSAL_DEADLINE_DAYS と同じ） */
+const THEME_PROPOSAL_DEADLINE_DAYS = 30
+
+/** 何か月先の日まで提案できるか（aipictors-system の THEME_PROPOSAL_MAX_MONTHS_AHEAD と同じ） */
+const THEME_PROPOSAL_MAX_MONTHS_AHEAD = 3
+
 export default function NewThemeProposalPage() {
   const t = useTranslation()
   const navigate = useNavigate()
   const authContext = useContext(AuthContext)
   const today = startOfDay(getJstDate(new Date()))
-  const minimumProposalDate = addDays(today, 8)
+  const minimumProposalDate = addDays(today, THEME_PROPOSAL_DEADLINE_DAYS + 1)
+  const maximumProposalDate = addMonths(today, THEME_PROPOSAL_MAX_MONTHS_AHEAD)
   const [date, setDate] = useState(format(minimumProposalDate, "yyyy-MM-dd"))
   const [theme, setTheme] = useState("")
   const [allowOtherDate, setAllowOtherDate] = useState(true)
@@ -193,6 +202,7 @@ export default function NewThemeProposalPage() {
     const proposals = proposalsByDate.get(dateText) ?? []
     const isAdopted = proposals.some((item) => item.status === "ADOPTED")
     const isTooEarly = isBefore(cellDate, minimumProposalDate)
+    const isTooLate = isBefore(maximumProposalDate, cellDate)
     const themeForDay = dailyThemes.find((item) => item.dateText === dateText)
     const state: DayState = isTooEarly
       ? themeForDay
@@ -200,16 +210,19 @@ export default function NewThemeProposalPage() {
         : "closed"
       : isAdopted
         ? "adopted"
-        : proposals.some((item) => item.status === "PENDING")
-          ? "proposed"
-          : "open"
+        : isTooLate
+          ? "closed"
+          : proposals.some((item) => item.status === "PENDING")
+            ? "proposed"
+            : "open"
     return {
       day,
       dateText,
       theme: themeForDay,
       proposals,
       state,
-      isSelectable: !isTooEarly && !isAdopted,
+      isTooLate,
+      isSelectable: !isTooEarly && !isTooLate && !isAdopted,
     }
   })
 
@@ -229,7 +242,7 @@ export default function NewThemeProposalPage() {
     !isProposalCalendarLoading
 
   // 先の日まで採用が決まっていることが多いので、最初は空いている一番早い日を選んでおく
-  // （この月に選べる日が無ければ次の月を見る。1年先までで止める）
+  // （この月に選べる日が無ければ次の月を見る。提案できる最後の月で止める）
   useEffect(() => {
     if (hasPickedDate || !isMonthLoaded) {
       return
@@ -241,7 +254,7 @@ export default function NewThemeProposalPage() {
       setHasPickedDate(true)
       return
     }
-    if (visibleMonth < addMonths(startOfMonth(today), 12)) {
+    if (visibleMonth < startOfMonth(maximumProposalDate)) {
       setVisibleMonth(addMonths(visibleMonth, 1))
     }
   }, [hasPickedDate, isMonthLoaded, visibleMonth])
@@ -343,8 +356,8 @@ export default function NewThemeProposalPage() {
       )}
       <p className="text-center text-muted-foreground text-xs">
         {t(
-          "同じ月のお題は1人5件まで提案できます。",
-          "Up to 5 proposals per person per month.",
+          "同じ月のお題は1人5件まで提案できます。同じ月に3件採用された方は、ほかの方の案がある日はその案に譲ります。",
+          "Up to 5 proposals per person per month. Once 3 of yours are adopted in a month, other people's proposals for the same day go first.",
         )}
       </p>
     </div>
@@ -366,8 +379,8 @@ export default function NewThemeProposalPage() {
           </h1>
           <p className="text-muted-foreground text-sm">
             {t(
-              "8日後以降のお題を提案できます。採用されると、お題ページにあなたの名前が載ります。",
-              "Propose a theme from 8 days ahead. If adopted, your name appears on the theme page.",
+              "31日後〜3か月先のお題を提案できます。お題の日の30日前に締め切り、それまでに出た案の中から、いいねがいちばん多い案を採用します。採用されると、お題ページにあなたの名前が載ります。",
+              "Propose a theme for 31 days to 3 months ahead. Proposals close 30 days before the day, and the one with the most likes is adopted. If adopted, your name appears on the theme page.",
             )}
           </p>
         </div>
@@ -837,9 +850,23 @@ function DayDetail(props: {
 
       {day.state === "closed" && (
         <p className="text-muted-foreground text-sm">
+          {day.isTooLate
+            ? t(
+                "この日はまだ受付前です（3か月先までの日を提案できます）",
+                "Not open yet (you can propose up to 3 months ahead)",
+              )
+            : t(
+                "この日はもう締め切りました（31日後から提案できます）",
+                "Proposals for this day are closed (open from 31 days ahead)",
+              )}
+        </p>
+      )}
+
+      {(day.state === "open" || day.state === "proposed") && (
+        <p className="text-muted-foreground text-xs">
           {t(
-            "この日はもう提案を受け付けていません（8日後から提案できます）",
-            "Proposals for this day are closed (open from 8 days ahead)",
+            `${format(addDays(parseISO(day.dateText), -(THEME_PROPOSAL_DEADLINE_DAYS + 1)), "M月d日")}まで受付。それまでに出た案の中から、いいねがいちばん多い案を採用します`,
+            `Open until ${format(addDays(parseISO(day.dateText), -(THEME_PROPOSAL_DEADLINE_DAYS + 1)), "MMM d")}. The proposal with the most likes by then is adopted.`,
           )}
         </p>
       )}

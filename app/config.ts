@@ -888,7 +888,7 @@ export const META: { [key: string]: MetaData } = {
     title: "お題の提案",
     enTitle: "Theme Proposals",
     description:
-      "Aipictorsのお題を誰でも提案できます。いいねが多い案ほど採用されやすく、採用されるとお題ページに名前が載ります。",
+      "Aipictorsのお題を誰でも提案できます。お題の日の30日前に締め切り、いいねがいちばん多い案を採用。採用されるとお題ページに名前が載ります。",
     enDescription:
       "Anyone can propose Aipictors daily themes. Adopted themes show your name on the theme page.",
     isIndex: true,

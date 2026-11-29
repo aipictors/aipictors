@@ -329,8 +329,8 @@ export function ThemeProposalsPageContent(
                 </h1>
                 <p className="max-w-xl text-sm text-white/95 leading-relaxed">
                   {t(
-                    "8日後以降のお題を誰でも提案できます。ぴくたーちゃんが毎日選んで、いいねが多い案ほど採用されやすくなります。採用されるとお題ページにあなたの名前が載ります。",
-                    "Anyone can propose themes from 8 days ahead. Pictor-chan picks daily, and more likes help. Adopted themes show your name on the theme page.",
+                    "31日後〜3か月先のお題を誰でも提案できます。お題の日の30日前に締め切り、それまでに出た案の中から、いいねがいちばん多い案を採用します（同じ数のときはぴくたーちゃんが選びます）。採用されるとお題ページにあなたの名前が載ります。",
+                    "Anyone can propose themes 31 days to 3 months ahead. Proposals close 30 days before the day, and the most-liked one is adopted (Pictor-chan breaks ties). Adopted themes show your name on the theme page.",
                   )}
                 </p>
                 {/* 件数が届く前から場所を取っておく（下の一覧がずれないように） */}

@@ -402,8 +402,8 @@ function getPictorMessage(
       )
     default:
       return t(
-        "いいねを集めると採用されやすくなるよ。内容が近い案なら、いいねの多いほうを選ぶね。",
-        "More likes help. When ideas are close, I pick the one with more likes.",
+        "お題の日の30日前に締め切って、いちばんいいねが多い案を採用するよ。同じ数のときは私が選ぶね。",
+        "Proposals close 30 days before the day, and the one with the most likes is adopted. I break ties.",
       )
   }
 }
