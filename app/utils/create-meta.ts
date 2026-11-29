@@ -1,4 +1,10 @@
 import { config, type MetaData } from "~/config"
+import {
+  getLocaleConfig,
+  isSupportedLocale,
+  LOCALES,
+  DEFAULT_LOCALE,
+} from "~/lib/i18n/locales"
 
 export function createMeta(
   data: MetaData,
@@ -19,6 +25,8 @@ export function createMeta(
     isIndex: metaIndex = true,
     isTop = false,
   } = data
+
+  const locale = isSupportedLocale(lang) ? lang : DEFAULT_LOCALE
 
   // テンプレートを動的に置換
   const title =
@@ -80,12 +88,12 @@ export function createMeta(
     },
     {
       property: "og:locale",
-      content: lang === "en" ? "en_US" : "ja_JP",
+      content: getLocaleConfig(locale).ogLocale,
     },
-    {
+    ...LOCALES.filter((item) => item.code !== locale).map((item) => ({
       property: "og:locale:alternate",
-      content: lang === "en" ? "ja_JP" : "en_US",
-    },
+      content: item.ogLocale,
+    })),
     { property: "og:type", content: isTop ? "website" : "article" },
     // og:url は root の Layout で canonical と同じ URL を出力する
   ]

@@ -1,5 +1,6 @@
 import { config } from "~/config"
 import {
+  buildLocaleAlternates,
   buildLocalePath,
   isJaOnlyPath,
   isWorkDetailPath,
@@ -64,11 +65,14 @@ const toLocalizedUrls = (url: SitemapUrl) => {
   }
   const ja = `${SITE_URL}${buildLocalePath("ja", path)}`
   const en = `${SITE_URL}${buildLocalePath("en", path)}`
-  const alternates = [
-    `<xhtml:link rel="alternate" hreflang="ja" href="${escapeXml(ja)}"/>`,
-    `<xhtml:link rel="alternate" hreflang="en" href="${escapeXml(en)}"/>`,
-    `<xhtml:link rel="alternate" hreflang="x-default" href="${escapeXml(en)}"/>`,
-  ].join("")
+  const alternates = buildLocaleAlternates(
+    (locale) => `${SITE_URL}${buildLocalePath(locale, path)}`,
+  )
+    .map(
+      (alternate) =>
+        `<xhtml:link rel="alternate" hreflang="${alternate.hreflang}" href="${escapeXml(alternate.href)}"/>`,
+    )
+    .join("")
   return [
     { url, loc: ja, alternates },
     {

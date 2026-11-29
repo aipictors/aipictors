@@ -1,4 +1,13 @@
-export type SupportedLocale = "ja" | "en"
+import {
+  DEFAULT_LOCALE,
+  getLocaleConfig,
+  INTERNATIONAL_LOCALE,
+  LOCALES,
+  type SupportedLocale,
+  toLocaleFromPathPrefix,
+} from "~/lib/i18n/locales"
+
+export type { SupportedLocale }
 
 type LocalePathState = {
   locale: SupportedLocale
@@ -16,7 +25,7 @@ const normalizeRemainder = (remainder: string) => {
 
 /**
  * ブラウザの言語設定（Accept-Language）から表示言語を決める。
- * 希望順に見て、日本語と英語のうち先にある方。どちらもない海外のブラウザは英語にする。
+ * 希望順に見て、対応している言語（app/lib/i18n/locales.ts）のうち先にある方。どれもない海外のブラウザは英語にする。
  * 言語設定を送らない検索エンジンなどは日本語（/en は /en のまま読める）
  */
 export const toLocaleFromAcceptLanguage = (
@@ -36,20 +45,23 @@ export const toLocaleFromAcceptLanguage = (
         index,
       }
     })
-    .filter((item) => item.language !== "" && item.language !== "*" && item.q > 0)
+    .filter(
+      (item) => item.language !== "" && item.language !== "*" && item.q > 0,
+    )
     .sort((a, b) => b.q - a.q || a.index - b.index)
 
-  if (languages.length === 0) return "ja"
-  const known = languages.find(
-    (item) => item.language === "ja" || item.language === "en",
-  )
-  return known?.language === "ja" ? "ja" : "en"
+  if (languages.length === 0) return DEFAULT_LOCALE
+  for (const item of languages) {
+    const locale = LOCALES.find((config) => config.code === item.language)
+    if (locale) return locale.code
+  }
+  return INTERNATIONAL_LOCALE
 }
 
 export const parseLocalePath = (pathname: string): LocalePathState => {
   const segments = pathname.split("/").filter(Boolean)
 
-  let locale: SupportedLocale = "ja"
+  let locale: SupportedLocale = DEFAULT_LOCALE
   let isSensitive = false
 
   const remainingSegments = [...segments]
@@ -59,8 +71,9 @@ export const parseLocalePath = (pathname: string): LocalePathState => {
     remainingSegments.shift()
   }
 
-  if (remainingSegments[0] === "en" || remainingSegments[0] === "ja") {
-    locale = remainingSegments[0] === "en" ? "en" : "ja"
+  const pathLocale = toLocaleFromPathPrefix(remainingSegments[0])
+  if (pathLocale) {
+    locale = pathLocale
     remainingSegments.shift()
   }
 
@@ -78,16 +91,14 @@ export const parseLocalePath = (pathname: string): LocalePathState => {
   }
 }
 
-export const buildLocalePath = (
-  locale: SupportedLocale,
-  pathname: string,
-) => {
+export const buildLocalePath = (locale: SupportedLocale, pathname: string) => {
   const { isSensitive, remainder } = parseLocalePath(pathname)
 
   const segments: string[] = []
 
-  if (locale === "en") {
-    segments.push("en")
+  const { pathPrefix } = getLocaleConfig(locale)
+  if (pathPrefix) {
+    segments.push(pathPrefix)
   }
 
   if (isSensitive) {
@@ -190,20 +201,29 @@ export const buildAlternateLocaleUrls = (
 ) => {
   const pathname = toCanonicalPath(rawPathname)
   const normalizedSearch = toCanonicalSearch(search ?? "", pathname)
-  const jaPath = buildLocalePath("ja", pathname)
-  const enPath = buildLocalePath("en", pathname)
+  const toUrl = (locale: SupportedLocale) =>
+    `${siteUrl}${buildLocalePath(locale, pathname)}${normalizedSearch}`
 
   return {
     /** 日本語だけのページ。hreflang を出さない */
     isJaOnly: isJaOnlyPath(pathname),
-    /** 日本語版・英語版を hreflang で互いに案内する（日本語だけのページ・作品の詳細ページは出さない） */
-    hasLocaleAlternates:
-      !isJaOnlyPath(pathname) && !isWorkDetailPath(pathname),
-    canonical:
-      `${siteUrl}${normalizeLocalePath(pathname)}${normalizedSearch}`,
-    ja: `${siteUrl}${jaPath}${normalizedSearch}`,
-    en: `${siteUrl}${enPath}${normalizedSearch}`,
-    // 日本語でも英語でもない地域の人に出す URL。日本語より英語の方が読める人が多い
-    xDefault: `${siteUrl}${enPath}${normalizedSearch}`,
+    /** 各言語版を hreflang で互いに案内する（日本語だけのページ・作品の詳細ページは出さない） */
+    hasLocaleAlternates: !isJaOnlyPath(pathname) && !isWorkDetailPath(pathname),
+    canonical: `${siteUrl}${normalizeLocalePath(pathname)}${normalizedSearch}`,
+    /** hreflang に出す各言語版の URL。最後の x-default は対応していない言語の人に出す URL */
+    alternates: buildLocaleAlternates(toUrl),
   }
 }
+
+/**
+ * hreflang に出す、各言語版と x-default の URL（ページの <link> とサイトマップで同じものを使う）
+ */
+export const buildLocaleAlternates = (
+  toUrl: (locale: SupportedLocale) => string,
+): { hreflang: string; href: string }[] => [
+  ...LOCALES.map((locale) => ({
+    hreflang: locale.hreflang,
+    href: toUrl(locale.code),
+  })),
+  { hreflang: "x-default", href: toUrl(INTERNATIONAL_LOCALE) },
+]

@@ -8,6 +8,7 @@ import {
 } from "@remix-run/react"
 import { forwardRef, useCallback } from "react"
 import type { NavigateOptions, To } from "react-router-dom"
+import { DEFAULT_LOCALE } from "~/lib/i18n/locales"
 import {
   buildLocalePath,
   getPathLocale,
@@ -15,7 +16,8 @@ import {
 } from "~/utils/locale-path"
 
 /** ($lang) のルートがないパス（英語の URL にできない） */
-const NON_LOCALE_PATH = /^\/(?:api(?:\/|$)|sitemaps\/|sitemap\.xml|events\/wakiaiai|__)/
+const NON_LOCALE_PATH =
+  /^\/(?:api(?:\/|$)|sitemaps\/|sitemap\.xml|events\/wakiaiai|__)/
 
 /**
  * サイト内のリンク先を今の言語の URL にする。
@@ -25,13 +27,17 @@ export const toLocalePathname = (
   locale: SupportedLocale,
   pathname: string,
 ): string => {
-  if (locale !== "en" || !pathname.startsWith("/") || pathname.startsWith("//")) {
+  if (
+    locale === DEFAULT_LOCALE ||
+    !pathname.startsWith("/") ||
+    pathname.startsWith("//")
+  ) {
     return pathname
   }
   if (NON_LOCALE_PATH.test(pathname) || /\.[a-z0-9]{2,5}$/i.test(pathname)) {
     return pathname
   }
-  return buildLocalePath("en", pathname)
+  return buildLocalePath(locale, pathname)
 }
 
 export const toLocaleTo = (locale: SupportedLocale, to: To): To => {
@@ -62,18 +68,16 @@ Link.displayName = "Link"
 /**
  * 今の言語を保つ NavLink
  */
-const NavLink = forwardRef<HTMLAnchorElement, NavLinkProps>(
-  (props, ref) => {
-    const { pathname } = useLocation()
-    return (
-      <RemixNavLink
-        {...props}
-        ref={ref}
-        to={toLocaleTo(getPathLocale(pathname), props.to)}
-      />
-    )
-  },
-)
+const NavLink = forwardRef<HTMLAnchorElement, NavLinkProps>((props, ref) => {
+  const { pathname } = useLocation()
+  return (
+    <RemixNavLink
+      {...props}
+      ref={ref}
+      to={toLocaleTo(getPathLocale(pathname), props.to)}
+    />
+  )
+})
 NavLink.displayName = "NavLink"
 
 /**

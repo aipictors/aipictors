@@ -11,6 +11,7 @@
  */
 
 import { isbot } from "isbot"
+import { isSupportedLocale, type SupportedLocale } from "~/lib/i18n/locales"
 import { getGridLayout } from "~/utils/grid-layout"
 import { getLayoutHint } from "~/utils/layout-hint"
 import { toLocaleFromAcceptLanguage } from "~/utils/locale-path"
@@ -170,10 +171,10 @@ const parseCacheControl = (value: string | null) => {
 const wantsFresh = (request: Request) =>
   /(?:^|;\s*)aip_fresh=1(?:;|$)/.test(request.headers.get("cookie") ?? "")
 
-const getLocale = (request: Request): "ja" | "en" => {
+const getLocale = (request: Request): SupportedLocale => {
   const cookie = request.headers.get("cookie") ?? ""
-  const match = cookie.match(/(?:^|;\s*)locale=(ja|en)/)
-  if (match) return match[1] as "ja" | "en"
+  const value = cookie.match(/(?:^|;\s*)locale=([\w-]+)/)?.[1]
+  if (isSupportedLocale(value)) return value
   return toLocaleFromAcceptLanguage(request.headers.get("accept-language"))
 }
 
@@ -533,7 +534,8 @@ export const createEdgePageCache = (version: string) => {
         if (isBot && canServeStaleToBot(ageSeconds)) {
           return forBrowser(ctx.request, url, cached, "BOT-STALE")
         }
-        staleIfError = () => forBrowser(ctx.request, url, cached as Response, "STALE-IF-ERROR")
+        staleIfError = () =>
+          forBrowser(ctx.request, url, cached as Response, "STALE-IF-ERROR")
       }
     }
 
@@ -561,7 +563,10 @@ export const createEdgePageCache = (version: string) => {
             ctx.waitUntil(renderAndStore().catch(() => undefined))
             return forBrowser(ctx.request, url, response, "SHARED-STALE")
           }
-          return forBrowser(ctx.request, url, response, "SHARED", { ttl: shared.meta.t - ageSeconds, swr: shared.meta.w })
+          return forBrowser(ctx.request, url, response, "SHARED", {
+            ttl: shared.meta.t - ageSeconds,
+            swr: shared.meta.w,
+          })
         }
         if (ageSeconds >= 0 && staleIfError === null) {
           staleIfError = () => {

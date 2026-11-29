@@ -714,13 +714,14 @@ export function Layout(props: Props): React.ReactNode {
         )}
         {alternateLocaleUrls.hasLocaleAlternates && !hasNoEnglishVersion && (
           <>
-            <link rel="alternate" hrefLang="ja" href={alternateLocaleUrls.ja} />
-            <link rel="alternate" hrefLang="en" href={alternateLocaleUrls.en} />
-            <link
-              rel="alternate"
-              hrefLang="x-default"
-              href={alternateLocaleUrls.xDefault}
-            />
+            {alternateLocaleUrls.alternates.map((alternate) => (
+              <link
+                key={alternate.hreflang}
+                rel="alternate"
+                hrefLang={alternate.hreflang}
+                href={alternate.href}
+              />
+            ))}
           </>
         )}
         {loaderData.isMaintenance && (
