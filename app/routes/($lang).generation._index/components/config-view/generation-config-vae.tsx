@@ -36,7 +36,7 @@ export function GenerationConfigVae(props: Props) {
         <div className="flex items-center gap-x-2 rounded-md border bg-muted p-2 text-muted-foreground text-sm">
           <AlertTriangleIcon className="h-4 w-4 flex-shrink-0 text-amber-500" />
           <span>
-            {t`VAEが「None」に設定されています。生成結果に異常があった場合はVAEありにしてください。`}
+            {t`「None」はモデルに入っている VAE を使います。色や線がおかしいときはほかの VAE を選んでください。`}
           </span>
         </div>
       )}

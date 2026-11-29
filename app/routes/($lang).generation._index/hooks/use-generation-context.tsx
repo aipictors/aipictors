@@ -249,10 +249,13 @@ export function useGenerationContext() {
     modelId: string,
     modelType: string,
     isRecent = true,
+    vae?: string,
   ) => {
-    const value = getConfigAction()
-      .updateModelId(modelId, modelType, isRecent)
-      .getState()
+    const action = getConfigAction().updateModelId(modelId, modelType, isRecent)
+    // vae を渡したときはモデルの種類ごとの既定の VAE のかわりにそれを使う
+    const value = (
+      vae === undefined ? action : action.updateVae(vae)
+    ).getState()
     sendConfig(value)
   }
 

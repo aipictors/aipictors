@@ -2133,6 +2133,10 @@ msgstr "混雑"
 msgid "¥{0}（年¥{1}）"
 msgstr "¥{0}（年¥{1}）"
 
+#: app/routes/($lang).generation._index/components/config-view/generation-config-vae.tsx
+msgid "「None」はモデルに入っている VAE を使います。色や線がおかしいときはほかの VAE を選んでください。"
+msgstr "「None」はモデルに入っている VAE を使います。色や線がおかしいときはほかの VAE を選んでください。"
+
 #: app/components/support-button.tsx
 msgid "1枚 = 1pt"
 msgstr "1枚 = 1pt"
@@ -8378,8 +8382,8 @@ msgid "オリジナルのAIイラスト"
 msgstr "オリジナルのAIイラスト"
 
 #: app/routes/($lang).generation._index/components/config-view/generation-config-vae.tsx
-msgid "VAEが「None」に設定されています。生成結果に異常があった場合はVAEありにしてください。"
-msgstr "VAEが「None」に設定されています。生成結果に異常があった場合はVAEありにしてください。"
+#~ msgid "VAEが「None」に設定されています。生成結果に異常があった場合はVAEありにしてください。"
+#~ msgstr "VAEが「None」に設定されています。生成結果に異常があった場合はVAEありにしてください。"
 
 #: app/routes/($lang).events.vtuber-valentain-2025/route.tsx
 msgid "Step 3：投稿完了！"

@@ -59,8 +59,15 @@ export function useUserModelSelection() {
       recommendedSettings: model.recommendedSettings ?? null,
       anchorModelId,
     })
-    // 裏で使う公式モデルなので「最近」には入れない
-    context.updateModelId(anchorModelId, modelType, false)
+    // 裏で使う公式モデルなので「最近」には入れない。
+    // SDXL 系はモデルに入っている VAE（None）を使う: 作者が ComfyUI・A1111 で確かめた色になる。
+    // 公式の既定の sdxl_vae だと、別の VAE を入れたモデルは色味が変わる（登録済みの SDXL はすべて VAE 入り）
+    context.updateModelId(
+      anchorModelId,
+      modelType,
+      false,
+      modelType === "SDXL" ? "None" : undefined,
+    )
   }
 
   /**
