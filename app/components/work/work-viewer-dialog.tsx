@@ -818,6 +818,7 @@ const workArticleFragment = graphql(`fragment WorkArticle on WorkNode @_unmask {
     dateText
   }
   tagNames
+  enTagNames
   createdAt
   likesCount
   viewsCount

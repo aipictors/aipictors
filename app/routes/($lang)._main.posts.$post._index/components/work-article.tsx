@@ -77,7 +77,7 @@ export function WorkArticle(props: Props) {
   const enTagNames = new Map(
     props.work.tagNames.map((name, index) => [
       name,
-      props.work.enTagNames[index] ?? null,
+      props.work.enTagNames?.[index] ?? null,
     ]),
   )
 
