@@ -1,4 +1,5 @@
 import { config as appConfig } from "~/config"
+import { findScene3dRegionsJson } from "~/routes/($lang).generation._index/utils/scene-3d-regions"
 import type { useGenerationTaskMutations } from "~/routes/($lang).generation._index/hooks/use-generation-task-mutations"
 import type { GenerationConfigState } from "~/routes/($lang).generation._index/machines/models/generation-config-state"
 import {
@@ -226,6 +227,7 @@ export const requestGenerationTasks = async (props: Props) => {
           i2iFileUrl,
           controlNetImageUrl,
           faceFix,
+          regionalPromptsJson: findScene3dRegionsJson(promptsTexts[i] ?? ""),
         }),
       },
     })

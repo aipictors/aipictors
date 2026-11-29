@@ -14,9 +14,11 @@ import { useGenerationContext } from "~/routes/($lang).generation._index/hooks/u
 import { parseGenerationSize } from "~/routes/($lang).generation._index/types/generation-size"
 import {
   controlNetModuleWithoutPreprocess,
+  findControlNet3dGuidanceEnd,
   findControlNet3dModelName,
 } from "~/routes/($lang).generation._index/utils/controlnet-methods"
 import { replaceCharacterPrompt } from "~/routes/($lang).generation._index/utils/scene-3d-character"
+import { setScene3dRegions } from "~/routes/($lang).generation._index/utils/scene-3d-regions"
 import { replaceCameraAngleTags } from "~/routes/($lang).generation._index/utils/scene-3d-prompt"
 import type { Scene3dState } from "~/routes/($lang).generation._index/utils/scene-3d-state"
 
@@ -144,6 +146,7 @@ export function Scene3dButton(props: Props) {
                 onCancel={() => setIsOpen(false)}
                 onApply={(result) => {
                   savedState = result.state
+                  setScene3dRegions(result.characterRegions)
                   if (
                     result.imageDataUrl !== null &&
                     result.output !== "angle"
@@ -160,6 +163,7 @@ export function Scene3dButton(props: Props) {
                       result.imageDataUrl,
                       null,
                       result.weight,
+                      findControlNet3dGuidanceEnd(result.output),
                     )
                   } else if (result.composite !== null) {
                     // アングルだけで合成するときは、前の 3D の骨格・奥行きを残さない

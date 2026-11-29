@@ -226,6 +226,17 @@ export const findControlNet3dModelName = (
   return isSdxl(modelType) ? sdxlDepthModel : sd1DepthModel
 }
 
+/**
+ * 3D の骨格・奥行きを効かせる終わり（全体の段数に対する 0〜1。null は最後まで）。
+ * 奥行きを最後まで効かせると、人形の丸い手足・つるっとした体がそのまま描かれる（人形の絵になる）ので、
+ * 形が決まる前半だけにして、後半は髪・服・指を描かせる。骨格は最後まで効かせる
+ */
+export const findControlNet3dGuidanceEnd = (
+  kind: ControlNet3dKind,
+): number | null => {
+  return kind === "depth" ? 0.6 : null
+}
+
 export type ControlNetDisplay = {
   label: string
   labelEn: string

@@ -80,6 +80,8 @@ export const toReservedTaskInput = (props: {
       : null,
     controlNetModel: config.controlNetModel,
     controlNetModule: config.controlNetModule,
+    controlNetGuidanceEnd:
+      props.controlNetImageUrl !== null ? config.controlNetGuidanceEnd : null,
     upscaleSize: config.upscaleSize,
   }
 }
@@ -148,10 +150,16 @@ export const toImageGenerationTaskInput = (props: {
   i2iFileUrl: string
   controlNetImageUrl: string | null
   faceFix?: boolean
+  /** 3D の人形ごとのキャラを描く範囲（JSON）。無ければ null */
+  regionalPromptsJson?: string | null
 }) => {
   const { config } = props
 
   return {
+    // 古いサーバーが知らない項目で失敗しないよう、あるときだけ送る
+    ...(props.regionalPromptsJson
+      ? { regionalPromptsJson: props.regionalPromptsJson }
+      : {}),
     // 1 回で作る枚数（サーバー側で上限に収める）
     count: props.imagesPerRequest,
     ...(props.faceFix ? { isFaceFixEnabled: true } : {}),
@@ -178,6 +186,8 @@ export const toImageGenerationTaskInput = (props: {
       : null,
     controlNetModel: config.controlNetModel,
     controlNetModule: config.controlNetModule,
+    controlNetGuidanceEnd:
+      props.controlNetImageUrl !== null ? config.controlNetGuidanceEnd : null,
     upscaleSize: config.upscaleSize,
   }
 }

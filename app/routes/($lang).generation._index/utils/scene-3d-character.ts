@@ -276,6 +276,77 @@ const splitBackgroundTags = (text: string | null | undefined) =>
     .filter((part) => part !== "")
     .slice(0, 16)
 
+/** BREAK の 1 人分（区切りごとに 1girl / 1boy を付けると、人ごとの性別が混ざりにくい） */
+const toCharacterSegment = (
+  group: string[],
+  gender: "girl" | "boy" | null,
+): string => {
+  if (group.length === 0) return ""
+  return [gender ? `1${gender}` : null, ...group]
+    .filter((tag) => tag !== null)
+    .join(", ")
+}
+
+/** 画面の上の人形の範囲（幅・高さに対する 0〜1） */
+export type SceneBox = { x0: number; y0: number; x1: number; y1: number }
+
+/** 生成サーバーに送る、人形ごとのキャラを描く範囲と、その人の区切りの文 */
+export type SceneCharacterRegion = SceneBox & { prompt: string }
+
+/**
+ * 人形ごとのキャラを、画面の範囲と結びつける（生成サーバーがその範囲だけにその人のタグを効かせる）。
+ * prompt は toCharacterPrompt の BREAK の 1 人分と同じ文（生成サーバーはプロンプトにこの文があるときだけ使う）。
+ * BREAK を使えないモデル・キャラが 2 人未満のときは空（1 人なら範囲を分けなくても混ざらない）
+ * @param characters 画面の左から順の人形のキャラ
+ * @param boxes 同じ順の人形の範囲
+ */
+export const toCharacterRegions = (props: {
+  characters: (SceneCharacter | null)[]
+  boxes: (SceneBox | null)[]
+  isBreakSupported: boolean
+}): SceneCharacterRegion[] => {
+  if (!props.isBreakSupported) return []
+  const regions: SceneCharacterRegion[] = []
+  props.characters.forEach((character, index) => {
+    const box = props.boxes[index]
+    if (character === null || !box) return
+    const prompt = toCharacterSegment(
+      extractCharacterTags(character.tags, 16),
+      character.gender,
+    )
+    if (prompt === "") return
+    regions.push({ ...box, prompt })
+  })
+  return regions.length >= 2 ? regions : []
+}
+
+/**
+ * 人形の画面の上の点から、キャラを描く範囲にする（頭の上・手足の外に少し余裕を持たせる）
+ * @param points 人形の点（幅・高さに対する 0〜1。画面の外も可）
+ */
+export const toSceneBox = (points: { x: number; y: number }[]): SceneBox | null => {
+  if (points.length === 0) return null
+  const xs = points.map((p) => p.x)
+  const ys = points.map((p) => p.y)
+  const minX = Math.min(...xs)
+  const maxX = Math.max(...xs)
+  const minY = Math.min(...ys)
+  const maxY = Math.max(...ys)
+  const width = maxX - minX
+  const height = maxY - minY
+  // 細い棒人間を囲んだだけだと髪・服が入らないので、横は高さの 1/4 ほど、上は頭の分だけ広げる
+  const padX = Math.max(width * 0.25, height * 0.2, 0.04)
+  const box = {
+    x0: Math.max(0, minX - padX),
+    x1: Math.min(1, maxX + padX),
+    y0: Math.max(0, minY - Math.max(height * 0.12, 0.03)),
+    y1: Math.min(1, maxY + Math.max(height * 0.05, 0.02)),
+  }
+  if (box.x1 - box.x0 < 0.02 || box.y1 - box.y0 < 0.02) return null
+  const round = (v: number) => Math.round(v * 1000) / 1000
+  return { x0: round(box.x0), y0: round(box.y0), x1: round(box.x1), y1: round(box.y1) }
+}
+
 /**
  * 人形のキャラ・背景をプロンプトに足す部分にする（左の人形から順。キャラの無い人形は飛ばさずに空けておく）
  * @param characters 画面の左から順の人形のキャラ（キャラ無しは null）
@@ -305,13 +376,9 @@ export const toCharacterPrompt = (props: {
     // 1 つ目の区切りに全体（人数・背景）、続けて左の人形から 1 人ずつ
     const head = [...countTags, ...backgroundTags].join(", ")
     // 区切りごとに 1girl / 1boy を付けると、人ごとの性別が混ざりにくい
-    const segments = groups.map((group, index) => {
-      if (group.length === 0) return ""
-      const gender = props.characters[index]?.gender
-      return [gender ? `1${gender}` : null, ...group]
-        .filter((tag) => tag !== null)
-        .join(", ")
-    })
+    const segments = groups.map((group, index) =>
+      toCharacterSegment(group, props.characters[index]?.gender ?? null),
+    )
     return [head, ...segments]
       .map((segment, index) => (index === 0 ? segment : `BREAK ${segment}`))
       .filter((segment) => segment !== "" && segment !== "BREAK ")

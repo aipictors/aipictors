@@ -43,7 +43,11 @@ import {
   type ScenePerson,
   scenePersonColors,
 } from "~/routes/($lang).generation._index/utils/scene-3d"
-import { toCharacterPrompt } from "~/routes/($lang).generation._index/utils/scene-3d-character"
+import {
+  type SceneCharacterRegion,
+  toCharacterPrompt,
+  toCharacterRegions,
+} from "~/routes/($lang).generation._index/utils/scene-3d-character"
 import { findCameraAngleTags } from "~/routes/($lang).generation._index/utils/scene-3d-prompt"
 import {
   createInitialScene3dState,
@@ -75,6 +79,8 @@ type Props = {
     angleTags: string[] | null
     /** 人形のキャラ・背景をプロンプトに足す部分（どちらも無ければ空） */
     characterPrompt: string
+    /** 人形ごとのキャラを描く範囲（生成サーバーがその範囲だけにその人のタグを効かせる） */
+    characterRegions: SceneCharacterRegion[]
     /** 背景の絵に人形を重ねた絵と描き直す強さ（「画像から生成」に入れる。合成しないときは null） */
     composite: { imageDataUrl: string; strength: number } | null
   }) => void
@@ -482,12 +488,19 @@ export default function Scene3dEditor(props: Props) {
           ? engine.renderDepthImage(props.width, props.height)
           : null
     const order = engine.findScreenOrder()
+    const orderedCharacters = order.map(
+      (id) =>
+        state.people.find((person) => person.id === id)?.character ?? null,
+    )
     const characterPrompt = toCharacterPrompt({
-      characters: order.map(
-        (id) =>
-          state.people.find((person) => person.id === id)?.character ?? null,
-      ),
+      characters: orderedCharacters,
       background: state.background?.tags ?? null,
+      isBreakSupported: props.isBreakSupported,
+    })
+    const boxes = engine.findScreenBoxes()
+    const characterRegions = toCharacterRegions({
+      characters: orderedCharacters,
+      boxes: order.map((id) => boxes.get(id) ?? null),
       isBreakSupported: props.isBreakSupported,
     })
     // 合成: 背景の絵に人形を重ねた絵を「画像から生成」の元にする（人物は骨格・奥行きで描かせる）
@@ -523,6 +536,7 @@ export default function Scene3dEditor(props: Props) {
       weight: state.weight,
       angleTags: state.isAddAngleTags || output === "angle" ? angleTags : null,
       characterPrompt,
+      characterRegions,
       composite,
     })
   }

@@ -1370,6 +1370,11 @@ input CreateImageGenerationTaskInput {
   """プロンプト"""
   prompt: String!
 
+  """
+  人物ごとのプロンプトを効かせる範囲（3D の構図。JSON の配列 [{x0,y0,x1,y1,prompt}]、座標は幅・高さに対する 0〜1）
+  """
+  regionalPromptsJson: String
+
   """無料リトライ元の履歴ID"""
   retryFromNanoid: String
 

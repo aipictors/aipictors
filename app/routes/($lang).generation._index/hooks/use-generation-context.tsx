@@ -586,6 +586,7 @@ export function useGenerationContext() {
     image: string | null,
     mask: string | null,
     weight: number | null,
+    guidanceEnd: number | null = null,
   ) => {
     const value = getConfigAction()
       .changeControlNetModel(model)
@@ -593,6 +594,8 @@ export function useGenerationContext() {
       .changeControlNetImageBase64(image)
       .changeControlNetMaskImageBase64(mask)
       .changeControlNetWeight(weight)
+      // 3D の奥行き以外は最後まで効かせる（前に 3D で入れた値を残さない）
+      .changeControlNetGuidanceEnd(guidanceEnd)
       .getState()
     sendConfig(value)
   }

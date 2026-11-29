@@ -9,6 +9,8 @@ import {
   replaceCharacterPrompt,
   toCharacterCountTags,
   toCharacterPrompt,
+  toCharacterRegions,
+  toSceneBox,
   toSceneCharacter,
 } from "~/routes/($lang).generation._index/utils/scene-3d-character"
 
@@ -171,5 +173,46 @@ describe("背景", () => {
     ).toBe(
       "1girl, 1boy, on the left: red hair, on the right: silver hair, classroom",
     )
+  })
+})
+
+describe("toCharacterRegions", () => {
+  const miku = toSceneCharacter("1girl, hatsune miku, twintails", null)
+  const rin = toSceneCharacter("1girl, kagamine rin, short hair", null)
+  const left = { x0: 0.05, y0: 0.1, x1: 0.45, y1: 0.95 }
+  const right = { x0: 0.55, y0: 0.1, x1: 0.95, y1: 0.95 }
+
+  test("人形ごとの範囲と、プロンプトの BREAK の 1 人分と同じ文", () => {
+    const regions = toCharacterRegions({
+      characters: [miku, rin],
+      boxes: [left, right],
+      isBreakSupported: true,
+    })
+    expect(regions).toEqual([
+      { ...left, prompt: "1girl, hatsune miku, twintails" },
+      { ...right, prompt: "1girl, kagamine rin, short hair" },
+    ])
+    const prompt = toCharacterPrompt({ characters: [miku, rin], isBreakSupported: true })
+    for (const region of regions) expect(prompt).toContain(`BREAK ${region.prompt}`)
+  })
+
+  test("キャラが 2 人未満・BREAK を使えないモデルでは送らない", () => {
+    expect(toCharacterRegions({ characters: [miku, null], boxes: [left, right], isBreakSupported: true })).toEqual([])
+    expect(toCharacterRegions({ characters: [miku, rin], boxes: [left, right], isBreakSupported: false })).toEqual([])
+  })
+})
+
+describe("toSceneBox", () => {
+  test("棒人間を囲んで、横と頭の上に余裕を持たせ、画面の中に収める", () => {
+    const box = toSceneBox([
+      { x: 0.4, y: 0.2 },
+      { x: 0.5, y: 0.9 },
+    ])
+    expect(box).not.toBeNull()
+    expect(box!.x0).toBeLessThan(0.4)
+    expect(box!.x1).toBeGreaterThan(0.5)
+    expect(box!.y0).toBeLessThan(0.2)
+    expect(toSceneBox([{ x: -0.5, y: -0.5 }, { x: 1.5, y: 1.5 }])).toEqual({ x0: 0, y0: 0, x1: 1, y1: 1 })
+    expect(toSceneBox([])).toBeNull()
   })
 })
