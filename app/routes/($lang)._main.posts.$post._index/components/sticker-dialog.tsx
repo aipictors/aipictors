@@ -1,3 +1,4 @@
+import { useLingui } from "@lingui/react/macro"
 import { type ApolloClient, useQuery } from "@apollo/client/index"
 import { graphql } from "gql.tada"
 import { MinusIcon, PlusIcon } from "lucide-react"
@@ -17,7 +18,6 @@ import { Tabs, TabsList, TabsTrigger } from "~/components/ui/tabs"
 import { AuthContext } from "~/contexts/auth-context"
 import { useFocusTimeout } from "~/hooks/use-focus-timeout"
 import { usePinnedStickers } from "~/hooks/use-pinned-stickers"
-import { useTranslation } from "~/hooks/use-translation"
 import { AddStickerButton } from "~/routes/($lang)._main.posts.$post._index/components/add-sticker-button"
 import { StickerBulkGrid } from "~/routes/($lang)._main.posts.$post._index/components/sticker-bulk-grid"
 import {
@@ -110,7 +110,7 @@ export function StickerDialog(props: Props) {
 
   const maxCount = stickersCount?.viewer?.userStickersCount ?? 0
 
-  const t = useTranslation()
+  const { t } = useLingui()
 
   // フォーカスタイムアウト検知
   const isTimeout = useFocusTimeout()
@@ -228,10 +228,7 @@ export function StickerDialog(props: Props) {
         }
         if (sticker.isUsable === false) {
           toast(
-            t(
-              "このスタンプは作者が非公開にしたため使えません。「設定 > スタンプ」の「マイスタンプ」から外せます",
-              "This sticker is unavailable because the creator made it private. You can remove it in Settings > Stickers",
-            ),
+            t`このスタンプは作者が非公開にしたため使えません。「設定 > スタンプ」の「マイスタンプ」から外せます`,
           )
           return
         }
@@ -251,14 +248,13 @@ export function StickerDialog(props: Props) {
     <Dialog onOpenChange={props.onClose} open={props.isOpen}>
       <DialogContent className="flex h-[80vh] min-h-[32vw] w-[80vw] min-w-[80vw] flex-col px-2">
         <DialogHeader>
-          <DialogTitle>{t("スタンプ", "Stickers")}</DialogTitle>
+          <DialogTitle>
+            {t({ message: `スタンプ`, context: "Stickers" })}
+          </DialogTitle>
         </DialogHeader>
         {props.isTargetUserBlocked && (
           <div className="mb-4 rounded-md bg-gray-100 p-3 text-gray-600 text-sm dark:bg-gray-800 dark:text-gray-400">
-            {t(
-              "ブロック中のユーザーにはスタンプを送信できません",
-              "Cannot send stickers to blocked users",
-            )}
+            {t`ブロック中のユーザーにはスタンプを送信できません`}
           </div>
         )}
         <div className="flex flex-wrap items-center gap-2">
@@ -271,7 +267,7 @@ export function StickerDialog(props: Props) {
                 className="w-full"
                 value="CREATED"
               >
-                {t("保存日", "Date saved")}
+                {t`保存日`}
               </TabsTrigger>
               <TabsTrigger
                 onClick={() => {
@@ -280,7 +276,7 @@ export function StickerDialog(props: Props) {
                 className="w-full"
                 value="RELATED"
               >
-                {t("最近の使用", "Recently used")}
+                {t`最近の使用`}
               </TabsTrigger>
             </TabsList>
           </Tabs>

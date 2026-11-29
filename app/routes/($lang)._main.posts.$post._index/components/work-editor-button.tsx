@@ -1,10 +1,10 @@
+import { useLingui } from "@lingui/react/macro"
 import { Button } from "~/components/ui/button"
 import { PencilIcon } from "lucide-react"
 import { useContext } from "react"
 import { AuthContext } from "~/contexts/auth-context"
 import { Link } from "~/lib/app/locale-router"
 import type { IntrospectionEnum } from "~/lib/introspection-enum"
-import { useTranslation } from "~/hooks/use-translation"
 
 type Props = {
   targetWorkId: string
@@ -18,7 +18,7 @@ type Props = {
 export function WorkEditorButton(props: Props) {
   const authContext = useContext(AuthContext)
 
-  const t = useTranslation()
+  const { t } = useLingui()
 
   if (authContext.userId !== props.targetWorkOwnerUserId) {
     return null
@@ -44,11 +44,11 @@ export function WorkEditorButton(props: Props) {
         <Link to={editUrl(props.targetWorkId, props.type)}>
           <Button
             className="space-x-2"
-            aria-label={t("編集", "Edit")}
+            aria-label={t`編集`}
             variant="secondary"
           >
             <PencilIcon width={16} />
-            <p>{t("編集", "Edit")}</p>
+            <p>{t`編集`}</p>
           </Button>
         </Link>
       </div>

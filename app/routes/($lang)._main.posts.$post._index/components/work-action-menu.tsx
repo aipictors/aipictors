@@ -1,3 +1,4 @@
+import { useLingui } from "@lingui/react/macro"
 import { Button } from "~/components/ui/button"
 import { Textarea } from "~/components/ui/textarea"
 import {
@@ -19,7 +20,6 @@ import { AuthContext } from "~/contexts/auth-context"
 import { toast } from "sonner"
 import { ModerationRatingReportDialog } from "~/routes/($lang)._main.posts.$post._index/components/moderation-rating-report-dialog"
 import { ModerationStyleReportDialog } from "~/routes/($lang)._main.posts.$post._index/components/moderation-style-report-dialog"
-import { useTranslation } from "~/hooks/use-translation"
 import { DeleteWorkConfirmDialog } from "~/routes/($lang)._main.posts.$post._index/components/delete-work-confirm-dialog"
 
 type Props = {
@@ -43,7 +43,7 @@ export function WorkActionMenu(props: Props) {
   const [moderatorMessage, setModeratorMessage] = useState("")
   const [isModeratorMessageOpen, setIsModeratorMessageOpen] = useState(false)
 
-  const t = useTranslation()
+  const { t } = useLingui()
 
   const onHideWorkByModerator = async () => {
     try {
@@ -56,25 +56,16 @@ export function WorkActionMenu(props: Props) {
         },
       })
 
-      toast(
-        t(
-          "作品をモデレーター権限で非公開にしました",
-          "The work has been hidden by moderator action",
-        ),
-      )
+      toast(t`作品をモデレーター権限で非公開にしました`)
     } catch (error) {
-      toast(
-        error instanceof Error
-          ? error.message
-          : t("非公開化に失敗しました", "Failed to hide the work"),
-      )
+      toast(error instanceof Error ? error.message : t`非公開化に失敗しました`)
     }
   }
 
   const onSendModeratorMessage = async () => {
     const trimmedMessage = moderatorMessage.trim()
     if (trimmedMessage.length < 5) {
-      toast(t("通知内容を入力してください", "Please enter a message"))
+      toast(t`通知内容を入力してください`)
       return
     }
 
@@ -88,20 +79,11 @@ export function WorkActionMenu(props: Props) {
         },
       })
 
-      toast(
-        t(
-          "投稿者に通知を送信しました",
-          "A moderator message has been sent to the post owner",
-        ),
-      )
+      toast(t`投稿者に通知を送信しました`)
       setModeratorMessage("")
       setIsModeratorMessageOpen(false)
     } catch (error) {
-      toast(
-        error instanceof Error
-          ? error.message
-          : t("通知送信に失敗しました", "Failed to send the message"),
-      )
+      toast(error instanceof Error ? error.message : t`通知送信に失敗しました`)
     }
   }
 
@@ -117,7 +99,7 @@ export function WorkActionMenu(props: Props) {
         <Button
           size={"icon"}
           variant="secondary"
-          aria-label={t("その他のメニュー", "More")}
+          aria-label={t`その他のメニュー`}
         >
           <MoreHorizontal />
         </Button>
@@ -131,7 +113,7 @@ export function WorkActionMenu(props: Props) {
               variant="outline"
             >
               <DownloadIcon />
-              {t("ダウンロード", "Download")}
+              {t`ダウンロード`}
             </Button>
             {!props.disabledZipDownload && (
               <Button
@@ -140,7 +122,7 @@ export function WorkActionMenu(props: Props) {
                 variant="outline"
               >
                 <DownloadIcon />
-                {t("一括ダウンロード", "All Download")}
+                {t`一括ダウンロード`}
               </Button>
             )}
             <ReportDialog postId={props.postId} />
@@ -158,7 +140,7 @@ export function WorkActionMenu(props: Props) {
                 disabled={isUpdatingWork}
               >
                 <ShieldAlert className="size-4" />
-                {t("モデレーター: 作品を非公開", "Moderator: Hide work")}
+                {t`モデレーター: 作品を非公開`}
               </Button>
             )}
             {isModeratorData?.viewer?.isModerator && (
@@ -170,7 +152,7 @@ export function WorkActionMenu(props: Props) {
                 variant="outline"
               >
                 <SendIcon className="size-4" />
-                {t("モデレーター: 投稿者へ通知", "Moderator: Notify owner")}
+                {t`モデレーター: 投稿者へ通知`}
               </Button>
             )}
             {isModeratorData?.viewer?.isModerator && isModeratorMessageOpen && (
@@ -178,10 +160,7 @@ export function WorkActionMenu(props: Props) {
                 <Textarea
                   value={moderatorMessage}
                   onChange={(event) => setModeratorMessage(event.target.value)}
-                  placeholder={t(
-                    "作品の非公開理由や修正依頼を入力してください",
-                    "Enter the reason for hiding the work or a moderator request",
-                  )}
+                  placeholder={t`作品の非公開理由や修正依頼を入力してください`}
                   className="min-h-28 resize-none"
                 />
                 <Button
@@ -189,7 +168,7 @@ export function WorkActionMenu(props: Props) {
                   className="w-full"
                   disabled={isSendingMessage}
                 >
-                  {t("通知を送信", "Send moderator message")}
+                  {t`通知を送信`}
                 </Button>
               </div>
             )}

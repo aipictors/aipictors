@@ -1,3 +1,4 @@
+import { useLingui } from "@lingui/react/macro"
 import { SmilePlus } from "lucide-react"
 import {
   createContext,
@@ -13,7 +14,6 @@ import {
   PopoverTrigger,
 } from "~/components/ui/popover"
 import { AuthContext } from "~/contexts/auth-context"
-import { useTranslation } from "~/hooks/use-translation"
 import { IS_COMMENT_REACTION_ENABLED } from "~/lib/comment-reactions-enabled"
 import { cn } from "~/lib/utils"
 import { postAsViewer } from "~/lib/viewer-request-headers"
@@ -42,7 +42,7 @@ export function CommentReactionsProvider(props: {
   commentIds: string[]
   children: ReactNode
 }) {
-  const t = useTranslation()
+  const { t } = useLingui()
   const [reactions, setReactions] = useState<CommentReactionMap>({})
   const [busyCommentId, setBusyCommentId] = useState<string | null>(null)
   const idsKey = Array.from(new Set(props.commentIds)).sort().join(",")
@@ -85,15 +85,13 @@ export function CommentReactionsProvider(props: {
         data?: CommentReactionEntry[] | null
       } | null
       if (!response.ok || !json?.data) {
-        toast(
-          json?.error ?? t("リアクションできませんでした", "Failed to react"),
-        )
+        toast(json?.error ?? t`リアクションできませんでした`)
         return
       }
       const entries = json.data
       setReactions((current) => ({ ...current, [commentId]: entries }))
     } catch {
-      toast(t("リアクションできませんでした", "Failed to react"))
+      toast(t`リアクションできませんでした`)
     } finally {
       setBusyCommentId(null)
     }
@@ -119,7 +117,7 @@ export function CommentReactions(props: {
   commentId: string
   isMine: boolean
 }) {
-  const t = useTranslation()
+  const { t } = useLingui()
   const state = useContext(CommentReactionsContext)
   const authContext = useContext(AuthContext)
   const [open, setOpen] = useState(false)
@@ -151,9 +149,7 @@ export function CommentReactions(props: {
           disabled={!canReact || busy}
           onClick={() => react(entry.emoji)}
           aria-label={
-            entry.emoji === myEmoji
-              ? t("リアクションを外す", "Remove reaction")
-              : t("リアクション", "Reaction")
+            entry.emoji === myEmoji ? t`リアクションを外す` : t`リアクション`
           }
           className={cn(
             "flex h-6 items-center gap-0.5 rounded-full border px-1.5 text-xs disabled:cursor-default",
@@ -170,7 +166,7 @@ export function CommentReactions(props: {
             <button
               type="button"
               disabled={busy}
-              aria-label={t("リアクションする", "React")}
+              aria-label={t`リアクションする`}
               className="inline-flex size-7 items-center justify-center rounded-md hover:bg-muted hover:text-foreground"
             >
               <SmilePlus className="size-3.5" />

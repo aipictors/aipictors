@@ -1,8 +1,8 @@
+import { useLingui } from "@lingui/react/macro"
 import { EditorContent, useEditor } from "@tiptap/react"
 import { BookOpenIcon, XIcon } from "lucide-react"
 import { lazy, Suspense, useEffect, useState } from "react"
 import { createWorkMarkdownExtensions } from "~/components/book-reader/work-markdown-extensions"
-import { useTranslation } from "~/hooks/use-translation"
 import { keepMarkdownIndent } from "~/utils/keep-markdown-indent"
 import { repairMarkdownHardBreaks } from "~/utils/repair-markdown-hard-breaks"
 import {
@@ -75,7 +75,7 @@ export function WorkMarkdownView(props: Props) {
     }
   }, [props.md, editor])
 
-  const t = useTranslation()
+  const { t } = useLingui()
 
   // 本のように読む（見開き・縦書き・しおり）。?reader=1 で開いたときは本文が届いたら開く
   const [isReaderOpen, setIsReaderOpen] = useState(false)
@@ -177,18 +177,12 @@ export function WorkMarkdownView(props: Props) {
           </span>
           <span className="flex min-w-0 flex-1 flex-col">
             <span className="font-bold text-base">
-              {t("本のように読む", "Read like a book")}
+              {t({ message: `本のように読む`, context: "Read like a book" })}
             </span>
             <span className="text-xs opacity-75">
               {props.workType === "NOVEL"
-                ? t(
-                    "縦書き・見開き・しおり・文字の大きさ。折りたたみスマホやタブレットは見開きで",
-                    "Vertical text, two-page spread, bookmarks and text size",
-                  )
-                : t(
-                    "見開き・しおり・文字の大きさ。タブレットや折りたたみスマホにも",
-                    "Two-page spread, bookmarks and text size",
-                  )}
+                ? t`縦書き・見開き・しおり・文字の大きさ。折りたたみスマホやタブレットは見開きで`
+                : t`見開き・しおり・文字の大きさ。タブレットや折りたたみスマホにも`}
             </span>
           </span>
         </button>

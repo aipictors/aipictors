@@ -1,5 +1,6 @@
 "use client"
 
+import { useLingui } from "@lingui/react/macro"
 import { useState } from "react"
 import {
   AlertDialog,
@@ -12,7 +13,6 @@ import {
   AlertDialogTitle,
   AlertDialogTrigger,
 } from "~/components/ui/alert-dialog"
-import { useTranslation } from "~/hooks/use-translation"
 import { Button } from "~/components/ui/button"
 import { XIcon } from "lucide-react"
 
@@ -21,7 +21,7 @@ type Props = {
 }
 
 export function DeleteStickerConfirmDialog(props: Props) {
-  const t = useTranslation()
+  const { t } = useLingui()
 
   const [isOpen, setIsOpen] = useState(false)
 
@@ -44,18 +44,21 @@ export function DeleteStickerConfirmDialog(props: Props) {
       </AlertDialogTrigger>
       <AlertDialogContent>
         <AlertDialogHeader>
-          <AlertDialogTitle>{t("確認", "Confirmation")}</AlertDialogTitle>
+          <AlertDialogTitle>
+            {t({ message: `確認`, context: "Confirmation" })}
+          </AlertDialogTitle>
           <AlertDialogDescription>
-            {t("スタンプを削除しますか？", "Do you want to delete this stamp?")}
+            {t({
+              message: `スタンプを削除しますか？`,
+              context: "Do you want to delete this stamp?",
+            })}
           </AlertDialogDescription>
         </AlertDialogHeader>
         <AlertDialogFooter>
           <AlertDialogCancel onClick={() => setIsOpen(false)}>
-            {t("キャンセル", "Cancel")}
+            {t`キャンセル`}
           </AlertDialogCancel>
-          <AlertDialogAction onClick={onDelete}>
-            {t("削除", "Delete")}
-          </AlertDialogAction>
+          <AlertDialogAction onClick={onDelete}>{t`削除`}</AlertDialogAction>
         </AlertDialogFooter>
       </AlertDialogContent>
     </AlertDialog>

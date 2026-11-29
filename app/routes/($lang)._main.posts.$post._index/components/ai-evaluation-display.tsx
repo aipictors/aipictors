@@ -1,3 +1,4 @@
+import { useLingui } from "@lingui/react/macro"
 import { useMutation, useQuery } from "@apollo/client/index"
 import { graphql } from "gql.tada"
 import {
@@ -178,7 +179,7 @@ function AiEvaluationRetryButton(props: {
   workId: string
   onRetried: () => void
 }) {
-  const t = useTranslation()
+  const { t } = useLingui()
   const [retry, { loading: isRetrying }] = useMutation(
     retryWorkBotGradingMutation,
   )
@@ -192,12 +193,7 @@ function AiEvaluationRetryButton(props: {
           await retry({ variables: { workId: props.workId } })
           props.onRetried()
         } catch {
-          toast(
-            t(
-              "やり直しに失敗しました。時間をおいてお試しください",
-              "Could not retry. Please try again later.",
-            ),
-          )
+          toast(t`やり直しに失敗しました。時間をおいてお試しください`)
         }
       }}
     >
@@ -206,7 +202,7 @@ function AiEvaluationRetryButton(props: {
       ) : (
         <RotateCcw className="mr-1.5 size-4" />
       )}
-      {t("やり直す", "Retry")}
+      {t({ message: `やり直す`, context: "Retry" })}
     </Button>
   )
 }
@@ -222,7 +218,7 @@ function AiEvaluationComment(props: {
   name: string
   avatar: string
 }) {
-  const t = useTranslation()
+  const { t } = useLingui()
   const [isCommentExpanded, setIsCommentExpanded] = useState(false)
   const translation = useAutoTranslation(props.comment)
   const comment = translation.text
@@ -258,9 +254,7 @@ function AiEvaluationComment(props: {
             ) : (
               <ChevronDown className="size-3" />
             )}
-            {isCommentExpanded
-              ? t("閉じる", "Close")
-              : t("もっと見る", "Show more")}
+            {isCommentExpanded ? t`閉じる` : t`もっと見る`}
           </button>
         )}
       </div>
@@ -270,6 +264,7 @@ function AiEvaluationComment(props: {
 
 export function AiEvaluationDisplay(props: Props) {
   const t = useTranslation()
+  const { t: tl } = useLingui()
   const [isExpanded, setIsExpanded] = useState(false)
   const [isHidden, setIsHidden] = useState(false)
 
@@ -326,8 +321,7 @@ export function AiEvaluationDisplay(props: Props) {
     : (latest?.work?.botEvaluationStatus ?? props.status)
   const personality = props.personality ?? evaluation?.personality ?? null
 
-  const name =
-    personality === "pictor_chan" ? t("ぴくたーちゃん", "Pictor-chan") : "AI"
+  const name = personality === "pictor_chan" ? tl`ぴくたーちゃん` : "AI"
   const avatar = AVATARS[personality ?? ""] ?? AVATARS.robot
 
   if (isHidden) {
@@ -344,7 +338,7 @@ export function AiEvaluationDisplay(props: Props) {
           className="text-muted-foreground"
         >
           <MessageSquare className="mr-2 h-4 w-4" />
-          {t("AI評価を表示", "Show AI Evaluation")}
+          {tl`AI評価を表示`}
         </Button>
       </div>
     )
@@ -362,16 +356,10 @@ export function AiEvaluationDisplay(props: Props) {
           <TriangleAlert className="size-5 shrink-0 text-amber-500" />
           <div className="min-w-0 flex-1">
             <p className="font-medium text-sm">
-              {t(
-                "この作品はAI評価できませんでした",
-                "This work could not be evaluated",
-              )}
+              {tl`この作品はAI評価できませんでした`}
             </p>
             <p className="text-muted-foreground text-xs">
-              {t(
-                "何度か試しましたが、AIが評価を返しませんでした。内容によっては評価できないことがあります。",
-                "We tried several times, but the AI did not return an evaluation. Some content cannot be evaluated.",
-              )}
+              {tl`何度か試しましたが、AIが評価を返しませんでした。内容によっては評価できないことがあります。`}
             </p>
           </div>
           <AiEvaluationRetryButton
@@ -391,14 +379,9 @@ export function AiEvaluationDisplay(props: Props) {
         <div className="flex w-full max-w-2xl items-center gap-3 rounded-2xl border border-dashed p-4">
           <EyeOff className="size-5 shrink-0 text-muted-foreground" />
           <div>
-            <p className="font-medium text-sm">
-              {t("AI評価は非公開設定です", "AI evaluation is set to private")}
-            </p>
+            <p className="font-medium text-sm">{tl`AI評価は非公開設定です`}</p>
             <p className="text-muted-foreground text-xs">
-              {t(
-                "他のユーザーには表示されません",
-                "Not visible to other users",
-              )}
+              {tl`他のユーザーには表示されません`}
             </p>
           </div>
         </div>
@@ -409,14 +392,9 @@ export function AiEvaluationDisplay(props: Props) {
       <div className="flex w-full max-w-2xl items-center gap-3 rounded-2xl border border-dashed p-4">
         <Loader2 className="size-5 shrink-0 animate-spin text-primary" />
         <div>
-          <p className="font-medium text-sm">
-            {t("AI評価を生成中です", "AI evaluation is being generated")}
-          </p>
+          <p className="font-medium text-sm">{tl`AI評価を生成中です`}</p>
           <p className="text-muted-foreground text-xs">
-            {t(
-              "混み合っているときは数分かかることがあります。できあがるとここに表示します",
-              "This can take a few minutes when busy. It will appear here when ready.",
-            )}
+            {tl`混み合っているときは数分かかることがあります。できあがるとここに表示します`}
           </p>
         </div>
       </div>
@@ -426,28 +404,28 @@ export function AiEvaluationDisplay(props: Props) {
   const qualityScores = [
     {
       key: "composition",
-      label: t("構図", "Composition"),
+      label: tl`構図`,
       score: evaluation.compositionScore,
     },
-    { key: "color", label: t("色彩", "Color"), score: evaluation.colorScore },
+    { key: "color", label: tl`色彩`, score: evaluation.colorScore },
     {
       key: "detail",
-      label: t("細部", "Detail"),
+      label: tl`細部`,
       score: evaluation.detailScore,
     },
     {
       key: "beauty",
-      label: t("美しさ", "Beauty"),
+      label: tl`美しさ`,
       score: evaluation.beautyScore,
     },
     {
       key: "originality",
-      label: t("独創性", "Originality"),
+      label: tl`独創性`,
       score: evaluation.originalityScore,
     },
     {
       key: "consistency",
-      label: t("一貫性", "Consistency"),
+      label: tl`一貫性`,
       score: evaluation.consistencyScore,
     },
   ].flatMap((item) =>
@@ -456,12 +434,12 @@ export function AiEvaluationDisplay(props: Props) {
   const styleScores = [
     {
       key: "cuteness",
-      label: t("可愛さ", "Cuteness"),
+      label: tl`可愛さ`,
       score: evaluation.cutenessScore,
     },
     {
       key: "coolness",
-      label: t("かっこよさ", "Coolness"),
+      label: tl`かっこよさ`,
       score: evaluation.coolnessScore,
     },
   ].flatMap((item) =>
@@ -483,7 +461,7 @@ export function AiEvaluationDisplay(props: Props) {
 
   return (
     <section
-      aria-label={t("AI評価", "AI evaluation")}
+      aria-label={tl`AI評価`}
       className="relative w-full max-w-2xl rounded-2xl border bg-card p-4"
     >
       <button
@@ -494,7 +472,7 @@ export function AiEvaluationDisplay(props: Props) {
         }}
         data-testid="ai-evaluation-close-button"
         className="absolute top-2 right-2 flex size-7 items-center justify-center rounded-full text-muted-foreground transition-colors hover:bg-muted hover:text-foreground"
-        aria-label={t("AI評価を閉じる", "Close AI evaluation")}
+        aria-label={tl`AI評価を閉じる`}
       >
         <X className="size-4" />
       </button>
@@ -516,7 +494,7 @@ export function AiEvaluationDisplay(props: Props) {
         <div className="min-w-0 space-y-1">
           <p className="flex items-center gap-1.5 text-muted-foreground text-xs">
             <Sparkles className="size-3.5" />
-            {t("AI評価", "AI evaluation")}
+            {tl`AI評価`}
           </p>
           {band && (
             <p className={cn("font-bold text-base leading-tight", band.text)}>
@@ -558,9 +536,7 @@ export function AiEvaluationDisplay(props: Props) {
             ) : (
               <ChevronDown className="size-3.5" />
             )}
-            {isExpanded
-              ? t("項目ごとの点を閉じる", "Hide scores")
-              : t("項目ごとの点を見る", "View scores")}
+            {isExpanded ? tl`項目ごとの点を閉じる` : tl`項目ごとの点を見る`}
           </button>
 
           {isExpanded && (
@@ -578,10 +554,7 @@ export function AiEvaluationDisplay(props: Props) {
                 {styleScores.length > 0 && (
                   <div className="space-y-1.5 border-t pt-3">
                     <p className="text-[11px] text-muted-foreground">
-                      {t(
-                        "作風の傾向（高いほど良いわけではありません）",
-                        "Style tendency (higher is not necessarily better)",
-                      )}
+                      {tl`作風の傾向（高いほど良いわけではありません）`}
                     </p>
                     {styleScores.map((item) => (
                       <ScoreBar
@@ -609,10 +582,7 @@ export function AiEvaluationDisplay(props: Props) {
                 />
               </div>
               <p className="text-[11px] text-muted-foreground sm:col-span-2">
-                {t(
-                  "AIが画像から判断した目安で、作品の価値を決めるものではありません。",
-                  "A rough guide from the AI based on the image. It does not determine the value of the work.",
-                )}
+                {tl`AIが画像から判断した目安で、作品の価値を決めるものではありません。`}
               </p>
             </div>
           )}

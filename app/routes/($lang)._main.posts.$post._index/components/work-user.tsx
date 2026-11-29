@@ -1,3 +1,4 @@
+import { useLingui } from "@lingui/react/macro"
 import { useQuery } from "@apollo/client/index"
 import { graphql } from "gql.tada"
 import { useContext, useRef, useState } from "react"
@@ -37,6 +38,7 @@ export function WorkUser(props: Props) {
   const hasViewerSession = hasViewerRequestSession()
 
   const t = useTranslation()
+  const { t: tl } = useLingui()
   const { data = null } = useQuery(userQuery, {
     skip: appContext.isLoading || appContext.userId === null,
     variables: {
@@ -97,12 +99,12 @@ export function WorkUser(props: Props) {
             <span className="font-bold text-foreground tabular-nums">
               {Math.max(0, props.userFollowersCount + followersCountDelta)}
             </span>{" "}
-            {t("フォロワー", "Followers")}
+            {tl`フォロワー`}
             <span className="mx-1.5">·</span>
             <span className="font-bold text-foreground tabular-nums">
               {props.userWorksCount}
             </span>{" "}
-            {t("投稿", "Posts")}
+            {tl({ message: `投稿`, context: "Posts" })}
           </p>
         </div>
       </Link>
@@ -123,7 +125,7 @@ export function WorkUser(props: Props) {
             targetUserIconUrl={props.userIconImageURL}
             variant="profile"
             showRewardNote={props.showSupportRewardNote ?? true}
-            triggerLabel={t("作者を推す", "Support creator")}
+            triggerLabel={tl`作者を推す`}
             triggerClassName="h-10 w-full px-3 text-sm"
           />
         )}

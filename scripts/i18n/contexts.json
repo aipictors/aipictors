@@ -1,0 +1,1061 @@
+{
+  "/help のガイド": {
+    "default": "Guide on /help",
+    "others": ["Help guide"]
+  },
+  "11月21日": {
+    "default": "Nov 21",
+    "others": ["November 21"]
+  },
+  "1位": {
+    "default": "1st Place",
+    "others": ["#1"]
+  },
+  "AIイラスト": {
+    "default": "AI illustration",
+    "others": ["AI illustrations", "AIIllust"]
+  },
+  "AIフォト": {
+    "default": "AI photo",
+    "others": ["AI photos"]
+  },
+  "AI評価": {
+    "default": "AI evaluation",
+    "others": ["AI grading", "AI rated"]
+  },
+  "STANDARD以上": {
+    "default": "STANDARD+",
+    "others": ["super fast generation"]
+  },
+  "{0} まで": {
+    "default": "Until {0}",
+    "others": ["until {0} (JST)"]
+  },
+  "{0} 位": {
+    "default": "#{0}",
+    "others": ["Rank {0}"]
+  },
+  "{0}件": {
+    "default": "{0}",
+    "others": ["{0} posts", "{0} results", "{0} stickers", "{0} works"]
+  },
+  "{0}枚": {
+    "default": "{0}",
+    "others": ["{0} images"]
+  },
+  "{TRIAL_DAYS}日間無料で続ける": {
+    "default": "Continue — {TRIAL_DAYS} days free",
+    "others": ["Keep creating — {TRIAL_DAYS} days free"]
+  },
+  "「{0}」の検索結果": {
+    "default": "Results for \"{0}\"",
+    "others": ["Results for “{0}”"]
+  },
+  "いいね": {
+    "default": "Like",
+    "others": ["Likes", "likes"]
+  },
+  "いつでも解約できます": {
+    "default": "Cancel anytime",
+    "others": ["Cancel anytime · charged in JPY"]
+  },
+  "いまは受け付けを止めています": {
+    "default": "Creator rewards are currently paused",
+    "others": ["Currently unavailable"]
+  },
+  "おすすめ": {
+    "default": "Recommended",
+    "others": ["For you", "Our pick"]
+  },
+  "おすすめのクリエイター": {
+    "default": "Suggested creators",
+    "others": ["Creators you might like"]
+  },
+  "おすすめのタグ": {
+    "default": "Recommended tags",
+    "others": ["Suggested tags"]
+  },
+  "お問い合わせ": {
+    "default": "Contact",
+    "others": ["Contact Us", "Contact support", "Contact us"]
+  },
+  "お気に入り": {
+    "default": "Favorite",
+    "others": ["Favorites"]
+  },
+  "お気に入りタグ": {
+    "default": "Favorite tags",
+    "others": ["Followed Tags"]
+  },
+  "お気に入りタグの管理": {
+    "default": "Manage favorite tags",
+    "others": ["Favorite tags"]
+  },
+  "お気に入り登録": {
+    "default": "Follow",
+    "others": ["Add favorite"]
+  },
+  "お気に入り解除": {
+    "default": "Remove favorite",
+    "others": ["Unfollow"]
+  },
+  "お知らせのみ": {
+    "default": "Info",
+    "others": ["Info only"]
+  },
+  "お題を立てる": {
+    "default": "Host a theme",
+    "others": ["Host this theme"]
+  },
+  "きつね, 美しいねこ　など": {
+    "default": "Please enter the elements you want to generate in keywords",
+    "others": [
+      "Please enter the illustration you want to generate in words. Example: cute girl"
+    ]
+  },
+  "しおり": {
+    "default": "Bookmark",
+    "others": ["Bookmarks"]
+  },
+  "すべて見る": {
+    "default": "See all",
+    "others": ["All", "View all"]
+  },
+  "その他": {
+    "default": "More",
+    "others": ["Other", "Others"]
+  },
+  "その他の操作": {
+    "default": "More actions",
+    "others": ["More"]
+  },
+  "つくりたい画像": {
+    "default": "Prompts",
+    "others": ["Text For Generation"]
+  },
+  "なし": {
+    "default": "No",
+    "others": ["None"]
+  },
+  "ひとこと": {
+    "default": "Add a note",
+    "others": ["Note"]
+  },
+  "みんなのモデル": {
+    "default": "Community",
+    "others": ["Community models"]
+  },
+  "もうすぐ": {
+    "default": "Coming soon",
+    "others": ["Soon"]
+  },
+  "もう一度読み込む": {
+    "default": "Retry",
+    "others": ["Reload", "Try again"]
+  },
+  "もっと見る": {
+    "default": "Show more",
+    "others": [
+      "All recommended",
+      "Load more",
+      "See all",
+      "See more",
+      "View More",
+      "View more"
+    ]
+  },
+  "やめる": {
+    "default": "Cancel",
+    "others": ["Never mind"]
+  },
+  "やり直す": {
+    "default": "Redo",
+    "others": ["Retry"]
+  },
+  "よくある質問": {
+    "default": "FAQ",
+    "others": [
+      "Frequently Asked Questions",
+      "Frequently asked questions",
+      "Questions, answered",
+      "Top questions"
+    ]
+  },
+  "イベント概要": {
+    "default": "About this event",
+    "others": ["Event Overview"]
+  },
+  "イラスト": {
+    "default": "Illustration",
+    "others": ["Images"]
+  },
+  "キャラクター": {
+    "default": "Character",
+    "others": ["Characters"]
+  },
+  "キャンセル": {
+    "default": "Cancel",
+    "others": ["Go back"]
+  },
+  "キーワード": {
+    "default": "Keyword",
+    "others": ["Keywords"]
+  },
+  "キーワードから選ぶ": {
+    "default": "Select from keywords",
+    "others": ["Pick keywords"]
+  },
+  "コイン": {
+    "default": "Coins",
+    "others": ["coins"]
+  },
+  "コメント": {
+    "default": "Comments",
+    "others": ["Comment", "Replies", "comments"]
+  },
+  "コメント数": {
+    "default": "Comments",
+    "others": ["Most Comments"]
+  },
+  "コメント順": {
+    "default": "Comments Count",
+    "others": ["Most comments"]
+  },
+  "コラム": {
+    "default": "Columns",
+    "others": ["Column"]
+  },
+  "コレクション": {
+    "default": "Collections",
+    "others": ["Collection"]
+  },
+  "サポート": {
+    "default": "Support",
+    "others": ["support"]
+  },
+  "スタンプ": {
+    "default": "Sticker",
+    "others": ["Stickers"]
+  },
+  "スタンプを削除しますか？": {
+    "default": "Delete this sticker?",
+    "others": ["Do you want to delete this stamp?"]
+  },
+  "スペシャル枠ガチャ": {
+    "default": "Special frame gacha",
+    "others": ["Special Frame Gacha"]
+  },
+  "セミリアル": {
+    "default": "Semi-real",
+    "others": ["SemiReal"]
+  },
+  "タイトルなし": {
+    "default": "Untitled",
+    "others": ["Untitled post"]
+  },
+  "タイトルを入力してください": {
+    "default": "Please enter a title",
+    "others": ["Enter a title", "Enter title"]
+  },
+  "タグ": {
+    "default": "Tags",
+    "others": ["Tag"]
+  },
+  "タグ一覧": {
+    "default": "All tags",
+    "others": ["Tags"]
+  },
+  "タグ候補": {
+    "default": "Tag Suggestions",
+    "others": ["Tags"]
+  },
+  "チャットで問い合わせる": {
+    "default": "Contact via Chat",
+    "others": ["Open chat support"]
+  },
+  "テーマ": {
+    "default": "Theme",
+    "others": ["Themes", "theme"]
+  },
+  "ネガティブプロンプト": {
+    "default": "Negative prompt",
+    "others": ["Negative Prompt", "Negative Prompts"]
+  },
+  "ピックアップ": {
+    "default": "Pickup",
+    "others": ["Pickups"]
+  },
+  "フォロー": {
+    "default": "Follow",
+    "others": ["Follows", "New followers"]
+  },
+  "フリーコイン": {
+    "default": "Free coins",
+    "others": ["Free Coins", "free coins"]
+  },
+  "ブックマーク": {
+    "default": "Bookmarks",
+    "others": ["Bookmark", "Bookmarked"]
+  },
+  "プラン": {
+    "default": "Plan",
+    "others": ["Plans"]
+  },
+  "プランを編集": {
+    "default": "Edit plan",
+    "others": ["Edit plans"]
+  },
+  "プランを選び直す": {
+    "default": "Back to plans",
+    "others": ["Choose a plan again"]
+  },
+  "プランを選ぶ": {
+    "default": "Choose a plan",
+    "others": ["Choose your plan"]
+  },
+  "プラン一覧": {
+    "default": "Plans",
+    "others": ["All plans"]
+  },
+  "プレミアムコイン": {
+    "default": "Premium coins",
+    "others": ["Premium Coins"]
+  },
+  "プロフィールを見る": {
+    "default": "View profile",
+    "others": ["See her profile"]
+  },
+  "プロンプト": {
+    "default": "Prompt",
+    "others": ["Prompts"]
+  },
+  "プロンプトあり": {
+    "default": "With prompt",
+    "others": ["Has Prompt"]
+  },
+  "ヘッダー画像": {
+    "default": "Header Image",
+    "others": ["Header image"]
+  },
+  "ページ": {
+    "default": "Page",
+    "others": ["", "Pages"]
+  },
+  "ページ遷移すると変更が消えますが問題無いですか？": {
+    "default": "Are you sure you want to leave this page? Your changes will be lost.",
+    "others": ["Are you sure to leave this page? Changes may be lost."]
+  },
+  "モデル": {
+    "default": "Model",
+    "others": ["Models"]
+  },
+  "モデルを選ぶ": {
+    "default": "Choose a model",
+    "others": ["Pick a model"]
+  },
+  "モデル一覧": {
+    "default": "Models",
+    "others": ["All models", "Model List"]
+  },
+  "ユーザID": {
+    "default": "User ID",
+    "others": ["User Id"]
+  },
+  "ユーザー": {
+    "default": "User",
+    "others": ["Users"]
+  },
+  "ユーザー企画": {
+    "default": "User events",
+    "others": ["User event"]
+  },
+  "ライトで続ける": {
+    "default": "Continue with Lite",
+    "others": ["Keep creating with Lite"]
+  },
+  "ライトプラン": {
+    "default": "LITE plan",
+    "others": ["Lite plan"]
+  },
+  "ランキング": {
+    "default": "Rankings",
+    "others": ["Ranking"]
+  },
+  "ランキングあり": {
+    "default": "Ranking enabled",
+    "others": ["Enable ranking", "Ranking"]
+  },
+  "リクエストする": {
+    "default": "New request",
+    "others": ["Request"]
+  },
+  "リクエストの実績": {
+    "default": "Request work",
+    "others": ["Request works"]
+  },
+  "ログイン": {
+    "default": "Log in",
+    "others": ["Login"]
+  },
+  "ログインが必要です": {
+    "default": "Login required",
+    "others": ["Please log in."]
+  },
+  "ログインして提案する": {
+    "default": "Log in to submit",
+    "others": ["Sign in to propose"]
+  },
+  "ログインするといいねできます": {
+    "default": "Log in to like",
+    "others": ["Sign in to like"]
+  },
+  "ロビーへ": {
+    "default": "Go to the lobby",
+    "others": ["Go to lobby"]
+  },
+  "・": {
+    "default": " · ",
+    "others": [", "]
+  },
+  "一時停止する": {
+    "default": "Pause",
+    "others": ["Pause my account"]
+  },
+  "一覧に戻る": {
+    "default": "Back",
+    "others": ["Back to list"]
+  },
+  "並び順": {
+    "default": "Sort",
+    "others": ["Sort Order", "Sort by", "Sort order"]
+  },
+  "予約投稿": {
+    "default": "Scheduled Post",
+    "others": ["Scheduled"]
+  },
+  "人": {
+    "default": "",
+    "others": [" people", "people"]
+  },
+  "人気": {
+    "default": "Popular",
+    "others": ["Most Liked"]
+  },
+  "人気の作品": {
+    "default": "Popular",
+    "others": ["Popular works"]
+  },
+  "人気順": {
+    "default": "Popular",
+    "others": ["Most liked"]
+  },
+  "今日のお題": {
+    "default": "Today's theme",
+    "others": ["Daily themes"]
+  },
+  "今日まで": {
+    "default": "Ends today",
+    "others": ["Today"]
+  },
+  "件": {
+    "default": "",
+    "others": [" series", "requests"]
+  },
+  "企画・コンテスト一覧": {
+    "default": "All events & contests",
+    "others": ["Official events"]
+  },
+  "作品": {
+    "default": "Works",
+    "others": ["", " works", "Entries", "Work", "works"]
+  },
+  "作品が見つかりませんでした": {
+    "default": "No artworks found",
+    "others": ["No works found"]
+  },
+  "作品を投稿": {
+    "default": "Post a work",
+    "others": ["Post your work", "Post your works"]
+  },
+  "作品を探す": {
+    "default": "Explore works",
+    "others": ["Find works"]
+  },
+  "作品を見に行く": {
+    "default": "Browse posts",
+    "others": ["Explore works"]
+  },
+  "作品を見る": {
+    "default": "View work",
+    "others": ["View"]
+  },
+  "作品を選ぶ": {
+    "default": "Choose works",
+    "others": ["Select works"]
+  },
+  "作品検索": {
+    "default": "Search posts",
+    "others": ["Search", "Search Works"]
+  },
+  "作成日": {
+    "default": "Created",
+    "others": ["Created At"]
+  },
+  "依頼の管理": {
+    "default": "My requests",
+    "others": ["Manage requests"]
+  },
+  "保存しました": {
+    "default": "Settings saved",
+    "others": ["Saved"]
+  },
+  "保存できませんでした": {
+    "default": "Could not save",
+    "others": ["Failed to save"]
+  },
+  "全年齢": {
+    "default": "All ages",
+    "others": ["All Ages", "G"]
+  },
+  "公開": {
+    "default": "Public",
+    "others": ["Publish"]
+  },
+  "再読み込み": {
+    "default": "Retry",
+    "others": ["Reload"]
+  },
+  "出した依頼": {
+    "default": "Sent",
+    "others": ["Sent request"]
+  },
+  "初期表示は非表示になります。クリックで表示されます。": {
+    "default": "You can check new works with this tag in your timeline",
+    "others": ["Initially hidden from view. Click to display."]
+  },
+  "利用規約": {
+    "default": "Terms of Service",
+    "others": ["Terms", "Terms of Use", "Terns"]
+  },
+  "前のページ": {
+    "default": "Previous",
+    "others": ["Previous page"]
+  },
+  "前の画像": {
+    "default": "Previous image",
+    "others": ["Previous"]
+  },
+  "前へ": {
+    "default": "Prev",
+    "others": ["Move earlier", "Previous"]
+  },
+  "前後の作品": {
+    "default": "Next and Previous Works",
+    "others": ["Previous and next works"]
+  },
+  "動画": {
+    "default": "Videos",
+    "others": ["Video"]
+  },
+  "匿名のユーザー": {
+    "default": "Someone",
+    "others": ["Anonymous"]
+  },
+  "参加お題": {
+    "default": "Theme",
+    "others": ["participation theme"]
+  },
+  "参加者": {
+    "default": "Participants",
+    "others": ["Creators"]
+  },
+  "参考": {
+    "default": "Ref",
+    "others": ["Reference"]
+  },
+  "取り消し": {
+    "default": "Canceled",
+    "others": ["Reversed", "reversed"]
+  },
+  "受けた依頼": {
+    "default": "Received",
+    "others": ["Received request"]
+  },
+  "受付": {
+    "default": "Accepting",
+    "others": ["Slots"]
+  },
+  "受付上限に達しています": {
+    "default": "Fully booked",
+    "others": ["No slots available"]
+  },
+  "受付中": {
+    "default": "Accepting",
+    "others": ["Open"]
+  },
+  "受付停止中": {
+    "default": "Not accepting",
+    "others": ["Not accepting requests"]
+  },
+  "口座を登録する": {
+    "default": "Add bank account",
+    "others": ["Register account"]
+  },
+  "同時に生成できる数": {
+    "default": "Generations at once",
+    "others": ["Generations running at once"]
+  },
+  "呪文まとめ": {
+    "default": "Prompt collections",
+    "others": ["Prompts"]
+  },
+  "回": {
+    "default": "times",
+    "others": ["", " times"]
+  },
+  "土": {
+    "default": "S",
+    "others": ["Sat"]
+  },
+  "基本情報": {
+    "default": "Basic Info",
+    "others": ["Basic Information", "Basic details"]
+  },
+  "報酬": {
+    "default": "Reward",
+    "others": ["Rewards"]
+  },
+  "変更する": {
+    "default": "Change",
+    "others": ["Switch"]
+  },
+  "変更できませんでした": {
+    "default": "Could not update",
+    "others": ["Couldn't change the frame"]
+  },
+  "好きなもの": {
+    "default": "Favorites",
+    "others": ["Loves"]
+  },
+  "実績": {
+    "default": "Achievements",
+    "others": ["Stats"]
+  },
+  "実績カードをシェア": {
+    "default": "Share achievement card",
+    "others": [
+      "Share my achievement card",
+      "Share my card",
+      "Share your achievement card"
+    ]
+  },
+  "宣伝作品": {
+    "default": "Advertising Work",
+    "others": ["Promoted", "Promotional work"]
+  },
+  "対象年齢": {
+    "default": "target age",
+    "others": ["Age Rating"]
+  },
+  "小説": {
+    "default": "Novel",
+    "others": ["Novels"]
+  },
+  "年齢区分": {
+    "default": "Age rating",
+    "others": ["Age ratings", "Rating"]
+  },
+  "広告": {
+    "default": "Ad",
+    "others": ["Advertisement"]
+  },
+  "広告の非表示": {
+    "default": "Ad-free",
+    "others": ["No ads"]
+  },
+  "広告の非表示・認証マーク": {
+    "default": "No ads, plus a verified badge",
+    "others": ["No ads, verified badge"]
+  },
+  "応援コイン受け取り": {
+    "default": "Received Support Coins",
+    "others": ["Received support coins"]
+  },
+  "扉": {
+    "default": "Title page",
+    "others": ["Title"]
+  },
+  "投稿": {
+    "default": "Post",
+    "others": ["Posts"]
+  },
+  "招待特典": {
+    "default": "Invite bonus",
+    "others": ["Invite program"]
+  },
+  "拡大": {
+    "default": "Zoom in",
+    "others": ["Zoom"]
+  },
+  "振込済み": {
+    "default": "Paid",
+    "others": ["paid"]
+  },
+  "挿絵": {
+    "default": "Illustration",
+    "others": ["Image"]
+  },
+  "採用": {
+    "default": "Adopted",
+    "others": ["Picked"]
+  },
+  "推し・貢献度ランキング": {
+    "default": "Support & Contribution Rankings",
+    "others": ["Support rankings"]
+  },
+  "新着": {
+    "default": "New",
+    "others": ["Latest", "Newest"]
+  },
+  "新着を見る": {
+    "default": "See latest",
+    "others": ["See new works"]
+  },
+  "新着順": {
+    "default": "Newest",
+    "others": ["Latest"]
+  },
+  "日": {
+    "default": "d",
+    "others": ["S", "Sun", "days"]
+  },
+  "日付を選ぶ": {
+    "default": "Choose a date",
+    "others": ["Pick a date"]
+  },
+  "日本語": {
+    "default": "日本語",
+    "others": ["Japanese"]
+  },
+  "日本語で生成": {
+    "default": "Generate in English",
+    "others": ["Japanese"]
+  },
+  "更新": {
+    "default": "Refresh",
+    "others": ["Update"]
+  },
+  "更新する": {
+    "default": "Save changes",
+    "others": ["Update"]
+  },
+  "更新できませんでした": {
+    "default": "Could not update",
+    "others": ["Failed to update event status"]
+  },
+  "最初のページへ": {
+    "default": "Go to the first page",
+    "others": ["Back to first page"]
+  },
+  "月": {
+    "default": "M",
+    "others": ["Mon"]
+  },
+  "月額（税込）": {
+    "default": "Monthly (tax incl.)",
+    "others": ["Monthly price"]
+  },
+  "有料リクエスト": {
+    "default": "Paid request",
+    "others": ["Paid requests"]
+  },
+  "木": {
+    "default": "T",
+    "others": ["Thu"]
+  },
+  "本のように読む": {
+    "default": "Book reader",
+    "others": ["Read like a book"]
+  },
+  "本当にこの作品を削除しますか？": {
+    "default": "Are you sure you want to delete this item?",
+    "others": ["Are you sure you want to delete this post?"]
+  },
+  "条件をクリア": {
+    "default": "Clear",
+    "others": ["Clear filters"]
+  },
+  "枚": {
+    "default": " items",
+    "others": ["", " images", "images", "pieces"]
+  },
+  "枚数": {
+    "default": "Amount",
+    "others": ["Images"]
+  },
+  "横": {
+    "default": "Landscape",
+    "others": ["Sideways"]
+  },
+  "次のページ": {
+    "default": "Next",
+    "others": ["Next page"]
+  },
+  "次の画像": {
+    "default": "Next image",
+    "others": ["Next"]
+  },
+  "水": {
+    "default": "W",
+    "others": ["Wed"]
+  },
+  "決定": {
+    "default": "Apply",
+    "others": ["Confirm", "Decided", "Set"]
+  },
+  "消す": {
+    "default": "Clear",
+    "others": ["Delete", "Erase"]
+  },
+  "火": {
+    "default": "T",
+    "others": ["Tue"]
+  },
+  "無料より先": {
+    "default": "Ahead of free",
+    "others": ["Before Free"]
+  },
+  "特定商取引法に基づく表記": {
+    "default": "Specified Commercial Transaction Act",
+    "others": ["Legal Notice", "Specified Commercial Transaction Act Details"]
+  },
+  "生成": {
+    "default": "Generate",
+    "others": ["Create"]
+  },
+  "生成情報": {
+    "default": "Generation Info",
+    "others": ["Generation Information"]
+  },
+  "生成機能について": {
+    "default": "About Image Generation",
+    "others": [
+      "About",
+      "About image generation",
+      "About the generator",
+      "How generation works"
+    ]
+  },
+  "画像": {
+    "default": "Images",
+    "others": ["Image"]
+  },
+  "画像から生成": {
+    "default": "Image-to-image",
+    "others": ["Generate from image"]
+  },
+  "画像の読み込みに失敗しました。別の画像でお試しください": {
+    "default": "Failed to load images. Please try again.",
+    "others": ["Failed to load the image. Please try a different file."]
+  },
+  "画像を追加": {
+    "default": "Add Image",
+    "others": ["Add image", "Add images"]
+  },
+  "画像を選んでください": {
+    "default": "Choose an image",
+    "others": ["Select images"]
+  },
+  "画像生成": {
+    "default": "Image generation",
+    "others": ["Generate"]
+  },
+  "画風": {
+    "default": "Art style",
+    "others": ["Style", "Styles"]
+  },
+  "登録した人（累計）": {
+    "default": "Members (total)",
+    "others": ["Total members"]
+  },
+  "確認": {
+    "default": "Confirm",
+    "others": ["Confirmation"]
+  },
+  "確認中": {
+    "default": "Checking",
+    "others": ["Under review"]
+  },
+  "移動": {
+    "default": "Go",
+    "others": ["Move"]
+  },
+  "納期": {
+    "default": "Due",
+    "others": ["Delivery"]
+  },
+  "納期 {0} 日": {
+    "default": "Delivery: {0} days",
+    "others": ["{0}-day delivery"]
+  },
+  "絞り込み": {
+    "default": "Filters",
+    "others": ["Filter"]
+  },
+  "表示": {
+    "default": "Show",
+    "others": ["Display", "Shown"]
+  },
+  "表示の切り替え": {
+    "default": "Change view",
+    "others": ["View"]
+  },
+  "表示件数": {
+    "default": "Items per page",
+    "others": ["Per page"]
+  },
+  "見る": {
+    "default": "See plans",
+    "others": ["View"]
+  },
+  "解除": {
+    "default": "Clear",
+    "others": ["Deselect", "Remove"]
+  },
+  "解除する": {
+    "default": "Unfollow",
+    "others": ["Unlink"]
+  },
+  "解除できませんでした": {
+    "default": "Could not unlink",
+    "others": ["Failed"]
+  },
+  "設定を復元しました": {
+    "default": "Restored settings",
+    "others": ["Settings restored"]
+  },
+  "詳しく見る": {
+    "default": "Learn more",
+    "others": ["See details"]
+  },
+  "詳細": {
+    "default": "Details",
+    "others": ["More"]
+  },
+  "詳細設定": {
+    "default": "Advanced",
+    "others": ["Advanced settings"]
+  },
+  "読み込み中…": {
+    "default": "Loading…",
+    "others": ["Loading..."]
+  },
+  "読み込めませんでした": {
+    "default": "Could not load",
+    "others": [
+      "Could not load notifications",
+      "Could not read the file",
+      "Failed to load"
+    ]
+  },
+  "返信": {
+    "default": "Reply",
+    "others": ["Replies"]
+  },
+  "返信する": {
+    "default": "Reply",
+    "others": ["Write a reply"]
+  },
+  "追加": {
+    "default": "Add",
+    "others": ["Added"]
+  },
+  "追加できませんでした": {
+    "default": "Could not add",
+    "others": ["Failed"]
+  },
+  "追加済み": {
+    "default": "Added",
+    "others": ["Already Added", "Already added"]
+  },
+  "退会する": {
+    "default": "Withdraw Account",
+    "others": ["Delete my account"]
+  },
+  "送信": {
+    "default": "Send",
+    "others": ["Submit", "Submitted"]
+  },
+  "通報の理由を書いてください": {
+    "default": "Please enter the reason for reporting",
+    "others": ["Why are you reporting this?"]
+  },
+  "通常": {
+    "default": "Normal",
+    "others": ["Standard", "Standard queue"]
+  },
+  "通常生成": {
+    "default": "Standard",
+    "others": ["Standard generation"]
+  },
+  "過去の名作": {
+    "default": "Past Masterpieces",
+    "others": ["Past masterpieces"]
+  },
+  "金": {
+    "default": "F",
+    "others": ["Fri"]
+  },
+  "閉じる": {
+    "default": "Close",
+    "others": ["Hide", "Show less"]
+  },
+  "開始": {
+    "default": "Started",
+    "others": ["Starts"]
+  },
+  "関連リンク": {
+    "default": "Related Link",
+    "others": ["Related Links", "related url"]
+  },
+  "閲覧": {
+    "default": "Views",
+    "others": ["views"]
+  },
+  "閲覧数": {
+    "default": "Views",
+    "others": ["Most viewed"]
+  },
+  "限定アイコン枠": {
+    "default": "Exclusive avatar frames",
+    "others": ["Exclusive frames"]
+  },
+  "隠し付き": {
+    "default": "Sensitive comment",
+    "others": ["Hidden"]
+  },
+  "非公開": {
+    "default": "Private",
+    "others": ["Hidden", "Hide", "Inactive"]
+  },
+  "非公開にしました": {
+    "default": "Hidden",
+    "others": ["Made private"]
+  },
+  "非公開にする": {
+    "default": "Hide",
+    "others": ["Make private"]
+  },
+  "非表示": {
+    "default": "Hide",
+    "others": ["Hidden"]
+  },
+  "項目": {
+    "default": "Item",
+    "others": ["Feature"]
+  },
+  "高解像度": {
+    "default": "High Resolution",
+    "others": ["High resolution", "High-res"]
+  }
+}

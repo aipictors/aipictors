@@ -1,10 +1,10 @@
+import { useLingui } from "@lingui/react/macro"
 import { type Tag, TagInput } from "~/components/tag/tag-input"
 import { Button } from "~/components/ui/button"
 import { useMutation } from "@apollo/client/index"
 import { graphql } from "gql.tada"
 import { Loader2Icon } from "lucide-react"
 import { toast } from "sonner"
-import { useTranslation } from "~/hooks/use-translation"
 
 type Props = {
   postId: string
@@ -16,7 +16,7 @@ type Props = {
 }
 
 export function WorkTagInput(props: Props) {
-  const t = useTranslation()
+  const { t } = useLingui()
 
   const [updateWorkTags, { loading: isUpdatingWorkTags }] = useMutation(
     updateWorkTagsMutation,
@@ -36,13 +36,13 @@ export function WorkTagInput(props: Props) {
     if (props.setIsOpenEdit) {
       props.setIsOpenEdit(false)
     }
-    toast(t("タグを保存しました", "Tags saved successfully"))
+    toast(t`タグを保存しました`)
   }
 
   return (
     <div className="flex flex-col items-center space-y-4">
       <TagInput
-        placeholder={t("追加するタグを入力", "Enter tags to add")}
+        placeholder={t`追加するタグを入力`}
         tags={props.tags}
         className="sm:min-w-[450px]"
         setTags={props.setTags}
@@ -51,7 +51,7 @@ export function WorkTagInput(props: Props) {
         {isUpdatingWorkTags ? (
           <Loader2Icon className="mr-2 size-4 animate-spin" />
         ) : (
-          t("保存", "Save")
+          t`保存`
         )}
       </Button>
     </div>

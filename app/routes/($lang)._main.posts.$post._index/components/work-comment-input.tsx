@@ -1,3 +1,4 @@
+import { useLingui } from "@lingui/react/macro"
 import { Button } from "~/components/ui/button"
 import { Checkbox } from "~/components/ui/checkbox"
 import { Loader2Icon, StampIcon } from "lucide-react"
@@ -13,7 +14,6 @@ import { WorkCommentFragment } from "~/routes/($lang)._main.posts.$post._index/c
 import { StickerDialog } from "~/routes/($lang)._main.posts.$post._index/components/sticker-dialog"
 import { UserAvatarWithFrame } from "~/components/user/user-avatar-with-frame"
 import { toIconImageUrl } from "~/utils/with-icon-url-fallback"
-import { useTranslation } from "~/hooks/use-translation"
 import { CrossPlatformTooltip } from "~/components/cross-platform-tooltip"
 import { getApolloErrorMessage } from "~/utils/get-apollo-error-message"
 
@@ -31,7 +31,7 @@ export function ReplyCommentInput(props: Props) {
   const { value: isOpen, setTrue: onOpen, setFalse: onClose } = useBoolean()
   const rootRef = useRef<HTMLDivElement | null>(null)
 
-  const t = useTranslation()
+  const { t } = useLingui()
 
   const [createReplyComment, { loading: isCreatingReplyComment }] = useMutation(
     createResponseCommentMutation,
@@ -150,19 +150,13 @@ export function ReplyCommentInput(props: Props) {
         }
       } else {
         throw new Error(
-          t(
-            "スタンプの送信に失敗しました。しばらくしてから再度お試しください。",
-            "Failed to send the sticker. Please try again later.",
-          ),
+          t`スタンプの送信に失敗しました。しばらくしてから再度お試しください。`,
         )
       }
     } catch (_e) {
       toast(
         getApolloErrorMessage(_e) ??
-          t(
-            "送信に失敗しました。しばらくしてから再度お試しください。",
-            "Failed to send. Please try again later.",
-          ),
+          t`送信に失敗しました。しばらくしてから再度お試しください。`,
       )
     }
   }
@@ -171,7 +165,7 @@ export function ReplyCommentInput(props: Props) {
     const inputComment = comment.trim()
 
     if (inputComment === "") {
-      toast(t("コメントを入力してください", "Please enter a comment"))
+      toast(t`コメントを入力してください`)
       return
     }
 
@@ -203,7 +197,7 @@ export function ReplyCommentInput(props: Props) {
               setComment(event.target.value)
             }}
             value={comment}
-            placeholder={t("返信する", "Write a reply")}
+            placeholder={t({ message: `返信する`, context: "Write a reply" })}
             disabled={!authContext.isLoggedIn || props.isWorkOwnerBlocked}
             autoFocus
             onKeyDown={(event) => {
@@ -233,7 +227,7 @@ export function ReplyCommentInput(props: Props) {
               variant={comment.trim().length > 0 ? "default" : "secondary"}
               onClick={onComment}
             >
-              {t("送信", "Send")}
+              {t`送信`}
             </Button>
           )}
         </div>
@@ -248,22 +242,16 @@ export function ReplyCommentInput(props: Props) {
           />
           <div className="flex items-center space-x-2">
             <label htmlFor="reply-sensitive-checkbox" className="text-xs">
-              {t("隠し付き", "Sensitive comment")}
+              {t`隠し付き`}
             </label>
             <CrossPlatformTooltip
-              text={t(
-                "初期表示は非表示になります。クリックで表示されます。",
-                "You can check new works with this tag in your timeline",
-              )}
+              text={t`初期表示は非表示になります。クリックで表示されます。`}
             />
           </div>
         </div>
         {props.isWorkOwnerBlocked && (
           <p className="pl-10 text-amber-600 text-xs">
-            {t(
-              "このユーザーをブロック中のため、コメントとスタンプは送信できません。",
-              "You cannot send comments or stickers because this user is blocked.",
-            )}
+            {t`このユーザーをブロック中のため、コメントとスタンプは送信できません。`}
           </p>
         )}
       </div>

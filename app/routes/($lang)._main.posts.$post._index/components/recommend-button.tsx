@@ -1,3 +1,4 @@
+import { useLingui } from "@lingui/react/macro"
 import { useContext, useEffect, useState } from "react"
 import { AuthContext } from "~/contexts/auth-context"
 import { Button } from "~/components/ui/button"
@@ -5,7 +6,6 @@ import { useMutation, useQuery } from "@apollo/client/index"
 import { toast } from "sonner"
 import { Loader2Icon } from "lucide-react"
 import { graphql } from "gql.tada"
-import { useTranslation } from "~/hooks/use-translation"
 
 type Props = {
   workId: string
@@ -14,7 +14,7 @@ type Props = {
 }
 
 export function RecommendButton(props: Props) {
-  const t = useTranslation()
+  const { t } = useLingui()
 
   const authContext = useContext(AuthContext)
 
@@ -106,7 +106,7 @@ export function RecommendButton(props: Props) {
           {isDeleting ? (
             <Loader2Icon className="size-4 animate-spin" />
           ) : (
-            <p className="font-bold">{t("推薦済み", "Recommended")}</p>
+            <p className="font-bold">{t`推薦済み`}</p>
           )}
         </Button>
       ) : (
@@ -118,7 +118,7 @@ export function RecommendButton(props: Props) {
           {isCreating ? (
             <Loader2Icon className="size-4 animate-spin" />
           ) : (
-            <p className="font-bold">{t("推薦", "Recommend")}</p>
+            <p className="font-bold">{t`推薦`}</p>
           )}
         </Button>
       )}

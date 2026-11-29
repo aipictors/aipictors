@@ -1,3 +1,4 @@
+import { useLingui } from "@lingui/react/macro"
 import type { Tag } from "~/components/tag/tag-input"
 import { Button } from "~/components/ui/button"
 import { useTranslation } from "~/hooks/use-translation"
@@ -19,6 +20,7 @@ type Props = {
 
 export function WorkArticleTags(props: Props) {
   const t = useTranslation()
+  const { t: tl } = useLingui()
 
   const [isOpenEdit, setIsOpenEdit] = React.useState(false)
 
@@ -53,7 +55,7 @@ export function WorkArticleTags(props: Props) {
             onClick={() => {
               setIsOpenEdit(!isOpenEdit)
             }}
-            aria-label={t("タグを編集", "Edit tags")}
+            aria-label={tl`タグを編集`}
             className="size-8"
             size={"icon"}
             variant={"ghost"}

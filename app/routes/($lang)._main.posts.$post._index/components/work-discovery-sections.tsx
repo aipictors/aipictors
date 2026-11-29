@@ -1,3 +1,4 @@
+import { useLingui } from "@lingui/react/macro"
 import { ChevronRightIcon } from "lucide-react"
 import { ResponsivePhotoWorksAlbum } from "~/components/responsive-photo-works-album"
 import { useTranslation } from "~/hooks/use-translation"
@@ -11,7 +12,7 @@ import type { WorkDiscovery } from "~/routes/($lang)._main.posts.$post._index/ut
  */
 
 function SectionHeader(props: { title: string; to?: string }) {
-  const t = useTranslation()
+  const { t } = useLingui()
   return (
     <div className="flex items-center justify-between gap-3">
       <h2 className="truncate font-bold text-base">{props.title}</h2>
@@ -20,7 +21,7 @@ function SectionHeader(props: { title: string; to?: string }) {
           to={props.to}
           className="flex shrink-0 items-center text-muted-foreground text-sm hover:text-foreground"
         >
-          {t("すべて見る", "See all")}
+          {t`すべて見る`}
           <ChevronRightIcon className="size-4" />
         </Link>
       )}
@@ -37,6 +38,7 @@ export function WorkDiscoverySections(props: {
   isSensitive?: boolean
 }) {
   const t = useTranslation()
+  const { t: tl } = useLingui()
   const { discovery } = props
   const pathPrefix = props.isSensitive ? "/r" : ""
   // 項目を足す前にキャッシュされた HTML（loader の値に新しい項目がない）でも落ちないように
@@ -64,7 +66,7 @@ export function WorkDiscoverySections(props: {
                     `#${discovery.tagName} のおすすめ`,
                     tagLabel ? `More #${tagLabel}` : "Recommended works",
                   )
-                : t("新着作品", "New works")
+                : tl`新着作品`
             }
             to={
               discovery.tagName
@@ -83,10 +85,7 @@ export function WorkDiscoverySections(props: {
       {discovery.awardWorks.length > 0 && discovery.awardDate && (
         <section className="space-y-3 border-t pt-6">
           <SectionHeader
-            title={t(
-              `デイリーランキング（${discovery.awardDate.month}/${discovery.awardDate.day}）`,
-              `Daily ranking (${discovery.awardDate.month}/${discovery.awardDate.day})`,
-            )}
+            title={tl`デイリーランキング（${discovery.awardDate.month}/${discovery.awardDate.day}）`}
             // R18 の日別ランキングのページはないので、全年齢のときだけ
             to={
               props.isSensitive
@@ -130,10 +129,7 @@ export function WorkDiscoverySections(props: {
       {discovery.modelName && modelWorks.length > 0 && (
         <section className="space-y-3 border-t pt-6">
           <SectionHeader
-            title={t(
-              `${discovery.modelName}のイラスト`,
-              `Made with ${discovery.modelName}`,
-            )}
+            title={tl`${discovery.modelName}のイラスト`}
             to={`${pathPrefix}/models/${encodeURIComponent(discovery.modelName)}`}
           />
           <ResponsivePhotoWorksAlbum
@@ -147,7 +143,7 @@ export function WorkDiscoverySections(props: {
       {newWorks.length > 0 && (
         <section className="space-y-3 border-t pt-6">
           <SectionHeader
-            title={t("新着イラスト", "New works")}
+            title={tl`新着イラスト`}
             // R18 の新着だけの一覧はないので、R18 は R18 のトップへ
             to={props.isSensitive ? "/r" : "/new-works"}
           />
@@ -161,10 +157,7 @@ export function WorkDiscoverySections(props: {
       )}
       {hotTags.length > 0 && (
         <section className="space-y-3 border-t pt-6">
-          <SectionHeader
-            title={t("人気のタグ", "Popular tags")}
-            to={`${pathPrefix}/tags`}
-          />
+          <SectionHeader title={tl`人気のタグ`} to={`${pathPrefix}/tags`} />
           <ul className="flex flex-wrap gap-2">
             {hotTags.map((tag, index) => {
               const label = t.tag(tag, discovery.hotTagEnNames?.[index])

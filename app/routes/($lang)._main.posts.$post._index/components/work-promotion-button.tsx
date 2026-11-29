@@ -1,3 +1,4 @@
+import { useLingui } from "@lingui/react/macro"
 import { useLazyQuery, useMutation } from "@apollo/client/index"
 import { graphql } from "gql.tada"
 import { Loader2Icon, MegaphoneIcon } from "lucide-react"
@@ -42,6 +43,7 @@ const toDateTimeText = (unixSeconds: number) =>
  */
 export function WorkPromotionButton(props: Props) {
   const t = useTranslation()
+  const { t: tl } = useLingui()
   const authContext = useContext(AuthContext)
   const [isOpen, setIsOpen] = useState(false)
   const [isCoinPurchaseOpen, setIsCoinPurchaseOpen] = useState(false)
@@ -66,10 +68,7 @@ export function WorkPromotionButton(props: Props) {
     workId: props.workId,
     activePromotions: data?.viewerActiveWorkPromotions ?? [],
   })
-  const slotLabel =
-    slot === "SENSITIVE"
-      ? t("R18 の枠", "R18 slot")
-      : t("全年齢の枠", "All-ages slot")
+  const slotLabel = slot === "SENSITIVE" ? tl`R18 の枠` : tl`全年齢の枠`
 
   const onPurchase = async () => {
     try {
@@ -90,7 +89,7 @@ export function WorkPromotionButton(props: Props) {
         setIsCoinPurchaseOpen(true)
         return
       }
-      toast(message || t("宣伝枠に出せませんでした", "Failed to promote"))
+      toast(message || tl`宣伝枠に出せませんでした`)
       void refetch()
     }
   }
@@ -100,54 +99,37 @@ export function WorkPromotionButton(props: Props) {
       <Button
         variant="secondary"
         className="space-x-2"
-        aria-label={t("宣伝する", "Promote")}
+        aria-label={tl`宣伝する`}
         onClick={() => {
           setIsOpen(true)
           void loadStatus()
         }}
       >
         <MegaphoneIcon width={16} />
-        <p>{t("宣伝する", "Promote")}</p>
+        <p>{tl`宣伝する`}</p>
       </Button>
       <Dialog open={isOpen} onOpenChange={setIsOpen}>
         <DialogContent className="max-w-md">
           <DialogHeader>
-            <DialogTitle>
-              {t("この作品を宣伝する", "Promote this work")}
-            </DialogTitle>
+            <DialogTitle>{tl`この作品を宣伝する`}</DialogTitle>
             <DialogDescription>
-              {t(
-                `プレミアムコイン ${priceCoins.toLocaleString()} 枚で、今から${days}日間この作品を宣伝枠に出せます。プランに入っていなくても使えます。`,
-                `Promote this work for ${days} days for ${priceCoins.toLocaleString()} premium coins. No plan needed.`,
-              )}
+              {tl`プレミアムコイン ${priceCoins.toLocaleString()} 枚で、今から${days}日間この作品を宣伝枠に出せます。プランに入っていなくても使えます。`}
             </DialogDescription>
           </DialogHeader>
           <ul className="list-disc space-y-1 pl-5 text-sm">
             <li>
-              {t(
-                "トップの「おすすめ作品」の一覧の先頭に、PR の印付きで表示されます",
-                "Shown first in Recommended works on the home page, with a PR mark",
-              )}
+              {tl`トップの「おすすめ作品」の一覧の先頭に、PR の印付きで表示されます`}
             </li>
             <li>
-              {t(
-                "作品ページに宣伝の帯と関連リンクへのボタン、一覧のサムネイルに PR のしるしが付きます",
-                "Your work page gets a promotion banner and link button, and thumbnails get a PR mark",
-              )}
+              {tl`作品ページに宣伝の帯と関連リンクへのボタン、一覧のサムネイルに PR のしるしが付きます`}
             </li>
             <li>
-              {t(
-                "宣伝できるのは全年齢と R18 でそれぞれ 1 作品ずつです。終わると次の作品を出せます",
-                "One work each for all-ages and R18 at a time. You can promote another when it ends",
-              )}
+              {tl`宣伝できるのは全年齢と R18 でそれぞれ 1 作品ずつです。終わると次の作品を出せます`}
             </li>
           </ul>
           <WorkPromotionBalance />
           <p className="text-muted-foreground text-xs">
-            {t(
-              "無料コインは使えません。一度出すと取り消せず、コインは戻りません。",
-              "Free coins can't be used. Once started, it can't be canceled or refunded.",
-            )}
+            {tl`無料コインは使えません。一度出すと取り消せず、コインは戻りません。`}
           </p>
           {loading ? (
             <div className="flex justify-center py-2">
@@ -155,17 +137,11 @@ export function WorkPromotionButton(props: Props) {
             </div>
           ) : state.kind === "THIS_WORK" ? (
             <p className="rounded-lg bg-muted p-3 text-sm">
-              {t(
-                `この作品は宣伝中です（${toDateTimeText(state.endsAt)} まで）`,
-                `This work is being promoted until ${toDateTimeText(state.endsAt)}`,
-              )}
+              {tl`この作品は宣伝中です（${toDateTimeText(state.endsAt)} まで）`}
             </p>
           ) : state.kind === "OTHER_WORK" ? (
             <p className="rounded-lg bg-muted p-3 text-sm">
-              {t(
-                `${slotLabel}は別の作品で使っています（${toDateTimeText(state.endsAt)} まで）。終わってから出せます`,
-                `Your ${slotLabel} is in use until ${toDateTimeText(state.endsAt)}`,
-              )}
+              {tl`${slotLabel}は別の作品で使っています（${toDateTimeText(state.endsAt)} まで）。終わってから出せます`}
             </p>
           ) : (
             <Button
@@ -178,10 +154,7 @@ export function WorkPromotionButton(props: Props) {
               ) : (
                 <>
                   <PremiumCoinIcon className="size-5" />
-                  {t(
-                    `${priceCoins.toLocaleString()}枚で${days}日間宣伝する`,
-                    `Promote for ${days} days (${priceCoins.toLocaleString()} coins)`,
-                  )}
+                  {tl`${priceCoins.toLocaleString()}枚で${days}日間宣伝する`}
                 </>
               )}
             </Button>
@@ -199,16 +172,13 @@ export function WorkPromotionButton(props: Props) {
 
 /** ダイアログを開いたときだけ残高を読む */
 function WorkPromotionBalance() {
-  const t = useTranslation()
+  const { t } = useLingui()
   const { balance } = useCoinBalance()
   if (balance === null) return null
   return (
     <p className="flex items-center gap-1 text-sm">
       <PremiumCoinIcon className="size-4" />
-      {t(
-        `プレミアムコインの残り ${balance.premiumCoinsBalance.toLocaleString()} 枚`,
-        `${balance.premiumCoinsBalance.toLocaleString()} premium coins left`,
-      )}
+      {t`プレミアムコインの残り ${balance.premiumCoinsBalance.toLocaleString()} 枚`}
     </p>
   )
 }

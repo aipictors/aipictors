@@ -1,3 +1,4 @@
+import { useLingui } from "@lingui/react/macro"
 import { useMutation, useQuery } from "@apollo/client/index"
 import { useLocation, useSearchParams } from "@remix-run/react"
 import type { FragmentOf } from "gql.tada"
@@ -60,6 +61,7 @@ export function useWorkCommentList(props: WorkCommentListProps) {
   const checkoutSessionId = searchParams.get("session_id")
 
   const t = useTranslation()
+  const { t: tl } = useLingui()
   const supportUserOnlyErrorText = useSupportUserOnlyErrorText()
 
   const appContext = useContext(AuthContext)
@@ -293,10 +295,7 @@ export function useWorkCommentList(props: WorkCommentListProps) {
 
         if (!res.data?.createWorkComment) {
           throw new Error(
-            t(
-              "スタンプの送信に失敗しました。しばらくしてから再度お試しください。",
-              "Failed to send the sticker. Please try again later.",
-            ),
+            tl`スタンプの送信に失敗しました。しばらくしてから再度お試しください。`,
           )
         }
 
@@ -321,10 +320,7 @@ export function useWorkCommentList(props: WorkCommentListProps) {
       }
       toast(
         errorMessage ??
-          t(
-            "送信に失敗しました。しばらくしてから再度お試しください。",
-            "Failed to send. Please try again later.",
-          ),
+          tl`送信に失敗しました。しばらくしてから再度お試しください。`,
       )
     }
   }
@@ -362,12 +358,7 @@ export function useWorkCommentList(props: WorkCommentListProps) {
       setLikedCommentIds(likedCommentIds.filter((id) => id !== commentId))
       setCanceledCommentIds([...canceledCommentIds, commentId])
     } catch (_e) {
-      toast(
-        t(
-          "いいねの取り消しに失敗しました。通信エラーが発生しています。",
-          "Failed to unlike. Please try again.",
-        ),
-      )
+      toast(tl`いいねの取り消しに失敗しました。通信エラーが発生しています。`)
     }
   }
 
@@ -379,7 +370,7 @@ export function useWorkCommentList(props: WorkCommentListProps) {
     const inputComment = comment.trim()
 
     if (inputComment === "") {
-      toast(t("コメントを入力してください", "Please enter a comment"))
+      toast(tl`コメントを入力してください`)
       return
     }
 

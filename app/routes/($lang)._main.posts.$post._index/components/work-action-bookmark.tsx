@@ -1,10 +1,10 @@
+import { useLingui } from "@lingui/react/macro"
 import { Button } from "~/components/ui/button"
 import { FolderIcon, Loader2Icon } from "lucide-react"
 import { useMutation } from "@apollo/client/index"
 import { toast } from "sonner"
 import { useContext, useEffect, useState } from "react"
 import { graphql } from "gql.tada"
-import { useTranslation } from "~/hooks/use-translation"
 import { AuthContext } from "~/contexts/auth-context"
 import { LoginDialogButton } from "~/components/login-dialog-button"
 
@@ -20,7 +20,7 @@ type Props = {
  */
 export function WorkActionBookmark(props: Props) {
   const [isBookmarked, setIsBookmarked] = useState(props.defaultBookmarked)
-  const t = useTranslation()
+  const { t } = useLingui()
   const authContext = useContext(AuthContext)
 
   const [createFolderWork, { loading: isCreatingFolderWork }] = useMutation(
@@ -46,17 +46,17 @@ export function WorkActionBookmark(props: Props) {
     try {
       if (next) {
         await createFolderWork({ variables: { input } })
-        toast(t("ブックマークに追加しました。", "Added to bookmarks."))
+        toast(t`ブックマークに追加しました。`)
       } else {
         await deleteFolderWork({ variables: { input } })
-        toast(t("ブックマークから削除しました。", "Removed from bookmarks."))
+        toast(t`ブックマークから削除しました。`)
       }
     } catch (error) {
       setIsBookmarked(!next)
       toast(
         error instanceof Error
           ? error.message
-          : t("ブックマークを変更できませんでした", "Could not update bookmarks"),
+          : t`ブックマークを変更できませんでした`,
       )
     }
   }
@@ -65,19 +65,14 @@ export function WorkActionBookmark(props: Props) {
     setIsBookmarked(props.defaultBookmarked)
   }, [props.defaultBookmarked])
 
-  const label = isBookmarked
-    ? t("ブックマークから削除", "Remove from bookmarks")
-    : t("ブックマークに追加", "Add to bookmarks")
+  const label = isBookmarked ? t`ブックマークから削除` : t`ブックマークに追加`
 
   if (authContext.isLoading || authContext.isNotLoggedIn) {
     return (
       <LoginDialogButton
-        label={t("ブックマーク", "Bookmark")}
+        label={t({ message: `ブックマーク`, context: "Bookmark" })}
         isLoading={authContext.isLoading}
-        description={t(
-          "ログインして、好きな作品をブックマークしましょう！",
-          "Log in to bookmark your favorite works!",
-        )}
+        description={t`ログインして、好きな作品をブックマークしましょう！`}
         triggerChildren={
           <div
             role="button"

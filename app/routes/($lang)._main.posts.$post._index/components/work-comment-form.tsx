@@ -1,3 +1,4 @@
+import { useLingui } from "@lingui/react/macro"
 import { useApolloClient } from "@apollo/client/index"
 import {
   EyeOffIcon,
@@ -8,7 +9,6 @@ import {
 import { AutoResizeTextarea } from "~/components/auto-resize-textarea"
 import { Button } from "~/components/ui/button"
 import { UserAvatarWithFrame } from "~/components/user/user-avatar-with-frame"
-import { useTranslation } from "~/hooks/use-translation"
 import { cn } from "~/lib/utils"
 import { prefetchViewerStickers } from "~/routes/($lang)._main.posts.$post._index/components/sticker-dialog"
 import type { WorkCommentListState } from "~/routes/($lang)._main.posts.$post._index/hooks/use-work-comment-list"
@@ -26,7 +26,7 @@ const toolButtonClassName =
 export function WorkCommentForm(
   props: WorkCommentListState & { isWorkOwnerBlocked?: boolean },
 ) {
-  const t = useTranslation()
+  const { t } = useLingui()
   const client = useApolloClient()
   const {
     appContext,
@@ -75,8 +75,8 @@ export function WorkCommentForm(
           value={comment}
           placeholder={
             authContext.isNotLoggedIn
-              ? t("ログインするとコメントできます", "Log in to comment")
-              : t("コメントする", "Add a comment")
+              ? t`ログインするとコメントできます`
+              : t`コメントする`
           }
           disabled={isDisabled}
           onKeyDown={(event) => {
@@ -90,10 +90,7 @@ export function WorkCommentForm(
         {isSensitive && (
           <p className="flex items-center gap-1 px-4 pb-1 text-[11px] text-amber-600 dark:text-amber-400">
             <EyeOffIcon className="size-3" />
-            {t(
-              "隠し付き：最初は伏せて表示され、押すと見えます",
-              "Hidden: shown collapsed until someone taps it",
-            )}
+            {t`隠し付き：最初は伏せて表示され、押すと見えます`}
           </p>
         )}
         <div className="flex items-center gap-1 px-2 py-1.5">
@@ -102,26 +99,21 @@ export function WorkCommentForm(
               type="button"
               disabled={isDisabled}
               className={toolButtonClassName}
-              aria-label={t("スタンプを選ぶ", "Choose a sticker")}
+              aria-label={t`スタンプを選ぶ`}
               onClick={onOpen}
               onPointerEnter={() => {
                 if (authContext.isLoggedIn) void prefetchViewerStickers(client)
               }}
             >
               <StampIcon className="size-4" />
-              <span className="hidden sm:inline">
-                {t("スタンプ", "Sticker")}
-              </span>
+              <span className="hidden sm:inline">{t`スタンプ`}</span>
             </button>
             <button
               type="button"
               disabled={isDisabled}
               aria-pressed={isSensitive}
-              aria-label={t("隠し付きにする", "Mark as hidden")}
-              title={t(
-                "最初は伏せて表示され、押すと見えるコメントにします",
-                "Show this comment collapsed until someone taps it",
-              )}
+              aria-label={t`隠し付きにする`}
+              title={t`最初は伏せて表示され、押すと見えるコメントにします`}
               className={cn(
                 toolButtonClassName,
                 isSensitive &&
@@ -131,14 +123,14 @@ export function WorkCommentForm(
             >
               <EyeOffIcon className="size-4" />
               <span className="hidden sm:inline">
-                {t("隠し付き", "Hidden")}
+                {t({ message: `隠し付き`, context: "Hidden" })}
               </span>
             </button>
           </div>
           <Button
             disabled={isDisabled || isCreatingWorkComment || !canSend}
             onClick={() => void onWorkComment()}
-            aria-label={t("送信", "Send")}
+            aria-label={t`送信`}
             className="h-9 shrink-0 gap-1.5 whitespace-nowrap rounded-full px-4 text-sm"
           >
             {isCreatingWorkComment ? (
@@ -146,7 +138,7 @@ export function WorkCommentForm(
             ) : (
               <>
                 <SendHorizontalIcon className="size-4" />
-                {t("送信", "Send")}
+                {t`送信`}
               </>
             )}
           </Button>

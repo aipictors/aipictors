@@ -1,17 +1,17 @@
 // copy-work-url.tsx
 
+import { useLingui } from "@lingui/react/macro"
 import { RiCheckLine, RiFileCopyLine } from "@remixicon/react"
 import { useEffect, useRef, useState } from "react"
 import { toast } from "sonner"
 import { Button } from "~/components/ui/button"
-import { useTranslation } from "~/hooks/use-translation"
 
 type Props = {
   currentUrl: string
 }
 
 export function CopyWorkUrlButton({ currentUrl }: Props) {
-  const t = useTranslation()
+  const { t } = useLingui()
   const [isCopied, setIsCopied] = useState(false)
   const timerRef = useRef<number | null>(null)
 
@@ -36,14 +36,9 @@ export function CopyWorkUrlButton({ currentUrl }: Props) {
         setIsCopied(false)
       }, 1500)
 
-      toast(
-        t(
-          "URLがクリップボードにコピーされました。",
-          "URL has been copied to clipboard.",
-        ),
-      )
+      toast(t`URLがクリップボードにコピーされました。`)
     } catch (err) {
-      toast(t("URLのコピーに失敗しました。", "Failed to copy URL."))
+      toast(t`URLのコピーに失敗しました。`)
       console.error(err)
     }
   }
@@ -56,7 +51,7 @@ export function CopyWorkUrlButton({ currentUrl }: Props) {
       aria-live="polite"
     >
       {isCopied ? <RiCheckLine /> : <RiFileCopyLine />}
-      {isCopied ? t("コピーしました", "Copied") : t("URLをコピー", "Copy URL")}
+      {isCopied ? t`コピーしました` : t`URLをコピー`}
     </Button>
   )
 }

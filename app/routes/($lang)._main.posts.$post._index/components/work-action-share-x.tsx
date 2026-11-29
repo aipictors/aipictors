@@ -1,8 +1,8 @@
+import { useLingui } from "@lingui/react/macro"
 import { Button } from "~/components/ui/button"
 import { Link } from "~/lib/app/locale-router"
 import { RiTwitterXLine } from "@remixicon/react"
 import { type HTMLProps, forwardRef } from "react"
-import { useTranslation } from "~/hooks/use-translation"
 
 interface XIntentProps extends HTMLProps<HTMLAnchorElement> {
   text?: string
@@ -28,7 +28,7 @@ export const XIntent = forwardRef<HTMLAnchorElement, XIntentProps>(
     },
     forwardedRef,
   ) => {
-    const t = useTranslation()
+    const { t } = useLingui()
     const _url = new URL("https://x.com/intent/tweet")
 
     if (text !== undefined) _url.searchParams.set("text", text)
@@ -51,7 +51,7 @@ export const XIntent = forwardRef<HTMLAnchorElement, XIntentProps>(
           {...intrinsicProps}
         >
           <RiTwitterXLine />
-          {label ?? t("Xで共有する", "Share on X")}
+          {label ?? t`Xで共有する`}
         </Link>
       </Button>
     )

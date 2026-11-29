@@ -1,3 +1,4 @@
+import { useLingui } from "@lingui/react/macro"
 import { gql, useMutation } from "@apollo/client/index"
 import { FlagIcon } from "lucide-react"
 import { useContext, useState } from "react"
@@ -22,7 +23,6 @@ import {
 } from "~/components/ui/select"
 import { Textarea } from "~/components/ui/textarea"
 import { AuthContext } from "~/contexts/auth-context"
-import { useTranslation } from "~/hooks/use-translation"
 import { cn } from "~/lib/utils"
 import { markCommentReported } from "~/routes/($lang)._main.posts.$post._index/hooks/use-reported-comment"
 
@@ -34,7 +34,7 @@ type Props = {
 
 export function CommentReportDialog(props: Props) {
   const authContext = useContext(AuthContext)
-  const t = useTranslation()
+  const { t } = useLingui()
   const [open, setOpen] = useState(false)
   const [reason, setReason] = useState("")
   const [details, setDetails] = useState("")
@@ -42,12 +42,12 @@ export function CommentReportDialog(props: Props) {
 
   const onReport = async () => {
     if (authContext.isNotLoggedIn) {
-      toast(t("ログインしてください", "Please log in"))
+      toast(t`ログインしてください`)
       return
     }
 
     if (reason.length === 0) {
-      toast(t("報告理由を選択してください", "Please select a reason"))
+      toast(t`報告理由を選択してください`)
       return
     }
 
@@ -64,10 +64,7 @@ export function CommentReportDialog(props: Props) {
 
       markCommentReported(props.commentId)
       toast(
-        t(
-          "コメントを報告しました。あなたの画面では非表示にしました。ご協力ありがとうございます。",
-          "The comment has been reported and hidden on your screen. Thank you.",
-        ),
+        t`コメントを報告しました。あなたの画面では非表示にしました。ご協力ありがとうございます。`,
       )
       setReason("")
       setDetails("")
@@ -89,52 +86,51 @@ export function CommentReportDialog(props: Props) {
             props.iconOnly ? "size-7 px-0" : undefined,
             props.buttonClassName,
           )}
-          aria-label={t("問題を報告", "Report")}
-          title={t("問題を報告", "Report")}
+          aria-label={t`問題を報告`}
+          title={t`問題を報告`}
         >
           <FlagIcon className={cn("size-3", !props.iconOnly && "mr-1")} />
-          {!props.iconOnly && t("問題を報告", "Report")}
+          {!props.iconOnly && t`問題を報告`}
         </Button>
       </DialogTrigger>
       <DialogContent>
         <DialogHeader>
-          <DialogTitle>{t("コメントを報告する", "Report comment")}</DialogTitle>
+          <DialogTitle>{t`コメントを報告する`}</DialogTitle>
         </DialogHeader>
         <Select value={reason} onValueChange={setReason}>
           <SelectTrigger>
-            <SelectValue placeholder={t("理由を選択", "Select a reason")} />
+            <SelectValue placeholder={t`理由を選択`} />
           </SelectTrigger>
           <SelectContent>
             <SelectGroup>
-              <SelectLabel>{t("理由", "Reason")}</SelectLabel>
+              <SelectLabel>{t`理由`}</SelectLabel>
               <SelectItem value="COMMERCIAL_CONTENT">
-                {t("宣伝・勧誘・スパム", "Spam or solicitation")}
+                {t`宣伝・勧誘・スパム`}
               </SelectItem>
               <SelectItem value="PRIVACY_VIOLATION">
-                {t("プライバシー侵害", "Privacy violation")}
+                {t`プライバシー侵害`}
               </SelectItem>
               <SelectItem value="EXCESSIVE_GORE">
-                {t("過度に暴力的・グロテスク", "Excessive violence or gore")}
+                {t`過度に暴力的・グロテスク`}
               </SelectItem>
               <SelectItem value="ILLEGAL_CONTENT">
-                {t("禁止コンテンツへの誘導", "Links to prohibited content")}
+                {t`禁止コンテンツへの誘導`}
               </SelectItem>
-              <SelectItem value="OTHER">{t("その他", "Other")}</SelectItem>
+              <SelectItem value="OTHER">
+                {t({ message: `その他`, context: "Other" })}
+              </SelectItem>
             </SelectGroup>
           </SelectContent>
         </Select>
         <Textarea
           value={details}
           onChange={(event) => setDetails(event.target.value)}
-          placeholder={t(
-            "必要であれば詳細を入力してください",
-            "Add details if needed",
-          )}
+          placeholder={t`必要であれば詳細を入力してください`}
           className="min-h-28 resize-none"
         />
         <DialogFooter>
           <Button onClick={onReport} disabled={loading}>
-            {t("送信", "Submit")}
+            {t({ message: `送信`, context: "Submit" })}
           </Button>
         </DialogFooter>
       </DialogContent>

@@ -1,8 +1,8 @@
+import { useLingui } from "@lingui/react/macro"
 import { RiCheckLine, RiCodeSSlashLine } from "@remixicon/react"
 import { useEffect, useRef, useState } from "react"
 import { toast } from "sonner"
 import { Button } from "~/components/ui/button"
-import { useTranslation } from "~/hooks/use-translation"
 import { createEmbedCode } from "~/lib/work-embed"
 
 type Props = {
@@ -15,7 +15,7 @@ type Props = {
  * ブログなどに貼る埋め込みのコード（iframe）をコピーする
  */
 export function CopyWorkEmbedButton(props: Props) {
-  const t = useTranslation()
+  const { t } = useLingui()
   const [isCopied, setIsCopied] = useState(false)
   const timerRef = useRef<number | null>(null)
 
@@ -44,13 +44,10 @@ export function CopyWorkEmbedButton(props: Props) {
         setIsCopied(false)
       }, 1500)
       toast(
-        t(
-          "埋め込みコードをコピーしました。ブログなどのHTMLに貼り付けてください。",
-          "Embed code copied. Paste it into the HTML of your blog or site.",
-        ),
+        t`埋め込みコードをコピーしました。ブログなどのHTMLに貼り付けてください。`,
       )
     } catch (err) {
-      toast(t("コピーに失敗しました。", "Failed to copy."))
+      toast(t`コピーに失敗しました。`)
       console.error(err)
     }
   }
@@ -63,9 +60,7 @@ export function CopyWorkEmbedButton(props: Props) {
       aria-live="polite"
     >
       {isCopied ? <RiCheckLine /> : <RiCodeSSlashLine />}
-      {isCopied
-        ? t("コピーしました", "Copied")
-        : t("埋め込みコードをコピー", "Copy embed code")}
+      {isCopied ? t`コピーしました` : t`埋め込みコードをコピー`}
     </Button>
   )
 }

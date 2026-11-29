@@ -1,5 +1,5 @@
+import { useLingui } from "@lingui/react/macro"
 import type { Dispatch, SetStateAction } from "react"
-import { useTranslation } from "~/hooks/use-translation"
 import { cn } from "~/lib/utils"
 
 export const parseTextWithLinks = (text: string) => {
@@ -39,7 +39,7 @@ export function WorkArticleDescription(props: {
   translateLinkLabel: string
   translatedDescription: string
 }) {
-  const t = useTranslation()
+  const { t } = useLingui()
   const {
     displayDescription,
     isDescriptionExpanded,
@@ -73,8 +73,8 @@ export function WorkArticleDescription(props: {
               onClick={() => setIsDescriptionExpanded((value) => !value)}
             >
               {isDescriptionExpanded
-                ? t("閉じる", "Show less")
-                : t("続きを読む", "Read more")}
+                ? t({ message: `閉じる`, context: "Show less" })
+                : t`続きを読む`}
             </button>
           )}
         </div>
@@ -86,17 +86,13 @@ export function WorkArticleDescription(props: {
           disabled={isTranslating}
           className="text-muted-foreground text-xs underline underline-offset-2 hover:text-foreground disabled:cursor-default disabled:opacity-50"
         >
-          {isShowingTranslation
-            ? t("原文を表示", "Show original")
-            : translateLinkLabel}
+          {isShowingTranslation ? t`原文を表示` : translateLinkLabel}
         </button>
       )}
       {isShowingTranslation && displayDescription.length > 0 && (
         <div className="rounded-md bg-muted p-2">
           {isTranslating ? (
-            <p className="text-muted-foreground text-xs">
-              {t("翻訳中...", "Translating...")}
-            </p>
+            <p className="text-muted-foreground text-xs">{t`翻訳中...`}</p>
           ) : (
             <p className="whitespace-pre-wrap break-words text-muted-foreground text-sm">
               {translatedDescription}

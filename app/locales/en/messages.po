@@ -6,11 +6,1392 @@ msgstr ""
 "Content-Transfer-Encoding: 8bit\n"
 "X-Generator: @lingui/cli\n"
 "Language: en\n"
+"Project-Id-Version: \n"
+"Report-Msgid-Bugs-To: \n"
+"PO-Revision-Date: \n"
+"Last-Translator: \n"
+"Language-Team: \n"
+"Plural-Forms: \n"
+
+#: app/routes/($lang)._main.posts.$post._index/components/work-article-badges.tsx
+msgid "ウィークリー入賞"
+msgstr "Weekly Rank"
+
+#: app/routes/($lang)._main.posts.$post._index/components/work-article.tsx
+msgid "参加お題"
+msgstr "Theme"
+
+#: app/routes/($lang)._main.posts.$post._index/components/work-article-badges.tsx
+msgid "マンスリー入賞"
+msgstr "Monthly Rank"
+
+#: app/routes/($lang)._main.posts.$post._index/components/work-markdown-view.tsx
+msgid "縦書き・見開き・しおり・文字の大きさ。折りたたみスマホやタブレットは見開きで"
+msgstr "Vertical text, two-page spread, bookmarks and text size"
+
+#. placeholder {0}: priceCoins.toLocaleString()
+#: app/routes/($lang)._main.posts.$post._index/components/work-promotion-button.tsx
+msgid "{0}枚で{days}日間宣伝する"
+msgstr "Promote for {days} days ({0} coins)"
+
+#: app/routes/($lang)._main.posts.$post._index/components/work-comment-list.tsx
+msgctxt "Load more"
+msgid "もっと見る"
+msgstr "Load more"
+
+#: app/routes/($lang)._main.posts.$post._index/components/work-user.tsx
+msgid "フォロワー"
+msgstr "Followers"
+
+#: app/routes/($lang)._main.posts.$post._index/components/work-markdown-view.tsx
+msgid "見開き・しおり・文字の大きさ。タブレットや折りたたみスマホにも"
+msgstr "Two-page spread, bookmarks and text size"
+
+#: app/routes/($lang)._main.posts.$post._index/components/add-sticker-dialog.tsx
+msgid "画像を外す"
+msgstr "Remove image"
+
+#: app/routes/($lang)._main.posts.$post._index/components/comment-report-dialog.tsx
+msgid "理由"
+msgstr "Reason"
+
+#: app/routes/($lang)._main.posts.$post._index/components/work-comment-form.tsx
+msgid "コメントする"
+msgstr "Add a comment"
+
+#: app/routes/($lang)._main.posts.$post._index/components/sticker-publish-fields.tsx
+msgid "{tag} を外す"
+msgstr "Remove {tag}"
+
+#. placeholder {0}: discovery.modelName
+#: app/routes/($lang)._main.posts.$post._index/components/work-discovery-sections.tsx
+msgid "{0}のイラスト"
+msgstr "Made with {0}"
+
+#: app/routes/($lang)._main.posts.$post._index/components/work-comment-form.tsx
+msgid "スタンプを選ぶ"
+msgstr "Choose a sticker"
+
+#: app/routes/($lang)._main.posts.$post._index/components/add-sticker-dialog.tsx
+msgid "自分のコメントで使えます。あとから公開もできます"
+msgstr "Use it in your comments. You can publish it later"
+
+#: app/routes/($lang)._main.posts.$post._index/components/work-action-share.tsx
+msgid "作品を共有する"
+msgstr "Share work"
+
+#: app/routes/($lang)._main.posts.$post._index/components/work-comment-quick-stickers.tsx
+msgid "最近使った"
+msgstr "Recent"
+
+#: app/routes/($lang)._main.posts.$post._index/components/work-image-analysis-request-card.tsx
+msgid "現在はAI判定を再依頼できません。"
+msgstr "AI analysis cannot be requested right now."
+
+#: app/routes/($lang)._main.posts.$post._index/components/comment-report-dialog.tsx
+#: app/routes/($lang)._main.posts.$post._index/components/report-dialog.tsx
+msgctxt "Other"
+msgid "その他"
+msgstr "Other"
+
+#: app/routes/($lang)._main.posts.$post._index/components/add-sticker-dialog.tsx
+msgid "画像を変更"
+msgstr "Change image"
+
+#: app/routes/($lang)._main.posts.$post._index/components/work-comment-response.tsx
+#: app/routes/($lang)._main.posts.$post._index/components/work-comment.tsx
+msgid "表示"
+msgstr "Show"
+
+#: app/routes/($lang)._main.posts.$post._index/components/recommend-button.tsx
+msgid "推薦"
+msgstr "Recommend"
+
+#: app/routes/($lang)._main.posts.$post._index/components/work-action-bookmark.tsx
+msgid "ブックマークから削除"
+msgstr "Remove from bookmarks"
+
+#: app/routes/($lang)._main.posts.$post._index/components/ai-evaluation-display.tsx
+#: app/routes/($lang)._main.posts.$post._index/components/ai-evaluation-radar-chart.tsx
+msgid "可愛さ"
+msgstr "Cuteness"
+
+#: app/routes/($lang)._main.posts.$post._index/components/work-related-list.tsx
+msgid "表示の切り替え"
+msgstr "Change view"
+
+#: app/routes/($lang)._main.posts.$post._index/components/work-action-share.tsx
+msgid "共有"
+msgstr "Share"
+
+#: app/routes/($lang)._main.posts.$post._index/components/report-dialog.tsx
+msgid "無断転載、プライバシー、肖像権についての報告の場合は、転載元や侵害されている人物の情報を記載してください"
+msgstr "If reporting for unauthorized reposts, privacy, or image rights violations, please provide details of the original source or the person affected."
 
 #: app/routes/($lang)._main.posts.$post._index/components/work-action-container.tsx
 msgid "匿名いいね"
 msgstr "Anonymous like"
 
+#: app/routes/($lang)._main.posts.$post._index/components/comment-report-dialog.tsx
+msgid "宣伝・勧誘・スパム"
+msgstr "Spam or solicitation"
+
+#: app/routes/($lang)._main.posts.$post._index/components/ai-evaluation-radar-chart.tsx
+msgid "AI評価レーダーチャート"
+msgstr "AI Evaluation Radar Chart"
+
+#: app/routes/($lang)._main.posts.$post._index/components/report-dialog.tsx
+msgid "必要なモザイク加工がされていない"
+msgstr "Lack of required mosaics"
+
+#: app/routes/($lang)._main.posts.$post._index/components/work-comment-form.tsx
+#: app/routes/($lang)._main.posts.$post._index/components/work-comment-response.tsx
+#: app/routes/($lang)._main.posts.$post._index/components/work-comment.tsx
+msgid "スタンプ"
+msgstr "Sticker"
+
+#. placeholder {0}: sticker.title
+#: app/routes/($lang)._main.posts.$post._index/components/work-comment-quick-stickers.tsx
+msgid "スタンプ「{0}」を送信"
+msgstr "Send sticker \"{0}\""
+
+#: app/routes/($lang)._main.posts.$post._index/components/work-comment-response.tsx
+#: app/routes/($lang)._main.posts.$post._index/components/work-comment.tsx
+msgid "ミュート中"
+msgstr "Muted"
+
+#: app/routes/($lang)._main.posts.$post._index/components/work-related-list.tsx
+msgid "一覧で見る"
+msgstr "Grid view"
+
+#: app/routes/($lang)._main.posts.$post._index/components/work-article-generation-parameters.tsx
+msgctxt "Negative Prompts"
+msgid "ネガティブプロンプト"
+msgstr "Negative Prompts"
+
+#: app/routes/($lang)._main.posts.$post._index/components/work-comment-premium-result-dialog.tsx
+msgid "購入完了を確認しました。"
+msgstr "Your purchase has been confirmed."
+
+#: app/routes/($lang)._main.posts.$post._index/components/work-user.tsx
+msgid "作者を推す"
+msgstr "Support creator"
+
+#: app/routes/($lang)._main.posts.$post._index/components/add-sticker-dialog.tsx
+msgid "追加しています"
+msgstr "Adding"
+
+#: app/routes/($lang)._main.posts.$post._index/components/work-image-analysis-request-card.tsx
+msgid "AI判定を再依頼"
+msgstr "Request AI analysis"
+
+#. placeholder {0}: toDateTimeText(props.imageAnalysisRequestAvailableAt)
+#: app/routes/($lang)._main.posts.$post._index/components/work-image-analysis-request-card.tsx
+msgid "AI判定の再依頼は {0} 以降に可能です。"
+msgstr "You can request AI analysis again after {0}."
+
+#: app/routes/($lang)._main.posts.$post._index/components/work-comment-quick-stickers.tsx
+msgid "すぐ送れるスタンプ"
+msgstr "Quick stickers"
+
+#: app/routes/($lang)._main.posts.$post._index/components/comment-report-dialog.tsx
+msgid "禁止コンテンツへの誘導"
+msgstr "Links to prohibited content"
+
+#: app/routes/($lang)._main.posts.$post._index/components/delete-sticker-confirm-dialog.tsx
+msgctxt "Do you want to delete this stamp?"
+msgid "スタンプを削除しますか？"
+msgstr "Do you want to delete this stamp?"
+
+#: app/routes/($lang)._main.posts.$post._index/components/add-sticker-dialog.tsx
+msgid "画像のアップロードに失敗しました"
+msgstr "Failed to upload the image"
+
+#: app/routes/($lang)._main.posts.$post._index/components/work-promotion-button.tsx
+msgid "全年齢の枠"
+msgstr "All-ages slot"
+
+#: app/routes/($lang)._main.posts.$post._index/components/report-dialog.tsx
+msgid "プライバシーまたは肖像権を侵害している"
+msgstr "Privacy or image rights violation"
+
+#: app/routes/($lang)._main.posts.$post._index/components/add-sticker-dialog.tsx
+msgid "正方形に切り抜きます（アニメーションはそのまま）"
+msgstr "Cropped to a square (animations are kept as is)"
+
+#: app/routes/($lang)._main.posts.$post._index/components/delete-comment-confirm-dialog.tsx
+#: app/routes/($lang)._main.posts.$post._index/components/delete-sticker-confirm-dialog.tsx
+#: app/routes/($lang)._main.posts.$post._index/components/delete-work-confirm-dialog.tsx
+msgid "削除"
+msgstr "Delete"
+
+#: app/routes/($lang)._main.posts.$post._index/components/work-article-badges.tsx
+msgid "オリジナル（運営確認）"
+msgstr "Original (verified)"
+
+#: app/routes/($lang)._main.posts.$post._index/components/report-dialog.tsx
+msgid "商業用の広告や宣伝、勧誘を目的とする情報が含まれている"
+msgstr "Contains commercial content or solicitation"
+
+#: app/routes/($lang)._main.posts.$post._index/components/work-image-analysis-request-card.tsx
+msgid "この作品はすでにAI判定済みです。"
+msgstr "This work has already been AI analyzed."
+
+#: app/routes/($lang)._main.posts.$post._index/components/work-promotion-button.tsx
+msgid "R18 の枠"
+msgstr "R18 slot"
+
+#: app/routes/($lang)._main.posts.$post._index/components/post-acess-type-banner.tsx
+msgid "非公開（アーカイブ）"
+msgstr "Private (Archived)"
+
+#: app/routes/($lang)._main.posts.$post._index/components/work-comment-input.tsx
+msgid "初期表示は非表示になります。クリックで表示されます。"
+msgstr "You can check new works with this tag in your timeline"
+
+#: app/routes/($lang)._main.posts.$post._index/components/work-article-badges.tsx
+msgctxt "Promoted"
+msgid "宣伝作品"
+msgstr "Promoted"
+
+#: app/routes/($lang)._main.posts.$post._index/components/ai-evaluation-display.tsx
+#: app/routes/($lang)._main.posts.$post._index/components/ai-evaluation-radar-chart.tsx
+msgid "構図"
+msgstr "Composition"
+
+#: app/routes/($lang)._main.posts.$post._index/components/work-video-view.tsx
+msgid "キャプション"
+msgstr "Caption"
+
+#: app/routes/($lang)._main.posts.$post._index/components/delete-sticker-confirm-dialog.tsx
+msgctxt "Confirmation"
+msgid "確認"
+msgstr "Confirmation"
+
+#: app/routes/($lang)._main.posts.$post._index/components/report-dialog.tsx
+msgid "報告内容を選択してください"
+msgstr "Please select a reason"
+
+#: app/routes/($lang)._main.posts.$post._index/components/work-comment-input.tsx
+#: app/routes/($lang)._main.posts.$post._index/hooks/use-work-comment-list.ts
+msgid "送信に失敗しました。しばらくしてから再度お試しください。"
+msgstr "Failed to send. Please try again later."
+
+#: app/routes/($lang)._main.posts.$post._index/components/work-discovery-sections.tsx
+msgid "人気のタグ"
+msgstr "Popular tags"
+
+#: app/routes/($lang)._main.posts.$post._index/components/add-sticker-dialog.tsx
+msgid "スタンプ広場に載り、誰でも使えます"
+msgstr "Listed in the sticker square for everyone"
+
+#: app/routes/($lang)._main.posts.$post._index/components/work-next-and-previous.tsx
+msgid "前後の作品"
+msgstr "Next and Previous Works"
+
+#: app/routes/($lang)._main.posts.$post._index/components/work-action-share-x.tsx
+msgid "Xで共有する"
+msgstr "Share on X"
+
+#: app/routes/($lang)._main.posts.$post._index/components/work-comment-response.tsx
+#: app/routes/($lang)._main.posts.$post._index/components/work-comment.tsx
+msgid "既に削除済みの可能性があります、しばらくしたら反映されます"
+msgstr "It may have already been deleted, it will be reflected after a while"
+
+#: app/routes/($lang)._main.posts.$post._index/components/report-dialog.tsx
+msgid "サイトで禁止されているコンテンツへの誘導が含まれている"
+msgstr "Contains links to prohibited content"
+
+#: app/routes/($lang)._main.posts.$post._index/components/sticker-dialog.tsx
+msgid "ブロック中のユーザーにはスタンプを送信できません"
+msgstr "Cannot send stickers to blocked users"
+
+#: app/routes/($lang)._main.posts.$post._index/components/work-action-share-note.tsx
+msgid "noteで共有する"
+msgstr "Share on note"
+
+#: app/routes/($lang)._main.posts.$post._index/components/work-article-badges.tsx
+msgid "位"
+msgstr "Rank"
+
+#: app/routes/($lang)._main.posts.$post._index/components/work-comment-list.tsx
+msgid "コメント"
+msgstr "Comments"
+
+#: app/routes/($lang)._main.posts.$post._index/components/comment-report-dialog.tsx
+msgid "コメントを報告しました。あなたの画面では非表示にしました。ご協力ありがとうございます。"
+msgstr "The comment has been reported and hidden on your screen. Thank you."
+
+#: app/routes/($lang)._main.posts.$post._index/components/work-action-copy-embed.tsx
+msgid "コピーに失敗しました。"
+msgstr "Failed to copy."
+
+#: app/routes/($lang)._main.posts.$post._index/components/work-editor-button.tsx
+msgid "編集"
+msgstr "Edit"
+
+#: app/routes/($lang)._main.posts.$post._index/components/work-action-menu.tsx
+msgid "一括ダウンロード"
+msgstr "All Download"
+
+#: app/routes/($lang)._main.posts.$post._index/components/work-action-menu.tsx
+msgid "通知内容を入力してください"
+msgstr "Please enter a message"
+
+#: app/routes/($lang)._main.posts.$post._index/components/work-action-copy-url.tsx
+msgid "URLのコピーに失敗しました。"
+msgstr "Failed to copy URL."
+
+#: app/routes/($lang)._main.posts.$post._index/components/ai-evaluation-display.tsx
+#: app/routes/($lang)._main.posts.$post._index/components/ai-evaluation-radar-chart.tsx
+msgid "一貫性"
+msgstr "Consistency"
+
+#: app/routes/($lang)._main.posts.$post._index/components/work-article.tsx
+#: app/routes/($lang)._main.posts.$post._index/components/work-comment-response.tsx
+#: app/routes/($lang)._main.posts.$post._index/components/work-comment.tsx
+msgid "日本語に翻訳"
+msgstr "Translate to Japanese"
+
+#: app/routes/($lang)._main.posts.$post._index/components/ai-evaluation-display.tsx
+#: app/routes/($lang)._main.posts.$post._index/components/work-related-list.tsx
+msgid "もっと見る"
+msgstr "Show more"
+
+#: app/routes/($lang)._main.posts.$post._index/components/report-dialog.tsx
+msgid "選択してください"
+msgstr "Please select"
+
+#: app/routes/($lang)._main.posts.$post._index/hooks/use-work-comment-list.ts
+msgid "いいねの取り消しに失敗しました。通信エラーが発生しています。"
+msgstr "Failed to unlike. Please try again."
+
+#: app/routes/($lang)._main.posts.$post._index/components/comment-reactions.tsx
+msgid "リアクションできませんでした"
+msgstr "Failed to react"
+
+#: app/routes/($lang)._main.posts.$post._index/components/work-prev-next-bar.tsx
+msgid "古い作品"
+msgstr "Older"
+
+#: app/routes/($lang)._main.posts.$post._index/components/add-sticker-dialog.tsx
+msgid "画像を選択してください"
+msgstr "Please select an image"
+
+#: app/routes/($lang)._main.posts.$post._index/components/work-article-tags.tsx
+msgid "タグを編集"
+msgstr "Edit tags"
+
+#: app/routes/($lang)._main.posts.$post._index/components/report-dialog.tsx
+msgid "問題を報告する"
+msgstr "Report an issue"
+
+#: app/routes/($lang)._main.posts.$post._index/components/work-promotion-button.tsx
+msgid "この作品を宣伝する"
+msgstr "Promote this work"
+
+#: app/routes/($lang)._main.posts.$post._index/components/work-video-view.tsx
+msgid "自動再生"
+msgstr "Autoplay"
+
+#: app/routes/($lang)._main.posts.$post._index/components/work-comment-form.tsx
+msgid "ログインするとコメントできます"
+msgstr "Log in to comment"
+
+#: app/routes/($lang)._main.posts.$post._index/components/work-comment-form.tsx
+msgid "隠し付き：最初は伏せて表示され、押すと見えます"
+msgstr "Hidden: shown collapsed until someone taps it"
+
+#: app/routes/($lang)._main.posts.$post._index/components/comment-report-dialog.tsx
+msgid "プライバシー侵害"
+msgstr "Privacy violation"
+
+#: app/routes/($lang)._main.posts.$post._index/components/work-comment-premium-result-dialog.tsx
+msgid "作品に戻る"
+msgstr "Back to work"
+
+#: app/routes/($lang)._main.posts.$post._index/components/work-video-view.tsx
+msgid "オフ"
+msgstr "Off"
+
+#: app/routes/($lang)._main.posts.$post._index/components/work-image-analysis-request-card.tsx
+msgid "本日の再依頼回数の上限に達しています。"
+msgstr "You have reached today's request limit."
+
+#: app/routes/($lang)._main.posts.$post._index/components/work-action-copy-embed.tsx
+#: app/routes/($lang)._main.posts.$post._index/components/work-action-copy-url.tsx
+msgid "コピーしました"
+msgstr "Copied"
+
+#: app/routes/($lang)._main.posts.$post._index/components/work-article-generation-parameters.tsx
+msgctxt "Prompts"
+msgid "プロンプト"
+msgstr "Prompts"
+
+#: app/routes/($lang)._main.posts.$post._index/components/report-dialog.tsx
+msgid "報告内容"
+msgstr "Report Reason"
+
+#: app/routes/($lang)._main.posts.$post._index/components/work-action-menu.tsx
+msgid "モデレーター: 投稿者へ通知"
+msgstr "Moderator: Notify owner"
+
+#: app/routes/($lang)._main.posts.$post._index/components/add-sticker-dialog.tsx
+msgid "スタンプの作成に失敗しました"
+msgstr "Failed to create the sticker"
+
+#: app/routes/($lang)._main.posts.$post._index/components/work-action-menu.tsx
+msgid "ダウンロード"
+msgstr "Download"
+
+#: app/routes/($lang)._main.posts.$post._index/components/work-article.tsx
+msgid "匿名いいねのみのため表示できるユーザはいません"
+msgstr "No non-anonymous likes to display"
+
+#: app/routes/($lang)._main.posts.$post._index/components/ai-evaluation-display.tsx
+#: app/routes/($lang)._main.posts.$post._index/components/ai-evaluation-radar-chart.tsx
+msgid "細部"
+msgstr "Detail"
+
+#: app/routes/($lang)._main.posts.$post._index/components/work-images-end-card.tsx
+#: app/routes/($lang)._main.posts.$post._index/components/work-prev-next-bar.tsx
+msgid "新しい作品"
+msgstr "Newer"
+
+#: app/routes/($lang)._main.posts.$post._index/components/work-markdown-view.tsx
+msgctxt "Read like a book"
+msgid "本のように読む"
+msgstr "Read like a book"
+
+#: app/routes/($lang)._main.posts.$post._index/components/work-promotion-button.tsx
+msgid "作品ページに宣伝の帯と関連リンクへのボタン、一覧のサムネイルに PR のしるしが付きます"
+msgstr "Your work page gets a promotion banner and link button, and thumbnails get a PR mark"
+
+#: app/routes/($lang)._main.posts.$post._index/components/work-comment.tsx
+msgid "報告したコメントです"
+msgstr "You reported this comment"
+
+#: app/routes/($lang)._main.posts.$post._index/components/work-action-bookmark.tsx
+msgid "ログインして、好きな作品をブックマークしましょう！"
+msgstr "Log in to bookmark your favorite works!"
+
+#: app/routes/($lang)._main.posts.$post._index/components/work-comment-response.tsx
+#: app/routes/($lang)._main.posts.$post._index/components/work-comment.tsx
+msgid "非表示"
+msgstr "Hide"
+
+#. placeholder {0}: discovery.awardDate.month
+#. placeholder {1}: discovery.awardDate.day
+#: app/routes/($lang)._main.posts.$post._index/components/work-discovery-sections.tsx
+msgid "デイリーランキング（{0}/{1}）"
+msgstr "Daily ranking ({0}/{1})"
+
+#: app/routes/($lang)._main.posts.$post._index/components/work-promotion-button.tsx
+msgid "トップの「おすすめ作品」の一覧の先頭に、PR の印付きで表示されます"
+msgstr "Shown first in Recommended works on the home page, with a PR mark"
+
+#: app/routes/($lang)._main.posts.$post._index/components/work-prev-next-bar.tsx
+msgctxt "Previous and next works"
+msgid "前後の作品"
+msgstr "Previous and next works"
+
+#: app/routes/($lang)._main.posts.$post._index/components/ai-evaluation-display.tsx
+msgid "かっこよさ"
+msgstr "Coolness"
+
+#: app/routes/($lang)._main.posts.$post._index/components/sticker-dialog.tsx
+msgid "最近の使用"
+msgstr "Recently used"
+
+#: app/routes/($lang)._main.posts.$post._index/components/add-sticker-dialog.tsx
+msgid "みんなに公開"
+msgstr "Everyone"
+
+#: app/routes/($lang)._main.posts.$post._index/components/work-article-generation-parameters.tsx
+msgid "コピー"
+msgstr "Copy"
+
+#: app/routes/($lang)._main.posts.$post._index/components/work-action-bookmark.tsx
+msgctxt "Bookmark"
+msgid "ブックマーク"
+msgstr "Bookmark"
+
+#: app/routes/($lang)._main.posts.$post._index/components/work-promotion-button.tsx
+msgid "無料コインは使えません。一度出すと取り消せず、コインは戻りません。"
+msgstr "Free coins can't be used. Once started, it can't be canceled or refunded."
+
+#: app/routes/($lang)._main.posts.$post._index/components/work-image-analysis-request-card.tsx
+msgid "AI判定の再依頼に失敗しました。"
+msgstr "Failed to request AI analysis."
+
+#: app/routes/($lang)._main.posts.$post._index/components/work-video-view.tsx
+msgid "再確認する"
+msgstr "Check again"
+
+#: app/routes/($lang)._main.posts.$post._index/components/post-acess-type-banner.tsx
+msgid "限定公開（URLを知っているユーザのみ公開）"
+msgstr "Limited (Only users with the URL can view)"
+
+#: app/routes/($lang)._main.posts.$post._index/components/work-related-list.tsx
+msgid "ユーザーページですべて見る"
+msgstr "See all on profile"
+
+#: app/routes/($lang)._main.posts.$post._index/components/work-comment-premium-result-dialog.tsx
+msgid "購入内容を反映しています。残高を更新中です。"
+msgstr "Applying your purchase and refreshing balance."
+
+#: app/routes/($lang)._main.posts.$post._index/components/work-article.tsx
+#: app/routes/($lang)._main.posts.$post._index/components/work-comment-response.tsx
+#: app/routes/($lang)._main.posts.$post._index/components/work-comment.tsx
+msgid "翻訳"
+msgstr "Translate"
+
+#: app/routes/($lang)._main.posts.$post._index/components/work-article-generation-parameters.tsx
+msgctxt "Generation Information"
+msgid "生成情報"
+msgstr "Generation Information"
+
+#: app/routes/($lang)._main.posts.$post._index/components/work-comment.tsx
+msgid "ミュートしているユーザのコメントです"
+msgstr "This is a comment from a muted user"
+
+#: app/routes/($lang)._main.posts.$post._index/components/work-next-and-previous.tsx
+msgid "[Q][E]キーで移動することもできます"
+msgstr "You can also use the [Q][E] keys to navigate"
+
+#: app/routes/($lang)._main.posts.$post._index/components/work-comment-response.tsx
+msgid "この返信は審査により他のユーザーには表示されていません。"
+msgstr "This reply is hidden from other users after moderation."
+
+#: app/routes/($lang)._main.posts.$post._index/components/report-dialog.tsx
+msgid "実写に見える作品で、児童ポルノと認定される恐れのある内容が含まれている"
+msgstr "Contains content that may be classified as child pornography"
+
+#: app/routes/($lang)._main.posts.$post._index/components/work-action-copy-url.tsx
+msgid "URLがクリップボードにコピーされました。"
+msgstr "URL has been copied to clipboard."
+
+#: app/routes/($lang)._main.posts.$post._index/components/work-article-badges.tsx
+msgid "運営の自動判定で区分を変更"
+msgstr "Rating set by auto check"
+
+#: app/routes/($lang)._main.posts.$post._index/components/work-video-view.tsx
+msgid "音ありで最初から再生"
+msgstr "Play from start with sound"
+
+#: app/routes/($lang)._main.posts.$post._index/components/add-sticker-dialog.tsx
+msgid "非公開で作成しました。公開は「設定 > スタンプ」からできます"
+msgstr "Created as private. You can publish it from Settings > Stickers"
+
+#: app/routes/($lang)._main.posts.$post._index/components/work-article-badges.tsx
+msgid "運営が確認して区分を設定"
+msgstr "Rating set by moderators"
+
+#: app/routes/($lang)._main.posts.$post._index/components/add-sticker-dialog.tsx
+msgid "画像を選んで、使う範囲を決めるだけで追加できます"
+msgstr "Choose an image and who can use it"
+
+#: app/routes/($lang)._main.posts.$post._index/components/work-comment-response.tsx
+#: app/routes/($lang)._main.posts.$post._index/components/work-comment.tsx
+msgid "翻訳に失敗しました。しばらくしてからお試しください。"
+msgstr "Failed to translate. Please try again later."
+
+#: app/routes/($lang)._main.posts.$post._index/components/work-tag-input.tsx
+msgid "保存"
+msgstr "Save"
+
+#: app/routes/($lang)._main.posts.$post._index/components/work-container.tsx
+msgid "提携広告です、広告主様を募集中です。メールまたはDMにてご連絡ください。"
+msgstr "This is a partnered advertisement. We are accepting new advertisers. Please contact us via email or DM."
+
+#: app/routes/($lang)._main.posts.$post._index/components/work-tag-input.tsx
+msgid "タグを保存しました"
+msgstr "Tags saved successfully"
+
+#: app/routes/($lang)._main.posts.$post._index/components/work-article.tsx
+msgid "参照生成する"
+msgstr "Generate reference"
+
 #: app/routes/($lang)._main.posts.$post._index/components/work-action-container.tsx
+#: app/routes/($lang)._main.posts.$post._index/components/work-action.tsx
+#: app/routes/($lang)._main.posts.$post._index/components/work-comment-response.tsx
+#: app/routes/($lang)._main.posts.$post._index/components/work-comment.tsx
 msgid "いいね"
 msgstr "Like"
+
+#: app/routes/($lang)._main.posts.$post._index/components/work-images-end-card.tsx
+msgid "作品を見る"
+msgstr "View work"
+
+#: app/routes/($lang)._main.posts.$post._index/components/sticker-dialog-options.tsx
+msgid "ページ表示"
+msgstr "Paged"
+
+#: app/routes/($lang)._main.posts.$post._index/components/work-article-badges.tsx
+msgid "AIマンスリー入賞"
+msgstr "AI Monthly Rank"
+
+#. placeholder {0}: props.title
+#. placeholder {1}: props.description
+#: app/routes/($lang)._main.posts.$post._index/components/work-action-share.tsx
+msgid "AIイラスト投稿サイトAipictorsに投稿された作品\n"
+"「{0}」\n"
+"\n"
+"{1}"
+msgstr "Work posted on AI Illustration Posting Site Aipictors\n"
+"\"{0}\"\n"
+"\n"
+"{1}"
+
+#. placeholder {0}: props.user.name
+#: app/routes/($lang)._main.posts.$post._index/components/work-related-list.tsx
+msgid "{0} の作品"
+msgstr "More from {0}"
+
+#: app/routes/($lang)._main.posts.$post._index/components/comment-reactions.tsx
+msgid "リアクションする"
+msgstr "React"
+
+#: app/routes/($lang)._main.posts.$post._index/components/ai-evaluation-display.tsx
+msgid "項目ごとの点を見る"
+msgstr "View scores"
+
+#: app/routes/($lang)._main.posts.$post._index/components/work-comment-form.tsx
+msgctxt "Hidden"
+msgid "隠し付き"
+msgstr "Hidden"
+
+#: app/routes/($lang)._main.posts.$post._index/components/sticker-publish-fields.tsx
+msgid "タグを入力して Enter"
+msgstr "Type a tag and press Enter"
+
+#: app/routes/($lang)._main.posts.$post._index/components/ai-evaluation-display.tsx
+msgid "やり直しに失敗しました。時間をおいてお試しください"
+msgstr "Could not retry. Please try again later."
+
+#: app/routes/($lang)._main.posts.$post._index/components/work-comment-response.tsx
+msgid "隠し付き（もしくはセンシティブ）な返信です"
+msgstr "This is a sensitive reply"
+
+#: app/routes/($lang)._main.posts.$post._index/components/work-video-view.tsx
+msgid "ループ"
+msgstr "Loop"
+
+#: app/routes/($lang)._main.posts.$post._index/components/delete-comment-confirm-dialog.tsx
+#: app/routes/($lang)._main.posts.$post._index/components/delete-work-confirm-dialog.tsx
+msgid "確認"
+msgstr "Confirm"
+
+#: app/routes/($lang)._main.posts.$post._index/components/comment-report-dialog.tsx
+msgid "過度に暴力的・グロテスク"
+msgstr "Excessive violence or gore"
+
+#: app/routes/($lang)._main.posts.$post._index/components/work-article-description.tsx
+msgctxt "Show less"
+msgid "閉じる"
+msgstr "Show less"
+
+#: app/routes/($lang)._main.posts.$post._index/components/sticker-publish-fields.tsx
+msgctxt "Suggested tags"
+msgid "おすすめのタグ"
+msgstr "Suggested tags"
+
+#: app/routes/($lang)._main.posts.$post._index/components/work-action-bookmark.tsx
+msgid "ブックマークから削除しました。"
+msgstr "Removed from bookmarks."
+
+#: app/routes/($lang)._main.posts.$post._index/components/comment-report-dialog.tsx
+msgid "問題を報告"
+msgstr "Report"
+
+#: app/routes/($lang)._main.posts.$post._index/components/work-action-menu.tsx
+msgid "投稿者に通知を送信しました"
+msgstr "A moderator message has been sent to the post owner"
+
+#. placeholder {0}: props.replyToUserName
+#: app/routes/($lang)._main.posts.$post._index/components/work-comment-response.tsx
+msgid "{0} さんのコメントへの返信"
+msgstr "Reply to {0}"
+
+#: app/routes/($lang)._main.posts.$post._index/components/comment-appeal-dialog.tsx
+msgid "異議申し立て"
+msgstr "Appeal"
+
+#: app/routes/($lang)._main.posts.$post._index/components/sticker-dialog.tsx
+msgctxt "Stickers"
+msgid "スタンプ"
+msgstr "Stickers"
+
+#: app/routes/($lang)._main.posts.$post._index/components/sticker-publish-fields.tsx
+msgid "タイトル"
+msgstr "Title"
+
+#: app/routes/($lang)._main.posts.$post._index/components/sticker-publish-fields.tsx
+msgid "タグ"
+msgstr "Tags"
+
+#: app/routes/($lang)._main.posts.$post._index/components/work-video-view.tsx
+msgid "{title} を再生"
+msgstr "Play {title}"
+
+#: app/routes/($lang)._main.posts.$post._index/components/add-sticker-dialog.tsx
+#: app/routes/($lang)._main.posts.$post._index/components/delete-comment-confirm-dialog.tsx
+#: app/routes/($lang)._main.posts.$post._index/components/delete-sticker-confirm-dialog.tsx
+#: app/routes/($lang)._main.posts.$post._index/components/delete-work-confirm-dialog.tsx
+msgid "キャンセル"
+msgstr "Cancel"
+
+#: app/routes/($lang)._main.posts.$post._index/components/comment-report-dialog.tsx
+msgid "報告理由を選択してください"
+msgstr "Please select a reason"
+
+#: app/routes/($lang)._main.posts.$post._index/components/ai-evaluation-display.tsx
+#: app/routes/($lang)._main.posts.$post._index/components/work-comment-response.tsx
+#: app/routes/($lang)._main.posts.$post._index/components/work-comment.tsx
+msgid "閉じる"
+msgstr "Close"
+
+#: app/routes/($lang)._main.posts.$post._index/components/ai-evaluation-display.tsx
+msgid "AI評価を表示"
+msgstr "Show AI Evaluation"
+
+#: app/routes/($lang)._main.posts.$post._index/components/report-dialog.tsx
+msgid "対象年齢が異なる（過度な性的表現など）"
+msgstr "Age mismatch (e.g., excessive sexual content)"
+
+#: app/routes/($lang)._main.posts.$post._index/components/work-article-description.tsx
+#: app/routes/($lang)._main.posts.$post._index/components/work-comment-response.tsx
+#: app/routes/($lang)._main.posts.$post._index/components/work-comment.tsx
+msgid "原文を表示"
+msgstr "Show original"
+
+#: app/routes/($lang)._main.posts.$post._index/components/work-video-view.tsx
+msgid "再生準備ができるまで 60 秒ごとに確認しています"
+msgstr "Checking every 60 seconds until it is ready"
+
+#: app/routes/($lang)._main.posts.$post._index/components/report-dialog.tsx
+msgid "詳細を入力してください"
+msgstr "Please provide details"
+
+#: app/routes/($lang)._main.posts.$post._index/components/work-article-description.tsx
+#: app/routes/($lang)._main.posts.$post._index/components/work-comment-response.tsx
+#: app/routes/($lang)._main.posts.$post._index/components/work-comment.tsx
+msgid "翻訳中..."
+msgstr "Translating..."
+
+#: app/routes/($lang)._main.posts.$post._index/components/work-promotion-button.tsx
+msgid "宣伝できるのは全年齢と R18 でそれぞれ 1 作品ずつです。終わると次の作品を出せます"
+msgstr "One work each for all-ages and R18 at a time. You can promote another when it ends"
+
+#: app/routes/($lang)._main.posts.$post._index/components/delete-work-confirm-dialog.tsx
+msgid "削除済み"
+msgstr "Deleted"
+
+#: app/routes/($lang)._main.posts.$post._index/components/work-video-view.tsx
+msgid "再生するまで読み込みません"
+msgstr "Not loaded until you play"
+
+#: app/routes/($lang)._main.posts.$post._index/components/comment-appeal-dialog.tsx
+msgid "コメント審査に異議申し立て"
+msgstr "Appeal moderation"
+
+#: app/routes/($lang)._main.posts.$post._index/components/work-action-menu.tsx
+msgid "作品をモデレーター権限で非公開にしました"
+msgstr "The work has been hidden by moderator action"
+
+#: app/routes/($lang)._main.posts.$post._index/components/work-comment-response.tsx
+msgid "ミュートしているユーザの返信です"
+msgstr "This is a reply from a muted user"
+
+#: app/routes/($lang)._main.posts.$post._index/components/add-sticker-dialog.tsx
+msgid "PNG・JPG・WebP・アニメーション（GIF / APNG / WebP）"
+msgstr "PNG, JPG, WebP or animated GIF / APNG / WebP"
+
+#: app/routes/($lang)._main.posts.$post._index/components/comment-appeal-dialog.tsx
+#: app/routes/($lang)._main.posts.$post._index/components/comment-report-dialog.tsx
+#: app/routes/($lang)._main.posts.$post._index/components/report-dialog.tsx
+msgctxt "Submit"
+msgid "送信"
+msgstr "Submit"
+
+#: app/routes/($lang)._main.posts.$post._index/components/work-related-list.tsx
+msgid "横スクロールで見る"
+msgstr "Scroll view"
+
+#: app/routes/($lang)._main.posts.$post._index/components/work-article.tsx
+msgid "生成情報は非公開状態です、ご自身のみ閲覧可能です"
+msgstr "Generation information is private and only viewable by you."
+
+#. placeholder {0}: toDateTimeText(state.endsAt)
+#: app/routes/($lang)._main.posts.$post._index/components/work-promotion-button.tsx
+msgid "{slotLabel}は別の作品で使っています（{0} まで）。終わってから出せます"
+msgstr "Your {slotLabel} is in use until {0}"
+
+#: app/routes/($lang)._main.posts.$post._index/components/ai-evaluation-display.tsx
+#: app/routes/($lang)._main.posts.$post._index/components/ai-evaluation-radar-chart.tsx
+msgid "独創性"
+msgstr "Originality"
+
+#: app/routes/($lang)._main.posts.$post._index/components/sticker-dialog-options.tsx
+msgid "スタンプを押すと、コメント欄に固定／解除できます（編集中は送信されません）"
+msgstr "Tap a sticker to pin or unpin it in the comment box. Stickers are not sent while editing."
+
+#: app/routes/($lang)._main.posts.$post._index/components/ai-evaluation-display.tsx
+msgid "項目ごとの点を閉じる"
+msgstr "Hide scores"
+
+#: app/routes/($lang)._main.posts.$post._index/components/report-dialog.tsx
+msgid "テイストが異なる"
+msgstr "Taste mismatch"
+
+#: app/routes/($lang)._main.posts.$post._index/components/ai-evaluation-display.tsx
+msgid "AIが画像から判断した目安で、作品の価値を決めるものではありません。"
+msgstr "A rough guide from the AI based on the image. It does not determine the value of the work."
+
+#: app/routes/($lang)._main.posts.$post._index/components/ai-evaluation-display.tsx
+msgid "混み合っているときは数分かかることがあります。できあがるとここに表示します"
+msgstr "This can take a few minutes when busy. It will appear here when ready."
+
+#: app/routes/($lang)._main.posts.$post._index/components/work-images-end-card.tsx
+msgid "最後の画像です"
+msgstr "That was the last image"
+
+#: app/routes/($lang)._main.posts.$post._index/components/add-sticker-dialog.tsx
+msgid "公開して追加"
+msgstr "Publish"
+
+#: app/routes/($lang)._main.posts.$post._index/components/work-tags-works.tsx
+msgctxt "See more"
+msgid "もっと見る"
+msgstr "See more"
+
+#: app/routes/($lang)._main.posts.$post._index/components/work-article-badges.tsx
+msgid "AIウィークリー入賞"
+msgstr "AI Weekly Rank"
+
+#: app/routes/($lang)._main.posts.$post._index/components/work-comment-list.tsx
+msgid "ブロック中のユーザーにはコメントできません"
+msgstr "Cannot comment to blocked users"
+
+#: app/routes/($lang)._main.posts.$post._index/components/work-comment-response.tsx
+#: app/routes/($lang)._main.posts.$post._index/components/work-comment.tsx
+msgid "スタンプの詳細"
+msgstr "Sticker details"
+
+#: app/routes/($lang)._main.posts.$post._index/components/work-container.tsx
+msgid "おすすめのクリエイター"
+msgstr "Suggested creators"
+
+#: app/routes/($lang)._main.posts.$post._index/components/work-discovery-sections.tsx
+msgid "新着作品"
+msgstr "New works"
+
+#: app/routes/($lang)._main.posts.$post._index/components/work-container.tsx
+#: app/routes/($lang)._main.posts.$post._index/components/work-discovery-sections.tsx
+#: app/routes/($lang)._main.posts.$post._index/components/work-related-list.tsx
+msgid "すべて見る"
+msgstr "See all"
+
+#: app/routes/($lang)._main.posts.$post._index/components/ai-evaluation-display.tsx
+msgid "この作品はAI評価できませんでした"
+msgstr "This work could not be evaluated"
+
+#: app/routes/($lang)._main.posts.$post._index/components/post-acess-type-banner.tsx
+msgid "下書き"
+msgstr "Draft"
+
+#: app/routes/($lang)._main.posts.$post._index/components/add-sticker-dialog.tsx
+msgid "スタンプを公開しました"
+msgstr "Sticker published"
+
+#: app/routes/($lang)._main.posts.$post._index/components/work-action-menu.tsx
+msgid "通知を送信"
+msgstr "Send moderator message"
+
+#: app/routes/($lang)._main.posts.$post._index/components/work-comment-quick-stickers.tsx
+msgid "タップですぐ送信されます"
+msgstr "Tap a sticker to send it"
+
+#: app/routes/($lang)._main.posts.$post._index/components/work-image-analysis-request-card.tsx
+msgid "AI判定の再依頼を送信しました。"
+msgstr "AI analysis request has been sent."
+
+#: app/routes/($lang)._main.posts.$post._index/components/work-article-badges.tsx
+msgid "デイリー入賞"
+msgstr "Daily Rank"
+
+#: app/routes/($lang)._main.posts.$post._index/components/work-article-badges.tsx
+msgid "投稿後に運営の自動判定でこの年齢区分に変更されました。投稿者が選んだ区分ではありません"
+msgstr "Aipictors' automatic check changed the age rating after posting. The creator did not choose this rating"
+
+#: app/routes/($lang)._main.posts.$post._index/components/comment-appeal-dialog.tsx
+msgid "異議申し立てを送信しました。確認までお待ちください。"
+msgstr "Your appeal has been submitted."
+
+#: app/routes/($lang)._main.posts.$post._index/components/work-action-bookmark.tsx
+msgid "ブックマークに追加しました。"
+msgstr "Added to bookmarks."
+
+#: app/routes/($lang)._main.posts.$post._index/components/work-action-share-pinterest.tsx
+msgid "Pinterestに保存する"
+msgstr "Save to Pinterest"
+
+#: app/routes/($lang)._main.posts.$post._index/components/ai-evaluation-display.tsx
+msgid "AI評価は非公開設定です"
+msgstr "AI evaluation is set to private"
+
+#. placeholder {0}: confirmedPremiumCoins.toLocaleString()
+#: app/routes/($lang)._main.posts.$post._index/components/work-comment-premium-result-dialog.tsx
+msgid "{0}枚のプレミアムコインを反映しました。"
+msgstr "{0} premium coins were added."
+
+#: app/routes/($lang)._main.posts.$post._index/components/work-action-bookmark.tsx
+msgid "ブックマークに追加"
+msgstr "Add to bookmarks"
+
+#: app/routes/($lang)._main.posts.$post._index/components/work-comment.tsx
+msgid "隠し付き（もしくはセンシティブ）なコメントです"
+msgstr "This is a sensitive comment"
+
+#: app/routes/($lang)._main.posts.$post._index/components/comment-reactions.tsx
+msgid "リアクションを外す"
+msgstr "Remove reaction"
+
+#: app/routes/($lang)._main.posts.$post._index/components/work-comment.tsx
+msgid "(設定)"
+msgstr "(settings)"
+
+#: app/routes/($lang)._main.posts.$post._index/components/ai-evaluation-display.tsx
+#: app/routes/($lang)._main.posts.$post._index/components/ai-evaluation-radar-chart.tsx
+msgid "美しさ"
+msgstr "Beauty"
+
+#: app/routes/($lang)._main.posts.$post._index/components/work-video-view.tsx
+msgid "動画の準備中です"
+msgstr "Preparing the video"
+
+#: app/routes/($lang)._main.posts.$post._index/components/work-article-badges.tsx
+msgid "対象年齢"
+msgstr "target age"
+
+#: app/routes/($lang)._main.posts.$post._index/components/work-action-menu.tsx
+msgid "通知送信に失敗しました"
+msgstr "Failed to send the message"
+
+#: app/routes/($lang)._main.posts.$post._index/components/work-comment-list.tsx
+msgid "コメントを読み込み中"
+msgstr "Loading comments"
+
+#: app/routes/($lang)._main.posts.$post._index/components/sticker-publish-fields.tsx
+msgid "追加"
+msgstr "Add"
+
+#: app/routes/($lang)._main.posts.$post._index/components/work-user.tsx
+msgctxt "Posts"
+msgid "投稿"
+msgstr "Posts"
+
+#: app/routes/($lang)._main.posts.$post._index/components/work-comment-premium-result-dialog.tsx
+msgctxt "Reload"
+msgid "再読み込み"
+msgstr "Reload"
+
+#: app/routes/($lang)._main.posts.$post._index/components/work-article-badges.tsx
+msgid "AIデイリー入賞"
+msgstr "AI Daily Rank"
+
+#: app/routes/($lang)._main.posts.$post._index/components/work-action-menu.tsx
+msgid "作品の非公開理由や修正依頼を入力してください"
+msgstr "Enter the reason for hiding the work or a moderator request"
+
+#: app/routes/($lang)._main.posts.$post._index/components/add-sticker-dialog.tsx
+msgid "またはここにドラッグ＆ドロップ"
+msgstr "or drag and drop here"
+
+#: app/routes/($lang)._main.posts.$post._index/components/comment-report-dialog.tsx
+msgid "コメントを報告する"
+msgstr "Report comment"
+
+#: app/routes/($lang)._main.posts.$post._index/components/report-dialog.tsx
+msgid "報告いたしました、ご協力ありがとうございます。"
+msgstr "Your report has been submitted. Thank you for your cooperation."
+
+#: app/routes/($lang)._main.posts.$post._index/components/work-comment-input.tsx
+#: app/routes/($lang)._main.posts.$post._index/hooks/use-work-comment-list.ts
+msgid "コメントを入力してください"
+msgstr "Please enter a comment"
+
+#: app/routes/($lang)._main.posts.$post._index/components/work-comment-response.tsx
+msgid "報告した返信です"
+msgstr "You reported this reply"
+
+#: app/routes/($lang)._main.posts.$post._index/components/work-article-badges.tsx
+msgid "スタイル"
+msgstr "style"
+
+#: app/routes/($lang)._main.posts.$post._index/components/recommend-button.tsx
+msgid "推薦済み"
+msgstr "Recommended"
+
+#: app/routes/($lang)._main.posts.$post._index/components/work-article-badges.tsx
+msgid "運営がオリジナル作品と確認した作品です"
+msgstr "Confirmed as an original work by Aipictors"
+
+#: app/routes/($lang)._main.posts.$post._index/components/add-sticker-dialog.tsx
+msgid "追加する"
+msgstr "Add"
+
+#: app/routes/($lang)._main.posts.$post._index/components/work-comment-form.tsx
+msgid "最初は伏せて表示され、押すと見えるコメントにします"
+msgstr "Show this comment collapsed until someone taps it"
+
+#: app/routes/($lang)._main.posts.$post._index/components/ai-evaluation-display.tsx
+msgid "ぴくたーちゃん"
+msgstr "Pictor-chan"
+
+#: app/routes/($lang)._main.posts.$post._index/components/work-comment-premium-result-dialog.tsx
+msgid "プレミアムコイン購入完了"
+msgstr "Premium coin purchase complete"
+
+#. placeholder {0}: balance.premiumCoinsBalance.toLocaleString()
+#: app/routes/($lang)._main.posts.$post._index/components/work-promotion-button.tsx
+msgid "プレミアムコインの残り {0} 枚"
+msgstr "{0} premium coins left"
+
+#: app/routes/($lang)._main.posts.$post._index/components/add-sticker-dialog.tsx
+msgid "自分だけ"
+msgstr "Only me"
+
+#: app/routes/($lang)._main.posts.$post._index/components/work-tag-input.tsx
+msgid "追加するタグを入力"
+msgstr "Enter tags to add"
+
+#: app/routes/($lang)._main.posts.$post._index/components/sticker-button.tsx
+#: app/routes/($lang)._main.posts.$post._index/components/work-comment-quick-stickers.tsx
+msgid "作者が非公開にしたため使えません"
+msgstr "Unavailable: the creator made it private"
+
+#: app/routes/($lang)._main.posts.$post._index/components/add-sticker-dialog.tsx
+msgid "公開するにはタイトルを入力してください"
+msgstr "Add a title to publish"
+
+#: app/routes/($lang)._main.posts.$post._index/components/work-video-view.tsx
+msgid "動画を再生"
+msgstr "Play video"
+
+#: app/routes/($lang)._main.posts.$post._index/components/work-comment-quick-stickers.tsx
+msgctxt "Bookmarked"
+msgid "ブックマーク"
+msgstr "Bookmarked"
+
+#: app/routes/($lang)._main.posts.$post._index/components/add-sticker-dialog.tsx
+msgid "スタンプのプレビュー"
+msgstr "Sticker preview"
+
+#: app/routes/($lang)._main.posts.$post._index/components/sticker-publish-fields.tsx
+msgid "例: ありがとう"
+msgstr "e.g. Thank you"
+
+#: app/routes/($lang)._main.posts.$post._index/components/report-dialog.tsx
+msgid "問題の詳細を入力してください"
+msgstr "Please provide details of the issue"
+
+#: app/routes/($lang)._main.posts.$post._index/components/add-sticker-dialog.tsx
+msgid "使える人"
+msgstr "Who can use it"
+
+#: app/routes/($lang)._main.posts.$post._index/components/work-action-copy-embed.tsx
+msgid "埋め込みコードをコピーしました。ブログなどのHTMLに貼り付けてください。"
+msgstr "Embed code copied. Paste it into the HTML of your blog or site."
+
+#: app/routes/($lang)._main.posts.$post._index/components/work-article.tsx
+msgctxt "related url"
+msgid "関連リンク"
+msgstr "related url"
+
+#: app/routes/($lang)._main.posts.$post._index/components/ai-evaluation-display.tsx
+msgid "AI評価"
+msgstr "AI evaluation"
+
+#: app/routes/($lang)._main.posts.$post._index/components/work-comment-input.tsx
+msgid "このユーザーをブロック中のため、コメントとスタンプは送信できません。"
+msgstr "You cannot send comments or stickers because this user is blocked."
+
+#: app/routes/($lang)._main.posts.$post._index/components/work-comment-form.tsx
+#: app/routes/($lang)._main.posts.$post._index/components/work-comment-input.tsx
+msgid "送信"
+msgstr "Send"
+
+#: app/routes/($lang)._main.posts.$post._index/components/sticker-publish-fields.tsx
+msgid "タグは 10 個までです"
+msgstr "Up to 10 tags"
+
+#: app/routes/($lang)._main.posts.$post._index/components/work-action-menu.tsx
+msgid "その他のメニュー"
+msgstr "More"
+
+#: app/routes/($lang)._main.posts.$post._index/components/work-comment-response.tsx
+#: app/routes/($lang)._main.posts.$post._index/components/work-comment.tsx
+msgid "返信"
+msgstr "Reply"
+
+#: app/routes/($lang)._main.posts.$post._index/components/work-image-analysis-request-card.tsx
+msgid "AI判定の再依頼は前回依頼から24時間後に可能です。"
+msgstr "You can request AI analysis again 24 hours after the previous request."
+
+#: app/routes/($lang)._main.posts.$post._index/components/add-sticker-dialog.tsx
+msgid "画像を選んでください"
+msgstr "Choose an image"
+
+#: app/routes/($lang)._main.posts.$post._index/components/comment-report-dialog.tsx
+msgid "理由を選択"
+msgstr "Select a reason"
+
+#: app/routes/($lang)._main.posts.$post._index/components/delete-work-confirm-dialog.tsx
+msgctxt "Are you sure you want to delete this post?"
+msgid "本当にこの作品を削除しますか？"
+msgstr "Are you sure you want to delete this post?"
+
+#: app/routes/($lang)._main.posts.$post._index/components/comment-appeal-dialog.tsx
+msgid "内容を入力してください"
+msgstr "Please enter the details"
+
+#: app/routes/($lang)._main.posts.$post._index/components/work-image-analysis-request-card.tsx
+msgid "AI判定対象の画像が見つかりません。"
+msgstr "No image is available for AI analysis."
+
+#: app/routes/($lang)._main.posts.$post._index/components/work-action-menu.tsx
+msgid "非公開化に失敗しました"
+msgstr "Failed to hide the work"
+
+#: app/routes/($lang)._main.posts.$post._index/components/work-comment-quick-stickers.tsx
+msgid "すべてのスタンプ"
+msgstr "All stickers"
+
+#: app/routes/($lang)._main.posts.$post._index/components/ai-evaluation-display.tsx
+msgctxt "Retry"
+msgid "やり直す"
+msgstr "Retry"
+
+#: app/routes/($lang)._main.posts.$post._index/components/ai-evaluation-display.tsx
+msgid "作風の傾向（高いほど良いわけではありません）"
+msgstr "Style tendency (higher is not necessarily better)"
+
+#: app/routes/($lang)._main.posts.$post._index/components/work-article-badges.tsx
+msgid "運営が確認してこの年齢区分に設定しました"
+msgstr "Aipictors reviewed the work and set this age rating"
+
+#. placeholder {0}: priceCoins.toLocaleString()
+#: app/routes/($lang)._main.posts.$post._index/components/work-promotion-button.tsx
+msgid "プレミアムコイン {0} 枚で、今から{days}日間この作品を宣伝枠に出せます。プランに入っていなくても使えます。"
+msgstr "Promote this work for {days} days for {0} premium coins. No plan needed."
+
+#: app/routes/($lang)._main.posts.$post._index/components/sticker-dialog-options.tsx
+msgid "一括表示"
+msgstr "Show all"
+
+#: app/routes/($lang)._main.posts.$post._index/components/work-article-description.tsx
+msgid "続きを読む"
+msgstr "Read more"
+
+#: app/routes/($lang)._main.posts.$post._index/components/work-article-badges.tsx
+msgid "使用モデル名"
+msgstr "model name used"
+
+#: app/routes/($lang)._main.posts.$post._index/components/ai-evaluation-display.tsx
+msgid "何度か試しましたが、AIが評価を返しませんでした。内容によっては評価できないことがあります。"
+msgstr "We tried several times, but the AI did not return an evaluation. Some content cannot be evaluated."
+
+#: app/routes/($lang)._main.posts.$post._index/components/ai-evaluation-display.tsx
+#: app/routes/($lang)._main.posts.$post._index/components/ai-evaluation-radar-chart.tsx
+msgid "色彩"
+msgstr "Color"
+
+#: app/routes/($lang)._main.posts.$post._index/components/delete-work-confirm-dialog.tsx
+msgid "作品を削除しました、しばらくしたらアクセスできなくなります"
+msgstr "The post has been deleted"
+
+#: app/routes/($lang)._main.posts.$post._index/components/delete-comment-confirm-dialog.tsx
+msgid "コメントを削除しますか？"
+msgstr "Do you want to delete this comment?"
+
+#: app/routes/($lang)._main.posts.$post._index/components/work-comment.tsx
+msgid "このコメントは審査により他のユーザーには表示されていません。"
+msgstr "This comment is hidden from other users after moderation."
+
+#: app/routes/($lang)._main.posts.$post._index/components/work-action-bookmark.tsx
+msgid "ブックマークを変更できませんでした"
+msgstr "Could not update bookmarks"
+
+#: app/routes/($lang)._main.posts.$post._index/components/sticker-dialog.tsx
+msgid "保存日"
+msgstr "Date saved"
+
+#: app/routes/($lang)._main.posts.$post._index/components/work-action-copy-url.tsx
+msgid "URLをコピー"
+msgstr "Copy URL"
+
+#: app/routes/($lang)._main.posts.$post._index/components/work-video-view.tsx
+msgctxt "Hidden"
+msgid "非表示"
+msgstr "Hidden"
+
+#: app/routes/($lang)._main.posts.$post._index/components/report-dialog.tsx
+msgid "詳細（任意）"
+msgstr "Details (Optional)"
+
+#: app/routes/($lang)._main.posts.$post._index/components/work-comment-input.tsx
+msgid "隠し付き"
+msgstr "Sensitive comment"
+
+#: app/routes/($lang)._main.posts.$post._index/components/work-comment-response.tsx
+#: app/routes/($lang)._main.posts.$post._index/components/work-comment.tsx
+msgid "異議申し立てを受け付けています。確認をお待ちください。"
+msgstr "Your appeal has been received."
+
+#: app/routes/($lang)._main.posts.$post._index/components/comment-report-dialog.tsx
+msgid "必要であれば詳細を入力してください"
+msgstr "Add details if needed"
+
+#. placeholder {0}: toDateTimeText(state.endsAt)
+#: app/routes/($lang)._main.posts.$post._index/components/work-promotion-button.tsx
+msgid "この作品は宣伝中です（{0} まで）"
+msgstr "This work is being promoted until {0}"
+
+#: app/routes/($lang)._main.posts.$post._index/components/sticker-dialog-options.tsx
+msgid "固定"
+msgstr "Pin"
+
+#: app/routes/($lang)._main.posts.$post._index/components/sticker-dialog-options.tsx
+msgid "スタンプの設定"
+msgstr "Sticker settings"
+
+#: app/routes/($lang)._main.posts.$post._index/components/report-dialog.tsx
+msgid "過度なグロテスク表現が含まれている"
+msgstr "Contains excessive gore"
+
+#: app/routes/($lang)._main.posts.$post._index/components/work-comment-input.tsx
+#: app/routes/($lang)._main.posts.$post._index/components/work-comment-list.tsx
+#: app/routes/($lang)._main.posts.$post._index/hooks/use-work-comment-list.ts
+msgid "スタンプの送信に失敗しました。しばらくしてから再度お試しください。"
+msgstr "Failed to send the sticker. Please try again later."
+
+#: app/routes/($lang)._main.posts.$post._index/components/post-acess-type-banner.tsx
+msgid "予約投稿"
+msgstr "Scheduled Post"
+
+#: app/routes/($lang)._main.posts.$post._index/components/work-promotion-button.tsx
+msgid "宣伝枠に出せませんでした"
+msgstr "Failed to promote"
+
+#: app/routes/($lang)._main.posts.$post._index/components/ai-evaluation-display.tsx
+msgid "他のユーザーには表示されません"
+msgstr "Not visible to other users"
+
+#: app/routes/($lang)._main.posts.$post._index/components/work-action-copy-embed.tsx
+msgid "埋め込みコードをコピー"
+msgstr "Copy embed code"
+
+#: app/routes/($lang)._main.posts.$post._index/components/sticker-button.tsx
+msgid "使えません"
+msgstr "Unavailable"
+
+#: app/routes/($lang)._main.posts.$post._index/components/sticker-dialog.tsx
+#: app/routes/($lang)._main.posts.$post._index/components/work-comment-quick-stickers.tsx
+msgid "このスタンプは作者が非公開にしたため使えません。「設定 > スタンプ」の「マイスタンプ」から外せます"
+msgstr "This sticker is unavailable because the creator made it private. You can remove it in Settings > Stickers"
+
+#: app/routes/($lang)._main.posts.$post._index/components/work-comment-input.tsx
+msgctxt "Write a reply"
+msgid "返信する"
+msgstr "Write a reply"
+
+#: app/routes/($lang)._main.posts.$post._index/components/work-action-share.tsx
+msgctxt "AIIllust"
+msgid "AIイラスト"
+msgstr "AIIllust"
+
+#: app/routes/($lang)._main.posts.$post._index/components/work-video-view.tsx
+msgctxt "Shown"
+msgid "表示"
+msgstr "Shown"
+
+#: app/routes/($lang)._main.posts.$post._index/components/work-comment-form.tsx
+msgid "隠し付きにする"
+msgstr "Mark as hidden"
+
+#: app/routes/($lang)._main.posts.$post._index/components/ai-evaluation-display.tsx
+msgid "AI評価を閉じる"
+msgstr "Close AI evaluation"
+
+#: app/routes/($lang)._main.posts.$post._index/components/add-sticker-dialog.tsx
+msgid "スタンプを追加"
+msgstr "Add a sticker"
+
+#: app/routes/($lang)._main.posts.$post._index/components/comment-appeal-dialog.tsx
+msgid "誤判定だと思う理由を入力してください"
+msgstr "Explain why you think this decision is incorrect"
+
+#: app/routes/($lang)._main.posts.$post._index/components/comment-reactions.tsx
+msgid "リアクション"
+msgstr "Reaction"
+
+#: app/routes/($lang)._main.posts.$post._index/components/add-sticker-dialog.tsx
+#: app/routes/($lang)._main.posts.$post._index/components/comment-report-dialog.tsx
+#: app/routes/($lang)._main.posts.$post._index/components/report-dialog.tsx
+msgid "ログインしてください"
+msgstr "Please log in"
+
+#: app/routes/($lang)._main.posts.$post._index/components/work-promotion-button.tsx
+msgid "宣伝する"
+msgstr "Promote"
+
+#: app/routes/($lang)._main.posts.$post._index/components/ai-evaluation-radar-chart.tsx
+msgid "カッコよさ"
+msgstr "Coolness"
+
+#. placeholder {0}: props.imageAnalysisRemainingRequestsToday
+#: app/routes/($lang)._main.posts.$post._index/components/work-image-analysis-request-card.tsx
+msgid "本日の残り回数: {0}"
+msgstr "Remaining requests today: {0}"
+
+#: app/routes/($lang)._main.posts.$post._index/components/work-action-menu.tsx
+msgid "モデレーター: 作品を非公開"
+msgstr "Moderator: Hide work"
+
+#: app/routes/($lang)._main.posts.$post._index/components/report-dialog.tsx
+msgid "無断転載している"
+msgstr "Unauthorized repost"
+
+#: app/routes/($lang)._main.posts.$post._index/components/work-images-end-card.tsx
+msgid "次の作品"
+msgstr "Next work"
+
+#: app/routes/($lang)._main.posts.$post._index/components/ai-evaluation-display.tsx
+msgid "AI評価を生成中です"
+msgstr "AI evaluation is being generated"
+
+#: app/routes/($lang)._main.posts.$post._index/components/work-video-view.tsx
+msgid "オン"
+msgstr "On"
+
+#: app/routes/($lang)._main.posts.$post._index/components/add-sticker-dialog.tsx
+msgid "タイトルを入力してください"
+msgstr "Please enter a title"
+
+#: app/routes/($lang)._main.posts.$post._index/components/work-discovery-sections.tsx
+msgid "新着イラスト"
+msgstr "New works"
+
+#. placeholder {0}: props.work.user.name
+#: app/routes/($lang)._main.posts.$post._index/components/work-images-end-card.tsx
+msgid "{0} のほかの作品"
+msgstr "More from {0}"
+
+#: app/routes/($lang)._main.posts.$post._index/components/add-sticker-dialog.tsx
+msgid "画像を選ぶ"
+msgstr "Choose an image"
+
+#: app/routes/($lang)._main.posts.$post._index/components/work-article.tsx
+msgid "FANZA で販売中"
+msgstr "On sale at FANZA"

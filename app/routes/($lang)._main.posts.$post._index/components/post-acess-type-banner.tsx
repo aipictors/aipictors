@@ -1,4 +1,4 @@
-import { useTranslation } from "~/hooks/use-translation"
+import { useLingui } from "@lingui/react/macro"
 import type { IntrospectionEnum } from "~/lib/introspection-enum"
 import { cn } from "~/lib/utils"
 
@@ -11,21 +11,18 @@ type Props = {
  * 作品バナー
  */
 export function PostAccessTypeBanner(props: Props) {
-  const t = useTranslation()
+  const { t } = useLingui()
 
   const accessTypeText = () => {
     switch (props.postAccessType) {
       case "PUBLIC":
         return ""
       case "PRIVATE":
-        return t("非公開（アーカイブ）", "Private (Archived)")
+        return t`非公開（アーカイブ）`
       case "DRAFT":
-        return t("下書き", "Draft")
+        return t`下書き`
       case "LIMITED":
-        return t(
-          "限定公開（URLを知っているユーザのみ公開）",
-          "Limited (Only users with the URL can view)",
-        )
+        return t`限定公開（URLを知っているユーザのみ公開）`
       default:
         return ""
     }
@@ -48,7 +45,7 @@ export function PostAccessTypeBanner(props: Props) {
 
   const getFuturePost = () => {
     if (props.createdAt * 1000 > Date.now()) {
-      return t("予約投稿", "Scheduled Post")
+      return t`予約投稿`
     }
     return ""
   }

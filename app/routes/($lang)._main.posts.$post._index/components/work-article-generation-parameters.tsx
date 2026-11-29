@@ -1,3 +1,4 @@
+import { useLingui } from "@lingui/react/macro"
 import { Tabs, TabsContent, TabsList, TabsTrigger } from "~/components/ui/tabs"
 import { useState } from "react"
 import { Card } from "~/components/ui/card"
@@ -9,7 +10,6 @@ import {
 } from "~/components/ui/accordion"
 import { Button } from "~/components/ui/button"
 import { toast } from "sonner"
-import { useTranslation } from "~/hooks/use-translation"
 
 type Props = {
   prompt: string | null
@@ -28,7 +28,7 @@ type Props = {
 export function WorkArticleGenerationParameters(props: Props) {
   const [viewGenerationType, setViewGenerationType] = useState("prompt")
 
-  const t = useTranslation()
+  const { t } = useLingui()
 
   if (
     !(
@@ -197,13 +197,15 @@ export function WorkArticleGenerationParameters(props: Props) {
         <Accordion type="single" collapsible>
           <AccordionItem value="setting">
             <AccordionTrigger>
-              {t("生成情報", "Generation Information")}
+              {t({ message: `生成情報`, context: "Generation Information" })}
             </AccordionTrigger>
             <AccordionContent className="space-y-2">
               <div className="space-y-2">
                 {props.prompt && (
                   <div className="space-y-2">
-                    <p className="text-md">{t("プロンプト", "Prompts")}</p>
+                    <p className="text-md">
+                      {t({ message: `プロンプト`, context: "Prompts" })}
+                    </p>
                     <Card className="m-0 max-h-32 overflow-y-auto whitespace-pre-wrap p-2">
                       {props.prompt}
                     </Card>
@@ -214,14 +216,17 @@ export function WorkArticleGenerationParameters(props: Props) {
                       variant={"secondary"}
                       className="w-full"
                     >
-                      {t("コピー", "Copy")}
+                      {t`コピー`}
                     </Button>
                   </div>
                 )}
                 {props.negativePrompt && (
                   <div className="space-y-2">
                     <p className="text-md">
-                      {t("ネガティブプロンプト", "Negative Prompts")}
+                      {t({
+                        message: `ネガティブプロンプト`,
+                        context: "Negative Prompts",
+                      })}
                     </p>
                     <Card className="m-0 max-h-32 overflow-y-auto whitespace-pre-wrap p-2">
                       {props.negativePrompt}
@@ -233,7 +238,7 @@ export function WorkArticleGenerationParameters(props: Props) {
                       variant={"secondary"}
                       className="w-full"
                     >
-                      {t("コピー", "Copy")}
+                      {t`コピー`}
                     </Button>
                   </div>
                 )}

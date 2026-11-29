@@ -1,3 +1,4 @@
+import { useLingui } from "@lingui/react/macro"
 import { useQuery } from "@apollo/client/index"
 import { type FragmentOf, graphql } from "gql.tada"
 import { Heart, ShieldAlert, ShoppingCartIcon } from "lucide-react"
@@ -89,6 +90,7 @@ export function WorkArticle(props: Props) {
   }, [props.work.tagNames])
 
   const t = useTranslation()
+  const { t: tl } = useLingui()
 
   const [targetLanguage, setTargetLanguage] = useState<string | null>(null)
   const [isShowingTranslation, setIsShowingTranslation] = useState(false)
@@ -159,9 +161,7 @@ export function WorkArticle(props: Props) {
   )
 
   const translateLinkLabel =
-    targetLanguage === "ja"
-      ? t("日本語に翻訳", "Translate to Japanese")
-      : t("翻訳", "Translate")
+    targetLanguage === "ja" ? tl`日本語に翻訳` : tl`翻訳`
 
   const onClickTranslate = async () => {
     if (!combinedText) return
@@ -314,7 +314,7 @@ export function WorkArticle(props: Props) {
         {/* どの作品でも参照生成できる（Aipictors 以外で生成した作品はプロンプトかタグを読み込む） */}
         <Link to={`/generation?work=${props.work.id}`}>
           <Button variant={"secondary"} className="w-full">
-            {t("参照生成する", "Generate reference")}
+            {tl`参照生成する`}
           </Button>
         </Link>
         <h1 className="break-words font-bold text-xl leading-snug tracking-tight md:text-2xl">
@@ -372,10 +372,7 @@ export function WorkArticle(props: Props) {
                 {props.work.likesCount > 0 &&
                   props.work.likedUsers.length === 0 && (
                     <p className="mb-2 text-muted-foreground text-sm">
-                      {t(
-                        "匿名いいねのみのため表示できるユーザはいません",
-                        "No non-anonymous likes to display",
-                      )}
+                      {tl`匿名いいねのみのため表示できるユーザはいません`}
                     </p>
                   )}
                 <CarouselWithGradation
@@ -401,9 +398,7 @@ export function WorkArticle(props: Props) {
               to={`/themes/${props.work.dailyTheme.dateText.replace(/-/g, "/")}`}
               className="w-fit text-sm hover:underline"
             >
-              <span className="text-muted-foreground">
-                {t("参加お題", "Theme")}:
-              </span>{" "}
+              <span className="text-muted-foreground">{tl`参加お題`}:</span>{" "}
               <span className="font-medium">
                 {t.tag(
                   props.work.dailyTheme.title,
@@ -428,7 +423,7 @@ export function WorkArticle(props: Props) {
             <Card>
               <CardContent className="p-2">
                 <div className="flex flex-col">
-                  <p>{t("関連リンク", "related url")}</p>
+                  <p>{tl({ message: `関連リンク`, context: "related url" })}</p>
                   <a
                     href={props.work.relatedUrl}
                     target="_blank"
@@ -449,7 +444,7 @@ export function WorkArticle(props: Props) {
           >
             <Button variant={"secondary"} className="w-full gap-2">
               <ShoppingCartIcon className="size-4" />
-              {t("FANZA で販売中", "On sale at FANZA")}
+              {tl`FANZA で販売中`}
             </Button>
           </a>
         )}
@@ -458,12 +453,7 @@ export function WorkArticle(props: Props) {
           props.work.user.id === appContext.userId && (
             <p className="flex items-center gap-x-2 font-bold opacity-60">
               <ShieldAlert className="block size-6" />
-              <p>
-                {t(
-                  "生成情報は非公開状態です、ご自身のみ閲覧可能です",
-                  "Generation information is private and only viewable by you.",
-                )}
-              </p>
+              <p>{tl`生成情報は非公開状態です、ご自身のみ閲覧可能です`}</p>
             </p>
           )}
         <WorkArticleGenerationParameters

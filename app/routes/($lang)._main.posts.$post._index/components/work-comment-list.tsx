@@ -1,7 +1,7 @@
+import { useLingui } from "@lingui/react/macro"
 import { toast } from "sonner"
 import { ExpansionTransition } from "~/components/expansion-transition"
 import { Button } from "~/components/ui/button"
-import { useTranslation } from "~/hooks/use-translation"
 import { CommentReactionsProvider } from "~/routes/($lang)._main.posts.$post._index/components/comment-reactions"
 import { StickerDialog } from "~/routes/($lang)._main.posts.$post._index/components/sticker-dialog"
 import { WorkCommentExpandedThread } from "~/routes/($lang)._main.posts.$post._index/components/work-comment-expanded-thread"
@@ -24,7 +24,7 @@ export { CommentListItemFragment } from "~/routes/($lang)._main.posts.$post._ind
  * 作品へのコメント一覧
  */
 export function WorkCommentList(props: WorkCommentListProps) {
-  const t = useTranslation()
+  const { t } = useLingui()
   const state = useWorkCommentList(props)
   const {
     coinBalances,
@@ -51,10 +51,7 @@ export function WorkCommentList(props: WorkCommentListProps) {
     } catch (error) {
       toast(
         getApolloErrorMessage(error) ??
-          t(
-            "スタンプの送信に失敗しました。しばらくしてから再度お試しください。",
-            "Failed to send the sticker. Please try again later.",
-          ),
+          t`スタンプの送信に失敗しました。しばらくしてから再度お試しください。`,
       )
     }
   }
@@ -70,7 +67,7 @@ export function WorkCommentList(props: WorkCommentListProps) {
       <div className="space-y-4">
         <div className="flex items-center justify-between gap-2">
           <h2 className="flex items-baseline gap-2 font-bold text-base">
-            {t("コメント", "Comments")}
+            {t`コメント`}
             <span className="font-normal text-muted-foreground text-sm tabular-nums">
               {props.isLoadingComments &&
               showComments.length === 0 &&
@@ -82,10 +79,7 @@ export function WorkCommentList(props: WorkCommentListProps) {
         </div>
         {props.isWorkOwnerBlocked && (
           <div className="rounded-md bg-gray-100 p-3 text-gray-600 text-sm dark:bg-gray-800 dark:text-gray-400">
-            {t(
-              "ブロック中のユーザーにはコメントできません",
-              "Cannot comment to blocked users",
-            )}
+            {t`ブロック中のユーザーにはコメントできません`}
           </div>
         )}
         <WorkCommentForm
@@ -111,7 +105,7 @@ export function WorkCommentList(props: WorkCommentListProps) {
             <div
               role="status"
               className="space-y-5"
-              aria-label={t("コメントを読み込み中", "Loading comments")}
+              aria-label={t`コメントを読み込み中`}
             >
               {[0, 1, 2].map((index) => (
                 <div key={index} className="flex animate-pulse gap-3">
@@ -146,7 +140,8 @@ export function WorkCommentList(props: WorkCommentListProps) {
           <ExpansionTransition
             triggerChildren={
               <Button className="w-full" variant={"secondary"}>
-                {t("もっと見る", "Load more")} ({showCommentsAfterMore.length})
+                {t({ message: `もっと見る`, context: "Load more" })} (
+                {showCommentsAfterMore.length})
               </Button>
             }
             oneTimeExpand={true}

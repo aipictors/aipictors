@@ -1,3 +1,4 @@
+import { useLingui } from "@lingui/react/macro"
 import { useState } from "react"
 import {
   AlertDialog,
@@ -10,7 +11,6 @@ import {
   AlertDialogTitle,
   AlertDialogTrigger,
 } from "~/components/ui/alert-dialog"
-import { useTranslation } from "~/hooks/use-translation"
 
 type Props = {
   onDeleteComment: () => void
@@ -20,7 +20,7 @@ type Props = {
  * コメント削除の確認ダイアログ
  */
 export function DeleteCommentConfirmDialog(props: Props) {
-  const t = useTranslation()
+  const { t } = useLingui()
   const [isOpen, setIsOpen] = useState(false)
 
   return (
@@ -35,22 +35,19 @@ export function DeleteCommentConfirmDialog(props: Props) {
             }
           }}
         >
-          {t("削除", "Delete")}
+          {t`削除`}
         </p>
       </AlertDialogTrigger>
       <AlertDialogContent>
         <AlertDialogHeader>
-          <AlertDialogTitle>{t("確認", "Confirm")}</AlertDialogTitle>
+          <AlertDialogTitle>{t`確認`}</AlertDialogTitle>
           <AlertDialogDescription>
-            {t(
-              "コメントを削除しますか？",
-              "Do you want to delete this comment?",
-            )}
+            {t`コメントを削除しますか？`}
           </AlertDialogDescription>
         </AlertDialogHeader>
         <AlertDialogFooter>
           <AlertDialogCancel onClick={() => setIsOpen(false)}>
-            {t("キャンセル", "Cancel")}
+            {t`キャンセル`}
           </AlertDialogCancel>
           <AlertDialogAction
             onClick={() => {
@@ -58,7 +55,7 @@ export function DeleteCommentConfirmDialog(props: Props) {
               setIsOpen(false)
             }}
           >
-            {t("削除", "Delete")}
+            {t`削除`}
           </AlertDialogAction>
         </AlertDialogFooter>
       </AlertDialogContent>

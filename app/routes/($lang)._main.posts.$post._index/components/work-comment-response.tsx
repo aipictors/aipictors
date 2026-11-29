@@ -1,3 +1,4 @@
+import { useLingui } from "@lingui/react/macro"
 import { useMutation } from "@apollo/client/index"
 import { useLocation } from "@remix-run/react"
 import { graphql } from "gql.tada"
@@ -21,7 +22,6 @@ import { OfficialBadge } from "~/components/official-badge"
 import { Avatar, AvatarFallback, AvatarImage } from "~/components/ui/avatar"
 import { Button } from "~/components/ui/button"
 import { UserAvatarWithFrame } from "~/components/user/user-avatar-with-frame"
-import { useTranslation } from "~/hooks/use-translation"
 import { Link } from "~/lib/app/locale-router"
 import { cn } from "~/lib/utils"
 import { CommentAppealDialog } from "~/routes/($lang)._main.posts.$post._index/components/comment-appeal-dialog"
@@ -87,7 +87,7 @@ type Props = {
  * 作品のコメントへの返信
  */
 export function WorkCommentResponse(props: Props) {
-  const t = useTranslation()
+  const { t } = useLingui()
 
   const [targetLanguage, setTargetLanguage] = React.useState<string | null>(
     null,
@@ -138,10 +138,7 @@ export function WorkCommentResponse(props: Props) {
       !(targetLanguage === "ja" && isProbablyJapanese(props.text)),
   )
 
-  const translateLinkLabel =
-    targetLanguage === "ja"
-      ? t("日本語に翻訳", "Translate to Japanese")
-      : t("翻訳", "Translate")
+  const translateLinkLabel = targetLanguage === "ja" ? t`日本語に翻訳` : t`翻訳`
 
   const onClickTranslate = async () => {
     if (!props.text) return
@@ -169,12 +166,7 @@ export function WorkCommentResponse(props: Props) {
 
       if (!result) {
         setIsShowingTranslation(false)
-        toast.error(
-          t(
-            "翻訳に失敗しました。しばらくしてからお試しください。",
-            "Failed to translate. Please try again later.",
-          ),
-        )
+        toast.error(t`翻訳に失敗しました。しばらくしてからお試しください。`)
         return
       }
 
@@ -182,12 +174,7 @@ export function WorkCommentResponse(props: Props) {
     } catch (e) {
       console.error(e)
       setIsShowingTranslation(false)
-      toast.error(
-        t(
-          "翻訳に失敗しました。しばらくしてからお試しください。",
-          "Failed to translate. Please try again later.",
-        ),
-      )
+      toast.error(t`翻訳に失敗しました。しばらくしてからお試しください。`)
     } finally {
       setIsTranslating(false)
     }
@@ -205,12 +192,7 @@ export function WorkCommentResponse(props: Props) {
       })
     } catch (e) {
       console.error(e)
-      toast.error(
-        t(
-          "既に削除済みの可能性があります、しばらくしたら反映されます",
-          "It may have already been deleted, it will be reflected after a while",
-        ),
-      )
+      toast.error(t`既に削除済みの可能性があります、しばらくしたら反映されます`)
     }
   }
 
@@ -219,16 +201,14 @@ export function WorkCommentResponse(props: Props) {
     return (
       <div className="flex items-center space-x-4 rounded-lg border p-2 pl-16">
         <EyeOff className="size-5 text-gray-400" />
-        <p className="flex-1 text-sm">
-          {t("報告した返信です", "You reported this reply")}
-        </p>
+        <p className="flex-1 text-sm">{t`報告した返信です`}</p>
         <Button
           variant="secondary"
           size="sm"
           onClick={() => setShowReportedComment(true)}
         >
           <Eye className="mr-2 size-4" />
-          {t("表示", "Show")}
+          {t`表示`}
         </Button>
       </div>
     )
@@ -240,12 +220,7 @@ export function WorkCommentResponse(props: Props) {
       <div className="flex items-center space-x-4 rounded-lg border p-2 pl-16">
         <EyeOff className="size-5 text-gray-400" />
         <div className="flex-1">
-          <p className="text-sm">
-            {t(
-              "ミュートしているユーザの返信です",
-              "This is a reply from a muted user",
-            )}
-          </p>
+          <p className="text-sm">{t`ミュートしているユーザの返信です`}</p>
         </div>
         <Button
           variant="secondary"
@@ -253,7 +228,7 @@ export function WorkCommentResponse(props: Props) {
           onClick={() => setShowMutedComment(true)}
         >
           <Eye className="mr-2 size-4" />
-          {t("表示", "Show")}
+          {t`表示`}
         </Button>
       </div>
     )
@@ -266,10 +241,7 @@ export function WorkCommentResponse(props: Props) {
         <EyeOff className="size-5 text-gray-400" />
         <div className="flex-1">
           <p className="text-sm">
-            {t(
-              "隠し付き（もしくはセンシティブ）な返信です",
-              "This is a sensitive reply",
-            )}
+            {t`隠し付き（もしくはセンシティブ）な返信です`}
           </p>
         </div>
         <Button
@@ -278,7 +250,7 @@ export function WorkCommentResponse(props: Props) {
           onClick={() => setShowSensitiveComment(true)}
         >
           <Eye className="mr-2 size-4" />
-          {t("表示", "Show")}
+          {t`表示`}
         </Button>
       </div>
     )
@@ -308,10 +280,7 @@ export function WorkCommentResponse(props: Props) {
             <p className="flex items-center gap-1 text-muted-foreground text-xs">
               <CornerDownRightIcon className="size-3 shrink-0" />
               <span className="truncate">
-                {t(
-                  `${props.replyToUserName} さんのコメントへの返信`,
-                  `Reply to ${props.replyToUserName}`,
-                )}
+                {t`${props.replyToUserName} さんのコメントへの返信`}
               </span>
             </p>
           )}
@@ -336,7 +305,7 @@ export function WorkCommentResponse(props: Props) {
               <div className="flex items-center space-x-1">
                 <EyeOff className="size-3 text-gray-400" />
                 <span className="text-gray-500 text-xs dark:text-gray-400">
-                  {t("ミュート中", "Muted")}
+                  {t`ミュート中`}
                 </span>
               </div>
             )}
@@ -349,17 +318,11 @@ export function WorkCommentResponse(props: Props) {
               <div className="rounded-md border border-amber-200 bg-amber-50 p-2 text-amber-900 text-xs">
                 <p>
                   {props.moderationSummary.userNotice ??
-                    t(
-                      "この返信は審査により他のユーザーには表示されていません。",
-                      "This reply is hidden from other users after moderation.",
-                    )}
+                    t`この返信は審査により他のユーザーには表示されていません。`}
                 </p>
                 {props.moderationSummary.appealedAt && (
                   <p className="mt-1 opacity-80">
-                    {t(
-                      "異議申し立てを受け付けています。確認をお待ちください。",
-                      "Your appeal has been received.",
-                    )}
+                    {t`異議申し立てを受け付けています。確認をお待ちください。`}
                   </p>
                 )}
               </div>
@@ -371,16 +334,14 @@ export function WorkCommentResponse(props: Props) {
                 disabled={isTranslating}
                 className="text-muted-foreground text-xs underline underline-offset-2 hover:text-foreground disabled:cursor-default disabled:opacity-50"
               >
-                {isShowingTranslation
-                  ? t("原文を表示", "Show original")
-                  : translateLinkLabel}
+                {isShowingTranslation ? t`原文を表示` : translateLinkLabel}
               </button>
             )}
             {isShowingTranslation && (
               <div className="rounded-md bg-muted p-2">
                 {isTranslating ? (
                   <p className="text-muted-foreground text-xs">
-                    {t("翻訳中...", "Translating...")}
+                    {t`翻訳中...`}
                   </p>
                 ) : (
                   <p className="whitespace-pre-wrap break-words text-muted-foreground text-sm">
@@ -394,7 +355,7 @@ export function WorkCommentResponse(props: Props) {
             <Link
               className="group block w-32 overflow-hidden rounded-md"
               to={`/stickers/${props.stickerId}`}
-              aria-label={t("スタンプ", "Sticker")}
+              aria-label={t`スタンプ`}
             >
               <img
                 className="aspect-square w-32 overflow-hidden rounded-md object-contain transition-transform duration-300 group-hover:scale-105"
@@ -447,7 +408,7 @@ export function WorkCommentResponse(props: Props) {
                   }
                   disabled={props.isDisabledCommentLike}
                   className={"h-7 gap-1 px-2 text-xs"}
-                  aria-label={t("いいね", "Like")}
+                  aria-label={t`いいね`}
                 >
                   <ThumbsUpIcon
                     className={cn(
@@ -484,7 +445,7 @@ export function WorkCommentResponse(props: Props) {
                     >
                       <button
                         type="button"
-                        aria-label={t("スタンプの詳細", "Sticker details")}
+                        aria-label={t`スタンプの詳細`}
                         className="inline-flex size-7 items-center justify-center rounded-md hover:bg-muted hover:text-foreground"
                       >
                         <ArrowDownToLine className="size-3.5" />
@@ -504,7 +465,7 @@ export function WorkCommentResponse(props: Props) {
                   onClick={() => setOpenReplyInput(!openReplyInput)}
                 >
                   <Reply className="size-3" />
-                  {openReplyInput ? t("閉じる", "Close") : t("返信", "Reply")}
+                  {openReplyInput ? t`閉じる` : t`返信`}
                 </Button>
               </>
             )}
@@ -515,7 +476,7 @@ export function WorkCommentResponse(props: Props) {
                 onClick={() => setShowMutedComment(false)}
               >
                 <EyeOff className="mr-1 size-3" />
-                {t("非表示", "Hide")}
+                {t`非表示`}
               </Button>
             )}
             {props.isSensitive && (
@@ -525,7 +486,7 @@ export function WorkCommentResponse(props: Props) {
                 onClick={() => setShowSensitiveComment(false)}
               >
                 <EyeOff className="mr-1 size-3" />
-                {t("非表示", "Hide")}
+                {t`非表示`}
               </Button>
             )}
             {props.isMine && props.moderationSummary?.canAppeal && (

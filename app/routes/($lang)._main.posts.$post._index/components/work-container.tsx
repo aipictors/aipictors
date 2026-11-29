@@ -1,3 +1,4 @@
+import { useLingui } from "@lingui/react/macro"
 import { useMutation, useQuery } from "@apollo/client/index"
 import { useLocation } from "@remix-run/react"
 import { type FragmentOf, graphql } from "gql.tada"
@@ -231,6 +232,7 @@ export function WorkContainer(props: Props) {
     passData?.type === "PREMIUM"
 
   const t = useTranslation()
+  const { t: tl } = useLingui()
   const randomTagLabel = randomTag
     ? t.tag(
         randomTag,
@@ -317,7 +319,7 @@ export function WorkContainer(props: Props) {
                 <FollowSuggestions
                   userId={work.user.id}
                   userName={work.user.name}
-                  title={t("おすすめのクリエイター", "Suggested creators")}
+                  title={tl`おすすめのクリエイター`}
                 />
               </WorkLazySection>
             )}
@@ -379,10 +381,7 @@ export function WorkContainer(props: Props) {
                       </Link>
                       <div className="absolute top-0 right-0">
                         <CrossPlatformTooltip
-                          text={t(
-                            "提携広告です、広告主様を募集中です。メールまたはDMにてご連絡ください。",
-                            "This is a partnered advertisement. We are accepting new advertisers. Please contact us via email or DM.",
-                          )}
+                          text={tl`提携広告です、広告主様を募集中です。メールまたはDMにてご連絡ください。`}
                         />
                       </div>
                     </div>
@@ -447,7 +446,7 @@ export function WorkContainer(props: Props) {
                     to={`/tags/${encodeURIComponent(randomTag)}`}
                     className="flex shrink-0 items-center text-muted-foreground text-sm hover:text-foreground"
                   >
-                    {t("すべて見る", "See all")}
+                    {tl`すべて見る`}
                     <ChevronRightIcon className="size-4" />
                   </Link>
                 </div>

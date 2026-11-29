@@ -1,5 +1,5 @@
+import { useLingui } from "@lingui/react/macro"
 import { useEffect, useState, useRef } from "react"
-import { useTranslation } from "~/hooks/use-translation"
 
 type Props = {
   scores: {
@@ -26,7 +26,7 @@ export function AiEvaluationRadarChart(props: Props) {
   const [isVisible, setIsVisible] = useState(false)
   const [containerSize, setContainerSize] = useState(240)
   const containerRef = useRef<HTMLDivElement>(null)
-  const t = useTranslation()
+  const { t } = useLingui()
 
   // レスポンシブサイズの計算
   useEffect(() => {
@@ -90,14 +90,14 @@ export function AiEvaluationRadarChart(props: Props) {
   }, [isVisible, props.scores])
 
   const criteria = [
-    { key: "cuteness", label: t("可愛さ", "Cuteness"), color: "#ff6b9d" },
-    { key: "coolness", label: t("カッコよさ", "Coolness"), color: "#4dabf7" },
-    { key: "beauty", label: t("美しさ", "Beauty"), color: "#69db7c" },
-    { key: "originality", label: t("独創性", "Originality"), color: "#ffa726" },
-    { key: "composition", label: t("構図", "Composition"), color: "#ab47bc" },
-    { key: "color", label: t("色彩", "Color"), color: "#ef5350" },
-    { key: "detail", label: t("細部", "Detail"), color: "#42a5f5" },
-    { key: "consistency", label: t("一貫性", "Consistency"), color: "#66bb6a" },
+    { key: "cuteness", label: t`可愛さ`, color: "#ff6b9d" },
+    { key: "coolness", label: t`カッコよさ`, color: "#4dabf7" },
+    { key: "beauty", label: t`美しさ`, color: "#69db7c" },
+    { key: "originality", label: t`独創性`, color: "#ffa726" },
+    { key: "composition", label: t`構図`, color: "#ab47bc" },
+    { key: "color", label: t`色彩`, color: "#ef5350" },
+    { key: "detail", label: t`細部`, color: "#42a5f5" },
+    { key: "consistency", label: t`一貫性`, color: "#66bb6a" },
   ]
 
   // ポイント座標計算
@@ -144,9 +144,7 @@ export function AiEvaluationRadarChart(props: Props) {
         style={{ opacity: isVisible ? 1 : 0 }}
         viewBox={`0 0 ${size} ${size}`}
       >
-        <title>
-          {t("AI評価レーダーチャート", "AI Evaluation Radar Chart")}
-        </title>
+        <title>{t`AI評価レーダーチャート`}</title>
 
         {/* グリッド線 */}
         <g className="opacity-30">

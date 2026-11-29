@@ -1,3 +1,4 @@
+import { useLingui } from "@lingui/react/macro"
 import { useMutation, useQuery } from "@apollo/client/index"
 import { graphql } from "gql.tada"
 import {
@@ -21,7 +22,6 @@ import {
   DialogTrigger,
 } from "~/components/ui/dialog"
 import { AuthContext } from "~/contexts/auth-context"
-import { useTranslation } from "~/hooks/use-translation"
 import { cn } from "~/lib/utils"
 import { StickerPublishFields } from "~/routes/($lang)._main.posts.$post._index/components/sticker-publish-fields"
 import { STICKER_ANIMATED_GIF_OPTIONS } from "~/utils/animated-gif-to-webp"
@@ -43,7 +43,7 @@ type Props = {
 export function AddStickerDialog(props: Props) {
   const authContext = useContext(AuthContext)
 
-  const t = useTranslation()
+  const { t } = useLingui()
 
   const [imageBase64, setImageBase64] = useState(props.defaultImageBase64 ?? "")
 
@@ -118,17 +118,17 @@ export function AddStickerDialog(props: Props) {
 
   const submitSticker = async () => {
     if (imageBase64 === "") {
-      toast(t("画像を選択してください", "Please select an image"))
+      toast(t`画像を選択してください`)
       return
     }
 
     if (authContext.isLoading || authContext.isNotLoggedIn) {
-      toast(t("ログインしてください", "Please log in"))
+      toast(t`ログインしてください`)
       return
     }
 
     if (isPublic && title.trim() === "") {
-      toast(t("タイトルを入力してください", "Please enter a title"))
+      toast(t`タイトルを入力してください`)
       return
     }
 
@@ -138,7 +138,7 @@ export function AddStickerDialog(props: Props) {
     )
 
     if (uploadedImageUrl === "") {
-      toast(t("画像のアップロードに失敗しました", "Failed to upload the image"))
+      toast(t`画像のアップロードに失敗しました`)
       return
     }
 
@@ -155,7 +155,7 @@ export function AddStickerDialog(props: Props) {
       })
 
       if (!newSticker || !newSticker.data) {
-        toast(t("スタンプの作成に失敗しました", "Failed to create the sticker"))
+        toast(t`スタンプの作成に失敗しました`)
         return
       }
 
@@ -173,11 +173,8 @@ export function AddStickerDialog(props: Props) {
 
       toast(
         isPublic
-          ? t("スタンプを公開しました", "Sticker published")
-          : t(
-              "非公開で作成しました。公開は「設定 > スタンプ」からできます",
-              "Created as private. You can publish it from Settings > Stickers",
-            ),
+          ? t`スタンプを公開しました`
+          : t`非公開で作成しました。公開は「設定 > スタンプ」からできます`,
       )
       onClose()
     } catch (error) {
@@ -194,9 +191,9 @@ export function AddStickerDialog(props: Props) {
 
   const submitHint =
     imageBase64 === ""
-      ? t("画像を選んでください", "Choose an image")
+      ? t`画像を選んでください`
       : missingPublishField
-        ? t("公開するにはタイトルを入力してください", "Add a title to publish")
+        ? t`公開するにはタイトルを入力してください`
         : null
 
   return (
@@ -215,12 +212,9 @@ export function AddStickerDialog(props: Props) {
       ) : null}
       <DialogContent className="flex w-[calc(100%-1.5rem)] max-w-3xl flex-col gap-0 overflow-hidden p-0 sm:rounded-2xl">
         <DialogHeader className="space-y-1 border-b px-5 py-4 pr-14 text-left">
-          <DialogTitle>{t("スタンプを追加", "Add a sticker")}</DialogTitle>
+          <DialogTitle>{t`スタンプを追加`}</DialogTitle>
           <DialogDescription>
-            {t(
-              "画像を選んで、使う範囲を決めるだけで追加できます",
-              "Choose an image and who can use it",
-            )}
+            {t`画像を選んで、使う範囲を決めるだけで追加できます`}
           </DialogDescription>
         </DialogHeader>
 
@@ -242,9 +236,7 @@ export function AddStickerDialog(props: Props) {
                   type="button"
                   disabled={isBusy}
                   aria-label={
-                    imageBase64 === ""
-                      ? t("画像を選ぶ", "Choose an image")
-                      : t("画像を変更", "Change image")
+                    imageBase64 === "" ? t`画像を選ぶ` : t`画像を変更`
                   }
                   className={cn(
                     "group relative flex aspect-square w-full flex-col items-center justify-center gap-2 overflow-hidden rounded-2xl border-2 text-center transition-colors",
@@ -261,26 +253,21 @@ export function AddStickerDialog(props: Props) {
                       <span className="flex size-14 items-center justify-center rounded-full bg-background shadow-sm">
                         <ImagePlusIcon className="size-6 text-primary" />
                       </span>
-                      <span className="font-bold text-sm">
-                        {t("画像を選ぶ", "Choose an image")}
-                      </span>
+                      <span className="font-bold text-sm">{t`画像を選ぶ`}</span>
                       <span className="hidden text-muted-foreground text-xs sm:block">
-                        {t(
-                          "またはここにドラッグ＆ドロップ",
-                          "or drag and drop here",
-                        )}
+                        {t`またはここにドラッグ＆ドロップ`}
                       </span>
                     </>
                   ) : (
                     <>
                       <img
                         src={imageBase64}
-                        alt={t("スタンプのプレビュー", "Sticker preview")}
+                        alt={t`スタンプのプレビュー`}
                         className="size-full object-contain p-3"
                       />
                       <span className="absolute inset-x-0 bottom-0 flex items-center justify-center gap-1 bg-black/55 py-1.5 text-white text-xs opacity-100 transition-opacity sm:opacity-0 sm:group-focus-visible:opacity-100 sm:group-hover:opacity-100">
                         <RefreshCwIcon className="size-3.5" />
-                        {t("画像を変更", "Change image")}
+                        {t`画像を変更`}
                       </span>
                     </>
                   )}
@@ -288,15 +275,9 @@ export function AddStickerDialog(props: Props) {
               </CropImageField>
               {imageBase64 === "" ? (
                 <p className="text-center text-muted-foreground text-xs leading-relaxed">
-                  {t(
-                    "PNG・JPG・WebP・アニメーション（GIF / APNG / WebP）",
-                    "PNG, JPG, WebP or animated GIF / APNG / WebP",
-                  )}
+                  {t`PNG・JPG・WebP・アニメーション（GIF / APNG / WebP）`}
                   <br />
-                  {t(
-                    "正方形に切り抜きます（アニメーションはそのまま）",
-                    "Cropped to a square (animations are kept as is)",
-                  )}
+                  {t`正方形に切り抜きます（アニメーションはそのまま）`}
                 </p>
               ) : (
                 <Button
@@ -308,40 +289,32 @@ export function AddStickerDialog(props: Props) {
                   onClick={onDeleteImage}
                 >
                   <Trash2Icon className="mr-1.5 size-4" />
-                  {t("画像を外す", "Remove image")}
+                  {t`画像を外す`}
                 </Button>
               )}
             </div>
 
             <div className="min-w-0 space-y-5">
               <div className="space-y-2">
-                <p className="font-medium text-sm">
-                  {t("使える人", "Who can use it")}
-                </p>
+                <p className="font-medium text-sm">{t`使える人`}</p>
                 <fieldset
-                  aria-label={t("使える人", "Who can use it")}
+                  aria-label={t`使える人`}
                   className="grid min-w-0 grid-cols-2 gap-2"
                 >
                   <VisibilityOption
                     isSelected={!isPublic}
                     disabled={isBusy}
                     icon={<LockIcon className="size-4" />}
-                    title={t("自分だけ", "Only me")}
-                    description={t(
-                      "自分のコメントで使えます。あとから公開もできます",
-                      "Use it in your comments. You can publish it later",
-                    )}
+                    title={t`自分だけ`}
+                    description={t`自分のコメントで使えます。あとから公開もできます`}
                     onSelect={() => setIsPublic(false)}
                   />
                   <VisibilityOption
                     isSelected={isPublic}
                     disabled={isBusy}
                     icon={<GlobeIcon className="size-4" />}
-                    title={t("みんなに公開", "Everyone")}
-                    description={t(
-                      "スタンプ広場に載り、誰でも使えます",
-                      "Listed in the sticker square for everyone",
-                    )}
+                    title={t`みんなに公開`}
+                    description={t`スタンプ広場に載り、誰でも使えます`}
                     onSelect={() => setIsPublic(true)}
                   />
                 </fieldset>
@@ -373,7 +346,7 @@ export function AddStickerDialog(props: Props) {
               disabled={isBusy}
               onClick={onClose}
             >
-              {t("キャンセル", "Cancel")}
+              {t`キャンセル`}
             </Button>
             <Button
               type="button"
@@ -384,12 +357,12 @@ export function AddStickerDialog(props: Props) {
               {isBusy ? (
                 <>
                   <Loader2Icon className="mr-1.5 size-4 animate-spin" />
-                  {t("追加しています", "Adding")}
+                  {t`追加しています`}
                 </>
               ) : isPublic ? (
-                t("公開して追加", "Publish")
+                t`公開して追加`
               ) : (
-                t("追加する", "Add")
+                t`追加する`
               )}
             </Button>
           </div>

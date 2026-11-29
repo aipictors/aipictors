@@ -1,8 +1,8 @@
+import { useLingui } from "@lingui/react/macro"
 import { useMutation, gql } from "@apollo/client/index"
 import { MessageSquareWarning } from "lucide-react"
 import { useState } from "react"
 import { toast } from "sonner"
-import { useTranslation } from "~/hooks/use-translation"
 import { Button } from "~/components/ui/button"
 import {
   Dialog,
@@ -19,14 +19,14 @@ type Props = {
 }
 
 export function CommentAppealDialog(props: Props) {
-  const t = useTranslation()
+  const { t } = useLingui()
   const [open, setOpen] = useState(false)
   const [text, setText] = useState("")
   const [mutation, { loading }] = useMutation(appealCommentModerationMutation)
 
   const onAppeal = async () => {
     if (text.trim().length < 5) {
-      toast(t("内容を入力してください", "Please enter the details"))
+      toast(t`内容を入力してください`)
       return
     }
 
@@ -39,12 +39,7 @@ export function CommentAppealDialog(props: Props) {
           },
         },
       })
-      toast(
-        t(
-          "異議申し立てを送信しました。確認までお待ちください。",
-          "Your appeal has been submitted.",
-        ),
-      )
+      toast(t`異議申し立てを送信しました。確認までお待ちください。`)
       setText("")
       setOpen(false)
     } catch (error) {
@@ -59,27 +54,22 @@ export function CommentAppealDialog(props: Props) {
       <DialogTrigger asChild>
         <Button size="sm" variant="ghost" className="h-auto px-1 text-xs">
           <MessageSquareWarning className="mr-1 size-3" />
-          {t("異議申し立て", "Appeal")}
+          {t`異議申し立て`}
         </Button>
       </DialogTrigger>
       <DialogContent>
         <DialogHeader>
-          <DialogTitle>
-            {t("コメント審査に異議申し立て", "Appeal moderation")}
-          </DialogTitle>
+          <DialogTitle>{t`コメント審査に異議申し立て`}</DialogTitle>
         </DialogHeader>
         <Textarea
           value={text}
           onChange={(event) => setText(event.target.value)}
-          placeholder={t(
-            "誤判定だと思う理由を入力してください",
-            "Explain why you think this decision is incorrect",
-          )}
+          placeholder={t`誤判定だと思う理由を入力してください`}
           className="min-h-32 resize-none"
         />
         <DialogFooter>
           <Button onClick={onAppeal} disabled={loading}>
-            {t("送信", "Submit")}
+            {t({ message: `送信`, context: "Submit" })}
           </Button>
         </DialogFooter>
       </DialogContent>

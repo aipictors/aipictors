@@ -1,3 +1,4 @@
+import { useLingui } from "@lingui/react/macro"
 import { CroppedWorkSquare } from "~/components/cropped-work-square"
 import {
   Tooltip,
@@ -17,6 +18,7 @@ type Props = {
 
 export function WorkNextAndPrevious(props: Props) {
   const t = useTranslation()
+  const { t: tl } = useLingui()
 
   if (props.work === null) return null
 
@@ -57,19 +59,14 @@ export function WorkNextAndPrevious(props: Props) {
   return (
     <>
       <div className="flex items-center font-semibold text-sm">
-        <h2>{t("前後の作品", "Next and Previous Works")}</h2>
+        <h2>{tl`前後の作品`}</h2>
         <TooltipProvider>
           <Tooltip>
             <TooltipTrigger asChild>
               <HelpCircleIcon className="ml-1 w-4" />
             </TooltipTrigger>
             <TooltipContent>
-              <p>
-                {t(
-                  "[Q][E]キーで移動することもできます",
-                  "You can also use the [Q][E] keys to navigate",
-                )}
-              </p>
+              <p>{tl`[Q][E]キーで移動することもできます`}</p>
             </TooltipContent>
           </Tooltip>
         </TooltipProvider>

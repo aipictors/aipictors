@@ -1,5 +1,6 @@
 "use client"
 
+import { useLingui } from "@lingui/react/macro"
 import { useState } from "react"
 import {
   AlertDialog,
@@ -12,7 +13,6 @@ import {
   AlertDialogTitle,
   AlertDialogTrigger,
 } from "~/components/ui/alert-dialog"
-import { useTranslation } from "~/hooks/use-translation"
 import { Button } from "~/components/ui/button"
 import { Loader2Icon, Trash } from "lucide-react"
 import { toast } from "sonner"
@@ -24,7 +24,7 @@ type Props = {
 }
 
 export function DeleteWorkConfirmDialog(props: Props) {
-  const t = useTranslation()
+  const { t } = useLingui()
 
   const [deleteWork, { loading: isDeletingWork }] =
     useMutation(DeleteWorkMutation)
@@ -41,12 +41,7 @@ export function DeleteWorkConfirmDialog(props: Props) {
         },
       },
     })
-    toast(
-      t(
-        "作品を削除しました、しばらくしたらアクセスできなくなります",
-        "The post has been deleted",
-      ),
-    )
+    toast(t`作品を削除しました、しばらくしたらアクセスできなくなります`)
     setIsDeleted(true)
   }
 
@@ -64,25 +59,25 @@ export function DeleteWorkConfirmDialog(props: Props) {
           ) : (
             <Trash />
           )}
-          {isDeleted ? t("削除済み", "Deleted") : t("削除", "Delete")}
+          {isDeleted ? t`削除済み` : t`削除`}
         </Button>
       </AlertDialogTrigger>
       <AlertDialogContent>
         <AlertDialogHeader>
-          <AlertDialogTitle>{t("確認", "Confirm")}</AlertDialogTitle>
+          <AlertDialogTitle>{t`確認`}</AlertDialogTitle>
           <AlertDialogDescription>
-            {t(
-              "本当にこの作品を削除しますか？",
-              "Are you sure you want to delete this post?",
-            )}
+            {t({
+              message: `本当にこの作品を削除しますか？`,
+              context: "Are you sure you want to delete this post?",
+            })}
           </AlertDialogDescription>
         </AlertDialogHeader>
         <AlertDialogFooter>
           <AlertDialogCancel onClick={() => setIsOpen(false)}>
-            {t("キャンセル", "Cancel")}
+            {t`キャンセル`}
           </AlertDialogCancel>
           <AlertDialogAction onClick={() => onDeleteWork(props.postId)}>
-            {t("削除", "Delete")}
+            {t`削除`}
           </AlertDialogAction>
         </AlertDialogFooter>
       </AlertDialogContent>

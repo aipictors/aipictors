@@ -2,6 +2,7 @@
  * 作品の関連作品一覧
  */
 
+import { useLingui } from "@lingui/react/macro"
 import { useApolloClient } from "@apollo/client/index"
 import type { EmblaCarouselType } from "embla-carousel"
 import { graphql } from "gql.tada"
@@ -154,23 +155,23 @@ function AuthorWorksViewToggle(props: {
   view: AuthorWorksView
   onChange: (view: AuthorWorksView) => void
 }) {
-  const t = useTranslation()
+  const { t } = useLingui()
   const options = [
     {
       view: "carousel" as const,
-      label: t("横スクロールで見る", "Scroll view"),
+      label: t`横スクロールで見る`,
       icon: GalleryHorizontalIcon,
     },
     {
       view: "grid" as const,
-      label: t("一覧で見る", "Grid view"),
+      label: t`一覧で見る`,
       icon: LayoutGridIcon,
     },
   ]
   return (
     <div
       role="group"
-      aria-label={t("表示の切り替え", "Change view")}
+      aria-label={t`表示の切り替え`}
       className="flex shrink-0 items-center rounded-full bg-muted p-0.5"
     >
       {options.map((option) => {
@@ -210,6 +211,7 @@ function WorkAuthorWorks(props: {
   seeAllTo: string
 }) {
   const t = useTranslation()
+  const { t: tl } = useLingui()
   const client = useApolloClient()
   const [api, setApi] = useState<CarouselApi>()
   const [view, setView] = usePersistentState<AuthorWorksView>(
@@ -406,7 +408,7 @@ function WorkAuthorWorks(props: {
               ) : (
                 <ChevronDownIcon className="size-4" />
               )}
-              {t("もっと見る", "Show more")}
+              {tl`もっと見る`}
             </Button>
           ) : (
             <Button
@@ -415,7 +417,7 @@ function WorkAuthorWorks(props: {
               className="w-full rounded-full text-muted-foreground"
             >
               <Link to={props.seeAllTo}>
-                {t("ユーザーページですべて見る", "See all on profile")}
+                {tl`ユーザーページですべて見る`}
                 <ChevronRightIcon className="size-4" />
               </Link>
             </Button>
@@ -436,7 +438,7 @@ function WorkAuthorWorks(props: {
             onClick={() => changeView("grid")}
           >
             <ChevronDownIcon className="size-4" />
-            {t("もっと見る", "Show more")}
+            {tl`もっと見る`}
           </Button>
         </div>
       )}
@@ -489,6 +491,7 @@ export function WorkAuthorWorksSection(props: {
   ratings: AuthorWorksRating[]
 }) {
   const t = useTranslation()
+  const { t: tl } = useLingui()
   return (
     <WorkAuthorWorks
       // 作者が変わったら読み込み済みの分を持ち越さない
@@ -523,7 +526,7 @@ export function WorkAuthorWorksSection(props: {
               src={toIconImageUrl(props.user.iconUrl)}
             />
             <h2 className="truncate font-bold text-base">
-              {t(`${props.user.name} の作品`, `More from ${props.user.name}`)}
+              {tl`${props.user.name} の作品`}
             </h2>
           </Link>
           <div className="flex shrink-0 items-center gap-2">
@@ -532,7 +535,7 @@ export function WorkAuthorWorksSection(props: {
               to={`/users/${props.user.login}/posts`}
               className="flex shrink-0 items-center text-muted-foreground text-sm hover:text-foreground"
             >
-              {t("すべて見る", "See all")}
+              {tl`すべて見る`}
               <ChevronRightIcon className="size-4" />
             </Link>
           </div>

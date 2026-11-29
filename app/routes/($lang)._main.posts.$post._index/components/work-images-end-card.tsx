@@ -1,3 +1,4 @@
+import { useLingui } from "@lingui/react/macro"
 import type { FragmentOf } from "gql.tada"
 import { ChevronLeftIcon, ChevronRightIcon } from "lucide-react"
 import { useTranslation } from "~/hooks/use-translation"
@@ -28,6 +29,7 @@ export function WorkImagesEndCard(props: {
   isSensitive?: boolean
 }) {
   const t = useTranslation()
+  const { t: tl } = useLingui()
   const prefix = props.isSensitive ? "/r" : ""
   const older = props.work.previousWork
   const newer = props.work.nextWork
@@ -42,16 +44,14 @@ export function WorkImagesEndCard(props: {
 
   return (
     <div className="space-y-3">
-      <p className="text-center font-bold text-sm">
-        {t("最後の画像です", "That was the last image")}
-      </p>
+      <p className="text-center font-bold text-sm">{tl`最後の画像です`}</p>
       {(older || newer) && (
         <div className="grid grid-cols-2 gap-2">
           {newer ? (
             <NeighborCard
               work={newer}
               to={`${prefix}/posts/${newer.id}`}
-              label={t("新しい作品", "Newer")}
+              label={tl`新しい作品`}
               direction="newer"
             />
           ) : (
@@ -61,7 +61,7 @@ export function WorkImagesEndCard(props: {
             <NeighborCard
               work={older}
               to={`${prefix}/posts/${older.id}`}
-              label={t("次の作品", "Next work")}
+              label={tl`次の作品`}
               direction="older"
             />
           ) : (
@@ -72,10 +72,7 @@ export function WorkImagesEndCard(props: {
       {authorWorks.length > 0 && props.work.user && (
         <div className="space-y-2">
           <p className="truncate text-muted-foreground text-xs">
-            {t(
-              `${props.work.user.name} のほかの作品`,
-              `More from ${props.work.user.name}`,
-            )}
+            {tl`${props.work.user.name} のほかの作品`}
           </p>
           <div className="grid grid-cols-3 gap-1.5">
             {authorWorks.map((work) => (
@@ -86,7 +83,7 @@ export function WorkImagesEndCard(props: {
                 aria-label={
                   work.title
                     ? t.workTitle(work.title, work.enTitle)
-                    : t("作品を見る", "View work")
+                    : tl`作品を見る`
                 }
               >
                 <Thumbnail

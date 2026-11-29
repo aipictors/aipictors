@@ -1,3 +1,4 @@
+import { useLingui } from "@lingui/react/macro"
 import type { FragmentOf } from "gql.tada"
 import { ChevronLeftIcon, ChevronRightIcon } from "lucide-react"
 import { useEffect } from "react"
@@ -39,7 +40,7 @@ const isEditableElement = (element: Element | null) =>
  * - 画面に入ったら移り先を先読みしておく
  */
 export function WorkPrevNextBar(props: Props) {
-  const t = useTranslation()
+  const { t } = useLingui()
 
   const navigate = useNavigate()
 
@@ -91,24 +92,19 @@ export function WorkPrevNextBar(props: Props) {
 
   return (
     <nav
-      aria-label={t("前後の作品", "Previous and next works")}
+      aria-label={t({
+        message: `前後の作品`,
+        context: "Previous and next works",
+      })}
       className={cn("grid grid-cols-2 gap-3", props.className)}
     >
       {newer ? (
-        <NeighborLink
-          work={newer}
-          direction="newer"
-          label={t("新しい作品", "Newer")}
-        />
+        <NeighborLink work={newer} direction="newer" label={t`新しい作品`} />
       ) : (
         <div />
       )}
       {older ? (
-        <NeighborLink
-          work={older}
-          direction="older"
-          label={t("古い作品", "Older")}
-        />
+        <NeighborLink work={older} direction="older" label={t`古い作品`} />
       ) : (
         <div />
       )}

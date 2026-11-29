@@ -1,3 +1,4 @@
+import { useLingui } from "@lingui/react/macro"
 import { useQuery } from "@apollo/client/index"
 import { type FragmentOf, graphql } from "gql.tada"
 import { Loader2Icon } from "lucide-react"
@@ -8,7 +9,6 @@ import {
 } from "~/components/responsive-photo-works-album"
 import { Button } from "~/components/ui/button"
 import { AuthContext } from "~/contexts/auth-context"
-import { useTranslation } from "~/hooks/use-translation"
 
 const PER_PAGE = 32
 
@@ -43,7 +43,7 @@ type Props = {
 
 export function WorkTagsWorks({ tagName, rating, ratings }: Props) {
   const auth = useContext(AuthContext)
-  const t = useTranslation()
+  const { t } = useLingui()
   const [pages, setPages] = useState<
     FragmentOf<typeof PhotoAlbumWorkFragment>[][]
   >([])
@@ -150,7 +150,7 @@ export function WorkTagsWorks({ tagName, rating, ratings }: Props) {
             {isLoadingMore ? (
               <Loader2Icon className="size-4 animate-spin" />
             ) : (
-              t("もっと見る", "See more")
+              t({ message: `もっと見る`, context: "See more" })
             )}
           </Button>
         </div>

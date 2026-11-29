@@ -1,9 +1,9 @@
+import { useLingui } from "@lingui/react/macro"
 import { useQuery } from "@apollo/client/index"
 import { graphql } from "gql.tada"
 import { PlusIcon, XIcon } from "lucide-react"
 import { useState } from "react"
 import { Input } from "~/components/ui/input"
-import { useTranslation } from "~/hooks/use-translation"
 import { cn } from "~/lib/utils"
 
 /** API と同じ上限（aipictors-system lib/sticker-tags.ts） */
@@ -36,17 +36,17 @@ type Props = {
  * スタンプを公開するときに決める項目（タイトル、タグ）
  */
 export function StickerPublishFields(props: Props) {
-  const t = useTranslation()
+  const { t } = useLingui()
 
   return (
     <div className={cn("space-y-3", props.className)}>
       {!props.isTagsOnly && (
         <div className="space-y-1.5">
-          <p className="font-medium text-sm">{t("タイトル", "Title")}</p>
+          <p className="font-medium text-sm">{t`タイトル`}</p>
           <Input
             value={props.title}
             onChange={(event) => props.onChangeTitle(event.target.value)}
-            placeholder={t("例: ありがとう", "e.g. Thank you")}
+            placeholder={t`例: ありがとう`}
           />
         </div>
       )}
@@ -59,7 +59,7 @@ function StickerTagsField(props: {
   tags: string[]
   onChange(value: string[]): void
 }) {
-  const t = useTranslation()
+  const { t } = useLingui()
 
   const [text, setText] = useState("")
 
@@ -100,7 +100,7 @@ function StickerTagsField(props: {
   return (
     <div className="space-y-1.5">
       <div className="flex items-baseline justify-between gap-2">
-        <p className="font-medium text-sm">{t("タグ", "Tags")}</p>
+        <p className="font-medium text-sm">{t`タグ`}</p>
         <span className="text-muted-foreground text-xs tabular-nums">
           {props.tags.length}/{STICKER_TAGS_LIMIT}
         </span>
@@ -117,7 +117,7 @@ function StickerTagsField(props: {
                 type="button"
                 onClick={() => removeTag(tag)}
                 className="rounded-full p-0.5 hover:bg-background/20"
-                aria-label={t(`${tag} を外す`, `Remove ${tag}`)}
+                aria-label={t`${tag} を外す`}
               >
                 <XIcon className="size-3.5" />
               </button>
@@ -149,9 +149,7 @@ function StickerTagsField(props: {
             if (text.trim() !== "") commitText()
           }}
           placeholder={
-            isFull
-              ? t("タグは 10 個までです", "Up to 10 tags")
-              : t("タグを入力して Enter", "Type a tag and press Enter")
+            isFull ? t`タグは 10 個までです` : t`タグを入力して Enter`
           }
         />
         <button
@@ -161,13 +159,13 @@ function StickerTagsField(props: {
           className="flex shrink-0 items-center gap-1 rounded-md border px-3 text-sm hover:bg-muted disabled:opacity-50"
         >
           <PlusIcon className="size-4" />
-          {t("追加", "Add")}
+          {t`追加`}
         </button>
       </div>
       {suggestions.length > 0 && !isFull && (
         <div className="space-y-1 pt-1">
           <p className="text-muted-foreground text-xs">
-            {t("おすすめのタグ", "Suggested tags")}
+            {t({ message: `おすすめのタグ`, context: "Suggested tags" })}
           </p>
           <div className="flex flex-wrap gap-1.5">
             {suggestions.map((tag) => (

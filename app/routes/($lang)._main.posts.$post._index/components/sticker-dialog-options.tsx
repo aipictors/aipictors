@@ -1,3 +1,4 @@
+import { useLingui } from "@lingui/react/macro"
 import {
   LayoutGridIcon,
   PinIcon,
@@ -7,7 +8,6 @@ import {
 import { useEffect, useState } from "react"
 import { Button } from "~/components/ui/button"
 import { MAX_PINNED_STICKERS } from "~/hooks/use-pinned-stickers"
-import { useTranslation } from "~/hooks/use-translation"
 import { Link } from "~/lib/app/locale-router"
 
 const VIEW_MODE_STORAGE_KEY = "aipictors:sticker-view-mode"
@@ -55,7 +55,7 @@ type Props = {
  * スタンプ一覧の「一括表示」「固定の編集」ボタンと、デフォルトのスタンプの設定へのリンク
  */
 export function StickerDialogOptions(props: Props) {
-  const t = useTranslation()
+  const { t } = useLingui()
 
   return (
     <>
@@ -70,9 +70,7 @@ export function StickerDialogOptions(props: Props) {
         ) : (
           <LayoutGridIcon className="size-4" />
         )}
-        {props.viewMode === "BULK"
-          ? t("ページ表示", "Paged")
-          : t("一括表示", "Show all")}
+        {props.viewMode === "BULK" ? t`ページ表示` : t`一括表示`}
       </Button>
       <Button
         size="sm"
@@ -82,20 +80,17 @@ export function StickerDialogOptions(props: Props) {
         aria-pressed={props.isPinEditing}
       >
         <PinIcon className="size-4" />
-        {t("固定", "Pin")} {props.pinnedCount}/{MAX_PINNED_STICKERS}
+        {t`固定`} {props.pinnedCount}/{MAX_PINNED_STICKERS}
       </Button>
       <Button size="sm" variant="ghost" asChild className="gap-1">
         <Link to="/settings/sticker">
           <Settings2Icon className="size-4" />
-          {t("スタンプの設定", "Sticker settings")}
+          {t`スタンプの設定`}
         </Link>
       </Button>
       {props.isPinEditing && (
         <p className="w-full text-muted-foreground text-xs">
-          {t(
-            "スタンプを押すと、コメント欄に固定／解除できます（編集中は送信されません）",
-            "Tap a sticker to pin or unpin it in the comment box. Stickers are not sent while editing.",
-          )}
+          {t`スタンプを押すと、コメント欄に固定／解除できます（編集中は送信されません）`}
         </p>
       )}
     </>

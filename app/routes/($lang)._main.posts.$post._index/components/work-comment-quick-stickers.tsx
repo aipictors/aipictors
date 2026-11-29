@@ -1,7 +1,7 @@
+import { useLingui } from "@lingui/react/macro"
 import { ChevronRightIcon, ClockIcon, LockIcon, PinIcon } from "lucide-react"
 import type { ReactNode } from "react"
 import { toast } from "sonner"
-import { useTranslation } from "~/hooks/use-translation"
 import { cn } from "~/lib/utils"
 import { toResizedImageUrl } from "~/utils/resized-image-url"
 
@@ -25,15 +25,12 @@ type Props = {
  * 段ごとに見出しを付けて横に流す（どちらも同じ大きさ）
  */
 export function WorkCommentQuickStickers(props: Props) {
-  const t = useTranslation()
+  const { t } = useLingui()
 
   const onClickSticker = (sticker: QuickSticker) => {
     if (sticker.isUsable === false) {
       toast(
-        t(
-          "このスタンプは作者が非公開にしたため使えません。「設定 > スタンプ」の「マイスタンプ」から外せます",
-          "This sticker is unavailable because the creator made it private. You can remove it in Settings > Stickers",
-        ),
+        t`このスタンプは作者が非公開にしたため使えません。「設定 > スタンプ」の「マイスタンプ」から外せます`,
       )
       return
     }
@@ -49,13 +46,13 @@ export function WorkCommentQuickStickers(props: Props) {
     {
       key: "pinned",
       icon: <PinIcon className="size-3" />,
-      label: t("ブックマーク", "Bookmarked"),
+      label: t({ message: `ブックマーク`, context: "Bookmarked" }),
       items: props.pinnedStickers.filter((sticker) => sticker.imageUrl),
     },
     {
       key: "recent",
       icon: <ClockIcon className="size-3" />,
-      label: t("最近使った", "Recent"),
+      label: t`最近使った`,
       items: props.recentStickers.filter((sticker) => sticker.imageUrl),
     },
   ]
@@ -67,12 +64,12 @@ export function WorkCommentQuickStickers(props: Props) {
 
   return (
     <section
-      aria-label={t("すぐ送れるスタンプ", "Quick stickers")}
+      aria-label={t`すぐ送れるスタンプ`}
       className="mt-3 space-y-2 rounded-2xl bg-muted/50 px-2 pt-2 pb-1 md:ml-13"
     >
       <div className="flex items-center justify-between gap-2 px-1">
         <p className="text-[11px] text-muted-foreground">
-          {t("タップですぐ送信されます", "Tap a sticker to send it")}
+          {t`タップですぐ送信されます`}
         </p>
         <button
           type="button"
@@ -80,7 +77,7 @@ export function WorkCommentQuickStickers(props: Props) {
           disabled={props.disabled}
           className="inline-flex items-center gap-0.5 rounded-full px-2 py-0.5 font-medium text-[11px] text-muted-foreground transition-colors hover:bg-background hover:text-foreground disabled:opacity-50"
         >
-          {t("すべてのスタンプ", "All stickers")}
+          {t`すべてのスタンプ`}
           <ChevronRightIcon className="size-3" />
         </button>
       </div>
@@ -99,16 +96,10 @@ export function WorkCommentQuickStickers(props: Props) {
                 onClick={() => onClickSticker(sticker)}
                 title={
                   sticker.isUsable === false
-                    ? t(
-                        "作者が非公開にしたため使えません",
-                        "Unavailable: the creator made it private",
-                      )
+                    ? t`作者が非公開にしたため使えません`
                     : sticker.title
                 }
-                aria-label={t(
-                  `スタンプ「${sticker.title}」を送信`,
-                  `Send sticker "${sticker.title}"`,
-                )}
+                aria-label={t`スタンプ「${sticker.title}」を送信`}
                 className={cn(
                   "relative size-16 shrink-0 rounded-xl p-1 transition sm:size-[72px]",
                   "hover:bg-background hover:shadow-sm active:scale-95 disabled:pointer-events-none disabled:opacity-50",

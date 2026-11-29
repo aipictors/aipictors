@@ -1,3 +1,4 @@
+import { useLingui } from "@lingui/react/macro"
 import {
   Loader2,
   type LucideIcon,
@@ -15,7 +16,6 @@ import {
   useState,
 } from "react"
 import { Button } from "~/components/ui/button"
-import { useTranslation } from "~/hooks/use-translation"
 import { cn } from "~/lib/utils"
 import {
   getCloudflareStreamUid,
@@ -146,7 +146,7 @@ function VideoToggleButton(props: {
 }
 
 export function WorkVideoView({ videoUrl, posterUrl, title, caption }: Props) {
-  const t = useTranslation()
+  const { t } = useLingui()
   const isStream = isCloudflareStreamUrl(videoUrl)
   const uid = getCloudflareStreamUid(videoUrl)
   const hlsUrl = toCloudflareStreamHlsUrlFromUid(uid)
@@ -383,7 +383,7 @@ export function WorkVideoView({ videoUrl, posterUrl, title, caption }: Props) {
         className="absolute top-3 left-3 z-10 flex items-center gap-1.5 rounded-full bg-black/65 px-3 py-1.5 font-medium text-sm text-white shadow hover:bg-black/80"
       >
         <Volume2 className="size-4" />
-        {t("音ありで最初から再生", "Play from start with sound")}
+        {t`音ありで最初から再生`}
       </button>
     ) : null
 
@@ -392,11 +392,7 @@ export function WorkVideoView({ videoUrl, posterUrl, title, caption }: Props) {
       type="button"
       onClick={() => setHasRequestedPlayback(true)}
       className="group relative mx-auto aspect-video w-full max-w-[1280px] overflow-hidden bg-zinc-100 dark:bg-zinc-900"
-      aria-label={
-        title
-          ? t(`${title} を再生`, `Play ${title}`)
-          : t("動画を再生", "Play video")
-      }
+      aria-label={title ? t`${title} を再生` : t`動画を再生`}
     >
       {posterUrl ? (
         <img
@@ -414,7 +410,7 @@ export function WorkVideoView({ videoUrl, posterUrl, title, caption }: Props) {
             <Play className="ml-1 size-8 fill-current" />
           </div>
           <div className="rounded-full bg-black/65 px-4 py-1.5 font-medium text-sm text-white">
-            {t("再生するまで読み込みません", "Not loaded until you play")}
+            {t`再生するまで読み込みません`}
           </div>
         </div>
       </div>
@@ -456,13 +452,10 @@ export function WorkVideoView({ videoUrl, posterUrl, title, caption }: Props) {
             <div className="mx-auto flex aspect-video w-full max-w-[1280px] flex-col items-center justify-center gap-3 text-center">
               <Loader2 className="h-10 w-10 animate-spin text-zinc-400" />
               <p className="font-medium text-sm text-zinc-600 dark:text-zinc-400">
-                {t("動画の準備中です", "Preparing the video")}
+                {t`動画の準備中です`}
               </p>
               <p className="text-xs text-zinc-500 dark:text-zinc-500">
-                {t(
-                  "再生準備ができるまで 60 秒ごとに確認しています",
-                  "Checking every 60 seconds until it is ready",
-                )}
+                {t`再生準備ができるまで 60 秒ごとに確認しています`}
               </p>
               <Button
                 variant="secondary"
@@ -472,7 +465,7 @@ export function WorkVideoView({ videoUrl, posterUrl, title, caption }: Props) {
                   setStreamCheckVersion((current) => current + 1)
                 }}
               >
-                {t("再確認する", "Check again")}
+                {t`再確認する`}
               </Button>
             </div>
           </div>
@@ -546,27 +539,27 @@ export function WorkVideoView({ videoUrl, posterUrl, title, caption }: Props) {
       <div className="flex flex-wrap items-center justify-end gap-2 pt-2">
         <VideoToggleButton
           icon={PlayCircle}
-          label={t("自動再生", "Autoplay")}
+          label={t`自動再生`}
           isOn={isAutoPlayEnabled}
-          onLabel={t("オン", "On")}
-          offLabel={t("オフ", "Off")}
+          onLabel={t`オン`}
+          offLabel={t`オフ`}
           onClick={toggleAutoPlay}
         />
         <VideoToggleButton
           icon={Repeat}
-          label={t("ループ", "Loop")}
+          label={t`ループ`}
           isOn={isLoop}
-          onLabel={t("オン", "On")}
-          offLabel={t("オフ", "Off")}
+          onLabel={t`オン`}
+          offLabel={t`オフ`}
           onClick={toggleLoop}
         />
         {hasCaption && (
           <VideoToggleButton
             icon={ScrollText}
-            label={t("キャプション", "Caption")}
+            label={t`キャプション`}
             isOn={isCaptionShown}
-            onLabel={t("表示", "Shown")}
-            offLabel={t("非表示", "Hidden")}
+            onLabel={t({ message: `表示`, context: "Shown" })}
+            offLabel={t({ message: `非表示`, context: "Hidden" })}
             onClick={toggleCaption}
           />
         )}

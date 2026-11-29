@@ -1,6 +1,6 @@
+import { useLingui } from "@lingui/react/macro"
 import { graphql } from "gql.tada"
 import { LockIcon, PinIcon } from "lucide-react"
-import { useTranslation } from "~/hooks/use-translation"
 import { cn } from "~/lib/utils"
 import { DeleteStickerConfirmDialog } from "~/routes/($lang)._main.posts.$post._index/components/delete-sticker-confirm-dialog"
 import { toResizedImageUrl } from "~/utils/resized-image-url"
@@ -22,7 +22,7 @@ type Props = {
  * スタンプボタン
  */
 export function StickerButton(props: Props) {
-  const t = useTranslation()
+  const { t } = useLingui()
 
   if (!props.imageUrl) {
     return null
@@ -60,12 +60,7 @@ export function StickerButton(props: Props) {
         onClick={props.disabled ? undefined : props.onClick}
         disabled={props.disabled}
         title={
-          props.isUnusable
-            ? t(
-                "作者が非公開にしたため使えません",
-                "Unavailable: the creator made it private",
-              )
-            : undefined
+          props.isUnusable ? t`作者が非公開にしたため使えません` : undefined
         }
       >
         <img
@@ -87,7 +82,7 @@ export function StickerButton(props: Props) {
           {props.size !== "small" &&
             props.size !== "medium" &&
             props.size !== "large" &&
-            t("使えません", "Unavailable")}
+            t`使えません`}
         </span>
       )}
       {props.onDelete && (
