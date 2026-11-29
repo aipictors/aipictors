@@ -13,6 +13,7 @@ import { useTranslation } from "~/hooks/use-translation"
 import { cn } from "~/lib/utils"
 import { PromptKeywordsDialogButton } from "~/routes/($lang).generation._index/components/prompt-view/prompt-keywords-dialog-button"
 import { PromptTagTextarea } from "~/routes/($lang).generation._index/components/prompt-view/prompt-tag-textarea"
+import { TagSuggestionsToggleButton } from "~/routes/($lang).generation._index/components/prompt-view/tag-suggestions-toggle-button"
 import { useGenerationContext } from "~/routes/($lang).generation._index/hooks/use-generation-context"
 import { useIsMobilePromptCardVisible } from "~/routes/($lang).generation._index/hooks/use-mobile-prompt-card-visibility"
 import { getDefaultNegativePrompt } from "~/routes/($lang).generation._index/utils/get-default-negative-prompt"
@@ -197,6 +198,10 @@ export function GenerationMobilePromptComposer() {
                       {t("日本語で入力中", "Writing in Japanese")}
                     </span>
                   )}
+                  <TagSuggestionsToggleButton
+                    label={t("タグ候補", "Tags")}
+                    className="ml-auto"
+                  />
                   <Button
                     variant={"ghost"}
                     size={"sm"}
