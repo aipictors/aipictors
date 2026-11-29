@@ -4,6 +4,7 @@ import {
   logError,
   logInfo,
 } from "~/routes/($lang).generation._index/utils/client-diagnostics-logger"
+import { toGenerateErrorReason } from "~/routes/($lang).generation._index/utils/generate-error-reason"
 import {
   createFluxImageGenerationTaskMutation,
   createGeminiImageGenerationTaskMutation,
@@ -49,9 +50,7 @@ export function useGenerationTaskMutations(props: {
         })
         trackFunnelEvent("generate_error", {
           kind: "standard",
-          reason: error.message.includes("コイン残高が不足")
-            ? "coin_shortage"
-            : "other",
+          reason: toGenerateErrorReason(error),
         })
         // コインが足りないときはトーストではなく、プラン・コイン購入の案内を出す
         if (error.message.includes("コイン残高が不足")) {
@@ -80,7 +79,7 @@ export function useGenerationTaskMutations(props: {
       })
       trackFunnelEvent("generate_error", {
         kind: "flux",
-        reason: "other",
+        reason: toGenerateErrorReason(error),
       })
       showError(error)
     },
@@ -119,7 +118,7 @@ export function useGenerationTaskMutations(props: {
       })
       trackFunnelEvent("generate_error", {
         kind: "gemini",
-        reason: "other",
+        reason: toGenerateErrorReason(error),
       })
       // 理由を読めるように長めに出す（生成に時間がかかり、画面を見ていないことがある）
       toast.error(error.message, {
@@ -148,7 +147,7 @@ export function useGenerationTaskMutations(props: {
         })
         trackFunnelEvent("generate_error", {
           kind: "reserved",
-          reason: "other",
+          reason: toGenerateErrorReason(error),
         })
         showError(error)
       },
