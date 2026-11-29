@@ -1,3 +1,4 @@
+import { useLingui } from "@lingui/react/macro"
 import { useApolloClient } from "@apollo/client/index"
 import { useSearchParams } from "@remix-run/react"
 import { useNavigate } from "~/lib/app/locale-router"
@@ -63,6 +64,7 @@ const parsePage = (value: string | null) => {
  */
 export function GenreNewWorks(props: Props) {
   const t = useTranslation()
+  const { t: tl } = useLingui()
   const navigate = useNavigate()
   const client = useApolloClient()
   const [searchParams] = useSearchParams()
@@ -263,25 +265,25 @@ export function GenreNewWorks(props: Props) {
   const isServerList = !isFiltered && !isPagination
 
   const sortLabels: Record<string, string> = {
-    DATE_CREATED: t("新着順", "Latest"),
-    LIKES_COUNT: t("人気順", "Most liked"),
-    COMMENTS_COUNT: t("コメント順", "Most comments"),
+    DATE_CREATED: tl({ message: `新着順`, context: "Latest" }),
+    LIKES_COUNT: tl({ message: `人気順`, context: "Most liked" }),
+    COMMENTS_COUNT: tl({ message: `コメント順`, context: "Most comments" }),
   }
 
   const workTypeLabels: Record<WorkType | "ALL", string> = {
-    ALL: t("すべての種類", "All types"),
-    WORK: t("画像", "Image"),
-    VIDEO: t("動画", "Video"),
-    NOVEL: t("小説", "Novel"),
-    COLUMN: t("コラム", "Column"),
+    ALL: tl`すべての種類`,
+    WORK: tl({ message: `画像`, context: "Image" }),
+    VIDEO: tl({ message: `動画`, context: "Video" }),
+    NOVEL: tl`小説`,
+    COLUMN: tl({ message: `コラム`, context: "Column" }),
   }
 
   // 「先週」は全年齢・R18 とも先週の月〜日（works-utils の getTimeRangeDates）
   const timeRangeLabels: Record<(typeof TIME_RANGES)[number], string> = {
-    ALL: t("全期間", "All time"),
-    TODAY: t("今日", "Today"),
-    YESTERDAY: t("昨日", "Yesterday"),
-    WEEK: t("先週", "Last week"),
+    ALL: tl`全期間`,
+    TODAY: tl`今日`,
+    YESTERDAY: tl`昨日`,
+    WEEK: tl`先週`,
   }
 
   return (
@@ -312,7 +314,7 @@ export function GenreNewWorks(props: Props) {
           className="ml-1 hidden size-4 shrink-0 text-muted-foreground md:block"
         />
         <SegmentedButtons
-          legend={t("並び順", "Sort")}
+          legend={tl`並び順`}
           options={SORT_TYPES.map((value) => ({
             value,
             label: sortLabels[value],
@@ -321,7 +323,7 @@ export function GenreNewWorks(props: Props) {
           onChange={onChangeSort}
         />
         <SegmentedButtons
-          legend={t("期間", "Period")}
+          legend={tl`期間`}
           options={TIME_RANGES.map((value) => ({
             value,
             label: timeRangeLabels[value],
@@ -331,7 +333,7 @@ export function GenreNewWorks(props: Props) {
         />
         <Select value={workType ?? "ALL"} onValueChange={onChangeWorkType}>
           <SelectTrigger
-            aria-label={t("種類", "Type")}
+            aria-label={tl`種類`}
             className="h-9 w-auto min-w-24 shrink-0 rounded-full text-xs"
           >
             {/* hydration の前から選んでいる種類を出す（中身を渡さないと開くまで空になる） */}
@@ -356,7 +358,7 @@ export function GenreNewWorks(props: Props) {
               : "bg-background text-muted-foreground hover:text-foreground",
           )}
         >
-          {t("プロンプト公開", "Prompt shared")}
+          {tl`プロンプト公開`}
         </button>
         {isFiltered && (
           <button
@@ -364,7 +366,7 @@ export function GenreNewWorks(props: Props) {
             onClick={onReset}
             className="h-9 shrink-0 whitespace-nowrap rounded-full px-2 text-muted-foreground text-xs underline-offset-2 hover:underline"
           >
-            {t("条件をクリア", "Clear")}
+            {tl`条件をクリア`}
           </button>
         )}
       </div>
@@ -392,7 +394,7 @@ export function GenreNewWorks(props: Props) {
                   void loadMore()
                 }}
               >
-                {t("もっと見る", "Show more")}
+                {tl`もっと見る`}
               </Button>
             </div>
           )}

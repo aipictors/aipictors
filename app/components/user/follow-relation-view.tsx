@@ -1,3 +1,4 @@
+import { useLingui } from "@lingui/react/macro"
 import { useLocation, useSearchParams } from "@remix-run/react"
 import { type FragmentOf, graphql } from "gql.tada"
 import {
@@ -33,11 +34,7 @@ type Kind = "following" | "followers"
 
 type Mode = "default" | "simple"
 
-type OrderBy =
-  | "DATE_FOLLOWED"
-  | "DATE_POSTED"
-  | "DATE_UPDATED"
-  | "DATE_CREATED"
+type OrderBy = "DATE_FOLLOWED" | "DATE_POSTED" | "DATE_UPDATED" | "DATE_CREATED"
 
 type Sort = "ASC" | "DESC"
 
@@ -100,14 +97,18 @@ export function useFollowRelationParams() {
   const [searchParams, setSearchParams] = useSearchParams()
   const location = useLocation()
 
-  const mode: Mode = searchParams.get("mode") === "simple" ? "simple" : "default"
+  const mode: Mode =
+    searchParams.get("mode") === "simple" ? "simple" : "default"
 
   const page = Math.max(
     Number.parseInt(searchParams.get("page") ?? "0", 10) || 0,
     0,
   )
 
-  const requestedPerPage = Number.parseInt(searchParams.get("perPage") ?? "", 10)
+  const requestedPerPage = Number.parseInt(
+    searchParams.get("perPage") ?? "",
+    10,
+  )
   const perPage = PER_PAGE_OPTIONS.includes(requestedPerPage)
     ? requestedPerPage
     : DEFAULT_PER_PAGE
@@ -166,7 +167,7 @@ type Props = {
  * フォロー中・フォロワーの一覧（スマホとPCで同じ構造を使う）
  */
 export function FollowRelationView(props: Props) {
-  const t = useTranslation()
+  const { t } = useLingui()
   const authContext = useContext(AuthContext)
   const { kind, params, users } = props
 
@@ -180,20 +181,20 @@ export function FollowRelationView(props: Props) {
     switch (toSortValue(option)) {
       case "DATE_FOLLOWED:ASC":
         return kind === "following"
-          ? t("フォローが古い順", "Oldest follow")
-          : t("フォローされたのが古い順", "Oldest follower")
+          ? t`フォローが古い順`
+          : t`フォローされたのが古い順`
       case "DATE_POSTED:DESC":
-        return t("最近投稿した順", "Recently posted")
+        return t`最近投稿した順`
       case "DATE_UPDATED:DESC":
-        return t("最近更新した順", "Recently updated")
+        return t`最近更新した順`
       case "DATE_CREATED:DESC":
-        return t("登録が新しい順", "Newest account")
+        return t`登録が新しい順`
       case "DATE_CREATED:ASC":
-        return t("登録が古い順", "Oldest account")
+        return t`登録が古い順`
       default:
         return kind === "following"
-          ? t("最近フォローした順", "Recently followed")
-          : t("最近フォローされた順", "Newest follower")
+          ? t`最近フォローした順`
+          : t`最近フォローされた順`
     }
   }
 
@@ -202,12 +203,9 @@ export function FollowRelationView(props: Props) {
       <div className="flex flex-col items-center gap-4 px-4 py-24 text-center">
         <UsersIcon className="size-10 text-muted-foreground" />
         <p className="text-muted-foreground text-sm">
-          {t(
-            "ログインするとフォロー中のユーザーとフォロワーを確認できます",
-            "Log in to see who you follow and your followers",
-          )}
+          {t`ログインするとフォロー中のユーザーとフォロワーを確認できます`}
         </p>
-        <LoginDialogButton label={t("ログイン", "Log in")} />
+        <LoginDialogButton label={t`ログイン`} />
       </div>
     )
   }
@@ -217,22 +215,22 @@ export function FollowRelationView(props: Props) {
   return (
     <div className="mx-auto w-full max-w-5xl px-3 pb-10 md:px-6">
       <h1 className="sr-only">
-        {kind === "following" ? t("フォロー中", "Following") : t("フォロワー", "Followers")}
+        {kind === "following" ? t`フォロー中` : t`フォロワー`}
       </h1>
 
       <nav
         className="flex border-border border-b"
-        aria-label={t("フォローの一覧", "Follow lists")}
+        aria-label={t`フォローの一覧`}
       >
         <RelationTab
           to={`${prefix}/following${modeQuery}`}
-          label={t("フォロー中", "Following")}
+          label={t`フォロー中`}
           count={props.followingCount}
           isActive={kind === "following"}
         />
         <RelationTab
           to={`${prefix}/followers${modeQuery}`}
-          label={t("フォロワー", "Followers")}
+          label={t`フォロワー`}
           count={props.followersCount}
           isActive={kind === "followers"}
         />
@@ -245,7 +243,7 @@ export function FollowRelationView(props: Props) {
         >
           <SelectTrigger
             className="h-9 min-w-0 flex-1 sm:w-56 sm:flex-none"
-            aria-label={t("並び順", "Sort order")}
+            aria-label={t({ message: `並び順`, context: "Sort order" })}
           >
             <SelectValue />
           </SelectTrigger>
@@ -264,14 +262,14 @@ export function FollowRelationView(props: Props) {
         >
           <SelectTrigger
             className="h-9 w-[84px] shrink-0"
-            aria-label={t("表示件数", "Items per page")}
+            aria-label={t`表示件数`}
           >
             <SelectValue />
           </SelectTrigger>
           <SelectContent>
             {PER_PAGE_OPTIONS.map((option) => (
               <SelectItem key={option} value={option.toString()}>
-                {t(`${option}件`, `${option}`)}
+                {t`${option}件`}
               </SelectItem>
             ))}
           </SelectContent>
@@ -280,14 +278,14 @@ export function FollowRelationView(props: Props) {
         <div className="ml-auto flex shrink-0 items-center gap-1">
           <div className="flex rounded-md border border-border p-0.5">
             <ModeButton
-              label={t("作品つきで表示", "Show with works")}
+              label={t`作品つきで表示`}
               isActive={params.mode === "default"}
               onClick={() => params.setMode("default")}
             >
               <LayoutGridIcon className="size-4" />
             </ModeButton>
             <ModeButton
-              label={t("シンプルに表示", "Compact view")}
+              label={t`シンプルに表示`}
               isActive={params.mode === "simple"}
               onClick={() => params.setMode("simple")}
             >
@@ -298,7 +296,7 @@ export function FollowRelationView(props: Props) {
             variant="ghost"
             size="icon"
             className="size-9"
-            aria-label={t("更新", "Refresh")}
+            aria-label={t`更新`}
             disabled={props.isLoading}
             onClick={props.onRefresh}
           >
@@ -314,10 +312,10 @@ export function FollowRelationView(props: Props) {
       {props.hasError && users === undefined && (
         <div className="flex flex-col items-center gap-3 py-20 text-center">
           <p className="text-muted-foreground text-sm">
-            {t("読み込めませんでした", "Failed to load")}
+            {t({ message: `読み込めませんでした`, context: "Failed to load" })}
           </p>
           <Button variant="secondary" onClick={props.onRefresh}>
-            {t("もう一度読み込む", "Try again")}
+            {t({ message: `もう一度読み込む`, context: "Try again" })}
           </Button>
         </div>
       )}
@@ -327,12 +325,14 @@ export function FollowRelationView(props: Props) {
           <UsersIcon className="size-10 text-muted-foreground" />
           <p className="text-muted-foreground text-sm">
             {kind === "following"
-              ? t("まだ誰もフォローしていません", "You aren't following anyone yet")
-              : t("まだフォロワーはいません", "No followers yet")}
+              ? t`まだ誰もフォローしていません`
+              : t`まだフォロワーはいません`}
           </p>
           {kind === "following" && (
             <Button asChild variant="secondary">
-              <Link to="/">{t("作品を見に行く", "Explore works")}</Link>
+              <Link to="/">
+                {t({ message: `作品を見に行く`, context: "Explore works" })}
+              </Link>
             </Button>
           )}
         </div>
@@ -425,7 +425,7 @@ function RelationIdentity(props: {
   bioClassName: string
   showLastPosted: boolean
 }) {
-  const t = useTranslation()
+  const { t } = useLingui()
   const { user } = props
 
   const lastPosted =
@@ -455,7 +455,7 @@ function RelationIdentity(props: {
               variant="secondary"
               className="shrink-0 px-1.5 py-0 font-normal text-[10px]"
             >
-              {t("相互", "Mutual")}
+              {t`相互`}
             </Badge>
           )}
         </div>
@@ -471,7 +471,7 @@ function RelationIdentity(props: {
         )}
         {lastPosted && (
           <p className="mt-0.5 text-[11px] text-muted-foreground">
-            {t("最終投稿", "Last post")} {lastPosted}
+            {t`最終投稿`} {lastPosted}
           </p>
         )}
       </div>

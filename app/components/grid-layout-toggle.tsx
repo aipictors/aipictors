@@ -1,6 +1,6 @@
+import { useLingui } from "@lingui/react/macro"
 import { LayoutGrid, LayoutPanelTop } from "lucide-react"
 import { useGridLayout } from "~/hooks/use-grid-layout"
-import { useTranslation } from "~/hooks/use-translation"
 import { cn } from "~/lib/utils"
 
 type Props = {
@@ -12,7 +12,7 @@ type Props = {
  * 設定はサイト全体の一覧に効く
  */
 export function GridLayoutToggle(props: Props) {
-  const t = useTranslation()
+  const { t } = useLingui()
 
   const { gridLayout, setGridLayout } = useGridLayout()
 
@@ -32,28 +32,26 @@ export function GridLayoutToggle(props: Props) {
         props.className,
       )}
     >
-      <legend className="sr-only">
-        {t("サムネイルの並べ方", "Thumbnail layout")}
-      </legend>
+      <legend className="sr-only">{t`サムネイルの並べ方`}</legend>
       <button
         type="button"
         aria-pressed={gridLayout === "square"}
-        title={t("正方形で並べる", "Square grid")}
+        title={t`正方形で並べる`}
         onClick={() => setGridLayout("square")}
         className={itemClass(gridLayout === "square")}
       >
         <LayoutGrid className="size-3.5" />
-        <span className="hidden sm:inline">{t("正方形", "Square")}</span>
+        <span className="hidden sm:inline">{t`正方形`}</span>
       </button>
       <button
         type="button"
         aria-pressed={gridLayout === "justified"}
-        title={t("元の縦横比のまま並べる", "Original aspect ratio")}
+        title={t`元の縦横比のまま並べる`}
         onClick={() => setGridLayout("justified")}
         className={itemClass(gridLayout === "justified")}
       >
         <LayoutPanelTop className="size-3.5" />
-        <span className="hidden sm:inline">{t("元の比率", "Original")}</span>
+        <span className="hidden sm:inline">{t`元の比率`}</span>
       </button>
     </fieldset>
   )

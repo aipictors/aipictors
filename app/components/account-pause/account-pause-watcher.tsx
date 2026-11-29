@@ -1,3 +1,4 @@
+import { useLingui } from "@lingui/react/macro"
 import { useApolloClient, useMutation, useQuery } from "@apollo/client/index"
 import { graphql } from "gql.tada"
 import { PauseCircle } from "lucide-react"
@@ -24,6 +25,7 @@ import { toTrialDateText } from "~/utils/to-trial-date-text"
  */
 export function AccountPauseWatcher() {
   const t = useTranslation()
+  const { t: tl } = useLingui()
   const authContext = useContext(AuthContext)
   const client = useApolloClient()
   const { data } = useQuery(accountPauseQuery, {
@@ -41,22 +43,12 @@ export function AccountPauseWatcher() {
   const onResume = async () => {
     try {
       await resume()
-      toast(
-        t(
-          "おかえりなさい。アカウントを再開しました。",
-          "Welcome back! Your account is active again.",
-        ),
-      )
+      toast(tl`おかえりなさい。アカウントを再開しました。`)
       // 停止中の表示（作品・プロフィールの読み込み結果）を残さない
       await client.clearStore().catch(() => undefined)
       window.location.reload()
     } catch {
-      toast(
-        t(
-          "再開できませんでした。時間をおいてもう一度お試しください。",
-          "We couldn't reactivate your account. Please try again in a moment.",
-        ),
-      )
+      toast(tl`再開できませんでした。時間をおいてもう一度お試しください。`)
     }
   }
 
@@ -77,31 +69,20 @@ export function AccountPauseWatcher() {
         <AlertDialogHeader>
           <AlertDialogTitle className="flex items-center gap-2">
             <PauseCircle className="size-5 text-sky-500" />
-            {t("アカウントは一時停止中です", "Your account is paused")}
+            {tl`アカウントは一時停止中です`}
           </AlertDialogTitle>
-          <AlertDialogDescription>
-            {t("再開しますか？", "Would you like to reactivate it?")}
-          </AlertDialogDescription>
+          <AlertDialogDescription>{tl`再開しますか？`}</AlertDialogDescription>
         </AlertDialogHeader>
         <div className="space-y-2 text-muted-foreground text-sm">
           {pausedAt !== null && (
             <p>
-              {t("停止した日", "Paused on")}:{" "}
-              {toTrialDateText(pausedAt, t.isEnglish)}
+              {tl`停止した日`}: {toTrialDateText(pausedAt, t.isEnglish)}
             </p>
           )}
           <p>
-            {t(
-              "再開すると、プロフィール・作品・コメントがまたほかの人に見えるようになります（停止する前に非公開だった作品は非公開のままです）。",
-              "When you reactivate, your profile, works and comments become visible to others again (works that were private before you paused stay private).",
-            )}
+            {tl`再開すると、プロフィール・作品・コメントがまたほかの人に見えるようになります（停止する前に非公開だった作品は非公開のままです）。`}
           </p>
-          <p>
-            {t(
-              "停止したままにする場合は、ログアウトしてください。",
-              "To stay paused, log out.",
-            )}
-          </p>
+          <p>{tl`停止したままにする場合は、ログアウトしてください。`}</p>
         </div>
         <AlertDialogFooter>
           <Button
@@ -109,12 +90,10 @@ export function AccountPauseWatcher() {
             disabled={loading || isLeaving}
             onClick={onLogout}
           >
-            {t("停止したままログアウト", "Stay paused and log out")}
+            {tl`停止したままログアウト`}
           </Button>
           <Button disabled={loading || isLeaving} onClick={onResume}>
-            {loading
-              ? t("再開しています…", "Reactivating…")
-              : t("再開する", "Reactivate")}
+            {loading ? tl`再開しています…` : tl`再開する`}
           </Button>
         </AlertDialogFooter>
       </AlertDialogContent>

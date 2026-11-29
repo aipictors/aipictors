@@ -1,3 +1,4 @@
+import { useLingui } from "@lingui/react/macro"
 import { useQuery } from "@apollo/client/index"
 import { graphql } from "gql.tada"
 import { ArrowLeft, Check, Coins, Loader2 } from "lucide-react"
@@ -39,6 +40,7 @@ const EXTRA_DAY_PRICE_YEN = 800
  */
 export function MemberLimitUpsell(props: Props) {
   const t = useTranslation()
+  const { t: tl } = useLingui()
 
   // アプリのストア（App Store・Google Play）で入ったプランはここでは変えられないので /plus へ案内する
   const { data: passData } = useQuery(viewerPassProviderQuery)
@@ -102,9 +104,7 @@ export function MemberLimitUpsell(props: Props) {
       <span className="flex items-start gap-2">
         <Coins className="mt-0.5 size-4 shrink-0 text-amber-500" />
         <span>
-          <span className="block font-bold text-sm">
-            {t("今日だけ +100枚", "+100 images, just for today")}
-          </span>
+          <span className="block font-bold text-sm">{tl`今日だけ +100枚`}</span>
           <span className="block text-muted-foreground text-xs">
             {t(
               `${EXTRA_DAY_COINS.toLocaleString("ja-JP")}コイン・会員はおまけ付き。余った分も3か月使えます`,
@@ -119,7 +119,7 @@ export function MemberLimitUpsell(props: Props) {
           {isCoinLoading ? (
             <Loader2 className="ml-auto size-3 animate-spin" />
           ) : (
-            t("買う →", "Buy →")
+            tl`買う →`
           )}
         </span>
       </span>
@@ -183,7 +183,7 @@ export function MemberLimitUpsell(props: Props) {
           </p>
           {offer && (
             <span className="whitespace-nowrap rounded-md bg-fuchsia-600 px-1.5 py-0.5 font-bold text-white text-xs">
-              {t("ライトの方だけ", "Lite members only")}
+              {tl`ライトの方だけ`}
             </span>
           )}
         </div>
@@ -205,10 +205,7 @@ export function MemberLimitUpsell(props: Props) {
                 {toYen(offer.regularYen)}
               </span>
               <span className="text-foreground/80 text-xs">
-                {t(
-                  `初月・2か月目から${toYen(offer.regularYen)}/月`,
-                  `first month, then ${toYen(offer.regularYen)}/mo`,
-                )}
+                {tl`初月・2か月目から${toYen(offer.regularYen)}/月`}
               </span>
             </>
           ) : (
@@ -217,10 +214,7 @@ export function MemberLimitUpsell(props: Props) {
                 {toYen(next.price)}
               </span>
               <span className="text-foreground/80 text-xs">
-                {t(
-                  `/月（今は${toYen(current.price)}）`,
-                  `/mo (now ${toYen(current.price)})`,
-                )}
+                {tl`/月（今は${toYen(current.price)}）`}
               </span>
             </>
           )}
@@ -249,10 +243,7 @@ export function MemberLimitUpsell(props: Props) {
           )}
         </Button>
         <p className="mt-2 text-center text-[11px] text-muted-foreground">
-          {t(
-            "次の画面で今日のお支払い額を確かめてから変更します",
-            "You'll see today's charge before anything changes",
-          )}
+          {tl`次の画面で今日のお支払い額を確かめてから変更します`}
         </p>
       </div>
       {props.passType === "STANDARD" && extraCoinsButton(false)}
@@ -269,6 +260,7 @@ export function PlanChangeConfirm(props: {
   source: string
 }) {
   const t = useTranslation()
+  const { t: tl } = useLingui()
   const change = props.change
   const preview = change.preview
   if (preview === null) return null
@@ -281,20 +273,16 @@ export function PlanChangeConfirm(props: {
       </p>
       <dl className="space-y-1 text-sm">
         <div className="flex justify-between gap-2">
-          <dt className="text-muted-foreground">
-            {t("今日のお支払い", "Charged today")}
-          </dt>
+          <dt className="text-muted-foreground">{tl`今日のお支払い`}</dt>
           <dd className="font-bold">{toYen(preview.chargedNowAmountJpy)}</dd>
         </div>
         <div className="flex justify-between gap-2">
           <dt className="text-muted-foreground">
-            {preview.upgradeOffer
-              ? t("1か月後から", "From next month")
-              : t("次の更新から", "From your next renewal")}
+            {preview.upgradeOffer ? tl`1か月後から` : tl`次の更新から`}
           </dt>
           <dd>
             {toYen(preview.renewalAmountJpy ?? next.price)}
-            {preview.interval === "year" ? t("/年", "/yr") : t("/月", "/mo")}
+            {preview.interval === "year" ? tl`/年` : tl`/月`}
           </dd>
         </div>
       </dl>
@@ -317,12 +305,9 @@ export function PlanChangeConfirm(props: {
         {change.loading === "commit" ? (
           <Loader2 className="size-4 animate-spin" />
         ) : preview.chargedNowAmountJpy > 0 ? (
-          t(
-            `${toYen(preview.chargedNowAmountJpy)}を支払って変更する`,
-            `Pay ${toYen(preview.chargedNowAmountJpy)} and switch`,
-          )
+          tl`${toYen(preview.chargedNowAmountJpy)}を支払って変更する`
         ) : (
-          t("変更する", "Switch")
+          tl({ message: `変更する`, context: "Switch" })
         )}
       </Button>
       <button
@@ -331,7 +316,7 @@ export function PlanChangeConfirm(props: {
         className="flex min-h-9 w-full items-center justify-center gap-1 text-muted-foreground text-sm hover:text-foreground"
       >
         <ArrowLeft className="size-3.5" />
-        {t("戻る", "Back")}
+        {tl`戻る`}
       </button>
     </div>
   )

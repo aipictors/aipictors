@@ -1,3 +1,4 @@
+import { useLingui } from "@lingui/react/macro"
 import { gql, useMutation } from "@apollo/client/index"
 import { Link } from "~/lib/app/locale-router"
 import { type FragmentOf, graphql } from "gql.tada"
@@ -6,7 +7,6 @@ import { useContext, useEffect, useRef, useState } from "react"
 import { LoginDialogButton } from "~/components/login-dialog-button"
 import { Avatar, AvatarFallback, AvatarImage } from "~/components/ui/avatar"
 import { AuthContext } from "~/contexts/auth-context"
-import { useTranslation } from "~/hooks/use-translation"
 import { cn } from "~/lib/utils"
 import { toIconImageUrl } from "~/utils/with-icon-url-fallback"
 import { toRatingText } from "~/utils/work/to-rating-text"
@@ -125,7 +125,7 @@ const iconButtonClassName =
   "flex h-8 items-center gap-1 rounded-full px-2 text-xs transition hover:bg-muted disabled:opacity-60"
 
 export function AlbumLikeButton(props: AlbumLikeButtonProps) {
-  const t = useTranslation()
+  const { t } = useLingui()
   const authContext = useContext(AuthContext)
   const [createAlbumLike] = useMutation(CREATE_ALBUM_LIKE_MUTATION)
   const [deleteAlbumLike] = useMutation(DELETE_ALBUM_LIKE_MUTATION)
@@ -149,9 +149,7 @@ export function AlbumLikeButton(props: AlbumLikeButtonProps) {
 
   const isOwner = authContext.userId === props.ownerUserId
 
-  const label = isLiked
-    ? t("いいねを取り消す", "Unlike")
-    : t("シリーズにいいね", "Like series")
+  const label = isLiked ? t`いいねを取り消す` : t`シリーズにいいね`
 
   const onClick = async () => {
     if (isPending) {
@@ -207,7 +205,7 @@ export function AlbumLikeButton(props: AlbumLikeButtonProps) {
           "flex h-8 items-center gap-1 px-2 text-muted-foreground text-xs",
           props.className,
         )}
-        title={t("いいね", "Likes")}
+        title={t({ message: `いいね`, context: "Likes" })}
       >
         <Heart className="size-4" aria-hidden="true" />
         <span className="tabular-nums">{likesCount}</span>
@@ -245,10 +243,7 @@ export function AlbumLikeButton(props: AlbumLikeButtonProps) {
 
   return (
     <LoginDialogButton
-      description={t(
-        "シリーズにいいねするにはログインが必要です。",
-        "You need to log in to like a series.",
-      )}
+      description={t`シリーズにいいねするにはログインが必要です。`}
       triggerChildren={
         <button
           type="button"
@@ -272,7 +267,7 @@ type AlbumWatchButtonProps = {
 }
 
 export function AlbumWatchButton(props: AlbumWatchButtonProps) {
-  const t = useTranslation()
+  const { t } = useLingui()
   const authContext = useContext(AuthContext)
   const [watchAlbum] = useMutation(WATCH_ALBUM_MUTATION)
   const [unwatchAlbum] = useMutation(UNWATCH_ALBUM_MUTATION)
@@ -292,8 +287,8 @@ export function AlbumWatchButton(props: AlbumWatchButtonProps) {
   }, [props.defaultWatched])
 
   const label = isWatched
-    ? t("お気に入り解除", "Remove favorite")
-    : t("お気に入り登録", "Add favorite")
+    ? t`お気に入り解除`
+    : t({ message: `お気に入り登録`, context: "Add favorite" })
 
   const onClick = async () => {
     if (isPending) {
@@ -332,7 +327,7 @@ export function AlbumWatchButton(props: AlbumWatchButtonProps) {
         aria-hidden="true"
       />
       {props.isLabelVisible && (
-        <span className="hidden sm:inline">{t("お気に入り", "Favorite")}</span>
+        <span className="hidden sm:inline">{t`お気に入り`}</span>
       )}
     </>
   )
@@ -367,10 +362,7 @@ export function AlbumWatchButton(props: AlbumWatchButtonProps) {
 
   return (
     <LoginDialogButton
-      description={t(
-        "シリーズをお気に入り登録するにはログインが必要です。",
-        "You need to log in to favorite a series.",
-      )}
+      description={t`シリーズをお気に入り登録するにはログインが必要です。`}
       triggerChildren={
         <button
           type="button"

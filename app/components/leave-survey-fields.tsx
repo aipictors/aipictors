@@ -1,3 +1,4 @@
+import { useLingui } from "@lingui/react/macro"
 import { useTranslation } from "~/hooks/use-translation"
 import { cn } from "~/lib/utils"
 import {
@@ -20,6 +21,7 @@ export function LeaveSurveyFields(props: {
   onReasonSelect?: (reason: string) => void
 }) {
   const t = useTranslation()
+  const { t: tl } = useLingui()
   const reasons = leaveSurveyReasons(props.kind)
   const reason = reasons.find((item) => item.value === props.value.reason)
   const groups = visibleLeaveSurveyGroups(reason, props.value.choices)
@@ -77,11 +79,9 @@ export function LeaveSurveyFields(props: {
             <div key={group.id} className="grid gap-1.5">
               <p className="font-medium text-sm">
                 {t(group.question[0], group.question[1])}
-                <span className="ml-1 text-red-500 text-xs">
-                  {t("必須", "Required")}
-                </span>
+                <span className="ml-1 text-red-500 text-xs">{tl`必須`}</span>
                 <span className="ml-1 font-normal text-muted-foreground text-xs">
-                  {t("（いくつでも）", "(choose any)")}
+                  {tl`（いくつでも）`}
                 </span>
               </p>
               <div className="flex flex-wrap gap-1.5">
@@ -114,9 +114,7 @@ export function LeaveSurveyFields(props: {
               <p className="font-medium text-sm">
                 {t(reason.text.label[0], reason.text.label[1])}
                 {reason.text.required && (
-                  <span className="ml-1 text-red-500 text-xs">
-                    {t("必須", "Required")}
-                  </span>
+                  <span className="ml-1 text-red-500 text-xs">{tl`必須`}</span>
                 )}
               </p>
               <textarea
@@ -134,10 +132,7 @@ export function LeaveSurveyFields(props: {
               />
               {reason.text.required && textLength < LEAVE_SURVEY_MIN_TEXT && (
                 <p className="text-muted-foreground text-xs">
-                  {t(
-                    `${LEAVE_SURVEY_MIN_TEXT}文字以上で入力してください（あと${LEAVE_SURVEY_MIN_TEXT - textLength}文字）`,
-                    `Please write at least ${LEAVE_SURVEY_MIN_TEXT} characters (${LEAVE_SURVEY_MIN_TEXT - textLength} more)`,
-                  )}
+                  {tl`${LEAVE_SURVEY_MIN_TEXT}文字以上で入力してください（あと${LEAVE_SURVEY_MIN_TEXT - textLength}文字）`}
                 </p>
               )}
             </div>
@@ -145,23 +140,17 @@ export function LeaveSurveyFields(props: {
           {(missing.groups.length > 0 || missing.text) && (
             <p className="text-red-500 text-xs">
               {missing.groups.length > 0 && missing.text
-                ? t(
-                    "必須の質問にすべて答えて、詳しい内容を書いてください",
-                    "Please answer every required question and add the details",
-                  )
+                ? tl`必須の質問にすべて答えて、詳しい内容を書いてください`
                 : missing.groups.length > 0
-                  ? t(
-                      "必須の質問それぞれで 1 つ以上選んでください",
-                      "Please choose at least one option for each required question",
-                    )
-                  : t("詳しい内容を書いてください", "Please add the details")}
+                  ? tl`必須の質問それぞれで 1 つ以上選んでください`
+                  : tl`詳しい内容を書いてください`}
             </p>
           )}
           <div className="grid gap-1.5">
             <p className="font-medium text-sm">
-              {t("改善してほしいこと", "What should we improve?")}
+              {tl`改善してほしいこと`}
               <span className="ml-1 font-normal text-muted-foreground text-xs">
-                {t("（任意）", "(optional)")}
+                {tl`（任意）`}
               </span>
             </p>
             <textarea
@@ -174,10 +163,7 @@ export function LeaveSurveyFields(props: {
               }
               maxLength={1000}
               rows={2}
-              placeholder={t(
-                "あれば自由に書いてください",
-                "Anything you'd like to tell us",
-              )}
+              placeholder={tl`あれば自由に書いてください`}
               className="w-full rounded-lg border bg-background px-3 py-2 text-sm"
             />
           </div>

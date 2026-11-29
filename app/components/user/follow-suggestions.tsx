@@ -1,3 +1,4 @@
+import { useLingui } from "@lingui/react/macro"
 import { toResizedImageUrl } from "~/utils/resized-image-url"
 import { useQuery } from "@apollo/client/index"
 import { Link } from "~/lib/app/locale-router"
@@ -32,6 +33,7 @@ type Props = {
  */
 export function FollowSuggestions(props: Props) {
   const t = useTranslation()
+  const { t: tl } = useLingui()
 
   const authContext = useContext(AuthContext)
 
@@ -53,25 +55,22 @@ export function FollowSuggestions(props: Props) {
         "fade-in-0 slide-in-from-top-2 animate-in space-y-2 rounded-xl border bg-card p-3 duration-300",
         props.className,
       )}
-      aria-label={t("おすすめのクリエイター", "Suggested creators")}
+      aria-label={tl`おすすめのクリエイター`}
     >
       <div className="flex items-start justify-between gap-2">
         <p className="font-bold text-sm">
           {props.title
             ? props.title
             : props.userName
-              ? t(
-                  `${props.userName}さんが好きな人はこちらもフォローしています`,
-                  `People who follow ${props.userName} also follow`,
-                )
-              : t("こちらもおすすめ", "You might also like")}
+              ? tl`${props.userName}さんが好きな人はこちらもフォローしています`
+              : tl`こちらもおすすめ`}
         </p>
         {props.onClose && (
           <button
             type="button"
             onClick={props.onClose}
             className="shrink-0 rounded-full p-1 text-muted-foreground hover:bg-muted"
-            aria-label={t("閉じる", "Close")}
+            aria-label={tl`閉じる`}
           >
             <XIcon className="size-4" />
           </button>

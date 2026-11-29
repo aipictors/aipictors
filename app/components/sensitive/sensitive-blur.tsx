@@ -1,6 +1,6 @@
+import { useLingui } from "@lingui/react/macro"
 import { EyeIcon, EyeOffIcon } from "lucide-react"
 import { useEffect, useSyncExternalStore } from "react"
-import { useTranslation } from "~/hooks/use-translation"
 import { cn } from "~/lib/utils"
 
 const BLUR_KEY = "r18Blur"
@@ -59,7 +59,7 @@ const blurStyle = `html[data-r18-blur] #main-content img,html[data-r18-blur] #ma
  * どのページでも同じ位置に出し、全年齢のページへ移ったら効かなくなる
  */
 export function SensitiveBlurToggle(): React.ReactNode {
-  const t = useTranslation()
+  const { t } = useLingui()
   const { isBlurred, setIsBlurred } = useSensitiveBlur()
 
   useEffect(() => {
@@ -69,9 +69,7 @@ export function SensitiveBlurToggle(): React.ReactNode {
     }
   }, [isBlurred])
 
-  const label = isBlurred
-    ? t("作品のぼかしを解除", "Remove blur")
-    : t("作品をぼかす", "Blur works")
+  const label = isBlurred ? t`作品のぼかしを解除` : t`作品をぼかす`
 
   return (
     <>

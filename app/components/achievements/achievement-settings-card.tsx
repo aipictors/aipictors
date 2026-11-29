@@ -1,3 +1,4 @@
+import { useLingui } from "@lingui/react/macro"
 import { useMutation, useQuery } from "@apollo/client/index"
 import { graphql } from "gql.tada"
 import { SettingsIcon } from "lucide-react"
@@ -32,6 +33,7 @@ type Props = {
  */
 export function AchievementSettingsCard(props: Props) {
   const t = useTranslation()
+  const { t: tl } = useLingui()
 
   const { data } = useQuery(achievementSettingsQuery, {
     fetchPolicy: "cache-and-network",
@@ -69,31 +71,24 @@ export function AchievementSettingsCard(props: Props) {
           })
         },
       })
-      toast.success(t("設定を保存しました", "Saved"))
+      toast.success(tl`設定を保存しました`)
     } catch {
-      toast.error(t("保存できませんでした", "Failed to save"))
+      toast.error(
+        tl({ message: `保存できませんでした`, context: "Failed to save" }),
+      )
     }
   }
 
   const rows = [
     {
       key: "isHiddenOnProfile" as const,
-      title: t(
-        "プロフィールに実績を表示しない",
-        "Hide achievements on my profile",
-      ),
-      description: t(
-        "オンにすると、プロフィールの実績レベル・バッジと、あなたの実績ページは他の人に見えなくなります（自分には見えます）",
-        "Others can't see your achievement level, badges or achievements page",
-      ),
+      title: tl`プロフィールに実績を表示しない`,
+      description: tl`オンにすると、プロフィールの実績レベル・バッジと、あなたの実績ページは他の人に見えなくなります（自分には見えます）`,
     },
     {
       key: "isUnlockNoticeOff" as const,
-      title: t("達成したときのお知らせを出さない", "Turn off unlock pop-ups"),
-      description: t(
-        "オンにすると、実績を達成しても画面にカードを出しません（コインは今までどおり届きます）",
-        "No pop-up when you unlock an achievement (you still get the coins)",
-      ),
+      title: tl`達成したときのお知らせを出さない`,
+      description: tl`オンにすると、実績を達成しても画面にカードを出しません（コインは今までどおり届きます）`,
     },
   ]
 
@@ -104,16 +99,16 @@ export function AchievementSettingsCard(props: Props) {
   )
 
   const commentBadgeModes: { value: CommentBadgeMode; label: string }[] = [
-    { value: "LEVEL", label: t("レベル", "Level") },
-    { value: "BADGE", label: t("バッジ", "Badge") },
-    { value: "OFF", label: t("出さない", "Nothing") },
+    { value: "LEVEL", label: tl`レベル` },
+    { value: "BADGE", label: tl`バッジ` },
+    { value: "OFF", label: tl`出さない` },
   ]
 
   return (
     <section className="space-y-3 rounded-2xl border bg-card p-4">
       <h2 className="flex items-center gap-2 font-bold">
         <SettingsIcon className="size-4" />
-        {t("実績の表示設定", "Achievement settings")}
+        {tl`実績の表示設定`}
       </h2>
       {rows.map((row) => (
         <div key={row.key} className="flex items-start justify-between gap-4">
@@ -138,7 +133,7 @@ export function AchievementSettingsCard(props: Props) {
       ))}
       <div className="space-y-2 border-t pt-3">
         <p className="font-medium text-sm">
-          {t("コメントの名前の横に出すもの", "Next to my name in comments")}
+          {tl`コメントの名前の横に出すもの`}
         </p>
         <div className="grid grid-cols-3 gap-1 rounded-xl bg-muted p-1">
           {commentBadgeModes.map((mode) => (
@@ -162,7 +157,7 @@ export function AchievementSettingsCard(props: Props) {
         {settings.commentBadgeMode === "BADGE" && badges.length > 0 && (
           <div className="space-y-1.5">
             <p className="text-muted-foreground text-xs">
-              {t("出すバッジを選ぶ", "Choose your badge")}
+              {tl`出すバッジを選ぶ`}
             </p>
             <div className="flex max-h-44 flex-wrap gap-1.5 overflow-y-auto rounded-xl border bg-background/60 p-2">
               <button
@@ -177,7 +172,7 @@ export function AchievementSettingsCard(props: Props) {
                     : "text-muted-foreground hover:text-foreground",
                 )}
               >
-                {t("おまかせ", "Auto")}
+                {tl`おまかせ`}
               </button>
               {badges.map((badge) => (
                 <button
@@ -209,24 +204,15 @@ export function AchievementSettingsCard(props: Props) {
         )}
         <p className="text-muted-foreground text-xs">
           {settings.isHiddenOnProfile
-            ? t(
-                "「プロフィールに実績を表示しない」がオンのあいだは、コメントにも出ません",
-                "Nothing is shown in comments while achievements are hidden on your profile",
-              )
+            ? tl`「プロフィールに実績を表示しない」がオンのあいだは、コメントにも出ません`
             : settings.commentBadgeMode === "BADGE"
               ? selectedBadge === undefined
-                ? t(
-                    "おまかせは、達成した中でいちばん上のランクのバッジが出ます",
-                    "Auto shows your highest-rank badge",
-                  )
+                ? tl`おまかせは、達成した中でいちばん上のランクのバッジが出ます`
                 : t(
                     `「${selectedBadge.name}」のバッジが出ます`,
                     `Showing "${selectedBadge.enName}"`,
                   )
-              : t(
-                  "押すと、あなたの実績ページが開きます",
-                  "Tapping it opens your achievements page",
-                )}
+              : tl`押すと、あなたの実績ページが開きます`}
         </p>
       </div>
     </section>

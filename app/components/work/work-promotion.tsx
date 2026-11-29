@@ -1,3 +1,4 @@
+import { useLingui } from "@lingui/react/macro"
 import { useQuery } from "@apollo/client/index"
 import { type FragmentOf, graphql } from "gql.tada"
 import { ExternalLinkIcon, MegaphoneIcon } from "lucide-react"
@@ -49,6 +50,7 @@ export function WorkPromotionBanner(props: {
   isPreview?: boolean
 }) {
   const t = useTranslation()
+  const { t: tl } = useLingui()
   const url = isValidUrl(props.relatedUrl) ? props.relatedUrl : null
 
   return (
@@ -70,12 +72,12 @@ export function WorkPromotionBanner(props: {
           >
             {props.isPreview ? (
               <span aria-hidden>
-                {t("詳しく見る", "Learn more")}
+                {tl`詳しく見る`}
                 <ExternalLinkIcon className="ml-1 size-4" />
               </span>
             ) : (
               <a href={url} target="_blank" rel="sponsored noopener noreferrer">
-                {t("詳しく見る", "Learn more")}
+                {tl`詳しく見る`}
                 <ExternalLinkIcon className="ml-1 size-4" />
               </a>
             )}
@@ -108,7 +110,7 @@ export function PromotionWorkCard(props: {
   isFollowee?: boolean
   className?: string
 }) {
-  const t = useTranslation()
+  const { t } = useLingui()
   const href = props.workId ? `/posts/${props.workId}` : null
   const image = props.imageUrl ? (
     <img
@@ -124,7 +126,7 @@ export function PromotionWorkCard(props: {
     />
   ) : (
     <div className="flex aspect-[4/3] w-full items-center justify-center bg-muted text-muted-foreground text-xs">
-      {t("作品の画像", "Your image")}
+      {t`作品の画像`}
     </div>
   )
   const user = (
@@ -144,7 +146,7 @@ export function PromotionWorkCard(props: {
   )
   const learnMore = (
     <>
-      {t("詳しく見る", "Learn more")}
+      {t`詳しく見る`}
       <ExternalLinkIcon className="size-3" />
     </>
   )
@@ -244,7 +246,7 @@ export function PromotionWorkCard(props: {
                         type="button"
                         className="h-6 whitespace-nowrap rounded-full bg-clear-bright-blue px-2.5 font-bold text-white text-xs transition hover:opacity-80 active:scale-95"
                       >
-                        {t("フォロー", "Follow")}
+                        {t`フォロー`}
                       </button>
                     }
                   />
@@ -364,6 +366,7 @@ export function HomePromotionWorksSection(props: {
   initialWorks?: FragmentOf<typeof PromotionPickWorkFragment>[]
 }) {
   const t = useTranslation()
+  const { t: tl } = useLingui()
   const authContext = useContext(AuthContext)
   const viewerRatings = useViewerRatings()
   const hiddenUserIds = useViewerHiddenUserIds()
@@ -399,16 +402,11 @@ export function HomePromotionWorksSection(props: {
     <section className="space-y-3">
       <div className="flex flex-wrap items-end justify-between gap-x-3 gap-y-1">
         <div className="min-w-0 space-y-0.5">
-          <h2 className="font-bold text-lg">
-            {t("おすすめ作品", "Recommended works")}
-          </h2>
+          <h2 className="font-bold text-lg">{tl`おすすめ作品`}</h2>
           {works.length > 0 && (
             <p className="flex items-center gap-1.5 text-muted-foreground text-xs">
               <WorkPromotionMark />
-              {t(
-                "の付いた作品はクリエイターの宣伝です",
-                "marks works promoted by their creators",
-              )}
+              {tl`の付いた作品はクリエイターの宣伝です`}
             </p>
           )}
         </div>
@@ -417,7 +415,7 @@ export function HomePromotionWorksSection(props: {
           className="flex shrink-0 items-center gap-1 text-muted-foreground text-xs underline-offset-2 hover:text-foreground hover:underline"
         >
           <MegaphoneIcon className="size-3.5" />
-          {t("あなたの作品も宣伝できます", "Promote your work")}
+          {tl`あなたの作品も宣伝できます`}
         </Link>
       </div>
       <div className="grid grid-cols-2 gap-3 lg:grid-cols-3 xl:grid-cols-4">
@@ -472,7 +470,7 @@ export function HomePromotionWorksSection(props: {
  * おすすめ作品が足りず、宣伝の段に空いたマスが出るときの案内（自分の作品も宣伝できることを知らせる。作品ではないと分かる点線の枠）
  */
 function PromotionInviteCard(props: { className?: string }) {
-  const t = useTranslation()
+  const { t } = useLingui()
   return (
     <Link
       to="/promotion"
@@ -482,14 +480,9 @@ function PromotionInviteCard(props: { className?: string }) {
       )}
     >
       <MegaphoneIcon className="size-7 text-pink-500" />
-      <span className="font-bold text-sm">
-        {t("ここにあなたの作品を宣伝", "Promote your work here")}
-      </span>
+      <span className="font-bold text-sm">{t`ここにあなたの作品を宣伝`}</span>
       <span className="text-muted-foreground text-xs">
-        {t(
-          "トップの「おすすめ作品」の先頭に 7 日間表示されます",
-          "Shown first in Recommended works on the top page for 7 days",
-        )}
+        {t`トップの「おすすめ作品」の先頭に 7 日間表示されます`}
       </span>
     </Link>
   )

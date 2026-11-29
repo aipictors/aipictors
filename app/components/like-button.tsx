@@ -1,3 +1,4 @@
+import { useLingui } from "@lingui/react/macro"
 import { useApolloClient, useMutation } from "@apollo/client/index"
 import { graphql } from "gql.tada"
 import { Heart } from "lucide-react"
@@ -5,7 +6,6 @@ import { useCallback, useContext, useEffect, useRef, useState } from "react"
 import { LoginDialogButton } from "~/components/login-dialog-button"
 import { AuthContext } from "~/contexts/auth-context"
 import { useFollowNudge } from "~/hooks/use-follow-nudge"
-import { useTranslation } from "~/hooks/use-translation"
 import { requestAchievementCheck } from "~/lib/achievements/achievement-ui"
 import { isLikeShortcutKeyEvent } from "~/lib/is-like-shortcut-key-event"
 import { cn } from "~/lib/utils"
@@ -40,7 +40,7 @@ type Props = {
 }
 
 export function LikeButton(props: Props): React.ReactNode {
-  const t = useTranslation()
+  const { t } = useLingui()
 
   const authContext = useContext(AuthContext)
 
@@ -269,10 +269,7 @@ export function LikeButton(props: Props): React.ReactNode {
   if (props.isTargetUserBlocked) {
     return (
       <div className="rounded-md bg-gray-100 p-2 text-center text-gray-600 text-sm dark:bg-gray-800 dark:text-gray-400">
-        {t(
-          "ブロック中のユーザーの作品にはいいねできません",
-          "Cannot like works from blocked users",
-        )}
+        {t`ブロック中のユーザーの作品にはいいねできません`}
       </div>
     )
   }
@@ -283,17 +280,14 @@ export function LikeButton(props: Props): React.ReactNode {
   if (authContext.isLoading || authContext.isNotLoggedIn) {
     return (
       <LoginDialogButton
-        label={t("いいね", "Like")}
+        label={t`いいね`}
         isLoading={authContext.isLoading || authContext.isLoggedIn}
         isWidthFull={true}
-        description={t(
-          "ログインして、いいねしてみましょう！",
-          "Log in and try liking it!",
-        )}
+        description={t`ログインして、いいねしてみましょう！`}
         triggerChildren={
           <div
             role="button"
-            aria-label={t("いいね", "Like")}
+            aria-label={t`いいね`}
             className={cn(
               props.isParticle && "like-button",
               "relative flex cursor-pointer items-center justify-center rounded-md",
@@ -372,7 +366,7 @@ export function LikeButton(props: Props): React.ReactNode {
       }}
       onClick={handleOnClick}
       type="button"
-      aria-label={t("いいね", "Like")}
+      aria-label={t`いいね`}
       aria-pressed={isLiked}
     >
       <div

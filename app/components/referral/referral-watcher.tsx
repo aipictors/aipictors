@@ -1,3 +1,4 @@
+import { useLingui } from "@lingui/react/macro"
 import { useLocation } from "@remix-run/react"
 import { GiftIcon, XIcon } from "lucide-react"
 import { useContext, useEffect, useRef, useState } from "react"
@@ -5,7 +6,6 @@ import { toast } from "sonner"
 import { LoginDialogButton } from "~/components/login-dialog-button"
 import { Button } from "~/components/ui/button"
 import { AuthContext } from "~/contexts/auth-context"
-import { useTranslation } from "~/hooks/use-translation"
 import {
   REFERRAL_COIN_TTL_DAYS,
   REFERRAL_REWARDS,
@@ -46,7 +46,7 @@ const RETRY_DELAYS_MS = [4000, 10000]
 export function ReferralWatcher() {
   const authContext = useContext(AuthContext)
   const location = useLocation()
-  const t = useTranslation()
+  const { t } = useLingui()
   const [hasReferral, setHasReferral] = useState(false)
   const [isDismissed, setIsDismissed] = useState(true)
   const isAttaching = useRef(false)
@@ -101,7 +101,9 @@ export function ReferralWatcher() {
       countReferralAttempt(referral)
       const response = await fetch("/api/referral/attach", {
         method: "POST",
-        headers: await getViewerRequestHeaders({ includeJsonContentType: true }),
+        headers: await getViewerRequestHeaders({
+          includeJsonContentType: true,
+        }),
         body: JSON.stringify({
           code: referral.code,
           deviceId: getReferralDeviceId(),
@@ -128,10 +130,7 @@ export function ReferralWatcher() {
       trackGrowthEvent("ref_attach", result.reason)
       if (result.attached) {
         toast(
-          t(
-            `🎁 招待特典のフリーコイン${result.grantedCoins}枚を受け取りました（${REFERRAL_COIN_TTL_DAYS}日間有効）`,
-            `🎁 You received ${result.grantedCoins} free coins as an invite bonus (valid for ${REFERRAL_COIN_TTL_DAYS} days)`,
-          ),
+          t`🎁 招待特典のフリーコイン${result.grantedCoins}枚を受け取りました（${REFERRAL_COIN_TTL_DAYS}日間有効）`,
         )
       }
     }
@@ -175,7 +174,7 @@ export function ReferralWatcher() {
       variant="ghost"
       size="icon"
       className="size-10 shrink-0 text-muted-foreground"
-      aria-label={t("閉じる", "Close")}
+      aria-label={t`閉じる`}
       onClick={() => {
         dismissReferralBanner()
         setIsDismissed(true)
@@ -188,17 +187,14 @@ export function ReferralWatcher() {
   if (!isEnabled) {
     return (
       <aside
-        aria-label={t("招待特典", "Invite bonus")}
+        aria-label={t`招待特典`}
         className="fixed inset-x-3 bottom-[calc(var(--aip-tabbar-h,3.25rem)+0.75rem)] z-40 mx-auto flex max-w-md items-center gap-3 rounded-2xl border bg-background/95 p-3 shadow-xl backdrop-blur md:inset-x-auto md:right-6 md:bottom-6 md:mx-0"
       >
         <span className="flex size-10 shrink-0 items-center justify-center rounded-full bg-muted text-muted-foreground">
           <GiftIcon className="size-5" />
         </span>
         <p className="min-w-0 flex-1 text-sm leading-snug">
-          {t(
-            "招待特典は、現在は受け付けていません。登録は今までどおり無料でできます。",
-            "The invite bonus isn't available right now. You can still sign up for free.",
-          )}
+          {t`招待特典は、現在は受け付けていません。登録は今までどおり無料でできます。`}
         </p>
         {closeButton}
       </aside>
@@ -207,7 +203,7 @@ export function ReferralWatcher() {
 
   return (
     <aside
-      aria-label={t("招待特典", "Invite bonus")}
+      aria-label={t`招待特典`}
       className="fixed inset-x-3 bottom-[calc(var(--aip-tabbar-h,3.25rem)+0.75rem)] z-40 mx-auto flex max-w-md items-center gap-3 rounded-2xl border border-violet-500/30 bg-background/95 p-3 shadow-violet-500/20 shadow-xl backdrop-blur md:inset-x-auto md:right-6 md:bottom-6 md:mx-0"
     >
       <span className="flex size-10 shrink-0 items-center justify-center rounded-full bg-gradient-to-br from-violet-600 to-sky-500 text-white">
@@ -215,25 +211,21 @@ export function ReferralWatcher() {
       </span>
       <div className="min-w-0 flex-1">
         <p className="font-bold text-[11px] text-violet-600 leading-tight dark:text-violet-300">
-          {t("招待特典", "Invite bonus")}
+          {t`招待特典`}
         </p>
         <p className="font-bold text-sm leading-tight">
-          {t(
-            `登録でフリーコイン${REFERRAL_REWARDS.signup}枚`,
-            `${REFERRAL_REWARDS.signup} free coins when you sign up`,
-          )}
+          {t`登録でフリーコイン${REFERRAL_REWARDS.signup}枚`}
         </p>
         <p className="mt-0.5 hidden text-muted-foreground text-xs leading-snug sm:block">
-          {t(
-            "無料で登録すると、画像生成に使えるコインを受け取れます",
-            "Sign up free and get coins for AI image generation",
-          )}
+          {t`無料で登録すると、画像生成に使えるコインを受け取れます`}
         </p>
       </div>
       {/* biome-ignore lint/a11y/noStaticElementInteractions: 中のボタンのクリックを数えるだけ */}
-      <div onClickCapture={() => trackGrowthEvent("ref_register_click", "banner")}>
+      <div
+        onClickCapture={() => trackGrowthEvent("ref_register_click", "banner")}
+      >
         <LoginDialogButton
-          label={t("無料で登録", "Sign up")}
+          label={t`無料で登録`}
           className={cn(referralCtaClassName, "h-10 px-3 text-sm")}
         />
       </div>

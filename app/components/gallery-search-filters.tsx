@@ -1,3 +1,4 @@
+import { useLingui } from "@lingui/react/macro"
 import { Button } from "~/components/ui/button"
 import { Input } from "~/components/ui/input"
 import { Label } from "~/components/ui/label"
@@ -19,7 +20,6 @@ import { Filter, ChevronDown, ChevronUp, X } from "lucide-react"
 import { useState, useEffect } from "react"
 import { useSearchParams, useLocation } from "@remix-run/react"
 import { useNavigate } from "~/lib/app/locale-router"
-import { useTranslation } from "~/hooks/use-translation"
 
 type WorkType = "ALL" | "WORK" | "VIDEO" | "NOVEL" | "COLUMN"
 type SortType =
@@ -32,12 +32,12 @@ type RatingType = "G" | "R15" | "R18" | "R18G"
 /**
  * ギャラリー検索フィルター
  */
-export function GallerySearchFilters (): React.ReactNode {
+export function GallerySearchFilters(): React.ReactNode {
   const [isOpen, setIsOpen] = useState(false)
   const [searchParams] = useSearchParams()
   const navigate = useNavigate()
   const location = useLocation()
-  const t = useTranslation()
+  const { t } = useLingui()
 
   // フィルター状態
   const [searchText, setSearchText] = useState("")
@@ -133,7 +133,7 @@ export function GallerySearchFilters (): React.ReactNode {
             >
               <div className="flex items-center gap-2">
                 <Filter className="size-4" />
-                <span>{t("詳細検索", "Advanced Search")}</span>
+                <span>{t`詳細検索`}</span>
                 {activeFiltersCount > 0 && (
                   <Badge variant="secondary" className="ml-2">
                     {activeFiltersCount}
@@ -152,46 +152,37 @@ export function GallerySearchFilters (): React.ReactNode {
             <div className="grid gap-6 md:grid-cols-2 lg:grid-cols-3">
               {/* 基本検索 */}
               <div className="space-y-4">
-                <h3 className="font-medium text-sm">
-                  {t("基本検索", "Basic Search")}
-                </h3>
+                <h3 className="font-medium text-sm">{t`基本検索`}</h3>
 
                 <div className="space-y-2">
                   <Label htmlFor="search-text">
-                    {t("作品検索", "Search Works")}
+                    {t({ message: `作品検索`, context: "Search Works" })}
                   </Label>
                   <Input
                     id="search-text"
                     value={searchText}
                     onChange={(e) => setSearchText(e.target.value)}
-                    placeholder={t(
-                      "タイトル、タグ、説明文で検索",
-                      "Search by title, tags, description",
-                    )}
+                    placeholder={t`タイトル、タグ、説明文で検索`}
                   />
                 </div>
 
                 <div className="space-y-2">
-                  <Label htmlFor="prompt-text">
-                    {t("プロンプト検索", "Prompt Search")}
-                  </Label>
+                  <Label htmlFor="prompt-text">{t`プロンプト検索`}</Label>
                   <Input
                     id="prompt-text"
                     value={promptText}
                     onChange={(e) => setPromptText(e.target.value)}
-                    placeholder={t("プロンプトで検索", "Search by prompt")}
+                    placeholder={t`プロンプトで検索`}
                   />
                 </div>
               </div>
 
               {/* 作品設定 */}
               <div className="space-y-4">
-                <h3 className="font-medium text-sm">
-                  {t("作品設定", "Work Settings")}
-                </h3>
+                <h3 className="font-medium text-sm">{t`作品設定`}</h3>
 
                 <div className="space-y-2">
-                  <Label>{t("作品種別", "Work Type")}</Label>
+                  <Label>{t`作品種別`}</Label>
                   <Select
                     value={workType}
                     onValueChange={(value) => setWorkType(value as WorkType)}
@@ -200,25 +191,23 @@ export function GallerySearchFilters (): React.ReactNode {
                       <SelectValue />
                     </SelectTrigger>
                     <SelectContent>
-                      <SelectItem value="ALL">{t("すべて", "All")}</SelectItem>
-                      <SelectItem value="WORK">
-                        {t("イラスト", "Illustration")}
-                      </SelectItem>
+                      <SelectItem value="ALL">{t`すべて`}</SelectItem>
+                      <SelectItem value="WORK">{t`イラスト`}</SelectItem>
                       <SelectItem value="VIDEO">
-                        {t("動画", "Video")}
+                        {t({ message: `動画`, context: "Video" })}
                       </SelectItem>
-                      <SelectItem value="NOVEL">
-                        {t("小説", "Novel")}
-                      </SelectItem>
+                      <SelectItem value="NOVEL">{t`小説`}</SelectItem>
                       <SelectItem value="COLUMN">
-                        {t("コラム", "Column")}
+                        {t({ message: `コラム`, context: "Column" })}
                       </SelectItem>
                     </SelectContent>
                   </Select>
                 </div>
 
                 <div className="space-y-2">
-                  <Label>{t("並び順", "Sort Order")}</Label>
+                  <Label>
+                    {t({ message: `並び順`, context: "Sort Order" })}
+                  </Label>
                   <Select
                     value={sortType}
                     onValueChange={(value) => setSortType(value as SortType)}
@@ -228,26 +217,27 @@ export function GallerySearchFilters (): React.ReactNode {
                     </SelectTrigger>
                     <SelectContent>
                       <SelectItem value="DATE_CREATED">
-                        {t("投稿日時", "Post Date")}
+                        {t`投稿日時`}
                       </SelectItem>
-                      <SelectItem value="LIKES_COUNT">
-                        {t("いいね数", "Likes")}
-                      </SelectItem>
-                      <SelectItem value="VIEWS_COUNT">
-                        {t("閲覧数", "Views")}
-                      </SelectItem>
+                      <SelectItem value="LIKES_COUNT">{t`いいね数`}</SelectItem>
+                      <SelectItem value="VIEWS_COUNT">{t`閲覧数`}</SelectItem>
                       <SelectItem value="COMMENTS_COUNT">
-                        {t("コメント数", "Comments")}
+                        {t`コメント数`}
                       </SelectItem>
                     </SelectContent>
                   </Select>
                 </div>
 
                 <div className="space-y-3">
-                  <Label>{t("対象年齢", "Age Rating")}</Label>
+                  <Label>
+                    {t({ message: `対象年齢`, context: "Age Rating" })}
+                  </Label>
                   <div className="space-y-2">
                     {[
-                      { value: "G" as const, label: t("全年齢", "All Ages") },
+                      {
+                        value: "G" as const,
+                        label: t({ message: `全年齢`, context: "All Ages" }),
+                      },
                       { value: "R15" as const, label: "R-15" },
                       { value: "R18" as const, label: "R-18" },
                       { value: "R18G" as const, label: "R-18G" },
@@ -271,9 +261,7 @@ export function GallerySearchFilters (): React.ReactNode {
 
               {/* 詳細オプション */}
               <div className="space-y-4">
-                <h3 className="font-medium text-sm">
-                  {t("詳細オプション", "Advanced Options")}
-                </h3>
+                <h3 className="font-medium text-sm">{t`詳細オプション`}</h3>
 
                 <div className="space-y-3">
                   {[
@@ -281,7 +269,10 @@ export function GallerySearchFilters (): React.ReactNode {
                       id: "hasPrompt",
                       checked: hasPrompt,
                       onChange: setHasPrompt,
-                      label: t("プロンプトあり", "Has Prompt"),
+                      label: t({
+                        message: `プロンプトあり`,
+                        context: "Has Prompt",
+                      }),
                     },
                   ].map(({ id, checked, onChange, label }) => (
                     <div key={id} className="flex items-center space-x-2">
@@ -309,10 +300,10 @@ export function GallerySearchFilters (): React.ReactNode {
                 className="flex items-center gap-2"
               >
                 <X className="size-4" />
-                {t("クリア", "Clear")}
+                {t`クリア`}
               </Button>
 
-              <Button onClick={applyFilters}>{t("検索", "Search")}</Button>
+              <Button onClick={applyFilters}>{t`検索`}</Button>
             </div>
           </CollapsibleContent>
         </Collapsible>

@@ -1,9 +1,9 @@
+import { useLingui } from "@lingui/react/macro"
 import { Minus, Plus } from "lucide-react"
 import type React from "react"
 import { useEffect, useRef } from "react"
 import { Button } from "~/components/ui/button"
 import { Input } from "~/components/ui/input"
-import { useTranslation } from "~/hooks/use-translation"
 import { cn } from "~/lib/utils"
 import { stepCoinAmount } from "~/utils/step-coin-amount"
 
@@ -34,7 +34,7 @@ const toHoldStep = (tick: number) => {
  * コインの枚数を − と ＋ で増減する。押し続けると連続で動き、数字は直接入力もできる
  */
 export function CoinAmountStepper(props: Props) {
-  const t = useTranslation()
+  const { t } = useLingui()
   const unit = props.unit ?? 1
   const unitRef = useRef(unit)
   unitRef.current = unit
@@ -117,17 +117,14 @@ export function CoinAmountStepper(props: Props) {
     <div className={cn("flex items-center gap-2", props.className)}>
       <Button
         {...toStepButtonProps(-1)}
-        aria-label={t(`${unit} 枚減らす`, `Remove ${unit}`)}
-        title={t(
-          `${unit} 枚減らす（長押しで連続）`,
-          `Remove ${unit} (hold to repeat)`,
-        )}
+        aria-label={t`${unit} 枚減らす`}
+        title={t`${unit} 枚減らす（長押しで連続）`}
         disabled={props.disabled || amount <= 0}
       >
         <Minus className="size-5" />
       </Button>
       <Input
-        aria-label={t("枚数", "Amount")}
+        aria-label={t`枚数`}
         type="text"
         inputMode="numeric"
         placeholder="0"
@@ -148,11 +145,8 @@ export function CoinAmountStepper(props: Props) {
       />
       <Button
         {...toStepButtonProps(1)}
-        aria-label={t(`${unit} 枚増やす`, `Add ${unit}`)}
-        title={t(
-          `${unit} 枚増やす（長押しで連続）`,
-          `Add ${unit} (hold to repeat)`,
-        )}
+        aria-label={t`${unit} 枚増やす`}
+        title={t`${unit} 枚増やす（長押しで連続）`}
         disabled={props.disabled || amount + unit > props.max}
       >
         <Plus className="size-5" />

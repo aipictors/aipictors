@@ -1,3 +1,4 @@
+import { useLingui } from "@lingui/react/macro"
 import { HeartHandshake } from "lucide-react"
 import {
   SupportCoinCounts,
@@ -9,7 +10,6 @@ import {
   DialogHeader,
   DialogTitle,
 } from "~/components/ui/dialog"
-import { useTranslation } from "~/hooks/use-translation"
 import { cn } from "~/lib/utils"
 import { getSupportTier } from "~/utils/support-tier"
 
@@ -26,7 +26,7 @@ type Props = {
 }
 
 export function SupportSuccessDialog(props: Props) {
-  const t = useTranslation()
+  const { t } = useLingui()
   const coins = {
     freeCoinAmount: props.freeCoinAmount ?? 0,
     premiumCoinAmount: props.premiumCoinAmount ?? 0,
@@ -53,7 +53,7 @@ export function SupportSuccessDialog(props: Props) {
               <HeartHandshake className="h-7 w-7" />
             </div>
             <DialogTitle className="pt-3 text-center text-lg">
-              {t("推しが完了しました", "Support sent")}
+              {t`推しが完了しました`}
             </DialogTitle>
           </DialogHeader>
 

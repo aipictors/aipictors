@@ -1,3 +1,4 @@
+import { useLingui } from "@lingui/react/macro"
 import { useTranslation } from "~/hooks/use-translation"
 import { cn } from "~/lib/utils"
 import { toApproxUsdText } from "~/utils/to-approx-usd-text"
@@ -13,6 +14,7 @@ type Props = {
  */
 export function TrialTerms(props: Props) {
   const t = useTranslation()
+  const { t: tl } = useLingui()
 
   return (
     <p
@@ -21,11 +23,7 @@ export function TrialTerms(props: Props) {
         props.className,
       )}
     >
-      {props.isGuest &&
-        t(
-          "はじめてプランに入る方が対象です。",
-          "For people who've never had a paid plan. ",
-        )}
+      {props.isGuest && tl`はじめてプランに入る方が対象です。`}
       {t(
         "7日間無料、その後 ¥480/月（税込）で自動更新。お試し中に解約すれば料金はかかりません。カードの登録が必要です。",
         `Free for 7 days, then ¥480/mo (${toApproxUsdText(480)}, tax included) and renews automatically. Cancel during the trial and you won't be charged. A card is required.`,

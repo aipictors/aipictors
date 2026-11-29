@@ -1,8 +1,8 @@
+import { useLingui } from "@lingui/react/macro"
 import { useQuery } from "@apollo/client/index"
 import { graphql } from "gql.tada"
 import { ClockIcon, SparklesIcon } from "lucide-react"
 import { useState } from "react"
-import { useTranslation } from "~/hooks/use-translation"
 import { cn } from "~/lib/utils"
 import { recordRecentStickerId } from "~/utils/sticker-recent"
 import { toResizedImageUrl } from "~/utils/resized-image-url"
@@ -24,7 +24,7 @@ type Tab = "DATE_USED" | "DATE_CREATED"
  * 自分の持っているスタンプ（スタンプ広場で手に入れたもの）が出る
  */
 export function PictorRunStickerPanel(props: Props): React.ReactNode {
-  const t = useTranslation()
+  const { t } = useLingui()
   const [tab, setTab] = useState<Tab>("DATE_USED")
   const { data, loading } = useQuery(stickersQuery, {
     variables: { offset: 0, limit: 80, orderBy: tab },
@@ -34,12 +34,12 @@ export function PictorRunStickerPanel(props: Props): React.ReactNode {
   const tabs: { value: Tab; label: string; icon: React.ReactNode }[] = [
     {
       value: "DATE_USED",
-      label: t("よく使う順", "Recently used"),
+      label: t`よく使う順`,
       icon: <ClockIcon aria-hidden="true" className="size-5" />,
     },
     {
       value: "DATE_CREATED",
-      label: t("新しい順", "Newest"),
+      label: t`新しい順`,
       icon: <SparklesIcon aria-hidden="true" className="size-5" />,
     },
   ]
@@ -74,17 +74,14 @@ export function PictorRunStickerPanel(props: Props): React.ReactNode {
           rel="noreferrer"
           className="ml-auto px-2 font-bold text-clear-bright-blue text-xs"
         >
-          {t("スタンプをさがす", "Find stickers")}
+          {t`スタンプをさがす`}
         </a>
       </div>
       {stickers.length === 0 ? (
         <p className="flex flex-1 items-center justify-center px-6 text-center text-slate-500 text-sm">
           {loading
-            ? t("読み込み中…", "Loading…")
-            : t(
-                "まだスタンプを持っていません。「スタンプをさがす」から手に入れられます。",
-                "You have no stickers yet. Get some from “Find stickers”.",
-              )}
+            ? t`読み込み中…`
+            : t`まだスタンプを持っていません。「スタンプをさがす」から手に入れられます。`}
         </p>
       ) : (
         <ul className="grid min-h-0 flex-1 grid-cols-4 content-start gap-1 overflow-y-auto overscroll-contain p-2">

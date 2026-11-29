@@ -1,3 +1,4 @@
+import { useLingui } from "@lingui/react/macro"
 import { useMutation, useQuery } from "@apollo/client/index"
 import { graphql } from "gql.tada"
 import {
@@ -26,7 +27,6 @@ import { StickerDialog } from "~/components/work/sticker-dialog"
 import { StickerInfoDialog } from "~/components/work/sticker-info-dialog"
 import { WorkCommentInput } from "~/components/work/work-comment-input"
 import { AuthContext } from "~/contexts/auth-context"
-import { useTranslation } from "~/hooks/use-translation"
 import { Link } from "~/lib/app/locale-router"
 import { cn } from "~/lib/utils"
 import { logEvent } from "~/utils/event-log"
@@ -106,7 +106,7 @@ type Props = {
 export function WorkCommentSectionEnhanced(props: Props): React.ReactNode {
   const authContext = useContext(AuthContext)
   const { value: isOpen, setTrue: onOpen, setFalse: onClose } = useBoolean()
-  const t = useTranslation()
+  const { t } = useLingui()
 
   const [comment, setComment] = useState("")
   const [isSensitive, setIsSensitive] = useState(false)
@@ -169,10 +169,7 @@ export function WorkCommentSectionEnhanced(props: Props): React.ReactNode {
 
       if (!res.data?.createWorkComment) {
         throw new Error(
-          t(
-            "スタンプの送信に失敗しました。しばらくしてから再度お試しください。",
-            "Failed to send the sticker. Please try again later.",
-          ),
+          t`スタンプの送信に失敗しました。しばらくしてから再度お試しください。`,
         )
       }
 
@@ -209,10 +206,7 @@ export function WorkCommentSectionEnhanced(props: Props): React.ReactNode {
     } catch (error) {
       toast(
         getApolloErrorMessage(error) ??
-          t(
-            "送信に失敗しました。しばらくしてから再度お試しください。",
-            "Failed to send. Please try again later.",
-          ),
+          t`送信に失敗しました。しばらくしてから再度お試しください。`,
       )
     }
   }
@@ -222,7 +216,7 @@ export function WorkCommentSectionEnhanced(props: Props): React.ReactNode {
     const inputComment = comment.trim()
 
     if (inputComment === "") {
-      toast(t("コメントを入力してください", "Please enter a comment"))
+      toast(t`コメントを入力してください`)
       return
     }
 
@@ -390,10 +384,7 @@ export function WorkCommentSectionEnhanced(props: Props): React.ReactNode {
           <EyeOff className="size-5 text-gray-400" />
           <div className="flex-1">
             <p className="text-sm">
-              {t(
-                "隠し付き（もしくはセンシティブ）なコメントです",
-                "This is a sensitive comment",
-              )}
+              {t`隠し付き（もしくはセンシティブ）なコメントです`}
             </p>
           </div>
           <Button
@@ -402,7 +393,7 @@ export function WorkCommentSectionEnhanced(props: Props): React.ReactNode {
             onClick={() => toggleSensitiveComment(comment.id)}
           >
             <Eye className="mr-2 size-4" />
-            {t("表示", "Show")}
+            {t`表示`}
           </Button>
         </div>
       )
@@ -420,12 +411,7 @@ export function WorkCommentSectionEnhanced(props: Props): React.ReactNode {
         >
           <EyeOff className="size-5 text-gray-400" />
           <div className="flex-1">
-            <p className="text-sm">
-              {t(
-                "ミュートしているユーザのコメントです",
-                "This is a comment from a muted user",
-              )}
-            </p>
+            <p className="text-sm">{t`ミュートしているユーザのコメントです`}</p>
           </div>
           <Button
             variant="secondary"
@@ -433,7 +419,7 @@ export function WorkCommentSectionEnhanced(props: Props): React.ReactNode {
             onClick={() => toggleMutedComment(comment.id)}
           >
             <Eye className="mr-2 size-4" />
-            {t("表示", "Show")}
+            {t`表示`}
           </Button>
         </div>
       )
@@ -548,7 +534,7 @@ export function WorkCommentSectionEnhanced(props: Props): React.ReactNode {
                   className="flex items-center space-x-1 text-xs"
                 >
                   <Reply className="size-4" />
-                  <span>{t("返信", "Reply")}</span>
+                  <span>{t`返信`}</span>
                 </Button>
               )}
 
@@ -615,7 +601,7 @@ export function WorkCommentSectionEnhanced(props: Props): React.ReactNode {
           <div className="flex items-center space-x-2">
             <MessageCircle className="size-5" />
             <h3 className="font-semibold">
-              {t("コメント", "Comments")} ({allComments.length})
+              {t`コメント`} ({allComments.length})
             </h3>
           </div>
         </div>
@@ -624,10 +610,7 @@ export function WorkCommentSectionEnhanced(props: Props): React.ReactNode {
       <CardContent className="space-y-4">
         {props.isWorkOwnerBlocked && (
           <div className="rounded-md bg-gray-100 p-3 text-gray-600 text-sm dark:bg-gray-800 dark:text-gray-400">
-            {t(
-              "ブロック中のユーザーにはコメントできません",
-              "Cannot comment to blocked users",
-            )}
+            {t`ブロック中のユーザーにはコメントできません`}
           </div>
         )}
 
@@ -645,7 +628,7 @@ export function WorkCommentSectionEnhanced(props: Props): React.ReactNode {
               <AutoResizeTextarea
                 onChange={(event) => setComment(event.target.value)}
                 value={comment}
-                placeholder={t("コメントする", "Add a comment")}
+                placeholder={t`コメントする`}
                 disabled={!authContext.isLoggedIn}
                 className="flex-1"
               />
@@ -663,7 +646,7 @@ export function WorkCommentSectionEnhanced(props: Props): React.ReactNode {
                 </Button>
               ) : (
                 <Button disabled={!authContext.isLoggedIn} onClick={onComment}>
-                  {t("送信", "Send")}
+                  {t`送信`}
                 </Button>
               )}
             </div>
@@ -676,14 +659,12 @@ export function WorkCommentSectionEnhanced(props: Props): React.ReactNode {
                 }
                 disabled={!authContext.isLoggedIn}
               />
-              <label htmlFor="sensitive-checkbox">
-                {t("隠し付き", "Sensitive comment")}
-              </label>
+              <label htmlFor="sensitive-checkbox">{t`隠し付き`}</label>
               <CrossPlatformTooltip
-                text={t(
-                  "初期表示は非表示になります。クリックで表示されます。",
-                  "Initially hidden from view. Click to display.",
-                )}
+                text={t({
+                  message: `初期表示は非表示になります。クリックで表示されます。`,
+                  context: "Initially hidden from view. Click to display.",
+                })}
               />
             </div>
           </div>
@@ -695,12 +676,9 @@ export function WorkCommentSectionEnhanced(props: Props): React.ReactNode {
             {allComments.length === 0 ? (
               <div className="py-8 text-center text-muted-foreground">
                 <MessageCircle className="mx-auto mb-2 size-12 opacity-50" />
-                <p>{t("まだコメントはありません", "No comments yet")}</p>
+                <p>{t`まだコメントはありません`}</p>
                 <p className="text-xs">
-                  {t(
-                    "最初のコメントを投稿してみましょう！",
-                    "Be the first to comment!",
-                  )}
+                  {t`最初のコメントを投稿してみましょう！`}
                 </p>
               </div>
             ) : (

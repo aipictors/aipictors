@@ -1,5 +1,5 @@
+import { useLingui } from "@lingui/react/macro"
 import { ChevronRightIcon, GiftIcon } from "lucide-react"
-import { useTranslation } from "~/hooks/use-translation"
 import { Link } from "~/lib/app/locale-router"
 import { cn } from "~/lib/utils"
 import { trackGrowthEvent } from "~/utils/track-growth-event"
@@ -14,7 +14,7 @@ type Props = {
  * 紹介ページ（/invite）への 1 行の導線
  */
 export function InviteLinkRow(props: Props) {
-  const t = useTranslation()
+  const { t } = useLingui()
 
   return (
     <Link
@@ -27,10 +27,7 @@ export function InviteLinkRow(props: Props) {
     >
       <GiftIcon className="size-4 shrink-0 text-violet-500" />
       <span className="min-w-0 flex-1">
-        {t(
-          "友だちを招待するとフリーコインがもらえます",
-          "Invite friends and earn free coins",
-        )}
+        {t`友だちを招待するとフリーコインがもらえます`}
       </span>
       <ChevronRightIcon className="size-4 shrink-0 text-muted-foreground" />
     </Link>

@@ -1,3 +1,4 @@
+import { useLingui } from "@lingui/react/macro"
 import { GridLayoutToggle } from "~/components/grid-layout-toggle"
 import { LinkPagination } from "~/components/link-pagination"
 import { useTranslation } from "~/hooks/use-translation"
@@ -53,6 +54,7 @@ type Props = {
  */
 export function UserWorksTabLayout(props: Props) {
   const t = useTranslation()
+  const { t: tl } = useLingui()
   const lastPage = Math.max(
     0,
     Math.min(Math.ceil(props.count / props.perPage), 100) - 1,
@@ -73,8 +75,8 @@ export function UserWorksTabLayout(props: Props) {
           <div className="inline-flex rounded-full border bg-muted/40 p-0.5 text-sm">
             {(
               [
-                ["new", t("新しい順", "Newest")],
-                ["popular", t("人気順", "Popular")],
+                ["new", tl`新しい順`],
+                ["popular", tl`人気順`],
               ] as const
             ).map(([value, label]) => (
               <Link
@@ -98,7 +100,7 @@ export function UserWorksTabLayout(props: Props) {
 
       {props.count === 0 ? (
         <p className="rounded-2xl border border-dashed px-4 py-12 text-center text-muted-foreground text-sm">
-          {t("まだ作品がありません", "No works yet")}
+          {tl`まだ作品がありません`}
         </p>
       ) : (
         props.children
@@ -123,7 +125,7 @@ function UserWorksPagination(props: {
   lastPage: number
   sort: UserWorksSort
 }) {
-  const t = useTranslation()
+  const { t } = useLingui()
   return (
     <LinkPagination
       className="pt-4"
@@ -132,9 +134,9 @@ function UserWorksPagination(props: {
       perPage={1}
       toHref={(page) => toHref(props.basePath, page, props.sort)}
       labels={{
-        prev: t("前へ", "Prev"),
-        next: t("次へ", "Next"),
-        nav: t("ページ送り", "Pagination"),
+        prev: t`前へ`,
+        next: t`次へ`,
+        nav: t`ページ送り`,
       }}
     />
   )

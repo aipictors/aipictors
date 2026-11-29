@@ -1,3 +1,4 @@
+import { useLingui } from "@lingui/react/macro"
 import { useMutation, useQuery } from "@apollo/client/index"
 import { graphql } from "gql.tada"
 import { Loader2Icon, StampIcon } from "lucide-react"
@@ -11,7 +12,6 @@ import { Checkbox } from "~/components/ui/checkbox"
 import { UserAvatarWithFrame } from "~/components/user/user-avatar-with-frame"
 import { StickerDialog } from "~/components/work/sticker-dialog"
 import { AuthContext } from "~/contexts/auth-context"
-import { useTranslation } from "~/hooks/use-translation"
 import { getApolloErrorMessage } from "~/utils/get-apollo-error-message"
 import { toIconImageUrl } from "~/utils/with-icon-url-fallback"
 
@@ -32,7 +32,7 @@ type Props = {
 export function WorkCommentInput(props: Props): React.ReactNode {
   const authContext = useContext(AuthContext)
   const { value: isOpen, setTrue: onOpen, setFalse: onClose } = useBoolean()
-  const t = useTranslation()
+  const { t } = useLingui()
 
   const [comment, setComment] = useState("")
   const [isSensitive, setIsSensitive] = useState(false)
@@ -69,19 +69,13 @@ export function WorkCommentInput(props: Props): React.ReactNode {
         )
       } else {
         throw new Error(
-          t(
-            "スタンプの送信に失敗しました。しばらくしてから再度お試しください。",
-            "Failed to send the sticker. Please try again later.",
-          ),
+          t`スタンプの送信に失敗しました。しばらくしてから再度お試しください。`,
         )
       }
     } catch (_e) {
       toast(
         getApolloErrorMessage(_e) ??
-          t(
-            "送信に失敗しました。しばらくしてから再度お試しください。",
-            "Failed to send. Please try again later.",
-          ),
+          t`送信に失敗しました。しばらくしてから再度お試しください。`,
       )
     }
   }
@@ -90,7 +84,7 @@ export function WorkCommentInput(props: Props): React.ReactNode {
     const inputComment = comment.trim()
 
     if (inputComment === "") {
-      toast(t("コメントを入力してください", "Please enter a comment"))
+      toast(t`コメントを入力してください`)
       return
     }
 
@@ -119,7 +113,7 @@ export function WorkCommentInput(props: Props): React.ReactNode {
             onChange={(event) => {
               setComment(event.target.value)
             }}
-            placeholder={t("コメントする", "Add a comment")}
+            placeholder={t`コメントする`}
             disabled={!authContext.isLoggedIn || props.isWorkOwnerBlocked}
           />
           <div>
@@ -142,7 +136,7 @@ export function WorkCommentInput(props: Props): React.ReactNode {
               variant={"secondary"}
               onClick={onComment}
             >
-              {t("送信", "Send")}
+              {t`送信`}
             </Button>
           )}
         </div>
@@ -157,22 +151,16 @@ export function WorkCommentInput(props: Props): React.ReactNode {
           />
           <div className="flex items-center space-x-2">
             <label htmlFor="reply-sensitive-checkbox" className="text-xs">
-              {t("隠し付き", "Sensitive comment")}
+              {t`隠し付き`}
             </label>
             <CrossPlatformTooltip
-              text={t(
-                "初期表示は非表示になります。クリックで表示されます。",
-                "You can check new works with this tag in your timeline",
-              )}
+              text={t`初期表示は非表示になります。クリックで表示されます。`}
             />
           </div>
         </div>
         {props.isWorkOwnerBlocked && (
           <p className="pl-14 text-amber-600 text-xs">
-            {t(
-              "このユーザーをブロック中のため、コメントとスタンプは送信できません。",
-              "You cannot send comments or stickers because this user is blocked.",
-            )}
+            {t`このユーザーをブロック中のため、コメントとスタンプは送信できません。`}
           </p>
         )}
       </div>

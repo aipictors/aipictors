@@ -2,6 +2,7 @@
  * クリエイター側の画面で、受け取った推しの報酬（円）を出す部品
  * 推す側の画面では使わない（推す側は「コインで応援」まで。円は受け取る側の報酬としてだけ出す）
  */
+import { useLingui } from "@lingui/react/macro"
 import { BanknoteIcon } from "lucide-react"
 import { useTranslation } from "~/hooks/use-translation"
 import { Link } from "~/lib/app/locale-router"
@@ -13,12 +14,13 @@ export function CreatorRewardBadge(props: {
   className?: string
 }) {
   const t = useTranslation()
+  const { t: tl } = useLingui()
   const label: Record<CreatorRewardEarning["status"], string> = {
-    HOLDING: t("保留中", "on hold"),
-    HELD: t("換金できる", "available"),
-    IN_PAYOUT: t("手続き中", "processing"),
-    PAID: t("振込済み", "paid"),
-    REVERSED: t("取り消し", "reversed"),
+    HOLDING: tl`保留中`,
+    HELD: tl`換金できる`,
+    IN_PAYOUT: tl`手続き中`,
+    PAID: tl({ message: `振込済み`, context: "paid" }),
+    REVERSED: tl({ message: `取り消し`, context: "reversed" }),
   }
   const isReversed = props.earning.status === "REVERSED"
   return (
@@ -42,7 +44,7 @@ export function CreatorRewardBadge(props: {
 
 /** 報酬に参加していない人への案内（1 行） */
 export function CreatorRewardsJoinHint(props: { className?: string }) {
-  const t = useTranslation()
+  const { t } = useLingui()
   return (
     <div
       className={cn(
@@ -52,16 +54,13 @@ export function CreatorRewardsJoinHint(props: { className?: string }) {
     >
       <BanknoteIcon className="size-4 shrink-0 text-emerald-600 dark:text-emerald-400" />
       <span className="min-w-0 flex-1">
-        {t(
-          "あなたへの推しのうち購入したプレミアムコインの分は、クリエイター報酬に参加すると銀行振込の報酬になります（R18・R18G の作品を公開していない人）。",
-          "Join Creator Rewards to turn the purchased Premium Coin support you receive into bank-paid rewards (if you don't publish R18 / R18G works).",
-        )}
+        {t`あなたへの推しのうち購入したプレミアムコインの分は、クリエイター報酬に参加すると銀行振込の報酬になります（R18・R18G の作品を公開していない人）。`}
       </span>
       <Link
         to="/settings/creator-rewards"
         className="shrink-0 font-bold text-emerald-700 underline underline-offset-2 dark:text-emerald-300"
       >
-        {t("参加する", "Join")}
+        {t`参加する`}
       </Link>
     </div>
   )

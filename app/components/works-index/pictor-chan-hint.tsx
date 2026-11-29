@@ -1,3 +1,4 @@
+import { useLingui } from "@lingui/react/macro"
 import { useState } from "react"
 import { useTranslation } from "~/hooks/use-translation"
 import { cn } from "~/lib/utils"
@@ -18,6 +19,7 @@ const PICTOR_CHAN_ICON_URL = "https://assets.aipictors.com/pictorchanicon.webp"
  */
 export function PictorChanHint(props: Props) {
   const t = useTranslation()
+  const { t: tl } = useLingui()
   const [count, setCount] = useState(0)
 
   const line = props.lines[((props.seed ?? 0) + count) % props.lines.length]
@@ -31,7 +33,7 @@ export function PictorChanHint(props: Props) {
       <button
         type="button"
         onClick={() => setCount((current) => current + 1)}
-        aria-label={t("ぴくたーちゃんの別の一言を聞く", "Ask Pictor-chan again")}
+        aria-label={tl`ぴくたーちゃんの別の一言を聞く`}
         className="hover:-rotate-6 size-10 shrink-0 rounded-full transition-transform active:scale-90 motion-reduce:transition-none"
       >
         <img

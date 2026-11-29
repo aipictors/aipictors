@@ -1,3 +1,4 @@
+import { useLingui } from "@lingui/react/macro"
 import { useQuery } from "@apollo/client/index"
 import { graphql } from "gql.tada"
 import { ExternalLinkIcon, XIcon } from "lucide-react"
@@ -9,7 +10,6 @@ import {
   type PictorRunUser,
 } from "~/components/pictor-run/pictor-run-api"
 import { PictorRunUserName } from "~/components/pictor-run/pictor-run-user"
-import { useTranslation } from "~/hooks/use-translation"
 import { cn } from "~/lib/utils"
 import { toIconImageUrl } from "~/utils/with-icon-url-fallback"
 
@@ -26,7 +26,7 @@ const MEDALS = ["🥇", "🥈", "🥉"]
  * アイコンと名前を押すと、確かめてからその人のページを別のタブで開く（遊んでいる途中の押しまちがいを防ぐ）
  */
 export function PictorRunRankingPanel(props: Props): React.ReactNode {
-  const t = useTranslation()
+  const { t } = useLingui()
   const [period, setPeriod] = useState<PictorRunRankingPeriod>("week")
   const [ranking, setRanking] = useState<PictorRunRanking | null>(null)
   const [isFailed, setIsFailed] = useState(false)
@@ -54,9 +54,9 @@ export function PictorRunRankingPanel(props: Props): React.ReactNode {
   }, [period, props.refreshKey, props.viewerId])
 
   const periods: { value: PictorRunRankingPeriod; label: string }[] = [
-    { value: "week", label: t("今週", "This week") },
-    { value: "all", label: t("これまで", "All time") },
-    { value: "total", label: t("累計", "Total") },
+    { value: "week", label: t`今週` },
+    { value: "all", label: t`これまで` },
+    { value: "total", label: t`累計` },
   ]
 
   return (
@@ -88,23 +88,17 @@ export function PictorRunRankingPanel(props: Props): React.ReactNode {
       <div className="min-h-0 flex-1 overflow-y-auto px-2 pb-2">
         {isFailed && (
           <p className="px-2 py-6 text-center text-slate-500 text-sm">
-            {t(
-              "ランキングを読み込めませんでした。",
-              "Could not load the ranking.",
-            )}
+            {t`ランキングを読み込めませんでした。`}
           </p>
         )}
         {!isFailed && ranking === null && (
           <p className="px-2 py-6 text-center text-slate-400 text-sm">
-            {t("よみこみ中…", "Loading…")}
+            {t`よみこみ中…`}
           </p>
         )}
         {ranking !== null && ranking.items.length === 0 && (
           <p className="px-2 py-6 text-center text-slate-500 text-sm">
-            {t(
-              "まだ記録がありません。最初の 1 位になりましょう！",
-              "No records yet. Be the first!",
-            )}
+            {t`まだ記録がありません。最初の 1 位になりましょう！`}
           </p>
         )}
         <ol className="space-y-1">
@@ -128,10 +122,7 @@ export function PictorRunRankingPanel(props: Props): React.ReactNode {
                 onClick={() =>
                   item.user.login ? setConfirming(item.user) : setSelected(item)
                 }
-                aria-label={t(
-                  `${item.user.name} さんのページを開く`,
-                  `Open ${item.user.name}'s page`,
-                )}
+                aria-label={t`${item.user.name} さんのページを開く`}
                 className="flex min-w-0 cursor-pointer items-center gap-2 rounded-xl px-1 py-1.5 text-left hover:bg-slate-900/5"
               >
                 <img
@@ -148,10 +139,7 @@ export function PictorRunRankingPanel(props: Props): React.ReactNode {
               <button
                 type="button"
                 onClick={() => setSelected(item)}
-                aria-label={t(
-                  `${item.rank} 位 ${item.user.name} の情報を見る`,
-                  `#${item.rank} ${item.user.name}: view details`,
-                )}
+                aria-label={t`${item.rank} 位 ${item.user.name} の情報を見る`}
                 className="ml-auto flex h-11 min-w-16 shrink-0 cursor-pointer items-center justify-end rounded-xl px-2 font-black tabular-nums hover:bg-slate-900/5"
               >
                 {item.score.toLocaleString()}
@@ -182,10 +170,7 @@ export function PictorRunRankingPanel(props: Props): React.ReactNode {
 
       {ranking?.me && (
         <p className="border-t bg-amber-50 px-4 py-2 text-center font-bold text-sm">
-          {t(
-            `あなたは ${ranking.me.rank} 位（${ranking.me.score.toLocaleString()} m）`,
-            `You are #${ranking.me.rank} (${ranking.me.score.toLocaleString()} m)`,
-          )}
+          {t`あなたは ${ranking.me.rank} 位（${ranking.me.score.toLocaleString()} m）`}
         </p>
       )}
       {ranking !== null && !ranking.me && props.viewerId === null && (
@@ -194,9 +179,9 @@ export function PictorRunRankingPanel(props: Props): React.ReactNode {
             href="/login"
             className="font-bold text-clear-bright-blue underline"
           >
-            {t("ログイン", "Log in")}
+            {t`ログイン`}
           </a>
-          {t("するとランキングに参加できます", " to join the ranking")}
+          {t`するとランキングに参加できます`}
         </p>
       )}
     </div>
@@ -213,7 +198,7 @@ function RankingUserSheet(props: {
   onClose: () => void
   onOpenProfile: (user: PictorRunUser) => void
 }): React.ReactNode {
-  const t = useTranslation()
+  const { t } = useLingui()
   const { item } = props
   const { data, loading } = useQuery(rankingUserQuery, {
     variables: { id: item.user.id },
@@ -227,7 +212,7 @@ function RankingUserSheet(props: {
     <div className="absolute inset-0 z-10 flex flex-col justify-end">
       <button
         type="button"
-        aria-label={t("とじる", "Close")}
+        aria-label={t`とじる`}
         onClick={props.onClose}
         className="fade-in absolute inset-0 animate-in cursor-default bg-slate-900/35 duration-150"
       />
@@ -239,10 +224,7 @@ function RankingUserSheet(props: {
             onClick={() =>
               login && props.onOpenProfile({ ...item.user, login })
             }
-            aria-label={t(
-              `${item.user.name} さんのページを開く`,
-              `Open ${item.user.name}'s page`,
-            )}
+            aria-label={t`${item.user.name} さんのページを開く`}
             className="flex min-w-0 flex-1 cursor-pointer items-center gap-3 rounded-2xl text-left disabled:cursor-default"
           >
             <img
@@ -264,7 +246,7 @@ function RankingUserSheet(props: {
           <button
             type="button"
             onClick={props.onClose}
-            aria-label={t("とじる", "Close")}
+            aria-label={t`とじる`}
             className="flex size-9 shrink-0 cursor-pointer items-center justify-center rounded-full hover:bg-slate-100"
           >
             <XIcon aria-hidden="true" className="size-5" />
@@ -273,29 +255,18 @@ function RankingUserSheet(props: {
         <dl className="grid grid-cols-3 gap-2 text-center">
           {(props.period === "total"
             ? [
-                [
-                  t("累計の順位", "Total rank"),
-                  t(`${item.rank} 位`, `#${item.rank}`),
-                ],
-                [t("累計", "Total"), `${item.score.toLocaleString()} m`],
-                [
-                  t("遊んだ回数", "Plays"),
-                  t(
-                    `${(item.plays ?? 0).toLocaleString()} 回`,
-                    `${(item.plays ?? 0).toLocaleString()}`,
-                  ),
-                ],
+                [t`累計の順位`, t`${item.rank} 位`],
+                [t`累計`, `${item.score.toLocaleString()} m`],
+                [t`遊んだ回数`, t`${(item.plays ?? 0).toLocaleString()} 回`],
               ]
             : [
                 [
-                  props.period === "week"
-                    ? t("今週の順位", "Rank this week")
-                    : t("順位", "Rank"),
-                  t(`${item.rank} 位`, `#${item.rank}`),
+                  props.period === "week" ? t`今週の順位` : t`順位`,
+                  t`${item.rank} 位`,
                 ],
-                [t("記録", "Score"), `${item.score.toLocaleString()} m`],
+                [t`記録`, `${item.score.toLocaleString()} m`],
                 [
-                  t("距離・コイン", "Distance · coins"),
+                  t`距離・コイン`,
                   `${distance.toLocaleString()}m・${item.coins}`,
                 ],
               ]
@@ -308,20 +279,20 @@ function RankingUserSheet(props: {
         </dl>
         {loading && !user && (
           <p className="h-16 text-center text-slate-400 text-sm">
-            {t("よみこみ中…", "Loading…")}
+            {t`よみこみ中…`}
           </p>
         )}
         {user && (
           <>
             <p className="flex gap-4 text-slate-600 text-xs">
               <span>
-                {t("フォロワー", "Followers")}{" "}
+                {t`フォロワー`}{" "}
                 <b className="text-slate-900 tabular-nums">
                   {user.followersCount.toLocaleString()}
                 </b>
               </span>
               <span>
-                {t("もらったいいね", "Likes received")}{" "}
+                {t`もらったいいね`}{" "}
                 <b className="text-slate-900 tabular-nums">
                   {user.receivedLikesCount.toLocaleString()}
                 </b>
@@ -363,7 +334,7 @@ function RankingUserSheet(props: {
             className="flex h-11 w-full cursor-pointer items-center justify-center gap-2 rounded-full bg-clear-bright-blue font-black text-sm text-white hover:opacity-90"
           >
             <ExternalLinkIcon aria-hidden="true" className="size-4" />
-            {t("プロフィールを見る", "View profile")}
+            {t`プロフィールを見る`}
           </button>
         )}
       </div>
@@ -378,7 +349,7 @@ function OpenUserPageDialog(props: {
   user: PictorRunUser
   onClose: () => void
 }): React.ReactNode {
-  const t = useTranslation()
+  const { t } = useLingui()
   const { user } = props
   useEffect(() => {
     const onKeyDown = (event: KeyboardEvent) => {
@@ -392,7 +363,7 @@ function OpenUserPageDialog(props: {
     <div className="absolute inset-0 z-20 flex items-center justify-center p-4">
       <button
         type="button"
-        aria-label={t("とじる", "Close")}
+        aria-label={t`とじる`}
         onClick={props.onClose}
         className="fade-in absolute inset-0 animate-in cursor-default bg-slate-900/40 duration-150"
       />
@@ -413,21 +384,16 @@ function OpenUserPageDialog(props: {
           id="pictor-run-open-user-title"
           className="break-words font-bold text-sm"
         >
-          {t(
-            `${user.name} さんのページを開きますか？`,
-            `Open ${user.name}'s page?`,
-          )}
+          {t`${user.name} さんのページを開きますか？`}
         </p>
-        <p className="-mt-2 text-slate-500 text-xs">
-          {t("別のタブで開きます", "Opens in a new tab")}
-        </p>
+        <p className="-mt-2 text-slate-500 text-xs">{t`別のタブで開きます`}</p>
         <div className="flex gap-2">
           <button
             type="button"
             onClick={props.onClose}
             className="h-11 flex-1 cursor-pointer rounded-full bg-slate-100 font-bold text-slate-700 text-sm hover:bg-slate-200"
           >
-            {t("やめる", "Cancel")}
+            {t`やめる`}
           </button>
           <a
             href={`/users/${encodeURIComponent(user.login)}`}
@@ -436,7 +402,7 @@ function OpenUserPageDialog(props: {
             onClick={props.onClose}
             className="flex h-11 flex-1 items-center justify-center rounded-full bg-clear-bright-blue font-black text-sm text-white hover:opacity-90"
           >
-            {t("開く", "Open")}
+            {t`開く`}
           </a>
         </div>
       </div>

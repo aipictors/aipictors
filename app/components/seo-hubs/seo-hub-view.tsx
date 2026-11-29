@@ -1,3 +1,4 @@
+import { useLingui } from "@lingui/react/macro"
 import { useLocation } from "@remix-run/react"
 import {
   BookOpenIcon,
@@ -34,7 +35,7 @@ function CopyButton(props: {
   label: string
   className?: string
 }) {
-  const t = useTranslation()
+  const { t } = useLingui()
   const [isCopied, setIsCopied] = useState(false)
   return (
     <Button
@@ -57,7 +58,7 @@ function CopyButton(props: {
       ) : (
         <CopyIcon className="mr-1 size-3.5" />
       )}
-      {isCopied ? t("コピーしました", "Copied") : props.label}
+      {isCopied ? t`コピーしました` : props.label}
     </Button>
   )
 }
@@ -115,40 +116,31 @@ function TokenChips(props: {
  * 登録・生成への導線（押し付けない大きさで、呪文の例の後に 1 か所だけ）
  */
 function TryCard(props: { name: string; isSensitive: boolean }) {
-  const t = useTranslation()
+  const { t } = useLingui()
   const authContext = useContext(AuthContext)
   return (
     <aside className="flex flex-col gap-4 rounded-2xl border bg-gradient-to-br from-sky-500/5 to-violet-500/10 p-5 md:flex-row md:items-center md:justify-between md:p-6">
       <div className="space-y-1">
         <p className="font-semibold">
-          {t(
-            `${props.name}の呪文を、自分でも試してみませんか`,
-            `Try these ${props.name} prompts yourself`,
-          )}
+          {t`${props.name}の呪文を、自分でも試してみませんか`}
         </p>
         <p className="text-muted-foreground text-sm">
           {authContext.isLoggedIn
-            ? t(
-                "呪文をコピーして生成画面に貼るだけで試せます。できた作品は呪文ごと投稿して共有できます。",
-                "Paste a prompt into the generator to try it. You can post your results with their prompts.",
-              )
-            : t(
-                "Aipictors は無料のアカウントで毎日 AI 画像を生成でき、そのまま投稿もできます。",
-                "With a free Aipictors account you can generate AI images every day and post them.",
-              )}
+            ? t`呪文をコピーして生成画面に貼るだけで試せます。できた作品は呪文ごと投稿して共有できます。`
+            : t`Aipictors は無料のアカウントで毎日 AI 画像を生成でき、そのまま投稿もできます。`}
         </p>
       </div>
       <div className="flex shrink-0 flex-wrap gap-2">
         <Button asChild className="rounded-full">
           <Link to="/generation" rel="nofollow">
             <WandSparklesIcon className="mr-1 size-4" />
-            {t("生成してみる", "Open the generator")}
+            {t`生成してみる`}
           </Link>
         </Button>
         {authContext.isLoggedIn ? (
           <Button asChild variant="outline" className="rounded-full">
             <Link to="/new/image" rel="nofollow">
-              {t("作品を投稿する", "Post a work")}
+              {t`作品を投稿する`}
             </Link>
           </Button>
         ) : (
@@ -156,7 +148,7 @@ function TryCard(props: { name: string; isSensitive: boolean }) {
             <LoginDialogButton
               variant="outline"
               className="rounded-full"
-              label={t("無料で登録・ログイン", "Sign up free")}
+              label={t`無料で登録・ログイン`}
             />
           )
         )}
@@ -171,6 +163,7 @@ function TryCard(props: { name: string; isSensitive: boolean }) {
 export function SeoHubView(props: Props) {
   const { data } = props
   const t = useTranslation()
+  const { t: tl } = useLingui()
   const location = useLocation()
   const locale = getPathLocale(location.pathname)
   const prefix = data.isSensitive ? "/r" : ""
@@ -185,12 +178,12 @@ export function SeoHubView(props: Props) {
   const intro = buildHubIntro(data, locale)
   const kindLabel =
     data.type === "model"
-      ? t("モデル", "Model")
+      ? tl`モデル`
       : data.tagKind === "character"
-        ? t("キャラクター", "Character")
+        ? tl`キャラクター`
         : data.tagKind === "series"
-          ? t("作品・シリーズ", "Series")
-          : t("タグ", "Tag")
+          ? tl`作品・シリーズ`
+          : tl({ message: `タグ`, context: "Tag" })
   const KindIcon =
     data.type === "model"
       ? CpuIcon
@@ -235,7 +228,7 @@ export function SeoHubView(props: Props) {
         {
           "@type": "ListItem",
           position: 2,
-          name: t("呪文まとめ", "Prompt collections"),
+          name: tl`呪文まとめ`,
           item: `${homeUrl}${indexPath}`,
         },
         {
@@ -252,15 +245,15 @@ export function SeoHubView(props: Props) {
     <div className="mx-auto flex w-full max-w-[1400px] flex-col gap-8 pb-12">
       <AppJsonLdScript jsonLd={jsonLd} />
       <nav
-        aria-label={t("パンくずリスト", "Breadcrumb")}
+        aria-label={tl`パンくずリスト`}
         className="flex items-center gap-1 overflow-x-auto whitespace-nowrap text-muted-foreground text-xs"
       >
         <Link to={prefix || "/"} className="hover:text-foreground">
-          {t("ホーム", "Home")}
+          {tl`ホーム`}
         </Link>
         <ChevronRightIcon className="size-3 shrink-0" />
         <Link to={indexPath} className="hover:text-foreground">
-          {t("呪文まとめ", "Prompt collections")}
+          {tl`呪文まとめ`}
         </Link>
         <ChevronRightIcon className="size-3 shrink-0" />
         <span className="truncate text-foreground">{data.name}</span>
@@ -281,10 +274,10 @@ export function SeoHubView(props: Props) {
             <KindIcon className="size-3.5" />
             {kindLabel}
             <span className="mx-1">·</span>
-            {t(
-              `${data.worksCount.toLocaleString()}件`,
-              `${data.worksCount.toLocaleString()} works`,
-            )}
+            {tl({
+              message: `${data.worksCount.toLocaleString()}件`,
+              context: "{0} works",
+            })}
           </p>
           <h1 className="break-words font-bold text-2xl leading-tight tracking-tight md:text-4xl">
             {title}
@@ -297,10 +290,7 @@ export function SeoHubView(props: Props) {
           <div className="flex flex-wrap gap-2">
             <Button asChild variant="secondary" className="rounded-full">
               <Link to={listPath}>
-                {t(
-                  `${data.name}の作品をすべて見る`,
-                  `See all ${data.name} works`,
-                )}
+                {tl`${data.name}の作品をすべて見る`}
                 <ChevronRightIcon className="ml-1 size-4" />
               </Link>
             </Button>
@@ -311,7 +301,7 @@ export function SeoHubView(props: Props) {
                   rel="nofollow"
                 >
                   <SparklesIcon className="mr-1 size-4" />
-                  {t("呪文付きの作品だけ見る", "Only works with prompts")}
+                  {tl`呪文付きの作品だけ見る`}
                 </Link>
               </Button>
             )}
@@ -322,16 +312,13 @@ export function SeoHubView(props: Props) {
       {data.tokens.content.length > 0 && (
         <Section
           id="hub-tokens"
-          title={t("よく使われる呪文（プロンプト）", "Common prompt words")}
-          description={t(
-            `呪文を公開している作品${data.promptWorksCount}件のうち、その語を使っている作品の割合です。`,
-            `Share of the ${data.promptWorksCount} works with public prompts that use each word.`,
-          )}
+          title={tl`よく使われる呪文（プロンプト）`}
+          description={tl`呪文を公開している作品${data.promptWorksCount}件のうち、その語を使っている作品の割合です。`}
           action={
             topTokens.length > 0 && (
               <CopyButton
                 text={topTokens.join(", ")}
-                label={t("上位の語をコピー", "Copy top words")}
+                label={tl`上位の語をコピー`}
               />
             )
           }
@@ -339,44 +326,33 @@ export function SeoHubView(props: Props) {
           <TokenChips tokens={data.tokens.content} />
           {data.tokens.quality.length > 0 && (
             <div className="space-y-2 pt-2">
-              <h3 className="font-semibold text-sm">
-                {t("画質・画風の指定", "Quality and style words")}
-              </h3>
+              <h3 className="font-semibold text-sm">{tl`画質・画風の指定`}</h3>
               <TokenChips tokens={data.tokens.quality} muted />
             </div>
           )}
           {data.tokens.negative.length > 0 && (
             <div className="space-y-2 pt-2">
               <h3 className="font-semibold text-sm">
-                {t(
-                  "よく使われるネガティブプロンプト",
-                  "Common negative prompts",
-                )}
+                {tl`よく使われるネガティブプロンプト`}
               </h3>
               <TokenChips tokens={data.tokens.negative} muted />
             </div>
           )}
           <p className="text-muted-foreground text-xs">
-            {t(
-              "語の効き方はモデルによって違います。書き方の基本は",
-              "How words work depends on the model. Learn the basics in",
-            )}
+            {tl`語の効き方はモデルによって違います。書き方の基本は`}
             <Link
               to="/guides/prompt-basics"
               className="mx-1 font-medium text-foreground underline underline-offset-2"
             >
-              {t("呪文（プロンプト）の書き方", "our prompt guide")}
+              {tl`呪文（プロンプト）の書き方`}
             </Link>
-            {t("にまとめています。", ".")}
+            {tl`にまとめています。`}
           </p>
         </Section>
       )}
 
       {data.examples.length > 0 && (
-        <Section
-          id="hub-examples"
-          title={t("人気作品の呪文の例", "Example prompts from popular works")}
-        >
+        <Section id="hub-examples" title={tl`人気作品の呪文の例`}>
           <div className="grid gap-4 md:grid-cols-2">
             {data.examples.map((example) => (
               <article
@@ -410,7 +386,7 @@ export function SeoHubView(props: Props) {
                     <p className="text-muted-foreground text-xs">
                       {example.model && (
                         <span className="mr-2">
-                          {t("モデル", "Model")}: {example.model}
+                          {tl`モデル`}: {example.model}
                         </span>
                       )}
                       <span data-list-like-count>
@@ -424,16 +400,14 @@ export function SeoHubView(props: Props) {
                 </p>
                 {example.negativePrompt && (
                   <p className="break-words text-muted-foreground text-xs">
-                    <span className="font-semibold">
-                      {t("ネガティブ", "Negative")}:
-                    </span>{" "}
+                    <span className="font-semibold">{tl`ネガティブ`}:</span>{" "}
                     <span className="font-mono">{example.negativePrompt}</span>
                   </p>
                 )}
                 <div className="mt-auto flex flex-wrap gap-2">
                   <CopyButton
                     text={example.generationPrompt}
-                    label={t("呪文をコピー", "Copy prompt")}
+                    label={tl`呪文をコピー`}
                   />
                   <Button
                     asChild
@@ -446,7 +420,7 @@ export function SeoHubView(props: Props) {
                       rel="nofollow"
                     >
                       <WandSparklesIcon className="mr-1 size-3.5" />
-                      {t("この呪文で生成", "Generate with this")}
+                      {tl`この呪文で生成`}
                     </Link>
                   </Button>
                 </div>
@@ -461,11 +435,8 @@ export function SeoHubView(props: Props) {
       {data.type === "tag" && data.models.length > 0 && (
         <Section
           id="hub-models"
-          title={t("使われたモデル", "Models used")}
-          description={t(
-            "呪文を公開している人気作品で使われたモデルです。",
-            "Models used by popular works with public prompts.",
-          )}
+          title={tl`使われたモデル`}
+          description={tl`呪文を公開している人気作品で使われたモデルです。`}
         >
           <ul className="flex flex-wrap gap-2">
             {data.models.map((model) => (
@@ -489,13 +460,13 @@ export function SeoHubView(props: Props) {
       {data.popularWorks.length > 0 && (
         <Section
           id="hub-popular"
-          title={t("人気の作品", "Popular works")}
+          title={tl({ message: `人気の作品`, context: "Popular works" })}
           action={
             <Link
               to={listPath}
               className="text-muted-foreground text-sm hover:text-foreground"
             >
-              {t("すべて見る", "See all")}
+              {tl`すべて見る`}
             </Link>
           }
         >
@@ -508,7 +479,7 @@ export function SeoHubView(props: Props) {
       )}
 
       {data.latestWorks.length > 0 && (
-        <Section id="hub-latest" title={t("新着の作品", "New works")}>
+        <Section id="hub-latest" title={tl`新着の作品`}>
           <ResponsivePhotoWorksAlbum
             works={data.latestWorks}
             isShowProfile={true}
@@ -521,8 +492,8 @@ export function SeoHubView(props: Props) {
           id="hub-related"
           title={
             data.type === "model"
-              ? t("このモデルでよく描かれるもの", "Popular subjects")
-              : t("関連するタグ", "Related tags")
+              ? tl`このモデルでよく描かれるもの`
+              : tl`関連するタグ`
           }
         >
           <ul className="flex flex-wrap gap-2">
@@ -567,10 +538,7 @@ export function SeoHubView(props: Props) {
           to={indexPath}
           className="text-muted-foreground underline underline-offset-2 hover:text-foreground"
         >
-          {t(
-            "ほかのキャラクター・タグ・モデルの呪文まとめ",
-            "More prompt collections",
-          )}
+          {tl`ほかのキャラクター・タグ・モデルの呪文まとめ`}
         </Link>
       </p>
     </div>

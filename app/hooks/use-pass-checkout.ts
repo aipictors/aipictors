@@ -1,3 +1,4 @@
+import { useLingui } from "@lingui/react/macro"
 import { useMutation } from "@apollo/client/index"
 import { graphql } from "gql.tada"
 import { useState } from "react"
@@ -25,6 +26,7 @@ export type CheckoutPassType = "LITE" | "STANDARD" | "PREMIUM"
  */
 export function usePassCheckout() {
   const t = useTranslation()
+  const { t: tl } = useLingui()
 
   const [mutation] = useMutation(createPassCheckoutSessionMutation)
 
@@ -33,12 +35,7 @@ export function usePassCheckout() {
   // ログインが切れているときは英語の "Login required" が出ていた
   const toastLoginRequired = () => {
     trackGrowthEvent("checkout_login_required", "checkout")
-    toast(
-      t(
-        "ログインが必要です。ログインしてから、もう一度お試しください。",
-        "Please log in, then try again.",
-      ),
-    )
+    toast(tl`ログインが必要です。ログインしてから、もう一度お試しください。`)
   }
 
   const startCheckout = async (
@@ -60,10 +57,7 @@ export function usePassCheckout() {
               ?.createPassCheckoutSession
       if (typeof url !== "string" || url.length === 0) {
         toast(
-          t(
-            "決済画面を開けませんでした。時間をおいてもう一度お試しください。",
-            "We couldn't open checkout. Please try again in a moment.",
-          ),
+          tl`決済画面を開けませんでした。時間をおいてもう一度お試しください。`,
         )
         return
       }
@@ -95,22 +89,14 @@ export function usePassCheckout() {
     try {
       const result = await createTrialCheckout()
       if (result.kind === "ineligible") {
-        toast(
-          t(
-            "無料お試しの対象外のため、初月半額の決済画面へ進みます。",
-            "You're not eligible for the free trial, so we're taking you to checkout with 50% off your first month.",
-          ),
-        )
+        toast(tl`無料お試しの対象外のため、初月半額の決済画面へ進みます。`)
         trackGrowthEvent("trial_ineligible", "checkout")
         await startCheckout("LITE", "month")
         return
       }
       if (result.kind === "error") {
         toast(
-          t(
-            "決済画面を開けませんでした。時間をおいてもう一度お試しください。",
-            "We couldn't open checkout. Please try again in a moment.",
-          ),
+          tl`決済画面を開けませんでした。時間をおいてもう一度お試しください。`,
         )
         return
       }
@@ -122,10 +108,7 @@ export function usePassCheckout() {
       window.location.assign(result.url)
     } catch (_error) {
       toast(
-        t(
-          "決済画面を開けませんでした。時間をおいてもう一度お試しください。",
-          "We couldn't open checkout. Please try again in a moment.",
-        ),
+        tl`決済画面を開けませんでした。時間をおいてもう一度お試しください。`,
       )
     } finally {
       setLoadingKey(null)

@@ -1,3 +1,4 @@
+import { useLingui } from "@lingui/react/macro"
 import { useLocation } from "@remix-run/react"
 import { SearchIcon } from "lucide-react"
 import { lazy, Suspense, useState } from "react"
@@ -35,8 +36,9 @@ type Props = Readonly<{
 /**
  * 404 ページ（迷子になったぴくたーちゃんが検索や人気の場所へ案内する）
  */
-export function AppNotFoundPage (props: Props): React.ReactNode {
+export function AppNotFoundPage(props: Props): React.ReactNode {
   const t = useTranslation()
+  const { t: tl } = useLingui()
   const { pathname } = useLocation()
   const prefix = getPathLocale(pathname) === "en" ? "/en" : ""
 
@@ -51,10 +53,16 @@ export function AppNotFoundPage (props: Props): React.ReactNode {
   const [isGameOpen, setIsGameOpen] = useState(false)
 
   const places = [
-    { href: "/rankings", label: t("ランキング", "Rankings") },
-    { href: "/new-works", label: t("新着作品", "New works") },
-    { href: "/archive", label: t("過去の名作", "Past masterpieces") },
-    { href: "/themes", label: t("今日のお題", "Daily themes") },
+    { href: "/rankings", label: tl`ランキング` },
+    { href: "/new-works", label: tl`新着作品` },
+    {
+      href: "/archive",
+      label: tl({ message: `過去の名作`, context: "Past masterpieces" }),
+    },
+    {
+      href: "/themes",
+      label: tl({ message: `今日のお題`, context: "Daily themes" }),
+    },
   ]
 
   return (
@@ -64,10 +72,7 @@ export function AppNotFoundPage (props: Props): React.ReactNode {
           type="button"
           style={{ background: "transparent", border: 0 }}
           className="hover:-translate-y-1 shrink-0 cursor-pointer rounded-2xl p-1 transition-transform duration-200 motion-reduce:transform-none"
-          aria-label={t(
-            "ぴくたーちゃんに話しかける",
-            "Talk to Pictor-chan",
-          )}
+          aria-label={tl`ぴくたーちゃんに話しかける`}
           onClick={() => setLineIndex((index) => index + 1)}
         >
           <img
@@ -86,16 +91,13 @@ export function AppNotFoundPage (props: Props): React.ReactNode {
             type="button"
             style={{ border: 0, padding: 0, cursor: "default" }}
             className="bg-linear-to-r from-orange-500 via-sky-500 to-emerald-500 bg-clip-text font-black text-5xl text-transparent tracking-tight md:text-6xl"
-            aria-label={t(
-              "404（ぴくたーちゃんと遊ぶ）",
-              "404 (play with Pictor-chan)",
-            )}
+            aria-label={tl`404（ぴくたーちゃんと遊ぶ）`}
             onClick={() => setIsGameOpen(true)}
           >
             404
           </button>
           <h1 className="font-bold text-xl md:text-2xl">
-            {t("ページが見つかりません", "Page not found")}
+            {tl`ページが見つかりません`}
           </h1>
           {/* 日付で変わるので、配信時と日をまたいでも食い違いとして扱わない */}
           <p
@@ -114,7 +116,7 @@ export function AppNotFoundPage (props: Props): React.ReactNode {
         className="flex w-full max-w-xl items-center gap-2"
       >
         <label className="relative min-w-0 flex-1">
-          <span className="sr-only">{t("作品を検索", "Search works")}</span>
+          <span className="sr-only">{tl`作品を検索`}</span>
           <SearchIcon
             aria-hidden="true"
             className="-translate-y-1/2 pointer-events-none absolute top-1/2 left-3 size-4 text-muted-foreground"
@@ -123,7 +125,7 @@ export function AppNotFoundPage (props: Props): React.ReactNode {
             type="search"
             name="q"
             enterKeyHint="search"
-            placeholder={t("作品やタグを検索", "Search works and tags")}
+            placeholder={tl`作品やタグを検索`}
             className="h-11 w-full rounded-full border bg-background pr-4 pl-9 text-base outline-none focus-visible:ring-2 focus-visible:ring-ring md:text-sm"
           />
         </label>
@@ -131,12 +133,12 @@ export function AppNotFoundPage (props: Props): React.ReactNode {
           type="submit"
           className="h-11 shrink-0 cursor-pointer rounded-full bg-clear-bright-blue px-5 font-medium text-sm text-white transition-opacity hover:opacity-90"
         >
-          {t("検索", "Search")}
+          {tl`検索`}
         </button>
       </form>
 
       <nav
-        aria-label={t("人気の場所", "Popular places")}
+        aria-label={tl`人気の場所`}
         className="grid w-full max-w-xl grid-cols-2 gap-2 sm:grid-cols-4"
       >
         {places.map((place) => (
@@ -152,7 +154,7 @@ export function AppNotFoundPage (props: Props): React.ReactNode {
 
       <section className="w-full max-w-xl space-y-2">
         <h2 className="text-center font-semibold text-muted-foreground text-sm">
-          {t("人気のタグ", "Popular tags")}
+          {tl`人気のタグ`}
         </h2>
         <ul className="flex flex-wrap justify-center gap-1.5">
           {POPULAR_TAGS.map(([tag, enTag]) => (
@@ -172,7 +174,7 @@ export function AppNotFoundPage (props: Props): React.ReactNode {
         href={prefix || "/"}
         className="inline-flex min-h-11 items-center justify-center rounded-full border px-8 font-medium text-sm transition-colors hover:bg-accent"
       >
-        {t("トップページへ戻る", "Back to the top page")}
+        {tl`トップページへ戻る`}
       </a>
       {isGameOpen && (
         <Suspense fallback={null}>

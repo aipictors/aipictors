@@ -1,4 +1,4 @@
-import { useTranslation } from "~/hooks/use-translation"
+import { useLingui } from "@lingui/react/macro"
 import type { IntrospectionEnum } from "~/lib/introspection-enum"
 
 /**
@@ -10,14 +10,14 @@ export const toStyleText: (
 ) => string | undefined = (
   style: IntrospectionEnum<"ImageStyle">,
 ): string | undefined => {
-  const t = useTranslation()
+  const { t } = useLingui()
 
   switch (style) {
     case "ILLUSTRATION":
-      return t("イラスト", "Illustration")
+      return t`イラスト`
     case "REAL":
-      return t("リアル", "Real")
+      return t`リアル`
     case "SEMI_REAL":
-      return t("セミリアル", "SemiReal")
+      return t({ message: `セミリアル`, context: "SemiReal" })
   }
 }

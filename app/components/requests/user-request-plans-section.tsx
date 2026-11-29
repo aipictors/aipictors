@@ -1,3 +1,4 @@
+import { useLingui } from "@lingui/react/macro"
 import { ChevronRight, HandCoins, Plus } from "lucide-react"
 import { useContext, useEffect, useState } from "react"
 import { AutoTranslatedText } from "~/components/auto-translated-text"
@@ -27,6 +28,7 @@ import {
  */
 export function UserRequestPlansSection(props: { userId: string }) {
   const t = useTranslation()
+  const { t: tl } = useLingui()
   const auth = useContext(AuthContext)
   const [profile, setProfile] = useState<
     (CreatorRequestProfile & { users: RequestUsers }) | null
@@ -71,17 +73,9 @@ export function UserRequestPlansSection(props: { userId: string }) {
       >
         <HandCoins className="size-5 shrink-0 text-sky-500" />
         <span className="flex-1">
-          <b>
-            {t(
-              "プランを出品してリクエストを受けよう",
-              "List a plan and receive requests",
-            )}
-          </b>
+          <b>{tl`プランを出品してリクエストを受けよう`}</b>
           <span className="block text-muted-foreground text-xs">
-            {t(
-              "コインで依頼が届き、完了すると受け取れます",
-              "Requests are paid in coins, which you receive when done",
-            )}
+            {tl`コインで依頼が届き、完了すると受け取れます`}
           </span>
         </span>
         <Plus className="size-4 text-muted-foreground" />
@@ -95,13 +89,10 @@ export function UserRequestPlansSection(props: { userId: string }) {
       <div className="flex items-center justify-between gap-2 px-1">
         <h2 className="flex items-center gap-1.5 font-bold text-lg">
           <HandCoins className="size-5 text-sky-500" />
-          {t("リクエスト", "Requests")}
+          {tl`リクエスト`}
           {profile.completedCount > 0 && (
             <span className="font-normal text-muted-foreground text-xs">
-              {t(
-                `完了 ${profile.completedCount} 件`,
-                `${profile.completedCount} completed`,
-              )}
+              {tl`完了 ${profile.completedCount} 件`}
             </span>
           )}
         </h2>
@@ -110,7 +101,7 @@ export function UserRequestPlansSection(props: { userId: string }) {
             to="/requests/my-plans"
             className="flex items-center text-muted-foreground text-sm hover:text-foreground"
           >
-            {t("プランを編集", "Edit plans")}
+            {tl({ message: `プランを編集`, context: "Edit plans" })}
             <ChevronRight className="size-4" />
           </Link>
         ) : (
@@ -118,7 +109,7 @@ export function UserRequestPlansSection(props: { userId: string }) {
             to="/requests"
             className="flex items-center text-muted-foreground text-sm hover:text-foreground"
           >
-            {t("プラン一覧", "All plans")}
+            {tl({ message: `プラン一覧`, context: "All plans" })}
             <ChevronRight className="size-4" />
           </Link>
         )}
@@ -141,10 +132,7 @@ export function UserRequestPlansSection(props: { userId: string }) {
         <div className="flex flex-col gap-2">
           <div className="flex items-center justify-between gap-2 px-1">
             <h3 className="flex items-center gap-1.5 font-bold text-sm">
-              {t(
-                `リクエストの実績（${showcaseCount + showcaseR18Count}）`,
-                `Request works (${showcaseCount + showcaseR18Count})`,
-              )}
+              {tl`リクエストの実績（${showcaseCount + showcaseR18Count}）`}
               <RequestShowcaseBadge />
             </h3>
             {showcaseCount > showcase.length && (
@@ -152,7 +140,7 @@ export function UserRequestPlansSection(props: { userId: string }) {
                 to={`/requests/showcase?userId=${props.userId}`}
                 className="flex items-center text-muted-foreground text-sm hover:text-foreground"
               >
-                {t("すべて見る", "See all")}
+                {tl`すべて見る`}
                 <ChevronRight className="size-4" />
               </Link>
             )}
@@ -175,9 +163,7 @@ export function UserRequestPlansSection(props: { userId: string }) {
       {canFree && (
         <div className="flex items-center gap-3 rounded-2xl bg-gradient-to-r from-sky-500/10 to-indigo-500/10 p-3">
           <div className="min-w-0 flex-1 text-sm">
-            <p className="font-bold">
-              {t("内容を自由に決めてリクエスト", "Custom request")}
-            </p>
+            <p className="font-bold">{tl`内容を自由に決めてリクエスト`}</p>
             {profile.settings.note ? (
               <AutoTranslatedText
                 text={profile.settings.note}
@@ -194,7 +180,7 @@ export function UserRequestPlansSection(props: { userId: string }) {
           </div>
           <Button asChild className="shrink-0 rounded-full font-bold">
             <Link to={`/requests/new?creator=${props.userId}`}>
-              {t("リクエストする", "Request")}
+              {tl({ message: `リクエストする`, context: "Request" })}
             </Link>
           </Button>
         </div>

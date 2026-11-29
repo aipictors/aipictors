@@ -1,3 +1,4 @@
+import { useLingui } from "@lingui/react/macro"
 import { useApolloClient } from "@apollo/client/index"
 import { graphql } from "gql.tada"
 import { useCallback, useContext } from "react"
@@ -59,6 +60,7 @@ export function useFollowNudge() {
   const authContext = useContext(AuthContext)
 
   const t = useTranslation()
+  const { t: tl } = useLingui()
 
   return useCallback(
     async (targetUserId: string) => {
@@ -84,48 +86,35 @@ export function useFollowNudge() {
         history.count += 1
         writeHistory(history)
 
-        toast(
-          t(`${user.name}さんをフォローしますか？`, `Follow ${user.name}?`),
-          {
-            id: `follow-nudge-${targetUserId}`,
-            description: t(
-              "フォローすると新しい作品がタイムラインに届きます",
-              "New works will show up in your timeline",
-            ),
-            duration: 6000,
-            action: {
-              label: t("フォロー", "Follow"),
-              onClick: async () => {
-                try {
-                  await client.mutate({
-                    mutation: followUserMutation,
-                    variables: { input: { userId: targetUserId } },
-                  })
-                  client.cache.modify({
-                    id: client.cache.identify({
-                      __typename: "UserNode",
-                      id: targetUserId,
-                    }),
-                    fields: {
-                      followersCount: (count: number) => count + 1,
-                    },
-                  })
-                  toast.success(
-                    t(
-                      `${user.name}さんをフォローしました`,
-                      `Followed ${user.name}`,
-                    ),
-                  )
-                } catch (error) {
-                  console.error(error)
-                  toast.error(
-                    t("フォローできませんでした", "Failed to follow the user"),
-                  )
-                }
-              },
+        toast(tl`${user.name}さんをフォローしますか？`, {
+          id: `follow-nudge-${targetUserId}`,
+          description: tl`フォローすると新しい作品がタイムラインに届きます`,
+          duration: 6000,
+          action: {
+            label: tl`フォロー`,
+            onClick: async () => {
+              try {
+                await client.mutate({
+                  mutation: followUserMutation,
+                  variables: { input: { userId: targetUserId } },
+                })
+                client.cache.modify({
+                  id: client.cache.identify({
+                    __typename: "UserNode",
+                    id: targetUserId,
+                  }),
+                  fields: {
+                    followersCount: (count: number) => count + 1,
+                  },
+                })
+                toast.success(tl`${user.name}さんをフォローしました`)
+              } catch (error) {
+                console.error(error)
+                toast.error(tl`フォローできませんでした`)
+              }
             },
           },
-        )
+        })
       } catch (error) {
         console.error(error)
       }

@@ -1,4 +1,4 @@
-import { useTranslation } from "~/hooks/use-translation"
+import { useLingui } from "@lingui/react/macro"
 import type { IntrospectionEnum } from "~/lib/introspection-enum"
 
 /**
@@ -10,18 +10,18 @@ export const toAccessTypeText: (
 ) => string | undefined = (
   type: IntrospectionEnum<"AccessType">,
 ): string | undefined => {
-  const t = useTranslation()
+  const { t } = useLingui()
 
   switch (type) {
     case "PUBLIC":
-      return t("公開", "Public")
+      return t`公開`
     case "SILENT":
-      return t("公開(新着無)", "Public (No New Listing)")
+      return t`公開(新着無)`
     case "PRIVATE":
-      return t("非公開", "Private")
+      return t`非公開`
     case "LIMITED":
-      return t("限定公開", "Limited")
+      return t`限定公開`
     case "DRAFT":
-      return t("下書き", "Draft")
+      return t`下書き`
   }
 }

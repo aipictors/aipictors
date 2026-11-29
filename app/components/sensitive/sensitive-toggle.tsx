@@ -1,3 +1,4 @@
+import { useLingui } from "@lingui/react/macro"
 import { useEffect, useState, useId } from "react"
 import { Button } from "~/components/ui/button"
 import { Switch } from "~/components/ui/switch"
@@ -51,6 +52,7 @@ export function SensitiveToggle({
   const navigate = useNavigate()
   const locale = useLocale()
   const t = useTranslation()
+  const { t: tl } = useLingui()
   const checkboxId = useId()
   const cookieKey = "sensitive-content-confirmed"
 
@@ -254,15 +256,12 @@ export function SensitiveToggle({
             </div>
             <div>
               <h3 className="font-bold text-gray-900 dark:text-gray-100">
-                {t("年齢制限コンテンツ", "Age-Restricted Content")}
+                {tl`年齢制限コンテンツ`}
               </h3>
               <p className="text-gray-600 text-sm dark:text-gray-400">
                 {isR18Mode
-                  ? t(
-                      "R18コンテンツが表示されています",
-                      "R18 content is visible",
-                    )
-                  : t("R18コンテンツは非表示です", "R18 content is hidden")}
+                  ? tl`R18コンテンツが表示されています`
+                  : tl`R18コンテンツは非表示です`}
               </p>
             </div>
           </div>
@@ -283,7 +282,7 @@ export function SensitiveToggle({
                 <Eye className="h-4 w-4" />
               )}
               <span className="font-medium">
-                {isR18Mode ? t("非表示にする", "Hide") : t("表示する", "Show")}
+                {isR18Mode ? tl`非表示にする` : tl`表示する`}
               </span>
             </span>
           </Button>
@@ -332,12 +331,12 @@ export function SensitiveToggle({
                 htmlFor="sensitive-toggle"
                 className="cursor-pointer font-semibold text-sm"
               >
-                {t("年齢制限コンテンツ", "Age-Restricted Content")}
+                {tl`年齢制限コンテンツ`}
               </Label>
               <p className="text-muted-foreground text-xs">
                 {isR18Mode
-                  ? t("R18コンテンツが表示されます", "R18 content is visible")
-                  : t("R18コンテンツは非表示です", "R18 content is hidden")}
+                  ? tl`R18コンテンツが表示されます`
+                  : tl`R18コンテンツは非表示です`}
               </p>
             </div>
           </div>
@@ -372,7 +371,7 @@ export function SensitiveToggle({
         <div className="flex items-center justify-between space-x-2">
           <div className="space-y-1">
             <Label htmlFor="full-sensitive-toggle">
-              {t("R18コンテンツを表示", "Show R18 Content")}
+              {tl`R18コンテンツを表示`}
             </Label>
           </div>
           <Switch

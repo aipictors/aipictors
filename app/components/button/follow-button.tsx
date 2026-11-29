@@ -1,5 +1,6 @@
 "use client"
 
+import { useLingui } from "@lingui/react/macro"
 import { useApolloClient } from "@apollo/client/index"
 import { graphql } from "gql.tada"
 import { CheckIcon } from "lucide-react"
@@ -97,6 +98,7 @@ function useOptimisticFollow(props: {
   const client = useApolloClient()
 
   const t = useTranslation()
+  const { t: tl } = useLingui()
 
   const [isFollow, setIsFollow] = useState(props.isFollow)
 
@@ -181,14 +183,8 @@ function useOptimisticFollow(props: {
       onFollowChangeRef.current?.(confirmedRef.current)
       toast.error(
         failedToFollow
-          ? t(
-              "フォローできませんでした。もう一度お試しください",
-              "Failed to follow. Please try again",
-            )
-          : t(
-              "フォローを解除できませんでした。もう一度お試しください",
-              "Failed to unfollow. Please try again",
-            ),
+          ? tl`フォローできませんでした。もう一度お試しください`
+          : tl`フォローを解除できませんでした。もう一度お試しください`,
       )
     } finally {
       isSendingRef.current = false
@@ -215,7 +211,7 @@ function useOptimisticFollow(props: {
 export function FollowButton(props: Props): React.ReactNode {
   const authContext = useContext(AuthContext)
 
-  const t = useTranslation()
+  const { t } = useLingui()
 
   const { isFollow, setFollow } = useOptimisticFollow({
     targetUserId: props.targetUserId,
@@ -249,24 +245,19 @@ export function FollowButton(props: Props): React.ReactNode {
     setFollow(false)
     toast(
       props.targetUserName
-        ? t(
-            `${props.targetUserName}さんのフォローを解除しました`,
-            `Unfollowed ${props.targetUserName}`,
-          )
-        : t("フォローを解除しました", "Unfollowed"),
+        ? t`${props.targetUserName}さんのフォローを解除しました`
+        : t`フォローを解除しました`,
       {
         id: `unfollow-${props.targetUserId}`,
         action: {
-          label: t("元に戻す", "Undo"),
+          label: t`元に戻す`,
           onClick: () => setFollow(true),
         },
       },
     )
   }
 
-  const followLabel = props.isFollower
-    ? t("フォローバック", "Follow back")
-    : t("フォローする", "Follow")
+  const followLabel = props.isFollower ? t`フォローバック` : t`フォローする`
 
   const triggerNode = props.triggerChildren ?? (
     <button
@@ -287,10 +278,7 @@ export function FollowButton(props: Props): React.ReactNode {
         "group flex h-8 w-full items-center justify-center gap-1 whitespace-nowrap rounded-full border border-border bg-secondary px-2 py-1 font-bold text-secondary-foreground text-sm transition hover:border-destructive/50 hover:bg-destructive/10 hover:text-destructive active:scale-95",
         props.className,
       )}
-      aria-label={t(
-        "フォロー中（押すと解除）",
-        "Following (click to unfollow)",
-      )}
+      aria-label={t`フォロー中（押すと解除）`}
     >
       <CheckIcon
         className={cn(
@@ -298,10 +286,8 @@ export function FollowButton(props: Props): React.ReactNode {
           isJustFollowed && "animate-follow-pop",
         )}
       />
-      <span className="group-hover:hidden">{t("フォロー中", "Following")}</span>
-      <span className="hidden group-hover:inline">
-        {t("フォロー解除", "Unfollow")}
-      </span>
+      <span className="group-hover:hidden">{t`フォロー中`}</span>
+      <span className="hidden group-hover:inline">{t`フォロー解除`}</span>
     </button>
   )
 
@@ -312,10 +298,7 @@ export function FollowButton(props: Props): React.ReactNode {
         label={followLabel}
         isLoading={authContext.isLoading || authContext.isLoggedIn}
         isWidthFull={true}
-        description={t(
-          "ログインして、フォローしてみましょう！",
-          "Log in and try following!",
-        )}
+        description={t`ログインして、フォローしてみましょう！`}
         triggerChildren={triggerNode}
       />
     )
@@ -345,28 +328,22 @@ export function FollowButton(props: Props): React.ReactNode {
             <AlertDialogHeader>
               <AlertDialogTitle>
                 {props.targetUserName
-                  ? t(
-                      `${props.targetUserName}さんのフォローを解除しますか？`,
-                      `Unfollow ${props.targetUserName}?`,
-                    )
-                  : t("フォローを解除しますか？", "Unfollow this user?")}
+                  ? t`${props.targetUserName}さんのフォローを解除しますか？`
+                  : t`フォローを解除しますか？`}
               </AlertDialogTitle>
               <AlertDialogDescription>
-                {t(
-                  "新しい作品がフォロー新着に届かなくなります。",
-                  "Their new works will no longer appear in your following feed.",
-                )}
+                {t`新しい作品がフォロー新着に届かなくなります。`}
               </AlertDialogDescription>
             </AlertDialogHeader>
             <AlertDialogFooter className="gap-2 sm:gap-0">
               <AlertDialogCancel className="rounded-full">
-                {t("キャンセル", "Cancel")}
+                {t`キャンセル`}
               </AlertDialogCancel>
               <AlertDialogAction
                 className="rounded-full bg-destructive text-destructive-foreground hover:bg-destructive/90"
                 onClick={onConfirmUnFollow}
               >
-                {t("解除する", "Unfollow")}
+                {t`解除する`}
               </AlertDialogAction>
             </AlertDialogFooter>
           </AlertDialogContent>

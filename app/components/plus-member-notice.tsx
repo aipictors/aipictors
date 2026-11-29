@@ -1,3 +1,4 @@
+import { useLingui } from "@lingui/react/macro"
 import { useLocation } from "@remix-run/react"
 import { CheckIcon, Loader2, SparklesIcon, XIcon } from "lucide-react"
 import { useEffect, useState } from "react"
@@ -76,6 +77,7 @@ type EndingProps = {
  */
 export function PlanEndingNotice(props: EndingProps) {
   const t = useTranslation()
+  const { t: tl } = useLingui()
   const { pathname } = useLocation()
   const isHiddenPath =
     props.variant === "floating" &&
@@ -130,10 +132,7 @@ export function PlanEndingNotice(props: EndingProps) {
       } | null
       if (!response.ok || json?.error) {
         toast(
-          t(
-            "解約の取り消しに失敗しました。プランのページからお試しください。",
-            "We couldn't undo the cancellation. Please try from the plans page.",
-          ),
+          tl`解約の取り消しに失敗しました。プランのページからお試しください。`,
         )
         return
       }
@@ -148,10 +147,7 @@ export function PlanEndingNotice(props: EndingProps) {
       )
     } catch (_error) {
       toast(
-        t(
-          "解約の取り消しに失敗しました。プランのページからお試しください。",
-          "We couldn't undo the cancellation. Please try from the plans page.",
-        ),
+        tl`解約の取り消しに失敗しました。プランのページからお試しください。`,
       )
     } finally {
       setIsSubmitting(false)
@@ -167,18 +163,12 @@ export function PlanEndingNotice(props: EndingProps) {
         )}
       </p>
       <p className="mt-0.5 text-muted-foreground text-xs">
-        {t(
-          `終了後は 1回${spec.imagesPerRequest}枚・1日${spec.dailyImages}枚の生成と広告なしが使えなくなります。続ける場合は、解約を取り消せます。`,
-          `After that you lose ${spec.imagesPerRequest} images per click, ${spec.dailyImages} images a day and ad-free browsing. You can undo the cancellation to keep them.`,
-        )}
+        {tl`終了後は 1回${spec.imagesPerRequest}枚・1日${spec.dailyImages}枚の生成と広告なしが使えなくなります。続ける場合は、解約を取り消せます。`}
       </p>
       {isConfirming ? (
         <div className="mt-2 space-y-2">
           <p className="text-xs">
-            {t(
-              `解約を取り消します。${date} に、通常の料金で自動更新されます。`,
-              `We'll undo the cancellation. Your plan renews at the regular price on ${date}.`,
-            )}
+            {tl`解約を取り消します。${date} に、通常の料金で自動更新されます。`}
           </p>
           <div className="flex flex-wrap gap-2">
             <Button
@@ -188,7 +178,7 @@ export function PlanEndingNotice(props: EndingProps) {
               className="h-9 rounded-lg bg-green-600 font-bold text-white hover:bg-green-700 dark:bg-green-600 dark:text-white dark:hover:bg-green-700"
             >
               {isSubmitting && <Loader2 className="size-4 animate-spin" />}
-              {t("取り消して続ける", "Undo and keep my plan")}
+              {tl`取り消して続ける`}
             </Button>
             <Button
               size="sm"
@@ -197,7 +187,7 @@ export function PlanEndingNotice(props: EndingProps) {
               onClick={() => setIsConfirming(false)}
               className="h-9 rounded-lg"
             >
-              {t("やめる", "Never mind")}
+              {tl({ message: `やめる`, context: "Never mind" })}
             </Button>
           </div>
         </div>
@@ -211,20 +201,20 @@ export function PlanEndingNotice(props: EndingProps) {
             }}
             className="h-9 rounded-lg bg-green-600 font-bold text-white hover:bg-green-700 dark:bg-green-600 dark:text-white dark:hover:bg-green-700"
           >
-            {t("このまま続ける", "Keep my plan")}
+            {tl`このまま続ける`}
           </Button>
           <Link
             to="/plus"
             onClick={() => trackGrowthEvent("ending_plans", props.variant)}
             className="inline-flex min-h-9 items-center text-muted-foreground text-xs underline-offset-4 hover:text-foreground hover:underline"
           >
-            {t("1か月休む・プランを変える", "Pause for a month or change plan")}
+            {tl`1か月休む・プランを変える`}
           </Link>
         </div>
       )}
       <button
         type="button"
-        aria-label={t("この案内を閉じる", "Dismiss this message")}
+        aria-label={tl`この案内を閉じる`}
         onClick={onDismiss}
         className="absolute top-1 right-1 flex size-9 items-center justify-center rounded-full text-muted-foreground hover:text-foreground"
       >
@@ -250,6 +240,7 @@ export function PlanEndingNotice(props: EndingProps) {
  */
 export function NewMemberGuide(props: { className?: string }) {
   const t = useTranslation()
+  const { t: tl } = useLingui()
   const summary = useSubscriptionSummary()
   const [isClosed, setIsClosed] = useState(true)
 
@@ -280,23 +271,11 @@ export function NewMemberGuide(props: { className?: string }) {
   const spec = getPlanSpec(summary.type)
 
   const items = [
-    t(
-      `同時生成枚数を${spec.imagesPerRequest}枚にすると、1回で${spec.imagesPerRequest}枚まとめて作れます`,
-      `Set images per click to ${spec.imagesPerRequest} to make ${spec.imagesPerRequest} at once`,
-    ),
-    t(
-      `毎日 ${spec.dailyFreeCoins.toLocaleString()} コイン（${spec.dailyImages}枚分）が届きます。使わなかった分は翌日に持ち越せません`,
-      `You get ${spec.dailyFreeCoins.toLocaleString()} coins (${spec.dailyImages} images) every day. Unused daily coins don't carry over`,
-    ),
+    tl`同時生成枚数を${spec.imagesPerRequest}枚にすると、1回で${spec.imagesPerRequest}枚まとめて作れます`,
+    tl`毎日 ${spec.dailyFreeCoins.toLocaleString()} コイン（${spec.dailyImages}枚分）が届きます。使わなかった分は翌日に持ち越せません`,
     spec.fastMode
-      ? t(
-          "高速生成モードと予約生成が使えます。順番も優先されます",
-          "Fast mode and scheduled generation are unlocked, with queue priority",
-        )
-      : t(
-          "画像から生成（i2i）と Nano Banana が使えます。無料の人より先に生成されます",
-          "Image-to-image and Nano Banana are unlocked, and you're ahead of free users in the queue",
-        ),
+      ? tl`高速生成モードと予約生成が使えます。順番も優先されます`
+      : tl`画像から生成（i2i）と Nano Banana が使えます。無料の人より先に生成されます`,
   ]
 
   return (
@@ -323,7 +302,7 @@ export function NewMemberGuide(props: { className?: string }) {
       </ul>
       <button
         type="button"
-        aria-label={t("この案内を閉じる", "Dismiss this message")}
+        aria-label={tl`この案内を閉じる`}
         onClick={() => {
           write(GUIDE_DISMISSED_KEY, String(Math.ceil(Date.now() / 1000)))
           setIsClosed(true)

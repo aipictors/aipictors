@@ -1,3 +1,4 @@
+import { useLingui } from "@lingui/react/macro"
 import {
   ChevronLeft,
   ChevronRight,
@@ -12,7 +13,6 @@ import { useEffect, useRef, useState } from "react"
 import { createPortal } from "react-dom"
 import { useHydrated } from "remix-utils/use-hydrated"
 import { Button } from "~/components/ui/button"
-import { useTranslation } from "~/hooks/use-translation"
 import { cn } from "~/lib/utils"
 import {
   isSrcSetDisabled,
@@ -89,7 +89,7 @@ const STAGE_IMAGE_DECODE_TIMEOUT_MS = 500
 
 export function ImagesPreview(props: Props): React.ReactNode {
   const { mode = "page" } = props
-  const t = useTranslation()
+  const { t } = useLingui()
   // 最後の画像の次に出すカード（作品ページで画像送りが全クリックの約 3 割。最後まで見た人を 1 枚目に戻さず次の作品へ案内する）
   const hasEndCard = props.endCard !== undefined && props.imageURLs.length > 1
   const [isEndCardShown, setIsEndCardShown] = useState(false)
@@ -809,7 +809,7 @@ export function ImagesPreview(props: Props): React.ReactNode {
           props.setCurrentIndex(0)
         }}
       >
-        {t("1 枚目から見る", "Back to the first image")}
+        {t`1 枚目から見る`}
       </Button>
     </div>
   ) : null
@@ -839,23 +839,15 @@ export function ImagesPreview(props: Props): React.ReactNode {
               variant={isCaptionShown ? "default" : "secondary"}
             >
               <ScrollText className="size-4" />
-              {isCaptionShown
-                ? t("キャプションを隠す", "Hide caption")
-                : t("キャプション", "Caption")}
+              {isCaptionShown ? t`キャプションを隠す` : t`キャプション`}
             </Button>
           )}
           <Button
             variant="secondary"
             size={"icon"}
             onClick={() => setIsControlsHidden(true)}
-            aria-label={t(
-              "ボタンを隠す（画像を押すと戻ります）",
-              "Hide buttons (tap the image to show them again)",
-            )}
-            title={t(
-              "ボタンを隠す（画像を押すと戻ります）",
-              "Hide buttons (tap the image to show them again)",
-            )}
+            aria-label={t`ボタンを隠す（画像を押すと戻ります）`}
+            title={t`ボタンを隠す（画像を押すと戻ります）`}
           >
             <EyeOff className="size-4" />
           </Button>
@@ -961,7 +953,7 @@ export function ImagesPreview(props: Props): React.ReactNode {
             )}
           >
             {isEndCardShown
-              ? t("おわり", "End")
+              ? t`おわり`
               : `${props.currentIndex + 1}/${props.imageURLs.length}`}
           </div>
         </>
@@ -1058,7 +1050,7 @@ export function ImagesPreview(props: Props): React.ReactNode {
               <Loader2 className="size-3 animate-spin" />
             )}
             {isEndCardShown
-              ? t("おわり", "End")
+              ? t`おわり`
               : `${props.currentIndex + 1} / ${props.imageURLs.length}`}
           </span>
         </div>

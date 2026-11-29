@@ -4,6 +4,7 @@
  *
  * 推す側の画面では「〇〇円を送る」とは書かない（コインで応援 → 運営がクリエイターに報酬を払う、の建て付け）
  */
+import { useLingui } from "@lingui/react/macro"
 import { BadgeCheck, Heart, Sparkles } from "lucide-react"
 import type { ReactNode } from "react"
 import {
@@ -11,7 +12,6 @@ import {
   PremiumSupportCoinIcon,
 } from "~/components/support-coin-icons"
 import { useHideCoinSupport } from "~/hooks/use-hide-coin-support"
-import { useTranslation } from "~/hooks/use-translation"
 import { Link } from "~/lib/app/locale-router"
 import { cn } from "~/lib/utils"
 import {
@@ -28,25 +28,19 @@ type SupportAmount = {
 
 /** 読み上げ用の金額の文 */
 export const useSupportAmountLabel = () => {
-  const t = useTranslation()
+  const { t } = useLingui()
   return (support: SupportAmount) =>
     [
       support.premiumCoinAmount > 0
-        ? t(
-            `プレミアムコイン ${support.premiumCoinAmount.toLocaleString()}枚`,
-            `${support.premiumCoinAmount.toLocaleString()} premium coins`,
-          )
+        ? t`プレミアムコイン ${support.premiumCoinAmount.toLocaleString()}枚`
         : null,
       support.freeCoinAmount > 0
-        ? t(
-            `フリーコイン ${support.freeCoinAmount.toLocaleString()}枚`,
-            `${support.freeCoinAmount.toLocaleString()} free coins`,
-          )
+        ? t`フリーコイン ${support.freeCoinAmount.toLocaleString()}枚`
         : null,
       `${support.totalPt.toLocaleString()}pt`,
     ]
       .filter(Boolean)
-      .join(t("・", ", "))
+      .join(t({ message: `・`, context: ", " }))
 }
 
 /** コインの枚数を大きく（プレミアムを先に） */
@@ -102,7 +96,7 @@ export function SupportSuperChatCard(props: {
   header?: ReactNode
   className?: string
 }) {
-  const t = useTranslation()
+  const { t } = useLingui()
   const toLabel = useSupportAmountLabel()
   const tier = getSupportTier(props.support)
   // 推しを表示しない設定の人には、囲みと金額を付けずに本文だけ出す
@@ -136,8 +130,8 @@ export function SupportSuperChatCard(props: {
           <SupportCoinCounts support={props.support} size="sm" />
         </span>
         <span className="sr-only">
-          {t("推しコインで応援", "Supported with coins")}
-          {t("・", ", ")}
+          {t`推しコインで応援`}
+          {t({ message: `・`, context: ", " })}
           {toLabel(props.support)}
         </span>
       </div>
@@ -202,7 +196,7 @@ export const supportAmountButtonClassName = (
  * 送金ではなく、運営がクリエイターに払う報酬であることが分かる言い方にする
  */
 export function SupportRewardNote(props: { className?: string }) {
-  const t = useTranslation()
+  const { t } = useLingui()
   return (
     <p
       className={cn(
@@ -212,15 +206,12 @@ export function SupportRewardNote(props: { className?: string }) {
     >
       <Sparkles className="mt-0.5 size-3.5 shrink-0 text-amber-500" />
       <span>
-        {t(
-          "購入したプレミアムコインでの応援は、条件を満たすとクリエイターの報酬につながります。",
-          "Support with purchased Premium Coins can help fund creator rewards when the conditions are met.",
-        )}{" "}
+        {t`購入したプレミアムコインでの応援は、条件を満たすとクリエイターの報酬につながります。`}{" "}
         <Link
           to="/creator-rewards/terms"
           className="whitespace-nowrap text-foreground underline underline-offset-2"
         >
-          {t("クリエイター報酬とは", "About Creator Rewards")}
+          {t`クリエイター報酬とは`}
         </Link>
       </span>
     </p>
@@ -229,11 +220,8 @@ export function SupportRewardNote(props: { className?: string }) {
 
 /** API が「作品への推しは終了（推しはユーザーへの推しだけ）」で断ったときの文 */
 export const useSupportUserOnlyErrorText = () => {
-  const t = useTranslation()
-  return t(
-    "作品への推しは終了しました。推しはユーザー（プロフィール）への推しだけになりました",
-    "Support on works has ended. You can now only support users (from their profile)",
-  )
+  const { t } = useLingui()
+  return t`作品への推しは終了しました。推しはユーザー（プロフィール）への推しだけになりました`
 }
 
 /**
@@ -241,11 +229,8 @@ export const useSupportUserOnlyErrorText = () => {
  * （R18 の作品・プレミアムコインを受け取らない作者では出さない）。押すと説明のページへ
  */
 export function SupportRewardJoinedBadge(props: { className?: string }) {
-  const t = useTranslation()
-  const label = t(
-    "このクリエイターはクリエイター報酬に参加しています",
-    "This creator is part of Creator Rewards",
-  )
+  const { t } = useLingui()
+  const label = t`このクリエイターはクリエイター報酬に参加しています`
   return (
     <Link
       to="/creator-rewards/terms"
@@ -257,7 +242,7 @@ export function SupportRewardJoinedBadge(props: { className?: string }) {
       )}
     >
       <BadgeCheck className="size-3.5" />
-      {t("報酬に参加中", "In Creator Rewards")}
+      {t`報酬に参加中`}
     </Link>
   )
 }

@@ -1,7 +1,7 @@
+import { useLingui } from "@lingui/react/macro"
 import { Trophy } from "lucide-react"
 import { useEffect, useState } from "react"
 import { CoinPrice } from "~/components/requests/request-ui"
-import { useTranslation } from "~/hooks/use-translation"
 import { Link } from "~/lib/app/locale-router"
 import {
   type OpenRequestShowcaseItem,
@@ -13,7 +13,7 @@ import {
  * 1 件もなければ何も出さない
  */
 export function UserOpenRequestAwardsSection(props: { userId: string }) {
-  const t = useTranslation()
+  const { t } = useLingui()
   const [data, setData] = useState<{
     items: OpenRequestShowcaseItem[]
     counts: { awarded: number }
@@ -42,9 +42,9 @@ export function UserOpenRequestAwardsSection(props: { userId: string }) {
     <section className="mx-1 flex flex-col gap-2">
       <h2 className="flex items-center gap-1.5 font-bold text-sm">
         <Trophy className="size-4 text-amber-500" />
-        {t("募集リクエストで採用", "Picked in open requests")}
+        {t`募集リクエストで採用`}
         <span className="text-muted-foreground text-xs">
-          {t(`${data.counts.awarded}件`, `${data.counts.awarded}`)}
+          {t`${data.counts.awarded}件`}
         </span>
       </h2>
       <div className="flex gap-2 overflow-x-auto pb-1">

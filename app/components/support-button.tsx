@@ -4,6 +4,7 @@
  * - 指定コイン数に対する消費内訳と獲得ptのプレビュー表示
  * - ポイント不足時にコイン購入決済ができる
  */
+import { useLingui } from "@lingui/react/macro"
 import { useQuery } from "@apollo/client/index"
 import { graphql } from "gql.tada"
 import { CircleHelp, HeartHandshake, Loader2 } from "lucide-react"
@@ -32,7 +33,6 @@ import {
   DialogTitle,
 } from "~/components/ui/dialog"
 import { useHideCoinSupport } from "~/hooks/use-hide-coin-support"
-import { useTranslation } from "~/hooks/use-translation"
 import { cn } from "~/lib/utils"
 import { getViewerRequestHeaders } from "~/lib/viewer-request-headers"
 import { LazyPurchasePremiumCoinsDialog as PurchasePremiumCoinsDialog } from "~/routes/($lang).settings.points/components/lazy-purchase-premium-coins-dialog"
@@ -118,7 +118,7 @@ function SupportButtonContent({
   showRewardNote = true,
   triggerLabel,
 }: Props) {
-  const t = useTranslation()
+  const { t } = useLingui()
   const supportUserOnlyErrorText = useSupportUserOnlyErrorText()
   const [isOpen, setIsOpen] = useState(false)
   const [isInfoOpen, setIsInfoOpen] = useState(false)
@@ -167,10 +167,7 @@ function SupportButtonContent({
     resolvedTargetUser?.iconUrl ?? targetUserIconUrl
   const resolvedThankYouMessage =
     resolvedTargetUser?.supportThankYouMessage ??
-    t(
-      "応援してくれてありがとう！みんなのためにこれからも頑張るね！",
-      "Thank you for your support! I will keep doing my best for everyone!",
-    )
+    t`応援してくれてありがとう！みんなのためにこれからも頑張るね！`
 
   useEffect(() => {
     if (freeCoinBalance === undefined) return
@@ -350,7 +347,7 @@ function SupportButtonContent({
               message: errorMsg,
             })
             ? supportUserOnlyErrorText
-            : (errorMsg ?? t("推しに失敗しました", "Support failed")),
+            : (errorMsg ?? t`推しに失敗しました`),
         )
         return
       }
@@ -403,7 +400,7 @@ function SupportButtonContent({
           )}
         >
           <HeartHandshake className="size-4" />
-          {triggerLabel ?? t("推す", "Support")}
+          {triggerLabel ?? t`推す`}
         </Button>
       ) : (
         <div className="flex items-center gap-2">
@@ -412,8 +409,8 @@ function SupportButtonContent({
             variant="outline"
             size="icon"
             className="shrink-0 rounded-full"
-            aria-label={t("推すとは", "What is support?")}
-            title={t("推すとは", "What is support?")}
+            aria-label={t`推すとは`}
+            title={t`推すとは`}
             onClick={() => setIsInfoOpen(true)}
           >
             <CircleHelp className="h-4 w-4" />
@@ -431,7 +428,7 @@ function SupportButtonContent({
             )}
             variant="default"
           >
-            {triggerLabel ?? t("推す", "Support")}
+            {triggerLabel ?? t`推す`}
           </Button>
         </div>
       )}
@@ -439,26 +436,17 @@ function SupportButtonContent({
       <Dialog open={isInfoOpen} onOpenChange={setIsInfoOpen}>
         <DialogContent className="max-w-md">
           <DialogHeader>
-            <DialogTitle>{t("推すとは", "What is support?")}</DialogTitle>
+            <DialogTitle>{t`推すとは`}</DialogTitle>
             <DialogDescription>
-              {t(
-                "お気に入りのクリエイターにコインを送って、支援や応援の気持ちを届ける機能です。",
-                "Support lets you send coins to your favorite creators and show your appreciation.",
-              )}
+              {t`お気に入りのクリエイターにコインを送って、支援や応援の気持ちを届ける機能です。`}
             </DialogDescription>
           </DialogHeader>
           <div className="space-y-3 text-sm leading-relaxed">
             <p>
-              {t(
-                "自分のお気に入りのクリエイターを支援・応援でき、送ったコインに応じて推し pt が加算されます。",
-                "You can support your favorite creators, and sent coins are converted into support pt.",
-              )}
+              {t`自分のお気に入りのクリエイターを支援・応援でき、送ったコインに応じて推し pt が加算されます。`}
             </p>
             <p className="text-muted-foreground">
-              {t(
-                "フリーコインは 1 coin = 1pt、プレミアムコインは 1 coin = 10pt として反映されます。",
-                "Free coins count as 1pt each, and premium coins count as 10pt each.",
-              )}
+              {t`フリーコインは 1 coin = 1pt、プレミアムコインは 1 coin = 10pt として反映されます。`}
             </p>
           </div>
         </DialogContent>
@@ -483,10 +471,7 @@ function SupportButtonContent({
               )}
               <span className="flex min-w-0 flex-1 flex-col items-start gap-1">
                 <span className="break-words">
-                  {t(
-                    `${resolvedTargetUserName || targetUserId} さんを推す`,
-                    `Support ${resolvedTargetUserName || targetUserId}`,
-                  )}
+                  {t`${resolvedTargetUserName || targetUserId} さんを推す`}
                 </span>
                 {isRewardTarget && <SupportRewardJoinedBadge />}
               </span>
@@ -494,8 +479,8 @@ function SupportButtonContent({
                 <button
                   type="button"
                   className="shrink-0 text-muted-foreground hover:text-foreground"
-                  aria-label={t("推すとは", "What is support?")}
-                  title={t("推すとは", "What is support?")}
+                  aria-label={t`推すとは`}
+                  title={t`推すとは`}
                   onClick={() => setIsInfoOpen(true)}
                 >
                   <CircleHelp className="size-4" />
@@ -506,10 +491,7 @@ function SupportButtonContent({
 
           {isSupportRejected ? (
             <p className="rounded-xl bg-muted p-4 text-muted-foreground text-sm">
-              {t(
-                "この作者は推しを受け付けていません",
-                "This creator does not accept support",
-              )}
+              {t`この作者は推しを受け付けていません`}
             </p>
           ) : (
             <div className="space-y-4">
@@ -520,16 +502,16 @@ function SupportButtonContent({
                     {
                       type: "FREE",
                       icon: <FreeSupportCoinIcon className="size-5" />,
-                      label: t("フリーコイン", "Free coins"),
+                      label: t`フリーコイン`,
                       balance: currentFreeCoinBalance,
-                      rate: t("1枚 = 1pt", "1 = 1pt"),
+                      rate: t`1枚 = 1pt`,
                     },
                     {
                       type: "PREMIUM",
                       icon: <PremiumSupportCoinIcon className="size-5" />,
-                      label: t("プレミアム", "Premium"),
+                      label: t`プレミアム`,
                       balance: currentPremiumCoinBalance,
-                      rate: t("1枚 = 10pt", "1 = 10pt"),
+                      rate: t`1枚 = 10pt`,
                     },
                   ] as const
                 ).map((item) => (
@@ -567,18 +549,12 @@ function SupportButtonContent({
               </div>
               {!isPremiumAccepted && (
                 <p className="rounded-xl bg-muted p-3 text-muted-foreground text-xs">
-                  {t(
-                    "この作者はプレミアムコインでの応援を受け付けていません。フリーコインで推せます",
-                    "This creator does not accept support with premium coins. You can support with free coins",
-                  )}
+                  {t`この作者はプレミアムコインでの応援を受け付けていません。フリーコインで推せます`}
                 </p>
               )}
               {!isFreeReceiveAccepted && coinType === "FREE" && (
                 <p className="rounded-xl bg-muted p-3 text-muted-foreground text-xs">
-                  {t(
-                    "この作者はフリーコインを受け取らない設定です。推しの pt は届きます",
-                    "This creator does not receive free coins. Your support points are still added",
-                  )}
+                  {t`この作者はフリーコインを受け取らない設定です。推しの pt は届きます`}
                 </p>
               )}
 
@@ -640,7 +616,7 @@ function SupportButtonContent({
                       setCoinAmount(String(coinBalance))
                     }}
                   >
-                    {t("全部", "Max")}
+                    {t`全部`}
                   </Button>
                 </div>
               </div>
@@ -649,11 +625,8 @@ function SupportButtonContent({
                 <div className="flex items-center justify-between gap-3 rounded-xl bg-muted p-3 text-sm">
                   <span>
                     {coinType === "PREMIUM"
-                      ? t(
-                          "プレミアムコインがありません",
-                          "You have no premium coins",
-                        )
-                      : t("フリーコインがありません", "You have no free coins")}
+                      ? t`プレミアムコインがありません`
+                      : t`フリーコインがありません`}
                   </span>
                   {coinType === "PREMIUM" && (
                     <Button
@@ -663,7 +636,7 @@ function SupportButtonContent({
                       className="shrink-0"
                       onClick={() => setShowCoinPurchase(true)}
                     >
-                      {t("購入する", "Buy")}
+                      {t`購入する`}
                     </Button>
                   )}
                 </div>
@@ -673,7 +646,7 @@ function SupportButtonContent({
                 // 選んだ枚数の段階の色（コメントやランキングでこの色で目立つ）
                 <div className="flex items-center justify-between gap-2 rounded-xl bg-muted/60 px-3 py-2">
                   <span className="text-muted-foreground text-xs">
-                    {t("この推しの色", "Support color")}
+                    {t`この推しの色`}
                   </span>
                   <SupportTierChip
                     support={{
@@ -697,7 +670,7 @@ function SupportButtonContent({
                   }
                   disabled={isLoading}
                 />
-                {t("匿名で推す", "Support anonymously")}
+                {t`匿名で推す`}
               </label>
 
               {isRewardTarget && <SupportRewardNote />}
@@ -713,11 +686,8 @@ function SupportButtonContent({
                   <HeartHandshake className="size-5" />
                 )}
                 {breakdown
-                  ? t(
-                      `${breakdown.totalPt.toLocaleString()}pt 推す`,
-                      `Send ${breakdown.totalPt.toLocaleString()}pt`,
-                    )
-                  : t("枚数を選んでください", "Choose an amount")}
+                  ? t`${breakdown.totalPt.toLocaleString()}pt 推す`
+                  : t`枚数を選んでください`}
               </Button>
             </div>
           )}

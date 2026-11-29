@@ -1,3 +1,4 @@
+import { useLingui } from "@lingui/react/macro"
 import { HeartIcon } from "lucide-react"
 import { LikeButton } from "~/components/like-button"
 import { OptimizedImage } from "~/components/optimized-image"
@@ -92,13 +93,10 @@ const PODIUM_ASPECT = {
 
 /** ブロックした人・ミュートした人の作品の枠（順位の数字がずれないよう、枠は残して中身だけ伏せる） */
 function HiddenWorkLabel() {
-  const t = useTranslation()
+  const { t } = useLingui()
   return (
     <p className="px-2 text-center text-muted-foreground text-xs">
-      {t(
-        "ミュート・ブロック中のユーザーの作品",
-        "Work by a muted or blocked user",
-      )}
+      {t`ミュート・ブロック中のユーザーの作品`}
     </p>
   )
 }

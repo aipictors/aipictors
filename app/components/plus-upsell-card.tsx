@@ -1,3 +1,4 @@
+import { useLingui } from "@lingui/react/macro"
 import { Link } from "~/lib/app/locale-router"
 import { CheckIcon, SparklesIcon } from "lucide-react"
 import { useEffect, useRef } from "react"
@@ -36,6 +37,7 @@ type Props = {
  */
 export function PlusUpsellCard(props: Props) {
   const t = useTranslation()
+  const { t: tl } = useLingui()
   const lite = getPlanSpec("LITE")
   const premium = getPlanSpec("PREMIUM")
   const free = getPlanSpec("FREE")
@@ -81,12 +83,9 @@ export function PlusUpsellCard(props: Props) {
           <span className="ml-1 rounded-full bg-fuchsia-600 px-2 py-0.5 font-bold text-[10px] text-white">
             {isTrial
               ? liteOffer.isGuest
-                ? t(
-                    `はじめての方は${TRIAL_DAYS}日間無料`,
-                    `New here? ${TRIAL_DAYS} days free`,
-                  )
-                : t(`${TRIAL_DAYS}日間無料`, `${TRIAL_DAYS} days free`)
-              : t("初月半額", "50% off first month")}
+                ? tl`はじめての方は${TRIAL_DAYS}日間無料`
+                : tl`${TRIAL_DAYS}日間無料`
+              : tl`初月半額`}
           </span>
         )}
       </p>
@@ -94,25 +93,13 @@ export function PlusUpsellCard(props: Props) {
       <ul className="space-y-1.5 text-sm">
         {(isCreateLead
           ? [
-              t(
-                `こんな画像を自分でも作れます（無料で1日${free.dailyImages}枚）`,
-                `Make images like this yourself — ${free.dailyImages} a day for free`,
-              ),
-              t(
-                `プランなら1回で${lite.imagesPerRequest}枚・1日${lite.dailyImages}〜${premium.dailyImages}枚`,
-                `On a plan: ${lite.imagesPerRequest} per click, ${lite.dailyImages} to ${premium.dailyImages} a day`,
-              ),
+              tl`こんな画像を自分でも作れます（無料で1日${free.dailyImages}枚）`,
+              tl`プランなら1回で${lite.imagesPerRequest}枚・1日${lite.dailyImages}〜${premium.dailyImages}枚`,
             ]
           : [
-              t("広告なしで作品を楽しめる", "Browse with no ads"),
-              t(
-                `画像生成が1回で${lite.imagesPerRequest}枚（無料は1枚）`,
-                `Generate ${lite.imagesPerRequest} images per click instead of 1`,
-              ),
-              t(
-                `1日${lite.dailyImages}〜${premium.dailyImages}枚まで生成`,
-                `Create ${lite.dailyImages} to ${premium.dailyImages} images a day`,
-              ),
+              tl`広告なしで作品を楽しめる`,
+              tl`画像生成が1回で${lite.imagesPerRequest}枚（無料は1枚）`,
+              tl`1日${lite.dailyImages}〜${premium.dailyImages}枚まで生成`,
             ]
         ).map((text) => (
           <li key={text} className="flex items-start gap-1.5">
@@ -146,7 +133,7 @@ export function PlusUpsellCard(props: Props) {
               }
             }}
           >
-            {t("無料で作ってみる", "Try it free")}
+            {tl`無料で作ってみる`}
           </Link>
         </Button>
       )}
@@ -168,12 +155,7 @@ export function PlusUpsellCard(props: Props) {
             }
           }}
         >
-          {isTrial
-            ? t(
-                `ライトを${TRIAL_DAYS}日間無料で試す`,
-                `Try Lite free for ${TRIAL_DAYS} days`,
-              )
-            : t("プランを見る", "See plans")}
+          {isTrial ? tl`ライトを${TRIAL_DAYS}日間無料で試す` : tl`プランを見る`}
         </Link>
       </Button>
     </div>

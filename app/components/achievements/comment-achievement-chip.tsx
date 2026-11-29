@@ -1,3 +1,4 @@
+import { useLingui } from "@lingui/react/macro"
 import { AchievementBadge } from "~/components/achievements/achievement-badge"
 import { AchievementLevelIcon } from "~/components/achievements/achievement-level-icon"
 import {
@@ -40,6 +41,7 @@ type Props = {
  */
 export function CommentAchievementChip(props: Props) {
   const t = useTranslation()
+  const { t: tl } = useLingui()
   const isHideCoinSupport = useHideCoinSupport()
 
   if (!props.badge) return null
@@ -56,7 +58,7 @@ export function CommentAchievementChip(props: Props) {
       <Link
         to={`/achievements?user=${props.userId}`}
         className="inline-flex shrink-0 items-center transition hover:scale-110"
-        aria-label={t(`実績「${name}」`, `Achievement: ${name}`)}
+        aria-label={tl`実績「${name}」`}
         title={name}
       >
         <AchievementBadge
@@ -80,11 +82,8 @@ export function CommentAchievementChip(props: Props) {
     <Popover>
       <PopoverTrigger
         className="inline-flex size-[22px] shrink-0 items-center justify-center rounded-full transition hover:scale-110 hover:bg-muted"
-        aria-label={t(
-          `実績レベル ${level}（${tierName}）`,
-          `Achievement level ${level} (${tierName})`,
-        )}
-        title={t(`Lv.${level} ${tierName}`, `Lv.${level} ${tierName}`)}
+        aria-label={tl`実績レベル ${level}（${tierName}）`}
+        title={tl`Lv.${level} ${tierName}`}
       >
         <AchievementLevelIcon tier={tier} size={18} />
       </PopoverTrigger>
@@ -127,7 +126,7 @@ export function CommentAchievementChip(props: Props) {
           to={`/achievements?user=${props.userId}`}
           className="block rounded-md border py-1.5 text-center font-medium text-xs transition hover:bg-muted"
         >
-          {t("実績を見る", "View achievements")}
+          {tl`実績を見る`}
         </Link>
       </PopoverContent>
     </Popover>

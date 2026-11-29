@@ -1,3 +1,4 @@
+import { useLingui } from "@lingui/react/macro"
 import {
   BookmarkIcon,
   ChevronLeftIcon,
@@ -399,6 +400,7 @@ export const isSelectingInside = (
 
 export function BookReader(props: Props): ReactNode {
   const t = useTranslation()
+  const { t: tl } = useLingui()
   const { onClose } = props
 
   const book = useMemo(() => prepareBookHtml(props.html), [props.html])
@@ -1205,7 +1207,7 @@ export function BookReader(props: Props): ReactNode {
       style={rootStyle}
       role="dialog"
       aria-modal="true"
-      aria-label={t("本のように読む", "Book reader")}
+      aria-label={tl`本のように読む`}
       data-book-reader=""
     >
       <style>{BOOK_READER_CSS}</style>
@@ -1286,11 +1288,7 @@ export function BookReader(props: Props): ReactNode {
         }}
       >
         <div className="mx-auto flex h-12 max-w-5xl items-center gap-1 px-2">
-          {chromeButton(
-            t("閉じる", "Close"),
-            <XIcon className="size-5" />,
-            onClose,
-          )}
+          {chromeButton(tl`閉じる`, <XIcon className="size-5" />, onClose)}
           <div className="min-w-0 flex-1 px-1">
             <div className="truncate font-bold text-sm">{props.title}</div>
             {props.authorName && (
@@ -1303,13 +1301,13 @@ export function BookReader(props: Props): ReactNode {
             )}
           </div>
           {chromeButton(
-            t("目次", "Contents"),
+            tl`目次`,
             <ListIcon className="size-5" />,
             () => setPanel(panel === "toc" ? null : "toc"),
             panel === "toc",
           )}
           {chromeButton(
-            t("しおりの一覧", "Bookmarks"),
+            tl`しおりの一覧`,
             <span className="relative">
               <BookmarkIcon className="size-5" />
               {progress.bookmarks.length > 0 && (
@@ -1325,16 +1323,14 @@ export function BookReader(props: Props): ReactNode {
             panel === "bookmarks",
           )}
           {chromeButton(
-            t("文字と表示の設定", "Display settings"),
+            tl`文字と表示の設定`,
             <TypeIcon className="size-5" />,
             () => setPanel(panel === "settings" ? null : "settings"),
             panel === "settings",
           )}
           {canFullscreen &&
             chromeButton(
-              fullscreen
-                ? t("全画面をやめる", "Exit full screen")
-                : t("全画面", "Full screen"),
+              fullscreen ? tl`全画面をやめる` : tl`全画面`,
               fullscreen ? (
                 <MinimizeIcon className="size-5" />
               ) : (
@@ -1357,7 +1353,7 @@ export function BookReader(props: Props): ReactNode {
               className="size-4"
               fill={isBookmarked ? "currentColor" : "none"}
             />
-            {isBookmarked ? t("しおり済み", "Saved") : t("しおり", "Bookmark")}
+            {isBookmarked ? tl`しおり済み` : tl`しおり`}
           </button>
         </div>
       </div>
@@ -1385,18 +1381,15 @@ export function BookReader(props: Props): ReactNode {
             <span className="shrink-0 tabular-nums">
               {page === 0
                 ? pagesPerView === 2
-                  ? `${t("扉", "Title")}・1 / ${contentPages}`
-                  : t("扉", "Title page")
+                  ? `${tl({ message: `扉`, context: "Title" })}・1 / ${contentPages}`
+                  : tl`扉`
                 : `${Math.max(1, page)}${pagesPerView === 2 && page + 1 < totalPages ? `–${page + 1}` : ""} / ${contentPages}`}
-              {remainingMinutes > 0 &&
-                ` ・ ${t(`残り約${remainingMinutes}分`, `~${remainingMinutes} min left`)}`}
+              {remainingMinutes > 0 && ` ・ ${tl`残り約${remainingMinutes}分`}`}
             </span>
           </div>
           <div className="flex items-center gap-2">
             {chromeButton(
-              forwardIsLeft
-                ? t("次のページ", "Next")
-                : t("前のページ", "Previous"),
+              forwardIsLeft ? tl`次のページ` : tl`前のページ`,
               <ChevronLeftIcon className="size-5" />,
               forwardIsLeft ? goForward : goBackward,
             )}
@@ -1408,15 +1401,13 @@ export function BookReader(props: Props): ReactNode {
               step={pagesPerView}
               value={page}
               dir={forwardIsLeft ? "rtl" : "ltr"}
-              aria-label={t("ページを移動", "Go to page")}
+              aria-label={tl`ページを移動`}
               onChange={(event) =>
                 goTo(Number(event.target.value), { animate: false })
               }
             />
             {chromeButton(
-              forwardIsLeft
-                ? t("前のページ", "Previous")
-                : t("次のページ", "Next"),
+              forwardIsLeft ? tl`前のページ` : tl`次のページ`,
               <ChevronRightIcon className="size-5" />,
               forwardIsLeft ? goBackward : goForward,
             )}
@@ -1438,10 +1429,7 @@ export function BookReader(props: Props): ReactNode {
             {resumed ? (
               <>
                 <span>
-                  {t(
-                    `前回の続き（${Math.max(1, page)}ページ）から開きました`,
-                    `Resumed at page ${Math.max(1, page)}`,
-                  )}
+                  {tl`前回の続き（${Math.max(1, page)}ページ）から開きました`}
                 </span>
                 <button
                   type="button"
@@ -1452,20 +1440,14 @@ export function BookReader(props: Props): ReactNode {
                     goTo(0)
                   }}
                 >
-                  {t("最初から", "From start")}
+                  {tl`最初から`}
                 </button>
               </>
             ) : (
               <span>
                 {forwardIsLeft
-                  ? t(
-                      "左をタップ・右へスワイプで次のページ。真ん中でメニュー",
-                      "Tap left or swipe right for next page. Tap center for menu",
-                    )
-                  : t(
-                      "右をタップ・左へスワイプで次のページ。真ん中でメニュー",
-                      "Tap right or swipe left for next page. Tap center for menu",
-                    )}
+                  ? tl`左をタップ・右へスワイプで次のページ。真ん中でメニュー`
+                  : tl`右をタップ・左へスワイプで次のページ。真ん中でメニュー`}
               </span>
             )}
           </div>
@@ -1476,7 +1458,7 @@ export function BookReader(props: Props): ReactNode {
         <div
           className="rb-fade-in absolute inset-0 z-[60] flex items-center justify-center bg-black/90 p-2"
           role="dialog"
-          aria-label={t("挿絵を大きく表示", "Image")}
+          aria-label={tl`挿絵を大きく表示`}
           onClick={() => setZoomedImage(null)}
           onKeyUp={(event) => {
             if (event.key === "Escape") setZoomedImage(null)
@@ -1492,7 +1474,7 @@ export function BookReader(props: Props): ReactNode {
             className="absolute top-3 right-3 rounded-full bg-black/60 p-2 text-white"
             style={{ marginTop: "env(safe-area-inset-top)" }}
             onClick={() => setZoomedImage(null)}
-            aria-label={t("閉じる", "Close")}
+            aria-label={tl`閉じる`}
           >
             <XIcon className="size-6" />
           </button>
@@ -1513,15 +1495,13 @@ export function BookReader(props: Props): ReactNode {
           <div className="flex items-center justify-between px-4 pt-3 pb-2">
             <div className="font-bold text-sm">
               {panel === "settings"
-                ? t("文字と表示", "Display")
+                ? tl`文字と表示`
                 : panel === "toc"
-                  ? t("目次", "Contents")
-                  : t("しおり", "Bookmarks")}
+                  ? tl`目次`
+                  : tl({ message: `しおり`, context: "Bookmarks" })}
             </div>
-            {chromeButton(
-              t("閉じる", "Close"),
-              <XIcon className="size-4" />,
-              () => setPanel(null),
+            {chromeButton(tl`閉じる`, <XIcon className="size-4" />, () =>
+              setPanel(null),
             )}
           </div>
           <div className="min-h-0 overflow-y-auto px-4 pb-4">
@@ -1537,11 +1517,11 @@ export function BookReader(props: Props): ReactNode {
             {panel === "toc" && (
               <ListPanel
                 palette={palette}
-                empty={t("見出しがありません", "No headings")}
+                empty={tl`見出しがありません`}
                 items={[
                   {
                     key: "title",
-                    label: t("扉", "Title page"),
+                    label: tl`扉`,
                     detail: "",
                     onClick: () => {
                       anchorRef.current = null
@@ -1567,16 +1547,12 @@ export function BookReader(props: Props): ReactNode {
             {panel === "bookmarks" && (
               <ListPanel
                 palette={palette}
-                empty={t(
-                  "しおりはまだありません。上の「しおり」で今のページにはさめます",
-                  "No bookmarks yet. Use the Bookmark button to save this page.",
-                )}
+                empty={tl`しおりはまだありません。上の「しおり」で今のページにはさめます`}
                 items={[...bookmarkPages]
                   .sort((a, b) => a.page - b.page)
                   .map((item) => ({
                     key: `${item.bookmark.block}-${item.bookmark.fragment}-${item.bookmark.createdAt}`,
-                    label:
-                      item.bookmark.excerpt || t("（挿絵など）", "(image)"),
+                    label: item.bookmark.excerpt || tl`（挿絵など）`,
                     detail: `${item.page + 1}${t("ページ", "")}`,
                     sub: new Date(item.bookmark.createdAt).toLocaleDateString(),
                     onClick: () => {
@@ -1585,7 +1561,7 @@ export function BookReader(props: Props): ReactNode {
                     },
                     onRemove: () => removeBookmark(item.bookmark),
                   }))}
-                removeLabel={t("しおりを外す", "Remove")}
+                removeLabel={tl`しおりを外す`}
               />
             )}
           </div>

@@ -1,3 +1,4 @@
+import { useLingui } from "@lingui/react/macro"
 import { useLocation, useSearchParams } from "@remix-run/react"
 import { Link, useNavigate } from "~/lib/app/locale-router"
 import { Grid3X3, MenuIcon, Search, X } from "lucide-react"
@@ -8,7 +9,6 @@ import { Input } from "~/components/ui/input"
 import { ScrollArea } from "~/components/ui/scroll-area"
 import { Sheet, SheetContent, SheetTrigger } from "~/components/ui/sheet"
 import { useSearchRateLimit } from "~/hooks/use-search-rate-limit"
-import { useTranslation } from "~/hooks/use-translation"
 import {
   buildSearchPath,
   getSearchTermFromPathname,
@@ -34,7 +34,7 @@ export function GalleryHeader(): React.ReactNode {
   const navigate = useNavigate()
   const location = useLocation()
   const [searchParams] = useSearchParams()
-  const t = useTranslation()
+  const { t } = useLingui()
   const {
     isRateLimitDialogOpen,
     executeSearchWithRateLimit,
@@ -127,12 +127,10 @@ export function GalleryHeader(): React.ReactNode {
                 size="sm"
                 onClick={() => navigate("/posts/gallery")}
                 className="flex items-center gap-2"
-                title={t("ギャラリートップに戻る", "Back to gallery")}
+                title={t`ギャラリートップに戻る`}
               >
                 <Grid3X3 className="size-4" />
-                <span className="hidden sm:inline">
-                  {t("ギャラリー", "Gallery")}
-                </span>
+                <span className="hidden sm:inline">{t`ギャラリー`}</span>
               </Button>
             )}
 
@@ -163,10 +161,7 @@ export function GalleryHeader(): React.ReactNode {
             <div className="relative">
               <Input
                 type="text"
-                placeholder={t(
-                  "作品・タグ・ユーザー名を検索...",
-                  "Search artworks, tags, or usernames...",
-                )}
+                placeholder={t`作品・タグ・ユーザー名を検索...`}
                 value={searchText}
                 onChange={(e) => setSearchText(e.target.value)}
                 onKeyPress={handleKeyPress}
@@ -207,10 +202,7 @@ export function GalleryHeader(): React.ReactNode {
             <div className="relative">
               <Input
                 type="text"
-                placeholder={t(
-                  "作品・タグ・ユーザー名を検索...",
-                  "Search artworks, tags, or usernames...",
-                )}
+                placeholder={t`作品・タグ・ユーザー名を検索...`}
                 value={searchText}
                 onChange={(e) => setSearchText(e.target.value)}
                 onKeyPress={handleKeyPress}

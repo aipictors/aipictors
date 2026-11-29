@@ -1,3 +1,4 @@
+import { useLingui } from "@lingui/react/macro"
 import { useMutation, useQuery } from "@apollo/client/index"
 import { useLocation } from "@remix-run/react"
 import { Link } from "~/lib/app/locale-router"
@@ -13,7 +14,6 @@ import {
 import { toast } from "sonner"
 import { Button } from "~/components/ui/button"
 import { AuthContext } from "~/contexts/auth-context"
-import { useTranslation } from "~/hooks/use-translation"
 import { writeContentMode } from "~/utils/content-mode"
 import { userBasicSettingQuery } from "~/routes/($lang)._main._index/components/user-navigation-queries"
 import { buildAllAgesPath } from "~/routes/($lang)._main._index/utils/content-rating-path"
@@ -61,7 +61,7 @@ const gateScript = `(function(){var g=document.getElementById("${GATE_ID}");if(!
 export function SensitiveAgeGate(): React.ReactNode {
   const authContext = useContext(AuthContext)
   const location = useLocation()
-  const t = useTranslation()
+  const { t } = useLingui()
   const rememberId = useId()
   const [remember, setRemember] = useState(true)
 
@@ -122,7 +122,7 @@ export function SensitiveAgeGate(): React.ReactNode {
           variables: { input: { preferenceRating: "R18" } },
         })
       } catch {
-        toast(t("設定を変更できませんでした", "Could not update the setting"))
+        toast(t`設定を変更できませんでした`)
         return
       }
     }
@@ -156,29 +156,20 @@ export function SensitiveAgeGate(): React.ReactNode {
       >
         <div className="w-full max-w-sm space-y-4 rounded-lg border bg-card p-6 text-card-foreground shadow-lg">
           <p id={`${GATE_ID}-title`} className="font-bold text-lg">
-            {t("年齢の確認", "Age confirmation")}
+            {t`年齢の確認`}
           </p>
           <div id={`${GATE_ID}-desc`} className="space-y-2 text-sm">
             {/* 外から直接来た人は何のサイトか分からないまま確認を求められるので、一言添える */}
             <p className="text-muted-foreground">
-              {t(
-                "Aipictors は AI で作ったイラストの投稿・生成サイトです。",
-                "Aipictors is a site for sharing and generating AI illustrations.",
-              )}
+              {t`Aipictors は AI で作ったイラストの投稿・生成サイトです。`}
             </p>
             <p>
-              {t(
-                "このページは18歳以上向けの作品を含みます。あなたは18歳以上ですか？",
-                "This page contains works for adults (18+). Are you 18 or older?",
-              )}
+              {t`このページは18歳以上向けの作品を含みます。あなたは18歳以上ですか？`}
             </p>
           </div>
           {authContext.isLoggedIn && !allowsR18 ? (
             <p className="text-muted-foreground text-xs">
-              {t(
-                "「はい」を選ぶと、アカウントの表示設定でR18作品が見られるようになります（設定 > 表示コンテンツでいつでも戻せます）。",
-                'Choosing "Yes" turns on R18 works in your display settings. You can change it any time.',
-              )}
+              {t`「はい」を選ぶと、アカウントの表示設定でR18作品が見られるようになります（設定 > 表示コンテンツでいつでも戻せます）。`}
             </p>
           ) : (
             <label
@@ -193,7 +184,7 @@ export function SensitiveAgeGate(): React.ReactNode {
                 onChange={(event) => setRemember(event.target.checked)}
                 className="size-4 rounded border-input"
               />
-              {t("次回から確認しない", "Don't ask again")}
+              {t`次回から確認しない`}
             </label>
           )}
           <div className="flex flex-col items-center gap-3">
@@ -207,7 +198,7 @@ export function SensitiveAgeGate(): React.ReactNode {
               {isUpdating && (
                 <Loader2Icon className="mr-1 size-4 animate-spin" />
               )}
-              {t("はい（18歳以上）", "Yes, I'm 18+")}
+              {t`はい（18歳以上）`}
             </Button>
             {/* リンクなので JavaScript の読み込み前でも全年齢のページへ移れる */}
             <Link
@@ -215,7 +206,7 @@ export function SensitiveAgeGate(): React.ReactNode {
               onClick={onDecline}
               className="inline-flex min-h-11 items-center px-3 text-muted-foreground text-sm underline-offset-4 hover:underline"
             >
-              {t("いいえ（全年齢のページへ）", "No, go to all-ages pages")}
+              {t`いいえ（全年齢のページへ）`}
             </Link>
           </div>
         </div>

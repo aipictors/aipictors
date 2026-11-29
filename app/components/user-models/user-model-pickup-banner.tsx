@@ -1,3 +1,4 @@
+import { useLingui } from "@lingui/react/macro"
 import { useQuery } from "@tanstack/react-query"
 import {
   ArrowRightIcon,
@@ -13,7 +14,6 @@ import {
   UserModelKindBadge,
 } from "~/components/user-models/user-model-badges"
 import { AuthContext } from "~/contexts/auth-context"
-import { useTranslation } from "~/hooks/use-translation"
 import { Link } from "~/lib/app/locale-router"
 import { fetchUserModelPickup } from "~/lib/user-models/client"
 import { formatCount } from "~/lib/user-models/generation"
@@ -55,7 +55,7 @@ type Props = {
  * 生成画面ではモデル欄のタイルに出す
  */
 export function UserModelPickupBanner(props: Props) {
-  const t = useTranslation()
+  const { t } = useLingui()
   const { data } = useUserModelPickup(props.initialPickup)
   // サーバーの QueryClient はリクエストをまたいで 1 つなので、initialData は先に作られた空の項目に負けることがある。
   // 取れていないうちはサーバーで取った分をそのまま使う
@@ -79,7 +79,7 @@ export function UserModelPickupBanner(props: Props) {
         "relative overflow-hidden rounded-2xl border border-amber-500/30 bg-gradient-to-br from-amber-500/10 via-pink-500/10 to-violet-500/10",
         props.className,
       )}
-      aria-label={t("今週のピックアップモデル", "Model of the week")}
+      aria-label={t`今週のピックアップモデル`}
     >
       <div className="flex flex-col gap-4 p-4 md:flex-row md:items-center md:gap-6 md:p-5">
         <Link
@@ -102,7 +102,7 @@ export function UserModelPickupBanner(props: Props) {
         <div className="min-w-0 flex-1 space-y-2">
           <p className="flex flex-wrap items-center gap-1.5 font-semibold text-amber-700 text-xs dark:text-amber-300">
             <CrownIcon className="size-3.5" />
-            {t("今週のピックアップモデル", "Model of the week")}
+            {t`今週のピックアップモデル`}
             <span className="font-normal text-muted-foreground">
               {formatPickupWeek(pickup)}
             </span>
@@ -114,12 +114,12 @@ export function UserModelPickupBanner(props: Props) {
           </h2>
           <div className="flex flex-wrap items-center gap-x-3 gap-y-1.5 text-muted-foreground text-xs">
             <span className="flex items-center gap-1">
-              {t("登録", "By")}
+              {t`登録`}
               <UserModelAuthor userId={model.userId} user={model.user} linked />
             </span>
             {model.sourceCreator && (
               <span>
-                {t("制作", "Creator")}: {model.sourceCreator}
+                {t`制作`}: {model.sourceCreator}
               </span>
             )}
             <span className="flex items-center gap-1">
@@ -127,49 +127,40 @@ export function UserModelPickupBanner(props: Props) {
               <UserModelBaseBadge baseModel={model.baseModel} />
             </span>
             <span>
-              {t("使用", "Used")} {formatCount(model.useCount)}
-              {t("回", " times")}
+              {t`使用`} {formatCount(model.useCount)}
+              {t({ message: `回`, context: " times" })}
             </span>
           </div>
           <p className="text-muted-foreground text-sm leading-relaxed">
-            {t(
-              "ユーザーが作ったモデルで生成して、そのまま投稿できます。",
-              "Generate with a model made by our users and post it right away.",
-            )}
+            {t`ユーザーが作ったモデルで生成して、そのまま投稿できます。`}
             {eventUrl &&
-              t(
-                `投稿するとタグ「${pickup.eventTag}」で今週のランキングに参加できます。`,
-                ` Posts join this week's ranking with the tag "${pickup.eventTag}".`,
-              )}
+              t`投稿するとタグ「${pickup.eventTag}」で今週のランキングに参加できます。`}
           </p>
           <div className="flex flex-wrap gap-2 pt-1">
             <Button asChild className="rounded-full">
               <Link to={generateUrl}>
                 <SparklesIcon className="mr-1.5 size-4" />
-                {t("このモデルで生成", "Generate with this model")}
+                {t`このモデルで生成`}
               </Link>
             </Button>
             {eventUrl && (
               <Button asChild variant="outline" className="rounded-full">
                 <Link to={eventUrl}>
                   <TrophyIcon className="mr-1.5 size-4" />
-                  {t("お題・ランキング", "Theme & ranking")}
+                  {t`お題・ランキング`}
                 </Link>
               </Button>
             )}
             <Button asChild variant="ghost" className="rounded-full">
               <Link to="/models">
-                {t("ほかのモデル", "More models")}
+                {t`ほかのモデル`}
                 <ArrowRightIcon className="ml-1 size-4" />
               </Link>
             </Button>
           </div>
           {!authContext.isLoading && !authContext.isLoggedIn && (
             <p className="text-muted-foreground text-xs">
-              {t(
-                "無料の会員登録で、みんなのモデルを使って生成できます。",
-                "Sign up for free to generate with community models.",
-              )}
+              {t`無料の会員登録で、みんなのモデルを使って生成できます。`}
             </p>
           )}
         </div>

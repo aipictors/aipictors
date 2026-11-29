@@ -1,3 +1,4 @@
+import { useLingui } from "@lingui/react/macro"
 import { useLocation } from "@remix-run/react"
 import {
   BookOpenIcon,
@@ -13,7 +14,6 @@ import type { Thing, WithContext } from "schema-dts"
 import { AppJsonLdScript } from "~/components/app/app-jsonld-script"
 import { Input } from "~/components/ui/input"
 import { config } from "~/config"
-import { useTranslation } from "~/hooks/use-translation"
 import { Link } from "~/lib/app/locale-router"
 import { GUIDE_SUMMARIES } from "~/lib/guides/guide-summaries"
 import { getPathLocale } from "~/utils/locale-path"
@@ -44,7 +44,9 @@ function ItemLinks(props: {
     : props.items
   if (items.length === 0) return null
   // 長い一覧は後ろを畳む（閉じていてもリンクは HTML に残る）。絞り込み中はすべて出す
-  const visibleCount = props.filter ? items.length : (props.collapseAfter ?? items.length)
+  const visibleCount = props.filter
+    ? items.length
+    : (props.collapseAfter ?? items.length)
   const renderList = (list: Item[]) => (
     <ul className="flex flex-wrap gap-2">
       {list.map((item) => (
@@ -84,7 +86,7 @@ function ItemLinks(props: {
  * 呪文まとめの索引（/prompts・/r/prompts）
  */
 export function SeoHubIndexView(props: Props) {
-  const t = useTranslation()
+  const { t } = useLingui()
   const location = useLocation()
   const locale = getPathLocale(location.pathname)
   const [query, setQuery] = useState("")
@@ -96,11 +98,8 @@ export function SeoHubIndexView(props: Props) {
   const modelPath = (name: string) =>
     `${prefix}/prompts/models/${encodeURIComponent(name)}`
   const title = props.isSensitive
-    ? t("R18 AIイラストの呪文（プロンプト）まとめ", "R18 AI art prompt collections")
-    : t(
-        "AIイラストの呪文（プロンプト）まとめ",
-        "AI art prompt collections",
-      )
+    ? t`R18 AIイラストの呪文（プロンプト）まとめ`
+    : t`AIイラストの呪文（プロンプト）まとめ`
 
   const jsonLd: Array<WithContext<Thing>> = [
     {
@@ -130,7 +129,7 @@ export function SeoHubIndexView(props: Props) {
         {
           "@type": "ListItem",
           position: 2,
-          name: t("呪文まとめ", "Prompt collections"),
+          name: t`呪文まとめ`,
           item: `${homeUrl}${prefix}/prompts`,
         },
       ],
@@ -141,7 +140,7 @@ export function SeoHubIndexView(props: Props) {
     {
       id: "characters",
       icon: UserRoundIcon,
-      title: t("キャラクター", "Characters"),
+      title: t({ message: `キャラクター`, context: "Characters" }),
       items: props.characters,
       toPath: tagPath,
       large: true,
@@ -149,7 +148,7 @@ export function SeoHubIndexView(props: Props) {
     {
       id: "series",
       icon: LibraryIcon,
-      title: t("作品・シリーズ", "Series"),
+      title: t`作品・シリーズ`,
       items: props.series,
       toPath: tagPath,
       large: true,
@@ -157,7 +156,7 @@ export function SeoHubIndexView(props: Props) {
     {
       id: "tags",
       icon: HashIcon,
-      title: t("人気のタグ", "Popular tags"),
+      title: t`人気のタグ`,
       items: props.tags,
       toPath: tagPath,
       large: false,
@@ -166,7 +165,7 @@ export function SeoHubIndexView(props: Props) {
     {
       id: "models",
       icon: CpuIcon,
-      title: t("モデル", "Models"),
+      title: t({ message: `モデル`, context: "Models" }),
       items: props.models,
       toPath: modelPath,
       large: false,
@@ -178,14 +177,16 @@ export function SeoHubIndexView(props: Props) {
     <div className="mx-auto flex w-full max-w-[1200px] flex-col gap-8 pb-12">
       <AppJsonLdScript jsonLd={jsonLd} />
       <nav
-        aria-label={t("パンくずリスト", "Breadcrumb")}
+        aria-label={t`パンくずリスト`}
         className="flex items-center gap-1 text-muted-foreground text-xs"
       >
         <Link to={prefix || "/"} className="hover:text-foreground">
-          {t("ホーム", "Home")}
+          {t`ホーム`}
         </Link>
         <ChevronRightIcon className="size-3" />
-        <span className="text-foreground">{t("呪文まとめ", "Prompts")}</span>
+        <span className="text-foreground">
+          {t({ message: `呪文まとめ`, context: "Prompts" })}
+        </span>
       </nav>
 
       <header className="space-y-3">
@@ -193,10 +194,7 @@ export function SeoHubIndexView(props: Props) {
           {title}
         </h1>
         <p className="max-w-3xl text-muted-foreground text-sm leading-relaxed md:text-base">
-          {t(
-            "Aipictorsに投稿されたAIイラストのうち、呪文（プロンプト）を公開している人気作品を、キャラクター・タグ・モデルごとに集計しました。よく使われる語・使われたモデル・呪文の例・人気作品をまとめて見られます。数字は作品数です。",
-            "We counted the public prompts of popular AI illustrations on Aipictors by character, tag and model. See common words, models, example prompts and popular works. Numbers are work counts.",
-          )}
+          {t`Aipictorsに投稿されたAIイラストのうち、呪文（プロンプト）を公開している人気作品を、キャラクター・タグ・モデルごとに集計しました。よく使われる語・使われたモデル・呪文の例・人気作品をまとめて見られます。数字は作品数です。`}
         </p>
         <nav className="flex flex-wrap gap-2 text-sm">
           {sections.map((section) => (
@@ -223,9 +221,9 @@ export function SeoHubIndexView(props: Props) {
             type="search"
             value={query}
             onChange={(event) => setQuery(event.target.value)}
-            placeholder={t("名前で絞り込む", "Filter by name")}
+            placeholder={t`名前で絞り込む`}
             className="rounded-full pl-9"
-            aria-label={t("名前で絞り込む", "Filter by name")}
+            aria-label={t`名前で絞り込む`}
           />
         </div>
       </header>
@@ -249,8 +247,10 @@ export function SeoHubIndexView(props: Props) {
             toPath={section.toPath}
             filter={filter}
             large={section.large}
-            collapseAfter={"collapseAfter" in section ? section.collapseAfter : undefined}
-            moreLabel={t("さらに表示", "Show more")}
+            collapseAfter={
+              "collapseAfter" in section ? section.collapseAfter : undefined
+            }
+            moreLabel={t`さらに表示`}
           />
         </section>
       ))}
@@ -280,10 +280,7 @@ export function SeoHubIndexView(props: Props) {
       )}
 
       <p className="text-muted-foreground text-xs">
-        {t(
-          `作品数は ${props.generatedAt} 時点の集計です。各ページの呪文・作品は毎日更新されます。`,
-          `Work counts as of ${props.generatedAt}. Prompts and works on each page are updated daily.`,
-        )}
+        {t`作品数は ${props.generatedAt} 時点の集計です。各ページの呪文・作品は毎日更新されます。`}
       </p>
     </div>
   )

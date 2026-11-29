@@ -1,3 +1,4 @@
+import { useLingui } from "@lingui/react/macro"
 import { useLocation, useOutletContext } from "@remix-run/react"
 import {
   Inbox,
@@ -10,7 +11,6 @@ import {
 import { useContext, useEffect, useState } from "react"
 import { Button } from "~/components/ui/button"
 import { AuthContext } from "~/contexts/auth-context"
-import { useTranslation } from "~/hooks/use-translation"
 import { Link } from "~/lib/app/locale-router"
 import { requestsGet } from "~/lib/requests-api"
 import { cn } from "~/lib/utils"
@@ -72,7 +72,7 @@ export function useRequestsOutletBadge(): RequestsBadge | null {
  * スマホは 4 等分の下線タブ、PC は左に丸いタブ・右に「プランを出品する」（募集のタブでは「募集する」）
  */
 export function RequestsHubNav(props: { badge: RequestsBadge | null }) {
-  const t = useTranslation()
+  const { t } = useLingui()
   const { pathname } = useLocation()
   const active = requestsHubTab(pathname)
   const badge = props.badge
@@ -88,33 +88,33 @@ export function RequestsHubNav(props: { badge: RequestsBadge | null }) {
     {
       value: "find",
       to: "/requests",
-      label: t("プランを探す", "Find plans"),
+      label: t`プランを探す`,
       icon: Search,
     },
     {
       value: "open",
       to: "/requests/open",
-      label: t("募集", "Open calls"),
+      label: t`募集`,
       icon: Megaphone,
     },
     {
       value: "manage",
       to: "/requests/manage",
-      label: t("依頼の管理", "My requests"),
+      label: t`依頼の管理`,
       icon: Inbox,
       count: manageCount,
     },
     {
       value: "mine",
       to: "/requests/my-plans",
-      label: t("自分のプラン", "My plans"),
+      label: t`自分のプラン`,
       icon: Store,
     },
   ]
 
   return (
     <nav
-      aria-label={t("リクエスト", "Requests")}
+      aria-label={t`リクエスト`}
       className="mx-auto flex w-full max-w-6xl items-center gap-3 px-3 md:px-6 md:pt-2"
     >
       <div className="grid flex-1 grid-cols-4 border-b md:flex md:flex-none md:gap-2 md:border-b-0">
@@ -152,12 +152,12 @@ export function RequestsHubNav(props: { badge: RequestsBadge | null }) {
         {active === "open" ? (
           <Link to="/requests/open/new">
             <Plus className="mr-1 size-4" />
-            {t("募集する", "Post a request")}
+            {t`募集する`}
           </Link>
         ) : (
           <Link to="/requests/my-plans?new=1">
             <Plus className="mr-1 size-4" />
-            {t("プランを出品する", "List a plan")}
+            {t`プランを出品する`}
           </Link>
         )}
       </Button>

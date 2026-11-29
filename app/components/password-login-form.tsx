@@ -1,8 +1,8 @@
+import { useLingui } from "@lingui/react/macro"
 import { EyeIcon, EyeOffIcon, Loader2Icon } from "lucide-react"
 import { useId, useState } from "react"
 import { Button } from "~/components/ui/button"
 import { Input } from "~/components/ui/input"
-import { useTranslation } from "~/hooks/use-translation"
 import type { FormLogin } from "~/types/form-login"
 
 type Props = {
@@ -17,7 +17,7 @@ export function PasswordLoginForm(props: Props): React.ReactNode {
 
   const [isPasswordVisible, setIsPasswordVisible] = useState(false)
 
-  const t = useTranslation()
+  const { t } = useLingui()
 
   const userId = useId()
   const passwordId = useId()
@@ -36,7 +36,7 @@ export function PasswordLoginForm(props: Props): React.ReactNode {
     >
       <div className="space-y-1.5">
         <label htmlFor={userId} className="font-medium text-xs">
-          {t("ユーザーID", "User ID")}
+          {t`ユーザーID`}
         </label>
         <Input
           id={userId}
@@ -53,7 +53,7 @@ export function PasswordLoginForm(props: Props): React.ReactNode {
       </div>
       <div className="space-y-1.5">
         <label htmlFor={passwordId} className="font-medium text-xs">
-          {t("パスワード", "Password")}
+          {t`パスワード`}
         </label>
         <div className="relative">
           <Input
@@ -70,9 +70,7 @@ export function PasswordLoginForm(props: Props): React.ReactNode {
           <button
             type="button"
             aria-label={
-              isPasswordVisible
-                ? t("パスワードを隠す", "Hide password")
-                : t("パスワードを表示", "Show password")
+              isPasswordVisible ? t`パスワードを隠す` : t`パスワードを表示`
             }
             onClick={() => setIsPasswordVisible((value) => !value)}
             className="absolute top-1/2 right-2 flex size-8 -translate-y-1/2 items-center justify-center rounded-lg text-muted-foreground hover:bg-muted hover:text-foreground"
@@ -93,7 +91,7 @@ export function PasswordLoginForm(props: Props): React.ReactNode {
         {props.isLoading ? (
           <Loader2Icon className="size-4 animate-spin" />
         ) : (
-          t("ログイン", "Log in")
+          t`ログイン`
         )}
       </Button>
     </form>

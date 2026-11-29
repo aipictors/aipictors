@@ -1,3 +1,4 @@
+import { useLingui } from "@lingui/react/macro"
 import { BadgeCheck, ChevronRight, EyeOff, Loader2 } from "lucide-react"
 import { useState } from "react"
 import {
@@ -19,7 +20,7 @@ import { cn } from "~/lib/utils"
 
 /** プランで作られたことを示す印 */
 export function RequestShowcaseBadge(props: { className?: string }) {
-  const t = useTranslation()
+  const { t } = useLingui()
   return (
     <span
       className={cn(
@@ -28,7 +29,7 @@ export function RequestShowcaseBadge(props: { className?: string }) {
       )}
     >
       <BadgeCheck className="size-3" />
-      {t("プランで制作", "Made via plan")}
+      {t`プランで制作`}
     </span>
   )
 }
@@ -81,7 +82,7 @@ function ShowcaseCard(props: {
   className?: string
   onOpen: () => void
 }) {
-  const t = useTranslation()
+  const { t } = useLingui()
   const { item } = props
   return (
     <div className={cn("flex min-w-0 flex-col gap-1.5", props.className)}>
@@ -93,7 +94,7 @@ function ShowcaseCard(props: {
         {item.imageUrls[0] && (
           <img
             src={item.imageUrls[0]}
-            alt={item.planTitle ?? t("リクエストの実績", "Request work")}
+            alt={item.planTitle ?? t`リクエストの実績`}
             className="size-full object-cover"
             loading="lazy"
             draggable={false}
@@ -114,7 +115,7 @@ function ShowcaseCard(props: {
       </button>
       {item.planTitle && (
         <p className="truncate text-muted-foreground text-xs">
-          {t(`プラン「${item.planTitle}」`, `Plan "${item.planTitle}"`)}
+          {t`プラン「${item.planTitle}」`}
         </p>
       )}
       {props.user && <RequestUserChip user={props.user} />}
@@ -127,7 +128,7 @@ function ShowcaseDialog(props: {
   user?: RequestUsers[string]
   onClose: () => void
 }) {
-  const t = useTranslation()
+  const { t } = useLingui()
   const item = props.item
   return (
     <Dialog
@@ -138,7 +139,7 @@ function ShowcaseDialog(props: {
         <DialogTitle className="flex flex-wrap items-center gap-2 pr-6 text-base">
           <RequestShowcaseBadge />
           <span className="truncate">
-            {item?.planTitle ?? t("リクエストの実績", "Request work")}
+            {item?.planTitle ?? t`リクエストの実績`}
           </span>
         </DialogTitle>
         <div className="flex flex-col gap-3">
@@ -154,10 +155,7 @@ function ShowcaseDialog(props: {
           ))}
         </div>
         <p className="text-muted-foreground text-xs">
-          {t(
-            "依頼者の許可を得て、透かしを入れて公開しています。",
-            "Shown with a watermark, with the requester's permission.",
-          )}
+          {t`依頼者の許可を得て、透かしを入れて公開しています。`}
         </p>
         <div className="flex flex-wrap items-center justify-between gap-2">
           {props.user && <RequestUserChip user={props.user} size="md" />}
@@ -167,7 +165,7 @@ function ShowcaseDialog(props: {
               className="flex items-center font-bold text-sky-600 text-sm hover:underline dark:text-sky-400"
               onClick={props.onClose}
             >
-              {t("このプランを見る", "View this plan")}
+              {t`このプランを見る`}
               <ChevronRight className="size-4" />
             </Link>
           )}
@@ -212,6 +210,7 @@ export function RequestShowcaseR18Section(props: {
   scroll?: boolean
 }) {
   const t = useTranslation()
+  const { t: tl } = useLingui()
   const [confirming, setConfirming] = useState(false)
   const [remember, setRemember] = useState(true)
   const [loading, setLoading] = useState(false)
@@ -279,29 +278,23 @@ export function RequestShowcaseR18Section(props: {
             )}
           </b>
           <span className="block text-muted-foreground text-xs">
-            {t(
-              "18 歳以上であることを確認してから表示します",
-              "Shown after confirming you are 18 or older",
-            )}
+            {tl`18 歳以上であることを確認してから表示します`}
           </span>
         </span>
         <ChevronRight className="size-4 text-muted-foreground" />
       </button>
       <Dialog open={confirming} onOpenChange={setConfirming}>
         <DialogContent className="rounded-3xl sm:max-w-md">
-          <DialogTitle>{t("年齢の確認", "Age confirmation")}</DialogTitle>
+          <DialogTitle>{tl`年齢の確認`}</DialogTitle>
           <p className="text-sm">
-            {t(
-              "R18 の作品が含まれます。あなたは 18 歳以上ですか？",
-              "This includes R18 works. Are you 18 or older?",
-            )}
+            {tl`R18 の作品が含まれます。あなたは 18 歳以上ですか？`}
           </p>
           <label className="flex items-center gap-2 text-sm">
             <Checkbox
               checked={remember}
               onCheckedChange={(value) => setRemember(value === true)}
             />
-            {t("次回から確認しない", "Don't ask again")}
+            {tl`次回から確認しない`}
           </label>
           <div className="flex justify-end gap-2">
             <Button
@@ -309,7 +302,7 @@ export function RequestShowcaseR18Section(props: {
               className="rounded-full"
               onClick={() => setConfirming(false)}
             >
-              {t("いいえ", "No")}
+              {tl`いいえ`}
             </Button>
             <Button
               className="rounded-full font-bold"
@@ -319,7 +312,7 @@ export function RequestShowcaseR18Section(props: {
                 void load()
               }}
             >
-              {t("はい、18 歳以上です", "Yes, I am 18+")}
+              {tl`はい、18 歳以上です`}
             </Button>
           </div>
         </DialogContent>

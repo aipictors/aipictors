@@ -1,6 +1,6 @@
+import { useLingui } from "@lingui/react/macro"
 import { ChevronLeftIcon, ChevronRightIcon } from "lucide-react"
 import { useEffect, useRef, useState } from "react"
-import { useTranslation } from "~/hooks/use-translation"
 import { cn } from "~/lib/utils"
 
 type Props = {
@@ -20,7 +20,7 @@ const END_MARGIN_PX = 8
  * PC ではドラッグと左右のボタンでも動かせる（タッチはそのまま指で動かす）
  */
 export function HorizontalScrollTrack(props: Props) {
-  const t = useTranslation()
+  const { t } = useLingui()
   const trackRef = useRef<HTMLOListElement>(null)
   const dragRef = useRef<{
     pointerId: number
@@ -124,7 +124,7 @@ export function HorizontalScrollTrack(props: Props) {
       {canScrollLeft && (
         <button
           type="button"
-          aria-label={t("前へ", "Previous")}
+          aria-label={t({ message: `前へ`, context: "Previous" })}
           onClick={() => scrollByPage(-1)}
           className={cn(arrowClassName, "-left-3")}
         >
@@ -134,7 +134,7 @@ export function HorizontalScrollTrack(props: Props) {
       {canScrollRight && (
         <button
           type="button"
-          aria-label={t("次へ", "Next")}
+          aria-label={t`次へ`}
           onClick={() => scrollByPage(1)}
           className={cn(arrowClassName, "-right-3")}
         >

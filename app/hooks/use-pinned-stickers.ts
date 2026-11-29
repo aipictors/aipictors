@@ -1,8 +1,8 @@
+import { useLingui } from "@lingui/react/macro"
 import { gql, useMutation, useQuery } from "@apollo/client/index"
 import { useContext } from "react"
 import { toast } from "sonner"
 import { AuthContext } from "~/contexts/auth-context"
-import { useTranslation } from "~/hooks/use-translation"
 import { getApolloErrorMessage } from "~/utils/get-apollo-error-message"
 
 export const MAX_PINNED_STICKERS = 12
@@ -16,7 +16,11 @@ export type PinnedSticker = {
 }
 
 type PinnedStickersData = {
-  viewer: { __typename?: string; id: string; pinnedStickers: PinnedSticker[] } | null
+  viewer: {
+    __typename?: string
+    id: string
+    pinnedStickers: PinnedSticker[]
+  } | null
 }
 
 const viewerPinnedStickersQuery = gql`
@@ -49,7 +53,7 @@ const updatePinnedStickersMutation = gql`
  */
 export function usePinnedStickers(options?: { skip?: boolean }) {
   const authContext = useContext(AuthContext)
-  const t = useTranslation()
+  const { t } = useLingui()
 
   const { data } = useQuery<PinnedStickersData>(viewerPinnedStickersQuery, {
     skip:
@@ -73,12 +77,7 @@ export function usePinnedStickers(options?: { skip?: boolean }) {
       : [...pinnedStickers, sticker]
 
     if (next.length > MAX_PINNED_STICKERS) {
-      toast(
-        t(
-          `固定できるスタンプは ${MAX_PINNED_STICKERS} 個までです`,
-          `You can pin up to ${MAX_PINNED_STICKERS} stickers`,
-        ),
-      )
+      toast(t`固定できるスタンプは ${MAX_PINNED_STICKERS} 個までです`)
       return
     }
 
@@ -108,10 +107,7 @@ export function usePinnedStickers(options?: { skip?: boolean }) {
     } catch (error) {
       toast(
         getApolloErrorMessage(error) ??
-          t(
-            "スタンプの固定に失敗しました。しばらくしてから再度お試しください。",
-            "Failed to pin the sticker. Please try again later.",
-          ),
+          t`スタンプの固定に失敗しました。しばらくしてから再度お試しください。`,
       )
     }
   }

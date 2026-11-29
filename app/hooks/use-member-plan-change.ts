@@ -1,3 +1,4 @@
+import { useLingui } from "@lingui/react/macro"
 import { useContext, useEffect, useState } from "react"
 import { toast } from "sonner"
 import { AuthContext } from "~/contexts/auth-context"
@@ -37,6 +38,7 @@ const PLAN_NAMES: Record<MemberPassType, [string, string]> = {
  */
 export function useMemberPlanChange(currentPassType: string | null) {
   const t = useTranslation()
+  const { t: tl } = useLingui()
 
   const [preview, setPreview] = useState<PlanChangePreview | null>(null)
   const [loading, setLoading] = useState<"preview" | "commit" | null>(null)
@@ -66,12 +68,7 @@ export function useMemberPlanChange(currentPassType: string | null) {
       trackGrowthEvent(`member_change_preview_${passType}`, source)
       setPreview({ ...json.data, passType })
     } catch (_error) {
-      toast(
-        t(
-          "プラン変更の内容を確かめられませんでした。",
-          "We couldn't load the details of the plan change.",
-        ),
-      )
+      toast(tl`プラン変更の内容を確かめられませんでした。`)
     } finally {
       setLoading(null)
     }
@@ -114,20 +111,12 @@ export function useMemberPlanChange(currentPassType: string | null) {
       trackGrowthEvent(`member_change_done_${preview.passType}`, source)
       if (json.data.requiresAction) {
         if (json.data.paymentPageUrl) {
-          toast(
-            t(
-              "カードの追加認証が必要です。決済画面へ移動します。",
-              "Your card needs extra verification. Taking you to the payment page.",
-            ),
-          )
+          toast(tl`カードの追加認証が必要です。決済画面へ移動します。`)
           window.location.href = json.data.paymentPageUrl
           return
         }
         toast(
-          t(
-            "カードの追加認証が必要ですが、決済画面を開けませんでした。プランのページからもう一度お試しください。",
-            "Your card needs extra verification, but we couldn't open the payment page. Please try again from the plans page.",
-          ),
+          tl`カードの追加認証が必要ですが、決済画面を開けませんでした。プランのページからもう一度お試しください。`,
         )
         return
       }
@@ -140,7 +129,7 @@ export function useMemberPlanChange(currentPassType: string | null) {
       )
       setTimeout(() => window.location.reload(), 1200)
     } catch (_error) {
-      toast(t("プラン変更に失敗しました。", "We couldn't change your plan."))
+      toast(tl`プラン変更に失敗しました。`)
     } finally {
       setLoading(null)
     }

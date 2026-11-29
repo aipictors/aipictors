@@ -1,3 +1,4 @@
+import { useLingui } from "@lingui/react/macro"
 import { useLocation } from "@remix-run/react"
 import { useEffect, useState } from "react"
 import { AppStatusPageShell } from "~/components/app/app-status-page-shell"
@@ -33,8 +34,9 @@ type Props = Readonly<{
  * エラー時に .data URL を検知してリダイレクトする。
  * エラーの詳細は画面に出さず、コンソールにだけ残す
  */
-export function AppErrorPage (props: Props): React.ReactNode {
+export function AppErrorPage(props: Props): React.ReactNode {
   const t = useTranslation()
+  const { t: tl } = useLingui()
   const { pathname } = useLocation()
   const prefix = getPathLocale(pathname) === "en" ? "/en" : ""
 
@@ -73,9 +75,7 @@ export function AppErrorPage (props: Props): React.ReactNode {
     message.includes(".data")
   ) {
     // 正規表現でエラー内の URL を抽出
-    const match = message.match(
-      /https:\/\/www\.aipictors\.com\/[^\s]+\.data/,
-    )
+    const match = message.match(/https:\/\/www\.aipictors\.com\/[^\s]+\.data/)
     if (match) {
       const originalUrl = match[0]
       const redirectUrl = originalUrl.replace(/\.data$/, "") // .data を取り除く
@@ -91,10 +91,7 @@ export function AppErrorPage (props: Props): React.ReactNode {
         standalone={props.standalone}
       >
         <p className="text-center text-sm">
-          {t(
-            "少し混み合っています。自動で読み込み直しています…",
-            "We're a little busy right now. Reloading automatically…",
-          )}
+          {tl`少し混み合っています。自動で読み込み直しています…`}
         </p>
       </AppStatusPageShell>
     )
@@ -113,7 +110,7 @@ export function AppErrorPage (props: Props): React.ReactNode {
       />
       <div className="flex flex-col items-center gap-3 text-center">
         <h1 className="font-bold text-xl md:text-2xl">
-          {t("うまく表示できませんでした", "Something went wrong")}
+          {tl`うまく表示できませんでした`}
         </h1>
         <p
           className="max-w-md rounded-2xl bg-muted px-4 py-3 text-left text-sm leading-relaxed"
@@ -130,20 +127,17 @@ export function AppErrorPage (props: Props): React.ReactNode {
             window.location.reload()
           }}
         >
-          {t("もう一度読み込む", "Reload")}
+          {tl({ message: `もう一度読み込む`, context: "Reload" })}
         </button>
         <a
           href={prefix || "/"}
           className="inline-flex min-h-11 items-center justify-center rounded-full border px-8 font-medium text-sm transition-colors hover:bg-accent"
         >
-          {t("トップページへ戻る", "Back to the top page")}
+          {tl`トップページへ戻る`}
         </a>
       </div>
       <p className="text-muted-foreground text-xs">
-        {t(
-          `エラーコード ${props.status}。何度も続くときは少し時間をおいてください。`,
-          `Error code ${props.status}. If this keeps happening, please try again later.`,
-        )}
+        {tl`エラーコード ${props.status}。何度も続くときは少し時間をおいてください。`}
       </p>
     </AppStatusPageShell>
   )

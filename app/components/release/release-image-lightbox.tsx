@@ -1,7 +1,7 @@
+import { useLingui } from "@lingui/react/macro"
 import { ChevronLeft, ChevronRight, XIcon } from "lucide-react"
 import { useCallback, useEffect, useState } from "react"
 import { createPortal } from "react-dom"
-import { useTranslation } from "~/hooks/use-translation"
 import { cn } from "~/lib/utils"
 
 type Image = { src: string; alt: string }
@@ -20,7 +20,7 @@ type Props = {
  * - 画像を押すと横幅いっぱいに広げる（縦長の 4 コマなどは画面に収めると文字が小さいので、スクロールして読める）
  */
 export function ReleaseImageLightbox(props: Props) {
-  const t = useTranslation()
+  const { t } = useLingui()
   const { images, index, onChangeIndex } = props
   const [touchStartX, setTouchStartX] = useState<number | null>(null)
   const [isZoomed, setIsZoomed] = useState(false)
@@ -66,7 +66,7 @@ export function ReleaseImageLightbox(props: Props) {
     <div
       role="dialog"
       aria-modal="true"
-      aria-label={t("画像の拡大表示", "Enlarged image")}
+      aria-label={t`画像の拡大表示`}
       className={cn(
         "fade-in-0 fixed inset-0 z-[200] flex animate-in justify-center overflow-auto overscroll-contain bg-black/90 backdrop-blur-sm duration-200",
         isZoomed ? "items-start" : "items-center",
@@ -101,7 +101,7 @@ export function ReleaseImageLightbox(props: Props) {
       />
       <button
         type="button"
-        aria-label={t("閉じる", "Close")}
+        aria-label={t`閉じる`}
         className="fixed top-3 right-3 flex size-11 items-center justify-center rounded-full bg-white/10 text-white backdrop-blur transition-colors hover:bg-white/25"
         onClick={() => onChangeIndex(null)}
       >
@@ -111,7 +111,7 @@ export function ReleaseImageLightbox(props: Props) {
         <>
           <button
             type="button"
-            aria-label={t("前の画像", "Previous image")}
+            aria-label={t`前の画像`}
             className="-translate-y-1/2 fixed top-1/2 left-2 flex size-11 items-center justify-center rounded-full bg-white/10 text-white backdrop-blur transition-colors hover:bg-white/25 md:left-4"
             onClick={(event) => {
               event.stopPropagation()
@@ -122,7 +122,7 @@ export function ReleaseImageLightbox(props: Props) {
           </button>
           <button
             type="button"
-            aria-label={t("次の画像", "Next image")}
+            aria-label={t`次の画像`}
             className="-translate-y-1/2 fixed top-1/2 right-2 flex size-11 items-center justify-center rounded-full bg-white/10 text-white backdrop-blur transition-colors hover:bg-white/25 md:right-4"
             onClick={(event) => {
               event.stopPropagation()

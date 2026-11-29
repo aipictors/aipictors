@@ -1,3 +1,4 @@
+import { useLingui } from "@lingui/react/macro"
 import {
   ArmchairIcon,
   ChevronDownIcon,
@@ -276,6 +277,7 @@ const mergeMessages = (
  */
 export default function PictorRunOverlay(props: Props): React.ReactNode {
   const t = useTranslation()
+  const { t: tl } = useLingui()
   const auth = useContext(AuthContext)
   // 開発中だけ: ログインできない確認用のブラウザで、ログイン中の見た目を確かめるための仮の利用者
   const debugViewer =
@@ -637,39 +639,27 @@ export default function PictorRunOverlay(props: Props): React.ReactNode {
       const board = boards[shown] ?? boards[1 - shown]
       if (board) gameRef.current?.setRankingBoard(...board)
     }
-    const week = t("🏆 今週のランキング", "🏆 This week's ranking")
-    const total = t("👑 累計ランキング", "👑 Total ranking")
+    const week = tl`🏆 今週のランキング`
+    const total = tl`👑 累計ランキング`
     fetchPictorRunRanking("week")
       .then((ranking) => {
         if (cancelled) return
         gameRef.current?.setMarkers(
           toMarkers(ranking.items, viewerIdRef.current),
         )
-        boards[0] = [
-          week,
-          t("まだ記録がありません", "No records yet"),
-          toRows(ranking.items),
-        ]
+        boards[0] = [week, tl`まだ記録がありません`, toRows(ranking.items)]
         showBoard()
       })
       .catch(() => {
         // 看板が立たなくても遊べる
         if (cancelled) return
-        boards[0] = [
-          week,
-          t("いまは読み込めません", "Could not load right now"),
-          [],
-        ]
+        boards[0] = [week, tl`いまは読み込めません`, []]
         showBoard()
       })
     fetchPictorRunRanking("total")
       .then((ranking) => {
         if (cancelled) return
-        boards[1] = [
-          total,
-          t("まだ記録がありません", "No records yet"),
-          toRows(ranking.items),
-        ]
+        boards[1] = [total, tl`まだ記録がありません`, toRows(ranking.items)]
         showBoard()
       })
       .catch(() => {})
@@ -710,7 +700,7 @@ export default function PictorRunOverlay(props: Props): React.ReactNode {
             // 走っている人は、薄い姿に「走行中」の札を付けて出す
             status:
               peer.mode === "run"
-                ? t("🏃 走行中", "🏃 Running")
+                ? tl`🏃 走行中`
                 : toStatusTextRef.current(peer.st),
           })),
         )
@@ -764,7 +754,7 @@ export default function PictorRunOverlay(props: Props): React.ReactNode {
           name: peer.name,
           icon: toSignIconUrl(peer.icon),
           text,
-          where: peer.mode === "run" ? `${peer.d}m` : t("ロビー", "Lobby"),
+          where: peer.mode === "run" ? `${peer.d}m` : tl`ロビー`,
         })
       },
     })
@@ -1013,7 +1003,7 @@ export default function PictorRunOverlay(props: Props): React.ReactNode {
     setIsStampTrayOpen(false)
     if (lobbyRef.current?.stamp(index, distanceRef.current) === false) return
     pushToast({
-      name: viewerName ?? t("あなた", "You"),
+      name: viewerName ?? tl`あなた`,
       icon: null,
       text,
       where: `${distanceRef.current}m`,
@@ -1087,15 +1077,13 @@ export default function PictorRunOverlay(props: Props): React.ReactNode {
       ) : (
         <SmileIcon aria-hidden="true" className="size-4" />
       )}
-      {isTrayOpen
-        ? t("しまう", "Hide")
-        : t("スタンプ・うごき", "Stamps & motions")}
+      {isTrayOpen ? tl`しまう` : tl`スタンプ・うごき`}
     </button>
   )
   /** おどる・すわる などの動き（もう一度押すとやめる） */
   const lobbyEmotes = (
     <ul
-      aria-label={t("動き", "Motions")}
+      aria-label={tl`動き`}
       className="pointer-events-auto grid w-full max-w-sm grid-cols-4 gap-1 md:flex md:w-auto md:max-w-none md:justify-center md:gap-2"
     >
       {PICTOR_RUN_LOBBY_EMOTES.map((item) => {
@@ -1121,9 +1109,7 @@ export default function PictorRunOverlay(props: Props): React.ReactNode {
               <span aria-hidden="true" className="text-xs md:text-base">
                 {item.icon}
               </span>
-              <span>
-                {isOn && isSit ? t("立つ", "Stand") : t(item.ja, item.en)}
-              </span>
+              <span>{isOn && isSit ? tl`立つ` : t(item.ja, item.en)}</span>
             </button>
           </li>
         )
@@ -1133,7 +1119,7 @@ export default function PictorRunOverlay(props: Props): React.ReactNode {
   /** 押すだけで出せる、あいさつのスタンプ */
   const lobbyStamps = (
     <ul
-      aria-label={t("あいさつのスタンプ", "Greeting stamps")}
+      aria-label={tl`あいさつのスタンプ`}
       className="pointer-events-auto grid w-full max-w-sm grid-cols-4 gap-1 md:flex md:w-auto md:max-w-none md:flex-wrap md:justify-center md:gap-2"
     >
       {PICTOR_RUN_LOBBY_STAMPS.map((stamp, index) => (
@@ -1172,9 +1158,9 @@ export default function PictorRunOverlay(props: Props): React.ReactNode {
       className="pointer-events-auto flex h-9 cursor-pointer items-center gap-1.5 rounded-full bg-white/85 px-4 font-bold text-slate-700 text-xs shadow-sm transition-colors hover:bg-white"
     >
       <ArmchairIcon aria-hidden="true" className="size-4" />
-      {t("ロビーへ", "Go to lobby")}
+      {tl({ message: `ロビーへ`, context: "Go to lobby" })}
       <span className="rounded-full bg-slate-900/10 px-1.5 tabular-nums">
-        {t(`${crowd.lobby}人`, `${crowd.lobby}`)}
+        {tl`${crowd.lobby}人`}
       </span>
     </button>
   )
@@ -1289,9 +1275,7 @@ export default function PictorRunOverlay(props: Props): React.ReactNode {
       )}
     >
       <ZapIcon aria-hidden="true" className="size-4" />
-      {lite
-        ? t("軽量モード: オン", "Lite mode: on")
-        : t("軽量モード: オフ", "Lite mode: off")}
+      {lite ? tl`軽量モード: オン` : tl`軽量モード: オフ`}
     </button>
   )
   // 音が出ていない間は、大きく目立たせる
@@ -1315,9 +1299,7 @@ export default function PictorRunOverlay(props: Props): React.ReactNode {
       ) : (
         <Volume2Icon aria-hidden="true" className="size-4" />
       )}
-      {sound.muted
-        ? t("音を出す（BGM・効果音）", "Turn sound on")
-        : t("音: オン", "Sound: on")}
+      {sound.muted ? tl`音を出す（BGM・効果音）` : tl`音: オン`}
     </button>
   )
   const isPlaying = phase === "running" || phase === "paused"
@@ -1336,7 +1318,7 @@ export default function PictorRunOverlay(props: Props): React.ReactNode {
   const heartsBadge = (
     <span
       role="img"
-      aria-label={t(`ハート ${hearts}`, `${hearts} hearts`)}
+      aria-label={tl`ハート ${hearts}`}
       className="flex h-10 items-center gap-0.5 rounded-full bg-white/85 px-3 shadow-sm md:h-11"
     >
       {[0, 1, 2].map((index) => (
@@ -1354,18 +1336,18 @@ export default function PictorRunOverlay(props: Props): React.ReactNode {
     </span>
   )
   const sliders: { key: "bgm" | "sfx"; label: string }[] = [
-    { key: "bgm", label: t("BGM", "Music") },
-    { key: "sfx", label: t("効果音", "Sound effects") },
+    { key: "bgm", label: tl`BGM` },
+    { key: "sfx", label: tl`効果音` },
   ]
   const tabs: { value: Panel; label: string; icon: React.ReactNode }[] = [
     {
       value: "chat",
-      label: t("チャット", "Chat"),
+      label: tl`チャット`,
       icon: <MessageCircleIcon aria-hidden="true" className="size-4" />,
     },
     {
       value: "ranking",
-      label: t("ランキング", "Ranking"),
+      label: tl({ message: `ランキング`, context: "Ranking" }),
       icon: <TrophyIcon aria-hidden="true" className="size-4" />,
     },
   ]
@@ -1374,7 +1356,7 @@ export default function PictorRunOverlay(props: Props): React.ReactNode {
     <div
       role="dialog"
       aria-modal="true"
-      aria-label={t("ぴくたーちゃんラン", "Pictor-chan Run")}
+      aria-label={tl`ぴくたーちゃんラン`}
       className="fixed inset-0 z-[80] flex select-none overflow-hidden text-slate-800"
       style={{
         background:
@@ -1437,10 +1419,7 @@ export default function PictorRunOverlay(props: Props): React.ReactNode {
                   )}
                 </span>
                 <span className="shrink-0 text-slate-500 tabular-nums">
-                  {t(
-                    `あと ${Math.max(1, Math.ceil((1 - progress) * PICTOR_RUN_STAGE_LENGTH))}m`,
-                    `${Math.max(1, Math.ceil((1 - progress) * PICTOR_RUN_STAGE_LENGTH))}m left`,
-                  )}
+                  {tl`あと ${Math.max(1, Math.ceil((1 - progress) * PICTOR_RUN_STAGE_LENGTH))}m`}
                 </span>
               </p>
               <div className="mt-1 h-1.5 overflow-hidden rounded-full bg-slate-200">
@@ -1450,7 +1429,7 @@ export default function PictorRunOverlay(props: Props): React.ReactNode {
                 />
               </div>
               <p className="mt-1 flex items-baseline justify-between font-bold text-[11px] text-slate-500 md:text-xs">
-                <span>{t("スピード", "Speed")}</span>
+                <span>{tl`スピード`}</span>
                 <span className="font-black text-slate-800 text-sm tabular-nums md:text-base">
                   {kmh.toFixed(1)}
                   <span className="ml-0.5 font-bold text-[10px] text-slate-500 md:text-xs">
@@ -1464,7 +1443,7 @@ export default function PictorRunOverlay(props: Props): React.ReactNode {
             <div className="flex items-center gap-1.5 font-black text-xs tabular-nums md:text-sm">
               {items.guard && (
                 <span className="rounded-full bg-sky-500 px-3 py-1 text-white shadow-sm">
-                  🛡️ {t("ガード", "Guard")}
+                  🛡️ {tl`ガード`}
                 </span>
               )}
               {items.magnet > 0 && (
@@ -1508,11 +1487,7 @@ export default function PictorRunOverlay(props: Props): React.ReactNode {
             <button
               type="button"
               onClick={phase === "running" ? pause : resume}
-              aria-label={
-                phase === "running"
-                  ? t("一時停止", "Pause")
-                  : t("再開", "Resume")
-              }
+              aria-label={phase === "running" ? tl`一時停止` : tl`再開`}
               className={HUD_BUTTON}
             >
               {phase === "running" ? (
@@ -1528,7 +1503,7 @@ export default function PictorRunOverlay(props: Props): React.ReactNode {
               event.currentTarget.blur()
               toggleSettings()
             }}
-            aria-label={t("音量と設定", "Sound and settings")}
+            aria-label={tl`音量と設定`}
             aria-expanded={isSettingsOpen}
             className={cn(
               HUD_BUTTON,
@@ -1550,7 +1525,7 @@ export default function PictorRunOverlay(props: Props): React.ReactNode {
                 <button
                   type="button"
                   onClick={() => changePanel("ranking")}
-                  aria-label={t("ランキング", "Ranking")}
+                  aria-label={tl({ message: `ランキング`, context: "Ranking" })}
                   className={HUD_BUTTON}
                 >
                   <TrophyIcon aria-hidden="true" className="size-5" />
@@ -1559,7 +1534,7 @@ export default function PictorRunOverlay(props: Props): React.ReactNode {
               <button
                 type="button"
                 onClick={() => changePanel("chat")}
-                aria-label={t("チャット", "Chat")}
+                aria-label={tl`チャット`}
                 className={cn(HUD_BUTTON, "relative")}
               >
                 <MessageCircleIcon aria-hidden="true" className="size-5" />
@@ -1574,7 +1549,7 @@ export default function PictorRunOverlay(props: Props): React.ReactNode {
           <button
             type="button"
             onClick={onClose}
-            aria-label={t("とじる", "Close")}
+            aria-label={tl`とじる`}
             className={HUD_BUTTON}
           >
             <XIcon aria-hidden="true" className="size-5" />
@@ -1585,13 +1560,13 @@ export default function PictorRunOverlay(props: Props): React.ReactNode {
           <>
             <button
               type="button"
-              aria-label={t("設定をとじる", "Close settings")}
+              aria-label={tl`設定をとじる`}
               onClick={() => setIsSettingsOpen(false)}
               className="absolute inset-0 z-10 cursor-default"
             />
             <div className="fade-in slide-in-from-top-2 absolute top-[calc(max(0.75rem,env(safe-area-inset-top))+3.25rem)] right-3 z-20 flex w-72 max-w-[calc(100%-1.5rem)] animate-in flex-col gap-3 rounded-3xl bg-white/95 p-4 shadow-xl duration-200">
               <div className="flex items-center justify-between">
-                <p className="font-black text-sm">{t("サウンド", "Sound")}</p>
+                <p className="font-black text-sm">{tl`サウンド`}</p>
                 <button
                   type="button"
                   role="switch"
@@ -1609,7 +1584,7 @@ export default function PictorRunOverlay(props: Props): React.ReactNode {
                   ) : (
                     <Volume2Icon aria-hidden="true" className="size-4" />
                   )}
-                  {sound.muted ? t("ミュート中", "Muted") : t("オン", "On")}
+                  {sound.muted ? tl`ミュート中` : tl`オン`}
                 </button>
               </div>
               {sliders.map((slider) => (
@@ -1647,19 +1622,11 @@ export default function PictorRunOverlay(props: Props): React.ReactNode {
               ))}
               <div className="flex items-center justify-between border-t pt-3">
                 <div>
-                  <p className="font-black text-sm">
-                    {t("軽量モード", "Lite mode")}
-                  </p>
+                  <p className="font-black text-sm">{tl`軽量モード`}</p>
                   <p className="text-[11px] text-slate-500">
                     {isPlaying
-                      ? t(
-                          "走っている間は切り替えられません",
-                          "Can't be changed during a run",
-                        )
-                      : t(
-                          "影や細かい演出を減らして軽くします",
-                          "Fewer shadows and effects",
-                        )}
+                      ? tl`走っている間は切り替えられません`
+                      : tl`影や細かい演出を減らして軽くします`}
                   </p>
                 </div>
                 <button
@@ -1676,15 +1643,12 @@ export default function PictorRunOverlay(props: Props): React.ReactNode {
                   )}
                 >
                   <ZapIcon aria-hidden="true" className="size-4" />
-                  {lite ? t("オン", "On") : t("オフ", "Off")}
+                  {lite ? tl`オン` : tl`オフ`}
                 </button>
               </div>
               {isDesktop && (
                 <p className="border-t pt-3 text-[11px] text-slate-500 leading-relaxed">
-                  {t(
-                    "スペース / ↑ / クリック: ジャンプ ・ P: 一時停止 ・ M: ミュート ・ Esc: とじる",
-                    "Space / ↑ / click: jump · P: pause · M: mute · Esc: close",
-                  )}
+                  {tl`スペース / ↑ / クリック: ジャンプ ・ P: 一時停止 ・ M: ミュート ・ Esc: とじる`}
                 </p>
               )}
             </div>
@@ -1695,49 +1659,37 @@ export default function PictorRunOverlay(props: Props): React.ReactNode {
           <div className="pointer-events-none absolute inset-x-0 top-1/3 flex justify-center">
             <p className="flex items-center gap-3 rounded-full bg-white/90 px-6 py-3 font-bold shadow-sm">
               <span className="size-5 animate-spin rounded-full border-[3px] border-sky-200 border-t-sky-500" />
-              {t("よみこみ中…", "Loading…")}
+              {tl`よみこみ中…`}
             </p>
           </div>
         )}
 
         {phase === "failed" && (
           <p className="absolute inset-x-0 top-1/3 px-6 text-center font-bold">
-            {t(
-              "ごめんなさい、この端末ではゲームを表示できませんでした。",
-              "Sorry, the game could not be displayed on this device.",
-            )}
+            {tl`ごめんなさい、この端末ではゲームを表示できませんでした。`}
           </p>
         )}
 
         {phase === "ready" && (
           <div className="pointer-events-none absolute inset-x-0 top-[16%] flex flex-col items-center gap-2 px-6 text-center">
             <p className="font-black text-3xl text-white drop-shadow-[0_2px_0_rgba(29,47,143,0.55)] md:text-5xl">
-              {t("ぴくたーちゃんラン", "Pictor-chan Run")}
+              {tl`ぴくたーちゃんラン`}
             </p>
             <p className="animate-pulse rounded-full bg-white/90 px-6 py-2.5 font-black text-base shadow-sm md:text-lg">
               {isDesktop
-                ? t(
-                    "スペースキー / クリックでスタート",
-                    "Space / click to start",
-                  )
-                : t("タップでスタート", "Tap to start")}
+                ? tl`スペースキー / クリックでスタート`
+                : tl`タップでスタート`}
             </p>
             <p className="rounded-full bg-white/70 px-4 py-1 font-bold text-xs md:text-sm">
-              {t(
-                "ジャンプでよけよう。空中でもう 1 回押すと 2 段ジャンプ！ ハートは 3 つ、🛡️🧲⭐❤️ のアイテムも出るよ",
-                "Jump to dodge. Press again in mid-air for a double jump! You have 3 hearts. Grab 🛡️🧲⭐❤️ items",
-              )}
+              {tl`ジャンプでよけよう。空中でもう 1 回押すと 2 段ジャンプ！ ハートは 3 つ、🛡️🧲⭐❤️ のアイテムも出るよ`}
             </p>
             {best > 0 && (
               <p className="font-bold text-sm text-white drop-shadow-[0_1px_0_rgba(29,47,143,0.6)]">
-                {t(`じこベスト ${best} m`, `Best ${best} m`)}
+                {tl`じこベスト ${best} m`}
               </p>
             )}
             <p className="rounded-full bg-white/70 px-4 py-1 font-bold text-xs md:text-sm">
-              {t(
-                `ステージは全 ${PICTOR_RUN_STAGES.length} 種類 ・ ${Math.min(bestStage, PICTOR_RUN_STAGES.length)} 種類まで到達`,
-                `${PICTOR_RUN_STAGES.length} stages · reached ${Math.min(bestStage, PICTOR_RUN_STAGES.length)}`,
-              )}
+              {tl`ステージは全 ${PICTOR_RUN_STAGES.length} 種類 ・ ${Math.min(bestStage, PICTOR_RUN_STAGES.length)} 種類まで到達`}
             </p>
             <div className="flex flex-col items-center gap-3">
               {sound.muted && soundButton}
@@ -1770,16 +1722,12 @@ export default function PictorRunOverlay(props: Props): React.ReactNode {
                 </p>
               ))}
               <p className="rounded-full bg-white/80 px-2.5 py-1 font-black text-slate-800 text-xs shadow-sm">
-                ☕ {t(`ロビー ${crowd.lobby}人`, `${crowd.lobby} in the lobby`)}
+                ☕ {tl`ロビー ${crowd.lobby}人`}
               </p>
               {runners.length > 0 && (
                 <div className="flex max-w-full items-center gap-1.5 rounded-full bg-white/80 py-1 pr-3 pl-2.5 text-slate-800 text-xs shadow-sm">
                   <span className="shrink-0 font-black">
-                    🏃{" "}
-                    {t(
-                      `いまプレイ中 ${runners.length}人`,
-                      `${runners.length} playing now`,
-                    )}
+                    🏃 {tl`いまプレイ中 ${runners.length}人`}
                   </span>
                   {runners.slice(0, isDesktop ? 4 : 2).map((runner) => (
                     <span
@@ -1802,7 +1750,7 @@ export default function PictorRunOverlay(props: Props): React.ReactNode {
             <div className="absolute right-3 bottom-[max(0.75rem,env(safe-area-inset-bottom))] flex flex-col items-end gap-2">
               {isStampTrayOpen && (
                 <ul
-                  aria-label={t("あいさつのスタンプ", "Greeting stamps")}
+                  aria-label={tl`あいさつのスタンプ`}
                   className="fade-in zoom-in-95 grid animate-in grid-cols-2 gap-1 rounded-3xl bg-white/90 p-1.5 shadow-lg duration-150"
                 >
                   {PICTOR_RUN_LOBBY_STAMPS.map((stamp, index) => (
@@ -1831,7 +1779,7 @@ export default function PictorRunOverlay(props: Props): React.ReactNode {
               )}
               <button
                 type="button"
-                aria-label={t("スタンプを送る", "Send a stamp")}
+                aria-label={tl`スタンプを送る`}
                 aria-expanded={isStampTrayOpen}
                 onClick={(event) => {
                   event.currentTarget.blur()
@@ -1847,7 +1795,7 @@ export default function PictorRunOverlay(props: Props): React.ReactNode {
                 <span aria-hidden="true" className="text-base">
                   👋
                 </span>
-                {t("あいさつ", "Greet")}
+                {tl`あいさつ`}
               </button>
             </div>
           </>
@@ -1859,16 +1807,8 @@ export default function PictorRunOverlay(props: Props): React.ReactNode {
             <button
               type="button"
               aria-pressed={isLobbyUiHidden}
-              aria-label={
-                isLobbyUiHidden
-                  ? t("表示を戻す", "Show the UI")
-                  : t("表示を隠す", "Hide the UI")
-              }
-              title={
-                isLobbyUiHidden
-                  ? t("表示を戻す", "Show the UI")
-                  : t("表示を隠す", "Hide the UI")
-              }
+              aria-label={isLobbyUiHidden ? tl`表示を戻す` : tl`表示を隠す`}
+              title={isLobbyUiHidden ? tl`表示を戻す` : tl`表示を隠す`}
               onClick={(event) => {
                 event.currentTarget.blur()
                 setIsLobbyUiHidden(!isLobbyUiHidden)
@@ -1914,12 +1854,9 @@ export default function PictorRunOverlay(props: Props): React.ReactNode {
               )}
             >
               <p className="rounded-full bg-slate-900/60 px-4 py-1.5 font-black text-sm text-white md:text-base">
-                ☕ {t("ロビー", "Lobby")}
+                ☕ {tl`ロビー`}
                 <span className="ml-2 font-bold text-xs md:text-sm">
-                  {t(
-                    `ここに ${crowd.lobby + 1} 人 ・ プレイ中 ${crowd.playing} 人`,
-                    `${crowd.lobby + 1} here · ${crowd.playing} playing`,
-                  )}
+                  {tl`ここに ${crowd.lobby + 1} 人 ・ プレイ中 ${crowd.playing} 人`}
                 </span>
               </p>
               <div className="flex max-w-full items-center gap-1.5">
@@ -1937,8 +1874,7 @@ export default function PictorRunOverlay(props: Props): React.ReactNode {
                 >
                   <TagIcon aria-hidden="true" className="size-3.5 shrink-0" />
                   <span className="truncate">
-                    {toStatusText(status) ??
-                      t("ステータスを付ける", "Set a status")}
+                    {toStatusText(status) ?? tl`ステータスを付ける`}
                   </span>
                 </button>
                 <button
@@ -1950,7 +1886,7 @@ export default function PictorRunOverlay(props: Props): React.ReactNode {
                   className="pointer-events-auto flex h-8 shrink-0 cursor-pointer items-center gap-1.5 rounded-full bg-white/90 px-3.5 font-bold text-slate-800 text-xs shadow-sm hover:bg-white"
                 >
                   <ShirtIcon aria-hidden="true" className="size-3.5" />
-                  {t("きせかえ", "Wardrobe")}
+                  {tl`きせかえ`}
                   <span className="text-amber-600 tabular-nums">
                     ● {wardrobe.coins}
                   </span>
@@ -1959,10 +1895,7 @@ export default function PictorRunOverlay(props: Props): React.ReactNode {
               {isStatusOpen && (
                 <div className="fade-in slide-in-from-top-2 pointer-events-auto w-80 max-w-full animate-in space-y-3 rounded-3xl bg-white/95 p-4 text-left shadow-xl duration-200">
                   <p className="font-black text-sm">
-                    {t(
-                      "名前の上に出すステータス",
-                      "Status shown above your name",
-                    )}
+                    {tl`名前の上に出すステータス`}
                   </p>
                   <ul className="grid grid-cols-2 gap-1.5">
                     {PICTOR_RUN_LOBBY_STATUSES.map((item, index) => (
@@ -2001,29 +1934,20 @@ export default function PictorRunOverlay(props: Props): React.ReactNode {
                         value={statusDraft}
                         onChange={(event) => setStatusDraft(event.target.value)}
                         maxLength={PICTOR_RUN_LOBBY_STATUS_MAX_LENGTH}
-                        placeholder={t(
-                          "自分で書く（16 文字まで）",
-                          "Write your own (16 chars)",
-                        )}
-                        aria-label={t(
-                          "ステータスを自分で書く",
-                          "Write your own status",
-                        )}
+                        placeholder={tl`自分で書く（16 文字まで）`}
+                        aria-label={tl`ステータスを自分で書く`}
                         className="h-9 min-w-0 flex-1 select-text rounded-full border border-slate-300 bg-white px-3 text-sm outline-none focus:border-clear-bright-blue"
                       />
                       <button
                         type="submit"
                         className="h-9 shrink-0 cursor-pointer rounded-full bg-slate-900 px-4 font-bold text-white text-xs hover:opacity-85"
                       >
-                        {t("決定", "Set")}
+                        {tl({ message: `決定`, context: "Set" })}
                       </button>
                     </form>
                   ) : (
                     <p className="text-slate-500 text-xs">
-                      {t(
-                        "ログインすると、自分で書いたステータスも出せます",
-                        "Log in to write your own status",
-                      )}
+                      {tl`ログインすると、自分で書いたステータスも出せます`}
                     </p>
                   )}
                   <div className="flex justify-between">
@@ -2033,14 +1957,14 @@ export default function PictorRunOverlay(props: Props): React.ReactNode {
                       disabled={status === null}
                       className="h-8 cursor-pointer rounded-full px-3 font-bold text-rose-600 text-xs hover:bg-rose-50 disabled:cursor-default disabled:opacity-40"
                     >
-                      {t("ステータスを消す", "Clear status")}
+                      {tl`ステータスを消す`}
                     </button>
                     <button
                       type="button"
                       onClick={() => setIsStatusOpen(false)}
                       className="h-8 cursor-pointer rounded-full px-3 font-bold text-slate-600 text-xs hover:bg-slate-100"
                     >
-                      {t("とじる", "Close")}
+                      {tl`とじる`}
                     </button>
                   </div>
                 </div>
@@ -2057,12 +1981,12 @@ export default function PictorRunOverlay(props: Props): React.ReactNode {
                   className="zoom-in-95 pointer-events-auto h-12 animate-in cursor-pointer rounded-full bg-clear-bright-blue px-7 font-black text-base text-white shadow-lg ring-4 ring-white/70 duration-150 hover:opacity-90"
                 >
                   {lobbyNear === "start"
-                    ? t("🏃 ここから走る", "🏃 Start running")
+                    ? tl`🏃 ここから走る`
                     : lobbyNear === "ranking"
-                      ? t("🏆 ランキングを見る", "🏆 View ranking")
+                      ? tl`🏆 ランキングを見る`
                       : lobbyNear === "shop"
-                        ? t("👗 きせかえをひらく", "👗 Open the wardrobe")
-                        : t("💬 チャットをひらく", "💬 Open chat")}
+                        ? tl`👗 きせかえをひらく`
+                        : tl`💬 チャットをひらく`}
                 </button>
               )}
               {/* スマホでは、スタンプをスティックの上に並べる */}
@@ -2072,7 +1996,7 @@ export default function PictorRunOverlay(props: Props): React.ReactNode {
               <div className="flex w-full items-end justify-between gap-3 px-1">
                 <div
                   role="application"
-                  aria-label={t("動かすスティック", "Move stick")}
+                  aria-label={tl`動かすスティック`}
                   onPointerDown={(event) => {
                     event.preventDefault()
                     event.currentTarget.setPointerCapture(event.pointerId)
@@ -2098,16 +2022,13 @@ export default function PictorRunOverlay(props: Props): React.ReactNode {
                     {isTrayOpen && lobbyEmotes}
                     {isTrayOpen && lobbyStamps}
                     <p className="rounded-full bg-white/75 px-4 py-1 text-center font-bold text-xs">
-                      {t(
-                        "WASD・矢印キーで歩く、スペースでジャンプ、看板の前で Enter、1〜8 であいさつ",
-                        "WASD or arrows to walk, Space to jump, Enter at a sign, 1-8 to greet",
-                      )}
+                      {tl`WASD・矢印キーで歩く、スペースでジャンプ、看板の前で Enter、1〜8 であいさつ`}
                     </p>
                   </div>
                 )}
                 <button
                   type="button"
-                  aria-label={t("ジャンプ", "Jump")}
+                  aria-label={tl`ジャンプ`}
                   onPointerDown={(event) => {
                     event.preventDefault()
                     gameRef.current?.jump()
@@ -2125,7 +2046,7 @@ export default function PictorRunOverlay(props: Props): React.ReactNode {
           <div className="absolute inset-0 z-20 flex items-end justify-center md:items-center md:justify-end md:p-6">
             <button
               type="button"
-              aria-label={t("きせかえをとじる", "Close the wardrobe")}
+              aria-label={tl`きせかえをとじる`}
               onClick={() => setIsShopOpen(false)}
               className="absolute inset-0 cursor-default"
             />
@@ -2133,7 +2054,7 @@ export default function PictorRunOverlay(props: Props): React.ReactNode {
               <div className="flex items-center justify-between gap-2">
                 <p className="flex items-center gap-2 font-black text-base">
                   <ShirtIcon aria-hidden="true" className="size-5" />
-                  {t("きせかえ", "Wardrobe")}
+                  {tl`きせかえ`}
                 </p>
                 <p className="rounded-full bg-amber-100 px-3 py-1 font-black text-amber-700 text-sm tabular-nums">
                   ● {wardrobe.coins}
@@ -2141,17 +2062,14 @@ export default function PictorRunOverlay(props: Props): React.ReactNode {
                 <button
                   type="button"
                   onClick={() => setIsShopOpen(false)}
-                  aria-label={t("とじる", "Close")}
+                  aria-label={tl`とじる`}
                   className="flex size-9 cursor-pointer items-center justify-center rounded-full hover:bg-slate-100"
                 >
                   <XIcon aria-hidden="true" className="size-5" />
                 </button>
               </div>
               <p className="text-slate-500 text-xs">
-                {t(
-                  "走って集めたコインがたまります。コインと買ったものは、この端末に保存されます。",
-                  "Coins you collect while running add up. Coins and items are saved on this device.",
-                )}
+                {tl`走って集めたコインがたまります。コインと買ったものは、この端末に保存されます。`}
               </p>
               <div className="flex gap-1">
                 {PICTOR_RUN_WARDROBE_SLOTS.map((item) => (
@@ -2215,9 +2133,7 @@ export default function PictorRunOverlay(props: Props): React.ReactNode {
                               : "bg-clear-bright-blue text-white hover:opacity-90",
                           )}
                         >
-                          {isWorn
-                            ? t("はずす", "Take off")
-                            : t("つける", "Wear")}
+                          {isWorn ? tl`はずす` : tl`つける`}
                         </button>
                       ) : (
                         <button
@@ -2226,10 +2142,7 @@ export default function PictorRunOverlay(props: Props): React.ReactNode {
                           disabled={!canBuy}
                           className="h-8 w-full cursor-pointer rounded-full bg-amber-400 font-black text-slate-900 text-xs tabular-nums hover:bg-amber-300 disabled:cursor-default disabled:bg-slate-100 disabled:text-slate-400"
                         >
-                          ● {item.price}{" "}
-                          {canBuy
-                            ? t("で買う", "Buy")
-                            : t("たりない", "Not enough")}
+                          ● {item.price} {canBuy ? tl`で買う` : tl`たりない`}
                         </button>
                       )}
                     </li>
@@ -2245,17 +2158,15 @@ export default function PictorRunOverlay(props: Props): React.ReactNode {
             <button
               type="button"
               onClick={resume}
-              aria-label={t("再開", "Resume")}
+              aria-label={tl`再開`}
               className="absolute inset-0 cursor-pointer"
             />
             <span className="pointer-events-none relative font-black text-2xl text-white tracking-widest drop-shadow">
-              {t("一時停止中", "PAUSED")}
+              {tl`一時停止中`}
             </span>
             <span className="pointer-events-none relative flex items-center gap-2 rounded-full bg-white/95 px-8 py-3 font-black text-lg shadow-lg">
               <PlayIcon aria-hidden="true" className="size-5" />
-              {isDesktop
-                ? t("クリック / P で再開", "Click / P to resume")
-                : t("タップで再開", "Tap to resume")}
+              {isDesktop ? tl`クリック / P で再開` : tl`タップで再開`}
             </span>
             <button
               type="button"
@@ -2266,16 +2177,13 @@ export default function PictorRunOverlay(props: Props): React.ReactNode {
               className="relative mt-3 flex h-11 cursor-pointer items-center gap-2 rounded-full bg-slate-900/70 px-6 font-bold text-sm text-white ring-1 ring-white/40 hover:bg-slate-900/85"
             >
               <ArmchairIcon aria-hidden="true" className="size-4" />
-              {t("ここでやめてロビーへ", "Stop here and go to the lobby")}
+              {tl`ここでやめてロビーへ`}
               <span className="rounded-full bg-white/20 px-1.5 text-xs tabular-nums">
-                {t(`${crowd.lobby}人`, `${crowd.lobby}`)}
+                {tl`${crowd.lobby}人`}
               </span>
             </button>
             <span className="pointer-events-none relative text-white/85 text-xs">
-              {t(
-                "ここまでの記録とコインは残ります",
-                "Your score and coins so far are kept",
-              )}
+              {tl`ここまでの記録とコインは残ります`}
             </span>
           </div>
         )}
@@ -2295,19 +2203,14 @@ export default function PictorRunOverlay(props: Props): React.ReactNode {
           <div className="absolute inset-x-0 top-[12%] flex justify-center px-6">
             <div className="fade-in zoom-in-95 slide-in-from-bottom-4 flex w-full max-w-xs animate-in flex-col items-center gap-3 rounded-3xl bg-white/95 fill-mode-backwards px-6 py-5 text-center shadow-lg delay-300 duration-300">
               <p className="font-black text-xl">
-                {isNewBest
-                  ? t("じこベスト更新！", "New best!")
-                  : t("ころんじゃった…！", "Oops, I tripped!")}
+                {isNewBest ? tl`じこベスト更新！` : tl`ころんじゃった…！`}
               </p>
               <p className="font-black text-5xl tabular-nums">
                 {score}
                 <span className="ml-1 font-bold text-base">m</span>
               </p>
               <p className="font-medium text-slate-500 text-sm tabular-nums">
-                {t(
-                  `コイン ${coins} まい ・ ベスト ${best} m`,
-                  `${coins} coins · Best ${best} m`,
-                )}
+                {tl`コイン ${coins} まい ・ ベスト ${best} m`}
               </p>
               <p className="font-bold text-slate-600 text-sm">
                 {t(
@@ -2337,7 +2240,7 @@ export default function PictorRunOverlay(props: Props): React.ReactNode {
                   onClick={() => changePanel("ranking")}
                   className="cursor-pointer rounded-full bg-amber-100 px-4 py-1 font-bold text-amber-800 text-sm"
                 >
-                  {t(`🏆 ランキング ${rank} 位`, `🏆 Rank #${rank}`)}
+                  {tl`🏆 ランキング ${rank} 位`}
                 </button>
               )}
               {viewerId === null && (
@@ -2346,12 +2249,9 @@ export default function PictorRunOverlay(props: Props): React.ReactNode {
                     href="/login"
                     className="font-bold text-clear-bright-blue underline"
                   >
-                    {t("ログイン", "Log in")}
+                    {tl`ログイン`}
                   </a>
-                  {t(
-                    "するとランキングに記録が残ります",
-                    " to save your score to the ranking",
-                  )}
+                  {tl`するとランキングに記録が残ります`}
                 </p>
               )}
               <div className="flex w-full gap-2">
@@ -2360,7 +2260,7 @@ export default function PictorRunOverlay(props: Props): React.ReactNode {
                   onClick={retry}
                   className="h-11 flex-1 cursor-pointer rounded-full bg-clear-bright-blue font-bold text-sm text-white transition-opacity hover:opacity-90"
                 >
-                  {t("もう一度", "Play again")}
+                  {tl`もう一度`}
                 </button>
                 <a
                   href={shareUrl}
@@ -2368,7 +2268,7 @@ export default function PictorRunOverlay(props: Props): React.ReactNode {
                   rel="noreferrer"
                   className="flex h-11 flex-1 items-center justify-center rounded-full border bg-white font-bold text-sm transition-colors hover:bg-slate-50"
                 >
-                  {t("X でシェア", "Share on X")}
+                  {tl`X でシェア`}
                 </a>
               </div>
               {lobbyButton}
@@ -2414,7 +2314,7 @@ export default function PictorRunOverlay(props: Props): React.ReactNode {
             <button
               type="button"
               onClick={() => changePanel(null)}
-              aria-label={t("とじる", "Close")}
+              aria-label={tl`とじる`}
               className="flex size-10 shrink-0 cursor-pointer items-center justify-center rounded-full text-slate-500 hover:bg-slate-100"
             >
               <XIcon aria-hidden="true" className="size-5" />

@@ -1,3 +1,4 @@
+import { useLingui } from "@lingui/react/macro"
 import { useQuery } from "@apollo/client/index"
 import { Link } from "~/lib/app/locale-router"
 import { graphql } from "gql.tada"
@@ -18,6 +19,7 @@ type Props = {
  */
 export function UserAchievementShowcase(props: Props) {
   const t = useTranslation()
+  const { t: tl } = useLingui()
 
   const { data } = useQuery(userAchievementShowcaseQuery, {
     variables: { userId: props.userId },
@@ -36,7 +38,7 @@ export function UserAchievementShowcase(props: Props) {
       <Link
         to={`/achievements?user=${props.userId}`}
         className="group inline-flex max-w-full items-center gap-2 rounded-full border bg-card/80 py-1 pr-3 pl-1 transition hover:shadow-md"
-        aria-label={t("実績を見る", "View achievements")}
+        aria-label={tl`実績を見る`}
       >
         <span className="flex h-7 shrink-0 items-center rounded-full bg-gradient-to-r from-pink-500 via-amber-400 to-sky-400 px-2.5 font-black text-white text-xs shadow-sm">
           Lv.{summary.level}
@@ -56,10 +58,7 @@ export function UserAchievementShowcase(props: Props) {
           ))}
         </span>
         <span className="whitespace-nowrap text-muted-foreground text-xs tabular-nums">
-          {t(
-            `実績 ${summary.unlockedCount}`,
-            `${summary.unlockedCount} achievements`,
-          )}
+          {tl`実績 ${summary.unlockedCount}`}
         </span>
       </Link>
       {props.isOwn && (
@@ -67,8 +66,8 @@ export function UserAchievementShowcase(props: Props) {
           type="button"
           onClick={() => setIsSharing(true)}
           className="flex size-8 shrink-0 items-center justify-center rounded-full bg-gradient-to-r from-pink-500 to-violet-600 text-white shadow transition hover:brightness-110 active:scale-95"
-          aria-label={t("実績カードをシェア", "Share achievement card")}
-          title={t("実績カードをシェア", "Share achievement card")}
+          aria-label={tl`実績カードをシェア`}
+          title={tl`実績カードをシェア`}
         >
           <Share2Icon className="size-4" />
         </button>

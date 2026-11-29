@@ -1,4 +1,4 @@
-import { useTranslation } from "~/hooks/use-translation"
+import { useLingui } from "@lingui/react/macro"
 
 type Props = Readonly<{
   /** 言語付きのトップのパス */
@@ -13,8 +13,8 @@ type Props = Readonly<{
  * どこかが壊れていても出せるよう、データの取得も共通レイアウトも使わず、
  * リンクは普通の a（ページごと読み直す）にしている
  */
-export function AppStatusPageShell (props: Props): React.ReactNode {
-  const t = useTranslation()
+export function AppStatusPageShell(props: Props): React.ReactNode {
+  const { t } = useLingui()
 
   if (props.standalone !== true) {
     return (
@@ -45,10 +45,7 @@ export function AppStatusPageShell (props: Props): React.ReactNode {
         {props.children}
       </main>
       <footer className="border-t px-4 py-4 text-center text-muted-foreground text-xs">
-        {t(
-          "Aipictors - AIイラスト・AIフォト投稿サイト",
-          "Aipictors - AI illustration and photo community",
-        )}
+        {t`Aipictors - AIイラスト・AIフォト投稿サイト`}
       </footer>
     </div>
   )

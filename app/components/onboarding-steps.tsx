@@ -1,5 +1,5 @@
+import { useLingui } from "@lingui/react/macro"
 import { CheckIcon } from "lucide-react"
-import { useTranslation } from "~/hooks/use-translation"
 import { cn } from "~/lib/utils"
 
 /**
@@ -9,11 +9,11 @@ import { cn } from "~/lib/utils"
 export function OnboardingSteps(props: {
   current: 1 | 2 | 3
 }): React.ReactNode {
-  const t = useTranslation()
+  const { t } = useLingui()
   const steps = [
-    { number: 1, label: t("プロフィール", "Profile") },
-    { number: 2, label: t("表示設定", "Display") },
-    { number: 3, label: t("好きなもの", "Favorites") },
+    { number: 1, label: t`プロフィール` },
+    { number: 2, label: t`表示設定` },
+    { number: 3, label: t`好きなもの` },
   ] as const
 
   // 今の手順の途中まで伸ばす（1 → 1/6、2 → 3/6、3 → 5/6）

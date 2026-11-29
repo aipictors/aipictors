@@ -1,10 +1,10 @@
+import { useLingui } from "@lingui/react/macro"
 import { useQuery } from "@apollo/client/index"
 import { Link } from "~/lib/app/locale-router"
 import { graphql } from "gql.tada"
 import { Gift, X } from "lucide-react"
 import { useContext, useEffect, useState } from "react"
 import { AuthContext } from "~/contexts/auth-context"
-import { useTranslation } from "~/hooks/use-translation"
 import { getViewerRequestHeaders } from "~/lib/viewer-request-headers"
 import { fetchCoinSummaryShared } from "~/utils/fetch-coin-summary-shared"
 
@@ -33,8 +33,8 @@ const RENEWAL_BONUS: Record<string, number> = {
  * 初月半額を始めたので、続けている会員が損をしたと感じないように、サイトを使ったときにだけ出す
  * （メールは最近使っていない会員には送らない方針なので、ここで伝える）
  */
-export function MemberThanksBanner () {
-  const t = useTranslation()
+export function MemberThanksBanner() {
+  const { t } = useLingui()
 
   const authContext = useContext(AuthContext)
 
@@ -96,24 +96,18 @@ export function MemberThanksBanner () {
       <Gift className="mt-0.5 size-5 shrink-0 text-fuchsia-600 dark:text-fuchsia-300" />
       <div className="space-y-1">
         <p className="font-bold">
-          {t(
-            `いつもありがとうございます！感謝の気持ちとして${THANKS_COINS[passType].toLocaleString()}プレミアムコインをお贈りしました`,
-            `Thank you! We sent you ${THANKS_COINS[passType].toLocaleString()} premium coins`,
-          )}
+          {t`いつもありがとうございます！感謝の気持ちとして${THANKS_COINS[passType].toLocaleString()}プレミアムコインをお贈りしました`}
         </p>
         <p className="text-muted-foreground text-xs">
-          {t(
-            `プレミアムコインに期限はありません。これからは更新のたびに継続ボーナスとして${RENEWAL_BONUS[passType]}プレミアムコインもお届けします。`,
-            `Premium coins never expire. From now on you'll also get ${RENEWAL_BONUS[passType]} bonus coins every renewal.`,
-          )}{" "}
+          {t`プレミアムコインに期限はありません。これからは更新のたびに継続ボーナスとして${RENEWAL_BONUS[passType]}プレミアムコインもお届けします。`}{" "}
           <Link to="/settings/points" className="underline">
-            {t("コインを見る", "See coins")}
+            {t`コインを見る`}
           </Link>
         </p>
       </div>
       <button
         type="button"
-        aria-label={t("閉じる", "Close")}
+        aria-label={t`閉じる`}
         className="absolute top-2 right-2 rounded-full p-1 text-muted-foreground hover:bg-muted"
         onClick={() => {
           localStorage.setItem(DISMISS_KEY, "1")

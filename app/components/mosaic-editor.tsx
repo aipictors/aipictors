@@ -1,3 +1,4 @@
+import { useLingui } from "@lingui/react/macro"
 import {
   BrushIcon,
   EraserIcon,
@@ -19,7 +20,6 @@ import { createPortal } from "react-dom"
 import { toast } from "sonner"
 import { Button } from "~/components/ui/button"
 import { Slider } from "~/components/ui/slider"
-import { useTranslation } from "~/hooks/use-translation"
 import { cn } from "~/lib/utils"
 import {
   canvasToWebpDataUrl,
@@ -140,7 +140,7 @@ function isCanvasEmpty(canvas: HTMLCanvasElement) {
  * - 元の画像の上に「ピクセル化した画像を塗った層」を重ねて、決定のときに合成する
  */
 export function MosaicEditor(props: Props): React.ReactNode {
-  const t = useTranslation()
+  const { t } = useLingui()
 
   const viewportRef = useRef<HTMLDivElement | null>(null)
   const baseCanvasRef = useRef<HTMLCanvasElement | null>(null)
@@ -288,7 +288,7 @@ export function MosaicEditor(props: Props): React.ReactNode {
       })
       .catch(() => {
         if (isCancelled) return
-        toast.error(t("画像を読み込めませんでした", "Failed to load the image"))
+        toast.error(t`画像を読み込めませんでした`)
         props.onClose()
       })
     return () => {
@@ -701,10 +701,7 @@ export function MosaicEditor(props: Props): React.ReactNode {
       })
       if (result.detections.length === 0) {
         toast(
-          t(
-            "モザイクが必要な所は見つかりませんでした。必要な所は手で塗ってください",
-            "Nothing to mosaic was found. Please paint by hand if needed",
-          ),
+          t`モザイクが必要な所は見つかりませんでした。必要な所は手で塗ってください`,
         )
         return
       }
@@ -713,19 +710,11 @@ export function MosaicEditor(props: Props): React.ReactNode {
       if (ctx) drawOperation(ctx, operation)
       commitOperation(operation)
       toast(
-        t(
-          `${result.detections.length} か所にモザイクをかけました。足りない所は塗り足してください`,
-          `Applied mosaic to ${result.detections.length} area(s). Paint more if needed`,
-        ),
+        t`${result.detections.length} か所にモザイクをかけました。足りない所は塗り足してください`,
       )
     } catch (error) {
       console.error(error)
-      toast.error(
-        t(
-          "自動モザイクに失敗しました。手で塗ってください",
-          "Auto mosaic failed. Please paint by hand",
-        ),
-      )
+      toast.error(t`自動モザイクに失敗しました。手で塗ってください`)
     } finally {
       setIsAutoRunning(false)
     }
@@ -772,7 +761,7 @@ export function MosaicEditor(props: Props): React.ReactNode {
       props.onSubmit(dataUrl)
     } catch (error) {
       console.error(error)
-      toast.error(t("画像を書き出せませんでした", "Failed to export the image"))
+      toast.error(t`画像を書き出せませんでした`)
     } finally {
       canvas.width = 0
       canvas.height = 0
@@ -786,38 +775,38 @@ export function MosaicEditor(props: Props): React.ReactNode {
   const tools: { value: Tool; label: string; icon: React.ReactNode }[] = [
     {
       value: "brush",
-      label: t("ブラシ", "Brush"),
+      label: t`ブラシ`,
       icon: <BrushIcon className="size-5" />,
     },
     {
       value: "lasso",
-      label: t("囲む", "Lasso"),
+      label: t`囲む`,
       icon: <LassoIcon className="size-5" />,
     },
     {
       value: "eraser",
-      label: t("消す", "Erase"),
+      label: t({ message: `消す`, context: "Erase" }),
       icon: <EraserIcon className="size-5" />,
     },
     {
       value: "move",
-      label: t("移動", "Move"),
+      label: t({ message: `移動`, context: "Move" }),
       icon: <HandIcon className="size-5" />,
     },
   ]
 
   const styles: { value: MosaicStyle; label: string }[] = [
-    { value: "mosaic", label: t("モザイク", "Mosaic") },
-    { value: "black", label: t("黒線", "Black") },
-    { value: "white", label: t("白抜き", "White") },
-    { value: "blur", label: t("ぼかし", "Blur") },
+    { value: "mosaic", label: t`モザイク` },
+    { value: "black", label: t`黒線` },
+    { value: "white", label: t`白抜き` },
+    { value: "blur", label: t`ぼかし` },
   ]
 
   const hint =
     tool === "lasso"
-      ? t("なぞって囲んだ所にモザイク", "Draw around an area to mosaic it")
+      ? t`なぞって囲んだ所にモザイク`
       : tool === "move"
-        ? t("ドラッグで移動・2本指で拡大", "Drag to move, pinch to zoom")
+        ? t`ドラッグで移動・2本指で拡大`
         : null
 
   if (!isMounted) return null
@@ -831,15 +820,15 @@ export function MosaicEditor(props: Props): React.ReactNode {
           size="icon"
           className="size-11 text-white hover:bg-zinc-800 hover:text-white"
           onClick={props.onClose}
-          aria-label={t("閉じる", "Close")}
+          aria-label={t`閉じる`}
         >
           <XIcon className="size-6" />
         </Button>
         <div className="flex-1 truncate font-bold text-sm">
-          {t("モザイク", "Mosaic")}
+          {t`モザイク`}
           {baseOperationsRef.current.length > 0 && (
             <span className="ml-2 font-normal text-xs text-zinc-400">
-              {t("消すで範囲を減らせます", "Erase to shrink the area")}
+              {t`消すで範囲を減らせます`}
             </span>
           )}
         </div>
@@ -849,8 +838,8 @@ export function MosaicEditor(props: Props): React.ReactNode {
           className="size-11 text-white hover:bg-zinc-800 hover:text-white disabled:opacity-30"
           onClick={undo}
           disabled={operations.length === 0}
-          aria-label={t("戻す", "Undo")}
-          title={t("戻す（Ctrl+Z）", "Undo (Ctrl+Z)")}
+          aria-label={t`戻す`}
+          title={t`戻す（Ctrl+Z）`}
         >
           <Undo2Icon className="size-5" />
         </Button>
@@ -860,8 +849,8 @@ export function MosaicEditor(props: Props): React.ReactNode {
           className="size-11 text-white hover:bg-zinc-800 hover:text-white disabled:opacity-30"
           onClick={redo}
           disabled={redoStack.length === 0}
-          aria-label={t("やり直す", "Redo")}
-          title={t("やり直す（Ctrl+Shift+Z）", "Redo (Ctrl+Shift+Z)")}
+          aria-label={t`やり直す`}
+          title={t`やり直す（Ctrl+Shift+Z）`}
         >
           <Redo2Icon className="size-5" />
         </Button>
@@ -871,7 +860,7 @@ export function MosaicEditor(props: Props): React.ReactNode {
           disabled={isLoading || isSubmitting}
         >
           {isSubmitting && <Loader2Icon className="mr-1 size-4 animate-spin" />}
-          {t("完了", "Done")}
+          {t`完了`}
         </Button>
       </div>
 
@@ -968,9 +957,7 @@ export function MosaicEditor(props: Props): React.ReactNode {
               ) : (
                 <SparklesIcon className="mr-1 size-4" />
               )}
-              {isAutoRunning
-                ? t("検出中…", "Detecting…")
-                : t("自動モザイク", "Auto mosaic")}
+              {isAutoRunning ? t`検出中…` : t`自動モザイク`}
               <span className="ml-1 rounded bg-white/20 px-1 text-[10px]">
                 β
               </span>
@@ -983,7 +970,7 @@ export function MosaicEditor(props: Props): React.ReactNode {
                   checked={isAutoNipples}
                   onChange={(e) => setIsAutoNipples(e.target.checked)}
                 />
-                {t("胸部も", "Chest too")}
+                {t`胸部も`}
               </label>
             )}
           </div>
@@ -1001,8 +988,8 @@ export function MosaicEditor(props: Props): React.ReactNode {
             onPointerUp={() => setIsComparing(false)}
             onPointerLeave={() => setIsComparing(false)}
             onPointerCancel={() => setIsComparing(false)}
-            aria-label={t("押している間は元の画像", "Hold to see the original")}
-            title={t("押している間は元の画像", "Hold to see the original")}
+            aria-label={t`押している間は元の画像`}
+            title={t`押している間は元の画像`}
           >
             <EyeIcon className="size-5" />
           </button>
@@ -1010,7 +997,7 @@ export function MosaicEditor(props: Props): React.ReactNode {
             type="button"
             className="hidden size-11 items-center justify-center rounded-full bg-zinc-900/90 shadow-lg hover:bg-zinc-700 md:flex"
             onClick={() => zoomBy(1.25)}
-            aria-label={t("拡大", "Zoom in")}
+            aria-label={t`拡大`}
           >
             <PlusIcon className="size-5" />
           </button>
@@ -1018,7 +1005,7 @@ export function MosaicEditor(props: Props): React.ReactNode {
             type="button"
             className="hidden size-11 items-center justify-center rounded-full bg-zinc-900/90 shadow-lg hover:bg-zinc-700 md:flex"
             onClick={() => zoomBy(0.8)}
-            aria-label={t("縮小", "Zoom out")}
+            aria-label={t`縮小`}
           >
             <MinusIcon className="size-5" />
           </button>
@@ -1026,8 +1013,8 @@ export function MosaicEditor(props: Props): React.ReactNode {
             type="button"
             className="flex size-11 items-center justify-center rounded-full bg-zinc-900/90 shadow-lg hover:bg-zinc-700"
             onClick={fitView}
-            aria-label={t("全体を表示", "Fit to screen")}
-            title={t("全体を表示", "Fit to screen")}
+            aria-label={t`全体を表示`}
+            title={t`全体を表示`}
           >
             <MaximizeIcon className="size-5" />
           </button>
@@ -1040,7 +1027,7 @@ export function MosaicEditor(props: Props): React.ReactNode {
           <div
             className="flex shrink-0 rounded-full bg-zinc-800 p-0.5"
             role="group"
-            aria-label={t("隠し方", "Style")}
+            aria-label={t`隠し方`}
           >
             {styles.map((item) => (
               <button
@@ -1064,16 +1051,14 @@ export function MosaicEditor(props: Props): React.ReactNode {
           </div>
           {hasMosaicStrength(style) ? (
             <div className="flex min-w-40 flex-1 items-center gap-2">
-              <span className="shrink-0 text-xs text-zinc-400">
-                {t("濃さ", "Strength")}
-              </span>
+              <span className="shrink-0 text-xs text-zinc-400">{t`濃さ`}</span>
               <Slider
                 value={[strength]}
                 onValueChange={(value) => {
                   setStrength(value[0])
                   setIsSettingsChanged(true)
                 }}
-                aria-label={t("濃さ", "Strength")}
+                aria-label={t`濃さ`}
                 min={MOSAIC_STRENGTH_MIN}
                 max={MOSAIC_STRENGTH_MAX}
                 step={1}
@@ -1085,7 +1070,7 @@ export function MosaicEditor(props: Props): React.ReactNode {
             </div>
           ) : (
             <span className="flex-1 text-xs text-zinc-500">
-              {t("塗りつぶします", "Solid fill")}
+              {t`塗りつぶします`}
             </span>
           )}
         </div>
@@ -1093,12 +1078,12 @@ export function MosaicEditor(props: Props): React.ReactNode {
           {isBrushTool ? (
             <>
               <span className="w-14 shrink-0 text-xs text-zinc-400">
-                {t("太さ", "Size")}
+                {t`太さ`}
               </span>
               <Slider
                 value={[brushSize]}
                 onValueChange={(value) => setBrushSize(value[0])}
-                aria-label={t("ブラシの太さ", "Brush size")}
+                aria-label={t`ブラシの太さ`}
                 min={4}
                 max={160}
                 step={1}

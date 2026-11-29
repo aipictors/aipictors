@@ -1,3 +1,4 @@
+import { useLingui } from "@lingui/react/macro"
 import { gql, useMutation } from "@apollo/client/index"
 import { RiGoogleFill, RiTwitterXFill } from "@remixicon/react"
 import { Link } from "~/lib/app/locale-router"
@@ -24,7 +25,6 @@ import { PasswordLoginForm } from "~/components/password-login-form"
 import { SocialLoginButton } from "~/components/social-login-button"
 import { Button } from "~/components/ui/button"
 import { Input } from "~/components/ui/input"
-import { useTranslation } from "~/hooks/use-translation"
 import { cn } from "~/lib/utils"
 import type { FormLogin } from "~/types/form-login"
 import {
@@ -38,10 +38,10 @@ import {
 const RESEND_SECONDS = 60
 
 function LastUsedBadge() {
-  const t = useTranslation()
+  const { t } = useLingui()
   return (
     <span className="rounded-full bg-sky-500/15 px-2 py-0.5 font-medium text-[10px] text-sky-700 dark:text-sky-300">
-      {t("前回", "Last used")}
+      {t`前回`}
     </span>
   )
 }
@@ -50,7 +50,7 @@ function LastUsedBadge() {
  * ログインと新規登録（どちらも同じ入口。はじめての方はそのまま登録になる）
  */
 export function LoginDialogContent(): React.ReactNode {
-  const t = useTranslation()
+  const { t } = useLingui()
   const [email, setEmail] = useState("")
   const [sentEmail, setSentEmail] = useState<string | null>(null)
   const [resendSeconds, setResendSeconds] = useState(0)
@@ -93,17 +93,15 @@ export function LoginDialogContent(): React.ReactNode {
       })
       const token = result.data?.loginWithPassword.token ?? null
       if (token === null) {
-        setErrorMessage(t("ログインに失敗しました。", "Login failed."))
+        setErrorMessage(t`ログインに失敗しました。`)
         return
       }
       await signInWithCustomToken(getAuth(), token)
       writeLastLoginMethod("password")
-      toast(t("ログインしました。", "Login successful."))
+      toast(t`ログインしました。`)
     } catch (error) {
       setErrorMessage(
-        error instanceof Error
-          ? error.message
-          : t("ログインに失敗しました。", "Login failed."),
+        error instanceof Error ? error.message : t`ログインに失敗しました。`,
       )
     }
   }
@@ -113,12 +111,7 @@ export function LoginDialogContent(): React.ReactNode {
     setErrorMessage(null)
 
     if (!/^\S+@\S+\.\S+$/.test(normalizedEmail)) {
-      setErrorMessage(
-        t(
-          "メールアドレスを正しく入力してください。",
-          "Enter a valid email address.",
-        ),
-      )
+      setErrorMessage(t`メールアドレスを正しく入力してください。`)
       return
     }
 
@@ -135,9 +128,7 @@ export function LoginDialogContent(): React.ReactNode {
       setResendSeconds(RESEND_SECONDS)
     } catch (error) {
       setErrorMessage(
-        error instanceof Error
-          ? error.message
-          : t("メールを送れませんでした。", "Could not send the email."),
+        error instanceof Error ? error.message : t`メールを送れませんでした。`,
       )
     }
   }
@@ -147,7 +138,7 @@ export function LoginDialogContent(): React.ReactNode {
       await navigator.clipboard.writeText(window.location.href)
       setIsUrlCopied(true)
     } catch {
-      toast(t("コピーできませんでした。", "Could not copy."))
+      toast(t`コピーできませんでした。`)
     }
   }
 
@@ -157,19 +148,13 @@ export function LoginDialogContent(): React.ReactNode {
   return (
     <div className="space-y-4">
       <p className="text-muted-foreground text-xs leading-relaxed">
-        {t(
-          "はじめての方も同じボタンから始められます。アカウントはそのまま作成されます。",
-          "New here? Use the same buttons. Your account is created automatically.",
-        )}
+        {t`はじめての方も同じボタンから始められます。アカウントはそのまま作成されます。`}
       </p>
 
       {isInApp && (
         <div className="space-y-2 rounded-xl border border-amber-500/40 bg-amber-500/10 p-3 text-xs leading-relaxed">
           <p>
-            {t(
-              "アプリ内のブラウザでは Google などでログインできないことがあります。うまくいかないときは、この画面を Safari や Chrome で開いてください。",
-              "Google sign-in may not work in in-app browsers. If it fails, open this page in Safari or Chrome.",
-            )}
+            {t`アプリ内のブラウザでは Google などでログインできないことがあります。うまくいかないときは、この画面を Safari や Chrome で開いてください。`}
           </p>
           <Button
             type="button"
@@ -183,9 +168,7 @@ export function LoginDialogContent(): React.ReactNode {
             ) : (
               <CopyIcon className="size-3.5" />
             )}
-            {isUrlCopied
-              ? t("コピーしました", "Copied")
-              : t("URLをコピー", "Copy URL")}
+            {isUrlCopied ? t`コピーしました` : t`URLをコピー`}
           </Button>
         </div>
       )}
@@ -205,7 +188,7 @@ export function LoginDialogContent(): React.ReactNode {
           disabled={isLoading}
           method="google"
           provider={new GoogleAuthProvider()}
-          buttonText={t("Googleで続ける", "Continue with Google")}
+          buttonText={t`Googleで続ける`}
           icon={<RiGoogleFill className="size-4" />}
           badge={badgeFor("google")}
           onError={setErrorMessage}
@@ -214,7 +197,7 @@ export function LoginDialogContent(): React.ReactNode {
           disabled={isLoading}
           method="x"
           provider={new TwitterAuthProvider()}
-          buttonText={t("Xで続ける", "Continue with X")}
+          buttonText={t`Xで続ける`}
           icon={<RiTwitterXFill className="size-4" />}
           badge={badgeFor("x")}
           onError={setErrorMessage}
@@ -223,7 +206,7 @@ export function LoginDialogContent(): React.ReactNode {
           fallback={<LineLoggedInButton disabled={true} onClick={() => {}} />}
         >
           <LineLoggedInWithUrlButton
-            text={t("LINEで続ける", "Continue with LINE")}
+            text={t`LINEで続ける`}
             badge={badgeFor("line")}
           />
         </Suspense>
@@ -231,7 +214,7 @@ export function LoginDialogContent(): React.ReactNode {
 
       <div className="flex items-center gap-3 text-muted-foreground text-xs">
         <span className="h-px flex-1 bg-border" />
-        {t("または", "or")}
+        {t`または`}
         <span className="h-px flex-1 bg-border" />
       </div>
 
@@ -239,13 +222,10 @@ export function LoginDialogContent(): React.ReactNode {
         <div className="space-y-3 rounded-xl border bg-muted/40 p-4 text-sm">
           <p className="flex items-center gap-2 font-semibold">
             <MailCheckIcon className="size-5 shrink-0 text-emerald-600" />
-            {t("確認メールを送りました", "Check your email")}
+            {t`確認メールを送りました`}
           </p>
           <p className="break-words text-muted-foreground text-xs leading-relaxed">
-            {t(
-              `${sentEmail} に届いたメールのリンクを開くと、ログインできます。届かないときは迷惑メールのフォルダも見てください。`,
-              `Open the link we sent to ${sentEmail} to log in. If it doesn't arrive, check your spam folder.`,
-            )}
+            {t`${sentEmail} に届いたメールのリンクを開くと、ログインできます。届かないときは迷惑メールのフォルダも見てください。`}
           </p>
           <div className="flex flex-wrap gap-2">
             <Button
@@ -257,11 +237,8 @@ export function LoginDialogContent(): React.ReactNode {
               onClick={onSendEmailLink}
             >
               {resendSeconds > 0
-                ? t(
-                    `もう一度送る（${resendSeconds}秒後）`,
-                    `Resend (${resendSeconds}s)`,
-                  )
-                : t("もう一度送る", "Resend")}
+                ? t`もう一度送る（${resendSeconds}秒後）`
+                : t`もう一度送る`}
             </Button>
             <Button
               type="button"
@@ -270,7 +247,7 @@ export function LoginDialogContent(): React.ReactNode {
               className="h-9 rounded-lg"
               onClick={() => setSentEmail(null)}
             >
-              {t("アドレスを変える", "Use another email")}
+              {t`アドレスを変える`}
             </Button>
           </div>
         </div>
@@ -285,10 +262,7 @@ export function LoginDialogContent(): React.ReactNode {
         >
           <div className="flex items-center justify-between">
             <label htmlFor="login-email" className="font-medium text-xs">
-              {t(
-                "メールアドレスで続ける（パスワードは不要です）",
-                "Continue with email (no password needed)",
-              )}
+              {t`メールアドレスで続ける（パスワードは不要です）`}
             </label>
             {badgeFor("email")}
           </div>
@@ -312,7 +286,7 @@ export function LoginDialogContent(): React.ReactNode {
             {isSendingEmailLink ? (
               <Loader2Icon className="size-4 animate-spin" />
             ) : (
-              t("確認メールを送る", "Send me a link")
+              t`確認メールを送る`
             )}
           </Button>
         </form>
@@ -326,10 +300,7 @@ export function LoginDialogContent(): React.ReactNode {
           className="flex h-10 w-full items-center justify-between rounded-lg text-muted-foreground text-sm hover:text-foreground"
         >
           <span className="flex items-center gap-2">
-            {t(
-              "ユーザーIDとパスワードでログイン",
-              "Log in with ID and password",
-            )}
+            {t`ユーザーIDとパスワードでログイン`}
             {badgeFor("password")}
           </span>
           <ChevronDownIcon
@@ -347,15 +318,15 @@ export function LoginDialogContent(): React.ReactNode {
       </div>
 
       <p className="text-center text-[11px] text-muted-foreground leading-relaxed">
-        {t("続けると", "By continuing, you agree to the ")}
+        {t`続けると`}
         <Link to="/terms" target="_blank" className="underline">
-          {t("利用規約", "Terms")}
+          {t({ message: `利用規約`, context: "Terms" })}
         </Link>
-        {t("と", " and ")}
+        {t`と`}
         <Link to="/privacy" target="_blank" className="underline">
-          {t("プライバシーポリシー", "Privacy Policy")}
+          {t`プライバシーポリシー`}
         </Link>
-        {t("に同意したものとします。", ".")}
+        {t`に同意したものとします。`}
       </p>
     </div>
   )

@@ -1,4 +1,4 @@
-import { useTranslation } from "~/hooks/use-translation"
+import { useLingui } from "@lingui/react/macro"
 import type { IntrospectionEnum } from "~/lib/introspection-enum"
 
 /**
@@ -10,11 +10,11 @@ export const toRatingText: (
 ) => string | undefined = (
   type: IntrospectionEnum<"Rating">,
 ): string | undefined => {
-  const t = useTranslation()
+  const { t } = useLingui()
 
   switch (type) {
     case "G":
-      return t("全年齢", "G")
+      return t({ message: `全年齢`, context: "G" })
     case "R15":
       return "軽度な性的、流血描写あり"
     case "R18":

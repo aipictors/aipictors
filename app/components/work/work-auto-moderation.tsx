@@ -1,10 +1,10 @@
+import { useLingui } from "@lingui/react/macro"
 import { gql, useMutation, useQuery } from "@apollo/client/index"
 import { ShieldAlertIcon } from "lucide-react"
 import { useEffect, useState } from "react"
 import { toast } from "sonner"
 import { Button } from "~/components/ui/button"
 import { Textarea } from "~/components/ui/textarea"
-import { useTranslation } from "~/hooks/use-translation"
 import { Link } from "~/lib/app/locale-router"
 
 type AutoModeration = {
@@ -57,7 +57,7 @@ export const ratingLabel = (rating: string | null | undefined) => {
  * 投稿の直後に、画像の自動判定の結果を知らせる（判定は投稿後に数秒かかるので少し待つ）
  */
 export function WorkAutoModerationPostNotice(props: { workId: string | null }) {
-  const t = useTranslation()
+  const { t } = useLingui()
   const [isWaiting, setIsWaiting] = useState(true)
 
   const { data, startPolling, stopPolling } = useQuery<QueryResult>(
@@ -95,10 +95,7 @@ export function WorkAutoModerationPostNotice(props: { workId: string | null }) {
     if (isWaiting && props.workId !== null) {
       return (
         <p className="text-center text-muted-foreground text-xs">
-          {t(
-            "画像の年齢区分を自動で確認しています…",
-            "Checking the age rating…",
-          )}
+          {t`画像の年齢区分を自動で確認しています…`}
         </p>
       )
     }
@@ -109,7 +106,7 @@ export function WorkAutoModerationPostNotice(props: { workId: string | null }) {
 }
 
 function WorkAutoModerationSummary(props: { autoModeration: AutoModeration }) {
-  const t = useTranslation()
+  const { t } = useLingui()
   const { autoModeration } = props
   const isRaised =
     autoModeration.previousRating !== autoModeration.appliedRating
@@ -118,33 +115,22 @@ function WorkAutoModerationSummary(props: { autoModeration: AutoModeration }) {
     <div className="space-y-1 rounded-lg border border-amber-400/60 bg-amber-500/10 p-3 text-sm">
       <p className="flex items-center gap-1.5 font-bold">
         <ShieldAlertIcon className="size-4" />
-        {t("画像の自動判定", "Automatic rating check")}
+        {t`画像の自動判定`}
       </p>
       {isRaised && (
         <p>
-          {t(
-            `年齢区分を「${ratingLabel(autoModeration.previousRating)}」から「${ratingLabel(autoModeration.appliedRating)}」に変更しました。`,
-            `The age rating was changed from ${ratingLabel(autoModeration.previousRating)} to ${ratingLabel(autoModeration.appliedRating)}.`,
-          )}
+          {t`年齢区分を「${ratingLabel(autoModeration.previousRating)}」から「${ratingLabel(autoModeration.appliedRating)}」に変更しました。`}
         </p>
       )}
       {autoModeration.isHidden && (
-        <p>
-          {t(
-            "運営が確認するまで、一時的に非公開にしました。",
-            "The work is private until the team reviews it.",
-          )}
-        </p>
+        <p>{t`運営が確認するまで、一時的に非公開にしました。`}</p>
       )}
       <p className="text-muted-foreground text-xs">
-        {t(
-          "自動判定のため間違っていることがあります。違う場合は",
-          "Automatic checks can be wrong. If so, tell us from",
-        )}
+        {t`自動判定のため間違っていることがあります。違う場合は`}
         <Link to="/my/reports" className="mx-1 underline">
-          {t("運営からのお知らせ", "Notices from the team")}
+          {t`運営からのお知らせ`}
         </Link>
-        {t("の「判定が違う」から運営にお知らせください。", '("Not correct").')}
+        {t`の「判定が違う」から運営にお知らせください。`}
       </p>
     </div>
   )
@@ -154,7 +140,7 @@ function WorkAutoModerationSummary(props: { autoModeration: AutoModeration }) {
  * 運営からのお知らせの中で、自動判定のときだけ「判定が違う」を出す
  */
 export function WorkAutoModerationAppeal(props: { workId: string }) {
-  const t = useTranslation()
+  const { t } = useLingui()
   const [isOpen, setIsOpen] = useState(false)
   const [message, setMessage] = useState("")
 
@@ -174,10 +160,7 @@ export function WorkAutoModerationAppeal(props: { workId: string }) {
   if (autoModeration.status === "RESOLVED") {
     return (
       <p className="text-muted-foreground text-xs">
-        {t(
-          `自動判定について運営が確認しました（区分: ${ratingLabel(autoModeration.moderatorRating)}）`,
-          `The team reviewed the automatic check (rating: ${ratingLabel(autoModeration.moderatorRating)})`,
-        )}
+        {t`自動判定について運営が確認しました（区分: ${ratingLabel(autoModeration.moderatorRating)}）`}
       </p>
     )
   }
@@ -185,10 +168,7 @@ export function WorkAutoModerationAppeal(props: { workId: string }) {
   if (autoModeration.status === "APPEALED") {
     return (
       <p className="text-muted-foreground text-xs">
-        {t(
-          "「判定が違う」と運営にお知らせしました。確認までお待ちください。",
-          "You told us the check was wrong. Please wait for the review.",
-        )}
+        {t`「判定が違う」と運営にお知らせしました。確認までお待ちください。`}
       </p>
     )
   }
@@ -196,25 +176,18 @@ export function WorkAutoModerationAppeal(props: { workId: string }) {
   const onSubmit = async () => {
     try {
       await appeal({ variables: { workId: props.workId, message } })
-      toast.success(t("運営にお知らせしました", "Sent to the team"))
+      toast.success(t`運営にお知らせしました`)
       setIsOpen(false)
       void refetch()
     } catch (error) {
-      toast.error(
-        error instanceof Error
-          ? error.message
-          : t("送れませんでした", "Failed to send"),
-      )
+      toast.error(error instanceof Error ? error.message : t`送れませんでした`)
     }
   }
 
   return (
     <div className="space-y-2 rounded-lg bg-background p-2">
       <p className="text-xs">
-        {t(
-          "このお知らせは画像の自動判定によるものです。",
-          "This notice comes from an automatic image check.",
-        )}
+        {t`このお知らせは画像の自動判定によるものです。`}
       </p>
       {isOpen ? (
         <div className="space-y-2">
@@ -222,10 +195,7 @@ export function WorkAutoModerationAppeal(props: { workId: string }) {
             value={message}
             maxLength={500}
             onChange={(event) => setMessage(event.target.value)}
-            placeholder={t(
-              "違うと思う理由（任意）。例: 水着ではなく私服です",
-              "Why it is wrong (optional)",
-            )}
+            placeholder={t`違うと思う理由（任意）。例: 水着ではなく私服です`}
           />
           <div className="flex gap-2">
             <Button
@@ -234,7 +204,7 @@ export function WorkAutoModerationAppeal(props: { workId: string }) {
               disabled={loading}
               onClick={() => void onSubmit()}
             >
-              {t("運営に送る", "Send")}
+              {t`運営に送る`}
             </Button>
             <Button
               size="sm"
@@ -242,7 +212,7 @@ export function WorkAutoModerationAppeal(props: { workId: string }) {
               className="rounded-full"
               onClick={() => setIsOpen(false)}
             >
-              {t("やめる", "Cancel")}
+              {t`やめる`}
             </Button>
           </div>
         </div>
@@ -253,7 +223,7 @@ export function WorkAutoModerationAppeal(props: { workId: string }) {
           className="rounded-full"
           onClick={() => setIsOpen(true)}
         >
-          {t("判定が違う", "Not correct")}
+          {t`判定が違う`}
         </Button>
       )}
     </div>

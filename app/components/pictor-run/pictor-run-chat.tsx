@@ -1,3 +1,4 @@
+import { useLingui } from "@lingui/react/macro"
 import {
   AtSignIcon,
   CornerDownRightIcon,
@@ -21,7 +22,6 @@ import {
   PictorRunAvatar,
   PictorRunUserName,
 } from "~/components/pictor-run/pictor-run-user"
-import { useTranslation } from "~/hooks/use-translation"
 import { cn } from "~/lib/utils"
 
 /** スタンプの一覧は押されたときにだけ読み込む */
@@ -134,8 +134,8 @@ function MessageBody(props: {
  * みんなで共通のチャット欄（コメントとスタンプ。返信・メンションができる）
  */
 export function PictorRunChatPanel(props: Props): React.ReactNode {
-  const t = useTranslation()
-  const isJa = t("ja", "en") === "ja"
+  const { t } = useLingui()
+  const isJa = t`ja` === "ja"
   const listRef = useRef<HTMLDivElement>(null)
   const inputRef = useRef<HTMLTextAreaElement>(null)
   const isAtBottomRef = useRef(true)
@@ -196,15 +196,12 @@ export function PictorRunChatPanel(props: Props): React.ReactNode {
   }
 
   const errorText = (code: string): string => {
-    if (code === "rate_limited")
-      return t("少し待ってから送ってください。", "Please wait a moment.")
-    if (code === "duplicate")
-      return t("同じ内容は続けて送れません。", "You already sent that.")
-    if (code === "comment_banned")
-      return t("現在コメントできません。", "You cannot comment right now.")
+    if (code === "rate_limited") return t`少し待ってから送ってください。`
+    if (code === "duplicate") return t`同じ内容は続けて送れません。`
+    if (code === "comment_banned") return t`現在コメントできません。`
     if (code === "login_required" || code === "Unauthorized")
-      return t("ログインが必要です。", "Please log in.")
-    return t("送信できませんでした。", "Could not send.")
+      return t`ログインが必要です。`
+    return t`送信できませんでした。`
   }
 
   const send = async (sticker?: { id: string; url: string }) => {
@@ -250,16 +247,14 @@ export function PictorRunChatPanel(props: Props): React.ReactNode {
   }
 
   const remove = async (message: PictorRunMessage) => {
-    if (
-      !window.confirm(t("この書き込みを消しますか？", "Delete this message?"))
-    ) {
+    if (!window.confirm(t`この書き込みを消しますか？`)) {
       return
     }
     try {
       await deletePictorRunMessage(message.id)
       props.onDeleted(message.id)
     } catch {
-      setError(t("消せませんでした。", "Could not delete."))
+      setError(t`消せませんでした。`)
     }
   }
 
@@ -276,10 +271,7 @@ export function PictorRunChatPanel(props: Props): React.ReactNode {
                 key={item.id}
                 type="button"
                 onClick={() => changeBackground(item)}
-                aria-label={t(
-                  `背景を変える: ${item.id}`,
-                  `Background: ${item.id}`,
-                )}
+                aria-label={t`背景を変える: ${item.id}`}
                 aria-pressed={item.id === background.id}
                 className={cn(
                   "size-7 cursor-pointer rounded-full border border-slate-300",
@@ -291,9 +283,9 @@ export function PictorRunChatPanel(props: Props): React.ReactNode {
           <button
             type="button"
             onClick={() => setIsPaletteOpen((value) => !value)}
-            aria-label={t("チャットの背景を変える", "Change chat background")}
+            aria-label={t`チャットの背景を変える`}
             aria-expanded={isPaletteOpen}
-            title={t("背景を変える", "Change background")}
+            title={t`背景を変える`}
             className="flex size-8 cursor-pointer items-center justify-center rounded-full text-slate-600 hover:bg-slate-100"
           >
             {isPaletteOpen ? (
@@ -316,15 +308,12 @@ export function PictorRunChatPanel(props: Props): React.ReactNode {
         >
           {!props.isLoaded && (
             <p className="mx-auto mt-4 w-fit rounded-full bg-black/20 px-4 py-1 text-white text-xs">
-              {t("よみこみ中…", "Loading…")}
+              {t`よみこみ中…`}
             </p>
           )}
           {props.isLoaded && props.messages.length === 0 && (
             <p className="mx-auto mt-4 max-w-64 rounded-2xl bg-black/20 px-4 py-2 text-center text-white text-xs leading-relaxed">
-              {t(
-                "まだ書き込みがありません。スコアを自慢したり、あいさつしてみましょう！",
-                "No messages yet. Say hi or brag about your score!",
-              )}
+              {t`まだ書き込みがありません。スコアを自慢したり、あいさつしてみましょう！`}
             </p>
           )}
           {props.messages.map((message, index) => {
@@ -440,7 +429,7 @@ export function PictorRunChatPanel(props: Props): React.ReactNode {
                       {message.stickerUrl && (
                         <img
                           src={message.stickerUrl}
-                          alt={t("スタンプ", "Sticker")}
+                          alt={t`スタンプ`}
                           width={112}
                           height={112}
                           loading="lazy"
@@ -470,7 +459,7 @@ export function PictorRunChatPanel(props: Props): React.ReactNode {
                         className={ACTION_BUTTON}
                       >
                         <ReplyIcon aria-hidden="true" className="size-3.5" />
-                        {t("返信", "Reply")}
+                        {t`返信`}
                       </button>
                       {!isMine && (
                         <button
@@ -482,7 +471,7 @@ export function PictorRunChatPanel(props: Props): React.ReactNode {
                           className={ACTION_BUTTON}
                         >
                           <AtSignIcon aria-hidden="true" className="size-3.5" />
-                          {t("メンション", "Mention")}
+                          {t`メンション`}
                         </button>
                       )}
                       {(isMine || props.isModerator) && (
@@ -495,7 +484,7 @@ export function PictorRunChatPanel(props: Props): React.ReactNode {
                           className={cn(ACTION_BUTTON, "text-rose-600")}
                         >
                           <Trash2Icon aria-hidden="true" className="size-3.5" />
-                          {t("消す", "Delete")}
+                          {t({ message: `消す`, context: "Delete" })}
                         </button>
                       )}
                     </div>
@@ -512,7 +501,7 @@ export function PictorRunChatPanel(props: Props): React.ReactNode {
             onClick={scrollToBottom}
             className="-translate-x-1/2 absolute bottom-3 left-1/2 cursor-pointer whitespace-nowrap rounded-full bg-slate-800/90 px-4 py-1.5 font-bold text-white text-xs shadow-lg"
           >
-            {t("新しい書き込み ↓", "New messages ↓")}
+            {t`新しい書き込み ↓`}
           </button>
         )}
       </div>
@@ -527,7 +516,7 @@ export function PictorRunChatPanel(props: Props): React.ReactNode {
                 setStickerPreview(null)
                 void send(sticker)
               }}
-              aria-label={t("このスタンプを送る", "Send this sticker")}
+              aria-label={t`このスタンプを送る`}
               className="cursor-pointer transition-transform active:scale-95"
             >
               <img
@@ -539,7 +528,7 @@ export function PictorRunChatPanel(props: Props): React.ReactNode {
             <button
               type="button"
               onClick={() => setStickerPreview(null)}
-              aria-label={t("やめる", "Cancel")}
+              aria-label={t`やめる`}
               className="absolute top-2 right-2 flex size-8 cursor-pointer items-center justify-center rounded-full bg-black/40 text-white hover:bg-black/60"
             >
               <XIcon aria-hidden="true" className="size-4" />
@@ -553,9 +542,9 @@ export function PictorRunChatPanel(props: Props): React.ReactNode {
             href="/login"
             className="font-bold text-clear-bright-blue underline"
           >
-            {t("ログイン", "Log in")}
+            {t`ログイン`}
           </a>
-          {t("するとチャットに参加できます", " to join the chat")}
+          {t`するとチャットに参加できます`}
         </p>
       ) : (
         <form
@@ -568,16 +557,11 @@ export function PictorRunChatPanel(props: Props): React.ReactNode {
           {replyTo && (
             <p className="mb-1 flex items-center gap-1 rounded-lg bg-slate-100 px-2 py-1 text-slate-600 text-xs">
               <ReplyIcon aria-hidden="true" className="size-3 shrink-0" />
-              <span className="truncate">
-                {t(
-                  `${replyTo.user.name} に返信`,
-                  `Replying to ${replyTo.user.name}`,
-                )}
-              </span>
+              <span className="truncate">{t`${replyTo.user.name} に返信`}</span>
               <button
                 type="button"
                 onClick={() => setReplyTo(null)}
-                aria-label={t("返信をやめる", "Cancel reply")}
+                aria-label={t`返信をやめる`}
                 className="ml-auto flex size-5 shrink-0 cursor-pointer items-center justify-center rounded-full hover:bg-slate-200"
               >
                 <XIcon aria-hidden="true" className="size-3" />
@@ -601,14 +585,14 @@ export function PictorRunChatPanel(props: Props): React.ReactNode {
               }}
               aria-label={
                 isStickerOpen
-                  ? t("文字を書く", "Keyboard")
-                  : t("スタンプ", "Stickers")
+                  ? t`文字を書く`
+                  : t({ message: `スタンプ`, context: "Stickers" })
               }
               aria-expanded={isStickerOpen}
               title={
                 isStickerOpen
-                  ? t("文字を書く", "Keyboard")
-                  : t("スタンプ", "Stickers")
+                  ? t`文字を書く`
+                  : t({ message: `スタンプ`, context: "Stickers" })
               }
               className={cn(
                 "flex size-10 shrink-0 cursor-pointer items-center justify-center rounded-full transition-colors",
@@ -628,8 +612,8 @@ export function PictorRunChatPanel(props: Props): React.ReactNode {
               value={text}
               rows={1}
               maxLength={MAX_LENGTH}
-              placeholder={t("コメントを書く", "Write a comment")}
-              aria-label={t("コメント", "Comment")}
+              placeholder={t`コメントを書く`}
+              aria-label={t({ message: `コメント`, context: "Comment" })}
               onChange={(event) => setText(event.target.value)}
               onFocus={() => {
                 setIsStickerOpen(false)
@@ -651,7 +635,7 @@ export function PictorRunChatPanel(props: Props): React.ReactNode {
             <button
               type="submit"
               disabled={isSending || text.trim().length === 0}
-              aria-label={t("送る", "Send")}
+              aria-label={t`送る`}
               className="flex size-10 shrink-0 cursor-pointer items-center justify-center rounded-full bg-[#06c755] text-white transition-opacity hover:opacity-90 disabled:cursor-default disabled:bg-slate-300"
             >
               <SendIcon aria-hidden="true" className="size-5" />

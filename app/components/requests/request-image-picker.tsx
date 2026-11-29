@@ -1,10 +1,10 @@
+import { useLingui } from "@lingui/react/macro"
 import { useQuery } from "@apollo/client/index"
 import { graphql } from "gql.tada"
 import { ImagePlus, Loader2, X } from "lucide-react"
 import { type DragEvent, useRef, useState } from "react"
 import { toast } from "sonner"
 import { RequestMediaThumb } from "~/components/requests/request-media-thumb"
-import { useTranslation } from "~/hooks/use-translation"
 import { cn } from "~/lib/utils"
 import { isAnimatedImageFile } from "~/utils/animated-gif-to-webp"
 import {
@@ -65,7 +65,7 @@ export function RequestImagePicker(props: {
   label?: string
   allowMotion?: boolean
 }) {
-  const t = useTranslation()
+  const { t } = useLingui()
   const inputRef = useRef<HTMLInputElement>(null)
   const [uploading, setUploading] = useState(0)
   const [dragging, setDragging] = useState(false)
@@ -95,23 +95,12 @@ export function RequestImagePicker(props: {
       // これまでは何も言わずに外していて、送れたのか分からなかった
       toast.error(
         allowMotion
-          ? t(
-              "送れるのは画像・アニメーション画像（GIF / APNG / WebP）・動画（mp4 / webm / mov）です",
-              "Only images, animated images (GIF / APNG / WebP) and videos (mp4 / webm / mov) can be sent",
-            )
-          : t(
-              "この欄には画像だけ添付できます（動画は不可）",
-              "Only images can be attached here (no videos)",
-            ),
+          ? t`送れるのは画像・アニメーション画像（GIF / APNG / WebP）・動画（mp4 / webm / mov）です`
+          : t`この欄には画像だけ添付できます（動画は不可）`,
       )
     }
     if (all.some((f) => toRequestUploadPlan(f, allowMotion) === "too-large")) {
-      toast.error(
-        t(
-          "アニメーション画像・動画は32MBまでです",
-          "Animated images and videos must be 32MB or smaller",
-        ),
-      )
+      toast.error(t`アニメーション画像・動画は32MBまでです`)
     }
     const picked = all
       .filter((f) => {
@@ -135,9 +124,7 @@ export function RequestImagePicker(props: {
           urls.push(await uploadPublicImage(dataUrl, data?.viewer?.token))
         }
       } catch {
-        toast.error(
-          t("画像をアップロードできませんでした", "Could not upload the image"),
-        )
+        toast.error(t`画像をアップロードできませんでした`)
       } finally {
         setUploading((n) => n - 1)
       }
@@ -178,7 +165,7 @@ export function RequestImagePicker(props: {
           <RequestMediaThumb url={url} />
           <button
             type="button"
-            aria-label={t("外す", "Remove")}
+            aria-label={t`外す`}
             onClick={() => props.onChange(props.value.filter((u) => u !== url))}
             className="absolute top-1 right-1 flex size-6 items-center justify-center rounded-full bg-black/60 text-white"
           >
@@ -203,11 +190,10 @@ export function RequestImagePicker(props: {
         >
           <ImagePlus className="size-5" />
           <span className="text-[10px]">
-            {props.label ?? t("画像", "Images")} {props.value.length}/
-            {props.max}
+            {props.label ?? t`画像`} {props.value.length}/{props.max}
           </span>
           <span className="hidden text-[9px] leading-none md:block">
-            {t("ドロップ可", "or drop")}
+            {t`ドロップ可`}
           </span>
         </button>
       )}

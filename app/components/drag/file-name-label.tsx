@@ -1,6 +1,6 @@
+import { useLingui } from "@lingui/react/macro"
 import { PencilIcon } from "lucide-react"
 import { useState } from "react"
-import { useTranslation } from "~/hooks/use-translation"
 
 type Props = {
   fileName: string
@@ -12,7 +12,7 @@ type Props = {
  * 画像の下のファイル名（押すとその場で変更できる）
  */
 export function FileNameLabel(props: Props) {
-  const t = useTranslation()
+  const { t } = useLingui()
   const [draft, setDraft] = useState<string | null>(null)
 
   if (draft !== null) {
@@ -27,7 +27,7 @@ export function FileNameLabel(props: Props) {
         autoFocus={true}
         value={draft}
         maxLength={200}
-        aria-label={t("ファイル名", "File name")}
+        aria-label={t`ファイル名`}
         onChange={(event) => setDraft(event.target.value)}
         onFocus={(event) => event.target.select()}
         onBlur={commit}
@@ -58,7 +58,7 @@ export function FileNameLabel(props: Props) {
   return (
     <button
       type="button"
-      title={t("押すとファイル名を変更できます", "Click to rename")}
+      title={t`押すとファイル名を変更できます`}
       onClick={() => setDraft(props.fileName)}
       className="group mt-1 flex w-full items-start gap-1 rounded text-left text-[11px] text-muted-foreground leading-4 hover:text-foreground"
     >

@@ -1,3 +1,4 @@
+import { useLingui } from "@lingui/react/macro"
 import { ChevronLeftIcon, ChevronRightIcon } from "lucide-react"
 import { useContext, useState } from "react"
 import { Button } from "~/components/ui/button"
@@ -9,7 +10,6 @@ import {
 } from "~/components/ui/pagination"
 import { config } from "~/config"
 import { AuthContext } from "~/contexts/auth-context"
-import { useTranslation } from "~/hooks/use-translation"
 import { parsePageJump } from "~/utils/parse-page-jump"
 
 type Props = {
@@ -29,7 +29,7 @@ function PageJumpForm(props: {
   pageCount: number
   onJump: (page: number) => void
 }) {
-  const t = useTranslation()
+  const { t } = useLingui()
   const [text, setText] = useState("")
 
   return (
@@ -49,11 +49,11 @@ function PageJumpForm(props: {
         value={text}
         onChange={(e) => setText(e.target.value)}
         placeholder={`1-${props.pageCount}`}
-        aria-label={t("移動するページ番号", "Page number")}
+        aria-label={t`移動するページ番号`}
         className="h-9 w-16 text-center"
       />
       <Button type="submit" variant="secondary" disabled={!text.trim()}>
-        {t("移動", "Go")}
+        {t`移動`}
       </Button>
     </form>
   )
@@ -86,7 +86,7 @@ export function ResponsivePagination({
   showPageJump = false,
 }: Props): React.ReactNode {
   const authContext = useContext(AuthContext)
-  const t = useTranslation()
+  const { t } = useLingui()
 
   // 100ページ制限を適用する場合の最大アイテム数
   const maxItemsFor100Pages = perPage * 100
@@ -160,7 +160,7 @@ export function ResponsivePagination({
               className="gap-1 px-3"
             >
               <ChevronLeftIcon className="size-4" />
-              {t("前へ", "Prev")}
+              {t`前へ`}
             </Button>
           </PaginationItem>
           {allPages.map((p) => (
@@ -185,7 +185,7 @@ export function ResponsivePagination({
               disabled={!showNext}
               className="gap-1 px-3"
             >
-              {t("次へ", "Next")}
+              {t`次へ`}
               <ChevronRightIcon className="size-4" />
             </Button>
           </PaginationItem>
@@ -239,7 +239,7 @@ export function ResponsivePagination({
             className="gap-1 px-3"
           >
             <ChevronLeftIcon className="size-4" />
-            {t("前へ", "Prev")}
+            {t`前へ`}
           </Button>
         </PaginationItem>
 
@@ -308,7 +308,7 @@ export function ResponsivePagination({
             disabled={!showNext}
             className="gap-1 px-3"
           >
-            {t("次へ", "Next")}
+            {t`次へ`}
             <ChevronRightIcon className="size-4" />
           </Button>
         </PaginationItem>

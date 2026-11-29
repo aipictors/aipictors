@@ -1,3 +1,4 @@
+import { useLingui } from "@lingui/react/macro"
 import { useMutation, useQuery } from "@apollo/client/index"
 import { useLocation } from "@remix-run/react"
 import { graphql, type ResultOf } from "gql.tada"
@@ -314,6 +315,7 @@ function AchievementUnlockToast(props: {
   onDone: () => void
 }) {
   const t = useTranslation()
+  const { t: tl } = useLingui()
   const navigate = useNavigate()
   const tier = getAchievementTier(props.achievement.tier)
   const duration = props.achievement.tier >= 5 ? 8000 : 6000
@@ -407,8 +409,8 @@ function AchievementUnlockToast(props: {
           <div className="min-w-0 flex-1 space-y-1">
             <p className="flex items-center gap-1.5 font-bold text-[11px] text-muted-foreground uppercase tracking-wider">
               {props.achievement.isHidden
-                ? t("隠し実績を発見！", "Secret achievement!")
-                : t("実績を達成！", "Achievement unlocked!")}
+                ? tl`隠し実績を発見！`
+                : tl`実績を達成！`}
               <span
                 className={cn(
                   "rounded-full px-1.5 py-px font-bold text-[10px] normal-case tracking-normal shadow-sm",
@@ -419,7 +421,7 @@ function AchievementUnlockToast(props: {
               </span>
               {props.remaining > 0 && (
                 <span className="ml-auto rounded-full bg-muted px-1.5 py-px font-bold text-[10px] normal-case tracking-normal">
-                  {t(`ほか ${props.remaining} 件`, `+${props.remaining} more`)}
+                  {tl`ほか ${props.remaining} 件`}
                 </span>
               )}
             </p>
@@ -432,17 +434,14 @@ function AchievementUnlockToast(props: {
             </p>
             {props.achievement.isHidden && (
               <p className="line-clamp-1 text-[11px] text-muted-foreground">
-                {t(
-                  "🤫 条件はナイショにしてね",
-                  "🤫 Please keep the condition a secret",
-                )}
+                {tl`🤫 条件はナイショにしてね`}
               </p>
             )}
             {props.achievement.rewardCoins > 0 && (
               <p className="flex animate-achievement-coin items-center gap-1 font-bold text-amber-600 text-sm dark:text-amber-400">
                 <CoinIcon className="size-4" />+{props.achievement.rewardCoins}
                 <span className="font-normal text-muted-foreground text-xs">
-                  {t("フリーコイン・7日有効", "free coins · 7 days")}
+                  {tl`フリーコイン・7日有効`}
                 </span>
               </p>
             )}
@@ -452,7 +451,7 @@ function AchievementUnlockToast(props: {
           type="button"
           onClick={leave}
           className="absolute top-2 right-2 rounded-full p-1 text-muted-foreground hover:bg-muted"
-          aria-label={t("閉じる", "Close")}
+          aria-label={tl`閉じる`}
         >
           <XIcon className="size-4" />
         </button>
@@ -470,7 +469,7 @@ function AchievementUnlockToast(props: {
           className="absolute right-3 bottom-2.5 flex items-center gap-1 rounded-full bg-gradient-to-r from-pink-500 to-violet-600 px-2.5 py-1 font-bold text-[11px] text-white shadow transition hover:brightness-110 active:scale-95"
         >
           <Share2Icon className="size-3" />
-          {t("シェア", "Share")}
+          {tl`シェア`}
         </button>
         <div className="absolute inset-x-0 bottom-0 h-0.5 bg-muted">
           <div
@@ -495,6 +494,7 @@ function AchievementBulkDialog(props: {
   onClose: () => void
 }) {
   const t = useTranslation()
+  const { t: tl } = useLingui()
   const navigate = useNavigate()
   const onShownRef = useRef(props.onShown)
   onShownRef.current = props.onShown
@@ -539,16 +539,10 @@ function AchievementBulkDialog(props: {
             </div>
           )}
           <DialogTitle className="text-xl">
-            {t(
-              `これまでの実績 ${props.items.length} 個を達成しました！`,
-              `You unlocked ${props.items.length} achievements!`,
-            )}
+            {tl`これまでの実績 ${props.items.length} 個を達成しました！`}
           </DialogTitle>
           <DialogDescription>
-            {t(
-              "Aipictors に実績が登場しました。これまでの創作や応援が、バッジになっています。",
-              "Achievements are here. Your past creations and cheers became badges.",
-            )}
+            {tl`Aipictors に実績が登場しました。これまでの創作や応援が、バッジになっています。`}
           </DialogDescription>
         </DialogHeader>
         <div className="grid max-h-[40vh] grid-cols-5 gap-2 overflow-y-auto py-2 sm:grid-cols-6">
@@ -573,10 +567,7 @@ function AchievementBulkDialog(props: {
         {props.coins > 0 && (
           <p className="flex animate-achievement-coin items-center justify-center gap-1.5 font-bold text-amber-600 dark:text-amber-400">
             <CoinIcon className="size-5" />
-            {t(
-              `お祝いに ${props.coins} フリーコイン（7日間有効）`,
-              `${props.coins} free coins as a gift (valid 7 days)`,
-            )}
+            {tl`お祝いに ${props.coins} フリーコイン（7日間有効）`}
           </p>
         )}
         <button
@@ -585,7 +576,10 @@ function AchievementBulkDialog(props: {
           className="achievement-shine relative flex h-11 w-full items-center justify-center gap-2 overflow-hidden rounded-full bg-gradient-to-r from-pink-500 via-fuchsia-500 to-violet-600 font-bold text-white shadow-lg shadow-pink-500/30 transition hover:brightness-110 active:scale-95"
         >
           <Share2Icon className="size-4" />
-          {t("実績カードをシェア", "Share my achievement card")}
+          {tl({
+            message: `実績カードをシェア`,
+            context: "Share my achievement card",
+          })}
         </button>
         <div className="flex flex-col gap-2 sm:flex-row-reverse">
           <Button
@@ -595,14 +589,14 @@ function AchievementBulkDialog(props: {
               navigate("/achievements")
             }}
           >
-            {t("実績を見る", "View achievements")}
+            {tl`実績を見る`}
           </Button>
           <Button
             variant="secondary"
             className="flex-1 rounded-full"
             onClick={props.onClose}
           >
-            {t("閉じる", "Close")}
+            {tl`閉じる`}
           </Button>
         </div>
       </DialogContent>

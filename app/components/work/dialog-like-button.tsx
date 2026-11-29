@@ -1,3 +1,4 @@
+import { useLingui } from "@lingui/react/macro"
 import { useApolloClient, useMutation } from "@apollo/client/index"
 import { graphql } from "gql.tada"
 import { Heart } from "lucide-react"
@@ -6,7 +7,6 @@ import { useLocation } from "react-router-dom"
 import { LoginDialogButton } from "~/components/login-dialog-button"
 import { KeyCodes } from "~/config"
 import { AuthContext } from "~/contexts/auth-context"
-import { useTranslation } from "~/hooks/use-translation"
 import { cn } from "~/lib/utils"
 import {
   fetchViewerWorkLike,
@@ -32,7 +32,7 @@ type Props = {
  * ダイアログ専用のいいねボタン - 幅いっぱいクリックできる領域
  */
 export function DialogLikeButton(props: Props): React.ReactNode {
-  const t = useTranslation()
+  const { t } = useLingui()
   const authContext = useContext(AuthContext)
   const location = useLocation()
   const apolloClient = useApolloClient()
@@ -276,13 +276,10 @@ export function DialogLikeButton(props: Props): React.ReactNode {
   if (authContext.isLoading || authContext.isNotLoggedIn) {
     return (
       <LoginDialogButton
-        label={t("いいね", "Like")}
+        label={t`いいね`}
         isLoading={authContext.isLoading || authContext.isLoggedIn}
         isWidthFull={true}
-        description={t(
-          "ログインして、いいねしてみましょう！",
-          "Log in and try liking it!",
-        )}
+        description={t`ログインして、いいねしてみましょう！`}
         triggerChildren={
           <div className="flex w-full cursor-pointer items-center justify-center rounded-lg bg-secondary/30 py-2 transition-colors hover:bg-secondary/50">
             <div className="flex items-center space-x-2">

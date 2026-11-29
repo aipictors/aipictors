@@ -1,3 +1,4 @@
+import { useLingui } from "@lingui/react/macro"
 import { EyeOff } from "lucide-react"
 import { toast } from "sonner"
 import { Button } from "~/components/ui/button"
@@ -5,7 +6,6 @@ import {
   useHideCoinSupportState,
   useSetHideCoinSupport,
 } from "~/hooks/use-hide-coin-support"
-import { useTranslation } from "~/hooks/use-translation"
 import { useNavigate } from "~/lib/app/locale-router"
 import { cn } from "~/lib/utils"
 
@@ -24,7 +24,7 @@ export function HideCoinSupportButton(props: {
   isShortOnMobile?: boolean
   className?: string
 }) {
-  const t = useTranslation()
+  const { t } = useLingui()
   const { isHide, isLoaded } = useHideCoinSupportState()
   const setHideCoinSupport = useSetHideCoinSupport()
   const navigate = useNavigate()
@@ -35,33 +35,27 @@ export function HideCoinSupportButton(props: {
     try {
       await setHideCoinSupport(true)
     } catch {
-      toast(t("保存できませんでした", "Could not save"))
+      toast(t`保存できませんでした`)
       return
     }
-    toast(
-      t(
-        "推しを表示しないようにしました。設定からいつでも戻せます",
-        "Oshi is now hidden. You can turn it back on in settings anytime",
-      ),
-      {
-        duration: 8000,
-        action: {
-          label: t("元に戻す", "Undo"),
-          onClick: () => {
-            setHideCoinSupport(false).catch(() => {
-              toast(t("保存できませんでした", "Could not save"))
-            })
-          },
-        },
-        cancel: {
-          label: t("設定", "Settings"),
-          onClick: () => navigate(OSHI_DISPLAY_SETTING_PATH),
+    toast(t`推しを表示しないようにしました。設定からいつでも戻せます`, {
+      duration: 8000,
+      action: {
+        label: t`元に戻す`,
+        onClick: () => {
+          setHideCoinSupport(false).catch(() => {
+            toast(t`保存できませんでした`)
+          })
         },
       },
-    )
+      cancel: {
+        label: t`設定`,
+        onClick: () => navigate(OSHI_DISPLAY_SETTING_PATH),
+      },
+    })
   }
 
-  const label = t("推しを非表示", "Hide Oshi")
+  const label = t`推しを非表示`
 
   return (
     <Button
@@ -69,10 +63,7 @@ export function HideCoinSupportButton(props: {
       variant="outline"
       onClick={() => void onHide()}
       aria-label={label}
-      title={t(
-        "推し・推しランキングをあなたの画面に表示しないようにします",
-        "Hide Oshi and Oshi rankings on your screens",
-      )}
+      title={t`推し・推しランキングをあなたの画面に表示しないようにします`}
       className={cn(
         "h-7 shrink-0 gap-1 rounded-full px-2.5 font-normal text-muted-foreground text-xs",
         props.className,
@@ -81,7 +72,7 @@ export function HideCoinSupportButton(props: {
       <EyeOff className="size-3.5" aria-hidden />
       {props.isShortOnMobile ? (
         <>
-          <span className="sm:hidden">{t("非表示", "Hide")}</span>
+          <span className="sm:hidden">{t`非表示`}</span>
           <span className="hidden sm:inline">{label}</span>
         </>
       ) : (

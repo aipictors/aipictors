@@ -13,32 +13,143 @@ msgstr ""
 "Language-Team: \n"
 "Plural-Forms: \n"
 
+#: app/components/genre-works/genre-works-page.tsx
+msgid "今週の人気"
+msgstr "Popular"
+
+#: app/components/pictor-run/pictor-run-overlay.tsx
+msgid "きせかえ"
+msgstr "Wardrobe"
+
+#: app/components/genre-works/genre-new-works.tsx
+msgid "すべての種類"
+msgstr "All types"
+
+#: app/components/work/work-promotion.tsx
+#: app/hooks/use-follow-nudge.ts
+msgid "フォロー"
+msgstr "Follow"
+
 #: app/routes/($lang)._main.posts.$post._index/components/work-article-badges.tsx
 msgid "ウィークリー入賞"
 msgstr "Weekly Rank"
+
+#: app/components/requests/requests-hub-nav.tsx
+msgid "募集"
+msgstr "Open calls"
+
+#: app/components/seo-hubs/seo-hub-view.tsx
+msgid "よく使われるネガティブプロンプト"
+msgstr "Common negative prompts"
 
 #: app/routes/($lang)._main.posts.$post._index/components/work-article.tsx
 msgid "参加お題"
 msgstr "Theme"
 
+#: app/components/genre-works/genre-works-page.tsx
+msgid "モデル一覧"
+msgstr "Models"
+
+#: app/components/requests/request-image-picker.tsx
+msgid "アニメーション画像・動画は32MBまでです"
+msgstr "Animated images and videos must be 32MB or smaller"
+
 #: app/routes/($lang)._main.posts.$post._index/components/work-article-badges.tsx
 msgid "マンスリー入賞"
 msgstr "Monthly Rank"
 
+#: app/components/password-login-form.tsx
+msgid "パスワードを隠す"
+msgstr "Hide password"
+
+#: app/components/seo-hubs/seo-hub-index-view.tsx
+#: app/components/seo-hubs/seo-hub-view.tsx
+msgid "呪文まとめ"
+msgstr "Prompt collections"
+
+#. placeholder {0}: crowd.lobby
+#: app/components/pictor-run/pictor-run-overlay.tsx
+msgid "{0}人"
+msgstr "{0}"
+
+#: app/hooks/use-pass-checkout.ts
+msgid "ログインが必要です。ログインしてから、もう一度お試しください。"
+msgstr "Please log in, then try again."
+
+#: app/components/login-dialog-content.tsx
+msgid "アドレスを変える"
+msgstr "Use another email"
+
+#: app/components/achievements/achievement-settings-card.tsx
+msgid "おまかせ"
+msgstr "Auto"
+
 #: app/routes/($lang)._main.posts.$post._index/components/work-markdown-view.tsx
 msgid "縦書き・見開き・しおり・文字の大きさ。折りたたみスマホやタブレットは見開きで"
 msgstr "Vertical text, two-page spread, bookmarks and text size"
+
+#: app/components/pictor-run/pictor-run-chat.tsx
+msgid "この書き込みを消しますか？"
+msgstr "Delete this message?"
+
+#. placeholder {0}: free.dailyImages
+#: app/components/plus-upsell-card.tsx
+msgid "こんな画像を自分でも作れます（無料で1日{0}枚）"
+msgstr "Make images like this yourself — {0} a day for free"
+
+#: app/components/coin-help-content.tsx
+msgid "報酬: クリエイター報酬に参加すると、あなたへの推しのうち有料のプレミアムコインの分が報酬として銀行口座へ振り込まれます（1,000 コインにつき 500 円。R18・R18G の作品を公開している人は対象外）。Amazon ギフト券への交換は終了しました。"
+msgstr "Rewards: join Creator Rewards to receive bank payouts for purchased Premium Coins sent to you as support (¥500 per 1,000 coins; creators who publish R18 / R18G works are not eligible). Amazon gift card exchange has ended."
 
 #. placeholder {0}: priceCoins.toLocaleString()
 #: app/routes/($lang)._main.posts.$post._index/components/work-promotion-button.tsx
 msgid "{0}枚で{days}日間宣伝する"
 msgstr "Promote for {days} days ({0} coins)"
 
+#: app/components/hidden-coin-support-notice.tsx
+msgid "推し・推しランキングを表示しない設定になっています。"
+msgstr "You have chosen to hide support and support rankings."
+
+#: app/components/user/follow-relation-view.tsx
+msgid "更新"
+msgstr "Refresh"
+
+#: app/components/button/follow-button.tsx
+msgid "フォローを解除しました"
+msgstr "Unfollowed"
+
+#. placeholder {0}: resolvedTargetUserName || targetUserId
+#: app/components/support-button.tsx
+msgid "{0} さんを推す"
+msgstr "Support {0}"
+
+#: app/components/seo-hubs/seo-hub-index-view.tsx
+msgid "名前で絞り込む"
+msgstr "Filter by name"
+
+#: app/components/achievements/achievement-watcher.tsx
+msgid "シェア"
+msgstr "Share"
+
 #: app/routes/($lang)._main.posts.$post._index/components/work-comment-list.tsx
 msgctxt "Load more"
 msgid "もっと見る"
 msgstr "Load more"
 
+#: app/components/album/public-album-list.tsx
+msgid "シリーズにいいね"
+msgstr "Like series"
+
+#: app/components/book-reader/book-reader.tsx
+msgid "挿絵を大きく表示"
+msgstr "Image"
+
+#: app/components/pictor-run/pictor-run-overlay.tsx
+msgid "ぴくたーちゃんラン"
+msgstr "Pictor-chan Run"
+
+#: app/components/pictor-run/pictor-run-ranking.tsx
+#: app/components/user/follow-relation-view.tsx
 #: app/routes/($lang)._main.posts.$post._index/components/work-user.tsx
 msgid "フォロワー"
 msgstr "Followers"
@@ -47,14 +158,111 @@ msgstr "Followers"
 msgid "見開き・しおり・文字の大きさ。タブレットや折りたたみスマホにも"
 msgstr "Two-page spread, bookmarks and text size"
 
+#: app/components/achievements/achievement-share-dialog.tsx
+msgid "実績カード"
+msgstr "Achievement card"
+
+#: app/components/mosaic-editor.tsx
+msgid "押している間は元の画像"
+msgstr "Hold to see the original"
+
+#: app/components/mosaic-editor.tsx
+msgid "完了"
+msgstr "Done"
+
+#: app/components/pictor-run/pictor-run-overlay.tsx
+msgid "WASD・矢印キーで歩く、スペースでジャンプ、看板の前で Enter、1〜8 であいさつ"
+msgstr "WASD or arrows to walk, Space to jump, Enter at a sign, 1-8 to greet"
+
+#: app/utils/to-omission-number-text.ts
+msgid "万"
+msgstr "K"
+
+#: app/components/support-button.tsx
+msgid "推すとは"
+msgstr "What is support?"
+
+#: app/components/user-models/user-model-pickup-banner.tsx
+msgid "使用"
+msgstr "Used"
+
+#: app/components/plus-member-notice.tsx
+msgid "解約を取り消します。{date} に、通常の料金で自動更新されます。"
+msgstr "We'll undo the cancellation. Your plan renews at the regular price on {date}."
+
+#: app/components/pictor-run/pictor-run-sticker-panel.tsx
+msgid "よく使う順"
+msgstr "Recently used"
+
+#: app/components/pictor-run/pictor-run-overlay.tsx
+msgid "一時停止中"
+msgstr "PAUSED"
+
+#: app/components/pictor-run/pictor-run-overlay.tsx
+msgid "チャット"
+msgstr "Chat"
+
+#: app/components/work/work-comment-section-final.tsx
+msgctxt "Initially hidden from view. Click to display."
+msgid "初期表示は非表示になります。クリックで表示されます。"
+msgstr "Initially hidden from view. Click to display."
+
+#: app/components/app/app-mobile-tab-bar.tsx
+#: app/components/genre-works/genre-works-page.tsx
+msgid "投稿"
+msgstr "Post"
+
 #: app/routes/($lang)._main.posts.$post._index/components/add-sticker-dialog.tsx
 msgid "画像を外す"
 msgstr "Remove image"
+
+#: app/components/mosaic-editor.tsx
+msgid "白抜き"
+msgstr "White"
 
 #: app/routes/($lang)._main.posts.$post._index/components/comment-report-dialog.tsx
 msgid "理由"
 msgstr "Reason"
 
+#: app/components/genre-works/genre-new-works.tsx
+msgctxt "Most liked"
+msgid "人気順"
+msgstr "Most liked"
+
+#: app/components/gallery-search-filters.tsx
+#: app/components/genre-works/genre-new-works.tsx
+msgctxt "Video"
+msgid "動画"
+msgstr "Video"
+
+#: app/components/login-dialog-content.tsx
+msgid "LINEで続ける"
+msgstr "Continue with LINE"
+
+#: app/components/genre-works/genre-new-works.tsx
+#: app/components/works-index/reading-works-page.tsx
+msgid "並び順"
+msgstr "Sort"
+
+#: app/components/gallery-search-filters.tsx
+msgctxt "Age Rating"
+msgid "対象年齢"
+msgstr "Age Rating"
+
+#: app/components/genre-works/genre-works-page.tsx
+msgid "作品を投稿"
+msgstr "Post a work"
+
+#: app/components/requests/request-showcase.tsx
+msgid "プランで制作"
+msgstr "Made via plan"
+
+#: app/components/pictor-run/pictor-run-ranking.tsx
+msgid "記録"
+msgstr "Score"
+
+#: app/components/work/work-comment-input.tsx
+#: app/components/work/work-comment-section-final.tsx
 #: app/routes/($lang)._main.posts.$post._index/components/work-comment-form.tsx
 msgid "コメントする"
 msgstr "Add a comment"
@@ -62,6 +270,14 @@ msgstr "Add a comment"
 #: app/routes/($lang)._main.posts.$post._index/components/sticker-publish-fields.tsx
 msgid "{tag} を外す"
 msgstr "Remove {tag}"
+
+#: app/components/app/app-not-found-page.tsx
+msgid "作品やタグを検索"
+msgstr "Search works and tags"
+
+#: app/components/book-reader/book-reader.tsx
+msgid "文字と表示の設定"
+msgstr "Display settings"
 
 #. placeholder {0}: discovery.modelName
 #: app/routes/($lang)._main.posts.$post._index/components/work-discovery-sections.tsx
@@ -72,21 +288,145 @@ msgstr "Made with {0}"
 msgid "スタンプを選ぶ"
 msgstr "Choose a sticker"
 
+#. placeholder {0}: props.targetUserName
+#: app/components/button/follow-button.tsx
+msgid "{0}さんのフォローを解除しました"
+msgstr "Unfollowed {0}"
+
+#: app/components/mosaic-editor.tsx
+msgid "濃さ"
+msgstr "Strength"
+
 #: app/routes/($lang)._main.posts.$post._index/components/add-sticker-dialog.tsx
 msgid "自分のコメントで使えます。あとから公開もできます"
 msgstr "Use it in your comments. You can publish it later"
+
+#: app/components/cross-platform-tooltip.tsx
+msgid "ヘルプ"
+msgstr "Help"
+
+#: app/components/verification-dialog.tsx
+msgid "認証が失敗いたしました。"
+msgstr "Verification failed."
+
+#: app/components/leave-survey-fields.tsx
+msgid "詳しい内容を書いてください"
+msgstr "Please add the details"
+
+#: app/components/button/follow-button.tsx
+#: app/components/hide-coin-support-button.tsx
+msgid "元に戻す"
+msgstr "Undo"
+
+#: app/components/sensitive/sensitive-toggle.tsx
+msgid "R18コンテンツは非表示です"
+msgstr "R18 content is hidden"
+
+#: app/components/ranking/ranking-awards-view.tsx
+msgid "ミュート・ブロック中のユーザーの作品"
+msgstr "Work by a muted or blocked user"
+
+#: app/components/home-footer.tsx
+msgid "コインの利用に関するガイドライン"
+msgstr "Coin Guidelines"
+
+#: app/components/creator-reward-badge.tsx
+msgid "参加する"
+msgstr "Join"
+
+#: app/components/release/release-image-lightbox.tsx
+msgid "画像の拡大表示"
+msgstr "Enlarged image"
+
+#: app/components/legal-page-nav.tsx
+msgid "規約・ポリシー"
+msgstr "Terms & policies"
+
+#: app/hooks/use-follow-nudge.ts
+msgid "フォローできませんでした"
+msgstr "Failed to follow the user"
+
+#: app/components/coin-help-content.tsx
+msgid "推しランキング"
+msgstr "Support ranking"
+
+#: app/components/pictor-run/pictor-run-overlay.tsx
+msgid "まだ記録がありません"
+msgstr "No records yet"
+
+#: app/components/achievements/achievement-settings-card.tsx
+msgctxt "Failed to save"
+msgid "保存できませんでした"
+msgstr "Failed to save"
 
 #: app/routes/($lang)._main.posts.$post._index/components/work-action-share.tsx
 msgid "作品を共有する"
 msgstr "Share work"
 
+#: app/components/hide-coin-support-button.tsx
+msgid "推しを表示しないようにしました。設定からいつでも戻せます"
+msgstr "Oshi is now hidden. You can turn it back on in settings anytime"
+
+#: app/components/sensitive/sensitive-age-gate.tsx
+msgid "「はい」を選ぶと、アカウントの表示設定でR18作品が見られるようになります（設定 > 表示コンテンツでいつでも戻せます）。"
+msgstr "Choosing \"Yes\" turns on R18 works in your display settings. You can change it any time."
+
+#: app/components/gallery-search-filters.tsx
+msgctxt "Sort Order"
+msgid "並び順"
+msgstr "Sort Order"
+
+#: app/components/gallery-search-filters.tsx
+#: app/components/user-models/user-model-browser.tsx
+#: app/components/work/sticker-dialog.tsx
+msgid "すべて"
+msgstr "All"
+
+#: app/components/coin-help-dialog.tsx
+msgid "コイン・pt・推しとは"
+msgstr "About coins, pt and support"
+
+#: app/components/coin-help-content.tsx
+msgid "貢献度ランキング"
+msgstr "Contribution ranking"
+
+#: app/components/support-super-chat.tsx
+msgctxt ", "
+msgid "・"
+msgstr ", "
+
+#. placeholder {0}: props.name
+#: app/components/seo-hubs/seo-hub-view.tsx
+msgid "{0}の呪文を、自分でも試してみませんか"
+msgstr "Try these {0} prompts yourself"
+
+#: app/components/pictor-run/pictor-run-overlay.tsx
+msgid "軽量モード: オン"
+msgstr "Lite mode: on"
+
+#: app/components/popular-works/popular-works-page.tsx
+msgid "日付を選ぶ"
+msgstr "Choose a date"
+
 #: app/routes/($lang)._main.posts.$post._index/components/work-comment-quick-stickers.tsx
 msgid "最近使った"
 msgstr "Recent"
 
+#: app/components/book-reader/book-reader.tsx
+msgid "本のように読む"
+msgstr "Book reader"
+
 #: app/routes/($lang)._main.posts.$post._index/components/work-image-analysis-request-card.tsx
 msgid "現在はAI判定を再依頼できません。"
 msgstr "AI analysis cannot be requested right now."
+
+#: app/components/search/sensitive-keyword-warning.tsx
+msgid "R18ページに移動します"
+msgstr "Moving to R18 page"
+
+#: app/components/support-button.tsx
+msgid "この作者はフリーコインを受け取らない設定です。推しの pt は届きます"
+msgstr "This creator does not receive free coins. Your support points are still added"
 
 #: app/routes/($lang)._main.posts.$post._index/components/comment-report-dialog.tsx
 #: app/routes/($lang)._main.posts.$post._index/components/report-dialog.tsx
@@ -94,31 +434,243 @@ msgctxt "Other"
 msgid "その他"
 msgstr "Other"
 
+#: app/components/requests/request-showcase.tsx
+#: app/components/sensitive/sensitive-age-gate.tsx
+msgid "次回から確認しない"
+msgstr "Don't ask again"
+
+#. placeholder {0}: spec.imagesPerRequest
+#. placeholder {1}: spec.dailyImages
+#: app/components/plus-member-notice.tsx
+msgid "終了後は 1回{0}枚・1日{1}枚の生成と広告なしが使えなくなります。続ける場合は、解約を取り消せます。"
+msgstr "After that you lose {0} images per click, {1} images a day and ad-free browsing. You can undo the cancellation to keep them."
+
+#: app/components/gallery-search-filters.tsx
+msgctxt "Search Works"
+msgid "作品検索"
+msgstr "Search Works"
+
+#: app/components/user-models/user-model-pickup-banner.tsx
+msgid "このモデルで生成"
+msgstr "Generate with this model"
+
+#: app/components/seo-hubs/seo-hub-view.tsx
+msgid "新着の作品"
+msgstr "New works"
+
+#. placeholder {0}: ratingLabel(autoModeration.moderatorRating)
+#: app/components/work/work-auto-moderation.tsx
+msgid "自動判定について運営が確認しました（区分: {0}）"
+msgstr "The team reviewed the automatic check (rating: {0})"
+
+#: app/components/requests/requests-hub-nav.tsx
+msgid "自分のプラン"
+msgstr "My plans"
+
+#: app/components/pictor-run/pictor-run-overlay.tsx
+msgid "走って集めたコインがたまります。コインと買ったものは、この端末に保存されます。"
+msgstr "Coins you collect while running add up. Coins and items are saved on this device."
+
+#: app/components/pictor-run/pictor-run-overlay.tsx
+msgid "🏃 走行中"
+msgstr "🏃 Running"
+
+#: app/components/pictor-run/pictor-run-overlay.tsx
+msgid "💬 チャットをひらく"
+msgstr "💬 Open chat"
+
+#. placeholder {0}: ratingLabel(autoModeration.previousRating)
+#. placeholder {1}: ratingLabel(autoModeration.appliedRating)
+#: app/components/work/work-auto-moderation.tsx
+msgid "年齢区分を「{0}」から「{1}」に変更しました。"
+msgstr "The age rating was changed from {0} to {1}."
+
+#: app/components/home-footer.tsx
+msgid "作り方ガイド"
+msgstr "Guides (Japanese)"
+
+#: app/components/pictor-run/pictor-run-overlay.tsx
+msgid "ステータスを消す"
+msgstr "Clear status"
+
+#: app/components/trial-terms.tsx
+msgid "はじめてプランに入る方が対象です。"
+msgstr "For people who've never had a paid plan. "
+
+#: app/components/pictor-run/pictor-run-overlay.tsx
+msgid "🏃 ここから走る"
+msgstr "🏃 Start running"
+
 #: app/routes/($lang)._main.posts.$post._index/components/add-sticker-dialog.tsx
 msgid "画像を変更"
 msgstr "Change image"
 
+#: app/components/verification-dialog.tsx
+msgid "認証が完了いたしました。"
+msgstr "Verification completed."
+
+#: app/components/requests/request-ui.tsx
+msgid "R18可"
+msgstr "R18 OK"
+
+#: app/components/work/work-promotion.tsx
+msgid "あなたの作品も宣伝できます"
+msgstr "Promote your work"
+
+#: app/components/achievements/achievement-settings-card.tsx
+msgid "実績の表示設定"
+msgstr "Achievement settings"
+
+#: app/components/app/app-not-found-page.tsx
+msgid "ぴくたーちゃんに話しかける"
+msgstr "Talk to Pictor-chan"
+
+#: app/components/genre-works/genre-works-page.tsx
+msgid "テイストの切り替え"
+msgstr "Switch taste"
+
+#: app/components/work/work-comment-section-final.tsx
 #: app/routes/($lang)._main.posts.$post._index/components/work-comment-response.tsx
 #: app/routes/($lang)._main.posts.$post._index/components/work-comment.tsx
 msgid "表示"
 msgstr "Show"
 
+#: app/components/support-button.tsx
+msgid "1枚 = 1pt"
+msgstr "1 = 1pt"
+
+#: app/components/support-button.tsx
+msgid "推す"
+msgstr "Support"
+
+#: app/components/list-like-count-menu-item.tsx
+msgid "一覧のいいね数"
+msgstr "Like counts in lists"
+
+#: app/components/support-button.tsx
+msgid "1枚 = 10pt"
+msgstr "1 = 10pt"
+
 #: app/routes/($lang)._main.posts.$post._index/components/recommend-button.tsx
 msgid "推薦"
 msgstr "Recommend"
 
+#: app/components/seo-hubs/seo-hub-view.tsx
+msgid "よく使われる呪文（プロンプト）"
+msgstr "Common prompt words"
+
+#: app/components/pictor-run/pictor-run-overlay.tsx
+msgid "影や細かい演出を減らして軽くします"
+msgstr "Fewer shadows and effects"
+
+#: app/components/login-dialog-content.tsx
+msgid "Xで続ける"
+msgstr "Continue with X"
+
+#: app/components/works-index/pictor-chan-hint.tsx
+msgid "ぴくたーちゃんの別の一言を聞く"
+msgstr "Ask Pictor-chan again"
+
+#: app/components/requests/user-request-plans-section.tsx
+msgctxt "All plans"
+msgid "プラン一覧"
+msgstr "All plans"
+
+#: app/components/user-works/user-works-tab-layout.tsx
+msgid "まだ作品がありません"
+msgstr "No works yet"
+
+#. placeholder {0}: item.rank
+#: app/components/pictor-run/pictor-run-ranking.tsx
+msgid "{0} 位"
+msgstr "#{0}"
+
+#: app/components/coin-help-content.tsx
+msgid "毎日付与されたフリーコインは当日 24:00 に失効します。フリーコインで推されると、推された枚数の 2/3（切り捨て）が受け取りから 30 日有効のフリーコインとして入ります（1 日 300 枚まで）。受け取ったフリーコインも生成や推しに使えます。生成ではプレミアムコインより先に、期限の近いものから使われます。"
+msgstr "Daily granted free coins expire at 24:00 on the same day. When you are supported with free coins, you receive 2/3 of the amount (rounded down) as free coins valid for 30 days (up to 300 a day). You can use them for generation or to support others. Free coins are consumed before premium coins during generation, soonest-expiring first."
+
+#: app/components/album/public-album-list.tsx
+msgid "シリーズをお気に入り登録するにはログインが必要です。"
+msgstr "You need to log in to favorite a series."
+
+#: app/components/pictor-run/pictor-run-overlay.tsx
+msgid "BGM"
+msgstr "Music"
+
+#: app/components/album/public-album-list.tsx
+msgctxt "Add favorite"
+msgid "お気に入り登録"
+msgstr "Add favorite"
+
+#: app/components/coin-help-content.tsx
+msgid "購入したプレミアムコインは購入日から 3 か月で失効します。応援で受け取ったプレミアムコインは、交換用の残高として管理される場合があります。"
+msgstr "Purchased premium coins expire 3 months after purchase. Premium coins received through support may be managed separately as exchangeable balance."
+
+#: app/components/login-dialog-button.tsx
+msgctxt "Login"
+msgid "ログイン"
+msgstr "Login"
+
 #: app/routes/($lang)._main.posts.$post._index/components/work-action-bookmark.tsx
 msgid "ブックマークから削除"
 msgstr "Remove from bookmarks"
+
+#: app/components/pictor-run/pictor-run-overlay.tsx
+msgid "軽量モード: オフ"
+msgstr "Lite mode: off"
+
+#: app/components/account-pause/account-pause-watcher.tsx
+msgid "停止したままログアウト"
+msgstr "Stay paused and log out"
+
+#: app/components/achievements/achievement-settings-card.tsx
+msgid "出さない"
+msgstr "Nothing"
 
 #: app/routes/($lang)._main.posts.$post._index/components/ai-evaluation-display.tsx
 #: app/routes/($lang)._main.posts.$post._index/components/ai-evaluation-radar-chart.tsx
 msgid "可愛さ"
 msgstr "Cuteness"
 
+#: app/components/login-dialog-content.tsx
+msgid "続けると"
+msgstr "By continuing, you agree to the "
+
+#: app/components/plan-upsell/member-limit-upsell.tsx
+msgid "買う →"
+msgstr "Buy →"
+
+#: app/components/login-dialog-content.tsx
+msgid "ユーザーIDとパスワードでログイン"
+msgstr "Log in with ID and password"
+
+#: app/components/referral/referral-watcher.tsx
+msgid "無料で登録すると、画像生成に使えるコインを受け取れます"
+msgstr "Sign up free and get coins for AI image generation"
+
 #: app/routes/($lang)._main.posts.$post._index/components/work-related-list.tsx
 msgid "表示の切り替え"
 msgstr "Change view"
+
+#: app/components/work/sticker-info-dialog.tsx
+msgid "タイトル："
+msgstr "Title: "
+
+#: app/components/onboarding-steps.tsx
+msgid "好きなもの"
+msgstr "Favorites"
+
+#: app/components/plan-upsell/member-limit-upsell.tsx
+msgid "戻る"
+msgstr "Back"
+
+#: app/components/requests/user-request-plans-section.tsx
+msgid "コインで依頼が届き、完了すると受け取れます"
+msgstr "Requests are paid in coins, which you receive when done"
+
+#: app/components/mosaic-editor.tsx
+msgid "画像を書き出せませんでした"
+msgstr "Failed to export the image"
 
 #: app/routes/($lang)._main.posts.$post._index/components/work-action-share.tsx
 msgid "共有"
@@ -128,13 +680,105 @@ msgstr "Share"
 msgid "無断転載、プライバシー、肖像権についての報告の場合は、転載元や侵害されている人物の情報を記載してください"
 msgstr "If reporting for unauthorized reposts, privacy, or image rights violations, please provide details of the original source or the person affected."
 
+#: app/components/pictor-run/pictor-run-overlay.tsx
+msgid "👗 きせかえをひらく"
+msgstr "👗 Open the wardrobe"
+
+#: app/components/verification-dialog.tsx
+msgid "本人確認で毎日無料で10枚生成可能です。"
+msgstr "With verification, you can generate 10 free works daily."
+
+#: app/components/app/app-mobile-tab-bar.tsx
+msgid "メインメニュー"
+msgstr "Main menu"
+
+#: app/components/achievements/user-achievement-showcase.tsx
+msgid "実績カードをシェア"
+msgstr "Share achievement card"
+
+#: app/components/sensitive/sensitive-blur.tsx
+msgid "作品をぼかす"
+msgstr "Blur works"
+
+#: app/components/seo-hubs/seo-hub-index-view.tsx
+msgid "AIイラストの呪文（プロンプト）まとめ"
+msgstr "AI art prompt collections"
+
+#: app/components/user/follow-relation-view.tsx
+msgid "ログインするとフォロー中のユーザーとフォロワーを確認できます"
+msgstr "Log in to see who you follow and your followers"
+
+#: app/components/requests/request-image-picker.tsx
+msgid "画像をアップロードできませんでした"
+msgstr "Could not upload the image"
+
+#: app/components/genre-works/genre-works-page.tsx
+msgid "タグ一覧"
+msgstr "All tags"
+
+#: app/components/seo-hubs/seo-hub-view.tsx
+msgid "関連するタグ"
+msgstr "Related tags"
+
 #: app/routes/($lang)._main.posts.$post._index/components/work-action-container.tsx
 msgid "匿名いいね"
 msgstr "Anonymous like"
 
+#: app/components/pictor-run/pictor-run-overlay.tsx
+msgid "はずす"
+msgstr "Take off"
+
+#. placeholder {0}: data.page + 1
+#: app/components/works-index/reading-works-page.tsx
+msgid "{0}ページ目"
+msgstr "Page {0}"
+
+#: app/components/search/sensitive-keyword-warning.tsx
+msgid "移動先"
+msgstr "Destination"
+
+#: app/components/pictor-run/pictor-run-overlay.tsx
+msgid "名前の上に出すステータス"
+msgstr "Status shown above your name"
+
+#: app/components/login-dialog-content.tsx
+msgid "Googleで続ける"
+msgstr "Continue with Google"
+
+#: app/components/app/app-error-page.tsx
+msgctxt "Reload"
+msgid "もう一度読み込む"
+msgstr "Reload"
+
 #: app/routes/($lang)._main.posts.$post._index/components/comment-report-dialog.tsx
 msgid "宣伝・勧誘・スパム"
 msgstr "Spam or solicitation"
+
+#. placeholder {0}: props.userName
+#: app/components/user/follow-suggestions.tsx
+msgid "{0}さんが好きな人はこちらもフォローしています"
+msgstr "People who follow {0} also follow"
+
+#: app/components/home-footer.tsx
+msgid "個人情報保護方針"
+msgstr "Privacy Policy"
+
+#: app/components/work/sticker-info-dialog.tsx
+msgctxt "Already Added"
+msgid "追加済み"
+msgstr "Already Added"
+
+#: app/components/pictor-run/pictor-run-sticker-panel.tsx
+msgid "スタンプをさがす"
+msgstr "Find stickers"
+
+#: app/components/genre-works/genre-works-page.tsx
+msgid "R18規約"
+msgstr "R18 terms"
+
+#: app/components/seo-hubs/seo-hub-view.tsx
+msgid "呪文付きの作品だけ見る"
+msgstr "Only works with prompts"
 
 #: app/routes/($lang)._main.posts.$post._index/components/ai-evaluation-radar-chart.tsx
 msgid "AI評価レーダーチャート"
@@ -144,6 +788,7 @@ msgstr "AI Evaluation Radar Chart"
 msgid "必要なモザイク加工がされていない"
 msgstr "Lack of required mosaics"
 
+#: app/components/pictor-run/pictor-run-chat.tsx
 #: app/routes/($lang)._main.posts.$post._index/components/work-comment-form.tsx
 #: app/routes/($lang)._main.posts.$post._index/components/work-comment-response.tsx
 #: app/routes/($lang)._main.posts.$post._index/components/work-comment.tsx
@@ -155,61 +800,273 @@ msgstr "Sticker"
 msgid "スタンプ「{0}」を送信"
 msgstr "Send sticker \"{0}\""
 
+#: app/components/pictor-run/pictor-run-ranking.tsx
+msgid "今週の順位"
+msgstr "Rank this week"
+
+#: app/components/creator-reward-badge.tsx
+msgid "保留中"
+msgstr "on hold"
+
+#: app/components/gallery-search-filters.tsx
+msgid "タイトル、タグ、説明文で検索"
+msgstr "Search by title, tags, description"
+
+#. placeholder {0}: props.status
+#: app/components/app/app-error-page.tsx
+msgid "エラーコード {0}。何度も続くときは少し時間をおいてください。"
+msgstr "Error code {0}. If this keeps happening, please try again later."
+
+#: app/components/responsive-pagination.tsx
+msgid "移動するページ番号"
+msgstr "Page number"
+
+#: app/components/sensitive/sensitive-age-gate.tsx
+msgid "いいえ（全年齢のページへ）"
+msgstr "No, go to all-ages pages"
+
+#: app/components/app/app-error-page.tsx
+msgid "うまく表示できませんでした"
+msgstr "Something went wrong"
+
+#: app/components/genre-works/genre-works-page.tsx
+msgid "画像生成を開く"
+msgstr "Open the generator"
+
+#: app/components/pictor-run/pictor-run-overlay.tsx
 #: app/routes/($lang)._main.posts.$post._index/components/work-comment-response.tsx
 #: app/routes/($lang)._main.posts.$post._index/components/work-comment.tsx
 msgid "ミュート中"
 msgstr "Muted"
 
+#: app/components/app/app-not-found-page.tsx
+#: app/components/genre-works/genre-works-page.tsx
+#: app/components/home-footer.tsx
+msgid "ランキング"
+msgstr "Rankings"
+
+#: app/components/book-reader/book-reader.tsx
+msgctxt "Bookmarks"
+msgid "しおり"
+msgstr "Bookmarks"
+
 #: app/routes/($lang)._main.posts.$post._index/components/work-related-list.tsx
 msgid "一覧で見る"
 msgstr "Grid view"
+
+#: app/components/support-button.tsx
+msgid "この作者は推しを受け付けていません"
+msgstr "This creator does not accept support"
+
+#: app/components/user-models/user-model-pickup-banner.tsx
+msgid "今週のピックアップモデル"
+msgstr "Model of the week"
+
+#: app/components/gallery-search-filters.tsx
+msgid "詳細オプション"
+msgstr "Advanced Options"
+
+#: app/components/support-button.tsx
+msgid "全部"
+msgstr "Max"
 
 #: app/routes/($lang)._main.posts.$post._index/components/work-article-generation-parameters.tsx
 msgctxt "Negative Prompts"
 msgid "ネガティブプロンプト"
 msgstr "Negative Prompts"
 
+#: app/components/support-success-dialog.tsx
+msgid "推しが完了しました"
+msgstr "Support sent"
+
 #: app/routes/($lang)._main.posts.$post._index/components/work-comment-premium-result-dialog.tsx
 msgid "購入完了を確認しました。"
 msgstr "Your purchase has been confirmed."
+
+#: app/components/gallery-search-filters.tsx
+msgid "クリア"
+msgstr "Clear"
+
+#. placeholder {0}: spec.imagesPerRequest
+#. placeholder {1}: spec.imagesPerRequest
+#: app/components/plus-member-notice.tsx
+msgid "同時生成枚数を{0}枚にすると、1回で{1}枚まとめて作れます"
+msgstr "Set images per click to {0} to make {0} at once"
+
+#: app/components/home-footer.tsx
+msgid "運営会社"
+msgstr "Company"
+
+#: app/components/login-dialog-button.tsx
+msgid "補足"
+msgstr "Supplementary"
+
+#: app/components/gallery-search-filters.tsx
+msgctxt "Has Prompt"
+msgid "プロンプトあり"
+msgstr "Has Prompt"
+
+#: app/utils/work/to-access-type-text.ts
+msgid "非公開"
+msgstr "Private"
+
+#: app/components/plus-member-notice.tsx
+msgid "取り消して続ける"
+msgstr "Undo and keep my plan"
+
+#: app/components/pictor-run/pictor-run-overlay.tsx
+msgid "スピード"
+msgstr "Speed"
+
+#: app/components/home-footer.tsx
+msgid "ユーザー主催投稿企画一覧"
+msgstr "User-hosted events"
 
 #: app/routes/($lang)._main.posts.$post._index/components/work-user.tsx
 msgid "作者を推す"
 msgstr "Support creator"
 
+#. placeholder {0}: profile.completedCount
+#: app/components/requests/user-request-plans-section.tsx
+msgid "完了 {0} 件"
+msgstr "{0} completed"
+
 #: app/routes/($lang)._main.posts.$post._index/components/add-sticker-dialog.tsx
 msgid "追加しています"
 msgstr "Adding"
 
+#: app/components/verification-dialog.tsx
+msgid "LINE で本人確認"
+msgstr "Verify with LINE"
+
+#: app/components/sensitive/dlsite-affiliate-card.tsx
+msgid "DLsite で人気の AI 生成作品"
+msgstr "Popular AI works on DLsite"
+
 #: app/routes/($lang)._main.posts.$post._index/components/work-image-analysis-request-card.tsx
 msgid "AI判定を再依頼"
 msgstr "Request AI analysis"
+
+#: app/components/account-pause/account-pause-watcher.tsx
+msgid "おかえりなさい。アカウントを再開しました。"
+msgstr "Welcome back! Your account is active again."
+
+#: app/components/genre-works/genre-works-page.tsx
+msgid "今週の人気作品によく付いているタグ"
+msgstr "Tags on this week's popular works"
+
+#: app/utils/work/to-access-type-text.ts
+msgid "限定公開"
+msgstr "Limited"
+
+#: app/components/pictor-run/pictor-run-overlay.tsx
+msgid "コイン {coins} まい ・ ベスト {best} m"
+msgstr "{coins} coins · Best {best} m"
+
+#: app/components/page/login-page.tsx
+msgid "ここから先はログインが必要です"
+msgstr "Please log in to continue"
 
 #. placeholder {0}: toDateTimeText(props.imageAnalysisRequestAvailableAt)
 #: app/routes/($lang)._main.posts.$post._index/components/work-image-analysis-request-card.tsx
 msgid "AI判定の再依頼は {0} 以降に可能です。"
 msgstr "You can request AI analysis again after {0}."
 
+#. placeholder {0}: user.name
+#: app/hooks/use-follow-nudge.ts
+msgid "{0}さんをフォローしました"
+msgstr "Followed {0}"
+
+#. placeholder {0}: toYen(preview.chargedNowAmountJpy)
+#: app/components/plan-upsell/member-limit-upsell.tsx
+msgid "{0}を支払って変更する"
+msgstr "Pay {0} and switch"
+
+#: app/components/pictor-run/pictor-run-overlay.tsx
+msgid "タップで再開"
+msgstr "Tap to resume"
+
+#: app/components/plan-upsell/member-limit-upsell.tsx
+msgid "ライトの方だけ"
+msgstr "Lite members only"
+
+#. placeholder {0}: toYen(current.price)
+#: app/components/plan-upsell/member-limit-upsell.tsx
+msgid "/月（今は{0}）"
+msgstr "/mo (now {0})"
+
 #: app/routes/($lang)._main.posts.$post._index/components/work-comment-quick-stickers.tsx
 msgid "すぐ送れるスタンプ"
 msgstr "Quick stickers"
 
+#: app/components/requests/request-image-picker.tsx
+msgid "外す"
+msgstr "Remove"
+
+#: app/components/support-button.tsx
+msgid "自分のお気に入りのクリエイターを支援・応援でき、送ったコインに応じて推し pt が加算されます。"
+msgstr "You can support your favorite creators, and sent coins are converted into support pt."
+
+#: app/components/achievements/comment-achievement-chip.tsx
+msgid "Lv.{level} {tierName}"
+msgstr "Lv.{level} {tierName}"
+
+#: app/components/search/sensitive-keyword-warning.tsx
+msgid "R18ページに移動"
+msgstr "Go to R18 Page"
+
+#: app/components/coin-help-content.tsx
+msgid "フリーコインは、主に毎日の付与やキャンペーンで受け取る無料コインです。画像生成に使えるほか、ユーザーを応援する用途にも使えます。"
+msgstr "Free coins are complimentary coins mainly granted daily or through campaigns. They can be used for image generation and also for supporting users."
+
+#: app/components/achievements/achievement-share-dialog.tsx
+msgid "ほかのアプリ"
+msgstr "More apps"
+
 #: app/routes/($lang)._main.posts.$post._index/components/comment-report-dialog.tsx
 msgid "禁止コンテンツへの誘導"
 msgstr "Links to prohibited content"
+
+#: app/components/login-dialog-content.tsx
+msgid "メールアドレスで続ける（パスワードは不要です）"
+msgstr "Continue with email (no password needed)"
 
 #: app/routes/($lang)._main.posts.$post._index/components/delete-sticker-confirm-dialog.tsx
 msgctxt "Do you want to delete this stamp?"
 msgid "スタンプを削除しますか？"
 msgstr "Do you want to delete this stamp?"
 
+#: app/components/popular-works/popular-works-page.tsx
+msgid "全年齢"
+msgstr "All ages"
+
+#: app/components/popular-works/popular-works-page.tsx
+msgid "R18 の人気作品はログインすると見られます"
+msgstr "Log in to see popular R18 works"
+
 #: app/routes/($lang)._main.posts.$post._index/components/add-sticker-dialog.tsx
 msgid "画像のアップロードに失敗しました"
 msgstr "Failed to upload the image"
 
+#: app/components/user/follow-relation-view.tsx
+msgid "登録が新しい順"
+msgstr "Newest account"
+
+#: app/components/plan-upsell/member-limit-upsell.tsx
+msgid "今日だけ +100枚"
+msgstr "+100 images, just for today"
+
+#: app/components/list-like-count-menu-item.tsx
+msgid "一覧のいいね数を表示する"
+msgstr "Show like counts in lists"
+
 #: app/routes/($lang)._main.posts.$post._index/components/work-promotion-button.tsx
 msgid "全年齢の枠"
 msgstr "All-ages slot"
+
+#: app/components/pictor-run/pictor-run-ranking.tsx
+msgid "するとランキングに参加できます"
+msgstr " to join the ranking"
 
 #: app/routes/($lang)._main.posts.$post._index/components/report-dialog.tsx
 msgid "プライバシーまたは肖像権を侵害している"
@@ -219,46 +1076,146 @@ msgstr "Privacy or image rights violation"
 msgid "正方形に切り抜きます（アニメーションはそのまま）"
 msgstr "Cropped to a square (animations are kept as is)"
 
+#: app/components/user-models/user-model-pickup-banner.tsx
+msgid "お題・ランキング"
+msgstr "Theme & ranking"
+
 #: app/routes/($lang)._main.posts.$post._index/components/delete-comment-confirm-dialog.tsx
 #: app/routes/($lang)._main.posts.$post._index/components/delete-sticker-confirm-dialog.tsx
 #: app/routes/($lang)._main.posts.$post._index/components/delete-work-confirm-dialog.tsx
 msgid "削除"
 msgstr "Delete"
 
+#: app/components/requests/requests-hub-nav.tsx
+msgid "プランを出品する"
+msgstr "List a plan"
+
+#. placeholder {0}: ranking.me.rank
+#. placeholder {1}: ranking.me.score.toLocaleString()
+#: app/components/pictor-run/pictor-run-ranking.tsx
+msgid "あなたは {0} 位（{1} m）"
+msgstr "You are #{0} ({1} m)"
+
+#: app/components/user/follow-relation-view.tsx
+msgid "フォローが古い順"
+msgstr "Oldest follow"
+
 #: app/routes/($lang)._main.posts.$post._index/components/work-article-badges.tsx
 msgid "オリジナル（運営確認）"
 msgstr "Original (verified)"
+
+#: app/components/mosaic-editor.tsx
+msgid "自動モザイクに失敗しました。手で塗ってください"
+msgstr "Auto mosaic failed. Please paint by hand"
+
+#: app/components/work-media-badge.tsx
+msgid "動画作品"
+msgstr "Video"
+
+#: app/components/legal-page-nav.tsx
+msgid "使い方は"
+msgstr "For how-tos, see the"
+
+#: app/components/pictor-run/pictor-run-ranking.tsx
+msgid "もらったいいね"
+msgstr "Likes received"
+
+#: app/components/pictor-run/pictor-run-chat.tsx
+msgid "送る"
+msgstr "Send"
 
 #: app/routes/($lang)._main.posts.$post._index/components/report-dialog.tsx
 msgid "商業用の広告や宣伝、勧誘を目的とする情報が含まれている"
 msgstr "Contains commercial content or solicitation"
 
+#: app/components/legal-page-nav.tsx
+msgid "要点は読みやすくするための言い換えです。正式な内容は下の本文です。"
+msgstr "This summary is for convenience only; the full text below is what applies."
+
+#: app/components/requests/request-image-picker.tsx
+msgid "送れるのは画像・アニメーション画像（GIF / APNG / WebP）・動画（mp4 / webm / mov）です"
+msgstr "Only images, animated images (GIF / APNG / WebP) and videos (mp4 / webm / mov) can be sent"
+
 #: app/routes/($lang)._main.posts.$post._index/components/work-image-analysis-request-card.tsx
 msgid "この作品はすでにAI判定済みです。"
 msgstr "This work has already been AI analyzed."
+
+#: app/components/coin-help-content.tsx
+msgid "推しランキング・貢献度ランキングとは"
+msgstr "What are support and contribution rankings?"
+
+#: app/components/seo-hubs/seo-hub-view.tsx
+msgid "この呪文で生成"
+msgstr "Generate with this"
 
 #: app/routes/($lang)._main.posts.$post._index/components/work-promotion-button.tsx
 msgid "R18 の枠"
 msgstr "R18 slot"
 
+#: app/components/user/follow-relation-view.tsx
+msgctxt "Try again"
+msgid "もう一度読み込む"
+msgstr "Try again"
+
+#: app/components/login-dialog-content.tsx
+msgid "確認メールを送る"
+msgstr "Send me a link"
+
 #: app/routes/($lang)._main.posts.$post._index/components/post-acess-type-banner.tsx
 msgid "非公開（アーカイブ）"
 msgstr "Private (Archived)"
 
+#: app/components/work/work-comment-input.tsx
 #: app/routes/($lang)._main.posts.$post._index/components/work-comment-input.tsx
 msgid "初期表示は非表示になります。クリックで表示されます。"
 msgstr "You can check new works with this tag in your timeline"
+
+#: app/components/pictor-run/pictor-run-sticker-panel.tsx
+#: app/components/user-works/user-works-tab-layout.tsx
+msgid "新しい順"
+msgstr "Newest"
 
 #: app/routes/($lang)._main.posts.$post._index/components/work-article-badges.tsx
 msgctxt "Promoted"
 msgid "宣伝作品"
 msgstr "Promoted"
 
+#: app/components/pictor-run/pictor-run-overlay.tsx
+msgid "あいさつ"
+msgstr "Greet"
+
+#: app/components/mosaic-editor.tsx
+msgctxt "Move"
+msgid "移動"
+msgstr "Move"
+
 #: app/routes/($lang)._main.posts.$post._index/components/ai-evaluation-display.tsx
 #: app/routes/($lang)._main.posts.$post._index/components/ai-evaluation-radar-chart.tsx
 msgid "構図"
 msgstr "Composition"
 
+#: app/components/seo-hubs/seo-hub-index-view.tsx
+msgid "R18 AIイラストの呪文（プロンプト）まとめ"
+msgstr "R18 AI art prompt collections"
+
+#: app/components/user-models/user-model-browser.tsx
+msgid "モデルを検索"
+msgstr "Search models"
+
+#: app/components/horizontal-scroll-track.tsx
+msgctxt "Previous"
+msgid "前へ"
+msgstr "Previous"
+
+#: app/components/mosaic-editor.tsx
+msgid "なぞって囲んだ所にモザイク"
+msgstr "Draw around an area to mosaic it"
+
+#: app/components/pictor-run/pictor-run-overlay.tsx
+msgid "再開"
+msgstr "Resume"
+
+#: app/components/images-preview.tsx
 #: app/routes/($lang)._main.posts.$post._index/components/work-video-view.tsx
 msgid "キャプション"
 msgstr "Caption"
@@ -272,11 +1229,49 @@ msgstr "Confirmation"
 msgid "報告内容を選択してください"
 msgstr "Please select a reason"
 
+#: app/components/mosaic-editor.tsx
+msgid "ぼかし"
+msgstr "Blur"
+
+#: app/components/seo-hubs/seo-hub-index-view.tsx
+msgctxt "Prompts"
+msgid "呪文まとめ"
+msgstr "Prompts"
+
+#: app/components/requests/request-image-picker.tsx
+msgid "ドロップ可"
+msgstr "or drop"
+
+#: app/components/work/work-comment-input.tsx
+#: app/components/work/work-comment-section-final.tsx
 #: app/routes/($lang)._main.posts.$post._index/components/work-comment-input.tsx
 #: app/routes/($lang)._main.posts.$post._index/hooks/use-work-comment-list.ts
 msgid "送信に失敗しました。しばらくしてから再度お試しください。"
 msgstr "Failed to send. Please try again later."
 
+#: app/components/genre-works/genre-works-page.tsx
+msgid "ガイドライン"
+msgstr "Guidelines"
+
+#: app/components/home-footer.tsx
+msgid "お問い合わせ"
+msgstr "Contact"
+
+#: app/components/coin-help-content.tsx
+msgid "コイン設定"
+msgstr "Coin settings"
+
+#: app/components/app/app-error-page.tsx
+#: app/components/app/app-not-found-page.tsx
+msgid "トップページへ戻る"
+msgstr "Back to the top page"
+
+#: app/components/sensitive/sensitive-age-gate.tsx
+msgid "はい（18歳以上）"
+msgstr "Yes, I'm 18+"
+
+#: app/components/app/app-not-found-page.tsx
+#: app/components/seo-hubs/seo-hub-index-view.tsx
 #: app/routes/($lang)._main.posts.$post._index/components/work-discovery-sections.tsx
 msgid "人気のタグ"
 msgstr "Popular tags"
@@ -285,26 +1280,70 @@ msgstr "Popular tags"
 msgid "スタンプ広場に載り、誰でも使えます"
 msgstr "Listed in the sticker square for everyone"
 
+#: app/components/pictor-run/pictor-run-overlay.tsx
+#: app/components/pictor-run/pictor-run-ranking.tsx
+msgid "とじる"
+msgstr "Close"
+
 #: app/routes/($lang)._main.posts.$post._index/components/work-next-and-previous.tsx
 msgid "前後の作品"
 msgstr "Next and Previous Works"
 
+#: app/components/seo-hubs/seo-hub-view.tsx
+msgid "呪文を公開している人気作品で使われたモデルです。"
+msgstr "Models used by popular works with public prompts."
+
+#: app/components/user/follow-relation-view.tsx
+msgid "最近フォローした順"
+msgstr "Recently followed"
+
+#: app/components/sensitive/sensitive-toggle.tsx
+msgid "非表示にする"
+msgstr "Hide"
+
+#: app/components/creator-rewards-notice.tsx
+msgid "クリエイター報酬（銀行振込）"
+msgstr "Creator Rewards (bank payout)"
+
 #: app/routes/($lang)._main.posts.$post._index/components/work-action-share-x.tsx
 msgid "Xで共有する"
 msgstr "Share on X"
+
+#: app/components/home-footer.tsx
+#: app/components/popular-works/popular-works-page.tsx
+msgid "今日の人気作品"
+msgstr "Today's popular works"
+
+#: app/components/achievements/achievement-share-dialog.tsx
+msgid "コピーできませんでした"
+msgstr "Failed to copy"
 
 #: app/routes/($lang)._main.posts.$post._index/components/work-comment-response.tsx
 #: app/routes/($lang)._main.posts.$post._index/components/work-comment.tsx
 msgid "既に削除済みの可能性があります、しばらくしたら反映されます"
 msgstr "It may have already been deleted, it will be reflected after a while"
 
+#: app/components/gallery-search-filters.tsx
+msgid "作品設定"
+msgstr "Work Settings"
+
 #: app/routes/($lang)._main.posts.$post._index/components/report-dialog.tsx
 msgid "サイトで禁止されているコンテンツへの誘導が含まれている"
 msgstr "Contains links to prohibited content"
 
+#: app/components/work/sticker-dialog.tsx
 #: app/routes/($lang)._main.posts.$post._index/components/sticker-dialog.tsx
 msgid "ブロック中のユーザーにはスタンプを送信できません"
 msgstr "Cannot send stickers to blocked users"
+
+#: app/components/user-models/user-model-pickup-banner.tsx
+msgctxt " times"
+msgid "回"
+msgstr " times"
+
+#: app/components/home-footer.tsx
+msgid "AipictorsはAIイラスト・AIフォト・AIグラビア・AI小説投稿サイトです。"
+msgstr "Aipictors is a community for posting and discovering AI illustrations, AI photos and AI novels."
 
 #: app/routes/($lang)._main.posts.$post._index/components/work-action-share-note.tsx
 msgid "noteで共有する"
@@ -314,9 +1353,45 @@ msgstr "Share on note"
 msgid "位"
 msgstr "Rank"
 
+#: app/components/plus-entry-notice.tsx
+#: app/components/plus-member-notice.tsx
+msgid "この案内を閉じる"
+msgstr "Dismiss this message"
+
+#: app/components/pictor-run/pictor-run-overlay.tsx
+msgid "ステータスを自分で書く"
+msgstr "Write your own status"
+
+#: app/components/work/work-comment-section-final.tsx
 #: app/routes/($lang)._main.posts.$post._index/components/work-comment-list.tsx
 msgid "コメント"
 msgstr "Comments"
+
+#: app/components/seo-hubs/seo-hub-view.tsx
+msgid "にまとめています。"
+msgstr "."
+
+#: app/components/hide-coin-support-button.tsx
+msgid "推し・推しランキングをあなたの画面に表示しないようにします"
+msgstr "Hide Oshi and Oshi rankings on your screens"
+
+#: app/components/drag/sortable-item.tsx
+msgctxt "Move earlier"
+msgid "前へ"
+msgstr "Move earlier"
+
+#: app/components/app/app-not-found-page.tsx
+msgctxt "Past masterpieces"
+msgid "過去の名作"
+msgstr "Past masterpieces"
+
+#: app/components/coin-help-content.tsx
+msgid "Aipictors では、画像生成に使うコインと、ユーザーを応援するときの pt が連動しています。どのコインが何に使えるか、ランキングがどう決まるかをここでまとめて確認できます。"
+msgstr "On Aipictors, coins used for image generation are also connected to support pt for users. This guide explains what each coin can be used for and how rankings are calculated."
+
+#: app/components/work/work-promotion.tsx
+msgid "おすすめ作品"
+msgstr "Recommended works"
 
 #: app/routes/($lang)._main.posts.$post._index/components/comment-report-dialog.tsx
 msgid "コメントを報告しました。あなたの画面では非表示にしました。ご協力ありがとうございます。"
@@ -326,17 +1401,51 @@ msgstr "The comment has been reported and hidden on your screen. Thank you."
 msgid "コピーに失敗しました。"
 msgstr "Failed to copy."
 
+#: app/components/mosaic-editor.tsx
+msgid "消すで範囲を減らせます"
+msgstr "Erase to shrink the area"
+
+#: app/components/requests/request-showcase.tsx
+msgid "依頼者の許可を得て、透かしを入れて公開しています。"
+msgstr "Shown with a watermark, with the requester's permission."
+
 #: app/routes/($lang)._main.posts.$post._index/components/work-editor-button.tsx
 msgid "編集"
 msgstr "Edit"
+
+#: app/components/achievements/achievement-share-dialog.tsx
+msgid "画像を保存"
+msgstr "Save image"
+
+#: app/components/pictor-run/pictor-run-chat.tsx
+msgid "チャットの背景を変える"
+msgstr "Change chat background"
 
 #: app/routes/($lang)._main.posts.$post._index/components/work-action-menu.tsx
 msgid "一括ダウンロード"
 msgstr "All Download"
 
+#: app/components/support-button.tsx
+msgid "お気に入りのクリエイターにコインを送って、支援や応援の気持ちを届ける機能です。"
+msgstr "Support lets you send coins to your favorite creators and show your appreciation."
+
+#. placeholder {0}: PICTOR_RUN_STAGES.length
+#. placeholder {1}: Math.min(bestStage, PICTOR_RUN_STAGES.length)
+#: app/components/pictor-run/pictor-run-overlay.tsx
+msgid "ステージは全 {0} 種類 ・ {1} 種類まで到達"
+msgstr "{0} stages · reached {1}"
+
+#: app/components/book-reader/book-reader.tsx
+msgid "ページを移動"
+msgstr "Go to page"
+
 #: app/routes/($lang)._main.posts.$post._index/components/work-action-menu.tsx
 msgid "通知内容を入力してください"
 msgstr "Please enter a message"
+
+#: app/components/hide-coin-support-button.tsx
+msgid "推しを非表示"
+msgstr "Hide Oshi"
 
 #: app/routes/($lang)._main.posts.$post._index/components/work-action-copy-url.tsx
 msgid "URLのコピーに失敗しました。"
@@ -347,12 +1456,42 @@ msgstr "Failed to copy URL."
 msgid "一貫性"
 msgstr "Consistency"
 
+#: app/components/drag/file-name-label.tsx
+msgid "押すとファイル名を変更できます"
+msgstr "Click to rename"
+
+#: app/components/button/follow-button.tsx
+msgid "フォロー解除"
+msgstr "Unfollow"
+
+#: app/components/gallery-search-filters.tsx
+msgctxt "All Ages"
+msgid "全年齢"
+msgstr "All Ages"
+
+#: app/components/user-models/user-model-pickup-banner.tsx
+msgid "ユーザーが作ったモデルで生成して、そのまま投稿できます。"
+msgstr "Generate with a model made by our users and post it right away."
+
+#: app/components/work/work-promotion.tsx
+msgid "の付いた作品はクリエイターの宣伝です"
+msgstr "marks works promoted by their creators"
+
+#: app/components/pictor-run/pictor-run-overlay.tsx
+msgid "クリック / P で再開"
+msgstr "Click / P to resume"
+
 #: app/routes/($lang)._main.posts.$post._index/components/work-article.tsx
 #: app/routes/($lang)._main.posts.$post._index/components/work-comment-response.tsx
 #: app/routes/($lang)._main.posts.$post._index/components/work-comment.tsx
 msgid "日本語に翻訳"
 msgstr "Translate to Japanese"
 
+#: app/components/pictor-run/pictor-run-ranking.tsx
+msgid "距離・コイン"
+msgstr "Distance · coins"
+
+#: app/components/genre-works/genre-new-works.tsx
 #: app/routes/($lang)._main.posts.$post._index/components/ai-evaluation-display.tsx
 #: app/routes/($lang)._main.posts.$post._index/components/work-related-list.tsx
 msgid "もっと見る"
@@ -362,21 +1501,98 @@ msgstr "Show more"
 msgid "選択してください"
 msgstr "Please select"
 
+#: app/components/pictor-run/pictor-run-ranking.tsx
+msgid "プロフィールを見る"
+msgstr "View profile"
+
+#: app/components/user/follow-relation-view.tsx
+msgid "フォローされたのが古い順"
+msgstr "Oldest follower"
+
+#: app/components/work/work-auto-moderation.tsx
+msgid "画像の年齢区分を自動で確認しています…"
+msgstr "Checking the age rating…"
+
+#: app/components/support-button.tsx
+msgid "推しに失敗しました"
+msgstr "Support failed"
+
+#: app/components/work/work-comment-section-final.tsx
+msgid "まだコメントはありません"
+msgstr "No comments yet"
+
+#: app/components/user-models/user-model-browser.tsx
+msgid "並び替え"
+msgstr "Sort"
+
+#: app/components/sensitive/sensitive-toggle.tsx
+msgid "年齢制限コンテンツ"
+msgstr "Age-Restricted Content"
+
+#. placeholder {0}: summary.unlockedCount
+#: app/components/achievements/user-achievement-showcase.tsx
+msgid "実績 {0}"
+msgstr "{0} achievements"
+
+#: app/components/password-login-form.tsx
+msgid "パスワードを表示"
+msgstr "Show password"
+
 #: app/routes/($lang)._main.posts.$post._index/hooks/use-work-comment-list.ts
 msgid "いいねの取り消しに失敗しました。通信エラーが発生しています。"
 msgstr "Failed to unlike. Please try again."
+
+#. placeholder {0}: item.rank
+#. placeholder {1}: item.user.name
+#: app/components/pictor-run/pictor-run-ranking.tsx
+msgid "{0} 位 {1} の情報を見る"
+msgstr "#{0} {1}: view details"
 
 #: app/routes/($lang)._main.posts.$post._index/components/comment-reactions.tsx
 msgid "リアクションできませんでした"
 msgstr "Failed to react"
 
+#: app/components/pictor-run/pictor-run-overlay.tsx
+msgid "いまは読み込めません"
+msgstr "Could not load right now"
+
+#: app/components/home-footer.tsx
+msgid "ランキング（ユーザー）"
+msgstr "User rankings"
+
+#: app/components/book-reader/book-reader.tsx
+msgid "文字と表示"
+msgstr "Display"
+
+#: app/components/button/tag-follow-button.tsx
+msgid "お気に入り登録"
+msgstr "Follow"
+
+#. placeholder {0}: props.items.length
+#: app/components/achievements/achievement-watcher.tsx
+msgid "これまでの実績 {0} 個を達成しました！"
+msgstr "You unlocked {0} achievements!"
+
 #: app/routes/($lang)._main.posts.$post._index/components/work-prev-next-bar.tsx
 msgid "古い作品"
 msgstr "Older"
 
+#: app/components/verification-dialog.tsx
+msgid "お試しプランの生成が終了いたしました。"
+msgstr "The free trial has ended."
+
 #: app/routes/($lang)._main.posts.$post._index/components/add-sticker-dialog.tsx
 msgid "画像を選択してください"
 msgstr "Please select an image"
+
+#: app/components/pictor-run/pictor-run-overlay.tsx
+msgid "動かすスティック"
+msgstr "Move stick"
+
+#: app/components/home-footer.tsx
+msgctxt "Legal Notice"
+msgid "特定商取引法に基づく表記"
+msgstr "Legal Notice"
 
 #: app/routes/($lang)._main.posts.$post._index/components/work-article-tags.tsx
 msgid "タグを編集"
@@ -386,17 +1602,55 @@ msgstr "Edit tags"
 msgid "問題を報告する"
 msgstr "Report an issue"
 
+#: app/components/coin-amount-stepper.tsx
+msgid "{unit} 枚減らす（長押しで連続）"
+msgstr "Remove {unit} (hold to repeat)"
+
 #: app/routes/($lang)._main.posts.$post._index/components/work-promotion-button.tsx
 msgid "この作品を宣伝する"
 msgstr "Promote this work"
+
+#: app/components/user/follow-relation-view.tsx
+msgid "{option}件"
+msgstr "{option}"
+
+#: app/components/achievements/achievement-settings-card.tsx
+msgid "オンにすると、実績を達成しても画面にカードを出しません（コインは今までどおり届きます）"
+msgstr "No pop-up when you unlock an achievement (you still get the coins)"
+
+#: app/components/home-footer.tsx
+msgid "AIモデルをさがす"
+msgstr "Browse AI models"
+
+#: app/components/password-login-form.tsx
+msgid "ユーザーID"
+msgstr "User ID"
 
 #: app/routes/($lang)._main.posts.$post._index/components/work-video-view.tsx
 msgid "自動再生"
 msgstr "Autoplay"
 
+#: app/components/book-reader/book-reader.tsx
+msgctxt "Title"
+msgid "扉"
+msgstr "Title"
+
+#: app/components/plus-member-notice.tsx
+msgid "このまま続ける"
+msgstr "Keep my plan"
+
 #: app/routes/($lang)._main.posts.$post._index/components/work-comment-form.tsx
 msgid "ログインするとコメントできます"
 msgstr "Log in to comment"
+
+#: app/components/seo-hubs/seo-hub-view.tsx
+msgid "モデル"
+msgstr "Model"
+
+#: app/components/plus-member-notice.tsx
+msgctxt "Never mind"
+msgid "やめる"
+msgstr "Never mind"
 
 #: app/routes/($lang)._main.posts.$post._index/components/work-comment-form.tsx
 msgid "隠し付き：最初は伏せて表示され、押すと見えます"
@@ -410,23 +1664,102 @@ msgstr "Privacy violation"
 msgid "作品に戻る"
 msgstr "Back to work"
 
+#: app/components/home-footer.tsx
+msgid "企画・コンテスト一覧"
+msgstr "All events & contests"
+
+#: app/components/pictor-run/pictor-run-overlay.tsx
 #: app/routes/($lang)._main.posts.$post._index/components/work-video-view.tsx
 msgid "オフ"
 msgstr "Off"
+
+#: app/components/plan-upsell/member-limit-upsell.tsx
+msgid "/月"
+msgstr "/mo"
 
 #: app/routes/($lang)._main.posts.$post._index/components/work-image-analysis-request-card.tsx
 msgid "本日の再依頼回数の上限に達しています。"
 msgstr "You have reached today's request limit."
 
+#: app/components/work/work-auto-moderation.tsx
+msgid "運営からのお知らせ"
+msgstr "Notices from the team"
+
+#: app/components/onboarding-steps.tsx
+msgid "プロフィール"
+msgstr "Profile"
+
+#: app/components/support-button.tsx
+msgid "購入する"
+msgstr "Buy"
+
+#: app/components/gallery-search-filters.tsx
+#: app/utils/work/to-style-text.ts
+msgid "イラスト"
+msgstr "Illustration"
+
+#: app/components/drag/sortable-item.tsx
+msgid "この画像を外す"
+msgstr "Remove this image"
+
+#: app/components/achievements/achievement-share-dialog.tsx
+#: app/components/login-dialog-content.tsx
+#: app/components/seo-hubs/seo-hub-view.tsx
 #: app/routes/($lang)._main.posts.$post._index/components/work-action-copy-embed.tsx
 #: app/routes/($lang)._main.posts.$post._index/components/work-action-copy-url.tsx
 msgid "コピーしました"
 msgstr "Copied"
 
+#: app/components/app/app-error-page.tsx
+msgid "少し混み合っています。自動で読み込み直しています…"
+msgstr "We're a little busy right now. Reloading automatically…"
+
+#. placeholder {0}: item.id
+#: app/components/pictor-run/pictor-run-chat.tsx
+msgid "背景を変える: {0}"
+msgstr "Background: {0}"
+
 #: app/routes/($lang)._main.posts.$post._index/components/work-article-generation-parameters.tsx
 msgctxt "Prompts"
 msgid "プロンプト"
 msgstr "Prompts"
+
+#: app/components/app/app-not-found-page.tsx
+msgctxt "Daily themes"
+msgid "今日のお題"
+msgstr "Daily themes"
+
+#: app/components/leave-survey-fields.tsx
+msgid "あれば自由に書いてください"
+msgstr "Anything you'd like to tell us"
+
+#: app/components/user/follow-relation-view.tsx
+msgid "最近投稿した順"
+msgstr "Recently posted"
+
+#: app/components/pictor-run/pictor-run-overlay.tsx
+msgid "ここでやめてロビーへ"
+msgstr "Stop here and go to the lobby"
+
+#: app/components/user/follow-relation-view.tsx
+msgid "登録が古い順"
+msgstr "Oldest account"
+
+#: app/hooks/use-pass-checkout.ts
+msgid "決済画面を開けませんでした。時間をおいてもう一度お試しください。"
+msgstr "We couldn't open checkout. Please try again in a moment."
+
+#: app/components/mosaic-editor.tsx
+msgid "黒線"
+msgstr "Black"
+
+#: app/components/gallery-header.tsx
+msgid "ギャラリートップに戻る"
+msgstr "Back to gallery"
+
+#: app/components/achievements/achievement-settings-card.tsx
+msgid "レベル"
+msgstr "Level"
 
 #: app/routes/($lang)._main.posts.$post._index/components/report-dialog.tsx
 msgid "報告内容"
@@ -440,45 +1773,199 @@ msgstr "Moderator: Notify owner"
 msgid "スタンプの作成に失敗しました"
 msgstr "Failed to create the sticker"
 
+#: app/components/pictor-run/pictor-run-overlay.tsx
+msgid "もう一度"
+msgstr "Play again"
+
+#. placeholder {0}: item.user.name
+#: app/components/pictor-run/pictor-run-ranking.tsx
+msgid "{0} さんのページを開く"
+msgstr "Open {0}'s page"
+
+#: app/components/mosaic-editor.tsx
+msgid "画像を読み込めませんでした"
+msgstr "Failed to load the image"
+
+#: app/components/genre-works/genre-new-works.tsx
+msgid "昨日"
+msgstr "Yesterday"
+
 #: app/routes/($lang)._main.posts.$post._index/components/work-action-menu.tsx
 msgid "ダウンロード"
 msgstr "Download"
 
+#: app/components/pictor-run/pictor-run-overlay.tsx
+msgid "🏆 ランキングを見る"
+msgstr "🏆 View ranking"
+
+#: app/components/book-reader/book-reader.tsx
+msgid "しおりはまだありません。上の「しおり」で今のページにはさめます"
+msgstr "No bookmarks yet. Use the Bookmark button to save this page."
+
+#: app/components/pictor-run/pictor-run-chat.tsx
+msgctxt "Delete"
+msgid "消す"
+msgstr "Delete"
+
+#: app/components/user-models/user-model-browser.tsx
+#: app/components/user-works/user-works-tab-layout.tsx
+msgid "人気順"
+msgstr "Popular"
+
+#: app/components/user-models/user-model-pickup-banner.tsx
+msgid "登録"
+msgstr "By"
+
 #: app/routes/($lang)._main.posts.$post._index/components/work-article.tsx
 msgid "匿名いいねのみのため表示できるユーザはいません"
 msgstr "No non-anonymous likes to display"
+
+#: app/components/popular-works/popular-works-page.tsx
+msgid "ランキングを見る"
+msgstr "See rankings"
 
 #: app/routes/($lang)._main.posts.$post._index/components/ai-evaluation-display.tsx
 #: app/routes/($lang)._main.posts.$post._index/components/ai-evaluation-radar-chart.tsx
 msgid "細部"
 msgstr "Detail"
 
+#: app/components/plan-upsell/member-limit-upsell.tsx
+msgctxt "Switch"
+msgid "変更する"
+msgstr "Switch"
+
 #: app/routes/($lang)._main.posts.$post._index/components/work-images-end-card.tsx
 #: app/routes/($lang)._main.posts.$post._index/components/work-prev-next-bar.tsx
 msgid "新しい作品"
 msgstr "Newer"
+
+#: app/components/pictor-run/pictor-run-artworks.tsx
+msgid "今回出てきた作品"
+msgstr "Artworks you passed"
+
+#: app/components/user/follow-relation-view.tsx
+msgid "まだフォロワーはいません"
+msgstr "No followers yet"
 
 #: app/routes/($lang)._main.posts.$post._index/components/work-markdown-view.tsx
 msgctxt "Read like a book"
 msgid "本のように読む"
 msgstr "Read like a book"
 
+#: app/components/popular-works/popular-works-page.tsx
+msgid "今日のR18人気作品"
+msgstr "Today's popular R18 works"
+
+#: app/components/works-index/works-index-pagination.tsx
+msgctxt "Previous page"
+msgid "前のページ"
+msgstr "Previous page"
+
+#. placeholder {0}: toYen(offer.regularYen)
+#: app/components/plan-upsell/member-limit-upsell.tsx
+msgid "初月・2か月目から{0}/月"
+msgstr "first month, then {0}/mo"
+
+#: app/components/support-button.tsx
+msgid "フリーコインは 1 coin = 1pt、プレミアムコインは 1 coin = 10pt として反映されます。"
+msgstr "Free coins count as 1pt each, and premium coins count as 10pt each."
+
+#: app/components/work-media-badge.tsx
+msgid "Aipictors生成作品"
+msgstr "Generated on Aipictors"
+
 #: app/routes/($lang)._main.posts.$post._index/components/work-promotion-button.tsx
 msgid "作品ページに宣伝の帯と関連リンクへのボタン、一覧のサムネイルに PR のしるしが付きます"
 msgstr "Your work page gets a promotion banner and link button, and thumbnails get a PR mark"
+
+#: app/components/work/work-auto-moderation.tsx
+msgid "運営に送る"
+msgstr "Send"
+
+#: app/components/plan-upsell/member-limit-upsell.tsx
+msgid "次の画面で今日のお支払い額を確かめてから変更します"
+msgstr "You'll see today's charge before anything changes"
+
+#: app/hooks/use-follow-nudge.ts
+msgid "フォローすると新しい作品がタイムラインに届きます"
+msgstr "New works will show up in your timeline"
+
+#: app/hooks/use-pinned-stickers.ts
+msgid "スタンプの固定に失敗しました。しばらくしてから再度お試しください。"
+msgstr "Failed to pin the sticker. Please try again later."
+
+#: app/components/popular-works/popular-works-page.tsx
+msgid "この日の人気作品はありません"
+msgstr "No popular works for this day"
+
+#: app/utils/work/to-rating-text.ts
+msgctxt "G"
+msgid "全年齢"
+msgstr "G"
+
+#: app/components/home-footer.tsx
+msgid "投稿企画・コンテスト"
+msgstr "Events & contests"
+
+#: app/components/pictor-run/pictor-run-overlay.tsx
+msgid "あいさつのスタンプ"
+msgstr "Greeting stamps"
+
+#: app/components/leave-survey-fields.tsx
+msgid "必須"
+msgstr "Required"
+
+#: app/components/mosaic-editor.tsx
+msgid "太さ"
+msgstr "Size"
 
 #: app/routes/($lang)._main.posts.$post._index/components/work-comment.tsx
 msgid "報告したコメントです"
 msgstr "You reported this comment"
 
+#: app/components/pictor-run/pictor-run-overlay.tsx
+msgid "動き"
+msgstr "Motions"
+
+#: app/components/work/work-auto-moderation.tsx
+msgid "運営にお知らせしました"
+msgstr "Sent to the team"
+
+#: app/components/account-pause/account-pause-watcher.tsx
+msgid "停止した日"
+msgstr "Paused on"
+
+#. placeholder {0}: (item.plays ?? 0).toLocaleString()
+#: app/components/pictor-run/pictor-run-ranking.tsx
+msgid "{0} 回"
+msgstr "{0}"
+
+#: app/components/work/work-auto-moderation.tsx
+msgid "判定が違う"
+msgstr "Not correct"
+
 #: app/routes/($lang)._main.posts.$post._index/components/work-action-bookmark.tsx
 msgid "ログインして、好きな作品をブックマークしましょう！"
 msgstr "Log in to bookmark your favorite works!"
 
+#: app/components/requests/request-ui.tsx
+msgctxt "Hidden"
+msgid "非公開"
+msgstr "Hidden"
+
+#: app/components/hide-coin-support-button.tsx
 #: app/routes/($lang)._main.posts.$post._index/components/work-comment-response.tsx
 #: app/routes/($lang)._main.posts.$post._index/components/work-comment.tsx
 msgid "非表示"
 msgstr "Hide"
+
+#: app/components/seo-hubs/seo-hub-view.tsx
+msgid "無料で登録・ログイン"
+msgstr "Sign up free"
+
+#: app/components/login-dialog-content.tsx
+msgid "コピーできませんでした。"
+msgstr "Could not copy."
 
 #. placeholder {0}: discovery.awardDate.month
 #. placeholder {1}: discovery.awardDate.day
@@ -486,19 +1973,57 @@ msgstr "Hide"
 msgid "デイリーランキング（{0}/{1}）"
 msgstr "Daily ranking ({0}/{1})"
 
+#: app/components/home-footer.tsx
+msgid "サイトについて"
+msgstr "About"
+
+#: app/components/popular-works/popular-works-page.tsx
+msgid "前の日"
+msgstr "Previous day"
+
+#: app/components/seo-hubs/seo-hub-view.tsx
+msgid "生成してみる"
+msgstr "Open the generator"
+
 #: app/routes/($lang)._main.posts.$post._index/components/work-promotion-button.tsx
 msgid "トップの「おすすめ作品」の一覧の先頭に、PR の印付きで表示されます"
 msgstr "Shown first in Recommended works on the home page, with a PR mark"
+
+#: app/components/button/follow-button.tsx
+msgid "新しい作品がフォロー新着に届かなくなります。"
+msgstr "Their new works will no longer appear in your following feed."
+
+#: app/components/responsive-pagination.tsx
+#: app/components/user-works/user-works-tab-layout.tsx
+msgid "前へ"
+msgstr "Prev"
+
+#: app/components/sensitive/sensitive-age-gate.tsx
+msgid "このページは18歳以上向けの作品を含みます。あなたは18歳以上ですか？"
+msgstr "This page contains works for adults (18+). Are you 18 or older?"
 
 #: app/routes/($lang)._main.posts.$post._index/components/work-prev-next-bar.tsx
 msgctxt "Previous and next works"
 msgid "前後の作品"
 msgstr "Previous and next works"
 
+#: app/components/book-reader/book-reader.tsx
+msgid "残り約{remainingMinutes}分"
+msgstr "~{remainingMinutes} min left"
+
+#: app/components/grid-layout-toggle.tsx
+msgid "元の縦横比のまま並べる"
+msgstr "Original aspect ratio"
+
 #: app/routes/($lang)._main.posts.$post._index/components/ai-evaluation-display.tsx
 msgid "かっこよさ"
 msgstr "Coolness"
 
+#: app/components/coin-amount-stepper.tsx
+msgid "枚数"
+msgstr "Amount"
+
+#: app/components/work/sticker-dialog.tsx
 #: app/routes/($lang)._main.posts.$post._index/components/sticker-dialog.tsx
 msgid "最近の使用"
 msgstr "Recently used"
@@ -507,9 +2032,42 @@ msgstr "Recently used"
 msgid "みんなに公開"
 msgstr "Everyone"
 
+#: app/components/images-preview.tsx
+msgid "ボタンを隠す（画像を押すと戻ります）"
+msgstr "Hide buttons (tap the image to show them again)"
+
+#: app/utils/to-omission-number-text.ts
+msgid "億"
+msgstr "M"
+
 #: app/routes/($lang)._main.posts.$post._index/components/work-article-generation-parameters.tsx
 msgid "コピー"
 msgstr "Copy"
+
+#: app/hooks/use-member-plan-change.ts
+msgid "カードの追加認証が必要です。決済画面へ移動します。"
+msgstr "Your card needs extra verification. Taking you to the payment page."
+
+#: app/components/like-button.tsx
+#: app/components/work/dialog-like-button.tsx
+msgid "ログインして、いいねしてみましょう！"
+msgstr "Log in and try liking it!"
+
+#: app/components/album/public-album-list.tsx
+msgid "シリーズにいいねするにはログインが必要です。"
+msgstr "You need to log in to like a series."
+
+#: app/components/pictor-run/pictor-run-overlay.tsx
+msgid "つける"
+msgstr "Wear"
+
+#: app/components/genre-works/genre-new-works.tsx
+msgid "期間"
+msgstr "Period"
+
+#: app/components/seo-hubs/seo-hub-view.tsx
+msgid "人気作品の呪文の例"
+msgstr "Example prompts from popular works"
 
 #: app/routes/($lang)._main.posts.$post._index/components/work-action-bookmark.tsx
 msgctxt "Bookmark"
@@ -524,6 +2082,14 @@ msgstr "Free coins can't be used. Once started, it can't be canceled or refunded
 msgid "AI判定の再依頼に失敗しました。"
 msgstr "Failed to request AI analysis."
 
+#: app/components/ads/ad-slot.tsx
+msgid "広告を非表示にする"
+msgstr "Remove ads"
+
+#: app/components/gallery-header.tsx
+msgid "作品・タグ・ユーザー名を検索..."
+msgstr "Search artworks, tags, or usernames..."
+
 #: app/routes/($lang)._main.posts.$post._index/components/work-video-view.tsx
 msgid "再確認する"
 msgstr "Check again"
@@ -532,13 +2098,67 @@ msgstr "Check again"
 msgid "限定公開（URLを知っているユーザのみ公開）"
 msgstr "Limited (Only users with the URL can view)"
 
+#: app/components/pictor-run/pictor-run-overlay.tsx
+msgid "じこベスト {best} m"
+msgstr "Best {best} m"
+
+#: app/components/feed-load-error.tsx
+msgctxt "Back to first page"
+msgid "最初のページへ"
+msgstr "Back to first page"
+
 #: app/routes/($lang)._main.posts.$post._index/components/work-related-list.tsx
 msgid "ユーザーページですべて見る"
 msgstr "See all on profile"
 
+#: app/components/user/follow-relation-view.tsx
+msgid "まだ誰もフォローしていません"
+msgstr "You aren't following anyone yet"
+
+#: app/components/support-super-chat.tsx
+msgid "このクリエイターはクリエイター報酬に参加しています"
+msgstr "This creator is part of Creator Rewards"
+
+#: app/components/coin-help-content.tsx
+msgid "pt は応援の強さを表すポイントです。フリーコイン 1 枚で 1 pt、プレミアムコイン 1 枚で 10 pt として集計されます。"
+msgstr "pt is the score used to represent support strength. One free coin counts as 1 pt, and one premium coin counts as 10 pt."
+
 #: app/routes/($lang)._main.posts.$post._index/components/work-comment-premium-result-dialog.tsx
 msgid "購入内容を反映しています。残高を更新中です。"
 msgstr "Applying your purchase and refreshing balance."
+
+#: app/hooks/use-member-plan-change.ts
+msgid "プラン変更に失敗しました。"
+msgstr "We couldn't change your plan."
+
+#: app/components/support-super-chat.tsx
+msgid "購入したプレミアムコインでの応援は、条件を満たすとクリエイターの報酬につながります。"
+msgstr "Support with purchased Premium Coins can help fund creator rewards when the conditions are met."
+
+#: app/components/genre-works/genre-new-works.tsx
+msgid "条件をクリア"
+msgstr "Clear"
+
+#: app/components/requests/user-request-plans-section.tsx
+msgctxt "Edit plans"
+msgid "プランを編集"
+msgstr "Edit plans"
+
+#: app/components/images-preview.tsx
+msgid "おわり"
+msgstr "End"
+
+#: app/components/support-super-chat.tsx
+msgid "推しコインで応援"
+msgstr "Supported with coins"
+
+#: app/components/verification-dialog.tsx
+msgid "Google で本人確認"
+msgstr "Verify with Google"
+
+#: app/components/achievements/achievement-watcher.tsx
+msgid "隠し実績を発見！"
+msgstr "Secret achievement!"
 
 #: app/routes/($lang)._main.posts.$post._index/components/work-article.tsx
 #: app/routes/($lang)._main.posts.$post._index/components/work-comment-response.tsx
@@ -546,30 +2166,133 @@ msgstr "Applying your purchase and refreshing balance."
 msgid "翻訳"
 msgstr "Translate"
 
+#. placeholder {0}: props.remaining
+#: app/components/achievements/achievement-watcher.tsx
+msgid "ほか {0} 件"
+msgstr "+{0} more"
+
 #: app/routes/($lang)._main.posts.$post._index/components/work-article-generation-parameters.tsx
 msgctxt "Generation Information"
 msgid "生成情報"
 msgstr "Generation Information"
 
+#: app/components/account-pause/account-pause-watcher.tsx
+msgid "再開しますか？"
+msgstr "Would you like to reactivate it?"
+
+#: app/components/plan-upsell/member-limit-upsell.tsx
+msgid "/年"
+msgstr "/yr"
+
+#: app/components/work/work-comment-section-final.tsx
 #: app/routes/($lang)._main.posts.$post._index/components/work-comment.tsx
 msgid "ミュートしているユーザのコメントです"
 msgstr "This is a comment from a muted user"
+
+#: app/components/drag/file-name-label.tsx
+msgid "ファイル名"
+msgstr "File name"
+
+#: app/components/pictor-run/pictor-run-chat.tsx
+msgid "文字を書く"
+msgstr "Keyboard"
+
+#: app/components/book-reader/book-reader.tsx
+msgid "次のページ"
+msgstr "Next"
+
+#: app/components/app/app-not-found-page.tsx
+msgid "404（ぴくたーちゃんと遊ぶ）"
+msgstr "404 (play with Pictor-chan)"
+
+#: app/components/requests/request-showcase.tsx
+msgid "リクエストの実績"
+msgstr "Request work"
 
 #: app/routes/($lang)._main.posts.$post._index/components/work-next-and-previous.tsx
 msgid "[Q][E]キーで移動することもできます"
 msgstr "You can also use the [Q][E] keys to navigate"
 
+#: app/components/genre-works/genre-new-works.tsx
+msgctxt "Latest"
+msgid "新着順"
+msgstr "Latest"
+
+#. placeholder {0}: result.grantedCoins
+#: app/components/referral/referral-watcher.tsx
+msgid "🎁 招待特典のフリーコイン{0}枚を受け取りました（{REFERRAL_COIN_TTL_DAYS}日間有効）"
+msgstr "🎁 You received {0} free coins as an invite bonus (valid for {REFERRAL_COIN_TTL_DAYS} days)"
+
+#: app/components/support-super-chat.tsx
+msgid "報酬に参加中"
+msgstr "In Creator Rewards"
+
 #: app/routes/($lang)._main.posts.$post._index/components/work-comment-response.tsx
 msgid "この返信は審査により他のユーザーには表示されていません。"
 msgstr "This reply is hidden from other users after moderation."
+
+#: app/components/password-login-form.tsx
+#: app/components/pictor-run/pictor-run-chat.tsx
+#: app/components/pictor-run/pictor-run-overlay.tsx
+#: app/components/pictor-run/pictor-run-ranking.tsx
+#: app/components/popular-works/popular-works-page.tsx
+#: app/components/user/follow-relation-view.tsx
+msgid "ログイン"
+msgstr "Log in"
+
+#: app/components/crop-image-field.tsx
+msgid "アニメーション画像を読み込めませんでした。小さいサイズの画像でお試しください"
+msgstr "Failed to load the animated image. Please try a smaller image"
+
+#: app/components/home-footer.tsx
+msgid "コンテンツ"
+msgstr "Content"
+
+#. placeholder {0}: props.targetUserName
+#: app/components/button/follow-button.tsx
+msgid "{0}さんのフォローを解除しますか？"
+msgstr "Unfollow {0}?"
 
 #: app/routes/($lang)._main.posts.$post._index/components/report-dialog.tsx
 msgid "実写に見える作品で、児童ポルノと認定される恐れのある内容が含まれている"
 msgstr "Contains content that may be classified as child pornography"
 
+#. placeholder {0}: user.name
+#: app/components/pictor-run/pictor-run-ranking.tsx
+msgid "{0} さんのページを開きますか？"
+msgstr "Open {0}'s page?"
+
+#: app/components/pictor-run/pictor-run-chat.tsx
+msgid "同じ内容は続けて送れません。"
+msgstr "You already sent that."
+
+#: app/components/user-models/user-model-browser.tsx
+msgid "モデル名・タグ・作者で検索"
+msgstr "Search by model name, tag or creator"
+
+#: app/components/button/follow-button.tsx
+msgid "フォローする"
+msgstr "Follow"
+
 #: app/routes/($lang)._main.posts.$post._index/components/work-action-copy-url.tsx
 msgid "URLがクリップボードにコピーされました。"
 msgstr "URL has been copied to clipboard."
+
+#: app/components/member-thanks-banner.tsx
+msgid "コインを見る"
+msgstr "See coins"
+
+#: app/components/mosaic-editor.tsx
+msgid "胸部も"
+msgstr "Chest too"
+
+#: app/components/gallery-search-filters.tsx
+msgid "作品種別"
+msgstr "Work Type"
+
+#: app/components/home-footer.tsx
+msgid "広告掲載"
+msgstr "Advertise"
 
 #: app/routes/($lang)._main.posts.$post._index/components/work-article-badges.tsx
 msgid "運営の自動判定で区分を変更"
@@ -579,26 +2302,98 @@ msgstr "Rating set by auto check"
 msgid "音ありで最初から再生"
 msgstr "Play from start with sound"
 
+#: app/components/requests/request-image-picker.tsx
+msgid "画像"
+msgstr "Images"
+
+#: app/components/leave-survey-fields.tsx
+msgid "（いくつでも）"
+msgstr "(choose any)"
+
+#: app/components/referral/referral-watcher.tsx
+msgid "無料で登録"
+msgstr "Sign up"
+
 #: app/routes/($lang)._main.posts.$post._index/components/add-sticker-dialog.tsx
 msgid "非公開で作成しました。公開は「設定 > スタンプ」からできます"
 msgstr "Created as private. You can publish it from Settings > Stickers"
+
+#: app/components/login-dialog-content.tsx
+msgid "プライバシーポリシー"
+msgstr "Privacy Policy"
+
+#: app/components/pictor-run/pictor-run-overlay.tsx
+msgid "ジャンプでよけよう。空中でもう 1 回押すと 2 段ジャンプ！ ハートは 3 つ、🛡️🧲⭐❤️ のアイテムも出るよ"
+msgstr "Jump to dodge. Press again in mid-air for a double jump! You have 3 hearts. Grab 🛡️🧲⭐❤️ items"
+
+#: app/components/pictor-run/pictor-run-chat.tsx
+msgid "ログインが必要です。"
+msgstr "Please log in."
 
 #: app/routes/($lang)._main.posts.$post._index/components/work-article-badges.tsx
 msgid "運営が確認して区分を設定"
 msgstr "Rating set by moderators"
 
+#: app/components/release/release-image-lightbox.tsx
+msgid "次の画像"
+msgstr "Next image"
+
+#: app/components/pictor-run/pictor-run-sticker-panel.tsx
+msgid "読み込み中…"
+msgstr "Loading…"
+
+#: app/components/seo-hubs/seo-hub-view.tsx
+msgid "Aipictors は無料のアカウントで毎日 AI 画像を生成でき、そのまま投稿もできます。"
+msgstr "With a free Aipictors account you can generate AI images every day and post them."
+
+#: app/components/achievements/achievement-settings-card.tsx
+msgid "達成したときのお知らせを出さない"
+msgstr "Turn off unlock pop-ups"
+
+#: app/components/book-reader/book-reader.tsx
+msgid "しおり"
+msgstr "Bookmark"
+
+#: app/components/achievements/achievement-settings-card.tsx
+msgid "設定を保存しました"
+msgstr "Saved"
+
 #: app/routes/($lang)._main.posts.$post._index/components/add-sticker-dialog.tsx
 msgid "画像を選んで、使う範囲を決めるだけで追加できます"
 msgstr "Choose an image and who can use it"
+
+#: app/components/login-dialog-content.tsx
+msgid "メールアドレスを正しく入力してください。"
+msgstr "Enter a valid email address."
 
 #: app/routes/($lang)._main.posts.$post._index/components/work-comment-response.tsx
 #: app/routes/($lang)._main.posts.$post._index/components/work-comment.tsx
 msgid "翻訳に失敗しました。しばらくしてからお試しください。"
 msgstr "Failed to translate. Please try again later."
 
+#: app/components/sensitive/sensitive-toggle.tsx
+msgid "表示する"
+msgstr "Show"
+
+#: app/components/pictor-run/pictor-run-overlay.tsx
+msgid "🏆 今週のランキング"
+msgstr "🏆 This week's ranking"
+
+#: app/components/mosaic-editor.tsx
+msgid "塗りつぶします"
+msgstr "Solid fill"
+
+#: app/components/legal-page-nav.tsx
+msgid "使い方ガイド"
+msgstr "User Guide"
+
 #: app/routes/($lang)._main.posts.$post._index/components/work-tag-input.tsx
 msgid "保存"
 msgstr "Save"
+
+#: app/components/grid-layout-toggle.tsx
+msgid "サムネイルの並べ方"
+msgstr "Thumbnail layout"
 
 #: app/routes/($lang)._main.posts.$post._index/components/work-container.tsx
 msgid "提携広告です、広告主様を募集中です。メールまたはDMにてご連絡ください。"
@@ -612,6 +2407,25 @@ msgstr "Tags saved successfully"
 msgid "参照生成する"
 msgstr "Generate reference"
 
+#: app/components/feed-load-error.tsx
+msgid "このページに作品はありません。"
+msgstr "There are no works on this page."
+
+#: app/components/support-button.tsx
+msgid "フリーコイン"
+msgstr "Free coins"
+
+#: app/components/coin-help-content.tsx
+msgid "プレミアムコインとは"
+msgstr "What are premium coins?"
+
+#. placeholder {0}: lite.imagesPerRequest
+#: app/components/plus-upsell-card.tsx
+msgid "画像生成が1回で{0}枚（無料は1枚）"
+msgstr "Generate {0} images per click instead of 1"
+
+#: app/components/like-button.tsx
+#: app/components/work/dialog-like-button.tsx
 #: app/routes/($lang)._main.posts.$post._index/components/work-action-container.tsx
 #: app/routes/($lang)._main.posts.$post._index/components/work-action.tsx
 #: app/routes/($lang)._main.posts.$post._index/components/work-comment-response.tsx
@@ -619,17 +2433,74 @@ msgstr "Generate reference"
 msgid "いいね"
 msgstr "Like"
 
+#: app/components/achievements/achievement-settings-card.tsx
+msgid "おまかせは、達成した中でいちばん上のランクのバッジが出ます"
+msgstr "Auto shows your highest-rank badge"
+
+#: app/components/pictor-run/pictor-run-overlay.tsx
+msgid "軽量モード"
+msgstr "Lite mode"
+
+#: app/components/album/public-album-list.tsx
+msgctxt "Likes"
+msgid "いいね"
+msgstr "Likes"
+
 #: app/routes/($lang)._main.posts.$post._index/components/work-images-end-card.tsx
 msgid "作品を見る"
 msgstr "View work"
+
+#: app/components/account-pause/account-pause-watcher.tsx
+msgid "アカウントは一時停止中です"
+msgstr "Your account is paused"
+
+#: app/components/leave-survey-fields.tsx
+msgid "必須の質問にすべて答えて、詳しい内容を書いてください"
+msgstr "Please answer every required question and add the details"
+
+#: app/components/button/follow-button.tsx
+msgid "フォロー中（押すと解除）"
+msgstr "Following (click to unfollow)"
 
 #: app/routes/($lang)._main.posts.$post._index/components/sticker-dialog-options.tsx
 msgid "ページ表示"
 msgstr "Paged"
 
+#: app/components/login-dialog-content.tsx
+msgid "前回"
+msgstr "Last used"
+
+#: app/components/pictor-run/pictor-run-overlay.tsx
+msgid "効果音"
+msgstr "Sound effects"
+
 #: app/routes/($lang)._main.posts.$post._index/components/work-article-badges.tsx
 msgid "AIマンスリー入賞"
 msgstr "AI Monthly Rank"
+
+#: app/components/images-preview.tsx
+msgid "1 枚目から見る"
+msgstr "Back to the first image"
+
+#: app/components/plus-member-notice.tsx
+msgid "解約の取り消しに失敗しました。プランのページからお試しください。"
+msgstr "We couldn't undo the cancellation. Please try from the plans page."
+
+#: app/components/coin-help-content.tsx
+msgid "累計はサービス開始からの合計値、ランキングページは週ごとの順位です。フリーとプレミアムの内訳を見ると、どの種類の応援が多いかも確認できます。"
+msgstr "Cumulative values are the total since the feature started, while ranking pages show weekly standings. The free/premium breakdown helps you see what type of support was used most."
+
+#: app/components/mosaic-editor.tsx
+msgid "やり直す"
+msgstr "Redo"
+
+#: app/components/work/work-auto-moderation.tsx
+msgid "画像の自動判定"
+msgstr "Automatic rating check"
+
+#: app/components/search/sensitive-keyword-warning.tsx
+msgid "設定はブラウザのローカルストレージに保存されます"
+msgstr "Settings will be saved in browser's local storage"
 
 #. placeholder {0}: props.title
 #. placeholder {1}: props.description
@@ -643,23 +2514,89 @@ msgstr "Work posted on AI Illustration Posting Site Aipictors\n"
 "\n"
 "{1}"
 
+#: app/components/achievements/achievement-watcher.tsx
+msgid "🤫 条件はナイショにしてね"
+msgstr "🤫 Please keep the condition a secret"
+
+#: app/components/drag/sortable-item.tsx
+msgid "この画像を差し替える"
+msgstr "Replace this image"
+
+#: app/components/login-dialog-content.tsx
+msgid "ログインに失敗しました。"
+msgstr "Login failed."
+
+#: app/components/user-models/user-model-browser.tsx
+msgid "検索をクリア"
+msgstr "Clear search"
+
+#: app/components/work/work-promotion.tsx
+msgid "ここにあなたの作品を宣伝"
+msgstr "Promote your work here"
+
 #. placeholder {0}: props.user.name
 #: app/routes/($lang)._main.posts.$post._index/components/work-related-list.tsx
 msgid "{0} の作品"
 msgstr "More from {0}"
 
+#: app/components/requests/requests-hub-nav.tsx
+#: app/components/requests/user-request-plans-section.tsx
+msgid "リクエスト"
+msgstr "Requests"
+
 #: app/routes/($lang)._main.posts.$post._index/components/comment-reactions.tsx
 msgid "リアクションする"
 msgstr "React"
+
+#: app/components/legal-page-nav.tsx
+msgid "このページの要点"
+msgstr "Summary"
+
+#: app/components/pictor-run/pictor-run-overlay.tsx
+msgid "立つ"
+msgstr "Stand"
+
+#: app/components/pictor-run/pictor-run-chat.tsx
+msgid "コメントを書く"
+msgstr "Write a comment"
+
+#: app/components/genre-works/genre-works-page.tsx
+msgid "プロンプトを試す"
+msgstr "Try a prompt"
+
+#: app/components/seo-hubs/seo-hub-view.tsx
+msgid "ほかのキャラクター・タグ・モデルの呪文まとめ"
+msgstr "More prompt collections"
 
 #: app/routes/($lang)._main.posts.$post._index/components/ai-evaluation-display.tsx
 msgid "項目ごとの点を見る"
 msgstr "View scores"
 
+#: app/components/plus-upsell-card.tsx
+msgid "初月半額"
+msgstr "50% off first month"
+
 #: app/routes/($lang)._main.posts.$post._index/components/work-comment-form.tsx
 msgctxt "Hidden"
 msgid "隠し付き"
 msgstr "Hidden"
+
+#: app/components/button/tag-follow-button.tsx
+msgid "タグのついた新着作品をタイムラインでチェックできるようになります"
+msgstr "You can check new works with this tag in your timeline"
+
+#: app/components/button/follow-button.tsx
+msgid "フォローバック"
+msgstr "Follow back"
+
+#: app/components/user/follow-relation-view.tsx
+msgctxt "Failed to load"
+msgid "読み込めませんでした"
+msgstr "Failed to load"
+
+#: app/components/search/sensitive-keyword-warning.tsx
+msgid "「{keyword}」はセンシティブなキーワードとして検出されました。"
+msgstr "\"{keyword}\" has been detected as a sensitive keyword."
 
 #: app/routes/($lang)._main.posts.$post._index/components/sticker-publish-fields.tsx
 msgid "タグを入力して Enter"
@@ -669,27 +2606,107 @@ msgstr "Type a tag and press Enter"
 msgid "やり直しに失敗しました。時間をおいてお試しください"
 msgstr "Could not retry. Please try again later."
 
+#: app/components/app/app-not-found-page.tsx
+#: app/components/gallery-search-filters.tsx
+#: app/components/home-footer.tsx
+#: app/components/works-index/reading-works-page.tsx
+msgid "検索"
+msgstr "Search"
+
+#: app/components/genre-works/genre-new-works.tsx
+msgid "今日"
+msgstr "Today"
+
+#: app/components/pictor-run/pictor-run-overlay.tsx
+msgid "じこベスト更新！"
+msgstr "New best!"
+
 #: app/routes/($lang)._main.posts.$post._index/components/work-comment-response.tsx
 msgid "隠し付き（もしくはセンシティブ）な返信です"
 msgstr "This is a sensitive reply"
 
+#: app/components/plus-upsell-card.tsx
+msgid "ライトを{TRIAL_DAYS}日間無料で試す"
+msgstr "Try Lite free for {TRIAL_DAYS} days"
+
+#: app/components/ads/ad-slot.tsx
+msgctxt "Advertisement"
+msgid "広告"
+msgstr "Advertisement"
+
+#: app/components/pictor-run/pictor-run-overlay.tsx
+msgid "🏆 ランキング {rank} 位"
+msgstr "🏆 Rank #{rank}"
+
+#: app/components/search/sensitive-keyword-warning.tsx
+msgid "今後この警告を表示しない"
+msgstr "Don't show this warning again"
+
+#: app/components/book-reader/book-reader.tsx
+msgid "最初から"
+msgstr "From start"
+
+#: app/components/pictor-run/pictor-run-overlay.tsx
+msgctxt "Set"
+msgid "決定"
+msgstr "Set"
+
+#: app/components/login-dialog-content.tsx
+msgctxt "Terms"
+msgid "利用規約"
+msgstr "Terms"
+
 #: app/routes/($lang)._main.posts.$post._index/components/work-video-view.tsx
 msgid "ループ"
 msgstr "Loop"
+
+#: app/components/pictor-run/pictor-run-ranking.tsx
+msgid "これまで"
+msgstr "All time"
 
 #: app/routes/($lang)._main.posts.$post._index/components/delete-comment-confirm-dialog.tsx
 #: app/routes/($lang)._main.posts.$post._index/components/delete-work-confirm-dialog.tsx
 msgid "確認"
 msgstr "Confirm"
 
+#: app/components/coin-help-dialog.tsx
+msgid "/help の詳しいガイドを見る"
+msgstr "Open the detailed guide on /help"
+
+#: app/components/user-works/user-works-tab-layout.tsx
+#: app/components/works-index/works-index-pagination.tsx
+msgid "ページ送り"
+msgstr "Pagination"
+
+#: app/components/login-dialog-content.tsx
+msgid "または"
+msgstr "or"
+
+#. placeholder {0}: item.planTitle
+#: app/components/requests/request-showcase.tsx
+msgid "プラン「{0}」"
+msgstr "Plan \"{0}\""
+
 #: app/routes/($lang)._main.posts.$post._index/components/comment-report-dialog.tsx
 msgid "過度に暴力的・グロテスク"
 msgstr "Excessive violence or gore"
+
+#: app/components/login-dialog-content.tsx
+msgid "に同意したものとします。"
+msgstr "."
 
 #: app/routes/($lang)._main.posts.$post._index/components/work-article-description.tsx
 msgctxt "Show less"
 msgid "閉じる"
 msgstr "Show less"
+
+#: app/components/work-media-badge.tsx
+msgid "プロンプト公開作品"
+msgstr "Prompt available"
+
+#: app/components/hidden-coin-support-notice.tsx
+msgid "表示の設定を変える"
+msgstr "Change this setting"
 
 #: app/routes/($lang)._main.posts.$post._index/components/sticker-publish-fields.tsx
 msgctxt "Suggested tags"
@@ -704,19 +2721,96 @@ msgstr "Removed from bookmarks."
 msgid "問題を報告"
 msgstr "Report"
 
+#: app/components/horizontal-scroll-track.tsx
+#: app/components/responsive-pagination.tsx
+#: app/components/user-works/user-works-tab-layout.tsx
+msgid "次へ"
+msgstr "Next"
+
 #: app/routes/($lang)._main.posts.$post._index/components/work-action-menu.tsx
 msgid "投稿者に通知を送信しました"
 msgstr "A moderator message has been sent to the post owner"
+
+#: app/components/seo-hubs/seo-hub-view.tsx
+msgctxt "Tag"
+msgid "タグ"
+msgstr "Tag"
+
+#: app/components/invite-link-row.tsx
+msgid "友だちを招待するとフリーコインがもらえます"
+msgstr "Invite friends and earn free coins"
+
+#: app/components/mosaic-editor.tsx
+msgid "縮小"
+msgstr "Zoom out"
+
+#: app/components/pictor-run/pictor-run-ranking.tsx
+msgid "遊んだ回数"
+msgstr "Plays"
+
+#: app/components/works-index/reading-works-page.tsx
+msgid "R18 の作品を見る"
+msgstr "See R18 works"
+
+#: app/components/grid-layout-toggle.tsx
+msgid "正方形で並べる"
+msgstr "Square grid"
 
 #. placeholder {0}: props.replyToUserName
 #: app/routes/($lang)._main.posts.$post._index/components/work-comment-response.tsx
 msgid "{0} さんのコメントへの返信"
 msgstr "Reply to {0}"
 
+#: app/components/pictor-run/pictor-run-overlay.tsx
+msgid "たりない"
+msgstr "Not enough"
+
+#: app/components/requests/request-ui.tsx
+msgid "ユーザー"
+msgstr "User"
+
+#: app/components/gallery-search-filters.tsx
+msgid "プロンプト検索"
+msgstr "Prompt Search"
+
+#: app/components/book-reader/book-reader.tsx
+msgid "扉"
+msgstr "Title page"
+
+#: app/components/pictor-run/pictor-run-overlay.tsx
+msgid "表示を隠す"
+msgstr "Hide the UI"
+
+#: app/components/pictor-run/pictor-run-chat.tsx
+msgid "このスタンプを送る"
+msgstr "Send this sticker"
+
+#: app/components/page/login-page.tsx
+msgid "ログインしたら、続きをご案内しますね！"
+msgstr "I'll guide you onward after you log in!"
+
+#: app/components/work/work-promotion.tsx
+msgid "詳しく見る"
+msgstr "Learn more"
+
+#: app/components/achievements/achievement-settings-card.tsx
+msgid "「プロフィールに実績を表示しない」がオンのあいだは、コメントにも出ません"
+msgstr "Nothing is shown in comments while achievements are hidden on your profile"
+
+#: app/components/user/follow-relation-view.tsx
+msgid "最近更新した順"
+msgstr "Recently updated"
+
+#: app/components/genre-works/genre-new-works.tsx
+msgid "プロンプト公開"
+msgstr "Prompt shared"
+
 #: app/routes/($lang)._main.posts.$post._index/components/comment-appeal-dialog.tsx
 msgid "異議申し立て"
 msgstr "Appeal"
 
+#: app/components/pictor-run/pictor-run-chat.tsx
+#: app/components/work/sticker-dialog.tsx
 #: app/routes/($lang)._main.posts.$post._index/components/sticker-dialog.tsx
 msgctxt "Stickers"
 msgid "スタンプ"
@@ -726,14 +2820,31 @@ msgstr "Stickers"
 msgid "タイトル"
 msgstr "Title"
 
+#: app/components/genre-works/genre-works-page.tsx
+#: app/components/home-footer.tsx
 #: app/routes/($lang)._main.posts.$post._index/components/sticker-publish-fields.tsx
 msgid "タグ"
 msgstr "Tags"
+
+#: app/components/pictor-run/pictor-run-chat.tsx
+msgid "返信をやめる"
+msgstr "Cancel reply"
+
+#: app/components/home-footer.tsx
+msgctxt "AI photos"
+msgid "AIフォト"
+msgstr "AI photos"
+
+#: app/components/genre-works/genre-works-page.tsx
+msgid "作り方"
+msgstr "How to"
 
 #: app/routes/($lang)._main.posts.$post._index/components/work-video-view.tsx
 msgid "{title} を再生"
 msgstr "Play {title}"
 
+#: app/components/button/follow-button.tsx
+#: app/components/search/sensitive-keyword-warning.tsx
 #: app/routes/($lang)._main.posts.$post._index/components/add-sticker-dialog.tsx
 #: app/routes/($lang)._main.posts.$post._index/components/delete-comment-confirm-dialog.tsx
 #: app/routes/($lang)._main.posts.$post._index/components/delete-sticker-confirm-dialog.tsx
@@ -741,19 +2852,170 @@ msgstr "Play {title}"
 msgid "キャンセル"
 msgstr "Cancel"
 
+#: app/components/home-footer.tsx
+msgctxt "AI illustrations"
+msgid "AIイラスト"
+msgstr "AI illustrations"
+
+#: app/components/book-reader/book-reader.tsx
+msgid "左をタップ・右へスワイプで次のページ。真ん中でメニュー"
+msgstr "Tap left or swipe right for next page. Tap center for menu"
+
 #: app/routes/($lang)._main.posts.$post._index/components/comment-report-dialog.tsx
 msgid "報告理由を選択してください"
 msgstr "Please select a reason"
 
+#: app/components/coin-help-content.tsx
+msgid "画像生成: モデルや機能に応じてコインを消費します。"
+msgstr "Image generation: coins are consumed depending on the model and features you use."
+
+#: app/components/achievements/achievement-watcher.tsx
+msgid "Aipictors に実績が登場しました。これまでの創作や応援が、バッジになっています。"
+msgstr "Achievements are here. Your past creations and cheers became badges."
+
+#. placeholder {0}: plan.completedCount
+#: app/components/requests/request-ui.tsx
+msgid "実績 {0}件"
+msgstr "{0} completed"
+
+#: app/components/creator-rewards-notice.tsx
+msgid "Amazon ギフト券への交換は 2026年11月16日で終了しました。代わりに、あなた（ユーザー）への推しのうち有料のプレミアムコインの分について、1,000 コインにつき 500 円の報酬を銀行口座へ振り込む「クリエイター報酬」が始まりました（参加が必要です）。"
+msgstr "Amazon gift card exchange ended on November 16, 2026. Instead, with Creator Rewards you earn ¥500 per 1,000 purchased Premium Coins sent to you as support, paid to your bank account (joining required)."
+
+#: app/components/pictor-run/pictor-run-overlay.tsx
+msgid "スタンプ・うごき"
+msgstr "Stamps & motions"
+
+#: app/components/seo-hubs/seo-hub-view.tsx
+msgid "ネガティブ"
+msgstr "Negative"
+
+#: app/components/home-footer.tsx
+msgid "AIモデル"
+msgstr "AI models"
+
+#: app/components/pictor-run/pictor-run-ranking.tsx
+msgid "まだ記録がありません。最初の 1 位になりましょう！"
+msgstr "No records yet. Be the first!"
+
+#: app/components/coin-help-dialog.tsx
+msgid "コインの種類、pt の計算、ランキングや使い道をまとめて確認できます。"
+msgstr "Review coin types, pt calculation, rankings, and use cases in one place."
+
+#: app/components/achievements/achievement-watcher.tsx
+msgid "フリーコイン・7日有効"
+msgstr "free coins · 7 days"
+
+#. placeholder {0}: data.promptWorksCount
+#: app/components/seo-hubs/seo-hub-view.tsx
+msgid "呪文を公開している作品{0}件のうち、その語を使っている作品の割合です。"
+msgstr "Share of the {0} works with public prompts that use each word."
+
+#: app/components/book-reader/book-reader.tsx
+msgid "右をタップ・左へスワイプで次のページ。真ん中でメニュー"
+msgstr "Tap right or swipe left for next page. Tap center for menu"
+
+#: app/components/home-footer.tsx
+msgid "AI小説"
+msgstr "AI novels"
+
+#: app/components/sensitive/sensitive-toggle.tsx
+msgid "R18コンテンツを表示"
+msgstr "Show R18 Content"
+
+#: app/components/coin-amount-stepper.tsx
+msgid "{unit} 枚減らす"
+msgstr "Remove {unit}"
+
+#. placeholder {0}: props.generatedAt
+#: app/components/seo-hubs/seo-hub-index-view.tsx
+msgid "作品数は {0} 時点の集計です。各ページの呪文・作品は毎日更新されます。"
+msgstr "Work counts as of {0}. Prompts and works on each page are updated daily."
+
+#: app/components/app/app-not-found-page.tsx
+msgid "人気の場所"
+msgstr "Popular places"
+
+#: app/components/user/follow-relation-view.tsx
+msgid "作品つきで表示"
+msgstr "Show with works"
+
+#: app/components/achievements/achievement-watcher.tsx
+#: app/components/book-reader/book-reader.tsx
+#: app/components/member-thanks-banner.tsx
+#: app/components/mosaic-editor.tsx
+#: app/components/referral/referral-watcher.tsx
+#: app/components/release/release-image-lightbox.tsx
+#: app/components/user/follow-suggestions.tsx
 #: app/routes/($lang)._main.posts.$post._index/components/ai-evaluation-display.tsx
 #: app/routes/($lang)._main.posts.$post._index/components/work-comment-response.tsx
 #: app/routes/($lang)._main.posts.$post._index/components/work-comment.tsx
 msgid "閉じる"
 msgstr "Close"
 
+#: app/components/sensitive/sensitive-age-gate.tsx
+msgid "設定を変更できませんでした"
+msgstr "Could not update the setting"
+
+#: app/components/seo-hubs/seo-hub-index-view.tsx
+msgctxt "Models"
+msgid "モデル"
+msgstr "Models"
+
+#: app/components/app/app-mobile-tab-bar.tsx
+msgid "マイページ"
+msgstr "My page"
+
+#: app/components/gallery-search-filters.tsx
+#: app/components/genre-works/genre-new-works.tsx
+msgctxt "Column"
+msgid "コラム"
+msgstr "Column"
+
+#: app/components/referral/referral-watcher.tsx
+msgid "招待特典は、現在は受け付けていません。登録は今までどおり無料でできます。"
+msgstr "The invite bonus isn't available right now. You can still sign up for free."
+
+#: app/components/home-footer.tsx
+msgid "呪文（プロンプト）まとめ"
+msgstr "Prompt collections"
+
+#: app/components/work/work-auto-moderation.tsx
+msgid "自動判定のため間違っていることがあります。違う場合は"
+msgstr "Automatic checks can be wrong. If so, tell us from"
+
+#: app/components/requests/request-showcase.tsx
+msgid "18 歳以上であることを確認してから表示します"
+msgstr "Shown after confirming you are 18 or older"
+
 #: app/routes/($lang)._main.posts.$post._index/components/ai-evaluation-display.tsx
 msgid "AI評価を表示"
 msgstr "Show AI Evaluation"
+
+#: app/components/seo-hubs/seo-hub-view.tsx
+msgid "上位の語をコピー"
+msgstr "Copy top words"
+
+#: app/components/gallery-header.tsx
+msgid "ギャラリー"
+msgstr "Gallery"
+
+#: app/components/gallery-search-filters.tsx
+msgid "プロンプトで検索"
+msgstr "Search by prompt"
+
+#: app/components/seo-hubs/seo-hub-index-view.tsx
+#: app/components/seo-hubs/seo-hub-view.tsx
+msgid "作品・シリーズ"
+msgstr "Series"
+
+#: app/components/user/follow-relation-view.tsx
+msgid "表示件数"
+msgstr "Items per page"
+
+#: app/components/plus-member-notice.tsx
+msgid "高速生成モードと予約生成が使えます。順番も優先されます"
+msgstr "Fast mode and scheduled generation are unlocked, with queue priority"
 
 #: app/routes/($lang)._main.posts.$post._index/components/report-dialog.tsx
 msgid "対象年齢が異なる（過度な性的表現など）"
@@ -765,9 +3027,25 @@ msgstr "Age mismatch (e.g., excessive sexual content)"
 msgid "原文を表示"
 msgstr "Show original"
 
+#: app/components/pictor-run/pictor-run-overlay.tsx
+msgid "👑 累計ランキング"
+msgstr "👑 Total ranking"
+
+#: app/components/album/public-album-list.tsx
+msgid "お気に入り解除"
+msgstr "Remove favorite"
+
 #: app/routes/($lang)._main.posts.$post._index/components/work-video-view.tsx
 msgid "再生準備ができるまで 60 秒ごとに確認しています"
 msgstr "Checking every 60 seconds until it is ready"
+
+#: app/components/plus-upsell-card.tsx
+msgid "広告なしで作品を楽しめる"
+msgstr "Browse with no ads"
+
+#: app/components/pictor-run/pictor-run-overlay.tsx
+msgid "サウンド"
+msgstr "Sound"
 
 #: app/routes/($lang)._main.posts.$post._index/components/report-dialog.tsx
 msgid "詳細を入力してください"
@@ -779,13 +3057,33 @@ msgstr "Please provide details"
 msgid "翻訳中..."
 msgstr "Translating..."
 
+#: app/components/pictor-run/pictor-run-ranking.tsx
+msgid "別のタブで開きます"
+msgstr "Opens in a new tab"
+
 #: app/routes/($lang)._main.posts.$post._index/components/work-promotion-button.tsx
 msgid "宣伝できるのは全年齢と R18 でそれぞれ 1 作品ずつです。終わると次の作品を出せます"
 msgstr "One work each for all-ages and R18 at a time. You can promote another when it ends"
 
+#: app/components/creator-reward-badge.tsx
+msgid "手続き中"
+msgstr "processing"
+
+#: app/components/pictor-run/pictor-run-ranking.tsx
+msgid "開く"
+msgstr "Open"
+
 #: app/routes/($lang)._main.posts.$post._index/components/delete-work-confirm-dialog.tsx
 msgid "削除済み"
 msgstr "Deleted"
+
+#: app/components/images-preview.tsx
+msgid "キャプションを隠す"
+msgstr "Hide caption"
+
+#: app/components/user/follow-relation-view.tsx
+msgid "シンプルに表示"
+msgstr "Compact view"
 
 #: app/routes/($lang)._main.posts.$post._index/components/work-video-view.tsx
 msgid "再生するまで読み込みません"
@@ -794,6 +3092,22 @@ msgstr "Not loaded until you play"
 #: app/routes/($lang)._main.posts.$post._index/components/comment-appeal-dialog.tsx
 msgid "コメント審査に異議申し立て"
 msgstr "Appeal moderation"
+
+#: app/components/ads/ad-slot.tsx
+msgid "広告"
+msgstr "Ad"
+
+#: app/components/mosaic-editor.tsx
+msgid "やり直す（Ctrl+Shift+Z）"
+msgstr "Redo (Ctrl+Shift+Z)"
+
+#: app/components/pictor-run/pictor-run-overlay.tsx
+msgid "ジャンプ"
+msgstr "Jump"
+
+#: app/components/gallery-search-filters.tsx
+msgid "投稿日時"
+msgstr "Post Date"
 
 #: app/routes/($lang)._main.posts.$post._index/components/work-action-menu.tsx
 msgid "作品をモデレーター権限で非公開にしました"
@@ -814,27 +3128,140 @@ msgctxt "Submit"
 msgid "送信"
 msgstr "Submit"
 
+#: app/components/work/work-auto-moderation.tsx
+msgid "違うと思う理由（任意）。例: 水着ではなく私服です"
+msgstr "Why it is wrong (optional)"
+
 #: app/routes/($lang)._main.posts.$post._index/components/work-related-list.tsx
 msgid "横スクロールで見る"
 msgstr "Scroll view"
 
+#: app/components/requests/request-ui.tsx
+msgid "受付停止中"
+msgstr "Not accepting"
+
+#: app/components/genre-works/genre-new-works.tsx
+msgid "種類"
+msgstr "Type"
+
+#: app/utils/work/to-access-type-text.ts
+msgid "公開"
+msgstr "Public"
+
 #: app/routes/($lang)._main.posts.$post._index/components/work-article.tsx
 msgid "生成情報は非公開状態です、ご自身のみ閲覧可能です"
 msgstr "Generation information is private and only viewable by you."
+
+#: app/components/genre-works/genre-works-page.tsx
+msgid "ほかのテイストも見る"
+msgstr "Explore other tastes"
+
+#: app/components/coin-amount-stepper.tsx
+msgid "{unit} 枚増やす"
+msgstr "Add {unit}"
+
+#: app/components/feed-load-error.tsx
+msgid "読み直す"
+msgstr "Try again"
+
+#: app/components/pictor-run/pictor-run-overlay.tsx
+msgid "一時停止"
+msgstr "Pause"
+
+#. placeholder {0}: Math.max(1, page)
+#: app/components/book-reader/book-reader.tsx
+msgid "前回の続き（{0}ページ）から開きました"
+msgstr "Resumed at page {0}"
 
 #. placeholder {0}: toDateTimeText(state.endsAt)
 #: app/routes/($lang)._main.posts.$post._index/components/work-promotion-button.tsx
 msgid "{slotLabel}は別の作品で使っています（{0} まで）。終わってから出せます"
 msgstr "Your {slotLabel} is in use until {0}"
 
+#: app/components/achievements/achievement-watcher.tsx
+msgctxt "Share my achievement card"
+msgid "実績カードをシェア"
+msgstr "Share my achievement card"
+
+#: app/components/home-footer.tsx
+msgid "ランキング一覧"
+msgstr "All rankings"
+
+#. placeholder {0}: lite.dailyImages
+#. placeholder {1}: premium.dailyImages
+#: app/components/plus-upsell-card.tsx
+msgid "1日{0}〜{1}枚まで生成"
+msgstr "Create {0} to {1} images a day"
+
 #: app/routes/($lang)._main.posts.$post._index/components/ai-evaluation-display.tsx
 #: app/routes/($lang)._main.posts.$post._index/components/ai-evaluation-radar-chart.tsx
 msgid "独創性"
 msgstr "Originality"
 
+#: app/components/genre-works/genre-works-page.tsx
+msgid "名作"
+msgstr "Classics"
+
+#: app/components/pictor-run/pictor-run-overlay.tsx
+msgid "ころんじゃった…！"
+msgstr "Oops, I tripped!"
+
+#: app/components/pictor-run/pictor-run-chat.tsx
+msgid "現在コメントできません。"
+msgstr "You cannot comment right now."
+
+#: app/components/mosaic-editor.tsx
+msgctxt "Erase"
+msgid "消す"
+msgstr "Erase"
+
+#: app/components/mosaic-editor.tsx
+msgid "囲む"
+msgstr "Lasso"
+
+#: app/components/login-dialog-content.tsx
+msgid "確認メールを送りました"
+msgstr "Check your email"
+
+#: app/components/user-models/user-model-browser.tsx
+msgid "モデルをアップロード"
+msgstr "Upload a model"
+
+#: app/components/plus-entry-notice.tsx
+msgid "ライトを{TRIAL_DAYS}日間無料で"
+msgstr "Try Lite free for {TRIAL_DAYS} days"
+
+#: app/components/coin-help-content.tsx
+msgid "推し・応援: ユーザーを応援すると、pt としてランキングに反映されます。推しはフリーコイン・プレミアムコインともユーザーへの推しだけで、プロフィールの「推す」か作品ページの作者の欄の「作者を推す」から送れます（作品への推しは終了しました）。権利者さんと作者さんへの配慮として、作品にお金がひもづかないようにしています。"
+msgstr "Support: when you support a user, the action is reflected in rankings as pt. Support, with Free or Premium Coins, goes to users only: use Support on a profile or \"Support creator\" in the creator box on a work page (support on works has ended). Out of consideration for rights holders and creators, we keep money from being tied to works."
+
+#: app/components/button/follow-button.tsx
+msgid "ログインして、フォローしてみましょう！"
+msgstr "Log in and try following!"
+
+#: app/components/pictor-run/pictor-run-chat.tsx
+msgid "ja"
+msgstr "en"
+
+#: app/components/onboarding-steps.tsx
+msgid "表示設定"
+msgstr "Display"
+
+#: app/components/achievements/achievement-settings-card.tsx
+msgid "コメントの名前の横に出すもの"
+msgstr "Next to my name in comments"
+
+#: app/components/pictor-run/pictor-run-overlay.tsx
+msgid "自分で書く（16 文字まで）"
+msgstr "Write your own (16 chars)"
+
 #: app/routes/($lang)._main.posts.$post._index/components/sticker-dialog-options.tsx
 msgid "スタンプを押すと、コメント欄に固定／解除できます（編集中は送信されません）"
 msgstr "Tap a sticker to pin or unpin it in the comment box. Stickers are not sent while editing."
+
+#: app/components/requests/requests-hub-nav.tsx
+msgid "プランを探す"
+msgstr "Find plans"
 
 #: app/routes/($lang)._main.posts.$post._index/components/ai-evaluation-display.tsx
 msgid "項目ごとの点を閉じる"
@@ -856,47 +3283,167 @@ msgstr "This can take a few minutes when busy. It will appear here when ready."
 msgid "最後の画像です"
 msgstr "That was the last image"
 
+#: app/components/login-dialog-content.tsx
+msgid "はじめての方も同じボタンから始められます。アカウントはそのまま作成されます。"
+msgstr "New here? Use the same buttons. Your account is created automatically."
+
+#: app/components/search/sensitive-keyword-warning.tsx
+msgid "センシティブコンテンツ検索"
+msgstr "Sensitive Content Search"
+
+#: app/components/seo-hubs/seo-hub-view.tsx
+msgid "呪文（プロンプト）の書き方"
+msgstr "our prompt guide"
+
+#: app/components/requests/user-request-plans-section.tsx
+msgctxt "Request"
+msgid "リクエストする"
+msgstr "Request"
+
+#: app/components/button/tag-follow-button.tsx
+msgid "お気に入り解除に失敗しました"
+msgstr "Failed to unfollow tag"
+
+#: app/components/seo-hubs/seo-hub-index-view.tsx
+msgctxt "Characters"
+msgid "キャラクター"
+msgstr "Characters"
+
 #: app/routes/($lang)._main.posts.$post._index/components/add-sticker-dialog.tsx
 msgid "公開して追加"
 msgstr "Publish"
 
+#: app/components/user-models/user-model-browser.tsx
 #: app/routes/($lang)._main.posts.$post._index/components/work-tags-works.tsx
 msgctxt "See more"
 msgid "もっと見る"
 msgstr "See more"
 
+#: app/components/grid-layout-toggle.tsx
+msgid "元の比率"
+msgstr "Original"
+
 #: app/routes/($lang)._main.posts.$post._index/components/work-article-badges.tsx
 msgid "AIウィークリー入賞"
 msgstr "AI Weekly Rank"
 
+#: app/components/achievements/achievement-settings-card.tsx
+msgid "プロフィールに実績を表示しない"
+msgstr "Hide achievements on my profile"
+
+#: app/components/pictor-run/pictor-run-ranking.tsx
+msgid "順位"
+msgstr "Rank"
+
+#: app/components/work/work-comment-section-final.tsx
 #: app/routes/($lang)._main.posts.$post._index/components/work-comment-list.tsx
 msgid "ブロック中のユーザーにはコメントできません"
 msgstr "Cannot comment to blocked users"
+
+#: app/components/book-reader/book-reader.tsx
+msgid "しおりの一覧"
+msgstr "Bookmarks"
+
+#: app/components/genre-works/genre-new-works.tsx
+msgctxt "Most comments"
+msgid "コメント順"
+msgstr "Most comments"
 
 #: app/routes/($lang)._main.posts.$post._index/components/work-comment-response.tsx
 #: app/routes/($lang)._main.posts.$post._index/components/work-comment.tsx
 msgid "スタンプの詳細"
 msgstr "Sticker details"
 
+#: app/components/pictor-run/pictor-run-overlay.tsx
+msgid "走っている間は切り替えられません"
+msgstr "Can't be changed during a run"
+
+#: app/components/coin-help-content.tsx
+msgid "コインの使い道"
+msgstr "How coins can be used"
+
+#: app/components/user/follow-suggestions.tsx
 #: app/routes/($lang)._main.posts.$post._index/components/work-container.tsx
 msgid "おすすめのクリエイター"
 msgstr "Suggested creators"
 
+#: app/components/user/follow-suggestions.tsx
+msgid "こちらもおすすめ"
+msgstr "You might also like"
+
+#: app/components/app/app-not-found-page.tsx
+#: app/components/genre-works/genre-works-page.tsx
 #: app/routes/($lang)._main.posts.$post._index/components/work-discovery-sections.tsx
 msgid "新着作品"
 msgstr "New works"
 
+#: app/components/pictor-run/pictor-run-overlay.tsx
+msgid "スタンプを送る"
+msgstr "Send a stamp"
+
+#: app/components/seo-hubs/seo-hub-view.tsx
+msgid "使われたモデル"
+msgstr "Models used"
+
+#: app/components/mosaic-editor.tsx
+msgid "検出中…"
+msgstr "Detecting…"
+
+#: app/components/pictor-run/pictor-run-chat.tsx
+msgid "消せませんでした。"
+msgstr "Could not delete."
+
+#: app/components/requests/user-request-plans-section.tsx
+#: app/components/seo-hubs/seo-hub-view.tsx
 #: app/routes/($lang)._main.posts.$post._index/components/work-container.tsx
 #: app/routes/($lang)._main.posts.$post._index/components/work-discovery-sections.tsx
 #: app/routes/($lang)._main.posts.$post._index/components/work-related-list.tsx
 msgid "すべて見る"
 msgstr "See all"
 
+#: app/components/login-dialog-content.tsx
+msgid "メールを送れませんでした。"
+msgstr "Could not send the email."
+
+#: app/components/user/follow-relation-view.tsx
+msgid "最近フォローされた順"
+msgstr "Newest follower"
+
 #: app/routes/($lang)._main.posts.$post._index/components/ai-evaluation-display.tsx
 msgid "この作品はAI評価できませんでした"
 msgstr "This work could not be evaluated"
 
+#: app/components/book-reader/book-reader.tsx
+msgid "しおりを外す"
+msgstr "Remove"
+
+#: app/components/support-button.tsx
+msgid "枚数を選んでください"
+msgstr "Choose an amount"
+
+#: app/components/user/follow-relation-view.tsx
+msgid "最終投稿"
+msgstr "Last post"
+
+#: app/components/book-reader/book-reader.tsx
+msgid "全画面"
+msgstr "Full screen"
+
+#: app/components/button/tag-follow-button.tsx
+msgctxt "Unfollow"
+msgid "お気に入り解除"
+msgstr "Unfollow"
+
+#: app/components/achievements/achievement-watcher.tsx
+msgid "実績を達成！"
+msgstr "Achievement unlocked!"
+
+#: app/components/login-dialog-content.tsx
+msgid "ログインしました。"
+msgstr "Login successful."
+
 #: app/routes/($lang)._main.posts.$post._index/components/post-acess-type-banner.tsx
+#: app/utils/work/to-access-type-text.ts
 msgid "下書き"
 msgstr "Draft"
 
@@ -908,58 +3455,352 @@ msgstr "Sticker published"
 msgid "通知を送信"
 msgstr "Send moderator message"
 
+#: app/components/requests/request-image-picker.tsx
+msgid "この欄には画像だけ添付できます（動画は不可）"
+msgstr "Only images can be attached here (no videos)"
+
+#: app/components/referral/referral-watcher.tsx
+msgid "招待特典"
+msgstr "Invite bonus"
+
+#: app/components/home-footer.tsx
+msgid "Aipictorsとは"
+msgstr "About Aipictors"
+
+#: app/components/book-reader/book-reader.tsx
+msgid "しおり済み"
+msgstr "Saved"
+
 #: app/routes/($lang)._main.posts.$post._index/components/work-comment-quick-stickers.tsx
 msgid "タップですぐ送信されます"
 msgstr "Tap a sticker to send it"
+
+#: app/components/popular-works/popular-works-page.tsx
+msgid "次の日"
+msgstr "Next day"
 
 #: app/routes/($lang)._main.posts.$post._index/components/work-image-analysis-request-card.tsx
 msgid "AI判定の再依頼を送信しました。"
 msgstr "AI analysis request has been sent."
 
+#: app/components/support-button.tsx
+msgid "この推しの色"
+msgstr "Support color"
+
+#: app/components/pictor-run/pictor-run-overlay.tsx
+msgid "音: オン"
+msgstr "Sound: on"
+
+#: app/components/home-footer.tsx
+msgid "開催中の企画"
+msgstr "Ongoing events"
+
 #: app/routes/($lang)._main.posts.$post._index/components/work-article-badges.tsx
 msgid "デイリー入賞"
 msgstr "Daily Rank"
+
+#: app/components/creator-reward-badge.tsx
+msgid "換金できる"
+msgstr "available"
+
+#: app/components/pictor-run/pictor-run-ranking.tsx
+msgid "累計"
+msgstr "Total"
+
+#: app/components/popular-works/popular-works-page.tsx
+msgid "R18 の作品を表示する設定を確かめる"
+msgstr "Check your R18 display settings"
+
+#: app/components/release/release-image-lightbox.tsx
+msgid "前の画像"
+msgstr "Previous image"
+
+#: app/components/plus-entry-notice.tsx
+msgid "見る"
+msgstr "See plans"
+
+#. placeholder {0}: user.name
+#: app/hooks/use-follow-nudge.ts
+msgid "{0}さんをフォローしますか？"
+msgstr "Follow {0}?"
+
+#: app/components/achievements/achievement-settings-card.tsx
+msgid "出すバッジを選ぶ"
+msgstr "Choose your badge"
+
+#: app/components/pictor-run/pictor-run-chat.tsx
+msgid "少し待ってから送ってください。"
+msgstr "Please wait a moment."
+
+#: app/components/gallery-search-filters.tsx
+msgid "基本検索"
+msgstr "Basic Search"
+
+#: app/components/plus-entry-notice.tsx
+#: app/components/plus-upsell-card.tsx
+msgid "はじめての方は{TRIAL_DAYS}日間無料"
+msgstr "New here? {TRIAL_DAYS} days free"
+
+#. placeholder {0}: runners.length
+#: app/components/pictor-run/pictor-run-overlay.tsx
+msgid "いまプレイ中 {0}人"
+msgstr "{0} playing now"
 
 #: app/routes/($lang)._main.posts.$post._index/components/work-article-badges.tsx
 msgid "投稿後に運営の自動判定でこの年齢区分に変更されました。投稿者が選んだ区分ではありません"
 msgstr "Aipictors' automatic check changed the age rating after posting. The creator did not choose this rating"
 
+#: app/components/verification-dialog.tsx
+msgid "LINE でうまくいかないときは、Google アカウントでも本人確認できます。"
+msgstr "If LINE does not work, you can also verify with a Google account."
+
+#: app/components/sensitive/sensitive-toggle.tsx
+msgid "R18コンテンツが表示されます"
+msgstr "R18 content is visible"
+
+#: app/components/mosaic-editor.tsx
+msgid "モザイクが必要な所は見つかりませんでした。必要な所は手で塗ってください"
+msgstr "Nothing to mosaic was found. Please paint by hand if needed"
+
+#: app/components/requests/request-showcase.tsx
+msgid "はい、18 歳以上です"
+msgstr "Yes, I am 18+"
+
+#: app/components/mosaic-editor.tsx
+msgid "ブラシ"
+msgstr "Brush"
+
+#: app/components/requests/user-request-plans-section.tsx
+msgid "プランを出品してリクエストを受けよう"
+msgstr "List a plan and receive requests"
+
+#: app/components/user-models/user-model-browser.tsx
+msgid "まだモデルがありません。最初のモデルをアップロードしてみませんか？"
+msgstr "No models yet. Why not upload the first one?"
+
+#: app/components/verification-dialog.tsx
+msgid "認証案内"
+msgstr "Verification Guide"
+
+#: app/components/creator-reward-badge.tsx
+msgctxt "reversed"
+msgid "取り消し"
+msgstr "reversed"
+
+#: app/components/plan-upsell/member-limit-upsell.tsx
+msgid "次の更新から"
+msgstr "From your next renewal"
+
+#: app/components/crop-image-field.tsx
+msgid "アニメーション画像はアニメーションのまま登録します（切り抜きはできません）"
+msgstr "Animated images are added as they are (cropping is not available)"
+
+#: app/components/login-dialog-content.tsx
+msgid "もう一度送る（{resendSeconds}秒後）"
+msgstr "Resend ({resendSeconds}s)"
+
+#: app/components/home-footer.tsx
+msgid "開催予定の企画"
+msgstr "Upcoming events"
+
+#: app/components/gallery-search-filters.tsx
+msgid "閲覧数"
+msgstr "Views"
+
+#: app/components/pictor-run/pictor-run-chat.tsx
+msgid "背景を変える"
+msgstr "Change background"
+
 #: app/routes/($lang)._main.posts.$post._index/components/comment-appeal-dialog.tsx
 msgid "異議申し立てを送信しました。確認までお待ちください。"
 msgstr "Your appeal has been submitted."
+
+#: app/components/account-pause/account-pause-watcher.tsx
+msgid "再開しています…"
+msgstr "Reactivating…"
+
+#. placeholder {0}: crowd.lobby + 1
+#. placeholder {1}: crowd.playing
+#: app/components/pictor-run/pictor-run-overlay.tsx
+msgid "ここに {0} 人 ・ プレイ中 {1} 人"
+msgstr "{0} here · {1} playing"
+
+#: app/components/support-button.tsx
+msgid "匿名で推す"
+msgstr "Support anonymously"
+
+#: app/components/pictor-run/pictor-run-overlay.tsx
+msgid "で買う"
+msgstr "Buy"
+
+#. placeholder {0}: spec.dailyFreeCoins.toLocaleString()
+#. placeholder {1}: spec.dailyImages
+#: app/components/plus-member-notice.tsx
+msgid "毎日 {0} コイン（{1}枚分）が届きます。使わなかった分は翌日に持ち越せません"
+msgstr "You get {0} coins ({1} images) every day. Unused daily coins don't carry over"
+
+#: app/components/work/work-promotion.tsx
+msgid "作品の画像"
+msgstr "Your image"
+
+#: app/components/home-footer.tsx
+msgid "コラム"
+msgstr "Columns"
 
 #: app/routes/($lang)._main.posts.$post._index/components/work-action-bookmark.tsx
 msgid "ブックマークに追加しました。"
 msgstr "Added to bookmarks."
 
+#: app/components/coin-help-content.tsx
+msgid "コイン・pt・推しの基本"
+msgstr "Coins, pt and support basics"
+
+#: app/components/login-dialog-content.tsx
+msgid "{sentEmail} に届いたメールのリンクを開くと、ログインできます。届かないときは迷惑メールのフォルダも見てください。"
+msgstr "Open the link we sent to {sentEmail} to log in. If it doesn't arrive, check your spam folder."
+
+#: app/components/app/app-mobile-tab-bar.tsx
+msgid "探す"
+msgstr "Explore"
+
 #: app/routes/($lang)._main.posts.$post._index/components/work-action-share-pinterest.tsx
 msgid "Pinterestに保存する"
 msgstr "Save to Pinterest"
 
+#: app/components/seo-hubs/seo-hub-index-view.tsx
+msgid "Aipictorsに投稿されたAIイラストのうち、呪文（プロンプト）を公開している人気作品を、キャラクター・タグ・モデルごとに集計しました。よく使われる語・使われたモデル・呪文の例・人気作品をまとめて見られます。数字は作品数です。"
+msgstr "We counted the public prompts of popular AI illustrations on Aipictors by character, tag and model. See common words, models, example prompts and popular works. Numbers are work counts."
+
+#: app/components/mosaic-editor.tsx
+msgid "拡大"
+msgstr "Zoom in"
+
+#: app/components/seo-hubs/seo-hub-view.tsx
+msgctxt "Popular works"
+msgid "人気の作品"
+msgstr "Popular works"
+
+#. placeholder {0}: RENEWAL_BONUS[passType]
+#: app/components/member-thanks-banner.tsx
+msgid "プレミアムコインに期限はありません。これからは更新のたびに継続ボーナスとして{0}プレミアムコインもお届けします。"
+msgstr "Premium coins never expire. From now on you'll also get {0} bonus coins every renewal."
+
+#: app/components/book-reader/book-reader.tsx
+msgid "（挿絵など）"
+msgstr "(image)"
+
+#: app/components/home-footer.tsx
+msgid "タグをさがす"
+msgstr "Browse tags"
+
 #: app/routes/($lang)._main.posts.$post._index/components/ai-evaluation-display.tsx
 msgid "AI評価は非公開設定です"
 msgstr "AI evaluation is set to private"
+
+#: app/components/pictor-run/pictor-run-overlay.tsx
+msgid "きせかえをとじる"
+msgstr "Close the wardrobe"
+
+#: app/components/pictor-run/pictor-run-overlay.tsx
+msgid "しまう"
+msgstr "Hide"
+
+#: app/components/support-button.tsx
+msgid "この作者はプレミアムコインでの応援を受け付けていません。フリーコインで推せます"
+msgstr "This creator does not accept support with premium coins. You can support with free coins"
+
+#: app/components/verification-dialog.tsx
+msgid "この Google アカウントは別のアカウントで使われています。別の Google アカウントか LINE をお試しください。"
+msgstr "This Google account is already used by another account. Please try another Google account or LINE."
+
+#: app/components/legal-page-nav.tsx
+msgid "、よくある質問は"
+msgstr " and the"
+
+#: app/components/user/follow-relation-view.tsx
+msgid "相互"
+msgstr "Mutual"
 
 #. placeholder {0}: confirmedPremiumCoins.toLocaleString()
 #: app/routes/($lang)._main.posts.$post._index/components/work-comment-premium-result-dialog.tsx
 msgid "{0}枚のプレミアムコインを反映しました。"
 msgstr "{0} premium coins were added."
 
+#. placeholder {0}: Math.max(1, Math.ceil((1 - progress) * PICTOR_RUN_STAGE_LENGTH))
+#: app/components/pictor-run/pictor-run-overlay.tsx
+msgid "あと {0}m"
+msgstr "{0}m left"
+
 #: app/routes/($lang)._main.posts.$post._index/components/work-action-bookmark.tsx
 msgid "ブックマークに追加"
 msgstr "Add to bookmarks"
 
+#: app/components/genre-works/genre-works-page.tsx
+msgid "このテイストを作る"
+msgstr "Make your own"
+
+#: app/components/achievements/achievement-settings-card.tsx
+msgid "オンにすると、プロフィールの実績レベル・バッジと、あなたの実績ページは他の人に見えなくなります（自分には見えます）"
+msgstr "Others can't see your achievement level, badges or achievements page"
+
+#: app/components/feed-load-error.tsx
+msgid "読み込めませんでした。少し待ってからもう一度お試しください。"
+msgstr "Could not load. Please wait a moment and try again."
+
+#. placeholder {0}: crowd.lobby
+#: app/components/pictor-run/pictor-run-overlay.tsx
+msgid "ロビー {0}人"
+msgstr "{0} in the lobby"
+
+#: app/components/work/work-comment-section-final.tsx
 #: app/routes/($lang)._main.posts.$post._index/components/work-comment.tsx
 msgid "隠し付き（もしくはセンシティブ）なコメントです"
 msgstr "This is a sensitive comment"
+
+#: app/components/pictor-run/pictor-run-chat.tsx
+msgid "メンション"
+msgstr "Mention"
+
+#: app/components/achievements/achievement-share-dialog.tsx
+msgid "リンクをコピー"
+msgstr "Copy link"
 
 #: app/routes/($lang)._main.posts.$post._index/components/comment-reactions.tsx
 msgid "リアクションを外す"
 msgstr "Remove reaction"
 
+#: app/components/account-pause/account-pause-watcher.tsx
+msgid "再開する"
+msgstr "Reactivate"
+
+#: app/components/like-button.tsx
+msgid "ブロック中のユーザーの作品にはいいねできません"
+msgstr "Cannot like works from blocked users"
+
+#: app/hooks/use-member-plan-change.ts
+msgid "プラン変更の内容を確かめられませんでした。"
+msgstr "We couldn't load the details of the plan change."
+
 #: app/routes/($lang)._main.posts.$post._index/components/work-comment.tsx
 msgid "(設定)"
 msgstr "(settings)"
+
+#: app/components/plus-upsell-card.tsx
+msgid "{TRIAL_DAYS}日間無料"
+msgstr "{TRIAL_DAYS} days free"
+
+#: app/components/plus-upsell-card.tsx
+msgid "無料で作ってみる"
+msgstr "Try it free"
+
+#: app/components/work/work-auto-moderation.tsx
+msgid "このお知らせは画像の自動判定によるものです。"
+msgstr "This notice comes from an automatic image check."
+
+#: app/components/achievements/achievement-share-dialog.tsx
+msgctxt "Share your achievement card"
+msgid "実績カードをシェア"
+msgstr "Share your achievement card"
 
 #: app/routes/($lang)._main.posts.$post._index/components/ai-evaluation-display.tsx
 #: app/routes/($lang)._main.posts.$post._index/components/ai-evaluation-radar-chart.tsx
@@ -970,6 +3811,10 @@ msgstr "Beauty"
 msgid "動画の準備中です"
 msgstr "Preparing the video"
 
+#: app/components/requests/user-open-request-awards-section.tsx
+msgid "募集リクエストで採用"
+msgstr "Picked in open requests"
+
 #: app/routes/($lang)._main.posts.$post._index/components/work-article-badges.tsx
 msgid "対象年齢"
 msgstr "target age"
@@ -978,23 +3823,68 @@ msgstr "target age"
 msgid "通知送信に失敗しました"
 msgstr "Failed to send the message"
 
+#: app/components/work/sticker-info-dialog.tsx
+msgid "マイスタンプに追加"
+msgstr "Add to My Stickers"
+
+#: app/components/pictor-run/pictor-run-overlay.tsx
+msgid "X でシェア"
+msgstr "Share on X"
+
+#: app/components/genre-works/genre-new-works.tsx
+msgctxt "Image"
+msgid "画像"
+msgstr "Image"
+
 #: app/routes/($lang)._main.posts.$post._index/components/work-comment-list.tsx
 msgid "コメントを読み込み中"
 msgstr "Loading comments"
 
+#: app/components/work/sticker-dialog.tsx
+msgid "最近使用"
+msgstr "Recently used"
+
 #: app/routes/($lang)._main.posts.$post._index/components/sticker-publish-fields.tsx
 msgid "追加"
 msgstr "Add"
+
+#. placeholder {0}: THANKS_COINS[passType].toLocaleString()
+#: app/components/member-thanks-banner.tsx
+msgid "いつもありがとうございます！感謝の気持ちとして{0}プレミアムコインをお贈りしました"
+msgstr "Thank you! We sent you {0} premium coins"
+
+#: app/utils/work/to-style-text.ts
+msgctxt "SemiReal"
+msgid "セミリアル"
+msgstr "SemiReal"
+
+#: app/components/seo-hubs/seo-hub-view.tsx
+msgid "キャラクター"
+msgstr "Character"
 
 #: app/routes/($lang)._main.posts.$post._index/components/work-user.tsx
 msgctxt "Posts"
 msgid "投稿"
 msgstr "Posts"
 
+#: app/components/work/work-auto-moderation.tsx
+msgid "の「判定が違う」から運営にお知らせください。"
+msgstr "(\"Not correct\")."
+
+#: app/components/user-models/user-model-browser.tsx
 #: app/routes/($lang)._main.posts.$post._index/components/work-comment-premium-result-dialog.tsx
 msgctxt "Reload"
 msgid "再読み込み"
 msgstr "Reload"
+
+#. placeholder {0}: result.detections.length
+#: app/components/mosaic-editor.tsx
+msgid "{0} か所にモザイクをかけました。足りない所は塗り足してください"
+msgstr "Applied mosaic to {0} area(s). Paint more if needed"
+
+#: app/components/work/sticker-dialog.tsx
+msgid "返信用"
+msgstr "For replies"
 
 #: app/routes/($lang)._main.posts.$post._index/components/work-article-badges.tsx
 msgid "AIデイリー入賞"
@@ -1004,6 +3894,26 @@ msgstr "AI Daily Rank"
 msgid "作品の非公開理由や修正依頼を入力してください"
 msgstr "Enter the reason for hiding the work or a moderator request"
 
+#: app/components/app/app-status-page-shell.tsx
+msgid "Aipictors - AIイラスト・AIフォト投稿サイト"
+msgstr "Aipictors - AI illustration and photo community"
+
+#: app/components/popular-works/popular-works-page.tsx
+msgid "毎日お昼に、投稿から2週間以上たった画像作品の中から、いいねの多い作品を1人1作品ずつ選んでいます（その日のベスト作品と、60日以内に選ばれた作品を除く）。"
+msgstr "Every day at noon, we pick image works posted at least two weeks ago with the most likes, one per creator (excluding the day's best works and works picked in the last 60 days)."
+
+#: app/utils/work/to-style-text.ts
+msgid "リアル"
+msgstr "Real"
+
+#: app/components/button/tag-follow-button.tsx
+msgid "タグをお気に入り登録して投稿を確認してみましょう！"
+msgstr "Follow tags to see related posts!"
+
+#: app/components/seo-hubs/seo-hub-view.tsx
+msgid "画質・画風の指定"
+msgstr "Quality and style words"
+
 #: app/routes/($lang)._main.posts.$post._index/components/add-sticker-dialog.tsx
 msgid "またはここにドラッグ＆ドロップ"
 msgstr "or drag and drop here"
@@ -1012,10 +3922,20 @@ msgstr "or drag and drop here"
 msgid "コメントを報告する"
 msgstr "Report comment"
 
+#: app/components/work/work-comment-section-final.tsx
+msgid "最初のコメントを投稿してみましょう！"
+msgstr "Be the first to comment!"
+
 #: app/routes/($lang)._main.posts.$post._index/components/report-dialog.tsx
 msgid "報告いたしました、ご協力ありがとうございます。"
 msgstr "Your report has been submitted. Thank you for your cooperation."
 
+#: app/components/pictor-run/pictor-run-overlay.tsx
+msgid "ごめんなさい、この端末ではゲームを表示できませんでした。"
+msgstr "Sorry, the game could not be displayed on this device."
+
+#: app/components/work/work-comment-input.tsx
+#: app/components/work/work-comment-section-final.tsx
 #: app/routes/($lang)._main.posts.$post._index/components/work-comment-input.tsx
 #: app/routes/($lang)._main.posts.$post._index/hooks/use-work-comment-list.ts
 msgid "コメントを入力してください"
@@ -1029,9 +3949,59 @@ msgstr "You reported this reply"
 msgid "スタイル"
 msgstr "style"
 
+#: app/components/legal-page-nav.tsx
+msgid " を見てください。"
+msgstr "."
+
+#: app/components/creator-reward-badge.tsx
+msgid "あなたへの推しのうち購入したプレミアムコインの分は、クリエイター報酬に参加すると銀行振込の報酬になります（R18・R18G の作品を公開していない人）。"
+msgstr "Join Creator Rewards to turn the purchased Premium Coin support you receive into bank-paid rewards (if you don't publish R18 / R18G works)."
+
+#: app/components/support-super-chat.tsx
+msgid "作品への推しは終了しました。推しはユーザー（プロフィール）への推しだけになりました"
+msgstr "Support on works has ended. You can now only support users (from their profile)"
+
 #: app/routes/($lang)._main.posts.$post._index/components/recommend-button.tsx
 msgid "推薦済み"
 msgstr "Recommended"
+
+#: app/components/home-footer.tsx
+msgctxt "Themes"
+msgid "テーマ"
+msgstr "Themes"
+
+#: app/components/pictor-run/pictor-run-overlay.tsx
+msgctxt "Ranking"
+msgid "ランキング"
+msgstr "Ranking"
+
+#: app/components/support-button.tsx
+msgid "プレミアム"
+msgstr "Premium"
+
+#: app/components/login-dialog-content.tsx
+msgid "と"
+msgstr " and "
+
+#: app/components/coin-help-content.tsx
+msgid "プレミアムコインは購入して増やせるコインです。画像生成や応援に使えます（推しはフリーコインと同じく、ユーザーへの推しに使えます）。生成時はフリーコインを先に消費し、足りない分だけプレミアムコインが使われます。"
+msgstr "Premium coins are coins you can increase by purchasing. They can be used for image generation and support (support, like free coins, goes to users). During generation, free coins are consumed first and premium coins are used only for the remaining amount."
+
+#: app/components/leave-survey-fields.tsx
+msgid "改善してほしいこと"
+msgstr "What should we improve?"
+
+#: app/components/pictor-run/pictor-run-ranking.tsx
+msgid "累計の順位"
+msgstr "Total rank"
+
+#: app/components/support-button.tsx
+msgid "フリーコインがありません"
+msgstr "You have no free coins"
+
+#: app/components/mosaic-editor.tsx
+msgid "隠し方"
+msgstr "Style"
 
 #: app/routes/($lang)._main.posts.$post._index/components/work-article-badges.tsx
 msgid "運営がオリジナル作品と確認した作品です"
@@ -1041,22 +4011,131 @@ msgstr "Confirmed as an original work by Aipictors"
 msgid "追加する"
 msgstr "Add"
 
+#: app/components/user/follow-relation-view.tsx
+msgctxt "Explore works"
+msgid "作品を見に行く"
+msgstr "Explore works"
+
+#: app/components/seo-hubs/seo-hub-view.tsx
+msgid "作品を投稿する"
+msgstr "Post a work"
+
+#: app/components/requests/request-ui.tsx
+msgid "受付上限に達しています"
+msgstr "Fully booked"
+
+#: app/components/user-models/user-model-browser.tsx
+msgid "モデルを読み込めませんでした"
+msgstr "Could not load models"
+
 #: app/routes/($lang)._main.posts.$post._index/components/work-comment-form.tsx
 msgid "最初は伏せて表示され、押すと見えるコメントにします"
 msgstr "Show this comment collapsed until someone taps it"
+
+#: app/components/crop-image-field.tsx
+msgid "画像アップロード（ドラッグ＆ドロップもできます）"
+msgstr "Upload image (or drag and drop)"
+
+#: app/components/achievements/achievement-share-dialog.tsx
+msgid "画像を保存できませんでした"
+msgstr "Failed to save the image"
 
 #: app/routes/($lang)._main.posts.$post._index/components/ai-evaluation-display.tsx
 msgid "ぴくたーちゃん"
 msgstr "Pictor-chan"
 
+#: app/components/achievements/achievement-settings-card.tsx
+msgid "押すと、あなたの実績ページが開きます"
+msgstr "Tapping it opens your achievements page"
+
+#: app/components/support-super-chat.tsx
+msgid "クリエイター報酬とは"
+msgstr "About Creator Rewards"
+
+#: app/components/pictor-run/pictor-run-overlay.tsx
+msgid "ログインすると、自分で書いたステータスも出せます"
+msgstr "Log in to write your own status"
+
 #: app/routes/($lang)._main.posts.$post._index/components/work-comment-premium-result-dialog.tsx
 msgid "プレミアムコイン購入完了"
 msgstr "Premium coin purchase complete"
+
+#: app/components/coin-help-content.tsx
+msgid "詳しい画面"
+msgstr "Helpful pages"
+
+#: app/components/plan-upsell/member-limit-upsell.tsx
+msgid "今日のお支払い"
+msgstr "Charged today"
+
+#: app/components/coin-help-content.tsx
+msgid "フリーコインとは"
+msgstr "What are free coins?"
+
+#: app/components/requests/request-showcase.tsx
+msgid "いいえ"
+msgstr "No"
+
+#: app/components/seo-hubs/seo-hub-view.tsx
+msgid "このモデルでよく描かれるもの"
+msgstr "Popular subjects"
 
 #. placeholder {0}: balance.premiumCoinsBalance.toLocaleString()
 #: app/routes/($lang)._main.posts.$post._index/components/work-promotion-button.tsx
 msgid "プレミアムコインの残り {0} 枚"
 msgstr "{0} premium coins left"
+
+#: app/components/crop-image-field.tsx
+msgid "アニメーション画像は動きを残すため、中央を自動で切り抜いて登録します"
+msgstr "Animated images keep their animation; the center is cropped automatically"
+
+#: app/hooks/use-member-plan-change.ts
+msgid "カードの追加認証が必要ですが、決済画面を開けませんでした。プランのページからもう一度お試しください。"
+msgstr "Your card needs extra verification, but we couldn't open the payment page. Please try again from the plans page."
+
+#: app/components/genre-works/genre-works-page.tsx
+#: app/components/legal-page-nav.tsx
+msgid "よくある質問"
+msgstr "FAQ"
+
+#. placeholder {0}: pickup.eventTag
+#: app/components/user-models/user-model-pickup-banner.tsx
+msgid "投稿するとタグ「{0}」で今週のランキングに参加できます。"
+msgstr " Posts join this week's ranking with the tag \"{0}\"."
+
+#: app/hooks/use-pass-checkout.ts
+msgid "無料お試しの対象外のため、初月半額の決済画面へ進みます。"
+msgstr "You're not eligible for the free trial, so we're taking you to checkout with 50% off your first month."
+
+#: app/components/requests/request-showcase.tsx
+msgid "このプランを見る"
+msgstr "View this plan"
+
+#: app/components/pictor-run/pictor-run-overlay.tsx
+msgid "設定をとじる"
+msgstr "Close settings"
+
+#: app/components/seo-hubs/seo-hub-view.tsx
+msgid "呪文をコピー"
+msgstr "Copy prompt"
+
+#: app/components/seo-hubs/seo-hub-view.tsx
+msgid "呪文をコピーして生成画面に貼るだけで試せます。できた作品は呪文ごと投稿して共有できます。"
+msgstr "Paste a prompt into the generator to try it. You can post your results with their prompts."
+
+#: app/components/mosaic-editor.tsx
+msgid "戻す（Ctrl+Z）"
+msgstr "Undo (Ctrl+Z)"
+
+#. placeholder {0}: data.worksCount.toLocaleString()
+#: app/components/seo-hubs/seo-hub-view.tsx
+msgctxt "{0} works"
+msgid "{0}件"
+msgstr "{0} works"
+
+#: app/components/pictor-run/pictor-run-chat.tsx
+msgid "送信できませんでした。"
+msgstr "Could not send."
 
 #: app/routes/($lang)._main.posts.$post._index/components/add-sticker-dialog.tsx
 msgid "自分だけ"
@@ -1071,13 +4150,47 @@ msgstr "Enter tags to add"
 msgid "作者が非公開にしたため使えません"
 msgstr "Unavailable: the creator made it private"
 
+#: app/components/pictor-run/pictor-run-overlay.tsx
+msgid "音量と設定"
+msgstr "Sound and settings"
+
+#: app/components/seo-hubs/seo-hub-index-view.tsx
+msgid "さらに表示"
+msgstr "Show more"
+
+#: app/components/button/follow-button.tsx
+msgid "フォローを解除できませんでした。もう一度お試しください"
+msgstr "Failed to unfollow. Please try again"
+
 #: app/routes/($lang)._main.posts.$post._index/components/add-sticker-dialog.tsx
 msgid "公開するにはタイトルを入力してください"
 msgstr "Add a title to publish"
 
+#: app/components/genre-works/genre-works-page.tsx
+msgid "このページの内容"
+msgstr "On this page"
+
 #: app/routes/($lang)._main.posts.$post._index/components/work-video-view.tsx
 msgid "動画を再生"
 msgstr "Play video"
+
+#. placeholder {0}: breakdown.totalPt.toLocaleString()
+#: app/components/support-button.tsx
+msgid "{0}pt 推す"
+msgstr "Send {0}pt"
+
+#. placeholder {0}: data.name
+#: app/components/seo-hubs/seo-hub-view.tsx
+msgid "{0}の作品をすべて見る"
+msgstr "See all {0} works"
+
+#: app/components/drag/sortable-item.tsx
+msgid "後ろへ"
+msgstr "Move later"
+
+#: app/components/pictor-run/pictor-run-overlay.tsx
+msgid "表示を戻す"
+msgstr "Show the UI"
 
 #: app/routes/($lang)._main.posts.$post._index/components/work-comment-quick-stickers.tsx
 msgctxt "Bookmarked"
@@ -1088,9 +4201,40 @@ msgstr "Bookmarked"
 msgid "スタンプのプレビュー"
 msgstr "Sticker preview"
 
+#: app/components/user-models/user-model-pickup-banner.tsx
+msgid "無料の会員登録で、みんなのモデルを使って生成できます。"
+msgstr "Sign up for free to generate with community models."
+
+#: app/components/pictor-run/pictor-run-chat.tsx
+#: app/components/pictor-run/pictor-run-ranking.tsx
+#: app/components/work/work-auto-moderation.tsx
+msgid "やめる"
+msgstr "Cancel"
+
+#: app/components/leave-survey-fields.tsx
+msgid "必須の質問それぞれで 1 つ以上選んでください"
+msgstr "Please choose at least one option for each required question"
+
+#: app/components/work/sticker-dialog.tsx
+msgctxt "Others"
+msgid "その他"
+msgstr "Others"
+
+#: app/components/works-index/reading-works-page.tsx
+msgid "検索をやめる"
+msgstr "Clear search"
+
+#: app/components/verification-dialog.tsx
+msgid "Google アカウントか LINE の、どちらか 1 つで確認できます（LINE がなくても大丈夫です）。"
+msgstr "You can verify with either a Google account or LINE (no LINE account needed)."
+
 #: app/routes/($lang)._main.posts.$post._index/components/sticker-publish-fields.tsx
 msgid "例: ありがとう"
 msgstr "e.g. Thank you"
+
+#: app/components/achievements/comment-achievement-chip.tsx
+msgid "実績「{name}」"
+msgstr "Achievement: {name}"
 
 #: app/routes/($lang)._main.posts.$post._index/components/report-dialog.tsx
 msgid "問題の詳細を入力してください"
@@ -1100,48 +4244,185 @@ msgstr "Please provide details of the issue"
 msgid "使える人"
 msgstr "Who can use it"
 
+#. placeholder {0}: REFERRAL_REWARDS.signup
+#: app/components/referral/referral-watcher.tsx
+msgid "登録でフリーコイン{0}枚"
+msgstr "{0} free coins when you sign up"
+
 #: app/routes/($lang)._main.posts.$post._index/components/work-action-copy-embed.tsx
 msgid "埋め込みコードをコピーしました。ブログなどのHTMLに貼り付けてください。"
 msgstr "Embed code copied. Paste it into the HTML of your blog or site."
+
+#: app/components/pictor-run/pictor-run-overlay.tsx
+msgid "ロビー"
+msgstr "Lobby"
 
 #: app/routes/($lang)._main.posts.$post._index/components/work-article.tsx
 msgctxt "related url"
 msgid "関連リンク"
 msgstr "related url"
 
+#: app/components/hide-coin-support-button.tsx
+msgid "保存できませんでした"
+msgstr "Could not save"
+
+#: app/components/creator-rewards-notice.tsx
+msgid "クリエイター報酬を見る"
+msgstr "Open Creator Rewards"
+
 #: app/routes/($lang)._main.posts.$post._index/components/ai-evaluation-display.tsx
 msgid "AI評価"
 msgstr "AI evaluation"
 
+#: app/components/work/work-comment-input.tsx
 #: app/routes/($lang)._main.posts.$post._index/components/work-comment-input.tsx
 msgid "このユーザーをブロック中のため、コメントとスタンプは送信できません。"
 msgstr "You cannot send comments or stickers because this user is blocked."
 
+#: app/components/pictor-run/pictor-run-chat.tsx
+msgid "新しい書き込み ↓"
+msgstr "New messages ↓"
+
+#: app/utils/work/to-access-type-text.ts
+msgid "公開(新着無)"
+msgstr "Public (No New Listing)"
+
+#: app/components/work/work-comment-input.tsx
+#: app/components/work/work-comment-section-final.tsx
 #: app/routes/($lang)._main.posts.$post._index/components/work-comment-form.tsx
 #: app/routes/($lang)._main.posts.$post._index/components/work-comment-input.tsx
 msgid "送信"
 msgstr "Send"
 
+#: app/components/work/work-auto-moderation.tsx
+msgid "送れませんでした"
+msgstr "Failed to send"
+
+#: app/components/sensitive/sensitive-toggle.tsx
+msgid "R18コンテンツが表示されています"
+msgstr "R18 content is visible"
+
+#: app/components/book-reader/book-reader.tsx
+msgid "見出しがありません"
+msgstr "No headings"
+
+#: app/components/pictor-run/pictor-run-overlay.tsx
+msgid "スペース / ↑ / クリック: ジャンプ ・ P: 一時停止 ・ M: ミュート ・ Esc: とじる"
+msgstr "Space / ↑ / click: jump · P: pause · M: mute · Esc: close"
+
+#: app/hooks/use-pinned-stickers.ts
+msgid "固定できるスタンプは {MAX_PINNED_STICKERS} 個までです"
+msgstr "You can pin up to {MAX_PINNED_STICKERS} stickers"
+
+#: app/components/work/work-auto-moderation.tsx
+msgid "運営が確認するまで、一時的に非公開にしました。"
+msgstr "The work is private until the team reviews it."
+
+#: app/components/book-reader/book-reader.tsx
+msgid "前のページ"
+msgstr "Previous"
+
+#: app/components/home-footer.tsx
+#: app/components/works-index/reading-works-page.tsx
+msgid "すべての作品"
+msgstr "All works"
+
 #: app/routes/($lang)._main.posts.$post._index/components/sticker-publish-fields.tsx
 msgid "タグは 10 個までです"
 msgstr "Up to 10 tags"
+
+#: app/components/works-index/works-index-pagination.tsx
+msgctxt "Next page"
+msgid "次のページ"
+msgstr "Next page"
+
+#: app/components/pictor-run/pictor-run-chat.tsx
+msgid "まだ書き込みがありません。スコアを自慢したり、あいさつしてみましょう！"
+msgstr "No messages yet. Say hi or brag about your score!"
 
 #: app/routes/($lang)._main.posts.$post._index/components/work-action-menu.tsx
 msgid "その他のメニュー"
 msgstr "More"
 
+#: app/components/pictor-run/pictor-run-chat.tsx
+#: app/components/work/work-comment-section-final.tsx
 #: app/routes/($lang)._main.posts.$post._index/components/work-comment-response.tsx
 #: app/routes/($lang)._main.posts.$post._index/components/work-comment.tsx
 msgid "返信"
 msgstr "Reply"
 
+#: app/components/requests/request-showcase.tsx
+msgid "R18 の作品が含まれます。あなたは 18 歳以上ですか？"
+msgstr "This includes R18 works. Are you 18 or older?"
+
+#. placeholder {0}: support.premiumCoinAmount.toLocaleString()
+#: app/components/support-super-chat.tsx
+msgid "プレミアムコイン {0}枚"
+msgstr "{0} premium coins"
+
+#. placeholder {0}: lite.imagesPerRequest
+#. placeholder {1}: lite.dailyImages
+#. placeholder {2}: premium.dailyImages
+#: app/components/plus-upsell-card.tsx
+msgid "プランなら1回で{0}枚・1日{1}〜{2}枚"
+msgstr "On a plan: {0} per click, {1} to {2} a day"
+
+#: app/components/book-reader/book-reader.tsx
+msgid "目次"
+msgstr "Contents"
+
+#: app/components/coin-help-content.tsx
+msgid "推しランキングは「どれだけ応援されたか」、貢献度ランキングは「どれだけ応援したか」を週間 pt で集計したランキングです。"
+msgstr "The support ranking measures how much support a user received, while the contribution ranking measures how much support a user gave, both based on weekly pt totals."
+
+#: app/components/pictor-run/pictor-run-overlay.tsx
+msgid "タップでスタート"
+msgstr "Tap to start"
+
+#: app/components/pictor-run/pictor-run-ranking.tsx
+msgid "今週"
+msgstr "This week"
+
+#: app/components/login-dialog-content.tsx
+msgid "もう一度送る"
+msgstr "Resend"
+
 #: app/routes/($lang)._main.posts.$post._index/components/work-image-analysis-request-card.tsx
 msgid "AI判定の再依頼は前回依頼から24時間後に可能です。"
 msgstr "You can request AI analysis again 24 hours after the previous request."
 
+#: app/components/mosaic-editor.tsx
+msgid "ドラッグで移動・2本指で拡大"
+msgstr "Drag to move, pinch to zoom"
+
+#: app/components/pictor-run/pictor-run-overlay.tsx
+msgid "するとランキングに記録が残ります"
+msgstr " to save your score to the ranking"
+
+#: app/components/verification-dialog.tsx
+msgid "毎日無料10枚生成が解放されました。"
+msgstr "You have unlocked 10 free generations per day."
+
+#: app/components/pictor-run/pictor-run-ranking.tsx
+msgid "ランキングを読み込めませんでした。"
+msgstr "Could not load the ranking."
+
 #: app/routes/($lang)._main.posts.$post._index/components/add-sticker-dialog.tsx
 msgid "画像を選んでください"
 msgstr "Choose an image"
+
+#. placeholder {0}: LEAVE_SURVEY_MIN_TEXT - textLength
+#: app/components/leave-survey-fields.tsx
+msgid "{LEAVE_SURVEY_MIN_TEXT}文字以上で入力してください（あと{0}文字）"
+msgstr "Please write at least {LEAVE_SURVEY_MIN_TEXT} characters ({0} more)"
+
+#: app/components/login-dialog-content.tsx
+msgid "アプリ内のブラウザでは Google などでログインできないことがあります。うまくいかないときは、この画面を Safari や Chrome で開いてください。"
+msgstr "Google sign-in may not work in in-app browsers. If it fails, open this page in Safari or Chrome."
+
+#: app/components/responsive-pagination.tsx
+msgid "移動"
+msgstr "Go"
 
 #: app/routes/($lang)._main.posts.$post._index/components/comment-report-dialog.tsx
 msgid "理由を選択"
@@ -1156,13 +4437,70 @@ msgstr "Are you sure you want to delete this post?"
 msgid "内容を入力してください"
 msgstr "Please enter the details"
 
+#: app/components/user-models/user-model-browser.tsx
+msgid "新着順"
+msgstr "Newest"
+
+#. placeholder {0}: data.counts.awarded
+#: app/components/requests/user-open-request-awards-section.tsx
+msgid "{0}件"
+msgstr "{0}"
+
+#: app/components/account-pause/account-pause-watcher.tsx
+msgid "停止したままにする場合は、ログアウトしてください。"
+msgstr "To stay paused, log out."
+
+#: app/components/button/tag-follow-button.tsx
+msgid "お気に入り登録に失敗しました"
+msgstr "Failed to follow tag"
+
+#: app/components/requests/requests-hub-nav.tsx
+msgid "募集する"
+msgstr "Post a request"
+
+#: app/components/seo-hubs/seo-hub-view.tsx
+msgid "語の効き方はモデルによって違います。書き方の基本は"
+msgstr "How words work depends on the model. Learn the basics in"
+
 #: app/routes/($lang)._main.posts.$post._index/components/work-image-analysis-request-card.tsx
 msgid "AI判定対象の画像が見つかりません。"
 msgstr "No image is available for AI analysis."
 
+#: app/components/pictor-run/pictor-run-chat.tsx
+msgctxt "Comment"
+msgid "コメント"
+msgstr "Comment"
+
+#: app/components/coin-amount-stepper.tsx
+msgid "{unit} 枚増やす（長押しで連続）"
+msgstr "Add {unit} (hold to repeat)"
+
+#: app/components/album/public-album-list.tsx
+msgid "お気に入り"
+msgstr "Favorite"
+
 #: app/routes/($lang)._main.posts.$post._index/components/work-action-menu.tsx
 msgid "非公開化に失敗しました"
 msgstr "Failed to hide the work"
+
+#: app/components/plus-member-notice.tsx
+msgid "画像から生成（i2i）と Nano Banana が使えます。無料の人より先に生成されます"
+msgstr "Image-to-image and Nano Banana are unlocked, and you're ahead of free users in the queue"
+
+#: app/components/app/app-mobile-tab-bar.tsx
+#: app/components/genre-works/genre-works-page.tsx
+#: app/components/seo-hubs/seo-hub-index-view.tsx
+#: app/components/seo-hubs/seo-hub-view.tsx
+msgid "ホーム"
+msgstr "Home"
+
+#: app/components/works-index/reading-works-page.tsx
+msgid "R18 の作品"
+msgstr "R18 works"
+
+#: app/components/plan-upsell/member-limit-upsell.tsx
+msgid "1か月後から"
+msgstr "From next month"
 
 #: app/routes/($lang)._main.posts.$post._index/components/work-comment-quick-stickers.tsx
 msgid "すべてのスタンプ"
@@ -1173,6 +4511,14 @@ msgctxt "Retry"
 msgid "やり直す"
 msgstr "Retry"
 
+#: app/components/user-models/user-model-pickup-banner.tsx
+msgid "ほかのモデル"
+msgstr "More models"
+
+#: app/components/hide-coin-support-button.tsx
+msgid "設定"
+msgstr "Settings"
+
 #: app/routes/($lang)._main.posts.$post._index/components/ai-evaluation-display.tsx
 msgid "作風の傾向（高いほど良いわけではありません）"
 msgstr "Style tendency (higher is not necessarily better)"
@@ -1181,10 +4527,22 @@ msgstr "Style tendency (higher is not necessarily better)"
 msgid "運営が確認してこの年齢区分に設定しました"
 msgstr "Aipictors reviewed the work and set this age rating"
 
+#: app/components/gallery-search-filters.tsx
+msgid "コメント数"
+msgstr "Comments"
+
 #. placeholder {0}: priceCoins.toLocaleString()
 #: app/routes/($lang)._main.posts.$post._index/components/work-promotion-button.tsx
 msgid "プレミアムコイン {0} 枚で、今から{days}日間この作品を宣伝枠に出せます。プランに入っていなくても使えます。"
 msgstr "Promote this work for {days} days for {0} premium coins. No plan needed."
+
+#: app/components/achievements/achievement-share-dialog.tsx
+msgid "このカードが X や Discord に大きく表示されます"
+msgstr "This card shows up large on X, Discord and more"
+
+#: app/components/plus-upsell-card.tsx
+msgid "プランを見る"
+msgstr "See plans"
 
 #: app/routes/($lang)._main.posts.$post._index/components/sticker-dialog-options.tsx
 msgid "一括表示"
@@ -1211,9 +4569,26 @@ msgstr "Color"
 msgid "作品を削除しました、しばらくしたらアクセスできなくなります"
 msgstr "The post has been deleted"
 
+#: app/components/mosaic-editor.tsx
+msgid "自動モザイク"
+msgstr "Auto mosaic"
+
 #: app/routes/($lang)._main.posts.$post._index/components/delete-comment-confirm-dialog.tsx
 msgid "コメントを削除しますか？"
 msgstr "Do you want to delete this comment?"
+
+#: app/components/button/follow-button.tsx
+msgid "解除する"
+msgstr "Unfollow"
+
+#: app/components/pictor-run/pictor-run-overlay.tsx
+msgctxt "Go to lobby"
+msgid "ロビーへ"
+msgstr "Go to lobby"
+
+#: app/components/pictor-run/pictor-run-overlay.tsx
+msgid "あなた"
+msgstr "You"
 
 #: app/routes/($lang)._main.posts.$post._index/components/work-comment.tsx
 msgid "このコメントは審査により他のユーザーには表示されていません。"
@@ -1223,13 +4598,40 @@ msgstr "This comment is hidden from other users after moderation."
 msgid "ブックマークを変更できませんでした"
 msgstr "Could not update bookmarks"
 
+#: app/components/pictor-run/pictor-run-overlay.tsx
+msgid "音を出す（BGM・効果音）"
+msgstr "Turn sound on"
+
+#: app/components/book-reader/book-reader.tsx
+msgid "全画面をやめる"
+msgstr "Exit full screen"
+
+#: app/components/genre-works/genre-works-page.tsx
+#: app/components/seo-hubs/seo-hub-index-view.tsx
+#: app/components/seo-hubs/seo-hub-view.tsx
+msgid "パンくずリスト"
+msgstr "Breadcrumb"
+
+#: app/components/mosaic-editor.tsx
+msgid "戻す"
+msgstr "Undo"
+
+#: app/components/home-footer.tsx
+msgid "ランキング（作品）"
+msgstr "Work rankings"
+
 #: app/routes/($lang)._main.posts.$post._index/components/sticker-dialog.tsx
 msgid "保存日"
 msgstr "Date saved"
 
+#: app/components/login-dialog-content.tsx
 #: app/routes/($lang)._main.posts.$post._index/components/work-action-copy-url.tsx
 msgid "URLをコピー"
 msgstr "Copy URL"
+
+#: app/components/coin-help-content.tsx
+msgid "pt とは"
+msgstr "What is pt?"
 
 #: app/routes/($lang)._main.posts.$post._index/components/work-video-view.tsx
 msgctxt "Hidden"
@@ -1240,23 +4642,107 @@ msgstr "Hidden"
 msgid "詳細（任意）"
 msgstr "Details (Optional)"
 
+#: app/components/work/work-comment-input.tsx
+#: app/components/work/work-comment-section-final.tsx
 #: app/routes/($lang)._main.posts.$post._index/components/work-comment-input.tsx
 msgid "隠し付き"
 msgstr "Sensitive comment"
+
+#: app/components/verification-dialog.tsx
+msgid "認証情報は本人確認のみに使用し、他の用途では一切使用されません。"
+msgstr "Verification information is used only for identity confirmation and will not be used for any other purpose."
+
+#: app/components/achievements/achievement-settings-card.tsx
+msgid "バッジ"
+msgstr "Badge"
+
+#: app/components/mosaic-editor.tsx
+msgid "モザイク"
+msgstr "Mosaic"
+
+#: app/components/requests/request-showcase.tsx
+#: app/components/sensitive/sensitive-age-gate.tsx
+msgid "年齢の確認"
+msgstr "Age confirmation"
 
 #: app/routes/($lang)._main.posts.$post._index/components/work-comment-response.tsx
 #: app/routes/($lang)._main.posts.$post._index/components/work-comment.tsx
 msgid "異議申し立てを受け付けています。確認をお待ちください。"
 msgstr "Your appeal has been received."
 
+#: app/components/pictor-run/pictor-run-overlay.tsx
+msgid "ここまでの記録とコインは残ります"
+msgstr "Your score and coins so far are kept"
+
+#: app/components/achievements/achievement-watcher.tsx
+#: app/components/achievements/comment-achievement-chip.tsx
+#: app/components/achievements/user-achievement-showcase.tsx
+msgid "実績を見る"
+msgstr "View achievements"
+
+#: app/components/pictor-run/pictor-run-overlay.tsx
+msgid "ハート {hearts}"
+msgstr "{hearts} hearts"
+
+#: app/components/mosaic-editor.tsx
+msgid "全体を表示"
+msgstr "Fit to screen"
+
 #: app/routes/($lang)._main.posts.$post._index/components/comment-report-dialog.tsx
 msgid "必要であれば詳細を入力してください"
 msgstr "Add details if needed"
+
+#: app/components/genre-works/genre-works-page.tsx
+msgid "全体のランキング"
+msgstr "All rankings"
+
+#: app/components/coin-help-content.tsx
+msgid "推された累計と交換"
+msgstr "Received support & exchange"
+
+#: app/components/button/follow-button.tsx
+#: app/components/user/follow-relation-view.tsx
+msgid "フォロー中"
+msgstr "Following"
+
+#: app/components/grid-layout-toggle.tsx
+msgid "正方形"
+msgstr "Square"
+
+#: app/components/verification-dialog.tsx
+msgid "Aipictors+に加入する場合は認証不要です。"
+msgstr "Verification is not required if you join Aipictors+."
+
+#. placeholder {0}: replyTo.user.name
+#: app/components/pictor-run/pictor-run-chat.tsx
+msgid "{0} に返信"
+msgstr "Replying to {0}"
+
+#: app/components/work/work-promotion.tsx
+msgid "トップの「おすすめ作品」の先頭に 7 日間表示されます"
+msgstr "Shown first in Recommended works on the top page for 7 days"
+
+#: app/components/gallery-search-filters.tsx
+#: app/components/genre-works/genre-new-works.tsx
+msgid "小説"
+msgstr "Novel"
+
+#: app/components/user/follow-relation-view.tsx
+msgid "フォローの一覧"
+msgstr "Follow lists"
+
+#: app/components/genre-works/genre-new-works.tsx
+msgid "全期間"
+msgstr "All time"
 
 #. placeholder {0}: toDateTimeText(state.endsAt)
 #: app/routes/($lang)._main.posts.$post._index/components/work-promotion-button.tsx
 msgid "この作品は宣伝中です（{0} まで）"
 msgstr "This work is being promoted until {0}"
+
+#: app/components/sensitive/sensitive-blur.tsx
+msgid "作品のぼかしを解除"
+msgstr "Remove blur"
 
 #: app/routes/($lang)._main.posts.$post._index/components/sticker-dialog-options.tsx
 msgid "固定"
@@ -1270,6 +4756,16 @@ msgstr "Sticker settings"
 msgid "過度なグロテスク表現が含まれている"
 msgstr "Contains excessive gore"
 
+#: app/components/password-login-form.tsx
+msgid "パスワード"
+msgstr "Password"
+
+#: app/components/work/work-auto-moderation.tsx
+msgid "「判定が違う」と運営にお知らせしました。確認までお待ちください。"
+msgstr "You told us the check was wrong. Please wait for the review."
+
+#: app/components/work/work-comment-input.tsx
+#: app/components/work/work-comment-section-final.tsx
 #: app/routes/($lang)._main.posts.$post._index/components/work-comment-input.tsx
 #: app/routes/($lang)._main.posts.$post._index/components/work-comment-list.tsx
 #: app/routes/($lang)._main.posts.$post._index/hooks/use-work-comment-list.ts
@@ -1284,9 +4780,43 @@ msgstr "Scheduled Post"
 msgid "宣伝枠に出せませんでした"
 msgstr "Failed to promote"
 
+#: app/components/pictor-run/pictor-run-chat.tsx
+msgid "するとチャットに参加できます"
+msgstr " to join the chat"
+
+#: app/components/app/app-not-found-page.tsx
+#: app/components/home-footer.tsx
+msgid "作品を検索"
+msgstr "Search works"
+
+#. placeholder {0}: showcaseCount + showcaseR18Count
+#: app/components/requests/user-request-plans-section.tsx
+msgid "リクエストの実績（{0}）"
+msgstr "Request works ({0})"
+
+#: app/components/pictor-run/pictor-run-sticker-panel.tsx
+msgid "まだスタンプを持っていません。「スタンプをさがす」から手に入れられます。"
+msgstr "You have no stickers yet. Get some from “Find stickers”."
+
+#: app/components/genre-works/genre-new-works.tsx
+msgid "先週"
+msgstr "Last week"
+
+#: app/components/album/public-album-list.tsx
+msgid "いいねを取り消す"
+msgstr "Unlike"
+
+#: app/components/button/follow-button.tsx
+msgid "フォローを解除しますか？"
+msgstr "Unfollow this user?"
+
 #: app/routes/($lang)._main.posts.$post._index/components/ai-evaluation-display.tsx
 msgid "他のユーザーには表示されません"
 msgstr "Not visible to other users"
+
+#: app/components/leave-survey-fields.tsx
+msgid "（任意）"
+msgstr "(optional)"
 
 #: app/routes/($lang)._main.posts.$post._index/components/work-action-copy-embed.tsx
 msgid "埋め込みコードをコピー"
@@ -1296,6 +4826,29 @@ msgstr "Copy embed code"
 msgid "使えません"
 msgstr "Unavailable"
 
+#: app/components/gallery-search-filters.tsx
+msgid "詳細検索"
+msgstr "Advanced Search"
+
+#: app/components/plus-member-notice.tsx
+msgid "1か月休む・プランを変える"
+msgstr "Pause for a month or change plan"
+
+#: app/components/pictor-run/pictor-run-chat.tsx
+#: app/components/pictor-run/pictor-run-overlay.tsx
+#: app/components/pictor-run/pictor-run-ranking.tsx
+msgid "よみこみ中…"
+msgstr "Loading…"
+
+#: app/components/search/sensitive-keyword-warning.tsx
+msgid "18歳未満の方は閲覧できません"
+msgstr "Not accessible for users under 18"
+
+#: app/components/requests/requests-hub-nav.tsx
+msgid "依頼の管理"
+msgstr "My requests"
+
+#: app/components/work/sticker-dialog.tsx
 #: app/routes/($lang)._main.posts.$post._index/components/sticker-dialog.tsx
 #: app/routes/($lang)._main.posts.$post._index/components/work-comment-quick-stickers.tsx
 msgid "このスタンプは作者が非公開にしたため使えません。「設定 > スタンプ」の「マイスタンプ」から外せます"
@@ -1311,6 +4864,18 @@ msgctxt "AIIllust"
 msgid "AIイラスト"
 msgstr "AIIllust"
 
+#: app/components/support-button.tsx
+msgid "プレミアムコインがありません"
+msgstr "You have no premium coins"
+
+#: app/components/verification-dialog.tsx
+msgid "本人確認できませんでした。しばらくしてからお試しください。"
+msgstr "Could not verify your account. Please try again later."
+
+#: app/components/user-models/user-model-pickup-banner.tsx
+msgid "制作"
+msgstr "Creator"
+
 #: app/routes/($lang)._main.posts.$post._index/components/work-video-view.tsx
 msgctxt "Shown"
 msgid "表示"
@@ -1320,9 +4885,26 @@ msgstr "Shown"
 msgid "隠し付きにする"
 msgstr "Mark as hidden"
 
+#: app/components/support-button.tsx
+msgid "応援してくれてありがとう！みんなのためにこれからも頑張るね！"
+msgstr "Thank you for your support! I will keep doing my best for everyone!"
+
+#: app/components/cross-platform-tooltip.tsx
+msgid "(詳細)"
+msgstr "(Details)"
+
+#: app/components/pictor-run/pictor-run-overlay.tsx
+msgid "ステータスを付ける"
+msgstr "Set a status"
+
 #: app/routes/($lang)._main.posts.$post._index/components/ai-evaluation-display.tsx
 msgid "AI評価を閉じる"
 msgstr "Close AI evaluation"
+
+#. placeholder {0}: props.coins
+#: app/components/achievements/achievement-watcher.tsx
+msgid "お祝いに {0} フリーコイン（7日間有効）"
+msgstr "{0} free coins as a gift (valid 7 days)"
 
 #: app/routes/($lang)._main.posts.$post._index/components/add-sticker-dialog.tsx
 msgid "スタンプを追加"
@@ -1332,9 +4914,22 @@ msgstr "Add a sticker"
 msgid "誤判定だと思う理由を入力してください"
 msgstr "Explain why you think this decision is incorrect"
 
+#: app/components/pictor-run/pictor-run-overlay.tsx
+msgid "スペースキー / クリックでスタート"
+msgstr "Space / click to start"
+
+#: app/components/login-dialog-button.tsx
+msgid "ここから先はログインが必要みたい。"
+msgstr "It seems you need to log in to proceed."
+
 #: app/routes/($lang)._main.posts.$post._index/components/comment-reactions.tsx
 msgid "リアクション"
 msgstr "Reaction"
+
+#: app/components/app/app-mobile-tab-bar.tsx
+msgctxt "Create"
+msgid "生成"
+msgstr "Create"
 
 #: app/routes/($lang)._main.posts.$post._index/components/add-sticker-dialog.tsx
 #: app/routes/($lang)._main.posts.$post._index/components/comment-report-dialog.tsx
@@ -1346,9 +4941,30 @@ msgstr "Please log in"
 msgid "宣伝する"
 msgstr "Promote"
 
+#: app/components/sensitive/dlsite-affiliate-card.tsx
+msgid "AI生成作品の週間ランキング"
+msgstr "Weekly AI-generated ranking"
+
 #: app/routes/($lang)._main.posts.$post._index/components/ai-evaluation-radar-chart.tsx
 msgid "カッコよさ"
 msgstr "Coolness"
+
+#: app/components/user/follow-relation-view.tsx
+msgctxt "Sort order"
+msgid "並び順"
+msgstr "Sort order"
+
+#: app/components/account-pause/account-pause-watcher.tsx
+msgid "再開できませんでした。時間をおいてもう一度お試しください。"
+msgstr "We couldn't reactivate your account. Please try again in a moment."
+
+#: app/components/achievements/comment-achievement-chip.tsx
+msgid "実績レベル {level}（{tierName}）"
+msgstr "Achievement level {level} ({tierName})"
+
+#: app/components/mosaic-editor.tsx
+msgid "ブラシの太さ"
+msgstr "Brush size"
 
 #. placeholder {0}: props.imageAnalysisRemainingRequestsToday
 #: app/routes/($lang)._main.posts.$post._index/components/work-image-analysis-request-card.tsx
@@ -1367,10 +4983,23 @@ msgstr "Unauthorized repost"
 msgid "次の作品"
 msgstr "Next work"
 
+#: app/components/requests/user-request-plans-section.tsx
+msgid "内容を自由に決めてリクエスト"
+msgstr "Custom request"
+
+#: app/components/gallery-search-filters.tsx
+msgid "いいね数"
+msgstr "Likes"
+
 #: app/routes/($lang)._main.posts.$post._index/components/ai-evaluation-display.tsx
 msgid "AI評価を生成中です"
 msgstr "AI evaluation is being generated"
 
+#: app/components/button/follow-button.tsx
+msgid "フォローできませんでした。もう一度お試しください"
+msgstr "Failed to follow. Please try again"
+
+#: app/components/pictor-run/pictor-run-overlay.tsx
 #: app/routes/($lang)._main.posts.$post._index/components/work-video-view.tsx
 msgid "オン"
 msgstr "On"
@@ -1383,10 +5012,31 @@ msgstr "Please enter a title"
 msgid "新着イラスト"
 msgstr "New works"
 
+#: app/components/creator-rewards-notice.tsx
+msgid "規約"
+msgstr "Terms"
+
+#: app/components/works-index/reading-works-page.tsx
+msgid "すべての作品を見る"
+msgstr "See all works"
+
+#: app/components/achievements/achievement-share-dialog.tsx
+msgid "達成した実績をシェア"
+msgstr "Share this achievement"
+
+#. placeholder {0}: support.freeCoinAmount.toLocaleString()
+#: app/components/support-super-chat.tsx
+msgid "フリーコイン {0}枚"
+msgstr "{0} free coins"
+
 #. placeholder {0}: props.work.user.name
 #: app/routes/($lang)._main.posts.$post._index/components/work-images-end-card.tsx
 msgid "{0} のほかの作品"
 msgstr "More from {0}"
+
+#: app/components/account-pause/account-pause-watcher.tsx
+msgid "再開すると、プロフィール・作品・コメントがまたほかの人に見えるようになります（停止する前に非公開だった作品は非公開のままです）。"
+msgstr "When you reactivate, your profile, works and comments become visible to others again (works that were private before you paused stay private)."
 
 #: app/routes/($lang)._main.posts.$post._index/components/add-sticker-dialog.tsx
 msgid "画像を選ぶ"
@@ -1395,3 +5045,25 @@ msgstr "Choose an image"
 #: app/routes/($lang)._main.posts.$post._index/components/work-article.tsx
 msgid "FANZA で販売中"
 msgstr "On sale at FANZA"
+
+#: app/components/sensitive/sensitive-age-gate.tsx
+msgid "Aipictors は AI で作ったイラストの投稿・生成サイトです。"
+msgstr "Aipictors is a site for sharing and generating AI illustrations."
+
+#: app/components/home-footer.tsx
+msgctxt "Terms of Use"
+msgid "利用規約"
+msgstr "Terms of Use"
+
+#: app/components/pictor-run/pictor-run-overlay.tsx
+msgid "ガード"
+msgstr "Guard"
+
+#: app/components/app/app-not-found-page.tsx
+msgid "ページが見つかりません"
+msgstr "Page not found"
+
+#: app/components/creator-reward-badge.tsx
+msgctxt "paid"
+msgid "振込済み"
+msgstr "paid"

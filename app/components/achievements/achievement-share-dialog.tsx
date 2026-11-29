@@ -1,3 +1,4 @@
+import { useLingui } from "@lingui/react/macro"
 import { useQuery } from "@apollo/client/index"
 import { graphql } from "gql.tada"
 import { CheckIcon, DownloadIcon, LinkIcon, Share2Icon } from "lucide-react"
@@ -10,7 +11,6 @@ import {
   DialogHeader,
   DialogTitle,
 } from "~/components/ui/dialog"
-import { useTranslation } from "~/hooks/use-translation"
 import {
   toAchievementShareCardUrl,
   toAchievementSharePageUrl,
@@ -78,7 +78,7 @@ const ThreadsLogo = () => (
  * 実績カードのシェア（カードの見本・X / LINE / Bluesky / Threads・リンクのコピー・画像の保存・端末の共有）
  */
 export function AchievementShareDialog(props: Props) {
-  const t = useTranslation()
+  const { t } = useLingui()
   const [isImageLoaded, setIsImageLoaded] = useState(false)
   const [isCopied, setIsCopied] = useState(false)
 
@@ -103,7 +103,10 @@ export function AchievementShareDialog(props: Props) {
         <DialogContent className="max-w-xl">
           <DialogHeader>
             <DialogTitle>
-              {t("実績カードをシェア", "Share your achievement card")}
+              {t({
+                message: `実績カードをシェア`,
+                context: "Share your achievement card",
+              })}
             </DialogTitle>
           </DialogHeader>
           <div className="aspect-[1200/630] w-full animate-pulse rounded-xl bg-gradient-to-br from-indigo-950 via-violet-900 to-pink-800" />
@@ -135,7 +138,7 @@ export function AchievementShareDialog(props: Props) {
       setIsCopied(true)
       setTimeout(() => setIsCopied(false), 2000)
     } catch {
-      toast.error(t("コピーできませんでした", "Failed to copy"))
+      toast.error(t`コピーできませんでした`)
     }
   }
 
@@ -155,7 +158,7 @@ export function AchievementShareDialog(props: Props) {
       link.click()
       setTimeout(() => URL.revokeObjectURL(url), 1000)
     } catch {
-      toast.error(t("画像を保存できませんでした", "Failed to save the image"))
+      toast.error(t`画像を保存できませんでした`)
     }
   }
 
@@ -210,14 +213,14 @@ export function AchievementShareDialog(props: Props) {
         <DialogHeader>
           <DialogTitle>
             {target.highlight
-              ? t("達成した実績をシェア", "Share this achievement")
-              : t("実績カードをシェア", "Share your achievement card")}
+              ? t`達成した実績をシェア`
+              : t({
+                  message: `実績カードをシェア`,
+                  context: "Share your achievement card",
+                })}
           </DialogTitle>
           <DialogDescription>
-            {t(
-              "このカードが X や Discord に大きく表示されます",
-              "This card shows up large on X, Discord and more",
-            )}
+            {t`このカードが X や Discord に大きく表示されます`}
           </DialogDescription>
         </DialogHeader>
 
@@ -233,7 +236,7 @@ export function AchievementShareDialog(props: Props) {
               }
             }}
             src={cardUrl}
-            alt={t("実績カード", "Achievement card")}
+            alt={t`実績カード`}
             className={cn(
               "h-full w-full object-cover transition-opacity duration-500",
               isImageLoaded ? "opacity-100" : "opacity-0",
@@ -271,9 +274,7 @@ export function AchievementShareDialog(props: Props) {
             ) : (
               <LinkIcon className="size-4" />
             )}
-            {isCopied
-              ? t("コピーしました", "Copied")
-              : t("リンクをコピー", "Copy link")}
+            {isCopied ? t`コピーしました` : t`リンクをコピー`}
           </button>
           <button
             type="button"
@@ -281,7 +282,7 @@ export function AchievementShareDialog(props: Props) {
             className="flex h-10 items-center justify-center gap-2 rounded-full border bg-card font-bold text-sm transition hover:bg-muted active:scale-95"
           >
             <DownloadIcon className="size-4" />
-            {t("画像を保存", "Save image")}
+            {t`画像を保存`}
           </button>
           {canShareFiles && (
             <button
@@ -290,7 +291,7 @@ export function AchievementShareDialog(props: Props) {
               className="col-span-2 flex h-10 items-center justify-center gap-2 rounded-full border bg-card font-bold text-sm transition hover:bg-muted active:scale-95 sm:col-span-1"
             >
               <Share2Icon className="size-4" />
-              {t("ほかのアプリ", "More apps")}
+              {t`ほかのアプリ`}
             </button>
           )}
         </div>

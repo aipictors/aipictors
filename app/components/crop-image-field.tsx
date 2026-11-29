@@ -1,3 +1,4 @@
+import { useLingui } from "@lingui/react/macro"
 import { ArrowUpFromLineIcon, XIcon } from "lucide-react"
 import {
   cloneElement,
@@ -13,7 +14,6 @@ import { ImageCropperModal } from "~/components/modal-image-cropper"
 import { Button } from "~/components/ui/button"
 import { Card } from "~/components/ui/card"
 import { Input } from "~/components/ui/input"
-import { useTranslation } from "~/hooks/use-translation"
 import {
   type AnimatedGifOptions,
   isAnimatedImageFile,
@@ -60,7 +60,7 @@ type Props = {
  * 指定した画像ファイルの切り抜き開始領域
  */
 export function CropImageField(props: Props): React.ReactNode {
-  const t = useTranslation()
+  const { t } = useLingui()
 
   const [image, setImage] = useState<string | undefined>(undefined)
   const [croppedImage, setCroppedImage] = useState<string>(
@@ -202,24 +202,15 @@ export function CropImageField(props: Props): React.ReactNode {
           onCrop(animated)
           toast(
             props.animatedGif.crop
-              ? t(
-                  "アニメーション画像は動きを残すため、中央を自動で切り抜いて登録します",
-                  "Animated images keep their animation; the center is cropped automatically",
-                )
-              : t(
-                  "アニメーション画像はアニメーションのまま登録します（切り抜きはできません）",
-                  "Animated images are added as they are (cropping is not available)",
-                ),
+              ? t`アニメーション画像は動きを残すため、中央を自動で切り抜いて登録します`
+              : t`アニメーション画像はアニメーションのまま登録します（切り抜きはできません）`,
           )
           return
         }
       } catch (error) {
         console.error(error)
         toast(
-          t(
-            "アニメーション画像を読み込めませんでした。小さいサイズの画像でお試しください",
-            "Failed to load the animated image. Please try a smaller image",
-          ),
+          t`アニメーション画像を読み込めませんでした。小さいサイズの画像でお試しください`,
         )
         return
       }
@@ -351,10 +342,7 @@ export function CropImageField(props: Props): React.ReactNode {
           >
             <ArrowUpFromLineIcon className="m-auto size-4 opacity-80" />
             <div className="text-center text-sm opacity-80">
-              {t(
-                "画像アップロード（ドラッグ＆ドロップもできます）",
-                "Upload image (or drag and drop)",
-              )}
+              {t`画像アップロード（ドラッグ＆ドロップもできます）`}
             </div>
           </div>
           <Input

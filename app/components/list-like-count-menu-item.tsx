@@ -1,8 +1,8 @@
+import { useLingui } from "@lingui/react/macro"
 import { HeartIcon } from "lucide-react"
 import { DropdownMenuItem } from "~/components/ui/dropdown-menu"
 import { Switch } from "~/components/ui/switch"
 import { useListLikeCountHidden } from "~/hooks/use-list-like-count-hidden"
-import { useTranslation } from "~/hooks/use-translation"
 import { cn } from "~/lib/utils"
 
 type Props = {
@@ -14,7 +14,7 @@ type Props = {
  * メニューに置く「一覧のいいね数」の切り替え
  */
 export function ListLikeCountMenuItem(props: Props) {
-  const t = useTranslation()
+  const { t } = useLingui()
 
   const [isHidden, setIsHidden] = useListLikeCountHidden()
 
@@ -28,11 +28,9 @@ export function ListLikeCountMenuItem(props: Props) {
       }}
     >
       <HeartIcon className={props.iconClassName} />
-      <span className="text-sm">
-        {t("一覧のいいね数", "Like counts in lists")}
-      </span>
+      <span className="text-sm">{t`一覧のいいね数`}</span>
       <Switch
-        aria-label={t("一覧のいいね数を表示する", "Show like counts in lists")}
+        aria-label={t`一覧のいいね数を表示する`}
         checked={!isHidden}
         tabIndex={-1}
         className="pointer-events-none ml-auto scale-75"

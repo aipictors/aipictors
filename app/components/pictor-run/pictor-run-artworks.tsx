@@ -1,6 +1,6 @@
+import { useLingui } from "@lingui/react/macro"
 import { LikeButton } from "~/components/like-button"
 import type { PictorRunArtwork } from "~/components/pictor-run/pictor-run-api"
-import { useTranslation } from "~/hooks/use-translation"
 
 type Props = Readonly<{
   works: PictorRunArtwork[]
@@ -11,13 +11,13 @@ type Props = Readonly<{
  * 走り終わったあとにだけ出すので、走っている間の負荷にはならない
  */
 export function PictorRunArtworks(props: Props): React.ReactNode {
-  const t = useTranslation()
+  const { t } = useLingui()
   if (props.works.length === 0) return null
 
   return (
     <div className="w-full">
       <p className="mb-1.5 text-left font-black text-slate-600 text-xs">
-        {t("今回出てきた作品", "Artworks you passed")}
+        {t`今回出てきた作品`}
       </p>
       <ul className="-mx-1 flex gap-2 overflow-x-auto overscroll-x-contain px-1 pb-1">
         {props.works.map((work) => (

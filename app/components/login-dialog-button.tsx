@@ -1,3 +1,4 @@
+import { useLingui } from "@lingui/react/macro"
 import { Slot } from "@radix-ui/react-slot"
 import { LoaderIcon } from "lucide-react"
 import { useState } from "react"
@@ -11,7 +12,6 @@ import {
   DialogTitle,
   DialogTrigger,
 } from "~/components/ui/dialog"
-import { useTranslation } from "~/hooks/use-translation"
 import { cn } from "~/lib/utils"
 
 type Props = {
@@ -37,7 +37,7 @@ type Props = {
  * 未ログインの表示でダイアログの部品が数十組できて、表示後の処理が重くなっていた）
  */
 export function LoginDialogButton(props: Props): React.ReactNode {
-  const t = useTranslation()
+  const { t } = useLingui()
   const [isOpen, setIsOpen] = useState(false)
   const [hasOpened, setHasOpened] = useState(false)
 
@@ -49,7 +49,7 @@ export function LoginDialogButton(props: Props): React.ReactNode {
       disabled={props.isLoading}
       className={cn(props.isWidthFull ? "w-full" : "", props.className)}
     >
-      {props.label ? props.label : t("ログイン", "Login")}
+      {props.label ? props.label : t({ message: `ログイン`, context: "Login" })}
       {props.isLoading && (
         <span className="ml-2 animate-spin">
           <LoaderIcon />
@@ -81,16 +81,12 @@ export function LoginDialogButton(props: Props): React.ReactNode {
       </DialogTrigger>
       <DialogContent>
         <DialogHeader>
-          <DialogTitle>{t("ログイン", "Login")}</DialogTitle>
+          <DialogTitle>
+            {t({ message: `ログイン`, context: "Login" })}
+          </DialogTitle>
           <DialogDescription>
-            {props.imageUrl && (
-              <img alt={t("補足", "Supplementary")} src={props.imageUrl} />
-            )}
-            {props.description ||
-              t(
-                "ここから先はログインが必要みたい。",
-                "It seems you need to log in to proceed.",
-              )}
+            {props.imageUrl && <img alt={t`補足`} src={props.imageUrl} />}
+            {props.description || t`ここから先はログインが必要みたい。`}
           </DialogDescription>
         </DialogHeader>
         <LazyLoginDialogContent />

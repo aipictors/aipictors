@@ -1,3 +1,4 @@
+import { useLingui } from "@lingui/react/macro"
 import { useSortable } from "@dnd-kit/sortable"
 import {
   ChevronLeftIcon,
@@ -9,7 +10,6 @@ import {
 import { type HTMLAttributes, memo } from "react"
 import { FileNameLabel } from "~/components/drag/file-name-label"
 import { ImageItem } from "~/components/drag/image-item"
-import { useTranslation } from "~/hooks/use-translation"
 import { cn } from "~/lib/utils"
 
 // ドラッグ可能なアイテムの型
@@ -136,7 +136,7 @@ export const SortableItem = memo(function SortableItem({
   style,
   ...props
 }: Props): React.ReactNode {
-  const t = useTranslation()
+  const { t } = useLingui()
   const {
     attributes,
     isDragging,
@@ -230,8 +230,8 @@ export const SortableItem = memo(function SortableItem({
                 type="button"
                 className={cn(buttonClassName, "static disabled:opacity-30")}
                 disabled={isFirst}
-                title={t("前へ", "Move earlier")}
-                aria-label={t("前へ", "Move earlier")}
+                title={t({ message: `前へ`, context: "Move earlier" })}
+                aria-label={t({ message: `前へ`, context: "Move earlier" })}
                 onClick={() => onMove?.(item.id, -1)}
               >
                 <ChevronLeftIcon className={buttonSize.icon} />
@@ -240,8 +240,8 @@ export const SortableItem = memo(function SortableItem({
                 type="button"
                 className={cn(buttonClassName, "static disabled:opacity-30")}
                 disabled={isLast}
-                title={t("後ろへ", "Move later")}
-                aria-label={t("後ろへ", "Move later")}
+                title={t`後ろへ`}
+                aria-label={t`後ろへ`}
                 onClick={() => onMove?.(item.id, 1)}
               >
                 <ChevronRightIcon className={buttonSize.icon} />
@@ -254,8 +254,8 @@ export const SortableItem = memo(function SortableItem({
               <button
                 type="button"
                 className={cn(buttonClassName, insetTop, insetRight)}
-                title={t("この画像を外す", "Remove this image")}
-                aria-label={t("この画像を外す", "Remove this image")}
+                title={t`この画像を外す`}
+                aria-label={t`この画像を外す`}
                 onClick={() => onDelete?.(item.id)}
               >
                 <XIcon className={buttonSize.icon} />
@@ -276,8 +276,8 @@ export const SortableItem = memo(function SortableItem({
               <button
                 type="button"
                 className={cn(buttonClassName, insetBottom, insetRight)}
-                title={t("この画像を差し替える", "Replace this image")}
-                aria-label={t("この画像を差し替える", "Replace this image")}
+                title={t`この画像を差し替える`}
+                aria-label={t`この画像を差し替える`}
                 onClick={() => onReplace(item.id)}
               >
                 <RefreshCwIcon className={buttonSize.icon} />

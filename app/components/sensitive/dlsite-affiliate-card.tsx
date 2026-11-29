@@ -1,6 +1,6 @@
+import { useLingui } from "@lingui/react/macro"
 import { ExternalLinkIcon } from "lucide-react"
 import { useEffect, useRef, useState } from "react"
-import { useTranslation } from "~/hooks/use-translation"
 import {
   type DlsiteWork,
   pickDlsiteSearchTags,
@@ -21,7 +21,7 @@ type Props = {
  * 有料会員には出さない（呼び出し側で判定する）
  */
 export function DlsiteAffiliateCard(props: Props) {
-  const t = useTranslation()
+  const { t } = useLingui()
   const tags = pickDlsiteSearchTags(props.tags)
 
   const ref = useRef<HTMLDivElement>(null)
@@ -55,9 +55,7 @@ export function DlsiteAffiliateCard(props: Props) {
   return (
     <div ref={ref} className="w-full space-y-3 rounded-md border p-3">
       <div className="flex items-center justify-between gap-2">
-        <p className="font-bold text-sm">
-          {t("DLsite で人気の AI 生成作品", "Popular AI works on DLsite")}
-        </p>
+        <p className="font-bold text-sm">{t`DLsite で人気の AI 生成作品`}</p>
         <span className="rounded border px-1 text-muted-foreground text-xs">
           PR
         </span>
@@ -113,7 +111,7 @@ export function DlsiteAffiliateCard(props: Props) {
         onClick={onClick}
         className="flex items-center gap-1 text-sm underline-offset-2 hover:underline"
       >
-        {t("AI生成作品の週間ランキング", "Weekly AI-generated ranking")}
+        {t`AI生成作品の週間ランキング`}
         <ExternalLinkIcon className="h-3 w-3" />
       </a>
     </div>

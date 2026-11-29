@@ -1,7 +1,7 @@
+import { useLingui } from "@lingui/react/macro"
 import { Link } from "~/lib/app/locale-router"
 import { ChevronLeftIcon, ChevronRightIcon } from "lucide-react"
 import { toPageItems } from "~/components/works-index/works-index-params"
-import { useTranslation } from "~/hooks/use-translation"
 import { cn } from "~/lib/utils"
 
 type Props = {
@@ -20,7 +20,7 @@ const ITEM_CLASS_NAME =
  * 検索エンジンがたどれるように、すべて本物のリンクにする
  */
 export function WorksIndexPagination(props: Props) {
-  const t = useTranslation()
+  const { t } = useLingui()
 
   if (props.lastPage <= 0) {
     return null
@@ -28,14 +28,14 @@ export function WorksIndexPagination(props: Props) {
 
   return (
     <nav
-      aria-label={t("ページ送り", "Pagination")}
+      aria-label={t`ページ送り`}
       className="flex flex-wrap items-center justify-center gap-1"
     >
       {props.page > 0 ? (
         <Link
           to={props.toHref(props.page - 1)}
           rel="prev"
-          aria-label={t("前のページ", "Previous page")}
+          aria-label={t({ message: `前のページ`, context: "Previous page" })}
           className={cn(ITEM_CLASS_NAME, "hover:bg-muted")}
         >
           <ChevronLeftIcon className="size-4" />
@@ -78,7 +78,7 @@ export function WorksIndexPagination(props: Props) {
         <Link
           to={props.toHref(props.page + 1)}
           rel="next"
-          aria-label={t("次のページ", "Next page")}
+          aria-label={t({ message: `次のページ`, context: "Next page" })}
           className={cn(ITEM_CLASS_NAME, "hover:bg-muted")}
         >
           <ChevronRightIcon className="size-4" />

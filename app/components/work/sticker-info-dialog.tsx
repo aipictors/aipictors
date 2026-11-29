@@ -1,3 +1,4 @@
+import { useLingui } from "@lingui/react/macro"
 import { useMutation } from "@apollo/client/index"
 import { graphql } from "gql.tada"
 import { Loader2Icon } from "lucide-react"
@@ -11,7 +12,6 @@ import {
   DialogTitle,
   DialogTrigger,
 } from "~/components/ui/dialog"
-import { useTranslation } from "~/hooks/use-translation"
 import { Link } from "~/lib/app/locale-router"
 
 type Props = {
@@ -30,7 +30,7 @@ export function StickerInfoDialog(props: Props): React.ReactNode {
     createUserStickerMutation,
   )
 
-  const t = useTranslation()
+  const { t } = useLingui()
 
   const onDownload = async () => {
     await createUserSticker({
@@ -55,7 +55,7 @@ export function StickerInfoDialog(props: Props): React.ReactNode {
       <DialogContent>
         <DialogHeader>
           <DialogTitle>
-            {t("タイトル：", "Title: ")}
+            {t`タイトル：`}
             {props.title}
           </DialogTitle>
         </DialogHeader>
@@ -74,12 +74,12 @@ export function StickerInfoDialog(props: Props): React.ReactNode {
               {isCreatingUserSticker ? (
                 <Loader2Icon className="mr-2 size-4 animate-spin" />
               ) : (
-                <span>{t("マイスタンプに追加", "Add to My Stickers")}</span>
+                <span>{t`マイスタンプに追加`}</span>
               )}
             </Button>
           ) : (
             <Button disabled={true} className="w-full" onClick={onDownload}>
-              {t("追加済み", "Already Added")}
+              {t({ message: `追加済み`, context: "Already Added" })}
             </Button>
           )}
         </DialogFooter>

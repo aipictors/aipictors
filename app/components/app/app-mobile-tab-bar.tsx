@@ -1,3 +1,4 @@
+import { useLingui } from "@lingui/react/macro"
 import { useLocation } from "@remix-run/react"
 import {
   HomeIcon,
@@ -9,7 +10,6 @@ import {
 import { useContext } from "react"
 import { AuthContext } from "~/contexts/auth-context"
 import { useLayoutVariant } from "~/hooks/use-layout-variant"
-import { useTranslation } from "~/hooks/use-translation"
 import { Link } from "~/lib/app/locale-router"
 import { cn } from "~/lib/utils"
 import { useIsEditingTextField } from "~/routes/($lang).generation._index/hooks/use-is-editing-text-field"
@@ -47,7 +47,7 @@ const toActiveTab = (remainder: string, myPaths: string[]): TabKey | null => {
  * 高さは html の --aip-tabbar-h（tailwind.css）で、本文の下の余白と画面下に出す案内の位置に使う
  */
 export function AppMobileTabBar() {
-  const t = useTranslation()
+  const { t } = useLingui()
   const location = useLocation()
   const authContext = useContext(AuthContext)
   const { showMobile } = useLayoutVariant()
@@ -79,38 +79,38 @@ export function AppMobileTabBar() {
     {
       key: "home",
       to: prefix || "/",
-      label: t("ホーム", "Home"),
+      label: t`ホーム`,
       icon: HomeIcon,
     },
     {
       key: "search",
       to: `${prefix}/search`,
-      label: t("探す", "Explore"),
+      label: t`探す`,
       icon: SearchIcon,
     },
     {
       key: "generation",
       to: "/generation",
-      label: t("生成", "Create"),
+      label: t({ message: `生成`, context: "Create" }),
       icon: WandSparklesIcon,
     },
     {
       key: "post",
       to: "/new/image",
-      label: t("投稿", "Post"),
+      label: t`投稿`,
       icon: SquarePlusIcon,
     },
     {
       key: "my",
       to: myPath ?? "/my",
-      label: t("マイページ", "My page"),
+      label: t`マイページ`,
       icon: UserRoundIcon,
     },
   ]
 
   return (
     <nav
-      aria-label={t("メインメニュー", "Main menu")}
+      aria-label={t`メインメニュー`}
       className={cn(
         "aip-tabbar fixed inset-x-0 bottom-0 z-40 border-t bg-background/95 pb-[env(safe-area-inset-bottom)] backdrop-blur-md md:hidden",
         // 外すと --aip-tabbar-h が変わって画面が動くので、残したまま見えなくする

@@ -1,6 +1,6 @@
+import { useLingui } from "@lingui/react/macro"
 import { useLocation } from "@remix-run/react"
 import { SnsIconLink } from "~/components/sns-icon"
-import { useTranslation } from "~/hooks/use-translation"
 import { Link } from "~/lib/app/locale-router"
 import { cn } from "~/lib/utils"
 
@@ -9,7 +9,7 @@ import { cn } from "~/lib/utils"
  */
 export function HomeFooter(): React.ReactNode {
   const location = useLocation()
-  const t = useTranslation()
+  const { t } = useLingui()
   const isSensitive = /\/r($|\/)/.test(location.pathname)
   const createLink = (path: string) => {
     if (!isSensitive) {
@@ -68,149 +68,144 @@ export function HomeFooter(): React.ReactNode {
                 <span className="font-bold text-lg">Aipictors</span>
               </Link>
               <p className="text-muted-foreground text-sm">
-                {t(
-                  "AipictorsはAIイラスト・AIフォト・AIグラビア・AI小説投稿サイトです。",
-                  "Aipictors is a community for posting and discovering AI illustrations, AI photos and AI novels.",
-                )}
+                {t`AipictorsはAIイラスト・AIフォト・AIグラビア・AI小説投稿サイトです。`}
               </p>
             </div>
           </div>
 
           <div className="space-y-3">
             <p className="whitespace-nowrap font-medium text-sm">
-              {t("コンテンツ", "Content")}
+              {t`コンテンツ`}
             </p>
             <div className="flex flex-col gap-y-2 text-muted-foreground text-sm">
               <Link className="hover:text-foreground" to="/posts">
-                {t("すべての作品", "All works")}
+                {t`すべての作品`}
               </Link>
               <Link
                 className="hover:text-foreground"
                 to={createLink("/posts/2d")}
               >
-                {t("AIイラスト", "AI illustrations")}
+                {t({ message: `AIイラスト`, context: "AI illustrations" })}
               </Link>
               <Link
                 className="hover:text-foreground"
                 to={createLink("/posts/3d")}
               >
-                {t("AIフォト", "AI photos")}
+                {t({ message: `AIフォト`, context: "AI photos" })}
               </Link>
               <Link className="hover:text-foreground" to="/novels">
-                {t("AI小説", "AI novels")}
+                {t`AI小説`}
               </Link>
               <Link className="hover:text-foreground" to="/notes">
-                {t("コラム", "Columns")}
+                {t`コラム`}
               </Link>
               <Link
                 className="hover:text-foreground"
                 to={createLink("/themes")}
               >
-                {t("テーマ", "Themes")}
+                {t({ message: `テーマ`, context: "Themes" })}
               </Link>
               <Link
                 className="hover:text-foreground"
                 to={createLink("/models")}
               >
-                {t("AIモデル", "AI models")}
+                {t`AIモデル`}
               </Link>
               <Link className="hover:text-foreground" to={createLink("/tags")}>
-                {t("タグ", "Tags")}
+                {t`タグ`}
               </Link>
             </div>
           </div>
 
           <div className="space-y-3">
-            <p className="whitespace-nowrap font-medium text-sm">
-              {t("検索", "Search")}
-            </p>
+            <p className="whitespace-nowrap font-medium text-sm">{t`検索`}</p>
             <div className="flex flex-col gap-y-2 text-muted-foreground text-sm">
               <Link className="hover:text-foreground" to="/search">
-                {t("作品を検索", "Search works")}
+                {t`作品を検索`}
               </Link>
               <Link className="hover:text-foreground" to={createLink("/tags")}>
-                {t("タグをさがす", "Browse tags")}
+                {t`タグをさがす`}
               </Link>
               <Link
                 className="hover:text-foreground"
                 to={createLink("/prompts")}
               >
-                {t("呪文（プロンプト）まとめ", "Prompt collections")}
+                {t`呪文（プロンプト）まとめ`}
               </Link>
               <Link
                 className="hover:text-foreground"
                 to={createLink("/models")}
               >
-                {t("AIモデルをさがす", "Browse AI models")}
+                {t`AIモデルをさがす`}
               </Link>
             </div>
           </div>
 
           <div className="space-y-3">
             <p className="whitespace-nowrap font-medium text-sm">
-              {t("ランキング", "Rankings")}
+              {t`ランキング`}
             </p>
             <div className="flex flex-col gap-y-2 text-muted-foreground text-sm">
               <Link
                 className="hover:text-foreground"
                 to={createLink("/rankings")}
               >
-                {t("ランキング（作品）", "Work rankings")}
+                {t`ランキング（作品）`}
               </Link>
               <Link
                 className="hover:text-foreground"
                 to={createLink("/rankings?type=users")}
               >
-                {t("ランキング（ユーザー）", "User rankings")}
+                {t`ランキング（ユーザー）`}
               </Link>
               <Link
                 className="hover:text-foreground"
                 to={createLink("/rankings")}
               >
-                {t("ランキング一覧", "All rankings")}
+                {t`ランキング一覧`}
               </Link>
               <Link
                 className="hover:text-foreground"
                 to={createLink("/popular")}
               >
-                {t("今日の人気作品", "Today's popular works")}
+                {t`今日の人気作品`}
               </Link>
             </div>
           </div>
 
           <div className="space-y-3">
             <p className="whitespace-nowrap font-medium text-sm">
-              {t("投稿企画・コンテスト", "Events & contests")}
+              {t`投稿企画・コンテスト`}
             </p>
             <div className="flex flex-col gap-y-2 text-muted-foreground text-sm">
               <Link className="hover:text-foreground" to="/events/posts">
-                {t("企画・コンテスト一覧", "All events & contests")}
+                {t`企画・コンテスト一覧`}
               </Link>
               <Link
                 className="hover:text-foreground"
                 to="/events/posts?status=ONGOING"
               >
-                {t("開催中の企画", "Ongoing events")}
+                {t`開催中の企画`}
               </Link>
               <Link
                 className="hover:text-foreground"
                 to="/events/posts?status=UPCOMING"
               >
-                {t("開催予定の企画", "Upcoming events")}
+                {t`開催予定の企画`}
               </Link>
               <Link className="hover:text-foreground" to="/events/user-events">
-                {t("ユーザー主催投稿企画一覧", "User-hosted events")}
+                {t`ユーザー主催投稿企画一覧`}
               </Link>
             </div>
           </div>
 
           <div className="space-y-3">
             <p className="whitespace-nowrap font-medium text-sm">
-              {t("サイトについて", "About")}
+              {t`サイトについて`}
             </p>
             <div className="flex flex-col gap-y-2 text-muted-foreground text-sm">
               <Link className="hover:text-foreground" to="/about">
-                {t("Aipictorsとは", "About Aipictors")}
+                {t`Aipictorsとは`}
               </Link>
             </div>
           </div>
@@ -243,31 +238,34 @@ export function HomeFooter(): React.ReactNode {
 
             <div className="flex flex-wrap items-center gap-x-4 gap-y-2 text-muted-foreground text-sm">
               <Link className="hover:text-foreground" to="/terms">
-                {t("利用規約", "Terms of Use")}
+                {t({ message: `利用規約`, context: "Terms of Use" })}
               </Link>
               <Link className="hover:text-foreground" to="/privacy">
-                {t("個人情報保護方針", "Privacy Policy")}
+                {t`個人情報保護方針`}
               </Link>
               <Link
                 className="hover:text-foreground"
                 to="/specified-commercial-transaction-act"
               >
-                {t("特定商取引法に基づく表記", "Legal Notice")}
+                {t({
+                  message: `特定商取引法に基づく表記`,
+                  context: "Legal Notice",
+                })}
               </Link>
               <Link className="hover:text-foreground" to="/guideline">
-                {t("コインの利用に関するガイドライン", "Coin Guidelines")}
+                {t`コインの利用に関するガイドライン`}
               </Link>
               <Link className="hover:text-foreground" to="/guides">
-                {t("作り方ガイド", "Guides (Japanese)")}
+                {t`作り方ガイド`}
               </Link>
               <Link className="hover:text-foreground" to="/help">
                 {"FAQ"}
               </Link>
               <Link className="hover:text-foreground" to="/contact">
-                {t("お問い合わせ", "Contact")}
+                {t`お問い合わせ`}
               </Link>
               <Link className="hover:text-foreground" to="/presskit">
-                {t("広告掲載", "Advertise")}
+                {t`広告掲載`}
               </Link>
               <Link
                 className="hover:text-foreground"
@@ -275,7 +273,7 @@ export function HomeFooter(): React.ReactNode {
                 target="_blank"
                 rel="noopener noreferrer"
               >
-                {t("運営会社", "Company")}
+                {t`運営会社`}
               </Link>
             </div>
 

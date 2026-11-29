@@ -104,6 +104,10 @@ function unsupportedReason(ja: Template, en: Template): string | null {
   if (ja.parts.join("").trim() === "" && ja.expressions.length === 0) {
     return "日本語が空"
   }
+  // 英語では出さない文（「件」→ ""）。Lingui は空の訳を「訳がない」とみなして日本語を出してしまう
+  if (en.parts.join("").trim() === "" && en.expressions.length === 0) {
+    return "英語が空"
+  }
   if (
     ja.parts.some((part) => /[{}]/.test(part)) ||
     en.parts.some((part) => /[{}]/.test(part))
@@ -346,7 +350,8 @@ function transformFile(
     )
   }
   if (!/from "@lingui\/react\/macro"/.test(text)) {
-    const firstImport = text.search(/^import /m)
+    // import が 1 つもなくなったファイルは先頭に置く
+    const firstImport = Math.max(0, text.search(/^import /m))
     text = `${text.slice(0, firstImport)}import { useLingui } from "@lingui/react/macro"\n${text.slice(firstImport)}`
   }
   result.text = text
@@ -370,8 +375,12 @@ function loadContexts(): Contexts {
     : buildContexts()
   return {
     resolve: (message, en) => (saved[message]?.others.includes(en) ? en : null),
-    save: () =>
-      writeFileSync(CONTEXTS_PATH, `${JSON.stringify(saved, null, 2)}\n`),
+    // 一度決めた context は変えない（すでに移した文の id が変わらないように）
+    save: () => {
+      if (!existsSync(CONTEXTS_PATH)) {
+        writeFileSync(CONTEXTS_PATH, `${JSON.stringify(saved, null, 2)}\n`)
+      }
+    },
   }
 }
 

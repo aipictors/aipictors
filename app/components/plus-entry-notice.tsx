@@ -1,3 +1,4 @@
+import { useLingui } from "@lingui/react/macro"
 import { useLocation } from "@remix-run/react"
 import { SparklesIcon, XIcon } from "lucide-react"
 import { useEffect, useState } from "react"
@@ -58,6 +59,7 @@ function usePlusEntryTarget() {
  */
 export function PlusMobileNotice() {
   const t = useTranslation()
+  const { t: tl } = useLingui()
   const liteOffer = useLiteOffer()
   // お試しか初月半額かが分かってから出す（出た後に文言が変わらないように）
   const isTarget = usePlusEntryTarget() && liteOffer.offer !== "unknown"
@@ -102,14 +104,8 @@ export function PlusMobileNotice() {
             <span className="ml-1.5">
               {liteOffer.offer === "trial"
                 ? liteOffer.isGuest
-                  ? t(
-                      `はじめての方は${TRIAL_DAYS}日間無料`,
-                      `New here? ${TRIAL_DAYS} days free`,
-                    )
-                  : t(
-                      `ライトを${TRIAL_DAYS}日間無料で`,
-                      `Try Lite free for ${TRIAL_DAYS} days`,
-                    )
+                  ? tl`はじめての方は${TRIAL_DAYS}日間無料`
+                  : tl`ライトを${TRIAL_DAYS}日間無料で`
                 : t(
                     `初月半額・ライトは初月¥${toMoneyNumberText(toFirstMonthPrice(lite.price))}`,
                     "Half price first month",
@@ -117,12 +113,12 @@ export function PlusMobileNotice() {
             </span>
           </span>
           <span className="shrink-0 font-bold text-violet-700 dark:text-violet-300">
-            {t("見る", "See plans")}
+            {tl`見る`}
           </span>
         </Link>
         <button
           type="button"
-          aria-label={t("この案内を閉じる", "Dismiss this message")}
+          aria-label={tl`この案内を閉じる`}
           onClick={() => {
             rememberDismissed()
             setIsClosed(true)

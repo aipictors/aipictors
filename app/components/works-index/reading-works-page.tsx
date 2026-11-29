@@ -1,3 +1,4 @@
+import { useLingui } from "@lingui/react/macro"
 import { Form, useLocation } from "@remix-run/react"
 import { Link } from "~/lib/app/locale-router"
 import { ArrowRightIcon, SearchIcon } from "lucide-react"
@@ -38,6 +39,7 @@ const SORT_LABELS: Record<ReadingSort, readonly [string, string]> = {
  */
 export function ReadingWorksPage(props: Props) {
   const t = useTranslation()
+  const { t: tl } = useLingui()
   const location = useLocation()
   const { data } = props
   const reading = READING_CONFIGS[data.kind]
@@ -100,9 +102,7 @@ export function ReadingWorksPage(props: Props) {
       {
         "@type": "ListItem",
         position: 2,
-        name: data.isSensitive
-          ? t("R18 の作品", "R18 works")
-          : t("すべての作品", "All works"),
+        name: data.isSensitive ? tl`R18 の作品` : tl`すべての作品`,
         item: `${homeUrl}${worksPath}`,
       },
       {
@@ -123,7 +123,7 @@ export function ReadingWorksPage(props: Props) {
           {text(h1)}
           {data.page > 0 && (
             <span className="ml-2 font-medium text-muted-foreground text-sm">
-              {t(`${data.page + 1}ページ目`, `Page ${data.page + 1}`)}
+              {tl`${data.page + 1}ページ目`}
             </span>
           )}
         </h1>
@@ -160,14 +160,14 @@ export function ReadingWorksPage(props: Props) {
             type="submit"
             size="icon"
             variant="secondary"
-            aria-label={t("検索", "Search")}
+            aria-label={tl`検索`}
             className="size-9 shrink-0 rounded-full"
           >
             <SearchIcon className="size-4" />
           </Button>
         </Form>
         <WorksIndexSortTabs
-          label={t("並び順", "Sort")}
+          label={tl`並び順`}
           current={data.sort}
           items={sorts.map((value) => ({
             value,
@@ -195,7 +195,7 @@ export function ReadingWorksPage(props: Props) {
             to={`${toPath(reading.path)}${toWorksIndexSearch({ sort: sortParam })}`}
             className="font-normal text-muted-foreground text-xs underline underline-offset-2"
           >
-            {t("検索をやめる", "Clear search")}
+            {tl`検索をやめる`}
           </Link>
         )}
       </h2>
@@ -237,9 +237,7 @@ export function ReadingWorksPage(props: Props) {
           to={`${localePrefix}${worksPath}`}
           className="flex items-center gap-1 font-medium hover:underline"
         >
-          {data.isSensitive
-            ? t("R18 の作品を見る", "See R18 works")
-            : t("すべての作品を見る", "See all works")}
+          {data.isSensitive ? tl`R18 の作品を見る` : tl`すべての作品を見る`}
           <ArrowRightIcon className="size-3.5" />
         </Link>
       </div>

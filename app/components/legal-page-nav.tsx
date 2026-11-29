@@ -1,3 +1,4 @@
+import { useLingui } from "@lingui/react/macro"
 import { useLocation } from "@remix-run/react"
 import { ChevronRightIcon, ListChecksIcon } from "lucide-react"
 import { useTranslation } from "~/hooks/use-translation"
@@ -10,6 +11,7 @@ import { parseLocalePath } from "~/utils/locale-path"
  */
 export function LegalPageSummary(props: { path: string }) {
   const t = useTranslation()
+  const { t: tl } = useLingui()
   const page = LEGAL_PAGES.find((item) => item.path === props.path)
   if (!page?.points?.length) return null
 
@@ -23,7 +25,7 @@ export function LegalPageSummary(props: { path: string }) {
         className="flex items-center gap-2 font-semibold"
       >
         <ListChecksIcon aria-hidden className="size-4 text-orange-500" />
-        {t("このページの要点", "Summary")}
+        {tl`このページの要点`}
       </h2>
       <ul className="list-disc space-y-1 pl-5 text-sm leading-6">
         {page.points.map((point) => (
@@ -31,10 +33,7 @@ export function LegalPageSummary(props: { path: string }) {
         ))}
       </ul>
       <p className="text-muted-foreground text-xs">
-        {t(
-          "要点は読みやすくするための言い換えです。正式な内容は下の本文です。",
-          "This summary is for convenience only; the full text below is what applies.",
-        )}
+        {tl`要点は読みやすくするための言い換えです。正式な内容は下の本文です。`}
       </p>
     </section>
   )
@@ -45,6 +44,7 @@ export function LegalPageSummary(props: { path: string }) {
  */
 export function LegalPageNav(props: { currentPath?: string }) {
   const t = useTranslation()
+  const { t: tl } = useLingui()
   const { pathname } = useLocation()
   const currentPath = props.currentPath ?? parseLocalePath(pathname).remainder
 
@@ -54,7 +54,7 @@ export function LegalPageNav(props: { currentPath?: string }) {
       className="space-y-3 rounded-2xl border bg-card p-4 text-left"
     >
       <h2 id="legal-nav-title" className="font-bold text-lg">
-        {t("規約・ポリシー", "Terms & policies")}
+        {tl`規約・ポリシー`}
       </h2>
       <ul className="grid gap-1 sm:grid-cols-2 lg:grid-cols-3">
         {LEGAL_PAGES.map((page) => (
@@ -82,15 +82,15 @@ export function LegalPageNav(props: { currentPath?: string }) {
         ))}
       </ul>
       <p className="border-t pt-3 text-muted-foreground text-sm">
-        {t("使い方は", "For how-tos, see the")}{" "}
+        {tl`使い方は`}{" "}
         <Link to="/help" className="underline">
-          {t("使い方ガイド", "User Guide")}
+          {tl`使い方ガイド`}
         </Link>
-        {t("、よくある質問は", " and the")}{" "}
+        {tl`、よくある質問は`}{" "}
         <Link to="/help/faq" className="underline">
-          {t("よくある質問", "FAQ")}
+          {tl`よくある質問`}
         </Link>
-        {t(" を見てください。", ".")}
+        {tl` を見てください。`}
       </p>
     </nav>
   )

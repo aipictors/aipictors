@@ -1,3 +1,4 @@
+import { useLingui } from "@lingui/react/macro"
 import { useQuery } from "@apollo/client/index"
 import { ChevronLeftIcon, ChevronRightIcon, TrophyIcon } from "lucide-react"
 import { useContext } from "react"
@@ -35,6 +36,7 @@ type Props = {
  */
 export function PopularWorksPage(props: Props) {
   const t = useTranslation()
+  const { t: tl } = useLingui()
   const navigate = useNavigate()
 
   const [year, month, day] = props.date.split("-")
@@ -62,25 +64,20 @@ export function PopularWorksPage(props: Props) {
         <div className="space-y-1.5">
           <h1 className="flex items-center gap-2 font-semibold text-foreground text-lg sm:text-xl">
             <TrophyIcon className="size-5 text-amber-500" />
-            {props.isSensitive
-              ? t("今日のR18人気作品", "Today's popular R18 works")
-              : t("今日の人気作品", "Today's popular works")}
+            {props.isSensitive ? tl`今日のR18人気作品` : tl`今日の人気作品`}
             <span className="font-normal text-muted-foreground text-sm">
               {dateLabel}
             </span>
           </h1>
           <p className="text-muted-foreground text-sm">
-            {t(
-              "毎日お昼に、投稿から2週間以上たった画像作品の中から、いいねの多い作品を1人1作品ずつ選んでいます（その日のベスト作品と、60日以内に選ばれた作品を除く）。",
-              "Every day at noon, we pick image works posted at least two weeks ago with the most likes, one per creator (excluding the day's best works and works picked in the last 60 days).",
-            )}
+            {tl`毎日お昼に、投稿から2週間以上たった画像作品の中から、いいねの多い作品を1人1作品ずつ選んでいます（その日のベスト作品と、60日以内に選ばれた作品を除く）。`}
           </p>
         </div>
 
         <div className="flex flex-wrap items-center gap-2">
           <div className="flex items-center gap-1 rounded-full border border-border/50 bg-muted/30 p-1">
             <RatingTab
-              label={t("全年齢", "All ages")}
+              label={tl`全年齢`}
               to={toPath(props.date, false)}
               isActive={!props.isSensitive}
               activeClassName="bg-foreground text-background"
@@ -99,14 +96,14 @@ export function PopularWorksPage(props: Props) {
               size="icon"
               className="size-9 rounded-full"
               disabled={!hasPrevious}
-              aria-label={t("前の日", "Previous day")}
+              aria-label={tl`前の日`}
               onClick={() => navigate(toPath(previousDate))}
             >
               <ChevronLeftIcon className="size-4" />
             </Button>
             <input
               type="date"
-              aria-label={t("日付を選ぶ", "Choose a date")}
+              aria-label={tl`日付を選ぶ`}
               className="h-9 rounded-full border border-input bg-background px-3 text-sm"
               value={props.date}
               min={POPULAR_WORKS_FIRST_DATE}
@@ -121,7 +118,7 @@ export function PopularWorksPage(props: Props) {
               size="icon"
               className="size-9 rounded-full"
               disabled={!hasNext}
-              aria-label={t("次の日", "Next day")}
+              aria-label={tl`次の日`}
               onClick={() => navigate(toPath(nextDate))}
             >
               <ChevronRightIcon className="size-4" />
@@ -132,7 +129,7 @@ export function PopularWorksPage(props: Props) {
             to={props.isSensitive ? "/r/rankings" : "/rankings"}
             className="text-muted-foreground text-sm underline-offset-4 hover:text-foreground hover:underline"
           >
-            {t("ランキングを見る", "See rankings")}
+            {tl`ランキングを見る`}
           </Link>
         </div>
       </div>
@@ -174,12 +171,12 @@ function RatingTab(props: {
 }
 
 function PopularWorksGrid(props: { works: PopularWork[] }) {
-  const t = useTranslation()
+  const { t } = useLingui()
 
   if (props.works.length === 0) {
     return (
       <p className="py-16 text-center text-muted-foreground text-sm">
-        {t("この日の人気作品はありません", "No popular works for this day")}
+        {t`この日の人気作品はありません`}
       </p>
     )
   }
@@ -197,7 +194,7 @@ function PopularWorksGrid(props: { works: PopularWork[] }) {
  * R18 の人気作品は、ログインして R18 を表示する設定の人にだけ API が返すので、画面で読む
  */
 function SensitivePopularWorks(props: { date: string }) {
-  const t = useTranslation()
+  const { t } = useLingui()
   const authContext = useContext(AuthContext)
 
   const { data, loading } = useQuery(PopularWorksQuery, {
@@ -213,12 +210,9 @@ function SensitivePopularWorks(props: { date: string }) {
     return (
       <div className="flex flex-col items-center gap-3 py-16 text-center">
         <p className="text-muted-foreground text-sm">
-          {t(
-            "R18 の人気作品はログインすると見られます",
-            "Log in to see popular R18 works",
-          )}
+          {t`R18 の人気作品はログインすると見られます`}
         </p>
-        <LoginDialogButton label={t("ログイン", "Log in")} />
+        <LoginDialogButton label={t`ログイン`} />
       </div>
     )
   }
@@ -228,17 +222,12 @@ function SensitivePopularWorks(props: { date: string }) {
   if (works.length === 0) {
     return (
       <div className="flex flex-col items-center gap-2 py-16 text-center text-muted-foreground text-sm">
-        <p>
-          {t("この日の人気作品はありません", "No popular works for this day")}
-        </p>
+        <p>{t`この日の人気作品はありません`}</p>
         <Link
           to="/settings/restriction"
           className="underline underline-offset-4 hover:text-foreground"
         >
-          {t(
-            "R18 の作品を表示する設定を確かめる",
-            "Check your R18 display settings",
-          )}
+          {t`R18 の作品を表示する設定を確かめる`}
         </Link>
       </div>
     )

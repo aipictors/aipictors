@@ -1,3 +1,4 @@
+import { useLingui } from "@lingui/react/macro"
 import { useLocation } from "@remix-run/react"
 import { Link } from "~/lib/app/locale-router"
 import {
@@ -63,6 +64,7 @@ const WORK_ROW_SIZES =
  */
 export function GenreWorksPage(props: Props) {
   const t = useTranslation()
+  const { t: tl } = useLingui()
   const location = useLocation()
   const isSensitive = props.isSensitive === true
   const genre = toGenreConfig(props.genreKey, isSensitive)
@@ -153,7 +155,7 @@ export function GenreWorksPage(props: Props) {
         lead={text(genre.rankingLead)}
         link={{
           to: toPath("/rankings"),
-          label: t("全体のランキング", "All rankings"),
+          label: tl`全体のランキング`,
         }}
       >
         <ol className={WORK_ROW_CLASS_NAME}>
@@ -249,12 +251,12 @@ export function GenreWorksPage(props: Props) {
           <ul className="flex flex-wrap gap-x-4 gap-y-1">
             <li>
               <Link className="text-primary underline" to={toPath("/rankings")}>
-                {t("ランキング", "Rankings")}
+                {tl`ランキング`}
               </Link>
             </li>
             <li>
               <Link className="text-primary underline" to={toPath("/tags")}>
-                {t("タグ一覧", "All tags")}
+                {tl`タグ一覧`}
               </Link>
             </li>
             <li>
@@ -262,7 +264,7 @@ export function GenreWorksPage(props: Props) {
                 className="text-primary underline"
                 to={toSharedPath("/models")}
               >
-                {t("モデル一覧", "Models")}
+                {tl`モデル一覧`}
               </Link>
             </li>
             <li>
@@ -270,7 +272,7 @@ export function GenreWorksPage(props: Props) {
                 className="text-primary underline"
                 to={toSharedPath("/guideline")}
               >
-                {t("ガイドライン", "Guidelines")}
+                {tl`ガイドライン`}
               </Link>
             </li>
             {isSensitive && (
@@ -279,14 +281,14 @@ export function GenreWorksPage(props: Props) {
                   className="text-primary underline"
                   to={toSharedPath("/terms/r18")}
                 >
-                  {t("R18規約", "R18 terms")}
+                  {tl`R18規約`}
                 </Link>
               </li>
             )}
           </ul>
         </div>
         <div className="space-y-3">
-          <h2 className="font-bold text-lg">{t("よくある質問", "FAQ")}</h2>
+          <h2 className="font-bold text-lg">{tl`よくある質問`}</h2>
           <div className="space-y-2">
             {genre.faqs.map((faq) => (
               <details
@@ -361,6 +363,7 @@ function GenreHero(props: {
   toSharedPath: (path: string) => string
 }) {
   const t = useTranslation()
+  const { t: tl } = useLingui()
   const { genre } = props
   const text = (value: readonly [string, string]) => t(value[0], value[1])
   const isFilmstrip = genre.heroLayout === "filmstrip"
@@ -387,14 +390,14 @@ function GenreHero(props: {
         )}
       >
         <div className="min-w-0 space-y-4">
-          <nav aria-label={t("パンくずリスト", "Breadcrumb")}>
+          <nav aria-label={tl`パンくずリスト`}>
             <ol className="flex items-center gap-1 text-muted-foreground text-xs">
               <li>
                 <Link
                   to={genre.isSensitive ? props.toPath("") : props.toPath("/")}
                   className="hover:underline"
                 >
-                  {genre.isSensitive ? "R18" : t("ホーム", "Home")}
+                  {genre.isSensitive ? "R18" : tl`ホーム`}
                 </Link>
               </li>
               <ChevronRightIcon aria-hidden={true} className="size-3" />
@@ -423,7 +426,7 @@ function GenreHero(props: {
             <Button asChild className="h-10 rounded-full px-4 md:h-11 md:px-5">
               <Link to={props.toSharedPath("/generation")}>
                 <WandSparklesIcon className="mr-1.5 size-4" />
-                {t("このテイストを作る", "Make your own")}
+                {tl`このテイストを作る`}
               </Link>
             </Button>
             <Button
@@ -433,10 +436,8 @@ function GenreHero(props: {
             >
               <Link to={props.toPath("/new/image")}>
                 <ImagePlusIcon className="mr-1.5 size-4" />
-                <span className="sm:hidden">{t("投稿", "Post")}</span>
-                <span className="hidden sm:inline">
-                  {t("作品を投稿", "Post a work")}
-                </span>
+                <span className="sm:hidden">{tl`投稿`}</span>
+                <span className="hidden sm:inline">{tl`作品を投稿`}</span>
               </Link>
             </Button>
           </div>
@@ -552,12 +553,12 @@ function GenreJumpNav(props: {
   sectionKeys: readonly GenreSectionKey[]
   toPath: (path: string) => string
 }) {
-  const t = useTranslation()
+  const { t } = useLingui()
 
   const sectionLabels: Record<GenreSectionKey, string> = {
-    ranking: t("今週の人気", "Popular"),
-    classics: t("名作", "Classics"),
-    tastes: t("タグ", "Tags"),
+    ranking: t`今週の人気`,
+    classics: t`名作`,
+    tastes: t`タグ`,
   }
 
   // ページの並びと同じ順
@@ -567,15 +568,15 @@ function GenreJumpNav(props: {
       label: sectionLabels[key],
       icon: { ranking: TrophyIcon, classics: HeartIcon, tastes: HashIcon }[key],
     })),
-    { id: "genre-new", label: t("新着作品", "New works"), icon: SparklesIcon },
+    { id: "genre-new", label: t`新着作品`, icon: SparklesIcon },
     {
       id: "genre-howto",
-      label: t("作り方", "How to"),
+      label: t`作り方`,
       icon: WandSparklesIcon,
     },
     {
       id: "genre-about",
-      label: t("よくある質問", "FAQ"),
+      label: t`よくある質問`,
       icon: CircleHelpIcon,
     },
   ]
@@ -584,7 +585,7 @@ function GenreJumpNav(props: {
     "inline-flex h-9 shrink-0 items-center gap-1.5 rounded-full border bg-background px-3.5 font-medium text-xs transition-colors hover:border-foreground/40 md:text-sm"
 
   return (
-    <nav aria-label={t("このページの内容", "On this page")}>
+    <nav aria-label={t`このページの内容`}>
       <ul className="-mx-3 flex gap-2 overflow-x-auto overscroll-x-contain px-3 pb-1 [scrollbar-width:none] md:mx-0 md:flex-wrap md:px-0 [&::-webkit-scrollbar]:hidden">
         {anchors.map((anchor) => (
           <li key={anchor.id} className="shrink-0">
@@ -607,14 +608,14 @@ function GenreJumpNav(props: {
               aria-hidden={true}
               className="size-3.5 text-amber-500"
             />
-            {t("ランキング", "Rankings")}
+            {t`ランキング`}
             <ArrowRightIcon aria-hidden={true} className="size-3.5" />
           </Link>
         </li>
         <li className="shrink-0">
           <Link to={props.toPath("/tags")} className={chipClassName}>
             <HashIcon aria-hidden={true} className="size-3.5 text-sky-500" />
-            {t("タグ一覧", "All tags")}
+            {t`タグ一覧`}
             <ArrowRightIcon aria-hidden={true} className="size-3.5" />
           </Link>
         </li>
@@ -630,9 +631,10 @@ function GenreSwitcher(props: {
   isSensitive: boolean
 }) {
   const t = useTranslation()
+  const { t: tl } = useLingui()
 
   return (
-    <nav aria-label={t("テイストの切り替え", "Switch taste")}>
+    <nav aria-label={tl`テイストの切り替え`}>
       <ul className="flex gap-2">
         {GENRE_KEYS.map((key) => {
           const item = toGenreConfig(key, props.isSensitive)
@@ -682,6 +684,7 @@ function GenreTastes(props: {
   toPath: (path: string) => string
 }) {
   const t = useTranslation()
+  const { t: tl } = useLingui()
   const { genre } = props
 
   return (
@@ -690,7 +693,7 @@ function GenreTastes(props: {
       icon={<HashIcon className="size-5 text-sky-500" />}
       title={t(genre.tastesTitle[0], genre.tastesTitle[1])}
       lead={t(genre.tastesLead[0], genre.tastesLead[1])}
-      link={{ to: props.toPath("/tags"), label: t("タグ一覧", "All tags") }}
+      link={{ to: props.toPath("/tags"), label: tl`タグ一覧` }}
     >
       <ul className="grid grid-cols-2 gap-2 empty:hidden sm:grid-cols-4 md:gap-3">
         {props.tastes.map((taste, index) => {
@@ -734,10 +737,7 @@ function GenreTastes(props: {
       {props.trendingTags.length > 0 && (
         <div className="space-y-2">
           <h3 className="font-semibold text-muted-foreground text-xs">
-            {t(
-              "今週の人気作品によく付いているタグ",
-              "Tags on this week's popular works",
-            )}
+            {tl`今週の人気作品によく付いているタグ`}
           </h3>
           <ul className="flex flex-wrap gap-1.5">
             {props.trendingTags.map((tag) => (
@@ -764,6 +764,7 @@ function GenreHowTo(props: {
   toSharedPath: (path: string) => string
 }) {
   const t = useTranslation()
+  const { t: tl } = useLingui()
   const { genre } = props
   const text = (value: readonly [string, string]) => t(value[0], value[1])
 
@@ -806,9 +807,7 @@ function GenreHowTo(props: {
         </ol>
         {genre.samplePrompts.length > 0 && (
           <div className="space-y-2">
-            <h3 className="font-bold text-sm">
-              {t("プロンプトを試す", "Try a prompt")}
-            </h3>
+            <h3 className="font-bold text-sm">{tl`プロンプトを試す`}</h3>
             <ul className="grid gap-2 md:grid-cols-3">
               {genre.samplePrompts.map((sample) => (
                 <li key={sample.prompt} className="min-w-0">
@@ -834,7 +833,7 @@ function GenreHowTo(props: {
           <Button asChild className="h-11 rounded-full px-5">
             <Link to={props.toSharedPath("/generation")}>
               <WandSparklesIcon className="mr-1.5 size-4" />
-              {t("画像生成を開く", "Open the generator")}
+              {tl`画像生成を開く`}
             </Link>
           </Button>
           <Button
@@ -844,7 +843,7 @@ function GenreHowTo(props: {
           >
             <Link to={props.toPath("/new/image")}>
               <ImagePlusIcon className="mr-1.5 size-4" />
-              {t("作品を投稿", "Post a work")}
+              {tl`作品を投稿`}
             </Link>
           </Button>
         </div>
@@ -859,12 +858,13 @@ function GenreRelated(props: {
   toPath: (path: string) => string
 }) {
   const t = useTranslation()
+  const { t: tl } = useLingui()
   const others = GENRE_KEYS.filter((key) => key !== props.genre.key)
 
   return (
     <section aria-labelledby="genre-related-heading" className="space-y-4">
       <h2 id="genre-related-heading" className="font-bold text-lg md:text-xl">
-        {t("ほかのテイストも見る", "Explore other tastes")}
+        {tl`ほかのテイストも見る`}
       </h2>
       <ul className="grid grid-cols-2 gap-3">
         {others.map((key) => {

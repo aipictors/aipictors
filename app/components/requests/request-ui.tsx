@@ -1,3 +1,4 @@
+import { useLingui } from "@lingui/react/macro"
 import { CalendarClock, Check, Images, RefreshCcw } from "lucide-react"
 import { PremiumCoinIcon } from "~/components/premium-coin-icon"
 import { RequestMediaThumb } from "~/components/requests/request-media-thumb"
@@ -31,7 +32,7 @@ export function RequestUserChip(props: {
   className?: string
   link?: boolean
 }) {
-  const t = useTranslation()
+  const { t } = useLingui()
   const size = props.size === "md" ? "size-9" : "size-6"
   const body = (
     <span
@@ -48,7 +49,7 @@ export function RequestUserChip(props: {
         <span className={cn(size, "shrink-0 rounded-full bg-muted")} />
       )}
       <span className="truncate font-medium text-sm">
-        {props.user?.name ?? t("ユーザー", "User")}
+        {props.user?.name ?? t`ユーザー`}
       </span>
     </span>
   )
@@ -86,6 +87,7 @@ export function RequestPlanCard(props: {
   showStatus?: boolean
 }) {
   const t = useTranslation()
+  const { t: tl } = useLingui()
   const { plan } = props
   // 英語の画面では日本語のタイトルを自動で英語にする（カードの中なので切り替えは詳しいページで）
   const title = useAutoTranslation(plan.title).text
@@ -119,19 +121,17 @@ export function RequestPlanCard(props: {
         </span>
         {plan.allowsR18 && (
           <span className="absolute top-2 right-2 rounded-full bg-rose-500 px-2 py-0.5 font-bold text-[10px] text-white">
-            {t("R18可", "R18 OK")}
+            {tl`R18可`}
           </span>
         )}
         {closed && (
           <span className="absolute inset-x-0 bottom-0 bg-black/60 py-1 text-center font-bold text-white text-xs">
-            {full
-              ? t("受付上限に達しています", "Fully booked")
-              : t("受付停止中", "Not accepting")}
+            {full ? tl`受付上限に達しています` : tl`受付停止中`}
           </span>
         )}
         {props.showStatus && plan.status === "HIDDEN" && (
           <span className="absolute inset-0 flex items-center justify-center bg-black/50 font-bold text-sm text-white">
-            {t("非公開", "Hidden")}
+            {tl({ message: `非公開`, context: "Hidden" })}
           </span>
         )}
       </div>
@@ -163,12 +163,7 @@ export function RequestPlanCard(props: {
             )}
           </span>
           {plan.completedCount > 0 && (
-            <span>
-              {t(
-                `実績 ${plan.completedCount}件`,
-                `${plan.completedCount} completed`,
-              )}
-            </span>
+            <span>{tl`実績 ${plan.completedCount}件`}</span>
           )}
         </div>
       </div>

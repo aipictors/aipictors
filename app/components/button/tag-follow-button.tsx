@@ -1,3 +1,4 @@
+import { useLingui } from "@lingui/react/macro"
 import { useMutation } from "@apollo/client/index"
 import {
   cloneElement,
@@ -64,7 +65,7 @@ function enhanceTriggerNode(
  * タグお気に入り登録
  */
 export function TagFollowButton(props: Props): React.ReactNode {
-  const t = useTranslation() // 翻訳フック
+  const { t } = useLingui() // 翻訳フック
   const authContext = useContext(AuthContext)
 
   const [isFollow, setIsFollow] = useState(props.isFollow)
@@ -89,7 +90,7 @@ export function TagFollowButton(props: Props): React.ReactNode {
       setIsFollow(true)
     } catch (e) {
       console.error(e)
-      toast.error(t("お気に入り登録に失敗しました", "Failed to follow tag"))
+      toast.error(t`お気に入り登録に失敗しました`)
     }
   }
 
@@ -105,7 +106,7 @@ export function TagFollowButton(props: Props): React.ReactNode {
       setIsFollow(false)
     } catch (e) {
       console.error(e)
-      toast.error(t("お気に入り解除に失敗しました", "Failed to unfollow tag"))
+      toast.error(t`お気に入り解除に失敗しました`)
     }
   }
 
@@ -118,7 +119,7 @@ export function TagFollowButton(props: Props): React.ReactNode {
         props.className,
       )}
     >
-      {t("お気に入り登録", "Follow")}
+      {t`お気に入り登録`}
     </button>
   )
 
@@ -131,7 +132,7 @@ export function TagFollowButton(props: Props): React.ReactNode {
         props.className,
       )}
     >
-      {t("お気に入り解除", "Unfollow")}
+      {t({ message: `お気に入り解除`, context: "Unfollow" })}
     </button>
   )
 
@@ -139,13 +140,10 @@ export function TagFollowButton(props: Props): React.ReactNode {
   if (authContext.isLoading || authContext.isNotLoggedIn) {
     return (
       <LoginDialogButton
-        label={t("お気に入り登録", "Follow")}
+        label={t`お気に入り登録`}
         isLoading={authContext.isLoading || authContext.isLoggedIn}
         isWidthFull={true}
-        description={t(
-          "タグをお気に入り登録して投稿を確認してみましょう！",
-          "Follow tags to see related posts!",
-        )}
+        description={t`タグをお気に入り登録して投稿を確認してみましょう！`}
         triggerChildren={triggerNode}
       />
     )
@@ -158,10 +156,7 @@ export function TagFollowButton(props: Props): React.ReactNode {
   return (
     <div className="flex w-full items-center space-x-2">
       <CrossPlatformTooltip
-        text={t(
-          "タグのついた新着作品をタイムラインでチェックできるようになります",
-          "You can check new works with this tag in your timeline",
-        )}
+        text={t`タグのついた新着作品をタイムラインでチェックできるようになります`}
       />
       {isFollow ? (
         <div

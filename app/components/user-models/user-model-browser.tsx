@@ -1,11 +1,6 @@
-import { useTranslation } from "~/hooks/use-translation"
+import { useLingui } from "@lingui/react/macro"
 import { Link } from "~/lib/app/locale-router"
-import {
-  Loader2Icon,
-  SearchIcon,
-  UploadIcon,
-  XIcon,
-} from "lucide-react"
+import { Loader2Icon, SearchIcon, UploadIcon, XIcon } from "lucide-react"
 import { useEffect, useRef, useState } from "react"
 import { PictorChanSays } from "~/components/pictor-chan-says"
 import { Button } from "~/components/ui/button"
@@ -98,7 +93,7 @@ function FilterChip(props: {
  * みんなのモデルの検索・フィルタ・無限スクロール一覧
  */
 export function UserModelBrowser(props: Props) {
-  const t = useTranslation()
+  const { t } = useLingui()
   const [filters, setFilters] = useState<UserModelBrowserFilters>({
     ...defaultUserModelBrowserFilters,
     ...props.initialFilters,
@@ -181,16 +176,16 @@ export function UserModelBrowser(props: Props) {
             <Input
               value={searchText}
               onChange={(event) => setSearchText(event.target.value)}
-              placeholder={t("モデル名・タグ・作者で検索", "Search by model name, tag or creator")}
+              placeholder={t`モデル名・タグ・作者で検索`}
               className="h-10 rounded-full pr-9 pl-9"
-              aria-label={t("モデルを検索", "Search models")}
+              aria-label={t`モデルを検索`}
             />
             {searchText !== "" && (
               <button
                 type="button"
                 className="-translate-y-1/2 absolute top-1/2 right-3 text-muted-foreground hover:text-foreground"
                 onClick={() => setSearchText("")}
-                aria-label={t("検索をクリア", "Clear search")}
+                aria-label={t`検索をクリア`}
               >
                 <XIcon className="size-4" />
               </button>
@@ -204,13 +199,13 @@ export function UserModelBrowser(props: Props) {
           >
             <SelectTrigger
               className="h-10 w-28 rounded-full"
-              aria-label={t("並び替え", "Sort")}
+              aria-label={t`並び替え`}
             >
               <SelectValue />
             </SelectTrigger>
             <SelectContent>
-              <SelectItem value="popular">{t("人気順", "Popular")}</SelectItem>
-              <SelectItem value="new">{t("新着順", "Newest")}</SelectItem>
+              <SelectItem value="popular">{t`人気順`}</SelectItem>
+              <SelectItem value="new">{t`新着順`}</SelectItem>
             </SelectContent>
           </Select>
         </div>
@@ -222,7 +217,7 @@ export function UserModelBrowser(props: Props) {
                 isActive={filters.kind === null}
                 onClick={() => updateFilters({ kind: null })}
               >
-                {t("すべて", "All")}
+                {t`すべて`}
               </FilterChip>
               {USER_MODEL_KINDS.map((item) => (
                 <FilterChip
@@ -269,7 +264,7 @@ export function UserModelBrowser(props: Props) {
 
       {query.isError && (
         <div className="rounded-xl border border-destructive/40 bg-destructive/5 p-4 text-sm">
-          <p className="font-medium">{t("モデルを読み込めませんでした", "Could not load models")}</p>
+          <p className="font-medium">{t`モデルを読み込めませんでした`}</p>
           <p className="mt-1 text-muted-foreground">
             {query.error instanceof Error ? query.error.message : ""}
           </p>
@@ -279,7 +274,7 @@ export function UserModelBrowser(props: Props) {
             className="mt-3"
             onClick={() => query.refetch()}
           >
-            {t("再読み込み", "Reload")}
+            {t({ message: `再読み込み`, context: "Reload" })}
           </Button>
         </div>
       )}
@@ -297,13 +292,13 @@ export function UserModelBrowser(props: Props) {
           <PictorChanSays>
             {hasActiveFilter
               ? "条件に合うモデルが見つかりませんでした。キーワードやフィルタを変えてみてくださいね！"
-              : t("まだモデルがありません。最初のモデルをアップロードしてみませんか？", "No models yet. Why not upload the first one?")}
+              : t`まだモデルがありません。最初のモデルをアップロードしてみませんか？`}
           </PictorChanSays>
           {!hasActiveFilter && (
             <Button asChild size="sm" className="rounded-full">
               <Link to="/models/upload">
                 <UploadIcon className="mr-1 size-4" />
-                {t("モデルをアップロード", "Upload a model")}
+                {t`モデルをアップロード`}
               </Link>
             </Button>
           )}
@@ -334,7 +329,7 @@ export function UserModelBrowser(props: Props) {
             size="sm"
             onClick={() => query.fetchNextPage()}
           >
-            {t("もっと見る", "See more")}
+            {t({ message: `もっと見る`, context: "See more" })}
           </Button>
         )}
       </div>

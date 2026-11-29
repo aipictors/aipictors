@@ -1,3 +1,4 @@
+import { useLingui } from "@lingui/react/macro"
 import { useQuery } from "@apollo/client/index"
 import { useLocation } from "@remix-run/react"
 import { graphql } from "gql.tada"
@@ -5,7 +6,6 @@ import type React from "react"
 import { useContext, useEffect, useRef, useState } from "react"
 import { config } from "~/config"
 import { AuthContext } from "~/contexts/auth-context"
-import { useTranslation } from "~/hooks/use-translation"
 import { Link } from "~/lib/app/locale-router"
 
 type Props = {
@@ -117,7 +117,7 @@ export function AdSlot(props: Props) {
 function AdSlotInner(props: Props) {
   const visibility = useAdVisibility()
 
-  const t = useTranslation()
+  const { t } = useLingui()
 
   const ref = useRef<HTMLDivElement>(null)
 
@@ -194,13 +194,13 @@ function AdSlotInner(props: Props) {
   return (
     <aside
       ref={ref}
-      aria-label={t("広告", "Advertisement")}
+      aria-label={t({ message: `広告`, context: "Advertisement" })}
       className={props.className}
     >
       <div className="mb-1 flex items-center justify-between text-[10px] text-muted-foreground">
-        <span>{t("広告", "Ad")}</span>
+        <span>{t`広告`}</span>
         <Link to="/plus" className="hover:underline">
-          {t("広告を非表示にする", "Remove ads")}
+          {t`広告を非表示にする`}
         </Link>
       </div>
       <div
