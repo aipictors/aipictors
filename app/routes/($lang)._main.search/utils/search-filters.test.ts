@@ -132,6 +132,11 @@ test("結果の種類を決める", () => {
   expect(choose({ count: 3 }, null, 0)).toBe("text")
   expect(choose({ count: 0 }, null, 0)).toBe("text")
   expect(choose({ count: 0 }, null, 3)).toBe("tag")
+  // 指定がなければ件数の多いほう（同じならキーワード）
+  expect(choose({ count: 10 }, null, 397)).toBe("tag")
+  expect(choose({ count: 397 }, null, 10)).toBe("text")
+  expect(choose({ count: 5 }, null, 5)).toBe("text")
+  expect(choose({ count: 10 }, "text", 397)).toBe("text")
 })
 
 test("関連タグは多い順で、検索語と空白を除き、1 作品で重複を数えない", () => {

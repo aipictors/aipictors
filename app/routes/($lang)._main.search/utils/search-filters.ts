@@ -164,7 +164,7 @@ export const buildSearchFilterParams = (
   if (mode === "text") {
     params.set("mode", "text")
   } else if (mode === "tag") {
-    // 指定がないとキーワードの部分一致になるので、タグの一致は明示する
+    // 指定がないと件数で自動に決まるので、選んだほうは明示する（並べ替え・ページ送りで入れ替わらない）
     params.set("mode", "tag")
   }
   const rating = next?.rating ?? data.filters.rating
@@ -200,8 +200,9 @@ export const buildSearchFilterParams = (
 }
 
 /**
- * 指定がなければキーワードの部分一致（タイトル・説明・タグ）を出す。
- * 部分一致で 1 件もなく、タグの完全一致だけあるときはタグの結果を出す
+ * 指定がなければ件数の多いほうを出す（タグの完全一致のほうが多いときはタグ、同じか少ないときはキーワードの部分一致）。
+ * 本文に言葉を含む作品が数件あるだけでキーワードの少ない結果を先に出していた（例: 猫 はタグ 397 件・キーワード 10 件）。
+ * もう一方は上の切り替え（?mode=tag / ?mode=text）で見られる
  */
 export const chooseSearchMode = (props: {
   textResult: { count: number } | null
@@ -213,7 +214,7 @@ export const chooseSearchMode = (props: {
     ? "tag"
     : requestedMode === "tag"
       ? "tag"
-      : requestedMode === "text" || textResult.count > 0 || tagWorksCount === 0
+      : requestedMode === "text" || textResult.count >= tagWorksCount
         ? "text"
         : "tag"
 }
