@@ -14,7 +14,8 @@ import { useUserModelSelection } from "~/routes/($lang).generation._index/hooks/
 import { findControlNetUnsupportedLabel } from "~/routes/($lang).generation._index/utils/controlnet-support"
 import { toDitCheckModelName } from "~/routes/($lang).generation._index/utils/dit-models"
 
-type ReferenceImageMode = "none" | "i2i" | "controlnet"
+/** composite = 「3Dで構図」の合成（画像から生成と ControlNet を一緒に使う。ボタンには出さない） */
+type ReferenceImageMode = "none" | "i2i" | "controlnet" | "composite"
 
 export function GenerationConfigReferenceImage() {
   const context = useGenerationContext()
@@ -38,6 +39,7 @@ export function GenerationConfigReferenceImage() {
   })
 
   const defaultMode: ReferenceImageMode = useMemo(() => {
+    if (hasControlNetImage && hasI2iImage) return "composite"
     if (hasControlNetImage) return "controlnet"
     if (hasI2iImage) return "i2i"
     return "none"
@@ -70,6 +72,7 @@ export function GenerationConfigReferenceImage() {
   useEffect(() => {
     if (controlNetUnsupportedLabel === null) return
     if (mode === "controlnet") setMode("none")
+    if (mode === "composite") setMode("i2i")
     if (hasControlNetImage) {
       context.changeControlNetModuleAndModelAndImage(
         null,
@@ -83,7 +86,7 @@ export function GenerationConfigReferenceImage() {
   }, [controlNetUnsupportedLabel, hasControlNetImage, mode, context])
 
   const onChangeMode = (nextMode: ReferenceImageMode) => {
-    if (nextMode === mode) return
+    if (nextMode === shownMode) return
     setMode(nextMode)
 
     if (nextMode === "i2i") {
@@ -101,6 +104,18 @@ export function GenerationConfigReferenceImage() {
   }
 
   const isBothSelected = hasI2iImage && hasControlNetImage
+
+  // 両方あるときは「3Dで構図」の合成として両方の欄を出す。合成の片方を外したら、残った方の欄にする
+  // （設定の反映は少し遅れて届くので、state を書き換えず表示のときに決める）
+  const shownMode: ReferenceImageMode = isBothSelected
+    ? "composite"
+    : mode === "composite"
+      ? hasI2iImage
+        ? "i2i"
+        : hasControlNetImage
+          ? "controlnet"
+          : "none"
+      : mode
 
   const options: {
     value: ReferenceImageMode
@@ -134,15 +149,15 @@ export function GenerationConfigReferenceImage() {
       : []),
   ]
 
-  const selectedOption = options.find((option) => option.value === mode)
+  const selectedOption = options.find((option) => option.value === shownMode)
 
   return (
     <section className="flex flex-col gap-y-2">
       <ConfigSectionHeader
         title={t("参照画像", "Reference image")}
         tooltip={t(
-          "『画像から生成』と『ControlNet』はどちらか一方のみ選べます。切り替えると反対側の設定は解除されます。「3Dで構図」では人形とカメラでポーズやアングルを決められます。",
-          "Choose either 'Generate from image' or 'ControlNet'. Switching clears the other setting. '3D composer' lets you set pose and camera angle with figures.",
+          "『画像から生成』と『ControlNet』はどちらか一方のみ選べます。切り替えると反対側の設定は解除されます。「3Dで構図」では人形とカメラでポーズやアングルを決められ、背景の絵との合成では両方を一緒に使います。",
+          "Choose either 'Generate from image' or 'ControlNet'. Switching clears the other setting. '3D composer' lets you set pose and camera angle with figures; compositing onto a background uses both.",
         )}
       />
 
@@ -153,10 +168,11 @@ export function GenerationConfigReferenceImage() {
           clearI2i()
           setMode("controlnet")
         }}
+        onApplyComposite={() => setMode("composite")}
       />
 
       <RadioGroup
-        value={mode}
+        value={shownMode}
         onValueChange={(value) => onChangeMode(value as ReferenceImageMode)}
         className={
           options.length === 2
@@ -174,7 +190,7 @@ export function GenerationConfigReferenceImage() {
             <button
               type="button"
               className={configChipClass({
-                isSelected: mode === option.value,
+                isSelected: shownMode === option.value,
                 className: "px-1 text-xs sm:text-sm",
               })}
             >
@@ -197,17 +213,21 @@ export function GenerationConfigReferenceImage() {
           )}
         </p>
       )}
-      {isBothSelected && (
-        <p className="text-muted-foreground text-xs">
+      {shownMode === "composite" && (
+        <p className="rounded-md border border-primary/40 bg-primary/5 px-2 py-1.5 text-xs">
           {t(
-            "現在、両方が設定されています。どちらかを選ぶと片方が解除されます。",
-            "Both are currently set. Selecting one will clear the other.",
+            "「3Dで構図」の合成：背景の絵に人形を重ねた画像（画像から生成）と、人形の骨格・奥行き（ControlNet）を一緒に使います。上のボタンを選ぶと、どちらか一方だけになります。",
+            "3D composite: uses the background with figures (image-to-image) together with the figures' pose/depth (ControlNet). Picking a button above keeps only one.",
           )}
         </p>
       )}
 
-      {mode === "i2i" && <GenerationConfigI2i />}
-      {mode === "controlnet" && <GenerationConfigControlNet />}
+      {(shownMode === "i2i" || shownMode === "composite") && (
+        <GenerationConfigI2i />
+      )}
+      {(shownMode === "controlnet" || shownMode === "composite") && (
+        <GenerationConfigControlNet />
+      )}
     </section>
   )
 }

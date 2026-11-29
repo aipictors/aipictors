@@ -9,6 +9,7 @@ import { useContext, useRef, useState } from "react"
 import { toast } from "sonner"
 import { Button } from "~/components/ui/button"
 import { Slider } from "~/components/ui/slider"
+import { Switch } from "~/components/ui/switch"
 import { Textarea } from "~/components/ui/textarea"
 import { AuthContext } from "~/contexts/auth-context"
 import { useTranslation } from "~/hooks/use-translation"
@@ -32,14 +33,22 @@ type Props = {
   /** 3D の画面の後ろに出す背景の濃さ（0〜1） */
   opacity: number
   onChangeOpacity: (opacity: number) => void
+  /** 背景の絵をそのまま使って合成するか（人形を重ねた絵から「画像から生成」） */
+  isComposite: boolean
+  onChangeComposite: (isComposite: boolean) => void
+  /** 合成するときの描き直す強さ（画像から生成の変化の度合い） */
+  compositeStrength: number
+  onChangeCompositeStrength: (strength: number) => void
+  /** 合成を使えるか（画像から生成はライト以上） */
+  isCompositeAvailable: boolean
 }
 
 /** 画像ファイルから背景を作る（背景のタグが無ければ null） */
 export async function readBackgroundFromImage(
   file: Blob,
 ): Promise<SceneBackground | null> {
-  // 3D の画面の後ろに出す分（画面の大きさなら 1024px で足りる）
-  const preview = await toJpegDataUrl(file, 1024, 0.82)
+  // 3D の画面の後ろに出す分と、合成するときの元の絵（生成のサイズに足りるように 1536px）
+  const preview = await toJpegDataUrl(file, 1536, 0.88)
   // 生成情報の入った PNG は、そのプロンプトから背景のタグを取り出す（サーバーに送らない）
   const prompt = await readPromptFromImage(file)
   const fromPrompt = prompt ? toSceneBackground(prompt, preview) : null
@@ -163,12 +172,80 @@ export function Scene3dBackgroundPanel(props: Props) {
           </span>
         )}
       </button>
-      <p className="text-[11px] text-muted-foreground leading-snug">
-        {t(
-          "画像はそのまま使わず、場所・時間・天気などの特徴をプロンプトに入れて、人物と同じ絵の中に描きます。画像は 3D の画面の後ろに出るので、人形の置き場所やアングルを合わせられます。",
-          "The image itself is not pasted in. Its place, time and weather go into the prompt so the people are drawn in that setting. It shows behind the 3D view to help line up figures and angle.",
-        )}
-      </p>
+      {background?.imageUrl && (
+        <div
+          className={cn(
+            "flex flex-col gap-2 rounded-md border px-2 py-2",
+            props.isComposite && "border-primary/60 bg-primary/5",
+          )}
+        >
+          <div className="flex items-center justify-between gap-2">
+            <label htmlFor="scene-3d-composite" className="font-bold text-xs">
+              {t(
+                "この絵をそのまま背景にする（合成）",
+                "Use this picture as is",
+              )}
+            </label>
+            <Switch
+              id="scene-3d-composite"
+              checked={props.isComposite && props.isCompositeAvailable}
+              disabled={!props.isCompositeAvailable}
+              onCheckedChange={props.onChangeComposite}
+            />
+          </div>
+          <p className="text-[11px] text-muted-foreground leading-snug">
+            {props.isComposite && props.isCompositeAvailable
+              ? t(
+                  "3D の画面の見た目どおり、背景の絵に人形を重ねた画像から生成します（画像から生成）。人物は人形の位置・ポーズ・大きさで描かれます。",
+                  "Generates from the background with the figures placed on it, as shown in the 3D view (image-to-image). People are drawn at the figures' positions, poses and sizes.",
+                )
+              : t(
+                  "オフのときは絵をそのまま使わず、場所・時間・天気などの特徴だけをプロンプトに入れて描きます。",
+                  "When off, only the place, time and weather go into the prompt.",
+                )}
+          </p>
+          {!props.isCompositeAvailable && (
+            <p className="text-[11px] text-amber-600 leading-snug dark:text-amber-400">
+              {t(
+                "合成は「画像から生成」を使うため、ライト以上のプランで使えます。",
+                "Compositing uses image-to-image, available on Lite or higher.",
+              )}
+            </p>
+          )}
+          {props.isComposite && props.isCompositeAvailable && (
+            <div className="flex flex-col gap-1">
+              <div className="flex justify-between text-muted-foreground text-xs">
+                <span>{t("描き直す強さ", "Redraw strength")}</span>
+                <span className="tabular-nums">
+                  {Math.round(props.compositeStrength * 100)}%
+                </span>
+              </div>
+              <Slider
+                aria-label={t("描き直す強さ", "Redraw strength")}
+                min={0.4}
+                max={0.95}
+                step={0.05}
+                value={[props.compositeStrength]}
+                onValueChange={(value) =>
+                  props.onChangeCompositeStrength(value[0])
+                }
+              />
+              <div className="flex justify-between text-[10px] text-muted-foreground">
+                <span>{t("背景をそのまま", "Keep background")}</span>
+                <span>{t("人物をなじませる", "Blend people in")}</span>
+              </div>
+            </div>
+          )}
+        </div>
+      )}
+      {!background?.imageUrl && (
+        <p className="text-[11px] text-muted-foreground leading-snug">
+          {t(
+            "画像を選ぶと 3D の画面の後ろに出るので、人形の置き場所やアングルを合わせられます。絵をそのまま背景にして合成することもできます。",
+            "A chosen picture shows behind the 3D view so you can line up figures and angle. You can also composite onto it as is.",
+          )}
+        </p>
+      )}
       <div className="grid grid-cols-[1fr_1fr_auto] gap-1">
         <Button
           size="sm"
@@ -249,7 +326,7 @@ export function Scene3dBackgroundPanel(props: Props) {
           "選んだ画像のプロンプトから、場所・時間・天気などの背景のタグを使います（キャラ・ポーズ・画質のタグは除きます）",
           "Uses the place, time and weather from the image's prompt (character, pose and quality tags are left out)",
         )}
-        size={800}
+        size={1280}
         onSelect={selectHistory}
       />
     </div>

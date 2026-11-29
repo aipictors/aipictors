@@ -40,6 +40,8 @@ type Props = {
   isControlNetAvailable: boolean
   /** ポーズ・奥行きの画像を ControlNet に入れる前（画像から生成を外し、ControlNet の欄を開く） */
   onBeforeApplyControlNet: () => void
+  /** 背景の絵と合成するとき（画像から生成に合成した絵を入れ、ControlNet と一緒に使う欄を開く） */
+  onApplyComposite: () => void
   className?: string
   /** 参照画像の欄に出す、サムネイル付きの大きいボタンにする（機能があることに気づきやすく） */
   variant?: "link" | "card"
@@ -56,6 +58,13 @@ export function Scene3dButton(props: Props) {
   const [isOpen, setIsOpen] = useState(false)
 
   const size = parseGenerationSize(context.config.sizeType)
+
+  // 合成は「画像から生成」を使う（ライト以上。Gemini はプランに関係なく使える）
+  const isCompositeAvailable =
+    context.config.modelType === "GEMINI" ||
+    context.currentPass?.type === "LITE" ||
+    context.currentPass?.type === "STANDARD" ||
+    context.currentPass?.type === "PREMIUM"
 
   return (
     <>
@@ -131,6 +140,7 @@ export function Scene3dButton(props: Props) {
                 isBreakSupported={breakSupportedModelTypes.includes(
                   context.config.modelType,
                 )}
+                isCompositeAvailable={isCompositeAvailable}
                 onCancel={() => setIsOpen(false)}
                 onApply={(result) => {
                   savedState = result.state
@@ -138,7 +148,9 @@ export function Scene3dButton(props: Props) {
                     result.imageDataUrl !== null &&
                     result.output !== "angle"
                   ) {
-                    props.onBeforeApplyControlNet()
+                    if (result.composite === null) {
+                      props.onBeforeApplyControlNet()
+                    }
                     context.changeControlNetModuleAndModelAndImage(
                       findControlNet3dModelName(
                         result.output,
@@ -149,6 +161,23 @@ export function Scene3dButton(props: Props) {
                       null,
                       result.weight,
                     )
+                  } else if (result.composite !== null) {
+                    // アングルだけで合成するときは、前の 3D の骨格・奥行きを残さない
+                    context.changeControlNetModuleAndModelAndImage(
+                      null,
+                      null,
+                      null,
+                      null,
+                      null,
+                    )
+                    context.changeControlNetEnabled(false)
+                  }
+                  if (result.composite !== null) {
+                    context.changeI2iImageBase64(result.composite.imageDataUrl)
+                    context.changeI2iDenoisingStrengthSize(
+                      result.composite.strength,
+                    )
+                    props.onApplyComposite()
                   }
                   if (
                     result.angleTags !== null ||
@@ -183,15 +212,20 @@ export function Scene3dButton(props: Props) {
                   }
                   setIsOpen(false)
                   toast(
-                    result.output === "angle"
+                    result.composite !== null
                       ? t(
-                          "アングルの言葉をプロンプトに足しました",
-                          "Added angle words to the prompt",
+                          "背景の絵と人形を合成した画像を「画像から生成」に設定しました",
+                          "Set the background with figures as the base image",
                         )
-                      : t(
-                          "3D の構図を ControlNet に設定しました",
-                          "Set the 3D layout as ControlNet",
-                        ),
+                      : result.output === "angle"
+                        ? t(
+                            "アングルの言葉をプロンプトに足しました",
+                            "Added angle words to the prompt",
+                          )
+                        : t(
+                            "3D の構図を ControlNet に設定しました",
+                            "Set the 3D layout as ControlNet",
+                          ),
                     result.characterPrompt !== ""
                       ? {
                           description: t(

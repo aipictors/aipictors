@@ -22,7 +22,14 @@ export type Scene3dState = {
   background?: SceneBackground | null
   /** 3D の画面の後ろに出す背景の濃さ（0〜1） */
   backgroundOpacity?: number
+  /** 背景の絵をそのまま使い、人形を重ねた絵から「画像から生成」する（合成） */
+  isCompositeBackground?: boolean
+  /** 合成するときの描き直す強さ（画像から生成の変化の度合い） */
+  compositeStrength?: number
 }
+
+/** 合成するときの描き直す強さの既定（人形の形は残さず、背景の構図・色は残る） */
+export const defaultCompositeStrength = 0.7
 
 export const maxScenePeople = 5
 
@@ -65,5 +72,7 @@ export const createInitialScene3dState = (): Scene3dState => {
     isAddAngleTags: true,
     background: null,
     backgroundOpacity: 0.6,
+    isCompositeBackground: false,
+    compositeStrength: defaultCompositeStrength,
   }
 }

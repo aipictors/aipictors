@@ -10,6 +10,50 @@ import { getExtractInfoFromPNG } from "~/utils/get-extract-info-from-png"
 /** 読める画像の種類 */
 export const scene3dImageAccept = "image/png,image/jpeg,image/webp"
 
+/**
+ * 背景の絵を生成のサイズ（width × height）に切り抜き、人形の絵を重ねる（「画像から生成」の元の絵）。
+ * 背景は縦横比が違えば真ん中を切り抜く（3D の画面の後ろに出している見え方と同じ object-cover）
+ */
+export const composeSceneImage = async (props: {
+  backgroundUrl: string
+  figureDataUrl: string
+  width: number
+  height: number
+}) => {
+  // 生成履歴の画像は別のドメインなので、CORS で読む（読めないとキャンバスから書き出せない）
+  const loadImage = async (url: string) => {
+    const image = new Image()
+    image.crossOrigin = "anonymous"
+    image.src = url
+    await image.decode()
+    return image
+  }
+  const [background, figure] = await Promise.all([
+    loadImage(props.backgroundUrl),
+    loadImage(props.figureDataUrl),
+  ])
+  const canvas = document.createElement("canvas")
+  canvas.width = props.width
+  canvas.height = props.height
+  const context2d = canvas.getContext("2d")
+  if (context2d === null) throw new Error("canvas")
+  const scale = Math.max(
+    props.width / background.width,
+    props.height / background.height,
+  )
+  const drawWidth = background.width * scale
+  const drawHeight = background.height * scale
+  context2d.drawImage(
+    background,
+    (props.width - drawWidth) / 2,
+    (props.height - drawHeight) / 2,
+    drawWidth,
+    drawHeight,
+  )
+  context2d.drawImage(figure, 0, 0, props.width, props.height)
+  return canvas.toDataURL("image/jpeg", 0.92)
+}
+
 /** 画像を長辺 size px の JPEG の data URL にする */
 export const toJpegDataUrl = async (
   file: Blob,
@@ -97,10 +141,17 @@ const hasDraggedImage = (dataTransfer: DataTransfer | null) =>
   (dataTransfer.types.includes("Files") ||
     dataTransfer.types.includes("text/uri-list"))
 
+/** ドラッグ・ドロップした位置（画面の座標） */
+export type DropPoint = { clientX: number; clientY: number }
+
 /**
- * 画像のドラッグ＆ドロップを受け付ける（重なっている間は isDragging）
+ * 画像のドラッグ＆ドロップを受け付ける（重なっている間は isDragging）。
+ * onDragMove で、引っ張っている位置も受け取れる（落とす先を画面に出す）
  */
-export const useImageDrop = (onDrop: (file: Blob | null) => void) => {
+export const useImageDrop = (
+  onDrop: (file: Blob | null, point: DropPoint) => void,
+  options?: { onDragMove?: (point: DropPoint) => void },
+) => {
   const [isDragging, setIsDragging] = useState(false)
   return {
     isDragging,
@@ -113,6 +164,10 @@ export const useImageDrop = (onDrop: (file: Blob | null) => void) => {
         event.stopPropagation()
         event.dataTransfer.dropEffect = "copy"
         setIsDragging(true)
+        options?.onDragMove?.({
+          clientX: event.clientX,
+          clientY: event.clientY,
+        })
       },
       onDragLeave: (event: React.DragEvent) => {
         // 中の要素に移っただけのときは消さない
@@ -129,7 +184,10 @@ export const useImageDrop = (onDrop: (file: Blob | null) => void) => {
         event.preventDefault()
         event.stopPropagation()
         setIsDragging(false)
-        void findDroppedImage(event.dataTransfer).then(onDrop)
+        const point = { clientX: event.clientX, clientY: event.clientY }
+        void findDroppedImage(event.dataTransfer).then((file) =>
+          onDrop(file, point),
+        )
       },
     },
   }

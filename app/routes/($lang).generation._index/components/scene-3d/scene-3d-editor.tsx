@@ -5,6 +5,7 @@ import {
   PlusIcon,
   ScanIcon,
   Trash2Icon,
+  UserRoundPlusIcon,
 } from "lucide-react"
 import { useContext, useEffect, useMemo, useRef, useState } from "react"
 import { toast } from "sonner"
@@ -19,13 +20,20 @@ import {
   readBackgroundFromImage,
   Scene3dBackgroundPanel,
 } from "~/routes/($lang).generation._index/components/scene-3d/scene-3d-background-panel"
-import { Scene3dCharacterPanel } from "~/routes/($lang).generation._index/components/scene-3d/scene-3d-character-panel"
+import {
+  readCharacterFromImage,
+  Scene3dCharacterPanel,
+} from "~/routes/($lang).generation._index/components/scene-3d/scene-3d-character-panel"
 import type {
   SceneCamera,
   SceneEngine,
   SceneViewMode,
 } from "~/routes/($lang).generation._index/components/scene-3d/scene-3d-engine.client"
-import { useImageDrop } from "~/routes/($lang).generation._index/components/scene-3d/scene-3d-image-reader"
+import {
+  composeSceneImage,
+  type DropPoint,
+  useImageDrop,
+} from "~/routes/($lang).generation._index/components/scene-3d/scene-3d-image-reader"
 import {
   mirrorPose,
   type PoseJoint,
@@ -40,6 +48,7 @@ import { findCameraAngleTags } from "~/routes/($lang).generation._index/utils/sc
 import {
   createInitialScene3dState,
   createScenePerson,
+  defaultCompositeStrength,
   maxScenePeople,
   type Scene3dOutput,
   type Scene3dState,
@@ -55,6 +64,8 @@ type Props = {
   isControlNetAvailable: boolean
   /** プロンプトを BREAK で区切れるモデルか（SD 系。人形ごとのキャラを区切る） */
   isBreakSupported: boolean
+  /** 背景の絵との合成（画像から生成）を使えるか（ライト以上） */
+  isCompositeAvailable: boolean
   onCancel: () => void
   onApply: (result: {
     state: Scene3dState
@@ -64,6 +75,8 @@ type Props = {
     angleTags: string[] | null
     /** 人形のキャラ・背景をプロンプトに足す部分（どちらも無ければ空） */
     characterPrompt: string
+    /** 背景の絵に人形を重ねた絵と描き直す強さ（「画像から生成」に入れる。合成しないときは null） */
+    composite: { imageDataUrl: string; strength: number } | null
   }) => void
 }
 
@@ -218,6 +231,11 @@ export default function Scene3dEditor(props: Props) {
     "person",
   )
   const [isReadingBackground, setIsReadingBackground] = useState(false)
+  /** 画像を読み取っている人形（3D の画面の人形に落としたとき） */
+  const [readingPersonId, setReadingPersonId] = useState<string | null>(null)
+  /** 画像を引っ張っている間、落とす先の人形（null なら背景） */
+  const [dropTargetId, setDropTargetId] = useState<string | null>(null)
+  const [isApplying, setIsApplying] = useState(false)
   const [joint, setJoint] = useState<PoseJoint | null>(null)
   const [angleTags, setAngleTags] = useState<string[]>([])
   const [headPositions, setHeadPositions] = useState<
@@ -325,40 +343,87 @@ export default function Scene3dEditor(props: Props) {
   }, [viewMode, isLoading])
 
   const backdropUrl = state.background?.imageUrl ?? null
+  const isComposite =
+    props.isCompositeAvailable &&
+    backdropUrl !== null &&
+    state.isCompositeBackground === true
   useEffect(() => {
-    engineRef.current?.setBackdrop(backdropUrl !== null)
-  }, [backdropUrl, isLoading])
+    engineRef.current?.setBackdrop(backdropUrl !== null, isComposite)
+  }, [backdropUrl, isComposite, isLoading])
 
-  // 3D の画面に画像をドロップすると背景にする
-  const { isDragging: isDraggingOnView, dropProps: viewDropProps } =
-    useImageDrop((file) => {
-      if (authContext.isNotLoggedIn) return
-      setTab("background")
-      if (file === null) {
+  const findDropTarget = (point: DropPoint) =>
+    engineRef.current?.findPersonAt(point.clientX, point.clientY) ?? null
+
+  /** 3D の画面の人形に落とした画像を、その人形のキャラにする */
+  const readCharacterForPerson = (personId: string, file: Blob) => {
+    setState((prev) => ({ ...prev, selectedId: personId }))
+    setTab("person")
+    setReadingPersonId(personId)
+    readCharacterFromImage(file)
+      .then((character) => {
+        if (character === null) throw new Error("empty")
+        setState((prev) => ({
+          ...prev,
+          people: prev.people.map((person) =>
+            person.id === personId ? { ...person, character } : person,
+          ),
+        }))
+      })
+      .catch(() => {
         toast(
           t(
-            "この画像は読み込めませんでした。画像を保存してからドロップしてください",
-            "Could not load this image. Save it first, then drop the file",
+            "画像からキャラの特徴を読めませんでした。言葉で入力してください",
+            "Could not read the image. Please describe the character in words",
           ),
         )
-        return
-      }
-      setIsReadingBackground(true)
-      readBackgroundFromImage(file)
-        .then((background) => {
-          if (background === null) throw new Error("empty")
-          setState((prev) => ({ ...prev, background }))
-        })
-        .catch(() => {
+      })
+      .finally(() => setReadingPersonId(null))
+  }
+
+  /** 3D の画面に落とした画像を背景にする */
+  const readBackground = (file: Blob) => {
+    setTab("background")
+    setIsReadingBackground(true)
+    readBackgroundFromImage(file)
+      .then((background) => {
+        if (background === null) throw new Error("empty")
+        setState((prev) => ({ ...prev, background }))
+      })
+      .catch(() => {
+        toast(
+          t(
+            "画像から背景の特徴を読めませんでした。言葉で入力してください",
+            "Could not read the background. Please describe it in words",
+          ),
+        )
+      })
+      .finally(() => setIsReadingBackground(false))
+  }
+
+  // 3D の画面に画像をドロップすると、人形の上ならその人形のキャラ、それ以外なら背景にする
+  const { isDragging: isDraggingOnView, dropProps: viewDropProps } =
+    useImageDrop(
+      (file, point) => {
+        setDropTargetId(null)
+        if (authContext.isNotLoggedIn) return
+        if (file === null) {
           toast(
             t(
-              "画像から背景の特徴を読めませんでした。言葉で入力してください",
-              "Could not read the background. Please describe it in words",
+              "この画像は読み込めませんでした。画像を保存してからドロップしてください",
+              "Could not load this image. Save it first, then drop the file",
             ),
           )
-        })
-        .finally(() => setIsReadingBackground(false))
-    })
+          return
+        }
+        const personId = findDropTarget(point)
+        if (personId !== null) {
+          readCharacterForPerson(personId, file)
+          return
+        }
+        readBackground(file)
+      },
+      { onDragMove: (point) => setDropTargetId(findDropTarget(point)) },
+    )
 
   // ポーズのタブでは、3D の画面で手足をドラッグして曲げる（人形は動かさない）
   useEffect(() => {
@@ -407,9 +472,9 @@ export default function Scene3dEditor(props: Props) {
     updateCamera(findFittingCamera(state.people))
   }
 
-  const apply = () => {
+  const apply = async () => {
     const engine = engineRef.current
-    if (engine === null) return
+    if (engine === null || isApplying) return
     const imageDataUrl =
       output === "pose"
         ? engine.renderPoseImage(props.width, props.height)
@@ -425,6 +490,32 @@ export default function Scene3dEditor(props: Props) {
       background: state.background?.tags ?? null,
       isBreakSupported: props.isBreakSupported,
     })
+    // 合成: 背景の絵に人形を重ねた絵を「画像から生成」の元にする（人物は骨格・奥行きで描かせる）
+    let composite: { imageDataUrl: string; strength: number } | null = null
+    if (isComposite && backdropUrl !== null) {
+      setIsApplying(true)
+      try {
+        composite = {
+          imageDataUrl: await composeSceneImage({
+            backgroundUrl: backdropUrl,
+            figureDataUrl: engine.renderFigureImage(props.width, props.height),
+            width: props.width,
+            height: props.height,
+          }),
+          strength: state.compositeStrength ?? defaultCompositeStrength,
+        }
+      } catch {
+        toast(
+          t(
+            "背景の絵を読み込めませんでした。画像を保存してから、ファイルで選んでください",
+            "Could not load the background picture. Save it and choose the file instead",
+          ),
+        )
+        return
+      } finally {
+        setIsApplying(false)
+      }
+    }
     props.onApply({
       state,
       output,
@@ -432,6 +523,7 @@ export default function Scene3dEditor(props: Props) {
       weight: state.weight,
       angleTags: state.isAddAngleTags || output === "angle" ? angleTags : null,
       characterPrompt,
+      composite,
     })
   }
 
@@ -542,8 +634,8 @@ export default function Scene3dEditor(props: Props) {
   const hint =
     tab === "background"
       ? t(
-          "画像を 3D の画面か背景の欄にドロップしても背景にできます",
-          "You can also drop an image on the 3D view or the panel",
+          "画像を 3D の画面の何もない所に落とすと背景、人形の上に落とすとその人のキャラになります",
+          "Drop an image on empty space for the background, or on a figure for its character",
         )
       : tab === "pose"
         ? t(
@@ -551,8 +643,8 @@ export default function Scene3dEditor(props: Props) {
             "Tap a limb to select it and drag to bend. Drag empty space to orbit, pinch to zoom",
           )
         : t(
-            "ドラッグで回す・ピンチ / ホイールで寄る・2本指 / 右ドラッグで平行移動・人形はドラッグで動かせます",
-            "Drag to orbit, pinch/wheel to zoom, two fingers/right-drag to pan, drag a figure to move it",
+            "人形はドラッグで動かす・頭の上の丸でキャラを決める（画像を人形に落としても可）。何もない所のドラッグで回す・ピンチで寄る",
+            "Drag a figure to move it, tap the circle above its head (or drop an image on it) for its character. Drag empty space to orbit, pinch to zoom",
           )
 
   return (
@@ -608,23 +700,47 @@ export default function Scene3dEditor(props: Props) {
                 src={backdropUrl}
                 alt=""
                 className="-z-10 pointer-events-none absolute inset-0 size-full object-cover"
-                style={{ opacity: state.backgroundOpacity ?? 0.6 }}
+                style={{
+                  opacity: isComposite ? 1 : (state.backgroundOpacity ?? 0.6),
+                }}
               />
             )}
+            {/* 画像を引っ張っている間は、落とす先（人形のキャラ / 背景）を出す */}
             {(isDraggingOnView || isReadingBackground) && (
-              <div className="pointer-events-none absolute inset-0 z-10 flex items-center justify-center gap-1.5 bg-background/70 text-primary text-sm">
+              <div
+                className={cn(
+                  "pointer-events-none absolute inset-x-0 top-0 z-10 flex items-center justify-center gap-1.5 py-1.5 text-sm",
+                  isReadingBackground
+                    ? "inset-y-0 bg-background/70 text-primary"
+                    : "bg-black/60 text-white",
+                )}
+              >
                 {isReadingBackground ? (
                   <>
                     <Loader2Icon className="size-4 animate-spin" />
                     {t("背景を読み取り中", "Reading background")}
                   </>
+                ) : dropTargetId !== null ? (
+                  <>
+                    <UserRoundPlusIcon className="size-4" />
+                    {t(
+                      `人${state.people.findIndex((person) => person.id === dropTargetId) + 1} のキャラにする`,
+                      `Set as #${state.people.findIndex((person) => person.id === dropTargetId) + 1}'s character`,
+                    )}
+                  </>
                 ) : (
                   <>
                     <ImagePlusIcon className="size-4" />
-                    {t("ドロップして背景に", "Drop to set background")}
+                    {t(
+                      "背景にする（人形の上に落とすとその人のキャラ）",
+                      "Set as background (drop on a figure for its character)",
+                    )}
                   </>
                 )}
               </div>
+            )}
+            {isDraggingOnView && dropTargetId === null && (
+              <div className="pointer-events-none absolute inset-2 z-[5] rounded-md border-2 border-white/80 border-dashed" />
             )}
             {(isLoading || loadError) && (
               <div className="absolute inset-0 flex items-center justify-center text-muted-foreground text-sm">
@@ -635,30 +751,73 @@ export default function Scene3dEditor(props: Props) {
                 )}
               </div>
             )}
-            {/* キャラを付けた人形の頭の上に、キャラの画像を出す */}
-            {state.people.map((person) => {
-              const position = headPositions.find(
-                (item) => item.id === person.id,
-              )
-              if (!person.character?.imageUrl || position === undefined) {
-                return null
-              }
-              const index = state.people.indexOf(person)
-              return (
-                <img
-                  key={person.id}
-                  src={person.character.imageUrl}
-                  alt=""
-                  className="pointer-events-none absolute size-9 -translate-x-1/2 -translate-y-full rounded-full border-2 object-cover shadow md:size-11"
-                  style={{
-                    left: `${position.x * 100}%`,
-                    top: `${position.y * 100}%`,
-                    borderColor:
-                      scenePersonColors[index % scenePersonColors.length],
-                  }}
-                />
-              )
-            })}
+            {/* 人形の頭の上に、キャラの画像（まだ無ければ「＋」）を出す。タップでその人形のキャラを決める・画像を落としてもよい */}
+            {viewMode === "model" &&
+              state.people.map((person, index) => {
+                const position = headPositions.find(
+                  (item) => item.id === person.id,
+                )
+                if (position === undefined) return null
+                const color =
+                  scenePersonColors[index % scenePersonColors.length]
+                const imageUrl = person.character?.imageUrl ?? null
+                const isDropTarget =
+                  isDraggingOnView && dropTargetId === person.id
+                const isReading = readingPersonId === person.id
+                // ポーズを付けている間は、キャラの無い人形の「＋」は出さない（手足を触る邪魔になる）
+                if (imageUrl === null && tab === "pose" && !isDropTarget) {
+                  return null
+                }
+                return (
+                  <button
+                    key={person.id}
+                    type="button"
+                    onClick={() => {
+                      setState((prev) => ({ ...prev, selectedId: person.id }))
+                      setTab("person")
+                    }}
+                    aria-label={t(
+                      `人${index + 1} のキャラを決める`,
+                      `Set #${index + 1}'s character`,
+                    )}
+                    className={cn(
+                      "-translate-x-1/2 -translate-y-full absolute z-[6] flex size-9 items-center justify-center overflow-hidden rounded-full border-2 shadow transition-transform md:size-11",
+                      imageUrl === null &&
+                        "border-dashed bg-black/45 text-white hover:bg-black/60",
+                      isDropTarget && "scale-125 ring-4 ring-white/80",
+                      isDraggingOnView && "pointer-events-none",
+                    )}
+                    style={{
+                      left: `${position.x * 100}%`,
+                      top: `${position.y * 100}%`,
+                      borderColor: color,
+                    }}
+                  >
+                    {imageUrl !== null ? (
+                      <img
+                        src={imageUrl}
+                        alt=""
+                        className="size-full object-cover"
+                      />
+                    ) : (
+                      <UserRoundPlusIcon className="size-4 md:size-5" />
+                    )}
+                    {isReading && (
+                      <span className="absolute inset-0 flex items-center justify-center bg-black/55 text-white">
+                        <Loader2Icon className="size-4 animate-spin" />
+                      </span>
+                    )}
+                  </button>
+                )
+              })}
+            {isComposite && viewMode === "model" && !isDraggingOnView && (
+              <span className="pointer-events-none absolute bottom-2 left-2 z-[6] rounded-full bg-black/60 px-2 py-0.5 text-[11px] text-white">
+                {t(
+                  "合成：人形を人物に描き直します",
+                  "Composite: figures become people",
+                )}
+              </span>
+            )}
             {tab === "pose" && joint !== null && (
               <span className="pointer-events-none absolute top-2 left-2 rounded-full bg-black/60 px-2 py-0.5 text-[11px] text-white">
                 {t(poseJointLabels[joint][0], poseJointLabels[joint][1])}
@@ -802,6 +961,17 @@ export default function Scene3dEditor(props: Props) {
               onChangeOpacity={(backgroundOpacity) =>
                 setState((prev) => ({ ...prev, backgroundOpacity }))
               }
+              isComposite={state.isCompositeBackground === true}
+              onChangeComposite={(isCompositeBackground) =>
+                setState((prev) => ({ ...prev, isCompositeBackground }))
+              }
+              compositeStrength={
+                state.compositeStrength ?? defaultCompositeStrength
+              }
+              onChangeCompositeStrength={(compositeStrength) =>
+                setState((prev) => ({ ...prev, compositeStrength }))
+              }
+              isCompositeAvailable={props.isCompositeAvailable}
             />
           )}
 
@@ -1027,10 +1197,13 @@ export default function Scene3dEditor(props: Props) {
             </Button>
             <Button
               className={cn("h-11 flex-1")}
-              onClick={apply}
-              disabled={isLoading || loadError}
+              onClick={() => void apply()}
+              disabled={isLoading || loadError || isApplying}
             >
-              {t("決定", "Apply")}
+              {isApplying && <Loader2Icon className="size-4 animate-spin" />}
+              {isComposite
+                ? t("合成して決定", "Composite & apply")
+                : t("決定", "Apply")}
             </Button>
           </div>
         </div>

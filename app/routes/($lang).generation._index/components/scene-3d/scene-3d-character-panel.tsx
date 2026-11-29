@@ -35,6 +35,19 @@ type Props = {
   onChange: (character: SceneCharacter | null) => void
 }
 
+/** 画像ファイルからキャラを作る（キャラの特徴が読めなければ null） */
+export async function readCharacterFromImage(
+  file: Blob,
+): Promise<SceneCharacter | null> {
+  const thumbnail = await toJpegDataUrl(file, 160, 0.8)
+  // 生成情報の入った PNG は、そのプロンプトを使う（サーバーに送らない）
+  const prompt = await readPromptFromImage(file)
+  const fromPrompt = prompt ? toSceneCharacter(prompt, thumbnail) : null
+  if (fromPrompt !== null) return fromPrompt
+  // 生成情報が無い画像は、絵からタグを読む
+  return toSceneCharacter(await readTagsFromImage(file), thumbnail)
+}
+
 /**
  * 人形のキャラ（生成履歴・画像・言葉から）。プロンプトだけで伝えるので、生成機の負担は増えない
  */
@@ -68,16 +81,7 @@ export function Scene3dCharacterPanel(props: Props) {
   const readImage = async (file: Blob) => {
     setIsReading(true)
     try {
-      const thumbnail = await toJpegDataUrl(file, 160, 0.8)
-      // 生成情報の入った PNG は、そのプロンプトを使う（サーバーに送らない）
-      const prompt = await readPromptFromImage(file)
-      const fromPrompt = prompt ? toSceneCharacter(prompt, thumbnail) : null
-      if (fromPrompt !== null) {
-        props.onChange(fromPrompt)
-        return
-      }
-      // 生成情報が無い画像は、絵からタグを読む
-      const next = toSceneCharacter(await readTagsFromImage(file), thumbnail)
+      const next = await readCharacterFromImage(file)
       if (next === null) throw new Error("empty")
       props.onChange(next)
     } catch {

@@ -76,10 +76,17 @@ export type SceneEngine = {
   setViewMode: (mode: SceneViewMode) => void
   /** 生成のサイズの縦横比（幅 / 高さ） */
   setAspect: (aspect: number) => void
-  /** 3D の画面の後ろに背景の画像を出すか（出すときは画面の地を透かす。出力の画像には入らない） */
-  setBackdrop: (hasBackdrop: boolean) => void
+  /**
+   * 3D の画面の後ろに背景の画像を出すか（出すときは画面の地を透かす。出力の骨格・奥行きの画像には入らない）。
+   * isComposite のときは合成の見た目どおりにするため、地を全部透かす
+   */
+  setBackdrop: (hasBackdrop: boolean, isComposite?: boolean) => void
   renderPoseImage: (width: number, height: number) => string
   renderDepthImage: (width: number, height: number) => string
+  /** 人形だけを肌に近い色で描いた透明な画像（背景の絵と合成して「画像から生成」に使う） */
+  renderFigureImage: (width: number, height: number) => string
+  /** 画面のこの位置にいる人形（当たらなければ近くの人形。いなければ null） */
+  findPersonAt: (clientX: number, clientY: number) => string | null
   findCameraAngle: (personId: string | null) => CameraAngle | null
   /** 画面の左から順の人形の ID（キャラをプロンプトに並べる順） */
   findScreenOrder: () => string[]
@@ -93,6 +100,12 @@ export type SceneEngine = {
 const personColors = scenePersonColors.map((color) =>
   Number.parseInt(color.slice(1), 16),
 )
+
+/** 合成用に人形を描く色（人の形があることだけ伝わればよいので、肌と服の間くらいの明るい色） */
+const figureMaterial = new MeshStandardMaterial({
+  color: 0xd8c4b6,
+  roughness: 0.85,
+})
 
 const unitCylinder = new CylinderGeometry(1, 1, 1, 14)
 const unitSphere = new SphereGeometry(1, 18, 14)
@@ -235,6 +248,8 @@ export const createSceneEngine = (
   let selectedJoint: PoseJoint | null = null
   let aspect = 1
   let hasBackdrop = false
+  let isFigureRender = false
+  let isCompositeBackdrop = false
   let isDisposed = false
   let frame = 0
 
@@ -451,7 +466,12 @@ export const createSceneEngine = (
 
   const renderScene = () => {
     applyCamera()
-    if (viewMode === "depth") {
+    if (isFigureRender) {
+      scene.overrideMaterial = figureMaterial
+      grid.visible = false
+      floor.visible = false
+      renderer.setClearColor(0x000000, 0)
+    } else if (viewMode === "depth") {
       fitDepthRange()
       scene.overrideMaterial = depthMaterial
       grid.visible = false
@@ -464,7 +484,11 @@ export const createSceneEngine = (
       // 背景の画像があるときは地を透かして、後ろの画像を見せる（骨格の見え方は 2D で上に重ねるのでそのまま）
       renderer.setClearColor(
         backgroundColor,
-        hasBackdrop && viewMode === "model" ? 0.25 : 1,
+        hasBackdrop && viewMode === "model"
+          ? isCompositeBackdrop
+            ? 0
+            : 0.25
+          : 1,
       )
     }
     renderer.render(scene, camera)
@@ -810,9 +834,12 @@ export const createSceneEngine = (
       aspect = next
       requestRender()
     },
-    setBackdrop: (next) => {
-      if (hasBackdrop === next) return
+    setBackdrop: (next, nextIsComposite = false) => {
+      if (hasBackdrop === next && isCompositeBackdrop === nextIsComposite) {
+        return
+      }
       hasBackdrop = next
+      isCompositeBackdrop = nextIsComposite
       requestRender()
     },
     setJointMode: (nextIsJointMode, nextSelectedJoint) => {
@@ -855,6 +882,46 @@ export const createSceneEngine = (
         renderScene()
         return dataUrl
       }),
+    renderFigureImage: (width, height) =>
+      renderAtSize(width, height, () => {
+        const previousSize = new Vector2()
+        renderer.getSize(previousSize)
+        const previousRatio = renderer.getPixelRatio()
+        renderer.setPixelRatio(1)
+        renderer.setSize(width, height, false)
+        isFigureRender = true
+        renderScene()
+        const dataUrl = renderer.domElement.toDataURL("image/png")
+        isFigureRender = false
+        renderer.setPixelRatio(previousRatio)
+        renderer.setSize(previousSize.x, previousSize.y, false)
+        renderScene()
+        return dataUrl
+      }),
+    findPersonAt: (clientX, clientY) => {
+      applyCamera()
+      const hit = pickPerson(clientX, clientY)
+      if (hit !== null) return hit
+      // 細い手足の間に落としたときも、近く（画面で 40px 以内）の人形にする
+      const rect = renderer.domElement.getBoundingClientRect()
+      let best: { id: string; d: number } | null = null
+      for (const person of people) {
+        const skeleton = skeletons.get(person.id)
+        if (skeleton === undefined) continue
+        for (const point of [...skeleton.keypoints, skeleton.headCenter]) {
+          const p = project(point, rect.width, rect.height)
+          if (p.isBehind) continue
+          const d = Math.hypot(
+            p.x - (clientX - rect.left),
+            p.y - (clientY - rect.top),
+          )
+          if (d < 40 && (best === null || d < best.d)) {
+            best = { id: person.id, d }
+          }
+        }
+      }
+      return best?.id ?? null
+    },
     findHeadPositions: () => {
       applyCamera()
       return people.flatMap((person) => {
