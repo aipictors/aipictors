@@ -1,3 +1,4 @@
+import { useLingui } from "@lingui/react/macro"
 import { InfoIcon, TriangleAlertIcon, WrenchIcon } from "lucide-react"
 import { createContext, useContext, useEffect, useState } from "react"
 import {
@@ -128,12 +129,13 @@ export function useGenerationMaintenance() {
  */
 export function GenerationMaintenanceBanner() {
   const t = useTranslation()
+  const { t: tl } = useLingui()
   const maintenance = useGenerationMaintenance()
   if (!maintenance.enabled) return null
 
   const endsAt =
     formatMaintenanceEndsAt(maintenance.endsAt, t.isEnglish ? "en" : "ja") ??
-    t("未定", "TBD")
+    tl`未定`
 
   return (
     <div className="container max-w-none px-4 pt-2">
@@ -144,17 +146,11 @@ export function GenerationMaintenanceBanner() {
         <WrenchIcon className="mt-0.5 size-5 shrink-0" />
         <div className="min-w-0 space-y-1">
           <p className="font-bold text-sm md:text-base">
-            {t(
-              `画像生成はメンテナンス中です（終了予定 ${endsAt}）`,
-              `Image generation is under maintenance (until ${endsAt})`,
-            )}
+            {tl`画像生成はメンテナンス中です（終了予定 ${endsAt}）`}
           </p>
           <p className="text-xs md:text-sm">
             {maintenance.message ??
-              t(
-                "終わるまで生成できません。作品の閲覧・投稿などはふだんどおりご利用いただけます。",
-                "You cannot generate images until it is finished. Other features are available as usual.",
-              )}
+              tl`終わるまで生成できません。作品の閲覧・投稿などはふだんどおりご利用いただけます。`}
           </p>
         </div>
       </div>
@@ -163,34 +159,22 @@ export function GenerationMaintenanceBanner() {
 }
 
 const useNoticeText = (notice: GenerationNotice) => {
-  const t = useTranslation()
+  const { t } = useLingui()
   const defaults: Record<
     GenerationNoticeKind,
     { title: string; message: string }
   > = {
     maintenance: {
-      title: t("画像生成を一時停止しています", "Image generation is paused"),
-      message: t(
-        "生成機能のメンテナンス中です。終わるまで生成できません。終わりしだい再開します。",
-        "Image generation is under maintenance and unavailable until it is finished.",
-      ),
+      title: t`画像生成を一時停止しています`,
+      message: t`生成機能のメンテナンス中です。終わるまで生成できません。終わりしだい再開します。`,
     },
     unstable: {
-      title: t(
-        "画像生成のアップデート中です",
-        "Image generation is being updated",
-      ),
-      message: t(
-        "ただいま生成機能のアップデートを行っています。生成に時間がかかったり、失敗したり、以前と違う仕上がりになったりすることがあります。",
-        "We are updating image generation. Generation may be slow, fail, or look different from before.",
-      ),
+      title: t`画像生成のアップデート中です`,
+      message: t`ただいま生成機能のアップデートを行っています。生成に時間がかかったり、失敗したり、以前と違う仕上がりになったりすることがあります。`,
     },
     changed: {
-      title: t("生成の仕組みを変更しました", "Image generation has changed"),
-      message: t(
-        "生成の仕組みを新しくしました。以前と仕上がりが違ったり、うまく動かなかったりする場合があります。",
-        "We changed how image generation works. Results may differ from before, or something may not work as expected.",
-      ),
+      title: t`生成の仕組みを変更しました`,
+      message: t`生成の仕組みを新しくしました。以前と仕上がりが違ったり、うまく動かなかったりする場合があります。`,
     },
   }
   return {
@@ -219,7 +203,7 @@ export function GenerationNoticeBanner(props: {
   notice: GenerationNotice
   onOpen: () => void
 }) {
-  const t = useTranslation()
+  const { t } = useLingui()
   const text = useNoticeText(props.notice)
 
   return (
@@ -235,9 +219,7 @@ export function GenerationNoticeBanner(props: {
     >
       <KindIcon kind={props.notice.kind} className="size-3.5 shrink-0" />
       <span className="min-w-0 flex-1 truncate font-medium">{text.title}</span>
-      <span className="shrink-0 underline underline-offset-2">
-        {t("詳しく", "Details")}
-      </span>
+      <span className="shrink-0 underline underline-offset-2">{t`詳しく`}</span>
     </button>
   )
 }
@@ -253,7 +235,7 @@ export function GenerationNoticeDialog(props: {
   onProceed: () => void
   onClose: () => void
 }) {
-  const t = useTranslation()
+  const { t } = useLingui()
 
   if (props.notice === null) return null
 
@@ -273,14 +255,14 @@ export function GenerationNoticeDialog(props: {
           <AlertDialogFooter>
             {canProceed ? (
               <>
-                <AlertDialogCancel>{t("やめる", "Cancel")}</AlertDialogCancel>
+                <AlertDialogCancel>{t`やめる`}</AlertDialogCancel>
                 <AlertDialogAction onClick={props.onProceed}>
-                  {t("このまま生成する", "Generate anyway")}
+                  {t`このまま生成する`}
                 </AlertDialogAction>
               </>
             ) : (
               <AlertDialogAction onClick={props.onClose}>
-                {t("閉じる", "Close")}
+                {t`閉じる`}
               </AlertDialogAction>
             )}
           </AlertDialogFooter>
@@ -294,7 +276,7 @@ function GenerationNoticeDialogContent(props: {
   notice: GenerationNotice
   footer: React.ReactNode
 }) {
-  const t = useTranslation()
+  const { t } = useLingui()
   const text = useNoticeText(props.notice)
 
   return (
@@ -318,14 +300,11 @@ function GenerationNoticeDialogContent(props: {
       </AlertDialogHeader>
       <div className="space-y-2 text-muted-foreground text-sm">
         <p>
-          {t(
-            "おかしな動きや、以前と違うところがあれば教えてください。確認して直します。",
-            "If something looks wrong or different from before, please let us know and we will fix it.",
-          )}
+          {t`おかしな動きや、以前と違うところがあれば教えてください。確認して直します。`}
         </p>
         <div className="flex flex-wrap gap-x-4 gap-y-1">
           <Link to="/support/chat" className="text-primary underline">
-            {t("お問い合わせ", "Contact support")}
+            {t({ message: `お問い合わせ`, context: "Contact support" })}
           </Link>
           <a
             href={DISCORD_INVITE_URL}
@@ -344,7 +323,7 @@ function GenerationNoticeDialogContent(props: {
               rel="noopener noreferrer"
               className="text-primary underline"
             >
-              {props.notice.linkLabel ?? t("詳しいお知らせ", "Details")}
+              {props.notice.linkLabel ?? t`詳しいお知らせ`}
             </a>
           )}
         </div>

@@ -1,3 +1,4 @@
+import { useLingui } from "@lingui/react/macro"
 import {
   useApolloClient,
   useQuery,
@@ -192,6 +193,7 @@ export function FollowTagsFeedContents({
 }: FollowTagsFeedContentsProps) {
   const navigate = useNavigate()
   const t = useTranslation()
+  const { t: tl } = useLingui()
   const [isTimelineView, setIsTimelineView] = useFollowTimelineView()
 
   const viewerRatings = useViewerRatings()
@@ -241,7 +243,7 @@ export function FollowTagsFeedContents({
                 : "bg-secondary hover:bg-secondary/70",
             )}
           >
-            {t("すべて", "All")}
+            {tl`すべて`}
           </button>
           {tags.map((tag) => (
             <button
@@ -268,7 +270,7 @@ export function FollowTagsFeedContents({
             )}
           >
             <Plus className="size-4" />
-            {t("追加", "Add")}
+            {tl`追加`}
           </button>
         </div>
         <Button
@@ -276,8 +278,8 @@ export function FollowTagsFeedContents({
           variant="secondary"
           size="icon"
           className="shrink-0 rounded-full"
-          aria-label={t("お気に入りタグの管理", "Manage favorite tags")}
-          title={t("お気に入りタグの管理", "Manage favorite tags")}
+          aria-label={tl`お気に入りタグの管理`}
+          title={tl`お気に入りタグの管理`}
           onClick={() => navigate("/settings/followed/tags")}
         >
           <Settings2Icon className="size-4" />
@@ -287,9 +289,7 @@ export function FollowTagsFeedContents({
       <Dialog open={isAddTagOpen} onOpenChange={setIsAddTagOpen}>
         <DialogContent className="max-h-[90svh] w-[calc(100vw-1rem)] max-w-lg overflow-y-auto">
           <DialogHeader>
-            <DialogTitle>
-              {t("お気に入りタグを追加", "Add a favorite tag")}
-            </DialogTitle>
+            <DialogTitle>{tl`お気に入りタグを追加`}</DialogTitle>
           </DialogHeader>
           <FollowedTagEditor
             autoFocus
@@ -301,14 +301,9 @@ export function FollowTagsFeedContents({
 
       {tags.length === 0 && (
         <section className="space-y-3 rounded-2xl border p-4">
-          <h2 className="font-bold">
-            {t("好きなタグを登録しましょう", "Add tags you like")}
-          </h2>
+          <h2 className="font-bold">{tl`好きなタグを登録しましょう`}</h2>
           <p className="text-muted-foreground text-sm">
-            {t(
-              "登録したタグの新しい作品が、ここに届きます。",
-              "New works with your tags will appear here.",
-            )}
+            {tl`登録したタグの新しい作品が、ここに届きます。`}
           </p>
           <FollowedTagEditor followedNames={[]} onAdded={onTagAdded} />
         </section>
@@ -322,7 +317,7 @@ export function FollowTagsFeedContents({
               to={`/tags/${encodeURIComponent(selectedTag)}`}
               className="flex shrink-0 items-center text-muted-foreground text-sm hover:text-foreground"
             >
-              {t("タグのページへ", "Tag page")}
+              {tl`タグのページへ`}
               <ChevronRightIcon className="size-4" />
             </Link>
           </div>
@@ -936,28 +931,22 @@ function Loader() {
 }
 
 function NeedLoginMessage() {
-  const t = useTranslation()
+  const { t } = useLingui()
   return (
     <div className="flex h-64 items-center justify-center">
       <p className="text-center">
-        {t(
-          "ログインすることでユーザやタグをフォローして、タイムラインで作品を楽しむことができます",
-          "You can enjoy works on the timeline by following users and tags by logging in",
-        )}
+        {t`ログインすることでユーザやタグをフォローして、タイムラインで作品を楽しむことができます`}
       </p>
     </div>
   )
 }
 
 function NoDataMessage() {
-  const t = useTranslation()
+  const { t } = useLingui()
   return (
     <div className="flex min-h-48 items-center justify-center rounded-2xl bg-muted/50 p-6">
       <p className="text-center text-muted-foreground text-sm leading-relaxed">
-        {t(
-          "ここにはタグを登録したあとに投稿された作品が届きます。上のタグを押すと、これまでの作品も見られます",
-          "Works posted after you add a tag appear here. Tap a tag above to see its earlier works.",
-        )}
+        {t`ここにはタグを登録したあとに投稿された作品が届きます。上のタグを押すと、これまでの作品も見られます`}
       </p>
     </div>
   )

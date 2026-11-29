@@ -1,3 +1,4 @@
+import { useLingui } from "@lingui/react/macro"
 import { useQuery } from "@apollo/client/index"
 import { useMemo, useState } from "react"
 import { FeedLoadError } from "~/components/feed-load-error"
@@ -107,19 +108,19 @@ export function CommentList(props: {
   unread: UnreadCounts
   onClose: () => void
 }) {
-  const t = useTranslation()
+  const { t } = useLingui()
   const [kind, setKind] = useState<"COMMENT" | "REPLY">(
     props.unread.comment === 0 && props.unread.reply > 0 ? "REPLY" : "COMMENT",
   )
   const items = [
     {
       value: "COMMENT" as const,
-      label: t("作品へのコメント", "On your works"),
+      label: t`作品へのコメント`,
       count: props.unread.comment,
     },
     {
       value: "REPLY" as const,
-      label: t("返信", "Replies"),
+      label: t({ message: `返信`, context: "Replies" }),
       count: props.unread.reply,
     },
   ]
@@ -172,14 +173,14 @@ export function RowList(props: {
   renderFooter?: (item: PanelItem) => React.ReactNode
   emptyText?: string
 }) {
-  const t = useTranslation()
+  const { t } = useLingui()
   const isHideCoinSupport = useHideCoinSupport()
 
   const sectionLabels: Record<NotificationSection, string> = {
-    today: t("今日", "Today"),
-    yesterday: t("昨日", "Yesterday"),
-    week: t("この1週間", "This week"),
-    older: t("それ以前", "Earlier"),
+    today: t`今日`,
+    yesterday: t`昨日`,
+    week: t`この1週間`,
+    older: t`それ以前`,
   }
 
   const rows = useMemo(
@@ -200,13 +201,7 @@ export function RowList(props: {
   }
 
   if (rows.length === 0) {
-    return (
-      <EmptyState
-        text={
-          props.emptyText ?? t("まだ通知はありません", "No notifications yet")
-        }
-      />
-    )
+    return <EmptyState text={props.emptyText ?? t`まだ通知はありません`} />
   }
 
   const nowSeconds = Math.floor(Date.now() / 1000)
@@ -243,6 +238,7 @@ export function MessageList(props: {
   onClose: () => void
 }) {
   const t = useTranslation()
+  const { t: tl } = useLingui()
   const { data, loading } = useQuery(panelMessagesQuery, {
     variables: { limit: 20 },
     fetchPolicy: "cache-and-network",
@@ -260,9 +256,7 @@ export function MessageList(props: {
   }
 
   if (messages.length === 0) {
-    return (
-      <EmptyState text={t("まだメッセージはありません", "No messages yet")} />
-    )
+    return <EmptyState text={tl`まだメッセージはありません`} />
   }
 
   return (

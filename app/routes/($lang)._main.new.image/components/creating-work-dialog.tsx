@@ -1,3 +1,4 @@
+import { useLingui } from "@lingui/react/macro"
 import { CheckIcon, Loader2Icon } from "lucide-react"
 import {
   Dialog,
@@ -5,7 +6,6 @@ import {
   DialogDescription,
   DialogTitle,
 } from "~/components/ui/dialog"
-import { useTranslation } from "~/hooks/use-translation"
 import { cn } from "~/lib/utils"
 import type { PostStage } from "~/routes/($lang)._main.new.image/hooks/use-post-image-submit"
 
@@ -25,15 +25,15 @@ type StepKey = "mosaic" | "upload" | "create"
  * 投稿中の表示（段階・進み具合・処理中の画像）
  */
 export function CreatingWorkDialog(props: Props) {
-  const t = useTranslation()
+  const { t } = useLingui()
   const progress = Math.min(100, Math.max(0, Math.round(props.progress)))
 
   const steps: { key: StepKey; label: string }[] = [
     ...(props.isAutoMosaic
-      ? [{ key: "mosaic" as const, label: t("モザイク", "Mosaic") }]
+      ? [{ key: "mosaic" as const, label: t`モザイク` }]
       : []),
-    { key: "upload", label: t("アップロード", "Upload") },
-    { key: "create", label: t("作品を作成", "Create") },
+    { key: "upload", label: t`アップロード` },
+    { key: "create", label: t`作品を作成` },
   ]
   const currentKey: StepKey | null =
     props.stage === undefined ||
@@ -49,10 +49,10 @@ export function CreatingWorkDialog(props: Props) {
   const title =
     props.text ??
     (mosaic !== null
-      ? t("モザイク処理中", "Applying mosaic")
+      ? t`モザイク処理中`
       : currentKey === "create"
-        ? t("作品を作成中", "Creating your work")
-        : t("アップロード中", "Uploading"))
+        ? t`作品を作成中`
+        : t`アップロード中`)
 
   return (
     <Dialog open={props.isOpen}>
@@ -88,15 +88,9 @@ export function CreatingWorkDialog(props: Props) {
           <DialogDescription className="text-muted-foreground text-xs leading-5">
             {mosaic !== null
               ? mosaic.total > 0
-                ? t(
-                    `画像を確認しています（${Math.min(mosaic.done + 1, mosaic.total)} / ${mosaic.total}）`,
-                    `Checking images (${Math.min(mosaic.done + 1, mosaic.total)} / ${mosaic.total})`,
-                  )
-                : t("準備しています", "Preparing")
-              : t(
-                  "画面を閉じずにそのままお待ちください",
-                  "Please keep this screen open",
-                )}
+                ? t`画像を確認しています（${Math.min(mosaic.done + 1, mosaic.total)} / ${mosaic.total}）`
+                : t`準備しています`
+              : t`画面を閉じずにそのままお待ちください`}
           </DialogDescription>
         </div>
 

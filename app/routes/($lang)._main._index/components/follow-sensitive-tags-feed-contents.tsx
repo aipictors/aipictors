@@ -1,3 +1,4 @@
+import { useLingui } from "@lingui/react/macro"
 import {
   useApolloClient,
   useQuery,
@@ -173,6 +174,7 @@ export function FollowSensitiveTagsFeedContents({
 }: FollowTagsFeedContentsProps) {
   const navigate = useNavigate()
   const t = useTranslation()
+  const { t: tl } = useLingui()
   const [isTimelineView, setIsTimelineView] = useFollowTimelineView()
 
   /* タグプレビュー取得 */
@@ -195,8 +197,8 @@ export function FollowSensitiveTagsFeedContents({
           variant="secondary"
           size="icon"
           className="size-8 rounded-full"
-          aria-label={t("お気に入りタグの管理", "Manage favorite tags")}
-          title={t("お気に入りタグの管理", "Manage favorite tags")}
+          aria-label={tl`お気に入りタグの管理`}
+          title={tl`お気に入りタグの管理`}
         >
           <Settings2Icon className="size-4" />
         </Button>
@@ -819,28 +821,22 @@ function Loader() {
 }
 
 function NeedLoginMessage() {
-  const t = useTranslation()
+  const { t } = useLingui()
   return (
     <div className="flex h-64 items-center justify-center">
       <p className="text-center">
-        {t(
-          "ログインすることでユーザやタグをフォローして、タイムラインで作品を楽しむことができます",
-          "You can enjoy works on the timeline by following users and tags by logging in",
-        )}
+        {t`ログインすることでユーザやタグをフォローして、タイムラインで作品を楽しむことができます`}
       </p>
     </div>
   )
 }
 
 function NoDataMessage() {
-  const t = useTranslation()
+  const { t } = useLingui()
   return (
     <div className="flex h-64 items-center justify-center">
       <p className="text-center">
-        {t(
-          "まだデータがありません、ユーザやタグをフォローして最新の作品をキャッチアップしましょう！",
-          "No data yet, follow users and tags to catch up on the latest works!",
-        )}
+        {t`まだデータがありません、ユーザやタグをフォローして最新の作品をキャッチアップしましょう！`}
       </p>
     </div>
   )

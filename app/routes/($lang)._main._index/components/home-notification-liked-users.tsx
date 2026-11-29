@@ -1,3 +1,4 @@
+import { useLingui } from "@lingui/react/macro"
 import { ChevronDownIcon } from "lucide-react"
 import { useState } from "react"
 import { Avatar, AvatarFallback, AvatarImage } from "~/components/ui/avatar"
@@ -19,6 +20,7 @@ export function NotificationLikedUsers(props: {
   onClose: () => void
 }) {
   const t = useTranslation()
+  const { t: tl } = useLingui()
   const [open, setOpen] = useState(false)
   const entries = toLikedUserEntries(props.group)
 
@@ -35,11 +37,8 @@ export function NotificationLikedUsers(props: {
         className="flex items-center gap-1 rounded-full py-1 font-medium text-muted-foreground text-xs transition-colors hover:text-foreground"
       >
         {open
-          ? t("閉じる", "Hide")
-          : t(
-              `いいねした人を見る（${entries.length}人）`,
-              `See who liked (${entries.length})`,
-            )}
+          ? tl({ message: `閉じる`, context: "Hide" })
+          : tl`いいねした人を見る（${entries.length}人）`}
         <ChevronDownIcon
           className={cn("size-3.5 transition-transform", open && "rotate-180")}
         />
@@ -58,7 +57,7 @@ export function NotificationLikedUsers(props: {
                   <AvatarFallback />
                 </Avatar>
                 <span className="min-w-0 flex-1 truncate text-sm">
-                  {entry.user?.name ?? t("匿名のユーザー", "Someone")}
+                  {entry.user?.name ?? tl`匿名のユーザー`}
                 </span>
                 <span className="shrink-0 text-[11px] text-muted-foreground">
                   {t(

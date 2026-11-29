@@ -1,6 +1,6 @@
+import { useLingui } from "@lingui/react/macro"
 import { toast } from "sonner"
 import { Button } from "~/components/ui/button"
-import { useTranslation } from "~/hooks/use-translation"
 import { cn } from "~/lib/utils"
 
 type Props = {
@@ -10,22 +10,16 @@ type Props = {
 }
 
 export function CopyButton(props: Props) {
-  const t = useTranslation()
+  const { t } = useLingui()
 
   const copyToClipboard = () => {
     navigator.clipboard
       .writeText(props.text)
       .then(() => {
-        toast(t("クリップボードにコピーされました", "Copied to clipboard"))
+        toast(t`クリップボードにコピーされました`)
       })
       .catch((err) => {
-        console.error(
-          t(
-            "クリップボードへのコピーに失敗しました:",
-            "Failed to copy to clipboard",
-          ),
-          err,
-        )
+        console.error(t`クリップボードへのコピーに失敗しました:`, err)
       })
   }
 
@@ -37,7 +31,7 @@ export function CopyButton(props: Props) {
       className={cn(props.className, "pad-16 m-0 w-full whitespace-normal")}
       onClick={copyToClipboard}
     >
-      <p className="break-all text-left">{t("コピー", "Copy")}</p>
+      <p className="break-all text-left">{t`コピー`}</p>
     </Button>
   )
 }

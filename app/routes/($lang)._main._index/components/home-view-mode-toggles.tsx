@@ -1,3 +1,4 @@
+import { useLingui } from "@lingui/react/macro"
 import {
   LayoutList,
   Maximize2,
@@ -11,7 +12,6 @@ import {
   PopoverContent,
   PopoverTrigger,
 } from "~/components/ui/popover"
-import { useTranslation } from "~/hooks/use-translation"
 import { cn } from "~/lib/utils"
 
 type Props = {
@@ -32,7 +32,7 @@ type Props = {
  * スマホでは 2 行になって作品が下がるので、「表示」ボタンの中にまとめる
  */
 export function HomeViewModeToggles(props: Props) {
-  const t = useTranslation()
+  const { t } = useLingui()
 
   const itemClass = (isActive: boolean) =>
     cn(
@@ -47,58 +47,53 @@ export function HomeViewModeToggles(props: Props) {
       <GridLayoutToggle />
       {props.isPagination !== undefined && props.onPaginationChange && (
         <fieldset className="inline-flex rounded-full border bg-muted/40 p-0.5">
-          <legend className="sr-only">{t("一覧の表示", "List display")}</legend>
+          <legend className="sr-only">{t`一覧の表示`}</legend>
           <button
             type="button"
             aria-pressed={!props.isPagination}
-            title={t("下にスクロールして続けて表示", "Infinite scroll")}
+            title={t`下にスクロールして続けて表示`}
             onClick={() => props.onPaginationChange?.(false)}
             className={itemClass(!props.isPagination)}
           >
             <Rows3 className="size-3.5" />
-            <span className="hidden sm:inline">
-              {t("続けて表示", "Scroll")}
-            </span>
+            <span className="hidden sm:inline">{t`続けて表示`}</span>
           </button>
           <button
             type="button"
             aria-pressed={props.isPagination}
-            title={t("ページごとに表示", "Pages")}
+            title={t`ページごとに表示`}
             onClick={() => props.onPaginationChange?.(true)}
             className={itemClass(props.isPagination)}
           >
             <LayoutList className="size-3.5" />
-            <span className="hidden sm:inline">{t("ページ", "Pages")}</span>
+            <span className="hidden sm:inline">
+              {t({ message: `ページ`, context: "Pages" })}
+            </span>
           </button>
         </fieldset>
       )}
       {props.isDialogMode !== undefined && (
         <fieldset className="inline-flex rounded-full border bg-muted/40 p-0.5">
-          <legend className="sr-only">
-            {t("作品の開き方", "How to open works")}
-          </legend>
+          <legend className="sr-only">{t`作品の開き方`}</legend>
           <button
             type="button"
             aria-pressed={props.isDialogMode}
-            title={t(
-              "一覧のまま作品を開き、前後の作品へすぐ移れます",
-              "Open works on top of the list",
-            )}
+            title={t`一覧のまま作品を開き、前後の作品へすぐ移れます`}
             onClick={() => props.onDialogModeChange?.(true)}
             className={itemClass(props.isDialogMode)}
           >
             <Maximize2 className="size-3.5" />
-            {t("ダイアログ", "Dialog")}
+            {t`ダイアログ`}
           </button>
           <button
             type="button"
             aria-pressed={!props.isDialogMode}
-            title={t("作品ページに移動して開きます", "Open the work page")}
+            title={t`作品ページに移動して開きます`}
             onClick={() => props.onDialogModeChange?.(false)}
             className={itemClass(!props.isDialogMode)}
           >
             <MousePointerClick className="size-3.5" />
-            {t("ページ", "Page")}
+            {t`ページ`}
           </button>
         </fieldset>
       )}
@@ -118,7 +113,7 @@ export function HomeViewModeToggles(props: Props) {
             className="flex h-8 items-center gap-1 rounded-full border bg-muted/40 px-3 font-medium text-xs sm:hidden"
           >
             <Settings2Icon className="size-3.5" />
-            {t("表示", "Display")}
+            {t({ message: `表示`, context: "Display" })}
           </button>
         </PopoverTrigger>
         <PopoverContent

@@ -1,6 +1,6 @@
+import { useLingui } from "@lingui/react/macro"
 import { ImageIcon } from "lucide-react"
 import { Button } from "~/components/ui/button"
-import { useTranslation } from "~/hooks/use-translation"
 
 type Props = {
   workId: string
@@ -11,7 +11,7 @@ type Props = {
  * 参照生成ボタン
  */
 export function ReferenceGenerationButton(props: Props) {
-  const t = useTranslation()
+  const { t } = useLingui()
 
   const handleClick = () => {
     window.location.href = `/generation?work=${props.workId}`
@@ -25,7 +25,7 @@ export function ReferenceGenerationButton(props: Props) {
       onClick={handleClick}
     >
       <ImageIcon className="mr-2 size-4" />
-      {t("参照生成", "Reference Generate")}
+      {t`参照生成`}
     </Button>
   )
 }

@@ -13,7 +13,6 @@ import { cn } from "~/lib/utils"
 import { graphql } from "gql.tada"
 import { toast } from "sonner"
 import { CrossPlatformTooltip } from "~/components/cross-platform-tooltip"
-import { useTranslation } from "~/hooks/use-translation" // 翻訳対応
 
 type Props = {
   tag: string

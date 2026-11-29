@@ -1,5 +1,5 @@
+import { useLingui } from "@lingui/react/macro"
 import { ClockIcon, CoinsIcon } from "lucide-react"
-import { useTranslation } from "~/hooks/use-translation"
 import { cn } from "~/lib/utils"
 
 type Props = {
@@ -30,7 +30,7 @@ type Props = {
  * 生成のオプションの説明（オンにしたらどうなるか・見本・コインと時間）
  */
 export function GenerationOptionExplanation(props: Props) {
-  const t = useTranslation()
+  const { t } = useLingui()
 
   return (
     <div className={cn("space-y-2", props.className)}>
@@ -43,13 +43,13 @@ export function GenerationOptionExplanation(props: Props) {
         <div className="grid max-w-[360px] grid-cols-2 gap-1.5">
           <OptionExampleImage
             imageUrl={props.example.offImageUrl}
-            alt={`${props.example.alt}（${t("オフ", "Off")}）`}
-            label={t("オフ", "Off")}
+            alt={`${props.example.alt}（${t`オフ`}）`}
+            label={t`オフ`}
           />
           <OptionExampleImage
             imageUrl={props.example.onImageUrl}
-            alt={`${props.example.alt}（${t("オン", "On")}）`}
-            label={t("オン", "On")}
+            alt={`${props.example.alt}（${t`オン`}）`}
+            label={t`オン`}
             isOn
           />
         </div>

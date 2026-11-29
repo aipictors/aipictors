@@ -1,8 +1,8 @@
+import { useLingui } from "@lingui/react/macro"
 import { useId } from "react"
 import { Card, CardContent, CardHeader, CardTitle } from "~/components/ui/card"
 import { Label } from "~/components/ui/label"
 import { Switch } from "~/components/ui/switch"
-import { useTranslation } from "~/hooks/use-translation"
 import { cn } from "~/lib/utils"
 
 type BotPersonalityType = "female" | "male" | "robot" | "sage" | "pictor_chan"
@@ -26,7 +26,7 @@ type Props = {
  * AI評価設定フォーム
  */
 export function PostFormItemBotGrading(props: Props) {
-  const t = useTranslation()
+  const { t } = useLingui()
   const botPersonalityId = useId()
   const botGradingTypeId = useId()
   const botGradingEnabledId = useId()
@@ -41,27 +41,27 @@ export function PostFormItemBotGrading(props: Props) {
   const personalityOptions = [
     {
       value: "female",
-      label: t("女性", "Female"),
+      label: t`女性`,
       icon: "https://assets.aipictors.com/girl-icon_11zon.webp",
     },
     {
       value: "male",
-      label: t("男性", "Male"),
+      label: t`男性`,
       icon: "https://assets.aipictors.com/man-icon_11zon.webp",
     },
     {
       value: "robot",
-      label: t("ロボット", "Robot"),
+      label: t`ロボット`,
       icon: "https://assets.aipictors.com/robot-icon_11zon.webp",
     },
     {
       value: "sage",
-      label: t("賢人", "Sage"),
+      label: t`賢人`,
       icon: "https://assets.aipictors.com/kenjin-icon_11zon.webp",
     },
     {
       value: "pictor_chan",
-      label: t("ぴくたーちゃん", "Pictor-chan"),
+      label: t`ぴくたーちゃん`,
       icon: "https://assets.aipictors.com/pictorchanicon.webp",
     },
   ] as const
@@ -69,10 +69,10 @@ export function PostFormItemBotGrading(props: Props) {
   const gradingTypeOptions = [
     {
       value: "COMMENT_AND_SCORE",
-      label: t("コメントと点数", "Comment + score"),
+      label: t`コメントと点数`,
     },
-    { value: "COMMENT_ONLY", label: t("コメントだけ", "Comment only") },
-    { value: "SCORE_ONLY", label: t("点数だけ", "Score only") },
+    { value: "COMMENT_ONLY", label: t`コメントだけ` },
+    { value: "SCORE_ONLY", label: t`点数だけ` },
   ] as const
 
   return (
@@ -84,13 +84,10 @@ export function PostFormItemBotGrading(props: Props) {
             className="flex min-w-0 flex-col gap-0.5"
           >
             <span className="font-bold text-sm">
-              {t("AI評価", "AI grading")}
+              {t({ message: `AI評価`, context: "AI grading" })}
             </span>
             <span className="font-normal text-muted-foreground text-xs leading-snug">
-              {t(
-                "AIが作品を見て、コメントと点数を付けます。投稿の数分後に作品ページに出ます",
-                "The AI reviews your work with a comment and scores. They appear on the work page a few minutes after posting.",
-              )}
+              {t`AIが作品を見て、コメントと点数を付けます。投稿の数分後に作品ページに出ます`}
             </span>
           </Label>
           <Switch
@@ -104,7 +101,7 @@ export function PostFormItemBotGrading(props: Props) {
         <CardContent className="space-y-4">
           <div className="space-y-2">
             <p id={botPersonalityId} className="font-medium text-sm">
-              {t("だれに評価してもらう？", "Who should review it?")}
+              {t`だれに評価してもらう？`}
             </p>
             <div
               role="group"
@@ -145,7 +142,7 @@ export function PostFormItemBotGrading(props: Props) {
 
           <div className="space-y-2">
             <p id={botGradingTypeId} className="font-medium text-sm">
-              {t("評価の内容", "What to include")}
+              {t`評価の内容`}
             </p>
             <div
               role="group"
@@ -177,7 +174,7 @@ export function PostFormItemBotGrading(props: Props) {
           <div className="space-y-3 border-t pt-3">
             <div className="flex items-center justify-between gap-3">
               <Label htmlFor={botGradingPublicId} className="font-normal">
-                {t("他の人にも見せる", "Show to others")}
+                {t`他の人にも見せる`}
               </Label>
               <Switch
                 id={botGradingPublicId}
@@ -190,17 +187,9 @@ export function PostFormItemBotGrading(props: Props) {
                 htmlFor={botGradingRankingId}
                 className="flex min-w-0 flex-col gap-0.5 font-normal"
               >
-                <span>
-                  {t(
-                    "AI評価ランキングに参加する",
-                    "Join the AI grading ranking",
-                  )}
-                </span>
+                <span>{t`AI評価ランキングに参加する`}</span>
                 <span className="text-muted-foreground text-xs leading-snug">
-                  {t(
-                    "入賞しても通常の入賞数には含まれません",
-                    "Placements here don't count toward regular awards",
-                  )}
+                  {t`入賞しても通常の入賞数には含まれません`}
                 </span>
               </Label>
               <Switch

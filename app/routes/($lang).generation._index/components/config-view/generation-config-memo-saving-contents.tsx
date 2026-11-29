@@ -1,3 +1,4 @@
+import { useLingui } from "@lingui/react/macro"
 import { useMutation } from "@apollo/client/index"
 import { graphql } from "gql.tada"
 import { Loader2 } from "lucide-react"
@@ -14,7 +15,6 @@ import {
 } from "~/components/ui/select"
 import { Textarea } from "~/components/ui/textarea"
 import { config } from "~/config"
-import { useTranslation } from "~/hooks/use-translation"
 import { useGenerationContext } from "~/routes/($lang).generation._index/hooks/use-generation-context"
 import { parseGenerationSize } from "~/routes/($lang).generation._index/types/generation-size"
 
@@ -73,7 +73,7 @@ export function GenerationConfigMemoSavingContent(props: Props) {
     },
   )
 
-  const t = useTranslation()
+  const { t } = useLingui()
 
   const onCreateMemo = async () => {
     await createMemo({
@@ -100,42 +100,45 @@ export function GenerationConfigMemoSavingContent(props: Props) {
 
   return (
     <>
-      {t("*タイトル", "*Title")}
+      {t`*タイトル`}
       <Input
         onChange={(event) => {
           setTitle(event.target.value)
         }}
         type="text"
         value={title}
-        placeholder={t("タイトル", "Title")}
+        placeholder={t`タイトル`}
       />
 
-      {t("説明（省略可）", "Description (optional)")}
+      {t`説明（省略可）`}
       <Input
         onChange={(event) => {
           setDescription(event.target.value)
         }}
         type="text"
         value={description}
-        placeholder={t("説明（省略可）", "Description (optional)")}
+        placeholder={t`説明（省略可）`}
       />
-      {t("プロンプト", "Prompts")}
+      {t({ message: `プロンプト`, context: "Prompts" })}
       <Textarea
         onChange={(event) => {
           setPrompts(event.target.value)
         }}
         value={prompts}
-        placeholder={t("プロンプト", "Prompts")}
+        placeholder={t({ message: `プロンプト`, context: "Prompts" })}
       >
         {prompts}
       </Textarea>
-      {t("ネガティブプロンプト", "Negative Prompts")}
+      {t({ message: `ネガティブプロンプト`, context: "Negative Prompts" })}
       <Textarea
         onChange={(event) => {
           setNegativePrompts(event.target.value)
         }}
         value={negativePrompts}
-        placeholder={t("ネガティブプロンプト", "Negative Prompts")}
+        placeholder={t({
+          message: `ネガティブプロンプト`,
+          context: "Negative Prompts",
+        })}
       >
         {negativePrompts}
       </Textarea>
@@ -234,7 +237,7 @@ export function GenerationConfigMemoSavingContent(props: Props) {
           className="mt-8 mb-4 w-full"
           onClick={() => {
             if (title === "") {
-              toast(t("タイトルを入力してください", "Please enter a title"))
+              toast(t`タイトルを入力してください`)
               return
             }
             props.onClose()

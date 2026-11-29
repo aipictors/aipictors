@@ -1,7 +1,7 @@
+import { useLingui } from "@lingui/react/macro"
 import { Loader2Icon, Trash2Icon } from "lucide-react"
 import { toast } from "sonner"
 import { Button } from "~/components/ui/button"
-import { useTranslation } from "~/hooks/use-translation"
 import { GenerationTasksTrashConfirmDialog } from "~/routes/($lang).generation._index/components/generation-tasks-trash-confirm-dialog"
 
 type Props = {
@@ -16,7 +16,7 @@ type Props = {
  * 画像生成の一括削除ボタン
  */
 export function GenerationTasksDeleteButton(props: Props) {
-  const t = useTranslation()
+  const { t } = useLingui()
 
   if (props.isDeletedLoading) {
     return (
@@ -29,12 +29,7 @@ export function GenerationTasksDeleteButton(props: Props) {
   return props.isEnable ? (
     <Button
       onClick={() => {
-        toast(
-          t(
-            "削除対象の履歴を選択してください。",
-            "Please select the history to delete.",
-          ),
-        )
+        toast(t`削除対象の履歴を選択してください。`)
       }}
       title={props.title}
       disabled={props.disabled}

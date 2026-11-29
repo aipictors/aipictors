@@ -1,6 +1,6 @@
+import { useLingui } from "@lingui/react/macro"
 import { Label } from "~/components/ui/label"
 import { RadioGroup, RadioGroupItem } from "~/components/ui/radio-group"
-import { useTranslation } from "~/hooks/use-translation"
 
 type ContentType = "STORY" | "CHARACTER" | "STANDARD"
 
@@ -13,7 +13,7 @@ type Props = {
  * コンテンツ生成タイプ選択コンポーネント
  */
 export function ContentTypeSelector(props: Props) {
-  const t = useTranslation()
+  const { t } = useLingui()
 
   const contentTypes: Array<{
     value: ContentType
@@ -22,35 +22,24 @@ export function ContentTypeSelector(props: Props) {
   }> = [
     {
       value: "STORY",
-      label: t("ストーリー仕立て", "Story Style"),
-      description: t(
-        "物語調の説明文を生成（デフォルト）",
-        "Generate narrative-style descriptions (Default)",
-      ),
+      label: t`ストーリー仕立て`,
+      description: t`物語調の説明文を生成（デフォルト）`,
     },
     {
       value: "CHARACTER",
-      label: t("キャラクターセリフ風", "Character Voice"),
-      description: t(
-        "キャラクターが話すような口調で生成",
-        "Generate in character voice style",
-      ),
+      label: t`キャラクターセリフ風`,
+      description: t`キャラクターが話すような口調で生成`,
     },
     {
       value: "STANDARD",
-      label: t("標準的な説明文", "Standard"),
-      description: t(
-        "客観的で標準的な説明文を生成",
-        "Generate objective and standard descriptions",
-      ),
+      label: t`標準的な説明文`,
+      description: t`客観的で標準的な説明文を生成`,
     },
   ]
 
   return (
     <div className="space-y-3">
-      <Label className="font-medium text-sm">
-        {t("生成スタイル", "Generation Style")}
-      </Label>
+      <Label className="font-medium text-sm">{t`生成スタイル`}</Label>
       <RadioGroup
         value={props.value}
         onValueChange={(value) => props.onChange(value as ContentType)}

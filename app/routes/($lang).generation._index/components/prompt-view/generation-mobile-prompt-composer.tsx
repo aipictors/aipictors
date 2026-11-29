@@ -1,3 +1,4 @@
+import { useLingui } from "@lingui/react/macro"
 import { BookTextIcon, PencilLineIcon, RotateCcwIcon } from "lucide-react"
 import { Suspense, useRef, useState } from "react"
 import {
@@ -9,7 +10,6 @@ import {
 } from "~/components/lazy-drawer"
 import { Button } from "~/components/ui/button"
 import { Tabs, TabsList, TabsTrigger } from "~/components/ui/tabs"
-import { useTranslation } from "~/hooks/use-translation"
 import { cn } from "~/lib/utils"
 import { PromptKeywordsDialogButton } from "~/routes/($lang).generation._index/components/prompt-view/prompt-keywords-dialog-button"
 import { PromptTagTextarea } from "~/routes/($lang).generation._index/components/prompt-view/prompt-tag-textarea"
@@ -25,7 +25,7 @@ import { getDefaultNegativePrompt } from "~/routes/($lang).generation._index/uti
 export function GenerationMobilePromptComposer() {
   const context = useGenerationContext()
 
-  const t = useTranslation()
+  const { t } = useLingui()
 
   const [isOpen, setIsOpen] = useState(false)
 
@@ -89,9 +89,7 @@ export function GenerationMobilePromptComposer() {
               promptText.length === 0 && "text-muted-foreground",
             )}
           >
-            {promptText.length > 0
-              ? promptText
-              : t("プロンプトを入力", "Enter a prompt")}
+            {promptText.length > 0 ? promptText : t`プロンプトを入力`}
           </span>
         </button>
       )}
@@ -123,19 +121,16 @@ export function GenerationMobilePromptComposer() {
               <div className="flex min-h-0 flex-1 flex-col gap-3 px-4 pt-3 pb-3">
                 <div className="flex items-center justify-between gap-2">
                   <LazyDrawerTitle className="text-base">
-                    {t("プロンプトを編集", "Edit prompt")}
+                    {t`プロンプトを編集`}
                   </LazyDrawerTitle>
                   <LazyDrawerClose asChild>
                     <Button size={"sm"} className="px-5">
-                      {t("完了", "Done")}
+                      {t`完了`}
                     </Button>
                   </LazyDrawerClose>
                 </div>
                 <LazyDrawerDescription className="sr-only">
-                  {t(
-                    "プロンプトとネガティブプロンプトを編集できます",
-                    "Edit the prompt and the negative prompt",
-                  )}
+                  {t`プロンプトとネガティブプロンプトを編集できます`}
                 </LazyDrawerDescription>
                 <Tabs
                   value={tab}
@@ -145,10 +140,10 @@ export function GenerationMobilePromptComposer() {
                 >
                   <TabsList className="w-full">
                     <TabsTrigger value="prompt" className="w-full">
-                      {t("プロンプト", "Prompt")}
+                      {t`プロンプト`}
                     </TabsTrigger>
                     <TabsTrigger value="negative" className="w-full">
-                      {t("ネガティブ", "Negative")}
+                      {t`ネガティブ`}
                     </TabsTrigger>
                   </TabsList>
                 </Tabs>
@@ -157,23 +152,15 @@ export function GenerationMobilePromptComposer() {
                     ref={textareaRef}
                     variant="chips"
                     aria-label={
-                      isNegative
-                        ? t("ネガティブプロンプト", "Negative prompt")
-                        : t("プロンプト", "Prompt")
+                      isNegative ? t`ネガティブプロンプト` : t`プロンプト`
                     }
                     className="min-h-32 flex-1 resize-none font-mono text-base leading-6"
                     placeholder={
                       isNegative
-                        ? t("例: EasyNegative", "e.g. EasyNegative")
+                        ? t`例: EasyNegative`
                         : isJapanese
-                          ? t(
-                              "例: 桜の下で笑う女の子、やわらかい光",
-                              "e.g. A girl smiling under cherry blossoms",
-                            )
-                          : t(
-                              "例: 1girl, smile, cherry blossoms, masterpiece",
-                              "e.g. 1girl, smile, cherry blossoms, masterpiece",
-                            )
+                          ? t`例: 桜の下で笑う女の子、やわらかい光`
+                          : t`例: 1girl, smile, cherry blossoms, masterpiece`
                     }
                     value={value}
                     onValueChange={onChange}
@@ -190,16 +177,19 @@ export function GenerationMobilePromptComposer() {
                         className="gap-1.5"
                       >
                         <BookTextIcon className="size-4" />
-                        {t("キーワードから選ぶ", "Pick keywords")}
+                        {t({
+                          message: `キーワードから選ぶ`,
+                          context: "Pick keywords",
+                        })}
                       </Button>
                     </PromptKeywordsDialogButton>
                   ) : (
                     <span className="text-muted-foreground text-xs">
-                      {t("日本語で入力中", "Writing in Japanese")}
+                      {t`日本語で入力中`}
                     </span>
                   )}
                   <TagSuggestionsToggleButton
-                    label={t("タグ候補", "Tags")}
+                    label={t({ message: `タグ候補`, context: "Tags" })}
                     className="ml-auto"
                   />
                   <Button
@@ -209,9 +199,7 @@ export function GenerationMobilePromptComposer() {
                     onClick={onReset}
                   >
                     <RotateCcwIcon className="size-4" />
-                    {isNegative
-                      ? t("初期値に戻す", "Reset")
-                      : t("クリア", "Clear")}
+                    {isNegative ? t`初期値に戻す` : t`クリア`}
                   </Button>
                 </div>
               </div>

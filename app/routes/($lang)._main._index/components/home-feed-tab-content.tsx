@@ -1,3 +1,4 @@
+import { useLingui } from "@lingui/react/macro"
 import type { FragmentOf } from "gql.tada"
 import type { CSSProperties } from "react"
 import { TabsContent } from "~/components/ui/tabs"
@@ -6,7 +7,6 @@ import {
   HOME_PICKS_FILL_COUNT,
   HomePromotionWorksSection,
 } from "~/components/work/work-promotion"
-import { useTranslation } from "~/hooks/use-translation"
 import { HomeDailyThemeCard } from "~/routes/($lang)._main._index/components/home-daily-theme-card"
 import {
   HomeDeferredSection,
@@ -59,7 +59,7 @@ export function HomeFeedTabContent(
     | "updateHomeSectionWorks"
   > & { data: HomeLoaderData },
 ) {
-  const t = useTranslation()
+  const { t } = useLingui()
   const {
     authContext,
     data,
@@ -116,11 +116,8 @@ export function HomeFeedTabContent(
           {/* ここから下はちちぷいのトップと同じく、作品の一覧を何段も続ける（いま人気 → ランキング → タグごと）。
               お題やプランの案内・バナーは作品の一覧の後ろに置く */}
           <HomeWorksShelf
-            title={t("いま人気", "Trending now")}
-            description={t(
-              "いま反応が集まっている作品",
-              "Works getting reactions right now",
-            )}
+            title={t`いま人気`}
+            description={t`いま反応が集まっている作品`}
             link="/new-works?view=popular"
             works={data.trendWorks}
             imageWidth={320}
@@ -128,10 +125,7 @@ export function HomeFeedTabContent(
           {/* デイリーランキング（上位 12 件） */}
           {data.rankingWorks.length > 0 && (
             <HomeWorksShelf
-              title={t(
-                `デイリーランキング（${data.rankingDateText.slice(5)}）`,
-                `Daily ranking (${data.rankingDateText.slice(5)})`,
-              )}
+              title={t`デイリーランキング（${data.rankingDateText.slice(5)}）`}
               link={`/rankings/${data.rankingDateText}`}
               works={data.rankingWorks}
               showRank
@@ -149,7 +143,7 @@ export function HomeFeedTabContent(
           </div>
           {/* 新着作品（4 段） */}
           <HomeWorksShelf
-            title={t("新着作品", "New works")}
+            title={t`新着作品`}
             link="/new-works"
             works={data.newWorksShelf ?? []}
           />
@@ -162,14 +156,8 @@ export function HomeFeedTabContent(
             users={sidebar.sidebarNewPostedUsers}
           />
           <HomeWorksShelf
-            title={t(
-              "新規クリエイターの初投稿作品",
-              "New creators' first works",
-            )}
-            description={t(
-              "はじめて投稿した人の作品です。いいねで応援しよう",
-              "First posts from new creators. Cheer them on with a like",
-            )}
+            title={t`新規クリエイターの初投稿作品`}
+            description={t`はじめて投稿した人の作品です。いいねで応援しよう`}
             link="/new-works?view=new-user"
             works={data.newUserWorksShelf ?? []}
           />
@@ -192,12 +180,7 @@ export function HomeFeedTabContent(
             <div {...offscreenSectionProps(1000)}>
               <HomeDeferredSection
                 fallback={
-                  <HomeWorkSectionPlaceholder
-                    title={t(
-                      "作品を選んで無料生成",
-                      "Generate from featured works",
-                    )}
-                  />
+                  <HomeWorkSectionPlaceholder title={t`作品を選んで無料生成`} />
                 }
               >
                 <HomeWorksGeneratedSection

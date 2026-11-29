@@ -1,3 +1,4 @@
+import { useLingui } from "@lingui/react/macro"
 import { useQuery } from "@apollo/client/index"
 import { useLocation, useNavigation, useSearchParams } from "@remix-run/react"
 import { graphql } from "gql.tada"
@@ -24,7 +25,6 @@ import { Sheet, SheetContent, SheetTrigger } from "~/components/ui/sheet"
 import { AuthContext } from "~/contexts/auth-context"
 import { useContentMode } from "~/hooks/use-content-mode"
 import { useSearchRateLimit } from "~/hooks/use-search-rate-limit"
-import { useTranslation } from "~/hooks/use-translation"
 import { Link, useNavigate } from "~/lib/app/locale-router"
 import { cn } from "~/lib/utils"
 import { HomeHeaderContentToggle } from "~/routes/($lang)._main._index/components/home-header-content-toggle"
@@ -335,7 +335,7 @@ function HomeHeader(props: Props) {
     isManualNavigationRef.current = true
     setIsOpen(false)
   }
-  const t = useTranslation()
+  const { t } = useLingui()
 
   const _onSubmitSearch = (event: React.KeyboardEvent<HTMLInputElement>) => {
     if (event.key === "Enter") {
@@ -404,7 +404,7 @@ function HomeHeader(props: Props) {
             <Button
               variant="ghost"
               size="icon"
-              aria-label={t("メニュー", "Menu")}
+              aria-label={t`メニュー`}
               className={
                 props.showPcSheetMenu
                   ? "size-9 rounded-lg hover:bg-muted md:size-10" // PC版でも表示（Buttonのinline-flexを潰さない）
@@ -438,7 +438,7 @@ function HomeHeader(props: Props) {
           <Link
             to={getSensitiveLink("/")}
             onClick={() => setSearchText("")}
-            aria-label={t("ホーム", "Home")}
+            aria-label={t`ホーム`}
             className="flex size-10 shrink-0 items-center justify-center rounded-lg md:hidden"
           >
             <img
@@ -527,10 +527,7 @@ function HomeHeader(props: Props) {
                 onSubmit={(text) => onSearch(text)}
                 popularTags={[]}
                 isSensitiveMode={isR18Mode}
-                placeholder={t(
-                  "キーワード・タグで作品を検索",
-                  "Search works by keyword or tag",
-                )}
+                placeholder={t`キーワード・タグで作品を検索`}
               />
             </div>
           </div>
@@ -542,7 +539,7 @@ function HomeHeader(props: Props) {
               onClick={onToggleSearchForm}
               variant="ghost"
               size="icon"
-              aria-label={t("検索を閉じる", "Close search")}
+              aria-label={t`検索を閉じる`}
             >
               <MoveLeft className="w-8" />
             </Button>
@@ -555,7 +552,7 @@ function HomeHeader(props: Props) {
                 onSubmit={(text) => onSearch(text)}
                 popularTags={[]}
                 isSensitiveMode={isR18Mode}
-                placeholder={t("キーワード・タグで検索", "Search")}
+                placeholder={t`キーワード・タグで検索`}
               />
             </div>
           </div>
@@ -571,7 +568,7 @@ function HomeHeader(props: Props) {
                   onClick={() => handleNavigate("/generation")}
                 >
                   <WandSparklesIcon className="size-4" />
-                  {t("生成", "Generate")}
+                  {t`生成`}
                 </Button>
                 <Button
                   // 未ログインのときはログインボタンを主役にする
@@ -580,7 +577,7 @@ function HomeHeader(props: Props) {
                   onClick={() => handleNavigate("/new/image")}
                 >
                   <ImagePlusIcon className="size-4" />
-                  {t("投稿", "Post")}
+                  {t`投稿`}
                 </Button>
               </div>
             </div>
@@ -591,7 +588,7 @@ function HomeHeader(props: Props) {
                 onClick={onToggleSearchForm}
                 variant="ghost"
                 size="icon"
-                aria-label={t("検索", "Search")}
+                aria-label={t`検索`}
               >
                 <Search className="size-[22px]" />
               </Button>
@@ -604,13 +601,13 @@ function HomeHeader(props: Props) {
               variant="ghost"
               onClick={() => handleNavigate("/generation")}
             >
-              {t("生成", "Generate")}
+              {t`生成`}
             </Button>
             <Button
               variant="ghost"
               onClick={() => handleNavigate("/new/image")}
             >
-              {t("投稿", "Post")}
+              {t`投稿`}
             </Button>
           </div>
         )}
@@ -658,7 +655,7 @@ function HomeHeader(props: Props) {
             onClick={() => onSearch()}
             variant="ghost"
             size="icon"
-            aria-label={t("検索", "Search")}
+            aria-label={t`検索`}
           >
             <Search className="w-16" />
           </Button>

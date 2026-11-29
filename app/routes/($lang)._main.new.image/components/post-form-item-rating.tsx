@@ -1,3 +1,4 @@
+import { useLingui } from "@lingui/react/macro"
 import { useId } from "react"
 import { Card, CardContent } from "~/components/ui/card"
 import { RadioGroup, RadioGroupItem } from "~/components/ui/radio-group"
@@ -45,6 +46,7 @@ const ratingOptions = [
 
 export function PostFormItemRating(props: Props) {
   const t = useTranslation()
+  const { t: tl } = useLingui()
   const gId = useId()
   const r15Id = useId()
   const r18Id = useId()
@@ -55,9 +57,7 @@ export function PostFormItemRating(props: Props) {
   return (
     <Card>
       <CardContent className="space-y-2 p-4">
-        <p className="font-bold text-sm">
-          {t("年齢制限（必須）", "Age Restriction")}
-        </p>
+        <p className="font-bold text-sm">{tl`年齢制限（必須）`}</p>
         {props.note && (
           <div className="rounded-md border border-amber-200 bg-amber-50 px-3 py-2 text-amber-900 text-xs dark:border-amber-900/60 dark:bg-amber-950/30 dark:text-amber-100">
             {props.note}
@@ -101,7 +101,7 @@ export function PostFormItemRating(props: Props) {
                           to="/terms"
                           className="text-blue-500 underline"
                         >
-                          {t("詳細", "Details")}
+                          {tl`詳細`}
                         </Link>
                       </>
                     )}

@@ -345,7 +345,7 @@ function transformFile(
   // useTranslation を使わなくなったら import を消し、useLingui の import を足す
   if (!/\buseTranslation\s*\(/.test(text)) {
     text = text.replace(
-      /^import \{ useTranslation \} from "~\/hooks\/use-translation"\n/m,
+      /^import \{ useTranslation \} from "~\/hooks\/use-translation".*\n/m,
       "",
     )
   }

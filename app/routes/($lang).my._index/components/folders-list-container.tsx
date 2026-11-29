@@ -1,3 +1,4 @@
+import { useLingui } from "@lingui/react/macro"
 import { skipToken, useSuspenseQuery } from "@apollo/client/index"
 import { graphql } from "gql.tada"
 import { FolderIcon } from "lucide-react"
@@ -11,7 +12,6 @@ import {
   SelectValue,
 } from "~/components/ui/select"
 import { AuthContext } from "~/contexts/auth-context"
-import { useTranslation } from "~/hooks/use-translation"
 import type { IntrospectionEnum } from "~/lib/introspection-enum"
 import {
   FolderListItemFragment,
@@ -34,7 +34,7 @@ type Props = {
  * 件数は一覧と同じ viewer から取る（以前は foldersCount を別に数えていて、年齢制限の絞り込みの違いで一覧と数が合わず、削除しても減らなかった）
  */
 export function FoldersListContainer(props: Props) {
-  const t = useTranslation()
+  const { t } = useLingui()
   const authContext = useContext(AuthContext)
 
   const isReady =
@@ -80,10 +80,7 @@ export function FoldersListContainer(props: Props) {
     <>
       <div className="mb-3 flex flex-wrap items-center justify-between gap-2">
         <p className="text-muted-foreground text-sm tabular-nums">
-          {t(
-            `${maxCount.toLocaleString()}件のコレクション`,
-            `${maxCount.toLocaleString()} collections`,
-          )}
+          {t`${maxCount.toLocaleString()}件のコレクション`}
         </p>
         <Select
           value={`${props.orderBy}:${props.sort}`}
@@ -96,33 +93,24 @@ export function FoldersListContainer(props: Props) {
           }}
         >
           <SelectTrigger
-            aria-label={t("並び順", "Sort")}
+            aria-label={t`並び順`}
             className="h-9 w-40 rounded-lg text-xs md:text-sm"
           >
             <SelectValue />
           </SelectTrigger>
           <SelectContent>
-            <SelectItem value="DATE_CREATED:DESC">
-              {t("新しい順", "Newest")}
-            </SelectItem>
-            <SelectItem value="DATE_CREATED:ASC">
-              {t("古い順", "Oldest")}
-            </SelectItem>
-            <SelectItem value="NAME:ASC">{t("タイトル順", "Title")}</SelectItem>
+            <SelectItem value="DATE_CREATED:DESC">{t`新しい順`}</SelectItem>
+            <SelectItem value="DATE_CREATED:ASC">{t`古い順`}</SelectItem>
+            <SelectItem value="NAME:ASC">{t`タイトル順`}</SelectItem>
           </SelectContent>
         </Select>
       </div>
       {folders.length === 0 ? (
         <div className="flex flex-col items-center gap-2 rounded-xl border border-dashed px-6 py-14 text-center">
           <FolderIcon className="size-8 text-muted-foreground" />
-          <p className="font-semibold">
-            {t("コレクションはまだありません", "No collections yet")}
-          </p>
+          <p className="font-semibold">{t`コレクションはまだありません`}</p>
           <p className="text-muted-foreground text-sm">
-            {t(
-              "作品ページのフォルダのボタンから、好きな作品をまとめられます。",
-              "Use the folder button on a work page to collect works.",
-            )}
+            {t`作品ページのフォルダのボタンから、好きな作品をまとめられます。`}
           </p>
         </div>
       ) : (

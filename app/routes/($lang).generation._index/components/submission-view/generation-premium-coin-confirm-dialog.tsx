@@ -1,3 +1,4 @@
+import { useLingui } from "@lingui/react/macro"
 import { useState } from "react"
 import { PremiumCoinIcon } from "~/components/premium-coin-icon"
 import {
@@ -12,7 +13,6 @@ import {
 } from "~/components/ui/alert-dialog"
 import { Checkbox } from "~/components/ui/checkbox"
 import { Label } from "~/components/ui/label"
-import { useTranslation } from "~/hooks/use-translation"
 
 type Props = {
   /** 使う見込みのプレミアムコイン（null なら閉じている） */
@@ -27,7 +27,7 @@ type Props = {
  * フリーコインが足りずプレミアムコインを使うときの確認
  */
 export function GenerationPremiumCoinConfirmDialog(props: Props) {
-  const t = useTranslation()
+  const { t } = useLingui()
 
   const [isNeverAskAgain, setIsNeverAskAgain] = useState(false)
 
@@ -42,18 +42,12 @@ export function GenerationPremiumCoinConfirmDialog(props: Props) {
         <AlertDialogHeader>
           <AlertDialogTitle className="flex items-center gap-2">
             <PremiumCoinIcon className="h-5 w-5 shrink-0" />
-            {t("プレミアムコインを使います", "Premium coins will be used")}
+            {t`プレミアムコインを使います`}
           </AlertDialogTitle>
           <AlertDialogDescription>
             {props.isGeminiAllowance
-              ? t(
-                  `今週の Gemini の枠を超えるため、この生成でプレミアムコインを${props.premiumCoinAmount ?? 0}枚使います。よろしいですか？（枠は毎週月曜0時に戻ります）`,
-                  `This goes over this week's Gemini allowance, so it will use ${props.premiumCoinAmount ?? 0} premium coins. Continue? (The allowance resets Monday at midnight JST.)`,
-                )
-              : t(
-                  `フリーコインが足りないため、この生成でプレミアムコインを${props.premiumCoinAmount ?? 0}枚使います。生成しますか？`,
-                  `You don't have enough free coins, so this generation will use ${props.premiumCoinAmount ?? 0} premium coins. Continue?`,
-                )}
+              ? t`今週の Gemini の枠を超えるため、この生成でプレミアムコインを${props.premiumCoinAmount ?? 0}枚使います。よろしいですか？（枠は毎週月曜0時に戻ります）`
+              : t`フリーコインが足りないため、この生成でプレミアムコインを${props.premiumCoinAmount ?? 0}枚使います。生成しますか？`}
           </AlertDialogDescription>
         </AlertDialogHeader>
         <div className="flex items-center gap-2">
@@ -63,18 +57,15 @@ export function GenerationPremiumCoinConfirmDialog(props: Props) {
             onCheckedChange={(checked) => setIsNeverAskAgain(checked === true)}
           />
           <Label htmlFor="premium-coin-never-ask" className="text-sm">
-            {t(
-              "次から確認しない（設定 > コインで戻せます）",
-              "Don't ask again (can be changed in Settings > Coins)",
-            )}
+            {t`次から確認しない（設定 > コインで戻せます）`}
           </Label>
         </div>
         <AlertDialogFooter>
-          <AlertDialogCancel>{t("やめる", "Cancel")}</AlertDialogCancel>
+          <AlertDialogCancel>{t`やめる`}</AlertDialogCancel>
           <AlertDialogAction
             onClick={() => props.onConfirm({ isNeverAskAgain })}
           >
-            {t("生成する", "Generate")}
+            {t`生成する`}
           </AlertDialogAction>
         </AlertDialogFooter>
       </AlertDialogContent>

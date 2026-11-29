@@ -1,6 +1,6 @@
+import { useLingui } from "@lingui/react/macro"
 import { Button } from "~/components/ui/button"
 import { Slider } from "~/components/ui/slider"
-import { useTranslation } from "~/hooks/use-translation"
 import { parseGenerationSize } from "~/routes/($lang).generation._index/types/generation-size"
 
 type Props = {
@@ -10,7 +10,7 @@ type Props = {
 }
 
 export function GenerationConfigSize(props: Props) {
-  const t = useTranslation()
+  const { t } = useLingui()
 
   const sizeOptionsByModelType: Record<
     string,
@@ -99,9 +99,9 @@ export function GenerationConfigSize(props: Props) {
 
   const getAspectLabel = (r: number) => {
     // ざっくりした見た目分類（ラベル用途）
-    if (r < 0.95) return t("縦", "Portrait")
-    if (r > 1.05) return t("横", "Landscape")
-    return t("正方形", "Square")
+    if (r < 0.95) return t`縦`
+    if (r > 1.05) return t`横`
+    return t`正方形`
   }
 
   const pickSizeTypeByIndex = (nextIndex: number) => {
@@ -161,7 +161,7 @@ export function GenerationConfigSize(props: Props) {
   return (
     <div className="flex flex-col gap-y-2">
       <div className="flex items-center justify-between">
-        <span className="font-bold text-sm">{t("サイズ", "Size")}</span>
+        <span className="font-bold text-sm">{t`サイズ`}</span>
         <Button
           type="button"
           variant="ghost"
@@ -170,7 +170,7 @@ export function GenerationConfigSize(props: Props) {
           disabled={isDefaultSizeType}
           onClick={resetSizeType}
         >
-          {t("リセット", "Reset")}
+          {t`リセット`}
         </Button>
       </div>
 
@@ -215,17 +215,14 @@ export function GenerationConfigSize(props: Props) {
                 ))}
               </div>
               <div className="flex justify-between text-muted-foreground text-xs">
-                <span>{t("縦", "Portrait")}</span>
-                <span>{t("正方形", "Square")}</span>
-                <span>{t("横", "Landscape")}</span>
+                <span>{t`縦`}</span>
+                <span>{t`正方形`}</span>
+                <span>{t`横`}</span>
               </div>
             </div>
           ) : (
             <div className="text-muted-foreground text-xs">
-              {t(
-                "このモデルではサイズが1種類のみです",
-                "Only one size is available for this model",
-              )}
+              {t`このモデルではサイズが1種類のみです`}
             </div>
           )}
         </div>

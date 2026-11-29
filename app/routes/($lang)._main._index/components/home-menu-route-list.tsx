@@ -1,3 +1,4 @@
+import { useLingui } from "@lingui/react/macro"
 import { gql, useLazyQuery } from "@apollo/client/index"
 import { useLocation, useNavigation } from "@remix-run/react"
 import { ChevronDownIcon, ChevronUpIcon, Loader2Icon } from "lucide-react"
@@ -56,6 +57,7 @@ export function HomeMenuRouteList({
   const navigate = useNavigate()
 
   const t = useTranslation()
+  const { t: tl } = useLingui()
   const [isExtraMenuOpen, setIsExtraMenuOpen] = useState(false)
   const plusStatus = usePlusStatus()
   const liteOffer = useLiteOffer().offer
@@ -187,10 +189,7 @@ export function HomeMenuRouteList({
             >
               <img
                 src="/apple/download.svg"
-                alt={t(
-                  "App Store からダウンロード",
-                  "Download on the App Store",
-                )}
+                alt={tl`App Store からダウンロード`}
                 className="h-8 w-auto"
                 width={109}
                 height={40}
@@ -205,7 +204,7 @@ export function HomeMenuRouteList({
             >
               <img
                 src="/google/download.png"
-                alt={t("Google Play で手に入れよう", "Get it on Google Play")}
+                alt={tl`Google Play で手に入れよう`}
                 className="h-10 w-auto"
                 width={646}
                 height={250}
@@ -220,13 +219,13 @@ export function HomeMenuRouteList({
             {/* ナビゲーションリンク */}
             <div className="flex flex-wrap items-center gap-x-3 gap-y-1 text-muted-foreground text-xs">
               <Link className="hover:text-foreground" to="/contact">
-                {t("お問い合わせ", "Contact")}
+                {tl`お問い合わせ`}
               </Link>
               <Link className="hover:text-foreground" to="/terms">
-                {t("利用規約", "Terms")}
+                {tl({ message: `利用規約`, context: "Terms" })}
               </Link>
               <Link className="hover:text-foreground" to="/privacy">
-                {t("プライバシーポリシー", "Privacy Policy")}
+                {tl`プライバシーポリシー`}
               </Link>
             </div>
 

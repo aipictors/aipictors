@@ -1,3 +1,4 @@
+import { useLingui } from "@lingui/react/macro"
 import { useParams } from "@remix-run/react"
 import { ChevronDown } from "lucide-react"
 import { useContext, useEffect, useState } from "react"
@@ -10,7 +11,6 @@ import type {
 import { AppJsonLdScript } from "~/components/app/app-jsonld-script"
 import { config } from "~/config"
 import { AuthContext } from "~/contexts/auth-context"
-import { useTranslation } from "~/hooks/use-translation"
 import { Link } from "~/lib/app/locale-router"
 import { useGenerationContext } from "~/routes/($lang).generation._index/hooks/use-generation-context"
 
@@ -34,7 +34,7 @@ const COLLAPSE_STORAGE_KEY = "generation.seoSection.state"
  *   （閉じても中身は HTML に残すので検索エンジンには届く。サーバーで描く時点では開いている）
  */
 export function GenerationSeoSection() {
-  const t = useTranslation()
+  const { t } = useLingui()
 
   const params = useParams()
 
@@ -89,61 +89,37 @@ export function GenerationSeoSection() {
 
   const faqs: FaqItem[] = [
     {
-      question: t("無料で使えますか？", "Is it free?"),
-      answer: t(
-        "はい。ログインすると毎日100フリーコインが届き、1日10枚まで無料で生成できます（1回1枚）。もっと作りたいときは月額480円からのプランで、1回4枚・1日最大200枚まで生成できます。",
-        "Yes. After logging in you get 100 free coins every day, enough for 10 images a day (1 per run). Plans from ¥480/month let you make 4 images per run and up to 200 images a day.",
-      ),
+      question: t`無料で使えますか？`,
+      answer: t`はい。ログインすると毎日100フリーコインが届き、1日10枚まで無料で生成できます（1回1枚）。もっと作りたいときは月額480円からのプランで、1回4枚・1日最大200枚まで生成できます。`,
     },
     {
-      question: t(
-        "日本語で指示できますか？",
-        "Can I write prompts in Japanese?",
-      ),
-      answer: t(
-        "できます。プロンプト欄の「日本語で入力」をオンにすると、日本語の文章からプロンプトを作って生成します。キーワード一覧から選んで組み立てることもできます。",
-        "Yes. Turn on Japanese input and your Japanese sentence is turned into a prompt. You can also build prompts by picking keywords.",
-      ),
+      question: t`日本語で指示できますか？`,
+      answer: t`できます。プロンプト欄の「日本語で入力」をオンにすると、日本語の文章からプロンプトを作って生成します。キーワード一覧から選んで組み立てることもできます。`,
     },
     {
-      question: t("どんな絵柄が作れますか？", "What styles can I make?"),
-      answer: t(
-        "アニメ・イラスト系からリアル系、背景、動物まで、公式モデルとみんながアップロードしたモデル（LoRA・チェックポイント）から選べます。SDXL・Illustrious・Pony 系のモデルにも対応しています。",
-        "Anime illustrations, realistic images, backgrounds and more. Choose from official models and community LoRA/checkpoints, including SDXL, Illustrious and Pony models.",
-      ),
+      question: t`どんな絵柄が作れますか？`,
+      answer: t`アニメ・イラスト系からリアル系、背景、動物まで、公式モデルとみんながアップロードしたモデル（LoRA・チェックポイント）から選べます。SDXL・Illustrious・Pony 系のモデルにも対応しています。`,
     },
     {
-      question: t("スマホでも使えますか？", "Does it work on smartphones?"),
-      answer: t(
-        "使えます。アプリのインストールは不要で、スマホ・PCのブラウザからそのまま生成できます。",
-        "Yes. No app is needed; it works in mobile and desktop browsers.",
-      ),
+      question: t`スマホでも使えますか？`,
+      answer: t`使えます。アプリのインストールは不要で、スマホ・PCのブラウザからそのまま生成できます。`,
     },
     {
-      question: t(
-        "作った画像はどうなりますか？",
-        "What happens to the images I make?",
-      ),
-      answer: t(
-        "生成履歴に保存され、ダウンロードしたり、そのまま Aipictors に作品として投稿したりできます。同じ設定を復元して作り直すこともできます。",
-        "They are saved in your history. Download them, post them to Aipictors as works, or restore the same settings to make more.",
-      ),
+      question: t`作った画像はどうなりますか？`,
+      answer: t`生成履歴に保存され、ダウンロードしたり、そのまま Aipictors に作品として投稿したりできます。同じ設定を復元して作り直すこともできます。`,
     },
   ]
 
   const webApplication: WithContext<WebApplication> = {
     "@context": "https://schema.org",
     "@type": "WebApplication",
-    name: t("Aipictors 画像生成", "Aipictors Image Generator"),
+    name: t`Aipictors 画像生成`,
     url: pageUrl,
     applicationCategory: "DesignApplication",
     operatingSystem: "Web",
     browserRequirements: "Requires JavaScript",
     inLanguage: lang,
-    description: t(
-      "ブラウザだけで使える無料のAI画像生成。日本語のプロンプトからAIイラスト・アニメ絵・リアル系の画像を作れます。",
-      "A free AI image generator in your browser for anime illustrations and realistic images.",
-    ),
+    description: t`ブラウザだけで使える無料のAI画像生成。日本語のプロンプトからAIイラスト・アニメ絵・リアル系の画像を作れます。`,
     offers: {
       "@type": "AggregateOffer",
       priceCurrency: "JPY",
@@ -181,7 +157,7 @@ export function GenerationSeoSection() {
       {
         "@type": "ListItem",
         position: 2,
-        name: t("画像生成", "Image generation"),
+        name: t`画像生成`,
         item: pageUrl,
       },
     ],
@@ -189,25 +165,16 @@ export function GenerationSeoSection() {
 
   const steps = [
     {
-      title: t("モデルを選ぶ", "Pick a model"),
-      body: t(
-        "アニメ系・リアル系など、作りたい絵柄に合うモデルを選びます。LoRA を足して画風やキャラクターを寄せることもできます。",
-        "Choose a model for the style you want, and add LoRA for a specific look or character.",
-      ),
+      title: t({ message: `モデルを選ぶ`, context: "Pick a model" }),
+      body: t`アニメ系・リアル系など、作りたい絵柄に合うモデルを選びます。LoRA を足して画風やキャラクターを寄せることもできます。`,
     },
     {
-      title: t("プロンプトを書く", "Write a prompt"),
-      body: t(
-        "作りたい内容を書きます。英語のキーワードでも、日本語の文章でも大丈夫です。",
-        "Describe what you want in English keywords or Japanese sentences.",
-      ),
+      title: t`プロンプトを書く`,
+      body: t`作りたい内容を書きます。英語のキーワードでも、日本語の文章でも大丈夫です。`,
     },
     {
-      title: t("生成ボタンを押す", "Press generate"),
-      body: t(
-        "数十秒で画像ができます。気に入った画像は保存したり、そのまま投稿したりできます。",
-        "Your images are ready in seconds. Save the ones you like or post them right away.",
-      ),
+      title: t`生成ボタンを押す`,
+      body: t`数十秒で画像ができます。気に入った画像は保存したり、そのまま投稿したりできます。`,
     },
   ]
 
@@ -225,7 +192,7 @@ export function GenerationSeoSection() {
           id="generation-about-heading"
           className={`font-bold ${isCollapsed ? "text-muted-foreground text-sm" : "text-xl"}`}
         >
-          {t("無料のAI画像生成・AIイラスト生成", "Free AI image generator")}
+          {t`無料のAI画像生成・AIイラスト生成`}
         </h1>
         <button
           type="button"
@@ -234,9 +201,7 @@ export function GenerationSeoSection() {
           aria-controls="generation-about-body"
           className="flex shrink-0 items-center gap-1 rounded-md px-2 py-1 text-muted-foreground text-xs hover:bg-muted"
         >
-          {isCollapsed
-            ? t("説明を開く", "Show details")
-            : t("折りたたむ", "Collapse")}
+          {isCollapsed ? t`説明を開く` : t`折りたたむ`}
           <ChevronDown
             className={`size-4 transition-transform ${isCollapsed ? "" : "rotate-180"}`}
           />
@@ -249,74 +214,46 @@ export function GenerationSeoSection() {
       >
         <div className="space-y-3">
           <p className="text-muted-foreground">
-            {t(
-              "Aipictors の画像生成は、ブラウザだけで使えるAI画像生成ツールです。日本語のプロンプトから、アニメ・イラスト系やリアル系の画像を作れます。毎日10枚まで無料で、作った画像はそのまま Aipictors に投稿してみんなに見てもらえます。",
-              "Aipictors Image Generator is an AI image generator that runs in your browser. Create anime illustrations and realistic images from prompts, 10 images a day for free, and share them with the Aipictors community.",
-            )}
+            {t`Aipictors の画像生成は、ブラウザだけで使えるAI画像生成ツールです。日本語のプロンプトから、アニメ・イラスト系やリアル系の画像を作れます。毎日10枚まで無料で、作った画像はそのまま Aipictors に投稿してみんなに見てもらえます。`}
           </p>
         </div>
 
         <div className="space-y-3">
-          <h2 className="font-bold text-lg">
-            {t("できること", "What you can do")}
-          </h2>
+          <h2 className="font-bold text-lg">{t`できること`}</h2>
           <ul className="grid gap-2 md:grid-cols-2">
             <li className="rounded-lg border p-3">
-              <span className="font-semibold">
-                {t("日本語でプロンプト", "Japanese prompts")}
-              </span>
+              <span className="font-semibold">{t`日本語でプロンプト`}</span>
               <br />
-              {t(
-                "日本語の文章からプロンプトを作って生成できます。",
-                "Write in Japanese and we turn it into a prompt.",
-              )}
+              {t`日本語の文章からプロンプトを作って生成できます。`}
             </li>
             <li className="rounded-lg border p-3">
-              <span className="font-semibold">
-                {t("たくさんのモデルとLoRA", "Models and LoRA")}
-              </span>
+              <span className="font-semibold">{t`たくさんのモデルとLoRA`}</span>
               <br />
-              {t(
-                "公式モデルに加えて、みんながアップロードしたモデルでも生成できます。",
-                "Use official models and models uploaded by the community.",
-              )}{" "}
+              {t`公式モデルに加えて、みんながアップロードしたモデルでも生成できます。`}{" "}
               <Link className="text-primary underline" to="/models">
-                {t("モデルを探す", "Browse models")}
+                {t`モデルを探す`}
               </Link>
             </li>
             <li className="rounded-lg border p-3">
-              <span className="font-semibold">
-                {t(
-                  "1回で最大4枚・高解像度",
-                  "Up to 4 per run, high resolution",
-                )}
-              </span>
+              <span className="font-semibold">{t`1回で最大4枚・高解像度`}</span>
               <br />
-              {t(
-                "まとめて作って選べます。高解像度にも対応しています。",
-                "Make several at once and upscale your favorites.",
-              )}
+              {t`まとめて作って選べます。高解像度にも対応しています。`}
             </li>
             <li className="rounded-lg border p-3">
               <span className="font-semibold">
-                {t("作品を参考に生成・そのまま投稿", "Remix and post")}
+                {t`作品を参考に生成・そのまま投稿`}
               </span>
               <br />
-              {t(
-                "投稿作品のプロンプトを参考に作り、できた画像はそのまま投稿できます。",
-                "Start from prompts of posted works and post your results.",
-              )}{" "}
+              {t`投稿作品のプロンプトを参考に作り、できた画像はそのまま投稿できます。`}{" "}
               <Link className="text-primary underline" to="/search">
-                {t("作品を探す", "Find works")}
+                {t({ message: `作品を探す`, context: "Find works" })}
               </Link>
             </li>
           </ul>
         </div>
 
         <div className="space-y-3">
-          <h2 className="font-bold text-lg">
-            {t("使い方（3ステップ）", "How to use (3 steps)")}
-          </h2>
+          <h2 className="font-bold text-lg">{t`使い方（3ステップ）`}</h2>
           <ol className="grid gap-2 md:grid-cols-3">
             {steps.map((step, index) => (
               <li key={step.title} className="rounded-lg border p-3">
@@ -332,9 +269,7 @@ export function GenerationSeoSection() {
 
         {models.length > 0 && (
           <div className="space-y-3">
-            <h2 className="font-bold text-lg">
-              {t("生成に使えるモデル", "Models you can use")}
-            </h2>
+            <h2 className="font-bold text-lg">{t`生成に使えるモデル`}</h2>
             <ul className="flex flex-wrap gap-2">
               {models.map((model) => (
                 <li key={model.id}>
@@ -348,36 +283,33 @@ export function GenerationSeoSection() {
               ))}
             </ul>
             <p className="text-muted-foreground">
-              {t(
-                "このほか、みんながアップロードした LoRA・チェックポイントも使えます。",
-                "Plus LoRA and checkpoints uploaded by the community.",
-              )}{" "}
+              {t`このほか、みんながアップロードした LoRA・チェックポイントも使えます。`}{" "}
               <Link className="text-primary underline" to="/models">
-                {t("モデル一覧", "All models")}
+                {t({ message: `モデル一覧`, context: "All models" })}
               </Link>
             </p>
           </div>
         )}
 
         <div className="space-y-3">
-          <h2 className="font-bold text-lg">{t("料金", "Pricing")}</h2>
+          <h2 className="font-bold text-lg">{t`料金`}</h2>
           <p>
-            {t(
-              "無料：毎日10枚まで（1回1枚）。ライト月額480円（1日50枚）・スタンダード月額1,980円（1日100枚）・プレミアム月額3,980円（1日200枚）は1回4枚、広告の非表示や画像から生成なども使えます。今なら初月半額です。",
-              "Free: 10 images a day (1 per run). Lite ¥480 (50/day), Standard ¥1,980 (100/day) and Premium ¥3,980 (200/day) make 4 per run, with no ads and image-to-image. 50% off your first month.",
-            )}{" "}
+            {t`無料：毎日10枚まで（1回1枚）。ライト月額480円（1日50枚）・スタンダード月額1,980円（1日100枚）・プレミアム月額3,980円（1日200枚）は1回4枚、広告の非表示や画像から生成なども使えます。今なら初月半額です。`}{" "}
             <Link className="text-primary underline" to="/generation/plans">
-              {t("プランを見る", "See plans")}
+              {t`プランを見る`}
             </Link>
             {" ・ "}
             <Link className="text-primary underline" to="/generation/about">
-              {t("生成機能について", "About the generator")}
+              {t({
+                message: `生成機能について`,
+                context: "About the generator",
+              })}
             </Link>
           </p>
         </div>
 
         <div className="space-y-3">
-          <h2 className="font-bold text-lg">{t("よくある質問", "FAQ")}</h2>
+          <h2 className="font-bold text-lg">{t`よくある質問`}</h2>
           <div className="space-y-2">
             {faqs.map((faq) => (
               <details key={faq.question} className="rounded-lg border p-3">

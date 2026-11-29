@@ -1,3 +1,4 @@
+import { useLingui } from "@lingui/react/macro"
 import {
   HistoryIcon,
   ImageIcon,
@@ -11,7 +12,6 @@ import { toast } from "sonner"
 import { Button } from "~/components/ui/button"
 import { Textarea } from "~/components/ui/textarea"
 import { AuthContext } from "~/contexts/auth-context"
-import { useTranslation } from "~/hooks/use-translation"
 import { cn } from "~/lib/utils"
 import { configChipClass } from "~/routes/($lang).generation._index/components/config-view/generation-config-parts"
 import { Scene3dHistoryDialog } from "~/routes/($lang).generation._index/components/scene-3d/scene-3d-history-dialog"
@@ -52,7 +52,7 @@ export async function readCharacterFromImage(
  * 人形のキャラ（生成履歴・画像・言葉から）。プロンプトだけで伝えるので、生成機の負担は増えない
  */
 export function Scene3dCharacterPanel(props: Props) {
-  const t = useTranslation()
+  const { t } = useLingui()
   const authContext = useContext(AuthContext)
   const fileRef = useRef<HTMLInputElement>(null)
 
@@ -67,12 +67,7 @@ export function Scene3dCharacterPanel(props: Props) {
   }) => {
     const next = toSceneCharacter(result.prompt, result.imageUrl)
     if (next === null) {
-      toast(
-        t(
-          "この画像のプロンプトからキャラの特徴を読めませんでした",
-          "Could not find character tags in this prompt",
-        ),
-      )
+      toast(t`この画像のプロンプトからキャラの特徴を読めませんでした`)
       return
     }
     props.onChange(next)
@@ -85,12 +80,7 @@ export function Scene3dCharacterPanel(props: Props) {
       if (next === null) throw new Error("empty")
       props.onChange(next)
     } catch {
-      toast(
-        t(
-          "画像からキャラの特徴を読めませんでした。言葉で入力してください",
-          "Could not read the image. Please describe the character in words",
-        ),
-      )
+      toast(t`画像からキャラの特徴を読めませんでした。言葉で入力してください`)
     } finally {
       setIsReading(false)
     }
@@ -101,10 +91,7 @@ export function Scene3dCharacterPanel(props: Props) {
     if (authContext.isNotLoggedIn) return
     if (file === null) {
       toast(
-        t(
-          "この画像は読み込めませんでした。画像を保存してからドロップしてください",
-          "Could not load this image. Save it first, then drop the file",
-        ),
+        t`この画像は読み込めませんでした。画像を保存してからドロップしてください`,
       )
       return
     }
@@ -134,10 +121,7 @@ export function Scene3dCharacterPanel(props: Props) {
       {isDragging && (
         <div className="pointer-events-none absolute inset-0 z-10 flex items-center justify-center gap-1.5 rounded-md bg-background/80 text-primary text-xs">
           <ImagePlusIcon className="size-4" />
-          {t(
-            "ドロップしてこの人形のキャラに",
-            "Drop to set this figure's character",
-          )}
+          {t`ドロップしてこの人形のキャラに`}
         </div>
       )}
       <div className="flex items-center gap-2">
@@ -156,17 +140,11 @@ export function Scene3dCharacterPanel(props: Props) {
           )}
         </span>
         <span className="flex min-w-0 flex-1 flex-col">
-          <span className="text-xs">{t("キャラ", "Character")}</span>
+          <span className="text-xs">{t`キャラ`}</span>
           <span className="text-[11px] text-muted-foreground leading-snug">
             {character === null
-              ? t(
-                  "この人形を誰にするか、画像（ドロップも可）や言葉で決められます",
-                  "Pick who this figure is from an image (or drop one) or words",
-                )
-              : t(
-                  "人形の並び（左から）の順にプロンプトへ入ります",
-                  "Added to the prompt in left-to-right order",
-                )}
+              ? t`この人形を誰にするか、画像（ドロップも可）や言葉で決められます`
+              : t`人形の並び（左から）の順にプロンプトへ入ります`}
           </span>
         </span>
         {character !== null && (
@@ -175,7 +153,7 @@ export function Scene3dCharacterPanel(props: Props) {
             variant="ghost"
             className="h-8 px-2 text-muted-foreground"
             onClick={() => props.onChange(null)}
-            aria-label={t("キャラを外す", "Remove character")}
+            aria-label={t`キャラを外す`}
           >
             <XIcon className="size-4" />
           </Button>
@@ -190,7 +168,7 @@ export function Scene3dCharacterPanel(props: Props) {
           onClick={() => setIsHistoryOpen(true)}
         >
           <HistoryIcon className="size-3.5" />
-          {t("生成履歴から", "From history")}
+          {t`生成履歴から`}
         </Button>
         <Button
           size="sm"
@@ -204,7 +182,7 @@ export function Scene3dCharacterPanel(props: Props) {
           ) : (
             <ImageIcon className="size-3.5" />
           )}
-          {isReading ? t("読み取り中", "Reading") : t("画像から", "From image")}
+          {isReading ? t`読み取り中` : t`画像から`}
         </Button>
       </div>
       <input
@@ -221,10 +199,7 @@ export function Scene3dCharacterPanel(props: Props) {
       <Textarea
         value={character?.tags ?? ""}
         onChange={(event) => updateTags(event.target.value)}
-        placeholder={t(
-          "キャラ名や特徴（例: hatsune miku, twintails）",
-          "Name or features (e.g. hatsune miku, twintails)",
-        )}
+        placeholder={t`キャラ名や特徴（例: hatsune miku, twintails）`}
         className="min-h-14 resize-none text-base md:text-xs"
         rows={2}
       />
@@ -232,9 +207,9 @@ export function Scene3dCharacterPanel(props: Props) {
         <div className="grid grid-cols-3 gap-1">
           {(
             [
-              ["girl", t("女の子", "Girl")],
-              ["boy", t("男の子", "Boy")],
-              [null, t("指定なし", "Any")],
+              ["girl", t`女の子`],
+              ["boy", t`男の子`],
+              [null, t`指定なし`],
             ] as const
           ).map(([gender, label]) => (
             <button
@@ -255,11 +230,8 @@ export function Scene3dCharacterPanel(props: Props) {
       <Scene3dHistoryDialog
         isOpen={isHistoryOpen}
         onOpenChange={setIsHistoryOpen}
-        title={t("生成履歴からキャラを選ぶ", "Pick a character from history")}
-        description={t(
-          "選んだ画像のプロンプトから、キャラの名前・見た目のタグを使います（ポーズ・背景・画質のタグは除きます）",
-          "Uses the name and look from the image's prompt (pose, background and quality tags are left out)",
-        )}
+        title={t`生成履歴からキャラを選ぶ`}
+        description={t`選んだ画像のプロンプトから、キャラの名前・見た目のタグを使います（ポーズ・背景・画質のタグは除きます）`}
         onSelect={selectHistory}
       />
     </div>

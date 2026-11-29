@@ -1,3 +1,4 @@
+import { useLingui } from "@lingui/react/macro"
 import { useQuery } from "@apollo/client/index"
 import { graphql } from "gql.tada"
 import { Loader2Icon } from "lucide-react"
@@ -11,7 +12,6 @@ import {
   DialogTitle,
 } from "~/components/ui/dialog"
 import { AuthContext } from "~/contexts/auth-context"
-import { useTranslation } from "~/hooks/use-translation"
 import { normalizeGenerativeFileUrl } from "~/utils/normalize-generative-file-url"
 import { toResizedImageUrl } from "~/utils/resized-image-url"
 
@@ -46,7 +46,7 @@ type Props = {
  * 生成履歴から画像を選ぶ（「3Dで構図」のキャラ・背景）
  */
 export function Scene3dHistoryDialog(props: Props) {
-  const t = useTranslation()
+  const { t } = useLingui()
   const authContext = useContext(AuthContext)
   const [limit, setLimit] = useState(pageSize)
 
@@ -108,7 +108,7 @@ export function Scene3dHistoryDialog(props: Props) {
           )}
           {!loading && results.length === 0 && (
             <p className="col-span-full py-8 text-center text-muted-foreground text-sm">
-              {t("生成履歴がありません", "No generations yet")}
+              {t`生成履歴がありません`}
             </p>
           )}
         </div>
@@ -119,7 +119,7 @@ export function Scene3dHistoryDialog(props: Props) {
             disabled={loading}
             onClick={() => setLimit((prev) => prev + pageSize)}
           >
-            {t("もっと見る", "Load more")}
+            {t({ message: `もっと見る`, context: "Load more" })}
           </Button>
         )}
       </DialogContent>

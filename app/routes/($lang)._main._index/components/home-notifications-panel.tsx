@@ -1,3 +1,4 @@
+import { useLingui } from "@lingui/react/macro"
 import {
   AwardIcon,
   ChevronRightIcon,
@@ -12,7 +13,6 @@ import {
   UserRoundPlusIcon,
 } from "lucide-react"
 import { useState } from "react"
-import { useTranslation } from "~/hooks/use-translation"
 import { Link } from "~/lib/app/locale-router"
 import { cn } from "~/lib/utils"
 import {
@@ -58,7 +58,7 @@ type Props = {
  * ベルの通知パネル
  */
 export function HomeNotificationsPanel(props: Props) {
-  const t = useTranslation()
+  const { t } = useLingui()
   const [tab, setTab] = useState<PanelTab>("ALL")
 
   const commentUnread = props.unread.comment + props.unread.reply
@@ -70,7 +70,7 @@ export function HomeNotificationsPanel(props: Props) {
   }[] = [
     {
       value: "ALL",
-      label: t("すべて", "All"),
+      label: t`すべて`,
       icon: SparklesIcon,
       count:
         props.unread.liked +
@@ -80,37 +80,37 @@ export function HomeNotificationsPanel(props: Props) {
     },
     {
       value: "COMMENT",
-      label: t("コメント", "Replies"),
+      label: t({ message: `コメント`, context: "Replies" }),
       icon: MessageCircleIcon,
       count: commentUnread,
     },
     {
       value: "LIKED",
-      label: t("いいね", "Likes"),
+      label: t({ message: `いいね`, context: "Likes" }),
       icon: HeartIcon,
       count: props.unread.liked,
     },
     {
       value: "FOLLOW",
-      label: t("フォロー", "Follow"),
+      label: t`フォロー`,
       icon: UserRoundPlusIcon,
       count: props.unread.follow,
     },
     {
       value: "AWARD",
-      label: t("入賞", "Awards"),
+      label: t`入賞`,
       icon: AwardIcon,
       count: props.unread.award,
     },
     {
       value: "COIN",
-      label: t("コイン", "Coins"),
+      label: t`コイン`,
       icon: CoinsIcon,
       count: props.unread.support ?? 0,
     },
     {
       value: "MESSAGE",
-      label: t("運営", "Team"),
+      label: t`運営`,
       icon: MailIcon,
       count: props.unread.message,
     },
@@ -119,12 +119,12 @@ export function HomeNotificationsPanel(props: Props) {
   return (
     <div className="flex h-[min(72vh,600px)] flex-col">
       <div className="flex items-center justify-between px-4 pt-3 pb-2">
-        <p className="font-bold text-base">{t("通知", "Notifications")}</p>
+        <p className="font-bold text-base">{t`通知`}</p>
         <Link
           to="/settings/notification"
           onClick={props.onClose}
-          aria-label={t("通知の設定", "Notification settings")}
-          title={t("通知の設定", "Notification settings")}
+          aria-label={t`通知の設定`}
+          title={t`通知の設定`}
           className="flex size-8 items-center justify-center rounded-full text-muted-foreground transition-colors hover:bg-muted hover:text-foreground"
         >
           <SettingsIcon className="size-4" />
@@ -134,7 +134,7 @@ export function HomeNotificationsPanel(props: Props) {
       {/* 7 つを横スクロールにすると後ろが見切れて気づけないので、1 行に全部収める */}
       <div
         role="tablist"
-        aria-label={t("通知の種類", "Notification type")}
+        aria-label={t`通知の種類`}
         className="grid shrink-0 grid-cols-7 gap-0.5 border-b px-1.5 pb-2"
       >
         {tabs.map((item) => {
@@ -177,10 +177,7 @@ export function HomeNotificationsPanel(props: Props) {
           >
             <ShieldAlertIcon className="size-5 shrink-0 text-orange-600 dark:text-orange-400" />
             <span className="min-w-0 flex-1 font-medium text-sm">
-              {t(
-                `運営からのお知らせが ${props.unread.moderation} 件あります`,
-                `${props.unread.moderation} notices from the Aipictors team`,
-              )}
+              {t`運営からのお知らせが ${props.unread.moderation} 件あります`}
             </span>
             <ChevronRightIcon className="size-4 shrink-0 text-muted-foreground" />
           </Link>
@@ -204,7 +201,7 @@ export function HomeNotificationsPanel(props: Props) {
         onClick={props.onClose}
         className="flex shrink-0 items-center justify-center gap-1 border-t py-2.5 font-medium text-muted-foreground text-xs transition-colors hover:bg-muted hover:text-foreground"
       >
-        {t("通知の履歴をすべて見る", "See all notification history")}
+        {t`通知の履歴をすべて見る`}
         <ChevronRightIcon className="size-3.5" />
       </Link>
     </div>

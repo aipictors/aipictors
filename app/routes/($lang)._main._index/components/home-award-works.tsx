@@ -1,3 +1,4 @@
+import { useLingui } from "@lingui/react/macro"
 import { type FragmentOf, graphql } from "gql.tada"
 import { CroppedWorkSquare } from "~/components/cropped-work-square"
 import { Avatar, AvatarFallback, AvatarImage } from "~/components/ui/avatar"
@@ -17,12 +18,11 @@ type Props = {
  */
 export function HomeAwardWorksSection(props: Props) {
   const t = useTranslation()
+  const { t: tl } = useLingui()
 
   return (
     <div className="flex flex-col space-y-4">
-      <h2 className="font-bold text-xl">
-        {t("前日ランキング", "Yesterday's ranking")}
-      </h2>
+      <h2 className="font-bold text-xl">{tl`前日ランキング`}</h2>
       {props.works.map(
         (work, index) =>
           work && (

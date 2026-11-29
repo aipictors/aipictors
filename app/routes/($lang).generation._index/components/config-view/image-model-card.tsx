@@ -1,6 +1,6 @@
+import { useLingui } from "@lingui/react/macro"
 import { CoinIcon } from "~/components/coin-icon"
 import { Badge } from "~/components/ui/badge"
-import { useTranslation } from "~/hooks/use-translation"
 import {
   isMossCoinModel,
   mossImageGenerationCoinMultiplier,
@@ -18,7 +18,7 @@ type Props = {
 }
 
 export function ImageModelCard(props: Props) {
-  const t = useTranslation()
+  const { t } = useLingui()
 
   /**
    * v2などのバージョン情報は残した状態でモデル名のアンダーバー以降の詳細文字列を削除する
@@ -119,21 +119,19 @@ export function ImageModelCard(props: Props) {
               <Badge className="gap-1">
                 <CoinIcon className="h-4 w-4 shrink-0" />
                 <span>{coinCost}</span>
-                <span>{t("コイン", "coins")}</span>
+                <span>{t({ message: `コイン`, context: "coins" })}</span>
               </Badge>
             )}
             {props.displayName === "flux.1 schnell" && (
-              <Badge>{t("超高速生成", "super fast generation")}</Badge>
+              <Badge>{t`超高速生成`}</Badge>
             )}
-            {props.displayName === "flux.1 pro" && (
-              <Badge>{t("高速生成", "super fast generation")}</Badge>
-            )}
+            {props.displayName === "flux.1 pro" && <Badge>{t`高速生成`}</Badge>}
             {(props.displayName === "GeminiNanoBanana" ||
               props.displayName === "GeminiNanoBanana2") && (
               <Badge variant={"destructive"}>
                 {props.displayName === "GeminiNanoBanana2"
-                  ? t("STANDARD以上限定", "STANDARD or above only")
-                  : t("LITE以上限定", "LITE or above only")}
+                  ? t`STANDARD以上限定`
+                  : t`LITE以上限定`}
               </Badge>
             )}
             {props.type !== "FLUX" && <Badge>{props.type}</Badge>}
@@ -141,10 +139,12 @@ export function ImageModelCard(props: Props) {
         )}
         <div className="absolute right-2 bottom-2 left-2 z-10 flex flex-wrap gap-1">
           {props.type === "FLUX" && (
-            <Badge>{t("STANDARD以上", "super fast generation")}</Badge>
+            <Badge>
+              {t({ message: `STANDARD以上`, context: "super fast generation" })}
+            </Badge>
           )}
           {isNoQueueModel && (
-            <Badge variant={"outline"}>{t("待ち人数なし", "No queue")}</Badge>
+            <Badge variant={"outline"}>{t`待ち人数なし`}</Badge>
           )}
         </div>
       </div>
@@ -156,25 +156,19 @@ export function ImageModelCard(props: Props) {
           <p className="flex items-center gap-1 font-semibold text-sky-600 text-xs dark:text-sky-400">
             <CoinIcon className="h-4 w-4 shrink-0" />
             <span>{coinCost}</span>
-            <span>{t("コイン", "coins")}</span>
+            <span>{t({ message: `コイン`, context: "coins" })}</span>
           </p>
         )}
         <div className="mt-auto space-y-1">
           {isNoQueueModel && (
             <p className="text-muted-foreground text-xs">
-              {t(
-                "Gemini/Fluxは待ち人数なしで開始されます",
-                "Gemini/Flux starts without queue wait",
-              )}
+              {t`Gemini/Fluxは待ち人数なしで開始されます`}
             </p>
           )}
           {(props.displayName === "GeminiNanoBanana" ||
             props.displayName === "GeminiNanoBanana2") && (
             <p className="text-amber-600 text-xs dark:text-amber-400">
-              {t(
-                "Nano Banana はLite以上、Nano Banana 2 はStandard以上限定です",
-                "Nano Banana requires Lite or above, Nano Banana 2 requires Standard or above",
-              )}
+              {t`Nano Banana はLite以上、Nano Banana 2 はStandard以上限定です`}
             </p>
           )}
         </div>

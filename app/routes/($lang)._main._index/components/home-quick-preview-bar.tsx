@@ -1,3 +1,4 @@
+import { useLingui } from "@lingui/react/macro"
 import { ChevronRight, X } from "lucide-react"
 import { useEffect, useLayoutEffect, useMemo } from "react"
 import { ReleaseTagBadge } from "~/components/release-tag-badge"
@@ -53,15 +54,15 @@ const useIsomorphicLayoutEffect =
 
 /** スマホだけに出す閉じるボタン（PC はこれまでどおり） */
 function DismissButton(props: { card: HomeNoticeCard; keys: HomeNoticeKeys }) {
-  const t = useTranslation()
+  const { t } = useLingui()
   return (
     <Button
       type="button"
       variant="ghost"
       size="icon"
       className="size-6 shrink-0 rounded-full md:hidden"
-      aria-label={t("このお知らせを閉じる", "Dismiss")}
-      title={t("閉じる（新しいお知らせが来たらまた出ます）", "Dismiss")}
+      aria-label={t`このお知らせを閉じる`}
+      title={t`閉じる（新しいお知らせが来たらまた出ます）`}
       onClick={() => saveDismissedNoticeCard(props.keys, props.card)}
     >
       <X className="h-3.5 w-3.5" />
@@ -71,6 +72,7 @@ function DismissButton(props: { card: HomeNoticeCard; keys: HomeNoticeKeys }) {
 
 export function HomeQuickPreviewBar(props: Props) {
   const t = useTranslation()
+  const { t: tl } = useLingui()
   const { currentIndex } = useRotatingHomeEvents(props.events, {
     fadeMs: 0,
     startAfterInteraction: true,
@@ -131,9 +133,7 @@ export function HomeQuickPreviewBar(props: Props) {
       >
         <div className="flex items-center justify-between gap-2">
           <div className="min-w-0">
-            <h2 className="font-semibold text-xs">
-              {t("開催イベント", "Current events")}
-            </h2>
+            <h2 className="font-semibold text-xs">{tl`開催イベント`}</h2>
           </div>
           <Button
             asChild
@@ -143,8 +143,8 @@ export function HomeQuickPreviewBar(props: Props) {
           >
             <Link
               to="/events"
-              aria-label={t("イベント一覧へ", "Go to events")}
-              title={t("イベント一覧へ", "Go to events")}
+              aria-label={tl`イベント一覧へ`}
+              title={tl`イベント一覧へ`}
             >
               <ChevronRight className="h-3.5 w-3.5" />
             </Link>
@@ -165,9 +165,7 @@ export function HomeQuickPreviewBar(props: Props) {
               {/* スマホでは題名だけにして（期間・主催者は省く）、作品が早く見えるようにする */}
               <div className="flex items-center gap-1.5 overflow-hidden">
                 <Badge className="shrink-0 px-1.5 py-0 text-[10px]">
-                  {firstEvent.status === "ONGOING"
-                    ? t("開催中", "Ongoing")
-                    : t("予定", "Upcoming")}
+                  {firstEvent.status === "ONGOING" ? tl`開催中` : tl`予定`}
                 </Badge>
                 <span className="line-clamp-1 min-w-0 flex-1 text-sm">
                   {t.text(firstEvent.title) || "See the event"}
@@ -177,7 +175,7 @@ export function HomeQuickPreviewBar(props: Props) {
                 {formatEventDate(firstEvent.startAt)} -{" "}
                 {formatEventDate(firstEvent.endAt)}
                 {firstEvent.tags[0] && t.text(firstEvent.tags[0])
-                  ? `${t(" ・ ", " · ")}#${t.text(firstEvent.tags[0])}`
+                  ? `${tl` ・ `}#${t.text(firstEvent.tags[0])}`
                   : ""}
               </div>
               <div className="mt-0.5 hidden items-center gap-1.5 text-[11px] text-muted-foreground md:flex">
@@ -200,7 +198,7 @@ export function HomeQuickPreviewBar(props: Props) {
           </div>
         ) : (
           <div className="mt-1.5 px-1 py-0.5 text-muted-foreground text-xs">
-            {t("表示できるイベントはありません", "There are no events to show")}
+            {tl`表示できるイベントはありません`}
           </div>
         )}
       </div>
@@ -211,9 +209,7 @@ export function HomeQuickPreviewBar(props: Props) {
       >
         <div className="flex items-center justify-between gap-2">
           <div className="min-w-0">
-            <h2 className="font-semibold text-xs">
-              {t("サイトのお知らせ", "Site announcements")}
-            </h2>
+            <h2 className="font-semibold text-xs">{tl`サイトのお知らせ`}</h2>
           </div>
           <Button
             asChild
@@ -223,8 +219,8 @@ export function HomeQuickPreviewBar(props: Props) {
           >
             <Link
               to="/releases"
-              aria-label={t("お知らせ一覧へ", "Go to announcements")}
-              title={t("お知らせ一覧へ", "Go to announcements")}
+              aria-label={tl`お知らせ一覧へ`}
+              title={tl`お知らせ一覧へ`}
             >
               <ChevronRight className="h-3.5 w-3.5" />
             </Link>
@@ -259,10 +255,7 @@ export function HomeQuickPreviewBar(props: Props) {
           </div>
         ) : (
           <div className="mt-1.5 px-1 py-0.5 text-muted-foreground text-xs">
-            {t(
-              "表示できるお知らせはありません",
-              "There are no announcements to show",
-            )}
+            {tl`表示できるお知らせはありません`}
           </div>
         )}
       </div>

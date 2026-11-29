@@ -1,3 +1,4 @@
+import { useLingui } from "@lingui/react/macro"
 import { type FragmentOf, graphql } from "gql.tada"
 import {
   ArrowDownToLine,
@@ -19,7 +20,6 @@ import { Button } from "~/components/ui/button"
 import { ScrollArea } from "~/components/ui/scroll-area"
 import { Separator } from "~/components/ui/separator"
 import { Skeleton } from "~/components/ui/skeleton"
-import { useTranslation } from "~/hooks/use-translation"
 import { cn } from "~/lib/utils"
 import { CopyButton } from "~/routes/($lang).generation._index/components/copy-button"
 import { GenerationImageDialogButton } from "~/routes/($lang).generation._index/components/generation-image-dialog-button"
@@ -75,7 +75,7 @@ type Props = {
  */
 export function GenerationTaskSheetViewContent(props: Props) {
   const context = useGenerationContext()
-  const t = useTranslation()
+  const { t } = useLingui()
 
   const originalImageUrl = props.task.imageUrl ?? ""
   const originalThumbnailUrl = props.task.thumbnailUrl ?? ""
@@ -275,9 +275,7 @@ export function GenerationTaskSheetViewContent(props: Props) {
                 </ErrorBoundary>
               ) : (
                 <>
-                  <p className="text-center">
-                    {t("予約生成中", "Generating...")}
-                  </p>
+                  <p className="text-center">{t`予約生成中`}</p>
                   <div className="relative bg-gray-100 p-8 dark:bg-gray-900">
                     <Skeleton
                       className={"m-auto h-[400px] w-[400px] rounded-xl"}
@@ -304,15 +302,15 @@ export function GenerationTaskSheetViewContent(props: Props) {
                 <GenerationMenuButton
                   title={
                     props.rating > 0
-                      ? t("お気に入りから外す", "Remove from favorites")
-                      : t("お気に入りに追加", "Add to favorites")
+                      ? t`お気に入りから外す`
+                      : t`お気に入りに追加`
                   }
                   onClick={() => {
                     const rating = props.rating > 0 ? 0 : 1
                     props.setRating(rating)
                     props.onChangeRating(props.task.nanoid ?? "", rating)
                   }}
-                  text={t("お気に入り", "Favorite")}
+                  text={t`お気に入り`}
                   icon={StarIcon}
                   isLoading={props.isRatingLoading}
                   className={props.rating > 0 ? "text-yellow-500" : undefined}
@@ -320,12 +318,9 @@ export function GenerationTaskSheetViewContent(props: Props) {
                 <GenerationTaskPostConfirmDialog onPost={props.onPost} />
                 {props.onReroll && (
                   <GenerationMenuButton
-                    title={t(
-                      "同じ設定で Seed だけ変えて再生成します",
-                      "Generate again with the same settings and a new seed",
-                    )}
+                    title={t`同じ設定で Seed だけ変えて再生成します`}
                     onClick={props.onReroll}
-                    text={t("再生成", "Re-roll")}
+                    text={t`再生成`}
                     icon={RotateCw}
                   />
                 )}
@@ -342,12 +337,9 @@ export function GenerationTaskSheetViewContent(props: Props) {
                   }
                 >
                   <GenerationMenuButton
-                    title={t(
-                      "生成設定を再利用する",
-                      "Reuse generation parameters",
-                    )}
+                    title={t`生成設定を再利用する`}
                     onClick={() => {}}
-                    text={t("設定を再利用", "Reuse parameters")}
+                    text={t`設定を再利用`}
                     icon={ArrowUpRightSquare}
                   />
                 </GenerationReferenceDialog>
@@ -359,16 +351,16 @@ export function GenerationTaskSheetViewContent(props: Props) {
                   isDeletedLoading={props.isDeletedLoading}
                 />
                 <GenerationMenuButton
-                  title={t("生成情報をコピーする", "Copy generation info")}
+                  title={t`生成情報をコピーする`}
                   onClick={() =>
                     props.copyGeneration(props.GenerationParameters)
                   }
-                  text={t("コピー", "Copy")}
+                  text={t`コピー`}
                   icon={ClipboardCopy}
                 />
                 {props.task?.imageUrl && (
                   <GenerationMenuButton
-                    title={t("画像を保存する", "Save image")}
+                    title={t`画像を保存する`}
                     onClick={() =>
                       userToken &&
                       props.saveGenerationImage(
@@ -376,14 +368,14 @@ export function GenerationTaskSheetViewContent(props: Props) {
                         props.task.imageUrl ?? "",
                       )
                     }
-                    text={t("保存", "Save")}
+                    text={t`保存`}
                     icon={ArrowDownToLine}
                   />
                 )}
                 <GenerationMenuButton
-                  title={t("保護する", "Protect image")}
+                  title={t`保護する`}
                   onClick={() => props.toggleProtectedImage(props.task.id)}
-                  text={t("保護", "Protect")}
+                  text={t`保護`}
                   icon={
                     props.isProtected ? LockKeyholeIcon : LockKeyholeOpenIcon
                   }
@@ -397,7 +389,7 @@ export function GenerationTaskSheetViewContent(props: Props) {
                 <StarRating
                   // 星は 5 つを 1 行に保つ（AI修正の説明と並ぶと 3・2 に折り返されていた）
                   className="flex shrink-0"
-                  title={t("お気に入りの星で評価する", "Rate with stars")}
+                  title={t`お気に入りの星で評価する`}
                   value={props.rating}
                   onChange={(value) => {
                     props.setRating(value)
@@ -407,20 +399,14 @@ export function GenerationTaskSheetViewContent(props: Props) {
                 />
                 <div className="ml-auto flex flex-col items-end gap-1">
                   <GenerationMenuButton
-                    title={t(
-                      "AIで画像を修正(50コイン消費)する",
-                      "Modify image with AI",
-                    )}
+                    title={t`AIで画像を修正(50コイン消費)する`}
                     onClick={props.onInPaint}
-                    text={t("AI修正", "AI Modify")}
+                    text={t`AI修正`}
                     icon={PenIcon}
                   />
                   {/* 手や指の崩れなど、部分的に直す機能があることが伝わっていなかった（ご利用アンケート） */}
                   <p className="text-right text-muted-foreground text-xs">
-                    {t(
-                      "手や指など、気になるところだけ描き直せます",
-                      "Redraw just the part you want, like hands",
-                    )}
+                    {t`手や指など、気になるところだけ描き直せます`}
                   </p>
                 </div>
               </div>
@@ -431,13 +417,13 @@ export function GenerationTaskSheetViewContent(props: Props) {
           )}
           <div className="flex gap-x-2">
             <div className="basis-1/3 space-y-1">
-              <p className="font-bold">{t("Size", "Size")}</p>
+              <p className="font-bold">{t`Size`}</p>
               <p>
                 {width}x{height}
               </p>
             </div>
             <div className="basis-1/3 space-y-1">
-              <p className="font-bold">{t("Model", "Model")}</p>
+              <p className="font-bold">{t`Model`}</p>
               <p>{extractStringBeforeComma(props.task.model?.name)}</p>
             </div>
           </div>
@@ -445,7 +431,7 @@ export function GenerationTaskSheetViewContent(props: Props) {
             <Separator />
           </div>
           <div className="space-y-2">
-            <p className="font-bold">{t("prompt", "Prompt")}</p>
+            <p className="font-bold">{t`prompt`}</p>
             <AutoResizeTextarea
               disabled={true}
               className="max-h-24 w-[100%] overflow-y-auto rounded-md border p-2 text-sm disabled:opacity-100"
@@ -460,7 +446,7 @@ export function GenerationTaskSheetViewContent(props: Props) {
           {props.task.promptsText && (
             <>
               <div className="space-y-2">
-                <p className="font-bold">{t("元の文章", "Original Text")}</p>
+                <p className="font-bold">{t`元の文章`}</p>
                 <AutoResizeTextarea
                   disabled={true}
                   className="max-h-24 w-[100%] overflow-y-auto rounded-md border p-2 text-sm disabled:opacity-100"
@@ -475,9 +461,7 @@ export function GenerationTaskSheetViewContent(props: Props) {
             </>
           )}
           <div className="space-y-2">
-            <p className="font-bold">
-              {t("NegativePrompt", "Negative Prompt")}
-            </p>
+            <p className="font-bold">{t`NegativePrompt`}</p>
             <AutoResizeTextarea
               disabled={true}
               className="max-h-24 w-[100%] overflow-y-auto rounded-md border p-2 text-sm disabled:opacity-100"
@@ -492,15 +476,15 @@ export function GenerationTaskSheetViewContent(props: Props) {
           </div>
           <div className="mb-1 flex space-x-4">
             <div className="w-full space-y-1">
-              <p className="font-bold">{t("Scale", "Scale")}</p>
+              <p className="font-bold">{t`Scale`}</p>
               <p>{props.task.scale}</p>
             </div>
             <div className="w-full space-y-1">
-              <p className="font-bold">{t("Steps", "Steps")}</p>
+              <p className="font-bold">{t`Steps`}</p>
               <p>{props.task.steps}</p>
             </div>
             <div className="w-full space-y-1">
-              <p className="font-bold">{t("Sampler", "Sampler")}</p>
+              <p className="font-bold">{t`Sampler`}</p>
               <p>{props.task.sampler}</p>
             </div>
           </div>
@@ -509,11 +493,11 @@ export function GenerationTaskSheetViewContent(props: Props) {
           </div>
           <div className="flex space-x-4">
             <div className="w-full space-y-1">
-              <p className="font-bold">{t("ClipSkip", "ClipSkip")}</p>
+              <p className="font-bold">{t`ClipSkip`}</p>
               <p>{props.task.clipSkip}</p>
             </div>
             <div className="w-full space-y-1">
-              <p className="font-bold">{t("Vae", "VAE")}</p>
+              <p className="font-bold">{t`Vae`}</p>
               <p>
                 {props.task.vae
                   ?.replace(".ckpt", "")
@@ -521,7 +505,7 @@ export function GenerationTaskSheetViewContent(props: Props) {
               </p>
             </div>
             <div className="w-full space-y-1">
-              <p className="font-bold">{t("Seed", "Seed")}</p>
+              <p className="font-bold">{t`Seed`}</p>
               <p>{props.task.seed}</p>
             </div>
           </div>
@@ -533,13 +517,13 @@ export function GenerationTaskSheetViewContent(props: Props) {
               <div className="flex space-x-4">
                 {props.task.controlNetModule && (
                   <div className="w-full space-y-1">
-                    <p className="font-bold">{t("Module", "Module")}</p>
+                    <p className="font-bold">{t`Module`}</p>
                     <p>{props.task.controlNetModule}</p>
                   </div>
                 )}
                 {props.task.controlNetWeight && (
                   <div className="w-full space-y-1">
-                    <p className="font-bold">{t("Weight", "Weight")}</p>
+                    <p className="font-bold">{t`Weight`}</p>
                     <p>{props.task.controlNetWeight}</p>
                   </div>
                 )}
@@ -552,7 +536,7 @@ export function GenerationTaskSheetViewContent(props: Props) {
           </div>
           {props.task.completedAt && (
             <div className="w-full space-y-1">
-              <p className="font-bold">{t("生成日時", "Generation Date")}</p>
+              <p className="font-bold">{t`生成日時`}</p>
               <p>{toDateTimeText(props.task.completedAt)}</p>
             </div>
           )}

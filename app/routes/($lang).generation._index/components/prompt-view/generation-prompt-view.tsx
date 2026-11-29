@@ -1,10 +1,10 @@
+import { useLingui } from "@lingui/react/macro"
 import { BookTextIcon, RotateCcwIcon } from "lucide-react"
 import { useBoolean } from "usehooks-ts"
 import { AutoResizeTextarea } from "~/components/auto-resize-textarea"
 import { Button } from "~/components/ui/button"
 import { Dialog, DialogTrigger } from "~/components/ui/dialog"
 import { Textarea } from "~/components/ui/textarea"
-import { useTranslation } from "~/hooks/use-translation"
 import { GenerationViewCard } from "~/routes/($lang).generation._index/components/generation-view-card"
 import { PromptCategoriesDialogContent } from "~/routes/($lang).generation._index/components/prompt-view/prompt-categories-dialog-content"
 import { PromptTagTextarea } from "~/routes/($lang).generation._index/components/prompt-view/prompt-tag-textarea"
@@ -42,13 +42,13 @@ export function GenerationPromptView() {
 
   const { value, setTrue, setFalse } = useBoolean()
 
-  const t = useTranslation()
+  const { t } = useLingui()
 
   const resetAction = (
     <Button
       size={"icon"}
       variant={"ghost"}
-      title={t("プロンプトをクリア", "Clear prompt")}
+      title={t`プロンプトをクリア`}
       onClick={() => {
         context.updatePrompt("")
       }}
@@ -63,7 +63,7 @@ export function GenerationPromptView() {
         <div>
           <div className="block">
             <Button
-              aria-label={t("プロンプトの一覧", "Prompt list")}
+              aria-label={t`プロンプトの一覧`}
               size={"icon"}
               variant={"ghost"}
               onClick={setTrue}
@@ -93,21 +93,15 @@ export function GenerationPromptView() {
           }}
         >
           <GenerationViewCard
-            title={t("プロンプト", "Prompts")}
-            tooltip={t(
-              "生成したいイラストの要素をキーワードから選んでください。",
-              "Select the elements you want to generate from the keywords",
-            )}
+            title={t({ message: `プロンプト`, context: "Prompts" })}
+            tooltip={t`生成したいイラストの要素をキーワードから選んでください。`}
             action={cardAction}
           >
             <div className="relative flex h-full flex-col gap-y-2 pb-1 md:px-4 md:pb-4">
               <div className="hidden h-full md:block [&>div]:h-full">
                 <PromptTagTextarea
                   className="h-full min-h-48 resize-none font-mono md:min-h-16"
-                  placeholder={t(
-                    "生成したいイラストの要素をキーワードで入力してください。例: 1 girl, masterpiece",
-                    "Please enter the elements you want to generate in keywords",
-                  )}
+                  placeholder={t`生成したいイラストの要素をキーワードで入力してください。例: 1 girl, masterpiece`}
                   value={context.config.promptText}
                   onValueChange={context.updatePrompt}
                   onBlur={() => {
@@ -118,10 +112,7 @@ export function GenerationPromptView() {
               </div>
               <AutoResizeTextarea
                 className="block h-full min-h-48 resize-none font-mono md:hidden md:min-h-16"
-                placeholder={t(
-                  "生成キーワード例: 1 girl, masterpiece",
-                  "Please enter the elements you want to generate in keywords",
-                )}
+                placeholder={t`生成キーワード例: 1 girl, masterpiece`}
                 value={context.config.promptText}
                 onChange={(event) => {
                   context.updatePrompt(event.target.value)
@@ -140,7 +131,7 @@ export function GenerationPromptView() {
                   size={"sm"}
                   className="sticky bottom-0 w-full md:hidden"
                 >
-                  {t("キーワードから選ぶ", "Select from keywords")}
+                  {t`キーワードから選ぶ`}
                 </Button>
               </DialogTrigger>
 
@@ -155,20 +146,14 @@ export function GenerationPromptView() {
         </Dialog>
       ) : (
         <GenerationViewCard
-          title={t("生成内容（日本語）", "Text For Generation")}
-          tooltip={t(
-            "生成したいイラストを言葉で入力してください。文章からAIでプロンプトを自動生成します。",
-            "Please enter the illustration you want to generate in words.",
-          )}
+          title={t`生成内容（日本語）`}
+          tooltip={t`生成したいイラストを言葉で入力してください。文章からAIでプロンプトを自動生成します。`}
           action={cardAction}
         >
           <div className="relative flex h-full flex-col gap-y-2 pb-1 md:px-4 md:pb-4">
             <Textarea
               className="hidden h-full min-h-48 resize-none font-mono md:block md:min-h-16"
-              placeholder={t(
-                "生成したいイラストを言葉で入力してください。例: かわいい女の子",
-                "Please enter the illustration you want to generate in words. Example: cute girl",
-              )}
+              placeholder={t`生成したいイラストを言葉で入力してください。例: かわいい女の子`}
               value={context.config.promptText}
               onChange={(event) => {
                 context.updatePrompt(event.target.value)
@@ -180,10 +165,7 @@ export function GenerationPromptView() {
             />
             <AutoResizeTextarea
               className="block h-full min-h-48 resize-none font-mono md:hidden md:min-h-16"
-              placeholder={t(
-                "生成キーワード例: 1 女の子, 名作",
-                "Please input words you want to generate",
-              )}
+              placeholder={t`生成キーワード例: 1 女の子, 名作`}
               value={context.config.promptText}
               onChange={(event) => {
                 context.updatePrompt(event.target.value)

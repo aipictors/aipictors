@@ -1,5 +1,5 @@
+import { useLingui } from "@lingui/react/macro"
 import { ChevronRightIcon, SparklesIcon, TrophyIcon } from "lucide-react"
-import { useTranslation } from "~/hooks/use-translation"
 import { Link } from "~/lib/app/locale-router"
 import { trackGrowthEvent } from "~/utils/track-growth-event"
 
@@ -11,11 +11,11 @@ export function HomeQuickLinks(props: {
   /** R18 のトップ（ランキングを /r に） */
   isSensitive?: boolean
 }) {
-  const t = useTranslation()
+  const { t } = useLingui()
 
   return (
     <nav
-      aria-label={t("ランキングとプラン", "Ranking and plans")}
+      aria-label={t`ランキングとプラン`}
       className="grid grid-cols-2 gap-2.5"
     >
       <Link
@@ -24,7 +24,7 @@ export function HomeQuickLinks(props: {
       >
         <TrophyIcon className="size-5 shrink-0 text-amber-500" />
         <span className="min-w-0 flex-1 truncate">
-          {t("ランキング", "Ranking")}
+          {t({ message: `ランキング`, context: "Ranking" })}
         </span>
         <ChevronRightIcon className="size-4 shrink-0 text-muted-foreground" />
       </Link>
@@ -34,7 +34,9 @@ export function HomeQuickLinks(props: {
         className="flex h-[52px] items-center gap-2 rounded-2xl bg-violet-500/10 px-3.5 font-extrabold text-sm transition-transform active:scale-[0.97] motion-reduce:transition-none dark:bg-violet-500/20"
       >
         <SparklesIcon className="size-5 shrink-0 text-violet-500" />
-        <span className="min-w-0 flex-1 truncate">{t("プラン", "Plans")}</span>
+        <span className="min-w-0 flex-1 truncate">
+          {t({ message: `プラン`, context: "Plans" })}
+        </span>
         <ChevronRightIcon className="size-4 shrink-0 text-muted-foreground" />
       </Link>
       {!props.isSensitive && (
@@ -60,13 +62,13 @@ export function HomeQuickLinks(props: {
           </span>
           <span className="relative ml-auto flex min-w-0 flex-col items-end pr-3.5 pl-2 text-right text-white">
             <span className="font-black text-sm drop-shadow md:text-base">
-              {t("スペシャル枠ガチャ", "Special Frame Gacha")}
+              {t({
+                message: `スペシャル枠ガチャ`,
+                context: "Special Frame Gacha",
+              })}
             </span>
             <span className="font-bold text-[11px] text-amber-200 md:text-xs">
-              {t(
-                "毎日 1 回目はお得・10 連は SR 以上確定",
-                "Daily first pull deal",
-              )}
+              {t`毎日 1 回目はお得・10 連は SR 以上確定`}
             </span>
           </span>
           <ChevronRightIcon className="relative mr-2 size-4 shrink-0 text-white/80" />

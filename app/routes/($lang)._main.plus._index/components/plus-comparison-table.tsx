@@ -1,3 +1,4 @@
+import { useLingui } from "@lingui/react/macro"
 import { CheckIcon, ChevronDownIcon, MinusIcon } from "lucide-react"
 import { useState } from "react"
 import { useTranslation } from "~/hooks/use-translation"
@@ -29,6 +30,7 @@ const MOBILE_ROWS = 10
  */
 export function PlusComparisonTable() {
   const t = useTranslation()
+  const { t: tl } = useLingui()
   const specs = PLAN_KEYS.map((plan) => getPlanSpec(plan))
   // スマホでは 4 プランを横に並べると読めないので、無料と選んだプランの 2 つを並べる
   const [mobilePlan, setMobilePlan] = useState<PlanKey>("STANDARD")
@@ -38,7 +40,7 @@ export function PlusComparisonTable() {
 
   const rows: Row[] = [
     {
-      label: t("月額（税込）", "Monthly price"),
+      label: tl({ message: `月額（税込）`, context: "Monthly price" }),
       value: (spec) =>
         spec.price > 0
           ? t(
@@ -48,58 +50,56 @@ export function PlusComparisonTable() {
           : `¥${toMoneyNumberText(spec.price)}`,
     },
     {
-      label: t("年払い（1か月あたり）", "Yearly (per month)"),
+      label: tl`年払い（1か月あたり）`,
       value: (spec) =>
         spec.yearlyPrice > 0
-          ? t(
-              `¥${toMoneyNumberText(Math.round(spec.yearlyPrice / 12))}（年¥${toMoneyNumberText(spec.yearlyPrice)}）`,
-              `¥${toMoneyNumberText(Math.round(spec.yearlyPrice / 12))} (¥${toMoneyNumberText(spec.yearlyPrice)}/yr)`,
-            )
+          ? tl`¥${toMoneyNumberText(Math.round(spec.yearlyPrice / 12))}（年¥${toMoneyNumberText(spec.yearlyPrice)}）`
           : "—",
     },
     {
-      label: t("生成画像の保存期間", "How long your images are kept"),
+      label: tl`生成画像の保存期間`,
       value: (spec) =>
         ({
-          FREE: t("3か月", "3 months"),
-          LITE: t("6か月", "6 months"),
-          STANDARD: t("1年", "1 year"),
-          PREMIUM: t("2年", "2 years"),
+          FREE: tl`3か月`,
+          LITE: tl`6か月`,
+          STANDARD: tl`1年`,
+          PREMIUM: tl`2年`,
         })[spec.plan],
     },
     {
-      label: t("生成の順番", "Place in the queue"),
+      label: tl`生成の順番`,
       value: (spec) =>
         ({
-          normal: t("通常", "Standard queue"),
-          ahead: t("無料より先", "Ahead of free"),
-          first: t("最優先", "First"),
+          normal: tl({ message: `通常`, context: "Standard queue" }),
+          ahead: tl`無料より先`,
+          first: tl`最優先`,
         })[spec.queueOrder],
     },
     {
-      label: t("1回の生成枚数", "Images per click"),
-      value: (spec) =>
-        t(`${spec.imagesPerRequest}枚`, `${spec.imagesPerRequest}`),
+      label: tl`1回の生成枚数`,
+      value: (spec) => tl`${spec.imagesPerRequest}枚`,
     },
     {
-      label: t("毎日のフリーコイン", "Daily free coins"),
+      label: tl`毎日のフリーコイン`,
       value: (spec) => toMoneyNumberText(spec.dailyFreeCoins),
     },
     {
-      label: t("1日の生成（通常生成）", "Images per day"),
-      value: (spec) => t(`${spec.dailyImages}枚`, `${spec.dailyImages}`),
+      label: tl`1日の生成（通常生成）`,
+      value: (spec) => tl`${spec.dailyImages}枚`,
     },
     {
-      label: t("同時に生成できる数", "Generations running at once"),
-      value: (spec) =>
-        t(`${spec.concurrentTasks}件`, `${spec.concurrentTasks}`),
+      label: tl({
+        message: `同時に生成できる数`,
+        context: "Generations running at once",
+      }),
+      value: (spec) => tl`${spec.concurrentTasks}件`,
     },
     {
-      label: t("高解像度（1回1枚）", "High resolution (1 per click)"),
+      label: tl`高解像度（1回1枚）`,
       value: () => true,
     },
     {
-      label: t("画像から生成（1回1枚）", "Image-to-image (1 per click)"),
+      label: tl`画像から生成（1回1枚）`,
       value: (spec) => spec.imageToImage,
     },
     {
@@ -111,91 +111,70 @@ export function PlusComparisonTable() {
       value: (spec) => spec.nanoBanana2,
     },
     {
-      label: t(
-        "Gemini をフリーコインで作れる枚数（週）",
-        "Gemini images on free coins, per week",
-      ),
+      label: tl`Gemini をフリーコインで作れる枚数（週）`,
       value: (spec) =>
-        spec.geminiWeeklyImages > 0
-          ? t(`${spec.geminiWeeklyImages}枚`, `${spec.geminiWeeklyImages}`)
-          : false,
+        spec.geminiWeeklyImages > 0 ? tl`${spec.geminiWeeklyImages}枚` : false,
     },
     {
-      label: t("高速生成モード", "Fast mode"),
+      label: tl`高速生成モード`,
       value: (spec) => spec.fastMode,
     },
     {
-      label: t("予約生成", "Scheduled generation"),
+      label: tl`予約生成`,
       value: (spec) => spec.reservation,
     },
     {
-      label: t("LoRAモデル", "LoRA models"),
-      value: (spec) => t(`${spec.loraModels}個`, `${spec.loraModels}`),
+      label: tl`LoRAモデル`,
+      value: (spec) => tl`${spec.loraModels}個`,
     },
     {
-      label: t("お気に入り履歴", "Saved favorites in history"),
+      label: tl`お気に入り履歴`,
       value: (spec) =>
-        spec.favoriteHistories === 0
-          ? false
-          : t(`${spec.favoriteHistories}件`, `${spec.favoriteHistories}`),
+        spec.favoriteHistories === 0 ? false : tl`${spec.favoriteHistories}件`,
     },
     {
-      label: t("モデル登録（みんなのモデル）", "Your own model uploads"),
-      value: (spec) =>
-        t(`毎月${spec.modelSlots}GBまで`, `${spec.modelSlots}GB / month`),
+      label: tl`モデル登録（みんなのモデル）`,
+      value: (spec) => tl`毎月${spec.modelSlots}GBまで`,
     },
     {
-      label: t("広告の非表示", "No ads"),
+      label: tl({ message: `広告の非表示`, context: "No ads" }),
       value: (spec) => spec.noAdvertisement,
     },
     {
-      label: t("宣伝作品（広告枠）", "Promote your work on the home page"),
+      label: tl`宣伝作品（広告枠）`,
       href: "/promotion",
       value: (spec) =>
         spec.plan === "STANDARD" || spec.plan === "PREMIUM"
-          ? t("週1作品・ホームに7日間", "1 a week, shown for 7 days")
+          ? tl`週1作品・ホームに7日間`
           : false,
     },
     {
-      label: t("認証マーク", "Verified badge"),
+      label: tl`認証マーク`,
       value: (spec) => spec.badge,
     },
     {
-      label: t("限定アイコン枠", "Exclusive avatar frames"),
+      label: tl`限定アイコン枠`,
       value: (spec) =>
-        spec.avatarFrames > 0
-          ? t(`${spec.avatarFrames}種`, `${spec.avatarFrames}`)
-          : false,
+        spec.avatarFrames > 0 ? tl`${spec.avatarFrames}種` : false,
     },
     {
-      label: t(
-        "動画投稿（1本 / 1日合計）",
-        "Video uploads (per video / per day)",
-      ),
+      label: tl`動画投稿（1本 / 1日合計）`,
       value: (spec) =>
-        t(
-          `${spec.video.maxDurationSeconds}秒 / ${spec.video.dailyTotalDurationSeconds}秒`,
-          `${spec.video.maxDurationSeconds}s / ${spec.video.dailyTotalDurationSeconds}s`,
-        ),
+        tl`${spec.video.maxDurationSeconds}秒 / ${spec.video.dailyTotalDurationSeconds}秒`,
     },
   ]
 
   return (
     <section className="space-y-4">
       <div className="space-y-1">
-        <h2 className="font-bold text-xl md:text-2xl">
-          {t("プランの比較", "Compare plans")}
-        </h2>
+        <h2 className="font-bold text-xl md:text-2xl">{tl`プランの比較`}</h2>
         <p className="text-muted-foreground text-sm">
-          {t(
-            "無料でも生成できます。プランに加入すると、生成できる枚数と使える機能が増えます。",
-            "Free is enough to get started. Plans give you more images and more tools.",
-          )}
+          {tl`無料でも生成できます。プランに加入すると、生成できる枚数と使える機能が増えます。`}
         </p>
       </div>
       <div
         role="radiogroup"
-        aria-label={t("無料と比べるプラン", "Plan to compare with Free")}
+        aria-label={tl`無料と比べるプラン`}
         className="flex rounded-full border bg-muted/60 p-1 md:hidden"
       >
         {specs
@@ -223,7 +202,7 @@ export function PlusComparisonTable() {
           <thead>
             <tr className="border-b bg-muted/50">
               <th className="sticky left-0 z-10 w-[44%] bg-muted px-3 py-3 text-left font-medium text-muted-foreground text-xs md:w-auto">
-                {t("項目", "Feature")}
+                {tl({ message: `項目`, context: "Feature" })}
               </th>
               {specs.map((spec) => (
                 <th
@@ -281,12 +260,12 @@ export function PlusComparisonTable() {
                       {value === true ? (
                         <CheckIcon
                           className="mx-auto size-4 text-violet-500"
-                          aria-label={t("あり", "Yes")}
+                          aria-label={tl`あり`}
                         />
                       ) : value === false ? (
                         <MinusIcon
                           className="mx-auto size-4 text-muted-foreground/50"
-                          aria-label={t("なし", "No")}
+                          aria-label={tl`なし`}
                         />
                       ) : (
                         <span
@@ -311,10 +290,7 @@ export function PlusComparisonTable() {
           onClick={() => setIsAllRowsOpen(true)}
           className="flex h-11 w-full items-center justify-center gap-1 rounded-xl border text-muted-foreground text-sm hover:text-foreground md:hidden"
         >
-          {t(
-            `すべての項目を見る（全${rows.length}項目）`,
-            `Compare all ${rows.length} features`,
-          )}
+          {tl`すべての項目を見る（全${rows.length}項目）`}
           <ChevronDownIcon className="size-4" />
         </button>
       )}

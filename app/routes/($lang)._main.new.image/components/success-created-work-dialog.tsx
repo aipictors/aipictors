@@ -1,3 +1,4 @@
+import { useLingui } from "@lingui/react/macro"
 import {
   CheckIcon,
   ExternalLinkIcon,
@@ -13,7 +14,6 @@ import {
   DialogTitle,
 } from "~/components/ui/dialog"
 import { WorkAutoModerationPostNotice } from "~/components/work/work-auto-moderation"
-import { useTranslation } from "~/hooks/use-translation"
 import type { IntrospectionEnum } from "~/lib/introspection-enum"
 import { isPlainLeftClick } from "~/lib/is-plain-left-click"
 import { cn } from "~/lib/utils"
@@ -41,7 +41,7 @@ type Props = {
 }
 
 export function SuccessCreatedWorkDialog(props: Props) {
-  const t = useTranslation()
+  const { t } = useLingui()
 
   /** 作品ページへ移る途中（押したらすぐ閉じて、反応が無いように見せない） */
   const [isLeaving, setIsLeaving] = useState(false)
@@ -144,10 +144,7 @@ export function SuccessCreatedWorkDialog(props: Props) {
     return reservedDate > now
   }
 
-  const shareText = t(
-    `AIイラスト投稿サイトAipictorsに投稿された作品\n「${props.title}」\n\n${props.description}`,
-    `Work posted on AI Illustration Posting Site Aipictors\n"${props.title}"\n\n${props.description}`,
-  )
+  const shareText = t`AIイラスト投稿サイトAipictorsに投稿された作品\n「${props.title}」\n\n${props.description}`
 
   return (
     <>
@@ -168,7 +165,7 @@ export function SuccessCreatedWorkDialog(props: Props) {
             <div className="relative mx-auto w-fit">
               <a
                 href={link()}
-                aria-label={t("作品を見る", "View work")}
+                aria-label={t`作品を見る`}
                 className="block rounded-2xl"
                 onClick={(event) => {
                   // 新しいタブで開く操作はブラウザに任せる
@@ -196,9 +193,9 @@ export function SuccessCreatedWorkDialog(props: Props) {
             <DialogTitle className="font-bold text-xl">
               {props.isNew
                 ? isReserved()
-                  ? t("予約投稿しました", "Your work has been scheduled")
-                  : t("作品を投稿しました！", "Your work has been posted!")
-                : t("作品が更新されました", "The work has been updated")}
+                  ? t`予約投稿しました`
+                  : t`作品を投稿しました！`
+                : t`作品が更新されました`}
             </DialogTitle>
             <DialogDescription className="line-clamp-1 text-muted-foreground text-sm">
               {props.title}
@@ -210,19 +207,10 @@ export function SuccessCreatedWorkDialog(props: Props) {
                 <ShieldCheckIcon className="mt-0.5 size-4 shrink-0 text-emerald-600" />
                 <p>
                   {props.isRatingChangedToR18 &&
-                    t(
-                      "モザイクが必要な部分が写っていたため、年齢種別を「R-18」にして投稿しました。",
-                      "Genitals were detected, so the work was posted as R-18. ",
-                    )}
+                    t`モザイクが必要な部分が写っていたため、年齢種別を「R-18」にして投稿しました。`}
                   {props.mosaicImageCount > 0
-                    ? t(
-                        `${props.mosaicImageCount}枚に自動でモザイクをかけて投稿しました。`,
-                        `Mosaic was applied automatically to ${props.mosaicImageCount} image(s).`,
-                      )
-                    : t(
-                        "自動モザイクで確認しました（モザイクが必要な所は見つかりませんでした）。",
-                        "Checked with auto mosaic (nothing needed a mosaic).",
-                      )}
+                    ? t`${props.mosaicImageCount}枚に自動でモザイクをかけて投稿しました。`
+                    : t`自動モザイクで確認しました（モザイクが必要な所は見つかりませんでした）。`}
                 </p>
               </div>
             )}
@@ -243,19 +231,19 @@ export function SuccessCreatedWorkDialog(props: Props) {
                 }}
               >
                 <PlusIcon className="mr-1.5 size-4" />
-                {t("続けて投稿", "Post another")}
+                {t`続けて投稿`}
               </Button>
             )}
             <Button className="h-11 rounded-xl font-bold" onClick={openWork}>
               <ExternalLinkIcon className="mr-1.5 size-4" />
-              {t("作品を見る", "View work")}
+              {t`作品を見る`}
             </Button>
           </div>
           {props.showAutoModeration && props.isOpen && (
             <WorkAutoModerationPostNotice workId={props.workId} />
           )}
           <p className="text-center text-sm opacity-80">
-            {t("この作品をシェアする", "Share this work")}
+            {t`この作品をシェアする`}
           </p>
           <div className="w-full">
             <XIntent

@@ -1,3 +1,4 @@
+import { useLingui } from "@lingui/react/macro"
 import { UserRoundIcon } from "lucide-react"
 import { useContext, useEffect, useRef, useState } from "react"
 import { AuthContext } from "~/contexts/auth-context"
@@ -69,6 +70,7 @@ const ANIMATED_FILE = "plan-premium-crown"
  */
 export function PlusFrameShowcase() {
   const t = useTranslation()
+  const { t: tl } = useLingui()
   const authContext = useContext(AuthContext)
   const ref = useRef<HTMLElement>(null)
   const [isInView, setIsInView] = useState(false)
@@ -90,13 +92,10 @@ export function PlusFrameShowcase() {
     <section ref={ref} className="space-y-4">
       <div className="space-y-1">
         <h2 className="font-bold text-xl md:text-2xl">
-          {t("プラン限定のアイコン枠", "Plan-exclusive avatar frames")}
+          {tl`プラン限定のアイコン枠`}
         </h2>
         <p className="text-muted-foreground text-sm">
-          {t(
-            "プロフィールやコメントのアイコンを飾れます。上のプランほど豪華な枠が増え、下のプランの枠もすべて使えます。",
-            "Dress up your avatar on your profile and comments. Higher plans add more luxurious frames, and include every frame from the plans below.",
-          )}
+          {tl`プロフィールやコメントのアイコンを飾れます。上のプランほど豪華な枠が増え、下のプランの枠もすべて使えます。`}
         </p>
       </div>
       <div className="grid gap-3 md:grid-cols-[2fr_2fr_3fr]">
@@ -117,10 +116,7 @@ export function PlusFrameShowcase() {
                   {t(spec.name, spec.enName)}
                 </span>
                 <span className="text-muted-foreground text-xs tabular-nums">
-                  {t(
-                    `限定 ${group.frames.length}種・合わせて ${spec.avatarFrames}種`,
-                    `${group.frames.length} exclusive · ${spec.avatarFrames} in total`,
-                  )}
+                  {tl`限定 ${group.frames.length}種・合わせて ${spec.avatarFrames}種`}
                 </span>
               </p>
               <ul className="mt-2 flex justify-around gap-1">
@@ -176,14 +172,11 @@ export function PlusFrameShowcase() {
         })}
       </div>
       <p className="text-muted-foreground text-xs">
-        {t("加入後は ", "After you join, pick one in ")}
+        {tl`加入後は `}
         <Link className="underline underline-offset-2" to="/settings/profile">
-          {t("プロフィールの設定", "your profile settings")}
+          {tl`プロフィールの設定`}
         </Link>
-        {t(
-          " の「枠を選ぶ」から選べます。解約すると枠は表示されなくなります。",
-          " under “Choose a frame”. Frames stop showing if you cancel.",
-        )}
+        {tl` の「枠を選ぶ」から選べます。解約すると枠は表示されなくなります。`}
       </p>
     </section>
   )

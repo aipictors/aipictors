@@ -1,5 +1,5 @@
+import { useLingui } from "@lingui/react/macro"
 import { toast } from "sonner"
-import { useTranslation } from "~/hooks/use-translation"
 import { cn } from "~/lib/utils"
 import {
   ConfigSectionHeader,
@@ -26,7 +26,7 @@ const stylePromptCategoryNames = ["テイスト・構図"]
  * 適用は LoRA の一覧・キーワード一覧と同じ処理（上限・プロンプトへの足し引き）を使う
  */
 export function GenerationStylesSection() {
-  const t = useTranslation()
+  const { t } = useLingui()
 
   const context = useGenerationContext()
 
@@ -53,10 +53,7 @@ export function GenerationStylesSection() {
     const isSelected = selectedLoraNames.includes(model.name)
     if (!isSelected && context.promptLoraModels.length >= max) {
       toast(
-        t(
-          `LoRA は ${max} 個まで使えます。どれかを外してから追加してください`,
-          `You can use up to ${max} LoRAs. Remove one first.`,
-        ),
+        t`LoRA は ${max} 個まで使えます。どれかを外してから追加してください`,
       )
       return
     }
@@ -73,11 +70,8 @@ export function GenerationStylesSection() {
       {styleCategories.map((category) => (
         <section key={category.id} className="space-y-2.5">
           <ConfigSectionHeader
-            title={t("テイスト・構図", "Taste & composition")}
-            tooltip={t(
-              "選ぶとプロンプトにキーワードを足します。もう一度押すと外します。",
-              "Adds keywords to the prompt. Tap again to remove.",
-            )}
+            title={t`テイスト・構図`}
+            tooltip={t`選ぶとプロンプトにキーワードを足します。もう一度押すと外します。`}
           />
           <div className="flex flex-wrap gap-1.5">
             {category.prompts.map((prompt) => {
@@ -112,15 +106,12 @@ export function GenerationStylesSection() {
             <ConfigSectionHeader
               title={
                 genre === "絵柄"
-                  ? t("画風", "Art style")
+                  ? t`画風`
                   : genre === "全体エフェクト"
-                    ? t("エフェクト", "Effects")
-                    : t("背景", "Background")
+                    ? t`エフェクト`
+                    : t`背景`
               }
-              tooltip={t(
-                "公式の LoRA です。選ぶと LoRA に追加されます（ウェイトは Model タブで変えられます）。",
-                "Official LoRAs. Selecting adds them as a LoRA (adjust weight in the Model tab).",
-              )}
+              tooltip={t`公式の LoRA です。選ぶと LoRA に追加されます（ウェイトは Model タブで変えられます）。`}
               aside={
                 <span
                   className={cn(
@@ -151,7 +142,7 @@ export function GenerationStylesSection() {
 
       {styleLoras.length === 0 && styleCategories.length === 0 && (
         <p className="text-muted-foreground text-sm">
-          {t("画風を読み込めませんでした", "Could not load styles")}
+          {t`画風を読み込めませんでした`}
         </p>
       )}
     </div>

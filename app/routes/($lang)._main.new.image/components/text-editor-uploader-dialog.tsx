@@ -1,3 +1,4 @@
+import { useLingui } from "@lingui/react/macro"
 import { ImagePlusIcon, Loader2Icon, XIcon } from "lucide-react"
 import { useState } from "react"
 import { toast } from "sonner"
@@ -5,7 +6,6 @@ import { Button } from "~/components/ui/button"
 import { Card, CardContent } from "~/components/ui/card"
 import { Dialog, DialogContent, DialogTrigger } from "~/components/ui/dialog"
 import { ScrollArea } from "~/components/ui/scroll-area"
-import { useTranslation } from "~/hooks/use-translation"
 import { cn } from "~/lib/utils"
 import {
   pickTextEditorImageFiles,
@@ -40,7 +40,7 @@ export function TextEditorUploaderDialog(props: Props) {
 
   const [isDragging, setIsDragging] = useState(false)
 
-  const t = useTranslation()
+  const { t } = useLingui()
 
   const resizeImage = (file: File, maxSize: number): Promise<string | null> => {
     return new Promise((resolve, reject) => {
@@ -48,20 +48,17 @@ export function TextEditorUploaderDialog(props: Props) {
       const reader = new FileReader()
 
       reader.onload = (e) => {
-        if (!e.target?.result)
-          return reject(t("画像読み込みに失敗しました", "Failed to load image"))
+        if (!e.target?.result) return reject(t`画像読み込みに失敗しました`)
         img.src = e.target.result as string
       }
 
-      reader.onerror = () =>
-        reject(t("画像読み込みに失敗しました", "Failed to load image"))
+      reader.onerror = () => reject(t`画像読み込みに失敗しました`)
       reader.readAsDataURL(file)
 
       img.onload = () => {
         const canvas = document.createElement("canvas")
         const ctx = canvas.getContext("2d")
-        if (!ctx)
-          return reject(t("画像読み込みに失敗しました", "Failed to load image"))
+        if (!ctx) return reject(t`画像読み込みに失敗しました`)
 
         let width = img.width
         let height = img.height
@@ -86,8 +83,7 @@ export function TextEditorUploaderDialog(props: Props) {
         resolve(resizedBase64)
       }
 
-      img.onerror = () =>
-        reject(t("画像読み込みに失敗しました", "Failed to load image"))
+      img.onerror = () => reject(t`画像読み込みに失敗しました`)
     })
   }
 
@@ -95,7 +91,7 @@ export function TextEditorUploaderDialog(props: Props) {
   const uploadFiles = async (fileList: FileList | null) => {
     const files = Array.from(fileList ?? [])
     if (files.length === 0) {
-      toast(t("画像を選択してください", "Please select an image"))
+      toast(t`画像を選択してください`)
       return
     }
 
@@ -105,10 +101,7 @@ export function TextEditorUploaderDialog(props: Props) {
     )
     if (skipped > 0) {
       toast(
-        t(
-          "画像アップロード上限です、下書きで一時投稿ののち、時間を置いて画面更新してください",
-          "You have reached the image upload limit. Please save as a draft and refresh the page after some time.",
-        ),
+        t`画像アップロード上限です、下書きで一時投稿ののち、時間を置いて画面更新してください`,
       )
     }
     if (picked.length === 0) {
@@ -123,12 +116,7 @@ export function TextEditorUploaderDialog(props: Props) {
       // ブラウザが読めない形式（HEIC など）だと失敗するので、何も起きないままにせず知らせる
       const resizedImage = await resizeImage(file, 1600).catch(() => null)
       if (!resizedImage) {
-        toast(
-          t(
-            `画像のリサイズに失敗しました（${file.name}）`,
-            `Failed to resize the image (${file.name})`,
-          ),
-        )
+        toast(t`画像のリサイズに失敗しました（${file.name}）`)
         continue
       }
       const url = await uploadPublicImage(resizedImage, props.token)
@@ -137,12 +125,7 @@ export function TextEditorUploaderDialog(props: Props) {
         setUploadedImageUrls((prev) => [...prev, url])
         setCount((prev) => prev + 1)
       } else {
-        toast(
-          t(
-            `画像のアップロードに失敗しました（${file.name}）`,
-            `Failed to upload the image (${file.name})`,
-          ),
-        )
+        toast(t`画像のアップロードに失敗しました（${file.name}）`)
       }
     }
     setProgress(null)
@@ -170,9 +153,7 @@ export function TextEditorUploaderDialog(props: Props) {
       <DialogContent className="z-[110] min-h-[40vw] min-w-[88vw] pl-2">
         <Card>
           <CardContent className="space-y-2 p-4">
-            <p className="font-bold text-sm">
-              {t("本文に差し込む画像", "Image to insert in text")}
-            </p>
+            <p className="font-bold text-sm">{t`本文に差し込む画像`}</p>
             {/* 何枚かまとめて選べて、画像をここに落としても上げられる */}
             <label
               className={cn(
@@ -195,25 +176,16 @@ export function TextEditorUploaderDialog(props: Props) {
                 <span className="flex items-center gap-2">
                   <Loader2Icon className="size-4 animate-spin" />
                   {progress &&
-                    t(
-                      `アップロード中（${progress.done + 1}/${progress.total}）`,
-                      `Uploading (${progress.done + 1}/${progress.total})`,
-                    )}
+                    t`アップロード中（${progress.done + 1}/${progress.total}）`}
                 </span>
               ) : (
                 <>
                   <ImagePlusIcon className="size-6 text-muted-foreground" />
                   <span className="font-medium">
-                    {t(
-                      "画像をここにドラッグ＆ドロップ、または押して選ぶ",
-                      "Drag & drop images here, or click to choose",
-                    )}
+                    {t`画像をここにドラッグ＆ドロップ、または押して選ぶ`}
                   </span>
                   <span className="text-muted-foreground text-xs">
-                    {t(
-                      `何枚かまとめて選べます（1回の編集で${TEXT_EDITOR_IMAGE_UPLOAD_LIMIT}枚まで）`,
-                      `You can choose several at once (up to ${TEXT_EDITOR_IMAGE_UPLOAD_LIMIT} per edit)`,
-                    )}
+                    {t`何枚かまとめて選べます（1回の編集で${TEXT_EDITOR_IMAGE_UPLOAD_LIMIT}枚まで）`}
                   </span>
                 </>
               )}
@@ -230,10 +202,7 @@ export function TextEditorUploaderDialog(props: Props) {
               />
             </label>
             <p className="text-muted-foreground text-xs">
-              {t(
-                "下に出た画像を押すと、カーソルの位置に入ります。「まとめて本文に入れる」で上げた順に全部入ります",
-                "Click an uploaded image to insert it at the cursor, or insert all of them in order",
-              )}
+              {t`下に出た画像を押すと、カーソルの位置に入ります。「まとめて本文に入れる」で上げた順に全部入ります`}
             </p>
             {uploadedImageUrls.length > 1 && (
               <Button
@@ -242,10 +211,7 @@ export function TextEditorUploaderDialog(props: Props) {
                 onClick={onSelectAllImages}
                 disabled={isUploading}
               >
-                {t(
-                  `まとめて本文に入れる（${uploadedImageUrls.length}枚）`,
-                  `Insert all (${uploadedImageUrls.length})`,
-                )}
+                {t`まとめて本文に入れる（${uploadedImageUrls.length}枚）`}
               </Button>
             )}
             <ScrollArea className="max-h-80 overflow-auto p-4">
@@ -260,7 +226,7 @@ export function TextEditorUploaderDialog(props: Props) {
                     <div className="size-16 overflow-hidden rounded">
                       <img
                         src={url}
-                        alt={t("アップロードされた画像", "uploaded")}
+                        alt={t`アップロードされた画像`}
                         className="m-auto max-w-16"
                       />
                     </div>

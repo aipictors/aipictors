@@ -1,3 +1,4 @@
+import { useLingui } from "@lingui/react/macro"
 import {
   Loader2Icon,
   ShieldCheckIcon,
@@ -7,7 +8,6 @@ import {
 import { Button } from "~/components/ui/button"
 import { Slider } from "~/components/ui/slider"
 import { Switch } from "~/components/ui/switch"
-import { useTranslation } from "~/hooks/use-translation"
 import { cn } from "~/lib/utils"
 import type { usePostAutoMosaic } from "~/routes/($lang)._main.new.image/hooks/use-post-auto-mosaic"
 import {
@@ -32,16 +32,16 @@ const buttonClassName =
  * モザイクが必要そうな画像があれば「おすすめのモザイクをかける」。かけた後は種類・濃さ・外す
  */
 export function PostFormAutoMosaicBar(props: Props) {
-  const t = useTranslation()
+  const { t } = useLingui()
   const { summary, settings } = props.mosaic
 
   if (!props.isR18) return null
 
   const styles: { value: MosaicStyle; label: string }[] = [
-    { value: "mosaic", label: t("モザイク", "Mosaic") },
-    { value: "black", label: t("黒線", "Black") },
-    { value: "white", label: t("白抜き", "White") },
-    { value: "blur", label: t("ぼかし", "Blur") },
+    { value: "mosaic", label: t`モザイク` },
+    { value: "black", label: t`黒線` },
+    { value: "white", label: t`白抜き` },
+    { value: "blur", label: t`ぼかし` },
   ]
 
   const isBusy = summary.pending > 0 || props.mosaic.isRendering
@@ -50,43 +50,25 @@ export function PostFormAutoMosaicBar(props: Props) {
 
   const title = () => {
     if (hasSuggestion) {
-      return t(
-        `おすすめ: ${summary.suggested}枚にモザイク`,
-        `Suggestion: mosaic on ${summary.suggested} image(s)`,
-      )
+      return t`おすすめ: ${summary.suggested}枚にモザイク`
     }
     if (hasApplied) {
-      return t(
-        `${summary.applied}枚にモザイクをかけています`,
-        `Mosaic on ${summary.applied} image(s)`,
-      )
+      return t`${summary.applied}枚にモザイクをかけています`
     }
-    return t("モザイクのおすすめ", "Mosaic suggestions")
+    return t`モザイクのおすすめ`
   }
 
   const status = () => {
     if (summary.pending > 0) {
-      return t(
-        `画像を確認しています（残り${summary.pending}枚）`,
-        `Checking images (${summary.pending} left)`,
-      )
+      return t`画像を確認しています（残り${summary.pending}枚）`
     }
     if (hasSuggestion) {
-      return t(
-        "モザイクが必要そうな所が見つかりました。押すとかかり、下のプレビューで確かめて鉛筆ボタンから直せます（範囲の追加・削除、種類、濃さ）。",
-        "Areas that may need a mosaic were found. Press to apply, then check the preview and adjust with the pencil button.",
-      )
+      return t`モザイクが必要そうな所が見つかりました。押すとかかり、下のプレビューで確かめて鉛筆ボタンから直せます（範囲の追加・削除、種類、濃さ）。`
     }
     if (hasApplied) {
-      return t(
-        "下のプレビューで確かめて、直したい画像は鉛筆ボタンから（範囲の追加・削除、種類、濃さ）。",
-        "Check the preview below and use the pencil button to adjust.",
-      )
+      return t`下のプレビューで確かめて、直したい画像は鉛筆ボタンから（範囲の追加・削除、種類、濃さ）。`
     }
-    return t(
-      "モザイクが必要そうな所は見つかりませんでした。必要なら鉛筆ボタンから自分でかけてください。",
-      "Nothing that seems to need a mosaic was found. Use the pencil button if needed.",
-    )
+    return t`モザイクが必要そうな所は見つかりませんでした。必要なら鉛筆ボタンから自分でかけてください。`
   }
 
   return (
@@ -114,10 +96,7 @@ export function PostFormAutoMosaicBar(props: Props) {
           </p>
           {hasSuggestion && (
             <p className="text-zinc-400">
-              {t(
-                "自動の判定なので、見間違えることがあります。自分でかけ済みなら、そのままで大丈夫です。",
-                "This is an automatic check and can be wrong. If you already added your own mosaic, you can leave it.",
-              )}
+              {t`自動の判定なので、見間違えることがあります。自分でかけ済みなら、そのままで大丈夫です。`}
             </p>
           )}
         </div>
@@ -134,7 +113,7 @@ export function PostFormAutoMosaicBar(props: Props) {
               onClick={props.mosaic.removeAutoMosaic}
             >
               <Undo2Icon className="mr-1 size-4" />
-              {t("おすすめのモザイクを外す", "Remove suggested mosaic")}
+              {t`おすすめのモザイクを外す`}
             </Button>
           )}
           {hasSuggestion && (
@@ -145,7 +124,7 @@ export function PostFormAutoMosaicBar(props: Props) {
               onClick={() => void props.mosaic.applySuggestions()}
             >
               <SparklesIcon className="mr-1 size-4" />
-              {t("おすすめのモザイクをかける", "Apply suggested mosaic")}
+              {t`おすすめのモザイクをかける`}
             </Button>
           )}
         </div>
@@ -156,7 +135,7 @@ export function PostFormAutoMosaicBar(props: Props) {
           <div
             className="flex shrink-0 rounded-full bg-black/30 p-0.5"
             role="group"
-            aria-label={t("隠し方", "Style")}
+            aria-label={t`隠し方`}
           >
             {styles.map((item) => (
               <button
@@ -183,9 +162,7 @@ export function PostFormAutoMosaicBar(props: Props) {
           </div>
           {hasMosaicStrength(settings.style) && (
             <div className="flex min-w-40 flex-1 items-center gap-2">
-              <span className="shrink-0 text-xs text-zinc-300">
-                {t("濃さ", "Strength")}
-              </span>
+              <span className="shrink-0 text-xs text-zinc-300">{t`濃さ`}</span>
               <Slider
                 // 動かしている間は数字だけ変え、離したときに描き直す
                 key={settings.style}
@@ -197,7 +174,7 @@ export function PostFormAutoMosaicBar(props: Props) {
                   })
                 }
                 disabled={props.mosaic.isRendering}
-                aria-label={t("濃さ", "Strength")}
+                aria-label={t`濃さ`}
                 min={MOSAIC_STRENGTH_MIN}
                 max={MOSAIC_STRENGTH_MAX}
                 step={1}
@@ -215,18 +192,15 @@ export function PostFormAutoMosaicBar(props: Props) {
             checked={props.mosaic.isTentacle}
             onCheckedChange={props.mosaic.setIsTentacle}
             disabled={props.mosaic.isRendering}
-            aria-label={t("触手を含む作品", "Includes tentacles")}
+            aria-label={t`触手を含む作品`}
           />
           <label
             htmlFor="post-mosaic-tentacle"
             className="cursor-pointer leading-5"
           >
-            {t("触手を含む作品", "Includes tentacles")}
+            {t`触手を含む作品`}
             <span className="block text-[11px] text-zinc-400 leading-4">
-              {t(
-                "触手を性器と見間違えないようにします（タグ・プロンプトに触手があると自動でオン）",
-                "Keeps tentacles from being mistaken for genitals (turns on automatically when tags or the prompt mention tentacles)",
-              )}
+              {t`触手を性器と見間違えないようにします（タグ・プロンプトに触手があると自動でオン）`}
             </span>
           </label>
         </div>

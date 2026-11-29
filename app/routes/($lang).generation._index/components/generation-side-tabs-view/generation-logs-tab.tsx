@@ -1,7 +1,7 @@
+import { useLingui } from "@lingui/react/macro"
 import { useEffect, useState } from "react"
 import { Button } from "~/components/ui/button"
 import { ScrollArea } from "~/components/ui/scroll-area"
-import { useTranslation } from "~/hooks/use-translation"
 import {
   clearLogs,
   getLogs,
@@ -9,7 +9,7 @@ import {
 } from "~/routes/($lang).generation._index/utils/client-diagnostics-logger"
 
 export function GenerationLogsTab() {
-  const t = useTranslation()
+  const { t } = useLingui()
   const [logs, setLogs] = useState<LogEntry[]>([])
 
   useEffect(() => {
@@ -22,18 +22,16 @@ export function GenerationLogsTab() {
   return (
     <div className="flex h-full flex-col gap-2 p-2">
       <div className="flex items-center justify-between">
-        <div className="text-muted-foreground text-sm">
-          {t("診断ログ", "Diagnostics Logs")}
-        </div>
+        <div className="text-muted-foreground text-sm">{t`診断ログ`}</div>
         <Button size="sm" variant="ghost" onClick={() => clearLogs()}>
-          {t("クリア", "Clear")}
+          {t`クリア`}
         </Button>
       </div>
       <ScrollArea className="h-[60vh] rounded border p-2">
         <ul className="space-y-2">
           {logs.length === 0 && (
             <li className="text-muted-foreground text-sm">
-              {t("ログはありません", "No logs yet")}
+              {t`ログはありません`}
             </li>
           )}
           {logs.map((l) => (

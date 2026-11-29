@@ -1,3 +1,4 @@
+import { useLingui } from "@lingui/react/macro"
 import type {
   HeadersFunction,
   LoaderFunctionArgs,
@@ -86,8 +87,9 @@ export const headers: HeadersFunction = () => ({
 /**
  * サブスク
  */
-export default function Plus () {
+export default function Plus() {
   const t = useTranslation()
+  const { t: tl } = useLingui()
   const authContext = useContext(AuthContext)
   const plusStatus = usePlusStatus()
   const isNotMember = plusStatus === "guest" || plusStatus === "free"
@@ -100,23 +102,11 @@ export default function Plus () {
   const isTrial = useLiteOffer().offer === "trial"
 
   const assurances = [
-    t(
-      "いつでもこのページから解約できます。解約後も更新日までは特典を使えます",
-      "Cancel anytime from this page. You keep your benefits until the period you paid for ends.",
-    ),
+    tl`いつでもこのページから解約できます。解約後も更新日までは特典を使えます`,
     isTrial
-      ? t(
-          "7日間の無料お試しは、はじめてプランに入る方のライト（月払い）が対象です。スタンダード・プレミアムの月払いは初月半額です（年払い・自動更新なしのパスは対象外）",
-          "The 7-day free trial is for Lite (monthly) if you've never had a paid plan. Standard and Premium monthly plans are 50% off the first month. Yearly plans and passes aren't discounted.",
-        )
-      : t(
-          "初月半額は、今プランに入っていない方の月払いが対象です（年払い・自動更新なしのパスは対象外）",
-          "50% off the first month applies to monthly plans, for anyone not currently subscribed.",
-        ),
-    t(
-      "お支払いは Stripe の決済画面でのクレジットカード決済です",
-      "Secure card payment through Stripe. Cards issued outside Japan work too.",
-    ),
+      ? tl`7日間の無料お試しは、はじめてプランに入る方のライト（月払い）が対象です。スタンダード・プレミアムの月払いは初月半額です（年払い・自動更新なしのパスは対象外）`
+      : tl`初月半額は、今プランに入っていない方の月払いが対象です（年払い・自動更新なしのパスは対象外）`,
+    tl`お支払いは Stripe の決済画面でのクレジットカード決済です`,
   ]
 
   return (
@@ -127,18 +117,12 @@ export default function Plus () {
       <section id="plans" className="scroll-mt-24 space-y-4">
         <div className="space-y-1">
           <h2 className="font-bold text-xl md:text-2xl">
-            {t("プランを選ぶ", "Choose your plan")}
+            {tl({ message: `プランを選ぶ`, context: "Choose your plan" })}
           </h2>
           <p className="text-muted-foreground text-sm">
-            {t(
-              "すべて税込です。月払いはいつでも解約でき、年払いは2か月分おトクです。",
-              "Charged in Japanese yen (JPY), tax included. Dollar amounts are estimates — your card issuer sets the final rate.",
-            )}
+            {tl`すべて税込です。月払いはいつでも解約でき、年払いは2か月分おトクです。`}
             <span className="hidden md:inline">
-              {t(
-                "上位プランへの変更は日割りの差額だけで切り替わります。",
-                " Cancel anytime.",
-              )}
+              {tl`上位プランへの変更は日割りの差額だけで切り替わります。`}
             </span>
           </p>
         </div>
@@ -171,7 +155,7 @@ export default function Plus () {
       <PlusFaq />
       <section className="relative overflow-hidden rounded-3xl bg-gradient-to-r from-violet-600 to-sky-500 px-6 py-8 text-center text-white md:py-10">
         <p className="font-extrabold text-2xl md:text-3xl">
-          {t("生成も、推しも、ガチャも。", "Generate, support, pull. Every day.")}
+          {tl`生成も、推しも、ガチャも。`}
         </p>
         <p className="mt-2 text-sm text-white/90">
           {t(
@@ -185,7 +169,7 @@ export default function Plus () {
             size="lg"
             className="rounded-xl bg-white font-bold text-violet-700 hover:bg-white/90 dark:bg-white dark:text-violet-700"
           >
-            <a href="#plans">{t("プランを選ぶ", "Choose a plan")}</a>
+            <a href="#plans">{tl`プランを選ぶ`}</a>
           </Button>
           <Button
             asChild
@@ -194,7 +178,10 @@ export default function Plus () {
             className="rounded-xl border-white/70 bg-transparent text-white hover:bg-white/10 hover:text-white dark:border-white/70"
           >
             <Link to="/generation/about">
-              {t("生成機能について", "How generation works")}
+              {tl({
+                message: `生成機能について`,
+                context: "How generation works",
+              })}
             </Link>
           </Button>
         </div>
@@ -203,16 +190,13 @@ export default function Plus () {
         {/* 長い注意事項はたたんでおく（開けばすべて読める） */}
         <details className="group rounded-2xl border px-4 py-3">
           <summary className="flex cursor-pointer list-none items-center justify-between gap-2 font-bold text-sm [&::-webkit-details-marker]:hidden">
-            <h2>{t("注意事項（加入期間・解約・返金について）", "The fine print (billing period, cancellation, refunds)")}</h2>
+            <h2>{tl`注意事項（加入期間・解約・返金について）`}</h2>
             <ChevronDownIcon className="size-4 shrink-0 text-muted-foreground transition-transform group-open:rotate-180" />
           </summary>
           <div className="pt-3 text-muted-foreground text-sm">
             <PlusNoteList />
             <p className="pt-3">
-              {t(
-                "この度はAipictorsをご利用いただき、誠にありがとうございます。",
-                "Thank you for using Aipictors.",
-              )}
+              {tl`この度はAipictorsをご利用いただき、誠にありがとうございます。`}
             </p>
           </div>
         </details>

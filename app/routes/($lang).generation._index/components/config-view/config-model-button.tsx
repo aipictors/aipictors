@@ -1,8 +1,8 @@
+import { useLingui } from "@lingui/react/macro"
 import { SearchIcon } from "lucide-react"
 import { CoinIcon } from "~/components/coin-icon"
 import { Badge } from "~/components/ui/badge"
 import { Button } from "~/components/ui/button"
-import { useTranslation } from "~/hooks/use-translation"
 import {
   isMossCoinModel,
   mossImageGenerationCoinMultiplier,
@@ -69,7 +69,7 @@ export const isLiteOnlyModel = (name: string | undefined) => {
 }
 
 export function ConfigModelButton(props: Props) {
-  const t = useTranslation()
+  const { t } = useLingui()
   const isNoQueue = isNoQueueModel(props.name, props.type)
 
   const coinCost = modelCoinCost(props.name)
@@ -107,23 +107,26 @@ export function ConfigModelButton(props: Props) {
                   <Badge className="gap-1 text-xs opacity-80">
                     <CoinIcon className="h-4 w-4 shrink-0" />
                     <span>{coinCost}</span>
-                    <span>{t("コイン", "coins")}</span>
+                    <span>{t({ message: `コイン`, context: "coins" })}</span>
                   </Badge>
                   {props.type === "FLUX" && (
                     <Badge className="text-xs text-muted-foreground">
-                      {t("STANDARD以上", "super fast generation")}
+                      {t({
+                        message: `STANDARD以上`,
+                        context: "super fast generation",
+                      })}
                     </Badge>
                   )}
                 </div>
                 <div className="flex space-x-2">
                   {props.name === "flux.1 schnell" && (
                     <Badge className="text-xs text-muted-foreground">
-                      {t("超高速生成", "super fast generation")}
+                      {t`超高速生成`}
                     </Badge>
                   )}
                   {props.name === "flux.1 pro" && (
                     <Badge className="text-xs text-muted-foreground">
-                      {t("高速生成", "super fast generation")}
+                      {t`高速生成`}
                     </Badge>
                   )}
                   {(props.name === "Gemini 2.5" ||
@@ -135,8 +138,8 @@ export function ConfigModelButton(props: Props) {
                       variant={"destructive"}
                     >
                       {isStandardOnlyModel(props.name)
-                        ? t("STANDARD以上限定", "STANDARD or above only")
-                        : t("LITE以上限定", "LITE or above only")}
+                        ? t`STANDARD以上限定`
+                        : t`LITE以上限定`}
                     </Badge>
                   )}
                   {(props.name?.toLowerCase().includes("gemini") ||
@@ -150,32 +153,26 @@ export function ConfigModelButton(props: Props) {
                   )}
                   {isNoQueue && (
                     <Badge className="text-xs" variant={"outline"}>
-                      {t("待ち人数なし", "No queue")}
+                      {t`待ち人数なし`}
                     </Badge>
                   )}
                 </div>
                 {isNoQueue && (
                   <p className="text-left text-muted-foreground text-xs">
-                    {t(
-                      "Gemini/Fluxは待ち人数なしで開始されます",
-                      "Gemini/Flux starts without queue wait",
-                    )}
+                    {t`Gemini/Fluxは待ち人数なしで開始されます`}
                   </p>
                 )}
                 <p className="flex items-center gap-1 text-left font-semibold text-sky-600 text-xs dark:text-sky-400">
                   <CoinIcon className="h-4 w-4 shrink-0" />
                   <span>{coinCost}</span>
-                  <span>{t("コイン", "coins")}</span>
+                  <span>{t({ message: `コイン`, context: "coins" })}</span>
                 </p>
                 {(props.name === "Gemini 2.5" ||
                   props.name === "GeminiNanoBanana" ||
                   props.name === "Gemini 3.1" ||
                   props.name === "GeminiNanoBanana2") && (
                   <p className="text-left text-amber-600 text-xs dark:text-amber-400">
-                    {t(
-                      "Nano Banana はLite以上、Nano Banana 2 はStandard以上限定です",
-                      "Nano Banana requires Lite or above, Nano Banana 2 requires Standard or above",
-                    )}
+                    {t`Nano Banana はLite以上、Nano Banana 2 はStandard以上限定です`}
                   </p>
                 )}
               </div>
@@ -185,7 +182,7 @@ export function ConfigModelButton(props: Props) {
       </Button>
       {!props.isHideSearchButton && (
         <Button
-          aria-label={t("モデルの詳細", "Model details")}
+          aria-label={t`モデルの詳細`}
           disabled={props.isDisabled}
           onClick={props.onSearchClick}
           className="absolute top-1 right-1 size-8 rounded-full border-2"

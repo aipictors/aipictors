@@ -1,3 +1,4 @@
+import { useLingui } from "@lingui/react/macro"
 import { Card, CardContent } from "~/components/ui/card"
 import {
   Select,
@@ -7,7 +8,6 @@ import {
   SelectTrigger,
   SelectValue,
 } from "~/components/ui/select"
-import { useTranslation } from "~/hooks/use-translation"
 import type { Album } from "~/routes/($lang)._main.new.image/types/album"
 
 type Props = {
@@ -20,13 +20,13 @@ type Props = {
  * シリーズ入力
  */
 export function PostFormItemAlbum(props: Props) {
-  const t = useTranslation()
+  const { t } = useLingui()
   const hasAlbums = props.albums.length > 0
 
   return (
     <Card>
       <CardContent className="space-y-2 p-4">
-        <p className="font-bold text-sm">{t("シリーズ", "Series")}</p>
+        <p className="font-bold text-sm">{t`シリーズ`}</p>
         <Select
           disabled={!hasAlbums}
           value={props.album ?? "__none__"}
@@ -38,15 +38,15 @@ export function PostFormItemAlbum(props: Props) {
             <SelectValue
               placeholder={
                 hasAlbums
-                  ? t("シリーズを選択", "Select a series")
-                  : t("利用可能なシリーズがありません", "No series available")
+                  ? t`シリーズを選択`
+                  : t`利用可能なシリーズがありません`
               }
             />
           </SelectTrigger>
           <SelectContent>
             <SelectGroup>
               <SelectItem value="__none__">
-                {t("シリーズを選択しない", "No series")}
+                {t`シリーズを選択しない`}
               </SelectItem>
               {props.albums.map((album) => (
                 <SelectItem key={album.id} value={album.id}>
@@ -58,10 +58,7 @@ export function PostFormItemAlbum(props: Props) {
         </Select>
         {!hasAlbums && (
           <p className="text-muted-foreground text-xs">
-            {t(
-              "シリーズがまだない場合は、マイページのシリーズ管理から追加できます。",
-              "If you do not have any series yet, create one from your series management page.",
-            )}
+            {t`シリーズがまだない場合は、マイページのシリーズ管理から追加できます。`}
           </p>
         )}
       </CardContent>

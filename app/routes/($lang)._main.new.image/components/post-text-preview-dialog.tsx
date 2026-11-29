@@ -1,8 +1,8 @@
+import { useLingui } from "@lingui/react/macro"
 import { XIcon } from "lucide-react"
 import { useEffect } from "react"
 import { createPortal } from "react-dom"
 import { Button } from "~/components/ui/button"
-import { useTranslation } from "~/hooks/use-translation"
 import { WorkMarkdownView } from "~/routes/($lang)._main.posts.$post._index/components/lazy-work-markdown-view"
 
 type Props = {
@@ -22,7 +22,7 @@ type Props = {
  * 小説・コラムのプレビュー。作品ページと同じ部品で本文を出し、「本のように読む」もそのまま試せる
  */
 export function PostTextPreviewDialog(props: Props) {
-  const t = useTranslation()
+  const { t } = useLingui()
 
   useEffect(() => {
     if (!props.isOpen) {
@@ -61,16 +61,13 @@ export function PostTextPreviewDialog(props: Props) {
       className="fixed inset-0 z-[65] flex flex-col bg-background"
       role="dialog"
       aria-modal="true"
-      aria-label={t("プレビュー", "Preview")}
+      aria-label={t`プレビュー`}
     >
       <div className="flex items-center justify-between gap-2 border-b px-3 py-2 pt-[max(0.5rem,env(safe-area-inset-top))]">
         <div className="min-w-0">
-          <p className="font-bold text-sm">{t("プレビュー", "Preview")}</p>
+          <p className="font-bold text-sm">{t`プレビュー`}</p>
           <p className="truncate text-muted-foreground text-xs">
-            {t(
-              "作品ページでの見え方です。ルビや縦書きは「本のように読む」で確認できます",
-              "How it will look on the work page. Use 'Read like a book' for ruby and vertical text.",
-            )}
+            {t`作品ページでの見え方です。ルビや縦書きは「本のように読む」で確認できます`}
           </p>
         </div>
         <Button
@@ -81,7 +78,7 @@ export function PostTextPreviewDialog(props: Props) {
           onClick={props.onClose}
         >
           <XIcon className="size-4" />
-          {t("編集に戻る", "Back to editing")}
+          {t`編集に戻る`}
         </Button>
       </div>
       <div className="flex-1 overflow-y-auto">
@@ -89,13 +86,13 @@ export function PostTextPreviewDialog(props: Props) {
           {props.isCaptionBeforeBody && captionView}
           {props.md.trim() === "" ? (
             <p className="rounded-lg border border-dashed p-8 text-center text-muted-foreground text-sm">
-              {t("本文がまだありません", "No text yet")}
+              {t`本文がまだありません`}
             </p>
           ) : (
             <WorkMarkdownView
               thumbnailUrl={props.coverUrl ?? ""}
               md={props.md}
-              title={props.title.trim() || t("（タイトルなし）", "(Untitled)")}
+              title={props.title.trim() || t`（タイトルなし）`}
               workId="preview-draft"
               workType={props.type}
               authorName={props.authorName}
@@ -103,7 +100,7 @@ export function PostTextPreviewDialog(props: Props) {
             />
           )}
           <h1 className="break-words font-bold text-xl leading-snug md:text-2xl">
-            {props.title.trim() || t("（タイトルなし）", "(Untitled)")}
+            {props.title.trim() || t`（タイトルなし）`}
           </h1>
           {!props.isCaptionBeforeBody && captionView}
         </div>

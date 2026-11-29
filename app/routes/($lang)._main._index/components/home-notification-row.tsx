@@ -1,3 +1,4 @@
+import { useLingui } from "@lingui/react/macro"
 import {
   AwardIcon,
   CoinsIcon,
@@ -62,6 +63,7 @@ export function NotificationRowView(props: {
   footer?: React.ReactNode
 }) {
   const t = useTranslation()
+  const { t: tl } = useLingui()
   const { item, group, isUnread } = props.row
   const href = toRowHref(item)
   const rewardEarnings = useContext(CreatorRewardEarningsContext)
@@ -83,7 +85,7 @@ export function NotificationRowView(props: {
     <>
       {isUnread && (
         <span
-          title={t("未読", "Unread")}
+          title={tl`未読`}
           className="-translate-y-1/2 absolute top-1/2 left-1.5 size-1.5 rounded-full bg-sky-500"
         />
       )}
@@ -135,7 +137,7 @@ export function NotificationRowView(props: {
         {item.stickerUrl && (
           <img
             src={toResizedImageUrl(item.stickerUrl, 240)}
-            alt={t("スタンプ", "Sticker")}
+            alt={tl`スタンプ`}
             loading="lazy"
             className={cn(
               "rounded-md object-cover",
@@ -150,12 +152,12 @@ export function NotificationRowView(props: {
           )}
           {item.kind === "reply" && (
             <span className="rounded-full bg-indigo-500/15 px-1.5 py-0.5 font-medium text-indigo-700 dark:text-indigo-300">
-              {t("返信", "Reply")}
+              {tl`返信`}
             </span>
           )}
           {item.isNotReplied && (
             <span className="rounded-full bg-sky-500/15 px-1.5 py-0.5 font-medium text-sky-700 dark:text-sky-300">
-              {t("未返信", "Not replied")}
+              {tl`未返信`}
             </span>
           )}
         </p>
@@ -237,6 +239,7 @@ function ParentCommentQuote(props: {
   isExpanded?: boolean
 }) {
   const t = useTranslation()
+  const { t: tl } = useLingui()
   const authContext = useContext(AuthContext)
   const { comment } = props
   const isMine =
@@ -247,7 +250,7 @@ function ParentCommentQuote(props: {
     <div className="space-y-1 border-l-2 pl-2 text-muted-foreground text-xs">
       <p className="font-medium">
         {isMine
-          ? t("あなたのコメント", "Your comment")
+          ? tl`あなたのコメント`
           : t(
               `${comment.user?.name ?? "匿名のユーザー"}さんのコメント`,
               `${comment.user?.name ?? "Someone"}'s comment`,
@@ -266,7 +269,7 @@ function ParentCommentQuote(props: {
       {stickerUrl && (
         <img
           src={toResizedImageUrl(stickerUrl, 240)}
-          alt={t("スタンプ", "Sticker")}
+          alt={tl`スタンプ`}
           loading="lazy"
           className={cn(
             "rounded-md object-cover",
@@ -323,10 +326,11 @@ function RowLeading(props: { item: PanelItem; group: PanelItem[] }) {
 
 function RowTitle(props: { item: PanelItem; group: PanelItem[] }) {
   const t = useTranslation()
+  const { t: tl } = useLingui()
   const { item, group } = props
   const name = (
     <span className="font-semibold">
-      {item.user?.name ?? t("匿名のユーザー", "Someone")}
+      {item.user?.name ?? tl`匿名のユーザー`}
     </span>
   )
   // いいねした人の数（同じ人の付け直しは 1 人、まとめて記録された匿名いいねはその数）
@@ -343,32 +347,29 @@ function RowTitle(props: { item: PanelItem; group: PanelItem[] }) {
         <p className={className}>
           {name}
           {others > 0
-            ? t(
-                `さんほか${others}人が作品にいいねしました`,
-                ` and ${others} others liked your work`,
-              )
-            : t("さんが作品にいいねしました", " liked your work")}
+            ? tl`さんほか${others}人が作品にいいねしました`
+            : tl`さんが作品にいいねしました`}
         </p>
       )
     case "comment":
       return (
         <p className={className}>
           {name}
-          {t("さんが作品にコメントしました", " commented on your work")}
+          {tl`さんが作品にコメントしました`}
         </p>
       )
     case "reply":
       return (
         <p className={className}>
           {name}
-          {t("さんがコメントに返信しました", " replied to a comment")}
+          {tl`さんがコメントに返信しました`}
         </p>
       )
     case "follow":
       return (
         <p className={className}>
           {name}
-          {t("さんにフォローされました", " followed you")}
+          {tl`さんにフォローされました`}
         </p>
       )
     case "request":

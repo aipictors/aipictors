@@ -1,3 +1,4 @@
+import { useLingui } from "@lingui/react/macro"
 import { XIcon } from "lucide-react"
 import { useState } from "react"
 import {
@@ -11,14 +12,13 @@ import {
   AlertDialogTitle,
   AlertDialogTrigger,
 } from "~/components/ui/alert-dialog"
-import { useTranslation } from "~/hooks/use-translation"
 
 type Props = {
   onDelete: () => void
 }
 
 export function GenerationTaskDeleteConfirmDialog(props: Props) {
-  const t = useTranslation()
+  const { t } = useLingui()
   const [isOpen, setIsOpen] = useState(false)
 
   return (
@@ -35,14 +35,14 @@ export function GenerationTaskDeleteConfirmDialog(props: Props) {
       </AlertDialogTrigger>
       <AlertDialogContent>
         <AlertDialogHeader>
-          <AlertDialogTitle>{t("確認", "Confirm")}</AlertDialogTitle>
+          <AlertDialogTitle>{t`確認`}</AlertDialogTitle>
           <AlertDialogDescription>
-            {t("本当に削除しますか？", "Are you sure you want to delete this?")}
+            {t`本当に削除しますか？`}
           </AlertDialogDescription>
         </AlertDialogHeader>
         <AlertDialogFooter>
           <AlertDialogCancel onClick={() => setIsOpen(false)}>
-            {t("キャンセル", "Cancel")}
+            {t`キャンセル`}
           </AlertDialogCancel>
           <AlertDialogAction
             onClick={() => {
@@ -50,7 +50,7 @@ export function GenerationTaskDeleteConfirmDialog(props: Props) {
               setIsOpen(false)
             }}
           >
-            {t("削除", "Delete")}
+            {t`削除`}
           </AlertDialogAction>
         </AlertDialogFooter>
       </AlertDialogContent>

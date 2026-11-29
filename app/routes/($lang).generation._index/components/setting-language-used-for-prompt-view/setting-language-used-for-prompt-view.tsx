@@ -1,6 +1,6 @@
+import { useLingui } from "@lingui/react/macro"
 import { CrossPlatformTooltip } from "~/components/cross-platform-tooltip"
 import { Tabs, TabsList, TabsTrigger } from "~/components/ui/tabs"
-import { useTranslation } from "~/hooks/use-translation"
 import { useGenerationContext } from "~/routes/($lang).generation._index/hooks/use-generation-context"
 
 /**
@@ -9,7 +9,7 @@ import { useGenerationContext } from "~/routes/($lang).generation._index/hooks/u
 export function SettingLanguageUsedForPromptView() {
   const context = useGenerationContext()
 
-  const t = useTranslation()
+  const { t } = useLingui()
 
   const handleTabChange = (value: string) => {
     if (value === "jp") {
@@ -29,16 +29,13 @@ export function SettingLanguageUsedForPromptView() {
       >
         <TabsList className="w-full">
           <TabsTrigger value="default" className="w-full">
-            {t("デフォルト", "Default")}
+            {t`デフォルト`}
           </TabsTrigger>
           <TabsTrigger value="jp" className="w-full">
             <div className="flex items-center space-x-2">
-              <p>{t("日本語で生成", "Generate in English")}</p>
+              <p>{t`日本語で生成`}</p>
               <CrossPlatformTooltip
-                text={t(
-                  "プロンプトを日本語で入力することができるようになります",
-                  "You will be able to input prompts in Text",
-                )}
+                text={t`プロンプトを日本語で入力することができるようになります`}
               />
             </div>
           </TabsTrigger>

@@ -1,3 +1,4 @@
+import { useLingui } from "@lingui/react/macro"
 import type { FragmentOf } from "gql.tada"
 import { CrossPlatformTooltip } from "~/components/cross-platform-tooltip"
 import { Skeleton } from "~/components/ui/skeleton"
@@ -20,6 +21,7 @@ export function HomeSidebar(
   },
 ) {
   const t = useTranslation()
+  const { t: tl } = useLingui()
   const {
     advertisements,
     onClickAdvertisement,
@@ -56,10 +58,7 @@ export function HomeSidebar(
               </Link>
               <div className="absolute top-0 right-0">
                 <CrossPlatformTooltip
-                  text={t(
-                    "提携広告です、広告主様を募集中です。メールまたはDMにてご連絡ください。",
-                    "This is a partnered advertisement. We are accepting new advertisers. Please contact us via email or DM.",
-                  )}
+                  text={tl`提携広告です、広告主様を募集中です。メールまたはDMにてご連絡ください。`}
                 />
               </div>
             </div>
@@ -87,9 +86,7 @@ export function HomeSidebar(
         )}
         {(props.recommendedTags?.length ?? 0) > 0 && (
           <section className="hidden space-y-2 md:block">
-            <h2 className="font-bold text-sm">
-              {t("人気タグ", "Popular tags")}
-            </h2>
+            <h2 className="font-bold text-sm">{tl`人気タグ`}</h2>
             <div className="flex flex-wrap gap-1.5">
               {props.recommendedTags?.map((tag) => {
                 // 英語の画面で英語名のないタグは出さない（R18 は訳さないので元の名前）

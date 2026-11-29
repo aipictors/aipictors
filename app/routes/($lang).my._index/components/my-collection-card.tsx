@@ -1,3 +1,4 @@
+import { useLingui } from "@lingui/react/macro"
 import { Link } from "~/lib/app/locale-router"
 import {
   CopyIcon,
@@ -15,7 +16,6 @@ import {
   DropdownMenuSeparator,
   DropdownMenuTrigger,
 } from "~/components/ui/dropdown-menu"
-import { useTranslation } from "~/hooks/use-translation"
 import { toDateText } from "~/utils/to-date-text"
 
 type Props = {
@@ -34,7 +34,7 @@ type Props = {
  * シリーズ・コレクションのカード
  */
 export function MyCollectionCard(props: Props): React.ReactNode {
-  const t = useTranslation()
+  const { t } = useLingui()
   return (
     <li className="group overflow-hidden rounded-xl border bg-card transition-shadow hover:shadow-md">
       <div className="relative">
@@ -55,7 +55,7 @@ export function MyCollectionCard(props: Props): React.ReactNode {
         </Link>
         {typeof props.worksCount === "number" && (
           <span className="pointer-events-none absolute bottom-2 left-2 rounded-full bg-black/70 px-2 py-0.5 font-medium text-[11px] text-white tabular-nums">
-            {t(`${props.worksCount}作品`, `${props.worksCount} works`)}
+            {t`${props.worksCount}作品`}
           </span>
         )}
       </div>
@@ -78,7 +78,7 @@ export function MyCollectionCard(props: Props): React.ReactNode {
               type="button"
               size="icon"
               variant="ghost"
-              aria-label={t("その他の操作", "More actions")}
+              aria-label={t`その他の操作`}
               className="-mr-1 size-8 shrink-0 rounded-full"
             >
               <EllipsisIcon className="size-4" />
@@ -88,18 +88,18 @@ export function MyCollectionCard(props: Props): React.ReactNode {
             <DropdownMenuItem asChild>
               <Link to={props.to}>
                 <ExternalLinkIcon className="mr-2 size-4" />
-                {t("開く", "Open")}
+                {t`開く`}
               </Link>
             </DropdownMenuItem>
             <DropdownMenuItem
               onSelect={() => {
                 void navigator.clipboard
                   .writeText(`${window.location.origin}${props.to}`)
-                  .then(() => toast(t("URLをコピーしました", "URL copied")))
+                  .then(() => toast(t`URLをコピーしました`))
               }}
             >
               <CopyIcon className="mr-2 size-4" />
-              {t("URLをコピー", "Copy URL")}
+              {t`URLをコピー`}
             </DropdownMenuItem>
             {props.onDelete && (
               <>
@@ -109,7 +109,7 @@ export function MyCollectionCard(props: Props): React.ReactNode {
                   onSelect={props.onDelete}
                 >
                   <Trash2Icon className="mr-2 size-4" />
-                  {t("削除する", "Delete")}
+                  {t`削除する`}
                 </DropdownMenuItem>
               </>
             )}

@@ -1,3 +1,4 @@
+import { useLingui } from "@lingui/react/macro"
 import { useRouteLoaderData } from "@remix-run/react"
 import { type FragmentOf, graphql } from "gql.tada"
 import {
@@ -57,6 +58,7 @@ export function HomeHotCarousel(props: {
   works: FragmentOf<typeof HomeHotWorkFragment>[]
 }) {
   const t = useTranslation()
+  const { t: tl } = useLingui()
   const scrollerRef = useRef<HTMLDivElement>(null)
   const rootData = useRouteLoaderData("root") as
     | { layoutHint?: LayoutHint }
@@ -102,17 +104,17 @@ export function HomeHotCarousel(props: {
   }
 
   return (
-    <section aria-label={t("いま人気", "Trending now")} className="space-y-2.5">
+    <section aria-label={tl`いま人気`} className="space-y-2.5">
       <div className="flex items-center justify-between gap-3">
         <h2 className="flex items-center gap-1.5 font-extrabold text-lg">
           <FlameIcon className="size-5 fill-[#FF6A3D]/20 text-[#FF6A3D]" />
-          {t("いま人気", "Trending now")}
+          {tl`いま人気`}
         </h2>
         <div className="hidden items-center gap-1.5 md:flex">
           <button
             type="button"
             onClick={() => scrollByCard(-1)}
-            aria-label={t("前へ", "Previous")}
+            aria-label={tl({ message: `前へ`, context: "Previous" })}
             className="flex size-9 items-center justify-center rounded-full bg-muted transition-colors hover:bg-muted/70"
           >
             <ChevronLeftIcon className="size-5" />
@@ -120,7 +122,7 @@ export function HomeHotCarousel(props: {
           <button
             type="button"
             onClick={() => scrollByCard(1)}
-            aria-label={t("次へ", "Next")}
+            aria-label={tl`次へ`}
             className="flex size-9 items-center justify-center rounded-full bg-muted transition-colors hover:bg-muted/70"
           >
             <ChevronRightIcon className="size-5" />

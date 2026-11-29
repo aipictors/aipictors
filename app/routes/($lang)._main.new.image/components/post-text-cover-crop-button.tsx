@@ -1,9 +1,9 @@
+import { useLingui } from "@lingui/react/macro"
 import { CropIcon } from "lucide-react"
 import { useState } from "react"
 import { toast } from "sonner"
 import { ImageCropperModal } from "~/components/modal-image-cropper"
 import { Button } from "~/components/ui/button"
-import { useTranslation } from "~/hooks/use-translation"
 
 type Props = {
   /** いまのカバー画像（data URL か、編集中の作品の画像 URL） */
@@ -30,7 +30,7 @@ const loadImageSize = (src: string) =>
  * 切り抜いた範囲の大きさのまま差し替えるので、拡大して画質を上げることはしない
  */
 export function PostTextCoverCropButton(props: Props) {
-  const t = useTranslation()
+  const { t } = useLingui()
   const [imageSize, setImageSize] = useState<{
     width: number
     height: number
@@ -41,24 +41,19 @@ export function PostTextCoverCropButton(props: Props) {
       setImageSize(await loadImageSize(props.imageSrc))
     } catch (error) {
       console.error(error)
-      toast(
-        t(
-          "画像を読み込めませんでした。もう一度お試しください",
-          "Failed to load the image. Please try again",
-        ),
-      )
+      toast(t`画像を読み込めませんでした。もう一度お試しください`)
     }
   }
 
   const aspectOptions = imageSize
     ? [
         {
-          label: t("元の比率", "Original"),
+          label: t`元の比率`,
           aspect: imageSize.width / imageSize.height,
         },
-        { label: t("縦長 3:4", "Portrait 3:4"), aspect: 3 / 4 },
-        { label: t("正方形", "Square"), aspect: 1 },
-        { label: t("横長 16:9", "Landscape 16:9"), aspect: 16 / 9 },
+        { label: t`縦長 3:4`, aspect: 3 / 4 },
+        { label: t`正方形`, aspect: 1 },
+        { label: t`横長 16:9`, aspect: 16 / 9 },
       ]
     : []
 
@@ -74,7 +69,7 @@ export function PostTextCoverCropButton(props: Props) {
         }}
       >
         <CropIcon className="mr-1.5 size-4" />
-        {t("カバーをズームして切り抜く", "Zoom & crop cover")}
+        {t`カバーをズームして切り抜く`}
       </Button>
       {imageSize && (
         <ImageCropperModal
@@ -82,16 +77,13 @@ export function PostTextCoverCropButton(props: Props) {
           isOpen={true}
           cropWidth={imageSize.width}
           cropHeight={imageSize.height}
-          title={t(
-            "カバー画像をズームして切り抜く",
-            "Zoom and crop the cover image",
-          )}
+          title={t`カバー画像をズームして切り抜く`}
           aspectOptions={aspectOptions}
           isKeepCroppedSize
           fileExtension="webp"
           onCrop={(croppedImage) => {
             props.onCrop(croppedImage)
-            toast(t("カバー画像を切り抜きました", "Cover image cropped"))
+            toast(t`カバー画像を切り抜きました`)
           }}
           onClose={() => setImageSize(null)}
         />

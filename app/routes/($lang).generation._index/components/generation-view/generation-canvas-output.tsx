@@ -1,8 +1,8 @@
+import { useLingui } from "@lingui/react/macro"
 import { useQuery } from "@apollo/client/index"
 import { graphql } from "gql.tada"
 import { useContext, useEffect, useMemo, useRef } from "react"
 import { AuthContext } from "~/contexts/auth-context"
-import { useTranslation } from "~/hooks/use-translation"
 import { GenerationCanvasActions } from "~/routes/($lang).generation._index/components/generation-view/generation-canvas-actions"
 import { useCachedImageGenerationResult } from "~/routes/($lang).generation._index/hooks/use-cached-image-generation-result"
 import { useCachedImageGenerationTask } from "~/routes/($lang).generation._index/hooks/use-cached-image-generation-task"
@@ -20,7 +20,7 @@ type Props = {
 
 /** 生成直後の画像、または選択中の履歴画像を中央に表示する。下に保存・共有・投稿などの操作を並べる */
 export function GenerationCanvasOutput(props: Props) {
-  const t = useTranslation()
+  const { t } = useLingui()
   const authContext = useContext(AuthContext)
   const context = useGenerationContext()
   const { data, refetch } = useQuery(GenerationCanvasOutputQuery, {
@@ -76,10 +76,7 @@ export function GenerationCanvasOutput(props: Props) {
   if (!selected?.imageUrl) {
     return (
       <div className="flex min-h-0 flex-1 items-center justify-center rounded-xl border border-dashed bg-background/70 p-8 text-center text-muted-foreground text-sm">
-        {t(
-          "生成した画像がここに表示されます",
-          "Your generated images will appear here",
-        )}
+        {t`生成した画像がここに表示されます`}
       </div>
     )
   }
@@ -90,7 +87,7 @@ export function GenerationCanvasOutput(props: Props) {
         <img
           key={selected.id}
           src={normalizeGenerativeFileUrl(selected.imageUrl)}
-          alt={selected.prompt ?? t("生成画像", "Generated image")}
+          alt={selected.prompt ?? t`生成画像`}
           className="max-h-full max-w-full object-contain"
         />
       </div>

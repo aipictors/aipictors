@@ -1,3 +1,4 @@
+import { useLingui } from "@lingui/react/macro"
 import { useMutation } from "@apollo/client/index"
 import { graphql } from "gql.tada"
 import { useState } from "react"
@@ -12,7 +13,6 @@ import {
   AlertDialogTitle,
 } from "~/components/ui/alert-dialog"
 import { Button } from "~/components/ui/button"
-import { useTranslation } from "~/hooks/use-translation"
 import type { IntrospectionEnum } from "~/lib/introspection-enum"
 import {
   MY_COLLECTION_GRID_CLASS,
@@ -43,7 +43,7 @@ type Props = {
  * シリーズ一覧
  */
 export function AlbumsList(props: Props) {
-  const t = useTranslation()
+  const { t } = useLingui()
   const [deletingAlbum, setDeletingAlbum] = useState<Album | null>(null)
   const [deleteAlbum, { loading }] = useMutation(deleteAlbumMutation)
 
@@ -60,14 +60,10 @@ export function AlbumsList(props: Props) {
     if (deletingAlbum === null) return
     try {
       await deleteAlbum({ variables: { input: { albumId: deletingAlbum.id } } })
-      toast(t("シリーズを削除しました", "Series deleted"))
+      toast(t`シリーズを削除しました`)
       props.refetch()
     } catch (error) {
-      toast(
-        error instanceof Error
-          ? error.message
-          : t("削除できませんでした", "Could not delete"),
-      )
+      toast(error instanceof Error ? error.message : t`削除できませんでした`)
     }
     setDeletingAlbum(null)
   }
@@ -96,24 +92,18 @@ export function AlbumsList(props: Props) {
         <AlertDialogContent>
           <AlertDialogHeader>
             <AlertDialogTitle>
-              {t(
-                `「${deletingAlbum?.title}」を削除しますか？`,
-                `Delete "${deletingAlbum?.title}"?`,
-              )}
+              {t`「${deletingAlbum?.title}」を削除しますか？`}
             </AlertDialogTitle>
             <AlertDialogDescription>
-              {t(
-                "シリーズだけを削除します。中の作品は消えません。",
-                "Only the series is deleted. Its works stay.",
-              )}
+              {t`シリーズだけを削除します。中の作品は消えません。`}
             </AlertDialogDescription>
           </AlertDialogHeader>
           <AlertDialogFooter>
             <AlertDialogCancel disabled={loading}>
-              {t("キャンセル", "Cancel")}
+              {t`キャンセル`}
             </AlertDialogCancel>
             <Button variant="destructive" disabled={loading} onClick={onDelete}>
-              {t("削除する", "Delete")}
+              {t`削除する`}
             </Button>
           </AlertDialogFooter>
         </AlertDialogContent>

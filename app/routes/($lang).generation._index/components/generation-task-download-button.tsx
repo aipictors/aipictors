@@ -1,7 +1,7 @@
+import { useLingui } from "@lingui/react/macro"
 import { DownloadIcon, Loader2Icon } from "lucide-react"
 import { useState } from "react"
 import { toast } from "sonner"
-import { useTranslation } from "~/hooks/use-translation"
 import { cn } from "~/lib/utils"
 import { downloadImageFile } from "~/routes/($lang).generation._index/utils/download-image-file"
 import { toJstFileTimestamp } from "~/utils/to-jst-file-timestamp"
@@ -17,7 +17,7 @@ type Props = {
  * PC はカーソルを乗せたとき、スマホは常に表示する
  */
 export function GenerationTaskDownloadButton(props: Props) {
-  const t = useTranslation()
+  const { t } = useLingui()
 
   const [isDownloading, setIsDownloading] = useState(false)
 
@@ -27,7 +27,7 @@ export function GenerationTaskDownloadButton(props: Props) {
     event.stopPropagation()
     if (isDownloading) return
     if (!props.imageUrl) {
-      toast(t("画像が存在しません", "The image does not exist"))
+      toast(t`画像が存在しません`)
       return
     }
 
@@ -57,8 +57,8 @@ export function GenerationTaskDownloadButton(props: Props) {
   return (
     <button
       type="button"
-      aria-label={t("画像をダウンロード", "Download image")}
-      title={t("ダウンロード", "Download")}
+      aria-label={t`画像をダウンロード`}
+      title={t`ダウンロード`}
       disabled={isDownloading}
       onClick={onDownload}
       className={cn(

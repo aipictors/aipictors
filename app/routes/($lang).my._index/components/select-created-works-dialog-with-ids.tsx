@@ -1,3 +1,4 @@
+import { useLingui } from "@lingui/react/macro"
 import { toResizedImageUrl } from "~/utils/resized-image-url"
 import { useQuery } from "@apollo/client/index"
 // ----- dnd-kit -----
@@ -40,7 +41,6 @@ import {
 import { ScrollArea } from "~/components/ui/scroll-area"
 import { Tabs, TabsList, TabsTrigger } from "~/components/ui/tabs"
 import { AuthContext } from "~/contexts/auth-context"
-import { useTranslation } from "~/hooks/use-translation"
 import { cn } from "~/lib/utils"
 import { AlbumWorkLimitUpgradeDialog } from "~/routes/($lang).my._index/components/album-work-limit-upgrade-dialog"
 import {
@@ -137,7 +137,7 @@ function SortableItem(props: SortableItemProps) {
  * 作成済みの作品選択ダイアログ
  */
 export function SelectCreatedWorksDialogWithIds(props: Props) {
-  const t = useTranslation()
+  const { t } = useLingui()
   const appContext = useContext(AuthContext)
 
   const [isOpen, setIsOpen] = useState<boolean>(false)
@@ -269,12 +269,7 @@ export function SelectCreatedWorksDialogWithIds(props: Props) {
         return [...currentIds, work.id]
       }
 
-      toast(
-        t(
-          `選択できる作品数は${props.limit}つまでです。`,
-          `You can select up to ${props.limit} works.`,
-        ),
-      )
+      toast(t`選択できる作品数は${props.limit}つまでです。`)
 
       if (getAlbumWorksLimitUpgradeTarget(props.currentPassType)) {
         setIsUpgradeDialogOpen(true)
@@ -346,7 +341,7 @@ export function SelectCreatedWorksDialogWithIds(props: Props) {
               </span>
               {isInOtherAlbum && (
                 <span className="absolute top-1.5 right-1.5 rounded bg-background/90 px-1 py-0.5 text-[10px] text-foreground shadow-sm">
-                  {t("他シリーズ", "Other series")}
+                  {t`他シリーズ`}
                 </span>
               )}
             </button>
@@ -440,7 +435,10 @@ export function SelectCreatedWorksDialogWithIds(props: Props) {
             <div className="flex w-[min(100vw-2rem,32rem)] items-center gap-3 rounded-xl border bg-background p-3 shadow-lg">
               <img
                 className="size-20 rounded-lg object-cover"
-                src={toResizedImageUrl(activeDragItem.smallThumbnailImageURL, 240)}
+                src={toResizedImageUrl(
+                  activeDragItem.smallThumbnailImageURL,
+                  240,
+                )}
                 alt=""
               />
               <p className="line-clamp-2 font-medium text-sm">
@@ -473,13 +471,10 @@ export function SelectCreatedWorksDialogWithIds(props: Props) {
         >
           <ImagesIcon className="size-7" />
           <span className="font-medium text-foreground text-sm">
-            {t("作品を選ぶ", "Select works")}
+            {t({ message: `作品を選ぶ`, context: "Select works" })}
           </span>
           <span className="text-xs">
-            {t(
-              "投稿済みの作品から、シリーズに入れる作品を選びます",
-              "Choose works from your posts",
-            )}
+            {t`投稿済みの作品から、シリーズに入れる作品を選びます`}
           </span>
         </button>
       ) : (
@@ -514,7 +509,7 @@ export function SelectCreatedWorksDialogWithIds(props: Props) {
                 type="button"
                 onClick={openPicker}
                 className="flex aspect-square flex-col items-center justify-center gap-0.5 rounded-md border-2 border-dashed text-muted-foreground text-xs hover:border-primary/50 hover:text-foreground"
-                aria-label={t("作品を追加", "Add works")}
+                aria-label={t`作品を追加`}
               >
                 <PlusIcon className="size-5" />
               </button>
@@ -527,7 +522,7 @@ export function SelectCreatedWorksDialogWithIds(props: Props) {
             className="w-full"
             onClick={openPicker}
           >
-            {t("作品の追加・並び替え", "Add or reorder works")}
+            {t`作品の追加・並び替え`}
           </Button>
         </div>
       )}
@@ -536,7 +531,9 @@ export function SelectCreatedWorksDialogWithIds(props: Props) {
       <Dialog open={isOpen} onOpenChange={(opened) => setIsOpen(opened)}>
         <DialogContent className="flex max-h-[90svh] w-[calc(100vw-1rem)] max-w-4xl flex-col gap-0 overflow-hidden p-0 sm:w-full">
           <DialogHeader className="shrink-0 space-y-3 border-b px-4 pt-4 pr-12 pb-3 text-left sm:px-6">
-            <DialogTitle>{t("作品を選ぶ", "Select works")}</DialogTitle>
+            <DialogTitle>
+              {t({ message: `作品を選ぶ`, context: "Select works" })}
+            </DialogTitle>
             <Tabs
               value={tab}
               onValueChange={(value) =>
@@ -544,11 +541,9 @@ export function SelectCreatedWorksDialogWithIds(props: Props) {
               }
             >
               <TabsList className="grid w-full grid-cols-2 sm:w-80">
-                <TabsTrigger value="NO_SELECTED">
-                  {t("作品一覧", "All works")}
-                </TabsTrigger>
+                <TabsTrigger value="NO_SELECTED">{t`作品一覧`}</TabsTrigger>
                 <TabsTrigger value="SELECTED">
-                  {t("選択中・並び順", "Selected")}
+                  {t`選択中・並び順`}
                   <span className="ml-1.5 rounded-full bg-primary/10 px-1.5 text-primary text-xs tabular-nums">
                     {props.selectedWorkIds.length}
                   </span>
@@ -562,10 +557,7 @@ export function SelectCreatedWorksDialogWithIds(props: Props) {
               (works.length > 0 ? (
                 <>
                   <p className="mb-2 text-muted-foreground text-xs">
-                    {t(
-                      "タップした順番がシリーズの並び順になります。もう一度タップすると選択を外せます。",
-                      "Tap works in the order you want. Tap again to deselect.",
-                    )}
+                    {t`タップした順番がシリーズの並び順になります。もう一度タップすると選択を外せます。`}
                   </p>
                   {renderWorks(works)}
                 </>
@@ -573,29 +565,20 @@ export function SelectCreatedWorksDialogWithIds(props: Props) {
                 <div className="flex flex-col items-center gap-2 py-12 text-center text-muted-foreground text-sm">
                   <ImageIcon className="size-8 opacity-70" />
                   {worksResult.loading
-                    ? t("読み込み中…", "Loading…")
-                    : t(
-                        "まだ投稿した作品がありません。作品を投稿してからシリーズを作れます。",
-                        "No works yet. Post works first to create a series.",
-                      )}
+                    ? t`読み込み中…`
+                    : t`まだ投稿した作品がありません。作品を投稿してからシリーズを作れます。`}
                 </div>
               ))}
             {tab === "SELECTED" && (
               <>
                 <p className="mb-3 text-muted-foreground text-xs">
-                  {t(
-                    "右の持ち手をドラッグ（スマホは長押し）して並び替えると、その順番でシリーズに並びます。",
-                    "Drag the handle to reorder. This order is used in the series.",
-                  )}
+                  {t`右の持ち手をドラッグ（スマホは長押し）して並び替えると、その順番でシリーズに並びます。`}
                 </p>
                 {sortedSelectedWorks.length > 0 ? (
                   renderSelectedWorksDnD()
                 ) : (
                   <div className="rounded-lg border border-dashed p-6 text-center text-muted-foreground text-sm">
-                    {t(
-                      "まだ選んでいません。「作品一覧」から選んでください。",
-                      "Nothing selected yet. Pick works from All works.",
-                    )}
+                    {t`まだ選んでいません。「作品一覧」から選んでください。`}
                   </div>
                 )}
               </>
@@ -631,7 +614,7 @@ export function SelectCreatedWorksDialogWithIds(props: Props) {
                   </span>
                 )}
                 <span className="text-muted-foreground">
-                  {t(" 作品を選択中", " selected")}
+                  {t` 作品を選択中`}
                 </span>
                 {nextUpgrade &&
                   props.limit !== undefined &&
@@ -641,7 +624,7 @@ export function SelectCreatedWorksDialogWithIds(props: Props) {
                       className="ml-2 font-medium text-primary text-xs underline-offset-4 hover:underline"
                       onClick={() => setIsUpgradeDialogOpen(true)}
                     >
-                      {t("上限を増やす", "Raise the limit")}
+                      {t`上限を増やす`}
                     </button>
                   )}
               </div>
@@ -650,7 +633,7 @@ export function SelectCreatedWorksDialogWithIds(props: Props) {
                 className="shrink-0"
                 onClick={() => setIsOpen(false)}
               >
-                {t("完了", "Done")}
+                {t`完了`}
               </Button>
             </div>
           </div>

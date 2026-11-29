@@ -1,3 +1,4 @@
+import { useLingui } from "@lingui/react/macro"
 import { Trash2 } from "lucide-react"
 import { useState } from "react"
 import {
@@ -11,7 +12,6 @@ import {
   AlertDialogTitle,
   AlertDialogTrigger,
 } from "~/components/ui/alert-dialog"
-import { useTranslation } from "~/hooks/use-translation"
 import { GenerationMenuButton } from "~/routes/($lang).generation._index/components/generation-menu-button"
 
 type Props = {
@@ -20,7 +20,7 @@ type Props = {
 }
 
 export function GenerationTaskDeleteMemoConfirmDialog(props: Props) {
-  const t = useTranslation()
+  const { t } = useLingui()
   const [isOpen, setIsOpen] = useState(false)
 
   const handleNext = () => {
@@ -32,9 +32,9 @@ export function GenerationTaskDeleteMemoConfirmDialog(props: Props) {
     <AlertDialog open={isOpen} onOpenChange={setIsOpen}>
       <AlertDialogTrigger asChild>
         <GenerationMenuButton
-          title={t("生成履歴を削除する", "Delete generation history")}
+          title={t`生成履歴を削除する`}
           onClick={() => setIsOpen(true)}
-          text={t("削除", "Delete")}
+          text={t`削除`}
           icon={Trash2}
           isLoading={props.isDeletedLoading}
           disabled={props.isDeletedLoading}
@@ -42,18 +42,16 @@ export function GenerationTaskDeleteMemoConfirmDialog(props: Props) {
       </AlertDialogTrigger>
       <AlertDialogContent>
         <AlertDialogHeader>
-          <AlertDialogTitle>{t("確認", "Confirm")}</AlertDialogTitle>
+          <AlertDialogTitle>{t`確認`}</AlertDialogTitle>
           <AlertDialogDescription>
-            {t("本当に削除しますか？", "Are you sure you want to delete this?")}
+            {t`本当に削除しますか？`}
           </AlertDialogDescription>
         </AlertDialogHeader>
         <AlertDialogFooter>
           <AlertDialogCancel onClick={() => setIsOpen(false)}>
-            {t("キャンセル", "Cancel")}
+            {t`キャンセル`}
           </AlertDialogCancel>
-          <AlertDialogAction onClick={handleNext}>
-            {t("削除", "Delete")}
-          </AlertDialogAction>
+          <AlertDialogAction onClick={handleNext}>{t`削除`}</AlertDialogAction>
         </AlertDialogFooter>
       </AlertDialogContent>
     </AlertDialog>

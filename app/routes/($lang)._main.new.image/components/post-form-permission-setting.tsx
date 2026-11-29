@@ -1,7 +1,7 @@
+import { useLingui } from "@lingui/react/macro"
 import { useEffect, useState } from "react"
 import { Card, CardContent } from "~/components/ui/card"
 import { Checkbox } from "~/components/ui/checkbox"
-import { useTranslation } from "~/hooks/use-translation"
 
 type Props = {
   isTagEditableChecked?: boolean
@@ -22,7 +22,7 @@ export function PostFormPermissionSetting(props: Props) {
     props.isCommentsEditableChecked,
   )
 
-  const t = useTranslation()
+  const { t } = useLingui()
 
   useEffect(() => {
     setIsTagEditableChecked(props.isTagEditableChecked)
@@ -32,9 +32,7 @@ export function PostFormPermissionSetting(props: Props) {
   return (
     <Card>
       <CardContent className="space-y-2 p-4">
-        <p className="font-bold text-sm">
-          {t("許可の設定", "Permission Settings")}
-        </p>
+        <p className="font-bold text-sm">{t`許可の設定`}</p>
         <div className="flex items-center space-x-2">
           <Checkbox
             onCheckedChange={(_value: boolean) => {
@@ -45,7 +43,7 @@ export function PostFormPermissionSetting(props: Props) {
             checked={!isTagEditableChecked}
           />
           <label className="text-sm" htmlFor="tag-editable">
-            {t("タグの編集を許可しない", "Disallow tag editing")}
+            {t`タグの編集を許可しない`}
           </label>
         </div>
         <div className="flex items-center space-x-2">
@@ -58,7 +56,7 @@ export function PostFormPermissionSetting(props: Props) {
             checked={!isCommentsEditableChecked}
           />
           <label className="text-sm" htmlFor="comments-editable">
-            {t("コメントを許可しない", "Disallow comments")}
+            {t`コメントを許可しない`}
           </label>
         </div>
       </CardContent>

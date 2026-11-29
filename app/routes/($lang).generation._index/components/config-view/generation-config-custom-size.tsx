@@ -1,7 +1,7 @@
+import { useLingui } from "@lingui/react/macro"
 import { useEffect, useState } from "react"
 import { Input } from "~/components/ui/input"
 import { Slider } from "~/components/ui/slider"
-import { useTranslation } from "~/hooks/use-translation"
 import { Link } from "~/lib/app/locale-router"
 import { cn } from "~/lib/utils"
 import {
@@ -25,7 +25,7 @@ const quickLongSides = [1024, 1536, 2048]
  * 幅と高さの指定（数字の入力とスライダーのどちらでも変えられる）
  */
 export function GenerationConfigCustomSize(props: Props) {
-  const t = useTranslation()
+  const { t } = useLingui()
 
   const pixels = props.width * props.height
 
@@ -45,18 +45,18 @@ export function GenerationConfigCustomSize(props: Props) {
   return (
     <div className="space-y-3 rounded-xl border bg-muted/20 p-3">
       <SideField
-        label={t("幅", "Width")}
+        label={t`幅`}
         value={props.width}
         onChange={(width) => props.onChange(width, props.height)}
       />
       <SideField
-        label={t("高さ", "Height")}
+        label={t`高さ`}
         value={props.height}
         onChange={(height) => props.onChange(props.width, height)}
       />
       <div className="flex items-center gap-1.5">
         <span className="shrink-0 text-muted-foreground text-xs">
-          {t("長辺", "Long side")}
+          {t`長辺`}
         </span>
         {quickLongSides.map((longSide) => (
           <button
@@ -76,19 +76,13 @@ export function GenerationConfigCustomSize(props: Props) {
         ))}
       </div>
       <p className="text-muted-foreground text-xs">
-        {t(
-          `${customGenerationSizeMin}〜${customGenerationSizeMax} の範囲で指定してください（8 の倍数にそろえます）。今のサイズは約 ${(pixels / 1_000_000).toFixed(1)} メガピクセルです。`,
-          `Use ${customGenerationSizeMin}-${customGenerationSizeMax} (rounded to multiples of 8). Now about ${(pixels / 1_000_000).toFixed(1)} megapixels.`,
-        )}
+        {t`${customGenerationSizeMin}〜${customGenerationSizeMax} の範囲で指定してください（8 の倍数にそろえます）。今のサイズは約 ${(pixels / 1_000_000).toFixed(1)} メガピクセルです。`}
       </p>
       {isOverFreeLimit && (
         <p className="text-rose-600 text-xs dark:text-rose-400">
-          {t(
-            "サブスクに入っていない場合は 2048×2048（約4メガピクセル）までです。",
-            "Without a plan, the limit is 2048×2048 (about 4 megapixels). ",
-          )}
+          {t`サブスクに入っていない場合は 2048×2048（約4メガピクセル）までです。`}
           <Link to="/plus" className="underline">
-            {t("プランを見る", "See plans")}
+            {t`プランを見る`}
           </Link>
         </p>
       )}
@@ -105,7 +99,7 @@ function SideField(props: {
   value: number
   onChange(value: number): void
 }) {
-  const t = useTranslation()
+  const { t } = useLingui()
 
   const [text, setText] = useState(String(props.value))
 
@@ -170,10 +164,7 @@ function SideField(props: {
       </div>
       {isOutOfRange && (
         <p className="text-rose-600 text-xs dark:text-rose-400">
-          {t(
-            `${customGenerationSizeMin}〜${customGenerationSizeMax} の範囲で指定してください`,
-            `Use a value from ${customGenerationSizeMin} to ${customGenerationSizeMax}`,
-          )}
+          {t`${customGenerationSizeMin}〜${customGenerationSizeMax} の範囲で指定してください`}
         </p>
       )}
     </div>

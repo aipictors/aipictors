@@ -1,10 +1,10 @@
+import { useLingui } from "@lingui/react/macro"
 import { type FragmentOf, graphql } from "gql.tada"
 import {
   PhotoAlbumWorkFragment,
   ResponsivePhotoWorksAlbum,
 } from "~/components/responsive-photo-works-album"
 import { Button } from "~/components/ui/button"
-import { useTranslation } from "~/hooks/use-translation"
 import { Link } from "~/lib/app/locale-router"
 import { cn } from "~/lib/utils"
 import { HomeCroppedWorkList } from "~/routes/($lang)._main._index/components/home-cropped-work-list"
@@ -29,7 +29,7 @@ type Props = {
 }
 
 export function HomeWorkSection(props: Props) {
-  const t = useTranslation()
+  const { t } = useLingui()
 
   return (
     <section className={cn(props.title ? "space-y-4" : "gap-y-4")}>
@@ -39,13 +39,15 @@ export function HomeWorkSection(props: Props) {
           description={props.description}
           tooltip={props.tooltip}
           link={props.link}
-          linkLabel={t("すべて見る", "All")}
+          linkLabel={t({ message: `すべて見る`, context: "All" })}
         />
       ) : (
         props.link && (
           <div className="flex items-center justify-end">
             <Button asChild variant={"secondary"} size={"sm"}>
-              <Link to={props.link}>{t("すべて見る", "All")}</Link>
+              <Link to={props.link}>
+                {t({ message: `すべて見る`, context: "All" })}
+              </Link>
             </Button>
           </div>
         )

@@ -1,7 +1,7 @@
+import { useLingui } from "@lingui/react/macro"
 import { CrossPlatformTooltip } from "~/components/cross-platform-tooltip"
 import { Input } from "~/components/ui/input"
 import { Slider } from "~/components/ui/slider"
-import { useTranslation } from "~/hooks/use-translation"
 import {
   ControlNetMethodDetail,
   ControlNetMethodGrid,
@@ -24,7 +24,7 @@ type Props = {
  * ControlNet設定ダイアログ内容（手法をサムネで選び、見本と強さを出す）
  */
 export function GenerationConfigControlNetDialogContents(props: Props) {
-  const t = useTranslation()
+  const { t } = useLingui()
 
   const methods = listControlNetMethods(props.modelType)
 
@@ -46,10 +46,7 @@ export function GenerationConfigControlNetDialogContents(props: Props) {
 
       {selectedMethod === null ? (
         <p className="text-muted-foreground text-xs">
-          {t(
-            "サムネを押すと、参考画像からどう生成されるかの見本が出ます。",
-            "Tap a thumbnail to see how the reference image is used.",
-          )}
+          {t`サムネを押すと、参考画像からどう生成されるかの見本が出ます。`}
         </p>
       ) : (
         <ControlNetMethodDetail method={selectedMethod} />
@@ -58,17 +55,14 @@ export function GenerationConfigControlNetDialogContents(props: Props) {
       {selectedMethod?.isWeightAdjustable && (
         <div className="flex flex-col gap-1">
           <div className="flex gap-x-2">
-            <div className="text-sm">{t("強さ", "Weight")}</div>
+            <div className="text-sm">{t`強さ`}</div>
             <CrossPlatformTooltip
-              text={t(
-                "どのくらい参考画像を反映するかです。",
-                "How strongly the reference image is followed.",
-              )}
+              text={t`どのくらい参考画像を反映するかです。`}
             />
           </div>
           <div className="flex items-center gap-x-2">
             <Slider
-              aria-label={t("ControlNetの強さ", "ControlNet weight")}
+              aria-label={t`ControlNetの強さ`}
               className="color-pink w-full"
               min={0.1}
               max={2.0}

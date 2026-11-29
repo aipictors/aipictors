@@ -1,3 +1,4 @@
+import { useLingui } from "@lingui/react/macro"
 import { useMutation } from "@apollo/client/index"
 import { graphql } from "gql.tada"
 import { Loader2, Settings2Icon } from "lucide-react"
@@ -12,7 +13,6 @@ import {
   DropdownMenuSeparator,
   DropdownMenuTrigger,
 } from "~/components/ui/dropdown-menu"
-import { useTranslation } from "~/hooks/use-translation"
 import { useGenerationContext } from "~/routes/($lang).generation._index/hooks/use-generation-context"
 import type { TaskListThumbnailType } from "~/routes/($lang).generation._index/types/task-list-thumbnail-type"
 
@@ -29,7 +29,7 @@ type Props = {
  */
 export function GenerationTaskActionDropdownMenu(props: Props) {
   const context = useGenerationContext()
-  const t = useTranslation()
+  const { t } = useLingui()
 
   /**
    * 予約生成が可能かどうか
@@ -55,7 +55,7 @@ export function GenerationTaskActionDropdownMenu(props: Props) {
   const onDeleteReservedTasks = async () => {
     try {
       await deleteReservedTasks()
-      toast(t("予約タスクを削除しました", "Reserved tasks deleted"))
+      toast(t`予約タスクを削除しました`)
     } catch (error) {
       if (error instanceof Error) {
         toast(error.message)
@@ -69,27 +69,25 @@ export function GenerationTaskActionDropdownMenu(props: Props) {
         <Button
           variant={"ghost"}
           size={"icon"}
-          title={t("表示の設定", "Display settings")}
-          aria-label={t("表示の設定", "Display settings")}
+          title={t`表示の設定`}
+          aria-label={t`表示の設定`}
         >
           <Settings2Icon className="w-4" />
         </Button>
       </DropdownMenuTrigger>
       <DropdownMenuContent align="end">
-        <DropdownMenuLabel>
-          {t("サムネイルの画質", "Thumbnail quality")}
-        </DropdownMenuLabel>
+        <DropdownMenuLabel>{t`サムネイルの画質`}</DropdownMenuLabel>
         <DropdownMenuCheckboxItem
           checked={props.thumbnailType === "light"}
           onCheckedChange={props.onChangeThumbnailType.bind(null, "light")}
         >
-          {t("低画質（軽い）", "Low (faster)")}
+          {t`低画質（軽い）`}
         </DropdownMenuCheckboxItem>
         <DropdownMenuCheckboxItem
           checked={props.thumbnailType === "original"}
           onCheckedChange={props.onChangeThumbnailType.bind(null, "original")}
         >
-          {t("高画質", "High")}
+          {t`高画質`}
         </DropdownMenuCheckboxItem>
         {isEnabledReservedGeneration() && (
           <>
@@ -101,7 +99,7 @@ export function GenerationTaskActionDropdownMenu(props: Props) {
               {isDeletingReservedTasks && (
                 <Loader2 className="mr-2 w-4 animate-spin" />
               )}
-              {t("予約をすべて取り消す", "Cancel all reserved")}
+              {t`予約をすべて取り消す`}
             </DropdownMenuItem>
           </>
         )}

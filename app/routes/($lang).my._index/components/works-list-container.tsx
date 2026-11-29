@@ -1,10 +1,10 @@
+import { useLingui } from "@lingui/react/macro"
 import { useQuery } from "@apollo/client/index"
 import { graphql } from "gql.tada"
 import { useContext, useEffect, useMemo } from "react"
 import { ResponsivePagination } from "~/components/responsive-pagination"
 import { Button } from "~/components/ui/button"
 import { AuthContext } from "~/contexts/auth-context"
-import { useTranslation } from "~/hooks/use-translation"
 import type { IntrospectionEnum } from "~/lib/introspection-enum"
 import { cn } from "~/lib/utils"
 import {
@@ -33,7 +33,7 @@ type Props = {
  * 作品一覧コンテナ
  */
 export function WorksListContainer(props: Props) {
-  const t = useTranslation()
+  const { t } = useLingui()
   const authContext = useContext(AuthContext)
 
   // 一覧と件数は同じ条件で数える（予約投稿の分だけ件数が合わないことがあった）
@@ -112,17 +112,12 @@ export function WorksListContainer(props: Props) {
   if (error && works === undefined) {
     return (
       <div className="flex flex-col items-center gap-3 rounded-xl border border-dashed px-6 py-14 text-center">
-        <p className="font-medium">
-          {t("作品を読み込めませんでした", "Could not load your works")}
-        </p>
+        <p className="font-medium">{t`作品を読み込めませんでした`}</p>
         <p className="text-muted-foreground text-sm">
-          {t(
-            "混み合っている可能性があります。少し待ってからお試しください。",
-            "The site may be busy. Please try again shortly.",
-          )}
+          {t`混み合っている可能性があります。少し待ってからお試しください。`}
         </p>
         <Button variant="outline" onClick={() => void refetch()}>
-          {t("もう一度読み込む", "Retry")}
+          {t`もう一度読み込む`}
         </Button>
       </div>
     )

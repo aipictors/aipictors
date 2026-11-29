@@ -1,5 +1,5 @@
+import { useLingui } from "@lingui/react/macro"
 import { Loader2Icon } from "lucide-react"
-import { useTranslation } from "~/hooks/use-translation"
 
 type Props = {
   /** 説明の下に出す小さな文（未ログインの案内など）。省略時は読み込み中の表示 */
@@ -14,21 +14,18 @@ type Props = {
  * 一番大きく見える要素（LCP）も最初の描画で決まる。
  */
 export function FollowFeedNotice(props: Props): React.ReactNode {
-  const t = useTranslation()
+  const { t } = useLingui()
 
   return (
     <div className="flex h-64 flex-col items-center justify-center gap-3 px-4 text-center">
       <p className="text-base">
-        {t(
-          "フォローしたユーザーの新しい作品が、ここに新着順で表示されます",
-          "New works from users you follow appear here, newest first",
-        )}
+        {t`フォローしたユーザーの新しい作品が、ここに新着順で表示されます`}
       </p>
       <div className="flex h-6 items-center text-muted-foreground text-sm">
         {props.children ?? (
           <Loader2Icon
             className="size-5 animate-spin text-border"
-            aria-label={t("読み込み中", "Loading")}
+            aria-label={t`読み込み中`}
           />
         )}
       </div>

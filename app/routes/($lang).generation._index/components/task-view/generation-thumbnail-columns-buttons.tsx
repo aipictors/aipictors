@@ -1,6 +1,6 @@
+import { useLingui } from "@lingui/react/macro"
 import { ChevronLeftIcon, ChevronRightIcon } from "lucide-react"
 import { Button } from "~/components/ui/button"
-import { useTranslation } from "~/hooks/use-translation"
 import { cn } from "~/lib/utils"
 import {
   columnsToThumbnailSize,
@@ -21,7 +21,7 @@ type Props = {
  * 1〜4 列はボタンで直接選び、5 列以上は ▶ で 1 列ずつ増やす
  */
 export function GenerationThumbnailColumnsButtons(props: Props) {
-  const t = useTranslation()
+  const { t } = useLingui()
 
   const columns = thumbnailSizeToColumns(props.thumbnailSize)
 
@@ -30,16 +30,13 @@ export function GenerationThumbnailColumnsButtons(props: Props) {
   )
 
   return (
-    <div
-      className="flex shrink-0 items-center"
-      title={t("表示列数", "Columns")}
-    >
+    <div className="flex shrink-0 items-center" title={t`表示列数`}>
       <Button
         variant="ghost"
         size="icon"
         className="size-7"
-        title={t("列を減らす", "Fewer columns")}
-        aria-label={t("列を減らす", "Fewer columns")}
+        title={t`列を減らす`}
+        aria-label={t`列を減らす`}
         disabled={columns <= MIN_THUMBNAIL_COLUMNS}
         onClick={() =>
           props.setThumbnailSize(stepThumbnailSize(props.thumbnailSize, -1))
@@ -56,7 +53,7 @@ export function GenerationThumbnailColumnsButtons(props: Props) {
             "hidden size-7 text-xs sm:inline-flex",
             value === columns && "font-bold",
           )}
-          title={t(`${value} 列で表示`, `${value} columns`)}
+          title={t`${value} 列で表示`}
           aria-pressed={value === columns}
           onClick={() => props.setThumbnailSize(columnsToThumbnailSize(value))}
         >
@@ -77,8 +74,8 @@ export function GenerationThumbnailColumnsButtons(props: Props) {
         variant="ghost"
         size="icon"
         className="size-7"
-        title={t("列を増やす", "More columns")}
-        aria-label={t("列を増やす", "More columns")}
+        title={t`列を増やす`}
+        aria-label={t`列を増やす`}
         disabled={columns >= MAX_THUMBNAIL_COLUMNS}
         onClick={() =>
           props.setThumbnailSize(stepThumbnailSize(props.thumbnailSize, 1))

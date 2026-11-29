@@ -1,7 +1,7 @@
+import { useLingui } from "@lingui/react/macro"
 import * as RadioGroupPrimitive from "@radix-ui/react-radio-group"
 import { useEffect, useMemo, useState } from "react"
 import { RadioGroup } from "~/components/ui/radio-group"
-import { useTranslation } from "~/hooks/use-translation"
 import { GenerationConfigControlNet } from "~/routes/($lang).generation._index/components/config-view/generation-config-control-net"
 import { GenerationConfigI2i } from "~/routes/($lang).generation._index/components/config-view/generation-config-i2i"
 import {
@@ -20,7 +20,7 @@ type ReferenceImageMode = "none" | "i2i" | "controlnet" | "composite"
 export function GenerationConfigReferenceImage() {
   const context = useGenerationContext()
   const userModelSelection = useUserModelSelection()
-  const t = useTranslation()
+  const { t } = useLingui()
 
   const hasI2iImage = context.config.i2iImageBase64 !== ""
   const hasControlNetImage =
@@ -124,26 +124,20 @@ export function GenerationConfigReferenceImage() {
   }[] = [
     {
       value: "none",
-      label: t("なし", "None"),
-      description: t("参照画像を使いません。", "No reference image."),
+      label: t({ message: `なし`, context: "None" }),
+      description: t`参照画像を使いません。`,
     },
     {
       value: "i2i",
-      label: t("画像から生成", "Generate from image"),
-      description: t(
-        "元画像をベースに生成します（構図や雰囲気を引き継ぎたいとき）。",
-        "Generate based on the input image (inherit composition/mood).",
-      ),
+      label: t({ message: `画像から生成`, context: "Generate from image" }),
+      description: t`元画像をベースに生成します（構図や雰囲気を引き継ぎたいとき）。`,
     },
     ...(controlNetUnsupportedLabel === null
       ? [
           {
             value: "controlnet" as const,
-            label: t("ControlNet", "ControlNet"),
-            description: t(
-              "輪郭・ポーズなどを参考に、より厳密に誘導して生成します。",
-              "Guide generation more strictly using edges/pose, etc.",
-            ),
+            label: t`ControlNet`,
+            description: t`輪郭・ポーズなどを参考に、より厳密に誘導して生成します。`,
           },
         ]
       : []),
@@ -154,11 +148,8 @@ export function GenerationConfigReferenceImage() {
   return (
     <section className="flex flex-col gap-y-2">
       <ConfigSectionHeader
-        title={t("参照画像", "Reference image")}
-        tooltip={t(
-          "『画像から生成』と『ControlNet』はどちらか一方のみ選べます。切り替えると反対側の設定は解除されます。「3Dで構図」では人形とカメラでポーズやアングルを決められ、背景の絵との合成では両方を一緒に使います。",
-          "Choose either 'Generate from image' or 'ControlNet'. Switching clears the other setting. '3D composer' lets you set pose and camera angle with figures; compositing onto a background uses both.",
-        )}
+        title={t`参照画像`}
+        tooltip={t`『画像から生成』と『ControlNet』はどちらか一方のみ選べます。切り替えると反対側の設定は解除されます。「3Dで構図」では人形とカメラでポーズやアングルを決められ、背景の絵との合成では両方を一緒に使います。`}
       />
 
       <Scene3dButton
@@ -207,18 +198,12 @@ export function GenerationConfigReferenceImage() {
       )}
       {controlNetUnsupportedLabel !== null && (
         <p className="text-muted-foreground text-xs">
-          {t(
-            `${controlNetUnsupportedLabel} のモデルでは ControlNet を使えません（「画像から生成」は使えます）。`,
-            `ControlNet is not available for ${controlNetUnsupportedLabel} models (you can still use "Generate from image").`,
-          )}
+          {t`${controlNetUnsupportedLabel} のモデルでは ControlNet を使えません（「画像から生成」は使えます）。`}
         </p>
       )}
       {shownMode === "composite" && (
         <p className="rounded-md border border-primary/40 bg-primary/5 px-2 py-1.5 text-xs">
-          {t(
-            "「3Dで構図」の合成：背景の絵に人形を重ねた画像（画像から生成）と、人形の骨格・奥行き（ControlNet）を一緒に使います。上のボタンを選ぶと、どちらか一方だけになります。",
-            "3D composite: uses the background with figures (image-to-image) together with the figures' pose/depth (ControlNet). Picking a button above keeps only one.",
-          )}
+          {t`「3Dで構図」の合成：背景の絵に人形を重ねた画像（画像から生成）と、人形の骨格・奥行き（ControlNet）を一緒に使います。上のボタンを選ぶと、どちらか一方だけになります。`}
         </p>
       )}
 

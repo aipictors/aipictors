@@ -1,6 +1,6 @@
+import { useLingui } from "@lingui/react/macro"
 import { Card, CardContent } from "~/components/ui/card"
 import { Checkbox } from "~/components/ui/checkbox"
-import { useTranslation } from "~/hooks/use-translation"
 
 type Props = {
   titles: { date: string; title: string; note?: string | null }[] | null
@@ -31,12 +31,12 @@ export function PostFormItemTheme(props: Props) {
     return null
   }
 
-  const t = useTranslation()
+  const { t } = useLingui()
 
   return (
     <Card>
       <CardContent className="space-y-2 p-4">
-        <p className="font-bold text-sm">{t("お題参加", "Join the theme")}</p>
+        <p className="font-bold text-sm">{t`お題参加`}</p>
         <div className="flex items-center space-x-2">
           <Checkbox
             onCheckedChange={(value: boolean) => {
@@ -46,16 +46,13 @@ export function PostFormItemTheme(props: Props) {
             checked={props.isChecked}
           />
           <label className="text-sm" htmlFor="theme">
-            {t(
-              `お題「${matchingTitles.join(", ")}」に参加する`,
-              `Join the theme "${matchingTitles.join(", ")}"`,
-            )}
+            {t`お題「${matchingTitles.join(", ")}」に参加する`}
           </label>
         </div>
         {matchingNotes.length > 0 && (
           <div className="rounded-md border border-border/50 bg-muted/35 px-3 py-2 text-muted-foreground text-xs leading-5">
             <p className="mb-1 font-medium text-[11px] uppercase tracking-[0.12em] opacity-70">
-              {t("備考", "Note")}
+              {t`備考`}
             </p>
             {matchingNotes.map((note, index) => (
               <p key={`${props.targetDate}-${index}`}>{note}</p>

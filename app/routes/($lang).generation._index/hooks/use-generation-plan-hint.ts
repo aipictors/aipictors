@@ -1,3 +1,4 @@
+import { useLingui } from "@lingui/react/macro"
 import { useEffect } from "react"
 import { toast } from "sonner"
 import { TRIAL_DAYS, useLiteOffer } from "~/hooks/use-lite-offer"
@@ -18,6 +19,7 @@ export const toJstDateText = (now: Date) =>
  */
 export function useGenerationPlanHint(isEnabled: boolean) {
   const t = useTranslation()
+  const { t: tl } = useLingui()
   const liteOffer = useLiteOffer().offer
 
   useEffect(() => {
@@ -37,18 +39,12 @@ export function useGenerationPlanHint(isEnabled: boolean) {
       if (isTrial) trackGrowthEvent("trial_view", "gen_done")
       toast(
         isTrial
-          ? t(
-              `生成できました。プランなら同じ1回で4枚。ライトは${TRIAL_DAYS}日間無料で試せます（その後 ¥480/月）`,
-              `Done! On a plan, the same click makes 4 images. Try Lite free for ${TRIAL_DAYS} days (then ¥480/mo).`,
-            )
-          : t(
-              "生成できました。プランなら同じ1回で4枚まとめて作れます（初月半額）",
-              "Done! On a plan, the same click makes 4 images. Your first month is half price.",
-            ),
+          ? tl`生成できました。プランなら同じ1回で4枚。ライトは${TRIAL_DAYS}日間無料で試せます（その後 ¥480/月）`
+          : tl`生成できました。プランなら同じ1回で4枚まとめて作れます（初月半額）`,
         {
           duration: 8000,
           action: {
-            label: t("プランを見る", "See plans"),
+            label: tl`プランを見る`,
             onClick: () => {
               trackGrowthEvent("gen_done_click", "free")
               if (isTrial) trackGrowthEvent("trial_click", "gen_done")

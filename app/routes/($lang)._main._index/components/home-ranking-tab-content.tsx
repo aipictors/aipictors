@@ -1,3 +1,4 @@
+import { useLingui } from "@lingui/react/macro"
 import { ChevronRightIcon, CrownIcon } from "lucide-react"
 import { useEffect, useState } from "react"
 import {
@@ -51,6 +52,7 @@ export function HomeRankingTabContent(props: {
   isSensitive?: boolean
 }) {
   const t = useTranslation()
+  const { t: tl } = useLingui()
   const loadedRankings = props.isSensitive
     ? loadedRankingsByRating.r18
     : loadedRankingsByRating.all
@@ -86,14 +88,14 @@ export function HomeRankingTabContent(props: {
   }, [period, loadedRankings, props.isSensitive])
 
   const labels: Record<HomeRankingPeriod, string> = {
-    daily: t("デイリー", "Daily"),
-    weekly: t("ウィークリー", "Weekly"),
-    monthly: t("マンスリー", "Monthly"),
+    daily: tl`デイリー`,
+    weekly: tl`ウィークリー`,
+    monthly: tl`マンスリー`,
   }
 
   return (
     <section
-      aria-label={t("ランキング", "Rankings")}
+      aria-label={tl`ランキング`}
       className="fade-in-0 animate-in space-y-4 pb-6 duration-200"
     >
       <div className="flex items-center justify-between gap-3">
@@ -106,7 +108,7 @@ export function HomeRankingTabContent(props: {
           </span>
           <div className="min-w-0">
             <h2 className="font-black text-lg leading-tight">
-              {t("ランキング", "Rankings")}
+              {tl`ランキング`}
             </h2>
             <p className="truncate font-bold text-muted-foreground text-xs">
               {ranking ? periodTitle(t, ranking) : " "}
@@ -117,7 +119,7 @@ export function HomeRankingTabContent(props: {
           to={ranking?.href ?? rankingsPath}
           className="inline-flex shrink-0 items-center gap-0.5 font-bold text-clear-bright-blue text-sm hover:opacity-80"
         >
-          {t("もっと見る", "See all")}
+          {tl({ message: `もっと見る`, context: "See all" })}
           <ChevronRightIcon className="size-4" />
         </Link>
       </div>
@@ -158,22 +160,19 @@ export function HomeRankingTabContent(props: {
           </div>
         ) : (
           <p className="py-16 text-center text-muted-foreground text-sm">
-            {t(
-              "この期間のランキングはまだありません",
-              "No rankings for this period yet",
-            )}
+            {tl`この期間のランキングはまだありません`}
           </p>
         )
       ) : failedPeriod === period ? (
         <div className="space-y-3 py-12 text-center">
           <p className="text-muted-foreground text-sm">
-            {t("読み込みに失敗しました", "Failed to load")}
+            {tl`読み込みに失敗しました`}
           </p>
           <Link
             to={rankingsPath}
             className="font-bold text-clear-bright-blue text-sm"
           >
-            {t("ランキングのページを開く", "Open the rankings page")}
+            {tl`ランキングのページを開く`}
           </Link>
         </div>
       ) : (

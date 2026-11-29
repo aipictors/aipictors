@@ -1,3 +1,4 @@
+import { useLingui } from "@lingui/react/macro"
 import { useQuery } from "@apollo/client/index"
 import { graphql } from "gql.tada"
 import { ChevronRightIcon, HeartIcon } from "lucide-react"
@@ -16,6 +17,7 @@ type Props = {
  */
 export function HomePromotionStrip(props: Props) {
   const t = useTranslation()
+  const { t: tl } = useLingui()
   const viewerRatings = useViewerRatings()
 
   const { data } = useQuery(promotionStripQuery, {
@@ -35,14 +37,12 @@ export function HomePromotionStrip(props: Props) {
     // 読み込むまでも高さを取っておく（下のおすすめがずれないように）
     <section className="min-h-[13.5rem] space-y-2 sm:min-h-[15.5rem]">
       <div className="flex items-center justify-between">
-        <h2 className="font-bold text-base">
-          {t("ユーザからの推薦", "Recommended by users")}
-        </h2>
+        <h2 className="font-bold text-base">{tl`ユーザからの推薦`}</h2>
         <Link
           to="/home/recommended"
           className="flex items-center text-muted-foreground text-xs hover:text-foreground"
         >
-          {t("推薦作品をもっと見る", "All recommended")}
+          {tl`推薦作品をもっと見る`}
           <ChevronRightIcon className="size-4" />
         </Link>
       </div>

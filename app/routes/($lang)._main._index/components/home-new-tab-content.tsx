@@ -1,9 +1,9 @@
+import { useLingui } from "@lingui/react/macro"
 import { Minus, Plus, SlidersHorizontal } from "lucide-react"
 import { Suspense } from "react"
 import { CrossPlatformTooltip } from "~/components/cross-platform-tooltip"
 import { Button } from "~/components/ui/button"
 import { TabsContent } from "~/components/ui/tabs"
-import { useTranslation } from "~/hooks/use-translation"
 import { HomeHotWorksSection } from "~/routes/($lang)._main._index/components/home-hot-works-section"
 import { HomeNewUsersWorkListSection } from "~/routes/($lang)._main._index/components/home-new-user-work-list-section"
 import { HomeNewWorksSkeleton } from "~/routes/($lang)._main._index/components/home-new-works-skeleton"
@@ -20,7 +20,7 @@ import type { HomePageState } from "~/routes/($lang)._main._index/hooks/use-home
 export function HomeNewTabContent(
   props: HomePageState & { checkboxId: string; data: HomeLoaderData },
 ) {
-  const t = useTranslation()
+  const { t } = useLingui()
   const {
     activeFilterCount,
     data,
@@ -56,7 +56,7 @@ export function HomeNewTabContent(
             size="sm"
             className="h-8 rounded-full px-4 font-medium data-[active=true]:bg-background data-[active=true]:text-foreground data-[active=true]:shadow-sm"
           >
-            {t("新着", "New")}
+            {t`新着`}
           </Button>
           <Button
             variant="ghost"
@@ -66,33 +66,25 @@ export function HomeNewTabContent(
             className="h-8 rounded-full px-4 font-medium data-[active=true]:bg-background data-[active=true]:text-foreground data-[active=true]:shadow-sm"
           >
             <div className="flex items-center space-x-1.5">
-              <span>{t("人気", "Popular")}</span>
+              <span>{t`人気`}</span>
               <CrossPlatformTooltip
-                text={t(
-                  "最近投稿された人気作品が表示されます",
-                  "Recently popular works",
-                )}
+                text={t`最近投稿された人気作品が表示されます`}
               />
             </div>
           </Button>
           <Button
             variant="ghost"
-            aria-label={t("新規ユーザ", "New Users")}
+            aria-label={t`新規ユーザ`}
             onClick={() => handleWorkViewChange("new-user")}
             data-active={workView === "new-user"}
             size="sm"
             className="h-8 rounded-full px-4 font-medium data-[active=true]:bg-background data-[active=true]:text-foreground data-[active=true]:shadow-sm"
           >
             <div className="flex items-center space-x-1.5">
-              <span className="hidden sm:inline">
-                {t("新規ユーザ", "New Users")}
-              </span>
-              <span className="inline sm:hidden">{t("新規", "New")}</span>
+              <span className="hidden sm:inline">{t`新規ユーザ`}</span>
+              <span className="inline sm:hidden">{t`新規`}</span>
               <CrossPlatformTooltip
-                text={t(
-                  "新規登録されたユーザの作品一覧です",
-                  "List of works by newly registered users",
-                )}
+                text={t`新規登録されたユーザの作品一覧です`}
               />
             </div>
           </Button>
@@ -116,7 +108,7 @@ export function HomeNewTabContent(
               aria-expanded={isFilterUiOpen}
             >
               <SlidersHorizontal className="size-4" />
-              {t("絞り込み", "Filters")}
+              {t`絞り込み`}
               {activeFilterCount > 0 && (
                 <span className="rounded-full bg-primary px-1.5 text-[10px] text-primary-foreground tabular-nums">
                   {activeFilterCount}

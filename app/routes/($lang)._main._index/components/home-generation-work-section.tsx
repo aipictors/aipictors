@@ -1,3 +1,4 @@
+import { useLingui } from "@lingui/react/macro"
 import { RiQuestionLine } from "@remixicon/react"
 import { type FragmentOf, graphql } from "gql.tada"
 import { PhotoAlbumWorkFragment } from "~/components/responsive-photo-works-album"
@@ -8,7 +9,6 @@ import {
   TooltipProvider,
   TooltipTrigger,
 } from "~/components/ui/tooltip"
-import { useTranslation } from "~/hooks/use-translation"
 import { Link } from "~/lib/app/locale-router"
 import { cn } from "~/lib/utils"
 import { HomeCroppedWorkList } from "~/routes/($lang)._main._index/components/home-cropped-work-list"
@@ -31,7 +31,7 @@ type Props = {
  * 各サムネイル下に参照生成ボタンが表示される
  */
 export function HomeGenerationWorkSection(props: Props) {
-  const t = useTranslation()
+  const { t } = useLingui()
 
   return (
     <section className={cn(props.title ? "space-y-4" : "gap-y-4")}>
@@ -56,7 +56,7 @@ export function HomeGenerationWorkSection(props: Props) {
         {props.link && (
           <Link to={props.link}>
             <Button variant={"secondary"} size={"sm"}>
-              {t("すべて見る", "All")}
+              {t({ message: `すべて見る`, context: "All" })}
             </Button>
           </Link>
         )}

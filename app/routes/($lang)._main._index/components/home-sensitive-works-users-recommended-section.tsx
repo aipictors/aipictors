@@ -1,9 +1,9 @@
+import { useLingui } from "@lingui/react/macro"
 import { useQuery } from "@apollo/client/index"
 import { type FragmentOf, graphql } from "gql.tada"
 import { useContext } from "react"
 import { config } from "~/config"
 import { AuthContext } from "~/contexts/auth-context"
-import { useTranslation } from "~/hooks/use-translation"
 import { useViewerHiddenUserIds } from "~/hooks/use-viewer-hidden-user-ids"
 import { useViewerRatings } from "~/hooks/use-viewer-ratings"
 import type { IntrospectionEnum } from "~/lib/introspection-enum"
@@ -53,7 +53,7 @@ export function HomeSensitiveWorksUsersRecommendedSection(props: Props) {
     hiddenUserIds,
   )
 
-  const t = useTranslation()
+  const { t } = useLingui()
   // 「ほかのおすすめ」はブラウザで推薦を取り直しても消さない（閲覧者の年齢区分とミュート・ブロックで絞る）。
   // 以前は取り直すと消え、最初の HTML にあった 2,500px ほどの一覧がスクロール中に抜けて下が大きくずれていた（CLS）
   const fillWorks = filterWorksByHiddenUsers(
@@ -70,7 +70,7 @@ export function HomeSensitiveWorksUsersRecommendedSection(props: Props) {
     <>
       {workDisplayed.length > 0 && (
         <HomeRecommendedWorkList
-          title={t("ユーザからの推薦", "Recommended by users")}
+          title={t`ユーザからの推薦`}
           works={workDisplayed}
           isCropped={false}
           isShowProfile={true}
@@ -82,11 +82,8 @@ export function HomeSensitiveWorksUsersRecommendedSection(props: Props) {
       )}
       {restFillWorks.length > 0 && (
         <HomeRecommendedWorkList
-          title={t("ほかのおすすめ", "More picks")}
-          description={t(
-            "直近の作品から、反応の多い作品やあなたの好みに近い作品",
-            "Popular recent works picked for you",
-          )}
+          title={t`ほかのおすすめ`}
+          description={t`直近の作品から、反応の多い作品やあなたの好みに近い作品`}
           works={restFillWorks}
           isCropped={false}
           isShowProfile={true}

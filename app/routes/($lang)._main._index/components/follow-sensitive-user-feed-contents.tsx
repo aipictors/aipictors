@@ -1,3 +1,4 @@
+import { useLingui } from "@lingui/react/macro"
 import { useApolloClient, useQuery } from "@apollo/client/index"
 import { type FragmentOf, graphql } from "gql.tada"
 import { Loader2Icon, MessageCircleIcon, UsersRoundIcon } from "lucide-react"
@@ -100,6 +101,7 @@ function PaginationMode(props: Props) {
   const viewerRatings = useViewerRatings()
   const navigate = useNavigate()
   const t = useTranslation()
+  const { t: tl } = useLingui()
   const [prevDataKey, setPrevDataKey] = useState<string>("")
 
   const [isTimelineView, setIsTimelineView] = useFollowTimelineView()
@@ -180,10 +182,7 @@ function PaginationMode(props: Props) {
     return (
       <div className="flex h-64 items-center justify-center">
         <p className="text-center">
-          {t(
-            "ログインすることでユーザやタグをフォローして、タイムラインで作品を楽しむことができます",
-            "You can enjoy works on the timeline by following users and tags by logging in",
-          )}
+          {tl`ログインすることでユーザやタグをフォローして、タイムラインで作品を楽しむことができます`}
         </p>
       </div>
     )
@@ -201,10 +200,7 @@ function PaginationMode(props: Props) {
     return (
       <div className="flex h-64 items-center justify-center">
         <p className="text-center">
-          {t(
-            "まだデータがありません、ユーザやタグをフォローして最新の作品をキャッチアップしましょう！",
-            "No data yet, follow users and tags to catch up on the latest works!",
-          )}
+          {tl`まだデータがありません、ユーザやタグをフォローして最新の作品をキャッチアップしましょう！`}
         </p>
       </div>
     )
@@ -254,6 +250,7 @@ function InfiniteMode(props: Props) {
   const viewerRatings = useViewerRatings()
   const navigate = useNavigate()
   const t = useTranslation()
+  const { t: tl } = useLingui()
 
   const [isTimelineView, setIsTimelineView] = useFollowTimelineView()
   const [_prevFlatLength, _setPrevFlatLength] = useState<number>(0)
@@ -431,10 +428,7 @@ function InfiniteMode(props: Props) {
     return (
       <div className="flex h-64 items-center justify-center">
         <p className="text-center">
-          {t(
-            "ログインすることでユーザやタグをフォローして、タイムラインで作品を楽しむことができます",
-            "You can enjoy works on the timeline by following users and tags by logging in",
-          )}
+          {tl`ログインすることでユーザやタグをフォローして、タイムラインで作品を楽しむことができます`}
         </p>
       </div>
     )
@@ -446,10 +440,7 @@ function InfiniteMode(props: Props) {
     return (
       <div className="flex h-64 items-center justify-center">
         <p className="text-center">
-          {t(
-            "まだデータがありません、ユーザやタグをフォローして最新の作品をキャッチアップしましょう！",
-            "No data yet, follow users and tags to catch up on the latest works!",
-          )}
+          {tl`まだデータがありません、ユーザやタグをフォローして最新の作品をキャッチアップしましょう！`}
         </p>
       </div>
     )

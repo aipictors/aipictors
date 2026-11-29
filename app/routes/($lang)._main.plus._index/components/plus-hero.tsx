@@ -1,3 +1,4 @@
+import { useLingui } from "@lingui/react/macro"
 import { ImagesIcon, SparklesIcon, WalletIcon, ZapIcon } from "lucide-react"
 import { Button } from "~/components/ui/button"
 import {
@@ -24,6 +25,7 @@ const sampleImages = [
  */
 export function PlusHero() {
   const t = useTranslation()
+  const { t: tl } = useLingui()
   const lite = getPlanSpec("LITE")
   const premium = getPlanSpec("PREMIUM")
   const liteOffer = useLiteOffer()
@@ -34,21 +36,21 @@ export function PlusHero() {
   const points = [
     {
       icon: ImagesIcon,
-      label: t("1回の生成", "Per click"),
-      value: t(`${lite.imagesPerRequest}枚`, `${lite.imagesPerRequest} images`),
+      label: tl`1回の生成`,
+      value: tl({
+        message: `${lite.imagesPerRequest}枚`,
+        context: "{0} images",
+      }),
     },
     {
       icon: ZapIcon,
-      label: t("1日の生成", "Per day"),
-      value: t(`最大${premium.dailyImages}枚`, `Up to ${premium.dailyImages}`),
+      label: tl`1日の生成`,
+      value: tl`最大${premium.dailyImages}枚`,
     },
     {
       icon: WalletIcon,
       label: t("月額", `Monthly (${toApproxUsdText(lite.price)})`),
-      value: t(
-        `¥${toMoneyNumberText(lite.price)}〜`,
-        `From ¥${toMoneyNumberText(lite.price)}`,
-      ),
+      value: tl`¥${toMoneyNumberText(lite.price)}〜`,
     },
   ]
 
@@ -67,29 +69,20 @@ export function PlusHero() {
             <p className="ml-2 inline-flex items-center rounded-full bg-fuchsia-600 px-3 py-1 font-bold text-white text-xs">
               {isTrial
                 ? liteOffer.isGuest
-                  ? t(
-                      `はじめての方はライト${TRIAL_DAYS}日間無料`,
-                      `New here? Try Lite free for ${TRIAL_DAYS} days`,
-                    )
-                  : t(
-                      `ライトを${TRIAL_DAYS}日間無料でお試し`,
-                      `Try Lite free for ${TRIAL_DAYS} days`,
-                    )
-                : t("初月半額キャンペーン中", "50% off your first month")}
+                  ? tl`はじめての方はライト${TRIAL_DAYS}日間無料`
+                  : tl`ライトを${TRIAL_DAYS}日間無料でお試し`
+                : tl`初月半額キャンペーン中`}
             </p>
           )}
           <h1 className="mt-3 font-extrabold text-[26px] leading-tight tracking-tight md:mt-4 md:text-5xl">
-            {t("1回のクリックで", "One click.")}
+            {tl`1回のクリックで`}
             <br />
             <span className="bg-gradient-to-r from-violet-600 via-fuchsia-500 to-sky-500 bg-clip-text text-transparent">
-              {t("4枚まとめて生成。", "Four images.")}
+              {tl`4枚まとめて生成。`}
             </span>
           </h1>
           <p className="mt-2 text-muted-foreground text-sm md:hidden">
-            {t(
-              `無料は1回1枚・1日${getPlanSpec("FREE").dailyImages}枚。プランなら1回${lite.imagesPerRequest}枚・1日最大${premium.dailyImages}枚、広告なし。`,
-              `Free gives you 1 image per click, ${getPlanSpec("FREE").dailyImages} a day. Plans give you ${lite.imagesPerRequest} per click, up to ${premium.dailyImages} a day, with no ads.`,
-            )}
+            {tl`無料は1回1枚・1日${getPlanSpec("FREE").dailyImages}枚。プランなら1回${lite.imagesPerRequest}枚・1日最大${premium.dailyImages}枚、広告なし。`}
           </p>
           <p className="mt-4 hidden max-w-2xl text-muted-foreground text-sm leading-relaxed md:block md:text-base">
             {t(
@@ -121,16 +114,10 @@ export function PlusHero() {
             >
               <a href="#plans">
                 {isTrial
-                  ? t(
-                      `プランを選ぶ（ライトは${TRIAL_DAYS}日間無料）`,
-                      `See plans — Lite is free for ${TRIAL_DAYS} days`,
-                    )
+                  ? tl`プランを選ぶ（ライトは${TRIAL_DAYS}日間無料）`
                   : isFirstMonthOffer
-                    ? t(
-                        `プランを選ぶ（初月¥${toMoneyNumberText(toFirstMonthPrice(lite.price))}〜）`,
-                        `See plans, from ¥${toMoneyNumberText(toFirstMonthPrice(lite.price))} for month one`,
-                      )
-                    : t("プランを選ぶ", "Choose a plan")}
+                    ? tl`プランを選ぶ（初月¥${toMoneyNumberText(toFirstMonthPrice(lite.price))}〜）`
+                    : tl`プランを選ぶ`}
               </a>
             </Button>
             <Button
@@ -139,9 +126,7 @@ export function PlusHero() {
               variant="outline"
               className="hidden w-full rounded-xl bg-background/70 sm:w-auto md:inline-flex"
             >
-              <Link to="/generation">
-                {t("まずは無料で生成してみる", "Try it free first")}
-              </Link>
+              <Link to="/generation">{tl`まずは無料で生成してみる`}</Link>
             </Button>
           </div>
           {/* 生成しない人にも特典があることを最初の画面で伝える */}
@@ -150,16 +135,13 @@ export function PlusHero() {
             className="mt-3 flex flex-wrap items-center gap-1.5 text-xs md:mt-4"
           >
             <span className="text-muted-foreground">
-              {t("生成しなくても：", "Even without generating:")}
+              {tl`生成しなくても：`}
             </span>
             {[
-              t("広告なし", "No ads"),
-              t("認証マーク", "Verified badge"),
-              t("限定アイコン枠", "Exclusive frames"),
-              t(
-                "毎日のコインで推し・ガチャ",
-                "Daily coins for support & gacha",
-              ),
+              tl`広告なし`,
+              tl`認証マーク`,
+              tl({ message: `限定アイコン枠`, context: "Exclusive frames" }),
+              tl`毎日のコインで推し・ガチャ`,
             ].map((label) => (
               <span
                 key={label}
@@ -176,7 +158,7 @@ export function PlusHero() {
               <img
                 key={src}
                 src={src}
-                alt={t(`生成例${index + 1}`, `Sample ${index + 1}`)}
+                alt={tl`生成例${index + 1}`}
                 loading="lazy"
                 className="aspect-square w-full rounded-xl object-cover lg:rounded-2xl"
               />

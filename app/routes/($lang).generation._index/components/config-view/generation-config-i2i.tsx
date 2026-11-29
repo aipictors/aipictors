@@ -1,8 +1,8 @@
+import { useLingui } from "@lingui/react/macro"
 import { CropImageField } from "~/components/crop-image-field"
 import { CrossPlatformTooltip } from "~/components/cross-platform-tooltip"
 import { Button } from "~/components/ui/button"
 import { Slider } from "~/components/ui/slider"
-import { useTranslation } from "~/hooks/use-translation"
 import { Link } from "~/lib/app/locale-router"
 import { useGenerationContext } from "~/routes/($lang).generation._index/hooks/use-generation-context"
 import { parseGenerationSize } from "~/routes/($lang).generation._index/types/generation-size"
@@ -48,7 +48,7 @@ export function GenerationConfigI2i() {
     context.changeI2iImageBase64("")
   }
 
-  const t = useTranslation()
+  const { t } = useLingui()
 
   const changeStrength = context.config.i2iDenoisingStrengthSize
   const changeStrengthLabel = getChangeStrengthLabel(changeStrength)
@@ -57,16 +57,10 @@ export function GenerationConfigI2i() {
     <div className="flex flex-col gap-y-2">
       <div className="flex gap-x-2">
         <span className="text-nowrap font-bold">
-          {t(
-            "画像から生成（元画像ベース）",
-            "Generate from image (base image)",
-          )}
+          {t`画像から生成（元画像ベース）`}
         </span>
         <CrossPlatformTooltip
-          text={t(
-            "任意の画像から、画像生成することができます ※機能紹介動画",
-            "You can generate images from any image ※ Function introduction video",
-          )}
+          text={t`任意の画像から、画像生成することができます ※機能紹介動画`}
           detailLink={"https://youtu.be/d1nKrnUy3wY?feature=shared"}
           isTargetBlank={true}
         />
@@ -75,17 +69,14 @@ export function GenerationConfigI2i() {
         <div className="rounded-md border border-blue-200 bg-gradient-to-r from-blue-50 to-purple-50 p-3 dark:border-blue-800 dark:from-blue-950 dark:to-purple-950">
           <div className="text-blue-800 text-sm dark:text-blue-200">
             <div className="text-xs opacity-80">
-              {t(
-                "全モデルで画像から生成を利用できるのは",
-                "Image-to-image generation for all models is available with",
-              )}
+              {t`全モデルで画像から生成を利用できるのは`}
               <Link
                 to="/plus"
                 className="text-blue-600 underline hover:text-blue-800 dark:text-blue-400 dark:hover:text-blue-300"
               >
-                {t("LITEプラン以上", "LITE plan or higher")}
+                {t`LITEプラン以上`}
               </Link>
-              {t("です。", ".")}
+              {t`です。`}
             </div>
           </div>
         </div>
@@ -107,13 +98,10 @@ export function GenerationConfigI2i() {
             <div className="flex items-center gap-x-2">
               <div className="flex w-24 items-center">
                 <span className="whitespace-nowrap font-bold text-sm">
-                  {t("変更度", "Change strength")}
+                  {t`変更度`}
                 </span>
                 <CrossPlatformTooltip
-                  text={t(
-                    "値が小さいほど元画像に近く、値が大きいほど大きく変化します（0.10: ほぼ元画像 / 1.00: 大きく変更）。迷ったらおすすめ（0.55）を基準に調整してください。",
-                    "Lower values keep the base image, higher values change it more (0.10: mostly base / 1.00: big changes). If unsure, start from Recommended (0.55).",
-                  )}
+                  text={t`値が小さいほど元画像に近く、値が大きいほど大きく変化します（0.10: ほぼ元画像 / 1.00: 大きく変更）。迷ったらおすすめ（0.55）を基準に調整してください。`}
                 />
               </div>
 
@@ -135,8 +123,8 @@ export function GenerationConfigI2i() {
             </div>
 
             <div className="flex items-center justify-between text-muted-foreground text-xs">
-              <span>{t("元画像に近い", "Closer to base")}</span>
-              <span>{t("大きく変える", "Change more")}</span>
+              <span>{t`元画像に近い`}</span>
+              <span>{t`大きく変える`}</span>
             </div>
 
             <div className="flex flex-wrap items-center gap-2">
@@ -150,33 +138,20 @@ export function GenerationConfigI2i() {
                     context.changeI2iDenoisingStrengthSize(preset.value)
                   }
                 >
-                  {preset.key === "low" && t("微変更", "Subtle")}
-                  {preset.key === "recommended" && t("おすすめ", "Recommended")}
-                  {preset.key === "high" && t("大きめ", "Strong")}{" "}
-                  {preset.value.toFixed(2)}
+                  {preset.key === "low" && t`微変更`}
+                  {preset.key === "recommended" && t`おすすめ`}
+                  {preset.key === "high" && t`大きめ`} {preset.value.toFixed(2)}
                 </Button>
               ))}
               <span className="text-muted-foreground text-xs">
                 {changeStrengthLabel === "low" &&
-                  t(
-                    "元画像重視（輪郭・構図が残りやすい）",
-                    "Base-focused (keeps structure more)",
-                  )}
+                  t`元画像重視（輪郭・構図が残りやすい）`}
                 {changeStrengthLabel === "balanced" &&
-                  t(
-                    "バランス（迷ったらここ）",
-                    "Balanced (good starting point)",
-                  )}
+                  t`バランス（迷ったらここ）`}
                 {changeStrengthLabel === "high" &&
-                  t(
-                    "変化強め（雰囲気を変えたい時）",
-                    "Stronger change (when you want a new vibe)",
-                  )}
+                  t`変化強め（雰囲気を変えたい時）`}
                 {changeStrengthLabel === "veryHigh" &&
-                  t(
-                    "大きく変更（崩れやすいので注意）",
-                    "Very strong (may drift/break)",
-                  )}
+                  t`大きく変更（崩れやすいので注意）`}
               </span>
             </div>
           </div>

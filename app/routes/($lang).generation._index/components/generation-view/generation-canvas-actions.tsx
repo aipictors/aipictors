@@ -1,3 +1,4 @@
+import { useLingui } from "@lingui/react/macro"
 import { useMutation, useQuery } from "@apollo/client/index"
 import { graphql } from "gql.tada"
 import {
@@ -20,7 +21,6 @@ import {
   DropdownMenuItem,
   DropdownMenuTrigger,
 } from "~/components/ui/dropdown-menu"
-import { useTranslation } from "~/hooks/use-translation"
 import { cn } from "~/lib/utils"
 import { GenerationReferenceDialog } from "~/routes/($lang).generation._index/components/generation-reference-dialog-button"
 import { GenerationConfigContext } from "~/routes/($lang).generation._index/contexts/generation-config-context"
@@ -47,7 +47,7 @@ type Props = {
  * 処理は履歴詳細（GenerationTaskSheetView）と同じものを使う
  */
 export function GenerationCanvasActions(props: Props) {
-  const t = useTranslation()
+  const { t } = useLingui()
 
   const context = useGenerationContext()
 
@@ -111,19 +111,14 @@ export function GenerationCanvasActions(props: Props) {
     try {
       const file = await fetchImageFile()
       if (navigator.canShare && !navigator.canShare({ files: [file] })) {
-        toast(
-          t(
-            "このブラウザでは画像を共有できません",
-            "This browser cannot share images",
-          ),
-        )
+        toast(t`このブラウザでは画像を共有できません`)
         return
       }
       await navigator.share({ files: [file] })
     } catch (error) {
       // 共有シートを閉じただけなら何もしない
       if (error instanceof Error && error.name === "AbortError") return
-      toast(t("共有できませんでした", "Could not share"))
+      toast(t`共有できませんでした`)
     } finally {
       setIsSharing(false)
     }
@@ -144,19 +139,16 @@ export function GenerationCanvasActions(props: Props) {
       )
       if (png === null) throw new Error("toBlob")
       await navigator.clipboard.write([new ClipboardItem({ "image/png": png })])
-      toast(t("画像をコピーしました", "Image copied"))
+      toast(t`画像をコピーしました`)
     } catch {
-      toast(t("画像をコピーできませんでした", "Could not copy the image"))
+      toast(t`画像をコピーできませんでした`)
     } finally {
       setIsSharing(false)
     }
   }
 
   const onShareX = () => {
-    const text = t(
-      "Aipictorsで画像を生成しました #Aipictors #AIイラスト",
-      "I made this with Aipictors #Aipictors #AIart",
-    )
+    const text = t`Aipictorsで画像を生成しました #Aipictors #AIイラスト`
     const url = "https://www.aipictors.com/generation"
     window.open(
       `https://x.com/intent/post?text=${encodeURIComponent(text)}&url=${encodeURIComponent(url)}`,
@@ -230,11 +222,11 @@ export function GenerationCanvasActions(props: Props) {
         variant="secondary"
         size="sm"
         className={buttonClassName}
-        title={t("画像を保存する", "Save image")}
+        title={t`画像を保存する`}
         onClick={onSave}
       >
         <ArrowDownToLineIcon className="size-4" />
-        {t("ダウンロード", "Download")}
+        {t`ダウンロード`}
       </Button>
 
       <DropdownMenu>
@@ -250,21 +242,21 @@ export function GenerationCanvasActions(props: Props) {
             ) : (
               <Share2Icon className="size-4" />
             )}
-            {t("共有", "Share")}
+            {t`共有`}
           </Button>
         </DropdownMenuTrigger>
         <DropdownMenuContent align="center">
           <DropdownMenuItem onClick={onShareX}>
-            {t("X でポスト", "Post on X")}
+            {t`X でポスト`}
           </DropdownMenuItem>
           <DropdownMenuItem onClick={() => void onCopyImage()}>
             <CopyIcon className="mr-2 size-4" />
-            {t("画像をコピー", "Copy image")}
+            {t`画像をコピー`}
           </DropdownMenuItem>
           {canShareFiles && (
             <DropdownMenuItem onClick={() => void onShareFile()}>
               <Share2Icon className="mr-2 size-4" />
-              {t("ほかのアプリで共有", "Share to other apps")}
+              {t`ほかのアプリで共有`}
             </DropdownMenuItem>
           )}
         </DropdownMenuContent>
@@ -273,14 +265,11 @@ export function GenerationCanvasActions(props: Props) {
       <Button
         size="sm"
         className={buttonClassName}
-        title={t(
-          "投稿サイトAipictorsに作品を投稿する",
-          "Post this to Aipictors",
-        )}
+        title={t`投稿サイトAipictorsに作品を投稿する`}
         onClick={onPost}
       >
         <FileUpIcon className="size-4" />
-        {t("投稿", "Post")}
+        {t`投稿`}
       </Button>
 
       {props.onReroll && (
@@ -288,14 +277,11 @@ export function GenerationCanvasActions(props: Props) {
           variant="secondary"
           size="sm"
           className={buttonClassName}
-          title={t(
-            "同じ設定で Seed だけ変えて再生成します",
-            "Generate again with the same settings and a new seed",
-          )}
+          title={t`同じ設定で Seed だけ変えて再生成します`}
           onClick={onReroll}
         >
           <RotateCwIcon className="size-4" />
-          {t("再生成", "Re-roll")}
+          {t`再生成`}
         </Button>
       )}
 
@@ -310,10 +296,10 @@ export function GenerationCanvasActions(props: Props) {
           variant="secondary"
           size="sm"
           className={buttonClassName}
-          title={t("生成設定を再利用する", "Reuse generation parameters")}
+          title={t`生成設定を再利用する`}
         >
           <ArrowUpRightSquareIcon className="size-4" />
-          {t("設定を再利用", "Reuse parameters")}
+          {t`設定を再利用`}
         </Button>
       </GenerationReferenceDialog>
 
@@ -321,30 +307,23 @@ export function GenerationCanvasActions(props: Props) {
         variant="secondary"
         size="sm"
         className={cn(buttonClassName, rating > 0 && "text-yellow-500")}
-        title={
-          rating > 0
-            ? t("お気に入りから外す", "Remove from favorites")
-            : t("お気に入りに追加", "Add to favorites")
-        }
+        title={rating > 0 ? t`お気に入りから外す` : t`お気に入りに追加`}
         disabled={isRatingLoading}
         onClick={() => void onToggleFavorite()}
       >
         <StarIcon className={cn("size-4", rating > 0 && "fill-current")} />
-        {t("お気に入り", "Favorite")}
+        {t`お気に入り`}
       </Button>
 
       <Button
         variant="ghost"
         size="sm"
         className={buttonClassName}
-        title={t(
-          "生成情報・保護・削除・AI修正など",
-          "Details, protect, delete, AI modify",
-        )}
+        title={t`生成情報・保護・削除・AI修正など`}
         onClick={onOpenDetails}
       >
         <InfoIcon className="size-4" />
-        {t("詳細", "Details")}
+        {t`詳細`}
       </Button>
     </div>
   )

@@ -1,3 +1,4 @@
+import { useLingui } from "@lingui/react/macro"
 import { HeartIcon, LightbulbIcon } from "lucide-react"
 import { useEffect, useState } from "react"
 import { LikeButton } from "~/components/like-button"
@@ -88,6 +89,7 @@ function HomeTagWorksRowView(props: {
   isSensitive?: boolean
 }) {
   const t = useTranslation()
+  const { t: tl } = useLingui()
   const { row } = props
   const label = t.tag(row.tag, row.enTag) ?? row.tag
   const today = getJstDate()
@@ -97,11 +99,7 @@ function HomeTagWorksRowView(props: {
     : `${prefix}/tags/${encodeURIComponent(row.tag)}`
   return (
     <HomeWorksShelf
-      title={
-        row.isTheme
-          ? t(`今日のお題「${label}」`, `Today's theme: ${label}`)
-          : `#${label}`
-      }
+      title={row.isTheme ? tl`今日のお題「${label}」` : `#${label}`}
       link={link}
       works={row.works}
       isSensitive={props.isSensitive}
@@ -125,6 +123,7 @@ export function HomeWorksShelf(props: {
   isSensitive?: boolean
 }) {
   const t = useTranslation()
+  const { t: tl } = useLingui()
   const viewerRatings = useViewerRatings()
   const hiddenUserIds = useViewerHiddenUserIds()
   // 一覧はサーバーで「全年齢と R15」で取ってキャッシュしているので、R15 を出さない設定の人には R15 を外す
@@ -143,7 +142,7 @@ export function HomeWorksShelf(props: {
         title={props.title}
         description={props.description}
         link={props.link}
-        linkLabel={t("すべて見る", "See all")}
+        linkLabel={tl`すべて見る`}
       />
       <ul className={gridClassName}>
         {works.map((work, index) => {
@@ -223,12 +222,12 @@ export function HomeWorksShelf(props: {
 }
 
 export function HomeTagWorksPlaceholder() {
-  const t = useTranslation()
+  const { t } = useLingui()
   return (
     <section className="space-y-2.5" aria-busy="true">
       <p className="flex items-center gap-1.5 font-bold text-lg">
         <LightbulbIcon className="size-5 text-muted-foreground" />
-        {t("タグごとの作品", "Works by tag")}
+        {t`タグごとの作品`}
       </p>
       <div className={gridClassName}>
         {Array.from({ length: 12 }, (_, index) => (

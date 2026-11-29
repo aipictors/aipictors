@@ -1,3 +1,4 @@
+import { useLingui } from "@lingui/react/macro"
 import { useApolloClient, useQuery } from "@apollo/client/index"
 import { graphql, type ResultOf } from "gql.tada"
 import {
@@ -20,7 +21,6 @@ import {
   DialogTitle,
 } from "~/components/ui/dialog"
 import { Slider } from "~/components/ui/slider"
-import { useTranslation } from "~/hooks/use-translation"
 import { cn } from "~/lib/utils"
 import type { GenerationResultParams } from "~/routes/($lang)._main.new.image/utils/to-generation-image-information"
 import { getDownloadProxyUrl } from "~/routes/($lang).generation._index/utils/get-download-proxy-url"
@@ -64,7 +64,7 @@ const getSourceUrl = (result: GenerationResult) =>
  * - もう追加した画像は「追加済み」にして選べなくする（同じ画像を二重に足さない）
  */
 export function ImageGenerationSelectorDialog(props: Props) {
-  const t = useTranslation()
+  const { t } = useLingui()
   const client = useApolloClient()
 
   // 開いたときに取り直す（開いた後に生成した画像も出す。ログインの前に取って空のままにならないよう、開くまでは取らない）
@@ -210,7 +210,7 @@ export function ImageGenerationSelectorDialog(props: Props) {
       if (page.length < PAGE_SIZE) setHasMore(false)
     } catch (loadError) {
       console.error(loadError)
-      toast(t("読み込めませんでした", "Failed to load"))
+      toast(t({ message: `読み込めませんでした`, context: "Failed to load" }))
     } finally {
       setIsLoadingMore(false)
     }
@@ -249,19 +249,13 @@ export function ImageGenerationSelectorDialog(props: Props) {
 
     if (okResults.length === 0) {
       toast.error(
-        t(
-          "画像を読み込めませんでした。通信の良い所でもう一度お試しください",
-          "Couldn't load the images. Please try again with a better connection.",
-        ),
+        t`画像を読み込めませんでした。通信の良い所でもう一度お試しください`,
       )
       return
     }
     if (okResults.length < selected.length) {
       toast(
-        t(
-          `${selected.length}枚中${okResults.length}枚を追加しました（読み込めなかった画像は、もう一度選んでください）`,
-          `Added ${okResults.length} of ${selected.length} images (please select the rest again)`,
-        ),
+        t`${selected.length}枚中${okResults.length}枚を追加しました（読み込めなかった画像は、もう一度選んでください）`,
       )
     }
 
@@ -321,13 +315,10 @@ export function ImageGenerationSelectorDialog(props: Props) {
         <div className="flex flex-wrap items-center gap-x-3 gap-y-2 border-b px-4 py-3 pr-14">
           <div className="min-w-0">
             <DialogTitle className="font-bold text-base">
-              {t("生成履歴から選ぶ", "Choose from generated images")}
+              {t`生成履歴から選ぶ`}
             </DialogTitle>
             <DialogDescription className="text-muted-foreground text-xs">
-              {t(
-                "タップで選択（選んだ順に並びます）。虫めがねで大きく表示",
-                "Tap to select (added in order). Use the magnifier to enlarge",
-              )}
+              {t`タップで選択（選んだ順に並びます）。虫めがねで大きく表示`}
             </DialogDescription>
           </div>
           <div className="ml-auto flex items-center gap-1">
@@ -337,7 +328,7 @@ export function ImageGenerationSelectorDialog(props: Props) {
               className="size-9"
               onClick={() => changeSize(sizeIndex - 1)}
               disabled={sizeIndex === 0}
-              aria-label={t("小さく表示", "Smaller")}
+              aria-label={t`小さく表示`}
             >
               <ZoomOutIcon className="size-5" />
             </Button>
@@ -348,7 +339,7 @@ export function ImageGenerationSelectorDialog(props: Props) {
               step={1}
               value={[sizeIndex]}
               onValueChange={(value) => changeSize(value[0])}
-              aria-label={t("表示の大きさ", "Thumbnail size")}
+              aria-label={t`表示の大きさ`}
             />
             <Button
               variant="ghost"
@@ -356,7 +347,7 @@ export function ImageGenerationSelectorDialog(props: Props) {
               className="size-9"
               onClick={() => changeSize(sizeIndex + 1)}
               disabled={sizeIndex === THUMBNAIL_SIZES.length - 1}
-              aria-label={t("大きく表示", "Larger")}
+              aria-label={t`大きく表示`}
             >
               <ZoomInIcon className="size-5" />
             </Button>
@@ -366,9 +357,9 @@ export function ImageGenerationSelectorDialog(props: Props) {
               className="ml-1 h-9 px-2.5 text-xs"
               onClick={toggleFit}
               aria-pressed={isContain}
-              title={t("切り抜かずに全体を表示", "Show whole image")}
+              title={t`切り抜かずに全体を表示`}
             >
-              {t("全体表示", "Whole")}
+              {t`全体表示`}
             </Button>
           </div>
         </div>
@@ -382,20 +373,15 @@ export function ImageGenerationSelectorDialog(props: Props) {
           )}
           {!isInitialLoading && error !== undefined && results.length === 0 && (
             <div className="flex h-40 flex-col items-center justify-center gap-3 text-sm">
-              <p>
-                {t(
-                  "生成履歴を読み込めませんでした",
-                  "Failed to load your generated images",
-                )}
-              </p>
+              <p>{t`生成履歴を読み込めませんでした`}</p>
               <Button variant="secondary" onClick={() => void refetch()}>
-                {t("もう一度読み込む", "Retry")}
+                {t`もう一度読み込む`}
               </Button>
             </div>
           )}
           {data !== undefined && !loading && results.length === 0 && (
             <p className="flex h-40 items-center justify-center text-muted-foreground text-sm">
-              {t("生成した画像がまだありません", "No generated images yet")}
+              {t`生成した画像がまだありません`}
             </p>
           )}
           <div
@@ -424,9 +410,7 @@ export function ImageGenerationSelectorDialog(props: Props) {
                     disabled={isAlreadyAdded}
                     aria-pressed={isSelected}
                     aria-label={
-                      isAlreadyAdded
-                        ? t("追加済みの画像", "Already added")
-                        : t("この画像を選ぶ", "Select this image")
+                      isAlreadyAdded ? t`追加済みの画像` : t`この画像を選ぶ`
                     }
                   >
                     {thumbnail && (
@@ -449,7 +433,7 @@ export function ImageGenerationSelectorDialog(props: Props) {
                   {isAlreadyAdded ? (
                     <span className="pointer-events-none absolute top-1.5 left-1.5 flex h-6 items-center gap-0.5 rounded-full bg-black/70 px-2 font-bold text-[11px] text-white shadow">
                       <CheckIcon className="size-3" />
-                      {t("追加済み", "Added")}
+                      {t`追加済み`}
                     </span>
                   ) : (
                     <span
@@ -468,7 +452,7 @@ export function ImageGenerationSelectorDialog(props: Props) {
                     type="button"
                     className="absolute right-1 bottom-1 flex size-8 items-center justify-center rounded-full bg-black/55 text-white opacity-90 transition hover:bg-black/75 sm:opacity-0 sm:group-hover:opacity-100 sm:focus-visible:opacity-100"
                     onClick={() => setPreviewId(result.id)}
-                    aria-label={t("拡大して見る", "View larger")}
+                    aria-label={t`拡大して見る`}
                   >
                     <SearchIcon className="size-4" />
                   </button>
@@ -486,7 +470,7 @@ export function ImageGenerationSelectorDialog(props: Props) {
                 {isLoadingMore && (
                   <Loader2Icon className="mr-2 size-4 animate-spin" />
                 )}
-                {t("もっと見る", "Load more")}
+                {t({ message: `もっと見る`, context: "Load more" })}
               </Button>
             </div>
           )}
@@ -497,14 +481,14 @@ export function ImageGenerationSelectorDialog(props: Props) {
           <div className="min-w-0 text-sm">
             {selectedIds.length > 0 ? (
               <span className="font-bold">
-                {t(
-                  `${selectedIds.length}枚を選択中`,
-                  `${selectedIds.length} selected`,
-                )}
+                {t`${selectedIds.length}枚を選択中`}
               </span>
             ) : (
               <span className="text-muted-foreground">
-                {t("画像を選んでください", "Select images")}
+                {t({
+                  message: `画像を選んでください`,
+                  context: "Select images",
+                })}
               </span>
             )}
           </div>
@@ -514,12 +498,12 @@ export function ImageGenerationSelectorDialog(props: Props) {
               size="sm"
               onClick={() => setSelectedIds([])}
             >
-              {t("解除", "Clear")}
+              {t`解除`}
             </Button>
           )}
           <div className="ml-auto flex gap-2">
             <Button variant="secondary" onClick={close} disabled={isSubmitting}>
-              {t("キャンセル", "Cancel")}
+              {t`キャンセル`}
             </Button>
             <Button
               onClick={() => void handleSubmit()}
@@ -532,9 +516,9 @@ export function ImageGenerationSelectorDialog(props: Props) {
                   {`${progress?.done ?? 0}/${progress?.total ?? 0}`}
                 </>
               ) : selectedIds.length > 0 ? (
-                t(`${selectedIds.length}枚を追加`, `Add ${selectedIds.length}`)
+                t`${selectedIds.length}枚を追加`
               ) : (
-                t("追加", "Add")
+                t`追加`
               )}
             </Button>
           </div>
@@ -549,7 +533,10 @@ export function ImageGenerationSelectorDialog(props: Props) {
                 size="icon"
                 className="size-10 text-white hover:bg-white/10 hover:text-white"
                 onClick={() => setPreviewId(null)}
-                aria-label={t("一覧に戻る", "Back to list")}
+                aria-label={t({
+                  message: `一覧に戻る`,
+                  context: "Back to list",
+                })}
               >
                 <XIcon className="size-6" />
               </Button>
@@ -569,7 +556,7 @@ export function ImageGenerationSelectorDialog(props: Props) {
                   type="button"
                   className="-translate-y-1/2 absolute top-1/2 left-2 flex size-11 items-center justify-center rounded-full bg-black/50 hover:bg-black/70"
                   onClick={() => setPreviewId(results[previewIndex - 1].id)}
-                  aria-label={t("前の画像", "Previous")}
+                  aria-label={t({ message: `前の画像`, context: "Previous" })}
                 >
                   <ChevronLeftIcon className="size-7" />
                 </button>
@@ -579,7 +566,7 @@ export function ImageGenerationSelectorDialog(props: Props) {
                   type="button"
                   className="-translate-y-1/2 absolute top-1/2 right-2 flex size-11 items-center justify-center rounded-full bg-black/50 hover:bg-black/70"
                   onClick={() => setPreviewId(results[previewIndex + 1].id)}
-                  aria-label={t("次の画像", "Next")}
+                  aria-label={t({ message: `次の画像`, context: "Next" })}
                 >
                   <ChevronRightIcon className="size-7" />
                 </button>
@@ -602,18 +589,15 @@ export function ImageGenerationSelectorDialog(props: Props) {
                 {isAdded(preview) ? (
                   <>
                     <CheckIcon className="mr-2 size-5" />
-                    {t("追加済み", "Already added")}
+                    {t({ message: `追加済み`, context: "Already added" })}
                   </>
                 ) : selectedIds.includes(preview.id) ? (
                   <>
                     <CheckIcon className="mr-2 size-5" />
-                    {t(
-                      `選択中（${selectedIds.indexOf(preview.id) + 1}枚目）`,
-                      `Selected (#${selectedIds.indexOf(preview.id) + 1})`,
-                    )}
+                    {t`選択中（${selectedIds.indexOf(preview.id) + 1}枚目）`}
                   </>
                 ) : (
-                  t("この画像を選ぶ", "Select this image")
+                  t`この画像を選ぶ`
                 )}
               </Button>
             </div>

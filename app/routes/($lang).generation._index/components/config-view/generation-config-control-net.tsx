@@ -1,3 +1,4 @@
+import { useLingui } from "@lingui/react/macro"
 import { ChevronDownIcon } from "lucide-react"
 import { useState } from "react"
 import { CropImageField } from "~/components/crop-image-field"
@@ -45,6 +46,7 @@ export function GenerationConfigControlNet() {
   const context = useGenerationContext()
 
   const t = useTranslation()
+  const { t: tl } = useLingui()
 
   const size = parseGenerationSize(context.config.sizeType)
 
@@ -116,10 +118,7 @@ export function GenerationConfigControlNet() {
     <div className="flex flex-col gap-y-2">
       <div className="flex items-center justify-between gap-x-2">
         <span className="text-nowrap font-bold text-sm">
-          {t(
-            "ControlNet（輪郭/ポーズなどで誘導）",
-            "ControlNet (guided by edges/pose)",
-          )}
+          {tl`ControlNet（輪郭/ポーズなどで誘導）`}
         </span>
         <button
           type="button"
@@ -127,7 +126,7 @@ export function GenerationConfigControlNet() {
           onClick={() => setIsGuideOpen((value) => !value)}
           className="flex shrink-0 items-center gap-0.5 text-muted-foreground text-xs hover:text-foreground"
         >
-          {t("見本", "Examples")}
+          {tl`見本`}
           <ChevronDownIcon
             className={cn(
               "size-3 transition-transform",
@@ -149,10 +148,7 @@ export function GenerationConfigControlNet() {
             <ControlNetMethodDetail method={guideMethod} />
           ) : (
             <p className="text-muted-foreground text-xs">
-              {t(
-                "サムネを押すと「参考画像 → 抽出 → 生成結果」の見本が出ます。画像を入れたあとで手法を選びます。",
-                "Tap a thumbnail to see reference → extracted → result. Pick a method after adding an image.",
-              )}
+              {tl`サムネを押すと「参考画像 → 抽出 → 生成結果」の見本が出ます。画像を入れたあとで手法を選びます。`}
             </p>
           )}
         </div>
@@ -183,13 +179,13 @@ export function GenerationConfigControlNet() {
             </span>
             {context.config.controlNetWeight !== null && (
               <span className="text-muted-foreground text-xs">
-                {t("強さ", "Weight")} {context.config.controlNetWeight}
+                {tl`強さ`} {context.config.controlNetWeight}
               </span>
             )}
           </div>
           {!display.is3d && (
             <Button size="sm" variant="ghost" onClick={openDialog}>
-              {t("変更", "Change")}
+              {tl`変更`}
             </Button>
           )}
         </div>
@@ -202,21 +198,16 @@ export function GenerationConfigControlNet() {
           className="w-full"
           variant={"secondary"}
         >
-          {t("ControlNetの手法を選ぶ", "Choose ControlNet method")}
+          {tl`ControlNetの手法を選ぶ`}
         </Button>
       )}
 
       <Dialog open={isDialogOpen} onOpenChange={setIsDialogOpen}>
         <DialogContent className="max-w-lg">
           <DialogHeader>
-            <DialogTitle>
-              {t("ControlNetの手法を選ぶ", "Choose ControlNet method")}
-            </DialogTitle>
+            <DialogTitle>{tl`ControlNetの手法を選ぶ`}</DialogTitle>
             <DialogDescription>
-              {t(
-                "参考画像のどこをまねるかを選びます。",
-                "Choose what to copy from the reference image.",
-              )}
+              {tl`参考画像のどこをまねるかを選びます。`}
             </DialogDescription>
           </DialogHeader>
           <GenerationConfigControlNetDialogContents
@@ -232,7 +223,7 @@ export function GenerationConfigControlNet() {
               variant={"secondary"}
               onClick={() => setIsDialogOpen(false)}
             >
-              {t("キャンセル", "Cancel")}
+              {tl`キャンセル`}
             </Button>
             <Button
               onClick={() => {
@@ -242,7 +233,7 @@ export function GenerationConfigControlNet() {
               disabled={module === ""}
               className="mb-4 md:mb-0"
             >
-              {t("決定", "Apply")}
+              {tl`決定`}
             </Button>
           </DialogFooter>
         </DialogContent>

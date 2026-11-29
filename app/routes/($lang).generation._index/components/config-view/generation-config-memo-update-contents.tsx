@@ -1,3 +1,4 @@
+import { useLingui } from "@lingui/react/macro"
 import { useMutation } from "@apollo/client/index"
 import { graphql } from "gql.tada"
 import { Loader2 } from "lucide-react"
@@ -14,7 +15,6 @@ import {
 } from "~/components/ui/select"
 import { Textarea } from "~/components/ui/textarea"
 import { config } from "~/config"
-import { useTranslation } from "~/hooks/use-translation"
 import { GenerationConfigDeleteMemoConfirmDialog } from "~/routes/($lang).generation._index/components/config-view/generation-config-delete-memo-confirm-dialog"
 import { useGenerationContext } from "~/routes/($lang).generation._index/hooks/use-generation-context"
 
@@ -70,7 +70,7 @@ export function GenerationConfigMemoUpdateContent(props: Props) {
     },
   )
 
-  const t = useTranslation()
+  const { t } = useLingui()
 
   const [deleteMemo, { loading: isDeletingMemo }] = useMutation(
     deleteImageGenerationMemoMutation,
@@ -85,7 +85,7 @@ export function GenerationConfigMemoUpdateContent(props: Props) {
       },
     })
     props.refetchMemos()
-    toast(t("削除しました", "Deleted"))
+    toast(t`削除しました`)
     props.onClose()
   }
 
@@ -155,46 +155,49 @@ export function GenerationConfigMemoUpdateContent(props: Props) {
       null,
     )
 
-    toast(t("設定を復元しました", "Restored settings"))
+    toast(t`設定を復元しました`)
   }
 
   return (
     <>
-      {t("*タイトル", "*Title")}
+      {t`*タイトル`}
       <Input
         onChange={(event) => {
           setTitle(event.target.value)
         }}
         type="text"
         value={title}
-        placeholder={t("*タイトル", "*Title")}
+        placeholder={t`*タイトル`}
       />
-      {t("説明（省略可）", "Description (optional)")}
+      {t`説明（省略可）`}
       <Input
         onChange={(event) => {
           setDescription(event.target.value)
         }}
         type="text"
         value={description}
-        placeholder={t("説明（省略可）", "Description (optional)")}
+        placeholder={t`説明（省略可）`}
       />
-      {t("プロンプト", "Prompt")}
+      {t`プロンプト`}
       <Textarea
         onChange={(event) => {
           setPrompts(event.target.value)
         }}
         value={prompts}
-        placeholder={t("プロンプト", "Prompt")}
+        placeholder={t`プロンプト`}
       >
         {prompts}
       </Textarea>
-      {t("ネガティブプロンプト", "Negative Prompt")}
+      {t({ message: `ネガティブプロンプト`, context: "Negative Prompt" })}
       <Textarea
         onChange={(event) => {
           setNegativePrompts(event.target.value)
         }}
         value={negativePrompts}
-        placeholder={t("ネガティブプロンプト", "Negative Prompt")}
+        placeholder={t({
+          message: `ネガティブプロンプト`,
+          context: "Negative Prompt",
+        })}
       >
         {negativePrompts}
       </Textarea>
@@ -207,7 +210,7 @@ export function GenerationConfigMemoUpdateContent(props: Props) {
             }}
             type="number"
             value={steps}
-            placeholder={t("Steps", "Steps")}
+            placeholder={t`Steps`}
           />
         </div>
         <div className="w-full">
@@ -218,7 +221,7 @@ export function GenerationConfigMemoUpdateContent(props: Props) {
             }}
             type="number"
             value={scale}
-            placeholder={t("Scale", "Scale")}
+            placeholder={t`Scale`}
           />
         </div>
         <div className="w-full">
@@ -229,7 +232,7 @@ export function GenerationConfigMemoUpdateContent(props: Props) {
             }}
             type="number"
             value={seed}
-            placeholder={t("Seeds", "Seeds")}
+            placeholder={t`Seeds`}
           />
         </div>
       </div>
@@ -242,7 +245,7 @@ export function GenerationConfigMemoUpdateContent(props: Props) {
             }}
             type="number"
             value={clipSkip}
-            placeholder={t("ClipSkip", "ClipSkip")}
+            placeholder={t`ClipSkip`}
           />
         </div>
         <div className="w-full">
@@ -300,7 +303,7 @@ export function GenerationConfigMemoUpdateContent(props: Props) {
             onRestore()
           }}
         >
-          {t("使用する", "Use")}
+          {t`使用する`}
         </Button>
         {isUpdatingMemo ? (
           <Loader2 className="w-16 animate-spin" />
@@ -310,14 +313,14 @@ export function GenerationConfigMemoUpdateContent(props: Props) {
             className="w-full"
             onClick={() => {
               if (title === "") {
-                toast(t("タイトルを入力してください", "Please enter a title"))
+                toast(t`タイトルを入力してください`)
                 return
               }
               props.onClose()
               onCreateMemo()
             }}
           >
-            {t("保存する", "Save")}
+            {t`保存する`}
           </Button>
         )}
       </div>

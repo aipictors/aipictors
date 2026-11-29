@@ -1,3 +1,4 @@
+import { useLingui } from "@lingui/react/macro"
 import {
   FlipHorizontal2Icon,
   ImagePlusIcon,
@@ -222,6 +223,7 @@ function LabeledSlider(props: {
  */
 export default function Scene3dEditor(props: Props) {
   const t = useTranslation()
+  const { t: tl } = useLingui()
   const authContext = useContext(AuthContext)
 
   const containerRef = useRef<HTMLDivElement>(null)
@@ -377,10 +379,7 @@ export default function Scene3dEditor(props: Props) {
       })
       .catch(() => {
         toast(
-          t(
-            "画像からキャラの特徴を読めませんでした。言葉で入力してください",
-            "Could not read the image. Please describe the character in words",
-          ),
+          tl`画像からキャラの特徴を読めませんでした。言葉で入力してください`,
         )
       })
       .finally(() => setReadingPersonId(null))
@@ -396,12 +395,7 @@ export default function Scene3dEditor(props: Props) {
         setState((prev) => ({ ...prev, background }))
       })
       .catch(() => {
-        toast(
-          t(
-            "画像から背景の特徴を読めませんでした。言葉で入力してください",
-            "Could not read the background. Please describe it in words",
-          ),
-        )
+        toast(tl`画像から背景の特徴を読めませんでした。言葉で入力してください`)
       })
       .finally(() => setIsReadingBackground(false))
   }
@@ -414,10 +408,7 @@ export default function Scene3dEditor(props: Props) {
         if (authContext.isNotLoggedIn) return
         if (file === null) {
           toast(
-            t(
-              "この画像は読み込めませんでした。画像を保存してからドロップしてください",
-              "Could not load this image. Save it first, then drop the file",
-            ),
+            tl`この画像は読み込めませんでした。画像を保存してからドロップしてください`,
           )
           return
         }
@@ -519,10 +510,7 @@ export default function Scene3dEditor(props: Props) {
         }
       } catch {
         toast(
-          t(
-            "背景の絵を読み込めませんでした。画像を保存してから、ファイルで選んでください",
-            "Could not load the background picture. Save it and choose the file instead",
-          ),
+          tl`背景の絵を読み込めませんでした。画像を保存してから、ファイルで選んでください`,
         )
         return
       } finally {
@@ -548,27 +536,18 @@ export default function Scene3dEditor(props: Props) {
   }[] = [
     {
       value: "pose",
-      label: t("骨格", "Skeleton"),
-      description: t(
-        "人形の骨格（棒人間）で、ポーズと配置を固定します。",
-        "Locks pose and placement with a stick figure.",
-      ),
+      label: tl`骨格`,
+      description: tl`人形の骨格（棒人間）で、ポーズと配置を固定します。`,
     },
     {
       value: "depth",
-      label: t("奥行き", "Depth"),
-      description: t(
-        "人形の立体感で、体格・前後の位置を固定します（顔の向きはポーズの方が伝わります）。",
-        "Locks body shape and depth placement (Pose conveys facing better).",
-      ),
+      label: tl`奥行き`,
+      description: tl`人形の立体感で、体格・前後の位置を固定します（顔の向きはポーズの方が伝わります）。`,
     },
     {
       value: "angle",
-      label: t("アングルだけ", "Angle only"),
-      description: t(
-        "画像は使わず、アングルの言葉だけプロンプトに足します。",
-        "Adds only camera-angle words to the prompt.",
-      ),
+      label: tl`アングルだけ`,
+      description: tl`画像は使わず、アングルの言葉だけプロンプトに足します。`,
     },
   ]
 
@@ -615,7 +594,7 @@ export default function Scene3dEditor(props: Props) {
               }}
             />
           )}
-          {t(`人${index + 1}`, `#${index + 1}`)}
+          {tl`人${index + 1}`}
         </button>
       ))}
       {tab === "person" && (
@@ -628,7 +607,7 @@ export default function Scene3dEditor(props: Props) {
             disabled={state.people.length >= maxScenePeople}
           >
             <PlusIcon className="size-3.5" />
-            {t("人形を追加", "Add figure")}
+            {tl`人形を追加`}
           </Button>
           <Button
             size="sm"
@@ -636,7 +615,7 @@ export default function Scene3dEditor(props: Props) {
             className="ml-auto h-9 px-2 text-muted-foreground"
             onClick={removePerson}
             disabled={state.people.length <= 1}
-            aria-label={t("選んだ人形を消す", "Remove figure")}
+            aria-label={tl`選んだ人形を消す`}
           >
             <Trash2Icon className="size-4" />
           </Button>
@@ -647,19 +626,10 @@ export default function Scene3dEditor(props: Props) {
 
   const hint =
     tab === "background"
-      ? t(
-          "画像を 3D の画面の何もない所に落とすと背景、人形の上に落とすとその人のキャラになります",
-          "Drop an image on empty space for the background, or on a figure for its character",
-        )
+      ? tl`画像を 3D の画面の何もない所に落とすと背景、人形の上に落とすとその人のキャラになります`
       : tab === "pose"
-        ? t(
-            "手足をタップして選び、ドラッグで曲げます。何もない所のドラッグで回す・ピンチで寄る",
-            "Tap a limb to select it and drag to bend. Drag empty space to orbit, pinch to zoom",
-          )
-        : t(
-            "人形はドラッグで動かす・頭の上の丸でキャラを決める（画像を人形に落としても可）。何もない所のドラッグで回す・ピンチで寄る",
-            "Drag a figure to move it, tap the circle above its head (or drop an image on it) for its character. Drag empty space to orbit, pinch to zoom",
-          )
+        ? tl`手足をタップして選び、ドラッグで曲げます。何もない所のドラッグで回す・ピンチで寄る`
+        : tl`人形はドラッグで動かす・頭の上の丸でキャラを決める（画像を人形に落としても可）。何もない所のドラッグで回す・ピンチで寄る`
 
   return (
     <div
@@ -674,9 +644,9 @@ export default function Scene3dEditor(props: Props) {
         <div className="flex gap-1">
           {(
             [
-              ["model", t("3D", "3D")],
-              ["pose", t("骨格", "Skeleton")],
-              ["depth", t("奥行き", "Depth")],
+              ["model", tl`3D`],
+              ["pose", tl`骨格`],
+              ["depth", tl`奥行き`],
             ] as const
           ).map(([mode, label]) => (
             <button
@@ -692,7 +662,7 @@ export default function Scene3dEditor(props: Props) {
             </button>
           ))}
           <span className="ml-auto self-center text-[11px] text-muted-foreground">
-            {t("出力の見え方", "Output preview")}
+            {tl`出力の見え方`}
           </span>
         </div>
         <div
@@ -732,23 +702,17 @@ export default function Scene3dEditor(props: Props) {
                 {isReadingBackground ? (
                   <>
                     <Loader2Icon className="size-4 animate-spin" />
-                    {t("背景を読み取り中", "Reading background")}
+                    {tl`背景を読み取り中`}
                   </>
                 ) : dropTargetId !== null ? (
                   <>
                     <UserRoundPlusIcon className="size-4" />
-                    {t(
-                      `人${state.people.findIndex((person) => person.id === dropTargetId) + 1} のキャラにする`,
-                      `Set as #${state.people.findIndex((person) => person.id === dropTargetId) + 1}'s character`,
-                    )}
+                    {tl`人${state.people.findIndex((person) => person.id === dropTargetId) + 1} のキャラにする`}
                   </>
                 ) : (
                   <>
                     <ImagePlusIcon className="size-4" />
-                    {t(
-                      "背景にする（人形の上に落とすとその人のキャラ）",
-                      "Set as background (drop on a figure for its character)",
-                    )}
+                    {tl`背景にする（人形の上に落とすとその人のキャラ）`}
                   </>
                 )}
               </div>
@@ -759,7 +723,7 @@ export default function Scene3dEditor(props: Props) {
             {(isLoading || loadError) && (
               <div className="absolute inset-0 flex items-center justify-center text-muted-foreground text-sm">
                 {loadError ? (
-                  t("3D を読み込めませんでした", "Could not load 3D")
+                  tl`3D を読み込めませんでした`
                 ) : (
                   <Loader2Icon className="size-5 animate-spin" />
                 )}
@@ -790,10 +754,7 @@ export default function Scene3dEditor(props: Props) {
                       setState((prev) => ({ ...prev, selectedId: person.id }))
                       setTab("person")
                     }}
-                    aria-label={t(
-                      `人${index + 1} のキャラを決める`,
-                      `Set #${index + 1}'s character`,
-                    )}
+                    aria-label={tl`人${index + 1} のキャラを決める`}
                     className={cn(
                       "-translate-x-1/2 -translate-y-full absolute z-[6] flex size-9 items-center justify-center overflow-hidden rounded-full border-2 shadow transition-transform md:size-11",
                       imageUrl === null &&
@@ -826,10 +787,7 @@ export default function Scene3dEditor(props: Props) {
               })}
             {isComposite && viewMode === "model" && !isDraggingOnView && (
               <span className="pointer-events-none absolute bottom-2 left-2 z-[6] rounded-full bg-black/60 px-2 py-0.5 text-[11px] text-white">
-                {t(
-                  "合成：人形を人物に描き直します",
-                  "Composite: figures become people",
-                )}
+                {tl`合成：人形を人物に描き直します`}
               </span>
             )}
             {tab === "pose" && joint !== null && (
@@ -842,7 +800,7 @@ export default function Scene3dEditor(props: Props) {
         <p className="text-[11px] text-muted-foreground">{hint}</p>
         {angleTags.length > 0 && (
           <p className="hidden truncate text-[11px] text-muted-foreground md:block">
-            {t("アングル：", "Angle: ")}
+            {tl`アングル：`}
             <span className="font-mono text-foreground">
               {angleTags.join(", ")}
             </span>
@@ -855,10 +813,10 @@ export default function Scene3dEditor(props: Props) {
         <div className="grid shrink-0 grid-cols-4 gap-1">
           {(
             [
-              ["person", t("人形", "Figures")],
-              ["pose", t("ポーズ", "Pose")],
-              ["camera", t("カメラ", "Camera")],
-              ["background", t("背景", "Background")],
+              ["person", tl`人形`],
+              ["pose", tl`ポーズ`],
+              ["camera", tl`カメラ`],
+              ["background", tl`背景`],
             ] as const
           ).map(([value, label]) => (
             <button
@@ -914,7 +872,7 @@ export default function Scene3dEditor(props: Props) {
                 ))}
               </div>
               <LabeledSlider
-                label={t("回り込み", "Orbit")}
+                label={tl`回り込み`}
                 value={state.camera.azimuth}
                 min={-180}
                 max={180}
@@ -923,7 +881,7 @@ export default function Scene3dEditor(props: Props) {
                 onChange={(azimuth) => updateCamera({ azimuth })}
               />
               <LabeledSlider
-                label={t("高さ（＋で見下ろし）", "Height (+ looks down)")}
+                label={tl`高さ（＋で見下ろし）`}
                 value={state.camera.elevation}
                 min={-60}
                 max={89}
@@ -932,7 +890,7 @@ export default function Scene3dEditor(props: Props) {
                 onChange={(elevation) => updateCamera({ elevation })}
               />
               <LabeledSlider
-                label={t("距離", "Distance")}
+                label={tl`距離`}
                 value={state.camera.distance}
                 min={0.4}
                 max={20}
@@ -941,7 +899,7 @@ export default function Scene3dEditor(props: Props) {
                 onChange={(distance) => updateCamera({ distance })}
               />
               <LabeledSlider
-                label={t("画角（小さいほど望遠）", "Field of view")}
+                label={tl`画角（小さいほど望遠）`}
                 value={state.camera.fov}
                 min={10}
                 max={110}
@@ -950,7 +908,7 @@ export default function Scene3dEditor(props: Props) {
                 onChange={(fov) => updateCamera({ fov })}
               />
               <LabeledSlider
-                label={t("傾き", "Tilt")}
+                label={tl`傾き`}
                 value={state.camera.roll}
                 min={-45}
                 max={45}
@@ -960,7 +918,7 @@ export default function Scene3dEditor(props: Props) {
               />
               <Button size="sm" variant="outline" onClick={fitCamera}>
                 <ScanIcon className="size-3.5" />
-                {t("人形に合わせる", "Frame figures")}
+                {tl`人形に合わせる`}
               </Button>
             </>
           )}
@@ -1006,7 +964,7 @@ export default function Scene3dEditor(props: Props) {
                     onChange={(character) => updatePerson({ character })}
                   />
                   <LabeledSlider
-                    label={t("向き", "Facing")}
+                    label={tl`向き`}
                     value={selectedPerson.yaw}
                     min={-180}
                     max={180}
@@ -1015,7 +973,7 @@ export default function Scene3dEditor(props: Props) {
                     onChange={(yaw) => updatePerson({ yaw })}
                   />
                   <LabeledSlider
-                    label={t("身長", "Height")}
+                    label={tl`身長`}
                     value={selectedPerson.height}
                     min={0.8}
                     max={2.2}
@@ -1025,7 +983,7 @@ export default function Scene3dEditor(props: Props) {
                   />
                   <div className="grid grid-cols-2 gap-2">
                     <LabeledSlider
-                      label={t("左右", "X")}
+                      label={tl`左右`}
                       value={selectedPerson.x}
                       min={-5}
                       max={5}
@@ -1033,7 +991,7 @@ export default function Scene3dEditor(props: Props) {
                       onChange={(x) => updatePerson({ x })}
                     />
                     <LabeledSlider
-                      label={t("前後", "Z")}
+                      label={tl`前後`}
                       value={selectedPerson.z}
                       min={-5}
                       max={5}
@@ -1074,10 +1032,10 @@ export default function Scene3dEditor(props: Props) {
                     }
                   >
                     <FlipHorizontal2Icon className="size-3.5" />
-                    {t("ポーズを左右反転", "Mirror pose")}
+                    {tl`ポーズを左右反転`}
                   </Button>
                   <div className="flex flex-col gap-2 rounded-md border px-2 py-2">
-                    <p className="text-xs">{t("曲げる所", "Part to bend")}</p>
+                    <p className="text-xs">{tl`曲げる所`}</p>
                     <div className="grid grid-cols-3 gap-1">
                       {poseJoints.map((item) => (
                         <button
@@ -1098,19 +1056,16 @@ export default function Scene3dEditor(props: Props) {
                     </div>
                     {joint === null && (
                       <p className="text-[11px] text-muted-foreground">
-                        {t(
-                          "3D の画面で手足をタップするか、上から選んでください。",
-                          "Tap a limb in the 3D view or pick one above.",
-                        )}
+                        {tl`3D の画面で手足をタップするか、上から選んでください。`}
                       </p>
                     )}
                     {joint !== null &&
                       jointValue !== null &&
                       (
                         [
-                          ["pitch", t("前・後ろ", "Forward / back")],
-                          ["roll", t("横", "Sideways")],
-                          ["yaw", t("ひねり", "Twist")],
+                          ["pitch", tl`前・後ろ`],
+                          ["roll", tl({ message: `横`, context: "Sideways" })],
+                          ["yaw", tl`ひねり`],
                         ] as const
                       ).map(([axis, label]) => (
                         <LabeledSlider
@@ -1141,7 +1096,7 @@ export default function Scene3dEditor(props: Props) {
           {output !== "angle" && (
             <div className="flex flex-col gap-2 border-t pt-2">
               <LabeledSlider
-                label={t("強さ", "Weight")}
+                label={tl`強さ`}
                 value={state.weight}
                 min={0.1}
                 max={1.5}
@@ -1150,10 +1105,7 @@ export default function Scene3dEditor(props: Props) {
               />
               <div className="flex items-center justify-between gap-2 text-xs">
                 <label htmlFor="scene-3d-angle-tags">
-                  {t(
-                    "アングルの言葉もプロンプトに足す",
-                    "Also add angle words",
-                  )}
+                  {tl`アングルの言葉もプロンプトに足す`}
                 </label>
                 <Switch
                   id="scene-3d-angle-tags"
@@ -1196,10 +1148,7 @@ export default function Scene3dEditor(props: Props) {
             {outputOptions.find((option) => option.value === output)
               ?.description ?? ""}
             {!props.isControlNetAvailable &&
-              t(
-                "（このモデルは ControlNet を使えないため、アングルだけ使えます）",
-                " (This model cannot use ControlNet.)",
-              )}
+              tl`（このモデルは ControlNet を使えないため、アングルだけ使えます）`}
           </p>
           <div className="flex gap-2">
             <Button
@@ -1207,7 +1156,7 @@ export default function Scene3dEditor(props: Props) {
               className="h-11 flex-1"
               onClick={props.onCancel}
             >
-              {t("キャンセル", "Cancel")}
+              {tl`キャンセル`}
             </Button>
             <Button
               className={cn("h-11 flex-1")}
@@ -1215,9 +1164,7 @@ export default function Scene3dEditor(props: Props) {
               disabled={isLoading || loadError || isApplying}
             >
               {isApplying && <Loader2Icon className="size-4 animate-spin" />}
-              {isComposite
-                ? t("合成して決定", "Composite & apply")
-                : t("決定", "Apply")}
+              {isComposite ? tl`合成して決定` : tl`決定`}
             </Button>
           </div>
         </div>

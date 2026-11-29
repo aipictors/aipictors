@@ -1,8 +1,8 @@
+import { useLingui } from "@lingui/react/macro"
 import { ScanFaceIcon } from "lucide-react"
 import { useId } from "react"
 import { Label } from "~/components/ui/label"
 import { Switch } from "~/components/ui/switch"
-import { useTranslation } from "~/hooks/use-translation"
 import { cn } from "~/lib/utils"
 import { configAccentSelected } from "~/routes/($lang).generation._index/components/config-view/generation-config-parts"
 import { GenerationOptionExplanation } from "~/routes/($lang).generation._index/components/config-view/generation-option-explanation"
@@ -21,7 +21,7 @@ type Props = {
  * 詳細設定に埋もれないよう、解像度の下にオプションのカードとして出す。オン・オフの見本付き
  */
 export function GenerationConfigFaceFix(props: Props) {
-  const t = useTranslation()
+  const { t } = useLingui()
 
   const id = useId()
 
@@ -49,15 +49,12 @@ export function GenerationConfigFaceFix(props: Props) {
             htmlFor={id}
             className="block cursor-pointer font-semibold text-foreground text-sm"
           >
-            {t("顔を自動で修正", "Fix faces automatically")}
+            {t`顔を自動で修正`}
           </Label>
           <p className="text-muted-foreground text-xs">
             {props.value
-              ? t("オン: 顔を描き直して仕上げます", "On: faces get redrawn")
-              : t(
-                  "崩れた顔・小さい顔におすすめ",
-                  "Good for small or broken faces",
-                )}
+              ? t`オン: 顔を描き直して仕上げます`
+              : t`崩れた顔・小さい顔におすすめ`}
           </p>
         </div>
         <Switch
@@ -68,22 +65,16 @@ export function GenerationConfigFaceFix(props: Props) {
       </div>
       <GenerationOptionExplanation
         className="mt-3"
-        text={t(
-          "生成した画像から顔を見つけて、拡大して描き直します（ADetailer と同じ仕組み）。遠くの小さい顔や崩れた目もとがきれいになります。",
-          "Finds faces in the image and redraws them larger (like ADetailer). Small faces and broken eyes get cleaner.",
-        )}
+        text={t`生成した画像から顔を見つけて、拡大して描き直します（ADetailer と同じ仕組み）。遠くの小さい顔や崩れた目もとがきれいになります。`}
         example={{
           offImageUrl:
             "https://assets.aipictors.com/generation-options/face-fix-off.webp",
           onImageUrl:
             "https://assets.aipictors.com/generation-options/face-fix-on.webp",
-          alt: t(
-            "同じ Seed で作った顔の自動修正の見本",
-            "Face fix example made with the same seed",
-          ),
+          alt: t`同じ Seed で作った顔の自動修正の見本`,
         }}
-        coin={t("コインは変わりません", "Same coin cost")}
-        time={t("少し時間がかかります", "Takes a little longer")}
+        coin={t`コインは変わりません`}
+        time={t`少し時間がかかります`}
       />
     </section>
   )

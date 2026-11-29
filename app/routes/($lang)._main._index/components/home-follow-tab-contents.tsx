@@ -1,7 +1,7 @@
+import { useLingui } from "@lingui/react/macro"
 import { UsersRoundIcon } from "lucide-react"
 import { lazy, Suspense } from "react"
 import { TabsContent } from "~/components/ui/tabs"
-import { useTranslation } from "~/hooks/use-translation"
 import { Link } from "~/lib/app/locale-router"
 import { FollowFeedPlaceholder } from "~/routes/($lang)._main._index/components/follow-feed-placeholder"
 import { HomeNewWorksSkeleton } from "~/routes/($lang)._main._index/components/home-new-works-skeleton"
@@ -55,7 +55,7 @@ export function HomeFollowUserTabContent(
     updateCurrentWorks,
   } = props
 
-  const t = useTranslation()
+  const { t } = useLingui()
 
   return (
     <TabsContent value="follow-user" className="space-y-4">
@@ -65,8 +65,8 @@ export function HomeFollowUserTabContent(
         leading={
           <Link
             to="/following"
-            aria-label={t("フォローの管理", "Manage following")}
-            title={t("フォローの管理", "Manage following")}
+            aria-label={t`フォローの管理`}
+            title={t`フォローの管理`}
             className="flex size-8 items-center justify-center rounded-full border bg-muted/40 text-foreground/80 hover:text-foreground"
           >
             <UsersRoundIcon className="size-4" />

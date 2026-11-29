@@ -1,10 +1,10 @@
+import { useLingui } from "@lingui/react/macro"
 import { MaximizeIcon, MinimizeIcon, XIcon } from "lucide-react"
 import { useState } from "react"
 import { Badge } from "~/components/ui/badge"
 import { Button } from "~/components/ui/button"
 import { Input } from "~/components/ui/input"
 import { Toggle } from "~/components/ui/toggle"
-import { useTranslation } from "~/hooks/use-translation"
 import type { IntrospectionEnum } from "~/lib/introspection-enum"
 import { GenerationWorkActionDropdownMenu } from "~/routes/($lang).generation._index/components/task-view/generation-work-action-dropdown-menu"
 import { GenerationConfigContext } from "~/routes/($lang).generation._index/contexts/generation-config-context"
@@ -41,7 +41,7 @@ export function GenerationWorkListActions(props: Props) {
     context.updateSearchWorksModelIdAndName(null, null)
   }
 
-  const t = useTranslation()
+  const { t } = useLingui()
 
   return (
     <>
@@ -54,7 +54,7 @@ export function GenerationWorkListActions(props: Props) {
             required
             type="text"
             name="title"
-            placeholder={t("検索ワード", "Search word")}
+            placeholder={t`検索ワード`}
             className="flex items-center gap-x-4 px-4 pb-2 md:px-4 xl:px-4"
             onChange={(event) => {
               setPreviewWord(event.target.value)
@@ -66,7 +66,7 @@ export function GenerationWorkListActions(props: Props) {
             }}
             variant={"secondary"}
           >
-            {t("検索", "Search")}
+            {t`検索`}
           </Button>
           <GenerationWorkActionDropdownMenu
             sortType={props.sortType}
@@ -80,10 +80,7 @@ export function GenerationWorkListActions(props: Props) {
               <Toggle
                 onClick={openFullTask}
                 variant={"outline"}
-                title={t(
-                  "作品一覧の全画面モード切替",
-                  "Toggle full screen mode",
-                )}
+                title={t`作品一覧の全画面モード切替`}
               >
                 {state === "WORK_LIST_FULL" ? (
                   <MinimizeIcon className="w-4" />
@@ -98,7 +95,7 @@ export function GenerationWorkListActions(props: Props) {
         {context.config.searchModelName && (
           <Badge variant="secondary">
             {context.config.searchModelName}
-            {t("モデル", "Model")}
+            {t`モデル`}
             <Button
               variant={"destructive"}
               size={"icon"}

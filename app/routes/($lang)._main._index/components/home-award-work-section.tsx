@@ -1,3 +1,4 @@
+import { useLingui } from "@lingui/react/macro"
 import { useQuery } from "@apollo/client/index"
 import { type FragmentOf, graphql } from "gql.tada"
 import { Heart } from "lucide-react"
@@ -60,18 +61,16 @@ export function HomeAwardWorkSection(props: Props) {
   }/${yesterday.getDate()}`
 
   const t = useTranslation()
+  const { t: tl } = useLingui()
 
   return (
     <section className="relative space-y-4">
       {/* 昨日の日付 // /2024/05/01 */}
       <HomeSectionHeading
         title={props.title}
-        description={t(
-          "きのう人気を集めた作品",
-          "Yesterday's most popular works",
-        )}
+        description={tl`きのう人気を集めた作品`}
         link={`rankings/${yesterdayStr}`}
-        linkLabel={t("すべて見る", "All")}
+        linkLabel={tl({ message: `すべて見る`, context: "All" })}
       />
       <Carousel opts={{ dragFree: true, loop: false }}>
         <CarouselContent>

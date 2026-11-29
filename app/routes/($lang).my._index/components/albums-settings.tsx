@@ -1,3 +1,4 @@
+import { useLingui } from "@lingui/react/macro"
 import {
   Select,
   SelectContent,
@@ -40,6 +41,7 @@ const SORT_OPTIONS: {
  */
 export function AlbumsSetting(props: Props) {
   const t = useTranslation()
+  const { t: tl } = useLingui()
   return (
     <div className="mb-3 grid grid-cols-2 gap-2 md:max-w-md">
       <Select
@@ -52,7 +54,7 @@ export function AlbumsSetting(props: Props) {
         }}
       >
         <SelectTrigger
-          aria-label={t("並び順", "Sort")}
+          aria-label={tl`並び順`}
           className="h-9 rounded-lg text-xs md:text-sm"
         >
           <SelectValue />
@@ -79,16 +81,14 @@ export function AlbumsSetting(props: Props) {
         }
       >
         <SelectTrigger
-          aria-label={t("年齢制限", "Rating")}
+          aria-label={tl`年齢制限`}
           className="h-9 rounded-lg text-xs md:text-sm"
         >
           <SelectValue />
         </SelectTrigger>
         <SelectContent>
-          <SelectItem value="ALL">
-            {t("すべての年齢", "All ratings")}
-          </SelectItem>
-          <SelectItem value="G">{t("全年齢", "All ages")}</SelectItem>
+          <SelectItem value="ALL">{tl`すべての年齢`}</SelectItem>
+          <SelectItem value="G">{tl`全年齢`}</SelectItem>
           <SelectItem value="R15">R-15</SelectItem>
           <SelectItem value="R18">R-18</SelectItem>
           <SelectItem value="R18G">R-18G</SelectItem>

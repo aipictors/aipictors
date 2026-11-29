@@ -1,5 +1,5 @@
+import { useLingui } from "@lingui/react/macro"
 import { Tabs, TabsList, TabsTrigger } from "~/components/ui/tabs"
-import { useTranslation } from "~/hooks/use-translation"
 import { GenerationConfigContext } from "~/routes/($lang).generation._index/contexts/generation-config-context"
 import { useGenerationContext } from "~/routes/($lang).generation._index/hooks/use-generation-context"
 
@@ -21,7 +21,7 @@ export function GenerationSideTabsView() {
     return snap.value
   })
 
-  const t = useTranslation()
+  const { t } = useLingui()
 
   return (
     <>
@@ -39,7 +39,7 @@ export function GenerationSideTabsView() {
                 className={tabsTriggerClassName}
                 value="HISTORY_LIST_FULL"
               >
-                {t("履歴", "History")}
+                {t`履歴`}
               </TabsTrigger>
               <TabsTrigger
                 // 中身（TabsContent）は別の場所に出すので、存在しない要素を指す aria-controls を付けない
@@ -51,7 +51,7 @@ export function GenerationSideTabsView() {
                 className={tabsTriggerClassName}
                 value="WORK_LIST_FULL"
               >
-                {t("検索", "Search")}
+                {t`検索`}
               </TabsTrigger>
             </TabsList>
           </div>
@@ -69,7 +69,7 @@ export function GenerationSideTabsView() {
                 className={tabsTriggerClassName}
                 value="PROMPT_VIEW"
               >
-                {t("履歴", "History")}
+                {t`履歴`}
               </TabsTrigger>
               <TabsTrigger
                 // 中身（TabsContent）は別の場所に出すので、存在しない要素を指す aria-controls を付けない
@@ -80,7 +80,7 @@ export function GenerationSideTabsView() {
                 className={tabsTriggerClassName}
                 value="WORKS_FROM_MODEL"
               >
-                {t("作品検索", "Search posts")}
+                {t`作品検索`}
               </TabsTrigger>
               <TabsTrigger
                 // 中身（TabsContent）は別の場所に出すので、存在しない要素を指す aria-controls を付けない
@@ -91,7 +91,7 @@ export function GenerationSideTabsView() {
                 className={tabsTriggerClassName}
                 value="COIN_HISTORY"
               >
-                {t("コイン履歴", "Coin history")}
+                {t`コイン履歴`}
               </TabsTrigger>
             </TabsList>
           </div>

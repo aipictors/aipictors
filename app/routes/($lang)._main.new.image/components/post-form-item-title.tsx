@@ -1,7 +1,7 @@
+import { useLingui } from "@lingui/react/macro"
 import { useEffect, useRef, useState } from "react"
 import { Card, CardContent } from "~/components/ui/card"
 import { Input } from "~/components/ui/input"
-import { useTranslation } from "~/hooks/use-translation"
 import { cn } from "~/lib/utils"
 import { PostFormCharCount } from "~/routes/($lang)._main.new.image/components/post-form-char-count"
 
@@ -21,7 +21,7 @@ export function PostFormItemTitle(props: Props) {
 
   const isFilled = localValue.trim() !== ""
 
-  const t = useTranslation()
+  const { t } = useLingui()
 
   const handleChange = (event: React.ChangeEvent<HTMLInputElement>) => {
     const value = event.target.value
@@ -55,9 +55,7 @@ export function PostFormItemTitle(props: Props) {
     <Card>
       <CardContent className="space-y-2 p-4">
         <p className="font-bold text-sm">
-          {props.label
-            ? props.label
-            : t("タイトル（必須）", "Title (Required)")}
+          {props.label ? props.label : t`タイトル（必須）`}
         </p>
         <Input
           onChange={handleChange}
@@ -67,7 +65,7 @@ export function PostFormItemTitle(props: Props) {
           required
           type="text"
           name="title"
-          placeholder={props.label ? props.label : t("タイトル", "Title")}
+          placeholder={props.label ? props.label : t`タイトル`}
           className={cn("w-full", {
             "border-green-500": isFilled,
             "border-gray-300": !isFilled,

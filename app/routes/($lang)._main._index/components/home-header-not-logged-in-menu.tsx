@@ -1,3 +1,4 @@
+import { useLingui } from "@lingui/react/macro"
 import { useLocation, useNavigate } from "@remix-run/react"
 import {
   EllipsisVerticalIcon,
@@ -26,7 +27,6 @@ import {
 } from "~/components/ui/dropdown-menu"
 import { AuthContext } from "~/contexts/auth-context"
 import { useLocale } from "~/hooks/use-locale"
-import { useTranslation } from "~/hooks/use-translation"
 import { buildLocalePath } from "~/utils/locale-path"
 
 type Props = {
@@ -82,7 +82,7 @@ export const HomeHeaderNotLoggedInMenu = (props: Props) => {
     )
   }
 
-  const t = useTranslation()
+  const { t } = useLingui()
 
   const locale = useLocale()
 
@@ -113,16 +113,14 @@ export const HomeHeaderNotLoggedInMenu = (props: Props) => {
             className="flex w-full items-center rounded-md px-3 py-2 font-medium text-muted-foreground text-sm transition-colors hover:bg-muted/20 hover:text-foreground"
           >
             <SettingsIcon className="size-5 shrink-0" />
-            <span className="ml-3">
-              {t("テーマ・言語", "Theme & language")}
-            </span>
+            <span className="ml-3">{t`テーマ・言語`}</span>
           </button>
         ) : (
           <Button
             variant={"ghost"}
             size={"icon"}
             className="size-9 md:size-10"
-            aria-label={t("その他のメニュー", "More")}
+            aria-label={t`その他のメニュー`}
           >
             <EllipsisVerticalIcon className="w-16" />
           </Button>
@@ -132,18 +130,16 @@ export const HomeHeaderNotLoggedInMenu = (props: Props) => {
         <DropdownMenuSub>
           <DropdownMenuSubTrigger>
             {getThemeIcon()}
-            {t("テーマ", "theme")}
+            {t({ message: `テーマ`, context: "theme" })}
           </DropdownMenuSubTrigger>
           <DropdownMenuSub>
             <DropdownMenuSubTrigger>
               <Languages className="mr-2 inline-block w-4" />
-              {t("言語/Language", "言語/Language")}
+              {t`言語/Language`}
             </DropdownMenuSubTrigger>
             <DropdownMenuPortal>
               <DropdownMenuSubContent>
-                <DropdownMenuLabel>
-                  {t("言語変更", "Change Language")}
-                </DropdownMenuLabel>
+                <DropdownMenuLabel>{t`言語変更`}</DropdownMenuLabel>
                 <DropdownMenuSeparator />
                 <DropdownMenuRadioGroup
                   value={locale}
@@ -152,10 +148,10 @@ export const HomeHeaderNotLoggedInMenu = (props: Props) => {
                   }}
                 >
                   <DropdownMenuRadioItem value="ja">
-                    {t("日本語", "日本語")}
+                    {t`日本語`}
                   </DropdownMenuRadioItem>
                   <DropdownMenuRadioItem value="en">
-                    {t("English", "English")}
+                    {t`English`}
                   </DropdownMenuRadioItem>
                 </DropdownMenuRadioGroup>
               </DropdownMenuSubContent>

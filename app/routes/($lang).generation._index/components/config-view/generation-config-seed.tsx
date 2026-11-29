@@ -1,3 +1,4 @@
+import { useLingui } from "@lingui/react/macro"
 import { DicesIcon } from "lucide-react"
 import { Button } from "~/components/ui/button"
 import { Input } from "~/components/ui/input"
@@ -7,7 +8,6 @@ import {
   TooltipProvider,
   TooltipTrigger,
 } from "~/components/ui/tooltip"
-import { useTranslation } from "~/hooks/use-translation"
 import { ConfigSectionHeader } from "~/routes/($lang).generation._index/components/config-view/generation-config-parts"
 
 type Props = {
@@ -16,16 +16,13 @@ type Props = {
 }
 
 export function GenerationConfigSeed(props: Props) {
-  const t = useTranslation()
+  const { t } = useLingui()
 
   return (
     <div className="flex flex-col gap-y-2">
       <ConfigSectionHeader
         title="Seed"
-        tooltip={t(
-          "キャラや構図などを固定したいときに使用します。-1にするとランダムになります。",
-          "Use this when you want to lock characters or composition. Set to -1 for random.",
-        )}
+        tooltip={t`キャラや構図などを固定したいときに使用します。-1にするとランダムになります。`}
       />
       <div className="flex gap-x-2">
         <Input
@@ -42,7 +39,7 @@ export function GenerationConfigSeed(props: Props) {
             <Tooltip>
               <TooltipTrigger asChild>
                 <Button
-                  aria-label={t("ランダムなシード", "Random seed")}
+                  aria-label={t`ランダムなシード`}
                   size={"icon"}
                   // ランダム（-1）のときは色を付けて、今の状態が見て分かるようにする
                   variant={props.value === -1 ? "default" : "outline"}
@@ -56,7 +53,7 @@ export function GenerationConfigSeed(props: Props) {
                 </Button>
               </TooltipTrigger>
               <TooltipContent>
-                <p>{t("Seed値をランダムにする", "Randomize Seed value")}</p>
+                <p>{t`Seed値をランダムにする`}</p>
               </TooltipContent>
             </Tooltip>
           </TooltipProvider>

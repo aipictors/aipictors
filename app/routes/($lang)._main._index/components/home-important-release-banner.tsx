@@ -1,3 +1,4 @@
+import { useLingui } from "@lingui/react/macro"
 import { AlertTriangle, ChevronRight } from "lucide-react"
 import { containsJapanese, useTranslation } from "~/hooks/use-translation"
 import { Link } from "~/lib/app/locale-router"
@@ -28,6 +29,7 @@ const formatReleaseDateTime = (release: MicroCmsApiRelease) => {
 
 export function HomeImportantReleaseBanner(props: Props) {
   const t = useTranslation()
+  const { t: tl } = useLingui()
   const publishedAtText = formatReleaseDateTime(props.release)
 
   // お知らせは日本語だけなので、英語の画面には出さない
@@ -41,7 +43,7 @@ export function HomeImportantReleaseBanner(props: Props) {
     >
       <span className="inline-flex shrink-0 items-center gap-1 rounded-full bg-rose-600 px-2 py-0.5 font-bold text-[11px] text-white dark:bg-rose-500">
         <AlertTriangle className="size-3" />
-        {t("重要", "Notice")}
+        {tl`重要`}
       </span>
       <span className="min-w-0 flex-1 truncate font-medium text-foreground">
         {props.release.title}

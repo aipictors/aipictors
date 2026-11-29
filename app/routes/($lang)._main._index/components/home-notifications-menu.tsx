@@ -1,3 +1,4 @@
+import { useLingui } from "@lingui/react/macro"
 import { useApolloClient, useMutation } from "@apollo/client/index"
 import { graphql } from "gql.tada"
 import { BellIcon } from "lucide-react"
@@ -9,7 +10,6 @@ import {
   DropdownMenuTrigger,
 } from "~/components/ui/dropdown-menu"
 import { AuthContext } from "~/contexts/auth-context"
-import { useTranslation } from "~/hooks/use-translation"
 import {
   panelNotificationsVariables,
   resetPanelNotificationsFreshness,
@@ -35,7 +35,7 @@ type Props = {
  */
 export function HomeNotificationsMenu(props: Props) {
   const authContext = useContext(AuthContext)
-  const t = useTranslation()
+  const { t } = useLingui()
   const [open, setOpen] = useState(false)
   const [unreadSnapshot, setUnreadSnapshot] =
     useState<UnreadCounts>(EMPTY_UNREAD_COUNTS)
@@ -82,11 +82,7 @@ export function HomeNotificationsMenu(props: Props) {
         <Button
           size="icon"
           variant="ghost"
-          aria-label={
-            total > 0
-              ? t(`通知（未読 ${total} 件）`, `Notifications (${total} unread)`)
-              : t("通知", "Notifications")
-          }
+          aria-label={total > 0 ? t`通知（未読 ${total} 件）` : t`通知`}
           onPointerEnter={prefetch}
           className="relative size-10 shrink-0 rounded-full"
         >

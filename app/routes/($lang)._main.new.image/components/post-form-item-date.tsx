@@ -1,7 +1,7 @@
+import { useLingui } from "@lingui/react/macro"
 import { Button } from "~/components/ui/button"
 import { Card, CardContent } from "~/components/ui/card"
 import { Input } from "~/components/ui/input"
-import { useTranslation } from "~/hooks/use-translation"
 
 type Props = {
   date: string | null
@@ -14,13 +14,13 @@ type Props = {
  * 日付入力
  */
 export function PostFormItemDate(props: Props) {
-  const t = useTranslation()
+  const { t } = useLingui()
   const hasValue = props.date || props.time
 
   return (
     <Card>
       <CardContent className="space-y-2 p-4">
-        <p className="font-bold text-sm">{t("予約投稿", "Scheduled Post")}</p>
+        <p className="font-bold text-sm">{t`予約投稿`}</p>
         <div className="flex flex-col gap-2 md:flex-row">
           <Input
             type="date"
@@ -47,7 +47,7 @@ export function PostFormItemDate(props: Props) {
                 }}
                 variant={"secondary"}
               >
-                {t("予約入力削除", "Clear reservation")}
+                {t`予約入力削除`}
               </Button>
             </div>
           )}

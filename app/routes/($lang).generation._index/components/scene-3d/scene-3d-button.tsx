@@ -1,3 +1,4 @@
+import { useLingui } from "@lingui/react/macro"
 import { ChevronRightIcon, Rotate3dIcon } from "lucide-react"
 import { lazy, Suspense, useState } from "react"
 import { toast } from "sonner"
@@ -8,7 +9,6 @@ import {
   DialogHeader,
   DialogTitle,
 } from "~/components/ui/dialog"
-import { useTranslation } from "~/hooks/use-translation"
 import { cn } from "~/lib/utils"
 import { useGenerationContext } from "~/routes/($lang).generation._index/hooks/use-generation-context"
 import { parseGenerationSize } from "~/routes/($lang).generation._index/types/generation-size"
@@ -53,7 +53,7 @@ type Props = {
  * 「3D で構図」ボタン。人形を置いてカメラのアングルを決め、ポーズ・奥行きの画像か、アングルの言葉を生成に使う
  */
 export function Scene3dButton(props: Props) {
-  const t = useTranslation()
+  const { t } = useLingui()
 
   const context = useGenerationContext()
 
@@ -90,13 +90,10 @@ export function Scene3dButton(props: Props) {
           <span className="flex min-w-0 flex-1 flex-col gap-0.5">
             <span className="flex items-center gap-1 font-bold text-sm">
               <Rotate3dIcon className="size-4 text-violet-500" />
-              {t("3Dで構図", "3D composer")}
+              {t`3Dで構図`}
             </span>
             <span className="text-muted-foreground text-xs leading-snug">
-              {t(
-                "人形にポーズを付けて、カメラのアングルを決められます",
-                "Pose figures and set the camera angle",
-              )}
+              {t`人形にポーズを付けて、カメラのアングルを決められます`}
             </span>
           </span>
           <ChevronRightIcon className="size-4 shrink-0 text-muted-foreground transition-transform group-hover:translate-x-0.5" />
@@ -111,7 +108,7 @@ export function Scene3dButton(props: Props) {
           )}
         >
           <Rotate3dIcon className="size-3.5" />
-          {t("3Dで構図", "3D composer")}
+          {t`3Dで構図`}
         </button>
       )}
       <Dialog open={isOpen} onOpenChange={setIsOpen}>
@@ -119,13 +116,10 @@ export function Scene3dButton(props: Props) {
         <DialogContent className="flex max-h-[96vh] max-w-4xl flex-col gap-2 overflow-y-auto p-4 max-sm:top-0 max-sm:left-0 max-sm:h-dvh max-sm:max-h-dvh max-sm:w-full max-sm:max-w-none max-sm:translate-x-0 max-sm:overflow-hidden max-sm:rounded-none max-sm:border-0 max-sm:p-3 sm:gap-4 sm:p-5">
           <DialogHeader className="shrink-0 pr-10 text-left">
             <DialogTitle className="text-base sm:text-lg">
-              {t("3Dでアングル・配置を決める", "Set angle and layout in 3D")}
+              {t`3Dでアングル・配置を決める`}
             </DialogTitle>
             <DialogDescription className="text-xs max-sm:hidden">
-              {t(
-                "人形を置いてポーズを付け、カメラを回して構図を決めます。",
-                "Place and pose figures, then orbit the camera to frame the shot.",
-              )}
+              {t`人形を置いてポーズを付け、カメラを回して構図を決めます。`}
             </DialogDescription>
           </DialogHeader>
           {isOpen && (
@@ -217,25 +211,13 @@ export function Scene3dButton(props: Props) {
                   setIsOpen(false)
                   toast(
                     result.composite !== null
-                      ? t(
-                          "背景の絵と人形を合成した画像を「画像から生成」に設定しました",
-                          "Set the background with figures as the base image",
-                        )
+                      ? t`背景の絵と人形を合成した画像を「画像から生成」に設定しました`
                       : result.output === "angle"
-                        ? t(
-                            "アングルの言葉をプロンプトに足しました",
-                            "Added angle words to the prompt",
-                          )
-                        : t(
-                            "3D の構図を ControlNet に設定しました",
-                            "Set the 3D layout as ControlNet",
-                          ),
+                        ? t`アングルの言葉をプロンプトに足しました`
+                        : t`3D の構図を ControlNet に設定しました`,
                     result.characterPrompt !== ""
                       ? {
-                          description: t(
-                            "人形のキャラ・背景もプロンプトに足しました",
-                            "Also added the characters and background to the prompt",
-                          ),
+                          description: t`人形のキャラ・背景もプロンプトに足しました`,
                         }
                       : undefined,
                   )

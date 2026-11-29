@@ -1,3 +1,4 @@
+import { useLingui } from "@lingui/react/macro"
 import { SearchIcon, XIcon } from "lucide-react"
 import { useEffect, useState } from "react"
 import { Button } from "~/components/ui/button"
@@ -98,6 +99,7 @@ const SORT_OPTIONS: {
  */
 export function WorksSetting(props: Props) {
   const t = useTranslation()
+  const { t: tl } = useLingui()
   const [searchText, setSearchText] = useState(props.search)
 
   useEffect(() => {
@@ -121,12 +123,12 @@ export function WorksSetting(props: Props) {
     value: IntrospectionEnum<"AccessType"> | null
     label: string
   }[] = [
-    { value: null, label: t("すべて", "All") },
-    { value: "PUBLIC", label: t("公開", "Public") },
-    { value: "SILENT", label: t("新着なし", "No new") },
-    { value: "LIMITED", label: t("限定公開", "Limited") },
-    { value: "PRIVATE", label: t("非公開", "Private") },
-    { value: "DRAFT", label: t("下書き", "Draft") },
+    { value: null, label: tl`すべて` },
+    { value: "PUBLIC", label: tl`公開` },
+    { value: "SILENT", label: tl`新着なし` },
+    { value: "LIMITED", label: tl`限定公開` },
+    { value: "PRIVATE", label: tl`非公開` },
+    { value: "DRAFT", label: tl`下書き` },
   ]
 
   const sortValue = `${props.orderBy}:${props.sort}`
@@ -153,17 +155,14 @@ export function WorksSetting(props: Props) {
             }
           }}
           enterKeyHint="search"
-          placeholder={t(
-            "タイトル・説明・タグで探す",
-            "Search by title, description or tag",
-          )}
-          aria-label={t("自分の作品を検索", "Search your works")}
+          placeholder={tl`タイトル・説明・タグで探す`}
+          aria-label={tl`自分の作品を検索`}
           className="h-10 rounded-xl pr-9 pl-9 text-base md:text-sm"
         />
         {searchText.length > 0 && (
           <button
             type="button"
-            aria-label={t("検索を消す", "Clear search")}
+            aria-label={tl`検索を消す`}
             onClick={() => {
               setSearchText("")
               props.setSearch("")
@@ -177,7 +176,7 @@ export function WorksSetting(props: Props) {
 
       <div
         role="group"
-        aria-label={t("公開範囲", "Access")}
+        aria-label={tl`公開範囲`}
         className="-mx-1 flex gap-1.5 overflow-x-auto px-1 pb-0.5 [scrollbar-width:none]"
       >
         {accessTabs.map((tab) => (
@@ -209,10 +208,10 @@ export function WorksSetting(props: Props) {
           }}
         >
           <SelectTrigger
-            aria-label={t("並び順", "Sort")}
+            aria-label={tl`並び順`}
             className={cn(selectClassName, "col-span-2 md:col-span-1")}
           >
-            <SelectValue placeholder={t("並び順", "Sort")} />
+            <SelectValue placeholder={tl`並び順`} />
           </SelectTrigger>
           <SelectContent>
             {SORT_OPTIONS.map((option) => (
@@ -234,20 +233,21 @@ export function WorksSetting(props: Props) {
             )
           }
         >
-          <SelectTrigger
-            aria-label={t("種類", "Type")}
-            className={selectClassName}
-          >
+          <SelectTrigger aria-label={tl`種類`} className={selectClassName}>
             <SelectValue />
           </SelectTrigger>
           <SelectContent>
-            <SelectItem value="ALL">
-              {t("すべての種類", "All types")}
+            <SelectItem value="ALL">{tl`すべての種類`}</SelectItem>
+            <SelectItem value="WORK">
+              {tl({ message: `画像`, context: "Image" })}
             </SelectItem>
-            <SelectItem value="WORK">{t("画像", "Image")}</SelectItem>
-            <SelectItem value="VIDEO">{t("動画", "Video")}</SelectItem>
-            <SelectItem value="NOVEL">{t("小説", "Novel")}</SelectItem>
-            <SelectItem value="COLUMN">{t("コラム", "Column")}</SelectItem>
+            <SelectItem value="VIDEO">
+              {tl({ message: `動画`, context: "Video" })}
+            </SelectItem>
+            <SelectItem value="NOVEL">{tl`小説`}</SelectItem>
+            <SelectItem value="COLUMN">
+              {tl({ message: `コラム`, context: "Column" })}
+            </SelectItem>
           </SelectContent>
         </Select>
 
@@ -259,17 +259,12 @@ export function WorksSetting(props: Props) {
             )
           }
         >
-          <SelectTrigger
-            aria-label={t("年齢制限", "Rating")}
-            className={selectClassName}
-          >
+          <SelectTrigger aria-label={tl`年齢制限`} className={selectClassName}>
             <SelectValue />
           </SelectTrigger>
           <SelectContent>
-            <SelectItem value="ALL">
-              {t("すべての年齢", "All ratings")}
-            </SelectItem>
-            <SelectItem value="G">{t("全年齢", "All ages")}</SelectItem>
+            <SelectItem value="ALL">{tl`すべての年齢`}</SelectItem>
+            <SelectItem value="G">{tl`全年齢`}</SelectItem>
             <SelectItem value="R15">R-15</SelectItem>
             <SelectItem value="R18">R-18</SelectItem>
             <SelectItem value="R18G">R-18G</SelectItem>
@@ -283,7 +278,7 @@ export function WorksSetting(props: Props) {
           }
         >
           <SelectTrigger
-            aria-label={t("表示件数", "Per page")}
+            aria-label={tl({ message: `表示件数`, context: "Per page" })}
             className={cn(selectClassName, "hidden md:flex")}
           >
             <SelectValue />
@@ -291,7 +286,7 @@ export function WorksSetting(props: Props) {
           <SelectContent>
             {[10, 30, 50, 100].map((count) => (
               <SelectItem key={count} value={String(count)}>
-                {t(`${count}件ずつ`, `${count} per page`)}
+                {tl`${count}件ずつ`}
               </SelectItem>
             ))}
           </SelectContent>
@@ -307,7 +302,7 @@ export function WorksSetting(props: Props) {
           onClick={props.onClearFilters}
         >
           <XIcon className="mr-1 size-3.5" />
-          {t("絞り込みをすべて解除", "Clear all filters")}
+          {tl`絞り込みをすべて解除`}
         </Button>
       )}
     </div>

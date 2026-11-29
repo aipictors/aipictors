@@ -1,7 +1,7 @@
+import { useLingui } from "@lingui/react/macro"
 import { FileUp } from "lucide-react"
 import { toast } from "sonner"
 import { Button } from "~/components/ui/button"
-import { useTranslation } from "~/hooks/use-translation"
 import { GenerationImageUploadConfirmDialog } from "~/routes/($lang).generation._index/components/task-view/generation-image-upload-confirm-dialog"
 import { openPostPage } from "~/routes/($lang).generation._index/utils/open-post-page"
 
@@ -16,7 +16,7 @@ type Props = {
  * 生成画像の投稿ボタン
  */
 export function GenerationImagePostButton(props: Props) {
-  const t = useTranslation()
+  const { t } = useLingui()
 
   const onClick = async () => {
     const url = `/new/image?generation=${props.selectedTaskIds.join("%7C")}`
@@ -26,12 +26,7 @@ export function GenerationImagePostButton(props: Props) {
   return props.isEnable ? (
     <Button
       onClick={() => {
-        toast(
-          t(
-            "投稿対象の履歴を選択してください。",
-            "Please select the history to post.",
-          ),
-        )
+        toast(t`投稿対象の履歴を選択してください。`)
       }}
       title={props.title}
       disabled={props.disabled}
@@ -40,7 +35,7 @@ export function GenerationImagePostButton(props: Props) {
     >
       <div className="mx-2 flex items-center">
         <FileUp className="w-4" />
-        {t("投稿", "Post")}
+        {t`投稿`}
       </div>
     </Button>
   ) : (

@@ -1,3 +1,4 @@
+import { useLingui } from "@lingui/react/macro"
 import { useQuery } from "@apollo/client/index"
 import { graphql } from "gql.tada"
 import { Heart, MessageCircle, X } from "lucide-react"
@@ -46,6 +47,7 @@ export function summarizeNewcomerReactions(works: Work[], nowSeconds: number) {
 
 export function HomeNewcomerReactionsCard() {
   const t = useTranslation()
+  const { t: tl } = useLingui()
   const authContext = useContext(AuthContext)
 
   const { data } = useQuery(homeNewcomerReactionsQuery, {
@@ -107,19 +109,16 @@ export function HomeNewcomerReactionsCard() {
       </Link>
       <div className="min-w-0 flex-1 space-y-1">
         <p className="font-bold text-sm">
-          {t(
-            "🎉 あなたの作品に反応が届いています",
-            "🎉 Your works are getting reactions",
-          )}
+          {tl`🎉 あなたの作品に反応が届いています`}
         </p>
         <p className="flex flex-wrap items-center gap-x-3 text-sm">
           <span className="flex items-center gap-1">
             <Heart className="size-4 fill-pink-500 text-pink-500" />
-            {t(`いいね ${summary.likes}`, `${summary.likes} likes`)}
+            {tl`いいね ${summary.likes}`}
           </span>
           <span className="flex items-center gap-1">
             <MessageCircle className="size-4 text-sky-500" />
-            {t(`コメント ${summary.comments}`, `${summary.comments} comments`)}
+            {tl`コメント ${summary.comments}`}
           </span>
           {summary.otherWorksCount > 0 && (
             <span className="text-xs opacity-70">
@@ -136,7 +135,7 @@ export function HomeNewcomerReactionsCard() {
             onClick={() => trackGrowthEvent("newcomer_reactions_click", "work")}
           >
             <Button size="sm" variant="secondary">
-              {t("初投稿を見る", "View first post")}
+              {tl`初投稿を見る`}
             </Button>
           </Link>
           <Link
@@ -146,7 +145,7 @@ export function HomeNewcomerReactionsCard() {
             }
           >
             <Button size="sm" variant="secondary">
-              {t("お知らせを見る", "Notifications")}
+              {tl`お知らせを見る`}
             </Button>
           </Link>
         </div>
@@ -154,7 +153,7 @@ export function HomeNewcomerReactionsCard() {
       <button
         type="button"
         onClick={onDismiss}
-        aria-label={t("閉じる", "Close")}
+        aria-label={tl`閉じる`}
         className="absolute top-2 right-2 rounded-full p-1 opacity-60 hover:bg-muted hover:opacity-100"
       >
         <X className="size-4" />

@@ -1,3 +1,4 @@
+import { useLingui } from "@lingui/react/macro"
 import { toResizedImageUrl } from "~/utils/resized-image-url"
 import { useSuspenseQuery } from "@apollo/client/index"
 import { type FragmentOf, graphql } from "gql.tada"
@@ -15,7 +16,6 @@ import {
 import { ScrollArea } from "~/components/ui/scroll-area"
 import { Tabs, TabsList, TabsTrigger } from "~/components/ui/tabs"
 import { AuthContext } from "~/contexts/auth-context"
-import { useTranslation } from "~/hooks/use-translation" // 翻訳対応
 
 type Props = {
   children?: React.ReactNode
@@ -28,7 +28,7 @@ type Props = {
  * 作成済みの作品選択ダイアログ
  */
 export function SelectCreatedWorksDialog(props: Props) {
-  const t = useTranslation()
+  const { t } = useLingui()
 
   const appContext = useContext(AuthContext)
 
@@ -86,12 +86,7 @@ export function SelectCreatedWorksDialog(props: Props) {
       if (!props.limit || props.selectedWorks.length < props.limit) {
         props.setSelectedWorks([...props.selectedWorks, work])
       } else {
-        toast(
-          t(
-            `選択できる作品数は${props.limit}つまでです。`,
-            `You can select up to ${props.limit} works.`,
-          ),
-        )
+        toast(t`選択できる作品数は${props.limit}つまでです。`)
       }
     }
   }
@@ -128,9 +123,7 @@ export function SelectCreatedWorksDialog(props: Props) {
     return (
       <div className="p-4">
         <ImageIcon className="m-auto size-8 opacity-70" />
-        <p className="p-4 text-center text-sm">
-          {t("作品がありません。", "No works available.")}
-        </p>
+        <p className="p-4 text-center text-sm">{t`作品がありません。`}</p>
       </div>
     )
   }
@@ -143,10 +136,7 @@ export function SelectCreatedWorksDialog(props: Props) {
           onClick={() => setIsOpen(true)}
           className="m-2 cursor-pointer text-right text-sm opacity-80"
         >
-          {t(
-            `すべて見る(${props.selectedWorks.length})`,
-            `View All (${props.selectedWorks.length})`,
-          )}
+          {t`すべて見る(${props.selectedWorks.length})`}
         </button>
       )}
 
@@ -157,7 +147,7 @@ export function SelectCreatedWorksDialog(props: Props) {
             type="button"
             onClick={() => handleWorkClick(work)}
             className="relative m-2 size-16 cursor-pointer md:h-24 md:w-24"
-            aria-label={t("選択解除", "Deselect")}
+            aria-label={t`選択解除`}
           >
             <img
               className="size-16 rounded-md object-cover md:h-24 md:w-24"
@@ -191,7 +181,7 @@ export function SelectCreatedWorksDialog(props: Props) {
       >
         <DialogContent className="min-h-[40vw] min-w-[88vw] pl-2">
           <DialogHeader>
-            <DialogTitle>{t("作品選択", "Select Works")}</DialogTitle>
+            <DialogTitle>{t`作品選択`}</DialogTitle>
           </DialogHeader>
 
           <Tabs className="mt-2 mb-8" value={tab} defaultValue={"NO_SELECTED"}>
@@ -201,14 +191,14 @@ export function SelectCreatedWorksDialog(props: Props) {
                 className="w-full"
                 value="NO_SELECTED"
               >
-                {t("未選択", "Not Selected")}
+                {t`未選択`}
               </TabsTrigger>
               <TabsTrigger
                 onClick={() => setTab("SELECTED")}
                 className="w-full"
                 value="SELECTED"
               >
-                {t("選択中", "Selected")}
+                {t`選択中`}
               </TabsTrigger>
             </TabsList>
           </Tabs>
@@ -233,10 +223,10 @@ export function SelectCreatedWorksDialog(props: Props) {
 
           <div className="space-y-4">{""}</div>
           <Button onClick={() => setIsOpen(false)}>
-            {t("決定", "Confirm")}
+            {t({ message: `決定`, context: "Confirm" })}
           </Button>
           <Button variant={"secondary"} onClick={() => setIsOpen(false)}>
-            {t("キャンセル", "Cancel")}
+            {t`キャンセル`}
           </Button>
         </DialogContent>
       </Dialog>

@@ -1,8 +1,8 @@
+import { useLingui } from "@lingui/react/macro"
 import { MinusIcon, PlusIcon } from "lucide-react"
 import { Button } from "~/components/ui/button"
 import { Input } from "~/components/ui/input"
 import { config } from "~/config"
-import { useTranslation } from "~/hooks/use-translation"
 import { GenerationConfigFieldLabel } from "~/routes/($lang).generation._index/components/config-view/generation-config-field-label"
 
 type Props = {
@@ -11,7 +11,7 @@ type Props = {
 }
 
 export function GenerationConfigStep(props: Props) {
-  const t = useTranslation()
+  const { t } = useLingui()
 
   const minSteps = config.generationFeature.imageGenerationMinSteps
   const maxSteps = config.generationFeature.imageGenerationMaxSteps
@@ -59,12 +59,9 @@ export function GenerationConfigStep(props: Props) {
   return (
     <div className="flex flex-col gap-y-2">
       <GenerationConfigFieldLabel
-        label={t("Steps（描き込む回数）", "Steps")}
+        label={t`Steps（描き込む回数）`}
         range={`${minSteps}-${maxSteps}`}
-        hint={t(
-          "多いほどていねいに描きますが、時間がかかります。ふつうは 20〜28、turbo・lightning 系のモデルは 4〜8 です。",
-          "More steps are more careful but slower. Usually 20–28; 4–8 for turbo / lightning models.",
-        )}
+        hint={t`多いほどていねいに描きますが、時間がかかります。ふつうは 20〜28、turbo・lightning 系のモデルは 4〜8 です。`}
       />
 
       {/* モバイル向けプラスマイナスボタン付きUI */}
@@ -76,7 +73,7 @@ export function GenerationConfigStep(props: Props) {
           className="h-10 w-10 shrink-0"
           onClick={handleDecrement}
           disabled={props.value <= minSteps}
-          aria-label={t("ステップ数を減らす", "Decrease steps")}
+          aria-label={t`ステップ数を減らす`}
         >
           <MinusIcon className="h-4 w-4" />
         </Button>
@@ -91,7 +88,7 @@ export function GenerationConfigStep(props: Props) {
             className="h-10 text-center [appearance:textfield] [&::-webkit-inner-spin-button]:appearance-none [&::-webkit-outer-spin-button]:appearance-none"
             onChange={handleInputChange}
             onBlur={handleInputBlur}
-            aria-label={t("ステップ数", "Steps")}
+            aria-label={t`ステップ数`}
           />
         </div>
 
@@ -102,7 +99,7 @@ export function GenerationConfigStep(props: Props) {
           className="h-10 w-10 shrink-0"
           onClick={handleIncrement}
           disabled={props.value >= maxSteps}
-          aria-label={t("ステップ数を増やす", "Increase steps")}
+          aria-label={t`ステップ数を増やす`}
         >
           <PlusIcon className="h-4 w-4" />
         </Button>

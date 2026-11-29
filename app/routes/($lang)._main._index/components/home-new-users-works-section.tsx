@@ -1,9 +1,9 @@
+import { useLingui } from "@lingui/react/macro"
 import { useQuery } from "@apollo/client/index"
 import { type FragmentOf, graphql } from "gql.tada"
 import { useContext, useEffect } from "react"
 import { config } from "~/config"
 import { AuthContext } from "~/contexts/auth-context"
-import { useTranslation } from "~/hooks/use-translation"
 import {
   HomeWorkFragment,
   HomeWorkSection,
@@ -42,17 +42,14 @@ export function HomeNewUsersWorksSection(props: Props) {
     props.onWorksLoaded?.(workDisplayed)
   }, [workDisplayed])
 
-  const t = useTranslation()
+  const { t } = useLingui()
 
   return (
     <>
       {workDisplayed.length > 0 && (
         <HomeWorkSection
-          title={t("新規クリエイターの初投稿作品", "New creators' first works")}
-          description={t(
-            "はじめて投稿した人の作品です。いいねで応援しよう",
-            "First posts from new creators. Cheer them on with a like",
-          )}
+          title={t`新規クリエイターの初投稿作品`}
+          description={t`はじめて投稿した人の作品です。いいねで応援しよう`}
           works={workDisplayed}
           isCropped={true}
           isShowProfile={false}

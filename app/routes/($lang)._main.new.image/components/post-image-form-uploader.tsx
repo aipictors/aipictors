@@ -1,3 +1,4 @@
+import { useLingui } from "@lingui/react/macro"
 import {
   ImageIcon,
   Loader2Icon,
@@ -87,6 +88,7 @@ type Props = {
 
 export function PostImageFormUploader(props: Props) {
   const t = useTranslation()
+  const { t: tl } = useLingui()
   const hasActiveSelection =
     props.mediaType === "video"
       ? props.state.videoFile !== null
@@ -119,7 +121,7 @@ export function PostImageFormUploader(props: Props) {
         return (
           <div className={cn(base, "bg-white/10 text-zinc-300")}>
             <Loader2Icon className="size-3 animate-spin" />
-            {t("確認中", "Checking")}
+            {tl`確認中`}
           </div>
         )
       }
@@ -127,7 +129,7 @@ export function PostImageFormUploader(props: Props) {
         return (
           <div className={cn(base, "bg-emerald-600/80 text-white")}>
             <ShieldCheckIcon className="size-3" />
-            {t("モザイク済み", "Mosaicked")}
+            {tl`モザイク済み`}
           </div>
         )
       }
@@ -135,20 +137,20 @@ export function PostImageFormUploader(props: Props) {
         return (
           <div className={cn(base, "bg-sky-600/80 text-white")}>
             <SparklesIcon className="size-3" />
-            {t("おすすめあり", "Suggested")}
+            {tl`おすすめあり`}
           </div>
         )
       }
       if (badge.kind === "failed") {
         return (
           <div className={cn(base, "bg-red-600/80 text-white")}>
-            {t("確認できませんでした", "Check failed")}
+            {tl`確認できませんでした`}
           </div>
         )
       }
       return (
         <div className={cn(base, "bg-white/10 text-zinc-400")}>
-          {t("おすすめなし", "No suggestion")}
+          {tl`おすすめなし`}
         </div>
       )
     },
@@ -166,7 +168,7 @@ export function PostImageFormUploader(props: Props) {
 
   const selectedImagesCountText = () => {
     const imageCount = props.state.items.filter((item) => item.content).length
-    return `${t("イラスト", "Images")}${imageCount}${t("枚", " items")}`
+    return `${tl({ message: `イラスト`, context: "Images" })}${imageCount}${tl`枚`}`
   }
 
   const onInputPngInfo = () => {
@@ -182,19 +184,11 @@ export function PostImageFormUploader(props: Props) {
       if (pngInfo.src !== null) {
         props.onChangeImageInformation(pngInfo)
         toast(
-          t(
-            "PNG情報を取得と反映を実行しました、取得できない画像の場合は反映されないことがあります",
-            "PNG information has been retrieved",
-          ),
+          tl`PNG情報を取得と反映を実行しました、取得できない画像の場合は反映されないことがあります`,
         )
         return
       }
-      toast(
-        t(
-          "PNG情報を取得できませんでした",
-          "Failed to retrieve PNG information",
-        ),
-      )
+      toast(tl`PNG情報を取得できませんでした`)
     }
     input.click()
   }
@@ -214,22 +208,12 @@ export function PostImageFormUploader(props: Props) {
 
     for (const file of files) {
       if (nextItems.length >= config.post.maxImageCount) {
-        toast(
-          t(
-            `最大${config.post.maxImageCount}までです`,
-            `Maximum ${config.post.maxImageCount} items allowed`,
-          ),
-        )
+        toast(tl`最大${config.post.maxImageCount}までです`)
         break
       }
 
       if (file.size > MAX_IMAGE_FILE_SIZE_BYTES) {
-        toast(
-          t(
-            `${maxImageSizeLabel}以内の画像を選択してください`,
-            `Please choose an image under ${maxImageSizeLabel}`,
-          ),
-        )
+        toast(tl`${maxImageSizeLabel}以内の画像を選択してください`)
         continue
       }
 
@@ -288,12 +272,7 @@ export function PostImageFormUploader(props: Props) {
       } catch (error) {
         // 1枚失敗しても全体が反映されない状態を避ける
         console.error(error)
-        toast(
-          t(
-            "一部の画像の読み込みに失敗しました。別の画像でお試しください",
-            "Failed to load one of the images. Please try a different file.",
-          ),
-        )
+        toast(tl`一部の画像の読み込みに失敗しました。別の画像でお試しください`)
       }
     }
 
@@ -312,17 +291,12 @@ export function PostImageFormUploader(props: Props) {
 
   const applyVideoFile = async (file: File) => {
     if (file.type !== "video/mp4") {
-      toast(t("MP4動画のみ選択できます", "Only MP4 videos are supported"))
+      toast(tl`MP4動画のみ選択できます`)
       return
     }
 
     if (file.size > MAX_VIDEO_FILE_SIZE_BYTES) {
-      toast(
-        t(
-          `動画のサイズは${maxVideoSizeLabel}以下にしてください`,
-          `Video size should be under ${maxVideoSizeLabel}`,
-        ),
-      )
+      toast(tl`動画のサイズは${maxVideoSizeLabel}以下にしてください`)
       return
     }
 
@@ -340,10 +314,7 @@ export function PostImageFormUploader(props: Props) {
         ) {
           reject(
             new Error(
-              t(
-                `動画は${videoUploadLimits.maxDurationSeconds}秒以下にしてください`,
-                `Video length should be under ${videoUploadLimits.maxDurationSeconds} seconds`,
-              ),
+              tl`動画は${videoUploadLimits.maxDurationSeconds}秒以下にしてください`,
             ),
           )
           return
@@ -354,14 +325,7 @@ export function PostImageFormUploader(props: Props) {
             applyCapturedVideo(thumbnailUrl)
           })
           .catch(() => {
-            reject(
-              new Error(
-                t(
-                  "サムネイルの生成に失敗しました",
-                  "Failed to generate thumbnail",
-                ),
-              ),
-            )
+            reject(new Error(tl`サムネイルの生成に失敗しました`))
           })
       }
 
@@ -381,14 +345,7 @@ export function PostImageFormUploader(props: Props) {
       }
 
       video.onerror = () => {
-        reject(
-          new Error(
-            t(
-              "動画ファイルの読み込みに失敗しました",
-              "Failed to load video file",
-            ),
-          ),
-        )
+        reject(new Error(tl`動画ファイルの読み込みに失敗しました`))
       }
     }).finally(() => {
       URL.revokeObjectURL(video.src)
@@ -401,12 +358,7 @@ export function PostImageFormUploader(props: Props) {
 
     if (videoFiles.length > 0) {
       if (imageFiles.length > 0 || videoFiles.length > 1) {
-        toast(
-          t(
-            "動画を優先して選択しました。画像は解除されます",
-            "Video was selected with priority. Images were cleared.",
-          ),
-        )
+        toast(tl`動画を優先して選択しました。画像は解除されます`)
       }
 
       try {
@@ -457,12 +409,7 @@ export function PostImageFormUploader(props: Props) {
       const files = Array.from(input.files ?? [])
       void applyImageFiles(files).catch((error) => {
         console.error(error)
-        toast(
-          t(
-            "画像の読み込みに失敗しました。別の画像でお試しください",
-            "Failed to load images. Please try again.",
-          ),
-        )
+        toast(tl`画像の読み込みに失敗しました。別の画像でお試しください`)
       })
     }
     input.click()
@@ -549,11 +496,9 @@ export function PostImageFormUploader(props: Props) {
           <div className="space-y-3">
             <p className="font-bold text-base">
               <span className="hidden md:inline">
-                {t("画像や動画をここにドロップ", "Drop images or a video here")}
+                {tl`画像や動画をここにドロップ`}
               </span>
-              <span className="md:hidden">
-                {t("画像や動画を選ぶ", "Choose images or a video")}
-              </span>
+              <span className="md:hidden">{tl`画像や動画を選ぶ`}</span>
             </p>
             <div className="grid grid-cols-2 justify-center gap-3 sm:flex">
               <button
@@ -564,9 +509,7 @@ export function PostImageFormUploader(props: Props) {
                 <div className="flex size-11 items-center justify-center rounded-full bg-sky-500/15 text-sky-600 dark:text-sky-300">
                   <ImageIcon className="size-6" />
                 </div>
-                <span className="font-medium text-sm">
-                  {t("画像を選択", "Select Images")}
-                </span>
+                <span className="font-medium text-sm">{tl`画像を選択`}</span>
               </button>
               <button
                 type="button"
@@ -576,16 +519,11 @@ export function PostImageFormUploader(props: Props) {
                 <div className="flex size-11 items-center justify-center rounded-full bg-emerald-500/15 text-emerald-600 dark:text-emerald-300">
                   <VideoIcon className="size-6" />
                 </div>
-                <span className="font-medium text-sm">
-                  {t("動画を選択", "Select Video")}
-                </span>
+                <span className="font-medium text-sm">{tl`動画を選択`}</span>
               </button>
             </div>
             <p className="text-muted-foreground text-xs leading-5">
-              {t(
-                `画像は1枚${maxImageSizeLabel}以内で最大${config.post.maxImageCount}枚、動画はMP4で${maxVideoSizeLabel}以内・${videoUploadLimits.maxDurationSeconds}秒まで。貼り付けもできます。`,
-                `Images: up to ${config.post.maxImageCount} files, ${maxImageSizeLabel} each. Video: MP4, up to ${maxVideoSizeLabel}, ${videoUploadLimits.maxDurationSeconds} seconds. Pasting works too.`,
-              )}
+              {tl`画像は1枚${maxImageSizeLabel}以内で最大${config.post.maxImageCount}枚、動画はMP4で${maxVideoSizeLabel}以内・${videoUploadLimits.maxDurationSeconds}秒まで。貼り付けもできます。`}
             </p>
           </div>
         </div>
@@ -610,7 +548,7 @@ export function PostImageFormUploader(props: Props) {
                   className="mr-2 inline-flex items-center gap-2 rounded-md border border-zinc-500 bg-zinc-700 px-3 py-1.5 text-white text-xs transition hover:bg-zinc-600"
                 >
                   <VideoIcon className="size-3.5" />
-                  <span>{t("動画を選択", "Select Video")}</span>
+                  <span>{tl`動画を選択`}</span>
                 </button>
               </div>
             )}
@@ -622,7 +560,7 @@ export function PostImageFormUploader(props: Props) {
                   className="mr-2 inline-flex items-center gap-2 rounded-md border border-zinc-500 bg-zinc-700 px-3 py-1.5 text-white text-xs transition hover:bg-zinc-600"
                 >
                   <ImageIcon className="size-3.5" />
-                  <span>{t("画像を選択", "Select Images")}</span>
+                  <span>{tl`画像を選択`}</span>
                 </button>
               </div>
             )}
@@ -741,10 +679,7 @@ export function PostImageFormUploader(props: Props) {
               onClick={onInputPngInfo}
               className="mr-2 block"
             >
-              {t(
-                "画像から生成情報のみ反映",
-                "Apply Information Only from Image",
-              )}
+              {tl`画像から生成情報のみ反映`}
             </Button>
             <Button
               variant={"secondary"}
@@ -756,7 +691,7 @@ export function PostImageFormUploader(props: Props) {
                 })
               }}
             >
-              {t("生成履歴から選ぶ", "Choose from generated images")}
+              {tl`生成履歴から選ぶ`}
             </Button>
           </>
         )}

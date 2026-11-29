@@ -1,3 +1,4 @@
+import { useLingui } from "@lingui/react/macro"
 import { CheckIcon, ChevronDownIcon, SparklesIcon } from "lucide-react"
 import { useEffect, useState } from "react"
 import { toast } from "sonner"
@@ -24,6 +25,7 @@ import { useUserModelSelection } from "~/routes/($lang).generation._index/hooks/
  */
 export function GenerationConfigModelRecommendation() {
   const t = useTranslation()
+  const { t: tl } = useLingui()
 
   const context = useGenerationContext()
 
@@ -119,9 +121,9 @@ export function GenerationConfigModelRecommendation() {
     }
     context.updatePromptAndNegativePrompt(nextPrompt, nextNegativePrompt)
 
-    toast(t("おすすめ設定にしました", "Applied the recommended settings"), {
+    toast(tl`おすすめ設定にしました`, {
       action: {
-        label: t("元に戻す", "Undo"),
+        label: tl`元に戻す`,
         onClick: () => {
           context.updateSamplingSettings({
             sampler: previous.sampler,
@@ -146,11 +148,8 @@ export function GenerationConfigModelRecommendation() {
           `Auto-generated from ${recommended.sampleCount ?? ""} Civitai sample images`,
         )
       : recommended.source === "base-model"
-        ? t(
-            "ベースモデルの定番の設定（自動）",
-            "Common settings for this base model (auto)",
-          )
-        : t("モデルの登録者のおすすめ", "Recommended by the model's author")
+        ? tl`ベースモデルの定番の設定（自動）`
+        : tl`モデルの登録者のおすすめ`
 
   const hasPrompts = recommended.qualityPrompt || recommended.negativePrompt
 
@@ -158,7 +157,7 @@ export function GenerationConfigModelRecommendation() {
     <div className="space-y-2 rounded-lg border bg-muted/40 p-3">
       <p className="flex items-center gap-x-1.5 font-semibold text-sm">
         <SparklesIcon className="h-4 w-4 shrink-0 text-fuchsia-600 dark:text-fuchsia-300" />
-        {t("このモデルのおすすめ設定", "Recommended for this model")}
+        {tl`このモデルのおすすめ設定`}
       </p>
       {summary !== "" && (
         <p className="break-words text-foreground/90 text-xs">{summary}</p>
@@ -174,14 +173,14 @@ export function GenerationConfigModelRecommendation() {
             <ChevronDownIcon
               className={`h-3.5 w-3.5 transition-transform ${isPromptOpen ? "rotate-180" : ""}`}
             />
-            {t("足されるプロンプトを見る", "Show the prompts")}
+            {tl`足されるプロンプトを見る`}
           </button>
           {isPromptOpen && (
             <dl className="mt-1.5 space-y-1.5 text-xs">
               {recommended.qualityPrompt && (
                 <div>
                   <dt className="text-muted-foreground">
-                    {t("品質プロンプト（先頭に足す）", "Quality (added first)")}
+                    {tl`品質プロンプト（先頭に足す）`}
                   </dt>
                   <dd className="break-words">{recommended.qualityPrompt}</dd>
                 </div>
@@ -189,7 +188,7 @@ export function GenerationConfigModelRecommendation() {
               {recommended.negativePrompt && (
                 <div>
                   <dt className="text-muted-foreground">
-                    {t("ネガティブプロンプト", "Negative prompt")}
+                    {tl`ネガティブプロンプト`}
                   </dt>
                   <dd className="break-words">{recommended.negativePrompt}</dd>
                 </div>
@@ -206,10 +205,10 @@ export function GenerationConfigModelRecommendation() {
         {isApplied ? (
           <>
             <CheckIcon className="mr-1 h-4 w-4" />
-            {t("おすすめ設定を使用中", "Using recommended settings")}
+            {tl`おすすめ設定を使用中`}
           </>
         ) : (
-          t("おすすめ設定を使う", "Use recommended settings")
+          tl`おすすめ設定を使う`
         )}
       </ConfigWideButton>
       <p className="text-[11px] text-muted-foreground">{sourceLabel}</p>

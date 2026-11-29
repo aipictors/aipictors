@@ -1,9 +1,9 @@
+import { useLingui } from "@lingui/react/macro"
 import { useEffect, useState } from "react"
 import { toast } from "sonner"
 import { ExpansionTransition } from "~/components/expansion-transition"
 import { Button } from "~/components/ui/button"
 import { Card, CardContent } from "~/components/ui/card"
-import { useTranslation } from "~/hooks/use-translation"
 import { PostFormItemCaption } from "~/routes/($lang)._main.new.image/components/post-form-item-caption"
 import { PostFormItemTitle } from "~/routes/($lang)._main.new.image/components/post-form-item-title"
 import { translateText } from "~/utils/translate-text"
@@ -23,7 +23,7 @@ type Props = {
  * 公開モード入力
  */
 export function PostFormItemEnglish(props: Props) {
-  const t = useTranslation()
+  const { t } = useLingui()
   const [isExpanded, setIsExpanded] = useState(false)
   const [enTitle, setEnTitle] = useState(props.title || "")
   const [enCaption, setEnCaption] = useState(props.caption || "")
@@ -42,12 +42,7 @@ export function PostFormItemEnglish(props: Props) {
     const sourceTitle = props.sourceTitle?.trim() ?? ""
     const sourceCaption = props.sourceCaption?.trim() ?? ""
     if (!sourceTitle && !sourceCaption) {
-      toast(
-        t(
-          "翻訳する日本語のタイトルかキャプションを入力してください",
-          "Please enter a Japanese title or caption to translate",
-        ),
-      )
+      toast(t`翻訳する日本語のタイトルかキャプションを入力してください`)
       return
     }
 
@@ -79,11 +74,11 @@ export function PostFormItemEnglish(props: Props) {
         (sourceTitle && !translatedTitle) ||
         (sourceCaption && !translatedCaption)
       ) {
-        toast(t("翻訳に失敗しました", "Failed to translate"))
+        toast(t`翻訳に失敗しました`)
       }
     } catch (error) {
       console.error("Translation error:", error)
-      toast(t("翻訳に失敗しました", "Failed to translate"))
+      toast(t`翻訳に失敗しました`)
     }
     setIsTranslating(false)
   }
@@ -95,8 +90,8 @@ export function PostFormItemEnglish(props: Props) {
           triggerChildren={
             <Button variant={"secondary"} className="w-full">
               {isExpanded
-                ? t("英語バージョンを閉じる", "Close English Version")
-                : t("英語バージョンを編集する", "Edit English Version")}
+                ? t`英語バージョンを閉じる`
+                : t`英語バージョンを編集する`}
             </Button>
           }
           onExpandChange={setIsExpanded}
@@ -108,12 +103,10 @@ export function PostFormItemEnglish(props: Props) {
               onClick={handleTranslate}
               disabled={isTranslating}
             >
-              {isTranslating
-                ? t("翻訳中...", "Translating...")
-                : t("日本語翻訳", "Translate to English")}
+              {isTranslating ? t`翻訳中...` : t`日本語翻訳`}
             </Button>
             <PostFormItemTitle
-              label={t("タイトル", "Title")}
+              label={t`タイトル`}
               onChange={(value) => {
                 setEnTitle(value)
                 props.onChangeTitle(value)
@@ -121,7 +114,7 @@ export function PostFormItemEnglish(props: Props) {
               value={enTitle}
             />
             <PostFormItemCaption
-              label={t("キャプション", "Caption")}
+              label={t`キャプション`}
               setCaption={(value) => {
                 setEnCaption(value)
                 props.onChangeCaption(value)

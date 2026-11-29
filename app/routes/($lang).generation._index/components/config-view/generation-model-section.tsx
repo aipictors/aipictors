@@ -1,3 +1,4 @@
+import { useLingui } from "@lingui/react/macro"
 import {
   CrownIcon,
   FolderCogIcon,
@@ -15,7 +16,6 @@ import {
   formatPickupWeek,
   useUserModelPickup,
 } from "~/components/user-models/user-model-pickup-banner"
-import { useTranslation } from "~/hooks/use-translation"
 import { Link } from "~/lib/app/locale-router"
 import { baseModelLabel } from "~/lib/user-models/constants"
 import { cn } from "~/lib/utils"
@@ -79,7 +79,7 @@ function Tag(props: { children: React.ReactNode; className?: string }) {
  * 生成画面のモデル欄（選択中のモデル、すぐ選べるモデルのタイル、モデル一覧・管理・アップロード）
  */
 export function GenerationModelSection(props: Props) {
-  const t = useTranslation()
+  const { t } = useLingui()
   const context = useGenerationContext()
   const userModelSelection = useUserModelSelection()
   const library = useModelLibraryLauncher()
@@ -130,19 +130,19 @@ export function GenerationModelSection(props: Props) {
   const isPickupSelected =
     pickup !== null && userCheckpoint?.id === pickup.model.id
   const pickupTitle = pickup
-    ? `${t("今週のピックアップモデル", "Model of the week")} ${formatPickupWeek(pickup)}: ${pickup.model.name}`
+    ? `${t`今週のピックアップモデル`} ${formatPickupWeek(pickup)}: ${pickup.model.name}`
     : undefined
 
   return (
     <section className="space-y-2.5">
-      <ConfigSectionHeader title={t("モデル", "Model")}>
+      <ConfigSectionHeader title={t`モデル`}>
         <ConfigHeaderAction
           onMouseEnter={preloadModelLibrary}
           onFocus={preloadModelLibrary}
           onClick={() => library.open({ section: "mine" })}
         >
           <FolderCogIcon />
-          {t("モデルを管理", "Manage")}
+          {t`モデルを管理`}
         </ConfigHeaderAction>
         <ConfigHeaderAction
           onMouseEnter={preloadModelLibrary}
@@ -152,7 +152,7 @@ export function GenerationModelSection(props: Props) {
           }
         >
           <PlusIcon />
-          {t("アップロード", "Upload")}
+          {t`アップロード`}
         </ConfigHeaderAction>
       </ConfigSectionHeader>
 
@@ -163,7 +163,7 @@ export function GenerationModelSection(props: Props) {
           onClick={openLibrary}
           onMouseEnter={preloadModelLibrary}
           className="flex min-w-0 flex-1 items-center gap-3 text-left"
-          aria-label={t("モデルを変更", "Change model")}
+          aria-label={t`モデルを変更`}
         >
           <span className="size-12 shrink-0 overflow-hidden rounded-md bg-muted">
             {thumbnailUrl ? (
@@ -187,15 +187,11 @@ export function GenerationModelSection(props: Props) {
               {name}
             </span>
             <span className="mt-1 flex flex-wrap items-center gap-1">
-              <Tag>
-                {userCheckpoint
-                  ? t("みんなのモデル", "Community")
-                  : t("公式", "Official")}
-              </Tag>
+              <Tag>{userCheckpoint ? t`みんなのモデル` : t`公式`}</Tag>
               {isPickupSelected && (
                 <Tag className="text-fuchsia-700 dark:text-fuchsia-300">
                   <CrownIcon className="size-3" />
-                  {t("ピックアップ", "Pickup")}
+                  {t`ピックアップ`}
                 </Tag>
               )}
               {baseLabel && <Tag>{baseLabel}</Tag>}
@@ -209,11 +205,11 @@ export function GenerationModelSection(props: Props) {
                 <Tag>
                   <LockIcon className="size-3" />
                   {isStandardOnlyModel(officialModel?.name)
-                    ? t("STANDARD以上", "STANDARD+")
-                    : t("LITE以上", "LITE+")}
+                    ? t`STANDARD以上`
+                    : t`LITE以上`}
                 </Tag>
               )}
-              {isNoQueue && <Tag>{t("待ち人数なし", "No queue")}</Tag>}
+              {isNoQueue && <Tag>{t`待ち人数なし`}</Tag>}
             </span>
           </span>
         </button>
@@ -223,8 +219,8 @@ export function GenerationModelSection(props: Props) {
             variant="ghost"
             className="size-8 shrink-0 rounded-full text-muted-foreground"
             onClick={() => userModelSelection.clearCheckpoint()}
-            aria-label={t("公式モデルに戻す", "Back to official model")}
-            title={t("公式モデルに戻す", "Back to official model")}
+            aria-label={t`公式モデルに戻す`}
+            title={t`公式モデルに戻す`}
           >
             <XIcon className="size-4" />
           </Button>
@@ -240,8 +236,8 @@ export function GenerationModelSection(props: Props) {
                   officialModel.displayName ?? "",
                 )
               }
-              aria-label={t("このモデルの作品", "Works with this model")}
-              title={t("このモデルの作品", "Works with this model")}
+              aria-label={t`このモデルの作品`}
+              title={t`このモデルの作品`}
             >
               <ImagesIcon className="size-4" />
             </Button>
@@ -251,10 +247,7 @@ export function GenerationModelSection(props: Props) {
 
       {isLiteOnly && (
         <p className="text-muted-foreground text-xs">
-          {t(
-            "Nano Banana はLite以上、Nano Banana 2 はStandard以上限定です",
-            "Nano Banana requires Lite or above, Nano Banana 2 requires Standard or above",
-          )}
+          {t`Nano Banana はLite以上、Nano Banana 2 はStandard以上限定です`}
         </p>
       )}
 
@@ -291,7 +284,7 @@ export function GenerationModelSection(props: Props) {
               key={model.id}
               imageUrl={model.thumbnailImageURL ?? null}
               label={trimModelName(model.displayName ?? model.name)}
-              title={`${t("最近", "Recent")}: ${model.displayName ?? model.name}`}
+              title={`${t`最近`}: ${model.displayName ?? model.name}`}
               onClick={() =>
                 library.selectOfficialModel(
                   model.id,
@@ -310,7 +303,7 @@ export function GenerationModelSection(props: Props) {
         onFocus={preloadModelLibrary}
       >
         <LayoutGridIcon />
-        {t("すべてのモデルを見る", "See all models")}
+        {t`すべてのモデルを見る`}
       </ConfigWideButton>
     </section>
   )

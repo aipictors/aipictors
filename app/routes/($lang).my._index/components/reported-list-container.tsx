@@ -1,3 +1,4 @@
+import { useLingui } from "@lingui/react/macro"
 import { toResizedImageUrl } from "~/utils/resized-image-url"
 import { useMutation, useQuery } from "@apollo/client/index"
 import { graphql, type ResultOf } from "gql.tada"
@@ -14,7 +15,6 @@ import { toast } from "sonner"
 import { Button } from "~/components/ui/button"
 import { WorkAutoModerationAppeal } from "~/components/work/work-auto-moderation"
 import { AuthContext } from "~/contexts/auth-context"
-import { useTranslation } from "~/hooks/use-translation"
 import { Link } from "~/lib/app/locale-router"
 import type { IntrospectionEnum } from "~/lib/introspection-enum"
 import {
@@ -52,7 +52,7 @@ const formatDate = (epoch: number) =>
  * 何が問題でどう直すかと、編集・完了報告のボタンを出す
  */
 export function ModerationReportsContainer(_props: Props) {
-  const t = useTranslation()
+  const { t } = useLingui()
   const authContext = useContext(AuthContext)
   // 利用者が選ぶまでは、お知らせのあるタブを開く
   const [selectedTab, setTab] = useState<Tab | null>(null)
@@ -90,22 +90,20 @@ export function ModerationReportsContainer(_props: Props) {
   const visible = reports.filter((report) => groupOf(report) === tab)
 
   const tabs: { value: Tab; label: string }[] = [
-    { value: "ACTION", label: t("対応が必要", "Action needed") },
-    { value: "INFO", label: t("お知らせのみ", "Info only") },
-    { value: "DONE", label: t("対応済み", "Resolved") },
+    { value: "ACTION", label: t`対応が必要` },
+    {
+      value: "INFO",
+      label: t({ message: `お知らせのみ`, context: "Info only" }),
+    },
+    { value: "DONE", label: t`対応済み` },
   ]
 
   return (
     <div className="mx-auto max-w-3xl space-y-4 p-4">
       <div className="space-y-1">
-        <h1 className="font-bold text-xl">
-          {t("運営からのお知らせ", "Notices from the team")}
-        </h1>
+        <h1 className="font-bold text-xl">{t`運営からのお知らせ`}</h1>
         <p className="text-muted-foreground text-sm">
-          {t(
-            "規約に合わせて作品を変更したときや、直してほしいところがあるときにお知らせします。編集して「更新」を押すと、完了報告は自動で届きます。",
-            "We notify you when we change your work or need a fix. Saving your edit reports the fix automatically.",
-          )}
+          {t`規約に合わせて作品を変更したときや、直してほしいところがあるときにお知らせします。編集して「更新」を押すと、完了報告は自動で届きます。`}
         </p>
       </div>
 
@@ -148,11 +146,8 @@ export function ModerationReportsContainer(_props: Props) {
           <CheckCircle2Icon className="size-8 text-emerald-500" />
           <p className="text-sm">
             {tab === "ACTION"
-              ? t(
-                  "対応が必要なお知らせはありません",
-                  "Nothing needs your action",
-                )
-              : t("お知らせはありません", "No notices")}
+              ? t`対応が必要なお知らせはありません`
+              : t`お知らせはありません`}
           </p>
         </div>
       )}
@@ -176,7 +171,7 @@ function ReportCard(props: {
   group: Tab
   onResponded: () => void
 }) {
-  const t = useTranslation()
+  const { t } = useLingui()
   const { report } = props
   const guide = getModerationReportGuide(report.reportType)
   const [isOpen, setIsOpen] = useState(props.group === "ACTION")
@@ -186,10 +181,10 @@ function ReportCard(props: {
   const onRespond = async () => {
     try {
       await respond({ variables: { id: report.id, message: "対応しました" } })
-      toast.success(t("運営に完了を報告しました", "Reported as resolved"))
+      toast.success(t`運営に完了を報告しました`)
       props.onResponded()
     } catch {
-      toast.error(t("報告できませんでした", "Failed to report"))
+      toast.error(t`報告できませんでした`)
     }
   }
 
@@ -237,10 +232,10 @@ function ReportCard(props: {
                 <CheckCircle2Icon className="size-3" />
               )}
               {props.group === "ACTION"
-                ? t("対応が必要", "Action needed")
+                ? t`対応が必要`
                 : props.group === "INFO"
-                  ? t("お知らせのみ", "Info")
-                  : t("対応済み", "Resolved")}
+                  ? t`お知らせのみ`
+                  : t`対応済み`}
             </span>
             {!report.isRead && (
               <span className="rounded-full bg-rose-500 px-1.5 py-0.5 font-bold text-[10px] text-white">
@@ -252,7 +247,7 @@ function ReportCard(props: {
             </span>
           </div>
           <p className="truncate font-bold text-sm">
-            {work ? `「${work.title}」` : t("（削除された作品）", "(deleted)")}
+            {work ? `「${work.title}」` : t`（削除された作品）`}
           </p>
           <p className="text-sm">{guide.title}</p>
         </div>
@@ -264,8 +259,8 @@ function ReportCard(props: {
         className="flex w-full items-center justify-between border-t px-3 py-2 text-left text-muted-foreground text-xs hover:bg-muted/50"
       >
         {isOpen
-          ? t("閉じる", "Hide")
-          : t("内容と直し方を見る", "Details & how to fix")}
+          ? t({ message: `閉じる`, context: "Hide" })
+          : t`内容と直し方を見る`}
         <ChevronDownIcon
           className={cn("size-4 transition", isOpen && "rotate-180")}
         />
@@ -280,7 +275,7 @@ function ReportCard(props: {
           )}
           {report.customMessage && (
             <p className="rounded-lg bg-background p-2">
-              {t("運営からのひとこと", "Note")}: {report.customMessage}
+              {t`運営からのひとこと`}: {report.customMessage}
             </p>
           )}
           {props.group !== "DONE" && (
@@ -293,7 +288,7 @@ function ReportCard(props: {
           {work && <WorkAutoModerationAppeal workId={work.id} />}
           {report.responseMessage && (
             <p className="text-muted-foreground text-xs">
-              {t("あなたの報告", "Your report")}: 「{report.responseMessage}」
+              {t`あなたの報告`}: 「{report.responseMessage}」
             </p>
           )}
         </div>
@@ -304,7 +299,7 @@ function ReportCard(props: {
           <Button asChild className="flex-1 rounded-full font-bold">
             <Link to={editUrl(work.id, work.type)}>
               <PencilIcon className="mr-1.5 size-4" />
-              {t("編集して直す", "Edit & fix")}
+              {t`編集して直す`}
             </Link>
           </Button>
           <Button
@@ -314,7 +309,7 @@ function ReportCard(props: {
             onClick={() => void onRespond()}
           >
             <CheckCircle2Icon className="mr-1.5 size-4" />
-            {t("直した・削除したので完了報告", "Already fixed")}
+            {t`直した・削除したので完了報告`}
           </Button>
         </div>
       )}
@@ -326,10 +321,12 @@ function ReportCard(props: {
             size="sm"
             className="rounded-full"
           >
-            <Link to={`/posts/${work.id}`}>{t("作品を見る", "View")}</Link>
+            <Link to={`/posts/${work.id}`}>
+              {t({ message: `作品を見る`, context: "View" })}
+            </Link>
           </Button>
           <Button asChild variant="ghost" size="sm" className="rounded-full">
-            <Link to={editUrl(work.id, work.type)}>{t("編集", "Edit")}</Link>
+            <Link to={editUrl(work.id, work.type)}>{t`編集`}</Link>
           </Button>
         </div>
       )}

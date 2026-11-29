@@ -1,3 +1,4 @@
+import { useLingui } from "@lingui/react/macro"
 import { ArrowRight, Check, Clock } from "lucide-react"
 import { useState } from "react"
 import { PremiumCoinIcon } from "~/components/premium-coin-icon"
@@ -49,6 +50,7 @@ const toResetText = (resetsAt: number | null) => {
  */
 export function GenerationGeminiLimitDialog(props: Props) {
   const t = useTranslation()
+  const { t: tl } = useLingui()
 
   const [isCoinDialogOpen, setIsCoinDialogOpen] = useState(false)
 
@@ -62,16 +64,10 @@ export function GenerationGeminiLimitDialog(props: Props) {
         <DialogContent className="max-w-md">
           <DialogHeader className="pr-6">
             <DialogTitle className="leading-snug">
-              {t(
-                "今週の Gemini の枠を使い切りました",
-                "You've used this week's Gemini allowance",
-              )}
+              {tl`今週の Gemini の枠を使い切りました`}
             </DialogTitle>
             <DialogDescription>
-              {t(
-                "Gemini は1枚の費用が高いので、毎日のフリーコインで作れる枚数に週の枠があります。",
-                "Gemini images cost more to make, so daily free coins cover a limited number each week.",
-              )}
+              {tl`Gemini は1枚の費用が高いので、毎日のフリーコインで作れる枚数に週の枠があります。`}
             </DialogDescription>
           </DialogHeader>
 
@@ -84,28 +80,17 @@ export function GenerationGeminiLimitDialog(props: Props) {
                       `あと${reset.days > 0 ? `${reset.days}日` : ""}${reset.hours}時間${reset.days > 0 ? "" : `${reset.minutes}分`}（月曜0時）で枠が戻ります`,
                       `Resets in ${reset.days > 0 ? `${reset.days}d ` : ""}${reset.hours}h${reset.days > 0 ? "" : ` ${reset.minutes}m`} (Monday midnight JST)`,
                     )
-                  : t(
-                      "毎週月曜0時に枠が戻ります",
-                      "Resets Monday at midnight JST",
-                    )}
+                  : tl`毎週月曜0時に枠が戻ります`}
               </span>
             </li>
             <li className="flex items-start gap-2">
               <Check className="mt-0.5 size-4 shrink-0 text-muted-foreground" />
-              <span>
-                {t(
-                  "ほかのモデルは今まで通りフリーコインで作れます",
-                  "Other models still use your free coins as usual",
-                )}
-              </span>
+              <span>{tl`ほかのモデルは今まで通りフリーコインで作れます`}</span>
             </li>
             <li className="flex items-start gap-2">
               <PremiumCoinIcon className="mt-0.5 size-4 shrink-0" />
               <span>
-                {t(
-                  `今すぐ作るなら1枚プレミアムコイン${props.coinCost}枚（約${yenPerImage}円。残り${props.premiumBalance}枚）`,
-                  `To keep going now, each image uses ${props.coinCost} premium coins (about ¥${yenPerImage}; you have ${props.premiumBalance})`,
-                )}
+                {tl`今すぐ作るなら1枚プレミアムコイン${props.coinCost}枚（約${yenPerImage}円。残り${props.premiumBalance}枚）`}
               </span>
             </li>
           </ul>
@@ -121,7 +106,7 @@ export function GenerationGeminiLimitDialog(props: Props) {
                 setIsCoinDialogOpen(true)
               }}
             >
-              {t("プレミアムコインを購入する", "Buy premium coins")}
+              {tl`プレミアムコインを購入する`}
             </Button>
             {(props.passType === "LITE" || props.passType === "STANDARD") && (
               <Button asChild variant="outline" className="gap-1">
@@ -135,17 +120,14 @@ export function GenerationGeminiLimitDialog(props: Props) {
                   }
                 >
                   {props.passType === "LITE"
-                    ? t(
-                        "スタンダードなら1日4枚（Nano Banana 2 も）",
-                        "Standard: 4 images a day, plus Nano Banana 2",
-                      )
-                    : t("プレミアムなら1日8枚", "Premium: 8 images a day")}
+                    ? tl`スタンダードなら1日4枚（Nano Banana 2 も）`
+                    : tl`プレミアムなら1日8枚`}
                   <ArrowRight className="size-4" />
                 </Link>
               </Button>
             )}
             <Button variant="ghost" onClick={() => props.onOpenChange(false)}>
-              {t("閉じる", "Close")}
+              {tl`閉じる`}
             </Button>
           </div>
         </DialogContent>

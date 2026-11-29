@@ -1,3 +1,4 @@
+import { useLingui } from "@lingui/react/macro"
 import { useQuery } from "@apollo/client/index"
 import { type FragmentOf, graphql } from "gql.tada"
 import { Suspense, useEffect, useMemo, useState } from "react"
@@ -65,6 +66,7 @@ export function GenerationTaskList(props: Props) {
   const queryData = useGenerationQuery()
 
   const t = useTranslation()
+  const { t: tl } = useLingui()
 
   const state = GenerationConfigContext.useSelector((snap) => {
     return snap.value
@@ -232,7 +234,7 @@ export function GenerationTaskList(props: Props) {
   }, [props.currentPage])
 
   const pageInputHint = useMemo(() => {
-    return t("ページ", "Page")
+    return tl`ページ`
   }, [t])
 
   const goToPageByInput = () => {
@@ -373,17 +375,14 @@ export function GenerationTaskList(props: Props) {
                     variant="secondary"
                     size="sm"
                     disabled={!canJumpBack}
-                    title={t(
-                      "履歴を大きく戻す（全ページの約1/3）",
-                      "Jump back in history (~1/3 of pages)",
-                    )}
+                    title={tl`履歴を大きく戻す（全ページの約1/3）`}
                     onClick={() => {
                       props.setCurrentPage(
                         Math.max(0, props.currentPage - jumpPages),
                       )
                     }}
                   >
-                    {t(`-${jumpPages}ページ`, `-${jumpPages} pages`)}
+                    {tl`-${jumpPages}ページ`}
                   </Button>
                 )}
 
@@ -407,11 +406,8 @@ export function GenerationTaskList(props: Props) {
                         ;(event.currentTarget as HTMLInputElement).blur()
                       }
                     }}
-                    aria-label={t("ページ番号", "Page number")}
-                    title={t(
-                      "ページ番号を入力して移動（フォーカスを外すと移動）",
-                      "Type a page number to jump (moves on blur)",
-                    )}
+                    aria-label={tl`ページ番号`}
+                    title={tl`ページ番号を入力して移動（フォーカスを外すと移動）`}
                   />
                   <span className="text-muted-foreground text-xs">
                     / {Math.max(1, pageCount)}
@@ -423,17 +419,14 @@ export function GenerationTaskList(props: Props) {
                     variant="secondary"
                     size="sm"
                     disabled={!canJumpForward}
-                    title={t(
-                      "履歴を大きく進める（全ページの約1/3）",
-                      "Jump forward in history (~1/3 of pages)",
-                    )}
+                    title={tl`履歴を大きく進める（全ページの約1/3）`}
                     onClick={() => {
                       props.setCurrentPage(
                         Math.min(lastPageIndex, props.currentPage + jumpPages),
                       )
                     }}
                   >
-                    {t(`+${jumpPages}ページ`, `+${jumpPages} pages`)}
+                    {tl`+${jumpPages}ページ`}
                   </Button>
                 )}
               </div>
@@ -457,10 +450,7 @@ export function GenerationTaskList(props: Props) {
               disableScrollToTop={true}
             />
             <p className="mt-2 px-2 text-muted-foreground text-xs">
-              {t(
-                "2027年1月1日から、生成画像の保存期間は無料3か月・ライト6か月・スタンダード1年・プレミアム2年になります（保護した画像は消えません）。期限を過ぎた画像は30日間グレーで残り、プランに入ると戻せます。そのあと画像は消えますが、生成情報（プロンプト・設定）は履歴に残ります。",
-                "From January 1, 2027, generated images are kept for 3 months on Free, 6 months on Lite, 1 year on Standard and 2 years on Premium. Images you've protected are never deleted. Expired images stay greyed out for 30 days and come back if you join a plan; after that only the prompt and settings remain in your history.",
-              )}
+              {tl`2027年1月1日から、生成画像の保存期間は無料3か月・ライト6か月・スタンダード1年・プレミアム2年になります（保護した画像は消えません）。期限を過ぎた画像は30日間グレーで残り、プランに入ると戻せます。そのあと画像は消えますが、生成情報（プロンプト・設定）は履歴に残ります。`}
             </p>
             <PlanUpgradePrompt currentPlan={queryData.currentPass?.type} />
           </>

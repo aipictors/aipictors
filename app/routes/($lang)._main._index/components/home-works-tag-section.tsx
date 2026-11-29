@@ -1,9 +1,9 @@
+import { useLingui } from "@lingui/react/macro"
 import { useQuery } from "@apollo/client/index"
 import { type FragmentOf, graphql } from "gql.tada"
 import { useContext, useEffect } from "react"
 import { config } from "~/config"
 import { AuthContext } from "~/contexts/auth-context"
-import { useTranslation } from "~/hooks/use-translation"
 import type { IntrospectionEnum } from "~/lib/introspection-enum"
 import {
   HomeWorkFragment,
@@ -75,12 +75,12 @@ export function HomeWorksTagSection(props: Props) {
     props.onWorksLoaded?.(combinedWorks)
   }, [combinedWorks])
 
-  const t = useTranslation()
+  const { t } = useLingui()
 
   return (
     <>
       <HomeWorkSection
-        title={t("注目タグの作品", "Works from trending tags")}
+        title={t`注目タグの作品`}
         description={[props.tag, props.secondTag]
           .filter((tag) => tag)
           .map((tag) => `#${tag}`)

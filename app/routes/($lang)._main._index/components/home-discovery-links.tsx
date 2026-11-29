@@ -1,4 +1,4 @@
-import { useTranslation } from "~/hooks/use-translation"
+import { useLingui } from "@lingui/react/macro"
 import { Link } from "~/lib/app/locale-router"
 import { cn } from "~/lib/utils"
 import { HomeSectionHeading } from "~/routes/($lang)._main._index/components/home-section-heading"
@@ -30,14 +30,14 @@ const HOME_MODEL_NAMES = [
 ]
 
 export function HomeModelLinks(props: { isSensitive?: boolean }) {
-  const t = useTranslation()
+  const { t } = useLingui()
   const prefix = props.isSensitive ? "/r" : ""
   return (
     <section className="space-y-2.5">
       <HomeSectionHeading
-        title={t("モデルから作品をさがす", "Browse by AI model")}
+        title={t`モデルから作品をさがす`}
         link="/models"
-        linkLabel={t("すべて見る", "See all")}
+        linkLabel={t`すべて見る`}
       />
       <ul className="flex flex-wrap gap-2">
         {HOME_MODEL_NAMES.map((name) => (
@@ -62,15 +62,15 @@ export function HomeTopCreators(props: {
   creators: HomeTopCreator[]
   isSensitive?: boolean
 }) {
-  const t = useTranslation()
+  const { t } = useLingui()
   const prefix = props.isSensitive ? "/r" : ""
   if (props.creators.length === 0) return null
   return (
     <section className="space-y-2.5">
       <HomeSectionHeading
-        title={t("人気のクリエイター", "Popular creators")}
+        title={t`人気のクリエイター`}
         link={`${prefix}/rankings?type=users`}
-        linkLabel={t("すべて見る", "See all")}
+        linkLabel={t`すべて見る`}
       />
       <ul className="grid grid-cols-4 gap-x-2 gap-y-3 sm:grid-cols-6 lg:grid-cols-12">
         {props.creators.map((creator, index) => (
@@ -139,7 +139,7 @@ export function HomeNewCreators(props: {
   variant?: "main" | "sidebar"
   className?: string
 }) {
-  const t = useTranslation()
+  const { t } = useLingui()
   const prefix = props.isSensitive ? "/r" : ""
   const isSidebar = props.variant === "sidebar"
   // 1 段（4 人）に満たないときは出さない
@@ -149,16 +149,11 @@ export function HomeNewCreators(props: {
   return (
     <section className={cn("space-y-2.5", props.className)}>
       {isSidebar ? (
-        <h2 className="font-bold text-sm">
-          {t("新規クリエイター", "New creators")}
-        </h2>
+        <h2 className="font-bold text-sm">{t`新規クリエイター`}</h2>
       ) : (
         <HomeSectionHeading
-          title={t("新規クリエイター", "New creators")}
-          description={t(
-            "はじめて作品を投稿した人たち",
-            "People who just posted their first work",
-          )}
+          title={t`新規クリエイター`}
+          description={t`はじめて作品を投稿した人たち`}
         />
       )}
       <ul

@@ -1,6 +1,6 @@
+import { useLingui } from "@lingui/react/macro"
 import { Card, CardContent } from "~/components/ui/card"
 import { Input } from "~/components/ui/input"
-import { useTranslation } from "~/hooks/use-translation"
 
 type Props = {
   link: string | null
@@ -11,12 +11,12 @@ type Props = {
  * 関連リンク入力
  */
 export function PostFormItemRelatedLink(props: Props) {
-  const t = useTranslation()
+  const { t } = useLingui()
 
   return (
     <Card>
       <CardContent className="space-y-2 p-4">
-        <p className="font-bold text-sm">{t("関連リンク", "Related Link")}</p>
+        <p className="font-bold text-sm">{t`関連リンク`}</p>
         <Input
           onChange={(event) => {
             props.onChange(event.target.value)

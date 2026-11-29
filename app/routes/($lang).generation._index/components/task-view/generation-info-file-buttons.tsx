@@ -1,3 +1,4 @@
+import { useLingui } from "@lingui/react/macro"
 import { FileDownIcon, FileUpIcon } from "lucide-react"
 import { useRef, useState } from "react"
 import { toast } from "sonner"
@@ -40,12 +41,10 @@ export function GenerationInfoDownloadButton(props: {
   selectedTaskIds: string[]
   items: (GenerationInfoSource & { nanoid?: string | null })[]
 }) {
-  const t = useTranslation()
+  const { t } = useLingui()
   const onClick = () => {
     if (props.selectedTaskIds.length === 0) {
-      toast(
-        t("ダウンロードする履歴を選んでください", "Select history to download"),
-      )
+      toast(t`ダウンロードする履歴を選んでください`)
       return
     }
     const selected = new Set(props.selectedTaskIds)
@@ -54,23 +53,15 @@ export function GenerationInfoDownloadButton(props: {
       .map(toGenerationInfoEntry)
       .filter((entry) => entry !== null)
     if (entries.length === 0) {
-      toast.error(t("生成情報がありませんでした", "No generation info found"))
+      toast.error(t`生成情報がありませんでした`)
       return
     }
     downloadText(toGenerationInfoFileName(), toGenerationInfoFileText(entries))
-    toast.success(
-      t(
-        `${entries.length}件の生成情報をダウンロードしました`,
-        `Downloaded info for ${entries.length} items`,
-      ),
-    )
+    toast.success(t`${entries.length}件の生成情報をダウンロードしました`)
   }
   return (
     <Button
-      title={t(
-        "選んだ履歴の生成情報（プロンプト・設定）をダウンロード",
-        "Download prompts and settings of the selected history",
-      )}
+      title={t`選んだ履歴の生成情報（プロンプト・設定）をダウンロード`}
       variant="ghost"
       size="icon"
       onClick={onClick}
@@ -85,6 +76,7 @@ export function GenerationInfoDownloadButton(props: {
  */
 export function GenerationInfoImportButton() {
   const t = useTranslation()
+  const { t: tl } = useLingui()
   const apply = useApplyGenerationInfo()
   const inputRef = useRef<HTMLInputElement>(null)
   const [entries, setEntries] = useState<GenerationInfoEntry[] | null>(null)
@@ -97,7 +89,10 @@ export function GenerationInfoImportButton() {
       toast.error(
         error instanceof Error
           ? error.message
-          : t("読み込めませんでした", "Could not read the file"),
+          : tl({
+              message: `読み込めませんでした`,
+              context: "Could not read the file",
+            }),
       )
     } finally {
       if (inputRef.current) inputRef.current.value = ""
@@ -107,10 +102,7 @@ export function GenerationInfoImportButton() {
   return (
     <>
       <Button
-        title={t(
-          "ダウンロードした生成情報を読み込んで設定を戻す",
-          "Load a downloaded generation info file",
-        )}
+        title={tl`ダウンロードした生成情報を読み込んで設定を戻す`}
         variant="ghost"
         size="icon"
         onClick={() => inputRef.current?.click()}
@@ -130,14 +122,9 @@ export function GenerationInfoImportButton() {
       >
         <DialogContent className="max-h-[80vh] max-w-lg overflow-y-auto">
           <DialogHeader>
-            <DialogTitle>
-              {t("生成情報を読み込む", "Load generation info")}
-            </DialogTitle>
+            <DialogTitle>{tl`生成情報を読み込む`}</DialogTitle>
             <DialogDescription>
-              {t(
-                `${entries?.length ?? 0}件あります。使う設定を選ぶと、生成画面に戻します。`,
-                `${entries?.length ?? 0} items. Pick one to restore its settings.`,
-              )}
+              {tl`${entries?.length ?? 0}件あります。使う設定を選ぶと、生成画面に戻します。`}
             </DialogDescription>
           </DialogHeader>
           <ul className="space-y-2">
@@ -161,7 +148,7 @@ export function GenerationInfoImportButton() {
                   )}
                 </div>
                 <p className="line-clamp-3 break-all text-xs">
-                  {entry.prompt || t("（プロンプトなし）", "(no prompt)")}
+                  {entry.prompt || tl`（プロンプトなし）`}
                 </p>
                 <Button
                   size="sm"
@@ -172,7 +159,7 @@ export function GenerationInfoImportButton() {
                     setEntries(null)
                   }}
                 >
-                  {t("この設定を使う", "Use these settings")}
+                  {tl`この設定を使う`}
                 </Button>
               </li>
             ))}

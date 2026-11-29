@@ -1,3 +1,4 @@
+import { useLingui } from "@lingui/react/macro"
 import { useApolloClient, useQuery } from "@apollo/client/index"
 import { useLocation } from "@remix-run/react"
 import { useContext, useEffect, useState } from "react"
@@ -8,7 +9,6 @@ import {
 } from "~/components/ui/dropdown-menu"
 import { UserAvatarWithFrame } from "~/components/user/user-avatar-with-frame"
 import { AuthContext } from "~/contexts/auth-context"
-import { useTranslation } from "~/hooks/use-translation"
 import UserNavigationMenuContent, {
   prefetchUserNavigationMenu,
 } from "~/routes/($lang)._main._index/components/user-navigation-menu-content"
@@ -31,7 +31,7 @@ type Props = {
  * 認証情報から最低限のUIを表示し、詳細情報は遅延読み込み
  */
 export function FastUserNavigationMenu(props: Props) {
-  const t = useTranslation()
+  const { t } = useLingui()
   const authContext = useContext(AuthContext)
   const [isOpen, setIsOpen] = useState(false)
   // ページが変わったら閉じる（項目を押したあと、読み込みのあいだ開いたままにしない）
@@ -126,7 +126,7 @@ export function FastUserNavigationMenu(props: Props) {
           type="button"
           className="rounded-full"
           // 左の三本線（メニュー）と区別する
-          aria-label={t("アカウントのメニュー", "Account menu")}
+          aria-label={t`アカウントのメニュー`}
           onPointerEnter={() => prefetchUserNavigationMenu(client)}
           onPointerDown={() => prefetchUserNavigationMenu(client)}
           onFocus={() => prefetchUserNavigationMenu(client)}

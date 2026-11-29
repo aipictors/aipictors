@@ -1,3 +1,4 @@
+import { useLingui } from "@lingui/react/macro"
 import {
   ArrowLeftIcon,
   ChevronLeftIcon,
@@ -9,7 +10,6 @@ import {
 import type React from "react"
 import { useEffect, useRef, useState } from "react"
 import { Button } from "~/components/ui/button"
-import { useTranslation } from "~/hooks/use-translation"
 import { cn } from "~/lib/utils"
 import {
   clampZoomView,
@@ -57,7 +57,7 @@ const DOUBLE_TAP_MS = 300
  * - PC: ホイールで拡大、ドラッグで移動、ダブルクリック、← → で切り替え、+ − 0 で拡大・縮小・全体
  */
 export function AutoMosaicZoomViewer(props: Props) {
-  const t = useTranslation()
+  const { t } = useLingui()
   const [view, setView] = useState<ZoomView>(INITIAL_ZOOM_VIEW)
   const [isGesturing, setIsGesturing] = useState(false)
   const viewRef = useRef(view)
@@ -298,7 +298,7 @@ export function AutoMosaicZoomViewer(props: Props) {
           onClick={props.onBack}
         >
           <ArrowLeftIcon className="size-5" />
-          {t("一覧に戻る", "Back")}
+          {t`一覧に戻る`}
         </Button>
         {hasMultiple && (
           <span className="ml-1 text-sm text-white/80 tabular-nums">
@@ -311,7 +311,7 @@ export function AutoMosaicZoomViewer(props: Props) {
             variant="ghost"
             size="icon"
             className="size-11 text-white hover:bg-white/10 hover:text-white"
-            aria-label={t("縮小", "Zoom out")}
+            aria-label={t`縮小`}
             disabled={!isZoomed}
             onClick={() => zoomTo(view.scale / 1.5)}
           >
@@ -325,7 +325,7 @@ export function AutoMosaicZoomViewer(props: Props) {
             variant="ghost"
             size="icon"
             className="size-11 text-white hover:bg-white/10 hover:text-white"
-            aria-label={t("拡大", "Zoom in")}
+            aria-label={t`拡大`}
             disabled={view.scale >= MAX_ZOOM_SCALE}
             onClick={() => zoomTo(view.scale * 1.5)}
           >
@@ -336,7 +336,7 @@ export function AutoMosaicZoomViewer(props: Props) {
             variant="ghost"
             size="icon"
             className="size-11 text-white hover:bg-white/10 hover:text-white"
-            aria-label={t("全体を表示", "Fit to screen")}
+            aria-label={t`全体を表示`}
             disabled={!isZoomed}
             onClick={() => setView(INITIAL_ZOOM_VIEW)}
           >
@@ -361,10 +361,7 @@ export function AutoMosaicZoomViewer(props: Props) {
           <img
             ref={imgRef}
             src={preview}
-            alt={t(
-              `${props.index + 1}枚目（拡大表示）`,
-              `Image ${props.index + 1} (zoomed)`,
-            )}
+            alt={t`${props.index + 1}枚目（拡大表示）`}
             draggable={false}
             className={cn(
               "max-h-full max-w-full object-contain will-change-transform",
@@ -382,7 +379,7 @@ export function AutoMosaicZoomViewer(props: Props) {
               variant="ghost"
               size="icon"
               className="-translate-y-1/2 absolute top-1/2 left-2 size-12 rounded-full bg-black/50 text-white hover:bg-black/70 hover:text-white"
-              aria-label={t("前の画像", "Previous image")}
+              aria-label={t`前の画像`}
               onClick={() => goTo(-1)}
             >
               <ChevronLeftIcon className="size-7" />
@@ -392,7 +389,7 @@ export function AutoMosaicZoomViewer(props: Props) {
               variant="ghost"
               size="icon"
               className="-translate-y-1/2 absolute top-1/2 right-2 size-12 rounded-full bg-black/50 text-white hover:bg-black/70 hover:text-white"
-              aria-label={t("次の画像", "Next image")}
+              aria-label={t`次の画像`}
               onClick={() => goTo(1)}
             >
               <ChevronRightIcon className="size-7" />
@@ -404,19 +401,12 @@ export function AutoMosaicZoomViewer(props: Props) {
       <div className="shrink-0 space-y-2 px-3 pt-2 pb-[max(0.75rem,env(safe-area-inset-bottom))]">
         <p className="text-center text-white/70 text-xs">
           <span className="sm:hidden">
-            {t(
-              "2本指で拡大・ダブルタップで拡大／戻す",
-              "Pinch or double-tap to zoom",
-            )}
-            {hasMultiple &&
-              t("・左右にスワイプで切り替え", " · swipe to switch")}
+            {t`2本指で拡大・ダブルタップで拡大／戻す`}
+            {hasMultiple && t`・左右にスワイプで切り替え`}
           </span>
           <span className="hidden sm:inline">
-            {t(
-              "ホイール・ダブルクリックで拡大、ドラッグで移動",
-              "Scroll or double-click to zoom, drag to move",
-            )}
-            {hasMultiple && t("、← → で切り替え", ", ← → to switch")}
+            {t`ホイール・ダブルクリックで拡大、ドラッグで移動`}
+            {hasMultiple && t`、← → で切り替え`}
           </span>
         </p>
         <div className="mx-auto grid max-w-md grid-cols-2 gap-2">
@@ -426,10 +416,10 @@ export function AutoMosaicZoomViewer(props: Props) {
             className="h-11"
             onClick={props.onFix}
           >
-            {t("修正する", "Fix")}
+            {t`修正する`}
           </Button>
           <Button type="button" className="h-11" onClick={props.onConfirm}>
-            {t("このまま投稿する", "Post as is")}
+            {t`このまま投稿する`}
           </Button>
         </div>
       </div>

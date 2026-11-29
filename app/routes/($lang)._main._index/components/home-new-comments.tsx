@@ -1,3 +1,4 @@
+import { useLingui } from "@lingui/react/macro"
 import { type FragmentOf, graphql, readFragment } from "gql.tada"
 import { ChevronRightIcon } from "lucide-react"
 import { containsJapanese, useTranslation } from "~/hooks/use-translation"
@@ -18,6 +19,7 @@ type Props = {
  */
 export function HomeNewCommentsSection(props: Props) {
   const t = useTranslation()
+  const { t: tl } = useLingui()
 
   // コメントは毎回翻訳すると翻訳の回数の上限に届くので、英語の画面では日本語のものを出さない
   const comments = readFragment(HomeNewCommentsFragment, props.comments).filter(
@@ -37,14 +39,12 @@ export function HomeNewCommentsSection(props: Props) {
   return (
     <section className="space-y-2">
       <div className="flex items-center justify-between gap-2">
-        <h2 className="font-bold text-sm">
-          {t("新規コメント", "New Comments")}
-        </h2>
+        <h2 className="font-bold text-sm">{tl`新規コメント`}</h2>
         <Link
           to={`${props.isSensitive ? "/r" : ""}/comments/new`}
           className="flex shrink-0 items-center text-muted-foreground text-xs hover:text-foreground"
         >
-          {t("もっと見る", "View More")}
+          {tl({ message: `もっと見る`, context: "View More" })}
           <ChevronRightIcon className="size-3.5" />
         </Link>
       </div>

@@ -1,3 +1,4 @@
+import { useLingui } from "@lingui/react/macro"
 import {
   ArrowUpIcon,
   BookTextIcon,
@@ -28,7 +29,6 @@ import {
   DropdownMenuSeparator,
   DropdownMenuTrigger,
 } from "~/components/ui/dropdown-menu"
-import { useTranslation } from "~/hooks/use-translation"
 import { cn } from "~/lib/utils"
 import { PromptKeywordsDialogButton } from "~/routes/($lang).generation._index/components/prompt-view/prompt-keywords-dialog-button"
 import {
@@ -64,7 +64,7 @@ export function GenerationPromptComposer({
 }: Props) {
   const context = useGenerationContext()
 
-  const t = useTranslation()
+  const { t } = useLingui()
 
   const [isExpanded, setIsExpanded] = useState(false)
 
@@ -119,14 +119,8 @@ export function GenerationPromptComposer({
   const i2iImage = context.config.i2iImageBase64
 
   const placeholder = isJapanese
-    ? t(
-        "作りたいイラストを日本語で書いてください（例: 桜の下で笑う女の子、やわらかい光）",
-        "Describe the illustration in words",
-      )
-    : t(
-        "作りたいイラストの要素をキーワードで入力（例: 1girl, smile, cherry blossoms）",
-        "Enter keywords (e.g. 1girl, smile, cherry blossoms)",
-      )
+    ? t`作りたいイラストを日本語で書いてください（例: 桜の下で笑う女の子、やわらかい光）`
+    : t`作りたいイラストの要素をキーワードで入力（例: 1girl, smile, cherry blossoms）`
 
   const shortcutLabel = isMac() ? "⌘ + Enter" : "Ctrl + Enter"
 
@@ -136,7 +130,7 @@ export function GenerationPromptComposer({
 
   const textarea = (
     <PromptTagTextarea
-      aria-label={t("プロンプト", "Prompt")}
+      aria-label={t`プロンプト`}
       value={context.config.promptText}
       onValueChange={context.updatePrompt}
       allowsKanaQuery={!isJapanese}
@@ -164,11 +158,8 @@ export function GenerationPromptComposer({
           >
             <button
               type="button"
-              title={t(
-                "画像から生成する画像を追加",
-                "Add an image to generate from",
-              )}
-              aria-label={t("画像を追加", "Add image")}
+              title={t`画像から生成する画像を追加`}
+              aria-label={t({ message: `画像を追加`, context: "Add image" })}
               className={cn(
                 "flex size-16 items-center justify-center overflow-hidden rounded-xl text-muted-foreground transition-colors hover:bg-muted/60",
                 i2iImage
@@ -186,7 +177,7 @@ export function GenerationPromptComposer({
           {i2iImage && (
             <button
               type="button"
-              aria-label={t("画像を外す", "Remove image")}
+              aria-label={t`画像を外す`}
               className="-top-1.5 -right-1.5 absolute flex size-5 items-center justify-center rounded-full bg-foreground text-background shadow"
               onClick={() => context.changeI2iImageBase64("")}
             >
@@ -206,8 +197,8 @@ export function GenerationPromptComposer({
             variant={"ghost"}
             size={"icon"}
             className="size-7 text-muted-foreground"
-            title={t("大きく編集", "Expand")}
-            aria-label={t("大きく編集", "Expand")}
+            title={t`大きく編集`}
+            aria-label={t`大きく編集`}
             onClick={() => setIsExpanded(true)}
           >
             <Maximize2Icon className="size-4" />
@@ -222,7 +213,7 @@ export function GenerationPromptComposer({
               variant={"outline"}
               size={"icon"}
               className="size-9 rounded-full"
-              aria-label={t("その他の操作", "More")}
+              aria-label={t({ message: `その他の操作`, context: "More" })}
             >
               <PlusIcon className="size-4" />
             </Button>
@@ -234,7 +225,7 @@ export function GenerationPromptComposer({
               }
             >
               <TagsIcon className="mr-2 size-4" />
-              {t("タグ候補を出す", "Tag suggestions")}
+              {t`タグ候補を出す`}
               {isTagSuggestionsEnabled && (
                 <CheckIcon className="ml-auto size-4" />
               )}
@@ -246,7 +237,7 @@ export function GenerationPromptComposer({
               }}
             >
               <RotateCcwIcon className="mr-2 size-4" />
-              {t("プロンプトをクリア", "Clear prompt")}
+              {t`プロンプトをクリア`}
             </DropdownMenuItem>
           </DropdownMenuContent>
         </DropdownMenu>
@@ -255,10 +246,7 @@ export function GenerationPromptComposer({
           variant={"ghost"}
           size={"sm"}
           aria-pressed={isJapanese}
-          title={t(
-            "日本語の文章からAIがプロンプトを作ります",
-            "AI writes the prompt from your Japanese text",
-          )}
+          title={t`日本語の文章からAIがプロンプトを作ります`}
           className={cn(
             "h-9 gap-1.5 rounded-full",
             isJapanese
@@ -270,7 +258,7 @@ export function GenerationPromptComposer({
           }}
         >
           <LanguagesIcon className="size-4" />
-          {t("日本語で生成", "Japanese")}
+          {t({ message: `日本語で生成`, context: "Japanese" })}
         </Button>
 
         {!isJapanese && (
@@ -281,7 +269,7 @@ export function GenerationPromptComposer({
               className="h-9 gap-1.5 rounded-full text-muted-foreground"
             >
               <BookTextIcon className="size-4" />
-              {t("キーワード", "Keywords")}
+              {t({ message: `キーワード`, context: "Keywords" })}
             </Button>
           </PromptKeywordsDialogButton>
         )}
@@ -289,10 +277,7 @@ export function GenerationPromptComposer({
         <div className="ml-auto flex items-center gap-2">
           <span
             className="flex items-center gap-1 text-muted-foreground text-xs tabular-nums"
-            title={t(
-              "今回使うコイン / 残り",
-              "Coins for this generation / balance",
-            )}
+            title={t`今回使うコイン / 残り`}
           >
             <CoinIcon className="size-3.5 shrink-0" />
             <span>{coinCost.toLocaleString()}</span>
@@ -310,8 +295,8 @@ export function GenerationPromptComposer({
           </span>
           <button
             type="button"
-            title={t(`生成（${shortcutLabel}）`, `Generate (${shortcutLabel})`)}
-            aria-label={t("生成", "Generate")}
+            title={t`生成（${shortcutLabel}）`}
+            aria-label={t`生成`}
             className={cn(
               "flex size-9 items-center justify-center rounded-full bg-linear-to-tr from-fuchsia-600 to-purple-500 text-white shadow transition-opacity hover:opacity-85 active:scale-95",
               !showGenerateButton && "hidden",
@@ -344,14 +329,14 @@ export function GenerationPromptComposer({
             )
           }}
         >
-          <DialogTitle>{t("プロンプト", "Prompt")}</DialogTitle>
+          <DialogTitle>{t`プロンプト`}</DialogTitle>
           <DialogDescription className="sr-only">
-            {t("プロンプトを大きく編集します", "Edit the prompt")}
+            {t`プロンプトを大きく編集します`}
           </DialogDescription>
           <div className="min-h-0 flex-1 [&>div]:h-full">
             <PromptTagTextarea
               ref={expandedTextareaRef}
-              aria-label={t("プロンプト", "Prompt")}
+              aria-label={t`プロンプト`}
               value={context.config.promptText}
               onValueChange={context.updatePrompt}
               allowsKanaQuery={!isJapanese}
@@ -367,14 +352,9 @@ export function GenerationPromptComposer({
           </div>
           <div className="flex items-center justify-between gap-2">
             <span className="text-muted-foreground text-xs">
-              {t(
-                `Tab / Enter で候補を入力・${shortcutLabel} で生成`,
-                `Tab / Enter to insert a tag, ${shortcutLabel} to generate`,
-              )}
+              {t`Tab / Enter で候補を入力・${shortcutLabel} で生成`}
             </span>
-            <Button onClick={() => setIsExpanded(false)}>
-              {t("完了", "Done")}
-            </Button>
+            <Button onClick={() => setIsExpanded(false)}>{t`完了`}</Button>
           </div>
         </DialogContent>
       </Dialog>

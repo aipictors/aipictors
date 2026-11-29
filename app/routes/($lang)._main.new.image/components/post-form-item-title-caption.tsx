@@ -1,3 +1,4 @@
+import { useLingui } from "@lingui/react/macro"
 import { useMutation } from "@apollo/client/index"
 import { graphql } from "gql.tada"
 import { Loader2Icon, Settings, Sparkles } from "lucide-react"
@@ -12,7 +13,6 @@ import {
   CollapsibleTrigger,
 } from "~/components/ui/collapsible"
 import { Input } from "~/components/ui/input"
-import { useTranslation } from "~/hooks/use-translation"
 import { cn } from "~/lib/utils"
 import { PostFormCharCount } from "~/routes/($lang)._main.new.image/components/post-form-char-count"
 import { getAiAnalysisImageUrl } from "~/utils/to-ai-analysis-image"
@@ -61,7 +61,7 @@ type Props = {
  * タイトル（必須）・キャプション統合入力コンポーネント
  */
 export function PostFormItemTitleCaption(props: Props) {
-  const t = useTranslation()
+  const { t } = useLingui()
   const [localTitle, setLocalTitle] = useState(props.title || "")
   const [localCaption, setLocalCaption] = useState(props.caption || "")
   const [isLocalGenerating, setIsLocalGenerating] = useState(false)
@@ -121,22 +121,19 @@ export function PostFormItemTitleCaption(props: Props) {
 
   const handleGenerate = async () => {
     if (!props.imageBase64) {
-      toast(t("画像を選択してください", "Please select an image"))
+      toast(t`画像を選択してください`)
       return
     }
 
     if (!props.token) {
-      toast(t("ログインが必要です", "Login required"))
+      toast(t`ログインが必要です`)
       return
     }
 
     // 利用制限チェック
     if (!canUseAiGeneration()) {
       toast(
-        t(
-          "1日の利用回数上限（50回）に達しました。明日以降にお試しください。",
-          "Daily usage limit (50 times) reached. Please try again tomorrow.",
-        ),
+        t`1日の利用回数上限（50回）に達しました。明日以降にお試しください。`,
       )
       return
     }
@@ -150,10 +147,7 @@ export function PostFormItemTitleCaption(props: Props) {
       // 利用回数を消費
       if (!consumeAiGenerationUsage()) {
         toast(
-          t(
-            "1日の利用回数上限（50回）に達しました。明日以降にお試しください。",
-            "Daily usage limit (50 times) reached. Please try again tomorrow.",
-          ),
+          t`1日の利用回数上限（50回）に達しました。明日以降にお試しください。`,
         )
         return
       }
@@ -175,15 +169,13 @@ export function PostFormItemTitleCaption(props: Props) {
       const data = result.data?.generateImageContent
       if (data) {
         props.onContentGenerated(data)
-        toast(
-          t("コンテンツを自動生成しました", "Content generated successfully"),
-        )
+        toast(t`コンテンツを自動生成しました`)
       } else {
         throw new Error("No data returned from generation")
       }
     } catch (error) {
       console.error("Failed to generate content:", error)
-      toast(t("自動生成に失敗しました", "Failed to generate content"))
+      toast(t`自動生成に失敗しました`)
     } finally {
       setIsLocalGenerating(false)
     }
@@ -218,7 +210,7 @@ export function PostFormItemTitleCaption(props: Props) {
         {/* セクションタイトルと自動生成ボタン */}
         <div className="flex flex-wrap items-center gap-2">
           <p className="font-bold text-sm">
-            {t("タイトル（必須）・キャプション", "Title (Required) & Caption")}
+            {t`タイトル（必須）・キャプション`}
           </p>
           <div className="flex flex-wrap items-center gap-2">
             <Collapsible open={isAdvancedOpen} onOpenChange={setIsAdvancedOpen}>
@@ -229,7 +221,7 @@ export function PostFormItemTitleCaption(props: Props) {
                   className="flex items-center gap-2"
                 >
                   <Settings className="h-4 w-4" />
-                  <span>{t("設定", "Settings")}</span>
+                  <span>{t`設定`}</span>
                 </Button>
               </CollapsibleTrigger>
               <CollapsibleContent className="absolute z-10 mt-2 rounded-lg border bg-card p-4 shadow-lg">
@@ -252,9 +244,7 @@ export function PostFormItemTitleCaption(props: Props) {
                 <Sparkles className="h-4 w-4" />
               )}
               <span>
-                {isGenerating
-                  ? t("生成中...", "Generating...")
-                  : t("自動生成（タグ含む）", "Auto Generate")}
+                {isGenerating ? t`生成中...` : t`自動生成（タグ含む）`}
               </span>
             </Button>
           </div>
@@ -266,7 +256,7 @@ export function PostFormItemTitleCaption(props: Props) {
             htmlFor="title-input"
             className="font-medium text-muted-foreground text-sm"
           >
-            {t("タイトル", "Title")}
+            {t`タイトル`}
           </label>
           <Input
             id="title-input"
@@ -277,7 +267,10 @@ export function PostFormItemTitleCaption(props: Props) {
             required
             type="text"
             name="title"
-            placeholder={t("タイトルを入力してください", "Enter title")}
+            placeholder={t({
+              message: `タイトルを入力してください`,
+              context: "Enter title",
+            })}
             className={cn("w-full", {
               "border-green-500": isTitleFilled,
               "border-gray-300": !isTitleFilled,
@@ -292,14 +285,14 @@ export function PostFormItemTitleCaption(props: Props) {
             htmlFor="caption-input"
             className="font-medium text-muted-foreground text-sm"
           >
-            {t("キャプション（任意）", "Caption (Optional)")}
+            {t`キャプション（任意）`}
           </label>
           <AutoResizeTextarea
             id="caption-input"
             onChange={handleCaptionChange}
             value={localCaption}
             maxLength={3000}
-            placeholder={t("キャプションを入力してください", "Enter caption")}
+            placeholder={t`キャプションを入力してください`}
             className={cn("w-full", {
               "border-green-500": isCaptionFilled,
               "border-gray-300": !isCaptionFilled,

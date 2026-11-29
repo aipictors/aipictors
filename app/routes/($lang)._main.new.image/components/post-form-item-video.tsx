@@ -1,3 +1,4 @@
+import { useLingui } from "@lingui/react/macro"
 import { useState } from "react"
 import { useDropzone } from "react-dropzone-esm"
 import { toast } from "sonner"
@@ -39,6 +40,7 @@ type Props = {
  */
 export function PostFormItemVideo(props: Props) {
   const t = useTranslation()
+  const { t: tl } = useLingui()
   const previewEmbedUrl = toCloudflareStreamEmbedUrl(props.previewVideoUrl)
   const isStreamPreview = isCloudflareStreamUrl(props.previewVideoUrl)
 
@@ -92,12 +94,7 @@ export function PostFormItemVideo(props: Props) {
       acceptedFiles.forEach(async (file) => {
         if (file.type === "video/mp4") {
           if (file.size > maxSize) {
-            toast(
-              t(
-                `動画のサイズは${maxSizeLabel}以下にしてください`,
-                `Video size should be under ${maxSizeLabel}`,
-              ),
-            )
+            toast(tl`動画のサイズは${maxSizeLabel}以下にしてください`)
             return
           }
           const video = document.createElement("video")
@@ -117,10 +114,7 @@ export function PostFormItemVideo(props: Props) {
               )
             ) {
               toast(
-                t(
-                  `動画は${videoUploadLimits.maxDurationSeconds}秒以下にしてください`,
-                  `Video length should be under ${videoUploadLimits.maxDurationSeconds} seconds`,
-                ),
+                tl`動画は${videoUploadLimits.maxDurationSeconds}秒以下にしてください`,
               )
               return
             }
@@ -195,23 +189,17 @@ export function PostFormItemVideo(props: Props) {
                 }
               }}
             >
-              <p className="font-bold">{t("動画を選択", "Select Video")}</p>
+              <p className="font-bold">{tl`動画を選択`}</p>
             </div>
             <div className="m-4 flex flex-col text-white">
               <p className="text-center text-sm">
-                {t(`MP4・${maxSizeLabel}まで`, `MP4, up to ${maxSizeLabel}`)}
+                {tl`MP4・${maxSizeLabel}まで`}
               </p>
               <p className="text-center text-sm">
-                {t(
-                  `${videoUploadLimits.maxDurationSeconds}秒まで`,
-                  `Up to ${videoUploadLimits.maxDurationSeconds} seconds`,
-                )}
+                {tl`${videoUploadLimits.maxDurationSeconds}秒まで`}
               </p>
               <p className="text-center text-xs text-zinc-300">
-                {t(
-                  "無料ユーザは1日合計60秒まで、サブスク加入ユーザは1日合計180秒まで",
-                  "Free users: up to 60 total seconds/day. Subscribers: up to 180 total seconds/day.",
-                )}
+                {tl`無料ユーザは1日合計60秒まで、サブスク加入ユーザは1日合計180秒まで`}
               </p>
             </div>
           </>

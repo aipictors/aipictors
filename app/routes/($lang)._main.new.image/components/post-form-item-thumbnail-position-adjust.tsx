@@ -1,4 +1,4 @@
-import { useTranslation } from "~/hooks/use-translation"
+import { useLingui } from "@lingui/react/macro"
 import { ThumbnailPositionAdjustDialog } from "~/routes/($lang)._main.new.image/components/thumbnail-position-adjust-dialog"
 
 type Props = {
@@ -14,7 +14,7 @@ type Props = {
  * サムネイル位置調整フォーム
  */
 export function PostFormItemThumbnailPositionAdjust(props: Props) {
-  const t = useTranslation()
+  const { t } = useLingui()
 
   return (
     <>
@@ -39,9 +39,7 @@ export function PostFormItemThumbnailPositionAdjust(props: Props) {
                 className={props.isThumbnailLandscape ? "h-16" : "w-16"}
               />
             </div>
-            <p className="text-white">
-              {t("サムネイルを調整", "Adjust thumbnail")}
-            </p>
+            <p className="text-white">{t`サムネイルを調整`}</p>
           </div>
         </div>
       </ThumbnailPositionAdjustDialog>

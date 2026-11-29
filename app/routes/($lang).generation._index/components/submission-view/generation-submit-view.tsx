@@ -1,3 +1,4 @@
+import { useLingui } from "@lingui/react/macro"
 import {
   useApolloClient,
   useMutation,
@@ -145,6 +146,7 @@ export function GenerationSubmissionView(props: Props) {
   const apolloClient = useApolloClient()
 
   const t = useTranslation()
+  const { t: tl } = useLingui()
 
   const { coinSummary, loadCoinSummary } = useGenerationCoinSummary({
     isLoggedIn: authContext.isLoggedIn,
@@ -496,10 +498,7 @@ export function GenerationSubmissionView(props: Props) {
         details: { requestCoinCost, remaining: geminiAllowance?.remaining },
       })
       toast(
-        t(
-          "今週の Gemini の枠を使い切りました。設定でプレミアムコインを生成に使わないようにしているため、毎週月曜 0 時に枠が戻るまで Gemini では作れません（ほかのモデルは今まで通り使えます）。",
-          "You have used this week's Gemini allowance. Premium coins are turned off for generation in your settings, so Gemini is unavailable until the allowance resets on Monday 0:00 (JST). Other models work as usual.",
-        ),
+        tl`今週の Gemini の枠を使い切りました。設定でプレミアムコインを生成に使わないようにしているため、毎週月曜 0 時に枠が戻るまで Gemini では作れません（ほかのモデルは今まで通り使えます）。`,
       )
       return
     }

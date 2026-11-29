@@ -1,3 +1,4 @@
+import { useLingui } from "@lingui/react/macro"
 import { useMutation } from "@apollo/client/index"
 import { graphql } from "gql.tada"
 import { Hash, Loader2Icon, Settings } from "lucide-react"
@@ -11,7 +12,6 @@ import {
   CollapsibleContent,
   CollapsibleTrigger,
 } from "~/components/ui/collapsible"
-import { useTranslation } from "~/hooks/use-translation"
 import {
   MAX_POST_TAGS,
   pickGeneratedTagsOnly,
@@ -65,7 +65,7 @@ const GenerateImageContentMutation = graphql(
  * タグ入力
  */
 export function PostFormItemTags(props: Props) {
-  const t = useTranslation()
+  const { t } = useLingui()
   const whiteListTags = props.whiteListTags
   const [isGenerating, setIsGenerating] = useState(false)
   const [contentType, setContentType] = useState<
@@ -158,22 +158,19 @@ export function PostFormItemTags(props: Props) {
 
   const handleTagGenerate = async () => {
     if (!props.imageBase64) {
-      toast(t("画像を選択してください", "Please select an image"))
+      toast(t`画像を選択してください`)
       return
     }
 
     if (!props.token) {
-      toast(t("ログインが必要です", "Login required"))
+      toast(t`ログインが必要です`)
       return
     }
 
     // 利用制限チェック
     if (!canUseAiGeneration()) {
       toast(
-        t(
-          "1日の利用回数上限（50回）に達しました。明日以降にお試しください。",
-          "Daily usage limit (50 times) reached. Please try again tomorrow.",
-        ),
+        t`1日の利用回数上限（50回）に達しました。明日以降にお試しください。`,
       )
       return
     }
@@ -184,10 +181,7 @@ export function PostFormItemTags(props: Props) {
       // 利用回数を消費
       if (!consumeAiGenerationUsage()) {
         toast(
-          t(
-            "1日の利用回数上限（50回）に達しました。明日以降にお試しください。",
-            "Daily usage limit (50 times) reached. Please try again tomorrow.",
-          ),
+          t`1日の利用回数上限（50回）に達しました。明日以降にお試しください。`,
         )
         return
       }
@@ -210,13 +204,13 @@ export function PostFormItemTags(props: Props) {
       if (data && props.onTagsGenerated) {
         // タグ横のボタンではタグだけを反映する
         props.onTagsGenerated(pickGeneratedTagsOnly(data))
-        toast(t("タグを自動生成しました", "Tags generated successfully"))
+        toast(t`タグを自動生成しました`)
       } else {
         throw new Error("No data returned from generation")
       }
     } catch (error) {
       console.error("Failed to generate tags:", error)
-      toast(t("タグの自動生成に失敗しました", "Failed to generate tags"))
+      toast(t`タグの自動生成に失敗しました`)
     } finally {
       setIsGenerating(false)
     }
@@ -228,10 +222,7 @@ export function PostFormItemTags(props: Props) {
         {/* ヘッダー部分：タグタイトルとタグ自動生成ボタン */}
         <div className="flex flex-wrap items-center gap-2">
           <p className="font-bold text-sm">
-            {t(
-              `タグ (${props.tags.length}/${MAX_POST_TAGS})`,
-              `Tags (${props.tags.length}/${MAX_POST_TAGS})`,
-            )}
+            {t`タグ (${props.tags.length}/${MAX_POST_TAGS})`}
           </p>
           <div className="flex flex-wrap items-center gap-2">
             <Collapsible open={isAdvancedOpen} onOpenChange={setIsAdvancedOpen}>
@@ -242,7 +233,7 @@ export function PostFormItemTags(props: Props) {
                   className="flex items-center gap-2"
                 >
                   <Settings className="h-4 w-4" />
-                  <span>{t("設定", "Settings")}</span>
+                  <span>{t`設定`}</span>
                 </Button>
               </CollapsibleTrigger>
               <CollapsibleContent className="absolute z-10 mt-2 rounded-lg border bg-card p-4 shadow-lg">
@@ -264,16 +255,12 @@ export function PostFormItemTags(props: Props) {
               ) : (
                 <Hash className="h-4 w-4" />
               )}
-              <span>
-                {isGenerating
-                  ? t("生成中...", "Generating...")
-                  : t("タグ自動生成", "Auto Generate Tags")}
-              </span>
+              <span>{isGenerating ? t`生成中...` : t`タグ自動生成`}</span>
             </Button>
           </div>
         </div>
         <TagInput
-          placeholder={t("タグを追加してください", "Add tags")}
+          placeholder={t`タグを追加してください`}
           tags={props.tags}
           maxTags={MAX_POST_TAGS}
           maxLength={160}
@@ -283,28 +270,22 @@ export function PostFormItemTags(props: Props) {
           setTags={() => {}}
           autocompleteOptions={formattedWhiteListTags}
           enableAutocomplete={true}
-          placeholderWhenFull={t(
-            `タグは${MAX_POST_TAGS}個までです`,
-            `Up to ${MAX_POST_TAGS} tags allowed`,
-          )}
+          placeholderWhenFull={t`タグは${MAX_POST_TAGS}個までです`}
         />
         {suggestions.recentlyUsedTags.length !== 0 && (
           <div className="space-y-2 pt-2">
             <p className="font-bold text-muted-foreground text-xs">
-              {t("最近使ったタグ", "Recently used tags")}
+              {t`最近使ったタグ`}
             </p>
             {renderSuggestedTags(suggestions.recentlyUsedTags)}
           </div>
         )}
         <div className="space-y-2 pt-2">
           <p className="font-bold text-muted-foreground text-xs">
-            {t("おすすめタグ", "Recommended tags")}
+            {t`おすすめタグ`}
           </p>
           <p className="text-muted-foreground text-xs">
-            {t(
-              "プロンプト付きの画像を読み込むとおすすめタグが更新されます(Dall-Eなどは非対応)",
-              "Recommended tags will be updated when an image with a prompt is loaded (not supported by Dall-E)",
-            )}
+            {t`プロンプト付きの画像を読み込むとおすすめタグが更新されます(Dall-Eなどは非対応)`}
           </p>
           {suggestions.recommendedTags.length !== 0 &&
             renderSuggestedTags(suggestions.recommendedTags)}

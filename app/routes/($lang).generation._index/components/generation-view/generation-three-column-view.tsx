@@ -1,3 +1,4 @@
+import { useLingui } from "@lingui/react/macro"
 import { ArrowLeftIcon, ChevronDownIcon } from "lucide-react"
 import { Suspense, useContext, useState } from "react"
 import { AppLoadingPage } from "~/components/app/app-loading-page"
@@ -7,7 +8,6 @@ import {
   PlanEndingNotice,
 } from "~/components/plus-member-notice"
 import { AuthContext } from "~/contexts/auth-context"
-import { useTranslation } from "~/hooks/use-translation"
 import { cn } from "~/lib/utils"
 import { GenerationAnnouncementBanner } from "~/routes/($lang).generation._index/components/generation-announcement-banner"
 import { GenerationCanvasIntro } from "~/routes/($lang).generation._index/components/generation-view/generation-canvas-intro"
@@ -58,7 +58,7 @@ const pageStates = [
  * PC の画像生成画面（左: メニュー / 中央: 生成結果・下部入力 / 右: 設定）
  */
 export function GenerationThreeColumnView(props: Props) {
-  const t = useTranslation()
+  const { t } = useLingui()
 
   const authContext = useContext(AuthContext)
 
@@ -82,18 +82,18 @@ export function GenerationThreeColumnView(props: Props) {
 
   const pageTitle =
     state === "HISTORY_LIST_FULL"
-      ? t("履歴", "History")
+      ? t`履歴`
       : state === "WORK_LIST_FULL"
-        ? t("作品検索", "Search posts")
+        ? t`作品検索`
         : state === "WORKS_FROM_MODEL"
-          ? t("作品検索", "Search posts")
+          ? t`作品検索`
           : state === "COMMUNICATION"
-            ? t("ご意見", "Feedback")
+            ? t`ご意見`
             : state === "LINKS"
-              ? t("アンケート", "Survey")
+              ? t`アンケート`
               : state === "LOGS"
-                ? t("ログ", "Logs")
-                : t("コイン履歴", "Coin history")
+                ? t`ログ`
+                : t`コイン履歴`
 
   const negativePreview = context.config.negativePromptText.trim()
 
@@ -108,11 +108,13 @@ export function GenerationThreeColumnView(props: Props) {
           className="flex h-10 w-full items-center gap-2 px-3 text-left text-sm"
         >
           <span className="shrink-0 font-medium">
-            {t("ネガティブプロンプト", "Negative prompt")}
+            {t`ネガティブプロンプト`}
           </span>
           {!isNegativeOpen && (
             <span className="min-w-0 flex-1 truncate font-mono text-muted-foreground text-xs">
-              {negativePreview === "" ? t("なし", "None") : negativePreview}
+              {negativePreview === ""
+                ? t({ message: `なし`, context: "None" })
+                : negativePreview}
             </span>
           )}
           <ChevronDownIcon
@@ -174,7 +176,7 @@ export function GenerationThreeColumnView(props: Props) {
                 <button
                   type="button"
                   onClick={() => actor.send({ type: "CLOSE" })}
-                  aria-label={t("画像生成に戻る", "Back to generation")}
+                  aria-label={t`画像生成に戻る`}
                   className="flex size-8 items-center justify-center rounded-lg text-muted-foreground hover:bg-muted hover:text-foreground"
                 >
                   <ArrowLeftIcon className="size-4" />

@@ -1,3 +1,4 @@
+import { useLingui } from "@lingui/react/macro"
 import {
   BookOpenIcon,
   CoinsIcon,
@@ -11,7 +12,6 @@ import {
   SparklesIcon,
 } from "lucide-react"
 import { useLocalStorage, useMediaQuery } from "usehooks-ts"
-import { useTranslation } from "~/hooks/use-translation"
 import { Link } from "~/lib/app/locale-router"
 import { cn } from "~/lib/utils"
 import { GenerationSidebarRecentHistory } from "~/routes/($lang).generation._index/components/generation-view/generation-sidebar-recent-history"
@@ -34,7 +34,7 @@ const toNavKey = (state: string): NavKey => {
  * 中身の切り替えは今までどおり状態（generation-config-machine）のイベントで行う
  */
 export function GenerationSideNav() {
-  const t = useTranslation()
+  const { t } = useLingui()
 
   const actor = GenerationConfigContext.useActorRef()
 
@@ -87,12 +87,16 @@ export function GenerationSideNav() {
   }
 
   const mainItems: { key: NavKey; label: string; icon: LucideIcon }[] = [
-    { key: "CREATE", label: t("画像生成", "Generate"), icon: SparklesIcon },
-    { key: "HISTORY", label: t("履歴", "History"), icon: ImagesIcon },
-    { key: "WORKS", label: t("作品検索", "Search posts"), icon: SearchIcon },
+    {
+      key: "CREATE",
+      label: t({ message: `画像生成`, context: "Generate" }),
+      icon: SparklesIcon,
+    },
+    { key: "HISTORY", label: t`履歴`, icon: ImagesIcon },
+    { key: "WORKS", label: t`作品検索`, icon: SearchIcon },
     {
       key: "COIN_HISTORY",
-      label: t("コイン履歴", "Coin history"),
+      label: t`コイン履歴`,
       icon: CoinsIcon,
     },
   ]
@@ -100,17 +104,17 @@ export function GenerationSideNav() {
   const linkItems: { to: string; label: string; icon: LucideIcon }[] = [
     {
       to: "/generation/plans",
-      label: t("プラン一覧", "Plans"),
+      label: t`プラン一覧`,
       icon: CrownIcon,
     },
     {
       to: "/generation/about",
-      label: t("生成機能について", "About"),
+      label: t({ message: `生成機能について`, context: "About" }),
       icon: BookOpenIcon,
     },
     {
       to: "/generation/terms",
-      label: t("利用規約", "Terms"),
+      label: t({ message: `利用規約`, context: "Terms" }),
       icon: FileTextIcon,
     },
   ]
@@ -150,7 +154,7 @@ export function GenerationSideNav() {
 
   return (
     <nav
-      aria-label={t("画像生成のメニュー", "Generation menu")}
+      aria-label={t`画像生成のメニュー`}
       className={cn(
         "flex h-full shrink-0 flex-col border-r bg-background py-3 transition-[width]",
         isCollapsed ? "w-14 px-2" : "w-[224px] px-3",
@@ -183,16 +187,8 @@ export function GenerationSideNav() {
           <button
             type="button"
             onClick={() => setIsCollapsed(!isCollapsedSetting)}
-            aria-label={
-              isCollapsed
-                ? t("メニューを開く", "Expand menu")
-                : t("メニューをたたむ", "Collapse menu")
-            }
-            title={
-              isCollapsed
-                ? t("メニューを開く", "Expand menu")
-                : t("メニューをたたむ", "Collapse menu")
-            }
+            aria-label={isCollapsed ? t`メニューを開く` : t`メニューをたたむ`}
+            title={isCollapsed ? t`メニューを開く` : t`メニューをたたむ`}
             className={cn(itemClassName(false), "h-8")}
           >
             {isCollapsed ? (
@@ -201,9 +197,7 @@ export function GenerationSideNav() {
               <PanelLeftCloseIcon className="size-4 shrink-0" />
             )}
             {!isCollapsed && (
-              <span className="truncate text-xs">
-                {t("たたむ", "Collapse")}
-              </span>
+              <span className="truncate text-xs">{t`たたむ`}</span>
             )}
           </button>
         )}

@@ -1,5 +1,5 @@
+import { useLingui } from "@lingui/react/macro"
 import { Crown } from "lucide-react"
-import { useTranslation } from "~/hooks/use-translation"
 import { Link } from "~/lib/app/locale-router"
 import type { IntrospectionEnum } from "~/lib/introspection-enum"
 import { cn } from "~/lib/utils"
@@ -13,18 +13,18 @@ type Props = {
  * プランアップグレードを促すさりげないUIコンポーネント
  */
 export function PlanUpgradePrompt({ currentPlan, className }: Props) {
-  const t = useTranslation()
+  const { t } = useLingui()
 
   const getUpgradeMessage = (plan?: IntrospectionEnum<"PassType"> | null) => {
     switch (plan) {
       case "LITE":
-        return t("スタンダードで50ページまで", "Standard: up to 50 pages")
+        return t`スタンダードで50ページまで`
       case "STANDARD":
-        return t("プレミアムで100ページまで", "Premium: up to 100 pages")
+        return t`プレミアムで100ページまで`
       case "PREMIUM":
         return null // プレミアムプランは最上位なので表示しない
       default:
-        return t("ライトで30ページまで", "Lite: up to 30 pages")
+        return t`ライトで30ページまで`
     }
   }
 

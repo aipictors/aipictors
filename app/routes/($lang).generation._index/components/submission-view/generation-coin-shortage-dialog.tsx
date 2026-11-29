@@ -1,3 +1,4 @@
+import { useLingui } from "@lingui/react/macro"
 import { Check, Clock, Loader2, Sparkles } from "lucide-react"
 import { useEffect, useState } from "react"
 import { MemberLimitUpsell } from "~/components/plan-upsell/member-limit-upsell"
@@ -92,6 +93,7 @@ const toNextGrantText = () => {
  */
 export function GenerationCoinShortageDialog(props: Props) {
   const t = useTranslation()
+  const { t: tl } = useLingui()
 
   const [isCoinDialogOpen, setIsCoinDialogOpen] = useState(false)
 
@@ -150,51 +152,27 @@ export function GenerationCoinShortageDialog(props: Props) {
           <DialogHeader className="pr-6">
             <DialogTitle className="text-balance leading-snug">
               {isFree && props.affordableImages === 0
-                ? t(
-                    "今日の無料分を使い切りました",
-                    "That's your 10 free images for today",
-                  )
+                ? tl`今日の無料分を使い切りました`
                 : !isFree && props.affordableImages === 0 && memberDaily
-                  ? t(
-                      `今日の${memberDaily}枚を使い切りました`,
-                      `You've used today's ${memberDaily} images`,
-                    )
-                  : t("コインが足りません", "Not enough coins")}
+                  ? tl`今日の${memberDaily}枚を使い切りました`
+                  : tl`コインが足りません`}
             </DialogTitle>
             <DialogDescription>
               {isDayPassOffer
-                ? t(
-                    "カード登録なしで、今日だけライトプランを無料で試せます。",
-                    "Try the Lite plan free for today — no card needed.",
-                  )
+                ? tl`カード登録なしで、今日だけライトプランを無料で試せます。`
                 : isFree
                   ? props.isExistedPreviousPass
-                    ? t(
-                        "おかえりなさい！今なら初月半額でプランに戻れます。1回4枚・1日最大200枚まで作れます。",
-                        "Welcome back! Your first month is half price again — 4 images per click, up to 200 a day.",
-                      )
-                    : t(
-                        "無料は1日10枚までです。プランなら、このまま続けて作れます。",
-                        "Free covers 10 images a day. A plan lets you keep going right now.",
-                      )
+                    ? tl`おかえりなさい！今なら初月半額でプランに戻れます。1回4枚・1日最大200枚まで作れます。`
+                    : tl`無料は1日10枚までです。プランなら、このまま続けて作れます。`
                   : props.passType === "PREMIUM"
-                    ? t(
-                        "今日もっと作りたい日は、コインを足して続けられます。",
-                        "Want to keep going today? Top up with coins.",
-                      )
-                    : t(
-                        "上のプランにすると、毎日のコインが増えます。コインを買って続けることもできます。",
-                        "A higher plan gives you more coins every day. You can also buy coins to keep going.",
-                      )}
+                    ? tl`今日もっと作りたい日は、コインを足して続けられます。`
+                    : tl`上のプランにすると、毎日のコインが増えます。コインを買って続けることもできます。`}
             </DialogDescription>
           </DialogHeader>
 
           {props.affordableImages > 0 && (
             <p className="rounded-lg bg-muted p-2 text-sm">
-              {t(
-                `今のコインで、あと${props.affordableImages}枚作れます。同時生成枚数を${props.affordableImages}枚以下にしてください。`,
-                `You still have coins for ${props.affordableImages} more. Lower the number of images per click to ${props.affordableImages} or fewer.`,
-              )}
+              {tl`今のコインで、あと${props.affordableImages}枚作れます。同時生成枚数を${props.affordableImages}枚以下にしてください。`}
             </p>
           )}
 
@@ -229,16 +207,10 @@ export function GenerationCoinShortageDialog(props: Props) {
                   <Loader2 className="size-3.5 animate-spin" />
                 )}
                 {isTrial
-                  ? t(
-                      `ずっと使うなら：ライト ${TRIAL_DAYS}日間無料`,
-                      `Keep it: Lite, ${TRIAL_DAYS} days free`,
-                    )
+                  ? tl`ずっと使うなら：ライト ${TRIAL_DAYS}日間無料`
                   : isHalf
-                    ? t(
-                        `ずっと使うなら：ライト 初月${LITE.firstMonth}`,
-                        `Keep it: Lite, ${LITE.firstMonth} first month`,
-                      )
-                    : t("ずっと使うなら：ライトプラン", "Keep it: Lite plan")}
+                    ? tl`ずっと使うなら：ライト 初月${LITE.firstMonth}`
+                    : tl`ずっと使うなら：ライトプラン`}
               </button>
             </div>
           )}
@@ -250,13 +222,11 @@ export function GenerationCoinShortageDialog(props: Props) {
                 {/* /plus のプランのカードと同じ並び（印 → 初月の金額 → 2 か月目からの金額） */}
                 <div className="flex items-center justify-between gap-2">
                   <p className="font-bold leading-tight">
-                    {t("ライトプラン", "Lite plan")}
+                    {tl({ message: `ライトプラン`, context: "Lite plan" })}
                   </p>
                   {(isTrial || isHalf) && (
                     <span className="inline-block whitespace-nowrap rounded-md bg-fuchsia-600 px-1.5 py-0.5 font-bold text-white text-xs">
-                      {isTrial
-                        ? t("無料お試し", "Free trial")
-                        : t("初月半額", "50% off first month")}
+                      {isTrial ? tl`無料お試し` : tl`初月半額`}
                     </span>
                   )}
                 </div>
@@ -269,7 +239,7 @@ export function GenerationCoinShortageDialog(props: Props) {
                     )}
                   >
                     {isTrial
-                      ? t(`${TRIAL_DAYS}日間無料`, `${TRIAL_DAYS} days free`)
+                      ? tl`${TRIAL_DAYS}日間無料`
                       : isHalf
                         ? LITE.firstMonth
                         : LITE.price}
@@ -295,11 +265,11 @@ export function GenerationCoinShortageDialog(props: Props) {
                 </p>
                 <ul className="mt-3 grid grid-cols-2 gap-x-3 gap-y-1.5 text-xs">
                   {[
-                    t("1回で4枚まとめて", "4 images per click"),
-                    t(`1日${LITE.perDay}枚まで`, `${LITE.perDay} images a day`),
-                    t("無料より先に生成", "Ahead of free users"),
-                    t("広告なし", "No ads"),
-                    t("画像から生成", "Image-to-image"),
+                    tl`1回で4枚まとめて`,
+                    tl`1日${LITE.perDay}枚まで`,
+                    tl`無料より先に生成`,
+                    tl`広告なし`,
+                    tl`画像から生成`,
                   ].map((text) => (
                     <li key={text} className="flex items-start gap-1.5">
                       <Check className="mt-0.5 size-3.5 shrink-0 text-violet-500" />
@@ -323,36 +293,36 @@ export function GenerationCoinShortageDialog(props: Props) {
                   {checkout.isLoadingFor("LITE") ? (
                     <>
                       <Loader2 className="size-4 animate-spin" />
-                      {t("決済画面へ移動中…", "Opening checkout…")}
+                      {tl`決済画面へ移動中…`}
                     </>
                   ) : isTrial ? (
-                    t(
-                      `${TRIAL_DAYS}日間無料で続ける`,
-                      `Keep creating — ${TRIAL_DAYS} days free`,
-                    )
+                    tl({
+                      message: `${TRIAL_DAYS}日間無料で続ける`,
+                      context: "Keep creating — {TRIAL_DAYS} days free",
+                    })
                   ) : isHalf ? (
-                    t(
-                      `初月${LITE.firstMonth}で続ける`,
-                      `Keep creating for ${LITE.firstMonth}`,
-                    )
+                    tl`初月${LITE.firstMonth}で続ける`
                   ) : (
-                    t("ライトで続ける", "Keep creating with Lite")
+                    tl({
+                      message: `ライトで続ける`,
+                      context: "Keep creating with Lite",
+                    })
                   )}
                 </Button>
                 {isTrial ? (
                   <TrialTerms className="mt-2" />
                 ) : (
                   <p className="mt-2 text-center text-[11px] text-muted-foreground">
-                    {t(
-                      "いつでも解約できます",
-                      "Cancel anytime · charged in JPY",
-                    )}
+                    {tl({
+                      message: `いつでも解約できます`,
+                      context: "Cancel anytime · charged in JPY",
+                    })}
                   </p>
                 )}
               </div>
               <div>
                 <p className="mb-1.5 text-muted-foreground text-xs">
-                  {t("もっと作りたい方に", "Need more?")}
+                  {tl`もっと作りたい方に`}
                 </p>
                 <div className="grid grid-cols-2 gap-2">
                   {PLANS.filter((plan) => plan.type !== "LITE").map((plan) => (
@@ -376,22 +346,16 @@ export function GenerationCoinShortageDialog(props: Props) {
                         )}
                       </span>
                       <span className="mt-0.5 block text-muted-foreground text-xs">
-                        {t(
-                          `1日${plan.perDay}枚・優先生成`,
-                          `${plan.perDay} a day · priority`,
-                        )}
+                        {tl`1日${plan.perDay}枚・優先生成`}
                       </span>
                       <span className="mt-1.5 block font-bold text-fuchsia-600 text-sm dark:text-fuchsia-300">
                         {plan.firstMonth}
                         <span className="ml-1 font-normal text-[11px] text-muted-foreground">
-                          {t("初月", "first month")}
+                          {tl`初月`}
                         </span>
                       </span>
                       <span className="block text-[11px] text-muted-foreground">
-                        {t(
-                          `2か月目から${plan.price}/月`,
-                          `then ${plan.price}/mo`,
-                        )}
+                        {tl`2か月目から${plan.price}/月`}
                       </span>
                     </button>
                   ))}
@@ -418,10 +382,7 @@ export function GenerationCoinShortageDialog(props: Props) {
                   className="inline-flex min-h-9 items-center gap-1 text-muted-foreground underline-offset-4 hover:text-foreground hover:underline"
                 >
                   <Sparkles className="size-3.5" />
-                  {t(
-                    "プランを比べる（年払いは2か月分おトク）",
-                    "Compare plans (yearly saves 2 months)",
-                  )}
+                  {tl`プランを比べる（年払いは2か月分おトク）`}
                 </Link>
               )}
               <button
@@ -434,10 +395,7 @@ export function GenerationCoinShortageDialog(props: Props) {
                 className="min-h-9 text-muted-foreground underline-offset-4 hover:text-foreground hover:underline"
               >
                 {isCoinCampaignActive()
-                  ? t(
-                      `コインだけ買う（80円〜・いま${Math.round(COIN_CAMPAIGN.rate * 100)}%増量）`,
-                      `Just buy coins (from ¥80, ${Math.round(COIN_CAMPAIGN.rate * 100)}% extra now)`,
-                    )
+                  ? tl`コインだけ買う（80円〜・いま${Math.round(COIN_CAMPAIGN.rate * 100)}%増量）`
                   : t(
                       "コインだけ買う（100コイン80円〜）",
                       `Just buy coins (from ¥80, ${toApproxUsdText(80)})`,
@@ -447,14 +405,8 @@ export function GenerationCoinShortageDialog(props: Props) {
             <p className="flex items-center justify-center gap-1 text-muted-foreground text-xs">
               <Clock className="size-3" />
               {isFree
-                ? t(
-                    `無料のままなら、あと${next.hours}時間${next.minutes}分で100コイン（10枚分）が届きます`,
-                    `Or wait: your next 100 free coins arrive in ${next.hours}h ${next.minutes}m`,
-                  )
-                : t(
-                    `あと${next.hours}時間${next.minutes}分で、毎日のコインが届きます`,
-                    `Your next daily coins arrive in ${next.hours}h ${next.minutes}m`,
-                  )}
+                ? tl`無料のままなら、あと${next.hours}時間${next.minutes}分で100コイン（10枚分）が届きます`
+                : tl`あと${next.hours}時間${next.minutes}分で、毎日のコインが届きます`}
             </p>
           </div>
         </DialogContent>

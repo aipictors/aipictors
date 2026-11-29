@@ -1,9 +1,9 @@
+import { useLingui } from "@lingui/react/macro"
 import { ArrowUpIcon, Loader2Icon } from "lucide-react"
 import { useCallback, useRef, useState } from "react"
 import { GradientBlueButton } from "~/components/button/gradient-blue-button"
 import { CoinIcon } from "~/components/coin-icon"
 import { Skeleton } from "~/components/ui/skeleton"
-import { useTranslation } from "~/hooks/use-translation"
 import { cn } from "~/lib/utils"
 
 const formatCoinAmount = (value: number) => {
@@ -29,7 +29,7 @@ type Props = {
 const CLICK_COOLDOWN_MS = 600
 
 export function GenerationSubmitButton(props: Props) {
-  const t = useTranslation()
+  const { t } = useLingui()
 
   const [isSending, setIsSending] = useState(false)
 
@@ -74,9 +74,7 @@ export function GenerationSubmitButton(props: Props) {
             <>
               <Loader2Icon className="size-4 shrink-0 animate-spin" />
               {!props.compact && (
-                <span className="text-sm md:text-base">
-                  {t("送信中…", "Sending…")}
-                </span>
+                <span className="text-sm md:text-base">{t`送信中…`}</span>
               )}
             </>
           ) : props.compact ? (

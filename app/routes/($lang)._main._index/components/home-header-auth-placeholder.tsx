@@ -1,5 +1,5 @@
+import { useLingui } from "@lingui/react/macro"
 import { BellIcon } from "lucide-react"
-import { useTranslation } from "~/hooks/use-translation"
 import { Link } from "~/lib/app/locale-router"
 
 /**
@@ -17,7 +17,7 @@ export function HomeHeaderAvatarPlaceholder() {
  * ログイン中ならお知らせとアイコン、そうでなければログインボタンを、確認を待たずに出す
  */
 export function HomeHeaderAuthPlaceholder() {
-  const t = useTranslation()
+  const { t } = useLingui()
 
   return (
     <>
@@ -34,7 +34,7 @@ export function HomeHeaderAuthPlaceholder() {
           to="/login"
           className="inline-flex h-10 items-center justify-center whitespace-nowrap rounded-md bg-primary px-4 font-medium text-primary-foreground text-sm"
         >
-          {t("ログイン", "Login")}
+          {t({ message: `ログイン`, context: "Login" })}
         </Link>
       </div>
     </>

@@ -1,3 +1,4 @@
+import { useLingui } from "@lingui/react/macro"
 import { CrownIcon, FileTextIcon, RotateCcwIcon } from "lucide-react"
 import { useTranslation } from "~/hooks/use-translation"
 import { Link } from "~/lib/app/locale-router"
@@ -17,6 +18,7 @@ export function GenerationInfoOnlyCard(props: {
   isCompact: boolean
 }) {
   const t = useTranslation()
+  const { t: tl } = useLingui()
   const apply = useApplyGenerationInfo()
   const entry = toGenerationInfoEntry(props.task)
   const date = props.task.completedAt
@@ -35,7 +37,7 @@ export function GenerationInfoOnlyCard(props: {
     >
       <p className="flex items-center gap-1 font-semibold text-[10px] text-muted-foreground">
         <FileTextIcon className="size-3 shrink-0" />
-        <span className="truncate">{t("生成情報のみ", "Info only")}</span>
+        <span className="truncate">{tl`生成情報のみ`}</span>
         {date && <span className="ml-auto shrink-0 font-normal">{date}</span>}
       </p>
       {!props.isCompact && entry?.model.name && (
@@ -47,33 +49,30 @@ export function GenerationInfoOnlyCard(props: {
           props.isCompact ? "line-clamp-2" : "line-clamp-4",
         )}
       >
-        {entry?.prompt || t("（プロンプトなし）", "(no prompt)")}
+        {entry?.prompt || tl`（プロンプトなし）`}
       </p>
       <div className="flex items-center gap-1">
         {entry && (
           <button
             type="button"
             onClick={() => apply(entry)}
-            title={t("この設定を生成画面に戻す", "Use these settings")}
+            title={tl`この設定を生成画面に戻す`}
             className="flex min-w-0 items-center gap-1 rounded-full bg-background px-2 py-1 font-medium text-[10px] shadow-sm transition-colors hover:bg-muted active:scale-95"
           >
             <RotateCcwIcon className="size-3 shrink-0" />
             {!props.isCompact && (
-              <span className="truncate">{t("設定を復元", "Reuse")}</span>
+              <span className="truncate">{tl`設定を復元`}</span>
             )}
           </button>
         )}
         <Link
           to="/plus"
           onClick={() => trackGrowthEvent("retention_click", "info_only")}
-          title={t(
-            "プランに入ると画像を長く保存できます",
-            "A plan keeps your images longer",
-          )}
+          title={tl`プランに入ると画像を長く保存できます`}
           className="ml-auto flex shrink-0 items-center gap-0.5 rounded-full px-1.5 py-1 font-medium text-[10px] text-amber-600 hover:underline dark:text-amber-400"
         >
           <CrownIcon className="size-3" />
-          {!props.isCompact && t("長く保存", "Keep longer")}
+          {!props.isCompact && tl`長く保存`}
         </Link>
       </div>
     </div>

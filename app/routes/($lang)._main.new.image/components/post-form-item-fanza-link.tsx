@@ -1,6 +1,6 @@
+import { useLingui } from "@lingui/react/macro"
 import { Card, CardContent } from "~/components/ui/card"
 import { Input } from "~/components/ui/input"
-import { useTranslation } from "~/hooks/use-translation"
 
 type Props = {
   url: string | null | undefined
@@ -13,7 +13,7 @@ type Props = {
  * 全年齢の作品には出さないので、年齢制限が R18 のときだけ入力欄を出す
  */
 export function PostFormItemFanzaLink(props: Props) {
-  const t = useTranslation()
+  const { t } = useLingui()
 
   if (props.rating !== "R18" && props.rating !== "R18G") {
     return null
@@ -22,14 +22,9 @@ export function PostFormItemFanzaLink(props: Props) {
   return (
     <Card>
       <CardContent className="space-y-2 p-4">
-        <p className="font-bold text-sm">
-          {t("FANZA で販売中", "On sale at FANZA")}
-        </p>
+        <p className="font-bold text-sm">{t`FANZA で販売中`}</p>
         <p className="text-muted-foreground text-xs">
-          {t(
-            "この作品を FANZA で販売していれば、販売ページの URL を入れると作品のページにボタンを出します",
-            "If you sell this work on FANZA, enter the product page URL to show a button on the work page",
-          )}
+          {t`この作品を FANZA で販売していれば、販売ページの URL を入れると作品のページにボタンを出します`}
         </p>
         <Input
           onChange={(event) => {

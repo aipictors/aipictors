@@ -1,3 +1,4 @@
+import { useLingui } from "@lingui/react/macro"
 import { useEffect, useState } from "react"
 import {
   Popover,
@@ -52,6 +53,7 @@ const dotClassNames: Record<Level, string> = {
  */
 export function GenerationServerStatusBadge(props: { className?: string }) {
   const t = useTranslation()
+  const { t: tl } = useLingui()
 
   const [status, setStatus] = useState<ServerStatus | null>(lastStatus)
 
@@ -89,11 +91,11 @@ export function GenerationServerStatusBadge(props: { className?: string }) {
   const level = toLevel(status)
 
   const label = {
-    stopped: t("生成停止中", "Generation stopped"),
-    partial: t("一部停止中", "Partly down"),
-    busy: t("混雑", "Busy"),
-    normal: t("やや混雑", "Moderate"),
-    free: t("空いています", "Not busy"),
+    stopped: tl`生成停止中`,
+    partial: tl`一部停止中`,
+    busy: tl`混雑`,
+    normal: tl`やや混雑`,
+    free: tl`空いています`,
   }[level]
 
   const checkedTime = new Date(status.checkedAt).toLocaleTimeString("ja-JP", {
@@ -111,7 +113,7 @@ export function GenerationServerStatusBadge(props: { className?: string }) {
             "flex shrink-0 items-center gap-1.5 rounded-full border border-border/60 bg-background/95 px-3 py-2 font-medium text-[11px] text-foreground/80 leading-none shadow-sm",
             props.className,
           )}
-          aria-label={t("生成サーバーの状況", "Generation server status")}
+          aria-label={tl`生成サーバーの状況`}
         >
           <span
             className={cn("size-2 shrink-0 rounded-full", dotClassNames[level])}
@@ -120,22 +122,16 @@ export function GenerationServerStatusBadge(props: { className?: string }) {
         </button>
       </PopoverTrigger>
       <PopoverContent className="w-72 space-y-2 text-sm">
-        <p className="font-semibold">
-          {t("生成サーバーの状況", "Generation server status")}
-        </p>
+        <p className="font-semibold">{tl`生成サーバーの状況`}</p>
         <dl className="grid grid-cols-[auto_1fr] gap-x-3 gap-y-1">
-          <dt className="text-muted-foreground">
-            {t("稼働中のサーバー", "Servers running")}
-          </dt>
+          <dt className="text-muted-foreground">{tl`稼働中のサーバー`}</dt>
           <dd>
             {status.working} / {status.total}
             {t("台", "")}
           </dd>
           {status.normalWaiting !== null && (
             <>
-              <dt className="text-muted-foreground">
-                {t("順番待ち（通常）", "Waiting (normal)")}
-              </dt>
+              <dt className="text-muted-foreground">{tl`順番待ち（通常）`}</dt>
               <dd>
                 {status.normalWaiting}
                 {t("件", "")}
@@ -144,9 +140,7 @@ export function GenerationServerStatusBadge(props: { className?: string }) {
           )}
           {status.priorityWaiting !== null && (
             <>
-              <dt className="text-muted-foreground">
-                {t("順番待ち（優先）", "Waiting (priority)")}
-              </dt>
+              <dt className="text-muted-foreground">{tl`順番待ち（優先）`}</dt>
               <dd>
                 {status.priorityWaiting}
                 {t("件", "")}
@@ -156,17 +150,11 @@ export function GenerationServerStatusBadge(props: { className?: string }) {
         </dl>
         {status.working < status.total && (
           <p className="text-muted-foreground text-xs leading-5">
-            {t(
-              "一部のサーバーが再起動中か調整中のため、いつもより時間がかかることがあります。",
-              "Some servers are restarting or under maintenance, so generation may take longer than usual.",
-            )}
+            {tl`一部のサーバーが再起動中か調整中のため、いつもより時間がかかることがあります。`}
           </p>
         )}
         <p className="text-muted-foreground text-xs">
-          {t(
-            `${checkedTime} 時点・30秒ごとに更新`,
-            `As of ${checkedTime}, updated every 30s`,
-          )}
+          {tl`${checkedTime} 時点・30秒ごとに更新`}
         </p>
       </PopoverContent>
     </Popover>

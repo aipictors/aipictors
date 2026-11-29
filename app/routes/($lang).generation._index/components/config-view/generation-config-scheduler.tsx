@@ -1,3 +1,4 @@
+import { useLingui } from "@lingui/react/macro"
 import {
   Select,
   SelectContent,
@@ -25,6 +26,7 @@ const AUTO = "auto"
  */
 export function GenerationConfigScheduler(props: Props) {
   const t = useTranslation()
+  const { t: tl } = useLingui()
 
   const selected =
     GENERATION_SCHEDULER_OPTIONS.find(
@@ -34,11 +36,8 @@ export function GenerationConfigScheduler(props: Props) {
   return (
     <div className="flex flex-col gap-y-2">
       <GenerationConfigFieldLabel
-        label={t("Schedule type（ノイズの減らし方）", "Schedule type")}
-        hint={t(
-          "仕上がりの質感が少し変わります。ふつうは「自動」のままで大丈夫です。",
-          'Slightly changes the finish. "Automatic" is fine in most cases.',
-        )}
+        label={tl`Schedule type（ノイズの減らし方）`}
+        hint={tl`仕上がりの質感が少し変わります。ふつうは「自動」のままで大丈夫です。`}
       />
       <Select
         value={props.value ?? AUTO}

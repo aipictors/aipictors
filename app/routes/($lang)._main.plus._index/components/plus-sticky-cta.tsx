@@ -1,3 +1,4 @@
+import { useLingui } from "@lingui/react/macro"
 import { Loader2Icon } from "lucide-react"
 import { useEffect, useState } from "react"
 import { LoginDialogButton } from "~/components/login-dialog-button"
@@ -37,6 +38,7 @@ const PLANS: PaidPlan[] = ["LITE", "STANDARD", "PREMIUM"]
  */
 export function PlusStickyCta(props: Props) {
   const t = useTranslation()
+  const { t: tl } = useLingui()
   const liteOffer = useLiteOffer()
   // お試しの対象の人には、最初からライト（7 日間無料）を選んでおく。それ以外はおすすめのスタンダード
   const [selectedPlan, setPlan] = useState<PaidPlan | null>(null)
@@ -101,7 +103,7 @@ export function PlusStickyCta(props: Props) {
       <div className="flex items-center gap-2">
         <div
           role="radiogroup"
-          aria-label={t("プラン", "Plan")}
+          aria-label={tl`プラン`}
           className="flex min-w-0 flex-1 rounded-xl border bg-muted/60 p-0.5"
         >
           {PLANS.map((key) => {
@@ -142,9 +144,7 @@ export function PlusStickyCta(props: Props) {
                 tabIndex={isScrolled ? 0 : -1}
                 onClick={() => props.onLoginClick(plan)}
               >
-                {isTrialOffer
-                  ? t("無料で試す", "Try free")
-                  : t("登録する", "Subscribe")}
+                {isTrialOffer ? tl`無料で試す` : tl`登録する`}
               </Button>
             }
           />
@@ -158,9 +158,9 @@ export function PlusStickyCta(props: Props) {
             {props.isLoading ? (
               <Loader2Icon className="size-4 animate-spin" />
             ) : isTrialOffer ? (
-              t("無料で試す", "Try free")
+              tl`無料で試す`
             ) : (
-              t("登録する", "Subscribe")
+              tl`登録する`
             )}
           </Button>
         )}

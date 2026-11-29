@@ -1,3 +1,4 @@
+import { useLingui } from "@lingui/react/macro"
 import { gql, useLazyQuery } from "@apollo/client/index"
 import { useLocation, useNavigation } from "@remix-run/react"
 import {
@@ -46,6 +47,7 @@ export function HomeRouteList({ title: propTitle, onClickMenuItem }: Props) {
   const navigation = useNavigation()
   const location = useLocation()
   const t = useTranslation()
+  const { t: tl } = useLingui()
   const { sidebarState, toggleSidebar, minimizeSidebar } = useSidebar()
   const [isExtraMenuOpen, setIsExtraMenuOpen] = useState(false)
   const plusStatus = usePlusStatus()
@@ -92,7 +94,7 @@ export function HomeRouteList({ title: propTitle, onClickMenuItem }: Props) {
         variant="ghost"
         size="icon"
         onClick={toggleSidebar}
-        aria-label={t("メニューの表示を切り替える", "Toggle menu")}
+        aria-label={tl`メニューの表示を切り替える`}
         aria-expanded={isExpanded}
         className="size-10 rounded-lg hover:bg-muted"
       >
@@ -198,8 +200,8 @@ export function HomeRouteList({ title: propTitle, onClickMenuItem }: Props) {
             <button
               type="button"
               onClick={minimizeSidebar}
-              aria-label={t("メニューを閉じる", "Close menu")}
-              title={t("メニューを閉じる", "Close menu")}
+              aria-label={tl`メニューを閉じる`}
+              title={tl`メニューを閉じる`}
               className={cn(
                 sidebarItemClassName(false),
                 "text-muted-foreground hover:bg-muted hover:text-foreground",
@@ -222,10 +224,7 @@ export function HomeRouteList({ title: propTitle, onClickMenuItem }: Props) {
                 >
                   <img
                     src="/apple/download.svg"
-                    alt={t(
-                      "App Store からダウンロード",
-                      "Download on the App Store",
-                    )}
+                    alt={tl`App Store からダウンロード`}
                     className="h-8 w-auto"
                     width={109}
                     height={40}
@@ -240,10 +239,7 @@ export function HomeRouteList({ title: propTitle, onClickMenuItem }: Props) {
                 >
                   <img
                     src="/google/download.png"
-                    alt={t(
-                      "Google Play で手に入れよう",
-                      "Get it on Google Play",
-                    )}
+                    alt={tl`Google Play で手に入れよう`}
                     className="h-10 w-auto"
                     width={646}
                     height={250}
@@ -262,13 +258,13 @@ export function HomeRouteList({ title: propTitle, onClickMenuItem }: Props) {
 
               <div className="flex flex-wrap gap-x-3 gap-y-1 text-muted-foreground text-xs">
                 <Link className="hover:text-foreground" to="/contact">
-                  {t("お問い合わせ", "Contact")}
+                  {tl`お問い合わせ`}
                 </Link>
                 <Link className="hover:text-foreground" to="/terms">
-                  {t("利用規約", "Terms")}
+                  {tl({ message: `利用規約`, context: "Terms" })}
                 </Link>
                 <Link className="hover:text-foreground" to="/privacy">
-                  {t("プライバシーポリシー", "Privacy Policy")}
+                  {tl`プライバシーポリシー`}
                 </Link>
               </div>
               <p className="text-muted-foreground text-xs">

@@ -1,3 +1,4 @@
+import { useLingui } from "@lingui/react/macro"
 import { Loader2 } from "lucide-react"
 import { Button } from "~/components/ui/button"
 import { usePrepaidPass } from "~/hooks/use-prepaid-pass"
@@ -21,6 +22,7 @@ const PASS_TYPES = ["LITE", "STANDARD", "PREMIUM"] as const
  */
 export function PrepaidPassPanel(props: Props) {
   const t = useTranslation()
+  const { t: tl } = useLingui()
 
   const prepaid = usePrepaidPass()
 
@@ -35,30 +37,15 @@ export function PrepaidPassPanel(props: Props) {
       <div>
         <p className="font-bold">
           {activePass
-            ? t(
-                `パスを延長する（今の期限: ${toDateText(activePass.periodEnd)}）`,
-                `Extend your pass (ends ${toDateText(activePass.periodEnd)})`,
-              )
+            ? tl`パスを延長する（今の期限: ${toDateText(activePass.periodEnd)}）`
             : paypay
-              ? t(
-                  "PayPayでも払えます（自動更新なしのパス）",
-                  "Prefer not to subscribe? Buy a one-time pass",
-                )
-              : t(
-                  "自動更新なしで買う（1か月・1年のパス）",
-                  "Prefer not to subscribe? Buy a one-time pass",
-                )}
+              ? tl`PayPayでも払えます（自動更新なしのパス）`
+              : tl`自動更新なしで買う（1か月・1年のパス）`}
         </p>
         <p className="text-muted-foreground text-xs leading-5">
           {paypay
-            ? t(
-                "PayPay・クレジットカードの1回払いで、1か月または1年プランを使えます。自動で更新されないので解約の手続きは要りません。期限が切れる前にもう一度買うと、期限が延びます。初月半額は対象外です。",
-                "Pay once for 1 month or 1 year of a plan. It never renews, so there's nothing to cancel — buy another before it ends to extend it. The first-month discount doesn't apply to passes.",
-              )
-            : t(
-                "クレジットカードの1回払いで、1か月または1年プランを使えます（PayPayは準備中です）。自動で更新されないので解約の手続きは要りません。期限が切れる前にもう一度買うと、期限が延びます。初月半額は対象外です。",
-                "Pay once for 1 month or 1 year of a plan. It never renews, so there's nothing to cancel — buy another before it ends to extend it. The first-month discount doesn't apply to passes.",
-              )}
+            ? tl`PayPay・クレジットカードの1回払いで、1か月または1年プランを使えます。自動で更新されないので解約の手続きは要りません。期限が切れる前にもう一度買うと、期限が延びます。初月半額は対象外です。`
+            : tl`クレジットカードの1回払いで、1か月または1年プランを使えます（PayPayは準備中です）。自動で更新されないので解約の手続きは要りません。期限が切れる前にもう一度買うと、期限が延びます。初月半額は対象外です。`}
         </p>
       </div>
       <div className="grid gap-2 sm:grid-cols-3">
@@ -82,11 +69,7 @@ export function PrepaidPassPanel(props: Props) {
                     void prepaid.startCheckout(type, interval)
                   }}
                 >
-                  <span>
-                    {interval === "year"
-                      ? t("1年", "1 year")
-                      : t("1か月", "1 month")}
-                  </span>
+                  <span>{interval === "year" ? tl`1年` : tl`1か月`}</span>
                   {prepaid.isLoadingFor(type, interval) ? (
                     <Loader2 className="size-3 animate-spin" />
                   ) : (

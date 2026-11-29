@@ -1,10 +1,10 @@
+import { useLingui } from "@lingui/react/macro"
 import { useState } from "react"
 import { ExpansionTransition } from "~/components/expansion-transition"
 import { Button } from "~/components/ui/button"
 import { Card, CardContent } from "~/components/ui/card"
 import { Input } from "~/components/ui/input"
 import { Textarea } from "~/components/ui/textarea"
-import { useTranslation } from "~/hooks/use-translation" // useTranslationをインポート
 import type { PNGInfo } from "~/utils/get-extract-info-from-png"
 
 type Props = {
@@ -16,7 +16,7 @@ type Props = {
  * 生成パラメータ入力
  */
 export function PostFormItemGenerationParams(props: Props) {
-  const t = useTranslation() // 翻訳フックの使用
+  const { t } = useLingui() // 翻訳フックの使用
 
   const handleChange = (field: keyof PNGInfo["params"], value: string) => {
     if (!props.pngInfo) return
@@ -49,24 +49,27 @@ export function PostFormItemGenerationParams(props: Props) {
         <ExpansionTransition
           triggerChildren={
             <Button variant={"secondary"} className="w-full">
-              {t("生成情報", "Generation Info")}
-              {isExpanded ? t("を閉じる", "Close") : t("を開く", "Expand")}
+              {t`生成情報`}
+              {isExpanded ? t`を閉じる` : t`を開く`}
             </Button>
           }
           onExpandChange={setIsExpanded}
         >
           <div className="flex flex-col space-y-4">
-            <p className="text-xs">{t("プロンプト", "Prompt")}</p>
+            <p className="text-xs">{t`プロンプト`}</p>
             <Textarea
               onChange={(event) => handleChange("prompt", event.target.value)}
               maxLength={10000}
               value={props.pngInfo?.params?.prompt ?? ""}
-              placeholder={t("Prompts", "Prompts")}
+              placeholder={t`Prompts`}
               className="max-h-24 w-full overflow-y-auto"
             />
             {/* ネガティブプロンプト */}
             <p className="text-xs">
-              {t("ネガティブプロンプト", "Negative Prompt")}
+              {t({
+                message: `ネガティブプロンプト`,
+                context: "Negative Prompt",
+              })}
             </p>
             <Textarea
               onChange={(event) =>
@@ -74,11 +77,11 @@ export function PostFormItemGenerationParams(props: Props) {
               }
               value={props.pngInfo?.params?.negativePrompt ?? ""}
               maxLength={10000}
-              placeholder={t("Negative Prompts", "Negative Prompts")}
+              placeholder={t`Negative Prompts`}
               className="max-h-24 w-full overflow-y-auto"
             />
             {/* Seed, Steps, Scale */}
-            <p className="text-xs">{t("詳細", "Details")}</p>
+            <p className="text-xs">{t`詳細`}</p>
             <div className="flex flex-col space-y-4">
               <div className="flex space-x-2">
                 <Input
@@ -87,7 +90,7 @@ export function PostFormItemGenerationParams(props: Props) {
                   minLength={1}
                   maxLength={100}
                   type="text"
-                  placeholder={t("Seed", "Seed")}
+                  placeholder={t`Seed`}
                   className="w-full"
                 />
                 <Input
@@ -98,7 +101,7 @@ export function PostFormItemGenerationParams(props: Props) {
                   minLength={1}
                   maxLength={100}
                   type="text"
-                  placeholder={t("Steps", "Steps")}
+                  placeholder={t`Steps`}
                   className="w-full"
                 />
                 <Input
@@ -109,7 +112,7 @@ export function PostFormItemGenerationParams(props: Props) {
                   minLength={6}
                   maxLength={100}
                   type="text"
-                  placeholder={t("Scale", "Scale")}
+                  placeholder={t`Scale`}
                   className="w-full"
                 />
               </div>
@@ -122,7 +125,7 @@ export function PostFormItemGenerationParams(props: Props) {
                   minLength={1}
                   maxLength={100}
                   type="text"
-                  placeholder={t("Sampler", "Sampler")}
+                  placeholder={t`Sampler`}
                   className="w-full"
                 />
                 <Input
@@ -133,7 +136,7 @@ export function PostFormItemGenerationParams(props: Props) {
                   minLength={1}
                   maxLength={100}
                   type="text"
-                  placeholder={t("Strength", "Strength")}
+                  placeholder={t`Strength`}
                   className="w-full"
                 />
                 <Input
@@ -144,7 +147,7 @@ export function PostFormItemGenerationParams(props: Props) {
                   minLength={1}
                   maxLength={100}
                   type="text"
-                  placeholder={t("Noise", "Noise")}
+                  placeholder={t`Noise`}
                   className="w-full"
                 />
               </div>
@@ -157,7 +160,7 @@ export function PostFormItemGenerationParams(props: Props) {
                   minLength={1}
                   maxLength={100}
                   type="text"
-                  placeholder={t("Model", "Model")}
+                  placeholder={t`Model`}
                   className="w-full"
                 />
                 <Input
@@ -168,7 +171,7 @@ export function PostFormItemGenerationParams(props: Props) {
                   minLength={1}
                   maxLength={100}
                   type="text"
-                  placeholder={t("Model Hash", "Model Hash")}
+                  placeholder={t`Model Hash`}
                   className="w-full"
                 />
               </div>
@@ -177,7 +180,7 @@ export function PostFormItemGenerationParams(props: Props) {
               onChange={(event) => handleSrcChange(event.target.value)}
               value={props.pngInfo?.src ?? ""}
               maxLength={10000}
-              placeholder={t("Other", "Other")}
+              placeholder={t`Other`}
               className="w-full"
             />
           </div>

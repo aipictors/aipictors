@@ -1,5 +1,5 @@
+import { useLingui } from "@lingui/react/macro"
 import { BoxIcon, PaletteIcon, SlidersHorizontalIcon } from "lucide-react"
-import { useTranslation } from "~/hooks/use-translation"
 import { cn } from "~/lib/utils"
 import {
   type GenerationPanelTab,
@@ -14,7 +14,7 @@ type Props = {
 
 /** PC の右パネル（Model / Styles / Settings のタブ） */
 export function GenerationSettingsPanel(props: Props) {
-  const t = useTranslation()
+  const { t } = useLingui()
 
   const [tab, setTab] = useGenerationPanelTab()
 
@@ -25,17 +25,17 @@ export function GenerationSettingsPanel(props: Props) {
   }[] = [
     {
       value: "model",
-      label: t("モデル", "Model"),
+      label: t`モデル`,
       icon: <BoxIcon className="size-4" />,
     },
     {
       value: "styles",
-      label: t("画風", "Styles"),
+      label: t({ message: `画風`, context: "Styles" }),
       icon: <PaletteIcon className="size-4" />,
     },
     {
       value: "settings",
-      label: t("設定", "Settings"),
+      label: t`設定`,
       icon: <SlidersHorizontalIcon className="size-4" />,
     },
   ]
@@ -66,7 +66,7 @@ export function GenerationSettingsPanel(props: Props) {
   return (
     <aside className="flex h-full min-h-0 w-full flex-col bg-background">
       <nav
-        aria-label={t("生成の設定", "Generation settings")}
+        aria-label={t`生成の設定`}
         className="flex shrink-0 gap-1 border-b bg-background px-3"
       >
         {tabs.map((item) => {

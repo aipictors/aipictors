@@ -1,3 +1,4 @@
+import { useLingui } from "@lingui/react/macro"
 import { useQuery } from "@apollo/client/index"
 import type { HeadersFunction } from "@remix-run/cloudflare"
 import {
@@ -82,6 +83,7 @@ export default function NewImage() {
   const data = useLoaderData<typeof loader>()
 
   const t = useTranslation()
+  const { t: tl } = useLingui()
 
   const authContext = useContext(AuthContext)
 
@@ -431,12 +433,7 @@ export default function NewImage() {
 
     await clearPersistedPostDrafts()
 
-    toast(
-      t(
-        "入力内容と一時保存データをリセットしました",
-        "Inputs and saved draft data were reset",
-      ),
-    )
+    toast(tl`入力内容と一時保存データをリセットしました`)
   }, [requestedMediaType, state.progress, t])
 
   // ユーザーが実際に作品投稿に関する入力をしているかチェックする関数
@@ -476,10 +473,7 @@ export default function NewImage() {
     useCallback(
       (event) => {
         if (hasUserInput()) {
-          const confirmationMessage = t(
-            "ページ遷移すると変更が消えますが問題無いですか？",
-            "Are you sure you want to leave this page? Your changes will be lost.",
-          )
+          const confirmationMessage = tl`ページ遷移すると変更が消えますが問題無いですか？`
           event.returnValue = confirmationMessage
           return confirmationMessage
         }
@@ -492,10 +486,7 @@ export default function NewImage() {
   useEffect(() => {
     const handleBeforeUnload = (event: BeforeUnloadEvent) => {
       if (hasUserInput()) {
-        const confirmationMessage = t(
-          "ページ遷移すると変更が消えますが問題無いですか？",
-          "Are you sure you want to leave this page? Your changes will be lost.",
-        )
+        const confirmationMessage = tl`ページ遷移すると変更が消えますが問題無いですか？`
         event.returnValue = confirmationMessage
         return confirmationMessage
       }
@@ -505,10 +496,7 @@ export default function NewImage() {
     const handleRouteChange = () => {
       if (hasUserInput()) {
         const shouldProceed = window.confirm(
-          t(
-            "ページ遷移すると変更が消えますが問題無いですか？",
-            "Are you sure you want to leave this page? Your changes will be lost.",
-          ),
+          tl`ページ遷移すると変更が消えますが問題無いですか？`,
         )
 
         if (!shouldProceed) {
@@ -536,12 +524,7 @@ export default function NewImage() {
           {state.isOpenLoadingAi && (
             <div className="absolute top-2 right-2 z-10 flex items-center space-x-2 rounded-full bg-black/70 px-3 py-1 text-xs">
               <Loader2Icon className="size-4 animate-spin text-white" />
-              <p className="text-white">
-                {t(
-                  "AIでテイスト、年齢種別を判定中",
-                  "Analyzing the image for style and age restrictions using AI",
-                )}
-              </p>
+              <p className="text-white">{tl`AIでテイスト、年齢種別を判定中`}</p>
             </div>
           )}
           <PostImageFormUploader
@@ -601,29 +584,24 @@ export default function NewImage() {
                 type="button"
                 disabled={state.progress !== 0}
               >
-                {t("入力を全てリセット", "Reset all inputs")}
+                {tl`入力を全てリセット`}
               </Button>
             </AlertDialogTrigger>
             <AlertDialogContent>
               <AlertDialogHeader>
-                <AlertDialogTitle>{t("確認", "Confirm")}</AlertDialogTitle>
+                <AlertDialogTitle>{tl`確認`}</AlertDialogTitle>
                 <AlertDialogDescription>
-                  {t(
-                    "入力した内容と一時保存のデータがすべて消えます。本当にリセットしますか？",
-                    "All inputs and saved draft data will be cleared. Reset anyway?",
-                  )}
+                  {tl`入力した内容と一時保存のデータがすべて消えます。本当にリセットしますか？`}
                 </AlertDialogDescription>
               </AlertDialogHeader>
               <AlertDialogFooter>
-                <AlertDialogCancel>
-                  {t("キャンセル", "Cancel")}
-                </AlertDialogCancel>
+                <AlertDialogCancel>{tl`キャンセル`}</AlertDialogCancel>
                 <AlertDialogAction
                   onClick={() => {
                     void onResetAllInputs()
                   }}
                 >
-                  {t("リセット", "Reset")}
+                  {tl`リセット`}
                 </AlertDialogAction>
               </AlertDialogFooter>
             </AlertDialogContent>
@@ -632,11 +610,11 @@ export default function NewImage() {
         <PostFormSubmitBar
           requirements={[
             {
-              label: t("画像・動画", "Image / video"),
+              label: tl`画像・動画`,
               isDone: state.items.length > 0 || state.videoFile !== null,
             },
             {
-              label: t("タイトル", "Title"),
+              label: tl`タイトル`,
               isDone: inputState.title.trim().length > 0,
             },
           ]}

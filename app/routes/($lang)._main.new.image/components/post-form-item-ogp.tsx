@@ -1,5 +1,5 @@
+import { useLingui } from "@lingui/react/macro"
 import { useEffect, useState } from "react"
-import { useTranslation } from "~/hooks/use-translation"
 import { OgpDialog } from "~/routes/($lang)._main.new.image/components/ogp-dialog"
 
 type Props = {
@@ -27,7 +27,7 @@ export function PostFormItemOgp(props: Props) {
     }
   }, [props.ogpBase64])
 
-  const t = useTranslation()
+  const { t } = useLingui()
 
   return (
     <>
@@ -44,13 +44,7 @@ export function PostFormItemOgp(props: Props) {
                 className={"max-w-24 rounded-md"}
               />
             </div>
-            <p className="text-white">
-              {" "}
-              {t(
-                "SNSシェア時のサムネイル調整",
-                "Adjust the thumbnail when sharing on SNS",
-              )}
-            </p>
+            <p className="text-white"> {t`SNSシェア時のサムネイル調整`}</p>
           </div>
         </div>
       </OgpDialog>

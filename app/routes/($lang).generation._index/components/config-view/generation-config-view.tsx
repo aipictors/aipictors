@@ -1,3 +1,4 @@
+import { useLingui } from "@lingui/react/macro"
 import { useQuery } from "@apollo/client/index"
 import { graphql } from "gql.tada"
 import { useContext, useEffect, useState } from "react"
@@ -10,7 +11,6 @@ import {
 import { ScrollArea } from "~/components/ui/scroll-area"
 import { Separator } from "~/components/ui/separator"
 import { AuthContext } from "~/contexts/auth-context"
-import { useTranslation } from "~/hooks/use-translation"
 import { toGenerationSamplerOptionValue } from "~/lib/generation-sampler"
 import { toGenerationModelType } from "~/lib/user-models/generation"
 import { GenerationConfigClipSkip } from "~/routes/($lang).generation._index/components/config-view/generation-config-clip-skip"
@@ -140,7 +140,7 @@ export function GenerationConfigView(props: Props) {
     context.resetForInit()
   }, [])
 
-  const t = useTranslation()
+  const { t } = useLingui()
 
   /**
    * 顔の自動修正は自前の生成サーバーで作るモデルだけ（Gemini・FLUX は外のサービス）
@@ -156,19 +156,19 @@ export function GenerationConfigView(props: Props) {
         <AccordionTrigger className="py-2 hover:no-underline">
           <div className="text-left">
             <p className="font-semibold text-sm">
-              {t("詳細設定（描き方・仕上がり）", "Detailed settings")}
+              {t`詳細設定（描き方・仕上がり）`}
             </p>
             <p className="mt-0.5 font-normal text-muted-foreground text-xs">
               {[
                 includesSeed
                   ? context.config.seed === -1
-                    ? t("Seed ランダム", "Seed random")
+                    ? t`Seed ランダム`
                     : `Seed ${context.config.seed}`
                   : null,
                 `CFG ${context.config.scale}`,
                 `Steps ${context.config.steps}`,
                 toGenerationSamplerOptionValue(context.config.sampler),
-                scheduler ?? t("自動", "Auto"),
+                scheduler ?? t`自動`,
                 context.config.vae ? `VAE ${context.config.vae}` : null,
               ]
                 .filter(Boolean)
@@ -382,11 +382,8 @@ export function GenerationConfigView(props: Props) {
   return (
     <GenerationModelLibraryProvider>
       <GenerationViewCard
-        title={t("生成設定", "Settings")}
-        tooltip={t(
-          "モデルで絵柄が変わります。「モデルを管理」から自分のモデルのアップロードや整理ができます。",
-          'The model changes the style. Use "Manage" to upload and organize your own models.',
-        )}
+        title={t`生成設定`}
+        tooltip={t`モデルで絵柄が変わります。「モデルを管理」から自分のモデルのアップロードや整理ができます。`}
       >
         {props.isStacked ? (
           <div className="flex flex-col gap-y-5 px-0 pb-1 md:px-4">

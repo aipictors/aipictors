@@ -1,3 +1,4 @@
+import { useLingui } from "@lingui/react/macro"
 import type {
   HeadersFunction,
   LoaderFunctionArgs,
@@ -10,7 +11,6 @@ import { HomeEnglishHero } from "~/components/home-english-hero"
 import { Tabs } from "~/components/ui/tabs"
 import { WorkViewerDialog } from "~/components/work/lazy-work-viewer-dialog"
 import { META } from "~/config"
-import { useTranslation } from "~/hooks/use-translation"
 import { HomeFeedTabContent } from "~/routes/($lang)._main._index/components/home-feed-tab-content"
 import {
   HomeFollowTagTabContent,
@@ -47,7 +47,7 @@ type HomeIndexPageProps = {
 export function HomeIndexPage(props: HomeIndexPageProps = {}) {
   const data = useLoaderData<typeof loader>()
 
-  const t = useTranslation()
+  const { t } = useLingui()
   const checkboxId = useId()
 
   const state = useHomePageState({ data, forcedTab: props.forcedTab })
@@ -89,11 +89,8 @@ export function HomeIndexPage(props: HomeIndexPageProps = {}) {
       {/* ページの見出し（画面には出さず、検索エンジンと読み上げのために置く） */}
       <h1 className="sr-only">
         {props.isNewWorksPage
-          ? t("新着のAIイラスト・AI画像", "New AI illustrations and images")
-          : t(
-              "Aipictors（AIピクターズ）- AIイラスト・AI画像の投稿・生成サイト",
-              "Aipictors - AI illustration & image posting and generation site",
-            )}
+          ? t`新着のAIイラスト・AI画像`
+          : t`Aipictors（AIピクターズ）- AIイラスト・AI画像の投稿・生成サイト`}
       </h1>
       {data.importantRelease && (
         <HomeImportantReleaseBanner release={data.importantRelease} />
@@ -115,7 +112,7 @@ export function HomeIndexPage(props: HomeIndexPageProps = {}) {
               <AppAnimatedTabs
                 tabs={[
                   {
-                    label: t("ホーム", "Home"),
+                    label: t`ホーム`,
                     value: "home",
                     href: HOME_TAB_PATHS.home,
                     onClick: closeRankingOnSameTab("home"),
@@ -124,7 +121,7 @@ export function HomeIndexPage(props: HomeIndexPageProps = {}) {
                   ...(isLoggedIn || currentTab === "follow-user"
                     ? [
                         {
-                          label: t("フォロー中", "Following"),
+                          label: t`フォロー中`,
                           value: "follow-user",
                           href: HOME_TAB_PATHS["follow-user"],
                           onClick: closeRankingOnSameTab("follow-user"),
@@ -141,7 +138,7 @@ export function HomeIndexPage(props: HomeIndexPageProps = {}) {
                       ]
                     : []),
                   {
-                    label: t("おすすめ", "For you"),
+                    label: t({ message: `おすすめ`, context: "For you" }),
                     value: "recommended",
                     href: HOME_TAB_PATHS.recommended,
                     onClick: closeRankingOnSameTab("recommended"),
@@ -149,7 +146,7 @@ export function HomeIndexPage(props: HomeIndexPageProps = {}) {
                   ...(isLoggedIn || currentTab === "follow-tag"
                     ? [
                         {
-                          label: t("お気に入りタグ", "Favorite tags"),
+                          label: t`お気に入りタグ`,
                           value: "follow-tag",
                           href: HOME_TAB_PATHS["follow-tag"],
                           onClick: closeRankingOnSameTab("follow-tag"),
@@ -157,11 +154,11 @@ export function HomeIndexPage(props: HomeIndexPageProps = {}) {
                       ]
                     : []),
                   {
-                    label: t("ランキング", "Ranking"),
+                    label: t({ message: `ランキング`, context: "Ranking" }),
                     value: "ranking",
                   },
                   {
-                    label: t("新着", "New"),
+                    label: t`新着`,
                     value: "new",
                     href: HOME_TAB_PATHS.new,
                     onClick: closeRankingOnSameTab("new"),

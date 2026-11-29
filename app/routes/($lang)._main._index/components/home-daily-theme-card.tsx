@@ -1,3 +1,4 @@
+import { useLingui } from "@lingui/react/macro"
 import { ChevronRightIcon, LightbulbIcon } from "lucide-react"
 import { useTranslation } from "~/hooks/use-translation"
 import { Link } from "~/lib/app/locale-router"
@@ -20,6 +21,7 @@ export function HomeDailyThemeCard(props: {
   isSensitive?: boolean
 }) {
   const t = useTranslation()
+  const { t: tl } = useLingui()
   const { theme } = props
   const title = t(theme.title, theme.enTitle || theme.title)
   const imageUrl = theme.firstWork?.smallThumbnailImageURL
@@ -31,18 +33,15 @@ export function HomeDailyThemeCard(props: {
       <div className="min-w-0 flex-1 space-y-0.5 px-4">
         <p className="flex items-center gap-1 font-extrabold text-[#8A4B00] text-xs dark:text-[#FFD48A]">
           <LightbulbIcon className="size-3.5" />
-          {t("今日のお題", "Today's theme")}
+          {tl`今日のお題`}
         </p>
         <p className="truncate font-black text-[#2B1A00] text-xl leading-tight dark:text-white">
           {title}
         </p>
         <p className="truncate text-[#6B4A1F] text-xs dark:text-white/75">
           {(theme.worksCount ?? 0) > 0
-            ? t(
-                `${theme.worksCount}作品が参加中・参加してみよう`,
-                `${theme.worksCount} works so far — join in`,
-              )
-            : t("参加してみよう", "Join in")}
+            ? tl`${theme.worksCount}作品が参加中・参加してみよう`
+            : tl`参加してみよう`}
         </p>
       </div>
       {imageUrl ? (

@@ -1,8 +1,8 @@
+import { useLingui } from "@lingui/react/macro"
 import { useEffect, useState } from "react"
 import { toast } from "sonner"
 import { Button } from "~/components/ui/button"
 import { ScrollArea } from "~/components/ui/scroll-area"
-import { useTranslation } from "~/hooks/use-translation"
 import {
   getViewerRequestHeaders,
   hasViewerRequestSession,
@@ -58,7 +58,7 @@ const normalizeLedger = (ledger: LedgerItem[]) => {
 }
 
 export function GenerationCoinHistoryTab() {
-  const t = useTranslation()
+  const { t } = useLingui()
   const [items, setItems] = useState<LedgerItem[]>([])
   const [isLoading, setIsLoading] = useState(false)
   const [isLoadingMore, setIsLoadingMore] = useState(false)
@@ -70,65 +70,63 @@ export function GenerationCoinHistoryTab() {
     if (row.coinType === "PREMIUM") {
       if (row.kind === "CONSUME") {
         return isAdminBulkAdjust
-          ? t("プレミアムコイン減少", "Premium coins reduced")
-          : t("プレミアムコインを使用", "Premium coins used")
+          ? t`プレミアムコイン減少`
+          : t`プレミアムコインを使用`
       }
       if (row.kind === "EXPIRE") {
-        return t("プレミアムコイン失効", "Premium coins expired")
+        return t`プレミアムコイン失効`
       }
-      return t("プレミアムコイン付与", "Premium coins granted")
+      return t`プレミアムコイン付与`
     }
 
     if (row.kind === "CONSUME") {
-      return isAdminBulkAdjust
-        ? t("フリーコイン減少", "Free coins reduced")
-        : t("フリーコインを使用", "Free coins used")
+      return isAdminBulkAdjust ? t`フリーコイン減少` : t`フリーコインを使用`
     }
 
     if (row.kind === "EXPIRE") {
-      return t("フリーコイン失効", "Free coins expired")
+      return t`フリーコイン失効`
     }
 
-    return t("フリーコイン付与", "Free coins granted")
+    return t`フリーコイン付与`
   }
 
   const getHistoryDetail = (row: LedgerItem) => {
     const reason = row.reason ?? ""
 
     if (reason === "image-generation:text_to_image") {
-      return t("通常生成", "Standard generation")
+      return t({ message: `通常生成`, context: "Standard generation" })
     }
 
     if (reason === "image-generation:image_to_image") {
-      return t("画像修正", "Image modification")
+      return t`画像修正`
     }
 
     if (reason === "image-generation:inpainting") {
-      return t("画像修正", "Image modification")
+      return t`画像修正`
     }
 
     if (reason === "image-generation:reserved:text_to_image") {
-      return t("通常生成（予約）", "Reserved standard generation")
+      return t`通常生成（予約）`
     }
 
     if (reason === "image-generation:reserved:image_to_image") {
-      return t("画像修正（予約）", "Reserved image modification")
+      return t`画像修正（予約）`
     }
 
     if (reason === "image-generation:reserved:inpainting") {
-      return t("画像修正（予約）", "Reserved image modification")
+      return t`画像修正（予約）`
     }
 
     if (reason === "image-generation:flux") {
-      return t("FLUX生成", "FLUX generation")
+      return t`FLUX生成`
     }
 
     if (reason === "image-generation:gemini-2.5-flash-image") {
-      return t("Gemini Nano Banana", "Gemini Nano Banana")
+      return t`Gemini Nano Banana`
     }
 
     if (reason === "image-generation:gemini-3.1-flash-image-preview") {
-      return t("Gemini Nano Banana 2", "Gemini Nano Banana 2")
+      return t`Gemini Nano Banana 2`
     }
 
     const dailyGrantMatch = reason.match(
@@ -136,10 +134,7 @@ export function GenerationCoinHistoryTab() {
     )
 
     if (dailyGrantMatch) {
-      return t(
-        `${dailyGrantMatch[1]}プランの毎日付与`,
-        `${dailyGrantMatch[1]} plan daily grant`,
-      )
+      return t`${dailyGrantMatch[1]}プランの毎日付与`
     }
 
     const initialGrantMatch = reason.match(
@@ -147,21 +142,18 @@ export function GenerationCoinHistoryTab() {
     )
 
     if (initialGrantMatch) {
-      return t(
-        `${initialGrantMatch[1]}プランの初回付与`,
-        `${initialGrantMatch[1]} plan initial grant`,
-      )
+      return t`${initialGrantMatch[1]}プランの初回付与`
     }
 
     if (reason === "Daily coin expiration") {
-      return t("当日24:00の期限切れ", "Expired at 24:00 on the grant day")
+      return t`当日24:00の期限切れ`
     }
 
     if (reason === "ADMIN_BULK_ADJUST") {
-      return t("管理者による一括コイン操作", "Bulk coin operation by moderator")
+      return t`管理者による一括コイン操作`
     }
 
-    return reason || t("詳細なし", "No details")
+    return reason || t`詳細なし`
   }
 
   const fetchLedger = async (offset: number, limit: number) => {
@@ -247,31 +239,26 @@ export function GenerationCoinHistoryTab() {
   return (
     <div className="flex h-full flex-col gap-2 p-2">
       <div className="flex items-center justify-between">
-        <div className="text-muted-foreground text-sm">
-          {t("コイン履歴", "Coin history")}
-        </div>
+        <div className="text-muted-foreground text-sm">{t`コイン履歴`}</div>
         <Button
           size="sm"
           variant="ghost"
           onClick={() => void refreshHistory()}
           disabled={isLoading}
         >
-          {t("更新", "Refresh")}
+          {t`更新`}
         </Button>
       </div>
       <ScrollArea className="h-[60vh] rounded border p-2">
         <div className="space-y-2">
           {!hasViewerRequestSession() && (
             <p className="text-muted-foreground text-sm">
-              {t(
-                "ログインするとコイン履歴を確認できます",
-                "Sign in to view coin history",
-              )}
+              {t`ログインするとコイン履歴を確認できます`}
             </p>
           )}
           {hasViewerRequestSession() && items.length === 0 && !isLoading && (
             <p className="text-muted-foreground text-sm">
-              {t("履歴はありません", "No history")}
+              {t`履歴はありません`}
             </p>
           )}
           {items.map((row) => (
@@ -282,7 +269,7 @@ export function GenerationCoinHistoryTab() {
                     <p className="font-semibold">{getHistoryTitle(row)}</p>
                     {row.coinType === "PREMIUM" && (
                       <span className="rounded-full bg-amber-100 px-2 py-0.5 font-medium text-amber-700 text-xs dark:bg-amber-900/40 dark:text-amber-400">
-                        {t("プレミアム", "Premium")}
+                        {t`プレミアム`}
                       </span>
                     )}
                   </div>
@@ -305,7 +292,7 @@ export function GenerationCoinHistoryTab() {
                   {row.delta > 0
                     ? `+${formatCoinAmount(row.delta)}`
                     : `-${formatCoinAmount(Math.abs(row.delta))}`}{" "}
-                  {t("コイン", "coins")}
+                  {t({ message: `コイン`, context: "coins" })}
                 </span>
               </div>
             </div>
@@ -318,8 +305,8 @@ export function GenerationCoinHistoryTab() {
               disabled={isLoadingMore}
             >
               {isLoadingMore
-                ? t("読み込み中…", "Loading...")
-                : t("もっと見る", "Show more")}
+                ? t({ message: `読み込み中…`, context: "Loading..." })
+                : t`もっと見る`}
             </Button>
           )}
         </div>

@@ -1,3 +1,4 @@
+import { useLingui } from "@lingui/react/macro"
 import { useQuery } from "@apollo/client/index"
 import Blockquote from "@tiptap/extension-blockquote"
 import CodeBlock from "@tiptap/extension-code-block"
@@ -76,7 +77,7 @@ const TextEditor = ({
   value: string
   onChange: (value: string) => void
 }) => {
-  const t = useTranslation()
+  const { t } = useLingui()
   const [isFullscreen, setIsFullscreen] = useState(false)
 
   const editor = useEditor({
@@ -88,7 +89,7 @@ const TextEditor = ({
           // 書いている間は挿絵を小さめに出して、前後の文章を見渡しやすくする（作品ページでは大きく出る）
           "[&_img]:my-2 [&_img]:inline-block [&_img]:h-auto [&_img]:max-h-60 [&_img]:w-auto [&_img]:max-w-full",
         ),
-        "aria-label": t("本文", "Body"),
+        "aria-label": t`本文`,
       },
     },
     immediatelyRender: false,
@@ -205,6 +206,7 @@ const TextEditor = ({
 
 const TextEditorStatus = ({ editor }: { editor: Editor }) => {
   const t = useTranslation()
+  const { t: tl } = useLingui()
   const charCount = useEditorState({
     editor,
     selector: ({ editor }) => countBodyChars(editor.getText()),
@@ -215,10 +217,7 @@ const TextEditorStatus = ({ editor }: { editor: Editor }) => {
     <div className="flex items-center justify-between gap-2 border-t px-3 py-1.5 text-muted-foreground text-xs">
       <span>
         {isEmpty
-          ? t(
-              "ここに本文を書きます。字下げは全角スペースで入れられます",
-              "Write the text here.",
-            )
+          ? tl`ここに本文を書きます。字下げは全角スペースで入れられます`
           : t(
               `${charCount.toLocaleString()} 文字（原稿用紙 約 ${Math.max(1, Math.ceil(charCount / 400))} 枚）`,
               `${charCount.toLocaleString()} characters`,
@@ -266,7 +265,7 @@ const RichTextEditorToolbar = ({
   isFullscreen: boolean
   onToggleFullscreen: () => void
 }) => {
-  const t = useTranslation()
+  const { t } = useLingui()
   const authContext = useContext(AuthContext)
 
   const { data: token } = useQuery(viewerTokenQuery, {
@@ -356,7 +355,7 @@ const RichTextEditorToolbar = ({
     >
       <div className="flex min-w-0 flex-1 items-center gap-0.5 overflow-x-auto px-1 py-1">
         <ToolButton
-          label={t("見出し", "Heading")}
+          label={t`見出し`}
           showLabel
           isActive={active.h2}
           onClick={() =>
@@ -366,14 +365,14 @@ const RichTextEditorToolbar = ({
           <Heading2 className="size-4" />
         </ToolButton>
         <ToolButton
-          label={t("太字", "Bold")}
+          label={t`太字`}
           showLabel
           isActive={active.bold}
           onClick={() => editor.chain().focus().toggleBold().run()}
         >
           <Bold className="size-4" />
         </ToolButton>
-        <ToolButton label={t("ルビ", "Ruby")} showLabel onClick={insertRuby}>
+        <ToolButton label={t`ルビ`} showLabel onClick={insertRuby}>
           <span className="text-[10px] leading-none">
             <ruby>
               漢<rt>かん</rt>
@@ -381,17 +380,13 @@ const RichTextEditorToolbar = ({
           </span>
         </ToolButton>
         <ToolButton
-          label={t("傍点", "Emphasis dots")}
+          label={t`傍点`}
           showLabel
           onClick={() => wrapSelection("《《", "》》")}
         >
           <span className="text-xs">﹅</span>
         </ToolButton>
-        <ToolButton
-          label={t("改ページ", "Page break")}
-          showLabel
-          onClick={insertPageBreak}
-        >
+        <ToolButton label={t`改ページ`} showLabel onClick={insertPageBreak}>
           <span className="text-xs">⤓</span>
         </ToolButton>
         {token?.viewer?.token && (
@@ -405,21 +400,23 @@ const RichTextEditorToolbar = ({
               size="sm"
               variant="ghost"
               className="h-9 shrink-0 gap-1 px-2.5"
-              title={t("挿絵", "Illustration")}
+              title={t`挿絵`}
             >
               <ImageIcon className="size-4" />
-              <span className="text-xs">{t("挿絵", "Image")}</span>
+              <span className="text-xs">
+                {t({ message: `挿絵`, context: "Image" })}
+              </span>
             </Button>
           </TextEditorUploaderDialog>
         )}
         <ToolButton
-          label={t("区切り線", "Divider")}
+          label={t`区切り線`}
           onClick={() => editor.chain().focus().setHorizontalRule().run()}
         >
           <Minus className="size-4" />
         </ToolButton>
         <ToolButton
-          label={t("引用", "Quote")}
+          label={t`引用`}
           isActive={active.blockquote}
           onClick={() => editor.chain().focus().toggleBlockquote().run()}
         >
@@ -432,8 +429,8 @@ const RichTextEditorToolbar = ({
               size="sm"
               variant="ghost"
               className="h-9 shrink-0 px-2"
-              aria-label={t("その他の書式", "More formatting")}
-              title={t("その他の書式", "More formatting")}
+              aria-label={t`その他の書式`}
+              title={t`その他の書式`}
             >
               <MoreHorizontal className="size-4" />
             </Button>
@@ -443,13 +440,13 @@ const RichTextEditorToolbar = ({
               onSelect={() => editor.chain().focus().toggleItalic().run()}
             >
               <Italic className="mr-2 size-4" />
-              {t("斜体", "Italic")}
+              {t`斜体`}
             </DropdownMenuItem>
             <DropdownMenuItem
               onSelect={() => editor.chain().focus().toggleStrike().run()}
             >
               <Strikethrough className="mr-2 size-4" />
-              {t("取り消し線", "Strikethrough")}
+              {t`取り消し線`}
             </DropdownMenuItem>
             <DropdownMenuSeparator />
             <DropdownMenuItem
@@ -458,7 +455,7 @@ const RichTextEditorToolbar = ({
               }
             >
               <Heading1 className="mr-2 size-4" />
-              {t("大見出し", "Heading 1")}
+              {t`大見出し`}
             </DropdownMenuItem>
             <DropdownMenuItem
               onSelect={() =>
@@ -466,26 +463,26 @@ const RichTextEditorToolbar = ({
               }
             >
               <Heading3 className="mr-2 size-4" />
-              {t("小見出し", "Heading 3")}
+              {t`小見出し`}
             </DropdownMenuItem>
             <DropdownMenuSeparator />
             <DropdownMenuItem
               onSelect={() => editor.chain().focus().toggleBulletList().run()}
             >
               <List className="mr-2 size-4" />
-              {t("箇条書き", "Bullet list")}
+              {t`箇条書き`}
             </DropdownMenuItem>
             <DropdownMenuItem
               onSelect={() => editor.chain().focus().toggleOrderedList().run()}
             >
               <ListOrdered className="mr-2 size-4" />
-              {t("番号付きリスト", "Numbered list")}
+              {t`番号付きリスト`}
             </DropdownMenuItem>
             <DropdownMenuItem
               onSelect={() => editor.chain().focus().toggleCodeBlock().run()}
             >
               <Code className="mr-2 size-4" />
-              {t("コード", "Code")}
+              {t`コード`}
             </DropdownMenuItem>
           </DropdownMenuContent>
         </DropdownMenu>
@@ -493,23 +490,19 @@ const RichTextEditorToolbar = ({
       {/* 元に戻す・全画面は横にスクロールしても常に見える位置に置く */}
       <div className="flex shrink-0 items-center gap-0.5 border-l px-1 py-1">
         <ToolButton
-          label={t("元に戻す", "Undo")}
+          label={t`元に戻す`}
           onClick={() => editor.chain().focus().undo().run()}
         >
           <Undo className={cn("size-4", !active.canUndo && "opacity-40")} />
         </ToolButton>
         <ToolButton
-          label={t("やり直す", "Redo")}
+          label={t`やり直す`}
           onClick={() => editor.chain().focus().redo().run()}
         >
           <Redo className={cn("size-4", !active.canRedo && "opacity-40")} />
         </ToolButton>
         <ToolButton
-          label={
-            isFullscreen
-              ? t("全画面を閉じる", "Exit full screen")
-              : t("全画面で書く", "Full screen")
-          }
+          label={isFullscreen ? t`全画面を閉じる` : t`全画面で書く`}
           showLabel={false}
           onClick={onToggleFullscreen}
         >

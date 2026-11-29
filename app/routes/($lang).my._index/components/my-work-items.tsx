@@ -1,3 +1,4 @@
+import { useLingui } from "@lingui/react/macro"
 import { graphql } from "gql.tada"
 import {
   BookmarkIcon,
@@ -24,7 +25,6 @@ import {
   DropdownMenuTrigger,
 } from "~/components/ui/dropdown-menu"
 import { useLocale } from "~/hooks/use-locale"
-import { useTranslation } from "~/hooks/use-translation"
 import { Link } from "~/lib/app/locale-router"
 import type { IntrospectionEnum } from "~/lib/introspection-enum"
 import { cn } from "~/lib/utils"
@@ -104,7 +104,7 @@ const badgeClassName =
 
 /** 公開範囲・予約・年齢・種類の目印 */
 function WorkBadges(props: { work: MyWork; className?: string }) {
-  const t = useTranslation()
+  const { t } = useLingui()
   const locale = useLocale()
   const { work } = props
   const rating = work.rating ?? "G"
@@ -118,7 +118,7 @@ function WorkBadges(props: { work: MyWork; className?: string }) {
             "bg-violet-500/15 text-violet-700 dark:text-violet-300",
           )}
         >
-          {t("予約投稿", "Scheduled")}
+          {t({ message: `予約投稿`, context: "Scheduled" })}
         </span>
       ) : (
         <span className={cn(badgeClassName, ACCESS_STYLES[work.accessType])}>
@@ -142,7 +142,7 @@ function WorkBadges(props: { work: MyWork; className?: string }) {
       )}
       {work.isPromotion && (
         <span className={cn(badgeClassName, "bg-muted text-muted-foreground")}>
-          {t("宣伝", "Promotion")}
+          {t`宣伝`}
         </span>
       )}
     </div>
@@ -151,12 +151,16 @@ function WorkBadges(props: { work: MyWork; className?: string }) {
 
 /** いいね・ブックマーク・コメント・閲覧の数（1 行に並べる） */
 function WorkStats(props: { work: MyWork }) {
-  const t = useTranslation()
+  const { t } = useLingui()
   const items = [
-    [HeartIcon, props.work.likesCount, t("いいね", "Likes")],
-    [BookmarkIcon, props.work.bookmarksCount, t("ブックマーク", "Bookmarks")],
-    [MessageCircleIcon, props.work.commentsCount, t("コメント", "Comments")],
-    [EyeIcon, props.work.viewsCount, t("閲覧", "Views")],
+    [
+      HeartIcon,
+      props.work.likesCount,
+      t({ message: `いいね`, context: "Likes" }),
+    ],
+    [BookmarkIcon, props.work.bookmarksCount, t`ブックマーク`],
+    [MessageCircleIcon, props.work.commentsCount, t`コメント`],
+    [EyeIcon, props.work.viewsCount, t`閲覧`],
   ] as const
   return (
     <div className="flex flex-wrap items-center gap-x-3 gap-y-0.5 text-muted-foreground text-xs tabular-nums">
@@ -179,7 +183,7 @@ function WorkActionsMenu(props: {
   work: MyWork
   onDelete: (work: MyWork) => void
 }) {
-  const t = useTranslation()
+  const { t } = useLingui()
   const { work } = props
   const canCopy =
     !isScheduled(work) &&
@@ -193,7 +197,7 @@ function WorkActionsMenu(props: {
           type="button"
           size="icon"
           variant="ghost"
-          aria-label={t("その他の操作", "More actions")}
+          aria-label={t`その他の操作`}
           className="size-8 shrink-0 rounded-full"
         >
           <EllipsisIcon className="size-4" />
@@ -203,13 +207,13 @@ function WorkActionsMenu(props: {
         <DropdownMenuItem asChild>
           <Link to={toPostUrl(work)}>
             <ExternalLinkIcon className="mr-2 size-4" />
-            {t("作品を開く", "Open")}
+            {t`作品を開く`}
           </Link>
         </DropdownMenuItem>
         <DropdownMenuItem asChild>
           <Link to={toEditUrl(work)}>
             <PencilIcon className="mr-2 size-4" />
-            {t("編集する", "Edit")}
+            {t`編集する`}
           </Link>
         </DropdownMenuItem>
         {canCopy && (
@@ -217,11 +221,11 @@ function WorkActionsMenu(props: {
             onSelect={() => {
               void navigator.clipboard
                 .writeText(`${window.location.origin}${toPostUrl(work)}`)
-                .then(() => toast(t("URLをコピーしました", "URL copied")))
+                .then(() => toast(t`URLをコピーしました`))
             }}
           >
             <CopyIcon className="mr-2 size-4" />
-            {t("URLをコピー", "Copy URL")}
+            {t`URLをコピー`}
           </DropdownMenuItem>
         )}
         <DropdownMenuSeparator />
@@ -230,7 +234,7 @@ function WorkActionsMenu(props: {
           onSelect={() => props.onDelete(work)}
         >
           <Trash2Icon className="mr-2 size-4" />
-          {t("削除する", "Delete")}
+          {t`削除する`}
         </DropdownMenuItem>
       </DropdownMenuContent>
     </DropdownMenu>
@@ -238,16 +242,16 @@ function WorkActionsMenu(props: {
 }
 
 function EditButton(props: { work: MyWork }) {
-  const t = useTranslation()
+  const { t } = useLingui()
   return (
     <Button
       asChild
       size="icon"
       variant="ghost"
       className="size-8 shrink-0 rounded-full"
-      title={t("編集する", "Edit")}
+      title={t`編集する`}
     >
-      <Link to={toEditUrl(props.work)} aria-label={t("編集する", "Edit")}>
+      <Link to={toEditUrl(props.work)} aria-label={t`編集する`}>
         <PencilIcon className="size-4" />
       </Link>
     </Button>
@@ -344,17 +348,17 @@ export function WorksTable(
     onToggleSelectAll: () => void
   },
 ) {
-  const t = useTranslation()
+  const { t } = useLingui()
   const sortProps = {
     orderBy: props.orderBy,
     sort: props.sort,
     onSort: props.onSort,
   }
   const numberColumns = [
-    ["LIKES_COUNT", t("いいね", "Likes")],
-    ["BOOKMARKS_COUNT", t("ブックマーク", "Bookmarks")],
-    ["COMMENTS_COUNT", t("コメント", "Comments")],
-    ["VIEWS_COUNT", t("閲覧", "Views")],
+    ["LIKES_COUNT", t({ message: `いいね`, context: "Likes" })],
+    ["BOOKMARKS_COUNT", t`ブックマーク`],
+    ["COMMENTS_COUNT", t`コメント`],
+    ["VIEWS_COUNT", t`閲覧`],
   ] as const
 
   return (
@@ -365,7 +369,7 @@ export function WorksTable(
             {props.isSelectable && (
               <th scope="col" className="w-10 px-3 py-2">
                 <Checkbox
-                  aria-label={t("このページをすべて選択", "Select all")}
+                  aria-label={t`このページをすべて選択`}
                   checked={
                     props.works.length > 0 &&
                     props.works.every((work) =>
@@ -376,7 +380,11 @@ export function WorksTable(
                 />
               </th>
             )}
-            <SortHeader label={t("作品", "Work")} value="NAME" {...sortProps} />
+            <SortHeader
+              label={t({ message: `作品`, context: "Work" })}
+              value="NAME"
+              {...sortProps}
+            />
             {numberColumns.map(([value, label]) => (
               <SortHeader
                 key={value}
@@ -386,13 +394,9 @@ export function WorksTable(
                 {...sortProps}
               />
             ))}
-            <SortHeader
-              label={t("投稿日", "Date")}
-              value="DATE_CREATED"
-              {...sortProps}
-            />
+            <SortHeader label={t`投稿日`} value="DATE_CREATED" {...sortProps} />
             <th scope="col" className="w-20 px-2 py-2">
-              <span className="sr-only">{t("操作", "Actions")}</span>
+              <span className="sr-only">{t`操作`}</span>
             </th>
           </tr>
         </thead>
@@ -412,10 +416,7 @@ export function WorksTable(
                     <Checkbox
                       checked={isSelected}
                       onCheckedChange={() => props.onToggleSelect(work.id)}
-                      aria-label={t(
-                        `「${work.title}」を選択`,
-                        `Select "${work.title}"`,
-                      )}
+                      aria-label={t`「${work.title}」を選択`}
                     />
                   </td>
                 )}
@@ -470,7 +471,7 @@ export function WorksTable(
  * スマホとタブレットの一覧
  */
 export function WorksCards(props: SharedProps) {
-  const t = useTranslation()
+  const { t } = useLingui()
   return (
     <ul className="divide-y rounded-xl border">
       {props.works.map((work) => {
@@ -488,10 +489,7 @@ export function WorksCards(props: SharedProps) {
                 className="mt-1 size-5 shrink-0"
                 checked={isSelected}
                 onCheckedChange={() => props.onToggleSelect(work.id)}
-                aria-label={t(
-                  `「${work.title}」を選択`,
-                  `Select "${work.title}"`,
-                )}
+                aria-label={t`「${work.title}」を選択`}
               />
             )}
             <Link to={toPostUrl(work)} className="shrink-0">
@@ -525,7 +523,7 @@ export function WorksCards(props: SharedProps) {
  * 画像を大きく見るグリッド
  */
 export function WorksGrid(props: SharedProps) {
-  const t = useTranslation()
+  const { t } = useLingui()
   return (
     <ul className="grid grid-cols-2 gap-3 sm:grid-cols-3 lg:grid-cols-4 2xl:grid-cols-5">
       {props.works.map((work) => {
@@ -547,10 +545,7 @@ export function WorksGrid(props: SharedProps) {
                   className="absolute top-2 left-2 size-5 bg-background"
                   checked={isSelected}
                   onCheckedChange={() => props.onToggleSelect(work.id)}
-                  aria-label={t(
-                    `「${work.title}」を選択`,
-                    `Select "${work.title}"`,
-                  )}
+                  aria-label={t`「${work.title}」を選択`}
                 />
               )}
               <div className="absolute right-1 bottom-1 flex rounded-full bg-background/90 shadow-sm backdrop-blur">

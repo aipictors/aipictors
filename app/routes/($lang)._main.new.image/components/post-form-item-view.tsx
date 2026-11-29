@@ -1,6 +1,6 @@
+import { useLingui } from "@lingui/react/macro"
 import { Card, CardContent } from "~/components/ui/card"
 import { RadioGroup, RadioGroupItem } from "~/components/ui/radio-group"
-import { useTranslation } from "~/hooks/use-translation"
 import type { IntrospectionEnum } from "~/lib/introspection-enum"
 
 type Props = {
@@ -12,12 +12,12 @@ type Props = {
  * 公開モード入力
  */
 export function PostFormItemView(props: Props) {
-  const t = useTranslation()
+  const { t } = useLingui()
 
   return (
     <Card>
       <CardContent className="space-y-2 p-4">
-        <p className="font-bold text-sm">{t("公開モード", "Access Mode")}</p>
+        <p className="font-bold text-sm">{t`公開モード`}</p>
         <RadioGroup
           value={props.accessType}
           onValueChange={(value) => {
@@ -30,24 +30,24 @@ export function PostFormItemView(props: Props) {
               {
                 value: "PUBLIC",
                 id: "view-public",
-                label: t("公開", "Public"),
+                label: t`公開`,
               },
               {
                 value: "PRIVATE",
                 id: "view-archive",
-                label: t("非公開", "Private"),
+                label: t`非公開`,
               },
               {
                 value: "LIMITED",
                 id: "view-limited",
-                label: t("限定公開", "Limited"),
+                label: t`限定公開`,
               },
               {
                 value: "SILENT",
                 id: "view-silent",
-                label: t("新着非公開", "Silent"),
+                label: t`新着非公開`,
               },
-              { value: "DRAFT", id: "view-draft", label: t("下書き", "Draft") },
+              { value: "DRAFT", id: "view-draft", label: t`下書き` },
             ] as const
           ).map((option) => (
             <label

@@ -1,3 +1,4 @@
+import { useLingui } from "@lingui/react/macro"
 import { FileUp } from "lucide-react"
 import { useEffect, useState } from "react"
 import {
@@ -11,7 +12,6 @@ import {
   AlertDialogTitle,
   AlertDialogTrigger,
 } from "~/components/ui/alert-dialog"
-import { useTranslation } from "~/hooks/use-translation"
 import { GenerationMenuButton } from "~/routes/($lang).generation._index/components/generation-menu-button"
 
 type Props = {
@@ -19,7 +19,7 @@ type Props = {
 }
 
 export function GenerationTaskPostConfirmDialog(props: Props) {
-  const t = useTranslation()
+  const { t } = useLingui()
   const [isOpen, setIsOpen] = useState(false)
   const cookieKey = "generation_post"
 
@@ -41,29 +41,24 @@ export function GenerationTaskPostConfirmDialog(props: Props) {
     <AlertDialog open={isOpen} onOpenChange={setIsOpen}>
       <AlertDialogTrigger asChild>
         <GenerationMenuButton
-          title={t("投稿する", "Post")}
+          title={t`投稿する`}
           onClick={() => setIsOpen(true)}
-          text={t("投稿", "Post")}
+          text={t`投稿`}
           icon={FileUp}
         />
       </AlertDialogTrigger>
       <AlertDialogContent>
         <AlertDialogHeader>
-          <AlertDialogTitle>{t("投稿する", "Post")}</AlertDialogTitle>
+          <AlertDialogTitle>{t`投稿する`}</AlertDialogTitle>
           <AlertDialogDescription>
-            {t(
-              "投稿サイトAipictorsに作品を投稿しますか？",
-              "Do you want to post this to Aipictors?",
-            )}
+            {t`投稿サイトAipictorsに作品を投稿しますか？`}
           </AlertDialogDescription>
         </AlertDialogHeader>
         <AlertDialogFooter>
           <AlertDialogCancel onClick={() => setIsOpen(false)}>
-            {t("キャンセル", "Cancel")}
+            {t`キャンセル`}
           </AlertDialogCancel>
-          <AlertDialogAction onClick={handleNext}>
-            {t("投稿", "Post")}
-          </AlertDialogAction>
+          <AlertDialogAction onClick={handleNext}>{t`投稿`}</AlertDialogAction>
         </AlertDialogFooter>
       </AlertDialogContent>
     </AlertDialog>

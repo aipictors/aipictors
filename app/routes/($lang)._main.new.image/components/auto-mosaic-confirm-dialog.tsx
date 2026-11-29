@@ -1,3 +1,4 @@
+import { useLingui } from "@lingui/react/macro"
 import { ZoomInIcon } from "lucide-react"
 import { useEffect, useState } from "react"
 import {
@@ -10,7 +11,6 @@ import {
   AlertDialogHeader,
   AlertDialogTitle,
 } from "~/components/ui/alert-dialog"
-import { useTranslation } from "~/hooks/use-translation"
 import { cn } from "~/lib/utils"
 import { AutoMosaicZoomViewer } from "~/routes/($lang)._main.new.image/components/auto-mosaic-zoom-viewer"
 
@@ -27,7 +27,7 @@ type Props = {
  * 画像を押すとダイアログを全画面に広げて拡大表示し、細かい所まで確かめられる
  */
 export function AutoMosaicConfirmDialog(props: Props) {
-  const t = useTranslation()
+  const { t } = useLingui()
   const previews = props.previews ?? []
   /** 拡大表示している画像の番号（null なら一覧） */
   const [zoomIndex, setZoomIndex] = useState<number | null>(null)
@@ -38,10 +38,7 @@ export function AutoMosaicConfirmDialog(props: Props) {
     if (props.previews === null) setZoomIndex(null)
   }, [props.previews])
 
-  const description = t(
-    `${previews.length}枚に自動でモザイクをかけました。自動の検出は誤ることがあります。必要のない所にかかっている・足りない所がある場合は、「修正する」から各画像の鉛筆ボタンで範囲を直してください。`,
-    `An automatic mosaic was applied to ${previews.length} image(s). Automatic detection can be wrong. If it covers areas that don't need it or misses areas, choose "Fix" and adjust each image with the pencil button.`,
-  )
+  const description = t`${previews.length}枚に自動でモザイクをかけました。自動の検出は誤ることがあります。必要のない所にかかっている・足りない所がある場合は、「修正する」から各画像の鉛筆ボタンで範囲を直してください。`
 
   return (
     <AlertDialog
@@ -66,10 +63,7 @@ export function AutoMosaicConfirmDialog(props: Props) {
       >
         <AlertDialogHeader className={cn(isZoomed && "sr-only")}>
           <AlertDialogTitle>
-            {t(
-              "自動でかけたモザイクを確認してください",
-              "Please check the automatic mosaic",
-            )}
+            {t`自動でかけたモザイクを確認してください`}
           </AlertDialogTitle>
           <AlertDialogDescription>{description}</AlertDialogDescription>
         </AlertDialogHeader>
@@ -86,10 +80,7 @@ export function AutoMosaicConfirmDialog(props: Props) {
           <>
             <p className="flex items-center gap-1 text-muted-foreground text-xs">
               <ZoomInIcon className="size-3.5 shrink-0" />
-              {t(
-                "画像を押すと拡大して細かい所まで確認できます",
-                "Tap an image to zoom in and check the details",
-              )}
+              {t`画像を押すと拡大して細かい所まで確認できます`}
             </p>
             <div
               className={cn(
@@ -105,15 +96,12 @@ export function AutoMosaicConfirmDialog(props: Props) {
                   key={`${index}-${preview.slice(-32)}`}
                   type="button"
                   className="group relative overflow-hidden rounded-md bg-black/40 outline-none ring-offset-background focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2"
-                  aria-label={t(
-                    `${index + 1}枚目を拡大して確認`,
-                    `Zoom in on image ${index + 1}`,
-                  )}
+                  aria-label={t`${index + 1}枚目を拡大して確認`}
                   onClick={() => setZoomIndex(index)}
                 >
                   <img
                     src={preview}
-                    alt={t(`${index + 1}枚目`, `Image ${index + 1}`)}
+                    alt={t`${index + 1}枚目`}
                     className={cn(
                       "w-full cursor-zoom-in object-contain transition-transform duration-200 group-hover:scale-[1.03]",
                       previews.length === 1 ? "max-h-[50dvh]" : "aspect-square",
@@ -121,7 +109,7 @@ export function AutoMosaicConfirmDialog(props: Props) {
                   />
                   <span className="pointer-events-none absolute right-1.5 bottom-1.5 flex items-center gap-1 rounded-full bg-black/70 px-2 py-1 text-[11px] text-white">
                     <ZoomInIcon className="size-3.5" />
-                    {t("拡大", "Zoom")}
+                    {t({ message: `拡大`, context: "Zoom" })}
                   </span>
                 </button>
               ))}
@@ -132,13 +120,13 @@ export function AutoMosaicConfirmDialog(props: Props) {
                 className="mt-0 h-11 sm:h-10"
                 onClick={() => props.onClose(false)}
               >
-                {t("修正する", "Fix")}
+                {t`修正する`}
               </AlertDialogCancel>
               <AlertDialogAction
                 className="h-11 sm:h-10"
                 onClick={() => props.onClose(true)}
               >
-                {t("このまま投稿する", "Post as is")}
+                {t`このまま投稿する`}
               </AlertDialogAction>
             </AlertDialogFooter>
           </>

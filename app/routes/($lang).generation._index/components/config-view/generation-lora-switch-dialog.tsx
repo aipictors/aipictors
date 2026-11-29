@@ -1,3 +1,4 @@
+import { useLingui } from "@lingui/react/macro"
 import { TriangleAlertIcon } from "lucide-react"
 import { Button } from "~/components/ui/button"
 import {
@@ -7,7 +8,6 @@ import {
   DialogHeader,
   DialogTitle,
 } from "~/components/ui/dialog"
-import { useTranslation } from "~/hooks/use-translation"
 import {
   type CheckpointLoraFamily,
   loraFamilyLabel,
@@ -35,7 +35,7 @@ type Props = {
  * 生成の邪魔にならないよう「外して切り替える」をいちばん押しやすくし、つけたままも選べるようにする
  */
 export function GenerationLoraSwitchDialog(props: Props) {
-  const t = useTranslation()
+  const { t } = useLingui()
   const pending = props.pending
 
   const isNoLora = pending?.family === "NONE"
@@ -52,26 +52,14 @@ export function GenerationLoraSwitchDialog(props: Props) {
           <DialogTitle className="flex items-start gap-2 text-balance leading-snug">
             <TriangleAlertIcon className="mt-0.5 size-5 shrink-0 text-amber-500" />
             {isNoLora
-              ? t(
-                  "このモデルでは LoRA を使えません",
-                  "This model can't use LoRA",
-                )
-              : t(
-                  "このモデルでは選択中の LoRA が効きません",
-                  "Your LoRA won't work with this model",
-                )}
+              ? t`このモデルでは LoRA を使えません`
+              : t`このモデルでは選択中の LoRA が効きません`}
           </DialogTitle>
           <DialogDescription>
             {pending &&
               (isNoLora
-                ? t(
-                    `「${pending.modelName}」は LoRA に対応していないモデルです。LoRA を外して切り替えますか？`,
-                    `"${pending.modelName}" doesn't support LoRA. Remove the LoRA and switch?`,
-                  )
-                : t(
-                    `「${pending.modelName}」は ${loraFamilyLabel(pending.family)} のモデルです。種類の違う LoRA は生成に反映されません。LoRA を外して切り替えますか？`,
-                    `"${pending.modelName}" is a ${loraFamilyLabel(pending.family)} model. LoRAs made for another type are ignored. Remove them and switch?`,
-                  ))}
+                ? t`「${pending.modelName}」は LoRA に対応していないモデルです。LoRA を外して切り替えますか？`
+                : t`「${pending.modelName}」は ${loraFamilyLabel(pending.family)} のモデルです。種類の違う LoRA は生成に反映されません。LoRA を外して切り替えますか？`)}
           </DialogDescription>
         </DialogHeader>
 
@@ -95,7 +83,7 @@ export function GenerationLoraSwitchDialog(props: Props) {
               props.onClose()
             }}
           >
-            {t("LoRA を外して切り替える", "Remove LoRA and switch")}
+            {t`LoRA を外して切り替える`}
           </Button>
           <Button
             variant="secondary"
@@ -106,14 +94,14 @@ export function GenerationLoraSwitchDialog(props: Props) {
               props.onClose()
             }}
           >
-            {t("LoRA をつけたまま切り替える", "Switch and keep LoRA")}
+            {t`LoRA をつけたまま切り替える`}
           </Button>
           <Button
             variant="ghost"
             className="rounded-xl text-muted-foreground"
             onClick={props.onClose}
           >
-            {t("切り替えない", "Cancel")}
+            {t`切り替えない`}
           </Button>
         </div>
       </DialogContent>

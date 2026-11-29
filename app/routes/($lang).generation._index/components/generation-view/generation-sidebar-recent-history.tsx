@@ -1,10 +1,10 @@
+import { useLingui } from "@lingui/react/macro"
 import { useQuery } from "@apollo/client/index"
 import { graphql } from "gql.tada"
 import { ChevronRightIcon, HistoryIcon } from "lucide-react"
 import { useContext, useEffect } from "react"
 import { Button } from "~/components/ui/button"
 import { AuthContext } from "~/contexts/auth-context"
-import { useTranslation } from "~/hooks/use-translation"
 import { GenerationTaskListItemFragment } from "~/routes/($lang).generation._index/components/task-view/generation-task-list"
 import { GenerationConfigContext } from "~/routes/($lang).generation._index/contexts/generation-config-context"
 import { useGenerationContext } from "~/routes/($lang).generation._index/hooks/use-generation-context"
@@ -28,7 +28,7 @@ type Props = {
 }
 
 export function GenerationSidebarRecentHistory(props: Props) {
-  const t = useTranslation()
+  const { t } = useLingui()
   const authContext = useContext(AuthContext)
   const actor = GenerationConfigContext.useActorRef()
   const context = useGenerationContext()
@@ -67,7 +67,7 @@ export function GenerationSidebarRecentHistory(props: Props) {
     <section className="mt-3 flex min-h-0 flex-1 flex-col border-t pt-3">
       <h2 className="mb-2 flex items-center gap-2 px-1 font-semibold text-muted-foreground text-xs">
         <HistoryIcon className="size-4" />
-        {t("生成履歴", "Recent generations")}
+        {t`生成履歴`}
       </h2>
       <div className="grid min-h-0 flex-1 auto-rows-min grid-cols-2 content-start gap-1 overflow-y-auto">
         {recentResults.map((result) => (
@@ -75,7 +75,7 @@ export function GenerationSidebarRecentHistory(props: Props) {
             key={result.id}
             type="button"
             onClick={() => openResult(result.id)}
-            aria-label={t("この生成結果を表示", "View this generation")}
+            aria-label={t`この生成結果を表示`}
             className="aspect-square min-w-0 overflow-hidden rounded-md bg-muted transition-opacity hover:opacity-80"
           >
             <img
@@ -101,7 +101,7 @@ export function GenerationSidebarRecentHistory(props: Props) {
         onClick={openHistory}
         className="mt-2 h-8 w-full justify-between px-2 text-xs"
       >
-        {t("すべて見る", "View all")}
+        {t({ message: `すべて見る`, context: "View all" })}
         <ChevronRightIcon className="size-3.5" />
       </Button>
     </section>

@@ -1,3 +1,4 @@
+import { useLingui } from "@lingui/react/macro"
 import {
   CheckIcon,
   ChevronDownIcon,
@@ -42,7 +43,7 @@ type ItemProps = {
 }
 
 function LoraItem(props: ItemProps) {
-  const t = useTranslation()
+  const { t } = useLingui()
   const isUnusable = props.compat?.isUsable === false
   return (
     <li
@@ -83,19 +84,19 @@ function LoraItem(props: ItemProps) {
                     "bg-amber-500/15 text-amber-700 dark:text-amber-300",
                 )}
               >
-                {t(`${props.compat.label}用`, `For ${props.compat.label}`)}
+                {t`${props.compat.label}用`}
               </span>
             )}
           </p>
           {isUnusable && (
             <p className="mt-0.5 flex items-center gap-1 font-medium text-[11px] text-amber-700 leading-4 dark:text-amber-300">
               <TriangleAlertIcon className="size-3 shrink-0" />
-              {t("今のモデルでは効きません", "Won't work with this model")}
+              {t`今のモデルでは効きません`}
             </p>
           )}
           <div className="mt-1 flex items-center gap-2">
             <Slider
-              aria-label={t("ウェイト", "Weight")}
+              aria-label={t`ウェイト`}
               value={[props.value]}
               min={-1}
               max={1}
@@ -116,7 +117,7 @@ function LoraItem(props: ItemProps) {
                 }
               }}
               className="h-7 w-16 rounded-md border bg-background px-2 text-right font-medium text-xs tabular-nums outline-none focus:border-ring"
-              aria-label={t("ウェイト", "Weight")}
+              aria-label={t`ウェイト`}
             />
           </div>
         </div>
@@ -125,7 +126,7 @@ function LoraItem(props: ItemProps) {
           variant="ghost"
           className="size-7 shrink-0 rounded-full text-muted-foreground"
           onClick={props.onDelete}
-          aria-label={t(`${props.name}を外す`, `Remove ${props.name}`)}
+          aria-label={t`${props.name}を外す`}
         >
           <XIcon className="size-3.5" />
         </Button>
@@ -142,14 +143,14 @@ function UserLoraItem(
     id: string
   },
 ) {
-  const t = useTranslation()
+  const { t } = useLingui()
   const { data } = useUserModel(props.id)
   return (
     <LoraItem
       {...props}
       name={data?.name ?? props.name}
       thumbnailUrl={data?.thumbnailUrl ?? null}
-      source={t("みんなのモデル", "Community")}
+      source={t`みんなのモデル`}
     />
   )
 }
@@ -158,7 +159,7 @@ function UserLoraItem(
  * 生成画面の LoRA 欄（選択中の LoRA とウェイト、ライブラリから追加）
  */
 export function GenerationLoraSection() {
-  const t = useTranslation()
+  const { t } = useLingui()
   const context = useGenerationContext()
   const library = useModelLibraryLauncher()
   const compat = useLoraCompatibility()
@@ -180,10 +181,7 @@ export function GenerationLoraSection() {
     <section className="space-y-2.5">
       <ConfigSectionHeader
         title="LoRA"
-        tooltip={t(
-          "LoRA には SD1.5 用と SDXL 系（SDXL・Illustrious・NoobAI・Pony）用があり、同じ種類のモデルでだけ効きます。",
-          "LoRAs are made for SD1.5 or the SDXL family (SDXL, Illustrious, NoobAI, Pony) and only work with the same type of model.",
-        )}
+        tooltip={t`LoRA には SD1.5 用と SDXL 系（SDXL・Illustrious・NoobAI・Pony）用があり、同じ種類のモデルでだけ効きます。`}
         aside={
           <span
             className={cn(
@@ -199,16 +197,10 @@ export function GenerationLoraSection() {
       {selected.length === 0 ? (
         <p className="text-muted-foreground text-xs">
           {compat.checkpointFamily === "NONE"
-            ? t(
-                "今のモデルは LoRA に対応していません",
-                "This model doesn't support LoRA",
-              )
+            ? t`今のモデルは LoRA に対応していません`
             : compat.checkpointFamily !== null
-              ? t(
-                  `画風やキャラクターを足せます（今のモデルには ${loraFamilyLabel(compat.checkpointFamily)} 用の LoRA が効きます）`,
-                  `Add styles or characters (this model works with ${loraFamilyLabel(compat.checkpointFamily)} LoRAs)`,
-                )
-              : t("画風やキャラクターを足せます", "Add styles or characters")}
+              ? t`画風やキャラクターを足せます（今のモデルには ${loraFamilyLabel(compat.checkpointFamily)} 用の LoRA が効きます）`
+              : t`画風やキャラクターを足せます`}
         </p>
       ) : (
         <ul className="space-y-2">
@@ -241,7 +233,7 @@ export function GenerationLoraSection() {
                 key={lora.name}
                 name={lora.name}
                 thumbnailUrl={official?.thumbnailImageURL ?? null}
-                source={official?.genre || t("公式", "Official")}
+                source={official?.genre || t`公式`}
                 compat={loraCompat}
                 value={lora.value}
                 onChange={onChange}
@@ -260,7 +252,7 @@ export function GenerationLoraSection() {
         onFocus={preloadModelLibrary}
       >
         <PlusIcon />
-        {t("LoRAを追加", "Add LoRA")}
+        {t`LoRAを追加`}
       </ConfigWideButton>
     </section>
   )
@@ -273,6 +265,7 @@ function LoraCompatPanel(props: {
   compat: ReturnType<typeof useLoraCompatibility>
 }) {
   const t = useTranslation()
+  const { t: tl } = useLingui()
   const context = useGenerationContext()
   const library = useModelLibraryLauncher()
   const [isExpanded, setIsExpanded] = useState(false)
@@ -315,10 +308,7 @@ function LoraCompatPanel(props: {
           <TriangleAlertIcon className="mt-0.5 size-3.5 shrink-0 text-amber-500" />
           <span>
             {compat.checkpointFamily === "NONE"
-              ? t(
-                  `今のモデル（${compat.checkpointName}）は LoRA に対応していないため、${names}は生成に反映されません。`,
-                  `The current model (${compat.checkpointName}) doesn't support LoRA, so ${names} won't be applied.`,
-                )
+              ? tl`今のモデル（${compat.checkpointName}）は LoRA に対応していないため、${names}は生成に反映されません。`
               : t(
                   `${names}は${target ?? "別の種類"}用のため、今のモデル（${compat.checkpointName}）では効きません。`,
                   `${names} is made for ${target ?? "another type"}, so it won't work with the current model (${compat.checkpointName}).`,
@@ -328,10 +318,7 @@ function LoraCompatPanel(props: {
         {grid && (
           <div className="space-y-1.5">
             <p className="font-semibold text-xs">
-              {t(
-                `${target ?? ""}のモデルに切り替える`,
-                `Switch to a ${target ?? ""} model`,
-              )}
+              {tl`${target ?? ""}のモデルに切り替える`}
             </p>
             {grid}
           </div>
@@ -345,10 +332,7 @@ function LoraCompatPanel(props: {
           }}
           className="text-muted-foreground text-xs underline-offset-4 hover:text-foreground hover:underline"
         >
-          {t(
-            "効かない LoRA を外して、今のモデルで生成する",
-            "Remove these LoRAs and keep this model",
-          )}
+          {tl`効かない LoRA を外して、今のモデルで生成する`}
         </button>
       </div>
     )
@@ -365,11 +349,9 @@ function LoraCompatPanel(props: {
         className="flex w-full items-center gap-1.5 text-left text-muted-foreground text-xs hover:text-foreground"
       >
         <CheckIcon className="size-3.5 shrink-0 text-emerald-500" />
-        <span className="flex-1">
-          {t("今のモデルで使えます", "Works with the current model")}
-        </span>
+        <span className="flex-1">{tl`今のモデルで使えます`}</span>
         <span className="flex items-center gap-0.5">
-          {t("このLoRAに合うモデル", "Models for this LoRA")}
+          {tl`このLoRAに合うモデル`}
           <ChevronDownIcon
             className={cn(
               "size-3.5 transition-transform",

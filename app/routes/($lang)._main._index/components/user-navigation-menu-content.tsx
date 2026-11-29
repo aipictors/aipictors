@@ -1,3 +1,4 @@
+import { useLingui } from "@lingui/react/macro"
 import { type ApolloClient, useQuery } from "@apollo/client/index"
 import { useLocation, useNavigate } from "@remix-run/react"
 import { graphql } from "gql.tada"
@@ -39,7 +40,6 @@ import { ScrollArea } from "~/components/ui/scroll-area"
 import { UserAvatarWithFrame } from "~/components/user/user-avatar-with-frame"
 import { AuthContext } from "~/contexts/auth-context"
 import { useLocale } from "~/hooks/use-locale"
-import { useTranslation } from "~/hooks/use-translation"
 import { Link } from "~/lib/app/locale-router"
 import {
   getViewerRequestHeaders,
@@ -145,7 +145,7 @@ function UserNavigationMenuContent(props: Props) {
   const { theme, setTheme } = useTheme()
   const navigate = useNavigate()
   const location = useLocation()
-  const t = useTranslation()
+  const { t } = useLingui()
   const locale = useLocale()
 
   const followerCount = data?.viewer?.user?.followersCount ?? 0
@@ -229,7 +229,7 @@ function UserNavigationMenuContent(props: Props) {
   const coinLabel = (
     <span className="inline-flex items-center gap-1">
       <CoinIcon className="h-4 w-4 shrink-0" />
-      <span>{t("フリーコイン", "Free Coins")}</span>
+      <span>{t({ message: `フリーコイン`, context: "Free Coins" })}</span>
     </span>
   )
 
@@ -291,7 +291,7 @@ function UserNavigationMenuContent(props: Props) {
               to={getSensitiveLink("/following")}
               className={`cursor-pointer hover:underline ${userNavigationStyles.followLabel}`}
             >
-              {t("フォロー中", "Following")}
+              {t`フォロー中`}
             </Link>
           </div>
           <div className="text-center">
@@ -302,7 +302,7 @@ function UserNavigationMenuContent(props: Props) {
               to={getSensitiveLink("/followers")}
               className={`cursor-pointer hover:underline ${userNavigationStyles.followLabel}`}
             >
-              {t("フォロワー", "Followers")}
+              {t`フォロワー`}
             </Link>
           </div>
         </div>
@@ -316,7 +316,7 @@ function UserNavigationMenuContent(props: Props) {
               {freeCoinBalance ?? "-"}
             </span>
             <span className={userNavigationStyles.followLabel}>
-              {t("フリーコイン", "Free Coins")}
+              {t({ message: `フリーコイン`, context: "Free Coins" })}
             </span>
           </div>
           <div className="flex items-center gap-2">
@@ -325,7 +325,7 @@ function UserNavigationMenuContent(props: Props) {
               {premiumCoinBalance ?? "-"}
             </span>
             <span className={userNavigationStyles.followLabel}>
-              {t("プレミアムコイン", "Premium Coins")}
+              {t({ message: `プレミアムコイン`, context: "Premium Coins" })}
             </span>
           </div>
         </Link>
@@ -336,47 +336,47 @@ function UserNavigationMenuContent(props: Props) {
         <MenuItemLink
           href={getSensitiveLink(myPagePath)}
           icon={<UserCircleIcon className={userNavigationStyles.menuIcon} />}
-          label={t("マイページ", "My page")}
+          label={t`マイページ`}
         />
         <MenuItemLink
           href="/my"
           icon={<SquareKanbanIcon className={userNavigationStyles.menuIcon} />}
-          label={t("ダッシュボード", "Dashboard")}
+          label={t`ダッシュボード`}
         />
         <MenuItemLink
           href="/my/reports"
           icon={<BellIcon className={userNavigationStyles.menuIcon} />}
-          label={t("運営からのお知らせ", "Notices from the team")}
+          label={t`運営からのお知らせ`}
         />
         <MenuItemLink
           href="/achievements"
           icon={<MedalIcon className={userNavigationStyles.menuIcon} />}
-          label={t("実績", "Achievements")}
+          label={t`実績`}
         />
         <MenuItemLink
           href="/my/posts"
           icon={<SquareKanbanIcon className={userNavigationStyles.menuIcon} />}
-          label={t("自分の作品", "My posts")}
+          label={t`自分の作品`}
         />
         <MenuItemLink
           href="/requests/manage"
           icon={<HandCoinsIcon className={userNavigationStyles.menuIcon} />}
-          label={t("リクエスト", "Requests")}
+          label={t`リクエスト`}
         />
         <MenuItemLink
           href="/settings/creator-rewards"
           icon={<BanknoteIcon className={userNavigationStyles.menuIcon} />}
-          label={t("収益の受け取り", "Rewards payout")}
+          label={t`収益の受け取り`}
         />
         <MenuItemLink
           href="/settings/account/login"
           icon={<UserIcon className={userNavigationStyles.menuIcon} />}
-          label={t("アカウント", "Account")}
+          label={t`アカウント`}
         />
         <MenuItemLink
           href="/support/chat"
           icon={<MessageCircleIcon className={userNavigationStyles.menuIcon} />}
-          label={t("お問い合わせ", "Contact")}
+          label={t`お問い合わせ`}
         />
         <MenuItemLink
           href="/plus"
@@ -386,17 +386,17 @@ function UserNavigationMenuContent(props: Props) {
         <MenuItemLink
           href="/gacha"
           icon={<DicesIcon className={userNavigationStyles.menuIcon} />}
-          label={t("スペシャル枠ガチャ", "Special frame gacha")}
+          label={t`スペシャル枠ガチャ`}
         />
         <MenuItemLink
           href="/invite"
           icon={<GiftIcon className={userNavigationStyles.menuIcon} />}
-          label={t("友だちを招待", "Invite friends")}
+          label={t`友だちを招待`}
         />
         <MenuItemLink
           href="/settings"
           icon={<SettingsIcon className={userNavigationStyles.menuIcon} />}
-          label={t("設定", "Settings")}
+          label={t`設定`}
         />
         <DropdownMenuSub>
           <DropdownMenuSubTrigger className={userNavigationStyles.menuItem}>
@@ -404,14 +404,12 @@ function UserNavigationMenuContent(props: Props) {
             <span
               className={`${userNavigationStyles.menuText} ${userNavigationStyles.menuItemText}`}
             >
-              {t("テーマ", "Theme")}
+              {t`テーマ`}
             </span>
           </DropdownMenuSubTrigger>
           <DropdownMenuPortal>
             <DropdownMenuSubContent className="max-w-[180px] sm:max-w-[200px]">
-              <DropdownMenuLabel>
-                {t("テーマ変更", "Change Theme")}
-              </DropdownMenuLabel>
+              <DropdownMenuLabel>{t`テーマ変更`}</DropdownMenuLabel>
               <DropdownMenuSeparator />
               <DropdownMenuRadioGroup
                 value={mode}
@@ -420,13 +418,13 @@ function UserNavigationMenuContent(props: Props) {
                 }}
               >
                 <DropdownMenuRadioItem value="system">
-                  {t("デバイスモード使用", "Use device mode")}
+                  {t`デバイスモード使用`}
                 </DropdownMenuRadioItem>
                 <DropdownMenuRadioItem value="light">
-                  {t("ライト", "Light")}
+                  {t`ライト`}
                 </DropdownMenuRadioItem>
                 <DropdownMenuRadioItem value="dark">
-                  {t("ダーク", "Dark")}
+                  {t`ダーク`}
                 </DropdownMenuRadioItem>
               </DropdownMenuRadioGroup>
               <MenuItemLink
@@ -434,7 +432,7 @@ function UserNavigationMenuContent(props: Props) {
                 icon={
                   <SettingsIcon className={userNavigationStyles.menuIcon} />
                 }
-                label={t("その他のカラー", "Other colors")}
+                label={t`その他のカラー`}
               />
             </DropdownMenuSubContent>
           </DropdownMenuPortal>
@@ -449,14 +447,12 @@ function UserNavigationMenuContent(props: Props) {
             <span
               className={`${userNavigationStyles.menuText} ${userNavigationStyles.menuItemText}`}
             >
-              {t("言語/Language", "言語/Language")}
+              {t`言語/Language`}
             </span>
           </DropdownMenuSubTrigger>
           <DropdownMenuPortal>
             <DropdownMenuSubContent className="max-w-[160px] sm:max-w-[180px]">
-              <DropdownMenuLabel>
-                {t("言語変更", "Change Language")}
-              </DropdownMenuLabel>
+              <DropdownMenuLabel>{t`言語変更`}</DropdownMenuLabel>
               <DropdownMenuSeparator />
               <DropdownMenuRadioGroup
                 value={locale}
@@ -465,10 +461,10 @@ function UserNavigationMenuContent(props: Props) {
                 }}
               >
                 <DropdownMenuRadioItem value="ja">
-                  {t("日本語", "日本語")}
+                  {t`日本語`}
                 </DropdownMenuRadioItem>
                 <DropdownMenuRadioItem value="en">
-                  {t("English", "English")}
+                  {t`English`}
                 </DropdownMenuRadioItem>
               </DropdownMenuRadioGroup>
             </DropdownMenuSubContent>
@@ -490,7 +486,7 @@ function UserNavigationMenuContent(props: Props) {
           <span
             className={`${userNavigationStyles.menuText} ${userNavigationStyles.menuItemText}`}
           >
-            {t("ログアウト", "Logout")}
+            {t`ログアウト`}
           </span>
         </DropdownMenuItem>
       </ScrollArea>

@@ -1,5 +1,5 @@
+import { useLingui } from "@lingui/react/macro"
 import { ChevronDownIcon } from "lucide-react"
-import { useTranslation } from "~/hooks/use-translation"
 
 type Props = {
   /** 畳んでいるときに見せる、中に入っている項目 */
@@ -14,7 +14,7 @@ type Props = {
  * 閉じていても中身は残すので、入力した内容は消えない
  */
 export function PostFormAdvancedSection(props: Props) {
-  const t = useTranslation()
+  const { t } = useLingui()
 
   return (
     <details
@@ -24,7 +24,7 @@ export function PostFormAdvancedSection(props: Props) {
       <summary className="flex cursor-pointer list-none items-center justify-between gap-3 p-4 [&::-webkit-details-marker]:hidden">
         <span className="min-w-0">
           <span className="block font-bold text-sm">
-            {t("詳細設定", "Advanced settings")}
+            {t({ message: `詳細設定`, context: "Advanced settings" })}
           </span>
           <span className="block text-muted-foreground text-xs">
             {props.summary}

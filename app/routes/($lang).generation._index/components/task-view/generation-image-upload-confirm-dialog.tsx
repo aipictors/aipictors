@@ -1,3 +1,4 @@
+import { useLingui } from "@lingui/react/macro"
 import { FileUp } from "lucide-react"
 import { useState } from "react"
 import {
@@ -12,7 +13,6 @@ import {
   AlertDialogTrigger,
 } from "~/components/ui/alert-dialog"
 import { Button } from "~/components/ui/button"
-import { useTranslation } from "~/hooks/use-translation"
 
 type Props = {
   onClick: () => void
@@ -21,7 +21,7 @@ type Props = {
 }
 
 export function GenerationImageUploadConfirmDialog(props: Props) {
-  const t = useTranslation()
+  const { t } = useLingui()
   const [isOpen, setIsOpen] = useState(false)
 
   const handleNext = () => {
@@ -42,27 +42,22 @@ export function GenerationImageUploadConfirmDialog(props: Props) {
         >
           <div className="mx-2 flex items-center">
             <FileUp className="w-4" />
-            {t("投稿", "Post")}
+            {t`投稿`}
           </div>
         </Button>
       </AlertDialogTrigger>
       <AlertDialogContent>
         <AlertDialogHeader>
-          <AlertDialogTitle>{t("投稿する", "Post")}</AlertDialogTitle>
+          <AlertDialogTitle>{t`投稿する`}</AlertDialogTitle>
           <AlertDialogDescription>
-            {t(
-              "投稿サイトAipictorsに作品を投稿しますか？",
-              "Do you want to post this to Aipictors?",
-            )}
+            {t`投稿サイトAipictorsに作品を投稿しますか？`}
           </AlertDialogDescription>
         </AlertDialogHeader>
         <AlertDialogFooter>
           <AlertDialogCancel onClick={() => setIsOpen(false)}>
-            {t("キャンセル", "Cancel")}
+            {t`キャンセル`}
           </AlertDialogCancel>
-          <AlertDialogAction onClick={handleNext}>
-            {t("投稿", "Post")}
-          </AlertDialogAction>
+          <AlertDialogAction onClick={handleNext}>{t`投稿`}</AlertDialogAction>
         </AlertDialogFooter>
       </AlertDialogContent>
     </AlertDialog>

@@ -1,7 +1,7 @@
+import { useLingui } from "@lingui/react/macro"
 import { CheckIcon, CircleIcon, EyeIcon, Loader2Icon } from "lucide-react"
 import { LoginDialogButton } from "~/components/login-dialog-button"
 import { Button } from "~/components/ui/button"
-import { useTranslation } from "~/hooks/use-translation"
 import { cn } from "~/lib/utils"
 
 type Props = {
@@ -23,7 +23,7 @@ type Props = {
  * 画面の下に固定する投稿ボタン。あと何を入れれば投稿できるかを横に出す
  */
 export function PostFormSubmitBar(props: Props) {
-  const t = useTranslation()
+  const { t } = useLingui()
 
   return (
     <>
@@ -65,13 +65,13 @@ export function PostFormSubmitBar(props: Props) {
                 onClick={props.onPreview}
               >
                 <EyeIcon className="size-4" />
-                {t("プレビュー", "Preview")}
+                {t`プレビュー`}
               </Button>
             )}
             {props.isNotLoggedIn ? (
               <LoginDialogButton
                 className="h-11 shrink-0 rounded-full px-6 font-bold"
-                label={t("ログインして投稿", "Log in to post")}
+                label={t`ログインして投稿`}
               />
             ) : (
               <Button
@@ -83,7 +83,7 @@ export function PostFormSubmitBar(props: Props) {
                 {props.isLoading && (
                   <Loader2Icon className="mr-2 size-4 animate-spin" />
                 )}
-                {props.submitLabel ?? t("投稿する", "Post")}
+                {props.submitLabel ?? t`投稿する`}
               </Button>
             )}
           </div>

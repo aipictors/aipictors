@@ -1,3 +1,4 @@
+import { useLingui } from "@lingui/react/macro"
 import { useMutation } from "@apollo/client/index"
 import { graphql } from "gql.tada"
 import { Loader2Icon } from "lucide-react"
@@ -19,7 +20,6 @@ import {
 } from "~/components/ui/sheet"
 import { Textarea } from "~/components/ui/textarea"
 import { useIpAddress } from "~/hooks/use-ip-address"
-import { useTranslation } from "~/hooks/use-translation"
 import {
   logError,
   logInfo,
@@ -273,7 +273,7 @@ const summarizeError = (error: unknown) => {
 export function GeminiImageModificationDialog(props: Props) {
   const [prompt, setPrompt] = useState("")
   const [isCreatingTask, setIsCreatingTask] = useState(false)
-  const t = useTranslation()
+  const { t } = useLingui()
 
   // IPアドレス取得（バックエンド側でスキーマ更新後に有効化）
   const { ipInfo } = useIpAddress()
@@ -336,12 +336,7 @@ export function GeminiImageModificationDialog(props: Props) {
 
   const handleSubmit = async () => {
     if (!prompt.trim()) {
-      toast.error(
-        t(
-          "修正内容を入力してください",
-          "Please enter modification instructions",
-        ),
-      )
+      toast.error(t`修正内容を入力してください`)
       return
     }
 
@@ -425,12 +420,7 @@ export function GeminiImageModificationDialog(props: Props) {
           props.onTaskCreated(result.data.createGeminiImageGenerationTask)
         }
 
-        toast.success(
-          t(
-            "画像修正リクエストを送信しました",
-            "Image modification request sent",
-          ),
-        )
+        toast.success(t`画像修正リクエストを送信しました`)
         props.onClose()
         return
       } catch (error) {
@@ -456,22 +446,17 @@ export function GeminiImageModificationDialog(props: Props) {
             details.graphQLErrors?.[0]?.message || details.networkErrorMessage
           const friendly =
             code === "UNAUTHENTICATED"
-              ? t("ログインが必要です", "Login required")
+              ? t`ログインが必要です`
               : code === "FORBIDDEN"
-                ? t("権限がありません", "Forbidden")
+                ? t`権限がありません`
                 : code === "INSUFFICIENT_CREDITS"
-                  ? t(
-                      "残り枚数が不足しています",
-                      "Insufficient credits remaining",
-                    )
+                  ? t`残り枚数が不足しています`
                   : undefined
 
           toast.error(
             friendly ??
-              t(
-                "画像修正タスクの作成に失敗しました",
-                "Failed to create image modification task",
-              ) + (message ? `: ${message}` : ""),
+              t`画像修正タスクの作成に失敗しました` +
+                (message ? `: ${message}` : ""),
           )
           return
         }
@@ -526,12 +511,7 @@ export function GeminiImageModificationDialog(props: Props) {
           props.onTaskCreated(result.data.createGeminiImageGenerationTask)
         }
 
-        toast.success(
-          t(
-            "画像修正リクエストを送信しました",
-            "Image modification request sent",
-          ),
-        )
+        toast.success(t`画像修正リクエストを送信しました`)
         props.onClose()
       } catch (error) {
         const details = summarizeError(error)
@@ -548,24 +528,19 @@ export function GeminiImageModificationDialog(props: Props) {
 
         const friendly =
           code === "UNAUTHENTICATED"
-            ? t("ログインが必要です", "Login required")
+            ? t`ログインが必要です`
             : code === "FORBIDDEN"
-              ? t("権限がありません", "Forbidden")
+              ? t`権限がありません`
               : code === "INSUFFICIENT_CREDITS"
-                ? t(
-                    "残り枚数が不足しています",
-                    "Insufficient credits remaining",
-                  )
+                ? t`残り枚数が不足しています`
                 : code === "BAD_USER_INPUT"
-                  ? t("入力内容をご確認ください", "Bad user input")
+                  ? t`入力内容をご確認ください`
                   : undefined
 
         toast.error(
           friendly ??
-            t(
-              "画像修正タスクの作成に失敗しました",
-              "Failed to create image modification task",
-            ) + (message ? `: ${message}` : ""),
+            t`画像修正タスクの作成に失敗しました` +
+              (message ? `: ${message}` : ""),
         )
       }
     } finally {
@@ -586,14 +561,9 @@ export function GeminiImageModificationDialog(props: Props) {
         >
           <div className="flex h-full flex-col">
             <SheetHeader className="border-b p-4">
-              <SheetTitle>
-                {t("AI画像修正", "AI Image Modification")}
-              </SheetTitle>
+              <SheetTitle>{t`AI画像修正`}</SheetTitle>
               <p className="pt-2 text-left text-amber-600 text-sm dark:text-amber-400">
-                {t(
-                  "画像修正はFreeプランでは1日3回まで、Liteプランでは1日5回まで、Standard / Premiumプランは回数制限なしです。",
-                  "Image modification is limited to 3/day for Free and 5/day for Lite. Standard and Premium are unlimited.",
-                )}
+                {t`画像修正はFreeプランでは1日3回まで、Liteプランでは1日5回まで、Standard / Premiumプランは回数制限なしです。`}
               </p>
             </SheetHeader>
             <div
@@ -614,19 +584,14 @@ export function GeminiImageModificationDialog(props: Props) {
 
               {/* 修正指示入力 */}
               <div className="space-y-2">
-                <Label htmlFor="modification-prompt">
-                  {t("修正内容", "Modification Instructions")}
-                </Label>
+                <Label htmlFor="modification-prompt">{t`修正内容`}</Label>
                 <Textarea
                   id="modification-prompt"
                   ref={textareaRef}
                   value={prompt}
                   onChange={(e) => setPrompt(e.target.value)}
                   onFocus={handleTextareaFocus}
-                  placeholder={t(
-                    "どのように画像を修正(50コイン消費)したいかを詳しく説明してください...",
-                    "Please describe in detail how you want to modify the image...",
-                  )}
+                  placeholder={t`どのように画像を修正(50コイン消費)したいかを詳しく説明してください...`}
                   className="min-h-32 scroll-mb-24"
                   maxLength={2000}
                 />
@@ -641,7 +606,7 @@ export function GeminiImageModificationDialog(props: Props) {
                 onClick={props.onClose}
                 disabled={isCreatingTask}
               >
-                {t("キャンセル", "Cancel")}
+                {t`キャンセル`}
               </Button>
               <Button
                 onClick={handleSubmit}
@@ -650,9 +615,7 @@ export function GeminiImageModificationDialog(props: Props) {
                 {isCreatingTask && (
                   <Loader2Icon className="mr-2 h-4 w-4 animate-spin" />
                 )}
-                {isCreatingTask
-                  ? t("修正中...", "Modifying...")
-                  : t("画像を修正(50コイン消費)", "Modify Image")}
+                {isCreatingTask ? t`修正中...` : t`画像を修正(50コイン消費)`}
               </Button>
             </div>
           </div>
@@ -668,15 +631,12 @@ export function GeminiImageModificationDialog(props: Props) {
     >
       <DialogContent className="max-w-2xl">
         <DialogHeader>
-          <DialogTitle>{t("AI画像修正", "AI Image Modification")}</DialogTitle>
+          <DialogTitle>{t`AI画像修正`}</DialogTitle>
         </DialogHeader>
 
         <div className="space-y-4">
           <p className="text-amber-600 text-sm dark:text-amber-400">
-            {t(
-              "画像修正はFreeプランでは1日3回まで、Liteプランでは1日5回まで、Standard / Premiumプランは回数制限なしです。",
-              "Image modification is limited to 3/day for Free and 5/day for Lite. Standard and Premium are unlimited.",
-            )}
+            {t`画像修正はFreeプランでは1日3回まで、Liteプランでは1日5回まで、Standard / Premiumプランは回数制限なしです。`}
           </p>
           {/* 元画像プレビュー */}
           <div className="flex justify-center">
@@ -689,17 +649,12 @@ export function GeminiImageModificationDialog(props: Props) {
 
           {/* 修正指示入力 */}
           <div className="space-y-2">
-            <Label htmlFor="modification-prompt">
-              {t("修正内容", "Modification Instructions")}
-            </Label>
+            <Label htmlFor="modification-prompt">{t`修正内容`}</Label>
             <Textarea
               id="modification-prompt"
               value={prompt}
               onChange={(e) => setPrompt(e.target.value)}
-              placeholder={t(
-                "どのように画像を修正(50コイン消費)したいかを詳しく説明してください...",
-                "Please describe in detail how you want to modify the image...",
-              )}
+              placeholder={t`どのように画像を修正(50コイン消費)したいかを詳しく説明してください...`}
               className="min-h-32"
               maxLength={2000}
             />
@@ -715,7 +670,7 @@ export function GeminiImageModificationDialog(props: Props) {
               onClick={props.onClose}
               disabled={isCreatingTask}
             >
-              {t("キャンセル", "Cancel")}
+              {t`キャンセル`}
             </Button>
             <Button
               onClick={handleSubmit}
@@ -724,9 +679,7 @@ export function GeminiImageModificationDialog(props: Props) {
               {isCreatingTask && (
                 <Loader2Icon className="mr-2 h-4 w-4 animate-spin" />
               )}
-              {isCreatingTask
-                ? t("修正中...", "Modifying...")
-                : t("画像を修正(50コイン消費)", "Modify Image")}
+              {isCreatingTask ? t`修正中...` : t`画像を修正(50コイン消費)`}
             </Button>
           </div>
         </div>

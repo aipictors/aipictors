@@ -1,8 +1,8 @@
+import { useLingui } from "@lingui/react/macro"
 import { useQuery } from "@apollo/client/index"
 import { graphql } from "gql.tada"
 import { Heart, Sparkles, Trophy } from "lucide-react"
 import { useEffect } from "react"
-import { useTranslation } from "~/hooks/use-translation"
 import { Link } from "~/lib/app/locale-router"
 import { logEvent } from "~/utils/event-log"
 import { trackGrowthEvent } from "~/utils/track-growth-event"
@@ -16,7 +16,7 @@ type Props = {
  * 初投稿なら、おすすめでの優先表示と公式botからの反応が届くことを伝える。ほかの人の作品への反応・お題への参加を案内する
  */
 export function PostNextSteps(props: Props) {
-  const t = useTranslation()
+  const { t } = useLingui()
 
   const { data, refetch } = useQuery(postNextStepsWorkQuery, {
     variables: { id: props.workId },
@@ -54,23 +54,15 @@ export function PostNextSteps(props: Props) {
       {isFirstPost && (
         <div className="rounded-md border border-pink-300 bg-pink-50 p-3 text-sm dark:border-pink-900 dark:bg-pink-950/40">
           <p className="font-bold">
-            {t(
-              "🎉 はじめての投稿おめでとうございます！",
-              "🎉 Congratulations on your first post!",
-            )}
+            {t`🎉 はじめての投稿おめでとうございます！`}
           </p>
           <p className="mt-1 opacity-80">
-            {t(
-              "これから48時間、新人さんの作品として「おすすめ」で優先して表示されます。公式botのぴくたーちゃんからも、いいねと歓迎のコメントが届きます。",
-              "For the next 48 hours, your work will be featured in the For you feed as a newcomer's work. Our official bot Pictor-chan will also send a like and a welcome comment.",
-            )}
+            {t`これから48時間、新人さんの作品として「おすすめ」で優先して表示されます。公式botのぴくたーちゃんからも、いいねと歓迎のコメントが届きます。`}
           </p>
         </div>
       )}
       <div className="space-y-1">
-        <p className="font-bold text-sm">
-          {t("次にやってみよう", "What to do next")}
-        </p>
+        <p className="font-bold text-sm">{t`次にやってみよう`}</p>
         <Link
           to="/new-works"
           onClick={() => onClick("new_works")}
@@ -78,15 +70,9 @@ export function PostNextSteps(props: Props) {
         >
           <Heart className="mt-0.5 size-4 shrink-0 text-pink-500" />
           <span>
-            {t(
-              "ほかの人の新着作品にいいね・コメントする",
-              "Like and comment on other new works",
-            )}
+            {t`ほかの人の新着作品にいいね・コメントする`}
             <span className="block text-xs opacity-70">
-              {t(
-                "反応すると、あなたの作品を見に来てもらえるきっかけになります",
-                "Reacting to others is a great way to get them to visit your works",
-              )}
+              {t`反応すると、あなたの作品を見に来てもらえるきっかけになります`}
             </span>
           </span>
         </Link>
@@ -97,12 +83,9 @@ export function PostNextSteps(props: Props) {
         >
           <Sparkles className="mt-0.5 size-4 shrink-0 text-amber-500" />
           <span>
-            {t("今日のお題に参加する", "Join today's theme")}
+            {t`今日のお題に参加する`}
             <span className="block text-xs opacity-70">
-              {t(
-                "お題の作品はお題のページにまとめて表示されます",
-                "Theme works are listed together on the theme page",
-              )}
+              {t`お題の作品はお題のページにまとめて表示されます`}
             </span>
           </span>
         </Link>
@@ -114,12 +97,9 @@ export function PostNextSteps(props: Props) {
           >
             <Trophy className="mt-0.5 size-4 shrink-0 text-sky-500" />
             <span>
-              {t("ルーキーランキングを見る", "See the rookie ranking")}
+              {t`ルーキーランキングを見る`}
               <span className="block text-xs opacity-70">
-                {t(
-                  "新人さんだけの毎日のランキングです",
-                  "A daily ranking just for newcomers",
-                )}
+                {t`新人さんだけの毎日のランキングです`}
               </span>
             </span>
           </Link>

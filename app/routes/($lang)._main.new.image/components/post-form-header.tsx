@@ -1,6 +1,6 @@
+import { useLingui } from "@lingui/react/macro"
 import { useLocation } from "@remix-run/react"
 import { FileText, Film, Image } from "lucide-react"
-import { useTranslation } from "~/hooks/use-translation"
 import { cn } from "~/lib/utils"
 
 type Props = {
@@ -8,7 +8,7 @@ type Props = {
 }
 
 export function PostFormHeader(props: Props) {
-  const t = useTranslation()
+  const { t } = useLingui()
   const location = useLocation()
 
   const sensitivePath = /\/r($|\/)/.test(location.pathname)
@@ -38,20 +38,20 @@ export function PostFormHeader(props: Props) {
           <Film className="hidden size-4 md:block" />
         </>
       ),
-      label: t("イラスト・動画", "Illustration / Video"),
+      label: t`イラスト・動画`,
     },
     {
       href: getSensitiveLink("/new/text"),
       isSelected: isTextSelected,
       icon: <FileText className="size-4" />,
-      label: t("小説・コラム", "Text / Column"),
+      label: t`小説・コラム`,
     },
   ]
 
   return (
     <div className="space-y-3">
       <h1 className="font-bold text-xl md:text-2xl">
-        {t("作品を投稿", "Post your work")}
+        {t({ message: `作品を投稿`, context: "Post your work" })}
       </h1>
       {/* 入力中に別の種類へ移るときは確認を出したいので、普通のリンクで移動する */}
       <nav className="grid grid-cols-2 gap-1 rounded-full bg-muted p-1">

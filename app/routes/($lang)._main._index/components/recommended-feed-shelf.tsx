@@ -1,3 +1,4 @@
+import { useLingui } from "@lingui/react/macro"
 import { useQuery } from "@apollo/client/index"
 import { graphql } from "gql.tada"
 import { ChevronRightIcon } from "lucide-react"
@@ -5,7 +6,6 @@ import { useContext } from "react"
 import { CroppedWorkSquare } from "~/components/cropped-work-square"
 import { PhotoAlbumWorkFragment } from "~/components/responsive-photo-works-album"
 import { AuthContext } from "~/contexts/auth-context"
-import { useTranslation } from "~/hooks/use-translation"
 import { useViewerRatings } from "~/hooks/use-viewer-ratings"
 import { Link } from "~/lib/app/locale-router"
 
@@ -20,7 +20,7 @@ type Props = {
  * 中身が無ければ何も出さない
  */
 export function RecommendedFeedShelf(props: Props) {
-  const t = useTranslation()
+  const { t } = useLingui()
   const authContext = useContext(AuthContext)
   const viewerRatings = useViewerRatings()
 
@@ -47,7 +47,7 @@ export function RecommendedFeedShelf(props: Props) {
           to={props.link}
           className="flex items-center text-muted-foreground text-xs hover:text-foreground"
         >
-          {t("すべて見る", "See all")}
+          {t`すべて見る`}
           <ChevronRightIcon className="size-4" />
         </Link>
       </div>

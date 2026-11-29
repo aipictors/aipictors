@@ -1,5 +1,5 @@
+import { useLingui } from "@lingui/react/macro"
 import { toast } from "sonner"
-import { useTranslation } from "~/hooks/use-translation"
 import { useGenerationContext } from "~/routes/($lang).generation._index/hooks/use-generation-context"
 import { useGenerationScheduler } from "~/routes/($lang).generation._index/hooks/use-generation-scheduler"
 import { toTaskSizeType } from "~/routes/($lang).generation._index/types/generation-size"
@@ -11,7 +11,7 @@ import type { GenerationInfoEntry } from "~/routes/($lang).generation._index/uti
 export function useApplyGenerationInfo() {
   const context = useGenerationContext()
   const [, setScheduler] = useGenerationScheduler()
-  const t = useTranslation()
+  const { t } = useLingui()
 
   return (entry: GenerationInfoEntry) => {
     context.updateSettings(
@@ -32,6 +32,6 @@ export function useApplyGenerationInfo() {
       null,
     )
     setScheduler(entry.scheduler ?? null)
-    toast(t("設定を復元しました", "Settings restored"))
+    toast(t({ message: `設定を復元しました`, context: "Settings restored" }))
   }
 }

@@ -1,5 +1,5 @@
+import { useLingui } from "@lingui/react/macro"
 import { CheckCircle2Icon } from "lucide-react"
-import { useTranslation } from "~/hooks/use-translation"
 import { Link } from "~/lib/app/locale-router"
 import { cn } from "~/lib/utils"
 
@@ -13,15 +13,15 @@ type Props = {
  * 生成履歴の「投稿済み」の印。押すと作品を別のタブで開く
  */
 export function GenerationPostedBadge(props: Props) {
-  const t = useTranslation()
-  const label = t("投稿済み", "Posted")
+  const { t } = useLingui()
+  const label = t`投稿済み`
 
   return (
     <Link
       to={`/posts/${props.workId}`}
       target="_blank"
       rel="noopener noreferrer"
-      title={t("投稿した作品を開く", "Open the posted work")}
+      title={t`投稿した作品を開く`}
       aria-label={label}
       onClick={(event) => event.stopPropagation()}
       className={cn(

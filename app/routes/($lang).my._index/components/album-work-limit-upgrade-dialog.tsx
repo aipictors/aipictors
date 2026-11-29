@@ -1,3 +1,4 @@
+import { useLingui } from "@lingui/react/macro"
 import { CrownIcon } from "lucide-react"
 import {
   Dialog,
@@ -6,7 +7,6 @@ import {
   DialogHeader,
   DialogTitle,
 } from "~/components/ui/dialog"
-import { useTranslation } from "~/hooks/use-translation"
 import { PlusAbout } from "~/routes/($lang)._main.plus._index/components/plus-about"
 import {
   type AlbumWorkLimitPassType,
@@ -23,7 +23,7 @@ type Props = {
 }
 
 export function AlbumWorkLimitUpgradeDialog(props: Props) {
-  const t = useTranslation()
+  const { t } = useLingui()
   const currentLimit = getAlbumWorksLimit(props.currentPassType)
 
   return (
@@ -32,28 +32,19 @@ export function AlbumWorkLimitUpgradeDialog(props: Props) {
         <DialogHeader>
           <DialogTitle className="flex items-center gap-2">
             <CrownIcon className="size-5 text-amber-500" />
-            {t("シリーズ作品数アップグレード", "Upgrade series work capacity")}
+            {t`シリーズ作品数アップグレード`}
           </DialogTitle>
           <DialogDescription>
-            {t(
-              `現在の上限は${currentLimit}作品です。無料で${FREE_ALBUM_WORKS_LIMIT}作品、ライト以上で${LITE_ALBUM_WORKS_LIMIT}作品、スタンダード以上で${STANDARD_ALBUM_WORKS_LIMIT}作品まで追加できます。`,
-              `Your current limit is ${currentLimit} works. Free users can add up to ${FREE_ALBUM_WORKS_LIMIT}, Lite or above up to ${LITE_ALBUM_WORKS_LIMIT}, and Standard or above up to ${STANDARD_ALBUM_WORKS_LIMIT}.`,
-            )}
+            {t`現在の上限は${currentLimit}作品です。無料で${FREE_ALBUM_WORKS_LIMIT}作品、ライト以上で${LITE_ALBUM_WORKS_LIMIT}作品、スタンダード以上で${STANDARD_ALBUM_WORKS_LIMIT}作品まで追加できます。`}
           </DialogDescription>
         </DialogHeader>
 
         <div className="rounded-xl border bg-muted/30 p-4 text-sm">
           <p className="font-medium">
-            {t(
-              "シリーズをPart 2に分けずに、ひとつのシリーズへまとめて登録できます。",
-              "Keep more works together in one series instead of splitting them into multiple parts.",
-            )}
+            {t`シリーズをPart 2に分けずに、ひとつのシリーズへまとめて登録できます。`}
           </p>
           <p className="mt-2 text-muted-foreground">
-            {t(
-              "上限に達した場合はプランアップグレードで追加登録数を拡張できます。",
-              "When you hit the limit, upgrading your plan expands how many works you can add.",
-            )}
+            {t`上限に達した場合はプランアップグレードで追加登録数を拡張できます。`}
           </p>
         </div>
 

@@ -1,3 +1,4 @@
+import { useLingui } from "@lingui/react/macro"
 import { useMutation } from "@apollo/client/index"
 import { graphql } from "gql.tada"
 import { Loader2Icon, PlusIcon, Search, XIcon } from "lucide-react"
@@ -14,7 +15,6 @@ import {
   SelectTrigger,
   SelectValue,
 } from "~/components/ui/select"
-import { useTranslation } from "~/hooks/use-translation"
 import type { AiModel } from "~/routes/($lang)._main.new.image/types/model"
 import {
   canAddAiModel,
@@ -37,7 +37,7 @@ export function PostFormItemModel({ model, models, setModel }: Props) {
     CreateAiModelMutation,
   )
 
-  const t = useTranslation()
+  const { t } = useLingui()
 
   const allModels = [
     ...models,
@@ -53,45 +53,27 @@ export function PostFormItemModel({ model, models, setModel }: Props) {
   const toErrorMessage = (error: unknown) => {
     const reason = toCreateErrorReason(error)
     if (reason === "EMPTY") {
-      return t("モデル名を入力してください", "Please enter a model name")
+      return t`モデル名を入力してください`
     }
     if (reason === "TOO_LONG") {
-      return t(
-        "モデル名は50文字までです",
-        "Model names can be up to 50 characters",
-      )
+      return t`モデル名は50文字までです`
     }
     if (reason === "INVALID_CHARACTERS") {
-      return t(
-        "モデル名に改行や使えない文字が入っています",
-        "The model name contains line breaks or unsupported characters",
-      )
+      return t`モデル名に改行や使えない文字が入っています`
     }
     if (reason === "URL") {
-      return t(
-        "モデル名に URL は入れられません",
-        "Model names cannot contain URLs",
-      )
+      return t`モデル名に URL は入れられません`
     }
     if (reason === "HIDDEN") {
-      return t(
-        "この名前のモデルは追加できません",
-        "A model with this name cannot be added",
-      )
+      return t`この名前のモデルは追加できません`
     }
     if (reason === "LIMIT") {
-      return t(
-        "モデルを追加できるのは1日5件までです",
-        "You can add up to 5 models per day",
-      )
+      return t`モデルを追加できるのは1日5件までです`
     }
     if (reason === "UNAUTHENTICATED") {
-      return t(
-        "モデルを追加するにはログインしてください",
-        "Please log in to add a model",
-      )
+      return t`モデルを追加するにはログインしてください`
     }
-    return t("モデルを追加できませんでした", "Could not add the model")
+    return t`モデルを追加できませんでした`
   }
 
   // 一覧にない名前のモデルを足して、この作品に設定する（同じ名前のモデルがあればそれが選ばれる）
@@ -111,9 +93,7 @@ export function PostFormItemModel({ model, models, setModel }: Props) {
       )
       setModel(added.id)
       setSearchTerm("")
-      toast.success(
-        t(`「${added.name}」を選びました`, `Selected "${added.name}"`),
-      )
+      toast.success(t`「${added.name}」を選びました`)
     } catch (error) {
       toast.error(toErrorMessage(error))
     }
@@ -151,7 +131,7 @@ export function PostFormItemModel({ model, models, setModel }: Props) {
     <Card>
       <CardContent className="space-y-2 p-4">
         <div className="flex items-center justify-between">
-          <p className="font-bold text-sm">{t("使用AI", "Used AI")}</p>
+          <p className="font-bold text-sm">{t`使用AI`}</p>
           {model && (
             <Button
               type="button"
@@ -159,7 +139,7 @@ export function PostFormItemModel({ model, models, setModel }: Props) {
               size="sm"
               onClick={clearModel}
               className="h-6 w-6 p-0"
-              title={t("選択をクリア", "Clear selection")}
+              title={t`選択をクリア`}
             >
               <XIcon className="h-4 w-4" />
             </Button>
@@ -169,7 +149,7 @@ export function PostFormItemModel({ model, models, setModel }: Props) {
           <div className="relative">
             <Input
               type="text"
-              placeholder={t("フィルター", "Filter")}
+              placeholder={t`フィルター`}
               value={searchTerm}
               onChange={(e: { target: { value: SetStateAction<string> } }) =>
                 setSearchTerm(e.target.value)
@@ -183,9 +163,7 @@ export function PostFormItemModel({ model, models, setModel }: Props) {
           </div>
           <Select value={model ?? ""} onValueChange={setModel}>
             <SelectTrigger className="w-full">
-              <SelectValue
-                placeholder={t("AIモデルを選択", "Select AI model")}
-              />
+              <SelectValue placeholder={t`AIモデルを選択`} />
             </SelectTrigger>
             <SelectContent>
               <SelectGroup>
@@ -213,13 +191,10 @@ export function PostFormItemModel({ model, models, setModel }: Props) {
               ) : (
                 <PlusIcon className="mr-1 h-4 w-4 shrink-0" />
               )}
-              {t(`「${newModelName}」を追加`, `Add "${newModelName}"`)}
+              {t`「${newModelName}」を追加`}
             </Button>
             <p className="text-muted-foreground text-xs">
-              {t(
-                "一覧にないモデルは名前を入れて追加できます。追加したモデルはみんなの一覧にも出ます。",
-                "If your model is not listed, type its name to add it. Added models appear in everyone's list.",
-              )}
+              {t`一覧にないモデルは名前を入れて追加できます。追加したモデルはみんなの一覧にも出ます。`}
             </p>
           </div>
         )}

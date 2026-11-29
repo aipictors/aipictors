@@ -1,3 +1,4 @@
+import { useLingui } from "@lingui/react/macro"
 import { Check, Loader2, Sparkles } from "lucide-react"
 import { useEffect, useRef } from "react"
 import { PlanChangeConfirm } from "~/components/plan-upsell/member-limit-upsell"
@@ -67,6 +68,7 @@ const PLANS = [
  */
 export function GenerationPlanUpgradeDialog(props: Props) {
   const t = useTranslation()
+  const { t: tl } = useLingui()
 
   const hostId = useRef(Symbol("generation-plan-upgrade"))
   useEffect(() => registerGenerationPlanUpgradeHost(hostId.current), [])
@@ -134,10 +136,7 @@ export function GenerationPlanUpgradeDialog(props: Props) {
           </DialogTitle>
           <DialogDescription>
             {request?.description ??
-              t(
-                "プランに入ると、このまま続けて使えます。",
-                "Join a plan to use this right away.",
-              )}
+              tl`プランに入ると、このまま続けて使えます。`}
           </DialogDescription>
         </DialogHeader>
 
@@ -182,15 +181,12 @@ export function GenerationPlanUpgradeDialog(props: Props) {
                       {t(plan.name[0], plan.name[1])}
                       {index === 0 && (
                         <span className="rounded-full bg-violet-600 px-2 py-0.5 font-normal text-white text-xs">
-                          {t("これで使えます", "Unlocks this")}
+                          {tl`これで使えます`}
                         </span>
                       )}
                       {isTrialPlan && (
                         <span className="rounded-md bg-fuchsia-600 px-1.5 py-0.5 font-bold text-white text-xs">
-                          {t(
-                            `${TRIAL_DAYS}日間無料`,
-                            `${TRIAL_DAYS} days free`,
-                          )}
+                          {tl`${TRIAL_DAYS}日間無料`}
                         </span>
                       )}
                     </div>
@@ -207,10 +203,10 @@ export function GenerationPlanUpgradeDialog(props: Props) {
                     {isTrialPlan ? (
                       <>
                         <span className="text-fuchsia-600 dark:text-fuchsia-300">
-                          {t("無料", "Free")}
+                          {tl`無料`}
                         </span>
                         <div className="font-normal text-muted-foreground text-xs">
-                          {t(`その後${plan.price}/月`, `then ${plan.price}/mo`)}
+                          {tl`その後${plan.price}/月`}
                         </div>
                       </>
                     ) : isFree ? (
@@ -219,17 +215,17 @@ export function GenerationPlanUpgradeDialog(props: Props) {
                           {plan.firstMonth}
                         </span>
                         <span className="font-normal text-muted-foreground text-xs">
-                          {t("/初月", " first month")}
+                          {tl`/初月`}
                         </span>
                         <div className="font-normal text-muted-foreground text-xs">
-                          {t(`2か月目から${plan.price}`, `then ${plan.price}`)}
+                          {tl`2か月目から${plan.price}`}
                         </div>
                       </>
                     ) : (
                       <>
                         {plan.price}
                         <span className="font-normal text-muted-foreground text-xs">
-                          {t("/月", "/mo")}
+                          {tl`/月`}
                         </span>
                       </>
                     )}
@@ -239,9 +235,9 @@ export function GenerationPlanUpgradeDialog(props: Props) {
                         change.loading === "preview") ? (
                         <Loader2 className="ml-auto size-3 animate-spin" />
                       ) : memberPassType !== null ? (
-                        t("プランを変更 →", "Switch plan →")
+                        tl`プランを変更 →`
                       ) : (
-                        t("決済へ進む →", "Checkout →")
+                        tl`決済へ進む →`
                       )}
                     </div>
                   </div>
@@ -252,7 +248,7 @@ export function GenerationPlanUpgradeDialog(props: Props) {
               <TrialTerms />
             ) : (
               <p className="text-center text-[11px] text-muted-foreground">
-                {t("いつでも解約できます", "Cancel anytime")}
+                {tl`いつでも解約できます`}
               </p>
             )}
           </div>
@@ -266,14 +262,14 @@ export function GenerationPlanUpgradeDialog(props: Props) {
             className="inline-flex min-h-9 items-center gap-1 text-muted-foreground underline-offset-4 hover:text-foreground hover:underline"
           >
             <Sparkles className="size-3.5" />
-            {t("プランを比べる（年払いあり）", "Compare all plans")}
+            {tl`プランを比べる（年払いあり）`}
           </Link>
           <button
             type="button"
             onClick={closeGenerationPlanUpgrade}
             className="min-h-9 text-muted-foreground underline-offset-4 hover:text-foreground hover:underline"
           >
-            {t("今はしない", "Not now")}
+            {tl`今はしない`}
           </button>
         </div>
       </DialogContent>

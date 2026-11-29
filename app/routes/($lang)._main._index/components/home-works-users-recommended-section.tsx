@@ -1,9 +1,9 @@
+import { useLingui } from "@lingui/react/macro"
 import { useQuery } from "@apollo/client/index"
 import { type FragmentOf, graphql } from "gql.tada"
 import { useContext, useEffect, useMemo } from "react"
 import { config } from "~/config"
 import { AuthContext } from "~/contexts/auth-context"
-import { useTranslation } from "~/hooks/use-translation"
 import { useViewerHiddenUserIds } from "~/hooks/use-viewer-hidden-user-ids"
 import { useViewerRatings } from "~/hooks/use-viewer-ratings"
 import type { IntrospectionEnum } from "~/lib/introspection-enum"
@@ -101,21 +101,18 @@ export function HomeWorksUsersRecommendedSection(props: Props) {
     props.onWorksLoaded?.([...workDisplayed, ...fillWorks])
   }, [workDisplayed, props.fillWorks])
 
-  const t = useTranslation()
+  const { t } = useLingui()
 
   return (
     <>
       {workDisplayed.length > 0 && (
         <HomeRecommendedWorkList
-          title={t("ユーザからの推薦", "Recommended by users")}
+          title={t`ユーザからの推薦`}
           works={workDisplayed}
-          description={t(
-            "Aipictors＋の会員が推薦した作品",
-            "Works recommended by Aipictors+ members",
-          )}
+          description={t`Aipictors＋の会員が推薦した作品`}
           link="/home/recommended"
           // 「More」だけだとリンク先が分からない（Lighthouse の SEO「リンクにわかりやすいテキスト」）
-          linkLabel={t("もっと見る", "All recommended")}
+          linkLabel={t({ message: `もっと見る`, context: "All recommended" })}
           isCropped={false}
           isShowProfile={true}
           fillRows={true}
@@ -128,14 +125,11 @@ export function HomeWorksUsersRecommendedSection(props: Props) {
       )}
       {restFillWorks.length > 0 && (
         <HomeRecommendedWorkList
-          title={t("ほかのおすすめ", "More picks")}
-          description={t(
-            "直近 3 日の作品から、反応の多い作品やあなたの好みに近い作品",
-            "Popular recent works picked for you",
-          )}
+          title={t`ほかのおすすめ`}
+          description={t`直近 3 日の作品から、反応の多い作品やあなたの好みに近い作品`}
           works={restFillWorks}
           link="/recommended"
-          linkLabel={t("おすすめをもっと見る", "More recommended")}
+          linkLabel={t`おすすめをもっと見る`}
           isCropped={false}
           isShowProfile={true}
           fillRows={true}

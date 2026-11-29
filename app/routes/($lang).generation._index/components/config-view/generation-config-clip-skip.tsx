@@ -1,5 +1,5 @@
+import { useLingui } from "@lingui/react/macro"
 import { Input } from "~/components/ui/input"
-import { useTranslation } from "~/hooks/use-translation"
 import { GenerationConfigFieldLabel } from "~/routes/($lang).generation._index/components/config-view/generation-config-field-label"
 
 type Props = {
@@ -11,17 +11,14 @@ type Props = {
  * ClipSkipの設定
  */
 export function GenerationConfigClipSkip(props: Props) {
-  const t = useTranslation()
+  const { t } = useLingui()
 
   return (
     <div className="flex flex-col gap-y-2">
       <GenerationConfigFieldLabel
         label="Clip skip"
         range="1-12"
-        hint={t(
-          "絵柄の雰囲気が少し変わります。アニメ系のモデルはふつう 2 です。",
-          "Slightly changes the style. Usually 2 for anime models.",
-        )}
+        hint={t`絵柄の雰囲気が少し変わります。アニメ系のモデルはふつう 2 です。`}
       />
       <Input
         type="number"

@@ -1,3 +1,4 @@
+import { useLingui } from "@lingui/react/macro"
 import { RotateCcwIcon } from "lucide-react"
 import { toast } from "sonner"
 import { useTranslation } from "~/hooks/use-translation"
@@ -14,6 +15,7 @@ import { useGenerationScheduler } from "~/routes/($lang).generation._index/hooks
  */
 export function GenerationConfigSamplingPresets() {
   const t = useTranslation()
+  const { t: tl } = useLingui()
 
   const context = useGenerationContext()
 
@@ -38,9 +40,7 @@ export function GenerationConfigSamplingPresets() {
   return (
     <div className="space-y-3">
       <div className="space-y-1.5">
-        <p className="font-bold text-sm">
-          {t("かんたん設定", "Quick settings")}
-        </p>
+        <p className="font-bold text-sm">{tl`かんたん設定`}</p>
         <div className="grid grid-cols-2 gap-2">
           {GENERATION_SETTINGS_PRESETS.map((preset) => {
             const active = isPresetActive(preset)
@@ -66,10 +66,7 @@ export function GenerationConfigSamplingPresets() {
         </div>
         <p className="flex items-center gap-x-1 text-muted-foreground text-xs">
           <RotateCcwIcon className="h-3 w-3" />
-          {t(
-            "変えすぎて分からなくなったら「標準」を押すと元に戻ります。",
-            'Press "Standard" to go back if you get lost.',
-          )}
+          {tl`変えすぎて分からなくなったら「標準」を押すと元に戻ります。`}
         </p>
       </div>
     </div>

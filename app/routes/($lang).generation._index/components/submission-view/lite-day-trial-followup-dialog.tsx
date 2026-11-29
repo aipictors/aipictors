@@ -1,3 +1,4 @@
+import { useLingui } from "@lingui/react/macro"
 import { Check, Loader2 } from "lucide-react"
 import { useEffect, useState } from "react"
 import { TrialTerms } from "~/components/trial-terms"
@@ -11,7 +12,6 @@ import {
 } from "~/components/ui/dialog"
 import { TRIAL_DAYS, useLiteOffer } from "~/hooks/use-lite-offer"
 import { usePassCheckout } from "~/hooks/use-pass-checkout"
-import { useTranslation } from "~/hooks/use-translation"
 import { useGenerationContext } from "~/routes/($lang).generation._index/hooks/use-generation-context"
 import {
   daysSinceLiteDayTrial,
@@ -77,7 +77,7 @@ export function LiteDayTrialFollowupDialogView(props: {
   /** 体験した日から何日たったか */
   days: number
 }) {
-  const t = useTranslation()
+  const { t } = useLingui()
 
   const checkout = usePassCheckout()
 
@@ -101,44 +101,35 @@ export function LiteDayTrialFollowupDialogView(props: {
         <DialogHeader className="pr-6">
           <DialogTitle className="text-balance leading-snug">
             {days === 1
-              ? t(
-                  "昨日のライト体験、いかがでしたか？",
-                  "How was yesterday's Lite day pass?",
-                )
-              : t(
-                  "ライト体験の続きを、毎日",
-                  "Keep the Lite experience every day",
-                )}
+              ? t`昨日のライト体験、いかがでしたか？`
+              : t`ライト体験の続きを、毎日`}
           </DialogTitle>
           <DialogDescription>
-            {t(
-              "ライトプランなら、毎日1回4枚・1日50枚まで作れます。",
-              "With Lite you get 4 images per click and up to 50 a day, every day.",
-            )}
+            {t`ライトプランなら、毎日1回4枚・1日50枚まで作れます。`}
           </DialogDescription>
         </DialogHeader>
 
         <div className="rounded-2xl border-2 border-violet-500 bg-gradient-to-br from-violet-500/10 to-sky-500/10 p-4 dark:border-violet-400">
           <p className="font-extrabold text-3xl text-fuchsia-600 leading-tight tracking-tight dark:text-fuchsia-300">
             {isTrial
-              ? t(`${TRIAL_DAYS}日間無料`, `${TRIAL_DAYS} days free`)
+              ? t`${TRIAL_DAYS}日間無料`
               : isHalf
-                ? t("初月 ¥240", "¥240 first month")
-                : t("¥480/月", "¥480/mo")}
+                ? t`初月 ¥240`
+                : t`¥480/月`}
           </p>
           <p className="mt-1 text-foreground/80 text-xs">
             {isTrial
-              ? t("その後 ¥480/月（税込）", "then ¥480/mo")
+              ? t`その後 ¥480/月（税込）`
               : isHalf
-                ? t("2か月目から¥480/月（税込）", "then ¥480/mo")
-                : t("税込・いつでも解約できます", "Cancel anytime")}
+                ? t`2か月目から¥480/月（税込）`
+                : t`税込・いつでも解約できます`}
           </p>
           <ul className="mt-3 grid grid-cols-2 gap-x-3 gap-y-1.5 text-xs">
             {[
-              t("1回で4枚まとめて", "4 images per click"),
-              t("1日50枚まで", "50 images a day"),
-              t("無料より先に生成", "Ahead of free users"),
-              t("広告なし", "No ads"),
+              t`1回で4枚まとめて`,
+              t`1日50枚まで`,
+              t`無料より先に生成`,
+              t`広告なし`,
             ].map((text) => (
               <li key={text} className="flex items-start gap-1.5">
                 <Check className="mt-0.5 size-3.5 shrink-0 text-violet-500" />
@@ -162,17 +153,14 @@ export function LiteDayTrialFollowupDialogView(props: {
             {checkout.isLoadingFor("LITE") ? (
               <>
                 <Loader2 className="size-4 animate-spin" />
-                {t("決済画面へ移動中…", "Opening checkout…")}
+                {t`決済画面へ移動中…`}
               </>
             ) : isTrial ? (
-              t(
-                `${TRIAL_DAYS}日間無料で続ける`,
-                `Continue — ${TRIAL_DAYS} days free`,
-              )
+              t`${TRIAL_DAYS}日間無料で続ける`
             ) : isHalf ? (
-              t("初月¥240で続ける", "Continue for ¥240")
+              t`初月¥240で続ける`
             ) : (
-              t("ライトで続ける", "Continue with Lite")
+              t`ライトで続ける`
             )}
           </Button>
           {isTrial && <TrialTerms className="mt-2" />}
@@ -186,7 +174,7 @@ export function LiteDayTrialFollowupDialogView(props: {
           }}
           className="mx-auto min-h-9 text-muted-foreground text-sm underline-offset-4 hover:text-foreground hover:underline"
         >
-          {t("今日は無料で作る", "Stay on free today")}
+          {t`今日は無料で作る`}
         </button>
       </DialogContent>
     </Dialog>

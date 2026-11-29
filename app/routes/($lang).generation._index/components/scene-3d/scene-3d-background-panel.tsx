@@ -1,3 +1,4 @@
+import { useLingui } from "@lingui/react/macro"
 import {
   HistoryIcon,
   ImageIcon,
@@ -12,7 +13,6 @@ import { Slider } from "~/components/ui/slider"
 import { Switch } from "~/components/ui/switch"
 import { Textarea } from "~/components/ui/textarea"
 import { AuthContext } from "~/contexts/auth-context"
-import { useTranslation } from "~/hooks/use-translation"
 import { cn } from "~/lib/utils"
 import { Scene3dHistoryDialog } from "~/routes/($lang).generation._index/components/scene-3d/scene-3d-history-dialog"
 import {
@@ -61,7 +61,7 @@ export async function readBackgroundFromImage(
  * （生成機の負担は増えない）。画像は 3D の画面の後ろに薄く出して、人形の置き場所・アングルを合わせるのに使う
  */
 export function Scene3dBackgroundPanel(props: Props) {
-  const t = useTranslation()
+  const { t } = useLingui()
   const authContext = useContext(AuthContext)
   const fileRef = useRef<HTMLInputElement>(null)
 
@@ -77,12 +77,7 @@ export function Scene3dBackgroundPanel(props: Props) {
       if (next === null) throw new Error("empty")
       props.onChange(next)
     } catch {
-      toast(
-        t(
-          "画像から背景の特徴を読めませんでした。言葉で入力してください",
-          "Could not read the background. Please describe it in words",
-        ),
-      )
+      toast(t`画像から背景の特徴を読めませんでした。言葉で入力してください`)
     } finally {
       setIsReading(false)
     }
@@ -92,10 +87,7 @@ export function Scene3dBackgroundPanel(props: Props) {
     if (authContext.isNotLoggedIn) return
     if (file === null) {
       toast(
-        t(
-          "この画像は読み込めませんでした。画像を保存してからドロップしてください",
-          "Could not load this image. Save it first, then drop the file",
-        ),
+        t`この画像は読み込めませんでした。画像を保存してからドロップしてください`,
       )
       return
     }
@@ -108,12 +100,7 @@ export function Scene3dBackgroundPanel(props: Props) {
   }) => {
     const next = toSceneBackground(result.prompt, result.imageUrl)
     if (next === null) {
-      toast(
-        t(
-          "この画像のプロンプトに背景のタグがありませんでした",
-          "No background tags in this image's prompt",
-        ),
-      )
+      toast(t`この画像のプロンプトに背景のタグがありませんでした`)
       return
     }
     props.onChange(next)
@@ -150,10 +137,7 @@ export function Scene3dBackgroundPanel(props: Props) {
         ) : (
           <span className="flex flex-col items-center gap-1 px-2 text-center text-[11px] leading-snug">
             <ImagePlusIcon className="size-5" />
-            {t(
-              "背景にしたい画像をここにドロップ、またはタップして選ぶ",
-              "Drop a background image here, or tap to choose",
-            )}
+            {t`背景にしたい画像をここにドロップ、またはタップして選ぶ`}
           </span>
         )}
         {(isReading || isDragging) && (
@@ -161,12 +145,12 @@ export function Scene3dBackgroundPanel(props: Props) {
             {isReading ? (
               <>
                 <Loader2Icon className="size-4 animate-spin" />
-                {t("背景を読み取り中", "Reading background")}
+                {t`背景を読み取り中`}
               </>
             ) : (
               <>
                 <ImagePlusIcon className="size-4" />
-                {t("ドロップして背景に", "Drop to set background")}
+                {t`ドロップして背景に`}
               </>
             )}
           </span>
@@ -181,10 +165,7 @@ export function Scene3dBackgroundPanel(props: Props) {
         >
           <div className="flex items-center justify-between gap-2">
             <label htmlFor="scene-3d-composite" className="font-bold text-xs">
-              {t(
-                "この絵をそのまま背景にする（合成）",
-                "Use this picture as is",
-              )}
+              {t`この絵をそのまま背景にする（合成）`}
             </label>
             <Switch
               id="scene-3d-composite"
@@ -195,33 +176,24 @@ export function Scene3dBackgroundPanel(props: Props) {
           </div>
           <p className="text-[11px] text-muted-foreground leading-snug">
             {props.isComposite && props.isCompositeAvailable
-              ? t(
-                  "3D の画面の見た目どおり、背景の絵に人形を重ねた画像から生成します（画像から生成）。人物は人形の位置・ポーズ・大きさで描かれます。",
-                  "Generates from the background with the figures placed on it, as shown in the 3D view (image-to-image). People are drawn at the figures' positions, poses and sizes.",
-                )
-              : t(
-                  "オフのときは絵をそのまま使わず、場所・時間・天気などの特徴だけをプロンプトに入れて描きます。",
-                  "When off, only the place, time and weather go into the prompt.",
-                )}
+              ? t`3D の画面の見た目どおり、背景の絵に人形を重ねた画像から生成します（画像から生成）。人物は人形の位置・ポーズ・大きさで描かれます。`
+              : t`オフのときは絵をそのまま使わず、場所・時間・天気などの特徴だけをプロンプトに入れて描きます。`}
           </p>
           {!props.isCompositeAvailable && (
             <p className="text-[11px] text-amber-600 leading-snug dark:text-amber-400">
-              {t(
-                "合成は「画像から生成」を使うため、ライト以上のプランで使えます。",
-                "Compositing uses image-to-image, available on Lite or higher.",
-              )}
+              {t`合成は「画像から生成」を使うため、ライト以上のプランで使えます。`}
             </p>
           )}
           {props.isComposite && props.isCompositeAvailable && (
             <div className="flex flex-col gap-1">
               <div className="flex justify-between text-muted-foreground text-xs">
-                <span>{t("描き直す強さ", "Redraw strength")}</span>
+                <span>{t`描き直す強さ`}</span>
                 <span className="tabular-nums">
                   {Math.round(props.compositeStrength * 100)}%
                 </span>
               </div>
               <Slider
-                aria-label={t("描き直す強さ", "Redraw strength")}
+                aria-label={t`描き直す強さ`}
                 min={0.4}
                 max={0.95}
                 step={0.05}
@@ -231,8 +203,8 @@ export function Scene3dBackgroundPanel(props: Props) {
                 }
               />
               <div className="flex justify-between text-[10px] text-muted-foreground">
-                <span>{t("背景をそのまま", "Keep background")}</span>
-                <span>{t("人物をなじませる", "Blend people in")}</span>
+                <span>{t`背景をそのまま`}</span>
+                <span>{t`人物をなじませる`}</span>
               </div>
             </div>
           )}
@@ -240,10 +212,7 @@ export function Scene3dBackgroundPanel(props: Props) {
       )}
       {!background?.imageUrl && (
         <p className="text-[11px] text-muted-foreground leading-snug">
-          {t(
-            "画像を選ぶと 3D の画面の後ろに出るので、人形の置き場所やアングルを合わせられます。絵をそのまま背景にして合成することもできます。",
-            "A chosen picture shows behind the 3D view so you can line up figures and angle. You can also composite onto it as is.",
-          )}
+          {t`画像を選ぶと 3D の画面の後ろに出るので、人形の置き場所やアングルを合わせられます。絵をそのまま背景にして合成することもできます。`}
         </p>
       )}
       <div className="grid grid-cols-[1fr_1fr_auto] gap-1">
@@ -255,7 +224,7 @@ export function Scene3dBackgroundPanel(props: Props) {
           onClick={() => setIsHistoryOpen(true)}
         >
           <HistoryIcon className="size-3.5" />
-          {t("生成履歴から", "From history")}
+          {t`生成履歴から`}
         </Button>
         <Button
           size="sm"
@@ -265,7 +234,7 @@ export function Scene3dBackgroundPanel(props: Props) {
           onClick={() => fileRef.current?.click()}
         >
           <ImageIcon className="size-3.5" />
-          {t("画像から", "From image")}
+          {t`画像から`}
         </Button>
         <Button
           size="sm"
@@ -273,7 +242,7 @@ export function Scene3dBackgroundPanel(props: Props) {
           className="h-9 px-2 text-muted-foreground"
           disabled={background === null}
           onClick={() => props.onChange(null)}
-          aria-label={t("背景を外す", "Remove background")}
+          aria-label={t`背景を外す`}
         >
           <XIcon className="size-4" />
         </Button>
@@ -292,23 +261,20 @@ export function Scene3dBackgroundPanel(props: Props) {
       <Textarea
         value={background?.tags ?? ""}
         onChange={(event) => updateTags(event.target.value)}
-        placeholder={t(
-          "背景の特徴（例: classroom, window, sunset）",
-          "Background (e.g. classroom, window, sunset)",
-        )}
+        placeholder={t`背景の特徴（例: classroom, window, sunset）`}
         className="min-h-14 resize-none text-base md:text-xs"
         rows={2}
       />
       {background?.imageUrl && (
         <div className="flex flex-col gap-1">
           <div className="flex justify-between text-muted-foreground text-xs">
-            <span>{t("3D の画面での濃さ", "Opacity in 3D view")}</span>
+            <span>{t`3D の画面での濃さ`}</span>
             <span className="tabular-nums">
               {Math.round(props.opacity * 100)}%
             </span>
           </div>
           <Slider
-            aria-label={t("3D の画面での濃さ", "Opacity in 3D view")}
+            aria-label={t`3D の画面での濃さ`}
             min={0}
             max={1}
             step={0.05}
@@ -321,11 +287,8 @@ export function Scene3dBackgroundPanel(props: Props) {
       <Scene3dHistoryDialog
         isOpen={isHistoryOpen}
         onOpenChange={setIsHistoryOpen}
-        title={t("生成履歴から背景を選ぶ", "Pick a background from history")}
-        description={t(
-          "選んだ画像のプロンプトから、場所・時間・天気などの背景のタグを使います（キャラ・ポーズ・画質のタグは除きます）",
-          "Uses the place, time and weather from the image's prompt (character, pose and quality tags are left out)",
-        )}
+        title={t`生成履歴から背景を選ぶ`}
+        description={t`選んだ画像のプロンプトから、場所・時間・天気などの背景のタグを使います（キャラ・ポーズ・画質のタグは除きます）`}
         size={1280}
         onSelect={selectHistory}
       />

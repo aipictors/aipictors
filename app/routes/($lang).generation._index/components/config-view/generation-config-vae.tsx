@@ -1,3 +1,4 @@
+import { useLingui } from "@lingui/react/macro"
 import { AlertTriangleIcon } from "lucide-react"
 import {
   Select,
@@ -7,7 +8,6 @@ import {
   SelectValue,
 } from "~/components/ui/select"
 import { config } from "~/config"
-import { useTranslation } from "~/hooks/use-translation"
 import { GenerationConfigFieldLabel } from "~/routes/($lang).generation._index/components/config-view/generation-config-field-label"
 
 type Props = {
@@ -19,7 +19,7 @@ type Props = {
  * VAEの設定
  */
 export function GenerationConfigVae(props: Props) {
-  const t = useTranslation()
+  const { t } = useLingui()
 
   // VAEが「None」の場合の警告表示判定
   const isVaeNone = props.value === "None"
@@ -27,11 +27,8 @@ export function GenerationConfigVae(props: Props) {
   return (
     <div className="flex flex-col gap-y-2">
       <GenerationConfigFieldLabel
-        label={t("VAE（色・線の仕上げ）", "VAE")}
-        hint={t(
-          "色の鮮やかさや線の仕上がりを整えます。ふつうはモデルに合ったものが自動で入ります。",
-          "Adjusts colors and lines. A matching one is usually set automatically.",
-        )}
+        label={t`VAE（色・線の仕上げ）`}
+        hint={t`色の鮮やかさや線の仕上がりを整えます。ふつうはモデルに合ったものが自動で入ります。`}
       />
 
       {/* VAEが「None」の場合の警告メッセージ */}
@@ -39,10 +36,7 @@ export function GenerationConfigVae(props: Props) {
         <div className="flex items-center gap-x-2 rounded-md border bg-muted p-2 text-muted-foreground text-sm">
           <AlertTriangleIcon className="h-4 w-4 flex-shrink-0 text-amber-500" />
           <span>
-            {t(
-              "VAEが「None」に設定されています。生成結果に異常があった場合はVAEありにしてください。",
-              "VAE is set to 'None'. If the generation result becomes pixelated, please use a VAE.",
-            )}
+            {t`VAEが「None」に設定されています。生成結果に異常があった場合はVAEありにしてください。`}
           </span>
         </div>
       )}

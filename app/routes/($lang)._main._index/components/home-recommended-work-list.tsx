@@ -1,9 +1,9 @@
+import { useLingui } from "@lingui/react/macro"
 import { type FragmentOf, graphql } from "gql.tada"
 import {
   PhotoAlbumWorkFragment,
   ResponsivePhotoWorksAlbum,
 } from "~/components/responsive-photo-works-album"
-import { useTranslation } from "~/hooks/use-translation"
 import { cn } from "~/lib/utils"
 import { HomeCroppedWorkList } from "~/routes/($lang)._main._index/components/home-cropped-work-list"
 import { HomeCoppedWorkFragment } from "~/routes/($lang)._main._index/components/home-cropped-work-list-with-scroll"
@@ -32,7 +32,7 @@ type Props = {
 }
 
 export function HomeRecommendedWorkList(props: Props) {
-  const t = useTranslation()
+  const { t } = useLingui()
 
   if (props.works.length === 0) {
     return null
@@ -46,7 +46,9 @@ export function HomeRecommendedWorkList(props: Props) {
           description={props.description}
           tooltip={props.tooltip}
           link={props.link}
-          linkLabel={props.linkLabel ?? t("すべて見る", "All")}
+          linkLabel={
+            props.linkLabel ?? t({ message: `すべて見る`, context: "All" })
+          }
         />
       )}
       {props.isCropped ? (

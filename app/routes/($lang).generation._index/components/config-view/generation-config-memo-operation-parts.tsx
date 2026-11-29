@@ -1,3 +1,4 @@
+import { useLingui } from "@lingui/react/macro"
 import { useState } from "react"
 import { Button } from "~/components/ui/button"
 import {
@@ -7,7 +8,6 @@ import {
   DialogHeader,
 } from "~/components/ui/dialog"
 import { ScrollArea } from "~/components/ui/scroll-area"
-import { useTranslation } from "~/hooks/use-translation"
 import { GenerationConfigMemoSavingContent } from "~/routes/($lang).generation._index/components/config-view/generation-config-memo-saving-contents"
 
 type Props = {
@@ -24,7 +24,7 @@ export function GenerationConfigMemoOperationParts(props: Props) {
     setIsOpen(false)
   }
 
-  const t = useTranslation()
+  const { t } = useLingui()
 
   return (
     <>
@@ -34,7 +34,7 @@ export function GenerationConfigMemoOperationParts(props: Props) {
         }}
         className="mb-2 h-10 md:mb-0"
       >
-        {t("現在の設定をメモする", "Save current settings")}
+        {t`現在の設定をメモする`}
       </Button>
       <Dialog
         open={isOpen}
@@ -44,9 +44,7 @@ export function GenerationConfigMemoOperationParts(props: Props) {
       >
         <DialogContent>
           <DialogHeader />
-          <div>
-            {t("保存したプリセットは復元できます", "Presets can be restored.")}
-          </div>
+          <div>{t`保存したプリセットは復元できます`}</div>
           <ScrollArea className="h-full">
             <GenerationConfigMemoSavingContent
               refetchMemos={props.refetchMemos}
@@ -60,7 +58,7 @@ export function GenerationConfigMemoOperationParts(props: Props) {
                 closeDialog()
               }}
             >
-              {t("閉じる", "Close")}
+              {t`閉じる`}
             </Button>
           </DialogFooter>
         </DialogContent>

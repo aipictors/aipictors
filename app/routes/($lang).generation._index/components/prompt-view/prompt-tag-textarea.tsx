@@ -1,3 +1,4 @@
+import { useLingui } from "@lingui/react/macro"
 import {
   forwardRef,
   useCallback,
@@ -9,7 +10,6 @@ import {
 import { useLocalStorage } from "usehooks-ts"
 import { AutoResizeTextarea } from "~/components/auto-resize-textarea"
 import { Textarea } from "~/components/ui/textarea"
-import { useTranslation } from "~/hooks/use-translation"
 import { cn } from "~/lib/utils"
 import {
   hasKana,
@@ -96,7 +96,7 @@ export const PromptTagTextarea = forwardRef<HTMLTextAreaElement, Props>(
       ...rest
     } = props
 
-    const t = useTranslation()
+    const { t } = useLingui()
 
     const [isEnabled, setIsEnabled] = useLocalStorage(
       TAG_SUGGESTIONS_STORAGE_KEY,
@@ -265,13 +265,13 @@ export const PromptTagTextarea = forwardRef<HTMLTextAreaElement, Props>(
       >
         {variant === "list" && (
           <div className="flex items-center justify-between border-b px-2.5 py-1 text-muted-foreground text-xs">
-            <span>{t("タグ候補", "Tag Suggestions")}</span>
+            <span>{t`タグ候補`}</span>
             <button
               type="button"
               className="font-medium underline-offset-2 hover:text-foreground hover:underline"
               onClick={() => setIsEnabled(false)}
             >
-              {t("オフにする", "Turn off")}
+              {t`オフにする`}
             </button>
           </div>
         )}

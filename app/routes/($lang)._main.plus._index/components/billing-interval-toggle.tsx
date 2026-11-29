@@ -1,4 +1,4 @@
-import { useTranslation } from "~/hooks/use-translation"
+import { useLingui } from "@lingui/react/macro"
 import { cn } from "~/lib/utils"
 import type { BillingInterval } from "~/routes/($lang)._main.plus._index/utils/plan-specs"
 
@@ -11,14 +11,14 @@ type Props = {
  * プランの月払い・年払いの切り替え
  */
 export function BillingIntervalToggle(props: Props) {
-  const t = useTranslation()
+  const { t } = useLingui()
 
   const options: { value: BillingInterval; label: string; note?: string }[] = [
-    { value: "month", label: t("月払い", "Monthly") },
+    { value: "month", label: t`月払い` },
     {
       value: "year",
-      label: t("年払い", "Yearly"),
-      note: t("2か月分おトク", "2 months free"),
+      label: t`年払い`,
+      note: t`2か月分おトク`,
     },
   ]
 
@@ -26,7 +26,7 @@ export function BillingIntervalToggle(props: Props) {
     <div className="flex justify-center pb-2">
       <div
         role="radiogroup"
-        aria-label={t("支払い方法", "Billing period")}
+        aria-label={t`支払い方法`}
         className="inline-flex rounded-full border bg-muted/60 p-1"
       >
         {options.map((option) => (

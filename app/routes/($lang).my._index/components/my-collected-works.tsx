@@ -1,3 +1,4 @@
+import { useLingui } from "@lingui/react/macro"
 import { useMutation, useQuery } from "@apollo/client/index"
 import { useSearchParams } from "@remix-run/react"
 import { Link } from "~/lib/app/locale-router"
@@ -127,6 +128,7 @@ type ViewProps = {
 
 function CollectedWorksView(props: ViewProps) {
   const t = useTranslation()
+  const { t: tl } = useLingui()
   const { params } = props
   const texts = KIND_TEXTS[props.kind]
 
@@ -175,8 +177,8 @@ function CollectedWorksView(props: ViewProps) {
             type="search"
             value={searchInput}
             onChange={(event) => setSearchInput(event.target.value)}
-            placeholder={t("タイトルで検索", "Search by title")}
-            aria-label={t("タイトルで検索", "Search by title")}
+            placeholder={tl`タイトルで検索`}
+            aria-label={tl`タイトルで検索`}
             className="h-10 pl-9"
           />
         </div>
@@ -209,7 +211,7 @@ function CollectedWorksView(props: ViewProps) {
               type="button"
               size="icon"
               variant="ghost"
-              aria-label={t("グリッド", "Grid")}
+              aria-label={tl`グリッド`}
               aria-pressed={layout === "grid"}
               onClick={() => changeLayout("grid")}
               className={cn(
@@ -223,7 +225,7 @@ function CollectedWorksView(props: ViewProps) {
               type="button"
               size="icon"
               variant="ghost"
-              aria-label={t("リスト", "List")}
+              aria-label={tl`リスト`}
               aria-pressed={layout === "list"}
               onClick={() => changeLayout("list")}
               className={cn(
@@ -240,10 +242,10 @@ function CollectedWorksView(props: ViewProps) {
       <p className="text-muted-foreground text-xs tabular-nums">
         {props.count === undefined
           ? " "
-          : t(
-              `${props.count.toLocaleString()}件`,
-              `${props.count.toLocaleString()} posts`,
-            )}
+          : tl({
+              message: `${props.count.toLocaleString()}件`,
+              context: "{0} posts",
+            })}
       </p>
 
       {props.works === undefined && (
@@ -258,7 +260,7 @@ function CollectedWorksView(props: ViewProps) {
         <div className="flex flex-col items-center gap-3 py-16 text-center">
           <p className="text-muted-foreground text-sm">
             {isFiltered
-              ? t("条件に合う作品はありません", "No posts match these filters")
+              ? tl`条件に合う作品はありません`
               : t(texts.emptyJa, texts.emptyEn)}
           </p>
           {isFiltered ? (
@@ -270,11 +272,11 @@ function CollectedWorksView(props: ViewProps) {
                 params.update({ q: null, rating: null, page: null })
               }}
             >
-              {t("絞り込みを解除", "Clear filters")}
+              {tl`絞り込みを解除`}
             </Button>
           ) : (
             <Button variant="secondary" className="rounded-full" asChild>
-              <Link to="/">{t("作品を見に行く", "Browse posts")}</Link>
+              <Link to="/">{tl`作品を見に行く`}</Link>
             </Button>
           )}
         </div>
@@ -365,24 +367,24 @@ function WorkBadges(props: { work: Work }) {
 }
 
 function WorkStats(props: { work: Work; className?: string }) {
-  const t = useTranslation()
+  const { t } = useLingui()
   const stats = [
     {
       icon: HeartIcon,
       value: props.work.likesCount,
-      label: t("いいね", "Likes"),
+      label: t({ message: `いいね`, context: "Likes" }),
     },
     {
       icon: BookmarkIcon,
       value: props.work.bookmarksCount,
-      label: t("ブックマーク", "Bookmarks"),
+      label: t`ブックマーク`,
     },
     {
       icon: MessageCircleIcon,
       value: props.work.commentsCount,
-      label: t("コメント", "Comments"),
+      label: t`コメント`,
     },
-    { icon: EyeIcon, value: props.work.viewsCount, label: t("閲覧", "Views") },
+    { icon: EyeIcon, value: props.work.viewsCount, label: t`閲覧` },
   ]
 
   return (
@@ -435,6 +437,7 @@ function WorkMenu(props: {
   className?: string
 }) {
   const t = useTranslation()
+  const { t: tl } = useLingui()
   const texts = KIND_TEXTS[props.kind]
   const url = `/posts/${props.work.id}`
 
@@ -445,7 +448,7 @@ function WorkMenu(props: {
           type="button"
           size="icon"
           variant="ghost"
-          aria-label={t("その他の操作", "More actions")}
+          aria-label={tl`その他の操作`}
           className={cn("size-8 shrink-0 rounded-full", props.className)}
         >
           <EllipsisIcon className="size-4" />
@@ -455,24 +458,24 @@ function WorkMenu(props: {
         <DropdownMenuItem asChild>
           <a href={url} target="_blank" rel="noreferrer">
             <ExternalLinkIcon className="mr-2 size-4" />
-            {t("新しいタブで開く", "Open in new tab")}
+            {tl`新しいタブで開く`}
           </a>
         </DropdownMenuItem>
         <DropdownMenuItem
           onSelect={() => {
             void navigator.clipboard
               .writeText(`${window.location.origin}${url}`)
-              .then(() => toast(t("URLをコピーしました", "URL copied")))
+              .then(() => toast(tl`URLをコピーしました`))
           }}
         >
           <CopyIcon className="mr-2 size-4" />
-          {t("URLをコピー", "Copy URL")}
+          {tl`URLをコピー`}
         </DropdownMenuItem>
         {props.work.user && (
           <DropdownMenuItem asChild>
             <Link to={`/users/${props.work.user.login}`}>
               <UserRoundIcon className="mr-2 size-4" />
-              {t("作者のページ", "Author page")}
+              {tl`作者のページ`}
             </Link>
           </DropdownMenuItem>
         )}
@@ -607,7 +610,7 @@ const toPaging = (params: Params) => {
  */
 export function MyBookmarksList() {
   const authContext = useContext(AuthContext)
-  const t = useTranslation()
+  const { t } = useLingui()
   const params = useCollectedWorksParams()
   const skip = authContext.isLoading || authContext.isNotLoggedIn
   const where = toWhere(params)
@@ -648,7 +651,7 @@ export function MyBookmarksList() {
             void list.refetch()
             void count.refetch()
           },
-          t("ブックマークから外しました", "Bookmark removed"),
+          t`ブックマークから外しました`,
         )
       }
     />
@@ -660,7 +663,7 @@ export function MyBookmarksList() {
  */
 export function MyLikesList() {
   const authContext = useContext(AuthContext)
-  const t = useTranslation()
+  const { t } = useLingui()
   const params = useCollectedWorksParams()
   const skip = authContext.isLoading || authContext.isNotLoggedIn
   const where = toWhere(params)
@@ -695,7 +698,7 @@ export function MyLikesList() {
             void list.refetch()
             void count.refetch()
           },
-          t("いいねを外しました", "Like removed"),
+          t`いいねを外しました`,
         )
       }
     />
@@ -738,7 +741,7 @@ export function MyViewsList() {
  */
 export function MyRecommendedList() {
   const authContext = useContext(AuthContext)
-  const t = useTranslation()
+  const { t } = useLingui()
   const params = useCollectedWorksParams()
   const skip = authContext.isLoading || authContext.isNotLoggedIn
   const where = toWhere(params)
@@ -775,7 +778,7 @@ export function MyRecommendedList() {
             void list.refetch()
             void count.refetch()
           },
-          t("推薦を取り消しました", "Recommendation removed"),
+          t`推薦を取り消しました`,
         )
       }
     />

@@ -1,3 +1,4 @@
+import { useLingui } from "@lingui/react/macro"
 import { useMutation } from "@apollo/client/index"
 import { graphql } from "gql.tada"
 import { BookmarkIcon } from "lucide-react"
@@ -13,7 +14,6 @@ import {
   AlertDialogTitle,
 } from "~/components/ui/alert-dialog"
 import { Button } from "~/components/ui/button"
-import { useTranslation } from "~/hooks/use-translation"
 import {
   MY_COLLECTION_GRID_CLASS,
   MyCollectionCard,
@@ -39,7 +39,7 @@ type Props = {
  * コレクション一覧
  */
 export function FoldersList(props: Props) {
-  const t = useTranslation()
+  const { t } = useLingui()
   const [deletingFolder, setDeletingFolder] = useState<Folder | null>(null)
   const [deleteFolder, { loading }] = useMutation(deleteFolderMutation)
 
@@ -49,23 +49,19 @@ export function FoldersList(props: Props) {
       await deleteFolder({
         variables: { input: { folderId: deletingFolder.id } },
       })
-      toast(t("コレクションを削除しました", "Collection deleted"))
+      toast(t`コレクションを削除しました`)
       props.refetch()
     } catch (error) {
-      toast(
-        error instanceof Error
-          ? error.message
-          : t("削除できませんでした", "Could not delete"),
-      )
+      toast(error instanceof Error ? error.message : t`削除できませんでした`)
     }
     setDeletingFolder(null)
   }
 
   const toTitle = (folder: Folder) => {
     if (folder.id === props.bookmarkFolderId && folder.title.trim() === "") {
-      return t("ブックマーク", "Bookmarks")
+      return t`ブックマーク`
     }
-    return folder.title.trim() || t("無題のコレクション", "Untitled")
+    return folder.title.trim() || t`無題のコレクション`
   }
 
   return (
@@ -85,11 +81,13 @@ export function FoldersList(props: Props) {
                 isBookmark ? (
                   <span className="inline-flex items-center gap-1 rounded-full bg-muted px-2 py-0.5 font-medium text-[11px]">
                     <BookmarkIcon className="size-3" aria-hidden="true" />
-                    {t("ブックマーク", "Bookmarks")}
+                    {t`ブックマーク`}
                   </span>
                 ) : undefined
               }
-              onDelete={isBookmark ? undefined : () => setDeletingFolder(folder)}
+              onDelete={
+                isBookmark ? undefined : () => setDeletingFolder(folder)
+              }
             />
           )
         })}
@@ -103,24 +101,18 @@ export function FoldersList(props: Props) {
         <AlertDialogContent>
           <AlertDialogHeader>
             <AlertDialogTitle>
-              {t(
-                `「${deletingFolder ? toTitle(deletingFolder) : ""}」を削除しますか？`,
-                `Delete "${deletingFolder ? toTitle(deletingFolder) : ""}"?`,
-              )}
+              {t`「${deletingFolder ? toTitle(deletingFolder) : ""}」を削除しますか？`}
             </AlertDialogTitle>
             <AlertDialogDescription>
-              {t(
-                "コレクションだけを削除します。中の作品は消えません。",
-                "Only the collection is deleted. Its works stay.",
-              )}
+              {t`コレクションだけを削除します。中の作品は消えません。`}
             </AlertDialogDescription>
           </AlertDialogHeader>
           <AlertDialogFooter>
             <AlertDialogCancel disabled={loading}>
-              {t("キャンセル", "Cancel")}
+              {t`キャンセル`}
             </AlertDialogCancel>
             <Button variant="destructive" disabled={loading} onClick={onDelete}>
-              {t("削除する", "Delete")}
+              {t`削除する`}
             </Button>
           </AlertDialogFooter>
         </AlertDialogContent>

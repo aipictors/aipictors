@@ -1,3 +1,4 @@
+import { useLingui } from "@lingui/react/macro"
 import {
   BrushIcon,
   CoinsIcon,
@@ -97,6 +98,7 @@ type CoinUse = {
  */
 export function PlusCoinUses() {
   const t = useTranslation()
+  const { t: tl } = useLingui()
 
   const uses: CoinUse[] = [
     {
@@ -197,19 +199,13 @@ export function PlusCoinUses() {
       <div className="space-y-1">
         <p className="flex items-center gap-1.5 font-bold text-amber-600 text-sm dark:text-amber-400">
           <CoinsIcon className="size-4" />
-          {t("生成しない人にも", "Even if you don't generate")}
+          {tl`生成しない人にも`}
         </p>
         <h2 className="font-bold text-xl md:text-2xl">
-          {t(
-            "コインの使い道は、生成だけじゃない",
-            "Coins aren't just for generating",
-          )}
+          {tl`コインの使い道は、生成だけじゃない`}
         </h2>
         <p className="text-muted-foreground text-sm">
-          {t(
-            "プランで毎日届くフリーコインは、推し・ガチャ・アイコン枠・リクエストにも使えます。その日のうちに使い切るのがおトクです。",
-            "The free coins your plan sends every day also work for support, the gacha, avatar frames and requests. They reset at midnight, so spend them each day.",
-          )}
+          {tl`プランで毎日届くフリーコインは、推し・ガチャ・アイコン枠・リクエストにも使えます。その日のうちに使い切るのがおトクです。`}
         </p>
       </div>
 
@@ -248,8 +244,8 @@ export function PlusCoinUses() {
                 )}
               >
                 {use.coins === "both"
-                  ? t("フリーコインOK", "Free coins OK")
-                  : t("プレミアムコイン", "Premium coins")}
+                  ? tl`フリーコインOK`
+                  : tl`プレミアムコイン`}
               </span>
             </div>
             <p className="flex-1 text-muted-foreground text-sm leading-relaxed">
@@ -277,30 +273,28 @@ export function PlusCoinUses() {
  */
 function PlusDailyCoinTable() {
   const t = useTranslation()
+  const { t: tl } = useLingui()
 
   return (
     <div className="overflow-hidden rounded-2xl border">
       <p className="border-b bg-muted/50 px-4 py-2 font-bold text-sm">
-        {t(
-          "毎日のフリーコインで、1日にできることの目安",
-          "What your daily free coins cover",
-        )}
+        {tl`毎日のフリーコインで、1日にできることの目安`}
       </p>
       <div>
         <table className="w-full text-center text-xs sm:text-sm">
           <thead>
             <tr className="border-b text-muted-foreground text-xs">
               <th className="px-2 py-2 sm:px-3 text-left font-medium">
-                {t("プラン", "Plan")}
+                {tl`プラン`}
               </th>
               <th className="px-2 py-2 sm:px-3 font-medium">
-                {t("毎日のコイン", "Daily coins")}
+                {tl`毎日のコイン`}
               </th>
               <th className="px-2 py-2 sm:px-3 font-medium">
-                {t("全部生成なら", "All on images")}
+                {tl`全部生成なら`}
               </th>
               <th className="px-2 py-2 sm:px-3 font-medium">
-                {t("全部ガチャなら", "All on gacha")}
+                {tl`全部ガチャなら`}
               </th>
             </tr>
           </thead>
@@ -325,13 +319,13 @@ function PlusDailyCoinTable() {
                     {toMoneyNumberText(spec.dailyFreeCoins)}
                   </td>
                   <td className="px-2 py-2.5 sm:px-3 tabular-nums">
-                    {t(`${spec.dailyImages}枚`, `${spec.dailyImages} images`)}
+                    {tl({
+                      message: `${spec.dailyImages}枚`,
+                      context: "{0} images",
+                    })}
                   </td>
                   <td className="px-2 py-2.5 sm:px-3 tabular-nums">
-                    {t(
-                      `${toDailyGachaPulls(spec.dailyFreeCoins)}回`,
-                      `${toDailyGachaPulls(spec.dailyFreeCoins)} pulls`,
-                    )}
+                    {tl`${toDailyGachaPulls(spec.dailyFreeCoins)}回`}
                   </td>
                 </tr>
               )
@@ -340,10 +334,7 @@ function PlusDailyCoinTable() {
         </table>
       </div>
       <p className="border-t px-4 py-2 text-muted-foreground text-xs leading-relaxed">
-        {t(
-          "生成・推し・ガチャなどに好きに分けて使えます。毎日のフリーコインはその日の24時（日本時間）に失効します。",
-          "Split them however you like across images, support and the gacha. Daily free coins expire at midnight JST.",
-        )}
+        {tl`生成・推し・ガチャなどに好きに分けて使えます。毎日のフリーコインはその日の24時（日本時間）に失効します。`}
       </p>
     </div>
   )

@@ -1,3 +1,4 @@
+import { useLingui } from "@lingui/react/macro"
 import { BrushIcon, CheckIcon, HeartIcon, ImageUpIcon } from "lucide-react"
 import { useState } from "react"
 import { Button } from "~/components/ui/button"
@@ -20,6 +21,7 @@ type PersonaId = "create" | "post" | "fan"
  */
 export function PlusPersonaBenefits() {
   const t = useTranslation()
+  const { t: tl } = useLingui()
   const [persona, setPersona] = useState<PersonaId>("create")
   const free = getPlanSpec("FREE")
   const lite = getPlanSpec("LITE")
@@ -129,21 +131,15 @@ export function PlusPersonaBenefits() {
     <section className="space-y-4">
       <div className="space-y-1">
         <h2 className="font-bold text-xl md:text-2xl">
-          {t(
-            "あなたの使い方に合うプランは？",
-            "Which plan fits how you use Aipictors?",
-          )}
+          {tl`あなたの使い方に合うプランは？`}
         </h2>
         <p className="text-muted-foreground text-sm">
-          {t(
-            "生成しない人にも、うれしい特典があります。",
-            "There's plenty here even if you never generate.",
-          )}
+          {tl`生成しない人にも、うれしい特典があります。`}
         </p>
       </div>
       <div
         role="tablist"
-        aria-label={t("使い方", "How you use it")}
+        aria-label={tl`使い方`}
         className="grid grid-cols-3 gap-1 rounded-2xl border bg-muted/40 p-1"
       >
         {personas.map((item) => (
@@ -187,17 +183,17 @@ export function PlusPersonaBenefits() {
         </div>
         <div className="rounded-2xl border bg-background/80 p-4 text-center backdrop-blur">
           <p className="text-muted-foreground text-xs">
-            {t("おすすめ", "Our pick")}
+            {tl({ message: `おすすめ`, context: "Our pick" })}
           </p>
           <p className="font-extrabold text-xl">{t(plan.name, plan.enName)}</p>
           <p className="mt-1 font-bold text-2xl tabular-nums">
             {`¥${toMoneyNumberText(plan.price)}`}
             <span className="font-normal text-muted-foreground text-xs">
-              {t("/月", "/mo")}
+              {tl`/月`}
             </span>
           </p>
           <p className="text-muted-foreground text-xs">
-            {t(`1日あたり約${perDay}円`, `About ¥${perDay} a day`)}
+            {tl`1日あたり約${perDay}円`}
           </p>
           <Button
             asChild

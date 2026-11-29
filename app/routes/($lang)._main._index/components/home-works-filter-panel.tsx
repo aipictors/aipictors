@@ -1,3 +1,4 @@
+import { useLingui } from "@lingui/react/macro"
 import { ArrowDownWideNarrow } from "lucide-react"
 import { Checkbox } from "~/components/ui/checkbox"
 import {
@@ -7,7 +8,6 @@ import {
   SelectTrigger,
   SelectValue,
 } from "~/components/ui/select"
-import { useTranslation } from "~/hooks/use-translation"
 import type { HomePageState } from "~/routes/($lang)._main._index/hooks/use-home-page-state"
 import { toWorkTypeText } from "~/utils/work/to-work-type-text"
 
@@ -32,7 +32,7 @@ export function HomeWorksFilterPanel(
     | "workType"
   > & { checkboxId: string },
 ) {
-  const t = useTranslation()
+  const { t } = useLingui()
   const {
     checkboxId,
     handlePromptChange,
@@ -61,7 +61,7 @@ export function HomeWorksFilterPanel(
         >
           <SelectTrigger
             className="h-8 w-full min-w-0 font-medium text-xs"
-            aria-label={t("種類", "Type")}
+            aria-label={t`種類`}
           >
             <SelectValue
               placeholder={
@@ -70,7 +70,7 @@ export function HomeWorksFilterPanel(
                       type: workType,
                       lang: location,
                     })
-                  : t("種類", "Type")
+                  : t`種類`
               }
             >
               {/* SSR 時も選択中の値を表示し、ハイドレーション後のレイアウトシフトを防ぐ */}
@@ -79,15 +79,21 @@ export function HomeWorksFilterPanel(
                     type: workType,
                     lang: location,
                   })
-                : t("種類", "Type")}
+                : t`種類`}
             </SelectValue>
           </SelectTrigger>
           <SelectContent>
-            <SelectItem value="ALL">{t("種類", "Type")}</SelectItem>
-            <SelectItem value="WORK">{t("画像", "Image")}</SelectItem>
-            <SelectItem value="VIDEO">{t("動画", "Video")}</SelectItem>
-            <SelectItem value="NOVEL">{t("小説", "Novel")}</SelectItem>
-            <SelectItem value="COLUMN">{t("コラム", "Column")}</SelectItem>
+            <SelectItem value="ALL">{t`種類`}</SelectItem>
+            <SelectItem value="WORK">
+              {t({ message: `画像`, context: "Image" })}
+            </SelectItem>
+            <SelectItem value="VIDEO">
+              {t({ message: `動画`, context: "Video" })}
+            </SelectItem>
+            <SelectItem value="NOVEL">{t`小説`}</SelectItem>
+            <SelectItem value="COLUMN">
+              {t({ message: `コラム`, context: "Column" })}
+            </SelectItem>
           </SelectContent>
         </Select>
 
@@ -104,28 +110,28 @@ export function HomeWorksFilterPanel(
         >
           <SelectTrigger
             className="h-8 w-full min-w-0 font-medium text-xs"
-            aria-label={t("プロンプト", "Prompt")}
+            aria-label={t`プロンプト`}
           >
             <SelectValue
               placeholder={
                 isPromptPublic === null
-                  ? t("プロンプト", "Prompt")
+                  ? t`プロンプト`
                   : isPromptPublic
-                    ? t("あり", "Yes")
-                    : t("なし", "No")
+                    ? t`あり`
+                    : t`なし`
               }
             >
               {isPromptPublic === null
-                ? t("プロンプト", "Prompt")
+                ? t`プロンプト`
                 : isPromptPublic
-                  ? t("あり", "Yes")
-                  : t("なし", "No")}
+                  ? t`あり`
+                  : t`なし`}
             </SelectValue>
           </SelectTrigger>
           <SelectContent>
-            <SelectItem value="ALL">{t("プロンプト", "Prompt")}</SelectItem>
-            <SelectItem value="prompt">{t("あり", "Yes")}</SelectItem>
-            <SelectItem value="no-prompt">{t("なし", "No")}</SelectItem>
+            <SelectItem value="ALL">{t`プロンプト`}</SelectItem>
+            <SelectItem value="prompt">{t`あり`}</SelectItem>
+            <SelectItem value="no-prompt">{t`なし`}</SelectItem>
           </SelectContent>
         </Select>
 
@@ -136,25 +142,21 @@ export function HomeWorksFilterPanel(
         >
           <SelectTrigger
             className="h-8 w-full min-w-0 font-medium text-xs"
-            aria-label={t("並び順", "Sort")}
+            aria-label={t`並び順`}
           >
             <ArrowDownWideNarrow className="h-3.5 w-3.5" />
-            <SelectValue
-              placeholder={sortType ? sortType : t("最新", "Latest")}
-            >
+            <SelectValue placeholder={sortType ? sortType : t`最新`}>
               {sortType === "LIKES_COUNT"
-                ? t("人気", "Popular")
+                ? t`人気`
                 : sortType === "COMMENTS_COUNT"
-                  ? t("コメント", "Comments")
-                  : t("最新", "Latest")}
+                  ? t`コメント`
+                  : t`最新`}
             </SelectValue>
           </SelectTrigger>
           <SelectContent>
-            <SelectItem value="DATE_CREATED">{t("最新", "Latest")}</SelectItem>
-            <SelectItem value="LIKES_COUNT">{t("人気", "Popular")}</SelectItem>
-            <SelectItem value="COMMENTS_COUNT">
-              {t("コメント", "Comments")}
-            </SelectItem>
+            <SelectItem value="DATE_CREATED">{t`最新`}</SelectItem>
+            <SelectItem value="LIKES_COUNT">{t`人気`}</SelectItem>
+            <SelectItem value="COMMENTS_COUNT">{t`コメント`}</SelectItem>
           </SelectContent>
         </Select>
       </div>
@@ -167,29 +169,25 @@ export function HomeWorksFilterPanel(
           <Select value={timeRange} onValueChange={handleTimeRangeChange}>
             <SelectTrigger
               className="h-8 w-full font-medium text-xs sm:w-auto sm:min-w-[130px]"
-              aria-label={t("期間", "Period")}
+              aria-label={t`期間`}
             >
               <SelectValue
-                placeholder={
-                  timeRange === "ALL" ? t("全期間", "All time") : timeRange
-                }
+                placeholder={timeRange === "ALL" ? t`全期間` : timeRange}
               >
                 {timeRange === "TODAY"
-                  ? t("本日", "Today")
+                  ? t`本日`
                   : timeRange === "YESTERDAY"
-                    ? t("昨日", "Yesterday")
+                    ? t`昨日`
                     : timeRange === "WEEK"
-                      ? t("先週", "Last week")
-                      : t("全期間", "All time")}
+                      ? t`先週`
+                      : t`全期間`}
               </SelectValue>
             </SelectTrigger>
             <SelectContent>
-              <SelectItem value="ALL">{t("全期間", "All time")}</SelectItem>
-              <SelectItem value="TODAY">{t("本日", "Today")}</SelectItem>
-              <SelectItem value="YESTERDAY">
-                {t("昨日", "Yesterday")}
-              </SelectItem>
-              <SelectItem value="WEEK">{t("先週", "Last week")}</SelectItem>
+              <SelectItem value="ALL">{t`全期間`}</SelectItem>
+              <SelectItem value="TODAY">{t`本日`}</SelectItem>
+              <SelectItem value="YESTERDAY">{t`昨日`}</SelectItem>
+              <SelectItem value="WEEK">{t`先週`}</SelectItem>
             </SelectContent>
           </Select>
 
@@ -214,7 +212,7 @@ export function HomeWorksFilterPanel(
               htmlFor={checkboxId}
               className="cursor-pointer font-medium text-xs leading-none peer-disabled:cursor-not-allowed peer-disabled:opacity-70"
             >
-              {t("ユーザー毎に1作品", "One work per user")}
+              {t`ユーザー毎に1作品`}
             </label>
           </div>
         </div>

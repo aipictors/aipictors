@@ -1,3 +1,4 @@
+import { useLingui } from "@lingui/react/macro"
 import {
   ArrowDownAZIcon,
   ArrowLeftRightIcon,
@@ -79,6 +80,7 @@ const toDefaultItemSizeIndex = () =>
  */
 export function PostFormItemDraggableImages(props: Props) {
   const t = useTranslation()
+  const { t: tl } = useLingui()
   // 先頭の画像
   const [nowHeadImageBase64, setNowHeadImageBase64] = useState("")
 
@@ -198,21 +200,11 @@ export function PostFormItemDraggableImages(props: Props) {
 
     for (const file of files) {
       if (file.size > maxSize) {
-        toast(
-          t(
-            `${maxSizeLabel}以内の画像を貼り付けてください`,
-            `Please paste an image under ${maxSizeLabel}`,
-          ),
-        )
+        toast(tl`${maxSizeLabel}以内の画像を貼り付けてください`)
         continue
       }
       if (props.maxItemsCount && props.maxItemsCount < props.items.length + 1) {
-        toast(
-          t(
-            `最大${props.maxItemsCount}までです`,
-            `Maximum ${props.maxItemsCount} items allowed`,
-          ),
-        )
+        toast(tl`最大${props.maxItemsCount}までです`)
         break
       }
       try {
@@ -227,12 +219,7 @@ export function PostFormItemDraggableImages(props: Props) {
         await nextFrame()
       } catch (error) {
         console.error(error)
-        toast(
-          t(
-            "一部の画像の読み込みに失敗しました。別の画像でお試しください",
-            "Failed to load one of the images. Please try a different file.",
-          ),
-        )
+        toast(tl`一部の画像の読み込みに失敗しました。別の画像でお試しください`)
       }
     }
   }
@@ -304,33 +291,18 @@ export function PostFormItemDraggableImages(props: Props) {
     }
 
     if (props.maxItemsCount && props.maxItemsCount < acceptedFiles.length) {
-      toast(
-        t(
-          `最大${props.maxItemsCount}までです`,
-          `Maximum ${props.maxItemsCount} items allowed`,
-        ),
-      )
+      toast(tl`最大${props.maxItemsCount}までです`)
       return
     }
 
     for (const file of acceptedFiles) {
       if (props.maxItemsCount && props.maxItemsCount < props.items.length + 1) {
-        toast(
-          t(
-            `最大${props.maxItemsCount}までです`,
-            `Maximum ${props.maxItemsCount} items allowed`,
-          ),
-        )
+        toast(tl`最大${props.maxItemsCount}までです`)
         break
       }
 
       if (file.size > maxSize) {
-        toast(
-          t(
-            `${maxSizeLabel}以内の画像を選択してください`,
-            `Please choose an image under ${maxSizeLabel}`,
-          ),
-        )
+        toast(tl`${maxSizeLabel}以内の画像を選択してください`)
         continue
       }
 
@@ -353,12 +325,7 @@ export function PostFormItemDraggableImages(props: Props) {
         await nextFrame()
       } catch (error) {
         console.error(error)
-        toast(
-          t(
-            "一部の画像の読み込みに失敗しました。別の画像でお試しください",
-            "Failed to load one of the images. Please try a different file.",
-          ),
-        )
+        toast(tl`一部の画像の読み込みに失敗しました。別の画像でお試しください`)
       }
     }
 
@@ -393,12 +360,7 @@ export function PostFormItemDraggableImages(props: Props) {
     }
 
     if (file.size > maxSize) {
-      toast(
-        t(
-          `${maxSizeLabel}以内の画像を選択してください`,
-          `Please choose an image under ${maxSizeLabel}`,
-        ),
-      )
+      toast(tl`${maxSizeLabel}以内の画像を選択してください`)
       return
     }
 
@@ -411,14 +373,14 @@ export function PostFormItemDraggableImages(props: Props) {
             : item,
         ),
       )
-      toast(t("画像を差し替えました", "Image replaced"))
+      toast(tl`画像を差し替えました`)
     } catch (error) {
       console.error(error)
       toast(
-        t(
-          "画像の読み込みに失敗しました。別の画像でお試しください",
-          "Failed to load the image. Please try a different file.",
-        ),
+        tl({
+          message: `画像の読み込みに失敗しました。別の画像でお試しください`,
+          context: "Failed to load the image. Please try a different file.",
+        }),
       )
     }
   }
@@ -497,7 +459,7 @@ export function PostFormItemDraggableImages(props: Props) {
             {props.submitText ? (
               <p className="font-bold">{props.submitText}</p>
             ) : (
-              <p className="font-bold">{t("画像を追加", "Add Image")}</p>
+              <p className="font-bold">{tl`画像を追加`}</p>
             )}
           </button>
         )}
@@ -517,9 +479,7 @@ export function PostFormItemDraggableImages(props: Props) {
                 ) : (
                   <ArrowLeftRightIcon className="mr-1.5 size-4" />
                 )}
-                {isReorderMode
-                  ? t("並べ替えを終える", "Done")
-                  : t("並べ替え", "Reorder")}
+                {isReorderMode ? tl`並べ替えを終える` : tl`並べ替え`}
               </Button>
             )}
             {hasFileNames && (
@@ -537,8 +497,8 @@ export function PostFormItemDraggableImages(props: Props) {
               >
                 <ArrowDownAZIcon className="mr-1.5 size-4" />
                 {isSortedByFileName(props.items)
-                  ? t("ファイル名順です", "Sorted by file name")
-                  : t("ファイル名順に並べる", "Sort by file name")}
+                  ? tl`ファイル名順です`
+                  : tl`ファイル名順に並べる`}
               </Button>
             )}
             {isReorderMode && (
@@ -556,36 +516,31 @@ export function PostFormItemDraggableImages(props: Props) {
                 }}
               >
                 <Repeat2Icon className="mr-1.5 size-4" />
-                {t("逆の順にする", "Reverse")}
+                {tl`逆の順にする`}
               </Button>
             )}
             <div className="ml-auto flex flex-wrap items-center justify-end gap-1">
               <fieldset className="relative mr-1 inline-flex rounded-full border bg-muted/40 p-0.5">
-                <legend className="sr-only">
-                  {t("サムネイルの見せ方", "Thumbnail view")}
-                </legend>
+                <legend className="sr-only">{tl`サムネイルの見せ方`}</legend>
                 <button
                   type="button"
                   aria-pressed={!isOriginalRatio}
-                  title={t("正方形に切り抜いて表示", "Square thumbnails")}
+                  title={tl`正方形に切り抜いて表示`}
                   onClick={() => changeOriginalRatio(false)}
                   className={ratioButtonClassName(!isOriginalRatio)}
                 >
                   <LayoutGrid className="size-3.5" />
-                  {t("正方形", "Square")}
+                  {tl`正方形`}
                 </button>
                 <button
                   type="button"
                   aria-pressed={isOriginalRatio}
-                  title={t(
-                    "切り抜かずに画像全体を表示",
-                    "Show the whole image",
-                  )}
+                  title={tl`切り抜かずに画像全体を表示`}
                   onClick={() => changeOriginalRatio(true)}
                   className={ratioButtonClassName(isOriginalRatio)}
                 >
                   <LayoutPanelTop className="size-3.5" />
-                  {t("元の比率", "Original")}
+                  {tl`元の比率`}
                 </button>
               </fieldset>
               <Button
@@ -595,7 +550,7 @@ export function PostFormItemDraggableImages(props: Props) {
                 className="size-9"
                 onClick={() => changeItemSize(itemSizeIndex - 1)}
                 disabled={itemSizeIndex === 0}
-                aria-label={t("小さく表示", "Smaller")}
+                aria-label={tl`小さく表示`}
               >
                 <ZoomOutIcon className="size-5" />
               </Button>
@@ -606,7 +561,7 @@ export function PostFormItemDraggableImages(props: Props) {
                 step={1}
                 value={[itemSizeIndex]}
                 onValueChange={(value) => changeItemSize(value[0])}
-                aria-label={t("画像の大きさ", "Thumbnail size")}
+                aria-label={tl`画像の大きさ`}
               />
               <Button
                 type="button"
@@ -615,21 +570,15 @@ export function PostFormItemDraggableImages(props: Props) {
                 className="size-9"
                 onClick={() => changeItemSize(itemSizeIndex + 1)}
                 disabled={itemSizeIndex === POST_IMAGE_ITEM_SIZES.length - 1}
-                aria-label={t("大きく表示", "Larger")}
+                aria-label={tl`大きく表示`}
               >
                 <ZoomInIcon className="size-5" />
               </Button>
             </div>
             <p className="w-full text-muted-foreground text-xs">
               {isReorderMode
-                ? t(
-                    "画像を指やマウスでそのまま動かすか、◀ ▶ で1つずつ動かせます。スクロールは画像の外で",
-                    "Drag an image, or use ◀ ▶ to move it one step. Scroll outside the images",
-                  )
-                : t(
-                    "並べ替えは「並べ替え」を押すか、画像を長押し（PCはドラッグ）",
-                    "To reorder, tap Reorder or long-press an image (drag on PC)",
-                  )}
+                ? tl`画像を指やマウスでそのまま動かすか、◀ ▶ で1つずつ動かせます。スクロールは画像の外で`
+                : tl`並べ替えは「並べ替え」を押すか、画像を長押し（PCはドラッグ）`}
             </p>
           </div>
         )}
@@ -652,7 +601,7 @@ export function PostFormItemDraggableImages(props: Props) {
           setIndexList={props.setIndexList}
           renderItemFooter={props.renderItemFooter}
           optionalButton={<PencilLineIcon className="size-4" />}
-          optionalButtonLabel={t("モザイク・描き込みで直す", "Mosaic / draw")}
+          optionalButtonLabel={tl`モザイク・描き込みで直す`}
           onClickOptionButton={(index) => {
             const content = props.items[index]?.content
             if (props.onMosaicButtonClick && content) {
@@ -674,7 +623,10 @@ export function PostFormItemDraggableImages(props: Props) {
                   }
                 }}
                 className="flex size-full cursor-pointer items-center justify-center rounded-xl border-2 border-white/25 border-dashed bg-white/5 text-white/70 transition hover:bg-white/10 hover:text-white"
-                aria-label={t("画像を追加", "Add images")}
+                aria-label={tl({
+                  message: `画像を追加`,
+                  context: "Add images",
+                })}
               >
                 <PlusIcon className={itemSize >= 112 ? "size-10" : "size-6"} />
               </button>
@@ -690,10 +642,7 @@ export function PostFormItemDraggableImages(props: Props) {
           >
             <p className="text-center text-sm">{"JPEG、PNG、GIF、WEBP、BMP"}</p>
             <p className="text-center text-sm">
-              {t(
-                `1枚${maxSizeLabel}以内、最大200枚`,
-                `Up to ${maxSizeLabel} per image, max 200 images`,
-              )}
+              {tl`1枚${maxSizeLabel}以内、最大200枚`}
             </p>
             <p className="text-center text-sm">
               {"クリップボードから貼り付けも可能"}

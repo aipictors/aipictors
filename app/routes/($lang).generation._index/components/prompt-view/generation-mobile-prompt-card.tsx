@@ -1,3 +1,4 @@
+import { useLingui } from "@lingui/react/macro"
 import { BookTextIcon, ChevronRightIcon, RotateCcwIcon } from "lucide-react"
 import { useId, useRef, useState } from "react"
 import { CrossPlatformTooltip } from "~/components/cross-platform-tooltip"
@@ -8,7 +9,6 @@ import {
   CollapsibleTrigger,
 } from "~/components/ui/collapsible"
 import { Switch } from "~/components/ui/switch"
-import { useTranslation } from "~/hooks/use-translation"
 import { cn } from "~/lib/utils"
 import { PromptKeywordsDialogButton } from "~/routes/($lang).generation._index/components/prompt-view/prompt-keywords-dialog-button"
 import { PromptTagTextarea } from "~/routes/($lang).generation._index/components/prompt-view/prompt-tag-textarea"
@@ -23,7 +23,7 @@ import { getDefaultNegativePrompt } from "~/routes/($lang).generation._index/uti
 export function GenerationMobilePromptCard() {
   const context = useGenerationContext()
 
-  const t = useTranslation()
+  const { t } = useLingui()
 
   const promptId = useId()
 
@@ -43,16 +43,14 @@ export function GenerationMobilePromptCard() {
     <section className="rounded-[20px] border bg-card p-3.5 shadow-[0_6px_16px_rgba(0,0,0,0.035)] dark:shadow-none">
       <div className="flex items-center justify-between gap-2">
         <label htmlFor={promptId} className="font-semibold text-base">
-          {isJapanese
-            ? t("プロンプト（日本語）", "Prompt (Japanese)")
-            : t("プロンプト", "Prompt")}
+          {isJapanese ? t`プロンプト（日本語）` : t`プロンプト`}
         </label>
         <div className="flex items-center gap-1">
           <Button
             size={"icon"}
             variant={"ghost"}
             className="size-8 text-muted-foreground"
-            aria-label={t("プロンプトをクリア", "Clear prompt")}
+            aria-label={t`プロンプトをクリア`}
             disabled={context.config.promptText.length === 0}
             onClick={() => {
               context.updatePrompt("")
@@ -63,14 +61,8 @@ export function GenerationMobilePromptCard() {
           <CrossPlatformTooltip
             text={
               isJapanese
-                ? t(
-                    "描きたいイラストを日本語の文章で書いてください。AIが英語のプロンプトに変換して生成します。",
-                    "Describe the illustration in words. AI converts it into a prompt.",
-                  )
-                : t(
-                    "描きたいイラストの要素を英語のキーワードでカンマ区切りで書いてください。「キーワードから選ぶ」からも追加できます。",
-                    "Enter the elements you want as comma-separated keywords.",
-                  )
+                ? t`描きたいイラストを日本語の文章で書いてください。AIが英語のプロンプトに変換して生成します。`
+                : t`描きたいイラストの要素を英語のキーワードでカンマ区切りで書いてください。「キーワードから選ぶ」からも追加できます。`
             }
           />
         </div>
@@ -84,14 +76,8 @@ export function GenerationMobilePromptCard() {
           className="max-h-[40vh] overflow-y-auto font-mono text-base leading-6"
           placeholder={
             isJapanese
-              ? t(
-                  "例: 桜の下で笑う女の子、やわらかい光",
-                  "e.g. A girl smiling under cherry blossoms",
-                )
-              : t(
-                  "例: 1girl, smile, cherry blossoms, masterpiece",
-                  "e.g. 1girl, smile, cherry blossoms, masterpiece",
-                )
+              ? t`例: 桜の下で笑う女の子、やわらかい光`
+              : t`例: 1girl, smile, cherry blossoms, masterpiece`
           }
           value={context.config.promptText}
           onValueChange={context.updatePrompt}
@@ -110,13 +96,13 @@ export function GenerationMobilePromptCard() {
           <PromptKeywordsDialogButton type="prompt">
             <Button variant={"secondary"} size={"sm"} className="gap-1.5">
               <BookTextIcon className="size-4" />
-              {t("キーワードから選ぶ", "Pick keywords")}
+              {t({ message: `キーワードから選ぶ`, context: "Pick keywords" })}
             </Button>
           </PromptKeywordsDialogButton>
         )}
         {/* biome-ignore lint/a11y/noLabelWithoutControl: Switch は label の中にある */}
         <label className="flex items-center gap-2 text-muted-foreground text-xs">
-          {t("日本語で入力", "Write in Japanese")}
+          {t`日本語で入力`}
           <Switch
             checked={isJapanese}
             onCheckedChange={(checked) => {
@@ -142,31 +128,28 @@ export function GenerationMobilePromptCard() {
               )}
             />
             <span className="shrink-0 font-medium text-sm">
-              {t("ネガティブプロンプト", "Negative prompt")}
+              {t`ネガティブプロンプト`}
             </span>
             {!isNegativeOpen && (
               <span className="min-w-0 flex-1 truncate text-muted-foreground text-xs">
                 {negativePromptText.length > 0
                   ? negativePromptText
-                  : t("なし", "None")}
+                  : t({ message: `なし`, context: "None" })}
               </span>
             )}
           </button>
         </CollapsibleTrigger>
         <CollapsibleContent className="space-y-2 pb-1">
           <p className="text-muted-foreground text-xs">
-            {t(
-              "描いてほしくないものを英語で書きます。最初から入っている値は高品質に仕上げるためのものです。",
-              "Things you don't want in the image. The default helps quality.",
-            )}
+            {t`描いてほしくないものを英語で書きます。最初から入っている値は高品質に仕上げるためのものです。`}
           </p>
           <PromptTagTextarea
             id={negativePromptId}
             variant="chips"
             autoResize
-            aria-label={t("ネガティブプロンプト", "Negative prompt")}
+            aria-label={t`ネガティブプロンプト`}
             className="max-h-[30vh] overflow-y-auto font-mono text-base leading-6"
-            placeholder={t("例: EasyNegative", "e.g. EasyNegative")}
+            placeholder={t`例: EasyNegative`}
             value={context.config.negativePromptText}
             onValueChange={context.updateNegativePrompt}
             maxLength={20000}
@@ -176,7 +159,7 @@ export function GenerationMobilePromptCard() {
             <PromptKeywordsDialogButton type="negative">
               <Button variant={"secondary"} size={"sm"} className="gap-1.5">
                 <BookTextIcon className="size-4" />
-                {t("キーワードから選ぶ", "Pick keywords")}
+                {t({ message: `キーワードから選ぶ`, context: "Pick keywords" })}
               </Button>
             </PromptKeywordsDialogButton>
             <Button
@@ -190,7 +173,7 @@ export function GenerationMobilePromptCard() {
               }}
             >
               <RotateCcwIcon className="size-4" />
-              {t("初期値に戻す", "Reset")}
+              {t`初期値に戻す`}
             </Button>
           </div>
         </CollapsibleContent>

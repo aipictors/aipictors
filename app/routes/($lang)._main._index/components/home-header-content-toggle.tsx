@@ -1,3 +1,4 @@
+import { useLingui } from "@lingui/react/macro"
 import { useMutation, useQuery } from "@apollo/client/index"
 import { useLocation } from "@remix-run/react"
 import { graphql } from "gql.tada"
@@ -16,7 +17,6 @@ import {
 import { Button } from "~/components/ui/button"
 import { AuthContext } from "~/contexts/auth-context"
 import { useContentMode } from "~/hooks/use-content-mode"
-import { useTranslation } from "~/hooks/use-translation"
 import { useNavigate } from "~/lib/app/locale-router"
 import { cn } from "~/lib/utils"
 import { userBasicSettingQuery } from "~/routes/($lang)._main._index/components/user-navigation-queries"
@@ -38,7 +38,7 @@ export function HomeHeaderContentToggle(props: { className?: string }) {
   const authContext = useContext(AuthContext)
   const navigate = useNavigate()
   const location = useLocation()
-  const t = useTranslation()
+  const { t } = useLingui()
   const rememberId = useId()
 
   const [isHidden, setIsHidden] = useState(false)
@@ -82,7 +82,7 @@ export function HomeHeaderContentToggle(props: { className?: string }) {
       return
     }
     // /r のページがないところ（生成・設定など）はこのまま。次の移動から R18 になる
-    toast(t("R18 に切り替えました", "Switched to R18"))
+    toast(t`R18 に切り替えました`)
   }
 
   const goAllAges = () => {
@@ -121,7 +121,7 @@ export function HomeHeaderContentToggle(props: { className?: string }) {
           variables: { input: { preferenceRating: "R18" } },
         })
       } catch {
-        toast(t("設定を変更できませんでした", "Could not update the setting"))
+        toast(t`設定を変更できませんでした`)
         return
       }
     }
@@ -139,12 +139,7 @@ export function HomeHeaderContentToggle(props: { className?: string }) {
     localStorage.setItem(HIDE_KEY, "true")
     setIsHidden(true)
     setIsDialogOpen(false)
-    toast(
-      t(
-        "切り替えを非表示にしました（設定 > 表示コンテンツから戻せます）",
-        "Hidden. You can show it again from settings.",
-      ),
-    )
+    toast(t`切り替えを非表示にしました（設定 > 表示コンテンツから戻せます）`)
   }
 
   // スマホは押しやすく高さ 36px（外側の余白と合わせて 40px）、PC は今の大きさ
@@ -162,11 +157,8 @@ export function HomeHeaderContentToggle(props: { className?: string }) {
   return (
     <>
       <fieldset
-        aria-label={t("表示する作品の対象年齢", "Content rating")}
-        title={t(
-          "表示する作品の対象年齢を切り替えます",
-          "Switch the content rating",
-        )}
+        aria-label={t`表示する作品の対象年齢`}
+        title={t`表示する作品の対象年齢を切り替えます`}
         className={cn(
           "m-0 flex shrink-0 items-center rounded-full border-0 bg-muted p-0.5",
           props.className,
@@ -181,7 +173,7 @@ export function HomeHeaderContentToggle(props: { className?: string }) {
           )}
           onClick={goAllAges}
         >
-          {t("全年齢", "All ages")}
+          {t`全年齢`}
         </button>
         <button
           type="button"
@@ -200,23 +192,15 @@ export function HomeHeaderContentToggle(props: { className?: string }) {
       <AlertDialog open={isDialogOpen} onOpenChange={setIsDialogOpen}>
         <AlertDialogContent className="max-w-sm">
           <AlertDialogHeader>
-            <AlertDialogTitle>
-              {t("R18作品の表示", "Show R18 works")}
-            </AlertDialogTitle>
+            <AlertDialogTitle>{t`R18作品の表示`}</AlertDialogTitle>
             <AlertDialogDescription asChild>
               <div className="space-y-3 text-sm">
                 <p>
-                  {t(
-                    "R18の作品は18歳以上の方のみご覧いただけます。あなたは18歳以上ですか？",
-                    "R18 works are only for people aged 18 or older. Are you 18 or older?",
-                  )}
+                  {t`R18の作品は18歳以上の方のみご覧いただけます。あなたは18歳以上ですか？`}
                 </p>
                 {authContext.isLoggedIn && !allowsR18 && (
                   <p className="text-muted-foreground text-xs">
-                    {t(
-                      "「はい」を選ぶと、アカウントの表示設定でR18作品が見られるようになります（設定 > 表示コンテンツでいつでも戻せます）。",
-                      'Choosing "Yes" turns on R18 works in your display settings. You can change it any time.',
-                    )}
+                    {t`「はい」を選ぶと、アカウントの表示設定でR18作品が見られるようになります（設定 > 表示コンテンツでいつでも戻せます）。`}
                   </p>
                 )}
                 {!authContext.isLoggedIn && (
@@ -231,19 +215,19 @@ export function HomeHeaderContentToggle(props: { className?: string }) {
                       onChange={(event) => setRemember(event.target.checked)}
                       className="size-4 rounded border-input"
                     />
-                    {t("次回から確認しない", "Don't ask again")}
+                    {t`次回から確認しない`}
                   </label>
                 )}
               </div>
             </AlertDialogDescription>
           </AlertDialogHeader>
           <AlertDialogFooter className="gap-2">
-            <AlertDialogCancel>{t("いいえ", "No")}</AlertDialogCancel>
+            <AlertDialogCancel>{t`いいえ`}</AlertDialogCancel>
             <Button onClick={onConfirm} disabled={isUpdating}>
               {isUpdating && (
                 <Loader2Icon className="mr-1 size-4 animate-spin" />
               )}
-              {t("はい（18歳以上）", "Yes, I'm 18+")}
+              {t`はい（18歳以上）`}
             </Button>
           </AlertDialogFooter>
           <button
@@ -251,7 +235,7 @@ export function HomeHeaderContentToggle(props: { className?: string }) {
             onClick={onHide}
             className="justify-self-start text-muted-foreground text-xs underline-offset-2 hover:underline"
           >
-            {t("この切り替えをヘッダーに表示しない", "Hide this switch")}
+            {t`この切り替えをヘッダーに表示しない`}
           </button>
         </AlertDialogContent>
       </AlertDialog>

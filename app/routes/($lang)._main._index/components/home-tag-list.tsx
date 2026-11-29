@@ -1,3 +1,4 @@
+import { useLingui } from "@lingui/react/macro"
 import { type FragmentOf, graphql } from "gql.tada"
 import { LightbulbIcon } from "lucide-react"
 import { useRef } from "react"
@@ -24,11 +25,12 @@ type Props = {
 export function HomeTagList(props: Props) {
   const today = getJstDate()
   const t = useTranslation()
+  const { t: tl } = useLingui()
   const drag = useMouseDragScroll()
   const prefix = props.isSensitive ? "/r" : ""
 
   return (
-    <nav aria-label={t("おすすめのタグ", "Recommended tags")}>
+    <nav aria-label={tl`おすすめのタグ`}>
       <ul
         ref={drag.ref}
         className="-mx-1 flex snap-x gap-2 overflow-x-auto overscroll-x-contain px-1 py-1 [scrollbar-width:none] [&::-webkit-scrollbar]:hidden"

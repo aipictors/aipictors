@@ -1,7 +1,7 @@
+import { useLingui } from "@lingui/react/macro"
 import { useContext } from "react"
 import { TabsContent } from "~/components/ui/tabs"
 import { AuthContext } from "~/contexts/auth-context"
-import { useTranslation } from "~/hooks/use-translation"
 import { HomePromotionStrip } from "~/routes/($lang)._main._index/components/home-promotion-strip"
 import { HomeViewModeToggles } from "~/routes/($lang)._main._index/components/home-view-mode-toggles"
 import { RecommendedFeedContents } from "~/routes/($lang)._main._index/components/recommended-feed-contents"
@@ -21,7 +21,7 @@ export function HomeRecommendedTabContent(
     | "currentTab"
   > & { data: HomeLoaderData },
 ) {
-  const t = useTranslation()
+  const { t } = useLingui()
   const authContext = useContext(AuthContext)
 
   return (
@@ -37,9 +37,7 @@ export function HomeRecommendedTabContent(
       {props.currentTab === "recommended" && (
         <div className="flex items-center justify-between gap-3">
           <h2 className="font-bold text-base">
-            {authContext.isLoggedIn
-              ? t("あなたへのおすすめ", "For you")
-              : t("いま人気の新着", "Trending new works")}
+            {authContext.isLoggedIn ? t`あなたへのおすすめ` : t`いま人気の新着`}
           </h2>
           <HomeViewModeToggles
             isDialogMode={props.isDialogMode}

@@ -1,3 +1,4 @@
+import { useLingui } from "@lingui/react/macro"
 import {
   CheckIcon,
   ChevronDownIcon,
@@ -67,6 +68,7 @@ export const planCtaClassName =
  */
 export function PassPlanDescription(props: Props) {
   const t = useTranslation()
+  const { t: tl } = useLingui()
   const spec = getPlanSpec(props.plan)
   const isFree = props.plan === "FREE"
   const isButtonVisible = props.isHide !== true
@@ -116,7 +118,7 @@ export function PassPlanDescription(props: Props) {
       {props.isPrimary && (
         <span className="-top-3 -translate-x-1/2 absolute left-1/2 inline-flex items-center gap-1 whitespace-nowrap rounded-full bg-gradient-to-r from-violet-600 to-sky-500 px-3 py-1 font-bold text-white text-xs shadow">
           <SparklesIcon className="size-3" />
-          {t("おすすめ", "Recommended")}
+          {tl`おすすめ`}
         </span>
       )}
       <p className="font-bold text-lg leading-tight">
@@ -131,15 +133,12 @@ export function PassPlanDescription(props: Props) {
           <>
             <p>
               <span className="inline-block whitespace-nowrap rounded-md bg-fuchsia-600/10 px-1.5 py-0.5 font-bold text-fuchsia-700 text-xs dark:text-fuchsia-300">
-                {t(
-                  `¥${toMoneyNumberText(spec.price * 12 - spec.yearlyPrice)}おトク`,
-                  `Save ¥${toMoneyNumberText(spec.price * 12 - spec.yearlyPrice)}`,
-                )}
+                {tl`¥${toMoneyNumberText(spec.price * 12 - spec.yearlyPrice)}おトク`}
               </span>
             </p>
             {/* 月払いと比べやすいよう、1 か月あたりを大きく出して年額を添える */}
             <p className="mt-1 text-muted-foreground text-xs">
-              {t("1か月あたり", "Per month")}
+              {tl`1か月あたり`}
             </p>
             <p className="flex flex-wrap items-baseline gap-x-1.5">
               <span className="font-extrabold text-3xl tracking-tight">
@@ -161,14 +160,12 @@ export function PassPlanDescription(props: Props) {
           <>
             <p>
               <span className="inline-block whitespace-nowrap rounded-md bg-fuchsia-600 px-1.5 py-0.5 font-bold text-white text-xs">
-                {liteOffer.isGuest
-                  ? t("はじめての方は", "New here?")
-                  : t("無料お試し", "Free trial")}
+                {liteOffer.isGuest ? tl`はじめての方は` : tl`無料お試し`}
               </span>
             </p>
             <p className="mt-1 flex flex-wrap items-baseline gap-x-1.5">
               <span className="font-extrabold text-3xl text-fuchsia-600 tracking-tight dark:text-fuchsia-300">
-                {t(`${TRIAL_DAYS}日間無料`, `${TRIAL_DAYS} days free`)}
+                {tl`${TRIAL_DAYS}日間無料`}
               </span>
             </p>
             <p className={cn(priceNote, "text-foreground/80")}>
@@ -184,7 +181,7 @@ export function PassPlanDescription(props: Props) {
             {/* PC の 4 列ではカードが狭いので、印は金額の上の行に置く（横に並べると印が折り返す） */}
             <p>
               <span className="inline-block whitespace-nowrap rounded-md bg-fuchsia-600 px-1.5 py-0.5 font-bold text-white text-xs">
-                {t("初月半額", "50% off first month")}
+                {tl`初月半額`}
               </span>
             </p>
             <p className="mt-1 flex flex-wrap items-baseline gap-x-1.5">
@@ -209,12 +206,12 @@ export function PassPlanDescription(props: Props) {
                 {`¥${toMoneyNumberText(spec.price)}`}
               </span>
               <span className="text-muted-foreground text-xs">
-                {isFree ? "" : t("/月（税込）", "/mo")}
+                {isFree ? "" : tl`/月（税込）`}
               </span>
             </p>
             <p className={priceNote}>
               {isFree
-                ? t("ずっと無料", "Free forever, no card needed")
+                ? tl`ずっと無料`
                 : t("毎月自動で更新", `${toApproxUsdText(spec.price)}/mo`)}
             </p>
           </>
@@ -228,14 +225,14 @@ export function PassPlanDescription(props: Props) {
           className="mt-2 block w-full rounded-lg border border-fuchsia-500/40 border-dashed px-2.5 py-1.5 text-left text-xs leading-snug transition-colors hover:bg-fuchsia-500/10"
         >
           <span className="block">
-            {t("年払いなら月あたり ", "Yearly: ")}
+            {tl`年払いなら月あたり `}
             <span className="font-bold text-fuchsia-700 dark:text-fuchsia-300">
               {`¥${toMoneyNumberText(yearlyPerMonth)}`}
             </span>
             {t("", "/mo")}
           </span>
           <span className="block text-[11px] text-muted-foreground">
-            {t("2か月分おトク →", "2 months free →")}
+            {tl`2か月分おトク →`}
           </span>
         </button>
       )}
@@ -247,9 +244,7 @@ export function PassPlanDescription(props: Props) {
               "bg-gradient-to-br from-violet-500/15 to-sky-500/15 dark:from-violet-500/25 dark:to-sky-500/20",
           )}
         >
-          <p className="text-[11px] text-muted-foreground">
-            {t("1回の生成", "Per click")}
-          </p>
+          <p className="text-[11px] text-muted-foreground">{tl`1回の生成`}</p>
           <p className="font-extrabold text-2xl tabular-nums">
             {spec.imagesPerRequest}
             <span className="ml-0.5 font-bold text-sm">
@@ -258,9 +253,7 @@ export function PassPlanDescription(props: Props) {
           </p>
         </div>
         <div className="rounded-xl bg-muted/60 px-2 py-3 text-center">
-          <p className="text-[11px] text-muted-foreground">
-            {t("1日の生成", "Per day")}
-          </p>
+          <p className="text-[11px] text-muted-foreground">{tl`1日の生成`}</p>
           <p className="font-extrabold text-2xl tabular-nums">
             {spec.dailyImages}
             <span className="ml-0.5 font-bold text-sm">{t("枚", "")}</span>
@@ -275,13 +268,11 @@ export function PassPlanDescription(props: Props) {
               variant="outline"
               className="h-11 w-full rounded-xl"
             >
-              <Link to="/generation">
-                {t("無料で生成してみる", "Start for free")}
-              </Link>
+              <Link to="/generation">{tl`無料で生成してみる`}</Link>
             </Button>
           ) : props.isCurrent ? (
             <Button className="h-11 w-full rounded-xl" disabled={true}>
-              {t("加入中", "Your current plan")}
+              {tl`加入中`}
             </Button>
           ) : props.isLoggedOut ? (
             <LoginDialogButton
@@ -299,10 +290,7 @@ export function PassPlanDescription(props: Props) {
                   onClick={() => props.onLoginClick?.()}
                 >
                   {isTrialOffer
-                    ? t(
-                        `${TRIAL_DAYS}日間無料で試す`,
-                        `Start ${TRIAL_DAYS}-day free trial`,
-                      )
+                    ? tl`${TRIAL_DAYS}日間無料で試す`
                     : t("ログインして登録する", `Get ${spec.enName}`)}
                 </Button>
               }
@@ -319,23 +307,16 @@ export function PassPlanDescription(props: Props) {
               {isPending && props.isLoading ? (
                 <>
                   <Loader2Icon className="size-4 animate-spin" />
-                  {t("決済画面へ移動中…", "Opening checkout…")}
+                  {tl`決済画面へ移動中…`}
                 </>
               ) : props.isDisabled ? (
-                t("準備中", "Coming soon")
+                tl`準備中`
               ) : isYearly ? (
                 t("年払いで登録する", `Get ${spec.enName} yearly`)
               ) : isTrialOffer ? (
-                t(
-                  `${TRIAL_DAYS}日間無料で試す`,
-                  `Start ${TRIAL_DAYS}-day free trial`,
-                )
+                tl`${TRIAL_DAYS}日間無料で試す`
               ) : isFirstMonthOffer ? (
-                t(
-                  // PC の 4 列ではボタンが狭いので、プラン名は入れない（カードの見出しにある）
-                  `初月¥${toMoneyNumberText(firstMonthPrice)}ではじめる`,
-                  `Start for ¥${toMoneyNumberText(firstMonthPrice)}`,
-                )
+                tl`初月¥${toMoneyNumberText(firstMonthPrice)}ではじめる`
               ) : (
                 t(`${spec.name}に登録する`, `Get ${spec.enName}`)
               )}
@@ -347,7 +328,7 @@ export function PassPlanDescription(props: Props) {
             !isFree &&
             !props.isCurrent && (
               <p className="mt-2 text-center text-[11px] text-muted-foreground">
-                {t("いつでも解約できます", "Cancel anytime")}
+                {tl`いつでも解約できます`}
               </p>
             )
           )}
@@ -359,9 +340,7 @@ export function PassPlanDescription(props: Props) {
         onClick={() => setIsFeatureOpen((prev) => !prev)}
         className="@xl:hidden -mb-2 mt-2 flex h-11 w-full items-center justify-center gap-1 rounded-lg text-muted-foreground text-xs hover:text-foreground"
       >
-        {isFeatureOpen
-          ? t("特典をたたむ", "Hide what's included")
-          : t("特典をすべて見る", "See what's included")}
+        {isFeatureOpen ? tl`特典をたたむ` : tl`特典をすべて見る`}
         <ChevronDownIcon
           className={cn(
             "size-4 transition-transform motion-reduce:transition-none",
@@ -380,9 +359,7 @@ export function PassPlanDescription(props: Props) {
         {!isFree && (
           <li className="flex items-start gap-2">
             <CheckIcon className="mt-0.5 size-4 shrink-0 text-violet-500" />
-            <span>
-              {t("広告の非表示・認証マーク", "No ads, plus a verified badge")}
-            </span>
+            <span>{tl`広告の非表示・認証マーク`}</span>
           </li>
         )}
         {toPassFeatures(props.plan, t).map((feature) => (

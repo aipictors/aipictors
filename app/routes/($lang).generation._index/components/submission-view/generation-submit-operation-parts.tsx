@@ -1,3 +1,4 @@
+import { useLingui } from "@lingui/react/macro"
 import {
   ArrowUpIcon,
   HistoryIcon,
@@ -23,7 +24,6 @@ import {
 import { Label } from "~/components/ui/label"
 import { Switch } from "~/components/ui/switch"
 import { AuthContext } from "~/contexts/auth-context"
-import { useTranslation } from "~/hooks/use-translation"
 import { Link } from "~/lib/app/locale-router"
 import { cn } from "~/lib/utils"
 import { GenerationReserveCountInput } from "~/routes/($lang).generation._index/components/submission-view/generation-reserve-count-input"
@@ -90,26 +90,23 @@ export function getSubmitButtonLabel(
   seed: number,
   inProgressImageGenerationTasksCount: number,
 ) {
-  const t = useTranslation()
+  const { t } = useLingui()
 
-  const seedLabel = seed === -1 ? "" : t("(Seed固定)", "(Seed fixed)")
+  const seedLabel = seed === -1 ? "" : t`(Seed固定)`
 
   if (!prompts) {
     if (isSetI2iImage) {
-      return t(
-        `画像からランダム生成${seedLabel}`,
-        `Random generation from image ${seedLabel}`,
-      )
+      return t`画像からランダム生成${seedLabel}`
     }
-    return t(`ランダム生成${seedLabel}`, `Random generation ${seedLabel}`)
+    return t`ランダム生成${seedLabel}`
   }
   if (isSetI2iImage) {
-    return t(`画像から生成${seedLabel}`, `Generate from image ${seedLabel}`)
+    return t`画像から生成${seedLabel}`
   }
   if (inProgressImageGenerationTasksCount > 0) {
-    return t(`追加生成${seedLabel}`, `Add generation ${seedLabel}`)
+    return t`追加生成${seedLabel}`
   }
-  return t(`生成${seedLabel}`, `Generate ${seedLabel}`)
+  return t`生成${seedLabel}`
 }
 
 /**
@@ -119,7 +116,7 @@ export function GenerationSubmitOperationParts(props: Props) {
   const context = useGenerationContext()
 
   const authContext = useContext(AuthContext)
-  const t = useTranslation()
+  const { t } = useLingui()
 
   const isCurrentPremiumPlan = () => {
     if (context.currentPass?.type === "PREMIUM") {
@@ -179,9 +176,7 @@ export function GenerationSubmitOperationParts(props: Props) {
   const withImageCount = (label: string) => {
     const count = props.imagesPerRequest ?? 1
     // スマホは 1 枚のときも出して、上の枚数の選択と同じ数が見えるようにする
-    return count > 1 || props.isMobileApp
-      ? t(`${label} ×${count}枚`, `${label} ×${count}`)
-      : label
+    return count > 1 || props.isMobileApp ? t`${label} ×${count}枚` : label
   }
 
   if (props.isComposerSubmit) {
@@ -191,7 +186,7 @@ export function GenerationSubmitOperationParts(props: Props) {
     const compactTrigger = (isBusy: boolean) => (
       <GradientBlueButton
         onClick={() => {}}
-        aria-label={t("生成", "Generate")}
+        aria-label={t`生成`}
         className="size-10 min-w-10 rounded-full p-0 shadow-sm [&>div]:h-full [&>div]:w-full [&>div]:rounded-full"
         disabled={isBusy || props.isMaintenance === true}
         isNoBackground={true}
@@ -209,7 +204,7 @@ export function GenerationSubmitOperationParts(props: Props) {
       submitAction = (
         <div data-generation-submit className="contents">
           <LoginDialogButton
-            label={t("生成", "Generate")}
+            label={t`生成`}
             isLoading={
               authContext.isLoading ||
               (authContext.isLoggedIn && context.user === null)
@@ -289,14 +284,8 @@ export function GenerationSubmitOperationParts(props: Props) {
             <CoinIcon className="size-3.5 shrink-0" />
             <span className="truncate tabular-nums">
               {props.isCoinSummaryLoading
-                ? t(
-                    `使うコイン ${formatCoinAmount(props.requestCoinCost)}`,
-                    `Uses ${formatCoinAmount(props.requestCoinCost)} coins`,
-                  )
-                : t(
-                    `使うコイン ${formatCoinAmount(props.requestCoinCost)}・残り`,
-                    `Uses ${formatCoinAmount(props.requestCoinCost)} · left`,
-                  )}
+                ? t`使うコイン ${formatCoinAmount(props.requestCoinCost)}`
+                : t`使うコイン ${formatCoinAmount(props.requestCoinCost)}・残り`}
             </span>
             {/* フリーとプレミアムは価値が違うので、残りは分けて出す */}
             {!props.isCoinSummaryLoading && (
@@ -307,7 +296,7 @@ export function GenerationSubmitOperationParts(props: Props) {
                 </span>
                 {props.isPremiumCoinGenerationDisabled ? (
                   <span className="truncate font-normal">
-                    {t("（フリーのみ）", "(free only)")}
+                    {t`（フリーのみ）`}
                   </span>
                 ) : (
                   <>
@@ -329,10 +318,7 @@ export function GenerationSubmitOperationParts(props: Props) {
                 onClick={() => trackGrowthEvent("lowcoin_click", "free")}
                 className="shrink-0 rounded-full bg-fuchsia-600 px-3 py-2 font-medium text-[11px] text-white shadow-sm"
               >
-                {t(
-                  `あと${Math.floor(props.ownedCoinCount / 10)}枚・プランなら1日50枚〜`,
-                  `${Math.floor(props.ownedCoinCount / 10)} left today · get 50+ a day`,
-                )}
+                {t`あと${Math.floor(props.ownedCoinCount / 10)}枚・プランなら1日50枚〜`}
               </Link>
             )}
           <GenerationServerStatusBadge className="ml-auto" />
@@ -357,10 +343,7 @@ export function GenerationSubmitOperationParts(props: Props) {
               to="/settings/points"
               className="min-w-0 truncate rounded-full border border-border/60 bg-background/95 px-3 py-2 shadow-sm"
             >
-              {t(
-                "プレミアムコインは生成に使いません",
-                "Premium coins are not used for generation",
-              )}
+              {t`プレミアムコインは生成に使いません`}
             </Link>
           ) : (
             <div className="flex min-w-0 items-center gap-1 rounded-full border border-border/60 bg-background/95 px-3 py-2 shadow-sm">
@@ -379,10 +362,7 @@ export function GenerationSubmitOperationParts(props: Props) {
                 onClick={() => trackGrowthEvent("lowcoin_click", "free")}
                 className="shrink-0 rounded-full bg-fuchsia-600 px-3 py-2 font-medium text-[11px] text-white shadow-sm"
               >
-                {t(
-                  `あと${Math.floor(props.ownedCoinCount / 10)}枚・プランなら1日50枚〜`,
-                  `${Math.floor(props.ownedCoinCount / 10)} left today · get 50+ a day`,
-                )}
+                {t`あと${Math.floor(props.ownedCoinCount / 10)}枚・プランなら1日50枚〜`}
               </Link>
             )}
           <GenerationServerStatusBadge className="ml-auto" />
@@ -405,9 +385,7 @@ export function GenerationSubmitOperationParts(props: Props) {
             ) : (
               <SlidersHorizontalIcon className="size-5" />
             )}
-            {props.mobileSwitch.target === "history"
-              ? t("履歴", "History")
-              : t("つくる", "Create")}
+            {props.mobileSwitch.target === "history" ? t`履歴` : t`つくる`}
             {props.mobileSwitch.target === "history" &&
               props.mobileSwitch.runningCount > 0 && (
                 <span className="-top-1 -right-1 absolute flex size-5 items-center justify-center rounded-full bg-pink-500 font-black text-[10px] text-white tabular-nums">
@@ -421,7 +399,7 @@ export function GenerationSubmitOperationParts(props: Props) {
             <DropdownMenu>
               <DropdownMenuTrigger asChild>
                 <Button
-                  aria-label={t("生成の設定", "Generation settings")}
+                  aria-label={t`生成の設定`}
                   className="mr-2 block md:hidden"
                   size={"icon"}
                   variant={"ghost"}
@@ -444,7 +422,7 @@ export function GenerationSubmitOperationParts(props: Props) {
                     onChange={context.changeGenerationCount}
                     count={context.config.generationCount}
                   />
-                  {t("回", "times")}
+                  {t`回`}
                   <Button
                     className="mr-2"
                     size={"icon"}
@@ -462,7 +440,7 @@ export function GenerationSubmitOperationParts(props: Props) {
                 onChange={context.changeGenerationCount}
                 count={context.config.generationCount}
               />
-              <div className="mr-2">{t("回", "times")}</div>
+              <div className="mr-2">{t`回`}</div>
             </div>
           </div>
         )}
@@ -486,23 +464,20 @@ export function GenerationSubmitOperationParts(props: Props) {
                     htmlFor="extras-mode"
                     className="block whitespace-nowrap text-center text-xs sm:text-sm"
                   >
-                    {t("高解像度", "High Resolution")}
+                    {t`高解像度`}
                   </Label>
                   <Label
                     htmlFor="extras-mode"
                     className="block whitespace-nowrap text-center text-[10px] sm:text-xs"
                   >
-                    {t(
-                      `1枚・コイン${sizeMultiplier * 2}倍`,
-                      `1 image, ${sizeMultiplier * 2}x coins`,
-                    )}
+                    {t`1枚・コイン${sizeMultiplier * 2}倍`}
                   </Label>
                 </div>
               </div>
             )}
             <div data-generation-submit className="contents">
               <LoginDialogButton
-                label={t("生成", "Generate")}
+                label={t`生成`}
                 isLoading={
                   authContext.isLoading ||
                   (authContext.isLoggedIn && context.user === null)
@@ -520,7 +495,7 @@ export function GenerationSubmitOperationParts(props: Props) {
                     isNoBackground={true}
                   >
                     <div className="flex items-center">
-                      {t("生成", "Generate")}
+                      {t`生成`}
                       {(authContext.isLoading ||
                         (authContext.isLoggedIn && context.user === null)) && (
                         <span className="ml-2 animate-spin">
@@ -556,9 +531,7 @@ export function GenerationSubmitOperationParts(props: Props) {
                     )}
                     isNoBackground={true}
                   >
-                    {props.isCreatingTask
-                      ? t("処理中..", "Processing..")
-                      : t("生成", "Generate")}
+                    {props.isCreatingTask ? t`処理中..` : t`生成`}
                   </GradientBorderButton>
                 }
               />
@@ -584,7 +557,7 @@ export function GenerationSubmitOperationParts(props: Props) {
               ownedCoinCount={props.ownedCoinCount}
               buttonActionCaption={
                 props.isMaintenance === true
-                  ? t("メンテナンス中", "Under maintenance")
+                  ? t`メンテナンス中`
                   : withImageCount(
                       getSubmitButtonLabel(
                         !!context.config.i2iImageBase64,
@@ -622,16 +595,13 @@ export function GenerationSubmitOperationParts(props: Props) {
                       htmlFor="extras-mode"
                       className="block whitespace-nowrap text-center text-xs sm:text-sm"
                     >
-                      {t("高解像度", "High Resolution")}
+                      {t`高解像度`}
                     </Label>
                     <Label
                       htmlFor="extras-mode"
                       className="block whitespace-nowrap text-center text-[10px] sm:text-xs"
                     >
-                      {t(
-                        `1枚・コイン${sizeMultiplier * 2}倍`,
-                        `1 image, ${sizeMultiplier * 2}x coins`,
-                      )}
+                      {t`1枚・コイン${sizeMultiplier * 2}倍`}
                     </Label>
                   </div>
                 </div>
@@ -653,7 +623,7 @@ export function GenerationSubmitOperationParts(props: Props) {
                 ownedCoinCount={props.ownedCoinCount}
                 buttonActionCaption={
                   props.isMaintenance === true
-                    ? t("メンテナンス中", "Under maintenance")
+                    ? t`メンテナンス中`
                     : withImageCount(
                         getSubmitButtonLabel(
                           !!context.config.i2iImageBase64,

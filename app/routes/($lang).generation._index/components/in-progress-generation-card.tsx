@@ -1,7 +1,7 @@
+import { useLingui } from "@lingui/react/macro"
 import { SparklesIcon, ZapIcon } from "lucide-react"
 import { useContext, useEffect } from "react"
 import { TRIAL_DAYS, useLiteOffer } from "~/hooks/use-lite-offer"
-import { useTranslation } from "~/hooks/use-translation"
 import { Link } from "~/lib/app/locale-router"
 import { cn } from "~/lib/utils"
 import { GenerationTaskCancelButton } from "~/routes/($lang).generation._index/components/generation-cancel-button"
@@ -34,7 +34,7 @@ const RAINBOW =
 export function InProgressGenerationCard(props: Props) {
   const dataContext = useContext(GenerationQueryContext)
 
-  const t = useTranslation()
+  const { t } = useLingui()
 
   const isStandardOrPremium =
     dataContext.currentPass?.type === "STANDARD" ||
@@ -71,23 +71,17 @@ export function InProgressGenerationCard(props: Props) {
   const isCompleted = progress?.state === "completed"
 
   const statusLabel = (() => {
-    if (isCompleted) return t("仕上げ中…", "Finishing up…")
-    if (isActive) return t(`生成中 ${percent}%`, `Generating ${percent}%`)
+    if (isCompleted) return t`仕上げ中…`
+    if (isActive) return t`生成中 ${percent}%`
     if (progress?.state === "queued") {
       return progress.queuePosition
-        ? t(
-            `まもなく開始（あと${progress.queuePosition}件）`,
-            `Starting soon (${progress.queuePosition} ahead)`,
-          )
-        : t("まもなく開始", "Starting soon")
+        ? t`まもなく開始（あと${progress.queuePosition}件）`
+        : t`まもなく開始`
     }
     if (props.imageGenerationWaitCount > 0) {
-      return t(
-        `順番待ち（あと${props.imageGenerationWaitCount}件）`,
-        `In the queue (${props.imageGenerationWaitCount} ahead)`,
-      )
+      return t`順番待ち（あと${props.imageGenerationWaitCount}件）`
     }
-    return t("準備中…", "Getting ready…")
+    return t`準備中…`
   })()
 
   return (
@@ -123,9 +117,7 @@ export function InProgressGenerationCard(props: Props) {
         <div className="relative flex items-start justify-between p-2 [&_button]:text-white [&_svg]:drop-shadow">
           <span className="inline-flex items-center gap-1 rounded-full bg-black/45 px-2 py-0.5 font-semibold text-[11px] text-white backdrop-blur-sm">
             <SparklesIcon className="size-3" />
-            {imageCount > 1
-              ? t(`${imageCount}枚まとめて`, `${imageCount} images`)
-              : t("1枚", "1 image")}
+            {imageCount > 1 ? t`${imageCount}枚まとめて` : t`1枚`}
           </span>
           <GenerationTaskCancelButton
             onCancel={props.onCancel}
@@ -167,37 +159,22 @@ export function InProgressGenerationCard(props: Props) {
             >
               <ZapIcon className="size-3 shrink-0" />
               {isTrialHint
-                ? t(
-                    `プランなら順番が先・1回で4枚（ライトは${TRIAL_DAYS}日間無料）`,
-                    `Skip ahead and get 4 images per click — try Lite free for ${TRIAL_DAYS} days`,
-                  )
+                ? t`プランなら順番が先・1回で4枚（ライトは${TRIAL_DAYS}日間無料）`
                 : hint === "free"
-                  ? t(
-                      "プランなら順番が先・1回で4枚（初月¥240〜）",
-                      "Skip ahead and get 4 images per click, from ¥240",
-                    )
-                  : t(
-                      "スタンダード以上は最優先で生成",
-                      "Standard and Premium go first in the queue",
-                    )}
+                  ? t`プランなら順番が先・1回で4枚（初月¥240〜）`
+                  : t`スタンダード以上は最優先で生成`}
             </Link>
           )}
           {passType === "LITE" && !isActive && !isCompleted && (
             <p className="inline-flex items-center gap-1 text-[11px] text-cyan-200">
               <ZapIcon className="size-3 shrink-0" />
-              {t(
-                "ライト：無料の方より先に生成します",
-                "Lite: you go ahead of free users",
-              )}
+              {t`ライト：無料の方より先に生成します`}
             </p>
           )}
           {isStandardOrPremium && props.inProgressNormalCount > 0 && (
             <p className="inline-flex items-center gap-1 text-[11px] text-cyan-200">
               <ZapIcon className="size-3" />
-              {t(
-                `優先生成：${props.inProgressNormalCount}人をスキップ中`,
-                `Priority: ahead of ${props.inProgressNormalCount} in the queue`,
-              )}
+              {t`優先生成：${props.inProgressNormalCount}人をスキップ中`}
             </p>
           )}
         </div>

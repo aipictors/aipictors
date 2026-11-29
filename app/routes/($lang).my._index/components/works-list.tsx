@@ -1,3 +1,4 @@
+import { useLingui } from "@lingui/react/macro"
 import { useMutation } from "@apollo/client/index"
 import { Link } from "~/lib/app/locale-router"
 import { graphql } from "gql.tada"
@@ -22,7 +23,6 @@ import {
   AlertDialogTitle,
 } from "~/components/ui/alert-dialog"
 import { Button } from "~/components/ui/button"
-import { useTranslation } from "~/hooks/use-translation"
 import type { IntrospectionEnum } from "~/lib/introspection-enum"
 import { cn } from "~/lib/utils"
 import {
@@ -49,7 +49,7 @@ type Props = {
  * 作品一覧（表とグリッドの切り替え、まとめて選択、削除）
  */
 export function WorksList(props: Props) {
-  const t = useTranslation()
+  const { t } = useLingui()
   const [view, setView] = useState<"list" | "grid">("list")
   const [isSelectable, setIsSelectable] = useState(false)
   const [selectedIds, setSelectedIds] = useState<string[]>([])
@@ -119,14 +119,8 @@ export function WorksList(props: Props) {
     exitSelectMode()
     toast(
       deleted.length === targets.length
-        ? t(
-            `${deleted.length}件の作品を削除しました。反映まで少しかかることがあります。`,
-            `Deleted ${deleted.length} works`,
-          )
-        : t(
-            `${deleted.length}件を削除しました（${targets.length - deleted.length}件は削除できませんでした）`,
-            `Deleted ${deleted.length} works (${targets.length - deleted.length} failed)`,
-          ),
+        ? t`${deleted.length}件の作品を削除しました。反映まで少しかかることがあります。`
+        : t`${deleted.length}件を削除しました（${targets.length - deleted.length}件は削除できませんでした）`,
     )
   }
 
@@ -142,20 +136,17 @@ export function WorksList(props: Props) {
     <>
       <div className="flex min-h-9 flex-wrap items-center gap-2">
         <p className="mr-auto text-muted-foreground text-sm tabular-nums">
-          {t(
-            `${props.worksCount.toLocaleString()}件の作品`,
-            `${props.worksCount.toLocaleString()} works`,
-          )}
+          {t`${props.worksCount.toLocaleString()}件の作品`}
         </p>
         <div
           role="group"
-          aria-label={t("表示の切り替え", "View")}
+          aria-label={t({ message: `表示の切り替え`, context: "View" })}
           className="flex rounded-lg bg-muted p-0.5"
         >
           {(
             [
-              ["list", ListIcon, t("リスト", "List")],
-              ["grid", LayoutGridIcon, t("グリッド", "Grid")],
+              ["list", ListIcon, t`リスト`],
+              ["grid", LayoutGridIcon, t`グリッド`],
             ] as const
           ).map(([value, Icon, label]) => (
             <button
@@ -186,7 +177,7 @@ export function WorksList(props: Props) {
             disabled={works.length === 0}
           >
             <ListChecksIcon className="mr-1.5 size-4" />
-            {t("選択", "Select")}
+            {t`選択`}
           </Button>
         )}
       </div>
@@ -196,24 +187,22 @@ export function WorksList(props: Props) {
           <div className="flex flex-col items-center gap-3 rounded-xl border border-dashed px-6 py-14 text-center">
             <SearchXIcon className="size-8 text-muted-foreground" />
             <p className="text-muted-foreground text-sm">
-              {t("条件に合う作品がありません", "No works match these filters")}
+              {t`条件に合う作品がありません`}
             </p>
             <Button
               type="button"
               variant="outline"
               onClick={props.onClearFilters}
             >
-              {t("絞り込みを解除", "Clear filters")}
+              {t`絞り込みを解除`}
             </Button>
           </div>
         ) : (
           <div className="flex flex-col items-center gap-3 rounded-xl border border-dashed px-6 py-14 text-center">
             <ImagePlusIcon className="size-8 text-muted-foreground" />
-            <p className="font-semibold">
-              {t("まだ作品がありません", "No works yet")}
-            </p>
+            <p className="font-semibold">{t`まだ作品がありません`}</p>
             <Button asChild>
-              <Link to="/new/image">{t("作品を投稿", "Post a work")}</Link>
+              <Link to="/new/image">{t`作品を投稿`}</Link>
             </Button>
           </div>
         )
@@ -240,10 +229,7 @@ export function WorksList(props: Props) {
       {isSelectable && (
         <div className="fixed bottom-[calc(var(--aip-tabbar-h,3.25rem)+0.75rem)] left-1/2 z-30 flex w-max max-w-[calc(100vw-1rem)] -translate-x-1/2 flex-wrap items-center justify-center gap-1 rounded-2xl border bg-background/95 p-2 shadow-lg backdrop-blur">
           <span className="px-2 font-medium text-sm tabular-nums">
-            {t(
-              `${selectedIds.length}件を選択中`,
-              `${selectedIds.length} selected`,
-            )}
+            {t`${selectedIds.length}件を選択中`}
           </span>
           <Button
             type="button"
@@ -252,8 +238,8 @@ export function WorksList(props: Props) {
             onClick={onToggleSelectAll}
           >
             {works.every((work) => selectedIds.includes(work.id))
-              ? t("選択を解除", "Clear")
-              : t("ページをすべて選択", "Select page")}
+              ? t`選択を解除`
+              : t`ページをすべて選択`}
           </Button>
           <Button
             type="button"
@@ -267,7 +253,7 @@ export function WorksList(props: Props) {
             }
           >
             <Trash2Icon className="mr-1 size-4" />
-            {t("削除", "Delete")}
+            {t`削除`}
           </Button>
           <Button
             type="button"
@@ -275,7 +261,7 @@ export function WorksList(props: Props) {
             variant="ghost"
             onClick={exitSelectMode}
           >
-            {t("やめる", "Cancel")}
+            {t`やめる`}
           </Button>
         </div>
       )}
@@ -290,30 +276,18 @@ export function WorksList(props: Props) {
           <AlertDialogHeader>
             <AlertDialogTitle>
               {deleteTargets.length === 1
-                ? t(
-                    `「${deleteTargets[0]?.title}」を削除しますか？`,
-                    `Delete "${deleteTargets[0]?.title}"?`,
-                  )
-                : t(
-                    `${deleteTargets.length}件の作品を削除しますか？`,
-                    `Delete ${deleteTargets.length} works?`,
-                  )}
+                ? t`「${deleteTargets[0]?.title}」を削除しますか？`
+                : t`${deleteTargets.length}件の作品を削除しますか？`}
             </AlertDialogTitle>
             <AlertDialogDescription>
               {progress
-                ? t(
-                    `削除しています… ${progress.done} / ${progress.total}`,
-                    `Deleting… ${progress.done} / ${progress.total}`,
-                  )
-                : t(
-                    "削除した作品は元に戻せません。いいね・コメントなども見られなくなります。",
-                    "Deleted works cannot be restored.",
-                  )}
+                ? t`削除しています… ${progress.done} / ${progress.total}`
+                : t`削除した作品は元に戻せません。いいね・コメントなども見られなくなります。`}
             </AlertDialogDescription>
           </AlertDialogHeader>
           <AlertDialogFooter>
             <AlertDialogCancel disabled={progress !== null}>
-              {t("キャンセル", "Cancel")}
+              {t`キャンセル`}
             </AlertDialogCancel>
             <Button
               variant="destructive"
@@ -321,7 +295,7 @@ export function WorksList(props: Props) {
               onClick={onConfirmDelete}
             >
               {progress && <Loader2Icon className="mr-1 size-4 animate-spin" />}
-              {t("削除する", "Delete")}
+              {t`削除する`}
             </Button>
           </AlertDialogFooter>
         </AlertDialogContent>

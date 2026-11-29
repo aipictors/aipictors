@@ -1,3 +1,4 @@
+import { useLingui } from "@lingui/react/macro"
 import { useApolloClient, useQuery } from "@apollo/client/index"
 import { type FragmentOf, graphql } from "gql.tada"
 import { EyeOffIcon, Loader2Icon, SparklesIcon } from "lucide-react"
@@ -57,6 +58,7 @@ type Props = {
  */
 export function RecommendedFeedContents(props: Props) {
   const t = useTranslation()
+  const { t: tl } = useLingui()
   const authContext = useContext(AuthContext)
   const viewerRatings = useViewerRatings()
   const isSquare = useGridLayout().gridLayout === "square"
@@ -182,12 +184,7 @@ export function RecommendedFeedContents(props: Props) {
     (workId: string) => {
       feedEvents.record(workId, "HIDE")
       setHiddenIds((current) => new Set(current).add(workId))
-      toast(
-        t(
-          "この作品を表示しないようにしました。似た作品も出にくくなります",
-          "Hidden. Similar works will appear less often",
-        ),
-      )
+      toast(tl`この作品を表示しないようにしました。似た作品も出にくくなります`)
     },
     [feedEvents, t],
   )
@@ -208,8 +205,8 @@ export function RecommendedFeedContents(props: Props) {
           event.stopPropagation()
           onHide(workId)
         }}
-        title={t("興味なし", "Not interested")}
-        aria-label={t("興味なし", "Not interested")}
+        title={tl`興味なし`}
+        aria-label={tl`興味なし`}
         className="absolute top-1.5 right-1.5 z-20 flex size-7 items-center justify-center rounded-full bg-black/55 text-white opacity-0 transition-opacity focus:opacity-100 group-hover/item:opacity-100 [@media(hover:none)]:opacity-70 hover:bg-black/75"
       >
         <EyeOffIcon className="size-3.5" />
@@ -241,7 +238,7 @@ export function RecommendedFeedContents(props: Props) {
           {authContext.isNotLoggedIn && <HomeGuestJoinCard />}
           <RecommendedFeedShelf
             type="FOLLOW_USER"
-            title={t("フォロー新着", "From people you follow")}
+            title={tl`フォロー新着`}
             link="/follow-user-works"
           />
         </>
@@ -251,7 +248,7 @@ export function RecommendedFeedContents(props: Props) {
       return (
         <RecommendedFeedShelf
           type="FOLLOW_TAG"
-          title={t("お気に入りタグの新着", "From your favorite tags")}
+          title={tl`お気に入りタグの新着`}
           link="/follow-tag-works"
         />
       )
@@ -312,11 +309,8 @@ export function RecommendedFeedContents(props: Props) {
     return (
       <p className="py-10 text-center text-muted-foreground text-sm">
         {error
-          ? t(
-              "おすすめを読み込めませんでした。少し待ってから開き直してください",
-              "Could not load recommendations. Please try again later",
-            )
-          : t("ここ数日の作品がまだありません", "No recent works yet")}
+          ? tl`おすすめを読み込めませんでした。少し待ってから開き直してください`
+          : tl`ここ数日の作品がまだありません`}
       </p>
     )
   }
@@ -326,23 +320,14 @@ export function RecommendedFeedContents(props: Props) {
       {authContext.isLoggedIn ? (
         <p className="flex items-center gap-1.5 text-muted-foreground text-xs">
           <SparklesIcon className="size-3.5" />
-          {t(
-            "ここ3日の新しい作品から、フォローやいいねに合わせて選んでいます。いいね・フォロー・お気に入りタグを増やすほど、あなた向けになります",
-            "Picked from the last 3 days based on your follows and likes",
-          )}
+          {tl`ここ3日の新しい作品から、フォローやいいねに合わせて選んでいます。いいね・フォロー・お気に入りタグを増やすほど、あなた向けになります`}
         </p>
       ) : (
         <p className="flex items-center gap-1.5 text-muted-foreground text-xs">
           <SparklesIcon className="size-3.5" />
-          {t(
-            "ここ3日の新しい作品から、反応の多いものを選んでいます。",
-            "Popular works from the last 3 days.",
-          )}
+          {tl`ここ3日の新しい作品から、反応の多いものを選んでいます。`}
           <Link to="/login" className="underline">
-            {t(
-              "ログインすると、あなた向けのおすすめになります",
-              "Log in for personal picks",
-            )}
+            {tl`ログインすると、あなた向けのおすすめになります`}
           </Link>
         </p>
       )}
@@ -397,15 +382,12 @@ export function RecommendedFeedContents(props: Props) {
       )}
       {!hasNext && (
         <p className="py-6 text-center text-muted-foreground text-sm">
-          {t(
-            "ここ3日のおすすめは以上です。もっと見るなら",
-            "That's all for the last 3 days. See more in",
-          )}
+          {tl`ここ3日のおすすめは以上です。もっと見るなら`}
           <Link
             to={isSensitive ? "/r?tab=new" : "/new-works"}
             className="mx-1 underline"
           >
-            {t("新着", "New")}
+            {tl`新着`}
           </Link>
           {t("へ", "")}
         </p>

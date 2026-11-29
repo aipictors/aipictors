@@ -1,3 +1,4 @@
+import { useLingui } from "@lingui/react/macro"
 import {
   Select,
   SelectContent,
@@ -22,6 +23,7 @@ type Props = {
  */
 export function GenerationConfigSampler(props: Props) {
   const t = useTranslation()
+  const { t: tl } = useLingui()
 
   const value = toGenerationSamplerOptionValue(props.value)
 
@@ -32,11 +34,8 @@ export function GenerationConfigSampler(props: Props) {
   return (
     <div className="flex flex-col gap-y-2">
       <GenerationConfigFieldLabel
-        label={t("Sampler（描き方）", "Sampler")}
-        hint={t(
-          "ノイズから絵を描いていく方法です。迷ったら「DPM++ 2M」のままで大丈夫です。",
-          'How the image is drawn from noise. "DPM++ 2M" is fine if unsure.',
-        )}
+        label={tl`Sampler（描き方）`}
+        hint={tl`ノイズから絵を描いていく方法です。迷ったら「DPM++ 2M」のままで大丈夫です。`}
       />
       <Select
         value={value}

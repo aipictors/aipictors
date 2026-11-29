@@ -1,3 +1,4 @@
+import { useLingui } from "@lingui/react/macro"
 import { useQuery } from "@apollo/client/index"
 import { graphql } from "gql.tada"
 import {
@@ -81,6 +82,7 @@ const formatDate = (unixSeconds: number) => {
  */
 export function DashboardHomeContents() {
   const t = useTranslation()
+  const { t: tl } = useLingui()
   const auth = useContext(AuthContext)
   const skip = auth.isLoading || auth.isNotLoggedIn || !auth.userId
 
@@ -133,7 +135,7 @@ export function DashboardHomeContents() {
 
   const planName = pass?.type
     ? t(...(PASS_NAMES[pass.type] ?? [pass.type, pass.type]))
-    : t("フリー", "Free")
+    : tl`フリー`
 
   return (
     <div className="space-y-8 pb-12">
@@ -181,18 +183,18 @@ export function DashboardHomeContents() {
           </div>
           <div className="flex flex-wrap gap-2">
             <QuickAction to="/new/image" icon={PlusIcon} primary>
-              {t("投稿する", "Post")}
+              {tl`投稿する`}
             </QuickAction>
             <QuickAction to="/generation" icon={SparklesIcon}>
-              {t("生成する", "Generate")}
+              {tl`生成する`}
             </QuickAction>
             {user && (
               <QuickAction to={`/users/${user.login}`} icon={UserIcon}>
-                {t("プロフィール", "Profile")}
+                {tl`プロフィール`}
               </QuickAction>
             )}
             <QuickAction to="/settings/profile" icon={SettingsIcon}>
-              {t("設定", "Settings")}
+              {tl`設定`}
             </QuickAction>
           </div>
         </div>
@@ -203,36 +205,30 @@ export function DashboardHomeContents() {
         <StatusCard
           to="/plus"
           icon={CrownIcon}
-          label={t("プラン", "Plan")}
+          label={tl`プラン`}
           isLoading={viewer.loading}
           value={planName}
           sub={
             pass?.periodEnd
-              ? t(
-                  `${formatDate(pass.periodEnd)} まで`,
-                  `Until ${formatDate(pass.periodEnd)}`,
-                )
-              : t("プランを見る", "See plans")
+              ? tl`${formatDate(pass.periodEnd)} まで`
+              : tl`プランを見る`
           }
         />
         <StatusCard
           to="/settings/points"
           icon={CoinsIcon}
-          label={t("コイン", "Coins")}
+          label={tl`コイン`}
           isLoading={coins.isLoading}
           value={formatNumber(
             (coins.balance?.freeCoinsBalance ?? 0) +
               (coins.balance?.premiumCoinsBalance ?? 0),
           )}
-          sub={t(
-            `無料 ${formatNumber(coins.balance?.freeCoinsBalance)}・プレミアム ${formatNumber(coins.balance?.premiumCoinsBalance)}`,
-            `Free ${formatNumber(coins.balance?.freeCoinsBalance)} / Premium ${formatNumber(coins.balance?.premiumCoinsBalance)}`,
-          )}
+          sub={tl`無料 ${formatNumber(coins.balance?.freeCoinsBalance)}・プレミアム ${formatNumber(coins.balance?.premiumCoinsBalance)}`}
         />
         <StatusCard
           to="/settings/models"
           icon={BoxIcon}
-          label={t("今月のモデル枠", "Model storage this month")}
+          label={tl`今月のモデル枠`}
           isLoading={models.isLoading}
           value={
             models.data
@@ -248,13 +244,10 @@ export function DashboardHomeContents() {
         <StatusCard
           to={user ? `/users/${user.login}` : "/my"}
           icon={UsersIcon}
-          label={t("フォロワー", "Followers")}
+          label={tl`フォロワー`}
           isLoading={viewer.loading}
           value={formatNumber(user?.followersCount)}
-          sub={t(
-            `フォロー ${formatNumber(user?.followCount)}`,
-            `Following ${formatNumber(user?.followCount)}`,
-          )}
+          sub={tl`フォロー ${formatNumber(user?.followCount)}`}
         />
       </section>
 
@@ -262,41 +255,41 @@ export function DashboardHomeContents() {
       <CreatorRewardsCard {...rewards} />
 
       {/* 実績 */}
-      <Section title={t("実績", "Stats")}>
+      <Section title={tl({ message: `実績`, context: "Stats" })}>
         <div className="grid grid-cols-3 gap-px overflow-hidden rounded-2xl border bg-border md:grid-cols-6">
           <StatTile
             icon={ImageIcon}
-            label={t("投稿", "Posts")}
+            label={tl({ message: `投稿`, context: "Posts" })}
             value={user?.worksCount}
             isLoading={viewer.loading}
           />
           <StatTile
             icon={HeartIcon}
-            label={t("もらったいいね", "Likes received")}
+            label={tl`もらったいいね`}
             value={user?.receivedLikesCount}
             isLoading={viewer.loading}
           />
           <StatTile
             icon={EyeIcon}
-            label={t("見られた数", "Views received")}
+            label={tl`見られた数`}
             value={user?.receivedViewsCount}
             isLoading={viewer.loading}
           />
           <StatTile
             icon={HeartIcon}
-            label={t("いいねした", "Liked")}
+            label={tl`いいねした`}
             value={user?.createdLikesCount}
             isLoading={viewer.loading}
           />
           <StatTile
             icon={BookmarkIcon}
-            label={t("ブックマーク", "Bookmarks")}
+            label={tl`ブックマーク`}
             value={user?.createdBookmarksCount}
             isLoading={viewer.loading}
           />
           <StatTile
             icon={MessageCircleIcon}
-            label={t("コメント", "Comments")}
+            label={tl`コメント`}
             value={user?.createdCommentsCount}
             isLoading={viewer.loading}
           />
@@ -305,8 +298,8 @@ export function DashboardHomeContents() {
 
       {/* 作品 */}
       <Section
-        title={t("最近の作品", "Recent works")}
-        action={{ to: "/my/posts", label: t("すべて管理", "Manage all") }}
+        title={tl`最近の作品`}
+        action={{ to: "/my/posts", label: tl`すべて管理` }}
       >
         {latestWorks.loading ? (
           <div className="grid grid-cols-4 gap-2 md:grid-cols-8">
@@ -317,10 +310,10 @@ export function DashboardHomeContents() {
           </div>
         ) : (latestWorks.data?.works.length ?? 0) === 0 ? (
           <EmptyState
-            text={t("まだ作品がありません", "No works yet")}
+            text={tl`まだ作品がありません`}
             action={{
               to: "/new/image",
-              label: t("最初の作品を投稿", "Post your first work"),
+              label: tl`最初の作品を投稿`,
             }}
           />
         ) : (
@@ -352,7 +345,7 @@ export function DashboardHomeContents() {
         {(topWorks.data?.works.length ?? 0) > 0 && (
           <div className="mt-4 space-y-2">
             <p className="font-medium text-muted-foreground text-xs">
-              {t("いいねが多い作品", "Most liked")}
+              {tl`いいねが多い作品`}
             </p>
             <ol className="grid gap-2 md:grid-cols-3">
               {topWorks.data?.works.map((work, index) => (
@@ -387,7 +380,8 @@ export function DashboardHomeContents() {
                         {work.title}
                       </p>
                       <p className="text-muted-foreground text-xs">
-                        {formatNumber(work.likesCount)} {t("いいね", "likes")}
+                        {formatNumber(work.likesCount)}{" "}
+                        {tl({ message: `いいね`, context: "likes" })}
                       </p>
                     </div>
                   </Link>
@@ -400,8 +394,8 @@ export function DashboardHomeContents() {
 
       {/* 登録したモデル */}
       <Section
-        title={t("登録したモデル", "My models")}
-        action={{ to: "/settings/models", label: t("管理", "Manage") }}
+        title={tl`登録したモデル`}
+        action={{ to: "/settings/models", label: tl`管理` }}
       >
         {models.isLoading ? (
           <div className="grid grid-cols-2 gap-3 md:grid-cols-4">
@@ -412,13 +406,10 @@ export function DashboardHomeContents() {
           </div>
         ) : (models.data?.models.length ?? 0) === 0 ? (
           <EmptyState
-            text={t(
-              "自分のモデルや LoRA を登録すると、生成で使えるようになります",
-              "Upload your own models or LoRAs to use them in generation",
-            )}
+            text={tl`自分のモデルや LoRA を登録すると、生成で使えるようになります`}
             action={{
               to: "/models/upload",
-              label: t("モデルを登録", "Upload a model"),
+              label: tl`モデルを登録`,
             }}
           />
         ) : (
@@ -431,7 +422,7 @@ export function DashboardHomeContents() {
               className="flex min-h-40 flex-col items-center justify-center gap-2 rounded-2xl border border-dashed text-muted-foreground text-sm transition-colors hover:bg-muted/50 hover:text-foreground"
             >
               <PlusIcon className="size-5" />
-              {t("モデルを登録", "Upload a model")}
+              {tl`モデルを登録`}
             </Link>
           </div>
         )}
@@ -439,20 +430,17 @@ export function DashboardHomeContents() {
 
       {/* イベント */}
       <Section
-        title={t("マイイベント", "My events")}
-        action={{ to: "/my/events", label: t("すべて", "All") }}
+        title={tl`マイイベント`}
+        action={{ to: "/my/events", label: tl`すべて` }}
       >
         {myEvents.loading ? (
           <Skeleton className="h-24 rounded-2xl" />
         ) : (myEvents.data?.userEvents.length ?? 0) === 0 ? (
           <EmptyState
-            text={t(
-              "まだイベントを作成していません。企画を作るとここで管理できます",
-              "You have not created any events yet",
-            )}
+            text={tl`まだイベントを作成していません。企画を作るとここで管理できます`}
             action={{
               to: "/events/new",
-              label: t("イベントを作成", "Create event"),
+              label: tl`イベントを作成`,
             }}
           />
         ) : (
@@ -575,6 +563,7 @@ function QuickAction(props: {
 
 function CreatorRewardsCard(props: ReturnType<typeof useCreatorRewardSummary>) {
   const t = useTranslation()
+  const { t: tl } = useLingui()
   const isHideCoinSupport = useHideCoinSupport()
   const summary = props.summary
   if (!props.isLoading && (!summary || !summary.config.enabled)) return null
@@ -584,32 +573,26 @@ function CreatorRewardsCard(props: ReturnType<typeof useCreatorRewardSummary>) {
   const pendingYen = b ? b.holdingYen + b.availableYen + b.inPayoutYen : 0
   const step = !summary?.joined
     ? {
-        title: t("推しの応援を、円で受け取れます", "Receive support as cash"),
-        body: t(
-          "ファンが買ったコインであなたを推してもらうと、1,000 コインにつき 500 円があなたの口座に振り込まれます。参加は無料です。",
-          "Get ¥500 per 1,000 purchased Premium Coins sent to you as support, paid to your bank. Joining is free.",
-        ),
-        action: t("参加する", "Join"),
+        title: tl`推しの応援を、円で受け取れます`,
+        body: tl`ファンが買ったコインであなたを推してもらうと、1,000 コインにつき 500 円があなたの口座に振り込まれます。参加は無料です。`,
+        action: tl`参加する`,
       }
     : !summary.profile?.payoutReady
       ? {
-          title: t(
-            "口座を登録すると受け取れます",
-            "Register a bank account to get paid",
-          ),
-          body: t(
-            "お金を受け取る銀行口座を登録すると、毎月決まった日に自動で振り込まれます。",
-            "Add your bank account to get paid automatically on set days each month.",
-          ),
-          action: t("口座を登録する", "Register account"),
+          title: tl`口座を登録すると受け取れます`,
+          body: tl`お金を受け取る銀行口座を登録すると、毎月決まった日に自動で振り込まれます。`,
+          action: tl({
+            message: `口座を登録する`,
+            context: "Register account",
+          }),
         }
       : {
-          title: t("口座の登録は完了しています", "Your bank account is ready"),
+          title: tl`口座の登録は完了しています`,
           body: t(
             `毎月 ${(summary.config.closeDays ?? [summary.config.closeDay]).join("日・")}日に締めて振り込みます。`,
             `Paid on day ${(summary.config.closeDays ?? [summary.config.closeDay]).join(" and ")} of each month.`,
           ),
-          action: t("明細を見る", "See details"),
+          action: tl`明細を見る`,
         }
   return (
     <section>
@@ -620,7 +603,7 @@ function CreatorRewardsCard(props: ReturnType<typeof useCreatorRewardSummary>) {
         <div className="min-w-0 space-y-1">
           <p className="inline-flex items-center gap-1.5 font-semibold text-emerald-700 text-xs dark:text-emerald-300">
             <BanknoteIcon className="size-4" />
-            {t("収益の受け取り", "Rewards payout")}
+            {tl`収益の受け取り`}
           </p>
           {props.isLoading ? (
             <Skeleton className="h-5 w-48" />
@@ -638,18 +621,15 @@ function CreatorRewardsCard(props: ReturnType<typeof useCreatorRewardSummary>) {
             <div className="text-right">
               <p className="font-bold text-xl tabular-nums">
                 {pendingYen.toLocaleString()}
-                <span className="ml-0.5 text-sm">{t("円", " JPY")}</span>
+                <span className="ml-0.5 text-sm">{tl`円`}</span>
               </p>
               <p className="text-muted-foreground text-xs">
-                {t(
-                  `受け取り予定・振込済み ${(b?.paidYen ?? 0).toLocaleString()}円`,
-                  `Pending · paid ${(b?.paidYen ?? 0).toLocaleString()} JPY`,
-                )}
+                {tl`受け取り予定・振込済み ${(b?.paidYen ?? 0).toLocaleString()}円`}
               </p>
             </div>
           )}
           <span className="inline-flex items-center gap-1 rounded-full bg-emerald-600 px-3 py-1.5 font-semibold text-sm text-white">
-            {props.isLoading ? t("読み込み中", "Loading") : step.action}
+            {props.isLoading ? tl`読み込み中` : step.action}
             <ChevronRightIcon className="size-4" />
           </span>
         </div>
@@ -814,16 +794,13 @@ function ModelCard(props: { model: UserModel }) {
 }
 
 function EventStatus(props: { status: string }) {
-  const t = useTranslation()
+  const { t } = useLingui()
   const [label, className] =
     props.status === "ONGOING"
-      ? [t("開催中", "Ongoing"), "bg-red-500/15 text-red-600 dark:text-red-400"]
+      ? [t`開催中`, "bg-red-500/15 text-red-600 dark:text-red-400"]
       : props.status === "UPCOMING"
-        ? [
-            t("開催予定", "Upcoming"),
-            "bg-sky-500/15 text-sky-600 dark:text-sky-400",
-          ]
-        : [t("終了", "Ended"), "bg-muted text-muted-foreground"]
+        ? [t`開催予定`, "bg-sky-500/15 text-sky-600 dark:text-sky-400"]
+        : [t`終了`, "bg-muted text-muted-foreground"]
   return (
     <span
       className={cn(

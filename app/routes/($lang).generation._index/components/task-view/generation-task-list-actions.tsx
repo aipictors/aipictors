@@ -1,3 +1,4 @@
+import { useLingui } from "@lingui/react/macro"
 import { useMutation } from "@apollo/client/index"
 import { graphql } from "gql.tada"
 import {
@@ -8,7 +9,6 @@ import {
 } from "lucide-react"
 import { useCallback, useState } from "react"
 import { Button } from "~/components/ui/button"
-import { useTranslation } from "~/hooks/use-translation"
 import { GenerationTasksDeleteButton } from "~/routes/($lang).generation._index/components/generation-tasks-delete-button"
 import { GenerationImageDownloadButton } from "~/routes/($lang).generation._index/components/task-view/generation-image-download-button"
 import { GenerationImagePostButton } from "~/routes/($lang).generation._index/components/task-view/generation-image-upload-button"
@@ -57,7 +57,7 @@ type Props = {
  */
 export function GenerationTaskListActions(props: Props) {
   const [deleteTask] = useMutation(deleteImageGenerationResultMutation)
-  const t = useTranslation()
+  const { t } = useLingui()
 
   const [isRefreshDisabled, setIsRefreshDisabled] = useState(false)
 
@@ -125,34 +125,26 @@ export function GenerationTaskListActions(props: Props) {
     return (
       <div className="flex min-h-9 flex-wrap items-center gap-2 px-2 pb-2 md:px-4">
         <Button onClick={props.onToggleEditMode} variant="secondary" size="sm">
-          {t("完了", "Done")}
+          {t`完了`}
         </Button>
         <Button
           onClick={isEmpty ? props.onSelectAll : props.onCancelAll}
           variant="outline"
           size="sm"
         >
-          {isEmpty ? t("すべて選択", "Select all") : t("選択を解除", "Clear")}
+          {isEmpty ? t`すべて選択` : t`選択を解除`}
         </Button>
         <span className="text-muted-foreground text-xs">
-          {isEmpty
-            ? t("画像をタップして選択", "Tap images to select")
-            : t(`${selectedCount}件選択中`, `${selectedCount} selected`)}
+          {isEmpty ? t`画像をタップして選択` : t`${selectedCount}件選択中`}
           {lockedCount > 0 &&
-            t(
-              `（保存期限切れ${lockedCount}件はダウンロード・投稿できません）`,
-              ` (${lockedCount} expired can't be downloaded or posted)`,
-            )}
+            t`（保存期限切れ${lockedCount}件はダウンロード・投稿できません）`}
         </span>
         <div className="ml-auto flex items-center gap-1">
           {/* ダウンロード */}
           <GenerationImageDownloadButton
             disabled={false}
             selectedTaskIds={usableTaskIds}
-            title={t(
-              "選んだ画像をまとめてダウンロード",
-              "Download the selected images",
-            )}
+            title={t`選んだ画像をまとめてダウンロード`}
             isEnable={usableTaskIds.length === 0}
           />
           {/* 生成情報（プロンプト・設定）のダウンロードと読み込み */}
@@ -165,7 +157,7 @@ export function GenerationTaskListActions(props: Props) {
           <GenerationImagePostButton
             disabled={false}
             selectedTaskIds={usableTaskIds}
-            title={t("選んだ画像をまとめて投稿", "Post the selected images")}
+            title={t`選んだ画像をまとめて投稿`}
             isEnable={usableTaskIds.length === 0}
           />
           {/* 削除 */}
@@ -173,7 +165,7 @@ export function GenerationTaskListActions(props: Props) {
             disabled={false}
             onDelete={onTrashTasks}
             isDeletedLoading={isDeletedLoading}
-            title={t("選んだ画像をまとめて削除", "Delete the selected images")}
+            title={t`選んだ画像をまとめて削除`}
             isEnable={isEmpty}
           />
         </div>
@@ -185,17 +177,14 @@ export function GenerationTaskListActions(props: Props) {
     // スマホでも 1 列に収める（折り返さない。スマホでは列数ボタンを ◀ 列数 ▶ だけにする）
     <div className="flex min-h-9 items-center gap-2 px-2 pb-2 md:px-4">
       <Button
-        title={t(
-          "複数選んで、まとめてダウンロード・投稿・削除できます",
-          "Select several to download, post or delete them together",
-        )}
+        title={t`複数選んで、まとめてダウンロード・投稿・削除できます`}
         onClick={props.onToggleEditMode}
         variant="outline"
         size="sm"
         className="shrink-0 gap-1"
       >
         <SquareCheckIcon className="size-4" />
-        {t("選択", "Select")}
+        {t`選択`}
       </Button>
       <GenerationTaskRatingSelect
         defaultValue={props.rating}
@@ -226,10 +215,7 @@ export function GenerationTaskListActions(props: Props) {
             variant="ghost"
             size="icon"
             className="hidden md:inline-flex"
-            title={t(
-              "履歴一覧の全画面モード切替",
-              "Toggle full-screen mode for history list",
-            )}
+            title={t`履歴一覧の全画面モード切替`}
           >
             {state === "HISTORY_LIST_FULL" ? (
               <MinimizeIcon className="w-4" />
@@ -245,7 +231,7 @@ export function GenerationTaskListActions(props: Props) {
             variant="ghost"
             size="icon"
             disabled={isRefreshDisabled}
-            title={t("履歴一覧を更新", "Refresh history list")}
+            title={t`履歴一覧を更新`}
           >
             <RefreshCwIcon
               className={`w-4 ${isRefreshDisabled ? "animate-spin" : ""}`}

@@ -1,3 +1,4 @@
+import { useLingui } from "@lingui/react/macro"
 import {
   ArrowLeftIcon,
   CrownIcon,
@@ -29,7 +30,6 @@ import {
   DropdownMenuItem,
   DropdownMenuTrigger,
 } from "~/components/ui/dropdown-menu"
-import { useTranslation } from "~/hooks/use-translation"
 import { Link } from "~/lib/app/locale-router"
 import { cn } from "~/lib/utils"
 import { GenerationAnnouncementBanner } from "~/routes/($lang).generation._index/components/generation-announcement-banner"
@@ -77,7 +77,7 @@ type SheetKind = "coins" | "coinHistory"
  * 見出し（コイン）→「つくる / 履歴」→ つくる＝カードを縦に並べ、生成ボタンは下に固定
  */
 export function GenerationMobileView(props: Props) {
-  const t = useTranslation()
+  const { t } = useLingui()
 
   const [tab, setTab] = useState<GenerationMobileTab>("create")
 
@@ -143,7 +143,7 @@ export function GenerationMobileView(props: Props) {
             className={appPillTabClassName(tab === "create")}
             onClick={() => changeTab("create")}
           >
-            {t("つくる", "Create")}
+            {t`つくる`}
           </button>
           <button
             type="button"
@@ -155,12 +155,7 @@ export function GenerationMobileView(props: Props) {
               changeTab("history")
             }}
           >
-            {runningCount > 0
-              ? t(
-                  `履歴・生成中 ${runningCount}`,
-                  `History · ${runningCount} running`,
-                )
-              : t("履歴", "History")}
+            {runningCount > 0 ? t`履歴・生成中 ${runningCount}` : t`履歴`}
           </button>
         </div>
         {/* 切り替えても入力・一覧の状態が消えないよう、両方描いたまま隠す（一覧の読み込みも前と同じ回数） */}
@@ -180,7 +175,7 @@ export function GenerationMobileView(props: Props) {
                 onClick={() => send({ type: "CLOSE" })}
               >
                 <ArrowLeftIcon className="size-4" />
-                {t("履歴に戻る", "Back to history")}
+                {t`履歴に戻る`}
               </button>
             </div>
           )}
@@ -204,12 +199,10 @@ export function GenerationMobileView(props: Props) {
               )}
             >
               <LazyDrawerTitle className="px-5 pt-3 text-lg">
-                {sheet === "coinHistory"
-                  ? t("コイン履歴", "Coin history")
-                  : t("コイン", "Coins")}
+                {sheet === "coinHistory" ? t`コイン履歴` : t`コイン`}
               </LazyDrawerTitle>
               <LazyDrawerDescription className="sr-only">
-                {t("生成で使うコイン", "Coins for generation")}
+                {t`生成で使うコイン`}
               </LazyDrawerDescription>
               {sheet === "coins" && (
                 <GenerationMobileCoinSheet
@@ -232,13 +225,13 @@ export function GenerationMobileView(props: Props) {
 
 const usePlanLabel = () => {
   const context = useGenerationContext()
-  const t = useTranslation()
+  const { t } = useLingui()
   const type = context.currentPass?.type
-  if (type === "LITE") return t("ライトプラン", "LITE plan")
-  if (type === "STANDARD") return t("スタンダードプラン", "STANDARD plan")
-  if (type === "PREMIUM") return t("プレミアムプラン", "PREMIUM plan")
-  if (type === "TWO_DAYS") return t("お試しプラン", "Trial plan")
-  return t("無料プラン", "Free plan")
+  if (type === "LITE") return t`ライトプラン`
+  if (type === "STANDARD") return t`スタンダードプラン`
+  if (type === "PREMIUM") return t`プレミアムプラン`
+  if (type === "TWO_DAYS") return t`お試しプラン`
+  return t`無料プラン`
 }
 
 /**
@@ -248,7 +241,7 @@ function GenerationMobileHeader(props: {
   onOpenCoins: () => void
   onOpenCoinHistory: () => void
 }) {
-  const t = useTranslation()
+  const { t } = useLingui()
 
   const coinSummary = useGenerationCoinSummaryValue()
 
@@ -261,7 +254,7 @@ function GenerationMobileHeader(props: {
       </span>
       <div className="min-w-0 flex-1">
         <h1 className="font-black text-xl leading-tight tracking-tight">
-          {t("画像生成", "Image generation")}
+          {t`画像生成`}
         </h1>
         <p className="truncate font-semibold text-muted-foreground text-xs">
           {planLabel}
@@ -270,7 +263,7 @@ function GenerationMobileHeader(props: {
       <button
         type="button"
         onClick={props.onOpenCoins}
-        aria-label={t("コイン", "Coins")}
+        aria-label={t`コイン`}
         className="flex h-10 shrink-0 items-center gap-1.5 rounded-full bg-linear-to-br from-amber-400 to-orange-500 px-3.5 font-black text-sm text-white shadow-[0_4px_12px_rgba(245,158,11,0.35)] active:scale-95"
       >
         {coinSummary === null ? (
@@ -296,7 +289,7 @@ function GenerationMobileHeader(props: {
         <DropdownMenuTrigger asChild>
           <button
             type="button"
-            aria-label={t("その他", "More")}
+            aria-label={t`その他`}
             className="flex size-10 shrink-0 items-center justify-center rounded-full bg-muted text-foreground/80 active:scale-95"
           >
             <EllipsisIcon className="size-5" />
@@ -305,24 +298,27 @@ function GenerationMobileHeader(props: {
         <DropdownMenuContent align="end" className="min-w-52">
           <DropdownMenuItem onSelect={props.onOpenCoinHistory}>
             <ReceiptTextIcon className="mr-2 size-4" />
-            {t("コイン履歴", "Coin history")}
+            {t`コイン履歴`}
           </DropdownMenuItem>
           <DropdownMenuItem asChild>
             <Link to="/generation/plans">
               <CrownIcon className="mr-2 size-4" />
-              {t("プラン一覧", "Plans")}
+              {t`プラン一覧`}
             </Link>
           </DropdownMenuItem>
           <DropdownMenuItem asChild>
             <Link to="/generation/about">
               <InfoIcon className="mr-2 size-4" />
-              {t("生成機能について", "About image generation")}
+              {t({
+                message: `生成機能について`,
+                context: "About image generation",
+              })}
             </Link>
           </DropdownMenuItem>
           <DropdownMenuItem asChild>
             <Link to="/contact">
               <MailIcon className="mr-2 size-4" />
-              {t("お問い合わせ", "Contact")}
+              {t`お問い合わせ`}
             </Link>
           </DropdownMenuItem>
         </DropdownMenuContent>
@@ -338,7 +334,7 @@ function GenerationMobileCoinSheet(props: {
   onOpenCoinHistory: () => void
   onClose: () => void
 }) {
-  const t = useTranslation()
+  const { t } = useLingui()
 
   const context = useGenerationContext()
 
@@ -356,46 +352,38 @@ function GenerationMobileCoinSheet(props: {
     <div className="flex flex-col gap-3 px-5 pt-1 pb-4">
       <p className="text-muted-foreground text-sm">
         {isPremiumCoinGenerationDisabled
-          ? t(
-              "生成するとコインを使います。プレミアムコインは生成に使いません（フリーコインだけで生成します）。",
-              "Generation uses coins. Premium coins are not used for generation (free coins only).",
-            )
-          : t(
-              "生成するとコインを使います。フリーコインから先に使われます。",
-              "Generation uses coins. Free coins are used first.",
-            )}
+          ? t`生成するとコインを使います。プレミアムコインは生成に使いません（フリーコインだけで生成します）。`
+          : t`生成するとコインを使います。フリーコインから先に使われます。`}
       </p>
       <div className="grid grid-cols-2 gap-2.5">
         <div className="rounded-2xl bg-linear-to-br from-amber-400 to-orange-500 p-3.5 text-white">
           <p className="flex items-center gap-1 font-bold text-xs">
             <CoinIcon className="size-3.5" />
-            {t("フリーコイン", "Free coins")}
+            {t`フリーコイン`}
           </p>
           <p className="mt-1 font-black text-2xl tabular-nums">
             {coinSummary?.freeBalance.toLocaleString() ?? "-"}
           </p>
           <p className="text-[10.5px] opacity-85">
-            {t("毎日付与・当日24:00まで", "Daily · until 24:00")}
+            {t`毎日付与・当日24:00まで`}
           </p>
         </div>
         <div className="rounded-2xl bg-linear-to-br from-[#0170C8] via-[#6D5DF6] to-[#FF5C8A] p-3.5 text-white">
           <p className="flex items-center gap-1 font-bold text-xs">
             <PremiumCoinIcon className="size-3.5" />
-            {t("プレミアムコイン", "Premium coins")}
+            {t`プレミアムコイン`}
           </p>
           <p className="mt-1 font-black text-2xl tabular-nums">
             {coinSummary?.premiumBalance.toLocaleString() ?? "-"}
           </p>
-          <p className="text-[10.5px] opacity-85">
-            {t("プラン・購入分", "Plan · purchased")}
-          </p>
+          <p className="text-[10.5px] opacity-85">{t`プラン・購入分`}</p>
         </div>
       </div>
       <div className="rounded-2xl bg-muted/70 px-3.5">
         <PremiumCoinGenerationSwitchRow />
       </div>
       <div className="flex items-center justify-between rounded-2xl bg-muted/70 px-3.5 py-3 text-sm">
-        <span className="text-muted-foreground">{t("プラン", "Plan")}</span>
+        <span className="text-muted-foreground">{t`プラン`}</span>
         <span className="font-bold">{planLabel}</span>
       </div>
       <Link
@@ -407,9 +395,7 @@ function GenerationMobileCoinSheet(props: {
         className="flex h-12 items-center justify-center gap-2 rounded-full bg-linear-to-r from-[#0170C8] via-[#6D5DF6] to-[#FF5C8A] font-bold text-white shadow-[0_8px_20px_rgba(109,93,246,0.35)]"
       >
         <CrownIcon className="size-5" />
-        {isPaid
-          ? t("プランを確認する", "View my plan")
-          : t("Aipictors+ でコインを増やす", "Get more coins with Aipictors+")}
+        {isPaid ? t`プランを確認する` : t`Aipictors+ でコインを増やす`}
       </Link>
       <Link
         to="/settings/points"
@@ -417,7 +403,7 @@ function GenerationMobileCoinSheet(props: {
         className="flex h-11 items-center justify-center gap-2 rounded-full border font-bold text-sm"
       >
         <ShoppingCartIcon className="size-4" />
-        {t("コインを買う", "Buy coins")}
+        {t`コインを買う`}
       </Link>
       <button
         type="button"
@@ -425,7 +411,7 @@ function GenerationMobileCoinSheet(props: {
         className="flex h-10 items-center justify-center gap-2 font-semibold text-muted-foreground text-sm"
       >
         <ReceiptTextIcon className="size-4" />
-        {t("コインの履歴を見る", "Coin history")}
+        {t`コインの履歴を見る`}
       </button>
     </div>
   )

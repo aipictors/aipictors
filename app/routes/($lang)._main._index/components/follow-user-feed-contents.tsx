@@ -1,3 +1,4 @@
+import { useLingui } from "@lingui/react/macro"
 import { useApolloClient, useQuery } from "@apollo/client/index"
 import { type FragmentOf, graphql } from "gql.tada"
 import { Loader2Icon, MessageCircleIcon } from "lucide-react"
@@ -133,6 +134,7 @@ function PaginationMode(props: Props) {
   const viewerRatings = useViewerRatings()
   const navigate = useNavigate()
   const t = useTranslation()
+  const { t: tl } = useLingui()
   const [prevDataKey, setPrevDataKey] = useState<string>("")
 
   const [isTimelineView, setIsTimelineView] = useFollowTimelineView()
@@ -214,9 +216,7 @@ function PaginationMode(props: Props) {
     !authContext.userId
   ) {
     return (
-      <FollowFeedNotice>
-        {t("ログインするとフォローできます", "Log in to follow users")}
-      </FollowFeedNotice>
+      <FollowFeedNotice>{tl`ログインするとフォローできます`}</FollowFeedNotice>
     )
   }
 
@@ -274,6 +274,7 @@ function InfiniteMode(props: Props) {
   const viewerRatings = useViewerRatings()
   const navigate = useNavigate()
   const t = useTranslation()
+  const { t: tl } = useLingui()
 
   const [isTimelineView, setIsTimelineView] = useFollowTimelineView()
   const [_prevFlatLength, _setPrevFlatLength] = useState<number>(0)
@@ -452,9 +453,7 @@ function InfiniteMode(props: Props) {
   }
   if (authContext.isNotLoggedIn || !authContext.userId) {
     return (
-      <FollowFeedNotice>
-        {t("ログインするとフォローできます", "Log in to follow users")}
-      </FollowFeedNotice>
+      <FollowFeedNotice>{tl`ログインするとフォローできます`}</FollowFeedNotice>
     )
   }
   if (flat.length === 0 && loadingFirst) {
@@ -519,27 +518,18 @@ const FEW_FOLLOWEES = 10
  * フォロー新着が空のとき：説明だけでなく、その場でフォローできる人を出す
  */
 function FollowFeedEmpty() {
-  const t = useTranslation()
+  const { t } = useLingui()
   return (
     <div className="space-y-4 py-6">
       <div className="space-y-1 text-center">
         <p className="font-bold text-lg">
-          {t(
-            "フォローした人の新作がここに届きます",
-            "New works from people you follow will appear here",
-          )}
+          {t`フォローした人の新作がここに届きます`}
         </p>
         <p className="text-muted-foreground text-sm">
-          {t(
-            "まずは気になるクリエイターをフォローしてみましょう",
-            "Start by following creators you like",
-          )}
+          {t`まずは気になるクリエイターをフォローしてみましょう`}
         </p>
       </div>
-      <FollowSuggestions
-        limit={12}
-        title={t("いま伸びているクリエイター", "Trending creators")}
-      />
+      <FollowSuggestions limit={12} title={t`いま伸びているクリエイター`} />
     </div>
   )
 }
@@ -548,7 +538,7 @@ function FollowFeedEmpty() {
  * フォローが少ない人には、新着の上におすすめを出す（閉じたら 7 日出さない）
  */
 function FollowMoreCreatorsStrip() {
-  const t = useTranslation()
+  const { t } = useLingui()
   const authContext = useContext(AuthContext)
   const storageKey = "follow_more_creators_closed_at"
   const [isClosed, setIsClosed] = useState(true)
@@ -575,10 +565,7 @@ function FollowMoreCreatorsStrip() {
 
   return (
     <FollowSuggestions
-      title={t(
-        "フォローを増やすと、新着がもっと楽しくなります",
-        "Follow more creators to fill your feed",
-      )}
+      title={t`フォローを増やすと、新着がもっと楽しくなります`}
       onClose={() => {
         try {
           localStorage.setItem(storageKey, String(Date.now()))

@@ -1,10 +1,10 @@
+import { useLingui } from "@lingui/react/macro"
 import {
   ArrowLeftRightIcon,
   LockIcon,
   SlidersHorizontalIcon,
 } from "lucide-react"
 import { useEffect, useState } from "react"
-import { useTranslation } from "~/hooks/use-translation"
 import { Link } from "~/lib/app/locale-router"
 import { cn } from "~/lib/utils"
 import { GenerationConfigCustomSize } from "~/routes/($lang).generation._index/components/config-view/generation-config-custom-size"
@@ -46,7 +46,7 @@ type Props = {
 export function GenerationConfigOutput(props: Props) {
   const context = useGenerationContext()
 
-  const t = useTranslation()
+  const { t } = useLingui()
 
   const images = useImagesPerRequest()
 
@@ -150,17 +150,17 @@ export function GenerationConfigOutput(props: Props) {
    */
   const singleOnlyReason = (() => {
     if (images.max > 1) return null
-    if (isUpscale) return t("高解像度は1枚ずつ", "High resolution: 1 image")
+    if (isUpscale) return t`高解像度は1枚ずつ`
     if (context.config.controlNetImageBase64 !== null) {
-      return t("ControlNet使用時は1枚ずつ", "ControlNet: 1 image")
+      return t`ControlNet使用時は1枚ずつ`
     }
     if (context.config.i2iImageBase64) {
-      return t("画像から生成は1枚ずつ", "Image to image: 1 image")
+      return t`画像から生成は1枚ずつ`
     }
     if (sizeMultiplier > 1) {
-      return t("大きいサイズは1枚ずつ", "Large size: 1 image")
+      return t`大きいサイズは1枚ずつ`
     }
-    return t("このモデルは1枚ずつ", "This model makes 1 image")
+    return t`このモデルは1枚ずつ`
   })()
 
   const countOptions = [1, 2, 3, 4]
@@ -174,16 +174,13 @@ export function GenerationConfigOutput(props: Props) {
       {props.part !== "size" && (
         <section className="space-y-2">
           <ConfigSectionHeader
-            title={t("同時生成枚数", "Images per generation")}
-            tooltip={t(
-              "1回の生成で作る枚数です。コインは枚数分かかります。プロンプトを試すときは1枚、本番はまとめて作ると便利です。",
-              "How many images one generation makes. Coins are per image. Try prompts with 1, then make several.",
-            )}
+            title={t`同時生成枚数`}
+            tooltip={t`1回の生成で作る枚数です。コインは枚数分かかります。プロンプトを試すときは1枚、本番はまとめて作ると便利です。`}
             aside={
               singleOnlyReason ??
               (isCardPart && (
                 <span className="font-semibold text-foreground text-sm tabular-nums">
-                  {t(`${images.count}枚`, `${images.count}`)}
+                  {t`${images.count}枚`}
                 </span>
               ))
             }
@@ -194,7 +191,7 @@ export function GenerationConfigOutput(props: Props) {
               isCardPart && "[&>button]:min-h-10",
             )}
             role="group"
-            aria-label={t("同時生成枚数", "Images per generation")}
+            aria-label={t`同時生成枚数`}
           >
             {countOptions.map((count) => {
               const isLockedByPlan = count > images.planMax
@@ -209,22 +206,14 @@ export function GenerationConfigOutput(props: Props) {
                   disabled={isDisabled}
                   aria-pressed={isSelected}
                   title={
-                    isLockedByPlan
-                      ? t("ライト以上のプランで4枚まで", "Up to 4 with LITE+")
-                      : undefined
+                    isLockedByPlan ? t`ライト以上のプランで4枚まで` : undefined
                   }
                   onClick={() => {
                     if (isPlanGate) {
                       openGenerationPlanUpgrade({
                         requiredPlan: "LITE",
-                        title: t(
-                          `${count}枚まとめて作るのはライト以上で使えます`,
-                          `Making ${count} at once needs Lite or above`,
-                        ),
-                        description: t(
-                          "プランに入ると、1回の生成で4枚まとめて作れます。",
-                          "With a plan, one click makes up to 4 images.",
-                        ),
+                        title: t`${count}枚まとめて作るのはライト以上で使えます`,
+                        description: t`プランに入ると、1回の生成で4枚まとめて作れます。`,
                         source: "images_per_request",
                       })
                       return
@@ -241,7 +230,7 @@ export function GenerationConfigOutput(props: Props) {
                   )}
                 >
                   {isLockedByPlan && <LockIcon className="size-3" />}
-                  {t(`${count}枚`, `${count}`)}
+                  {t`${count}枚`}
                 </button>
               )
             })}
@@ -252,33 +241,24 @@ export function GenerationConfigOutput(props: Props) {
             images.max > 1 &&
             images.count !== images.otherCount && (
               <p className="rounded-lg bg-muted/70 px-2.5 py-2 text-xs leading-relaxed">
-                {t(
-                  `Seed を指定している間の枚数です。Seed をランダムに戻すと${images.otherCount}枚になります`,
-                  `This is the count while a seed is set. With a random seed it is ${images.otherCount}`,
-                )}
+                {t`Seed を指定している間の枚数です。Seed をランダムに戻すと${images.otherCount}枚になります`}
               </p>
             )}
           {context.config.seed !== -1 && images.count > 1 && (
             <p className="text-muted-foreground text-xs">
-              {t(
-                `Seed ${context.config.seed}〜${context.config.seed + images.count - 1} で${images.count}枚作ります（1枚目は今のSeedと同じ絵）`,
-                `Makes ${images.count} images with seeds ${context.config.seed}-${context.config.seed + images.count - 1}`,
-              )}
+              {t`Seed ${context.config.seed}〜${context.config.seed + images.count - 1} で${images.count}枚作ります（1枚目は今のSeedと同じ絵）`}
             </p>
           )}
           {images.isLiteDayTrial && (
             <p className="text-fuchsia-700 text-xs dark:text-fuchsia-300">
-              {t(
-                "ライト1日体験中：今日の24時まで1回4枚まで作れます",
-                "Lite day pass: up to 4 per run until midnight (JST)",
-              )}
+              {t`ライト1日体験中：今日の24時まで1回4枚まで作れます`}
             </p>
           )}
           {!images.isPaidPlan && !images.isLiteDayTrial && (
             <p className="text-muted-foreground text-xs">
-              {t("無料は1回1枚。", "Free plan: 1 per run. ")}
+              {t`無料は1回1枚。`}
               <Link to="/plus" className={configAccentLink}>
-                {t("プランで4枚まで", "Up to 4 with a plan")}
+                {t`プランで4枚まで`}
               </Link>
             </p>
           )}
@@ -288,7 +268,7 @@ export function GenerationConfigOutput(props: Props) {
       {/* 比率 */}
       {props.part !== "count" && sizeOptions.length > 1 && (
         <section className="space-y-2">
-          <ConfigSectionHeader title={t("比率", "Aspect ratio")} />
+          <ConfigSectionHeader title={t`比率`} />
           <div
             className="grid gap-1.5"
             style={{
@@ -329,8 +309,8 @@ export function GenerationConfigOutput(props: Props) {
             })}
             <button
               type="button"
-              aria-label={t("縦と横を入れ替える", "Swap width and height")}
-              title={t("縦と横を入れ替える", "Swap width and height")}
+              aria-label={t`縦と横を入れ替える`}
+              title={t`縦と横を入れ替える`}
               onClick={onSwap}
               className={configChipClass({
                 isSelected: false,
@@ -338,15 +318,15 @@ export function GenerationConfigOutput(props: Props) {
               })}
             >
               <ArrowLeftRightIcon className="size-3.5" />
-              {t("入替", "Swap")}
+              {t`入替`}
             </button>
             {canCustomize && (
               <button
                 type="button"
                 aria-pressed={isCustomPanelOpen}
                 aria-expanded={isCustomPanelOpen}
-                aria-label={t("幅と高さを指定する", "Set width and height")}
-                title={t("幅と高さを指定する", "Set width and height")}
+                aria-label={t`幅と高さを指定する`}
+                title={t`幅と高さを指定する`}
                 onClick={onToggleCustom}
                 className={configChipClass({
                   isSelected: isCustomPanelOpen,
@@ -354,7 +334,7 @@ export function GenerationConfigOutput(props: Props) {
                 })}
               >
                 <SlidersHorizontalIcon className="size-3.5" />
-                {t("指定", "Custom")}
+                {t`指定`}
               </button>
             )}
           </div>
@@ -374,7 +354,7 @@ export function GenerationConfigOutput(props: Props) {
       {/* 解像度 */}
       {props.part !== "count" && currentSize && (
         <section className="space-y-2">
-          <ConfigSectionHeader title={t("解像度", "Resolution")} />
+          <ConfigSectionHeader title={t`解像度`} />
           <div className="grid grid-cols-2 gap-1.5">
             <button
               type="button"
@@ -385,16 +365,11 @@ export function GenerationConfigOutput(props: Props) {
                 className: "flex-col gap-0 py-1.5",
               })}
             >
-              <span>{t("標準", "Standard")}</span>
+              <span>{t`標準`}</span>
               <span className="font-normal text-muted-foreground text-xs tabular-nums">
                 {currentSize.width}×{currentSize.height}
                 {sizeMultiplier > 1 && (
-                  <span className="ml-1">
-                    {t(
-                      `・1枚 ${sizeMultiplier}倍`,
-                      `· 1 img, ${sizeMultiplier}x`,
-                    )}
-                  </span>
+                  <span className="ml-1">{t`・1枚 ${sizeMultiplier}倍`}</span>
                 )}
               </span>
             </button>
@@ -404,10 +379,7 @@ export function GenerationConfigOutput(props: Props) {
               disabled={!canUpscale || isUpscaleOverLimit}
               title={
                 isUpscaleOverLimit
-                  ? t(
-                      "サブスクに入っていない場合、出力は2048×2048までです",
-                      "Without a plan, output is limited to 2048×2048",
-                    )
+                  ? t`サブスクに入っていない場合、出力は2048×2048までです`
                   : undefined
               }
               onClick={() => context.changeUpscaleSize(2)}
@@ -417,39 +389,25 @@ export function GenerationConfigOutput(props: Props) {
                 className: "flex-col gap-0 py-1.5",
               })}
             >
-              <span>{t("高解像度", "High-res")}</span>
+              <span>{t({ message: `高解像度`, context: "High-res" })}</span>
               <span className="font-normal text-muted-foreground text-xs tabular-nums">
                 {currentSize.width * 2}×{currentSize.height * 2}
-                <span className="ml-1">
-                  {t(
-                    `・1枚 ${sizeMultiplier * 2}倍`,
-                    `· 1 img, ${sizeMultiplier * 2}x`,
-                  )}
-                </span>
+                <span className="ml-1">{t`・1枚 ${sizeMultiplier * 2}倍`}</span>
               </span>
             </button>
           </div>
           {/* 高解像度にしたらどうなるか（公平な見本の画像がないので文字だけ） */}
           {canUpscale && !isUpscaleOverLimit && (
             <GenerationOptionExplanation
-              text={t(
-                "高解像度: 縦横2倍の大きさで書き出します。大きく表示したいときや壁紙に。",
-                "High-res: outputs at twice the width and height. For large displays or wallpapers.",
-              )}
-              coin={t(
-                "コインは標準の2倍・1回1枚",
-                "2x the standard coins · 1 image per run",
-              )}
+              text={t`高解像度: 縦横2倍の大きさで書き出します。大きく表示したいときや壁紙に。`}
+              coin={t`コインは標準の2倍・1回1枚`}
             />
           )}
           {isUpscaleOverLimit && canUpscale && (
             <p className="text-muted-foreground text-xs">
-              {t(
-                "高解像度は拡大後が2048×2048までのサイズで使えます。",
-                "High-res works up to 2048×2048 after upscaling. ",
-              )}
+              {t`高解像度は拡大後が2048×2048までのサイズで使えます。`}
               <Link to="/plus" className={configAccentLink}>
-                {t("プランならこの上限はありません", "No limit with a plan")}
+                {t`プランならこの上限はありません`}
               </Link>
             </p>
           )}

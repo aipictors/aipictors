@@ -1,3 +1,4 @@
+import { useLingui } from "@lingui/react/macro"
 import { ClockIcon, CrownIcon, LockIcon } from "lucide-react"
 import { useTranslation } from "~/hooks/use-translation"
 import { Link } from "~/lib/app/locale-router"
@@ -16,15 +17,12 @@ export function GenerationRetentionExpiringChip(props: {
   daysLeft: number
   isCompact: boolean
 }) {
-  const t = useTranslation()
+  const { t } = useLingui()
   return (
     <Link
       to="/plus"
       onClick={() => trackGrowthEvent("retention_click", "expiring")}
-      title={t(
-        "保存期限が近づいています。プランに入ると保存期間が延びます",
-        "This image is nearing its storage limit. A plan keeps it longer",
-      )}
+      title={t`保存期限が近づいています。プランに入ると保存期間が延びます`}
       className={cn(
         "absolute top-1 right-1 z-10 flex items-center gap-0.5 rounded-full bg-amber-500/90 font-bold text-white shadow-sm backdrop-blur-sm",
         props.isCompact
@@ -33,7 +31,7 @@ export function GenerationRetentionExpiringChip(props: {
       )}
     >
       <ClockIcon className={props.isCompact ? "size-2.5" : "size-3"} />
-      {t(`あと${props.daysLeft}日`, `${props.daysLeft}d left`)}
+      {t`あと${props.daysLeft}日`}
     </Link>
   )
 }
@@ -50,6 +48,7 @@ export function GenerationRetentionExpiredOverlay(props: {
   isEditMode: boolean
 }) {
   const t = useTranslation()
+  const { t: tl } = useLingui()
   const plan = props.restorePlan
   const planLabel = plan ? toRetentionPlanLabel(plan, t.isEnglish) : null
 
@@ -62,16 +61,13 @@ export function GenerationRetentionExpiredOverlay(props: {
     >
       <span className="flex items-center gap-1 font-bold text-[11px] leading-tight">
         <LockIcon className="size-3.5 shrink-0" />
-        {t("保存期限切れ", "Expired")}
+        {tl`保存期限切れ`}
       </span>
       {!props.isCompact && (
         <span className="text-[10px] leading-tight opacity-90">
           {props.daysLeft > 0
-            ? t(
-                `あと${props.daysLeft}日で画像を削除`,
-                `Deleted in ${props.daysLeft} days`,
-              )
-            : t("まもなく画像を削除", "Will be deleted soon")}
+            ? tl`あと${props.daysLeft}日で画像を削除`
+            : tl`まもなく画像を削除`}
         </span>
       )}
       {!props.isEditMode && plan && planLabel && (
@@ -90,14 +86,12 @@ export function GenerationRetentionExpiredOverlay(props: {
           )}
         >
           <CrownIcon className="size-3 shrink-0" />
-          {props.isCompact
-            ? t("復活", "Restore")
-            : t(`${planLabel}で復活`, `Restore with ${planLabel}`)}
+          {props.isCompact ? tl`復活` : tl`${planLabel}で復活`}
         </Link>
       )}
       {!plan && !props.isCompact && (
         <span className="text-[10px] leading-tight opacity-90">
-          {t("保護すると消えません", "Protect it to keep it")}
+          {tl`保護すると消えません`}
         </span>
       )}
     </div>

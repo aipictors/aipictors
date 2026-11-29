@@ -1,3 +1,4 @@
+import { useLingui } from "@lingui/react/macro"
 import { useSuspenseQuery } from "@apollo/client/index"
 import { getAuth, getIdToken } from "firebase/auth"
 import { graphql } from "gql.tada"
@@ -85,6 +86,7 @@ async function parseActionResponse<T>(response: Response): Promise<{
 
 export function PlusForm() {
   const t = useTranslation()
+  const { t: tl } = useLingui()
   // 英語の画面では、日付とプラン名を英語にする
   const toDate = (time: number) => toTrialDateText(time, t.isEnglish)
   const toName = (type: "LITE" | "STANDARD" | "PREMIUM" | "TWO_DAYS") =>
@@ -161,7 +163,9 @@ export function PlusForm() {
   const withAuthHeader = async () => {
     const currentUser = getAuth().currentUser
     if (!currentUser) {
-      throw new Error(t("ログインが必要です", "Please log in."))
+      throw new Error(
+        tl({ message: `ログインが必要です`, context: "Please log in." }),
+      )
     }
 
     const idToken = await getIdToken(currentUser)
@@ -195,36 +199,21 @@ export function PlusForm() {
         ),
       )
     } catch {
-      toast(
-        t(
-          "お支払い方法の変更画面を開けませんでした。",
-          "We couldn't open the page to change your payment method.",
-        ),
-      )
+      toast(tl`お支払い方法の変更画面を開けませんでした。`)
     }
     setIsSubmitting(false)
   }
 
   const onCancelCurrentSubscription = async (reason?: CancelReason) => {
     if (isCancelScheduled) {
-      toast(
-        t(
-          "すでに解約手続き済みです。次回更新日までは利用できます。",
-          "You've already cancelled. You can keep using your plan until the renewal date.",
-        ),
-      )
+      toast(tl`すでに解約手続き済みです。次回更新日までは利用できます。`)
       return
     }
 
     // 理由を選んだ画面から来たときは、その画面を確認とする
     if (
       !reason &&
-      !window.confirm(
-        t(
-          "現在のサブスクを解約します。よろしいですか？",
-          "Cancel your current plan?",
-        ),
-      )
+      !window.confirm(tl`現在のサブスクを解約します。よろしいですか？`)
     ) {
       return
     }
@@ -252,17 +241,14 @@ export function PlusForm() {
 
       if (isHtmlWrapped) {
         if (!ok) {
-          toast(t("解約に失敗しました。", "We couldn't cancel your plan."))
+          toast(tl`解約に失敗しました。`)
           return
         }
         // Remix が HTML を返したが action は成功済み
         setIsCancelScheduled(true)
         setCancelCompletionMode("requested")
         toast(
-          t(
-            "解約手続きが完了しました。メールが届かない場合でも、この画面に解約予定日が表示されていれば完了しています。",
-            "Your plan is cancelled. Even if you don't get an email, the cancellation is complete as long as this page shows an end date.",
-          ),
+          tl`解約手続きが完了しました。メールが届かない場合でも、この画面に解約予定日が表示されていれば完了しています。`,
         )
         return
       }
@@ -285,14 +271,8 @@ export function PlusForm() {
       )
       toast(
         json.data.status === "already_canceled"
-          ? t(
-              "すでに解約手続きは完了しています。キャンセルボタンが表示される場合でも、表示キャッシュの可能性があるためご安心ください。",
-              "Your plan is already cancelled. If you still see a cancel button, it may just be a cached page.",
-            )
-          : t(
-              "解約手続きが完了しました。メールが届かない場合でも、この画面に解約予定日が表示されていれば完了しています。",
-              "Your plan is cancelled. Even if you don't get an email, the cancellation is complete as long as this page shows an end date.",
-            ),
+          ? tl`すでに解約手続きは完了しています。キャンセルボタンが表示される場合でも、表示キャッシュの可能性があるためご安心ください。`
+          : tl`解約手続きが完了しました。メールが届かない場合でも、この画面に解約予定日が表示されていれば完了しています。`,
       )
     } catch (error) {
       if (error instanceof Error) {
@@ -393,12 +373,7 @@ export function PlusForm() {
       }
       trackGrowthEvent("pause_undo", "")
       setPause(null)
-      toast(
-        t(
-          "休止を取り消しました。これまでどおり続きます。",
-          "Pause cancelled. Your plan continues as before.",
-        ),
-      )
+      toast(tl`休止を取り消しました。これまでどおり続きます。`)
     } catch (error) {
       toast(
         t(
@@ -414,14 +389,7 @@ export function PlusForm() {
   }
 
   const onResumeSubscription = async () => {
-    if (
-      !window.confirm(
-        t(
-          "解約を取り消して、サブスクを継続しますか？",
-          "Undo the cancellation and keep your plan?",
-        ),
-      )
-    ) {
+    if (!window.confirm(tl`解約を取り消して、サブスクを継続しますか？`)) {
       return
     }
 
@@ -440,22 +408,12 @@ export function PlusForm() {
 
       if (isHtmlWrapped) {
         if (!ok) {
-          toast(
-            t(
-              "解約取り消しに失敗しました。",
-              "We couldn't undo the cancellation.",
-            ),
-          )
+          toast(tl`解約取り消しに失敗しました。`)
           return
         }
         setIsCancelScheduled(false)
         setCancelCompletionMode(null)
-        toast(
-          t(
-            "解約を取り消しました。引き続きご利用いただけます。",
-            "Cancellation undone. Your plan continues.",
-          ),
-        )
+        toast(tl`解約を取り消しました。引き続きご利用いただけます。`)
         return
       }
 
@@ -471,12 +429,7 @@ export function PlusForm() {
 
       setIsCancelScheduled(false)
       setCancelCompletionMode(null)
-      toast(
-        t(
-          "解約を取り消しました。引き続きご利用いただけます。",
-          "Cancellation undone. Your plan continues.",
-        ),
-      )
+      toast(tl`解約を取り消しました。引き続きご利用いただけます。`)
     } catch (error) {
       if (error instanceof Error) {
         toast(error.message)
@@ -518,17 +471,10 @@ export function PlusForm() {
 
       if (isHtmlWrapped) {
         if (!ok) {
-          toast(
-            t("プラン変更に失敗しました。", "We couldn't change your plan."),
-          )
+          toast(tl`プラン変更に失敗しました。`)
           return
         }
-        toast(
-          t(
-            "プラン変更を受け付けました。",
-            "Your plan change has been received.",
-          ),
-        )
+        toast(tl`プラン変更を受け付けました。`)
         setTimeout(() => {
           window.location.reload()
         }, 1200)
@@ -547,21 +493,13 @@ export function PlusForm() {
 
       if (json.data.requiresAction) {
         if (json.data.paymentPageUrl) {
-          toast(
-            t(
-              "追加のカード認証が必要です。Stripe の決済画面へ移動します。",
-              "Your card needs extra verification. Taking you to Stripe.",
-            ),
-          )
+          toast(tl`追加のカード認証が必要です。Stripe の決済画面へ移動します。`)
           window.location.href = json.data.paymentPageUrl
           return
         }
 
         toast(
-          t(
-            "追加のカード認証が必要ですが、決済画面を開けませんでした。時間をおいて再度お試しください。",
-            "Your card needs extra verification, but we couldn't open the payment page. Please try again in a moment.",
-          ),
+          tl`追加のカード認証が必要ですが、決済画面を開けませんでした。時間をおいて再度お試しください。`,
         )
         return
       }
@@ -575,17 +513,11 @@ export function PlusForm() {
 
       if (chargedNowAmountJpy > 0) {
         toast(
-          t(
-            `プラン変更が完了しました。${nextPassName}に即時変更し、今回 ${chargedNowAmountJpy}円を決済しました。次回以降は月額${renewalAmountJpy}円です。`,
-            `Plan changed. You're now on ${nextPassName} and were charged ¥${chargedNowAmountJpy}. From the next renewal it's ¥${renewalAmountJpy} a month.`,
-          ),
+          tl`プラン変更が完了しました。${nextPassName}に即時変更し、今回 ${chargedNowAmountJpy}円を決済しました。次回以降は月額${renewalAmountJpy}円です。`,
         )
       } else {
         toast(
-          t(
-            `プラン変更が完了しました。${nextPassName}に変更しました。今回の即時請求はなく、次回以降は月額${renewalAmountJpy}円です。`,
-            `Plan changed to ${nextPassName}. Nothing was charged now; from the next renewal it's ¥${renewalAmountJpy} a month.`,
-          ),
+          tl`プラン変更が完了しました。${nextPassName}に変更しました。今回の即時請求はなく、次回以降は月額${renewalAmountJpy}円です。`,
         )
       }
       setTimeout(() => {
@@ -772,16 +704,10 @@ export function PlusForm() {
         <AlertDialogContent className="max-h-[90dvh] overflow-y-auto">
           <AlertDialogHeader>
             <AlertDialogTitle>
-              {t(
-                "解約する前に、理由を教えてください",
-                "Before you go, could you tell us why?",
-              )}
+              {tl`解約する前に、理由を教えてください`}
             </AlertDialogTitle>
             <AlertDialogDescription>
-              {t(
-                "これからの改善に使わせていただきます。解約しても、今の期間の終わりまではそのまま使えます。",
-                "It helps us improve. If you cancel, you keep your plan until the end of the current period.",
-              )}
+              {tl`これからの改善に使わせていただきます。解約しても、今の期間の終わりまではそのまま使えます。`}
             </AlertDialogDescription>
           </AlertDialogHeader>
           <LeaveSurveyFields
@@ -815,7 +741,7 @@ export function PlusForm() {
                 trackGrowthEvent("retention_keep", currentPass?.type ?? "")
               }}
             >
-              {t("続ける", "Keep my plan")}
+              {tl`続ける`}
             </AlertDialogAction>
             <AlertDialogCancel
               disabled={
@@ -827,7 +753,7 @@ export function PlusForm() {
                 onCancelCurrentSubscription(cancelReason)
               }}
             >
-              {t("解約する", "Cancel plan")}
+              {tl`解約する`}
             </AlertDialogCancel>
           </AlertDialogFooter>
         </AlertDialogContent>
@@ -847,24 +773,14 @@ export function PlusForm() {
       >
         <AlertDialogContent>
           <AlertDialogHeader>
-            <AlertDialogTitle>
-              {t("プラン変更の確認", "Confirm plan change")}
-            </AlertDialogTitle>
+            <AlertDialogTitle>{tl`プラン変更の確認`}</AlertDialogTitle>
             <AlertDialogDescription className="space-y-3">
               {isPlanChangePreviewLoading || !planChangeRequest ? (
-                <p>
-                  {t(
-                    "Stripe の請求内容を確認しています...",
-                    "Checking the charge with Stripe…",
-                  )}
-                </p>
+                <p>{tl`Stripe の請求内容を確認しています...`}</p>
               ) : (
                 <>
                   <p>
-                    {t(
-                      `現在の${currentPassName}から${nextPassName}へ、すぐに切り替えます。`,
-                      `You'll switch from ${currentPassName} to ${nextPassName} right away.`,
-                    )}
+                    {tl`現在の${currentPassName}から${nextPassName}へ、すぐに切り替えます。`}
                   </p>
                   {planChangePreview?.upgradeOffer ? (
                     <>
@@ -875,10 +791,7 @@ export function PlusForm() {
                         )}
                       </p>
                       <p>
-                        {t(
-                          `今回の決済額は ${planChangePreview.chargedNowAmountJpy}円 です（${currentPassName}の残りの日数分を差し引き済み）。今日から1か月が新しい期間になり、その後は月額 ${planChangePreview.upgradeOffer.regularYen}円 で継続されます。`,
-                          `You'll be charged ¥${planChangePreview.chargedNowAmountJpy} now (unused ${currentPassName} days credited). Your new month starts today, then it's ¥${planChangePreview.upgradeOffer.regularYen} a month.`,
-                        )}
+                        {tl`今回の決済額は ${planChangePreview.chargedNowAmountJpy}円 です（${currentPassName}の残りの日数分を差し引き済み）。今日から1か月が新しい期間になり、その後は月額 ${planChangePreview.upgradeOffer.regularYen}円 で継続されます。`}
                       </p>
                     </>
                   ) : (
@@ -886,14 +799,8 @@ export function PlusForm() {
                       <p>
                         {planChangePreview?.chargedNowAmountJpy &&
                         planChangePreview.chargedNowAmountJpy > 0
-                          ? t(
-                              `今回の即時決済額は ${planChangePreview.chargedNowAmountJpy}円 です。未使用期間分の調整を反映した日割り差額として Stripe で決済します。`,
-                              `You'll be charged ¥${planChangePreview.chargedNowAmountJpy} now through Stripe — the prorated difference after crediting your unused time.`,
-                            )
-                          : t(
-                              "今回は即時請求は発生しません。",
-                              "Nothing is charged right now.",
-                            )}
+                          ? tl`今回の即時決済額は ${planChangePreview.chargedNowAmountJpy}円 です。未使用期間分の調整を反映した日割り差額として Stripe で決済します。`
+                          : tl`今回は即時請求は発生しません。`}
                       </p>
                       <p>
                         {t(
@@ -911,7 +818,7 @@ export function PlusForm() {
             <AlertDialogCancel
               disabled={isSubmitting || isPlanChangePreviewLoading}
             >
-              {t("キャンセル", "Go back")}
+              {tl({ message: `キャンセル`, context: "Go back" })}
             </AlertDialogCancel>
             <AlertDialogAction
               disabled={
@@ -934,11 +841,8 @@ export function PlusForm() {
             >
               {planChangePreview?.chargedNowAmountJpy &&
               planChangePreview.chargedNowAmountJpy > 0
-                ? t(
-                    `${planChangePreview.chargedNowAmountJpy}円 を決済して変更する`,
-                    `Pay ¥${planChangePreview.chargedNowAmountJpy} and change plan`,
-                  )
-                : t("この内容で変更する", "Change plan")}
+                ? tl`${planChangePreview.chargedNowAmountJpy}円 を決済して変更する`
+                : tl`この内容で変更する`}
             </AlertDialogAction>
           </AlertDialogFooter>
         </AlertDialogContent>
@@ -960,35 +864,20 @@ export function PlusForm() {
                 <div className="flex-1">
                   <p className="font-bold text-orange-800 text-sm dark:text-orange-300">
                     {cancelCompletionMode === "already_canceled"
-                      ? t(
-                          "すでに解約手続きは完了しています",
-                          "Your plan is already cancelled",
-                        )
-                      : t("解約予約中", "Cancellation scheduled")}
+                      ? tl`すでに解約手続きは完了しています`
+                      : tl`解約予約中`}
                   </p>
                   <p className="mt-0.5 text-orange-700 text-sm dark:text-orange-400">
-                    {t(
-                      `${nextDateText} に解約されます。それまでは引き続きご利用いただけます。`,
-                      `Your plan ends on ${nextDateText}. You can keep using it until then.`,
-                    )}
+                    {tl`${nextDateText} に解約されます。それまでは引き続きご利用いただけます。`}
                   </p>
                   <p className="mt-1 text-orange-600 text-xs dark:text-orange-500">
-                    {t(
-                      "メールが届かない場合でも、この表示と解約予定日が見えていれば解約手続きは完了しています。",
-                      "Even if you don't get an email, the cancellation is complete as long as you see this notice and the end date.",
-                    )}
+                    {tl`メールが届かない場合でも、この表示と解約予定日が見えていれば解約手続きは完了しています。`}
                   </p>
                   <p className="mt-1 text-orange-600 text-xs dark:text-orange-500">
-                    {t(
-                      "キャンセルボタンが表示される場合でも、画面表示のキャッシュが残っているだけのことがあります。時間をおいて再表示してください。",
-                      "If you still see a cancel button, it may just be a cached page. Reload after a moment.",
-                    )}
+                    {tl`キャンセルボタンが表示される場合でも、画面表示のキャッシュが残っているだけのことがあります。時間をおいて再表示してください。`}
                   </p>
                   <p className="mt-1 text-orange-600 text-xs dark:text-orange-500">
-                    {t(
-                      "解約を取り消したい場合は「解約を取り消す」ボタンを押してください。",
-                      'To keep your plan after all, press "Undo cancellation".',
-                    )}
+                    {tl`解約を取り消したい場合は「解約を取り消す」ボタンを押してください。`}
                   </p>
                 </div>
               </div>
@@ -1011,31 +900,28 @@ export function PlusForm() {
           >
             <div className="flex-1 space-y-4">
               <p className="inline-flex rounded-full bg-gradient-to-r from-violet-600 to-sky-500 px-3 py-1 font-bold text-white text-xs">
-                {t("ご利用中のプラン", "Your plan")}
+                {tl`ご利用中のプラン`}
               </p>
               <p className="font-bold text-lg">
-                {t(
-                  `現在、あなたは「${currentPassName}」をご利用中です。`,
-                  `You're on ${currentPassName}.`,
-                )}
+                {tl`現在、あなたは「${currentPassName}」をご利用中です。`}
               </p>
               <div>
                 <div className="flex">
                   <span className="mr-2 mb-2 rounded-full bg-gray-200 px-3 py-1 font-semibold text-gray-700 text-sm dark:bg-gray-700 dark:text-gray-200">
                     {isPrepaidPass
-                      ? t("パスの期限", "Pass ends")
+                      ? tl`パスの期限`
                       : isCancelScheduled
-                        ? t("解約予定日", "Ends on")
+                        ? tl`解約予定日`
                         : isAppStorePass
-                          ? t("次回の更新日", "Next renewal")
-                          : t("次回の請求日", "Next payment")}
+                          ? tl`次回の更新日`
+                          : tl`次回の請求日`}
                   </span>
                   <p>{nextDateText}</p>
                 </div>
                 {!isCancelScheduled && !isManagedElsewhere && (
                   <div className="flex">
                     <span className="mr-2 mb-2 rounded-full bg-gray-200 px-3 py-1 font-semibold text-gray-700 text-sm dark:bg-gray-700 dark:text-gray-200">
-                      {t("次回の請求額", "Next charge")}
+                      {tl`次回の請求額`}
                     </span>
                     <p>
                       {t(
@@ -1048,13 +934,10 @@ export function PlusForm() {
                 {!isCancelScheduled && !isManagedElsewhere && (
                   <div className="flex">
                     <span className="mr-2 mb-2 rounded-full bg-fuchsia-100 px-3 py-1 font-semibold text-fuchsia-800 text-sm dark:bg-fuchsia-900/40 dark:text-fuchsia-200">
-                      {t("継続ボーナス", "Loyalty bonus")}
+                      {tl`継続ボーナス`}
                     </span>
                     <p className="text-sm">
-                      {t(
-                        `更新のたびに${loyaltyCoins}プレミアムコイン（期限なし）`,
-                        `${loyaltyCoins} premium coins at every renewal (never expire)`,
-                      )}
+                      {tl`更新のたびに${loyaltyCoins}プレミアムコイン（期限なし）`}
                     </p>
                   </div>
                 )}
@@ -1062,61 +945,35 @@ export function PlusForm() {
               {isPrepaidPass ? (
                 <div className="rounded-lg border border-red-200 bg-red-50 px-4 py-3 text-red-900 text-sm dark:border-red-900 dark:bg-red-950/30 dark:text-red-100">
                   <p className="font-bold">
-                    {t(
-                      "自動更新なしのパスをご利用中です",
-                      "You're using a one-time pass (no auto-renewal)",
-                    )}
+                    {tl`自動更新なしのパスをご利用中です`}
                   </p>
                   <p className="mt-1 text-xs leading-5">
-                    {t(
-                      `${nextDateText} に自動で終わります。解約の手続きは要りません。続けて使うときは、下からパスを延長してください（期限から1か月・1年延びます）。`,
-                      `It ends automatically on ${nextDateText}, so there's nothing to cancel. To keep going, extend your pass below (adds 1 month or 1 year to the end date).`,
-                    )}
+                    {tl`${nextDateText} に自動で終わります。解約の手続きは要りません。続けて使うときは、下からパスを延長してください（期限から1か月・1年延びます）。`}
                   </p>
                 </div>
               ) : isAppStorePass ? (
                 <div className="rounded-lg border border-sky-200 bg-sky-50 px-4 py-3 text-sky-900 text-sm dark:border-sky-900 dark:bg-sky-950/30 dark:text-sky-100">
                   <p className="font-bold">
                     {isGooglePlayPass
-                      ? t(
-                          "このプランは Android アプリ（Google Play）でご購入いただいたものです",
-                          "This plan was purchased in the Android app (Google Play)",
-                        )
-                      : t(
-                          "このプランは iPhone アプリ（App Store）でご購入いただいたものです",
-                          "This plan was purchased in the iPhone app (App Store)",
-                        )}
+                      ? tl`このプランは Android アプリ（Google Play）でご購入いただいたものです`
+                      : tl`このプランは iPhone アプリ（App Store）でご購入いただいたものです`}
                   </p>
                   <p className="mt-1 text-xs leading-5">
                     {isGooglePlayPass
-                      ? t(
-                          "プランの変更・解約は、Google Play ストアアプリの［プロフィール］→［お支払いと定期購入］→［定期購入］から行えます。お支払いは Google が管理しているため、この画面からは変更・解約できません。",
-                          "To change or cancel, open the Google Play Store app and go to Profile → Payments & subscriptions → Subscriptions. Billing is handled by Google, so it can't be changed or cancelled from this page.",
-                        )
-                      : t(
-                          "プランの変更・解約は、iPhone の［設定］→［Apple ID］→［サブスクリプション］から行えます。お支払いは Apple が管理しているため、この画面からは変更・解約できません。",
-                          "To change or cancel, open Settings on your iPhone and go to Apple ID → Subscriptions. Billing is handled by Apple, so it can't be changed or cancelled from this page.",
-                        )}
+                      ? tl`プランの変更・解約は、Google Play ストアアプリの［プロフィール］→［お支払いと定期購入］→［定期購入］から行えます。お支払いは Google が管理しているため、この画面からは変更・解約できません。`
+                      : tl`プランの変更・解約は、iPhone の［設定］→［Apple ID］→［サブスクリプション］から行えます。お支払いは Apple が管理しているため、この画面からは変更・解約できません。`}
                   </p>
                 </div>
               ) : (
                 <p>
-                  {t(
-                    "この画面からサブスクのキャンセル・プラン変更・お支払いカードの変更を行えます。",
-                    "You can cancel, change your plan, or change your payment card from this page.",
-                  )}
+                  {tl`この画面からサブスクのキャンセル・プラン変更・お支払いカードの変更を行えます。`}
                 </p>
               )}
               {!isCancelScheduled && !isManagedElsewhere && (
                 <div className="rounded-lg border border-sky-200 bg-sky-50 px-4 py-3 text-sky-900 text-sm dark:border-sky-900 dark:bg-sky-950/30 dark:text-sky-100">
-                  <p className="font-bold">
-                    {t("解約後の確認について", "After you cancel")}
-                  </p>
+                  <p className="font-bold">{tl`解約後の確認について`}</p>
                   <p className="mt-1 text-xs leading-5">
-                    {t(
-                      "解約完了メールが届かない場合でも、この画面に『解約予定日』と解約予約中の案内が表示されていれば手続きは完了しています。キャンセルボタンが一時的に見える場合でも、表示キャッシュの可能性があるためご安心ください。",
-                      "Even if you don't get a cancellation email, you're done as long as this page shows an end date and the cancellation notice. If a cancel button still appears for a while, it may just be a cached page.",
-                    )}
+                    {tl`解約完了メールが届かない場合でも、この画面に『解約予定日』と解約予約中の案内が表示されていれば手続きは完了しています。キャンセルボタンが一時的に見える場合でも、表示キャッシュの可能性があるためご安心ください。`}
                   </p>
                 </div>
               )}
@@ -1129,10 +986,7 @@ export function PlusForm() {
                       onClick={onResumeSubscription}
                       disabled={isSubmitting}
                     >
-                      {t(
-                        "解約を取り消す（継続する）",
-                        "Undo cancellation (keep my plan)",
-                      )}
+                      {tl`解約を取り消す（継続する）`}
                     </Button>
                   ) : (
                     /* 通常時 → 解約ボタン */
@@ -1147,7 +1001,7 @@ export function PlusForm() {
                       disabled={isSubmitting}
                       variant="outline"
                     >
-                      {t("サブスクをキャンセルする", "Cancel plan")}
+                      {tl`サブスクをキャンセルする`}
                     </Button>
                   )}
                   {!isCancelScheduled && currentPass.type === "LITE" && (
@@ -1163,7 +1017,7 @@ export function PlusForm() {
                             `スタンダードに変更する（初月¥${standardUpgradeOffer.firstMonthYen.toLocaleString("ja-JP")}）`,
                             `Switch to Standard (¥${standardUpgradeOffer.firstMonthYen.toLocaleString("en-US")} first month)`,
                           )
-                        : t("スタンダードに変更する", "Switch to Standard")}
+                        : tl`スタンダードに変更する`}
                     </Button>
                   )}
                   {!isCancelScheduled && currentPass.type === "LITE" && (
@@ -1174,7 +1028,7 @@ export function PlusForm() {
                       }
                       disabled={isSubmitting}
                     >
-                      {t("プレミアムに変更する", "Switch to Premium")}
+                      {tl`プレミアムに変更する`}
                     </Button>
                   )}
                   {!isCancelScheduled && currentPass.type === "STANDARD" && (
@@ -1185,7 +1039,7 @@ export function PlusForm() {
                       }
                       disabled={isSubmitting}
                     >
-                      {t("プレミアムに変更する", "Switch to Premium")}
+                      {tl`プレミアムに変更する`}
                     </Button>
                   )}
                 </div>
@@ -1198,40 +1052,29 @@ export function PlusForm() {
                     disabled={isSubmitting}
                     variant="secondary"
                   >
-                    {t("お支払いカードを変更する", "Change payment card")}
+                    {tl`お支払いカードを変更する`}
                   </Button>
                   <p className="text-xs opacity-70">
-                    {t(
-                      "カードの有効期限が切れるときや、別のカードに変えたいときはこちら（Stripe の画面に移動します）。次回の請求から新しいカードが使われます。",
-                      "Use this when your card is expiring or you want to switch cards (opens Stripe). The new card is used from your next payment.",
-                    )}
+                    {tl`カードの有効期限が切れるときや、別のカードに変えたいときはこちら（Stripe の画面に移動します）。次回の請求から新しいカードが使われます。`}
                   </p>
                 </div>
               )}
             </div>
             <Card className="flex-1">
               <CardHeader>
-                <CardTitle>
-                  {t(
-                    `${currentPassName}の特典`,
-                    `What ${currentPassName} includes`,
-                  )}
-                </CardTitle>
+                <CardTitle>{tl`${currentPassName}の特典`}</CardTitle>
               </CardHeader>
               <CardContent className="flex flex-col gap-2">
                 <Separator />
                 <PassBenefitList passType={currentPass.type} />
                 <Separator />
                 <p className="font-bold text-sm opacity-60">
-                  {t("画像生成の特典", "Generation benefits")}
+                  {tl`画像生成の特典`}
                 </p>
                 <PassImageGenerationBenefitList passType={currentPass.type} />
                 <Separator />
                 <p className="text-xs">
-                  {t(
-                    "本プランは何らかの理由により内容を追加、又は廃止する場合があります。",
-                    "Plan contents may be added to or discontinued.",
-                  )}
+                  {tl`本プランは何らかの理由により内容を追加、又は廃止する場合があります。`}
                 </p>
               </CardContent>
             </Card>
@@ -1240,11 +1083,11 @@ export function PlusForm() {
             (isCancelScheduled || currentPass.type !== "PREMIUM") && (
               <p className="mt-8 mb-1 font-bold">
                 {isCancelScheduled
-                  ? t("プランを選び直す", "Choose a plan again")
-                  : t(
-                      "上位のプランにすると、もっと生成できます",
-                      "Upgrade to generate more",
-                    )}
+                  ? tl({
+                      message: `プランを選び直す`,
+                      context: "Choose a plan again",
+                    })
+                  : tl`上位のプランにすると、もっと生成できます`}
               </p>
             )}
           {!isManagedElsewhere &&
@@ -1266,10 +1109,7 @@ export function PlusForm() {
         <Card className="border-amber-500">
           <CardHeader>
             <CardTitle>
-              {t(
-                "プランの更新のお支払いが完了していません",
-                "Your renewal payment didn't go through",
-              )}
+              {tl`プランの更新のお支払いが完了していません`}
             </CardTitle>
           </CardHeader>
           <CardContent className="flex flex-col gap-3 text-sm">
@@ -1280,16 +1120,10 @@ export function PlusForm() {
               )}
             </p>
             <p>
-              {t(
-                "下のボタンからお支払いいただくと、すぐにプランが再開されます。カードの残高不足の場合は、別のカードを入力してお支払いいただけます。",
-                "Pay with the button below and your plan resumes right away. If your card was declined, you can enter a different one.",
-              )}
+              {tl`下のボタンからお支払いいただくと、すぐにプランが再開されます。カードの残高不足の場合は、別のカードを入力してお支払いいただけます。`}
             </p>
             <p className="text-xs opacity-70">
-              {t(
-                "新しくプランに申し込むと二重の契約になってしまうため、先にこちらからお支払いください。",
-                "Please pay here first — signing up for a new plan would create a second subscription.",
-              )}
+              {tl`新しくプランに申し込むと二重の契約になってしまうため、先にこちらからお支払いください。`}
             </p>
             <Button
               className="w-full font-bold"
@@ -1297,7 +1131,7 @@ export function PlusForm() {
                 window.location.href = unpaidInvoice.hostedInvoiceUrl
               }}
             >
-              {t("お支払いを完了する", "Complete payment")}
+              {tl`お支払いを完了する`}
             </Button>
             <Button
               className="w-full"
@@ -1305,10 +1139,7 @@ export function PlusForm() {
               disabled={isSubmitting}
               variant="outline"
             >
-              {t(
-                "今後のお支払いカードを変更する",
-                "Change the card for future payments",
-              )}
+              {tl`今後のお支払いカードを変更する`}
             </Button>
           </CardContent>
         </Card>
@@ -1381,7 +1212,7 @@ function RetentionSuggestion(props: {
   onPause: () => void
   onDowngrade: () => void
 }) {
-  const t = useTranslation()
+  const { t } = useLingui()
   const canDowngrade =
     props.passType === "STANDARD" || props.passType === "PREMIUM"
 
@@ -1392,17 +1223,9 @@ function RetentionSuggestion(props: {
       props.reason === "one_month" ||
       props.reason === "price") ? (
       <div className="rounded-lg border border-emerald-500/40 bg-emerald-500/5 p-3 text-sm">
-        <p className="font-bold">
-          {t(
-            "解約せずに、来月だけお休みしませんか？",
-            "Rather than cancelling, how about taking next month off?",
-          )}
-        </p>
+        <p className="font-bold">{t`解約せずに、来月だけお休みしませんか？`}</p>
         <p className="mt-1 text-muted-foreground text-xs">
-          {t(
-            "今の期間の終わりから1か月、請求もプランも止まります（その間は無料プランと同じです）。1か月後に自動で再開し、生成履歴や設定はそのまま残ります。休止はこの画面からいつでも取り消せます。",
-            "Billing and benefits stop for one month after your current period ends (you're on Free during that time). Your plan resumes automatically a month later, and your history and settings stay as they are. You can undo the pause from this page anytime.",
-          )}
+          {t`今の期間の終わりから1か月、請求もプランも止まります（その間は無料プランと同じです）。1か月後に自動で再開し、生成履歴や設定はそのまま残ります。休止はこの画面からいつでも取り消せます。`}
         </p>
         <Button
           size="sm"
@@ -1411,7 +1234,7 @@ function RetentionSuggestion(props: {
           disabled={props.isSubmitting}
           onClick={props.onPause}
         >
-          {t("1か月休止する", "Pause for 1 month")}
+          {t`1か月休止する`}
         </Button>
       </div>
     ) : null
@@ -1425,19 +1248,13 @@ function RetentionSuggestion(props: {
         {pauseCard}
         <div className="rounded-lg border border-sky-500/40 bg-sky-500/5 p-3 text-sm">
           <p className="font-bold">
-            {t(
-              "ライト（月額480円）に変えるのはいかがですか？",
-              "How about switching to Lite (¥480/mo)?",
-            )}
+            {t`ライト（月額480円）に変えるのはいかがですか？`}
           </p>
           <p className="mt-1 text-muted-foreground text-xs">
-            {t(
-              "毎日500コイン（1日50枚）・1回4枚の生成・広告なしを、料金を抑えたまま続けられます。変更前に請求の内容を確認できます。",
-              "Keep 500 coins a day (50 images), 4 images per click and no ads, for less. You'll see the charge before you confirm.",
-            )}
+            {t`毎日500コイン（1日50枚）・1回4枚の生成・広告なしを、料金を抑えたまま続けられます。変更前に請求の内容を確認できます。`}
           </p>
           <Button size="sm" className="mt-2" onClick={props.onDowngrade}>
-            {t("ライトに変更する", "Switch to Lite")}
+            {t`ライトに変更する`}
           </Button>
         </div>
       </div>
@@ -1448,16 +1265,10 @@ function RetentionSuggestion(props: {
     return (
       <div className="rounded-lg border border-sky-500/40 bg-sky-500/5 p-3 text-sm">
         <p className="font-bold">
-          {t(
-            "コインは上のプランにすると毎日の量が増えます",
-            "A higher plan gives you more coins every day",
-          )}
+          {t`コインは上のプランにすると毎日の量が増えます`}
         </p>
         <p className="mt-1 text-muted-foreground text-xs">
-          {t(
-            "スタンダードは毎日1,000、プレミアムは毎日2,000コインです。続けると更新のたびに継続ボーナス（期限なし）も付きます。プランの変更はこのページの下からできます。",
-            "Standard gives 1,000 coins a day and Premium 2,000. You also get a loyalty bonus (never expires) at every renewal. You can change plans further down this page.",
-          )}
+          {t`スタンダードは毎日1,000、プレミアムは毎日2,000コインです。続けると更新のたびに継続ボーナス（期限なし）も付きます。プランの変更はこのページの下からできます。`}
         </p>
       </div>
     )
@@ -1470,23 +1281,15 @@ function RetentionSuggestion(props: {
   ) {
     return (
       <div className="rounded-lg border border-sky-500/40 bg-sky-500/5 p-3 text-sm">
-        <p className="font-bold">
-          {t(
-            "よければ状況を教えてください",
-            "Tell us what happened, if you like",
-          )}
-        </p>
+        <p className="font-bold">{t`よければ状況を教えてください`}</p>
         <p className="mt-1 text-muted-foreground text-xs">
-          {t(
-            "失敗した生成はコインを使わずにやり直せます。直らないときは、Discord でご相談ください。",
-            "Failed generations can be retried without spending coins. If the problem continues, please ask us on Discord.",
-          )}
+          {t`失敗した生成はコインを使わずにやり直せます。直らないときは、Discord でご相談ください。`}
         </p>
         <Link
           to="/support/chat"
           className="mt-2 inline-block text-sky-600 text-xs underline dark:text-sky-300"
         >
-          {t("お問い合わせを開く", "Contact us")}
+          {t`お問い合わせを開く`}
         </Link>
       </div>
     )
@@ -1497,10 +1300,7 @@ function RetentionSuggestion(props: {
       <div className="space-y-2">
         {pauseCard}
         <div className="rounded-lg bg-muted p-3 text-muted-foreground text-xs">
-          {t(
-            "解約しても期間の終わりまでは使えます。終わる少し前にメールでお知らせするので、続けたくなったらそこから取り消せます。",
-            "If you cancel, you keep your plan until the period ends. We'll email you shortly before, so you can undo the cancellation if you change your mind.",
-          )}
+          {t`解約しても期間の終わりまでは使えます。終わる少し前にメールでお知らせするので、続けたくなったらそこから取り消せます。`}
         </div>
       </div>
     )
@@ -1519,25 +1319,18 @@ function PauseBanner(props: {
   onUnpause: () => void
 }) {
   const t = useTranslation()
+  const { t: tl } = useLingui()
   const pausedFrom = toTrialDateText(props.pause.pausedFrom, t.isEnglish)
   const nextBilling = toTrialDateText(props.pause.nextBillingAt, t.isEnglish)
   return (
     <div className="mb-4 rounded-lg border border-emerald-400 bg-emerald-50 px-4 py-3 dark:border-emerald-700 dark:bg-emerald-950/40">
       <p className="font-bold text-emerald-800 text-sm dark:text-emerald-300">
-        {props.isPausedNow
-          ? t("プランを休止中です", "Your plan is paused")
-          : t("1か月休止の予約中", "One-month pause scheduled")}
+        {props.isPausedNow ? tl`プランを休止中です` : tl`1か月休止の予約中`}
       </p>
       <p className="mt-0.5 text-emerald-700 text-sm dark:text-emerald-400">
         {props.isPausedNow
-          ? t(
-              `${nextBilling} に自動で再開し、そのときに請求します。すぐに戻りたいときは下からプランを選んでください（休止中の契約は自動で止まり、二重には請求されません）。`,
-              `Your plan resumes automatically on ${nextBilling}, and that's when you're charged. To come back sooner, choose a plan below (the paused subscription stops automatically, so you won't be charged twice).`,
-            )
-          : t(
-              `${pausedFrom} から1か月お休みし、${nextBilling} に自動で再開します。それまではこれまでどおり使えます。`,
-              `Your plan pauses for one month from ${pausedFrom} and resumes automatically on ${nextBilling}. Until then, everything works as usual.`,
-            )}
+          ? tl`${nextBilling} に自動で再開し、そのときに請求します。すぐに戻りたいときは下からプランを選んでください（休止中の契約は自動で止まり、二重には請求されません）。`
+          : tl`${pausedFrom} から1か月お休みし、${nextBilling} に自動で再開します。それまではこれまでどおり使えます。`}
       </p>
       {!props.isPausedNow && (
         <Button
@@ -1547,7 +1340,7 @@ function PauseBanner(props: {
           disabled={props.isSubmitting}
           onClick={props.onUnpause}
         >
-          {t("休止を取り消す（このまま続ける）", "Undo pause (keep my plan)")}
+          {tl`休止を取り消す（このまま続ける）`}
         </Button>
       )}
     </div>

@@ -1,5 +1,5 @@
+import { useLingui } from "@lingui/react/macro"
 import { SparklesIcon } from "lucide-react"
-import { useTranslation } from "~/hooks/use-translation"
 
 type Props = {
   /** サーバーが受け付け済みか */
@@ -13,7 +13,7 @@ const RAINBOW =
  * 生成ボタンを押した直後、一覧に本物のカードが出るまでの仮カード
  */
 export function PendingGenerationCard(props: Props) {
-  const t = useTranslation()
+  const { t } = useLingui()
 
   return (
     <div className="relative size-full overflow-hidden rounded-xl p-[2px]">
@@ -32,14 +32,12 @@ export function PendingGenerationCard(props: Props) {
         <div className="relative p-2">
           <span className="inline-flex items-center gap-1 rounded-full bg-black/45 px-2 py-0.5 font-semibold text-[11px] text-white backdrop-blur-sm">
             <SparklesIcon className="size-3" />
-            {t("新しい生成", "New")}
+            {t`新しい生成`}
           </span>
         </div>
         <div className="relative mt-auto space-y-1.5 p-2.5">
           <p className="animate-pulse font-bold text-sm text-white drop-shadow">
-            {props.isSent
-              ? t("受け付けました", "Accepted")
-              : t("送信中…", "Sending…")}
+            {props.isSent ? t`受け付けました` : t`送信中…`}
           </p>
           <div className="h-1.5 w-full overflow-hidden rounded-full bg-white/25">
             <div className="h-full w-1/3 animate-pulse rounded-full bg-white/60" />

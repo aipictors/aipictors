@@ -1,3 +1,4 @@
+import { useLingui } from "@lingui/react/macro"
 import { useEffect, useRef } from "react"
 import { toast } from "sonner"
 import { containsJapanese, useTranslation } from "~/hooks/use-translation"
@@ -35,7 +36,7 @@ type Props = {
 export function useGenerationAutoSubmit(props: Props) {
   const context = useGenerationContext()
 
-  const t = useTranslation()
+  const { t } = useLingui()
 
   const applyPrompt = useApplyGenerationEntryPrompt()
 
@@ -60,10 +61,7 @@ export function useGenerationAutoSubmit(props: Props) {
     if (!hasSignedTerms) {
       // 送信欄がいくつあっても 1 つだけ出す
       toast(
-        t(
-          "「生成」を押して利用規約に同意すると、入力したプロンプトで生成が始まります",
-          "Press Generate and accept the terms to start generating with your prompt",
-        ),
+        t`「生成」を押して利用規約に同意すると、入力したプロンプトで生成が始まります`,
         { id: "generation-entry-terms", position: "top-center" },
       )
       return
