@@ -59,7 +59,11 @@ export function AppErrorPage (props: Props): React.ReactNode {
       setIsReloading(false)
       return
     }
-    const timer = setTimeout(() => window.location.reload(), delay)
+    // リンクで別のページへ移動している途中なら、読み込み直すと移動が取り消されるので何もしない
+    const timer = setTimeout(() => {
+      if (window.__aipictorsLeaving) return
+      window.location.reload()
+    }, delay)
     return () => clearTimeout(timer)
   }, [props.status, pathname])
 
