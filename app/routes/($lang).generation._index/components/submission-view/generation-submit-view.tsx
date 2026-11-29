@@ -13,7 +13,6 @@ import { AppFixedContent } from "~/components/app/app-fixed-content"
 import { VerificationDialog } from "~/components/verification-dialog"
 import { AuthContext } from "~/contexts/auth-context"
 import { useIpAddress } from "~/hooks/use-ip-address"
-import { useTranslation } from "~/hooks/use-translation"
 import { useNavigate } from "~/lib/app/locale-router"
 import type { IntrospectionEnum } from "~/lib/introspection-enum"
 import { cn } from "~/lib/utils"
@@ -145,8 +144,7 @@ export function GenerationSubmissionView(props: Props) {
 
   const apolloClient = useApolloClient()
 
-  const t = useTranslation()
-  const { t: tl } = useLingui()
+  const { t: tl, i18n } = useLingui()
 
   const { coinSummary, loadCoinSummary } = useGenerationCoinSummary({
     isLoggedIn: authContext.isLoggedIn,
@@ -460,7 +458,7 @@ export function GenerationSubmissionView(props: Props) {
         message: "Blocked: free coin shortage (premium coins disabled)",
         details: { requestCoinCost, freeBalance: coinSummary.freeBalance },
       })
-      toast(t(...PREMIUM_COIN_GENERATION_DISABLED_SHORTAGE_MESSAGE))
+      toast(i18n._(PREMIUM_COIN_GENERATION_DISABLED_SHORTAGE_MESSAGE))
       return
     }
 

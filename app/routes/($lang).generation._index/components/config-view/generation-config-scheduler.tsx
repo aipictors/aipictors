@@ -6,7 +6,6 @@ import {
   SelectTrigger,
   SelectValue,
 } from "~/components/ui/select"
-import { useTranslation } from "~/hooks/use-translation"
 import { GENERATION_SCHEDULER_OPTIONS } from "~/lib/generation-sampler"
 import { GenerationConfigFieldLabel } from "~/routes/($lang).generation._index/components/config-view/generation-config-field-label"
 
@@ -25,8 +24,7 @@ const AUTO = "auto"
  * Schedule type（ノイズの減らし方）
  */
 export function GenerationConfigScheduler(props: Props) {
-  const t = useTranslation()
-  const { t: tl } = useLingui()
+  const { t: tl, i18n } = useLingui()
 
   const selected =
     GENERATION_SCHEDULER_OPTIONS.find(
@@ -46,15 +44,15 @@ export function GenerationConfigScheduler(props: Props) {
         }}
       >
         <SelectTrigger aria-label="Schedule type">
-          <SelectValue>{t(selected.label, selected.labelEn)}</SelectValue>
+          <SelectValue>{i18n._(selected.label)}</SelectValue>
         </SelectTrigger>
         <SelectContent>
           {GENERATION_SCHEDULER_OPTIONS.map((option) => (
             <SelectItem key={option.value ?? AUTO} value={option.value ?? AUTO}>
               <span className="flex flex-col">
-                <span>{t(option.label, option.labelEn)}</span>
+                <span>{i18n._(option.label)}</span>
                 <span className="text-muted-foreground text-xs">
-                  {t(option.description, option.descriptionEn)}
+                  {i18n._(option.description)}
                 </span>
               </span>
             </SelectItem>

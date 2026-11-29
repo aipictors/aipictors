@@ -1,8 +1,8 @@
+import { select } from "@lingui/core/macro"
 import { useLingui } from "@lingui/react/macro"
 import { CheckIcon, ChevronDownIcon, SparklesIcon } from "lucide-react"
 import { useEffect, useState } from "react"
 import { toast } from "sonner"
-import { useTranslation } from "~/hooks/use-translation"
 import {
   describeRecommendedSettings,
   toGenerationSamplerOptionValue,
@@ -24,7 +24,6 @@ import { useUserModelSelection } from "~/routes/($lang).generation._index/hooks/
  * 「使う」で描き方の設定とプロンプトをまとめて入れる。すぐ元に戻せる
  */
 export function GenerationConfigModelRecommendation() {
-  const t = useTranslation()
   const { t: tl } = useLingui()
 
   const context = useGenerationContext()
@@ -141,12 +140,11 @@ export function GenerationConfigModelRecommendation() {
     })
   }
 
+  const sampleCount = recommended.sampleCount ?? ""
+  const sampleCountState = sampleCount ? "some" : "none"
   const sourceLabel =
     recommended.source === "civitai"
-      ? t(
-          `Civitai の作例${recommended.sampleCount ? ` ${recommended.sampleCount} 枚` : ""}の生成情報から自動で作成`,
-          `Auto-generated from ${recommended.sampleCount ?? ""} Civitai sample images`,
-        )
+      ? tl`Civitai の作例${select(sampleCountState, { some: ` ${sampleCount} 枚`, other: "" })}の生成情報から自動で作成`
       : recommended.source === "base-model"
         ? tl`ベースモデルの定番の設定（自動）`
         : tl`モデルの登録者のおすすめ`

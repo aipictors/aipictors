@@ -1,3 +1,5 @@
+import type { MessageDescriptor } from "@lingui/core"
+import { msg } from "@lingui/core/macro"
 import { useLingui } from "@lingui/react/macro"
 import { ArmchairIcon, Gamepad2Icon } from "lucide-react"
 import { lazy, Suspense, useEffect, useState } from "react"
@@ -6,7 +8,8 @@ import {
   PICTOR_RUN_STAGES,
   toPictorRunStageFile,
 } from "~/components/pictor-run/pictor-run-stages"
-import { useTranslation } from "~/hooks/use-translation"
+import { useLocale } from "~/hooks/use-locale"
+import { DEFAULT_LOCALE } from "~/lib/i18n/locales"
 import { Link } from "~/lib/app/locale-router"
 import { PictorChanGameSection } from "~/routes/($lang)._main.pictor-chan._index/components/pictor-chan-game-section"
 import { PictorChanLobbySection } from "~/routes/($lang)._main.pictor-chan._index/components/pictor-chan-lobby-section"
@@ -19,43 +22,28 @@ const PictorRunOverlay = lazy(
 
 /** よくある質問（ページの下と、検索向けの構造化データの両方に出す） */
 export const PICTOR_RUN_FAQ: readonly {
-  q: readonly [ja: string, en: string]
-  a: readonly [ja: string, en: string]
+  q: MessageDescriptor
+  a: MessageDescriptor
 }[] = [
   {
-    q: ["無料で遊べますか？", "Is it free?"],
-    a: [
-      "はい、無料です。ブラウザですぐ遊べて、アプリのインストールや会員登録はいりません。",
-      "Yes. It runs in your browser with no install and no sign-up.",
-    ],
+    q: msg`無料で遊べますか？`,
+    a: msg`はい、無料です。ブラウザですぐ遊べて、アプリのインストールや会員登録はいりません。`,
   },
   {
-    q: ["スマホでも遊べますか？", "Can I play on a phone?"],
-    a: [
-      "遊べます。スマホ・タブレット・PC のブラウザに対応しています。動きが重いときは、スタート画面の「軽量モード」をオンにしてください。",
-      "Yes. It works in phone, tablet and PC browsers. If it feels slow, turn on Lite mode on the start screen.",
-    ],
+    q: msg`スマホでも遊べますか？`,
+    a: msg`遊べます。スマホ・タブレット・PC のブラウザに対応しています。動きが重いときは、スタート画面の「軽量モード」をオンにしてください。`,
   },
   {
-    q: ["操作方法は？", "How do I play?"],
-    a: [
-      "PC はスペースキーかクリック、スマホは画面をタップでジャンプします。空中でもう一度押すと 2 段ジャンプができます。ハートは 3 つで、障害物に 3 回ぶつかると終わりです。",
-      "Press Space or click on PC, or tap on a phone, to jump. Press again in mid-air for a double jump. You have 3 hearts.",
-    ],
+    q: msg`操作方法は？`,
+    a: msg`PC はスペースキーかクリック、スマホは画面をタップでジャンプします。空中でもう一度押すと 2 段ジャンプができます。ハートは 3 つで、障害物に 3 回ぶつかると終わりです。`,
   },
   {
-    q: ["ランキングにのるには？", "How do I get on the ranking?"],
-    a: [
-      "Aipictors にログインして遊ぶと、記録が今週のランキングと累計のランキングにのります。ログインしなくても遊べます。",
-      "Log in to Aipictors and your scores are added to the weekly and all-time rankings. You can also play without logging in.",
-    ],
+    q: msg`ランキングにのるには？`,
+    a: msg`Aipictors にログインして遊ぶと、記録が今週のランキングと累計のランキングにのります。ログインしなくても遊べます。`,
   },
   {
-    q: ["ロビーでは何ができますか？", "What can I do in the lobby?"],
-    a: [
-      "ほかの人のぴくたーちゃんと同じ広場に入って、あいさつのスタンプ・ダンス・ベンチにすわる・チャットができます。走って集めたコインで、ぼうしや服の色などのきせかえも買えます。",
-      "Share a plaza with other players: greet with stamps, dance, sit on benches and chat. Coins you collect buy hats and outfit colours.",
-    ],
+    q: msg`ロビーでは何ができますか？`,
+    a: msg`ほかの人のぴくたーちゃんと同じ広場に入って、あいさつのスタンプ・ダンス・ベンチにすわる・チャットができます。走って集めたコインで、ぼうしや服の色などのきせかえも買えます。`,
   },
 ]
 
@@ -63,8 +51,8 @@ export const PICTOR_RUN_FAQ: readonly {
  * ミニゲーム「ぴくたーちゃんラン」のページ（紹介と、ここから遊ぶ入口）
  */
 export function PictorRunLanding(): React.ReactNode {
-  const t = useTranslation()
-  const { t: tl } = useLingui()
+  const { t: tl, i18n } = useLingui()
+  const locale = useLocale()
   /** ゲームを開いているか（lobby = ロビーから始める） */
   const [game, setGame] = useState<"run" | "lobby" | null>(null)
   const [crowd, setCrowd] = useState<{ lobby: number; playing: number } | null>(
@@ -191,31 +179,32 @@ export function PictorRunLanding(): React.ReactNode {
           {tl`全 15 ステージ`}
         </h2>
         <ol className="mt-5 grid grid-cols-2 gap-3 sm:grid-cols-3 md:grid-cols-4">
-          {PICTOR_RUN_STAGES.map((stage, index) => (
-            <li
-              key={stage.ja}
-              className="overflow-hidden rounded-2xl border bg-card"
-            >
-              <img
-                src={`/images/pictor-chan/run/bg/stage-${toPictorRunStageFile(stage)}-t.webp`}
-                alt={t(
-                  `ステージ ${index + 1}「${stage.ja}」の景色`,
-                  `Stage ${index + 1}: ${stage.en}`,
-                )}
-                width={560}
-                height={245}
-                loading="lazy"
-                decoding="async"
-                className="aspect-[16/7] w-full object-cover"
-              />
-              <p className="px-3 py-2 font-bold text-sm">
-                <span className="mr-1.5 text-[#ff8a1f] tabular-nums">
-                  {String(index + 1).padStart(2, "0")}
-                </span>
-                {t(stage.ja, stage.en)}
-              </p>
-            </li>
-          ))}
+          {PICTOR_RUN_STAGES.map((stage, index) => {
+            const stageNumber = index + 1
+            const stageName = locale === DEFAULT_LOCALE ? stage.ja : stage.en
+            return (
+              <li
+                key={stage.ja}
+                className="overflow-hidden rounded-2xl border bg-card"
+              >
+                <img
+                  src={`/images/pictor-chan/run/bg/stage-${toPictorRunStageFile(stage)}-t.webp`}
+                  alt={tl`ステージ ${stageNumber}「${stageName}」の景色`}
+                  width={560}
+                  height={245}
+                  loading="lazy"
+                  decoding="async"
+                  className="aspect-[16/7] w-full object-cover"
+                />
+                <p className="px-3 py-2 font-bold text-sm">
+                  <span className="mr-1.5 text-[#ff8a1f] tabular-nums">
+                    {String(index + 1).padStart(2, "0")}
+                  </span>
+                  {stageName}
+                </p>
+              </li>
+            )
+          })}
         </ol>
       </section>
 
@@ -223,12 +212,10 @@ export function PictorRunLanding(): React.ReactNode {
         <h2 className="font-black text-2xl md:text-3xl">{tl`よくある質問`}</h2>
         <dl className="mt-5 space-y-3">
           {PICTOR_RUN_FAQ.map((item) => (
-            <div key={item.q[0]} className="rounded-2xl border bg-card p-5">
-              <dt className="font-black text-base">
-                {t(item.q[0], item.q[1])}
-              </dt>
+            <div key={item.q.id} className="rounded-2xl border bg-card p-5">
+              <dt className="font-black text-base">{i18n._(item.q)}</dt>
               <dd className="mt-1.5 text-muted-foreground text-sm leading-relaxed">
-                {t(item.a[0], item.a[1])}
+                {i18n._(item.a)}
               </dd>
             </div>
           ))}

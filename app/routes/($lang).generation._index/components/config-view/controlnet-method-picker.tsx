@@ -1,5 +1,5 @@
+import { useLingui } from "@lingui/react/macro"
 import { CheckIcon } from "lucide-react"
-import { useTranslation } from "~/hooks/use-translation"
 import { cn } from "~/lib/utils"
 import type { ControlNetMethod } from "~/routes/($lang).generation._index/utils/controlnet-methods"
 
@@ -36,7 +36,7 @@ export function ControlNetMethodGrid(props: {
   /** 小さく並べる（設定の欄の中の見本） */
   isCompact?: boolean
 }) {
-  const t = useTranslation()
+  const { i18n } = useLingui()
 
   return (
     <div
@@ -54,7 +54,7 @@ export function ControlNetMethodGrid(props: {
             type="button"
             aria-pressed={isSelected}
             onClick={() => props.onSelect(method)}
-            title={t(method.description, method.descriptionEn)}
+            title={i18n._(method.description)}
             className="group flex min-w-0 flex-col gap-1 text-left"
           >
             <span
@@ -83,7 +83,7 @@ export function ControlNetMethodGrid(props: {
                   : "text-muted-foreground group-hover:text-foreground",
               )}
             >
-              {t(method.label, method.labelEn)}
+              {i18n._(method.label)}
             </span>
           </button>
         )
@@ -96,31 +96,25 @@ export function ControlNetMethodGrid(props: {
  * 選んだ手法の説明と「参考 → 抽出 → 生成」の見本
  */
 export function ControlNetMethodDetail(props: { method: ControlNetMethod }) {
-  const t = useTranslation()
-  const labels = t(
-    props.method.panelLabels.join("\n"),
-    props.method.panelLabelsEn.join("\n"),
-  ).split("\n")
+  const { t: tl, i18n } = useLingui()
+  const labels = props.method.panelLabels.map((label) => i18n._(label))
+  const methodLabel = i18n._(props.method.label)
+  const hint = i18n._(props.method.hint)
 
   return (
     <div className="flex flex-col gap-1.5">
       <p className="text-sm">
-        <span className="font-bold">
-          {t(props.method.label, props.method.labelEn)}
-        </span>
+        <span className="font-bold">{methodLabel}</span>
         <span className="text-muted-foreground">
           {"："}
-          {t(props.method.description, props.method.descriptionEn)}
+          {i18n._(props.method.description)}
         </span>
       </p>
       <div className="overflow-hidden rounded-md border">
         <img
           key={props.method.sampleImageUrl}
           src={props.method.sampleImageUrl}
-          alt={t(
-            `${props.method.label}の見本`,
-            `${props.method.labelEn} sample`,
-          )}
+          alt={tl`${methodLabel}の見本`}
           width={1536}
           height={512}
           decoding="async"
@@ -135,12 +129,7 @@ export function ControlNetMethodDetail(props: { method: ControlNetMethod }) {
           ))}
         </div>
       </div>
-      <p className="text-muted-foreground text-xs">
-        {t(
-          `向いている：${props.method.hint}`,
-          `Good for: ${props.method.hintEn}`,
-        )}
-      </p>
+      <p className="text-muted-foreground text-xs">{tl`向いている：${hint}`}</p>
     </div>
   )
 }

@@ -1,3 +1,5 @@
+import type { MessageDescriptor } from "@lingui/core"
+import { msg } from "@lingui/core/macro"
 import { useLingui } from "@lingui/react/macro"
 import {
   FlipHorizontal2Icon,
@@ -14,7 +16,6 @@ import { Button } from "~/components/ui/button"
 import { Slider } from "~/components/ui/slider"
 import { Switch } from "~/components/ui/switch"
 import { AuthContext } from "~/contexts/auth-context"
-import { useTranslation } from "~/hooks/use-translation"
 import { cn } from "~/lib/utils"
 import { configChipClass } from "~/routes/($lang).generation._index/components/config-view/generation-config-parts"
 import {
@@ -89,79 +90,68 @@ type Props = {
 
 const cameraPresets: {
   id: string
-  label: string
-  labelEn: string
+  label: MessageDescriptor
   camera: Partial<SceneCamera>
 }[] = [
   {
     id: "front",
-    label: "正面",
-    labelEn: "Front",
+    label: msg`正面`,
     camera: { azimuth: 0, elevation: 5, roll: 0 },
   },
   {
     id: "diagonal",
-    label: "斜め",
-    labelEn: "3/4",
+    label: msg`斜め`,
     camera: { azimuth: 35, elevation: 10, roll: 0 },
   },
   {
     id: "side",
-    label: "横",
-    labelEn: "Side",
+    label: msg({ message: `横`, context: "Side" }),
     camera: { azimuth: 90, elevation: 5, roll: 0 },
   },
   {
     id: "back",
-    label: "後ろ",
-    labelEn: "Back",
+    label: msg`後ろ`,
     camera: { azimuth: 180, elevation: 8, roll: 0 },
   },
   {
     id: "above",
-    label: "見下ろし",
-    labelEn: "High",
+    label: msg`見下ろし`,
     camera: { elevation: 45 },
   },
-  { id: "below", label: "あおり", labelEn: "Low", camera: { elevation: -30 } },
+  { id: "below", label: msg`あおり`, camera: { elevation: -30 } },
   {
     id: "top",
-    label: "真上",
-    labelEn: "Top",
+    label: msg`真上`,
     camera: { elevation: 88, roll: 0 },
   },
-  { id: "dutch", label: "傾ける", labelEn: "Dutch", camera: { roll: 15 } },
+  { id: "dutch", label: msg`傾ける`, camera: { roll: 15 } },
 ]
 
 const shotPresets: {
   id: string
-  label: string
-  labelEn: string
+  label: MessageDescriptor
   distance: number
   targetY: number
 }[] = [
   {
     id: "face",
-    label: "顔アップ",
-    labelEn: "Face",
+    label: msg`顔アップ`,
     distance: 0.9,
     targetY: 1.45,
   },
   {
     id: "upper",
-    label: "上半身",
-    labelEn: "Upper body",
+    label: msg`上半身`,
     distance: 1.8,
     targetY: 1.2,
   },
   {
     id: "full",
-    label: "全身",
-    labelEn: "Full body",
+    label: msg`全身`,
     distance: 4.2,
     targetY: 0.85,
   },
-  { id: "wide", label: "引き", labelEn: "Wide", distance: 8, targetY: 0.85 },
+  { id: "wide", label: msg`引き`, distance: 8, targetY: 0.85 },
 ]
 
 /**
@@ -222,8 +212,7 @@ function LabeledSlider(props: {
  * 3D で構図を作る画面（人形を置き、カメラでアングルを決める）。three.js ごと、開いたときに読み込む
  */
 export default function Scene3dEditor(props: Props) {
-  const t = useTranslation()
-  const { t: tl } = useLingui()
+  const { t: tl, i18n } = useLingui()
   const authContext = useContext(AuthContext)
 
   const containerRef = useRef<HTMLDivElement>(null)
@@ -792,7 +781,7 @@ export default function Scene3dEditor(props: Props) {
             )}
             {tab === "pose" && joint !== null && (
               <span className="pointer-events-none absolute top-2 left-2 rounded-full bg-black/60 px-2 py-0.5 text-[11px] text-white">
-                {t(poseJointLabels[joint][0], poseJointLabels[joint][1])}
+                {i18n._(poseJointLabels[joint])}
               </span>
             )}
           </div>
@@ -847,7 +836,7 @@ export default function Scene3dEditor(props: Props) {
                       className: "min-h-9 px-1 text-[11px]",
                     })}
                   >
-                    {t(item.label, item.labelEn)}
+                    {i18n._(item.label)}
                   </button>
                 ))}
               </div>
@@ -867,7 +856,7 @@ export default function Scene3dEditor(props: Props) {
                       className: "min-h-9 px-1 text-[11px]",
                     })}
                   >
-                    {t(item.label, item.labelEn)}
+                    {i18n._(item.label)}
                   </button>
                 ))}
               </div>
@@ -1020,7 +1009,7 @@ export default function Scene3dEditor(props: Props) {
                           className: "min-h-9 px-1 text-[11px]",
                         })}
                       >
-                        {t(item.label, item.labelEn)}
+                        {i18n._(item.label)}
                       </button>
                     ))}
                   </div>
@@ -1047,10 +1036,7 @@ export default function Scene3dEditor(props: Props) {
                             className: "min-h-9 px-0.5 text-[10px]",
                           })}
                         >
-                          {t(
-                            poseJointLabels[item][0],
-                            poseJointLabels[item][1],
-                          )}
+                          {i18n._(poseJointLabels[item])}
                         </button>
                       ))}
                     </div>

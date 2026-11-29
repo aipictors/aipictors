@@ -1,3 +1,5 @@
+import type { MessageDescriptor } from "@lingui/core"
+import { msg } from "@lingui/core/macro"
 import { useLingui } from "@lingui/react/macro"
 import { useQuery } from "@apollo/client/index"
 import { graphql } from "gql.tada"
@@ -27,7 +29,8 @@ import { AuthContext } from "~/contexts/auth-context"
 import { useCoinBalance } from "~/hooks/use-coin-balance"
 import { useCreatorRewardSummary } from "~/hooks/use-creator-reward-earnings"
 import { useHideCoinSupport } from "~/hooks/use-hide-coin-support"
-import { useTranslation } from "~/hooks/use-translation"
+import { useLocale } from "~/hooks/use-locale"
+import { DEFAULT_LOCALE } from "~/lib/i18n/locales"
 import { Link } from "~/lib/app/locale-router"
 import { fetchMyUserModels } from "~/lib/user-models/client"
 import {
@@ -56,12 +59,12 @@ type MyEventsPreviewQueryData = {
   }>
 }
 
-const PASS_NAMES: Record<string, [string, string]> = {
-  LITE: ["ライト", "Lite"],
-  STANDARD: ["スタンダード", "Standard"],
-  PREMIUM: ["プレミアム", "Premium"],
-  TWO_DAYS: ["2日プラン", "2-day pass"],
-  FIVE_DAYS: ["5日プラン", "5-day pass"],
+const PASS_NAMES: Record<string, MessageDescriptor> = {
+  LITE: msg({ message: `ライト`, context: "Lite" }),
+  STANDARD: msg`スタンダード`,
+  PREMIUM: msg`プレミアム`,
+  TWO_DAYS: msg`2日プラン`,
+  FIVE_DAYS: msg`5日プラン`,
 }
 
 const formatNumber = (value: number | null | undefined) =>
@@ -81,8 +84,7 @@ const formatDate = (unixSeconds: number) => {
  * - 取得はすべて並行（以前は 1 つずつ待っていた）。届くまでは枠だけ出して、ページ全体は待たせない
  */
 export function DashboardHomeContents() {
-  const t = useTranslation()
-  const { t: tl } = useLingui()
+  const { t: tl, i18n } = useLingui()
   const auth = useContext(AuthContext)
   const skip = auth.isLoading || auth.isNotLoggedIn || !auth.userId
 
@@ -133,8 +135,11 @@ export function DashboardHomeContents() {
   const models = useMyUserModels(!skip)
   const rewards = useCreatorRewardSummary(!skip)
 
+  const passName = pass?.type ? PASS_NAMES[pass.type] : undefined
   const planName = pass?.type
-    ? t(...(PASS_NAMES[pass.type] ?? [pass.type, pass.type]))
+    ? passName
+      ? i18n._(passName)
+      : pass.type
     : tl`フリー`
 
   return (
@@ -562,8 +567,8 @@ function QuickAction(props: {
 }
 
 function CreatorRewardsCard(props: ReturnType<typeof useCreatorRewardSummary>) {
-  const t = useTranslation()
   const { t: tl } = useLingui()
+  const locale = useLocale()
   const isHideCoinSupport = useHideCoinSupport()
   const summary = props.summary
   if (!props.isLoading && (!summary || !summary.config.enabled)) return null
@@ -571,6 +576,11 @@ function CreatorRewardsCard(props: ReturnType<typeof useCreatorRewardSummary>) {
   if (isHideCoinSupport && !summary?.joined) return null
   const b = summary?.balances
   const pendingYen = b ? b.holdingYen + b.availableYen + b.inPayoutYen : 0
+  const closeDays = summary
+    ? (summary.config.closeDays ?? [summary.config.closeDay]).join(
+        locale === DEFAULT_LOCALE ? "日・" : " and ",
+      )
+    : ""
   const step = !summary?.joined
     ? {
         title: tl`推しの応援を、円で受け取れます`,
@@ -588,10 +598,7 @@ function CreatorRewardsCard(props: ReturnType<typeof useCreatorRewardSummary>) {
         }
       : {
           title: tl`口座の登録は完了しています`,
-          body: t(
-            `毎月 ${(summary.config.closeDays ?? [summary.config.closeDay]).join("日・")}日に締めて振り込みます。`,
-            `Paid on day ${(summary.config.closeDays ?? [summary.config.closeDay]).join(" and ")} of each month.`,
-          ),
+          body: tl`毎月 ${closeDays}日に締めて振り込みます。`,
           action: tl`明細を見る`,
         }
   return (
@@ -718,32 +725,28 @@ function StatTile(props: {
 
 const MODEL_STATUS: Record<
   UserModel["status"],
-  { ja: string; en: string; className: string }
+  { label: MessageDescriptor; className: string }
 > = {
   READY: {
-    ja: "使えます",
-    en: "Ready",
+    label: msg`使えます`,
     className: "bg-emerald-500/15 text-emerald-600 dark:text-emerald-400",
   },
   UPLOADING: {
-    ja: "準備中",
-    en: "Preparing",
+    label: msg({ message: `準備中`, context: "Preparing" }),
     className: "bg-amber-500/15 text-amber-600 dark:text-amber-400",
   },
   DISABLED: {
-    ja: "停止中",
-    en: "Disabled",
+    label: msg({ message: `停止中`, context: "Disabled" }),
     className: "bg-red-500/15 text-red-600 dark:text-red-400",
   },
   DELETED: {
-    ja: "削除済み",
-    en: "Deleted",
+    label: msg`削除済み`,
     className: "bg-muted text-muted-foreground",
   },
 }
 
 function ModelCard(props: { model: UserModel }) {
-  const t = useTranslation()
+  const { i18n } = useLingui()
   const status = MODEL_STATUS[props.model.status] ?? MODEL_STATUS.READY
   const image = props.model.thumbnailUrl ?? props.model.sampleImageUrls[0]
   return (
@@ -773,7 +776,7 @@ function ModelCard(props: { model: UserModel }) {
             status.className,
           )}
         >
-          {t(status.ja, status.en)}
+          {i18n._(status.label)}
         </span>
       </div>
       <div className="space-y-1 p-3">

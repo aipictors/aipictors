@@ -6,7 +6,6 @@ import type {
 } from "@remix-run/cloudflare"
 import { AppJsonLdScript } from "~/components/app/app-jsonld-script"
 import { config } from "~/config"
-import { useTranslation } from "~/hooks/use-translation"
 import {
   PICTOR_RUN_FAQ,
   PictorRunLanding,
@@ -48,8 +47,7 @@ export const headers: HeadersFunction = () => ({
 })
 
 export default function PictorRunPage() {
-  const t = useTranslation()
-  const { t: tl } = useLingui()
+  const { t: tl, i18n } = useLingui()
   return (
     <>
       <AppJsonLdScript
@@ -81,10 +79,10 @@ export default function PictorRunPage() {
             "@type": "FAQPage",
             mainEntity: PICTOR_RUN_FAQ.map((item) => ({
               "@type": "Question",
-              name: t(item.q[0], item.q[1]),
+              name: i18n._(item.q),
               acceptedAnswer: {
                 "@type": "Answer",
-                text: t(item.a[0], item.a[1]),
+                text: i18n._(item.a),
               },
             })),
           },

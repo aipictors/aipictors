@@ -1550,17 +1550,22 @@ export function BookReader(props: Props): ReactNode {
                 empty={tl`しおりはまだありません。上の「しおり」で今のページにはさめます`}
                 items={[...bookmarkPages]
                   .sort((a, b) => a.page - b.page)
-                  .map((item) => ({
-                    key: `${item.bookmark.block}-${item.bookmark.fragment}-${item.bookmark.createdAt}`,
-                    label: item.bookmark.excerpt || tl`（挿絵など）`,
-                    detail: `${item.page + 1}${t("ページ", "")}`,
-                    sub: new Date(item.bookmark.createdAt).toLocaleDateString(),
-                    onClick: () => {
-                      goTo(item.page + 1)
-                      setPanel(null)
-                    },
-                    onRemove: () => removeBookmark(item.bookmark),
-                  }))}
+                  .map((item) => {
+                    const pageNumber = item.page + 1
+                    return {
+                      key: `${item.bookmark.block}-${item.bookmark.fragment}-${item.bookmark.createdAt}`,
+                      label: item.bookmark.excerpt || tl`（挿絵など）`,
+                      detail: tl`${pageNumber}ページ`,
+                      sub: new Date(
+                        item.bookmark.createdAt,
+                      ).toLocaleDateString(),
+                      onClick: () => {
+                        goTo(item.page + 1)
+                        setPanel(null)
+                      },
+                      onRemove: () => removeBookmark(item.bookmark),
+                    }
+                  })}
                 removeLabel={tl`しおりを外す`}
               />
             )}

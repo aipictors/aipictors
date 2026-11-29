@@ -315,7 +315,7 @@ function AchievementUnlockToast(props: {
   onDone: () => void
 }) {
   const t = useTranslation()
-  const { t: tl } = useLingui()
+  const { t: tl, i18n } = useLingui()
   const navigate = useNavigate()
   const tier = getAchievementTier(props.achievement.tier)
   const duration = props.achievement.tier >= 5 ? 8000 : 6000
@@ -417,7 +417,7 @@ function AchievementUnlockToast(props: {
                   tier.chipClassName,
                 )}
               >
-                {t(tier.ja, tier.en)}
+                {i18n._(tier.label)}
               </span>
               {props.remaining > 0 && (
                 <span className="ml-auto rounded-full bg-muted px-1.5 py-px font-bold text-[10px] normal-case tracking-normal">

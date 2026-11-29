@@ -10,7 +10,6 @@ import {
   DialogHeader,
   DialogTitle,
 } from "~/components/ui/dialog"
-import { useTranslation } from "~/hooks/use-translation"
 import { Link } from "~/lib/app/locale-router"
 import { LazyPurchasePremiumCoinsDialog as PurchasePremiumCoinsDialog } from "~/routes/($lang).settings.points/components/lazy-purchase-premium-coins-dialog"
 import { trackGrowthEvent } from "~/utils/track-growth-event"
@@ -49,12 +48,14 @@ const toResetText = (resetsAt: number | null) => {
  * 行き止まりにしない: 待つ・コインを買う・ほかのモデルで続ける のどれでも選べるようにする
  */
 export function GenerationGeminiLimitDialog(props: Props) {
-  const t = useTranslation()
   const { t: tl } = useLingui()
 
   const [isCoinDialogOpen, setIsCoinDialogOpen] = useState(false)
 
   const reset = toResetText(props.resetsAt)
+  const days = reset?.days ?? 0
+  const hours = reset?.hours ?? 0
+  const minutes = reset?.minutes ?? 0
 
   const yenPerImage = Math.round(props.coinCost * PREMIUM_COIN_YEN_PER_COIN)
 
@@ -76,10 +77,9 @@ export function GenerationGeminiLimitDialog(props: Props) {
               <Clock className="mt-0.5 size-4 shrink-0 text-muted-foreground" />
               <span>
                 {reset !== null
-                  ? t(
-                      `あと${reset.days > 0 ? `${reset.days}日` : ""}${reset.hours}時間${reset.days > 0 ? "" : `${reset.minutes}分`}（月曜0時）で枠が戻ります`,
-                      `Resets in ${reset.days > 0 ? `${reset.days}d ` : ""}${reset.hours}h${reset.days > 0 ? "" : ` ${reset.minutes}m`} (Monday midnight JST)`,
-                    )
+                  ? days > 0
+                    ? tl`あと${days}日${hours}時間（月曜0時）で枠が戻ります`
+                    : tl`あと${hours}時間${minutes}分（月曜0時）で枠が戻ります`
                   : tl`毎週月曜0時に枠が戻ります`}
               </span>
             </li>

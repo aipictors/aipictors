@@ -11,7 +11,6 @@ import { useState } from "react"
 import { Button } from "~/components/ui/button"
 import { Slider } from "~/components/ui/slider"
 import { useUserModel } from "~/components/user-models/use-user-models"
-import { useTranslation } from "~/hooks/use-translation"
 import { parseUserLoraName } from "~/lib/user-models/generation"
 import { loraFamilyLabel } from "~/lib/user-models/lora-compat"
 import { cn } from "~/lib/utils"
@@ -264,7 +263,6 @@ export function GenerationLoraSection() {
 function LoraCompatPanel(props: {
   compat: ReturnType<typeof useLoraCompatibility>
 }) {
-  const t = useTranslation()
   const { t: tl } = useLingui()
   const context = useGenerationContext()
   const library = useModelLibraryLauncher()
@@ -302,6 +300,8 @@ function LoraCompatPanel(props: {
     const target = compat.targetFamily
       ? loraFamilyLabel(compat.targetFamily)
       : null
+    const targetName = target ?? tl`別の種類`
+    const { checkpointName } = compat
     return (
       <div className="space-y-2 rounded-lg border border-amber-500/50 bg-amber-500/5 p-2.5">
         <p className="flex items-start gap-1.5 text-xs leading-5">
@@ -309,10 +309,7 @@ function LoraCompatPanel(props: {
           <span>
             {compat.checkpointFamily === "NONE"
               ? tl`今のモデル（${compat.checkpointName}）は LoRA に対応していないため、${names}は生成に反映されません。`
-              : t(
-                  `${names}は${target ?? "別の種類"}用のため、今のモデル（${compat.checkpointName}）では効きません。`,
-                  `${names} is made for ${target ?? "another type"}, so it won't work with the current model (${compat.checkpointName}).`,
-                )}
+              : tl`${names}は${targetName}用のため、今のモデル（${checkpointName}）では効きません。`}
           </span>
         </p>
         {grid && (

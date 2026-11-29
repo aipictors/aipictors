@@ -2,7 +2,8 @@ import { useLingui } from "@lingui/react/macro"
 import { Link } from "~/lib/app/locale-router"
 import { SparklesIcon } from "lucide-react"
 import { Button } from "~/components/ui/button"
-import { useTranslation } from "~/hooks/use-translation"
+import { useLocale } from "~/hooks/use-locale"
+import { DEFAULT_LOCALE } from "~/lib/i18n/locales"
 import { cn } from "~/lib/utils"
 import { planCtaClassName } from "~/routes/($lang)._main.plus._index/components/pass-plan-description"
 import {
@@ -17,8 +18,8 @@ const plans: PlanKey[] = ["LITE", "STANDARD", "PREMIUM"]
  * プランの案内
  */
 export function GenerationAboutPlanSection() {
-  const t = useTranslation()
   const { t: tl } = useLingui()
+  const locale = useLocale()
 
   return (
     <section className="relative overflow-hidden rounded-3xl border bg-gradient-to-br from-violet-500/15 via-fuchsia-500/5 to-sky-500/15 px-5 py-8 md:px-10 md:py-10">
@@ -40,6 +41,12 @@ export function GenerationAboutPlanSection() {
           {plans.map((plan) => {
             const spec = getPlanSpec(plan)
             const isPrimary = plan === "STANDARD"
+            const isJapanese = locale === DEFAULT_LOCALE
+            const planName = isJapanese ? spec.name : spec.enName
+            const coins = isJapanese
+              ? toMoneyNumberText(spec.dailyFreeCoins)
+              : String(spec.dailyFreeCoins)
+            const { concurrentTasks } = spec
             return (
               <div
                 key={plan}
@@ -54,7 +61,7 @@ export function GenerationAboutPlanSection() {
                     {tl`おすすめ`}
                   </span>
                 )}
-                <p className="font-bold">{t(spec.name, spec.enName)}</p>
+                <p className="font-bold">{planName}</p>
                 <p className="mt-1">
                   <span className="font-extrabold text-2xl">
                     {`¥${toMoneyNumberText(spec.price)}`}
@@ -67,10 +74,7 @@ export function GenerationAboutPlanSection() {
                   {tl`1回${spec.imagesPerRequest}枚・1日${spec.dailyImages}枚まで`}
                 </p>
                 <p className="text-muted-foreground text-xs">
-                  {t(
-                    `毎日${toMoneyNumberText(spec.dailyFreeCoins)}フリーコイン・同時${spec.concurrentTasks}件`,
-                    `${spec.dailyFreeCoins} coins daily, ${spec.concurrentTasks} concurrent`,
-                  )}
+                  {tl`毎日${coins}フリーコイン・同時${concurrentTasks}件`}
                 </p>
               </div>
             )

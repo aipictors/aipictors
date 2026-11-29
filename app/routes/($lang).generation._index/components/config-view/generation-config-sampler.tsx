@@ -6,7 +6,6 @@ import {
   SelectTrigger,
   SelectValue,
 } from "~/components/ui/select"
-import { useTranslation } from "~/hooks/use-translation"
 import {
   GENERATION_SAMPLER_OPTIONS,
   toGenerationSamplerOptionValue,
@@ -22,8 +21,7 @@ type Props = {
  * サンプラー（描き方）。昔の「〜 Karras」は同じ描き方の名前で表示する（生成結果は同じ）
  */
 export function GenerationConfigSampler(props: Props) {
-  const t = useTranslation()
-  const { t: tl } = useLingui()
+  const { t: tl, i18n } = useLingui()
 
   const value = toGenerationSamplerOptionValue(props.value)
 
@@ -52,7 +50,7 @@ export function GenerationConfigSampler(props: Props) {
               <span className="flex flex-col">
                 <span>{option.value}</span>
                 <span className="text-muted-foreground text-xs">
-                  {t(option.description, option.descriptionEn)}
+                  {i18n._(option.description)}
                 </span>
               </span>
             </SelectItem>
@@ -61,7 +59,7 @@ export function GenerationConfigSampler(props: Props) {
       </Select>
       {selected && (
         <p className="text-muted-foreground text-xs">
-          {t(selected.description, selected.descriptionEn)}
+          {i18n._(selected.description)}
         </p>
       )}
     </div>

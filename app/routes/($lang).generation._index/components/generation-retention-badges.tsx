@@ -1,6 +1,8 @@
 import { useLingui } from "@lingui/react/macro"
 import { ClockIcon, CrownIcon, LockIcon } from "lucide-react"
+import { useLocale } from "~/hooks/use-locale"
 import { useTranslation } from "~/hooks/use-translation"
+import { DEFAULT_LOCALE } from "~/lib/i18n/locales"
 import { Link } from "~/lib/app/locale-router"
 import { cn } from "~/lib/utils"
 import {
@@ -51,6 +53,10 @@ export function GenerationRetentionExpiredOverlay(props: {
   const { t: tl } = useLingui()
   const plan = props.restorePlan
   const planLabel = plan ? toRetentionPlanLabel(plan, t.isEnglish) : null
+  const locale = useLocale()
+  const period = plan
+    ? toRetentionPeriodLabel(plan, locale !== DEFAULT_LOCALE)
+    : ""
 
   return (
     <div
@@ -74,10 +80,7 @@ export function GenerationRetentionExpiredOverlay(props: {
         <Link
           to="/plus"
           onClick={() => trackGrowthEvent("retention_click", "expired")}
-          title={t(
-            `${planLabel}プラン（保存${toRetentionPeriodLabel(plan, false)}）に入ると、この画像が戻ります`,
-            `Join ${planLabel} (kept for ${toRetentionPeriodLabel(plan, true)}) to bring this image back`,
-          )}
+          title={tl`${planLabel}プラン（保存${period}）に入ると、この画像が戻ります`}
           className={cn(
             "mt-0.5 flex max-w-full items-center gap-1 whitespace-nowrap rounded-full bg-linear-to-r from-amber-400 to-pink-500 font-bold text-white shadow-md transition-transform active:scale-95",
             props.isCompact

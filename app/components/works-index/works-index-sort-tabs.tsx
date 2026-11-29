@@ -1,8 +1,9 @@
+import type { MessageDescriptor } from "@lingui/core"
+import { useLingui } from "@lingui/react/macro"
 import {
   appPillRowClassName,
   appPillTabClassName,
 } from "~/components/app/app-pill-tab"
-import { useTranslation } from "~/hooks/use-translation"
 import { Link } from "~/lib/app/locale-router"
 
 type Props = {
@@ -10,7 +11,7 @@ type Props = {
   current: string
   items: readonly {
     value: string
-    label: readonly [string, string]
+    label: MessageDescriptor
     href: string
   }[]
 }
@@ -19,7 +20,7 @@ type Props = {
  * 並び順の切り替え（リンクなので hydration の前でも動く）
  */
 export function WorksIndexSortTabs(props: Props) {
-  const t = useTranslation()
+  const { i18n } = useLingui()
 
   return (
     <nav
@@ -34,7 +35,7 @@ export function WorksIndexSortTabs(props: Props) {
           aria-current={item.value === props.current ? "page" : undefined}
           className={appPillTabClassName(item.value === props.current)}
         >
-          {t(item.label[0], item.label[1])}
+          {i18n._(item.label)}
         </Link>
       ))}
     </nav>

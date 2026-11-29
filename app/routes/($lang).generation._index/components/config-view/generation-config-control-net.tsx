@@ -11,7 +11,6 @@ import {
   DialogHeader,
   DialogTitle,
 } from "~/components/ui/dialog"
-import { useTranslation } from "~/hooks/use-translation"
 import { cn } from "~/lib/utils"
 import {
   ControlNetMethodDetail,
@@ -45,8 +44,7 @@ const toImageKey = (image: string | null) => {
 export function GenerationConfigControlNet() {
   const context = useGenerationContext()
 
-  const t = useTranslation()
-  const { t: tl } = useLingui()
+  const { t: tl, i18n } = useLingui()
 
   const size = parseGenerationSize(context.config.sizeType)
 
@@ -175,7 +173,9 @@ export function GenerationConfigControlNet() {
           )}
           <div className="flex min-w-0 flex-1 flex-col">
             <span className="truncate font-bold text-sm">
-              {t(display.label, display.labelEn)}
+              {typeof display.label === "string"
+                ? display.label
+                : i18n._(display.label)}
             </span>
             {context.config.controlNetWeight !== null && (
               <span className="text-muted-foreground text-xs">

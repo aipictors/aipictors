@@ -153,7 +153,7 @@ export function UserModelRecommendedSettingsFields(props: Props) {
                 (option) => option.value !== null,
               ).map((option) => (
                 <SelectItem key={option.value} value={option.value ?? NONE}>
-                  {option.label}
+                  {option.value}
                 </SelectItem>
               ))}
             </SelectContent>

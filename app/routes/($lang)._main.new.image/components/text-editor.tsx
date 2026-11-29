@@ -43,7 +43,6 @@ import {
   DropdownMenuTrigger,
 } from "~/components/ui/dropdown-menu"
 import { AuthContext } from "~/contexts/auth-context"
-import { useTranslation } from "~/hooks/use-translation"
 import { cn } from "~/lib/utils"
 import { TextEditorUploaderDialog } from "~/routes/($lang)._main.new.image/components/text-editor-uploader-dialog"
 import { keepMarkdownIndent } from "~/utils/keep-markdown-indent"
@@ -205,23 +204,21 @@ const TextEditor = ({
 }
 
 const TextEditorStatus = ({ editor }: { editor: Editor }) => {
-  const t = useTranslation()
   const { t: tl } = useLingui()
   const charCount = useEditorState({
     editor,
     selector: ({ editor }) => countBodyChars(editor.getText()),
   })
   const isEmpty = charCount === 0
+  const charCountText = charCount.toLocaleString()
+  const manuscriptPages = Math.max(1, Math.ceil(charCount / 400))
 
   return (
     <div className="flex items-center justify-between gap-2 border-t px-3 py-1.5 text-muted-foreground text-xs">
       <span>
         {isEmpty
           ? tl`ここに本文を書きます。字下げは全角スペースで入れられます`
-          : t(
-              `${charCount.toLocaleString()} 文字（原稿用紙 約 ${Math.max(1, Math.ceil(charCount / 400))} 枚）`,
-              `${charCount.toLocaleString()} characters`,
-            )}
+          : tl`${charCountText} 文字（原稿用紙 約 ${manuscriptPages} 枚）`}
       </span>
     </div>
   )

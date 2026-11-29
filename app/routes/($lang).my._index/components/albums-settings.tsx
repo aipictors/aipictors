@@ -1,3 +1,5 @@
+import type { MessageDescriptor } from "@lingui/core"
+import { msg } from "@lingui/core/macro"
 import { useLingui } from "@lingui/react/macro"
 import {
   Select,
@@ -6,7 +8,6 @@ import {
   SelectTrigger,
   SelectValue,
 } from "~/components/ui/select"
-import { useTranslation } from "~/hooks/use-translation"
 import type { IntrospectionEnum } from "~/lib/introspection-enum"
 import type { SortType } from "~/types/sort-type"
 
@@ -21,27 +22,24 @@ type Props = {
 const SORT_OPTIONS: {
   orderBy: IntrospectionEnum<"AlbumOrderBy">
   sort: SortType
-  ja: string
-  en: string
+  label: MessageDescriptor
 }[] = [
-  { orderBy: "DATE_CREATED", sort: "DESC", ja: "新しい順", en: "Newest" },
-  { orderBy: "DATE_CREATED", sort: "ASC", ja: "古い順", en: "Oldest" },
+  { orderBy: "DATE_CREATED", sort: "DESC", label: msg`新しい順` },
+  { orderBy: "DATE_CREATED", sort: "ASC", label: msg`古い順` },
   {
     orderBy: "DATE_UPDATED",
     sort: "DESC",
-    ja: "更新が新しい順",
-    en: "Recently updated",
+    label: msg`更新が新しい順`,
   },
-  { orderBy: "NAME", sort: "ASC", ja: "タイトル順", en: "Title" },
-  { orderBy: "MANUAL", sort: "DESC", ja: "手動で並べる", en: "Manual order" },
+  { orderBy: "NAME", sort: "ASC", label: msg`タイトル順` },
+  { orderBy: "MANUAL", sort: "DESC", label: msg`手動で並べる` },
 ]
 
 /**
  * シリーズの並び順と絞り込み
  */
 export function AlbumsSetting(props: Props) {
-  const t = useTranslation()
-  const { t: tl } = useLingui()
+  const { t: tl, i18n } = useLingui()
   return (
     <div className="mb-3 grid grid-cols-2 gap-2 md:max-w-md">
       <Select
@@ -65,7 +63,7 @@ export function AlbumsSetting(props: Props) {
               key={`${option.orderBy}:${option.sort}`}
               value={`${option.orderBy}:${option.sort}`}
             >
-              {t(option.ja, option.en)}
+              {i18n._(option.label)}
             </SelectItem>
           ))}
         </SelectContent>

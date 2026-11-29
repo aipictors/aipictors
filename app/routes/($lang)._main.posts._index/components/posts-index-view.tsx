@@ -50,10 +50,10 @@ type Props = {
   }
 }
 
-const SORT_LABELS: Record<PostsIndexSort, readonly [string, string]> = {
-  new: ["新着", "Latest"],
-  week: ["今週の人気", "This week"],
-  popular: ["歴代の人気", "All time"],
+const SORT_LABELS: Record<PostsIndexSort, MessageDescriptor> = {
+  new: msg({ message: `新着`, context: "Latest" }),
+  week: msg({ message: `今週の人気`, context: "This week" }),
+  popular: msg`歴代の人気`,
 }
 
 const LIST_TITLES: Record<PostsIndexSort, MessageDescriptor> = {
@@ -63,19 +63,14 @@ const LIST_TITLES: Record<PostsIndexSort, MessageDescriptor> = {
 }
 
 const HINTS = [
-  [
-    "迷ったら、今週の人気作品から見てみましょう！",
-    "Not sure where to start? Try this week's favorites!",
-  ],
-  [
-    "プロンプトが公開されている作品は、生成のヒントになりますよ！",
-    "Works with shared prompts make great hints for your own!",
-  ],
-  [
-    "いいなと思ったら、いいねで作者さんを応援しましょう！",
-    "Found one you like? Cheer on the creator with a like!",
-  ],
-] as const
+  msg`迷ったら、今週の人気作品から見てみましょう！`,
+  msg`プロンプトが公開されている作品は、生成のヒントになりますよ！`,
+  msg`いいなと思ったら、いいねで作者さんを応援しましょう！`,
+]
+
+const EMPTY_HINTS = [
+  msg`いまは作品が見つかりませんでした…。少し待ってからまた来てくださいね！`,
+]
 
 /** 作品を探す別の入口 */
 const EXPLORE_LINKS: { path: string; label: MessageDescriptor }[] = [
@@ -293,14 +288,7 @@ export function PostsIndexView(props: Props) {
 
         {data.works.length === 0 ? (
           <div className="flex justify-center rounded-xl border border-dashed px-4 py-10">
-            <PictorChanHint
-              lines={[
-                [
-                  "いまは作品が見つかりませんでした…。少し待ってからまた来てくださいね！",
-                  "No works here right now... Please come back in a little while!",
-                ],
-              ]}
-            />
+            <PictorChanHint lines={EMPTY_HINTS} />
           </div>
         ) : (
           <ul className="grid grid-cols-2 gap-x-3 gap-y-4 sm:grid-cols-3 md:grid-cols-4 lg:grid-cols-5 xl:grid-cols-6">

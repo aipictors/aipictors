@@ -1,8 +1,8 @@
+import { msg } from "@lingui/core/macro"
 import { useLingui } from "@lingui/react/macro"
 import { useId } from "react"
 import { Card, CardContent } from "~/components/ui/card"
 import { RadioGroup, RadioGroupItem } from "~/components/ui/radio-group"
-import { useTranslation } from "~/hooks/use-translation"
 import { Link } from "~/lib/app/locale-router"
 import type { IntrospectionEnum } from "~/lib/introspection-enum"
 
@@ -16,37 +16,28 @@ type Props = {
 const ratingOptions = [
   {
     value: "G",
-    labelJa: "全年齢",
-    labelEn: "All Ages",
-    descriptionJa: "すべての年齢層が安全に閲覧できる内容",
-    descriptionEn: "Safe for all ages to view",
+    label: msg({ message: `全年齢`, context: "All Ages" }),
+    description: msg`すべての年齢層が安全に閲覧できる内容`,
   },
   {
     value: "R15",
-    labelJa: "全年齢（性的描写あり）",
-    labelEn: "All Ages (Sexual Content)",
-    descriptionJa: "軽度な性的表現、血流表現あり",
-    descriptionEn: "Mild sexual and blood flow expressions",
+    label: msg`全年齢（性的描写あり）`,
+    description: msg`軽度な性的表現、血流表現あり`,
   },
   {
     value: "R18",
-    labelJa: "R-18",
-    labelEn: "R-18",
-    descriptionJa: "18歳以上対象の成人向け内容",
-    descriptionEn: "Adult content for ages 18 and above",
+    label: msg`R-18`,
+    description: msg`18歳以上対象の成人向け内容`,
   },
   {
     value: "R18G",
-    labelJa: "R-18G",
-    labelEn: "R-18G",
-    descriptionJa: "過激な内容（排泄、暴力的含む）",
-    descriptionEn: "More extreme adult content",
+    label: msg`R-18G`,
+    description: msg`過激な内容（排泄、暴力的含む）`,
   },
 ] as const
 
 export function PostFormItemRating(props: Props) {
-  const t = useTranslation()
-  const { t: tl } = useLingui()
+  const { t: tl, i18n } = useLingui()
   const gId = useId()
   const r15Id = useId()
   const r18Id = useId()
@@ -89,10 +80,10 @@ export function PostFormItemRating(props: Props) {
                 />
                 <span className="min-w-0">
                   <span className="block font-medium text-sm">
-                    {t(option.labelJa, option.labelEn)}
+                    {i18n._(option.label)}
                   </span>
                   <span className="block text-muted-foreground text-xs leading-5">
-                    {t(option.descriptionJa, option.descriptionEn)}
+                    {i18n._(option.description)}
                     {option.value === "R15" && (
                       <>
                         {" "}

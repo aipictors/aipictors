@@ -1,3 +1,5 @@
+import type { MessageDescriptor } from "@lingui/core"
+import { msg } from "@lingui/core/macro"
 import { useLingui } from "@lingui/react/macro"
 import { useMutation, useQuery } from "@apollo/client/index"
 import { useSearchParams } from "@remix-run/react"
@@ -31,7 +33,6 @@ import {
 import { Input } from "~/components/ui/input"
 import { Skeleton } from "~/components/ui/skeleton"
 import { AuthContext } from "~/contexts/auth-context"
-import { useTranslation } from "~/hooks/use-translation"
 import { cn } from "~/lib/utils"
 import { toResizedImageUrl } from "~/utils/resized-image-url"
 
@@ -40,39 +41,32 @@ const PER_PAGE = 40
 const VIEW_STORAGE_KEY = "aipictors.myCollectedView"
 
 const RATING_FILTERS = [
-  { value: "all", ja: "すべて", en: "All", ratings: null },
-  { value: "g", ja: "全年齢", en: "All ages", ratings: ["G"] },
-  { value: "r15", ja: "R-15", en: "R-15", ratings: ["R15"] },
-  { value: "r18", ja: "R-18", en: "R-18", ratings: ["R18", "R18G"] },
+  { value: "all", label: msg`すべて`, ratings: null },
+  { value: "g", label: msg`全年齢`, ratings: ["G"] },
+  { value: "r15", label: msg`R-15`, ratings: ["R15"] },
+  { value: "r18", label: msg`R-18`, ratings: ["R18", "R18G"] },
 ] as const
 
 type Kind = "bookmarks" | "likes" | "views" | "recommended"
 
 const KIND_TEXTS: Record<
   Kind,
-  { emptyJa: string; emptyEn: string; removeJa?: string; removeEn?: string }
+  { empty: MessageDescriptor; remove?: MessageDescriptor }
 > = {
   bookmarks: {
-    emptyJa: "ブックマークした作品はまだありません",
-    emptyEn: "No bookmarked posts yet",
-    removeJa: "ブックマークから外す",
-    removeEn: "Remove bookmark",
+    empty: msg`ブックマークした作品はまだありません`,
+    remove: msg`ブックマークから外す`,
   },
   likes: {
-    emptyJa: "いいねした作品はまだありません",
-    emptyEn: "No liked posts yet",
-    removeJa: "いいねを外す",
-    removeEn: "Remove like",
+    empty: msg`いいねした作品はまだありません`,
+    remove: msg`いいねを外す`,
   },
   views: {
-    emptyJa: "閲覧した作品はまだありません",
-    emptyEn: "No viewed posts yet",
+    empty: msg`閲覧した作品はまだありません`,
   },
   recommended: {
-    emptyJa: "推薦中の作品はありません",
-    emptyEn: "No posts being recommended",
-    removeJa: "推薦を取り消す",
-    removeEn: "Remove recommendation",
+    empty: msg`推薦中の作品はありません`,
+    remove: msg`推薦を取り消す`,
   },
 }
 
@@ -127,8 +121,7 @@ type ViewProps = {
 }
 
 function CollectedWorksView(props: ViewProps) {
-  const t = useTranslation()
-  const { t: tl } = useLingui()
+  const { t: tl, i18n } = useLingui()
   const { params } = props
   const texts = KIND_TEXTS[props.kind]
 
@@ -202,7 +195,7 @@ function CollectedWorksView(props: ViewProps) {
                     : "bg-muted text-muted-foreground hover:text-foreground",
                 )}
               >
-                {t(item.ja, item.en)}
+                {i18n._(item.label)}
               </button>
             ))}
           </div>
@@ -259,9 +252,7 @@ function CollectedWorksView(props: ViewProps) {
       {props.works?.length === 0 && (
         <div className="flex flex-col items-center gap-3 py-16 text-center">
           <p className="text-muted-foreground text-sm">
-            {isFiltered
-              ? tl`条件に合う作品はありません`
-              : t(texts.emptyJa, texts.emptyEn)}
+            {isFiltered ? tl`条件に合う作品はありません` : i18n._(texts.empty)}
           </p>
           {isFiltered ? (
             <Button
@@ -336,15 +327,15 @@ const RATING_LABELS: Partial<Record<Work["rating"] & string, string>> = {
 }
 
 const TYPE_LABELS: Partial<
-  Record<Work["type"] & string, { ja: string; en: string }>
+  Record<Work["type"] & string, { label: MessageDescriptor }>
 > = {
-  VIDEO: { ja: "動画", en: "Video" },
-  NOVEL: { ja: "小説", en: "Novel" },
-  COLUMN: { ja: "コラム", en: "Column" },
+  VIDEO: { label: msg({ message: `動画`, context: "Video" }) },
+  NOVEL: { label: msg`小説` },
+  COLUMN: { label: msg({ message: `コラム`, context: "Column" }) },
 }
 
 function WorkBadges(props: { work: Work }) {
-  const t = useTranslation()
+  const { i18n } = useLingui()
   const rating = props.work.rating ? RATING_LABELS[props.work.rating] : null
   const type = TYPE_LABELS[props.work.type]
 
@@ -359,7 +350,7 @@ function WorkBadges(props: { work: Work }) {
       )}
       {type && (
         <span className="rounded-full bg-black/70 px-1.5 py-0.5 font-medium text-[10px] text-white leading-none">
-          {t(type.ja, type.en)}
+          {i18n._(type.label)}
         </span>
       )}
     </span>
@@ -436,8 +427,7 @@ function WorkMenu(props: {
   onRemove?: (work: Work) => Promise<unknown>
   className?: string
 }) {
-  const t = useTranslation()
-  const { t: tl } = useLingui()
+  const { t: tl, i18n } = useLingui()
   const texts = KIND_TEXTS[props.kind]
   const url = `/posts/${props.work.id}`
 
@@ -479,7 +469,7 @@ function WorkMenu(props: {
             </Link>
           </DropdownMenuItem>
         )}
-        {props.onRemove && texts.removeJa && (
+        {props.onRemove && texts.remove && (
           <>
             <DropdownMenuSeparator />
             <DropdownMenuItem
@@ -487,7 +477,7 @@ function WorkMenu(props: {
               onSelect={() => void props.onRemove?.(props.work)}
             >
               <XIcon className="mr-2 size-4" />
-              {t(texts.removeJa, texts.removeEn ?? "")}
+              {i18n._(texts.remove)}
             </DropdownMenuItem>
           </>
         )}

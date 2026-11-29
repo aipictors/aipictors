@@ -1,7 +1,6 @@
 import { useLingui } from "@lingui/react/macro"
 import { RotateCcwIcon } from "lucide-react"
 import { toast } from "sonner"
-import { useTranslation } from "~/hooks/use-translation"
 import {
   GENERATION_SETTINGS_PRESETS,
   type GenerationSettingsPreset,
@@ -14,8 +13,7 @@ import { useGenerationScheduler } from "~/routes/($lang).generation._index/hooks
  * 詳細設定の先頭。迷ったときにワンタップで戻せる設定
  */
 export function GenerationConfigSamplingPresets() {
-  const t = useTranslation()
-  const { t: tl } = useLingui()
+  const { t: tl, i18n } = useLingui()
 
   const context = useGenerationContext()
 
@@ -34,7 +32,8 @@ export function GenerationConfigSamplingPresets() {
       steps: preset.steps,
     })
     setScheduler(preset.scheduler)
-    toast(t(`「${preset.label}」にしました`, `Applied "${preset.labelEn}"`))
+    const presetName = i18n._(preset.label)
+    toast(tl`「${presetName}」にしました`)
   }
 
   return (
@@ -55,10 +54,10 @@ export function GenerationConfigSamplingPresets() {
                 }`}
               >
                 <span className="block font-semibold text-sm">
-                  {t(preset.label, preset.labelEn)}
+                  {i18n._(preset.label)}
                 </span>
                 <span className="mt-0.5 block text-muted-foreground text-xs leading-snug">
-                  {t(preset.description, preset.descriptionEn)}
+                  {i18n._(preset.description)}
                 </span>
               </button>
             )

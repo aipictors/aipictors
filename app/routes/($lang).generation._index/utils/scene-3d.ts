@@ -1,3 +1,5 @@
+import type { MessageDescriptor } from "@lingui/core"
+import { msg } from "@lingui/core/macro"
 import { Quaternion, Vector3 } from "three"
 import type { SceneCharacter } from "~/routes/($lang).generation._index/utils/scene-3d-character"
 
@@ -43,18 +45,18 @@ export const poseJoints: PoseJoint[] = [
   "leftLowerLeg",
 ]
 
-export const poseJointLabels: Record<PoseJoint, [string, string]> = {
-  body: ["体全体", "Whole body"],
-  torso: ["上半身", "Upper body"],
-  head: ["頭", "Head"],
-  rightUpperArm: ["右の上腕", "Right upper arm"],
-  rightLowerArm: ["右のひじ", "Right elbow"],
-  leftUpperArm: ["左の上腕", "Left upper arm"],
-  leftLowerArm: ["左のひじ", "Left elbow"],
-  rightUpperLeg: ["右のもも", "Right thigh"],
-  rightLowerLeg: ["右のひざ", "Right knee"],
-  leftUpperLeg: ["左のもも", "Left thigh"],
-  leftLowerLeg: ["左のひざ", "Left knee"],
+export const poseJointLabels: Record<PoseJoint, MessageDescriptor> = {
+  body: msg`体全体`,
+  torso: msg`上半身`,
+  head: msg`頭`,
+  rightUpperArm: msg`右の上腕`,
+  rightLowerArm: msg`右のひじ`,
+  leftUpperArm: msg`左の上腕`,
+  leftLowerArm: msg`左のひじ`,
+  rightUpperLeg: msg`右のもも`,
+  rightLowerLeg: msg`右のひざ`,
+  leftUpperLeg: msg`左のもも`,
+  leftLowerLeg: msg`左のひざ`,
 }
 
 /** 人形 1 体の置き方 */
@@ -105,8 +107,7 @@ export const createStandingPose = (): Pose => ({
 
 export type PosePreset = {
   id: string
-  label: string
-  labelEn: string
+  label: MessageDescriptor
   pose: Pose
 }
 
@@ -118,14 +119,12 @@ const preset = (changes: Partial<Pose>): Pose => ({
 export const posePresets: PosePreset[] = [
   {
     id: "stand",
-    label: "立つ",
-    labelEn: "Stand",
+    label: msg`立つ`,
     pose: createStandingPose(),
   },
   {
     id: "walk",
-    label: "歩く",
-    labelEn: "Walk",
+    label: msg`歩く`,
     pose: preset({
       rightUpperArm: rot(-22, 6),
       rightLowerArm: rot(18),
@@ -139,8 +138,7 @@ export const posePresets: PosePreset[] = [
   },
   {
     id: "run",
-    label: "走る",
-    labelEn: "Run",
+    label: msg`走る`,
     pose: preset({
       torso: rot(12),
       rightUpperArm: rot(-45, 10),
@@ -155,8 +153,7 @@ export const posePresets: PosePreset[] = [
   },
   {
     id: "wave",
-    label: "手を振る",
-    labelEn: "Wave",
+    label: msg`手を振る`,
     pose: preset({
       head: rot(0, -6),
       rightUpperArm: rot(10, 75),
@@ -165,8 +162,7 @@ export const posePresets: PosePreset[] = [
   },
   {
     id: "raise",
-    label: "手を挙げる",
-    labelEn: "Hand up",
+    label: msg`手を挙げる`,
     pose: preset({
       rightUpperArm: rot(10, 165),
       rightLowerArm: rot(10),
@@ -174,8 +170,7 @@ export const posePresets: PosePreset[] = [
   },
   {
     id: "banzai",
-    label: "バンザイ",
-    labelEn: "Both hands up",
+    label: msg`バンザイ`,
     pose: preset({
       head: rot(-10),
       rightUpperArm: rot(10, 155),
@@ -186,8 +181,7 @@ export const posePresets: PosePreset[] = [
   },
   {
     id: "hips",
-    label: "腰に手",
-    labelEn: "Hands on hips",
+    label: msg`腰に手`,
     pose: preset({
       rightUpperArm: rot(-10, 40),
       rightLowerArm: rot(0, -95),
@@ -199,8 +193,7 @@ export const posePresets: PosePreset[] = [
   },
   {
     id: "look-back",
-    label: "振り返る",
-    labelEn: "Look back",
+    label: msg`振り返る`,
     pose: preset({
       torso: rot(0, 0, 35),
       head: rot(0, 0, 55),
@@ -210,8 +203,7 @@ export const posePresets: PosePreset[] = [
   },
   {
     id: "chair",
-    label: "いすに座る",
-    labelEn: "Sit on chair",
+    label: msg`いすに座る`,
     pose: preset({
       rightUpperArm: rot(25, 8),
       rightLowerArm: rot(45),
@@ -225,8 +217,7 @@ export const posePresets: PosePreset[] = [
   },
   {
     id: "knees",
-    label: "体育座り",
-    labelEn: "Hug knees",
+    label: msg`体育座り`,
     pose: preset({
       torso: rot(10),
       rightUpperArm: rot(55, 8),
@@ -241,8 +232,7 @@ export const posePresets: PosePreset[] = [
   },
   {
     id: "kneel",
-    label: "ひざ立ち",
-    labelEn: "Kneel",
+    label: msg`ひざ立ち`,
     pose: preset({
       rightUpperLeg: rot(0, 6),
       rightLowerLeg: rot(-90),
@@ -252,8 +242,7 @@ export const posePresets: PosePreset[] = [
   },
   {
     id: "lie",
-    label: "寝ころぶ",
-    labelEn: "Lie down",
+    label: msg`寝ころぶ`,
     pose: preset({
       body: rot(-90),
       head: rot(0, 0, 20),

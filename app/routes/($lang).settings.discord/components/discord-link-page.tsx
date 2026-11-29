@@ -450,8 +450,7 @@ function DiscordLinkedView(props: {
   achievements: UnlockedAchievement[]
   onChange: (status: DiscordStatus) => void
 }) {
-  const t = useTranslation()
-  const { t: tl } = useLingui()
+  const { t: tl, i18n } = useLingui()
   const [draft, setDraft] = useState<SettingsPatch>({})
   const [isSyncing, setIsSyncing] = useState(false)
   const [isUnlinking, setIsUnlinking] = useState(false)
@@ -461,6 +460,10 @@ function DiscordLinkedView(props: {
   const selected =
     props.achievements.find((item) => item.key === link.highlightKey) ?? null
   const discordName = props.link.globalName ?? props.link.username ?? props.name
+  const tierLabel = (tier: number) => {
+    const info = ACHIEVEMENT_TIERS[tier]
+    return info ? i18n._(info.label) : ""
+  }
 
   const save = async (patch: SettingsPatch) => {
     setDraft((current) => ({ ...current, ...patch }))
@@ -645,10 +648,7 @@ function DiscordLinkedView(props: {
               <BadgeOption
                 isSelected={selected?.key === item.key}
                 label={item.name}
-                sublabel={t(
-                  ACHIEVEMENT_TIERS[item.tier]?.ja ?? "",
-                  ACHIEVEMENT_TIERS[item.tier]?.en ?? "",
-                )}
+                sublabel={tierLabel(item.tier)}
                 onSelect={() => void save({ highlightKey: item.key })}
               >
                 <AchievementBadge

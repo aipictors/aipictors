@@ -5,7 +5,8 @@ import {
   fetchPictorRunMessages,
   type PictorRunMessage,
 } from "~/components/pictor-run/pictor-run-api"
-import { useTranslation } from "~/hooks/use-translation"
+import { useLocale } from "~/hooks/use-locale"
+import { DEFAULT_LOCALE } from "~/lib/i18n/locales"
 import { PictorChanReveal } from "~/routes/($lang)._main.pictor-chan._index/components/pictor-chan-reveal"
 import { toIconImageUrl } from "~/utils/with-icon-url-fallback"
 
@@ -24,7 +25,9 @@ const DISCORD_CHANNEL_URL =
  * ロビーの入口。いまいる人数と、チャットの新しい書き込みを見せる
  */
 export function PictorChanLobbySection(props: Props): React.ReactNode {
-  const t = useTranslation()
+  const locale = useLocale()
+  /** 英語などでは人数に単位を付けない */
+  const peopleUnit = locale === DEFAULT_LOCALE ? "人" : ""
   const { t: tl } = useLingui()
   const [messages, setMessages] = useState<PictorRunMessage[] | null>(null)
 
@@ -73,14 +76,14 @@ export function PictorChanLobbySection(props: Props): React.ReactNode {
                   <span className="tabular-nums">
                     {props.crowd ? props.crowd.lobby : "–"}
                   </span>{" "}
-                  {t("人", "")}
+                  {peopleUnit}
                 </span>
                 <span className="rounded-full bg-white/80 px-3 py-1 text-slate-900">
                   🏃 {tl`プレイ中`}{" "}
                   <span className="tabular-nums">
                     {props.crowd ? props.crowd.playing : "–"}
                   </span>{" "}
-                  {t("人", "")}
+                  {peopleUnit}
                 </span>
               </p>
               <button

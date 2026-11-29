@@ -1,3 +1,4 @@
+import { msg } from "@lingui/core/macro"
 import { useLingui } from "@lingui/react/macro"
 import { Check, Loader2, Sparkles } from "lucide-react"
 import { useEffect, useRef } from "react"
@@ -13,7 +14,6 @@ import {
 import { TRIAL_DAYS, useLiteOffer } from "~/hooks/use-lite-offer"
 import { useMemberPlanChange } from "~/hooks/use-member-plan-change"
 import { usePassCheckout } from "~/hooks/use-pass-checkout"
-import { useTranslation } from "~/hooks/use-translation"
 import { Link } from "~/lib/app/locale-router"
 import { cn } from "~/lib/utils"
 import {
@@ -32,33 +32,24 @@ type Props = {
 const PLANS = [
   {
     type: "LITE",
-    name: ["ライト", "Lite"],
+    name: msg({ message: `ライト`, context: "Lite" }),
     price: "¥480",
     firstMonth: "¥240",
-    features: [
-      ["1日50枚・1回4枚", "50 a day · 4 per click"],
-      ["画像から生成・大きいサイズ", "Image-to-image · larger sizes"],
-    ],
+    features: [msg`1日50枚・1回4枚`, msg`画像から生成・大きいサイズ`],
   },
   {
     type: "STANDARD",
-    name: ["スタンダード", "Standard"],
+    name: msg`スタンダード`,
     price: "¥1,980",
     firstMonth: "¥990",
-    features: [
-      ["1日100枚・同時生成・予約生成", "100 a day · parallel · queued runs"],
-      ["優先生成・Nano Banana 2", "Priority · Nano Banana 2"],
-    ],
+    features: [msg`1日100枚・同時生成・予約生成`, msg`優先生成・Nano Banana 2`],
   },
   {
     type: "PREMIUM",
-    name: ["プレミアム", "Premium"],
+    name: msg`プレミアム`,
     price: "¥3,980",
     firstMonth: "¥1,990",
-    features: [
-      ["1日200枚・優先生成", "200 a day · priority"],
-      ["スタンダードの機能すべて", "Everything in Standard"],
-    ],
+    features: [msg`1日200枚・優先生成`, msg`スタンダードの機能すべて`],
   },
 ] as const
 
@@ -67,8 +58,7 @@ const PLANS = [
  * 必要なプラン以上で、今より上のプランを並べて、押したらそのまま決済へ進める
  */
 export function GenerationPlanUpgradeDialog(props: Props) {
-  const t = useTranslation()
-  const { t: tl } = useLingui()
+  const { t: tl, i18n } = useLingui()
 
   const hostId = useRef(Symbol("generation-plan-upgrade"))
   useEffect(() => registerGenerationPlanUpgradeHost(hostId.current), [])
@@ -178,7 +168,7 @@ export function GenerationPlanUpgradeDialog(props: Props) {
                 >
                   <div className="min-w-0">
                     <div className="flex flex-wrap items-center gap-1.5 font-bold">
-                      {t(plan.name[0], plan.name[1])}
+                      {i18n._(plan.name)}
                       {index === 0 && (
                         <span className="rounded-full bg-violet-600 px-2 py-0.5 font-normal text-white text-xs">
                           {tl`これで使えます`}
@@ -192,9 +182,9 @@ export function GenerationPlanUpgradeDialog(props: Props) {
                     </div>
                     <ul className="mt-1 space-y-0.5 text-muted-foreground text-xs">
                       {plan.features.map((feature) => (
-                        <li key={feature[0]} className="flex items-start gap-1">
+                        <li key={feature.id} className="flex items-start gap-1">
                           <Check className="mt-0.5 size-3 shrink-0 text-violet-500" />
-                          {t(feature[0], feature[1])}
+                          {i18n._(feature)}
                         </li>
                       ))}
                     </ul>

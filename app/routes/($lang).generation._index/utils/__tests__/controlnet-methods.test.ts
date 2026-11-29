@@ -1,4 +1,6 @@
 import { describe, expect, test } from "bun:test"
+import type { MessageDescriptor } from "@lingui/core"
+import { getLinguiI18n } from "~/lib/i18n/lingui"
 import {
   findControlNet3dModelName,
   findControlNetDisplay,
@@ -52,13 +54,20 @@ describe("findControlNetModelName", () => {
 
 describe("findControlNetDisplay", () => {
   test("3D のポーズ・奥行き", () => {
+    const i18n = getLinguiI18n("ja")
+    const toText = (label: MessageDescriptor | string | undefined) =>
+      label === undefined || typeof label === "string" ? label : i18n._(label)
     expect(
-      findControlNetDisplay("none", findControlNet3dModelName("pose", "SDXL"))
-        ?.label,
+      toText(
+        findControlNetDisplay("none", findControlNet3dModelName("pose", "SDXL"))
+          ?.label,
+      ),
     ).toBe("3D のポーズ")
     expect(
-      findControlNetDisplay("none", findControlNet3dModelName("depth", "SD1"))
-        ?.label,
+      toText(
+        findControlNetDisplay("none", findControlNet3dModelName("depth", "SD1"))
+          ?.label,
+      ),
     ).toBe("3D の奥行き")
   })
 

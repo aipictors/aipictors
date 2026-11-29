@@ -1,3 +1,6 @@
+import type { MessageDescriptor } from "@lingui/core"
+import { msg } from "@lingui/core/macro"
+
 /**
  * 画像生成のサンプラー・Schedule type・CFG の選択肢と、初心者向けの説明。
  * バックエンド（aipictors-system lib/generation-sampler.ts）と同じ一覧にしておく（違う値は既定に置き換えられる）
@@ -8,8 +11,7 @@ type GenerationSamplerOption = {
   /**
    * 選択肢の下に出すひとこと
    */
-  description: string
-  descriptionEn: string
+  description: MessageDescriptor
 }
 
 const DEFAULT_GENERATION_SAMPLER = "DPM++ 2M"
@@ -17,63 +19,51 @@ const DEFAULT_GENERATION_SAMPLER = "DPM++ 2M"
 export const GENERATION_SAMPLER_OPTIONS: GenerationSamplerOption[] = [
   {
     value: "DPM++ 2M",
-    description: "標準。速くてきれい。迷ったらこれ",
-    descriptionEn: "Default. Fast and clean. Pick this if unsure",
+    description: msg`標準。速くてきれい。迷ったらこれ`,
   },
   {
     value: "Euler a",
-    description: "やわらかい絵柄。同じ Seed でも毎回少し変わる",
-    descriptionEn: "Soft look. Varies a little even with the same seed",
+    description: msg`やわらかい絵柄。同じ Seed でも毎回少し変わる`,
   },
   {
     value: "DPM++ 2M SDE",
-    description: "描き込みが細かい。少しランダム",
-    descriptionEn: "Fine detail. Slightly random",
+    description: msg`描き込みが細かい。少しランダム`,
   },
   {
     value: "ER SDE",
-    description: "新しい描き方。Anima などのモデル向け",
-    descriptionEn: "Newer sampler. For models such as Anima",
+    description: msg`新しい描き方。Anima などのモデル向け`,
   },
   {
     value: "Euler",
-    description: "シンプルで安定。turbo・lightning 系のモデルにも",
-    descriptionEn: "Simple and stable. Also for turbo / lightning models",
+    description: msg`シンプルで安定。turbo・lightning 系のモデルにも`,
   },
   {
     value: "DPM++ SDE",
-    description: "細かいが少し時間がかかる",
-    descriptionEn: "Detailed but a little slower",
+    description: msg`細かいが少し時間がかかる`,
   },
   {
     value: "DPM++ 2S a",
-    description: "やわらかく細かい。少し時間がかかる",
-    descriptionEn: "Soft and detailed. A little slower",
+    description: msg`やわらかく細かい。少し時間がかかる`,
   },
   {
     value: "DDIM",
-    description: "昔からある描き方",
-    descriptionEn: "Classic sampler",
+    description: msg`昔からある描き方`,
   },
   {
     value: "Heun",
-    description: "ていねいだが時間がかかる",
-    descriptionEn: "Careful but slower",
+    description: msg`ていねいだが時間がかかる`,
   },
   {
     value: "LMS",
-    description: "昔からある描き方",
-    descriptionEn: "Classic sampler",
+    description: msg`昔からある描き方`,
   },
   {
     value: "DPM2",
-    description: "昔からある描き方",
-    descriptionEn: "Classic sampler",
+    description: msg`昔からある描き方`,
   },
   {
     value: "DPM2 a",
-    description: "昔からある描き方（ランダム寄り）",
-    descriptionEn: "Classic sampler (more random)",
+    description: msg`昔からある描き方（ランダム寄り）`,
   },
 ]
 
@@ -82,61 +72,45 @@ type GenerationSchedulerOption = {
    * null は「自動」（サンプラーごとの既定）
    */
   value: string | null
-  label: string
-  labelEn: string
-  description: string
-  descriptionEn: string
+  label: MessageDescriptor
+  description: MessageDescriptor
 }
 
 export const GENERATION_SCHEDULER_OPTIONS: GenerationSchedulerOption[] = [
   {
     value: null,
-    label: "自動（おすすめ）",
-    labelEn: "Automatic (recommended)",
-    description: "サンプラーに合うものを自動で選びます",
-    descriptionEn: "Picks the one that suits the sampler",
+    label: msg`自動（おすすめ）`,
+    description: msg`サンプラーに合うものを自動で選びます`,
   },
   {
     value: "Karras",
-    label: "Karras",
-    labelEn: "Karras",
-    description: "定番。仕上がりがなめらか",
-    descriptionEn: "The usual choice. Smooth finish",
+    label: msg`Karras`,
+    description: msg`定番。仕上がりがなめらか`,
   },
   {
     value: "Exponential",
-    label: "Exponential",
-    labelEn: "Exponential",
-    description: "SDE 系のサンプラーと相性がよい",
-    descriptionEn: "Works well with SDE samplers",
+    label: msg`Exponential`,
+    description: msg`SDE 系のサンプラーと相性がよい`,
   },
   {
     value: "SGM Uniform",
-    label: "SGM Uniform",
-    labelEn: "SGM Uniform",
-    description: "turbo・lightning 系のモデル向け",
-    descriptionEn: "For turbo / lightning models",
+    label: msg`SGM Uniform`,
+    description: msg`turbo・lightning 系のモデル向け`,
   },
   {
     value: "Simple",
-    label: "Simple",
-    labelEn: "Simple",
-    description: "ER SDE や新しいモデル向け",
-    descriptionEn: "For ER SDE and newer models",
+    label: msg`Simple`,
+    description: msg`ER SDE や新しいモデル向け`,
   },
   {
     value: "Normal",
-    label: "Normal",
-    labelEn: "Normal",
-    description: "基本の減らし方",
-    descriptionEn: "Basic schedule",
+    label: msg`Normal`,
+    description: msg`基本の減らし方`,
   },
   {
     value: "Beta",
-    label: "Beta",
-    labelEn: "Beta",
-    description: "メリハリのある仕上がり",
-    descriptionEn: "Crisper finish",
+    label: msg`Beta`,
+    description: msg`メリハリのある仕上がり`,
   },
 ]
 
@@ -193,10 +167,8 @@ export const LOW_GENERATION_SCALE = 4
 
 export type GenerationSettingsPreset = {
   id: string
-  label: string
-  labelEn: string
-  description: string
-  descriptionEn: string
+  label: MessageDescriptor
+  description: MessageDescriptor
   scale: number
   steps: number
   sampler: string
@@ -206,10 +178,8 @@ export type GenerationSettingsPreset = {
 export const GENERATION_SETTINGS_PRESETS: GenerationSettingsPreset[] = [
   {
     id: "standard",
-    label: "標準",
-    labelEn: "Standard",
-    description: "ふつうのモデルはこれで大丈夫です",
-    descriptionEn: "Fine for most models",
+    label: msg`標準`,
+    description: msg`ふつうのモデルはこれで大丈夫です`,
     scale: 7,
     steps: 20,
     sampler: DEFAULT_GENERATION_SAMPLER,
@@ -217,12 +187,8 @@ export const GENERATION_SETTINGS_PRESETS: GenerationSettingsPreset[] = [
   },
   {
     id: "turbo",
-    label: "turbo・lightning 用",
-    labelEn: "Turbo / lightning",
-    description:
-      "少ない回数で描く専用モデル（名前に turbo・lightning・DMD などが付くもの）向け",
-    descriptionEn:
-      "For few-step models (names with turbo, lightning, DMD, etc.)",
+    label: msg`turbo・lightning 用`,
+    description: msg`少ない回数で描く専用モデル（名前に turbo・lightning・DMD などが付くもの）向け`,
     scale: 1,
     steps: 8,
     sampler: "Euler",

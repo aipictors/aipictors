@@ -20,7 +20,6 @@ import {
   DialogTitle,
 } from "~/components/ui/dialog"
 import { AuthContext } from "~/contexts/auth-context"
-import { useTranslation } from "~/hooks/use-translation"
 import { Link, useNavigate } from "~/lib/app/locale-router"
 import { cn } from "~/lib/utils"
 import { useApplyGenerationEntryPrompt } from "~/routes/($lang).generation._index/hooks/use-generation-auto-submit"
@@ -107,8 +106,7 @@ const isSameFilter = (a: GenerationHomeFilter, b: GenerationHomeFilter) => {
  * - 作例を押すと、その作品の公開プロンプトが入力欄に入る
  */
 export function GenerationHomeView(props: Props) {
-  const t = useTranslation()
-  const { t: tl } = useLingui()
+  const { t: tl, i18n } = useLingui()
 
   const authContext = useContext(AuthContext)
 
@@ -275,7 +273,7 @@ export function GenerationHomeView(props: Props) {
     },
     ...GENERATION_HOME_TAGS.map((item) => ({
       filter: { kind: "tag" as const, tag: item.tag },
-      label: t(item.tag, item.enLabel),
+      label: i18n._(item.label),
     })),
   ]
 

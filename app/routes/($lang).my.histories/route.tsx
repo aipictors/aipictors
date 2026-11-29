@@ -1,3 +1,4 @@
+import { msg } from "@lingui/core/macro"
 import { useLingui } from "@lingui/react/macro"
 import { useQuery } from "@apollo/client/index"
 import type {
@@ -20,7 +21,6 @@ import { ResponsivePagination } from "~/components/responsive-pagination"
 import { Skeleton } from "~/components/ui/skeleton"
 import { META } from "~/config"
 import { AuthContext } from "~/contexts/auth-context"
-import { useTranslation } from "~/hooks/use-translation"
 import { cn } from "~/lib/utils"
 import { createMeta } from "~/utils/create-meta"
 import { toResizedImageUrl } from "~/utils/resized-image-url"
@@ -39,26 +39,22 @@ const PER_PAGE = 30
 
 const ACTION_TYPES = {
   CREATE: {
-    ja: "投稿",
-    en: "Posted",
+    label: msg({ message: `投稿`, context: "Posted" }),
     icon: PlusIcon,
     className: "bg-emerald-500/15 text-emerald-700 dark:text-emerald-300",
   },
   UPDATE: {
-    ja: "編集",
-    en: "Edited",
+    label: msg({ message: `編集`, context: "Edited" }),
     icon: PencilIcon,
     className: "bg-sky-500/15 text-sky-700 dark:text-sky-300",
   },
   DELETE: {
-    ja: "削除",
-    en: "Deleted",
+    label: msg({ message: `削除`, context: "Deleted" }),
     icon: Trash2Icon,
     className: "bg-rose-500/15 text-rose-700 dark:text-rose-300",
   },
   MODERATOR: {
-    ja: "運営の対応",
-    en: "Moderation",
+    label: msg`運営の対応`,
     icon: ShieldIcon,
     className: "bg-amber-500/15 text-amber-700 dark:text-amber-300",
   },
@@ -108,8 +104,7 @@ const toDetailText = (detail: string) => {
  * 操作履歴: 種類で絞り込み、日付ごとにまとめる（種類とページは URL に残す）
  */
 export default function MyHistories() {
-  const t = useTranslation()
-  const { t: tl } = useLingui()
+  const { t: tl, i18n } = useLingui()
   const authContext = useContext(AuthContext)
   const [searchParams, setSearchParams] = useSearchParams()
   const [openedId, setOpenedId] = useState<string | null>(null)
@@ -184,9 +179,7 @@ export default function MyHistories() {
                     : "bg-muted text-muted-foreground hover:text-foreground",
                 )}
               >
-                {type === null
-                  ? tl`すべて`
-                  : t(ACTION_TYPES[type].ja, ACTION_TYPES[type].en)}
+                {type === null ? tl`すべて` : i18n._(ACTION_TYPES[type].label)}
               </button>
             ),
           )}
@@ -267,7 +260,7 @@ export default function MyHistories() {
                               type.className,
                             )}
                           >
-                            {t(type.ja, type.en)}
+                            {i18n._(type.label)}
                           </span>
                           {history.ratingLabel && (
                             <span className="text-muted-foreground">

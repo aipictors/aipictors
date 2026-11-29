@@ -1,9 +1,10 @@
+import type { MessageDescriptor } from "@lingui/core"
+import { msg } from "@lingui/core/macro"
 import { useLingui } from "@lingui/react/macro"
 import { useLocation } from "@remix-run/react"
 import { SearchIcon } from "lucide-react"
 import { lazy, Suspense, useState } from "react"
 import { AppStatusPageShell } from "~/components/app/app-status-page-shell"
-import { useTranslation } from "~/hooks/use-translation"
 import { getPathLocale } from "~/utils/locale-path"
 import {
   BIRTHDAY_LINE,
@@ -17,15 +18,15 @@ const PictorRunOverlay = lazy(
   () => import("~/components/pictor-run/pictor-run-overlay"),
 )
 
-const POPULAR_TAGS: readonly (readonly [string, string])[] = [
-  ["女の子", "Girl"],
-  ["猫", "Cat"],
-  ["風景", "Scenery"],
-  ["ファンタジー", "Fantasy"],
-  ["制服", "Uniform"],
-  ["着物", "Kimono"],
-  ["メイド", "Maid"],
-  ["ドラゴン", "Dragon"],
+const POPULAR_TAGS: readonly { tag: string; label: MessageDescriptor }[] = [
+  { tag: "女の子", label: msg`女の子` },
+  { tag: "猫", label: msg`猫` },
+  { tag: "風景", label: msg`風景` },
+  { tag: "ファンタジー", label: msg`ファンタジー` },
+  { tag: "制服", label: msg`制服` },
+  { tag: "着物", label: msg`着物` },
+  { tag: "メイド", label: msg`メイド` },
+  { tag: "ドラゴン", label: msg`ドラゴン` },
 ]
 
 type Props = Readonly<{
@@ -37,8 +38,7 @@ type Props = Readonly<{
  * 404 ページ（迷子になったぴくたーちゃんが検索や人気の場所へ案内する）
  */
 export function AppNotFoundPage(props: Props): React.ReactNode {
-  const t = useTranslation()
-  const { t: tl } = useLingui()
+  const { t: tl, i18n } = useLingui()
   const { pathname } = useLocation()
   const prefix = getPathLocale(pathname) === "en" ? "/en" : ""
 
@@ -105,7 +105,7 @@ export function AppNotFoundPage(props: Props): React.ReactNode {
             aria-live="polite"
             suppressHydrationWarning
           >
-            {t(line[0], line[1])}
+            {i18n._(line)}
           </p>
         </div>
       </div>
@@ -157,13 +157,13 @@ export function AppNotFoundPage(props: Props): React.ReactNode {
           {tl`人気のタグ`}
         </h2>
         <ul className="flex flex-wrap justify-center gap-1.5">
-          {POPULAR_TAGS.map(([tag, enTag]) => (
+          {POPULAR_TAGS.map(({ tag, label }) => (
             <li key={tag}>
               <a
                 href={`${prefix}/tags/${encodeURIComponent(tag)}`}
                 className="inline-flex min-h-9 items-center rounded-full bg-muted px-3 text-sm transition-colors hover:bg-accent"
               >
-                {`#${t(tag, enTag)}`}
+                {`#${i18n._(label)}`}
               </a>
             </li>
           ))}

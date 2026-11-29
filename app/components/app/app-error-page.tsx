@@ -2,7 +2,6 @@ import { useLingui } from "@lingui/react/macro"
 import { useLocation } from "@remix-run/react"
 import { useEffect, useState } from "react"
 import { AppStatusPageShell } from "~/components/app/app-status-page-shell"
-import { useTranslation } from "~/hooks/use-translation"
 import { getPathLocale } from "~/utils/locale-path"
 import { ERROR_LINES, getDailyLineIndex } from "~/utils/pictor-chan-lines"
 
@@ -35,8 +34,7 @@ type Props = Readonly<{
  * エラーの詳細は画面に出さず、コンソールにだけ残す
  */
 export function AppErrorPage(props: Props): React.ReactNode {
-  const t = useTranslation()
-  const { t: tl } = useLingui()
+  const { t: tl, i18n } = useLingui()
   const { pathname } = useLocation()
   const prefix = getPathLocale(pathname) === "en" ? "/en" : ""
 
@@ -116,7 +114,7 @@ export function AppErrorPage(props: Props): React.ReactNode {
           className="max-w-md rounded-2xl bg-muted px-4 py-3 text-left text-sm leading-relaxed"
           suppressHydrationWarning
         >
-          {t(line[0], line[1])}
+          {i18n._(line)}
         </p>
       </div>
       <div className="flex flex-wrap items-center justify-center gap-2">

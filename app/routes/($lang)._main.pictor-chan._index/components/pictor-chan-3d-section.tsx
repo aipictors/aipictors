@@ -1,6 +1,5 @@
 import { useLingui } from "@lingui/react/macro"
 import { BoxIcon, DownloadIcon } from "lucide-react"
-import { useTranslation } from "~/hooks/use-translation"
 import { Link } from "~/lib/app/locale-router"
 import {
   PICTOR_CHAN_3D_FILES,
@@ -12,8 +11,7 @@ import { PICTOR_CHAN_CREDIT } from "~/lib/pictor-chan/pictor-chan-license"
  * ぴくたーちゃんの 3D モデルの配布（ページの主役ではないので、素材のひとつとして小さく見せる）
  */
 export function PictorChan3dSection(): React.ReactNode {
-  const t = useTranslation()
-  const { t: tl } = useLingui()
+  const { t: tl, i18n } = useLingui()
 
   return (
     <div className="rounded-3xl border bg-card p-6 md:p-8">
@@ -39,8 +37,8 @@ export function PictorChan3dSection(): React.ReactNode {
             {tl`ぴくたーちゃんの 3D モデルも用意しています。個人・法人、商用を問わず使えます。`}
           </p>
           <ul className="list-disc space-y-1 pl-5 text-muted-foreground text-xs leading-relaxed">
-            {PICTOR_CHAN_3D_FILES.features.map(([ja, en]) => (
-              <li key={ja}>{t(ja, en)}</li>
+            {PICTOR_CHAN_3D_FILES.features.map((feature) => (
+              <li key={feature.id}>{i18n._(feature)}</li>
             ))}
           </ul>
           <ul className="flex flex-wrap gap-2">
@@ -49,11 +47,11 @@ export function PictorChan3dSection(): React.ReactNode {
                 <a
                   href={file.url}
                   download
-                  title={t(file.note[0], file.note[1])}
+                  title={i18n._(file.note)}
                   className="flex h-9 items-center gap-1.5 rounded-full border px-4 font-bold text-xs transition-colors hover:bg-muted/60"
                 >
                   <DownloadIcon aria-hidden="true" className="size-3.5" />
-                  {t(file.name[0], file.name[1])}
+                  {i18n._(file.name)}
                   <span className="font-normal text-muted-foreground">
                     {file.size}
                   </span>

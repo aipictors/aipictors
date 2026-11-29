@@ -1,3 +1,6 @@
+import type { MessageDescriptor } from "@lingui/core"
+import { msg } from "@lingui/core/macro"
+
 /**
  * 生成のトップに並べる作例の絞り込み
  * - 全年齢・センシティブではない・Aipictors で生成した作品で、プロンプトを公開しているものだけ
@@ -12,16 +15,19 @@ export type GenerationHomeFilter =
 /**
  * 並べるタグ（全年齢・プロンプト公開の生成作品がある程度あるもの）
  */
-export const GENERATION_HOME_TAGS: { tag: string; enLabel: string }[] = [
-  { tag: "女の子", enLabel: "Girls" },
-  { tag: "ファンタジー", enLabel: "Fantasy" },
-  { tag: "制服", enLabel: "Uniform" },
-  { tag: "メイド", enLabel: "Maid" },
-  { tag: "夜景", enLabel: "Night view" },
-  { tag: "猫", enLabel: "Cats" },
-  { tag: "和服", enLabel: "Kimono" },
-  { tag: "ロボット", enLabel: "Robots" },
-  { tag: "ちびキャラ", enLabel: "Chibi" },
+export const GENERATION_HOME_TAGS: {
+  tag: string
+  label: MessageDescriptor
+}[] = [
+  { tag: "女の子", label: msg({ message: `女の子`, context: "Girls" }) },
+  { tag: "ファンタジー", label: msg`ファンタジー` },
+  { tag: "制服", label: msg`制服` },
+  { tag: "メイド", label: msg`メイド` },
+  { tag: "夜景", label: msg`夜景` },
+  { tag: "猫", label: msg({ message: `猫`, context: "Cats" }) },
+  { tag: "和服", label: msg`和服` },
+  { tag: "ロボット", label: msg({ message: `ロボット`, context: "Robots" }) },
+  { tag: "ちびキャラ", label: msg`ちびキャラ` },
 ]
 
 export const GENERATION_HOME_PAGE_SIZE = 40

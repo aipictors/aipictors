@@ -1,11 +1,11 @@
+import type { MessageDescriptor } from "@lingui/core"
 import { useLingui } from "@lingui/react/macro"
 import { useState } from "react"
-import { useTranslation } from "~/hooks/use-translation"
 import { cn } from "~/lib/utils"
 
 type Props = {
-  /** [日本語, English] のセリフ */
-  lines: readonly (readonly [string, string])[]
+  /** セリフ */
+  lines: readonly MessageDescriptor[]
   /** 最初に出すセリフを決める数（サーバーとブラウザで同じになるように loader から渡す） */
   seed?: number
   className?: string
@@ -18,8 +18,7 @@ const PICTOR_CHAN_ICON_URL = "https://assets.aipictors.com/pictorchanicon.webp"
  * 高さは 1〜2 行分で、スマホでも一覧を押し下げすぎない
  */
 export function PictorChanHint(props: Props) {
-  const t = useTranslation()
-  const { t: tl } = useLingui()
+  const { t: tl, i18n } = useLingui()
   const [count, setCount] = useState(0)
 
   const line = props.lines[((props.seed ?? 0) + count) % props.lines.length]
@@ -49,7 +48,7 @@ export function PictorChanHint(props: Props) {
         aria-live="polite"
         className="relative min-w-0 rounded-2xl rounded-tl-sm bg-muted px-3 py-1.5 text-muted-foreground text-xs leading-relaxed md:text-sm"
       >
-        {t(line[0], line[1])}
+        {i18n._(line)}
       </p>
     </div>
   )

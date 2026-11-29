@@ -821,7 +821,7 @@ function AchievementDetailDialog(props: {
                 tier.chipClassName,
               )}
             >
-              {t(tier.ja, tier.en)}
+              {i18n._(tier.label)}
             </span>
             <DialogTitle className="text-xl">
               {t(item.name, item.enName)}

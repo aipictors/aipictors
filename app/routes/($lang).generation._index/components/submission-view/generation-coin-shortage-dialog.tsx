@@ -1,3 +1,4 @@
+import { msg } from "@lingui/core/macro"
 import { useLingui } from "@lingui/react/macro"
 import { Check, Clock, Loader2, Sparkles } from "lucide-react"
 import { useEffect, useState } from "react"
@@ -13,7 +14,8 @@ import {
 } from "~/components/ui/dialog"
 import { TRIAL_DAYS, useLiteOffer } from "~/hooks/use-lite-offer"
 import { usePassCheckout } from "~/hooks/use-pass-checkout"
-import { useTranslation } from "~/hooks/use-translation"
+import { useLocale } from "~/hooks/use-locale"
+import { DEFAULT_LOCALE } from "~/lib/i18n/locales"
 import { Link } from "~/lib/app/locale-router"
 import { COIN_CAMPAIGN, isCoinCampaignActive } from "~/lib/premium-coins"
 import { cn } from "~/lib/utils"
@@ -42,21 +44,21 @@ type Props = {
 const PLANS = [
   {
     type: "LITE",
-    name: ["ライト", "Lite"],
+    name: msg({ message: `ライト`, context: "Lite" }),
     price: "¥480",
     firstMonth: "¥240",
     perDay: 50,
   },
   {
     type: "STANDARD",
-    name: ["スタンダード", "Standard"],
+    name: msg`スタンダード`,
     price: "¥1,980",
     firstMonth: "¥990",
     perDay: 100,
   },
   {
     type: "PREMIUM",
-    name: ["プレミアム", "Premium"],
+    name: msg`プレミアム`,
     price: "¥3,980",
     firstMonth: "¥1,990",
     perDay: 200,
@@ -92,8 +94,12 @@ const toNextGrantText = () => {
  * 無料の上限まで使う人は毎日数十人いて、いちばん課金につながりやすい場面なので、ここで選択肢を出す
  */
 export function GenerationCoinShortageDialog(props: Props) {
-  const t = useTranslation()
-  const { t: tl } = useLingui()
+  const { t: tl, i18n } = useLingui()
+  const locale = useLocale()
+  /** 英語などで添えるドルの目安（日本語では出さない） */
+  const usd = locale === DEFAULT_LOCALE ? "" : toApproxUsdText(480)
+  const coinUsd = locale === DEFAULT_LOCALE ? "" : toApproxUsdText(80)
+  const litePrice = LITE.price
 
   const [isCoinDialogOpen, setIsCoinDialogOpen] = useState(false)
 
@@ -251,16 +257,10 @@ export function GenerationCoinShortageDialog(props: Props) {
                   )}
                   <span className="text-foreground/80 text-xs">
                     {isTrial
-                      ? t(
-                          `その後 ${LITE.price}/月（税込）`,
-                          `then ${LITE.price}/mo (${toApproxUsdText(480)})`,
-                        )
+                      ? tl`その後 ${litePrice}/月（税込）${usd}`
                       : isHalf
-                        ? t(
-                            `2か月目から${LITE.price}/月（税込）`,
-                            `then ${LITE.price}/mo (${toApproxUsdText(480)})`,
-                          )
-                        : t("/月（税込）", `/mo (${toApproxUsdText(480)})`)}
+                        ? tl`2か月目から${litePrice}/月（税込）${usd}`
+                        : tl`/月（税込）${usd}`}
                   </span>
                 </p>
                 <ul className="mt-3 grid grid-cols-2 gap-x-3 gap-y-1.5 text-xs">
@@ -340,7 +340,7 @@ export function GenerationCoinShortageDialog(props: Props) {
                       className="flex h-full flex-col items-start rounded-xl border bg-card p-3 text-left transition-colors hover:border-violet-500/60 hover:bg-muted/60 disabled:opacity-60 motion-reduce:transition-none"
                     >
                       <span className="flex w-full items-center justify-between gap-1 font-bold text-sm">
-                        {t(plan.name[0], plan.name[1])}
+                        {i18n._(plan.name)}
                         {checkout.isLoadingFor(plan.type) && (
                           <Loader2 className="size-3.5 animate-spin" />
                         )}
@@ -396,10 +396,7 @@ export function GenerationCoinShortageDialog(props: Props) {
               >
                 {isCoinCampaignActive()
                   ? tl`コインだけ買う（80円〜・いま${Math.round(COIN_CAMPAIGN.rate * 100)}%増量）`
-                  : t(
-                      "コインだけ買う（100コイン80円〜）",
-                      `Just buy coins (from ¥80, ${toApproxUsdText(80)})`,
-                    )}
+                  : tl`コインだけ買う（100コイン80円〜）${coinUsd}`}
               </button>
             </div>
             <p className="flex items-center justify-center gap-1 text-muted-foreground text-xs">

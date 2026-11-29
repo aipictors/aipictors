@@ -1,3 +1,5 @@
+import type { MessageDescriptor } from "@lingui/core"
+import { msg } from "@lingui/core/macro"
 import { useLingui } from "@lingui/react/macro"
 import { useLocation } from "@remix-run/react"
 import {
@@ -17,7 +19,6 @@ import {
 } from "lucide-react"
 import { useContext } from "react"
 import { AuthContext } from "~/contexts/auth-context"
-import { useTranslation } from "~/hooks/use-translation"
 import { Link } from "~/lib/app/locale-router"
 import { cn } from "~/lib/utils"
 
@@ -27,46 +28,61 @@ type Props = Readonly<{
 
 type NavItem = {
   to: string
-  ja: string
-  en: string
+  label: MessageDescriptor
   icon: React.ComponentType<{ className?: string }>
 }
 
 const NAV_ITEMS: NavItem[] = [
-  { to: "/my", ja: "ホーム", en: "Home", icon: HomeIcon },
+  { to: "/my", label: msg`ホーム`, icon: HomeIcon },
   // 運営からのお知らせは見落とすと困るので、横スクロールしなくても見える前のほうに置く
   {
     to: "/my/reports",
-    ja: "運営からのお知らせ",
-    en: "Notices",
+    label: msg({ message: `運営からのお知らせ`, context: "Notices" }),
     icon: BellIcon,
   },
-  { to: "/my/posts", ja: "作品", en: "Posts", icon: ImageIcon },
-  { to: "/my/albums", ja: "シリーズ", en: "Albums", icon: LibraryIcon },
-  { to: "/my/folders", ja: "コレクション", en: "Folders", icon: FolderIcon },
+  {
+    to: "/my/posts",
+    label: msg({ message: `作品`, context: "Posts" }),
+    icon: ImageIcon,
+  },
+  {
+    to: "/my/albums",
+    label: msg({ message: `シリーズ`, context: "Albums" }),
+    icon: LibraryIcon,
+  },
+  {
+    to: "/my/folders",
+    label: msg({ message: `コレクション`, context: "Folders" }),
+    icon: FolderIcon,
+  },
   {
     to: "/my/bookmarks",
-    ja: "ブックマーク",
-    en: "Bookmarks",
+    label: msg`ブックマーク`,
     icon: BookmarkIcon,
   },
-  { to: "/my/likes", ja: "いいね", en: "Likes", icon: HeartIcon },
+  {
+    to: "/my/likes",
+    label: msg({ message: `いいね`, context: "Likes" }),
+    icon: HeartIcon,
+  },
   {
     to: "/requests/manage",
-    ja: "リクエスト",
-    en: "Requests",
+    label: msg`リクエスト`,
     icon: HandCoinsIcon,
   },
   {
     to: "/settings/creator-rewards",
-    ja: "収益の受け取り",
-    en: "Rewards payout",
+    label: msg`収益の受け取り`,
     icon: BanknoteIcon,
   },
-  { to: "/my/recommended", ja: "推薦", en: "Recommended", icon: ThumbsUpIcon },
-  { to: "/my/views", ja: "閲覧履歴", en: "Views", icon: EyeIcon },
-  { to: "/my/events", ja: "イベント", en: "Events", icon: CalendarDaysIcon },
-  { to: "/my/histories", ja: "操作履歴", en: "History", icon: HistoryIcon },
+  {
+    to: "/my/recommended",
+    label: msg({ message: `推薦`, context: "Recommended" }),
+    icon: ThumbsUpIcon,
+  },
+  { to: "/my/views", label: msg`閲覧履歴`, icon: EyeIcon },
+  { to: "/my/events", label: msg`イベント`, icon: CalendarDaysIcon },
+  { to: "/my/histories", label: msg`操作履歴`, icon: HistoryIcon },
 ]
 
 /**
@@ -85,8 +101,7 @@ const isActive = (pathname: string, to: string) => {
 export function MyContents(props: Props) {
   const authContext = useContext(AuthContext)
   const location = useLocation()
-  const t = useTranslation()
-  const { t: tl } = useLingui()
+  const { t: tl, i18n } = useLingui()
 
   if (
     authContext.isLoading ||
@@ -120,7 +135,7 @@ export function MyContents(props: Props) {
                   )}
                 >
                   <Icon className="size-4" />
-                  {t(item.ja, item.en)}
+                  {i18n._(item.label)}
                 </Link>
               </li>
             )

@@ -1,3 +1,5 @@
+import type { MessageDescriptor } from "@lingui/core"
+import { msg } from "@lingui/core/macro"
 import { useLingui } from "@lingui/react/macro"
 import { Form, useLocation } from "@remix-run/react"
 import { Link } from "~/lib/app/locale-router"
@@ -22,15 +24,16 @@ import {
 import { WorksIndexSortTabs } from "~/components/works-index/works-index-sort-tabs"
 import { config as siteConfig } from "~/config"
 import { useTranslation } from "~/hooks/use-translation"
+import { DEFAULT_LOCALE } from "~/lib/i18n/locales"
 import { getPathLocale } from "~/utils/locale-path"
 
 type Props = {
   data: ReadingWorksData
 }
 
-const SORT_LABELS: Record<ReadingSort, readonly [string, string]> = {
-  new: ["新着順", "Latest"],
-  popular: ["人気順", "Most liked"],
+const SORT_LABELS: Record<ReadingSort, MessageDescriptor> = {
+  new: msg({ message: `新着順`, context: "Latest" }),
+  popular: msg({ message: `人気順`, context: "Most liked" }),
 }
 
 /**
@@ -39,7 +42,7 @@ const SORT_LABELS: Record<ReadingSort, readonly [string, string]> = {
  */
 export function ReadingWorksPage(props: Props) {
   const t = useTranslation()
-  const { t: tl } = useLingui()
+  const { t: tl, i18n } = useLingui()
   const location = useLocation()
   const { data } = props
   const reading = READING_CONFIGS[data.kind]
@@ -49,12 +52,19 @@ export function ReadingWorksPage(props: Props) {
   /** 一覧・作品・作者のページ。R18 の一覧では /r のページへつなぐ（全年齢へ移らない） */
   const toPath = (path: string) =>
     `${localePrefix}${data.isSensitive ? "/r" : ""}${path}`
-  const text = (value: readonly [string, string]) => t(value[0], value[1])
+  const text = (value: MessageDescriptor) => i18n._(value)
   const h1 = data.isSensitive ? reading.sensitive.h1 : reading.h1
   const lead = data.isSensitive ? reading.sensitive.lead : reading.lead
   const description = data.isSensitive
     ? reading.sensitive.description
     : reading.description
+
+  const query = data.q
+  const name = text(reading.name)
+  const countText =
+    i18n.locale === DEFAULT_LOCALE
+      ? data.count.toLocaleString()
+      : String(data.count)
 
   const sortParam = data.sort === reading.defaultSort ? null : data.sort
   const toHref = (page: number) =>
@@ -181,14 +191,9 @@ export function ReadingWorksPage(props: Props) {
       </div>
 
       <h2 className="flex flex-wrap items-baseline gap-x-2 font-bold text-base md:text-lg">
-        {data.q === ""
-          ? t(
-              `すべての${reading.name[0]}`,
-              `All ${reading.name[1].toLowerCase()}`,
-            )
-          : t(`「${data.q}」の${reading.name[0]}`, `Results for "${data.q}"`)}
+        {data.q === "" ? text(reading.allTitle) : tl`「${query}」の${name}`}
         <span className="font-normal text-muted-foreground text-xs">
-          {t(`${data.count.toLocaleString()}作品`, `${data.count} works`)}
+          {tl`${countText}作品`}
         </span>
         {data.q !== "" && (
           <Link

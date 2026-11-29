@@ -5,7 +5,6 @@ import {
   PopoverContent,
   PopoverTrigger,
 } from "~/components/ui/popover"
-import { useTranslation } from "~/hooks/use-translation"
 import { cn } from "~/lib/utils"
 
 type ServerStatus = {
@@ -52,7 +51,6 @@ const dotClassNames: Record<Level, string> = {
  * 生成サーバーの稼働状況・混み具合（タップで詳しく）
  */
 export function GenerationServerStatusBadge(props: { className?: string }) {
-  const t = useTranslation()
   const { t: tl } = useLingui()
 
   const [status, setStatus] = useState<ServerStatus | null>(lastStatus)
@@ -89,6 +87,7 @@ export function GenerationServerStatusBadge(props: { className?: string }) {
   if (status === null) return null
 
   const level = toLevel(status)
+  const { working, total, normalWaiting, priorityWaiting } = status
 
   const label = {
     stopped: tl`生成停止中`,
@@ -125,26 +124,17 @@ export function GenerationServerStatusBadge(props: { className?: string }) {
         <p className="font-semibold">{tl`生成サーバーの状況`}</p>
         <dl className="grid grid-cols-[auto_1fr] gap-x-3 gap-y-1">
           <dt className="text-muted-foreground">{tl`稼働中のサーバー`}</dt>
-          <dd>
-            {status.working} / {status.total}
-            {t("台", "")}
-          </dd>
+          <dd>{tl`${working} / ${total}台`}</dd>
           {status.normalWaiting !== null && (
             <>
               <dt className="text-muted-foreground">{tl`順番待ち（通常）`}</dt>
-              <dd>
-                {status.normalWaiting}
-                {t("件", "")}
-              </dd>
+              <dd>{tl`${normalWaiting}件`}</dd>
             </>
           )}
           {status.priorityWaiting !== null && (
             <>
               <dt className="text-muted-foreground">{tl`順番待ち（優先）`}</dt>
-              <dd>
-                {status.priorityWaiting}
-                {t("件", "")}
-              </dd>
+              <dd>{tl`${priorityWaiting}件`}</dd>
             </>
           )}
         </dl>

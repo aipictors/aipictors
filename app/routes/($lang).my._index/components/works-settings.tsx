@@ -1,3 +1,5 @@
+import type { MessageDescriptor } from "@lingui/core"
+import { msg } from "@lingui/core/macro"
 import { useLingui } from "@lingui/react/macro"
 import { SearchIcon, XIcon } from "lucide-react"
 import { useEffect, useState } from "react"
@@ -10,7 +12,6 @@ import {
   SelectTrigger,
   SelectValue,
 } from "~/components/ui/select"
-import { useTranslation } from "~/hooks/use-translation"
 import type { IntrospectionEnum } from "~/lib/introspection-enum"
 import { cn } from "~/lib/utils"
 import type { SortType } from "~/types/sort-type"
@@ -37,69 +38,63 @@ type Props = {
 const SORT_OPTIONS: {
   orderBy: IntrospectionEnum<"WorkOrderBy">
   sort: SortType
-  ja: string
-  en: string
+  label: MessageDescriptor
 }[] = [
-  { orderBy: "DATE_CREATED", sort: "DESC", ja: "新しい順", en: "Newest" },
-  { orderBy: "DATE_CREATED", sort: "ASC", ja: "古い順", en: "Oldest" },
+  { orderBy: "DATE_CREATED", sort: "DESC", label: msg`新しい順` },
+  { orderBy: "DATE_CREATED", sort: "ASC", label: msg`古い順` },
   {
     orderBy: "LIKES_COUNT",
     sort: "DESC",
-    ja: "いいねが多い順",
-    en: "Most likes",
+    label: msg`いいねが多い順`,
   },
   {
     orderBy: "LIKES_COUNT",
     sort: "ASC",
-    ja: "いいねが少ない順",
-    en: "Fewest likes",
+    label: msg`いいねが少ない順`,
   },
   {
     orderBy: "BOOKMARKS_COUNT",
     sort: "DESC",
-    ja: "ブックマークが多い順",
-    en: "Most bookmarks",
+    label: msg`ブックマークが多い順`,
   },
   {
     orderBy: "BOOKMARKS_COUNT",
     sort: "ASC",
-    ja: "ブックマークが少ない順",
-    en: "Fewest bookmarks",
+    label: msg`ブックマークが少ない順`,
   },
   {
     orderBy: "COMMENTS_COUNT",
     sort: "DESC",
-    ja: "コメントが多い順",
-    en: "Most comments",
+    label: msg`コメントが多い順`,
   },
   {
     orderBy: "COMMENTS_COUNT",
     sort: "ASC",
-    ja: "コメントが少ない順",
-    en: "Fewest comments",
+    label: msg`コメントが少ない順`,
   },
   {
     orderBy: "VIEWS_COUNT",
     sort: "DESC",
-    ja: "閲覧が多い順",
-    en: "Most views",
+    label: msg`閲覧が多い順`,
   },
   {
     orderBy: "VIEWS_COUNT",
     sort: "ASC",
-    ja: "閲覧が少ない順",
-    en: "Fewest views",
+    label: msg`閲覧が少ない順`,
   },
-  { orderBy: "NAME", sort: "ASC", ja: "タイトル順", en: "Title A-Z" },
-  { orderBy: "NAME", sort: "DESC", ja: "タイトル逆順", en: "Title Z-A" },
+  {
+    orderBy: "NAME",
+    sort: "ASC",
+    label: msg({ message: `タイトル順`, context: "Title A-Z" }),
+  },
+  { orderBy: "NAME", sort: "DESC", label: msg`タイトル逆順` },
 ]
 
 /**
  * 作品一覧の検索と絞り込み
  */
 export function WorksSetting(props: Props) {
-  const t = useTranslation()
-  const { t: tl } = useLingui()
+  const { t: tl, i18n } = useLingui()
   const [searchText, setSearchText] = useState(props.search)
 
   useEffect(() => {
@@ -219,7 +214,7 @@ export function WorksSetting(props: Props) {
                 key={`${option.orderBy}:${option.sort}`}
                 value={`${option.orderBy}:${option.sort}`}
               >
-                {t(option.ja, option.en)}
+                {i18n._(option.label)}
               </SelectItem>
             ))}
           </SelectContent>

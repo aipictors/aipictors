@@ -1,3 +1,4 @@
+import { msg } from "@lingui/core/macro"
 import { generationPixelsPerCoinUnit } from "~/routes/($lang).generation._index/types/generation-size"
 import { findDitModelLabel } from "~/routes/($lang).generation._index/utils/dit-models"
 
@@ -70,10 +71,7 @@ export const toGenerationCoinBalance = (
     : summary.totalBalance
 }
 
-export const PREMIUM_COIN_GENERATION_DISABLED_SHORTAGE_MESSAGE = [
-  "フリーコインが足りません（設定でプレミアムコインを生成に使わないようにしています）。設定 > コイン で変えられます。",
-  "Not enough free coins (premium coins are turned off for generation in your settings). You can change this in Settings > Coins.",
-] as const
+export const PREMIUM_COIN_GENERATION_DISABLED_SHORTAGE_MESSAGE = msg`フリーコインが足りません（設定でプレミアムコインを生成に使わないようにしています）。設定 > コイン で変えられます。`
 
 /**
  * 大きいサイズの倍率（1.6 メガピクセルごとに 1 倍。サーバーの getImageGenerationSizeMultiplier と同じ）

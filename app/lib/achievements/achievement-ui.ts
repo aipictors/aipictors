@@ -6,8 +6,7 @@ import { msg } from "@lingui/core/macro"
  */
 
 type AchievementTierInfo = {
-  ja: string
-  en: string
+  label: MessageDescriptor
   /** 文字色（Tailwind） */
   textClassName: string
   /** チップの背景（Tailwind） */
@@ -18,48 +17,42 @@ type AchievementTierInfo = {
 
 export const ACHIEVEMENT_TIERS: Record<number, AchievementTierInfo> = {
   1: {
-    ja: "ブロンズ",
-    en: "Bronze",
+    label: msg`ブロンズ`,
     textClassName: "text-amber-700 dark:text-amber-500",
     chipClassName:
       "bg-gradient-to-r from-amber-700 to-orange-400 text-white shadow-amber-900/30",
     glow: "#e2a26b",
   },
   2: {
-    ja: "シルバー",
-    en: "Silver",
+    label: msg`シルバー`,
     textClassName: "text-slate-500 dark:text-slate-300",
     chipClassName:
       "bg-gradient-to-r from-slate-500 to-slate-300 text-white shadow-slate-900/30",
     glow: "#dbe3ea",
   },
   3: {
-    ja: "ゴールド",
-    en: "Gold",
+    label: msg`ゴールド`,
     textClassName: "text-yellow-600 dark:text-yellow-400",
     chipClassName:
       "bg-gradient-to-r from-yellow-600 to-amber-300 text-yellow-950 shadow-yellow-900/30",
     glow: "#ffd34d",
   },
   4: {
-    ja: "プラチナ",
-    en: "Platinum",
+    label: msg`プラチナ`,
     textClassName: "text-sky-700 dark:text-sky-200",
     chipClassName:
       "bg-gradient-to-r from-slate-400 via-sky-100 to-slate-400 text-slate-800 shadow-sky-900/30",
     glow: "#c9ecff",
   },
   5: {
-    ja: "ダイヤモンド",
-    en: "Diamond",
+    label: msg`ダイヤモンド`,
     textClassName: "text-cyan-600 dark:text-cyan-300",
     chipClassName:
       "bg-gradient-to-r from-blue-600 via-cyan-300 to-blue-600 text-white shadow-cyan-900/30",
     glow: "#7fe7ff",
   },
   6: {
-    ja: "レジェンド",
-    en: "Legend",
+    label: msg`レジェンド`,
     textClassName:
       "bg-gradient-to-r from-pink-500 via-yellow-400 to-sky-400 bg-clip-text text-transparent",
     chipClassName:
@@ -67,8 +60,7 @@ export const ACHIEVEMENT_TIERS: Record<number, AchievementTierInfo> = {
     glow: "#ffd166",
   },
   7: {
-    ja: "神話",
-    en: "Mythic",
+    label: msg`神話`,
     textClassName:
       "bg-gradient-to-r from-violet-500 via-fuchsia-400 to-cyan-400 bg-clip-text text-transparent",
     chipClassName:

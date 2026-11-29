@@ -1,3 +1,4 @@
+import { msg } from "@lingui/core/macro"
 import { useLingui } from "@lingui/react/macro"
 import { useMutation, useQuery } from "@apollo/client/index"
 import type {
@@ -49,7 +50,6 @@ import { Input } from "~/components/ui/input"
 import { Skeleton } from "~/components/ui/skeleton"
 import { META } from "~/config"
 import { AuthContext } from "~/contexts/auth-context"
-import { useTranslation } from "~/hooks/use-translation"
 import { cn } from "~/lib/utils"
 import { createMeta } from "~/utils/create-meta"
 
@@ -112,28 +112,23 @@ const toPhase = (event: MyEvent) => {
 
 const PHASES = {
   ONGOING: {
-    ja: "開催中",
-    en: "Ongoing",
+    label: msg`開催中`,
     className: "bg-emerald-500/15 text-emerald-700 dark:text-emerald-300",
   },
   UPCOMING: {
-    ja: "開催予定",
-    en: "Upcoming",
+    label: msg`開催予定`,
     className: "bg-sky-500/15 text-sky-700 dark:text-sky-300",
   },
   ENDED: {
-    ja: "終了",
-    en: "Ended",
+    label: msg`終了`,
     className: "bg-muted text-muted-foreground",
   },
   DRAFT: {
-    ja: "下書き",
-    en: "Draft",
+    label: msg`下書き`,
     className: "bg-amber-500/15 text-amber-700 dark:text-amber-300",
   },
   PRIVATE: {
-    ja: "非公開",
-    en: "Private",
+    label: msg`非公開`,
     className: "bg-muted text-muted-foreground",
   },
 } as const
@@ -149,20 +144,16 @@ type PendingAction = {
   event: MyEvent
   visibilityType: VisibilityType
   forceEnd: boolean
-  titleJa: string
-  titleEn: string
-  descriptionJa: string
-  descriptionEn: string
-  labelJa: string
-  labelEn: string
+  title: string
+  description: string
+  label: string
 }
 
 /**
  * 自分が作ったイベント: 状態で絞り込み、タイトルで検索。公開状態を変える操作は確認してから行う
  */
 export default function MyEventsRoute() {
-  const t = useTranslation()
-  const { t: tl } = useLingui()
+  const { t: tl, i18n } = useLingui()
   const authContext = useContext(AuthContext)
   const [searchParams, setSearchParams] = useSearchParams()
   const [search, setSearch] = useState("")
@@ -288,7 +279,7 @@ export default function MyEventsRoute() {
                 : "bg-muted text-muted-foreground hover:text-foreground",
             )}
           >
-            {item === null ? tl`すべて` : t(PHASES[item].ja, PHASES[item].en)}
+            {item === null ? tl`すべて` : i18n._(PHASES[item].label)}
             <span className="text-xs tabular-nums opacity-70">
               {item === null ? (events?.length ?? 0) : countOf(item)}
             </span>
@@ -348,7 +339,7 @@ export default function MyEventsRoute() {
                         PHASES[current].className,
                       )}
                     >
-                      {t(PHASES[current].ja, PHASES[current].en)}
+                      {i18n._(PHASES[current].label)}
                     </span>
                     <Link
                       to={`/events/${event.slug}`}
@@ -388,14 +379,9 @@ export default function MyEventsRoute() {
                               event,
                               visibilityType: "PUBLIC",
                               forceEnd: false,
-                              titleJa: "イベントを公開しますか？",
-                              titleEn: "Publish this event?",
-                              descriptionJa:
-                                "イベント一覧に表示され、誰でも見られるようになります。",
-                              descriptionEn:
-                                "It appears in the event list and anyone can see it.",
-                              labelJa: "公開する",
-                              labelEn: "Publish",
+                              title: tl`イベントを公開しますか？`,
+                              description: tl`イベント一覧に表示され、誰でも見られるようになります。`,
+                              label: tl`公開する`,
                             })
                           }
                         >
@@ -410,14 +396,9 @@ export default function MyEventsRoute() {
                               event,
                               visibilityType: "DRAFT",
                               forceEnd: false,
-                              titleJa: "下書きに戻しますか？",
-                              titleEn: "Move back to draft?",
-                              descriptionJa:
-                                "イベント一覧から消え、ほかの人は見られなくなります。",
-                              descriptionEn:
-                                "It leaves the event list and others can no longer see it.",
-                              labelJa: "下書きに戻す",
-                              labelEn: "Move to draft",
+                              title: tl`下書きに戻しますか？`,
+                              description: tl`イベント一覧から消え、ほかの人は見られなくなります。`,
+                              label: tl`下書きに戻す`,
                             })
                           }
                         >
@@ -432,14 +413,12 @@ export default function MyEventsRoute() {
                               event,
                               visibilityType: "PRIVATE",
                               forceEnd: false,
-                              titleJa: "非公開にしますか？",
-                              titleEn: "Make this private?",
-                              descriptionJa:
-                                "イベント一覧から消え、ほかの人は見られなくなります。",
-                              descriptionEn:
-                                "It leaves the event list and others can no longer see it.",
-                              labelJa: "非公開にする",
-                              labelEn: "Make private",
+                              title: tl`非公開にしますか？`,
+                              description: tl`イベント一覧から消え、ほかの人は見られなくなります。`,
+                              label: tl({
+                                message: `非公開にする`,
+                                context: "Make private",
+                              }),
                             })
                           }
                         >
@@ -458,14 +437,9 @@ export default function MyEventsRoute() {
                               event,
                               visibilityType: "PUBLIC",
                               forceEnd: true,
-                              titleJa: "イベントを終了しますか？",
-                              titleEn: "End this event?",
-                              descriptionJa:
-                                "終了日時が今の時刻になります。続けるには編集で日程を変え直す必要があります。",
-                              descriptionEn:
-                                "The end time becomes now. To continue it, you need to edit the schedule again.",
-                              labelJa: "終了する",
-                              labelEn: "End event",
+                              title: tl`イベントを終了しますか？`,
+                              description: tl`終了日時が今の時刻になります。続けるには編集で日程を変え直す必要があります。`,
+                              label: tl`終了する`,
                             })
                           }
                         >
@@ -526,11 +500,9 @@ export default function MyEventsRoute() {
       >
         <AlertDialogContent>
           <AlertDialogHeader>
-            <AlertDialogTitle>
-              {pending && t(pending.titleJa, pending.titleEn)}
-            </AlertDialogTitle>
+            <AlertDialogTitle>{pending?.title}</AlertDialogTitle>
             <AlertDialogDescription>
-              {pending && t(pending.descriptionJa, pending.descriptionEn)}
+              {pending?.description}
             </AlertDialogDescription>
           </AlertDialogHeader>
           <AlertDialogFooter>
@@ -539,7 +511,7 @@ export default function MyEventsRoute() {
               disabled={isUpdating}
               onClick={() => void onConfirm()}
             >
-              {pending && t(pending.labelJa, pending.labelEn)}
+              {pending?.label}
             </AlertDialogAction>
           </AlertDialogFooter>
         </AlertDialogContent>
