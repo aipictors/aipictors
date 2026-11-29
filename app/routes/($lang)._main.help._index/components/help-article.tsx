@@ -78,13 +78,11 @@ export function HelpArticle() {
   return (
     <div className="container mx-auto max-w-5xl space-y-8 px-3 py-6 sm:px-6 sm:py-8">
       <AppBreadcrumbScript
-        breadcrumb={createHelpBreadcrumb(t.isEnglish, [
+        breadcrumb={createHelpBreadcrumb(t.locale, [
           { name: t("使い方ガイド", "User Guide"), path: "/help" },
         ])}
       />
-      <AppJsonLdScript
-        jsonLd={createHelpFaqJsonLd(t.isEnglish, TOP_HELP_FAQS)}
-      />
+      <AppJsonLdScript jsonLd={createHelpFaqJsonLd(t.locale, TOP_HELP_FAQS)} />
 
       {/* 見出しと検索 */}
       <header className="space-y-4 rounded-3xl bg-linear-to-br from-orange-100 via-pink-100 to-sky-100 p-5 sm:p-8 dark:from-orange-950 dark:via-pink-950 dark:to-sky-950">

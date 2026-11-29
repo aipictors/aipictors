@@ -4,6 +4,7 @@ import { missingFileCacheControl } from "./app/utils/missing-file-cache-control"
 import { handleEmbedRequest } from "./app/lib/work-embed"
 import { type EventLogEnv, handleEventLog } from "./app/lib/event-log-server"
 import { submitRecentWorksToIndexNow } from "./app/lib/indexnow"
+import { OPTIONAL_LOCALE_PREFIX } from "./app/utils/locale-path"
 
 type Env = EventLogEnv & {
   INTERNAL_PURGE_TOKEN?: string
@@ -36,15 +37,24 @@ const purgeWorkPages = async (
 }
 
 /** サーバーの設定ファイルなどを探しに来る自動の探索（.env・.php・.git・WordPress の管理画面など） */
-const PROBE_PATH =
-  /(?:\/\.(?:env|git|aws|ssh|svn|hg|htaccess|htpasswd|DS_Store)|\.(?:php\d?|aspx?|jsp|cgi|sql|bak|old|orig|save|swp|ini|ya?ml|log|zip|tar|gz|rar|7z)(?:$|\/)|^\/(?:en\/)?(?:wp-(?!content\/themes\/AISite\/favicons\/)|xmlrpc|cgi-bin\/|phpmyadmin|vendor\/))/i
+const PROBE_PATH = new RegExp(
+  String.raw`(?:\/\.(?:env|git|aws|ssh|svn|hg|htaccess|htpasswd|DS_Store)|\.(?:php\d?|aspx?|jsp|cgi|sql|bak|old|orig|save|swp|ini|ya?ml|log|zip|tar|gz|rar|7z)(?:$|\/)|^${OPTIONAL_LOCALE_PREFIX}\/(?:wp-(?!content\/themes\/AISite\/favicons\/)|xmlrpc|cgi-bin\/|phpmyadmin|vendor\/))`,
+  "i",
+)
 
 /** 画像・スクリプトなどのファイル。あるものは Worker より前に静的ファイルとして返るので、ここまで来たものは無い */
 const MISSING_FILE_PATH =
   /\.(?:png|jpe?g|gif|ico|svg|webp|avif|css|m?js|map|woff2?|ttf|otf|mp4|webm|mp3|wasm)$/i
 
+/** タグ・ユーザー名・検索の言葉の URL（どんな文字でも入る） */
+const FREE_TEXT_PATH = new RegExp(
+  `^${OPTIONAL_LOCALE_PREFIX}/(?:r/)?(?:tags|users|search)/`,
+)
+
 /** 前のサイトのころのアイコン（ホーム画面に置いたままの端末が取りに来る） */
-const OLD_FAVICON_PATH = /^\/(?:en\/)?wp-content\/themes\/AISite\/favicons\//
+const OLD_FAVICON_PATH = new RegExp(
+  `^${OPTIONAL_LOCALE_PREFIX}/wp-content/themes/AISite/favicons/`,
+)
 
 /**
  * 無いファイルと自動の探索には、アプリ本体を読み込まずに返す。
@@ -54,7 +64,7 @@ const answerWithoutApp = (request: Request): Response | null => {
   if (request.method !== "GET" && request.method !== "HEAD") return null
   const { pathname } = new URL(request.url)
   // タグ・ユーザー名・検索の言葉には、どんな文字でも入る（「.php」で終わるタグなど）
-  if (/^\/(?:en\/)?(?:r\/)?(?:tags|users|search)\//.test(pathname)) return null
+  if (FREE_TEXT_PATH.test(pathname)) return null
   if (OLD_FAVICON_PATH.test(pathname)) {
     return new Response(null, {
       status: 301,

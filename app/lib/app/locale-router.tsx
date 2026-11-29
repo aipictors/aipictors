@@ -10,28 +10,38 @@ import { forwardRef, useCallback } from "react"
 import type { NavigateOptions, To } from "react-router-dom"
 import {
   buildLocalePath,
+  FOREIGN_LOCALE_PATH,
   getPathLocale,
   type SupportedLocale,
 } from "~/utils/locale-path"
 
 /** ($lang) のルートがないパス（英語の URL にできない） */
-const NON_LOCALE_PATH = /^\/(?:api(?:\/|$)|sitemaps\/|sitemap\.xml|events\/wakiaiai|__)/
+const NON_LOCALE_PATH =
+  /^\/(?:api(?:\/|$)|sitemaps\/|sitemap\.xml|events\/wakiaiai|__)/
 
 /**
  * サイト内のリンク先を今の言語の URL にする。
- * 英語のページのリンクが日本語の URL のままだと、移動で日本語に戻り、検索エンジンも英語のページをたどれない
+ * 日本語以外のページのリンクが日本語の URL のままだと、移動で日本語に戻り、検索エンジンも英語のページをたどれない
  */
 export const toLocalePathname = (
   locale: SupportedLocale,
   pathname: string,
 ): string => {
-  if (locale !== "en" || !pathname.startsWith("/") || pathname.startsWith("//")) {
+  if (
+    locale === "ja" ||
+    !pathname.startsWith("/") ||
+    pathname.startsWith("//")
+  ) {
     return pathname
   }
   if (NON_LOCALE_PATH.test(pathname) || /\.[a-z0-9]{2,5}$/i.test(pathname)) {
     return pathname
   }
-  return buildLocalePath("en", pathname)
+  // 言語を指定したリンク（/ja/…・/en/… など。言語の切り替え）はそのまま
+  if (FOREIGN_LOCALE_PATH.test(pathname) || /^\/ja(?:\/|$)/.test(pathname)) {
+    return pathname
+  }
+  return buildLocalePath(locale, pathname)
 }
 
 export const toLocaleTo = (locale: SupportedLocale, to: To): To => {
@@ -62,18 +72,16 @@ Link.displayName = "Link"
 /**
  * 今の言語を保つ NavLink
  */
-const NavLink = forwardRef<HTMLAnchorElement, NavLinkProps>(
-  (props, ref) => {
-    const { pathname } = useLocation()
-    return (
-      <RemixNavLink
-        {...props}
-        ref={ref}
-        to={toLocaleTo(getPathLocale(pathname), props.to)}
-      />
-    )
-  },
-)
+const NavLink = forwardRef<HTMLAnchorElement, NavLinkProps>((props, ref) => {
+  const { pathname } = useLocation()
+  return (
+    <RemixNavLink
+      {...props}
+      ref={ref}
+      to={toLocaleTo(getPathLocale(pathname), props.to)}
+    />
+  )
+})
 NavLink.displayName = "NavLink"
 
 /**

@@ -13,7 +13,13 @@
 import { isbot } from "isbot"
 import { getGridLayout } from "~/utils/grid-layout"
 import { getLayoutHint } from "~/utils/layout-hint"
-import { toLocaleFromAcceptLanguage } from "~/utils/locale-path"
+import { isSupportedLocale, type SupportedLocale } from "~/i18n/locales"
+import {
+  getPathLocale,
+  OPTIONAL_ANY_LOCALE_PREFIX,
+  OPTIONAL_LOCALE_PREFIX,
+  toLocaleFromAcceptLanguage,
+} from "~/utils/locale-path"
 
 type KvNamespace = {
   getWithMetadata(
@@ -44,7 +50,8 @@ type SharedExtra = {
 }
 
 /**
- * 全拠点共通の KV にも置くページ。KV は書き込みが有料なので、数の限られた一覧（検索条件なし）だけにする
+ * 全拠点共通の KV にも置くページ。KV は書き込みが有料なので、数の限られた一覧（検索条件なし）だけにする。
+ * 日本語・英語だけ（ほかの言語は見る人が少ないので、拠点ごとのキャッシュだけにして書き込みを増やさない）
  */
 const SHARED_PAGE_PATH =
   /^\/(?:(?:ja|en)\/?)?(?:r\/?)?(?:$|home\/?$|rankings(?:\/[\w-]+)*\/?$|themes(?:\/[\w-]+)*\/?$|tags\/?$|novels\/?$|notes\/?$|posts(?:\/(?:2d|2\.5d|3d|novel|column|video))?\/?$)/
@@ -90,14 +97,16 @@ const getSharedKv = (ctx: Ctx): KvNamespace | null => {
 }
 
 /** キャッシュしないパス */
-const EXCLUDED_PATH =
-  /^\/(?:en\/)?(?:api|admin|settings|my|new|auth|login|logout|support|__|resource|sitemap|sitemaps|feed|rss|generation\/feed)(?:\/|$|\.)/
+const EXCLUDED_PATH = new RegExp(
+  `^${OPTIONAL_LOCALE_PREFIX}/(?:api|admin|settings|my|new|auth|login|logout|support|__|resource|sitemap|sitemaps|feed|rss|generation/feed)(?:/|$|\\.)`,
+)
 
 /**
  * ページのデータ（?_data）で、loader が Cache-Control を付けていなくても短くキャッシュしてよい一覧
  */
-const PUBLIC_DATA_PATH =
-  /^\/(?:en\/)?(?:r\/?)?(?:$|home$|rankings|ai-rankings|posts\/(?:2d|2\.5d|3d|novel|column|video)|tags|themes|albums|events|models|search|users\/[^/]+$|posts\/\d+$)/
+const PUBLIC_DATA_PATH = new RegExp(
+  `^${OPTIONAL_LOCALE_PREFIX}/(?:r/?)?(?:$|home$|rankings|ai-rankings|posts/(?:2d|2\\.5d|3d|novel|column|video)|tags|themes|albums|events|models|search|users/[^/]+$|posts/\\d+$)`,
+)
 
 const DEFAULT_DATA_TTL_SECONDS = 30
 
@@ -110,9 +119,13 @@ const EDGE_VARY_HEADERS = `${EDGE_LOCALE_HEADER}, ${EDGE_LAYOUT_HEADER}, ${EDGE_
 /** 配信のキャッシュで古いものを返す上限（秒） */
 const MAX_EDGE_SWR_SECONDS = 60 * 60 * 24
 
-const WORK_PAGE_PATH = /^\/(?:(?:ja|en)\/)?(?:r\/)?posts\/(\d+)(?:\/|\.data)?$/
+const WORK_PAGE_PATH = new RegExp(
+  `^${OPTIONAL_ANY_LOCALE_PREFIX}/(?:r/)?posts/(\\d+)(?:/|\\.data)?$`,
+)
 /** 作品ページのデータ（一覧から移動するときの Remix の .data） */
-const WORK_DATA_PATH = /^\/(?:(?:ja|en)\/)?(?:r\/)?posts\/\d+\.data$/
+const WORK_DATA_PATH = new RegExp(
+  `^${OPTIONAL_ANY_LOCALE_PREFIX}/(?:r/)?posts/\\d+\\.data$`,
+)
 const DEFAULT_SWR_SECONDS = 300
 
 /**
@@ -140,7 +153,9 @@ export const canServeStaleToBot = (ageSeconds: number) =>
 /**
  * 新着一覧は古い並びが目立つので、古いものを返す期間を短くする
  */
-const LATEST_PAGE_PATH = /^\/(?:en\/)?(?:r\/)?new-works\/?$/
+const LATEST_PAGE_PATH = new RegExp(
+  `^${OPTIONAL_LOCALE_PREFIX}/(?:r/)?new-works/?$`,
+)
 const LATEST_PAGE_SWR_SECONDS = 60 * 10
 
 export const getSwrSeconds = (pathname: string, swr: number | null) => {
@@ -170,12 +185,16 @@ const parseCacheControl = (value: string | null) => {
 const wantsFresh = (request: Request) =>
   /(?:^|;\s*)aip_fresh=1(?:;|$)/.test(request.headers.get("cookie") ?? "")
 
-const getLocale = (request: Request): "ja" | "en" => {
+const getCookieLocale = (request: Request): SupportedLocale | null => {
   const cookie = request.headers.get("cookie") ?? ""
-  const match = cookie.match(/(?:^|;\s*)locale=(ja|en)/)
-  if (match) return match[1] as "ja" | "en"
-  return toLocaleFromAcceptLanguage(request.headers.get("accept-language"))
+  const value = cookie.match(/(?:^|;\s*)locale=([a-z-]+)/)?.[1]
+  return isSupportedLocale(value) ? value : null
 }
+
+/** 見ている人の言語（cookie → ブラウザ言語）。Transform Rules の x-aip-locale と同じ決め方 */
+const getLocale = (request: Request): SupportedLocale =>
+  getCookieLocale(request) ??
+  toLocaleFromAcceptLanguage(request.headers.get("accept-language"))
 
 /** ページの見分けをしない応答を、配信のキャッシュに保存させない（ページの Cache-Control に s-maxage があるため） */
 export const withoutSharedCache = (response: Response, url?: URL) => {
@@ -210,10 +229,13 @@ export const createEdgePageCache = (version: string) => {
     if (request.method !== "GET") return false
     if (request.headers.get("authorization")) return false
     if (EXCLUDED_PATH.test(url.pathname)) return false
-    // 日本語を選んだ人が英語の URL を開いたときは日本語へ転送する（保存済みの英語を返さない）
+    // 言語を選んだ人が別の言語の URL を開いたときは、選んだ言語へ転送する（保存済みのページを返さない）
+    const cookieLocale = getCookieLocale(request)
+    const pathLocale = getPathLocale(url.pathname)
     if (
-      /^\/en(?:\/|$)/.test(url.pathname) &&
-      /(?:^|;\s*)locale=ja(?:;|$)/.test(request.headers.get("cookie") ?? "")
+      cookieLocale !== null &&
+      pathLocale !== "ja" &&
+      cookieLocale !== pathLocale
     ) {
       return false
     }
@@ -533,7 +555,8 @@ export const createEdgePageCache = (version: string) => {
         if (isBot && canServeStaleToBot(ageSeconds)) {
           return forBrowser(ctx.request, url, cached, "BOT-STALE")
         }
-        staleIfError = () => forBrowser(ctx.request, url, cached as Response, "STALE-IF-ERROR")
+        staleIfError = () =>
+          forBrowser(ctx.request, url, cached as Response, "STALE-IF-ERROR")
       }
     }
 
@@ -561,7 +584,10 @@ export const createEdgePageCache = (version: string) => {
             ctx.waitUntil(renderAndStore().catch(() => undefined))
             return forBrowser(ctx.request, url, response, "SHARED-STALE")
           }
-          return forBrowser(ctx.request, url, response, "SHARED", { ttl: shared.meta.t - ageSeconds, swr: shared.meta.w })
+          return forBrowser(ctx.request, url, response, "SHARED", {
+            ttl: shared.meta.t - ageSeconds,
+            swr: shared.meta.w,
+          })
         }
         if (ageSeconds >= 0 && staleIfError === null) {
           staleIfError = () => {

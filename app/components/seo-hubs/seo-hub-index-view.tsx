@@ -16,7 +16,8 @@ import { config } from "~/config"
 import { useTranslation } from "~/hooks/use-translation"
 import { Link } from "~/lib/app/locale-router"
 import { GUIDE_SUMMARIES } from "~/lib/guides/guide-summaries"
-import { getPathLocale } from "~/utils/locale-path"
+import { getPathLocale, localePrefix } from "~/utils/locale-path"
+import { getLocaleInfo } from "~/i18n/locales"
 
 type Item = { name: string; count: number }
 
@@ -44,7 +45,9 @@ function ItemLinks(props: {
     : props.items
   if (items.length === 0) return null
   // 長い一覧は後ろを畳む（閉じていてもリンクは HTML に残る）。絞り込み中はすべて出す
-  const visibleCount = props.filter ? items.length : (props.collapseAfter ?? items.length)
+  const visibleCount = props.filter
+    ? items.length
+    : (props.collapseAfter ?? items.length)
   const renderList = (list: Item[]) => (
     <ul className="flex flex-wrap gap-2">
       {list.map((item) => (
@@ -90,17 +93,17 @@ export function SeoHubIndexView(props: Props) {
   const [query, setQuery] = useState("")
   const filter = normalize(useDeferredValue(query).trim())
   const prefix = props.isSensitive ? "/r" : ""
-  const homeUrl = locale === "en" ? `${config.siteURL}/en` : config.siteURL
+  const homeUrl = `${config.siteURL}${localePrefix(locale)}`
   const tagPath = (name: string) =>
     `${prefix}/prompts/tags/${encodeURIComponent(name)}`
   const modelPath = (name: string) =>
     `${prefix}/prompts/models/${encodeURIComponent(name)}`
   const title = props.isSensitive
-    ? t("R18 AIイラストの呪文（プロンプト）まとめ", "R18 AI art prompt collections")
-    : t(
-        "AIイラストの呪文（プロンプト）まとめ",
-        "AI art prompt collections",
+    ? t(
+        "R18 AIイラストの呪文（プロンプト）まとめ",
+        "R18 AI art prompt collections",
       )
+    : t("AIイラストの呪文（プロンプト）まとめ", "AI art prompt collections")
 
   const jsonLd: Array<WithContext<Thing>> = [
     {
@@ -108,7 +111,7 @@ export function SeoHubIndexView(props: Props) {
       "@type": "CollectionPage",
       name: title,
       url: `${homeUrl}${prefix}/prompts`,
-      inLanguage: locale,
+      inLanguage: getLocaleInfo(locale).hreflang,
       ...(props.isSensitive && { isFamilyFriendly: false }),
       mainEntity: {
         "@type": "ItemList",
@@ -249,7 +252,9 @@ export function SeoHubIndexView(props: Props) {
             toPath={section.toPath}
             filter={filter}
             large={section.large}
-            collapseAfter={"collapseAfter" in section ? section.collapseAfter : undefined}
+            collapseAfter={
+              "collapseAfter" in section ? section.collapseAfter : undefined
+            }
             moreLabel={t("さらに表示", "Show more")}
           />
         </section>

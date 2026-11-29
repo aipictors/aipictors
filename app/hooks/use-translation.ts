@@ -1,4 +1,7 @@
 import { useLocation } from "@remix-run/react"
+import { useSyncExternalStore } from "react"
+import type { SupportedLocale } from "~/i18n/locales"
+import { hasCatalog, subscribeCatalogs, translate } from "~/i18n/runtime"
 import { getPathLocale } from "~/utils/locale-path"
 
 const JAPANESE = /[\p{Script=Hiragana}\p{Script=Katakana}\p{Script=Han}]/u
@@ -12,7 +15,10 @@ type EnText = string | null | undefined
  * （R18 と未成年を示す語を含む作品は訳さないので、訳がないまま残る）
  */
 export type TranslationFn = ((jaText: string, enText?: string) => string) & {
+  /** 日本語以外の画面か（英語・韓国語など。投稿者が書いた内容は英語の欄を出す） */
   isEnglish: boolean
+  /** 画面の言語 */
+  locale: SupportedLocale
   /** 作品タイトル。英語で表せないときは Untitled */
   workTitle: (title: string, enTitle: EnText) => string
   /** 説明など。英語で表せないときは空 */
@@ -41,17 +47,24 @@ export const createContentText = (isEnglish: boolean) => {
   }
 }
 
+/**
+ * 画面の文を言語に合わせる。t("日本語", "English") で書き、ほかの言語は翻訳ファイルから引く（app/i18n/README.md）
+ */
 export function useTranslation(): TranslationFn {
   const { pathname } = useLocation()
 
   // パスに基づいて言語を決定
   const locale = getPathLocale(pathname)
-  const isEnglish = locale === "en"
 
-  // locale に基づいて適切なテキストを返す関数
-  const t = (jaText: string, enText?: string): string => {
-    return isEnglish ? (enText ?? jaText) : jaText
-  }
+  // 翻訳ファイルを読み終えたら描き直す（読む前は英語で出る）
+  useSyncExternalStore(
+    subscribeCatalogs,
+    () => hasCatalog(locale),
+    () => hasCatalog(locale),
+  )
 
-  return Object.assign(t, createContentText(isEnglish))
+  const t = (jaText: string, enText?: string): string =>
+    translate(locale, jaText, enText)
+
+  return Object.assign(t, createContentText(locale !== "ja"), { locale })
 }

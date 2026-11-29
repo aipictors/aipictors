@@ -34,11 +34,15 @@ import { Button } from "~/components/ui/button"
 import { config } from "~/config"
 import { useTranslation } from "~/hooks/use-translation"
 import { cn } from "~/lib/utils"
-import { getPathLocale } from "~/utils/locale-path"
+import {
+  getPathLocale,
+  localePrefix as toLocalePrefix,
+} from "~/utils/locale-path"
 import {
   toResizedImageSrcSet,
   toResizedImageUrl,
 } from "~/utils/resized-image-url"
+import { getLocaleInfo } from "~/i18n/locales"
 
 type Props = {
   genreKey: GenreKey
@@ -68,8 +72,8 @@ export function GenreWorksPage(props: Props) {
   const genre = toGenreConfig(props.genreKey, isSensitive)
   const { data } = props
 
-  const isEnglish = getPathLocale(location.pathname) === "en"
-  const localePrefix = isEnglish ? "/en" : ""
+  const pathLocale = getPathLocale(location.pathname)
+  const localePrefix = toLocalePrefix(pathLocale)
   /** 作品・タグ・ランキングなど、R18 では /r のページがあるもの */
   const toPath = (path: string) =>
     `${localePrefix}${isSensitive ? "/r" : ""}${path}`
@@ -87,7 +91,7 @@ export function GenreWorksPage(props: Props) {
     name: text(genre.h1),
     description: text(genre.lead),
     url: pageUrl,
-    inLanguage: isEnglish ? "en" : "ja",
+    inLanguage: getLocaleInfo(pathLocale).hreflang,
     isPartOf: { "@type": "WebSite", name: "Aipictors", url: `${homeUrl}/` },
     ...(isSensitive
       ? { isFamilyFriendly: false }

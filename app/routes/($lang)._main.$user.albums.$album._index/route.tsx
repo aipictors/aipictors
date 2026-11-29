@@ -154,7 +154,7 @@ export default function AlbumPage() {
     album: data.album,
     works: data.album.works,
     siteUrl: config.siteURL,
-    lang: t("ja", "en"),
+    lang: t.locale,
     labels: { series: t("シリーズ", "Series") },
   })
 

@@ -1,6 +1,7 @@
 import { type LoaderFunctionArgs, redirect } from "@remix-run/cloudflare"
 import { graphql } from "gql.tada"
 import { loaderClient } from "~/lib/loader-client"
+import { localePrefix, toLocale } from "~/utils/locale-path"
 
 /**
  * バッジは実績に移したので、その人の実績のページへ（以前のリンクのため残す）
@@ -21,7 +22,7 @@ export async function loader(props: LoaderFunctionArgs) {
     throw new Response(null, { status: 404 })
   }
 
-  const prefix = props.params.lang === "en" ? "/en" : ""
+  const prefix = localePrefix(toLocale(props.params.lang))
   return redirect(
     `${prefix}/achievements?user=${encodeURIComponent(userIdResp.data.user.id)}`,
     { status: 301 },

@@ -1,4 +1,7 @@
 import { config, type MetaData } from "~/config"
+import { getLocaleInfo, LOCALES } from "~/i18n/locales"
+import { translate } from "~/i18n/runtime"
+import { toLocale } from "~/utils/locale-path"
 
 export function createMeta(
   data: MetaData,
@@ -20,21 +23,29 @@ export function createMeta(
     isTop = false,
   } = data
 
+  const locale = toLocale(lang)
+  const isJa = locale === "ja"
+  // 日本語以外は英語の文を元に、翻訳ファイルの訳を使う（訳がなければ英語）
+  const localize = (ja: string | undefined, en: string | undefined) => {
+    if (isJa) return ja ?? ""
+    const enText = en && en.length > 0 ? en : (ja ?? "")
+    return ja && ja.length > 0 ? translate(locale, ja, enText) : enText
+  }
+  const siteTitle = isJa
+    ? metadata.titleJA
+    : `${metadata.nameEN} - ${localize(metadata.catchphraseJA, metadata.catchphraseEN)}`
+
   // テンプレートを動的に置換
-  const title =
-    lang === "en"
-      ? replacePlaceholders(
-          metaEnTitle && metaEnTitle?.length > 0
-            ? `${metaEnTitle} - ${metadata.nameEN} - ${metadata.catchphraseEN}`
-            : metaTitle && metaTitle?.length > 0
-              ? `${metaTitle} - ${metadata.nameEN} - ${metadata.catchphraseEN}`
-              : metadata.titleEN,
-        )
-      : replacePlaceholders(
-          metaTitle && metaTitle?.length > 0
-            ? `${metaTitle} - ${metadata.nameJA} - ${metadata.catchphraseJA}`
-            : metadata.titleJA,
-        )
+  const pageTitle = localize(metaTitle, metaEnTitle)
+  const title = replacePlaceholders(
+    pageTitle.length > 0
+      ? `${pageTitle} - ${isJa ? metadata.nameJA : metadata.nameEN} - ${
+          isJa
+            ? metadata.catchphraseJA
+            : localize(metadata.catchphraseJA, metadata.catchphraseEN)
+        }`
+      : siteTitle,
+  )
 
   const imageUrl = metaImage?.length
     ? replacePlaceholders(metaImage)
@@ -42,21 +53,20 @@ export function createMeta(
 
   // 改行や連続した空白は検索結果のスニペットで崩れるので 1 つの空白にまとめる
   const normalizeText = (text: string) => text.replace(/\s+/g, " ").trim()
-  const enDescriptionText = normalizeText(
-    replacePlaceholders(metaEnDescription || metadata.descriptionEN),
-  )
-  const jaDescriptionText = normalizeText(
-    replacePlaceholders(metaDescription || ""),
+  const descriptionText = normalizeText(
+    replacePlaceholders(
+      isJa
+        ? metaDescription || ""
+        : metaEnDescription
+          ? localize(metaDescription, metaEnDescription)
+          : localize(metadata.descriptionJA, metadata.descriptionEN),
+    ),
   )
 
   const description =
-    lang === "en"
-      ? enDescriptionText.length > 155
-        ? `${enDescriptionText.substring(0, 152)}...`
-        : enDescriptionText
-      : jaDescriptionText.length > 155
-        ? `${jaDescriptionText.substring(0, 152)}...`
-        : jaDescriptionText
+    descriptionText.length > 155
+      ? `${descriptionText.substring(0, 152)}...`
+      : descriptionText
 
   const metaTags = [
     { title: title },
@@ -76,16 +86,16 @@ export function createMeta(
     { property: "og:image", content: imageUrl },
     {
       property: "og:site_name",
-      content: lang === "en" ? metadata.nameEN : metadata.nameJA,
+      content: isJa ? metadata.nameJA : metadata.nameEN,
     },
     {
       property: "og:locale",
-      content: lang === "en" ? "en_US" : "ja_JP",
+      content: getLocaleInfo(locale).ogLocale,
     },
-    {
+    ...LOCALES.filter((item) => item.code !== locale).map((item) => ({
       property: "og:locale:alternate",
-      content: lang === "en" ? "ja_JP" : "en_US",
-    },
+      content: item.ogLocale,
+    })),
     { property: "og:type", content: isTop ? "website" : "article" },
     // og:url は root の Layout で canonical と同じ URL を出力する
   ]

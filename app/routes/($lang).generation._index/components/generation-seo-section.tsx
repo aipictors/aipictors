@@ -13,6 +13,7 @@ import { AuthContext } from "~/contexts/auth-context"
 import { useTranslation } from "~/hooks/use-translation"
 import { Link } from "~/lib/app/locale-router"
 import { useGenerationContext } from "~/routes/($lang).generation._index/hooks/use-generation-context"
+import { localePrefix, toContentLang, toLocale } from "~/utils/locale-path"
 
 /**
  * 一覧に出さないモデル（名前が検索結果に出ると困るもの）
@@ -70,9 +71,9 @@ export function GenerationSeoSection() {
     }
   }
 
-  const lang = params.lang === "en" ? "en" : "ja"
+  const lang = toContentLang(params.lang)
 
-  const baseUrl = `${config.siteURL}${lang === "en" ? "/en" : ""}`
+  const baseUrl = `${config.siteURL}${localePrefix(toLocale(params.lang))}`
 
   const pageUrl = `${baseUrl}/generation`
 

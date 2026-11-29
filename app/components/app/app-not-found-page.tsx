@@ -3,7 +3,7 @@ import { SearchIcon } from "lucide-react"
 import { lazy, Suspense, useState } from "react"
 import { AppStatusPageShell } from "~/components/app/app-status-page-shell"
 import { useTranslation } from "~/hooks/use-translation"
-import { getPathLocale } from "~/utils/locale-path"
+import { getPathLocale, localePrefix } from "~/utils/locale-path"
 import {
   BIRTHDAY_LINE,
   getDailyLineIndex,
@@ -35,10 +35,10 @@ type Props = Readonly<{
 /**
  * 404 ページ（迷子になったぴくたーちゃんが検索や人気の場所へ案内する）
  */
-export function AppNotFoundPage (props: Props): React.ReactNode {
+export function AppNotFoundPage(props: Props): React.ReactNode {
   const t = useTranslation()
   const { pathname } = useLocation()
-  const prefix = getPathLocale(pathname) === "en" ? "/en" : ""
+  const prefix = localePrefix(getPathLocale(pathname))
 
   const [lines] = useState(() => {
     const now = new Date()
@@ -64,10 +64,7 @@ export function AppNotFoundPage (props: Props): React.ReactNode {
           type="button"
           style={{ background: "transparent", border: 0 }}
           className="hover:-translate-y-1 shrink-0 cursor-pointer rounded-2xl p-1 transition-transform duration-200 motion-reduce:transform-none"
-          aria-label={t(
-            "ぴくたーちゃんに話しかける",
-            "Talk to Pictor-chan",
-          )}
+          aria-label={t("ぴくたーちゃんに話しかける", "Talk to Pictor-chan")}
           onClick={() => setLineIndex((index) => index + 1)}
         >
           <img

@@ -37,6 +37,7 @@ import {
 } from "~/routes/($lang).events._index/components/app-event-card"
 import { createCollectionJsonLd } from "~/utils/collection-json-ld"
 import { createMeta } from "~/utils/create-meta"
+import { toContentLang } from "~/utils/locale-path"
 
 type EventSortType =
   | "SCHEDULE"
@@ -512,7 +513,9 @@ export default function EventsIndexPage() {
     "h-10 rounded-full border bg-background px-4 py-2 text-sm"
 
   const statusTitle =
-    params.lang === "en" ? STATUS_TITLES[status].en : STATUS_TITLES[status].ja
+    toContentLang(params.lang) === "en"
+      ? STATUS_TITLES[status].en
+      : STATUS_TITLES[status].ja
 
   const jsonLdPath =
     status === "ONGOING" || status === "ALL"

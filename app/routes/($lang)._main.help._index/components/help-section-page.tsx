@@ -35,15 +35,13 @@ export function HelpSectionPage(props: { section: HelpSection }) {
   return (
     <div className="container mx-auto max-w-5xl space-y-8 px-3 py-6 sm:px-6 sm:py-8">
       <AppBreadcrumbScript
-        breadcrumb={createHelpBreadcrumb(t.isEnglish, [
+        breadcrumb={createHelpBreadcrumb(t.locale, [
           { name: t("使い方ガイド", "User Guide"), path: "/help" },
           { name: title, path: helpSectionPath(section) },
         ])}
       />
       {section.faqs.length > 0 && (
-        <AppJsonLdScript
-          jsonLd={createHelpFaqJsonLd(t.isEnglish, section.faqs)}
-        />
+        <AppJsonLdScript jsonLd={createHelpFaqJsonLd(t.locale, section.faqs)} />
       )}
 
       <HelpBreadcrumbNav items={[{ label: title }]} />

@@ -63,3 +63,4 @@ package-lock.json
 lefthook-local.yml
 # Sentry Config File
 .sentryclirc
+/.i18n

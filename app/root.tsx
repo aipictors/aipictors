@@ -61,7 +61,14 @@ import {
 import { isPostEditPath } from "~/utils/is-post-edit-path"
 import { getLayoutHint, type LayoutHint } from "~/utils/layout-hint"
 import { LIST_LIKE_COUNT_INLINE_SCRIPT } from "~/utils/list-like-count-preference"
-import { buildAlternateLocaleUrls, getPathLocale } from "~/utils/locale-path"
+import { getCatalogUrl, loadCatalog, needsCatalog } from "~/i18n/catalog-loader"
+import { getLocaleInfo, LOCALE_CODES } from "~/i18n/locales"
+import {
+  buildAlternateLocaleUrls,
+  buildLocalePath,
+  getPathLocale,
+  parseLocalePath,
+} from "~/utils/locale-path"
 import {
   classifyPath,
   PAGE_VIEW_INLINE_SCRIPT,
@@ -248,7 +255,7 @@ const getMaintenanceStatus = async (): Promise<RootLoaderData> => {
 }
 
 /** ($lang) に入ってよい値。それ以外は存在しないページ（/xyz がトップとして 200 を返していた） */
-const VALID_LANG_PARAMS = new Set(["ja", "en", "r"])
+const VALID_LANG_PARAMS = new Set<string>([...LOCALE_CODES, "r"])
 
 export const loader = async ({
   request,
@@ -341,7 +348,7 @@ export const links: LinksFunction = () => {
  */
 export const meta: MetaFunction = ({ error, location }) => {
   if (!error) return []
-  const isEn = getPathLocale(location.pathname) === "en"
+  const isEn = getPathLocale(location.pathname) !== "ja"
   const isNotFound = isRouteErrorResponse(error) && error.status === 404
   const title = isNotFound
     ? isEn
@@ -436,6 +443,7 @@ export function Layout(props: Props): React.ReactNode {
   const dragCounterRef = useRef(0)
 
   const htmlLang = getPathLocale(location.pathname)
+  const catalogUrl = getCatalogUrl(htmlLang)
   const alternateLocaleUrls = buildAlternateLocaleUrls(
     location.pathname,
     config.siteURL,
@@ -479,27 +487,15 @@ export function Layout(props: Props): React.ReactNode {
 
     // 投稿画面と編集画面は、その場のドロップゾーンで受ける
     const isInPostFormPage =
-      /^\/(en\/)?(r\/)?new(\/|$)/.test(location.pathname) ||
-      /^\/r\/en\/new(\/|$)/.test(location.pathname) ||
+      /^\/new(\/|$)/.test(parseLocalePath(location.pathname).remainder) ||
       isPostEditPath(location.pathname)
 
     const getDropTargetPath = (pathname: string) => {
-      const segments = pathname.split("/").filter(Boolean)
-
-      const first = segments[0]
-      const second = segments[1]
-
-      const isLangEn = first === "en" || second === "en"
-      const isSensitive = first === "r" || second === "r"
-
-      if (isLangEn && isSensitive) {
-        if (first === "en") return "/en/r/new/image"
-        if (first === "r") return "/r/en/new/image"
-      }
-
-      if (isLangEn) return "/en/new/image"
-      if (isSensitive) return "/r/new/image"
-      return "/new/image"
+      const { locale, isSensitive } = parseLocalePath(pathname)
+      return buildLocalePath(
+        locale,
+        isSensitive ? "/r/new/image" : "/new/image",
+      )
     }
 
     const isFileDragEvent = (event: DragEvent) => {
@@ -638,7 +634,7 @@ export function Layout(props: Props): React.ReactNode {
   }, [])
 
   return (
-    <html lang={htmlLang} suppressHydrationWarning>
+    <html lang={getLocaleInfo(htmlLang).hreflang} suppressHydrationWarning>
       <head>
         <meta charSet="utf-8" />
         <meta
@@ -668,16 +664,17 @@ export function Layout(props: Props): React.ReactNode {
           // biome-ignore lint/security/noDangerouslySetInnerHtml: 固定の短いスクリプト
           dangerouslySetInnerHTML={{ __html: HEADER_USER_INLINE_SCRIPT }}
         />
-        {/^(?:\/(?:ja|en))?\/generation\/?$/.test(location.pathname) && (
-          <script
-            // はじめての人は /generation/home へ（HEADER_USER_INLINE_SCRIPT の data-aip-auth を見るのでその後に置く）。
-            // 本文に置くと、移るまでに <head> の埋め込み CSS（約 70KB）を読み終える必要があった
-            // biome-ignore lint/security/noDangerouslySetInnerHtml: 固定の短いスクリプト
-            dangerouslySetInnerHTML={{
-              __html: GENERATION_ENTRY_REDIRECT_SCRIPT,
-            }}
-          />
-        )}
+        {parseLocalePath(location.pathname).remainder === "/generation" &&
+          !parseLocalePath(location.pathname).isSensitive && (
+            <script
+              // はじめての人は /generation/home へ（HEADER_USER_INLINE_SCRIPT の data-aip-auth を見るのでその後に置く）。
+              // 本文に置くと、移るまでに <head> の埋め込み CSS（約 70KB）を読み終える必要があった
+              // biome-ignore lint/security/noDangerouslySetInnerHtml: 固定の短いスクリプト
+              dangerouslySetInnerHTML={{
+                __html: GENERATION_ENTRY_REDIRECT_SCRIPT,
+              }}
+            />
+          )}
         <script
           // ヘッダーの「全年齢 / R18」の選択を描画前に決める（app/utils/content-mode.ts）
           // biome-ignore lint/security/noDangerouslySetInnerHtml: 固定の短いスクリプト
@@ -698,12 +695,21 @@ export function Layout(props: Props): React.ReactNode {
           dangerouslySetInnerHTML={{ __html: HEADER_USER_INLINE_STYLE }}
         />
         {/* R18 のページは検索エンジンのセーフサーチで正しく扱われるようにする */}
-        {/^(?:\/en)?\/r(?:\/|$)/.test(location.pathname) && (
+        {parseLocalePath(location.pathname).isSensitive && (
           <meta name="rating" content="adult" />
+        )}
+        {catalogUrl !== null && (
+          // 翻訳ファイルを HTML と同時に取りに行く（hydration の前に読む。app/entry.client.tsx）
+          <link
+            rel="preload"
+            as="fetch"
+            href={catalogUrl}
+            crossOrigin="anonymous"
+          />
         )}
         <link rel="canonical" href={alternateLocaleUrls.canonical} />
         <meta property="og:url" content={alternateLocaleUrls.canonical} />
-        {(location.pathname === "/" || location.pathname === "/en") && (
+        {location.pathname === buildLocalePath(htmlLang, "/") && (
           <script
             type="application/ld+json"
             // biome-ignore lint/security/noDangerouslySetInnerHtml: 固定の構造化データ
@@ -714,8 +720,14 @@ export function Layout(props: Props): React.ReactNode {
         )}
         {alternateLocaleUrls.hasLocaleAlternates && !hasNoEnglishVersion && (
           <>
-            <link rel="alternate" hrefLang="ja" href={alternateLocaleUrls.ja} />
-            <link rel="alternate" hrefLang="en" href={alternateLocaleUrls.en} />
+            {alternateLocaleUrls.alternates.map((alternate) => (
+              <link
+                key={alternate.hreflang}
+                rel="alternate"
+                hrefLang={alternate.hreflang}
+                href={alternate.href}
+              />
+            ))}
             <link
               rel="alternate"
               hrefLang="x-default"
@@ -812,28 +824,31 @@ export function Layout(props: Props): React.ReactNode {
 }
 
 /**
- * 英語で見ている人を、サーバーの転送や書き換えていないリンクで日本語に戻さない。
- * 言語の切り替えでは先に cookie を ja にするので、ここでは戻さない
+ * 日本語以外で見ている人を、サーバーの転送や書き換えていないリンクで日本語に戻さない。
+ * 言語の切り替えでは先に cookie を ja にするので、ここでは戻さない。
+ * 移動した先の言語の翻訳ファイルがまだなければ読む（読むまでは英語で出る）
  */
-function KeepEnglishLocale(): null {
+function KeepLocale(): null {
   const { pathname, search, hash } = useLocation()
   const navigate = useNavigate()
   const previousLocaleRef = useRef(getPathLocale(pathname))
 
   useEffect(() => {
     const locale = getPathLocale(pathname)
+    const previous = previousLocaleRef.current
     if (
-      previousLocaleRef.current === "en" &&
+      previous !== "ja" &&
       locale === "ja" &&
       !/(?:^|;\s*)locale=ja(?:;|$)/.test(document.cookie) &&
-      toLocalePathname("en", pathname) !== pathname
+      toLocalePathname(previous, pathname) !== pathname
     ) {
-      navigate(`${toLocalePathname("en", pathname)}${search}${hash}`, {
+      navigate(`${toLocalePathname(previous, pathname)}${search}${hash}`, {
         replace: true,
       })
       return
     }
     previousLocaleRef.current = locale
+    if (needsCatalog(locale)) void loadCatalog(locale)
   }, [pathname, search, hash, navigate])
 
   return null
@@ -856,7 +871,7 @@ export default function App(): React.ReactNode {
   return (
     <>
       <Outlet />
-      <KeepEnglishLocale />
+      <KeepLocale />
       <PageViewTracker />
       <ContentModeGuard />
       {/* SSR時は非表示、クライアントサイドでのみ表示 */}

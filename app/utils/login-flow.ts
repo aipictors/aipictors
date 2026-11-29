@@ -1,3 +1,4 @@
+import { OPTIONAL_ANY_LOCALE_PREFIX } from "~/utils/locale-path"
 /**
  * ログインの流れの共通処理（表示から切り離してテストする）
  */
@@ -12,9 +13,9 @@ export function toSafeNextPath(value: string | null | undefined) {
   if (!value?.startsWith("/") || value.startsWith("//")) return null
   if (value.includes("\\")) return null
   if (
-    /^\/(ja\/|en\/)?(login|new\/profile|new\/settings|new\/tags)(\/|\?|$)/.test(
-      value,
-    )
+    new RegExp(
+      `^${OPTIONAL_ANY_LOCALE_PREFIX}/(login|new/profile|new/settings|new/tags)(/|\\?|$)`,
+    ).test(value)
   ) {
     return null
   }

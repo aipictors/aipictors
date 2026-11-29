@@ -26,6 +26,8 @@ import { createContentText } from "~/hooks/use-translation"
 import { createMeta } from "~/utils/create-meta"
 import { isMinorRelatedTag } from "~/utils/sensitive-tag-filter"
 import { toListWorks } from "~/utils/to-list-works"
+import { toLocale } from "~/utils/locale-path"
+import { translate } from "~/i18n/runtime"
 
 export async function loader(props: LoaderFunctionArgs) {
   if (props.params.tag === undefined) {
@@ -96,7 +98,8 @@ export async function loader(props: LoaderFunctionArgs) {
         })
         .then((result) => result.data.tagEnName ?? null)
         .catch(() => null)
-  const enTagName = props.params.lang === "en" ? storedEnTagName : null
+  const enTagName =
+    toLocale(props.params.lang) !== "ja" ? storedEnTagName : null
 
   return {
     tag: tagName,
@@ -132,7 +135,8 @@ export const meta: MetaFunction<typeof loader> = (props) => {
     props.data
   const enTag = enTagName ? `${enTagName} (${tag})` : tag
   const coverWork = props.data.works[0]
-  const lang = props.params.lang === "en" ? "en" : "ja"
+  const lang = props.params.lang
+  const locale = toLocale(lang)
   const pageSuffixJa = query.page > 0 ? `（${query.page + 1}ページ目）` : ""
   const pageSuffixEn = query.page > 0 ? ` (page ${query.page + 1})` : ""
   // 検索結果に出る説明文には、未成年を連想させるタグ名（JC など）を並べない
@@ -159,17 +163,29 @@ export const meta: MetaFunction<typeof loader> = (props) => {
         worksCount > 0 &&
         !isR18Fallback &&
         isTagPageDefaultView(query) &&
-        (lang !== "en" || props.data.hasEnglishVersion),
+        (locale === "ja" || props.data.hasEnglishVersion),
     },
     {
       title: `${tag}のAIイラスト・画像 ${worksCount.toLocaleString()}件${pageSuffixJa}`,
-      enTitle: `${enTag} AI art & images (${worksCount.toLocaleString()})${pageSuffixEn}`,
+      // 日本語以外の題名・説明は、言語ごとの訳（翻訳ファイル）にする（タグのページは検索から来る人が多い）
+      enTitle: translate(
+        locale,
+        `${tag}のAIイラスト・画像 ${worksCount.toLocaleString()}件${pageSuffixJa}`,
+        `${enTag} AI art & images (${worksCount.toLocaleString()})${pageSuffixEn}`,
+      ),
       description: `「${tag}」タグのAIイラスト・AI画像を${worksCount.toLocaleString()}件掲載。${
         relatedText ? `${relatedText} など関連タグの作品や、` : ""
       }プロンプト付きの作品も探せます。AI画像投稿・生成サイト Aipictors（AIピクターズ）`,
-      enDescription: `Browse ${worksCount.toLocaleString()} AI illustrations and images tagged "${enTag}" on Aipictors${
-        enRelatedText ? `, with related tags like ${enRelatedText}` : ""
-      }. Many works include their prompts and generation settings.`,
+      enDescription:
+        locale === "en"
+          ? `Browse ${worksCount.toLocaleString()} AI illustrations and images tagged "${enTag}" on Aipictors${
+              enRelatedText ? `, with related tags like ${enRelatedText}` : ""
+            }. Many works include their prompts and generation settings.`
+          : translate(
+              locale,
+              `「${tag}」タグのAIイラスト・AI画像を${worksCount.toLocaleString()}件掲載。プロンプト付きの作品も探せます。`,
+              `Browse ${worksCount.toLocaleString()} AI illustrations and images tagged "${enTag}" on Aipictors. Many works include their prompts and generation settings.`,
+            ),
       url:
         coverWork?.largeThumbnailImageURL ??
         coverWork?.smallThumbnailImageURL ??

@@ -1,12 +1,15 @@
 import type { MetaDescriptor } from "@remix-run/cloudflare"
+import { toLocale } from "~/utils/locale-path"
 
 /**
- * 英語の作品ページ（/en/posts/:id、/en/r/posts/:id）は検索に載せない（日本語版と同じ作品の重複になるため）。
+ * 日本語以外の作品ページ（/en/posts/:id、/ko/r/posts/:id など）は検索に載せない（日本語版と同じ作品の重複になるため）。
  * 作品・作者へのリンクはたどってもらう。日本語版の hreflang・サイトマップからも外している（app/utils/locale-path.ts）
  */
 export const ENGLISH_WORK_ROBOTS = "noindex, follow"
 
-export const isEnglishLang = (lang: string | undefined) => lang === "en"
+/** 日本語以外の言語（/en・/ko など）か */
+export const isEnglishLang = (lang: string | undefined) =>
+  toLocale(lang) !== "ja"
 
 /**
  * 英語の作品ページなら robots を noindex, follow にする。

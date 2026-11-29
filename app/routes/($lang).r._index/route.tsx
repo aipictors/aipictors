@@ -102,6 +102,8 @@ import {
   isFeaturableSensitiveTag,
   isFeaturableSensitiveWork,
 } from "~/utils/sensitive-tag-filter"
+import { getPathLocale, localePrefix } from "~/utils/locale-path"
+import { getLocaleInfo } from "~/i18n/locales"
 
 // ---------- meta ----------
 export const meta: MetaFunction = (props) =>
@@ -535,8 +537,8 @@ export default function SensitiveHomeIndexPage() {
   // ---------- render ----------
   if (!data) return null
 
-  const isEnglish = /^\/en(?:\/|$)/.test(location.pathname)
-  const baseUrl = `${config.siteURL}${isEnglish ? "/en" : ""}`
+  const pathLocale = getPathLocale(location.pathname)
+  const baseUrl = `${config.siteURL}${localePrefix(pathLocale)}`
   const pageName = t("R18 AIイラスト", "R18 AI Illustrations")
 
   const breadcrumb: WithContext<BreadcrumbList> = {
@@ -558,7 +560,7 @@ export default function SensitiveHomeIndexPage() {
     "@type": "CollectionPage",
     name: pageName,
     url: `${baseUrl}/r`,
-    inLanguage: isEnglish ? "en" : "ja",
+    inLanguage: getLocaleInfo(pathLocale).hreflang,
     isFamilyFriendly: false,
   }
 

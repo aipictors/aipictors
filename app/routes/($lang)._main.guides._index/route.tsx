@@ -5,6 +5,7 @@ import { Link } from "~/lib/app/locale-router"
 import { GUIDE_SUMMARIES } from "~/lib/guides/guide-summaries"
 import { seoHubHeaders } from "~/lib/seo-hubs/seo-hub-route"
 import { createMeta } from "~/utils/create-meta"
+import { toLocale } from "~/utils/locale-path"
 
 /**
  * 解説記事の一覧（日本語のみ）
@@ -17,7 +18,7 @@ export const headers = seoHubHeaders
 
 export const meta: MetaFunction = (props) =>
   createMeta(
-    { ...META.TAGS, isIndex: props.params.lang !== "en" },
+    { ...META.TAGS, isIndex: toLocale(props.params.lang) === "ja" },
     {
       title: "AIイラストの作り方ガイド｜呪文・モデル・投稿のしかた",
       enTitle: "AIイラストの作り方ガイド",
@@ -32,7 +33,10 @@ export const meta: MetaFunction = (props) =>
 
 export default function GuidesIndexPage() {
   return (
-    <div className="mx-auto flex w-full max-w-3xl flex-col gap-6 pb-12" lang="ja">
+    <div
+      className="mx-auto flex w-full max-w-3xl flex-col gap-6 pb-12"
+      lang="ja"
+    >
       <nav
         aria-label="パンくずリスト"
         className="flex items-center gap-1 text-muted-foreground text-xs"

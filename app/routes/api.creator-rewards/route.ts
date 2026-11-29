@@ -9,6 +9,7 @@ import {
 } from "~/lib/server/coins-api.server"
 import { getServerEnvValue } from "~/lib/server/env.server"
 import { toJsonResponse as toJson } from "~/lib/server/json-response.server"
+import { toContentLang } from "~/utils/locale-path"
 
 /**
  * クリエイター報酬（推しの換金）
@@ -71,7 +72,7 @@ export async function action({ request, context }: ActionFunctionArgs) {
       body: JSON.stringify({ userId: viewer.userId, ...payload }),
     }).then(forward)
   const origin = new URL(request.url).origin
-  const page = `${origin}${body.lang === "en" ? "/en" : ""}/settings/creator-rewards`
+  const page = `${origin}${toContentLang(body.lang) === "en" ? "/en" : ""}/settings/creator-rewards`
   switch (body.intent) {
     case "join":
       return post("join", { termsVersion: body.termsVersion ?? "" })

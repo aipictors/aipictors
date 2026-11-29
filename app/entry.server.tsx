@@ -2,6 +2,8 @@ import type { AppLoadContext, EntryContext } from "@remix-run/cloudflare"
 import { RemixServer } from "@remix-run/react"
 import { isbot } from "isbot"
 import { renderToReadableStream } from "react-dom/server"
+import { type AssetFetcher, loadCatalog } from "~/i18n/catalog-loader"
+import { getPathLocale } from "~/utils/locale-path"
 
 declare global {
   interface CacheStorage {
@@ -131,6 +133,16 @@ export default async function handleRequest(
   }
 
   let remixStatusCode = loaderStatusCode
+
+  // 日本語・英語以外の画面は、描画の前に翻訳ファイルを読む（同じ isolate では 1 回だけ）
+  await loadCatalog(getPathLocale(url.pathname), {
+    origin: url.origin,
+    // 静的ファイル（wrangler.toml の assets.binding）。開発中は build/client を指すので使わない
+    assets: import.meta.env.DEV
+      ? null
+      : (loadContext.cloudflare?.env as { ASSETS?: AssetFetcher } | undefined)
+          ?.ASSETS,
+  })
 
   const body = await renderToReadableStream(
     <RemixServer context={remixContext} url={request.url} />,

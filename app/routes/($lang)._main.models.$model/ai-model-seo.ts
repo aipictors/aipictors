@@ -1,3 +1,4 @@
+import { toContentLang } from "~/utils/locale-path"
 type Props = {
   name: string
   worksCount: number
@@ -16,7 +17,7 @@ type Props = {
  * 作品数とページ番号を入れて、ページごとに違うタイトル・説明にする（同じタイトルのページが並ばないように）
  */
 export const toAiModelPageText = (props: Props) => {
-  const isEn = props.lang === "en"
+  const isEn = toContentLang(props.lang) === "en"
   const pageNumber = props.page + 1
   const count = props.worksCount.toLocaleString(isEn ? "en-US" : "ja-JP")
   const titles = props.workTitles

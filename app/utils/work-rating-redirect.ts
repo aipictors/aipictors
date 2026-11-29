@@ -1,4 +1,5 @@
 import { redirect } from "@remix-run/cloudflare"
+import { localePrefix, toLocale } from "~/utils/locale-path"
 
 /**
  * 作品の年齢区分に合わないページ（R18 作品の /posts/N、全年齢の作品の /r/posts/N）から正しいページへ移す。
@@ -11,6 +12,6 @@ export const redirectToWorkRatingPath = (
   workId: string,
 ) =>
   redirect(
-    `${lang === "en" ? "/en" : ""}${isSensitive ? "/r" : ""}/posts/${workId}`,
+    `${localePrefix(toLocale(lang))}${isSensitive ? "/r" : ""}/posts/${workId}`,
     { status: 301, headers: { "Cache-Control": "no-store" } },
   )

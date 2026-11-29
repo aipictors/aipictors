@@ -6,6 +6,7 @@ import {
 } from "~/components/app/app-pill-tab"
 import { useTranslation } from "~/hooks/use-translation"
 import { Link } from "~/lib/app/locale-router"
+import { ANY_LOCALE_PATH } from "~/utils/locale-path"
 
 type Props = {
   user: FragmentOf<typeof UserTabsFragment>
@@ -105,7 +106,7 @@ export function UserTabs(props: Props) {
 
   // /en/users/xxx/posts なども同じに扱う
   const current = location.pathname
-    .replace(/^\/(en|ja)(?=\/)/, "")
+    .replace(ANY_LOCALE_PATH, "")
     .replace(/\/$/, "")
   const active =
     items

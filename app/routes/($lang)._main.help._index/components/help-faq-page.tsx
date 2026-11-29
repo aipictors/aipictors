@@ -43,12 +43,12 @@ export function HelpFaqPage() {
   return (
     <div className="container mx-auto max-w-5xl space-y-8 px-3 py-6 sm:px-6 sm:py-8">
       <AppBreadcrumbScript
-        breadcrumb={createHelpBreadcrumb(t.isEnglish, [
+        breadcrumb={createHelpBreadcrumb(t.locale, [
           { name: t("使い方ガイド", "User Guide"), path: "/help" },
           { name: t("よくある質問", "FAQ"), path: "/help/faq" },
         ])}
       />
-      <AppJsonLdScript jsonLd={createHelpFaqJsonLd(t.isEnglish, ALL_FAQS)} />
+      <AppJsonLdScript jsonLd={createHelpFaqJsonLd(t.locale, ALL_FAQS)} />
 
       <HelpBreadcrumbNav items={[{ label: t("よくある質問", "FAQ") }]} />
 

@@ -36,9 +36,10 @@ import {
   type TagPageRating,
   toTagPageSearch,
 } from "~/routes/($lang)._main.tags.$tag._index/tag-page-query"
-import { getPathLocale } from "~/utils/locale-path"
+import { getPathLocale, localePrefix } from "~/utils/locale-path"
 import { toResizedImageUrl } from "~/utils/resized-image-url"
 import { withIconUrlFallback } from "~/utils/with-icon-url-fallback"
+import { getLocaleInfo } from "~/i18n/locales"
 
 type LoaderData = Awaited<ReturnType<typeof loader>>
 
@@ -211,11 +212,11 @@ export function TagPageView(props: Props) {
   const pagePrefix = props.isSensitive ? "/r" : ""
   const tagHref = (name: string) =>
     `${pagePrefix}/tags/${encodeURIComponent(name)}`
-  const homeUrl = locale === "en" ? `${config.siteURL}/en` : config.siteURL
+  const homeUrl = `${config.siteURL}${localePrefix(locale)}`
   const tagsUrl = `${homeUrl}${pagePrefix}/tags`
   const pageUrl = `${homeUrl}${pagePrefix}/tags/${encodeURIComponent(props.tag)}`
   // 英語の画面のタグ名（英語名がなければ元の名前）
-  const tagLabel = (locale === "en" && props.enTagName) || props.tag
+  const tagLabel = (locale !== "ja" && props.enTagName) || props.tag
   // 関連タグも英語の画面では英語名にする。全年齢は英語名のないタグを出さない（R18 は訳さないので元の名前）
   const relatedTags = props.relatedTags.flatMap((related) => {
     const label =
@@ -231,7 +232,7 @@ export function TagPageView(props: Props) {
       ? t(`${props.tag}のR18 AIイラスト`, `${tagLabel} R18 AI art`)
       : t(`${props.tag}のAIイラスト・画像`, `${tagLabel} AI art`),
     url: pageUrl,
-    inLanguage: locale,
+    inLanguage: getLocaleInfo(locale).hreflang,
     ...(props.isSensitive && { isFamilyFriendly: false }),
     about: { "@type": "Thing", name: tagLabel },
     isPartOf: { "@type": "WebSite", name: "Aipictors", url: homeUrl },
@@ -242,7 +243,7 @@ export function TagPageView(props: Props) {
         "@type": "ListItem",
         position: query.page * TAG_PAGE_SIZE + index + 1,
         url: `${homeUrl}${pagePrefix}/posts/${work.id}`,
-        name: locale === "en" && work.enTitle ? work.enTitle : work.title,
+        name: locale !== "ja" && work.enTitle ? work.enTitle : work.title,
         image: work.largeThumbnailImageURL || work.smallThumbnailImageURL,
       })),
     },

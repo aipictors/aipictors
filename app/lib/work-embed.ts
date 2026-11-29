@@ -1,3 +1,4 @@
+import { OPTIONAL_ANY_LOCALE_PREFIX } from "~/utils/locale-path"
 /**
  * 作品の埋め込み（ブログなどに iframe で置くカード）と oEmbed。
  *
@@ -18,8 +19,9 @@ export const EMBED_DEFAULT_HEIGHT = 480
 const EMBED_PATH = /^\/embed\/posts\/(\d{1,12})\/?$/
 const OEMBED_PATH = "/api/oembed"
 /** oEmbed の url に指定できる作品ページ */
-const WORK_URL =
-  /^https?:\/\/(?:www\.)?aipictors\.com\/(?:(?:ja|en)\/)?(?:r\/)?posts\/(\d{1,12})\/?(?:[?#].*)?$/
+const WORK_URL = new RegExp(
+  String.raw`^https?:\/\/(?:www\.)?aipictors\.com${OPTIONAL_ANY_LOCALE_PREFIX}\/(?:r\/)?posts\/(\d{1,12})\/?(?:[?#].*)?$`,
+)
 
 const CACHE_SECONDS = 60 * 60 * 24
 const STALE_SECONDS = 60 * 60 * 24 * 7

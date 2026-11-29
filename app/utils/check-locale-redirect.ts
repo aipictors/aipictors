@@ -1,4 +1,5 @@
 import { parse } from "cookie"
+import { isSupportedLocale } from "~/i18n/locales"
 import {
   buildLocalePath,
   getPathLocale,
@@ -17,10 +18,7 @@ type LocaleRedirect = {
 export function checkLocaleRedirect(request: Request): LocaleRedirect | null {
   const cookieHeader = request.headers.get("Cookie")
   const cookies = cookieHeader ? parse(cookieHeader) : {}
-  const cookieLocale =
-    cookies.locale === "en" || cookies.locale === "ja"
-      ? cookies.locale
-      : null
+  const cookieLocale = isSupportedLocale(cookies.locale) ? cookies.locale : null
 
   // ユーザーが言語切替で保存した cookie を最優先にし、未設定時のみブラウザ言語を使う
   const locale: SupportedLocale =
@@ -42,24 +40,31 @@ export function checkLocaleRedirect(request: Request): LocaleRedirect | null {
     }
   }
 
-  // 明示的な英語優先時のみ /en を強制する。手動で開いている日本語URLはそのまま許可する。
-  if (locale === "en" && getPathLocale(pathname) !== "en") {
+  const pathLocale = getPathLocale(pathname)
+
+  // 日本語以外を使う人（cookie・ブラウザ言語）が言語のない URL（日本語）を開いたら、その言語へ。
+  // 手動で開いている日本語以外の URL はそのまま許可する
+  if (locale !== "ja" && pathLocale === "ja") {
     return {
       status: 302,
       headers: {
-        Location: `${buildLocalePath("en", pathname)}${url.search}`,
+        Location: `${buildLocalePath(locale, pathname)}${url.search}`,
       },
     }
   }
 
-  // 英語の URL も、言語切替で日本語を選んだとき（cookie）だけ日本語へ戻す。
-  // ブラウザ言語だけで戻すと、Accept-Language を送らない検索エンジンが英語版を読めず、
+  // 言語のある URL は、言語切替で別の言語を選んだとき（cookie）だけその言語へ移す。
+  // ブラウザ言語だけで移すと、Accept-Language を送らない検索エンジンが各言語版を読めず、
   // 計測ツール（PageSpeed Insights）も /home→/en/home→/home と転送されていた
-  if (cookieLocale === "ja" && getPathLocale(pathname) === "en") {
+  if (
+    cookieLocale !== null &&
+    pathLocale !== "ja" &&
+    cookieLocale !== pathLocale
+  ) {
     return {
       status: 302,
       headers: {
-        Location: `${buildLocalePath("ja", pathname)}${url.search}`,
+        Location: `${buildLocalePath(cookieLocale, pathname)}${url.search}`,
       },
     }
   }

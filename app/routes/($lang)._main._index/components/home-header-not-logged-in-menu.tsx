@@ -26,8 +26,9 @@ import {
 } from "~/components/ui/dropdown-menu"
 import { AuthContext } from "~/contexts/auth-context"
 import { useLocale } from "~/hooks/use-locale"
+import { LocaleRadioItems } from "~/components/locale/locale-radio-items"
 import { useTranslation } from "~/hooks/use-translation"
-import { buildLocalePath } from "~/utils/locale-path"
+import { switchLocale } from "~/i18n/switch-locale"
 
 type Props = {
   /** row: 左のメニューの中に、文字つきの行として出す（スマホ） */
@@ -92,16 +93,7 @@ export const HomeHeaderNotLoggedInMenu = (props: Props) => {
   const _isR18Mode = /\/r($|\/)/.test(location.pathname)
 
   const setLocale = (locale: string) => {
-    document.cookie = `locale=${locale}; path=/; max-age=31536000; SameSite=Lax`
-
-    const newUrl = `${buildLocalePath(
-      locale === "en" ? "en" : "ja",
-      location.pathname,
-    )}${location.search}${location.hash}`
-
-    if (`${location.pathname}${location.search}${location.hash}` !== newUrl) {
-      navigate(newUrl)
-    }
+    switchLocale(locale, navigate)
   }
 
   return (
@@ -151,12 +143,7 @@ export const HomeHeaderNotLoggedInMenu = (props: Props) => {
                     setLocale(newLocale)
                   }}
                 >
-                  <DropdownMenuRadioItem value="ja">
-                    {t("日本語", "日本語")}
-                  </DropdownMenuRadioItem>
-                  <DropdownMenuRadioItem value="en">
-                    {t("English", "English")}
-                  </DropdownMenuRadioItem>
+                  <LocaleRadioItems />
                 </DropdownMenuRadioGroup>
               </DropdownMenuSubContent>
             </DropdownMenuPortal>

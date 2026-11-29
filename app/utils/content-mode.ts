@@ -1,3 +1,4 @@
+import { FOREIGN_LOCALE_PATH } from "~/utils/locale-path"
 /**
  * 全年齢 / R18 のどちらを見ているか（モード）
  *
@@ -58,8 +59,7 @@ export const subscribeContentMode = (listener: () => void) => {
 export const CONTENT_MODE_INLINE_SCRIPT = `try{document.documentElement.dataset.aipMode=localStorage.getItem("${CONTENT_MODE_KEY}")==="r18"?"r18":"all"}catch(e){}`
 
 const splitLocale = (pathname: string) => {
-  const match = pathname.match(/^\/en(?=\/|$)/)
-  const localePrefix = match ? "/en" : ""
+  const localePrefix = pathname.match(FOREIGN_LOCALE_PATH)?.[0] ?? ""
   return {
     localePrefix,
     path: pathname.slice(localePrefix.length) || "/",

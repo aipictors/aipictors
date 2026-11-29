@@ -42,6 +42,11 @@ import {
   parseAcceptLanguage,
   pickWorkLanguage,
 } from "~/utils/work-localization"
+import {
+  localePrefix as toLocalePrefix,
+  toContentLang,
+  toLocale,
+} from "~/utils/locale-path"
 
 const PUBLIC_POST_CACHE_CONTROL =
   "public, max-age=0, s-maxage=3600, stale-while-revalidate=86400"
@@ -161,7 +166,7 @@ export async function loader(props: LoaderFunctionArgs) {
         localization,
         pickWorkLanguage(
           localization,
-          props.params.lang === "en" ? "en" : "ja",
+          toContentLang(props.params.lang),
           parseAcceptLanguage(props.request.headers.get("accept-language")),
         ),
       )
@@ -192,7 +197,7 @@ export async function loader(props: LoaderFunctionArgs) {
 
 export const meta: MetaFunction = (props) => {
   if (!props.data) {
-    if (props.params.lang === "en") {
+    if (toContentLang(props.params.lang) === "en") {
       return [{ title: "Aipictors works page" }]
     }
     return [{ title: "Aipictorsの作品ページ" }]
@@ -208,12 +213,12 @@ export const meta: MetaFunction = (props) => {
 
   const work = props.data as { work: FragmentOf<typeof workArticleFragment> }
 
-  const localePrefix = props.params.lang === "en" ? "/en" : ""
+  const localePrefix = toLocalePrefix(toLocale(props.params.lang))
   const baseUrl = `${config.siteURL}${localePrefix}`
   const pageUrl = `${baseUrl}/posts/${encodeURIComponent(props.params.post ?? work.work.id)}`
 
   const userPart =
-    props.params.lang === "en"
+    toContentLang(props.params.lang) === "en"
       ? work.work.user
         ? ` - ${work.work.user?.name}`
         : ""
@@ -258,9 +263,12 @@ export const meta: MetaFunction = (props) => {
   const metaTags = createMeta(
     META.POSTS,
     {
-      title: `${props.params.lang === "en" ? (work.work.enTitle.length > 0 ? work.work.enTitle : work.work.title) : work.work.title}${userPart}`,
-      enTitle: `${props.params.lang === "en" ? (work.work.enTitle.length > 0 ? work.work.enTitle : work.work.title) : work.work.title}${userPart}`,
-      description: props.params.lang === "en" ? descriptionEn : descriptionJa,
+      title: `${toContentLang(props.params.lang) === "en" ? (work.work.enTitle.length > 0 ? work.work.enTitle : work.work.title) : work.work.title}${userPart}`,
+      enTitle: `${toContentLang(props.params.lang) === "en" ? (work.work.enTitle.length > 0 ? work.work.enTitle : work.work.title) : work.work.title}${userPart}`,
+      description:
+        toContentLang(props.params.lang) === "en"
+          ? descriptionEn
+          : descriptionJa,
       enDescription: descriptionEn,
       url: metaImageUrl,
       pageUrl,
@@ -313,9 +321,9 @@ export default function Work() {
     return null
   }
 
-  const localePrefix = params.lang === "en" ? "/en" : ""
+  const localePrefix = toLocalePrefix(toLocale(params.lang))
   const baseUrl = `${config.siteURL}${localePrefix}`
-  const lang = params.lang === "en" ? "en" : "ja"
+  const lang = toContentLang(params.lang)
   const pageUrl = `${baseUrl}/posts/${encodeURIComponent(data.post)}`
   const userUrl = data.work.user?.login
     ? `${baseUrl}/users/${encodeURIComponent(data.work.user.login)}`

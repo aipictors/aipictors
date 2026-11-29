@@ -21,6 +21,11 @@ import {
 import { Checkbox } from "~/components/ui/checkbox"
 import { setCookie, hasCookie } from "~/lib/cookie-utils"
 import { Shield, Eye, EyeOff, AlertTriangle } from "lucide-react"
+import {
+  FOREIGN_LOCALE_PATH,
+  buildLocalePath,
+  parseLocalePath,
+} from "~/utils/locale-path"
 
 type Props = {
   variant?: "compact" | "full" | "toggle" | "card"
@@ -62,8 +67,8 @@ export function SensitiveToggle({
   }, [location.pathname, cookieKey])
 
   const mapRankingPath = (pathname: string, enableR18: boolean) => {
-    const localePrefix = pathname.startsWith("/en/") ? "/en" : ""
-    const withoutLocale = localePrefix ? pathname.replace("/en", "") : pathname
+    const localePrefix = pathname.match(FOREIGN_LOCALE_PATH)?.[0] ?? ""
+    const withoutLocale = pathname.slice(localePrefix.length) || "/"
 
     if (enableR18) {
       if (/^\/rankings(\/.*)?$/.test(withoutLocale)) {
@@ -100,7 +105,6 @@ export function SensitiveToggle({
       return
     }
 
-    const isEnglish = locale === "en"
     let newPathname = location.pathname
 
     const mappedRankingPath = mapRankingPath(location.pathname, !isR18Mode)
@@ -115,13 +119,10 @@ export function SensitiveToggle({
       if (newPathname === "") newPathname = "/"
     } else {
       // R18モードをONにする
-      if (isEnglish) {
-        newPathname = location.pathname.startsWith("/en")
-          ? location.pathname.replace("/en", "/en/r")
-          : `/en/r${location.pathname}`
-      } else {
-        newPathname = `/r${location.pathname}`
-      }
+      newPathname = buildLocalePath(
+        locale,
+        `/r${parseLocalePath(location.pathname).remainder}`,
+      )
     }
 
     navigate(newPathname, { replace: true })

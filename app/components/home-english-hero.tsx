@@ -20,7 +20,7 @@ export function HomeEnglishHero() {
   const { pathname } = useLocation()
   const authContext = useContext(AuthContext)
 
-  if (getPathLocale(pathname) !== "en" || authContext.isLoggedIn) {
+  if (getPathLocale(pathname) === "ja" || authContext.isLoggedIn) {
     return null
   }
 

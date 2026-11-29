@@ -1,6 +1,7 @@
 import type { BreadcrumbList, CollectionPage, WithContext } from "schema-dts"
 import type { IntrospectionEnum } from "~/lib/introspection-enum"
 import type { SortType } from "~/types/sort-type"
+import { localePrefix, toLocale } from "~/utils/locale-path"
 
 export const ALBUM_WORKS_PER_PAGE = 32
 
@@ -156,7 +157,7 @@ export const toAlbumJsonLd = (props: {
   labels: { series: string }
 }): [WithContext<CollectionPage>, WithContext<BreadcrumbList>] => {
   const { album, works } = props
-  const homeUrl = props.lang === "en" ? `${props.siteUrl}/en` : props.siteUrl
+  const homeUrl = `${props.siteUrl}${localePrefix(toLocale(props.lang))}`
   const seriesListUrl = `${homeUrl}${isAdultAlbum(album) ? "/r" : ""}/albums`
   const pageUrl = `${homeUrl}/${album.user.login}/albums/${album.slug}`
   const imageUrl = toAlbumShareImageUrl(album)

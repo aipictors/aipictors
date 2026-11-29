@@ -134,6 +134,8 @@ export async function loader({ request, params, context }: LoaderFunctionArgs) {
           changefreq: page.changefreq,
           priority: page.priority,
         })),
+        // 固定ページ（画面の文が中心）は全言語の URL を載せる
+        { allLocales: true },
       ),
       ONE_DAY,
     )

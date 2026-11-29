@@ -3,19 +3,19 @@ import { useEffect } from "react"
 import { Button } from "~/components/ui/button"
 import { useTranslation } from "~/hooks/use-translation"
 import { Link } from "~/lib/app/locale-router"
-import { takeEnglishReturnPath } from "~/utils/checkout-locale"
+import { takeCheckoutReturnPath } from "~/utils/checkout-locale"
 
 /**
  * サブスクの決済をキャンセルした場合のページ（決済画面で「戻る」を押したとき）
  */
-export default function PlusCancel () {
+export default function PlusCancel() {
   const t = useTranslation()
 
   const navigate = useNavigate()
 
   // 英語のページから決済へ進んだ人は、英語のページに戻す（Stripe から戻る URL は日本語のページに決まっている）
   useEffect(() => {
-    const path = takeEnglishReturnPath()
+    const path = takeCheckoutReturnPath()
     if (path !== null) navigate(path, { replace: true })
   }, [])
 

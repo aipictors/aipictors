@@ -14,6 +14,7 @@ import { useTranslation } from "~/hooks/use-translation"
 import { Link } from "~/lib/app/locale-router"
 import { requestsGet } from "~/lib/requests-api"
 import { cn } from "~/lib/utils"
+import { parseLocalePath } from "~/utils/locale-path"
 
 export type RequestsHubTab = "find" | "open" | "manage" | "mine"
 
@@ -25,7 +26,7 @@ export type RequestsBadge = { received: number; toConfirm: number }
  * 規約などどのタブでもないページは null
  */
 export const requestsHubTab = (pathname: string): RequestsHubTab | null => {
-  const path = pathname.replace(/^\/(?:en|ja|r)(?=\/)/, "").replace(/\/$/, "")
+  const path = parseLocalePath(pathname).remainder.replace(/\/$/, "")
   if (path === "/requests" || path.startsWith("/requests/plans")) return "find"
   if (path === "/requests/new" || path === "/requests/showcase") return "find"
   if (path === "/requests/open" || path.startsWith("/requests/open/")) {

@@ -19,6 +19,7 @@ import { AuthContext } from "~/contexts/auth-context"
 import { useTranslation } from "~/hooks/use-translation"
 import { Link } from "~/lib/app/locale-router"
 import { cn } from "~/lib/utils"
+import { ANY_LOCALE_PATH } from "~/utils/locale-path"
 
 type Props = Readonly<{
   outlet: React.ReactNode
@@ -50,7 +51,12 @@ const NAV_ITEMS: NavItem[] = [
     icon: BookmarkIcon,
   },
   { to: "/my/likes", ja: "いいね", en: "Likes", icon: HeartIcon },
-  { to: "/requests/manage", ja: "リクエスト", en: "Requests", icon: HandCoinsIcon },
+  {
+    to: "/requests/manage",
+    ja: "リクエスト",
+    en: "Requests",
+    icon: HandCoinsIcon,
+  },
   {
     to: "/settings/creator-rewards",
     ja: "収益の受け取り",
@@ -67,7 +73,7 @@ const NAV_ITEMS: NavItem[] = [
  * いま開いているマイページの項目（/my は完全一致、それ以外は前方一致。/en などの言語付きも同じ）
  */
 const isActive = (pathname: string, to: string) => {
-  const path = pathname.replace(/^\/(en|ja)(?=\/|$)/, "") || "/"
+  const path = pathname.replace(ANY_LOCALE_PATH, "") || "/"
   if (to === "/my") return path === "/my" || path === "/my/"
   return path === to || path.startsWith(`${to}/`)
 }

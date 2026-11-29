@@ -41,6 +41,7 @@ import {
 import { writeContentMode } from "~/utils/content-mode"
 import { rememberRecentSearch } from "~/utils/recent-searches"
 import { buildSearchPath } from "~/utils/search-route"
+import { toContentLang } from "~/utils/locale-path"
 
 export async function loader(props: LoaderFunctionArgs) {
   return searchLoader(props)
@@ -268,7 +269,7 @@ export const meta: MetaFunction<typeof loader> = (props) => {
   const searchQuery = props.data?.searchQuery ?? ""
   const isSensitiveMode = props.data?.isSensitiveMode ?? false
 
-  const isEn = props.params.lang === "en"
+  const isEn = toContentLang(props.params.lang) === "en"
   const title = isEn
     ? searchQuery
       ? `${isSensitiveMode ? "R18 " : ""}Search results for "${searchQuery}" - Aipictors`

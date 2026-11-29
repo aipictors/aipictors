@@ -7,7 +7,7 @@ import { Button } from "~/components/ui/button"
 import { Input } from "~/components/ui/input"
 import { config } from "~/config"
 import { useTranslation } from "~/hooks/use-translation"
-import { getPathLocale } from "~/utils/locale-path"
+import { getPathLocale, localePrefix } from "~/utils/locale-path"
 
 type TagName = { name: string; enName: string | null }
 
@@ -83,7 +83,7 @@ export function TagsIndexView(props: Props) {
     navigate(tagPath(value))
   }
 
-  const homeUrl = locale === "en" ? `${config.siteURL}/en` : config.siteURL
+  const homeUrl = `${config.siteURL}${localePrefix(locale)}`
   const jsonLd = {
     "@context": "https://schema.org",
     "@type": "CollectionPage",

@@ -17,8 +17,12 @@ import { WorksIndexSortTabs } from "~/components/works-index/works-index-sort-ta
 import { config } from "~/config"
 import { useTranslation } from "~/hooks/use-translation"
 import { Link } from "~/lib/app/locale-router"
-import { getPathLocale } from "~/utils/locale-path"
+import {
+  getPathLocale,
+  localePrefix as toLocalePrefix,
+} from "~/utils/locale-path"
 import { toResizedImageUrl } from "~/utils/resized-image-url"
+import { getLocaleInfo } from "~/i18n/locales"
 
 const POSTS_INDEX_SORTS = ["new", "week", "popular"] as const
 
@@ -94,8 +98,8 @@ export function PostsIndexView(props: Props) {
   const location = useLocation()
   const { data } = props
 
-  const isEnglish = getPathLocale(location.pathname) === "en"
-  const localePrefix = isEnglish ? "/en" : ""
+  const pathLocale = getPathLocale(location.pathname)
+  const localePrefix = toLocalePrefix(pathLocale)
   const toPath = (path: string) => `${localePrefix}${path}`
 
   const sortParam = data.sort === "new" ? null : data.sort
@@ -161,7 +165,7 @@ export function PostsIndexView(props: Props) {
       "AI illustrations, photos, videos, and novels posted on Aipictors.",
     ),
     url: pageUrl,
-    inLanguage: isEnglish ? "en" : "ja",
+    inLanguage: getLocaleInfo(pathLocale).hreflang,
     isPartOf: { "@type": "WebSite", name: "Aipictors", url: `${homeUrl}/` },
     mainEntity: {
       "@type": "ItemList",

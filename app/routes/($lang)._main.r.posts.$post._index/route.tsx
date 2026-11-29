@@ -40,6 +40,11 @@ import {
   isIndexableSensitiveWork,
   isSuggestableSensitiveTag,
 } from "~/utils/sensitive-tag-filter"
+import {
+  toLocale,
+  toContentLang,
+  localePrefix as toLocalePrefix,
+} from "~/utils/locale-path"
 
 /**
  * 予約投稿などで見つからないときは、持ち主なら下書き表示に移す
@@ -169,11 +174,11 @@ export const meta: MetaFunction = (props) => {
 
   const work = props.data as { work: FragmentOf<typeof workArticleFragment> }
 
-  const localePrefix = props.params.lang === "en" ? "/en" : ""
+  const localePrefix = toLocalePrefix(toLocale(props.params.lang))
   const baseUrl = `${config.siteURL}${localePrefix}`
   const pageUrl = `${baseUrl}/r/posts/${encodeURIComponent(props.params.post ?? work.work.id)}`
 
-  const isEn = props.params.lang === "en"
+  const isEn = toContentLang(props.params.lang) === "en"
   const workTitle =
     isEn && work.work.enTitle.length > 0 ? work.work.enTitle : work.work.title
   const userName = work.work.user?.name ?? ""
@@ -250,9 +255,9 @@ export default function Work() {
     return null
   }
 
-  const localePrefix = params.lang === "en" ? "/en" : ""
+  const localePrefix = toLocalePrefix(toLocale(params.lang))
   const baseUrl = `${config.siteURL}${localePrefix}`
-  const lang = params.lang === "en" ? "en" : "ja"
+  const lang = toContentLang(params.lang)
   const pageUrl = `${baseUrl}/r/posts/${encodeURIComponent(data.post)}`
   const userUrl = data.work.user?.login
     ? `${baseUrl}/users/${encodeURIComponent(data.work.user.login)}`

@@ -1,10 +1,11 @@
+import { FOREIGN_LOCALE_PATH } from "~/utils/locale-path"
 /**
  * DB の過負荷などでページを作れなかったときの画面。
  * 波は数十秒で収まるので、ブラウザでは自動で読み込み直す（同じページは 1 分に 3 回まで）。
  * 検索エンジンには 503 と Retry-After で「あとで来て」と伝える
  */
 export const createTemporarilyUnavailablePage = (pathname: string) => {
-  const isEn = /^\/en(?:\/|$)/.test(pathname)
+  const isEn = FOREIGN_LOCALE_PATH.test(pathname)
   const title = isEn ? "We're a little busy" : "少し混み合っています"
   const waiting = isEn
     ? "We're a little busy right now. Reloading automatically…"

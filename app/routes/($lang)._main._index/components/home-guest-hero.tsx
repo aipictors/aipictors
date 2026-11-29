@@ -18,7 +18,7 @@ export function HomeGuestHero() {
   const authContext = useContext(AuthContext)
   const t = useTranslation()
 
-  if (getPathLocale(pathname) === "en" || authContext.isLoggedIn) {
+  if (getPathLocale(pathname) !== "ja" || authContext.isLoggedIn) {
     return null
   }
 

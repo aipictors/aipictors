@@ -1,5 +1,6 @@
 import type { Thing, WithContext } from "schema-dts"
 import { config } from "~/config"
+import { localePrefix, toLocale } from "~/utils/locale-path"
 
 type Item = {
   name: string
@@ -25,10 +26,13 @@ type Props = {
 export function createCollectionJsonLd(
   props: Props,
 ): Array<WithContext<Thing>> {
-  const prefix = props.lang === "en" ? "/en" : ""
+  const prefix = localePrefix(toLocale(props.lang))
   const toUrl = (path: string) => `${config.siteURL}${prefix}${path}`
 
-  const breadcrumbs = [...(props.parents ?? []), { name: props.name, path: props.path }]
+  const breadcrumbs = [
+    ...(props.parents ?? []),
+    { name: props.name, path: props.path },
+  ]
 
   return [
     {

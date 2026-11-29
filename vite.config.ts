@@ -8,6 +8,7 @@ import tailwindcss from "@tailwindcss/vite"
 import type { Plugin } from "vite"
 import { defineConfig } from "vite"
 import tsconfigPaths from "vite-tsconfig-paths"
+import { i18nTemplateIds } from "./scripts/i18n/vite-plugin"
 
 /**
  * クライアントのビルドで出た CSS を build/critical-css-source.json に書き出す。
@@ -101,6 +102,8 @@ export default defineConfig({
     },
   },
   plugins: [
+    // 変数入りの英語の文に翻訳の ID を付ける（app/i18n/README.md）
+    i18nTemplateIds(),
     cloudflareDevProxyVitePlugin(),
     remix({
       future: {

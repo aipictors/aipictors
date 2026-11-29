@@ -10,13 +10,14 @@ import {
 import { SidebarProvider } from "~/components/sidebar-provider"
 import { useTranslation } from "~/hooks/use-translation"
 import HomeHeader from "~/routes/($lang)._main._index/components/home-header"
+import { isSupportedLocale } from "~/i18n/locales"
 
 /**
  * /foo/requests の foo が言語として受け付けられてしまうので、404 にする（_main と同じ）
  */
 export function loader(props: LoaderFunctionArgs) {
   const lang = props.params.lang
-  if (lang !== undefined && lang !== "en" && lang !== "ja" && lang !== "r") {
+  if (lang !== undefined && !isSupportedLocale(lang) && lang !== "r") {
     throw new Response("Not Found", { status: 404 })
   }
   return null

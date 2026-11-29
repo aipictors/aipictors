@@ -8,7 +8,7 @@ import { META } from "~/config"
 import { HelpArticle } from "~/routes/($lang)._main.help._index/components/help-article"
 import { LEGACY_TAB_TO_SECTION } from "~/routes/($lang)._main.help._index/components/help-sections"
 import { createMeta } from "~/utils/create-meta"
-import { buildLocalePath } from "~/utils/locale-path"
+import { buildLocalePath, toLocale } from "~/utils/locale-path"
 
 /**
  * ヘルプページ（使い方ガイドの入口）
@@ -20,10 +20,7 @@ export async function loader(props: LoaderFunctionArgs) {
     const id = LEGACY_TAB_TO_SECTION[tab]
     const path =
       id === undefined ? "/help" : id === "faq" ? "/help/faq" : `/help/${id}`
-    return redirect(
-      buildLocalePath(props.params.lang === "en" ? "en" : "ja", path),
-      301,
-    )
+    return redirect(buildLocalePath(toLocale(props.params.lang), path), 301)
   }
   return {}
 }

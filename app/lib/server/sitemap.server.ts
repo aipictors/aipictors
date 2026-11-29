@@ -1,4 +1,5 @@
 import { config } from "~/config"
+import { LOCALES, type SupportedLocale } from "~/i18n/locales"
 import {
   buildLocalePath,
   isJaOnlyPath,
@@ -49,11 +50,14 @@ const escapeXml = (value: string) =>
     .replace(/[\u0000-\u0008\u000B\u000C\u000E-\u001F]/g, "")
 
 /**
- * 日本語と英語の両方の URL を、互いの別言語版として載せる（hreflang）
+ * 各言語の URL を、互いの別言語版として載せる（hreflang）。
+ * - allLocales: すべての言語（固定ページ）。指定しないときは日本語と英語だけ
+ *   （タグ・ユーザーなど数の多いものまで全言語にすると、ファイルが十数倍になり作る CPU も増える。
+ *   ほかの言語の URL は、各ページの <link rel="alternate" hreflang> から検索エンジンがたどる）
  */
-const toLocalizedUrls = (url: SitemapUrl) => {
+const toLocalizedUrls = (url: SitemapUrl, allLocales: boolean) => {
   const path = url.loc.slice(SITE_URL.length) || "/"
-  // R18 のページ・日本語だけのページ（解説記事）・作品の詳細ページ（英語版は noindex）は英語の検索に広げない
+  // R18 のページ・日本語だけのページ（解説記事）・作品の詳細ページ（日本語以外は noindex）は日本語以外の検索に広げない
   if (
     parseLocalePath(path).isSensitive ||
     isJaOnlyPath(path) ||
@@ -62,32 +66,40 @@ const toLocalizedUrls = (url: SitemapUrl) => {
   ) {
     return [{ url, loc: url.loc, alternates: "" }]
   }
-  const ja = `${SITE_URL}${buildLocalePath("ja", path)}`
-  const en = `${SITE_URL}${buildLocalePath("en", path)}`
+  const locales = LOCALES.filter(
+    (locale) => allLocales || locale.code === "ja" || locale.code === "en",
+  )
+  const toLoc = (code: SupportedLocale) =>
+    `${SITE_URL}${buildLocalePath(code, path)}`
   const alternates = [
-    `<xhtml:link rel="alternate" hreflang="ja" href="${escapeXml(ja)}"/>`,
-    `<xhtml:link rel="alternate" hreflang="en" href="${escapeXml(en)}"/>`,
-    `<xhtml:link rel="alternate" hreflang="x-default" href="${escapeXml(en)}"/>`,
+    ...locales.map(
+      (locale) =>
+        `<xhtml:link rel="alternate" hreflang="${locale.hreflang}" href="${escapeXml(toLoc(locale.code))}"/>`,
+    ),
+    `<xhtml:link rel="alternate" hreflang="x-default" href="${escapeXml(toLoc("en"))}"/>`,
   ].join("")
-  return [
-    { url, loc: ja, alternates },
-    {
-      url: {
-        ...url,
-        images: url.images?.map((image) => ({
-          ...image,
-          title: image.enTitle || image.title,
-        })),
-      },
-      loc: en,
-      alternates,
-    },
-  ]
+  return locales.map((locale) => ({
+    url:
+      locale.code === "ja"
+        ? url
+        : {
+            ...url,
+            images: url.images?.map((image) => ({
+              ...image,
+              title: image.enTitle || image.title,
+            })),
+          },
+    loc: toLoc(locale.code),
+    alternates,
+  }))
 }
 
-export function toUrlSetXml(urls: SitemapUrl[]): string {
+export function toUrlSetXml(
+  urls: SitemapUrl[],
+  options: { allLocales?: boolean } = {},
+): string {
   const body = urls
-    .flatMap(toLocalizedUrls)
+    .flatMap((url) => toLocalizedUrls(url, options.allLocales === true))
     .map(({ url, loc, alternates }) => {
       const parts = [`<loc>${escapeXml(loc)}</loc>`, alternates]
       if (url.lastmod) parts.push(`<lastmod>${url.lastmod}</lastmod>`)

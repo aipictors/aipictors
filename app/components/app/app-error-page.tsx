@@ -2,7 +2,7 @@ import { useLocation } from "@remix-run/react"
 import { useEffect, useState } from "react"
 import { AppStatusPageShell } from "~/components/app/app-status-page-shell"
 import { useTranslation } from "~/hooks/use-translation"
-import { getPathLocale } from "~/utils/locale-path"
+import { getPathLocale, localePrefix } from "~/utils/locale-path"
 import { ERROR_LINES, getDailyLineIndex } from "~/utils/pictor-chan-lines"
 
 /** 同じページは 1 分に 3 回まで読み込み直す（temporarily-unavailable-page と同じ決まり）。回数を超えたら null */
@@ -33,10 +33,10 @@ type Props = Readonly<{
  * エラー時に .data URL を検知してリダイレクトする。
  * エラーの詳細は画面に出さず、コンソールにだけ残す
  */
-export function AppErrorPage (props: Props): React.ReactNode {
+export function AppErrorPage(props: Props): React.ReactNode {
   const t = useTranslation()
   const { pathname } = useLocation()
-  const prefix = getPathLocale(pathname) === "en" ? "/en" : ""
+  const prefix = localePrefix(getPathLocale(pathname))
 
   const [line] = useState(
     () => ERROR_LINES[getDailyLineIndex(ERROR_LINES.length, new Date())],
@@ -73,9 +73,7 @@ export function AppErrorPage (props: Props): React.ReactNode {
     message.includes(".data")
   ) {
     // 正規表現でエラー内の URL を抽出
-    const match = message.match(
-      /https:\/\/www\.aipictors\.com\/[^\s]+\.data/,
-    )
+    const match = message.match(/https:\/\/www\.aipictors\.com\/[^\s]+\.data/)
     if (match) {
       const originalUrl = match[0]
       const redirectUrl = originalUrl.replace(/\.data$/, "") // .data を取り除く

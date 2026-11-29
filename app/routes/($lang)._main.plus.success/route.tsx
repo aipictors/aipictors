@@ -9,7 +9,7 @@ import { useTranslation } from "~/hooks/use-translation"
 import { InviteLinkRow } from "~/components/invite-link-row"
 import { clearTrialStatusCache } from "~/hooks/use-lite-offer"
 import { fetchTrialStatus } from "~/lib/trial-api"
-import { takeEnglishReturnPath } from "~/utils/checkout-locale"
+import { takeCheckoutReturnPath } from "~/utils/checkout-locale"
 import { toApproxUsdText } from "~/utils/to-approx-usd-text"
 import { toTrialDateText } from "~/utils/to-trial-date-text"
 import {
@@ -31,7 +31,7 @@ export default function PlusSuccess() {
 
   // 英語のページから決済へ進んだ人は、英語のページに戻す（Stripe から戻る URL は日本語のページに決まっている）
   useEffect(() => {
-    const path = takeEnglishReturnPath()
+    const path = takeCheckoutReturnPath()
     if (path !== null) navigate(path, { replace: true })
   }, [])
 

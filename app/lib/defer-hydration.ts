@@ -1,3 +1,4 @@
+import { OPTIONAL_ANY_LOCALE_PREFIX } from "~/utils/locale-path"
 /**
  * Remix が出す JS の読み込み（<link rel="modulepreload"> と body の最後の <script type="module">）を、
  * ブラウザが最初の描画を済ませてから始めるように書き換える。
@@ -21,8 +22,9 @@ const HYDRATE_IDLE_MS = 10000
  * 操作されるまで hydration を待つページ（読むのが中心のページ）。
  * 生成・投稿・設定などの操作が中心のページは、これまでどおりすぐ hydration する
  */
-const INTERACTION_HYDRATION_PATH =
-  /^(?:\/(?:ja|en))?(?:\/r)?(?:\/(?:home|new-works|posts|novels|notes|rankings|ai-rankings|search|themes(?:\/\d{4}\/\d{1,2}\/\d{1,2})?|posts\/[^/]+|stickers(?:\/\d+)?|tags\/[^/]+|models\/(?!upload$|library$|u$)[^/]+|users\/[^/]+))?\/?$/
+const INTERACTION_HYDRATION_PATH = new RegExp(
+  String.raw`^${OPTIONAL_ANY_LOCALE_PREFIX}(?:\/r)?(?:\/(?:home|new-works|posts|novels|notes|rankings|ai-rankings|search|themes(?:\/\d{4}\/\d{1,2}\/\d{1,2})?|posts\/[^/]+|stickers(?:\/\d+)?|tags\/[^/]+|models\/(?!upload$|library$|u$)[^/]+|users\/[^/]+))?\/?$`,
+)
 
 export const shouldWaitForInteraction = (pathname: string): boolean =>
   INTERACTION_HYDRATION_PATH.test(pathname)

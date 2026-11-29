@@ -69,6 +69,12 @@ import {
   RankMedalBadge,
 } from "~/components/ranking/ranking-medal"
 import { toIconImageUrl } from "~/utils/with-icon-url-fallback"
+import {
+  localePrefix,
+  parseLocalePath,
+  toContentLang,
+  toLocale,
+} from "~/utils/locale-path"
 
 const DEFAULT_WORK_ORDER_BY: IntrospectionEnum<"WorkOrderBy"> = "DATE_CREATED"
 
@@ -87,7 +93,8 @@ const SENSITIVE_EVENT_WORK_RATINGS: IntrospectionEnum<"Rating">[] = [
 
 /** R18 版のイベントページか（/r/events/… も同じ画面で、作品だけ R18・R18G にする） */
 const isSensitiveEventPath = (pathname: string) =>
-  /^(\/en)?\/r\/events\//.test(pathname)
+  parseLocalePath(pathname).isSensitive &&
+  parseLocalePath(pathname).remainder.startsWith("/events/")
 
 type NormalizedEvent = {
   /** 公式が主催する枠（ピックアップモデルのお題など） */
@@ -604,7 +611,7 @@ const createEventJsonLd = (props: {
   lang?: string
 }): Array<WithContext<Thing>> => {
   const event = props.event
-  const prefix = props.lang === "en" ? "/en" : ""
+  const prefix = localePrefix(toLocale(props.lang))
   const pageUrl = `${config.siteURL}${prefix}/events/${event.slug}`
   const works = (event.works as EventWork[]).filter(
     (work) => work.rating !== "R18" && work.rating !== "R18G",
@@ -693,7 +700,8 @@ const createEventJsonLd = (props: {
         {
           "@type": "ListItem",
           position: 2,
-          name: props.lang === "en" ? "Events" : "イベント・企画",
+          name:
+            toContentLang(props.lang) === "en" ? "Events" : "イベント・企画",
           item: `${config.siteURL}${prefix}/events`,
         },
         {
@@ -847,7 +855,7 @@ export default function EventDetailPage() {
           .slice(0, 3)
       : []
 
-  const pageUrl = `${config.siteURL}${params.lang === "en" ? "/en" : ""}/events/${event.slug}`
+  const pageUrl = `${config.siteURL}${localePrefix(toLocale(params.lang))}/events/${event.slug}`
 
   const shareText = hasJoined
     ? t("「{{title}}」に参加しました！{{tag}}", 'I joined "{{title}}"! {{tag}}')

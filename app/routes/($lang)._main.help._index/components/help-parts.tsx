@@ -17,6 +17,13 @@ import type {
   HelpFaq,
   HelpSection,
 } from "~/routes/($lang)._main.help._index/components/help-sections"
+import {
+  buildLocalePath,
+  localePrefix,
+  type SupportedLocale,
+} from "~/utils/locale-path"
+import { getLocaleInfo } from "~/i18n/locales"
+import { translate } from "~/i18n/runtime"
 
 export const HELP_SITE_URL = "https://www.aipictors.com"
 
@@ -24,13 +31,13 @@ export const HELP_SITE_URL = "https://www.aipictors.com"
 export const helpSectionPath = (section: Pick<HelpSection, "id">) =>
   `/help/${section.id}`
 
-/** 構造化データに入れる絶対 URL（英語は /en を付ける） */
-export const toHelpAbsoluteUrl = (path: string, isEnglish: boolean) =>
-  `${HELP_SITE_URL}${isEnglish ? "/en" : ""}${path}`
+/** 構造化データに入れる絶対 URL（日本語以外は /en・/ko などを付ける） */
+export const toHelpAbsoluteUrl = (path: string, locale: SupportedLocale) =>
+  `${HELP_SITE_URL}${localePrefix(locale)}${path}`
 
 /** パンくずの構造化データ（Aipictors → 使い方ガイド → …） */
 export function createHelpBreadcrumb(
-  isEnglish: boolean,
+  locale: SupportedLocale,
   items: Array<{ name: string; path: string }>,
 ): WithContext<BreadcrumbList> {
   return {
@@ -41,13 +48,13 @@ export function createHelpBreadcrumb(
         "@type": "ListItem",
         position: 1,
         name: "Aipictors",
-        item: `${HELP_SITE_URL}${isEnglish ? "/en" : "/"}`,
+        item: `${HELP_SITE_URL}${buildLocalePath(locale, "/")}`,
       },
       ...items.map((item, index) => ({
         "@type": "ListItem" as const,
         position: index + 2,
         name: item.name,
-        item: toHelpAbsoluteUrl(item.path, isEnglish),
+        item: toHelpAbsoluteUrl(item.path, locale),
       })),
     ],
   }
@@ -55,19 +62,19 @@ export function createHelpBreadcrumb(
 
 /** よくある質問の構造化データ */
 export function createHelpFaqJsonLd(
-  isEnglish: boolean,
+  locale: SupportedLocale,
   faqs: HelpFaq[],
 ): WithContext<FAQPage> {
   return {
     "@context": "https://schema.org",
     "@type": "FAQPage",
-    inLanguage: isEnglish ? "en" : "ja",
+    inLanguage: getLocaleInfo(locale).hreflang,
     mainEntity: faqs.map((faq) => ({
       "@type": "Question",
-      name: isEnglish ? faq.q.en : faq.q.ja,
+      name: translate(locale, faq.q.ja, faq.q.en),
       acceptedAnswer: {
         "@type": "Answer",
-        text: isEnglish ? faq.a.en : faq.a.ja,
+        text: translate(locale, faq.a.ja, faq.a.en),
       },
     })),
   }

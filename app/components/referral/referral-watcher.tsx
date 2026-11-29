@@ -31,9 +31,10 @@ import {
   trackGrowthEvent,
   trackGrowthEventOnce,
 } from "~/utils/track-growth-event"
+import { OPTIONAL_ANY_LOCALE_PREFIX } from "~/utils/locale-path"
 
 /** 紹介ページ（/invite）では、ページの中に同じ案内があるので下の案内は出さない */
-const INVITE_PATH = /^\/(?:en\/|ja\/)?invite\/?$/
+const INVITE_PATH = new RegExp(`^${OPTIONAL_ANY_LOCALE_PREFIX}/invite/?$`)
 
 /** 登録の直後はアカウントの記録がまだ読めないことがあるので、少し待って試し直す */
 const RETRY_DELAYS_MS = [4000, 10000]
@@ -101,7 +102,9 @@ export function ReferralWatcher() {
       countReferralAttempt(referral)
       const response = await fetch("/api/referral/attach", {
         method: "POST",
-        headers: await getViewerRequestHeaders({ includeJsonContentType: true }),
+        headers: await getViewerRequestHeaders({
+          includeJsonContentType: true,
+        }),
         body: JSON.stringify({
           code: referral.code,
           deviceId: getReferralDeviceId(),
@@ -231,7 +234,9 @@ export function ReferralWatcher() {
         </p>
       </div>
       {/* biome-ignore lint/a11y/noStaticElementInteractions: 中のボタンのクリックを数えるだけ */}
-      <div onClickCapture={() => trackGrowthEvent("ref_register_click", "banner")}>
+      <div
+        onClickCapture={() => trackGrowthEvent("ref_register_click", "banner")}
+      >
         <LoginDialogButton
           label={t("無料で登録", "Sign up")}
           className={cn(referralCtaClassName, "h-10 px-3 text-sm")}

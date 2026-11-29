@@ -39,7 +39,9 @@ import { ScrollArea } from "~/components/ui/scroll-area"
 import { UserAvatarWithFrame } from "~/components/user/user-avatar-with-frame"
 import { AuthContext } from "~/contexts/auth-context"
 import { useLocale } from "~/hooks/use-locale"
+import { LocaleRadioItems } from "~/components/locale/locale-radio-items"
 import { useTranslation } from "~/hooks/use-translation"
+import { switchLocale } from "~/i18n/switch-locale"
 import { Link } from "~/lib/app/locale-router"
 import {
   getViewerRequestHeaders,
@@ -47,7 +49,6 @@ import {
 } from "~/lib/viewer-request-headers"
 import { MenuItemLink } from "~/routes/($lang)._main._index/components/menu-item-link"
 import { fetchCoinSummaryShared } from "~/utils/fetch-coin-summary-shared"
-import { buildLocalePath } from "~/utils/locale-path"
 import { toIconImageUrl } from "~/utils/with-icon-url-fallback"
 import { userNavigationStyles } from "./user-navigation-styles"
 
@@ -177,18 +178,7 @@ function UserNavigationMenuContent(props: Props) {
   }
 
   const setLocale = (locale: string) => {
-    if (typeof document !== "undefined") {
-      document.cookie = `locale=${locale}; path=/; max-age=31536000; SameSite=Lax`
-    }
-
-    const newUrl = `${buildLocalePath(
-      locale === "en" ? "en" : "ja",
-      location.pathname,
-    )}${location.search}${location.hash}`
-
-    if (`${location.pathname}${location.search}${location.hash}` !== newUrl) {
-      navigate(newUrl)
-    }
+    switchLocale(locale, navigate)
   }
 
   const setMode = (theme: string) => {
@@ -464,12 +454,7 @@ function UserNavigationMenuContent(props: Props) {
                   setLocale(newLocale)
                 }}
               >
-                <DropdownMenuRadioItem value="ja">
-                  {t("日本語", "日本語")}
-                </DropdownMenuRadioItem>
-                <DropdownMenuRadioItem value="en">
-                  {t("English", "English")}
-                </DropdownMenuRadioItem>
+                <LocaleRadioItems />
               </DropdownMenuRadioGroup>
             </DropdownMenuSubContent>
           </DropdownMenuPortal>

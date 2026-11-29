@@ -24,8 +24,9 @@ import { GUIDE_SUMMARIES } from "~/lib/guides/guide-summaries"
 import type { SeoHubData } from "~/lib/seo-hubs/seo-hub-data.server"
 import { buildHubIntro, buildHubTitle } from "~/lib/seo-hubs/seo-hub-text"
 import { cn } from "~/lib/utils"
-import { getPathLocale } from "~/utils/locale-path"
+import { getPathLocale, localePrefix, toContentLang } from "~/utils/locale-path"
 import { toResizedImageUrl } from "~/utils/resized-image-url"
+import { getLocaleInfo } from "~/i18n/locales"
 
 type Props = { data: SeoHubData }
 
@@ -172,9 +173,10 @@ export function SeoHubView(props: Props) {
   const { data } = props
   const t = useTranslation()
   const location = useLocation()
-  const locale = getPathLocale(location.pathname)
+  const pathLocale = getPathLocale(location.pathname)
+  const locale = toContentLang(pathLocale)
   const prefix = data.isSensitive ? "/r" : ""
-  const homeUrl = locale === "en" ? `${config.siteURL}/en` : config.siteURL
+  const homeUrl = `${config.siteURL}${localePrefix(pathLocale)}`
   const indexPath = `${prefix}/prompts`
   const listPath =
     data.type === "model"
@@ -206,7 +208,7 @@ export function SeoHubView(props: Props) {
       "@type": "CollectionPage",
       name: title,
       url: `${homeUrl}${pagePath}`,
-      inLanguage: locale,
+      inLanguage: getLocaleInfo(pathLocale).hreflang,
       ...(data.isSensitive && { isFamilyFriendly: false }),
       about: {
         "@type": data.type === "model" ? "SoftwareApplication" : "Thing",

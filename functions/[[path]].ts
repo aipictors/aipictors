@@ -32,6 +32,7 @@ import {
   buildLocalePath,
   getPathLocale,
   normalizeLocalePath,
+  OPTIONAL_ANY_LOCALE_PREFIX,
 } from "../app/utils/locale-path"
 // @ts-ignore - scripts/write-build-version.mjs が書き出す
 import buildVersion from "../build/build-version.json"
@@ -59,9 +60,7 @@ const loadCriticalCssSource = async () =>
   (await import("../build/critical-css-source.json")).default
 
 // デプロイごとにキャッシュのキーを変える
-const edgePageCache = createEdgePageCache(
-  String(buildVersion.version),
-)
+const edgePageCache = createEdgePageCache(String(buildVersion.version))
 
 /**
  * メンテナンス状態のキャッシュの場所（app/root.tsx の loader も同じものを読む）
@@ -226,15 +225,20 @@ const isLocaleRedirectTarget = (request: Request, url: URL): boolean => {
 }
 
 /**
- * 言語の転送先が「同じページの英語版」か（/home → /en/home）。パスの整理（/ja/home → /home など）は転送のままにする
+ * 言語の転送先が「同じページのほかの言語版」か（/home → /en/home・/ko/home）。
+ * パスの整理（/ja/home → /home など）は転送のままにする
  */
-const isInPlaceLocaleSwitch = (from: URL, to: URL): boolean =>
-  from.origin === to.origin &&
-  from.search === to.search &&
-  normalizeLocalePath(from.pathname) === from.pathname &&
-  getPathLocale(from.pathname) === "ja" &&
-  getPathLocale(to.pathname) === "en" &&
-  buildLocalePath("en", from.pathname) === to.pathname
+const isInPlaceLocaleSwitch = (from: URL, to: URL): boolean => {
+  const toLocale = getPathLocale(to.pathname)
+  return (
+    from.origin === to.origin &&
+    from.search === to.search &&
+    normalizeLocalePath(from.pathname) === from.pathname &&
+    getPathLocale(from.pathname) === "ja" &&
+    toLocale !== "ja" &&
+    buildLocalePath(toLocale, from.pathname) === to.pathname
+  )
+}
 
 /**
  * リクエストだけを差し替えた ctx（関数は元の ctx に結びつけておく）
@@ -553,7 +557,9 @@ const getMaintenanceStatus = async (
 }
 
 /** 生成画面（/generation 以下、ページのデータの .data も） */
-const GENERATION_PAGE_PATH = /^\/(?:(?:ja|en)\/)?generation(?:[/.]|$)/
+const GENERATION_PAGE_PATH = new RegExp(
+  `^${OPTIONAL_ANY_LOCALE_PREFIX}/generation(?:[/.]|$)`,
+)
 
 /** メンテナンス中にページではなく JSON を返すもの（API・ページのデータ・送信） */
 const isMaintenanceJsonRequest = (request: Request, url: URL): boolean => {
@@ -675,7 +681,10 @@ export const onRequest: PagesFunction = async (ctx) => {
       return await imageResize.fetch(ctx.request)
     } catch {
       // 大きい画像の変換でメモリが足りなかったときは、元の画像を見せる
-      const key = new URL(ctx.request.url).pathname.split("/").slice(3).join("/")
+      const key = new URL(ctx.request.url).pathname
+        .split("/")
+        .slice(3)
+        .join("/")
       return new Response(null, {
         status: 302,
         headers: {
@@ -697,7 +706,8 @@ export const onRequest: PagesFunction = async (ctx) => {
       // 配信のキャッシュに置いて、別の拠点でも描画し直さない
       "Cache-Control": "public, max-age=172800",
     }
-    if (cached !== null) return new Response(cached, { headers: contextHeaders })
+    if (cached !== null)
+      return new Response(cached, { headers: contextHeaders })
     // HTML を別の拠点で描画したときは、この拠点にデータがないので描画し直す
     const pagePath = earlyUrl.searchParams.get("p")
     if (!pagePath?.startsWith("/") || pagePath.startsWith("//")) {
@@ -1067,7 +1077,7 @@ export const onRequest: PagesFunction = async (ctx) => {
   if (isLocaleRedirectTarget(ctx.request, requestUrl)) {
     const localeRedirect = checkLocaleRedirect(ctx.request)
     if (localeRedirect !== null) {
-      // 英語のブラウザで言語のない URL（/home など）を開いたときは、転送せずに英語のページをそのまま返す。
+      // 日本語以外のブラウザで言語のない URL（/home など）を開いたときは、転送せずにその言語のページをそのまま返す。
       // 転送すると往復が 1 回増え、英語で測る PageSpeed Insights でも /home だけ遅く測られていた
       const target = new URL(localeRedirect.headers.Location, requestUrl)
       if (isInPlaceLocaleSwitch(requestUrl, target)) {

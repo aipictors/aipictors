@@ -21,7 +21,11 @@ import {
 import { WorksIndexSortTabs } from "~/components/works-index/works-index-sort-tabs"
 import { config as siteConfig } from "~/config"
 import { useTranslation } from "~/hooks/use-translation"
-import { getPathLocale } from "~/utils/locale-path"
+import {
+  getPathLocale,
+  localePrefix as toLocalePrefix,
+} from "~/utils/locale-path"
+import { getLocaleInfo } from "~/i18n/locales"
 
 type Props = {
   data: ReadingWorksData
@@ -42,8 +46,8 @@ export function ReadingWorksPage(props: Props) {
   const { data } = props
   const reading = READING_CONFIGS[data.kind]
 
-  const isEnglish = getPathLocale(location.pathname) === "en"
-  const localePrefix = isEnglish ? "/en" : ""
+  const pathLocale = getPathLocale(location.pathname)
+  const localePrefix = toLocalePrefix(pathLocale)
   /** 一覧・作品・作者のページ。R18 の一覧では /r のページへつなぐ（全年齢へ移らない） */
   const toPath = (path: string) =>
     `${localePrefix}${data.isSensitive ? "/r" : ""}${path}`
@@ -73,7 +77,7 @@ export function ReadingWorksPage(props: Props) {
     name: text(h1),
     description: text(description),
     url: pageUrl,
-    inLanguage: isEnglish ? "en" : "ja",
+    inLanguage: getLocaleInfo(pathLocale).hreflang,
     isPartOf: { "@type": "WebSite", name: "Aipictors", url: `${homeUrl}/` },
     mainEntity: {
       "@type": "ItemList",

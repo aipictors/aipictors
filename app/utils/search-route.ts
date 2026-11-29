@@ -1,3 +1,4 @@
+import { OPTIONAL_LOCALE_PREFIX } from "~/utils/locale-path"
 type SearchPathOptions = {
   basePath?: string
 }
@@ -41,8 +42,15 @@ export function buildSearchPath(
   return query ? `${basePath}?${query}` : basePath
 }
 
+const SEARCH_TERM_PATH = new RegExp(
+  `^${OPTIONAL_LOCALE_PREFIX}/(?:r/)?search/([^/?#]+)`,
+)
+const SEARCH_PATH = new RegExp(
+  `^${OPTIONAL_LOCALE_PREFIX}/(?:r/)?search(?:/|$)`,
+)
+
 export function getSearchTermFromPathname(pathname: string): string | null {
-  const match = pathname.match(/^(?:\/en)?\/(?:r\/)?search\/([^/?#]+)/)
+  const match = pathname.match(SEARCH_TERM_PATH)
 
   if (!match) {
     return null
@@ -52,5 +60,5 @@ export function getSearchTermFromPathname(pathname: string): string | null {
 }
 
 export function isSearchPathname(pathname: string): boolean {
-  return /^(?:\/en)?\/(?:r\/)?search(?:\/|$)/.test(pathname)
+  return SEARCH_PATH.test(pathname)
 }

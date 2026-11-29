@@ -1,10 +1,7 @@
 import type { HeadersFunction } from "@remix-run/cloudflare"
 import { config, META } from "~/config"
 import type { SeoHubData } from "~/lib/seo-hubs/seo-hub-data.server"
-import {
-  buildHubDescription,
-  buildHubTitle,
-} from "~/lib/seo-hubs/seo-hub-text"
+import { buildHubDescription, buildHubTitle } from "~/lib/seo-hubs/seo-hub-text"
 import { createMeta } from "~/utils/create-meta"
 import { createSensitiveMeta } from "~/utils/create-sensitive-meta"
 
@@ -22,9 +19,11 @@ export const seoHubHeaders: HeadersFunction = () => ({
 })
 
 export function seoHubMeta(data: SeoHubData | undefined, lang?: string) {
-  const locale = lang === "en" ? "en" : "ja"
   if (!data) {
-    return [{ title: "404 - Aipictors" }, { name: "robots", content: "noindex" }]
+    return [
+      { title: "404 - Aipictors" },
+      { name: "robots", content: "noindex" },
+    ]
   }
   const values = {
     title: buildHubTitle(data, "ja"),
@@ -38,8 +37,8 @@ export function seoHubMeta(data: SeoHubData | undefined, lang?: string) {
   }
   const metaData = { ...META.TAGS, isIndex: data.isIndexable }
   return data.isSensitive
-    ? createSensitiveMeta(metaData, values, locale)
-    : createMeta(metaData, values, locale)
+    ? createSensitiveMeta(metaData, values, lang)
+    : createMeta(metaData, values, lang)
 }
 
 type HubIndexMetaInput = {
