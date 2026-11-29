@@ -195,8 +195,8 @@ export function Scene3dButton(props: Props) {
                     result.characterPrompt !== ""
                       ? {
                           description: t(
-                            "人形のキャラもプロンプトに足しました",
-                            "Also added the figures' characters to the prompt",
+                            "人形のキャラ・背景もプロンプトに足しました",
+                            "Also added the characters and background to the prompt",
                           ),
                         }
                       : undefined,

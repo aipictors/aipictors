@@ -3,6 +3,7 @@ import {
   createStandingPose,
   type ScenePerson,
 } from "~/routes/($lang).generation._index/utils/scene-3d"
+import type { SceneBackground } from "~/routes/($lang).generation._index/utils/scene-3d-background"
 
 /** 3D で作ったものを生成にどう使うか */
 export type Scene3dOutput = "pose" | "depth" | "angle"
@@ -17,6 +18,10 @@ export type Scene3dState = {
   weight: number
   /** ポーズ・奥行きのときもアングルの言葉をプロンプトに足すか */
   isAddAngleTags: boolean
+  /** 背景（タグだけプロンプトに入れる。画像は 3D の画面の後ろに出すだけ） */
+  background?: SceneBackground | null
+  /** 3D の画面の後ろに出す背景の濃さ（0〜1） */
+  backgroundOpacity?: number
 }
 
 export const maxScenePeople = 5
@@ -58,5 +63,7 @@ export const createInitialScene3dState = (): Scene3dState => {
     output: "pose",
     weight: 1,
     isAddAngleTags: true,
+    background: null,
+    backgroundOpacity: 0.6,
   }
 }

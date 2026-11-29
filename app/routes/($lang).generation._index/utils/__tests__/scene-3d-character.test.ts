@@ -1,5 +1,9 @@
 import { describe, expect, test } from "bun:test"
 import {
+  extractBackgroundTags,
+  toSceneBackground,
+} from "~/routes/($lang).generation._index/utils/scene-3d-background"
+import {
   extractCharacterTags,
   findCharacterGender,
   replaceCharacterPrompt,
@@ -109,5 +113,63 @@ describe("replaceCharacterPrompt", () => {
     expect(
       replaceCharacterPrompt({ prompt: "a ,b", previous: null, next: "" }),
     ).toBe("a ,b")
+  })
+})
+
+describe("背景", () => {
+  test("プロンプトから背景のタグだけを取り出す", () => {
+    expect(
+      extractBackgroundTags(
+        "masterpiece, 1girl, solo, long hair, hair flower, (cherry blossoms:1.2), school uniform, outdoors, blue_sky, smile, starry sky print, building, no humans, peace sign",
+      ),
+    ).toEqual(["cherry blossoms", "outdoors", "blue sky", "building"])
+  })
+
+  test("背景のタグが無ければ null", () => {
+    expect(toSceneBackground("1girl, blue hair, smile", null)).toBeNull()
+    expect(toSceneBackground("classroom, window, sunset", "x")).toEqual({
+      tags: "classroom, window, sunset",
+      imageUrl: "x",
+    })
+  })
+
+  test("BREAK のときは背景を最初の区切り（人数と同じ所）に入れる", () => {
+    expect(
+      toCharacterPrompt({
+        characters: [
+          { tags: "red hair", gender: "girl", imageUrl: null },
+          { tags: "silver hair", gender: "boy", imageUrl: null },
+        ],
+        background: "classroom, sunset",
+        isBreakSupported: true,
+      }),
+    ).toBe(
+      "1girl, 1boy, classroom, sunset, BREAK 1girl, red hair, BREAK 1boy, silver hair",
+    )
+  })
+
+  test("キャラが無くても背景だけ足す", () => {
+    expect(
+      toCharacterPrompt({
+        characters: [null],
+        background: "beach, ocean",
+        isBreakSupported: true,
+      }),
+    ).toBe("beach, ocean")
+  })
+
+  test("BREAK を使えないモデルでは最後に足す", () => {
+    expect(
+      toCharacterPrompt({
+        characters: [
+          { tags: "red hair", gender: "girl", imageUrl: null },
+          { tags: "silver hair", gender: "boy", imageUrl: null },
+        ],
+        background: "classroom",
+        isBreakSupported: false,
+      }),
+    ).toBe(
+      "1girl, 1boy, on the left: red hair, on the right: silver hair, classroom",
+    )
   })
 })

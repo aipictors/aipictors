@@ -268,29 +268,42 @@ export const toCharacterCountTags = (
   return tags
 }
 
+/** 背景のタグ（カンマ区切り）を一覧にする */
+const splitBackgroundTags = (text: string | null | undefined) =>
+  (text ?? "")
+    .split(/[,\n]/)
+    .map((part) => part.trim())
+    .filter((part) => part !== "")
+    .slice(0, 16)
+
 /**
- * 人形のキャラをプロンプトに足す部分にする（左の人形から順。キャラの無い人形は飛ばさずに空けておく）
+ * 人形のキャラ・背景をプロンプトに足す部分にする（左の人形から順。キャラの無い人形は飛ばさずに空けておく）
  * @param characters 画面の左から順の人形のキャラ（キャラ無しは null）
+ * @param background 背景のタグ（カンマ区切り。無ければ null）。BREAK のときは全体の区切り（人数と同じ所）に入れる
  * @param isBreakSupported BREAK で区切れるモデルか（SD 系）。違うときは言葉で左・右を伝える
  */
 export const toCharacterPrompt = (props: {
   characters: (SceneCharacter | null)[]
+  background?: string | null
   isBreakSupported: boolean
 }): string => {
   // 1 人分が長いと区切り（75 トークン）を超えて次の人に混ざるので、先頭の 16 個まで
   const groups = props.characters.map((character) =>
     character === null ? [] : extractCharacterTags(character.tags, 16),
   )
-  if (groups.every((group) => group.length === 0)) return ""
+  const backgroundTags = splitBackgroundTags(props.background)
+  if (groups.every((group) => group.length === 0)) {
+    return backgroundTags.join(", ")
+  }
   const countTags = toCharacterCountTags(
     props.characters.map((character) => character?.gender ?? null),
   )
   if (groups.length === 1) {
-    return [...countTags, ...groups[0]].join(", ")
+    return [...countTags, ...groups[0], ...backgroundTags].join(", ")
   }
   if (props.isBreakSupported) {
-    // 1 つ目の区切りに全体（人数）、続けて左の人形から 1 人ずつ
-    const head = countTags.length > 0 ? countTags.join(", ") : ""
+    // 1 つ目の区切りに全体（人数・背景）、続けて左の人形から 1 人ずつ
+    const head = [...countTags, ...backgroundTags].join(", ")
     // 区切りごとに 1girl / 1boy を付けると、人ごとの性別が混ざりにくい
     const segments = groups.map((group, index) => {
       if (group.length === 0) return ""
@@ -316,7 +329,7 @@ export const toCharacterPrompt = (props: {
         : null,
     )
     .filter((phrase) => phrase !== null)
-  return [...countTags, ...phrases].join(", ")
+  return [...countTags, ...phrases, ...backgroundTags].join(", ")
 }
 
 /** 人数のタグ（キャラを足すときは、元のプロンプトの人数と食い違わないように消す） */

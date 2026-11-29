@@ -1,8 +1,7 @@
-import { useQuery } from "@apollo/client/index"
-import { graphql } from "gql.tada"
 import {
   HistoryIcon,
   ImageIcon,
+  ImagePlusIcon,
   Loader2Icon,
   UserRoundIcon,
   XIcon,
@@ -10,64 +9,30 @@ import {
 import { useContext, useRef, useState } from "react"
 import { toast } from "sonner"
 import { Button } from "~/components/ui/button"
-import {
-  Dialog,
-  DialogContent,
-  DialogDescription,
-  DialogHeader,
-  DialogTitle,
-} from "~/components/ui/dialog"
 import { Textarea } from "~/components/ui/textarea"
 import { AuthContext } from "~/contexts/auth-context"
 import { useTranslation } from "~/hooks/use-translation"
-import { getViewerRequestHeaders } from "~/lib/viewer-request-headers"
+import { cn } from "~/lib/utils"
 import { configChipClass } from "~/routes/($lang).generation._index/components/config-view/generation-config-parts"
+import { Scene3dHistoryDialog } from "~/routes/($lang).generation._index/components/scene-3d/scene-3d-history-dialog"
+import {
+  readPromptFromImage,
+  readTagsFromImage,
+  scene3dImageAccept,
+  toJpegDataUrl,
+  useImageDrop,
+} from "~/routes/($lang).generation._index/components/scene-3d/scene-3d-image-reader"
 import {
   findCharacterGender,
   type SceneCharacter,
   toSceneCharacter,
 } from "~/routes/($lang).generation._index/utils/scene-3d-character"
-import { getExtractInfoFromPNG } from "~/utils/get-extract-info-from-png"
-import { normalizeGenerativeFileUrl } from "~/utils/normalize-generative-file-url"
-import { toResizedImageUrl } from "~/utils/resized-image-url"
-
-const pageSize = 24
-
-const CharacterHistoryQuery = graphql(
-  `query Scene3dCharacterHistory($offset: Int!, $limit: Int!) {
-    viewer {
-      id
-      imageGenerationResults(offset: $offset, limit: $limit) {
-        id
-        prompt
-        imageUrl
-        thumbnailUrl
-      }
-    }
-  }`,
-)
 
 type Props = {
   character: SceneCharacter | null
   /** 人形の色（3D の画面と同じ） */
   color: string
   onChange: (character: SceneCharacter | null) => void
-}
-
-/** 画像を長辺 size px の JPEG の data URL にする */
-const toJpegDataUrl = async (file: Blob, size: number, quality: number) => {
-  const bitmap = await createImageBitmap(file)
-  const scale = Math.min(1, size / Math.max(bitmap.width, bitmap.height))
-  const canvas = document.createElement("canvas")
-  canvas.width = Math.max(1, Math.round(bitmap.width * scale))
-  canvas.height = Math.max(1, Math.round(bitmap.height * scale))
-  const context2d = canvas.getContext("2d")
-  if (context2d === null) throw new Error("canvas")
-  context2d.fillStyle = "#fff"
-  context2d.fillRect(0, 0, canvas.width, canvas.height)
-  context2d.drawImage(bitmap, 0, 0, canvas.width, canvas.height)
-  bitmap.close()
-  return canvas.toDataURL("image/jpeg", quality)
 }
 
 /**
@@ -80,26 +45,14 @@ export function Scene3dCharacterPanel(props: Props) {
 
   const [isHistoryOpen, setIsHistoryOpen] = useState(false)
   const [isReading, setIsReading] = useState(false)
-  const [limit, setLimit] = useState(pageSize)
-
-  const { data, loading } = useQuery(CharacterHistoryQuery, {
-    skip: !isHistoryOpen || authContext.isNotLoggedIn,
-    variables: { offset: 0, limit },
-    fetchPolicy: "cache-and-network",
-  })
-  const results = (data?.viewer?.imageGenerationResults ?? []).filter(
-    (result) => result.imageUrl !== null && result.prompt !== "",
-  )
 
   const character = props.character
 
-  const selectHistory = (result: (typeof results)[number]) => {
-    const thumbnail = toResizedImageUrl(
-      normalizeGenerativeFileUrl(result.thumbnailUrl || result.imageUrl || ""),
-      480,
-    )
-    const next = toSceneCharacter(result.prompt, thumbnail ?? null)
-    setIsHistoryOpen(false)
+  const selectHistory = (result: {
+    prompt: string
+    imageUrl: string | null
+  }) => {
+    const next = toSceneCharacter(result.prompt, result.imageUrl)
     if (next === null) {
       toast(
         t(
@@ -112,44 +65,19 @@ export function Scene3dCharacterPanel(props: Props) {
     props.onChange(next)
   }
 
-  const readImage = async (file: File) => {
+  const readImage = async (file: Blob) => {
     setIsReading(true)
     try {
       const thumbnail = await toJpegDataUrl(file, 160, 0.8)
       // 生成情報の入った PNG は、そのプロンプトを使う（サーバーに送らない）
-      if (file.type === "image/png") {
-        const info = await getExtractInfoFromPNG(file).catch(() => null)
-        const fromPrompt = info?.params.prompt
-          ? toSceneCharacter(info.params.prompt, thumbnail)
-          : null
-        if (fromPrompt !== null) {
-          props.onChange(fromPrompt)
-          return
-        }
+      const prompt = await readPromptFromImage(file)
+      const fromPrompt = prompt ? toSceneCharacter(prompt, thumbnail) : null
+      if (fromPrompt !== null) {
+        props.onChange(fromPrompt)
+        return
       }
-      // 生成情報が無い画像は、絵からタグを読む（GPU ではなく CPU の判定用サーバー。止まっていると十数秒かかる）
-      const image = await toJpegDataUrl(file, 512, 0.9)
-      const headers = await getViewerRequestHeaders({
-        includeJsonContentType: true,
-      })
-      const request = () =>
-        fetch("/api/generation/character-tags", {
-          method: "POST",
-          headers,
-          body: JSON.stringify({ image }),
-        })
-      // 読み取りのサーバーが起動し直している途中だと 1 回目が失敗することがあるので、1 回だけやり直す
-      let response = await request()
-      if (response.status >= 500) {
-        await new Promise((resolve) => setTimeout(resolve, 2000))
-        response = await request()
-      }
-      const json = (await response.json().catch(() => null)) as {
-        data: { characters: string[]; tags: string[] } | null
-      } | null
-      if (!response.ok || !json?.data) throw new Error("tags")
-      const text = [...json.data.characters, ...json.data.tags].join(", ")
-      const next = toSceneCharacter(text, thumbnail)
+      // 生成情報が無い画像は、絵からタグを読む
+      const next = toSceneCharacter(await readTagsFromImage(file), thumbnail)
       if (next === null) throw new Error("empty")
       props.onChange(next)
     } catch {
@@ -164,6 +92,21 @@ export function Scene3dCharacterPanel(props: Props) {
     }
   }
 
+  // 画像をこの欄にドロップしてもキャラにできる
+  const { isDragging, dropProps } = useImageDrop((file) => {
+    if (authContext.isNotLoggedIn) return
+    if (file === null) {
+      toast(
+        t(
+          "この画像は読み込めませんでした。画像を保存してからドロップしてください",
+          "Could not load this image. Save it first, then drop the file",
+        ),
+      )
+      return
+    }
+    void readImage(file)
+  })
+
   const updateTags = (tags: string) => {
     if (character === null || (character.imageUrl === null && tags === "")) {
       props.onChange(
@@ -177,7 +120,22 @@ export function Scene3dCharacterPanel(props: Props) {
   }
 
   return (
-    <div className="flex flex-col gap-2 rounded-md border px-2 py-2">
+    <div
+      {...dropProps}
+      className={cn(
+        "relative flex flex-col gap-2 rounded-md border px-2 py-2",
+        isDragging && "border-primary border-dashed bg-primary/5",
+      )}
+    >
+      {isDragging && (
+        <div className="pointer-events-none absolute inset-0 z-10 flex items-center justify-center gap-1.5 rounded-md bg-background/80 text-primary text-xs">
+          <ImagePlusIcon className="size-4" />
+          {t(
+            "ドロップしてこの人形のキャラに",
+            "Drop to set this figure's character",
+          )}
+        </div>
+      )}
       <div className="flex items-center gap-2">
         <span
           className="flex size-10 shrink-0 items-center justify-center overflow-hidden rounded-md border-2 bg-muted"
@@ -198,8 +156,8 @@ export function Scene3dCharacterPanel(props: Props) {
           <span className="text-[11px] text-muted-foreground leading-snug">
             {character === null
               ? t(
-                  "この人形を誰にするか、画像や言葉で決められます",
-                  "Pick who this figure is from an image or words",
+                  "この人形を誰にするか、画像（ドロップも可）や言葉で決められます",
+                  "Pick who this figure is from an image (or drop one) or words",
                 )
               : t(
                   "人形の並び（左から）の順にプロンプトへ入ります",
@@ -248,7 +206,7 @@ export function Scene3dCharacterPanel(props: Props) {
       <input
         ref={fileRef}
         type="file"
-        accept="image/png,image/jpeg,image/webp"
+        accept={scene3dImageAccept}
         className="hidden"
         onChange={(event) => {
           const file = event.target.files?.[0]
@@ -290,63 +248,16 @@ export function Scene3dCharacterPanel(props: Props) {
         </div>
       )}
 
-      <Dialog open={isHistoryOpen} onOpenChange={setIsHistoryOpen}>
-        <DialogContent className="flex max-h-[85dvh] max-w-2xl flex-col gap-3 p-4">
-          <DialogHeader className="text-left">
-            <DialogTitle className="text-base">
-              {t("生成履歴からキャラを選ぶ", "Pick a character from history")}
-            </DialogTitle>
-            <DialogDescription className="text-xs">
-              {t(
-                "選んだ画像のプロンプトから、キャラの名前・見た目のタグを使います（ポーズ・背景・画質のタグは除きます）",
-                "Uses the name and look from the image's prompt (pose, background and quality tags are left out)",
-              )}
-            </DialogDescription>
-          </DialogHeader>
-          <div className="grid min-h-0 flex-1 auto-rows-min grid-cols-3 gap-1 overflow-y-auto sm:grid-cols-4">
-            {results.map((result) => (
-              <button
-                key={result.id}
-                type="button"
-                onClick={() => selectHistory(result)}
-                className="aspect-square overflow-hidden rounded-md bg-muted transition-opacity hover:opacity-80"
-              >
-                <img
-                  src={toResizedImageUrl(
-                    normalizeGenerativeFileUrl(
-                      result.thumbnailUrl || result.imageUrl || "",
-                    ),
-                    480,
-                  )}
-                  alt=""
-                  loading="lazy"
-                  className="size-full object-cover"
-                />
-              </button>
-            ))}
-            {loading && results.length === 0 && (
-              <div className="col-span-full flex justify-center py-8">
-                <Loader2Icon className="size-5 animate-spin text-muted-foreground" />
-              </div>
-            )}
-            {!loading && results.length === 0 && (
-              <p className="col-span-full py-8 text-center text-muted-foreground text-sm">
-                {t("生成履歴がありません", "No generations yet")}
-              </p>
-            )}
-          </div>
-          {results.length >= limit - 2 && (
-            <Button
-              variant="secondary"
-              size="sm"
-              disabled={loading}
-              onClick={() => setLimit((prev) => prev + pageSize)}
-            >
-              {t("もっと見る", "Load more")}
-            </Button>
-          )}
-        </DialogContent>
-      </Dialog>
+      <Scene3dHistoryDialog
+        isOpen={isHistoryOpen}
+        onOpenChange={setIsHistoryOpen}
+        title={t("生成履歴からキャラを選ぶ", "Pick a character from history")}
+        description={t(
+          "選んだ画像のプロンプトから、キャラの名前・見た目のタグを使います（ポーズ・背景・画質のタグは除きます）",
+          "Uses the name and look from the image's prompt (pose, background and quality tags are left out)",
+        )}
+        onSelect={selectHistory}
+      />
     </div>
   )
 }

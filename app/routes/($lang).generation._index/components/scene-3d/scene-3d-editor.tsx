@@ -1,23 +1,31 @@
 import {
   FlipHorizontal2Icon,
+  ImagePlusIcon,
   Loader2Icon,
   PlusIcon,
   ScanIcon,
   Trash2Icon,
 } from "lucide-react"
-import { useEffect, useMemo, useRef, useState } from "react"
+import { useContext, useEffect, useMemo, useRef, useState } from "react"
+import { toast } from "sonner"
 import { Button } from "~/components/ui/button"
 import { Slider } from "~/components/ui/slider"
 import { Switch } from "~/components/ui/switch"
+import { AuthContext } from "~/contexts/auth-context"
 import { useTranslation } from "~/hooks/use-translation"
 import { cn } from "~/lib/utils"
 import { configChipClass } from "~/routes/($lang).generation._index/components/config-view/generation-config-parts"
+import {
+  readBackgroundFromImage,
+  Scene3dBackgroundPanel,
+} from "~/routes/($lang).generation._index/components/scene-3d/scene-3d-background-panel"
 import { Scene3dCharacterPanel } from "~/routes/($lang).generation._index/components/scene-3d/scene-3d-character-panel"
 import type {
   SceneCamera,
   SceneEngine,
   SceneViewMode,
 } from "~/routes/($lang).generation._index/components/scene-3d/scene-3d-engine.client"
+import { useImageDrop } from "~/routes/($lang).generation._index/components/scene-3d/scene-3d-image-reader"
 import {
   mirrorPose,
   type PoseJoint,
@@ -36,6 +44,7 @@ import {
   type Scene3dOutput,
   type Scene3dState,
 } from "~/routes/($lang).generation._index/utils/scene-3d-state"
+import { FILE_DROP_ZONE_ATTRIBUTE } from "~/utils/file-drop-zone"
 
 type Props = {
   /** 前回の続き */
@@ -53,7 +62,7 @@ type Props = {
     imageDataUrl: string | null
     weight: number
     angleTags: string[] | null
-    /** 人形のキャラをプロンプトに足す部分（キャラが無ければ空） */
+    /** 人形のキャラ・背景をプロンプトに足す部分（どちらも無ければ空） */
     characterPrompt: string
   }) => void
 }
@@ -194,6 +203,7 @@ function LabeledSlider(props: {
  */
 export default function Scene3dEditor(props: Props) {
   const t = useTranslation()
+  const authContext = useContext(AuthContext)
 
   const containerRef = useRef<HTMLDivElement>(null)
   const engineRef = useRef<SceneEngine | null>(null)
@@ -204,7 +214,10 @@ export default function Scene3dEditor(props: Props) {
   const [isLoading, setIsLoading] = useState(true)
   const [loadError, setLoadError] = useState(false)
   const [viewMode, setViewMode] = useState<SceneViewMode>("model")
-  const [tab, setTab] = useState<"camera" | "person" | "pose">("person")
+  const [tab, setTab] = useState<"camera" | "person" | "pose" | "background">(
+    "person",
+  )
+  const [isReadingBackground, setIsReadingBackground] = useState(false)
   const [joint, setJoint] = useState<PoseJoint | null>(null)
   const [angleTags, setAngleTags] = useState<string[]>([])
   const [headPositions, setHeadPositions] = useState<
@@ -311,6 +324,42 @@ export default function Scene3dEditor(props: Props) {
     engineRef.current?.setViewMode(viewMode)
   }, [viewMode, isLoading])
 
+  const backdropUrl = state.background?.imageUrl ?? null
+  useEffect(() => {
+    engineRef.current?.setBackdrop(backdropUrl !== null)
+  }, [backdropUrl, isLoading])
+
+  // 3D の画面に画像をドロップすると背景にする
+  const { isDragging: isDraggingOnView, dropProps: viewDropProps } =
+    useImageDrop((file) => {
+      if (authContext.isNotLoggedIn) return
+      setTab("background")
+      if (file === null) {
+        toast(
+          t(
+            "この画像は読み込めませんでした。画像を保存してからドロップしてください",
+            "Could not load this image. Save it first, then drop the file",
+          ),
+        )
+        return
+      }
+      setIsReadingBackground(true)
+      readBackgroundFromImage(file)
+        .then((background) => {
+          if (background === null) throw new Error("empty")
+          setState((prev) => ({ ...prev, background }))
+        })
+        .catch(() => {
+          toast(
+            t(
+              "画像から背景の特徴を読めませんでした。言葉で入力してください",
+              "Could not read the background. Please describe it in words",
+            ),
+          )
+        })
+        .finally(() => setIsReadingBackground(false))
+    })
+
   // ポーズのタブでは、3D の画面で手足をドラッグして曲げる（人形は動かさない）
   useEffect(() => {
     engineRef.current?.setJointMode(tab === "pose", joint)
@@ -373,6 +422,7 @@ export default function Scene3dEditor(props: Props) {
         (id) =>
           state.people.find((person) => person.id === id)?.character ?? null,
       ),
+      background: state.background?.tags ?? null,
       isBreakSupported: props.isBreakSupported,
     })
     props.onApply({
@@ -490,18 +540,29 @@ export default function Scene3dEditor(props: Props) {
   )
 
   const hint =
-    tab === "pose"
+    tab === "background"
       ? t(
-          "手足をタップして選び、ドラッグで曲げます。何もない所のドラッグで回す・ピンチで寄る",
-          "Tap a limb to select it and drag to bend. Drag empty space to orbit, pinch to zoom",
+          "画像を 3D の画面か背景の欄にドロップしても背景にできます",
+          "You can also drop an image on the 3D view or the panel",
         )
-      : t(
-          "ドラッグで回す・ピンチ / ホイールで寄る・2本指 / 右ドラッグで平行移動・人形はドラッグで動かせます",
-          "Drag to orbit, pinch/wheel to zoom, two fingers/right-drag to pan, drag a figure to move it",
-        )
+      : tab === "pose"
+        ? t(
+            "手足をタップして選び、ドラッグで曲げます。何もない所のドラッグで回す・ピンチで寄る",
+            "Tap a limb to select it and drag to bend. Drag empty space to orbit, pinch to zoom",
+          )
+        : t(
+            "ドラッグで回す・ピンチ / ホイールで寄る・2本指 / 右ドラッグで平行移動・人形はドラッグで動かせます",
+            "Drag to orbit, pinch/wheel to zoom, two fingers/right-drag to pan, drag a figure to move it",
+          )
 
   return (
-    <div className="flex min-h-0 flex-1 flex-col gap-2 md:flex-row md:gap-3">
+    <div
+      // 3D で構図の中では、画像のドロップで投稿画面へ移らない（背景・キャラの欄以外に落としたときは何もしない）
+      {...{ [FILE_DROP_ZONE_ATTRIBUTE]: "" }}
+      onDragOver={(event) => event.preventDefault()}
+      onDrop={(event) => event.preventDefault()}
+      className="flex min-h-0 flex-1 flex-col gap-2 md:flex-row md:gap-3"
+    >
       {/* 3D の画面（生成のサイズと同じ縦横比）。スマホでは画面の上 4 割ほどに収め、下の操作と決定ボタンが隠れないようにする */}
       <div className="flex min-w-0 shrink-0 flex-col gap-1.5 md:flex-1">
         <div className="flex gap-1">
@@ -528,16 +589,43 @@ export default function Scene3dEditor(props: Props) {
             {t("出力の見え方", "Output preview")}
           </span>
         </div>
-        <div className="flex items-center justify-center rounded-lg bg-muted/40 [--scene-h:min(36dvh,560px)] md:[--scene-h:min(52vh,560px)]">
+        <div
+          {...viewDropProps}
+          className="flex items-center justify-center rounded-lg bg-muted/40 [--scene-h:min(36dvh,560px)] md:[--scene-h:min(52vh,560px)]"
+        >
           <div
             ref={containerRef}
-            className="relative w-full overflow-hidden rounded-lg"
+            className="relative isolate w-full overflow-hidden rounded-lg"
             style={{
               aspectRatio: `${props.width} / ${props.height}`,
               maxHeight: "var(--scene-h)",
               maxWidth: `calc(var(--scene-h) * ${props.width / props.height})`,
             }}
           >
+            {/* 背景の画像（3D の画面の後ろ。出力の骨格・奥行きの画像には入らない） */}
+            {backdropUrl !== null && viewMode === "model" && (
+              <img
+                src={backdropUrl}
+                alt=""
+                className="-z-10 pointer-events-none absolute inset-0 size-full object-cover"
+                style={{ opacity: state.backgroundOpacity ?? 0.6 }}
+              />
+            )}
+            {(isDraggingOnView || isReadingBackground) && (
+              <div className="pointer-events-none absolute inset-0 z-10 flex items-center justify-center gap-1.5 bg-background/70 text-primary text-sm">
+                {isReadingBackground ? (
+                  <>
+                    <Loader2Icon className="size-4 animate-spin" />
+                    {t("背景を読み取り中", "Reading background")}
+                  </>
+                ) : (
+                  <>
+                    <ImagePlusIcon className="size-4" />
+                    {t("ドロップして背景に", "Drop to set background")}
+                  </>
+                )}
+              </div>
+            )}
             {(isLoading || loadError) && (
               <div className="absolute inset-0 flex items-center justify-center text-muted-foreground text-sm">
                 {loadError ? (
@@ -591,12 +679,13 @@ export default function Scene3dEditor(props: Props) {
 
       {/* 操作。スマホでは残りの高さでスクロールし、決定ボタンはいつも下に見えている */}
       <div className="flex min-h-0 w-full flex-1 flex-col gap-2 md:w-64 md:flex-none md:shrink-0 md:gap-3">
-        <div className="grid shrink-0 grid-cols-3 gap-1">
+        <div className="grid shrink-0 grid-cols-4 gap-1">
           {(
             [
               ["person", t("人形", "Figures")],
               ["pose", t("ポーズ", "Pose")],
               ["camera", t("カメラ", "Camera")],
+              ["background", t("背景", "Background")],
             ] as const
           ).map(([value, label]) => (
             <button
@@ -701,6 +790,19 @@ export default function Scene3dEditor(props: Props) {
                 {t("人形に合わせる", "Frame figures")}
               </Button>
             </>
+          )}
+
+          {tab === "background" && (
+            <Scene3dBackgroundPanel
+              background={state.background ?? null}
+              onChange={(background) =>
+                setState((prev) => ({ ...prev, background }))
+              }
+              opacity={state.backgroundOpacity ?? 0.6}
+              onChangeOpacity={(backgroundOpacity) =>
+                setState((prev) => ({ ...prev, backgroundOpacity }))
+              }
+            />
           )}
 
           {tab === "person" && (

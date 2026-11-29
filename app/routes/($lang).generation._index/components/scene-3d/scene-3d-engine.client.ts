@@ -76,6 +76,8 @@ export type SceneEngine = {
   setViewMode: (mode: SceneViewMode) => void
   /** 生成のサイズの縦横比（幅 / 高さ） */
   setAspect: (aspect: number) => void
+  /** 3D の画面の後ろに背景の画像を出すか（出すときは画面の地を透かす。出力の画像には入らない） */
+  setBackdrop: (hasBackdrop: boolean) => void
   renderPoseImage: (width: number, height: number) => string
   renderDepthImage: (width: number, height: number) => string
   findCameraAngle: (personId: string | null) => CameraAngle | null
@@ -169,7 +171,7 @@ export const createSceneEngine = (
   container: HTMLElement,
   callbacks: SceneEngineCallbacks,
 ): SceneEngine => {
-  const renderer = new WebGLRenderer({ antialias: true, alpha: false })
+  const renderer = new WebGLRenderer({ antialias: true, alpha: true })
   renderer.setPixelRatio(Math.min(window.devicePixelRatio, 2))
   renderer.outputColorSpace = SRGBColorSpace
   renderer.domElement.style.display = "block"
@@ -232,6 +234,7 @@ export const createSceneEngine = (
   let isJointMode = false
   let selectedJoint: PoseJoint | null = null
   let aspect = 1
+  let hasBackdrop = false
   let isDisposed = false
   let frame = 0
 
@@ -458,7 +461,11 @@ export const createSceneEngine = (
       scene.overrideMaterial = null
       grid.visible = true
       floor.visible = false
-      renderer.setClearColor(backgroundColor, 1)
+      // 背景の画像があるときは地を透かして、後ろの画像を見せる（骨格の見え方は 2D で上に重ねるのでそのまま）
+      renderer.setClearColor(
+        backgroundColor,
+        hasBackdrop && viewMode === "model" ? 0.25 : 1,
+      )
     }
     renderer.render(scene, camera)
     drawOverlay()
@@ -801,6 +808,11 @@ export const createSceneEngine = (
     },
     setAspect: (next) => {
       aspect = next
+      requestRender()
+    },
+    setBackdrop: (next) => {
+      if (hasBackdrop === next) return
+      hasBackdrop = next
       requestRender()
     },
     setJointMode: (nextIsJointMode, nextSelectedJoint) => {
