@@ -1,3 +1,4 @@
+import { useLingui } from "@lingui/react/macro"
 import { cn } from "~/lib/utils"
 import {
   isMedalRank,
@@ -56,16 +57,17 @@ export function EventAwardWorkList(props: Props) {
         props.works.filter((work) => isSensitiveWork(work)))
 
   const t = useTranslation()
+  const { t: tl } = useLingui()
 
   const rankingSections = [
     {
       key: "all-ages",
-      title: t("全年齢", "All Ages"),
+      title: tl({ message: `全年齢`, context: "All Ages" }),
       works: allAgesWorks,
     },
     {
       key: "sensitive",
-      title: t("センシティブ", "Sensitive"),
+      title: tl`センシティブ`,
       works: sensitiveWorks,
     },
   ].filter((section) => section.works.length > 0)
@@ -78,12 +80,12 @@ export function EventAwardWorkList(props: Props) {
             className="size-5 fill-[#F5C542] text-[#C98A0C]"
             aria-hidden="true"
           />
-          {t("入賞・ランキング", "Awards & ranking")}
+          {tl`入賞・ランキング`}
         </h2>
         {/* 昨日の日付 // /2024/05/01 */}
         <Link to={`/events/${props.slug}/award`}>
           <Button variant={"secondary"} size={"sm"} className="rounded-full">
-            {t("すべて見る", "All")}
+            {tl({ message: `すべて見る`, context: "All" })}
           </Button>
         </Link>
       </div>

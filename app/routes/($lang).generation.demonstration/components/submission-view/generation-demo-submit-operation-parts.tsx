@@ -1,3 +1,4 @@
+import { useLingui } from "@lingui/react/macro"
 import { GradientBlueButton } from "~/components/button/gradient-blue-button"
 import { GradientBorderButton } from "~/components/button/gradient-border-button"
 import { LoginDialogButton } from "~/components/login-dialog-button"
@@ -16,7 +17,6 @@ import { GenerationTermsButton } from "~/routes/($lang).generation._index/compon
 import { useGenerationContext } from "~/routes/($lang).generation._index/hooks/use-generation-context"
 import { Loader2Icon, Minus, Plus, SettingsIcon } from "lucide-react"
 import { useContext } from "react"
-import { useTranslation } from "~/hooks/use-translation"
 import { GenerationDemoSubmitButton } from "~/routes/($lang).generation.demonstration/components/submission-view/generation-demo-submit-button"
 import { getSubmitButtonLabel } from "~/routes/($lang).generation._index/components/submission-view/generation-submit-operation-parts"
 
@@ -35,11 +35,11 @@ type Props = {
 /**
  * 生成実行に関わる操作UI
  */
-export function GenerationDemoSubmitOperationParts (props: Props) {
+export function GenerationDemoSubmitOperationParts(props: Props) {
   const context = useGenerationContext()
 
   const authContext = useContext(AuthContext)
-  const t = useTranslation()
+  const { t } = useLingui()
 
   const isCurrentPremiumPlan = () => {
     if (context.currentPass?.type === "PREMIUM") {
@@ -57,8 +57,7 @@ export function GenerationDemoSubmitOperationParts (props: Props) {
 
   const onPlusButtonClick = () => {
     if (
-      context.config.generationCount >=
-      props.remainingImageGenerationTasksCount
+      context.config.generationCount >= props.remainingImageGenerationTasksCount
     ) {
       return
     }
@@ -99,7 +98,7 @@ export function GenerationDemoSubmitOperationParts (props: Props) {
                   onChange={context.changeGenerationCount}
                   count={context.config.generationCount}
                 />
-                {t("枚", "pieces")}
+                {t({ message: `枚`, context: "pieces" })}
                 <Button
                   className="mr-2"
                   size={"icon"}
@@ -117,7 +116,9 @@ export function GenerationDemoSubmitOperationParts (props: Props) {
               onChange={context.changeGenerationCount}
               count={context.config.generationCount}
             />
-            <div className="mr-2">{t("枚", "pieces")}</div>
+            <div className="mr-2">
+              {t({ message: `枚`, context: "pieces" })}
+            </div>
           </div>
         </div>
         {/* 未ログインならログイン、ユーザ情報取得中もdisabledな状態で表示 */}
@@ -135,18 +136,18 @@ export function GenerationDemoSubmitOperationParts (props: Props) {
               />
               <div className="text-center leading-3">
                 <Label htmlFor="extras-mode" className="block text-center">
-                  {t("高解像度", "High Resolution")}
+                  {t`高解像度`}
                 </Label>
                 <Label
                   htmlFor="extras-mode"
                   className="block text-center text-xs"
                 >
-                  {t("2枚消費", "Consumes 2 pieces")}
+                  {t`2枚消費`}
                 </Label>
               </div>
             </div>
             <LoginDialogButton
-              label={t("生成", "Generate")}
+              label={t`生成`}
               isLoading={
                 authContext.isLoading ||
                 (authContext.isLoggedIn && context.user === null)
@@ -159,7 +160,7 @@ export function GenerationDemoSubmitOperationParts (props: Props) {
                   isNoBackground={true}
                 >
                   <div className="flex items-center">
-                    {t("生成", "Generate")}
+                    {t`生成`}
                     {(authContext.isLoading ||
                       (authContext.isLoggedIn && context.user === null)) && (
                       <span className="ml-2 animate-spin">
@@ -187,9 +188,7 @@ export function GenerationDemoSubmitOperationParts (props: Props) {
                   className="w-full text-balance"
                   isNoBackground={true}
                 >
-                  {props.isCreatingTask
-                    ? t("処理中..", "Processing..")
-                    : t("生成", "Generate")}
+                  {props.isCreatingTask ? t`処理中..` : t`生成`}
                 </GradientBorderButton>
               }
             />
@@ -257,13 +256,13 @@ export function GenerationDemoSubmitOperationParts (props: Props) {
                         htmlFor="extras-mode"
                         className="block text-center"
                       >
-                        {t("高解像度", "High Resolution")}
+                        {t`高解像度`}
                       </Label>
                       <Label
                         htmlFor="extras-mode"
                         className="block text-center text-xs"
                       >
-                        {t("2枚消費", "Consumes 2 pieces")}
+                        {t`2枚消費`}
                       </Label>
                     </div>
                   </div>
@@ -274,7 +273,9 @@ export function GenerationDemoSubmitOperationParts (props: Props) {
                     isLoading={props.isCreatingTask}
                     isDisabled={context.config.isDisabled}
                     generatingCount={generatingCount}
-                    maxGeneratingCount={props.remainingImageGenerationTasksCount}
+                    maxGeneratingCount={
+                      props.remainingImageGenerationTasksCount
+                    }
                     buttonActionCaption={getSubmitButtonLabel(
                       !!context.config.i2iImageBase64,
                       context.config.promptText,

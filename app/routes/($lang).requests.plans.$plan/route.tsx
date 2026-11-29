@@ -1,3 +1,4 @@
+import { useLingui } from "@lingui/react/macro"
 import type {
   HeadersFunction,
   LoaderFunctionArgs,
@@ -88,6 +89,7 @@ export default function RequestPlanPage() {
   } = useLoaderData<typeof loader>()
   const auth = useContext(AuthContext)
   const t = useTranslation()
+  const { t: tl } = useLingui()
   const creator = users[plan.userId]
   const [imageIndex, setImageIndex] = useState(0)
   const images = planImageUrls(plan)
@@ -97,18 +99,11 @@ export default function RequestPlanPage() {
   const canRequest = plan.isAccepting && !full && !isOwner
 
   const report = async () => {
-    const reason = window.prompt(
-      t("通報の理由を書いてください", "Please enter the reason for reporting"),
-    )
+    const reason = window.prompt(tl`通報の理由を書いてください`)
     if (!reason) return
     try {
       await requestsPost({ op: "report-plan", id: plan.id, reason })
-      toast.success(
-        t(
-          "通報しました。運営が確認します",
-          "Reported. Our staff will review it",
-        ),
-      )
+      toast.success(tl`通報しました。運営が確認します`)
     } catch (error) {
       toast.error(requestErrorMessage(error, t.isEnglish))
     }
@@ -121,7 +116,7 @@ export default function RequestPlanPage() {
         className="flex w-fit items-center gap-1 text-muted-foreground text-sm hover:text-foreground"
       >
         <ChevronLeft className="size-4" />
-        {t("プランを探す", "Find plans")}
+        {tl`プランを探す`}
       </Link>
       <div className="grid grid-cols-1 gap-6 md:grid-cols-[1.1fr_1fr]">
         <div className="flex min-w-0 flex-col gap-2">
@@ -140,10 +135,7 @@ export default function RequestPlanPage() {
           </div>
           {plan.sampleImageUrls.length === 0 && images.length > 0 && (
             <p className="text-muted-foreground text-xs">
-              {t(
-                "見本の画像がないため、クリエイターの投稿作品を表示しています",
-                "No samples yet, so the creator's posted works are shown",
-              )}
+              {tl`見本の画像がないため、クリエイターの投稿作品を表示しています`}
             </p>
           )}
           {images.length > 1 && (
@@ -174,17 +166,17 @@ export default function RequestPlanPage() {
             </span>
             {plan.allowsR18 && (
               <span className="rounded-full bg-rose-500 px-2.5 py-1 font-bold text-white text-xs">
-                {t("R18可", "R18 OK")}
+                {tl`R18可`}
               </span>
             )}
             {plan.premiumOnly && (
               <span className="rounded-full bg-fuchsia-600 px-2.5 py-1 font-bold text-white text-xs">
-                {t("プレミアムコインのみ", "Premium coins only")}
+                {tl`プレミアムコインのみ`}
               </span>
             )}
             {plan.status === "HIDDEN" && (
               <span className="rounded-full bg-foreground px-2.5 py-1 font-bold text-background text-xs">
-                {t("非公開", "Hidden")}
+                {tl({ message: `非公開`, context: "Hidden" })}
               </span>
             )}
           </div>
@@ -197,7 +189,7 @@ export default function RequestPlanPage() {
           <dl className="grid grid-cols-2 gap-2 text-sm">
             <Spec
               icon={<CalendarClock className="size-4" />}
-              label={t("納期", "Delivery")}
+              label={tl({ message: `納期`, context: "Delivery" })}
               value={t(
                 `承諾から ${plan.deliveryDays} 日`,
                 `${plan.deliveryDays} ${plan.deliveryDays === 1 ? "day" : "days"} after acceptance`,
@@ -205,7 +197,7 @@ export default function RequestPlanPage() {
             />
             <Spec
               icon={<Images className="size-4" />}
-              label={t("枚数", "Images")}
+              label={tl({ message: `枚数`, context: "Images" })}
               value={t(
                 `${plan.imageCount} 枚`,
                 `${plan.imageCount} ${plan.imageCount === 1 ? "image" : "images"}`,
@@ -213,22 +205,16 @@ export default function RequestPlanPage() {
             />
             <Spec
               icon={<RefreshCcw className="size-4" />}
-              label={t("修正", "Revisions")}
-              value={t(
-                `${plan.revisionCount} 回まで`,
-                `Up to ${plan.revisionCount}`,
-              )}
+              label={tl`修正`}
+              value={tl`${plan.revisionCount} 回まで`}
             />
             <Spec
               icon={<Users className="size-4" />}
-              label={t("受付", "Slots")}
+              label={tl({ message: `受付`, context: "Slots" })}
               value={
                 plan.isAccepting
-                  ? t(
-                      `${plan.activeCount ?? 0} / ${plan.maxActive} 件`,
-                      `${plan.activeCount ?? 0} / ${plan.maxActive}`,
-                    )
-                  : t("停止中", "Paused")
+                  ? tl`${plan.activeCount ?? 0} / ${plan.maxActive} 件`
+                  : tl`停止中`
               }
             />
           </dl>
@@ -244,9 +230,7 @@ export default function RequestPlanPage() {
           </div>
 
           <section className="rounded-2xl bg-muted/50 p-4">
-            <h2 className="mb-2 font-bold text-sm">
-              {t("プランの内容", "Plan details")}
-            </h2>
+            <h2 className="mb-2 font-bold text-sm">{tl`プランの内容`}</h2>
             <AutoTranslatedText
               text={plan.description}
               className="whitespace-pre-wrap break-words text-sm leading-relaxed"
@@ -258,17 +242,14 @@ export default function RequestPlanPage() {
             <section className="flex flex-col gap-2">
               <div className="flex items-center justify-between gap-2">
                 <h2 className="font-bold text-sm">
-                  {t(
-                    `このプランの実績（${showcaseCount + showcaseR18Count}）`,
-                    `Works from this plan (${showcaseCount + showcaseR18Count})`,
-                  )}
+                  {tl`このプランの実績（${showcaseCount + showcaseR18Count}）`}
                 </h2>
                 {showcaseCount > showcase.length && (
                   <Link
                     to={`/requests/showcase?planId=${plan.id}`}
                     className="flex items-center text-muted-foreground text-sm hover:text-foreground"
                   >
-                    {t("すべて見る", "See all")}
+                    {tl`すべて見る`}
                     <ChevronRight className="size-4" />
                   </Link>
                 )}
@@ -287,28 +268,17 @@ export default function RequestPlanPage() {
           <section className="flex flex-col gap-1.5 rounded-2xl border p-4 text-muted-foreground text-xs">
             <p className="flex items-center gap-1.5 font-bold text-foreground text-sm">
               <ShieldCheck className="size-4" />
-              {t("安心のしくみ", "How you're protected")}
+              {tl`安心のしくみ`}
             </p>
             <p>
-              {t(
-                "・コインは申し込みのときに預かり、取引が完了するまでクリエイターには渡りません。",
-                "• Your coins are held when you apply and are not passed to the creator until the request is completed.",
-              )}
+              {tl`・コインは申し込みのときに預かり、取引が完了するまでクリエイターには渡りません。`}
             </p>
             <p>
-              {t(
-                "・お断り・3 日以内に返事がない・納期を過ぎたときは、コインが全額戻ります。",
-                "• If the request is declined, gets no reply within 3 days, or passes the due date, all your coins are returned.",
-              )}
+              {tl`・お断り・3 日以内に返事がない・納期を過ぎたときは、コインが全額戻ります。`}
             </p>
-            <p>
-              {t(
-                "・納品から 7 日たつと自動で受け取り完了になります。",
-                "• Receipt is confirmed automatically 7 days after delivery.",
-              )}
-            </p>
+            <p>{tl`・納品から 7 日たつと自動で受け取り完了になります。`}</p>
             <Link to="/requests/terms" className="w-fit underline">
-              {t("有料リクエスト規約", "Paid Request Terms")}
+              {tl`有料リクエスト規約`}
             </Link>
           </section>
 
@@ -319,7 +289,7 @@ export default function RequestPlanPage() {
               className="flex w-fit items-center gap-1 text-muted-foreground text-xs hover:text-foreground"
             >
               <Flag className="size-3.5" />
-              {t("このプランを通報", "Report this plan")}
+              {tl`このプランを通報`}
             </button>
           )}
         </div>
@@ -362,7 +332,7 @@ function RequestActions(props: {
   full: boolean
   isAccepting: boolean
 }) {
-  const t = useTranslation()
+  const { t } = useLingui()
   if (props.isOwner) {
     return (
       <Button
@@ -372,7 +342,7 @@ function RequestActions(props: {
       >
         <Link to={`/requests/my-plans?edit=${props.planId}`}>
           <Pencil className="mr-1 size-4" />
-          {t("プランを編集する", "Edit plan")}
+          {t`プランを編集する`}
         </Link>
       </Button>
     )
@@ -381,15 +351,18 @@ function RequestActions(props: {
     return (
       <Button disabled className="h-12 w-full rounded-full font-bold">
         {props.full
-          ? t("受付上限に達しています", "No slots available")
-          : t("受付停止中", "Not accepting requests")}
+          ? t({
+              message: `受付上限に達しています`,
+              context: "No slots available",
+            })
+          : t({ message: `受付停止中`, context: "Not accepting requests" })}
       </Button>
     )
   }
   return (
     <Button asChild className="h-12 w-full rounded-full font-bold text-base">
       <Link to={`/requests/new?plan=${props.planId}`}>
-        {t("このプランで依頼する", "Request with this plan")}
+        {t`このプランで依頼する`}
       </Link>
     </Button>
   )

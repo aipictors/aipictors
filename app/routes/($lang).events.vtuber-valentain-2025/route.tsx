@@ -1,7 +1,7 @@
+import { useLingui } from "@lingui/react/macro"
 import { CharacterCard } from "~/routes/($lang).events.ai-idol-project/components/character-card"
 import { ImageSliderAnimation } from "~/routes/($lang).events.ai-idol-project/components/image-slider-animation"
 import type { HeadersFunction, MetaFunction } from "@remix-run/cloudflare"
-import { useTranslation } from "~/hooks/use-translation"
 import { useSearchParams, type LoaderFunctionArgs } from "react-router-dom"
 import { config } from "~/config"
 import { loaderClient } from "~/lib/loader-client"
@@ -20,8 +20,8 @@ import { useEffect } from "react"
 import React from "react"
 import { useLoaderData } from "@remix-run/react"
 
-export default function EventAiIdolProject () {
-  const t = useTranslation()
+export default function EventAiIdolProject() {
+  const { t } = useLingui()
 
   const data = useLoaderData<typeof loader>()
 
@@ -187,118 +187,64 @@ export default function EventAiIdolProject () {
 
       {/* イベントタイトル */}
       <h1 className="font-bold text-2xl">
-        {t(
-          "AI VTuber × Aipictors バレンタインイベント",
-          "AI VTuber × Aipictors Valentine's Event",
-        )}
+        {t`AI VTuber × Aipictors バレンタインイベント`}
       </h1>
 
       {/* イベント概要 */}
       <h2 className="mt-4 font-bold text-xl">
-        {t("イベント概要", "Event Overview")}
+        {t({ message: `イベント概要`, context: "Event Overview" })}
       </h2>
       <p className="mt-4 text-md">
-        {t(
-          "今年のバレンタインは、AI VTuberと一緒に盛り上がりましょう！Aipictorsでは、AI技術を活用したVTuberたちが、皆さんに“甘い”時間をお届けします。",
-          "Let's celebrate Valentine's Day together with AI VTubers! Aipictors is hosting a sweet event featuring VTubers powered by AI.",
-        )}
+        {t`今年のバレンタインは、AI VTuberと一緒に盛り上がりましょう！Aipictorsでは、AI技術を活用したVTuberたちが、皆さんに“甘い”時間をお届けします。`}
         <br />
-        {t(
-          "バレンタインをテーマに、キャラクターのプロンプトを活用して楽しむ企画を多数用意しました。あなたの思い描く理想のバレンタインを、一緒に作りましょう！",
-          "With Valentine's Day as the theme, we've prepared various activities where you can use the characters' prompts to create your ideal Valentine's moments.",
-        )}
+        {t`バレンタインをテーマに、キャラクターのプロンプトを活用して楽しむ企画を多数用意しました。あなたの思い描く理想のバレンタインを、一緒に作りましょう！`}
       </p>
 
       {/* 企画内容 */}
-      <h2 className="mt-4 font-bold text-xl">
-        {t("企画内容と参加方法", "Event Content & How to Participate")}
-      </h2>
+      <h2 className="mt-4 font-bold text-xl">{t`企画内容と参加方法`}</h2>
       <p className="mt-4 text-md">
-        {t(
-          "1. 各VTuberのプロフィール欄にあるプロンプトを使って、Aipictorsの生成機能でバレンタインにちなんだイラストやシーンを作成可能！",
-          "1. Use the prompts in each VTuber's profile to generate Valentine's-themed illustrations or scenes with Aipictors.",
-        )}
+        {t`1. 各VTuberのプロフィール欄にあるプロンプトを使って、Aipictorsの生成機能でバレンタインにちなんだイラストやシーンを作成可能！`}
         <br />
-        {t(
-          "2. ローカル環境で画像を生成し、SNSなどで共有するのも大歓迎！",
-          "2. You can also generate images locally and share them on social media!",
-        )}
+        {t`2. ローカル環境で画像を生成し、SNSなどで共有するのも大歓迎！`}
         <br />
-        {t(
-          "3. バレンタインにまつわるメッセージやファンアートを投稿して、一緒にイベントを盛り上げましょう！",
-          "3. Post your Valentine's messages or fan art to help liven up the event!",
-        )}
+        {t`3. バレンタインにまつわるメッセージやファンアートを投稿して、一緒にイベントを盛り上げましょう！`}
         <br />
-        {t(
-          "投稿された作品は審査させていただき、各VTuber賞を授与させていただきます！運営で審査させていただき最優秀賞の作品には、1万円分のAmazonギフト券をプレゼントさせていただきます！",
-          "Submitted works will be judged, and each VTuber will be awarded a prize! The best work judged by the management will receive a 10,000 yen Amazon gift card!",
-        )}
+        {t`投稿された作品は審査させていただき、各VTuber賞を授与させていただきます！運営で審査させていただき最優秀賞の作品には、1万円分のAmazonギフト券をプレゼントさせていただきます！`}
       </p>
 
       {/* 応募方法フロー */}
-      <h2 className="mt-8 font-bold text-xl">
-        {t("応募方法フロー", "How to Apply")}
-      </h2>
-      <p className="mt-4">
-        {t(
-          "以下のいずれかの方法で投稿してください。",
-          "Please submit your entry by one of the following methods:",
-        )}
-      </p>
+      <h2 className="mt-8 font-bold text-xl">{t`応募方法フロー`}</h2>
+      <p className="mt-4">{t`以下のいずれかの方法で投稿してください。`}</p>
 
       <div className="mx-auto my-4 max-w-2xl rounded-md border p-4">
-        <h3 className="mb-2 font-bold">
-          {t("Step 1：作品を準備", "Step 1: Prepare Your Work")}
-        </h3>
+        <h3 className="mb-2 font-bold">{t`Step 1：作品を準備`}</h3>
         <p className="ml-4 text-sm">
-          {t(
-            "Aipictorsでバレンタインにちなんだ作品を作成",
-            "Create a Valentine's-themed work using Aipictors environment.",
-          )}
+          {t`Aipictorsでバレンタインにちなんだ作品を作成`}
         </p>
         <div className="my-2 flex justify-center">↓</div>
 
-        <h3 className="mb-2 font-bold">
-          {t("Step 2：以下のいずれかで投稿", "Step 2: Submit Your Entry")}
-        </h3>
+        <h3 className="mb-2 font-bold">{t`Step 2：以下のいずれかで投稿`}</h3>
         <ol className="mb-4 ml-6 list-decimal text-sm">
           <li className="mb-2">
-            {t(
-              "「#Aipictors + AI VTuberの名前タグ」をつけてX(旧Twitter)に投稿（引用ポストでも可）",
-              'Post on X (formerly Twitter) with "#Aipictors + the AI VTuber\'s name" tag (Quote posting is also accepted).',
-            )}
+            {t`「#Aipictors + AI VTuberの名前タグ」をつけてX(旧Twitter)に投稿（引用ポストでも可）`}
           </li>
           <li>
-            {t(
-              "Aipictorsにて「VTuberバレンタイン企画2025」のタグをつけて投稿",
-              'Post on Aipictors with the "VTuberバレンタイン企画2025" tag.',
-            )}
+            {t`Aipictorsにて「VTuberバレンタイン企画2025」のタグをつけて投稿`}
           </li>
         </ol>
         <div className="my-2 flex justify-center">↓</div>
 
-        <h3 className="mb-2 font-bold">
-          {t("Step 3：投稿完了！", "Step 3: Completion!")}
-        </h3>
+        <h3 className="mb-2 font-bold">{t`Step 3：投稿完了！`}</h3>
         <p className="ml-4 text-sm">
-          {t(
-            "あとは運営の審査をお待ちください。受賞者には後日ご連絡いたします！",
-            "Now wait for the official review. Winners will be contacted at a later date!",
-          )}
+          {t`あとは運営の審査をお待ちください。受賞者には後日ご連絡いたします！`}
         </p>
       </div>
 
       {/* VTuber 一覧 */}
-      <h2 className="mt-8 font-bold text-xl">
-        {t("登場VTuber一覧", "VTuber List")}
-      </h2>
+      <h2 className="mt-8 font-bold text-xl">{t`登場VTuber一覧`}</h2>
       <p className="whitespace-pre-line text-sm">
-        {t(
-          `画像をクリックすると、指定のプロンプトを使って生成できます。
-プロンプトをコピーすれば、ローカル環境で自由に生成することも可能です。`,
-          `Click the image to generate with the specified prompt.
-You can also copy the prompts and generate them locally.`,
-        )}
+        {t`画像をクリックすると、指定のプロンプトを使って生成できます。
+プロンプトをコピーすれば、ローカル環境で自由に生成することも可能です。`}
       </p>
 
       <div className="mt-8 flex flex-wrap justify-center space-x-8">

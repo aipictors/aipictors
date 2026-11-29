@@ -1,3 +1,4 @@
+import { useLingui } from "@lingui/react/macro"
 import text from "~/assets/flutter/privacy.md?raw"
 import enText from "~/assets/flutter/privacy-en.md?raw"
 
@@ -10,14 +11,13 @@ import type { HeadersFunction, MetaFunction } from "@remix-run/cloudflare"
 /**
  * プライバシー・ポリシー
  */
-export default function Route () {
+export default function Route() {
   const t = useTranslation()
+  const { t: tl } = useLingui()
 
   return (
     <div className="container-shadcn-ui space-y-8 px-8 py-8">
-      <h1 className="font-bold text-2xl">
-        {t("プライバシー・ポリシー", "Privacy Policy")}
-      </h1>
+      <h1 className="font-bold text-2xl">{tl`プライバシー・ポリシー`}</h1>
       <AppMarkdown isDemotedHeading>{t(text, enText)}</AppMarkdown>
     </div>
   )

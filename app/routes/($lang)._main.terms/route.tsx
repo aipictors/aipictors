@@ -1,3 +1,4 @@
+import { useLingui } from "@lingui/react/macro"
 import type {
   HeadersFunction,
   LoaderFunctionArgs,
@@ -41,6 +42,7 @@ export const headers: HeadersFunction = () => ({
 
 export default function Terms() {
   const t = useTranslation()
+  const { t: tl } = useLingui()
 
   return (
     <div className="mx-auto max-w-4xl space-y-8 px-4 py-8">
@@ -49,14 +51,9 @@ export default function Terms() {
         <div className="mx-auto flex h-16 w-16 items-center justify-center rounded-full bg-blue-100 dark:bg-blue-900">
           <ScrollTextIcon className="h-8 w-8 text-blue-600 dark:text-blue-400" />
         </div>
-        <h1 className="font-bold text-3xl tracking-tight">
-          {t("利用規約", "Terms of Service")}
-        </h1>
+        <h1 className="font-bold text-3xl tracking-tight">{tl`利用規約`}</h1>
         <p className="text-lg text-muted-foreground">
-          {t(
-            "Aipictorsをご利用いただく前に、以下の利用規約をお読みください",
-            "Please read the following terms of service before using Aipictors",
-          )}
+          {tl`Aipictorsをご利用いただく前に、以下の利用規約をお読みください`}
         </p>
       </div>
 
@@ -68,16 +65,13 @@ export default function Terms() {
           <div className="flex items-center space-x-2">
             <InfoIcon className="h-5 w-5 text-orange-600 dark:text-orange-400" />
             <CardTitle className="text-lg text-orange-800 dark:text-orange-200">
-              {t("重要なお知らせ", "Important Notice")}
+              {tl`重要なお知らせ`}
             </CardTitle>
           </div>
         </CardHeader>
         <CardContent>
           <CardDescription className="text-orange-700 dark:text-orange-300">
-            {t(
-              "本規約は日本語を正文とします。参考のために他の言語への翻訳文が作成されることがあっても、日本語の正文のみが効力を有します。",
-              "These terms are originally written in Japanese. While translations may be provided for reference, only the original Japanese text is legally binding.",
-            )}
+            {tl`本規約は日本語を正文とします。参考のために他の言語への翻訳文が作成されることがあっても、日本語の正文のみが効力を有します。`}
           </CardDescription>
         </CardContent>
       </Card>
@@ -85,13 +79,10 @@ export default function Terms() {
       <Card className="border-pink-200 bg-pink-50 dark:border-pink-800 dark:bg-pink-950">
         <CardHeader>
           <CardTitle className="text-lg text-pink-800 dark:text-pink-200">
-            {t("R18コンテンツをご利用の方へ", "For Users of R18 Content")}
+            {tl`R18コンテンツをご利用の方へ`}
           </CardTitle>
           <CardDescription className="text-pink-700 dark:text-pink-300">
-            {t(
-              "R18 / R18G作品の投稿・公開には専用の追加ルールがあります。必ずR18専用利用規約をご確認ください。",
-              "Posting and publishing R18 / R18G works requires additional rules. Please review the R18-specific terms.",
-            )}
+            {tl`R18 / R18G作品の投稿・公開には専用の追加ルールがあります。必ずR18専用利用規約をご確認ください。`}
           </CardDescription>
         </CardHeader>
         <CardContent>
@@ -99,10 +90,7 @@ export default function Terms() {
             to="/terms/r18"
             className="font-medium text-pink-700 text-sm underline underline-offset-4 hover:text-pink-800 dark:text-pink-300 dark:hover:text-pink-200"
           >
-            {t(
-              "R18コンテンツ利用規約（投稿ガイドライン）を見る",
-              "View R18 Content Terms (Posting Guidelines)",
-            )}
+            {tl`R18コンテンツ利用規約（投稿ガイドライン）を見る`}
           </Link>
         </CardContent>
       </Card>
@@ -119,22 +107,16 @@ export default function Terms() {
       </Card>
 
       <PictorChanSays className="justify-center">
-        {t(
-          "最後まで読んでくださって、ありがとうございます！いっしょに楽しい場所にしていきましょう。",
-          "Thanks for reading to the end! Let's keep this a fun place together.",
-        )}
+        {tl`最後まで読んでくださって、ありがとうございます！いっしょに楽しい場所にしていきましょう。`}
       </PictorChanSays>
 
       {/* フッター情報 */}
       <div className="space-y-2 border-t pt-8 text-center">
         <p className="text-muted-foreground text-sm">
-          {t(
-            "本規約についてご質問がございましたら、お問い合わせください",
-            "If you have any questions about these terms, please contact us",
-          )}
+          {tl`本規約についてご質問がございましたら、お問い合わせください`}
         </p>
         <p className="text-muted-foreground text-xs">
-          {t("最終更新: 2026年11月16日", "Last updated: November 16, 2026")}
+          {tl`最終更新: 2026年11月16日`}
         </p>
       </div>
 

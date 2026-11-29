@@ -1,3 +1,4 @@
+import { useLingui } from "@lingui/react/macro"
 import { Button } from "~/components/ui/button"
 import { createCalendarCells } from "~/routes/($lang)._main.themes._index/utils/create-calendar-cells"
 import { Link } from "~/lib/app/locale-router"
@@ -5,7 +6,6 @@ import { type FragmentOf, graphql } from "gql.tada"
 import { ChevronLeftIcon, ChevronRightIcon, LockIcon } from "lucide-react"
 import { cn } from "~/lib/utils"
 import { Avatar, AvatarFallback, AvatarImage } from "~/components/ui/avatar"
-import { useTranslation } from "~/hooks/use-translation"
 import { getJstDate } from "~/utils/jst-date"
 import { getRenderNow } from "~/utils/render-now"
 
@@ -21,7 +21,7 @@ type Props = {
  * お題カレンダー
  */
 export function ThemeList(props: Props) {
-  const t = useTranslation()
+  const { t } = useLingui()
 
   const basePath = props.basePath ?? "/themes"
 
@@ -52,13 +52,13 @@ export function ThemeList(props: Props) {
       : { year: props.year, month: props.month + 1 }
 
   const weekDays = [
-    t("日", "Sun"),
-    t("月", "Mon"),
-    t("火", "Tue"),
-    t("水", "Wed"),
-    t("木", "Thu"),
-    t("金", "Fri"),
-    t("土", "Sat"),
+    t({ message: `日`, context: "Sun" }),
+    t({ message: `月`, context: "Mon" }),
+    t({ message: `火`, context: "Tue" }),
+    t({ message: `水`, context: "Wed" }),
+    t({ message: `木`, context: "Thu" }),
+    t({ message: `金`, context: "Fri" }),
+    t({ message: `土`, context: "Sat" }),
   ]
 
   return (
@@ -67,21 +67,18 @@ export function ThemeList(props: Props) {
         <Button asChild variant="ghost" size="icon" className="rounded-full">
           <Link
             to={`${basePath}/${previousMonth.year}/${previousMonth.month}?tab=calender`}
-            aria-label={t("前の月", "Previous month")}
+            aria-label={t`前の月`}
           >
             <ChevronLeftIcon className="size-5" />
           </Link>
         </Button>
         <p className="font-bold text-lg">
-          {t(
-            `${props.year}年${props.month}月`,
-            `${props.month}/${props.year}`,
-          )}
+          {t`${props.year}年${props.month}月`}
         </p>
         <Button asChild variant="ghost" size="icon" className="rounded-full">
           <Link
             to={`${basePath}/${nextMonth.year}/${nextMonth.month}?tab=calender`}
-            aria-label={t("次の月", "Next month")}
+            aria-label={t`次の月`}
           >
             <ChevronRightIcon className="size-5" />
           </Link>
@@ -122,7 +119,8 @@ export function ThemeList(props: Props) {
               key={`${props.year}-${props.month}-${day}`}
               className={cn(
                 "group relative aspect-[3/4] overflow-hidden rounded-lg border md:aspect-square md:rounded-xl",
-                isToday && "ring-2 ring-fuchsia-500 ring-offset-1 ring-offset-background",
+                isToday &&
+                  "ring-2 ring-fuchsia-500 ring-offset-1 ring-offset-background",
                 thumbnail ? "border-transparent bg-zinc-900" : "bg-card",
                 isFuture && "border-dashed bg-muted/40",
               )}
@@ -144,11 +142,8 @@ export function ThemeList(props: Props) {
                   className="absolute inset-0 z-[1]"
                   aria-label={
                     title
-                      ? t(
-                          `${props.month}月${day}日のお題「${title}」`,
-                          `Theme for ${props.month}/${day}: ${title}`,
-                        )
-                      : t(`${props.month}月${day}日`, `${props.month}/${day}`)
+                      ? t`${props.month}月${day}日のお題「${title}」`
+                      : t`${props.month}月${day}日`
                   }
                 />
               )}
@@ -170,7 +165,7 @@ export function ThemeList(props: Props) {
                   </span>
                   {isToday ? (
                     <span className="hidden rounded-full bg-fuchsia-500 px-1.5 py-0.5 font-bold text-[10px] text-white md:inline">
-                      {t("今日", "Today")}
+                      {t`今日`}
                     </span>
                   ) : isFuture && !isHidden ? (
                     <LockIcon className="hidden size-3 text-muted-foreground md:block" />
@@ -181,7 +176,9 @@ export function ThemeList(props: Props) {
                     <p
                       className={cn(
                         "line-clamp-3 break-all font-bold text-[10px] leading-tight md:line-clamp-2 md:text-sm",
-                        thumbnail ? "text-white drop-shadow" : "text-foreground",
+                        thumbnail
+                          ? "text-white drop-shadow"
+                          : "text-foreground",
                       )}
                     >
                       {title}
@@ -193,7 +190,7 @@ export function ThemeList(props: Props) {
                           thumbnail ? "text-white/80" : "text-muted-foreground",
                         )}
                       >
-                        {t(`${theme.worksCount}作品`, `${theme.worksCount} works`)}
+                        {t`${theme.worksCount}作品`}
                       </p>
                     )}
                   </div>
@@ -202,10 +199,7 @@ export function ThemeList(props: Props) {
               {title && theme?.proposer && (
                 <Link
                   to={`/users/${theme.proposer.id}`}
-                  title={t(
-                    `${theme.proposer.name}さんの提案`,
-                    `Proposed by ${theme.proposer.name}`,
-                  )}
+                  title={t`${theme.proposer.name}さんの提案`}
                   className="absolute top-1 right-1 z-[2] hidden md:block"
                 >
                   <Avatar className="size-6 border-2 border-white shadow">
@@ -225,10 +219,7 @@ export function ThemeList(props: Props) {
         })}
       </div>
       <p className="text-center text-muted-foreground text-xs">
-        {t(
-          "アイコンはそのお題を提案した人です。7日後までのお題が見られます。",
-          "Icons show who proposed the theme. Themes are visible up to 7 days ahead.",
-        )}
+        {t`アイコンはそのお題を提案した人です。7日後までのお題が見られます。`}
       </p>
     </div>
   )

@@ -1,3 +1,4 @@
+import { useLingui } from "@lingui/react/macro"
 import { useLoaderData } from "@remix-run/react"
 import { Link } from "~/lib/app/locale-router"
 import { createClient as createCmsClient } from "microcms-js-sdk"
@@ -11,7 +12,6 @@ import { ReleaseItem } from "~/routes/($lang)._main.releases.$id._index/componen
 import { ReleaseCardView } from "~/components/release/release-card-view"
 import { config, META } from "~/config"
 import { createMeta } from "~/utils/create-meta"
-import { useTranslation } from "~/hooks/use-translation"
 import type {
   MicroCmsApiRelease,
   MicroCmsApiReleaseResponse,
@@ -94,7 +94,7 @@ export const meta: MetaFunction<typeof loader> = (props) => {
 }
 
 export default function Release() {
-  const t = useTranslation()
+  const { t } = useLingui()
   const data = useLoaderData<typeof loader>()
   const { release } = data
 
@@ -106,7 +106,7 @@ export default function Release() {
           className="inline-flex min-h-10 items-center gap-1.5 rounded-full px-3 text-muted-foreground text-sm transition-colors hover:bg-muted hover:text-foreground"
         >
           <ArrowLeft className="size-4" />
-          {t("お知らせ一覧", "All announcements")}
+          {t`お知らせ一覧`}
         </Link>
       </div>
 
@@ -123,14 +123,12 @@ export default function Release() {
       {data.others.length > 0 && (
         <section className="mx-auto w-full max-w-3xl space-y-3">
           <div className="flex items-end justify-between gap-3">
-            <h2 className="font-bold text-lg">
-              {t("ほかのお知らせ", "More announcements")}
-            </h2>
+            <h2 className="font-bold text-lg">{t`ほかのお知らせ`}</h2>
             <Link
               to="/releases"
               className="inline-flex items-center gap-1 font-medium text-primary text-sm hover:underline"
             >
-              {t("すべて見る", "See all")}
+              {t`すべて見る`}
               <ArrowRight className="size-4" />
             </Link>
           </div>

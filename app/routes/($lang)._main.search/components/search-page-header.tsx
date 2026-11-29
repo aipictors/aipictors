@@ -1,3 +1,4 @@
+import { useLingui } from "@lingui/react/macro"
 import { ChevronRightIcon } from "lucide-react"
 import { useTranslation } from "~/hooks/use-translation"
 import { Link } from "~/lib/app/locale-router"
@@ -14,6 +15,7 @@ export function SearchPageHeader(props: {
   pagePrefix: string
 }) {
   const t = useTranslation()
+  const { t: tl } = useLingui()
   const { data, navigateToSearch, pagePrefix } = props
 
   return (
@@ -23,8 +25,8 @@ export function SearchPageHeader(props: {
           {data.searchQuery
             ? `#${data.searchQuery}`
             : data.isSensitiveMode
-              ? t("R18 作品検索", "R18 search")
-              : t("作品検索", "Search")}
+              ? tl`R18 作品検索`
+              : tl({ message: `作品検索`, context: "Search" })}
         </h1>
         <p className="mt-1 text-muted-foreground text-sm">
           {data.searchQuery
@@ -38,20 +40,14 @@ export function SearchPageHeader(props: {
                   : `タグ「${data.searchQuery}」の作品 ${data.worksCount.toLocaleString()}件`,
                 `${data.worksCount.toLocaleString()} works`,
               )
-            : t(
-                "キーワードを入力するか、人気のタグから選んでください",
-                "Enter a tag name or pick a popular tag",
-              )}
+            : tl`キーワードを入力するか、人気のタグから選んでください`}
         </p>
         {data.searchQuery && (
           <Link
             to={`${pagePrefix}/tags/${encodeURIComponent(data.searchQuery)}`}
             className="mt-3 inline-flex h-10 items-center gap-1 rounded-full border px-4 font-semibold text-sm transition-colors hover:bg-muted"
           >
-            {t(
-              `#${data.searchQuery} のタグページを見る`,
-              `Open the #${data.searchQuery} tag page`,
-            )}
+            {tl`#${data.searchQuery} のタグページを見る`}
             <ChevronRightIcon className="size-4" />
           </Link>
         )}

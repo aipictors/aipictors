@@ -1,8 +1,8 @@
+import { useLingui } from "@lingui/react/macro"
 import { useQuery } from "@apollo/client/index"
 import { type FragmentOf, graphql } from "gql.tada"
 import { type Dispatch, useEffect, useState } from "react"
 import { Button } from "~/components/ui/button"
-import { useTranslation } from "~/hooks/use-translation"
 import type { IntrospectionEnum } from "~/lib/introspection-enum"
 import type { PostAnimationFormInputAction } from "~/routes/($lang)._main.new.animation/reducers/actions/post-animation-form-input-action"
 import type { PostAnimationFormInputState } from "~/routes/($lang)._main.new.animation/reducers/states/post-animation-form-input-state"
@@ -87,7 +87,7 @@ const toReservationUnixSeconds = (date: string | null, time: string | null) => {
 }
 
 export function PostAnimationFormInput(props: Props) {
-  const t = useTranslation()
+  const { t } = useLingui()
   const jstDate = getJSTDate()
   const reservationDate = props.state.reservationDate || jstDate
   const [isUserEventsVisible, setIsUserEventsVisible] = useState(false)
@@ -226,15 +226,9 @@ export function PostAnimationFormInput(props: Props) {
   const shouldAutoAdjustRating =
     allowedRatings.length === 1 ? allowedRatings[0] : null
   const ratingNote = hasNoSharedRatings
-    ? t(
-        "適用中のユーザーイベントタグ同士で共通の対象年齢種別がありません。イベントタグを見直してください。",
-        "The applied user event tags do not share any common age category. Review the event tags.",
-      )
+    ? t`適用中のユーザーイベントタグ同士で共通の対象年齢種別がありません。イベントタグを見直してください。`
     : matchedUserEvents.length > 0
-      ? t(
-          `イベントタグ適用中のため、年齢種別は ${allowedRatings.join(", ")} のみ選択できます。タグを外すと通常の選択に戻ります。`,
-          `Because event tags are applied, only ${allowedRatings.join(", ")} can be selected. Remove the tag to restore normal selection.`,
-        )
+      ? t`イベントタグ適用中のため、年齢種別は ${allowedRatings.join(", ")} のみ選択できます。タグを外すと通常の選択に戻ります。`
       : null
 
   useEffect(() => {
@@ -359,14 +353,9 @@ export function PostAnimationFormInput(props: Props) {
         <div className="space-y-3 rounded-lg border border-dashed p-4">
           <div className="flex flex-col gap-2 sm:flex-row sm:items-center sm:justify-between">
             <div>
-              <p className="font-medium text-sm">
-                {t("ユーザーイベント企画", "User-created events")}
-              </p>
+              <p className="font-medium text-sm">{t`ユーザーイベント企画`}</p>
               <p className="text-muted-foreground text-xs">
-                {t(
-                  "通常は閉じています。参加したい企画があるときだけ表示してください。",
-                  "Hidden by default. Open this only when you want to join a user-created event.",
-                )}
+                {t`通常は閉じています。参加したい企画があるときだけ表示してください。`}
               </p>
             </div>
             <Button
@@ -376,11 +365,8 @@ export function PostAnimationFormInput(props: Props) {
               onClick={() => setIsUserEventsVisible((prev) => !prev)}
             >
               {isUserEventsVisible
-                ? t("閉じる", "Hide")
-                : t(
-                    `見る（${userEvents.length}件）`,
-                    `View (${userEvents.length})`,
-                  )}
+                ? t({ message: `閉じる`, context: "Hide" })
+                : t`見る（${userEvents.length}件）`}
             </Button>
           </div>
 

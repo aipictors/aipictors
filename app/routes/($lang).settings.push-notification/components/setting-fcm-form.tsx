@@ -1,3 +1,4 @@
+import { useLingui } from "@lingui/react/macro"
 import { useMutation, useQuery } from "@apollo/client/index"
 import { graphql } from "gql.tada"
 import {
@@ -13,7 +14,6 @@ import { toast } from "sonner"
 import { Button } from "~/components/ui/button"
 import { config } from "~/config"
 import { AuthContext } from "~/contexts/auth-context"
-import { useTranslation } from "~/hooks/use-translation"
 import { cn } from "~/lib/utils"
 import {
   isIosBrowserTab,
@@ -54,7 +54,7 @@ const fetchBrowserToken = async () => {
  * ブラウザのPush通知をオン・オフする。今の状態（このブラウザに届くか）を大きく見せる
  */
 export function SettingFcmForm() {
-  const t = useTranslation()
+  const { t } = useLingui()
   const authContext = useContext(AuthContext)
 
   const { data, loading: isLoadingViewer } = useQuery(viewerWebFcmTokenQuery, {
@@ -118,10 +118,7 @@ export function SettingFcmForm() {
   if (authContext.isNotLoggedIn) {
     return (
       <p className="text-muted-foreground text-sm">
-        {t(
-          "Push通知を設定するにはログインしてください。",
-          "Please log in to set up push notifications.",
-        )}
+        {t`Push通知を設定するにはログインしてください。`}
       </p>
     )
   }
@@ -139,12 +136,7 @@ export function SettingFcmForm() {
       const result = await Notification.requestPermission()
       setPermission(result)
       if (result !== "granted") {
-        toast(
-          t(
-            "ブラウザで通知が許可されませんでした。",
-            "Notifications were not allowed in the browser.",
-          ),
-        )
+        toast(t`ブラウザで通知が許可されませんでした。`)
         return
       }
       const token = await fetchBrowserToken()
@@ -155,22 +147,11 @@ export function SettingFcmForm() {
       setServerToken(token)
       toast(
         kind === "enable"
-          ? t(
-              "このブラウザで通知を受け取る設定をしました。テスト通知が届きます。",
-              "This browser will now receive notifications. A test notification is on its way.",
-            )
-          : t(
-              "テスト通知を送りました。数秒たっても届かないときは、下の「通知が届かないとき」をご確認ください。",
-              "Test notification sent. If it does not arrive in a few seconds, see “Not receiving notifications?” below.",
-            ),
+          ? t`このブラウザで通知を受け取る設定をしました。テスト通知が届きます。`
+          : t`テスト通知を送りました。数秒たっても届かないときは、下の「通知が届かないとき」をご確認ください。`,
       )
     } catch {
-      toast(
-        t(
-          "設定できませんでした。時間をおいてもう一度お試しください。",
-          "Could not set up notifications. Please try again later.",
-        ),
-      )
+      toast(t`設定できませんでした。時間をおいてもう一度お試しください。`)
     } finally {
       setBusy(null)
     }
@@ -182,14 +163,9 @@ export function SettingFcmForm() {
       await mutation({ variables: { input: { token: null } } })
       writeLocalToken(null)
       setServerToken(null)
-      toast(t("Push通知をオフにしました。", "Push notifications turned off."))
+      toast(t`Push通知をオフにしました。`)
     } catch {
-      toast(
-        t(
-          "オフにできませんでした。時間をおいてもう一度お試しください。",
-          "Could not turn off notifications. Please try again later.",
-        ),
-      )
+      toast(t`オフにできませんでした。時間をおいてもう一度お試しください。`)
     } finally {
       setBusy(null)
     }
@@ -208,8 +184,8 @@ export function SettingFcmForm() {
         >
           {spinner("enable") ?? <BellRingIcon className="size-4" />}
           {status === "off"
-            ? t("このブラウザで通知を受け取る", "Get notifications here")
-            : t("このブラウザに切り替える", "Switch to this browser")}
+            ? t`このブラウザで通知を受け取る`
+            : t`このブラウザに切り替える`}
         </Button>
       )}
       {status === "on" && (
@@ -219,7 +195,7 @@ export function SettingFcmForm() {
           className="w-full gap-2 sm:w-auto"
         >
           {spinner("test") ?? <SendIcon className="size-4" />}
-          {t("テスト通知を送る", "Send a test notification")}
+          {t`テスト通知を送る`}
         </Button>
       )}
       {(status === "on" || status === "other-browser") && (
@@ -230,7 +206,7 @@ export function SettingFcmForm() {
           className="w-full gap-2 sm:w-auto"
         >
           {spinner("disable") ?? <BellOffIcon className="size-4" />}
-          {t("Push通知をオフにする", "Turn off push notifications")}
+          {t`Push通知をオフにする`}
         </Button>
       )}
     </StatusCard>
@@ -241,7 +217,7 @@ export function SettingFcmForm() {
  * 今の状態を色とアイコンで見せるカード
  */
 function StatusCard(props: { status: PushStatus; children?: React.ReactNode }) {
-  const t = useTranslation()
+  const { t } = useLingui()
 
   const isIosTab =
     typeof navigator !== "undefined" &&
@@ -257,75 +233,45 @@ function StatusCard(props: { status: PushStatus; children?: React.ReactNode }) {
         return {
           icon: <Loader2Icon className="size-6 animate-spin" />,
           tone: "border-border bg-muted/40 text-muted-foreground",
-          title: t("確認しています…", "Checking…"),
+          title: t`確認しています…`,
           description: null,
         }
       case "on":
         return {
           icon: <BellRingIcon className="size-6" />,
           tone: "border-emerald-500/40 bg-emerald-500/10 text-emerald-600 dark:text-emerald-400",
-          title: t(
-            "このブラウザに通知が届きます",
-            "Notifications are delivered to this browser",
-          ),
-          description: t(
-            "サイトを開いていないときや、別のタブを見ているときも届きます。",
-            "You will get them even when the site is closed or in another tab.",
-          ),
+          title: t`このブラウザに通知が届きます`,
+          description: t`サイトを開いていないときや、別のタブを見ているときも届きます。`,
         }
       case "other-browser":
         return {
           icon: <MonitorSmartphoneIcon className="size-6" />,
           tone: "border-amber-500/40 bg-amber-500/10 text-amber-600 dark:text-amber-400",
-          title: t(
-            "別のブラウザに通知が届く設定です",
-            "Notifications go to another browser",
-          ),
-          description: t(
-            "通知が届くのは最後に設定したブラウザ1つだけです。このブラウザで受け取るには切り替えてください。",
-            "Only the browser you set up last receives notifications. Switch to receive them here.",
-          ),
+          title: t`別のブラウザに通知が届く設定です`,
+          description: t`通知が届くのは最後に設定したブラウザ1つだけです。このブラウザで受け取るには切り替えてください。`,
         }
       case "off":
         return {
           icon: <BellOffIcon className="size-6" />,
           tone: "border-border bg-muted/40 text-muted-foreground",
-          title: t("Push通知はオフです", "Push notifications are off"),
-          description: t(
-            "ボタンを押してブラウザの確認で「許可」を選ぶと、すぐにテスト通知が届きます。",
-            "Press the button and choose “Allow” in the browser prompt. A test notification will arrive right away.",
-          ),
+          title: t`Push通知はオフです`,
+          description: t`ボタンを押してブラウザの確認で「許可」を選ぶと、すぐにテスト通知が届きます。`,
         }
       case "denied":
         return {
           icon: <ShieldAlertIcon className="size-6" />,
           tone: "border-red-500/40 bg-red-500/10 text-red-600 dark:text-red-400",
-          title: t(
-            "ブラウザで通知がブロックされています",
-            "Notifications are blocked in this browser",
-          ),
-          description: t(
-            "アドレスバーの左にある鍵（またはサイト情報）のアイコンから「通知」を「許可」に変えて、ページを再読み込みしてください。",
-            "Click the lock (site info) icon on the left of the address bar, set Notifications to Allow, then reload the page.",
-          ),
+          title: t`ブラウザで通知がブロックされています`,
+          description: t`アドレスバーの左にある鍵（またはサイト情報）のアイコンから「通知」を「許可」に変えて、ページを再読み込みしてください。`,
         }
       case "unsupported":
         return {
           icon: <BellOffIcon className="size-6" />,
           tone: "border-border bg-muted/40 text-muted-foreground",
-          title: t(
-            "このブラウザではPush通知を使えません",
-            "Push notifications are not available in this browser",
-          ),
+          title: t`このブラウザではPush通知を使えません`,
           description: isIosTab
-            ? t(
-                "iPhone・iPadのブラウザには対応していません。",
-                "Browsers on iPhone and iPad are not supported.",
-              )
-            : t(
-                "パソコンのChrome・Edge・Firefox・Safari、AndroidのChromeなどでお使いください。",
-                "Please use Chrome, Edge, Firefox or Safari on a computer, or Chrome on Android.",
-              ),
+            ? t`iPhone・iPadのブラウザには対応していません。`
+            : t`パソコンのChrome・Edge・Firefox・Safari、AndroidのChromeなどでお使いください。`,
         }
     }
   })()

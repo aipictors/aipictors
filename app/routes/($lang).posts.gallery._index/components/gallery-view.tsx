@@ -1,10 +1,10 @@
+import { useLingui } from "@lingui/react/macro"
 import { graphql } from "gql.tada"
 import { MasonryWorkGrid } from "~/components/masonry-work-grid"
 import { usePagedInfinite } from "~/routes/($lang)._main._index/hooks/use-paged-infinite"
 import { useInfiniteScroll } from "~/routes/($lang)._main._index/hooks/use-infinite-scroll"
 import { useScrollRestoration } from "~/routes/($lang)._main._index/hooks/use-scroll-restoration"
 import { useQuery } from "@apollo/client/index"
-import { useTranslation } from "~/hooks/use-translation"
 import { PhotoAlbumWorkFragment } from "~/components/responsive-photo-works-album"
 import { useCallback, useState, useMemo, useEffect, useRef } from "react"
 
@@ -43,8 +43,8 @@ type Props = {
 /**
  * ピンタレスト風ギャラリービュー
  */
-export function GalleryView (props: Props) {
-  const t = useTranslation()
+export function GalleryView(props: Props) {
+  const { t } = useLingui()
   const [isLoadingMore, setIsLoadingMore] = useState(false)
 
   console.log("GalleryView props:", props)
@@ -278,17 +278,12 @@ export function GalleryView (props: Props) {
       {/* 検索結果のヘッダー */}
       {props.searchText && (
         <div className="rounded-lg bg-muted p-4">
-          <h2 className="font-semibold text-lg">
-            {t("検索結果", "Search Results")}
-          </h2>
+          <h2 className="font-semibold text-lg">{t`検索結果`}</h2>
           <p className="text-muted-foreground">
-            {t(
-              `「${props.searchText}」の検索結果`,
-              `Results for "${props.searchText}"`,
-            )}
+            {t`「${props.searchText}」の検索結果`}
             {works.length > 0 && (
               <span className="ml-2">
-                ({t(`${works.length}件`, `${works.length} results`)})
+                ({t({ message: `${works.length}件`, context: "{0} results" })})
               </span>
             )}
           </p>
@@ -313,7 +308,7 @@ export function GalleryView (props: Props) {
           <div className="flex items-center gap-2">
             <div className="size-5 animate-spin rounded-full border-2 border-muted border-t-primary" />
             <span className="text-muted-foreground text-sm">
-              {t("作品を読み込み中...", "Loading more artworks...")}
+              {t`作品を読み込み中...`}
             </span>
           </div>
         </div>
@@ -323,7 +318,7 @@ export function GalleryView (props: Props) {
       {!hasNext && works.length > 0 && (
         <div className="py-8 text-center">
           <p className="text-muted-foreground text-sm">
-            {t("すべての作品を表示しました", "All artworks loaded")}
+            {t`すべての作品を表示しました`}
           </p>
         </div>
       )}
@@ -334,22 +329,13 @@ export function GalleryView (props: Props) {
           <div className="text-center">
             <p className="text-lg text-muted-foreground">
               {props.searchText
-                ? t(
-                    `"${props.searchText}" の検索結果が見つかりませんでした`,
-                    `No search results found for "${props.searchText}"`,
-                  )
-                : t("作品が見つかりませんでした", "No artworks found")}
+                ? t`"${props.searchText}" の検索結果が見つかりませんでした`
+                : t`作品が見つかりませんでした`}
             </p>
             <p className="text-muted-foreground text-sm">
               {props.searchText
-                ? t(
-                    "別のキーワードで検索してみてください",
-                    "Try searching with different keywords",
-                  )
-                : t(
-                    "フィルター条件を変更してみてください",
-                    "Try changing the filter conditions",
-                  )}
+                ? t`別のキーワードで検索してみてください`
+                : t`フィルター条件を変更してみてください`}
             </p>
           </div>
         </div>

@@ -1,3 +1,4 @@
+import { useLingui } from "@lingui/react/macro"
 import {
   type HeadersFunction,
   json,
@@ -45,6 +46,7 @@ export const meta: MetaFunction<typeof loader> = (props) => {
  */
 export default function PopularWorks() {
   const t = useTranslation()
+  const { t: tl } = useLingui()
   const data = useLoaderData<typeof loader>()
   const params = useParams()
 
@@ -52,7 +54,7 @@ export default function PopularWorks() {
     <>
       <AppJsonLdScript
         jsonLd={createCollectionJsonLd({
-          name: t("今日の人気作品", "Today's popular works"),
+          name: tl`今日の人気作品`,
           path: "/popular",
           lang: params.lang,
           items: data.works.map((work) => ({

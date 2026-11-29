@@ -1,3 +1,4 @@
+import { useLingui } from "@lingui/react/macro"
 import { BoxIcon, DownloadIcon } from "lucide-react"
 import { useTranslation } from "~/hooks/use-translation"
 import { Link } from "~/lib/app/locale-router"
@@ -12,13 +13,14 @@ import { PICTOR_CHAN_CREDIT } from "~/lib/pictor-chan/pictor-chan-license"
  */
 export function PictorChan3dSection(): React.ReactNode {
   const t = useTranslation()
+  const { t: tl } = useLingui()
 
   return (
     <div className="rounded-3xl border bg-card p-6 md:p-8">
       <div className="flex gap-4">
         <img
           src="/images/pictor-chan/pictor-chan-3d-preview-2.webp"
-          alt={t("ぴくたーちゃんの3Dモデル", "The Pictor-chan 3D model")}
+          alt={tl`ぴくたーちゃんの3Dモデル`}
           width={495}
           height={900}
           loading="lazy"
@@ -28,16 +30,13 @@ export function PictorChan3dSection(): React.ReactNode {
         <div className="min-w-0 space-y-3">
           <h2 className="flex items-center gap-2 font-black text-lg">
             <BoxIcon aria-hidden="true" className="size-5 text-[#2d6cdf]" />
-            {t("3Dモデル", "3D model")}
+            {tl`3Dモデル`}
             <span className="font-bold text-muted-foreground text-xs">
               v{PICTOR_CHAN_3D_VERSION}
             </span>
           </h2>
           <p className="text-muted-foreground text-sm leading-relaxed">
-            {t(
-              "ぴくたーちゃんの 3D モデルも用意しています。個人・法人、商用を問わず使えます。",
-              "A 3D model of Pictor-chan is also available, free for personal and commercial use.",
-            )}
+            {tl`ぴくたーちゃんの 3D モデルも用意しています。個人・法人、商用を問わず使えます。`}
           </p>
           <ul className="list-disc space-y-1 pl-5 text-muted-foreground text-xs leading-relaxed">
             {PICTOR_CHAN_3D_FILES.features.map(([ja, en]) => (
@@ -63,12 +62,9 @@ export function PictorChan3dSection(): React.ReactNode {
             ))}
           </ul>
           <p className="text-muted-foreground text-xs leading-relaxed">
-            {t(
-              `使うときは、作品のどこかに「${PICTOR_CHAN_CREDIT}」の表記をお願いします。`,
-              `When you use it, please show the credit "${PICTOR_CHAN_CREDIT}" somewhere in your work.`,
-            )}{" "}
+            {tl`使うときは、作品のどこかに「${PICTOR_CHAN_CREDIT}」の表記をお願いします。`}{" "}
             <Link to="/pictor-chan/license" className="font-bold underline">
-              {t("ぴくたーちゃんライセンス", "Pictor-chan License")}
+              {tl`ぴくたーちゃんライセンス`}
             </Link>
           </p>
         </div>

@@ -1,3 +1,4 @@
+import { useLingui } from "@lingui/react/macro"
 import { useLoaderData } from "@remix-run/react"
 import { Link } from "~/lib/app/locale-router"
 import { Button } from "~/components/ui/button"
@@ -11,7 +12,6 @@ import { ReleaseTagBadge } from "~/components/release-tag-badge"
 import { config, META } from "~/config"
 import { createMeta } from "~/utils/create-meta"
 import { toReleaseCard } from "~/utils/release-card"
-import { useTranslation } from "~/hooks/use-translation"
 import { SearchIcon } from "lucide-react"
 import { ReleaseCardView } from "~/components/release/release-card-view"
 import { PictorChanSays } from "~/components/pictor-chan-says"
@@ -66,7 +66,7 @@ export const headers: HeadersFunction = () => ({
 })
 
 export default function Milestone() {
-  const t = useTranslation()
+  const { t } = useLingui()
 
   const data = useLoaderData<typeof loader>()
 
@@ -116,13 +116,10 @@ export default function Milestone() {
               NEWS & RELEASES
             </p>
             <h1 className="font-black text-2xl text-foreground tracking-tight md:text-3xl">
-              {t("お知らせ", "Announcements")}
+              {t`お知らせ`}
             </h1>
             <p className="text-foreground/75 text-sm leading-relaxed">
-              {t(
-                "Aipictors の新機能・不具合対応・メンテナンスのお知らせです。",
-                "New features, bug fixes, and maintenance news from Aipictors.",
-              )}
+              {t`Aipictors の新機能・不具合対応・メンテナンスのお知らせです。`}
             </p>
           </div>
           <form method="get" className="flex w-full gap-2 md:w-80">
@@ -132,8 +129,8 @@ export default function Milestone() {
                 type="search"
                 name="q"
                 defaultValue={data.q}
-                placeholder={t("お知らせを検索", "Search announcements")}
-                aria-label={t("お知らせ内容で検索", "Search announcements")}
+                placeholder={t`お知らせを検索`}
+                aria-label={t`お知らせ内容で検索`}
                 className="h-11 rounded-full bg-background pl-9 text-base md:text-sm"
               />
             </div>
@@ -141,12 +138,12 @@ export default function Milestone() {
               <input type="hidden" name="tag" value={data.selectedTag} />
             )}
             <Button type="submit" className="h-11 rounded-full px-5">
-              {t("検索", "Search")}
+              {t`検索`}
             </Button>
           </form>
         </div>
         <nav
-          aria-label={t("種類で絞り込む", "Filter by type")}
+          aria-label={t`種類で絞り込む`}
           className="mt-5 flex flex-wrap gap-2"
         >
           <Button
@@ -159,7 +156,7 @@ export default function Milestone() {
                 : "h-9 rounded-full bg-background px-4"
             }
           >
-            <Link to={buildTagSearch(null)}>{t("すべて", "All")}</Link>
+            <Link to={buildTagSearch(null)}>{t`すべて`}</Link>
           </Button>
           {data.tags.map((tag) => (
             <Button
@@ -183,10 +180,7 @@ export default function Milestone() {
 
       {data.q.length > 0 && (
         <p className="text-foreground/80 text-sm">
-          {t(
-            `「${data.q}」のお知らせ ${data.totalCount}件`,
-            `${data.totalCount} results for "${data.q}"`,
-          )}
+          {t`「${data.q}」のお知らせ ${data.totalCount}件`}
         </p>
       )}
 
@@ -210,20 +204,14 @@ export default function Milestone() {
       {releases.length === 0 && (
         <div className="flex justify-center rounded-2xl border border-dashed px-4 py-10">
           <PictorChanSays>
-            {t(
-              "条件に合うお知らせはありませんでした。タグや検索語を変えてみてくださいね！",
-              "No announcements matched. Try a different tag or keyword!",
-            )}
+            {t`条件に合うお知らせはありませんでした。タグや検索語を変えてみてくださいね！`}
           </PictorChanSays>
         </div>
       )}
 
       <div className="flex flex-col items-center justify-center gap-3">
         <div className="text-muted-foreground text-sm tabular-nums">
-          {t(
-            `${data.page} / ${totalPages} ページ`,
-            `Page ${data.page} of ${totalPages}`,
-          )}
+          {t`${data.page} / ${totalPages} ページ`}
         </div>
         <div className="flex items-center justify-center gap-2">
           {isFirstPage ? (
@@ -232,7 +220,7 @@ export default function Milestone() {
               disabled
               className="h-11 rounded-full px-6"
             >
-              {t("前へ", "Previous")}
+              {t({ message: `前へ`, context: "Previous" })}
             </Button>
           ) : (
             <Button
@@ -241,7 +229,7 @@ export default function Milestone() {
               className="h-11 rounded-full px-6"
             >
               <Link to={buildSearch(data.page - 1)}>
-                {t("前へ", "Previous")}
+                {t({ message: `前へ`, context: "Previous" })}
               </Link>
             </Button>
           )}
@@ -251,7 +239,7 @@ export default function Milestone() {
               disabled
               className="h-11 rounded-full px-6"
             >
-              {t("次へ", "Next")}
+              {t`次へ`}
             </Button>
           ) : (
             <Button
@@ -259,7 +247,7 @@ export default function Milestone() {
               asChild
               className="h-11 rounded-full px-6"
             >
-              <Link to={buildSearch(data.page + 1)}>{t("次へ", "Next")}</Link>
+              <Link to={buildSearch(data.page + 1)}>{t`次へ`}</Link>
             </Button>
           )}
         </div>

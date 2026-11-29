@@ -1,3 +1,4 @@
+import { useLingui } from "@lingui/react/macro"
 import { useMutation, useQuery } from "@apollo/client/index"
 import { type FragmentOf, graphql } from "gql.tada"
 import { Loader2Icon } from "lucide-react"
@@ -56,6 +57,7 @@ type Props = {
 
 export function AlbumArticleEditorDialog(props: Props) {
   const t = useTranslation()
+  const { t: tl } = useLingui()
   const [isOpen, setIsOpen] = useState(false)
 
   const [selectedWorks, setSelectedWorks] = useState<string[]>(
@@ -98,19 +100,17 @@ export function AlbumArticleEditorDialog(props: Props) {
 
   const onSubmit = async () => {
     if (title.length === 0) {
-      toast.error(t("タイトルを入力してください", "Please enter a title"))
+      toast.error(tl`タイトルを入力してください`)
       return
     }
 
     if (description.length === 0) {
-      toast.error(t("説明を入力してください", "Please enter a description"))
+      toast.error(tl`説明を入力してください`)
       return
     }
 
     if (props.userNanoid === null) {
-      toast(
-        t("画面更新して再度お試し下さい。", "Please refresh and try again."),
-      )
+      toast(tl`画面更新して再度お試し下さい。`)
       return null
     }
 
@@ -144,7 +144,7 @@ export function AlbumArticleEditorDialog(props: Props) {
     }
 
     setIsOpen(false)
-    toast(t("シリーズを更新しました", "Album updated successfully"))
+    toast(tl`シリーズを更新しました`)
   }
 
   return (
@@ -152,7 +152,7 @@ export function AlbumArticleEditorDialog(props: Props) {
       <DialogTrigger asChild>{props.children}</DialogTrigger>
       <DialogContent className="flex max-h-[90svh] w-[calc(100vw-1rem)] max-w-5xl flex-col overflow-hidden p-0">
         <DialogHeader className="shrink-0 px-4 pt-4 pr-12 sm:px-6 sm:pt-6">
-          <DialogTitle>{t("シリーズ更新", "Update Album")}</DialogTitle>
+          <DialogTitle>{tl`シリーズ更新`}</DialogTitle>
         </DialogHeader>
 
         <div className="flex-1 overflow-y-auto px-4 pb-4 sm:px-6 sm:pb-6">
@@ -160,12 +160,11 @@ export function AlbumArticleEditorDialog(props: Props) {
             <div className="space-y-4">
               <Card>
                 <CardHeader>
-                  <CardTitle>{t("基本情報", "Basic details")}</CardTitle>
+                  <CardTitle>
+                    {tl({ message: `基本情報`, context: "Basic details" })}
+                  </CardTitle>
                   <CardDescription>
-                    {t(
-                      "シリーズ名、説明、表示レーティングを更新します。",
-                      "Update the series title, description, and visible rating.",
-                    )}
+                    {tl`シリーズ名、説明、表示レーティングを更新します。`}
                   </CardDescription>
                 </CardHeader>
                 <CardContent className="space-y-4">
@@ -174,7 +173,7 @@ export function AlbumArticleEditorDialog(props: Props) {
                       htmlFor="title"
                       className="font-medium text-sm leading-none"
                     >
-                      {t("タイトル", "Title")}
+                      {tl`タイトル`}
                     </label>
                     <Input
                       id="title"
@@ -184,10 +183,7 @@ export function AlbumArticleEditorDialog(props: Props) {
                       onChange={(e) => setTitle(e.target.value)}
                     />
                     <p className="text-muted-foreground text-xs">
-                      {t(
-                        "作品一覧や共有時に表示されるシリーズ名です。",
-                        "This name appears in the work list and when the series is shared.",
-                      )}
+                      {tl`作品一覧や共有時に表示されるシリーズ名です。`}
                     </p>
                   </div>
 
@@ -196,7 +192,7 @@ export function AlbumArticleEditorDialog(props: Props) {
                       htmlFor="album-rating"
                       className="font-medium text-sm leading-none"
                     >
-                      {t("レーティング", "Rating")}
+                      {tl`レーティング`}
                     </label>
                     <Select
                       value={rating as string}
@@ -205,9 +201,7 @@ export function AlbumArticleEditorDialog(props: Props) {
                       }}
                     >
                       <SelectTrigger id="album-rating">
-                        <SelectValue
-                          placeholder={t("レーティング", "Rating")}
-                        />
+                        <SelectValue placeholder={tl`レーティング`} />
                       </SelectTrigger>
                       <SelectContent>
                         <SelectItem value="G">{toRatingText("G")}</SelectItem>
@@ -229,7 +223,7 @@ export function AlbumArticleEditorDialog(props: Props) {
                       htmlFor="album-description"
                       className="font-medium text-sm leading-none"
                     >
-                      {t("説明", "Description")}
+                      {tl`説明`}
                     </label>
                     <AutoResizeTextarea
                       id="album-description"
@@ -244,27 +238,17 @@ export function AlbumArticleEditorDialog(props: Props) {
 
               <Card>
                 <CardHeader>
-                  <CardTitle>
-                    {t("作品の並びと選択", "Works and ordering")}
-                  </CardTitle>
+                  <CardTitle>{tl`作品の並びと選択`}</CardTitle>
                   <CardDescription>
-                    {t(
-                      "作品の追加・削除と並び順の調整を行います。",
-                      "Add or remove works and adjust the order they appear in the series.",
-                    )}
+                    {tl`作品の追加・削除と並び順の調整を行います。`}
                   </CardDescription>
                 </CardHeader>
                 <CardContent className="space-y-3">
                   <div className="flex items-center justify-between rounded-lg border bg-muted/30 px-3 py-2">
                     <div>
-                      <p className="font-medium text-sm">
-                        {t("選択中の作品", "Selected works")}
-                      </p>
+                      <p className="font-medium text-sm">{tl`選択中の作品`}</p>
                       <p className="text-muted-foreground text-xs">
-                        {t(
-                          "ドラッグで順番を変えるとシリーズ表示順として保存されます。",
-                          "Drag to reorder works and save that order as the series layout.",
-                        )}
+                        {tl`ドラッグで順番を変えるとシリーズ表示順として保存されます。`}
                       </p>
                     </div>
                     <div className="text-right">
@@ -278,10 +262,7 @@ export function AlbumArticleEditorDialog(props: Props) {
                   </div>
 
                   <p className="text-muted-foreground text-xs">
-                    {t(
-                      `無料で${FREE_ALBUM_WORKS_LIMIT}作品、ライト以上で${LITE_ALBUM_WORKS_LIMIT}作品、スタンダード以上で${STANDARD_ALBUM_WORKS_LIMIT}作品まで追加できます。`,
-                      `Free users can add ${FREE_ALBUM_WORKS_LIMIT}, Lite or above ${LITE_ALBUM_WORKS_LIMIT}, and Standard or above ${STANDARD_ALBUM_WORKS_LIMIT} works.`,
-                    )}
+                    {tl`無料で${FREE_ALBUM_WORKS_LIMIT}作品、ライト以上で${LITE_ALBUM_WORKS_LIMIT}作品、スタンダード以上で${STANDARD_ALBUM_WORKS_LIMIT}作品まで追加できます。`}
                   </p>
 
                   {nextUpgrade && (
@@ -311,12 +292,9 @@ export function AlbumArticleEditorDialog(props: Props) {
             <div className="space-y-4">
               <Card>
                 <CardHeader>
-                  <CardTitle>{t("カバー画像", "Cover image")}</CardTitle>
+                  <CardTitle>{tl`カバー画像`}</CardTitle>
                   <CardDescription>
-                    {t(
-                      "一覧や共有時に表示されるカバーです。R18 部分は含めないでください。",
-                      "This cover is shown in lists and shares. Do not include explicit R18 content.",
-                    )}
+                    {tl`一覧や共有時に表示されるカバーです。R18 部分は含めないでください。`}
                   </CardDescription>
                 </CardHeader>
                 <CardContent className="space-y-3">
@@ -336,24 +314,13 @@ export function AlbumArticleEditorDialog(props: Props) {
                     }}
                   />
                   <div className="rounded-lg border bg-muted/30 px-3 py-2 text-sm">
-                    <div className="font-medium">
-                      {t("現在の状態", "Current status")}
-                    </div>
+                    <div className="font-medium">{tl`現在の状態`}</div>
                     <div className="mt-1 text-muted-foreground text-xs">
                       {isThumbnailCleared
-                        ? t(
-                            "保存時にカバー画像を削除します。",
-                            "The cover image will be removed when you save.",
-                          )
+                        ? tl`保存時にカバー画像を削除します。`
                         : hasCoverImage
-                          ? t(
-                              "カバー画像が設定されています。",
-                              "A cover image is set.",
-                            )
-                          : t(
-                              "カバー画像は未設定です。",
-                              "No cover image is set.",
-                            )}
+                          ? tl`カバー画像が設定されています。`
+                          : tl`カバー画像は未設定です。`}
                     </div>
                   </div>
                 </CardContent>
@@ -365,7 +332,7 @@ export function AlbumArticleEditorDialog(props: Props) {
         <DialogFooter className="shrink-0 border-t px-4 py-4 sm:px-6">
           <div className="flex w-full flex-col-reverse gap-2 sm:flex-row sm:justify-end">
             <Button variant="secondary" onClick={() => setIsOpen(false)}>
-              {t("閉じる", "Close")}
+              {tl`閉じる`}
             </Button>
             <Button
               disabled={isUpdating}
@@ -375,7 +342,7 @@ export function AlbumArticleEditorDialog(props: Props) {
               {isUpdating ? (
                 <Loader2Icon className="m-auto size-4 animate-spin" />
               ) : (
-                t("更新する", "Update")
+                tl({ message: `更新する`, context: "Update" })
               )}
             </Button>
           </div>

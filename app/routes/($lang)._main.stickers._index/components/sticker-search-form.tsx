@@ -1,3 +1,4 @@
+import { useLingui } from "@lingui/react/macro"
 import { Button } from "~/components/ui/button"
 import { Input } from "~/components/ui/input"
 import { Link, useNavigate } from "~/lib/app/locale-router"
@@ -21,8 +22,9 @@ const QUICK_SEARCH_TERMS = [
 /**
  * 検索フォーム
  */
-export function StickerSearchForm (props: Props) {
-  const t = useTranslation() // 翻訳フックの使用
+export function StickerSearchForm(props: Props) {
+  const t = useTranslation()
+  const { t: tl } = useLingui() // 翻訳フックの使用
   const [searchTerm, setSearchTerm] = useState(props.text || "")
 
   const navigate = useNavigate()
@@ -35,7 +37,9 @@ export function StickerSearchForm (props: Props) {
         onSubmit={(event) => {
           event.preventDefault()
           if (searchTerm.trim()) {
-            navigate(`/stickers/search/${encodeURIComponent(searchTerm.trim())}`)
+            navigate(
+              `/stickers/search/${encodeURIComponent(searchTerm.trim())}`,
+            )
           }
         }}
       >
@@ -43,17 +47,17 @@ export function StickerSearchForm (props: Props) {
           <SearchIcon className="-translate-y-1/2 pointer-events-none absolute top-1/2 left-3.5 size-4 text-muted-foreground" />
           <Input
             type="search"
-            aria-label={t("スタンプを検索", "Search stickers")}
+            aria-label={tl`スタンプを検索`}
             value={searchTerm}
             onChange={(event) => {
               setSearchTerm(event.target.value)
             }}
-            placeholder={t("スタンプを検索", "Search stickers")}
+            placeholder={tl`スタンプを検索`}
             className="h-10 rounded-full pl-10"
           />
         </div>
         <Button type="submit" className="h-10 shrink-0 rounded-full px-5">
-          {t("検索", "Search")}
+          {tl`検索`}
         </Button>
       </form>
       <div className="-mx-2 flex gap-1.5 overflow-x-auto px-2 pb-1 [scrollbar-width:none]">

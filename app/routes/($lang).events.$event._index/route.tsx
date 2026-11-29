@@ -1,3 +1,4 @@
+import { useLingui } from "@lingui/react/macro"
 import { toSafeUserEventDescriptionHtml } from "~/utils/user-event-description-html"
 import { isR18Work } from "~/lib/is-r18-work"
 import { UserEventReportDialog } from "~/routes/($lang).events.$event._index/components/user-event-report-dialog"
@@ -237,7 +238,7 @@ const getStatusBadgeClassName = (status: string) => {
  * 参加タグをコピーする（タグの表示はタグ検索に飛ぶので、付け忘れたときにコピーしづらかった）
  */
 function EventTagCopyButton(props: { tag: string }) {
-  const t = useTranslation()
+  const { t } = useLingui()
 
   const [isCopied, setIsCopied] = React.useState(false)
 
@@ -245,10 +246,10 @@ function EventTagCopyButton(props: { tag: string }) {
     try {
       await navigator.clipboard.writeText(props.tag)
       setIsCopied(true)
-      toast(t(`「${props.tag}」をコピーしました`, `Copied "${props.tag}"`))
+      toast(t`「${props.tag}」をコピーしました`)
       setTimeout(() => setIsCopied(false), 1500)
     } catch {
-      toast(t("コピーに失敗しました", "Failed to copy"))
+      toast(t`コピーに失敗しました`)
     }
   }
 
@@ -256,8 +257,8 @@ function EventTagCopyButton(props: { tag: string }) {
     <button
       type="button"
       onClick={onCopy}
-      aria-label={t(`「${props.tag}」をコピー`, `Copy "${props.tag}"`)}
-      title={t("タグをコピー", "Copy tag")}
+      aria-label={t`「${props.tag}」をコピー`}
+      title={t`タグをコピー`}
       className="flex size-8 items-center justify-center rounded-r-full text-muted-foreground transition-colors hover:bg-muted/70 hover:text-foreground"
     >
       {isCopied ? <Check className="size-4" /> : <Copy className="size-4" />}
@@ -270,7 +271,7 @@ function EventActionShare(props: {
   title: string
   announcementText: string
 }) {
-  const t = useTranslation()
+  const { t } = useLingui()
 
   const currentUrl =
     typeof window !== "undefined"
@@ -280,11 +281,9 @@ function EventActionShare(props: {
   const onCopyAnnouncement = async () => {
     try {
       await navigator.clipboard.writeText(props.announcementText)
-      toast(t("告知文をコピーしました", "Announcement text copied"))
+      toast(t`告知文をコピーしました`)
     } catch {
-      toast(
-        t("告知文のコピーに失敗しました", "Failed to copy announcement text"),
-      )
+      toast(t`告知文のコピーに失敗しました`)
     }
   }
 
@@ -296,14 +295,14 @@ function EventActionShare(props: {
           className="h-11 gap-2 rounded-full border-white/30 bg-white/10 text-white hover:bg-white/20 hover:text-white"
         >
           <Share2 className="size-4" />
-          {t("共有", "Share")}
+          {t`共有`}
         </Button>
       </PopoverTrigger>
       <PopoverContent className="w-80" align="end">
         <div className="grid gap-4">
           <div className="space-y-2">
             <h4 className="font-medium leading-none">
-              {t("イベントを共有する", "Share event")}
+              {t`イベントを共有する`}
             </h4>
             <p className="text-muted-foreground text-sm leading-relaxed">
               {props.title}
@@ -314,7 +313,7 @@ function EventActionShare(props: {
             <XIntent
               text={props.announcementText}
               hashtags={["Aipictors"]}
-              label={t("Xで告知する", "Announce on X")}
+              label={t`Xで告知する`}
             />
             <Button
               variant="secondary"
@@ -322,7 +321,7 @@ function EventActionShare(props: {
               onClick={onCopyAnnouncement}
             >
               <Copy className="size-4" />
-              {t("告知文をコピー", "Copy announcement text")}
+              {t`告知文をコピー`}
             </Button>
           </div>
         </div>
@@ -335,7 +334,7 @@ function EventActionShare(props: {
  * 長い説明は高さを抑えて「続きを読む」で開く
  */
 function CollapsibleDescription(props: { html: string }) {
-  const t = useTranslation()
+  const { t } = useLingui()
   const ref = React.useRef<HTMLDivElement>(null)
   const [isExpanded, setIsExpanded] = React.useState(false)
   const [isOverflowing, setIsOverflowing] = React.useState(false)
@@ -372,7 +371,9 @@ function CollapsibleDescription(props: { html: string }) {
           onClick={() => setIsExpanded(!isExpanded)}
           aria-expanded={isExpanded}
         >
-          {isExpanded ? t("閉じる", "Show less") : t("続きを読む", "Read more")}
+          {isExpanded
+            ? t({ message: `閉じる`, context: "Show less" })
+            : t`続きを読む`}
           <ChevronDown
             className={cn(
               "size-4 transition-transform",
@@ -709,6 +710,7 @@ const createEventJsonLd = (props: {
 
 export default function EventDetailPage() {
   const t = useTranslation()
+  const { t: tl } = useLingui()
   const params = useParams()
   const authContext = useContext(AuthContext)
   const data = useLoaderData<typeof loader>()
@@ -773,17 +775,17 @@ export default function EventDetailPage() {
 
   const statusText =
     event.status === "ONGOING"
-      ? t("開催中", "Ongoing")
+      ? tl`開催中`
       : event.status === "UPCOMING"
-        ? t("開催予定", "Upcoming")
+        ? tl`開催予定`
         : event.status === "HIDDEN"
-          ? t("運営により非表示", "Hidden by moderators")
-          : t("終了", "Ended")
+          ? tl`運営により非表示`
+          : tl`終了`
 
   const eventTypeText =
     event.eventSource === "USER" && !event.isOfficial
-      ? t("ユーザー企画", "User event")
-      : t("公式", "Official")
+      ? tl({ message: `ユーザー企画`, context: "User event" })
+      : tl`公式`
 
   const ratingBadgeText = getEventRatingBadgeText(event)
 
@@ -874,9 +876,9 @@ export default function EventDetailPage() {
   const countdown = (() => {
     if (event.status === "ONGOING") {
       return {
-        label: t("締切まで", "Ends in"),
+        label: tl`締切まで`,
         number: event.remainingDays > 0 ? event.remainingDays : null,
-        today: t("今日まで", "Ends today"),
+        today: tl`今日まで`,
         sub: t("{{date}} まで", "Until {{date}}").replace(
           "{{date}}",
           formatEventDateTimeText(event.endAt, t),
@@ -886,9 +888,9 @@ export default function EventDetailPage() {
     }
     if (event.status === "UPCOMING") {
       return {
-        label: t("開始", "Starts"),
+        label: tl({ message: `開始`, context: "Starts" }),
         number: null,
-        today: t("もうすぐ", "Soon"),
+        today: tl({ message: `もうすぐ`, context: "Soon" }),
         sub: t("{{date}} から", "From {{date}}").replace(
           "{{date}}",
           formatEventDateTimeText(event.startAt, t),
@@ -897,9 +899,9 @@ export default function EventDetailPage() {
       }
     }
     return {
-      label: t("結果", "Result"),
+      label: tl`結果`,
       number: null,
-      today: t("終了しました", "Ended"),
+      today: tl`終了しました`,
       sub: t("{{date}} に終了", "Ended {{date}}").replace(
         "{{date}}",
         formatEventDateTimeText(event.endAt, t),
@@ -912,8 +914,11 @@ export default function EventDetailPage() {
     orderBy: IntrospectionEnum<"WorkOrderBy">
     label: string
   }> = [
-    { orderBy: "DATE_CREATED", label: t("新着", "Newest") },
-    { orderBy: "LIKES_COUNT", label: t("人気", "Popular") },
+    {
+      orderBy: "DATE_CREATED",
+      label: tl({ message: `新着`, context: "Newest" }),
+    },
+    { orderBy: "LIKES_COUNT", label: tl`人気` },
   ]
 
   return (
@@ -922,18 +927,18 @@ export default function EventDetailPage() {
         jsonLd={createEventJsonLd({ event, lang: params.lang })}
       />
       <nav
-        aria-label={t("パンくずリスト", "Breadcrumb")}
+        aria-label={tl`パンくずリスト`}
         className="flex min-w-0 items-center gap-1 text-muted-foreground text-xs"
       >
         <Link to="/" className="shrink-0 hover:text-foreground hover:underline">
-          {t("ホーム", "Home")}
+          {tl`ホーム`}
         </Link>
         <ChevronRight className="size-3 shrink-0" aria-hidden="true" />
         <Link
           to="/events"
           className="shrink-0 hover:text-foreground hover:underline"
         >
-          {t("イベント・企画", "Events")}
+          {tl`イベント・企画`}
         </Link>
         <ChevronRight className="size-3 shrink-0" aria-hidden="true" />
         <span aria-current="page" className="truncate text-foreground">
@@ -996,7 +1001,7 @@ export default function EventDetailPage() {
               {hasJoined && (
                 <span className="flex items-center gap-1 rounded-full bg-emerald-500 px-3 py-1 font-bold text-xs shadow-md">
                   <BadgeCheck className="size-3.5" aria-hidden="true" />
-                  {t("参加済み", "Joined")}
+                  {tl`参加済み`}
                 </span>
               )}
             </div>
@@ -1019,7 +1024,7 @@ export default function EventDetailPage() {
                     {(event.userName ?? event.userId).slice(0, 1).toUpperCase()}
                   </AvatarFallback>
                 </Avatar>
-                <span className="text-white/70">{t("主催", "Host")}</span>
+                <span className="text-white/70">{tl`主催`}</span>
                 <span className="font-bold">
                   {event.userName ?? event.userId}
                 </span>
@@ -1042,9 +1047,7 @@ export default function EventDetailPage() {
                 {countdown.number !== null ? (
                   <span className="font-black text-3xl tabular-nums leading-tight">
                     {countdown.number}
-                    <span className="ml-0.5 font-bold text-sm">
-                      {t("日", "d")}
-                    </span>
+                    <span className="ml-0.5 font-bold text-sm">{tl`日`}</span>
                   </span>
                 ) : (
                   <span className="font-black text-lg leading-tight">
@@ -1054,7 +1057,7 @@ export default function EventDetailPage() {
               </div>
               <div className="flex flex-col justify-center rounded-2xl bg-white/15 px-3 py-2.5 backdrop-blur-sm">
                 <span className="font-bold text-[11px] opacity-80">
-                  {t("参加作品", "Entries")}
+                  {tl`参加作品`}
                 </span>
                 <span className="font-black text-3xl tabular-nums leading-tight">
                   {event.worksCount.toLocaleString()}
@@ -1062,7 +1065,7 @@ export default function EventDetailPage() {
               </div>
               <div className="flex flex-col justify-center rounded-2xl bg-white/15 px-3 py-2.5 backdrop-blur-sm">
                 <span className="font-bold text-[11px] opacity-80">
-                  {t("参加者", "Creators")}
+                  {tl({ message: `参加者`, context: "Creators" })}
                 </span>
                 <span className="font-black text-3xl tabular-nums leading-tight">
                   {participantCount > 0
@@ -1101,7 +1104,7 @@ export default function EventDetailPage() {
                         ? t("{{count}}人が参加", "{{count}} joined")
                         : t("{{count}}人が参加中", "{{count}} joining")
                       ).replace("{{count}}", participantCount.toLocaleString())
-                    : t("みんなが参加中", "People are joining")}
+                    : tl`みんなが参加中`}
                 </span>
               </a>
             )}
@@ -1109,10 +1112,7 @@ export default function EventDetailPage() {
             {event.tags.length > 0 && (
               <div className="space-y-1.5">
                 <div className="text-white/70 text-xs">
-                  {t(
-                    "参加タグ（投稿時に付けると参加できます）",
-                    "Entry tags (add when posting to join)",
-                  )}
+                  {tl`参加タグ（投稿時に付けると参加できます）`}
                 </div>
                 <div className="flex flex-wrap gap-2">
                   {event.tags.map((tag) => (
@@ -1141,11 +1141,8 @@ export default function EventDetailPage() {
                 >
                   <PenLine className="size-5" aria-hidden="true" />
                   {hasJoined
-                    ? t("もう1作品投稿する", "Post another entry")
-                    : t(
-                        "このイベントに参加する（投稿する）",
-                        "Join this event (post)",
-                      )}
+                    ? tl`もう1作品投稿する`
+                    : tl`このイベントに参加する（投稿する）`}
                 </Link>
               )}
               {isEnded && hasRanking && (
@@ -1154,7 +1151,7 @@ export default function EventDetailPage() {
                   className="flex h-14 items-center justify-center gap-2 rounded-full bg-linear-to-r from-amber-400 to-orange-500 px-6 font-black text-base text-white shadow-md"
                 >
                   <Trophy className="size-5" aria-hidden="true" />
-                  {t("結果を見る", "See results")}
+                  {tl`結果を見る`}
                 </a>
               )}
               <div className="flex flex-wrap gap-2">
@@ -1165,9 +1162,7 @@ export default function EventDetailPage() {
                   className="flex h-11 flex-1 items-center justify-center gap-2 rounded-full bg-black px-4 font-bold text-sm text-white ring-1 ring-white/25 transition hover:bg-zinc-800"
                 >
                   <XLogo className="size-4" />
-                  {hasJoined
-                    ? t("参加をXで報告", "Share on X")
-                    : t("Xでシェア", "Share on X")}
+                  {hasJoined ? tl`参加をXで報告` : tl`Xでシェア`}
                 </a>
                 <EventActionShare
                   slug={event.slug}
@@ -1182,7 +1177,7 @@ export default function EventDetailPage() {
                   >
                     <Link to={`/events/${event.slug}/edit`}>
                       <Pencil className="size-4" />
-                      {t("編集", "Edit")}
+                      {tl`編集`}
                     </Link>
                   </Button>
                 )}
@@ -1206,7 +1201,7 @@ export default function EventDetailPage() {
                 className="size-5 text-emerald-600 dark:text-emerald-400"
                 aria-hidden="true"
               />
-              {t("あなたの参加作品", "Your entries")}
+              {tl`あなたの参加作品`}
               <span className="font-normal text-muted-foreground text-sm">
                 {myWorks.length}
               </span>
@@ -1218,7 +1213,7 @@ export default function EventDetailPage() {
               className="flex h-9 items-center gap-1.5 rounded-full bg-black px-4 font-bold text-white text-xs"
             >
               <XLogo className="size-3.5" />
-              {t("参加をXで報告", "Share on X")}
+              {tl`参加をXで報告`}
             </a>
           </div>
           <div className="flex gap-3 overflow-x-auto pb-1 [scrollbar-width:none]">
@@ -1263,7 +1258,7 @@ export default function EventDetailPage() {
                 <span className="flex size-8 items-center justify-center rounded-full bg-violet-100 text-violet-700 dark:bg-violet-950 dark:text-violet-300">
                   <BookOpen className="size-4" aria-hidden="true" />
                 </span>
-                {t("イベント概要", "About this event")}
+                {tl`イベント概要`}
               </h2>
               <CollapsibleDescription html={event.description} />
             </section>
@@ -1277,7 +1272,7 @@ export default function EventDetailPage() {
                   <span className="flex size-8 items-center justify-center rounded-full bg-sky-100 text-sky-700 dark:bg-sky-950 dark:text-sky-300">
                     <ListChecks className="size-4" aria-hidden="true" />
                   </span>
-                  {t("参加方法・ルール", "How to join & rules")}
+                  {tl`参加方法・ルール`}
                 </h2>
                 <LinkifiedTextBlock
                   text={event.participationGuide}
@@ -1292,18 +1287,12 @@ export default function EventDetailPage() {
                   <span className="flex size-8 items-center justify-center rounded-full bg-amber-400 text-white">
                     <Trophy className="size-4" aria-hidden="true" />
                   </span>
-                  {t("ランキング・入賞", "Ranking & awards")}
+                  {tl`ランキング・入賞`}
                 </h2>
                 <p className="text-sm leading-7">
                   {event.rankingType === "LIKES"
-                    ? t(
-                        "いいねが多い作品が上位になります。上位の作品はこのページで王冠付きで紹介されます。",
-                        "Works with the most likes rank highest, shown with crowns on this page.",
-                      )
-                    : t(
-                        "上位の作品はこのページで王冠付きで紹介されます。",
-                        "Top works are shown with crowns on this page.",
-                      )}
+                    ? tl`いいねが多い作品が上位になります。上位の作品はこのページで王冠付きで紹介されます。`
+                    : tl`上位の作品はこのページで王冠付きで紹介されます。`}
                 </p>
               </section>
             )}
@@ -1313,7 +1302,7 @@ export default function EventDetailPage() {
                   <span className="flex size-8 items-center justify-center rounded-full bg-sky-100 text-sky-700 dark:bg-sky-950 dark:text-sky-300">
                     <ListChecks className="size-4" aria-hidden="true" />
                   </span>
-                  {t("参加方法", "How to join")}
+                  {tl`参加方法`}
                 </h2>
                 <p className="text-sm leading-7">
                   {t(
@@ -1350,7 +1339,7 @@ export default function EventDetailPage() {
               className="size-5 fill-[#F5C542] text-[#C98A0C]"
               aria-hidden="true"
             />
-            {t("いいねが多い参加作品", "Most liked entries")}
+            {tl`いいねが多い参加作品`}
           </h2>
           <ol className="grid grid-cols-3 items-end gap-2 md:gap-4">
             {[1, 0, 2].map((index) => {
@@ -1434,7 +1423,7 @@ export default function EventDetailPage() {
       >
         <div className="flex flex-wrap items-center justify-between gap-3">
           <h2 className="font-bold text-xl md:text-2xl">
-            {t("参加作品", "Entries")}
+            {tl`参加作品`}
             <span className="ml-2 font-normal text-base text-muted-foreground">
               {t("{{count}}件", "{{count}}").replace(
                 "{{count}}",
@@ -1458,16 +1447,13 @@ export default function EventDetailPage() {
           <div className="flex flex-col items-center gap-3 rounded-2xl border border-dashed px-4 py-12 text-center">
             <p className="text-muted-foreground text-sm">
               {isEnded
-                ? t("参加作品はありませんでした", "There were no entries")
-                : t(
-                    "まだ参加作品がありません。最初の1作品を投稿して一番乗りしよう！",
-                    "No entries yet. Be the first to post!",
-                  )}
+                ? tl`参加作品はありませんでした`
+                : tl`まだ参加作品がありません。最初の1作品を投稿して一番乗りしよう！`}
             </p>
             {!isEnded && (
               <Link to={postUrl} className={appPillTabClassName(true)}>
                 <PenLine className="mr-1.5 size-4" aria-hidden="true" />
-                {t("このイベントに参加する", "Join this event")}
+                {tl`このイベントに参加する`}
               </Link>
             )}
           </div>
@@ -1509,7 +1495,7 @@ export default function EventDetailPage() {
                     htmlFor={revealSwitchId}
                     className="cursor-pointer font-normal text-muted-foreground"
                   >
-                    {t("R18のモザイクを外す", "Unblur R18")}
+                    {tl`R18のモザイクを外す`}
                   </Label>
                 </div>
               ) : undefined
@@ -1539,8 +1525,8 @@ export default function EventDetailPage() {
           <Sparkles className="size-7" aria-hidden="true" />
           <h2 className="font-black text-xl">
             {hasJoined
-              ? t("もう1作品、参加してみよう", "Post one more entry")
-              : t("あなたの作品もここに並べよう", "Put your art here too")}
+              ? tl`もう1作品、参加してみよう`
+              : tl`あなたの作品もここに並べよう`}
           </h2>
           {event.mainTag && (
             <p className="text-sm text-white/90">
@@ -1555,7 +1541,7 @@ export default function EventDetailPage() {
             className="flex h-12 items-center gap-2 rounded-full bg-white px-7 font-black text-fuchsia-700 shadow-md transition hover:bg-white/90"
           >
             <PenLine className="size-4" aria-hidden="true" />
-            {t("このイベントに参加する（投稿する）", "Join this event (post)")}
+            {tl`このイベントに参加する（投稿する）`}
           </Link>
         </section>
       )}

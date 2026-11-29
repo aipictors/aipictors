@@ -1,3 +1,4 @@
+import { useLingui } from "@lingui/react/macro"
 import { Button } from "~/components/ui/button"
 import { Input } from "~/components/ui/input"
 import { useMutation, useQuery } from "@apollo/client/index"
@@ -16,7 +17,6 @@ import { AuthContext } from "~/contexts/auth-context"
 import { Separator } from "~/components/ui/separator"
 import { getBase64FromImageUrl } from "~/utils/get-base64-from-image-url"
 import { Link } from "~/lib/app/locale-router"
-import { useTranslation } from "~/hooks/use-translation"
 import { uploadPublicImage } from "~/utils/upload-public-image"
 import { SettingsAdvertisementsDeleteConfirmDialog } from "~/routes/($lang).settings.advertisements/_components/settings-advertisements-delete-confirm-dialog"
 
@@ -25,9 +25,9 @@ const toJST = (date: Date) => {
   return addHours(date, 9) // UTCに対して+9時間でJSTに変換
 }
 
-export function SettingAdvertisementsForm () {
+export function SettingAdvertisementsForm() {
   const authContext = useContext(AuthContext)
-  const t = useTranslation()
+  const { t } = useLingui()
 
   const { data: isAdvertiser, loading: isAdvertiserLoading } = useQuery(
     viewerIsAdvertiserQuery,
@@ -110,12 +110,7 @@ export function SettingAdvertisementsForm () {
   const handleCreate = async () => {
     try {
       if (!newAdvertisement.imageUrl || !newAdvertisement.url) {
-        toast(
-          t(
-            "画像URLとリンクURLは必須です",
-            "Image URL and Link URL are required",
-          ),
-        )
+        toast(t`画像URLとリンクURLは必須です`)
         return
       }
 
@@ -139,7 +134,7 @@ export function SettingAdvertisementsForm () {
           },
         },
       })
-      toast(t("広告を作成しました", "Advertisement created"))
+      toast(t`広告を作成しました`)
       setViewMode("list")
       setIsEditing(false)
 
@@ -270,7 +265,7 @@ export function SettingAdvertisementsForm () {
           },
         },
       })
-      toast(t("広告を更新しました", "Advertisement updated"))
+      toast(t`広告を更新しました`)
       setIsEditing(false)
       setNewAdvertisement({
         imageUrl: "",
@@ -296,7 +291,7 @@ export function SettingAdvertisementsForm () {
           input: { ids: [id] },
         },
       })
-      toast(t("広告を削除しました", "Advertisement deleted"))
+      toast(t`広告を削除しました`)
     } catch (error) {
       if (error instanceof Error && isApolloError(error)) {
         toast(error.message)
@@ -326,23 +321,23 @@ export function SettingAdvertisementsForm () {
           disabled={viewMode === "list"}
           onClick={() => handleModeSwitch("list")}
         >
-          {t("広告一覧", "Advertisement List")}
+          {t`広告一覧`}
         </Button>
         <Button onClick={() => handleModeSwitch("create")}>
-          {t("新しい広告を作成", "Create New Advertisement")}
+          {t`新しい広告を作成`}
         </Button>
       </div>
       {viewMode === "list" && (
         <>
-          <h2>{t("広告設定一覧", "Advertisement Settings List")}</h2>
+          <h2>{t`広告設定一覧`}</h2>
           {loading && <AppLoadingPage />}
           {error && (
             <p>
-              {t("エラーが発生しました", "An error occurred")}: {error.message}
+              {t`エラーが発生しました`}: {error.message}
             </p>
           )}
           <div className="flex items-center space-x-2">
-            <p className="w-24">{t("配信月", "Delivery Month")}：</p>
+            <p className="w-24">{t`配信月`}：</p>
             <Input
               type="month"
               value={date ? format(date, "yyyy-MM") : ""}
@@ -350,13 +345,13 @@ export function SettingAdvertisementsForm () {
                 setDate(new Date(`${event.target.value}-01`))
               }}
             />
-            <Button onClick={handleSearch}>{t("検索", "Search")}</Button>
+            <Button onClick={handleSearch}>{t`検索`}</Button>
           </div>
           <div className="flex flex-col space-x-2 space-y-2 md:flex-row">
             <div className="flex space-x-2">
               <div className="flex w-24 items-center space-x-2">
                 <label htmlFor="activeFilter">
-                  {t("有効", "Active")}
+                  {t`有効`}
                   <Checkbox
                     id="activeFilter"
                     checked={isActive === true}
@@ -368,7 +363,7 @@ export function SettingAdvertisementsForm () {
               </div>
               <div className="flex w-40 items-center space-x-2">
                 <label htmlFor="sensitiveFilter">
-                  {t("センシティブ", "Sensitive")}
+                  {t`センシティブ`}
                   <Checkbox
                     id="sensitiveFilter"
                     checked={isSensitiveFilter === true}
@@ -380,7 +375,7 @@ export function SettingAdvertisementsForm () {
               </div>
               <div className="flex w-40 items-center space-x-2">
                 <label htmlFor="ageFilter">
-                  {t("全年齢", "All Ages")}
+                  {t({ message: `全年齢`, context: "All Ages" })}
                   <Checkbox
                     id="ageFilter"
                     checked={isSensitiveFilter === false}
@@ -399,7 +394,7 @@ export function SettingAdvertisementsForm () {
                 setIsSensitiveFilter(undefined)
               }}
             >
-              {t("すべて", "All")}
+              {t`すべて`}
             </Button>
           </div>
           {/* 広告リスト */}
@@ -415,7 +410,7 @@ export function SettingAdvertisementsForm () {
                       <div className="m-auto max-w-64 space-x-4 text-wrap md:flex md:max-w-full">
                         <img
                           src={advertisement.imageUrl}
-                          alt={t("サムネイル", "Thumbnail")}
+                          alt={t`サムネイル`}
                           className="m-auto h-auto w-32"
                         />
                         <div className="ml-2 flex flex-col space-y-2">
@@ -431,24 +426,20 @@ export function SettingAdvertisementsForm () {
                             {advertisement.url}
                           </Link>
                           <p>
-                            {t("表示優先度", "Display Priority")}:{" "}
-                            {advertisement.displayProbability}
+                            {t`表示優先度`}: {advertisement.displayProbability}
                           </p>
                           <p>
-                            {t("表示回数", "View")}:{" "}
-                            {advertisement.impressionCount}
+                            {t`表示回数`}: {advertisement.impressionCount}
                           </p>
                           <p>
-                            {t("クリック回数", "Clicked")}:{" "}
-                            {advertisement.clickCount}
+                            {t`クリック回数`}: {advertisement.clickCount}
                           </p>
                           <p>
-                            {t("作成日", "Created At")}:{" "}
+                            {t({ message: `作成日`, context: "Created At" })}:{" "}
                             {toDateText(advertisement.createdAt)}
                           </p>
                           <p>
-                            {t("配信日", "Start At")}:{" "}
-                            {toDateText(advertisement.startAt)}
+                            {t`配信日`}: {toDateText(advertisement.startAt)}
                           </p>
                           <div className="mt-2 flex space-x-2">
                             <Badge
@@ -459,8 +450,11 @@ export function SettingAdvertisementsForm () {
                             >
                               <div className="m-auto">
                                 {advertisement.isActive
-                                  ? t("公開中", "Active")
-                                  : t("非公開", "Inactive")}
+                                  ? t`公開中`
+                                  : t({
+                                      message: `非公開`,
+                                      context: "Inactive",
+                                    })}
                               </div>
                             </Badge>
                             <Badge
@@ -469,8 +463,11 @@ export function SettingAdvertisementsForm () {
                             >
                               <div className="m-auto">
                                 {advertisement.isSensitive
-                                  ? t("センシティブ", "Sensitive")
-                                  : t("全年齢", "All Ages")}
+                                  ? t`センシティブ`
+                                  : t({
+                                      message: `全年齢`,
+                                      context: "All Ages",
+                                    })}
                               </div>
                             </Badge>
                           </div>
@@ -481,7 +478,7 @@ export function SettingAdvertisementsForm () {
                           variant={"secondary"}
                           onClick={() => handleEdit(advertisement)}
                         >
-                          {t("編集", "Edit")}
+                          {t`編集`}
                         </Button>
                         <SettingsAdvertisementsDeleteConfirmDialog
                           onDelete={async () => handleDelete(advertisement.id)}
@@ -498,40 +495,32 @@ export function SettingAdvertisementsForm () {
 
       {viewMode === "create" && (
         <>
-          <h2>
-            {isEditing
-              ? t("広告を編集", "Edit Advertisement")
-              : t("新しい広告を作成", "Create New Advertisement")}
-          </h2>
+          <h2>{isEditing ? t`広告を編集` : t`新しい広告を作成`}</h2>
           <div className="space-y-4">
-            <p className="font-semibold text-sm">
-              {t("広告画像", "Advertisement Image")}
-            </p>
+            <p className="font-semibold text-sm">{t`広告画像`}</p>
             {newAdvertisement.imageUrl && (
               <div className="bg-zinc-100 dark:bg-zinc-800">
                 <img
                   className="m-auto max-h-32"
                   src={newAdvertisement.imageUrl}
-                  alt={t("広告画像", "Advertisement Image")}
+                  alt={t`広告画像`}
                 />
               </div>
             )}
             {imageBase64 && (
               <>
-                <p className="font-semibold text-xs">
-                  {t("プレビュー", "Preview")}
-                </p>
+                <p className="font-semibold text-xs">{t`プレビュー`}</p>
                 <div className="bg-zinc-100 dark:bg-zinc-800">
                   <img
                     className="m-auto max-h-32"
                     src={imageBase64}
-                    alt={t("広告画像", "Advertisement Image")}
+                    alt={t`広告画像`}
                   />
                 </div>
               </>
             )}
             <Input
-              placeholder={t("画像URL", "Image URL")}
+              placeholder={t`画像URL`}
               value={newAdvertisement.imageUrl}
               onChange={(e) => {
                 setNewAdvertisement({
@@ -559,10 +548,7 @@ export function SettingAdvertisementsForm () {
               disabled={isUploading || imageBase64 !== null}
             />
             <p className="text-sm opacity-80">
-              {t(
-                "※ 外部の画像URLを直接指定することも可能",
-                "※ You can also specify an external image URL directly",
-              )}
+              {t`※ 外部の画像URLを直接指定することも可能`}
             </p>
             <div className="flex items-center space-x-2">
               <input
@@ -576,7 +562,7 @@ export function SettingAdvertisementsForm () {
                 variant={"secondary"}
                 onClick={() => setImageBase64(null)}
               >
-                {t("選択した画像を削除", "Remove Selected Image")}
+                {t`選択した画像を削除`}
               </Button>
             </div>
             <Button
@@ -587,15 +573,12 @@ export function SettingAdvertisementsForm () {
               {isUploading ? (
                 <Loader2Icon className="size-4 animate-spin" />
               ) : (
-                <p>{t("画像をアップロード", "Upload Image")}</p>
+                <p>{t`画像をアップロード`}</p>
               )}
             </Button>
             <Separator />
             <p className="font-semibold text-sm">
-              {t(
-                "広告の配信期間（配信月）",
-                "Advertisement Delivery Period (Delivery Month)",
-              )}
+              {t`広告の配信期間（配信月）`}
             </p>
             <Input
               type="month"
@@ -612,10 +595,10 @@ export function SettingAdvertisementsForm () {
             />
             <Separator />
             <p className="font-semibold text-sm">
-              {t("広告をクリックした際の遷移先", "Link URL When Ad is Clicked")}
+              {t`広告をクリックした際の遷移先`}
             </p>
             <Input
-              placeholder={t("リンクURL", "Link URL")}
+              placeholder={t`リンクURL`}
               value={newAdvertisement.url}
               onChange={(e) =>
                 setNewAdvertisement({
@@ -625,9 +608,7 @@ export function SettingAdvertisementsForm () {
               }
             />
             <Separator />
-            <p className="font-semibold text-sm">
-              {t("センシティブかどうか", "Is this sensitive content?")}
-            </p>
+            <p className="font-semibold text-sm">{t`センシティブかどうか`}</p>
             <div className="flex items-center space-x-2">
               <Checkbox
                 id="sensitive"
@@ -650,18 +631,15 @@ export function SettingAdvertisementsForm () {
                 htmlFor="sensitive"
                 className="font-medium text-sm leading-none peer-disabled:cursor-not-allowed peer-disabled:opacity-70"
               >
-                {t("センシティブ", "Sensitive")}
+                {t`センシティブ`}
               </label>
             </div>
             <Separator />
             <p className="font-semibold text-sm">
-              {t(
-                "表示する優先度（全体の数字で均等割りして確率を算出、高いほど確率が高くなる）",
-                "Display priority (higher numbers increase probability)",
-              )}
+              {t`表示する優先度（全体の数字で均等割りして確率を算出、高いほど確率が高くなる）`}
             </p>
             <Input
-              placeholder={t("表示優先度", "Display Priority")}
+              placeholder={t`表示優先度`}
               type="number"
               max={1000}
               value={newAdvertisement.displayProbability}
@@ -674,10 +652,7 @@ export function SettingAdvertisementsForm () {
             />
             <Separator />
             <p className="font-semibold text-sm">
-              {t(
-                "有効化されると表示されるようになります",
-                "Enabling this will display the ad",
-              )}
+              {t`有効化されると表示されるようになります`}
             </p>
             <div className="flex items-center space-x-2">
               <Checkbox
@@ -701,7 +676,7 @@ export function SettingAdvertisementsForm () {
                 htmlFor="active"
                 className="font-medium text-sm leading-none peer-disabled:cursor-not-allowed peer-disabled:opacity-70"
               >
-                {t("有効化", "Active")}
+                {t`有効化`}
               </label>
             </div>
             <Button
@@ -717,9 +692,9 @@ export function SettingAdvertisementsForm () {
               {isCreating || isUpdating ? (
                 <Loader2Icon className="m-auto size-4 animate-spin" />
               ) : isEditing ? (
-                t("更新", "Update")
+                t({ message: `更新`, context: "Update" })
               ) : (
-                t("広告を作成", "Create Advertisement")
+                t`広告を作成`
               )}
             </Button>
           </div>

@@ -1,3 +1,4 @@
+import { useLingui } from "@lingui/react/macro"
 import { useMutation, useQuery } from "@apollo/client/index"
 import { graphql } from "gql.tada"
 import { ImageIcon, Loader2Icon, XIcon } from "lucide-react"
@@ -13,7 +14,6 @@ import {
   DialogTrigger,
 } from "~/components/ui/dialog"
 import { AuthContext } from "~/contexts/auth-context"
-import { useTranslation } from "~/hooks/use-translation"
 import { cn } from "~/lib/utils"
 import { toResizedImageUrl } from "~/utils/resized-image-url"
 
@@ -54,7 +54,7 @@ export function UserPickupEditDialog(props: Props) {
 }
 
 function PickupEditContent(props: Props & { onClose: () => void }) {
-  const t = useTranslation()
+  const { t } = useLingui()
   const authContext = useContext(AuthContext)
   const [selected, setSelected] = useState<PickupWork[]>(props.currentWorks)
   const [limit, setLimit] = useState(PAGE_SIZE)
@@ -89,10 +89,7 @@ function PickupEditContent(props: Props & { onClose: () => void }) {
     }
     if (selected.length >= PICKUP_LIMIT) {
       toast(
-        t(
-          `ピックアップは ${PICKUP_LIMIT} つまでです。先にどれかを外してください`,
-          `Up to ${PICKUP_LIMIT} pickups. Remove one first.`,
-        ),
+        t`ピックアップは ${PICKUP_LIMIT} つまでです。先にどれかを外してください`,
       )
       return
     }
@@ -109,14 +106,14 @@ function PickupEditContent(props: Props & { onClose: () => void }) {
             : { featuredWorkIds: ids },
         },
       })
-      toast(t("ピックアップを保存しました", "Pickups saved"))
+      toast(t`ピックアップを保存しました`)
       props.onSaved?.()
       props.onClose()
     } catch (error) {
       toast(
         error instanceof Error && error.message.length > 0
           ? error.message
-          : t("保存できませんでした", "Could not save"),
+          : t`保存できませんでした`,
       )
     }
   }
@@ -125,15 +122,10 @@ function PickupEditContent(props: Props & { onClose: () => void }) {
     <>
       <DialogHeader>
         <DialogTitle>
-          {isSensitive
-            ? t("R18 のピックアップを選ぶ", "Choose R18 pickups")
-            : t("ピックアップを選ぶ", "Choose pickups")}
+          {isSensitive ? t`R18 のピックアップを選ぶ` : t`ピックアップを選ぶ`}
         </DialogTitle>
         <DialogDescription>
-          {t(
-            `プロフィールの上に出す作品を ${PICKUP_LIMIT} つまで選べます。押した順に並びます。`,
-            `Pick up to ${PICKUP_LIMIT} works to show at the top of your profile, in the order you tap them.`,
-          )}
+          {t`プロフィールの上に出す作品を ${PICKUP_LIMIT} つまで選べます。押した順に並びます。`}
         </DialogDescription>
       </DialogHeader>
 
@@ -146,7 +138,7 @@ function PickupEditContent(props: Props & { onClose: () => void }) {
               key={work.id}
               type="button"
               onClick={() => onToggle(work)}
-              aria-label={t(`${work.title} を外す`, `Remove ${work.title}`)}
+              aria-label={t`${work.title} を外す`}
               className="group relative size-16 overflow-hidden rounded-lg bg-muted md:size-20"
             >
               <img
@@ -171,7 +163,7 @@ function PickupEditContent(props: Props & { onClose: () => void }) {
           )
         })}
         <p className="ml-1 text-muted-foreground text-xs leading-5">
-          {t("押すと外れます", "Tap to remove")}
+          {t`押すと外れます`}
         </p>
       </div>
 
@@ -183,7 +175,7 @@ function PickupEditContent(props: Props & { onClose: () => void }) {
         ) : works.length === 0 ? (
           <div className="flex h-40 flex-col items-center justify-center gap-2 text-muted-foreground text-sm">
             <ImageIcon className="size-8 opacity-60" />
-            {t("選べる作品がありません", "No works to choose")}
+            {t`選べる作品がありません`}
           </div>
         ) : (
           <div className="grid grid-cols-3 gap-2 sm:grid-cols-4 md:grid-cols-5">
@@ -228,7 +220,7 @@ function PickupEditContent(props: Props & { onClose: () => void }) {
               disabled={loading}
               onClick={() => setLimit(limit + PAGE_SIZE)}
             >
-              {t("もっと見る", "Show more")}
+              {t`もっと見る`}
             </Button>
           </div>
         )}
@@ -240,11 +232,11 @@ function PickupEditContent(props: Props & { onClose: () => void }) {
         </span>
         <div className="flex gap-2">
           <Button variant="secondary" onClick={props.onClose}>
-            {t("キャンセル", "Cancel")}
+            {t`キャンセル`}
           </Button>
           <Button disabled={isSaving} onClick={onSave}>
             {isSaving && <Loader2Icon className="size-4 animate-spin" />}
-            {t("保存", "Save")}
+            {t`保存`}
           </Button>
         </div>
       </div>

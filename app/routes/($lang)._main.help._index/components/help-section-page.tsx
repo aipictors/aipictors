@@ -1,3 +1,4 @@
+import { useLingui } from "@lingui/react/macro"
 import {
   ArrowLeftIcon,
   ArrowRightIcon,
@@ -28,6 +29,7 @@ import {
  */
 export function HelpSectionPage(props: { section: HelpSection }) {
   const t = useTranslation()
+  const { t: tl } = useLingui()
   const { section } = props
   const { prev, next } = getAdjacentHelpSections(section.id)
   const title = t(section.title.ja, section.title.en)
@@ -36,7 +38,7 @@ export function HelpSectionPage(props: { section: HelpSection }) {
     <div className="container mx-auto max-w-5xl space-y-8 px-3 py-6 sm:px-6 sm:py-8">
       <AppBreadcrumbScript
         breadcrumb={createHelpBreadcrumb(t.isEnglish, [
-          { name: t("使い方ガイド", "User Guide"), path: "/help" },
+          { name: tl`使い方ガイド`, path: "/help" },
           { name: title, path: helpSectionPath(section) },
         ])}
       />
@@ -73,7 +75,7 @@ export function HelpSectionPage(props: { section: HelpSection }) {
 
         <div className="grid gap-4 md:grid-cols-[1.5fr_1fr]">
           <section className="space-y-2 rounded-2xl border bg-card p-4">
-            <h2 className="font-semibold">{t("ポイント", "Key points")}</h2>
+            <h2 className="font-semibold">{tl`ポイント`}</h2>
             <ul className="space-y-2 text-sm leading-6">
               {section.points.map((point) => (
                 <li key={point.ja} className="flex gap-2">
@@ -90,7 +92,7 @@ export function HelpSectionPage(props: { section: HelpSection }) {
             className="space-y-2 rounded-2xl border bg-card p-4"
           >
             <h2 id="help-section-links" className="font-semibold">
-              {t("ここから使う", "Go to")}
+              {tl`ここから使う`}
             </h2>
             <ul className="space-y-1.5">
               {section.links.map((link) => (
@@ -114,10 +116,7 @@ export function HelpSectionPage(props: { section: HelpSection }) {
         {section.id === "coins" && (
           <details className="group rounded-2xl border bg-card p-4">
             <summary className="flex cursor-pointer list-none items-center justify-between font-semibold">
-              {t(
-                "コイン・pt・推しをもっと詳しく",
-                "More about coins, pt & support",
-              )}
+              {tl`コイン・pt・推しをもっと詳しく`}
               <ChevronDownIcon
                 aria-hidden
                 className="size-4 transition-transform group-open:rotate-180"
@@ -139,7 +138,7 @@ export function HelpSectionPage(props: { section: HelpSection }) {
                 aria-hidden
                 className="size-5 text-orange-500"
               />
-              {t("よくある質問", "FAQ")}
+              {tl`よくある質問`}
             </h2>
             <div className="divide-y rounded-2xl border bg-card">
               {section.faqs.map((faq) => (
@@ -150,17 +149,14 @@ export function HelpSectionPage(props: { section: HelpSection }) {
               to="/help/faq"
               className="inline-block text-orange-600 text-sm hover:underline dark:text-orange-300"
             >
-              {t("ほかの質問も見る", "See all questions")} →
+              {tl`ほかの質問も見る`} →
             </Link>
           </section>
         )}
       </article>
 
       {/* 前後の章 */}
-      <nav
-        aria-label={t("前後の章", "Previous and next sections")}
-        className="grid gap-3 sm:grid-cols-2"
-      >
+      <nav aria-label={tl`前後の章`} className="grid gap-3 sm:grid-cols-2">
         {prev ? (
           <Link
             to={helpSectionPath(prev)}
@@ -169,7 +165,7 @@ export function HelpSectionPage(props: { section: HelpSection }) {
             <ArrowLeftIcon aria-hidden className="size-5 shrink-0" />
             <span className="min-w-0">
               <span className="block text-muted-foreground text-xs">
-                {t("前の章", "Previous")}
+                {tl`前の章`}
               </span>
               <span className="block truncate font-semibold">
                 {prev.emoji} {t(prev.title.ja, prev.title.en)}
@@ -186,7 +182,7 @@ export function HelpSectionPage(props: { section: HelpSection }) {
           >
             <span className="min-w-0">
               <span className="block text-muted-foreground text-xs">
-                {t("次の章", "Next")}
+                {tl`次の章`}
               </span>
               <span className="block truncate font-semibold">
                 {next.emoji} {t(next.title.ja, next.title.en)}
@@ -202,7 +198,7 @@ export function HelpSectionPage(props: { section: HelpSection }) {
           to="/help"
           className="rounded-full border px-4 py-2 text-sm hover:bg-muted"
         >
-          {t("使い方ガイドの目次へ", "Back to the guide")}
+          {tl`使い方ガイドの目次へ`}
         </Link>
       </div>
 

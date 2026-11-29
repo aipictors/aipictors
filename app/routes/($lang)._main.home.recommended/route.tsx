@@ -1,3 +1,4 @@
+import { useLingui } from "@lingui/react/macro"
 import { useQuery } from "@apollo/client/index"
 import type {
   HeadersFunction,
@@ -11,7 +12,6 @@ import { ResponsivePagination } from "~/components/responsive-pagination"
 import { HomeRecommendedWorkList } from "~/routes/($lang)._main._index/components/home-recommended-work-list"
 import { HomePromotionWorkFragment } from "~/routes/($lang)._main._index/components/home-works-users-recommended-section"
 import { createMeta } from "~/utils/create-meta"
-import { useTranslation } from "~/hooks/use-translation"
 
 const PER_PAGE = 32
 
@@ -47,7 +47,7 @@ const getCurrentPage = (searchParams: URLSearchParams) => {
 }
 
 export default function HomeRecommendedRoute() {
-  const t = useTranslation()
+  const { t } = useLingui()
   const [searchParams, setSearchParams] = useSearchParams()
 
   const currentPage = getCurrentPage(searchParams)
@@ -94,7 +94,7 @@ export default function HomeRecommendedRoute() {
   return (
     <div className="space-y-6 pb-10">
       <HomeRecommendedWorkList
-        title={t("ユーザからの推薦", "Recommended by users")}
+        title={t`ユーザからの推薦`}
         works={works}
         isCropped={false}
         isShowProfile={true}
@@ -103,10 +103,7 @@ export default function HomeRecommendedRoute() {
 
       {works.length === 0 && (
         <div className="rounded-lg border bg-muted/20 px-4 py-10 text-center text-sm text-muted-foreground">
-          {t(
-            "表示できる推薦作品はまだありません。",
-            "There are no recommended works to display yet.",
-          )}
+          {t`表示できる推薦作品はまだありません。`}
         </div>
       )}
 

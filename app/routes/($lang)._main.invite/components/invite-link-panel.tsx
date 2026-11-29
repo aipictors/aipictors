@@ -1,3 +1,4 @@
+import { useLingui } from "@lingui/react/macro"
 import { CheckIcon, CopyIcon, Share2Icon } from "lucide-react"
 import { useEffect, useState } from "react"
 import { toast } from "sonner"
@@ -5,7 +6,6 @@ import { Button } from "~/components/ui/button"
 import { Skeleton } from "~/components/ui/skeleton"
 import { config } from "~/config"
 import { useLocale } from "~/hooks/use-locale"
-import { useTranslation } from "~/hooks/use-translation"
 import { referralCtaClassName } from "~/lib/referral/referral-rewards"
 import { buildReferralUrl } from "~/lib/referral/referral-storage"
 import { cn } from "~/lib/utils"
@@ -22,7 +22,7 @@ type Props = {
  * 自分の紹介リンクのコピーと共有（X・LINE・端末の共有）
  */
 export function InviteLinkPanel(props: Props) {
-  const t = useTranslation()
+  const { t } = useLingui()
   const locale = useLocale()
   const [isCopied, setIsCopied] = useState(false)
   const [canNativeShare, setCanNativeShare] = useState(false)
@@ -40,10 +40,7 @@ export function InviteLinkPanel(props: Props) {
   if (props.isError) {
     return (
       <div className="max-w-xl rounded-2xl border bg-background/80 p-4 text-sm backdrop-blur">
-        {t(
-          "紹介リンクを読み込めませんでした。時間をおいてページを開き直してください。",
-          "We couldn't load your invite link. Please reload the page in a moment.",
-        )}
+        {t`紹介リンクを読み込めませんでした。時間をおいてページを開き直してください。`}
       </div>
     )
   }
@@ -57,23 +54,15 @@ export function InviteLinkPanel(props: Props) {
     props.code,
     locale === "en" ? "en" : "ja",
   )
-  const shareText = t(
-    `AIイラストの投稿・生成サイト「Aipictors」に招待します。このリンクから登録すると、フリーコイン${props.signupCoins.toLocaleString()}枚がもらえます。`,
-    `Join me on Aipictors, the AI art community. Sign up from this link and get ${props.signupCoins.toLocaleString()} free coins.`,
-  )
+  const shareText = t`AIイラストの投稿・生成サイト「Aipictors」に招待します。このリンクから登録すると、フリーコイン${props.signupCoins.toLocaleString()}枚がもらえます。`
 
   const onCopy = async () => {
     try {
       await navigator.clipboard.writeText(url)
       setIsCopied(true)
-      toast(t("紹介リンクをコピーしました", "Invite link copied"))
+      toast(t`紹介リンクをコピーしました`)
     } catch {
-      toast(
-        t(
-          "コピーできませんでした。リンクを長押しして選択してください。",
-          "Couldn't copy. Please select the link manually.",
-        ),
-      )
+      toast(t`コピーできませんでした。リンクを長押しして選択してください。`)
     }
     trackGrowthEvent("invite_copy", "link")
   }
@@ -93,7 +82,7 @@ export function InviteLinkPanel(props: Props) {
   return (
     <div className="max-w-xl rounded-2xl border bg-background/80 p-4 backdrop-blur md:p-5">
       <label htmlFor="invite-link" className="font-bold text-sm">
-        {t("あなたの紹介リンク", "Your invite link")}
+        {t`あなたの紹介リンク`}
       </label>
       <div className="mt-2 flex flex-col gap-2 sm:flex-row">
         <input
@@ -113,7 +102,7 @@ export function InviteLinkPanel(props: Props) {
           ) : (
             <CopyIcon className="mr-1.5 size-4" />
           )}
-          {isCopied ? t("コピーしました", "Copied") : t("コピー", "Copy")}
+          {isCopied ? t`コピーしました` : t`コピー`}
         </Button>
       </div>
       <div className="mt-3 flex flex-wrap gap-2">
@@ -128,7 +117,7 @@ export function InviteLinkPanel(props: Props) {
             rel="noopener noreferrer"
             onClick={() => trackGrowthEvent("invite_share", "x")}
           >
-            {t("X でポスト", "Post on X")}
+            {t`X でポスト`}
           </a>
         </Button>
         <Button
@@ -142,7 +131,7 @@ export function InviteLinkPanel(props: Props) {
             rel="noopener noreferrer"
             onClick={() => trackGrowthEvent("invite_share", "line")}
           >
-            {t("LINE で送る", "Send on LINE")}
+            {t`LINE で送る`}
           </a>
         </Button>
         {canNativeShare && (
@@ -153,7 +142,7 @@ export function InviteLinkPanel(props: Props) {
             className="h-10 flex-1 rounded-xl bg-background/70 sm:flex-none"
           >
             <Share2Icon className="mr-1.5 size-4" />
-            {t("その他", "More")}
+            {t`その他`}
           </Button>
         )}
       </div>

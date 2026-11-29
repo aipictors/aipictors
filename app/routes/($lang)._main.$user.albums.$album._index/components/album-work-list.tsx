@@ -1,3 +1,4 @@
+import { useLingui } from "@lingui/react/macro"
 import { useNavigation, useSearchParams } from "@remix-run/react"
 import { type FragmentOf, graphql } from "gql.tada"
 import type React from "react"
@@ -48,7 +49,7 @@ const toSelectOrderValue = (orderBy: AlbumWorkOrder, sort: SortType) => {
 }
 
 export function AlbumWorkList(props: Props) {
-  const t = useTranslation()
+  const { t } = useLingui()
   const [searchParams, setSearchParams] = useSearchParams()
   const navigation = useNavigation()
   const viewMode = toViewMode(searchParams.get("view"))
@@ -60,10 +61,10 @@ export function AlbumWorkList(props: Props) {
   )
 
   const orderLabels: Record<string, string> = {
-    MANUAL: t("シリーズの順", "Series order"),
-    DATE_CREATED: t("新しい順", "Newest"),
-    DATE_CREATED_OLD: t("古い順", "Oldest"),
-    LIKES_COUNT: t("いいね順", "Most liked"),
+    MANUAL: t`シリーズの順`,
+    DATE_CREATED: t`新しい順`,
+    DATE_CREATED_OLD: t`古い順`,
+    LIKES_COUNT: t`いいね順`,
   }
 
   const updateSearchParams = (updates: {
@@ -122,13 +123,10 @@ export function AlbumWorkList(props: Props) {
     <section id="works" className="flex scroll-mt-20 flex-col gap-4">
       <div className="flex flex-wrap items-center justify-between gap-x-4 gap-y-2">
         <div className="flex items-baseline gap-2">
-          <h2 className="font-bold text-lg">{t("作品", "Works")}</h2>
+          <h2 className="font-bold text-lg">{t`作品`}</h2>
           {props.maxCount > ALBUM_WORKS_PER_PAGE && props.works.length > 0 && (
             <span className="text-muted-foreground text-xs tabular-nums">
-              {t(
-                `${props.maxCount}件中 ${firstNumber}〜${lastNumber}件`,
-                `${firstNumber}–${lastNumber} of ${props.maxCount}`,
-              )}
+              {t`${props.maxCount}件中 ${firstNumber}〜${lastNumber}件`}
             </span>
           )}
         </div>
@@ -154,9 +152,11 @@ export function AlbumWorkList(props: Props) {
             >
               <SelectTrigger
                 className="h-9 w-36"
-                aria-label={t("並び順", "Sort order")}
+                aria-label={t({ message: `並び順`, context: "Sort order" })}
               >
-                <SelectValue placeholder={t("並び順", "Sort order")} />
+                <SelectValue
+                  placeholder={t({ message: `並び順`, context: "Sort order" })}
+                />
               </SelectTrigger>
               <SelectContent>
                 {Object.entries(orderLabels).map(([value, label]) => (
@@ -178,16 +178,16 @@ export function AlbumWorkList(props: Props) {
             >
               <ToggleGroupItem
                 value="square"
-                aria-label={t("正方形で表示", "Square view")}
-                title={t("正方形で表示", "Square view")}
+                aria-label={t`正方形で表示`}
+                title={t`正方形で表示`}
                 className="size-8 min-w-8 p-0 data-[state=on]:bg-muted"
               >
                 <SquareViewIcon className="size-4" />
               </ToggleGroupItem>
               <ToggleGroupItem
                 value="natural"
-                aria-label={t("元の比率で表示", "Original ratio view")}
-                title={t("元の比率で表示", "Original ratio view")}
+                aria-label={t`元の比率で表示`}
+                title={t`元の比率で表示`}
                 className="size-8 min-w-8 p-0 data-[state=on]:bg-muted"
               >
                 <NaturalViewIcon className="size-4" />
@@ -207,12 +207,12 @@ export function AlbumWorkList(props: Props) {
         {props.works.length === 0 ? (
           <div className="flex flex-col items-center gap-2 rounded-xl border border-dashed px-4 py-12 text-center text-muted-foreground text-sm">
             {props.maxCount === 0 ? (
-              t("まだ作品がありません", "No works yet")
+              t`まだ作品がありません`
             ) : (
               <>
-                {t("このページに作品はありません", "No works on this page")}
+                {t`このページに作品はありません`}
                 <Link to={toPageHref(0)} className="text-foreground underline">
-                  {t("最初のページへ", "Go to the first page")}
+                  {t`最初のページへ`}
                 </Link>
               </>
             )}
@@ -244,9 +244,9 @@ export function AlbumWorkList(props: Props) {
         maxPage={99}
         toHref={toPageHref}
         labels={{
-          prev: t("前へ", "Previous"),
-          next: t("次へ", "Next"),
-          nav: t("ページ送り", "Pagination"),
+          prev: t({ message: `前へ`, context: "Previous" }),
+          next: t`次へ`,
+          nav: t`ページ送り`,
         }}
       />
     </section>
@@ -260,6 +260,7 @@ function SquareAlbumWorkGrid(props: {
   isAdultSeries: boolean
 }) {
   const t = useTranslation()
+  const { t: tl } = useLingui()
 
   return (
     <ol className="grid grid-cols-2 gap-x-3 gap-y-4 sm:grid-cols-3 lg:grid-cols-4 xl:grid-cols-5 2xl:grid-cols-6">
@@ -275,7 +276,7 @@ function SquareAlbumWorkGrid(props: {
                 <span className="rounded-full bg-rose-600 px-2 py-0.5 font-bold text-[11px] text-white">
                   {work.rating}
                 </span>
-                {t("R18 の作品です", "Adult work")}
+                {tl`R18 の作品です`}
               </Link>
             ) : (
               <>

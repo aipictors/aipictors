@@ -1,3 +1,4 @@
+import { useLingui } from "@lingui/react/macro"
 import { useQuery } from "@apollo/client/index"
 import { type FragmentOf, graphql } from "gql.tada"
 import { useContext } from "react"
@@ -7,7 +8,6 @@ import {
   UserWorksTabLayout,
 } from "~/components/user-works/user-works-tab-layout"
 import { AuthContext } from "~/contexts/auth-context"
-import { useTranslation } from "~/hooks/use-translation"
 
 type Props = {
   works: FragmentOf<typeof UserVideosItemFragment>[]
@@ -24,7 +24,7 @@ type Props = {
  */
 export function UserVideoList(props: Props) {
   const authContext = useContext(AuthContext)
-  const t = useTranslation()
+  const { t } = useLingui()
   const userId = props.works[0]?.user?.id ?? ""
 
   // いいね済みかどうかは見ている人で変わるので、ログイン中だけ取り直す
@@ -49,7 +49,7 @@ export function UserVideoList(props: Props) {
 
   return (
     <UserWorksTabLayout
-      title={t("動画", "Videos")}
+      title={t`動画`}
       count={props.maxCount}
       basePath={`${props.isSensitive ? "/r" : ""}/users/${encodeURIComponent(props.login)}/videos`}
       page={props.page}

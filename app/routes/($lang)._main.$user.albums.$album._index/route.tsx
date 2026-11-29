@@ -1,3 +1,4 @@
+import { useLingui } from "@lingui/react/macro"
 import { useQuery } from "@apollo/client/index"
 import type { HeadersFunction, LoaderFunctionArgs } from "@remix-run/cloudflare"
 import {
@@ -10,7 +11,6 @@ import { useContext } from "react"
 import { AppJsonLdScript } from "~/components/app/app-jsonld-script"
 import { config, META } from "~/config"
 import { AuthContext } from "~/contexts/auth-context"
-import { useTranslation } from "~/hooks/use-translation"
 import { loaderClient } from "~/lib/loader-client"
 import {
   ALBUM_WORKS_PER_PAGE,
@@ -131,7 +131,7 @@ export const shouldRevalidate: ShouldRevalidateFunction = (props) => {
  */
 export default function AlbumPage() {
   const data = useLoaderData<typeof loader>()
-  const t = useTranslation()
+  const { t } = useLingui()
   const authContext = useContext(AuthContext)
 
   // サーバーの HTML は未ログインの内容なので、ログイン中はいいねやフォローの状態を読み直す
@@ -154,8 +154,8 @@ export default function AlbumPage() {
     album: data.album,
     works: data.album.works,
     siteUrl: config.siteURL,
-    lang: t("ja", "en"),
-    labels: { series: t("シリーズ", "Series") },
+    lang: t`ja`,
+    labels: { series: t`シリーズ` },
   })
 
   return (

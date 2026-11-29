@@ -1,9 +1,9 @@
+import { useLingui } from "@lingui/react/macro"
 import { useApolloClient } from "@apollo/client/index"
 import { type FragmentOf, graphql } from "gql.tada"
 import { FolderHeartIcon, ImagesIcon, Loader2Icon } from "lucide-react"
 import { useEffect, useState } from "react"
 import { Button } from "~/components/ui/button"
-import { useTranslation } from "~/hooks/use-translation"
 import { Link } from "~/lib/app/locale-router"
 
 type Props = {
@@ -20,7 +20,7 @@ type Props = {
  * （以前はスマホで 128×64px の小さな画像を詰めて並べ、題名を画像に重ねていたので、題名が切れて読めず押しにくかった）
  */
 export function UserCollectionList(props: Props) {
-  const t = useTranslation()
+  const { t } = useLingui()
   const apolloClient = useApolloClient()
   const pageSize = props.pageSize ?? 32
 
@@ -68,13 +68,10 @@ export function UserCollectionList(props: Props) {
     <section className="flex flex-col gap-4 pb-8">
       <div className="flex min-h-10 items-center justify-between gap-3">
         <h2 className="flex items-baseline gap-2 font-bold text-lg">
-          {t("コレクション", "Collections")}
+          {t`コレクション`}
           {visibleFolders.length > 0 && (
             <span className="font-medium text-muted-foreground text-sm tabular-nums">
-              {t(
-                `${visibleFolders.length}${hasMore ? "+" : ""}件`,
-                `${visibleFolders.length}${hasMore ? "+" : ""}`,
-              )}
+              {t`${visibleFolders.length}${hasMore ? "+" : ""}件`}
             </span>
           )}
         </h2>
@@ -83,14 +80,9 @@ export function UserCollectionList(props: Props) {
       {visibleFolders.length === 0 && !hasMore ? (
         <div className="flex flex-col items-center gap-2 rounded-2xl border border-dashed px-4 py-16 text-center">
           <FolderHeartIcon className="size-8 text-muted-foreground" />
-          <p className="font-bold text-sm">
-            {t("コレクションはまだありません", "No collections yet")}
-          </p>
+          <p className="font-bold text-sm">{t`コレクションはまだありません`}</p>
           <p className="text-muted-foreground text-xs">
-            {t(
-              "コレクションは、好きな作品を集めてまとめたものです",
-              "A collection gathers favorite works in one place",
-            )}
+            {t`コレクションは、好きな作品を集めてまとめたものです`}
           </p>
         </div>
       ) : (
@@ -132,14 +124,11 @@ export function UserCollectionList(props: Props) {
                   </div>
                   <div className="min-w-0 px-0.5">
                     <p className="line-clamp-2 break-words font-bold text-sm leading-snug group-hover:underline">
-                      {folder.title || t("無題のコレクション", "Untitled")}
+                      {folder.title || t`無題のコレクション`}
                     </p>
                     {worksCount > 0 && (
                       <p className="mt-0.5 text-muted-foreground text-xs tabular-nums">
-                        {t(
-                          `${worksCount.toLocaleString()}作品`,
-                          `${worksCount.toLocaleString()} works`,
-                        )}
+                        {t`${worksCount.toLocaleString()}作品`}
                       </p>
                     )}
                   </div>
@@ -159,7 +148,7 @@ export function UserCollectionList(props: Props) {
             onClick={onLoadMore}
           >
             {isLoading && <Loader2Icon className="size-4 animate-spin" />}
-            {t("もっと見る", "Load more")}
+            {t({ message: `もっと見る`, context: "Load more" })}
           </Button>
         </div>
       )}

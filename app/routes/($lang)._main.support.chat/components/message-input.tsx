@@ -1,19 +1,19 @@
+import { useLingui } from "@lingui/react/macro"
 import { Button } from "~/components/ui/button"
 import { Textarea } from "~/components/ui/textarea"
 import { RiCloseCircleLine } from "@remixicon/react"
 import { Send } from "lucide-react"
 import { useState } from "react"
-import { useTranslation } from "~/hooks/use-translation"
 
 type Props = {
   isLoading: boolean
   onSubmit(message: string): void
 }
 
-export function MessageInput (props: Props) {
+export function MessageInput(props: Props) {
   const [message, setMessage] = useState("")
   const [selectedImages, setSelectedImages] = useState<string[]>([])
-  const t = useTranslation()
+  const { t } = useLingui()
 
   const handleSubmit = () => {
     props.onSubmit(message)
@@ -43,10 +43,7 @@ export function MessageInput (props: Props) {
       ))}
       <Textarea
         className="h-auto resize-none rounded-md border p-2"
-        placeholder={t(
-          "メッセージを入力してください",
-          "Please enter a message",
-        )}
+        placeholder={t`メッセージを入力してください`}
         value={message}
         onChange={(event) => setMessage(event.target.value)}
       />

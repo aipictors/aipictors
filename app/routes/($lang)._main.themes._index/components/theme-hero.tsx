@@ -1,3 +1,4 @@
+import { useLingui } from "@lingui/react/macro"
 import { Link } from "~/lib/app/locale-router"
 import {
   ChevronLeftIcon,
@@ -51,6 +52,7 @@ const WEEK_DAYS_EN = ["Sun", "Mon", "Tue", "Wed", "Thu", "Fri", "Sat"]
  */
 export function ThemeHero(props: Props) {
   const t = useTranslation()
+  const { t: tl } = useLingui()
 
   const weekDay = new Date(props.year, props.month - 1, props.day).getDay()
 
@@ -61,10 +63,10 @@ export function ThemeHero(props: Props) {
 
   const timingLabel =
     props.timing === "today"
-      ? t("今日のお題", "Today's theme")
+      ? tl`今日のお題`
       : props.timing === "future"
-        ? t("予告", "Coming soon")
-        : t("過去のお題", "Past theme")
+        ? tl`予告`
+        : tl`過去のお題`
 
   // 背景はお題の最初の作品をぼかして使う（センシティブでは使わない）
   const backgroundUrl = props.isSensitive
@@ -117,7 +119,7 @@ export function ThemeHero(props: Props) {
           <span className="font-medium text-sm text-white/90">{dateLabel}</span>
           {props.isSensitive && (
             <span className="rounded-full bg-black/30 px-2.5 py-0.5 text-white/90 text-xs">
-              {t("センシティブ", "Sensitive")}
+              {tl`センシティブ`}
             </span>
           )}
         </div>
@@ -128,7 +130,7 @@ export function ThemeHero(props: Props) {
             variant="ghost"
             onClick={props.onPreviousDay}
             disabled={!props.hasPreviousDay}
-            aria-label={t("前の日のお題", "Previous day")}
+            aria-label={tl`前の日のお題`}
             className="size-9 rounded-full bg-white/15 text-white hover:bg-white/30 hover:text-white"
           >
             <ChevronLeftIcon className="size-5" />
@@ -139,7 +141,7 @@ export function ThemeHero(props: Props) {
             variant="ghost"
             onClick={props.onNextDay}
             disabled={!props.hasNextDay}
-            aria-label={t("次の日のお題", "Next day")}
+            aria-label={tl`次の日のお題`}
             className="size-9 rounded-full bg-white/15 text-white hover:bg-white/30 hover:text-white"
           >
             <ChevronRightIcon className="size-5" />
@@ -156,7 +158,7 @@ export function ThemeHero(props: Props) {
           </>
         ) : (
           <span className="text-2xl text-white/80 md:text-3xl">
-            {t("この日のお題はありません", "No theme for this day")}
+            {tl`この日のお題はありません`}
           </span>
         )}
       </h2>
@@ -171,8 +173,10 @@ export function ThemeHero(props: Props) {
         {props.theme && props.timing !== "future" && (
           <span className="inline-flex items-center gap-1.5 rounded-full bg-black/25 px-3 py-1.5 text-sm backdrop-blur">
             <ImageIcon className="size-4" />
-            <span className="font-bold">{props.worksCount.toLocaleString()}</span>
-            {t("作品", "works")}
+            <span className="font-bold">
+              {props.worksCount.toLocaleString()}
+            </span>
+            {tl({ message: `作品`, context: "works" })}
           </span>
         )}
         {props.timing === "today" && <ThemeCountdown />}
@@ -192,10 +196,7 @@ export function ThemeHero(props: Props) {
               </AvatarFallback>
             </Avatar>
             <span className="max-w-40 truncate">
-              {t(
-                `${props.theme.proposer.name}さんの提案`,
-                `Proposed by ${props.theme.proposer.name}`,
-              )}
+              {tl`${props.theme.proposer.name}さんの提案`}
             </span>
           </Link>
         )}
@@ -210,7 +211,7 @@ export function ThemeHero(props: Props) {
           >
             <Link to={`/new/image?theme=${props.theme.id}`}>
               <ImagePlusIcon className="mr-2 size-5" />
-              {t("このお題で投稿する", "Post for this theme")}
+              {tl`このお題で投稿する`}
             </Link>
           </Button>
           <Button
@@ -221,7 +222,7 @@ export function ThemeHero(props: Props) {
           >
             <Link to="/generation">
               <WandSparklesIcon className="mr-2 size-5" />
-              {t("画像を生成する", "Generate images")}
+              {tl`画像を生成する`}
             </Link>
           </Button>
         </div>
@@ -229,19 +230,13 @@ export function ThemeHero(props: Props) {
 
       {props.theme && props.timing === "future" && (
         <p className="mt-5 text-sm text-white/90">
-          {t(
-            "当日の0時から投稿できます。今のうちに作っておきましょう！",
-            "Posting opens at 0:00 on the day. Get a head start!",
-          )}
+          {tl`当日の0時から投稿できます。今のうちに作っておきましょう！`}
         </p>
       )}
 
       {props.theme && props.timing === "past" && (
         <p className="mt-5 text-sm text-white/80">
-          {t(
-            "このお題の受付は終わりました。みんなの作品を見てみましょう。",
-            "This theme has closed. Take a look at everyone's works.",
-          )}
+          {tl`このお題の受付は終わりました。みんなの作品を見てみましょう。`}
         </p>
       )}
     </section>

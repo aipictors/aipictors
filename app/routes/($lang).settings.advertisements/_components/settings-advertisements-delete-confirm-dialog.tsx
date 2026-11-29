@@ -1,3 +1,4 @@
+import { useLingui } from "@lingui/react/macro"
 import { useState } from "react"
 import {
   AlertDialog,
@@ -11,14 +12,13 @@ import {
   AlertDialogTrigger,
 } from "~/components/ui/alert-dialog"
 import { Button } from "~/components/ui/button"
-import { useTranslation } from "~/hooks/use-translation"
 
 type Props = {
   onDelete: () => Promise<void>
 }
 
-export function SettingsAdvertisementsDeleteConfirmDialog (props: Props) {
-  const t = useTranslation()
+export function SettingsAdvertisementsDeleteConfirmDialog(props: Props) {
+  const { t } = useLingui()
   const [isOpen, setIsOpen] = useState(false)
 
   const handleNext = async () => {
@@ -30,26 +30,21 @@ export function SettingsAdvertisementsDeleteConfirmDialog (props: Props) {
     <AlertDialog open={isOpen} onOpenChange={setIsOpen}>
       <AlertDialogTrigger asChild>
         <Button variant="secondary" onClick={() => setIsOpen(true)}>
-          {t("削除", "Delete")}
+          {t`削除`}
         </Button>
       </AlertDialogTrigger>
       <AlertDialogContent>
         <AlertDialogHeader>
-          <AlertDialogTitle>{t("確認", "Confirm")}</AlertDialogTitle>
+          <AlertDialogTitle>{t`確認`}</AlertDialogTitle>
           <AlertDialogDescription>
-            {t(
-              "本当にこの作品を削除しますか？",
-              "Are you sure you want to delete this item?",
-            )}
+            {t`本当にこの作品を削除しますか？`}
           </AlertDialogDescription>
         </AlertDialogHeader>
         <AlertDialogFooter>
           <AlertDialogCancel onClick={() => setIsOpen(false)}>
-            {t("キャンセル", "Cancel")}
+            {t`キャンセル`}
           </AlertDialogCancel>
-          <AlertDialogAction onClick={handleNext}>
-            {t("削除", "Delete")}
-          </AlertDialogAction>
+          <AlertDialogAction onClick={handleNext}>{t`削除`}</AlertDialogAction>
         </AlertDialogFooter>
       </AlertDialogContent>
     </AlertDialog>

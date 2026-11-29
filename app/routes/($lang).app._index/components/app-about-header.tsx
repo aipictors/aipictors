@@ -1,35 +1,26 @@
+import { useLingui } from "@lingui/react/macro"
 import { AppCanvas } from "~/routes/($lang).app._index/components/app-canvas"
 import { Link } from "~/lib/app/locale-router"
 import { BellIcon, HeartIcon, ImagePlusIcon } from "lucide-react"
-import { useTranslation } from "~/hooks/use-translation"
 
-export function AppAboutHeader () {
-  const t = useTranslation()
+export function AppAboutHeader() {
+  const { t } = useLingui()
 
   const features = [
     {
       Icon: BellIcon,
-      title: t("通知を受け取る", "Get notified"),
-      text: t(
-        "いいねやコメントがどこにいても届きます",
-        "Likes and comments reach you anywhere",
-      ),
+      title: t`通知を受け取る`,
+      text: t`いいねやコメントがどこにいても届きます`,
     },
     {
       Icon: HeartIcon,
-      title: t("フォローをチェック", "Follow creators"),
-      text: t(
-        "フォローしているクリエーターの作品をすぐに見られます",
-        "See works from creators you follow right away",
-      ),
+      title: t`フォローをチェック`,
+      text: t`フォローしているクリエーターの作品をすぐに見られます`,
     },
     {
       Icon: ImagePlusIcon,
-      title: t("作品を投稿", "Post your works"),
-      text: t(
-        "AIイラスト・AIフォト・AI小説を投稿できます",
-        "Post AI illustrations, AI photos, and AI novels",
-      ),
+      title: t({ message: `作品を投稿`, context: "Post your works" }),
+      text: t`AIイラスト・AIフォト・AI小説を投稿できます`,
     },
   ]
 
@@ -52,13 +43,10 @@ export function AppAboutHeader () {
         <div className="flex justify-center">
           <div className="w-full max-w-md space-y-4">
             <h1 className="text-center font-bold text-3xl">
-              {t("Aipictorsのアプリが登場", "The Aipictors App is Here")}
+              {t`Aipictorsのアプリが登場`}
             </h1>
             <p className="leading-relaxed">
-              {t(
-                "AIイラスト投稿サイト「Aipictors」のSNS機能がアプリになりました。アプリならどこにいても通知を受け取ったりフォローしているクリエーターの作品をチェックできます。",
-                "The AI illustration posting site 'Aipictors' now has an app! With the app, you can receive notifications and check the works of creators you follow wherever you are.",
-              )}
+              {t`AIイラスト投稿サイト「Aipictors」のSNS機能がアプリになりました。アプリならどこにいても通知を受け取ったりフォローしているクリエーターの作品をチェックできます。`}
             </p>
           </div>
         </div>
@@ -69,7 +57,7 @@ export function AppAboutHeader () {
           >
             <img
               src="/apple/download.svg"
-              alt={t("App Storeからダウンロード", "Download on the App Store")}
+              alt={t`App Storeからダウンロード`}
               width={131}
               height={48}
               className="h-12 w-auto"
@@ -81,7 +69,7 @@ export function AppAboutHeader () {
           >
             <img
               src="/google/download.png"
-              alt={t("Google Playで手に入れよう", "Get it on Google Play")}
+              alt={t`Google Playで手に入れよう`}
               width={165}
               height={64}
               className="h-16 w-auto"
@@ -113,10 +101,7 @@ export function AppAboutHeader () {
             className="motion-safe:group-hover:-rotate-6 size-10 shrink-0 rounded-full border bg-white object-cover transition-transform duration-300"
           />
           <p className="rounded-2xl rounded-tl-sm bg-muted px-3 py-2 text-sm leading-relaxed">
-            {t(
-              "アプリでも、みんなの作品を巡回しています。向こうで会いましょう！",
-              "I patrol everyone's works in the app too. See you there!",
-            )}
+            {t`アプリでも、みんなの作品を巡回しています。向こうで会いましょう！`}
           </p>
         </div>
       </div>

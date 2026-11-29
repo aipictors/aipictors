@@ -1,3 +1,4 @@
+import { useLingui } from "@lingui/react/macro"
 import { useMutation, useQuery } from "@apollo/client/index"
 import { useNavigate } from "~/lib/app/locale-router"
 import { graphql } from "gql.tada"
@@ -12,7 +13,6 @@ import { Card, CardContent, CardHeader, CardTitle } from "~/components/ui/card"
 import { Checkbox } from "~/components/ui/checkbox"
 import { Input } from "~/components/ui/input"
 import { AuthContext } from "~/contexts/auth-context"
-import { useTranslation } from "~/hooks/use-translation"
 import { getApolloErrorMessage } from "~/utils/get-apollo-error-message"
 import { uploadPublicImage } from "~/utils/upload-public-image"
 
@@ -305,7 +305,7 @@ function FieldLabel(props: FieldLabelProps) {
 }
 
 export function UserEventEditorPage(props: Props) {
-  const t = useTranslation()
+  const { t } = useLingui()
   const navigate = useNavigate()
   const authContext = useContext(AuthContext)
 
@@ -387,7 +387,7 @@ export function UserEventEditorPage(props: Props) {
     return (
       <Card>
         <CardHeader>
-          <CardTitle>{t("ログインが必要です", "Login required")}</CardTitle>
+          <CardTitle>{t`ログインが必要です`}</CardTitle>
         </CardHeader>
       </Card>
     )
@@ -397,9 +397,7 @@ export function UserEventEditorPage(props: Props) {
     return (
       <Card>
         <CardHeader>
-          <CardTitle>
-            {t("イベントが見つかりません", "Event not found")}
-          </CardTitle>
+          <CardTitle>{t`イベントが見つかりません`}</CardTitle>
         </CardHeader>
       </Card>
     )
@@ -444,10 +442,7 @@ export function UserEventEditorPage(props: Props) {
       const result = await generateUserEventContent({
         variables: {
           input: {
-            theme:
-              state.title ||
-              state.mainTag ||
-              t("交流イベント", "Community event"),
+            theme: state.title || state.mainTag || t`交流イベント`,
             purpose: state.description,
             tags: parseTags(state.tagsText, state.mainTag),
             rankingEnabled: state.rankingEnabled,
@@ -476,9 +471,9 @@ export function UserEventEditorPage(props: Props) {
           prev.announcementText,
       }))
 
-      toast(t("文面候補を反映しました", "Generated suggestions applied"))
+      toast(t`文面候補を反映しました`)
     } catch {
-      toast(t("自動生成に失敗しました", "Failed to generate content"))
+      toast(t`自動生成に失敗しました`)
     }
   }
 
@@ -498,32 +493,22 @@ export function UserEventEditorPage(props: Props) {
     const tags = parseTags(state.tagsText, state.mainTag)
 
     if (!state.title.trim() || !state.slug.trim() || !state.mainTag.trim()) {
-      toast(
-        t(
-          "タイトル・リンク名・主タグは必須です",
-          "Title, slug, and main tag are required",
-        ),
-      )
+      toast(t`タイトル・リンク名・主タグは必須です`)
       return
     }
 
     if (!state.startAt || !state.endAt) {
-      toast(t("開催日時を設定してください", "Set start and end time"))
+      toast(t`開催日時を設定してください`)
       return
     }
 
-      const startAt = toUnixTime(state.startAt)
-      const endAt = toUnixTime(state.endAt)
+    const startAt = toUnixTime(state.startAt)
+    const endAt = toUnixTime(state.endAt)
 
-      if (endAt - startAt > MAX_USER_EVENT_DURATION_SECONDS) {
-        toast(
-          t(
-            "開催期間は1か月以内に設定してください",
-            "Set the event duration to one month or less",
-          ),
-        )
-        return
-      }
+    if (endAt - startAt > MAX_USER_EVENT_DURATION_SECONDS) {
+      toast(t`開催期間は1か月以内に設定してください`)
+      return
+    }
 
     setIsSaving(true)
 
@@ -560,7 +545,7 @@ export function UserEventEditorPage(props: Props) {
 
         const nextSlug = result.data?.createUserEvent?.slug
         const nextVisibilityType = result.data?.createUserEvent?.visibilityType
-        toast(t("イベントを作成しました", "Event created"))
+        toast(t`イベントを作成しました`)
         navigate(
           resolveSavedUserEventPath({
             slug: nextSlug,
@@ -580,7 +565,7 @@ export function UserEventEditorPage(props: Props) {
 
         const nextSlug = result.data?.updateUserEvent?.slug
         const nextVisibilityType = result.data?.updateUserEvent?.visibilityType
-        toast(t("イベントを更新しました", "Event updated"))
+        toast(t`イベントを更新しました`)
         navigate(
           resolveSavedUserEventPath({
             slug: nextSlug,
@@ -589,10 +574,7 @@ export function UserEventEditorPage(props: Props) {
         )
       }
     } catch (error) {
-      toast(
-        getApolloErrorMessage(error) ??
-          t("保存に失敗しました", "Failed to save event"),
-      )
+      toast(getApolloErrorMessage(error) ?? t`保存に失敗しました`)
     } finally {
       setIsSaving(false)
     }
@@ -605,18 +587,15 @@ export function UserEventEditorPage(props: Props) {
           <div>
             <h1 className="font-bold text-2xl">
               {props.mode === "create"
-                ? t("ユーザーイベント作成", "Create user event")
-                : t("ユーザーイベント編集", "Edit user event")}
+                ? t`ユーザーイベント作成`
+                : t`ユーザーイベント編集`}
             </h1>
             <p className="text-muted-foreground text-sm">
-              {t(
-                "タイトル、タグ、開催期間、ランキング設定を入力して企画を公開できます。",
-                "Set the title, tags, period, and ranking settings to publish your event.",
-              )}
+              {t`タイトル、タグ、開催期間、ランキング設定を入力して企画を公開できます。`}
             </p>
           </div>
           <Button variant="secondary" onClick={onAutoGenerate}>
-            {t("文面を自動生成", "Generate copy")}
+            {t`文面を自動生成`}
           </Button>
         </div>
 
@@ -625,7 +604,7 @@ export function UserEventEditorPage(props: Props) {
             <div className="grid gap-4 md:grid-cols-2">
               <div className="space-y-2">
                 <div className="font-medium text-sm">
-                  {t("ヘッダー画像", "Header image")}
+                  {t({ message: `ヘッダー画像`, context: "Header image" })}
                 </div>
                 <CropImageField
                   isHidePreviewImage={false}
@@ -639,16 +618,11 @@ export function UserEventEditorPage(props: Props) {
                   }
                 />
                 <p className="text-muted-foreground text-xs">
-                  {t(
-                    "イベント詳細ページ上部に横長で表示される画像です。推奨比率は 1200 x 630 です。",
-                    "This wide image appears at the top of the event detail page. Recommended ratio: 1200 x 630.",
-                  )}
+                  {t`イベント詳細ページ上部に横長で表示される画像です。推奨比率は 1200 x 630 です。`}
                 </p>
               </div>
               <div className="space-y-2">
-                <div className="font-medium text-sm">
-                  {t("サムネイル画像", "Thumbnail image")}
-                </div>
+                <div className="font-medium text-sm">{t`サムネイル画像`}</div>
                 <CropImageField
                   isHidePreviewImage={false}
                   cropWidth={USER_EVENT_THUMBNAIL_CROP_WIDTH}
@@ -661,21 +635,14 @@ export function UserEventEditorPage(props: Props) {
                   }
                 />
                 <p className="text-muted-foreground text-xs">
-                  {t(
-                    "イベント一覧カードやホームの横スライドで使う画像です。横長表示が中心なので、推奨比率は 1200 x 675 です。",
-                    "This image is used on event cards and the home carousel. It is mostly shown in a wide layout, so the recommended ratio is 1200 x 675.",
-                  )}
+                  {t`イベント一覧カードやホームの横スライドで使う画像です。横長表示が中心なので、推奨比率は 1200 x 675 です。`}
                 </p>
               </div>
             </div>
 
             <div className="grid gap-4 md:grid-cols-2">
               <div className="space-y-2">
-                <FieldLabel
-                  title={t("タイトル", "Title")}
-                  subtitle={t("必須", "Required")}
-                  required
-                />
+                <FieldLabel title={t`タイトル`} subtitle={t`必須`} required />
                 <Input
                   value={state.title}
                   onChange={(e) => updateField("title", e.target.value)}
@@ -684,11 +651,7 @@ export function UserEventEditorPage(props: Props) {
                 />
               </div>
               <div className="space-y-2">
-                <FieldLabel
-                  title={t("リンク名", "Slug")}
-                  subtitle={t("必須", "Required")}
-                  required
-                />
+                <FieldLabel title={t`リンク名`} subtitle={t`必須`} required />
                 <Input
                   value={state.slug}
                   onChange={(e) =>
@@ -699,18 +662,13 @@ export function UserEventEditorPage(props: Props) {
                   required
                 />
                 <p className="text-muted-foreground text-xs">
-                  {t(
-                    "URLに使う識別子です。入力欄の外をクリックするか、Tabキーで次の項目へ移動すると、末尾に重複防止用のランダムIDが自動で付きます。",
-                    "Used in the event URL. When you click outside the field or move with Tab, a random suffix is appended to avoid duplicates.",
-                  )}
+                  {t`URLに使う識別子です。入力欄の外をクリックするか、Tabキーで次の項目へ移動すると、末尾に重複防止用のランダムIDが自動で付きます。`}
                 </p>
               </div>
             </div>
 
             <div className="space-y-2">
-              <div className="font-medium text-sm">
-                {t("説明文", "Description")}
-              </div>
+              <div className="font-medium text-sm">{t`説明文`}</div>
               <AutoResizeTextarea
                 value={state.description}
                 onChange={(e) => updateField("description", e.target.value)}
@@ -719,9 +677,7 @@ export function UserEventEditorPage(props: Props) {
             </div>
 
             <div className="space-y-2">
-              <div className="font-medium text-sm">
-                {t("参加方法", "How to join")}
-              </div>
+              <div className="font-medium text-sm">{t`参加方法`}</div>
               <AutoResizeTextarea
                 value={state.participationGuide}
                 onChange={(e) =>
@@ -733,11 +689,7 @@ export function UserEventEditorPage(props: Props) {
 
             <div className="grid gap-4 md:grid-cols-2">
               <div className="space-y-2">
-                <FieldLabel
-                  title={t("主タグ", "Main tag")}
-                  subtitle={t("必須", "Required")}
-                  required
-                />
+                <FieldLabel title={t`主タグ`} subtitle={t`必須`} required />
                 <Input
                   value={state.mainTag}
                   onChange={(e) =>
@@ -750,42 +702,26 @@ export function UserEventEditorPage(props: Props) {
                 />
                 <p className="text-muted-foreground text-xs">
                   {props.mode === "edit"
-                    ? t(
-                        "主タグを変更すると既存の投稿作品がイベント対象外になるため、編集画面では変更できません。",
-                        "Changing the main tag would invalidate existing event submissions, so it cannot be edited here.",
-                      )
-                    : t(
-                        "イベント投稿ボタンから参加すると自動入力される基準タグです。作品一覧の集計や検索導線にも使われます。#は不要です。入力欄の外をクリックするか、Tabキーで次の項目へ移動すると、末尾に重複防止用のランダムIDが自動で付きます。",
-                        "This is the primary tag auto-filled for event submissions and used for listing and search. Do not include #. When you click outside the field or move with Tab, a random suffix is appended to avoid duplicates.",
-                      )}
+                    ? t`主タグを変更すると既存の投稿作品がイベント対象外になるため、編集画面では変更できません。`
+                    : t`イベント投稿ボタンから参加すると自動入力される基準タグです。作品一覧の集計や検索導線にも使われます。#は不要です。入力欄の外をクリックするか、Tabキーで次の項目へ移動すると、末尾に重複防止用のランダムIDが自動で付きます。`}
                 </p>
               </div>
               <div className="space-y-2">
-                <FieldLabel
-                  title={t("補助タグ", "Additional tags")}
-                  subtitle={t("任意", "Optional")}
-                />
+                <FieldLabel title={t`補助タグ`} subtitle={t`任意`} />
                 <AutoResizeTextarea
                   value={state.tagsText}
                   onChange={(e) => updateField("tagsText", e.target.value)}
                   maxLength={200}
                 />
                 <p className="text-muted-foreground text-xs">
-                  {t(
-                    "主タグ以外の関連語・別表記・検索補助用タグです。主タグは自動で含まれるので、ここには補足したいタグだけを入れてください。#は不要です。",
-                    "Use this for related terms, alternate spellings, and discovery tags. The main tag is included automatically, so only add supporting tags here. Do not include #.",
-                  )}
+                  {t`主タグ以外の関連語・別表記・検索補助用タグです。主タグは自動で含まれるので、ここには補足したいタグだけを入れてください。#は不要です。`}
                 </p>
               </div>
             </div>
 
             <div className="grid gap-4 md:grid-cols-2">
               <div className="space-y-2">
-                <FieldLabel
-                  title={t("開始日時", "Start at")}
-                  subtitle={t("必須", "Required")}
-                  required
-                />
+                <FieldLabel title={t`開始日時`} subtitle={t`必須`} required />
                 <Input
                   type="datetime-local"
                   value={state.startAt}
@@ -793,18 +729,11 @@ export function UserEventEditorPage(props: Props) {
                   required
                 />
                 <p className="text-muted-foreground text-xs">
-                  {t(
-                    "日本時間で入力してください。保存時も日本時間の時刻として扱われます。",
-                    "Enter the time in JST. It is also saved as a JST wall-clock time.",
-                  )}
+                  {t`日本時間で入力してください。保存時も日本時間の時刻として扱われます。`}
                 </p>
               </div>
               <div className="space-y-2">
-                <FieldLabel
-                  title={t("終了日時", "End at")}
-                  subtitle={t("必須", "Required")}
-                  required
-                />
+                <FieldLabel title={t`終了日時`} subtitle={t`必須`} required />
                 <Input
                   type="datetime-local"
                   value={state.endAt}
@@ -812,19 +741,14 @@ export function UserEventEditorPage(props: Props) {
                   required
                 />
                 <p className="text-muted-foreground text-xs">
-                  {t(
-                    "日本時間で入力してください。開始日時より後、かつ開催期間が1か月以内になるように指定してください。",
-                    "Enter the time in JST. Choose a time after the start time and keep the event duration within one month.",
-                  )}
+                  {t`日本時間で入力してください。開始日時より後、かつ開催期間が1か月以内になるように指定してください。`}
                 </p>
               </div>
             </div>
 
             <div className="grid gap-4 md:grid-cols-2">
               <div className="space-y-2">
-                <div className="font-medium text-sm">
-                  {t("公開状態", "Visibility")}
-                </div>
+                <div className="font-medium text-sm">{t`公開状態`}</div>
                 <select
                   className="h-10 w-full rounded-md border bg-background px-3"
                   value={state.visibilityType}
@@ -835,15 +759,13 @@ export function UserEventEditorPage(props: Props) {
                     )
                   }
                 >
-                  <option value="DRAFT">{t("下書き", "Draft")}</option>
-                  <option value="PUBLIC">{t("公開", "Public")}</option>
-                  <option value="PRIVATE">{t("非公開", "Private")}</option>
+                  <option value="DRAFT">{t`下書き`}</option>
+                  <option value="PUBLIC">{t`公開`}</option>
+                  <option value="PRIVATE">{t`非公開`}</option>
                 </select>
               </div>
               <div className="space-y-2">
-                <div className="font-medium text-sm">
-                  {t("ランキング方式", "Ranking type")}
-                </div>
+                <div className="font-medium text-sm">{t`ランキング方式`}</div>
                 <select
                   className="h-10 w-full rounded-md border bg-background px-3"
                   value={state.rankingType}
@@ -855,14 +777,10 @@ export function UserEventEditorPage(props: Props) {
                   }
                   disabled={!state.rankingEnabled}
                 >
-                  <option value="LIKES">{t("いいね数", "Likes")}</option>
-                  <option value="BOOKMARKS">
-                    {t("ブックマーク数", "Bookmarks")}
-                  </option>
-                  <option value="COMMENTS">
-                    {t("コメント数", "Comments")}
-                  </option>
-                  <option value="VIEWS">{t("閲覧数", "Views")}</option>
+                  <option value="LIKES">{t`いいね数`}</option>
+                  <option value="BOOKMARKS">{t`ブックマーク数`}</option>
+                  <option value="COMMENTS">{t`コメント数`}</option>
+                  <option value="VIEWS">{t`閲覧数`}</option>
                 </select>
               </div>
             </div>
@@ -875,12 +793,10 @@ export function UserEventEditorPage(props: Props) {
                     updateField("rankingEnabled", checked === true)
                   }
                 />
-                {t("ランキングあり", "Enable ranking")}
+                {t({ message: `ランキングあり`, context: "Enable ranking" })}
               </div>
               <div className="min-w-[220px] space-y-2">
-                <div className="font-medium text-sm">
-                  {t("対象年齢種別", "Target age category")}
-                </div>
+                <div className="font-medium text-sm">{t`対象年齢種別`}</div>
                 <div className="space-y-2 rounded-md border bg-background p-3">
                   {eventRatingOptions.map((option) => (
                     <label
@@ -898,18 +814,13 @@ export function UserEventEditorPage(props: Props) {
                   ))}
                 </div>
                 <p className="text-muted-foreground text-xs">
-                  {t(
-                    "複数選択できます。イベントタグ付きで投稿すると、ここで許可した年齢種別だけ選べます。",
-                    "You can select multiple options. Posts with this event tag can only use the allowed age restrictions selected here.",
-                  )}
+                  {t`複数選択できます。イベントタグ付きで投稿すると、ここで許可した年齢種別だけ選べます。`}
                 </p>
               </div>
             </div>
 
             <div className="space-y-2">
-              <div className="font-medium text-sm">
-                {t("告知文", "Announcement text")}
-              </div>
+              <div className="font-medium text-sm">{t`告知文`}</div>
               <AutoResizeTextarea
                 value={state.announcementText}
                 onChange={(e) =>
@@ -923,9 +834,7 @@ export function UserEventEditorPage(props: Props) {
 
         <div className="flex flex-col gap-2 md:flex-row">
           <Button disabled={isSaving} onClick={onSave}>
-            {props.mode === "create"
-              ? t("作成する", "Create")
-              : t("更新する", "Save changes")}
+            {props.mode === "create" ? t`作成する` : t`更新する`}
           </Button>
           <Button
             variant="secondary"
@@ -935,7 +844,7 @@ export function UserEventEditorPage(props: Props) {
               )
             }
           >
-            {t("キャンセル", "Cancel")}
+            {t`キャンセル`}
           </Button>
         </div>
       </div>

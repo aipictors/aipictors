@@ -1,9 +1,9 @@
+import { useLingui } from "@lingui/react/macro"
 import { graphql } from "gql.tada"
 import { Card } from "~/components/ui/card"
 import { Avatar, AvatarImage, AvatarFallback } from "~/components/ui/avatar"
 import { Link } from "~/lib/app/locale-router"
 import { toIconImageUrl } from "~/utils/with-icon-url-fallback"
-import { useTranslation } from "~/hooks/use-translation"
 import { useQuery } from "@apollo/client/index"
 import { Loader2, Trophy, Heart, TrendingUp } from "lucide-react"
 import { Badge } from "~/components/ui/badge"
@@ -17,8 +17,8 @@ type Props = {
 /**
  * ユーザランキング一覧（日付指定版）
  */
-export function RankingUserList (_props: Props) {
-  const t = useTranslation()
+export function RankingUserList(_props: Props) {
+  const { t } = useLingui()
   console.log(
     "aa",
     `${_props.year}-${String(_props.month).padStart(2, "0")}-${String(_props.day).padStart(2, "0")}`,
@@ -69,10 +69,7 @@ export function RankingUserList (_props: Props) {
     return (
       <Card className="p-4">
         <p className="text-center text-muted-foreground">
-          {t(
-            "ユーザランキングが見つかりませんでした",
-            "No user rankings found",
-          )}
+          {t`ユーザランキングが見つかりませんでした`}
         </p>
       </Card>
     )
@@ -85,14 +82,11 @@ export function RankingUserList (_props: Props) {
         <div className="mx-auto mb-2 flex w-fit items-center space-x-2 rounded-full bg-gradient-to-r from-purple-500 to-pink-500 px-4 py-2 text-white">
           <TrendingUp className="h-4 w-4" />
           <span className="font-semibold text-sm">
-            {t("最高いいね数でランキング", "Ranked by Highest Likes")}
+            {t`最高いいね数でランキング`}
           </span>
         </div>
         <p className="text-muted-foreground text-sm">
-          {t(
-            "期間中の投稿作品で最もいいね数の多い作品によってランキングされています",
-            "Ranked by the work with the highest number of likes in the period",
-          )}
+          {t`期間中の投稿作品で最もいいね数の多い作品によってランキングされています`}
         </p>
       </div>
 
@@ -136,7 +130,7 @@ export function RankingUserList (_props: Props) {
                     </span>
                   </div>
                   <p className="font-medium text-muted-foreground text-xs">
-                    {t("最高いいね数", "Highest Likes")}
+                    {t`最高いいね数`}
                   </p>
                 </div>
 
@@ -172,7 +166,7 @@ export function RankingUserList (_props: Props) {
                       {userRanking.worksCount}
                     </div>
                     <div className="text-blue-500 text-xs dark:text-blue-300">
-                      {t("作品数", "Works")}
+                      {t`作品数`}
                     </div>
                   </div>
                   <div className="rounded-lg bg-gradient-to-br from-green-50 to-green-100 p-3 text-center dark:from-green-900/20 dark:to-green-800/20">
@@ -180,7 +174,7 @@ export function RankingUserList (_props: Props) {
                       {userRanking.likesCount}
                     </div>
                     <div className="text-green-500 text-xs dark:text-green-300">
-                      {t("総いいね", "Total Likes")}
+                      {t`総いいね`}
                     </div>
                   </div>
                 </div>
@@ -194,10 +188,10 @@ export function RankingUserList (_props: Props) {
                     >
                       🏆{" "}
                       {userRanking.rank === 1
-                        ? t("1位", "1st Place")
+                        ? t`1位`
                         : userRanking.rank === 2
-                          ? t("2位", "2nd Place")
-                          : t("3位", "3rd Place")}
+                          ? t`2位`
+                          : t`3位`}
                     </Badge>
                   </div>
                 )}

@@ -1,3 +1,4 @@
+import { useLingui } from "@lingui/react/macro"
 import { gql } from "@apollo/client/index"
 import type { HeadersFunction, LoaderFunctionArgs } from "@remix-run/cloudflare"
 import {
@@ -24,7 +25,6 @@ import {
 import { Button } from "~/components/ui/button"
 import { Input } from "~/components/ui/input"
 import { config, META } from "~/config"
-import { useTranslation } from "~/hooks/use-translation"
 import { Link } from "~/lib/app/locale-router"
 import { loaderClient } from "~/lib/loader-client"
 import { cn } from "~/lib/utils"
@@ -217,7 +217,7 @@ export default function EventsUserEventsIndexRoute() {
 
   const location = useLocation()
 
-  const t = useTranslation()
+  const { t } = useLingui()
 
   const status = data.filters.status
 
@@ -265,22 +265,22 @@ export default function EventsUserEventsIndexRoute() {
   }> = [
     {
       value: "",
-      label: t("すべて", "All"),
+      label: t`すべて`,
       icon: <LayoutGrid className="size-4" aria-hidden="true" />,
     },
     {
       value: "ONGOING",
-      label: t("開催中", "Ongoing"),
+      label: t`開催中`,
       icon: <Flame className="size-4" aria-hidden="true" />,
     },
     {
       value: "UPCOMING",
-      label: t("もうすぐ", "Coming soon"),
+      label: t`もうすぐ`,
       icon: <Timer className="size-4" aria-hidden="true" />,
     },
     {
       value: "ENDED",
-      label: t("終了", "Ended"),
+      label: t`終了`,
       icon: <History className="size-4" aria-hidden="true" />,
     },
   ]
@@ -304,19 +304,19 @@ export default function EventsUserEventsIndexRoute() {
   return (
     <div className="mx-auto flex w-full max-w-7xl flex-col gap-4 md:gap-5">
       <nav
-        aria-label={t("パンくずリスト", "Breadcrumb")}
+        aria-label={t`パンくずリスト`}
         className="flex items-center gap-1 text-muted-foreground text-xs"
       >
         <Link to="/" className="hover:text-foreground hover:underline">
-          {t("ホーム", "Home")}
+          {t`ホーム`}
         </Link>
         <ChevronRight className="size-3" aria-hidden="true" />
         <Link to="/events" className="hover:text-foreground hover:underline">
-          {t("イベント・企画", "Events")}
+          {t`イベント・企画`}
         </Link>
         <ChevronRight className="size-3" aria-hidden="true" />
         <span aria-current="page" className="text-foreground">
-          {t("ユーザー企画", "User events")}
+          {t`ユーザー企画`}
         </span>
       </nav>
 
@@ -327,13 +327,10 @@ export default function EventsUserEventsIndexRoute() {
               className="size-6 text-violet-700 md:size-7 dark:text-violet-300"
               aria-hidden="true"
             />
-            {t("ユーザー企画", "User events")}
+            {t`ユーザー企画`}
           </h1>
           <p className="max-w-2xl text-muted-foreground text-xs leading-relaxed sm:text-sm">
-            {t(
-              "ユーザーが主催する投稿企画の一覧です。テーマに合わせて描いて、企画のタグを付けて投稿すると参加できます。",
-              "Art events hosted by users. Create for the theme and post with the event tag to join.",
-            )}
+            {t`ユーザーが主催する投稿企画の一覧です。テーマに合わせて描いて、企画のタグを付けて投稿すると参加できます。`}
           </p>
         </div>
         <div className="flex shrink-0 gap-2">
@@ -343,7 +340,7 @@ export default function EventsUserEventsIndexRoute() {
           >
             <Link to="/events/new">
               <Plus className="size-4" aria-hidden="true" />
-              {t("企画を作る", "Host an event")}
+              {t`企画を作る`}
             </Link>
           </Button>
           <Button
@@ -351,12 +348,12 @@ export default function EventsUserEventsIndexRoute() {
             variant="outline"
             className="h-11 flex-1 rounded-full px-5 font-bold md:flex-none"
           >
-            <Link to="/my/events">{t("マイイベント", "My events")}</Link>
+            <Link to="/my/events">{t`マイイベント`}</Link>
           </Button>
         </div>
       </header>
 
-      <nav aria-label={t("開催状態", "Status")} className={appPillRowClassName}>
+      <nav aria-label={t`開催状態`} className={appPillRowClassName}>
         {statusTabs.map((tab) => {
           const isActive = status === tab.value
           return (
@@ -380,10 +377,10 @@ export default function EventsUserEventsIndexRoute() {
       >
         <summary className="flex cursor-pointer list-none items-center gap-2 px-4 py-3 font-medium text-sm [&::-webkit-details-marker]:hidden">
           <Search className="size-4 text-muted-foreground" aria-hidden="true" />
-          {t("企画を探す・並べ替え", "Search & sort")}
+          {t`企画を探す・並べ替え`}
           {hasActiveFilters && (
             <span className="rounded-full bg-[#0077d9] px-2 py-0.5 text-white text-xs">
-              {t("絞り込み中", "Filtered")}
+              {t`絞り込み中`}
             </span>
           )}
           <ChevronRight
@@ -398,53 +395,42 @@ export default function EventsUserEventsIndexRoute() {
           {status && <input type="hidden" name="status" value={status} />}
           <Input
             name="q"
-            aria-label={t("企画を検索", "Search events")}
+            aria-label={t`企画を検索`}
             defaultValue={data.filters.keyword}
-            placeholder={t(
-              "企画名・説明・タグで検索",
-              "Search by title, description, or tag",
-            )}
+            placeholder={t`企画名・説明・タグで検索`}
             className="h-10 rounded-full px-4 text-base md:text-sm"
           />
           <select
             name="ranking"
-            aria-label={t("ランキング条件", "Ranking type")}
+            aria-label={t`ランキング条件`}
             defaultValue={data.filters.ranking}
             className={selectClassName}
           >
-            <option value="ALL">
-              {t("ランキング条件すべて", "All ranking types")}
-            </option>
-            <option value="RANKING">
-              {t("ランキングあり", "Ranking enabled")}
-            </option>
-            <option value="CASUAL">{t("ランキングなし", "No ranking")}</option>
+            <option value="ALL">{t`ランキング条件すべて`}</option>
+            <option value="RANKING">{t`ランキングあり`}</option>
+            <option value="CASUAL">{t`ランキングなし`}</option>
           </select>
           <select
             name="sort"
-            aria-label={t("並び順", "Sort")}
+            aria-label={t`並び順`}
             defaultValue={data.filters.sort}
             className={selectClassName}
           >
-            <option value="ONGOING_FIRST">
-              {t("おすすめ順", "Recommended")}
-            </option>
-            <option value="POPULAR">{t("人気順", "Popular")}</option>
-            <option value="CLOSING_SOON">
-              {t("締切が近い順", "Closing soon")}
-            </option>
-            <option value="NEWEST">{t("新着順", "Newest")}</option>
+            <option value="ONGOING_FIRST">{t`おすすめ順`}</option>
+            <option value="POPULAR">{t`人気順`}</option>
+            <option value="CLOSING_SOON">{t`締切が近い順`}</option>
+            <option value="NEWEST">{t`新着順`}</option>
           </select>
           <div className="flex gap-2">
             <Button className="w-full rounded-full md:w-auto" type="submit">
-              {t("検索", "Search")}
+              {t`検索`}
             </Button>
             <Button
               asChild
               variant="secondary"
               className="w-full rounded-full md:w-auto"
             >
-              <a href={location.pathname}>{t("リセット", "Reset")}</a>
+              <a href={location.pathname}>{t`リセット`}</a>
             </Button>
           </div>
         </Form>
@@ -452,20 +438,14 @@ export default function EventsUserEventsIndexRoute() {
 
       {data.filters.keyword && (
         <p className="text-muted-foreground text-sm">
-          {t(
-            `「${data.filters.keyword}」の検索結果`,
-            `Results for "${data.filters.keyword}"`,
-          )}
+          {t`「${data.filters.keyword}」の検索結果`}
         </p>
       )}
 
       {events.length === 0 ? (
         <div className="flex flex-col items-center gap-3 rounded-3xl border border-dashed px-4 py-12 text-center">
           <p className="text-muted-foreground text-sm">
-            {t(
-              "条件に一致する企画は見つかりませんでした。別のキーワードや状態でお試しください。",
-              "No events matched your filters. Try a different keyword or status.",
-            )}
+            {t`条件に一致する企画は見つかりませんでした。別のキーワードや状態でお試しください。`}
           </p>
           <div className="flex flex-wrap justify-center gap-2">
             {(status !== "" || hasActiveFilters) && (
@@ -473,12 +453,12 @@ export default function EventsUserEventsIndexRoute() {
                 to={location.pathname}
                 className={appPillTabClassName(false)}
               >
-                {t("すべての企画を見る", "See all events")}
+                {t`すべての企画を見る`}
               </Link>
             )}
             <Link to="/events/new" className={appPillTabClassName(true)}>
               <Plus className="mr-1 size-4" aria-hidden="true" />
-              {t("企画を作る", "Host an event")}
+              {t`企画を作る`}
             </Link>
           </div>
         </div>
@@ -486,7 +466,7 @@ export default function EventsUserEventsIndexRoute() {
         <div className="space-y-8">
           {ongoingEvents.length > 0 && (
             <EventSection
-              title={t("開催中", "Ongoing")}
+              title={t`開催中`}
               count={ongoingEvents.length}
               tone="ongoing"
             >
@@ -503,7 +483,7 @@ export default function EventsUserEventsIndexRoute() {
           )}
           {upcomingEvents.length > 0 && (
             <EventSection
-              title={t("もうすぐ始まる", "Coming soon")}
+              title={t`もうすぐ始まる`}
               count={upcomingEvents.length}
               tone="upcoming"
             >
@@ -523,7 +503,7 @@ export default function EventsUserEventsIndexRoute() {
             )}
           {endedEvents.length > 0 && (
             <EventSection
-              title={t("終了した企画", "Past events")}
+              title={t`終了した企画`}
               count={endedEvents.length}
               tone="ended"
             >
@@ -556,14 +536,12 @@ export default function EventsUserEventsIndexRoute() {
 
       {(data.hasPreviousPage || data.hasNextPage) && (
         <nav
-          aria-label={t("ページ", "Pages")}
+          aria-label={t({ message: `ページ`, context: "Pages" })}
           className="flex flex-wrap items-center justify-center gap-2 py-2"
         >
           {data.hasPreviousPage && (
             <Button asChild variant="outline" className="rounded-full">
-              <a href={buildHref({ page: data.page - 1 })}>
-                {t("前へ", "Prev")}
-              </a>
+              <a href={buildHref({ page: data.page - 1 })}>{t`前へ`}</a>
             </Button>
           )}
           {visiblePages.map((page, index) => {
@@ -594,9 +572,7 @@ export default function EventsUserEventsIndexRoute() {
           })}
           {data.hasNextPage && (
             <Button asChild variant="outline" className="rounded-full">
-              <a href={buildHref({ page: data.page + 1 })}>
-                {t("次へ", "Next")}
-              </a>
+              <a href={buildHref({ page: data.page + 1 })}>{t`次へ`}</a>
             </Button>
           )}
         </nav>
@@ -667,7 +643,7 @@ function CompactEventGrid(props: { events: EventCardItem[] }) {
 }
 
 function CreateEventCta() {
-  const t = useTranslation()
+  const { t } = useLingui()
 
   return (
     <Link
@@ -678,16 +654,13 @@ function CreateEventCta() {
         <Plus className="size-5" aria-hidden="true" />
       </span>
       <span className="font-bold text-sm md:text-base">
-        {t("あなたも企画を作ろう", "Host your own event")}
+        {t`あなたも企画を作ろう`}
       </span>
       <span className="max-w-xs text-muted-foreground text-xs leading-relaxed">
-        {t(
-          "テーマと期間を決めるだけで、だれでもイラスト企画を開けます。参加作品は企画ページにまとまり、ランキングも使えます。",
-          "Pick a theme and dates to host an art event. Entries are collected on your event page, with optional rankings.",
-        )}
+        {t`テーマと期間を決めるだけで、だれでもイラスト企画を開けます。参加作品は企画ページにまとまり、ランキングも使えます。`}
       </span>
       <span className="font-semibold text-sm text-violet-700 group-hover:underline dark:text-violet-300">
-        {t("企画を作る →", "Create an event →")}
+        {t`企画を作る →`}
       </span>
     </Link>
   )

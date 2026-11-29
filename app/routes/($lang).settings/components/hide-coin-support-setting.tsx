@@ -1,3 +1,4 @@
+import { useLingui } from "@lingui/react/macro"
 import { useMutation, useQuery } from "@apollo/client/index"
 import { useLocation } from "@remix-run/react"
 import { EyeOff } from "lucide-react"
@@ -9,7 +10,6 @@ import {
   hideCoinSupportQuery,
   updateHideCoinSupportSettingMutation,
 } from "~/hooks/use-hide-coin-support"
-import { useTranslation } from "~/hooks/use-translation"
 import {
   SettingsSection,
   SettingsSwitchRow,
@@ -25,7 +25,7 @@ export function HideCoinSupportSetting(props: {
   id?: string
 }) {
   const authContext = useContext(AuthContext)
-  const t = useTranslation()
+  const { t } = useLingui()
   const switchId = useId()
 
   const { data } = useQuery(hideCoinSupportQuery, {
@@ -58,9 +58,9 @@ export function HideCoinSupportSetting(props: {
       await updateUserSetting({
         variables: { input: { isHideCoinSupport: checked } },
       })
-      toast(t("保存しました", "Settings saved"))
+      toast(t`保存しました`)
     } catch {
-      toast(t("保存できませんでした", "Could not save"))
+      toast(t`保存できませんでした`)
     }
   }
 
@@ -68,22 +68,13 @@ export function HideCoinSupportSetting(props: {
     <SettingsSection
       id={props.id}
       icon={<EyeOff />}
-      title={t("推しの表示", "Oshi display")}
-      description={t(
-        "推し（コインでの応援）や推しランキングを見たくないときに、あなたの画面から隠せます。",
-        "Hide Oshi (support with coins) and Oshi rankings from your own screens.",
-      )}
+      title={t`推しの表示`}
+      description={t`推し（コインでの応援）や推しランキングを見たくないときに、あなたの画面から隠せます。`}
     >
       <SettingsSwitchRow
         htmlFor={switchId}
-        title={t(
-          "推し・推しランキングを表示しない",
-          "Hide Oshi and Oshi rankings",
-        )}
-        description={t(
-          "推しに関する表示（推すボタン、推しの数、推しランキング、推しの通知など）をすべてあなたの画面から消します。ほかの人の画面は変わりません。推しを受け付けるかどうか（応援コイン受け取りの設定）はそのままで、これまでに受け取った推しの記録や報酬も消えません。",
-          "Removes everything about Oshi from your screens (Oshi buttons, Oshi counts, Oshi rankings, Oshi notifications and more). Other people's screens do not change. Whether you accept Oshi (Received Support Coins settings) stays as is, and Oshi you already received and its rewards stay as is.",
-        )}
+        title={t`推し・推しランキングを表示しない`}
+        description={t`推しに関する表示（推すボタン、推しの数、推しランキング、推しの通知など）をすべてあなたの画面から消します。ほかの人の画面は変わりません。推しを受け付けるかどうか（応援コイン受け取りの設定）はそのままで、これまでに受け取った推しの記録や報酬も消えません。`}
       >
         <Switch
           checked={isHide}

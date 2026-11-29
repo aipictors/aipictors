@@ -1,3 +1,4 @@
+import { useLingui } from "@lingui/react/macro"
 import { useMutation, useQuery } from "@apollo/client/index"
 import { graphql } from "gql.tada"
 import { HandCoins } from "lucide-react"
@@ -24,6 +25,7 @@ export function PremiumCoinSupportSetting(props: {
 }) {
   const authContext = useContext(AuthContext)
   const t = useTranslation()
+  const { t: tl } = useLingui()
   const switchId = useId()
   const freeSwitchId = useId()
   const allSwitchId = useId()
@@ -68,9 +70,9 @@ export function PremiumCoinSupportSetting(props: {
   }) => {
     try {
       await updateUserSetting({ variables: { input } })
-      toast(t("保存しました", "Settings saved"))
+      toast(tl`保存しました`)
     } catch {
-      toast(t("保存できませんでした", "Could not save"))
+      toast(tl`保存できませんでした`)
     }
   }
 
@@ -78,11 +80,8 @@ export function PremiumCoinSupportSetting(props: {
     <SettingsSection
       id={props.id}
       icon={<HandCoins />}
-      title={t("推しの受け取り（受け取り拒否）", "Receiving support")}
-      description={t(
-        "推し（コイン）を受け取らないようにできます。パロディ作品などで、お金に相当するものを受け取りたくないときに使えます。",
-        "You can stop receiving support (coins). Use this if you do not want to receive anything equivalent to money, for example for parody works.",
-      )}
+      title={tl`推しの受け取り（受け取り拒否）`}
+      description={tl`推し（コイン）を受け取らないようにできます。パロディ作品などで、お金に相当するものを受け取りたくないときに使えます。`}
     >
       {data !== undefined && (
         <p
@@ -92,17 +91,14 @@ export function PremiumCoinSupportSetting(props: {
               : "mb-3 rounded-lg bg-amber-500/10 px-3 py-2 text-amber-700 text-sm dark:text-amber-300"
           }
         >
-          {t("いまの状態: ", "Current: ")}
+          {tl`いまの状態: `}
           <span className="font-semibold">{t(status.ja, status.en)}</span>
         </p>
       )}
       <SettingsSwitchRow
         htmlFor={allSwitchId}
-        title={t("推しを受け付けない", "Do not accept support")}
-        description={t(
-          "オンにすると、プレミアムコイン・フリーコインとも、だれもあなたを推せなくなります。これまでに受け取った分はそのままです。",
-          "When on, nobody can support you with premium or free coins. Support you already received stays as is.",
-        )}
+        title={tl`推しを受け付けない`}
+        description={tl`オンにすると、プレミアムコイン・フリーコインとも、だれもあなたを推せなくなります。これまでに受け取った分はそのままです。`}
       >
         <Switch
           checked={isRejectAll}
@@ -113,14 +109,8 @@ export function PremiumCoinSupportSetting(props: {
       </SettingsSwitchRow>
       <SettingsSwitchRow
         htmlFor={switchId}
-        title={t(
-          "プレミアムコインでの推しを受け取らない",
-          "Do not accept support with premium coins",
-        )}
-        description={t(
-          "オンにすると、あなたへの推しはフリーコインだけになります（推す画面でプレミアムコインを選べません）。これまでに受け取った分はそのままです。",
-          "When on, others can support you only with free coins (premium coins cannot be chosen). Support you already received stays as is.",
-        )}
+        title={tl`プレミアムコインでの推しを受け取らない`}
+        description={tl`オンにすると、あなたへの推しはフリーコインだけになります（推す画面でプレミアムコインを選べません）。これまでに受け取った分はそのままです。`}
       >
         <Switch
           checked={isReject}
@@ -133,14 +123,8 @@ export function PremiumCoinSupportSetting(props: {
       </SettingsSwitchRow>
       <SettingsSwitchRow
         htmlFor={freeSwitchId}
-        title={t(
-          "推しでフリーコインを受け取らない",
-          "Do not receive free coins from support",
-        )}
-        description={t(
-          "オンにすると、フリーコインで推されても推しの pt だけが付き、フリーコインは届きません。これまでに受け取った分はそのままです。",
-          "When on, support with free coins only adds support points and no free coins are given to you. Coins you already received stay as is.",
-        )}
+        title={tl`推しでフリーコインを受け取らない`}
+        description={tl`オンにすると、フリーコインで推されても推しの pt だけが付き、フリーコインは届きません。これまでに受け取った分はそのままです。`}
       >
         <Switch
           checked={isRejectFree}

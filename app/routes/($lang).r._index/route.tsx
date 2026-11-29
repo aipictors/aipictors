@@ -1,3 +1,4 @@
+import { useLingui } from "@lingui/react/macro"
 import { useMutation, useQuery } from "@apollo/client/index"
 import type {
   HeadersFunction,
@@ -30,7 +31,6 @@ import {
 } from "~/components/work/work-promotion"
 import { config, META } from "~/config"
 import { AuthContext } from "~/contexts/auth-context"
-import { useTranslation } from "~/hooks/use-translation"
 import { useWorkDialogUrl } from "~/hooks/use-work-dialog-url"
 import { useNavigate } from "~/lib/app/locale-router"
 import type { IntrospectionEnum } from "~/lib/introspection-enum"
@@ -342,7 +342,7 @@ const segmentClassName =
  */
 export default function SensitiveHomeIndexPage() {
   const data = useLoaderData<typeof loader>()
-  const t = useTranslation()
+  const { t } = useLingui()
   const navigate = useNavigate()
   const location = useLocation()
   const [searchParams] = useSearchParams()
@@ -537,7 +537,7 @@ export default function SensitiveHomeIndexPage() {
 
   const isEnglish = /^\/en(?:\/|$)/.test(location.pathname)
   const baseUrl = `${config.siteURL}${isEnglish ? "/en" : ""}`
-  const pageName = t("R18 AIイラスト", "R18 AI Illustrations")
+  const pageName = t`R18 AIイラスト`
 
   const breadcrumb: WithContext<BreadcrumbList> = {
     "@context": "https://schema.org",
@@ -598,27 +598,33 @@ export default function SensitiveHomeIndexPage() {
               <div className="min-w-0 flex-1">
                 <AppAnimatedTabs
                   tabs={[
-                    { label: t("ホーム", "Home"), value: "home" },
+                    { label: t`ホーム`, value: "home" },
                     // フォロー中・お気に入りタグはログインしている人だけ（ログインしていないと中身が無い）
                     ...(isLoggedIn || currentTab === "follow-user"
                       ? [
                           {
-                            label: t("フォロー中", "Following"),
+                            label: t`フォロー中`,
                             value: "follow-user",
                           },
                         ]
                       : []),
-                    { label: t("おすすめ", "For you"), value: "recommended" },
+                    {
+                      label: t({ message: `おすすめ`, context: "For you" }),
+                      value: "recommended",
+                    },
                     ...(isLoggedIn || currentTab === "follow-tag"
                       ? [
                           {
-                            label: t("お気に入りタグ", "Favorite tags"),
+                            label: t`お気に入りタグ`,
                             value: "follow-tag",
                           },
                         ]
                       : []),
-                    { label: t("ランキング", "Ranking"), value: "ranking" },
-                    { label: t("新着", "New"), value: "new" },
+                    {
+                      label: t({ message: `ランキング`, context: "Ranking" }),
+                      value: "ranking",
+                    },
+                    { label: t`新着`, value: "new" },
                   ]}
                   value={shownTab}
                   onChange={(tab) => {
@@ -675,11 +681,8 @@ export default function SensitiveHomeIndexPage() {
                   />
                   {/* ここから下は全年齢のトップと同じく、作品の一覧を何段も続ける（いま人気 → ランキング → タグごと → 新着） */}
                   <HomeWorksShelf
-                    title={t("いま人気", "Trending now")}
-                    description={t(
-                      "いま反応が集まっている作品",
-                      "Works getting reactions right now",
-                    )}
+                    title={t`いま人気`}
+                    description={t`いま反応が集まっている作品`}
                     link="/r/popular"
                     works={data.trendWorks}
                     imageWidth={320}
@@ -687,10 +690,7 @@ export default function SensitiveHomeIndexPage() {
                   />
                   {data.rankingWorks.length > 0 && (
                     <HomeWorksShelf
-                      title={t(
-                        `デイリーランキング（${data.rankingDateText.slice(5)}）`,
-                        `Daily ranking (${data.rankingDateText.slice(5)})`,
-                      )}
+                      title={t`デイリーランキング（${data.rankingDateText.slice(5)}）`}
                       link={`/r/rankings/${data.rankingDateText}`}
                       works={data.rankingWorks}
                       showRank
@@ -712,7 +712,7 @@ export default function SensitiveHomeIndexPage() {
                     )}
                   </div>
                   <HomeWorksShelf
-                    title={t("新着作品", "New works")}
+                    title={t`新着作品`}
                     link="/r?tab=new"
                     works={data.newWorksShelf}
                     isSensitive
@@ -727,14 +727,8 @@ export default function SensitiveHomeIndexPage() {
                     isSensitive
                   />
                   <HomeWorksShelf
-                    title={t(
-                      "新規クリエイターの初投稿作品",
-                      "New creators' first works",
-                    )}
-                    description={t(
-                      "はじめて投稿した人の作品です。いいねで応援しよう",
-                      "First posts from new creators. Cheer them on with a like",
-                    )}
+                    title={t`新規クリエイターの初投稿作品`}
+                    description={t`はじめて投稿した人の作品です。いいねで応援しよう`}
                     link="/r?tab=new&view=new-user"
                     works={data.newUserWorksShelf}
                     isSensitive
@@ -778,9 +772,7 @@ export default function SensitiveHomeIndexPage() {
                 <>
                   <div className="flex items-center justify-between gap-3">
                     <h2 className="font-bold text-base">
-                      {isLoggedIn
-                        ? t("あなたへのおすすめ", "For you")
-                        : t("いま人気の新着", "Trending new works")}
+                      {isLoggedIn ? t`あなたへのおすすめ` : t`いま人気の新着`}
                     </h2>
                     <HomeViewModeToggles
                       isDialogMode={isDialogMode}
@@ -809,7 +801,7 @@ export default function SensitiveHomeIndexPage() {
                     aria-pressed={workView === "new"}
                     className={segmentClassName}
                   >
-                    {t("新着", "New")}
+                    {t`新着`}
                   </Button>
                   <Button
                     variant="ghost"
@@ -819,7 +811,7 @@ export default function SensitiveHomeIndexPage() {
                     aria-pressed={workView === "new-user"}
                     className={segmentClassName}
                   >
-                    {t("新規ユーザ", "New Users")}
+                    {t`新規ユーザ`}
                   </Button>
                 </div>
                 <HomeViewModeToggles

@@ -1,3 +1,4 @@
+import { useLingui } from "@lingui/react/macro"
 import { useQuery } from "@apollo/client/index"
 import { Link } from "~/lib/app/locale-router"
 import { formatDate } from "~/utils/format-date"
@@ -55,6 +56,7 @@ export function DraftWorkArticle(props: Props) {
   }, [props.work.tagNames])
 
   const t = useTranslation()
+  const { t: tl } = useLingui()
 
   const [markdownContent, setMarkdownContent] = useState<string>("")
 
@@ -169,7 +171,7 @@ export function DraftWorkArticle(props: Props) {
         {props.work.isGeneration && (
           <Link to={`/generation?work=${props.work.id}`}>
             <Button variant={"secondary"} className="w-full">
-              {t("参照生成する", "Generate reference")}
+              {tl`参照生成する`}
             </Button>
           </Link>
         )}
@@ -223,10 +225,7 @@ export function DraftWorkArticle(props: Props) {
                   {props.work.likesCount > 0 &&
                     props.work.likedUsers.length === 0 && (
                       <p className="mb-2 text-muted-foreground text-sm">
-                        {t(
-                          "匿名いいねのみのため表示できるユーザはいません",
-                          "No non-anonymous likes to display",
-                        )}
+                        {tl`匿名いいねのみのため表示できるユーザはいません`}
                       </p>
                     )}
                   <CarouselWithGradation
@@ -256,7 +255,7 @@ export function DraftWorkArticle(props: Props) {
                     className="flex items-center space-x-2"
                   >
                     <span className="text-md">
-                      {t("使用モデル名", "model name used")}
+                      {tl`使用モデル名`}
                       {":"}
                     </span>
                     <span className="text-md">{props.work.model}</span>
@@ -269,7 +268,7 @@ export function DraftWorkArticle(props: Props) {
                 className="flex items-center space-x-2"
               >
                 <span className="text-md">
-                  {t("対象年齢", "target age")}
+                  {tl`対象年齢`}
                   {":"}
                 </span>
                 {toRatingText(props.work.rating)}
@@ -277,7 +276,7 @@ export function DraftWorkArticle(props: Props) {
             )}
             <Badge variant="secondary" className="flex items-center space-x-2">
               <span className="text-md">
-                {t("スタイル", "style")}
+                {tl`スタイル`}
                 {":"}
               </span>
               {toStyleText(props.work.style)}
@@ -289,7 +288,7 @@ export function DraftWorkArticle(props: Props) {
                 className="flex items-center space-x-2"
               >
                 <span className="text-md">
-                  {t("宣伝作品", "Promotional work")}
+                  {tl({ message: `宣伝作品`, context: "Promotional work" })}
                 </span>
               </Badge>
             )}
@@ -301,8 +300,7 @@ export function DraftWorkArticle(props: Props) {
                   variant="secondary"
                   className="flex items-center space-x-2"
                 >
-                  {t("デイリー入賞", "Daily Rank")} {props.work.dailyRanking}{" "}
-                  {t("位", "Rank")}
+                  {tl`デイリー入賞`} {props.work.dailyRanking} {tl`位`}
                 </Badge>
               </Link>
             )}
@@ -311,8 +309,7 @@ export function DraftWorkArticle(props: Props) {
                 variant="secondary"
                 className="flex items-center space-x-2"
               >
-                {t("ウィークリー入賞", "Weekly Rank")}{" "}
-                {props.work.weeklyRanking} {t("位", "Rank")}
+                {tl`ウィークリー入賞`} {props.work.weeklyRanking} {tl`位`}
               </Badge>
             )}
             {props.work.monthlyRanking && (
@@ -323,8 +320,7 @@ export function DraftWorkArticle(props: Props) {
                   variant="secondary"
                   className="flex items-center space-x-2"
                 >
-                  {t("マンスリー入賞", "Monthly Rank")}{" "}
-                  {props.work.monthlyRanking} {t("位", "Rank")}
+                  {tl`マンスリー入賞`} {props.work.monthlyRanking} {tl`位`}
                 </Badge>
               </Link>
             )}
@@ -332,7 +328,7 @@ export function DraftWorkArticle(props: Props) {
           {props.work.dailyTheme && (
             <div className="flex items-center">
               <span className="text-sm">
-                {t("参加お題", "participation theme")}
+                {tl({ message: `参加お題`, context: "participation theme" })}
                 {":"}
               </span>
               <Link
@@ -355,12 +351,7 @@ export function DraftWorkArticle(props: Props) {
           props.work.user.id === appContext.userId && (
             <p className="flex items-center gap-x-2 font-bold opacity-60">
               <ShieldAlert className="block size-6" />
-              <p>
-                {t(
-                  "生成情報は非公開状態です、ご自身のみ閲覧可能です",
-                  "Generation information is private and only viewable by you.",
-                )}
-              </p>
+              <p>{tl`生成情報は非公開状態です、ご自身のみ閲覧可能です`}</p>
             </p>
           )}
         <WorkArticleGenerationParameters

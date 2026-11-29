@@ -1,3 +1,4 @@
+import { useLingui } from "@lingui/react/macro"
 import {
   ChevronRightIcon,
   HistoryIcon,
@@ -50,6 +51,7 @@ const sectionSearchTexts = (section: HelpSection) => [
  */
 export function HelpArticle() {
   const t = useTranslation()
+  const { t: tl } = useLingui()
   const navigate = useNavigate()
   const [query, setQuery] = useState("")
   const tokens = useMemo(() => toHelpSearchTokens(query), [query])
@@ -79,7 +81,7 @@ export function HelpArticle() {
     <div className="container mx-auto max-w-5xl space-y-8 px-3 py-6 sm:px-6 sm:py-8">
       <AppBreadcrumbScript
         breadcrumb={createHelpBreadcrumb(t.isEnglish, [
-          { name: t("使い方ガイド", "User Guide"), path: "/help" },
+          { name: tl`使い方ガイド`, path: "/help" },
         ])}
       />
       <AppJsonLdScript
@@ -90,13 +92,10 @@ export function HelpArticle() {
       <header className="space-y-4 rounded-3xl bg-linear-to-br from-orange-100 via-pink-100 to-sky-100 p-5 sm:p-8 dark:from-orange-950 dark:via-pink-950 dark:to-sky-950">
         <div className="space-y-2">
           <h1 className="font-bold text-3xl leading-tight sm:text-4xl">
-            {t("Aipictors 使い方ガイド", "Aipictors User Guide")}
+            {tl`Aipictors 使い方ガイド`}
           </h1>
           <p className="text-base leading-7">
-            {t(
-              "投稿・AI 画像生成・コインと推し・クリエイター報酬・有料リクエスト・プランまで。章ごとにぴくたーちゃんの 4 コマで解説しています。",
-              "Posting, AI image generation, coins and support, creator rewards, paid requests and plans — each section explained with a Pictor-chan comic.",
-            )}
+            {tl`投稿・AI 画像生成・コインと推し・クリエイター報酬・有料リクエスト・プランまで。章ごとにぴくたーちゃんの 4 コマで解説しています。`}
           </p>
         </div>
         <HelpSearchInput value={query} onChange={setQuery} />
@@ -105,17 +104,14 @@ export function HelpArticle() {
       {tokens.length > 0 ? (
         <section aria-live="polite" className="space-y-4">
           <h2 className="font-bold text-xl">
-            {t(
-              `「${query.trim()}」の検索結果`,
-              `Results for “${query.trim()}”`,
-            )}
+            {tl({
+              message: `「${query.trim()}」の検索結果`,
+              context: "Results for “{0}”",
+            })}
           </h2>
           {matchedSections.length === 0 && matchedFaqs.length === 0 && (
             <p className="rounded-2xl border bg-card p-4 text-sm leading-6">
-              {t(
-                "見つかりませんでした。言葉を短くするか、下の「困ったときは」から聞いてください。",
-                "No matches. Try fewer words, or ask us via “Need help?” below.",
-              )}
+              {tl`見つかりませんでした。言葉を短くするか、下の「困ったときは」から聞いてください。`}
             </p>
           )}
           {matchedSections.length > 0 && (
@@ -139,18 +135,14 @@ export function HelpArticle() {
               to={`/help/faq?q=${encodeURIComponent(query.trim())}`}
               className="inline-block text-orange-600 text-sm hover:underline dark:text-orange-300"
             >
-              {t(
-                `ほかに ${matchedFaqs.length - MAX_FAQ_RESULTS} 件の質問`,
-                `${matchedFaqs.length - MAX_FAQ_RESULTS} more questions`,
-              )}{" "}
-              →
+              {tl`ほかに ${matchedFaqs.length - MAX_FAQ_RESULTS} 件の質問`} →
             </Link>
           )}
         </section>
       ) : (
         <>
           {/* 章のカード */}
-          <nav aria-label={t("目次", "Contents")} className="space-y-5">
+          <nav aria-label={tl`目次`} className="space-y-5">
             {HELP_GROUPS.map((group) => (
               <section key={group.id} className="space-y-2">
                 <h2 className="font-semibold text-muted-foreground text-sm">
@@ -180,13 +172,13 @@ export function HelpArticle() {
                   aria-hidden
                   className="size-6 text-orange-500"
                 />
-                {t("よくある質問", "Top questions")}
+                {tl({ message: `よくある質問`, context: "Top questions" })}
               </h2>
               <Link
                 to="/help/faq"
                 className="text-orange-600 text-sm hover:underline dark:text-orange-300"
               >
-                {t("すべての質問を見る", "All questions")} →
+                {tl`すべての質問を見る`} →
               </Link>
             </div>
             <div className="divide-y rounded-2xl border bg-card">
@@ -207,14 +199,9 @@ export function HelpArticle() {
                 className="mt-0.5 size-6 shrink-0 text-orange-500"
               />
               <span className="space-y-1">
-                <span className="block font-bold">
-                  {t("数字の早見表", "Quick reference")}
-                </span>
+                <span className="block font-bold">{tl`数字の早見表`}</span>
                 <span className="block text-muted-foreground text-sm leading-6">
-                  {t(
-                    "プランごとの違い、コインの期限と使われる順、生成のコイン、シリーズ・動画の上限、生成画像の保存期間",
-                    "Plan differences, coin expiry and order, generation costs, series and video limits, image retention",
-                  )}
+                  {tl`プランごとの違い、コインの期限と使われる順、生成のコイン、シリーズ・動画の上限、生成画像の保存期間`}
                 </span>
               </span>
             </Link>
@@ -229,7 +216,7 @@ export function HelpArticle() {
                 className="flex items-center gap-2 font-bold"
               >
                 <HistoryIcon aria-hidden className="size-5 text-orange-500" />
-                {t("最近変わったこと", "Recent changes")}
+                {tl`最近変わったこと`}
               </h2>
               <ul className="space-y-1.5 text-sm leading-6">
                 {HELP_RECENT_CHANGES.map((change) => (
@@ -254,7 +241,7 @@ export function HelpArticle() {
                 to="/releases"
                 className="inline-block text-orange-600 text-sm hover:underline dark:text-orange-300"
               >
-                {t("お知らせ一覧", "All announcements")} →
+                {tl`お知らせ一覧`} →
               </Link>
             </section>
           </div>
@@ -267,11 +254,11 @@ export function HelpArticle() {
 
       <p className="text-center text-muted-foreground text-sm">
         <Link to="/guides" className="underline">
-          {t("AI イラストの作り方ガイド", "AI art how-to guides")}
+          {tl`AI イラストの作り方ガイド`}
         </Link>
         {" ・ "}
         <Link to="/help/withdrawal" className="underline">
-          {t("退会（アカウントの削除）について", "Deleting your account")}
+          {tl`退会（アカウントの削除）について`}
         </Link>
       </p>
     </div>

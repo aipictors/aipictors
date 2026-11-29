@@ -1,9 +1,9 @@
+import { useLingui } from "@lingui/react/macro"
 import type { HeadersFunction, LoaderFunctionArgs } from "@remix-run/cloudflare"
 import { useLoaderData } from "@remix-run/react"
 import { graphql } from "gql.tada"
 import { Card, CardContent } from "~/components/ui/card"
 import { config } from "~/config"
-import { useTranslation } from "~/hooks/use-translation"
 import { loaderClient } from "~/lib/loader-client"
 import { createUserTabMeta } from "~/routes/($lang)._main.users.$user/user-tab-meta"
 import {
@@ -63,16 +63,13 @@ export const headers: HeadersFunction = () => ({
 
 export default function UserEventsRoute() {
   const data = useLoaderData<typeof loader>()
-  const t = useTranslation()
+  const { t } = useLingui()
 
   if (data.events.length === 0) {
     return (
       <Card>
         <CardContent className="pt-6 text-sm text-muted-foreground">
-          {t(
-            "このユーザーはまだ公開イベントを開催していません。",
-            "This user has not hosted any public events yet.",
-          )}
+          {t`このユーザーはまだ公開イベントを開催していません。`}
         </CardContent>
       </Card>
     )

@@ -1,3 +1,4 @@
+import { useLingui } from "@lingui/react/macro"
 import {
   ChevronDownIcon,
   ChevronRightIcon,
@@ -77,13 +78,13 @@ export function createHelpFaqJsonLd(
 export function HelpBreadcrumbNav(props: {
   items: Array<{ label: string; to?: string }>
 }) {
-  const t = useTranslation()
+  const { t } = useLingui()
   return (
-    <nav aria-label={t("パンくずリスト", "Breadcrumb")}>
+    <nav aria-label={t`パンくずリスト`}>
       <ol className="flex flex-wrap items-center gap-1 text-muted-foreground text-sm">
         <li>
           <Link to="/help" className="hover:text-foreground hover:underline">
-            {t("使い方ガイド", "User Guide")}
+            {t`使い方ガイド`}
           </Link>
         </li>
         {props.items.map((item) => (
@@ -114,7 +115,7 @@ export function HelpSearchInput(props: {
   onChange: (value: string) => void
   placeholder?: string
 }) {
-  const t = useTranslation()
+  const { t } = useLingui()
   return (
     <div className="relative">
       <SearchIcon
@@ -127,19 +128,16 @@ export function HelpSearchInput(props: {
         onChange={(event) => props.onChange(event.target.value)}
         placeholder={
           props.placeholder ??
-          t(
-            "ヘルプ内を検索（例: コイン 期限、解約、閲覧数）",
-            "Search the guide (e.g. coins expire, cancel, views)",
-          )
+          t`ヘルプ内を検索（例: コイン 期限、解約、閲覧数）`
         }
-        aria-label={t("ヘルプ内を検索", "Search the guide")}
+        aria-label={t`ヘルプ内を検索`}
         className="h-12 w-full rounded-full border bg-background pr-11 pl-11 text-base shadow-sm outline-none focus-visible:ring-2 focus-visible:ring-orange-400 [&::-webkit-search-cancel-button]:hidden"
       />
       {props.value.length > 0 && (
         <button
           type="button"
           onClick={() => props.onChange("")}
-          aria-label={t("検索をクリア", "Clear search")}
+          aria-label={t`検索をクリア`}
           className="-translate-y-1/2 absolute top-1/2 right-3 rounded-full p-1 text-muted-foreground hover:bg-muted"
         >
           <XIcon className="size-4" />
@@ -186,29 +184,23 @@ export function HelpFaqItem(props: {
 
 /** 困ったときの窓口（チャットサポート・Discord・通報・障害のとき） */
 export function HelpContactSection() {
-  const t = useTranslation()
+  const { t } = useLingui()
   const channels = [
     {
-      title: t("チャットサポート（AI）", "Chat support (AI)"),
-      body: t(
-        "プランやコインの状況を見て、AI がすぐに答えます（ログインが必要）。人のスタッフが答える窓口ではありません。",
-        "An AI answers right away using your plan and coin status (login required). It isn't staffed by people.",
-      ),
+      title: t`チャットサポート（AI）`,
+      body: t`プランやコインの状況を見て、AI がすぐに答えます（ログインが必要）。人のスタッフが答える窓口ではありません。`,
       action: (
         <Link
           to="/support/chat"
           className="font-medium text-orange-600 text-sm hover:underline dark:text-orange-300"
         >
-          {t("チャットで聞く", "Ask in chat")} →
+          {t`チャットで聞く`} →
         </Link>
       ),
     },
     {
       title: "Discord",
-      body: t(
-        "AI で解決しないこと（返金・二重請求・ログインできない・運営の対応への異議など）や、不具合・要望はこちら。ぴくたーちゃん（bot）と運営が答えます。運営の返事には時間がかかることがあります。公開の場なので、カード番号・パスワード・メールアドレスは書かないでください。",
-        "For things the AI can't solve (refunds, double charges, login trouble, appeals) and bug reports or requests. Pictor-chan (bot) and our team reply; team replies can take time. It's public, so never post card numbers, passwords or email addresses.",
-      ),
+      body: t`AI で解決しないこと（返金・二重請求・ログインできない・運営の対応への異議など）や、不具合・要望はこちら。ぴくたーちゃん（bot）と運営が答えます。運営の返事には時間がかかることがあります。公開の場なので、カード番号・パスワード・メールアドレスは書かないでください。`,
       action: (
         <a
           href={HELP_DISCORD_URL}
@@ -216,32 +208,26 @@ export function HelpContactSection() {
           rel="noopener noreferrer"
           className="inline-flex items-center gap-1 font-medium text-orange-600 text-sm hover:underline dark:text-orange-300"
         >
-          {t("Discord に参加", "Join Discord")}
+          {t`Discord に参加`}
           <ExternalLinkIcon aria-hidden className="size-3.5" />
         </a>
       ),
     },
     {
-      title: t("違反の通報", "Reporting violations"),
-      body: t(
-        "規約に反する作品・コメントは、作品ページの「…」→「問題を報告する」から。Discord などに作品の URL を貼らないでください。",
-        'Report rule-breaking works or comments from "…" → "Report a problem" on the work page. Please don\'t post the link on Discord.',
-      ),
+      title: t`違反の通報`,
+      body: t`規約に反する作品・コメントは、作品ページの「…」→「問題を報告する」から。Discord などに作品の URL を貼らないでください。`,
       action: (
         <Link
           to="/help/safety"
           className="font-medium text-orange-600 text-sm hover:underline dark:text-orange-300"
         >
-          {t("通報とブロック", "Reporting & blocking")} →
+          {t`通報とブロック`} →
         </Link>
       ),
     },
     {
-      title: t("つながらない・障害のとき", "Site down or not working"),
-      body: t(
-        "サイトの稼働状況のページと、お知らせを見てください。自分だけのときは、ページの再読み込み・別のブラウザ・キャッシュの削除を試してください。",
-        "Check the status page and announcements. If it's only you, try reloading, another browser or clearing the cache.",
-      ),
+      title: t`つながらない・障害のとき`,
+      body: t`サイトの稼働状況のページと、お知らせを見てください。自分だけのときは、ページの再読み込み・別のブラウザ・キャッシュの削除を試してください。`,
       action: (
         <span className="flex flex-wrap gap-x-3 gap-y-1">
           <a
@@ -250,14 +236,14 @@ export function HelpContactSection() {
             rel="noopener noreferrer"
             className="inline-flex items-center gap-1 font-medium text-orange-600 text-sm hover:underline dark:text-orange-300"
           >
-            {t("稼働状況", "Status page")}
+            {t`稼働状況`}
             <ExternalLinkIcon aria-hidden className="size-3.5" />
           </a>
           <Link
             to="/releases"
             className="font-medium text-orange-600 text-sm hover:underline dark:text-orange-300"
           >
-            {t("お知らせ", "Announcements")} →
+            {t`お知らせ`} →
           </Link>
         </span>
       ),
@@ -270,7 +256,7 @@ export function HelpContactSection() {
       className="space-y-3 rounded-3xl bg-linear-to-r from-sky-100 to-violet-100 p-4 sm:p-6 dark:from-sky-950 dark:to-violet-950"
     >
       <h2 id="help-contact-title" className="font-bold text-xl">
-        {t("困ったときは", "Need help?")}
+        {t`困ったときは`}
       </h2>
       <div className="grid gap-3 sm:grid-cols-2">
         {channels.map((channel) => (
@@ -285,12 +271,9 @@ export function HelpContactSection() {
         ))}
       </div>
       <p className="text-muted-foreground text-xs leading-5">
-        {t(
-          "法人（ビジネス）のお問い合わせは、お問い合わせのページのメールアドレスへ。",
-          "For business inquiries, use the email address on the contact page.",
-        )}{" "}
+        {t`法人（ビジネス）のお問い合わせは、お問い合わせのページのメールアドレスへ。`}{" "}
         <Link to="/contact" className="underline">
-          {t("お問い合わせ", "Contact")}
+          {t`お問い合わせ`}
         </Link>
       </p>
     </section>

@@ -1,3 +1,4 @@
+import { useLingui } from "@lingui/react/macro"
 import { useMutation, useQuery } from "@apollo/client/index"
 import type { LoaderFunctionArgs, MetaFunction } from "@remix-run/cloudflare"
 import { json } from "@remix-run/cloudflare"
@@ -19,7 +20,6 @@ import {
   SelectValue,
 } from "~/components/ui/select"
 import { AuthContext } from "~/contexts/auth-context"
-import { useTranslation } from "~/hooks/use-translation"
 import { Link } from "~/lib/app/locale-router"
 import { createMeta } from "~/utils/create-meta"
 import { getApolloErrorMessage } from "~/utils/get-apollo-error-message"
@@ -47,7 +47,7 @@ export async function loader(_props: LoaderFunctionArgs) {
  * 投稿画面の「使用AI」に利用者が追加したモデルを、非表示にする・既存のモデルに統合する（モデレーター用）
  */
 export default function AdminAiModelsPage() {
-  const t = useTranslation()
+  const { t } = useLingui()
 
   const authContext = useContext(AuthContext)
 
@@ -71,25 +71,18 @@ export default function AdminAiModelsPage() {
 
   const [mergeAiModel] = useMutation(AdminMergeAiModelMutation)
 
-  const title = t("利用者が追加したモデル", "User-added AI models")
+  const title = t`利用者が追加したモデル`
 
-  const description = t(
-    "投稿画面の使用AIに利用者が追加したモデルです。非表示にすると一覧から消え、同じ名前では追加し直せません。統合するとそのモデルの作品を統合先のモデルに付け替えます。",
-    "Models users added on the post form. Hidden models disappear from the list and cannot be re-added with the same name. Merging moves the model's works to the target model.",
-  )
+  const description = t`投稿画面の使用AIに利用者が追加したモデルです。非表示にすると一覧から消え、同じ名前では追加し直せません。統合するとそのモデルの作品を統合先のモデルに付け替えます。`
 
   const onSetHidden = async (id: string, isHidden: boolean) => {
     setProcessingId(id)
     try {
       await setHidden({ variables: { input: { aiModelId: id, isHidden } } })
       await refetch()
-      toast.success(
-        isHidden
-          ? t("非表示にしました", "Hidden")
-          : t("表示に戻しました", "Shown"),
-      )
+      toast.success(isHidden ? t`非表示にしました` : t`表示に戻しました`)
     } catch (error) {
-      toast.error(getApolloErrorMessage(error) ?? t("失敗しました", "Failed"))
+      toast.error(getApolloErrorMessage(error) ?? t`失敗しました`)
     } finally {
       setProcessingId(null)
     }
@@ -99,14 +92,11 @@ export default function AdminAiModelsPage() {
     const targetId = mergeTargets[id]
     const target = targets.find((model) => model.id === targetId)
     if (target === undefined) {
-      toast.error(t("統合先を選んでください", "Choose a target model"))
+      toast.error(t`統合先を選んでください`)
       return
     }
     const confirmed = window.confirm(
-      t(
-        `「${name}」を「${target.name}」に統合します。作品の使用AIは「${target.name}」になり、元に戻せません。よろしいですか？`,
-        `Merge "${name}" into "${target.name}"? Its works will use "${target.name}". This cannot be undone.`,
-      ),
+      t`「${name}」を「${target.name}」に統合します。作品の使用AIは「${target.name}」になり、元に戻せません。よろしいですか？`,
     )
     if (!confirmed) return
     setProcessingId(id)
@@ -115,9 +105,9 @@ export default function AdminAiModelsPage() {
         variables: { input: { aiModelId: id, targetAiModelId: target.id } },
       })
       await refetch()
-      toast.success(t("統合しました", "Merged"))
+      toast.success(t`統合しました`)
     } catch (error) {
-      toast.error(getApolloErrorMessage(error) ?? t("失敗しました", "Failed"))
+      toast.error(getApolloErrorMessage(error) ?? t`失敗しました`)
     } finally {
       setProcessingId(null)
     }
@@ -133,9 +123,7 @@ export default function AdminAiModelsPage() {
   if (authContext.isLoading || viewerLoading) {
     return (
       <AdminPageShell title={title} description={description} icon={Cpu}>
-        <p className="text-slate-400 text-sm">
-          {t("読み込み中...", "Loading...")}
-        </p>
+        <p className="text-slate-400 text-sm">{t`読み込み中...`}</p>
       </AdminPageShell>
     )
   }
@@ -146,14 +134,8 @@ export default function AdminAiModelsPage() {
         <Alert className="rounded-[28px] border-white/10 bg-white/5 text-slate-100">
           <AlertDescription className="text-slate-300">
             {authContext.isNotLoggedIn
-              ? t(
-                  "このページにアクセスするにはログインが必要です。",
-                  "Please log in to access this page.",
-                )
-              : t(
-                  "このページにアクセスする権限がありません。",
-                  "You do not have permission to access this page.",
-                )}
+              ? t`このページにアクセスするにはログインが必要です。`
+              : t`このページにアクセスする権限がありません。`}
           </AlertDescription>
         </Alert>
       </AdminPageShell>
@@ -163,16 +145,11 @@ export default function AdminAiModelsPage() {
   return (
     <AdminPageShell title={title} description={description} icon={Cpu}>
       {loading ? (
-        <p className="text-slate-400 text-sm">
-          {t("読み込み中...", "Loading...")}
-        </p>
+        <p className="text-slate-400 text-sm">{t`読み込み中...`}</p>
       ) : models.length === 0 ? (
         <Card className="rounded-[28px] border-white/10 bg-white/5 text-slate-100 shadow-none">
           <CardContent className="py-8 text-slate-400 text-sm">
-            {t(
-              "利用者が追加したモデルはまだありません。",
-              "No user-added models yet.",
-            )}
+            {t`利用者が追加したモデルはまだありません。`}
           </CardContent>
         </Card>
       ) : (
@@ -192,29 +169,28 @@ export default function AdminAiModelsPage() {
                   </Link>
                   {model.mergedIntoId !== null ? (
                     <Badge variant="secondary">
-                      {t(
-                        `統合済み → ${model.mergedIntoName ?? model.mergedIntoId}`,
-                        `Merged → ${model.mergedIntoName ?? model.mergedIntoId}`,
-                      )}
+                      {t`統合済み → ${model.mergedIntoName ?? model.mergedIntoId}`}
                     </Badge>
                   ) : model.isHidden ? (
-                    <Badge variant="destructive">{t("非表示", "Hidden")}</Badge>
+                    <Badge variant="destructive">
+                      {t({ message: `非表示`, context: "Hidden" })}
+                    </Badge>
                   ) : (
                     <Badge variant="outline" className="text-slate-100">
-                      {t("表示中", "Visible")}
+                      {t`表示中`}
                     </Badge>
                   )}
                 </div>
                 <div className="flex flex-wrap gap-3 text-slate-400 text-xs">
                   <span>
-                    {t("作品", "Works")}: {model.worksCount}
+                    {t`作品`}: {model.worksCount}
                   </span>
                   <span>
-                    {t("追加", "Added")}: {model.createdAt?.replace("T", " ")}
+                    {t({ message: `追加`, context: "Added" })}:{" "}
+                    {model.createdAt?.replace("T", " ")}
                   </span>
                   <span>
-                    {t("追加した人", "Added by")}: user #
-                    {model.createdByUserId ?? "-"}
+                    {t`追加した人`}: user #{model.createdByUserId ?? "-"}
                   </span>
                   <span>service: {model.workModelId}</span>
                 </div>
@@ -227,9 +203,7 @@ export default function AdminAiModelsPage() {
                       disabled={processingId === model.id}
                       onClick={() => onSetHidden(model.id, !model.isHidden)}
                     >
-                      {model.isHidden
-                        ? t("表示に戻す", "Show")
-                        : t("非表示にする", "Hide")}
+                      {model.isHidden ? t`表示に戻す` : t`非表示にする`}
                     </Button>
                     <Select
                       value={mergeTargets[model.id] ?? ""}
@@ -241,9 +215,7 @@ export default function AdminAiModelsPage() {
                       }
                     >
                       <SelectTrigger className="h-9 w-64 max-w-full">
-                        <SelectValue
-                          placeholder={t("統合先のモデル", "Target model")}
-                        />
+                        <SelectValue placeholder={t`統合先のモデル`} />
                       </SelectTrigger>
                       <SelectContent>
                         <SelectGroup>
@@ -266,7 +238,7 @@ export default function AdminAiModelsPage() {
                       }
                       onClick={() => onMerge(model.id, model.name)}
                     >
-                      {t("統合する", "Merge")}
+                      {t`統合する`}
                     </Button>
                   </div>
                 )}

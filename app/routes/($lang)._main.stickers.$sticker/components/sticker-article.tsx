@@ -1,6 +1,14 @@
+import { useLingui } from "@lingui/react/macro"
 import { Link } from "~/lib/app/locale-router"
 import { type FragmentOf, graphql } from "gql.tada"
-import { CheckIcon, ChevronRightIcon, DownloadIcon, Loader2Icon, PlusIcon, StampIcon } from "lucide-react"
+import {
+  CheckIcon,
+  ChevronRightIcon,
+  DownloadIcon,
+  Loader2Icon,
+  PlusIcon,
+  StampIcon,
+} from "lucide-react"
 import { useContext, useState } from "react"
 import { toast } from "sonner"
 import { useMutation, useQuery } from "@apollo/client/index"
@@ -10,18 +18,20 @@ import { XIntent } from "~/routes/($lang)._main.posts.$post._index/components/wo
 import { toDateTimeText } from "~/utils/to-date-time-text"
 import { AuthContext } from "~/contexts/auth-context"
 import { toIconImageUrl } from "~/utils/with-icon-url-fallback"
-import { useTranslation } from "~/hooks/use-translation"
 import { Avatar, AvatarImage, AvatarFallback } from "~/components/ui/avatar"
-import { toResizedImageSrcSet, toResizedImageUrl } from "~/utils/resized-image-url"
+import {
+  toResizedImageSrcSet,
+  toResizedImageUrl,
+} from "~/utils/resized-image-url"
 
 type Props = {
   sticker: FragmentOf<typeof StickerArticleFragment>
 }
 
-export function StickerArticle (props: Props) {
+export function StickerArticle(props: Props) {
   const authContext = useContext(AuthContext)
 
-  const t = useTranslation()
+  const { t } = useLingui()
 
   const { data: viewerStickerResp } = useQuery(stickerQuery, {
     skip: authContext.isLoading || authContext.isNotLoggedIn,
@@ -49,12 +59,10 @@ export function StickerArticle (props: Props) {
         },
       })
       setIsAdded(true)
-      toast(t("マイスタンプに追加しました", "Added to My Stickers"))
+      toast(t`マイスタンプに追加しました`)
     } catch (error) {
       toast.error(
-        error instanceof Error
-          ? error.message
-          : t("追加できませんでした", "Could not add"),
+        error instanceof Error ? error.message : t`追加できませんでした`,
       )
     }
   }
@@ -62,11 +70,11 @@ export function StickerArticle (props: Props) {
   return (
     <article className="flex flex-col gap-4">
       <nav
-        aria-label={t("パンくずリスト", "Breadcrumb")}
+        aria-label={t`パンくずリスト`}
         className="flex items-center gap-1 text-muted-foreground text-xs"
       >
         <Link to="/stickers" className="shrink-0 hover:text-foreground">
-          {t("スタンプ広場", "Sticker Square")}
+          {t`スタンプ広場`}
         </Link>
         <ChevronRightIcon className="size-3 shrink-0" />
         <span className="truncate">{props.sticker.title}</span>
@@ -128,20 +136,20 @@ export function StickerArticle (props: Props) {
           <dl className="flex flex-wrap gap-x-5 gap-y-1 text-muted-foreground text-sm">
             <div className="flex items-center gap-1.5">
               <DownloadIcon className="size-4" />
-              <dt>{t("追加", "Added")}</dt>
+              <dt>{t({ message: `追加`, context: "Added" })}</dt>
               <dd className="font-medium text-foreground tabular-nums">
                 {props.sticker.downloadsCount}
               </dd>
             </div>
             <div className="flex items-center gap-1.5">
               <StampIcon className="size-4" />
-              <dt>{t("使用", "Used")}</dt>
+              <dt>{t`使用`}</dt>
               <dd className="font-medium text-foreground tabular-nums">
                 {props.sticker.usesCount}
               </dd>
             </div>
             <div className="flex items-center gap-1.5">
-              <dt>{t("作成日", "Created")}</dt>
+              <dt>{t`作成日`}</dt>
               <dd>{toDateTimeText(props.sticker.createdAt)}</dd>
             </div>
           </dl>
@@ -149,7 +157,7 @@ export function StickerArticle (props: Props) {
             {authContext.isNotLoggedIn ? (
               <LoginDialogButton
                 className="h-11 rounded-full px-6 font-bold"
-                label={t("ログインして追加", "Log in to add")}
+                label={t`ログインして追加`}
               />
             ) : (
               <Button
@@ -165,27 +173,21 @@ export function StickerArticle (props: Props) {
                   <PlusIcon className="size-4" />
                 )}
                 {isDownloaded
-                  ? t("マイスタンプに追加済み", "In My Stickers")
-                  : t("マイスタンプに追加", "Add to My Stickers")}
+                  ? t`マイスタンプに追加済み`
+                  : t`マイスタンプに追加`}
               </Button>
             )}
             <XIntent
-              text={t(
-                `AIピクターズで自作スタンプをダウンロードしてコメントしてみよう♪ タイトル：${props.sticker.title}`,
-                `Download and comment on my custom sticker at AIPictors! Title: ${props.sticker.title}`,
-              )}
+              text={t`AIピクターズで自作スタンプをダウンロードしてコメントしてみよう♪ タイトル：${props.sticker.title}`}
               url={`https://www.aipictors.com/stickers/${props.sticker.id}`}
               hashtags={["スタンプ", "Aipictors", "AIピクターズ"]}
               className="flex h-11 items-center justify-center gap-2 rounded-full px-5"
             >
-              <span>{t("Xで共有する", "Share on X")}</span>
+              <span>{t`Xで共有する`}</span>
             </XIntent>
           </div>
           <p className="text-muted-foreground text-xs leading-5">
-            {t(
-              "追加すると、作品のコメント欄のスタンプボタンから使えるようになります。",
-              "Once added, you can use it from the sticker button in comment boxes.",
-            )}
+            {t`追加すると、作品のコメント欄のスタンプボタンから使えるようになります。`}
           </p>
         </div>
       </div>

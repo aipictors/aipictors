@@ -1,8 +1,8 @@
+import { useLingui } from "@lingui/react/macro"
 import { ChevronRightIcon, SparklesIcon, XIcon } from "lucide-react"
 import { useEffect, useState } from "react"
 import { SensitiveToggle } from "~/components/sensitive/sensitive-toggle"
 import { Button } from "~/components/ui/button"
-import { useTranslation } from "~/hooks/use-translation"
 import { Link } from "~/lib/app/locale-router"
 import { cn } from "~/lib/utils"
 
@@ -25,7 +25,7 @@ const PROMPT_DISMISSED_KEY = "user-r18-profile-prompt-dismissed"
  * （以前は統計の下の小さな「R18（99+）」だけで、気づかれにくかった）
  */
 export function UserProfileModeSwitch(props: Props) {
-  const t = useTranslation()
+  const { t } = useLingui()
   const isR18 = props.mode === "r18"
   const countText =
     props.r18WorksCount >= 100 ? "99+" : String(props.r18WorksCount)
@@ -35,17 +35,11 @@ export function UserProfileModeSwitch(props: Props) {
 
   const caption = isR18
     ? props.hasSensitiveProfile
-      ? t("R18 専用のプロフィールを表示中", "Showing the R18 profile")
-      : t("R18 の作品を表示中", "Showing R18 works")
+      ? t`R18 専用のプロフィールを表示中`
+      : t`R18 の作品を表示中`
     : props.hasSensitiveProfile
-      ? t(
-          "R18 専用のプロフィール（紹介・リンク）があります",
-          "Has an R18-only profile (bio and links)",
-        )
-      : t(
-          `R18 の作品 ${countText} 件は R18 のページで見られます`,
-          `${countText} R18 works on the R18 page`,
-        )
+      ? t`R18 専用のプロフィール（紹介・リンク）があります`
+      : t`R18 の作品 ${countText} 件は R18 のページで見られます`
 
   return (
     <div className="space-y-3">
@@ -57,7 +51,7 @@ export function UserProfileModeSwitch(props: Props) {
           renderTrigger={({ onToggle }) => (
             <div
               role="tablist"
-              aria-label={t("プロフィールの切り替え", "Profile mode")}
+              aria-label={t`プロフィールの切り替え`}
               className="grid h-12 w-full grid-cols-2 gap-1 rounded-full bg-muted p-1 md:w-[380px]"
             >
               <button
@@ -72,7 +66,7 @@ export function UserProfileModeSwitch(props: Props) {
                     : "bg-background text-foreground shadow-sm",
                 )}
               >
-                {t("全年齢", "All ages")}
+                {t`全年齢`}
               </button>
               <button
                 type="button"
@@ -123,7 +117,7 @@ export function UserProfileModeSwitch(props: Props) {
               to="/settings/profile#r18-profile"
               className="ml-1 shrink-0 text-muted-foreground underline underline-offset-2 hover:text-foreground"
             >
-              {t("編集", "Edit")}
+              {t`編集`}
             </Link>
           )}
         </p>
@@ -139,7 +133,7 @@ export function UserProfileModeSwitch(props: Props) {
  * 投稿者本人に、R18 のページだけのプロフィールを作れることを伝える
  */
 function SensitiveProfilePrompt() {
-  const t = useTranslation()
+  const { t } = useLingui()
   // 閉じたかどうかは端末に覚える（サーバーでは出さず、読んでから出す）
   const [isVisible, setIsVisible] = useState(false)
 
@@ -170,16 +164,10 @@ function SensitiveProfilePrompt() {
         </div>
         <div className="min-w-0 space-y-0.5">
           <p className="font-bold text-sm">
-            {t(
-              "R18 専用のプロフィールを作れます",
-              "Create an R18-only profile",
-            )}
+            {t`R18 専用のプロフィールを作れます`}
           </p>
           <p className="text-muted-foreground text-xs leading-5">
-            {t(
-              "R18 のページだけに、別のヘッダー画像・紹介文・Fantia / FANBOX / FANZA などのリンクを出せます。全年齢のページには出ません。",
-              "Show a different header, bio and links (Fantia, FANBOX, FANZA...) only on your R18 page. They never appear on the all-ages page.",
-            )}
+            {t`R18 のページだけに、別のヘッダー画像・紹介文・Fantia / FANBOX / FANZA などのリンクを出せます。全年齢のページには出ません。`}
           </p>
         </div>
       </div>
@@ -188,14 +176,14 @@ function SensitiveProfilePrompt() {
         className="h-10 shrink-0 gap-1 rounded-full bg-gradient-to-r from-rose-500 to-pink-500 font-bold text-white hover:from-rose-600 hover:to-pink-600"
       >
         <Link to="/settings/profile#r18-profile">
-          {t("R18 のプロフィールを作る", "Set up R18 profile")}
+          {t`R18 のプロフィールを作る`}
           <ChevronRightIcon className="size-4" />
         </Link>
       </Button>
       <button
         type="button"
         onClick={onDismiss}
-        aria-label={t("閉じる", "Close")}
+        aria-label={t`閉じる`}
         className="absolute top-2 right-2 rounded-full p-1.5 text-muted-foreground hover:bg-background/60 hover:text-foreground"
       >
         <XIcon className="size-4" />

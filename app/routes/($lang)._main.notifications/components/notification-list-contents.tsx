@@ -1,3 +1,4 @@
+import { useLingui } from "@lingui/react/macro"
 import { useApolloClient, useMutation, useQuery } from "@apollo/client/index"
 import { useSearchParams } from "@remix-run/react"
 import { graphql } from "gql.tada"
@@ -29,7 +30,6 @@ import {
   useCreatorRewardEarnings,
 } from "~/hooks/use-creator-reward-earnings"
 import { useHideCoinSupport } from "~/hooks/use-hide-coin-support"
-import { useTranslation } from "~/hooks/use-translation"
 import { Link } from "~/lib/app/locale-router"
 import { cn } from "~/lib/utils"
 import {
@@ -95,7 +95,7 @@ type ReplyFilter = "all" | "notReplied" | "replied"
  * 通知の履歴
  */
 export function NotificationListContents() {
-  const t = useTranslation()
+  const { t } = useLingui()
   const [searchParams, setSearchParams] = useSearchParams()
   const tab = toTab(searchParams.get("type"))
   const replyFilter: ReplyFilter =
@@ -137,7 +137,7 @@ export function NotificationListContents() {
   }[] = [
     {
       value: "ALL",
-      label: t("すべて", "All"),
+      label: t`すべて`,
       icon: SparklesIcon,
       count:
         unreadCounts.liked +
@@ -148,43 +148,43 @@ export function NotificationListContents() {
     },
     {
       value: "WORK_COMMENT",
-      label: t("コメント", "Comments"),
+      label: t`コメント`,
       icon: MessageCircleIcon,
       count: unreadCounts.comment,
     },
     {
       value: "COMMENT_REPLY",
-      label: t("返信", "Replies"),
+      label: t({ message: `返信`, context: "Replies" }),
       icon: ReplyIcon,
       count: unreadCounts.reply,
     },
     {
       value: "LIKED_WORK",
-      label: t("いいね", "Likes"),
+      label: t({ message: `いいね`, context: "Likes" }),
       icon: HeartIcon,
       count: unreadCounts.liked,
     },
     {
       value: "FOLLOW",
-      label: t("フォロー", "Follows"),
+      label: t({ message: `フォロー`, context: "Follows" }),
       icon: UserRoundPlusIcon,
       count: unreadCounts.follow,
     },
     {
       value: "WORK_AWARD",
-      label: t("入賞", "Awards"),
+      label: t`入賞`,
       icon: AwardIcon,
       count: unreadCounts.award,
     },
     {
       value: "COIN",
-      label: t("コイン", "Coins"),
+      label: t`コイン`,
       icon: CoinsIcon,
       count: unreadCounts.support ?? 0,
     },
     {
       value: "MESSAGE",
-      label: t("運営", "Team"),
+      label: t`運営`,
       icon: MailIcon,
       count: unreadCounts.message,
     },
@@ -213,20 +213,17 @@ export function NotificationListContents() {
     <div className="mx-auto w-full max-w-3xl space-y-4 pt-2 pb-24">
       <header className="flex items-center justify-between gap-3">
         <div className="min-w-0">
-          <h1 className="font-bold text-2xl">{t("通知", "Notifications")}</h1>
+          <h1 className="font-bold text-2xl">{t`通知`}</h1>
           {totalUnread > 0 && (
             <p className="text-muted-foreground text-sm">
-              {t(
-                `開いたときの未読 ${totalUnread} 件に色が付いています`,
-                `${totalUnread} new since your last visit are highlighted`,
-              )}
+              {t`開いたときの未読 ${totalUnread} 件に色が付いています`}
             </p>
           )}
         </div>
         <Link
           to="/settings/notification"
-          aria-label={t("通知の設定", "Notification settings")}
-          title={t("通知の設定", "Notification settings")}
+          aria-label={t`通知の設定`}
+          title={t`通知の設定`}
           className="flex size-10 shrink-0 items-center justify-center rounded-full text-muted-foreground transition-colors hover:bg-muted hover:text-foreground"
         >
           <SettingsIcon className="size-5" />
@@ -240,10 +237,7 @@ export function NotificationListContents() {
         >
           <ShieldAlertIcon className="size-5 shrink-0 text-orange-600 dark:text-orange-400" />
           <span className="min-w-0 flex-1 font-medium text-sm">
-            {t(
-              `運営からのお知らせが ${unreadCounts.moderation} 件あります`,
-              `${unreadCounts.moderation} notices from the Aipictors team`,
-            )}
+            {t`運営からのお知らせが ${unreadCounts.moderation} 件あります`}
           </span>
           <ChevronRightIcon className="size-4 shrink-0 text-muted-foreground" />
         </Link>
@@ -252,7 +246,7 @@ export function NotificationListContents() {
       {/* 種類が見切れないように折り返す */}
       <div
         role="tablist"
-        aria-label={t("通知の種類", "Notification type")}
+        aria-label={t`通知の種類`}
         className="flex flex-wrap gap-1.5"
       >
         {tabs.map((item) => {
@@ -288,9 +282,9 @@ export function NotificationListContents() {
         <div className="flex gap-1 rounded-lg bg-muted/60 p-1 sm:w-fit">
           {(
             [
-              { value: "all", label: t("すべて", "All") },
-              { value: "notReplied", label: t("未返信", "Not replied") },
-              { value: "replied", label: t("返信済み", "Replied") },
+              { value: "all", label: t`すべて` },
+              { value: "notReplied", label: t`未返信` },
+              { value: "replied", label: t`返信済み` },
             ] as const
           ).map((item) => (
             <button
@@ -337,7 +331,7 @@ function NotificationHistory(props: {
   replyFilter: ReplyFilter
   unread: UnreadCounts
 }) {
-  const t = useTranslation()
+  const { t } = useLingui()
   const client = useApolloClient()
   const [items, setItems] = useState<PanelItem[]>([])
   const [isLoading, setIsLoading] = useState(true)
@@ -421,9 +415,9 @@ function NotificationHistory(props: {
 
   const emptyText =
     props.replyFilter === "notReplied"
-      ? t("未返信のコメントはありません", "No comments waiting for a reply")
+      ? t`未返信のコメントはありません`
       : props.replyFilter === "replied"
-        ? t("返信済みのコメントはありません", "No replied comments yet")
+        ? t`返信済みのコメントはありません`
         : undefined
 
   return (
@@ -459,10 +453,13 @@ function NotificationHistory(props: {
       {isError && (
         <div className="flex flex-col items-center gap-2 p-6">
           <p className="text-muted-foreground text-sm">
-            {t("読み込めませんでした", "Could not load notifications")}
+            {t({
+              message: `読み込めませんでした`,
+              context: "Could not load notifications",
+            })}
           </p>
           <Button variant="secondary" size="sm" onClick={() => void loadMore()}>
-            {t("もう一度読み込む", "Try again")}
+            {t({ message: `もう一度読み込む`, context: "Try again" })}
           </Button>
         </div>
       )}
@@ -475,10 +472,7 @@ function NotificationHistory(props: {
       )}
       {!hasMore && offsetRef.current >= MAX_OFFSET && (
         <p className="p-4 text-center text-muted-foreground text-xs">
-          {t(
-            "表示できるのは新しい約1,000件までです",
-            "Only about the latest 1,000 notifications can be shown",
-          )}
+          {t`表示できるのは新しい約1,000件までです`}
         </p>
       )}
     </CreatorRewardEarningsContext.Provider>
@@ -489,7 +483,7 @@ function NotificationHistory(props: {
  * その場で返信する（作品ページに移らなくていいように）
  */
 function InlineReply(props: { item: PanelItem; onHidden: () => void }) {
-  const t = useTranslation()
+  const { t } = useLingui()
   const [isOpen, setIsOpen] = useState(false)
   const [text, setText] = useState("")
   const [sentTexts, setSentTexts] = useState<string[]>([])
@@ -501,10 +495,7 @@ function InlineReply(props: { item: PanelItem; onHidden: () => void }) {
   const onHide = async () => {
     if (
       !window.confirm(
-        t(
-          "この通知を一覧から消しますか？（コメント自体は消えません）",
-          "Remove this notification from the list? (The comment itself stays.)",
-        ),
+        t`この通知を一覧から消しますか？（コメント自体は消えません）`,
       )
     ) {
       return
@@ -513,7 +504,7 @@ function InlineReply(props: { item: PanelItem; onHidden: () => void }) {
       await hideNotification({ variables: { id: props.item.id } })
       props.onHidden()
     } catch {
-      toast(t("消せませんでした", "Could not remove it"))
+      toast(t`消せませんでした`)
     }
   }
 
@@ -534,11 +525,7 @@ function InlineReply(props: { item: PanelItem; onHidden: () => void }) {
       setText("")
       setIsOpen(false)
     } catch (error) {
-      toast(
-        error instanceof Error
-          ? error.message
-          : t("返信できませんでした", "Could not send your reply"),
-      )
+      toast(error instanceof Error ? error.message : t`返信できませんでした`)
     }
   }
 
@@ -554,7 +541,7 @@ function InlineReply(props: { item: PanelItem; onHidden: () => void }) {
             key={`${index}-${value}`}
             className="line-clamp-2 border-l-2 pl-2 text-muted-foreground text-xs"
           >
-            <span className="mr-1 font-medium">{t("あなた", "You")}:</span>
+            <span className="mr-1 font-medium">{t`あなた`}:</span>
             {value}
           </p>
         ))}
@@ -571,8 +558,8 @@ function InlineReply(props: { item: PanelItem; onHidden: () => void }) {
                 void onSend()
               }
             }}
-            placeholder={t("返信を入力", "Write a reply")}
-            aria-label={t("返信を入力", "Write a reply")}
+            placeholder={t`返信を入力`}
+            aria-label={t`返信を入力`}
           />
           <div className="flex justify-end gap-2">
             <Button
@@ -581,7 +568,7 @@ function InlineReply(props: { item: PanelItem; onHidden: () => void }) {
               onClick={() => setIsOpen(false)}
               disabled={loading}
             >
-              {t("閉じる", "Close")}
+              {t`閉じる`}
             </Button>
             <Button
               size="sm"
@@ -593,7 +580,7 @@ function InlineReply(props: { item: PanelItem; onHidden: () => void }) {
               ) : (
                 <SendIcon className="mr-1 size-4" />
               )}
-              {t("返信する", "Reply")}
+              {t`返信する`}
             </Button>
           </div>
         </div>
@@ -609,9 +596,7 @@ function InlineReply(props: { item: PanelItem; onHidden: () => void }) {
             ) : (
               <ReplyIcon className="size-3.5" />
             )}
-            {hasReplied
-              ? t("返信済み・もう一度返信する", "Replied. Reply again")
-              : t("返信する", "Reply")}
+            {hasReplied ? t`返信済み・もう一度返信する` : t`返信する`}
           </button>
           <button
             type="button"
@@ -620,7 +605,7 @@ function InlineReply(props: { item: PanelItem; onHidden: () => void }) {
             className="flex items-center gap-1 font-medium text-muted-foreground text-xs hover:text-foreground disabled:opacity-50"
           >
             <XIcon className="size-3.5" />
-            {t("一覧から消す", "Remove from list")}
+            {t`一覧から消す`}
           </button>
         </div>
       )}

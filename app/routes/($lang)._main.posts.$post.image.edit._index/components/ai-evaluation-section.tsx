@@ -1,3 +1,4 @@
+import { useLingui } from "@lingui/react/macro"
 import { cn } from "~/lib/utils"
 import { useId } from "react"
 import { Card, CardContent, CardHeader, CardTitle } from "~/components/ui/card"
@@ -30,7 +31,6 @@ import { uploadPublicImage } from "~/utils/upload-public-image"
 import { getBase64FromImageUrl } from "~/utils/get-base64-from-image-url"
 import { toast } from "sonner"
 import { useState, useContext } from "react"
-import { useTranslation } from "~/hooks/use-translation"
 
 type BotPersonalityType = "female" | "male" | "robot" | "sage" | "pictor_chan"
 type BotGradingType = "COMMENT_ONLY" | "SCORE_ONLY" | "COMMENT_AND_SCORE"
@@ -65,7 +65,7 @@ const RequestWorkBotGradingMutation = graphql(
   }`,
 )
 
-export function AiEvaluationSection (props: Props) {
+export function AiEvaluationSection(props: Props) {
   console.log("=== AiEvaluationSection rendered ===")
   console.log("Props:", {
     currentBotGradingPublic: props.currentBotGradingPublic,
@@ -74,7 +74,7 @@ export function AiEvaluationSection (props: Props) {
   })
 
   const authContext = useContext(AuthContext)
-  const t = useTranslation()
+  const { t } = useLingui()
   const [isDialogOpen, setIsDialogOpen] = useState(false)
   const [isRequesting, setIsRequesting] = useState(false)
   const [selectedPersonality, setSelectedPersonality] =
@@ -89,37 +89,37 @@ export function AiEvaluationSection (props: Props) {
   const personalityOptions = [
     {
       value: "female",
-      label: t("女性", "Female"),
+      label: t`女性`,
       icon: "https://assets.aipictors.com/girl-icon_11zon.webp",
     },
     {
       value: "male",
-      label: t("男性", "Male"),
+      label: t`男性`,
       icon: "https://assets.aipictors.com/man-icon_11zon.webp",
     },
     {
       value: "robot",
-      label: t("ロボット", "Robot"),
+      label: t`ロボット`,
       icon: "https://assets.aipictors.com/robot-icon_11zon.webp",
     },
     {
       value: "sage",
-      label: t("賢人", "Sage"),
+      label: t`賢人`,
       icon: "https://assets.aipictors.com/kenjin-icon_11zon.webp",
     },
     {
       value: "pictor_chan",
-      label: t("ぴくたーちゃん", "Pictor-chan"),
+      label: t`ぴくたーちゃん`,
       icon: "https://assets.aipictors.com/pictorchanicon.webp",
     },
   ] as const
 
   const gradingTypeOptions = [
-    { value: "COMMENT_ONLY", label: t("コメントのみ", "Comment Only") },
-    { value: "SCORE_ONLY", label: t("採点のみ", "Score Only") },
+    { value: "COMMENT_ONLY", label: t`コメントのみ` },
+    { value: "SCORE_ONLY", label: t`採点のみ` },
     {
       value: "COMMENT_AND_SCORE",
-      label: t("コメントと採点両方", "Comment and Score"),
+      label: t`コメントと採点両方`,
     },
   ] as const
 

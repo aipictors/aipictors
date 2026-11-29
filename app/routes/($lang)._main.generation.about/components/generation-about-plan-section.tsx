@@ -1,3 +1,4 @@
+import { useLingui } from "@lingui/react/macro"
 import { Link } from "~/lib/app/locale-router"
 import { SparklesIcon } from "lucide-react"
 import { Button } from "~/components/ui/button"
@@ -17,6 +18,7 @@ const plans: PlanKey[] = ["LITE", "STANDARD", "PREMIUM"]
  */
 export function GenerationAboutPlanSection() {
   const t = useTranslation()
+  const { t: tl } = useLingui()
 
   return (
     <section className="relative overflow-hidden rounded-3xl border bg-gradient-to-br from-violet-500/15 via-fuchsia-500/5 to-sky-500/15 px-5 py-8 md:px-10 md:py-10">
@@ -28,13 +30,10 @@ export function GenerationAboutPlanSection() {
             {"Aipictors+"}
           </p>
           <p className="font-extrabold text-2xl md:text-3xl">
-            {t("もっと生成するならプランがおすすめ", "Generate more with a plan")}
+            {tl`もっと生成するならプランがおすすめ`}
           </p>
           <p className="text-muted-foreground text-sm">
-            {t(
-              "1回で4枚、毎日のフリーコインも増えます。広告の非表示・画像から生成・高速生成モードなども使えます。",
-              "4 images per request and more daily coins, plus ad-free browsing, image to image, fast mode and more.",
-            )}
+            {tl`1回で4枚、毎日のフリーコインも増えます。広告の非表示・画像から生成・高速生成モードなども使えます。`}
           </p>
         </div>
         <div className="grid gap-3 md:grid-cols-3">
@@ -46,12 +45,13 @@ export function GenerationAboutPlanSection() {
                 key={plan}
                 className={cn(
                   "relative rounded-2xl border bg-background/80 p-4 backdrop-blur",
-                  isPrimary && "border-2 border-violet-500 dark:border-violet-400",
+                  isPrimary &&
+                    "border-2 border-violet-500 dark:border-violet-400",
                 )}
               >
                 {isPrimary && (
                   <span className="-top-3 absolute right-4 rounded-full bg-gradient-to-r from-violet-600 to-sky-500 px-2.5 py-0.5 font-bold text-[11px] text-white">
-                    {t("おすすめ", "Recommended")}
+                    {tl`おすすめ`}
                   </span>
                 )}
                 <p className="font-bold">{t(spec.name, spec.enName)}</p>
@@ -60,14 +60,11 @@ export function GenerationAboutPlanSection() {
                     {`¥${toMoneyNumberText(spec.price)}`}
                   </span>
                   <span className="text-muted-foreground text-xs">
-                    {t("/月", "/mo")}
+                    {tl`/月`}
                   </span>
                 </p>
                 <p className="mt-2 text-sm">
-                  {t(
-                    `1回${spec.imagesPerRequest}枚・1日${spec.dailyImages}枚まで`,
-                    `${spec.imagesPerRequest} per request, ${spec.dailyImages}/day`,
-                  )}
+                  {tl`1回${spec.imagesPerRequest}枚・1日${spec.dailyImages}枚まで`}
                 </p>
                 <p className="text-muted-foreground text-xs">
                   {t(
@@ -81,7 +78,7 @@ export function GenerationAboutPlanSection() {
         </div>
         <div className="flex flex-col items-center gap-2 sm:flex-row sm:justify-center">
           <Button asChild size="lg" className={cn(planCtaClassName, "sm:w-64")}>
-            <Link to="/plus">{t("プランを見る", "See plans")}</Link>
+            <Link to="/plus">{tl`プランを見る`}</Link>
           </Button>
           <Button
             asChild
@@ -89,9 +86,7 @@ export function GenerationAboutPlanSection() {
             variant="outline"
             className="w-full rounded-xl bg-background/70 sm:w-64"
           >
-            <Link to="/generation">
-              {t("まずは無料で生成", "Try for free")}
-            </Link>
+            <Link to="/generation">{tl`まずは無料で生成`}</Link>
           </Button>
         </div>
       </div>

@@ -1,3 +1,4 @@
+import { useLingui } from "@lingui/react/macro"
 import type {
   HeadersFunction,
   LoaderFunctionArgs,
@@ -29,52 +30,35 @@ export const headers: HeadersFunction = () => ({
  */
 export default function FanWorksPolicyPage() {
   const t = useTranslation()
+  const { t: tl } = useLingui()
 
   return (
     <div className="mx-auto max-w-4xl space-y-8 px-4 py-8">
       <div className="space-y-3">
         <h1 className="font-bold text-3xl tracking-tight">
-          {t(
-            "二次創作と収益化についての運営の考え方",
-            "Fan works and earnings: our position",
-          )}
+          {tl`二次創作と収益化についての運営の考え方`}
         </h1>
         <p className="text-muted-foreground leading-7">
-          {t(
-            "二次創作の投稿や、推し・クリエイター報酬との関係について、運営の立場をまとめています。",
-            "How Aipictors treats fan works, and how they relate to support and Creator Rewards.",
-          )}
+          {tl`二次創作の投稿や、推し・クリエイター報酬との関係について、運営の立場をまとめています。`}
         </p>
       </div>
 
       <Card>
         <CardHeader>
-          <CardTitle>{t("要点", "In short")}</CardTitle>
+          <CardTitle>{tl`要点`}</CardTitle>
         </CardHeader>
         <CardContent className="space-y-2 text-sm leading-7">
           <p>
-            {t(
-              "・二次創作を否定しません。投稿を一律に禁止することもありません。",
-              "- We do not reject fan works, and do not ban them across the board.",
-            )}
+            {tl`・二次創作を否定しません。投稿を一律に禁止することもありません。`}
           </p>
           <p>
-            {t(
-              "・権利者さんと作者さんへの配慮として、作品にお金がひもづかないようにしています。推しは、フリーコイン・プレミアムコインともユーザーへの推しだけです（作品への推しは終了しました）。クリエイター報酬は、ユーザーへの推しのうち購入したプレミアムコインの分が対象です。",
-              "- Out of consideration for rights holders and creators, we keep money from being tied to works. Support, with Free or Premium Coins, goes to users only (support on works has ended). Creator Rewards cover the purchased Premium Coin part of the support users receive.",
-            )}
+            {tl`・権利者さんと作者さんへの配慮として、作品にお金がひもづかないようにしています。推しは、フリーコイン・プレミアムコインともユーザーへの推しだけです（作品への推しは終了しました）。クリエイター報酬は、ユーザーへの推しのうち購入したプレミアムコインの分が対象です。`}
           </p>
           <p>
-            {t(
-              "・二次創作をしてよいかは権利者が決めます。ガイドラインを確認して従うのは投稿者の責任です。",
-              "- Rights holders decide whether fan works are allowed. Checking and following their guidelines is the poster's responsibility.",
-            )}
+            {tl`・二次創作をしてよいかは権利者が決めます。ガイドラインを確認して従うのは投稿者の責任です。`}
           </p>
           <p>
-            {t(
-              "・推しを使うことや、特定の考え方への同調を求めることはありません。苦手なものは設定で表示しないようにできます。",
-              "- You are never expected to use Oshi or to share any view. You can hide what you don't want to see in settings.",
-            )}
+            {tl`・推しを使うことや、特定の考え方への同調を求めることはありません。苦手なものは設定で表示しないようにできます。`}
           </p>
         </CardContent>
       </Card>

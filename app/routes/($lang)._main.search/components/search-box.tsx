@@ -1,3 +1,4 @@
+import { useLingui } from "@lingui/react/macro"
 import { useQuery } from "@apollo/client/index"
 import {
   ArrowUpLeftIcon,
@@ -48,6 +49,7 @@ const SUGGEST_DEBOUNCE_MS = 350
  */
 export function SearchBox(props: Props) {
   const t = useTranslation()
+  const { t: tl } = useLingui()
   const listId = useId()
   const rootRef = useRef<HTMLDivElement>(null)
   const inputRef = useRef<HTMLInputElement>(null)
@@ -167,13 +169,9 @@ export function SearchBox(props: Props) {
             role="combobox"
             aria-expanded={isOpen}
             aria-controls={listId}
-            aria-label={t("検索する言葉", "Search")}
+            aria-label={tl`検索する言葉`}
             placeholder={
-              props.placeholder ??
-              t(
-                "タグ・キーワード・ユーザーを検索",
-                "Search tags, keywords and users",
-              )
+              props.placeholder ?? tl`タグ・キーワード・ユーザーを検索`
             }
             // 16px（iOS Safari がフォーカスで拡大しない大きさ）
             className={cn(
@@ -184,7 +182,7 @@ export function SearchBox(props: Props) {
           {props.value !== "" && (
             <button
               type="button"
-              aria-label={t("入力を消す", "Clear")}
+              aria-label={tl`入力を消す`}
               onClick={() => {
                 props.onValueChange("")
                 setIsOpen(true)
@@ -208,7 +206,7 @@ export function SearchBox(props: Props) {
             }}
             className="h-10 shrink-0 px-2 font-semibold text-[#0170C8] text-sm dark:text-sky-400"
           >
-            {t("キャンセル", "Cancel")}
+            {tl`キャンセル`}
           </button>
         ) : (
           props.trailing
@@ -235,9 +233,7 @@ export function SearchBox(props: Props) {
               {recent.length > 0 && (
                 <section className="pt-2">
                   <div className="flex items-center justify-between pr-2 pl-4">
-                    <h2 className="font-bold text-sm">
-                      {t("最近の検索", "Recent searches")}
-                    </h2>
+                    <h2 className="font-bold text-sm">{tl`最近の検索`}</h2>
                     <button
                       type="button"
                       onClick={() => {
@@ -246,7 +242,7 @@ export function SearchBox(props: Props) {
                       }}
                       className="h-10 px-2 font-semibold text-[#0170C8] text-xs dark:text-sky-400"
                     >
-                      {t("すべて消す", "Clear all")}
+                      {tl`すべて消す`}
                     </button>
                   </div>
                   <ul>
@@ -262,7 +258,7 @@ export function SearchBox(props: Props) {
                         </button>
                         <button
                           type="button"
-                          aria-label={t(`「${item}」を消す`, `Remove ${item}`)}
+                          aria-label={tl`「${item}」を消す`}
                           onClick={() => removeRecent(item)}
                           className="flex size-11 shrink-0 items-center justify-center text-muted-foreground hover:text-foreground"
                         >
@@ -275,9 +271,7 @@ export function SearchBox(props: Props) {
               )}
               {props.popularTags.length > 0 && (
                 <section className="px-4 pt-3 pb-2">
-                  <h2 className="mb-2.5 font-bold text-sm">
-                    {t("人気のタグ", "Popular tags")}
-                  </h2>
+                  <h2 className="mb-2.5 font-bold text-sm">{tl`人気のタグ`}</h2>
                   <div className="flex flex-wrap gap-2">
                     {props.popularTags.slice(0, 16).map((tag) => (
                       <button
@@ -295,10 +289,7 @@ export function SearchBox(props: Props) {
               )}
               {recent.length === 0 && props.popularTags.length === 0 && (
                 <p className="px-4 py-8 text-center text-muted-foreground text-sm">
-                  {t(
-                    "タグやキーワードで作品・ユーザーを探せます",
-                    "Find works and users by tag or keyword",
-                  )}
+                  {tl`タグやキーワードで作品・ユーザーを探せます`}
                 </p>
               )}
             </>
@@ -349,10 +340,7 @@ export function SearchBox(props: Props) {
                     </button>
                     <button
                       type="button"
-                      aria-label={t(
-                        `「${tag.name}」を入力欄に入れる`,
-                        `Use ${tag.name}`,
-                      )}
+                      aria-label={tl`「${tag.name}」を入力欄に入れる`}
                       onClick={() => {
                         props.onValueChange(tag.name)
                         inputRef.current?.focus()

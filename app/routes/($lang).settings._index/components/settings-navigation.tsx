@@ -1,3 +1,4 @@
+import { useLingui } from "@lingui/react/macro"
 import { useQuery } from "@apollo/client/index"
 import { useLocation } from "@remix-run/react"
 import { graphql } from "gql.tada"
@@ -23,7 +24,6 @@ import {
 } from "lucide-react"
 import { useContext } from "react"
 import { AuthContext } from "~/contexts/auth-context"
-import { useTranslation } from "~/hooks/use-translation"
 import { Link } from "~/lib/app/locale-router"
 import { cn } from "~/lib/utils"
 import { findSettingsPageHref } from "~/routes/($lang).settings._index/utils/settings-pages"
@@ -44,142 +44,136 @@ const GROUP_TONES = [
 export function SettingsNavigation() {
   const { data } = useQuery(viewerIsAdvertiserQuery)
   const authContext = useContext(AuthContext)
-  const t = useTranslation()
+  const { t } = useLingui()
   const location = useLocation()
   const activeHref = findSettingsPageHref(location.pathname)
 
   const groups = [
     {
-      title: t("アカウント", "Account"),
+      title: t`アカウント`,
       items: [
         {
           href: "/settings/profile",
           icon: UserIcon,
-          label: t("プロフィール", "Profile"),
+          label: t`プロフィール`,
         },
         {
           href: "/settings/account",
           icon: UserRoundCogIcon,
-          label: t("アカウント設定", "Account Settings"),
+          label: t`アカウント設定`,
         },
         {
           href: "/settings/discord",
           icon: MessagesSquareIcon,
-          label: t("Discord 連携", "Discord"),
+          label: t`Discord 連携`,
         },
       ],
     },
     {
-      title: t("コイン・サポート", "Coins & Support"),
+      title: t`コイン・サポート`,
       items: [
         {
           href: "/settings/points",
           icon: CoinsIcon,
-          label: t("コイン", "Coins"),
+          label: t`コイン`,
         },
         {
           href: "/settings/support-received",
           icon: Gift,
-          label: t("応援コイン受け取り", "Received Support Coins"),
+          label: t`応援コイン受け取り`,
         },
         {
           href: "/settings/creator-rewards",
           icon: BanknoteIcon,
-          label: t(
-            "収益の受け取り（クリエイター報酬）",
-            "Rewards payout (Creator Rewards)",
-          ),
+          label: t`収益の受け取り（クリエイター報酬）`,
         },
         {
           // プランの作成はリクエストの「自分のプラン」に移した（設定から探す人のために入口だけ残す）
           href: "/requests/my-plans",
           icon: ClipboardListIcon,
-          label: t("リクエストとプラン", "Requests & Plans"),
+          label: t`リクエストとプラン`,
         },
         ...(data?.viewer?.isAdvertiser
           ? [
               {
                 href: "/settings/advertisements",
                 icon: Radio,
-                label: t("広告設定", "Advertisement Settings"),
+                label: t`広告設定`,
               },
             ]
           : []),
       ],
     },
     {
-      title: t("表示・通知", "Display & Notifications"),
+      title: t`表示・通知`,
       items: [
         {
           href: "/settings/notification",
           icon: BellIcon,
-          label: t("通知・いいね", "Notifications & Likes"),
+          label: t`通知・いいね`,
         },
         {
           href: "/settings/restriction",
           icon: EyeIcon,
-          label: t("表示コンテンツ", "Display Content"),
+          label: t`表示コンテンツ`,
         },
         {
           // 推しを見たくない人が「応援コイン受け取り」の中から探さなくて済むよう、独立した項目にする
           href: "/settings/oshi-display",
           icon: EyeOffIcon,
-          label: t("推しの表示", "Oshi display"),
+          label: t`推しの表示`,
         },
         {
           href: "/settings/color",
           icon: PaletteIcon,
-          label: t("カラーテーマ", "Color Theme"),
+          label: t`カラーテーマ`,
         },
       ],
     },
     {
-      title: t("フォロー・ミュート", "Follow & Mute"),
+      title: t`フォロー・ミュート`,
       items: [
         {
           href: "/settings/followed/tags",
           icon: TagIcon,
-          label: t("お気に入りタグ", "Followed Tags"),
+          label: t({ message: `お気に入りタグ`, context: "Followed Tags" }),
         },
         {
           href: "/settings/muted/users",
           icon: UserXIcon,
-          label: t("ユーザミュート", "Muted Users"),
+          label: t`ユーザミュート`,
         },
         {
           href: "/settings/blocked/users",
           icon: UserXIcon,
-          label: t("ユーザブロック", "Blocked Users"),
+          label: t`ユーザブロック`,
         },
         {
           href: "/settings/muted/tags",
           icon: BookmarkXIcon,
-          label: t("タグミュート", "Muted Tags"),
+          label: t`タグミュート`,
         },
       ],
     },
     {
-      title: t("つくったもの", "Your Creations"),
+      title: t`つくったもの`,
       items: [
         {
           href: "/settings/sticker",
           icon: StickerIcon,
-          label: t("スタンプ", "Stickers"),
+          label: t({ message: `スタンプ`, context: "Stickers" }),
         },
         {
           href: "/models/library?section=mine",
           icon: BoxesIcon,
-          label: t("自分のモデル", "My Models"),
+          label: t`自分のモデル`,
         },
       ],
     },
   ]
 
   return (
-    <nav
-      aria-label={t("設定", "Settings")}
-      className="w-full space-y-5 md:space-y-4"
-    >
+    <nav aria-label={t`設定`} className="w-full space-y-5 md:space-y-4">
       {authContext.isLoggedIn && (
         <Link
           to="/settings/profile"
@@ -195,10 +189,7 @@ export function SettingsNavigation() {
               {authContext.displayName}
             </span>
             <span className="block truncate text-muted-foreground text-xs">
-              {t(
-                "プロフィール・アイコン枠・ヘッダー枠",
-                "Profile, avatar & header frames",
-              )}
+              {t`プロフィール・アイコン枠・ヘッダー枠`}
             </span>
           </span>
           <ChevronRight className="size-4 shrink-0 text-muted-foreground" />

@@ -1,3 +1,4 @@
+import { useLingui } from "@lingui/react/macro"
 import {
   ArmchairIcon,
   ArrowDownIcon,
@@ -18,7 +19,6 @@ import {
 } from "lucide-react"
 import { lazy, Suspense, useEffect, useState } from "react"
 import { fetchPictorRunLobbyCount } from "~/components/pictor-run/pictor-run-lobby"
-import { useTranslation } from "~/hooks/use-translation"
 import { Link } from "~/lib/app/locale-router"
 import { cn } from "~/lib/utils"
 import { PictorChan3dSection } from "~/routes/($lang)._main.pictor-chan._index/components/pictor-chan-3d-section"
@@ -64,7 +64,7 @@ function Heading(props: {
  * ぴくたーちゃんのページ（紹介・ミニゲーム・3D モデル・生成用の素材）
  */
 export function PictorChanProfile(): React.ReactNode {
-  const t = useTranslation()
+  const { t } = useLingui()
   /** ミニゲームを開いているか（lobby = ロビーから始める） */
   const [game, setGame] = useState<"run" | "lobby" | null>(null)
   const setIsGameOpen = (isOpen: boolean) => setGame(isOpen ? "run" : null)
@@ -98,35 +98,32 @@ export function PictorChanProfile(): React.ReactNode {
   }[] = [
     {
       icon: <VenusIcon aria-hidden="true" className="size-5" />,
-      label: t("性別", "Gender"),
-      value: t("女の子", "Girl"),
+      label: t`性別`,
+      value: t`女の子`,
       tone: "from-pink-400 to-rose-500",
     },
     {
       icon: <SparklesIcon aria-hidden="true" className="size-5" />,
-      label: t("年齢", "Age"),
-      value: t("ひみつ（不明）", "Unknown"),
+      label: t`年齢`,
+      value: t`ひみつ（不明）`,
       tone: "from-violet-400 to-indigo-500",
     },
     {
       icon: <CakeIcon aria-hidden="true" className="size-5" />,
-      label: t("誕生日", "Birthday"),
-      value: t("11月21日", "November 21"),
+      label: t`誕生日`,
+      value: t({ message: `11月21日`, context: "November 21" }),
       tone: "from-amber-400 to-orange-500",
     },
     {
       icon: <UtensilsIcon aria-hidden="true" className="size-5" />,
-      label: t("好きな食べ物", "Favorite food"),
-      value: t("じゃがいも 🥔", "Potatoes 🥔"),
+      label: t`好きな食べ物`,
+      value: t`じゃがいも 🥔`,
       tone: "from-yellow-400 to-amber-500",
     },
     {
       icon: <PaletteIcon aria-hidden="true" className="size-5" />,
-      label: t("趣味", "Hobby"),
-      value: t(
-        "Aipictorsでみんなの作品を見ること",
-        "Browsing everyone's works on Aipictors",
-      ),
+      label: t`趣味`,
+      value: t`Aipictorsでみんなの作品を見ること`,
       tone: "from-sky-400 to-cyan-500",
     },
   ]
@@ -187,10 +184,7 @@ export function PictorChanProfile(): React.ReactNode {
           <div className="fade-in slide-in-from-bottom-6 animate-in space-y-5 text-center duration-700 md:text-left">
             <p className="inline-flex items-center gap-2 rounded-full bg-white/15 px-4 py-1.5 font-bold text-xs backdrop-blur-sm md:text-sm">
               <SparklesIcon aria-hidden="true" className="size-4" />
-              {t(
-                "Aipictors 公式マスコットキャラクター",
-                "Official mascot of Aipictors",
-              )}
+              {t`Aipictors 公式マスコットキャラクター`}
             </p>
             <h1 className="font-black leading-none">
               <span className="pkc-shine block bg-[linear-gradient(90deg,#ffb15e,#ffffff,#7fd8ff,#8ff0c8,#ffb15e)] bg-clip-text text-5xl text-transparent drop-shadow-[0_4px_18px_rgba(0,0,0,0.35)] md:text-7xl">
@@ -201,10 +195,7 @@ export function PictorChanProfile(): React.ReactNode {
               </span>
             </h1>
             <p className="mx-auto max-w-md text-sm text-white/90 leading-relaxed md:mx-0 md:text-base">
-              {t(
-                "オレンジ・ブルー・グリーンの髪がトレードマーク。みんなの作品を見るのが大好きで、今日も Aipictors を楽しそうにめぐっています。",
-                "Known for her orange, blue and green hair. She loves seeing everyone's works and happily wanders around Aipictors every day.",
-              )}
+              {t`オレンジ・ブルー・グリーンの髪がトレードマーク。みんなの作品を見るのが大好きで、今日も Aipictors を楽しそうにめぐっています。`}
             </p>
             <div className="flex flex-wrap items-center justify-center gap-3 md:justify-start">
               <button
@@ -213,7 +204,7 @@ export function PictorChanProfile(): React.ReactNode {
                 className="pkc-ring flex h-12 cursor-pointer items-center gap-2 rounded-full bg-[#ff8a1f] px-7 font-black text-base text-white transition-transform hover:scale-105 active:scale-95"
               >
                 <Gamepad2Icon aria-hidden="true" className="size-5" />
-                {t("ミニゲームであそぶ", "Play the mini game")}
+                {t`ミニゲームであそぶ`}
               </button>
               <button
                 type="button"
@@ -221,10 +212,10 @@ export function PictorChanProfile(): React.ReactNode {
                 className="flex h-12 cursor-pointer items-center gap-2 rounded-full bg-white/15 px-6 font-bold text-sm backdrop-blur-sm transition-colors hover:bg-white/25"
               >
                 <ArmchairIcon aria-hidden="true" className="size-5" />
-                {t("ロビーへ", "Go to the lobby")}
+                {t`ロビーへ`}
                 {crowd !== null && (
                   <span className="rounded-full bg-white/20 px-2 py-0.5 text-xs tabular-nums">
-                    {t(`${crowd.lobby}人`, `${crowd.lobby}`)}
+                    {t`${crowd.lobby}人`}
                   </span>
                 )}
               </button>
@@ -233,14 +224,17 @@ export function PictorChanProfile(): React.ReactNode {
                 className="flex h-12 items-center gap-2 rounded-full bg-white/15 px-6 font-bold text-sm backdrop-blur-sm transition-colors hover:bg-white/25"
               >
                 <SparklesIcon aria-hidden="true" className="size-5" />
-                {t("プロフィールを見る", "See her profile")}
+                {t({
+                  message: `プロフィールを見る`,
+                  context: "See her profile",
+                })}
               </a>
             </div>
             <dl className="flex flex-wrap items-center justify-center gap-x-6 gap-y-2 pt-1 text-xs md:justify-start md:text-sm">
               {[
-                [t("誕生日", "Birthday"), t("11月21日", "Nov 21")],
-                [t("好きなもの", "Loves"), t("じゃがいも", "Potatoes")],
-                [t("ミニゲーム", "Mini game"), t("全15ステージ", "15 stages")],
+                [t`誕生日`, t`11月21日`],
+                [t({ message: `好きなもの`, context: "Loves" }), t`じゃがいも`],
+                [t`ミニゲーム`, t`全15ステージ`],
               ].map(([label, value]) => (
                 <div key={label} className="flex items-baseline gap-2">
                   <dt className="text-white/60">{label}</dt>
@@ -261,7 +255,7 @@ export function PictorChanProfile(): React.ReactNode {
         </div>
         <a
           href="#profile"
-          aria-label={t("下へ", "Scroll down")}
+          aria-label={t`下へ`}
           className="mx-auto mb-4 hidden size-9 animate-bounce items-center justify-center rounded-full bg-white/15 backdrop-blur-sm md:flex"
         >
           <ArrowDownIcon aria-hidden="true" className="size-4" />
@@ -273,7 +267,7 @@ export function PictorChanProfile(): React.ReactNode {
         <PictorChanReveal>
           <Heading
             label="PROFILE"
-            title={t("プロフィール", "Profile")}
+            title={t`プロフィール`}
             icon={<HeartIcon aria-hidden="true" className="size-6" />}
           />
         </PictorChanReveal>
@@ -314,7 +308,7 @@ export function PictorChanProfile(): React.ReactNode {
           <div className="flex flex-col items-center gap-5 p-6 md:flex-row md:p-8">
             <img
               src="https://assets.aipictors.com/6308eaf00a05fd7c3001b709dbe8e39a.webp"
-              alt={t("ぴくたーちゃん", "Pictor-chan")}
+              alt={t`ぴくたーちゃん`}
               width={160}
               height={160}
               loading="lazy"
@@ -323,13 +317,10 @@ export function PictorChanProfile(): React.ReactNode {
             />
             <div>
               <h3 className="font-black text-lg">
-                {t("ぴくたーちゃんについて", "About Pictor-chan")}
+                {t`ぴくたーちゃんについて`}
               </h3>
               <p className="mt-2 text-sm leading-loose md:text-base">
-                {t(
-                  "ぴくたーちゃんは、Aipictorsが開設された2022年11月21日に誕生した公式マスコットキャラクターです。オレンジ、ブルー、グリーンの美しいマルチカラーヘアが特徴的で、いつも学生服を着ています。みんなの素敵な作品を見ることが大好きで、今日も楽しそうにAipictorsを巡回しています。",
-                  "Pictor-chan is the official mascot character who was born on November 21, 2022, when Aipictors was launched. She is known for her beautiful multicolored hair in orange, blue, and green, and always wears a school uniform. She loves looking at everyone's wonderful works and happily browses Aipictors every day.",
-                )}
+                {t`ぴくたーちゃんは、Aipictorsが開設された2022年11月21日に誕生した公式マスコットキャラクターです。オレンジ、ブルー、グリーンの美しいマルチカラーヘアが特徴的で、いつも学生服を着ています。みんなの素敵な作品を見ることが大好きで、今日も楽しそうにAipictorsを巡回しています。`}
               </p>
             </div>
           </div>
@@ -358,28 +349,22 @@ export function PictorChanProfile(): React.ReactNode {
             DISCORD
           </p>
           <h2 className="mt-1 font-black text-2xl">
-            {t("ぴくたーちゃんと話そう", "Chat with Pictor-chan")}
+            {t`ぴくたーちゃんと話そう`}
           </h2>
           <p className="mt-3 text-sm text-white/90 leading-relaxed">
-            {t(
-              "AipictorsのDiscordサーバーにある専用チャンネルで、AIで動いているぴくたーちゃんと直接会話できます。",
-              "Talk directly with AI-powered Pictor-chan in her own channel on the Aipictors Discord server.",
-            )}
+            {t`AipictorsのDiscordサーバーにある専用チャンネルで、AIで動いているぴくたーちゃんと直接会話できます。`}
           </p>
           <ul className="mt-4 flex flex-wrap gap-2 text-xs">
-            {[
-              t("雑談", "Small talk"),
-              t("Aipictorsの質問", "Questions about Aipictors"),
-              t("AI生成のコツ", "AI generation tips"),
-              t("創作の相談", "Creative advice"),
-            ].map((item) => (
-              <li
-                key={item}
-                className="rounded-full bg-white/20 px-3 py-1 font-bold"
-              >
-                {item}
-              </li>
-            ))}
+            {[t`雑談`, t`Aipictorsの質問`, t`AI生成のコツ`, t`創作の相談`].map(
+              (item) => (
+                <li
+                  key={item}
+                  className="rounded-full bg-white/20 px-3 py-1 font-bold"
+                >
+                  {item}
+                </li>
+              ),
+            )}
           </ul>
           <a
             href="https://discord.gg/7jA2MmtvtR"
@@ -388,7 +373,7 @@ export function PictorChanProfile(): React.ReactNode {
             className="relative mt-6 inline-flex h-11 items-center gap-2 rounded-full bg-white px-6 font-black text-[#5865f2] text-sm transition-transform hover:scale-105"
           >
             <ExternalLinkIcon aria-hidden="true" className="size-4" />
-            {t("Discordで話す", "Chat on Discord")}
+            {t`Discordで話す`}
           </a>
         </PictorChanReveal>
 
@@ -409,20 +394,17 @@ export function PictorChanProfile(): React.ReactNode {
             GALLERY
           </p>
           <h2 className="mt-1 font-black text-2xl">
-            {t("みんなが作ったぴくたーちゃん", "Pictor-chan by everyone")}
+            {t`みんなが作ったぴくたーちゃん`}
           </h2>
           <p className="mt-3 max-w-[70%] text-sm text-white/95 leading-relaxed">
-            {t(
-              "Aipictorsにはたくさんのぴくたーちゃんイラストが投稿されています。タグで探してみましょう！",
-              "Many Pictor-chan illustrations are posted on Aipictors. Find them by tag!",
-            )}
+            {t`Aipictorsにはたくさんのぴくたーちゃんイラストが投稿されています。タグで探してみましょう！`}
           </p>
           <Link
             to="/tags/ぴくたーちゃん"
             className="relative mt-6 inline-flex h-11 items-center gap-2 rounded-full bg-white px-6 font-black text-[#e8590c] text-sm transition-transform hover:scale-105"
           >
             <TagIcon aria-hidden="true" className="size-4" />
-            {t("#ぴくたーちゃん の作品を見る", "View #ぴくたーちゃん works")}
+            {t`#ぴくたーちゃん の作品を見る`}
           </Link>
         </PictorChanReveal>
       </section>
@@ -432,10 +414,7 @@ export function PictorChanProfile(): React.ReactNode {
         <PictorChanReveal>
           <Heading
             label="CREATE"
-            title={t(
-              "AIでぴくたーちゃんを描く",
-              "Generate Pictor-chan with AI",
-            )}
+            title={t`AIでぴくたーちゃんを描く`}
             icon={<WandSparklesIcon aria-hidden="true" className="size-6" />}
           />
         </PictorChanReveal>
@@ -447,7 +426,7 @@ export function PictorChanProfile(): React.ReactNode {
                 <span className="size-3 rounded-full bg-amber-400" />
                 <span className="size-3 rounded-full bg-emerald-400" />
                 <span className="ml-2 font-bold text-white/60 text-xs">
-                  {t("生成用プロンプト", "Prompt")}
+                  {t`生成用プロンプト`}
                 </span>
               </div>
               <button
@@ -465,7 +444,7 @@ export function PictorChanProfile(): React.ReactNode {
                 ) : (
                   <CopyIcon aria-hidden="true" className="size-3.5" />
                 )}
-                {isCopied ? t("コピーしました", "Copied") : t("コピー", "Copy")}
+                {isCopied ? t`コピーしました` : t`コピー`}
               </button>
             </div>
             <pre className="whitespace-pre-wrap p-5 font-mono text-[13px] text-sky-100 leading-relaxed">
@@ -481,13 +460,10 @@ export function PictorChanProfile(): React.ReactNode {
                 <DownloadIcon aria-hidden="true" className="size-5" />
               </span>
               <h3 className="mt-4 font-black text-lg">
-                {t("ぴくたーちゃん LoRA", "Pictor-chan LoRA")}
+                {t`ぴくたーちゃん LoRA`}
               </h3>
               <p className="mt-2 text-muted-foreground text-sm leading-relaxed">
-                {t(
-                  "ぴくたーちゃんを生成するためのLoRAモデルをダウンロードできます（Google Drive）。",
-                  "Download the LoRA model for generating Pictor-chan (Google Drive).",
-                )}
+                {t`ぴくたーちゃんを生成するためのLoRAモデルをダウンロードできます（Google Drive）。`}
               </p>
             </div>
             <a
@@ -497,7 +473,7 @@ export function PictorChanProfile(): React.ReactNode {
               className="mt-5 inline-flex h-11 items-center justify-center gap-2 rounded-full bg-foreground px-6 font-black text-background text-sm transition-opacity hover:opacity-85"
             >
               <ExternalLinkIcon aria-hidden="true" className="size-4" />
-              {t("ダウンロード", "Download")}
+              {t`ダウンロード`}
             </a>
           </PictorChanReveal>
         </div>
@@ -515,22 +491,13 @@ export function PictorChanProfile(): React.ReactNode {
         <PictorChanReveal className="rounded-3xl border border-amber-300/60 bg-amber-50 p-6 md:p-8 dark:border-amber-500/30 dark:bg-amber-950/40">
           <h2 className="flex items-center gap-2 font-black text-lg">
             <HeartIcon aria-hidden="true" className="size-5 text-rose-500" />
-            {t("使用上の注意", "Usage guidelines")}
+            {t`使用上の注意`}
           </h2>
           <ul className="mt-4 space-y-3 text-sm leading-relaxed">
             {[
-              t(
-                "ぴくたーちゃんは個人利用・商用利用ともに自由にご利用いただけます",
-                "Pictor-chan can be used freely for both personal and commercial purposes",
-              ),
-              t(
-                "ただし、不適切な内容や他者を傷つける表現での使用はご遠慮ください",
-                "However, please refrain from using her for inappropriate content or expressions that may harm others",
-              ),
-              t(
-                "ぴくたーちゃんを使用した作品をAipictorsに投稿する際は、「pictor-chan」「ぴくたーちゃん」タグなどを付けることを推奨いたします",
-                "When posting works featuring Pictor-chan on Aipictors, we recommend adding tags such as 'pictor-chan' and 'ぴくたーちゃん'",
-              ),
+              t`ぴくたーちゃんは個人利用・商用利用ともに自由にご利用いただけます`,
+              t`ただし、不適切な内容や他者を傷つける表現での使用はご遠慮ください`,
+              t`ぴくたーちゃんを使用した作品をAipictorsに投稿する際は、「pictor-chan」「ぴくたーちゃん」タグなどを付けることを推奨いたします`,
             ].map((item) => (
               <li key={item} className="flex gap-3">
                 <CheckIcon
@@ -543,25 +510,16 @@ export function PictorChanProfile(): React.ReactNode {
           </ul>
           <p className="mt-4 text-sm">
             <Link to="/pictor-chan/license" className="font-bold underline">
-              {t(
-                "3Dモデルの利用条件（ぴくたーちゃんライセンス）",
-                "Terms for the 3D model (Pictor-chan License)",
-              )}
+              {t`3Dモデルの利用条件（ぴくたーちゃんライセンス）`}
             </Link>
           </p>
         </PictorChanReveal>
         <PictorChanReveal className="mt-12 text-center">
           <p className="pkc-shine inline-block bg-[linear-gradient(90deg,#ff8a1f,#2d6cdf,#19b5a8,#ff8a1f)] bg-clip-text font-black text-transparent text-xl md:text-2xl">
-            {t(
-              "みんなで作る、みんなのぴくたーちゃん",
-              "Pictor-chan, created by everyone, for everyone",
-            )}
+            {t`みんなで作る、みんなのぴくたーちゃん`}
           </p>
           <p className="mt-2 text-muted-foreground text-sm">
-            {t(
-              "ぴくたーちゃんと一緒に、素敵な創作活動を楽しみましょう！",
-              "Let's enjoy creating together with Pictor-chan!",
-            )}
+            {t`ぴくたーちゃんと一緒に、素敵な創作活動を楽しみましょう！`}
           </p>
         </PictorChanReveal>
       </section>

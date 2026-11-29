@@ -1,3 +1,4 @@
+import { useLingui } from "@lingui/react/macro"
 import { useQuery } from "@apollo/client/index"
 import { useSearchParams } from "@remix-run/react"
 import { Link } from "~/lib/app/locale-router"
@@ -105,6 +106,7 @@ const callStatusApi = async (body?: Record<string, unknown>) => {
  */
 export function DiscordLinkPage() {
   const t = useTranslation()
+  const { t: tl } = useLingui()
   const authContext = useContext(AuthContext)
   const [searchParams, setSearchParams] = useSearchParams()
   const [status, setStatus] = useState<DiscordStatus | null>(null)
@@ -168,47 +170,27 @@ export function DiscordLinkPage() {
     if (result === "linked") {
       toast.success(
         bonus > 0
-          ? t(
-              `連携しました！フリーコイン ${bonus} 枚をプレゼントしました`,
-              `Linked! You received ${bonus} free coins`,
-            )
-          : t("連携しました！", "Linked!"),
+          ? tl`連携しました！フリーコイン ${bonus} 枚をプレゼントしました`
+          : tl`連携しました！`,
       )
     } else if (result === "discord_taken") {
       toast.error(
-        t(
-          "この Discord アカウントは別の Aipictors アカウントと連携済みです",
-          "This Discord account is already linked to another Aipictors account",
-        ),
+        tl`この Discord アカウントは別の Aipictors アカウントと連携済みです`,
       )
     } else if (result === "user_taken") {
       toast.error(
-        t(
-          "別の Discord アカウントと連携済みです。解除してからやり直してください",
-          "Already linked to another Discord account. Unlink it first",
-        ),
+        tl`別の Discord アカウントと連携済みです。解除してからやり直してください`,
       )
     } else if (result === "wrong_user") {
       toast.error(
-        t(
-          "連携を始めたときと別の Aipictors アカウントでログインしています。同じアカウントでやり直してください",
-          "You're logged in to a different Aipictors account than the one that started linking. Please try again",
-        ),
+        tl`連携を始めたときと別の Aipictors アカウントでログインしています。同じアカウントでやり直してください`,
       )
     } else if (result === "expired") {
       toast.error(
-        t(
-          "時間が経ったため連携できませんでした。もう一度お試しください",
-          "The link request expired. Please try again",
-        ),
+        tl`時間が経ったため連携できませんでした。もう一度お試しください`,
       )
     } else if (result === "error") {
-      toast.error(
-        t(
-          "連携できませんでした。もう一度お試しください",
-          "Could not link. Please try again",
-        ),
-      )
+      toast.error(tl`連携できませんでした。もう一度お試しください`)
     }
 
     setSearchParams({}, { replace: true, preventScrollReset: true })
@@ -230,11 +212,9 @@ export function DiscordLinkPage() {
   if (hasLoadError) {
     return (
       <div className="flex items-center justify-between gap-3 rounded-xl border p-4 text-sm">
-        <span className="text-destructive">
-          {t("読み込めませんでした", "Could not load")}
-        </span>
+        <span className="text-destructive">{tl`読み込めませんでした`}</span>
         <Button variant="outline" size="sm" onClick={() => void load()}>
-          {t("再読み込み", "Retry")}
+          {tl`再読み込み`}
         </Button>
       </div>
     )
@@ -244,7 +224,7 @@ export function DiscordLinkPage() {
     return (
       <div className="flex flex-col items-center gap-3 rounded-xl border py-16 text-center">
         <Loader2Icon className="size-8 animate-spin text-[#5865f2]" />
-        <p className="font-medium">{t("連携しています…", "Linking…")}</p>
+        <p className="font-medium">{tl`連携しています…`}</p>
       </div>
     )
   }
@@ -291,7 +271,7 @@ function DiscordUnlinkedView(props: {
   level: number
   bonusCoins: number
 }) {
-  const t = useTranslation()
+  const { t } = useLingui()
   const [authorizeUrl, setAuthorizeUrl] = useState<string | null>(null)
   const [hasPrepareError, setHasPrepareError] = useState(false)
 
@@ -331,55 +311,34 @@ function DiscordUnlinkedView(props: {
   const benefits = [
     {
       icon: BadgeCheckIcon,
-      title: t("名前の横にバッジ", "A badge next to your name"),
-      body: t(
-        "レベルのバッジか、好きな実績のバッジがサーバーの名前の横に付きます",
-        "Your level badge or a favorite achievement appears next to your name in the server",
-      ),
+      title: t`名前の横にバッジ`,
+      body: t`レベルのバッジか、好きな実績のバッジがサーバーの名前の横に付きます`,
     },
     {
       icon: SparklesIcon,
-      title: t("レベルを自動で反映", "Level updates automatically"),
-      body: t(
-        "レベルが上がると、バッジと名前の色が自動で変わります",
-        "When you level up, your badge and name color update on their own",
-      ),
+      title: t`レベルを自動で反映`,
+      body: t`レベルが上がると、バッジと名前の色が自動で変わります`,
     },
     {
       icon: CoinsIcon,
       title:
         props.bonusCoins > 0
-          ? t(
-              `フリーコイン ${props.bonusCoins} 枚`,
-              `${props.bonusCoins} free coins`,
-            )
-          : t("連携ボーナス", "Link bonus"),
+          ? t`フリーコイン ${props.bonusCoins} 枚`
+          : t`連携ボーナス`,
       body:
         props.bonusCoins > 0
-          ? t(
-              "はじめて連携したときに 1 回だけもらえます（7 日間有効）",
-              "A one-time gift for your first link (valid for 7 days)",
-            )
-          : t(
-              "連携ボーナスは受け取り済みです",
-              "You have already received the link bonus",
-            ),
+          ? t`はじめて連携したときに 1 回だけもらえます（7 日間有効）`
+          : t`連携ボーナスは受け取り済みです`,
     },
     {
       icon: PartyPopperIcon,
-      title: t("達成をお祝い（希望者）", "Celebrate unlocks (optional)"),
-      body: t(
-        "ゴールド以上の実績を達成すると、サーバーでお祝いの投稿ができます",
-        "Share Gold or higher achievements with the server",
-      ),
+      title: t`達成をお祝い（希望者）`,
+      body: t`ゴールド以上の実績を達成すると、サーバーでお祝いの投稿ができます`,
     },
     {
       icon: BellRingIcon,
-      title: t("失効前のお知らせ（希望者）", "Expiry reminders (optional)"),
-      body: t(
-        "コインが失効する前に Discord の DM でお知らせします",
-        "Get a Discord DM before your coins expire",
-      ),
+      title: t`失効前のお知らせ（希望者）`,
+      body: t`コインが失効する前に Discord の DM でお知らせします`,
     },
   ]
 
@@ -387,26 +346,23 @@ function DiscordUnlinkedView(props: {
     <div className="space-y-4">
       <section className="overflow-hidden rounded-2xl bg-gradient-to-br from-[#5865f2] to-[#3c45a5] p-5 text-white md:p-7">
         <h2 className="font-bold text-2xl leading-tight md:text-3xl">
-          {t("Discord の名前に、", "Wear your achievements")}
+          {t`Discord の名前に、`}
           <br />
-          {t("あなたの実績を。", "on Discord.")}
+          {t`あなたの実績を。`}
         </h2>
         <p className="mt-2 text-sm text-white/85 leading-6">
-          {t(
-            "連携するだけで、レベルや実績のバッジが Aipictors の Discord サーバーで自動で表示されます。",
-            "Link once, and your level and achievement badges show up automatically in the Aipictors Discord server.",
-          )}
+          {t`連携するだけで、レベルや実績のバッジが Aipictors の Discord サーバーで自動で表示されます。`}
         </p>
 
         <DiscordNamePreview
           className="mt-4"
-          name={props.name || t("あなた", "You")}
+          name={props.name || t`あなた`}
           iconUrl={props.iconUrl}
           badgeUrl={toLevelBadgeUrl(props.level)}
           color={toDiscordTierColor(toLevelTier(props.level))}
         />
         <p className="mt-1.5 text-white/70 text-xs">
-          {t("実際の見え方の例です", "A preview of how it looks")}
+          {t`実際の見え方の例です`}
         </p>
 
         {hasPrepareError ? (
@@ -414,7 +370,7 @@ function DiscordUnlinkedView(props: {
             onClick={() => void prepare()}
             className="mt-4 h-12 w-full gap-2 bg-white font-bold text-[#404eed] text-base hover:bg-white/90 sm:w-auto sm:px-8"
           >
-            {t("もう一度試す", "Try again")}
+            {t`もう一度試す`}
           </Button>
         ) : authorizeUrl === null ? (
           <Button
@@ -422,7 +378,7 @@ function DiscordUnlinkedView(props: {
             className="mt-4 h-12 w-full gap-2 bg-white font-bold text-[#404eed] text-base hover:bg-white/90 sm:w-auto sm:px-8"
           >
             <Loader2Icon className="size-5 animate-spin" />
-            {t("Discord と連携する", "Link with Discord")}
+            {t`Discord と連携する`}
           </Button>
         ) : (
           <Button
@@ -431,22 +387,17 @@ function DiscordUnlinkedView(props: {
           >
             <a href={authorizeUrl}>
               <DiscordIcon className="size-5" />
-              {t("Discord と連携する", "Link with Discord")}
+              {t`Discord と連携する`}
             </a>
           </Button>
         )}
         <p className="mt-2 text-white/80 text-xs">
-          {t(
-            "Discord アプリが入っていればアプリで開きます。いつでも解除でき、解除すると表示も元に戻ります",
-            "Opens in the Discord app if you have it. Unlink anytime and everything goes back to how it was",
-          )}
+          {t`Discord アプリが入っていればアプリで開きます。いつでも解除でき、解除すると表示も元に戻ります`}
         </p>
       </section>
 
       <section>
-        <h3 className="mb-2 font-bold">
-          {t("連携するとできること", "What you get")}
-        </h3>
+        <h3 className="mb-2 font-bold">{t`連携するとできること`}</h3>
         <ul className="grid gap-2 sm:grid-cols-2">
           {benefits.map((benefit) => (
             <li
@@ -469,16 +420,10 @@ function DiscordUnlinkedView(props: {
         <ShieldCheckIcon className="mt-0.5 size-5 shrink-0 text-muted-foreground" />
         <div className="min-w-0 text-muted-foreground text-xs leading-5">
           <p>
-            {t(
-              "受け取るのは Discord の ID・名前・アイコンだけです。メッセージや参加サーバーは見ません。",
-              "We only receive your Discord ID, name and icon. We can't see your messages or servers.",
-            )}
+            {t`受け取るのは Discord の ID・名前・アイコンだけです。メッセージや参加サーバーは見ません。`}
           </p>
           <p>
-            {t(
-              "ニックネームは変更しません。バッジは Aipictors のサーバーの中で表示されます。",
-              "Your nickname stays as it is. Badges appear inside the Aipictors server.",
-            )}
+            {t`ニックネームは変更しません。バッジは Aipictors のサーバーの中で表示されます。`}
           </p>
         </div>
       </section>
@@ -506,6 +451,7 @@ function DiscordLinkedView(props: {
   onChange: (status: DiscordStatus) => void
 }) {
   const t = useTranslation()
+  const { t: tl } = useLingui()
   const [draft, setDraft] = useState<SettingsPatch>({})
   const [isSyncing, setIsSyncing] = useState(false)
   const [isUnlinking, setIsUnlinking] = useState(false)
@@ -514,8 +460,7 @@ function DiscordLinkedView(props: {
   const link = { ...props.link, ...draft }
   const selected =
     props.achievements.find((item) => item.key === link.highlightKey) ?? null
-  const discordName =
-    props.link.globalName ?? props.link.username ?? props.name
+  const discordName = props.link.globalName ?? props.link.username ?? props.name
 
   const save = async (patch: SettingsPatch) => {
     setDraft((current) => ({ ...current, ...patch }))
@@ -532,10 +477,10 @@ function DiscordLinkedView(props: {
         }
         return next
       })
-      toast.success(t("Discord に反映しました", "Updated on Discord"))
+      toast.success(tl`Discord に反映しました`)
     } catch {
       setDraft({})
-      toast.error(t("保存できませんでした", "Could not save"))
+      toast.error(tl`保存できませんでした`)
     }
   }
 
@@ -543,9 +488,9 @@ function DiscordLinkedView(props: {
     try {
       setIsSyncing(true)
       props.onChange((await callStatusApi({ intent: "sync" })) as DiscordStatus)
-      toast.success(t("Discord に反映しました", "Updated on Discord"))
+      toast.success(tl`Discord に反映しました`)
     } catch {
-      toast.error(t("反映できませんでした", "Could not update"))
+      toast.error(tl`反映できませんでした`)
     } finally {
       setIsSyncing(false)
     }
@@ -556,9 +501,9 @@ function DiscordLinkedView(props: {
       setIsUnlinking(true)
       await callStatusApi({ intent: "unlink" })
       props.onChange((await callStatusApi()) as DiscordStatus)
-      toast.success(t("連携を解除しました", "Unlinked"))
+      toast.success(tl`連携を解除しました`)
     } catch {
-      toast.error(t("解除できませんでした", "Could not unlink"))
+      toast.error(tl`解除できませんでした`)
     } finally {
       setIsUnlinking(false)
     }
@@ -567,20 +512,14 @@ function DiscordLinkedView(props: {
   const switches = [
     {
       id: "celebrate" as const,
-      title: t("達成をサーバーでお祝いする", "Celebrate unlocks in the server"),
-      body: t(
-        "ゴールド以上の実績を達成すると、お祝いのチャンネルに投稿します",
-        "Posts to the celebration channel when you unlock Gold or higher",
-      ),
+      title: tl`達成をサーバーでお祝いする`,
+      body: tl`ゴールド以上の実績を達成すると、お祝いのチャンネルに投稿します`,
       value: link.celebrate,
     },
     {
       id: "expiryDm" as const,
-      title: t("コインの失効前に DM で知らせる", "DM me before coins expire"),
-      body: t(
-        "48 時間以内に失効するコインがあるとき、1 日 1 回まで。その日限りの毎日のコインは対象外です",
-        "At most once a day, when coins expire within 48 hours. Same-day daily coins aren't included",
-      ),
+      title: tl`コインの失効前に DM で知らせる`,
+      body: tl`48 時間以内に失効するコインがあるとき、1 日 1 回まで。その日限りの毎日のコインは対象外です`,
       value: link.expiryDm,
     },
   ]
@@ -603,7 +542,7 @@ function DiscordLinkedView(props: {
           <p className="truncate font-semibold">{discordName}</p>
           <p className="flex items-center gap-1 text-emerald-600 text-xs dark:text-emerald-400">
             <CheckIcon className="size-3.5" />
-            {t("連携中", "Linked")}
+            {tl`連携中`}
             {props.link.username && (
               <span className="truncate text-muted-foreground">
                 ・@{props.link.username}
@@ -616,9 +555,11 @@ function DiscordLinkedView(props: {
           size="icon"
           onClick={() => void syncNow()}
           disabled={isSyncing}
-          aria-label={t("今すぐ反映", "Update now")}
+          aria-label={tl`今すぐ反映`}
         >
-          <RefreshCwIcon className={cn("size-4", isSyncing && "animate-spin")} />
+          <RefreshCwIcon
+            className={cn("size-4", isSyncing && "animate-spin")}
+          />
         </Button>
       </section>
 
@@ -626,22 +567,23 @@ function DiscordLinkedView(props: {
         <section className="flex flex-col gap-3 rounded-xl border border-[#5865f2]/50 bg-[#5865f2]/10 p-4 sm:flex-row sm:items-center">
           <div className="min-w-0 flex-1">
             <p className="font-semibold text-sm">
-              {t(
-                "あと少し！Aipictors の Discord サーバーに参加してください",
-                "Almost there! Join the Aipictors Discord server",
-              )}
+              {tl`あと少し！Aipictors の Discord サーバーに参加してください`}
             </p>
             <p className="mt-0.5 text-muted-foreground text-xs leading-5">
-              {t(
-                "名前の横の表示はサーバーの中で付きます。参加すると自動で反映されます。",
-                "Badges appear inside the server and are applied automatically when you join.",
-              )}
+              {tl`名前の横の表示はサーバーの中で付きます。参加すると自動で反映されます。`}
             </p>
           </div>
-          <Button asChild className="shrink-0 gap-2 bg-[#5865f2] text-white hover:bg-[#4752c4]">
-            <a href={DISCORD_INVITE_URL} target="_blank" rel="noopener noreferrer">
+          <Button
+            asChild
+            className="shrink-0 gap-2 bg-[#5865f2] text-white hover:bg-[#4752c4]"
+          >
+            <a
+              href={DISCORD_INVITE_URL}
+              target="_blank"
+              rel="noopener noreferrer"
+            >
               <ExternalLinkIcon className="size-4" />
-              {t("サーバーに参加", "Join server")}
+              {tl`サーバーに参加`}
             </a>
           </Button>
         </section>
@@ -649,35 +591,24 @@ function DiscordLinkedView(props: {
 
       {!props.link.isAchievementVisible && (
         <Notice>
-          {t(
-            "実績を他の人に見せない設定になっているため、バッジとレベルは表示していません。",
-            "Badges and level are hidden because your achievements are set to private.",
-          )}{" "}
+          {tl`実績を他の人に見せない設定になっているため、バッジとレベルは表示していません。`}{" "}
           <Link to="/achievements" className="underline underline-offset-2">
-            {t("設定を見る", "Open settings")}
+            {tl`設定を見る`}
           </Link>
         </Notice>
       )}
 
       {props.link.syncError && (
         <Notice>
-          {t(
-            "Discord への反映でエラーが起きました。少し待ってから右上のボタンで試してください。",
-            "Could not update Discord. Please wait a moment and use the button above to try again.",
-          )}
+          {tl`Discord への反映でエラーが起きました。少し待ってから右上のボタンで試してください。`}
         </Notice>
       )}
 
       <section className="space-y-3 rounded-xl border p-4">
         <div>
-          <h2 className="font-bold">
-            {t("名前の横に出すバッジ", "Badge next to your name")}
-          </h2>
+          <h2 className="font-bold">{tl`名前の横に出すバッジ`}</h2>
           <p className="mt-0.5 text-muted-foreground text-xs">
-            {t(
-              "選ぶとすぐ Discord に反映されます",
-              "Your choice applies to Discord right away",
-            )}
+            {tl`選ぶとすぐ Discord に反映されます`}
           </p>
         </div>
 
@@ -698,8 +629,8 @@ function DiscordLinkedView(props: {
           <li>
             <BadgeOption
               isSelected={selected === null}
-              label={t(`レベル ${props.level}`, `Level ${props.level}`)}
-              sublabel={t("自動", "Auto")}
+              label={tl`レベル ${props.level}`}
+              sublabel={tl`自動`}
               onSelect={() => void save({ highlightKey: null })}
             >
               <img
@@ -741,17 +672,17 @@ function DiscordLinkedView(props: {
               setVisibleCount((value) => value + VISIBLE_ACHIEVEMENTS_STEP)
             }
           >
-            {t(
-              `もっと見る（あと ${props.achievements.length - visibleCount} 個）`,
-              `Show more (${props.achievements.length - visibleCount} left)`,
-            )}
+            {tl`もっと見る（あと ${props.achievements.length - visibleCount} 個）`}
           </Button>
         )}
       </section>
 
       <section className="divide-y rounded-xl border">
         {switches.map((item) => (
-          <div key={item.id} className="flex items-center justify-between gap-4 p-4">
+          <div
+            key={item.id}
+            className="flex items-center justify-between gap-4 p-4"
+          >
             <label htmlFor={`discord-${item.id}`} className="min-w-0">
               <span className="block font-medium text-sm">{item.title}</span>
               <span className="mt-0.5 block text-muted-foreground text-xs leading-5">
@@ -770,26 +701,25 @@ function DiscordLinkedView(props: {
       <div className="flex justify-end">
         <AlertDialog>
           <AlertDialogTrigger asChild>
-            <Button variant="ghost" className="text-muted-foreground" disabled={isUnlinking}>
-              {t("連携を解除する", "Unlink Discord")}
+            <Button
+              variant="ghost"
+              className="text-muted-foreground"
+              disabled={isUnlinking}
+            >
+              {tl`連携を解除する`}
             </Button>
           </AlertDialogTrigger>
           <AlertDialogContent>
             <AlertDialogHeader>
-              <AlertDialogTitle>
-                {t("連携を解除しますか？", "Unlink Discord?")}
-              </AlertDialogTitle>
+              <AlertDialogTitle>{tl`連携を解除しますか？`}</AlertDialogTitle>
               <AlertDialogDescription>
-                {t(
-                  "サーバーのバッジを外します。また連携できますが、連携ボーナスは 1 回だけです。",
-                  "Your badges will be removed. You can link again, but the bonus is one-time only.",
-                )}
+                {tl`サーバーのバッジを外します。また連携できますが、連携ボーナスは 1 回だけです。`}
               </AlertDialogDescription>
             </AlertDialogHeader>
             <AlertDialogFooter>
-              <AlertDialogCancel>{t("やめる", "Cancel")}</AlertDialogCancel>
+              <AlertDialogCancel>{tl`やめる`}</AlertDialogCancel>
               <AlertDialogAction onClick={() => void unlink()}>
-                {t("解除する", "Unlink")}
+                {tl({ message: `解除する`, context: "Unlink" })}
               </AlertDialogAction>
             </AlertDialogFooter>
           </AlertDialogContent>

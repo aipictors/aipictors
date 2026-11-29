@@ -1,10 +1,10 @@
+import { useLingui } from "@lingui/react/macro"
 import { useMutation, useQuery } from "@apollo/client/index"
 import { graphql } from "gql.tada"
 import { useContext, useId } from "react"
 import { toast } from "sonner"
 import { Switch } from "~/components/ui/switch"
 import { AuthContext } from "~/contexts/auth-context"
-import { useTranslation } from "~/hooks/use-translation"
 import {
   SettingsSection,
   SettingsSwitchRow,
@@ -17,7 +17,7 @@ import {
  */
 export function usePremiumCoinGenerationSetting() {
   const authContext = useContext(AuthContext)
-  const t = useTranslation()
+  const { t } = useLingui()
 
   const { data } = useQuery(premiumCoinGenerationSettingQuery, {
     skip: authContext.isLoading || authContext.isNotLoggedIn,
@@ -33,9 +33,9 @@ export function usePremiumCoinGenerationSetting() {
       await updateUserSetting({
         variables: { input: { isDisablePremiumCoinGeneration: checked } },
       })
-      toast(t("保存しました", "Settings saved"))
+      toast(t`保存しました`)
     } catch {
-      toast(t("保存できませんでした", "Could not save"))
+      toast(t`保存できませんでした`)
     }
   }
 
@@ -51,21 +51,15 @@ export function usePremiumCoinGenerationSetting() {
  * スイッチの行（設定画面と生成画面のコインのシートで使う）
  */
 export function PremiumCoinGenerationSwitchRow() {
-  const t = useTranslation()
+  const { t } = useLingui()
   const switchId = useId()
   const setting = usePremiumCoinGenerationSetting()
 
   return (
     <SettingsSwitchRow
       htmlFor={switchId}
-      title={t(
-        "生成にプレミアムコインを使わない",
-        "Do not use premium coins for generation",
-      )}
-      description={t(
-        "オンにすると、画像生成はフリーコインだけで行います。フリーコインが足りないときは生成できません。推し・アイコン枠などには影響しません。",
-        "When on, image generation uses only free coins. You cannot generate when free coins run out. Support, avatar frames and others are not affected.",
-      )}
+      title={t`生成にプレミアムコインを使わない`}
+      description={t`オンにすると、画像生成はフリーコインだけで行います。フリーコインが足りないときは生成できません。推し・アイコン枠などには影響しません。`}
     >
       <Switch
         checked={setting.isDisabled}
@@ -79,7 +73,7 @@ export function PremiumCoinGenerationSwitchRow() {
 
 export function PremiumCoinGenerationSetting() {
   const authContext = useContext(AuthContext)
-  const t = useTranslation()
+  const { t } = useLingui()
 
   if (authContext.isNotLoggedIn) {
     return null
@@ -87,11 +81,8 @@ export function PremiumCoinGenerationSetting() {
 
   return (
     <SettingsSection
-      title={t("生成に使うコイン", "Coins used for generation")}
-      description={t(
-        "通常はフリーコインから先に使い、足りない分はプレミアムコインを使います。",
-        "Free coins are used first, and premium coins cover the rest.",
-      )}
+      title={t`生成に使うコイン`}
+      description={t`通常はフリーコインから先に使い、足りない分はプレミアムコインを使います。`}
     >
       <PremiumCoinGenerationSwitchRow />
     </SettingsSection>

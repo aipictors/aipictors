@@ -1,3 +1,4 @@
+import { useLingui } from "@lingui/react/macro"
 import text from "~/assets/flutter/terms.md?raw"
 import enText from "~/assets/flutter/terms-en.md?raw"
 import { AppMarkdown } from "~/components/app/app-markdown"
@@ -9,12 +10,15 @@ import { config, META } from "~/config"
 /**
  * 利用規約
  */
-export default function Route () {
+export default function Route() {
   const t = useTranslation()
+  const { t: tl } = useLingui()
 
   return (
     <div className="container-shadcn-ui space-y-8 px-8 py-8">
-      <h1 className="font-bold text-2xl">{t("利用規約", "Terns")}</h1>
+      <h1 className="font-bold text-2xl">
+        {tl({ message: `利用規約`, context: "Terns" })}
+      </h1>
       <AppMarkdown isDemotedHeading>{t(text, enText)}</AppMarkdown>
     </div>
   )

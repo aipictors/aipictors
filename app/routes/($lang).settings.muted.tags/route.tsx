@@ -1,10 +1,10 @@
+import { useLingui } from "@lingui/react/macro"
 import type {
   HeadersFunction,
   LoaderFunctionArgs,
   MetaFunction,
 } from "@remix-run/cloudflare"
 import { config, META } from "~/config"
-import { useTranslation } from "~/hooks/use-translation"
 import { MutedTagList } from "~/routes/($lang).settings.muted.tags/components/muted-tag-list"
 import { SettingsHeader } from "~/routes/($lang).settings/components/settings-header"
 import { createMeta } from "~/utils/create-meta"
@@ -27,13 +27,13 @@ export const headers: HeadersFunction = () => ({
   "Cache-Control": config.cacheControl.oneHour,
 })
 
-export default function SettingMutedTags () {
-  const t = useTranslation()
+export default function SettingMutedTags() {
+  const { t } = useLingui()
 
   return (
     <div className="w-full space-y-4">
       <div className="block md:hidden">
-        <SettingsHeader title={t("ミュートしているタグ", "Muted tags")} />
+        <SettingsHeader title={t`ミュートしているタグ`} />
       </div>
       <MutedTagList />
     </div>

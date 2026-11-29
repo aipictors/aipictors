@@ -1,3 +1,4 @@
+import { useLingui } from "@lingui/react/macro"
 import { type FragmentOf, graphql, readFragment } from "gql.tada"
 import {
   CheckIcon,
@@ -57,6 +58,7 @@ type Props = {
 export function UserProfileNameIcon(props: Props) {
   const user = readFragment(UserProfileIconFragment, props.user)
   const t = useTranslation()
+  const { t: tl } = useLingui()
   const authContext = useContext(AuthContext)
   const hasViewerSession = hasViewerRequestSession()
 
@@ -104,7 +106,7 @@ export function UserProfileNameIcon(props: Props) {
       ? {
           key: "mail",
           url: `mailto:${user.mailAddress}`,
-          label: t("メール", "Mail"),
+          label: tl`メール`,
         }
       : null,
   ].filter(
@@ -128,14 +130,17 @@ export function UserProfileNameIcon(props: Props) {
   }
 
   const stats = [
-    { label: t("作品", "Works"), value: user.worksCount },
+    { label: tl`作品`, value: user.worksCount },
     {
-      label: t("フォロワー", "Followers"),
+      label: tl`フォロワー`,
       value: Math.max(0, user.followersCount + followersCountDelta),
     },
-    { label: t("いいね", "Likes"), value: user.receivedLikesCount },
-    { label: t("閲覧", "Views"), value: user.receivedViewsCount },
-    { label: t("入賞", "Awards"), value: user.awardsCount },
+    {
+      label: tl({ message: `いいね`, context: "Likes" }),
+      value: user.receivedLikesCount,
+    },
+    { label: tl`閲覧`, value: user.receivedViewsCount },
+    { label: tl`入賞`, value: user.awardsCount },
   ]
 
   const startedAtText = new Date(user.createdAt * 1000).toLocaleDateString(
@@ -160,7 +165,7 @@ export function UserProfileNameIcon(props: Props) {
         <div className="order-2 min-w-0 md:order-3 md:col-span-2">
           <div className="flex flex-wrap items-center gap-x-2 gap-y-1">
             <h1 className="break-words font-bold text-2xl leading-tight tracking-tight md:text-3xl">
-              {user.name.length > 0 ? user.name : t("名無し", "No name")}
+              {user.name.length > 0 ? user.name : tl`名無し`}
             </h1>
             <OfficialBadge
               isOfficial={user.isOfficial}
@@ -177,7 +182,7 @@ export function UserProfileNameIcon(props: Props) {
                   <button
                     type="button"
                     className="group inline-flex items-center gap-1 rounded-full py-0.5 pr-1.5 hover:text-foreground"
-                    aria-label={t("ユーザー ID を変更", "Change user ID")}
+                    aria-label={tl`ユーザー ID を変更`}
                   >
                     <span>@{user.login}</span>
                     <PencilIcon className="size-3.5 opacity-60 group-hover:opacity-100" />
@@ -189,7 +194,7 @@ export function UserProfileNameIcon(props: Props) {
             )}
             {!isMyPage && user.isFollower && (
               <span className="rounded-full bg-muted px-2 py-0.5 text-xs">
-                {t("フォローされています", "Follows you")}
+                {tl`フォローされています`}
               </span>
             )}
           </p>
@@ -204,7 +209,7 @@ export function UserProfileNameIcon(props: Props) {
               >
                 <Link to="/new/image">
                   <SquarePlusIcon className="size-4" />
-                  {t("作品を投稿", "Post a work")}
+                  {tl`作品を投稿`}
                 </Link>
               </Button>
               <ProfileEditDialog
@@ -214,7 +219,7 @@ export function UserProfileNameIcon(props: Props) {
                     className="h-11 flex-1 gap-1.5 rounded-full font-bold md:flex-none md:px-6"
                   >
                     <PenLine className="size-4" />
-                    {t("プロフィールを編集", "Edit profile")}
+                    {tl`プロフィールを編集`}
                   </Button>
                 }
               />
@@ -228,9 +233,7 @@ export function UserProfileNameIcon(props: Props) {
               onFollowChange={onFollowChange}
               triggerChildren={
                 <Button className="h-11 flex-1 whitespace-nowrap rounded-full px-3 font-bold active:scale-95 md:flex-none md:px-6">
-                  {user.isFollower
-                    ? t("フォローバック", "Follow back")
-                    : t("フォロー", "Follow")}
+                  {user.isFollower ? tl`フォローバック` : tl`フォロー`}
                 </Button>
               }
               unFollowTriggerChildren={
@@ -239,11 +242,9 @@ export function UserProfileNameIcon(props: Props) {
                   className="group h-11 flex-1 gap-1 whitespace-nowrap rounded-full px-3 font-bold hover:bg-destructive/10 hover:text-destructive active:scale-95 md:flex-none md:px-6"
                 >
                   <CheckIcon className="size-4 group-hover:hidden" />
-                  <span className="group-hover:hidden">
-                    {t("フォロー中", "Following")}
-                  </span>
+                  <span className="group-hover:hidden">{tl`フォロー中`}</span>
                   <span className="hidden group-hover:inline">
-                    {t("フォロー解除", "Unfollow")}
+                    {tl`フォロー解除`}
                   </span>
                 </Button>
               }
@@ -307,7 +308,7 @@ export function UserProfileNameIcon(props: Props) {
               ))}
             </div>
             <span className="text-muted-foreground text-xs">
-              {startedAtText} {t("開始", "Started")}
+              {startedAtText} {tl`開始`}
             </span>
           </div>
         </div>
@@ -355,7 +356,7 @@ function UserProfileSensitiveLinks(props: { links: string[] }) {
 
 /** 自己紹介。長いものは畳んで、作品がすぐ見えるようにする */
 function UserProfileBiography(props: { text: string }) {
-  const t = useTranslation()
+  const { t } = useLingui()
   const [isExpanded, setIsExpanded] = useState(false)
   // 英語の画面では日本語のプロフィール文を自動で英語にする
   const translation = useAutoTranslation(props.text)
@@ -380,8 +381,8 @@ function UserProfileBiography(props: { text: string }) {
             onClick={() => setIsExpanded((value) => !value)}
           >
             {isExpanded
-              ? t("閉じる", "Show less")
-              : t("もっと見る", "Show more")}
+              ? t({ message: `閉じる`, context: "Show less" })
+              : t`もっと見る`}
           </button>
         )}
         <AutoTranslationToggle translation={translation} />

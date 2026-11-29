@@ -1,10 +1,10 @@
+import { useLingui } from "@lingui/react/macro"
 import { useMutation, useQuery } from "@apollo/client/index"
 import { graphql } from "gql.tada"
 import { useContext, useId } from "react"
 import { toast } from "sonner"
 import { Switch } from "~/components/ui/switch"
 import { AuthContext } from "~/contexts/auth-context"
-import { useTranslation } from "~/hooks/use-translation"
 import {
   SettingsSection,
   SettingsSwitchRow,
@@ -80,7 +80,7 @@ const LEGACY_DEFAULT_STICKERS = [
  */
 export function DefaultStickersSetting() {
   const authContext = useContext(AuthContext)
-  const t = useTranslation()
+  const { t } = useLingui()
   const hideId = useId()
   const legacyId = useId()
 
@@ -114,9 +114,9 @@ export function DefaultStickersSetting() {
   }) => {
     try {
       await updateUserSetting({ variables: { input } })
-      toast(t("保存しました", "Settings saved"))
+      toast(t`保存しました`)
     } catch {
-      toast(t("保存できませんでした", "Could not save"))
+      toast(t`保存できませんでした`)
     }
   }
 
@@ -126,11 +126,8 @@ export function DefaultStickersSetting() {
 
   return (
     <SettingsSection
-      title={t("デフォルトのスタンプ", "Default stickers")}
-      description={t(
-        "コメントのスタンプの一覧の最初に出る、ぴくたーちゃんのスタンプです。",
-        "Pictor-chan stickers shown first in the comment sticker list.",
-      )}
+      title={t`デフォルトのスタンプ`}
+      description={t`コメントのスタンプの一覧の最初に出る、ぴくたーちゃんのスタンプです。`}
     >
       <div className="divide-y">
         <div className="pb-2">
@@ -147,11 +144,8 @@ export function DefaultStickersSetting() {
         </div>
         <SettingsSwitchRow
           htmlFor={hideId}
-          title={t("デフォルトのスタンプを表示しない", "Hide default stickers")}
-          description={t(
-            "オンにすると、スタンプの一覧に上のスタンプを出しません。",
-            "When on, the stickers above are not shown in the sticker list.",
-          )}
+          title={t`デフォルトのスタンプを表示しない`}
+          description={t`オンにすると、スタンプの一覧に上のスタンプを出しません。`}
         >
           <Switch
             checked={isHide}
@@ -164,14 +158,8 @@ export function DefaultStickersSetting() {
         </SettingsSwitchRow>
         <SettingsSwitchRow
           htmlFor={legacyId}
-          title={t(
-            "以前のデフォルトのスタンプも使う",
-            "Also use the previous default stickers",
-          )}
-          description={t(
-            "以前からある 5 つのスタンプを、スタンプの一覧に足します。",
-            "Adds the five previous default stickers to the sticker list.",
-          )}
+          title={t`以前のデフォルトのスタンプも使う`}
+          description={t`以前からある 5 つのスタンプを、スタンプの一覧に足します。`}
         >
           <Switch
             checked={isShowLegacy}

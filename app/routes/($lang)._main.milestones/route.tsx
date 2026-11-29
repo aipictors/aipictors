@@ -1,3 +1,4 @@
+import { useLingui } from "@lingui/react/macro"
 import type { HeadersFunction, MetaFunction } from "@remix-run/cloudflare"
 import { useLoaderData } from "@remix-run/react"
 import { Link } from "~/lib/app/locale-router"
@@ -12,7 +13,6 @@ import {
 } from "~/components/ui/accordion"
 import { Tabs, TabsContent, TabsList, TabsTrigger } from "~/components/ui/tabs"
 import { config, META } from "~/config"
-import { useTranslation } from "~/hooks/use-translation"
 import { loaderClient } from "~/lib/loader-client"
 import { cn } from "~/lib/utils"
 import { createMeta } from "~/utils/create-meta"
@@ -66,8 +66,8 @@ const formatDueDate = (dateText: string) => {
   })
 }
 
-function MilestoneItem (props: { milestone: Milestone }) {
-  const t = useTranslation()
+function MilestoneItem(props: { milestone: Milestone }) {
+  const { t } = useLingui()
   const { milestone } = props
 
   return (
@@ -98,10 +98,8 @@ function MilestoneItem (props: { milestone: Milestone }) {
           {!milestone.isDone && (
             <span className="inline-flex items-center gap-1 text-muted-foreground text-xs">
               <CalendarDaysIcon aria-hidden="true" className="size-3.5" />
-              {t("完了予定", "Estimated")}{" "}
-              {milestone.dueDate
-                ? formatDueDate(milestone.dueDate)
-                : t("未定", "TBD")}
+              {t`完了予定`}{" "}
+              {milestone.dueDate ? formatDueDate(milestone.dueDate) : t`未定`}
             </span>
           )}
         </div>
@@ -117,7 +115,7 @@ function MilestoneItem (props: { milestone: Milestone }) {
           rel="noopener noreferrer"
           className="mt-1 inline-flex min-h-11 items-center gap-1 text-primary text-sm underline-offset-4 hover:underline md:min-h-8"
         >
-          {t("GitHubで確認", "Check on GitHub")}
+          {t`GitHubで確認`}
           <ExternalLinkIcon aria-hidden="true" className="size-3.5" />
         </Link>
       </div>
@@ -125,8 +123,8 @@ function MilestoneItem (props: { milestone: Milestone }) {
   )
 }
 
-function MilestoneList (props: { milestones: Milestone[] }) {
-  const t = useTranslation()
+function MilestoneList(props: { milestones: Milestone[] }) {
+  const { t } = useLingui()
 
   const planned = props.milestones.filter((item) => !item.isDone)
   const done = props.milestones.filter((item) => item.isDone)
@@ -140,10 +138,7 @@ function MilestoneList (props: { milestones: Milestone[] }) {
       <div className="space-y-1.5">
         <div className="flex items-center justify-between text-sm">
           <span className="font-medium">
-            {t(
-              `${props.milestones.length} 件のうち ${done.length} 件をリリース済み`,
-              `${done.length} of ${props.milestones.length} released`,
-            )}
+            {t`${props.milestones.length} 件のうち ${done.length} 件をリリース済み`}
           </span>
           <span className="font-mono text-muted-foreground">{`${percent}%`}</span>
         </div>
@@ -152,7 +147,7 @@ function MilestoneList (props: { milestones: Milestone[] }) {
           aria-valuenow={percent}
           aria-valuemin={0}
           aria-valuemax={100}
-          aria-label={t("リリースの進み具合", "Release progress")}
+          aria-label={t`リリースの進み具合`}
           className="h-2 overflow-hidden rounded-full bg-muted"
         >
           <div
@@ -163,13 +158,10 @@ function MilestoneList (props: { milestones: Milestone[] }) {
       </div>
 
       <section className="space-y-3">
-        <h2 className="font-bold text-lg">{t("開発中", "In Progress")}</h2>
+        <h2 className="font-bold text-lg">{t`開発中`}</h2>
         {planned.length === 0 ? (
           <PictorChanSays>
-            {t(
-              "いまは全部リリース済みです！次は何が来るのでしょう？",
-              "Everything is released right now! I wonder what's next?",
-            )}
+            {t`いまは全部リリース済みです！次は何が来るのでしょう？`}
           </PictorChanSays>
         ) : (
           <ul className="group/list">
@@ -185,7 +177,7 @@ function MilestoneList (props: { milestones: Milestone[] }) {
           <AccordionItem value="released">
             <AccordionTrigger className="min-h-11">
               <h2 className="font-bold text-lg">
-                {t(`リリース済み（${done.length}件）`, `Released (${done.length})`)}
+                {t`リリース済み（${done.length}件）`}
               </h2>
             </AccordionTrigger>
             <AccordionContent>
@@ -202,9 +194,9 @@ function MilestoneList (props: { milestones: Milestone[] }) {
   )
 }
 
-export default function Milestone () {
+export default function Milestone() {
   const data = useLoaderData<typeof loader>()
-  const t = useTranslation()
+  const { t } = useLingui()
 
   if (data == null) {
     return null
@@ -215,28 +207,20 @@ export default function Milestone () {
   return (
     <div className="mx-auto w-full max-w-3xl space-y-5 px-1 py-4">
       <div className="space-y-3">
-        <h1 className="font-bold text-2xl md:text-3xl">
-          {t("開発予定", "Development Milestones")}
-        </h1>
+        <h1 className="font-bold text-2xl md:text-3xl">{t`開発予定`}</h1>
         <PictorChanSays>
           {plannedCount > 0
-            ? t(
-                `いま開発中のものが ${plannedCount} 件あります。できあがるのが楽しみですね！`,
-                `${plannedCount} in progress right now. I can't wait to see them!`,
-              )
-            : t(
-                "いまは次の計画を練っているところです。お楽しみに！",
-                "We're planning what's next. Stay tuned!",
-              )}
+            ? t`いま開発中のものが ${plannedCount} 件あります。できあがるのが楽しみですね！`
+            : t`いまは次の計画を練っているところです。お楽しみに！`}
         </PictorChanSays>
       </div>
       <Tabs defaultValue="web" className="w-full">
         <TabsList className="mb-4 grid h-11 w-full grid-cols-2">
           <TabsTrigger value="web" className="h-9">
-            {t("Web版", "Web Version")}
+            {t`Web版`}
           </TabsTrigger>
           <TabsTrigger value="app" className="h-9">
-            {t("App版", "App Version")}
+            {t`App版`}
           </TabsTrigger>
         </TabsList>
         <TabsContent value="web" className="w-full">
@@ -248,7 +232,7 @@ export default function Milestone () {
               <Link to="https://apps.apple.com/jp/app/aipictors-ai%E3%83%94%E3%82%AF%E3%82%BF%E3%83%BC%E3%82%BA/id6466581636">
                 <img
                   src="/apple/download.svg"
-                  alt={t("App Storeからダウンロード", "Download on the App Store")}
+                  alt={t`App Storeからダウンロード`}
                   width={131}
                   height={48}
                   loading="lazy"
@@ -258,7 +242,7 @@ export default function Milestone () {
               <Link to="https://play.google.com/store/apps/details?id=com.aipictors.app&hl=ja">
                 <img
                   src="/google/download.png"
-                  alt={t("Google Playで手に入れよう", "Get it on Google Play")}
+                  alt={t`Google Playで手に入れよう`}
                   width={165}
                   height={64}
                   loading="lazy"

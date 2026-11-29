@@ -1,10 +1,10 @@
+import { useLingui } from "@lingui/react/macro"
 import type {
   HeadersFunction,
   LoaderFunctionArgs,
   MetaFunction,
 } from "@remix-run/cloudflare"
 import { config, META } from "~/config"
-import { useTranslation } from "~/hooks/use-translation"
 import { MuteSetting } from "~/routes/($lang).settings.muted.users/components/mute-setting"
 import { MutedUserList } from "~/routes/($lang).settings.muted.users/components/muted-user-list"
 import { SettingsHeader } from "~/routes/($lang).settings/components/settings-header"
@@ -28,13 +28,13 @@ export const headers: HeadersFunction = () => ({
   "Cache-Control": config.cacheControl.oneHour,
 })
 
-export default function SettingMutedUsers () {
-  const t = useTranslation()
+export default function SettingMutedUsers() {
+  const { t } = useLingui()
 
   return (
     <div className="w-full space-y-4">
       <div className="block md:hidden">
-        <SettingsHeader title={t("ミュートしているユーザ", "Muted Users")} />
+        <SettingsHeader title={t`ミュートしているユーザ`} />
       </div>
       <MuteSetting />
       <MutedUserList />

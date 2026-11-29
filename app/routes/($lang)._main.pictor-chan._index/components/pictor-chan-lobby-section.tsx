@@ -1,3 +1,4 @@
+import { useLingui } from "@lingui/react/macro"
 import { ArmchairIcon, MessageCircleIcon } from "lucide-react"
 import { useEffect, useState } from "react"
 import {
@@ -24,6 +25,7 @@ const DISCORD_CHANNEL_URL =
  */
 export function PictorChanLobbySection(props: Props): React.ReactNode {
   const t = useTranslation()
+  const { t: tl } = useLingui()
   const [messages, setMessages] = useState<PictorRunMessage[] | null>(null)
 
   useEffect(() => {
@@ -58,26 +60,23 @@ export function PictorChanLobbySection(props: Props): React.ReactNode {
                 LOBBY
               </p>
               <h2 className="mt-1 font-black text-2xl md:text-3xl">
-                {t("みんなのロビー", "The lobby")}
+                {tl`みんなのロビー`}
               </h2>
               <p className="mt-3 text-sm leading-relaxed opacity-80">
-                {t(
-                  "さくらの広場で、ほかの人のぴくたーちゃんと会えます。あいさつ・ダンス・きせかえ・チャットができます。",
-                  "Meet other players' Pictor-chans in the cherry blossom plaza. Greet, dance, dress up and chat.",
-                )}
+                {tl`さくらの広場で、ほかの人のぴくたーちゃんと会えます。あいさつ・ダンス・きせかえ・チャットができます。`}
               </p>
             </div>
             <div className="space-y-3">
               <p className="flex flex-wrap gap-2 font-black text-sm">
                 <span className="rounded-full bg-white/80 px-3 py-1 text-slate-900">
-                  ☕ {t("ロビー", "Lobby")}{" "}
+                  ☕ {tl`ロビー`}{" "}
                   <span className="tabular-nums">
                     {props.crowd ? props.crowd.lobby : "–"}
                   </span>{" "}
                   {t("人", "")}
                 </span>
                 <span className="rounded-full bg-white/80 px-3 py-1 text-slate-900">
-                  🏃 {t("プレイ中", "Playing")}{" "}
+                  🏃 {tl`プレイ中`}{" "}
                   <span className="tabular-nums">
                     {props.crowd ? props.crowd.playing : "–"}
                   </span>{" "}
@@ -90,25 +89,22 @@ export function PictorChanLobbySection(props: Props): React.ReactNode {
                 className="pkc-ring flex h-14 w-full cursor-pointer items-center justify-center gap-2 rounded-full bg-[#d6457f] font-black text-lg text-white transition-transform hover:scale-[1.02] active:scale-95"
               >
                 <ArmchairIcon aria-hidden="true" className="size-6" />
-                {t("ロビーに入る", "Enter the lobby")}
+                {tl`ロビーに入る`}
               </button>
             </div>
           </div>
           <div className="flex min-w-0 flex-col p-6 md:p-8">
             <h3 className="flex items-center gap-2 font-black text-base">
               <MessageCircleIcon aria-hidden="true" className="size-5" />
-              {t("最新のチャット", "Latest chat")}
+              {tl`最新のチャット`}
             </h3>
             {messages === null ? (
               <p className="mt-4 text-muted-foreground text-sm">
-                {t("読み込み中…", "Loading…")}
+                {tl`読み込み中…`}
               </p>
             ) : messages.length === 0 ? (
               <p className="mt-4 text-muted-foreground text-sm">
-                {t(
-                  "まだ書き込みがありません。最初のひとことをどうぞ。",
-                  "No messages yet. Be the first to say something.",
-                )}
+                {tl`まだ書き込みがありません。最初のひとことをどうぞ。`}
               </p>
             ) : (
               <ul className="mt-3 space-y-2.5">
@@ -161,7 +157,7 @@ export function PictorChanLobbySection(props: Props): React.ReactNode {
                       {message.stickerUrl && (
                         <img
                           src={message.stickerUrl}
-                          alt={t("スタンプ", "Sticker")}
+                          alt={tl`スタンプ`}
                           width={64}
                           height={64}
                           loading="lazy"
@@ -175,10 +171,7 @@ export function PictorChanLobbySection(props: Props): React.ReactNode {
               </ul>
             )}
             <p className="mt-auto pt-4 text-muted-foreground text-xs leading-relaxed">
-              {t(
-                "チャットはロビーやゲームの中から書けます。Discord の ",
-                "You can write from the lobby or the game. The chat is shared with ",
-              )}
+              {tl`チャットはロビーやゲームの中から書けます。Discord の `}
               <a
                 href={DISCORD_CHANNEL_URL}
                 target="_blank"
@@ -187,7 +180,7 @@ export function PictorChanLobbySection(props: Props): React.ReactNode {
               >
                 #🏃ぴくたーちゃんラン
               </a>
-              {t(" ともつながっています。", " on Discord.")}
+              {tl` ともつながっています。`}
             </p>
           </div>
         </div>

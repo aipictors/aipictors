@@ -1,3 +1,4 @@
+import { useLingui } from "@lingui/react/macro"
 import { useMutation, useQuery } from "@apollo/client/index"
 import { type FragmentOf, graphql } from "gql.tada"
 import { ChevronRightIcon } from "lucide-react"
@@ -204,6 +205,7 @@ export function SensitiveWorkContainer(props: Props) {
     passData?.type === "PREMIUM"
 
   const t = useTranslation()
+  const { t: tl } = useLingui()
   const randomTagLabel = randomTag
     ? t.tag(
         randomTag,
@@ -303,7 +305,7 @@ export function SensitiveWorkContainer(props: Props) {
                 <FollowSuggestions
                   userId={workForArticle.user.id}
                   userName={workForArticle.user.name}
-                  title={t("おすすめのクリエイター", "Suggested creators")}
+                  title={tl`おすすめのクリエイター`}
                 />
               </WorkLazySection>
             )}
@@ -352,10 +354,7 @@ export function SensitiveWorkContainer(props: Props) {
                       </Link>
                       <div className="absolute top-0 right-0">
                         <CrossPlatformTooltip
-                          text={t(
-                            "提携広告です、広告主様を募集中です。メールまたはDMにてご連絡ください。",
-                            "This is a partnered advertisement. We are accepting new advertisers. Please contact us via email or DM.",
-                          )}
+                          text={tl`提携広告です、広告主様を募集中です。メールまたはDMにてご連絡ください。`}
                         />
                       </div>
                     </div>
@@ -416,7 +415,7 @@ export function SensitiveWorkContainer(props: Props) {
                     to={`/r/tags/${encodeURIComponent(randomTag)}`}
                     className="flex shrink-0 items-center text-muted-foreground text-sm hover:text-foreground"
                   >
-                    {t("すべて見る", "See all")}
+                    {tl`すべて見る`}
                     <ChevronRightIcon className="size-4" />
                   </Link>
                 </div>

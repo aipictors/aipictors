@@ -1,3 +1,4 @@
+import { useLingui } from "@lingui/react/macro"
 import { Link } from "~/lib/app/locale-router"
 import { type FragmentOf, graphql } from "gql.tada"
 import { Card } from "~/components/ui/card"
@@ -9,8 +10,9 @@ type Props = {
   message: FragmentOf<typeof SenderMessageFragment>
 }
 
-export function SenderMessage (props: Props) {
+export function SenderMessage(props: Props) {
   const t = useTranslation()
+  const { t: tl } = useLingui()
 
   const parseTextWithLinks = (text: string) => {
     const urlRegex =
@@ -49,7 +51,7 @@ export function SenderMessage (props: Props) {
         </Card>
         <div className="flex justify-end space-x-2">
           <span className="text-muted-foreground text-xs">
-            {props.message.isRead ? t("既読", "Read") : ""}
+            {props.message.isRead ? tl`既読` : ""}
           </span>
           <p className="text-xs">
             {t(

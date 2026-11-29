@@ -1,3 +1,4 @@
+import { useLingui } from "@lingui/react/macro"
 import type {
   HeadersFunction,
   LoaderFunctionArgs,
@@ -21,7 +22,6 @@ import {
 import { config, META } from "~/config"
 import type { IntrospectionEnum } from "~/lib/introspection-enum"
 import { loaderClient } from "~/lib/loader-client"
-import { useTranslation } from "~/hooks/use-translation"
 import { createSensitiveMeta } from "~/utils/create-sensitive-meta"
 import { toRatingText } from "~/utils/work/to-rating-text"
 
@@ -87,9 +87,14 @@ export const headers: HeadersFunction = () => ({
 
 export const meta: MetaFunction = (props) => {
   // R18G の絞り込みは検索エンジンに載せない
-  const isR18g = new URL(`https://a.test${props.location.search}`).searchParams.get("rating") === "R18G"
+  const isR18g =
+    new URL(`https://a.test${props.location.search}`).searchParams.get(
+      "rating",
+    ) === "R18G"
   return createSensitiveMeta(
-    isR18g ? { ...META.SENSITIVE_ALBUMS, isIndex: false } : META.SENSITIVE_ALBUMS,
+    isR18g
+      ? { ...META.SENSITIVE_ALBUMS, isIndex: false }
+      : META.SENSITIVE_ALBUMS,
     undefined,
     props.params.lang,
   )
@@ -98,7 +103,7 @@ export const meta: MetaFunction = (props) => {
 export default function SensitiveAlbumsIndex() {
   const data = useLoaderData<typeof loader>()
   const navigate = useNavigate()
-  const t = useTranslation()
+  const { t } = useLingui()
   const [searchParams] = useSearchParams()
 
   const updateSearchParams = (updates: Record<string, string | null>) => {
@@ -117,9 +122,7 @@ export default function SensitiveAlbumsIndex() {
 
   return (
     <div className="space-y-4">
-      <h1 className="font-bold text-2xl md:text-3xl">
-        {t("R18 のシリーズ", "R18 series")}
-      </h1>
+      <h1 className="font-bold text-2xl md:text-3xl">{t`R18 のシリーズ`}</h1>
       <div className="flex items-center justify-between gap-4">
         <p className="text-muted-foreground text-sm">{data.albumsCount}件</p>
         <div className="w-48">

@@ -1,3 +1,4 @@
+import { useLingui } from "@lingui/react/macro"
 import { useMutation, useQuery } from "@apollo/client/index"
 import { graphql } from "gql.tada"
 import { ChevronRight } from "lucide-react"
@@ -5,7 +6,6 @@ import { useContext, useEffect, useId, useState } from "react"
 import { toast } from "sonner"
 import { Switch } from "~/components/ui/switch"
 import { AuthContext } from "~/contexts/auth-context"
-import { useTranslation } from "~/hooks/use-translation" // 翻訳用フック
 import { Link } from "~/lib/app/locale-router"
 import { SettingsSaveBar } from "~/routes/($lang).settings/components/settings-save-bar"
 import {
@@ -18,7 +18,7 @@ import {
  */
 export function SettingNotificationForm() {
   const authContext = useContext(AuthContext)
-  const t = useTranslation() // 翻訳フックを使用
+  const { t } = useLingui() // 翻訳フックを使用
   const notifyCommentId = useId()
   const notifyLikeId = useId()
   const notifyAnonymousLikeId = useId()
@@ -85,18 +85,15 @@ export function SettingNotificationForm() {
       },
     })
 
-    toast(t("保存しました", "Settings saved"))
+    toast(t`保存しました`)
   }
 
   return (
     <div className="space-y-5">
-      <SettingsSection title={t("通知", "Notifications")}>
+      <SettingsSection title={t`通知`}>
         <SettingsSwitchRow
           htmlFor={notifyCommentId}
-          title={t(
-            "コメントの通知を受け取る",
-            "Receive notifications for comments",
-          )}
+          title={t`コメントの通知を受け取る`}
         >
           <Switch
             checked={isNotifyComment}
@@ -106,7 +103,7 @@ export function SettingNotificationForm() {
         </SettingsSwitchRow>
         <SettingsSwitchRow
           htmlFor={notifyLikeId}
-          title={t("いいねの通知を受け取る", "Receive notifications for likes")}
+          title={t`いいねの通知を受け取る`}
         >
           <Switch
             checked={isNotifyLike}
@@ -116,10 +113,7 @@ export function SettingNotificationForm() {
         </SettingsSwitchRow>
         <SettingsSwitchRow
           htmlFor={notifyAnonymousLikeId}
-          title={t(
-            "匿名いいねの通知を受け取る",
-            "Receive notifications for anonymous likes",
-          )}
+          title={t`匿名いいねの通知を受け取る`}
         >
           <Switch
             checked={isNotifyAnonymousLike}
@@ -131,24 +125,18 @@ export function SettingNotificationForm() {
           to="/settings/push-notification"
           className="flex min-h-12 items-center justify-between gap-3 border-t pt-2 font-medium text-sm hover:underline"
         >
-          {t("Push通知の設定", "Push notification settings")}
+          {t`Push通知の設定`}
           <ChevronRight className="size-4 shrink-0 text-muted-foreground" />
         </Link>
       </SettingsSection>
       <SettingsSection
-        title={t("いいねの表示", "Like visibility")}
-        description={t(
-          "いいねしたときに、作者への通知やいいね一覧で名前を出さないようにします。",
-          "Hides your name in author notifications and like lists when you like a work.",
-        )}
+        title={t`いいねの表示`}
+        description={t`いいねしたときに、作者への通知やいいね一覧で名前を出さないようにします。`}
       >
         <div className="divide-y">
           <SettingsSwitchRow
             htmlFor={allAgeAnonymousId}
-            title={t(
-              "全年齢作品のいいねを匿名にする",
-              "Default all-ages likes to anonymous",
-            )}
+            title={t`全年齢作品のいいねを匿名にする`}
           >
             <Switch
               checked={isAllAgeLikeAnonymousByDefault}
@@ -158,10 +146,7 @@ export function SettingNotificationForm() {
           </SettingsSwitchRow>
           <SettingsSwitchRow
             htmlFor={r15AnonymousId}
-            title={t(
-              "R-15 作品のいいねを匿名にする",
-              "Default R-15 likes to anonymous",
-            )}
+            title={t`R-15 作品のいいねを匿名にする`}
           >
             <Switch
               checked={isR15LikeAnonymousByDefault}
@@ -171,10 +156,7 @@ export function SettingNotificationForm() {
           </SettingsSwitchRow>
           <SettingsSwitchRow
             htmlFor={sensitiveAnonymousId}
-            title={t(
-              "センシティブ作品のいいねを匿名にする",
-              "Default sensitive likes to anonymous",
-            )}
+            title={t`センシティブ作品のいいねを匿名にする`}
           >
             <Switch
               checked={isSensitiveLikeAnonymousByDefault}

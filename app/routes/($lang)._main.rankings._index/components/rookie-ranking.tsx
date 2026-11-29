@@ -1,3 +1,4 @@
+import { useLingui } from "@lingui/react/macro"
 import { ChevronLeftIcon, ChevronRightIcon, SproutIcon } from "lucide-react"
 import { graphql, type ResultOf } from "gql.tada"
 import { Button } from "~/components/ui/button"
@@ -79,6 +80,7 @@ type Props = {
  */
 export function RookieRanking(props: Props) {
   const t = useTranslation()
+  const { t: tl } = useLingui()
   const basePath = props.isSensitive ? "/r/rankings/rookie" : "/rankings/rookie"
   const rankingsPath = props.isSensitive ? "/r/rankings" : "/rankings"
   const [year, month, day] = (props.date ?? "").split("-").map(Number)
@@ -97,14 +99,11 @@ export function RookieRanking(props: Props) {
             <div className="min-w-0 space-y-2">
               <h1 className="font-bold text-2xl tracking-tight sm:text-3xl">
                 {props.isSensitive
-                  ? t("R18 ルーキーランキング", "R18 Rookie Rankings")
-                  : t("ルーキーランキング", "Rookie Rankings")}
+                  ? tl`R18 ルーキーランキング`
+                  : tl`ルーキーランキング`}
               </h1>
               <p className="text-muted-foreground text-sm leading-relaxed">
-                {t(
-                  `登録から${ROOKIE_DAYS}日以内のクリエイターと、まだランキングに入ったことがないクリエイターの作品だけで競う、毎日のランキングです。前日のいいね数で、1人1作品まで選ばれます。`,
-                  `A daily ranking only for creators who joined in the last ${ROOKIE_DAYS} days and creators who have never made the regular rankings. Ranked by the previous day's likes, one work per creator.`,
-                )}
+                {tl`登録から${ROOKIE_DAYS}日以内のクリエイターと、まだランキングに入ったことがないクリエイターの作品だけで競う、毎日のランキングです。前日のいいね数で、1人1作品まで選ばれます。`}
               </p>
             </div>
           </div>
@@ -121,7 +120,7 @@ export function RookieRanking(props: Props) {
               >
                 <Link
                   to={`${basePath}?date=${addDays(props.date, -1)}`}
-                  aria-label={t("前の日", "Previous day")}
+                  aria-label={tl`前の日`}
                 >
                   <ChevronLeftIcon className="size-4" />
                 </Link>
@@ -130,7 +129,7 @@ export function RookieRanking(props: Props) {
             <p className="font-bold text-lg">
               {props.date
                 ? t(`${year}年${month}月${day}日`, props.date)
-                : t("まだ集計がありません", "No ranking yet")}
+                : tl`まだ集計がありません`}
             </p>
             {props.date && (
               <Button
@@ -141,7 +140,7 @@ export function RookieRanking(props: Props) {
               >
                 <Link
                   to={`${basePath}?date=${addDays(props.date, 1)}`}
-                  aria-label={t("次の日", "Next day")}
+                  aria-label={tl`次の日`}
                 >
                   <ChevronRightIcon className="size-4" />
                 </Link>
@@ -149,19 +148,14 @@ export function RookieRanking(props: Props) {
             )}
           </div>
           <Button asChild variant="ghost" size="sm" className="rounded-full">
-            <Link to={rankingsPath}>
-              {t("通常のランキングへ", "Regular rankings")}
-            </Link>
+            <Link to={rankingsPath}>{tl`通常のランキングへ`}</Link>
           </Button>
         </div>
       </section>
 
       {count === 0 ? (
         <p className="mx-auto max-w-6xl px-3 py-12 text-center text-muted-foreground text-sm sm:px-4 lg:px-0">
-          {t(
-            "この日のルーキーランキングはありません",
-            "No rookie ranking for this day",
-          )}
+          {tl`この日のルーキーランキングはありません`}
         </p>
       ) : props.isSensitive ? (
         <RankingSensitiveWorkList

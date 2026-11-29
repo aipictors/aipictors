@@ -1,10 +1,10 @@
+import { useLingui } from "@lingui/react/macro"
 import { useLocation } from "@remix-run/react"
 import { type FragmentOf, graphql, readFragment } from "gql.tada"
 import {
   appPillRowClassName,
   appPillTabClassName,
 } from "~/components/app/app-pill-tab"
-import { useTranslation } from "~/hooks/use-translation"
 import { Link } from "~/lib/app/locale-router"
 
 type Props = {
@@ -28,7 +28,7 @@ type Props = {
  */
 export function UserTabs(props: Props) {
   const user = readFragment(UserTabsFragment, props.user)
-  const t = useTranslation()
+  const { t } = useLingui()
   const location = useLocation()
 
   const isSensitive = props.isSensitive === true
@@ -52,35 +52,35 @@ export function UserTabs(props: Props) {
   }
 
   const items: Array<{ path: string; label: string; show: boolean }> = [
-    { path: "", label: t("ポートフォリオ", "Portfolio"), show: true },
+    { path: "", label: t`ポートフォリオ`, show: true },
     {
       path: "/posts",
-      label: t("画像", "Images"),
+      label: t`画像`,
       show: hasWorks.image || (props.worksCounts?.image ?? 0) > 0,
     },
     {
       path: "/novels",
-      label: t("小説", "Novels"),
+      label: t({ message: `小説`, context: "Novels" }),
       show: hasWorks.novel || (props.worksCounts?.novel ?? 0) > 0,
     },
     {
       path: "/notes",
-      label: t("コラム", "Columns"),
+      label: t`コラム`,
       show: hasWorks.column || (props.worksCounts?.column ?? 0) > 0,
     },
     {
       path: "/videos",
-      label: t("動画", "Videos"),
+      label: t`動画`,
       show: hasWorks.video || (props.worksCounts?.video ?? 0) > 0,
     },
     {
       path: "/models",
-      label: t("モデル", "Models"),
+      label: t({ message: `モデル`, context: "Models" }),
       show: !isSensitive && (props.modelsCount ?? 0) > 0,
     },
     {
       path: "/albums",
-      label: t("シリーズ", "Series"),
+      label: t`シリーズ`,
       show:
         props.albumsCount === undefined
           ? user.hasAlbums
@@ -88,17 +88,17 @@ export function UserTabs(props: Props) {
     },
     {
       path: "/events",
-      label: t("イベント", "Events"),
+      label: t`イベント`,
       show: !isSensitive && user.hasUserEvents,
     },
     {
       path: "/collections",
-      label: t("コレクション", "Collections"),
+      label: t`コレクション`,
       show: user.hasFolders,
     },
     {
       path: "/stickers",
-      label: t("スタンプ", "Stickers"),
+      label: t({ message: `スタンプ`, context: "Stickers" }),
       show: user.hasPublicStickers,
     },
   ]
@@ -113,7 +113,7 @@ export function UserTabs(props: Props) {
       .find((item) => current.endsWith(item.path))?.path ?? ""
 
   return (
-    <nav aria-label={t("ユーザーページの項目", "Profile sections")}>
+    <nav aria-label={t`ユーザーページの項目`}>
       <ul className={appPillRowClassName}>
         {items
           .filter((item) => item.show)

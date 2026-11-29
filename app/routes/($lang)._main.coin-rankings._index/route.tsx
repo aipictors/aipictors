@@ -7,6 +7,7 @@
  * - 月セレクタ → 週セレクタで期間を切り替え
  * - フレーム画像付き上位 3 位 + 丸バッジ 4 位以降
  */
+import { useLingui } from "@lingui/react/macro"
 import type { LoaderFunctionArgs, MetaFunction } from "@remix-run/cloudflare"
 import { json } from "@remix-run/cloudflare"
 import { useLoaderData, useSearchParams } from "@remix-run/react"
@@ -333,6 +334,7 @@ export default function CoinRankingsPage() {
 
 function CoinRankingsPageContent() {
   const t = useTranslation()
+  const { t: tl } = useLingui()
   const data = useLoaderData<typeof loader>()
   const [_searchParams, setSearchParams] = useSearchParams()
 
@@ -380,9 +382,7 @@ function CoinRankingsPageContent() {
   const colorClass =
     activeKind === "received" ? "text-amber-500" : "text-sky-500"
   const rankingTitle =
-    activeKind === "received"
-      ? t("推しランキング", "Support ranking")
-      : t("貢献度ランキング", "Contribution ranking")
+    activeKind === "received" ? tl`推しランキング` : tl`貢献度ランキング`
 
   return (
     <div className="space-y-6 p-4 md:p-6">
@@ -391,22 +391,17 @@ function CoinRankingsPageContent() {
         <div className="space-y-1">
           <h1 className="flex items-center gap-2 font-bold text-2xl">
             <Trophy className="h-6 w-6 text-amber-500" />
-            {t("推し・貢献度ランキング", "Support & Contribution Rankings")}
+            {tl`推し・貢献度ランキング`}
           </h1>
           <p className="text-muted-foreground text-sm leading-6">
-            {t(
-              "フリーコイン 1pt / プレミアムコイン 10pt として週間集計しています。累計とコインの違い、ランキングの見方はヘルプから確認できます。",
-              "Weekly totals with free coins at 1 pt and premium coins at 10 pt. See the help for how rankings work.",
-            )}
+            {tl`フリーコイン 1pt / プレミアムコイン 10pt として週間集計しています。累計とコインの違い、ランキングの見方はヘルプから確認できます。`}
           </p>
         </div>
         <div className="flex flex-wrap gap-2">
-          <CoinHelpDialog
-            triggerLabel={t("推しランキングとは", "About rankings")}
-          />
+          <CoinHelpDialog triggerLabel={tl`推しランキングとは`} />
           <Button asChild variant="outline" size="sm">
             <Link to="/help?tab=coins">
-              {t("/help のガイド", "Help guide")}
+              {tl({ message: `/help のガイド`, context: "Help guide" })}
             </Link>
           </Button>
         </div>
@@ -419,14 +414,14 @@ function CoinRankingsPageContent() {
           variant={activeKind === "received" ? "default" : "outline"}
           onClick={() => handleKindChange("received")}
         >
-          {t("推しランキング", "Support ranking")}
+          {tl`推しランキング`}
         </Button>
         <Button
           size="sm"
           variant={activeKind === "sent" ? "default" : "outline"}
           onClick={() => handleKindChange("sent")}
         >
-          {t("貢献度ランキング", "Contribution ranking")}
+          {tl`貢献度ランキング`}
         </Button>
       </div>
 
@@ -472,10 +467,7 @@ function CoinRankingsPageContent() {
         <CardContent className="space-y-2">
           {displayItems.length === 0 ? (
             <p className="py-8 text-center text-muted-foreground text-sm">
-              {t(
-                "この週はまだデータがありません。",
-                "No data for this week yet.",
-              )}
+              {tl`この週はまだデータがありません。`}
             </p>
           ) : (
             <div className="space-y-2">
@@ -551,7 +543,7 @@ function CoinRankingsPageContent() {
 
       <p className="text-center text-muted-foreground text-xs">
         <Link to="/settings/points" className="hover:underline">
-          {t("自分の推し・貢献度 pt を確認する", "See your own pt")}
+          {tl`自分の推し・貢献度 pt を確認する`}
         </Link>
       </p>
     </div>

@@ -1,3 +1,4 @@
+import { useLingui } from "@lingui/react/macro"
 import type {
   HeadersFunction,
   LoaderFunctionArgs,
@@ -29,25 +30,23 @@ export const headers: HeadersFunction = () => ({
  */
 export default function SettingOshiDisplay() {
   const t = useTranslation()
+  const { t: tl } = useLingui()
 
   return (
     <div className="w-full space-y-4">
       <div className="block md:hidden">
-        <SettingsHeader title={t("推しの表示", "Oshi display")} />
+        <SettingsHeader title={tl`推しの表示`} />
       </div>
       <HideCoinSupportSetting id="hide-coin-support" />
       <p className="flex items-center gap-1.5 px-1 text-muted-foreground text-xs">
         <HandCoins className="size-3.5 shrink-0" aria-hidden />
         <span>
-          {t(
-            "推しを受け付けるかどうかは",
-            "Whether you accept Oshi is set in",
-          )}{" "}
+          {tl`推しを受け付けるかどうかは`}{" "}
           <Link
             to="/settings/support-received#receive-setting"
             className="text-primary underline-offset-4 hover:underline"
           >
-            {t("応援コイン受け取り", "Received Support Coins")}
+            {tl`応援コイン受け取り`}
           </Link>
           {t(" で設定します", "")}
         </span>

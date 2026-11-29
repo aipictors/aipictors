@@ -1,3 +1,4 @@
+import { useLingui } from "@lingui/react/macro"
 import {
   BookOpenIcon,
   BoxIcon,
@@ -48,12 +49,13 @@ export function SearchExplore(props: {
   pagePrefix: string
 }) {
   const t = useTranslation()
+  const { t: tl } = useLingui()
   const isHideCoinSupport = useHideCoinSupport()
   const { data, pagePrefix } = props
 
   return (
     <div className="space-y-7">
-      <nav aria-label={t("探す", "Explore")} className="flex flex-wrap gap-1.5">
+      <nav aria-label={tl`探す`} className="flex flex-wrap gap-1.5">
         {EXPLORE_LINKS.filter(
           // 推しを表示しない設定の人には推しランキングの入口を出さない
           ([, , , path]) => !(isHideCoinSupport && path === "/coin-rankings"),
@@ -76,7 +78,7 @@ export function SearchExplore(props: {
             className="flex items-center gap-1.5 font-extrabold text-lg"
           >
             <HashIcon className="size-5 text-[#0170C8] dark:text-sky-400" />
-            {t("人気のタグ", "Popular tags")}
+            {tl`人気のタグ`}
           </h2>
           <ul className="-mx-3 grid auto-cols-[132px] grid-flow-col grid-rows-2 gap-2.5 overflow-x-auto overscroll-x-contain px-3 pb-1 [scrollbar-width:none] md:mx-0 md:auto-cols-[160px] md:px-0 [&::-webkit-scrollbar]:hidden">
             {data.popularTags.map((tag) => (
@@ -113,13 +115,13 @@ export function SearchExplore(props: {
               className="flex items-center gap-1.5 font-extrabold text-lg"
             >
               <TrophyIcon className="size-5 text-amber-500" />
-              {t("デイリーランキング", "Daily ranking")}
+              {tl`デイリーランキング`}
             </h2>
             <Link
               to={`${pagePrefix}/rankings`}
               className="flex h-10 items-center px-1 font-semibold text-[#0170C8] text-sm dark:text-sky-400"
             >
-              {t("すべて見る", "See all")}
+              {tl`すべて見る`}
             </Link>
           </div>
           <ol className="-mx-3 flex gap-3 overflow-x-auto overscroll-x-contain px-3 pb-1 [scrollbar-width:none] md:mx-0 md:px-0 [&::-webkit-scrollbar]:hidden">

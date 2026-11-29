@@ -1,3 +1,4 @@
+import { useLingui } from "@lingui/react/macro"
 import { useTranslation } from "~/hooks/use-translation"
 import { Link } from "~/lib/app/locale-router"
 import { ALBUM_WORKS_LIMIT } from "~/routes/($lang)._main.help._index/components/help-guide-meta"
@@ -17,24 +18,23 @@ const toNumber = (value: number) => value.toLocaleString("en-US")
  */
 export function HelpQuickFacts() {
   const t = useTranslation()
+  const { t: tl } = useLingui()
   const specs = PLAN_KEYS.map((plan) => getPlanSpec(plan))
 
   const retentionText = (plan: PlanKey) => {
     const days = RETENTION_DAYS[plan]
-    return days >= 365
-      ? t(`${days / 365}年`, `${days / 365} yr`)
-      : t(`${Math.round(days / 30)}か月`, `${Math.round(days / 30)} mo`)
+    return days >= 365 ? tl`${days / 365}年` : tl`${Math.round(days / 30)}か月`
   }
 
   const yesNo = (value: boolean) => (value ? "○" : "—")
 
   const planRows: Array<{ label: string; value: (plan: PlanKey) => string }> = [
     {
-      label: t("月額（税込）", "Monthly (tax incl.)"),
+      label: tl`月額（税込）`,
       value: (plan) => {
         const price = getPlanSpec(plan).price
         return price === 0
-          ? t("無料", "Free")
+          ? tl`無料`
           : t(
               `${toNumber(price)}円`,
               `¥${toNumber(price)} (${toApproxUsdText(price)})`,
@@ -42,149 +42,126 @@ export function HelpQuickFacts() {
       },
     },
     {
-      label: t("毎日のフリーコイン", "Daily free coins"),
+      label: tl`毎日のフリーコイン`,
       value: (plan) => toNumber(getPlanSpec(plan).dailyFreeCoins),
     },
     {
-      label: t("1 日の通常生成の目安", "Standard images per day"),
+      label: tl`1 日の通常生成の目安`,
       value: (plan) => toNumber(getPlanSpec(plan).dailyImages),
     },
     {
-      label: t("1 回の生成枚数（通常）", "Images per click (standard)"),
+      label: tl`1 回の生成枚数（通常）`,
       value: (plan) => toNumber(getPlanSpec(plan).imagesPerRequest),
     },
     {
-      label: t("同時に生成できる数", "Generations at once"),
+      label: tl`同時に生成できる数`,
       value: (plan) => toNumber(getPlanSpec(plan).concurrentTasks),
     },
     {
-      label: t("生成の順番（混雑時）", "Queue order when busy"),
+      label: tl`生成の順番（混雑時）`,
       value: (plan) =>
         ({
-          normal: t("通常", "Normal"),
-          ahead: t("無料より先", "Before Free"),
-          first: t("最優先", "First"),
+          normal: tl`通常`,
+          ahead: tl({ message: `無料より先`, context: "Before Free" }),
+          first: tl`最優先`,
         })[getPlanSpec(plan).queueOrder],
     },
     {
-      label: t("画像から生成・Nano Banana", "Image-to-image, Nano Banana"),
+      label: tl`画像から生成・Nano Banana`,
       value: (plan) => yesNo(getPlanSpec(plan).imageToImage),
     },
     {
-      label: t(
-        "Nano Banana 2・予約生成",
-        "Nano Banana 2, scheduled generation",
-      ),
+      label: tl`Nano Banana 2・予約生成`,
       value: (plan) => {
         const spec = getPlanSpec(plan)
         return yesNo(spec.nanoBanana2 && spec.reservation)
       },
     },
     {
-      label: t(
-        "Gemini をフリーコインで（週）",
-        "Gemini on free coins (per week)",
-      ),
+      label: tl`Gemini をフリーコインで（週）`,
       value: (plan) => {
         const count = getPlanSpec(plan).geminiWeeklyImages
         return count > 0 ? toNumber(count) : "—"
       },
     },
     {
-      label: t(
-        "生成画像の保存期間（2027/1/1 から）",
-        "Image retention (from Jan 1, 2027)",
-      ),
+      label: tl`生成画像の保存期間（2027/1/1 から）`,
       value: retentionText,
     },
     {
-      label: t("保護できる生成画像", "Protected images"),
+      label: tl`保護できる生成画像`,
       value: (plan) => {
         const count = getPlanSpec(plan).favoriteHistories
         return count > 0 ? toNumber(count) : "—"
       },
     },
     {
-      label: t("シリーズに入れられる作品", "Works per series"),
+      label: tl`シリーズに入れられる作品`,
       value: (plan) => toNumber(ALBUM_WORKS_LIMIT[plan]),
     },
     {
-      label: t("動画（1 本 / 1 日合計）", "Video (each / per day)"),
+      label: tl`動画（1 本 / 1 日合計）`,
       value: (plan) => {
         const video = getPlanSpec(plan).video
-        return t(
-          `${video.maxDurationSeconds}秒 / ${video.dailyTotalDurationSeconds}秒`,
-          `${video.maxDurationSeconds}s / ${video.dailyTotalDurationSeconds}s`,
-        )
+        return tl`${video.maxDurationSeconds}秒 / ${video.dailyTotalDurationSeconds}秒`
       },
     },
     {
-      label: t("宣伝枠の特典", "Promotion slot perk"),
+      label: tl`宣伝枠の特典`,
       // 宣伝枠の特典はスタンダード・プレミアム（/promotion と利用規約）
       value: (plan) =>
-        plan === "STANDARD" || plan === "PREMIUM"
-          ? t("週 1 作品", "1 a week")
-          : "—",
+        plan === "STANDARD" || plan === "PREMIUM" ? tl`週 1 作品` : "—",
     },
     {
-      label: t("広告の非表示・認証マーク", "No ads, verified badge"),
+      label: tl({
+        message: `広告の非表示・認証マーク`,
+        context: "No ads, verified badge",
+      }),
       value: (plan) => yesNo(getPlanSpec(plan).noAdvertisement),
     },
   ]
 
   const coinRows = [
     {
-      label: t("毎日のフリーコイン", "Daily free coins"),
-      value: t(
-        "その日の 24 時（日本時間）に失効。翌日に持ち越せない",
-        "Expire at midnight JST the same day; no carry-over",
-      ),
+      label: tl`毎日のフリーコイン`,
+      value: tl`その日の 24 時（日本時間）に失効。翌日に持ち越せない`,
     },
     {
-      label: t(
-        "推しで受け取ったフリーコイン",
-        "Free coins received as support",
-      ),
-      value: t(
-        "受け取りから 30 日（1 日 300 枚まで）",
-        "30 days from receipt (up to 300 a day)",
-      ),
+      label: tl`推しで受け取ったフリーコイン`,
+      value: tl`受け取りから 30 日（1 日 300 枚まで）`,
     },
     {
-      label: t("購入したプレミアムコイン", "Purchased premium coins"),
-      value: t("購入日から 3 か月", "3 months from purchase"),
+      label: tl`購入したプレミアムコイン`,
+      value: tl`購入日から 3 か月`,
     },
     {
-      label: t("使われる順番（生成）", "Spending order (generation)"),
-      value: t(
-        "フリーコイン → 足りない分だけプレミアムコイン。同じ種類は期限の近い順",
-        "Free coins first, then premium for the rest; soonest-expiring first",
-      ),
+      label: tl`使われる順番（生成）`,
+      value: tl`フリーコイン → 足りない分だけプレミアムコイン。同じ種類は期限の近い順`,
     },
     {
-      label: t("プレミアムコインの購入", "Buying premium coins"),
+      label: tl`プレミアムコインの購入`,
       value: t(
         "100 枚 80 円から。1,000 枚以上は 1 割おまけ",
         `From 100 for ${toApproxUsdText(80)} (¥80); 10% extra on 1,000+`,
       ),
     },
     {
-      label: t("推しの pt", "Support pt"),
-      value: t(
-        "フリー 1 枚 = 1pt、プレミアム 1 枚 = 10pt",
-        "Free coin = 1pt, premium coin = 10pt",
-      ),
+      label: tl`推しの pt`,
+      value: tl`フリー 1 枚 = 1pt、プレミアム 1 枚 = 10pt`,
     },
   ]
 
   const costRows = [
-    { label: t("通常", "Standard"), value: GENERATION_COIN_COST.standard },
     {
-      label: t("高解像度（1 回 1 枚）", "High resolution (1 per click)"),
+      label: tl({ message: `通常`, context: "Standard" }),
+      value: GENERATION_COIN_COST.standard,
+    },
+    {
+      label: tl`高解像度（1 回 1 枚）`,
       value: GENERATION_COIN_COST.highResolution,
     },
     {
-      label: t("画像から生成（1 回 1 枚）", "Image-to-image (1 per click)"),
+      label: tl`画像から生成（1 回 1 枚）`,
       value: GENERATION_COIN_COST.imageToImage,
     },
     { label: "Nano Banana", value: GENERATION_COIN_COST.nanoBanana },
@@ -199,20 +176,17 @@ export function HelpQuickFacts() {
     >
       <div className="space-y-1">
         <h2 id="help-numbers-title" className="font-bold text-2xl">
-          {t("数字の早見表", "Quick reference")}
+          {tl`数字の早見表`}
         </h2>
         <p className="text-muted-foreground text-sm">
-          {t(
-            "プラン・コイン・上限をまとめました。くわしい条件は各章とプランのページを見てください。",
-            "Plans, coins and limits at a glance. See each section and the plans page for details.",
-          )}
+          {tl`プラン・コイン・上限をまとめました。くわしい条件は各章とプランのページを見てください。`}
         </p>
       </div>
 
       <div className="overflow-x-auto rounded-2xl border bg-card">
         <table className="w-full min-w-[520px] text-xs sm:text-sm">
           <caption className="p-3 text-left font-semibold">
-            {t("プランごとの違い", "By plan")}
+            {tl`プランごとの違い`}
           </caption>
           <thead>
             <tr className="border-t bg-muted/50">
@@ -220,7 +194,7 @@ export function HelpQuickFacts() {
                 scope="col"
                 className="sticky left-0 bg-muted p-2 text-left font-medium"
               >
-                <span className="sr-only">{t("項目", "Item")}</span>
+                <span className="sr-only">{tl`項目`}</span>
               </th>
               {specs.map((spec) => (
                 <th
@@ -255,9 +229,7 @@ export function HelpQuickFacts() {
 
       <div className="grid gap-4 md:grid-cols-[1.4fr_1fr]">
         <div className="rounded-2xl border bg-card">
-          <h3 className="p-3 font-semibold">
-            {t("コインの期限と使われる順", "Coin expiry and order")}
-          </h3>
+          <h3 className="p-3 font-semibold">{tl`コインの期限と使われる順`}</h3>
           <dl className="divide-y border-t text-sm">
             {coinRows.map((row) => (
               <div
@@ -271,9 +243,7 @@ export function HelpQuickFacts() {
           </dl>
         </div>
         <div className="rounded-2xl border bg-card">
-          <h3 className="p-3 font-semibold">
-            {t("生成 1 枚あたりのコイン", "Coins per generated image")}
-          </h3>
+          <h3 className="p-3 font-semibold">{tl`生成 1 枚あたりのコイン`}</h3>
           <dl className="divide-y border-t text-sm">
             {costRows.map((row) => (
               <div
@@ -288,12 +258,9 @@ export function HelpQuickFacts() {
             ))}
           </dl>
           <p className="border-t p-3 text-muted-foreground text-xs leading-5">
-            {t(
-              "失敗した分のコインは使われません。Gemini の週の枠は毎週月曜 0 時（日本時間）に戻り、超えた分はプレミアムコインで作れます。",
-              "Failed images use no coins. The weekly Gemini allowance resets Mondays at 0:00 JST; beyond it, use premium coins.",
-            )}{" "}
+            {tl`失敗した分のコインは使われません。Gemini の週の枠は毎週月曜 0 時（日本時間）に戻り、超えた分はプレミアムコインで作れます。`}{" "}
             <Link to="/plus" className="underline">
-              {t("プランを比べる", "Compare plans")}
+              {tl`プランを比べる`}
             </Link>
           </p>
         </div>

@@ -1,3 +1,4 @@
+import { useLingui } from "@lingui/react/macro"
 import { useMutation, useQuery } from "@apollo/client/index"
 import { graphql } from "gql.tada"
 import { PlusIcon } from "lucide-react"
@@ -91,7 +92,7 @@ function BubblePosition(props: { children: React.ReactNode }) {
 }
 
 function OwnUserProfileStatus(props: { statusText: string | null }) {
-  const t = useTranslation()
+  const { t } = useLingui()
   const { data } = useQuery(viewerUserStatusQuery)
   const [isOpen, setIsOpen] = useState(false)
 
@@ -117,7 +118,7 @@ function OwnUserProfileStatus(props: { statusText: string | null }) {
               {text}
               {!isVisible && (
                 <span className="ml-1.5 whitespace-nowrap text-xs">
-                  {t("（非表示）", "(Hidden)")}
+                  {t`（非表示）`}
                 </span>
               )}
             </span>
@@ -126,7 +127,7 @@ function OwnUserProfileStatus(props: { statusText: string | null }) {
               <span className="flex size-5 shrink-0 items-center justify-center rounded-full bg-foreground text-background">
                 <PlusIcon className="size-3.5" strokeWidth={3} />
               </span>
-              {t("ステータスを設定", "Set a status")}
+              {t`ステータスを設定`}
             </span>
           )}
         </button>
@@ -165,6 +166,7 @@ function UserStatusDialog(props: {
   onClose: () => void
 }) {
   const t = useTranslation()
+  const { t: tl } = useLingui()
   const [text, setText] = useState(props.text)
   const [isVisible, setIsVisible] = useState(props.isVisible)
   const [expiryChoice, setExpiryChoice] = useState<ExpiryChoice>(
@@ -189,13 +191,11 @@ function UserStatusDialog(props: {
           },
         },
       })
-      toast(t("ステータスを更新しました", "Status updated"))
+      toast(tl`ステータスを更新しました`)
       props.onClose()
     } catch (error) {
       toast.error(
-        error instanceof Error
-          ? error.message
-          : t("更新できませんでした", "Could not update"),
+        error instanceof Error ? error.message : tl`更新できませんでした`,
       )
     }
   }
@@ -205,10 +205,7 @@ function UserStatusDialog(props: {
       ? [
           {
             value: KEEP_EXPIRY as ExpiryChoice,
-            label: t(
-              `今の期限（${formatExpiresAt(props.expiresAt)}）`,
-              `Current (${formatExpiresAt(props.expiresAt)})`,
-            ),
+            label: tl`今の期限（${formatExpiresAt(props.expiresAt)}）`,
           },
         ]
       : []),
@@ -222,18 +219,15 @@ function UserStatusDialog(props: {
     <Dialog open onOpenChange={(open) => !open && props.onClose()}>
       <DialogContent>
         <DialogHeader>
-          <DialogTitle>{t("ステータス", "Status")}</DialogTitle>
+          <DialogTitle>{tl`ステータス`}</DialogTitle>
         </DialogHeader>
         <div className="space-y-4">
           <div className="space-y-1.5">
             <Input
-              aria-label={t("ステータス", "Status")}
+              aria-label={tl`ステータス`}
               value={text}
               onChange={(event) => setText(event.target.value)}
-              placeholder={t(
-                "例: 今週は忙しいので投稿をお休みします",
-                "e.g. Taking a break from posting this week",
-              )}
+              placeholder={tl`例: 今週は忙しいので投稿をお休みします`}
             />
             <p
               className={cn(
@@ -245,9 +239,7 @@ function UserStatusDialog(props: {
             </p>
           </div>
           <fieldset className="space-y-2">
-            <legend className="mb-2 text-sm">
-              {t("自動で消すまでの時間", "Clear after")}
-            </legend>
+            <legend className="mb-2 text-sm">{tl`自動で消すまでの時間`}</legend>
             <div className="flex flex-wrap gap-2">
               {options.map((option) => (
                 <button
@@ -269,7 +261,7 @@ function UserStatusDialog(props: {
           </fieldset>
           <div className="flex items-center justify-between gap-4">
             <label htmlFor={SWITCH_ID} className="cursor-pointer text-sm">
-              {t("プロフィールに表示する", "Show on my profile")}
+              {tl`プロフィールに表示する`}
             </label>
             <Switch
               id={SWITCH_ID}
@@ -284,11 +276,11 @@ function UserStatusDialog(props: {
                 disabled={loading}
                 onClick={() => save("")}
               >
-                {t("消す", "Clear")}
+                {tl`消す`}
               </Button>
             )}
             <Button disabled={loading || isTooLong} onClick={() => save(text)}>
-              {t("保存", "Save")}
+              {tl`保存`}
             </Button>
           </div>
         </div>

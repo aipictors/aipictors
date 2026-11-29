@@ -1,3 +1,4 @@
+import { useLingui } from "@lingui/react/macro"
 import { useLocation } from "@remix-run/react"
 import { Link, useNavigate } from "~/lib/app/locale-router"
 import { HashIcon, SearchIcon, TrendingUpIcon } from "lucide-react"
@@ -57,6 +58,7 @@ function TagImageCard(props: {
  */
 export function TagsIndexView(props: Props) {
   const t = useTranslation()
+  const { t: tl } = useLingui()
   const navigate = useNavigate()
   const location = useLocation()
   const locale = getPathLocale(location.pathname)
@@ -87,7 +89,7 @@ export function TagsIndexView(props: Props) {
   const jsonLd = {
     "@context": "https://schema.org",
     "@type": "CollectionPage",
-    name: t("タグ一覧", "Tags"),
+    name: tl({ message: `タグ一覧`, context: "Tags" }),
     url: `${homeUrl}/tags`,
     mainEntity: {
       "@type": "ItemList",
@@ -117,18 +119,13 @@ export function TagsIndexView(props: Props) {
         <div className="relative max-w-2xl space-y-3">
           <p className="flex items-center gap-1 font-medium text-muted-foreground text-xs">
             <HashIcon className="size-3.5" />
-            {t("タグ", "Tags")}
+            {tl`タグ`}
           </p>
           <h1 className="font-bold text-2xl tracking-tight md:text-3xl">
-            {props.isSensitive
-              ? t("R18 のタグ", "R18 tags")
-              : t("タグからAIイラストを探す", "Find AI art by tag")}
+            {props.isSensitive ? tl`R18 のタグ` : tl`タグからAIイラストを探す`}
           </h1>
           <p className="text-muted-foreground text-sm leading-relaxed">
-            {t(
-              "作品に付けられたタグから、好きなジャンル・キャラクター・雰囲気のAIイラストを探せます。タグ名を入れるとそのタグの作品一覧を開きます。",
-              "Find AI illustrations by genre, character or mood. Enter a tag name to open its works.",
-            )}
+            {tl`作品に付けられたタグから、好きなジャンル・キャラクター・雰囲気のAIイラストを探せます。タグ名を入れるとそのタグの作品一覧を開きます。`}
           </p>
           <form onSubmit={onSubmit} className="flex gap-2 pt-1">
             <div className="relative flex-1">
@@ -136,23 +133,20 @@ export function TagsIndexView(props: Props) {
               <Input
                 value={text}
                 onChange={(event) => setText(event.target.value)}
-                placeholder={t("タグ名（例: 猫耳、夜景）", "Tag name")}
+                placeholder={tl`タグ名（例: 猫耳、夜景）`}
                 className="h-11 rounded-full pl-9"
-                aria-label={t("タグ名", "Tag name")}
+                aria-label={tl`タグ名`}
               />
             </div>
             <Button type="submit" className="h-11 rounded-full px-5">
               <SearchIcon className="mr-1 size-4" />
-              {t("開く", "Open")}
+              {tl`開く`}
             </Button>
           </form>
           <p className="text-muted-foreground text-xs">
-            {t(
-              "タイトルや説明からも探したいときは",
-              "To search titles too, use ",
-            )}
+            {tl`タイトルや説明からも探したいときは`}
             <Link to="/search" className="text-primary hover:underline">
-              {t("作品検索", "Search")}
+              {tl({ message: `作品検索`, context: "Search" })}
             </Link>
             {t("へ", "")}
           </p>
@@ -168,10 +162,10 @@ export function TagsIndexView(props: Props) {
               className="flex items-center gap-1.5 font-bold text-lg md:text-xl"
             >
               <TrendingUpIcon className="size-5 text-rose-500" />
-              {t("いま増えているタグ", "Trending tags")}
+              {tl`いま増えているタグ`}
             </h2>
             <p className="text-muted-foreground text-xs">
-              {t("最近の投稿で多く使われているタグ", "Used a lot recently")}
+              {tl`最近の投稿で多く使われているタグ`}
             </p>
           </div>
           <div className="grid grid-cols-2 gap-3 sm:grid-cols-3 lg:grid-cols-4 xl:grid-cols-6">
@@ -182,10 +176,7 @@ export function TagsIndexView(props: Props) {
                 name={tag.label}
                 thumbnailUrl={tag.thumbnailUrl}
                 isPriority={index < 6}
-                caption={t(
-                  `最近 ${tag.worksCount.toLocaleString()}件`,
-                  `${tag.worksCount.toLocaleString()} recent works`,
-                )}
+                caption={tl`最近 ${tag.worksCount.toLocaleString()}件`}
               />
             ))}
           </div>
@@ -199,7 +190,7 @@ export function TagsIndexView(props: Props) {
             id="popular-tags-heading"
             className="font-bold text-lg md:text-xl"
           >
-            {t("人気のタグ", "Popular tags")}
+            {tl`人気のタグ`}
           </h2>
           <div className="grid grid-cols-3 gap-2 sm:grid-cols-4 md:gap-3 lg:grid-cols-6 xl:grid-cols-8">
             {popularTags.map((tag) => (
@@ -218,7 +209,7 @@ export function TagsIndexView(props: Props) {
       {commonTags.length > 0 && (
         <section aria-labelledby="common-tags-heading" className="space-y-4">
           <h2 id="common-tags-heading" className="font-bold text-lg md:text-xl">
-            {t("定番のタグ", "Common tags")}
+            {tl`定番のタグ`}
           </h2>
           <div className="flex flex-wrap gap-2">
             {commonTags.map((tag) => (
@@ -237,13 +228,10 @@ export function TagsIndexView(props: Props) {
 
       <section className="rounded-2xl border bg-muted/30 p-5 text-muted-foreground text-sm leading-relaxed md:p-7">
         <h2 className="mb-2 font-bold text-base text-foreground">
-          {t("タグについて", "About tags")}
+          {tl`タグについて`}
         </h2>
         <p>
-          {t(
-            "Aipictors では投稿者が作品にタグを付けています。タグのページでは、そのタグが付いた作品を人気順・新着順で見られるほか、関連するタグやよく投稿しているユーザーもわかります。気になるタグはフォローすると、新しい作品をホームで確認できます。",
-            "Creators add tags to their works. Each tag page lists works by popularity or date, with related tags and top creators. Follow a tag to see new works on your home feed.",
-          )}
+          {tl`Aipictors では投稿者が作品にタグを付けています。タグのページでは、そのタグが付いた作品を人気順・新着順で見られるほか、関連するタグやよく投稿しているユーザーもわかります。気になるタグはフォローすると、新しい作品をホームで確認できます。`}
         </p>
       </section>
     </div>

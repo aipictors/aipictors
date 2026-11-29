@@ -1,8 +1,8 @@
+import { useLingui } from "@lingui/react/macro"
 import { useQuery } from "@apollo/client/index"
 import { Link } from "~/lib/app/locale-router"
 import { graphql } from "gql.tada"
 import { XIcon } from "lucide-react"
-import { useTranslation } from "~/hooks/use-translation"
 import { useViewerRatings } from "~/hooks/use-viewer-ratings"
 import { toResizedImageUrl } from "~/utils/resized-image-url"
 
@@ -15,7 +15,7 @@ type Props = {
  * お気に入りタグのカード。新しい作品を見せて、どんなタグか分かるようにする
  */
 export function FollowedTag(props: Props) {
-  const t = useTranslation()
+  const { t } = useLingui()
   const viewerRatings = useViewerRatings()
 
   const { data, loading } = useQuery(followedTagLatestWorksQuery, {
@@ -59,7 +59,7 @@ export function FollowedTag(props: Props) {
           {props.name}
           {!loading && works.length === 0 && (
             <span className="ml-2 font-normal text-muted-foreground text-xs">
-              {t("まだ作品がありません", "No works yet")}
+              {t`まだ作品がありません`}
             </span>
           )}
         </p>
@@ -67,8 +67,8 @@ export function FollowedTag(props: Props) {
       <button
         type="button"
         onClick={props.onClick}
-        aria-label={t(`#${props.name} を解除`, `Remove #${props.name}`)}
-        title={t("解除", "Remove")}
+        aria-label={t`#${props.name} を解除`}
+        title={t({ message: `解除`, context: "Remove" })}
         className="absolute top-1.5 right-1.5 flex size-7 items-center justify-center rounded-full bg-black/55 text-white backdrop-blur-sm transition hover:bg-black/75"
       >
         <XIcon className="size-4" />

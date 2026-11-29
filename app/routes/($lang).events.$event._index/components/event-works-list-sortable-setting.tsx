@@ -1,3 +1,4 @@
+import { useLingui } from "@lingui/react/macro"
 import { ChevronDown, ChevronUp } from "lucide-react"
 import { Drawer, DrawerContent, DrawerTrigger } from "~/components/ui/drawer"
 import type { SortType } from "~/types/sort-type"
@@ -5,7 +6,6 @@ import { SortListSelector } from "~/components/sort-list-selector"
 import type { IntrospectionEnum } from "~/lib/introspection-enum"
 import { Button } from "~/components/ui/button"
 import { Dialog, DialogTrigger, DialogContent } from "~/components/ui/dialog"
-import { useTranslation } from "~/hooks/use-translation"
 
 type Props = {
   nowSort: SortType
@@ -26,8 +26,8 @@ type Props = {
 /**
  * 作品一覧の並び順設定コンポーネント
  */
-export function EventWorksListSortableSetting (props: Props) {
-  const t = useTranslation()
+export function EventWorksListSortableSetting(props: Props) {
+  const { t } = useLingui()
 
   /**
    * 並び順のラベルを取得する関数
@@ -35,19 +35,19 @@ export function EventWorksListSortableSetting (props: Props) {
   const getLabel = (nowOrderBy: IntrospectionEnum<"WorkOrderBy">) => {
     switch (nowOrderBy) {
       case "LIKES_COUNT":
-        return t("いいね！順", "Likes Count")
+        return t`いいね！順`
       case "BOOKMARKS_COUNT":
-        return t("ブックマーク順", "Bookmarks Count")
+        return t`ブックマーク順`
       case "COMMENTS_COUNT":
-        return t("コメント順", "Comments Count")
+        return t`コメント順`
       case "VIEWS_COUNT":
-        return t("閲覧数順", "Views Count")
+        return t`閲覧数順`
       case "DATE_CREATED":
-        return t("日付順", "Date Created")
+        return t`日付順`
       case "NAME":
-        return t("タイトル順", "Title")
+        return t`タイトル順`
       default:
-        return t("日付順", "Date Created")
+        return t`日付順`
     }
   }
   const onClickLikeSortButton = () => {
@@ -143,43 +143,43 @@ export function EventWorksListSortableSetting (props: Props) {
                       {
                         sort: "ASC",
                         sortType: "LIKES_COUNT",
-                        label: t("いいね！順", "Likes Count"),
+                        label: t`いいね！順`,
                         callback: onClickLikeSortButton,
                       },
                       {
                         sort: "ASC",
                         sortType: "BOOKMARKS_COUNT",
-                        label: t("ブックマーク順", "Bookmarks Count"),
+                        label: t`ブックマーク順`,
                         callback: onClickBookmarkSortButton,
                       },
                       {
                         sort: "ASC",
                         sortType: "COMMENTS_COUNT",
-                        label: t("コメント順", "Comments Count"),
+                        label: t`コメント順`,
                         callback: onClickCommentSortButton,
                       },
                       {
                         sort: "ASC",
                         sortType: "VIEWS_COUNT",
-                        label: t("閲覧数順", "Views Count"),
+                        label: t`閲覧数順`,
                         callback: onClickViewSortButton,
                       },
                       {
                         sort: "ASC",
                         sortType: "NAME",
-                        label: t("タイトル順", "Title"),
+                        label: t`タイトル順`,
                         callback: onClickTitleSortButton,
                       },
                       {
                         sort: "ASC",
                         sortType: "WORK_TYPE",
-                        label: t("種別順", "Work Type"),
+                        label: t`種別順`,
                         callback: onClickWorkTypeSortButton,
                       },
                       {
                         sort: "ASC",
                         sortType: "DATE_CREATED",
-                        label: t("日付順", "Date Created"),
+                        label: t`日付順`,
                         callback: onClickDateSortButton,
                       },
                     ]
@@ -187,43 +187,43 @@ export function EventWorksListSortableSetting (props: Props) {
                       {
                         sort: "ASC",
                         sortType: "LIKES_COUNT",
-                        label: t("いいね！順", "Likes Count"),
+                        label: t`いいね！順`,
                         callback: onClickLikeSortButton,
                       },
                       {
                         sort: "ASC",
                         sortType: "BOOKMARKS_COUNT",
-                        label: t("ブックマーク順", "Bookmarks Count"),
+                        label: t`ブックマーク順`,
                         callback: onClickBookmarkSortButton,
                       },
                       {
                         sort: "ASC",
                         sortType: "COMMENTS_COUNT",
-                        label: t("コメント順", "Comments Count"),
+                        label: t`コメント順`,
                         callback: onClickCommentSortButton,
                       },
                       {
                         sort: "ASC",
                         sortType: "VIEWS_COUNT",
-                        label: t("閲覧数順", "Views Count"),
+                        label: t`閲覧数順`,
                         callback: onClickViewSortButton,
                       },
                       {
                         sort: "ASC",
                         sortType: "NAME",
-                        label: t("タイトル順", "Title"),
+                        label: t`タイトル順`,
                         callback: onClickTitleSortButton,
                       },
                       {
                         sort: "ASC",
                         sortType: "WORK_TYPE",
-                        label: t("種別順", "Work Type"),
+                        label: t`種別順`,
                         callback: onClickWorkTypeSortButton,
                       },
                       {
                         sort: "ASC",
                         sortType: "DATE_CREATED",
-                        label: t("日付順", "Date Created"),
+                        label: t`日付順`,
                         callback: onClickDateSortButton,
                       },
                     ]
@@ -250,43 +250,43 @@ export function EventWorksListSortableSetting (props: Props) {
                       {
                         sort: "ASC",
                         sortType: "LIKES_COUNT",
-                        label: t("いいね！順", "Likes Count"),
+                        label: t`いいね！順`,
                         callback: onClickLikeSortButton,
                       },
                       {
                         sort: "ASC",
                         sortType: "BOOKMARKS_COUNT",
-                        label: t("ブックマーク順", "Bookmarks Count"),
+                        label: t`ブックマーク順`,
                         callback: onClickBookmarkSortButton,
                       },
                       {
                         sort: "ASC",
                         sortType: "COMMENTS_COUNT",
-                        label: t("コメント順", "Comments Count"),
+                        label: t`コメント順`,
                         callback: onClickCommentSortButton,
                       },
                       {
                         sort: "ASC",
                         sortType: "VIEWS_COUNT",
-                        label: t("閲覧数順", "Views Count"),
+                        label: t`閲覧数順`,
                         callback: onClickViewSortButton,
                       },
                       {
                         sort: "ASC",
                         sortType: "NAME",
-                        label: t("タイトル順", "Title"),
+                        label: t`タイトル順`,
                         callback: onClickTitleSortButton,
                       },
                       {
                         sort: "ASC",
                         sortType: "WORK_TYPE",
-                        label: t("種別順", "Work Type"),
+                        label: t`種別順`,
                         callback: onClickWorkTypeSortButton,
                       },
                       {
                         sort: "ASC",
                         sortType: "DATE_CREATED",
-                        label: t("日付順", "Date Created"),
+                        label: t`日付順`,
                         callback: onClickDateSortButton,
                       },
                     ]
@@ -294,43 +294,43 @@ export function EventWorksListSortableSetting (props: Props) {
                       {
                         sort: "ASC",
                         sortType: "LIKES_COUNT",
-                        label: t("いいね！順", "Likes Count"),
+                        label: t`いいね！順`,
                         callback: onClickLikeSortButton,
                       },
                       {
                         sort: "ASC",
                         sortType: "BOOKMARKS_COUNT",
-                        label: t("ブックマーク順", "Bookmarks Count"),
+                        label: t`ブックマーク順`,
                         callback: onClickBookmarkSortButton,
                       },
                       {
                         sort: "ASC",
                         sortType: "COMMENTS_COUNT",
-                        label: t("コメント順", "Comments Count"),
+                        label: t`コメント順`,
                         callback: onClickCommentSortButton,
                       },
                       {
                         sort: "ASC",
                         sortType: "VIEWS_COUNT",
-                        label: t("閲覧数順", "Views Count"),
+                        label: t`閲覧数順`,
                         callback: onClickViewSortButton,
                       },
                       {
                         sort: "ASC",
                         sortType: "NAME",
-                        label: t("タイトル順", "Title"),
+                        label: t`タイトル順`,
                         callback: onClickTitleSortButton,
                       },
                       {
                         sort: "ASC",
                         sortType: "WORK_TYPE",
-                        label: t("種別順", "Work Type"),
+                        label: t`種別順`,
                         callback: onClickWorkTypeSortButton,
                       },
                       {
                         sort: "ASC",
                         sortType: "DATE_CREATED",
-                        label: t("日付順", "Date Created"),
+                        label: t`日付順`,
                         callback: onClickDateSortButton,
                       },
                     ]

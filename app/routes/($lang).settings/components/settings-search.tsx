@@ -1,3 +1,4 @@
+import { useLingui } from "@lingui/react/macro"
 import { ChevronRight, SearchIcon, XIcon } from "lucide-react"
 import { useMemo } from "react"
 import { Input } from "~/components/ui/input"
@@ -16,7 +17,7 @@ type InputProps = {
  * 設定の上の検索欄
  */
 export function SettingsSearchInput(props: InputProps) {
-  const t = useTranslation()
+  const { t } = useLingui()
 
   return (
     <div className="relative">
@@ -33,18 +34,15 @@ export function SettingsSearchInput(props: InputProps) {
           }
           if (event.key === "Escape") props.onChange("")
         }}
-        placeholder={t(
-          "設定を検索（例: パスワード、通知、R18）",
-          "Search settings (e.g. password, notifications, R18)",
-        )}
-        aria-label={t("設定を検索", "Search settings")}
+        placeholder={t`設定を検索（例: パスワード、通知、R18）`}
+        aria-label={t`設定を検索`}
         className="h-11 rounded-full pr-10 pl-9 [&::-webkit-search-cancel-button]:hidden"
       />
       {props.query !== "" && (
         <button
           type="button"
           onClick={() => props.onChange("")}
-          aria-label={t("検索をやめる", "Clear search")}
+          aria-label={t`検索をやめる`}
           className="-translate-y-1/2 absolute top-1/2 right-2 rounded-full p-1.5 text-muted-foreground hover:bg-muted"
         >
           <XIcon className="size-4" />
@@ -64,16 +62,14 @@ type ResultsProps = {
  */
 export function SettingsSearchResults(props: ResultsProps) {
   const t = useTranslation()
+  const { t: tl } = useLingui()
 
   const results = useMemo(() => searchSettings(props.query), [props.query])
 
   if (results.length === 0) {
     return (
       <div className="rounded-xl border px-4 py-10 text-center text-muted-foreground text-sm">
-        {t(
-          `「${props.query}」に当てはまる設定は見つかりませんでした`,
-          `No settings match "${props.query}"`,
-        )}
+        {tl`「${props.query}」に当てはまる設定は見つかりませんでした`}
       </div>
     )
   }
@@ -81,7 +77,7 @@ export function SettingsSearchResults(props: ResultsProps) {
   return (
     <div className="space-y-2">
       <p className="px-1 text-muted-foreground text-xs">
-        {t(`${results.length} 件の設定`, `${results.length} settings`)}
+        {tl`${results.length} 件の設定`}
       </p>
       <ul className="divide-y overflow-hidden rounded-xl border">
         {results.map((entry) => (

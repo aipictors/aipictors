@@ -1,9 +1,9 @@
+import { useLingui } from "@lingui/react/macro"
 import { ChevronRightIcon, Trophy } from "lucide-react"
 import { useEffect, useState } from "react"
 import { HideCoinSupportButton } from "~/components/hide-coin-support-button"
 import { SupportRankAvatar } from "~/components/support-rank-avatar"
 import { useHideCoinSupport } from "~/hooks/use-hide-coin-support"
-import { useTranslation } from "~/hooks/use-translation"
 import { Link } from "~/lib/app/locale-router"
 
 type SupportRankingItem = {
@@ -48,7 +48,7 @@ export function UserSupportRankingSection(props: Props) {
 }
 
 function UserSupportRankingSectionContent(props: Props) {
-  const t = useTranslation()
+  const { t } = useLingui()
   const limit = props.limit ?? 5
   const [items, setItems] = useState<SupportRankingItem[]>([])
   const [isLoading, setIsLoading] = useState(true)
@@ -83,8 +83,8 @@ function UserSupportRankingSectionContent(props: Props) {
 
   const toName = (row: SupportRankingItem) =>
     row.isAnonymous
-      ? row.userName || t("匿名", "Anonymous")
-      : row.userName || row.userLogin || t("匿名", "Anonymous")
+      ? row.userName || t`匿名`
+      : row.userName || row.userLogin || t`匿名`
 
   const toUserLink = (row: SupportRankingItem) =>
     row.isAnonymous || !row.userLogin ? null : `/users/${row.userLogin}`
@@ -97,14 +97,14 @@ function UserSupportRankingSectionContent(props: Props) {
       <div className="flex items-center justify-between gap-3">
         <h2 className="flex items-center gap-2 font-bold text-lg tracking-tight md:text-xl">
           <Trophy className="size-5 text-rose-500" />
-          {t("推してくれている人", "Top supporters")}
+          {t`推してくれている人`}
         </h2>
         <div className="flex shrink-0 items-center gap-2">
           <Link
             to={`/users/${props.targetUserLogin}/supports`}
             className="flex shrink-0 items-center text-muted-foreground text-sm transition-colors hover:text-foreground"
           >
-            {t("もっと見る", "See more")}
+            {t({ message: `もっと見る`, context: "See more" })}
             <ChevronRightIcon className="size-4" />
           </Link>
           {/* その場で推しを表示しない設定にする入口 */}

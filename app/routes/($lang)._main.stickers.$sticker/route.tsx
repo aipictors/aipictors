@@ -1,3 +1,4 @@
+import { useLingui } from "@lingui/react/macro"
 import {
   StickerArticle,
   StickerArticleFragment,
@@ -17,7 +18,6 @@ import {
   StickerList,
   StickerListItemFragment,
 } from "~/routes/($lang)._main.stickers._index/components/sticker-list"
-import { useTranslation } from "~/hooks/use-translation"
 import { config, META } from "~/config"
 import { createMeta } from "~/utils/create-meta"
 
@@ -106,10 +106,10 @@ export const headers: HeadersFunction = () => ({
 /**
  * スタンプの詳細
  */
-export default function Sticker () {
+export default function Sticker() {
   const data = useLoaderData<typeof loader>()
 
-  const t = useTranslation()
+  const { t } = useLingui()
 
   const { sticker } = data
   const pageUrl = `${SITE_URL}/stickers/${sticker.id}`
@@ -150,24 +150,19 @@ export default function Sticker () {
       {data.creatorStickers.length > 0 && (
         <section className="flex flex-col gap-3">
           <h2 className="font-bold text-base">
-            {t(
-              `${sticker.user.name} さんのスタンプ`,
-              `Stickers by ${sticker.user.name}`,
-            )}
+            {t`${sticker.user.name} さんのスタンプ`}
           </h2>
           <StickerList stickers={data.creatorStickers} />
         </section>
       )}
       <section className="flex flex-col gap-3">
         <div className="flex items-center justify-between gap-3">
-          <h2 className="font-bold text-base">
-            {t("人気のスタンプ", "Popular stickers")}
-          </h2>
+          <h2 className="font-bold text-base">{t`人気のスタンプ`}</h2>
           <Link
             to="/stickers?sort=popular"
             className="shrink-0 text-muted-foreground text-xs hover:text-foreground"
           >
-            {t("もっと見る", "See more")}
+            {t({ message: `もっと見る`, context: "See more" })}
           </Link>
         </div>
         <StickerList stickers={data.stickers} />

@@ -1,3 +1,4 @@
+import { useLingui } from "@lingui/react/macro"
 import { Avatar, AvatarFallback, AvatarImage } from "~/components/ui/avatar"
 import { useTranslation } from "~/hooks/use-translation"
 import { Link } from "~/lib/app/locale-router"
@@ -13,14 +14,13 @@ export function SearchSidebar(props: {
   pagePrefix: string
 }) {
   const t = useTranslation()
+  const { t: tl } = useLingui()
   const { data, pagePrefix } = props
 
   return (
     <aside className="hidden space-y-10 xl:block">
       <section>
-        <h2 className="mb-4 font-bold text-lg">
-          {t("人気のイラストタグ", "Popular Illustration Tags")}
-        </h2>
+        <h2 className="mb-4 font-bold text-lg">{tl`人気のイラストタグ`}</h2>
         <div className="flex flex-wrap gap-2">
           {data.popularTags.map((tag) => (
             <Link
@@ -35,9 +35,7 @@ export function SearchSidebar(props: {
       </section>
 
       <section>
-        <h2 className="mb-4 font-bold text-lg">
-          {t("人気ランキング", "Popular Ranking")}
-        </h2>
+        <h2 className="mb-4 font-bold text-lg">{tl`人気ランキング`}</h2>
         <div className="space-y-4">
           {data.rankingWorks.map((work, index) => (
             <Link

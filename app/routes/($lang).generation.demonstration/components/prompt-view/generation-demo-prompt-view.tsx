@@ -1,3 +1,4 @@
+import { useLingui } from "@lingui/react/macro"
 import { AutoResizeTextarea } from "~/components/auto-resize-textarea"
 import { Button } from "~/components/ui/button"
 import { Dialog, DialogTrigger } from "~/components/ui/dialog"
@@ -7,10 +8,9 @@ import { PromptCategoriesDialogContent } from "~/routes/($lang).generation._inde
 import { useGenerationContext } from "~/routes/($lang).generation._index/hooks/use-generation-context"
 import { BookTextIcon } from "lucide-react"
 import { useBoolean } from "usehooks-ts"
-import { useTranslation } from "~/hooks/use-translation"
 import { removeEmptyPromptParts as formatPromptTextForKeyWord } from "~/routes/($lang).generation._index/utils/format-prompt-text"
 
-export function GenerationDemoPromptView () {
+export function GenerationDemoPromptView() {
   const context = useGenerationContext()
 
   const formattedPromptText = formatPromptTextForKeyWord(
@@ -41,26 +41,20 @@ export function GenerationDemoPromptView () {
 
   const { value, setTrue, setFalse } = useBoolean()
 
-  const t = useTranslation()
+  const { t } = useLingui()
 
   return (
     <>
       <GenerationViewCard
         title={
           context.config.languageUsedForPrompt === null
-            ? t("つくりたい画像", "Prompts")
-            : t("つくりたい画像", "Text For Generation")
+            ? t`つくりたい画像`
+            : t({ message: `つくりたい画像`, context: "Text For Generation" })
         }
         tooltip={
           context.config.languageUsedForPrompt === null
-            ? t(
-                "生成したいイラストの要素をキーワードから選んでください。",
-                "Select the elements you want to generate from the keywords",
-              )
-            : t(
-                "生成したいイラストを言葉で入力してください。文章からAIでプロンプトを自動生成します。",
-                "Please enter the illustration you want to generate in words.",
-              )
+            ? t`生成したいイラストの要素をキーワードから選んでください。`
+            : t`生成したいイラストを言葉で入力してください。文章からAIでプロンプトを自動生成します。`
         }
         action={
           <div className="block">
@@ -75,14 +69,12 @@ export function GenerationDemoPromptView () {
             className="hidden h-full min-h-48 resize-none font-mono md:block md:min-h-16"
             placeholder={
               context.config.languageUsedForPrompt === null
-                ? t(
-                    "きつね, 美しいねこ　など",
-                    "Please enter the elements you want to generate in keywords",
-                  )
-                : t(
-                    "きつね, 美しいねこ　など",
-                    "Please enter the illustration you want to generate in words. Example: cute girl",
-                  )
+                ? t`きつね, 美しいねこ　など`
+                : t({
+                    message: `きつね, 美しいねこ　など`,
+                    context:
+                      "Please enter the illustration you want to generate in words. Example: cute girl",
+                  })
             }
             value={context.config.promptText}
             onChange={(event) => {
@@ -97,14 +89,8 @@ export function GenerationDemoPromptView () {
             className="block h-full min-h-48 resize-none font-mono md:hidden md:min-h-16"
             placeholder={
               context.config.languageUsedForPrompt === null
-                ? t(
-                    "生成キーワード例: 1 girl, masterpiece",
-                    "Please enter the elements you want to generate in keywords",
-                  )
-                : t(
-                    "生成キーワード例: 1 女の子, 名作",
-                    "Please input words you want to generate",
-                  )
+                ? t`生成キーワード例: 1 girl, masterpiece`
+                : t`生成キーワード例: 1 女の子, 名作`
             }
             value={context.config.promptText}
             onChange={(event) => {
@@ -130,7 +116,7 @@ export function GenerationDemoPromptView () {
                   size={"sm"}
                   className="sticky bottom-0 w-full"
                 >
-                  {t("キーワードから選ぶ", "Select from keywords")}
+                  {t`キーワードから選ぶ`}
                 </Button>
               </DialogTrigger>
               <PromptCategoriesDialogContent

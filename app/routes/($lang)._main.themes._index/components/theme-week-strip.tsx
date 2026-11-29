@@ -1,3 +1,4 @@
+import { useLingui } from "@lingui/react/macro"
 import { Link } from "~/lib/app/locale-router"
 import { LockIcon } from "lucide-react"
 import { useEffect, useRef } from "react"
@@ -35,6 +36,7 @@ const WEEK_DAYS_EN = ["Sun", "Mon", "Tue", "Wed", "Thu", "Fri", "Sat"]
  */
 export function ThemeWeekStrip(props: Props) {
   const t = useTranslation()
+  const { t: tl } = useLingui()
 
   const scrollerRef = useRef<HTMLDivElement>(null)
 
@@ -69,7 +71,11 @@ export function ThemeWeekStrip(props: Props) {
         const isSelected = key === props.selectedKey
         const isToday = key === props.todayKey
         const isFuture = time > todayTime
-        const weekDay = new Date(theme.year, theme.month - 1, theme.day).getDay()
+        const weekDay = new Date(
+          theme.year,
+          theme.month - 1,
+          theme.day,
+        ).getDay()
         const worksCount =
           isSelected && props.selectedWorksCount !== undefined
             ? props.selectedWorksCount
@@ -123,7 +129,7 @@ export function ThemeWeekStrip(props: Props) {
               </span>
               {isToday ? (
                 <span className="rounded-full bg-fuchsia-500 px-1.5 py-0.5 font-bold text-[10px] text-white">
-                  {t("今日", "Today")}
+                  {tl`今日`}
                 </span>
               ) : isFuture ? (
                 <LockIcon className="size-3 text-muted-foreground" />
@@ -140,7 +146,7 @@ export function ThemeWeekStrip(props: Props) {
               </p>
               {!isFuture && (
                 <p className="mt-0.5 text-[10px] text-white/80">
-                  {t(`${worksCount}作品`, `${worksCount} works`)}
+                  {tl`${worksCount}作品`}
                 </p>
               )}
             </div>

@@ -1,3 +1,4 @@
+import { useLingui } from "@lingui/react/macro"
 import { isApolloError } from "@apollo/client/errors"
 import { useMutation, useSuspenseQuery } from "@apollo/client/index"
 import { graphql } from "gql.tada"
@@ -6,14 +7,13 @@ import { toast } from "sonner"
 import { Button } from "~/components/ui/button"
 import { Input } from "~/components/ui/input"
 import { AuthContext } from "~/contexts/auth-context"
-import { useTranslation } from "~/hooks/use-translation"
 import { isValidUserLogin } from "~/utils/is-valid-user-login"
 
 const isValidLogin = isValidUserLogin
 
 export function AccountLoginForm() {
   const appContext = useContext(AuthContext)
-  const t = useTranslation()
+  const { t } = useLingui()
 
   const { data = null } = useSuspenseQuery(viewerUserQuery, {
     skip: appContext.isLoading,
@@ -24,12 +24,7 @@ export function AccountLoginForm() {
 
   const handleSubmit = async () => {
     if (!isValidLogin(userId)) {
-      toast(
-        t(
-          "ユーザIDは半角英字を含み、英数字・「_」「-」のみ使用可能です",
-          "User ID must contain letters and may only use a-z, 0-9, _ or -",
-        ),
-      )
+      toast(t`ユーザIDは半角英字を含み、英数字・「_」「-」のみ使用可能です`)
       return
     }
 
@@ -42,10 +37,10 @@ export function AccountLoginForm() {
       setUserId("")
       // トークンに保持している login を新しいユーザIDに更新する
       await appContext.refresh()
-      toast(t("ユーザIDを変更しました", "User ID updated successfully"))
+      toast(t`ユーザIDを変更しました`)
     } catch (error) {
       if (error instanceof Error && isApolloError(error)) {
-        toast(t("ユーザIDの変更に失敗しました", "Failed to update User ID"))
+        toast(t`ユーザIDの変更に失敗しました`)
       }
     }
   }
@@ -55,28 +50,25 @@ export function AccountLoginForm() {
   return (
     <div className="w-full space-y-4">
       <div className="space-y-2">
-        <p>{t("現在のユーザID", "Current User ID")}</p>
+        <p>{t`現在のユーザID`}</p>
         <Input
           readOnly
           value={data?.viewer?.user?.login}
-          placeholder={t("ユーザID", "User ID")}
+          placeholder={t`ユーザID`}
         />
       </div>
 
       <div className="space-y-2">
-        <p>{t("新しいユーザID", "New User ID")}</p>
+        <p>{t`新しいユーザID`}</p>
         <Input
           value={userId}
-          placeholder={t("ユーザID", "User ID")}
+          placeholder={t`ユーザID`}
           onChange={(e) => setUserId(e.target.value)}
           /* 無効時は枠線を赤くするなど UI で即時フィードバック */
           className={!isIdValid ? "border-red-500 focus:ring-red-500" : ""}
           /* ブラウザ側でも最低限の制約を掛ける */
           pattern="[A-Za-z0-9_-]+"
-          title={t(
-            "半角英字を含み、英数字・アンダースコア・ハイフンのみ使用可",
-            "Must contain letters; only a-z, 0-9, _ or - allowed",
-          )}
+          title={t`半角英字を含み、英数字・アンダースコア・ハイフンのみ使用可`}
         />
       </div>
 
@@ -84,7 +76,7 @@ export function AccountLoginForm() {
         disabled={loading || !isValidLogin(userId)}
         onClick={handleSubmit}
       >
-        {t("変更を保存", "Save Changes")}
+        {t`変更を保存`}
       </Button>
     </div>
   )

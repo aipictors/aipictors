@@ -1,3 +1,4 @@
+import { useLingui } from "@lingui/react/macro"
 import { useMutation, useQuery, useSuspenseQuery } from "@apollo/client/index"
 import { graphql } from "gql.tada"
 import {
@@ -19,7 +20,6 @@ import { Button } from "~/components/ui/button"
 import { Input } from "~/components/ui/input"
 import { AuthContext } from "~/contexts/auth-context"
 import { usePlusStatus } from "~/hooks/use-plus-status"
-import { useTranslation } from "~/hooks/use-translation"
 import { useNavigate } from "~/lib/app/locale-router"
 import { cn } from "~/lib/utils"
 import { DialogWorkFragment } from "~/routes/($lang).my._index/components/select-created-works-dialog"
@@ -36,17 +36,14 @@ import { uploadPublicImage } from "~/utils/upload-public-image"
  * 新しいプロフィール設定フォーム
  */
 export function NewProfileEditorForm() {
-  const t = useTranslation()
+  const { t } = useLingui()
   // アイコン・ヘッダーのアニメーションは Aipictors+ の特典（サーバーでも確かめる）
   const isAnimatedProfileAllowed = usePlusStatus() === "member"
   const animatedProfileLocked = isAnimatedProfileAllowed
     ? undefined
     : {
-        message: t(
-          "動くアイコン・ヘッダー（GIF・APNG・アニメーション WebP）は Aipictors+ の特典です。今回は静止画として登録します",
-          "Animated icons and headers (GIF, APNG, animated WebP) are an Aipictors+ perk. This image will be added as a still image",
-        ),
-        actionLabel: t("プランを見る", "See plans"),
+        message: t`動くアイコン・ヘッダー（GIF・APNG・アニメーション WebP）は Aipictors+ の特典です。今回は静止画として登録します`,
+        actionLabel: t`プランを見る`,
         onAction: () => window.open("/plus", "_blank", "noopener"),
       }
   const authContext = useContext(AuthContext)
@@ -130,11 +127,7 @@ export function NewProfileEditorForm() {
       navigate("/new/settings")
     } catch (error) {
       // 失敗しても入力は残す
-      toast(
-        error instanceof Error
-          ? error.message
-          : t("保存できませんでした。", "Could not save."),
-      )
+      toast(error instanceof Error ? error.message : t`保存できませんでした。`)
     }
   }
 
@@ -145,7 +138,7 @@ export function NewProfileEditorForm() {
       resetCookieLoginToken()
       clearLastLoginMethod()
     } catch {
-      toast(t("ログアウトできませんでした。", "Could not log out."))
+      toast(t`ログアウトできませんでした。`)
     }
   }
 
@@ -174,15 +167,10 @@ export function NewProfileEditorForm() {
       <OnboardingHero
         pose={isNameEmpty ? "wow" : "nice"}
         line={
-          isNameEmpty
-            ? t("はじめまして！", "Nice to meet you!")
-            : t(`${trimmedName}さん、よろしくね！`, `Hi, ${trimmedName}!`)
+          isNameEmpty ? t`はじめまして！` : t`${trimmedName}さん、よろしくね！`
         }
-        title={t("Aipictorsへようこそ！", "Welcome to Aipictors!")}
-        description={t(
-          "あなたのページを作りましょう。名前だけ決めれば、ほかはあとからでOK。",
-          "Let's set up your page. Just pick a name; the rest can wait.",
-        )}
+        title={t`Aipictorsへようこそ！`}
+        description={t`あなたのページを作りましょう。名前だけ決めれば、ほかはあとからでOK。`}
       />
 
       {/* 入力がそのまま映る、自分のページの見本 */}
@@ -196,11 +184,11 @@ export function NewProfileEditorForm() {
             />
           ) : (
             <span className="absolute inset-0 flex items-center justify-center font-medium text-teal-900/50 text-xs dark:text-white/40">
-              {t("ヘッダー画像（任意）", "Header image (optional)")}
+              {t`ヘッダー画像（任意）`}
             </span>
           )}
           <span className="absolute top-2 left-2 rounded-full bg-black/45 px-2 py-0.5 font-semibold text-[10px] text-white backdrop-blur-sm">
-            {t("あなたのページ", "Your page")}
+            {t`あなたのページ`}
           </span>
           <CropImageField
             isHidePreviewImage={false}
@@ -220,7 +208,7 @@ export function NewProfileEditorForm() {
               type="button"
               size="icon"
               variant="secondary"
-              aria-label={t("ヘッダー画像を変更", "Change header image")}
+              aria-label={t`ヘッダー画像を変更`}
               className="absolute top-2 right-2 size-8 rounded-full shadow"
             >
               <ImagePlusIcon className="size-4" />
@@ -258,7 +246,7 @@ export function NewProfileEditorForm() {
               <Button
                 type="button"
                 size="icon"
-                aria-label={t("アイコンを変更", "Change icon")}
+                aria-label={t`アイコンを変更`}
                 className="-right-1 absolute bottom-0 size-8 rounded-full bg-gradient-to-br from-cyan-500 to-teal-500 text-white shadow hover:opacity-90"
               >
                 <CameraIcon className="size-4" />
@@ -271,7 +259,7 @@ export function NewProfileEditorForm() {
               isNameEmpty && "text-muted-foreground/50",
             )}
           >
-            {isNameEmpty ? t("あなたの名前", "Your name") : trimmedName}
+            {isNameEmpty ? t`あなたの名前` : trimmedName}
           </p>
           <p
             className={cn(
@@ -281,9 +269,7 @@ export function NewProfileEditorForm() {
                 : "text-muted-foreground",
             )}
           >
-            {profile.trim().length === 0
-              ? t("自己紹介がここに出ます", "Your bio shows up here")
-              : profile}
+            {profile.trim().length === 0 ? t`自己紹介がここに出ます` : profile}
           </p>
         </div>
       </div>
@@ -291,10 +277,8 @@ export function NewProfileEditorForm() {
       <div className="space-y-1.5">
         <div className="flex items-end justify-between">
           <label htmlFor={nicknameId} className="font-medium text-sm">
-            {t("ニックネーム", "Nickname")}{" "}
-            <span className="text-destructive text-xs">
-              {t("必須", "Required")}
-            </span>
+            {t`ニックネーム`}{" "}
+            <span className="text-destructive text-xs">{t`必須`}</span>
           </label>
           <span className="text-muted-foreground text-xs tabular-nums">
             {userName.length} / 32
@@ -308,7 +292,7 @@ export function NewProfileEditorForm() {
             maxLength={32}
             value={userName}
             onChange={(e) => setUserName(e.target.value)}
-            placeholder={t("みんなに表示される名前", "Name shown to everyone")}
+            placeholder={t`みんなに表示される名前`}
             className="h-12 rounded-xl pr-11 text-base md:text-sm"
           />
           {!isNameEmpty && (
@@ -321,9 +305,9 @@ export function NewProfileEditorForm() {
 
       <div className="space-y-1.5">
         <label htmlFor={profileId} className="font-medium text-sm">
-          {t("自己紹介", "About you")}{" "}
+          {t`自己紹介`}{" "}
           <span className="font-normal text-muted-foreground text-xs">
-            {t("任意", "Optional")}
+            {t`任意`}
           </span>
         </label>
         <AutoResizeTextarea
@@ -332,29 +316,23 @@ export function NewProfileEditorForm() {
           maxLength={320}
           value={profile}
           onChange={(e) => setProfile(e.target.value)}
-          placeholder={t(
-            "好きなジャンルや、作っているものなど",
-            "What you like or make",
-          )}
+          placeholder={t`好きなジャンルや、作っているものなど`}
         />
       </div>
 
       <details className="group rounded-xl border">
         <summary className="flex h-12 cursor-pointer list-none items-center justify-between px-4 font-medium text-sm [&::-webkit-details-marker]:hidden">
-          {t("もっと設定する（任意）", "More options (optional)")}
+          {t`もっと設定する（任意）`}
           <ChevronDownIcon className="size-4 text-muted-foreground transition-transform group-open:rotate-180" />
         </summary>
         <div className="space-y-4 border-t p-4">
           <p className="text-muted-foreground text-xs">
-            {t(
-              "アイコンとヘッダーに R-18 の画像は使えません。",
-              "R-18 images cannot be used for your icon or header.",
-            )}
+            {t`アイコンとヘッダーに R-18 の画像は使えません。`}
           </p>
 
           <div className="space-y-1.5">
             <label htmlFor={enProfileId} className="font-medium text-sm">
-              {t("英語の自己紹介", "About you in English")}
+              {t`英語の自己紹介`}
             </label>
             <AutoResizeTextarea
               id={enProfileId}
@@ -367,7 +345,7 @@ export function NewProfileEditorForm() {
 
           <div className="space-y-1.5">
             <label htmlFor={websiteId} className="font-medium text-sm">
-              {t("Webサイト", "Website")}
+              {t`Webサイト`}
             </label>
             <Input
               type="url"
@@ -399,7 +377,7 @@ export function NewProfileEditorForm() {
                   maxLength={255}
                   value={value}
                   onChange={(e) => setValue(e.target.value)}
-                  placeholder={t("ユーザー名", "Username")}
+                  placeholder={t`ユーザー名`}
                   className="h-12 rounded-xl text-base md:text-sm"
                 />
               </div>
@@ -408,7 +386,7 @@ export function NewProfileEditorForm() {
 
           <div className="space-y-1.5">
             <label htmlFor={mailId} className="font-medium text-sm">
-              {t("公開するメールアドレス", "Public email address")}
+              {t`公開するメールアドレス`}
             </label>
             <Input
               type="email"
@@ -420,27 +398,16 @@ export function NewProfileEditorForm() {
               className="h-12 rounded-xl text-base md:text-sm"
             />
             <p className="text-muted-foreground text-xs">
-              {t(
-                "入力するとプロフィールに公開されます。ログイン用のメールアドレスとは別です。",
-                "Shown publicly on your profile if you enter one. This is separate from your login email.",
-              )}
+              {t`入力するとプロフィールに公開されます。ログイン用のメールアドレスとは別です。`}
             </p>
           </div>
         </div>
       </details>
 
       <div className="space-y-2 rounded-xl border border-dashed p-3 text-sm">
-        <p className="font-medium">
-          {t(
-            "前にAipictorsを使っていた方へ",
-            "Already have an Aipictors account?",
-          )}
-        </p>
+        <p className="font-medium">{t`前にAipictorsを使っていた方へ`}</p>
         <p className="text-muted-foreground text-xs">
-          {t(
-            "この画面は、はじめてのログイン方法のときに出ます。前とは違う方法（Google・X・LINE・メール）でログインすると、新しいアカウントになります。前のアカウントに戻るには、ログアウトして前に使った方法を選び直してください。",
-            "This screen appears the first time a login method is used. Logging in a different way (Google, X, LINE, email) creates a new account. To get back to your existing account, log out and choose the method you used before.",
-          )}
+          {t`この画面は、はじめてのログイン方法のときに出ます。前とは違う方法（Google・X・LINE・メール）でログインすると、新しいアカウントになります。前のアカウントに戻るには、ログアウトして前に使った方法を選び直してください。`}
         </p>
         <Button
           type="button"
@@ -449,7 +416,7 @@ export function NewProfileEditorForm() {
           className="rounded-lg"
           onClick={() => void onChooseAnotherMethod()}
         >
-          {t("ログアウトして選び直す", "Log out and choose again")}
+          {t`ログアウトして選び直す`}
         </Button>
       </div>
 
@@ -461,9 +428,7 @@ export function NewProfileEditorForm() {
             disabled={isUpdating || isNameEmpty}
             isLoading={isUpdating}
           >
-            {isNameEmpty
-              ? t("名前を入れてね", "Enter a name")
-              : t("次へ", "Next")}
+            {isNameEmpty ? t`名前を入れてね` : t`次へ`}
           </OnboardingNextButton>
         </div>
       </div>

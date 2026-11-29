@@ -1,3 +1,4 @@
+import { useLingui } from "@lingui/react/macro"
 import type { HeadersFunction, LoaderFunctionArgs } from "@remix-run/cloudflare"
 import { useLoaderData, useParams, useRevalidator } from "@remix-run/react"
 import { graphql } from "gql.tada"
@@ -6,7 +7,6 @@ import { useContext } from "react"
 import { Button } from "~/components/ui/button"
 import { config } from "~/config"
 import { AuthContext } from "~/contexts/auth-context"
-import { useTranslation } from "~/hooks/use-translation"
 import { loaderClient } from "~/lib/loader-client"
 import { createUserTabMeta } from "~/routes/($lang)._main.users.$user/user-tab-meta"
 import {
@@ -61,7 +61,7 @@ export default function UserAlbums() {
   const params = useParams()
   const revalidator = useRevalidator()
   const data = useLoaderData<typeof loader>()
-  const t = useTranslation()
+  const { t } = useLingui()
 
   const ownerLogin = params.user
     ? decodeURIComponent(params.user)
@@ -87,7 +87,7 @@ export default function UserAlbums() {
           >
             <Button size="sm" className="gap-1.5 rounded-full">
               <PlusIcon className="size-4" />
-              {t("シリーズを作成", "New series")}
+              {t`シリーズを作成`}
             </Button>
           </CreateAlbumDialog>
         )

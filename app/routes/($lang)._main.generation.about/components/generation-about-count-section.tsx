@@ -1,5 +1,5 @@
+import { useLingui } from "@lingui/react/macro"
 import { CrownIcon, ImageIcon, ImagesIcon } from "lucide-react"
-import { useTranslation } from "~/hooks/use-translation"
 import { cn } from "~/lib/utils"
 import {
   GENERATION_COIN_COST,
@@ -10,7 +10,7 @@ import {
  * 1回で生成できる枚数の案内
  */
 export function GenerationAboutCountSection() {
-  const t = useTranslation()
+  const { t } = useLingui()
   const free = getPlanSpec("FREE")
   const lite = getPlanSpec("LITE")
   const premium = getPlanSpec("PREMIUM")
@@ -18,32 +18,23 @@ export function GenerationAboutCountSection() {
   const items = [
     {
       icon: ImagesIcon,
-      title: t("無料", "Free"),
+      title: t`無料`,
       count: free.imagesPerRequest,
-      body: t(
-        `毎日${free.dailyFreeCoins}フリーコインで、1日${free.dailyImages}枚まで無料で生成できます。`,
-        `${free.dailyFreeCoins} free coins daily — up to ${free.dailyImages} images a day.`,
-      ),
+      body: t`毎日${free.dailyFreeCoins}フリーコインで、1日${free.dailyImages}枚まで無料で生成できます。`,
       isHighlighted: false,
     },
     {
       icon: CrownIcon,
-      title: t("プラン加入", "With a plan"),
+      title: t`プラン加入`,
       count: lite.imagesPerRequest,
-      body: t(
-        `1回のクリックで${lite.imagesPerRequest}枚まとめて生成。1日最大${premium.dailyImages}枚まで生成できます。`,
-        `${lite.imagesPerRequest} images per click, up to ${premium.dailyImages} a day.`,
-      ),
+      body: t`1回のクリックで${lite.imagesPerRequest}枚まとめて生成。1日最大${premium.dailyImages}枚まで生成できます。`,
       isHighlighted: true,
     },
     {
       icon: ImageIcon,
-      title: t("高解像度・画像から生成", "High-res / image to image"),
+      title: t`高解像度・画像から生成`,
       count: 1,
-      body: t(
-        `高解像度（${GENERATION_COIN_COST.highResolution}コイン/枚）と画像から生成（${GENERATION_COIN_COST.imageToImage}コイン/枚・ライト以上）は、1回1枚です。`,
-        `High resolution (${GENERATION_COIN_COST.highResolution} coins) and image to image (${GENERATION_COIN_COST.imageToImage} coins, Lite or above) make 1 image per request.`,
-      ),
+      body: t`高解像度（${GENERATION_COIN_COST.highResolution}コイン/枚）と画像から生成（${GENERATION_COIN_COST.imageToImage}コイン/枚・ライト以上）は、1回1枚です。`,
       isHighlighted: false,
     },
   ]
@@ -51,7 +42,7 @@ export function GenerationAboutCountSection() {
   return (
     <section className="space-y-4">
       <p className="text-center font-bold text-2xl md:text-3xl">
-        {t("1回の生成で何枚できる？", "How many images per request?")}
+        {t`1回の生成で何枚できる？`}
       </p>
       <div className="grid gap-3 md:grid-cols-3">
         {items.map((item) => (
@@ -67,16 +58,16 @@ export function GenerationAboutCountSection() {
               <item.icon
                 className={cn(
                   "size-5",
-                  item.isHighlighted ? "text-violet-500" : "text-muted-foreground",
+                  item.isHighlighted
+                    ? "text-violet-500"
+                    : "text-muted-foreground",
                 )}
               />
               <p className="font-bold">{item.title}</p>
             </div>
             <p className="mt-2 font-extrabold text-4xl">
               {item.count}
-              <span className="ml-1 font-bold text-base">
-                {t("枚 / 回", "/ request")}
-              </span>
+              <span className="ml-1 font-bold text-base">{t`枚 / 回`}</span>
             </p>
             <p className="mt-2 text-muted-foreground text-sm leading-relaxed">
               {item.body}

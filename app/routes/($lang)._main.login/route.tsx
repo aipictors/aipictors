@@ -1,8 +1,8 @@
+import { useLingui } from "@lingui/react/macro"
 import type { MetaFunction } from "@remix-run/cloudflare"
 import { HeartIcon, TrophyIcon, WandSparklesIcon } from "lucide-react"
 import { LoginCard } from "~/components/login-card"
 import { META } from "~/config"
-import { useTranslation } from "~/hooks/use-translation"
 import { LoginForm } from "~/routes/($lang)._main.login/components/login-form"
 import { createMeta } from "~/utils/create-meta"
 
@@ -14,29 +14,23 @@ export const meta: MetaFunction = (props) => {
  * ログイン画面
  */
 export default function Login() {
-  const t = useTranslation()
+  const { t } = useLingui()
 
   const benefits = [
     {
       Icon: HeartIcon,
-      text: t(
-        "好きな作品にいいねして、作者をフォロー",
-        "Like works and follow creators",
-      ),
-      shortText: t("いいね・フォロー", "Like & follow"),
+      text: t`好きな作品にいいねして、作者をフォロー`,
+      shortText: t`いいね・フォロー`,
     },
     {
       Icon: WandSparklesIcon,
-      text: t("画像生成と作品の投稿", "Generate images and post your works"),
-      shortText: t("画像生成・投稿", "Generate & post"),
+      text: t`画像生成と作品の投稿`,
+      shortText: t`画像生成・投稿`,
     },
     {
       Icon: TrophyIcon,
-      text: t(
-        "実績のバッジを集めてフリーコインをもらう",
-        "Collect achievement badges and earn free coins",
-      ),
-      shortText: t("バッジでコイン", "Badges & coins"),
+      text: t`実績のバッジを集めてフリーコインをもらう`,
+      shortText: t`バッジでコイン`,
     },
   ]
 
@@ -52,10 +46,7 @@ export default function Login() {
         />
         <div className="space-y-4">
           <p className="rounded-2xl rounded-bl-sm bg-muted px-4 py-3 text-sm leading-relaxed">
-            {t(
-              "おかえりなさい！はじめての方も、ようこそAipictorsへ！",
-              "Welcome back! And if you're new, welcome to Aipictors!",
-            )}
+            {t`おかえりなさい！はじめての方も、ようこそAipictorsへ！`}
           </p>
           <ul className="space-y-2 text-muted-foreground text-sm">
             {benefits.map(({ Icon, text }) => (
@@ -69,11 +60,8 @@ export default function Login() {
       </div>
       <div className="flex w-full max-w-md flex-col gap-4">
         <LoginCard
-          title={t("ログイン・新規登録", "Log in or sign up")}
-          line={t(
-            "今日はどんな作品に会えるでしょう？",
-            "What works will you find today?",
-          )}
+          title={t`ログイン・新規登録`}
+          line={t`今日はどんな作品に会えるでしょう？`}
         >
           <LoginForm />
         </LoginCard>

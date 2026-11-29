@@ -1,3 +1,4 @@
+import { useLingui } from "@lingui/react/macro"
 import { useMutation, useQuery } from "@apollo/client/index"
 import type {
   HeadersFunction,
@@ -161,6 +162,7 @@ type PendingAction = {
  */
 export default function MyEventsRoute() {
   const t = useTranslation()
+  const { t: tl } = useLingui()
   const authContext = useContext(AuthContext)
   const [searchParams, setSearchParams] = useSearchParams()
   const [search, setSearch] = useState("")
@@ -216,10 +218,15 @@ export default function MyEventsRoute() {
           },
         },
       })
-      toast(t("イベントの状態を更新しました", "Event status updated"))
+      toast(tl`イベントの状態を更新しました`)
       void refetch()
     } catch {
-      toast.error(t("更新できませんでした", "Failed to update event status"))
+      toast.error(
+        tl({
+          message: `更新できませんでした`,
+          context: "Failed to update event status",
+        }),
+      )
     }
     setPending(null)
   }
@@ -227,27 +234,22 @@ export default function MyEventsRoute() {
   const onCopyUrl = (event: MyEvent) => {
     void navigator.clipboard
       .writeText(`${window.location.origin}/events/${event.slug}`)
-      .then(() => toast(t("URLをコピーしました", "URL copied")))
+      .then(() => toast(tl`URLをコピーしました`))
   }
 
   return (
     <div className="flex flex-col gap-3 pb-6">
       <div className="flex items-start justify-between gap-3">
         <div className="min-w-0">
-          <h1 className="font-bold text-xl">
-            {t("マイイベント", "My events")}
-          </h1>
+          <h1 className="font-bold text-xl">{tl`マイイベント`}</h1>
           <p className="text-muted-foreground text-xs">
-            {t(
-              "作成したイベントの確認と、公開状態の変更ができます",
-              "Check your events and change their visibility",
-            )}
+            {tl`作成したイベントの確認と、公開状態の変更ができます`}
           </p>
         </div>
         <Button className="h-10 shrink-0 gap-1.5 rounded-full" asChild>
           <Link to="/events/new">
             <PlusIcon className="size-4" />
-            {t("新規作成", "Create new")}
+            {tl`新規作成`}
           </Link>
         </Button>
       </div>
@@ -258,8 +260,8 @@ export default function MyEventsRoute() {
           type="search"
           value={search}
           onChange={(event) => setSearch(event.target.value)}
-          placeholder={t("タイトル・タグで検索", "Search by title or tag")}
-          aria-label={t("タイトル・タグで検索", "Search by title or tag")}
+          placeholder={tl`タイトル・タグで検索`}
+          aria-label={tl`タイトル・タグで検索`}
           className="h-10 pl-9"
         />
       </div>
@@ -286,9 +288,7 @@ export default function MyEventsRoute() {
                 : "bg-muted text-muted-foreground hover:text-foreground",
             )}
           >
-            {item === null
-              ? t("すべて", "All")
-              : t(PHASES[item].ja, PHASES[item].en)}
+            {item === null ? tl`すべて` : t(PHASES[item].ja, PHASES[item].en)}
             <span className="text-xs tabular-nums opacity-70">
               {item === null ? (events?.length ?? 0) : countOf(item)}
             </span>
@@ -308,11 +308,8 @@ export default function MyEventsRoute() {
           <CalendarDaysIcon className="size-8 text-muted-foreground" />
           <p className="text-muted-foreground text-sm">
             {events?.length === 0
-              ? t(
-                  "まだ作成したイベントはありません。最初の企画を作成しましょう",
-                  "You have not created any events yet",
-                )
-              : t("条件に合うイベントはありません", "No events match")}
+              ? tl`まだ作成したイベントはありません。最初の企画を作成しましょう`
+              : tl`条件に合うイベントはありません`}
           </p>
         </div>
       )}
@@ -366,7 +363,7 @@ export default function MyEventsRoute() {
                         type="button"
                         size="icon"
                         variant="ghost"
-                        aria-label={t("その他の操作", "More actions")}
+                        aria-label={tl`その他の操作`}
                         className="size-8 shrink-0 rounded-full"
                       >
                         <EllipsisIcon className="size-4" />
@@ -376,12 +373,12 @@ export default function MyEventsRoute() {
                       <DropdownMenuItem asChild>
                         <Link to={`/events/${event.slug}/edit`}>
                           <PencilIcon className="mr-2 size-4" />
-                          {t("編集する", "Edit")}
+                          {tl`編集する`}
                         </Link>
                       </DropdownMenuItem>
                       <DropdownMenuItem onSelect={() => onCopyUrl(event)}>
                         <CopyIcon className="mr-2 size-4" />
-                        {t("URLをコピー", "Copy URL")}
+                        {tl`URLをコピー`}
                       </DropdownMenuItem>
                       <DropdownMenuSeparator />
                       {!isPublic && (
@@ -403,7 +400,7 @@ export default function MyEventsRoute() {
                           }
                         >
                           <GlobeIcon className="mr-2 size-4" />
-                          {t("公開する", "Publish")}
+                          {tl`公開する`}
                         </DropdownMenuItem>
                       )}
                       {event.visibilityType !== "DRAFT" && (
@@ -425,7 +422,7 @@ export default function MyEventsRoute() {
                           }
                         >
                           <FilePenIcon className="mr-2 size-4" />
-                          {t("下書きに戻す", "Move to draft")}
+                          {tl`下書きに戻す`}
                         </DropdownMenuItem>
                       )}
                       {event.visibilityType !== "PRIVATE" && (
@@ -447,7 +444,10 @@ export default function MyEventsRoute() {
                           }
                         >
                           <LockIcon className="mr-2 size-4" />
-                          {t("非公開にする", "Make private")}
+                          {tl({
+                            message: `非公開にする`,
+                            context: "Make private",
+                          })}
                         </DropdownMenuItem>
                       )}
                       {canEnd && (
@@ -470,7 +470,7 @@ export default function MyEventsRoute() {
                           }
                         >
                           <FlagIcon className="mr-2 size-4" />
-                          {t("終了する", "End event")}
+                          {tl`終了する`}
                         </DropdownMenuItem>
                       )}
                     </DropdownMenuContent>
@@ -485,28 +485,22 @@ export default function MyEventsRoute() {
                 <p className="flex flex-wrap gap-x-3 gap-y-0.5 text-muted-foreground text-xs tabular-nums">
                   <span
                     className="flex items-center gap-1"
-                    title={t("作品", "Entries")}
+                    title={tl({ message: `作品`, context: "Entries" })}
                   >
                     <ImagesIcon className="size-3" />
                     {event.entryCount.toLocaleString()}
                   </span>
-                  <span
-                    className="flex items-center gap-1"
-                    title={t("参加者", "Participants")}
-                  >
+                  <span className="flex items-center gap-1" title={tl`参加者`}>
                     <UsersIcon className="size-3" />
                     {event.participantCount.toLocaleString()}
                   </span>
-                  <span
-                    className="flex items-center gap-1"
-                    title={t("閲覧", "Views")}
-                  >
+                  <span className="flex items-center gap-1" title={tl`閲覧`}>
                     <EyeIcon className="size-3" />
                     {event.viewCount.toLocaleString()}
                   </span>
                   <span
                     className="flex items-center gap-1"
-                    title={t("お気に入り", "Favorites")}
+                    title={tl({ message: `お気に入り`, context: "Favorites" })}
                   >
                     <StarIcon className="size-3" />
                     {event.favoriteCount.toLocaleString()}
@@ -514,7 +508,7 @@ export default function MyEventsRoute() {
                   {event.rankingEnabled && (
                     <span className="flex items-center gap-1">
                       <TrophyIcon className="size-3" />
-                      {t("ランキングあり", "Ranking")}
+                      {tl({ message: `ランキングあり`, context: "Ranking" })}
                     </span>
                   )}
                 </p>
@@ -540,7 +534,7 @@ export default function MyEventsRoute() {
             </AlertDialogDescription>
           </AlertDialogHeader>
           <AlertDialogFooter>
-            <AlertDialogCancel>{t("キャンセル", "Cancel")}</AlertDialogCancel>
+            <AlertDialogCancel>{tl`キャンセル`}</AlertDialogCancel>
             <AlertDialogAction
               disabled={isUpdating}
               onClick={() => void onConfirm()}

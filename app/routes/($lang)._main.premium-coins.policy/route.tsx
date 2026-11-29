@@ -1,3 +1,4 @@
+import { useLingui } from "@lingui/react/macro"
 import type {
   HeadersFunction,
   LoaderFunctionArgs,
@@ -39,6 +40,7 @@ export const headers: HeadersFunction = () => ({
 
 export default function PremiumCoinsPolicyPage() {
   const t = useTranslation()
+  const { t: tl } = useLingui()
 
   return (
     <div className="mx-auto max-w-4xl space-y-8 px-4 py-8">
@@ -46,13 +48,13 @@ export default function PremiumCoinsPolicyPage() {
         <BreadcrumbList>
           <BreadcrumbItem>
             <BreadcrumbLink href="/settings/points">
-              {t("コイン", "Coins")}
+              {tl`コイン`}
             </BreadcrumbLink>
           </BreadcrumbItem>
           <BreadcrumbSeparator />
           <BreadcrumbItem>
             <BreadcrumbLink href="/premium-coins/policy">
-              {t("プレミアムコイン規約", "Premium Coin Policy")}
+              {tl`プレミアムコイン規約`}
             </BreadcrumbLink>
           </BreadcrumbItem>
         </BreadcrumbList>
@@ -60,47 +62,29 @@ export default function PremiumCoinsPolicyPage() {
 
       <div className="space-y-3">
         <h1 className="font-bold text-3xl tracking-tight">
-          {t(
-            "プレミアムコイン規約・前払式支払手段に関する表示",
-            "Premium Coin Policy and Prepaid Payment Instrument Notice",
-          )}
+          {tl`プレミアムコイン規約・前払式支払手段に関する表示`}
         </h1>
         <p className="text-muted-foreground leading-7">
-          {t(
-            "プレミアムコインの有効期限、利用条件、返金方針、推しとクリエイター報酬との関係、ならびに資金決済法上の前払式支払手段に関する表示をまとめています。",
-            "This page summarizes Premium Coin expiration, usage conditions, refund handling, support-coin treatment, and prepaid payment instrument disclosures.",
-          )}
+          {tl`プレミアムコインの有効期限、利用条件、返金方針、推しとクリエイター報酬との関係、ならびに資金決済法上の前払式支払手段に関する表示をまとめています。`}
         </p>
       </div>
 
       <Card>
         <CardHeader>
-          <CardTitle>{t("重要なポイント", "Key points")}</CardTitle>
+          <CardTitle>{tl`重要なポイント`}</CardTitle>
           <CardDescription>
-            {t(
-              "購入前に特に確認していただきたい項目です。",
-              "Items we recommend reviewing before purchase.",
-            )}
+            {tl`購入前に特に確認していただきたい項目です。`}
           </CardDescription>
         </CardHeader>
         <CardContent className="space-y-2 text-sm leading-7">
           <p>
-            {t(
-              "・購入したプレミアムコインは購入日から 3 か月で失効します。",
-              "- Purchased Premium Coins expire three months after the purchase date.",
-            )}
+            {tl`・購入したプレミアムコインは購入日から 3 か月で失効します。`}
           </p>
           <p>
-            {t(
-              "・コインを現金やギフト券に換えることはできません（Amazon ギフトカード交換は 2026年11月16日に終了）。クリエイター報酬に参加しているユーザーが有料のコインで推されると、運営からそのユーザーへクリエイター報酬が支払われます（推しはユーザーへの推しだけです。作品への推しは終了しました）。",
-              "- Coins cannot be exchanged for cash or gift cards (Amazon gift card exchange ended on Nov 16, 2026). When a user in Creator Rewards is supported with purchased coins, Aipictors pays that user a Creator Reward (support goes to users only; support on works has ended).",
-            )}
+            {tl`・コインを現金やギフト券に換えることはできません（Amazon ギフトカード交換は 2026年11月16日に終了）。クリエイター報酬に参加しているユーザーが有料のコインで推されると、運営からそのユーザーへクリエイター報酬が支払われます（推しはユーザーへの推しだけです。作品への推しは終了しました）。`}
           </p>
           <p>
-            {t(
-              "・購入後のキャンセルや返金は、法令上必要な場合等を除き原則できません。",
-              "- Cancellations and refunds are generally unavailable except where required by law or otherwise approved.",
-            )}
+            {tl`・購入後のキャンセルや返金は、法令上必要な場合等を除き原則できません。`}
           </p>
         </CardContent>
       </Card>

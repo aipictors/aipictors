@@ -1,6 +1,6 @@
+import { useLingui } from "@lingui/react/macro"
 import { HashIcon } from "lucide-react"
 import { Link } from "~/lib/app/locale-router"
-import { useTranslation } from "~/hooks/use-translation"
 
 export type AiModelRelatedModel = {
   id: string
@@ -22,7 +22,7 @@ type Props = {
  * このモデルの作品によく付いているタグと、似たモデル（作品一覧の下に出して、次に見るものを案内する）
  */
 export function AiModelRelated(props: Props) {
-  const t = useTranslation()
+  const { t } = useLingui()
 
   const prefix = props.isSensitive ? "/r" : ""
 
@@ -35,10 +35,7 @@ export function AiModelRelated(props: Props) {
       {props.tags.length > 0 && (
         <section className="flex flex-col gap-2">
           <h2 className="font-bold text-base md:text-lg">
-            {t(
-              `${props.name}の作品によく付いているタグ`,
-              `Popular tags in ${props.name} works`,
-            )}
+            {t`${props.name}の作品によく付いているタグ`}
           </h2>
           <ul className="flex flex-wrap gap-2">
             {props.tags.map((tag) => (
@@ -58,7 +55,7 @@ export function AiModelRelated(props: Props) {
       {props.models.length > 0 && (
         <section className="flex flex-col gap-2">
           <h2 className="font-bold text-base md:text-lg">
-            {t("似ているモデル", "Similar models")}
+            {t`似ているモデル`}
           </h2>
           <ul className="-mx-1 flex snap-x gap-3 overflow-x-auto px-1 pb-2">
             {props.models.map((model) => (
@@ -71,10 +68,7 @@ export function AiModelRelated(props: Props) {
                     {model.thumbnailImageURL && (
                       <img
                         src={model.thumbnailImageURL}
-                        alt={t(
-                          `${model.displayName}で生成した作品の例`,
-                          `Example made with ${model.displayName}`,
-                        )}
+                        alt={t`${model.displayName}で生成した作品の例`}
                         loading="lazy"
                         decoding="async"
                         width={128}

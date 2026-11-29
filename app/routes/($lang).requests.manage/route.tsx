@@ -1,3 +1,4 @@
+import { useLingui } from "@lingui/react/macro"
 import { useQuery } from "@apollo/client/index"
 import type { MetaFunction } from "@remix-run/cloudflare"
 import { useSearchParams } from "@remix-run/react"
@@ -63,6 +64,7 @@ type ListData = {
 export default function RequestsPage() {
   const auth = useContext(AuthContext)
   const t = useTranslation()
+  const { t: tl } = useLingui()
   const [searchParams, setSearchParams] = useSearchParams()
   const role = searchParams.get("role") === "sent" ? "sent" : "received"
   const status = searchParams.get("status") ?? "open"
@@ -99,13 +101,10 @@ export default function RequestsPage() {
       <div className="mx-auto flex max-w-md flex-col items-center gap-3 px-6 py-16 text-center">
         <Inbox className="size-10 text-muted-foreground" />
         <p className="font-bold">
-          {t(
-            "受けた依頼・出した依頼をここで管理します",
-            "Manage the requests you received and sent here",
-          )}
+          {tl`受けた依頼・出した依頼をここで管理します`}
         </p>
         <Button asChild className="rounded-full font-bold">
-          <Link to="/login">{t("ログインして見る", "Log in to view")}</Link>
+          <Link to="/login">{tl`ログインして見る`}</Link>
         </Button>
       </div>
     )
@@ -113,12 +112,12 @@ export default function RequestsPage() {
 
   return (
     <div className="mx-auto flex w-full max-w-2xl flex-col gap-4 px-3 pt-4 pb-24 md:px-6">
-      <h1 className="sr-only">{t("依頼の管理", "My requests")}</h1>
+      <h1 className="sr-only">{tl`依頼の管理`}</h1>
       <div className="grid grid-cols-2 border-b">
         {(
           [
-            ["received", t("受けた依頼", "Received"), badge?.received ?? 0],
-            ["sent", t("出した依頼", "Sent"), badge?.toConfirm ?? 0],
+            ["received", tl`受けた依頼`, badge?.received ?? 0],
+            ["sent", tl`出した依頼`, badge?.toConfirm ?? 0],
           ] as const
         ).map(([value, label, count]) => (
           <button
@@ -186,16 +185,17 @@ function RequestRow(props: {
   role: "received" | "sent"
 }) {
   const t = useTranslation()
+  const { t: tl } = useLingui()
   const r = props.request
   const other =
     props.users[props.role === "received" ? r.requesterUserId : r.creatorUserId]
   const deadline =
     r.status === "PENDING"
-      ? { label: t("返事の期限", "Respond by"), at: r.respondBy }
+      ? { label: tl`返事の期限`, at: r.respondBy }
       : r.status === "ACCEPTED"
-        ? { label: t("納期", "Due"), at: r.dueAt }
+        ? { label: tl`納期`, at: r.dueAt }
         : r.status === "DELIVERED"
-          ? { label: t("自動で完了", "Auto-completes"), at: r.autoCompleteAt }
+          ? { label: tl`自動で完了`, at: r.autoCompleteAt }
           : null
   const needsMe =
     (props.role === "received" &&
@@ -213,9 +213,7 @@ function RequestRow(props: {
         <div className="flex items-center gap-2">
           <RequestStatusBadge status={r.status} />
           <span className="truncate text-muted-foreground text-xs">
-            {r.planTitle
-              ? t(`プラン「${r.planTitle}」`, `Plan "${r.planTitle}"`)
-              : t("自由リクエスト", "Open request")}
+            {r.planTitle ? tl`プラン「${r.planTitle}」` : tl`自由リクエスト`}
           </span>
         </div>
         <p className="truncate font-bold text-sm">{r.title}</p>
@@ -235,40 +233,28 @@ function RequestRow(props: {
 }
 
 function EmptyState(props: { role: "received" | "sent" }) {
-  const t = useTranslation()
+  const { t } = useLingui()
   return (
     <div className="flex flex-col items-center gap-3 rounded-3xl border border-dashed px-6 py-12 text-center">
       <Inbox className="size-10 text-muted-foreground" />
       {props.role === "received" ? (
         <>
-          <p className="font-bold">
-            {t("まだ依頼はありません", "No requests yet")}
-          </p>
+          <p className="font-bold">{t`まだ依頼はありません`}</p>
           <p className="text-muted-foreground text-sm">
-            {t(
-              "プランを作るとマイページとプラン一覧に並び、依頼が届くようになります。",
-              "Create a plan to list it on your profile and the plan list, and start receiving requests.",
-            )}
+            {t`プランを作るとマイページとプラン一覧に並び、依頼が届くようになります。`}
           </p>
           <Button asChild className="rounded-full font-bold">
-            <Link to="/requests/my-plans?new=1">
-              {t("プランを作る", "Create a plan")}
-            </Link>
+            <Link to="/requests/my-plans?new=1">{t`プランを作る`}</Link>
           </Button>
         </>
       ) : (
         <>
-          <p className="font-bold">
-            {t("まだ依頼していません", "You haven't sent any requests yet")}
-          </p>
+          <p className="font-bold">{t`まだ依頼していません`}</p>
           <p className="text-muted-foreground text-sm">
-            {t(
-              "好きなクリエイターのプランからコインで依頼できます。",
-              "You can request artwork with coins from your favorite creators' plans.",
-            )}
+            {t`好きなクリエイターのプランからコインで依頼できます。`}
           </p>
           <Button asChild className="rounded-full font-bold">
-            <Link to="/requests">{t("プランを探す", "Find plans")}</Link>
+            <Link to="/requests">{t`プランを探す`}</Link>
           </Button>
         </>
       )}

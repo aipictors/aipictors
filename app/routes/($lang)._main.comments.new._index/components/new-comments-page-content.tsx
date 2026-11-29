@@ -1,3 +1,4 @@
+import { useLingui } from "@lingui/react/macro"
 import { useQuery, useMutation } from "@apollo/client/index"
 import { graphql } from "gql.tada"
 import { type ReactNode, useState, useContext, useEffect } from "react"
@@ -8,7 +9,6 @@ import {
   appFilterChipClassName,
   appPillRowClassName,
 } from "~/components/app/app-pill-tab"
-import { useTranslation } from "~/hooks/use-translation"
 import { Loader2, MessageCircleIcon, Sticker, Type } from "lucide-react"
 import { AuthContext } from "~/contexts/auth-context"
 import { toast } from "sonner"
@@ -51,7 +51,7 @@ export function NewCommentsPageContent(props: Props) {
     ? { isSensitive: true, ratings: ["R18" as const, "R18G" as const] }
     : { isSensitive: false, ratings: ["G" as const, "R15" as const] }
 
-  const t = useTranslation()
+  const { t } = useLingui()
   const authContext = useContext(AuthContext)
 
   const [filter, setFilter] = useState<CommentFilter>(
@@ -161,7 +161,7 @@ export function NewCommentsPageContent(props: Props) {
   // いいねを作成
   const onCreateCommentLike = async (commentId: string) => {
     if (!authContext.isLoggedIn) {
-      toast(t("ログインが必要です", "Login required"))
+      toast(t`ログインが必要です`)
       return
     }
 
@@ -177,7 +177,7 @@ export function NewCommentsPageContent(props: Props) {
       setCanceledCommentIds(canceledCommentIds.filter((id) => id !== commentId))
     } catch (error) {
       console.error("Failed to like comment:", error)
-      toast(t("いいねに失敗しました", "Failed to like"))
+      toast(t`いいねに失敗しました`)
     }
   }
 
@@ -195,7 +195,7 @@ export function NewCommentsPageContent(props: Props) {
       setCanceledCommentIds([...canceledCommentIds, commentId])
     } catch (error) {
       console.error("Failed to unlike comment:", error)
-      toast(t("いいねの取り消しに失敗しました", "Failed to unlike"))
+      toast(t`いいねの取り消しに失敗しました`)
     }
   }
 
@@ -215,7 +215,7 @@ export function NewCommentsPageContent(props: Props) {
       }
     } catch (error) {
       console.error("Failed to load more comments:", error)
-      toast(t("読み込みに失敗しました", "Failed to load"))
+      toast(t`読み込みに失敗しました`)
     } finally {
       setIsLoading(false)
     }
@@ -240,7 +240,7 @@ export function NewCommentsPageContent(props: Props) {
       }
     } catch (error) {
       console.error("Failed to filter comments:", error)
-      toast(t("読み込みに失敗しました", "Failed to load"))
+      toast(t`読み込みに失敗しました`)
     } finally {
       setIsReplacing(false)
     }
@@ -253,17 +253,17 @@ export function NewCommentsPageContent(props: Props) {
   }> = [
     {
       value: "all",
-      label: t("すべて", "All"),
+      label: t`すべて`,
       icon: <MessageCircleIcon className="size-4" aria-hidden="true" />,
     },
     {
       value: "text-only",
-      label: t("テキストあり", "With text"),
+      label: t`テキストあり`,
       icon: <Type className="size-4" aria-hidden="true" />,
     },
     {
       value: "sticker-only",
-      label: t("スタンプ", "Stickers"),
+      label: t({ message: `スタンプ`, context: "Stickers" }),
       icon: <Sticker className="size-4" aria-hidden="true" />,
     },
   ]
@@ -277,9 +277,7 @@ export function NewCommentsPageContent(props: Props) {
             className="size-6 text-primary"
             aria-hidden="true"
           />
-          <h1 className="font-bold text-xl md:text-2xl">
-            {t("新着コメント", "New Comments")}
-          </h1>
+          <h1 className="font-bold text-xl md:text-2xl">{t`新着コメント`}</h1>
           {props.isSensitive && (
             <Badge variant="destructive" className="text-xs">
               R18
@@ -287,10 +285,7 @@ export function NewCommentsPageContent(props: Props) {
           )}
         </div>
         <p className="text-muted-foreground text-xs sm:text-sm">
-          {t(
-            "作品に付いたばかりのコメントです。サムネイルを押すとそのコメントの場所へ移動します。",
-            "Comments just posted on works. Tap a thumbnail to jump to the comment.",
-          )}
+          {t`作品に付いたばかりのコメントです。サムネイルを押すとそのコメントの場所へ移動します。`}
         </p>
       </header>
 
@@ -298,7 +293,7 @@ export function NewCommentsPageContent(props: Props) {
       <div className="sticky top-14 z-10 mt-3 bg-background/95 py-2 backdrop-blur supports-[backdrop-filter]:bg-background/80 md:top-16">
         <div
           role="tablist"
-          aria-label={t("絞り込み", "Filter")}
+          aria-label={t({ message: `絞り込み`, context: "Filter" })}
           className={appPillRowClassName}
         >
           {filterChips.map((chip) => (
@@ -341,18 +336,13 @@ export function NewCommentsPageContent(props: Props) {
       ) : visibleComments.length === 0 ? (
         <div className="flex flex-col items-center gap-3 rounded-2xl border border-dashed px-4 py-12 text-center">
           <MessageCircleIcon className="size-10 text-muted-foreground" />
-          <p className="font-semibold">
-            {t("コメントが見つかりません", "No comments found")}
-          </p>
+          <p className="font-semibold">{t`コメントが見つかりません`}</p>
           <p className="text-muted-foreground text-sm">
             {filter === "text-only"
-              ? t("テキストコメントがまだありません", "No text comments yet")
+              ? t`テキストコメントがまだありません`
               : filter === "sticker-only"
-                ? t(
-                    "スタンプコメントがまだありません",
-                    "No sticker comments yet",
-                  )
-                : t("コメントがまだありません", "No comments yet")}
+                ? t`スタンプコメントがまだありません`
+                : t`コメントがまだありません`}
           </p>
         </div>
       ) : (
@@ -405,18 +395,15 @@ export function NewCommentsPageContent(props: Props) {
               {isLoading ? (
                 <>
                   <Loader2 className="size-4 animate-spin" aria-hidden="true" />
-                  {t("読み込み中...", "Loading...")}
+                  {t`読み込み中...`}
                 </>
               ) : (
-                t("もっと見る", "Load more")
+                t({ message: `もっと見る`, context: "Load more" })
               )}
             </Button>
           ) : (
             <p className="text-muted-foreground text-sm">
-              {t(
-                "ここまでのコメントをすべて表示しました",
-                "You've reached the end",
-              )}
+              {t`ここまでのコメントをすべて表示しました`}
             </p>
           )}
         </div>

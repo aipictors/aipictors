@@ -1,3 +1,4 @@
+import { useLingui } from "@lingui/react/macro"
 import { Link } from "~/lib/app/locale-router"
 import { type FragmentOf, graphql } from "gql.tada"
 import {
@@ -23,7 +24,6 @@ import {
   PopoverTrigger,
 } from "~/components/ui/popover"
 import { AuthContext } from "~/contexts/auth-context"
-import { useTranslation } from "~/hooks/use-translation"
 import { cn } from "~/lib/utils"
 import {
   isAdultAlbum,
@@ -60,7 +60,7 @@ const actionClassName =
   "h-10 shrink-0 rounded-md border border-input bg-background px-3 text-sm hover:bg-accent"
 
 export function AlbumArticleHeader(props: Props) {
-  const t = useTranslation()
+  const { t } = useLingui()
   const authContext = useContext(AuthContext)
 
   const album = props.album
@@ -82,15 +82,15 @@ export function AlbumArticleHeader(props: Props) {
   return (
     <div className="flex flex-col gap-3 pt-2">
       <nav
-        aria-label={t("パンくずリスト", "Breadcrumb")}
+        aria-label={t`パンくずリスト`}
         className="flex items-center gap-1 whitespace-nowrap text-muted-foreground text-xs"
       >
         <Link to="/" className="shrink-0 hover:text-foreground">
-          {t("ホーム", "Home")}
+          {t`ホーム`}
         </Link>
         <ChevronRightIcon className="size-3 shrink-0" aria-hidden="true" />
         <Link to={seriesListHref} className="shrink-0 hover:text-foreground">
-          {t("シリーズ", "Series")}
+          {t`シリーズ`}
         </Link>
         <ChevronRightIcon className="size-3 shrink-0" aria-hidden="true" />
         <span className="truncate text-foreground">{album.title}</span>
@@ -111,9 +111,7 @@ export function AlbumArticleHeader(props: Props) {
         {isOwner && album.user.nanoid && (
           <div className="absolute top-5 right-5 z-10 md:top-6 md:right-6">
             <Suspense
-              fallback={
-                <AlbumEditButton label={t("編集", "Edit")} isDisabled={true} />
-              }
+              fallback={<AlbumEditButton label={t`編集`} isDisabled={true} />}
             >
               <AlbumArticleEditorDialog
                 album={album}
@@ -121,7 +119,7 @@ export function AlbumArticleHeader(props: Props) {
                 userNanoid={album.user.nanoid}
                 onUpdated={props.onUpdatedAlbum}
               >
-                <AlbumEditButton label={t("編集", "Edit")} />
+                <AlbumEditButton label={t`編集`} />
               </AlbumArticleEditorDialog>
             </Suspense>
           </div>
@@ -132,7 +130,7 @@ export function AlbumArticleHeader(props: Props) {
             {firstWork ? (
               <Link
                 to={`/posts/${firstWork.id}`}
-                aria-label={t("最初の作品を見る", "View the first work")}
+                aria-label={t`最初の作品を見る`}
                 className="group block size-full"
               >
                 {cover}
@@ -146,12 +144,12 @@ export function AlbumArticleHeader(props: Props) {
             <div className="flex flex-wrap items-center gap-x-2 gap-y-1 text-muted-foreground text-xs md:pr-20">
               <span className="inline-flex items-center gap-1 font-medium text-foreground">
                 <Layers3Icon className="size-3.5" aria-hidden="true" />
-                {t("シリーズ", "Series")}
+                {t`シリーズ`}
               </span>
               <span aria-hidden="true">·</span>
               <span className="inline-flex items-center gap-1 tabular-nums">
                 <ImagesIcon className="size-3.5" aria-hidden="true" />
-                {t(`全${album.worksCount}作品`, `${album.worksCount} works`)}
+                {t`全${album.worksCount}作品`}
               </span>
               {album.rating !== "G" && (
                 <span
@@ -201,7 +199,7 @@ export function AlbumArticleHeader(props: Props) {
                 <Button asChild className="h-10 w-full gap-2 px-5 sm:w-auto">
                   <Link to={`/posts/${firstWork.id}`}>
                     <BookOpenIcon className="size-4" aria-hidden="true" />
-                    {t("最初から見る", "Start from the beginning")}
+                    {t`最初から見る`}
                   </Link>
                 </Button>
               )}
@@ -215,7 +213,7 @@ export function AlbumArticleHeader(props: Props) {
                   >
                     <Link to={`/posts/${latestWork.id}`}>
                       <SparklesIcon className="size-4" aria-hidden="true" />
-                      {t("最新の作品", "Latest work")}
+                      {t`最新の作品`}
                     </Link>
                   </Button>
                 )}
@@ -238,22 +236,17 @@ export function AlbumArticleHeader(props: Props) {
                     size="icon"
                     variant="outline"
                     className="size-10 bg-background"
-                    aria-label={t("共有", "Share")}
-                    title={t("共有", "Share")}
+                    aria-label={t`共有`}
+                    title={t`共有`}
                   >
                     <Share2Icon className="size-4" />
                   </Button>
                 </PopoverTrigger>
                 <PopoverContent align="end" className="grid w-72 gap-2">
-                  <p className="font-medium text-sm">
-                    {t("シリーズを共有する", "Share this series")}
-                  </p>
+                  <p className="font-medium text-sm">{t`シリーズを共有する`}</p>
                   <CopyWorkUrlButton currentUrl={shareUrl} />
                   <XIntent
-                    text={t(
-                      `${album.user.name}さんのシリーズ「${album.title}」`,
-                      `"${album.title}" by ${album.user.name}`,
-                    )}
+                    text={t`${album.user.name}さんのシリーズ「${album.title}」`}
                     url={shareUrl}
                   />
                 </PopoverContent>
@@ -349,7 +342,7 @@ function AlbumEditButton(
  * 長い説明は 3 行にたたむ（作品の一覧が下に押し出されないように）
  */
 function AlbumDescription(props: { description: string }) {
-  const t = useTranslation()
+  const { t } = useLingui()
   const ref = useRef<HTMLParagraphElement>(null)
   const description = props.description.trim()
   const isLong =
@@ -387,7 +380,9 @@ function AlbumDescription(props: { description: string }) {
           aria-expanded={isOpen}
           onClick={() => setIsOpen((value) => !value)}
         >
-          {isOpen ? t("閉じる", "Show less") : t("続きを読む", "Read more")}
+          {isOpen
+            ? t({ message: `閉じる`, context: "Show less" })
+            : t`続きを読む`}
         </button>
       )}
     </div>

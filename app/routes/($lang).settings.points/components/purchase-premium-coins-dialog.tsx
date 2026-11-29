@@ -1,3 +1,4 @@
+import { useLingui } from "@lingui/react/macro"
 import { Check, Minus, Plus } from "lucide-react"
 import { useEffect, useState } from "react"
 import { toast } from "sonner"
@@ -89,6 +90,7 @@ export function PurchasePremiumCoinsDialog(props: {
   initialCoinAmount?: number
 }) {
   const t = useTranslation()
+  const { t: tl } = useLingui()
   const [internalOpen, setInternalOpen] = useState(false)
   const [coinAmount, setCoinAmount] = useState(() =>
     clampCoinAmount(props.initialCoinAmount ?? MIN_CUSTOM_COINS),
@@ -184,12 +186,7 @@ export function PurchasePremiumCoinsDialog(props: {
 
   const handlePurchase = async () => {
     if (!customCoinsValid) {
-      toast.error(
-        t(
-          `最低${MIN_CUSTOM_COINS}枚から購入できます`,
-          `Minimum purchase is ${MIN_CUSTOM_COINS} coins`,
-        ),
-      )
+      toast.error(tl`最低${MIN_CUSTOM_COINS}枚から購入できます`)
       return
     }
 
@@ -204,9 +201,7 @@ export function PurchasePremiumCoinsDialog(props: {
       window.location.href = checkoutUrl
     } catch (error) {
       toast.error(
-        error instanceof Error
-          ? error.message
-          : t("エラーが発生しました", "An error occurred"),
+        error instanceof Error ? error.message : tl`エラーが発生しました`,
       )
     } finally {
       setIsLoading(false)
@@ -218,17 +213,15 @@ export function PurchasePremiumCoinsDialog(props: {
       {!props.hideTrigger && (
         <DialogTrigger asChild>
           <Button variant="default" className={props.triggerClassName}>
-            {t("コインを購入", "Buy coins")}
+            {tl`コインを購入`}
           </Button>
         </DialogTrigger>
       )}
       <DialogContent className="w-[calc(100vw-1rem)] max-w-lg gap-0 p-0 sm:w-full">
         <DialogHeader className="px-4 pt-4 pr-12 text-left sm:px-6 sm:pt-6">
-          <DialogTitle>
-            {t("プレミアムコインを購入", "Buy premium coins")}
-          </DialogTitle>
+          <DialogTitle>{tl`プレミアムコインを購入`}</DialogTitle>
           <p className="flex items-center gap-1.5 text-muted-foreground text-sm tabular-nums">
-            {t("いまの保有", "You have")}
+            {tl`いまの保有`}
             <PremiumCoinIcon className="h-4 w-4 shrink-0" />
             {props.currentBalance.toLocaleString()}
           </p>
@@ -244,15 +237,12 @@ export function PurchasePremiumCoinsDialog(props: {
                 )}
               </p>
               <p className="text-muted-foreground text-xs">
-                {t(
-                  "11月20日 23:59 まで。ほかのおまけにも重なります。",
-                  "Until Nov 20, 23:59 JST. Stacks with other bonuses.",
-                )}{" "}
+                {tl`11月20日 23:59 まで。ほかのおまけにも重なります。`}{" "}
                 <Link
                   to={COIN_CAMPAIGN.eventPath}
                   className="underline underline-offset-4"
                 >
-                  {t("前夜祭を見る", "About the event")}
+                  {tl`前夜祭を見る`}
                 </Link>
               </p>
             </div>
@@ -261,37 +251,28 @@ export function PurchasePremiumCoinsDialog(props: {
             <div className="space-y-0.5 rounded-lg border border-emerald-500/40 bg-emerald-500/5 px-3 py-2 text-sm">
               {offer.isFirstPurchase && (
                 <p className="font-bold text-emerald-700 dark:text-emerald-300">
-                  {t(
-                    `はじめての購入は2倍！買った枚数と同じだけおまけ（最大${FIRST_PURCHASE_BONUS_MAX.toLocaleString()}枚）`,
-                    `First purchase doubled: bonus equal to your coins (up to ${FIRST_PURCHASE_BONUS_MAX.toLocaleString()})`,
-                  )}
+                  {tl`はじめての購入は2倍！買った枚数と同じだけおまけ（最大${FIRST_PURCHASE_BONUS_MAX.toLocaleString()}枚）`}
                 </p>
               )}
               {offer.passType && (
                 <p className="text-emerald-700 text-xs dark:text-emerald-300">
-                  {t(
-                    `プラン加入中の特典: いつでも${Math.round(MEMBER_BONUS_RATE * 100)}%おまけ`,
-                    `Member perk: ${Math.round(MEMBER_BONUS_RATE * 100)}% bonus on every purchase`,
-                  )}
+                  {tl`プラン加入中の特典: いつでも${Math.round(MEMBER_BONUS_RATE * 100)}%おまけ`}
                 </p>
               )}
             </div>
           )}
           {offer && !offer.passType && !offer.isFirstPurchase && (
             <p className="text-muted-foreground text-xs">
-              {t(
-                `プランに入ると、コインの購入がいつでも${Math.round(MEMBER_BONUS_RATE * 100)}%おまけになります。`,
-                `Members get a ${Math.round(MEMBER_BONUS_RATE * 100)}% bonus on every coin purchase.`,
-              )}{" "}
+              {tl`プランに入ると、コインの購入がいつでも${Math.round(MEMBER_BONUS_RATE * 100)}%おまけになります。`}{" "}
               <Link to="/plus" className="underline underline-offset-4">
-                {t("プランを見る", "See plans")}
+                {tl`プランを見る`}
               </Link>
             </p>
           )}
           <div
             className="grid gap-2 sm:grid-cols-3"
             role="radiogroup"
-            aria-label={t("購入する枚数", "Amount")}
+            aria-label={tl`購入する枚数`}
           >
             {PACKAGE_OPTIONS.map((opt) => {
               const isSelected = matchedPackage?.id === opt.id
@@ -323,10 +304,7 @@ export function PurchasePremiumCoinsDialog(props: {
                     </span>
                     {bonusCoins > 0 && (
                       <span className="block text-emerald-600 text-xs dark:text-emerald-400">
-                        {t(
-                          `${bonusCoins.toLocaleString()} 枚おまけ`,
-                          `${bonusCoins.toLocaleString()} bonus`,
-                        )}
+                        {tl`${bonusCoins.toLocaleString()} 枚おまけ`}
                       </span>
                     )}
                   </span>
@@ -342,9 +320,7 @@ export function PurchasePremiumCoinsDialog(props: {
           </div>
 
           <div className="space-y-2">
-            <Label htmlFor="custom-coins">
-              {t("枚数を指定", "Custom amount")}
-            </Label>
+            <Label htmlFor="custom-coins">{tl`枚数を指定`}</Label>
             <div className="flex items-center gap-2">
               <Button
                 type="button"
@@ -352,7 +328,7 @@ export function PurchasePremiumCoinsDialog(props: {
                 size="icon"
                 className="h-11 w-11 shrink-0"
                 onClick={() => handleAdjustment(-ADJUSTMENT_STEP)}
-                aria-label={t("100 枚減らす", "Remove 100 coins")}
+                aria-label={tl`100 枚減らす`}
               >
                 <Minus className="h-4 w-4" />
               </Button>
@@ -370,66 +346,50 @@ export function PurchasePremiumCoinsDialog(props: {
                 size="icon"
                 className="h-11 w-11 shrink-0"
                 onClick={() => handleAdjustment(ADJUSTMENT_STEP)}
-                aria-label={t("100 枚増やす", "Add 100 coins")}
+                aria-label={tl`100 枚増やす`}
               >
                 <Plus className="h-4 w-4" />
               </Button>
             </div>
             <p className="text-muted-foreground text-xs leading-5">
-              {t(
-                `${MIN_CUSTOM_COINS} 枚から。100 枚あたり ¥${calcCustomPriceYen(100).toLocaleString()}、${BONUS_THRESHOLD.toLocaleString()} 枚以上で ${(BONUS_RATE * 100).toFixed(0)}% おまけ`,
-                `From ${MIN_CUSTOM_COINS} coins. ¥${calcCustomPriceYen(100).toLocaleString()} per 100, ${(BONUS_RATE * 100).toFixed(0)}% bonus from ${BONUS_THRESHOLD.toLocaleString()} coins`,
-              )}
+              {tl`${MIN_CUSTOM_COINS} 枚から。100 枚あたり ¥${calcCustomPriceYen(100).toLocaleString()}、${BONUS_THRESHOLD.toLocaleString()} 枚以上で ${(BONUS_RATE * 100).toFixed(0)}% おまけ`}
             </p>
           </div>
 
           <dl className="space-y-1.5 rounded-lg bg-muted/50 p-3 text-sm tabular-nums">
             <div className="flex justify-between gap-3">
-              <dt className="text-muted-foreground">
-                {t("受け取る枚数", "You receive")}
-              </dt>
+              <dt className="text-muted-foreground">{tl`受け取る枚数`}</dt>
               <dd className="font-semibold">
                 {derivedTotal.toLocaleString()}
                 {derivedBonus > 0 && (
                   <span className="ml-1 font-normal text-emerald-600 text-xs dark:text-emerald-400">
-                    {t(
-                      `（おまけ ${derivedBonus.toLocaleString()}）`,
-                      ` (${derivedBonus.toLocaleString()} bonus)`,
-                    )}
+                    {tl`（おまけ ${derivedBonus.toLocaleString()}）`}
                   </span>
                 )}
               </dd>
             </div>
             <div className="flex justify-between gap-3">
-              <dt className="text-muted-foreground">
-                {t("購入後の保有", "Balance after")}
-              </dt>
+              <dt className="text-muted-foreground">{tl`購入後の保有`}</dt>
               <dd>{(props.currentBalance + derivedTotal).toLocaleString()}</dd>
             </div>
           </dl>
 
           <div className="space-y-1.5 text-muted-foreground text-xs leading-5">
             <p>
-              {t(
-                "購入から3か月で失効します。生成ではフリーコインから先に使います。購入前に、有効期限・返金方針・前払式支払手段に関する表示をご確認ください。",
-                "Coins expire 3 months after purchase. Free coins are used first for generation. Before purchasing, please review the expiration, refund handling and prepaid payment instrument disclosures.",
-              )}
+              {tl`購入から3か月で失効します。生成ではフリーコインから先に使います。購入前に、有効期限・返金方針・前払式支払手段に関する表示をご確認ください。`}
             </p>
             <div className="flex flex-wrap gap-x-3 gap-y-1">
               <Link
                 className="underline underline-offset-4"
                 to="/premium-coins/policy"
               >
-                {t("プレミアムコイン規約・ポリシー", "Premium Coin Policy")}
+                {tl`プレミアムコイン規約・ポリシー`}
               </Link>
               <Link
                 className="underline underline-offset-4"
                 to="/specified-commercial-transaction-act"
               >
-                {t(
-                  "特定商取引法に基づく表記",
-                  "Specified Commercial Transaction Act",
-                )}
+                {tl`特定商取引法に基づく表記`}
               </Link>
             </div>
           </div>
@@ -443,16 +403,10 @@ export function PurchasePremiumCoinsDialog(props: {
             disabled={isLoading || !customCoinsValid}
           >
             {isLoading
-              ? t("処理中...", "Processing...")
+              ? tl`処理中...`
               : customCoinsValid
-                ? t(
-                    `¥${derivedPriceYen.toLocaleString()} を Stripe で支払う`,
-                    `Pay ¥${derivedPriceYen.toLocaleString()} with Stripe`,
-                  )
-                : t(
-                    `${MIN_CUSTOM_COINS} 枚から購入できます`,
-                    `Minimum ${MIN_CUSTOM_COINS} coins`,
-                  )}
+                ? tl`¥${derivedPriceYen.toLocaleString()} を Stripe で支払う`
+                : tl`${MIN_CUSTOM_COINS} 枚から購入できます`}
           </Button>
         </div>
       </DialogContent>

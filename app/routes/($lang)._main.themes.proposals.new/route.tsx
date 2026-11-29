@@ -1,3 +1,4 @@
+import { useLingui } from "@lingui/react/macro"
 import { gql, useLazyQuery, useMutation, useQuery } from "@apollo/client/index"
 import { Link, useNavigate } from "~/lib/app/locale-router"
 import {
@@ -104,6 +105,7 @@ const THEME_PROPOSAL_MAX_MONTHS_AHEAD = 3
 
 export default function NewThemeProposalPage() {
   const t = useTranslation()
+  const { t: tl } = useLingui()
   const navigate = useNavigate()
   const authContext = useContext(AuthContext)
   const today = startOfDay(getJstDate(new Date()))
@@ -295,18 +297,13 @@ export default function NewThemeProposalPage() {
           note: note.trim().length > 0 ? note.trim() : undefined,
         },
       })
-      toast(
-        t(
-          "提案を送りました！",
-          "Proposal sent!",
-        ),
-      )
+      toast(tl`提案を送りました！`)
       navigate("/themes/proposals/mine")
     } catch (error) {
       toast.error(
         error instanceof Error && error.message.length > 0
           ? error.message
-          : t("送信できませんでした", "Could not submit"),
+          : tl`送信できませんでした`,
       )
     }
   }
@@ -326,15 +323,15 @@ export default function NewThemeProposalPage() {
                 `${dateLabel}のお題に「${trimmedTheme}」だね！`,
                 `"${trimmedTheme}" for ${date}, got it!`,
               )
-            : t(
-                "どんなお題にする？上で入力してね",
-                "What theme would you like? Type it above",
-              )}
+            : tl`どんなお題にする？上で入力してね`}
         </p>
       </div>
       {authContext.isNotLoggedIn ? (
         <LoginDialogButton
-          label={t("ログインして提案する", "Sign in to propose")}
+          label={tl({
+            message: `ログインして提案する`,
+            context: "Sign in to propose",
+          })}
           isWidthFull={true}
         />
       ) : (
@@ -349,16 +346,11 @@ export default function NewThemeProposalPage() {
           ) : (
             <SendIcon className="mr-2 size-5" />
           )}
-          {loading
-            ? t("送信中", "Submitting")
-            : t("この内容で提案する", "Submit proposal")}
+          {loading ? tl`送信中` : tl`この内容で提案する`}
         </Button>
       )}
       <p className="text-center text-muted-foreground text-xs">
-        {t(
-          "同じ月のお題は1人5件まで提案できます。同じ月に3件採用された方は、ほかの方の案がある日はその案に譲ります。",
-          "Up to 5 proposals per person per month. Once 3 of yours are adopted in a month, other people's proposals for the same day go first.",
-        )}
+        {tl`同じ月のお題は1人5件まで提案できます。同じ月に3件採用された方は、ほかの方の案がある日はその案に譲ります。`}
       </p>
     </div>
   )
@@ -371,24 +363,21 @@ export default function NewThemeProposalPage() {
           className="inline-flex items-center gap-1 text-muted-foreground text-sm hover:text-foreground"
         >
           <ArrowLeftIcon className="size-4" />
-          {t("みんなの提案", "All proposals")}
+          {tl`みんなの提案`}
         </Link>
         <div>
           <h1 className="font-black text-2xl md:text-3xl">
-            {t("お題を提案する", "Propose a theme")}
+            {tl`お題を提案する`}
           </h1>
           <p className="text-muted-foreground text-sm">
-            {t(
-              "31日後〜3か月先のお題を提案できます。お題の日の30日前に締め切り、それまでに出た案の中から、いいねがいちばん多い案を採用します。採用されると、お題ページにあなたの名前が載ります。",
-              "Propose a theme for 31 days to 3 months ahead. Proposals close 30 days before the day, and the one with the most likes is adopted. If adopted, your name appears on the theme page.",
-            )}
+            {tl`31日後〜3か月先のお題を提案できます。お題の日の30日前に締め切り、それまでに出た案の中から、いいねがいちばん多い案を採用します。採用されると、お題ページにあなたの名前が載ります。`}
           </p>
         </div>
       </div>
 
       <div className="grid items-start gap-5 lg:grid-cols-[minmax(0,1fr)_minmax(0,1.15fr)]">
         <div className="space-y-4">
-          <StepCard step={1} title={t("どんなお題？", "What's the theme?")}>
+          <StepCard step={1} title={tl`どんなお題？`}>
             <Input
               id="proposal-theme"
               value={theme}
@@ -396,8 +385,8 @@ export default function NewThemeProposalPage() {
                 setTheme(event.target.value.slice(0, MAX_THEME_LENGTH))
               }
               disabled={isFormDisabled}
-              placeholder={t("例: 雨上がりの商店街", "e.g. Rainy shopping street")}
-              aria-label={t("お題", "Theme")}
+              placeholder={tl`例: 雨上がりの商店街`}
+              aria-label={tl`お題`}
               className="h-14 rounded-2xl text-lg"
             />
             <div className="flex flex-wrap items-center justify-between gap-2 text-xs">
@@ -417,50 +406,41 @@ export default function NewThemeProposalPage() {
               </span>
             </div>
             <p className="text-muted-foreground text-xs">
-              {t(
-                "日本語でも英語でもOK。送信後にタイトルを整えて翻訳します。",
-                "Japanese or English is fine. We tidy and translate the title after you submit.",
-              )}
+              {tl`日本語でも英語でもOK。送信後にタイトルを整えて翻訳します。`}
             </p>
           </StepCard>
 
-          <StepCard step={2} title={t("いつのお題？", "Which day?")}>
+          <StepCard step={2} title={tl`いつのお題？`}>
             <div className="flex items-center justify-between gap-3 rounded-2xl bg-linear-to-r from-orange-50 to-rose-50 px-4 py-3 dark:from-orange-950/30 dark:to-rose-950/30">
               <div>
                 <p className="text-muted-foreground text-xs">
-                  {t("選んでいる日", "Selected date")}
+                  {tl`選んでいる日`}
                 </p>
                 {hasPickedDate ? (
                   <p className="font-bold text-xl">{dateLabel}</p>
                 ) : (
                   <p className="flex items-center gap-2 py-1 text-muted-foreground text-sm">
                     <Loader2Icon className="size-4 animate-spin" />
-                    {t("空いている日を探しています", "Finding an open day")}
+                    {tl`空いている日を探しています`}
                   </p>
                 )}
               </div>
               {selectedProposals.length > 0 && !selectedDateIsAdopted && (
                 <span className="rounded-full bg-amber-100 px-2.5 py-1 text-amber-800 text-xs dark:bg-amber-950 dark:text-amber-200">
-                  {t(
-                    `ほかに${selectedProposals.length}件の提案`,
-                    `${selectedProposals.length} other proposals`,
-                  )}
+                  {tl`ほかに${selectedProposals.length}件の提案`}
                 </span>
               )}
             </div>
             {hasPickedDate && selectedDateIsAdopted && (
               <p className="flex items-center gap-1.5 text-destructive text-sm">
                 <AlertTriangleIcon className="size-4" />
-                {t(
-                  "この日はもうお題が決まっています。別の日を選んでください。",
-                  "This day already has a theme. Please pick another day.",
-                )}
+                {tl`この日はもうお題が決まっています。別の日を選んでください。`}
               </p>
             )}
             {openDays.length > 0 && (
               <div className="space-y-1.5">
                 <p className="text-muted-foreground text-xs">
-                  {t("まだ提案がない日", "Days with no proposals yet")}
+                  {tl`まだ提案がない日`}
                 </p>
                 <div className="flex flex-wrap gap-1.5">
                   {openDays.map((item) => (
@@ -485,10 +465,7 @@ export default function NewThemeProposalPage() {
               </div>
             )}
             <p className="text-muted-foreground text-xs">
-              {t(
-                "カレンダーからも選べます。",
-                "You can also pick from the calendar.",
-              )}
+              {tl`カレンダーからも選べます。`}
             </p>
             <label
               htmlFor="proposal-allow-other-date"
@@ -496,13 +473,10 @@ export default function NewThemeProposalPage() {
             >
               <span>
                 <span className="block font-medium text-sm">
-                  {t("ほかの日でもOK", "Other days are OK too")}
+                  {tl`ほかの日でもOK`}
                 </span>
                 <span className="block text-muted-foreground text-xs">
-                  {t(
-                    "この日に選ばれなくても、空いている別の日の候補にします",
-                    "If not picked for this day, it can be used on another open day",
-                  )}
+                  {tl`この日に選ばれなくても、空いている別の日の候補にします`}
                 </span>
               </span>
               <Switch
@@ -514,32 +488,22 @@ export default function NewThemeProposalPage() {
             </label>
           </StepCard>
 
-          <StepCard
-            step={3}
-            title={t("ひとこと", "Add a note")}
-            optionalLabel={t("任意", "Optional")}
-          >
+          <StepCard step={3} title={tl`ひとこと`} optionalLabel={tl`任意`}>
             {isNoteOpen || note.length > 0 ? (
               <>
                 <Textarea
                   id="proposal-note"
-                  placeholder={t(
-                    "例: 秋っぽい雰囲気で。人物なしでも参加しやすいと思います",
-                    "e.g. Autumn mood. Easy to join even without characters",
-                  )}
+                  placeholder={tl`例: 秋っぽい雰囲気で。人物なしでも参加しやすいと思います`}
                   value={note}
                   onChange={(event) => setNote(event.target.value)}
                   disabled={isFormDisabled}
                   rows={3}
                   maxLength={500}
-                  aria-label={t("ひとこと", "Note")}
+                  aria-label={tl({ message: `ひとこと`, context: "Note" })}
                   className="rounded-2xl"
                 />
                 <p className="text-muted-foreground text-xs">
-                  {t(
-                    "込めた思いや、描くときのヒントを書けます。お題ページにも表示されます。",
-                    "Share the idea behind it or hints for creators. It is shown on the theme page.",
-                  )}
+                  {tl`込めた思いや、描くときのヒントを書けます。お題ページにも表示されます。`}
                 </p>
               </>
             ) : (
@@ -551,7 +515,7 @@ export default function NewThemeProposalPage() {
                 disabled={isFormDisabled}
               >
                 <PlusIcon className="mr-1 size-4" />
-                {t("意図やヒントを書く", "Add intent or hints")}
+                {tl`意図やヒントを書く`}
               </Button>
             )}
           </StepCard>
@@ -567,7 +531,7 @@ export default function NewThemeProposalPage() {
                 variant="ghost"
                 size="icon"
                 className="rounded-full"
-                aria-label={t("前の月", "Previous month")}
+                aria-label={tl`前の月`}
                 onClick={() => setVisibleMonth(addMonths(visibleMonth, -1))}
               >
                 <ChevronLeftIcon className="size-5" />
@@ -586,7 +550,7 @@ export default function NewThemeProposalPage() {
                 variant="ghost"
                 size="icon"
                 className="rounded-full"
-                aria-label={t("次の月", "Next month")}
+                aria-label={tl`次の月`}
                 onClick={() => setVisibleMonth(addMonths(visibleMonth, 1))}
               >
                 <ChevronRightIcon className="size-5" />
@@ -594,27 +558,27 @@ export default function NewThemeProposalPage() {
             </div>
 
             <div className="flex flex-wrap gap-x-3 gap-y-1 text-muted-foreground text-xs">
-              <LegendDot className="bg-emerald-500" label={t("提案できる", "Open")} />
+              <LegendDot className="bg-emerald-500" label={tl`提案できる`} />
+              <LegendDot className="bg-amber-400" label={tl`提案あり`} />
               <LegendDot
-                className="bg-amber-400"
-                label={t("提案あり", "Has proposals")}
+                className="bg-rose-500"
+                label={tl({ message: `決定`, context: "Decided" })}
               />
-              <LegendDot className="bg-rose-500" label={t("決定", "Decided")} />
               <LegendDot
                 className="bg-zinc-300 dark:bg-zinc-600"
-                label={t("公開中・受付前", "Published / closed")}
+                label={tl`公開中・受付前`}
               />
             </div>
 
             <div className="grid grid-cols-7 gap-1">
               {[
-                t("日", "S"),
-                t("月", "M"),
-                t("火", "T"),
-                t("水", "W"),
-                t("木", "T"),
-                t("金", "F"),
-                t("土", "S"),
+                tl({ message: `日`, context: "S" }),
+                tl`月`,
+                tl`火`,
+                tl`水`,
+                tl`木`,
+                tl`金`,
+                tl`土`,
               ].map((label, index) => (
                 <div
                   // biome-ignore lint/suspicious/noArrayIndexKey: 曜日の見出し
@@ -658,9 +622,7 @@ export default function NewThemeProposalPage() {
                       getDayClassName(item.state),
                       isSelected &&
                         "border-orange-500 bg-orange-500 text-white ring-2 ring-orange-300 hover:bg-orange-500 dark:ring-orange-700",
-                      !isSelected &&
-                        isFocused &&
-                        "ring-2 ring-foreground/20",
+                      !isSelected && isFocused && "ring-2 ring-foreground/20",
                     )}
                   >
                     <span className="flex w-full items-center justify-center gap-1 md:justify-between">
@@ -685,14 +647,16 @@ export default function NewThemeProposalPage() {
                               (proposal) => proposal.status === "ADOPTED",
                             )?.inputTheme ?? "")
                           : pendingCount > 0
-                            ? t(`${pendingCount}件`, `${pendingCount}`)
+                            ? tl`${pendingCount}件`
                             : ""}
                     </span>
                     {pendingCount > 0 && (
                       <span
                         className={cn(
                           "text-[10px] leading-none md:hidden",
-                          isSelected ? "text-white" : "text-amber-700 dark:text-amber-300",
+                          isSelected
+                            ? "text-white"
+                            : "text-amber-700 dark:text-amber-300",
                         )}
                       >
                         {pendingCount}
@@ -751,7 +715,7 @@ function DuplicateStatus(props: {
   duplicates: DailyTheme[]
   isLoggedOut: boolean
 }) {
-  const t = useTranslation()
+  const { t } = useLingui()
 
   if (props.theme.length < 2 || props.isLoggedOut) {
     return null
@@ -765,7 +729,7 @@ function DuplicateStatus(props: {
     return (
       <span className="inline-flex items-center gap-1 text-muted-foreground">
         <Loader2Icon className="size-3.5 animate-spin" />
-        {t("過去のお題と比べています", "Checking past themes")}
+        {t`過去のお題と比べています`}
       </span>
     )
   }
@@ -774,10 +738,7 @@ function DuplicateStatus(props: {
     return (
       <span className="inline-flex items-center gap-1 text-emerald-600 dark:text-emerald-400">
         <CheckCircle2Icon className="size-3.5" />
-        {t(
-          "この1年で同じお題はありません",
-          "No identical theme in the past year",
-        )}
+        {t`この1年で同じお題はありません`}
       </span>
     )
   }
@@ -786,10 +747,7 @@ function DuplicateStatus(props: {
     <div className="w-full space-y-1.5 rounded-2xl bg-amber-50 p-3 text-amber-900 dark:bg-amber-950/40 dark:text-amber-100">
       <p className="flex items-center gap-1 font-medium">
         <AlertTriangleIcon className="size-3.5" />
-        {t(
-          `この1年で${props.duplicates.length}回出ています（このままでも送れます）`,
-          `Used ${props.duplicates.length} times in the past year (you can still submit)`,
-        )}
+        {t`この1年で${props.duplicates.length}回出ています（このままでも送れます）`}
       </p>
       <div className="flex flex-wrap gap-1.5">
         {props.duplicates.map((item) => (
@@ -814,6 +772,7 @@ function DayDetail(props: {
   onSelect(): void
 }) {
   const t = useTranslation()
+  const { t: tl } = useLingui()
 
   const day = props.day
 
@@ -828,13 +787,17 @@ function DayDetail(props: {
           {format(parseISO(day.dateText), "M月d日（EEE）", { locale: ja })}
         </p>
         {day.isSelectable && !props.isSelected && (
-          <Button size="sm" className="h-8 rounded-full" onClick={props.onSelect}>
-            {t("この日にする", "Pick this day")}
+          <Button
+            size="sm"
+            className="h-8 rounded-full"
+            onClick={props.onSelect}
+          >
+            {tl`この日にする`}
           </Button>
         )}
         {props.isSelected && (
           <span className="rounded-full bg-orange-500 px-2.5 py-0.5 font-semibold text-white text-xs">
-            {t("選択中", "Selected")}
+            {tl`選択中`}
           </span>
         )}
       </div>
@@ -844,21 +807,16 @@ function DayDetail(props: {
           to={`/themes/${day.theme.year}/${day.theme.month}/${day.theme.day}`}
           className="block text-sm hover:underline"
         >
-          {t("お題", "Theme")}: <span className="font-semibold">「{day.theme.title}」</span>
+          {tl`お題`}:{" "}
+          <span className="font-semibold">「{day.theme.title}」</span>
         </Link>
       )}
 
       {day.state === "closed" && (
         <p className="text-muted-foreground text-sm">
           {day.isTooLate
-            ? t(
-                "この日はまだ受付前です（3か月先までの日を提案できます）",
-                "Not open yet (you can propose up to 3 months ahead)",
-              )
-            : t(
-                "この日はもう締め切りました（31日後から提案できます）",
-                "Proposals for this day are closed (open from 31 days ahead)",
-              )}
+            ? tl`この日はまだ受付前です（3か月先までの日を提案できます）`
+            : tl`この日はもう締め切りました（31日後から提案できます）`}
         </p>
       )}
 
@@ -873,10 +831,7 @@ function DayDetail(props: {
 
       {day.state === "open" && (
         <p className="text-emerald-700 text-sm dark:text-emerald-300">
-          {t(
-            "まだ誰も提案していません。チャンス！",
-            "No one has proposed yet. Your chance!",
-          )}
+          {tl`まだ誰も提案していません。チャンス！`}
         </p>
       )}
 
@@ -893,10 +848,8 @@ function DayDetail(props: {
                 </span>
                 <span className="block truncate text-muted-foreground text-xs">
                   {proposal.proposerName}
-                  {proposal.status === "ADOPTED" &&
-                    ` ・ ${t("採用", "Adopted")}`}
-                  {proposal.status === "REJECTED" &&
-                    ` ・ ${t("見送り", "Not selected")}`}
+                  {proposal.status === "ADOPTED" && ` ・ ${tl`採用`}`}
+                  {proposal.status === "REJECTED" && ` ・ ${tl`見送り`}`}
                 </span>
               </span>
               <span className="inline-flex shrink-0 items-center gap-0.5 text-muted-foreground text-xs">
@@ -1005,4 +958,3 @@ const CreateThemeProposalMutation = gql`
     }
   }
 `
-

@@ -1,5 +1,5 @@
+import { useLingui } from "@lingui/react/macro"
 import { useEffect, useRef, useState } from "react"
-import { useTranslation } from "~/hooks/use-translation"
 import { cn } from "~/lib/utils"
 import type {
   PictorChanMotion,
@@ -12,7 +12,7 @@ const MODEL_URL = "/images/pictor-chan/pictor-chan-3d-v4.glb"
  * 動く 3D のぴくたーちゃん。読み込むまで（と、通信量を節約する設定のとき）は絵を出す
  */
 export function PictorChanViewer(): React.ReactNode {
-  const t = useTranslation()
+  const { t } = useLingui()
   const canvasRef = useRef<HTMLCanvasElement>(null)
   const viewerRef = useRef<Viewer | null>(null)
   const [state, setState] = useState<"image" | "loading" | "ready">("image")
@@ -72,10 +72,10 @@ export function PictorChanViewer(): React.ReactNode {
   }, [isWanted])
 
   const motions: { value: PictorChanMotion; label: string }[] = [
-    { value: "idle", label: t("まつ", "Idle") },
-    { value: "run", label: t("はしる", "Run") },
-    { value: "jump", label: t("ジャンプ", "Jump") },
-    { value: "fall", label: t("ころぶ", "Fall") },
+    { value: "idle", label: t`まつ` },
+    { value: "run", label: t`はしる` },
+    { value: "jump", label: t`ジャンプ` },
+    { value: "fall", label: t`ころぶ` },
   ]
 
   return (
@@ -83,7 +83,7 @@ export function PictorChanViewer(): React.ReactNode {
       <div className="relative min-h-0 w-full flex-1">
         <img
           src="/images/pictor-chan/pictor-chan-3d-preview-2.webp"
-          alt={t("ぴくたーちゃんの3Dモデル", "The Pictor-chan 3D model")}
+          alt={t`ぴくたーちゃんの3Dモデル`}
           width={495}
           height={900}
           fetchPriority="high"
@@ -95,10 +95,7 @@ export function PictorChanViewer(): React.ReactNode {
         />
         <canvas
           ref={canvasRef}
-          aria-label={t(
-            "3D のぴくたーちゃん。ドラッグで回せます",
-            "3D Pictor-chan. Drag to rotate",
-          )}
+          aria-label={t`3D のぴくたーちゃん。ドラッグで回せます`}
           className={cn(
             "absolute inset-0 h-full w-full cursor-grab touch-pan-y transition-opacity duration-500 active:cursor-grabbing",
             state === "ready" ? "opacity-100" : "pointer-events-none opacity-0",
@@ -125,7 +122,7 @@ export function PictorChanViewer(): React.ReactNode {
           ))}
         {state === "loading" && (
           <p className="animate-pulse rounded-full bg-white/20 px-4 py-1.5 font-bold text-white text-xs backdrop-blur-sm">
-            {t("3D を読み込み中…", "Loading 3D…")}
+            {t`3D を読み込み中…`}
           </p>
         )}
         {state === "image" && isManual && (
@@ -134,16 +131,13 @@ export function PictorChanViewer(): React.ReactNode {
             onClick={() => setIsWanted(true)}
             className="h-8 cursor-pointer rounded-full bg-white px-4 font-bold text-slate-900 text-xs"
           >
-            {t("3D で動かす", "View in 3D")}
+            {t`3D で動かす`}
           </button>
         )}
       </div>
       {state === "ready" && (
         <p className="mt-1 text-[11px] text-white/80">
-          {t(
-            "ドラッグで回せます・タップでジャンプ",
-            "Drag to rotate, tap to jump",
-          )}
+          {t`ドラッグで回せます・タップでジャンプ`}
         </p>
       )}
     </div>

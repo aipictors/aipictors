@@ -1,10 +1,10 @@
+import { useLingui } from "@lingui/react/macro"
 import { useMutation, useSuspenseQuery } from "@apollo/client/index"
 import { graphql } from "gql.tada"
 import { ChevronRightIcon } from "lucide-react"
 import { useContext, useState } from "react"
 import { toast } from "sonner"
 import { AuthContext } from "~/contexts/auth-context"
-import { useTranslation } from "~/hooks/use-translation"
 import { Link } from "~/lib/app/locale-router"
 import { cn } from "~/lib/utils"
 import { FollowedTag } from "~/routes/($lang).settings.followed.tags/components/followed-tag"
@@ -20,7 +20,7 @@ type Props = {
 export function FollowedTagList(props: Props) {
   const appContext = useContext(AuthContext)
 
-  const t = useTranslation()
+  const { t } = useLingui()
 
   const { data = null, refetch } = useSuspenseQuery(viewerFollowedTagsQuery, {
     skip: appContext.isLoading,
@@ -51,9 +51,7 @@ export function FollowedTagList(props: Props) {
       await onChanged()
       setRemovedNames((names) => names.filter((name) => name !== tagName))
     } catch (e) {
-      toast.error(
-        e instanceof Error ? e.message : t("戻せませんでした", "Failed"),
-      )
+      toast.error(e instanceof Error ? e.message : t`戻せませんでした`)
     }
   }
 
@@ -62,16 +60,18 @@ export function FollowedTagList(props: Props) {
     try {
       await unFollow({ variables: { input: { tagName } } })
       await onChanged()
-      toast(t(`#${tagName} を解除しました`, `Removed #${tagName}`), {
+      toast(t`#${tagName} を解除しました`, {
         action: {
-          label: t("元に戻す", "Undo"),
+          label: t`元に戻す`,
           onClick: () => undoRemove(tagName),
         },
       })
     } catch (e) {
       setRemovedNames((names) => names.filter((name) => name !== tagName))
       toast.error(
-        e instanceof Error ? e.message : t("解除できませんでした", "Failed"),
+        e instanceof Error
+          ? e.message
+          : t({ message: `解除できませんでした`, context: "Failed" }),
       )
     }
   }
@@ -85,17 +85,11 @@ export function FollowedTagList(props: Props) {
         <div className="relative space-y-2">
           <p className="font-bold text-lg leading-tight">
             {tags.length === 0
-              ? t("好きなタグを集めよう", "Collect tags you love")
-              : t(
-                  `${tags.length} 個のタグをお気に入り中`,
-                  `Following ${tags.length} tags`,
-                )}
+              ? t`好きなタグを集めよう`
+              : t`${tags.length} 個のタグをお気に入り中`}
           </p>
           <p className="text-muted-foreground text-xs leading-relaxed">
-            {t(
-              "登録したタグの新しい作品が、ホームの「お気に入りタグ新着」に届きます。",
-              "New works with your favorite tags appear in the Favorite tags tab on Home.",
-            )}
+            {t`登録したタグの新しい作品が、ホームの「お気に入りタグ新着」に届きます。`}
           </p>
           <div className="flex items-center gap-2">
             <div className="h-2 flex-1 overflow-hidden rounded-full bg-white/70 dark:bg-white/10">
@@ -135,21 +129,18 @@ export function FollowedTagList(props: Props) {
 
       <section className="space-y-3">
         <div className="flex items-center justify-between gap-3">
-          <h2 className="font-bold">{t("登録中のタグ", "Your tags")}</h2>
+          <h2 className="font-bold">{t`登録中のタグ`}</h2>
           <Link
             to="/follow-tag-works"
             className="flex shrink-0 items-center text-muted-foreground text-sm hover:text-foreground"
           >
-            {t("新着を見る", "See latest")}
+            {t`新着を見る`}
             <ChevronRightIcon className="size-4" />
           </Link>
         </div>
         {tags.length === 0 ? (
           <p className="rounded-2xl border border-dashed p-6 text-center text-muted-foreground text-sm">
-            {t(
-              "まだ登録していません。上から好きなタグを追加してみましょう",
-              "No tags yet. Add one you like above.",
-            )}
+            {t`まだ登録していません。上から好きなタグを追加してみましょう`}
           </p>
         ) : (
           <ul className="grid gap-3 sm:grid-cols-2">

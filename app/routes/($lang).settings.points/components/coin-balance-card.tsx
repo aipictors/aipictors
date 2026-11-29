@@ -1,3 +1,4 @@
+import { useLingui } from "@lingui/react/macro"
 import { CoinIcon } from "~/components/coin-icon"
 import { CoinHelpDialog } from "~/components/coin-help-dialog"
 import { PremiumCoinIcon } from "~/components/premium-coin-icon"
@@ -31,6 +32,7 @@ const getNextLot = (lots: ExpiringCoinLot[], coinType: "FREE" | "PREMIUM") => {
 
 export function CoinBalanceCard(props: Props) {
   const t = useTranslation()
+  const { t: tl } = useLingui()
   const nowSeconds = Math.floor(Date.now() / 1000)
   const lots = props.summary?.expiringLots ?? []
 
@@ -39,32 +41,27 @@ export function CoinBalanceCard(props: Props) {
 
     if (lot) {
       const when = formatExpiry(lot.expiresAt, nowSeconds, t)
-      return t(
-        `${when} に ${lot.amount.toLocaleString()} 枚失効`,
-        `${lot.amount.toLocaleString()} expire ${when}`,
-      )
+      return tl`${when} に ${lot.amount.toLocaleString()} 枚失効`
     }
 
     if (balance > 0) {
-      return t("有効期限なし", "No expiry")
+      return tl`有効期限なし`
     }
 
-    return coinType === "FREE"
-      ? t("毎日もらえます", "Granted daily")
-      : t("購入から3か月有効", "Valid for 3 months")
+    return coinType === "FREE" ? tl`毎日もらえます` : tl`購入から3か月有効`
   }
 
   const tiles = [
     {
       coinType: "FREE" as const,
       icon: <CoinIcon className="h-5 w-5 shrink-0" />,
-      label: t("フリーコイン", "Free coins"),
+      label: tl`フリーコイン`,
       balance: props.summary?.freeBalance ?? 0,
     },
     {
       coinType: "PREMIUM" as const,
       icon: <PremiumCoinIcon className="h-5 w-5 shrink-0" />,
-      label: t("プレミアムコイン", "Premium coins"),
+      label: tl`プレミアムコイン`,
       balance: props.summary?.premiumBalance ?? 0,
     },
   ]
@@ -105,10 +102,10 @@ export function CoinBalanceCard(props: Props) {
       {props.hasError && !props.summary && (
         <div className="flex items-center justify-between gap-3 border-t px-4 py-3 text-sm md:px-5">
           <span className="text-destructive">
-            {t("残高を読み込めませんでした", "Could not load your balance")}
+            {tl`残高を読み込めませんでした`}
           </span>
           <Button variant="outline" size="sm" onClick={props.onRetry}>
-            {t("再読み込み", "Retry")}
+            {tl`再読み込み`}
           </Button>
         </div>
       )}
@@ -126,7 +123,7 @@ export function CoinBalanceCard(props: Props) {
           currentBalance={props.summary?.premiumBalance ?? 0}
           triggerClassName="min-w-0 flex-1 sm:flex-none"
         />
-        <CoinHelpDialog triggerLabel={t("コインの仕組み", "How coins work")} />
+        <CoinHelpDialog triggerLabel={tl`コインの仕組み`} />
       </div>
 
       <div className="flex items-center justify-between gap-3 border-t px-4 py-3 md:px-5">
@@ -134,10 +131,7 @@ export function CoinBalanceCard(props: Props) {
           htmlFor="premium-coin-confirm"
           className="font-normal text-sm leading-5"
         >
-          {t(
-            "生成でプレミアムコインを使う前に確認する",
-            "Ask before using premium coins for generation",
-          )}
+          {tl`生成でプレミアムコインを使う前に確認する`}
         </Label>
         <Switch
           id="premium-coin-confirm"

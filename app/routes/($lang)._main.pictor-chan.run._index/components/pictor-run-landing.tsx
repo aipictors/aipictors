@@ -1,3 +1,4 @@
+import { useLingui } from "@lingui/react/macro"
 import { ArmchairIcon, Gamepad2Icon } from "lucide-react"
 import { lazy, Suspense, useEffect, useState } from "react"
 import { fetchPictorRunLobbyCount } from "~/components/pictor-run/pictor-run-lobby"
@@ -63,6 +64,7 @@ export const PICTOR_RUN_FAQ: readonly {
  */
 export function PictorRunLanding(): React.ReactNode {
   const t = useTranslation()
+  const { t: tl } = useLingui()
   /** ゲームを開いているか（lobby = ロビーから始める） */
   const [game, setGame] = useState<"run" | "lobby" | null>(null)
   const [crowd, setCrowd] = useState<{ lobby: number; playing: number } | null>(
@@ -98,24 +100,18 @@ export function PictorRunLanding(): React.ReactNode {
         <div className="grid items-end gap-4 px-6 pt-10 md:grid-cols-[1.4fr_1fr] md:px-12 md:pt-14">
           <div className="space-y-5 pb-10 text-center md:pb-14 md:text-left">
             <p className="inline-flex rounded-full bg-[#ff8a1f] px-4 py-1.5 font-black text-xs md:text-sm">
-              {t(
-                "無料ブラウザゲーム・登録なしで遊べる",
-                "Free browser game · No sign-up",
-              )}
+              {tl`無料ブラウザゲーム・登録なしで遊べる`}
             </p>
             <h1 className="font-black leading-none drop-shadow-[0_4px_18px_rgba(0,0,0,0.45)]">
               <span className="block whitespace-nowrap text-[2.6rem] md:text-6xl">
-                {t("ぴくたーちゃん", "Pictor-chan")}
+                {tl`ぴくたーちゃん`}
               </span>{" "}
               <span className="mt-2 block text-6xl text-amber-300 md:text-8xl">
-                {t("ラン", "Run")}
+                {tl`ラン`}
               </span>
             </h1>
             <p className="mx-auto max-w-md text-sm text-white/90 leading-relaxed md:mx-0 md:text-base">
-              {t(
-                "Aipictors のマスコット「ぴくたーちゃん」が走る、3D のランゲームです。ジャンプで障害物をよけてコインを集め、全 15 ステージを走りぬけよう。",
-                "A 3D endless runner starring Pictor-chan, the Aipictors mascot. Jump over obstacles, collect coins and run through all 15 stages.",
-              )}
+              {tl`Aipictors のマスコット「ぴくたーちゃん」が走る、3D のランゲームです。ジャンプで障害物をよけてコインを集め、全 15 ステージを走りぬけよう。`}
             </p>
             <div className="flex flex-wrap items-center justify-center gap-3 md:justify-start">
               <button
@@ -124,7 +120,7 @@ export function PictorRunLanding(): React.ReactNode {
                 className="pkc-ring flex h-14 cursor-pointer items-center gap-3 rounded-full bg-[#ff8a1f] px-10 font-black text-lg text-white transition-transform hover:scale-105 active:scale-95"
               >
                 <Gamepad2Icon aria-hidden="true" className="size-6" />
-                {t("いますぐ遊ぶ", "Play now")}
+                {tl`いますぐ遊ぶ`}
               </button>
               <button
                 type="button"
@@ -132,10 +128,10 @@ export function PictorRunLanding(): React.ReactNode {
                 className="flex h-14 cursor-pointer items-center gap-2 rounded-full bg-white/20 px-7 font-black text-base ring-1 ring-white/30 transition-colors hover:bg-white/30"
               >
                 <ArmchairIcon aria-hidden="true" className="size-5" />
-                {t("ロビーへ", "Go to the lobby")}
+                {tl`ロビーへ`}
                 {crowd !== null && (
                   <span className="rounded-full bg-white/20 px-2 py-0.5 text-xs tabular-nums">
-                    {t(`${crowd.lobby}人`, `${crowd.lobby}`)}
+                    {tl`${crowd.lobby}人`}
                   </span>
                 )}
               </button>
@@ -143,10 +139,7 @@ export function PictorRunLanding(): React.ReactNode {
           </div>
           <img
             src="/images/pictor-chan/pictor-chan-3d-preview-2.webp"
-            alt={t(
-              "3D のぴくたーちゃん",
-              "Pictor-chan, the 3D mascot of Aipictors",
-            )}
+            alt={tl`3D のぴくたーちゃん`}
             width={495}
             height={900}
             decoding="async"
@@ -156,31 +149,20 @@ export function PictorRunLanding(): React.ReactNode {
       </section>
 
       <section className="px-1">
-        <h2 className="font-black text-2xl md:text-3xl">
-          {t("あそびかた", "How to play")}
-        </h2>
+        <h2 className="font-black text-2xl md:text-3xl">{tl`あそびかた`}</h2>
         <ol className="mt-5 grid gap-3 md:grid-cols-3">
           {[
             [
-              t("ジャンプでよける", "Jump to dodge"),
-              t(
-                "スペースキー・クリック・タップでジャンプ。空中でもう一度押すと 2 段ジャンプ。",
-                "Space, click or tap to jump. Press again in mid-air for a double jump.",
-              ),
+              tl`ジャンプでよける`,
+              tl`スペースキー・クリック・タップでジャンプ。空中でもう一度押すと 2 段ジャンプ。`,
             ],
             [
-              t("コインとアイテムを集める", "Collect coins and items"),
-              t(
-                "コインは 1 枚 10 点。ガード・磁石・スター・ハートのアイテムも出ます。集めたコインはきせかえに使えます。",
-                "Each coin is worth 10 points. Guard, magnet, star and heart items appear too. Coins buy outfits.",
-              ),
+              tl`コインとアイテムを集める`,
+              tl`コインは 1 枚 10 点。ガード・磁石・スター・ハートのアイテムも出ます。集めたコインはきせかえに使えます。`,
             ],
             [
-              t("遠くまで走る", "Run as far as you can"),
-              t(
-                "ハートは 3 つ。80m ごとに景色が変わり、全部で 15 ステージ。記録はランキングにのります。",
-                "You have 3 hearts. The scenery changes every 80 m across 15 stages. Scores go on the ranking.",
-              ),
+              tl`遠くまで走る`,
+              tl`ハートは 3 つ。80m ごとに景色が変わり、全部で 15 ステージ。記録はランキングにのります。`,
             ],
           ].map(([title, text], index) => (
             <li key={title} className="rounded-2xl border bg-card p-5">
@@ -206,7 +188,7 @@ export function PictorRunLanding(): React.ReactNode {
 
       <section className="px-1">
         <h2 className="font-black text-2xl md:text-3xl">
-          {t("全 15 ステージ", "All 15 stages")}
+          {tl`全 15 ステージ`}
         </h2>
         <ol className="mt-5 grid grid-cols-2 gap-3 sm:grid-cols-3 md:grid-cols-4">
           {PICTOR_RUN_STAGES.map((stage, index) => (
@@ -238,9 +220,7 @@ export function PictorRunLanding(): React.ReactNode {
       </section>
 
       <section className="px-1">
-        <h2 className="font-black text-2xl md:text-3xl">
-          {t("よくある質問", "FAQ")}
-        </h2>
+        <h2 className="font-black text-2xl md:text-3xl">{tl`よくある質問`}</h2>
         <dl className="mt-5 space-y-3">
           {PICTOR_RUN_FAQ.map((item) => (
             <div key={item.q[0]} className="rounded-2xl border bg-card p-5">
@@ -255,10 +235,7 @@ export function PictorRunLanding(): React.ReactNode {
         </dl>
         <p className="mt-8 text-center text-sm">
           <Link to="/pictor-chan" className="font-bold underline">
-            {t(
-              "ぴくたーちゃんのプロフィール・3D モデル・イラスト用の素材はこちら",
-              "Pictor-chan's profile, 3D model and creative assets",
-            )}
+            {tl`ぴくたーちゃんのプロフィール・3D モデル・イラスト用の素材はこちら`}
           </Link>
         </p>
       </section>

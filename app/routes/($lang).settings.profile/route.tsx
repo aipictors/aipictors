@@ -1,10 +1,10 @@
+import { useLingui } from "@lingui/react/macro"
 import type {
   HeadersFunction,
   LoaderFunctionArgs,
   MetaFunction,
 } from "@remix-run/cloudflare"
 import { config, META } from "~/config"
-import { useTranslation } from "~/hooks/use-translation"
 import { SettingProfileForm } from "~/routes/($lang).settings.profile/components/setting-profile-form"
 import { SettingsHeader } from "~/routes/($lang).settings/components/settings-header"
 import { createMeta } from "~/utils/create-meta"
@@ -32,13 +32,13 @@ export const headers: HeadersFunction = () => ({
 /**
  * プロフィール設定ページ
  */
-export default function SettingNotification () {
-  const t = useTranslation()
+export default function SettingNotification() {
+  const { t } = useLingui()
 
   return (
     <div className="w-full space-y-4">
       <div className="block md:hidden">
-        <SettingsHeader title={t("プロフィール", "Profile")} />
+        <SettingsHeader title={t`プロフィール`} />
       </div>
       <Suspense fallback={<AppLoadingPage />}>
         <SettingProfileForm />

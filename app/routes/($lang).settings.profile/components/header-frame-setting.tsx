@@ -1,3 +1,4 @@
+import { useLingui } from "@lingui/react/macro"
 import { useMutation, useQuery } from "@apollo/client/index"
 import { CheckIcon, Loader2Icon, LockIcon, SparklesIcon } from "lucide-react"
 import { useEffect, useMemo, useState } from "react"
@@ -6,7 +7,6 @@ import { RarityBadge } from "~/components/gacha/admin-gacha-parts"
 import { gachaRarityRank } from "~/components/gacha/gacha-direction"
 import { GACHA_PRIZES, type GachaPrize } from "~/components/gacha/gacha-prizes"
 import { Button } from "~/components/ui/button"
-import { useTranslation } from "~/hooks/use-translation"
 import { Link } from "~/lib/app/locale-router"
 import { cn } from "~/lib/utils"
 import {
@@ -30,7 +30,7 @@ type Props = {
  * 持っていないときは、ガチャで手に入ることを見本と一緒に案内する
  */
 export function HeaderFrameSetting(props: Props) {
-  const t = useTranslation()
+  const { t } = useLingui()
   const { data, loading } = useQuery(viewerGachaQuery, {
     fetchPolicy: "cache-and-network",
   })
@@ -71,15 +71,16 @@ export function HeaderFrameSetting(props: Props) {
         },
       })
       toast.success(
-        slug === null
-          ? t("ヘッダー枠を外しました", "Header frame removed")
-          : t("ヘッダー枠を着けました", "Header frame applied"),
+        slug === null ? t`ヘッダー枠を外しました` : t`ヘッダー枠を着けました`,
       )
     } catch (error) {
       toast.error(
         error instanceof Error && error.message
           ? error.message
-          : t("変更できませんでした", "Couldn't change the frame"),
+          : t({
+              message: `変更できませんでした`,
+              context: "Couldn't change the frame",
+            }),
       )
     } finally {
       setPendingSlug(undefined)
@@ -122,15 +123,12 @@ export function HeaderFrameSetting(props: Props) {
         </div>
         <div className="flex flex-col gap-3 rounded-xl bg-muted/50 p-3 sm:flex-row sm:items-center">
           <p className="min-w-0 flex-1 text-muted-foreground text-xs leading-5">
-            {t(
-              `ヘッダー画像のふちを飾る枠です（全 ${HEADER_FRAMES.length} 種）。スペシャル枠ガチャで手に入ります。`,
-              `Frames that decorate the edge of your header (${HEADER_FRAMES.length} kinds). Get them from the special frame gacha.`,
-            )}
+            {t`ヘッダー画像のふちを飾る枠です（全 ${HEADER_FRAMES.length} 種）。スペシャル枠ガチャで手に入ります。`}
           </p>
           <Button asChild size="sm" className="shrink-0 rounded-full">
             <Link to="/gacha">
               <SparklesIcon className="mr-1.5 size-4" />
-              {t("ガチャを見る", "Open the gacha")}
+              {t`ガチャを見る`}
             </Link>
           </Button>
         </div>
@@ -145,7 +143,7 @@ export function HeaderFrameSetting(props: Props) {
           isSelected={selectedSlug === null}
           isPending={pendingSlug === null}
           disabled={isSelecting}
-          label={t("枠なし", "No frame")}
+          label={t`枠なし`}
           onSelect={() => void apply(null)}
         >
           <div className="relative aspect-[3/1] overflow-hidden rounded-lg bg-muted">
@@ -173,15 +171,12 @@ export function HeaderFrameSetting(props: Props) {
         ))}
       </div>
       <p className="text-muted-foreground text-xs">
-        {t(
-          `${owned.length} / ${HEADER_FRAMES.length} 種を持っています。選ぶとすぐプロフィールに反映されます。`,
-          `You own ${owned.length} of ${HEADER_FRAMES.length}. Changes apply right away.`,
-        )}{" "}
+        {t`${owned.length} / ${HEADER_FRAMES.length} 種を持っています。選ぶとすぐプロフィールに反映されます。`}{" "}
         <Link
           to="/gacha"
           className="text-foreground underline underline-offset-2"
         >
-          {t("ガチャでもっと集める", "Collect more")}
+          {t`ガチャでもっと集める`}
         </Link>
       </p>
     </div>

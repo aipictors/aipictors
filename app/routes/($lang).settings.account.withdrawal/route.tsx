@@ -1,10 +1,10 @@
+import { useLingui } from "@lingui/react/macro"
 import type {
   HeadersFunction,
   LoaderFunctionArgs,
   MetaFunction,
 } from "@remix-run/cloudflare"
 import { config, META } from "~/config"
-import { useTranslation } from "~/hooks/use-translation"
 import { SettingsHeader } from "~/routes/($lang).settings/components/settings-header"
 import { AccountLeaveFlow } from "~/routes/($lang).settings.account.withdrawal/components/account-leave-flow"
 import { createMeta } from "~/utils/create-meta"
@@ -26,12 +26,12 @@ export const headers: HeadersFunction = () => ({
 })
 
 export default function AccountWithdrawal() {
-  const t = useTranslation()
+  const { t } = useLingui()
 
   return (
     <div className="w-full space-y-4">
       <div className="block md:hidden">
-        <SettingsHeader title={t("退会", "Withdraw Account")} />
+        <SettingsHeader title={t`退会`} />
       </div>
       <AccountLeaveFlow />
     </div>

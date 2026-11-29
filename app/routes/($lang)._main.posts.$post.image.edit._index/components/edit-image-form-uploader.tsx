@@ -1,9 +1,9 @@
+import { useLingui } from "@lingui/react/macro"
 import type { Dispatch } from "react"
 import { toast } from "sonner"
 import { MosaicEditor } from "~/components/mosaic-editor"
 import { Button } from "~/components/ui/button"
 import { config } from "~/config"
-import { useTranslation } from "~/hooks/use-translation"
 import { cn } from "~/lib/utils"
 import { ImageGenerationSelectorDialog } from "~/routes/($lang)._main.new.image/components/image-generation-selector-dialog"
 import { PostFormItemDraggableImages } from "~/routes/($lang)._main.new.image/components/post-form-item-draggable-images"
@@ -23,14 +23,14 @@ type Props = {
 }
 
 export function EditImageFormUploader(props: Props) {
-  const t = useTranslation()
+  const { t } = useLingui()
 
   const selectedFilesSizeText = () =>
     getImageItemsSizeText(props.state.items.map((item) => item.content))
 
   const selectedImagesCountText = () => {
     const imageCount = props.state.items.filter((item) => item.content).length
-    return `${t("イラスト", "Images")}${imageCount}${t("枚", " items")}`
+    return `${t({ message: `イラスト`, context: "Images" })}${imageCount}${t`枚`}`
   }
 
   const onInputPngInfo = () => {
@@ -49,20 +49,12 @@ export function EditImageFormUploader(props: Props) {
           payload: pngInfo,
         })
         toast(
-          t(
-            "PNG情報の取得と反映処理をいたしました、画像の種類によっては取得できていない場合があります",
-            "PNG information has been retrieved",
-          ),
+          t`PNG情報の取得と反映処理をいたしました、画像の種類によっては取得できていない場合があります`,
         )
         return
       }
       props.dispatch({ type: "SET_PNG_INFO", payload: null })
-      toast(
-        t(
-          "PNG情報を取得できませんでした",
-          "Failed to retrieve PNG information",
-        ),
-      )
+      toast(t`PNG情報を取得できませんでした`)
     }
     input.click()
   }
@@ -159,7 +151,7 @@ export function EditImageFormUploader(props: Props) {
           onClick={onInputPngInfo}
           className="block"
         >
-          {t("画像から生成情報のみ反映", "Apply Information Only from Image")}
+          {t`画像から生成情報のみ反映`}
         </Button>
       </div>
 

@@ -1,3 +1,4 @@
+import { useLingui } from "@lingui/react/macro"
 import { useNavigation, useSearchParams } from "@remix-run/react"
 import { Link } from "~/lib/app/locale-router"
 import type { FragmentOf } from "gql.tada"
@@ -27,6 +28,7 @@ type Props = {
  */
 export function StickerListSection(props: Props) {
   const t = useTranslation()
+  const { t: tl } = useLingui()
 
   const navigation = useNavigation()
 
@@ -58,7 +60,7 @@ export function StickerListSection(props: Props) {
       <div className="flex items-center justify-between gap-2 border-b">
         <nav
           className="-mb-px flex min-w-0 gap-1 overflow-x-auto [scrollbar-width:none]"
-          aria-label={t("並び順", "Sort")}
+          aria-label={tl`並び順`}
         >
           {(Object.keys(STICKER_SORTS) as StickerSort[]).map((sort) => (
             <Link
@@ -79,10 +81,10 @@ export function StickerListSection(props: Props) {
           ))}
         </nav>
         <p className="shrink-0 pb-1 text-muted-foreground text-xs tabular-nums">
-          {t(
-            `${props.count.toLocaleString()}件`,
-            `${props.count.toLocaleString()} stickers`,
-          )}
+          {tl({
+            message: `${props.count.toLocaleString()}件`,
+            context: "{0} stickers",
+          })}
         </p>
       </div>
       {props.stickers.length === 0 ? (

@@ -1,3 +1,4 @@
+import { useLingui } from "@lingui/react/macro"
 import { ImageIcon, ThumbsUp } from "lucide-react"
 import { useTranslation } from "~/hooks/use-translation"
 import { Link } from "~/lib/app/locale-router"
@@ -51,6 +52,7 @@ type Props = {
  */
 export function NewCommentCard(props: Props) {
   const t = useTranslation()
+  const { t: tl } = useLingui()
 
   const { item } = props
 
@@ -72,7 +74,7 @@ export function NewCommentCard(props: Props) {
 
   const userHref = item.user?.login ? `/users/${item.user.login}` : null
 
-  const userName = item.user?.name || t("匿名", "Anonymous")
+  const userName = item.user?.name || tl`匿名`
 
   const dateTimeText = toDateTimeText(item.createdAt)
 
@@ -160,7 +162,7 @@ export function NewCommentCard(props: Props) {
             {stickerUrl && (
               <img
                 src={toResizedImageUrl(stickerUrl, 240)}
-                alt={stickerTitle ?? t("スタンプ", "Sticker")}
+                alt={stickerTitle ?? tl`スタンプ`}
                 title={stickerTitle ?? undefined}
                 loading="lazy"
                 decoding="async"
@@ -175,7 +177,7 @@ export function NewCommentCard(props: Props) {
 
         {text.length === 0 && !stickerUrl && (
           <p className="text-muted-foreground text-xs italic">
-            {t("(コメント内容なし)", "(No comment content)")}
+            {tl`(コメント内容なし)`}
           </p>
         )}
 
@@ -188,7 +190,7 @@ export function NewCommentCard(props: Props) {
             >
               <ImageIcon className="size-3.5 shrink-0" aria-hidden="true" />
               <span className="truncate">
-                {item.work.title || t("無題の作品", "Untitled")}
+                {item.work.title || tl`無題の作品`}
               </span>
             </Link>
           )}
@@ -198,11 +200,9 @@ export function NewCommentCard(props: Props) {
               onClick={props.onToggleLike}
               disabled={!props.canLike}
               aria-pressed={props.isLiked}
-              aria-label={t("コメントにいいね", "Like comment")}
+              aria-label={tl`コメントにいいね`}
               title={
-                props.canLike
-                  ? undefined
-                  : t("ログインするといいねできます", "Log in to like")
+                props.canLike ? undefined : tl`ログインするといいねできます`
               }
               className={cn(
                 "ml-auto flex h-8 shrink-0 items-center gap-1 rounded-full px-2.5 transition-colors hover:bg-accent disabled:cursor-not-allowed disabled:opacity-60",

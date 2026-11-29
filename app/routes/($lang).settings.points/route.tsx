@@ -1,3 +1,4 @@
+import { useLingui } from "@lingui/react/macro"
 import type {
   HeadersFunction,
   LoaderFunctionArgs,
@@ -7,7 +8,6 @@ import { config, META } from "~/config"
 import { SettingsHeader } from "~/routes/($lang).settings/components/settings-header"
 import { PointsSettingsForm } from "~/routes/($lang).settings.points/components/points-settings-form"
 import { createMeta } from "~/utils/create-meta"
-import { useTranslation } from "~/hooks/use-translation"
 
 export const meta: MetaFunction = (props) => {
   return createMeta(META.SETTINGS_COINS, undefined, props.params.lang)
@@ -22,12 +22,12 @@ export const headers: HeadersFunction = () => ({
 })
 
 export default function SettingsPointsPage() {
-  const t = useTranslation()
+  const { t } = useLingui()
 
   return (
     <div className="mx-auto w-full min-w-0 max-w-3xl space-y-4">
       <div className="block md:hidden">
-        <SettingsHeader title={t("コイン", "Coins")} />
+        <SettingsHeader title={t`コイン`} />
       </div>
       <PointsSettingsForm />
     </div>

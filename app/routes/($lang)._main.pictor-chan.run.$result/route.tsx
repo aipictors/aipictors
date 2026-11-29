@@ -1,3 +1,4 @@
+import { useLingui } from "@lingui/react/macro"
 import type {
   HeadersFunction,
   LoaderFunctionArgs,
@@ -8,7 +9,6 @@ import {
   toPictorRunCardUrl,
 } from "~/components/pictor-run/pictor-run-share"
 import { config } from "~/config"
-import { useTranslation } from "~/hooks/use-translation"
 import { PictorRunLanding } from "~/routes/($lang)._main.pictor-chan.run._index/components/pictor-run-landing"
 import { createMeta } from "~/utils/create-meta"
 
@@ -17,20 +17,14 @@ import { createMeta } from "~/utils/create-meta"
  * X などに貼ると、得点の入ったカードの画像が出る。中身はゲームのページ（/pictor-chan/run）と同じ（ここからゲームを遊べる）
  */
 export const meta: MetaFunction = (props) => {
-  const t = useTranslation()
+  const { t } = useLingui()
   const result = parsePictorRunShareKey(props.params.result)
   const tags = createMeta(
     {
       title: result
-        ? t(
-            `ぴくたーちゃんランで ${result.score} 点！`,
-            `Scored ${result.score} in Pictor-chan Run!`,
-          )
-        : t("ぴくたーちゃんラン", "Pictor-chan Run"),
-      description: t(
-        "Aipictors のマスコット「ぴくたーちゃん」が走るミニゲーム。ジャンプで障害物をよけて、15 のステージを走りぬけよう。無料ですぐ遊べます。",
-        "A mini game starring Pictor-chan, the Aipictors mascot. Jump over obstacles and run through 15 stages. Free to play.",
-      ),
+        ? t`ぴくたーちゃんランで ${result.score} 点！`
+        : t`ぴくたーちゃんラン`,
+      description: t`Aipictors のマスコット「ぴくたーちゃん」が走るミニゲーム。ジャンプで障害物をよけて、15 のステージを走りぬけよう。無料ですぐ遊べます。`,
       image: result
         ? toPictorRunCardUrl(result)
         : "https://www.aipictors.com/images/pictor-chan/run/ogp-2.jpg",
@@ -48,7 +42,7 @@ export const meta: MetaFunction = (props) => {
     { property: "og:image:type", content: result ? "image/png" : "image/jpeg" },
     {
       name: "twitter:image:alt",
-      content: t("ぴくたーちゃんランの結果", "Pictor-chan Run result"),
+      content: t`ぴくたーちゃんランの結果`,
     },
   ]
 }

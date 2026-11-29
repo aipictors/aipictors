@@ -1,3 +1,4 @@
+import { useLingui } from "@lingui/react/macro"
 import { Badge } from "~/components/ui/badge"
 import type { FragmentOf } from "gql.tada"
 import { graphql } from "gql.tada"
@@ -5,7 +6,6 @@ import { AuthContext } from "~/contexts/auth-context"
 import { useContext } from "react"
 import { useQuery } from "@apollo/client/index"
 import { toIconImageUrl } from "~/utils/with-icon-url-fallback"
-import { useTranslation } from "~/hooks/use-translation"
 import { Card } from "~/components/ui/card"
 import { Avatar, AvatarImage, AvatarFallback } from "~/components/ui/avatar"
 import { Link } from "~/lib/app/locale-router"
@@ -19,9 +19,9 @@ type Props = {
   weekIndex: number | null
 }
 
-export function RankingSensitiveUserList (props: Props) {
+export function RankingSensitiveUserList(props: Props) {
   const appContext = useContext(AuthContext)
-  const t = useTranslation()
+  const { t } = useLingui()
 
   const users = props.awards
 
@@ -43,10 +43,7 @@ export function RankingSensitiveUserList (props: Props) {
     return (
       <div className="flex justify-center p-8">
         <p className="text-gray-500">
-          {t(
-            "ユーザーランキングはデイリーのみ利用可能です",
-            "User rankings are only available for daily rankings",
-          )}
+          {t`ユーザーランキングはデイリーのみ利用可能です`}
         </p>
       </div>
     )
@@ -68,10 +65,7 @@ export function RankingSensitiveUserList (props: Props) {
     return (
       <div className="flex justify-center p-8">
         <p className="text-gray-500">
-          {t(
-            "ユーザーランキングデータがありません",
-            "No user ranking data available",
-          )}
+          {t`ユーザーランキングデータがありません`}
         </p>
       </div>
     )
@@ -84,14 +78,11 @@ export function RankingSensitiveUserList (props: Props) {
         <div className="mx-auto mb-2 flex w-fit items-center space-x-2 rounded-full bg-gradient-to-r from-purple-500 to-pink-500 px-4 py-2 text-white">
           <TrendingUp className="h-4 w-4" />
           <span className="font-semibold text-sm">
-            {t("最大いいね数でランキング", "Ranked by Average Likes")}
+            {t`最大いいね数でランキング`}
           </span>
         </div>
         <p className="text-muted-foreground text-sm">
-          {t(
-            "投稿作品の最大いいね数によってランキングされています",
-            "Ranked by average number of likes per work",
-          )}
+          {t`投稿作品の最大いいね数によってランキングされています`}
         </p>
       </div>
 
@@ -135,7 +126,7 @@ export function RankingSensitiveUserList (props: Props) {
                     </span>
                   </div>
                   <p className="font-medium text-muted-foreground text-xs">
-                    {t("最大いいね数", "Average Likes")}
+                    {t`最大いいね数`}
                   </p>
                 </div>
 
@@ -176,7 +167,7 @@ export function RankingSensitiveUserList (props: Props) {
                       {userRanking.worksCount}
                     </div>
                     <div className="text-blue-500 text-xs dark:text-blue-300">
-                      {t("作品数", "Works")}
+                      {t`作品数`}
                     </div>
                   </div>
                   <div className="rounded-lg bg-gradient-to-br from-green-50 to-green-100 p-3 text-center dark:from-green-900/20 dark:to-green-800/20">
@@ -184,7 +175,7 @@ export function RankingSensitiveUserList (props: Props) {
                       {userRanking.likesCount}
                     </div>
                     <div className="text-green-500 text-xs dark:text-green-300">
-                      {t("総いいね", "Total Likes")}
+                      {t`総いいね`}
                     </div>
                   </div>
                 </div>
@@ -198,10 +189,10 @@ export function RankingSensitiveUserList (props: Props) {
                     >
                       🏆{" "}
                       {userRanking.rank === 1
-                        ? t("1位", "1st Place")
+                        ? t`1位`
                         : userRanking.rank === 2
-                          ? t("2位", "2nd Place")
-                          : t("3位", "3rd Place")}
+                          ? t`2位`
+                          : t`3位`}
                     </Badge>
                   </div>
                 )}

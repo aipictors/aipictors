@@ -1,3 +1,4 @@
+import { useLingui } from "@lingui/react/macro"
 import type { MetaFunction } from "@remix-run/cloudflare"
 import { useLocation, useSearchParams } from "@remix-run/react"
 import { ChevronLeft, Loader2, ShieldCheck } from "lucide-react"
@@ -70,6 +71,7 @@ const loadDraft = (): Draft => {
 /** 募集リクエストを出す */
 export default function NewOpenRequestPage() {
   const t = useTranslation()
+  const { t: tl } = useLingui()
   const auth = useContext(AuthContext)
   const navigate = useNavigate()
   const location = useLocation()
@@ -112,10 +114,7 @@ export default function NewOpenRequestPage() {
     }
     if (checkout === "premium-cancel") {
       toast.message(
-        t(
-          "コインの購入をキャンセルしました。入力はそのまま残っています",
-          "Coin purchase canceled. Your input has been kept",
-        ),
+        tl`コインの購入をキャンセルしました。入力はそのまま残っています`,
       )
       clear()
       return
@@ -133,12 +132,7 @@ export default function NewOpenRequestPage() {
           })
         } catch {}
         await reloadConfig().catch(() => {})
-        toast.success(
-          t(
-            "コインを購入しました。続けて募集できます",
-            "Coins purchased. You can continue posting",
-          ),
-        )
+        toast.success(tl`コインを購入しました。続けて募集できます`)
         clear()
       })()
     }
@@ -185,7 +179,7 @@ export default function NewOpenRequestPage() {
         showcaseAllowed: draft.showcaseAllowed,
       })
       sessionStorage.removeItem(DRAFT_KEY)
-      toast.success(t("募集を出しました", "Your request has been posted"))
+      toast.success(tl`募集を出しました`)
       navigate(`/requests/open/${data.requestId}`)
     } catch (error) {
       toast.error(openRequestErrorMessage(error, t.isEnglish))
@@ -197,14 +191,9 @@ export default function NewOpenRequestPage() {
   if (auth.isNotLoggedIn) {
     return (
       <div className="mx-auto flex max-w-2xl flex-col items-center gap-3 px-4 py-16 text-center">
-        <p className="font-bold">
-          {t(
-            "募集するにはログインしてください",
-            "Please log in to post a request",
-          )}
-        </p>
+        <p className="font-bold">{tl`募集するにはログインしてください`}</p>
         <Button asChild className="rounded-full font-bold">
-          <Link to="/login">{t("ログイン", "Log in")}</Link>
+          <Link to="/login">{tl`ログイン`}</Link>
         </Button>
       </div>
     )
@@ -217,42 +206,32 @@ export default function NewOpenRequestPage() {
         className="flex w-fit items-center gap-1 text-muted-foreground text-sm hover:text-foreground"
       >
         <ChevronLeft className="size-4" />
-        {t("募集の一覧に戻る", "Back to open requests")}
+        {tl`募集の一覧に戻る`}
       </Link>
-      <h1 className="font-bold text-xl">{t("募集する", "Post a request")}</h1>
+      <h1 className="font-bold text-xl">{tl`募集する`}</h1>
 
       <section className="flex flex-col gap-4 rounded-2xl border bg-card p-4">
         <label className="flex flex-col gap-1.5">
-          <span className="font-bold text-sm">{t("タイトル", "Title")}</span>
+          <span className="font-bold text-sm">{tl`タイトル`}</span>
           <Input
             value={draft.title}
             maxLength={60}
-            placeholder={t(
-              "例）白い猫のアイコン",
-              "e.g. An icon of a white cat",
-            )}
+            placeholder={tl`例）白い猫のアイコン`}
             onChange={(e) => setDraft((d) => ({ ...d, title: e.target.value }))}
           />
         </label>
         <label className="flex flex-col gap-1.5">
-          <span className="font-bold text-sm">
-            {t("描いてほしいもの", "What you want")}
-          </span>
+          <span className="font-bold text-sm">{tl`描いてほしいもの`}</span>
           <Textarea
             value={draft.body}
             maxLength={3000}
             rows={7}
-            placeholder={t(
-              "例）\n・白い猫、青い目\n・ふわふわした感じ\n・背景はシンプルに\n・X のアイコンに使います",
-              "e.g.\n• A white cat with blue eyes\n• Fluffy\n• Simple background\n• For my X icon",
-            )}
+            placeholder={tl`例）\n・白い猫、青い目\n・ふわふわした感じ\n・背景はシンプルに\n・X のアイコンに使います`}
             onChange={(e) => setDraft((d) => ({ ...d, body: e.target.value }))}
           />
         </label>
         <div className="flex flex-col gap-1.5">
-          <span className="font-bold text-sm">
-            {t("参考画像（任意）", "Reference images (optional)")}
-          </span>
+          <span className="font-bold text-sm">{tl`参考画像（任意）`}</span>
           <RequestImagePicker
             value={draft.referenceImageUrls}
             onChange={(urls) =>
@@ -260,7 +239,7 @@ export default function NewOpenRequestPage() {
             }
             max={4}
             maxSide={1600}
-            label={t("参考", "Ref")}
+            label={tl`参考`}
           />
         </div>
       </section>
@@ -268,7 +247,7 @@ export default function NewOpenRequestPage() {
       <section className="flex flex-col gap-4 rounded-2xl border bg-card p-4">
         <div className="flex flex-col gap-2">
           <span className="font-bold text-sm">
-            {t("報酬（プレミアムコイン）", "Reward (premium coins)")}
+            {tl`報酬（プレミアムコイン）`}
           </span>
           <div className="flex flex-wrap gap-2">
             {REWARDS.map((n) => (
@@ -303,7 +282,7 @@ export default function NewOpenRequestPage() {
           </p>
         </div>
         <div className="flex flex-col gap-2">
-          <span className="font-bold text-sm">{t("締切", "Deadline")}</span>
+          <span className="font-bold text-sm">{tl`締切`}</span>
           <div className="flex flex-wrap gap-2">
             {DAYS.map((n) => (
               <button
@@ -312,30 +291,21 @@ export default function NewOpenRequestPage() {
                 className={appFilterChipClassName(draft.deadlineDays === n)}
                 onClick={() => setDraft((d) => ({ ...d, deadlineDays: n }))}
               >
-                {t(`${n}日後`, `${n} days`)}
+                {tl`${n}日後`}
               </button>
             ))}
           </div>
           <p className="text-muted-foreground text-xs">
-            {t(
-              "締切までに採用しないと、いいねが一番多い提案が自動で採用されます。提案がなければ報酬は全額戻ります。",
-              "If you don't pick an entry by the deadline, the most-liked entry is picked automatically. With no entries, the full reward is returned.",
-            )}
+            {tl`締切までに採用しないと、いいねが一番多い提案が自動で採用されます。提案がなければ報酬は全額戻ります。`}
           </p>
         </div>
         <label className="flex items-start justify-between gap-3">
           <span className="flex flex-col">
             <span className="font-bold text-sm">
-              {t(
-                "採用した作品を実績として公開してOK",
-                "Allow showing the picked work as an achievement",
-              )}
+              {tl`採用した作品を実績として公開してOK`}
             </span>
             <span className="text-muted-foreground text-xs">
-              {t(
-                "採用された人のページの実績に載ります。あとから変えられます",
-                "It appears in the creator's achievements. You can change this later",
-              )}
+              {tl`採用された人のページの実績に載ります。あとから変えられます`}
             </span>
           </span>
           <Switch
@@ -348,14 +318,9 @@ export default function NewOpenRequestPage() {
         {contentMode === "r18" && (
           <label className="flex items-start justify-between gap-3">
             <span className="flex flex-col">
-              <span className="font-bold text-sm">
-                {t("R18 の募集", "R18 request")}
-              </span>
+              <span className="font-bold text-sm">{tl`R18 の募集`}</span>
               <span className="text-muted-foreground text-xs">
-                {t(
-                  "R18 の募集は年齢を確認した人にだけ表示されます。報酬は現金の対象外です",
-                  "R18 requests are only shown to age-verified users and are not eligible for cash rewards",
-                )}
+                {tl`R18 の募集は年齢を確認した人にだけ表示されます。報酬は現金の対象外です`}
               </span>
             </span>
             <Switch
@@ -369,7 +334,7 @@ export default function NewOpenRequestPage() {
       <section className="flex flex-col gap-3 rounded-2xl border bg-card p-4">
         <div className="flex items-center justify-between text-sm">
           <span className="text-muted-foreground">
-            {t("報酬に使えるプレミアムコイン", "Premium coins you can use")}
+            {tl`報酬に使えるプレミアムコイン`}
           </span>
           {balance === null ? (
             <Loader2 className="size-4 animate-spin text-muted-foreground" />
@@ -378,10 +343,7 @@ export default function NewOpenRequestPage() {
           )}
         </div>
         <p className="text-muted-foreground text-xs">
-          {t(
-            "報酬に使えるのは購入したプレミアムコインだけです（無料でもらったコインは使えません）。",
-            "Only purchased premium coins can be used for rewards (coins you received for free cannot be used).",
-          )}
+          {tl`報酬に使えるのは購入したプレミアムコインだけです（無料でもらったコインは使えません）。`}
         </p>
         {shortage > 0 && (
           <Button
@@ -397,10 +359,7 @@ export default function NewOpenRequestPage() {
         )}
         <p className="flex items-start gap-1.5 text-muted-foreground text-xs">
           <ShieldCheck className="mt-0.5 size-3.5 shrink-0" />
-          {t(
-            "報酬は採用まで預かりになります。提案が届く前なら取り下げられ、全額戻ります。届いた提案はみんなが見られます。",
-            "The reward is held until you pick an entry. You can cancel for a full refund before entries arrive. Entries are visible to everyone.",
-          )}
+          {tl`報酬は採用まで預かりになります。提案が届く前なら取り下げられ、全額戻ります。届いた提案はみんなが見られます。`}
         </p>
         <label className="flex items-start gap-2 text-sm">
           <Checkbox
@@ -413,7 +372,7 @@ export default function NewOpenRequestPage() {
           <span>
             {t("", "I agree to the ")}
             <Link to="/requests/terms" target="_blank" className="underline">
-              {t("有料リクエスト規約", "Paid Request Terms")}
+              {tl`有料リクエスト規約`}
             </Link>
             {t("に同意します", "")}
           </span>
@@ -424,7 +383,7 @@ export default function NewOpenRequestPage() {
         <div className="mx-auto flex max-w-2xl items-center gap-3">
           <div className="flex flex-col">
             <span className="text-[11px] text-muted-foreground">
-              {t("報酬", "Reward")}
+              {tl`報酬`}
             </span>
             <CoinPrice coins={draft.rewardCoins} className="text-lg" />
           </div>
@@ -436,7 +395,7 @@ export default function NewOpenRequestPage() {
             {submitting ? (
               <Loader2 className="size-5 animate-spin" />
             ) : (
-              t("この内容で募集する", "Post this request")
+              tl`この内容で募集する`
             )}
           </Button>
         </div>

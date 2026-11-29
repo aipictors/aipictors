@@ -1,3 +1,4 @@
+import { useLingui } from "@lingui/react/macro"
 import { useQuery } from "@apollo/client/index"
 import { useLocation, useSearchParams } from "@remix-run/react"
 import { Link } from "~/lib/app/locale-router"
@@ -33,10 +34,14 @@ const SEASON_LABELS: Record<ArchiveSeason, [string, string]> = {
 /**
  * 過去の名作（年・季節・殿堂から、ぴくたーちゃんが毎日選び直して紹介する）
  */
-export function ArchivePage(props: { data: ArchiveData; isSensitive?: boolean }) {
+export function ArchivePage(props: {
+  data: ArchiveData
+  isSensitive?: boolean
+}) {
   const { data } = props
   const isSensitive = props.isSensitive === true
   const t = useTranslation()
+  const { t: tl } = useLingui()
   const location = useLocation()
   const basePath = `${getLocalePrefix(location.pathname)}${isSensitive ? "/r" : ""}/archive`
   const [searchParams] = useSearchParams()
@@ -93,7 +98,7 @@ export function ArchivePage(props: { data: ArchiveData; isSensitive?: boolean })
 
   const heading =
     year === null && seasonLabel === null
-      ? t("殿堂", "Hall of Fame")
+      ? tl`殿堂`
       : year === null && seasonLabel !== null
         ? t(`歴代の${seasonLabel[0]}`, `${seasonLabel[1]} of every year`)
         : t(
@@ -119,7 +124,7 @@ export function ArchivePage(props: { data: ArchiveData; isSensitive?: boolean })
         ) : (
           <img
             src={PICTOR_CHAN_ICON_URL}
-            alt={t("ぴくたーちゃん", "Pictor-chan")}
+            alt={tl`ぴくたーちゃん`}
             width={56}
             height={56}
             className="size-14 shrink-0 rounded-full"
@@ -127,34 +132,24 @@ export function ArchivePage(props: { data: ArchiveData; isSensitive?: boolean })
         )}
         <div className="min-w-0 space-y-1">
           <h1 className="font-black text-xl md:text-2xl">
-            {isSensitive
-              ? t("過去の名作（R18）", "Past Masterpieces (R18)")
-              : t("過去の名作", "Past Masterpieces")}
+            {isSensitive ? tl`過去の名作（R18）` : tl`過去の名作`}
           </h1>
           <p className="text-muted-foreground text-sm leading-relaxed">
             {isSensitive
-              ? t(
-                  "18歳以上の方向けに、埋もれてしまった作品を毎日選び直してご紹介します。いいねの多かった作品から、公開して30日以上たったものを選んでいます。",
-                  "Past works re-picked every day for people aged 18 and over, chosen from well-liked works posted at least 30 days ago.",
-                )
-              : t(
-                  "ぴくたーちゃんが、埋もれてしまった作品を毎日選び直してご紹介します！いいねの多かった作品から、公開して30日以上たったものを選んでいます。",
-                  "Pictor-chan picks works from the past every day, chosen from well-liked works posted at least 30 days ago.",
-                )}
+              ? tl`18歳以上の方向けに、埋もれてしまった作品を毎日選び直してご紹介します。いいねの多かった作品から、公開して30日以上たったものを選んでいます。`
+              : tl`ぴくたーちゃんが、埋もれてしまった作品を毎日選び直してご紹介します！いいねの多かった作品から、公開して30日以上たったものを選んでいます。`}
           </p>
         </div>
       </header>
 
-      <nav aria-label={t("期間", "Period")} className="space-y-2">
+      <nav aria-label={tl`期間`} className="space-y-2">
         <div className="-mx-1 flex gap-2 overflow-x-auto px-1 pb-1">
           <Link
             to={toUrl({ year: null, season })}
             className={chipClassName(year === null)}
             aria-current={year === null ? "page" : undefined}
           >
-            {season === null
-              ? t("殿堂", "Hall of Fame")
-              : t("全年", "All years")}
+            {season === null ? tl`殿堂` : tl`全年`}
           </Link>
           {data.years.map((item) => (
             <Link
@@ -173,7 +168,7 @@ export function ArchivePage(props: { data: ArchiveData; isSensitive?: boolean })
             className={chipClassName(season === null)}
             aria-current={season === null ? "page" : undefined}
           >
-            {t("通年", "All seasons")}
+            {tl`通年`}
           </Link>
           {ARCHIVE_SEASONS.map((item) => (
             <Link
@@ -198,17 +193,14 @@ export function ArchivePage(props: { data: ArchiveData; isSensitive?: boolean })
             onClick={() => setShuffleCount((count) => count + 1)}
           >
             <ShuffleIcon className="mr-1.5 size-4" />
-            {t("別の作品を見る", "Show others")}
+            {tl`別の作品を見る`}
           </Button>
         )}
       </div>
 
       {works.length === 0 ? (
         <p className="rounded-2xl border bg-muted/20 px-4 py-12 text-center text-muted-foreground text-sm">
-          {t(
-            "この期間の作品はまだありません。",
-            "There are no works from this period yet.",
-          )}
+          {tl`この期間の作品はまだありません。`}
         </p>
       ) : (
         <ResponsivePhotoWorksAlbum

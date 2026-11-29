@@ -1,3 +1,4 @@
+import { useLingui } from "@lingui/react/macro"
 import type { FragmentOf } from "gql.tada"
 import { ChevronRightIcon, HeartIcon, ImagesIcon } from "lucide-react"
 import { GridLayoutToggle } from "~/components/grid-layout-toggle"
@@ -159,7 +160,7 @@ export function UserWorksSection(props: {
   hasGridLayoutToggle?: boolean
   children: React.ReactNode
 }) {
-  const t = useTranslation()
+  const { t } = useLingui()
 
   return (
     <section className="space-y-3">
@@ -176,7 +177,7 @@ export function UserWorksSection(props: {
             to={props.link}
             className="flex shrink-0 items-center text-muted-foreground text-sm transition-colors hover:text-foreground"
           >
-            {t("すべて見る", "See all")}
+            {t`すべて見る`}
             <ChevronRightIcon className="size-4" />
           </Link>
         )}

@@ -1,3 +1,4 @@
+import { useLingui } from "@lingui/react/macro"
 import type {
   HeadersFunction,
   LoaderFunctionArgs,
@@ -38,6 +39,7 @@ export const loader = async ({ context }: LoaderFunctionArgs) => {
 
 export default function R18TermsPage() {
   const t = useTranslation()
+  const { t: tl } = useLingui()
 
   return (
     <div className="space-y-6">
@@ -45,13 +47,10 @@ export default function R18TermsPage() {
       <Card>
         <CardHeader>
           <h1 className="font-semibold text-2xl leading-none tracking-tight">
-            {t("R18コンテンツ利用規約", "R18 Content Terms")}
+            {tl`R18コンテンツ利用規約`}
           </h1>
           <p className="text-muted-foreground text-sm">
-            {t(
-              "このページは、R18 / R18G作品の投稿・公開時に適用される追加ルールです。",
-              "This page contains additional rules for posting and publishing R18 / R18G works.",
-            )}
+            {tl`このページは、R18 / R18G作品の投稿・公開時に適用される追加ルールです。`}
           </p>
         </CardHeader>
         <CardContent className="p-8">

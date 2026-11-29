@@ -1,3 +1,4 @@
+import { useLingui } from "@lingui/react/macro"
 import { useApolloClient } from "@apollo/client/index"
 import { graphql, type ResultOf } from "gql.tada"
 import {
@@ -107,6 +108,7 @@ const isSameFilter = (a: GenerationHomeFilter, b: GenerationHomeFilter) => {
  */
 export function GenerationHomeView(props: Props) {
   const t = useTranslation()
+  const { t: tl } = useLingui()
 
   const authContext = useContext(AuthContext)
 
@@ -220,10 +222,7 @@ export function GenerationHomeView(props: Props) {
     void loadWorks(nextFilter, 1)
   }
 
-  const samplePrompt = t(
-    "夕焼けの海辺で笑う女の子、やわらかい光、アニメ風",
-    "a smiling girl on a beach at sunset, soft light, anime style",
-  )
+  const samplePrompt = tl`夕焼けの海辺で笑う女の子、やわらかい光、アニメ風`
 
   const onSubmit = () => {
     const text = prompt.trim()
@@ -232,10 +231,7 @@ export function GenerationHomeView(props: Props) {
     if (text === "") {
       setPrompt(samplePrompt)
       setHint(
-        t(
-          "例文を入れました。このまま「生成する」を押すか、好きな言葉に書きかえてください",
-          "We added an example. Press Generate as is, or rewrite it in your own words",
-        ),
+        tl`例文を入れました。このまま「生成する」を押すか、好きな言葉に書きかえてください`,
       )
       setIsHighlighted(true)
       textareaRef.current?.focus()
@@ -265,18 +261,18 @@ export function GenerationHomeView(props: Props) {
     if (text === "") return
     setPrompt(text)
     setHint(
-      t(
-        "この作品のプロンプトを入れました。「生成する」を押すと作れます（書きかえてもOK）",
-        "Added this work's prompt. Press Generate to create it (feel free to edit)",
-      ),
+      tl`この作品のプロンプトを入れました。「生成する」を押すと作れます（書きかえてもOK）`,
     )
     setIsHighlighted(true)
     formRef.current?.scrollIntoView({ behavior: "smooth", block: "center" })
   }
 
   const filters: { filter: GenerationHomeFilter; label: string }[] = [
-    { filter: { kind: "popular" }, label: t("人気", "Popular") },
-    { filter: { kind: "latest" }, label: t("新着", "Latest") },
+    { filter: { kind: "popular" }, label: tl`人気` },
+    {
+      filter: { kind: "latest" },
+      label: tl({ message: `新着`, context: "Latest" }),
+    },
     ...GENERATION_HOME_TAGS.map((item) => ({
       filter: { kind: "tag" as const, tag: item.tag },
       label: t(item.tag, item.enLabel),
@@ -288,10 +284,7 @@ export function GenerationHomeView(props: Props) {
       {/* 入力欄と生成ボタン */}
       <section className="mx-auto max-w-2xl">
         <h1 className="text-center font-bold text-xl tracking-tight sm:text-2xl">
-          {t(
-            "思い浮かべた絵を、文章にするだけ",
-            "Just describe the picture in your mind",
-          )}
+          {tl`思い浮かべた絵を、文章にするだけ`}
         </h1>
         <div
           ref={formRef}
@@ -304,7 +297,7 @@ export function GenerationHomeView(props: Props) {
             <PencilIcon className="mt-1.5 size-4 shrink-0 text-muted-foreground" />
             <textarea
               ref={textareaRef}
-              aria-label={t("作りたい絵の説明", "Describe your picture")}
+              aria-label={tl`作りたい絵の説明`}
               value={prompt}
               onChange={(event) => {
                 setPrompt(event.target.value)
@@ -322,10 +315,7 @@ export function GenerationHomeView(props: Props) {
               }}
               maxLength={20000}
               rows={3}
-              placeholder={t(
-                "例: 桜の下で笑う女の子、やわらかい光、アニメ風（日本語でOK）",
-                "e.g. a smiling girl under cherry blossoms, soft light, anime style",
-              )}
+              placeholder={tl`例: 桜の下で笑う女の子、やわらかい光、アニメ風（日本語でOK）`}
               className="block min-h-20 w-full resize-none border-0 bg-transparent p-0.5 text-base leading-7 outline-hidden placeholder:text-muted-foreground/70"
             />
           </div>
@@ -337,11 +327,7 @@ export function GenerationHomeView(props: Props) {
                 hint !== null ? "text-primary" : "text-muted-foreground",
               )}
             >
-              {hint ??
-                t(
-                  "モデルやサイズはおすすめの設定で作ります",
-                  "We use the recommended model and size",
-                )}
+              {hint ?? tl`モデルやサイズはおすすめの設定で作ります`}
             </p>
             <div className="flex items-center gap-2">
               <button
@@ -350,7 +336,7 @@ export function GenerationHomeView(props: Props) {
                 className="inline-flex h-10 items-center gap-1.5 rounded-full px-3 text-muted-foreground text-xs transition-colors hover:bg-muted hover:text-foreground"
               >
                 <SlidersHorizontalIcon className="size-3.5" />
-                {t("詳細設定", "Advanced")}
+                {tl`詳細設定`}
               </button>
               <button
                 type="button"
@@ -358,16 +344,13 @@ export function GenerationHomeView(props: Props) {
                 className="inline-flex h-11 flex-1 items-center justify-center gap-2 rounded-full bg-primary px-7 font-bold text-primary-foreground shadow-sm transition hover:opacity-90 active:scale-[0.98] sm:flex-none"
               >
                 <SparklesIcon className="size-4" />
-                {t("生成する", "Generate")}
+                {tl`生成する`}
               </button>
             </div>
           </div>
         </div>
         <p className="mt-2 text-center text-muted-foreground text-xs">
-          {t(
-            "ログインすると毎日10枚まで無料・インストール不要",
-            "Up to 10 free images every day after login · No install needed",
-          )}
+          {tl`ログインすると毎日10枚まで無料・インストール不要`}
         </p>
       </section>
 
@@ -396,10 +379,7 @@ export function GenerationHomeView(props: Props) {
         </div>
       </div>
       <p className="mt-2 text-muted-foreground text-xs">
-        {t(
-          "Aipictors で作られた作品です。押すとそのプロンプトが入力欄に入ります",
-          "Made on Aipictors. Tap one to use its prompt",
-        )}
+        {tl`Aipictors で作られた作品です。押すとそのプロンプトが入力欄に入ります`}
       </p>
 
       {/* 作例（高さの違う画像を詰めて並べる） */}
@@ -444,7 +424,7 @@ export function GenerationHomeView(props: Props) {
                 />
                 <span className="absolute inset-x-0 bottom-0 flex items-center gap-1 bg-linear-to-t from-black/70 to-transparent px-2.5 pt-8 pb-2 font-medium text-white text-xs opacity-0 transition-opacity group-hover:opacity-100 group-focus-visible:opacity-100">
                   <SparklesIcon className="size-3.5" />
-                  {t("このプロンプトを使う", "Use this prompt")}
+                  {tl`このプロンプトを使う`}
                 </span>
               </button>
               <div className="flex items-center gap-2 px-2.5 py-2">
@@ -485,7 +465,7 @@ export function GenerationHomeView(props: Props) {
                   to={`/posts/${work.id}`}
                   target="_blank"
                   rel="noopener noreferrer"
-                  aria-label={t("作品を見る", "View work")}
+                  aria-label={tl`作品を見る`}
                   className="shrink-0 rounded p-0.5 text-muted-foreground hover:text-foreground"
                 >
                   <ExternalLinkIcon className="size-3.5" />
@@ -504,7 +484,10 @@ export function GenerationHomeView(props: Props) {
 
       {!isLoadingWorks && works.length === 0 && (
         <p className="py-12 text-center text-muted-foreground text-sm">
-          {t("作品が見つかりませんでした", "No works found")}
+          {tl({
+            message: `作品が見つかりませんでした`,
+            context: "No works found",
+          })}
         </p>
       )}
 
@@ -515,7 +498,7 @@ export function GenerationHomeView(props: Props) {
             onClick={() => void loadWorks(filter, pageCount + 1)}
             className="h-10 rounded-full border px-6 text-sm transition-colors hover:bg-muted"
           >
-            {t("もっと見る", "Show more")}
+            {tl`もっと見る`}
           </button>
         </div>
       )}
@@ -523,12 +506,11 @@ export function GenerationHomeView(props: Props) {
       <Dialog open={isLoginOpen} onOpenChange={setIsLoginOpen}>
         <DialogContent>
           <DialogHeader>
-            <DialogTitle>{t("ログイン", "Login")}</DialogTitle>
+            <DialogTitle>
+              {tl({ message: `ログイン`, context: "Login" })}
+            </DialogTitle>
             <DialogDescription>
-              {t(
-                "ログイン（無料の登録）をすると、入力したプロンプトでそのまま生成が始まります。",
-                "Log in (free sign-up) and generation starts right away with your prompt.",
-              )}
+              {tl`ログイン（無料の登録）をすると、入力したプロンプトでそのまま生成が始まります。`}
             </DialogDescription>
           </DialogHeader>
           <LazyLoginDialogContent />

@@ -1,10 +1,10 @@
+import { useLingui } from "@lingui/react/macro"
 import { Link } from "~/lib/app/locale-router"
 import { ChevronRight, Gift, Trophy } from "lucide-react"
 import { useContext, useEffect, useState } from "react"
 import { Button } from "~/components/ui/button"
 import { Skeleton } from "~/components/ui/skeleton"
 import { AuthContext } from "~/contexts/auth-context"
-import { useTranslation } from "~/hooks/use-translation"
 import {
   getDevLoginUserId,
   getViewerRequestHeaders,
@@ -22,7 +22,7 @@ type SupportSummary = {
 }
 
 export function CoinSupportTab() {
-  const t = useTranslation()
+  const { t } = useLingui()
   const authContext = useContext(AuthContext)
   const [summary, setSummary] = useState<SupportSummary | null>(null)
   const [hasError, setHasError] = useState(false)
@@ -63,22 +63,22 @@ export function CoinSupportTab() {
 
   const items = [
     {
-      label: t("今週 推した", "Given this week"),
+      label: t`今週 推した`,
       value: summary?.weeklySentPt,
       rank: summary?.weeklySentRank,
     },
     {
-      label: t("今週 推された", "Received this week"),
+      label: t`今週 推された`,
       value: summary?.weeklyReceivedPt,
       rank: summary?.weeklyReceivedRank,
     },
     {
-      label: t("累計 推した", "Given in total"),
+      label: t`累計 推した`,
       value: summary?.cumulativeSentPt,
       rank: summary?.cumulativeSentRank,
     },
     {
-      label: t("累計 推された", "Received in total"),
+      label: t`累計 推された`,
       value: summary?.cumulativeReceivedPt,
       rank: summary?.cumulativeReceivedRank,
     },
@@ -88,37 +88,26 @@ export function CoinSupportTab() {
     {
       to: "/coin-rankings",
       icon: Trophy,
-      label: t(
-        "推しランキング・貢献度ランキング",
-        "Support and contribution rankings",
-      ),
+      label: t`推しランキング・貢献度ランキング`,
     },
     {
       to: "/settings/support-received",
       icon: Gift,
-      label: t(
-        "推してくれた人・受け取った履歴",
-        "Your supporters and received history",
-      ),
+      label: t`推してくれた人・受け取った履歴`,
     },
   ]
 
   return (
     <div className="space-y-4">
       <p className="text-muted-foreground text-sm leading-6">
-        {t(
-          "コインでユーザーを推すと pt になります。フリーコインは 1 枚 1pt、プレミアムコインは 1 枚 10pt です。週間の集計は月曜に切り替わります。",
-          "Supporting users with coins earns pt: 1pt per free coin and 10pt per premium coin. Weekly totals reset on Monday.",
-        )}
+        {t`コインでユーザーを推すと pt になります。フリーコインは 1 枚 1pt、プレミアムコインは 1 枚 10pt です。週間の集計は月曜に切り替わります。`}
       </p>
 
       {hasError ? (
         <div className="flex items-center justify-between gap-3 rounded-lg border p-3 text-sm">
-          <span className="text-destructive">
-            {t("読み込めませんでした", "Could not load")}
-          </span>
+          <span className="text-destructive">{t`読み込めませんでした`}</span>
           <Button variant="outline" size="sm" onClick={() => void load()}>
-            {t("再読み込み", "Retry")}
+            {t`再読み込み`}
           </Button>
         </div>
       ) : (
@@ -136,11 +125,11 @@ export function CoinSupportTab() {
                   </p>
                   <p className="mt-0.5 text-muted-foreground text-xs tabular-nums">
                     {item.rank
-                      ? t(
-                          `${item.rank.toLocaleString()} 位`,
-                          `Rank ${item.rank.toLocaleString()}`,
-                        )
-                      : t("順位なし", "Not ranked")}
+                      ? t({
+                          message: `${item.rank.toLocaleString()} 位`,
+                          context: "Rank {0}",
+                        })
+                      : t`順位なし`}
                   </p>
                 </>
               ) : (

@@ -1,3 +1,4 @@
+import { useLingui } from "@lingui/react/macro"
 import { Separator } from "~/components/ui/separator"
 import { Button } from "~/components/ui/button"
 import { Input } from "~/components/ui/input"
@@ -16,14 +17,13 @@ import { useState, useId } from "react"
 import { useSearchParams } from "@remix-run/react"
 import { Link } from "~/lib/app/locale-router"
 import { PictorChanSays } from "~/components/pictor-chan-says"
-import { useTranslation } from "~/hooks/use-translation"
 import {
   UserSearchListItemFragment,
   UserSearchListItemWorkFragment,
 } from "~/routes/($lang)._main.users._index/components/user-search-item"
 
-export function UserSearchList () {
-  const t = useTranslation()
+export function UserSearchList() {
+  const { t } = useLingui()
   const [searchParams, setSearchParams] = useSearchParams()
   const hasWorksFilterId = useId()
 
@@ -113,35 +113,32 @@ export function UserSearchList () {
           <Input
             type="text"
             name="q"
-            placeholder={t("ユーザー名で検索", "Search by username")}
-            aria-label={t("ユーザー名で検索", "Search by username")}
+            placeholder={t`ユーザー名で検索`}
+            aria-label={t`ユーザー名で検索`}
             defaultValue={search}
             className="h-11 rounded-full px-4 text-base md:text-sm"
           />
           <Button type="submit" className="h-11 rounded-full px-5">
-            {t("検索", "Search")}
+            {t`検索`}
           </Button>
         </form>{" "}
         {/* 表示設定 */}
         <div className="flex flex-col gap-4 md:flex-row md:items-center">
           {/* 表示件数 */}
           <div className="flex items-center space-x-2">
-            <span className="text-sm">{t("表示件数", "Items per page")}:</span>
+            <span className="text-sm">{t`表示件数`}:</span>
             <Select
               value={perPage.toString()}
               onValueChange={handlePerPageChange}
             >
-              <SelectTrigger
-                className="h-11 w-24"
-                aria-label={t("表示件数", "Items per page")}
-              >
+              <SelectTrigger className="h-11 w-24" aria-label={t`表示件数`}>
                 <SelectValue />
               </SelectTrigger>
               <SelectContent>
-                <SelectItem value="10">{t("10件", "10 items")}</SelectItem>
-                <SelectItem value="20">{t("20件", "20 items")}</SelectItem>
-                <SelectItem value="50">{t("50件", "50 items")}</SelectItem>
-                <SelectItem value="100">{t("100件", "100 items")}</SelectItem>
+                <SelectItem value="10">{t`10件`}</SelectItem>
+                <SelectItem value="20">{t`20件`}</SelectItem>
+                <SelectItem value="50">{t`50件`}</SelectItem>
+                <SelectItem value="100">{t`100件`}</SelectItem>
               </SelectContent>
             </Select>
           </div>
@@ -154,10 +151,7 @@ export function UserSearchList () {
               onCheckedChange={handleHasWorksFilterChange}
             />
             <label htmlFor={hasWorksFilterId} className="text-sm">
-              {t(
-                "作品を投稿しているユーザーのみ",
-                "Users with posted works only",
-              )}
+              {t`作品を投稿しているユーザーのみ`}
             </label>
           </div>
 
@@ -169,9 +163,7 @@ export function UserSearchList () {
               variant="outline"
               className="h-11 self-start md:self-auto"
             >
-              {refreshing
-                ? t("更新中...", "Refreshing...")
-                : t("更新", "Refresh")}
+              {refreshing ? t`更新中...` : t`更新`}
             </Button>
           )}
         </div>
@@ -182,24 +174,18 @@ export function UserSearchList () {
         {isWaitingForSearch ? (
           <div className="flex min-h-48 flex-col items-center justify-center gap-4 rounded-2xl border border-dashed p-6">
             <PictorChanSays>
-              {t(
-                "会いたいクリエーターのお名前を入れてみてくださいね。名前の一部だけでも探せますよ！",
-                "Enter the name of a creator you'd like to meet. Part of the name works too!",
-              )}
+              {t`会いたいクリエーターのお名前を入れてみてくださいね。名前の一部だけでも探せますよ！`}
             </PictorChanSays>
             <Button asChild variant="outline" className="h-11 rounded-full">
               <Link to="/rankings?type=users">
-                {t("人気のクリエーターをランキングで見る", "See popular creators")}
+                {t`人気のクリエーターをランキングで見る`}
               </Link>
             </Button>
           </div>
         ) : filteredUsers.length === 0 ? (
           <div className="flex min-h-48 items-center justify-center rounded-2xl border border-dashed p-6">
             <PictorChanSays>
-              {t(
-                `「${search}」さんは見つかりませんでした。名前の一部だけでも探せますよ！`,
-                `I couldn't find "${search}". Try just part of the name!`,
-              )}
+              {t`「${search}」さんは見つかりませんでした。名前の一部だけでも探せますよ！`}
             </PictorChanSays>
           </div>
         ) : (
@@ -214,29 +200,29 @@ export function UserSearchList () {
         )}
         {/* ページネーション */}
         {!isWaitingForSearch && (
-        <div className="flex items-center justify-between gap-2 pt-4">
-          <Button
-            onClick={() => handlePageChange(Math.max(0, page - 1))}
-            disabled={page === 0}
-            variant="outline"
-            className="h-11"
-          >
-            {t("前へ", "Previous")}
-          </Button>
-          <span className="px-4 text-sm">
-            {t("ページ", "Page")} {page + 1}
-          </span>
-          <Button
-            onClick={() => handlePageChange(page + 1)}
-            disabled={
-              data === undefined || (data.users?.length ?? 0) < perPage
-            }
-            variant="outline"
-            className="h-11"
-          >
-            {t("次へ", "Next")}
-          </Button>
-        </div>
+          <div className="flex items-center justify-between gap-2 pt-4">
+            <Button
+              onClick={() => handlePageChange(Math.max(0, page - 1))}
+              disabled={page === 0}
+              variant="outline"
+              className="h-11"
+            >
+              {t({ message: `前へ`, context: "Previous" })}
+            </Button>
+            <span className="px-4 text-sm">
+              {t`ページ`} {page + 1}
+            </span>
+            <Button
+              onClick={() => handlePageChange(page + 1)}
+              disabled={
+                data === undefined || (data.users?.length ?? 0) < perPage
+              }
+              variant="outline"
+              className="h-11"
+            >
+              {t`次へ`}
+            </Button>
+          </div>
         )}
       </div>
     </div>

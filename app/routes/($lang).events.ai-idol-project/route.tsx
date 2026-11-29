@@ -1,14 +1,14 @@
+import { useLingui } from "@lingui/react/macro"
 import { GlowingGradientBorderButton } from "~/components/button/glowing-gradient-border-button"
 import { CharacterCard } from "~/routes/($lang).events.ai-idol-project/components/character-card"
 import { ImageSliderAnimation } from "~/routes/($lang).events.ai-idol-project/components/image-slider-animation"
 import type { HeadersFunction, MetaFunction } from "@remix-run/cloudflare"
 import { Link } from "~/lib/app/locale-router"
-import { useTranslation } from "~/hooks/use-translation"
 import type { LoaderFunctionArgs } from "react-router-dom"
 import { config } from "~/config"
 
-export default function EventAiIdolProject () {
-  const t = useTranslation()
+export default function EventAiIdolProject() {
+  const { t } = useLingui()
 
   const imageUrls = [
     "https://pub-c8b482e79e9f4e7ab4fc35d3eb5ecda8.r2.dev/idolaipicheader.jpg",
@@ -58,61 +58,34 @@ export default function EventAiIdolProject () {
   return (
     <>
       <ImageSliderAnimation imageURLs={imageUrls} />
-      <h1 className="font-bold text-2xl">
-        {t("AI IDOL PROJECT × Aipictors", "AI IDOL PROJECT × Aipictors")}
-      </h1>
-      <h2 className="mt-4 font-bold text-xl">
-        {t("AI IDOL PROJECTとは？", "What is AI IDOL PROJECT?")}
-      </h2>
+      <h1 className="font-bold text-2xl">{t`AI IDOL PROJECT × Aipictors`}</h1>
+      <h2 className="mt-4 font-bold text-xl">{t`AI IDOL PROJECTとは？`}</h2>
       <p className="mt-4 text-md">
-        {t(
-          "AI IDOL PROJECT（アイプロ）は、完全AIによるアイドルグループです。",
-          "AI IDOL PROJECT is a fully AI-based idol group.",
-        )}
+        {t`AI IDOL PROJECT（アイプロ）は、完全AIによるアイドルグループです。`}
         <br />
-        {t(
-          "AIが歌い、踊り、ライブを行います。",
-          "AI sings, dances, and performs live.",
-        )}
+        {t`AIが歌い、踊り、ライブを行います。`}
         <br />
-        {t(
-          "AI IDOL PROJECTは、AIがアイドルとして活動することで、AIの可能性を広げることを目指しています。",
-          "AI IDOL PROJECT aims to expand the possibilities of AI by allowing it to work as an idol.",
-        )}
+        {t`AI IDOL PROJECTは、AIがアイドルとして活動することで、AIの可能性を広げることを目指しています。`}
       </p>
       <Link to="https://lit.link/aiidolproject" className="text-blue-500">
-        {t("アイプロ関連サイトまとめ", "Related sites of AiPro")}
+        {t`アイプロ関連サイトまとめ`}
       </Link>
-      <h2 className="mt-4 font-bold text-xl">
-        {t("企画内容", "Project Details")}
-      </h2>
+      <h2 className="mt-4 font-bold text-xl">{t`企画内容`}</h2>
       <p className="mt-4 text-md">
-        {t(
-          "アイプロのそれぞれのAIアイドルのプロンプトを公開して生成機能で生成できるような投稿企画を開催いたします。",
-          "We are holding a project where prompts of each AI idol from AiPro will be released, and users can generate their content.",
-        )}
+        {t`アイプロのそれぞれのAIアイドルのプロンプトを公開して生成機能で生成できるような投稿企画を開催いたします。`}
         <br />
-        {t(
-          "ローカルマシンで生成いただいて投稿企画にご参加いただくことも可能です。",
-          "You can also generate them locally and participate in the project.",
-        )}
+        {t`ローカルマシンで生成いただいて投稿企画にご参加いただくことも可能です。`}
         <br />
-        {t(
-          "投稿いただいた作品はイベントページにて一覧して確認いただくことができます。",
-          "Submitted works will be listed and viewable on the event page.",
-        )}
+        {t`投稿いただいた作品はイベントページにて一覧して確認いただくことができます。`}
         <br />
-        {t(
-          "AI IDOL PROJECT（アイプロ）の作品をご投稿いただいてプロジェクトを応援したり、投稿されている作品をチェックしたりして楽しみましょう！",
-          "Let's support the AI IDOL PROJECT by submitting works or checking submitted works!",
-        )}
+        {t`AI IDOL PROJECT（アイプロ）の作品をご投稿いただいてプロジェクトを応援したり、投稿されている作品をチェックしたりして楽しみましょう！`}
       </p>
       <GlowingGradientBorderButton
         onClick={() => {
           window.open("https://www.aipictors.com/events/ai-idol-project-event/")
         }}
       >
-        {t("イベント専用ページはこちら", "Event dedicated page here")}
+        {t`イベント専用ページはこちら`}
       </GlowingGradientBorderButton>
       {/* biome-ignore lint/style/useSelfClosingElements: Intentional (JSX kept explicit) */}
       <iframe
@@ -127,20 +100,12 @@ export default function EventAiIdolProject () {
         allowFullScreen
       ></iframe>
 
-      <h2 className="mt-4 font-bold text-xl">
-        {t("アイドル一覧", "Idol List")}
-      </h2>
+      <h2 className="mt-4 font-bold text-xl">{t`アイドル一覧`}</h2>
       <p className="text-sm">
-        {t(
-          "クリックすることでプロンプトがセットされた状態で生成できます！",
-          "Click to generate with the set prompt!",
-        )}
+        {t`クリックすることでプロンプトがセットされた状態で生成できます！`}
       </p>
       <p className="text-sm">
-        {t(
-          "プロンプトをコピーしてローカルマシンで生成することもできます",
-          "You can also copy the prompt and generate locally.",
-        )}
+        {t`プロンプトをコピーしてローカルマシンで生成することもできます`}
       </p>
       <div className="mt-8 flex flex-wrap justify-center space-x-8">
         {characterCards}

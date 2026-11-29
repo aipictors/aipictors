@@ -1,3 +1,4 @@
+import { useLingui } from "@lingui/react/macro"
 import { gql } from "@apollo/client/index"
 import type { HeadersFunction, LoaderFunctionArgs } from "@remix-run/cloudflare"
 import { Form, type MetaFunction, useLoaderData } from "@remix-run/react"
@@ -118,8 +119,12 @@ export const headers: HeadersFunction = () => ({
 export default function EventsPostsIndexRoute() {
   const data = useLoaderData<typeof loader>()
   const t = useTranslation()
+  const { t: tl } = useLingui()
 
-  const title = useMemo(() => t("企画・コンテスト一覧", "Official events"), [t])
+  const title = useMemo(
+    () => tl({ message: `企画・コンテスト一覧`, context: "Official events" }),
+    [t],
+  )
 
   return (
     <>
@@ -133,10 +138,7 @@ export default function EventsPostsIndexRoute() {
           <Input
             name="q"
             defaultValue={data.filters.keyword}
-            placeholder={t(
-              "イベント名・説明・タグで検索",
-              "Search by event title, description, or tag",
-            )}
+            placeholder={tl`イベント名・説明・タグで検索`}
           />
 
           <select
@@ -144,10 +146,10 @@ export default function EventsPostsIndexRoute() {
             defaultValue={data.filters.status}
             className="h-10 rounded-md border bg-background px-3 py-2 text-sm"
           >
-            <option value="">{t("すべての状態", "All statuses")}</option>
-            <option value="ONGOING">{t("開催中", "Ongoing")}</option>
-            <option value="UPCOMING">{t("開催予定", "Upcoming")}</option>
-            <option value="ENDED">{t("終了", "Ended")}</option>
+            <option value="">{tl`すべての状態`}</option>
+            <option value="ONGOING">{tl`開催中`}</option>
+            <option value="UPCOMING">{tl`開催予定`}</option>
+            <option value="ENDED">{tl`終了`}</option>
           </select>
 
           <select
@@ -155,22 +157,18 @@ export default function EventsPostsIndexRoute() {
             defaultValue={data.filters.sort}
             className="h-10 rounded-md border bg-background px-3 py-2 text-sm"
           >
-            <option value="ONGOING_FIRST">
-              {t("開催中優先", "Ongoing first")}
-            </option>
-            <option value="POPULAR">{t("人気順", "Popular")}</option>
-            <option value="CLOSING_SOON">
-              {t("締切が近い順", "Closing soon")}
-            </option>
-            <option value="NEWEST">{t("新着順", "Newest")}</option>
+            <option value="ONGOING_FIRST">{tl`開催中優先`}</option>
+            <option value="POPULAR">{tl`人気順`}</option>
+            <option value="CLOSING_SOON">{tl`締切が近い順`}</option>
+            <option value="NEWEST">{tl`新着順`}</option>
           </select>
 
           <div className="flex gap-2">
             <Button className="w-full md:w-auto" type="submit">
-              {t("検索", "Search")}
+              {tl`検索`}
             </Button>
             <Button asChild variant="secondary" className="w-full md:w-auto">
-              <a href=".">{t("リセット", "Reset")}</a>
+              <a href=".">{tl`リセット`}</a>
             </Button>
           </div>
         </Form>
@@ -185,10 +183,7 @@ export default function EventsPostsIndexRoute() {
 
         {data.officialEvents.length === 0 && (
           <div className="rounded-lg border border-dashed p-8 text-center text-muted-foreground text-sm">
-            {t(
-              "条件に一致するイベントは見つかりませんでした。別のキーワードや状態でお試しください。",
-              "No events matched your filters. Try a different keyword or status.",
-            )}
+            {tl`条件に一致するイベントは見つかりませんでした。別のキーワードや状態でお試しください。`}
           </div>
         )}
       </div>

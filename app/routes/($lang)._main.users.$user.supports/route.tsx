@@ -1,3 +1,4 @@
+import { useLingui } from "@lingui/react/macro"
 import type { HeadersFunction, LoaderFunctionArgs } from "@remix-run/cloudflare"
 import { json } from "@remix-run/cloudflare"
 import { useLoaderData, useParams } from "@remix-run/react"
@@ -13,7 +14,6 @@ import { Button } from "~/components/ui/button"
 import { Card, CardContent, CardHeader, CardTitle } from "~/components/ui/card"
 import { ParamsError } from "~/errors/params-error"
 import { useHideCoinSupport } from "~/hooks/use-hide-coin-support"
-import { useTranslation } from "~/hooks/use-translation"
 import { Link } from "~/lib/app/locale-router"
 import { loaderClient } from "~/lib/loader-client"
 import { getServerEnvValue } from "~/lib/server/env.server"
@@ -41,7 +41,7 @@ function CoinBreakdown(props: {
   premiumPtAmount: number
   align?: "left" | "right"
 }) {
-  const t = useTranslation()
+  const { t } = useLingui()
   const premiumCoinAmount = Math.max(
     0,
     Math.floor(props.premiumPtAmount / PREMIUM_COIN_PT_MULTIPLIER),
@@ -54,7 +54,7 @@ function CoinBreakdown(props: {
         props.align === "right" ? "text-right" : "text-left"
       }`}
     >
-      <p className="text-muted-foreground">{t("累計pt", "Cumulative pt")}</p>
+      <p className="text-muted-foreground">{t`累計pt`}</p>
       <p className="font-bold text-base">{props.ptAmount.toLocaleString()}</p>
       <div
         className={`flex items-center gap-1 text-amber-700 dark:text-amber-400 ${
@@ -62,12 +62,7 @@ function CoinBreakdown(props: {
         }`}
       >
         <PremiumSupportCoinIcon className="h-4 w-4" />
-        <span>
-          {t(
-            `${premiumCoinAmount.toLocaleString()}コイン`,
-            `${premiumCoinAmount.toLocaleString()} coins`,
-          )}
-        </span>
+        <span>{t`${premiumCoinAmount.toLocaleString()}コイン`}</span>
       </div>
       <div
         className={`flex items-center gap-1 text-muted-foreground ${
@@ -75,12 +70,7 @@ function CoinBreakdown(props: {
         }`}
       >
         <FreeSupportCoinIcon className="h-4 w-4" />
-        <span>
-          {t(
-            `${freeCoinAmount.toLocaleString()}コイン`,
-            `${freeCoinAmount.toLocaleString()} coins`,
-          )}
-        </span>
+        <span>{t`${freeCoinAmount.toLocaleString()}コイン`}</span>
       </div>
     </div>
   )
@@ -179,7 +169,7 @@ export default function UserSupports() {
 }
 
 function UserSupportsContent() {
-  const t = useTranslation()
+  const { t } = useLingui()
   const params = useParams()
 
   if (params.user === undefined) {
@@ -199,24 +189,16 @@ function UserSupportsContent() {
             <div>
               <CardTitle className="flex items-center gap-2 text-lg">
                 <Trophy className="h-5 w-5 text-sky-500" />
-                <span>
-                  {t(
-                    `${data.user.name} への貢献度ランキング`,
-                    `Contribution ranking for ${data.user.name}`,
-                  )}
-                </span>
+                <span>{t`${data.user.name} への貢献度ランキング`}</span>
               </CardTitle>
               <p className="mt-1 text-muted-foreground text-sm">
-                {t(
-                  "フリーコイン 1pt / プレミアムコイン 10pt で換算した累計ランキングです。",
-                  "Cumulative ranking calculated as 1pt per free coin and 10pt per premium coin.",
-                )}
+                {t`フリーコイン 1pt / プレミアムコイン 10pt で換算した累計ランキングです。`}
               </p>
             </div>
             <div className="flex gap-2">
               <Button asChild variant="outline" size="sm">
                 <Link to={`/users/${params.user}`}>
-                  {t("プロフィールへ戻る", "Back to profile")}
+                  {t`プロフィールへ戻る`}
                 </Link>
               </Button>
             </div>
@@ -225,10 +207,7 @@ function UserSupportsContent() {
         <CardContent className="space-y-3">
           {items.length === 0 ? (
             <p className="text-muted-foreground text-sm">
-              {t(
-                "まだこのユーザーへの貢献データはありません。",
-                "No contribution data for this user yet.",
-              )}
+              {t`まだこのユーザーへの貢献データはありません。`}
             </p>
           ) : (
             items.map((row) => (
@@ -245,7 +224,7 @@ function UserSupportsContent() {
                 <div className="min-w-0 flex-1">
                   {row.isAnonymous || !row.userLogin ? (
                     <p className="truncate font-semibold">
-                      {row.userName || t("匿名", "Anonymous")}
+                      {row.userName || t`匿名`}
                     </p>
                   ) : (
                     <>
@@ -262,7 +241,7 @@ function UserSupportsContent() {
                   )}
                   <p className="text-muted-foreground text-sm">
                     {row.coinAmount.toLocaleString()} coin / {row.transferCount}
-                    {t(" 回の支援", " transfers")}
+                    {t` 回の支援`}
                   </p>
                 </div>
                 <div className="shrink-0 text-right">

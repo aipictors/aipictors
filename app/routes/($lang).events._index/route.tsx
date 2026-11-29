@@ -1,3 +1,4 @@
+import { useLingui } from "@lingui/react/macro"
 import { gql } from "@apollo/client/index"
 import type { HeadersFunction, LoaderFunctionArgs } from "@remix-run/cloudflare"
 import {
@@ -409,6 +410,7 @@ export default function EventsIndexPage() {
   const location = useLocation()
 
   const t = useTranslation()
+  const { t: tl } = useLingui()
 
   // ユーザー企画・公式の絞り込みは画面の中だけで切り替える（ページを読み直さない）
   const [kind, setKind] = useState<EventKind>(data.filters.kind)
@@ -487,25 +489,25 @@ export default function EventsIndexPage() {
   }> = [
     {
       value: "ONGOING",
-      label: t("開催中", "Ongoing"),
+      label: tl`開催中`,
       icon: <Flame className="size-4" aria-hidden="true" />,
     },
     {
       value: "UPCOMING",
-      label: t("もうすぐ", "Coming soon"),
+      label: tl`もうすぐ`,
       icon: <Timer className="size-4" aria-hidden="true" />,
     },
     {
       value: "ENDED",
-      label: t("終了", "Ended"),
+      label: tl`終了`,
       icon: <History className="size-4" aria-hidden="true" />,
     },
   ]
 
   const kindChips: Array<{ value: EventKind; label: string }> = [
-    { value: "all", label: t("すべて", "All") },
-    { value: "user", label: t("ユーザー企画", "User events") },
-    { value: "official", label: t("公式", "Official") },
+    { value: "all", label: tl`すべて` },
+    { value: "user", label: tl`ユーザー企画` },
+    { value: "official", label: tl`公式` },
   ]
 
   const selectClassName =
@@ -523,7 +525,7 @@ export default function EventsIndexPage() {
     <div className="mx-auto flex w-full max-w-7xl flex-col gap-4 md:gap-5">
       <AppJsonLdScript
         jsonLd={createCollectionJsonLd({
-          name: t("イベント・企画", "Events"),
+          name: tl`イベント・企画`,
           path: jsonLdPath,
           lang: params.lang,
           items: data.events.map((event) => ({
@@ -533,15 +535,15 @@ export default function EventsIndexPage() {
         })}
       />
       <nav
-        aria-label={t("パンくずリスト", "Breadcrumb")}
+        aria-label={tl`パンくずリスト`}
         className="flex items-center gap-1 text-muted-foreground text-xs"
       >
         <Link to="/" className="hover:text-foreground hover:underline">
-          {t("ホーム", "Home")}
+          {tl`ホーム`}
         </Link>
         <ChevronRight className="size-3" aria-hidden="true" />
         <span aria-current="page" className="text-foreground">
-          {t("イベント・企画", "Events")}
+          {tl`イベント・企画`}
         </span>
       </nav>
       <header className="relative overflow-hidden rounded-3xl bg-linear-to-br from-rose-500 via-fuchsia-500 to-violet-600 p-5 text-white shadow-md md:p-7">
@@ -557,13 +559,10 @@ export default function EventsIndexPage() {
           <div className="min-w-0 space-y-2">
             <h1 className="flex items-center gap-2 font-black text-2xl tracking-tight md:text-4xl">
               <Sparkles className="size-6 md:size-8" aria-hidden="true" />
-              {t("イベント・企画", "Events")}
+              {tl`イベント・企画`}
             </h1>
             <p className="max-w-2xl text-sm text-white/90 leading-relaxed">
-              {t(
-                "テーマに合わせて描いて、タグを付けて投稿するだけ。みんなの作品と並んで、ランキングや入賞を目指そう。",
-                "Create for the theme and post with the tag. Line up with everyone's art and aim for the ranking.",
-              )}
+              {tl`テーマに合わせて描いて、タグを付けて投稿するだけ。みんなの作品と並んで、ランキングや入賞を目指そう。`}
             </p>
             <div className="flex flex-wrap gap-2 pt-1 text-xs">
               <span className="flex items-center gap-1.5 rounded-full bg-white/20 px-3 py-1.5 backdrop-blur-sm">
@@ -571,14 +570,14 @@ export default function EventsIndexPage() {
                   <span className="absolute inline-flex size-full animate-ping rounded-full bg-white opacity-75 motion-reduce:animate-none" />
                   <span className="relative inline-flex size-2 rounded-full bg-white" />
                 </span>
-                {t("開催中", "Ongoing")}
+                {tl`開催中`}
                 <span className="font-black text-sm tabular-nums">
                   {data.ongoingSummary.ongoingEventCount.toLocaleString()}
                 </span>
                 {t("件", "")}
               </span>
               <span className="flex items-center gap-1.5 rounded-full bg-white/20 px-3 py-1.5 backdrop-blur-sm">
-                {t("参加作品", "Entries")}
+                {tl`参加作品`}
                 <span className="font-black text-sm tabular-nums">
                   {data.ongoingSummary.ongoingEntryCount.toLocaleString()}
                 </span>
@@ -592,7 +591,7 @@ export default function EventsIndexPage() {
             >
               <Link to="/events/new">
                 <Plus className="size-4" aria-hidden="true" />
-                {t("企画を作る", "Host an event")}
+                {tl`企画を作る`}
               </Link>
             </Button>
             <Button
@@ -600,17 +599,14 @@ export default function EventsIndexPage() {
               variant="outline"
               className="h-11 flex-1 rounded-full border-white/60 bg-white/10 px-5 font-bold text-white hover:bg-white/20 hover:text-white md:flex-none"
             >
-              <Link to="/my/events">{t("マイイベント", "My events")}</Link>
+              <Link to="/my/events">{tl`マイイベント`}</Link>
             </Button>
           </div>
         </div>
       </header>
 
       <div className="space-y-2">
-        <nav
-          aria-label={t("開催状態", "Status")}
-          className={appPillRowClassName}
-        >
+        <nav aria-label={tl`開催状態`} className={appPillRowClassName}>
           {statusTabs.map((tab) => {
             const isActive = status === tab.value
             return (
@@ -661,10 +657,10 @@ export default function EventsIndexPage() {
       >
         <summary className="flex cursor-pointer list-none items-center gap-2 px-4 py-3 font-medium text-sm [&::-webkit-details-marker]:hidden">
           <Search className="size-4 text-muted-foreground" aria-hidden="true" />
-          {t("イベントを探す・並べ替え", "Search & sort")}
+          {tl`イベントを探す・並べ替え`}
           {hasActiveFilters && (
             <span className="rounded-full bg-[#0077d9] px-2 py-0.5 text-white text-xs">
-              {t("絞り込み中", "Filtered")}
+              {tl`絞り込み中`}
             </span>
           )}
           <ChevronRight
@@ -682,51 +678,42 @@ export default function EventsIndexPage() {
           {kind !== "all" && <input type="hidden" name="tab" value={kind} />}
           <Input
             name="q"
-            aria-label={t("イベントを検索", "Search events")}
+            aria-label={tl`イベントを検索`}
             defaultValue={data.filters.keyword}
-            placeholder={t(
-              "イベント名・主催者・説明・タグで検索",
-              "Search by title, host, description, or tag",
-            )}
+            placeholder={tl`イベント名・主催者・説明・タグで検索`}
             className="h-10 rounded-full px-4 text-base md:text-sm"
           />
           <select
             name="ranking"
-            aria-label={t("ランキング条件", "Ranking type")}
+            aria-label={tl`ランキング条件`}
             defaultValue={data.filters.ranking}
             className={selectClassName}
           >
-            <option value="ALL">
-              {t("ランキング条件すべて", "All ranking types")}
-            </option>
-            <option value="RANKING">
-              {t("ランキングあり", "Ranking enabled")}
-            </option>
-            <option value="CASUAL">{t("ランキングなし", "No ranking")}</option>
+            <option value="ALL">{tl`ランキング条件すべて`}</option>
+            <option value="RANKING">{tl`ランキングあり`}</option>
+            <option value="CASUAL">{tl`ランキングなし`}</option>
           </select>
           <select
             name="sort"
-            aria-label={t("並び順", "Sort")}
+            aria-label={tl`並び順`}
             defaultValue={data.filters.sort}
             className={selectClassName}
           >
-            <option value="SCHEDULE">{t("おすすめ順", "Recommended")}</option>
-            <option value="POPULAR">{t("人気順", "Popular")}</option>
-            <option value="CLOSING_SOON">
-              {t("締切が近い順", "Closing soon")}
-            </option>
-            <option value="NEWEST">{t("新着順", "Newest")}</option>
+            <option value="SCHEDULE">{tl`おすすめ順`}</option>
+            <option value="POPULAR">{tl`人気順`}</option>
+            <option value="CLOSING_SOON">{tl`締切が近い順`}</option>
+            <option value="NEWEST">{tl`新着順`}</option>
           </select>
           <div className="flex gap-2">
             <Button className="w-full rounded-full md:w-auto" type="submit">
-              {t("検索", "Search")}
+              {tl`検索`}
             </Button>
             <Button
               asChild
               variant="secondary"
               className="w-full rounded-full md:w-auto"
             >
-              <a href={location.pathname}>{t("リセット", "Reset")}</a>
+              <a href={location.pathname}>{tl`リセット`}</a>
             </Button>
           </div>
         </Form>
@@ -768,14 +755,12 @@ export default function EventsIndexPage() {
 
       {(data.hasPreviousPage || data.hasNextPage) && (
         <nav
-          aria-label={t("ページ", "Pages")}
+          aria-label={tl({ message: `ページ`, context: "Pages" })}
           className="flex flex-wrap items-center justify-center gap-2 py-2"
         >
           {data.hasPreviousPage && (
             <Button asChild variant="outline" className="rounded-full">
-              <a href={buildHref({ page: data.page - 1 })}>
-                {t("前へ", "Prev")}
-              </a>
+              <a href={buildHref({ page: data.page - 1 })}>{tl`前へ`}</a>
             </Button>
           )}
           {visiblePages.map((page, index) => {
@@ -807,9 +792,7 @@ export default function EventsIndexPage() {
           })}
           {data.hasNextPage && (
             <Button asChild variant="outline" className="rounded-full">
-              <a href={buildHref({ page: data.page + 1 })}>
-                {t("次へ", "Next")}
-              </a>
+              <a href={buildHref({ page: data.page + 1 })}>{tl`次へ`}</a>
             </Button>
           )}
         </nav>
@@ -822,20 +805,14 @@ function EmptyEvents(props: {
   status: EventStatusTab
   buildHref: (next: { status?: EventStatusTab }) => string
 }) {
-  const t = useTranslation()
+  const { t } = useLingui()
 
   return (
     <div className="flex flex-col items-center gap-3 rounded-3xl border border-dashed px-4 py-12 text-center">
       <p className="text-muted-foreground text-sm">
         {props.status === "ONGOING"
-          ? t(
-              "いま開催中のイベントはありません。もうすぐ始まるイベントをのぞいてみよう。",
-              "No events are running right now. Check the upcoming ones.",
-            )
-          : t(
-              "条件に合うイベントは見つかりませんでした。",
-              "No events matched.",
-            )}
+          ? t`いま開催中のイベントはありません。もうすぐ始まるイベントをのぞいてみよう。`
+          : t`条件に合うイベントは見つかりませんでした。`}
       </p>
       <div className="flex flex-wrap justify-center gap-2">
         {props.status !== "UPCOMING" && (
@@ -843,12 +820,12 @@ function EmptyEvents(props: {
             to={props.buildHref({ status: "UPCOMING" })}
             className={appPillTabClassName(false)}
           >
-            {t("もうすぐ始まるイベント", "Upcoming events")}
+            {t`もうすぐ始まるイベント`}
           </Link>
         )}
         <Link to="/events/new" className={appPillTabClassName(true)}>
           <Plus className="mr-1 size-4" aria-hidden="true" />
-          {t("企画を作る", "Host an event")}
+          {t`企画を作る`}
         </Link>
       </div>
     </div>
@@ -856,7 +833,7 @@ function EmptyEvents(props: {
 }
 
 function CreateEventCta() {
-  const t = useTranslation()
+  const { t } = useLingui()
 
   return (
     <Link
@@ -867,16 +844,13 @@ function CreateEventCta() {
         <Plus className="size-5" aria-hidden="true" />
       </span>
       <span className="font-bold text-sm md:text-base">
-        {t("あなたも企画を作ろう", "Host your own event")}
+        {t`あなたも企画を作ろう`}
       </span>
       <span className="max-w-xs text-muted-foreground text-xs leading-relaxed">
-        {t(
-          "テーマと期間を決めるだけで、だれでもイラスト企画を開けます。参加作品は企画ページにまとまり、ランキングも使えます。",
-          "Pick a theme and dates to host an art event. Entries are collected on your event page, with optional rankings.",
-        )}
+        {t`テーマと期間を決めるだけで、だれでもイラスト企画を開けます。参加作品は企画ページにまとまり、ランキングも使えます。`}
       </span>
       <span className="font-semibold text-fuchsia-700 text-sm group-hover:underline dark:text-fuchsia-300">
-        {t("企画を作る →", "Create an event →")}
+        {t`企画を作る →`}
       </span>
     </Link>
   )

@@ -1,3 +1,4 @@
+import { useLingui } from "@lingui/react/macro"
 import { type FragmentOf, graphql } from "gql.tada"
 import {
   ChevronRightIcon,
@@ -17,7 +18,6 @@ import {
   PopoverTrigger,
 } from "~/components/ui/popover"
 import { AuthContext } from "~/contexts/auth-context"
-import { useTranslation } from "~/hooks/use-translation"
 import { Link } from "~/lib/app/locale-router"
 import { cn } from "~/lib/utils"
 import {
@@ -41,14 +41,14 @@ const DESCRIPTION_FOLD_LENGTH = 120
  * 以前は表紙が未設定だと壊れた画像になり、空のタグ（""）が /tags/ へのリンクとして出ていた
  */
 export function CollectionHeader(props: Props) {
-  const t = useTranslation()
+  const { t } = useLingui()
   const authContext = useContext(AuthContext)
 
   const collection = props.collection
   const user = collection.user
   const coverUrl = toCollectionCoverUrl(collection)
   const tags = toCollectionTags(collection.tags)
-  const title = collection.title.trim() || t("無題のコレクション", "Untitled")
+  const title = collection.title.trim() || t`無題のコレクション`
   const worksCount = collection.worksCount ?? 0
   const isOwner = user !== null && authContext.userId === user.id
   const shareUrl = `https://www.aipictors.com/collections/${collection.nanoid}`
@@ -56,11 +56,11 @@ export function CollectionHeader(props: Props) {
   return (
     <div className="flex flex-col gap-3 pt-2">
       <nav
-        aria-label={t("パンくずリスト", "Breadcrumb")}
+        aria-label={t`パンくずリスト`}
         className="flex items-center gap-1 whitespace-nowrap text-muted-foreground text-xs"
       >
         <Link to="/" className="shrink-0 hover:text-foreground">
-          {t("ホーム", "Home")}
+          {t`ホーム`}
         </Link>
         {user && (
           <>
@@ -69,7 +69,7 @@ export function CollectionHeader(props: Props) {
               to={`/users/${user.login}/collections`}
               className="min-w-0 max-w-40 truncate hover:text-foreground"
             >
-              {t(`${user.name}のコレクション`, `${user.name}'s collections`)}
+              {t`${user.name}のコレクション`}
             </Link>
           </>
         )}
@@ -111,27 +111,26 @@ export function CollectionHeader(props: Props) {
             <div className="flex flex-wrap items-center gap-x-2 gap-y-1 text-muted-foreground text-xs">
               <span className="inline-flex items-center gap-1 font-medium text-foreground">
                 <FolderHeartIcon className="size-3.5" aria-hidden="true" />
-                {t("コレクション", "Collection")}
+                {t({ message: `コレクション`, context: "Collection" })}
               </span>
               <span aria-hidden="true">·</span>
               <span className="inline-flex items-center gap-1 tabular-nums">
                 <ImagesIcon className="size-3.5" aria-hidden="true" />
-                {t(
-                  `${worksCount.toLocaleString()}作品`,
-                  `${worksCount.toLocaleString()} works`,
-                )}
+                {t`${worksCount.toLocaleString()}作品`}
               </span>
               {collection.isPrivate && (
                 <span className="inline-flex items-center gap-1 rounded-full bg-muted px-2 py-0.5 font-bold text-[11px] text-foreground">
                   <LockIcon className="size-3" aria-hidden="true" />
-                  {t("非公開", "Private")}
+                  {t`非公開`}
                 </span>
               )}
               {collection.rating && collection.rating !== "G" && (
                 <span
                   className={cn(
                     "rounded-full px-2 py-0.5 font-bold text-[11px] text-white",
-                    collection.rating === "R15" ? "bg-amber-700" : "bg-rose-600",
+                    collection.rating === "R15"
+                      ? "bg-amber-700"
+                      : "bg-rose-600",
                   )}
                 >
                   {collection.rating}
@@ -188,10 +187,14 @@ export function CollectionHeader(props: Props) {
 
             <div className="mt-auto flex flex-wrap items-center gap-2 pt-1">
               {isOwner && (
-                <Button asChild variant="outline" className="h-10 gap-2 bg-background">
+                <Button
+                  asChild
+                  variant="outline"
+                  className="h-10 gap-2 bg-background"
+                >
                   <Link to="/my/folders">
                     <Settings2Icon className="size-4" aria-hidden="true" />
-                    {t("コレクションを管理", "Manage collections")}
+                    {t`コレクションを管理`}
                   </Link>
                 </Button>
               )}
@@ -201,22 +204,19 @@ export function CollectionHeader(props: Props) {
                     <Button
                       variant="outline"
                       className="h-10 gap-2 bg-background"
-                      aria-label={t("共有", "Share")}
+                      aria-label={t`共有`}
                     >
                       <Share2Icon className="size-4" aria-hidden="true" />
-                      {t("共有", "Share")}
+                      {t`共有`}
                     </Button>
                   </PopoverTrigger>
                   <PopoverContent align="start" className="grid w-72 gap-2">
                     <p className="font-medium text-sm">
-                      {t("コレクションを共有する", "Share this collection")}
+                      {t`コレクションを共有する`}
                     </p>
                     <CopyWorkUrlButton currentUrl={shareUrl} />
                     <XIntent
-                      text={t(
-                        `${user?.name ?? ""}さんのコレクション「${title}」`,
-                        `"${title}" by ${user?.name ?? ""}`,
-                      )}
+                      text={t`${user?.name ?? ""}さんのコレクション「${title}」`}
                       url={shareUrl}
                     />
                   </PopoverContent>
@@ -234,7 +234,7 @@ export function CollectionHeader(props: Props) {
  * 長い説明は 3 行にたたむ（作品の一覧が下に押し出されないように）
  */
 function CollectionDescription(props: { description: string }) {
-  const t = useTranslation()
+  const { t } = useLingui()
   const ref = useRef<HTMLParagraphElement>(null)
   const description = props.description.trim()
   const isLong =
@@ -272,7 +272,9 @@ function CollectionDescription(props: { description: string }) {
           aria-expanded={isOpen}
           onClick={() => setIsOpen((value) => !value)}
         >
-          {isOpen ? t("閉じる", "Show less") : t("続きを読む", "Read more")}
+          {isOpen
+            ? t({ message: `閉じる`, context: "Show less" })
+            : t`続きを読む`}
         </button>
       )}
     </div>

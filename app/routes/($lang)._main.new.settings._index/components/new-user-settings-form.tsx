@@ -1,3 +1,4 @@
+import { useLingui } from "@lingui/react/macro"
 import { useMutation, useQuery } from "@apollo/client/index"
 import { graphql } from "gql.tada"
 import { BellIcon, CheckIcon } from "lucide-react"
@@ -9,7 +10,6 @@ import { OnboardingSteps } from "~/components/onboarding-steps"
 import { Label } from "~/components/ui/label"
 import { Switch } from "~/components/ui/switch"
 import { AuthContext } from "~/contexts/auth-context"
-import { useTranslation } from "~/hooks/use-translation"
 import { useNavigate } from "~/lib/app/locale-router"
 import { cn } from "~/lib/utils"
 
@@ -17,7 +17,7 @@ import { cn } from "~/lib/utils"
  * 新しいユーザー設定フォーム
  */
 export function NewUserSettingsForm() {
-  const t = useTranslation()
+  const { t } = useLingui()
   const authContext = useContext(AuthContext)
   const navigate = useNavigate()
 
@@ -131,11 +131,7 @@ export function NewUserSettingsForm() {
 
       navigate("/new/tags")
     } catch (error) {
-      toast(
-        error instanceof Error
-          ? error.message
-          : t("保存できませんでした。", "Could not save."),
-      )
+      toast(error instanceof Error ? error.message : t`保存できませんでした。`)
     }
   }
 
@@ -143,10 +139,7 @@ export function NewUserSettingsForm() {
     {
       id: showR15Id,
       label: "R-15",
-      text: t(
-        "軽い暴力表現や扇情的な表現を含む作品",
-        "Works with mild violence or suggestive content",
-      ),
+      text: t`軽い暴力表現や扇情的な表現を含む作品`,
       checked: showR15InNormalMode,
       onChange: handleR15Toggle,
       disabled: false,
@@ -154,10 +147,7 @@ export function NewUserSettingsForm() {
     {
       id: showSensitiveToggleId,
       label: "R-18",
-      text: t(
-        "成人向けの作品（性的な表現を含む）",
-        "Adult works, including sexual content",
-      ),
+      text: t`成人向けの作品（性的な表現を含む）`,
       checked: showSensitiveModeToggle,
       onChange: handleR18Toggle,
       disabled: !showR15InNormalMode,
@@ -165,10 +155,7 @@ export function NewUserSettingsForm() {
     {
       id: showR18GId,
       label: "R-18G",
-      text: t(
-        "極めて過激な表現を含む成人向けの作品",
-        "Adult works with extreme content",
-      ),
+      text: t`極めて過激な表現を含む成人向けの作品`,
       checked: showR18GInSensitiveMode,
       onChange: setShowR18GInSensitiveMode,
       disabled: !showSensitiveModeToggle,
@@ -181,35 +168,18 @@ export function NewUserSettingsForm() {
 
       <OnboardingHero
         pose={isAdult === null ? "wow" : "nice"}
-        line={
-          isAdult === null
-            ? t("見たい作品をえらぼう！", "Pick what you want to see!")
-            : t("ばっちり！", "Got it!")
-        }
-        title={t("表示する作品を選びましょう", "Choose what you see")}
-        description={t(
-          "いつでも設定画面から変えられます。",
-          "You can change this anytime in settings.",
-        )}
+        line={isAdult === null ? t`見たい作品をえらぼう！` : t`ばっちり！`}
+        title={t`表示する作品を選びましょう`}
+        description={t`いつでも設定画面から変えられます。`}
       />
 
       <div className="space-y-2">
-        <p className="font-medium text-sm">{t("あなたの年齢", "Your age")}</p>
+        <p className="font-medium text-sm">{t`あなたの年齢`}</p>
         <div className="grid grid-cols-2 gap-3">
           {(
             [
-              [
-                false,
-                t("18歳未満", "Under 18"),
-                "🌱",
-                t("全年齢の作品", "All-ages works"),
-              ],
-              [
-                true,
-                t("18歳以上", "18 or older"),
-                "🌙",
-                t("見るものを選べる", "Choose what to see"),
-              ],
+              [false, t`18歳未満`, "🌱", t`全年齢の作品`],
+              [true, t`18歳以上`, "🌙", t`見るものを選べる`],
             ] as const
           ).map(([value, label, emoji, sub]) => {
             const isSelected = isAdult === value
@@ -251,7 +221,7 @@ export function NewUserSettingsForm() {
         <div className="divide-y rounded-2xl border motion-safe:animate-in motion-safe:fade-in motion-safe:slide-in-from-top-2 motion-safe:duration-300">
           <div className="px-4 py-3">
             <p className="font-medium text-sm">
-              {t("全年齢の作品に加えて表示するもの", "Also show")}
+              {t`全年齢の作品に加えて表示するもの`}
             </p>
           </div>
           {toggles.map((item) => (
@@ -291,14 +261,9 @@ export function NewUserSettingsForm() {
             <BellIcon className="size-4" />
           </span>
           <span className="min-w-0 space-y-0.5">
-            <span className="block font-semibold">
-              {t("コメントの通知", "Comment notifications")}
-            </span>
+            <span className="block font-semibold">{t`コメントの通知`}</span>
             <span className="block font-normal text-muted-foreground text-xs">
-              {t(
-                "作品にコメントがついたら知らせます",
-                "Get notified when someone comments on your work",
-              )}
+              {t`作品にコメントがついたら知らせます`}
             </span>
           </span>
         </Label>
@@ -316,9 +281,7 @@ export function NewUserSettingsForm() {
             isLoading={isUpdatingUserSetting}
             onClick={onSubmit}
           >
-            {isAdult === null
-              ? t("年齢を選んでください", "Select your age")
-              : t("次へ", "Next")}
+            {isAdult === null ? t`年齢を選んでください` : t`次へ`}
           </OnboardingNextButton>
         </div>
       </div>

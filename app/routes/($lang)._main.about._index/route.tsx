@@ -1,3 +1,4 @@
+import { useLingui } from "@lingui/react/macro"
 import type {
   HeadersFunction,
   LoaderFunctionArgs,
@@ -5,7 +6,6 @@ import type {
 } from "@remix-run/cloudflare"
 import { Link } from "~/lib/app/locale-router"
 import { config, META } from "~/config"
-import { useTranslation } from "~/hooks/use-translation"
 import { createMeta } from "~/utils/create-meta"
 import {
   BuildingIcon,
@@ -40,82 +40,64 @@ export const headers: HeadersFunction = () => ({
 /**
  * サイトについて
  */
-export default function About () {
-  const t = useTranslation()
+export default function About() {
+  const { t } = useLingui()
 
   const sections = [
     {
       icon: BuildingIcon,
-      title: t("当サービスについて", "About Aipictors"),
-      content: t(
-        "当サービスはAIで生成されたイラストのコンテンツをテーマにコミュニケーション、創作活動するプラットフォームです。",
-        "This service is a platform for communication and creative activities themed around AI-generated illustration content.",
-      ),
+      title: t`当サービスについて`,
+      content: t`当サービスはAIで生成されたイラストのコンテンツをテーマにコミュニケーション、創作活動するプラットフォームです。`,
     },
     {
       icon: BuildingIcon,
-      title: t("運営会社について", "About the Operating Company"),
-      content: t(
-        "Aipictors株式会社が運営しております。お問い合わせは aipictors@gmail.com からお願い致します。",
-        "Operated by Aipictors Inc. For inquiries, please contact aipictors@gmail.com.",
-      ),
+      title: t`運営会社について`,
+      content: t`Aipictors株式会社が運営しております。お問い合わせは aipictors@gmail.com からお願い致します。`,
     },
   ]
 
   const linkSections = [
     {
       icon: MailIcon,
-      title: t("お問い合わせ先", "Contact Information"),
+      title: t`お問い合わせ先`,
       href: "/contact",
-      linkText: t("こちら", "here"),
-      description: t("ご質問やサポートについて", "For questions and support"),
+      linkText: t`こちら`,
+      description: t`ご質問やサポートについて`,
     },
     {
       icon: ShieldCheckIcon,
-      title: t("プライバシーポリシー", "Privacy Policy"),
+      title: t`プライバシーポリシー`,
       href: "/privacy",
-      linkText: t(
-        "個人情報の利用目的などについて",
-        "For purposes of personal information usage, etc.",
-      ),
-      description: t(
-        "個人情報の取り扱いについて",
-        "About personal information handling",
-      ),
+      linkText: t`個人情報の利用目的などについて`,
+      description: t`個人情報の取り扱いについて`,
     },
     {
       icon: FileTextIcon,
-      title: t("利用規約", "Terms of Service"),
+      title: t`利用規約`,
       href: "/terms",
-      linkText: t("こちら", "here"),
-      description: t("サービスのご利用にあたって", "For using the service"),
+      linkText: t`こちら`,
+      description: t`サービスのご利用にあたって`,
     },
     {
       icon: BookOpenIcon,
-      title: t("ガイドライン", "Guidelines"),
+      title: t`ガイドライン`,
       href: "/guideline",
-      linkText: t("こちら", "here"),
-      description: t("機能の使い方について", "For how to use the features"),
+      linkText: t`こちら`,
+      description: t`機能の使い方について`,
     },
     {
       icon: HelpCircleIcon,
-      title: t("使い方ガイド", "User Guide"),
+      title: t`使い方ガイド`,
       href: "/help",
-      linkText: t("こちら", "here"),
-      description: t(
-        "Aipictorsの使い方について詳しく",
-        "Detailed information on how to use Aipictors",
-      ),
+      linkText: t`こちら`,
+      description: t`Aipictorsの使い方について詳しく`,
     },
     {
       icon: PaletteIcon,
-      title: t("プレスキット", "Press Kit"),
+      title: t`プレスキット`,
       href: "/presskit",
-      linkText: t("こちら", "here"),
-      description: t(
-        "当サービスのロゴ素材をダウンロード",
-        "Download our service's logo materials",
-      ),
+      linkText: t`こちら`,
+      description: t`当サービスのロゴ素材をダウンロード`,
       external: false,
     },
   ]
@@ -125,13 +107,10 @@ export default function About () {
       {/* ヘッダー */}
       <div className="space-y-4 text-center">
         <h1 className="bg-gradient-to-r from-blue-600 to-purple-600 bg-clip-text font-bold text-4xl text-transparent">
-          {t("本サイトについて", "About This Site")}
+          {t`本サイトについて`}
         </h1>
         <p className="mx-auto max-w-2xl text-lg text-muted-foreground">
-          {t(
-            "Aipictorsのサービス概要、運営情報、各種ガイドラインについてご案内いたします。",
-            "Information about Aipictors' service overview, management details, and various guidelines.",
-          )}
+          {t`Aipictorsのサービス概要、運営情報、各種ガイドラインについてご案内いたします。`}
         </p>
       </div>
 
@@ -157,7 +136,7 @@ export default function About () {
       {/* リンクセクション */}
       <div className="space-y-6">
         <h2 className="text-center font-semibold text-2xl">
-          {t("関連リンク", "Related Links")}
+          {t({ message: `関連リンク`, context: "Related Links" })}
         </h2>
         <div className="grid gap-4 md:grid-cols-2 lg:grid-cols-3">
           {linkSections.map((section) => (
@@ -196,14 +175,9 @@ export default function About () {
 
       {/* フッター CTA */}
       <div className="space-y-4 rounded-lg bg-gradient-to-r from-blue-50 to-purple-50 p-8 text-center dark:from-blue-950/20 dark:to-purple-950/20">
-        <h3 className="font-semibold text-xl">
-          {t("Aipictorsを始めよう", "Get Started with Aipictors")}
-        </h3>
+        <h3 className="font-semibold text-xl">{t`Aipictorsを始めよう`}</h3>
         <p className="text-muted-foreground">
-          {t(
-            "AI生成イラストのコミュニティに参加して、創作活動を楽しみましょう。",
-            "Join the AI-generated illustration community and enjoy creative activities.",
-          )}
+          {t`AI生成イラストのコミュニティに参加して、創作活動を楽しみましょう。`}
         </p>
         <div className="flex justify-center gap-4">
           <Link
@@ -211,7 +185,7 @@ export default function About () {
             className="inline-flex items-center gap-2 rounded-lg bg-blue-600 px-6 py-3 font-medium text-white transition-colors hover:bg-blue-700"
           >
             <HelpCircleIcon className="h-5 w-5" />
-            {t("使い方を見る", "View Usage Guide")}
+            {t`使い方を見る`}
           </Link>
         </div>
       </div>

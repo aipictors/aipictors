@@ -1,3 +1,4 @@
+import { useLingui } from "@lingui/react/macro"
 import { useMutation } from "@apollo/client/index"
 import { Link } from "~/lib/app/locale-router"
 import { graphql, type ResultOf } from "gql.tada"
@@ -31,7 +32,6 @@ import {
   DialogTitle,
 } from "~/components/ui/dialog"
 import { Input } from "~/components/ui/input"
-import { useTranslation } from "~/hooks/use-translation"
 import type { IntrospectionEnum } from "~/lib/introspection-enum"
 import { StickerPublishFields } from "~/routes/($lang)._main.posts.$post._index/components/sticker-publish-fields"
 
@@ -53,7 +53,7 @@ export const toStickerTitle = (title: string) => (title === "-" ? "" : title)
  * スタンプの詳細: 見え方の確認、公開、タイトル変更、削除
  */
 export function MyStickerDialog(props: Props) {
-  const t = useTranslation()
+  const { t } = useLingui()
 
   const [view, setView] = useState<"detail" | "publish" | "rename">("detail")
 
@@ -90,16 +90,14 @@ export function MyStickerDialog(props: Props) {
       props.onClose()
     } catch (error) {
       toast.error(
-        error instanceof Error
-          ? error.message
-          : t("更新できませんでした", "Could not update"),
+        error instanceof Error ? error.message : t`更新できませんでした`,
       )
     }
   }
 
   const onPublish = async () => {
     if (title.trim() === "") {
-      toast(t("タイトルを入力してください", "Please enter a title"))
+      toast(t`タイトルを入力してください`)
       return
     }
     await update(
@@ -108,13 +106,13 @@ export function MyStickerDialog(props: Props) {
         title: title.trim(),
         categories: tags,
       },
-      t("公開しました", "Published"),
+      t`公開しました`,
     )
   }
 
   const onRename = async () => {
     if (title.trim() === "") {
-      toast(t("タイトルを入力してください", "Please enter a title"))
+      toast(t`タイトルを入力してください`)
       return
     }
     await update(
@@ -125,8 +123,8 @@ export function MyStickerDialog(props: Props) {
         ...(!isPrivate && { categories: tags }),
       },
       isPrivate
-        ? t("タイトルを変更しました", "Title updated")
-        : t("保存しました", "Saved"),
+        ? t`タイトルを変更しました`
+        : t({ message: `保存しました`, context: "Saved" }),
     )
   }
 
@@ -136,17 +134,13 @@ export function MyStickerDialog(props: Props) {
         variables: { input: { stickerId: props.sticker.id } },
       })
       toast(
-        isCreated
-          ? t("スタンプを削除しました", "Sticker deleted")
-          : t("マイスタンプから外しました", "Removed from My Stickers"),
+        isCreated ? t`スタンプを削除しました` : t`マイスタンプから外しました`,
       )
       props.onChanged()
       props.onClose()
     } catch (error) {
       toast.error(
-        error instanceof Error
-          ? error.message
-          : t("削除できませんでした", "Could not delete"),
+        error instanceof Error ? error.message : t`削除できませんでした`,
       )
     }
   }
@@ -155,7 +149,7 @@ export function MyStickerDialog(props: Props) {
     await navigator.clipboard.writeText(
       `${window.location.origin}/stickers/${props.sticker.id}`,
     )
-    toast(t("URLをコピーしました", "URL copied"))
+    toast(t`URLをコピーしました`)
   }
 
   return (
@@ -168,7 +162,7 @@ export function MyStickerDialog(props: Props) {
       <DialogContent className="max-h-[90dvh] overflow-y-auto sm:max-w-md">
         <DialogHeader>
           <DialogTitle className="truncate pr-6 text-left">
-            {currentTitle || t("タイトルなし", "Untitled")}
+            {currentTitle || t`タイトルなし`}
           </DialogTitle>
         </DialogHeader>
         {/* 明るい背景と暗い背景の両方で見え方を確かめられるようにする */}
@@ -191,10 +185,7 @@ export function MyStickerDialog(props: Props) {
 
         {!props.sticker.isUsable && (
           <p className="rounded-lg bg-muted px-3 py-2 text-muted-foreground text-sm leading-6">
-            {t(
-              "作者が非公開にしたため、このスタンプはコメントで使えません。不要なら下の「マイスタンプから外す」で整理できます。",
-              "The creator made this sticker private, so it can't be used in comments. You can remove it below if you no longer need it.",
-            )}
+            {t`作者が非公開にしたため、このスタンプはコメントで使えません。不要なら下の「マイスタンプから外す」で整理できます。`}
           </p>
         )}
 
@@ -207,20 +198,17 @@ export function MyStickerDialog(props: Props) {
               onChangeTags={setTags}
             />
             <p className="text-muted-foreground text-xs leading-5">
-              {t(
-                "公開するとスタンプ広場に並び、誰でもマイスタンプに追加して使えるようになります。",
-                "Once published, it appears in the Sticker Square and anyone can add and use it.",
-              )}
+              {t`公開するとスタンプ広場に並び、誰でもマイスタンプに追加して使えるようになります。`}
             </p>
             <div className="grid grid-cols-2 gap-2">
               <Button variant="secondary" onClick={() => setView("detail")}>
-                {t("戻る", "Back")}
+                {t`戻る`}
               </Button>
               <Button disabled={isBusy} onClick={() => void onPublish()}>
                 {isUpdating && (
                   <Loader2Icon className="mr-1.5 size-4 animate-spin" />
                 )}
-                {t("公開する", "Publish")}
+                {t`公開する`}
               </Button>
             </div>
           </div>
@@ -231,8 +219,8 @@ export function MyStickerDialog(props: Props) {
             <Input
               value={title}
               onChange={(event) => setTitle(event.target.value)}
-              placeholder={t("タイトル", "Title")}
-              aria-label={t("タイトル", "Title")}
+              placeholder={t`タイトル`}
+              aria-label={t`タイトル`}
             />
             {!isPrivate && (
               <StickerPublishFields
@@ -245,13 +233,13 @@ export function MyStickerDialog(props: Props) {
             )}
             <div className="grid grid-cols-2 gap-2">
               <Button variant="secondary" onClick={() => setView("detail")}>
-                {t("戻る", "Back")}
+                {t`戻る`}
               </Button>
               <Button disabled={isBusy} onClick={() => void onRename()}>
                 {isUpdating && (
                   <Loader2Icon className="mr-1.5 size-4 animate-spin" />
                 )}
-                {t("保存", "Save")}
+                {t`保存`}
               </Button>
             </div>
           </div>
@@ -262,7 +250,7 @@ export function MyStickerDialog(props: Props) {
             {isPrivate && (
               <Button onClick={() => setView("publish")}>
                 <GlobeIcon className="mr-1.5 size-4" />
-                {t("公開する", "Publish")}
+                {t`公開する`}
               </Button>
             )}
             {!isPrivate && props.sticker.isUsable && (
@@ -270,21 +258,19 @@ export function MyStickerDialog(props: Props) {
                 <Button variant="secondary" asChild>
                   <Link to={`/stickers/${props.sticker.id}`}>
                     <ExternalLinkIcon className="mr-1.5 size-4" />
-                    {t("スタンプのページを開く", "Open sticker page")}
+                    {t`スタンプのページを開く`}
                   </Link>
                 </Button>
                 <Button variant="secondary" onClick={() => void onCopyUrl()}>
                   <CopyIcon className="mr-1.5 size-4" />
-                  {t("URLをコピー", "Copy URL")}
+                  {t`URLをコピー`}
                 </Button>
               </>
             )}
             {isCreated && (
               <Button variant="secondary" onClick={() => setView("rename")}>
                 <PencilIcon className="mr-1.5 size-4" />
-                {isPrivate
-                  ? t("タイトルを変更", "Change title")
-                  : t("タイトル・タグを編集", "Edit title and tags")}
+                {isPrivate ? t`タイトルを変更` : t`タイトル・タグを編集`}
               </Button>
             )}
             {props.tab === "PUBLIC_CREATED" && (
@@ -292,34 +278,32 @@ export function MyStickerDialog(props: Props) {
                 <AlertDialogTrigger asChild>
                   <Button variant="secondary" disabled={isBusy}>
                     <LockIcon className="mr-1.5 size-4" />
-                    {t("非公開に戻す", "Make private")}
+                    {t`非公開に戻す`}
                   </Button>
                 </AlertDialogTrigger>
                 <AlertDialogContent>
                   <AlertDialogHeader>
                     <AlertDialogTitle>
-                      {t("非公開に戻しますか？", "Make this private?")}
+                      {t`非公開に戻しますか？`}
                     </AlertDialogTitle>
                     <AlertDialogDescription>
-                      {t(
-                        "広場に出なくなり、追加済みの人もコメントで使えなくなります。あとで公開し直せます。",
-                        "It leaves the Square, and people who added it can no longer use it in comments. You can publish it again later.",
-                      )}
+                      {t`広場に出なくなり、追加済みの人もコメントで使えなくなります。あとで公開し直せます。`}
                     </AlertDialogDescription>
                   </AlertDialogHeader>
                   <AlertDialogFooter>
-                    <AlertDialogCancel>
-                      {t("キャンセル", "Cancel")}
-                    </AlertDialogCancel>
+                    <AlertDialogCancel>{t`キャンセル`}</AlertDialogCancel>
                     <AlertDialogAction
                       onClick={() =>
                         void update(
                           { accessType: "PRIVATE" },
-                          t("非公開にしました", "Made private"),
+                          t({
+                            message: `非公開にしました`,
+                            context: "Made private",
+                          }),
                         )
                       }
                     >
-                      {t("非公開に戻す", "Make private")}
+                      {t`非公開に戻す`}
                     </AlertDialogAction>
                   </AlertDialogFooter>
                 </AlertDialogContent>
@@ -333,45 +317,29 @@ export function MyStickerDialog(props: Props) {
                   disabled={isBusy}
                 >
                   <Trash2Icon className="mr-1.5 size-4" />
-                  {isCreated
-                    ? t("削除", "Delete")
-                    : t("マイスタンプから外す", "Remove from My Stickers")}
+                  {isCreated ? t`削除` : t`マイスタンプから外す`}
                 </Button>
               </AlertDialogTrigger>
               <AlertDialogContent>
                 <AlertDialogHeader>
                   <AlertDialogTitle>
                     {isCreated
-                      ? t("スタンプを削除しますか？", "Delete this sticker?")
-                      : t(
-                          "マイスタンプから外しますか？",
-                          "Remove from My Stickers?",
-                        )}
+                      ? t`スタンプを削除しますか？`
+                      : t`マイスタンプから外しますか？`}
                   </AlertDialogTitle>
                   <AlertDialogDescription>
                     {props.tab === "DOWNLOADED" &&
-                      t(
-                        "作者のスタンプ自体は消えません。広場からまた追加できます。",
-                        "The sticker itself stays. You can add it again from the Square.",
-                      )}
+                      t`作者のスタンプ自体は消えません。広場からまた追加できます。`}
                     {props.tab === "PRIVATE_CREATED" &&
-                      t(
-                        "一覧から消え、元に戻せません。",
-                        "It disappears from your list and cannot be restored.",
-                      )}
+                      t`一覧から消え、元に戻せません。`}
                     {props.tab === "PUBLIC_CREATED" &&
-                      t(
-                        "広場からも消え、ほかの人も新しく追加できなくなります。元に戻せません。",
-                        "It also leaves the Square, and nobody can newly add it. This cannot be undone.",
-                      )}
+                      t`広場からも消え、ほかの人も新しく追加できなくなります。元に戻せません。`}
                   </AlertDialogDescription>
                 </AlertDialogHeader>
                 <AlertDialogFooter>
-                  <AlertDialogCancel>
-                    {t("キャンセル", "Cancel")}
-                  </AlertDialogCancel>
+                  <AlertDialogCancel>{t`キャンセル`}</AlertDialogCancel>
                   <AlertDialogAction onClick={() => void onDelete()}>
-                    {isCreated ? t("削除", "Delete") : t("外す", "Remove")}
+                    {isCreated ? t`削除` : t`外す`}
                   </AlertDialogAction>
                 </AlertDialogFooter>
               </AlertDialogContent>

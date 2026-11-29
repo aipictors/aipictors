@@ -1,3 +1,4 @@
+import { useLingui } from "@lingui/react/macro"
 import { useQuery } from "@apollo/client/index"
 import type { HeadersFunction } from "@remix-run/cloudflare"
 import {
@@ -43,6 +44,7 @@ export default function NewText() {
   const data = useLoaderData<typeof loader>()
 
   const t = useTranslation()
+  const { t: tl } = useLingui()
 
   const authContext = useContext(AuthContext)
 
@@ -233,10 +235,10 @@ export default function NewText() {
       (event) => {
         // 何も入力していないとき・投稿が済んだあとは確認しない
         if (isDirty && state.progress !== 100) {
-          const confirmationMessage = t(
-            "ページ遷移すると変更が消えますが問題無いですか？",
-            "Are you sure to leave this page? Changes may be lost.",
-          )
+          const confirmationMessage = tl({
+            message: `ページ遷移すると変更が消えますが問題無いですか？`,
+            context: "Are you sure to leave this page? Changes may be lost.",
+          })
           event.returnValue = confirmationMessage
           return confirmationMessage
         }
@@ -272,20 +274,18 @@ export default function NewText() {
         {draft.restorable && (
           <div className="flex flex-col gap-2 rounded-lg border border-primary/40 bg-primary/5 p-3 text-sm sm:flex-row sm:items-center sm:justify-between">
             <div className="min-w-0">
-              <p className="font-medium">
-                {t("書きかけの下書きがあります", "You have an unsaved draft")}
-              </p>
+              <p className="font-medium">{tl`書きかけの下書きがあります`}</p>
               <p className="truncate text-muted-foreground text-xs">
                 {draft.restorable.title.trim() ||
                   draft.restorable.md.replace(/\s+/g, " ").slice(0, 40) ||
-                  t("（タイトルなし）", "(Untitled)")}
+                  tl`（タイトルなし）`}
                 {" ・ "}
                 {new Date(draft.restorable.savedAt).toLocaleString()}
               </p>
             </div>
             <div className="flex shrink-0 gap-2">
               <Button type="button" size="sm" onClick={restoreDraft}>
-                {t("続きから書く", "Restore")}
+                {tl`続きから書く`}
               </Button>
               <Button
                 type="button"
@@ -293,7 +293,7 @@ export default function NewText() {
                 variant="ghost"
                 onClick={draft.discard}
               >
-                {t("破棄", "Discard")}
+                {tl`破棄`}
               </Button>
             </div>
           </div>
@@ -315,15 +315,15 @@ export default function NewText() {
         <PostFormSubmitBar
           requirements={[
             {
-              label: t("カバー画像", "Cover image"),
+              label: tl`カバー画像`,
               isDone: state.thumbnailBase64 !== null,
             },
             {
-              label: t("タイトル", "Title"),
+              label: tl`タイトル`,
               isDone: inputState.title.trim().length > 0,
             },
             {
-              label: t("本文", "Body"),
+              label: tl`本文`,
               isDone: inputState.md.trim().length > 0,
             },
           ]}
@@ -332,11 +332,7 @@ export default function NewText() {
           isDisabled={state.progress !== 0}
           onSubmit={onPost}
           onPreview={() => setIsPreviewOpen(true)}
-          note={
-            draft.savedAt
-              ? t("下書きを自動保存しました", "Draft saved")
-              : undefined
-          }
+          note={draft.savedAt ? tl`下書きを自動保存しました` : undefined}
         />
       </div>
       <PostTextPreviewDialog

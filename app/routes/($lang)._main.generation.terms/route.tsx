@@ -1,3 +1,4 @@
+import { useLingui } from "@lingui/react/macro"
 import type {
   HeadersFunction,
   LoaderFunctionArgs,
@@ -41,6 +42,7 @@ export const headers: HeadersFunction = () => ({
  */
 export default function GenerationTerms() {
   const t = useTranslation()
+  const { t: tl } = useLingui()
 
   return (
     <>
@@ -49,26 +51,24 @@ export default function GenerationTerms() {
           <BreadcrumbList>
             <BreadcrumbItem>
               <BreadcrumbLink href="/generation">
-                {t("生成トップ", "Top")}
+                {tl`生成トップ`}
               </BreadcrumbLink>
             </BreadcrumbItem>
             <BreadcrumbSeparator />
             <BreadcrumbItem>
               <BreadcrumbLink href="/generation/about">
-                {t("生成機能について", "About Image Generation")}
+                {tl`生成機能について`}
               </BreadcrumbLink>
             </BreadcrumbItem>
             <BreadcrumbSeparator />
             <BreadcrumbItem>
               <BreadcrumbLink href="/generation/terms">
-                {t("利用規約", "Terms of Service")}
+                {tl`利用規約`}
               </BreadcrumbLink>
             </BreadcrumbItem>
           </BreadcrumbList>
         </Breadcrumb>
-        <h1 className="font-bold text-2xl">
-          {t("利用規約", "Terms of Service")}
-        </h1>
+        <h1 className="font-bold text-2xl">{tl`利用規約`}</h1>
         <LegalPageSummary path="/generation/terms" />
         <AppMarkdown>{t(termsMarkdownText, termsMarkdownEnText)}</AppMarkdown>
         <LegalPageNav currentPath="/generation/terms" />

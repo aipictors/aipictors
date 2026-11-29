@@ -1,3 +1,4 @@
+import { useLingui } from "@lingui/react/macro"
 import { useQuery } from "@apollo/client/index"
 import { graphql } from "gql.tada"
 import {
@@ -34,7 +35,6 @@ import {
   findCreatorRewardEarning,
   useCreatorRewardEarnings,
 } from "~/hooks/use-creator-reward-earnings"
-import { useTranslation } from "~/hooks/use-translation"
 import { Link } from "~/lib/app/locale-router"
 import {
   getDevLoginUserId,
@@ -100,7 +100,7 @@ const formatDateTime = (unix: number) =>
 const formatNumber = (value: number) => value.toLocaleString()
 
 export function SupportReceivedSummaryPage() {
-  const t = useTranslation()
+  const { t } = useLingui()
   const authContext = useContext(AuthContext)
   const [isLoading, setIsLoading] = useState(false)
   const [activeTab, setActiveTab] = useState("transfers")
@@ -147,7 +147,7 @@ export function SupportReceivedSummaryPage() {
 
       const userId = authContext.userId ?? getDevLoginUserId()
       if (!userId) {
-        throw new Error(t("ログインが必要です", "Login required"))
+        throw new Error(t`ログインが必要です`)
       }
 
       const [supportRes, coinRes] = await Promise.all([
@@ -168,19 +168,12 @@ export function SupportReceivedSummaryPage() {
 
       if (!supportRes.ok || supportJson.error || !supportJson.data) {
         throw new Error(
-          supportJson.error ??
-            t(
-              "受け取り集計の読み込みに失敗しました",
-              "Failed to load received support summary",
-            ),
+          supportJson.error ?? t`受け取り集計の読み込みに失敗しました`,
         )
       }
 
       if (!coinRes.ok || coinJson.error || !coinJson.data) {
-        throw new Error(
-          coinJson.error ??
-            t("コイン情報の読み込みに失敗しました", "Failed to load coins"),
-        )
+        throw new Error(coinJson.error ?? t`コイン情報の読み込みに失敗しました`)
       }
 
       setSupportSummary({
@@ -212,41 +205,34 @@ export function SupportReceivedSummaryPage() {
         <div className="space-y-2">
           <p className="flex items-center gap-2 font-semibold text-lg">
             <Inbox className="h-5 w-5 text-emerald-500" />
-            <span>{t("推された累計", "Received support")}</span>
+            <span>{t`推された累計`}</span>
           </p>
           <p className="text-muted-foreground text-sm leading-6">
-            {t(
-              "受け取った応援コインの累計 pt と、フリー / プレミアムの内訳を確認できます。あなたへの推しのうち有料のプレミアムコインの分は、クリエイター報酬（銀行振込）の対象になります（R18・R18G の作品を公開している方は対象外）。",
-              "Review cumulative received support points with free/premium breakdowns. Purchased Premium Coins you receive as support are eligible for Creator Rewards (bank payout; creators who publish R18 / R18G works are not eligible).",
-            )}
+            {t`受け取った応援コインの累計 pt と、フリー / プレミアムの内訳を確認できます。あなたへの推しのうち有料のプレミアムコインの分は、クリエイター報酬（銀行振込）の対象になります（R18・R18G の作品を公開している方は対象外）。`}
           </p>
         </div>
         <div className="flex flex-wrap items-center gap-2 sm:justify-end">
-          <CoinHelpDialog
-            triggerLabel={t("推し・pt とは", "About support and pt")}
-          />
+          <CoinHelpDialog triggerLabel={t`推し・pt とは`} />
           <Button asChild variant="outline" size="sm">
-            <Link to="/help?tab=coins">
-              {t("/help のガイド", "Guide on /help")}
-            </Link>
+            <Link to="/help?tab=coins">{t`/help のガイド`}</Link>
           </Button>
           <Button asChild variant="outline" size="sm">
             <a href="#receive-setting">
               <HandCoins className="h-4 w-4" />
-              {t("受け取りの設定（拒否）", "Receiving settings")}
+              {t`受け取りの設定（拒否）`}
             </a>
           </Button>
           <Button asChild variant="outline" size="sm">
             {/* 推しの表示（推しを表示しない）は独立したページに移した */}
             <Link to={OSHI_DISPLAY_SETTING_PATH}>
               <EyeOff className="h-4 w-4" />
-              {t("推しの表示", "Oshi display")}
+              {t`推しの表示`}
             </Link>
           </Button>
           <Button asChild variant="outline" size="sm">
             <Link to="/settings/points">
               <ArrowLeftIcon className="h-4 w-4" />
-              {t("コイン設定へ戻る", "Back to coins")}
+              {t`コイン設定へ戻る`}
             </Link>
           </Button>
           <Button
@@ -255,38 +241,29 @@ export function SupportReceivedSummaryPage() {
             size="sm"
             disabled={isLoading}
           >
-            {isLoading ? t("更新中...", "Refreshing...") : t("更新", "Refresh")}
+            {isLoading ? t`更新中...` : t`更新`}
           </Button>
         </div>
       </div>
 
       <div className="grid gap-3 md:grid-cols-2 xl:grid-cols-4">
         <SummaryCard
-          title={t("累計受取 pt", "Cumulative received pt")}
+          title={t`累計受取 pt`}
           value={`${formatNumber(supportSummary?.cumulativeReceivedPt ?? 0)} pt`}
           icon={<CoinsIcon className="h-4 w-4 text-emerald-500" />}
-          detail={t(
-            `累計 ${formatNumber(supportSummary?.cumulativeReceivedCoins ?? 0)} コイン`,
-            `${formatNumber(supportSummary?.cumulativeReceivedCoins ?? 0)} coins total`,
-          )}
+          detail={t`累計 ${formatNumber(supportSummary?.cumulativeReceivedCoins ?? 0)} コイン`}
         />
         <SummaryCard
-          title={t("フリー受取内訳", "Free support breakdown")}
+          title={t`フリー受取内訳`}
           value={`${formatNumber(supportSummary?.cumulativeReceivedFreePt ?? 0)} pt`}
           icon={<CoinIcon className="h-4 w-4 text-sky-500" />}
-          detail={t(
-            `${formatNumber(supportSummary?.cumulativeReceivedFreeCoins ?? 0)} コイン`,
-            `${formatNumber(supportSummary?.cumulativeReceivedFreeCoins ?? 0)} coins`,
-          )}
+          detail={t`${formatNumber(supportSummary?.cumulativeReceivedFreeCoins ?? 0)} コイン`}
         />
         <SummaryCard
-          title={t("プレミアム受取内訳", "Premium support breakdown")}
+          title={t`プレミアム受取内訳`}
           value={`${formatNumber(supportSummary?.cumulativeReceivedPremiumPt ?? 0)} pt`}
           icon={<PremiumCoinIcon className="h-4 w-4 text-amber-500" />}
-          detail={t(
-            `${formatNumber(supportSummary?.cumulativeReceivedPremiumCoins ?? 0)} コイン`,
-            `${formatNumber(supportSummary?.cumulativeReceivedPremiumCoins ?? 0)} coins`,
-          )}
+          detail={t`${formatNumber(supportSummary?.cumulativeReceivedPremiumCoins ?? 0)} コイン`}
         />
       </div>
 
@@ -304,10 +281,7 @@ export function SupportReceivedSummaryPage() {
       >
         <EyeOff className="size-4 shrink-0 text-muted-foreground" aria-hidden />
         <span className="min-w-0 flex-1">
-          {t(
-            "推し・推しランキングを表示しない設定（推しの表示）はこちら",
-            "Hide Oshi and Oshi rankings (Oshi display) is here",
-          )}
+          {t`推し・推しランキングを表示しない設定（推しの表示）はこちら`}
         </span>
         <ChevronRightIcon className="size-4 shrink-0 text-muted-foreground" />
       </Link>
@@ -318,12 +292,8 @@ export function SupportReceivedSummaryPage() {
         className="space-y-4"
       >
         <TabsList className="grid w-full grid-cols-2">
-          <TabsTrigger value="transfers">
-            {t("受け取り履歴", "Received history")}
-          </TabsTrigger>
-          <TabsTrigger value="comments">
-            {t("受け取ったコメント", "Received comments")}
-          </TabsTrigger>
+          <TabsTrigger value="transfers">{t`受け取り履歴`}</TabsTrigger>
+          <TabsTrigger value="comments">{t`受け取ったコメント`}</TabsTrigger>
         </TabsList>
 
         <TabsContent value="transfers">
@@ -331,16 +301,13 @@ export function SupportReceivedSummaryPage() {
             <CardHeader>
               <CardTitle className="flex items-center gap-2 text-base">
                 <History className="h-4 w-4 text-muted-foreground" />
-                {t("直近の受け取り履歴", "Recent received support")}
+                {t`直近の受け取り履歴`}
               </CardTitle>
             </CardHeader>
             <CardContent className="space-y-2">
               {(supportSummary?.recentReceivedTransfers ?? []).length === 0 ? (
                 <p className="text-muted-foreground text-sm">
-                  {t(
-                    "まだ応援コインの受け取り履歴はありません。",
-                    "No received support history yet.",
-                  )}
+                  {t`まだ応援コインの受け取り履歴はありません。`}
                 </p>
               ) : (
                 (supportSummary?.recentReceivedTransfers ?? []).map(
@@ -354,14 +321,8 @@ export function SupportReceivedSummaryPage() {
                         <div className="min-w-0">
                           <p className="font-medium text-sm">
                             {item.coinType === "PREMIUM"
-                              ? t(
-                                  "プレミアム応援を受け取り",
-                                  "Received premium support",
-                                )
-                              : t(
-                                  "フリー応援を受け取り",
-                                  "Received free support",
-                                )}
+                              ? t`プレミアム応援を受け取り`
+                              : t`フリー応援を受け取り`}
                           </p>
                           <p className="text-muted-foreground text-xs">
                             {formatDateTime(item.createdAt)}
@@ -408,20 +369,17 @@ export function SupportReceivedSummaryPage() {
             <CardHeader>
               <CardTitle className="flex items-center gap-2 text-base">
                 <MessageCircle className="h-4 w-4 text-muted-foreground" />
-                {t("受け取ったコメント一覧", "Received comments")}
+                {t`受け取ったコメント一覧`}
               </CardTitle>
             </CardHeader>
             <CardContent className="space-y-3">
               {isLoadingReceivedComments ? (
                 <p className="text-muted-foreground text-sm">
-                  {t("コメントを読み込み中...", "Loading comments...")}
+                  {t`コメントを読み込み中...`}
                 </p>
               ) : receivedComments.length === 0 ? (
                 <p className="text-muted-foreground text-sm">
-                  {t(
-                    "ポイント付きで受け取ったコメントはまだありません。",
-                    "No support-attached comments yet.",
-                  )}
+                  {t`ポイント付きで受け取ったコメントはまだありません。`}
                 </p>
               ) : (
                 receivedComments.map((comment) => (
@@ -471,10 +429,7 @@ export function SupportReceivedSummaryPage() {
                         {comment.isDeleted ? (
                           // 推しコインは届いたまま。消したコメントの本文は出さない
                           <p className="text-muted-foreground text-sm">
-                            {t(
-                              "コメントは削除されました（推しは届いています）",
-                              "The comment was deleted (the support was received)",
-                            )}
+                            {t`コメントは削除されました（推しは届いています）`}
                           </p>
                         ) : comment.text.length > 0 ? (
                           comment.support && comment.support.totalPt > 0 ? (
@@ -490,7 +445,7 @@ export function SupportReceivedSummaryPage() {
                           )
                         ) : (
                           <p className="text-muted-foreground text-sm">
-                            {t("スタンプコメント", "Sticker comment")}
+                            {t`スタンプコメント`}
                           </p>
                         )}
 
@@ -506,7 +461,7 @@ export function SupportReceivedSummaryPage() {
                             />
                             {comment.sticker.title ? (
                               <span className="text-muted-foreground text-xs">
-                                {t("スタンプ：", "Sticker: ")}
+                                {t`スタンプ：`}
                                 {comment.sticker.title}
                               </span>
                             ) : null}
@@ -613,7 +568,7 @@ const receivedWorkCommentsQuery = graphql(
 
 /** 受け取り履歴の、推してくれた人（アイコンと名前。匿名の推しは「匿名のユーザー」） */
 function ReceivedTransferSender(props: { item: ReceivedTransferHistoryItem }) {
-  const t = useTranslation()
+  const { t } = useLingui()
   const { item } = props
   if (item.isAnonymous || !item.senderName) {
     return (
@@ -621,8 +576,8 @@ function ReceivedTransferSender(props: { item: ReceivedTransferHistoryItem }) {
         <span className="size-8 shrink-0 rounded-full bg-muted" />
         <span className="max-w-32 truncate text-muted-foreground text-sm">
           {item.isAnonymous
-            ? t("匿名のユーザー", "Anonymous")
-            : t("ユーザー", "User")}
+            ? t({ message: `匿名のユーザー`, context: "Anonymous" })
+            : t`ユーザー`}
         </span>
       </div>
     )

@@ -1,10 +1,10 @@
+import { useLingui } from "@lingui/react/macro"
 import type {
   HeadersFunction,
   LoaderFunctionArgs,
   MetaFunction,
 } from "@remix-run/cloudflare"
 import { config, META } from "~/config"
-import { useTranslation } from "~/hooks/use-translation"
 import { SettingsHeader } from "~/routes/($lang).settings/components/settings-header"
 import { DiscordLinkPage } from "~/routes/($lang).settings.discord/components/discord-link-page"
 import { createMeta } from "~/utils/create-meta"
@@ -22,12 +22,12 @@ export const headers: HeadersFunction = () => ({
 })
 
 export default function SettingsDiscordPage() {
-  const t = useTranslation()
+  const { t } = useLingui()
 
   return (
     <div className="mx-auto w-full min-w-0 max-w-3xl space-y-4">
       <div className="block md:hidden">
-        <SettingsHeader title={t("Discord 連携", "Discord")} />
+        <SettingsHeader title={t`Discord 連携`} />
       </div>
       <DiscordLinkPage />
     </div>

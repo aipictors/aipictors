@@ -1,4 +1,4 @@
-import { useTranslation } from "~/hooks/use-translation"
+import { useLingui } from "@lingui/react/macro"
 import { loaderClient } from "~/lib/loader-client"
 import {
   imageModelCardFragment,
@@ -64,7 +64,8 @@ export async function loader(props: LoaderFunctionArgs) {
 }
 
 export const headers: HeadersFunction = () => ({
-  "Cache-Control": "public, max-age=0, s-maxage=300, stale-while-revalidate=600",
+  "Cache-Control":
+    "public, max-age=0, s-maxage=300, stale-while-revalidate=600",
 })
 
 export const meta: MetaFunction = (props) => {
@@ -80,7 +81,8 @@ const parseFilters = (
   const ratings = searchParams.get("ratings")
   return {
     q: searchParams.get("q") ?? "",
-    kind: kind === "LORA" || kind === "CHECKPOINT" ? (kind as UserModelKind) : null,
+    kind:
+      kind === "LORA" || kind === "CHECKPOINT" ? (kind as UserModelKind) : null,
     baseModel: baseModel ? (baseModel as UserModelBaseModel) : null,
     sort: sort === "new" ? ("new" as UserModelSort) : "popular",
     ...(ratings
@@ -90,7 +92,7 @@ const parseFilters = (
 }
 
 export default function ModelsPage() {
-  const t = useTranslation()
+  const { t } = useLingui()
   const data = useLoaderData<typeof loader>()
 
   const [searchParams, setSearchParams] = useSearchParams()
@@ -119,10 +121,10 @@ export default function ModelsPage() {
           <div className="space-y-2">
             <p className="flex items-center gap-1.5 font-medium text-violet-600 text-xs dark:text-violet-400">
               <SparklesIcon className="size-3.5" />
-              {t("みんなのモデルで生成できるようになりました", "You can now generate with community models")}
+              {t`みんなのモデルで生成できるようになりました`}
             </p>
             <h1 className="font-bold text-2xl tracking-tight md:text-3xl">
-              {t("モデル（LoRA・チェックポイント）", "Models (LoRA & checkpoints)")}
+              {t`モデル（LoRA・チェックポイント）`}
             </h1>
             <p className="max-w-xl text-muted-foreground text-sm leading-relaxed">
               {
@@ -134,13 +136,13 @@ export default function ModelsPage() {
             <Button asChild variant="outline" className="rounded-full">
               <Link to="/models/library">
                 <FolderCogIcon className="mr-1.5 size-4" />
-                {t("モデルライブラリ", "Model library")}
+                {t`モデルライブラリ`}
               </Link>
             </Button>
             <Button asChild className="rounded-full">
               <Link to="/models/upload">
                 <UploadIcon className="mr-1.5 size-4" />
-                {t("アップロード", "Upload")}
+                {t`アップロード`}
               </Link>
             </Button>
           </div>
@@ -163,10 +165,10 @@ export default function ModelsPage() {
       >
         <TabsList className="mb-4">
           <TabsTrigger value="community" className="px-4">
-            {t("みんなのモデル", "Community models")}
+            {t({ message: `みんなのモデル`, context: "Community models" })}
           </TabsTrigger>
           <TabsTrigger value="official" className="px-4">
-            {t("公式モデル", "Official models")}
+            {t`公式モデル`}
           </TabsTrigger>
         </TabsList>
         <TabsContent value="community">

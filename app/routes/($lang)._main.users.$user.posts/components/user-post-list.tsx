@@ -1,3 +1,4 @@
+import { useLingui } from "@lingui/react/macro"
 import { useQuery } from "@apollo/client/index"
 import { type FragmentOf, graphql } from "gql.tada"
 import { useContext } from "react"
@@ -10,7 +11,6 @@ import {
   UserWorksTabLayout,
 } from "~/components/user-works/user-works-tab-layout"
 import { AuthContext } from "~/contexts/auth-context"
-import { useTranslation } from "~/hooks/use-translation"
 
 type Props = {
   works: FragmentOf<typeof UserPostsItemFragment>[]
@@ -27,7 +27,7 @@ type Props = {
  */
 export function UserPostList(props: Props) {
   const authContext = useContext(AuthContext)
-  const t = useTranslation()
+  const { t } = useLingui()
   const userId = props.works[0]?.user?.id ?? ""
 
   // いいね済みかどうかは見ている人で変わるので、ログイン中だけ取り直す
@@ -52,7 +52,7 @@ export function UserPostList(props: Props) {
 
   return (
     <UserWorksTabLayout
-      title={t("画像", "Images")}
+      title={t`画像`}
       count={props.maxCount}
       basePath={`${props.isSensitive ? "/r" : ""}/users/${encodeURIComponent(props.login)}/posts`}
       page={props.page}

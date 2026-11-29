@@ -1,10 +1,10 @@
+import { useLingui } from "@lingui/react/macro"
 import { useQuery } from "@apollo/client/index"
 import { useSearchParams } from "@remix-run/react"
 import { graphql } from "gql.tada"
 import { useCallback, useEffect, useMemo, useState } from "react"
 import { MasonryWorkGrid } from "~/components/masonry-work-grid"
 import { PhotoAlbumWorkFragment } from "~/components/responsive-photo-works-album"
-import { useTranslation } from "~/hooks/use-translation"
 import { useInfiniteScroll } from "~/routes/($lang)._main._index/hooks/use-infinite-scroll"
 import { usePagedInfinite } from "~/routes/($lang)._main._index/hooks/use-paged-infinite"
 import { useScrollRestoration } from "~/routes/($lang)._main._index/hooks/use-scroll-restoration"
@@ -37,7 +37,7 @@ type Props = {
  * ギャラリー内のユーザー専用ビュー（ピンタレスト風）
  */
 export function UserGalleryView(props: Props) {
-  const t = useTranslation()
+  const { t } = useLingui()
   const [isLoadingMore, setIsLoadingMore] = useState(false)
   const [searchParams] = useSearchParams()
 
@@ -254,7 +254,7 @@ export function UserGalleryView(props: Props) {
           <div className="flex items-center gap-2">
             <div className="size-5 animate-spin rounded-full border-2 border-muted border-t-primary" />
             <span className="text-muted-foreground text-sm">
-              {t("作品を読み込み中...", "Loading more artworks...")}
+              {t`作品を読み込み中...`}
             </span>
           </div>
         </div>
@@ -264,7 +264,7 @@ export function UserGalleryView(props: Props) {
       {!hasNext && works.length > 0 && (
         <div className="py-8 text-center">
           <p className="text-muted-foreground text-sm">
-            {t("すべての作品を表示しました", "All artworks loaded")}
+            {t`すべての作品を表示しました`}
           </p>
         </div>
       )}
@@ -274,13 +274,10 @@ export function UserGalleryView(props: Props) {
         <div className="flex min-h-[400px] items-center justify-center">
           <div className="text-center">
             <p className="text-lg text-muted-foreground">
-              {t("作品が見つかりませんでした", "No artworks found")}
+              {t`作品が見つかりませんでした`}
             </p>
             <p className="text-muted-foreground text-sm">
-              {t(
-                "このユーザーはまだ作品を投稿していません",
-                "This user hasn't posted any artworks yet",
-              )}
+              {t`このユーザーはまだ作品を投稿していません`}
             </p>
           </div>
         </div>

@@ -1,3 +1,4 @@
+import { useLingui } from "@lingui/react/macro"
 import { useMutation, useQuery } from "@apollo/client/index"
 import { graphql } from "gql.tada"
 import { CheckIcon, PlusIcon, SearchIcon, XIcon } from "lucide-react"
@@ -10,7 +11,6 @@ import { LoginPage } from "~/components/page/login-page"
 import { Input } from "~/components/ui/input"
 import { Skeleton } from "~/components/ui/skeleton"
 import { AuthContext } from "~/contexts/auth-context"
-import { useTranslation } from "~/hooks/use-translation"
 import { useNavigate } from "~/lib/app/locale-router"
 import { cn } from "~/lib/utils"
 import { RecommendedCreators } from "~/routes/($lang)._main.new.tags._index/components/recommended-creators"
@@ -24,7 +24,7 @@ const GOAL_COUNT = 3
  * 好きなタグを写真のタイルから選ぶ（押すたびに選ぶ・外す。まとめて登録する）
  */
 export function NewFollowTagsForm() {
-  const t = useTranslation()
+  const { t } = useLingui()
   const authContext = useContext(AuthContext)
   const navigate = useNavigate()
 
@@ -78,12 +78,7 @@ export function NewFollowTagsForm() {
       return
     }
     if (isFull) {
-      toast(
-        t(
-          `登録できるのは ${MAX_FOLLOWED_TAGS} 個までです`,
-          `Up to ${MAX_FOLLOWED_TAGS} tags`,
-        ),
-      )
+      toast(t`登録できるのは ${MAX_FOLLOWED_TAGS} 個までです`)
       return
     }
     setSelected((names) => [...names, name])
@@ -113,12 +108,7 @@ export function NewFollowTagsForm() {
     }
     setIsSaving(false)
     if (count < selected.length || userCount < selectedUserIds.length) {
-      toast(
-        t(
-          "登録できなかったものがあります。あとからでも追加できます。",
-          "Some could not be added. You can add them later.",
-        ),
-      )
+      toast(t`登録できなかったものがあります。あとからでも追加できます。`)
     }
     navigate(`/settings/completed?tags=${count}&follows=${userCount}`)
   }
@@ -143,13 +133,10 @@ export function NewFollowTagsForm() {
   const total = count + selectedUserIds.length
   const line =
     count === 0
-      ? t("気になるタグをタップしてね！", "Tap the tags you like!")
+      ? t`気になるタグをタップしてね！`
       : count < GOAL_COUNT
-        ? t(
-            `いい感じ！あと ${GOAL_COUNT - count} つ選ぶとホームがもっと楽しくなるよ`,
-            `Nice! ${GOAL_COUNT - count} more makes Home even better`,
-          )
-        : t("センス最高！✨", "Great taste! ✨")
+        ? t`いい感じ！あと ${GOAL_COUNT - count} つ選ぶとホームがもっと楽しくなるよ`
+        : t`センス最高！✨`
 
   return (
     <div className="mx-auto w-full max-w-2xl space-y-5 px-3 pt-4 pb-40 md:pt-8">
@@ -158,11 +145,8 @@ export function NewFollowTagsForm() {
         <OnboardingHero
           pose={count >= GOAL_COUNT ? "nice" : "wow"}
           line={line}
-          title={t("好きなものを教えてね", "Tell us what you love")}
-          description={t(
-            "選んだタグやクリエイターの新しい作品が、ホームに届きます。",
-            "New works from the tags and creators you pick will show up on Home.",
-          )}
+          title={t`好きなものを教えてね`}
+          description={t`選んだタグやクリエイターの新しい作品が、ホームに届きます。`}
         />
       </div>
 
@@ -170,14 +154,11 @@ export function NewFollowTagsForm() {
         <div className="relative">
           <SearchIcon className="-translate-y-1/2 pointer-events-none absolute top-1/2 left-3.5 size-4 text-muted-foreground" />
           <Input
-            aria-label={t("タグを探す", "Find a tag")}
+            aria-label={t`タグを探す`}
             className="h-11 rounded-full pl-10 text-base md:text-sm"
             value={text}
             onChange={(event) => setText(event.target.value)}
-            placeholder={t(
-              "ほかのタグを探す（例: 猫耳、風景）",
-              "Search other tags (e.g. cat ears, landscape)",
-            )}
+            placeholder={t`ほかのタグを探す（例: 猫耳、風景）`}
             maxLength={40}
           />
         </div>
@@ -218,7 +199,7 @@ export function NewFollowTagsForm() {
                 <button
                   type="button"
                   onClick={() => toggle(name)}
-                  aria-label={t(`#${name} を外す`, `Remove #${name}`)}
+                  aria-label={t`#${name} を外す`}
                   className="flex items-center gap-1 rounded-full bg-teal-500 px-3 py-1.5 font-semibold text-sm text-white motion-safe:animate-[aip-support-pop_0.35s_ease-out_both]"
                 >
                   #{name}
@@ -335,18 +316,15 @@ export function NewFollowTagsForm() {
             </div>
             <span className="text-muted-foreground text-xs tabular-nums">
               {selectedUserIds.length > 0
-                ? t(
-                    `タグ ${count} ・ クリエイター ${selectedUserIds.length}`,
-                    `${count} tags · ${selectedUserIds.length} creators`,
-                  )
-                : t(`${count} 個えらんだ`, `${count} selected`)}
+                ? t`タグ ${count} ・ クリエイター ${selectedUserIds.length}`
+                : t`${count} 個えらんだ`}
             </span>
             <button
               type="button"
               onClick={() => navigate("/settings/completed")}
               className="ml-auto text-muted-foreground text-xs underline-offset-2 hover:underline"
             >
-              {t("あとで選ぶ", "Skip for now")}
+              {t`あとで選ぶ`}
             </button>
           </div>
           <OnboardingNextButton
@@ -354,9 +332,7 @@ export function NewFollowTagsForm() {
             isLoading={isSaving}
             onClick={onSubmit}
           >
-            {total === 0
-              ? t("タグやクリエイターを選んでね", "Pick tags or creators")
-              : t("これで はじめる", "Let's go")}
+            {total === 0 ? t`タグやクリエイターを選んでね` : t`これで はじめる`}
           </OnboardingNextButton>
         </div>
       </div>

@@ -1,3 +1,4 @@
+import { useLingui } from "@lingui/react/macro"
 import {
   workArticleFragment,
   sensitiveWorkArticleFragment,
@@ -24,7 +25,6 @@ import {
   type HomeAwardWorksFragment,
 } from "~/routes/($lang)._main._index/components/home-award-works"
 import type { HomeWorkAwardFragment } from "~/routes/($lang)._main._index/components/home-award-work-section"
-import { useTranslation } from "~/hooks/use-translation"
 import { useNavigate, Link } from "~/lib/app/locale-router"
 import { CrossPlatformTooltip } from "~/components/cross-platform-tooltip"
 import { DraftWorkArticle } from "~/routes/($lang)._main.posts.$post.draft/components/draft-work-article"
@@ -113,7 +113,7 @@ export function DraftWorkContainer(props: Props) {
     passData?.type === "STANDARD" ||
     passData?.type === "PREMIUM"
 
-  const t = useTranslation()
+  const { t } = useLingui()
 
   if (work === null) {
     return null
@@ -231,10 +231,7 @@ export function DraftWorkContainer(props: Props) {
                       </Link>
                       <div className="absolute top-0 right-0">
                         <CrossPlatformTooltip
-                          text={t(
-                            "提携広告です、広告主様を募集中です。メールまたはDMにてご連絡ください。",
-                            "This is a partnered advertisement. We are accepting new advertisers. Please contact us via email or DM.",
-                          )}
+                          text={t`提携広告です、広告主様を募集中です。メールまたはDMにてご連絡ください。`}
                         />
                       </div>
                     </div>
@@ -267,7 +264,7 @@ export function DraftWorkContainer(props: Props) {
           <>
             <div className="flex justify-between">
               <h2 className="items-center space-x-2 font-bold text-md">
-                {t("おすすめ", "Recommended")}
+                {t`おすすめ`}
               </h2>
             </div>
             <WorkTagsWorks tagName={randomTag} rating={work.rating ?? "G"} />

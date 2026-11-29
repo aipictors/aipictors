@@ -1,4 +1,4 @@
-import { useTranslation } from "~/hooks/use-translation"
+import { useLingui } from "@lingui/react/macro"
 import { cn } from "~/lib/utils"
 
 type Props = {
@@ -15,7 +15,7 @@ type Props = {
  * Discord でどう見えるかの見本。Discord の配色に合わせる（サイトのテーマに関係なく暗い画面）
  */
 export function DiscordNamePreview(props: Props) {
-  const t = useTranslation()
+  const { t } = useLingui()
 
   return (
     <div
@@ -47,12 +47,10 @@ export function DiscordNamePreview(props: Props) {
               alt=""
               className="size-5 shrink-0 object-contain"
             />
-            <span className="text-[#949ba4] text-xs">
-              {t("今日 21:04", "Today at 9:04 PM")}
-            </span>
+            <span className="text-[#949ba4] text-xs">{t`今日 21:04`}</span>
           </p>
           <p className="mt-1 text-[15px] leading-5">
-            {t("新しい作品を投稿しました！", "Just posted a new piece!")}
+            {t`新しい作品を投稿しました！`}
           </p>
         </div>
       </div>

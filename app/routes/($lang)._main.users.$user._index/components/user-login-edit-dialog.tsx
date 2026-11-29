@@ -1,3 +1,4 @@
+import { useLingui } from "@lingui/react/macro"
 import { useMutation } from "@apollo/client/index"
 import { graphql } from "gql.tada"
 import { Loader2Icon } from "lucide-react"
@@ -14,7 +15,6 @@ import {
 } from "~/components/ui/dialog"
 import { Input } from "~/components/ui/input"
 import { AuthContext } from "~/contexts/auth-context"
-import { useTranslation } from "~/hooks/use-translation"
 import { useNavigate } from "~/lib/app/locale-router"
 import { cn } from "~/lib/utils"
 import { isValidUserLogin } from "~/utils/is-valid-user-login"
@@ -29,7 +29,7 @@ type Props = {
  * （以前は設定 > アカウント > ログイン情報 にしかなく、変えられるか聞かれていた）
  */
 export function UserLoginEditDialog(props: Props) {
-  const t = useTranslation()
+  const { t } = useLingui()
   const authContext = useContext(AuthContext)
   const navigate = useNavigate()
   const [isOpen, setIsOpen] = useState(false)
@@ -51,17 +51,14 @@ export function UserLoginEditDialog(props: Props) {
       await mutation({ variables: { input: { login: nextLogin } } })
       // トークンに入っている login を新しい ID にする
       await authContext.refresh()
-      toast(t("ユーザー ID を変更しました", "User ID updated"))
+      toast(t`ユーザー ID を変更しました`)
       setIsOpen(false)
       navigate(`/users/${nextLogin}`, { replace: true })
     } catch (error) {
       toast(
         error instanceof Error && error.message.length > 0
           ? error.message
-          : t(
-              "変更できませんでした。ほかの人が使っている ID かもしれません",
-              "Could not change. The ID may already be taken.",
-            ),
+          : t`変更できませんでした。ほかの人が使っている ID かもしれません`,
       )
     }
   }
@@ -71,12 +68,9 @@ export function UserLoginEditDialog(props: Props) {
       <DialogTrigger asChild>{props.triggerChildren}</DialogTrigger>
       <DialogContent className="max-w-md">
         <DialogHeader>
-          <DialogTitle>{t("ユーザー ID を変更", "Change user ID")}</DialogTitle>
+          <DialogTitle>{t`ユーザー ID を変更`}</DialogTitle>
           <DialogDescription>
-            {t(
-              "@ のうしろの ID です。変えるとプロフィールの URL も変わり、前の URL は開けなくなります。",
-              "The ID after @. Changing it also changes your profile URL; the old URL will stop working.",
-            )}
+            {t`@ のうしろの ID です。変えるとプロフィールの URL も変わり、前の URL は開けなくなります。`}
           </DialogDescription>
         </DialogHeader>
         <form
@@ -101,7 +95,7 @@ export function UserLoginEditDialog(props: Props) {
               autoCorrect="off"
               spellCheck={false}
               className="h-full border-0 px-1 shadow-none focus-visible:ring-0"
-              aria-label={t("新しいユーザー ID", "New user ID")}
+              aria-label={t`新しいユーザー ID`}
             />
           </div>
           <p
@@ -112,14 +106,11 @@ export function UserLoginEditDialog(props: Props) {
                 : "text-muted-foreground",
             )}
           >
-            {t(
-              "半角の英字を 1 文字以上含み、半角英数字と「_」「-」だけ使えます",
-              "Must include a letter; only a-z, 0-9, _ and - are allowed",
-            )}
+            {t`半角の英字を 1 文字以上含み、半角英数字と「_」「-」だけ使えます`}
           </p>
           {isChanged && isValid && (
             <p className="break-all rounded-md bg-muted px-3 py-2 text-xs">
-              {t("新しい URL：", "New URL: ")}
+              {t`新しい URL：`}
               https://www.aipictors.com/users/{nextLogin}
             </p>
           )}
@@ -129,11 +120,11 @@ export function UserLoginEditDialog(props: Props) {
               variant="secondary"
               onClick={() => setIsOpen(false)}
             >
-              {t("キャンセル", "Cancel")}
+              {t`キャンセル`}
             </Button>
             <Button type="submit" disabled={loading || !isValid || !isChanged}>
               {loading && <Loader2Icon className="size-4 animate-spin" />}
-              {t("変更する", "Change")}
+              {t`変更する`}
             </Button>
           </div>
         </form>

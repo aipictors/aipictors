@@ -1,3 +1,4 @@
+import { useLingui } from "@lingui/react/macro"
 import { Card, CardContent, CardHeader, CardTitle } from "~/components/ui/card"
 import { Badge } from "~/components/ui/badge"
 import { Button } from "~/components/ui/button"
@@ -14,7 +15,6 @@ import {
   ShieldCheck,
 } from "lucide-react"
 import { PictorChanSays } from "~/components/pictor-chan-says"
-import { useTranslation } from "~/hooks/use-translation"
 import { config } from "~/config"
 import type { HeadersFunction, MetaFunction } from "@remix-run/cloudflare"
 import { createMeta } from "~/utils/create-meta"
@@ -66,8 +66,8 @@ const fetchIpInfoFromCloudflare = async (): Promise<IpAddressInfo> => {
 /**
  * IPアドレス情報表示ページ
  */
-export default function Route () {
-  const t = useTranslation()
+export default function Route() {
+  const { t } = useLingui()
   const [ipInfo, setIpInfo] = useState<IpAddressInfo | null>(null)
   const [isLoading, setIsLoading] = useState(true)
   const [error, setError] = useState<string | null>(null)
@@ -104,10 +104,7 @@ export default function Route () {
       setIpInfo(info)
     } catch (_err) {
       setError(
-        t(
-          "IPアドレス情報の取得に失敗しました。ネットワーク接続を確認してください。",
-          "Failed to fetch IP address information. Please check your network connection.",
-        ),
+        t`IPアドレス情報の取得に失敗しました。ネットワーク接続を確認してください。`,
       )
     } finally {
       setIsLoading(false)
@@ -121,9 +118,9 @@ export default function Route () {
   const copyToClipboard = async (text: string) => {
     try {
       await navigator.clipboard.writeText(text)
-      toast(t("クリップボードにコピーしました", "Copied to clipboard"))
+      toast(t`クリップボードにコピーしました`)
     } catch {
-      toast(t("コピーに失敗しました", "Failed to copy"))
+      toast(t`コピーに失敗しました`)
     }
   }
 
@@ -131,24 +128,19 @@ export default function Route () {
     return (
       <div className="mx-auto w-full max-w-4xl space-y-8 px-4 py-8 md:px-8">
         <div className="space-y-4">
-          <h1 className="font-bold text-3xl">
-            {t("IPアドレス情報", "IP Address Information")}
-          </h1>
+          <h1 className="font-bold text-3xl">{t`IPアドレス情報`}</h1>
           <Alert>
             <AlertDescription>{error}</AlertDescription>
           </Alert>
           <PictorChanSays>
-            {t(
-              "住所を調べに行ったのですが、道に迷ってしまいました…！もう一度試してみてください。",
-              "I went to look up the address and got lost! Please try again.",
-            )}
+            {t`住所を調べに行ったのですが、道に迷ってしまいました…！もう一度試してみてください。`}
           </PictorChanSays>
           <Button
             onClick={fetchIpInfo}
             className="flex h-11 items-center gap-2"
           >
             <RefreshCw className="h-4 w-4" />
-            {t("再試行", "Retry")}
+            {t`再試行`}
           </Button>
         </div>
       </div>
@@ -159,9 +151,7 @@ export default function Route () {
     <div className="mx-auto w-full max-w-4xl space-y-8 px-4 py-8 md:px-8">
       <div className="space-y-4">
         <div className="flex items-center justify-between gap-2">
-          <h1 className="font-bold text-3xl">
-            {t("IPアドレス情報", "IP Address Information")}
-          </h1>
+          <h1 className="font-bold text-3xl">{t`IPアドレス情報`}</h1>
           <Button
             onClick={fetchIpInfo}
             variant="outline"
@@ -171,15 +161,12 @@ export default function Route () {
             <RefreshCw
               className={`h-4 w-4 ${isLoading ? "animate-spin" : ""}`}
             />
-            {t("更新", "Refresh")}
+            {t`更新`}
           </Button>
         </div>
 
         <p className="text-muted-foreground">
-          {t(
-            "現在アクセスしている端末のIPアドレスや地理的情報を表示します。",
-            "Shows the IP address and geographic information of the currently accessing device.",
-          )}
+          {t`現在アクセスしている端末のIPアドレスや地理的情報を表示します。`}
         </p>
       </div>
 
@@ -189,15 +176,13 @@ export default function Route () {
           <CardHeader>
             <CardTitle className="flex items-center gap-2">
               <Globe className="h-5 w-5" />
-              {t("基本情報", "Basic Information")}
+              {t({ message: `基本情報`, context: "Basic Information" })}
             </CardTitle>
           </CardHeader>
           <CardContent className="space-y-4">
             <div className="space-y-2">
               <div className="flex flex-wrap items-center justify-between gap-x-2">
-                <span className="shrink-0 font-medium">
-                  {t("IPアドレス", "IP Address")}
-                </span>
+                <span className="shrink-0 font-medium">{t`IPアドレス`}</span>
                 {isLoading ? (
                   <Skeleton className="h-6 w-32" />
                 ) : (
@@ -209,7 +194,7 @@ export default function Route () {
                       size="icon"
                       variant="ghost"
                       className="size-11"
-                      aria-label={t("IPアドレスをコピー", "Copy IP address")}
+                      aria-label={t`IPアドレスをコピー`}
                       onClick={() => ipInfo?.ip && copyToClipboard(ipInfo.ip)}
                     >
                       <Copy className="h-4 w-4" />
@@ -220,9 +205,7 @@ export default function Route () {
 
               {ipInfo?.hostname && (
                 <div className="flex items-center justify-between">
-                  <span className="font-medium">
-                    {t("ホスト名", "Hostname")}
-                  </span>
+                  <span className="font-medium">{t`ホスト名`}</span>
                   <Badge variant="outline">{ipInfo.hostname}</Badge>
                 </div>
               )}
@@ -235,7 +218,7 @@ export default function Route () {
           <CardHeader>
             <CardTitle className="flex items-center gap-2">
               <MapPin className="h-5 w-5" />
-              {t("地理的情報", "Geographic Information")}
+              {t`地理的情報`}
             </CardTitle>
           </CardHeader>
           <CardContent className="space-y-4">
@@ -249,7 +232,7 @@ export default function Route () {
               <div className="space-y-2">
                 {ipInfo?.country && (
                   <div className="flex items-center justify-between">
-                    <span className="font-medium">{t("国", "Country")}</span>
+                    <span className="font-medium">{t`国`}</span>
                     <div className="flex items-center gap-2">
                       <Badge>{ipInfo.country}</Badge>
                       {ipInfo.countryCode && (
@@ -261,23 +244,21 @@ export default function Route () {
 
                 {ipInfo?.region && (
                   <div className="flex items-center justify-between">
-                    <span className="font-medium">{t("地域", "Region")}</span>
+                    <span className="font-medium">{t`地域`}</span>
                     <Badge variant="outline">{ipInfo.region}</Badge>
                   </div>
                 )}
 
                 {ipInfo?.city && (
                   <div className="flex items-center justify-between">
-                    <span className="font-medium">{t("都市", "City")}</span>
+                    <span className="font-medium">{t`都市`}</span>
                     <Badge variant="outline">{ipInfo.city}</Badge>
                   </div>
                 )}
 
                 {ipInfo?.timezone && (
                   <div className="flex items-center justify-between">
-                    <span className="font-medium">
-                      {t("タイムゾーン", "Timezone")}
-                    </span>
+                    <span className="font-medium">{t`タイムゾーン`}</span>
                     <Badge variant="outline">{ipInfo.timezone}</Badge>
                   </div>
                 )}
@@ -291,7 +272,7 @@ export default function Route () {
           <CardHeader>
             <CardTitle className="flex items-center gap-2">
               <WifiIcon className="h-5 w-5" />
-              {t("ネットワーク情報", "Network Information")}
+              {t`ネットワーク情報`}
             </CardTitle>
           </CardHeader>
           <CardContent className="space-y-4">
@@ -304,18 +285,14 @@ export default function Route () {
               <div className="space-y-2">
                 {ipInfo?.isp && (
                   <div className="flex items-center justify-between">
-                    <span className="font-medium">
-                      {t("プロバイダー", "ISP")}
-                    </span>
+                    <span className="font-medium">{t`プロバイダー`}</span>
                     <Badge variant="outline">{ipInfo.isp}</Badge>
                   </div>
                 )}
 
                 {ipInfo?.org && ipInfo.org !== ipInfo.isp && (
                   <div className="flex items-center justify-between">
-                    <span className="font-medium">
-                      {t("組織", "Organization")}
-                    </span>
+                    <span className="font-medium">{t`組織`}</span>
                     <Badge variant="outline">{ipInfo.org}</Badge>
                   </div>
                 )}
@@ -329,7 +306,7 @@ export default function Route () {
           <CardHeader>
             <CardTitle className="flex items-center gap-2">
               <Monitor className="h-5 w-5" />
-              {t("デバイス情報", "Device Information")}
+              {t`デバイス情報`}
             </CardTitle>
           </CardHeader>
           <CardContent className="space-y-4">
@@ -338,15 +315,13 @@ export default function Route () {
             ) : (
               <div className="space-y-2">
                 <div className="flex items-start justify-between">
-                  <span className="font-medium">
-                    {t("ユーザーエージェント", "User Agent")}
-                  </span>
+                  <span className="font-medium">{t`ユーザーエージェント`}</span>
                   <div className="flex items-center gap-2">
                     <Button
                       size="icon"
                       variant="ghost"
                       className="size-11"
-                      aria-label={t("ユーザーエージェントをコピー", "Copy user agent")}
+                      aria-label={t`ユーザーエージェントをコピー`}
                       onClick={() =>
                         ipInfo?.userAgent && copyToClipboard(ipInfo.userAgent)
                       }
@@ -370,15 +345,12 @@ export default function Route () {
         <CardHeader>
           <CardTitle className="flex items-center gap-2">
             <ShieldCheck className="h-5 w-5" />
-            {t("プライバシーについて", "About Privacy")}
+            {t`プライバシーについて`}
           </CardTitle>
         </CardHeader>
         <CardContent>
           <p className="text-muted-foreground text-sm">
-            {t(
-              "この情報は外部のIPアドレス情報提供サービスから取得されています。個人を特定する情報は含まれておらず、この画面以外に保存されることはありません。",
-              "This information is obtained from external IP address information services. It does not contain personally identifiable information and is not stored outside of this screen.",
-            )}
+            {t`この情報は外部のIPアドレス情報提供サービスから取得されています。個人を特定する情報は含まれておらず、この画面以外に保存されることはありません。`}
           </p>
         </CardContent>
       </Card>

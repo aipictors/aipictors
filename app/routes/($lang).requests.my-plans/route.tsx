@@ -1,3 +1,4 @@
+import { useLingui } from "@lingui/react/macro"
 import type {
   HeadersFunction,
   LoaderFunctionArgs,
@@ -110,6 +111,7 @@ const toDraft = (plan: RequestPlan): PlanDraft => ({
 export default function MyRequestPlansPage() {
   const auth = useContext(AuthContext)
   const t = useTranslation()
+  const { t: tl } = useLingui()
   const [profile, setProfile] = useState<CreatorRequestProfile | null>(null)
   const [draft, setDraft] = useState<PlanDraft | null>(null)
   const [searchParams, setSearchParams] = useSearchParams()
@@ -155,19 +157,13 @@ export default function MyRequestPlansPage() {
       <div className="mx-auto flex max-w-md flex-col items-center gap-3 px-6 py-16 text-center">
         <Store className="size-10 text-muted-foreground" />
         <p className="font-bold">
-          {t(
-            "プランを出品して、コインで依頼を受けよう",
-            "List plans and take requests for coins",
-          )}
+          {tl`プランを出品して、コインで依頼を受けよう`}
         </p>
         <p className="text-muted-foreground text-sm">
-          {t(
-            "ログインすると、プランの作成と依頼の受付ができます。",
-            "Log in to create plans and accept requests.",
-          )}
+          {tl`ログインすると、プランの作成と依頼の受付ができます。`}
         </p>
         <Button asChild className="rounded-full font-bold">
-          <Link to="/login">{t("ログインして始める", "Log in to start")}</Link>
+          <Link to="/login">{tl`ログインして始める`}</Link>
         </Button>
       </div>
     )
@@ -177,23 +173,14 @@ export default function MyRequestPlansPage() {
     <div className="mx-auto w-full min-w-0 max-w-3xl space-y-5 px-3 pt-4 pb-24 md:px-6">
       <section className="flex flex-col gap-3 rounded-3xl bg-gradient-to-br from-sky-500 to-indigo-500 p-5 text-white">
         <h1 className="font-bold text-xl">
-          {t(
-            "プランを出品して、コインで依頼を受けよう",
-            "List plans and take requests for coins",
-          )}
+          {tl`プランを出品して、コインで依頼を受けよう`}
         </h1>
         <p className="text-sm text-white/90">
-          {t(
-            "作ったプランはマイページとプラン一覧に並びます。依頼が完了すると、代金から手数料 10% を引いた分を受け取れます（全年齢の依頼で",
-            "Your plans appear on your profile and the plan list. When a request is completed, you receive the price minus a 10% fee (for all-ages requests, if you have joined ",
-          )}
+          {tl`作ったプランはマイページとプラン一覧に並びます。依頼が完了すると、代金から手数料 10% を引いた分を受け取れます（全年齢の依頼で`}
           <Link to="/settings/creator-rewards" className="underline">
-            {t("クリエイター報酬", "Creator Rewards")}
+            {tl`クリエイター報酬`}
           </Link>
-          {t(
-            "に参加していれば、有料コインの分は報酬（円）に）。",
-            ", the paid-coin portion becomes a reward in yen).",
-          )}
+          {tl`に参加していれば、有料コインの分は報酬（円）に）。`}
         </p>
         <div className="flex flex-wrap gap-2">
           <Button
@@ -202,16 +189,14 @@ export default function MyRequestPlansPage() {
             onClick={() => setDraft(emptyDraft())}
           >
             <Plus className="mr-1 size-4" />
-            {t("プランを作る", "Create a plan")}
+            {tl`プランを作る`}
           </Button>
           <Button
             asChild
             variant="ghost"
             className="rounded-full font-bold text-white hover:bg-white/15 hover:text-white"
           >
-            <Link to="/requests/terms">
-              {t("リクエスト規約", "Request terms")}
-            </Link>
+            <Link to="/requests/terms">{tl`リクエスト規約`}</Link>
           </Button>
         </div>
       </section>
@@ -225,7 +210,7 @@ export default function MyRequestPlansPage() {
           <section className="flex flex-col gap-3">
             <div className="flex items-center justify-between">
               <h2 className="font-bold">
-                {t("自分のプラン", "My plans")}
+                {tl`自分のプラン`}
                 <span className="ml-1 text-muted-foreground text-sm">
                   {profile.plans.length}/20
                 </span>
@@ -239,7 +224,7 @@ export default function MyRequestPlansPage() {
                 >
                   <Link to={`/users/${auth.login}`}>
                     <Store className="mr-1 size-4" />
-                    {t("マイページで見る", "View on my profile")}
+                    {tl`マイページで見る`}
                   </Link>
                 </Button>
               )}
@@ -251,14 +236,9 @@ export default function MyRequestPlansPage() {
                 className="flex flex-col items-center gap-2 rounded-3xl border border-dashed px-6 py-10 text-center hover:bg-muted/40"
               >
                 <Plus className="size-8 text-muted-foreground" />
-                <span className="font-bold">
-                  {t("最初のプランを作る", "Create your first plan")}
-                </span>
+                <span className="font-bold">{tl`最初のプランを作る`}</span>
                 <span className="text-muted-foreground text-sm">
-                  {t(
-                    "例: 「アイコン 1 枚 1,000 コイン・納期 7 日・修正 1 回」",
-                    'e.g. "1 icon, 1,000 coins, 7-day delivery, 1 revision"',
-                  )}
+                  {tl`例: 「アイコン 1 枚 1,000 コイン・納期 7 日・修正 1 回」`}
                 </span>
               </button>
             ) : (
@@ -300,6 +280,7 @@ function PlanRow(props: {
 }) {
   const { plan } = props
   const t = useTranslation()
+  const { t: tl } = useLingui()
   const [busy, setBusy] = useState(false)
   const save = async (patch: Partial<PlanDraft>, message: string) => {
     setBusy(true)
@@ -316,17 +297,14 @@ function PlanRow(props: {
   const remove = async () => {
     if (
       !window.confirm(
-        t(
-          `プラン「${plan.title}」を削除しますか？（進行中の依頼はそのまま続きます）`,
-          `Delete the plan "${plan.title}"? (Requests in progress will continue)`,
-        ),
+        tl`プラン「${plan.title}」を削除しますか？（進行中の依頼はそのまま続きます）`,
       )
     )
       return
     setBusy(true)
     try {
       await requestsPost({ op: "delete-plan", id: plan.id })
-      toast.success(t("削除しました", "Deleted"))
+      toast.success(tl`削除しました`)
       props.onChanged()
     } catch (e) {
       toast.error(requestErrorMessage(e, t.isEnglish))
@@ -363,25 +341,25 @@ function PlanRow(props: {
             className="text-foreground text-sm"
           />
           <span>
-            {t(
-              `納期 ${plan.deliveryDays} 日`,
-              `${plan.deliveryDays}-day delivery`,
-            )}
+            {tl({
+              message: `納期 ${plan.deliveryDays} 日`,
+              context: "{0}-day delivery",
+            })}
           </span>
           <span>{planCategoryLabel(plan.category, t.isEnglish)}</span>
           {hidden ? (
-            <span>{t("非公開", "Hidden")}</span>
+            <span>{tl({ message: `非公開`, context: "Hidden" })}</span>
           ) : plan.isAccepting ? (
-            <span className="text-emerald-600">{t("受付中", "Accepting")}</span>
+            <span className="text-emerald-600">{tl`受付中`}</span>
           ) : (
-            <span>{t("受付停止", "Paused")}</span>
+            <span>{tl`受付停止`}</span>
           )}
           {plan.allowsR18 && (
-            <span className="text-rose-500">{t("R18 可", "R18 OK")}</span>
+            <span className="text-rose-500">{tl`R18 可`}</span>
           )}
           {plan.premiumOnly && (
             <span className="text-fuchsia-600 dark:text-fuchsia-400">
-              {t("プレミアムコインのみ", "Premium coins only")}
+              {tl`プレミアムコインのみ`}
             </span>
           )}
         </div>
@@ -394,7 +372,7 @@ function PlanRow(props: {
             onClick={props.onEdit}
           >
             <Pencil className="mr-1 size-3.5" />
-            {t("編集", "Edit")}
+            {tl`編集`}
           </Button>
           <div className="flex items-center gap-1.5 px-2 text-xs">
             <Switch
@@ -403,28 +381,22 @@ function PlanRow(props: {
               onCheckedChange={(v) =>
                 save(
                   { isAccepting: v },
-                  v
-                    ? t("受付を始めました", "Now accepting requests")
-                    : t("受付を止めました", "Stopped accepting requests"),
+                  v ? tl`受付を始めました` : tl`受付を止めました`,
                 )
               }
             />
-            {t("受付", "Accepting")}
+            {tl`受付`}
           </div>
           <Button
             size="sm"
             variant="ghost"
             className="h-8 rounded-full px-2"
-            aria-label={
-              hidden ? t("公開する", "Publish") : t("非公開にする", "Hide")
-            }
+            aria-label={hidden ? tl`公開する` : tl`非公開にする`}
             disabled={busy}
             onClick={() =>
               save(
                 { status: hidden ? "ACTIVE" : "HIDDEN" },
-                hidden
-                  ? t("公開しました", "Published")
-                  : t("非公開にしました", "Hidden"),
+                hidden ? tl`公開しました` : tl`非公開にしました`,
               )
             }
           >
@@ -434,14 +406,16 @@ function PlanRow(props: {
               <EyeOff className="size-3.5 sm:mr-1" />
             )}
             <span className="hidden sm:inline">
-              {hidden ? t("公開", "Publish") : t("非公開", "Hide")}
+              {hidden
+                ? tl({ message: `公開`, context: "Publish" })
+                : tl({ message: `非公開`, context: "Hide" })}
             </span>
           </Button>
           <Button
             size="sm"
             variant="ghost"
             className="h-8 rounded-full px-2 text-rose-500"
-            aria-label={t("削除", "Delete")}
+            aria-label={tl`削除`}
             disabled={busy}
             onClick={remove}
           >
@@ -486,6 +460,7 @@ function PlanEditor(props: {
   onSaved: () => void
 }) {
   const t = useTranslation()
+  const { t: tl } = useLingui()
   const [d, setD] = useState<PlanDraft>(props.draft)
   const [saving, setSaving] = useState(false)
   // 書きかけの内容があるかどうか（開いたときの内容と比べる）
@@ -496,12 +471,7 @@ function PlanEditor(props: {
   const close = () => {
     if (
       isChanged &&
-      !window.confirm(
-        t(
-          "書きかけのプランは保存されません。閉じますか？",
-          "Your plan is not saved yet. Close anyway?",
-        ),
-      )
+      !window.confirm(tl`書きかけのプランは保存されません。閉じますか？`)
     ) {
       return
     }
@@ -518,9 +488,7 @@ function PlanEditor(props: {
     try {
       await requestsPost({ op: "save-plan", ...d })
       toast.success(
-        d.planId
-          ? t("プランを保存しました", "Plan saved")
-          : t("プランを公開しました", "Plan published"),
+        d.planId ? tl`プランを保存しました` : tl`プランを公開しました`,
       )
       props.onSaved()
     } catch (e) {
@@ -541,30 +509,25 @@ function PlanEditor(props: {
       >
         <DialogHeader>
           <DialogTitle>
-            {d.planId
-              ? t("プランを編集", "Edit plan")
-              : t("プランを作る", "Create a plan")}
+            {d.planId ? tl`プランを編集` : tl`プランを作る`}
           </DialogTitle>
         </DialogHeader>
         <div className="flex flex-col gap-4">
           <label className="flex flex-col gap-1">
             <span className="text-muted-foreground text-xs">
-              {t("タイトル", "Title")}
+              {tl`タイトル`}
             </span>
             <Input
               value={d.title}
               maxLength={60}
-              placeholder={t(
-                "例: ゆるかわアイコン 1 枚",
-                "e.g. 1 cute chibi icon",
-              )}
+              placeholder={tl`例: ゆるかわアイコン 1 枚`}
               onChange={(e) => set("title", e.target.value)}
               className="rounded-xl text-base"
             />
           </label>
           <div className="flex flex-col gap-1">
             <span className="text-muted-foreground text-xs">
-              {t("カテゴリ", "Category")}
+              {tl`カテゴリ`}
             </span>
             <div className="flex flex-wrap gap-1.5">
               {Object.keys(PLAN_CATEGORY_LABELS).map((value) => (
@@ -586,19 +549,13 @@ function PlanEditor(props: {
           </div>
           <label className="flex flex-col gap-1">
             <span className="text-muted-foreground text-xs">
-              {t(
-                "説明（できること・できないこと・使い方の範囲）",
-                "Description (what you can and can't do, permitted uses)",
-              )}
+              {tl`説明（できること・できないこと・使い方の範囲）`}
             </span>
             <Textarea
               value={d.description}
               rows={6}
               maxLength={4000}
-              placeholder={t(
-                "例:\n・バストアップのアイコンを 1 枚（1024×1024）\n・背景は単色\n・SNS のアイコンに使えます（商用はご相談）\n・実在の人物、他の作品のキャラクターは受けられません",
-                "e.g.\n• 1 bust-up icon (1024×1024)\n• Solid color background\n• OK for social media icons (ask about commercial use)\n• No real people or characters from other works",
-              )}
+              placeholder={tl`例:\n・バストアップのアイコンを 1 枚（1024×1024）\n・背景は単色\n・SNS のアイコンに使えます（商用はご相談）\n・実在の人物、他の作品のキャラクターは受けられません`}
               onChange={(e) => set("description", e.target.value)}
               className="rounded-xl text-base"
             />
@@ -607,64 +564,58 @@ function PlanEditor(props: {
             value={d.sampleImageUrls}
             onChange={(urls) => set("sampleImageUrls", urls)}
             max={4}
-            label={t(
-              "見本の画像（最大 4 枚、1 枚目がカードに出ます）",
-              "Sample images (up to 4; the first appears on the card)",
-            )}
+            label={tl`見本の画像（最大 4 枚、1 枚目がカードに出ます）`}
           />
           <div className="grid grid-cols-2 gap-3">
             <NumberField
-              label={t("価格", "Price")}
+              label={tl`価格`}
               value={d.priceCoins}
               min={100}
               max={100000}
-              suffix={t("コイン", "coins")}
+              suffix={tl({ message: `コイン`, context: "coins" })}
               onChange={(n) => set("priceCoins", n)}
             />
             <NumberField
-              label={t("納期（承諾から）", "Delivery (after acceptance)")}
+              label={tl`納期（承諾から）`}
               value={d.deliveryDays}
               min={1}
               max={90}
-              suffix={t("日", "days")}
+              suffix={tl({ message: `日`, context: "days" })}
               onChange={(n) => set("deliveryDays", n)}
             />
             <NumberField
-              label={t("納品する枚数", "Images to deliver")}
+              label={tl`納品する枚数`}
               value={d.imageCount}
               min={1}
               max={20}
-              suffix={t("枚", "images")}
+              suffix={tl({ message: `枚`, context: "images" })}
               onChange={(n) => set("imageCount", n)}
             />
             <NumberField
-              label={t("修正の回数", "Revisions")}
+              label={tl`修正の回数`}
               value={d.revisionCount}
               min={0}
               max={5}
-              suffix={t("回", "times")}
+              suffix={tl`回`}
               onChange={(n) => set("revisionCount", n)}
             />
             <NumberField
-              label={t("同時に受ける数", "Max active requests")}
+              label={tl`同時に受ける数`}
               value={d.maxActive}
               min={1}
               max={10}
-              suffix={t("件", "requests")}
+              suffix={tl({ message: `件`, context: "requests" })}
               onChange={(n) => set("maxActive", n)}
             />
           </div>
           <p className="rounded-xl bg-muted px-3 py-2 text-sm">
-            {t("完了で受け取る分:", "You receive on completion:")}{" "}
+            {tl`完了で受け取る分:`}{" "}
             <b>
               {Number.isFinite(receive) && receive > 0
                 ? formatCoins(receive, t.isEnglish)
                 : "-"}
             </b>{" "}
-            {t(
-              "コイン相当（手数料 10% を引いた分）",
-              "coins' worth (after the 10% fee)",
-            )}
+            {tl`コイン相当（手数料 10% を引いた分）`}
           </p>
           <PremiumOnlyField
             id="plan-premium-only"
@@ -673,9 +624,7 @@ function PlanEditor(props: {
           />
           <div className="flex flex-col gap-3 rounded-2xl border p-3">
             <div className="flex items-center justify-between gap-3">
-              <Label htmlFor="plan-accepting">
-                {t("受付中にする", "Accept requests")}
-              </Label>
+              <Label htmlFor="plan-accepting">{tl`受付中にする`}</Label>
               <Switch
                 id="plan-accepting"
                 checked={d.isAccepting}
@@ -684,12 +633,9 @@ function PlanEditor(props: {
             </div>
             <div className="flex items-center justify-between gap-3">
               <Label htmlFor="plan-r18">
-                {t("R18 の依頼も受ける", "Also accept R18 requests")}
+                {tl`R18 の依頼も受ける`}
                 <span className="block font-normal text-muted-foreground text-xs">
-                  {t(
-                    "R18 の依頼はコインで受け取ります（報酬の対象外）",
-                    "R18 requests are paid in coins (not eligible for rewards)",
-                  )}
+                  {tl`R18 の依頼はコインで受け取ります（報酬の対象外）`}
                 </span>
               </Label>
               <Switch
@@ -699,9 +645,7 @@ function PlanEditor(props: {
               />
             </div>
             <div className="flex items-center justify-between gap-3">
-              <Label htmlFor="plan-hidden">
-                {t("非公開にする（下書き）", "Hide (draft)")}
-              </Label>
+              <Label htmlFor="plan-hidden">{tl`非公開にする（下書き）`}</Label>
               <Switch
                 id="plan-hidden"
                 checked={d.status === "HIDDEN"}
@@ -710,14 +654,11 @@ function PlanEditor(props: {
             </div>
           </div>
           <p className="text-muted-foreground text-xs">
-            {t("出品すると", "By listing, you agree to the ")}
+            {tl`出品すると`}
             <Link to="/requests/terms" className="underline">
-              {t("リクエスト規約", "Request terms")}
+              {tl`リクエスト規約`}
             </Link>
-            {t(
-              "に同意したことになります。サイトの外でのやり取り・支払いはできません。",
-              ". Communication and payment outside the site are not allowed.",
-            )}
+            {tl`に同意したことになります。サイトの外でのやり取り・支払いはできません。`}
           </p>
           <Button
             className="h-12 rounded-full font-bold text-base"
@@ -726,10 +667,10 @@ function PlanEditor(props: {
           >
             {saving && <Loader2 className="mr-2 size-4 animate-spin" />}
             {d.planId
-              ? t("保存する", "Save")
+              ? tl`保存する`
               : d.status === "HIDDEN"
-                ? t("下書きで保存", "Save as draft")
-                : t("公開する", "Publish")}
+                ? tl`下書きで保存`
+                : tl`公開する`}
           </Button>
         </div>
       </DialogContent>
@@ -742,6 +683,7 @@ function FreeRequestSettings(props: {
   onSaved: () => void
 }) {
   const t = useTranslation()
+  const { t: tl } = useLingui()
   const [s, setS] = useState(props.settings)
   const [saving, setSaving] = useState(false)
   useEffect(() => setS(props.settings), [props.settings])
@@ -749,7 +691,7 @@ function FreeRequestSettings(props: {
     setSaving(true)
     try {
       await requestsPost({ op: "save-settings", ...s })
-      toast.success(t("保存しました", "Saved"))
+      toast.success(tl({ message: `保存しました`, context: "Saved" }))
       props.onSaved()
     } catch (e) {
       toast.error(requestErrorMessage(e, t.isEnglish))
@@ -761,14 +703,9 @@ function FreeRequestSettings(props: {
     <section className="flex flex-col gap-3 rounded-3xl border p-4">
       <div className="flex items-start justify-between gap-3">
         <div>
-          <h2 className="font-bold">
-            {t("自由リクエストを受け付ける", "Accept open requests")}
-          </h2>
+          <h2 className="font-bold">{tl`自由リクエストを受け付ける`}</h2>
           <p className="text-muted-foreground text-xs">
-            {t(
-              "プランにない内容を、依頼する人が金額を決めて送れます。マイページに「リクエストする」ボタンが出ます。",
-              'People can send requests not covered by your plans and set the price themselves. A "Request" button appears on your profile.',
-            )}
+            {tl`プランにない内容を、依頼する人が金額を決めて送れます。マイページに「リクエストする」ボタンが出ます。`}
           </p>
         </div>
         <Switch
@@ -780,28 +717,25 @@ function FreeRequestSettings(props: {
         <>
           <div className="grid grid-cols-2 gap-3">
             <NumberField
-              label={t("最低コイン", "Minimum coins")}
+              label={tl`最低コイン`}
               value={s.minCoins}
               min={100}
               max={100000}
-              suffix={t("コイン", "coins")}
+              suffix={tl({ message: `コイン`, context: "coins" })}
               onChange={(n) => setS({ ...s, minCoins: n })}
             />
             <NumberField
-              label={t("同時に受ける数", "Max active requests")}
+              label={tl`同時に受ける数`}
               value={s.maxActive}
               min={1}
               max={10}
-              suffix={t("件", "requests")}
+              suffix={tl({ message: `件`, context: "requests" })}
               onChange={(n) => setS({ ...s, maxActive: n })}
             />
           </div>
           <label className="flex flex-col gap-1">
             <span className="text-muted-foreground text-xs">
-              {t(
-                "依頼する人へのひとこと（受けられる内容など）",
-                "A note for requesters (what you can take on, etc.)",
-              )}
+              {tl`依頼する人へのひとこと（受けられる内容など）`}
             </span>
             <Textarea
               value={s.note}
@@ -812,7 +746,7 @@ function FreeRequestSettings(props: {
             />
           </label>
           <div className="flex items-center justify-between gap-3">
-            <Label>{t("R18 の依頼も受ける", "Also accept R18 requests")}</Label>
+            <Label>{tl`R18 の依頼も受ける`}</Label>
             <Switch
               checked={s.allowsR18}
               onCheckedChange={(v) => setS({ ...s, allowsR18: v })}
@@ -832,7 +766,7 @@ function FreeRequestSettings(props: {
         onClick={save}
       >
         {saving && <Loader2 className="mr-2 size-4 animate-spin" />}
-        {t("保存する", "Save")}
+        {tl`保存する`}
       </Button>
     </section>
   )
@@ -847,12 +781,10 @@ function PremiumOnlyField(props: {
   checked: boolean
   onChange: (value: boolean) => void
 }) {
-  const t = useTranslation()
+  const { t } = useLingui()
   return (
     <div className="flex flex-col gap-2 rounded-2xl border p-3">
-      <p className="font-bold text-sm">
-        {t("受け取るコイン", "Coins you accept")}
-      </p>
+      <p className="font-bold text-sm">{t`受け取るコイン`}</p>
       <label
         htmlFor={props.id}
         className="flex cursor-pointer items-start gap-2"
@@ -864,17 +796,11 @@ function PremiumOnlyField(props: {
           className="mt-0.5"
         />
         <span className="text-sm">
-          {t("プレミアムコインのみ", "Premium coins only")}
+          {t`プレミアムコインのみ`}
           <span className="block text-muted-foreground text-xs">
             {props.checked
-              ? t(
-                  "購入したプレミアムコインでの依頼だけを受け付けます。全年齢の依頼は報酬（円）になります。",
-                  "Only requests paid with premium coins. All-ages requests become rewards in yen.",
-                )
-              : t(
-                  "フリーコインかプレミアムコインのどちらか一方で支払われます（混ぜて支払うことはできません）。フリーコインの分はフリーコインで受け取ります。",
-                  "Paid with either free coins or premium coins, never both. Free-coin requests are received as free coins.",
-                )}
+              ? t`購入したプレミアムコインでの依頼だけを受け付けます。全年齢の依頼は報酬（円）になります。`
+              : t`フリーコインかプレミアムコインのどちらか一方で支払われます（混ぜて支払うことはできません）。フリーコインの分はフリーコインで受け取ります。`}
           </span>
         </span>
       </label>

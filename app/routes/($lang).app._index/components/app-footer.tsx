@@ -1,9 +1,9 @@
+import { useLingui } from "@lingui/react/macro"
 import { Link } from "~/lib/app/locale-router"
-import { useTranslation } from "~/hooks/use-translation"
 import { SnsIconLink } from "~/components/sns-icon"
 
-export function AppFooter () {
-  const t = useTranslation()
+export function AppFooter() {
+  const { t } = useLingui()
 
   return (
     <footer className="border-t">
@@ -14,13 +14,13 @@ export function AppFooter () {
               to={"/app/terms"}
               className="inline-flex min-h-11 items-center pr-3 text-sm underline-offset-4 hover:underline"
             >
-              {t("利用規約", "Terms of Service")}
+              {t`利用規約`}
             </Link>
             <Link
               to={"/app/privacy"}
               className="inline-flex min-h-11 items-center px-3 text-sm underline-offset-4 hover:underline"
             >
-              {t("プライバシーポリシー", "Privacy Policy")}
+              {t`プライバシーポリシー`}
             </Link>
           </div>
 
@@ -34,10 +34,7 @@ export function AppFooter () {
         </div>
 
         <p className="text-muted-foreground text-sm">
-          {t(
-            "Aipictorsアプリは、AIイラスト・AIフォト・AI小説を投稿できるSNSアプリです。",
-            "The Aipictors app is a social media app where you can post AI illustrations, AI photos, and AI novels.",
-          )}
+          {t`Aipictorsアプリは、AIイラスト・AIフォト・AI小説を投稿できるSNSアプリです。`}
         </p>
 
         <p className="font-bold text-sm">{"© Aipictors"}</p>

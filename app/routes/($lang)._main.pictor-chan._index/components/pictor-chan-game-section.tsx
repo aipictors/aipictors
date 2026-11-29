@@ -1,3 +1,4 @@
+import { useLingui } from "@lingui/react/macro"
 import {
   ArmchairIcon,
   Gamepad2Icon,
@@ -30,55 +31,38 @@ type Props = Readonly<{
  */
 export function PictorChanGameSection(props: Props): React.ReactNode {
   const t = useTranslation()
+  const { t: tl } = useLingui()
 
   const features: { icon: React.ReactNode; title: string; text: string }[] = [
     {
       icon: <MapIcon aria-hidden="true" className="size-5" />,
-      title: t("全15ステージ", "15 stages"),
-      text: t(
-        "草原、ネオン街、海の底、星の世界…走るほど景色が変わる",
-        "Meadows, a neon city, the sea floor, outer space — the scenery changes as you run",
-      ),
+      title: tl`全15ステージ`,
+      text: tl`草原、ネオン街、海の底、星の世界…走るほど景色が変わる`,
     },
     {
       icon: <MagnetIcon aria-hidden="true" className="size-5" />,
-      title: t("アイテム", "Items"),
-      text: t(
-        "ガード・マグネット・スターで、もっと遠くへ",
-        "Go further with the guard, magnet and star",
-      ),
+      title: tl`アイテム`,
+      text: tl`ガード・マグネット・スターで、もっと遠くへ`,
     },
     {
       icon: <TrophyIcon aria-hidden="true" className="size-5" />,
-      title: t("ランキング", "Ranking"),
-      text: t(
-        "今週の記録が、走れた地点に看板で立つ",
-        "This week's records stand as signs where each player got to",
-      ),
+      title: tl({ message: `ランキング`, context: "Ranking" }),
+      text: tl`今週の記録が、走れた地点に看板で立つ`,
     },
     {
       icon: <ArmchairIcon aria-hidden="true" className="size-5" />,
-      title: t("ロビー", "Lobby"),
-      text: t(
-        "ほかの人のぴくたーちゃんが、リアルタイムで見える休憩場",
-        "A rest area where you see other players' Pictor-chans in real time",
-      ),
+      title: tl`ロビー`,
+      text: tl`ほかの人のぴくたーちゃんが、リアルタイムで見える休憩場`,
     },
     {
       icon: <MessageCircleIcon aria-hidden="true" className="size-5" />,
-      title: t("チャット", "Chat"),
-      text: t(
-        "スタンプも使える、みんな共通のチャット",
-        "A shared chat with stickers",
-      ),
+      title: tl`チャット`,
+      text: tl`スタンプも使える、みんな共通のチャット`,
     },
     {
       icon: <UsersIcon aria-hidden="true" className="size-5" />,
-      title: t("無料・登録なし", "Free, no sign-up"),
-      text: t(
-        "すぐ遊べます（ランキングとチャットはログインが必要）",
-        "Play right away (ranking and chat need login)",
-      ),
+      title: tl`無料・登録なし`,
+      text: tl`すぐ遊べます（ランキングとチャットはログインが必要）`,
     },
   ]
 
@@ -99,13 +83,10 @@ export function PictorChanGameSection(props: Props): React.ReactNode {
             MINI GAME
           </p>
           <h2 className="mt-2 font-black text-3xl md:text-5xl">
-            {t("ぴくたーちゃんラン", "Pictor-chan Run")}
+            {tl`ぴくたーちゃんラン`}
           </h2>
           <p className="mt-3 max-w-xl text-sm text-white/85 leading-relaxed md:text-base">
-            {t(
-              "3D のぴくたーちゃんが走るミニゲーム。ジャンプで障害物をよけて、コインを集めながら 15 のステージを走りぬけよう。",
-              "A mini game where 3D Pictor-chan runs. Jump over obstacles, collect coins and run through 15 stages.",
-            )}
+            {tl`3D のぴくたーちゃんが走るミニゲーム。ジャンプで障害物をよけて、コインを集めながら 15 のステージを走りぬけよう。`}
           </p>
         </div>
 
@@ -167,7 +148,7 @@ export function PictorChanGameSection(props: Props): React.ReactNode {
             className="pkc-ring flex h-14 cursor-pointer items-center gap-3 rounded-full bg-[#ff8a1f] px-12 font-black text-lg text-white transition-transform hover:scale-105 active:scale-95"
           >
             <Gamepad2Icon aria-hidden="true" className="size-6" />
-            {t("あそぶ", "Play")}
+            {tl`あそぶ`}
           </button>
           <button
             type="button"
@@ -175,7 +156,7 @@ export function PictorChanGameSection(props: Props): React.ReactNode {
             className="flex h-14 cursor-pointer items-center gap-2 rounded-full bg-white/15 px-8 font-black text-base text-white ring-1 ring-white/25 backdrop-blur-sm transition-colors hover:bg-white/25"
           >
             <ArmchairIcon aria-hidden="true" className="size-5" />
-            {t("ロビーに入る", "Enter the lobby")}
+            {tl`ロビーに入る`}
           </button>
         </div>
         {props.showPageLink && (
@@ -184,16 +165,13 @@ export function PictorChanGameSection(props: Props): React.ReactNode {
               to="/pictor-chan/run"
               className="font-bold text-white/85 underline"
             >
-              {t("ぴくたーちゃんランのページを見る", "About Pictor-chan Run")}
+              {tl`ぴくたーちゃんランのページを見る`}
             </Link>
           </p>
         )}
         {props.crowd !== null && (
           <p className="mt-3 text-center text-sm text-white/80">
-            {t(
-              `いま ロビーに ${props.crowd.lobby} 人・プレイ中 ${props.crowd.playing} 人`,
-              `${props.crowd.lobby} in the lobby · ${props.crowd.playing} playing now`,
-            )}
+            {tl`いま ロビーに ${props.crowd.lobby} 人・プレイ中 ${props.crowd.playing} 人`}
           </p>
         )}
       </PictorChanReveal>

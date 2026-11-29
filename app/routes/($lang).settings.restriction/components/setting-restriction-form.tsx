@@ -1,3 +1,4 @@
+import { useLingui } from "@lingui/react/macro"
 import { AuthContext } from "~/contexts/auth-context"
 import { useMutation, useQuery, useSuspenseQuery } from "@apollo/client/index"
 import { useContext, useEffect } from "react"
@@ -6,14 +7,13 @@ import { toast } from "sonner"
 import type { IntrospectionEnum } from "~/lib/introspection-enum"
 import { graphql } from "gql.tada"
 import { Switch } from "~/components/ui/switch"
-import { useTranslation } from "~/hooks/use-translation"
 import { SettingsSaveBar } from "~/routes/($lang).settings/components/settings-save-bar"
 import { SettingsSwitchRow } from "~/routes/($lang).settings/components/settings-section"
 
 /**
  * 表示するコンテンツの年齢設定制限フォーム
  */
-export function SettingRestrictionForm () {
+export function SettingRestrictionForm() {
   const [showR15InNormalMode, setShowR15InNormalMode] = React.useState(false)
   const [showSensitiveModeToggle, setShowSensitiveModeToggle] =
     React.useState(false)
@@ -21,7 +21,7 @@ export function SettingRestrictionForm () {
     React.useState(false)
 
   const authContext = useContext(AuthContext)
-  const t = useTranslation()
+  const { t } = useLingui()
 
   const { data: userSetting, loading } = useQuery(userSettingQuery, {
     skip: authContext.isLoading || authContext.isNotLoggedIn,
@@ -63,7 +63,7 @@ export function SettingRestrictionForm () {
         },
       },
     })
-    toast(t("保存しました", "Settings saved"))
+    toast(t`保存しました`)
   }
 
   useEffect(() => {
@@ -108,27 +108,21 @@ export function SettingRestrictionForm () {
     <div className="space-y-4">
       <div className="divide-y rounded-xl border px-4">
         <SettingsSwitchRow
-            htmlFor="show-r15"
-            title={t(
-              "(通常モード時)R15作品を表示する",
-              "Display R15 content in normal mode",
-            )}
-          >
-<Switch
+          htmlFor="show-r15"
+          title={t`(通常モード時)R15作品を表示する`}
+        >
+          <Switch
             onCheckedChange={setShowR15InNormalMode}
             checked={showR15InNormalMode}
             id="show-r15"
             disabled={showSensitiveModeToggle} // センシティブモード時は無効化
           />
-          </SettingsSwitchRow>
-<SettingsSwitchRow
-            htmlFor="show-sensitive-toggle"
-            title={t(
-              "R18作品を見られるようにする（18歳以上）",
-              "Allow R18 content (18+)",
-            )}
-          >
-<Switch
+        </SettingsSwitchRow>
+        <SettingsSwitchRow
+          htmlFor="show-sensitive-toggle"
+          title={t`R18作品を見られるようにする（18歳以上）`}
+        >
+          <Switch
             onCheckedChange={(checked) => {
               setShowSensitiveModeToggle(checked)
               if (checked) {
@@ -142,29 +136,23 @@ export function SettingRestrictionForm () {
             checked={showSensitiveModeToggle}
             id="show-sensitive-toggle"
           />
-          </SettingsSwitchRow>
-<SettingsSwitchRow
-            htmlFor="show-r18g"
-            title={t(
-              "(センシティブモード時)R18G作品を表示する",
-              "Display R18G content in sensitive mode",
-            )}
-          >
-<Switch
+        </SettingsSwitchRow>
+        <SettingsSwitchRow
+          htmlFor="show-r18g"
+          title={t`(センシティブモード時)R18G作品を表示する`}
+        >
+          <Switch
             onCheckedChange={setShowR18GInSensitiveMode}
             checked={showR18GInSensitiveMode}
             id="show-r18g"
             disabled={!showSensitiveModeToggle} // センシティブモードが有効でないと無効化
           />
-          </SettingsSwitchRow>
-<SettingsSwitchRow
-            htmlFor="show-header-rating-toggle"
-            title={t(
-              "ヘッダーに「全年齢／R18」の切り替えを表示する",
-              'Show the "All ages / R18" switch in the header',
-            )}
-          >
-<Switch
+        </SettingsSwitchRow>
+        <SettingsSwitchRow
+          htmlFor="show-header-rating-toggle"
+          title={t`ヘッダーに「全年齢／R18」の切り替えを表示する`}
+        >
+          <Switch
             onCheckedChange={(checked) => {
               // この端末だけの設定（ブラウザに保存）
               if (checked) {
@@ -177,8 +165,8 @@ export function SettingRestrictionForm () {
             checked={showHeaderRatingToggle}
             id="show-header-rating-toggle"
           />
-          </SettingsSwitchRow>
-</div>
+        </SettingsSwitchRow>
+      </div>
       <SettingsSaveBar
         isSaving={isUpdatingUserSetting}
         onSave={() => void onSave()}

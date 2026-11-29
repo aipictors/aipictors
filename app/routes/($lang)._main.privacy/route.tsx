@@ -1,3 +1,4 @@
+import { useLingui } from "@lingui/react/macro"
 import type { HeadersFunction, MetaFunction } from "@remix-run/cloudflare"
 import { InfoIcon, ShieldCheckIcon } from "lucide-react"
 import text from "~/assets/privacy-policy.md?raw"
@@ -12,7 +13,6 @@ import {
   CardTitle,
 } from "~/components/ui/card"
 import { config, META } from "~/config"
-import { useTranslation } from "~/hooks/use-translation"
 import { createMeta } from "~/utils/create-meta"
 
 export const meta: MetaFunction = (props) => {
@@ -24,7 +24,7 @@ export const headers: HeadersFunction = () => ({
 })
 
 export default function Privacy() {
-  const t = useTranslation()
+  const { t } = useLingui()
 
   return (
     <div className="mx-auto max-w-4xl space-y-8 px-4 py-8">
@@ -34,13 +34,10 @@ export default function Privacy() {
           <ShieldCheckIcon className="h-8 w-8 text-green-600 dark:text-green-400" />
         </div>
         <h1 className="font-bold text-3xl tracking-tight">
-          {t("プライバシーポリシー", "Privacy Policy")}
+          {t`プライバシーポリシー`}
         </h1>
         <p className="text-lg text-muted-foreground">
-          {t(
-            "お客様の個人情報保護に対する当社の取り組みについて説明します",
-            "We explain our commitment to protecting your personal information",
-          )}
+          {t`お客様の個人情報保護に対する当社の取り組みについて説明します`}
         </p>
       </div>
 
@@ -52,16 +49,13 @@ export default function Privacy() {
           <div className="flex items-center space-x-2">
             <InfoIcon className="h-5 w-5 text-blue-600 dark:text-blue-400" />
             <CardTitle className="text-blue-800 text-lg dark:text-blue-200">
-              {t("プライバシー保護への取り組み", "Our Privacy Commitment")}
+              {t`プライバシー保護への取り組み`}
             </CardTitle>
           </div>
         </CardHeader>
         <CardContent>
           <CardDescription className="text-blue-700 dark:text-blue-300">
-            {t(
-              "Aipictorsは、お客様の個人情報を適切に管理し、プライバシーを保護することを最優先に考えています。",
-              "Aipictors prioritizes the proper management and protection of your personal information and privacy.",
-            )}
+            {t`Aipictorsは、お客様の個人情報を適切に管理し、プライバシーを保護することを最優先に考えています。`}
           </CardDescription>
         </CardContent>
       </Card>
@@ -78,22 +72,16 @@ export default function Privacy() {
       </Card>
 
       <PictorChanSays className="justify-center">
-        {t(
-          "大事なお話を読んでくださって、ありがとうございます！ひと休みに作品もどうぞ。",
-          "Thanks for reading this important page! Enjoy some works as a little break.",
-        )}
+        {t`大事なお話を読んでくださって、ありがとうございます！ひと休みに作品もどうぞ。`}
       </PictorChanSays>
 
       {/* フッター情報 */}
       <div className="space-y-2 border-t pt-8 text-center">
         <p className="text-muted-foreground text-sm">
-          {t(
-            "プライバシーポリシーについてご質問がございましたら、お問い合わせください",
-            "If you have any questions about this privacy policy, please contact us",
-          )}
+          {t`プライバシーポリシーについてご質問がございましたら、お問い合わせください`}
         </p>
         <p className="text-muted-foreground text-xs">
-          {t("最終更新: 2026年11月16日", "Last updated: November 16, 2026")}
+          {t`最終更新: 2026年11月16日`}
         </p>
       </div>
 

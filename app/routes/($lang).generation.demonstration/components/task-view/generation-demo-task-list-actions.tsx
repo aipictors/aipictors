@@ -1,3 +1,4 @@
+import { useLingui } from "@lingui/react/macro"
 import { Button } from "~/components/ui/button"
 import { Slider } from "~/components/ui/slider"
 import { Toggle } from "~/components/ui/toggle"
@@ -12,7 +13,6 @@ import { useMutation } from "@apollo/client/index"
 import { graphql } from "gql.tada"
 import { MaximizeIcon, MinimizeIcon, RefreshCwIcon } from "lucide-react"
 import { useState, useCallback } from "react"
-import { useTranslation } from "~/hooks/use-translation"
 
 type Props = {
   rating: number
@@ -41,9 +41,9 @@ type Props = {
 /**
  * 履歴の操作
  */
-export function GenerationDemoTaskListActions (props: Props) {
+export function GenerationDemoTaskListActions(props: Props) {
   const [deleteTask] = useMutation(deleteImageGenerationResultMutation)
-  const t = useTranslation()
+  const { t } = useLingui()
 
   const [isAllSelected, setIsAllSelected] = useState(false)
   const [isRefreshDisabled, setIsRefreshDisabled] = useState(false)
@@ -108,18 +108,17 @@ export function GenerationDemoTaskListActions (props: Props) {
       <div className="flex items-center px-2 pb-2 md:px-4 xl:px-4">
         <div className="flex w-full items-center space-x-4">
           <Toggle
-            title={t(
-              "履歴を複数選択してダウンロード、一括削除などを行えます",
-              "Select multiple history items for bulk download, deletion, etc.",
-            )}
+            title={t`履歴を複数選択してダウンロード、一括削除などを行えます`}
             onClick={props.onToggleEditMode}
             variant="outline"
           >
-            {props.isEditMode ? t("解除", "Deselect") : t("選択", "Select")}
+            {props.isEditMode
+              ? t({ message: `解除`, context: "Deselect" })
+              : t`選択`}
           </Toggle>
           {props.isEditMode && (
             <Button
-              title={t("一括選択、解除できます", "Bulk select or deselect")}
+              title={t`一括選択、解除できます`}
               onClick={() => {
                 setIsAllSelected(!isAllSelected)
                 if (isAllSelected) {
@@ -130,9 +129,7 @@ export function GenerationDemoTaskListActions (props: Props) {
               }}
               variant="outline"
             >
-              {isAllSelected
-                ? t("一括解除", "Deselect All")
-                : t("一括選択", "Select All")}
+              {isAllSelected ? t`一括解除` : t`一括選択`}
             </Button>
           )}
           {!props.isEditMode && (
@@ -156,10 +153,7 @@ export function GenerationDemoTaskListActions (props: Props) {
             <Toggle
               onClick={openFullHistory}
               variant={"outline"}
-              title={t(
-                "履歴一覧の全画面モード切替",
-                "Toggle full-screen mode for history list",
-              )}
+              title={t`履歴一覧の全画面モード切替`}
             >
               {state === "HISTORY_LIST_FULL" ? (
                 <MinimizeIcon className="w-4" />
@@ -176,7 +170,7 @@ export function GenerationDemoTaskListActions (props: Props) {
             variant={"outline"}
             size={"icon"}
             disabled={isRefreshDisabled}
-            title={t("履歴一覧を更新", "Refresh history list")}
+            title={t`履歴一覧を更新`}
           >
             <RefreshCwIcon
               className={`w-4 ${isRefreshDisabled ? "animate-spin" : ""}`}
@@ -190,20 +184,14 @@ export function GenerationDemoTaskListActions (props: Props) {
           disabled={false}
           onDelete={onTrashTasks}
           isDeletedLoading={isDeletedLoading}
-          title={t(
-            "複数選択して一括削除できます。",
-            "You can bulk delete selected items.",
-          )}
+          title={t`複数選択して一括削除できます。`}
           isEnable={isEmpty}
         />
         {/* ダウンロード */}
         <GenerationImageDownloadButton
           disabled={false}
           selectedTaskIds={props.selectedTaskIds}
-          title={t(
-            "複数選択して一括ダウンロードできます。",
-            "You can bulk download selected items.",
-          )}
+          title={t`複数選択して一括ダウンロードできます。`}
           isEnable={isEmpty}
         />
         <GenerationTaskActionDropdownMenu

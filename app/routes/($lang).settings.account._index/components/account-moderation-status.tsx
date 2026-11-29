@@ -1,8 +1,8 @@
+import { useLingui } from "@lingui/react/macro"
 import { gql, useQuery } from "@apollo/client/index"
 import { ShieldAlert, ShieldCheck } from "lucide-react"
 import { useContext } from "react"
 import { AuthContext } from "~/contexts/auth-context"
-import { useTranslation } from "~/hooks/use-translation"
 
 type Restriction = { id: string; endsAt: number | null; reason: string }
 
@@ -17,7 +17,7 @@ const toJstText = (time: number) => {
  * アカウントの状態（ガイドライン違反の回数と、コメント・投稿の停止）
  */
 export function AccountModerationStatus() {
-  const t = useTranslation()
+  const { t } = useLingui()
   const authContext = useContext(AuthContext)
   const { data } = useQuery(viewerModerationStatusQuery, {
     skip: authContext.isLoading || authContext.isNotLoggedIn,
@@ -27,8 +27,8 @@ export function AccountModerationStatus() {
   if (!status) return null
 
   const restrictions = [
-    { label: t("コメント", "Comments"), row: status.commentRestriction },
-    { label: t("作品の投稿", "Posting"), row: status.postRestriction },
+    { label: t`コメント`, row: status.commentRestriction },
+    { label: t`作品の投稿`, row: status.postRestriction },
   ].filter(
     (item): item is { label: string; row: Restriction } => item.row !== null,
   )
@@ -38,9 +38,7 @@ export function AccountModerationStatus() {
     return (
       <div className="flex items-center gap-3 rounded-lg border bg-card px-4 py-4 text-sm">
         <ShieldCheck className="size-4 text-emerald-500" />
-        <span>
-          {t("アカウントの状態: 問題ありません", "Account status: no issues")}
-        </span>
+        <span>{t`アカウントの状態: 問題ありません`}</span>
       </div>
     )
   }
@@ -49,28 +47,25 @@ export function AccountModerationStatus() {
     <div className="space-y-2 rounded-lg border border-red-500/40 bg-red-500/5 px-4 py-4 text-sm">
       <div className="flex items-center gap-2 font-medium">
         <ShieldAlert className="size-4 text-red-500" />
-        {t("アカウントの状態", "Account status")}
+        {t`アカウントの状態`}
       </div>
       {restrictions.map((item) => (
         <p key={item.row.id}>
           {item.label}
-          {t("は ", " is restricted ")}
+          {t`は `}
           {item.row.endsAt === null
-            ? t("運営が解除するまで", "until lifted by the staff")
-            : t(
-                `${toJstText(item.row.endsAt)} まで`,
-                `until ${toJstText(item.row.endsAt)} (JST)`,
-              )}
-          {t(" 停止されています（理由: ", " (reason: ")}
+            ? t`運営が解除するまで`
+            : t({
+                message: `${toJstText(item.row.endsAt)} まで`,
+                context: "until {0} (JST)",
+              })}
+          {t` 停止されています（理由: `}
           {item.row.reason}
-          {t("）", ")")}
+          {t`）`}
         </p>
       ))}
       <p className="text-muted-foreground">
-        {t(
-          `直近 90 日のガイドライン違反: コメント ${status.commentStrikeCount} 回・投稿 ${status.postStrikeCount} 回。違反は 90 日で消え、回数が増えるほど停止が長くなります。`,
-          `Guideline strikes in the last 90 days: comments ${status.commentStrikeCount}, posts ${status.postStrikeCount}. Strikes expire after 90 days; repeated strikes lead to longer restrictions.`,
-        )}
+        {t`直近 90 日のガイドライン違反: コメント ${status.commentStrikeCount} 回・投稿 ${status.postStrikeCount} 回。違反は 90 日で消え、回数が増えるほど停止が長くなります。`}
       </p>
     </div>
   )

@@ -1,7 +1,7 @@
+import { useLingui } from "@lingui/react/macro"
 import { type FragmentOf, graphql } from "gql.tada"
 import { ImagesIcon, LibraryBigIcon } from "lucide-react"
 import type { ReactNode } from "react"
-import { useTranslation } from "~/hooks/use-translation"
 import { Link } from "~/lib/app/locale-router"
 
 type Props = {
@@ -16,7 +16,7 @@ type Props = {
  * （以前は決まった大きさの画像を詰めて並べ、題名を画像の上に重ねていたので、長い題名が切れて読めなかった）
  */
 export function UserAlbumList(props: Props) {
-  const t = useTranslation()
+  const { t } = useLingui()
 
   // 作品が 1 つもないシリーズは開いても何もないので出さない
   const albums = props.albums.filter((album) => album.works.length > 0)
@@ -25,10 +25,10 @@ export function UserAlbumList(props: Props) {
     <section className="flex flex-col gap-4 pb-8">
       <div className="flex min-h-10 items-center justify-between gap-3">
         <h2 className="flex items-baseline gap-2 font-bold text-lg">
-          {t("シリーズ", "Series")}
+          {t`シリーズ`}
           {albums.length > 0 && (
             <span className="font-medium text-muted-foreground text-sm tabular-nums">
-              {t(`${albums.length}件`, `${albums.length}`)}
+              {t`${albums.length}件`}
             </span>
           )}
         </h2>
@@ -38,14 +38,9 @@ export function UserAlbumList(props: Props) {
       {albums.length === 0 ? (
         <div className="flex flex-col items-center gap-2 rounded-2xl border border-dashed px-4 py-16 text-center">
           <LibraryBigIcon className="size-8 text-muted-foreground" />
-          <p className="font-bold text-sm">
-            {t("シリーズはまだありません", "No series yet")}
-          </p>
+          <p className="font-bold text-sm">{t`シリーズはまだありません`}</p>
           <p className="text-muted-foreground text-xs">
-            {t(
-              "シリーズは、作品をまとめて順番に見られるようにしたものです",
-              "A series groups works so they can be viewed in order",
-            )}
+            {t`シリーズは、作品をまとめて順番に見られるようにしたものです`}
           </p>
         </div>
       ) : (
@@ -81,10 +76,7 @@ export function UserAlbumList(props: Props) {
                       {album.title}
                     </p>
                     <p className="mt-0.5 text-muted-foreground text-xs tabular-nums">
-                      {t(
-                        `${album.worksCount.toLocaleString()}作品`,
-                        `${album.worksCount.toLocaleString()} works`,
-                      )}
+                      {t`${album.worksCount.toLocaleString()}作品`}
                     </p>
                   </div>
                 </Link>

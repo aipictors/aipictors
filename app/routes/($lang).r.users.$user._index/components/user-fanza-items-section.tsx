@@ -1,6 +1,6 @@
+import { useLingui } from "@lingui/react/macro"
 import { graphql, type FragmentOf } from "gql.tada"
 import { ExternalLinkIcon } from "lucide-react"
-import { useTranslation } from "~/hooks/use-translation"
 import { HomeSectionHeading } from "~/routes/($lang)._main._index/components/home-section-heading"
 
 type Props = {
@@ -12,7 +12,7 @@ type Props = {
  * リンクは DMM のアフィリエイトリンク（API が返すもの）
  */
 export function UserFanzaItemsSection(props: Props) {
-  const t = useTranslation()
+  const { t } = useLingui()
 
   if (props.items.length === 0) {
     return null
@@ -21,11 +21,8 @@ export function UserFanzaItemsSection(props: Props) {
   return (
     <section className="space-y-4">
       <HomeSectionHeading
-        title={t("FANZA で販売中", "On sale at FANZA")}
-        description={t(
-          "作者さんが FANZA で販売している作品です",
-          "Works this creator sells on FANZA",
-        )}
+        title={t`FANZA で販売中`}
+        description={t`作者さんが FANZA で販売している作品です`}
       />
       <ul className="flex snap-x gap-3 overflow-x-auto pb-2">
         {props.items.map((item) => (
@@ -50,9 +47,7 @@ export function UserFanzaItemsSection(props: Props) {
                 {item.title}
               </p>
               <p className="flex items-center gap-1 text-muted-foreground text-xs">
-                {item.price !== null && (
-                  <span>{t(`${item.price} 円`, `¥${item.price}`)}</span>
-                )}
+                {item.price !== null && <span>{t`${item.price} 円`}</span>}
                 <ExternalLinkIcon className="size-3" />
               </p>
             </a>

@@ -1,3 +1,4 @@
+import { useLingui } from "@lingui/react/macro"
 import { useQuery } from "@apollo/client/index"
 import { graphql } from "gql.tada"
 import { ChevronRightIcon } from "lucide-react"
@@ -6,7 +7,6 @@ import {
   PublicAlbumList,
   PublicAlbumListItemFragment,
 } from "~/components/album/public-album-list"
-import { useTranslation } from "~/hooks/use-translation"
 import { Link } from "~/lib/app/locale-router"
 
 type Props = {
@@ -22,7 +22,7 @@ type Props = {
  * 一覧の下なので、近くまでスクロールしてから読む
  */
 export function AlbumOwnerSeries(props: Props) {
-  const t = useTranslation()
+  const { t } = useLingui()
   const ref = useRef<HTMLDivElement>(null)
   const [isNear, setIsNear] = useState(false)
 
@@ -70,16 +70,13 @@ export function AlbumOwnerSeries(props: Props) {
         <section className="flex flex-col gap-3">
           <div className="flex items-center justify-between gap-3">
             <h2 className="min-w-0 truncate font-bold text-lg">
-              {t(
-                `${props.ownerName}さんのほかのシリーズ`,
-                `More series by ${props.ownerName}`,
-              )}
+              {t`${props.ownerName}さんのほかのシリーズ`}
             </h2>
             <Link
               to={`${props.isAdultSeries ? "/r" : ""}/users/${props.ownerLogin}/albums`}
               className="flex shrink-0 items-center text-muted-foreground text-sm hover:text-foreground"
             >
-              {t("すべて見る", "See all")}
+              {t`すべて見る`}
               <ChevronRightIcon className="size-4" aria-hidden="true" />
             </Link>
           </div>

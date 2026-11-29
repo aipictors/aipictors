@@ -1,3 +1,4 @@
+import { useLingui } from "@lingui/react/macro"
 import { Badge } from "~/components/ui/badge"
 import { Card } from "~/components/ui/card"
 import { Avatar, AvatarImage, AvatarFallback } from "~/components/ui/avatar"
@@ -8,7 +9,6 @@ import { AuthContext } from "~/contexts/auth-context"
 import { useContext } from "react"
 import { useQuery } from "@apollo/client/index"
 import { toIconImageUrl } from "~/utils/with-icon-url-fallback"
-import { useTranslation } from "~/hooks/use-translation"
 import { Trophy, Heart, TrendingUp } from "lucide-react"
 
 type Props = {
@@ -19,9 +19,9 @@ type Props = {
   weekIndex: number | null
 }
 
-export function RankingSensitiveUserListModern (props: Props) {
+export function RankingSensitiveUserListModern(props: Props) {
   const appContext = useContext(AuthContext)
-  const t = useTranslation()
+  const { t } = useLingui()
 
   const users = props.awards
 
@@ -43,10 +43,7 @@ export function RankingSensitiveUserListModern (props: Props) {
     return (
       <div className="flex justify-center p-8">
         <p className="text-gray-500">
-          {t(
-            "ユーザーランキングはデイリーのみ利用可能です",
-            "User rankings are only available for daily rankings",
-          )}
+          {t`ユーザーランキングはデイリーのみ利用可能です`}
         </p>
       </div>
     )
@@ -59,10 +56,7 @@ export function RankingSensitiveUserListModern (props: Props) {
     return (
       <div className="flex justify-center p-8">
         <p className="text-gray-500">
-          {t(
-            "ユーザーランキングデータがありません",
-            "No user ranking data available",
-          )}
+          {t`ユーザーランキングデータがありません`}
         </p>
       </div>
     )
@@ -75,14 +69,11 @@ export function RankingSensitiveUserListModern (props: Props) {
         <div className="mx-auto mb-2 flex w-fit items-center space-x-2 rounded-full bg-gradient-to-r from-purple-500 to-pink-500 px-4 py-2 text-white">
           <TrendingUp className="h-4 w-4" />
           <span className="font-semibold text-sm">
-            {t("最高いいね数でランキング", "Ranked by Highest Likes")}
+            {t`最高いいね数でランキング`}
           </span>
         </div>
         <p className="text-muted-foreground text-sm">
-          {t(
-            "期間中の投稿作品で最もいいね数の多い作品によってランキングされています",
-            "Ranked by the work with the highest number of likes in the period",
-          )}
+          {t`期間中の投稿作品で最もいいね数の多い作品によってランキングされています`}
         </p>
       </div>
 
@@ -124,7 +115,7 @@ export function RankingSensitiveUserListModern (props: Props) {
                     </span>
                   </div>
                   <p className="font-medium text-muted-foreground text-xs">
-                    {t("最大いいね数", "Average Likes")}
+                    {t`最大いいね数`}
                   </p>
                 </div>
 
@@ -158,7 +149,7 @@ export function RankingSensitiveUserListModern (props: Props) {
                       {user.worksCount || 0}
                     </div>
                     <div className="text-blue-500 text-xs dark:text-blue-300">
-                      {t("作品数", "Works")}
+                      {t`作品数`}
                     </div>
                   </div>
                   <div className="rounded-lg bg-gradient-to-br from-green-50 to-green-100 p-3 text-center dark:from-green-900/20 dark:to-green-800/20">
@@ -166,7 +157,7 @@ export function RankingSensitiveUserListModern (props: Props) {
                       {user.likesCount || 0}
                     </div>
                     <div className="text-green-500 text-xs dark:text-green-300">
-                      {t("総いいね", "Total Likes")}
+                      {t`総いいね`}
                     </div>
                   </div>
                 </div>
@@ -178,12 +169,7 @@ export function RankingSensitiveUserListModern (props: Props) {
                       variant="secondary"
                       className={`border-none bg-gradient-to-r text-white ${getRankColor(index + 1)}`}
                     >
-                      🏆{" "}
-                      {index === 0
-                        ? t("1位", "1st Place")
-                        : index === 1
-                          ? t("2位", "2nd Place")
-                          : t("3位", "3rd Place")}
+                      🏆 {index === 0 ? t`1位` : index === 1 ? t`2位` : t`3位`}
                     </Badge>
                   </div>
                 )}

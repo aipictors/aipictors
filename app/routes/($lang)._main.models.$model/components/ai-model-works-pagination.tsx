@@ -1,6 +1,6 @@
+import { useLingui } from "@lingui/react/macro"
 import { ChevronLeftIcon, ChevronRightIcon } from "lucide-react"
 import { Link } from "~/lib/app/locale-router"
-import { useTranslation } from "~/hooks/use-translation"
 import { cn } from "~/lib/utils"
 import {
   type AiModelWorksSearch,
@@ -20,7 +20,7 @@ type Props = {
  * （ボタンで切り替えると、サーバーの HTML に次のページへの道がなかった）
  */
 export function AiModelWorksPagination(props: Props) {
-  const t = useTranslation()
+  const { t } = useLingui()
 
   if (props.pageCount <= 1) {
     return null
@@ -36,7 +36,7 @@ export function AiModelWorksPagination(props: Props) {
 
   return (
     <nav
-      aria-label={t("ページ送り", "Pagination")}
+      aria-label={t`ページ送り`}
       className="flex flex-wrap items-center justify-center gap-1 py-2"
     >
       {currentPage > 0 ? (
@@ -49,7 +49,7 @@ export function AiModelWorksPagination(props: Props) {
           )}
         >
           <ChevronLeftIcon className="size-4" />
-          <span className="hidden sm:inline">{t("前へ", "Prev")}</span>
+          <span className="hidden sm:inline">{t`前へ`}</span>
         </Link>
       ) : (
         <span
@@ -57,7 +57,7 @@ export function AiModelWorksPagination(props: Props) {
           className={cn(itemClassName, "gap-0.5 text-muted-foreground/50")}
         >
           <ChevronLeftIcon className="size-4" />
-          <span className="hidden sm:inline">{t("前へ", "Prev")}</span>
+          <span className="hidden sm:inline">{t`前へ`}</span>
         </span>
       )}
       {toAiModelWorksPageItems(currentPage, props.pageCount).map(
@@ -103,7 +103,7 @@ export function AiModelWorksPagination(props: Props) {
             "gap-0.5 bg-secondary hover:bg-secondary/80",
           )}
         >
-          <span className="hidden sm:inline">{t("次へ", "Next")}</span>
+          <span className="hidden sm:inline">{t`次へ`}</span>
           <ChevronRightIcon className="size-4" />
         </Link>
       ) : (
@@ -111,7 +111,7 @@ export function AiModelWorksPagination(props: Props) {
           aria-hidden="true"
           className={cn(itemClassName, "gap-0.5 text-muted-foreground/50")}
         >
-          <span className="hidden sm:inline">{t("次へ", "Next")}</span>
+          <span className="hidden sm:inline">{t`次へ`}</span>
           <ChevronRightIcon className="size-4" />
         </span>
       )}

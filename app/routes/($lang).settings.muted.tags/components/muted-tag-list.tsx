@@ -1,3 +1,4 @@
+import { useLingui } from "@lingui/react/macro"
 import { useMutation, useSuspenseQuery } from "@apollo/client/index"
 import { graphql } from "gql.tada"
 import { BookmarkXIcon } from "lucide-react"
@@ -6,14 +7,13 @@ import type { Tag } from "~/components/tag/tag-input"
 import { Button } from "~/components/ui/button"
 import { Input } from "~/components/ui/input"
 import { AuthContext } from "~/contexts/auth-context"
-import { useTranslation } from "~/hooks/use-translation"
 import { SettingsEmptyState } from "~/routes/($lang).settings/components/settings-section"
 import { MutedTag } from "~/routes/($lang).settings.muted.tags/components/muted-tag"
 
 export function MutedTagList() {
   const appContext = useContext(AuthContext)
 
-  const t = useTranslation()
+  const { t } = useLingui()
 
   const { data = null, refetch } = useSuspenseQuery(viewerMutedTagsQuery, {
     skip: appContext.isLoading,
@@ -73,7 +73,7 @@ export function MutedTagList() {
               type="text"
               value={text}
               onChange={(e) => setText(e.target.value)}
-              placeholder={t("タグ", "Tag")}
+              placeholder={t({ message: `タグ`, context: "Tag" })}
               maxLength={40}
             />
             <div className="flex justify-end">
@@ -81,18 +81,15 @@ export function MutedTagList() {
             </div>
           </div>
           <Button className="rounded-full" onClick={handleMute}>
-            {t("タグを追加", "Add Tag")}
+            {t`タグを追加`}
           </Button>
         </div>
       </div>
       {data?.viewer?.mutedTags.length === 0 && (
         <SettingsEmptyState
           icon={<BookmarkXIcon />}
-          title={t("ミュートしているタグはありません", "No muted tags")}
-          description={t(
-            "上の欄にタグを入れて追加すると、そのタグの作品が見えなくなります。",
-            "Add a tag above to hide works with that tag.",
-          )}
+          title={t`ミュートしているタグはありません`}
+          description={t`上の欄にタグを入れて追加すると、そのタグの作品が見えなくなります。`}
         />
       )}
       <div>

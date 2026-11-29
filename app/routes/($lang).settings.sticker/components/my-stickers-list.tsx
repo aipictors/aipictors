@@ -1,3 +1,4 @@
+import { useLingui } from "@lingui/react/macro"
 import { useQuery } from "@apollo/client/index"
 import { useSearchParams } from "@remix-run/react"
 import { graphql } from "gql.tada"
@@ -80,6 +81,7 @@ const TABS = [
 export function MyStickersList() {
   const authContext = useContext(AuthContext)
   const t = useTranslation()
+  const { t: tl } = useLingui()
 
   const [searchParams, setSearchParams] = useSearchParams()
 
@@ -208,7 +210,7 @@ export function MyStickersList() {
           onClick={() => setIsCreatorOpen((value) => !value)}
         >
           <WandSparklesIcon className="size-4" />
-          {t("ツールで作る", "Make with tool")}
+          {tl`ツールで作る`}
         </Button>
         <AddStickerDialog
           onAddedSicker={(isPublic) => {
@@ -222,7 +224,7 @@ export function MyStickersList() {
         >
           <Button variant="secondary" className="h-10 gap-1.5 rounded-full">
             <ImageUpIcon className="size-4" />
-            {t("画像から作る", "From an image")}
+            {tl`画像から作る`}
           </Button>
         </AddStickerDialog>
         <Button
@@ -232,7 +234,7 @@ export function MyStickersList() {
         >
           <Link to="/stickers">
             <StoreIcon className="size-4" />
-            {t("スタンプ広場でさがす", "Browse the Sticker Square")}
+            {tl`スタンプ広場でさがす`}
           </Link>
         </Button>
       </div>
@@ -256,7 +258,7 @@ export function MyStickersList() {
 
       <div
         role="tablist"
-        aria-label={t("スタンプの種類", "Sticker type")}
+        aria-label={tl`スタンプの種類`}
         className="-mx-1 flex gap-1.5 overflow-x-auto px-1 pb-1 [scrollbar-width:none]"
       >
         {TABS.map((item) => (
@@ -292,8 +294,8 @@ export function MyStickersList() {
             type="search"
             value={searchInput}
             onChange={(event) => setSearchInput(event.target.value)}
-            placeholder={t("タイトルで検索", "Search by title")}
-            aria-label={t("タイトルで検索", "Search by title")}
+            placeholder={tl`タイトルで検索`}
+            aria-label={tl`タイトルで検索`}
             className="h-10 pl-9"
           />
         </div>
@@ -305,17 +307,13 @@ export function MyStickersList() {
         >
           <SelectTrigger
             className="h-10 flex-1 sm:w-36 sm:flex-none"
-            aria-label={t("並び順", "Sort")}
+            aria-label={tl`並び順`}
           >
             <SelectValue />
           </SelectTrigger>
           <SelectContent>
-            <SelectItem value="added">
-              {t("追加が新しい順", "Recently added")}
-            </SelectItem>
-            <SelectItem value="used">
-              {t("最近使った順", "Recently used")}
-            </SelectItem>
+            <SelectItem value="added">{tl`追加が新しい順`}</SelectItem>
+            <SelectItem value="used">{tl`最近使った順`}</SelectItem>
           </SelectContent>
         </Select>
         {tab === "DOWNLOADED" && (
@@ -327,18 +325,15 @@ export function MyStickersList() {
           >
             <SelectTrigger
               className="h-10 flex-1 sm:w-44 sm:flex-none"
-              aria-label={t("使えるかで絞り込む", "Filter by usability")}
+              aria-label={tl`使えるかで絞り込む`}
             >
               <SelectValue />
             </SelectTrigger>
             <SelectContent>
-              <SelectItem value="all">{t("すべて", "All")}</SelectItem>
-              <SelectItem value="yes">{t("使えるもの", "Usable")}</SelectItem>
+              <SelectItem value="all">{tl`すべて`}</SelectItem>
+              <SelectItem value="yes">{tl`使えるもの`}</SelectItem>
               <SelectItem value="no">
-                {t(
-                  `使えないもの（${unusableCount.toLocaleString()}）`,
-                  `Unusable (${unusableCount.toLocaleString()})`,
-                )}
+                {tl`使えないもの（${unusableCount.toLocaleString()}）`}
               </SelectItem>
             </SelectContent>
           </Select>
@@ -350,10 +345,7 @@ export function MyStickersList() {
         <div className="flex flex-wrap items-center gap-2 rounded-2xl border border-amber-500/40 bg-amber-500/5 px-3 py-2.5 text-sm">
           <LockIcon className="size-4 shrink-0 text-amber-600 dark:text-amber-400" />
           <p className="min-w-0 flex-1">
-            {t(
-              `作者が非公開にして使えなくなったスタンプが ${unusableCount.toLocaleString()} 個あります`,
-              `${unusableCount.toLocaleString()} stickers can no longer be used because their creators made them private`,
-            )}
+            {tl`作者が非公開にして使えなくなったスタンプが ${unusableCount.toLocaleString()} 個あります`}
           </p>
           <Button
             size="sm"
@@ -361,17 +353,14 @@ export function MyStickersList() {
             className="h-8 shrink-0 rounded-full"
             onClick={() => updateParams({ usable: "no" })}
           >
-            {t("まとめて見る", "View them")}
+            {tl`まとめて見る`}
           </Button>
         </div>
       )}
       {usable === "no" && (
         <div className="flex flex-wrap items-center gap-2 rounded-2xl border bg-muted/50 px-3 py-2.5 text-sm">
           <p className="min-w-0 flex-1 text-muted-foreground">
-            {t(
-              "使えなくなったスタンプだけを表示しています。開いて「マイスタンプから外す」で整理できます",
-              "Showing only stickers you can no longer use. Open one and remove it from My Stickers to tidy up",
-            )}
+            {tl`使えなくなったスタンプだけを表示しています。開いて「マイスタンプから外す」で整理できます`}
           </p>
           <Button
             size="sm"
@@ -379,7 +368,7 @@ export function MyStickersList() {
             className="h-8 shrink-0 rounded-full"
             onClick={() => updateParams({ usable: null })}
           >
-            {t("すべて表示に戻す", "Show all")}
+            {tl`すべて表示に戻す`}
           </Button>
         </div>
       )}
@@ -397,32 +386,18 @@ export function MyStickersList() {
           <StampIcon className="size-8 text-muted-foreground" />
           <p className="text-muted-foreground text-sm">
             {search !== ""
-              ? t(
-                  `「${search}」に合うスタンプはありません`,
-                  `No stickers match "${search}"`,
-                )
+              ? tl`「${search}」に合うスタンプはありません`
               : usable === "no"
-                ? t(
-                    "使えなくなったスタンプはありません",
-                    "No unusable stickers",
-                  )
+                ? tl`使えなくなったスタンプはありません`
                 : usable === "yes"
-                  ? t("使えるスタンプはありません", "No usable stickers")
+                  ? tl`使えるスタンプはありません`
                   : tab === "DOWNLOADED"
-                    ? t(
-                        "まだ追加したスタンプはありません",
-                        "You have not added any stickers yet",
-                      )
-                    : t(
-                        "このタブのスタンプはまだありません",
-                        "No stickers here yet",
-                      )}
+                    ? tl`まだ追加したスタンプはありません`
+                    : tl`このタブのスタンプはまだありません`}
           </p>
           {search === "" && tab === "DOWNLOADED" && (
             <Button variant="secondary" className="rounded-full" asChild>
-              <Link to="/stickers">
-                {t("スタンプ広場を見る", "Browse the Sticker Square")}
-              </Link>
+              <Link to="/stickers">{tl`スタンプ広場を見る`}</Link>
             </Button>
           )}
         </div>
@@ -464,7 +439,7 @@ export function MyStickersList() {
                   <span className="absolute inset-x-1.5 bottom-1.5 flex items-center justify-center gap-1 rounded-full bg-background/90 px-2 py-0.5 font-medium text-[11px] text-muted-foreground">
                     <LockIcon className="size-3 shrink-0" />
                     <span className="truncate">
-                      {t("非公開になり使えません", "Private · unavailable")}
+                      {tl`非公開になり使えません`}
                     </span>
                   </span>
                 )}
@@ -476,20 +451,20 @@ export function MyStickersList() {
                     "text-muted-foreground",
                 )}
               >
-                {toStickerTitle(sticker.title) || t("タイトルなし", "Untitled")}
+                {toStickerTitle(sticker.title) || tl`タイトルなし`}
               </p>
               {tab !== "PRIVATE_CREATED" && (
                 <p className="flex items-center gap-2.5 text-muted-foreground text-xs tabular-nums">
                   <span
                     className="flex items-center gap-0.5"
-                    title={t("追加された数", "Added")}
+                    title={tl`追加された数`}
                   >
                     <DownloadIcon className="size-3" />
                     {sticker.downloadsCount}
                   </span>
                   <span
                     className="flex items-center gap-0.5"
-                    title={t("使われた数", "Used")}
+                    title={tl`使われた数`}
                   >
                     <StampIcon className="size-3" />
                     {sticker.usesCount}

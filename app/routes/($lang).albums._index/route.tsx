@@ -1,3 +1,4 @@
+import { useLingui } from "@lingui/react/macro"
 import { useApolloClient } from "@apollo/client/index"
 import type {
   HeadersFunction,
@@ -143,6 +144,7 @@ export const meta: MetaFunction = (props) => {
 
 export default function AlbumsIndex() {
   const t = useTranslation()
+  const { t: tl } = useLingui()
   const data = useLoaderData<typeof loader>()
   const navigate = useNavigate()
   const [searchParams] = useSearchParams()
@@ -352,7 +354,7 @@ export default function AlbumsIndex() {
   }
 
   const ratingOptions = [
-    { value: "ALL", label: t("すべて", "All") },
+    { value: "ALL", label: tl`すべて` },
     { value: "G", label: toRatingText("G") },
     { value: "R15", label: toRatingText("R15") },
     { value: "R18", label: toRatingText("R18") },
@@ -369,14 +371,9 @@ export default function AlbumsIndex() {
     <div className="mx-auto w-full max-w-7xl space-y-5">
       <header className="space-y-4 rounded-2xl border bg-linear-to-br from-sky-50 via-background to-violet-50 p-4 md:p-6 dark:from-sky-950/30 dark:to-violet-950/30">
         <div className="space-y-1">
-          <h1 className="font-bold text-2xl md:text-3xl">
-            {t("シリーズ", "Series")}
-          </h1>
+          <h1 className="font-bold text-2xl md:text-3xl">{tl`シリーズ`}</h1>
           <p className="text-muted-foreground text-sm">
-            {t(
-              "作品をまとめたシリーズを探せます。気に入ったシリーズはブックマークで「お気に入り」に入ります。",
-              "Browse collections of works. Bookmark a series to add it to your favorites.",
-            )}
+            {tl`作品をまとめたシリーズを探せます。気に入ったシリーズはブックマークで「お気に入り」に入ります。`}
           </p>
         </div>
         <form
@@ -397,18 +394,15 @@ export default function AlbumsIndex() {
               onChange={(event) => {
                 setSearchText(event.target.value)
               }}
-              aria-label={t("シリーズを検索", "Search series")}
-              placeholder={t(
-                "シリーズ名・説明・タグで検索（空白で複数語）",
-                "Search by name, description, or tag",
-              )}
+              aria-label={tl`シリーズを検索`}
+              placeholder={tl`シリーズ名・説明・タグで検索（空白で複数語）`}
               className="h-11 rounded-xl bg-background pr-10 pl-9 text-base md:text-sm"
             />
             {searchText.length > 0 && (
               <button
                 type="button"
                 className="-translate-y-1/2 absolute top-1/2 right-2 rounded-full p-1.5 text-muted-foreground hover:bg-muted"
-                aria-label={t("検索語を消す", "Clear search")}
+                aria-label={tl`検索語を消す`}
                 onClick={() => {
                   setSearchText("")
                   if (data.search) {
@@ -421,27 +415,21 @@ export default function AlbumsIndex() {
             )}
           </div>
           <Button type="submit" className="h-11 rounded-xl px-5">
-            {t("検索", "Search")}
+            {tl`検索`}
           </Button>
         </form>
         <div className="flex flex-wrap items-center gap-2">
           {renderViewerFilterButton({
             active: data.followingOnly,
-            label: t("フォロー中", "Following"),
-            description: t(
-              "フォローしているユーザのシリーズを見るにはログインが必要です。",
-              "You need to log in to view series from followed users.",
-            ),
+            label: tl`フォロー中`,
+            description: tl`フォローしているユーザのシリーズを見るにはログインが必要です。`,
             icon: <Users className="size-4" />,
             paramKey: "following",
           })}
           {renderViewerFilterButton({
             active: data.favoritesOnly,
-            label: t("お気に入り", "Favorites"),
-            description: t(
-              "お気に入りシリーズの一覧を見るにはログインが必要です。",
-              "You need to log in to view your favorite series.",
-            ),
+            label: tl({ message: `お気に入り`, context: "Favorites" }),
+            description: tl`お気に入りシリーズの一覧を見るにはログインが必要です。`,
             icon: <Bookmark className="size-4" />,
             paramKey: "favorites",
           })}
@@ -457,16 +445,18 @@ export default function AlbumsIndex() {
             >
               <SelectTrigger
                 className="h-9 w-36 rounded-full bg-background"
-                aria-label={t("並び順", "Sort order")}
+                aria-label={tl({ message: `並び順`, context: "Sort order" })}
               >
-                <SelectValue placeholder={t("並び順", "Sort order")} />
+                <SelectValue
+                  placeholder={tl({ message: `並び順`, context: "Sort order" })}
+                />
               </SelectTrigger>
               <SelectContent>
                 <SelectItem value="DATE_UPDATED">
-                  {t("更新が新しい順", "Recently updated")}
+                  {tl`更新が新しい順`}
                 </SelectItem>
                 <SelectItem value="DATE_CREATED">
-                  {t("作成が新しい順", "Recently created")}
+                  {tl`作成が新しい順`}
                 </SelectItem>
               </SelectContent>
             </Select>
@@ -482,7 +472,7 @@ export default function AlbumsIndex() {
             >
               <SelectTrigger
                 className="h-9 w-44 rounded-full bg-background"
-                aria-label={t("年齢制限", "Rating")}
+                aria-label={tl`年齢制限`}
               >
                 <SelectValue />
               </SelectTrigger>
@@ -490,7 +480,7 @@ export default function AlbumsIndex() {
                 {ratingOptions.map((option) => (
                   <SelectItem key={option.value} value={option.value}>
                     {option.value === "ALL"
-                      ? t("年齢制限：すべて", "Rating: all")
+                      ? tl`年齢制限：すべて`
                       : option.label}
                   </SelectItem>
                 ))}
@@ -504,14 +494,14 @@ export default function AlbumsIndex() {
           {data.search ? (
             <>
               <span className="font-bold">「{data.search}」</span>
-              {t("の検索結果 ", " results: ")}
+              {tl`の検索結果 `}
             </>
           ) : null}
           <span className="font-bold">{albumsCount.toLocaleString()}</span>
-          {t("件", " series")}
+          {tl({ message: `件`, context: " series" })}
           {isClientRefreshing && (
             <span className="ml-2 text-muted-foreground">
-              {t("読み込み中…", "Loading…")}
+              {tl`読み込み中…`}
             </span>
           )}
         </p>
@@ -527,7 +517,7 @@ export default function AlbumsIndex() {
             }}
           >
             <X className="size-4" />
-            {t("条件をクリア", "Clear filters")}
+            {tl({ message: `条件をクリア`, context: "Clear filters" })}
           </Button>
         )}
       </div>
@@ -535,10 +525,7 @@ export default function AlbumsIndex() {
         !authContext.isLoggedIn &&
         authContext.isNotLoading && (
           <div className="rounded-2xl border border-dashed p-8 text-center text-muted-foreground text-sm">
-            {t(
-              "フォロー中・お気に入りのシリーズを見るにはログインが必要です。",
-              "Log in to view followed or favorited series.",
-            )}
+            {tl`フォロー中・お気に入りのシリーズを見るにはログインが必要です。`}
           </div>
         )}
       <div
@@ -559,10 +546,7 @@ export default function AlbumsIndex() {
                     "「{{q}}」に一致するシリーズは見つかりませんでした。別の言葉でお試しください。",
                     "No series matched “{{q}}”. Try another word.",
                   ).replace("{{q}}", data.search)
-                : t(
-                    "条件に一致するシリーズはありません。",
-                    "No series matched your filters.",
-                  )}
+                : tl`条件に一致するシリーズはありません。`}
             </div>
           )
         )}

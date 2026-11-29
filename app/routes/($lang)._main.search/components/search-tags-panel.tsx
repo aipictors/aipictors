@@ -1,3 +1,4 @@
+import { useLingui } from "@lingui/react/macro"
 import { useQuery } from "@apollo/client/index"
 import { graphql } from "gql.tada"
 import { HashIcon } from "lucide-react"
@@ -5,7 +6,6 @@ import { useState } from "react"
 import { PictorChanSays } from "~/components/pictor-chan-says"
 import { Button } from "~/components/ui/button"
 import { Skeleton } from "~/components/ui/skeleton"
-import { useTranslation } from "~/hooks/use-translation"
 import { Link } from "~/lib/app/locale-router"
 import { toResizedImageUrl } from "~/utils/resized-image-url"
 import {
@@ -35,7 +35,7 @@ export function SearchTagsPanel(props: {
   isSensitiveMode: boolean
   pagePrefix: string
 }) {
-  const t = useTranslation()
+  const { t } = useLingui()
   const [isLoadingMore, setIsLoadingMore] = useState(false)
   const [hasMore, setHasMore] = useState(true)
 
@@ -96,9 +96,9 @@ export function SearchTagsPanel(props: {
   if (error && loadedCount === 0) {
     return (
       <div className="flex flex-col items-center gap-3 rounded-xl border border-dashed p-8 text-center text-sm">
-        <p>{t("タグを読み込めませんでした", "Could not load tags")}</p>
+        <p>{t`タグを読み込めませんでした`}</p>
         <Button variant="outline" onClick={() => refetch()}>
-          {t("もう一度読み込む", "Retry")}
+          {t`もう一度読み込む`}
         </Button>
       </div>
     )
@@ -108,10 +108,7 @@ export function SearchTagsPanel(props: {
     return (
       <div className="flex min-h-48 items-center justify-center rounded-2xl border border-dashed p-6">
         <PictorChanSays>
-          {t(
-            `「${props.query}」を含むタグは見つかりませんでした`,
-            `No tags contain "${props.query}"`,
-          )}
+          {t`「${props.query}」を含むタグは見つかりませんでした`}
         </PictorChanSays>
       </div>
     )
@@ -161,8 +158,8 @@ export function SearchTagsPanel(props: {
             onClick={loadMore}
           >
             {isLoadingMore
-              ? t("読み込み中…", "Loading…")
-              : t("もっと見る", "Load more")}
+              ? t`読み込み中…`
+              : t({ message: `もっと見る`, context: "Load more" })}
           </Button>
         </div>
       )}

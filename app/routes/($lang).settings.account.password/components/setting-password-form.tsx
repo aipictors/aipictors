@@ -1,3 +1,4 @@
+import { useLingui } from "@lingui/react/macro"
 import { Button } from "~/components/ui/button"
 import { Input } from "~/components/ui/input"
 import { useMutation } from "@apollo/client/index"
@@ -6,10 +7,9 @@ import { graphql } from "gql.tada"
 import { EyeIcon } from "lucide-react"
 import { useState } from "react"
 import { toast } from "sonner"
-import { useTranslation } from "~/hooks/use-translation"
 
-export function AccountPasswordForm () {
-  const t = useTranslation()
+export function AccountPasswordForm() {
+  const { t } = useLingui()
 
   const [newPassword, setNewPassword] = useState("")
 
@@ -34,7 +34,7 @@ export function AccountPasswordForm () {
       })
       setCurrentPassword("")
       setNewPassword("")
-      toast(t("パスワードを変更しました", "Password changed successfully"))
+      toast(t`パスワードを変更しました`)
     } catch (error) {
       if (error instanceof Error && isApolloError(error)) {
         toast(error.message)
@@ -70,10 +70,10 @@ export function AccountPasswordForm () {
         </div>
       </div> */}
       <div className="space-y-2">
-        <p>{t("新しいログインパスワード", "New Login Password")}</p>
+        <p>{t`新しいログインパスワード`}</p>
         <div className="flex space-x-2">
           <Input
-            placeholder={t("新しいログインパスワード", "New Login Password")}
+            placeholder={t`新しいログインパスワード`}
             type={showNewPassword ? "text" : "password"}
             value={newPassword}
             onChange={(event) => {
@@ -92,7 +92,7 @@ export function AccountPasswordForm () {
         </div>
       </div>
       <Button onClick={handleSubmit} disabled={loading}>
-        {t("変更を保存", "Save Changes")}
+        {t`変更を保存`}
       </Button>
     </div>
   )

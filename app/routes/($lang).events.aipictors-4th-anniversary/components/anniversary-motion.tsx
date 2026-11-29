@@ -1,3 +1,4 @@
+import { useLingui } from "@lingui/react/macro"
 import { ChevronLeftIcon, ChevronRightIcon, HeartIcon } from "lucide-react"
 import { useEffect, useRef, useState } from "react"
 import { useTranslation } from "~/hooks/use-translation"
@@ -347,6 +348,7 @@ export function MonthlyTimeline(props: {
   milestones: TimelineMilestone[]
 }) {
   const t = useTranslation()
+  const { t: tl } = useLingui()
   const scrollerRef = useRef<HTMLDivElement>(null)
   const [progress, setProgress] = useState(0)
 
@@ -443,7 +445,7 @@ export function MonthlyTimeline(props: {
         <button
           type="button"
           onClick={() => scrollBy(-1)}
-          aria-label={t("前へ", "Previous")}
+          aria-label={tl({ message: `前へ`, context: "Previous" })}
           className="rounded-full border bg-card p-2 shadow-sm transition hover:bg-muted"
         >
           <ChevronLeftIcon className="size-5" />
@@ -457,7 +459,7 @@ export function MonthlyTimeline(props: {
         <button
           type="button"
           onClick={() => scrollBy(1)}
-          aria-label={t("次へ", "Next")}
+          aria-label={tl`次へ`}
           className="rounded-full border bg-card p-2 shadow-sm transition hover:bg-muted"
         >
           <ChevronRightIcon className="size-5" />

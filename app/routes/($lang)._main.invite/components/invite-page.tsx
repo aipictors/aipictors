@@ -1,7 +1,7 @@
+import { useLingui } from "@lingui/react/macro"
 import { GiftIcon } from "lucide-react"
 import { useContext, useEffect, useState } from "react"
 import { AuthContext } from "~/contexts/auth-context"
-import { useTranslation } from "~/hooks/use-translation"
 import { REFERRAL_REWARDS } from "~/lib/referral/referral-rewards"
 import {
   fetchReferralEnabled,
@@ -28,7 +28,7 @@ type SummaryState =
  * - 未ログイン: 紹介リンクから来た人には「登録すると 300 コイン」、そうでない人にはログインの案内
  */
 export function InvitePage() {
-  const t = useTranslation()
+  const { t } = useLingui()
   const authContext = useContext(AuthContext)
   const [state, setState] = useState<SummaryState>({ kind: "loading" })
   // 紹介リンクから来たか（URL の ref は ReferralWatcher が端末に覚える。少し遅れて読めるようになる）
@@ -68,7 +68,9 @@ export function InvitePage() {
       try {
         const response = await fetch("/api/referral/summary", {
           method: "POST",
-          headers: await getViewerRequestHeaders({ includeJsonContentType: true }),
+          headers: await getViewerRequestHeaders({
+            includeJsonContentType: true,
+          }),
           body: JSON.stringify({ deviceId: getReferralDeviceId() }),
         })
         const json = (await response.json().catch(() => null)) as {
@@ -90,7 +92,8 @@ export function InvitePage() {
     }
   }, [authContext.isLoggedIn])
 
-  const rewards = state.kind === "done" ? state.summary.rewards : REFERRAL_REWARDS
+  const rewards =
+    state.kind === "done" ? state.summary.rewards : REFERRAL_REWARDS
   const maxPerFriend = rewards.action + rewards.paid
   const isEnabled = authContext.isLoggedIn
     ? state.kind !== "done" || state.summary.enabled !== false
@@ -106,47 +109,32 @@ export function InvitePage() {
         <div className="relative">
           <p className="inline-flex items-center gap-1 rounded-full border bg-background/70 px-3 py-1 font-bold text-xs backdrop-blur">
             <GiftIcon className="size-3.5 text-violet-500" />
-            {t("招待特典", "Invite program")}
+            {t({ message: `招待特典`, context: "Invite program" })}
           </p>
           <h1 className="mt-3 font-extrabold text-[26px] leading-tight tracking-tight md:mt-4 md:text-4xl">
             {isInvitedGuest
-              ? t("Aipictors に招待されました。", "You're invited to Aipictors.")
-              : t("友だちを招待して、", "Invite friends,")}
+              ? t`Aipictors に招待されました。`
+              : t`友だちを招待して、`}
             <br />
             <span className="bg-gradient-to-r from-violet-600 via-fuchsia-500 to-sky-500 bg-clip-text text-transparent">
               {isInvitedGuest
-                ? t(
-                    `登録でフリーコイン${rewards.signup.toLocaleString()}枚。`,
-                    `Get ${rewards.signup.toLocaleString()} free coins.`,
-                  )
-                : t("フリーコインをもらおう。", "earn free coins.")}
+                ? t`登録でフリーコイン${rewards.signup.toLocaleString()}枚。`
+                : t`フリーコインをもらおう。`}
             </span>
           </h1>
           <p className="mt-3 max-w-2xl text-muted-foreground text-sm leading-relaxed md:text-base">
             {isInvitedGuest
-              ? t(
-                  "Aipictors は、AIイラストを投稿したり、ブラウザだけで生成したりできるサイトです。登録は無料で、コインは画像の生成に使えます。",
-                  "Aipictors is a community for posting AI art and generating images right in your browser. Signing up is free, and coins are used for image generation.",
-                )
-              : t(
-                  `あなたのリンクから登録した友だちに${rewards.signup.toLocaleString()}コイン。友だちが使いはじめると、あなたにも1人あたり最大${maxPerFriend.toLocaleString()}コインが届きます。`,
-                  `Friends who sign up from your link get ${rewards.signup.toLocaleString()} coins. When they start creating, you earn up to ${maxPerFriend.toLocaleString()} coins per friend.`,
-                )}
+              ? t`Aipictors は、AIイラストを投稿したり、ブラウザだけで生成したりできるサイトです。登録は無料で、コインは画像の生成に使えます。`
+              : t`あなたのリンクから登録した友だちに${rewards.signup.toLocaleString()}コイン。友だちが使いはじめると、あなたにも1人あたり最大${maxPerFriend.toLocaleString()}コインが届きます。`}
           </p>
           <div className="mt-5 md:mt-6">
             {!isEnabled ? (
               <div className="max-w-xl rounded-2xl border bg-background/80 p-4 backdrop-blur md:p-5">
                 <p className="font-bold text-base leading-snug">
-                  {t(
-                    "招待特典は、現在は受け付けていません",
-                    "The invite program isn't available right now",
-                  )}
+                  {t`招待特典は、現在は受け付けていません`}
                 </p>
                 <p className="mt-1 text-muted-foreground text-sm leading-relaxed">
-                  {t(
-                    "紹介リンクからの新しい登録と、特典のコインの付与を止めています。これまでに受け取ったコインはそのまま使えます。",
-                    "New sign-ups from invite links and bonus coins are paused. Coins you've already received stay in your balance.",
-                  )}
+                  {t`紹介リンクからの新しい登録と、特典のコインの付与を止めています。これまでに受け取ったコインはそのまま使えます。`}
                 </p>
               </div>
             ) : authContext.isLoggedIn ? (

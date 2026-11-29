@@ -1,3 +1,4 @@
+import { useLingui } from "@lingui/react/macro"
 import { useTranslation } from "~/hooks/use-translation"
 import { cn } from "~/lib/utils"
 import type {
@@ -38,13 +39,14 @@ export function HelpFourKoma(props: {
   isEager?: boolean
 }) {
   const t = useTranslation()
+  const { t: lt } = useLingui()
 
   return (
     <figure className="overflow-hidden rounded-2xl border-2 border-slate-800 bg-[#fffaf0] p-3 shadow-sm sm:p-4 dark:border-slate-300 dark:bg-slate-900">
       <figcaption className="mb-3 text-center font-bold text-lg text-orange-500 tracking-wide sm:text-xl">
         {t(props.title.ja, props.title.en)}
         <span className="block font-normal text-muted-foreground text-xs sm:ml-2 sm:inline sm:align-middle">
-          {t("ぴくたーちゃんの4コマ", "A Pictor-chan 4-panel comic")}
+          {lt`ぴくたーちゃんの4コマ`}
         </span>
       </figcaption>
       <ol className="grid gap-3 md:grid-cols-2">

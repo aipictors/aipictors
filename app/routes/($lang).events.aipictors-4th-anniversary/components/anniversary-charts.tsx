@@ -1,3 +1,4 @@
+import { useLingui } from "@lingui/react/macro"
 import { useState } from "react"
 import { useTranslation } from "~/hooks/use-translation"
 import { cn } from "~/lib/utils"
@@ -34,7 +35,7 @@ export function ShareBars(props: {
   /** モデル名 → サムネイルの URL（あれば上位 3 つを大きく出し、各行にも小さく付ける） */
   thumbnails?: Record<string, string>
 }) {
-  const t = useTranslation()
+  const { t } = useLingui()
   // 「その他」は大きすぎて棒の長さの基準をくずすので、棒にせず下に書く
   const ranked = props.items.filter((item) => item.name !== OTHER_NAME)
   const other = props.items.find((item) => item.name === OTHER_NAME)
@@ -92,8 +93,8 @@ export function ShareBars(props: {
       </ol>
       {other && (
         <p className="text-muted-foreground text-xs">
-          {t("その他", "Others")} {formatShare(other.share)}（
-          {formatNumber(other.count)}
+          {t({ message: `その他`, context: "Others" })}{" "}
+          {formatShare(other.share)}（{formatNumber(other.count)}
           {props.unit ?? ""}）
         </p>
       )}
@@ -236,6 +237,7 @@ export function MonthlyBars(props: {
   unit?: string
 }) {
   const t = useTranslation()
+  const { t: tl } = useLingui()
   const [hovered, setHovered] = useState<MonthlyPoint | null>(null)
   const points = toCumulative(props.points)
   const max = Math.max(...points.map((point) => point.value), 1)
@@ -249,7 +251,7 @@ export function MonthlyBars(props: {
               {shown.month.replace("-", "年")}
               {t("月まで", "")}
             </span>{" "}
-            {t("累計", "Total")} {formatNumber(shown.value)}
+            {tl`累計`} {formatNumber(shown.value)}
             {props.unit ?? ""}
           </>
         )}

@@ -1,3 +1,4 @@
+import { useLingui } from "@lingui/react/macro"
 import { useMutation } from "@apollo/client/index"
 import { Link } from "~/lib/app/locale-router"
 import { graphql } from "gql.tada"
@@ -67,7 +68,7 @@ type Props = {
  * プロフィールのアイコン枠の欄。今の枠と「枠を選ぶ」ボタンだけを出す
  */
 export function AvatarFrameStudio(props: Props) {
-  const t = useTranslation()
+  const { t } = useLingui()
   const [isOpen, setIsOpen] = useState(false)
 
   const isHiddenByPlan =
@@ -91,20 +92,17 @@ export function AvatarFrameStudio(props: Props) {
         </span>
         <div className="min-w-0 flex-1">
           <p className="truncate font-medium text-sm">
-            {props.appliedFrame?.name ?? t("枠なし", "No frame")}
+            {props.appliedFrame?.name ?? t`枠なし`}
           </p>
           {isHiddenByPlan && (
             <p className="text-amber-600 text-xs leading-5 dark:text-amber-400">
-              {t(
-                "今のプランでは表示されていません",
-                "Not shown on your current plan",
-              )}
+              {t`今のプランでは表示されていません`}
             </p>
           )}
           <DialogTrigger asChild>
             <Button className="mt-1.5 h-10" variant="secondary">
               <Sparkles className="mr-2 size-4" />
-              {t("枠を選ぶ", "Choose a frame")}
+              {t`枠を選ぶ`}
             </Button>
           </DialogTrigger>
         </div>
@@ -118,6 +116,7 @@ export function AvatarFrameStudio(props: Props) {
 
 function StudioBody(props: Props & { onClose: () => void }) {
   const t = useTranslation()
+  const { t: tl } = useLingui()
   const coins = useCoinBalance()
   const [previewId, setPreviewId] = useState<string | null>(
     props.appliedFrameId,
@@ -231,10 +230,10 @@ function StudioBody(props: Props & { onClose: () => void }) {
         awaitRefetchQueries: true,
       })
       props.onApplied(frameId)
-      toast.success(t("アイコン枠を変更しました", "Avatar frame updated"))
+      toast.success(tl`アイコン枠を変更しました`)
       return true
     } catch {
-      toast.error(t("変更できませんでした", "Could not update"))
+      toast.error(tl`変更できませんでした`)
       return false
     }
   }
@@ -247,9 +246,7 @@ function StudioBody(props: Props & { onClose: () => void }) {
       })
     } catch (error) {
       toast.error(
-        error instanceof Error
-          ? error.message
-          : t("購入できませんでした", "Could not purchase"),
+        error instanceof Error ? error.message : tl`購入できませんでした`,
       )
       return
     }
@@ -257,12 +254,7 @@ function StudioBody(props: Props & { onClose: () => void }) {
     setSpentCoins((current) => current + price)
     if (isPremiumOnly) setSpentPremiumCoins((current) => current + price)
     setIsConfirming(false)
-    toast.success(
-      t(
-        `「${previewFrame.name}」を購入しました`,
-        `Purchased "${previewFrame.name}"`,
-      ),
-    )
+    toast.success(tl`「${previewFrame.name}」を購入しました`)
     await apply(previewFrame.id)
   }
 
@@ -270,10 +262,10 @@ function StudioBody(props: Props & { onClose: () => void }) {
   const isApplied = previewId === props.appliedFrameId
 
   const kinds: { key: UserAvatarFrameKindFilter; label: string }[] = [
-    { key: "ALL", label: t("すべて", "All") },
-    { key: "SUBSCRIPTION", label: t("サブスク", "Plan") },
-    { key: "COIN", label: t("コイン", "Coins") },
-    { key: "OWNED", label: t("使える枠", "Available") },
+    { key: "ALL", label: tl`すべて` },
+    { key: "SUBSCRIPTION", label: tl`サブスク` },
+    { key: "COIN", label: tl`コイン` },
+    { key: "OWNED", label: tl`使える枠` },
   ]
 
   return (
@@ -296,7 +288,7 @@ function StudioBody(props: Props & { onClose: () => void }) {
         </span>
         <div className="min-w-0 flex-1 sm:w-full sm:flex-none sm:text-center">
           <DialogTitle className="truncate text-base">
-            {previewFrame?.name ?? t("枠なし", "No frame")}
+            {previewFrame?.name ?? tl`枠なし`}
           </DialogTitle>
           <DialogDescription
             className={cn(
@@ -304,8 +296,7 @@ function StudioBody(props: Props & { onClose: () => void }) {
               isDarkPreview && "text-white/70",
             )}
           >
-            {previewFrame?.description ??
-              t("アイコンをそのまま表示します", "Shows your icon as it is")}
+            {previewFrame?.description ?? tl`アイコンをそのまま表示します`}
           </DialogDescription>
           {isPremiumOnly && (
             <PremiumOnlyLabel className="mt-1.5 sm:justify-center" />
@@ -333,7 +324,7 @@ function StudioBody(props: Props & { onClose: () => void }) {
                 isDarkPreview && "border-white/30",
               )}
             >
-              {isDarkPreview ? t("明るい背景", "Light") : t("暗い背景", "Dark")}
+              {isDarkPreview ? tl`明るい背景` : tl`暗い背景`}
             </button>
           </div>
         </div>
@@ -344,7 +335,7 @@ function StudioBody(props: Props & { onClose: () => void }) {
           <div
             className="grid grid-cols-4 gap-1 rounded-lg bg-muted p-1"
             role="group"
-            aria-label={t("枠の種類", "Frame type")}
+            aria-label={tl`枠の種類`}
           >
             {kinds.map((item) => (
               <button
@@ -369,7 +360,7 @@ function StudioBody(props: Props & { onClose: () => void }) {
           <div
             className="-mx-1 flex gap-1 overflow-x-auto px-1"
             role="group"
-            aria-label={t("枠の分類", "Frame categories")}
+            aria-label={tl`枠の分類`}
           >
             {categories.map((item) => (
               <button
@@ -396,13 +387,10 @@ function StudioBody(props: Props & { onClose: () => void }) {
               <h3 className="mb-2 flex flex-wrap items-baseline gap-x-2 font-medium text-sm">
                 <span className="inline-flex items-center gap-1">
                   <Sparkles className="size-3.5 text-amber-500" />
-                  {t("スペシャル", "Special")}
+                  {tl`スペシャル`}
                 </span>
                 <span className="font-normal text-muted-foreground text-xs">
-                  {t(
-                    "プレミアムコイン限定。いちばん豪華な枠です",
-                    "Premium coins only. Our most luxurious frames",
-                  )}
+                  {tl`プレミアムコイン限定。いちばん豪華な枠です`}
                 </span>
               </h3>
               <div className="grid grid-cols-3 gap-2 sm:grid-cols-4 lg:grid-cols-5">
@@ -426,9 +414,7 @@ function StudioBody(props: Props & { onClose: () => void }) {
                 ))}
               </div>
               {planFrames.length === 0 && (
-                <h3 className="mt-4 font-medium text-sm">
-                  {t("そのほかの枠", "More frames")}
-                </h3>
+                <h3 className="mt-4 font-medium text-sm">{tl`そのほかの枠`}</h3>
               )}
             </section>
           )}
@@ -437,13 +423,10 @@ function StudioBody(props: Props & { onClose: () => void }) {
               <h3 className="mb-2 flex flex-wrap items-baseline gap-x-2 font-medium text-sm">
                 <span className="inline-flex items-center gap-1">
                   <Crown className="size-3.5 text-amber-500" />
-                  {t("プラン限定", "Plan exclusive")}
+                  {tl`プラン限定`}
                 </span>
                 <span className="font-normal text-muted-foreground text-xs">
-                  {t(
-                    "プランが上がるほど、豪華な枠を選べます",
-                    "Higher plans unlock more luxurious frames",
-                  )}
+                  {tl`プランが上がるほど、豪華な枠を選べます`}
                 </span>
               </h3>
               <div className="grid grid-cols-3 gap-2 sm:grid-cols-4 lg:grid-cols-5">
@@ -466,9 +449,7 @@ function StudioBody(props: Props & { onClose: () => void }) {
                   </FrameTile>
                 ))}
               </div>
-              <h3 className="mt-4 font-medium text-sm">
-                {t("そのほかの枠", "More frames")}
-              </h3>
+              <h3 className="mt-4 font-medium text-sm">{tl`そのほかの枠`}</h3>
             </section>
           )}
           <div className="grid grid-cols-3 gap-2 sm:grid-cols-4 lg:grid-cols-5">
@@ -478,7 +459,7 @@ function StudioBody(props: Props & { onClose: () => void }) {
                 <FrameTile
                   isApplied={props.appliedFrameId === null}
                   isPreview={previewId === null}
-                  label={t("枠なし", "No frame")}
+                  label={tl`枠なし`}
                   onSelect={() => selectPreview(null)}
                 >
                   <UserAvatarWithFrame
@@ -510,11 +491,8 @@ function StudioBody(props: Props & { onClose: () => void }) {
           {visibleFrames.length === 0 && kind !== "ALL" && (
             <p className="py-12 text-center text-muted-foreground text-sm">
               {kind === "OWNED"
-                ? t(
-                    "使える枠はまだありません。気になる枠を押すと試着できます",
-                    "No frames yet. Tap any frame to try it on",
-                  )
-                : t("該当する枠はありません", "No frames found")}
+                ? tl`使える枠はまだありません。気になる枠を押すと試着できます`
+                : tl`該当する枠はありません`}
             </p>
           )}
           {/* ガチャ限定の枠への入口（一覧の最後に 1 行だけ） */}
@@ -528,13 +506,10 @@ function StudioBody(props: Props & { onClose: () => void }) {
             >
               <Dices className="size-4 shrink-0 text-violet-500" />
               <span className="min-w-0 flex-1">
-                {t(
-                  "ガチャでしか手に入らない枠もあります",
-                  "Some frames are gacha-only",
-                )}
+                {tl`ガチャでしか手に入らない枠もあります`}
               </span>
               <span className="shrink-0 font-medium text-foreground">
-                {t("スペシャル枠ガチャ", "Special frame gacha")}
+                {tl`スペシャル枠ガチャ`}
               </span>
               <ChevronRight className="size-3.5 shrink-0" />
             </Link>
@@ -550,7 +525,7 @@ function StudioBody(props: Props & { onClose: () => void }) {
               variant="secondary"
             >
               <Check className="mr-2 size-4" />
-              {t("使用中です。閉じる", "In use. Close")}
+              {tl`使用中です。閉じる`}
             </Button>
           ) : previewAccess === "AVAILABLE" ? (
             <Button
@@ -559,9 +534,7 @@ function StudioBody(props: Props & { onClose: () => void }) {
               onClick={() => void apply(previewId)}
             >
               {isBusy && <Loader2Icon className="mr-2 size-4 animate-spin" />}
-              {previewFrame === null
-                ? t("枠をはずす", "Remove frame")
-                : t("この枠にする", "Use this frame")}
+              {previewFrame === null ? tl`枠をはずす` : tl`この枠にする`}
             </Button>
           ) : previewAccess === "NEEDS_PLAN" ? (
             <Button asChild className="h-11 w-full">
@@ -572,30 +545,21 @@ function StudioBody(props: Props & { onClose: () => void }) {
                 }
               >
                 <Crown className="mr-2 size-4" />
-                {t(
-                  `${requiredPlanLabel} プランで使えます。プランを見る`,
-                  `Available on ${requiredPlanLabel}. See plans`,
-                )}
+                {tl`${requiredPlanLabel} プランで使えます。プランを見る`}
               </Link>
             </Button>
           ) : payableBalance !== null && !isAffordable ? (
             <div className="space-y-2">
               <p className="text-center text-muted-foreground text-xs">
                 {isPremiumOnly
-                  ? t(
-                      `プレミアムコインがあと ${(price - payableBalance).toLocaleString()} 枚足りません（保有 ${payableBalance.toLocaleString()}）。無料コインでは買えません`,
-                      `${(price - payableBalance).toLocaleString()} more premium coins needed (you have ${payableBalance.toLocaleString()}). Free coins can't be used`,
-                    )
-                  : t(
-                      `あと ${(price - payableBalance).toLocaleString()} コイン足りません（保有 ${payableBalance.toLocaleString()}）`,
-                      `${(price - payableBalance).toLocaleString()} more coins needed (you have ${payableBalance.toLocaleString()})`,
-                    )}
+                  ? tl`プレミアムコインがあと ${(price - payableBalance).toLocaleString()} 枚足りません（保有 ${payableBalance.toLocaleString()}）。無料コインでは買えません`
+                  : tl`あと ${(price - payableBalance).toLocaleString()} コイン足りません（保有 ${payableBalance.toLocaleString()}）`}
               </p>
               <Button asChild className="h-11 w-full" variant="secondary">
                 <Link to="/settings/points">
                   {isPremiumOnly
-                    ? t("プレミアムコインを買う", "Buy premium coins")
-                    : t("コインを増やす", "Get more coins")}
+                    ? tl`プレミアムコインを買う`
+                    : tl`コインを増やす`}
                 </Link>
               </Button>
             </div>
@@ -603,14 +567,8 @@ function StudioBody(props: Props & { onClose: () => void }) {
             <div className="space-y-2">
               <p className="text-center text-sm tabular-nums">
                 {isPremiumOnly
-                  ? t(
-                      `プレミアムコイン ${(payableBalance ?? 0).toLocaleString()} → ${((payableBalance ?? 0) - price).toLocaleString()} 枚。無料コインは使いません。ずっと使えます`,
-                      `Premium coins ${(payableBalance ?? 0).toLocaleString()} → ${((payableBalance ?? 0) - price).toLocaleString()}. Free coins aren't used. Yours to keep`,
-                    )
-                  : t(
-                      `${(balance ?? 0).toLocaleString()} → ${((balance ?? 0) - price).toLocaleString()} コイン。ずっと使えます`,
-                      `${(balance ?? 0).toLocaleString()} → ${((balance ?? 0) - price).toLocaleString()} coins. Yours to keep`,
-                    )}
+                  ? tl`プレミアムコイン ${(payableBalance ?? 0).toLocaleString()} → ${((payableBalance ?? 0) - price).toLocaleString()} 枚。無料コインは使いません。ずっと使えます`
+                  : tl`${(balance ?? 0).toLocaleString()} → ${((balance ?? 0) - price).toLocaleString()} コイン。ずっと使えます`}
               </p>
               <div className="grid grid-cols-2 gap-2">
                 <Button
@@ -619,7 +577,7 @@ function StudioBody(props: Props & { onClose: () => void }) {
                   onClick={() => setIsConfirming(false)}
                   variant="secondary"
                 >
-                  {t("やめる", "Cancel")}
+                  {tl`やめる`}
                 </Button>
                 <Button
                   className="h-11"
@@ -629,7 +587,7 @@ function StudioBody(props: Props & { onClose: () => void }) {
                   {isBusy && (
                     <Loader2Icon className="mr-2 size-4 animate-spin" />
                   )}
-                  {t("購入する", "Buy")}
+                  {tl`購入する`}
                 </Button>
               </div>
             </div>
@@ -641,14 +599,8 @@ function StudioBody(props: Props & { onClose: () => void }) {
             >
               <PremiumCoinIcon className="mr-2 size-4" />
               {isPremiumOnly
-                ? t(
-                    `プレミアムコイン ${price.toLocaleString()} 枚で購入`,
-                    `Buy for ${price.toLocaleString()} premium coins`,
-                  )
-                : t(
-                    `${price.toLocaleString()} コインで購入`,
-                    `Buy for ${price.toLocaleString()} coins`,
-                  )}
+                ? tl`プレミアムコイン ${price.toLocaleString()} 枚で購入`
+                : tl`${price.toLocaleString()} コインで購入`}
             </Button>
           )}
         </div>
@@ -662,13 +614,13 @@ function FrameBadge(props: {
   currentPassType: UserAvatarFramePassType
   ownedFrameIds: string[]
 }) {
-  const t = useTranslation()
+  const { t } = useLingui()
   const access = toUserAvatarFrameAccess(props.frame, props)
 
   if (typeof props.frame.priceCoins === "number") {
     return access === "AVAILABLE" ? (
       <span className="text-emerald-600 dark:text-emerald-400">
-        {t("購入済み", "Owned")}
+        {t`購入済み`}
       </span>
     ) : (
       <span
@@ -680,7 +632,7 @@ function FrameBadge(props: {
       >
         <PremiumCoinIcon className="size-2.5" />
         {props.frame.priceCoins.toLocaleString()}
-        {props.frame.isPremiumCoinsOnly && t(" 限定", " only")}
+        {props.frame.isPremiumCoinsOnly && t` 限定`}
       </span>
     )
   }
@@ -701,7 +653,7 @@ function FrameBadge(props: {
 
 /** 「プレミアムコイン限定」の印 */
 function PremiumOnlyLabel(props: { className?: string }) {
-  const t = useTranslation()
+  const { t } = useLingui()
   return (
     <p
       className={cn(
@@ -710,10 +662,7 @@ function PremiumOnlyLabel(props: { className?: string }) {
       )}
     >
       <PremiumCoinIcon className="size-3.5" />
-      {t(
-        "プレミアムコイン限定（無料コインは使えません）",
-        "Premium coins only (free coins can't be used)",
-      )}
+      {t`プレミアムコイン限定（無料コインは使えません）`}
     </p>
   )
 }

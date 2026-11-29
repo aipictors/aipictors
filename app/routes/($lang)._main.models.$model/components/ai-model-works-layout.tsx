@@ -1,3 +1,4 @@
+import { useLingui } from "@lingui/react/macro"
 import { SearchXIcon } from "lucide-react"
 import type { FragmentOf } from "gql.tada"
 import { Link } from "~/lib/app/locale-router"
@@ -6,7 +7,6 @@ import {
   type PhotoAlbumWorkFragment,
   ResponsivePhotoWorksAlbum,
 } from "~/components/responsive-photo-works-album"
-import { useTranslation } from "~/hooks/use-translation"
 import type { WorkListItemFragment } from "~/routes/($lang)._main.posts._index/components/work-list"
 import {
   type AiModelWorksSearch,
@@ -45,7 +45,7 @@ type Props = {
  * モデルの作品一覧の画面（全年齢・R18 で共通）
  */
 export function AiModelWorksLayout(props: Props) {
-  const t = useTranslation()
+  const { t } = useLingui()
 
   const moreRatingsKey = props.isSensitive ? "r18g" : "r15"
 
@@ -96,13 +96,10 @@ export function AiModelWorksLayout(props: Props) {
           <SearchXIcon className="size-8 text-muted-foreground" />
           <p className="text-muted-foreground text-sm">
             {props.worksCount > 0
-              ? t("このページには作品がありません", "No works on this page")
+              ? t`このページには作品がありません`
               : isFiltered
-                ? t(
-                    "条件に合う作品がありません",
-                    "No works match these filters",
-                  )
-                : t("まだ作品がありません", "No works yet")}
+                ? t`条件に合う作品がありません`
+                : t`まだ作品がありません`}
           </p>
           {(props.worksCount > 0 || isFiltered) && (
             <Button asChild variant="secondary" className="rounded-full">
@@ -113,9 +110,7 @@ export function AiModelWorksLayout(props: Props) {
                     : basePath
                 }
               >
-                {props.worksCount > 0
-                  ? t("1ページ目へ", "Go to page 1")
-                  : t("条件をリセット", "Reset filters")}
+                {props.worksCount > 0 ? t`1ページ目へ` : t`条件をリセット`}
               </Link>
             </Button>
           )}

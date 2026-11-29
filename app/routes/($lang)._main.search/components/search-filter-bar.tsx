@@ -1,3 +1,4 @@
+import { useLingui } from "@lingui/react/macro"
 import { SlidersHorizontalIcon } from "lucide-react"
 import { useContext, useState } from "react"
 import {
@@ -13,7 +14,6 @@ import {
   DrawerTitle,
 } from "~/components/ui/drawer"
 import { AuthContext } from "~/contexts/auth-context"
-import { useTranslation } from "~/hooks/use-translation"
 import { cn } from "~/lib/utils"
 import type { SearchLoaderData } from "~/routes/($lang)._main.search/search-loader.server"
 import {
@@ -40,7 +40,7 @@ export function SearchFilterBar(props: {
   data: SearchLoaderData
   navigateToSearch: (tagName?: string | null, next?: SearchFilterChange) => void
 }) {
-  const t = useTranslation()
+  const { t } = useLingui()
   const authContext = useContext(AuthContext)
   const { data, navigateToSearch } = props
   const [isOpen, setIsOpen] = useState(false)
@@ -59,9 +59,9 @@ export function SearchFilterBar(props: {
   const activeCount = countActiveFilters(data)
 
   const orders: [SearchOrderFilter, string][] = [
-    ["popular", t("人気順", "Popular")],
-    ["new", t("新しい順", "Newest")],
-    ["old", t("古い順", "Oldest")],
+    ["popular", t`人気順`],
+    ["new", t`新しい順`],
+    ["old", t`古い順`],
   ]
 
   const open = () => {
@@ -108,9 +108,7 @@ export function SearchFilterBar(props: {
           )}
         >
           <SlidersHorizontalIcon className="size-4" />
-          {activeCount > 0
-            ? t(`絞り込み ${activeCount}`, `Filters ${activeCount}`)
-            : t("絞り込み", "Filters")}
+          {activeCount > 0 ? t`絞り込み ${activeCount}` : t`絞り込み`}
         </button>
       </div>
 
@@ -122,7 +120,7 @@ export function SearchFilterBar(props: {
         <DrawerContent className="mx-auto max-h-[90dvh] w-full max-w-lg pb-[env(safe-area-inset-bottom)]">
           <div className="flex items-center justify-between px-5 pt-3">
             <DrawerTitle className="font-black text-xl">
-              {t("絞り込み", "Filters")}
+              {t`絞り込み`}
             </DrawerTitle>
             <button
               type="button"
@@ -136,17 +134,17 @@ export function SearchFilterBar(props: {
               }
               className="h-10 px-2 font-semibold text-[#0170C8] text-sm dark:text-sky-400"
             >
-              {t("リセット", "Reset")}
+              {t`リセット`}
             </button>
           </div>
           <DrawerDescription className="sr-only">
-            {t("検索結果の絞り込み", "Filter the search results")}
+            {t`検索結果の絞り込み`}
           </DrawerDescription>
           <div className="space-y-5 overflow-y-auto px-5 pt-4 pb-2">
             <ChoiceRow
-              title={t("年齢区分", "Age rating")}
+              title={t`年齢区分`}
               values={[
-                ["G", t("全年齢", "All ages")],
+                ["G", t`全年齢`],
                 ["R15", "R-15"],
                 ["R18", "R-18"],
               ]}
@@ -155,11 +153,11 @@ export function SearchFilterBar(props: {
             />
             {isTagMode && (
               <ChoiceRow
-                title={t("画風", "Style")}
+                title={t({ message: `画風`, context: "Style" })}
                 values={[
-                  ["all", t("すべて", "All")],
-                  ["ILLUSTRATION", t("AIイラスト", "AI illustration")],
-                  ["REAL", t("AIフォト", "AI photo")],
+                  ["all", t`すべて`],
+                  ["ILLUSTRATION", t`AIイラスト`],
+                  ["REAL", t`AIフォト`],
                 ]}
                 selected={draft.style}
                 onChange={(style) => setDraft({ ...draft, style })}
@@ -167,11 +165,11 @@ export function SearchFilterBar(props: {
             )}
             {isTagMode && (
               <ChoiceRow
-                title={t("プロンプト", "Prompt")}
+                title={t`プロンプト`}
                 values={[
-                  ["all", t("すべて", "All")],
-                  ["with", t("プロンプトあり", "With prompt")],
-                  ["without", t("プロンプトなし", "Without prompt")],
+                  ["all", t`すべて`],
+                  ["with", t`プロンプトあり`],
+                  ["without", t`プロンプトなし`],
                 ]}
                 selected={draft.prompt}
                 onChange={(prompt) => setDraft({ ...draft, prompt })}
@@ -179,9 +177,7 @@ export function SearchFilterBar(props: {
             )}
             {canFilterMine && (
               <label className="flex min-h-12 cursor-pointer items-center justify-between gap-3 rounded-xl bg-muted px-4">
-                <span className="font-bold text-sm">
-                  {t("自分の作品だけ", "My works only")}
-                </span>
+                <span className="font-bold text-sm">{t`自分の作品だけ`}</span>
                 <input
                   type="checkbox"
                   checked={draft.isMine}
@@ -199,7 +195,7 @@ export function SearchFilterBar(props: {
               onClick={apply}
               className="h-12 w-full rounded-full font-extrabold text-base"
             >
-              {t("この条件で表示", "Show results")}
+              {t`この条件で表示`}
             </Button>
           </div>
         </DrawerContent>

@@ -1,3 +1,4 @@
+import { useLingui } from "@lingui/react/macro"
 import { gql, useMutation } from "@apollo/client/index"
 import { useState } from "react"
 import { toast } from "sonner"
@@ -12,7 +13,6 @@ import {
   DialogTrigger,
 } from "~/components/ui/dialog"
 import { Textarea } from "~/components/ui/textarea"
-import { useTranslation } from "~/hooks/use-translation"
 
 const MAX_THEME_PROPOSAL_NOTE_LENGTH = 500
 
@@ -26,7 +26,7 @@ type Props = {
  * お題提案の備考を編集するダイアログ（審査待ちの自分の提案のみ表示する）
  */
 export function ThemeProposalNoteEditDialog(props: Props) {
-  const t = useTranslation()
+  const { t } = useLingui()
 
   const [isOpen, setIsOpen] = useState(false)
 
@@ -50,14 +50,14 @@ export function ThemeProposalNoteEditDialog(props: Props) {
           note: trimmed.length > 0 ? trimmed : null,
         },
       })
-      toast(t("備考を更新しました", "Updated the note"))
+      toast(t`備考を更新しました`)
       setIsOpen(false)
       props.onUpdated?.()
     } catch (error) {
       toast(
         error instanceof Error && error.message.length > 0
           ? error.message
-          : t("備考の更新に失敗しました", "Failed to update the note"),
+          : t`備考の更新に失敗しました`,
       )
     }
   }
@@ -66,17 +66,14 @@ export function ThemeProposalNoteEditDialog(props: Props) {
     <Dialog open={isOpen} onOpenChange={onOpenChange}>
       <DialogTrigger asChild>
         <Button variant="secondary" size="sm">
-          {t("備考を編集", "Edit note")}
+          {t`備考を編集`}
         </Button>
       </DialogTrigger>
       <DialogContent>
         <DialogHeader>
-          <DialogTitle>{t("備考を編集", "Edit note")}</DialogTitle>
+          <DialogTitle>{t`備考を編集`}</DialogTitle>
           <DialogDescription>
-            {t(
-              "採用・不採用が決まる前の提案だけ編集できます。",
-              "You can edit the note only while the proposal is pending.",
-            )}
+            {t`採用・不採用が決まる前の提案だけ編集できます。`}
           </DialogDescription>
         </DialogHeader>
         <Textarea
@@ -85,7 +82,7 @@ export function ThemeProposalNoteEditDialog(props: Props) {
           disabled={loading}
           rows={5}
           maxLength={MAX_THEME_PROPOSAL_NOTE_LENGTH}
-          aria-label={t("備考", "Note")}
+          aria-label={t`備考`}
         />
         <p className="text-right text-muted-foreground text-xs">
           {note.length}/{MAX_THEME_PROPOSAL_NOTE_LENGTH}
@@ -96,10 +93,10 @@ export function ThemeProposalNoteEditDialog(props: Props) {
             onClick={() => setIsOpen(false)}
             disabled={loading}
           >
-            {t("戻る", "Back")}
+            {t`戻る`}
           </Button>
           <Button onClick={onSubmit} disabled={loading}>
-            {loading ? t("保存中", "Saving") : t("保存する", "Save")}
+            {loading ? t`保存中` : t`保存する`}
           </Button>
         </DialogFooter>
       </DialogContent>

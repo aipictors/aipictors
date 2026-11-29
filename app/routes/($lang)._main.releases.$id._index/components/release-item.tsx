@@ -1,8 +1,8 @@
+import { useLingui } from "@lingui/react/macro"
 import { useEffect, useRef, useState } from "react"
 import { AppMarkdown } from "~/components/app/app-markdown"
 import { ReleaseImageLightbox } from "~/components/release/release-image-lightbox"
 import { ReleaseTagBadge } from "~/components/release-tag-badge"
-import { useTranslation } from "~/hooks/use-translation"
 import { cn } from "~/lib/utils"
 
 type Props = {
@@ -43,7 +43,7 @@ const ARTICLE_BODY_CLASS_NAME = cn(
  * 画像を押すと拡大表示する（本文の画像とサムネイルをまとめて、前後に送れる）
  */
 export function ReleaseItem(props: Props) {
-  const t = useTranslation()
+  const { t } = useLingui()
   const articleRef = useRef<HTMLDivElement>(null)
   const [images, setImages] = useState<{ src: string; alt: string }[]>([])
   const [openIndex, setOpenIndex] = useState<number | null>(null)
@@ -62,7 +62,7 @@ export function ReleaseItem(props: Props) {
       image.setAttribute("role", "button")
       image.setAttribute(
         "aria-label",
-        `${image.alt || t("画像", "Image")}（${t("押すと拡大", "tap to enlarge")}）`,
+        `${image.alt || t({ message: `画像`, context: "Image" })}（${t`押すと拡大`}）`,
       )
       if (!image.getAttribute("loading")) image.loading = "lazy"
     }

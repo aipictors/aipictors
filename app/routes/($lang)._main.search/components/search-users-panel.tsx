@@ -1,3 +1,4 @@
+import { useLingui } from "@lingui/react/macro"
 import { useQuery } from "@apollo/client/index"
 import { graphql } from "gql.tada"
 import { ArrowDownWideNarrow, ArrowUpNarrowWide } from "lucide-react"
@@ -63,6 +64,7 @@ export function SearchUsersPanel(props: {
   pagePrefix: string
 }) {
   const t = useTranslation()
+  const { t: tl } = useLingui()
   const [isLoadingMore, setIsLoadingMore] = useState(false)
   const [hasMore, setHasMore] = useState(true)
   const [orderBy, setOrderBy] = useState<UserSearchOrderBy>("RELEVANCE")
@@ -103,7 +105,7 @@ export function SearchUsersPanel(props: {
       >
         <SelectTrigger
           className="h-9 w-auto min-w-32 rounded-full"
-          aria-label={t("並び順", "Sort by")}
+          aria-label={tl({ message: `並び順`, context: "Sort by" })}
         >
           <SelectValue />
         </SelectTrigger>
@@ -127,9 +129,7 @@ export function SearchUsersPanel(props: {
           ) : (
             <ArrowUpNarrowWide className="size-4" />
           )}
-          {sort === "DESC"
-            ? t("多い順", "High to low")
-            : t("少ない順", "Low to high")}
+          {sort === "DESC" ? tl`多い順` : tl`少ない順`}
         </Button>
       )}
       <Select
@@ -138,16 +138,14 @@ export function SearchUsersPanel(props: {
       >
         <SelectTrigger
           className="h-9 w-auto min-w-28 rounded-full"
-          aria-label={t("投稿数", "Posts")}
+          aria-label={tl`投稿数`}
         >
           <SelectValue />
         </SelectTrigger>
         <SelectContent>
           {WORKS_OPTIONS.map((count) => (
             <SelectItem key={count} value={String(count)}>
-              {count === 0
-                ? t("投稿数: 指定なし", "Posts: any")
-                : t(`投稿 ${count} 件以上`, `${count}+ posts`)}
+              {count === 0 ? tl`投稿数: 指定なし` : tl`投稿 ${count} 件以上`}
             </SelectItem>
           ))}
         </SelectContent>
@@ -158,16 +156,14 @@ export function SearchUsersPanel(props: {
       >
         <SelectTrigger
           className="h-9 w-auto min-w-28 rounded-full"
-          aria-label={t("入賞数", "Awards")}
+          aria-label={tl`入賞数`}
         >
           <SelectValue />
         </SelectTrigger>
         <SelectContent>
           {AWARDS_OPTIONS.map((count) => (
             <SelectItem key={count} value={String(count)}>
-              {count === 0
-                ? t("入賞: 指定なし", "Awards: any")
-                : t(`入賞 ${count} 回以上`, `${count}+ awards`)}
+              {count === 0 ? tl`入賞: 指定なし` : tl`入賞 ${count} 回以上`}
             </SelectItem>
           ))}
         </SelectContent>
@@ -178,7 +174,7 @@ export function SearchUsersPanel(props: {
       >
         <SelectTrigger
           className="h-9 w-auto min-w-28 rounded-full"
-          aria-label={t("活動期間", "Activity period")}
+          aria-label={tl`活動期間`}
         >
           <SelectValue />
         </SelectTrigger>
@@ -201,7 +197,7 @@ export function SearchUsersPanel(props: {
             setMinActivityDays(0)
           }}
         >
-          {t("絞り込みを解除", "Clear filters")}
+          {tl`絞り込みを解除`}
         </Button>
       )}
     </div>
@@ -245,9 +241,9 @@ export function SearchUsersPanel(props: {
       <div>
         {controls}
         <div className="flex flex-col items-center gap-3 rounded-xl border border-dashed p-8 text-center text-sm">
-          <p>{t("ユーザーを読み込めませんでした", "Could not load users")}</p>
+          <p>{tl`ユーザーを読み込めませんでした`}</p>
           <Button variant="outline" onClick={() => refetch()}>
-            {t("もう一度読み込む", "Retry")}
+            {tl`もう一度読み込む`}
           </Button>
         </div>
       </div>
@@ -261,14 +257,8 @@ export function SearchUsersPanel(props: {
         <div className="flex min-h-48 items-center justify-center rounded-2xl border border-dashed p-6">
           <PictorChanSays>
             {isFiltered
-              ? t(
-                  `条件に合う「${props.query}」のユーザーは見つかりませんでした。絞り込みをゆるめてみてください`,
-                  `No users for "${props.query}" match these filters. Try loosening them.`,
-                )
-              : t(
-                  `「${props.query}」のユーザーは見つかりませんでした。名前やユーザー ID の一部でも探せますよ！`,
-                  `No users found for "${props.query}". Part of the name or ID works too!`,
-                )}
+              ? tl`条件に合う「${props.query}」のユーザーは見つかりませんでした。絞り込みをゆるめてみてください`
+              : tl`「${props.query}」のユーザーは見つかりませんでした。名前やユーザー ID の一部でも探せますよ！`}
           </PictorChanSays>
         </div>
       </div>
@@ -304,10 +294,7 @@ export function SearchUsersPanel(props: {
                 </p>
                 {(user.worksCount > 0 || user.awardsCount > 0) && (
                   <p className="mt-0.5 text-muted-foreground text-xs">
-                    {t(
-                      `投稿 ${user.worksCount}・入賞 ${user.awardsCount}`,
-                      `${user.worksCount} posts · ${user.awardsCount} awards`,
-                    )}
+                    {tl`投稿 ${user.worksCount}・入賞 ${user.awardsCount}`}
                   </p>
                 )}
                 {user.biography && (
@@ -355,8 +342,8 @@ export function SearchUsersPanel(props: {
             onClick={loadMore}
           >
             {isLoadingMore
-              ? t("読み込み中…", "Loading…")
-              : t("もっと見る", "Load more")}
+              ? tl`読み込み中…`
+              : tl({ message: `もっと見る`, context: "Load more" })}
           </Button>
         </div>
       )}

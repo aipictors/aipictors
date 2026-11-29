@@ -1,3 +1,4 @@
+import { useLingui } from "@lingui/react/macro"
 import { Link } from "~/lib/app/locale-router"
 import { format } from "date-fns"
 import { ja } from "date-fns/locale"
@@ -70,6 +71,7 @@ const PICTOR_CHAN_ICON_URL = "https://assets.aipictors.com/pictorchanicon.webp"
  */
 export function ThemeProposalCard(props: Props) {
   const t = useTranslation()
+  const { t: tl } = useLingui()
 
   const [isExpanded, setIsExpanded] = useState(false)
 
@@ -122,13 +124,10 @@ export function ThemeProposalCard(props: Props) {
             {proposal.allowOtherDate && proposal.status === "PENDING" && (
               <span
                 className="inline-flex items-center gap-0.5 text-muted-foreground text-xs"
-                title={t(
-                  "この日が見送りでも別の日に回せます",
-                  "Can be moved to another date",
-                )}
+                title={tl`この日が見送りでも別の日に回せます`}
               >
                 <RepeatIcon className="size-3" />
-                {t("他の日もOK", "Flexible")}
+                {tl`他の日もOK`}
               </span>
             )}
           </div>
@@ -140,14 +139,14 @@ export function ThemeProposalCard(props: Props) {
             title={
               canLike
                 ? proposal.isLiked
-                  ? t("いいねを取り消す", "Unlike")
-                  : t("いいね", "Like")
+                  ? tl`いいねを取り消す`
+                  : tl`いいね`
                 : isOwnProposal
-                  ? t(
-                      "自分の提案にはいいねできません",
-                      "You cannot like your own proposal",
-                    )
-                  : t("ログインするといいねできます", "Sign in to like")
+                  ? tl`自分の提案にはいいねできません`
+                  : tl({
+                      message: `ログインするといいねできます`,
+                      context: "Sign in to like",
+                    })
             }
             className={cn(
               "inline-flex h-8 shrink-0 items-center gap-1 rounded-full border px-3 font-semibold text-sm transition active:scale-95",
@@ -227,9 +226,7 @@ export function ThemeProposalCard(props: Props) {
                 !isExpanded && "line-clamp-2",
               )}
             >
-              <span className="font-semibold">
-                {t("ぴくたーちゃん", "Pictor-chan")}:{" "}
-              </span>
+              <span className="font-semibold">{tl`ぴくたーちゃん`}: </span>
               {pictorMessage}
             </p>
             <ChevronDownIcon
@@ -245,7 +242,7 @@ export function ThemeProposalCard(props: Props) {
           <div className="space-y-1 rounded-xl border border-dashed p-3 text-muted-foreground text-xs">
             <p>
               <span className="font-medium text-foreground">
-                {t("整えたお題", "Normalized")}:
+                {tl`整えたお題`}:
               </span>{" "}
               {proposal.title}
               {proposal.enTitle.length > 0 && ` / ${proposal.enTitle}`}
@@ -257,10 +254,10 @@ export function ThemeProposalCard(props: Props) {
               </p>
             )}
             <p>
-              {t("送信", "Submitted")}:{" "}
+              {tl({ message: `送信`, context: "Submitted" })}:{" "}
               {format(new Date(proposal.createdAt * 1000), "yyyy/MM/dd HH:mm")}
               {proposal.decidedAt &&
-                ` ・ ${t("判定", "Decided")}: ${format(new Date(proposal.decidedAt * 1000), "yyyy/MM/dd HH:mm")}`}
+                ` ・ ${tl`判定`}: ${format(new Date(proposal.decidedAt * 1000), "yyyy/MM/dd HH:mm")}`}
             </p>
           </div>
         )}
@@ -276,9 +273,7 @@ export function ThemeProposalCard(props: Props) {
                 variant="outline"
                 className="rounded-full"
               >
-                <Link to={adoptedPath}>
-                  {t("お題ページを見る", "Open the theme")}
-                </Link>
+                <Link to={adoptedPath}>{tl`お題ページを見る`}</Link>
               </Button>
             )}
             {canEditThemeProposalNote(proposal, props.viewerUserId) && (
@@ -296,23 +291,20 @@ export function ThemeProposalCard(props: Props) {
                     size="sm"
                     className="rounded-full text-destructive hover:text-destructive"
                   >
-                    {t("取り消す", "Withdraw")}
+                    {tl`取り消す`}
                   </Button>
                 </AlertDialogTrigger>
                 <AlertDialogContent>
                   <AlertDialogHeader>
                     <AlertDialogTitle>
-                      {t("提案を取り消しますか？", "Withdraw this proposal?")}
+                      {tl`提案を取り消しますか？`}
                     </AlertDialogTitle>
                     <AlertDialogDescription>
-                      {t(
-                        `「${proposal.inputTheme}」の提案を取り消します。`,
-                        `This withdraws "${proposal.inputTheme}".`,
-                      )}
+                      {tl`「${proposal.inputTheme}」の提案を取り消します。`}
                     </AlertDialogDescription>
                   </AlertDialogHeader>
                   <AlertDialogFooter>
-                    <AlertDialogCancel>{t("戻る", "Back")}</AlertDialogCancel>
+                    <AlertDialogCancel>{tl`戻る`}</AlertDialogCancel>
                     <AlertDialogAction
                       disabled={props.isCanceling}
                       onClick={async () => {
@@ -320,9 +312,7 @@ export function ThemeProposalCard(props: Props) {
                         setIsCancelOpen(false)
                       }}
                     >
-                      {props.isCanceling
-                        ? t("処理中", "Working")
-                        : t("取り消す", "Withdraw")}
+                      {props.isCanceling ? tl`処理中` : tl`取り消す`}
                     </AlertDialogAction>
                   </AlertDialogFooter>
                 </AlertDialogContent>

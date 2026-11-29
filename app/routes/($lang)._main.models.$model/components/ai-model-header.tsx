@@ -1,3 +1,4 @@
+import { useLingui } from "@lingui/react/macro"
 import { useState } from "react"
 import { BookOpenTextIcon, ImagesIcon, WandSparklesIcon } from "lucide-react"
 import { Link } from "~/lib/app/locale-router"
@@ -11,7 +12,6 @@ import {
   BreadcrumbPage,
   BreadcrumbSeparator,
 } from "~/components/ui/breadcrumb"
-import { useTranslation } from "~/hooks/use-translation"
 import type { IntrospectionEnum } from "~/lib/introspection-enum"
 
 /** 画像生成で使えるモデルの情報（モデルの説明や種類） */
@@ -39,7 +39,7 @@ type Props = {
  * モデルの作品一覧の見出し（パンくず・モデルの情報・生成ボタン）
  */
 export function AiModelHeader(props: Props) {
-  const t = useTranslation()
+  const { t } = useLingui()
 
   const [isExplanationOpen, setIsExplanationOpen] = useState(false)
 
@@ -54,13 +54,13 @@ export function AiModelHeader(props: Props) {
         <BreadcrumbList>
           <BreadcrumbItem>
             <BreadcrumbLink asChild>
-              <Link to="/">{t("ホーム", "Home")}</Link>
+              <Link to="/">{t`ホーム`}</Link>
             </BreadcrumbLink>
           </BreadcrumbItem>
           <BreadcrumbSeparator />
           <BreadcrumbItem>
             <BreadcrumbLink asChild>
-              <Link to="/models">{t("モデル一覧", "Models")}</Link>
+              <Link to="/models">{t`モデル一覧`}</Link>
             </BreadcrumbLink>
           </BreadcrumbItem>
           <BreadcrumbSeparator />
@@ -77,7 +77,7 @@ export function AiModelHeader(props: Props) {
           {thumbnailImageURL && (
             <img
               src={thumbnailImageURL}
-              alt={t(`${props.name}のサムネイル`, `${props.name} thumbnail`)}
+              alt={t`${props.name}のサムネイル`}
               width={96}
               height={96}
               decoding="async"
@@ -92,10 +92,10 @@ export function AiModelHeader(props: Props) {
               {props.generation && (
                 <Badge variant="outline">
                   {props.generation.style === "REAL"
-                    ? t("リアル", "Real")
+                    ? t`リアル`
                     : props.generation.style === "SEMI_REAL"
-                      ? t("セミリアル", "Semi-real")
-                      : t("イラスト", "Illustration")}
+                      ? t`セミリアル`
+                      : t`イラスト`}
                 </Badge>
               )}
               {props.isSensitive && <Badge variant="destructive">R18</Badge>}
@@ -103,15 +103,12 @@ export function AiModelHeader(props: Props) {
             <h1 className="break-all font-bold text-xl leading-tight md:text-2xl">
               {props.name}
               <span className="ml-2 font-medium text-base text-muted-foreground md:text-lg">
-                {t("の作品一覧", "works")}
+                {t`の作品一覧`}
               </span>
             </h1>
             <p className="flex items-center gap-1 text-muted-foreground text-sm">
               <ImagesIcon className="size-4" />
-              {t(
-                `${props.worksCount.toLocaleString()}件の作品`,
-                `${props.worksCount.toLocaleString()} works`,
-              )}
+              {t`${props.worksCount.toLocaleString()}件の作品`}
             </p>
             {explanation.length > 0 && (
               <div className="text-sm leading-relaxed">
@@ -125,8 +122,8 @@ export function AiModelHeader(props: Props) {
                     onClick={() => setIsExplanationOpen((value) => !value)}
                   >
                     {isExplanationOpen
-                      ? t("閉じる", "Show less")
-                      : t("続きを読む", "Read more")}
+                      ? t({ message: `閉じる`, context: "Show less" })
+                      : t`続きを読む`}
                   </button>
                 )}
               </div>
@@ -139,7 +136,7 @@ export function AiModelHeader(props: Props) {
               <Button asChild className="flex-1 rounded-full px-3 md:flex-none">
                 <Link to={`/generation?model=${props.generation.id}`}>
                   <WandSparklesIcon className="mr-1.5 size-4" />
-                  {t("このモデルで生成", "Generate with this model")}
+                  {t`このモデルで生成`}
                 </Link>
               </Button>
             )}
@@ -151,7 +148,7 @@ export function AiModelHeader(props: Props) {
               >
                 <Link to={props.promptHubPath}>
                   <BookOpenTextIcon className="mr-1.5 size-4" />
-                  {t("よく使われる呪文", "Popular prompts")}
+                  {t`よく使われる呪文`}
                 </Link>
               </Button>
             )}

@@ -1,3 +1,4 @@
+import { useLingui } from "@lingui/react/macro"
 import { useQuery } from "@apollo/client/index"
 import { graphql } from "gql.tada"
 import { ArrowDown, ArrowUp } from "lucide-react"
@@ -12,7 +13,6 @@ import {
   ResponsivePhotoWorksAlbum,
 } from "~/components/responsive-photo-works-album"
 import { AuthContext } from "~/contexts/auth-context"
-import { useTranslation } from "~/hooks/use-translation"
 import { useNavigate } from "~/lib/app/locale-router"
 import type { IntrospectionEnum } from "~/lib/introspection-enum"
 import { cn } from "~/lib/utils"
@@ -72,7 +72,7 @@ type Props = {
  */
 export function EventWorkList(props: Props) {
   const navigate = useNavigate()
-  const t = useTranslation()
+  const { t } = useLingui()
 
   const authContext = useContext(AuthContext)
 
@@ -110,11 +110,17 @@ export function EventWorkList(props: Props) {
     orderBy: IntrospectionEnum<"WorkOrderBy">
     label: string
   }[] = props.chipSortTypes ?? [
-    { orderBy: "DATE_CREATED", label: t("新着", "Newest") },
-    { orderBy: "LIKES_COUNT", label: t("いいね", "Likes") },
-    { orderBy: "BOOKMARKS_COUNT", label: t("ブックマーク", "Bookmarks") },
-    { orderBy: "VIEWS_COUNT", label: t("閲覧数", "Views") },
-    { orderBy: "COMMENTS_COUNT", label: t("コメント", "Comments") },
+    {
+      orderBy: "DATE_CREATED",
+      label: t({ message: `新着`, context: "Newest" }),
+    },
+    {
+      orderBy: "LIKES_COUNT",
+      label: t({ message: `いいね`, context: "Likes" }),
+    },
+    { orderBy: "BOOKMARKS_COUNT", label: t`ブックマーク` },
+    { orderBy: "VIEWS_COUNT", label: t`閲覧数` },
+    { orderBy: "COMMENTS_COUNT", label: t`コメント` },
   ]
 
   return (
@@ -141,15 +147,9 @@ export function EventWorkList(props: Props) {
                   {item.label}
                   {isActive &&
                     (props.sort === "ASC" ? (
-                      <ArrowUp
-                        className="size-3.5"
-                        aria-label={t("昇順", "Ascending")}
-                      />
+                      <ArrowUp className="size-3.5" aria-label={t`昇順`} />
                     ) : (
-                      <ArrowDown
-                        className="size-3.5"
-                        aria-label={t("降順", "Descending")}
-                      />
+                      <ArrowDown className="size-3.5" aria-label={t`降順`} />
                     ))}
                 </button>
               )
@@ -162,10 +162,10 @@ export function EventWorkList(props: Props) {
         <div className="flex flex-col gap-3 rounded-2xl border border-border/70 bg-background/70 p-4 shadow-sm md:flex-row md:items-center md:justify-between">
           <div>
             <div className="font-medium text-foreground/75 text-xs uppercase tracking-wide">
-              {t("並び替え", "Sort")}
+              {t`並び替え`}
             </div>
             <div className="mt-1 text-foreground text-sm">
-              {t("見たい順に作品を切り替え", "Change how entries are ordered")}
+              {t`見たい順に作品を切り替え`}
             </div>
           </div>
           <div className="w-full md:w-40">

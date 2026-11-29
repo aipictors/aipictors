@@ -1,3 +1,4 @@
+import { useLingui } from "@lingui/react/macro"
 import { gql, useMutation } from "@apollo/client/index"
 import { useSearchParams } from "@remix-run/react"
 import { getAuth, signInWithCustomToken } from "firebase/auth"
@@ -40,6 +41,7 @@ export function LoginForm() {
   const navigate = useNavigate()
 
   const t = useTranslation()
+  const { t: tl } = useLingui()
 
   // ログイン後の行き先を、ログインする前に覚えておく（LINE は別のサイトを経由して戻ってくる）
   useEffect(() => {
@@ -104,9 +106,7 @@ export function LoginForm() {
         const loginResult = result.data?.loginWithEmailToken ?? null
 
         if (loginResult === null) {
-          setEmailTokenError(
-            t("メール認証に失敗しました。", "Email authentication failed."),
-          )
+          setEmailTokenError(tl`メール認証に失敗しました。`)
           return
         }
 
@@ -118,17 +118,11 @@ export function LoginForm() {
         // 既存のアカウントは、上のログイン後の処理で次へ進む
       })
       .catch((error) => {
-        console.error(
-          t(
-            "メール認証によるログインに失敗しました:",
-            "Login with email token failed:",
-          ),
-          error,
-        )
+        console.error(tl`メール認証によるログインに失敗しました:`, error)
         setEmailTokenError(
           error instanceof Error
             ? error.message
-            : t("メール認証に失敗しました。", "Email authentication failed."),
+            : tl`メール認証に失敗しました。`,
         )
       })
   }, [emailToken, loginWithEmailTokenMutation, navigate, t])
@@ -149,18 +143,9 @@ export function LoginForm() {
         // 既存のアカウントは、上のログイン後の処理で次へ進む
       })
       .catch((error) => {
-        console.error(
-          t(
-            "カスタムトークンによるログインに失敗しました:",
-            "Login with custom token failed:",
-          ),
-          error,
-        )
+        console.error(tl`カスタムトークンによるログインに失敗しました:`, error)
         setCustomTokenError(
-          t(
-            "ログインの途中で失敗しました。もう一度お試しください。",
-            "Sign-in failed. Please try again.",
-          ),
+          tl`ログインの途中で失敗しました。もう一度お試しください。`,
         )
       })
   }, [isNew, navigate, t, token])
@@ -169,16 +154,11 @@ export function LoginForm() {
     return (
       <div className="flex flex-col space-y-4">
         <div className="text-center font-bold text-sm">
-          <p>{t("ログインが完了いたしました！", "Login completed!")}</p>
-          <p>
-            {t(
-              "Aipictorsを引き続き楽しんでください！🎊",
-              "Enjoy Aipictors! 🎊",
-            )}
-          </p>
+          <p>{tl`ログインが完了いたしました！`}</p>
+          <p>{tl`Aipictorsを引き続き楽しんでください！🎊`}</p>
         </div>
         <Button onClick={onClickHome} className="m-auto block">
-          {t("ホームへ", "Go to Home")}
+          {tl`ホームへ`}
         </Button>
       </div>
     )
@@ -196,7 +176,7 @@ export function LoginForm() {
         className="flex flex-col items-center gap-3 py-10 text-muted-foreground text-sm"
       >
         <Loader2Icon className="size-6 animate-spin" />
-        {t("ログインしています…", "Logging you in…")}
+        {tl`ログインしています…`}
       </div>
     )
   }
@@ -208,10 +188,7 @@ export function LoginForm() {
       )}
       {ref && ref === "verification_error" && (
         <div className="mt-4 text-red-500 text-sm">
-          {t(
-            "認証に失敗いたしました、時間をおいて再度お試しください。",
-            "Verification failed, please try again later.",
-          )}
+          {tl`認証に失敗いたしました、時間をおいて再度お試しください。`}
         </div>
       )}
       {emailTokenError && (

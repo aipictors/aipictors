@@ -1,3 +1,4 @@
+import { useLingui } from "@lingui/react/macro"
 import { useLocation, useSearchParams } from "@remix-run/react"
 import { useContext, useEffect, useRef, useState } from "react"
 import { toast } from "sonner"
@@ -125,6 +126,7 @@ const toCoinTab = (value: string | null): CoinTab => {
 
 export function PointsSettingsForm() {
   const t = useTranslation()
+  const { t: tl } = useLingui()
   const isHideCoinSupport = useHideCoinSupport()
   const [isPremiumCoinConfirmEnabled, setIsPremiumCoinConfirmEnabled] =
     useLocalStorage(PREMIUM_COIN_CONFIRM_STORAGE_KEY, true, {
@@ -165,7 +167,7 @@ export function PointsSettingsForm() {
     try {
       return await getViewerRequestHeaders({ includeJsonContentType: true })
     } catch {
-      throw new Error(t("ログインが必要です", "Login required"))
+      throw new Error(tl`ログインが必要です`)
     }
   }
 
@@ -255,12 +257,7 @@ export function PointsSettingsForm() {
         return
       }
       handledPremiumCheckoutSessionRef.current = "premium-cancel"
-      toast.message(
-        t(
-          "プレミアムコインの購入をキャンセルしました",
-          "Premium coin purchase was canceled",
-        ),
-      )
+      toast.message(tl`プレミアムコインの購入をキャンセルしました`)
       void navigate(location.pathname, { replace: true })
       return
     }
@@ -280,10 +277,7 @@ export function PointsSettingsForm() {
     if (!authContext.isLoggedIn) {
       setIsConfirmingPremiumPurchase(false)
       setPremiumPurchaseError(
-        t(
-          "ログイン状態の確認中に購入完了処理を開始できませんでした。再読み込み後にもう一度ご確認ください。",
-          "Could not start purchase confirmation because login state was not ready. Please reload and check again.",
-        ),
+        tl`ログイン状態の確認中に購入完了処理を開始できませんでした。再読み込み後にもう一度ご確認ください。`,
       )
       return
     }
@@ -292,10 +286,7 @@ export function PointsSettingsForm() {
       handledPremiumCheckoutSessionRef.current = checkoutSessionId
       setConfirmedPremiumCoins(null)
       setPremiumPurchaseError(
-        t(
-          "購入情報が不正です。もう一度購入画面からお試しください。",
-          "Invalid checkout session. Please retry from the purchase dialog.",
-        ),
+        tl`購入情報が不正です。もう一度購入画面からお試しください。`,
       )
       void navigate(location.pathname, { replace: true })
       return
@@ -305,10 +296,7 @@ export function PointsSettingsForm() {
       handledPremiumCheckoutSessionRef.current = "missing-session"
       setConfirmedPremiumCoins(null)
       setPremiumPurchaseError(
-        t(
-          "購入情報の確認に必要なセッションIDが見つかりませんでした",
-          "Missing checkout session ID for premium coin confirmation",
-        ),
+        tl`購入情報の確認に必要なセッションIDが見つかりませんでした`,
       )
       return
     }
@@ -345,23 +333,14 @@ export function PointsSettingsForm() {
           throw new Error(
             json.error ??
               (json.data?.paymentStatus === "paid"
-                ? t(
-                    "購入内容の反映に失敗しました。履歴を更新しても反映されない場合はお問い合わせください",
-                    "Failed to reflect the purchase. If it still does not appear after refreshing history, please contact support.",
-                  )
-                : t(
-                    "購入完了を確認できませんでした",
-                    "Could not confirm the completed purchase",
-                  )),
+                ? tl`購入内容の反映に失敗しました。履歴を更新しても反映されない場合はお問い合わせください`
+                : tl`購入完了を確認できませんでした`),
           )
         }
 
         if (!json.data?.reflected && paymentStatus === "rate_limited") {
           toast.message(
-            t(
-              "決済は完了しています。現在反映処理が混み合っているため、しばらくしてから残高をご確認ください。",
-              "Your payment is complete. Reflection is temporarily delayed due to high load. Please check your balance again shortly.",
-            ),
+            tl`決済は完了しています。現在反映処理が混み合っているため、しばらくしてから残高をご確認ください。`,
           )
           setIsPremiumPurchaseDialogOpen(false)
           await navigate(location.pathname, { replace: true })
@@ -371,10 +350,7 @@ export function PointsSettingsForm() {
         // コンビニ払いなど後から支払う方法では、決済画面から戻った時点ではまだ払われていない
         if (!json.data?.reflected && paymentStatus === "unpaid") {
           toast.message(
-            t(
-              "コンビニでのお支払いを待っています。お支払い番号は決済画面とメールでお知らせしています。お支払いが確認されると、コインが付きます。",
-              "Waiting for your convenience store payment. Use the payment number shown at checkout and sent by email. Coins are added once payment is confirmed.",
-            ),
+            tl`コンビニでのお支払いを待っています。お支払い番号は決済画面とメールでお知らせしています。お支払いが確認されると、コインが付きます。`,
           )
           setIsPremiumPurchaseDialogOpen(false)
           await navigate(location.pathname, { replace: true })
@@ -383,10 +359,7 @@ export function PointsSettingsForm() {
 
         if (!json.data?.reflected && paymentStatus === "pending") {
           toast.message(
-            t(
-              "決済確認中です。しばらくしてから残高をご確認ください。",
-              "Payment confirmation is in progress. Please check your balance again shortly.",
-            ),
+            tl`決済確認中です。しばらくしてから残高をご確認ください。`,
           )
           setIsPremiumPurchaseDialogOpen(false)
           await navigate(location.pathname, { replace: true })
@@ -399,9 +372,7 @@ export function PointsSettingsForm() {
       } catch (error) {
         setConfirmedPremiumCoins(null)
         setPremiumPurchaseError(
-          error instanceof Error
-            ? error.message
-            : t("エラーが発生しました", "An error occurred"),
+          error instanceof Error ? error.message : tl`エラーが発生しました`,
         )
       } finally {
         setIsConfirmingPremiumPurchase(false)
@@ -427,26 +398,15 @@ export function PointsSettingsForm() {
       >
         <DialogContent>
           <DialogHeader>
-            <DialogTitle>
-              {t("プレミアムコイン購入完了", "Premium coin purchase complete")}
-            </DialogTitle>
+            <DialogTitle>{tl`プレミアムコイン購入完了`}</DialogTitle>
             <DialogDescription>
               {isConfirmingPremiumPurchase
-                ? t(
-                    "購入内容を反映しています。残高と履歴を更新中です。",
-                    "Applying your purchase. Updating balance and history.",
-                  )
+                ? tl`購入内容を反映しています。残高と履歴を更新中です。`
                 : premiumPurchaseError
                   ? premiumPurchaseError
                   : confirmedPremiumCoins !== null
-                    ? t(
-                        `${formatCoinAmount(confirmedPremiumCoins)}枚のプレミアムコインを反映しました。残高と履歴を更新済みです。`,
-                        `${formatCoinAmount(confirmedPremiumCoins)} premium coins were added. Your balance and history have been refreshed.`,
-                      )
-                    : t(
-                        "購入完了を確認しました。",
-                        "Your purchase has been confirmed.",
-                      )}
+                    ? tl`${formatCoinAmount(confirmedPremiumCoins)}枚のプレミアムコインを反映しました。残高と履歴を更新済みです。`
+                    : tl`購入完了を確認しました。`}
             </DialogDescription>
           </DialogHeader>
           <DialogFooter>
@@ -455,14 +415,14 @@ export function PointsSettingsForm() {
                 variant="outline"
                 onClick={() => window.location.reload()}
               >
-                {t("再読み込み", "Reload")}
+                {tl({ message: `再読み込み`, context: "Reload" })}
               </Button>
             ) : null}
             <Button
               onClick={() => setIsPremiumPurchaseDialogOpen(false)}
               disabled={isConfirmingPremiumPurchase}
             >
-              {t("閉じる", "Close")}
+              {tl`閉じる`}
             </Button>
           </DialogFooter>
         </DialogContent>
@@ -487,18 +447,18 @@ export function PointsSettingsForm() {
           )}
         >
           <TabsTrigger value="history" className="h-9 px-1">
-            {t("履歴", "History")}
+            {tl`履歴`}
           </TabsTrigger>
           <TabsTrigger value="expiry" className="h-9 px-1">
-            {t("有効期限", "Expiry")}
+            {tl`有効期限`}
           </TabsTrigger>
           {!isHideCoinSupport && (
             <TabsTrigger value="support" className="h-9 px-1">
-              {t("推し", "Support")}
+              {tl`推し`}
             </TabsTrigger>
           )}
           <TabsTrigger value="exchange" className="h-9 px-1">
-            {t("報酬", "Rewards")}
+            {tl({ message: `報酬`, context: "Rewards" })}
           </TabsTrigger>
         </TabsList>
 
@@ -549,19 +509,16 @@ export function PointsSettingsForm() {
 
       <div className="flex flex-wrap gap-x-4 gap-y-1 border-t pt-4 text-muted-foreground text-xs">
         <Link className="hover:underline" to="/help?tab=coins">
-          {t("コインのガイド", "Coin guide")}
+          {tl`コインのガイド`}
         </Link>
         <Link className="hover:underline" to="/premium-coins/policy">
-          {t("プレミアムコイン規約・ポリシー", "Premium Coin Policy")}
+          {tl`プレミアムコイン規約・ポリシー`}
         </Link>
         <Link
           className="hover:underline"
           to="/specified-commercial-transaction-act"
         >
-          {t(
-            "特定商取引法に基づく表記",
-            "Specified Commercial Transaction Act",
-          )}
+          {tl`特定商取引法に基づく表記`}
         </Link>
       </div>
     </div>

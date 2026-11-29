@@ -1,3 +1,4 @@
+import { useLingui } from "@lingui/react/macro"
 import { toResizedImageUrl } from "~/utils/resized-image-url"
 import { type TranslationFn, useTranslation } from "~/hooks/use-translation"
 import { Link } from "~/lib/app/locale-router"
@@ -78,7 +79,8 @@ function createStandardCardData(
     id: item.work.id,
     href: `/posts/${item.work.id}`,
     title: t.workTitle(item.work.title, item.work.enTitle),
-    imageUrl: item.work.largeThumbnailImageURL ?? item.work.smallThumbnailImageURL,
+    imageUrl:
+      item.work.largeThumbnailImageURL ?? item.work.smallThumbnailImageURL,
     userName: item.work.user?.name ?? t("不明なユーザー", "Unknown user"),
     userIconUrl: withIconUrlFallback(item.work.user?.iconUrl ?? null),
     likesCount: item.snapshotLikedCount ?? item.work.likesCount,
@@ -107,7 +109,8 @@ function createAiCardData(
     id: item.work.id,
     href: `/posts/${item.work.id}`,
     title: t.workTitle(item.work.title, item.work.enTitle),
-    imageUrl: item.work.largeThumbnailImageURL ?? item.work.smallThumbnailImageURL,
+    imageUrl:
+      item.work.largeThumbnailImageURL ?? item.work.smallThumbnailImageURL,
     userName: item.work.user?.name ?? t("不明なユーザー", "Unknown user"),
     userIconUrl: withIconUrlFallback(item.work.user?.iconUrl ?? null),
     likesCount: item.work.likesCount,
@@ -127,7 +130,7 @@ function FeaturedRankingBlock(props: {
   accentClassName: string
   icon: React.ComponentType<{ className?: string }>
 }) {
-  const t = useTranslation()
+  const { t } = useLingui()
   const primaryItem = props.items[0]
   const secondaryItems = props.items.slice(1, 5)
   const Icon = props.icon
@@ -170,7 +173,9 @@ function FeaturedRankingBlock(props: {
             )}
             <div className="absolute top-2 left-2 inline-flex max-w-[calc(100%-16px)] items-center gap-1 rounded-full bg-black/75 px-2 py-1 font-semibold text-[10px] text-white shadow-lg backdrop-blur-sm sm:top-2.5 sm:left-2.5 sm:gap-1.5 sm:px-2.5 sm:text-[11px]">
               <CrownIcon className="h-3 w-3 text-amber-300" />
-              <span className="sm:hidden">{t("1位", "#1")}</span>
+              <span className="sm:hidden">
+                {t({ message: `1位`, context: "#1" })}
+              </span>
               <span className="hidden sm:inline">{primaryItem.rankLabel}</span>
             </div>
           </div>
@@ -212,16 +217,22 @@ function FeaturedRankingBlock(props: {
 
             <div className="flex max-w-full flex-wrap items-center gap-1.5 text-[11px] sm:text-xs">
               <div className="inline-flex items-center gap-1 rounded-full bg-background/80 px-2 py-1 shadow-sm text-muted-foreground sm:px-2.5">
-                  <HeartIcon className="h-3.5 w-3.5" />
-                  <span className="font-semibold text-foreground">{primaryItem.likesCount.toLocaleString()}</span>
+                <HeartIcon className="h-3.5 w-3.5" />
+                <span className="font-semibold text-foreground">
+                  {primaryItem.likesCount.toLocaleString()}
+                </span>
               </div>
               <div className="hidden items-center gap-1 rounded-full bg-background/80 px-2.5 py-1 shadow-sm text-muted-foreground sm:inline-flex">
-                  <MessageCircleIcon className="h-3.5 w-3.5" />
-                  <span className="font-semibold text-foreground">{primaryItem.commentsCount.toLocaleString()}</span>
+                <MessageCircleIcon className="h-3.5 w-3.5" />
+                <span className="font-semibold text-foreground">
+                  {primaryItem.commentsCount.toLocaleString()}
+                </span>
               </div>
               <div className="hidden items-center gap-1 rounded-full bg-background/80 px-2.5 py-1 shadow-sm text-muted-foreground sm:inline-flex">
-                  <EyeIcon className="h-3.5 w-3.5" />
-                  <span className="font-semibold text-foreground">{primaryItem.viewsCount.toLocaleString()}</span>
+                <EyeIcon className="h-3.5 w-3.5" />
+                <span className="font-semibold text-foreground">
+                  {primaryItem.viewsCount.toLocaleString()}
+                </span>
               </div>
             </div>
           </div>
@@ -230,52 +241,50 @@ function FeaturedRankingBlock(props: {
 
       {secondaryItems.length > 0 && (
         <div className="hidden space-y-2 sm:block">
-          <p className="font-medium text-foreground text-sm">
-            {t("上位作品", "Top works")}
-          </p>
+          <p className="font-medium text-foreground text-sm">{t`上位作品`}</p>
           <div className="grid grid-cols-[repeat(auto-fit,minmax(200px,1fr))] gap-3">
-              {secondaryItems.map((item) => (
-                <Link
-                  key={item.id}
-                  to={item.href}
-                  className="group flex min-w-0 gap-3 rounded-[20px] border border-border/40 bg-background/90 p-3 shadow-sm transition-all duration-300 hover:-translate-y-0.5 hover:shadow-md"
-                >
-                  <div className="relative h-20 w-20 shrink-0 overflow-hidden rounded-2xl bg-muted/30">
-                    {item.imageUrl ? (
-                      <img
-                        src={toResizedImageUrl(item.imageUrl, 240)}
-                        alt={item.title}
-                        className="h-full w-full object-cover transition-transform duration-300 group-hover:scale-105"
-                        loading="lazy"
-                      />
-                    ) : (
-                      <div className="h-full w-full bg-muted" />
-                    )}
-                    <div className="absolute top-2 left-2 rounded-full bg-black/75 px-2 py-0.5 font-semibold text-[10px] text-white">
-                      #{item.rank}
-                    </div>
+            {secondaryItems.map((item) => (
+              <Link
+                key={item.id}
+                to={item.href}
+                className="group flex min-w-0 gap-3 rounded-[20px] border border-border/40 bg-background/90 p-3 shadow-sm transition-all duration-300 hover:-translate-y-0.5 hover:shadow-md"
+              >
+                <div className="relative h-20 w-20 shrink-0 overflow-hidden rounded-2xl bg-muted/30">
+                  {item.imageUrl ? (
+                    <img
+                      src={toResizedImageUrl(item.imageUrl, 240)}
+                      alt={item.title}
+                      className="h-full w-full object-cover transition-transform duration-300 group-hover:scale-105"
+                      loading="lazy"
+                    />
+                  ) : (
+                    <div className="h-full w-full bg-muted" />
+                  )}
+                  <div className="absolute top-2 left-2 rounded-full bg-black/75 px-2 py-0.5 font-semibold text-[10px] text-white">
+                    #{item.rank}
                   </div>
+                </div>
 
-                  <div className="min-w-0 space-y-2">
-                    <p className="line-clamp-2 font-semibold text-foreground text-sm leading-5">
-                      {item.title}
-                    </p>
-                    <p className="truncate text-muted-foreground text-xs">
-                      {item.userName}
-                    </p>
-                    <div className="flex items-center gap-2 text-[11px] text-muted-foreground">
-                      <span className="inline-flex items-center gap-1">
-                        <HeartIcon className="h-3 w-3" />
-                        {item.likesCount.toLocaleString()}
-                      </span>
-                      <span className="inline-flex items-center gap-1">
-                        <EyeIcon className="h-3 w-3" />
-                        {item.viewsCount.toLocaleString()}
-                      </span>
-                    </div>
+                <div className="min-w-0 space-y-2">
+                  <p className="line-clamp-2 font-semibold text-foreground text-sm leading-5">
+                    {item.title}
+                  </p>
+                  <p className="truncate text-muted-foreground text-xs">
+                    {item.userName}
+                  </p>
+                  <div className="flex items-center gap-2 text-[11px] text-muted-foreground">
+                    <span className="inline-flex items-center gap-1">
+                      <HeartIcon className="h-3 w-3" />
+                      {item.likesCount.toLocaleString()}
+                    </span>
+                    <span className="inline-flex items-center gap-1">
+                      <EyeIcon className="h-3 w-3" />
+                      {item.viewsCount.toLocaleString()}
+                    </span>
                   </div>
-                </Link>
-              ))}
+                </div>
+              </Link>
+            ))}
           </div>
         </div>
       )}
@@ -285,7 +294,8 @@ function FeaturedRankingBlock(props: {
 
 export function FeaturedRankingsShowcase(props: Props) {
   const t = useTranslation()
-  const standardSectionTitle = props.standardSectionTitle ?? t("通常ランキング", "Rankings")
+  const { t: tl } = useLingui()
+  const standardSectionTitle = props.standardSectionTitle ?? tl`通常ランキング`
   const standardRankLabelPrefix =
     props.standardRankLabelPrefix ?? standardSectionTitle
 
@@ -312,11 +322,11 @@ export function FeaturedRankingsShowcase(props: Props) {
           <div className="space-y-1.5">
             <div className="inline-flex items-center gap-2 rounded-full bg-orange-100 px-3 py-1.5 font-semibold text-orange-700 text-xs dark:bg-orange-950/60 dark:text-orange-200">
               <SparklesIcon className="h-3.5 w-3.5" />
-              <span>{t("本日の注目ランキング", "Today's featured rankings")}</span>
+              <span>{tl`本日の注目ランキング`}</span>
             </div>
             <div>
               <h1 className="font-bold text-foreground text-xl sm:text-2xl">
-                {t("いま見てほしい上位作品", "Top works to see right now")}
+                {tl`いま見てほしい上位作品`}
               </h1>
             </div>
           </div>
@@ -330,7 +340,7 @@ export function FeaturedRankingsShowcase(props: Props) {
             icon={CrownIcon}
           />
           <FeaturedRankingBlock
-            title={t("AIランキング", "AI ranking")}
+            title={tl`AIランキング`}
             items={aiItems}
             accentClassName="from-amber-500 via-orange-500 to-rose-500 text-white dark:from-amber-300 dark:via-orange-300 dark:to-rose-300 dark:text-amber-950"
             icon={SparklesIcon}

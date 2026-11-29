@@ -1,3 +1,4 @@
+import { useLingui } from "@lingui/react/macro"
 import type {
   HeadersFunction,
   LoaderFunctionArgs,
@@ -39,6 +40,7 @@ export const headers: HeadersFunction = () => ({
 
 export default function SettingColor() {
   const t = useTranslation()
+  const { t: tl } = useLingui()
   const [activeTab, setActiveTab] = useState<string>("sampleTab1")
   const [activePage, setActivePage] = useState<number>(1)
   const { theme, setTheme } = useTheme()
@@ -122,7 +124,7 @@ export default function SettingColor() {
   return (
     <div className="flex flex-col space-y-2">
       <div className="block md:hidden">
-        <SettingsHeader title={t("カラーテーマ", "Color Theme")} />
+        <SettingsHeader title={tl`カラーテーマ`} />
       </div>
       <label
         htmlFor="list-like-count"
@@ -130,13 +132,10 @@ export default function SettingColor() {
       >
         <span className="space-y-1">
           <span className="block font-medium text-sm">
-            {t("作品一覧にいいね数を表示する", "Show like counts in lists")}
+            {tl`作品一覧にいいね数を表示する`}
           </span>
           <span className="block text-muted-foreground text-xs">
-            {t(
-              "オフにすると、新着・お題・検索などの一覧でいいね数を隠します。作品を開いたときやランキングでは表示されます。この端末だけの設定です。",
-              "When off, like counts are hidden in lists such as new works, themes, and search. They still appear when you open a work and in rankings. This setting applies to this device only.",
-            )}
+            {tl`オフにすると、新着・お題・検索などの一覧でいいね数を隠します。作品を開いたときやランキングでは表示されます。この端末だけの設定です。`}
           </span>
         </span>
         <Switch
@@ -153,18 +152,12 @@ export default function SettingColor() {
         className="space-y-2"
       >
         <div className="space-y-2">
-          {themeRadio(
-            "system",
-            t("デバイスのモードを使用する", "Use device mode"),
-          )}
-          {themeRadio("light", t("ライトモード", "Light mode"))}
-          {themeRadio("dark", t("ダークモード", "Dark mode"))}
+          {themeRadio("system", tl`デバイスのモードを使用する`)}
+          {themeRadio("light", tl`ライトモード`)}
+          {themeRadio("dark", tl`ダークモード`)}
         </div>
         <p className="text-sm">
-          {t(
-            "ライトかダークを選択すると色も選べます。",
-            "You can select colors if you choose Light or Dark mode.",
-          )}
+          {tl`ライトかダークを選択すると色も選べます。`}
         </p>
         <Separator />
       </RadioGroup>
@@ -176,51 +169,37 @@ export default function SettingColor() {
           className="space-y-2"
         >
           <div className="grid grid-cols-2 gap-2 md:grid-cols-3">
-            {themeRadioColor("none", t("デフォルト", "Default"), "bg-gray-100")}
-            {themeRadioColor("gray", t("グレー", "Gray"), "bg-gray-500")}
-            {themeRadioColor("red", t("レッド", "Red"), "bg-red-500")}
-            {themeRadioColor("pink", t("ピンク", "Pink"), "bg-pink-500")}
-            {themeRadioColor(
-              "orange",
-              t("オレンジ", "Orange"),
-              "bg-orange-500",
-            )}
-            {themeRadioColor("green", t("グリーン", "Green"), "bg-green-500")}
-            {themeRadioColor("blue", t("ブルー", "Blue"), "bg-blue-500")}
-            {themeRadioColor(
-              "yellow",
-              t("イエロー", "Yellow"),
-              "bg-yellow-500",
-            )}
-            {themeRadioColor(
-              "violet",
-              t("バイオレット", "Violet"),
-              "bg-violet-500",
-            )}
+            {themeRadioColor("none", tl`デフォルト`, "bg-gray-100")}
+            {themeRadioColor("gray", tl`グレー`, "bg-gray-500")}
+            {themeRadioColor("red", tl`レッド`, "bg-red-500")}
+            {themeRadioColor("pink", tl`ピンク`, "bg-pink-500")}
+            {themeRadioColor("orange", tl`オレンジ`, "bg-orange-500")}
+            {themeRadioColor("green", tl`グリーン`, "bg-green-500")}
+            {themeRadioColor("blue", tl`ブルー`, "bg-blue-500")}
+            {themeRadioColor("yellow", tl`イエロー`, "bg-yellow-500")}
+            {themeRadioColor("violet", tl`バイオレット`, "bg-violet-500")}
           </div>
         </RadioGroup>
         <div className="mt-4 flex flex-wrap gap-2">
-          <Button variant="default">{t("ボタン", "Button")}</Button>
-          <Button variant="destructive">
-            {t("destructive", "Destructive")}
-          </Button>
-          <Button variant="outline">{t("outline", "Outline")}</Button>
-          <Button variant="secondary">{t("secondary", "Secondary")}</Button>
-          <Button variant="ghost">{t("ghost", "Ghost")}</Button>
-          <Button variant="link">{t("link", "Link")}</Button>
+          <Button variant="default">{tl`ボタン`}</Button>
+          <Button variant="destructive">{tl`destructive`}</Button>
+          <Button variant="outline">{tl`outline`}</Button>
+          <Button variant="secondary">{tl`secondary`}</Button>
+          <Button variant="ghost">{tl`ghost`}</Button>
+          <Button variant="link">{tl`link`}</Button>
         </div>
         <div className="mt-4 space-y-2">
           <Input
             className="mx-2 w-80"
             id="sampleText1"
-            placeholder={t("プレースホルダー", "Placeholder")}
+            placeholder={tl`プレースホルダー`}
             onChange={(_e) => {}}
           />
           <Input
             className="mx-2 w-80"
             id="sampleText2"
             placeholder=""
-            value={t("入力済み", "Filled")}
+            value={tl`入力済み`}
             onChange={(_e) => {}}
           />
         </div>
@@ -232,21 +211,21 @@ export default function SettingColor() {
                 onClick={() => handleTabClick("sampleTab1")}
                 className={activeTab === "sampleTab1" ? "active-tab" : ""}
               >
-                {t("タブ1", "Tab 1")}
+                {tl`タブ1`}
               </TabsTrigger>
               <TabsTrigger
                 value="sampleTab2"
                 onClick={() => handleTabClick("sampleTab2")}
                 className={activeTab === "sampleTab2" ? "active-tab" : ""}
               >
-                {t("タブ2", "Tab 2")}
+                {tl`タブ2`}
               </TabsTrigger>
               <TabsTrigger
                 value="sampleTab3"
                 onClick={() => handleTabClick("sampleTab3")}
                 className={activeTab === "sampleTab3" ? "active-tab" : ""}
               >
-                {t("タブ3", "Tab 3")}
+                {tl`タブ3`}
               </TabsTrigger>
             </TabsList>
           </div>

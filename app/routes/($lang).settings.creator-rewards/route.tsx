@@ -1,10 +1,10 @@
+import { useLingui } from "@lingui/react/macro"
 import type {
   HeadersFunction,
   LoaderFunctionArgs,
   MetaFunction,
 } from "@remix-run/cloudflare"
 import { config, META } from "~/config"
-import { useTranslation } from "~/hooks/use-translation"
 import { SettingsHeader } from "~/routes/($lang).settings/components/settings-header"
 import { CreatorRewardsPage } from "~/routes/($lang).settings.creator-rewards/components/creator-rewards-page"
 import { createMeta } from "~/utils/create-meta"
@@ -22,11 +22,11 @@ export const headers: HeadersFunction = () => ({
 })
 
 export default function SettingsCreatorRewardsPage() {
-  const t = useTranslation()
+  const { t } = useLingui()
   return (
     <div className="mx-auto w-full min-w-0 max-w-3xl space-y-4">
       <div className="block md:hidden">
-        <SettingsHeader title={t("収益の受け取り", "Rewards payout")} />
+        <SettingsHeader title={t`収益の受け取り`} />
       </div>
       <CreatorRewardsPage />
     </div>

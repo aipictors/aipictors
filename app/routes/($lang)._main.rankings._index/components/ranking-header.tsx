@@ -1,3 +1,4 @@
+import { useLingui } from "@lingui/react/macro"
 import { useLocation } from "@remix-run/react"
 import {
   CalendarIcon,
@@ -21,7 +22,6 @@ import {
 import { SensitiveToggle } from "~/components/sensitive/sensitive-toggle"
 import { Button } from "~/components/ui/button"
 import { useHideCoinSupport } from "~/hooks/use-hide-coin-support"
-import { useTranslation } from "~/hooks/use-translation"
 import { Link, useNavigate } from "~/lib/app/locale-router"
 import { cn } from "~/lib/utils"
 import {
@@ -50,7 +50,7 @@ type Props = {
 }
 
 export function RankingHeader(props: Props) {
-  const t = useTranslation()
+  const { t } = useLingui()
   // 推しを表示しない設定の人には「推し・貢献度」の切り替えを出さない
   const isHideCoinSupport = useHideCoinSupport()
 
@@ -394,12 +394,12 @@ export function RankingHeader(props: Props) {
   }
 
   const familyTitle = isAiRankingPage
-    ? t("AI評価ランキング", "AI rankings")
+    ? t`AI評価ランキング`
     : rankingFamily === "support"
-      ? t("推し・貢献度ランキング", "Support rankings")
+      ? t({ message: `推し・貢献度ランキング`, context: "Support rankings" })
       : props.rankingType === "users"
-        ? t("ユーザーランキング", "User rankings")
-        : t("ランキング", "Rankings")
+        ? t`ユーザーランキング`
+        : t`ランキング`
 
   const periodLabel =
     viewType === "デイリー" && day
@@ -426,7 +426,7 @@ export function RankingHeader(props: Props) {
             <span className="block truncate font-bold text-muted-foreground text-xs md:text-sm">
               {periodLabel}
               {props.day !== null && props.rankingType === "users"
-                ? ` ・ ${t("最高いいね数で順位付け", "Ranked by most likes")}`
+                ? ` ・ ${t`最高いいね数で順位付け`}`
                 : ""}
             </span>
           </Heading>
@@ -434,7 +434,11 @@ export function RankingHeader(props: Props) {
         <SensitiveToggle
           variant="compact"
           targetUrl={rankingAgeTogglePath}
-          label={isSensitiveRankingPage ? t("全年齢", "All Ages") : "R18"}
+          label={
+            isSensitiveRankingPage
+              ? t({ message: `全年齢`, context: "All Ages" })
+              : "R18"
+          }
         />
       </div>
 
@@ -442,9 +446,9 @@ export function RankingHeader(props: Props) {
       <div className={appPillRowClassName} role="tablist">
         {(
           [
-            ["デイリー", t("デイリー", "Daily")],
-            ["ウィークリー", t("ウィークリー", "Weekly")],
-            ["マンスリー", t("マンスリー", "Monthly")],
+            ["デイリー", t`デイリー`],
+            ["ウィークリー", t`ウィークリー`],
+            ["マンスリー", t`マンスリー`],
           ] as const
         ).map(([value, label]) => (
           <button
@@ -475,7 +479,7 @@ export function RankingHeader(props: Props) {
             className={chipClassName(isWorksActive)}
           >
             <ImageIcon className="size-4" />
-            {t("作品", "Works")}
+            {t`作品`}
           </button>
           {canShowUsers && (
             <button
@@ -485,7 +489,7 @@ export function RankingHeader(props: Props) {
               className={chipClassName(props.rankingType === "users")}
             >
               <UsersIcon className="size-4" />
-              {t("ユーザー", "Users")}
+              {t({ message: `ユーザー`, context: "Users" })}
             </button>
           )}
           {!isAiRankingPage &&
@@ -498,7 +502,7 @@ export function RankingHeader(props: Props) {
                 className={chipClassName(rankingFamily === "support")}
               >
                 <HeartHandshakeIcon className="size-4" />
-                {t("推し・貢献度", "Support")}
+                {t`推し・貢献度`}
               </button>
             )}
           <button
@@ -510,7 +514,7 @@ export function RankingHeader(props: Props) {
             className={chipClassName(isAiRankingPage)}
           >
             <SparklesIcon className="size-4" />
-            {t("AI評価", "AI rated")}
+            {t({ message: `AI評価`, context: "AI rated" })}
           </button>
           <Link
             to={toPopularWorksPath({
@@ -519,7 +523,7 @@ export function RankingHeader(props: Props) {
             className={chipClassName(false)}
           >
             <TrophyIcon className="size-4" />
-            {t("今日の人気", "Today's popular")}
+            {t`今日の人気`}
           </Link>
           <Link
             to={
@@ -531,7 +535,7 @@ export function RankingHeader(props: Props) {
             className={chipClassName(false)}
           >
             <SproutIcon className="size-4" />
-            {t("ルーキー", "Rookie")}
+            {t`ルーキー`}
           </Link>
         </div>
       )}
@@ -543,7 +547,7 @@ export function RankingHeader(props: Props) {
             variant="ghost"
             size="icon"
             onClick={handlePrevious}
-            aria-label={t("前へ", "Previous")}
+            aria-label={t({ message: `前へ`, context: "Previous" })}
             className="size-9 shrink-0 rounded-full bg-background shadow-sm hover:bg-background/80"
           >
             <ChevronLeftIcon className="size-5" />
@@ -555,7 +559,7 @@ export function RankingHeader(props: Props) {
               type="date"
               value={date}
               onChange={handleDateChange}
-              aria-label={t("ランキング日付", "Ranking date")}
+              aria-label={t`ランキング日付`}
               className="absolute inset-0 h-full w-full cursor-pointer opacity-0"
               max={new Date().toISOString().split("T")[0]}
             />
@@ -564,7 +568,7 @@ export function RankingHeader(props: Props) {
             variant="ghost"
             size="icon"
             onClick={handleNext}
-            aria-label={t("次へ", "Next")}
+            aria-label={t`次へ`}
             className="size-9 shrink-0 rounded-full bg-background shadow-sm hover:bg-background/80"
           >
             <ChevronRightIcon className="size-5" />
@@ -575,7 +579,7 @@ export function RankingHeader(props: Props) {
           onClick={handleTodayClick}
           className={cn(appFilterChipClassName(false), "h-11 px-4")}
         >
-          {t("最新", "Latest")}
+          {t`最新`}
         </button>
       </div>
 

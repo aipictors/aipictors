@@ -1,9 +1,9 @@
+import { useLingui } from "@lingui/react/macro"
 import type { HeadersFunction, LoaderFunctionArgs } from "@remix-run/cloudflare"
 import { useLoaderData, useParams } from "@remix-run/react"
 import { graphql } from "gql.tada"
 import { config } from "~/config"
 import { ParamsError } from "~/errors/params-error"
-import { useTranslation } from "~/hooks/use-translation"
 import { loaderClient } from "~/lib/loader-client"
 import { StickerListItemFragment } from "~/routes/($lang)._main.stickers._index/components/sticker-list"
 import { StickerListHeader } from "~/routes/($lang)._main.stickers._index/components/sticker-list-header"
@@ -64,7 +64,7 @@ export default function Stickers() {
 
   const data = useLoaderData<typeof loader>()
 
-  const t = useTranslation()
+  const { t } = useLingui()
 
   return (
     <div className="flex flex-col gap-5 pb-16">
@@ -75,10 +75,7 @@ export default function Stickers() {
         count={data.stickersCount}
         sort={data.sort}
         page={data.page}
-        emptyMessage={t(
-          "スタンプが見つかりませんでした",
-          "No stickers were found",
-        )}
+        emptyMessage={t`スタンプが見つかりませんでした`}
       />
     </div>
   )

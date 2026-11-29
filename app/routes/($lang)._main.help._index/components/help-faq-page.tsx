@@ -1,3 +1,4 @@
+import { useLingui } from "@lingui/react/macro"
 import { useSearchParams } from "@remix-run/react"
 import { useMemo, useState } from "react"
 import { AppBreadcrumbScript } from "~/components/app/app-breadcrumb-script"
@@ -28,6 +29,7 @@ const ALL_FAQS = HELP_SECTIONS.flatMap((section) => section.faqs)
  */
 export function HelpFaqPage() {
   const t = useTranslation()
+  const { t: tl } = useLingui()
   const [searchParams] = useSearchParams()
   const [query, setQuery] = useState(searchParams.get("q") ?? "")
   const tokens = useMemo(() => toHelpSearchTokens(query), [query])
@@ -44,46 +46,40 @@ export function HelpFaqPage() {
     <div className="container mx-auto max-w-5xl space-y-8 px-3 py-6 sm:px-6 sm:py-8">
       <AppBreadcrumbScript
         breadcrumb={createHelpBreadcrumb(t.isEnglish, [
-          { name: t("使い方ガイド", "User Guide"), path: "/help" },
-          { name: t("よくある質問", "FAQ"), path: "/help/faq" },
+          { name: tl`使い方ガイド`, path: "/help" },
+          { name: tl`よくある質問`, path: "/help/faq" },
         ])}
       />
       <AppJsonLdScript jsonLd={createHelpFaqJsonLd(t.isEnglish, ALL_FAQS)} />
 
-      <HelpBreadcrumbNav items={[{ label: t("よくある質問", "FAQ") }]} />
+      <HelpBreadcrumbNav items={[{ label: tl`よくある質問` }]} />
 
       <header className="space-y-4">
         <div className="space-y-2">
           <h1 className="font-bold text-3xl">
-            {t("よくある質問", "Frequently asked questions")}
+            {tl({
+              message: `よくある質問`,
+              context: "Frequently asked questions",
+            })}
           </h1>
           <p className="leading-7">
-            {t(
-              "Discord やチャットサポートで多い質問と答えを、章ごとにまとめました。",
-              "Common questions from Discord and chat support, grouped by section.",
-            )}
+            {tl`Discord やチャットサポートで多い質問と答えを、章ごとにまとめました。`}
           </p>
         </div>
         <HelpSearchInput
           value={query}
           onChange={setQuery}
-          placeholder={t(
-            "質問を検索（例: 解約、コイン 期限、R18）",
-            "Search questions (e.g. cancel, coins expire, R18)",
-          )}
+          placeholder={tl`質問を検索（例: 解約、コイン 期限、R18）`}
         />
       </header>
 
       {tokens.length === 0 && (
-        <nav
-          aria-label={t("章へ移動", "Jump to section")}
-          className="flex flex-wrap gap-1.5"
-        >
+        <nav aria-label={tl`章へ移動`} className="flex flex-wrap gap-1.5">
           <a
             href="#numbers"
             className="rounded-full border bg-card px-3 py-1 text-sm hover:bg-muted"
           >
-            {t("🔢 数字の早見表", "🔢 Quick reference")}
+            {tl`🔢 数字の早見表`}
           </a>
           {groups.map(({ section }) => (
             <a
@@ -102,11 +98,8 @@ export function HelpFaqPage() {
       {tokens.length > 0 && (
         <p aria-live="polite" className="text-muted-foreground text-sm">
           {matchedCount > 0
-            ? t(`${matchedCount} 件の質問`, `${matchedCount} questions`)
-            : t(
-                "見つかりませんでした。言葉を短くするか、下の「困ったときは」から聞いてください。",
-                "No matches. Try fewer words, or ask us via “Need help?” below.",
-              )}
+            ? tl`${matchedCount} 件の質問`
+            : tl`見つかりませんでした。言葉を短くするか、下の「困ったときは」から聞いてください。`}
         </p>
       )}
 
@@ -129,7 +122,7 @@ export function HelpFaqPage() {
               to={helpSectionPath(section)}
               className="text-orange-600 text-sm hover:underline dark:text-orange-300"
             >
-              {t("章を読む", "Read section")} →
+              {tl`章を読む`} →
             </Link>
           </div>
           <div className="divide-y rounded-2xl border bg-card">

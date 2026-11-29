@@ -1,9 +1,9 @@
+import { useLingui } from "@lingui/react/macro"
 import { useApolloClient, useMutation } from "@apollo/client/index"
 import { graphql } from "gql.tada"
 import { LoaderIcon } from "lucide-react"
 import { toast } from "sonner"
 import { Button, type ButtonProps } from "~/components/ui/button"
-import { useTranslation } from "~/hooks/use-translation" // useTranslation フックをインポート
 
 type Props = {
   id: string
@@ -12,7 +12,7 @@ type Props = {
 } & Pick<ButtonProps, "variant">
 
 export function UserMuteButton(props: Props) {
-  const t = useTranslation() // useTranslation フックを使う
+  const { t } = useLingui() // useTranslation フックを使う
   const apolloClient = useApolloClient()
   const [mute, { loading: isMuteLoading }] = useMutation(muteUserMutation)
 
@@ -42,10 +42,10 @@ export function UserMuteButton(props: Props) {
           },
         },
       })
-      toast(t("ユーザーをミュートしました", "Muted the user"))
+      toast(t`ユーザーをミュートしました`)
     } catch {
       updateMutedState(false)
-      toast(t("ミュートの設定に失敗しました", "Failed to update mute setting"))
+      toast(t`ミュートの設定に失敗しました`)
     }
   }
 
@@ -59,10 +59,10 @@ export function UserMuteButton(props: Props) {
           },
         },
       })
-      toast(t("ユーザーのミュートを解除しました", "Unmuted the user"))
+      toast(t`ユーザーのミュートを解除しました`)
     } catch {
       updateMutedState(true)
-      toast(t("ミュートの設定に失敗しました", "Failed to update mute setting"))
+      toast(t`ミュートの設定に失敗しました`)
     }
   }
 
@@ -76,9 +76,9 @@ export function UserMuteButton(props: Props) {
           <LoaderIcon />
         </span>
       ) : isMute ? (
-        t("ミュート解除", "Unmute")
+        t`ミュート解除`
       ) : (
-        t("ミュート", "Mute")
+        t`ミュート`
       )}
     </Button>
   )

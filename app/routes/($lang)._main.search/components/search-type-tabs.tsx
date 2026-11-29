@@ -1,8 +1,8 @@
+import { useLingui } from "@lingui/react/macro"
 import { useQuery } from "@apollo/client/index"
 import { useSearchParams } from "@remix-run/react"
 import { graphql } from "gql.tada"
 import { useEffect } from "react"
-import { useTranslation } from "~/hooks/use-translation"
 import { cn } from "~/lib/utils"
 import type { SearchType } from "~/routes/($lang)._main.search/utils/search-filters"
 import { formatSearchTabCount } from "~/routes/($lang)._main.search/utils/search-tab-count"
@@ -27,7 +27,7 @@ export function SearchTypeTabs(props: {
   /** 作品の件数が上限で止めた数か（キーワードの検索は 1,000 件まで数える） */
   isWorksCountAtLeast: boolean
 }) {
-  const t = useTranslation()
+  const { t } = useLingui()
   const [, setSearchParams] = useSearchParams()
 
   const { data, refetch } = useQuery(searchTabCountsQuery, {
@@ -50,12 +50,12 @@ export function SearchTypeTabs(props: {
   const tabs = [
     [
       "works",
-      t("作品", "Works"),
+      t`作品`,
       formatSearchTabCount(props.worksCount, props.isWorksCountAtLeast),
     ],
     [
       "users",
-      t("ユーザー", "Users"),
+      t({ message: `ユーザー`, context: "Users" }),
       formatSearchTabCount(
         usersCount,
         usersCount !== null &&
@@ -65,7 +65,7 @@ export function SearchTypeTabs(props: {
     ],
     [
       "tags",
-      t("タグ", "Tags"),
+      t`タグ`,
       formatSearchTabCount(
         tagsCount === null || tagsCount === undefined
           ? tagsCount
@@ -80,7 +80,7 @@ export function SearchTypeTabs(props: {
   return (
     <div
       role="tablist"
-      aria-label={t("検索する対象", "Search for")}
+      aria-label={t`検索する対象`}
       // アプリの検索結果と同じ、下線のタブを横幅いっぱいに 3 つ（PC は左に寄せる）
       className="mb-4 flex border-b md:mb-6"
     >

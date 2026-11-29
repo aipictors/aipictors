@@ -1,3 +1,4 @@
+import { useLingui } from "@lingui/react/macro"
 import { useQuery } from "@apollo/client/index"
 import { useSearchParams } from "@remix-run/react"
 import { Link } from "~/lib/app/locale-router"
@@ -55,6 +56,7 @@ type CategoryValue = (typeof ACHIEVEMENT_CATEGORIES)[number]["value"]
  */
 export function AchievementsPage() {
   const t = useTranslation()
+  const { t: tl } = useLingui()
   const authContext = useContext(AuthContext)
   const [searchParams] = useSearchParams()
 
@@ -110,13 +112,10 @@ export function AchievementsPage() {
     return (
       <div className="mx-auto max-w-xl space-y-2 py-24 text-center">
         <p className="font-bold text-lg">
-          {t(
-            "この人は実績を表示しない設定にしています",
-            "This user keeps their achievements private",
-          )}
+          {tl`この人は実績を表示しない設定にしています`}
         </p>
         <Link to="/achievements" className="text-sm underline">
-          {t("自分の実績を見る", "View my achievements")}
+          {tl`自分の実績を見る`}
         </Link>
       </div>
     )
@@ -181,7 +180,7 @@ export function AchievementsPage() {
             checked={isUnlockedOnly}
             onChange={(event) => setIsUnlockedOnly(event.target.checked)}
           />
-          {t("達成済みだけ", "Unlocked only")}
+          {tl`達成済みだけ`}
         </label>
       </div>
 
@@ -198,17 +197,9 @@ export function AchievementsPage() {
         >
           <CrownIcon className="size-8 shrink-0 text-violet-500" />
           <div className="min-w-0">
-            <p className="font-bold">
-              {t(
-                "Aipictors+ なら実績のコインが2倍",
-                "Double achievement coins with Aipictors+",
-              )}
-            </p>
+            <p className="font-bold">{tl`Aipictors+ なら実績のコインが2倍`}</p>
             <p className="text-muted-foreground text-sm">
-              {t(
-                "プランに加入している間は、達成でもらえるフリーコインがすべて2倍になります",
-                "While subscribed, every achievement gives twice the free coins",
-              )}
+              {tl`プランに加入している間は、達成でもらえるフリーコインがすべて2倍になります`}
             </p>
           </div>
         </Link>
@@ -222,16 +213,10 @@ export function AchievementsPage() {
           <DiscordIcon className="size-8 shrink-0 text-[#5865f2]" />
           <div className="min-w-0">
             <p className="font-bold">
-              {t(
-                "Discord の名前の横にレベルや実績を表示",
-                "Show your level and achievements next to your Discord name",
-              )}
+              {tl`Discord の名前の横にレベルや実績を表示`}
             </p>
             <p className="text-muted-foreground text-sm">
-              {t(
-                "連携すると自動で反映されます。はじめての連携でフリーコインのプレゼントも",
-                "Updates automatically once linked, plus free coins on your first link",
-              )}
+              {tl`連携すると自動で反映されます。はじめての連携でフリーコインのプレゼントも`}
             </p>
           </div>
         </Link>
@@ -278,7 +263,7 @@ export function AchievementsPage() {
 /* ------------------------------------------------------------------ */
 
 function LevelRing(props: { summary: Summary }) {
-  const t = useTranslation()
+  const { t } = useLingui()
   const span = props.summary.nextLevelPoints - props.summary.currentLevelPoints
   const ratio =
     span <= 0
@@ -331,10 +316,7 @@ function LevelRing(props: { summary: Summary }) {
           {props.summary.level}
         </span>
         <span className="mt-1 text-[10px] text-muted-foreground tabular-nums">
-          {t(
-            `あと ${props.summary.nextLevelPoints - props.summary.points} pt`,
-            `${props.summary.nextLevelPoints - props.summary.points} pt to go`,
-          )}
+          {t`あと ${props.summary.nextLevelPoints - props.summary.points} pt`}
         </span>
       </div>
     </div>
@@ -350,6 +332,7 @@ function AchievementHero(props: {
   onShare?: () => void
 }) {
   const t = useTranslation()
+  const { t: tl } = useLingui()
   const summary = props.summary
   if (summary === null) return null
 
@@ -368,17 +351,11 @@ function AchievementHero(props: {
           <div className="space-y-1">
             <h1 className="font-black text-2xl md:text-3xl">
               {props.isViewer
-                ? t("あなたの実績", "Your achievements")
-                : t(
-                    `${props.ownerName ?? ""}さんの実績`,
-                    `${props.ownerName ?? ""}'s achievements`,
-                  )}
+                ? tl`あなたの実績`
+                : tl`${props.ownerName ?? ""}さんの実績`}
             </h1>
             <p className="text-muted-foreground text-sm">
-              {t(
-                "創作・応援・毎日の訪問がバッジになります",
-                "Creating, cheering and visiting become badges",
-              )}
+              {tl`創作・応援・毎日の訪問がバッジになります`}
             </p>
             {props.onShare && (
               <button
@@ -387,7 +364,10 @@ function AchievementHero(props: {
                 className="achievement-shine relative mt-2 inline-flex items-center gap-2 overflow-hidden rounded-full bg-gradient-to-r from-pink-500 via-fuchsia-500 to-violet-600 px-5 py-2.5 font-bold text-sm text-white shadow-lg shadow-pink-500/30 transition hover:scale-[1.03] hover:shadow-pink-500/50 active:scale-95"
               >
                 <ShareIcon className="size-4" />
-                {t("実績カードをシェア", "Share my card")}
+                {tl({
+                  message: `実績カードをシェア`,
+                  context: "Share my card",
+                })}
               </button>
             )}
           </div>
@@ -398,7 +378,7 @@ function AchievementHero(props: {
             <div className="flex items-baseline justify-between">
               <span className="flex items-center gap-1.5 font-bold text-sm">
                 <TrophyIcon className="size-4 text-amber-500" />
-                {t("達成", "Unlocked")}
+                {tl`達成`}
               </span>
               <span className="font-black text-xl tabular-nums">
                 {summary.unlockedCount}
@@ -417,7 +397,7 @@ function AchievementHero(props: {
           </div>
           <Stat
             icon={<SparklesIcon className="size-4 text-violet-500" />}
-            label={t("実績ポイント", "Points")}
+            label={tl`実績ポイント`}
             value={summary.points.toLocaleString()}
           />
           {props.isViewer && (
@@ -432,17 +412,14 @@ function AchievementHero(props: {
                   )}
                 />
               }
-              label={t("連続ログイン", "Streak")}
-              value={t(
-                `${summary.currentStreak}日`,
-                `${summary.currentStreak} days`,
-              )}
+              label={tl`連続ログイン`}
+              value={tl`${summary.currentStreak}日`}
             />
           )}
           <Stat
             icon={<CalendarCheckIcon className="size-4 text-sky-500" />}
-            label={t("ログイン日数", "Days visited")}
-            value={t(`${summary.loginDays}日`, `${summary.loginDays} days`)}
+            label={tl`ログイン日数`}
+            value={tl`${summary.loginDays}日`}
           />
         </div>
       </div>
@@ -450,7 +427,7 @@ function AchievementHero(props: {
       {summary.featured.length > 0 && (
         <div className="relative mt-5 flex flex-wrap items-end gap-3 border-t pt-4">
           <span className="w-full font-bold text-muted-foreground text-xs">
-            {t("自慢のバッジ", "Showcase")}
+            {tl`自慢のバッジ`}
           </span>
           {summary.featured.map((item, index) => (
             <button
@@ -498,6 +475,7 @@ function NextGoals(props: {
   onSelect: (achievement: Achievement) => void
 }) {
   const t = useTranslation()
+  const { t: tl } = useLingui()
   const goals = useMemo(() => {
     // 種類ごとに次の 1 つだけ。進んでいる順
     const bySeries = new Map<string, Achievement>()
@@ -521,7 +499,7 @@ function NextGoals(props: {
 
   return (
     <section className="space-y-3">
-      <h2 className="font-bold text-lg">{t("もうすぐ達成", "Almost there")}</h2>
+      <h2 className="font-bold text-lg">{tl`もうすぐ達成`}</h2>
       <div className="grid grid-cols-1 gap-3 sm:grid-cols-2 lg:grid-cols-4">
         {goals.map(({ item, ratio }) => (
           <button
@@ -579,6 +557,7 @@ function AchievementSeriesList(props: {
   onSelect: (achievement: Achievement) => void
 }) {
   const t = useTranslation()
+  const { t: tl } = useLingui()
 
   const groups = useMemo(() => {
     const map = new Map<string, Achievement[]>()
@@ -619,7 +598,7 @@ function AchievementSeriesList(props: {
   if (groups.length === 0) {
     return (
       <p className="py-12 text-center text-muted-foreground">
-        {t("まだ達成した実績はありません", "No achievements unlocked yet")}
+        {tl`まだ達成した実績はありません`}
       </p>
     )
   }
@@ -652,10 +631,7 @@ function AchievementSeriesList(props: {
                 {t(label.ja, label.en)}
                 {groupKey === "limited" && (
                   <span className="ml-2 font-normal text-muted-foreground text-xs">
-                    {t(
-                      "期間中だけ手に入る実績です",
-                      "Only available during special events",
-                    )}
+                    {tl`期間中だけ手に入る実績です`}
                   </span>
                 )}
               </h2>
@@ -788,6 +764,7 @@ function AchievementDetailDialog(props: {
   onClose: () => void
 }) {
   const t = useTranslation()
+  const { t: tl } = useLingui()
   const item = props.achievement
   const tier = item ? getAchievementTier(item.tier) : null
   const rarity = item ? formatRarity(item.rarity) : null
@@ -846,10 +823,7 @@ function AchievementDetailDialog(props: {
             </DialogDescription>
             {props.isViewer && item.isHidden && item.isUnlocked && (
               <p className="text-muted-foreground text-xs">
-                {t(
-                  "🤫 隠し実績です。これから見つける人のために、条件はナイショにしてね",
-                  "🤫 This is a secret. Please keep the condition to yourself for others to discover.",
-                )}
+                {tl`🤫 隠し実績です。これから見つける人のために、条件はナイショにしてね`}
               </p>
             )}
           </DialogHeader>
@@ -887,9 +861,7 @@ function AchievementDetailDialog(props: {
             <div className="grid grid-cols-2 gap-2 text-center">
               <div className="rounded-xl bg-muted/60 p-2">
                 <p className="text-[11px] text-muted-foreground">
-                  {item.isUnlocked
-                    ? t("もらったコイン", "Coins received")
-                    : t("達成でもらえる", "Reward")}
+                  {item.isUnlocked ? tl`もらったコイン` : tl`達成でもらえる`}
                 </p>
                 <p className="flex items-center justify-center gap-1 font-bold text-amber-600 dark:text-amber-400">
                   <CoinIcon className="size-4" />
@@ -897,13 +869,13 @@ function AchievementDetailDialog(props: {
                 </p>
                 {!item.isUnlocked && (
                   <p className="text-[10px] text-muted-foreground">
-                    {t("プラン加入中は2倍", "x2 with a plan")}
+                    {tl`プラン加入中は2倍`}
                   </p>
                 )}
               </div>
               <div className="rounded-xl bg-muted/60 p-2">
                 <p className="text-[11px] text-muted-foreground">
-                  {t("達成した人", "Unlocked by")}
+                  {tl`達成した人`}
                 </p>
                 <p className="font-bold">{rarity ?? "-"}</p>
                 {rarityName && (
@@ -921,7 +893,7 @@ function AchievementDetailDialog(props: {
                 className="flex h-11 w-full items-center justify-center gap-2 rounded-full bg-gradient-to-r from-pink-500 via-fuchsia-500 to-violet-600 font-bold text-white shadow-lg shadow-pink-500/30 transition hover:brightness-110 active:scale-95"
               >
                 <ShareIcon className="size-4" />
-                {t("この実績をシェア", "Share this achievement")}
+                {tl`この実績をシェア`}
               </button>
             )}
           </div>
@@ -945,7 +917,7 @@ const SAMPLE_BADGES = [
 ]
 
 function AchievementsLoggedOut() {
-  const t = useTranslation()
+  const { t } = useLingui()
   return (
     <div className="mx-auto min-h-[462px] max-w-2xl space-y-6 py-12 text-center">
       <div className="flex flex-wrap justify-center gap-2">
@@ -966,18 +938,12 @@ function AchievementsLoggedOut() {
           </div>
         ))}
       </div>
-      <h1 className="font-black text-3xl">{t("実績", "Achievements")}</h1>
+      <h1 className="font-black text-3xl">{t`実績`}</h1>
       <p className="text-muted-foreground">
-        {t(
-          "投稿・いいね・毎日のログインで、400 以上のバッジを集めよう。達成するとフリーコインがもらえます。",
-          "Collect over 400 badges by posting, liking and visiting. Earn free coins for each one.",
-        )}
+        {t`投稿・いいね・毎日のログインで、400 以上のバッジを集めよう。達成するとフリーコインがもらえます。`}
       </p>
       <div className="mx-auto max-w-xs">
-        <LoginDialogButton
-          label={t("ログインしてはじめる", "Log in to start")}
-          isWidthFull={true}
-        />
+        <LoginDialogButton label={t`ログインしてはじめる`} isWidthFull={true} />
       </div>
     </div>
   )

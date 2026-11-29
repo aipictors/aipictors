@@ -1,3 +1,4 @@
+import { useLingui } from "@lingui/react/macro"
 import { Textarea } from "~/components/ui/textarea"
 import { GenerationViewCard } from "~/routes/($lang).generation._index/components/generation-view-card"
 import { useGenerationContext } from "~/routes/($lang).generation._index/hooks/use-generation-context"
@@ -5,10 +6,9 @@ import { Dialog, DialogTrigger } from "~/components/ui/dialog"
 import { Button } from "~/components/ui/button"
 import { NegativePromptsDialogContent } from "~/routes/($lang).generation._index/components/negative-prompt-view/negative-prompts-dialog-content"
 import { useBoolean } from "usehooks-ts"
-import { useTranslation } from "~/hooks/use-translation"
 import { removeEmptyPromptParts as formatPromptTextForKeyWord } from "~/routes/($lang).generation._index/utils/format-prompt-text"
 
-export function GenerationDemoNegativePromptView () {
+export function GenerationDemoNegativePromptView() {
   const context = useGenerationContext()
 
   const formattedNegativePromptText = formatPromptTextForKeyWord(
@@ -46,20 +46,17 @@ export function GenerationDemoNegativePromptView () {
 
   const { value, setTrue, setFalse } = useBoolean()
 
-  const t = useTranslation()
+  const { t } = useLingui()
 
   return (
     <GenerationViewCard
-      title={t("つくりたくない画像", "Negative Prompts")}
-      tooltip={t(
-        "うまくつくれないときに、つくりたくない画像の言葉を入れてください",
-        "Write the English words of the illustrations you don't want to generate. The initial value is set to a value that helps generate high-quality illustrations.",
-      )}
+      title={t`つくりたくない画像`}
+      tooltip={t`うまくつくれないときに、つくりたくない画像の言葉を入れてください`}
     >
       <div className="relative flex h-full flex-col gap-y-2 pb-2 md:px-4 md:pb-4">
         <Textarea
           className="h-full min-h-32 resize-none font-mono md:min-h-16"
-          placeholder={t("背景 など", "EasyNegative, etc.")}
+          placeholder={t`背景 など`}
           value={context.config.negativePromptText}
           onChange={(event) => {
             context.updateNegativePrompt(event.target.value)
@@ -80,7 +77,7 @@ export function GenerationDemoNegativePromptView () {
               size={"sm"}
               className="sticky bottom-0 w-full"
             >
-              {t("キーワードから選ぶ", "Select from keywords")}
+              {t`キーワードから選ぶ`}
             </Button>
           </DialogTrigger>
           <NegativePromptsDialogContent

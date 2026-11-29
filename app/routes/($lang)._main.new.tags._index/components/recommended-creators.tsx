@@ -1,9 +1,9 @@
+import { useLingui } from "@lingui/react/macro"
 import { useQuery } from "@apollo/client/index"
 import { graphql } from "gql.tada"
 import { CheckIcon, PlusIcon, UserRoundIcon } from "lucide-react"
 import { useEffect, useState } from "react"
 import { Skeleton } from "~/components/ui/skeleton"
-import { useTranslation } from "~/hooks/use-translation"
 import { cn } from "~/lib/utils"
 import { toResizedImageUrl } from "~/utils/resized-image-url"
 
@@ -37,7 +37,7 @@ function toRecentDate() {
  * おすすめのクリエイター。押すとフォローする人に入る（登録はまとめて最後に）
  */
 export function RecommendedCreators(props: Props) {
-  const t = useTranslation()
+  const { t } = useLingui()
 
   // タグを押すたびに読み直さないよう、少し待ってから反映する
   const tagKey = props.tagNames.join("\n")
@@ -119,18 +119,15 @@ export function RecommendedCreators(props: Props) {
       <div className="flex items-end justify-between gap-3">
         <div className="min-w-0">
           <h2 className="font-bold text-lg">
-            {t("おすすめのクリエイター", "Creators you might like")}
+            {t({
+              message: `おすすめのクリエイター`,
+              context: "Creators you might like",
+            })}
           </h2>
           <p className="text-muted-foreground text-xs">
             {isByTags
-              ? t(
-                  "選んだタグで最近人気の人たち",
-                  "Popular lately in the tags you picked",
-                )
-              : t(
-                  "フォローすると新しい作品がホームに届きます",
-                  "Follow to see their new works on Home",
-                )}
+              ? t`選んだタグで最近人気の人たち`
+              : t`フォローすると新しい作品がホームに届きます`}
           </p>
         </div>
         {unselectedIds.length > 0 && (
@@ -139,7 +136,7 @@ export function RecommendedCreators(props: Props) {
             onClick={() => props.onSelectAll(unselectedIds)}
             className="shrink-0 rounded-full bg-teal-50 px-3 py-1.5 font-semibold text-teal-700 text-xs transition-colors hover:bg-teal-100 dark:bg-teal-950/50 dark:text-teal-200"
           >
-            {t("まとめてフォロー", "Follow all")}
+            {t`まとめてフォロー`}
           </button>
         )}
       </div>
@@ -208,10 +205,7 @@ export function RecommendedCreators(props: Props) {
                           {creator.name}
                         </span>
                         <span className="block text-muted-foreground text-xs tabular-nums">
-                          {t(
-                            `フォロワー ${creator.followersCount}`,
-                            `${creator.followersCount} followers`,
-                          )}
+                          {t`フォロワー ${creator.followersCount}`}
                         </span>
                       </span>
                       <span
@@ -225,12 +219,12 @@ export function RecommendedCreators(props: Props) {
                         {isSelected ? (
                           <>
                             <CheckIcon className="size-3.5" />
-                            {t("フォロー中", "Following")}
+                            {t`フォロー中`}
                           </>
                         ) : (
                           <>
                             <PlusIcon className="size-3.5" />
-                            {t("フォロー", "Follow")}
+                            {t`フォロー`}
                           </>
                         )}
                       </span>

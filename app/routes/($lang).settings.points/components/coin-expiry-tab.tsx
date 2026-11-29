@@ -1,3 +1,4 @@
+import { useLingui } from "@lingui/react/macro"
 import { useState } from "react"
 import { CoinIcon } from "~/components/coin-icon"
 import { PremiumCoinIcon } from "~/components/premium-coin-icon"
@@ -18,6 +19,7 @@ const INITIAL_VISIBLE = 8
 
 export function CoinExpiryTab(props: Props) {
   const t = useTranslation()
+  const { t: tl } = useLingui()
   const [isExpanded, setIsExpanded] = useState(false)
   const nowSeconds = Math.floor(Date.now() / 1000)
 
@@ -57,18 +59,12 @@ export function CoinExpiryTab(props: Props) {
   return (
     <div className="space-y-4">
       <p className="text-muted-foreground text-sm leading-6">
-        {t(
-          "生成ではフリーコインから先に使い、同じ種類の中では期限の近いものから減ります。毎日のフリーコインは当日24:00まで、購入したプレミアムコインは3か月有効です。",
-          "Generation uses free coins first, and within each type the coins closest to expiry go first. Daily free coins last until 24:00 that day, and purchased premium coins last 3 months.",
-        )}
+        {tl`生成ではフリーコインから先に使い、同じ種類の中では期限の近いものから減ります。毎日のフリーコインは当日24:00まで、購入したプレミアムコインは3か月有効です。`}
       </p>
 
       {lots.length === 0 && noExpiryFree === 0 && noExpiryPremium === 0 ? (
         <p className="rounded-lg border border-dashed py-10 text-center text-muted-foreground text-sm">
-          {t(
-            "失効予定のコインはありません",
-            "No coins are scheduled to expire",
-          )}
+          {tl`失効予定のコインはありません`}
         </p>
       ) : (
         <ul className="divide-y rounded-lg border">
@@ -95,7 +91,7 @@ export function CoinExpiryTab(props: Props) {
             <li className="flex items-center gap-3 px-3 py-2.5">
               <CoinIcon className="h-5 w-5 shrink-0" />
               <span className="min-w-0 flex-1 text-muted-foreground text-sm">
-                {t("有効期限なし", "No expiry")}
+                {tl`有効期限なし`}
               </span>
               <span className="shrink-0 font-semibold text-sm tabular-nums">
                 {noExpiryFree.toLocaleString()}
@@ -106,10 +102,7 @@ export function CoinExpiryTab(props: Props) {
             <li className="flex items-center gap-3 px-3 py-2.5">
               <PremiumCoinIcon className="h-5 w-5 shrink-0" />
               <span className="min-w-0 flex-1 text-muted-foreground text-sm">
-                {t(
-                  "有効期限なし（推してもらった分など）",
-                  "No expiry (received as support, etc.)",
-                )}
+                {tl`有効期限なし（推してもらった分など）`}
               </span>
               <span className="shrink-0 font-semibold text-sm tabular-nums">
                 {noExpiryPremium.toLocaleString()}
@@ -125,10 +118,7 @@ export function CoinExpiryTab(props: Props) {
           className="w-full"
           onClick={() => setIsExpanded(true)}
         >
-          {t(
-            `もっと見る（${hiddenCoins.toLocaleString()} 枚）`,
-            `Show more (${hiddenCoins.toLocaleString()} coins)`,
-          )}
+          {tl`もっと見る（${hiddenCoins.toLocaleString()} 枚）`}
         </Button>
       )}
     </div>

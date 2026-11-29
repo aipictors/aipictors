@@ -1,3 +1,4 @@
+import { useLingui } from "@lingui/react/macro"
 import { gql, useMutation } from "@apollo/client/index"
 import { FlagIcon } from "lucide-react"
 import { useContext, useState } from "react"
@@ -21,7 +22,6 @@ import {
 } from "~/components/ui/select"
 import { Textarea } from "~/components/ui/textarea"
 import { AuthContext } from "~/contexts/auth-context"
-import { useTranslation } from "~/hooks/use-translation"
 
 type Props = {
   proposalId: string
@@ -32,7 +32,7 @@ type Props = {
  */
 export function ThemeProposalReportDialog(props: Props) {
   const authContext = useContext(AuthContext)
-  const t = useTranslation()
+  const { t } = useLingui()
   const [open, setOpen] = useState(false)
   const [reason, setReason] = useState("")
   const [details, setDetails] = useState("")
@@ -40,12 +40,12 @@ export function ThemeProposalReportDialog(props: Props) {
 
   const onReport = async () => {
     if (authContext.isNotLoggedIn) {
-      toast(t("ログインしてください", "Please log in"))
+      toast(t`ログインしてください`)
       return
     }
 
     if (reason.length === 0) {
-      toast(t("通報の理由を選択してください", "Please select a reason"))
+      toast(t`通報の理由を選択してください`)
       return
     }
 
@@ -58,12 +58,7 @@ export function ThemeProposalReportDialog(props: Props) {
         },
       })
 
-      toast(
-        t(
-          "お題提案を通報しました。ご協力ありがとうございます。",
-          "The proposal has been reported. Thank you.",
-        ),
-      )
+      toast(t`お題提案を通報しました。ご協力ありがとうございます。`)
       setReason("")
       setDetails("")
       setOpen(false)
@@ -81,53 +76,47 @@ export function ThemeProposalReportDialog(props: Props) {
           size="sm"
           variant="ghost"
           className="size-7 px-0 text-muted-foreground"
-          aria-label={t("通報", "Report")}
-          title={t("通報", "Report")}
+          aria-label={t`通報`}
+          title={t`通報`}
         >
           <FlagIcon className="size-3.5" />
         </Button>
       </DialogTrigger>
       <DialogContent>
         <DialogHeader>
-          <DialogTitle>
-            {t("お題提案を通報する", "Report this proposal")}
-          </DialogTitle>
+          <DialogTitle>{t`お題提案を通報する`}</DialogTitle>
         </DialogHeader>
         <Select value={reason} onValueChange={setReason}>
           <SelectTrigger>
-            <SelectValue placeholder={t("理由を選択", "Select a reason")} />
+            <SelectValue placeholder={t`理由を選択`} />
           </SelectTrigger>
           <SelectContent>
             <SelectGroup>
               <SelectItem value="PRIVACY_VIOLATION">
-                {t(
-                  "特定の人への誹謗中傷・名指し",
-                  "Harassment or naming a specific person",
-                )}
+                {t`特定の人への誹謗中傷・名指し`}
               </SelectItem>
               <SelectItem value="COMMERCIAL_CONTENT">
-                {t("宣伝・勧誘・スパム", "Spam or solicitation")}
+                {t`宣伝・勧誘・スパム`}
               </SelectItem>
               <SelectItem value="ILLEGAL_CONTENT">
-                {t("禁止されている内容", "Prohibited content")}
+                {t`禁止されている内容`}
               </SelectItem>
-              <SelectItem value="OTHER">{t("その他", "Other")}</SelectItem>
+              <SelectItem value="OTHER">
+                {t({ message: `その他`, context: "Other" })}
+              </SelectItem>
             </SelectGroup>
           </SelectContent>
         </Select>
         <Textarea
           value={details}
           onChange={(event) => setDetails(event.target.value)}
-          placeholder={t(
-            "必要であれば詳細を入力してください",
-            "Add details if needed",
-          )}
+          placeholder={t`必要であれば詳細を入力してください`}
           maxLength={1000}
           className="min-h-28 resize-none"
         />
         <DialogFooter>
           <Button onClick={onReport} disabled={loading}>
-            {t("送信", "Submit")}
+            {t({ message: `送信`, context: "Submit" })}
           </Button>
         </DialogFooter>
       </DialogContent>

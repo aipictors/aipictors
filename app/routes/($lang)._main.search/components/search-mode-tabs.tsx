@@ -1,4 +1,4 @@
-import { useTranslation } from "~/hooks/use-translation"
+import { useLingui } from "@lingui/react/macro"
 import { cn } from "~/lib/utils"
 import { TEXT_SEARCH_COUNT_LIMIT } from "~/lib/work-text-search-constants"
 import type { SearchLoaderData } from "~/routes/($lang)._main.search/search-loader.server"
@@ -12,7 +12,7 @@ export function SearchModeTabs(props: {
   navigateToSearch: (tagName?: string | null, next?: SearchFilterChange) => void
   textWorksCount: number
 }) {
-  const t = useTranslation()
+  const { t } = useLingui()
   const { data, navigateToSearch } = props
 
   const textCount =
@@ -24,23 +24,23 @@ export function SearchModeTabs(props: {
   const segments = [
     {
       mode: "tag",
-      label: t(`タグ「${data.searchQuery}」`, `Tag "${data.searchQuery}"`),
-      caption: t(
-        `${data.tagWorksCount.toLocaleString()}件`,
-        `${data.tagWorksCount.toLocaleString()} works`,
-      ),
+      label: t`タグ「${data.searchQuery}」`,
+      caption: t({
+        message: `${data.tagWorksCount.toLocaleString()}件`,
+        context: "{0} works",
+      }),
     },
     {
       mode: "text",
-      label: t("キーワード", "Keyword"),
-      caption: t(`タイトル・説明から ${textCount}件`, `In titles ${textCount}`),
+      label: t`キーワード`,
+      caption: t`タイトル・説明から ${textCount}件`,
     },
   ] as const
 
   return (
     <div
       role="tablist"
-      aria-label={t("検索の種類", "Search type")}
+      aria-label={t`検索の種類`}
       className="mb-3 flex gap-1 rounded-[15px] bg-muted p-1 md:max-w-xl"
     >
       {segments.map((segment) => {

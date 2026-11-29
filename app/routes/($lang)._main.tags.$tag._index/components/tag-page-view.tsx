@@ -1,3 +1,4 @@
+import { useLingui } from "@lingui/react/macro"
 import { useQuery } from "@apollo/client/index"
 import { useFetcher, useLocation } from "@remix-run/react"
 import { graphql } from "gql.tada"
@@ -127,6 +128,7 @@ function NavButton(
 
 export function TagPageView(props: Props) {
   const t = useTranslation()
+  const { t: tl } = useLingui()
   const location = useLocation()
   const authContext = useContext(AuthContext)
   const locale = getPathLocale(location.pathname)
@@ -192,20 +194,20 @@ export function TagPageView(props: Props) {
   const cover = coverWorks[0]
 
   const orderLabels: Record<TagPageOrderBy, string> = {
-    LIKES_COUNT: t("人気", "Popular"),
-    DATE_CREATED: t("新着", "Newest"),
-    VIEWS_COUNT: t("閲覧数", "Most viewed"),
-    BOOKMARKS_COUNT: t("ブックマーク", "Bookmarks"),
-    COMMENTS_COUNT: t("コメント", "Comments"),
+    LIKES_COUNT: tl`人気`,
+    DATE_CREATED: tl({ message: `新着`, context: "Newest" }),
+    VIEWS_COUNT: tl({ message: `閲覧数`, context: "Most viewed" }),
+    BOOKMARKS_COUNT: tl`ブックマーク`,
+    COMMENTS_COUNT: tl`コメント`,
   }
 
   // R18 では年齢区分で絞らない
   const isRatingFiltered = !props.isSensitive && query.rating !== "all"
 
   const ratingLabels: Record<TagPageRating, string> = {
-    G: t("全年齢", "All ages"),
+    G: tl`全年齢`,
     R15: "R-15",
-    all: t("すべて", "All"),
+    all: tl`すべて`,
   }
 
   const pagePrefix = props.isSensitive ? "/r" : ""
@@ -256,7 +258,7 @@ export function TagPageView(props: Props) {
       {
         "@type": "ListItem",
         position: 2,
-        name: t("タグ", "Tags"),
+        name: tl`タグ`,
         item: tagsUrl,
       },
       { "@type": "ListItem", position: 3, name: tagLabel, item: pageUrl },
@@ -274,15 +276,15 @@ export function TagPageView(props: Props) {
 
       {/* パンくず */}
       <nav
-        aria-label={t("パンくずリスト", "Breadcrumb")}
+        aria-label={tl`パンくずリスト`}
         className="flex items-center gap-1 overflow-x-auto whitespace-nowrap text-muted-foreground text-xs"
       >
         <Link to={pagePrefix || "/"} className="hover:text-foreground">
-          {t("ホーム", "Home")}
+          {tl`ホーム`}
         </Link>
         <ChevronRightIcon className="size-3 shrink-0" />
         <Link to={`${pagePrefix}/tags`} className="hover:text-foreground">
-          {t("タグ", "Tags")}
+          {tl`タグ`}
         </Link>
         <ChevronRightIcon className="size-3 shrink-0" />
         <span className="truncate text-foreground">{tagLabel}</span>
@@ -328,7 +330,7 @@ export function TagPageView(props: Props) {
           <div className="min-w-0 flex-1 space-y-2">
             <p className="flex items-center gap-1 font-medium text-muted-foreground text-xs">
               <HashIcon className="size-3.5" />
-              {t("タグ", "Tag")}
+              {tl({ message: `タグ`, context: "Tag" })}
             </p>
             <h1 className="break-words font-bold text-3xl leading-tight tracking-tight md:text-4xl">
               {props.enTagName ?? props.tag}
@@ -340,14 +342,8 @@ export function TagPageView(props: Props) {
             </h1>
             <p className="text-muted-foreground text-sm">
               {props.isSensitive
-                ? t(
-                    `${props.worksCount.toLocaleString()}件のR18 AIイラスト`,
-                    `${props.worksCount.toLocaleString()} R18 AI illustrations`,
-                  )
-                : t(
-                    `${props.worksCount.toLocaleString()}件のAIイラスト・画像`,
-                    `${props.worksCount.toLocaleString()} AI illustrations & images`,
-                  )}
+                ? tl`${props.worksCount.toLocaleString()}件のR18 AIイラスト`
+                : tl`${props.worksCount.toLocaleString()}件のAIイラスト・画像`}
             </p>
           </div>
           <div className="flex shrink-0 flex-wrap items-center gap-2">
@@ -355,7 +351,7 @@ export function TagPageView(props: Props) {
               <Button asChild variant="outline" className="rounded-full">
                 <Link to={props.promptHubPath}>
                   <SparklesIcon className="mr-1 size-4" />
-                  {t("呪文まとめ", "Prompts")}
+                  {tl({ message: `呪文まとめ`, context: "Prompts" })}
                 </Link>
               </Button>
             )}
@@ -376,7 +372,7 @@ export function TagPageView(props: Props) {
             id="related-tags-heading"
             className="font-semibold text-muted-foreground text-xs"
           >
-            {t("関連タグ", "Related tags")}
+            {tl`関連タグ`}
           </h2>
           <div className="-mx-1 flex gap-2 overflow-x-auto px-1 pb-1 [scrollbar-width:none]">
             {relatedTags.map((related) => (
@@ -393,7 +389,7 @@ export function TagPageView(props: Props) {
       <div className="flex flex-col gap-3 border-b pb-3 md:flex-row md:items-center md:justify-between">
         <div
           role="tablist"
-          aria-label={t("並び順", "Sort")}
+          aria-label={tl`並び順`}
           className={appPillRowClassName}
         >
           {(Object.keys(orderLabels) as TagPageOrderBy[]).map((orderBy) => {
@@ -436,7 +432,7 @@ export function TagPageView(props: Props) {
             replace
           >
             <SparklesIcon className="size-3.5" />
-            {t("プロンプトあり", "With prompt")}
+            {tl`プロンプトあり`}
           </Chip>
           <GridLayoutToggle className="ml-auto shrink-0" />
         </div>
@@ -444,15 +440,12 @@ export function TagPageView(props: Props) {
 
       {props.isR18Fallback && (
         <p className="rounded-xl border border-orange-500/30 bg-orange-500/5 px-4 py-3 text-orange-700 text-sm dark:text-orange-300">
-          {t(
-            "全年齢の作品が見つからないため、R18作品を表示しています。",
-            "No all-ages works were found, so R18 works are shown.",
-          )}{" "}
+          {tl`全年齢の作品が見つからないため、R18作品を表示しています。`}{" "}
           <Link
             to={`/r/tags/${encodeURIComponent(props.tag)}`}
             className="font-medium underline"
           >
-            {t("R18のタグページへ", "Open the R18 tag page")}
+            {tl`R18のタグページへ`}
           </Link>
         </p>
       )}
@@ -467,18 +460,15 @@ export function TagPageView(props: Props) {
       ) : (
         <div className="flex flex-col items-center gap-3 rounded-2xl border border-dashed px-6 py-16 text-center">
           <p className="font-semibold">
-            {t("作品が見つかりませんでした", "No works found")}
+            {tl({
+              message: `作品が見つかりませんでした`,
+              context: "No works found",
+            })}
           </p>
           <p className="text-muted-foreground text-sm">
             {query.hasPrompt || isRatingFiltered
-              ? t(
-                  "絞り込みを外すと見つかるかもしれません",
-                  "Try removing the filters",
-                )
-              : t(
-                  "このタグの作品はまだ投稿されていません",
-                  "No works have been posted with this tag yet",
-                )}
+              ? tl`絞り込みを外すと見つかるかもしれません`
+              : tl`このタグの作品はまだ投稿されていません`}
           </p>
           {(query.hasPrompt || isRatingFiltered) && (
             <Button asChild variant="outline" className="rounded-full">
@@ -490,7 +480,7 @@ export function TagPageView(props: Props) {
                 }
                 replace
               >
-                {t("絞り込みを外す", "Clear filters")}
+                {tl`絞り込みを外す`}
               </Link>
             </Button>
           )}
@@ -524,7 +514,7 @@ export function TagPageView(props: Props) {
               {fetcher.state !== "idle" ? (
                 <Loader2Icon className="mr-2 size-4 animate-spin" />
               ) : null}
-              {t("もっと見る", "Show more")}
+              {tl`もっと見る`}
             </Button>
           )}
           {!props.isR18Fallback && (
@@ -535,9 +525,9 @@ export function TagPageView(props: Props) {
               maxPage={TAG_PAGE_MAX_PAGE}
               toHref={(page) => hrefWith({ page })}
               labels={{
-                prev: t("前へ", "Prev"),
-                next: t("次へ", "Next"),
-                nav: t("ページ送り", "Pagination"),
+                prev: tl`前へ`,
+                next: tl`次へ`,
+                nav: tl`ページ送り`,
               }}
             />
           )}
@@ -586,9 +576,7 @@ export function TagPageView(props: Props) {
                 size="sm"
                 className="rounded-full"
               >
-                <Link to={`${pagePrefix}/tags`}>
-                  {t("タグ一覧", "All tags")}
-                </Link>
+                <Link to={`${pagePrefix}/tags`}>{tl`タグ一覧`}</Link>
               </Button>
               <Button
                 asChild
@@ -599,7 +587,7 @@ export function TagPageView(props: Props) {
                 <Link
                   to={`${pagePrefix}/search?age_limit=&tag=${encodeURIComponent(props.tag)}`}
                 >
-                  {t("このタグで詳しく検索", "Advanced search")}
+                  {tl`このタグで詳しく検索`}
                 </Link>
               </Button>
               <Button
@@ -608,16 +596,14 @@ export function TagPageView(props: Props) {
                 size="sm"
                 className="rounded-full"
               >
-                <Link to="/generation">
-                  {t("AIで画像を生成する", "Generate images")}
-                </Link>
+                <Link to="/generation">{tl`AIで画像を生成する`}</Link>
               </Button>
             </div>
           </div>
           {props.creators.length > 0 && (
             <div className="space-y-3">
               <h3 className="font-semibold text-sm">
-                {t("このタグの作品が多いユーザー", "Top creators for this tag")}
+                {tl`このタグの作品が多いユーザー`}
               </h3>
               <ul className="grid grid-cols-2 gap-2">
                 {props.creators.map((creator) => (

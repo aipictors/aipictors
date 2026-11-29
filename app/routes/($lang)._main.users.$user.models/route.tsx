@@ -1,3 +1,4 @@
+import { useLingui } from "@lingui/react/macro"
 import type {
   HeadersFunction,
   LoaderFunctionArgs,
@@ -9,7 +10,6 @@ import { graphql } from "gql.tada"
 import { BoxIcon } from "lucide-react"
 import { UserModelCard } from "~/components/user-models/user-model-card"
 import { config, META } from "~/config"
-import { useTranslation } from "~/hooks/use-translation"
 import { loaderClient } from "~/lib/loader-client"
 import { fetchPublicUserModels } from "~/lib/server/user-models.server"
 import { normalizeUserModel } from "~/lib/user-models/client"
@@ -69,15 +69,15 @@ export const meta: MetaFunction<typeof loader> = (props) => {
 
 export default function UserModels() {
   const data = useLoaderData<typeof loader>()
-  const t = useTranslation()
+  const { t } = useLingui()
 
   if (data.models.length === 0) {
     return (
       <div className="flex flex-col items-center gap-3 rounded-2xl border border-dashed px-4 py-12 text-center text-muted-foreground text-sm">
         <BoxIcon className="size-8" />
-        <p>{t("公開しているモデルはまだありません", "No public models yet")}</p>
+        <p>{t`公開しているモデルはまだありません`}</p>
         <Link to="/models" className="text-primary hover:underline">
-          {t("みんなのモデルを見る", "Browse community models")}
+          {t`みんなのモデルを見る`}
         </Link>
       </div>
     )
@@ -86,7 +86,7 @@ export default function UserModels() {
   return (
     <section className="space-y-3 pb-10">
       <h2 className="font-bold text-base">
-        {t("公開しているモデル・LoRA", "Models & LoRAs")}
+        {t`公開しているモデル・LoRA`}
         <span className="ml-2 font-normal text-muted-foreground text-sm">
           {data.models.length}
         </span>

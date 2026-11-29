@@ -1,9 +1,9 @@
+import { useLingui } from "@lingui/react/macro"
 import { useQuery } from "@apollo/client/index"
 import { graphql } from "gql.tada"
 import { XIcon } from "lucide-react"
 import { useEffect, useRef, useState } from "react"
 import { Button } from "~/components/ui/button"
-import { useTranslation } from "~/hooks/use-translation"
 import { useViewerRatings } from "~/hooks/use-viewer-ratings"
 import {
   readSensitiveNewWorksProgress,
@@ -25,7 +25,7 @@ type Props = {
  * 前回見たときからの新着の数を出し、増えた分だけずらして前回の位置に戻す
  */
 export function SensitiveContinueBanner(props: Props): React.ReactNode {
-  const t = useTranslation()
+  const { t } = useLingui()
   const { isReady, sensitiveRatings } = useViewerRatings()
   const [previous, setPrevious] = useState<SensitiveNewWorksProgress | null>(
     null,
@@ -83,11 +83,8 @@ export function SensitiveContinueBanner(props: Props): React.ReactNode {
     <div className="flex items-center gap-2 rounded-lg border bg-muted/40 px-3 py-2 text-sm">
       <p className="min-w-0 flex-1">
         {newCount > 0
-          ? t(
-              `前回から ${newCount.toLocaleString()} 件の新着があります`,
-              `${newCount.toLocaleString()} new works since your last visit`,
-            )
-          : t("前回の続きから見られます", "Pick up where you left off")}
+          ? t`前回から ${newCount.toLocaleString()} 件の新着があります`
+          : t`前回の続きから見られます`}
       </p>
       <Button
         size="sm"
@@ -96,15 +93,12 @@ export function SensitiveContinueBanner(props: Props): React.ReactNode {
         onClick={() => props.onResume(previous.page > 0 ? resumePage : 0)}
       >
         {previous.page > 0
-          ? t(
-              `続きから（${resumePage + 1}ページ目）`,
-              `Resume (page ${resumePage + 1})`,
-            )
-          : t("新着を見る", "See new works")}
+          ? t`続きから（${resumePage + 1}ページ目）`
+          : t({ message: `新着を見る`, context: "See new works" })}
       </Button>
       <button
         type="button"
-        aria-label={t("閉じる", "Close")}
+        aria-label={t`閉じる`}
         className="shrink-0 rounded p-1 text-muted-foreground hover:bg-muted"
         onClick={() => {
           setIsDismissed(true)

@@ -1,3 +1,4 @@
+import { useLingui } from "@lingui/react/macro"
 import {
   AI_MODEL_WORKS_PER_PAGE,
   parseAiModelWorksSearch,
@@ -207,7 +208,12 @@ export const meta: MetaFunction<typeof loader> = (props) => {
  */
 const toGeneratorModelMeta = (
   data: {
-    generation: { displayName: string; type: string; explanation: string; thumbnailImageURL: string | null }
+    generation: {
+      displayName: string
+      type: string
+      explanation: string
+      thumbnailImageURL: string | null
+    }
     detail: { ja: { summary: string }; en: { summary: string } } | null
   },
   lang: string | undefined,
@@ -245,6 +251,7 @@ const toGeneratorModelMeta = (
  */
 export default function ModelPage() {
   const t = useTranslation()
+  const { t: tl } = useLingui()
   const params = useParams()
 
   if (params.model === undefined) {
@@ -283,13 +290,10 @@ export default function ModelPage() {
     <>
       <AppJsonLdScript
         jsonLd={createCollectionJsonLd({
-          name: t(
-            `${model.name}の作品一覧`,
-            `Works generated with ${model.name}`,
-          ),
+          name: tl`${model.name}の作品一覧`,
           path: `/models/${encodeURIComponent(model.name)}${page > 0 ? `?page=${page}` : ""}`,
           lang: params.lang,
-          parents: [{ name: t("モデル一覧", "Models"), path: "/models" }],
+          parents: [{ name: tl`モデル一覧`, path: "/models" }],
           items: model.works.map((work) => ({
             name: t.workTitle(work.title, work.enTitle),
             path: `/posts/${work.id}`,

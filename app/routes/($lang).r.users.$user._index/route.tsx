@@ -1,10 +1,10 @@
+import { useLingui } from "@lingui/react/macro"
 import type { HeadersFunction, LoaderFunctionArgs } from "@remix-run/cloudflare"
 import { useLoaderData, useParams } from "@remix-run/react"
 import { graphql } from "gql.tada"
 import { UserRequestPlansSection } from "~/components/requests/user-request-plans-section"
 import { config } from "~/config"
 import { ParamsError } from "~/errors/params-error"
-import { useTranslation } from "~/hooks/use-translation"
 import { loaderClient } from "~/lib/loader-client"
 import {
   HomeNovelsWorkListItemFragment,
@@ -98,7 +98,7 @@ export const headers: HeadersFunction = () => ({
 export default function UserLayout() {
   const params = useParams<"user">()
 
-  const t = useTranslation()
+  const { t } = useLingui()
 
   if (params.user === undefined) {
     throw new ParamsError()
@@ -149,7 +149,7 @@ export default function UserLayout() {
         <UserFanzaItemsSection items={fanzaItems} />
         {popularWorks.length > 0 && (
           <UserWorksSection
-            title={t("人気の作品", "Popular")}
+            title={t`人気の作品`}
             link={`${basePath}/posts`}
             hasGridLayoutToggle
           >
@@ -158,29 +158,26 @@ export default function UserLayout() {
         )}
         {novelWorks.length !== 0 && (
           <HomeNovelsWorksSection
-            title={t("小説", "Novels")}
+            title={t({ message: `小説`, context: "Novels" })}
             works={novelWorks}
             isCropped={false}
           />
         )}
         {columnWorks.length !== 0 && (
           <HomeNovelsWorksSection
-            title={t("コラム", "Columns")}
+            title={t`コラム`}
             works={columnWorks}
             isCropped={false}
           />
         )}
         {videoWorks.length !== 0 && (
-          <UserWorksSection
-            title={t("動画", "Videos")}
-            link={`${basePath}/videos`}
-          >
+          <UserWorksSection title={t`動画`} link={`${basePath}/videos`}>
             <UserWorksGrid works={videoWorks} />
           </UserWorksSection>
         )}
         {!hasContents && (
           <p className="py-12 text-center text-muted-foreground text-sm">
-            {t("まだ R18 の作品がありません", "No R18 works yet")}
+            {t`まだ R18 の作品がありません`}
           </p>
         )}
         <UserSupportRankingSection

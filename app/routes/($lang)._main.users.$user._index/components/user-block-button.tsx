@@ -1,10 +1,10 @@
+import { useLingui } from "@lingui/react/macro"
 import { useApolloClient, useMutation } from "@apollo/client/index"
 import { graphql } from "gql.tada"
 import { LoaderIcon } from "lucide-react"
 import { useState } from "react"
 import { toast } from "sonner"
 import { Button, type ButtonProps } from "~/components/ui/button"
-import { useTranslation } from "~/hooks/use-translation"
 
 type Props = {
   id: string
@@ -13,7 +13,7 @@ type Props = {
 } & Pick<ButtonProps, "variant">
 
 export function UserBlockButton(props: Props) {
-  const t = useTranslation()
+  const { t } = useLingui()
   const apolloClient = useApolloClient()
   const [block, { loading: isBlockLoading }] = useMutation(blockUserMutation)
   const [unBlock, { loading: isUnBlockLoading }] =
@@ -46,10 +46,10 @@ export function UserBlockButton(props: Props) {
           },
         },
       })
-      toast(t("ユーザーをブロックしました", "Blocked the user"))
+      toast(t`ユーザーをブロックしました`)
     } catch {
       updateBlockedState(false)
-      toast(t("ブロックの設定に失敗しました", "Failed to update block setting"))
+      toast(t`ブロックの設定に失敗しました`)
     } finally {
       setIsLoading(false)
     }
@@ -66,10 +66,10 @@ export function UserBlockButton(props: Props) {
           },
         },
       })
-      toast(t("ユーザーのブロックを解除しました", "Unblocked the user"))
+      toast(t`ユーザーのブロックを解除しました`)
     } catch {
       updateBlockedState(true)
-      toast(t("ブロックの設定に失敗しました", "Failed to update block setting"))
+      toast(t`ブロックの設定に失敗しました`)
     } finally {
       setIsLoading(false)
     }
@@ -85,9 +85,9 @@ export function UserBlockButton(props: Props) {
           <LoaderIcon />
         </span>
       ) : isBlocked ? (
-        t("ブロック解除", "Unblock")
+        t`ブロック解除`
       ) : (
-        t("ブロック", "Block")
+        t`ブロック`
       )}
     </Button>
   )

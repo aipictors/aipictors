@@ -1,3 +1,4 @@
+import { useLingui } from "@lingui/react/macro"
 import {
   CheckIcon,
   CopyIcon,
@@ -51,6 +52,7 @@ const formatWeight = (value: number) =>
  */
 export function OfficialLoraArticle(props: Props) {
   const t = useTranslation()
+  const { t: tl } = useLingui()
 
   const name = props.detail?.name ?? props.lora?.name ?? ""
   const text = props.detail
@@ -89,14 +91,14 @@ export function OfficialLoraArticle(props: Props) {
 
   const rows = props.detail
     ? [
-        { label: t("作者", "Creator"), value: props.detail.creator },
+        { label: tl`作者`, value: props.detail.creator },
         {
-          label: t("ベースモデル", "Base model"),
+          label: tl`ベースモデル`,
           value: props.detail.baseModel,
         },
-        { label: t("バージョン", "Version"), value: props.detail.versionName },
-        { label: t("公開日", "Published"), value: props.detail.publishedAt },
-        { label: t("利用条件", "License"), value: text?.license },
+        { label: tl`バージョン`, value: props.detail.versionName },
+        { label: tl`公開日`, value: props.detail.publishedAt },
+        { label: tl`利用条件`, value: text?.license },
       ].filter(
         (row): row is { label: string; value: string } =>
           typeof row.value === "string" && row.value.trim().length > 0,
@@ -116,15 +118,13 @@ export function OfficialLoraArticle(props: Props) {
         <BreadcrumbList>
           <BreadcrumbItem>
             <BreadcrumbLink asChild>
-              <Link to="/">{t("ホーム", "Home")}</Link>
+              <Link to="/">{tl`ホーム`}</Link>
             </BreadcrumbLink>
           </BreadcrumbItem>
           <BreadcrumbSeparator />
           <BreadcrumbItem>
             <BreadcrumbLink asChild>
-              <Link to="/models/library">
-                {t("モデルライブラリ", "Model library")}
-              </Link>
+              <Link to="/models/library">{tl`モデルライブラリ`}</Link>
             </BreadcrumbLink>
           </BreadcrumbItem>
           <BreadcrumbSeparator />
@@ -145,7 +145,7 @@ export function OfficialLoraArticle(props: Props) {
         )}
         <div className="flex min-w-0 flex-1 flex-col gap-3">
           <div className="flex flex-wrap items-center gap-1.5">
-            <Badge variant="secondary">{t("公式 LoRA", "Official LoRA")}</Badge>
+            <Badge variant="secondary">{tl`公式 LoRA`}</Badge>
             <Badge variant="outline">{familyLabel}</Badge>
             {props.detail && props.detail.baseModel !== "SDXL 1.0" && (
               <Badge variant="outline">{props.detail.baseModel}</Badge>
@@ -162,7 +162,7 @@ export function OfficialLoraArticle(props: Props) {
           )}
           <div className="flex flex-col gap-1.5 rounded-xl border p-3">
             <span className="text-muted-foreground text-xs">
-              {t("プロンプトに入れる例", "Add this to your prompt")}
+              {tl`プロンプトに入れる例`}
             </span>
             <div className="flex items-center gap-2">
               <code className="min-w-0 flex-1 break-all text-sm">
@@ -172,7 +172,7 @@ export function OfficialLoraArticle(props: Props) {
                 variant="ghost"
                 size="icon"
                 onClick={onCopy}
-                aria-label={t("コピー", "Copy")}
+                aria-label={tl`コピー`}
               >
                 {isCopied ? (
                   <CheckIcon className="size-4" />
@@ -183,10 +183,7 @@ export function OfficialLoraArticle(props: Props) {
             </div>
             {weightRange && (
               <span className="text-muted-foreground text-xs">
-                {t(
-                  `強さの目安: ${weightRange}（おすすめ ${formatWeight(weight)}）`,
-                  `Strength: ${weightRange} (recommended ${formatWeight(weight)})`,
-                )}
+                {tl`強さの目安: ${weightRange}（おすすめ ${formatWeight(weight)}）`}
               </span>
             )}
           </div>
@@ -194,21 +191,16 @@ export function OfficialLoraArticle(props: Props) {
             <Button asChild>
               <Link to={`/generation?lora=${encodeURIComponent(name)}`}>
                 <WandSparklesIcon className="mr-2 size-4" />
-                {t("この LoRA で生成", "Generate with this LoRA")}
+                {tl`この LoRA で生成`}
               </Link>
             </Button>
             <Button asChild variant="secondary">
-              <Link to="/models/library">
-                {t("ほかの LoRA を探す", "Browse more LoRAs")}
-              </Link>
+              <Link to="/models/library">{tl`ほかの LoRA を探す`}</Link>
             </Button>
           </div>
           {family === "SDXL" && (
             <p className="text-muted-foreground text-xs">
-              {t(
-                "SDXL 系（SDXL・Illustrious・NoobAI など）のモデルで効きます。SD1.5・SD2 や Z-Image などのモデルでは反映されません。",
-                "Works with SDXL-family models (SDXL, Illustrious, NoobAI and more). It has no effect on SD1.5/SD2 or DiT models such as Z-Image.",
-              )}
+              {tl`SDXL 系（SDXL・Illustrious・NoobAI など）のモデルで効きます。SD1.5・SD2 や Z-Image などのモデルでは反映されません。`}
             </p>
           )}
         </div>
@@ -216,7 +208,7 @@ export function OfficialLoraArticle(props: Props) {
 
       {images.length > 1 && (
         <section className="flex flex-col gap-2">
-          <h2 className="font-bold text-base">{t("作例", "Examples")}</h2>
+          <h2 className="font-bold text-base">{tl`作例`}</h2>
           <ul className="grid grid-cols-2 gap-2 md:grid-cols-4">
             {images.map((url) => (
               <li key={url}>
@@ -232,14 +224,8 @@ export function OfficialLoraArticle(props: Props) {
           {props.detail && (
             <p className="text-muted-foreground text-xs">
               {props.detail.imagesByAipictors
-                ? t(
-                    "作例は Aipictors の生成機でこの LoRA を使って生成した画像です。",
-                    "Example images were generated with this LoRA on Aipictors.",
-                  )
-                : t(
-                    "作例は配布元（Civitai）で公開されている画像です。",
-                    "Example images are from the original page on Civitai.",
-                  )}
+                ? tl`作例は Aipictors の生成機でこの LoRA を使って生成した画像です。`
+                : tl`作例は配布元（Civitai）で公開されている画像です。`}
             </p>
           )}
         </section>
@@ -249,7 +235,7 @@ export function OfficialLoraArticle(props: Props) {
         <section className="flex flex-col gap-4 rounded-2xl border p-4 md:p-5">
           <h2 className="flex items-center gap-1.5 font-bold text-base md:text-lg">
             <InfoIcon className="size-5 text-muted-foreground" />
-            {t(`${title}について`, `About ${title}`)}
+            {tl`${title}について`}
           </h2>
           {text.summary.length > 0 && (
             <p className="whitespace-pre-line text-sm leading-relaxed">
@@ -258,7 +244,7 @@ export function OfficialLoraArticle(props: Props) {
           )}
           {text.features.length > 0 && (
             <div className="flex flex-col gap-1.5">
-              <h3 className="font-bold text-sm">{t("特徴", "Highlights")}</h3>
+              <h3 className="font-bold text-sm">{tl`特徴`}</h3>
               <ul className="list-disc space-y-1 pl-5 text-sm leading-relaxed">
                 {text.features.map((feature) => (
                   <li key={feature}>{feature}</li>
@@ -270,7 +256,7 @@ export function OfficialLoraArticle(props: Props) {
             <div className="flex flex-col gap-1.5 rounded-xl bg-muted/50 p-3">
               <h3 className="flex items-center gap-1 font-bold text-sm">
                 <LightbulbIcon className="size-4 text-amber-500" />
-                {t("使い方のコツ", "Tips")}
+                {tl`使い方のコツ`}
               </h3>
               <ul className="list-disc space-y-1 pl-5 text-sm leading-relaxed">
                 {text.tips.map((tip) => (
@@ -281,9 +267,7 @@ export function OfficialLoraArticle(props: Props) {
           )}
           {triggerWords.length > 0 && (
             <div className="flex flex-col gap-1.5">
-              <h3 className="font-bold text-sm">
-                {t("トリガーワード", "Trigger words")}
-              </h3>
+              <h3 className="font-bold text-sm">{tl`トリガーワード`}</h3>
               <ul className="flex flex-wrap gap-1.5">
                 {triggerWords.map((word) => (
                   <li key={word}>
@@ -312,17 +296,11 @@ export function OfficialLoraArticle(props: Props) {
               rel="noopener noreferrer nofollow"
               className="inline-flex w-fit items-center gap-1 text-sm underline underline-offset-2 hover:text-foreground"
             >
-              {t(
-                `${props.detail.source.label}で見る`,
-                `View on ${props.detail.source.label}`,
-              )}
+              {tl`${props.detail.source.label}で見る`}
               <ExternalLinkIcon className="size-3.5" />
             </a>
             <p className="text-muted-foreground text-xs">
-              {t(
-                `紹介文は${props.detail.source.label}で公開されている情報をもとに、Aipictors がまとめたものです。LoRA の権利は作者にあります。`,
-                `Summarized by Aipictors from information published on ${props.detail.source.label}. All rights to the LoRA belong to its creator.`,
-              )}
+              {tl`紹介文は${props.detail.source.label}で公開されている情報をもとに、Aipictors がまとめたものです。LoRA の権利は作者にあります。`}
             </p>
           </div>
         </section>
@@ -330,9 +308,7 @@ export function OfficialLoraArticle(props: Props) {
 
       {props.related.length > 0 && (
         <section className="flex flex-col gap-2">
-          <h2 className="font-bold text-base">
-            {t("ほかの公式 LoRA", "More official LoRAs")}
-          </h2>
+          <h2 className="font-bold text-base">{tl`ほかの公式 LoRA`}</h2>
           <ul className="grid grid-cols-3 gap-2 md:grid-cols-6">
             {props.related.map((item) => (
               <li key={item.name}>

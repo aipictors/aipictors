@@ -1,3 +1,4 @@
+import { useLingui } from "@lingui/react/macro"
 import type { MetaFunction } from "@remix-run/cloudflare"
 import { useParams, useSearchParams } from "@remix-run/react"
 import {
@@ -62,6 +63,7 @@ export default function RequestDetailPage() {
   const [searchParams] = useSearchParams()
   const auth = useContext(AuthContext)
   const t = useTranslation()
+  const { t: tl } = useLingui()
   const id = String(params.request ?? "")
   const [request, setRequest] = useState<CoinRequest | null>(null)
   const [users, setUsers] = useState<RequestUsers>({})
@@ -115,7 +117,7 @@ export default function RequestDetailPage() {
     return (
       <div className="mx-auto max-w-md px-6 py-16 text-center">
         <Button asChild className="rounded-full">
-          <Link to="/login">{t("ログインして見る", "Log in to view")}</Link>
+          <Link to="/login">{tl`ログインして見る`}</Link>
         </Button>
       </div>
     )
@@ -148,21 +150,16 @@ export default function RequestDetailPage() {
         className="flex w-fit items-center gap-1 text-muted-foreground text-sm hover:text-foreground"
       >
         <ChevronLeft className="size-4" />
-        {t("依頼の管理", "Manage requests")}
+        {tl({ message: `依頼の管理`, context: "Manage requests" })}
       </Link>
 
       {searchParams.get("created") === "1" && request.status === "PENDING" && (
         <div className="flex items-start gap-3 rounded-2xl bg-gradient-to-r from-sky-500 to-indigo-500 p-4 text-white">
           <PartyPopper className="size-6 shrink-0" />
           <div>
-            <p className="font-bold">
-              {t("リクエストを送りました", "Request sent")}
-            </p>
+            <p className="font-bold">{tl`リクエストを送りました`}</p>
             <p className="text-sm text-white/90">
-              {t(
-                `クリエイターの承諾を待っています（${formatDateTime(request.respondBy)} まで）。返事がなければコインは全額戻ります。`,
-                `Waiting for the creator to accept (until ${formatDateTime(request.respondBy)}). If there is no reply, all your coins are returned.`,
-              )}
+              {tl`クリエイターの承諾を待っています（${formatDateTime(request.respondBy)} まで）。返事がなければコインは全額戻ります。`}
             </p>
           </div>
         </div>
@@ -173,15 +170,12 @@ export default function RequestDetailPage() {
           <div className="min-w-0">
             <p className="text-muted-foreground text-xs">
               {isCreator
-                ? t("受けた依頼", "Received request")
-                : t("出した依頼", "Sent request")}
-              {t("・", " · ")}
+                ? tl({ message: `受けた依頼`, context: "Received request" })
+                : tl({ message: `出した依頼`, context: "Sent request" })}
+              {tl`・`}
               {request.planTitle
-                ? t(
-                    `プラン「${request.planTitle}」`,
-                    `Plan "${request.planTitle}"`,
-                  )
-                : t("自由リクエスト", "Open request")}
+                ? tl`プラン「${request.planTitle}」`
+                : tl`自由リクエスト`}
             </p>
             <h1 className="mt-1 font-bold text-lg leading-snug">
               {request.title}
@@ -192,9 +186,7 @@ export default function RequestDetailPage() {
         <div className="flex items-center justify-between gap-3">
           <div className="flex items-center gap-2 text-sm">
             <span className="text-muted-foreground">
-              {isCreator
-                ? t("依頼者", "Requester")
-                : t("クリエイター", "Creator")}
+              {isCreator ? tl`依頼者` : tl`クリエイター`}
             </span>
             <RequestUserChip user={other} />
           </div>
@@ -219,7 +211,7 @@ export default function RequestDetailPage() {
 
       {(request.deliveryImageUrls.length > 0 || request.deliveredWorkId) && (
         <section className="flex flex-col gap-3 rounded-3xl border p-4">
-          <h2 className="font-bold">{t("納品", "Delivery")}</h2>
+          <h2 className="font-bold">{tl`納品`}</h2>
           {request.deliveryMessage && (
             <p className="whitespace-pre-wrap text-sm">
               {request.deliveryMessage}
@@ -229,10 +221,7 @@ export default function RequestDetailPage() {
           {request.deliveryImageUrls.length > 0 && (
             <p className="flex items-center gap-1 text-muted-foreground text-xs">
               <Download className="size-3.5" />
-              {t(
-                "画像・動画をタップすると元のファイルで開きます（保存できます）",
-                "Tap an image or video to open the original file (you can save it)",
-              )}
+              {tl`画像・動画をタップすると元のファイルで開きます（保存できます）`}
             </p>
           )}
           {request.deliveredWorkId && (
@@ -240,16 +229,14 @@ export default function RequestDetailPage() {
               to={`/posts/${request.deliveredWorkId}`}
               className="text-sm underline"
             >
-              {t("投稿された作品を見る", "View the posted work")}
+              {tl`投稿された作品を見る`}
             </Link>
           )}
         </section>
       )}
 
       <section className="flex flex-col gap-3 rounded-3xl border p-4">
-        <h2 className="font-bold">
-          {t("リクエストの内容", "Request details")}
-        </h2>
+        <h2 className="font-bold">{tl`リクエストの内容`}</h2>
         <div className="flex flex-col gap-1">
           <AutoTranslatedText
             text={request.body}
@@ -258,29 +245,14 @@ export default function RequestDetailPage() {
         </div>
         <RequestImageGrid urls={request.referenceImageUrls} />
         <div className="flex flex-wrap gap-2 text-muted-foreground text-xs">
-          <span>
-            {t(
-              `納期 ${request.deliveryDays} 日`,
-              `Delivery: ${request.deliveryDays} days`,
-            )}
-          </span>
-          <span>
-            {t(
-              `修正 残り ${request.revisionLeft} 回`,
-              `Revisions left: ${request.revisionLeft}`,
-            )}
-          </span>
+          <span>{tl`納期 ${request.deliveryDays} 日`}</span>
+          <span>{tl`修正 残り ${request.revisionLeft} 回`}</span>
           {request.isR18 && (
             <span className="font-bold text-rose-500">
-              {t("R18（報酬の対象外）", "R18 (not eligible for rewards)")}
+              {tl`R18（報酬の対象外）`}
             </span>
           )}
-          <span>
-            {t(
-              `申し込み ${formatDateTime(request.createdAt)}`,
-              `Applied ${formatDateTime(request.createdAt)}`,
-            )}
-          </span>
+          <span>{tl`申し込み ${formatDateTime(request.createdAt)}`}</span>
         </div>
         {request.escrow && (
           <p className="rounded-xl bg-muted/60 px-3 py-2 text-xs">
@@ -306,25 +278,13 @@ export default function RequestDetailPage() {
         type="button"
         className="flex w-fit items-center gap-1 text-muted-foreground text-xs hover:text-foreground"
         onClick={async () => {
-          const reason = window.prompt(
-            t(
-              "通報の理由（運営だけが見ます）",
-              "Reason for reporting (only visible to staff)",
-            ),
-          )
+          const reason = window.prompt(tl`通報の理由（運営だけが見ます）`)
           if (reason)
-            await act(
-              "report",
-              { reason },
-              t(
-                "通報しました。運営が確認します",
-                "Reported. Our staff will review it",
-              ),
-            )
+            await act("report", { reason }, tl`通報しました。運営が確認します`)
         }}
       >
         <Flag className="size-3.5" />
-        {t("この取引を運営に知らせる", "Report this request to staff")}
+        {tl`この取引を運営に知らせる`}
       </button>
     </div>
   )
@@ -340,7 +300,7 @@ function ShowcaseSettings(props: {
     success?: string,
   ) => Promise<boolean>
 }) {
-  const t = useTranslation()
+  const { t } = useLingui()
   const { request } = props
   const closedWithoutWork = [
     "DECLINED",
@@ -359,33 +319,18 @@ function ShowcaseSettings(props: {
   const status = (() => {
     if (!allowed) return null
     if (!done) {
-      return t(
-        "取引が完了すると、透かし入りで実績に載ります",
-        "It will be shown with a watermark once the request is completed",
-      )
+      return t`取引が完了すると、透かし入りで実績に載ります`
     }
     if (request.showcaseImageUrls === null) {
-      return t(
-        "透かし入りの画像を準備しています（数分かかります）",
-        "Preparing the watermarked image (takes a few minutes)",
-      )
+      return t`透かし入りの画像を準備しています（数分かかります）`
     }
     if (request.showcaseImageUrls?.length === 0) {
-      return t(
-        "載せられる画像がありませんでした",
-        "There were no images that could be shown",
-      )
+      return t`載せられる画像がありませんでした`
     }
     if (request.showcaseHidden) {
-      return t(
-        "クリエイターが実績に載せていません",
-        "The creator has chosen not to show it",
-      )
+      return t`クリエイターが実績に載せていません`
     }
-    return t(
-      "プランとクリエイターのページの実績に載っています",
-      "Shown on the plan and the creator's profile",
-    )
+    return t`プランとクリエイターのページの実績に載っています`
   })()
 
   return (
@@ -393,19 +338,13 @@ function ShowcaseSettings(props: {
       <div className="flex items-start justify-between gap-3">
         <div className="min-w-0">
           <p className="flex flex-wrap items-center gap-2 font-bold text-sm">
-            {t("実績としての公開", "Showing as a work")}
+            {t`実績としての公開`}
             <RequestShowcaseBadge />
           </p>
           <p className="text-muted-foreground text-xs">
             {isCreator
-              ? t(
-                  "依頼者が、完成した作品を実績として公開することを許可しています（透かし入り）",
-                  "The requester allows the finished work to be shown (watermarked)",
-                )
-              : t(
-                  "完成した作品を、透かしを入れてクリエイターのプランやマイページの実績に載せてよいか選べます。いつでも変えられます",
-                  "Choose whether the finished work may be shown with a watermark on the creator's plan and profile. You can change this anytime",
-                )}
+              ? t`依頼者が、完成した作品を実績として公開することを許可しています（透かし入り）`
+              : t`完成した作品を、透かしを入れてクリエイターのプランやマイページの実績に載せてよいか選べます。いつでも変えられます`}
           </p>
         </div>
         <Switch
@@ -416,16 +355,12 @@ function ShowcaseSettings(props: {
               ? props.act(
                   "showcase-hide",
                   { hidden: !value },
-                  value
-                    ? t("実績に載せました", "Now shown in your works")
-                    : t("実績から外しました", "Removed from your works"),
+                  value ? t`実績に載せました` : t`実績から外しました`,
                 )
               : props.act(
                   "showcase",
                   { allowed: value },
-                  value
-                    ? t("公開を許可しました", "Permission granted")
-                    : t("許可を取り消しました", "Permission withdrawn"),
+                  value ? t`公開を許可しました` : t`許可を取り消しました`,
                 )
           }
         />
@@ -452,19 +387,18 @@ function ShowcaseSettings(props: {
 
 function Deadline(props: { request: CoinRequest; isCreator: boolean }) {
   const t = useTranslation()
+  const { t: tl } = useLingui()
   const r = props.request
   const line = (() => {
     if (r.status === "PENDING")
       return {
-        label: props.isCreator
-          ? t("承諾の期限", "Accept by")
-          : t("承諾待ち（期限）", "Awaiting acceptance (deadline)"),
+        label: props.isCreator ? tl`承諾の期限` : tl`承諾待ち（期限）`,
         at: r.respondBy,
       }
-    if (r.status === "ACCEPTED") return { label: t("納期", "Due"), at: r.dueAt }
+    if (r.status === "ACCEPTED") return { label: tl`納期`, at: r.dueAt }
     if (r.status === "DELIVERED")
       return {
-        label: t("自動で受け取り完了", "Auto-completes"),
+        label: tl`自動で受け取り完了`,
         at: r.autoCompleteAt,
       }
     return null
@@ -504,6 +438,7 @@ function ActionPanel(props: {
 }) {
   const { request: r, isCreator, act, busy } = props
   const t = useTranslation()
+  const { t: tl } = useLingui()
   const [mode, setMode] = useState<null | "decline" | "deliver" | "revise">(
     null,
   )
@@ -515,11 +450,8 @@ function ActionPanel(props: {
   if (isCreator && r.status === "PENDING") {
     return (
       <Panel
-        title={t("リクエストが届きました", "You received a request")}
-        body={t(
-          "内容を確認して、承諾かお断りをしてください。お断りするとコインは依頼者に全額戻ります。",
-          "Check the details and accept or decline. If you decline, all coins are returned to the requester.",
-        )}
+        title={tl`リクエストが届きました`}
+        body={tl`内容を確認して、承諾かお断りをしてください。お断りするとコインは依頼者に全額戻ります。`}
       >
         {mode === "decline" ? (
           <>
@@ -527,10 +459,7 @@ function ActionPanel(props: {
               value={text}
               onChange={(e) => setText(e.target.value)}
               rows={3}
-              placeholder={t(
-                "お断りの理由（任意・依頼者に表示されます）",
-                "Reason for declining (optional, shown to the requester)",
-              )}
+              placeholder={tl`お断りの理由（任意・依頼者に表示されます）`}
             />
             <div className="flex gap-2">
               <Button
@@ -538,21 +467,17 @@ function ActionPanel(props: {
                 className={btn}
                 onClick={() => setMode(null)}
               >
-                {t("戻る", "Back")}
+                {tl`戻る`}
               </Button>
               <Button
                 variant="destructive"
                 className={btn}
                 disabled={busy !== null}
                 onClick={() =>
-                  act(
-                    "decline",
-                    { reason: text },
-                    t("お断りしました", "Request declined"),
-                  )
+                  act("decline", { reason: text }, tl`お断りしました`)
                 }
               >
-                {t("お断りする", "Decline")}
+                {tl`お断りする`}
               </Button>
             </div>
           </>
@@ -563,26 +488,19 @@ function ActionPanel(props: {
               className={btn}
               onClick={() => setMode("decline")}
             >
-              {t("お断りする", "Decline")}
+              {tl`お断りする`}
             </Button>
             <Button
               className={btn}
               disabled={busy !== null}
               onClick={() =>
-                act(
-                  "accept",
-                  {},
-                  t(
-                    "承諾しました。納期までに納品してください",
-                    "Accepted. Please deliver by the due date",
-                  ),
-                )
+                act("accept", {}, tl`承諾しました。納期までに納品してください`)
               }
             >
               {busy === "accept" ? (
                 <Loader2 className="size-5 animate-spin" />
               ) : (
-                t("承諾する", "Accept")
+                tl`承諾する`
               )}
             </Button>
           </div>
@@ -595,11 +513,8 @@ function ActionPanel(props: {
     const workId = workUrl.match(/(\d{3,})/)?.[1] ?? null
     return (
       <Panel
-        title={t("制作中", "In progress")}
-        body={t(
-          "できあがったら画像（アニメーション画像・動画も可）を納品してください。依頼者が受け取りを完了すると取引完了です。",
-          "Deliver the images when they're ready. The request is completed when the requester confirms receipt.",
-        )}
+        title={tl`制作中`}
+        body={tl`できあがったら画像（アニメーション画像・動画も可）を納品してください。依頼者が受け取りを完了すると取引完了です。`}
       >
         {mode === "deliver" ? (
           <>
@@ -608,41 +523,29 @@ function ActionPanel(props: {
               onChange={setImages}
               max={10}
               maxSide={4096}
-              label={t("納品", "Delivery")}
+              label={tl`納品`}
               allowMotion
             />
             <p className="text-muted-foreground text-xs">
-              {t(
-                "アニメーション画像（GIF / APNG / WebP）・動画（mp4 / webm / mov、32MBまで）も、そのままの形式で納品できます。",
-                "Animated images (GIF / APNG / WebP) and videos (mp4 / webm / mov, up to 32MB) are delivered as they are.",
-              )}
+              {tl`アニメーション画像（GIF / APNG / WebP）・動画（mp4 / webm / mov、32MBまで）も、そのままの形式で納品できます。`}
             </p>
             <Textarea
               value={text}
               onChange={(e) => setText(e.target.value)}
               rows={3}
-              placeholder={t("メッセージ（任意）", "Message (optional)")}
+              placeholder={tl`メッセージ（任意）`}
             />
             <Input
               value={workUrl}
               onChange={(e) => setWorkUrl(e.target.value)}
-              placeholder={t(
-                "作品として投稿した場合は作品の URL（任意）",
-                "URL of the work, if you posted it (optional)",
-              )}
+              placeholder={tl`作品として投稿した場合は作品の URL（任意）`}
             />
             <p className="text-muted-foreground text-xs">
-              {t(
-                "作品として投稿するかは自由です。投稿する場合は",
-                "Posting it as a work is up to you. To post it, use",
-              )}
+              {tl`作品として投稿するかは自由です。投稿する場合は`}
               <Link to="/new/image" target="_blank" className="mx-1 underline">
-                {t("新規投稿", "New post")}
+                {tl`新規投稿`}
               </Link>
-              {t(
-                "で投稿してから URL を入れてください。",
-                "first, then enter the URL.",
-              )}
+              {tl`で投稿してから URL を入れてください。`}
             </p>
             <div className="flex gap-2">
               <Button
@@ -650,7 +553,7 @@ function ActionPanel(props: {
                 className={btn}
                 onClick={() => setMode(null)}
               >
-                {t("戻る", "Back")}
+                {tl`戻る`}
               </Button>
               <Button
                 className={btn}
@@ -660,7 +563,7 @@ function ActionPanel(props: {
                     await act(
                       "deliver",
                       { imageUrls: images, message: text, workId },
-                      t("納品しました", "Delivered"),
+                      tl`納品しました`,
                     )
                   ) {
                     setMode(null)
@@ -668,7 +571,7 @@ function ActionPanel(props: {
                   }
                 }}
               >
-                {t("納品する", "Deliver")}
+                {tl`納品する`}
               </Button>
             </div>
           </>
@@ -677,7 +580,7 @@ function ActionPanel(props: {
             className={cn(btn, "w-full")}
             onClick={() => setMode("deliver")}
           >
-            {t("納品する", "Deliver")}
+            {tl`納品する`}
           </Button>
         )}
       </Panel>
@@ -687,11 +590,8 @@ function ActionPanel(props: {
   if (!isCreator && r.status === "PENDING") {
     return (
       <Panel
-        title={t("承諾を待っています", "Waiting for acceptance")}
-        body={t(
-          "承諾されるまでは取り下げられます。取り下げるとコインは全額戻ります。",
-          "You can withdraw until it is accepted. If you withdraw, all your coins are returned.",
-        )}
+        title={tl`承諾を待っています`}
+        body={tl`承諾されるまでは取り下げられます。取り下げるとコインは全額戻ります。`}
       >
         <Button
           variant="secondary"
@@ -699,22 +599,11 @@ function ActionPanel(props: {
           disabled={busy !== null}
           onClick={() =>
             window.confirm(
-              t(
-                "リクエストを取り下げますか？コインは全額戻ります",
-                "Withdraw this request? All your coins will be returned",
-              ),
-            ) &&
-            act(
-              "cancel",
-              {},
-              t(
-                "取り下げました。コインを返却しました",
-                "Withdrawn. Your coins have been returned",
-              ),
-            )
+              tl`リクエストを取り下げますか？コインは全額戻ります`,
+            ) && act("cancel", {}, tl`取り下げました。コインを返却しました`)
           }
         >
-          {t("取り下げる", "Withdraw")}
+          {tl`取り下げる`}
         </Button>
       </Panel>
     )
@@ -723,21 +612,11 @@ function ActionPanel(props: {
   if (!isCreator && r.status === "ACCEPTED") {
     return (
       <Panel
-        title={
-          props.overdue
-            ? t("納期を過ぎています", "Past the due date")
-            : t("制作中です", "In progress")
-        }
+        title={props.overdue ? tl`納期を過ぎています` : tl`制作中です`}
         body={
           props.overdue
-            ? t(
-                "キャンセルするとコインは全額戻ります。納期から 3 日たつと自動でキャンセルされます。",
-                "If you cancel, all your coins are returned. It is canceled automatically 3 days after the due date.",
-              )
-            : t(
-                "納品されたらお知らせします。メッセージでやり取りもできます。",
-                "We'll notify you when it's delivered. You can also exchange messages.",
-              )
+            ? tl`キャンセルするとコインは全額戻ります。納期から 3 日たつと自動でキャンセルされます。`
+            : tl`納品されたらお知らせします。メッセージでやり取りもできます。`
         }
       >
         {props.overdue && (
@@ -746,17 +625,10 @@ function ActionPanel(props: {
             className={cn(btn, "w-full")}
             disabled={busy !== null}
             onClick={() =>
-              act(
-                "cancel",
-                {},
-                t(
-                  "キャンセルしました。コインを返却しました",
-                  "Canceled. Your coins have been returned",
-                ),
-              )
+              act("cancel", {}, tl`キャンセルしました。コインを返却しました`)
             }
           >
-            {t("キャンセルしてコインを戻す", "Cancel and get coins back")}
+            {tl`キャンセルしてコインを戻す`}
           </Button>
         )}
       </Panel>
@@ -766,11 +638,8 @@ function ActionPanel(props: {
   if (!isCreator && r.status === "DELIVERED") {
     return (
       <Panel
-        title={t("納品が届きました", "Delivery received")}
-        body={t(
-          "内容を確認して「受け取り完了」を押してください。7 日たつと自動で完了します。",
-          'Check the delivery and press "Confirm receipt". It completes automatically after 7 days.',
-        )}
+        title={tl`納品が届きました`}
+        body={tl`内容を確認して「受け取り完了」を押してください。7 日たつと自動で完了します。`}
       >
         {mode === "revise" ? (
           <>
@@ -778,10 +647,7 @@ function ActionPanel(props: {
               value={text}
               onChange={(e) => setText(e.target.value)}
               rows={3}
-              placeholder={t(
-                "直してほしいところを具体的に",
-                "Describe exactly what you'd like changed",
-              )}
+              placeholder={tl`直してほしいところを具体的に`}
             />
             <div className="flex gap-2">
               <Button
@@ -789,7 +655,7 @@ function ActionPanel(props: {
                 className={btn}
                 onClick={() => setMode(null)}
               >
-                {t("戻る", "Back")}
+                {tl`戻る`}
               </Button>
               <Button
                 className={btn}
@@ -799,13 +665,13 @@ function ActionPanel(props: {
                     await act(
                       "revise",
                       { message: text },
-                      t("修正をお願いしました", "Revision requested"),
+                      tl`修正をお願いしました`,
                     )
                   )
                     setMode(null)
                 }}
               >
-                {t("修正をお願いする", "Request a revision")}
+                {tl`修正をお願いする`}
               </Button>
             </div>
           </>
@@ -817,10 +683,7 @@ function ActionPanel(props: {
                 className={btn}
                 onClick={() => setMode("revise")}
               >
-                {t(
-                  `修正をお願いする（残り ${r.revisionLeft} 回）`,
-                  `Request a revision (${r.revisionLeft} left)`,
-                )}
+                {tl`修正をお願いする（残り ${r.revisionLeft} 回）`}
               </Button>
             )}
             <Button
@@ -828,22 +691,16 @@ function ActionPanel(props: {
               disabled={busy !== null}
               onClick={() =>
                 window.confirm(
-                  t(
-                    "受け取りを完了しますか？完了するとコインがクリエイターに渡ります",
-                    "Confirm receipt? Once confirmed, the coins go to the creator",
-                  ),
+                  tl`受け取りを完了しますか？完了するとコインがクリエイターに渡ります`,
                 ) &&
                 act(
                   "complete",
                   {},
-                  t(
-                    "取引が完了しました。ありがとうございました",
-                    "The request is complete. Thank you!",
-                  ),
+                  tl`取引が完了しました。ありがとうございました`,
                 )
               }
             >
-              {t("受け取り完了", "Confirm receipt")}
+              {tl`受け取り完了`}
             </Button>
           </div>
         )}
@@ -855,25 +712,13 @@ function ActionPanel(props: {
     ["DECLINED", "CANCELED", "EXPIRED", "ADMIN_CANCELED"].includes(r.status)
   ) {
     const reason: Record<string, string> = {
-      DECLINED: t(
-        "クリエイターがお断りしました。",
-        "The creator declined the request.",
-      ),
-      CANCELED: t(
-        "依頼は取り下げ・キャンセルされました。",
-        "The request was withdrawn or canceled.",
-      ),
+      DECLINED: tl`クリエイターがお断りしました。`,
+      CANCELED: tl`依頼は取り下げ・キャンセルされました。`,
       EXPIRED:
         r.closedReason === "overdue"
-          ? t(
-              "納期を過ぎたため自動でキャンセルされました。",
-              "It was canceled automatically because the due date passed.",
-            )
-          : t(
-              "期限までに承諾されませんでした。",
-              "It was not accepted before the deadline.",
-            ),
-      ADMIN_CANCELED: t("運営がキャンセルしました。", "Canceled by staff."),
+          ? tl`納期を過ぎたため自動でキャンセルされました。`
+          : tl`期限までに承諾されませんでした。`,
+      ADMIN_CANCELED: tl`運営がキャンセルしました。`,
     }
     const refund = isCreator
       ? ""
@@ -883,7 +728,7 @@ function ActionPanel(props: {
         )
     return (
       <Panel
-        title={t("この依頼は終了しました", "This request has ended")}
+        title={tl`この依頼は終了しました`}
         body={`${reason[r.status]}${refund}`}
       />
     )
@@ -909,33 +754,24 @@ function Panel(props: {
 
 function Settlement(props: { request: CoinRequest; isCreator: boolean }) {
   const t = useTranslation()
+  const { t: tl } = useLingui()
   const s = props.request.settlement
   if (!s) return null
   if (!props.isCreator) {
     return (
       <Panel
-        title={t("取引が完了しました", "Request completed")}
-        body={t(
-          "ご依頼ありがとうございました。納品された画像はいつでもこのページから見られます。",
-          "Thank you for your request. You can view the delivered images on this page at any time.",
-        )}
+        title={tl`取引が完了しました`}
+        body={tl`ご依頼ありがとうございました。納品された画像はいつでもこのページから見られます。`}
       />
     )
   }
   return (
     <section className="flex flex-col gap-2 rounded-3xl border border-emerald-300 bg-emerald-50 p-4 dark:border-emerald-500/30 dark:bg-emerald-500/10">
-      <p className="font-bold">
-        {t("取引が完了しました", "Request completed")}
-      </p>
+      <p className="font-bold">{tl`取引が完了しました`}</p>
       <dl className="grid gap-1 text-sm">
         {s.earnedYen > 0 && (
           <div className="flex justify-between">
-            <dt>
-              {t(
-                "報酬（7 日後から振込の対象）",
-                "Reward (eligible for payout after 7 days)",
-              )}
-            </dt>
+            <dt>{tl`報酬（7 日後から振込の対象）`}</dt>
             <dd className="font-bold">
               {t(
                 `${s.earnedYen.toLocaleString("ja-JP")} 円`,
@@ -946,7 +782,7 @@ function Settlement(props: { request: CoinRequest; isCreator: boolean }) {
         )}
         {s.premiumCoins > 0 && (
           <div className="flex justify-between">
-            <dt>{t("プレミアムコイン", "Premium coins")}</dt>
+            <dt>{tl`プレミアムコイン`}</dt>
             <dd className="font-bold">
               {formatCoins(s.premiumCoins, t.isEnglish)}
             </dd>
@@ -954,14 +790,14 @@ function Settlement(props: { request: CoinRequest; isCreator: boolean }) {
         )}
         {s.freeCoins > 0 && (
           <div className="flex justify-between">
-            <dt>{t("無料コイン", "Free coins")}</dt>
+            <dt>{tl`無料コイン`}</dt>
             <dd className="font-bold">
               {formatCoins(s.freeCoins, t.isEnglish)}
             </dd>
           </div>
         )}
         <div className="flex justify-between text-muted-foreground text-xs">
-          <dt>{t("手数料（10%）", "Fee (10%)")}</dt>
+          <dt>{tl`手数料（10%）`}</dt>
           <dd>
             {t(
               `${formatCoins(s.feeCoins)} コイン`,
@@ -972,7 +808,7 @@ function Settlement(props: { request: CoinRequest; isCreator: boolean }) {
       </dl>
       {s.earnedYen > 0 && (
         <Link to="/settings/creator-rewards" className="text-sm underline">
-          {t("報酬の明細と振込", "Reward details and payouts")}
+          {tl`報酬の明細と振込`}
         </Link>
       )}
     </section>
@@ -989,7 +825,7 @@ function MessageReactions(props: {
   busy: string | null
   act: ActFn
 }) {
-  const t = useTranslation()
+  const { t } = useLingui()
   const [open, setOpen] = useState(false)
   const reactions = props.message.reactions ?? []
   const myEmoji =
@@ -1011,8 +847,8 @@ function MessageReactions(props: {
           onClick={() => react(r.emoji)}
           aria-label={
             r.userId === props.viewerId
-              ? t("リアクションを外す", "Remove reaction")
-              : t("リアクション", "Reaction")
+              ? t`リアクションを外す`
+              : t`リアクション`
           }
           className={cn(
             "rounded-full border px-1.5 text-xs leading-5",
@@ -1028,7 +864,7 @@ function MessageReactions(props: {
             <button
               type="button"
               disabled={props.busy !== null}
-              aria-label={t("リアクションする", "React")}
+              aria-label={t`リアクションする`}
               className="flex size-6 items-center justify-center rounded-full text-muted-foreground hover:bg-muted hover:text-foreground"
             >
               <SmilePlus className="size-3.5" />
@@ -1075,7 +911,7 @@ function MessageThread(props: {
   busy: string | null
   act: ActFn
 }) {
-  const t = useTranslation()
+  const { t } = useLingui()
   const [text, setText] = useState("")
   const [images, setImages] = useState<string[]>([])
   const [showImages, setShowImages] = useState(false)
@@ -1093,7 +929,7 @@ function MessageThread(props: {
         }
       }}
     >
-      <h2 className="font-bold">{t("メッセージ", "Messages")}</h2>
+      <h2 className="font-bold">{t`メッセージ`}</h2>
       <div className="flex flex-col gap-2">
         {messages.map((m) => {
           if (m.senderUserId === null) {
@@ -1103,7 +939,7 @@ function MessageThread(props: {
                 className="mx-auto whitespace-pre-wrap rounded-full bg-muted px-3 py-1 text-center text-[11px] text-muted-foreground"
               >
                 <AutoTranslatedInline text={m.body} />
-                {t("・", " · ")}
+                {t`・`}
                 {formatDateTime(m.createdAt)}
               </p>
             )
@@ -1119,14 +955,8 @@ function MessageThread(props: {
                 )}
               >
                 {mine
-                  ? t(
-                      "メッセージの送信を取り消しました",
-                      "You unsent a message",
-                    )
-                  : t(
-                      "メッセージの送信が取り消されました",
-                      "This message was unsent",
-                    )}
+                  ? t`メッセージの送信を取り消しました`
+                  : t`メッセージの送信が取り消されました`}
               </p>
             )
           }
@@ -1172,21 +1002,18 @@ function MessageThread(props: {
                   <button
                     type="button"
                     disabled={props.busy !== null}
-                    aria-label={t("送信を取り消す", "Unsend")}
-                    title={t("送信を取り消す", "Unsend")}
+                    aria-label={t`送信を取り消す`}
+                    title={t`送信を取り消す`}
                     onClick={() => {
                       if (
                         confirm(
-                          t(
-                            "このメッセージの送信を取り消しますか？相手の画面からも消えます",
-                            "Unsend this message? It will also disappear for the other person.",
-                          ),
+                          t`このメッセージの送信を取り消しますか？相手の画面からも消えます`,
                         )
                       ) {
                         void props.act(
                           "unsend",
                           { messageId: m.id },
-                          t("送信を取り消しました", "Message unsent"),
+                          t`送信を取り消しました`,
                         )
                       }
                     }}
@@ -1218,10 +1045,7 @@ function MessageThread(props: {
           />
           {canSendMotion && (
             <p className="text-[11px] text-muted-foreground">
-              {t(
-                "アニメーション画像（GIF / APNG / WebP）・動画（mp4 / webm / mov、32MBまで）もそのまま送れます。納品のあとに追加で渡したいときにも使えます。",
-                "Animated images (GIF / APNG / WebP) and videos (mp4 / webm / mov, up to 32MB) are sent as they are, e.g. to add files after delivery.",
-              )}
+              {t`アニメーション画像（GIF / APNG / WebP）・動画（mp4 / webm / mov、32MBまで）もそのまま送れます。納品のあとに追加で渡したいときにも使えます。`}
             </p>
           )}
         </>
@@ -1234,19 +1058,19 @@ function MessageThread(props: {
           className="shrink-0 rounded-full"
           onClick={() => setShowImages((v) => !v)}
         >
-          {t("画像", "Images")}
+          {t`画像`}
         </Button>
         <Textarea
           value={text}
           onChange={(e) => setText(e.target.value)}
           rows={1}
-          placeholder={t("メッセージを書く", "Write a message")}
+          placeholder={t`メッセージを書く`}
           className="min-h-10 flex-1 resize-none"
         />
         <Button
           size="icon"
           className="shrink-0 rounded-full"
-          aria-label={t("送る", "Send")}
+          aria-label={t`送る`}
           disabled={
             props.busy !== null || (!text.trim() && images.length === 0)
           }
@@ -1266,10 +1090,7 @@ function MessageThread(props: {
         </Button>
       </div>
       <p className="text-[11px] text-muted-foreground">
-        {t(
-          "サイトの外での取引や連絡先の交換は禁止です。",
-          "Transactions outside the site and exchanging contact details are prohibited.",
-        )}
+        {t`サイトの外での取引や連絡先の交換は禁止です。`}
       </p>
     </section>
   )

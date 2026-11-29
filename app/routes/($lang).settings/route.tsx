@@ -1,3 +1,4 @@
+import { useLingui } from "@lingui/react/macro"
 import { Outlet, useLocation } from "@remix-run/react"
 import { useContext, useEffect, useState } from "react"
 import { AppCommonLayout } from "~/components/app/app-common-layout"
@@ -25,6 +26,7 @@ export default function SettingsLayout() {
   const authContext = useContext(AuthContext)
   const hasViewerSession = hasViewerRequestSession()
   const t = useTranslation()
+  const { t: tl } = useLingui()
   const location = useLocation()
   const page = findSettingsPage(location.pathname)
   const isIndex = isSettingsIndexPath(location.pathname)
@@ -74,7 +76,7 @@ export default function SettingsLayout() {
             {isIndex && (
               <div className="mb-5 space-y-3 md:hidden">
                 <h1 className="font-bold text-2xl tracking-tight">
-                  {t("設定", "Settings")}
+                  {tl`設定`}
                 </h1>
                 {search}
               </div>

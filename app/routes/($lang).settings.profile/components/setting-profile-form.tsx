@@ -1,3 +1,4 @@
+import { useLingui } from "@lingui/react/macro"
 import { useMutation, useQuery } from "@apollo/client/index"
 import { graphql } from "gql.tada"
 import {
@@ -79,17 +80,15 @@ type Props = {
 export function SettingProfileForm(props: Props) {
   const authContext = useContext(AuthContext)
   const t = useTranslation()
+  const { t: tl } = useLingui()
   const navigate = useNavigate()
   // アイコン・ヘッダーのアニメーションは Aipictors+ の特典（いたずら対策。サーバーでも確かめる）
   const isAnimatedProfileAllowed = usePlusStatus() === "member"
   const animatedProfileLocked = isAnimatedProfileAllowed
     ? undefined
     : {
-        message: t(
-          "動くアイコン・ヘッダー（GIF・APNG・アニメーション WebP）は Aipictors+ の特典です。今回は静止画として登録します",
-          "Animated icons and headers (GIF, APNG, animated WebP) are an Aipictors+ perk. This image will be added as a still image",
-        ),
-        actionLabel: t("プランを見る", "See plans"),
+        message: tl`動くアイコン・ヘッダー（GIF・APNG・アニメーション WebP）は Aipictors+ の特典です。今回は静止画として登録します`,
+        actionLabel: tl`プランを見る`,
         onAction: () => navigate("/plus"),
       }
 
@@ -243,10 +242,7 @@ export function SettingProfileForm(props: Props) {
     const invalidLink = nextSensitiveLinks.find((link) => !isHttpUrl(link))
     if (invalidLink !== undefined) {
       toast(
-        t(
-          `R18 のリンクは https:// から始まる URL で入力してください（${invalidLink}）`,
-          `R18 links must be URLs starting with https:// (${invalidLink})`,
-        ),
+        tl`R18 のリンクは https:// から始まる URL で入力してください（${invalidLink}）`,
       )
       return
     }
@@ -323,10 +319,7 @@ export function SettingProfileForm(props: Props) {
       toast(
         error instanceof Error && error.message.length > 0
           ? error.message
-          : t(
-              "プロフィールの更新に失敗しました。",
-              "Failed to update profile.",
-            ),
+          : tl`プロフィールの更新に失敗しました。`,
       )
       return
     }
@@ -341,7 +334,7 @@ export function SettingProfileForm(props: Props) {
       awaitRefetchQueries: true,
     })
 
-    toast(t("プロフィールを更新しました。", "Profile updated."))
+    toast(tl`プロフィールを更新しました。`)
   }
 
   const profileImageSrc =
@@ -379,7 +372,7 @@ export function SettingProfileForm(props: Props) {
             <img
               className="absolute inset-0 size-full object-cover"
               src={headerImageSrc}
-              alt={t("ヘッダー画像", "Header Image")}
+              alt={tl`ヘッダー画像`}
             />
           ) : (
             // ユーザーページと同じく、ヘッダー画像がなければアイコンの色を広げる
@@ -409,15 +402,13 @@ export function SettingProfileForm(props: Props) {
             fileExtension={"webp"}
           >
             <Button
-              aria-label={t("ヘッダー画像を変更", "Change header image")}
+              aria-label={tl`ヘッダー画像を変更`}
               className="absolute top-2 right-2 z-10 h-11 gap-1.5 rounded-full bg-background/85 px-3 shadow-sm backdrop-blur-sm hover:bg-background md:top-3 md:right-3 md:h-9"
               variant={"secondary"}
             >
               <ImageIcon className="size-4" />
               <span className="text-xs">
-                {headerImageSrc
-                  ? t("ヘッダーを変更", "Change header")
-                  : t("ヘッダーを追加", "Add header")}
+                {headerImageSrc ? tl`ヘッダーを変更` : tl`ヘッダーを追加`}
               </span>
             </Button>
           </CropImageField>
@@ -425,7 +416,7 @@ export function SettingProfileForm(props: Props) {
         <div className="relative z-10 flex flex-wrap items-end gap-x-4 gap-y-2 px-4 pb-4 md:px-5">
           <div className="-mt-10 md:-mt-12 relative size-24 shrink-0">
             <UserAvatarWithFrame
-              alt={t("プロフィール画像", "Profile Image")}
+              alt={tl`プロフィール画像`}
               frame={selectedAvatarFrame}
               isDecorationAnimated
               sizeClassName="size-24"
@@ -454,7 +445,7 @@ export function SettingProfileForm(props: Props) {
               fileExtension={"webp"}
             >
               <Button
-                aria-label={t("プロフィール画像を変更", "Change profile image")}
+                aria-label={tl`プロフィール画像を変更`}
                 className="absolute right-0 bottom-0 z-10 size-11 rounded-full border-2 border-card p-0 shadow-sm md:size-9"
                 variant={"secondary"}
               >
@@ -464,7 +455,7 @@ export function SettingProfileForm(props: Props) {
           </div>
           <div className="min-w-0 flex-1 pb-1">
             <p className="truncate font-bold text-lg leading-tight">
-              {userName || t("ニックネーム未設定", "No nickname")}
+              {userName || tl`ニックネーム未設定`}
             </p>
             <p className="truncate text-muted-foreground text-sm">
               @{userInfo.login}
@@ -478,44 +469,35 @@ export function SettingProfileForm(props: Props) {
           >
             <Link
               to={`/users/${userInfo.login}`}
-              aria-label={t("プロフィールを見る", "View profile")}
+              aria-label={tl`プロフィールを見る`}
             >
               {/* スマホは名前が切れないよう「見る」だけにする */}
-              <span className="sm:hidden">{t("見る", "View")}</span>
-              <span className="hidden sm:inline">
-                {t("プロフィールを見る", "View profile")}
+              <span className="sm:hidden">
+                {tl({ message: `見る`, context: "View" })}
               </span>
+              <span className="hidden sm:inline">{tl`プロフィールを見る`}</span>
               <ExternalLinkIcon className="ml-1.5 size-3.5" />
             </Link>
           </Button>
         </div>
         <p className="border-t bg-muted/30 px-4 py-2.5 text-muted-foreground text-xs md:px-5">
-          {t(
-            "プロフィール画像やヘッダー画像にR-18画像は掲載できません。画像は保存すると反映されます。",
-            "R-18 images cannot be used for profile or header images. Images apply when you save.",
-          )}{" "}
+          {tl`プロフィール画像やヘッダー画像にR-18画像は掲載できません。画像は保存すると反映されます。`}{" "}
           {isAnimatedProfileAllowed ? (
-            t(
-              "Aipictors+ の特典で、GIF・APNG・アニメーション WebP の動くアイコン・ヘッダーにできます。",
-              "As an Aipictors+ perk, you can use animated GIF, APNG or WebP icons and headers.",
-            )
+            tl`Aipictors+ の特典で、GIF・APNG・アニメーション WebP の動くアイコン・ヘッダーにできます。`
           ) : (
             <>
-              {t(
-                "動くアイコン・ヘッダー（GIF など）は ",
-                "Animated icons and headers (GIF, etc.) are an ",
-              )}
+              {tl`動くアイコン・ヘッダー（GIF など）は `}
               <Link to="/plus" className="underline underline-offset-2">
                 Aipictors+
               </Link>
-              {t(" の特典です。", " perk.")}
+              {tl` の特典です。`}
             </>
           )}
         </p>
       </section>
 
       <nav
-        aria-label={t("プロフィールの項目", "Profile sections")}
+        aria-label={tl`プロフィールの項目`}
         className="-mx-1 flex gap-2 overflow-x-auto px-1 pb-1 [scrollbar-width:none]"
       >
         {PROFILE_SECTIONS.map((item) => (
@@ -538,11 +520,8 @@ export function SettingProfileForm(props: Props) {
       <div id="profile-frames" className="grid scroll-mt-24 gap-5">
         <SettingsSection
           icon={<SparklesIcon />}
-          title={t("アイコン枠", "Avatar Frame")}
-          description={t(
-            "サブスクの枠はプランの間使えます。コインの枠は一度買えばずっと使えます。選ぶとすぐ反映されます。",
-            "Plan frames are available while subscribed. Coin frames are yours to keep once purchased. Changes apply right away.",
-          )}
+          title={tl`アイコン枠`}
+          description={tl`サブスクの枠はプランの間使えます。コインの枠は一度買えばずっと使えます。選ぶとすぐ反映されます。`}
         >
           <AvatarFrameStudio
             appliedFrame={selectedAvatarFrame}
@@ -560,11 +539,8 @@ export function SettingProfileForm(props: Props) {
 
         <SettingsSection
           icon={<FrameIcon />}
-          title={t("ヘッダー枠", "Header Frame")}
-          description={t(
-            "ヘッダー画像のふちを飾ります。R18 のページのヘッダーにも重なります。選ぶとすぐ反映されます。",
-            "Decorates the edge of your header, including on your R18 page. Changes apply right away.",
-          )}
+          title={tl`ヘッダー枠`}
+          description={tl`ヘッダー画像のふちを飾ります。R18 のページのヘッダーにも重なります。選ぶとすぐ反映されます。`}
         >
           <HeaderFrameSetting
             headerImageSrc={headerImageSrc}
@@ -576,12 +552,12 @@ export function SettingProfileForm(props: Props) {
       <SettingsSection
         id="profile-basic"
         icon={<UserRoundIcon />}
-        title={t("基本情報", "Basic Info")}
+        title={tl`基本情報`}
       >
         <div className="space-y-5">
           <SettingsField
             htmlFor="nickname"
-            label={t("ニックネーム", "Nickname")}
+            label={tl`ニックネーム`}
             count={{ value: userName.length, max: 32 }}
           >
             <input
@@ -595,7 +571,7 @@ export function SettingProfileForm(props: Props) {
           </SettingsField>
           <SettingsField
             htmlFor="profile"
-            label={t("プロフィール", "Profile")}
+            label={tl`プロフィール`}
             count={{ value: profile.length, max: 320 }}
           >
             <AutoResizeTextarea
@@ -608,12 +584,9 @@ export function SettingProfileForm(props: Props) {
           </SettingsField>
           <SettingsField
             htmlFor="enProfile"
-            label={t("英語プロフィール", "English Profile")}
+            label={tl`英語プロフィール`}
             count={{ value: enProfile.length, max: 640 }}
-            hint={t(
-              "英語で見ている人に出します。空なら日本語のプロフィールを出します。",
-              "Shown to people browsing in English. If empty, your Japanese profile is shown.",
-            )}
+            hint={tl`英語で見ている人に出します。空なら日本語のプロフィールを出します。`}
           >
             <AutoResizeTextarea
               id="enProfile"
@@ -625,21 +598,15 @@ export function SettingProfileForm(props: Props) {
           </SettingsField>
           <SettingsField
             htmlFor="supportThankYouMessage"
-            label={t("推されたときの感謝コメント", "Support thank-you message")}
+            label={tl`推されたときの感謝コメント`}
             count={{ value: supportThankYouMessage.length, max: 120 }}
-            hint={t(
-              "あなたを推してくれた人に、推しの完了画面で表示します。",
-              "Shown on the completion screen after someone supports you.",
-            )}
+            hint={tl`あなたを推してくれた人に、推しの完了画面で表示します。`}
           >
             <AutoResizeTextarea
               id="supportThankYouMessage"
               className={textareaClassName}
               maxLength={120}
-              placeholder={t(
-                "未設定時はデフォルトの感謝コメントが表示されます。",
-                "If left empty, the default thank-you message will be shown.",
-              )}
+              placeholder={tl`未設定時はデフォルトの感謝コメントが表示されます。`}
               value={supportThankYouMessage}
               onChange={(e) => setSupportThankYouMessage(e.target.value)}
             />
@@ -650,12 +617,12 @@ export function SettingProfileForm(props: Props) {
       <SettingsSection
         id="profile-links"
         icon={<LinkIcon />}
-        title={t("リンク・連絡先", "Links & Contact")}
+        title={tl`リンク・連絡先`}
       >
         <div className="grid gap-4 sm:grid-cols-2">
           <div className="space-y-1.5">
             <label htmlFor="website" className="font-medium text-sm">
-              {t("Webサイト", "Website")}
+              {tl`Webサイト`}
             </label>
             <input
               type="url"
@@ -668,10 +635,7 @@ export function SettingProfileForm(props: Props) {
           </div>
           <div className="space-y-1.5">
             <label htmlFor="mail" className="font-medium text-sm">
-              {t(
-                "公開する連絡先メール（任意）",
-                "Public contact email (optional)",
-              )}
+              {tl`公開する連絡先メール（任意）`}
             </label>
             <input
               type="email"
@@ -683,24 +647,18 @@ export function SettingProfileForm(props: Props) {
             />
             {/* ログイン用のメールアドレスとは別。ここを変えてもログインには影響しない（ログイン方法はアカウント設定） */}
             <p className="text-muted-foreground text-xs leading-relaxed">
-              {t(
-                "プロフィールに公開され、誰でも見られます。ログイン用のメールアドレスとは別なので、変更・削除してもログインには影響しません。",
-                "Shown publicly on your profile. This is separate from your login email, so changing or removing it doesn't affect how you log in.",
-              )}{" "}
+              {tl`プロフィールに公開され、誰でも見られます。ログイン用のメールアドレスとは別なので、変更・削除してもログインには影響しません。`}{" "}
               <Link
                 to="/settings/account"
                 className="whitespace-nowrap text-foreground underline underline-offset-2"
               >
-                {t(
-                  "ログイン用のメールアドレスはこちら",
-                  "Manage your login email",
-                )}
+                {tl`ログイン用のメールアドレスはこちら`}
               </Link>
             </p>
           </div>
           <div className="space-y-1.5">
             <label htmlFor="twitter" className="font-medium text-sm">
-              {t("X(旧Twitter)", "X (formerly Twitter)")}
+              {tl`X(旧Twitter)`}
             </label>
             <input
               type="text"
@@ -746,15 +704,12 @@ export function SettingProfileForm(props: Props) {
       <SettingsSection
         id="profile-pickups"
         icon={<StarIcon />}
-        title={t("ピックアップ作品", "Pickups")}
-        description={t(
-          "プロフィールの上の方に出す作品です。それぞれ 3 つまで選べます。",
-          "Works shown near the top of your profile. Up to 3 each.",
-        )}
+        title={tl`ピックアップ作品`}
+        description={tl`プロフィールの上の方に出す作品です。それぞれ 3 つまで選べます。`}
       >
         <div className="space-y-4">
           <div className="space-y-1.5">
-            <p className="font-medium text-sm">{t("全年齢", "All ages")}</p>
+            <p className="font-medium text-sm">{tl`全年齢`}</p>
             <Suspense fallback={<AppLoadingPage />}>
               <SelectCreatedWorksDialog
                 selectedWorks={selectedPickupWorks}
@@ -763,7 +718,7 @@ export function SettingProfileForm(props: Props) {
               >
                 <div className="border-2 border-transparent p-1">
                   <Button
-                    aria-label={t("作品を選ぶ", "Choose works")}
+                    aria-label={tl`作品を選ぶ`}
                     className="size-16"
                     size={"icon"}
                     variant={"secondary"}
@@ -775,9 +730,7 @@ export function SettingProfileForm(props: Props) {
             </Suspense>
           </div>
           <div className="space-y-1.5">
-            <p className="font-medium text-sm">
-              {t("センシティブ", "Sensitive")}
-            </p>
+            <p className="font-medium text-sm">{tl`センシティブ`}</p>
             <Suspense fallback={<AppLoadingPage />}>
               <SelectCreatedSensitiveWorksDialog
                 selectedWorks={selectedPickupSensitiveWorks}
@@ -786,7 +739,7 @@ export function SettingProfileForm(props: Props) {
               >
                 <div className="border-2 border-transparent p-1">
                   <Button
-                    aria-label={t("作品を選ぶ", "Choose works")}
+                    aria-label={tl`作品を選ぶ`}
                     className="size-16"
                     size={"icon"}
                     variant={"secondary"}
@@ -803,23 +756,18 @@ export function SettingProfileForm(props: Props) {
       <SettingsSection
         id="r18-profile"
         icon={<ShieldAlertIcon />}
-        title={t("R18 のプロフィール", "R18 profile")}
-        description={t(
-          "R18 のページ（年齢確認のあと）だけに出します。全年齢のページには出ません。空の項目は全年齢のプロフィールがそのまま出ます。アイコンと名前は共通です。",
-          "Shown only on your R18 page (after age confirmation), never on the all-ages page. Empty fields fall back to your all-ages profile. Your icon and name are shared.",
-        )}
+        title={tl`R18 のプロフィール`}
+        description={tl`R18 のページ（年齢確認のあと）だけに出します。全年齢のページには出ません。空の項目は全年齢のプロフィールがそのまま出ます。アイコンと名前は共通です。`}
       >
         <div className="space-y-4">
           <div className="space-y-1.5">
-            <p className="font-medium text-sm">
-              {t("R18 用のヘッダー画像", "R18 header image")}
-            </p>
+            <p className="font-medium text-sm">{tl`R18 用のヘッダー画像`}</p>
             <div className="relative aspect-[5/2] w-full overflow-hidden rounded-xl bg-muted md:aspect-[3/1] md:rounded-3xl">
               {hasOwnSensitiveHeader ? (
                 <img
                   className="absolute inset-0 size-full object-cover"
                   src={sensitiveHeaderImageSrc ?? undefined}
-                  alt={t("R18 用のヘッダー画像", "R18 header image")}
+                  alt={tl`R18 用のヘッダー画像`}
                 />
               ) : headerImageSrc ? (
                 <>
@@ -829,10 +777,7 @@ export function SettingProfileForm(props: Props) {
                     alt=""
                   />
                   <p className="absolute inset-x-0 bottom-2 text-center font-medium text-xs">
-                    {t(
-                      "全年齢と同じヘッダーを出します",
-                      "Uses your all-ages header",
-                    )}
+                    {tl`全年齢と同じヘッダーを出します`}
                   </p>
                 </>
               ) : (
@@ -858,10 +803,7 @@ export function SettingProfileForm(props: Props) {
                 fileExtension={"webp"}
               >
                 <Button
-                  aria-label={t(
-                    "R18 用のヘッダー画像を変更",
-                    "Change R18 header image",
-                  )}
+                  aria-label={tl`R18 用のヘッダー画像を変更`}
                   className="absolute top-2 right-2 size-11 rounded-full p-0 md:size-10"
                   variant={"secondary"}
                 >
@@ -880,29 +822,26 @@ export function SettingProfileForm(props: Props) {
                   setIsSensitiveHeaderCleared(true)
                 }}
               >
-                {t("全年齢と同じヘッダーに戻す", "Use all-ages header")}
+                {tl`全年齢と同じヘッダーに戻す`}
               </Button>
             )}
           </div>
           <div className="space-y-1.5">
             <label htmlFor="sensitiveProfile" className="font-medium text-sm">
-              {t("R18 用のプロフィール", "R18 profile text")}
+              {tl`R18 用のプロフィール`}
             </label>
             <AutoResizeTextarea
               id="sensitiveProfile"
               className={textareaClassName}
               maxLength={320}
-              placeholder={t(
-                "空のときは全年齢のプロフィールを出します。",
-                "If empty, your all-ages profile is shown.",
-              )}
+              placeholder={tl`空のときは全年齢のプロフィールを出します。`}
               value={sensitiveProfileText}
               onChange={(e) => setSensitiveProfileText(e.target.value)}
             />
           </div>
           <div className="space-y-1.5">
             <label htmlFor="sensitiveEnProfile" className="font-medium text-sm">
-              {t("R18 用の英語プロフィール", "R18 English profile text")}
+              {tl`R18 用の英語プロフィール`}
             </label>
             <AutoResizeTextarea
               id="sensitiveEnProfile"
@@ -913,14 +852,9 @@ export function SettingProfileForm(props: Props) {
             />
           </div>
           <div className="space-y-1.5">
-            <p className="font-medium text-sm">
-              {t("R18 用のリンク", "R18 links")}
-            </p>
+            <p className="font-medium text-sm">{tl`R18 用のリンク`}</p>
             <p className="text-muted-foreground text-xs leading-relaxed">
-              {t(
-                "FANZA・Fantia・FANBOX・DLsite・Ci-en などの URL を 10 件まで。よく使われるサイトはサービス名で表示します。",
-                "Up to 10 URLs such as FANZA, Fantia, FANBOX, DLsite or Ci-en. Popular sites are shown by name.",
-              )}
+              {tl`FANZA・Fantia・FANBOX・DLsite・Ci-en などの URL を 10 件まで。よく使われるサイトはサービス名で表示します。`}
             </p>
             <div className="space-y-2">
               {sensitiveLinks.map((link, index) => (
@@ -933,10 +867,7 @@ export function SettingProfileForm(props: Props) {
                   <input
                     type="url"
                     inputMode="url"
-                    aria-label={t(
-                      `R18 用のリンク ${index + 1}`,
-                      `R18 link ${index + 1}`,
-                    )}
+                    aria-label={tl`R18 用のリンク ${index + 1}`}
                     className={inputClassName}
                     maxLength={500}
                     placeholder="https://"
@@ -954,7 +885,7 @@ export function SettingProfileForm(props: Props) {
                     variant="ghost"
                     size="icon"
                     className="size-11 shrink-0"
-                    aria-label={t("このリンクを消す", "Remove this link")}
+                    aria-label={tl`このリンクを消す`}
                     onClick={() =>
                       setSensitiveLinks((links) =>
                         links.filter((_, i) => i !== index),
@@ -974,7 +905,7 @@ export function SettingProfileForm(props: Props) {
                   onClick={() => setSensitiveLinks((links) => [...links, ""])}
                 >
                   <PlusIcon className="size-4" />
-                  {t("リンクを追加", "Add link")}
+                  {tl`リンクを追加`}
                 </Button>
               )}
             </div>
@@ -984,13 +915,10 @@ export function SettingProfileForm(props: Props) {
               htmlFor="sensitiveFanzaCircle"
               className="font-medium text-sm"
             >
-              {t("FANZA の販売作品", "Works on FANZA")}
+              {tl`FANZA の販売作品`}
             </label>
             <p className="text-muted-foreground text-xs leading-relaxed">
-              {t(
-                "FANZA 同人のサークルのページ（作品一覧）の URL を入れると、R18 のプロフィールに販売中の作品をサムネイル付きで並べます。",
-                "Enter the URL of your FANZA doujin circle page to show your works for sale on your R18 profile.",
-              )}
+              {tl`FANZA 同人のサークルのページ（作品一覧）の URL を入れると、R18 のプロフィールに販売中の作品をサムネイル付きで並べます。`}
             </p>
             <input
               id="sensitiveFanzaCircle"
@@ -1010,7 +938,7 @@ export function SettingProfileForm(props: Props) {
         className="block py-2 text-center text-muted-foreground text-sm hover:underline"
         to="/settings/account/login"
       >
-        {t("ログイン情報を変更する", "Change Login Information")}
+        {tl`ログイン情報を変更する`}
       </Link>
 
       <SettingsSaveBar

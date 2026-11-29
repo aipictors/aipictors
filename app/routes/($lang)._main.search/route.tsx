@@ -1,3 +1,4 @@
+import { useLingui } from "@lingui/react/macro"
 import type {
   HeadersFunction,
   LoaderFunctionArgs,
@@ -77,7 +78,7 @@ export default function SearchRoute() {
   const data = useLoaderData<typeof loader>()
   const location = useLocation()
   const navigate = useNavigate()
-  const t = useTranslation()
+  const { t } = useLingui()
   const [searchParams] = useSearchParams()
   // 言葉がないときは作品の入口（人気のタグなど）だけ出す
   const searchType = data.searchQuery
@@ -144,9 +145,7 @@ export default function SearchRoute() {
           // アプリの「探す」と同じ見出し
           <h1 className="mb-3 flex items-center gap-2 font-black text-2xl tracking-tight">
             <CompassIcon className="size-7 text-[#6D5DF6]" />
-            {data.isSensitiveMode
-              ? t("R18 作品を探す", "Explore R18")
-              : t("探す", "Explore")}
+            {data.isSensitiveMode ? t`R18 作品を探す` : t`探す`}
           </h1>
         )}
 

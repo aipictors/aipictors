@@ -1,3 +1,4 @@
+import { useLingui } from "@lingui/react/macro"
 import { Heart } from "lucide-react"
 import { CroppedWorkSquare } from "~/components/cropped-work-square"
 import { LikeButton } from "~/components/like-button"
@@ -32,6 +33,7 @@ export function SearchResults(props: {
   pagePrefix: string
 }) {
   const t = useTranslation()
+  const { t: tl } = useLingui()
   const { data, navigateToSearch, pagePrefix } = props
   const hasResults = data.searchQuery !== null
   const { gridLayout } = useGridLayout()
@@ -208,15 +210,13 @@ export function SearchResults(props: {
     ) : (
       <div className="rounded-md border bg-muted/20 px-6 py-16 text-center">
         <p className="text-lg text-muted-foreground">
-          {t("該当する作品が見つかりませんでした", "No works were found")}
+          {tl`該当する作品が見つかりませんでした`}
         </p>
       </div>
     )
   ) : (
     <section className="rounded-2xl border bg-muted/20 p-5 md:p-7">
-      <h2 className="mb-4 font-bold text-lg">
-        {t("人気のタグ", "Popular tags")}
-      </h2>
+      <h2 className="mb-4 font-bold text-lg">{tl`人気のタグ`}</h2>
       <div className="flex flex-wrap gap-2">
         {data.popularTags.map((tag) => (
           <Link

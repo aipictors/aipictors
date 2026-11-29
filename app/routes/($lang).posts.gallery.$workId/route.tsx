@@ -1,3 +1,4 @@
+import { useLingui } from "@lingui/react/macro"
 import { useQuery } from "@apollo/client/index"
 import type { LoaderFunctionArgs, MetaFunction } from "@remix-run/cloudflare"
 import { json, redirect } from "@remix-run/cloudflare"
@@ -30,7 +31,6 @@ import {
   PopoverTrigger,
 } from "~/components/ui/popover"
 import { META } from "~/config"
-import { useTranslation } from "~/hooks/use-translation"
 import { loaderClient } from "~/lib/loader-client"
 import { useInfiniteScroll } from "~/routes/($lang)._main._index/hooks/use-infinite-scroll"
 import { usePagedInfinite } from "~/routes/($lang)._main._index/hooks/use-paged-infinite"
@@ -382,7 +382,7 @@ function RelatedWorksSection(props: {
   initialWorks: Array<FragmentOf<typeof PhotoAlbumWorkFragment>>
 }) {
   const { workId, tagNames, initialWorks } = props
-  const t = useTranslation()
+  const { t } = useLingui()
   const [isLoadingMore, setIsLoadingMore] = useState(false)
 
   // フィルター条件を構築
@@ -506,10 +506,10 @@ function RelatedWorksSection(props: {
     <div className="mt-16 space-y-8">
       <div className="text-center">
         <h2 className="font-bold text-2xl text-foreground">
-          {t("関連する作品", "Related Works")}
+          {t`関連する作品`}
         </h2>
         <p className="mt-2 text-muted-foreground">
-          {tagNames.map((tag) => `#${tag}`).join(" ")} {t("の作品", "works")}
+          {tagNames.map((tag) => `#${tag}`).join(" ")} {t`の作品`}
         </p>
       </div>
 
@@ -535,7 +535,7 @@ function RelatedWorksSection(props: {
           <div className="flex items-center gap-2">
             <div className="size-5 animate-spin rounded-full border-2 border-muted border-t-primary" />
             <span className="text-muted-foreground text-sm">
-              {t("作品を読み込み中...", "Loading more artworks...")}
+              {t`作品を読み込み中...`}
             </span>
           </div>
         </div>
@@ -545,7 +545,7 @@ function RelatedWorksSection(props: {
       {!hasNext && works.length > 0 && (
         <div className="py-8 text-center">
           <p className="text-muted-foreground text-sm">
-            {t("すべての関連作品を表示しました", "All related works loaded")}
+            {t`すべての関連作品を表示しました`}
           </p>
         </div>
       )}
@@ -560,7 +560,7 @@ function WorkDetailsPanel(props: {
   work: FragmentOf<typeof workArticleFragment>
 }) {
   const { work } = props
-  const t = useTranslation()
+  const { t } = useLingui()
   const [isDescriptionExpanded, setIsDescriptionExpanded] = useState(false)
   const [isPromptExpanded, setIsPromptExpanded] = useState(false)
 
@@ -626,13 +626,14 @@ function WorkDetailsPanel(props: {
         <div className="flex items-center gap-1">
           <Eye className="size-4" />
           <span>
-            {work.viewsCount} {t("閲覧", "views")}
+            {work.viewsCount} {t({ message: `閲覧`, context: "views" })}
           </span>
         </div>
         <div className="flex items-center gap-1">
           <MessageCircle className="size-4" />
           <span>
-            {work.commentsCount} {t("コメント", "comments")}
+            {work.commentsCount}{" "}
+            {t({ message: `コメント`, context: "comments" })}
           </span>
         </div>
       </div>
@@ -641,9 +642,7 @@ function WorkDetailsPanel(props: {
       {work.description && (
         <div className="space-y-2">
           <div className="flex items-center justify-between">
-            <h3 className="font-medium text-foreground">
-              {t("説明", "Description")}
-            </h3>
+            <h3 className="font-medium text-foreground">{t`説明`}</h3>
             <Button
               variant="ghost"
               size="sm"
@@ -668,12 +667,12 @@ function WorkDetailsPanel(props: {
                 {isDescriptionExpanded ? (
                   <>
                     <ChevronUp className="mr-1 size-4" />
-                    {t("閉じる", "Show less")}
+                    {t({ message: `閉じる`, context: "Show less" })}
                   </>
                 ) : (
                   <>
                     <ChevronDown className="mr-1 size-4" />
-                    {t("もっと見る", "Show more")}
+                    {t`もっと見る`}
                   </>
                 )}
               </Button>
@@ -685,7 +684,7 @@ function WorkDetailsPanel(props: {
       {/* タグ */}
       {work.tagNames && work.tagNames.length > 0 && (
         <div className="space-y-2">
-          <h3 className="font-medium text-foreground">{t("タグ", "Tags")}</h3>
+          <h3 className="font-medium text-foreground">{t`タグ`}</h3>
           <GalleryTagList
             tags={work.tagNames}
             variant="outline"
@@ -699,9 +698,7 @@ function WorkDetailsPanel(props: {
       {work.prompt && (
         <div className="space-y-2">
           <div className="flex items-center justify-between">
-            <h3 className="font-medium text-foreground">
-              {t("プロンプト", "Prompt")}
-            </h3>
+            <h3 className="font-medium text-foreground">{t`プロンプト`}</h3>
             <Button
               variant="ghost"
               size="sm"
@@ -726,12 +723,12 @@ function WorkDetailsPanel(props: {
                 {isPromptExpanded ? (
                   <>
                     <ChevronUp className="mr-1 size-4" />
-                    {t("閉じる", "Show less")}
+                    {t({ message: `閉じる`, context: "Show less" })}
                   </>
                 ) : (
                   <>
                     <ChevronDown className="mr-1 size-4" />
-                    {t("もっと見る", "Show more")}
+                    {t`もっと見る`}
                   </>
                 )}
               </Button>

@@ -1,6 +1,6 @@
+import { useLingui } from "@lingui/react/macro"
 import { CrownIcon, SparklesIcon, UserPlusIcon } from "lucide-react"
 import { CoinIcon } from "~/components/coin-icon"
-import { useTranslation } from "~/hooks/use-translation"
 
 type Props = {
   rewards: { signup: number; action: number; paid: number }
@@ -12,31 +12,25 @@ type Props = {
  * もらえるものの説明（友だちが登録 → 生成・投稿 → プランに加入）
  */
 export function InviteRewardSteps(props: Props) {
-  const t = useTranslation()
+  const { t } = useLingui()
 
   const steps = [
     {
       icon: UserPlusIcon,
-      when: t("友だちがリンクから登録", "A friend signs up from your link"),
-      who: t("友だちに", "Your friend gets"),
+      when: t`友だちがリンクから登録`,
+      who: t`友だちに`,
       coins: props.rewards.signup,
     },
     {
       icon: SparklesIcon,
-      when: t(
-        "友だちがはじめて生成、または作品を投稿",
-        "They generate or post for the first time",
-      ),
-      who: t("あなたに", "You get"),
+      when: t`友だちがはじめて生成、または作品を投稿`,
+      who: t`あなたに`,
       coins: props.rewards.action,
     },
     {
       icon: CrownIcon,
-      when: t(
-        "友だちがはじめてプランに加入",
-        "They join a paid plan for the first time",
-      ),
-      who: t("あなたに", "You get"),
+      when: t`友だちがはじめてプランに加入`,
+      who: t`あなたに`,
       coins: props.rewards.paid,
     },
   ]
@@ -45,8 +39,8 @@ export function InviteRewardSteps(props: Props) {
     <section className="space-y-4">
       <h2 className="font-bold text-xl md:text-2xl">
         {props.isInvitedGuest
-          ? t("登録したら、あなたも友だちを招待できます", "Once you join, you can invite friends too")
-          : t("もらえるもの", "What you get")}
+          ? t`登録したら、あなたも友だちを招待できます`
+          : t`もらえるもの`}
       </h2>
       <ol className="grid gap-3 md:grid-cols-3">
         {steps.map((step, index) => (
@@ -73,7 +67,7 @@ export function InviteRewardSteps(props: Props) {
                   {step.coins.toLocaleString()}
                 </span>
                 <span className="text-muted-foreground text-xs">
-                  {t("フリーコイン", "free coins")}
+                  {t({ message: `フリーコイン`, context: "free coins" })}
                 </span>
               </p>
             </div>

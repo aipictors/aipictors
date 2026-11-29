@@ -1,3 +1,4 @@
+import { useLingui } from "@lingui/react/macro"
 import type {
   HeadersFunction,
   LoaderFunctionArgs,
@@ -48,6 +49,7 @@ export const headers: HeadersFunction = () => ({
 
 export default function PictorRunPage() {
   const t = useTranslation()
+  const { t: tl } = useLingui()
   return (
     <>
       <AppJsonLdScript
@@ -55,14 +57,11 @@ export default function PictorRunPage() {
           {
             "@context": "https://schema.org",
             "@type": "VideoGame",
-            name: t("ぴくたーちゃんラン", "Pictor-chan Run"),
+            name: tl`ぴくたーちゃんラン`,
             alternateName: ["Pictor-chan Run", "ぴくたーちゃんラン"],
             url: PAGE_URL,
             image: IMAGE_URL,
-            description: t(
-              "Aipictors のマスコット「ぴくたーちゃん」が走る、無料の 3D ランゲーム。ブラウザですぐ遊べます。",
-              "A free 3D runner game starring Pictor-chan, the Aipictors mascot. Play instantly in your browser.",
-            ),
+            description: tl`Aipictors のマスコット「ぴくたーちゃん」が走る、無料の 3D ランゲーム。ブラウザですぐ遊べます。`,
             genre: ["Endless runner", "Casual"],
             gamePlatform: ["Web browser", "PC", "Mobile"],
             applicationCategory: "Game",
@@ -102,13 +101,13 @@ export default function PictorRunPage() {
               {
                 "@type": "ListItem",
                 position: 2,
-                name: t("ぴくたーちゃん", "Pictor-chan"),
+                name: tl`ぴくたーちゃん`,
                 item: "https://www.aipictors.com/pictor-chan",
               },
               {
                 "@type": "ListItem",
                 position: 3,
-                name: t("ぴくたーちゃんラン", "Pictor-chan Run"),
+                name: tl`ぴくたーちゃんラン`,
                 item: PAGE_URL,
               },
             ],

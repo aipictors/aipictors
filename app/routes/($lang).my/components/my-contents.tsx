@@ -1,3 +1,4 @@
+import { useLingui } from "@lingui/react/macro"
 import { useLocation } from "@remix-run/react"
 import {
   BanknoteIcon,
@@ -50,7 +51,12 @@ const NAV_ITEMS: NavItem[] = [
     icon: BookmarkIcon,
   },
   { to: "/my/likes", ja: "いいね", en: "Likes", icon: HeartIcon },
-  { to: "/requests/manage", ja: "リクエスト", en: "Requests", icon: HandCoinsIcon },
+  {
+    to: "/requests/manage",
+    ja: "リクエスト",
+    en: "Requests",
+    icon: HandCoinsIcon,
+  },
   {
     to: "/settings/creator-rewards",
     ja: "収益の受け取り",
@@ -80,6 +86,7 @@ export function MyContents(props: Props) {
   const authContext = useContext(AuthContext)
   const location = useLocation()
   const t = useTranslation()
+  const { t: tl } = useLingui()
 
   if (
     authContext.isLoading ||
@@ -92,7 +99,7 @@ export function MyContents(props: Props) {
   return (
     <div className="mx-auto flex w-full max-w-6xl flex-col gap-4">
       <nav
-        aria-label={t("マイページの項目", "My page sections")}
+        aria-label={tl`マイページの項目`}
         className="-mx-2 sticky top-16 z-20 border-b bg-background/90 px-2 backdrop-blur supports-[backdrop-filter]:bg-background/70"
       >
         <ul className="flex gap-1 overflow-x-auto py-2 [scrollbar-width:none] [&::-webkit-scrollbar]:hidden">

@@ -1,3 +1,4 @@
+import { useLingui } from "@lingui/react/macro"
 import { Award } from "lucide-react"
 import { useContext, useEffect, useMemo, useState } from "react"
 import { toast } from "sonner"
@@ -13,7 +14,6 @@ import {
 } from "~/components/ui/select"
 import { AuthContext } from "~/contexts/auth-context"
 import { useHideCoinSupport } from "~/hooks/use-hide-coin-support"
-import { useTranslation } from "~/hooks/use-translation"
 import { Link } from "~/lib/app/locale-router"
 import {
   getDevLoginUserId,
@@ -163,7 +163,7 @@ export function SupportRankingSection() {
 }
 
 function SupportRankingSectionContent() {
-  const t = useTranslation()
+  const { t } = useLingui()
   const authContext = useContext(AuthContext)
 
   const [summary, setSummary] = useState<SupportSummaryResponse["data"]>(null)
@@ -181,7 +181,7 @@ function SupportRankingSectionContent() {
     try {
       return await getViewerRequestHeaders({ includeJsonContentType: true })
     } catch {
-      throw new Error(t("ログインが必要です", "Login required"))
+      throw new Error(t`ログインが必要です`)
     }
   }
 
@@ -202,22 +202,10 @@ function SupportRankingSectionContent() {
       sentRes.json() as Promise<SupportRankingResponse>,
     ])
     if (!receivedRes.ok || r.error || !r.data) {
-      throw new Error(
-        r.error ??
-          t(
-            "推しランキングの読み込みに失敗しました",
-            "Failed to load received rankings",
-          ),
-      )
+      throw new Error(r.error ?? t`推しランキングの読み込みに失敗しました`)
     }
     if (!sentRes.ok || s.error || !s.data) {
-      throw new Error(
-        s.error ??
-          t(
-            "貢献度ランキングの読み込みに失敗しました",
-            "Failed to load sent rankings",
-          ),
-      )
+      throw new Error(s.error ?? t`貢献度ランキングの読み込みに失敗しました`)
     }
     setReceivedRanking(normalizeRankingData(r.data))
     setSentRanking(normalizeRankingData(s.data))
@@ -229,18 +217,14 @@ function SupportRankingSectionContent() {
       setIsLoading(true)
       const headers = await withAuthHeader()
       const viewerUserId = authContext.userId ?? getDevLoginUserId()
-      if (!viewerUserId)
-        throw new Error(t("ログインが必要です", "Login required"))
+      if (!viewerUserId) throw new Error(t`ログインが必要です`)
       const res = await fetch(
         `/api/coins/support/summary/${encodeURIComponent(viewerUserId)}`,
         { method: "GET", headers },
       )
       const json = (await res.json()) as SupportSummaryResponse
       if (!res.ok || json.error || !json.data) {
-        throw new Error(
-          json.error ??
-            t("集計の読み込みに失敗しました", "Failed to load summary"),
-        )
+        throw new Error(json.error ?? t`集計の読み込みに失敗しました`)
       }
       const normalizedSummary = normalizeSummaryData(json.data)
       setSummary(normalizedSummary)
@@ -319,9 +303,7 @@ function SupportRankingSectionContent() {
   if (authContext.isLoading) {
     return (
       <div className="rounded-xl border p-5">
-        <p className="text-muted-foreground text-sm">
-          {t("読み込み中...", "Loading...")}
-        </p>
+        <p className="text-muted-foreground text-sm">{t`読み込み中...`}</p>
       </div>
     )
   }
@@ -330,10 +312,7 @@ function SupportRankingSectionContent() {
     return (
       <div className="rounded-xl border p-5">
         <p className="text-muted-foreground text-sm">
-          {t(
-            "ログイン後に貢献度ランキングを確認できます。",
-            "Login to view contribution rankings.",
-          )}
+          {t`ログイン後に貢献度ランキングを確認できます。`}
         </p>
       </div>
     )
@@ -345,15 +324,10 @@ function SupportRankingSectionContent() {
         <div>
           <p className="flex items-center gap-2 font-semibold text-lg">
             <Award className="h-5 w-5 shrink-0 text-emerald-500" />
-            <span>
-              {t("推しポイント・貢献度", "Support & Contribution Points")}
-            </span>
+            <span>{t`推しポイント・貢献度`}</span>
           </p>
           <p className="mt-1 text-muted-foreground text-sm">
-            {t(
-              "フリーコイン 1ポイント / プレミアムコイン 10ポイント、週間集計。",
-              "Free: 1pt per coin / Premium: 10pt per coin, weekly aggregation.",
-            )}
+            {t`フリーコイン 1ポイント / プレミアムコイン 10ポイント、週間集計。`}
           </p>
         </div>
         <Button
@@ -362,29 +336,29 @@ function SupportRankingSectionContent() {
           onClick={() => void loadSummary()}
           disabled={isLoading}
         >
-          {isLoading ? t("更新中...", "Refreshing...") : t("更新", "Refresh")}
+          {isLoading ? t`更新中...` : t`更新`}
         </Button>
       </div>
 
       <div className="grid gap-3 sm:grid-cols-2 lg:grid-cols-4">
         {[
           {
-            label: t("累計貢献 pt", "Cumulative contribution pt"),
+            label: t`累計貢献 pt`,
             value: summary?.cumulativeSentPt ?? 0,
             rank: summary?.cumulativeSentRank ?? null,
           },
           {
-            label: t("累計受取 pt", "Cumulative received pt"),
+            label: t`累計受取 pt`,
             value: summary?.cumulativeReceivedPt ?? 0,
             rank: summary?.cumulativeReceivedRank ?? null,
           },
           {
-            label: t("週間貢献 pt", "Weekly contribution pt"),
+            label: t`週間貢献 pt`,
             value: summary?.weeklySentPt ?? 0,
             rank: summary?.weeklySentRank ?? null,
           },
           {
-            label: t("週間受取 pt", "Weekly received pt"),
+            label: t`週間受取 pt`,
             value: summary?.weeklyReceivedPt ?? 0,
             rank: summary?.weeklyReceivedRank ?? null,
           },
@@ -399,7 +373,7 @@ function SupportRankingSectionContent() {
               <p className="font-bold text-2xl">{formatNumber(card.value)}</p>
               {card.rank !== undefined && (
                 <p className="text-muted-foreground text-xs">
-                  {t("順位", "Rank")}: {formatRank(card.rank)}
+                  {t`順位`}: {formatRank(card.rank)}
                 </p>
               )}
             </CardContent>
@@ -411,7 +385,7 @@ function SupportRankingSectionContent() {
         <div className="flex flex-wrap items-center gap-3">
           <Select value={selectedMonth ?? ""} onValueChange={handleMonthChange}>
             <SelectTrigger className="h-8 w-36 text-sm">
-              <SelectValue placeholder={t("月を選択", "Select month")} />
+              <SelectValue placeholder={t`月を選択`} />
             </SelectTrigger>
             <SelectContent>
               {monthKeys.map((ym) => (
@@ -440,26 +414,20 @@ function SupportRankingSectionContent() {
 
       <div className="grid gap-4 lg:grid-cols-2">
         <RankingCard
-          title={t("推しランキング", "Support ranking")}
+          title={t`推しランキング`}
           colorClass="text-purple-500"
           items={selectedReceived}
-          emptyText={t(
-            "推しランキングはまだありません。",
-            "No support rankings yet.",
-          )}
+          emptyText={t`推しランキングはまだありません。`}
           moreHref="/coin-rankings?kind=received"
-          moreLabel={t("もっと見る", "View more")}
+          moreLabel={t({ message: `もっと見る`, context: "View more" })}
         />
         <RankingCard
-          title={t("貢献度ランキング", "Contribution ranking")}
+          title={t`貢献度ランキング`}
           colorClass="text-amber-500"
           items={selectedSent}
-          emptyText={t(
-            "貢献度ランキングはまだありません。",
-            "No contribution rankings yet.",
-          )}
+          emptyText={t`貢献度ランキングはまだありません。`}
           moreHref="/coin-rankings?kind=sent"
-          moreLabel={t("もっと見る", "View more")}
+          moreLabel={t({ message: `もっと見る`, context: "View more" })}
         />
       </div>
     </div>
@@ -485,21 +453,17 @@ function RankingCard({
   moreLabel,
   limit,
 }: RankingCardProps) {
-  const t = useTranslation()
+  const { t } = useLingui()
   const displayItems = limit ? items.slice(0, limit) : items
   const formatBreakdown = (row: SupportRankingItem) => {
     const parts = []
 
     if (row.freePtAmount > 0) {
-      parts.push(
-        `${formatNumber(row.freePtAmount)} pt${t("（フリー）", " (free)")}`,
-      )
+      parts.push(`${formatNumber(row.freePtAmount)} pt${t`（フリー）`}`)
     }
 
     if (row.premiumPtAmount > 0) {
-      parts.push(
-        `${formatNumber(row.premiumPtAmount)} pt${t("（プレミアム）", " (premium)")}`,
-      )
+      parts.push(`${formatNumber(row.premiumPtAmount)} pt${t`（プレミアム）`}`)
     }
 
     return parts.join(" + ")
@@ -550,7 +514,7 @@ function RankingCard({
             to={moreHref}
             className="mt-2 block text-center text-muted-foreground text-sm hover:underline"
           >
-            {moreLabel ?? t("もっと見る", "View more")}
+            {moreLabel ?? t({ message: `もっと見る`, context: "View more" })}
           </Link>
         )}
       </CardContent>

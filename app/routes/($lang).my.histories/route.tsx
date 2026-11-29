@@ -1,3 +1,4 @@
+import { useLingui } from "@lingui/react/macro"
 import { useQuery } from "@apollo/client/index"
 import type {
   HeadersFunction,
@@ -108,6 +109,7 @@ const toDetailText = (detail: string) => {
  */
 export default function MyHistories() {
   const t = useTranslation()
+  const { t: tl } = useLingui()
   const authContext = useContext(AuthContext)
   const [searchParams, setSearchParams] = useSearchParams()
   const [openedId, setOpenedId] = useState<string | null>(null)
@@ -183,19 +185,14 @@ export default function MyHistories() {
                 )}
               >
                 {type === null
-                  ? t("すべて", "All")
+                  ? tl`すべて`
                   : t(ACTION_TYPES[type].ja, ACTION_TYPES[type].en)}
               </button>
             ),
           )}
         </div>
         <p className="shrink-0 text-muted-foreground text-xs tabular-nums">
-          {data
-            ? t(
-                `${maxCount.toLocaleString()}件`,
-                `${maxCount.toLocaleString()}`,
-              )
-            : ""}
+          {data ? tl`${maxCount.toLocaleString()}件` : ""}
         </p>
       </div>
 
@@ -210,11 +207,8 @@ export default function MyHistories() {
       {histories?.length === 0 && (
         <p className="py-16 text-center text-muted-foreground text-sm">
           {actionType === null
-            ? t(
-                "まだ作品の操作履歴はありません",
-                "You do not have any post history yet",
-              )
-            : t("この種類の履歴はありません", "No history of this type")}
+            ? tl`まだ作品の操作履歴はありません`
+            : tl`この種類の履歴はありません`}
         </p>
       )}
 
@@ -238,7 +232,8 @@ export default function MyHistories() {
                 const historyKey = `${history.actionType}-${history.id}`
                 const isOpened = openedId === historyKey
                 const title =
-                  history.title || t("タイトルなし", "Untitled post")
+                  history.title ||
+                  tl({ message: `タイトルなし`, context: "Untitled post" })
                 return (
                   <li key={historyKey}>
                     <div className="flex items-center gap-3 p-2.5">
@@ -300,7 +295,7 @@ export default function MyHistories() {
                         <button
                           type="button"
                           aria-expanded={isOpened}
-                          aria-label={t("詳細", "Details")}
+                          aria-label={tl`詳細`}
                           onClick={() =>
                             setOpenedId(isOpened ? null : historyKey)
                           }

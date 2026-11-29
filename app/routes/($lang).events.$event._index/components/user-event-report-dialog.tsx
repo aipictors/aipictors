@@ -1,3 +1,4 @@
+import { useLingui } from "@lingui/react/macro"
 import { gql, useMutation } from "@apollo/client/index"
 import { FlagIcon } from "lucide-react"
 import { useContext, useState } from "react"
@@ -41,6 +42,7 @@ const REASONS = [
 export function UserEventReportDialog(props: Props) {
   const authContext = useContext(AuthContext)
   const t = useTranslation()
+  const { t: tl } = useLingui()
   const [open, setOpen] = useState(false)
   const [reason, setReason] = useState("")
   const [details, setDetails] = useState("")
@@ -48,12 +50,12 @@ export function UserEventReportDialog(props: Props) {
 
   const onReport = async () => {
     if (authContext.isNotLoggedIn) {
-      toast(t("ログインしてください", "Please log in"))
+      toast(tl`ログインしてください`)
       return
     }
     const selected = REASONS.find((item) => item.value === reason)
     if (!selected) {
-      toast(t("通報の理由を選択してください", "Please select a reason"))
+      toast(tl`通報の理由を選択してください`)
       return
     }
     try {
@@ -65,12 +67,7 @@ export function UserEventReportDialog(props: Props) {
           },
         },
       })
-      toast(
-        t(
-          "通報しました。ご協力ありがとうございます。",
-          "Reported. Thank you.",
-        ),
-      )
+      toast(tl`通報しました。ご協力ありがとうございます。`)
       setReason("")
       setDetails("")
       setOpen(false)
@@ -88,25 +85,22 @@ export function UserEventReportDialog(props: Props) {
           size="lg"
           variant="ghost"
           className="gap-2 text-muted-foreground"
-          aria-label={t("通報", "Report")}
+          aria-label={tl`通報`}
         >
           <FlagIcon className="size-4" />
-          <span className="sr-only md:not-sr-only">{t("通報", "Report")}</span>
+          <span className="sr-only md:not-sr-only">{tl`通報`}</span>
         </Button>
       </DialogTrigger>
       <DialogContent>
         <DialogHeader>
-          <DialogTitle>{t("このお題を通報する", "Report this event")}</DialogTitle>
+          <DialogTitle>{tl`このお題を通報する`}</DialogTitle>
           <DialogDescription>
-            {t(
-              "運営が確認します。複数の方から通報があったお題は、確認するまで非表示になります。",
-              "Our team will review it. Events reported by several people are hidden until reviewed.",
-            )}
+            {tl`運営が確認します。複数の方から通報があったお題は、確認するまで非表示になります。`}
           </DialogDescription>
         </DialogHeader>
         <Select value={reason} onValueChange={setReason}>
           <SelectTrigger>
-            <SelectValue placeholder={t("理由を選択", "Select a reason")} />
+            <SelectValue placeholder={tl`理由を選択`} />
           </SelectTrigger>
           <SelectContent>
             <SelectGroup>
@@ -121,13 +115,13 @@ export function UserEventReportDialog(props: Props) {
         <Textarea
           value={details}
           onChange={(event) => setDetails(event.target.value)}
-          placeholder={t("必要であれば詳細を入力してください", "Add details if needed")}
+          placeholder={tl`必要であれば詳細を入力してください`}
           maxLength={900}
           className="min-h-28 resize-none"
         />
         <DialogFooter>
           <Button onClick={onReport} disabled={loading}>
-            {t("送信", "Submit")}
+            {tl({ message: `送信`, context: "Submit" })}
           </Button>
         </DialogFooter>
       </DialogContent>

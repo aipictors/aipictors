@@ -1,3 +1,4 @@
+import { useLingui } from "@lingui/react/macro"
 import { Loader2, RefreshCw } from "lucide-react"
 import { Link } from "~/lib/app/locale-router"
 import { useEffect, useMemo, useState } from "react"
@@ -34,6 +35,7 @@ type Props = {
 
 export function CoinHistoryTab(props: Props) {
   const t = useTranslation()
+  const { t: tl } = useLingui()
   const [filter, setFilter] = useState<LedgerFilter>("all")
   const [olderRows, setOlderRows] = useState<LedgerItem[]>([])
   const [visibleDays, setVisibleDays] = useState(VISIBLE_DAYS_STEP)
@@ -105,30 +107,30 @@ export function CoinHistoryTab(props: Props) {
       setHasMoreRows(nextRows.length >= LEDGER_PAGE_SIZE)
       setVisibleDays((value) => value + VISIBLE_DAYS_STEP)
     } catch {
-      toast.error(t("履歴を読み込めませんでした", "Could not load history"))
+      toast.error(tl`履歴を読み込めませんでした`)
     } finally {
       setIsLoadingMore(false)
     }
   }
 
   const filters: { value: LedgerFilter; label: string }[] = [
-    { value: "all", label: t("すべて", "All") },
-    { value: "received", label: t("もらった", "Received") },
-    { value: "used", label: t("使った", "Used") },
-    { value: "expired", label: t("失効", "Expired") },
+    { value: "all", label: tl`すべて` },
+    { value: "received", label: tl`もらった` },
+    { value: "used", label: tl`使った` },
+    { value: "expired", label: tl`失効` },
   ]
 
   const todayItems = [
-    { label: t("もらった", "Received"), value: stats.received },
-    { label: t("使った", "Used"), value: stats.used },
-    { label: t("失効", "Expired"), value: stats.expired },
+    { label: tl`もらった`, value: stats.received },
+    { label: tl`使った`, value: stats.used },
+    { label: tl`失効`, value: stats.expired },
   ]
 
   return (
     <div className="space-y-4">
       <div>
         <p className="mb-2 font-medium text-muted-foreground text-xs">
-          {t("今日のコイン", "Today")}
+          {tl`今日のコイン`}
         </p>
         <div className="grid grid-cols-3 divide-x rounded-lg border">
           {todayItems.map((item) => (
@@ -150,7 +152,7 @@ export function CoinHistoryTab(props: Props) {
         <div
           className="flex min-w-0 gap-1 overflow-x-auto"
           role="group"
-          aria-label={t("履歴の絞り込み", "Filter history")}
+          aria-label={tl`履歴の絞り込み`}
         >
           {filters.map((item) => (
             <button
@@ -178,7 +180,7 @@ export function CoinHistoryTab(props: Props) {
           className="shrink-0"
           onClick={props.onRefresh}
           disabled={props.isLoading}
-          aria-label={t("履歴を更新", "Refresh history")}
+          aria-label={tl`履歴を更新`}
         >
           <RefreshCw
             className={cn("h-4 w-4", props.isLoading && "animate-spin")}
@@ -196,8 +198,8 @@ export function CoinHistoryTab(props: Props) {
       ) : visible.length === 0 ? (
         <p className="rounded-lg border border-dashed py-10 text-center text-muted-foreground text-sm">
           {filter === "all"
-            ? t("まだ履歴はありません", "No history yet")
-            : t("該当する履歴はありません", "Nothing to show")}
+            ? tl`まだ履歴はありません`
+            : tl`該当する履歴はありません`}
         </p>
       ) : (
         <div className="space-y-4">
@@ -269,7 +271,7 @@ export function CoinHistoryTab(props: Props) {
           disabled={isLoadingMore}
         >
           {isLoadingMore && <Loader2 className="mr-2 h-4 w-4 animate-spin" />}
-          {t("もっと見る", "Show more")}
+          {tl`もっと見る`}
         </Button>
       )}
     </div>

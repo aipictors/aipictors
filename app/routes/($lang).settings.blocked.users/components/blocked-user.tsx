@@ -1,6 +1,6 @@
+import { useLingui } from "@lingui/react/macro"
 import { Avatar, AvatarFallback, AvatarImage } from "~/components/ui/avatar"
 import { Button } from "~/components/ui/button"
-import { useTranslation } from "~/hooks/use-translation"
 import { Link } from "~/lib/app/locale-router"
 
 type Props = {
@@ -12,7 +12,7 @@ type Props = {
 }
 
 export function BlockedUser(props: Props) {
-  const t = useTranslation()
+  const { t } = useLingui()
 
   return (
     <div className="flex items-center gap-3 rounded-2xl border bg-card p-3 shadow-xs">
@@ -37,7 +37,7 @@ export function BlockedUser(props: Props) {
         className="shrink-0 rounded-full"
         onClick={props.onClick}
       >
-        {t("ブロック解除", "Unblock")}
+        {t`ブロック解除`}
       </Button>
     </div>
   )

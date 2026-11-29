@@ -1,3 +1,4 @@
+import { useLingui } from "@lingui/react/macro"
 import { gql, useMutation, useQuery } from "@apollo/client/index"
 import type { MetaFunction } from "@remix-run/cloudflare"
 import { useSearchParams } from "@remix-run/react"
@@ -85,6 +86,7 @@ export function ThemeProposalsPageContent(
   props: ThemeProposalsPageContentProps,
 ) {
   const t = useTranslation()
+  const { t: tl } = useLingui()
   const authContext = useContext(AuthContext)
   const [searchParams, setSearchParams] = useSearchParams()
   const [cancelProposal, { loading: isCanceling }] = useMutation(
@@ -134,11 +136,14 @@ export function ThemeProposalsPageContent(
     notifyOnNetworkStatusChange: true,
   })
 
-  const statusCounts = useQuery<StatusCountsData>(ThemeProposalStatusCountsQuery, {
-    variables: { proposerUserId },
-    skip: shouldSkipMineQuery,
-    fetchPolicy: "cache-and-network",
-  })
+  const statusCounts = useQuery<StatusCountsData>(
+    ThemeProposalStatusCountsQuery,
+    {
+      variables: { proposerUserId },
+      skip: shouldSkipMineQuery,
+      fetchPolicy: "cache-and-network",
+    },
+  )
 
   const myProposalPreview = useQuery<QueryData, ThemeProposalsQueryVariables>(
     ThemeProposalsQuery,
@@ -219,14 +224,14 @@ export function ThemeProposalsPageContent(
   const onCancel = async (proposalId: string) => {
     try {
       await cancelProposal({ variables: { proposalId } })
-      toast(t("提案を取り消しました", "Withdrew the proposal"))
+      toast(tl`提案を取り消しました`)
       void refetch()
       void statusCounts.refetch()
     } catch (error) {
       toast.error(
         error instanceof Error && error.message.length > 0
           ? error.message
-          : t("取り消せませんでした", "Could not withdraw"),
+          : tl`取り消せませんでした`,
       )
     }
   }
@@ -243,7 +248,10 @@ export function ThemeProposalsPageContent(
       __typename: "ThemeProposalNode",
       id: proposal.id,
       isLiked: !proposal.isLiked,
-      likesCount: Math.max(0, proposal.likesCount + (proposal.isLiked ? -1 : 1)),
+      likesCount: Math.max(
+        0,
+        proposal.likesCount + (proposal.isLiked ? -1 : 1),
+      ),
     }
 
     try {
@@ -262,7 +270,7 @@ export function ThemeProposalsPageContent(
       toast.error(
         error instanceof Error && error.message.length > 0
           ? error.message
-          : t("いいねできませんでした", "Could not like"),
+          : tl`いいねできませんでした`,
       )
     } finally {
       setPendingLikeIds((ids) => ids.filter((id) => id !== proposal.id))
@@ -274,10 +282,14 @@ export function ThemeProposalsPageContent(
     label: string
     count: number | null
   }> = [
-    { value: "all", label: t("すべて", "All"), count: null },
-    { value: "PENDING", label: t("受付中", "Open"), count: pendingCount },
-    { value: "ADOPTED", label: t("採用", "Adopted"), count: adoptedCount },
-    { value: "REJECTED", label: t("見送り", "Not selected"), count: null },
+    { value: "all", label: tl`すべて`, count: null },
+    {
+      value: "PENDING",
+      label: tl({ message: `受付中`, context: "Open" }),
+      count: pendingCount,
+    },
+    { value: "ADOPTED", label: tl`採用`, count: adoptedCount },
+    { value: "REJECTED", label: tl`見送り`, count: null },
   ]
 
   return (
@@ -289,24 +301,19 @@ export function ThemeProposalsPageContent(
             className="inline-flex items-center gap-1 text-muted-foreground text-sm hover:text-foreground"
           >
             <ArrowLeftIcon className="size-4" />
-            {t("みんなの提案", "All proposals")}
+            {tl`みんなの提案`}
           </Link>
           <div className="flex flex-wrap items-end justify-between gap-3">
             <div>
-              <h1 className="font-bold text-2xl">
-                {t("あなたの提案", "Your proposals")}
-              </h1>
+              <h1 className="font-bold text-2xl">{tl`あなたの提案`}</h1>
               <p className="text-muted-foreground text-sm">
-                {t(
-                  "送ったお題の結果をここで確認できます。",
-                  "Check how your proposals are doing.",
-                )}
+                {tl`送ったお題の結果をここで確認できます。`}
               </p>
             </div>
             <Button asChild className="rounded-full">
               <Link to="/themes/proposals/new">
                 <PlusIcon className="mr-1 size-4" />
-                {t("お題を提案する", "Propose a theme")}
+                {tl`お題を提案する`}
               </Link>
             </Button>
           </div>
@@ -325,30 +332,21 @@ export function ThemeProposalsPageContent(
               </Avatar>
               <div className="space-y-1.5">
                 <h1 className="font-black text-2xl md:text-3xl">
-                  {t("お題の提案", "Theme proposals")}
+                  {tl`お題の提案`}
                 </h1>
                 <p className="max-w-xl text-sm text-white/95 leading-relaxed">
-                  {t(
-                    "31日後〜3か月先のお題を誰でも提案できます。お題の日の30日前に締め切り、それまでに出た案の中から、いいねがいちばん多い案を採用します（同じ数のときはぴくたーちゃんが選びます）。採用されるとお題ページにあなたの名前が載ります。",
-                    "Anyone can propose themes 31 days to 3 months ahead. Proposals close 30 days before the day, and the most-liked one is adopted (Pictor-chan breaks ties). Adopted themes show your name on the theme page.",
-                  )}
+                  {tl`31日後〜3か月先のお題を誰でも提案できます。お題の日の30日前に締め切り、それまでに出た案の中から、いいねがいちばん多い案を採用します（同じ数のときはぴくたーちゃんが選びます）。採用されるとお題ページにあなたの名前が載ります。`}
                 </p>
                 {/* 件数が届く前から場所を取っておく（下の一覧がずれないように） */}
                 <div className="flex min-h-7 flex-wrap gap-2 pt-1 text-xs">
                   {pendingCount !== null && (
                     <span className="rounded-full bg-white/25 px-2.5 py-1 backdrop-blur">
-                      {t(
-                        `受付中 ${pendingCount}件`,
-                        `${pendingCount} open`,
-                      )}
+                      {tl`受付中 ${pendingCount}件`}
                     </span>
                   )}
                   {adoptedCount !== null && (
                     <span className="rounded-full bg-white/25 px-2.5 py-1 backdrop-blur">
-                      {t(
-                        `これまでに ${adoptedCount}件が採用`,
-                        `${adoptedCount} adopted so far`,
-                      )}
+                      {tl`これまでに ${adoptedCount}件が採用`}
                     </span>
                   )}
                 </div>
@@ -362,7 +360,7 @@ export function ThemeProposalsPageContent(
               >
                 <Link to="/themes/proposals/new">
                   <PlusIcon className="mr-1 size-5" />
-                  {t("お題を提案する", "Propose a theme")}
+                  {tl`お題を提案する`}
                 </Link>
               </Button>
               {authContext.isLoggedIn && (
@@ -373,7 +371,7 @@ export function ThemeProposalsPageContent(
                   className="h-12 rounded-full border border-white/60 bg-white/10 px-5 text-white hover:bg-white/20 hover:text-white"
                 >
                   <Link to="/themes/proposals/mine">
-                    {t("あなたの提案", "Your proposals")}
+                    {tl`あなたの提案`}
                     {myPreviewCount > 0 && (
                       <span className="ml-1.5 rounded-full bg-white/25 px-2 text-xs">
                         {myPreviewCount}
@@ -390,7 +388,7 @@ export function ThemeProposalsPageContent(
       {!isMinePage && myPreviewItems.length > 0 && (
         <div className="flex items-center gap-2 overflow-x-auto pb-1">
           <span className="shrink-0 font-medium text-muted-foreground text-xs">
-            {t("あなたの最近の提案", "Your recent")}
+            {tl`あなたの最近の提案`}
           </span>
           {myPreviewItems.map((proposal) => (
             <Link
@@ -408,7 +406,9 @@ export function ThemeProposalsPageContent(
                       : "bg-zinc-400",
                 )}
               />
-              <span className="max-w-40 truncate">「{proposal.inputTheme}」</span>
+              <span className="max-w-40 truncate">
+                「{proposal.inputTheme}」
+              </span>
               <span className="text-muted-foreground text-xs">
                 {getStatusLabel(t, proposal.status)}
               </span>
@@ -418,7 +418,7 @@ export function ThemeProposalsPageContent(
             to="/themes/proposals/mine"
             className="inline-flex shrink-0 items-center text-muted-foreground text-xs hover:text-foreground"
           >
-            {t("すべて", "All")}
+            {tl`すべて`}
             <ChevronRightIcon className="size-3.5" />
           </Link>
         </div>
@@ -484,7 +484,9 @@ export function ThemeProposalsPageContent(
                     : "text-muted-foreground",
                 )}
               >
-                {value === "date" ? t("新着", "Newest") : t("いいね順", "Most liked")}
+                {value === "date"
+                  ? tl({ message: `新着`, context: "Newest" })
+                  : tl`いいね順`}
               </button>
             ))}
           </div>
@@ -494,21 +496,21 @@ export function ThemeProposalsPageContent(
           >
             <SelectTrigger
               className="h-8 w-28 rounded-full text-sm"
-              aria-label={t("期間", "Period")}
+              aria-label={tl`期間`}
             >
               <SelectValue />
             </SelectTrigger>
             <SelectContent>
-              <SelectItem value="all">{t("全期間", "All time")}</SelectItem>
-              <SelectItem value="day">{t("日付で", "By day")}</SelectItem>
-              <SelectItem value="week">{t("週で", "By week")}</SelectItem>
-              <SelectItem value="month">{t("月で", "By month")}</SelectItem>
+              <SelectItem value="all">{tl`全期間`}</SelectItem>
+              <SelectItem value="day">{tl`日付で`}</SelectItem>
+              <SelectItem value="week">{tl`週で`}</SelectItem>
+              <SelectItem value="month">{tl`月で`}</SelectItem>
             </SelectContent>
           </Select>
           {period !== "all" && (
             <Input
               type={period === "day" ? "date" : period}
-              aria-label={t("対象日", "Target date")}
+              aria-label={tl`対象日`}
               value={
                 (period === "day"
                   ? dayValue
@@ -545,7 +547,7 @@ export function ThemeProposalsPageContent(
               }}
             >
               <XIcon className="mr-1 size-3.5" />
-              {t("解除", "Clear")}
+              {tl`解除`}
             </Button>
           )}
         </div>
@@ -555,7 +557,7 @@ export function ThemeProposalsPageContent(
         <span>
           {getFilterSummary(t, period, dayValue, weekValue, monthValue)}
           {" ・ "}
-          {t(`${totalCount}件`, `${totalCount} items`)}
+          {tl`${totalCount}件`}
         </span>
         {loading && proposals.length > 0 && (
           <Loader2Icon className="size-4 animate-spin" />
@@ -565,15 +567,10 @@ export function ThemeProposalsPageContent(
       {isMinePage && authContext.isLoading ? (
         <div className="flex items-center justify-center py-16 text-muted-foreground">
           <Loader2Icon className="mr-2 animate-spin" />
-          {t("読み込み中", "Loading")}
+          {tl`読み込み中`}
         </div>
       ) : isMinePage && authContext.isNotLoggedIn ? (
-        <EmptyState
-          title={t(
-            "あなたの提案を見るにはログインが必要です",
-            "Sign in to see your proposals",
-          )}
-        />
+        <EmptyState title={tl`あなたの提案を見るにはログインが必要です`} />
       ) : loading && proposals.length === 0 ? (
         <div className="grid gap-3 sm:grid-cols-2 xl:grid-cols-3">
           {Array.from({ length: 6 }).map((_, index) => (
@@ -588,19 +585,13 @@ export function ThemeProposalsPageContent(
         <EmptyState
           title={
             isMinePage
-              ? t("まだ提案していません", "No proposals yet")
-              : t("条件に合う提案はありません", "No proposals match")
+              ? tl`まだ提案していません`
+              : tl`条件に合う提案はありません`
           }
           description={
             isMinePage
-              ? t(
-                  "思いついたお題を気軽に送ってみましょう。",
-                  "Send any theme idea you have.",
-                )
-              : t(
-                  "絞り込みを変えるか、最初の提案をしてみましょう。",
-                  "Change the filter, or be the first to propose.",
-                )
+              ? tl`思いついたお題を気軽に送ってみましょう。`
+              : tl`絞り込みを変えるか、最初の提案をしてみましょう。`
           }
         />
       ) : (
@@ -645,7 +636,7 @@ export function ThemeProposalsPageContent(
 }
 
 function EmptyState(props: { title: string; description?: string }) {
-  const t = useTranslation()
+  const { t } = useLingui()
 
   return (
     <div className="flex flex-col items-center gap-3 rounded-3xl border border-dashed px-6 py-14 text-center">
@@ -660,7 +651,7 @@ function EmptyState(props: { title: string; description?: string }) {
       <Button asChild className="rounded-full">
         <Link to="/themes/proposals/new">
           <PlusIcon className="mr-1 size-4" />
-          {t("お題を提案する", "Propose a theme")}
+          {t`お題を提案する`}
         </Link>
       </Button>
     </div>

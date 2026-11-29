@@ -1,3 +1,4 @@
+import { useLingui } from "@lingui/react/macro"
 import { getJstDate } from "~/utils/jst-date"
 import { getRenderNow } from "~/utils/render-now"
 import { useContext, useEffect, useState } from "react"
@@ -20,7 +21,6 @@ import {
   themeWorksQuery,
   type ThemeWorkFragment,
 } from "~/routes/($lang)._main.themes.$year.$month.$day._index/components/theme-article"
-import { useTranslation } from "~/hooks/use-translation"
 import { useUpdateQueryParams } from "~/hooks/use-update-query-params"
 import { cn } from "~/lib/utils"
 import { ThemeHero } from "~/routes/($lang)._main.themes._index/components/theme-hero"
@@ -101,7 +101,7 @@ export function ThemeContainer(props: Props) {
 
   const [date, setDate] = useState(toInputDate(viewDate))
 
-  const t = useTranslation()
+  const { t } = useLingui()
 
   const { data: resp } = useQuery(themeWorksQuery, {
     skip:
@@ -182,10 +182,10 @@ export function ThemeContainer(props: Props) {
     <div className="flex flex-col gap-5 pb-8">
       <div className="space-y-1">
         <div className="flex items-center justify-between gap-3">
-          <h1 className="font-bold text-2xl">{t("お題", "Theme")}</h1>
+          <h1 className="font-bold text-2xl">{t`お題`}</h1>
           <div
             role="group"
-            aria-label={t("年齢区分", "Rating")}
+            aria-label={t({ message: `年齢区分`, context: "Rating" })}
             className="inline-flex shrink-0 rounded-full border bg-muted/50 p-1"
           >
             <Link
@@ -198,7 +198,7 @@ export function ThemeContainer(props: Props) {
                   : "bg-background font-semibold shadow-sm",
               )}
             >
-              {t("全年齢", "All ages")}
+              {t`全年齢`}
             </Link>
             <Link
               to={`/r/themes/${datePath}`}
@@ -210,15 +210,12 @@ export function ThemeContainer(props: Props) {
                   : "text-muted-foreground hover:text-foreground",
               )}
             >
-              {t("センシティブ", "Sensitive")}
+              {t`センシティブ`}
             </Link>
           </div>
         </div>
         <p className="text-muted-foreground text-sm">
-          {t(
-            "毎日0時に新しいお題が出ます。お題に沿った作品を投稿して参加しよう！",
-            "A new theme every day at 0:00 (JST). Join by posting a work for the theme!",
-          )}
+          {t`毎日0時に新しいお題が出ます。お題に沿った作品を投稿して参加しよう！`}
         </p>
       </div>
 
@@ -262,20 +259,20 @@ export function ThemeContainer(props: Props) {
           <TabsList className="rounded-full">
             <TabsTrigger value="list" className="gap-1.5 rounded-full px-4">
               <LayoutGridIcon className="size-4" />
-              {t("作品", "Works")}
+              {t`作品`}
               <span className="text-muted-foreground text-xs">
                 {props.worksCount}
               </span>
             </TabsTrigger>
             <TabsTrigger value="calender" className="gap-1.5 rounded-full px-4">
               <CalendarDaysIcon className="size-4" />
-              {t("カレンダー", "Calendar")}
+              {t`カレンダー`}
             </TabsTrigger>
           </TabsList>
           <div className="flex items-center gap-2">
             <Input
               type="date"
-              aria-label={t("日付を選ぶ", "Pick a date")}
+              aria-label={t({ message: `日付を選ぶ`, context: "Pick a date" })}
               value={date}
               max={toInputDate(lastDay)}
               onChange={handleDateChange}
@@ -288,7 +285,7 @@ export function ThemeContainer(props: Props) {
                 className="h-9 rounded-full"
                 onClick={() => navigate(basePath)}
               >
-                {t("今日に戻る", "Back to today")}
+                {t`今日に戻る`}
               </Button>
             )}
           </div>
@@ -305,19 +302,16 @@ export function ThemeContainer(props: Props) {
             <div className="flex flex-col items-center gap-3 rounded-3xl border border-dashed px-6 py-14 text-center">
               <p className="font-semibold">
                 {timing === "future"
-                  ? t("まだ公開前のお題です", "This theme hasn't opened yet")
+                  ? t`まだ公開前のお題です`
                   : timing === "today"
-                    ? t(
-                        "まだ作品がありません。一番乗りしよう！",
-                        "No works yet. Be the first!",
-                      )
-                    : t("作品はありません", "No works")}
+                    ? t`まだ作品がありません。一番乗りしよう！`
+                    : t`作品はありません`}
               </p>
               {timing === "today" && viewTheme && (
                 <Button asChild className="rounded-full">
                   <Link to={`/new/image?theme=${viewTheme.id}`}>
                     <ImagePlusIcon className="mr-2 size-4" />
-                    {t("このお題で投稿する", "Post for this theme")}
+                    {t`このお題で投稿する`}
                   </Link>
                 </Button>
               )}

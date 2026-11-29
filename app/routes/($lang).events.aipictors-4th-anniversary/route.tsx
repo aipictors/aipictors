@@ -1,3 +1,4 @@
+import { useLingui } from "@lingui/react/macro"
 import { useQuery } from "@apollo/client/index"
 import type {
   HeadersFunction,
@@ -164,6 +165,7 @@ const LIMITED_ACHIEVEMENTS = [
  */
 export default function Aipictors4thAnniversary() {
   const t = useTranslation()
+  const { t: tl } = useLingui()
   const data = useLoaderData<typeof loader>()
   const stats = ANNIVERSARY_4TH_STATS
   const authContext = useContext(AuthContext)
@@ -199,10 +201,7 @@ export default function Aipictors4thAnniversary() {
   const lastYear = (value: number | null, current: number) =>
     value === null || value <= 0
       ? null
-      : t(
-          `去年から +${formatNumber(current - value)}`,
-          `+${formatNumber(current - value)} since last year`,
-        )
+      : tl`去年から +${formatNumber(current - value)}`
 
   return (
     <div className="min-h-screen">
@@ -230,13 +229,9 @@ export default function Aipictors4thAnniversary() {
                   4
                 </span>
               </span>
-              <span className="ml-2 text-4xl md:text-6xl">
-                {t("周年", "th")}
-              </span>
+              <span className="ml-2 text-4xl md:text-6xl">{tl`周年`}</span>
               <br />
-              <span className="text-5xl md:text-7xl">
-                {t("記念祭", "Anniversary")}
-              </span>
+              <span className="text-5xl md:text-7xl">{tl`記念祭`}</span>
             </h1>
             <p className="animate-[anniv4-pop_1s_ease-out_0.3s_both] font-bold text-xl tracking-widest motion-reduce:animate-none md:text-2xl">
               2026.11.21 – 12.06
@@ -261,10 +256,7 @@ export default function Aipictors4thAnniversary() {
                 ))}
             </div>
             <p className="max-w-xl text-white/90 leading-relaxed">
-              {t(
-                "2022年に始まったAipictorsは、4周年を迎えました。作品を投稿してくれた方、いいねやコメントで応援してくれた方、生成を楽しんでくれた方、本当にありがとうございます。みんなで積み重ねてきた4年分の記録を、少しだけのぞいてみませんか。",
-                "Aipictors, which started in 2022, is now four years old. Thank you to everyone who posted, liked, commented and generated with us. Take a look at the four years we have built together.",
-              )}
+              {tl`2022年に始まったAipictorsは、4周年を迎えました。作品を投稿してくれた方、いいねやコメントで応援してくれた方、生成を楽しんでくれた方、本当にありがとうございます。みんなで積み重ねてきた4年分の記録を、少しだけのぞいてみませんか。`}
             </p>
             <div className="flex flex-wrap gap-3">
               <Link to={`/new/image?tag=${encodeURIComponent(TAG)}`}>
@@ -273,7 +265,7 @@ export default function Aipictors4thAnniversary() {
                   className="bg-white font-bold text-fuchsia-700 shadow-xl transition hover:scale-105 hover:bg-white/90"
                 >
                   <ImageIcon className="mr-2 size-5" />
-                  {t("記念作品を投稿する", "Post your artwork")}
+                  {tl`記念作品を投稿する`}
                 </Button>
               </Link>
               <a href="#limited-achievements">
@@ -283,7 +275,7 @@ export default function Aipictors4thAnniversary() {
                   className="border-white/70 bg-transparent font-bold text-white transition hover:scale-105 hover:bg-white/10 hover:text-white"
                 >
                   <TrophyIcon className="mr-2 size-5" />
-                  {t("限定実績を見る", "Limited achievements")}
+                  {tl`限定実績を見る`}
                 </Button>
               </a>
             </div>
@@ -292,7 +284,7 @@ export default function Aipictors4thAnniversary() {
             <div className="-inset-4 absolute rounded-3xl bg-gradient-to-r from-amber-300 via-pink-400 to-violet-400 opacity-60 blur-2xl" />
             <img
               src="/images/events/aipictors-4th-anniversary.webp"
-              alt={t("Aipictors 4周年記念祭", "Aipictors 4th Anniversary")}
+              alt={tl`Aipictors 4周年記念祭`}
               width={1200}
               height={630}
               className="relative w-full animate-[anniv4-float_6s_ease-in-out_infinite] rounded-2xl shadow-2xl ring-4 ring-white/40 motion-reduce:animate-none"
@@ -301,7 +293,7 @@ export default function Aipictors4thAnniversary() {
         </div>
         <a
           href="#numbers"
-          aria-label={t("下へ", "Scroll down")}
+          aria-label={tl`下へ`}
           className="-translate-x-1/2 absolute bottom-5 left-1/2 hidden animate-bounce text-sm text-white/80 motion-reduce:animate-none md:block"
         >
           ▼ SCROLL
@@ -317,7 +309,7 @@ export default function Aipictors4thAnniversary() {
         <section id="numbers" className="scroll-mt-20 space-y-4">
           <SectionTitle
             icon={<BarChart3Icon className="size-6" />}
-            title={t("4年間でつくったもの", "Four years in numbers")}
+            title={tl`4年間でつくったもの`}
             note={t(
               `${stats.asOf.replaceAll("-", "/")} 時点`,
               `As of ${stats.asOf}`,
@@ -363,13 +355,10 @@ export default function Aipictors4thAnniversary() {
         <section className="space-y-4">
           <SectionTitle
             icon={<HistoryIcon className="size-6" />}
-            title={t("49か月のタイムライン", "49-month timeline")}
+            title={tl`49か月のタイムライン`}
           />
           <p className="text-muted-foreground text-sm">
-            {t(
-              "2022年11月のはじまりから今月まで、その月にいちばんいいねを集めた全年齢の作品を並べました。横にスワイプしてさかのぼってみてください。",
-              "From our first month in November 2022 to now — the all-ages work with the most likes each month. Swipe to travel through time.",
-            )}
+            {tl`2022年11月のはじまりから今月まで、その月にいちばんいいねを集めた全年齢の作品を並べました。横にスワイプしてさかのぼってみてください。`}
           </p>
           <Reveal>
             <MonthlyTimeline
@@ -383,37 +372,37 @@ export default function Aipictors4thAnniversary() {
         <section className="space-y-4">
           <SectionTitle
             icon={<CalendarIcon className="size-6" />}
-            title={t("4年間のあゆみ", "Month by month")}
+            title={tl`4年間のあゆみ`}
           />
           <div className="grid gap-4 lg:grid-cols-2">
-            <ChartCard
-              title={t("投稿された作品（累計）", "Total works posted")}
-            >
+            <ChartCard title={tl`投稿された作品（累計）`}>
               <MonthlyBars
                 points={stats.monthly.map((item) => ({
                   month: item.month,
                   value: item.works,
                 }))}
                 colorClassName="from-violet-500 to-fuchsia-400"
-                unit={t("作品", " works")}
+                unit={tl({ message: `作品`, context: " works" })}
               />
             </ChartCard>
-            <ChartCard title={t("登録した人（累計）", "Total members")}>
+            <ChartCard
+              title={tl({
+                message: `登録した人（累計）`,
+                context: "Total members",
+              })}
+            >
               <MonthlyBars
                 points={stats.monthly.map((item) => ({
                   month: item.month,
                   value: item.registrations,
                 }))}
                 colorClassName="from-sky-500 to-cyan-400"
-                unit={t("人", " people")}
+                unit={tl({ message: `人`, context: " people" })}
               />
             </ChartCard>
             {stats.monthly.some((item) => item.generations !== null) && (
               <ChartCard
-                title={t(
-                  "生成機で作られた画像（累計・記録のある2025年7月から）",
-                  "Total images made with the generator (records since Jul 2025)",
-                )}
+                title={tl`生成機で作られた画像（累計・記録のある2025年7月から）`}
                 className="lg:col-span-2"
               >
                 <MonthlyBars
@@ -424,7 +413,7 @@ export default function Aipictors4thAnniversary() {
                       value: item.generations ?? 0,
                     }))}
                   colorClassName="from-pink-500 to-orange-400"
-                  unit={t("枚", " images")}
+                  unit={tl({ message: `枚`, context: " images" })}
                 />
               </ChartCard>
             )}
@@ -433,16 +422,12 @@ export default function Aipictors4thAnniversary() {
             <table className="w-full text-sm">
               <thead className="bg-muted/50 text-muted-foreground text-xs">
                 <tr>
-                  <th className="px-4 py-2 text-left">{t("年", "Year")}</th>
+                  <th className="px-4 py-2 text-left">{tl`年`}</th>
+                  <th className="px-4 py-2 text-right">{tl`作品（累計）`}</th>
                   <th className="px-4 py-2 text-right">
-                    {t("作品（累計）", "Works (total)")}
+                    {tl`登録した人（累計）`}
                   </th>
-                  <th className="px-4 py-2 text-right">
-                    {t("登録した人（累計）", "Members (total)")}
-                  </th>
-                  <th className="px-4 py-2 text-right">
-                    {t("生成（累計）", "Generations (total)")}
-                  </th>
+                  <th className="px-4 py-2 text-right">{tl`生成（累計）`}</th>
                 </tr>
               </thead>
               <tbody>
@@ -477,10 +462,7 @@ export default function Aipictors4thAnniversary() {
               </tbody>
             </table>
             <p className="border-t px-4 py-2 text-muted-foreground text-xs">
-              {t(
-                "各年の終わりまでの累計です。生成の数は、記録が残っている2025年7月からの分です。2026年は11月20日まで（11月は予約投稿を含みます）。",
-                "Running totals at the end of each year. Generation counts only cover records kept since July 2025. 2026 is through November 20 (November includes scheduled posts).",
-              )}
+              {tl`各年の終わりまでの累計です。生成の数は、記録が残っている2025年7月からの分です。2026年は11月20日まで（11月は予約投稿を含みます）。`}
             </p>
           </div>
         </section>
@@ -490,16 +472,10 @@ export default function Aipictors4thAnniversary() {
           <section className="space-y-4">
             <SectionTitle
               icon={<HeartIcon className="size-6" />}
-              title={t(
-                "その年いちばん愛された作品",
-                "Most-loved works by year",
-              )}
+              title={tl`その年いちばん愛された作品`}
             />
             <p className="text-muted-foreground text-sm">
-              {t(
-                "毎年、いいねがたくさん集まった全年齢の作品です（1人1作品）。",
-                "All-ages works that collected the most likes each year (one per creator).",
-              )}
+              {tl`毎年、いいねがたくさん集まった全年齢の作品です（1人1作品）。`}
             </p>
             <YearlyTopWorks
               groups={stats.yearlyTopWorks}
@@ -512,16 +488,11 @@ export default function Aipictors4thAnniversary() {
         <section className="space-y-4">
           <SectionTitle
             icon={<CpuIcon className="size-6" />}
-            title={t("よく使われたモデル", "Most-used models")}
+            title={tl`よく使われたモデル`}
           />
           <div className="grid gap-4 lg:grid-cols-2">
             {stats.generationModels.length > 0 && (
-              <ChartCard
-                title={t(
-                  "Aipictorsの生成機で使われたモデル",
-                  "Models used in the Aipictors generator",
-                )}
-              >
+              <ChartCard title={tl`Aipictorsの生成機で使われたモデル`}>
                 <ShareBarsTabs
                   tabs={stats.generationModels.map((group) => ({
                     key: group.key,
@@ -534,12 +505,7 @@ export default function Aipictors4thAnniversary() {
               </ChartCard>
             )}
             {stats.postedModels.length > 0 && (
-              <ChartCard
-                title={t(
-                  "投稿された作品に書かれていたモデル",
-                  "Models listed on posted works",
-                )}
-              >
+              <ChartCard title={tl`投稿された作品に書かれていたモデル`}>
                 <ShareBarsTabs
                   tabs={stats.postedModels.map((group) => ({
                     key: group.key,
@@ -559,7 +525,7 @@ export default function Aipictors4thAnniversary() {
           <section className="space-y-4">
             <SectionTitle
               icon={<HashIcon className="size-6" />}
-              title={t("人気のタグ", "Popular tags")}
+              title={tl`人気のタグ`}
             />
             <TagCloud groups={stats.tags} thumbnails={stats.tagThumbnails} />
           </section>
@@ -569,28 +535,22 @@ export default function Aipictors4thAnniversary() {
         <section className="space-y-4">
           <SectionTitle
             icon={<ClockIcon className="size-6" />}
-            title={t("いつ・どんな作品が", "When and what")}
+            title={tl`いつ・どんな作品が`}
           />
           <div className="grid gap-4 lg:grid-cols-2">
             {stats.postHeatmap.length === 7 && (
               <ChartCard
-                title={t(
-                  "投稿の多い曜日と時間（日本時間）",
-                  "Posts by weekday and hour (JST)",
-                )}
+                title={tl`投稿の多い曜日と時間（日本時間）`}
                 className="lg:col-span-2"
               >
                 <WeekHourHeatmap values={stats.postHeatmap} />
                 <p className="mt-2 text-muted-foreground text-xs">
-                  {t(
-                    "0時は予約投稿の初期設定の時刻なので、特に多くなっています。",
-                    "Midnight is the default time for scheduled posts, so it stands out.",
-                  )}
+                  {tl`0時は予約投稿の初期設定の時刻なので、特に多くなっています。`}
                 </p>
               </ChartCard>
             )}
             {stats.workTypes.length > 0 && (
-              <ChartCard title={t("作品の種類", "Work types")}>
+              <ChartCard title={tl`作品の種類`}>
                 <StackedShare
                   items={stats.workTypes.map((item, index) => ({
                     label: t(item.label, item.enLabel),
@@ -601,7 +561,9 @@ export default function Aipictors4thAnniversary() {
               </ChartCard>
             )}
             {stats.ratings.length > 0 && (
-              <ChartCard title={t("年齢区分", "Age ratings")}>
+              <ChartCard
+                title={tl({ message: `年齢区分`, context: "Age ratings" })}
+              >
                 <StackedShare
                   items={stats.ratings.map((item, index) => ({
                     label: item.label,
@@ -616,10 +578,7 @@ export default function Aipictors4thAnniversary() {
                 title={
                   <span className="flex items-center gap-1.5">
                     <GlobeIcon className="size-4" />
-                    {t(
-                      "どこから見られている？（直近のページ表示）",
-                      "Where visitors come from (recent page views)",
-                    )}
+                    {tl`どこから見られている？（直近のページ表示）`}
                   </span>
                 }
                 className="lg:col-span-2"
@@ -641,7 +600,7 @@ export default function Aipictors4thAnniversary() {
           <section className="space-y-4">
             <SectionTitle
               icon={<SparklesIcon className="size-6" />}
-              title={t("ちょっとした記録", "Fun facts")}
+              title={tl`ちょっとした記録`}
             />
             <div className="grid grid-cols-2 gap-3 lg:grid-cols-5">
               {stats.facts.map((item, index) => (
@@ -667,14 +626,11 @@ export default function Aipictors4thAnniversary() {
         <section id="limited-achievements" className="scroll-mt-20 space-y-4">
           <SectionTitle
             icon={<TrophyIcon className="size-6" />}
-            title={t("期間限定の実績", "Limited-time achievements")}
+            title={tl`期間限定の実績`}
             note="11/21 – 12/06"
           />
           <p className="text-muted-foreground text-sm">
-            {t(
-              "4周年の期間中だけ手に入る実績です。ふだんの実績一覧には出てきませんが、手に入れると一覧の一番下に「限定実績」として追加されます。実績のコインももらえます。",
-              "These achievements can only be earned during the anniversary. They don't appear in your achievement list until you earn them — then they're added at the very bottom under \"Limited\", with achievement coins.",
-            )}
+            {tl`4周年の期間中だけ手に入る実績です。ふだんの実績一覧には出てきませんが、手に入れると一覧の一番下に「限定実績」として追加されます。実績のコインももらえます。`}
           </p>
           <div className="grid gap-3 md:grid-cols-3">
             {LIMITED_ACHIEVEMENTS.map((item, index) => {
@@ -707,27 +663,24 @@ export default function Aipictors4thAnniversary() {
                   <div className="min-w-0 space-y-1">
                     <div className="font-bold">
                       {isUnlocked && item.isSecret
-                        ? t("はじまりの仲間", "From the Very Beginning")
+                        ? tl`はじまりの仲間`
                         : t(item.name.ja, item.name.en)}
                     </div>
                     <div className="text-muted-foreground text-xs leading-relaxed">
                       {isUnlocked && item.isSecret
-                        ? t(
-                            "2022年からの仲間に贈る実績です",
-                            "For members who joined in 2022",
-                          )
+                        ? tl`2022年からの仲間に贈る実績です`
                         : t(item.how.ja, item.how.en)}
                     </div>
                     {isUnlocked ? (
                       <span className="inline-flex items-center gap-1 font-bold text-emerald-600 text-xs dark:text-emerald-400">
                         <CheckIcon className="size-3.5" />
-                        {t("獲得済み", "Earned")}
+                        {tl`獲得済み`}
                       </span>
                     ) : (
                       isConcealed && (
                         <span className="inline-flex items-center gap-1 text-muted-foreground text-xs">
                           <LockIcon className="size-3.5" />
-                          {t("ひみつ", "Secret")}
+                          {tl`ひみつ`}
                         </span>
                       )
                     )}
@@ -738,7 +691,7 @@ export default function Aipictors4thAnniversary() {
           </div>
           <div className="text-right">
             <Link to="/achievements" className="text-sm underline">
-              {t("自分の実績を見る", "View my achievements")}
+              {tl`自分の実績を見る`}
             </Link>
           </div>
         </section>
@@ -747,20 +700,14 @@ export default function Aipictors4thAnniversary() {
         <section className="space-y-4">
           <SectionTitle
             icon={<PartyPopperIcon className="size-6" />}
-            title={t("記念作品ギャラリー", "Anniversary gallery")}
+            title={tl`記念作品ギャラリー`}
           />
           <div className="rounded-2xl border bg-gradient-to-r from-violet-50 to-pink-50 p-5 dark:from-violet-950/40 dark:to-pink-950/40">
             <p className="font-bold">
-              {t(
-                `「${TAG}」タグを付けて投稿すると、ここに並びます`,
-                `Posts tagged "${TAG}" appear here`,
-              )}
+              {tl`「${TAG}」タグを付けて投稿すると、ここに並びます`}
             </p>
             <p className="mt-1 text-muted-foreground text-sm">
-              {t(
-                "お祝いのイラスト、4年間の思い出、これからの創作など、どんな作品でも大歓迎です。期間中に投稿すると限定実績「4周年の記念作品」も手に入ります。",
-                "Celebrations, memories of the past four years, or whatever you're making next — everything is welcome. Posting during the event also earns the limited achievement.",
-              )}
+              {tl`お祝いのイラスト、4年間の思い出、これからの創作など、どんな作品でも大歓迎です。期間中に投稿すると限定実績「4周年の記念作品」も手に入ります。`}
             </p>
             <Link
               to={`/new/image?tag=${encodeURIComponent(TAG)}`}
@@ -768,7 +715,7 @@ export default function Aipictors4thAnniversary() {
             >
               <Button className="bg-gradient-to-r from-violet-600 to-pink-500 font-bold text-white">
                 <ImageIcon className="mr-2 size-4" />
-                {t("記念作品を投稿する", "Post your artwork")}
+                {tl`記念作品を投稿する`}
               </Button>
             </Link>
           </div>
@@ -776,13 +723,13 @@ export default function Aipictors4thAnniversary() {
             <GalleryTab
               isActive={galleryTab === "event"}
               onClick={() => setGalleryTab("event")}
-              label={t("4周年記念祭", "Anniversary")}
+              label={tl`4周年記念祭`}
               count={data.event?.worksCount ?? null}
             />
             <GalleryTab
               isActive={galleryTab === "prelude"}
               onClick={() => setGalleryTab("prelude")}
-              label={t("前夜祭", "Prelude")}
+              label={tl`前夜祭`}
               count={data.prelude?.worksCount ?? null}
             />
             <button
@@ -801,9 +748,7 @@ export default function Aipictors4thAnniversary() {
               ) : (
                 <EyeIcon className="size-4" />
               )}
-              {isR15Shown
-                ? t("R15を隠す", "Hide R15")
-                : t("R15も表示する", "Show R15")}
+              {isR15Shown ? tl`R15を隠す` : tl`R15も表示する`}
             </button>
             {authContext.isLoggedIn && (
               <button
@@ -822,9 +767,7 @@ export default function Aipictors4thAnniversary() {
                 ) : (
                   <EyeIcon className="size-4" />
                 )}
-                {isAdultShown
-                  ? t("R18・R18Gを隠す", "Hide R18 / R18G")
-                  : t("R18・R18Gも表示する", "Show R18 / R18G")}
+                {isAdultShown ? tl`R18・R18Gを隠す` : tl`R18・R18Gも表示する`}
               </button>
             )}
           </div>
@@ -839,10 +782,7 @@ export default function Aipictors4thAnniversary() {
               />
             ) : (
               <p className="py-12 text-center text-muted-foreground">
-                {t(
-                  "11月21日から作品が並びます。最初の1枚を投稿してみませんか？",
-                  "Works will appear here from November 21. Be the first to post!",
-                )}
+                {tl`11月21日から作品が並びます。最初の1枚を投稿してみませんか？`}
               </p>
             ))}
           {galleryTab === "prelude" && data.prelude?.works && (
@@ -858,10 +798,10 @@ export default function Aipictors4thAnniversary() {
 
         <div className="flex flex-wrap justify-center gap-4 text-sm">
           <Link to="/events/aipictors-3rd-anniversary" className="underline">
-            {t("3周年のページ", "3rd anniversary page")}
+            {tl`3周年のページ`}
           </Link>
           <Link to="/events" className="underline">
-            {t("イベント一覧", "All events")}
+            {tl`イベント一覧`}
           </Link>
         </div>
       </div>
@@ -883,10 +823,7 @@ export default function Aipictors4thAnniversary() {
             THANK YOU!
           </p>
           <p className="text-lg text-white/90 leading-relaxed md:text-xl">
-            {t(
-              "4年間、Aipictorsで描いて、見て、応援してくれたみなさんのおかげで、ここまで来ることができました。5年目も、みんなの「好き」がもっと届く場所にしていきます。これからもよろしくお願いします！",
-              "We made it this far thanks to everyone who created, browsed and cheered on Aipictors over the past four years. In our fifth year we'll keep making this a place where what you love reaches more people. Thank you!",
-            )}
+            {tl`4年間、Aipictorsで描いて、見て、応援してくれたみなさんのおかげで、ここまで来ることができました。5年目も、みんなの「好き」がもっと届く場所にしていきます。これからもよろしくお願いします！`}
           </p>
           <Link
             to={`/new/image?tag=${encodeURIComponent(TAG)}`}
@@ -897,7 +834,7 @@ export default function Aipictors4thAnniversary() {
               className="bg-white font-bold text-fuchsia-700 shadow-xl transition hover:scale-105 hover:bg-white/90"
             >
               <PartyPopperIcon className="mr-2 size-5" />
-              {t("記念作品でお祝いする", "Celebrate with your artwork")}
+              {tl`記念作品でお祝いする`}
             </Button>
           </Link>
         </Reveal>
@@ -966,6 +903,7 @@ function TagCloud(props: {
   thumbnails: Record<string, { workId: string; thumbnail: string }>
 }) {
   const t = useTranslation()
+  const { t: tl } = useLingui()
   const [selected, setSelected] = useState(props.groups[0]?.key ?? "")
   const group =
     props.groups.find((item) => item.key === selected) ?? props.groups[0]
@@ -1019,7 +957,7 @@ function TagCloud(props: {
               </div>
               <div className="text-white/80 text-xs tabular-nums">
                 {formatNumber(item.count)}
-                {t(" 作品", " works")}
+                {tl` 作品`}
               </div>
             </div>
           </Link>
@@ -1056,7 +994,7 @@ function YearlyTopWorks(props: {
   groups: typeof ANNIVERSARY_4TH_STATS.yearlyTopWorks
   more: { year: number; works: Anniversary4thGalleryWork[] }[]
 }) {
-  const t = useTranslation()
+  const { t } = useLingui()
   const [year, setYear] = useState(props.groups[0]?.year ?? 0)
   const group =
     props.groups.find((item) => item.year === year) ?? props.groups[0]
@@ -1121,19 +1059,13 @@ function YearlyTopWorks(props: {
       {moreWorks.length > 0 && (
         <div key={`more-${group.year}`} className="space-y-2 pt-4">
           <h3 className="font-bold text-sm">
-            {t(
-              `${group.year}年の人気作品をもっと見る`,
-              `More popular works from ${group.year}`,
-            )}
+            {t`${group.year}年の人気作品をもっと見る`}
           </h3>
           <WorkMasonry works={moreWorks} />
         </div>
       )}
       <p className="text-muted-foreground text-xs">
-        {t(
-          "上位8作品のいいねの数は2026年11月20日時点、続きの作品は11月21日時点です。",
-          "Like counts as of November 20, 2026 for the top 8, and November 21 for the rest.",
-        )}
+        {t`上位8作品のいいねの数は2026年11月20日時点、続きの作品は11月21日時点です。`}
       </p>
     </div>
   )

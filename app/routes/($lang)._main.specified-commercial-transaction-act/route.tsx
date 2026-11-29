@@ -1,3 +1,4 @@
+import { useLingui } from "@lingui/react/macro"
 import type {
   HeadersFunction,
   LoaderFunctionArgs,
@@ -25,7 +26,6 @@ import {
   TableRow,
 } from "~/components/ui/table"
 import { config, META } from "~/config"
-import { useTranslation } from "~/hooks/use-translation"
 import { createMeta } from "~/utils/create-meta"
 
 export const meta: MetaFunction = (props) => {
@@ -82,7 +82,7 @@ export async function loader(_props: LoaderFunctionArgs) {
 export default function SpecifiedCommercialTransactionActPage() {
   const data = useLoaderData<typeof loader>()
 
-  const t = useTranslation()
+  const { t } = useLingui()
 
   if (data === null) {
     return null
@@ -96,16 +96,10 @@ export default function SpecifiedCommercialTransactionActPage() {
           <FileTextIcon className="h-8 w-8 text-purple-600 dark:text-purple-400" />
         </div>
         <h1 className="font-bold text-3xl tracking-tight">
-          {t(
-            "特定商取引法に基づく表記",
-            "Specified Commercial Transaction Act",
-          )}
+          {t`特定商取引法に基づく表記`}
         </h1>
         <p className="text-muted-foreground">
-          {t(
-            "法的に必要な取引情報と会社概要をご確認いただけます",
-            "You can check legally required transaction information and company overview",
-          )}
+          {t`法的に必要な取引情報と会社概要をご確認いただけます`}
         </p>
       </div>
 
@@ -114,15 +108,10 @@ export default function SpecifiedCommercialTransactionActPage() {
         <CardHeader>
           <div className="flex items-center space-x-2">
             <BuildingIcon className="h-5 w-5 text-blue-600 dark:text-blue-400" />
-            <CardTitle className="text-xl">
-              {t("会社情報", "Company Information")}
-            </CardTitle>
+            <CardTitle className="text-xl">{t`会社情報`}</CardTitle>
           </div>
           <CardDescription>
-            {t(
-              "Aipictorsを運営する会社の基本情報です",
-              "Basic information about the company that operates Aipictors",
-            )}
+            {t`Aipictorsを運営する会社の基本情報です`}
           </CardDescription>
         </CardHeader>
         <CardContent>
@@ -130,11 +119,11 @@ export default function SpecifiedCommercialTransactionActPage() {
             <Table>
               <TableHeader>
                 <TableRow>
-                  <TableHead className="w-[96px]">
-                    {t("項目", "Item")}
+                  <TableHead className="w-[96px]">{t`項目`}</TableHead>
+                  <TableHead>
+                    {t({ message: `日本語`, context: "Japanese" })}
                   </TableHead>
-                  <TableHead>{t("日本語", "Japanese")}</TableHead>
-                  <TableHead>{t("English", "English")}</TableHead>
+                  <TableHead>{t`English`}</TableHead>
                 </TableRow>
               </TableHeader>
               <TableBody>
@@ -158,27 +147,24 @@ export default function SpecifiedCommercialTransactionActPage() {
         <CardHeader>
           <div className="flex items-center space-x-2">
             <MapPinIcon className="h-5 w-5 text-red-600 dark:text-red-400" />
-            <CardTitle className="text-xl">{t("所在地", "Location")}</CardTitle>
+            <CardTitle className="text-xl">{t`所在地`}</CardTitle>
           </div>
           <CardDescription>
-            {t(
-              "〒530-0001 大阪府大阪市北区梅田1丁目2番2号 大阪駅前第2ビル12-12",
-              "12-12 Osaka Ekimae Daini Building, 1-2-2 Umeda, Kita-ku, Osaka",
-            )}
+            {t`〒530-0001 大阪府大阪市北区梅田1丁目2番2号 大阪駅前第2ビル12-12`}
           </CardDescription>
         </CardHeader>
         <CardContent className="grid gap-4 md:grid-cols-2">
           <figure className="space-y-1">
             <img
               src="/images/company/osaka-ekimae-2nd-building.jpg"
-              alt={t("大阪駅前第2ビルの外観", "Osaka Ekimae Daini Building")}
+              alt={t`大阪駅前第2ビルの外観`}
               width={960}
               height={720}
               loading="lazy"
               className="aspect-[4/3] w-full rounded-md object-cover"
             />
             <figcaption className="text-muted-foreground text-xs">
-              {t("大阪駅前第2ビルの外観", "Osaka Ekimae Daini Building")}
+              {t`大阪駅前第2ビルの外観`}
               {" / "}
               <a
                 href="https://commons.wikimedia.org/wiki/File:Osaka_Ekimae_2nd_Building_2025.JPG"
@@ -191,7 +177,7 @@ export default function SpecifiedCommercialTransactionActPage() {
             </figcaption>
           </figure>
           <iframe
-            title={t("所在地の地図", "Map")}
+            title={t`所在地の地図`}
             src="https://www.google.com/maps?q=%E5%A4%A7%E9%98%AA%E9%A7%85%E5%89%8D%E7%AC%AC2%E3%83%93%E3%83%AB%20%E5%A4%A7%E9%98%AA%E5%BA%9C%E5%A4%A7%E9%98%AA%E5%B8%82%E5%8C%97%E5%8C%BA%E6%A2%85%E7%94%B01-2-2&output=embed"
             loading="lazy"
             referrerPolicy="no-referrer-when-downgrade"
@@ -205,21 +191,16 @@ export default function SpecifiedCommercialTransactionActPage() {
         <CardHeader>
           <CardTitle className="flex items-center space-x-2">
             <InfoIcon className="h-5 w-5 text-green-600 dark:text-green-400" />
-            <span>{t("事業内容", "Business Description")}</span>
+            <span>{t`事業内容`}</span>
           </CardTitle>
         </CardHeader>
         <CardContent className="space-y-4">
           <div>
             <div className="mb-2 flex items-center space-x-2">
-              <Badge variant="secondary">
-                {t("コンテンツプラットフォーム", "Content Platform")}
-              </Badge>
+              <Badge variant="secondary">{t`コンテンツプラットフォーム`}</Badge>
             </div>
             <p className="text-muted-foreground leading-relaxed">
-              {t(
-                "「Aipictors」 AIコンテンツに出会えるプラットフォームを提供しています。新しいクリエイター、ユーザとのコミュニケーションを支えます。",
-                "We provide a platform where you can discover AI-generated content with Aipictors, supporting communication with new creators and users.",
-              )}
+              {t`「Aipictors」 AIコンテンツに出会えるプラットフォームを提供しています。新しいクリエイター、ユーザとのコミュニケーションを支えます。`}
             </p>
           </div>
         </CardContent>
@@ -229,16 +210,13 @@ export default function SpecifiedCommercialTransactionActPage() {
       <Card>
         <CardHeader>
           <CardTitle className="text-xl">
-            {t(
-              "特定商取引法に基づく表記",
-              "Specified Commercial Transaction Act Details",
-            )}
+            {t({
+              message: `特定商取引法に基づく表記`,
+              context: "Specified Commercial Transaction Act Details",
+            })}
           </CardTitle>
           <CardDescription>
-            {t(
-              "販売条件、支払い方法、返品・交換等に関する詳細情報",
-              "Detailed information about sales conditions, payment methods, returns and exchanges",
-            )}
+            {t`販売条件、支払い方法、返品・交換等に関する詳細情報`}
           </CardDescription>
         </CardHeader>
         <CardContent>
@@ -251,13 +229,10 @@ export default function SpecifiedCommercialTransactionActPage() {
       {/* フッター情報 */}
       <div className="space-y-2 border-t pt-8 text-center">
         <p className="text-muted-foreground text-sm">
-          {t(
-            "この表記についてご質問がございましたら、お問い合わせください",
-            "If you have any questions about this information, please contact us",
-          )}
+          {t`この表記についてご質問がございましたら、お問い合わせください`}
         </p>
         <p className="text-muted-foreground text-xs">
-          {t("最終更新: 2026年11月", "Last updated: November 2026")}
+          {t`最終更新: 2026年11月`}
         </p>
       </div>
 

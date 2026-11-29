@@ -1,3 +1,4 @@
+import { useLingui } from "@lingui/react/macro"
 import type {
   HeadersFunction,
   LoaderFunctionArgs,
@@ -74,6 +75,7 @@ export default function RequestPlansPage() {
   const navigation = useNavigation()
   const contentMode = useContentMode()
   const t = useTranslation()
+  const { t: tl } = useLingui()
   const category = searchParams.get("category") ?? ""
   const sort = searchParams.get("sort") ?? "popular"
   const maxPrice = searchParams.get("maxPrice") ?? ""
@@ -94,18 +96,15 @@ export default function RequestPlansPage() {
       <section className="relative overflow-hidden rounded-3xl bg-gradient-to-br from-sky-500 via-indigo-500 to-fuchsia-500 p-5 text-white md:p-8">
         <div className="relative z-10 flex flex-col gap-3 md:max-w-xl">
           <span className="w-fit rounded-full bg-white/20 px-3 py-1 font-bold text-xs backdrop-blur">
-            {t("有料リクエスト", "Paid requests")}
+            {tl({ message: `有料リクエスト`, context: "Paid requests" })}
           </span>
           <h1 className="font-bold text-2xl leading-tight md:text-3xl">
-            {t("好きなクリエイターに", "Get artwork from")}
+            {tl`好きなクリエイターに`}
             <br />
-            {t("コインで描いてもらおう", "your favorite creators with coins")}
+            {tl`コインで描いてもらおう`}
           </h1>
           <p className="text-sm text-white/90">
-            {t(
-              "プランを選んで内容を書くだけ。お断り・期限切れのときはコインが全額戻ります。",
-              "Just pick a plan and describe your request. If it is declined or expires, all your coins are returned.",
-            )}
+            {tl`プランを選んで内容を書くだけ。お断り・期限切れのときはコインが全額戻ります。`}
           </p>
           <div className="flex flex-wrap gap-2 pt-1">
             <Button
@@ -115,7 +114,7 @@ export default function RequestPlansPage() {
             >
               <Link to="/requests/my-plans?new=1">
                 <Plus className="mr-1 size-4" />
-                {t("自分のプランを出品する", "List your own plan")}
+                {tl`自分のプランを出品する`}
               </Link>
             </Button>
             <Button
@@ -123,7 +122,7 @@ export default function RequestPlansPage() {
               variant="ghost"
               className="rounded-full font-bold text-white hover:bg-white/15 hover:text-white"
             >
-              <a href="#how-to">{t("依頼の流れ", "How it works")}</a>
+              <a href="#how-to">{tl`依頼の流れ`}</a>
             </Button>
           </div>
         </div>
@@ -153,7 +152,7 @@ export default function RequestPlansPage() {
             className={appPillTabClassName(category === "")}
             onClick={() => setParam("category", "")}
           >
-            {t("すべて", "All")}
+            {tl`すべて`}
           </button>
           {Object.keys(PLAN_CATEGORY_LABELS).map((value) => (
             <button
@@ -204,7 +203,7 @@ export default function RequestPlansPage() {
               }
             >
               <CalendarClock className="size-3.5" />
-              {t(`〜${d}日`, `≤${d} days`)}
+              {tl`〜${d}日`}
             </button>
           ))}
           {contentMode === "r18" && (
@@ -213,7 +212,7 @@ export default function RequestPlansPage() {
               className={appFilterChipClassName(r18)}
               onClick={() => setParam("r18", r18 ? "" : "1")}
             >
-              {t("R18可のみ", "R18 OK only")}
+              {tl`R18可のみ`}
             </button>
           )}
         </div>
@@ -236,22 +235,12 @@ export default function RequestPlansPage() {
       {data.plans.length === 0 && (
         <div className="flex flex-col items-center gap-3 rounded-3xl border border-dashed px-6 py-14 text-center">
           <HandCoins className="size-10 text-muted-foreground" />
-          <p className="font-bold">
-            {t(
-              "まだ条件に合うプランがありません",
-              "No plans match these filters yet",
-            )}
-          </p>
+          <p className="font-bold">{tl`まだ条件に合うプランがありません`}</p>
           <p className="text-muted-foreground text-sm">
-            {t(
-              "あなたが最初のプランを出品してみませんか？",
-              "Why not list the first plan yourself?",
-            )}
+            {tl`あなたが最初のプランを出品してみませんか？`}
           </p>
           <Button asChild className="rounded-full font-bold">
-            <Link to="/requests/my-plans?new=1">
-              {t("プランを出品する", "List a plan")}
-            </Link>
+            <Link to="/requests/my-plans?new=1">{tl`プランを出品する`}</Link>
           </Button>
         </div>
       )}
@@ -262,39 +251,24 @@ export default function RequestPlansPage() {
       >
         <HowTo
           step="1"
-          title={t("プランを選ぶ", "Choose a plan")}
-          body={t(
-            "カテゴリ・価格・納期で探して、見本と内容を確認します。",
-            "Search by category, price, and delivery time, then check the samples and details.",
-          )}
+          title={tl`プランを選ぶ`}
+          body={tl`カテゴリ・価格・納期で探して、見本と内容を確認します。`}
         />
         <HowTo
           step="2"
-          title={t(
-            "内容を書いてコインで依頼",
-            "Describe it and pay with coins",
-          )}
-          body={t(
-            "コインはいったん預かりになります。足りなければその場で購入できます。",
-            "Your coins are held until the request ends. If you don't have enough, you can buy more right there.",
-          )}
+          title={tl`内容を書いてコインで依頼`}
+          body={tl`コインはいったん預かりになります。足りなければその場で購入できます。`}
         />
         <HowTo
           step="3"
-          title={t("納品を受け取る", "Receive the delivery")}
-          body={t(
-            "納品を確認して「受け取り完了」で取引が完了します。",
-            'Check the delivery and press "Confirm receipt" to complete the request.',
-          )}
+          title={tl`納品を受け取る`}
+          body={tl`納品を確認して「受け取り完了」で取引が完了します。`}
         />
         <p className="flex items-start gap-2 text-muted-foreground text-xs md:col-span-3">
           <ShieldCheck className="mt-0.5 size-4 shrink-0" />
-          {t(
-            "お断り・期限切れ・納期を過ぎたキャンセルのときは、コインが全額戻ります。",
-            "If a request is declined, expires, or is canceled after the due date, all your coins are returned.",
-          )}
+          {tl`お断り・期限切れ・納期を過ぎたキャンセルのときは、コインが全額戻ります。`}
           <Link to="/requests/terms" className="underline">
-            {t("有料リクエスト規約", "Paid Request Terms")}
+            {tl`有料リクエスト規約`}
           </Link>
         </p>
       </section>

@@ -1,3 +1,4 @@
+import { useLingui } from "@lingui/react/macro"
 import { ArrowDownWideNarrow, ChevronDownIcon } from "lucide-react"
 import { useState } from "react"
 import { Button } from "~/components/ui/button"
@@ -8,7 +9,6 @@ import {
   SelectTrigger,
   SelectValue,
 } from "~/components/ui/select"
-import { useTranslation } from "~/hooks/use-translation"
 import type { IntrospectionEnum } from "~/lib/introspection-enum"
 
 type Props = {
@@ -30,7 +30,7 @@ type Props = {
  * スマホでは作品が画面に入るように、よく使う並び順と期間だけを出して残りは畳む
  */
 export function SensitiveWorksFilterBar(props: Props): React.ReactNode {
-  const t = useTranslation()
+  const { t } = useLingui()
   const [isExpanded, setIsExpanded] = useState(false)
   const onChangeTimeRange = props.onChangeTimeRange
 
@@ -52,18 +52,18 @@ export function SensitiveWorksFilterBar(props: Props): React.ReactNode {
         >
           <SelectTrigger
             className="h-9 w-auto min-w-[104px] gap-1 text-sm"
-            aria-label={t("並び順", "Sort")}
+            aria-label={t`並び順`}
           >
             <ArrowDownWideNarrow className="size-4" />
             <SelectValue />
           </SelectTrigger>
           <SelectContent>
-            <SelectItem value="DATE_CREATED">{t("最新", "Latest")}</SelectItem>
+            <SelectItem value="DATE_CREATED">{t`最新`}</SelectItem>
             <SelectItem value="LIKES_COUNT">
-              {t("人気", "Most Liked")}
+              {t({ message: `人気`, context: "Most Liked" })}
             </SelectItem>
             <SelectItem value="COMMENTS_COUNT">
-              {t("コメント数", "Most Comments")}
+              {t({ message: `コメント数`, context: "Most Comments" })}
             </SelectItem>
           </SelectContent>
         </Select>
@@ -74,17 +74,15 @@ export function SensitiveWorksFilterBar(props: Props): React.ReactNode {
           >
             <SelectTrigger
               className="h-9 w-auto min-w-[88px] text-sm"
-              aria-label={t("期間", "Period")}
+              aria-label={t`期間`}
             >
               <SelectValue />
             </SelectTrigger>
             <SelectContent>
-              <SelectItem value="ALL">{t("全期間", "All time")}</SelectItem>
-              <SelectItem value="TODAY">{t("本日", "Today")}</SelectItem>
-              <SelectItem value="YESTERDAY">
-                {t("昨日", "Yesterday")}
-              </SelectItem>
-              <SelectItem value="WEEK">{t("先週", "Last week")}</SelectItem>
+              <SelectItem value="ALL">{t`全期間`}</SelectItem>
+              <SelectItem value="TODAY">{t`本日`}</SelectItem>
+              <SelectItem value="YESTERDAY">{t`昨日`}</SelectItem>
+              <SelectItem value="WEEK">{t`先週`}</SelectItem>
             </SelectContent>
           </Select>
         )}
@@ -95,7 +93,7 @@ export function SensitiveWorksFilterBar(props: Props): React.ReactNode {
           aria-expanded={isExpanded}
           onClick={() => setIsExpanded(!isExpanded)}
         >
-          {t("詳細", "More")}
+          {t({ message: `詳細`, context: "More" })}
           {activeCount > 0 && ` (${activeCount})`}
           <ChevronDownIcon
             className={`size-4 transition-transform ${isExpanded ? "rotate-180" : ""}`}
@@ -116,18 +114,18 @@ export function SensitiveWorksFilterBar(props: Props): React.ReactNode {
           >
             <SelectTrigger
               className="h-9 w-auto min-w-[96px] text-sm"
-              aria-label={t("種類", "Type")}
+              aria-label={t`種類`}
             >
               <SelectValue />
             </SelectTrigger>
             <SelectContent>
-              <SelectItem value="ALL">
-                {t("すべての種類", "All types")}
+              <SelectItem value="ALL">{t`すべての種類`}</SelectItem>
+              <SelectItem value="WORK">{t`画像`}</SelectItem>
+              <SelectItem value="VIDEO">{t`動画`}</SelectItem>
+              <SelectItem value="NOVEL">
+                {t({ message: `小説`, context: "Novels" })}
               </SelectItem>
-              <SelectItem value="WORK">{t("画像", "Images")}</SelectItem>
-              <SelectItem value="VIDEO">{t("動画", "Videos")}</SelectItem>
-              <SelectItem value="NOVEL">{t("小説", "Novels")}</SelectItem>
-              <SelectItem value="COLUMN">{t("コラム", "Columns")}</SelectItem>
+              <SelectItem value="COLUMN">{t`コラム`}</SelectItem>
             </SelectContent>
           </Select>
           <Select
@@ -146,20 +144,14 @@ export function SensitiveWorksFilterBar(props: Props): React.ReactNode {
           >
             <SelectTrigger
               className="h-9 w-auto min-w-[120px] text-sm"
-              aria-label={t("プロンプト", "Prompt")}
+              aria-label={t`プロンプト`}
             >
               <SelectValue />
             </SelectTrigger>
             <SelectContent>
-              <SelectItem value="ALL">
-                {t("プロンプト：すべて", "Prompt: all")}
-              </SelectItem>
-              <SelectItem value="prompt">
-                {t("プロンプトあり", "With prompt")}
-              </SelectItem>
-              <SelectItem value="no-prompt">
-                {t("プロンプトなし", "Without prompt")}
-              </SelectItem>
+              <SelectItem value="ALL">{t`プロンプト：すべて`}</SelectItem>
+              <SelectItem value="prompt">{t`プロンプトあり`}</SelectItem>
+              <SelectItem value="no-prompt">{t`プロンプトなし`}</SelectItem>
             </SelectContent>
           </Select>
           <div className="ml-auto">{props.children}</div>

@@ -1,3 +1,4 @@
+import { useLingui } from "@lingui/react/macro"
 import { useLocation } from "@remix-run/react"
 import type { ResultOf } from "gql.tada"
 import type { BreadcrumbList, CollectionPage, WithContext } from "schema-dts"
@@ -91,6 +92,7 @@ const EXPLORE_LINKS = [
  */
 export function PostsIndexView(props: Props) {
   const t = useTranslation()
+  const { t: tl } = useLingui()
   const location = useLocation()
   const { data } = props
 
@@ -155,11 +157,8 @@ export function PostsIndexView(props: Props) {
   const collectionPage: WithContext<CollectionPage> = {
     "@context": "https://schema.org",
     "@type": "CollectionPage",
-    name: t("すべての作品", "All works"),
-    description: t(
-      "Aipictorsに投稿されたAIイラスト・AIフォト・AI動画・AI小説の一覧です。",
-      "AI illustrations, photos, videos, and novels posted on Aipictors.",
-    ),
+    name: tl`すべての作品`,
+    description: tl`Aipictorsに投稿されたAIイラスト・AIフォト・AI動画・AI小説の一覧です。`,
     url: pageUrl,
     inLanguage: isEnglish ? "en" : "ja",
     isPartOf: { "@type": "WebSite", name: "Aipictors", url: `${homeUrl}/` },
@@ -187,7 +186,7 @@ export function PostsIndexView(props: Props) {
       {
         "@type": "ListItem",
         position: 2,
-        name: t("すべての作品", "All works"),
+        name: tl`すべての作品`,
         item: pageUrl,
       },
     ],
@@ -201,20 +200,17 @@ export function PostsIndexView(props: Props) {
 
       <header className="space-y-2">
         <h1 className="font-black text-xl md:text-2xl">
-          {t("すべての作品", "All works")}
+          {tl`すべての作品`}
           {!isFirstPage && (
             <span className="ml-2 font-medium text-muted-foreground text-sm">
-              {t(`${data.page + 1}ページ目`, `Page ${data.page + 1}`)}
+              {tl`${data.page + 1}ページ目`}
             </span>
           )}
         </h1>
         {isFirstPage && (
           <>
             <p className="text-muted-foreground text-sm leading-relaxed">
-              {t(
-                "AIイラスト・AIフォト・AI動画・AI小説が集まっています。ジャンルから入るか、下の一覧から眺めてみてください。",
-                "AI illustrations, photos, videos, and novels, all in one place. Start from a genre or browse the list below.",
-              )}
+              {tl`AIイラスト・AIフォト・AI動画・AI小説が集まっています。ジャンルから入るか、下の一覧から眺めてみてください。`}
             </p>
             <PictorChanHint lines={HINTS} seed={data.seed} />
           </>
@@ -222,7 +218,7 @@ export function PostsIndexView(props: Props) {
       </header>
 
       {data.entries !== null && (
-        <section aria-label={t("ジャンル", "Genres")} className="space-y-3">
+        <section aria-label={tl`ジャンル`} className="space-y-3">
           <ul className="-mx-3 flex snap-x gap-2 overflow-x-auto overscroll-x-contain px-3 pb-1 [scrollbar-width:none] md:mx-0 md:grid md:grid-cols-5 md:gap-3 md:overflow-visible md:px-0 [&::-webkit-scrollbar]:hidden">
             {entries.map((entry, index) => {
               const imageUrl = data.entries?.covers[entry.key]
@@ -262,7 +258,7 @@ export function PostsIndexView(props: Props) {
             })}
           </ul>
           <nav
-            aria-label={t("作品を探す", "Explore works")}
+            aria-label={tl`作品を探す`}
             className="-mx-3 flex gap-2 overflow-x-auto px-3 pb-1 [scrollbar-width:none] md:mx-0 md:flex-wrap md:px-0 [&::-webkit-scrollbar]:hidden"
           >
             {EXPLORE_LINKS.map((item) => (
@@ -284,7 +280,7 @@ export function PostsIndexView(props: Props) {
             {t(LIST_TITLES[data.sort][0], LIST_TITLES[data.sort][1])}
           </h2>
           <WorksIndexSortTabs
-            label={t("並び順", "Sort")}
+            label={tl`並び順`}
             current={data.sort}
             items={POSTS_INDEX_SORTS.map((value) => ({
               value,

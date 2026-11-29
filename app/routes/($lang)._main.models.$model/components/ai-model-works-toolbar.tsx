@@ -1,3 +1,4 @@
+import { useLingui } from "@lingui/react/macro"
 import { CheckIcon, EllipsisIcon } from "lucide-react"
 import { Link } from "~/lib/app/locale-router"
 import { Button } from "~/components/ui/button"
@@ -7,7 +8,6 @@ import {
   PopoverTrigger,
 } from "~/components/ui/popover"
 import { SensitiveToggle } from "~/components/sensitive/sensitive-toggle"
-import { useTranslation } from "~/hooks/use-translation"
 import { cn } from "~/lib/utils"
 import {
   AI_MODEL_WORKS_PER_PAGE,
@@ -31,7 +31,7 @@ type Props = {
  * 並び替えと絞り込み（押すと URL が変わるので、共有・戻るでも同じ一覧になる）
  */
 export function AiModelWorksToolbar(props: Props) {
-  const t = useTranslation()
+  const { t } = useLingui()
 
   // 条件を変えたら 1 ページ目に戻す（件数が変わって今のページがなくなることがある）
   const toPath = (change: Partial<AiModelWorksSearch>) =>
@@ -41,8 +41,8 @@ export function AiModelWorksToolbar(props: Props) {
     )}`
 
   const sorts: { value: AiModelWorksSort; label: string }[] = [
-    { value: "new", label: t("新着", "Newest") },
-    { value: "likes", label: t("人気", "Popular") },
+    { value: "new", label: t({ message: `新着`, context: "Newest" }) },
+    { value: "likes", label: t`人気` },
   ]
 
   const start = props.search.page * AI_MODEL_WORKS_PER_PAGE + 1
@@ -59,7 +59,7 @@ export function AiModelWorksToolbar(props: Props) {
       <div className="-mx-1 flex items-center gap-2 overflow-x-auto px-1 pb-1 md:pb-0">
         <div
           role="group"
-          aria-label={t("並び順", "Sort")}
+          aria-label={t`並び順`}
           className="flex shrink-0 rounded-full bg-muted p-0.5"
         >
           {sorts.map((sort) => (
@@ -95,7 +95,7 @@ export function AiModelWorksToolbar(props: Props) {
           )}
         >
           {props.search.hasPrompt && <CheckIcon className="size-3.5" />}
-          {t("プロンプト有", "With prompts")}
+          {t`プロンプト有`}
         </Link>
         <Link
           to={toPath({ isMoreRatings: !props.search.isMoreRatings })}
@@ -110,9 +110,7 @@ export function AiModelWorksToolbar(props: Props) {
           )}
         >
           {props.search.isMoreRatings && <CheckIcon className="size-3.5" />}
-          {props.moreRatingsKey === "r15"
-            ? t("R15も表示", "Include R15")
-            : t("R18Gも表示", "Include R18G")}
+          {props.moreRatingsKey === "r15" ? t`R15も表示` : t`R18Gも表示`}
         </Link>
         <Popover>
           <PopoverTrigger asChild>
@@ -120,7 +118,7 @@ export function AiModelWorksToolbar(props: Props) {
               size="icon"
               variant="ghost"
               className="size-8 shrink-0 rounded-full"
-              aria-label={t("その他の表示設定", "More options")}
+              aria-label={t`その他の表示設定`}
             >
               <EllipsisIcon className="size-4" />
             </Button>
@@ -139,10 +137,7 @@ export function AiModelWorksToolbar(props: Props) {
       </div>
       {props.worksCount > 0 && start <= end && (
         <p className="shrink-0 text-muted-foreground text-xs md:text-sm">
-          {t(
-            `${props.worksCount.toLocaleString()}件中 ${start.toLocaleString()}〜${end.toLocaleString()}件目`,
-            `${start.toLocaleString()}–${end.toLocaleString()} of ${props.worksCount.toLocaleString()}`,
-          )}
+          {t`${props.worksCount.toLocaleString()}件中 ${start.toLocaleString()}〜${end.toLocaleString()}件目`}
         </p>
       )}
     </div>

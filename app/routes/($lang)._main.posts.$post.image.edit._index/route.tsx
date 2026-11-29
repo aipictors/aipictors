@@ -1,3 +1,4 @@
+import { useLingui } from "@lingui/react/macro"
 import { useQuery } from "@apollo/client/index"
 import type { HeadersFunction, LoaderFunctionArgs } from "@remix-run/cloudflare"
 import { useBeforeUnload, useLoaderData } from "@remix-run/react"
@@ -7,7 +8,6 @@ import { AppLoadingPage } from "~/components/app/app-loading-page"
 import { ModerationFixBanner } from "~/components/moderation/moderation-fix-banner"
 import { Button } from "~/components/ui/button"
 import { AuthContext } from "~/contexts/auth-context"
-import { useTranslation } from "~/hooks/use-translation"
 import { Link } from "~/lib/app/locale-router"
 import { CreatingWorkDialog } from "~/routes/($lang)._main.new.image/components/creating-work-dialog"
 import { PostImageFormInput } from "~/routes/($lang)._main.new.image/components/post-image-form-input"
@@ -52,7 +52,7 @@ export const headers: HeadersFunction = () => ({
 export default function EditImage() {
   const authContext = useContext(AuthContext)
 
-  const t = useTranslation()
+  const { t } = useLingui()
 
   const data = useLoaderData<typeof loader>()
 
@@ -273,9 +273,9 @@ export default function EditImage() {
   if (!loading && work === null) {
     return (
       <div className="m-auto text-center">
-        <p className="text-center">{t("作品が存在しません", "Not found")}</p>
+        <p className="text-center">{t`作品が存在しません`}</p>
         <Link className="m-auto text-blue-600" to={"/my"}>
-          {t("ダッシュボードへ", "Dashboard")}
+          {t`ダッシュボードへ`}
         </Link>
       </div>
     )

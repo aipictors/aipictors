@@ -1,4 +1,4 @@
-import { useTranslation } from "~/hooks/use-translation"
+import { useLingui } from "@lingui/react/macro"
 import { SettingsHeader } from "~/routes/($lang).settings/components/settings-header"
 import type {
   HeadersFunction,
@@ -27,13 +27,13 @@ export const headers: HeadersFunction = () => ({
   "Cache-Control": config.cacheControl.oneHour,
 })
 
-export default function SettingAdvertisements () {
-  const t = useTranslation()
+export default function SettingAdvertisements() {
+  const { t } = useLingui()
 
   return (
     <div className="w-full space-y-4">
       <div className="block md:hidden">
-        <SettingsHeader title={t("広告設定", "Advertisement Settings")} />
+        <SettingsHeader title={t`広告設定`} />
       </div>
       <SettingAdvertisementsForm />
     </div>

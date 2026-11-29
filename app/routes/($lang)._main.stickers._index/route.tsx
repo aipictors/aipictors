@@ -1,3 +1,4 @@
+import { useLingui } from "@lingui/react/macro"
 import type {
   HeadersFunction,
   LoaderFunctionArgs,
@@ -8,7 +9,6 @@ import { graphql } from "gql.tada"
 import type { BreadcrumbList, CollectionPage, WithContext } from "schema-dts"
 import { AppJsonLdScript } from "~/components/app/app-jsonld-script"
 import { config, META } from "~/config"
-import { useTranslation } from "~/hooks/use-translation"
 import { loaderClient } from "~/lib/loader-client"
 import { StickerListItemFragment } from "~/routes/($lang)._main.stickers._index/components/sticker-list"
 import { StickerListHeader } from "~/routes/($lang)._main.stickers._index/components/sticker-list-header"
@@ -71,7 +71,7 @@ const breadcrumbJsonLd: WithContext<BreadcrumbList> = {
 export default function StickersPage() {
   const data = useLoaderData<typeof loader>()
 
-  const t = useTranslation()
+  const { t } = useLingui()
 
   const jsonLd: WithContext<CollectionPage> = {
     "@context": "https://schema.org",
@@ -99,47 +99,27 @@ export default function StickersPage() {
         count={data.stickersCount}
         sort={data.sort}
         page={data.page}
-        emptyMessage={t(
-          "このページにスタンプはありません",
-          "No stickers on this page",
-        )}
+        emptyMessage={t`このページにスタンプはありません`}
       />
       <section className="space-y-3 rounded-2xl bg-muted/40 p-4 text-sm md:p-6">
-        <h2 className="font-bold text-base">
-          {t("スタンプの使い方", "How to use stickers")}
-        </h2>
+        <h2 className="font-bold text-base">{t`スタンプの使い方`}</h2>
         <ol className="grid gap-3 md:grid-cols-3">
           <li>
-            <p className="font-medium">
-              {t("1. 気に入ったスタンプを選ぶ", "1. Pick a sticker you like")}
-            </p>
+            <p className="font-medium">{t`1. 気に入ったスタンプを選ぶ`}</p>
             <p className="text-muted-foreground text-xs leading-5">
-              {t(
-                "スタンプのページで「マイスタンプに追加」を押すと、自分のスタンプになります。",
-                'Press "Add to My Stickers" on its page to add it to your collection.',
-              )}
+              {t`スタンプのページで「マイスタンプに追加」を押すと、自分のスタンプになります。`}
             </p>
           </li>
           <li>
-            <p className="font-medium">
-              {t("2. コメントで使う", "2. Use it in comments")}
-            </p>
+            <p className="font-medium">{t`2. コメントで使う`}</p>
             <p className="text-muted-foreground text-xs leading-5">
-              {t(
-                "作品のコメント欄のスタンプボタンから送れます。",
-                "Send it from the sticker button in a work's comment box.",
-              )}
+              {t`作品のコメント欄のスタンプボタンから送れます。`}
             </p>
           </li>
           <li>
-            <p className="font-medium">
-              {t("3. 自分でも作ってみる", "3. Make your own")}
-            </p>
+            <p className="font-medium">{t`3. 自分でも作ってみる`}</p>
             <p className="text-muted-foreground text-xs leading-5">
-              {t(
-                "作成ツールや手元の画像からスタンプを作って、みんなに公開できます。",
-                "Make stickers with the tool or from your images and share them with everyone.",
-              )}
+              {t`作成ツールや手元の画像からスタンプを作って、みんなに公開できます。`}
             </p>
           </li>
         </ol>

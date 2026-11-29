@@ -1,3 +1,4 @@
+import { useLingui } from "@lingui/react/macro"
 import type {
   HeadersFunction,
   LoaderFunctionArgs,
@@ -8,7 +9,6 @@ import { lazy, Suspense, useEffect } from "react"
 import { ClientOnly } from "remix-utils/client-only"
 import { OSHI_DISPLAY_SETTING_PATH } from "~/components/hide-coin-support-button"
 import { config, META } from "~/config"
-import { useTranslation } from "~/hooks/use-translation"
 import { useNavigate } from "~/lib/app/locale-router"
 import { SettingsHeader } from "~/routes/($lang).settings/components/settings-header"
 import { createMeta } from "~/utils/create-meta"
@@ -33,7 +33,7 @@ export const headers: HeadersFunction = () => ({
 })
 
 export default function SettingSupportReceived() {
-  const t = useTranslation()
+  const { t } = useLingui()
   const location = useLocation()
   const navigate = useNavigate()
 
@@ -47,13 +47,18 @@ export default function SettingSupportReceived() {
   return (
     <div className="w-full space-y-4">
       <div className="block md:hidden">
-        <SettingsHeader title={t("応援コイン受け取り", "Received support coins")} />
+        <SettingsHeader
+          title={t({
+            message: `応援コイン受け取り`,
+            context: "Received support coins",
+          })}
+        />
       </div>
       <ClientOnly
         fallback={
           <div className="space-y-4">
             <div className="rounded-xl border p-5 text-sm text-muted-foreground">
-              {t("読み込み中...", "Loading...")}
+              {t`読み込み中...`}
             </div>
           </div>
         }
@@ -62,7 +67,7 @@ export default function SettingSupportReceived() {
           <Suspense
             fallback={
               <div className="rounded-xl border p-5 text-sm text-muted-foreground">
-                {t("読み込み中...", "Loading...")}
+                {t`読み込み中...`}
               </div>
             }
           >

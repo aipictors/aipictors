@@ -1,3 +1,4 @@
+import { useLingui } from "@lingui/react/macro"
 import { useMutation } from "@apollo/client/index"
 import { useLocation } from "@remix-run/react"
 import { Link } from "~/lib/app/locale-router"
@@ -14,7 +15,6 @@ import {
 } from "~/components/ui/popover"
 import { Switch } from "~/components/ui/switch"
 import { AuthContext } from "~/contexts/auth-context"
-import { useTranslation } from "~/hooks/use-translation"
 import {
   setAnonymousR18gEnabled,
   useViewerRatings,
@@ -29,7 +29,7 @@ export function SensitiveDisplaySettings(props: {
   /** タブの右に置くとき（スマホではアイコンだけ） */
   isCompact?: boolean
 }): React.ReactNode {
-  const t = useTranslation()
+  const { t } = useLingui()
   const location = useLocation()
   const localePrefix = getLocalePrefix(location.pathname)
   const authContext = useContext(AuthContext)
@@ -56,7 +56,7 @@ export function SensitiveDisplaySettings(props: {
         variables: { input: { preferenceRating: next ? "R18G" : "R18" } },
       })
     } catch {
-      toast(t("設定を変更できませんでした", "Could not update the setting"))
+      toast(t`設定を変更できませんでした`)
     }
   }
 
@@ -71,11 +71,11 @@ export function SensitiveDisplaySettings(props: {
               ? "h-9 shrink-0 gap-1.5 rounded-full px-2.5 sm:px-3"
               : "shrink-0 gap-1.5"
           }
-          aria-label={t("R18 の表示設定", "R18 display settings")}
+          aria-label={t`R18 の表示設定`}
         >
           <SlidersHorizontalIcon className="size-4" />
           <span className={props.isCompact ? "hidden sm:inline" : undefined}>
-            {t("表示設定", "Display")}
+            {t`表示設定`}
           </span>
         </Button>
       </PopoverTrigger>
@@ -85,9 +85,9 @@ export function SensitiveDisplaySettings(props: {
           className="flex items-center justify-between gap-3 text-sm"
         >
           <span>
-            {t("作品をぼかす", "Blur works")}
+            {t`作品をぼかす`}
             <span className="block text-muted-foreground text-xs">
-              {t("人前で開くときに", "For use around other people")}
+              {t`人前で開くときに`}
             </span>
           </span>
           <Switch
@@ -101,12 +101,9 @@ export function SensitiveDisplaySettings(props: {
           className="flex items-center justify-between gap-3 text-sm"
         >
           <span>
-            {t("R18G作品も表示", "Show R18G works")}
+            {t`R18G作品も表示`}
             <span className="block text-muted-foreground text-xs">
-              {t(
-                "暴力的な表現を含む作品が一覧に出ます",
-                "Lists will include violent content",
-              )}
+              {t`暴力的な表現を含む作品が一覧に出ます`}
             </span>
           </span>
           <Switch
@@ -122,19 +119,19 @@ export function SensitiveDisplaySettings(props: {
               to={`${localePrefix}/settings/muted/tags`}
               className="rounded px-1 py-1 hover:bg-muted"
             >
-              {t("タグのミュート", "Muted tags")}
+              {t`タグのミュート`}
             </Link>
             <Link
               to={`${localePrefix}/settings/muted/users`}
               className="rounded px-1 py-1 hover:bg-muted"
             >
-              {t("ユーザーのミュート", "Muted users")}
+              {t`ユーザーのミュート`}
             </Link>
             <Link
               to={`${localePrefix}/settings/followed/tags`}
               className="rounded px-1 py-1 hover:bg-muted"
             >
-              {t("お気に入りタグの管理", "Favorite tags")}
+              {t({ message: `お気に入りタグの管理`, context: "Favorite tags" })}
             </Link>
           </div>
         )}

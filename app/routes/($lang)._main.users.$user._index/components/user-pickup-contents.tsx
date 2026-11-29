@@ -1,10 +1,10 @@
+import { useLingui } from "@lingui/react/macro"
 import { useQuery } from "@apollo/client/index"
 import { type FragmentOf, graphql } from "gql.tada"
 import { PencilIcon, PinIcon, PlusIcon } from "lucide-react"
 import { useContext } from "react"
 import { Button } from "~/components/ui/button"
 import { AuthContext } from "~/contexts/auth-context"
-import { useTranslation } from "~/hooks/use-translation"
 import { HomeWorkFragment } from "~/routes/($lang)._main._index/components/home-work-section"
 import { UserPickupEditDialog } from "~/routes/($lang)._main.users.$user._index/components/user-pickup-edit-dialog"
 import {
@@ -29,7 +29,7 @@ type Props = {
 export function UserPickupContents(props: Props) {
   const authContext = useContext(AuthContext)
 
-  const t = useTranslation()
+  const { t } = useLingui()
 
   const isMyPage = authContext.userId === props.userId
 
@@ -72,7 +72,7 @@ export function UserPickupContents(props: Props) {
     <>
       {workDisplayed && workDisplayed.length > 0 ? (
         <UserWorksSection
-          title={t("ピックアップ", "Pickups")}
+          title={t({ message: `ピックアップ`, context: "Pickups" })}
           action={
             isMyPage && (
               <UserPickupEditDialog
@@ -86,7 +86,7 @@ export function UserPickupContents(props: Props) {
                     className="ml-auto h-8 gap-1.5 rounded-full"
                   >
                     <PencilIcon className="size-3.5" />
-                    {t("編集", "Edit")}
+                    {t`編集`}
                   </Button>
                 }
               />
@@ -109,7 +109,7 @@ export function UserPickupContents(props: Props) {
       )}
       {newWorkDisplayed && newWorkDisplayed.length > 0 && (
         <UserWorksSection
-          title={t("最新", "Latest")}
+          title={t`最新`}
           link={props.worksLink}
           hasGridLayoutToggle
         >
@@ -134,7 +134,7 @@ function isSensitiveRating(rating: string | null | undefined) {
 export function UserPickupEmptyButton(
   props: React.ComponentProps<"button"> & { isSensitive?: boolean },
 ) {
-  const t = useTranslation()
+  const { t } = useLingui()
   const { isSensitive, ...buttonProps } = props
 
   return (
@@ -148,15 +148,10 @@ export function UserPickupEmptyButton(
       </span>
       <span className="min-w-0 flex-1">
         <span className="block font-bold text-sm">
-          {isSensitive
-            ? t("R18 のピックアップを選ぶ", "Choose R18 pickups")
-            : t("ピックアップを選ぶ", "Choose pickups")}
+          {isSensitive ? t`R18 のピックアップを選ぶ` : t`ピックアップを選ぶ`}
         </span>
         <span className="mt-0.5 block text-muted-foreground text-xs leading-5">
-          {t(
-            "見てほしい作品を 3 つまで、プロフィールの一番上に大きく出せます",
-            "Show up to 3 favorite works big at the top of your profile",
-          )}
+          {t`見てほしい作品を 3 つまで、プロフィールの一番上に大きく出せます`}
         </span>
       </span>
       <PlusIcon className="size-5 shrink-0 text-muted-foreground" />

@@ -1,3 +1,4 @@
+import { useLingui } from "@lingui/react/macro"
 import type {
   HeadersFunction,
   LoaderFunctionArgs,
@@ -17,7 +18,6 @@ import {
 } from "~/components/requests/request-ui"
 import { Button } from "~/components/ui/button"
 import { config, META } from "~/config"
-import { useTranslation } from "~/hooks/use-translation"
 import { Link } from "~/lib/app/locale-router"
 import { type RequestShowcaseItem, requestsGet } from "~/lib/requests-api"
 import { fetchRequestsInternal } from "~/lib/server/requests-api.server"
@@ -66,7 +66,7 @@ export const headers: HeadersFunction = () => ({
 
 export default function RequestShowcasePage() {
   const data = useLoaderData<typeof loader>()
-  const t = useTranslation()
+  const { t } = useLingui()
   const [items, setItems] = useState(data.items)
   const [users, setUsers] = useState(data.users)
   const [hasMore, setHasMore] = useState(data.items.length >= PAGE_SIZE)
@@ -109,7 +109,7 @@ export default function RequestShowcasePage() {
           className="flex w-fit items-center gap-1 text-muted-foreground text-sm hover:text-foreground"
         >
           <ChevronLeft className="size-4" />
-          {t("プランに戻る", "Back to the plan")}
+          {t`プランに戻る`}
         </Link>
       ) : creator ? (
         <Link
@@ -117,7 +117,7 @@ export default function RequestShowcasePage() {
           className="flex w-fit items-center gap-1 text-muted-foreground text-sm hover:text-foreground"
         >
           <ChevronLeft className="size-4" />
-          {t("ユーザーページに戻る", "Back to the profile")}
+          {t`ユーザーページに戻る`}
         </Link>
       ) : null}
 
@@ -125,26 +125,21 @@ export default function RequestShowcasePage() {
         <div className="flex flex-wrap items-center gap-2">
           <h1 className="font-bold text-xl">
             {data.planId && planTitle
-              ? t(`プラン「${planTitle}」の実績`, `Works from "${planTitle}"`)
-              : t("リクエストの実績", "Request works")}
+              ? t`プラン「${planTitle}」の実績`
+              : t({ message: `リクエストの実績`, context: "Request works" })}
           </h1>
           <RequestShowcaseBadge />
         </div>
         {creator && <RequestUserChip user={creator} size="md" />}
         <p className="text-muted-foreground text-xs">
-          {t(
-            "有料リクエストのプランで作られ、依頼者が公開を許可した作品です（透かし入り）。",
-            "Works made through paid request plans and shown with the requester's permission (watermarked).",
-          )}
+          {t`有料リクエストのプランで作られ、依頼者が公開を許可した作品です（透かし入り）。`}
         </p>
       </div>
 
       {items.length === 0 && data.r18Count === 0 ? (
         <div className="flex flex-col items-center gap-3 rounded-3xl border border-dashed px-6 py-14 text-center">
           <Images className="size-10 text-muted-foreground" />
-          <p className="font-bold">
-            {t("まだ公開されている実績はありません", "No works shown yet")}
-          </p>
+          <p className="font-bold">{t`まだ公開されている実績はありません`}</p>
         </div>
       ) : (
         <RequestShowcaseGrid
@@ -169,7 +164,7 @@ export default function RequestShowcasePage() {
           onClick={loadMore}
         >
           {loading && <Loader2 className="mr-2 size-4 animate-spin" />}
-          {t("もっと見る", "Load more")}
+          {t({ message: `もっと見る`, context: "Load more" })}
         </Button>
       )}
     </div>

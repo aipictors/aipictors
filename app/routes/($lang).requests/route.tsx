@@ -1,3 +1,4 @@
+import { useLingui } from "@lingui/react/macro"
 import type { LoaderFunctionArgs } from "@remix-run/cloudflare"
 import { Outlet } from "@remix-run/react"
 import { AppLoadingPage } from "~/components/app/app-loading-page"
@@ -8,7 +9,6 @@ import {
   useRequestsBadge,
 } from "~/components/requests/requests-hub-nav"
 import { SidebarProvider } from "~/components/sidebar-provider"
-import { useTranslation } from "~/hooks/use-translation"
 import HomeHeader from "~/routes/($lang)._main._index/components/home-header"
 
 /**
@@ -31,7 +31,7 @@ export function HydrateFallback() {
  * 作品や生成の左メニューを出さず、上の「探す / 依頼の管理 / 自分のプラン」だけで行き来する
  */
 export default function RequestsLayout() {
-  const t = useTranslation()
+  const { t } = useLingui()
   const badge = useRequestsBadge()
   const outletContext: RequestsOutletContext = { badge }
 
@@ -40,7 +40,7 @@ export default function RequestsLayout() {
       <HomeHeader
         alwaysShowTitle={true}
         showPcSheetMenu={true}
-        title={t("Aipictorsリクエスト", "Aipictors Requests")}
+        title={t`Aipictorsリクエスト`}
       />
       <main id="main-content" className="w-full min-w-0">
         <RequestsHubNav badge={badge} />

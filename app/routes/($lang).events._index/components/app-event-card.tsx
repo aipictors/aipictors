@@ -1,3 +1,4 @@
+import { useLingui } from "@lingui/react/macro"
 import { CalendarDays, ImageIcon, Sparkles, Trophy, Users } from "lucide-react"
 import { Avatar, AvatarFallback, AvatarImage } from "~/components/ui/avatar"
 import { useTranslation } from "~/hooks/use-translation"
@@ -133,6 +134,7 @@ export function AppEventCard(props: Props) {
   const appEvent = props.appEvent
 
   const t = useTranslation()
+  const { t: tl } = useLingui()
 
   // endAt / startAt は日本時間の壁時計を UTC として扱った値なので、いまも同じ形式にする。
   // hydration が終わるまではサーバーの描画時刻を使う（ずれると日数が食い違う）
@@ -168,10 +170,10 @@ export function AppEventCard(props: Props) {
     .trim()
 
   const statusLabel = isOngoing
-    ? t("開催中", "Ongoing")
+    ? tl`開催中`
     : isUpcoming
-      ? t("開催予定", "Upcoming")
-      : t("終了", "Ended")
+      ? tl`開催予定`
+      : tl`終了`
 
   const participantIcons = appEvent.isOfficial
     ? []
@@ -227,16 +229,18 @@ export function AppEventCard(props: Props) {
               )}
               <span
                 className="ml-auto flex shrink-0 items-center gap-1"
-                title={t("作品", "Entries")}
+                title={tl({ message: `作品`, context: "Entries" })}
               >
                 <ImageIcon className="size-3.5" aria-hidden="true" />
-                <span className="sr-only">{t("作品", "Entries")}</span>
+                <span className="sr-only">
+                  {tl({ message: `作品`, context: "Entries" })}
+                </span>
                 {appEvent.entryCount}
               </span>
               {appEvent.rankingEnabled && (
                 <Trophy
                   className="size-3.5 shrink-0 text-amber-600"
-                  aria-label={t("ランキングあり", "Ranking enabled")}
+                  aria-label={tl`ランキングあり`}
                 />
               )}
             </div>
@@ -339,8 +343,8 @@ export function AppEventCard(props: Props) {
               )}
             >
               {appEvent.isOfficial
-                ? t("公式", "Official")
-                : t("ユーザー企画", "User event")}
+                ? tl`公式`
+                : tl({ message: `ユーザー企画`, context: "User event" })}
             </span>
           </div>
         </div>
@@ -382,17 +386,17 @@ export function AppEventCard(props: Props) {
                 )}
               >
                 <span className="font-bold text-[10px]">
-                  {isOngoing ? t("のこり", "Left") : t("開始まで", "Starts in")}
+                  {isOngoing ? tl`のこり` : tl`開始まで`}
                 </span>
                 {isOngoing && remainingDays <= 0 ? (
                   <span className="mt-1 font-black text-sm">
-                    {t("今日まで", "Today")}
+                    {tl({ message: `今日まで`, context: "Today" })}
                   </span>
                 ) : (
                   <span className="mt-0.5 font-black text-2xl tabular-nums">
                     {countdownNumber}
                     <span className="ml-0.5 font-bold text-[11px]">
-                      {t("日", "d")}
+                      {tl`日`}
                     </span>
                   </span>
                 )}
@@ -429,9 +433,7 @@ export function AppEventCard(props: Props) {
                 max={5}
                 size="md"
                 unit={t("人", "")}
-                label={
-                  isEnded ? t("が参加", " joined") : t("が参加中", " joining")
-                }
+                label={isEnded ? tl`が参加` : tl`が参加中`}
               />
             </div>
           )}
@@ -458,10 +460,7 @@ export function AppEventCard(props: Props) {
               </span>
             </div>
             <div className="flex shrink-0 items-center gap-3 text-xs">
-              <span
-                className="flex items-center gap-1"
-                title={t("参加作品", "Entries")}
-              >
+              <span className="flex items-center gap-1" title={tl`参加作品`}>
                 <ImageIcon
                   className="size-3.5 text-muted-foreground"
                   aria-hidden="true"
@@ -470,16 +469,13 @@ export function AppEventCard(props: Props) {
                   {appEvent.entryCount.toLocaleString()}
                 </span>
                 <span className="text-muted-foreground">
-                  {t("作品", "works")}
+                  {tl({ message: `作品`, context: "works" })}
                 </span>
               </span>
               {!appEvent.isOfficial &&
                 appEvent.participantCount > 0 &&
                 participantIcons.length === 0 && (
-                  <span
-                    className="flex items-center gap-1"
-                    title={t("参加者", "Participants")}
-                  >
+                  <span className="flex items-center gap-1" title={tl`参加者`}>
                     <Users
                       className="size-3.5 text-muted-foreground"
                       aria-hidden="true"
@@ -488,22 +484,17 @@ export function AppEventCard(props: Props) {
                       {appEvent.participantCount.toLocaleString()}
                     </span>
                     <span className="text-muted-foreground">
-                      {t("人", "people")}
+                      {tl({ message: `人`, context: "people" })}
                     </span>
                   </span>
                 )}
               {appEvent.rankingEnabled && (
-                <span
-                  className="flex items-center"
-                  title={t("ランキングあり", "Ranking enabled")}
-                >
+                <span className="flex items-center" title={tl`ランキングあり`}>
                   <Trophy
                     className="size-3.5 text-amber-500"
                     aria-hidden="true"
                   />
-                  <span className="sr-only">
-                    {t("ランキングあり", "Ranking enabled")}
-                  </span>
+                  <span className="sr-only">{tl`ランキングあり`}</span>
                 </span>
               )}
             </div>
@@ -512,8 +503,8 @@ export function AppEventCard(props: Props) {
             <span className="hidden h-12 items-center justify-center gap-2 rounded-full bg-linear-to-r from-rose-500 via-fuchsia-500 to-violet-600 font-bold text-sm text-white shadow-md lg:flex">
               <Sparkles className="size-4" aria-hidden="true" />
               {isOngoing
-                ? t("見に行く・参加する", "View & join")
-                : t("詳しく見る", "See details")}
+                ? tl`見に行く・参加する`
+                : tl({ message: `詳しく見る`, context: "See details" })}
             </span>
           )}
         </div>

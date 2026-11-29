@@ -1,3 +1,4 @@
+import { useLingui } from "@lingui/react/macro"
 import { useSearchParams } from "@remix-run/react"
 import { graphql, type FragmentOf } from "gql.tada"
 import { FolderOpenIcon } from "lucide-react"
@@ -7,7 +8,6 @@ import {
 } from "~/components/responsive-photo-works-album"
 import { ResponsivePagination } from "~/components/responsive-pagination"
 import { Button } from "~/components/ui/button"
-import { useTranslation } from "~/hooks/use-translation"
 import { COLLECTION_WORKS_PER_PAGE } from "~/routes/($lang)._main.collections.$collection/collection-page-utils"
 
 type Props = {
@@ -23,7 +23,7 @@ type Props = {
  * ページは URL（?page=）だけで持つ（以前は state と URL を二重に持ち、開くたびに ?page=0 の履歴が増えて戻るボタンが効かなかった）
  */
 export function CollectionWorkList(props: Props) {
-  const t = useTranslation()
+  const { t } = useLingui()
   const [, setSearchParams] = useSearchParams()
 
   if (props.maxCount === 0 || props.works.length === 0) {
@@ -32,11 +32,8 @@ export function CollectionWorkList(props: Props) {
         <FolderOpenIcon className="size-8 text-muted-foreground" />
         <p className="font-bold text-sm">
           {props.page > 0
-            ? t("このページに作品はありません", "No works on this page")
-            : t(
-                "このコレクションにはまだ作品がありません",
-                "This collection has no works yet",
-              )}
+            ? t`このページに作品はありません`
+            : t`このコレクションにはまだ作品がありません`}
         </p>
         {props.page > 0 ? (
           <Button
@@ -44,15 +41,12 @@ export function CollectionWorkList(props: Props) {
             className="rounded-full"
             onClick={() => setSearchParams({})}
           >
-            {t("最初のページへ", "Go to the first page")}
+            {t`最初のページへ`}
           </Button>
         ) : (
           props.isOwner && (
             <p className="text-muted-foreground text-xs">
-              {t(
-                "作品ページのフォルダのボタンから作品を追加できます",
-                "Add works with the folder button on a work page",
-              )}
+              {t`作品ページのフォルダのボタンから作品を追加できます`}
             </p>
           )
         )}

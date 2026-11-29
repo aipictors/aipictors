@@ -1,8 +1,8 @@
+import { useLingui } from "@lingui/react/macro"
 import { Link } from "~/lib/app/locale-router"
 import { LightbulbIcon } from "lucide-react"
 import { Avatar, AvatarFallback, AvatarImage } from "~/components/ui/avatar"
 import { Button } from "~/components/ui/button"
-import { useTranslation } from "~/hooks/use-translation"
 import { toIconImageUrl } from "~/utils/with-icon-url-fallback"
 
 type RecentThemeProposal = {
@@ -22,7 +22,7 @@ type Props = {
  * お題の提案を誘うカード（最近の提案を並べて見せる）
  */
 export function ThemeProposalCta(props: Props) {
-  const t = useTranslation()
+  const { t } = useLingui()
 
   // 同じ人が続けて並ばないように、提案者ごとに1件だけ見せる
   const proposals = props.proposals
@@ -42,16 +42,10 @@ export function ThemeProposalCta(props: Props) {
         </div>
         <div className="min-w-0">
           <p className="font-bold text-base">
-            {t(
-              "あなたのアイデアがお題になるかも",
-              "Your idea could be the next theme",
-            )}
+            {t`あなたのアイデアがお題になるかも`}
           </p>
           <p className="text-muted-foreground text-sm">
-            {t(
-              "31日後〜3か月先のお題を誰でも提案できます。お題の日の30日前に締め切り、いいねがいちばん多い案を採用します。",
-              "Anyone can propose themes 31 days to 3 months ahead. Proposals close 30 days before, and the most-liked one is adopted.",
-            )}
+            {t`31日後〜3か月先のお題を誰でも提案できます。お題の日の30日前に締め切り、いいねがいちばん多い案を採用します。`}
           </p>
           {proposals.length > 0 && (
             <div className="mt-2 flex flex-wrap gap-1.5">
@@ -79,16 +73,18 @@ export function ThemeProposalCta(props: Props) {
         </div>
       </div>
       <div className="flex shrink-0 gap-2">
-        <Button asChild variant="outline" className="rounded-full bg-white/70 dark:bg-zinc-900/60">
-          <Link to="/themes/proposals">{t("みんなの提案", "All proposals")}</Link>
+        <Button
+          asChild
+          variant="outline"
+          className="rounded-full bg-white/70 dark:bg-zinc-900/60"
+        >
+          <Link to="/themes/proposals">{t`みんなの提案`}</Link>
         </Button>
         <Button
           asChild
           className="rounded-full bg-amber-500 font-bold text-white hover:bg-amber-600"
         >
-          <Link to="/themes/proposals/new">
-            {t("お題を提案する", "Propose a theme")}
-          </Link>
+          <Link to="/themes/proposals/new">{t`お題を提案する`}</Link>
         </Button>
       </div>
     </section>

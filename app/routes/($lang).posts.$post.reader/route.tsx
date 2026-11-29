@@ -1,3 +1,4 @@
+import { useLingui } from "@lingui/react/macro"
 import {
   type HeadersFunction,
   json,
@@ -114,6 +115,7 @@ const toReaderHtml = async (md: string) => {
 export default function PostReader() {
   const data = useLoaderData<typeof loader>()
   const t = useTranslation()
+  const { t: tl } = useLingui()
   const navigate = useNavigate()
   const work = data.work
 
@@ -169,13 +171,13 @@ export default function PostReader() {
   if (failed) {
     return (
       <div className="flex h-dvh flex-col items-center justify-center gap-4 p-6 text-center text-sm">
-        <p>{t("本文を読み込めませんでした", "Could not load the text")}</p>
+        <p>{tl`本文を読み込めませんでした`}</p>
         <button
           type="button"
           className="rounded-full border px-4 py-2"
           onClick={() => window.location.reload()}
         >
-          {t("もう一度読み込む", "Retry")}
+          {tl`もう一度読み込む`}
         </button>
       </div>
     )
@@ -185,9 +187,7 @@ export default function PostReader() {
     return (
       <div className="flex h-dvh flex-col items-center justify-center gap-3 bg-[#fbf6ea] text-[#3b2f22] text-sm dark:bg-[#211d18] dark:text-[#eadfcb]">
         <div className="size-7 animate-spin rounded-full border-2 border-current border-t-transparent opacity-60" />
-        <p className="opacity-75">
-          {t(`「${title}」を開いています`, `Opening "${title}"`)}
-        </p>
+        <p className="opacity-75">{tl`「${title}」を開いています`}</p>
       </div>
     )
   }

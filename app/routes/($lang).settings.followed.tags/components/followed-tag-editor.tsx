@@ -1,3 +1,4 @@
+import { useLingui } from "@lingui/react/macro"
 import { useMutation, useQuery } from "@apollo/client/index"
 import { graphql } from "gql.tada"
 import { CheckIcon, Loader2Icon, PlusIcon, SearchIcon } from "lucide-react"
@@ -5,7 +6,6 @@ import { useEffect, useState } from "react"
 import { toast } from "sonner"
 import { Button } from "~/components/ui/button"
 import { Input } from "~/components/ui/input"
-import { useTranslation } from "~/hooks/use-translation"
 import { cn } from "~/lib/utils"
 import { toResizedImageUrl } from "~/utils/resized-image-url"
 
@@ -21,7 +21,7 @@ type Props = {
  * お気に入りタグを探して追加する（入力すると候補、空なら人気のタグを写真付きで出す）
  */
 export function FollowedTagEditor(props: Props) {
-  const t = useTranslation()
+  const { t } = useLingui()
   const [text, setText] = useState("")
   const [search, setSearch] = useState("")
   /** この画面で足したおすすめは、消さずにチェックを付けて残す */
@@ -50,7 +50,7 @@ export function FollowedTagEditor(props: Props) {
     const name = tagName.trim()
     if (name.length === 0 || loading) return
     if (props.followedNames.includes(name)) {
-      toast(t("登録済みのタグです", "Already added"))
+      toast(t`登録済みのタグです`)
       return
     }
     try {
@@ -59,10 +59,12 @@ export function FollowedTagEditor(props: Props) {
       setSearch("")
       setAddedNames((names) => [...names, name])
       await props.onAdded(name)
-      toast(t(`#${name} を追加しました`, `Added #${name}`))
+      toast(t`#${name} を追加しました`)
     } catch (e) {
       toast.error(
-        e instanceof Error ? e.message : t("追加できませんでした", "Failed"),
+        e instanceof Error
+          ? e.message
+          : t({ message: `追加できませんでした`, context: "Failed" }),
       )
     }
   }
@@ -94,17 +96,14 @@ export function FollowedTagEditor(props: Props) {
         <div className="relative min-w-0 flex-1">
           <SearchIcon className="-translate-y-1/2 pointer-events-none absolute top-1/2 left-3.5 size-4 text-muted-foreground" />
           <Input
-            aria-label={t("タグを探す", "Find a tag")}
+            aria-label={t`タグを探す`}
             className="h-11 rounded-full pl-10"
             value={text}
             onChange={(event) => setText(event.target.value)}
             placeholder={
               isFull
-                ? t(
-                    `登録できるのは ${MAX_FOLLOWED_TAGS} 個までです`,
-                    `Up to ${MAX_FOLLOWED_TAGS} tags`,
-                  )
-                : t("好きなタグを探す", "Find a tag you like")
+                ? t`登録できるのは ${MAX_FOLLOWED_TAGS} 個までです`
+                : t`好きなタグを探す`
             }
             maxLength={40}
             disabled={isFull}
@@ -122,7 +121,7 @@ export function FollowedTagEditor(props: Props) {
           ) : (
             <PlusIcon className="size-4" />
           )}
-          {t("追加", "Add")}
+          {t`追加`}
         </Button>
       </form>
 
@@ -147,10 +146,7 @@ export function FollowedTagEditor(props: Props) {
       {text.trim().length === 0 && recommended.length > 0 && (
         <div className="space-y-2">
           <p className="font-medium text-muted-foreground text-xs">
-            {t(
-              "人気のタグ・押すだけで追加できます",
-              "Popular tags · tap to add",
-            )}
+            {t`人気のタグ・押すだけで追加できます`}
           </p>
           <ul className="grid grid-cols-3 gap-2 sm:grid-cols-4">
             {recommended.map((tag) => {

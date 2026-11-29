@@ -1,3 +1,4 @@
+import { useLingui } from "@lingui/react/macro"
 import { useQuery } from "@apollo/client/index"
 import { type FragmentOf, graphql } from "gql.tada"
 import { useContext } from "react"
@@ -25,6 +26,7 @@ type Props = {
 export function UserNovelList(props: Props) {
   const authContext = useContext(AuthContext)
   const t = useTranslation()
+  const { t: tl } = useLingui()
   const userId = props.works[0]?.user?.id ?? ""
 
   // いいね済みかどうかは見ている人で変わるので、ログイン中だけ取り直す
@@ -49,7 +51,7 @@ export function UserNovelList(props: Props) {
 
   return (
     <UserWorksTabLayout
-      title={t("小説", "Novels")}
+      title={tl({ message: `小説`, context: "Novels" })}
       count={props.maxCount}
       basePath={`${props.isSensitive ? "/r" : ""}/users/${encodeURIComponent(props.login)}/novels`}
       page={props.page}

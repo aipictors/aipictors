@@ -1,3 +1,4 @@
+import { useLingui } from "@lingui/react/macro"
 import { isApolloError } from "@apollo/client/errors"
 import {
   type HeadersFunction,
@@ -11,7 +12,6 @@ import { AppLoadingPage } from "~/components/app/app-loading-page"
 import { AppMobileTabBar } from "~/components/app/app-mobile-tab-bar"
 import { SidebarProvider } from "~/components/sidebar-provider"
 import { config, META } from "~/config"
-import { useTranslation } from "~/hooks/use-translation"
 import { loaderClient } from "~/lib/loader-client"
 import {
   GENERATION_MAINTENANCE_KV_KEY,
@@ -85,7 +85,7 @@ export function HydrateFallback() {
 }
 
 export default function GenerationLayout() {
-  const t = useTranslation()
+  const { t } = useLingui()
 
   const data = useLoaderData<typeof loader>()
 
@@ -98,7 +98,7 @@ export default function GenerationLayout() {
       <HomeHeader
         alwaysShowTitle={true}
         showPcSheetMenu={true}
-        title={t("Aipictors画像生成", "Aipictors Generator")}
+        title={t`Aipictors画像生成`}
       />
       <GenerationNoticeProvider initialMaintenance={data.generationMaintenance}>
         <GenerationMaintenanceBanner />

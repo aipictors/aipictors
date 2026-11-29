@@ -1,6 +1,6 @@
+import { useLingui } from "@lingui/react/macro"
 import { PencilIcon, SearchIcon, XIcon } from "lucide-react"
 import { type FormEvent, useEffect, useState } from "react"
-import { useTranslation } from "~/hooks/use-translation"
 
 type Props = {
   /** 今の検索語 */
@@ -21,7 +21,7 @@ type Props = {
  * 「言葉を変える」を押したときだけ、絞り込み・並べ替えを残したまま言葉を変えられる欄にする
  */
 export function SearchQuerySummary(props: Props) {
-  const t = useTranslation()
+  const { t } = useLingui()
   const [isEditing, setIsEditing] = useState(false)
   const [text, setText] = useState(props.query)
 
@@ -71,10 +71,7 @@ export function SearchQuerySummary(props: Props) {
             onKeyDown={(event) => {
               if (event.key === "Escape") cancel()
             }}
-            aria-label={t(
-              "絞り込みを残したまま探し直す",
-              "Search again with the same filters",
-            )}
+            aria-label={t`絞り込みを残したまま探し直す`}
             // 16px（iOS Safari がフォーカスで拡大しない大きさ）
             className="h-full min-w-0 flex-1 bg-transparent font-semibold text-base outline-hidden md:text-sm [&::-webkit-search-cancel-button]:hidden"
           />
@@ -83,7 +80,7 @@ export function SearchQuerySummary(props: Props) {
             onClick={cancel}
             className="h-8 shrink-0 px-2 font-semibold text-[#0170C8] text-xs dark:text-sky-400"
           >
-            {t("やめる", "Cancel")}
+            {t`やめる`}
           </button>
         </form>
       ) : (
@@ -95,29 +92,21 @@ export function SearchQuerySummary(props: Props) {
           <span className="min-w-0 truncate font-semibold">{props.query}</span>
           {props.activeFilterCount > 0 && (
             <span className="shrink-0 rounded-full bg-[#0170C8]/10 px-2 py-0.5 font-semibold text-[#0170C8] text-xs dark:text-sky-400">
-              {t(
-                `絞り込み ${props.activeFilterCount}`,
-                `${props.activeFilterCount} filters`,
-              )}
+              {t`絞り込み ${props.activeFilterCount}`}
             </span>
           )}
           <button
             type="button"
             onClick={() => setIsEditing(true)}
-            aria-label={t(
-              "絞り込みを残したまま言葉を変える",
-              "Change the words and keep the filters",
-            )}
+            aria-label={t`絞り込みを残したまま言葉を変える`}
             className="flex h-8 shrink-0 items-center gap-1 rounded-full px-2 text-muted-foreground text-xs hover:bg-muted hover:text-foreground"
           >
             <PencilIcon className="size-3.5" />
-            <span className="hidden sm:inline">
-              {t("言葉を変える", "Edit")}
-            </span>
+            <span className="hidden sm:inline">{t`言葉を変える`}</span>
           </button>
           <button
             type="button"
-            aria-label={t("検索語を外す", "Clear search")}
+            aria-label={t`検索語を外す`}
             onClick={props.onClear}
             className="flex size-8 shrink-0 items-center justify-center rounded-full text-muted-foreground hover:bg-muted hover:text-foreground"
           >

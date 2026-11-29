@@ -1,3 +1,4 @@
+import { useLingui } from "@lingui/react/macro"
 import { useSearchParams } from "@remix-run/react"
 import {
   ChevronRightIcon,
@@ -9,7 +10,6 @@ import {
   Users,
 } from "lucide-react"
 import { ConfettiBurst } from "~/components/confetti-burst"
-import { useTranslation } from "~/hooks/use-translation"
 import { Link } from "~/lib/app/locale-router"
 import { cn } from "~/lib/utils"
 
@@ -17,7 +17,7 @@ import { cn } from "~/lib/utils"
  * 登録が終わったときのページ。紙吹雪でお祝いして、最初にやることを選んでもらう
  */
 export function NewSettingsCompleted() {
-  const t = useTranslation()
+  const { t } = useLingui()
   const [searchParams] = useSearchParams()
   const tagCount = Number(searchParams.get("tags") ?? 0)
   const followCount = Number(searchParams.get("follows") ?? 0)
@@ -28,14 +28,8 @@ export function NewSettingsCompleted() {
           {
             to: "/follow-user-works",
             icon: UserCheckIcon,
-            title: t(
-              "フォローした人の新着を見る",
-              "See works from people you follow",
-            ),
-            text: t(
-              `フォローした ${followCount} 人の新しい作品`,
-              `New works from ${followCount} creators`,
-            ),
+            title: t`フォローした人の新着を見る`,
+            text: t`フォローした ${followCount} 人の新しい作品`,
             tone: "from-pink-400 to-rose-500",
           },
         ]
@@ -45,11 +39,8 @@ export function NewSettingsCompleted() {
           {
             to: "/follow-tag-works",
             icon: HashIcon,
-            title: t("お気に入りタグの新着を見る", "See your favorite tags"),
-            text: t(
-              `選んだ ${tagCount} 個のタグの新しい作品`,
-              `New works from your ${tagCount} tags`,
-            ),
+            title: t`お気に入りタグの新着を見る`,
+            text: t`選んだ ${tagCount} 個のタグの新しい作品`,
             tone: "from-cyan-400 to-teal-500",
           },
         ]
@@ -57,28 +48,22 @@ export function NewSettingsCompleted() {
     {
       to: "/generation",
       icon: Sparkles,
-      title: t("AIで画像を作ってみる", "Try AI image generation"),
-      text: t(
-        "無料で生成できます。かんたんな言葉からでOK",
-        "Free to start. Simple words are fine",
-      ),
+      title: t`AIで画像を作ってみる`,
+      text: t`無料で生成できます。かんたんな言葉からでOK`,
       tone: "from-violet-400 to-fuchsia-500",
     },
     {
       to: "/new/image",
       icon: Palette,
-      title: t("作品を投稿してみる", "Post your work"),
-      text: t(
-        "あなたの作品をたくさんの人に見てもらおう",
-        "Share your work with lots of people",
-      ),
+      title: t`作品を投稿してみる`,
+      text: t`あなたの作品をたくさんの人に見てもらおう`,
       tone: "from-sky-400 to-blue-500",
     },
     {
       to: "/",
       icon: Star,
-      title: t("みんなの作品を見る", "Browse works"),
-      text: t("いいねやコメントで交流しよう", "Say hi with likes and comments"),
+      title: t`みんなの作品を見る`,
+      text: t`いいねやコメントで交流しよう`,
       tone: "from-amber-400 to-orange-500",
     },
     ...(tagCount > 0 || followCount > 0
@@ -87,11 +72,8 @@ export function NewSettingsCompleted() {
           {
             to: "/users",
             icon: Users,
-            title: t("クリエイターを探す", "Discover creators"),
-            text: t(
-              "フォローすると新しい作品がすぐ届きます",
-              "Follow to get their new works first",
-            ),
+            title: t`クリエイターを探す`,
+            text: t`フォローすると新しい作品がすぐ届きます`,
             tone: "from-emerald-400 to-teal-500",
           },
         ]),
@@ -108,13 +90,10 @@ export function NewSettingsCompleted() {
           WELCOME!
         </p>
         <h1 className="relative mt-1 font-bold text-3xl motion-safe:animate-in motion-safe:fade-in motion-safe:zoom-in-90 motion-safe:duration-500">
-          {t("準備ができました！", "You're all set!")}
+          {t`準備ができました！`}
         </h1>
         <p className="relative mt-2 text-muted-foreground text-sm">
-          {t(
-            "これであなたもAipictorsの仲間です 🎉",
-            "Welcome to the Aipictors community 🎉",
-          )}
+          {t`これであなたもAipictorsの仲間です 🎉`}
         </p>
         <img
           src="/images/pictor-chan/gacha-nice.webp"
@@ -127,9 +106,7 @@ export function NewSettingsCompleted() {
       </div>
 
       <div className="space-y-2">
-        <h2 className="font-bold">
-          {t("さあ、何からはじめる？", "What would you like to do first?")}
-        </h2>
+        <h2 className="font-bold">{t`さあ、何からはじめる？`}</h2>
         <ul className="space-y-2">
           {actions.map((action, index) => (
             <li
@@ -168,14 +145,11 @@ export function NewSettingsCompleted() {
       </div>
 
       <p className="text-center text-muted-foreground text-xs">
-        {t(
-          "プロフィールや表示設定は、いつでも ",
-          "You can change your profile and display settings anytime in ",
-        )}
+        {t`プロフィールや表示設定は、いつでも `}
         <Link to="/settings" className="underline underline-offset-2">
-          {t("設定", "Settings")}
+          {t`設定`}
         </Link>
-        {t(" から変えられます。", ".")}
+        {t` から変えられます。`}
       </p>
     </div>
   )
