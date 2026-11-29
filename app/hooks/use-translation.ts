@@ -47,6 +47,8 @@ export const createContentText = (isEnglish: boolean) => {
   }
 }
 
+const subscribeNothing = () => () => {}
+
 /**
  * 画面の文を言語に合わせる。t("日本語", "English") で書き、ほかの言語は翻訳ファイルから引く（app/i18n/README.md）
  */
@@ -56,9 +58,9 @@ export function useTranslation(): TranslationFn {
   // パスに基づいて言語を決定
   const locale = getPathLocale(pathname)
 
-  // 翻訳ファイルを読み終えたら描き直す（読む前は英語で出る）
+  // 翻訳ファイルを読み終えたら描き直す（読む前は英語で出る）。日本語・英語はコードの文なので待たない
   useSyncExternalStore(
-    subscribeCatalogs,
+    locale === "ja" || locale === "en" ? subscribeNothing : subscribeCatalogs,
     () => hasCatalog(locale),
     () => hasCatalog(locale),
   )
