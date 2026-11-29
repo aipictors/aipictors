@@ -44,6 +44,8 @@ const LOCALES = [
 const HEAD_META_NAMES = new Set(["description", "robots"])
 const HEAD_META_PROPERTIES = new Set(["og:locale", "og:locale:alternate"])
 
+const SITE_URL = "https://www.aipictors.com"
+
 let requestCount = 0
 
 async function snapshot(url: string, acceptLanguage: string) {
@@ -218,7 +220,12 @@ async function main() {
             : []),
           ...snapshot.head,
           ...snapshot.text,
-        ].map((line) => line.replaceAll(base, "<origin>"))
+        ].map((line) =>
+          // canonical などはサイトの URL で出るので、比べる相手が本番でも手元でも同じになるようにそろえる
+          line
+            .replaceAll(base, "<origin>")
+            .replaceAll(SITE_URL, "<origin>"),
+        )
       const afterLines = normalize(after, afterBase)
       const firstLines = normalize(before, beforeBase)
       const noise = diffLines(firstLines, normalize(beforeAgain, beforeBase))

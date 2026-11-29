@@ -8,4 +8,4 @@ save = true
 bun = true
 
 [test]
-preload = ["./scripts/test/happydom.ts", "./scripts/test/testing-library.ts"]
+preload = ["./scripts/test/lingui-macro.ts", "./scripts/test/happydom.ts", "./scripts/test/testing-library.ts"]

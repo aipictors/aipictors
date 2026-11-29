@@ -4,6 +4,7 @@ import {
   cloudflareDevProxyVitePlugin,
   vitePlugin as remix,
 } from "@remix-run/dev"
+import { lingui } from "@lingui/vite-plugin"
 import tailwindcss from "@tailwindcss/vite"
 import type { Plugin } from "vite"
 import { defineConfig } from "vite"
@@ -101,6 +102,11 @@ export default defineConfig({
     },
   },
   plugins: [
+    // 画面の文言（docs/i18n.md）。本番でも元の文（日本語）を残し、日本語のページでは訳のファイルを読まない
+    lingui({
+      macroTransform: { macro: { descriptorFields: "message" } },
+      failOnCompileError: true,
+    }),
     cloudflareDevProxyVitePlugin(),
     remix({
       future: {

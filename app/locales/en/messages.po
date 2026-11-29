@@ -1,0 +1,16 @@
+msgid ""
+msgstr ""
+"POT-Creation-Date: 2026-11-29 23:19+0900\n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=utf-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"X-Generator: @lingui/cli\n"
+"Language: en\n"
+
+#: app/routes/($lang)._main.posts.$post._index/components/work-action-container.tsx
+msgid "匿名いいね"
+msgstr "Anonymous like"
+
+#: app/routes/($lang)._main.posts.$post._index/components/work-action-container.tsx
+msgid "いいね"
+msgstr "Like"

@@ -1,8 +1,8 @@
 import { useQuery } from "@apollo/client/index"
+import { useLingui } from "@lingui/react/macro"
 import { graphql } from "gql.tada"
 import { useContext } from "react"
 import { AuthContext } from "~/contexts/auth-context"
-import { useTranslation } from "~/hooks/use-translation"
 import { WorkAction } from "~/routes/($lang)._main.posts.$post._index/components/work-action"
 
 type Props = {
@@ -61,7 +61,7 @@ export function isAnonymousLikeBySetting(
  */
 export function WorkActionContainer(props: Props) {
   const appContext = useContext(AuthContext)
-  const t = useTranslation()
+  const { t } = useLingui()
 
   const { data: userSettingData } = useQuery(userSettingQuery, {
     skip: appContext.isLoading || appContext.isNotLoggedIn,
@@ -73,10 +73,7 @@ export function WorkActionContainer(props: Props) {
     props.rating,
   )
 
-  const likeButtonLabel =
-    isAnonymousLike === true
-      ? t("匿名いいね", "Anonymous like")
-      : t("いいね", "Like")
+  const likeButtonLabel = isAnonymousLike === true ? t`匿名いいね` : t`いいね`
 
   return (
     <WorkAction

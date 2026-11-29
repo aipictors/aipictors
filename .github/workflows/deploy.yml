@@ -40,14 +40,15 @@ jobs:
         run: |
           set -euo pipefail
           ( bun x oxlint@1.53.0 --config .oxlintrc.json --jsx-a11y-plugin --react-perf-plugin . > /tmp/lint.log 2>&1 \
+            && bun run i18n:check > /tmp/i18n.log 2>&1 \
             && bun test > /tmp/test.log 2>&1 ) &
           checks=$!
           bun remix vite:build
           bun scripts/write-build-version.mjs
           bun wrangler pages functions build --outdir build/worker
           if ! wait "$checks"; then
-            echo "::error::リントかテストが落ちたのでデプロイしません"
-            cat /tmp/lint.log /tmp/test.log || true
+            echo "::error::リント・訳の確認・テストのどれかが落ちたのでデプロイしません"
+            cat /tmp/lint.log /tmp/i18n.log /tmp/test.log || true
             exit 1
           fi
           tail -n 5 /tmp/test.log

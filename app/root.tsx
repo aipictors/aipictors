@@ -62,6 +62,7 @@ import { isPostEditPath } from "~/utils/is-post-edit-path"
 import { getLayoutHint, type LayoutHint } from "~/utils/layout-hint"
 import { LIST_LIKE_COUNT_INLINE_SCRIPT } from "~/utils/list-like-count-preference"
 import { buildAlternateLocaleUrls, getPathLocale } from "~/utils/locale-path"
+import { LinguiProvider } from "~/lib/i18n/lingui-provider"
 import {
   classifyPath,
   PAGE_VIEW_INLINE_SCRIPT,
@@ -778,9 +779,11 @@ export function Layout(props: Props): React.ReactNode {
           storageKey="aipictors-theme"
         >
           {" "}
-          <ContextProviders>
-            <PhotoProvider maskOpacity={0.7}>{props.children}</PhotoProvider>
-          </ContextProviders>
+          <LinguiProvider locale={htmlLang}>
+            <ContextProviders>
+              <PhotoProvider maskOpacity={0.7}>{props.children}</PhotoProvider>
+            </ContextProviders>
+          </LinguiProvider>
         </ThemeProvider>
 
         {isDraggingFiles && (

@@ -2,6 +2,8 @@ import type { AppLoadContext, EntryContext } from "@remix-run/cloudflare"
 import { RemixServer } from "@remix-run/react"
 import { isbot } from "isbot"
 import { renderToReadableStream } from "react-dom/server"
+import { loadLinguiCatalog } from "~/lib/i18n/lingui"
+import { getPathLocale } from "~/utils/locale-path"
 
 declare global {
   interface CacheStorage {
@@ -131,6 +133,9 @@ export default async function handleRequest(
   }
 
   let remixStatusCode = loaderStatusCode
+
+  // 日本語以外のページは、その言語の画面の文言の訳を読んでから描画する
+  await loadLinguiCatalog(getPathLocale(url.pathname))
 
   const body = await renderToReadableStream(
     <RemixServer context={remixContext} url={request.url} />,
