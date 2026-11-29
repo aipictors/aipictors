@@ -10,7 +10,7 @@ import { AppMarkdown } from "~/components/app/app-markdown"
 import { LegalPageNav } from "~/components/legal-page-nav"
 import { Card, CardContent, CardHeader, CardTitle } from "~/components/ui/card"
 import { config, META } from "~/config"
-import { useTranslation } from "~/hooks/use-translation"
+import { useContentText } from "~/hooks/use-content-text"
 import { createMeta } from "~/utils/create-meta"
 
 export const meta: MetaFunction = (props) => {
@@ -29,7 +29,7 @@ export const headers: HeadersFunction = () => ({
  * 二次創作と収益化についての運営の考え方（否定・禁止はしない・作品にお金をひもづけない（推しはユーザーへの推しだけ。作品への推しは終了）・権利者のガイドラインの確認は投稿者の責任）
  */
 export default function FanWorksPolicyPage() {
-  const t = useTranslation()
+  const t = useContentText()
   const { t: tl } = useLingui()
 
   return (
@@ -65,7 +65,7 @@ export default function FanWorksPolicyPage() {
 
       <div className="prose prose-slate dark:prose-invert max-w-none">
         <AppMarkdown isDemotedHeading>
-          {t(policyMarkdownText, policyMarkdownEnText)}
+          {t.pick(policyMarkdownText, policyMarkdownEnText)}
         </AppMarkdown>
       </div>
 

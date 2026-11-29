@@ -1,8 +1,9 @@
+import type { I18n } from "@lingui/core"
+import { msg } from "@lingui/core/macro"
 import { useLazyQuery, useMutation } from "@apollo/client/index"
 import type { Dispatch, MutableRefObject } from "react"
 import { toast } from "sonner"
 import type { SafeParseResult } from "valibot"
-import type { TranslationFn } from "~/hooks/use-translation"
 import {
   pickupVerifyMessage,
   verifyPickupByGeneration,
@@ -51,7 +52,7 @@ type Props = {
   userId: string | null
   isNotLoggedIn: boolean
   isPostingRef: MutableRefObject<boolean>
-  t: TranslationFn
+  i18n: I18n
   /** 今週のピックアップモデル（お題のタグを付けた投稿は、そのモデルで作った画像か確かめる） */
   pickup?: UserModelPickup | null
   /** 生成画面から渡された生成結果がピックアップモデルを使っているか */
@@ -130,7 +131,7 @@ export function usePostImageSubmit(props: Props) {
     userId,
     isNotLoggedIn,
     isPostingRef,
-    t,
+    i18n,
     pickup,
     generationUsesPickup,
     onStageChange,
@@ -180,7 +181,7 @@ export function usePostImageSubmit(props: Props) {
     }
 
     if (isNotLoggedIn) {
-      toast(t("ログインしてください", "Please log in"))
+      toast(i18n._(msg`ログインしてください`))
       return
     }
 
@@ -196,12 +197,7 @@ export function usePostImageSubmit(props: Props) {
       inputState.reservationDate !== null &&
       inputState.reservationTime === null
     ) {
-      toast(
-        t(
-          "予約投稿の時間を入力してください",
-          "Please enter a time for the scheduled post",
-        ),
-      )
+      toast(i18n._(msg`予約投稿の時間を入力してください`))
       return
     }
 
@@ -209,12 +205,7 @@ export function usePostImageSubmit(props: Props) {
       inputState.reservationDate === null &&
       inputState.reservationTime !== null
     ) {
-      toast(
-        t(
-          "予約投稿の時間を入力してください",
-          "Please enter a time for the scheduled post",
-        ),
-      )
+      toast(i18n._(msg`予約投稿の時間を入力してください`))
       return
     }
 
@@ -223,7 +214,7 @@ export function usePostImageSubmit(props: Props) {
       events,
       reservationDate: inputState.reservationDate,
       reservationTime: inputState.reservationTime,
-      t,
+      i18n,
     })
 
     if (eventPeriodError !== null) {
@@ -249,17 +240,24 @@ export function usePostImageSubmit(props: Props) {
       inputState.ratingRestriction === null ||
       inputState.ratingRestriction === undefined
     ) {
-      toast(t("年齢制限を選択してください", "Please select an age restriction"))
+      toast(i18n._(msg`年齢制限を選択してください`))
       return
     }
 
     if (mediaType === "video" && state.videoFile === null) {
-      toast(t("動画ファイルを選択してください", "Please select a video file"))
+      toast(i18n._(msg`動画ファイルを選択してください`))
       return
     }
 
     if (mediaType === "image" && state.items.length === 0) {
-      toast(t("画像を選択してください", "Please select at least one image"))
+      toast(
+        i18n._(
+          msg({
+            message: `画像を選択してください`,
+            context: "Please select at least one image",
+          }),
+        ),
+      )
       return
     }
 
@@ -343,9 +341,7 @@ export function usePostImageSubmit(props: Props) {
         const uploadedVideo = await uploadVideo()
 
         if (!uploadedVideo) {
-          throw new Error(
-            t("動画のアップロードに失敗しました", "Failed to upload the video"),
-          )
+          throw new Error(i18n._(msg`動画のアップロードに失敗しました`))
         }
 
         setStage({ kind: "create" })
@@ -370,9 +366,7 @@ export function usePostImageSubmit(props: Props) {
         })
 
         if (work.data?.createWork === undefined) {
-          throw new Error(
-            t("作品の投稿に失敗しました", "Failed to post the work"),
-          )
+          throw new Error(i18n._(msg`作品の投稿に失敗しました`))
         }
 
         // 生成履歴に「投稿済み」の印を付ける（失敗しても投稿には関係ない）
@@ -428,9 +422,8 @@ export function usePostImageSubmit(props: Props) {
       if (
         suggestedCount > 0 &&
         !window.confirm(
-          t(
-            `${suggestedCount}枚に、モザイクが必要そうな所が見つかっています（おすすめのモザイクはまだかけていません）。このまま投稿しますか？\n（自動の判定なので見間違えることもあります。キャンセルすると投稿画面に戻ります）`,
-            `${suggestedCount} image(s) may have areas that need a mosaic (the suggested mosaic is not applied). Post anyway?\n(The check is automatic and can be wrong. Cancel to go back)`,
+          i18n._(
+            msg`${suggestedCount}枚に、モザイクが必要そうな所が見つかっています（おすすめのモザイクはまだかけていません）。このまま投稿しますか？\n（自動の判定なので見間違えることもあります。キャンセルすると投稿画面に戻ります）`,
           ),
         )
       ) {
@@ -547,7 +540,12 @@ export function usePostImageSubmit(props: Props) {
 
       if (imageUrls.length === 0) {
         throw new Error(
-          t("画像のアップロードに失敗しました", "Failed to upload the images"),
+          i18n._(
+            msg({
+              message: `画像のアップロードに失敗しました`,
+              context: "Failed to upload the images",
+            }),
+          ),
         )
       }
 
@@ -611,9 +609,7 @@ export function usePostImageSubmit(props: Props) {
         })
 
         if (work.data?.createWork === undefined) {
-          throw new Error(
-            t("作品の投稿に失敗しました", "Failed to post the work"),
-          )
+          throw new Error(i18n._(msg`作品の投稿に失敗しました`))
         }
 
         await completePost(work.data.createWork.id, work.data.createWork.uuid)
@@ -622,9 +618,8 @@ export function usePostImageSubmit(props: Props) {
           // リトライ前に少し待機
           const waitTime = 2 ** retryCount * 1000 // 指数バックオフ: 1秒, 2秒, 4秒
           toast(
-            t(
-              `投稿に失敗しました。${waitTime / 1000}秒後にリトライします...`,
-              `Post failed. Retrying in ${waitTime / 1000} seconds...`,
+            i18n._(
+              msg`投稿に失敗しました。${waitTime / 1000}秒後にリトライします...`,
             ),
           )
 

@@ -41,9 +41,9 @@ export function GenerationAboutPlanSection() {
           {plans.map((plan) => {
             const spec = getPlanSpec(plan)
             const isPrimary = plan === "STANDARD"
-            const isJapanese = locale === DEFAULT_LOCALE
-            const planName = isJapanese ? spec.name : spec.enName
-            const coins = isJapanese
+            const isDefaultLocale = locale === DEFAULT_LOCALE
+            const planName = isDefaultLocale ? spec.name : spec.enName
+            const coins = isDefaultLocale
               ? toMoneyNumberText(spec.dailyFreeCoins)
               : String(spec.dailyFreeCoins)
             const { concurrentTasks } = spec

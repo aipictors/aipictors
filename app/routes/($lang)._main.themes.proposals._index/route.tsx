@@ -1,10 +1,14 @@
+import type { I18n } from "@lingui/core"
+import { msg } from "@lingui/core/macro"
 import { useLingui } from "@lingui/react/macro"
+import { useLocale } from "~/hooks/use-locale"
+import type { SupportedLocale } from "~/lib/i18n/locales"
+import { toWeekdayText } from "~/utils/to-calendar-date-text"
 import { gql, useMutation, useQuery } from "@apollo/client/index"
 import type { MetaFunction } from "@remix-run/cloudflare"
 import { useSearchParams } from "@remix-run/react"
 import { Link } from "~/lib/app/locale-router"
 import { addDays, format } from "date-fns"
-import { ja } from "date-fns/locale"
 import {
   ArrowLeftIcon,
   ChevronRightIcon,
@@ -28,7 +32,6 @@ import {
   SelectValue,
 } from "~/components/ui/select"
 import { AuthContext } from "~/contexts/auth-context"
-import { useTranslation } from "~/hooks/use-translation"
 import { cn } from "~/lib/utils"
 import {
   getStatusLabel,
@@ -85,8 +88,8 @@ export default function ThemeProposalsPage() {
 export function ThemeProposalsPageContent(
   props: ThemeProposalsPageContentProps,
 ) {
-  const t = useTranslation()
-  const { t: tl } = useLingui()
+  const { t: tl, i18n } = useLingui()
+  const locale = useLocale()
   const authContext = useContext(AuthContext)
   const [searchParams, setSearchParams] = useSearchParams()
   const [cancelProposal, { loading: isCanceling }] = useMutation(
@@ -410,7 +413,7 @@ export function ThemeProposalsPageContent(
                 「{proposal.inputTheme}」
               </span>
               <span className="text-muted-foreground text-xs">
-                {getStatusLabel(t, proposal.status)}
+                {getStatusLabel(i18n, proposal.status)}
               </span>
             </Link>
           ))}
@@ -555,7 +558,14 @@ export function ThemeProposalsPageContent(
 
       <div className="flex items-center justify-between text-muted-foreground text-sm">
         <span>
-          {getFilterSummary(t, period, dayValue, weekValue, monthValue)}
+          {getFilterSummary(
+            i18n,
+            locale,
+            period,
+            dayValue,
+            weekValue,
+            monthValue,
+          )}
           {" ・ "}
           {tl`${totalCount}件`}
         </span>
@@ -811,16 +821,17 @@ function getFilterVariables(params: {
 }
 
 function getFilterSummary(
-  t: ReturnType<typeof useTranslation>,
+  i18n: I18n,
+  locale: SupportedLocale,
   period: ProposalPeriod,
   dayValue: string | null,
   weekValue: string | null,
   monthValue: string | null,
 ) {
   if (period === "day" && dayValue) {
-    return format(new Date(`${dayValue}T00:00:00`), "yyyy/MM/dd (EEE)", {
-      locale: ja,
-    })
+    const date = new Date(`${dayValue}T00:00:00`)
+    const weekday = toWeekdayText(locale, date)
+    return `${format(date, "yyyy/MM/dd")} (${weekday})`
   }
 
   if (period === "week" && weekValue) {
@@ -835,7 +846,7 @@ function getFilterSummary(
     return monthValue.replace("-", "/")
   }
 
-  return t("全期間", "All periods")
+  return i18n._(msg({ message: `全期間`, context: "All periods" }))
 }
 
 const ThemeProposalsQuery = gql`

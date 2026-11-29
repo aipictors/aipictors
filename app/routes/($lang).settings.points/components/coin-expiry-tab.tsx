@@ -4,7 +4,6 @@ import { CoinIcon } from "~/components/coin-icon"
 import { PremiumCoinIcon } from "~/components/premium-coin-icon"
 import { Button } from "~/components/ui/button"
 import { Skeleton } from "~/components/ui/skeleton"
-import { useTranslation } from "~/hooks/use-translation"
 import { DEFAULT_LOCALE } from "~/lib/i18n/locales"
 import { formatExpiry } from "~/routes/($lang).settings.points/utils/coin-ledger"
 import type { CachedCoinSummary } from "~/routes/($lang).settings.points/utils/coin-summary-cache"
@@ -19,7 +18,6 @@ const MAX_EXPIRING_LOTS = 50
 const INITIAL_VISIBLE = 8
 
 export function CoinExpiryTab(props: Props) {
-  const t = useTranslation()
   const { t: tl, i18n } = useLingui()
   const [isExpanded, setIsExpanded] = useState(false)
   const nowSeconds = Math.floor(Date.now() / 1000)
@@ -80,7 +78,7 @@ export function CoinExpiryTab(props: Props) {
                 <CoinIcon className="h-5 w-5 shrink-0" />
               )}
               <span className="min-w-0 flex-1 text-sm tabular-nums">
-                {formatExpiry(lot.expiresAt, nowSeconds, t)}
+                {formatExpiry(lot.expiresAt, nowSeconds, i18n)}
                 <span className="text-muted-foreground">
                   {i18n.locale === DEFAULT_LOCALE ? " まで" : ""}
                 </span>

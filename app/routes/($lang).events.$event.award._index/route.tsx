@@ -9,12 +9,13 @@ import { SensitiveToggle } from "~/components/sensitive/sensitive-toggle"
 import { Button } from "~/components/ui/button"
 import { Card, CardContent, CardHeader } from "~/components/ui/card"
 import { config } from "~/config"
-import { useTranslation } from "~/hooks/use-translation"
+import { useLocale } from "~/hooks/use-locale"
 import { loaderClient } from "~/lib/loader-client"
 import {
   EventAwardPagingWorkList,
   EventAwardWorkListItemFragment,
 } from "~/routes/($lang).events.$event.award._index/components/event-award-paging-work-list"
+import { DEFAULT_LOCALE, type SupportedLocale } from "~/lib/i18n/locales"
 
 type EventSource = "OFFICIAL" | "USER"
 
@@ -33,16 +34,14 @@ type AwardPageEvent = {
   eventSource: EventSource
 }
 
-const toEventDateTimeText = (t: ReturnType<typeof useTranslation>, time: number) => {
-
+const toEventDateTimeText = (locale: SupportedLocale, time: number) => {
   // UTC時間から日本時間（UTC+9）に変換
   const date = new Date(time * 1000)
   const japanTime = new Date(date.getTime() - 9 * 60 * 60 * 1000)
 
-  return t(
-    format(japanTime, "yyyy年MM月dd日 HH時mm分"),
-    format(japanTime, "yyyy/MM/dd HH:mm"),
-  )
+  return locale === DEFAULT_LOCALE
+    ? format(japanTime, "yyyy年MM月dd日 HH時mm分")
+    : format(japanTime, "yyyy/MM/dd HH:mm")
 }
 
 const normalizeOfficialEvent = (event: any): AwardPageEvent => ({
@@ -120,7 +119,7 @@ export const headers: HeadersFunction = () => ({
 
 export default function FollowingLayout() {
   const data = useLoaderData<typeof loader>()
-  const t = useTranslation()
+  const locale = useLocale()
 
   const navigate = useNavigate()
 
@@ -145,8 +144,8 @@ export default function FollowingLayout() {
               dangerouslySetInnerHTML={{ __html: data.event.description }}
             />
             <div className="mr-auto text-sm">
-              {toEventDateTimeText(t, data.event.startAt)}～
-              {toEventDateTimeText(t, data.event.endAt)}
+              {toEventDateTimeText(locale, data.event.startAt)}～
+              {toEventDateTimeText(locale, data.event.endAt)}
             </div>
             <div className="mt-2 mr-auto text-sm">
               応募作品数: {data.event.worksCount?.toString() ?? "0"}

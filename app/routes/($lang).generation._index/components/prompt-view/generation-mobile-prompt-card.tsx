@@ -35,7 +35,7 @@ export function GenerationMobilePromptCard() {
 
   useObserveMobilePromptCard(promptRef)
 
-  const isJapanese = context.config.languageUsedForPrompt === "jp"
+  const isJapanesePrompt = context.config.languageUsedForPrompt === "jp"
 
   const negativePromptText = context.config.negativePromptText.trim()
 
@@ -43,7 +43,7 @@ export function GenerationMobilePromptCard() {
     <section className="rounded-[20px] border bg-card p-3.5 shadow-[0_6px_16px_rgba(0,0,0,0.035)] dark:shadow-none">
       <div className="flex items-center justify-between gap-2">
         <label htmlFor={promptId} className="font-semibold text-base">
-          {isJapanese ? t`プロンプト（日本語）` : t`プロンプト`}
+          {isJapanesePrompt ? t`プロンプト（日本語）` : t`プロンプト`}
         </label>
         <div className="flex items-center gap-1">
           <Button
@@ -60,7 +60,7 @@ export function GenerationMobilePromptCard() {
           </Button>
           <CrossPlatformTooltip
             text={
-              isJapanese
+              isJapanesePrompt
                 ? t`描きたいイラストを日本語の文章で書いてください。AIが英語のプロンプトに変換して生成します。`
                 : t`描きたいイラストの要素を英語のキーワードでカンマ区切りで書いてください。「キーワードから選ぶ」からも追加できます。`
             }
@@ -75,13 +75,13 @@ export function GenerationMobilePromptCard() {
           autoResize
           className="max-h-[40vh] overflow-y-auto font-mono text-base leading-6"
           placeholder={
-            isJapanese
+            isJapanesePrompt
               ? t`例: 桜の下で笑う女の子、やわらかい光`
               : t`例: 1girl, smile, cherry blossoms, masterpiece`
           }
           value={context.config.promptText}
           onValueChange={context.updatePrompt}
-          allowsKanaQuery={!isJapanese}
+          allowsKanaQuery={!isJapanesePrompt}
           onBlur={() => {
             context.initPromptWithLoraModel()
           }}
@@ -90,7 +90,7 @@ export function GenerationMobilePromptCard() {
         />
       </div>
       <div className="mt-2 flex items-center justify-between gap-2">
-        {isJapanese ? (
+        {isJapanesePrompt ? (
           <span />
         ) : (
           <PromptKeywordsDialogButton type="prompt">
@@ -104,7 +104,7 @@ export function GenerationMobilePromptCard() {
         <label className="flex items-center gap-2 text-muted-foreground text-xs">
           {t`日本語で入力`}
           <Switch
-            checked={isJapanese}
+            checked={isJapanesePrompt}
             onCheckedChange={(checked) => {
               context.changeLanguageUsedForPrompt(checked ? "jp" : null)
             }}

@@ -51,9 +51,22 @@ mock.module("sonner", () => ({
   toast: toastDefault,
 }))
 
-mock.module("~/hooks/use-translation", () => ({
-  useTranslation: () => (jaText: string, _enText: string) => jaText,
-}))
+mock.module("~/hooks/use-content-text", () => {
+  // 日本語の画面の投稿者の文（そのまま出す）
+  const content = {
+    isEnglish: false,
+    workTitle: (title: string) => title,
+    text: (jaText?: string | null) => jaText ?? "",
+    tag: (name: string) => name,
+    value: (jaText: string) => jaText,
+    pick: <T,>(ja: T) => ja,
+  }
+  return {
+    useContentText: () => content,
+    createContentText: () => content,
+    containsJapanese: () => false,
+  }
+})
 
 mock.module("~/components/login-dialog-button", () => ({
   LoginDialogButton: () => null,

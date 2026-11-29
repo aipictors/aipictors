@@ -1,4 +1,5 @@
 import { describe, expect, test } from "bun:test"
+import { getLinguiI18n } from "~/lib/i18n/lingui"
 import {
   clearLastLoginMethod,
   isInAppBrowser,
@@ -8,7 +9,7 @@ import {
   writeLastLoginMethod,
 } from "~/utils/login-flow"
 
-const t = (ja: string) => ja
+const t = getLinguiI18n("ja")
 
 describe("toSafeNextPath", () => {
   test("サイト内のパスだけを通す", () => {

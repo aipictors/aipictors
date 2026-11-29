@@ -2,7 +2,6 @@ import { useLingui } from "@lingui/react/macro"
 import { useState } from "react"
 import { useDropzone } from "react-dropzone-esm"
 import { toast } from "sonner"
-import { useTranslation } from "~/hooks/use-translation"
 import { cn } from "~/lib/utils"
 import { VideoItem } from "~/routes/($lang)._main.new.image/components/video-item"
 import { captureVideoThumbnail } from "~/utils/capture-video-thumbnail"
@@ -39,8 +38,7 @@ type Props = {
  * @returns
  */
 export function PostFormItemVideo(props: Props) {
-  const t = useTranslation()
-  const { t: tl } = useLingui()
+  const { t: tl, i18n } = useLingui()
   const previewEmbedUrl = toCloudflareStreamEmbedUrl(props.previewVideoUrl)
   const isStreamPreview = isCloudflareStreamUrl(props.previewVideoUrl)
 
@@ -88,7 +86,7 @@ export function PostFormItemVideo(props: Props) {
     },
     noClick: true,
     onDropRejected: (fileRejections) => {
-      notifyRejectedFiles(fileRejections, t, maxSize)
+      notifyRejectedFiles(fileRejections, i18n, maxSize)
     },
     onDrop: (acceptedFiles) => {
       acceptedFiles.forEach(async (file) => {

@@ -5,10 +5,10 @@ import { Switch } from "~/components/ui/switch"
 import { Label } from "~/components/ui/label"
 import { useLocation } from "react-router-dom"
 import { useNavigate } from "~/lib/app/locale-router"
-import { useTranslation } from "~/hooks/use-translation"
 import { useLocale } from "~/hooks/use-locale"
 import { cn } from "~/lib/utils"
 import { writeContentMode } from "~/utils/content-mode"
+import { buildLocalePath, parseLocalePath } from "~/utils/locale-path"
 import {
   AlertDialog,
   AlertDialogAction,
@@ -51,7 +51,6 @@ export function SensitiveToggle({
   const location = useLocation()
   const navigate = useNavigate()
   const locale = useLocale()
-  const t = useTranslation()
   const { t: tl } = useLingui()
   const checkboxId = useId()
   const cookieKey = "sensitive-content-confirmed"
@@ -102,7 +101,6 @@ export function SensitiveToggle({
       return
     }
 
-    const isEnglish = locale === "en"
     let newPathname = location.pathname
 
     const mappedRankingPath = mapRankingPath(location.pathname, !isR18Mode)
@@ -116,14 +114,12 @@ export function SensitiveToggle({
       newPathname = location.pathname.replace(/^\/r(?=\/|$)/, "")
       if (newPathname === "") newPathname = "/"
     } else {
-      // R18モードをONにする
-      if (isEnglish) {
-        newPathname = location.pathname.startsWith("/en")
-          ? location.pathname.replace("/en", "/en/r")
-          : `/en/r${location.pathname}`
-      } else {
-        newPathname = `/r${location.pathname}`
-      }
+      // R18モードをONにする（言語の接頭辞の後ろに "/r" を足す）
+      const { remainder } = parseLocalePath(location.pathname)
+      newPathname = buildLocalePath(
+        locale,
+        `/r${remainder === "/" ? "" : remainder}`,
+      )
     }
 
     navigate(newPathname, { replace: true })
@@ -178,7 +174,6 @@ export function SensitiveToggle({
           isRememberChoice={isRememberChoice}
           onRememberChoiceChange={setIsRememberChoice}
           checkboxId={checkboxId}
-          t={t}
         />
       </>
     )
@@ -220,7 +215,6 @@ export function SensitiveToggle({
           isRememberChoice={isRememberChoice}
           onRememberChoiceChange={setIsRememberChoice}
           checkboxId={checkboxId}
-          t={t}
         />
       </>
     )
@@ -295,7 +289,6 @@ export function SensitiveToggle({
           isRememberChoice={isRememberChoice}
           onRememberChoiceChange={setIsRememberChoice}
           checkboxId={checkboxId}
-          t={t}
         />
       </>
     )
@@ -358,7 +351,6 @@ export function SensitiveToggle({
           isRememberChoice={isRememberChoice}
           onRememberChoiceChange={setIsRememberChoice}
           checkboxId={checkboxId}
-          t={t}
         />
       </>
     )
@@ -407,7 +399,6 @@ export function SensitiveToggle({
         isRememberChoice={isRememberChoice}
         onRememberChoiceChange={setIsRememberChoice}
         checkboxId={checkboxId}
-        t={t}
       />
     </>
   )
@@ -421,7 +412,6 @@ function ConfirmationDialog({
   isRememberChoice,
   onRememberChoiceChange,
   checkboxId,
-  t,
 }: {
   isOpen: boolean
   onConfirm: () => void
@@ -429,8 +419,8 @@ function ConfirmationDialog({
   isRememberChoice: boolean
   onRememberChoiceChange: (checked: boolean) => void
   checkboxId: string
-  t: (ja: string, en: string) => string
 }) {
+  const { t: tl } = useLingui()
   return (
     <AlertDialog open={isOpen} onOpenChange={onCancel}>
       <AlertDialogContent className="max-w-lg border-red-200 dark:border-red-800">
@@ -440,7 +430,7 @@ function ConfirmationDialog({
               <AlertTriangle className="h-6 w-6 text-red-600 dark:text-red-400" />
             </div>
             <AlertDialogTitle className="font-bold text-red-700 text-xl dark:text-red-300">
-              {t("年齢確認が必要です", "Age Verification Required")}
+              {tl`年齢確認が必要です`}
             </AlertDialogTitle>
           </div>
 
@@ -450,13 +440,10 @@ function ConfirmationDialog({
                 <span className="text-2xl">⚠️</span>
                 <div>
                   <h4 className="mb-2 font-bold text-red-800 dark:text-red-200">
-                    {t("重要な警告", "Important Warning")}
+                    {tl`重要な警告`}
                   </h4>
                   <p className="text-red-700 text-sm leading-relaxed dark:text-red-300">
-                    {t(
-                      "これから表示されるコンテンツには、18歳未満の方には不適切な内容が含まれる可能性があります。",
-                      "The content you are about to view may contain material inappropriate for viewers under 18 years of age.",
-                    )}
+                    {tl`これから表示されるコンテンツには、18歳未満の方には不適切な内容が含まれる可能性があります。`}
                   </p>
                 </div>
               </div>
@@ -465,28 +452,25 @@ function ConfirmationDialog({
             <div className="space-y-3">
               <div className="rounded-lg bg-gray-50 p-4 dark:bg-gray-800/50">
                 <h5 className="mb-3 font-semibold text-gray-800 dark:text-gray-200">
-                  {t("含まれる可能性のある内容", "Content may include")}
+                  {tl`含まれる可能性のある内容`}
                 </h5>
                 <div className="grid gap-2">
                   <div className="flex items-center gap-3">
                     <div className="h-2 w-2 rounded-full bg-red-500" />
                     <span className="text-gray-700 text-sm dark:text-gray-300">
-                      {t("性的な表現や描写", "Sexual content and depictions")}
+                      {tl`性的な表現や描写`}
                     </span>
                   </div>
                   <div className="flex items-center gap-3">
                     <div className="h-2 w-2 rounded-full bg-red-500" />
                     <span className="text-gray-700 text-sm dark:text-gray-300">
-                      {t("暴力的な表現", "Violent content")}
+                      {tl`暴力的な表現`}
                     </span>
                   </div>
                   <div className="flex items-center gap-3">
                     <div className="h-2 w-2 rounded-full bg-red-500" />
                     <span className="text-gray-700 text-sm dark:text-gray-300">
-                      {t(
-                        "その他成人向けコンテンツ",
-                        "Other adult-oriented content",
-                      )}
+                      {tl`その他成人向けコンテンツ`}
                     </span>
                   </div>
                 </div>
@@ -495,7 +479,7 @@ function ConfirmationDialog({
 
             <div className="rounded-xl border border-blue-200 bg-gradient-to-r from-blue-50 to-indigo-50 p-4 text-center dark:border-blue-800 dark:from-blue-950/30 dark:to-indigo-950/30">
               <p className="font-bold text-gray-900 text-lg dark:text-gray-100">
-                {t("あなたは18歳以上ですか？", "Are you 18 years or older?")}
+                {tl`あなたは18歳以上ですか？`}
               </p>
             </div>
           </AlertDialogDescription>
@@ -515,10 +499,7 @@ function ConfirmationDialog({
               htmlFor={checkboxId}
               className="cursor-pointer font-medium text-gray-700 text-sm leading-relaxed dark:text-gray-300"
             >
-              {t(
-                "この選択を記憶する（30日間、次回から確認をスキップ）",
-                "Remember this choice (30 days, skip confirmation next time)",
-              )}
+              {tl`この選択を記憶する（30日間、次回から確認をスキップ）`}
             </label>
           </div>
         </div>
@@ -531,7 +512,7 @@ function ConfirmationDialog({
             >
               <span className="flex items-center gap-2">
                 <EyeOff className="h-4 w-4" />
-                {t("いいえ（18歳未満）", "No (Under 18)")}
+                {tl`いいえ（18歳未満）`}
               </span>
             </AlertDialogCancel>
             <AlertDialogAction
@@ -540,7 +521,10 @@ function ConfirmationDialog({
             >
               <span className="flex items-center gap-2">
                 <Eye className="h-4 w-4" />
-                {t("はい（18歳以上）", "Yes (18 or older)")}
+                {tl({
+                  message: `はい（18歳以上）`,
+                  context: "Yes (18 or older)",
+                })}
               </span>
             </AlertDialogAction>
           </div>

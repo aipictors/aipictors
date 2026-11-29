@@ -1,3 +1,5 @@
+import { msg } from "@lingui/core/macro"
+import type { I18n } from "@lingui/core"
 /**
  * ログインの流れの共通処理（表示から切り離してテストする）
  */
@@ -91,7 +93,7 @@ export function clearLastLoginMethod() {
  */
 export function toSocialLoginErrorMessage(
   error: unknown,
-  t: (ja: string, en: string) => string,
+  i18n: I18n,
 ): string | null {
   const code =
     typeof error === "object" && error !== null && "code" in error
@@ -103,35 +105,29 @@ export function toSocialLoginErrorMessage(
     case "auth/user-cancelled":
       return null
     case "auth/popup-blocked":
-      return t(
-        "ログイン用の画面がブロックされました。ブラウザでポップアップを許可してから、もう一度お試しください。",
-        "The sign-in window was blocked. Allow pop-ups in your browser and try again.",
+      return i18n._(
+        msg`ログイン用の画面がブロックされました。ブラウザでポップアップを許可してから、もう一度お試しください。`,
       )
     case "auth/account-exists-with-different-credential":
-      return t(
-        "このメールアドレスは別の方法で登録されています。前に使った方法（Google・X・メールなど）でログインしてください。",
-        "This email is registered with another method. Log in the way you used before.",
+      return i18n._(
+        msg`このメールアドレスは別の方法で登録されています。前に使った方法（Google・X・メールなど）でログインしてください。`,
       )
     case "auth/network-request-failed":
-      return t(
-        "通信に失敗しました。接続を確認して、もう一度お試しください。",
-        "Network error. Check your connection and try again.",
+      return i18n._(
+        msg`通信に失敗しました。接続を確認して、もう一度お試しください。`,
       )
     case "auth/too-many-requests":
-      return t(
-        "試行回数が多すぎます。少し時間をおいてからお試しください。",
-        "Too many attempts. Please wait a moment and try again.",
+      return i18n._(
+        msg`試行回数が多すぎます。少し時間をおいてからお試しください。`,
       )
     case "auth/user-disabled":
-      return t(
-        "このアカウントは利用できません。お問い合わせください。",
-        "This account is disabled. Please contact support.",
-      )
+      return i18n._(msg`このアカウントは利用できません。お問い合わせください。`)
     default:
-      return t(
-        `ログインできませんでした。別の方法もお試しください。${code ? `（${code}）` : ""}`,
-        `Could not log in. Please try another method.${code ? ` (${code})` : ""}`,
-      )
+      return code
+        ? i18n._(
+            msg`ログインできませんでした。別の方法もお試しください。（${code}）`,
+          )
+        : i18n._(msg`ログインできませんでした。別の方法もお試しください。`)
   }
 }
 

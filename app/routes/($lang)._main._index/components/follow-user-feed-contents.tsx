@@ -24,7 +24,7 @@ import { Card, CardContent, CardHeader } from "~/components/ui/card"
 import { FollowSuggestions } from "~/components/user/follow-suggestions"
 import { AuthContext } from "~/contexts/auth-context"
 import { useFollowTimelineView } from "~/hooks/use-global-feed-mode"
-import { useTranslation } from "~/hooks/use-translation"
+import { useContentText, type ContentText } from "~/hooks/use-content-text"
 import { useViewerRatings } from "~/hooks/use-viewer-ratings"
 import { Link, useNavigate } from "~/lib/app/locale-router"
 import { cn } from "~/lib/utils"
@@ -133,7 +133,7 @@ function PaginationMode(props: Props) {
   const authContext = useContext(AuthContext)
   const viewerRatings = useViewerRatings()
   const navigate = useNavigate()
-  const t = useTranslation()
+  const t = useContentText()
   const { t: tl } = useLingui()
   const [prevDataKey, setPrevDataKey] = useState<string>("")
 
@@ -273,7 +273,7 @@ function InfiniteMode(props: Props) {
   const authContext = useContext(AuthContext)
   const viewerRatings = useViewerRatings()
   const navigate = useNavigate()
-  const t = useTranslation()
+  const t = useContentText()
   const { t: tl } = useLingui()
 
   const [isTimelineView, setIsTimelineView] = useFollowTimelineView()
@@ -593,7 +593,7 @@ type FeedContentProps = {
   isTimelineView: boolean
   setIsTimelineView: (value: boolean) => void
   navigate: ReturnType<typeof useNavigate>
-  t: ReturnType<typeof useTranslation>
+  t: ContentText
   showControls?: boolean
   _isPagination: boolean
   onSelect?: (index: string) => void
@@ -606,6 +606,7 @@ function FeedContent({
   _isPagination,
   onSelect,
 }: FeedContentProps) {
+  const { t: tl } = useLingui()
   const [hiddenComments, setHiddenComments] = useState<{
     [key: string]: boolean
   }>({})
@@ -713,11 +714,8 @@ function FeedContent({
                               onClick={() => toggleSubWorksVisibility(work.id)}
                             >
                               {!subWorksVisible[work.id]
-                                ? t(
-                                    `もっと見る(${work.subWorks.length})`,
-                                    `Show More (${work.subWorks.length})`,
-                                  )
-                                : t("閉じる", "Close")}
+                                ? tl`もっと見る(${work.subWorks.length})`
+                                : tl`閉じる`}
                             </Button>
                             {subWorksVisible[work.id] &&
                               work.subWorks.map(
@@ -749,7 +747,7 @@ function FeedContent({
                         <div className="flex items-center">
                           <LikeButton
                             size={40}
-                            text={t("いいね", "Like")}
+                            text={tl`いいね`}
                             targetWorkId={work.id}
                             targetWorkOwnerUserId={work.user?.id ?? ""}
                             defaultLiked={work.isLiked}

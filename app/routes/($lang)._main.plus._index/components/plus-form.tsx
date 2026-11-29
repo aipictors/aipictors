@@ -21,7 +21,8 @@ import { Separator } from "~/components/ui/separator"
 import { useLiteOffer } from "~/hooks/use-lite-offer"
 import { useStandardUpgradeOffer } from "~/hooks/use-member-plan-change"
 import { usePrepaidPass } from "~/hooks/use-prepaid-pass"
-import { useTranslation } from "~/hooks/use-translation"
+import type { MessageDescriptor } from "@lingui/core"
+import { msg } from "@lingui/core/macro"
 import { useLocale } from "~/hooks/use-locale"
 import { Link } from "~/lib/app/locale-router"
 import { DEFAULT_LOCALE, getLocaleConfig } from "~/lib/i18n/locales"
@@ -32,7 +33,6 @@ import { planCtaClassName } from "~/routes/($lang)._main.plus._index/components/
 import { PlusAbout } from "~/routes/($lang)._main.plus._index/components/plus-about"
 import { PrepaidPassPanel } from "~/routes/($lang)._main.plus._index/components/prepaid-pass-panel"
 import { TrialStatusBanner } from "~/routes/($lang)._main.plus._index/components/trial-status-banner"
-import { toPassName } from "~/routes/($lang)._main.plus._index/utils/to-pass-name"
 import type { SubscriptionPause } from "~/routes/api.stripe.subscription-pause/route"
 import {
   emptyLeaveSurveyAnswer,
@@ -87,14 +87,13 @@ async function parseActionResponse<T>(response: Response): Promise<{
 }
 
 export function PlusForm() {
-  const t = useTranslation()
   const { t: tl, i18n } = useLingui()
   const isDefaultLocale = i18n.locale === DEFAULT_LOCALE
-  const { intlLocale } = getLocaleConfig(useLocale())
-  // 英語の画面では、日付とプラン名を英語にする
-  const toDate = (time: number) => toTrialDateText(time, t.isEnglish)
+  const locale = useLocale()
+  const { intlLocale } = getLocaleConfig(locale)
+  const toDate = (time: number) => toTrialDateText(time, locale)
   const toName = (type: "LITE" | "STANDARD" | "PREMIUM" | "TWO_DAYS") =>
-    t.isEnglish ? (PASS_EN_NAME[type] ?? type) : toPassName(type)
+    i18n._(PASS_NAMES[type])
   const [isSubmitting, setIsSubmitting] = useState(false)
   const [isCancelScheduled, setIsCancelScheduled] = useState(false)
   // 更新の支払いに失敗して未払いのままの契約（プリペイドカードの残高不足など）
@@ -1179,11 +1178,14 @@ type CancelReason =
   | "other_service"
   | "other"
 
-const PASS_EN_NAME: Record<string, string> = {
-  LITE: "Lite",
-  STANDARD: "Standard",
-  PREMIUM: "Premium",
-  TWO_DAYS: "2-day pass",
+const PASS_NAMES: Record<
+  "LITE" | "STANDARD" | "PREMIUM" | "TWO_DAYS",
+  MessageDescriptor
+> = {
+  LITE: msg({ message: `ライトプラン`, context: "Lite" }),
+  STANDARD: msg({ message: `スタンダードプラン`, context: "Standard" }),
+  PREMIUM: msg({ message: `プレミアムプラン`, context: "Premium" }),
+  TWO_DAYS: msg`2日プラン`,
 }
 
 /**
@@ -1303,10 +1305,10 @@ function PauseBanner(props: {
   isPausedNow?: boolean
   onUnpause: () => void
 }) {
-  const t = useTranslation()
   const { t: tl } = useLingui()
-  const pausedFrom = toTrialDateText(props.pause.pausedFrom, t.isEnglish)
-  const nextBilling = toTrialDateText(props.pause.nextBillingAt, t.isEnglish)
+  const locale = useLocale()
+  const pausedFrom = toTrialDateText(props.pause.pausedFrom, locale)
+  const nextBilling = toTrialDateText(props.pause.nextBillingAt, locale)
   return (
     <div className="mb-4 rounded-lg border border-emerald-400 bg-emerald-50 px-4 py-3 dark:border-emerald-700 dark:bg-emerald-950/40">
       <p className="font-bold text-emerald-800 text-sm dark:text-emerald-300">

@@ -1,3 +1,4 @@
+import { getLinguiI18n } from "~/lib/i18n/lingui"
 import { describe, expect, test } from "bun:test"
 import {
   type EventOption,
@@ -8,7 +9,7 @@ import {
 } from "~/routes/($lang)._main.new.image/utils/post-form-event"
 import { jstDateTimeToWallClockUnixSeconds } from "~/utils/jst-date"
 
-const t = (ja: string) => ja
+const i18n = getLinguiI18n("ja")
 
 const rawEvent = (slug: string, tag: string): RawEventOption => ({
   title: slug,
@@ -82,7 +83,7 @@ describe("getPostEventPeriodError", () => {
       events,
       reservationDate,
       reservationTime,
-      t,
+      i18n,
     })
 
   test("タグがなければ調べない", () => {

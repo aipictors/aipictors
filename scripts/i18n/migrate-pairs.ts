@@ -4,6 +4,9 @@
  *   bun scripts/i18n/migrate-pairs.ts <ファイル>...                 `{ ja, en }` と `[日本語, English]` を msg`日本語` に
  *   bun scripts/i18n/migrate-pairs.ts --key text <ファイル>...      ほかのキーもある `{ ja, en, … }` は `text: msg…` に
  *   bun scripts/i18n/migrate-pairs.ts --report <ファイル>...        書き換えずに数える
+ *   bun scripts/i18n/migrate-pairs.ts --call props.t --as tl <ファイル>...
+ *     引数や props で受け取った古い t(日本語, English) の呼び出しを Lingui の tl`日本語` に
+ *     （--as i18n --descriptor なら i18n._(msg`日本語`)。宣言や引数は手で直す）
  *
  * 英語は app/locales/en/.pending-en.json に足す（このあと `bun run i18n:extract` → `migrate-translation.ts --fill`）。
  * 使う側（`t(x.ja, x.en)` → `i18n._(x)`）は型チェックを見ながら手で直す。
@@ -24,10 +27,20 @@ type Template = { parts: string[]; expressions: string[]; names: string[] }
 
 const args = process.argv.slice(2)
 const isReport = args.includes("--report")
-const keyIndex = args.indexOf("--key")
-const extraKey = keyIndex >= 0 ? args[keyIndex + 1] : null
+const optionValue = (name: string) => {
+  const index = args.indexOf(name)
+  return index >= 0 ? args[index + 1] : null
+}
+const extraKey = optionValue("--key")
+const callee = optionValue("--call")
+const callAs = optionValue("--as") ?? "tl"
+const isDescriptorCall = args.includes("--descriptor")
+const valueIndexes = ["--key", "--call", "--as"].flatMap((name) => {
+  const index = args.indexOf(name)
+  return index >= 0 ? [index + 1] : []
+})
 const files = args.filter(
-  (arg, i) => !arg.startsWith("--") && (keyIndex < 0 || i !== keyIndex + 1),
+  (arg, i) => !arg.startsWith("--") && !valueIndexes.includes(i),
 )
 
 /** 今ある英語（context なし）。同じ日本語に別の英語が当たるかを見る */
@@ -115,6 +128,13 @@ for (const file of files) {
     jaNode: ts.Expression,
     enNode: ts.Expression,
     at: ts.Node,
+    format: (literal: string, context: string | null) => string = (
+      literal,
+      context,
+    ) =>
+      context
+        ? `msg({ message: ${literal}, context: ${JSON.stringify(context)} })`
+        : `msg${literal}`,
   ) => {
     const ja = toTemplate(jaNode, source)
     const en = toTemplate(enNode, source)
@@ -145,13 +165,38 @@ for (const file of files) {
     if (known === undefined) knownEnglish.set(message, english)
     if (!isReport) pending.push({ message, context, en: english })
     converted++
-    const literal = toSourceLiteral(jaNode, source)
-    return context
-      ? `msg({ message: ${literal}, context: ${JSON.stringify(context)} })`
-      : `msg${literal}`
+    return format(toSourceLiteral(jaNode, source), context)
   }
 
   const visit = (node: ts.Node): void => {
+    if (callee !== null) {
+      if (
+        ts.isCallExpression(node) &&
+        node.expression.getText(source) === callee &&
+        node.arguments.length === 2
+      ) {
+        const text = convert(
+          node.arguments[0],
+          node.arguments[1],
+          node,
+          isDescriptorCall
+            ? (literal, context) =>
+                context
+                  ? `${callAs}._(msg({ message: ${literal}, context: ${JSON.stringify(context)} }))`
+                  : `${callAs}._(msg${literal})`
+            : (literal, context) =>
+                context
+                  ? `${callAs}({ message: ${literal}, context: ${JSON.stringify(context)} })`
+                  : `${callAs}${literal}`,
+        )
+        if (text) {
+          edits.push({ start: node.getStart(source), end: node.getEnd(), text })
+          return
+        }
+      }
+      ts.forEachChild(node, visit)
+      return
+    }
     if (ts.isObjectLiteralExpression(node)) {
       const jaProperty = node.properties.find(
         (p): p is ts.PropertyAssignment =>
@@ -227,7 +272,11 @@ for (const file of files) {
   let text = original
   for (const edit of edits.sort((a, b) => b.start - a.start))
     text = text.slice(0, edit.start) + edit.text + text.slice(edit.end)
-  if (!/import \{[^}]*\bmsg\b[^}]*\} from "@lingui\/core\/macro"/.test(text)) {
+  const needsMsg = callee === null || isDescriptorCall
+  if (
+    needsMsg &&
+    !/import \{[^}]*\bmsg\b[^}]*\} from "@lingui\/core\/macro"/.test(text)
+  ) {
     const firstImport = Math.max(0, text.search(/^import /m))
     text = `${text.slice(0, firstImport)}import { msg } from "@lingui/core/macro"\n${text.slice(firstImport)}`
   }

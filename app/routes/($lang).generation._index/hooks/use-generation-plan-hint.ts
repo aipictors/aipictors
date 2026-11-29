@@ -2,8 +2,9 @@ import { useLingui } from "@lingui/react/macro"
 import { useEffect } from "react"
 import { toast } from "sonner"
 import { TRIAL_DAYS, useLiteOffer } from "~/hooks/use-lite-offer"
-import { useTranslation } from "~/hooks/use-translation"
+import { useLocale } from "~/hooks/use-locale"
 import { trackGrowthEvent } from "~/utils/track-growth-event"
+import { toLocalePathPrefix } from "~/utils/locale-path"
 
 const STORAGE_KEY = "aipictors-generation-plan-hint-date"
 
@@ -18,7 +19,7 @@ export const toJstDateText = (now: Date) =>
  * 画像が出来上がった瞬間がいちばん「もっと作りたい」と思う場面なので、ここで伝える
  */
 export function useGenerationPlanHint(isEnabled: boolean) {
-  const t = useTranslation()
+  const locale = useLocale()
   const { t: tl } = useLingui()
   const liteOffer = useLiteOffer().offer
 
@@ -49,7 +50,7 @@ export function useGenerationPlanHint(isEnabled: boolean) {
               trackGrowthEvent("gen_done_click", "free")
               if (isTrial) trackGrowthEvent("trial_click", "gen_done")
               window.open(
-                t.isEnglish ? "/en/plus#plans" : "/plus#plans",
+                `${toLocalePathPrefix(locale)}/plus#plans`,
                 "_blank",
                 "noopener",
               )
@@ -61,5 +62,5 @@ export function useGenerationPlanHint(isEnabled: boolean) {
     window.addEventListener("generation:task-completed", onCompleted)
     return () =>
       window.removeEventListener("generation:task-completed", onCompleted)
-  }, [isEnabled, t.isEnglish, liteOffer])
+  }, [isEnabled, locale, liteOffer])
 }

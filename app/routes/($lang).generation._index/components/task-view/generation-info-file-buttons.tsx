@@ -10,7 +10,7 @@ import {
   DialogHeader,
   DialogTitle,
 } from "~/components/ui/dialog"
-import { useTranslation } from "~/hooks/use-translation"
+import { useLocale } from "~/hooks/use-locale"
 import { useApplyGenerationInfo } from "~/routes/($lang).generation._index/hooks/use-apply-generation-info"
 import {
   type GenerationInfoEntry,
@@ -20,6 +20,7 @@ import {
   toGenerationInfoFileName,
   toGenerationInfoFileText,
 } from "~/routes/($lang).generation._index/utils/generation-info-file"
+import { getLocaleConfig } from "~/lib/i18n/locales"
 
 const downloadText = (name: string, text: string) => {
   const url = URL.createObjectURL(
@@ -75,7 +76,7 @@ export function GenerationInfoDownloadButton(props: {
  * ダウンロードした生成情報のファイルを読み込み、選んだ設定を生成画面に戻す
  */
 export function GenerationInfoImportButton() {
-  const t = useTranslation()
+  const locale = useLocale()
   const { t: tl } = useLingui()
   const apply = useApplyGenerationInfo()
   const inputRef = useRef<HTMLInputElement>(null)
@@ -141,7 +142,7 @@ export function GenerationInfoImportButton() {
                   {entry.createdAt && (
                     <span className="ml-auto shrink-0">
                       {new Date(entry.createdAt).toLocaleString(
-                        t.isEnglish ? "en-US" : "ja-JP",
+                        getLocaleConfig(locale).intlLocale,
                         { timeZone: "Asia/Tokyo" },
                       )}
                     </span>

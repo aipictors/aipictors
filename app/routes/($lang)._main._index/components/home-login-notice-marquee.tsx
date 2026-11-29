@@ -1,4 +1,4 @@
-import { containsJapanese, useTranslation } from "~/hooks/use-translation"
+import { useContentText } from "~/hooks/use-content-text"
 import { Link } from "~/lib/app/locale-router"
 import { useRotatingHomeEvents } from "~/routes/($lang)._main._index/components/use-rotating-home-events"
 import type { MicroCmsApiRelease } from "~/types/micro-cms-release-response"
@@ -8,11 +8,11 @@ type Props = {
 }
 
 export function HomeLoginNoticeMarquee(props: Props) {
-  const t = useTranslation()
-  // お知らせは日本語だけなので、英語の画面には出さない
-  const releases = t.isEnglish
-    ? props.releases.filter((release) => !containsJapanese(release.title))
-    : props.releases
+  const content = useContentText()
+  // お知らせは日本語だけなので、日本語以外の画面では日本語を含むものを出さない
+  const releases = props.releases.filter((release) =>
+    content.text(release.title),
+  )
   const { currentIndex, isVisible } = useRotatingHomeEvents(releases, {
     intervalMs: 4600,
     fadeMs: 900,

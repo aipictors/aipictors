@@ -16,7 +16,7 @@ import {
   BreadcrumbSeparator,
 } from "~/components/ui/breadcrumb"
 import { config, META } from "~/config"
-import { useTranslation } from "~/hooks/use-translation"
+import { useContentText } from "~/hooks/use-content-text"
 import { createMeta } from "~/utils/create-meta"
 
 export const meta: MetaFunction = (props) => {
@@ -41,7 +41,7 @@ export const headers: HeadersFunction = () => ({
  * 画像生成機能の利用規約
  */
 export default function GenerationTerms() {
-  const t = useTranslation()
+  const t = useContentText()
   const { t: tl } = useLingui()
 
   return (
@@ -70,7 +70,9 @@ export default function GenerationTerms() {
         </Breadcrumb>
         <h1 className="font-bold text-2xl">{tl`利用規約`}</h1>
         <LegalPageSummary path="/generation/terms" />
-        <AppMarkdown>{t(termsMarkdownText, termsMarkdownEnText)}</AppMarkdown>
+        <AppMarkdown>
+          {t.pick(termsMarkdownText, termsMarkdownEnText)}
+        </AppMarkdown>
         <LegalPageNav currentPath="/generation/terms" />
       </div>
     </>

@@ -1,9 +1,12 @@
+import { getLinguiI18n } from "~/lib/i18n/lingui"
 import { afterEach, beforeEach, expect, mock, test } from "bun:test"
 
 const toastMock = mock((_message: string) => {})
-const createWork = mock(async (_args: { variables: { input: { mdUrl: string } } }) => ({
-  data: { createWork: { id: "1", uuid: "uuid-1" } },
-}))
+const createWork = mock(
+  async (_args: { variables: { input: { mdUrl: string } } }) => ({
+    data: { createWork: { id: "1", uuid: "uuid-1" } },
+  }),
+)
 
 const sonner = await import("sonner")
 mock.module("sonner", () => ({ ...sonner, toast: toastMock }))
@@ -15,8 +18,16 @@ mock.module("@apollo/client/index", () => ({
 const resizeModule = await import("~/utils/resize-image")
 mock.module("~/utils/resize-image", () => ({
   ...resizeModule,
-  resizeThumbnail: async () => ({ base64: "data:image/webp;base64,AAAA", width: 1, height: 1 }),
-  resizeImage: async () => ({ base64: "data:image/jpeg;base64,AAAA", width: 1, height: 1 }),
+  resizeThumbnail: async () => ({
+    base64: "data:image/webp;base64,AAAA",
+    width: 1,
+    height: 1,
+  }),
+  resizeImage: async () => ({
+    base64: "data:image/jpeg;base64,AAAA",
+    width: 1,
+    height: 1,
+  }),
 }))
 const sizeModule = await import("~/utils/get-size-from-base64")
 mock.module("~/utils/get-size-from-base64", () => ({
@@ -65,7 +76,7 @@ const makeOnPost = (formResult: Props["formResult"], md = "本文") =>
     formResult,
     token: "token",
     userId: "1",
-    t: (ja: string) => ja,
+    i18n: getLinguiI18n("ja"),
   } as unknown as Props)
 
 let textUploads: { fileId: string | null; body: string }[] = []
@@ -82,7 +93,9 @@ beforeEach(() => {
     const contentType = headers["Content-Type"]
     // 本文は保存先に書き換えられないよう text/* ではなく application/octet-stream で送る
     if (contentType === "application/octet-stream") {
-      const fileId = new URL(input, "https://uploader.test").searchParams.get("fileid")
+      const fileId = new URL(input, "https://uploader.test").searchParams.get(
+        "fileid",
+      )
       textUploads.push({ fileId, body: await (init.body as Blob).text() })
       if (failTextUpload) {
         return new Response("{}", { status: 500 })

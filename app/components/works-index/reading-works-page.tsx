@@ -23,9 +23,9 @@ import {
 } from "~/components/works-index/works-index-params"
 import { WorksIndexSortTabs } from "~/components/works-index/works-index-sort-tabs"
 import { config as siteConfig } from "~/config"
-import { useTranslation } from "~/hooks/use-translation"
-import { DEFAULT_LOCALE } from "~/lib/i18n/locales"
-import { getPathLocale } from "~/utils/locale-path"
+import { useContentText } from "~/hooks/use-content-text"
+import { DEFAULT_LOCALE, getLocaleConfig } from "~/lib/i18n/locales"
+import { getPathLocale, toLocalePathPrefix } from "~/utils/locale-path"
 
 type Props = {
   data: ReadingWorksData
@@ -41,14 +41,14 @@ const SORT_LABELS: Record<ReadingSort, MessageDescriptor> = {
  * 検索・並び替え・ページ送りはすべて URL で表すので、hydration の前でも動き、サーバーで HTML を描ける
  */
 export function ReadingWorksPage(props: Props) {
-  const t = useTranslation()
+  const t = useContentText()
   const { t: tl, i18n } = useLingui()
   const location = useLocation()
   const { data } = props
   const reading = READING_CONFIGS[data.kind]
 
-  const isEnglish = getPathLocale(location.pathname) === "en"
-  const localePrefix = isEnglish ? "/en" : ""
+  const locale = getPathLocale(location.pathname)
+  const localePrefix = toLocalePathPrefix(locale)
   /** 一覧・作品・作者のページ。R18 の一覧では /r のページへつなぐ（全年齢へ移らない） */
   const toPath = (path: string) =>
     `${localePrefix}${data.isSensitive ? "/r" : ""}${path}`
@@ -85,7 +85,7 @@ export function ReadingWorksPage(props: Props) {
     name: text(h1),
     description: text(description),
     url: pageUrl,
-    inLanguage: isEnglish ? "en" : "ja",
+    inLanguage: getLocaleConfig(locale).hreflang,
     isPartOf: { "@type": "WebSite", name: "Aipictors", url: `${homeUrl}/` },
     mainEntity: {
       "@type": "ItemList",

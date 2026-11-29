@@ -5,7 +5,6 @@ import {
   AccordionItem,
   AccordionTrigger,
 } from "~/components/ui/accordion"
-import { useTranslation } from "~/hooks/use-translation"
 import { DEFAULT_LOCALE } from "~/lib/i18n/locales"
 import { Link } from "~/lib/app/locale-router"
 import {
@@ -18,12 +17,12 @@ import { toApproxUsdText, USD_PER_JPY } from "~/utils/to-approx-usd-text"
  * プランのよくある質問
  */
 export function PlusFaq() {
-  const t = useTranslation()
   const { t: tl, i18n } = useLingui()
   const free = getPlanSpec("FREE")
   const lite = getPlanSpec("LITE")
 
-  const usd = i18n.locale === DEFAULT_LOCALE ? "" : toApproxUsdText(480)
+  const isDefaultLocale = i18n.locale === DEFAULT_LOCALE
+  const usd = isDefaultLocale ? "" : toApproxUsdText(480)
   const trialItem = {
     id: "trial",
     question: tl`7日間の無料お試しはどういう仕組みですか？`,
@@ -99,44 +98,46 @@ export function PlusFaq() {
     },
   ]
 
-  // 英語の表示では、海外の人が最初に知りたいこと（海外のカード・請求の通貨・解約・英語で使えるか・R18）を上に置き、
+  // 日本語以外の表示では、海外の人が最初に知りたいこと（海外のカード・請求の通貨・解約・英語で使えるか・R18）を上に置き、
   // 日本だけの支払い方法（PayPay・コンビニ払い）は出さない
-  const englishItems = [
+  const yenPerUsd = Math.round(1 / USD_PER_JPY)
+  const internationalItems = [
     {
       id: "international",
-      question: "Can I pay with a card issued outside Japan?",
-      answer:
-        "Yes. Payment is handled by Stripe, and cards issued outside Japan are already used here. Stripe's checkout page normally follows your browser's language.",
+      question: tl`日本以外で発行されたカードで払えますか？`,
+      answer: tl`はい。決済は Stripe が行っていて、日本以外で発行されたカードもすでに使われています。Stripe の決済画面は、ふつうはブラウザの言語で表示されます。`,
     },
     {
       id: "currency",
-      question: "What currency am I charged in?",
-      answer: `Japanese yen (JPY), tax included. The dollar amounts on this page are estimates at roughly ¥${Math.round(1 / USD_PER_JPY)} to US$1. Your card issuer converts the charge at its own rate and may add a foreign transaction fee, so the amount on your statement can differ slightly.`,
+      question: tl`どの通貨で請求されますか？`,
+      answer: tl`日本円（JPY・税込）です。このページのドルの金額は、1 米ドル＝約 ¥${yenPerUsd} での目安です。カード会社が自社のレートで換算し、海外事務手数料がかかることもあるため、明細の金額は少し違うことがあります。`,
     },
     trialItem,
     {
       id: "cancel",
-      question: "Can I cancel anytime?",
-      answer:
-        "Yes. You can cancel from this page whenever you like. You keep your benefits until the end of the period you've paid for, and you won't be charged again.",
+      question: tl({
+        message: `解約はいつでもできますか？`,
+        context: "international",
+      }),
+      answer: tl({
+        message: `はい。このページからいつでも解約できます。支払った期間の終わりまで特典を使え、その後に料金が請求されることはありません。`,
+        context: "international",
+      }),
     },
     {
       id: "english",
-      question: "Can I use the generator in English?",
-      answer:
-        "Yes. The generator and this plans page are in English, and you can write your prompts in English. Some parts of the site — a few account screens and text written by other users — are still in Japanese.",
+      question: tl`生成機は英語で使えますか？`,
+      answer: tl`はい。生成機とこのプランのページは英語で表示され、プロンプトも英語で書けます。一部のアカウントの画面と、ほかのユーザーが書いた文は日本語のままです。`,
     },
     {
       id: "r18",
-      question: "How is R18 content handled?",
-      answer:
-        "R18 works are kept in a separate R18 section behind an age confirmation, and you switch between All ages and R18 with the toggle in the header. Plans work the same in both — there is no separate R18 plan or extra charge.",
+      question: tl`R18 の作品はどう扱われますか？`,
+      answer: tl`R18 の作品は年齢確認のある R18 の場所に分けてあり、ヘッダーの切り替えで全年齢と R18 を行き来できます。プランはどちらでも同じで、R18 用のプランや追加の料金はありません。`,
     },
     {
       id: "first-month",
-      question: "Who gets the first month at half price?",
-      answer:
-        "Anyone who isn't currently on a plan, when choosing a monthly plan — including returning members. (If you're eligible for the free trial, Lite starts with the trial instead.) The discount is applied automatically at checkout. From the second month you pay the regular price. Yearly plans and non-renewing passes aren't discounted.",
+      question: tl`初月半額になるのはどんな人ですか？`,
+      answer: tl`今プランに入っていない方が月払いのプランを選ぶと対象です（以前入っていた方も含みます）。（無料お試しの対象の方は、ライトはお試しから始まります。）割引は決済画面で自動で適用されます。2か月目からは通常の料金です。年払いと自動更新なしのパスは割引になりません。`,
     },
     ...items.filter(
       (item) =>
@@ -144,7 +145,7 @@ export function PlusFaq() {
     ),
   ]
 
-  const visibleItems = t.isEnglish ? englishItems : items
+  const visibleItems = isDefaultLocale ? items : internationalItems
 
   return (
     <section className="space-y-4">

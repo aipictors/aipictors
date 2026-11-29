@@ -1,7 +1,8 @@
+import type { I18n } from "@lingui/core"
+import { msg } from "@lingui/core/macro"
 import type { Dispatch } from "react"
 import { useEffect, useRef, useState } from "react"
 import { toast } from "sonner"
-import type { TranslationFn } from "~/hooks/use-translation"
 import type { PostImageFormAction } from "~/routes/($lang)._main.new.image/reducers/actions/post-image-form-action"
 import type { PostImageFormInputAction } from "~/routes/($lang)._main.new.image/reducers/actions/post-image-form-input-action"
 import type { PostImageFormInputState } from "~/routes/($lang)._main.new.image/reducers/states/post-image-form-input-state"
@@ -30,7 +31,7 @@ type Props = {
    * 生成履歴から投稿しようとしている（URL に generation がある）か
    */
   hasGenerationParam: boolean
-  t: TranslationFn
+  i18n: I18n
 }
 
 /**
@@ -44,7 +45,7 @@ export function usePostImageDraft(props: Props) {
     dispatchInput,
     requestedMediaType,
     hasGenerationParam,
-    t,
+    i18n,
   } = props
 
   // 下書きの読み込みが終わる頃には、生成履歴からの画像が入っていることがある
@@ -124,12 +125,7 @@ export function usePostImageDraft(props: Props) {
         }
 
         if (restoredAnything && !cancelled) {
-          toast(
-            t(
-              "前回の投稿入力を復元しました",
-              "Restored your previous post draft",
-            ),
-          )
+          toast(i18n._(msg`前回の投稿入力を復元しました`))
         }
 
         if (!cancelled) {

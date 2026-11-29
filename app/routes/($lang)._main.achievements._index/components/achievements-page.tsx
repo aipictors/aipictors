@@ -34,7 +34,7 @@ import {
 } from "~/components/ui/dialog"
 import { AuthContext } from "~/contexts/auth-context"
 import { useLocale } from "~/hooks/use-locale"
-import { useTranslation } from "~/hooks/use-translation"
+import { useContentText } from "~/hooks/use-content-text"
 import {
   ACHIEVEMENT_CATEGORIES,
   ACHIEVEMENT_SERIES_LABELS,
@@ -333,7 +333,7 @@ function AchievementHero(props: {
   /** 自分のときだけ（シェアカード） */
   onShare?: () => void
 }) {
-  const t = useTranslation()
+  const t = useContentText()
   const { t: tl } = useLingui()
   const summary = props.summary
   if (summary === null) return null
@@ -438,11 +438,11 @@ function AchievementHero(props: {
               className="hover:-translate-y-1 animate-achievement-cascade transition"
               style={{ animationDelay: `${index * 80}ms` }}
               onClick={() => props.onSelect(item.key)}
-              title={t(item.name, item.enName)}
+              title={t.value(item.name, item.enName)}
             >
               <AchievementBadge
                 achievementKey={item.key}
-                name={t(item.name, item.enName)}
+                name={t.value(item.name, item.enName)}
                 tier={item.tier}
                 isHidden={item.isHidden}
                 isUnlocked={true}
@@ -476,7 +476,7 @@ function NextGoals(props: {
   achievements: Achievement[]
   onSelect: (achievement: Achievement) => void
 }) {
-  const t = useTranslation()
+  const t = useContentText()
   const { t: tl } = useLingui()
   const goals = useMemo(() => {
     // 種類ごとに次の 1 つだけ。進んでいる順
@@ -512,7 +512,7 @@ function NextGoals(props: {
           >
             <AchievementBadge
               achievementKey={item.key}
-              name={t(item.name, item.enName)}
+              name={t.value(item.name, item.enName)}
               tier={item.tier}
               isHidden={item.isHidden}
               isUnlocked={false}
@@ -521,10 +521,10 @@ function NextGoals(props: {
             />
             <div className="min-w-0 flex-1 space-y-1">
               <p className="truncate font-bold text-sm">
-                {t(item.name, item.enName)}
+                {t.value(item.name, item.enName)}
               </p>
               <p className="truncate text-muted-foreground text-xs">
-                {t(item.description, item.enDescription)}
+                {t.value(item.description, item.enDescription)}
               </p>
               <div className="h-1.5 overflow-hidden rounded-full bg-muted">
                 <div
@@ -558,7 +558,7 @@ function AchievementSeriesList(props: {
   isViewer: boolean
   onSelect: (achievement: Achievement) => void
 }) {
-  const t = useTranslation()
+  const t = useContentText()
   const { t: tl, i18n } = useLingui()
 
   const groups = useMemo(() => {
@@ -676,7 +676,7 @@ function AchievementSeriesList(props: {
                         {isNext && <ProgressRing ratio={ratio} />}
                         <AchievementBadge
                           achievementKey={item.key}
-                          name={t(item.name, item.enName)}
+                          name={t.value(item.name, item.enName)}
                           tier={item.tier}
                           isHidden={item.isHidden}
                           isUnlocked={item.isUnlocked}
@@ -700,7 +700,7 @@ function AchievementSeriesList(props: {
                             : "text-muted-foreground",
                         )}
                       >
-                        {t(item.name, item.enName)}
+                        {t.value(item.name, item.enName)}
                       </span>
                     </button>
                   </li>
@@ -765,7 +765,7 @@ function AchievementDetailDialog(props: {
   onShare?: (achievement: Achievement) => void
   onClose: () => void
 }) {
-  const t = useTranslation()
+  const t = useContentText()
   const { t: tl, i18n } = useLingui()
   const locale = useLocale()
   const item = props.achievement
@@ -806,7 +806,7 @@ function AchievementDetailDialog(props: {
               <div className="relative animate-achievement-pop">
                 <AchievementBadge
                   achievementKey={item.key}
-                  name={t(item.name, item.enName)}
+                  name={t.value(item.name, item.enName)}
                   tier={item.tier}
                   isHidden={item.isHidden}
                   isUnlocked={item.isUnlocked}
@@ -824,10 +824,10 @@ function AchievementDetailDialog(props: {
               {i18n._(tier.label)}
             </span>
             <DialogTitle className="text-xl">
-              {t(item.name, item.enName)}
+              {t.value(item.name, item.enName)}
             </DialogTitle>
             <DialogDescription>
-              {t(item.description, item.enDescription)}
+              {t.value(item.description, item.enDescription)}
             </DialogDescription>
             {props.isViewer && item.isHidden && item.isUnlocked && (
               <p className="text-muted-foreground text-xs">

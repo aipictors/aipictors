@@ -6,7 +6,7 @@ import { Share2Icon } from "lucide-react"
 import { useState } from "react"
 import { AchievementBadge } from "~/components/achievements/achievement-badge"
 import { AchievementShareDialog } from "~/components/achievements/achievement-share-dialog"
-import { useTranslation } from "~/hooks/use-translation"
+import { useContentText } from "~/hooks/use-content-text"
 
 type Props = {
   userId: string
@@ -18,7 +18,7 @@ type Props = {
  * プロフィールに出す実績（実績レベルと自慢のバッジ）。押すとその人の実績ページへ
  */
 export function UserAchievementShowcase(props: Props) {
-  const t = useTranslation()
+  const t = useContentText()
   const { t: tl } = useLingui()
 
   const { data } = useQuery(userAchievementShowcaseQuery, {
@@ -48,7 +48,7 @@ export function UserAchievementShowcase(props: Props) {
             <AchievementBadge
               key={item.key}
               achievementKey={item.key}
-              name={t(item.name, item.enName)}
+              name={t.value(item.name, item.enName)}
               tier={item.tier}
               isHidden={item.isHidden}
               isUnlocked={true}

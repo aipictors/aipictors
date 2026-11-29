@@ -18,9 +18,10 @@ import {
 } from "~/components/works-index/works-index-params"
 import { WorksIndexSortTabs } from "~/components/works-index/works-index-sort-tabs"
 import { config } from "~/config"
-import { useTranslation } from "~/hooks/use-translation"
+import { useContentText } from "~/hooks/use-content-text"
 import { Link } from "~/lib/app/locale-router"
-import { getPathLocale } from "~/utils/locale-path"
+import { getLocaleConfig } from "~/lib/i18n/locales"
+import { getPathLocale, toLocalePathPrefix } from "~/utils/locale-path"
 import { toResizedImageUrl } from "~/utils/resized-image-url"
 
 const POSTS_INDEX_SORTS = ["new", "week", "popular"] as const
@@ -91,13 +92,13 @@ const EXPLORE_LINKS: { path: string; label: MessageDescriptor }[] = [
  * 並び替えとページ送りは URL で表すので、サーバーで HTML を描ける
  */
 export function PostsIndexView(props: Props) {
-  const t = useTranslation()
+  const t = useContentText()
   const { t: tl, i18n } = useLingui()
   const location = useLocation()
   const { data } = props
 
-  const isEnglish = getPathLocale(location.pathname) === "en"
-  const localePrefix = isEnglish ? "/en" : ""
+  const locale = getPathLocale(location.pathname)
+  const localePrefix = toLocalePathPrefix(locale)
   const toPath = (path: string) => `${localePrefix}${path}`
 
   const sortParam = data.sort === "new" ? null : data.sort
@@ -154,7 +155,7 @@ export function PostsIndexView(props: Props) {
     name: tl`すべての作品`,
     description: tl`Aipictorsに投稿されたAIイラスト・AIフォト・AI動画・AI小説の一覧です。`,
     url: pageUrl,
-    inLanguage: isEnglish ? "en" : "ja",
+    inLanguage: getLocaleConfig(locale).hreflang,
     isPartOf: { "@type": "WebSite", name: "Aipictors", url: `${homeUrl}/` },
     mainEntity: {
       "@type": "ItemList",

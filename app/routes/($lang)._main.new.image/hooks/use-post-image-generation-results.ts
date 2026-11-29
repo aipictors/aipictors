@@ -1,8 +1,9 @@
+import type { I18n } from "@lingui/core"
+import { msg } from "@lingui/core/macro"
 import type { ResultOf } from "gql.tada"
 import type { Dispatch } from "react"
 import { useEffect, useRef } from "react"
 import { toast } from "sonner"
-import type { TranslationFn } from "~/hooks/use-translation"
 import type { PostImageFormAction } from "~/routes/($lang)._main.new.image/reducers/actions/post-image-form-action"
 import type { PostImageFormInputAction } from "~/routes/($lang)._main.new.image/reducers/actions/post-image-form-input-action"
 import type { ViewerQuery } from "~/routes/($lang)._main.new.image/utils/new-image-queries"
@@ -22,14 +23,14 @@ type Props = {
   viewerData: ResultOf<typeof ViewerQuery> | undefined
   dispatch: Dispatch<PostImageFormAction>
   dispatchInput: Dispatch<PostImageFormInputAction>
-  t: TranslationFn
+  i18n: I18n
 }
 
 /**
  * 生成履歴から投稿するとき、選んだ画像とプロンプトをフォームに入れる
  */
 export function usePostImageGenerationResults(props: Props) {
-  const { ref, viewerData, dispatch, dispatchInput, t } = props
+  const { ref, viewerData, dispatch, dispatchInput, i18n } = props
 
   const generationResultsKey =
     viewerData?.viewer?.imageGenerationResults?.map((r) => r.id).join("|") ?? ""
@@ -76,9 +77,8 @@ export function usePostImageGenerationResults(props: Props) {
           // やり直せるように、処理済みの印を消しておく
           processedGenerationKeyRef.current = ""
           toast(
-            t(
-              "生成画像を読み込めませんでした。しばらくしてから、または枚数を減らしてお試しください",
-              "Couldn't load the generated images. Please try again in a moment, or select fewer images.",
+            i18n._(
+              msg`生成画像を読み込めませんでした。しばらくしてから、または枚数を減らしてお試しください`,
             ),
           )
           dispatch({
@@ -90,9 +90,8 @@ export function usePostImageGenerationResults(props: Props) {
 
         if (fulfilled.length < results.length) {
           toast(
-            t(
-              `${results.length}枚中${fulfilled.length}枚を読み込みました（読み込めなかった画像はあとから追加できます）`,
-              `Loaded ${fulfilled.length} of ${results.length} images (you can add the rest later)`,
+            i18n._(
+              msg`${results.length}枚中${fulfilled.length}枚を読み込みました（読み込めなかった画像はあとから追加できます）`,
             ),
           )
         }

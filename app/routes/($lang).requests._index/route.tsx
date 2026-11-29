@@ -28,7 +28,7 @@ import { useRequestsOutletBadge } from "~/components/requests/requests-hub-nav"
 import { Button } from "~/components/ui/button"
 import { config, META } from "~/config"
 import { useContentMode } from "~/hooks/use-content-mode"
-import { useTranslation } from "~/hooks/use-translation"
+import { useLocale } from "~/hooks/use-locale"
 import { Link } from "~/lib/app/locale-router"
 import {
   PLAN_CATEGORY_LABELS,
@@ -38,6 +38,7 @@ import {
 import { fetchRequestsInternal } from "~/lib/server/requests-api.server"
 import { cn } from "~/lib/utils"
 import { createMeta } from "~/utils/create-meta"
+import { getLocaleConfig } from "~/lib/i18n/locales"
 
 export const meta: MetaFunction = (props) =>
   createMeta(META.REQUEST_PLANS, undefined, props.params.lang)
@@ -75,7 +76,7 @@ export default function RequestPlansPage() {
   const [searchParams, setSearchParams] = useSearchParams()
   const navigation = useNavigation()
   const contentMode = useContentMode()
-  const t = useTranslation()
+  const locale = useLocale()
   const { t: tl, i18n } = useLingui()
   const category = searchParams.get("category") ?? ""
   const sort = searchParams.get("sort") ?? "popular"
@@ -187,7 +188,7 @@ export default function RequestPlansPage() {
               }
             >
               <Coins className="size-3.5" />〜
-              {p.toLocaleString(t.isEnglish ? "en-US" : "ja-JP")}
+              {p.toLocaleString(getLocaleConfig(locale).intlLocale)}
             </button>
           ))}
           <span className="mx-1 w-px shrink-0 bg-border" />

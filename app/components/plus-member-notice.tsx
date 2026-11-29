@@ -9,7 +9,7 @@ import {
   clearSubscriptionSummaryCache,
   useSubscriptionSummary,
 } from "~/hooks/use-subscription-summary"
-import { useTranslation } from "~/hooks/use-translation"
+import { useLocale } from "~/hooks/use-locale"
 import { Link } from "~/lib/app/locale-router"
 import { DEFAULT_LOCALE } from "~/lib/i18n/locales"
 import { cn } from "~/lib/utils"
@@ -78,7 +78,7 @@ type EndingProps = {
  * 取り消しはプランのページの奥にしかなかったので、使っている画面からそのまま取り消せるようにする
  */
 export function PlanEndingNotice(props: EndingProps) {
-  const t = useTranslation()
+  const locale = useLocale()
   const { t: tl, i18n } = useLingui()
   const { pathname } = useLocation()
   const isHiddenPath =
@@ -114,7 +114,7 @@ export function PlanEndingNotice(props: EndingProps) {
 
   const spec = getPlanSpec(summary.type)
   const planName = i18n.locale === DEFAULT_LOCALE ? spec.name : spec.enName
-  const date = toTrialDateText(periodEnd, t.isEnglish)
+  const date = toTrialDateText(periodEnd, locale)
   const daysLeft = Math.max(1, Math.ceil((periodEnd - now) / DAY))
 
   const onDismiss = () => {

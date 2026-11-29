@@ -5,7 +5,7 @@ import { GridLayoutToggle } from "~/components/grid-layout-toggle"
 import { LikeButton } from "~/components/like-button"
 import { WorkMediaBadge } from "~/components/work-media-badge"
 import { useGridLayout } from "~/hooks/use-grid-layout"
-import { useTranslation } from "~/hooks/use-translation"
+import { useContentText } from "~/hooks/use-content-text"
 import { Link } from "~/lib/app/locale-router"
 import { cn } from "~/lib/utils"
 import type { HomeWorkFragment } from "~/routes/($lang)._main._index/components/home-work-section"
@@ -46,7 +46,7 @@ function UserWorkCard(props: {
   /** 全体を切らずに見せる（横長の枠に縦長の絵を置くとき）。余白はぼかした同じ絵で埋める */
   isContained?: boolean
 }) {
-  const t = useTranslation()
+  const t = useContentText()
   const work = props.work
   const hasVideo = Boolean(work.url || work.streamUid)
   const imageAspectRatio =
@@ -111,7 +111,7 @@ function UserWorkCard(props: {
         />
         <div className="absolute inset-x-0 bottom-0 bg-gradient-to-t from-black/75 via-black/30 to-transparent px-3 pt-10 pr-12 pb-2.5 text-white transition-opacity duration-300 group-focus-within:opacity-100 group-hover:opacity-100 md:opacity-0">
           <p className="truncate font-bold text-sm drop-shadow">
-            {t(work.title, work.enTitle || work.title)}
+            {t.workTitle(work.title, work.enTitle)}
           </p>
           <p
             data-list-like-count

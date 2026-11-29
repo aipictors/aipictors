@@ -48,7 +48,7 @@ import { Switch } from "~/components/ui/switch"
 import { config, META } from "~/config"
 import { AuthContext } from "~/contexts/auth-context"
 import { usePersistentState } from "~/hooks/use-persistent-state"
-import { createContentText, useTranslation } from "~/hooks/use-translation"
+import { createContentText, useContentText } from "~/hooks/use-content-text"
 import { Link } from "~/lib/app/locale-router"
 import { DEFAULT_LOCALE, toLocaleFromPathPrefix } from "~/lib/i18n/locales"
 import type { IntrospectionEnum } from "~/lib/introspection-enum"
@@ -71,6 +71,9 @@ import { createMeta } from "~/utils/create-meta"
 import { toJstDisplayDate } from "~/utils/to-jst-display-date"
 import { toSafeUserEventDescriptionHtml } from "~/utils/user-event-description-html"
 import { toIconImageUrl } from "~/utils/with-icon-url-fallback"
+import { msg } from "@lingui/core/macro"
+import { getLinguiI18nForLang } from "~/lib/i18n/lingui"
+import { toLocalePathPrefix } from "~/utils/locale-path"
 
 const DEFAULT_WORK_ORDER_BY: IntrospectionEnum<"WorkOrderBy"> = "DATE_CREATED"
 
@@ -524,20 +527,14 @@ export const headers: HeadersFunction = () => ({
 
 export const meta: MetaFunction<typeof loader> = ({ data, params }) => {
   const locale = toLocaleFromPathPrefix(params.lang) ?? DEFAULT_LOCALE
-  const isJapanese = locale === DEFAULT_LOCALE
+  const i18n = getLinguiI18nForLang(params.lang)
   if (!data) {
-    return [
-      {
-        title: isJapanese
-          ? "イベントが見つかりませんでした"
-          : "Event not found",
-      },
-    ]
+    return [{ title: i18n._(msg`イベントが見つかりませんでした`) }]
   }
 
   const appEvent = data.appEvent as NormalizedEvent
   // 投稿者の文は、英語などでは日本語を含まないときだけ出す
-  const content = createContentText(!isJapanese)
+  const content = createContentText(locale !== DEFAULT_LOCALE)
   const enEventTitle = content.text(appEvent.title)
 
   const plainDescription = toPlainText(appEvent.description)
@@ -567,7 +564,9 @@ export const meta: MetaFunction<typeof loader> = ({ data, params }) => {
     params.lang,
   )
 
-  const imageAlt = isJapanese ? appEvent.title : enEventTitle || "AI art event"
+  const imageAlt =
+    content.text(appEvent.title) ||
+    i18n._(msg({ message: `AIイラストイベント`, context: "AI art event" }))
   return [
     ...meta,
     { property: "og:image:alt", content: imageAlt },
@@ -617,10 +616,11 @@ const createEventJsonLd = (props: {
   lang?: string
 }): Array<WithContext<Thing>> => {
   const event = props.event
-  const prefix = props.lang === "en" ? "/en" : ""
-  const isJapanese =
-    (toLocaleFromPathPrefix(props.lang) ?? DEFAULT_LOCALE) === DEFAULT_LOCALE
-  const content = createContentText(!isJapanese)
+  const locale = toLocaleFromPathPrefix(props.lang) ?? DEFAULT_LOCALE
+  const prefix = toLocalePathPrefix(locale)
+  const i18n = getLinguiI18nForLang(props.lang)
+  const content = createContentText(locale !== DEFAULT_LOCALE)
+  const eventTitle = content.text(event.title)
   const pageUrl = `${config.siteURL}${prefix}/events/${event.slug}`
   const works = (event.works as EventWork[]).filter(
     (work) => work.rating !== "R18" && work.rating !== "R18G",
@@ -682,9 +682,9 @@ const createEventJsonLd = (props: {
           {
             "@context": "https://schema.org" as const,
             "@type": "ItemList" as const,
-            name: isJapanese
-              ? `${event.title} の参加作品`
-              : `Entries for ${content.text(event.title) || "the event"}`,
+            name: eventTitle
+              ? i18n._(msg`${eventTitle} の参加作品`)
+              : i18n._(msg`イベントの参加作品`),
             numberOfItems: event.worksCount,
             itemListElement: works.slice(0, 20).map((work, index) => ({
               "@type": "ListItem" as const,
@@ -728,7 +728,7 @@ const createEventJsonLd = (props: {
 }
 
 export default function EventDetailPage() {
-  const t = useTranslation()
+  const t = useContentText()
   const { t: tl, i18n } = useLingui()
   const params = useParams()
   const authContext = useContext(AuthContext)

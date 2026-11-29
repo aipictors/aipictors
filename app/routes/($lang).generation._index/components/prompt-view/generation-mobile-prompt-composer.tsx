@@ -40,7 +40,7 @@ export function GenerationMobilePromptComposer() {
    */
   const isPromptCardVisible = useIsMobilePromptCardVisible()
 
-  const isJapanese = context.config.languageUsedForPrompt === "jp"
+  const isJapanesePrompt = context.config.languageUsedForPrompt === "jp"
 
   const isNegative = tab === "negative"
 
@@ -158,18 +158,18 @@ export function GenerationMobilePromptComposer() {
                     placeholder={
                       isNegative
                         ? t`例: EasyNegative`
-                        : isJapanese
+                        : isJapanesePrompt
                           ? t`例: 桜の下で笑う女の子、やわらかい光`
                           : t`例: 1girl, smile, cherry blossoms, masterpiece`
                     }
                     value={value}
                     onValueChange={onChange}
-                    allowsKanaQuery={isNegative || !isJapanese}
+                    allowsKanaQuery={isNegative || !isJapanesePrompt}
                     maxLength={20000}
                   />
                 </div>
                 <div className="flex items-center justify-between gap-2">
-                  {isNegative || !isJapanese ? (
+                  {isNegative || !isJapanesePrompt ? (
                     <PromptKeywordsDialogButton type={tab}>
                       <Button
                         variant={"secondary"}

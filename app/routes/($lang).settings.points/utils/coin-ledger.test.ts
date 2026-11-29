@@ -8,8 +8,9 @@ import {
   type LedgerItem,
   matchesLedgerFilter,
 } from "~/routes/($lang).settings.points/utils/coin-ledger"
+import { getLinguiI18n } from "~/lib/i18n/lingui"
 
-const t = (ja: string) => ja
+const t = getLinguiI18n("ja")
 
 // 2026-11-02 12:00 JST
 const NOW = Date.UTC(2026, 10, 2, 3, 0, 0) / 1000

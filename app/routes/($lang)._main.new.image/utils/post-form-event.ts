@@ -1,3 +1,5 @@
+import type { I18n } from "@lingui/core"
+import { msg } from "@lingui/core/macro"
 import {
   jstDateTimeToWallClockUnixSeconds,
   toJstWallClockUnixSeconds,
@@ -54,9 +56,9 @@ export const getPostEventPeriodError = (props: {
   events: EventOption[]
   reservationDate: string | null
   reservationTime: string | null
-  t: (jaText: string, enText?: string) => string
+  i18n: I18n
 }): string | null => {
-  const { events, reservationDate, reservationTime, t } = props
+  const { events, reservationDate, reservationTime, i18n } = props
 
   const selectedEventTags = new Set(
     props.tags.map((tag) => tag.text.trim()).filter(Boolean),
@@ -87,20 +89,18 @@ export const getPostEventPeriodError = (props: {
   }
 
   if (reservationDate !== null && reservationTime !== null) {
-    return t(
-      "予約公開日時がイベント開催期間外です。\n開催期間内の日付を指定してください。",
-      "Scheduled publish time is outside the event period. Please choose a date within the event period.",
+    return i18n._(
+      msg`予約公開日時がイベント開催期間外です。\n開催期間内の日付を指定してください。`,
     )
   }
 
   if (publishAtUnixSeconds < outOfPeriodEvent.startAt) {
-    return t(
-      "このイベントはまだ開始されていません。\nイベント開始後に投稿してください。",
-      "This event has not started yet. Please post after the event starts.",
+    return i18n._(
+      msg`このイベントはまだ開始されていません。\nイベント開始後に投稿してください。`,
     )
   }
 
-  return t("このイベントは終了しています。", "This event has ended.")
+  return i18n._(msg`このイベントは終了しています。`)
 }
 
 /**

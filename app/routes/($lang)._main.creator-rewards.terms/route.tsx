@@ -8,7 +8,7 @@ import termsMarkdownEnText from "~/assets/creator-rewards-terms-en.md?raw"
 import { AppMarkdown } from "~/components/app/app-markdown"
 import { LegalPageNav, LegalPageSummary } from "~/components/legal-page-nav"
 import { config, META } from "~/config"
-import { useTranslation } from "~/hooks/use-translation"
+import { useContentText } from "~/hooks/use-content-text"
 import { createMeta } from "~/utils/create-meta"
 
 export const meta: MetaFunction = (props) => {
@@ -24,11 +24,13 @@ export const headers: HeadersFunction = () => ({
 })
 
 export default function CreatorRewardsTermsPage() {
-  const t = useTranslation()
+  const t = useContentText()
   return (
     <div className="mx-auto max-w-4xl space-y-8 px-4 py-8">
       <LegalPageSummary path="/creator-rewards/terms" />
-      <AppMarkdown>{t(termsMarkdownText, termsMarkdownEnText)}</AppMarkdown>
+      <AppMarkdown>
+        {t.pick(termsMarkdownText, termsMarkdownEnText)}
+      </AppMarkdown>
       <LegalPageNav currentPath="/creator-rewards/terms" />
     </div>
   )

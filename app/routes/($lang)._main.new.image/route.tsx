@@ -34,7 +34,6 @@ import { Button } from "~/components/ui/button"
 import { useUserModelPickup } from "~/components/user-models/user-model-pickup-banner"
 import { META } from "~/config"
 import { AuthContext } from "~/contexts/auth-context"
-import { useTranslation } from "~/hooks/use-translation"
 import { loaderClient } from "~/lib/loader-client"
 import { CreatingWorkDialog } from "~/routes/($lang)._main.new.image/components/creating-work-dialog"
 import { PostFormHeader } from "~/routes/($lang)._main.new.image/components/post-form-header"
@@ -82,8 +81,7 @@ import { getJstDate } from "~/utils/jst-date"
 export default function NewImage() {
   const data = useLoaderData<typeof loader>()
 
-  const t = useTranslation()
-  const { t: tl } = useLingui()
+  const { t: tl, i18n } = useLingui()
 
   const authContext = useContext(AuthContext)
 
@@ -225,7 +223,7 @@ export default function NewImage() {
     dispatchInput,
     requestedMediaType,
     hasGenerationParam: generationNanoids.length > 0,
-    t,
+    i18n,
   })
 
   const onChangeImageInformation = (imageInformation: PNGInfo) => {
@@ -240,7 +238,7 @@ export default function NewImage() {
     viewerData,
     dispatch,
     dispatchInput,
-    t,
+    i18n,
   })
 
   const isPostingRef = useRef(false)
@@ -302,7 +300,7 @@ export default function NewImage() {
     userId: authContext.userId,
     isNotLoggedIn: authContext.isNotLoggedIn,
     isPostingRef,
-    t,
+    i18n,
     pickup,
     generationUsesPickup:
       pickup !== undefined &&
@@ -434,7 +432,7 @@ export default function NewImage() {
     await clearPersistedPostDrafts()
 
     toast(tl`入力内容と一時保存データをリセットしました`)
-  }, [requestedMediaType, state.progress, t])
+  }, [requestedMediaType, state.progress, i18n])
 
   // ユーザーが実際に作品投稿に関する入力をしているかチェックする関数
   const hasUserInput = useCallback(() => {
@@ -478,7 +476,7 @@ export default function NewImage() {
           return confirmationMessage
         }
       },
-      [hasUserInput, t],
+      [hasUserInput, i18n],
     ),
   )
 
@@ -514,7 +512,7 @@ export default function NewImage() {
       window.removeEventListener("popstate", handleRouteChange)
       window.removeEventListener("beforeunload", handleBeforeUnload)
     }
-  }, [hasUserInput, t])
+  }, [hasUserInput, i18n])
 
   return (
     <div className="m-auto w-full max-w-[1200px] space-y-4 pb-4">

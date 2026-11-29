@@ -1,9 +1,11 @@
 import { describe, expect, test } from "bun:test"
-import { createContentText } from "~/hooks/use-translation"
+import { createContentText } from "~/hooks/use-content-text"
 
 describe("英語の画面", () => {
   test("タイトルは英語の訳を出す", () => {
-    expect(createContentText(true).workTitle("桜", "Cherry blossoms")).toBe("Cherry blossoms")
+    expect(createContentText(true).workTitle("桜", "Cherry blossoms")).toBe(
+      "Cherry blossoms",
+    )
   })
   test("訳がない・訳に日本語が残るときは Untitled", () => {
     const t = createContentText(true)

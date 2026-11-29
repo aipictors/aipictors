@@ -10,7 +10,7 @@ import { AppMarkdown } from "~/components/app/app-markdown"
 import { LegalPageNav, LegalPageSummary } from "~/components/legal-page-nav"
 import { Card, CardContent, CardHeader } from "~/components/ui/card"
 import { config, META } from "~/config"
-import { useTranslation } from "~/hooks/use-translation"
+import { useContentText } from "~/hooks/use-content-text"
 import { createMeta } from "~/utils/create-meta"
 
 export const meta: MetaFunction<typeof loader> = ({ data }) => {
@@ -38,7 +38,7 @@ export const loader = async ({ context }: LoaderFunctionArgs) => {
 }
 
 export default function R18TermsPage() {
-  const t = useTranslation()
+  const t = useContentText()
   const { t: tl } = useLingui()
 
   return (
@@ -54,7 +54,7 @@ export default function R18TermsPage() {
           </p>
         </CardHeader>
         <CardContent className="p-8">
-          <AppMarkdown>{t(text, enText)}</AppMarkdown>
+          <AppMarkdown>{t.pick(text, enText)}</AppMarkdown>
         </CardContent>
       </Card>
       <LegalPageNav currentPath="/terms/r18" />

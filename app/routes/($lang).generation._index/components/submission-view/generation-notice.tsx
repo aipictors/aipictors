@@ -11,7 +11,7 @@ import {
   AlertDialogHeader,
   AlertDialogTitle,
 } from "~/components/ui/alert-dialog"
-import { useTranslation } from "~/hooks/use-translation"
+import { useLocale } from "~/hooks/use-locale"
 import { Link } from "~/lib/app/locale-router"
 import {
   formatMaintenanceEndsAt,
@@ -128,14 +128,12 @@ export function useGenerationMaintenance() {
  * 画像生成のメンテナンス中に生成画面の上に出す帯
  */
 export function GenerationMaintenanceBanner() {
-  const t = useTranslation()
+  const locale = useLocale()
   const { t: tl } = useLingui()
   const maintenance = useGenerationMaintenance()
   if (!maintenance.enabled) return null
 
-  const endsAt =
-    formatMaintenanceEndsAt(maintenance.endsAt, t.isEnglish ? "en" : "ja") ??
-    tl`未定`
+  const endsAt = formatMaintenanceEndsAt(maintenance.endsAt, locale) ?? tl`未定`
 
   return (
     <div className="container max-w-none px-4 pt-2">

@@ -1,3 +1,5 @@
+import type { I18n } from "@lingui/core"
+import { msg } from "@lingui/core/macro"
 import {
   useEffect,
   type Dispatch,
@@ -7,7 +9,6 @@ import {
 import { toast } from "sonner"
 import type { useLocation } from "@remix-run/react"
 import type { AuthContext } from "~/contexts/auth-context"
-import type { TranslationFn } from "~/hooks/use-translation"
 import type { useNavigate } from "~/lib/app/locale-router"
 import { getViewerRequestHeaders } from "~/lib/viewer-request-headers"
 import type { PremiumConfirmResponse } from "~/routes/($lang)._main.posts.$post._index/components/work-comment-list-utils"
@@ -29,7 +30,7 @@ export function usePremiumCheckoutConfirmation(args: {
   setIsPremiumPurchaseDialogOpen: Dispatch<SetStateAction<boolean>>
   setIsPremiumPurchaseResultDialogOpen: Dispatch<SetStateAction<boolean>>
   setPremiumPurchaseError: Dispatch<SetStateAction<string | null>>
-  t: TranslationFn
+  i18n: I18n
 }) {
   const {
     appContext,
@@ -45,7 +46,7 @@ export function usePremiumCheckoutConfirmation(args: {
     setIsPremiumPurchaseDialogOpen,
     setIsPremiumPurchaseResultDialogOpen,
     setPremiumPurchaseError,
-    t,
+    i18n,
   } = args
 
   useEffect(() => {
@@ -54,12 +55,7 @@ export function usePremiumCheckoutConfirmation(args: {
         return
       }
       handledPremiumCheckoutSessionRef.current = "premium-cancel"
-      toast.message(
-        t(
-          "プレミアムコインの購入をキャンセルしました",
-          "Premium coin purchase was canceled",
-        ),
-      )
+      toast.message(i18n._(msg`プレミアムコインの購入をキャンセルしました`))
       clearPremiumCheckoutSearchParams()
       return
     }
@@ -81,9 +77,8 @@ export function usePremiumCheckoutConfirmation(args: {
     if (!appContext.isLoggedIn) {
       setIsConfirmingPremiumPurchase(false)
       setPremiumPurchaseError(
-        t(
-          "ログイン状態の確認中に購入完了処理を開始できませんでした。再読み込み後にもう一度ご確認ください。",
-          "Could not start purchase confirmation because login state was not ready. Please reload and check again.",
+        i18n._(
+          msg`ログイン状態の確認中に購入完了処理を開始できませんでした。再読み込み後にもう一度ご確認ください。`,
         ),
       )
       return
@@ -92,10 +87,7 @@ export function usePremiumCheckoutConfirmation(args: {
     if (checkoutSessionId && !checkoutSessionId.startsWith("cs_")) {
       handledPremiumCheckoutSessionRef.current = checkoutSessionId
       setPremiumPurchaseError(
-        t(
-          "購入情報が不正です。もう一度購入画面からお試しください。",
-          "Invalid checkout session. Please retry from the purchase dialog.",
-        ),
+        i18n._(msg`購入情報が不正です。もう一度購入画面からお試しください。`),
       )
       clearPremiumCheckoutSearchParams()
       return
@@ -106,10 +98,7 @@ export function usePremiumCheckoutConfirmation(args: {
       setConfirmedPremiumCoins(null)
       setIsConfirmingPremiumPurchase(false)
       setPremiumPurchaseError(
-        t(
-          "購入情報の確認に必要なセッションIDが見つかりませんでした",
-          "Missing checkout session ID for premium coin confirmation",
-        ),
+        i18n._(msg`購入情報の確認に必要なセッションIDが見つかりませんでした`),
       )
       return
     }
@@ -148,22 +137,17 @@ export function usePremiumCheckoutConfirmation(args: {
           throw new Error(
             json.error ??
               (json.data?.paymentStatus === "paid"
-                ? t(
-                    "購入内容の反映に失敗しました。再読み込み後も反映されない場合はお問い合わせください。",
-                    "Failed to reflect the purchase. If it still does not appear after reloading, please contact support.",
+                ? i18n._(
+                    msg`購入内容の反映に失敗しました。再読み込み後も反映されない場合はお問い合わせください。`,
                   )
-                : t(
-                    "購入完了を確認できませんでした",
-                    "Could not confirm the completed purchase",
-                  )),
+                : i18n._(msg`購入完了を確認できませんでした`)),
           )
         }
 
         if (!json.data?.reflected && paymentStatus === "rate_limited") {
           setPremiumPurchaseError(
-            t(
-              "決済は完了しています。現在反映処理が混み合っているため、しばらくしてから残高をご確認ください。",
-              "Your payment is complete. Reflection is temporarily delayed due to high load. Please check your balance again shortly.",
+            i18n._(
+              msg`決済は完了しています。現在反映処理が混み合っているため、しばらくしてから残高をご確認ください。`,
             ),
           )
           clearPremiumCheckoutSearchParams()
@@ -173,9 +157,8 @@ export function usePremiumCheckoutConfirmation(args: {
         // コンビニ払いなど後から支払う方法では、決済画面から戻った時点ではまだ払われていない
         if (!json.data?.reflected && paymentStatus === "unpaid") {
           setPremiumPurchaseError(
-            t(
-              "コンビニでのお支払いを待っています。お支払い番号は決済画面とメールでお知らせしています。お支払いが確認されると、コインが付きます。",
-              "Waiting for your convenience store payment. Use the payment number shown at checkout and sent by email. Coins are added once payment is confirmed.",
+            i18n._(
+              msg`コンビニでのお支払いを待っています。お支払い番号は決済画面とメールでお知らせしています。お支払いが確認されると、コインが付きます。`,
             ),
           )
           clearPremiumCheckoutSearchParams()
@@ -184,10 +167,7 @@ export function usePremiumCheckoutConfirmation(args: {
 
         if (!json.data?.reflected && paymentStatus === "pending") {
           setPremiumPurchaseError(
-            t(
-              "決済確認中です。しばらくしてから残高をご確認ください。",
-              "Payment confirmation is in progress. Please check your balance again shortly.",
-            ),
+            i18n._(msg`決済確認中です。しばらくしてから残高をご確認ください。`),
           )
           clearPremiumCheckoutSearchParams()
           return
@@ -201,7 +181,7 @@ export function usePremiumCheckoutConfirmation(args: {
         const message =
           error instanceof Error
             ? error.message
-            : t("エラーが発生しました", "An error occurred")
+            : i18n._(msg`エラーが発生しました`)
         setPremiumPurchaseError(message)
         toast.error(message)
       } finally {
@@ -217,6 +197,6 @@ export function usePremiumCheckoutConfirmation(args: {
     checkoutState,
     location.pathname,
     navigate,
-    t,
+    i18n,
   ])
 }

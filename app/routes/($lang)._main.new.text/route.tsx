@@ -13,7 +13,6 @@ import { safeParse } from "valibot"
 import { Button } from "~/components/ui/button"
 import { META } from "~/config"
 import { AuthContext } from "~/contexts/auth-context"
-import { useTranslation } from "~/hooks/use-translation"
 import { loaderClient } from "~/lib/loader-client"
 import { CreatingWorkDialog } from "~/routes/($lang)._main.new.image/components/creating-work-dialog"
 import { PostFormHeader } from "~/routes/($lang)._main.new.image/components/post-form-header"
@@ -43,8 +42,7 @@ import { getJstDate } from "~/utils/jst-date"
 export default function NewText() {
   const data = useLoaderData<typeof loader>()
 
-  const t = useTranslation()
-  const { t: tl } = useLingui()
+  const { t: tl, i18n } = useLingui()
 
   const authContext = useContext(AuthContext)
 
@@ -186,7 +184,7 @@ export default function NewText() {
     formResult,
     token: viewerData?.viewer?.token,
     userId: authContext.userId,
-    t,
+    i18n,
   })
 
   const createdAt = new Date(
@@ -243,7 +241,7 @@ export default function NewText() {
           return confirmationMessage
         }
       },
-      [isDirty, state.progress, t],
+      [isDirty, state.progress, i18n],
     ),
   )
 

@@ -12,7 +12,7 @@ import { Button } from "~/components/ui/button"
 import { Separator } from "~/components/ui/separator"
 import { UserAvatarWithFrame } from "~/components/user/user-avatar-with-frame"
 import { AuthContext } from "~/contexts/auth-context"
-import { useTranslation } from "~/hooks/use-translation"
+import { useContentText } from "~/hooks/use-content-text"
 import { PostAccessTypeBanner } from "~/routes/($lang)._main.posts.$post._index/components/post-acess-type-banner"
 import { WorkActionContainer } from "~/routes/($lang)._main.posts.$post._index/components/work-action-container"
 import { WorkAlbumCard } from "~/routes/($lang)._main.posts.$post._index/components/work-album-card"
@@ -55,7 +55,7 @@ export function DraftWorkArticle(props: Props) {
     setTagNames(props.work.tagNames)
   }, [props.work.tagNames])
 
-  const t = useTranslation()
+  const t = useContentText()
   const { t: tl } = useLingui()
 
   const [markdownContent, setMarkdownContent] = useState<string>("")
@@ -97,9 +97,9 @@ export function DraftWorkArticle(props: Props) {
     })
   }
 
-  const displayDescription = t(
-    props.work.description ?? "",
-    props.work.enDescription ?? props.work.description ?? "",
+  const displayDescription = t.text(
+    props.work.description,
+    props.work.enDescription,
   )
 
   // 作品ページと同じく、作者が選べばキャプションを本文の前（前書き）に出す（予約投稿の確認もこの画面）
@@ -197,12 +197,7 @@ export function DraftWorkArticle(props: Props) {
           workType={props.work.type}
         />
         <h1 className="font-bold text-lg">
-          {t(
-            props.work.title,
-            props.work.enTitle.length > 0
-              ? props.work.enTitle
-              : props.work.title,
-          )}
+          {t.workTitle(props.work.title, props.work.enTitle)}
         </h1>
         <div className="flex flex-col space-y-4">
           {/* いいねしたユーザ一覧 */}

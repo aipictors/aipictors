@@ -18,10 +18,10 @@ const toNumber = (value: number) => value.toLocaleString("en-US")
  */
 export function HelpQuickFacts() {
   const { t: tl, i18n } = useLingui()
-  const isJapanese = i18n.locale === DEFAULT_LOCALE
+  const isDefaultLocale = i18n.locale === DEFAULT_LOCALE
   const specs = PLAN_KEYS.map((plan) => getPlanSpec(plan))
   // 英語の文だけにあるドルの目安（日本語の文では空）
-  const toUsd = (yen: number) => (isJapanese ? "" : toApproxUsdText(yen))
+  const toUsd = (yen: number) => (isDefaultLocale ? "" : toApproxUsdText(yen))
 
   const retentionText = (plan: PlanKey) => {
     const days = RETENTION_DAYS[plan]
@@ -200,7 +200,7 @@ export function HelpQuickFacts() {
                   scope="col"
                   className="p-2 text-center font-semibold"
                 >
-                  {isJapanese ? spec.name : spec.enName}
+                  {isDefaultLocale ? spec.name : spec.enName}
                 </th>
               ))}
             </tr>

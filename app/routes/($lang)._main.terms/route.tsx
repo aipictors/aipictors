@@ -18,7 +18,7 @@ import {
   CardTitle,
 } from "~/components/ui/card"
 import { config, META } from "~/config"
-import { useTranslation } from "~/hooks/use-translation"
+import { useContentText } from "~/hooks/use-content-text"
 import { Link } from "~/lib/app/locale-router"
 import { createMeta } from "~/utils/create-meta"
 
@@ -41,7 +41,7 @@ export const headers: HeadersFunction = () => ({
 })
 
 export default function Terms() {
-  const t = useTranslation()
+  const t = useContentText()
   const { t: tl } = useLingui()
 
   return (
@@ -100,7 +100,7 @@ export default function Terms() {
         <CardContent className="p-8">
           <div className="prose prose-slate dark:prose-invert max-w-none">
             <AppMarkdown className="leading-relaxed" isDemotedHeading>
-              {t(text, enText)}
+              {t.pick(text, enText)}
             </AppMarkdown>
           </div>
         </CardContent>

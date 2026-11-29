@@ -13,7 +13,7 @@ import { Separator } from "~/components/ui/separator"
 import { UserAvatarWithFrame } from "~/components/user/user-avatar-with-frame"
 import { WorkPromotionBanner } from "~/components/work/work-promotion"
 import { AuthContext } from "~/contexts/auth-context"
-import { useTranslation } from "~/hooks/use-translation"
+import { useContentText } from "~/hooks/use-content-text"
 import { Link } from "~/lib/app/locale-router"
 import { AiEvaluationDisplay } from "~/routes/($lang)._main.posts.$post._index/components/ai-evaluation-display"
 import { WorkMarkdownView } from "~/routes/($lang)._main.posts.$post._index/components/lazy-work-markdown-view"
@@ -89,7 +89,7 @@ export function WorkArticle(props: Props) {
     setTagNames(props.work.tagNames)
   }, [props.work.tagNames])
 
-  const t = useTranslation()
+  const t = useContentText()
   const { t: tl } = useLingui()
 
   const [targetLanguage, setTargetLanguage] = useState<string | null>(null)
@@ -137,14 +137,11 @@ export function WorkArticle(props: Props) {
     setTranslatedDescription("")
   }, [props.work.id])
 
-  const displayTitle = t(
-    props.work.title,
-    props.work.enTitle.length > 0 ? props.work.enTitle : props.work.title,
-  )
+  const displayTitle = t.workTitle(props.work.title, props.work.enTitle)
 
-  const displayDescription = t(
-    props.work.description ?? "",
-    props.work.enDescription ?? props.work.description ?? "",
+  const displayDescription = t.text(
+    props.work.description,
+    props.work.enDescription,
   )
 
   const combinedText = `${displayTitle}\n${displayDescription}`.trim()
@@ -277,7 +274,7 @@ export function WorkArticle(props: Props) {
         <WorkVideoView
           videoUrl={props.work.url ?? ""}
           posterUrl={props.work.smallThumbnailImageURL}
-          title={t(props.work.title, props.work.enTitle || undefined)}
+          title={t.workTitle(props.work.title, props.work.enTitle)}
           caption={captionForViewer}
         />
       )}
@@ -286,7 +283,7 @@ export function WorkArticle(props: Props) {
         <WorkMarkdownView
           thumbnailUrl={props.work.imageURL}
           md={markdownContent}
-          title={t(props.work.title, props.work.enTitle || undefined)}
+          title={t.workTitle(props.work.title, props.work.enTitle)}
           workId={props.work.id}
           workType="COLUMN"
           authorName={props.work.user?.name}
@@ -297,7 +294,7 @@ export function WorkArticle(props: Props) {
         <WorkMarkdownView
           thumbnailUrl={props.work.imageURL}
           md={markdownContent}
-          title={t(props.work.title, props.work.enTitle || undefined)}
+          title={t.workTitle(props.work.title, props.work.enTitle)}
           workId={props.work.id}
           workType="NOVEL"
           authorName={props.work.user?.name}
@@ -328,7 +325,7 @@ export function WorkArticle(props: Props) {
         <WorkActionContainer
           accessType={props.work.accessType}
           workLikesCount={props.work.likesCount}
-          title={t(props.work.title, props.work.enTitle || undefined)}
+          title={t.workTitle(props.work.title, props.work.enTitle)}
           description={
             (props.work.description?.length ?? 0) > 100
               ? `${props.work.description?.slice(0, 100)}...`

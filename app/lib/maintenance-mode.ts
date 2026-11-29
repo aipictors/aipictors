@@ -1,3 +1,8 @@
+import {
+  DEFAULT_LOCALE,
+  getLocaleConfig,
+  type SupportedLocale,
+} from "~/lib/i18n/locales"
 /**
  * KV（PAGE_CACHE）のフラグで切り替えるメンテナンス表示（docs/maintenance-mode.md）
  *
@@ -171,14 +176,14 @@ export const hasMaintenanceBypass = (
  */
 export const formatMaintenanceEndsAt = (
   endsAt: string | null,
-  locale: "ja" | "en" = "ja",
+  locale: SupportedLocale = DEFAULT_LOCALE,
 ): string | null => {
   if (endsAt === null) return null
   const date = new Date(endsAt)
   if (Number.isNaN(date.getTime())) return null
-  return new Intl.DateTimeFormat(locale === "ja" ? "ja-JP" : "en-US", {
+  return new Intl.DateTimeFormat(getLocaleConfig(locale).intlLocale, {
     timeZone: "Asia/Tokyo",
-    month: locale === "ja" ? "numeric" : "short",
+    month: locale === DEFAULT_LOCALE ? "numeric" : "short",
     day: "numeric",
     weekday: "short",
     hour: "2-digit",

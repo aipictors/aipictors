@@ -8,7 +8,6 @@ import { useBoolean } from "usehooks-ts"
 import { useSupportUserOnlyErrorText } from "~/components/support-super-chat"
 import { AuthContext } from "~/contexts/auth-context"
 import { usePinnedStickers } from "~/hooks/use-pinned-stickers"
-import { useTranslation } from "~/hooks/use-translation"
 import { useNavigate } from "~/lib/app/locale-router"
 import type { CommentModerationSummaryState } from "~/routes/($lang)._main.posts.$post._index/components/comment-moderation-types"
 import {
@@ -60,8 +59,7 @@ export function useWorkCommentList(props: WorkCommentListProps) {
   const checkoutState = searchParams.get("checkout")
   const checkoutSessionId = searchParams.get("session_id")
 
-  const t = useTranslation()
-  const { t: tl } = useLingui()
+  const { t: tl, i18n } = useLingui()
   const supportUserOnlyErrorText = useSupportUserOnlyErrorText()
 
   const appContext = useContext(AuthContext)
@@ -271,7 +269,7 @@ export function useWorkCommentList(props: WorkCommentListProps) {
     setIsPremiumPurchaseDialogOpen,
     setIsPremiumPurchaseResultDialogOpen,
     setPremiumPurchaseError,
-    t,
+    i18n,
   })
 
   const sendComment = async (

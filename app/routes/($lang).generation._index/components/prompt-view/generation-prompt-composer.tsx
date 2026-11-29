@@ -75,7 +75,7 @@ export function GenerationPromptComposer({
 
   const expandedTextareaRef = useRef<HTMLTextAreaElement>(null)
 
-  const isJapanese = context.config.languageUsedForPrompt === "jp"
+  const isJapanesePrompt = context.config.languageUsedForPrompt === "jp"
 
   const size = parseGenerationSize(context.config.sizeType)
   const selectedModel = context.imageModels.find(
@@ -118,7 +118,7 @@ export function GenerationPromptComposer({
 
   const i2iImage = context.config.i2iImageBase64
 
-  const placeholder = isJapanese
+  const placeholder = isJapanesePrompt
     ? t`作りたいイラストを日本語で書いてください（例: 桜の下で笑う女の子、やわらかい光）`
     : t`作りたいイラストの要素をキーワードで入力（例: 1girl, smile, cherry blossoms）`
 
@@ -133,7 +133,7 @@ export function GenerationPromptComposer({
       aria-label={t`プロンプト`}
       value={context.config.promptText}
       onValueChange={context.updatePrompt}
-      allowsKanaQuery={!isJapanese}
+      allowsKanaQuery={!isJapanesePrompt}
       onBlur={onBlur}
       onSubmitShortcut={requestGenerationSubmit}
       autoResize
@@ -245,23 +245,23 @@ export function GenerationPromptComposer({
         <Button
           variant={"ghost"}
           size={"sm"}
-          aria-pressed={isJapanese}
+          aria-pressed={isJapanesePrompt}
           title={t`日本語の文章からAIがプロンプトを作ります`}
           className={cn(
             "h-9 gap-1.5 rounded-full",
-            isJapanese
+            isJapanesePrompt
               ? "bg-fuchsia-500/10 text-fuchsia-600 hover:bg-fuchsia-500/15 dark:text-fuchsia-300"
               : "text-muted-foreground",
           )}
           onClick={() => {
-            context.changeLanguageUsedForPrompt(isJapanese ? null : "jp")
+            context.changeLanguageUsedForPrompt(isJapanesePrompt ? null : "jp")
           }}
         >
           <LanguagesIcon className="size-4" />
           {t({ message: `日本語で生成`, context: "Japanese" })}
         </Button>
 
-        {!isJapanese && (
+        {!isJapanesePrompt && (
           <PromptKeywordsDialogButton type="prompt">
             <Button
               variant={"ghost"}
@@ -339,7 +339,7 @@ export function GenerationPromptComposer({
               aria-label={t`プロンプト`}
               value={context.config.promptText}
               onValueChange={context.updatePrompt}
-              allowsKanaQuery={!isJapanese}
+              allowsKanaQuery={!isJapanesePrompt}
               onSubmitShortcut={() => {
                 setIsExpanded(false)
                 requestGenerationSubmit()

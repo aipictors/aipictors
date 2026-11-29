@@ -28,11 +28,16 @@ import {
   SelectValue,
 } from "~/components/ui/select"
 import { useHideCoinSupport } from "~/hooks/use-hide-coin-support"
-import { useTranslation } from "~/hooks/use-translation"
+import { useLocale } from "~/hooks/use-locale"
 import { Link } from "~/lib/app/locale-router"
 import { getServerEnvValue } from "~/lib/server/env.server"
 import { enrichSupportRankingItems } from "~/lib/server/support-ranking-enrichment.server"
 import { createMeta } from "~/utils/create-meta"
+import {
+  DEFAULT_LOCALE,
+  getLocaleConfig,
+  type SupportedLocale,
+} from "~/lib/i18n/locales"
 
 // ────────────────────────────────────────────────────────────────────
 // Types
@@ -64,16 +69,6 @@ type RankingData = {
 // Helpers
 // ────────────────────────────────────────────────────────────────────
 
-const MONTH_FMT = new Intl.DateTimeFormat("ja-JP", {
-  timeZone: "Asia/Tokyo",
-  year: "numeric",
-  month: "long",
-})
-const MONTH_FMT_EN = new Intl.DateTimeFormat("en-US", {
-  timeZone: "Asia/Tokyo",
-  year: "numeric",
-  month: "short",
-})
 const DATE_FMT = new Intl.DateTimeFormat("ja-JP", {
   timeZone: "Asia/Tokyo",
   month: "2-digit",
@@ -97,11 +92,14 @@ const normalizeWeekStartDate = (value: string | null | undefined) => {
   return isValidWeekStartDate(normalized) ? normalized : null
 }
 
-const formatMonth = (ym: string, isEnglish = false) =>
+/** 「2026年11月」（日本語）・「Nov 2026」（ほかの言語） */
+const formatMonth = (ym: string, locale: SupportedLocale) =>
   isValidYearMonth(ym)
-    ? (isEnglish ? MONTH_FMT_EN : MONTH_FMT).format(
-        new Date(`${ym}-01T00:00:00+09:00`),
-      )
+    ? new Intl.DateTimeFormat(getLocaleConfig(locale).intlLocale, {
+        timeZone: "Asia/Tokyo",
+        year: "numeric",
+        month: locale === DEFAULT_LOCALE ? "long" : "short",
+      }).format(new Date(`${ym}-01T00:00:00+09:00`))
     : ym
 
 const formatWeekRange = (weekStartDate: string) => {
@@ -333,7 +331,7 @@ export default function CoinRankingsPage() {
 }
 
 function CoinRankingsPageContent() {
-  const t = useTranslation()
+  const locale = useLocale()
   const { t: tl } = useLingui()
   const data = useLoaderData<typeof loader>()
   const [_searchParams, setSearchParams] = useSearchParams()
@@ -435,7 +433,7 @@ function CoinRankingsPageContent() {
             <SelectContent>
               {monthKeys.map((ym) => (
                 <SelectItem key={ym} value={ym}>
-                  {formatMonth(ym, t.isEnglish)}
+                  {formatMonth(ym, locale)}
                 </SelectItem>
               ))}
             </SelectContent>

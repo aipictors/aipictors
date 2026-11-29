@@ -33,7 +33,7 @@ export function usePrepaidPass() {
   const { t, i18n } = useLingui()
   const authContext = useContext(AuthContext)
   // サーバーのエラー文は日本語なので、ほかの言語では固定の文を出す
-  const isJapanese = i18n.locale === DEFAULT_LOCALE
+  const isDefaultLocale = i18n.locale === DEFAULT_LOCALE
 
   const [status, setStatus] = useState<PrepaidPassStatus | null>(cachedStatus)
 
@@ -73,7 +73,8 @@ export function usePrepaidPass() {
       } | null
       if (!response.ok || !json?.data?.url) {
         toast(
-          (isJapanese ? json?.error : null) ?? t`決済画面を開けませんでした。`,
+          (isDefaultLocale ? json?.error : null) ??
+            t`決済画面を開けませんでした。`,
         )
         return
       }
@@ -81,7 +82,7 @@ export function usePrepaidPass() {
       window.location.assign(json.data.url)
     } catch (error) {
       toast(
-        isJapanese && error instanceof Error
+        isDefaultLocale && error instanceof Error
           ? error.message
           : t`エラーが発生しました。`,
       )

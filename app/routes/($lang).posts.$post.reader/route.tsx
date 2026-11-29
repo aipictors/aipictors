@@ -9,7 +9,7 @@ import { useLoaderData, useNavigate } from "@remix-run/react"
 import { graphql } from "gql.tada"
 import { type ComponentType, useEffect, useState } from "react"
 import type { BookReader as BookReaderComponent } from "~/components/book-reader/book-reader"
-import { useTranslation } from "~/hooks/use-translation"
+import { useContentText } from "~/hooks/use-content-text"
 import { loaderClient } from "~/lib/loader-client"
 import { fetchMarkdownText } from "~/utils/fetch-markdown-text"
 import { keepMarkdownIndent } from "~/utils/keep-markdown-indent"
@@ -114,7 +114,7 @@ const toReaderHtml = async (md: string) => {
 
 export default function PostReader() {
   const data = useLoaderData<typeof loader>()
-  const t = useTranslation()
+  const t = useContentText()
   const { t: tl } = useLingui()
   const navigate = useNavigate()
   const work = data.work
@@ -150,11 +150,8 @@ export default function PostReader() {
     }
   }, [data.md, work.mdUrl])
 
-  const title = t(work.title, work.enTitle || undefined)
-  const description = t(
-    work.description ?? "",
-    work.enDescription ?? work.description ?? "",
-  )
+  const title = t.workTitle(work.title, work.enTitle)
+  const description = t.text(work.description, work.enDescription)
   const foreword =
     work.isCaptionBeforeBody === true && description.trim() !== ""
       ? description

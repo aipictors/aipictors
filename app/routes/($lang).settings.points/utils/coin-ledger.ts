@@ -1,3 +1,6 @@
+import { msg } from "@lingui/core/macro"
+import type { I18n } from "@lingui/core"
+import { getLocaleConfig, toSupportedLocale } from "~/lib/i18n/locales"
 /**
  * コイン履歴の表示用の変換（文言・日付・まとめ）
  */
@@ -34,8 +37,6 @@ type LedgerDay = {
   at: number
   groups: LedgerGroup[]
 }
-
-type Translate = (ja: string, en: string) => string
 
 const JST_OFFSET_SECONDS = 9 * 60 * 60
 const SECONDS_PER_DAY = 24 * 60 * 60
@@ -74,24 +75,24 @@ export const formatJstTime = (unixSeconds: number) => {
 export const formatLedgerDay = (
   unixSeconds: number,
   nowSeconds: number,
-  t: Translate,
+  i18n: I18n,
 ) => {
   const dateKey = getJstDateKey(unixSeconds)
 
   if (dateKey === getJstDateKey(nowSeconds)) {
-    return t("今日", "Today")
+    return i18n._(msg`今日`)
   }
 
   if (dateKey === getJstDateKey(nowSeconds - SECONDS_PER_DAY)) {
-    return t("昨日", "Yesterday")
+    return i18n._(msg`昨日`)
   }
 
   const parts = toJstParts(unixSeconds)
   const now = toJstParts(nowSeconds)
-  const weekday = t(
-    ["日", "月", "火", "水", "木", "金", "土"][parts.weekday],
-    ["Sun", "Mon", "Tue", "Wed", "Thu", "Fri", "Sat"][parts.weekday],
-  )
+  const weekday = new Intl.DateTimeFormat(
+    getLocaleConfig(toSupportedLocale(i18n.locale)).intlLocale,
+    { timeZone: "Asia/Tokyo", weekday: "short" },
+  ).format(new Date(unixSeconds * 1000))
   const date =
     parts.year === now.year
       ? `${parts.month}/${parts.day}`
@@ -106,7 +107,7 @@ export const formatLedgerDay = (
 export const formatExpiry = (
   expiresAt: number,
   nowSeconds: number,
-  t: Translate,
+  i18n: I18n,
 ) => {
   const isMidnight = isJstMidnight(expiresAt)
   const dateSeconds = isMidnight ? expiresAt - 1 : expiresAt
@@ -114,11 +115,11 @@ export const formatExpiry = (
   const time = isMidnight ? "24:00" : formatJstTime(expiresAt)
 
   if (dateKey === getJstDateKey(nowSeconds)) {
-    return `${t("今日", "Today")} ${time}`
+    return `${i18n._(msg`今日`)} ${time}`
   }
 
   if (dateKey === getJstDateKey(nowSeconds + SECONDS_PER_DAY)) {
-    return `${t("明日", "Tomorrow")} ${time}`
+    return `${i18n._(msg`明日`)} ${time}`
   }
 
   const parts = toJstParts(dateSeconds)
@@ -132,73 +133,67 @@ export const formatExpiry = (
 }
 
 /** 履歴の 1 行の見出し。内部の識別子をそのまま見せない */
-export const getLedgerLabel = (row: LedgerItem, t: Translate) => {
+export const getLedgerLabel = (row: LedgerItem, i18n: I18n) => {
   const reason = row.reason ?? ""
   const source = row.source ?? ""
 
   if (row.kind === "EXPIRE") {
-    return t("有効期限切れ", "Expired")
+    return i18n._(msg`有効期限切れ`)
   }
 
   if (reason === "ADMIN_BULK_ADJUST") {
-    return t("運営による調整", "Adjusted by the team")
+    return i18n._(msg`運営による調整`)
   }
 
   if (reason === "image-generation:cancel-refund") {
-    return t("生成キャンセルの返却", "Refund for canceled generation")
+    return i18n._(msg`生成キャンセルの返却`)
   }
 
   if (reason.startsWith("image-generation:")) {
     const type = reason.slice("image-generation:".length)
 
     if (type.startsWith("reserved:")) {
-      return t("画像生成（予約）", "Image generation (reserved)")
+      return i18n._(msg`画像生成（予約）`)
     }
     if (
       type === "image_to_image" ||
       type === "inpainting" ||
       type === "img2img"
     ) {
-      return t("画像修正", "Image modification")
+      return i18n._(msg`画像修正`)
     }
     if (type === "flux") {
-      return t("画像生成（FLUX）", "Image generation (FLUX)")
+      return i18n._(msg`画像生成（FLUX）`)
     }
     if (type === "gemini-2.5-flash-image") {
-      return t(
-        "画像生成（Gemini Nano Banana）",
-        "Image generation (Gemini Nano Banana)",
-      )
+      return i18n._(msg`画像生成（Gemini Nano Banana）`)
     }
     if (type === "gemini-3.1-flash-image-preview") {
-      return t(
-        "画像生成（Gemini Nano Banana 2）",
-        "Image generation (Gemini Nano Banana 2)",
-      )
+      return i18n._(msg`画像生成（Gemini Nano Banana 2）`)
     }
-    return t("画像生成", "Image generation")
+    return i18n._(msg`画像生成`)
   }
 
   if (reason === "work-comment-support") {
     // 受け取った側の行も同じ理由で入るので、増えた行は「推してもらった」
     return row.delta > 0
-      ? t("コメントで推してもらった", "Received support in a comment")
-      : t("コメントで推した", "Supported in a comment")
+      ? i18n._(msg`コメントで推してもらった`)
+      : i18n._(msg`コメントで推した`)
   }
 
   if (reason === "coin support" || source.startsWith("profile-support:")) {
     // 受け取った側の行も同じ理由で入るので、増えた行は「推してもらった」
     return row.delta > 0
-      ? t("推してもらった", "Received support")
-      : t("ユーザーを推した", "Supported a user")
+      ? i18n._(msg`推してもらった`)
+      : i18n._(msg`ユーザーを推した`)
   }
 
   if (reason === "coin support received") {
-    return t("推してもらった", "Received support")
+    return i18n._(msg`推してもらった`)
   }
 
   if (reason === "support rollback refund") {
-    return t("推しの取り消しで返却", "Refund for canceled support")
+    return i18n._(msg`推しの取り消しで返却`)
   }
 
   if (
@@ -206,7 +201,12 @@ export const getLedgerLabel = (row: LedgerItem, t: Translate) => {
     reason === "premium-coin-webhook-backfill" ||
     reason === "Stripe checkout completed"
   ) {
-    return t("プレミアムコインを購入", "Purchased premium coins")
+    return i18n._(
+      msg({
+        message: `プレミアムコインを購入`,
+        context: "Purchased premium coins",
+      }),
+    )
   }
 
   const dailyGrant = reason.match(
@@ -215,8 +215,8 @@ export const getLedgerLabel = (row: LedgerItem, t: Translate) => {
 
   if (dailyGrant) {
     return dailyGrant[1] === "FREE"
-      ? t("毎日のコイン", "Daily coins")
-      : t(`毎日のコイン（${dailyGrant[1]}）`, `Daily coins (${dailyGrant[1]})`)
+      ? i18n._(msg`毎日のコイン`)
+      : i18n._(msg`毎日のコイン（${dailyGrant[1]}）`)
   }
 
   // 実績の報酬やキャンペーンは、理由がそのまま読める日本語で入っている
@@ -225,10 +225,10 @@ export const getLedgerLabel = (row: LedgerItem, t: Translate) => {
   }
 
   if (row.kind === "CONSUME") {
-    return t("コインを使用", "Coins used")
+    return i18n._(msg`コインを使用`)
   }
 
-  return t("コインを受け取り", "Coins received")
+  return i18n._(msg`コインを受け取り`)
 }
 
 /**
@@ -253,7 +253,7 @@ export const matchesLedgerFilter = (row: LedgerItem, filter: LedgerFilter) => {
  */
 export const groupLedgerByDay = (
   rows: LedgerItem[],
-  t: Translate,
+  i18n: I18n,
 ): LedgerDay[] => {
   const days: LedgerDay[] = []
 
@@ -266,7 +266,7 @@ export const groupLedgerByDay = (
       days.push(day)
     }
 
-    const label = getLedgerLabel(row, t)
+    const label = getLedgerLabel(row, i18n)
     const href = getLedgerHref(row)
     const last = day.groups[day.groups.length - 1]
 

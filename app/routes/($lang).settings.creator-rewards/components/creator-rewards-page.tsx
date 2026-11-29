@@ -25,7 +25,6 @@ import { Card, CardContent, CardHeader, CardTitle } from "~/components/ui/card"
 import { Checkbox } from "~/components/ui/checkbox"
 import { AuthContext } from "~/contexts/auth-context"
 import { useLocale } from "~/hooks/use-locale"
-import { useTranslation } from "~/hooks/use-translation"
 import {
   CREATOR_REWARD_TERMS_VERSION,
   type CreatorRewardEarning,
@@ -34,15 +33,23 @@ import {
   formatCloseDays,
   formatYen,
 } from "~/lib/creator-rewards"
-import { DEFAULT_LOCALE } from "~/lib/i18n/locales"
+import {
+  DEFAULT_LOCALE,
+  getLocaleConfig,
+  type SupportedLocale,
+} from "~/lib/i18n/locales"
 import { cn } from "~/lib/utils"
 import { PremiumCoinSupportSetting } from "~/routes/($lang).settings/components/premium-coin-support-setting"
 
-const formatDate = (sec: number | null | undefined, isEnglish = false) =>
+const formatDate = (
+  sec: number | null | undefined,
+  locale: SupportedLocale = DEFAULT_LOCALE,
+) =>
   sec
-    ? new Date(sec * 1000).toLocaleDateString(isEnglish ? "en-US" : "ja-JP", {
-        timeZone: "Asia/Tokyo",
-      })
+    ? new Date(sec * 1000).toLocaleDateString(
+        getLocaleConfig(locale).intlLocale,
+        { timeZone: "Asia/Tokyo" },
+      )
     : "-"
 
 const authHeaders = async () => {
@@ -58,7 +65,6 @@ const authHeaders = async () => {
  * クリエイター報酬（推しの換金）: しくみ・3 ステップ（参加 → 口座の登録 → 自動で振込）・明細。専門用語を使わず、Stripe の名前は安全の説明だけに出す
  */
 export function CreatorRewardsPage() {
-  const t = useTranslation()
   const { t: tl } = useLingui()
   const locale = useLocale()
   const authContext = useContext(AuthContext)
@@ -209,7 +215,7 @@ export function CreatorRewardsPage() {
           <div className="text-center">
             <BanknoteIcon className="mx-auto size-8 text-emerald-600" />
             <p className="mt-1 font-bold text-emerald-700 text-lg tabular-nums dark:text-emerald-300">
-              {formatYen(yenPer1000, t.isEnglish)}
+              {formatYen(yenPer1000, locale)}
             </p>
             <p className="text-muted-foreground text-xs">
               {tl`あなたの口座へ`}
@@ -242,7 +248,7 @@ export function CreatorRewardsPage() {
             />
             <BalanceTile
               label={tl`次の振込に入る`}
-              hint={tl`${formatDate(summary.nextCloseAt, t.isEnglish)} に締め`}
+              hint={tl`${formatDate(summary.nextCloseAt, locale)} に締め`}
               value={summary.balances.availableYen}
               accent
             />
@@ -573,7 +579,7 @@ function BalanceTile(props: {
   hint?: string
   accent?: boolean
 }) {
-  const t = useTranslation()
+  const locale = useLocale()
   return (
     <div
       className={cn(
@@ -583,7 +589,7 @@ function BalanceTile(props: {
     >
       <div className="text-muted-foreground text-xs">{props.label}</div>
       <div className="font-bold text-lg tabular-nums">
-        {formatYen(props.value, t.isEnglish)}
+        {formatYen(props.value, locale)}
       </div>
       {props.hint && (
         <div className="text-[11px] text-muted-foreground">{props.hint}</div>
@@ -593,7 +599,7 @@ function BalanceTile(props: {
 }
 
 function PayoutList(props: { payouts: CreatorRewardPayout[] }) {
-  const t = useTranslation()
+  const locale = useLocale()
   const { t: tl } = useLingui()
   const label: Record<CreatorRewardPayout["status"], string> = {
     AWAITING_APPROVAL: tl({ message: `確認中`, context: "Under review" }),
@@ -619,24 +625,22 @@ function PayoutList(props: { payouts: CreatorRewardPayout[] }) {
             <div className="grid grid-cols-2 text-muted-foreground text-xs">
               <span>{tl({ message: `報酬`, context: "Rewards" })}</span>
               <span className="text-right">
-                {formatYen(p.grossYen, t.isEnglish)}
+                {formatYen(p.grossYen, locale)}
               </span>
               <span>{tl`所得税（源泉徴収）`}</span>
               <span className="text-right">
-                -{formatYen(p.withholdingYen, t.isEnglish)}
+                -{formatYen(p.withholdingYen, locale)}
               </span>
               <span>{tl`振込手数料`}</span>
-              <span className="text-right">
-                -{formatYen(p.feeYen, t.isEnglish)}
-              </span>
+              <span className="text-right">-{formatYen(p.feeYen, locale)}</span>
               <span className="font-bold text-foreground">{tl`振込額`}</span>
               <span className="text-right font-bold text-foreground">
-                {formatYen(p.netYen, t.isEnglish)}
+                {formatYen(p.netYen, locale)}
               </span>
             </div>
             {p.sentAt && (
               <div className="text-muted-foreground text-xs">
-                {tl`送金日`}: {formatDate(p.sentAt, t.isEnglish)}
+                {tl`送金日`}: {formatDate(p.sentAt, locale)}
               </div>
             )}
           </div>
@@ -647,7 +651,7 @@ function PayoutList(props: { payouts: CreatorRewardPayout[] }) {
 }
 
 function EarningList(props: { earnings: CreatorRewardEarning[] }) {
-  const t = useTranslation()
+  const locale = useLocale()
   const { t: tl } = useLingui()
   const label: Record<CreatorRewardEarning["status"], string> = {
     HOLDING: tl`確認期間中`,
@@ -682,16 +686,16 @@ function EarningList(props: { earnings: CreatorRewardEarning[] }) {
                     </span>
                   </div>
                   <div className="text-muted-foreground text-xs">
-                    {formatDate(e.createdAt, t.isEnglish)}
+                    {formatDate(e.createdAt, locale)}
                     {e.status === "HOLDING" &&
-                      tl` ・ ${formatDate(e.availableAt, t.isEnglish)} に確認期間が終わります`}
+                      tl` ・ ${formatDate(e.availableAt, locale)} に確認期間が終わります`}
                     {e.expectedCloseAt &&
-                      tl` ・ 振込予定 ${formatDate(e.expectedCloseAt, t.isEnglish)}（最短）`}
+                      tl` ・ 振込予定 ${formatDate(e.expectedCloseAt, locale)}（最短）`}
                   </div>
                 </div>
                 <Badge variant="outline">{label[e.status]}</Badge>
                 <span className="w-20 text-right font-medium">
-                  {formatYen(e.amountYen, t.isEnglish)}
+                  {formatYen(e.amountYen, locale)}
                 </span>
               </div>
             ))}

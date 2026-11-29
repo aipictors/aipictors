@@ -1,6 +1,6 @@
 import { useLingui } from "@lingui/react/macro"
 import { CrownIcon, FileTextIcon, RotateCcwIcon } from "lucide-react"
-import { useTranslation } from "~/hooks/use-translation"
+import { useLocale } from "~/hooks/use-locale"
 import { Link } from "~/lib/app/locale-router"
 import { cn } from "~/lib/utils"
 import { useApplyGenerationInfo } from "~/routes/($lang).generation._index/hooks/use-apply-generation-info"
@@ -9,6 +9,7 @@ import {
   toGenerationInfoEntry,
 } from "~/routes/($lang).generation._index/utils/generation-info-file"
 import { trackGrowthEvent } from "~/utils/track-growth-event"
+import { getLocaleConfig } from "~/lib/i18n/locales"
 
 /**
  * 保存期間を過ぎて画像を消した履歴。生成情報（プロンプト・モデル・設定）は残っているので、同じ設定で作り直せる
@@ -17,13 +18,13 @@ export function GenerationInfoOnlyCard(props: {
   task: GenerationInfoSource
   isCompact: boolean
 }) {
-  const t = useTranslation()
+  const locale = useLocale()
   const { t: tl } = useLingui()
   const apply = useApplyGenerationInfo()
   const entry = toGenerationInfoEntry(props.task)
   const date = props.task.completedAt
     ? new Date(props.task.completedAt * 1000).toLocaleDateString(
-        t.isEnglish ? "en-US" : "ja-JP",
+        getLocaleConfig(locale).intlLocale,
         { timeZone: "Asia/Tokyo" },
       )
     : null

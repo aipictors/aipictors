@@ -1,3 +1,5 @@
+import type { MessageDescriptor } from "@lingui/core"
+import { msg } from "@lingui/core/macro"
 import type { ReaderTheme } from "~/components/book-reader/reader-storage"
 
 export type ReaderPalette = {
@@ -67,11 +69,11 @@ export const PALETTES: Record<ReaderTheme, ReaderPalette> = {
   },
 }
 
-export const THEME_LABELS: Record<ReaderTheme, string> = {
-  paper: "白",
-  sepia: "生成り",
-  night: "夜",
-  eink: "電子ペーパー",
+export const THEME_LABELS: Record<ReaderTheme, MessageDescriptor> = {
+  paper: msg({ message: `白`, context: "paper" }),
+  sepia: msg({ message: `生成り`, context: "sepia" }),
+  night: msg({ message: `夜`, context: "night" }),
+  eink: msg({ message: `電子ペーパー`, context: "eink" }),
 }
 
 /** 本文の組版（.rb-flow の中だけに効く） */

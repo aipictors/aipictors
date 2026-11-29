@@ -1,3 +1,5 @@
+import type { I18n } from "@lingui/core"
+import { msg } from "@lingui/core/macro"
 import { useLingui } from "@lingui/react/macro"
 import { Link } from "~/lib/app/locale-router"
 import { format } from "date-fns"
@@ -22,7 +24,6 @@ import {
   AlertDialogTrigger,
 } from "~/components/ui/alert-dialog"
 import { Button } from "~/components/ui/button"
-import { useTranslation } from "~/hooks/use-translation"
 import { cn } from "~/lib/utils"
 import { toIconImageUrl } from "~/utils/with-icon-url-fallback"
 import {
@@ -70,8 +71,7 @@ const PICTOR_CHAN_ICON_URL = "https://assets.aipictors.com/pictorchanicon.webp"
  * お題提案1件のカード
  */
 export function ThemeProposalCard(props: Props) {
-  const t = useTranslation()
-  const { t: tl } = useLingui()
+  const { t: tl, i18n } = useLingui()
 
   const [isExpanded, setIsExpanded] = useState(false)
 
@@ -87,7 +87,7 @@ export function ThemeProposalCard(props: Props) {
 
   const status = getStatusStyle(proposal.status)
 
-  const pictorMessage = getPictorMessage(t, proposal)
+  const pictorMessage = getPictorMessage(i18n, proposal)
 
   // 受付中で判定コメントがまだ無いものは、同じ定型文が並ぶだけなので出さない
   const hasPictorComment =
@@ -115,7 +115,7 @@ export function ThemeProposalCard(props: Props) {
                 status.badgeClassName,
               )}
             >
-              {getStatusLabel(t, proposal.status)}
+              {getStatusLabel(i18n, proposal.status)}
             </span>
             <span className="inline-flex items-center gap-1 text-muted-foreground text-xs">
               <CalendarDaysIcon className="size-3.5" />
@@ -325,19 +325,16 @@ export function ThemeProposalCard(props: Props) {
   )
 }
 
-export function getStatusLabel(
-  t: ReturnType<typeof useTranslation>,
-  status: string,
-) {
+export function getStatusLabel(i18n: I18n, status: string) {
   switch (status) {
     case "ADOPTED":
-      return t("採用", "Adopted")
+      return i18n._(msg`採用`)
     case "REJECTED":
-      return t("見送り", "Not selected")
+      return i18n._(msg`見送り`)
     case "CANCELED":
-      return t("取り消し", "Withdrawn")
+      return i18n._(msg({ message: `取り消し`, context: "Withdrawn" }))
     default:
-      return t("受付中", "Open")
+      return i18n._(msg({ message: `受付中`, context: "Open" }))
   }
 }
 
@@ -369,7 +366,7 @@ function getStatusStyle(status: string) {
 }
 
 function getPictorMessage(
-  t: ReturnType<typeof useTranslation>,
+  i18n: I18n,
   proposal: Pick<
     ThemeProposalCardItem,
     "decisionComment" | "status" | "inputTheme"
@@ -381,19 +378,16 @@ function getPictorMessage(
 
   switch (proposal.status) {
     case "ADOPTED":
-      return t(
-        `「${proposal.inputTheme}」を採用したよ。みんなの支持が集まった注目のお題だね。`,
-        `I picked "${proposal.inputTheme}". It gathered strong support from everyone.`,
+      return i18n._(
+        msg`「${proposal.inputTheme}」を採用したよ。みんなの支持が集まった注目のお題だね。`,
       )
     case "REJECTED":
-      return t(
-        `今回は「${proposal.inputTheme}」は見送りになったよ。また素敵なお題を待ってるね。`,
-        `"${proposal.inputTheme}" was not selected this time, but I would love to see more ideas from you.`,
+      return i18n._(
+        msg`今回は「${proposal.inputTheme}」は見送りになったよ。また素敵なお題を待ってるね。`,
       )
     default:
-      return t(
-        "お題の日の30日前に締め切って、いちばんいいねが多い案を採用するよ。同じ数のときは私が選ぶね。",
-        "Proposals close 30 days before the day, and the one with the most likes is adopted. I break ties.",
+      return i18n._(
+        msg`お題の日の30日前に締め切って、いちばんいいねが多い案を採用するよ。同じ数のときは私が選ぶね。`,
       )
   }
 }

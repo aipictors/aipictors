@@ -13,7 +13,6 @@ import type { TSortableItem } from "~/components/drag/sortable-item"
 import { MosaicEditor } from "~/components/mosaic-editor"
 import { Button } from "~/components/ui/button"
 import { config } from "~/config"
-import { useTranslation } from "~/hooks/use-translation"
 import { cn } from "~/lib/utils"
 import { ImageGenerationSelectorDialog } from "~/routes/($lang)._main.new.image/components/image-generation-selector-dialog"
 import { PostFormAutoMosaicBar } from "~/routes/($lang)._main.new.image/components/post-form-auto-mosaic-bar"
@@ -87,8 +86,7 @@ type Props = {
 }
 
 export function PostImageFormUploader(props: Props) {
-  const t = useTranslation()
-  const { t: tl } = useLingui()
+  const { t: tl, i18n } = useLingui()
   const hasActiveSelection =
     props.mediaType === "video"
       ? props.state.videoFile !== null
@@ -154,7 +152,7 @@ export function PostImageFormUploader(props: Props) {
         </div>
       )
     },
-    [t],
+    [i18n],
   )
 
   const renderItemFooter = (item: TSortableItem) =>
@@ -392,7 +390,7 @@ export function PostImageFormUploader(props: Props) {
     multiple: true,
     noClick: true,
     onDropRejected: (fileRejections) => {
-      notifyRejectedFiles(fileRejections, t, MAX_VIDEO_FILE_SIZE_BYTES)
+      notifyRejectedFiles(fileRejections, i18n, MAX_VIDEO_FILE_SIZE_BYTES)
     },
     onDrop: (acceptedFiles) => {
       void handleMixedFiles(acceptedFiles)

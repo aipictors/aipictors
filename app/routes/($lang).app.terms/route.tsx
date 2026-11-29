@@ -3,7 +3,7 @@ import text from "~/assets/flutter/terms.md?raw"
 import enText from "~/assets/flutter/terms-en.md?raw"
 import { AppMarkdown } from "~/components/app/app-markdown"
 import type { HeadersFunction, MetaFunction } from "@remix-run/cloudflare"
-import { useTranslation } from "~/hooks/use-translation"
+import { useContentText } from "~/hooks/use-content-text"
 import { createMeta } from "~/utils/create-meta"
 import { config, META } from "~/config"
 
@@ -11,7 +11,7 @@ import { config, META } from "~/config"
  * 利用規約
  */
 export default function Route() {
-  const t = useTranslation()
+  const t = useContentText()
   const { t: tl } = useLingui()
 
   return (
@@ -19,7 +19,7 @@ export default function Route() {
       <h1 className="font-bold text-2xl">
         {tl({ message: `利用規約`, context: "Terns" })}
       </h1>
-      <AppMarkdown isDemotedHeading>{t(text, enText)}</AppMarkdown>
+      <AppMarkdown isDemotedHeading>{t.pick(text, enText)}</AppMarkdown>
     </div>
   )
 }

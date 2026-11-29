@@ -14,7 +14,7 @@ import {
 } from "~/components/ui/alert-dialog"
 import { Button } from "~/components/ui/button"
 import { AuthContext } from "~/contexts/auth-context"
-import { useTranslation } from "~/hooks/use-translation"
+import { useLocale } from "~/hooks/use-locale"
 import { logoutFirebase } from "~/utils/auth-session-backup"
 import { resetCookieLoginToken } from "~/utils/reset-cookie-login-token"
 import { toTrialDateText } from "~/utils/to-trial-date-text"
@@ -24,7 +24,7 @@ import { toTrialDateText } from "~/utils/to-trial-date-text"
  * 停止中は API が再開・退会など以外の操作を断るので、再開するかログアウトするかを選んでもらう
  */
 export function AccountPauseWatcher() {
-  const t = useTranslation()
+  const locale = useLocale()
   const { t: tl } = useLingui()
   const authContext = useContext(AuthContext)
   const client = useApolloClient()
@@ -76,7 +76,7 @@ export function AccountPauseWatcher() {
         <div className="space-y-2 text-muted-foreground text-sm">
           {pausedAt !== null && (
             <p>
-              {tl`停止した日`}: {toTrialDateText(pausedAt, t.isEnglish)}
+              {tl`停止した日`}: {toTrialDateText(pausedAt, locale)}
             </p>
           )}
           <p>

@@ -1,58 +1,56 @@
+import type { I18n } from "@lingui/core"
+import { msg } from "@lingui/core/macro"
+import { DEFAULT_LOCALE } from "~/lib/i18n/locales"
+
 /**
  * 有料リクエストの通知は API が日本語の文で保存している（aipictors-api src/lib/coin-requests/notify.ts）。
- * 英語の画面では、文の種類を見分けて英語の一文にする（依頼のタイトルは「」の中をそのまま使う）
+ * 日本語の画面ではそのまま、ほかの言語では文の種類を見分けて画面の言語の一文にする（依頼のタイトルは「」の中をそのまま使う）
  */
-const PATTERNS: [RegExp, (title: string) => string][] = [
-  [/にメッセージ:/, (title) => `New message on request ${title}`],
-  [
-    /運営によりキャンセル/,
-    (title) => `Request ${title} was canceled by Aipictors`,
-  ],
-  [
-    /納期を過ぎたため自動でキャンセル/,
-    (title) =>
-      `Request ${title} was canceled automatically because it was overdue`,
-  ],
-  [
-    /承諾されなかったため取り消され|承諾の期限を過ぎたため取り消され/,
-    (title) => `Request ${title} expired because it was not accepted in time`,
-  ],
-  [
-    /承諾の期限が近づいて/,
-    (title) => `The response deadline for request ${title} is coming up`,
-  ],
-  [
-    /納期が近づいて/,
-    (title) => `The due date for request ${title} is coming up`,
-  ],
-  [/取引が完了/, (title) => `Request ${title} is complete`],
-  [/修正のお願い/, (title) => `A revision was requested for ${title}`],
-  [
-    /納品が届きました/,
-    (title) =>
-      `The delivery for request ${title} has arrived. Please review it`,
-  ],
-  [
-    /をお断りしました/,
-    (title) => `Request ${title} was declined. Your coins were fully returned`,
-  ],
-  [
-    /をキャンセルしました/,
-    (title) => `Request ${title} was canceled by the requester`,
-  ],
-  [/を承諾しました/, (title) => `Request ${title} was accepted`],
-  [
-    /リクエスト.*が届きました/,
-    (title) => `You received a new request ${title}`,
-  ],
-]
+const toText = (i18n: I18n, text: string, title: string): string => {
+  if (/にメッセージ:/.test(text))
+    return i18n._(msg`リクエスト${title}にメッセージが届きました`)
+  if (/運営によりキャンセル/.test(text))
+    return i18n._(msg`リクエスト${title}は運営によりキャンセルされました`)
+  if (/納期を過ぎたため自動でキャンセル/.test(text))
+    return i18n._(
+      msg`リクエスト${title}は納期を過ぎたため自動でキャンセルされました`,
+    )
+  if (
+    /承諾されなかったため取り消され|承諾の期限を過ぎたため取り消され/.test(text)
+  )
+    return i18n._(
+      msg`リクエスト${title}は期限までに承諾されなかったため取り消されました`,
+    )
+  if (/承諾の期限が近づいて/.test(text))
+    return i18n._(msg`リクエスト${title}の承諾の期限が近づいています`)
+  if (/納期が近づいて/.test(text))
+    return i18n._(msg`リクエスト${title}の納期が近づいています`)
+  if (/取引が完了/.test(text))
+    return i18n._(msg`リクエスト${title}の取引が完了しました`)
+  if (/修正のお願い/.test(text))
+    return i18n._(msg`${title}に修正のお願いが届きました`)
+  if (/納品が届きました/.test(text))
+    return i18n._(msg`リクエスト${title}の納品が届きました。確認してください`)
+  if (/をお断りしました/.test(text))
+    return i18n._(
+      msg`リクエスト${title}はお断りされました。コインは全額返却されました`,
+    )
+  if (/をキャンセルしました/.test(text))
+    return i18n._(msg`リクエスト${title}は依頼した人がキャンセルしました`)
+  if (/を承諾しました/.test(text))
+    return i18n._(msg`リクエスト${title}が承諾されました`)
+  if (/リクエスト.*が届きました/.test(text))
+    return i18n._(msg`新しいリクエスト${title}が届きました`)
+  return i18n._(msg`リクエストに更新があります`)
+}
 
-export const toEnglishRequestNotification = (message: string | null) => {
+export const toRequestNotificationText = (
+  message: string | null,
+  i18n: I18n,
+) => {
   const text = message ?? ""
+  if (i18n.locale === DEFAULT_LOCALE) return text
   const match = text.match(/「([^」]*)」/)
   const title = match ? `"${match[1]}"` : ""
-  for (const [pattern, toText] of PATTERNS) {
-    if (pattern.test(text)) return toText(title).replace(/\s+/g, " ").trim()
-  }
-  return "There is an update on your request"
+  return toText(i18n, text, title).replace(/\s+/g, " ").trim()
 }

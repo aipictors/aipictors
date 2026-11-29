@@ -33,6 +33,8 @@ import { config, META } from "~/config"
 import { AuthContext } from "~/contexts/auth-context"
 import { useWorkDialogUrl } from "~/hooks/use-work-dialog-url"
 import { useNavigate } from "~/lib/app/locale-router"
+import { getLocaleConfig } from "~/lib/i18n/locales"
+import { getPathLocale, toLocalePathPrefix } from "~/utils/locale-path"
 import type { IntrospectionEnum } from "~/lib/introspection-enum"
 import { loaderClient } from "~/lib/loader-client"
 import { FollowSensitiveTagsFeedContents } from "~/routes/($lang)._main._index/components/follow-sensitive-tags-feed-contents"
@@ -535,8 +537,8 @@ export default function SensitiveHomeIndexPage() {
   // ---------- render ----------
   if (!data) return null
 
-  const isEnglish = /^\/en(?:\/|$)/.test(location.pathname)
-  const baseUrl = `${config.siteURL}${isEnglish ? "/en" : ""}`
+  const locale = getPathLocale(location.pathname)
+  const baseUrl = `${config.siteURL}${toLocalePathPrefix(locale)}`
   const pageName = t`R18 AIイラスト`
 
   const breadcrumb: WithContext<BreadcrumbList> = {
@@ -558,7 +560,7 @@ export default function SensitiveHomeIndexPage() {
     "@type": "CollectionPage",
     name: pageName,
     url: `${baseUrl}/r`,
-    inLanguage: isEnglish ? "en" : "ja",
+    inLanguage: getLocaleConfig(locale).hreflang,
     isFamilyFriendly: false,
   }
 

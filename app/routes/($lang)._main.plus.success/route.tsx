@@ -6,7 +6,6 @@ import { CheckIcon, InfoIcon, Loader2 } from "lucide-react"
 import { useContext, useEffect, useState } from "react"
 import { AuthContext } from "~/contexts/auth-context"
 import { getViewerRequestHeaders } from "~/lib/viewer-request-headers"
-import { useTranslation } from "~/hooks/use-translation"
 import { useLocale } from "~/hooks/use-locale"
 import { DEFAULT_LOCALE, getLocaleConfig } from "~/lib/i18n/locales"
 import { InviteLinkRow } from "~/components/invite-link-row"
@@ -28,10 +27,10 @@ import { toDateText } from "~/utils/to-date-text"
 export default function PlusSuccess() {
   const [searchParams] = useSearchParams()
 
-  const t = useTranslation()
   const { t: tl, i18n } = useLingui()
   const isDefaultLocale = i18n.locale === DEFAULT_LOCALE
-  const { intlLocale } = getLocaleConfig(useLocale())
+  const locale = useLocale()
+  const { intlLocale } = getLocaleConfig(locale)
 
   const navigate = useNavigate()
 
@@ -158,7 +157,7 @@ export default function PlusSuccess() {
       trialState.kind === "duplicate_card" || trialState.kind === "repeat"
     const date =
       trialState.kind === "trialing"
-        ? toTrialDateText(trialState.trialEnd, t.isEnglish)
+        ? toTrialDateText(trialState.trialEnd, locale)
         : ""
     const usd = isDefaultLocale ? "" : toApproxUsdText(480)
     return (

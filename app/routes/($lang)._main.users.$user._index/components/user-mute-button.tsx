@@ -12,7 +12,7 @@ type Props = {
 } & Pick<ButtonProps, "variant">
 
 export function UserMuteButton(props: Props) {
-  const { t } = useLingui() // useTranslation フックを使う
+  const { t } = useLingui()
   const apolloClient = useApolloClient()
   const [mute, { loading: isMuteLoading }] = useMutation(muteUserMutation)
 

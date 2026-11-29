@@ -5,7 +5,7 @@ import { SettingsIcon } from "lucide-react"
 import { toast } from "sonner"
 import { AchievementBadge } from "~/components/achievements/achievement-badge"
 import { Switch } from "~/components/ui/switch"
-import { useTranslation } from "~/hooks/use-translation"
+import { useContentText } from "~/hooks/use-content-text"
 import { DEFAULT_LOCALE } from "~/lib/i18n/locales"
 import { cn } from "~/lib/utils"
 
@@ -33,7 +33,7 @@ type Props = {
  * 実績の表示設定（他の人に見せない・達成のお知らせを出さない）
  */
 export function AchievementSettingsCard(props: Props) {
-  const t = useTranslation()
+  const t = useContentText()
   const { t: tl, i18n } = useLingui()
 
   const { data } = useQuery(achievementSettingsQuery, {
@@ -187,8 +187,8 @@ export function AchievementSettingsCard(props: Props) {
                   key={badge.key}
                   type="button"
                   aria-pressed={selectedBadge?.key === badge.key}
-                  aria-label={t(badge.name, badge.enName)}
-                  title={t(badge.name, badge.enName)}
+                  aria-label={t.value(badge.name, badge.enName)}
+                  title={t.value(badge.name, badge.enName)}
                   disabled={loading}
                   onClick={() => void save({ commentBadgeKey: badge.key })}
                   className={cn(
@@ -199,7 +199,7 @@ export function AchievementSettingsCard(props: Props) {
                 >
                   <AchievementBadge
                     achievementKey={badge.key}
-                    name={t(badge.name, badge.enName)}
+                    name={t.value(badge.name, badge.enName)}
                     tier={badge.tier}
                     isHidden={badge.isHidden}
                     isUnlocked={true}

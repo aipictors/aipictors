@@ -34,9 +34,10 @@ import type { GenreWorksData } from "~/components/genre-works/genre-works-loader
 import { OptimizedImage } from "~/components/optimized-image"
 import { Button } from "~/components/ui/button"
 import { config } from "~/config"
-import { useTranslation } from "~/hooks/use-translation"
+import { useContentText } from "~/hooks/use-content-text"
 import { cn } from "~/lib/utils"
-import { getPathLocale } from "~/utils/locale-path"
+import { getLocaleConfig } from "~/lib/i18n/locales"
+import { getPathLocale, toLocalePathPrefix } from "~/utils/locale-path"
 import {
   toResizedImageSrcSet,
   toResizedImageUrl,
@@ -64,15 +65,15 @@ const WORK_ROW_SIZES =
  * 文章・タグ・並びは genre-works-config で切り替える
  */
 export function GenreWorksPage(props: Props) {
-  const t = useTranslation()
+  const t = useContentText()
   const { t: tl, i18n } = useLingui()
   const location = useLocation()
   const isSensitive = props.isSensitive === true
   const genre = toGenreConfig(props.genreKey, isSensitive)
   const { data } = props
 
-  const isEnglish = getPathLocale(location.pathname) === "en"
-  const localePrefix = isEnglish ? "/en" : ""
+  const locale = getPathLocale(location.pathname)
+  const localePrefix = toLocalePathPrefix(locale)
   /** 作品・タグ・ランキングなど、R18 では /r のページがあるもの */
   const toPath = (path: string) =>
     `${localePrefix}${isSensitive ? "/r" : ""}${path}`
@@ -90,7 +91,7 @@ export function GenreWorksPage(props: Props) {
     name: text(genre.h1),
     description: text(genre.lead),
     url: pageUrl,
-    inLanguage: isEnglish ? "en" : "ja",
+    inLanguage: getLocaleConfig(locale).hreflang,
     isPartOf: { "@type": "WebSite", name: "Aipictors", url: `${homeUrl}/` },
     ...(isSensitive
       ? { isFamilyFriendly: false }
@@ -463,7 +464,7 @@ function GenreHeroImages(props: {
   works: GenreWorksData["heroWorks"]
   toPath: (path: string) => string
 }) {
-  const t = useTranslation()
+  const t = useContentText()
   const layout = props.genre.heroLayout
 
   const gridClassName = {

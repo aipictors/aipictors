@@ -44,7 +44,6 @@ import {
   saveSettings,
   WEB_FONT_URLS,
 } from "~/components/book-reader/reader-storage"
-import { useTranslation } from "~/hooks/use-translation"
 
 type Props = {
   /** tiptap が出した本文の HTML */
@@ -399,7 +398,6 @@ export const isSelectingInside = (
 }
 
 export function BookReader(props: Props): ReactNode {
-  const t = useTranslation()
   const { t: tl } = useLingui()
   const { onClose } = props
 
@@ -1087,7 +1085,6 @@ export function BookReader(props: Props): ReactNode {
             vertical={vertical}
             charCount={book.charCount}
             foreword={props.foreword}
-            t={t}
           />
         ) : exists ? (
           <>
@@ -1511,7 +1508,6 @@ export function BookReader(props: Props): ReactNode {
                 onChange={updateSettings}
                 palette={palette}
                 fontSize={fontSize}
-                t={t}
               />
             )}
             {panel === "toc" && (
@@ -1578,8 +1574,6 @@ export function BookReader(props: Props): ReactNode {
   return createPortal(content, document.body)
 }
 
-type Translate = ReturnType<typeof useTranslation>
-
 function TitlePage(props: {
   title: string
   authorName?: string
@@ -1588,8 +1582,8 @@ function TitlePage(props: {
   vertical: boolean
   charCount: number
   foreword?: string
-  t: Translate
 }): ReactNode {
+  const { t: tl } = useLingui()
   const minutes = Math.max(1, Math.ceil(props.charCount / CHARS_PER_MINUTE))
   return (
     <div className="absolute inset-0 flex flex-col items-center justify-center gap-5 px-8 py-10 text-center">
@@ -1649,11 +1643,8 @@ function TitlePage(props: {
           letterSpacing: "0.08em",
         }}
       >
-        {props.t(
-          `${props.charCount.toLocaleString()}文字・約${minutes}分`,
-          `${props.charCount.toLocaleString()} chars · ~${minutes} min`,
-        )}
-        {props.vertical ? props.t("・縦書き", " · vertical") : ""}
+        {tl`${props.charCount.toLocaleString()}文字・約${minutes}分`}
+        {props.vertical ? tl`・縦書き` : ""}
       </div>
       {props.foreword && (
         <div
@@ -1719,9 +1710,9 @@ function SettingsPanel(props: {
   onChange: (patch: Partial<ReaderSettings>) => void
   palette: (typeof PALETTES)[ReaderTheme]
   fontSize: number
-  t: Translate
 }): ReactNode {
-  const { settings, onChange, palette, t } = props
+  const { t: tl, i18n } = useLingui()
+  const { settings, onChange, palette } = props
   const row = (label: string, control: ReactNode) => (
     <div className="flex flex-col gap-1.5 py-2">
       <div className="text-xs" style={{ color: palette.muted }}>
@@ -1751,28 +1742,25 @@ function SettingsPanel(props: {
       style={{ borderColor: palette.border }}
     >
       {row(
-        t(
-          `文字の大きさ（${props.fontSize}px）`,
-          `Text size (${props.fontSize}px)`,
-        ),
+        tl`文字の大きさ（${props.fontSize}px）`,
         <div className="flex items-center gap-3">
-          {sizeButton(-1, t("小さく", "Smaller"), 12)}
+          {sizeButton(-1, tl`小さく`, 12)}
           <input
             type="range"
             className="rb-range min-w-0 flex-1"
             min={0}
             max={FONT_SIZES.length - 1}
             value={settings.fontSize}
-            aria-label={t("文字の大きさ", "Text size")}
+            aria-label={tl`文字の大きさ`}
             onChange={(event) =>
               onChange({ fontSize: Number(event.target.value) })
             }
           />
-          {sizeButton(1, t("大きく", "Larger"), 19)}
+          {sizeButton(1, tl`大きく`, 19)}
         </div>,
       )}
       {row(
-        t("書体", "Font"),
+        tl`書体`,
         <Segmented<ReaderFont>
           palette={palette}
           value={settings.font}
@@ -1785,19 +1773,19 @@ function SettingsPanel(props: {
         />,
       )}
       {row(
-        t("組み方", "Writing mode"),
+        tl`組み方`,
         <Segmented
           palette={palette}
           value={settings.writing}
           onChange={(writing) => onChange({ writing })}
           options={[
-            { value: "vertical", label: t("縦書き", "Vertical") },
-            { value: "horizontal", label: t("横書き", "Horizontal") },
+            { value: "vertical", label: tl`縦書き` },
+            { value: "horizontal", label: tl`横書き` },
           ]}
         />,
       )}
       {row(
-        t("背景", "Theme"),
+        tl({ message: `背景`, context: "Theme" }),
         <Segmented<ReaderTheme>
           palette={palette}
           value={settings.theme}
@@ -1805,7 +1793,7 @@ function SettingsPanel(props: {
           options={(Object.keys(THEME_LABELS) as ReaderTheme[]).map(
             (theme) => ({
               value: theme,
-              label: t(THEME_LABELS[theme], theme),
+              label: i18n._(THEME_LABELS[theme]),
               style: {
                 background:
                   theme === settings.theme ? PALETTES[theme].page : undefined,
@@ -1817,44 +1805,44 @@ function SettingsPanel(props: {
         />,
       )}
       {row(
-        t("ページの表示", "Pages"),
+        tl`ページの表示`,
         <Segmented<ReaderLayout>
           palette={palette}
           value={settings.layout}
           onChange={(layout) => onChange({ layout })}
           options={[
-            { value: "auto", label: t("自動", "Auto") },
-            { value: "single", label: t("1ページ", "Single") },
-            { value: "spread", label: t("見開き", "Spread") },
+            { value: "auto", label: tl`自動` },
+            { value: "single", label: tl`1ページ` },
+            { value: "spread", label: tl`見開き` },
           ]}
         />,
       )}
       {row(
-        t("行間", "Line spacing"),
+        tl`行間`,
         <Segmented<ReaderLineHeight>
           palette={palette}
           value={settings.lineHeight}
           onChange={(lineHeight) => onChange({ lineHeight })}
           options={[
-            { value: "tight", label: t("狭い", "Tight") },
-            { value: "normal", label: t("標準", "Normal") },
-            { value: "loose", label: t("広い", "Loose") },
+            { value: "tight", label: tl`狭い` },
+            {
+              value: "normal",
+              label: tl({ message: `標準`, context: "Normal" }),
+            },
+            { value: "loose", label: tl`広い` },
           ]}
         />,
       )}
       <ToggleRow
         palette={palette}
-        label={t("空行を詰める", "Compact blank lines")}
-        description={t(
-          "1行ずつ空いた文章を、本のように詰めて表示します",
-          "Show blank lines at half height like a printed book",
-        )}
+        label={tl`空行を詰める`}
+        description={tl`1行ずつ空いた文章を、本のように詰めて表示します`}
         checked={settings.compactBlankLines}
         onChange={(compactBlankLines) => onChange({ compactBlankLines })}
       />
       <ToggleRow
         palette={palette}
-        label={t("めくるときの動き", "Page turn animation")}
+        label={tl`めくるときの動き`}
         checked={settings.pageAnimation}
         onChange={(pageAnimation) => onChange({ pageAnimation })}
       />

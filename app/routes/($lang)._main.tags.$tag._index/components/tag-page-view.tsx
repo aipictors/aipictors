@@ -24,7 +24,7 @@ import { ResponsivePhotoWorksAlbum } from "~/components/responsive-photo-works-a
 import { Button } from "~/components/ui/button"
 import { config } from "~/config"
 import { AuthContext } from "~/contexts/auth-context"
-import { useTranslation } from "~/hooks/use-translation"
+import { useContentText } from "~/hooks/use-content-text"
 import { Link, useNavigate } from "~/lib/app/locale-router"
 import { cn } from "~/lib/utils"
 import { TagActionOther } from "~/routes/($lang)._main.tags._index/components/tag-action-other"
@@ -128,7 +128,7 @@ function NavButton(
 }
 
 export function TagPageView(props: Props) {
-  const t = useTranslation()
+  const t = useContentText()
   const { t: tl } = useLingui()
   const location = useLocation()
   const authContext = useContext(AuthContext)
@@ -270,13 +270,13 @@ export function TagPageView(props: Props) {
   const relatedNames = relatedTags.slice(0, 5).map((tag) => tag.label)
 
   // このタグについての説明（日本語は文と文の間に空白を入れない）
-  const isJapanese = locale === DEFAULT_LOCALE
+  const isDefaultLocale = locale === DEFAULT_LOCALE
   const worksCount = props.worksCount.toLocaleString()
   const topWorkTitle = topWork
     ? t.workTitle(topWork.title, topWork.enTitle)
     : ""
   const topWorkUserName = topWork?.user?.name
-  const relatedList = isJapanese
+  const relatedList = isDefaultLocale
     ? relatedNames.map((name) => `「${name}」`).join("")
     : relatedNames.map((name) => `"${name}"`).join(", ")
   const aboutText = [
@@ -292,7 +292,7 @@ export function TagPageView(props: Props) {
     tl`プロンプトが公開されている作品では、使われたモデルや生成の設定も確認できます。`,
   ]
     .filter((sentence) => sentence !== null)
-    .join(isJapanese ? "" : " ")
+    .join(isDefaultLocale ? "" : " ")
 
   return (
     <div className="mx-auto flex w-full max-w-[1600px] flex-col gap-5 pb-10">

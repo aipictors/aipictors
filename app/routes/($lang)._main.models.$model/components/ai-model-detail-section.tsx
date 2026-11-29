@@ -1,6 +1,6 @@
 import { useLingui } from "@lingui/react/macro"
 import { ExternalLinkIcon, InfoIcon, LightbulbIcon } from "lucide-react"
-import { useTranslation } from "~/hooks/use-translation"
+import { useContentText } from "~/hooks/use-content-text"
 import type { ModelDetail } from "~/lib/model-details/model-detail"
 
 type Props = {
@@ -13,10 +13,10 @@ type Props = {
  * 生成機のモデルの紹介（どんな絵が得意か・作者・ベースモデル・ライセンス・推奨設定と出典）
  */
 export function AiModelDetailSection(props: Props) {
-  const t = useTranslation()
+  const content = useContentText()
   const { t: tl } = useLingui()
 
-  const text = t.isEnglish ? props.detail.en : props.detail.ja
+  const text = content.pick(props.detail.ja, props.detail.en)
 
   const rows = [
     { label: tl`作者`, value: props.detail.creator },

@@ -252,9 +252,9 @@ export function PlanChangeConfirm(props: {
   if (preview === null) return null
   const current = getPlanSpec(props.currentPassType)
   const next = getPlanSpec(preview.passType)
-  const isJapanese = locale === DEFAULT_LOCALE
-  const currentName = isJapanese ? current.name : current.enName
-  const nextName = isJapanese ? next.name : next.enName
+  const isDefaultLocale = locale === DEFAULT_LOCALE
+  const currentName = isDefaultLocale ? current.name : current.enName
+  const nextName = isDefaultLocale ? next.name : next.enName
   const offerPrice = preview.upgradeOffer
     ? toYen(preview.upgradeOffer.firstMonthYen)
     : ""

@@ -1,7 +1,7 @@
 import { useLingui } from "@lingui/react/macro"
 import { ChevronLeftIcon, ChevronRightIcon, HeartIcon } from "lucide-react"
 import { useEffect, useRef, useState } from "react"
-import { useTranslation } from "~/hooks/use-translation"
+import { useContentText } from "~/hooks/use-content-text"
 import { Link } from "~/lib/app/locale-router"
 import { DEFAULT_LOCALE } from "~/lib/i18n/locales"
 import { cn } from "~/lib/utils"
@@ -348,7 +348,7 @@ export function MonthlyTimeline(props: {
   items: { month: string; work: Anniversary4thGalleryWork }[]
   milestones: TimelineMilestone[]
 }) {
-  const t = useTranslation()
+  const t = useContentText()
   const { t: tl, i18n } = useLingui()
   const scrollerRef = useRef<HTMLDivElement>(null)
   const [progress, setProgress] = useState(0)
@@ -438,7 +438,7 @@ export function MonthlyTimeline(props: {
                   key={milestone.label}
                   className="mt-2 rounded-xl border border-amber-300 bg-amber-50 px-2 py-1 font-bold text-amber-800 text-xs dark:border-amber-700 dark:bg-amber-950/50 dark:text-amber-300"
                 >
-                  🎉 {t(milestone.label, milestone.enLabel)}
+                  🎉 {t.value(milestone.label, milestone.enLabel)}
                 </div>
               ))}
             </div>

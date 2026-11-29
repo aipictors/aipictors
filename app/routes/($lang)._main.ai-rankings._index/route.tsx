@@ -1,4 +1,4 @@
-import { useTranslation } from "~/hooks/use-translation"
+import { useContentText } from "~/hooks/use-content-text"
 import type {
   HeadersFunction,
   LoaderFunctionArgs,
@@ -82,7 +82,7 @@ export const meta: MetaFunction = (props) => {
 }
 
 export default function AiEvaluationRankingsIndex() {
-  const t = useTranslation()
+  const t = useContentText()
   const data = useLoaderData<typeof loader>()
   const params = useParams()
 
@@ -95,10 +95,16 @@ export default function AiEvaluationRankingsIndex() {
             path: "/ai-rankings",
             lang: params.lang,
             parents: [{ name: "ランキング", path: "/rankings" }],
-            items: (data.rankings?.data.aiEvaluationWorkRankings ?? []).flatMap((item) =>
-              item.work
-                ? [{ name: t.workTitle(item.work.title, item.work.enTitle), path: `/posts/${item.work.id}` }]
-                : [],
+            items: (data.rankings?.data.aiEvaluationWorkRankings ?? []).flatMap(
+              (item) =>
+                item.work
+                  ? [
+                      {
+                        name: t.workTitle(item.work.title, item.work.enTitle),
+                        path: `/posts/${item.work.id}`,
+                      },
+                    ]
+                  : [],
             ),
           })}
         />

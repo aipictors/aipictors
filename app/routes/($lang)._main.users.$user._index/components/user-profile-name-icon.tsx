@@ -19,7 +19,7 @@ import { Button } from "~/components/ui/button"
 import { FollowSuggestions } from "~/components/user/follow-suggestions"
 import { AuthContext } from "~/contexts/auth-context"
 import { useAutoTranslation } from "~/hooks/use-auto-translation"
-import { useTranslation } from "~/hooks/use-translation"
+import { useContentText } from "~/hooks/use-content-text"
 import { Link } from "~/lib/app/locale-router"
 import { cn } from "~/lib/utils"
 import { hasViewerRequestSession } from "~/lib/viewer-request-headers"
@@ -57,7 +57,7 @@ type Props = {
  */
 export function UserProfileNameIcon(props: Props) {
   const user = readFragment(UserProfileIconFragment, props.user)
-  const t = useTranslation()
+  const t = useContentText()
   const { t: tl } = useLingui()
   const authContext = useContext(AuthContext)
   const hasViewerSession = hasViewerRequestSession()
@@ -74,10 +74,7 @@ export function UserProfileNameIcon(props: Props) {
   const enBiography = sensitiveProfile?.biography
     ? sensitiveProfile.enBiography
     : user.enBiography
-  const biographyText = t(
-    biography ?? "",
-    enBiography && enBiography.length > 0 ? enBiography : (biography ?? ""),
-  ).trim()
+  const biographyText = t.text(biography, enBiography).trim()
   const sensitiveLinks = sensitiveProfile?.links ?? []
 
   const externalLinks = [

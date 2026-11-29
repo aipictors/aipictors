@@ -121,6 +121,12 @@ export const getPathLocale = (pathname: string): SupportedLocale => {
   return parseLocalePath(pathname).locale
 }
 
+/** URL の言語の接頭辞（"/en"）。接頭辞のない言語は空 */
+export const toLocalePathPrefix = (locale: SupportedLocale) => {
+  const { pathPrefix } = getLocaleConfig(locale)
+  return pathPrefix ? `/${pathPrefix}` : ""
+}
+
 /**
  * canonical に残すクエリ（並び替え・絞り込み・トラッキング用のクエリは外して、
  * 同じ内容の URL を 1 つにまとめる）。ページ番号だけは別の内容なので残す。

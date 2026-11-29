@@ -7,7 +7,6 @@ import { CoinIcon } from "~/components/coin-icon"
 import { PremiumCoinIcon } from "~/components/premium-coin-icon"
 import { Button } from "~/components/ui/button"
 import { Skeleton } from "~/components/ui/skeleton"
-import { useTranslation } from "~/hooks/use-translation"
 import { cn } from "~/lib/utils"
 import { getViewerRequestHeaders } from "~/lib/viewer-request-headers"
 import {
@@ -34,8 +33,7 @@ type Props = {
 }
 
 export function CoinHistoryTab(props: Props) {
-  const t = useTranslation()
-  const { t: tl } = useLingui()
+  const { t: tl, i18n } = useLingui()
   const [filter, setFilter] = useState<LedgerFilter>("all")
   const [olderRows, setOlderRows] = useState<LedgerItem[]>([])
   const [visibleDays, setVisibleDays] = useState(VISIBLE_DAYS_STEP)
@@ -68,9 +66,9 @@ export function CoinHistoryTab(props: Props) {
     () =>
       groupLedgerByDay(
         rows.filter((row) => matchesLedgerFilter(row, filter)),
-        t,
+        i18n,
       ),
-    [rows, filter, t],
+    [rows, filter, i18n],
   )
 
   const stats = getTodayLedgerStats(rows, nowSeconds)
@@ -206,7 +204,7 @@ export function CoinHistoryTab(props: Props) {
           {visible.map((day) => (
             <section key={day.dateKey}>
               <h3 className="mb-1.5 font-medium text-muted-foreground text-xs">
-                {formatLedgerDay(day.at, nowSeconds, t)}
+                {formatLedgerDay(day.at, nowSeconds, i18n)}
               </h3>
               <ul className="divide-y rounded-lg border">
                 {day.groups.map((group) => (

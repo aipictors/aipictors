@@ -6,14 +6,15 @@ import { useLingui } from "@lingui/react/macro"
 import { BanknoteIcon } from "lucide-react"
 import { Link } from "~/lib/app/locale-router"
 import { type CreatorRewardEarning, formatYen } from "~/lib/creator-rewards"
-import { DEFAULT_LOCALE } from "~/lib/i18n/locales"
+import { useLocale } from "~/hooks/use-locale"
 import { cn } from "~/lib/utils"
 
 export function CreatorRewardBadge(props: {
   earning: CreatorRewardEarning
   className?: string
 }) {
-  const { t: tl, i18n } = useLingui()
+  const { t: tl } = useLingui()
+  const locale = useLocale()
   const label: Record<CreatorRewardEarning["status"], string> = {
     HOLDING: tl`保留中`,
     HELD: tl`換金できる`,
@@ -22,10 +23,7 @@ export function CreatorRewardBadge(props: {
     REVERSED: tl({ message: `取り消し`, context: "reversed" }),
   }
   const isReversed = props.earning.status === "REVERSED"
-  const amount = formatYen(
-    props.earning.amountYen,
-    i18n.locale !== DEFAULT_LOCALE,
-  )
+  const amount = formatYen(props.earning.amountYen, locale)
   const status = label[props.earning.status]
   return (
     <span

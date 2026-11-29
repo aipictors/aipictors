@@ -7,7 +7,7 @@ import {
   PopoverTrigger,
 } from "~/components/ui/popover"
 import { useHideCoinSupport } from "~/hooks/use-hide-coin-support"
-import { useTranslation } from "~/hooks/use-translation"
+import { useContentText } from "~/hooks/use-content-text"
 import {
   ACHIEVEMENT_LEVEL_TIERS,
   toAchievementLevelTier,
@@ -40,7 +40,7 @@ type Props = {
  * バッジは押すとその人の実績ページへ、レベルの印は押すとレベルと段階の一覧を出す
  */
 export function CommentAchievementChip(props: Props) {
-  const t = useTranslation()
+  const t = useContentText()
   const { t: tl, i18n } = useLingui()
   const isHideCoinSupport = useHideCoinSupport()
 
@@ -53,7 +53,7 @@ export function CommentAchievementChip(props: Props) {
       : props.badge.achievement
 
   if (achievement !== null) {
-    const name = t(achievement.name, achievement.enName)
+    const name = t.value(achievement.name, achievement.enName)
     return (
       <Link
         to={`/achievements?user=${props.userId}`}

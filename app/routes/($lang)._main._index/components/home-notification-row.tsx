@@ -23,7 +23,7 @@ import {
   findCreatorRewardEarning,
 } from "~/hooks/use-creator-reward-earnings"
 import { useHideCoinSupport } from "~/hooks/use-hide-coin-support"
-import { useTranslation } from "~/hooks/use-translation"
+import { useContentText } from "~/hooks/use-content-text"
 import { DEFAULT_LOCALE } from "~/lib/i18n/locales"
 import { Link } from "~/lib/app/locale-router"
 import { cn } from "~/lib/utils"
@@ -38,7 +38,7 @@ import type {
   NotificationPanelKind,
   NotificationRow,
 } from "~/routes/($lang)._main._index/components/home-notifications-panel-utils"
-import { toEnglishRequestNotification } from "~/utils/request-notification-text"
+import { toRequestNotificationText } from "~/utils/request-notification-text"
 import { toResizedImageUrl } from "~/utils/resized-image-url"
 import { toElapsedTimeEnText } from "~/utils/to-elapsed-time-en-text"
 import { toElapsedTimeText } from "~/utils/to-elapsed-time-text"
@@ -63,7 +63,7 @@ export function NotificationRowView(props: {
   isExpanded?: boolean
   footer?: React.ReactNode
 }) {
-  const t = useTranslation()
+  const t = useContentText()
   const { t: tl, i18n } = useLingui()
   const { item, group, isUnread } = props.row
   const href = toRowHref(item)
@@ -320,8 +320,7 @@ function RowLeading(props: { item: PanelItem; group: PanelItem[] }) {
 }
 
 function RowTitle(props: { item: PanelItem; group: PanelItem[] }) {
-  const t = useTranslation()
-  const { t: tl } = useLingui()
+  const { t: tl, i18n } = useLingui()
   const { item, group } = props
   const name = (
     <span className="font-semibold">
@@ -370,9 +369,7 @@ function RowTitle(props: { item: PanelItem; group: PanelItem[] }) {
     case "request":
       return (
         <p className={className}>
-          {t.isEnglish
-            ? toEnglishRequestNotification(item.message)
-            : item.message}
+          {toRequestNotificationText(item.message, i18n)}
         </p>
       )
     default:

@@ -25,7 +25,6 @@ import {
 } from "~/components/drag/sortable-items"
 import { Button } from "~/components/ui/button"
 import { Slider } from "~/components/ui/slider"
-import { useTranslation } from "~/hooks/use-translation"
 import { cn } from "~/lib/utils"
 import {
   toAnimatedWebpDataUrl,
@@ -79,8 +78,7 @@ const toDefaultItemSizeIndex = () =>
  * @returns
  */
 export function PostFormItemDraggableImages(props: Props) {
-  const t = useTranslation()
-  const { t: tl } = useLingui()
+  const { t: tl, i18n } = useLingui()
   // 先頭の画像
   const [nowHeadImageBase64, setNowHeadImageBase64] = useState("")
 
@@ -397,7 +395,7 @@ export function PostFormItemDraggableImages(props: Props) {
     },
     noClick: true,
     onDropRejected: (fileRejections) => {
-      notifyRejectedFiles(fileRejections, t, maxSize)
+      notifyRejectedFiles(fileRejections, i18n, maxSize)
     },
     onDrop: (acceptedFiles) => {
       void handleAcceptedFiles(acceptedFiles)

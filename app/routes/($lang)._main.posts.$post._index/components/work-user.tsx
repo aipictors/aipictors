@@ -9,7 +9,7 @@ import { SupportButton } from "~/components/support-button"
 import { FollowSuggestions } from "~/components/user/follow-suggestions"
 import { UserAvatarWithFrame } from "~/components/user/user-avatar-with-frame"
 import { AuthContext } from "~/contexts/auth-context"
-import { useTranslation } from "~/hooks/use-translation"
+import { useContentText } from "~/hooks/use-content-text"
 import { Link } from "~/lib/app/locale-router"
 import { hasViewerRequestSession } from "~/lib/viewer-request-headers"
 import type { UserAvatarFramePresentation } from "~/utils/user-avatar-frame"
@@ -37,7 +37,7 @@ export function WorkUser(props: Props) {
   const appContext = useContext(AuthContext)
   const hasViewerSession = hasViewerRequestSession()
 
-  const t = useTranslation()
+  const t = useContentText()
   const { t: tl } = useLingui()
   const { data = null } = useQuery(userQuery, {
     skip: appContext.isLoading || appContext.userId === null,
@@ -68,11 +68,9 @@ export function WorkUser(props: Props) {
     (!appContext.isLoading || hasViewerSession) &&
     (!appContext.isNotLoggedIn || hasViewerSession) &&
     appContext.userId !== props.userId
-  const biography = t(
-    props.userBiography ?? "",
-    props.userEnBiography && props.userEnBiography.length > 0
-      ? props.userEnBiography.replace("\\'", "'")
-      : (props.userBiography ?? ""),
+  const biography = t.text(
+    props.userBiography,
+    props.userEnBiography?.replace("\\'", "'"),
   )
 
   return (

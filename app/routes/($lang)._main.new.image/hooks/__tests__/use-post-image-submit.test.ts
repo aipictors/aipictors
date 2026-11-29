@@ -1,3 +1,4 @@
+import { getLinguiI18n } from "~/lib/i18n/lingui"
 import { afterEach, beforeEach, expect, mock, test } from "bun:test"
 
 type CreateWorkArgs = {
@@ -128,7 +129,7 @@ const post = async (options: { rating?: string; items?: unknown[] } = {}) => {
     userId: "1",
     isNotLoggedIn: false,
     isPostingRef,
-    t: (ja: string) => ja,
+    i18n: getLinguiI18n("ja"),
   } as unknown as Props)
   await onPost()
   await flushRetries()

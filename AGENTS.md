@@ -23,7 +23,7 @@ push の前に `bun run verify` を通す（最低限 `bun run check` と `bun t
 
 - `app/routes.ts` の `flatRoutes()`。ルートになるのは `app/routes/<名前>/route.tsx`（または `route.ts`）だけで、同じディレクトリの他のファイルはルートにならない。
 - 配信の入口は `functions/[[path]].ts`（Workers）。
-- `($lang)` は省略できる言語の接頭辞（`/en/...`）。リンクと遷移は `~/lib/app/locale-router` を使う。文言は `useTranslation()` の `t("日本語", "English")`（Lingui の `useLingui()` に移行中。新しく書く文言の書き方は `docs/i18n.md`）。言語の一覧は `~/lib/i18n/locales`（`"ja" | "en"` を直接書かない）。多言語化の方針と段階は `docs/i18n.md`。
+- `($lang)` は省略できる言語の接頭辞（`/en/...`）。リンクと遷移は `~/lib/app/locale-router` を使う。文言は Lingui（`useLingui()` の `` t`日本語` ``、hook の外は `msg` の記述子と `i18n._()`。書き方は `docs/i18n.md`）。投稿者の文と API の日英の値は `useContentText()`。言語の一覧は `~/lib/i18n/locales`（`"ja" | "en"` を直接書かない）。多言語化の方針と段階は `docs/i18n.md`。
 - R18 のページは `($lang).r.*`、`($lang)._main.r.*`。
 - ページ専用のものはそのルートの `components/`、`hooks/`、`utils/`、`types/` に置く。ファイル名は小文字とハイフン。
 - `app/components/ui/` は shadcn/ui の生成物なので基本的に編集しない。

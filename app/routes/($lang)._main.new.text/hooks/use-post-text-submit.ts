@@ -1,8 +1,9 @@
+import type { I18n } from "@lingui/core"
+import { msg } from "@lingui/core/macro"
 import { useMutation } from "@apollo/client/index"
 import type { Dispatch } from "react"
 import { toast } from "sonner"
 import type { SafeParseResult } from "valibot"
-import type { TranslationFn } from "~/hooks/use-translation"
 import {
   type EventOption,
   getPostEventPeriodError,
@@ -29,15 +30,23 @@ type Props = {
   formResult: SafeParseResult<typeof vPostTextForm>
   token: string | null | undefined
   userId: string | null
-  t: TranslationFn
+  i18n: I18n
 }
 
 /**
  * 小説・コラムの投稿
  */
 export function usePostTextSubmit(props: Props) {
-  const { state, inputState, dispatch, events, formResult, token, userId, t } =
-    props
+  const {
+    state,
+    inputState,
+    dispatch,
+    events,
+    formResult,
+    token,
+    userId,
+    i18n,
+  } = props
 
   const [createWork] = useMutation(CreateWorkMutation)
 
@@ -70,9 +79,11 @@ export function usePostTextSubmit(props: Props) {
       inputState.reservationTime === null
     ) {
       toast(
-        t(
-          "予約投稿の時間を入力してください",
-          "Please enter the scheduled post time",
+        i18n._(
+          msg({
+            message: `予約投稿の時間を入力してください`,
+            context: "Please enter the scheduled post time",
+          }),
         ),
       )
       return
@@ -83,9 +94,11 @@ export function usePostTextSubmit(props: Props) {
       inputState.reservationTime !== null
     ) {
       toast(
-        t(
-          "予約投稿の時間を入力してください",
-          "Please enter the scheduled post time",
+        i18n._(
+          msg({
+            message: `予約投稿の時間を入力してください`,
+            context: "Please enter the scheduled post time",
+          }),
         ),
       )
       return
@@ -96,7 +109,7 @@ export function usePostTextSubmit(props: Props) {
       events,
       reservationDate: inputState.reservationDate,
       reservationTime: inputState.reservationTime,
-      t,
+      i18n,
     })
 
     if (eventPeriodError !== null) {
@@ -110,20 +123,20 @@ export function usePostTextSubmit(props: Props) {
       dispatch({ type: "SET_PROGRESS", payload: 10 })
 
       const smallThumbnail = await resizeThumbnail(
-          formResult.output.thumbnailBase64,
-          400,
-          1200,
-          "webp",
-        )
+        formResult.output.thumbnailBase64,
+        400,
+        1200,
+        "webp",
+      )
 
       dispatch({ type: "SET_PROGRESS", payload: 20 })
 
       const largeThumbnail = await resizeThumbnail(
-          formResult.output.thumbnailBase64,
-          600,
-          1600,
-          "webp",
-        )
+        formResult.output.thumbnailBase64,
+        600,
+        1600,
+        "webp",
+      )
 
       dispatch({ type: "SET_PROGRESS", payload: 30 })
 
@@ -176,7 +189,14 @@ export function usePostTextSubmit(props: Props) {
       const imageUrls = uploadResults.filter((url) => url !== null)
 
       if (imageUrls.length === 0) {
-        toast(t("画像のアップロードに失敗しました", "Failed to upload images"))
+        toast(
+          i18n._(
+            msg({
+              message: `画像のアップロードに失敗しました`,
+              context: "Failed to upload images",
+            }),
+          ),
+        )
         return
       }
 
@@ -201,7 +221,7 @@ export function usePostTextSubmit(props: Props) {
       })
 
       if (work.data?.createWork === undefined) {
-        toast(t("作品の投稿に失敗しました", "Failed to post the work"))
+        toast(i18n._(msg`作品の投稿に失敗しました`))
         return
       }
 
@@ -213,7 +233,7 @@ export function usePostTextSubmit(props: Props) {
         },
       })
 
-      toast(t("作品を投稿しました", "Work has been posted"))
+      toast(i18n._(msg`作品を投稿しました`))
     } catch (error) {
       if (error instanceof Error) {
         toast(error.message)

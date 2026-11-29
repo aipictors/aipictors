@@ -2,6 +2,12 @@
  * クリエイター報酬（推しの換金）の数字。aipictors-api の src/lib/creator-payouts/config.ts と合わせる
  * 設計と根拠: aipictors-api の AGENTS.md「クリエイター報酬」
  */
+import {
+  DEFAULT_LOCALE,
+  getLocaleConfig,
+  type SupportedLocale,
+} from "~/lib/i18n/locales"
+
 export const CREATOR_REWARD_TERMS_VERSION = "2026-11-16"
 
 /** 有料コイン 1 枚あたりの報酬（円） */
@@ -104,8 +110,11 @@ export const formatCloseDays = (config: CreatorRewardSummary["config"]) =>
     " 日・",
   )
 
-/** 円の表記。英語の画面は ¥1,000 */
-export const formatYen = (value: number, isEnglish = false) =>
-  isEnglish
-    ? `¥${Math.floor(value).toLocaleString("en-US")}`
-    : `${Math.floor(value).toLocaleString("ja-JP")}円`
+/** 円の表記。日本語は 1,000円、ほかの言語の画面は ¥1,000 */
+export const formatYen = (
+  value: number,
+  locale: SupportedLocale = DEFAULT_LOCALE,
+) =>
+  locale === DEFAULT_LOCALE
+    ? `${Math.floor(value).toLocaleString("ja-JP")}円`
+    : `¥${Math.floor(value).toLocaleString(getLocaleConfig(locale).intlLocale)}`

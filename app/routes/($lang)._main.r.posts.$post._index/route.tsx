@@ -21,7 +21,7 @@ import { SensitiveBlurToggle } from "~/components/sensitive/sensitive-blur"
 import { OwnWorkNotFoundPage } from "~/components/work/own-work-not-found-page"
 import { config, META } from "~/config"
 import { ParamsError } from "~/errors/params-error"
-import { useTranslation } from "~/hooks/use-translation"
+import { useContentText } from "~/hooks/use-content-text"
 import { loaderClient } from "~/lib/loader-client"
 import {
   sensitiveWorkArticleFragment,
@@ -236,7 +236,7 @@ export const meta: MetaFunction = (props) => {
 }
 
 export default function Work() {
-  const t = useTranslation()
+  const t = useContentText()
   const params = useParams()
 
   if (params.post === undefined) {
@@ -261,17 +261,9 @@ export default function Work() {
     ? `${baseUrl}/users/${encodeURIComponent(data.work.user.login)}`
     : undefined
 
-  const title =
-    lang === "en"
-      ? data.work.enTitle && data.work.enTitle.length > 0
-        ? data.work.enTitle
-        : t(data.work.title, data.work.enTitle || undefined)
-      : t(data.work.title, data.work.enTitle || undefined)
+  const title = t.workTitle(data.work.title, data.work.enTitle)
 
-  const descriptionRaw =
-    lang === "en"
-      ? data.work.enDescription || data.work.description || ""
-      : data.work.description || ""
+  const descriptionRaw = t.text(data.work.description, data.work.enDescription)
   const description =
     descriptionRaw.length > 300
       ? `${descriptionRaw.slice(0, 297)}...`

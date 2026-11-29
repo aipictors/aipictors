@@ -1,7 +1,7 @@
 import { useLingui } from "@lingui/react/macro"
 import { useEffect, useRef } from "react"
 import { toast } from "sonner"
-import { containsJapanese, useTranslation } from "~/hooks/use-translation"
+import { containsJapanese } from "~/hooks/use-content-text"
 import { useGenerationContext } from "~/routes/($lang).generation._index/hooks/use-generation-context"
 import { readGenerationPendingPrompt } from "~/routes/($lang).generation._index/utils/generation-simple-entry"
 

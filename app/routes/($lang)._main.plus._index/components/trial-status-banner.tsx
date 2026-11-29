@@ -1,6 +1,6 @@
 import { useLingui } from "@lingui/react/macro"
 import { GiftIcon } from "lucide-react"
-import { useTranslation } from "~/hooks/use-translation"
+import { useLocale } from "~/hooks/use-locale"
 import { DEFAULT_LOCALE } from "~/lib/i18n/locales"
 import { toApproxUsdText } from "~/utils/to-approx-usd-text"
 import { toTrialDateText } from "~/utils/to-trial-date-text"
@@ -18,9 +18,9 @@ type Props = {
  * 無料お試し中の人への案内（いつまで無料か・いつからいくらか・解約の場所）
  */
 export function TrialStatusBanner(props: Props) {
-  const t = useTranslation()
+  const locale = useLocale()
   const { t: tl, i18n } = useLingui()
-  const date = toTrialDateText(props.trialEnd, t.isEnglish)
+  const date = toTrialDateText(props.trialEnd, locale)
   const usd = i18n.locale === DEFAULT_LOCALE ? "" : toApproxUsdText(480)
 
   return (

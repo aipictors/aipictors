@@ -1,6 +1,6 @@
 import { useLingui } from "@lingui/react/macro"
 import { ChevronRightIcon, LightbulbIcon } from "lucide-react"
-import { useTranslation } from "~/hooks/use-translation"
+import { useContentText } from "~/hooks/use-content-text"
 import { Link } from "~/lib/app/locale-router"
 import { toResizedImageUrl } from "~/utils/resized-image-url"
 
@@ -20,10 +20,10 @@ export function HomeDailyThemeCard(props: {
   /** R18 のトップ（リンクを /r に） */
   isSensitive?: boolean
 }) {
-  const t = useTranslation()
+  const t = useContentText()
   const { t: tl } = useLingui()
   const { theme } = props
-  const title = t(theme.title, theme.enTitle || theme.title)
+  const title = t.value(theme.title, theme.enTitle)
   const imageUrl = theme.firstWork?.smallThumbnailImageURL
   return (
     <Link

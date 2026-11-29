@@ -43,7 +43,7 @@ import {
 } from "~/components/ui/dialog"
 import { AuthContext } from "~/contexts/auth-context"
 import { useFollowTimelineView } from "~/hooks/use-global-feed-mode"
-import { useTranslation } from "~/hooks/use-translation"
+import { useContentText, type ContentText } from "~/hooks/use-content-text"
 import { useViewerRatings } from "~/hooks/use-viewer-ratings"
 import { Link, useNavigate } from "~/lib/app/locale-router"
 import { cn } from "~/lib/utils"
@@ -192,7 +192,7 @@ export function FollowTagsFeedContents({
   updateWorks,
 }: FollowTagsFeedContentsProps) {
   const navigate = useNavigate()
-  const t = useTranslation()
+  const t = useContentText()
   const { t: tl } = useLingui()
   const [isTimelineView, setIsTimelineView] = useFollowTimelineView()
 
@@ -378,7 +378,7 @@ function PaginationMode({
 }) {
   const auth = useContext(AuthContext)
   const viewerRatings = useViewerRatings()
-  const _t = useTranslation()
+  const _t = useContentText()
   const [prevDataKey, setPrevDataKey] = useState<string>("")
 
   const offset = page * PER_PAGE
@@ -647,7 +647,7 @@ function FeedContent({
   setIsTimelineView: (v: boolean) => void
   onSelect?: (index: string) => void
 }) {
-  const t = useTranslation()
+  const t = useContentText()
   const [hiddenComments, setHiddenComments] = useState<Record<string, boolean>>(
     {},
   )
@@ -695,7 +695,7 @@ function TimelineView({
   index: _index,
 }: {
   works: NonNullable<PostItem["work"]>[]
-  t: ReturnType<typeof useTranslation>
+  t: ContentText
   hiddenComments: Record<string, boolean>
   subWorksVisible: Record<string, boolean>
   toggleCommentsVisibility: (id: string) => void
@@ -703,6 +703,7 @@ function TimelineView({
   onSelect?: (index: string) => void
   index: number
 }) {
+  const { t: tl } = useLingui()
   return (
     <div className="m-auto w-full space-y-4">
       {works.map((work) => (
@@ -782,11 +783,8 @@ function TimelineView({
                           onClick={() => toggleSubWorksVisibility(work.id)}
                         >
                           {subWorksVisible[work.id]
-                            ? t("閉じる", "Close")
-                            : t(
-                                `もっと見る(${work.subWorks.length})`,
-                                `Show More (${work.subWorks.length})`,
-                              )}
+                            ? tl`閉じる`
+                            : tl`もっと見る(${work.subWorks.length})`}
                         </Button>
                         {subWorksVisible[work.id] &&
                           work.subWorks.map(
@@ -814,7 +812,7 @@ function TimelineView({
                   <div className="flex items-center space-x-4">
                     <LikeButton
                       size={40}
-                      text={t("いいね", "Like")}
+                      text={tl`いいね`}
                       targetWorkId={work.id}
                       targetWorkOwnerUserId={work.user?.id ?? ""}
                       defaultLiked={work.isLiked}
@@ -880,7 +878,7 @@ function GridView({
   works: NonNullable<PostItem["work"]>[]
   onSelect?: (index: string) => void
 }) {
-  const t = useTranslation()
+  const t = useContentText()
   // モバイル最適化: 小さい画面では最適化グリッドを使用
   const isMobile = typeof window !== "undefined" && window.innerWidth < 768
 

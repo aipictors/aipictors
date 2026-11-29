@@ -27,7 +27,7 @@ import {
   DialogTitle,
 } from "~/components/ui/dialog"
 import { AuthContext } from "~/contexts/auth-context"
-import { useTranslation } from "~/hooks/use-translation"
+import { useContentText } from "~/hooks/use-content-text"
 import {
   getAchievementTier,
   onAchievementCheckRequested,
@@ -314,7 +314,7 @@ function AchievementUnlockToast(props: {
   onShare: (highlight: { key: string; name: string } | null) => void
   onDone: () => void
 }) {
-  const t = useTranslation()
+  const t = useContentText()
   const { t: tl, i18n } = useLingui()
   const navigate = useNavigate()
   const tier = getAchievementTier(props.achievement.tier)
@@ -358,7 +358,7 @@ function AchievementUnlockToast(props: {
     remainingMsRef.current -= Date.now() - startedAtRef.current
   }
 
-  const name = t(props.achievement.name, props.achievement.enName)
+  const name = t.value(props.achievement.name, props.achievement.enName)
 
   return (
     <output
@@ -427,7 +427,7 @@ function AchievementUnlockToast(props: {
             </p>
             <p className="truncate font-bold text-base leading-tight">{name}</p>
             <p className="line-clamp-1 text-muted-foreground text-xs">
-              {t(
+              {t.value(
                 props.achievement.description,
                 props.achievement.enDescription,
               )}
@@ -493,7 +493,7 @@ function AchievementBulkDialog(props: {
   onShare: () => void
   onClose: () => void
 }) {
-  const t = useTranslation()
+  const t = useContentText()
   const { t: tl } = useLingui()
   const navigate = useNavigate()
   const onShownRef = useRef(props.onShown)
@@ -551,11 +551,11 @@ function AchievementBulkDialog(props: {
               key={item.key}
               className="flex animate-achievement-cascade justify-center"
               style={{ animationDelay: `${Math.min(index, 30) * 40 + 300}ms` }}
-              title={t(item.name, item.enName)}
+              title={t.value(item.name, item.enName)}
             >
               <AchievementBadge
                 achievementKey={item.key}
-                name={t(item.name, item.enName)}
+                name={t.value(item.name, item.enName)}
                 tier={item.tier}
                 isHidden={item.isHidden}
                 isUnlocked={true}

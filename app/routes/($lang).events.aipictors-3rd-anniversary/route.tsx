@@ -1,5 +1,5 @@
 import { toResizedImageUrl } from "~/utils/resized-image-url"
-import { useTranslation } from "~/hooks/use-translation"
+import { useContentText } from "~/hooks/use-content-text"
 import { Button } from "~/components/ui/button"
 import { Card, CardContent, CardHeader, CardTitle } from "~/components/ui/card"
 import { Badge } from "~/components/ui/badge"
@@ -134,8 +134,8 @@ export const meta: MetaFunction = () => {
   })
 }
 
-export default function Aipictors3rdAnniversary () {
-  const t = useTranslation()
+export default function Aipictors3rdAnniversary() {
+  const t = useContentText()
   const data = useLoaderData<typeof loader>()
   const navigate = useNavigate()
   const [searchParams] = useSearchParams()
@@ -405,7 +405,10 @@ export default function Aipictors3rdAnniversary () {
                     <Card className="overflow-hidden transition-all hover:shadow-xl dark:border-orange-700 dark:bg-gray-900/50">
                       <div className="relative aspect-square overflow-hidden">
                         <img
-                          src={toResizedImageUrl(work.smallThumbnailImageURL, 240)}
+                          src={toResizedImageUrl(
+                            work.smallThumbnailImageURL,
+                            240,
+                          )}
                           alt={t.workTitle(work.title, work.enTitle)}
                           className="h-full w-full object-cover transition-transform duration-300 group-hover:scale-110"
                         />

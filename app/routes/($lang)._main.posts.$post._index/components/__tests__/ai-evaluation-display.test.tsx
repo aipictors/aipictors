@@ -4,10 +4,23 @@ import { fireEvent, render, waitFor } from "@testing-library/react"
 import { MemoryRouter } from "react-router-dom"
 import { AiEvaluationDisplay } from "../ai-evaluation-display"
 
-// useTranslationのモック
-mock.module("~/hooks/use-translation", () => ({
-  useTranslation: () => (jaText: string, _enText: string) => jaText,
-}))
+// 投稿者の文の表示のモック
+mock.module("~/hooks/use-content-text", () => {
+  // 日本語の画面の投稿者の文（そのまま出す）
+  const content = {
+    isEnglish: false,
+    workTitle: (title: string) => title,
+    text: (jaText?: string | null) => jaText ?? "",
+    tag: (name: string) => name,
+    value: (jaText: string) => jaText,
+    pick: <T,>(ja: T) => ja,
+  }
+  return {
+    useContentText: () => content,
+    createContentText: () => content,
+    containsJapanese: () => false,
+  }
+})
 
 // LocalStorageのモック
 const createLocalStorageMock = () => {

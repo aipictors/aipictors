@@ -18,7 +18,7 @@ import {
   BreadcrumbSeparator,
 } from "~/components/ui/breadcrumb"
 import { Button } from "~/components/ui/button"
-import { useTranslation } from "~/hooks/use-translation"
+import { useContentText } from "~/hooks/use-content-text"
 import { Link } from "~/lib/app/locale-router"
 import type { LoraDetail } from "~/lib/lora-details/lora-detail"
 import { officialLoraFamily } from "~/lib/user-models/lora-compat"
@@ -51,15 +51,11 @@ const formatWeight = (value: number) =>
  * 公式 LoRA のページ（作例・紹介・トリガーワード・推奨の強さ・生成ボタン）
  */
 export function OfficialLoraArticle(props: Props) {
-  const t = useTranslation()
+  const t = useContentText()
   const { t: tl } = useLingui()
 
   const name = props.detail?.name ?? props.lora?.name ?? ""
-  const text = props.detail
-    ? t.isEnglish
-      ? props.detail.en
-      : props.detail.ja
-    : null
+  const text = props.detail ? t.pick(props.detail.ja, props.detail.en) : null
   const title = text?.displayName ?? name
   const description = text?.description ?? props.lora?.description ?? ""
   const family = officialLoraFamily(name)
@@ -327,7 +323,7 @@ export function OfficialLoraArticle(props: Props) {
                     <div className="aspect-square w-full rounded-xl bg-muted" />
                   )}
                   <span className="line-clamp-2 text-xs">
-                    {t(item.displayName, item.enDisplayName)}
+                    {t.value(item.displayName, item.enDisplayName)}
                   </span>
                 </Link>
               </li>

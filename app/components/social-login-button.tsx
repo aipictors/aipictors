@@ -1,3 +1,4 @@
+import { useLingui } from "@lingui/react/macro"
 import { useMutation } from "@apollo/client/index"
 import { useNavigate } from "~/lib/app/locale-router"
 import {
@@ -10,7 +11,6 @@ import { graphql } from "gql.tada"
 import { Loader2Icon } from "lucide-react"
 import { type ReactElement, useState } from "react"
 import { Button } from "~/components/ui/button"
-import { useTranslation } from "~/hooks/use-translation"
 import {
   type LoginMethod,
   toSocialLoginErrorMessage,
@@ -34,7 +34,7 @@ type Props = {
  * Googleでログインするなど
  */
 export function SocialLoginButton(props: Props): React.ReactNode {
-  const t = useTranslation()
+  const { i18n } = useLingui()
   const [isInitializedUserProfile] = useMutation(
     isInitializedUserProfileMutation,
   )
@@ -56,7 +56,7 @@ export function SocialLoginButton(props: Props): React.ReactNode {
       )
     } catch (error) {
       setIsSigningIn(false)
-      props.onError?.(toSocialLoginErrorMessage(error, t))
+      props.onError?.(toSocialLoginErrorMessage(error, i18n))
       return
     }
 

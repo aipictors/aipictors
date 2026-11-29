@@ -3,7 +3,7 @@ import { msg } from "@lingui/core/macro"
 import { useLingui } from "@lingui/react/macro"
 import { Badge } from "~/components/ui/badge"
 import { Bug, RefreshCw, Wrench } from "lucide-react"
-import { useTranslation } from "~/hooks/use-translation"
+import { useContentText } from "~/hooks/use-content-text"
 import { cn } from "~/lib/utils"
 import type { FeaturedReleaseTag } from "~/utils/micro-cms-release"
 
@@ -49,7 +49,7 @@ const getReleaseTagMeta = (tag?: string | null) => {
 }
 
 export function ReleaseTagBadge(props: Props) {
-  const t = useTranslation()
+  const t = useContentText()
   const { i18n } = useLingui()
   const meta = getReleaseTagMeta(props.tag)
 
@@ -63,7 +63,7 @@ export function ReleaseTagBadge(props: Props) {
         {knownLabel
           ? i18n._(knownLabel)
           : // CMS で足したタグ
-            t(props.tag, t.text(props.tag) || "News")}
+            t.text(props.tag) || i18n._(RELEASE_TAG_LABELS.お知らせ)}
       </Badge>
     )
   }

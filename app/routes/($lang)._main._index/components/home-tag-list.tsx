@@ -2,7 +2,7 @@ import { useLingui } from "@lingui/react/macro"
 import { type FragmentOf, graphql } from "gql.tada"
 import { LightbulbIcon } from "lucide-react"
 import { useRef } from "react"
-import { useTranslation } from "~/hooks/use-translation"
+import { useContentText } from "~/hooks/use-content-text"
 import { Link } from "~/lib/app/locale-router"
 import { getJstDate } from "~/utils/jst-date"
 
@@ -24,10 +24,15 @@ type Props = {
  */
 export function HomeTagList(props: Props) {
   const today = getJstDate()
-  const t = useTranslation()
+  const t = useContentText()
   const { t: tl } = useLingui()
   const drag = useMouseDragScroll()
   const prefix = props.isSensitive ? "/r" : ""
+
+  // お題の名前（英語などで表せなければ出さない）
+  const themeName = props.themeTitle
+    ? t.tag(props.themeTitle, props.themeEnTitle)
+    : null
 
   return (
     <nav aria-label={tl`おすすめのタグ`}>
@@ -48,11 +53,7 @@ export function HomeTagList(props: Props) {
               className="flex h-10 items-center gap-1.5 rounded-full bg-linear-to-r from-violet-600 to-fuchsia-500 pr-4 pl-3 font-bold text-sm text-white shadow-sm transition-opacity hover:opacity-90"
             >
               <LightbulbIcon className="size-4 shrink-0" />
-              {t.isEnglish
-                ? t.tag(props.themeTitle, props.themeEnTitle)
-                  ? `Today's theme: ${t.tag(props.themeTitle, props.themeEnTitle)}`
-                  : "Today's theme"
-                : `今日のお題「${props.themeTitle}」`}
+              {themeName ? tl`今日のお題「${themeName}」` : tl`今日のお題`}
             </Link>
           </li>
         )}

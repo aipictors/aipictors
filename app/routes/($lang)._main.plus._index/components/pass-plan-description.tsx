@@ -16,7 +16,6 @@ import {
   useFirstMonthOffer,
 } from "~/hooks/use-first-month-offer"
 import { TRIAL_DAYS, useLiteOffer } from "~/hooks/use-lite-offer"
-import { useTranslation } from "~/hooks/use-translation"
 import { DEFAULT_LOCALE } from "~/lib/i18n/locales"
 import { Link } from "~/lib/app/locale-router"
 import { cn } from "~/lib/utils"
@@ -70,7 +69,6 @@ export const planCtaClassName =
  * プランのカード
  */
 export function PassPlanDescription(props: Props) {
-  const t = useTranslation()
   const { t: tl, i18n } = useLingui()
   const isDefaultLocale = i18n.locale === DEFAULT_LOCALE
   const spec = getPlanSpec(props.plan)
@@ -360,7 +358,7 @@ export function PassPlanDescription(props: Props) {
             <span>{tl`広告の非表示・認証マーク`}</span>
           </li>
         )}
-        {toPassFeatures(props.plan, t).map((feature) => (
+        {toPassFeatures(props.plan, i18n).map((feature) => (
           <li key={feature} className="flex items-start gap-2">
             <CheckIcon
               className={cn(

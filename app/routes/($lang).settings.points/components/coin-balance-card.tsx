@@ -7,7 +7,6 @@ import { Button } from "~/components/ui/button"
 import { Label } from "~/components/ui/label"
 import { Skeleton } from "~/components/ui/skeleton"
 import { Switch } from "~/components/ui/switch"
-import { useTranslation } from "~/hooks/use-translation"
 import { PurchasePremiumCoinsDialog } from "~/routes/($lang).settings.points/components/purchase-premium-coins-dialog"
 import { formatExpiry } from "~/routes/($lang).settings.points/utils/coin-ledger"
 import type {
@@ -31,7 +30,6 @@ const getNextLot = (lots: ExpiringCoinLot[], coinType: "FREE" | "PREMIUM") => {
 }
 
 export function CoinBalanceCard(props: Props) {
-  const t = useTranslation()
   const { t: tl, i18n } = useLingui()
   const campaignName = i18n._(COIN_CAMPAIGN.label)
   const campaignPercent = Math.round(COIN_CAMPAIGN.rate * 100)
@@ -42,7 +40,7 @@ export function CoinBalanceCard(props: Props) {
     const lot = getNextLot(lots, coinType)
 
     if (lot) {
-      const when = formatExpiry(lot.expiresAt, nowSeconds, t)
+      const when = formatExpiry(lot.expiresAt, nowSeconds, i18n)
       return tl`${when} に ${lot.amount.toLocaleString()} 枚失効`
     }
 

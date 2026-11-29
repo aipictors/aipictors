@@ -52,6 +52,11 @@ export const isSupportedLocale = (
   value: string | null | undefined,
 ): value is SupportedLocale => LOCALES.some((locale) => locale.code === value)
 
+/** 文字列の言語コード（I18n の locale など）を対応している言語に。対応していなければ日本語 */
+export const toSupportedLocale = (
+  value: string | null | undefined,
+): SupportedLocale => (isSupportedLocale(value) ? value : DEFAULT_LOCALE)
+
 export const getLocaleConfig = (locale: SupportedLocale): LocaleConfig =>
   LOCALES.find((item) => item.code === locale) ?? LOCALES[0]
 
