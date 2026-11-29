@@ -9,8 +9,8 @@ const geminiNanoBanana2CoinCost = 100
 const fluxSchnellCoinCost = 30
 const fluxProCoinCost = 50
 /**
- * MOSS Image 系（公式の MOSS Image・Jib Mix Moss・みんなのモデルの MOSS）は 1 枚 3 倍
- * （サーバーの lib/image-generation-coins.ts の mossImageGenerationCoinMultiplier と同じ。1 枚に SDXL の 5〜8 倍の時間がかかる）
+ * MOSS Image 系（公式の MOSS Image・みんなのモデルの MOSS）は 1 枚 3 倍
+ * （サーバーの lib/image-generation-coins.ts の mossImageGenerationCoinMultiplier と同じ）
  */
 export const mossImageGenerationCoinMultiplier = 3
 
@@ -27,6 +27,28 @@ export const isMossCoinModel = (props: {
   }
   const label = findDitModelLabel(props.modelName)
   return label === "MOSS Image" || label === "Jib Mix Moss"
+}
+
+/**
+ * モデルごとの 1 枚の倍率。1 枚にかかる生成時間に合わせる（サーバーの getGenerationModelCoinMultiplier と同じ）
+ * - SD1.5・SDXL 系（約 10〜20 秒）: 1 倍（10 コイン）
+ * - Jib Mix Moss（約 40 秒）: 2 倍（20 コイン）
+ * - MOSS Image（約 75 秒）・みんなのモデルの MOSS（約 60 秒）・Z-Image Turbo（約 90 秒）: 3 倍（30 コイン）
+ */
+export const getGenerationModelCoinMultiplier = (props: {
+  modelName: string | null | undefined
+  userCheckpointBaseModel?: string | null
+}) => {
+  if (props.userCheckpointBaseModel) {
+    return props.userCheckpointBaseModel === "MOSS"
+      ? mossImageGenerationCoinMultiplier
+      : 1
+  }
+  const label = findDitModelLabel(props.modelName)
+  if (label === "MOSS Image") return mossImageGenerationCoinMultiplier
+  if (label === "Z-Image Turbo") return 3
+  if (label === "Jib Mix Moss") return 2
+  return 1
 }
 
 export type CoinSummaryResponse = {
@@ -126,12 +148,10 @@ export const calcGenerationModelCoinCost = (props: {
   // 高解像度は 1 枚 2 倍（サーバーの lib/image-generation-coins.ts と同じ）
   const multiplier = props.upscaleSize !== null && props.upscaleSize > 1 ? 2 : 1
 
-  const modelMultiplier = isMossCoinModel({
+  const modelMultiplier = getGenerationModelCoinMultiplier({
     modelName: props.modelKey,
     userCheckpointBaseModel: props.userCheckpointBaseModel,
   })
-    ? mossImageGenerationCoinMultiplier
-    : 1
 
   return (
     standardImageGenerationCoinCost *

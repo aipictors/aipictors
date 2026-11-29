@@ -19376,6 +19376,10 @@ msgstr "No stickers match \"{search}\""
 msgid "検索を閉じる"
 msgstr "Close search"
 
+#: app/routes/($lang)._main.models._index/components/image-model-list.tsx
+msgid "1枚 {coinCost}コイン・約{generationSeconds}秒"
+msgstr "{coinCost} coins · about {generationSeconds}s per image"
+
 #: app/components/achievements/achievement-watcher.tsx
 msgctxt "Share my achievement card"
 msgid "実績カードをシェア"
@@ -20191,6 +20195,10 @@ msgstr "{count} tags · {0} creators"
 #: app/routes/($lang)._main.help._index/components/help-sections.ts
 msgid "口座は Stripe が管理（Aipictors は保存しません）"
 msgstr "Stripe keeps your bank details (we never store them)"
+
+#: app/routes/($lang).generation._index/components/config-view/image-model-card.tsx
+msgid "・1枚 約{generationSeconds}秒"
+msgstr " · about {generationSeconds}s per image"
 
 #: app/routes/($lang)._main._index/components/user-navigation-menu-content.tsx
 msgid "ダッシュボード"

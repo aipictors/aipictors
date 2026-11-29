@@ -1,10 +1,8 @@
 import { useLingui } from "@lingui/react/macro"
 import { CoinIcon } from "~/components/coin-icon"
 import { Badge } from "~/components/ui/badge"
-import {
-  isMossCoinModel,
-  mossImageGenerationCoinMultiplier,
-} from "~/routes/($lang).generation._index/utils/generation-submit-coin"
+import { getGenerationModelSeconds } from "~/routes/($lang).generation._index/utils/generation-model-seconds"
+import { getGenerationModelCoinMultiplier } from "~/routes/($lang).generation._index/utils/generation-submit-coin"
 import { toResizedImageUrl } from "~/utils/resized-image-url"
 
 type Props = {
@@ -88,14 +86,17 @@ export function ImageModelCard(props: Props) {
       return 100
     }
 
-    if (isMossCoinModel({ modelName: props.displayName })) {
-      return 10 * mossImageGenerationCoinMultiplier
-    }
-
-    return 10
+    return (
+      10 * getGenerationModelCoinMultiplier({ modelName: props.displayName })
+    )
   }
 
   const coinCost = getCoinCost()
+  // 1 枚のおおよその生成時間（時間のかかるモデルほどコインが多い目安として出す）
+  const generationSeconds = getGenerationModelSeconds({
+    modelName: props.displayName,
+    modelType: props.type,
+  })
 
   return (
     <div className={classes} onClick={props.onSelect} onKeyUp={() => {}}>
@@ -157,6 +158,11 @@ export function ImageModelCard(props: Props) {
             <CoinIcon className="h-4 w-4 shrink-0" />
             <span>{coinCost}</span>
             <span>{t({ message: `コイン`, context: "coins" })}</span>
+            {generationSeconds !== null && (
+              <span className="font-normal text-muted-foreground">
+                {t`・1枚 約${generationSeconds}秒`}
+              </span>
+            )}
           </p>
         )}
         <div className="mt-auto space-y-1">

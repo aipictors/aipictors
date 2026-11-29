@@ -3,10 +3,7 @@ import { SearchIcon } from "lucide-react"
 import { CoinIcon } from "~/components/coin-icon"
 import { Badge } from "~/components/ui/badge"
 import { Button } from "~/components/ui/button"
-import {
-  isMossCoinModel,
-  mossImageGenerationCoinMultiplier,
-} from "~/routes/($lang).generation._index/utils/generation-submit-coin"
+import { getGenerationModelCoinMultiplier } from "~/routes/($lang).generation._index/utils/generation-submit-coin"
 
 type Props = {
   imageURL: string
@@ -32,10 +29,13 @@ export const modelCoinCost = (
   if (name === "Gemini 3.1" || name === "GeminiNanoBanana2") {
     return 100
   }
-  if (isMossCoinModel({ modelName: name, userCheckpointBaseModel })) {
-    return 10 * mossImageGenerationCoinMultiplier
-  }
-  return 10
+  return (
+    10 *
+    getGenerationModelCoinMultiplier({
+      modelName: name,
+      userCheckpointBaseModel,
+    })
+  )
 }
 
 /**
