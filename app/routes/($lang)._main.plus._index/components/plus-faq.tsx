@@ -6,6 +6,7 @@ import {
   AccordionTrigger,
 } from "~/components/ui/accordion"
 import { useTranslation } from "~/hooks/use-translation"
+import { DEFAULT_LOCALE } from "~/lib/i18n/locales"
 import { Link } from "~/lib/app/locale-router"
 import {
   GENERATION_COIN_COST,
@@ -18,17 +19,15 @@ import { toApproxUsdText, USD_PER_JPY } from "~/utils/to-approx-usd-text"
  */
 export function PlusFaq() {
   const t = useTranslation()
-  const { t: tl } = useLingui()
+  const { t: tl, i18n } = useLingui()
   const free = getPlanSpec("FREE")
   const lite = getPlanSpec("LITE")
 
+  const usd = i18n.locale === DEFAULT_LOCALE ? "" : toApproxUsdText(480)
   const trialItem = {
     id: "trial",
     question: tl`7日間の無料お試しはどういう仕組みですか？`,
-    answer: t(
-      "これまで一度も有料プランに入ったことがない方は、ライト（月払い）を7日間無料で試せます（お1人1回）。申込みにはカードの登録が必要です。7日間は料金がかからず、8日目から ¥480/月（税込）で自動更新されます。お試し中にこのページから解約すれば料金はかからず、お試しの終わりまではそのまま使えます。終了の3日前にメールでお知らせします。同じカードでのお試しは1回だけで、2回目は申込みが取り消され、料金は発生しません。以前プランに入っていた方と、スタンダード・プレミアムの月払いは初月半額です。",
-      `If you've never had a paid plan, you can try Lite (monthly) free for 7 days, once per person. You'll need to enter a card to start. Nothing is charged for 7 days; from day 8 it renews automatically at ¥480/mo (${toApproxUsdText(480)}, tax included, charged in JPY). Cancel from this page during the trial and you won't be charged — you keep access until the trial ends. We email you 3 days before it ends. A card can only be used for one trial; a second attempt is cancelled and nothing is charged. If you've had a plan before, or choose Standard or Premium, you get 50% off the first month instead.`,
-    ),
+    answer: tl`これまで一度も有料プランに入ったことがない方は、ライト（月払い）を7日間無料で試せます（お1人1回）。申込みにはカードの登録が必要です。7日間は料金がかからず、8日目から ¥480/月（税込）${usd}で自動更新されます。お試し中にこのページから解約すれば料金はかからず、お試しの終わりまではそのまま使えます。終了の3日前にメールでお知らせします。同じカードでのお試しは1回だけで、2回目は申込みが取り消され、料金は発生しません。以前プランに入っていた方と、スタンダード・プレミアムの月払いは初月半額です。`,
   }
 
   const items = [

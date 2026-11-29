@@ -39,8 +39,10 @@ import { Switch } from "~/components/ui/switch"
 import { Textarea } from "~/components/ui/textarea"
 import { META } from "~/config"
 import { AuthContext } from "~/contexts/auth-context"
+import { useLocale } from "~/hooks/use-locale"
 import { useTranslation } from "~/hooks/use-translation"
 import { Link } from "~/lib/app/locale-router"
+import { DEFAULT_LOCALE, getLocaleConfig } from "~/lib/i18n/locales"
 import {
   type CoinRequest,
   formatCoins,
@@ -63,7 +65,7 @@ export default function RequestDetailPage() {
   const [searchParams] = useSearchParams()
   const auth = useContext(AuthContext)
   const t = useTranslation()
-  const { t: tl } = useLingui()
+  const { t: tl, i18n } = useLingui()
   const id = String(params.request ?? "")
   const [request, setRequest] = useState<CoinRequest | null>(null)
   const [users, setUsers] = useState<RequestUsers>({})
@@ -142,6 +144,15 @@ export default function RequestDetailPage() {
     request.status === "ACCEPTED" &&
     request.dueAt !== null &&
     now > request.dueAt
+  const isDefaultLocale = i18n.locale === DEFAULT_LOCALE
+  const escrowFreeText = formatCoins(
+    request.escrow?.freeCoins ?? 0,
+    !isDefaultLocale,
+  )
+  const escrowPremiumText = formatCoins(
+    request.escrow?.premiumCoins ?? 0,
+    !isDefaultLocale,
+  )
 
   return (
     <div className="mx-auto flex w-full max-w-2xl flex-col gap-4 px-3 pt-4 pb-28 md:px-6">
@@ -256,10 +267,7 @@ export default function RequestDetailPage() {
         </div>
         {request.escrow && (
           <p className="rounded-xl bg-muted/60 px-3 py-2 text-xs">
-            {t(
-              `預かり中のコイン: 無料 ${formatCoins(request.escrow.freeCoins)}・プレミアム ${formatCoins(request.escrow.premiumCoins)}（お断り・キャンセル・期限切れのときは同じ内訳で戻ります）`,
-              `Coins held: Free ${formatCoins(request.escrow.freeCoins, true)} · Premium ${formatCoins(request.escrow.premiumCoins, true)} (returned in the same breakdown if declined, canceled, or expired)`,
-            )}
+            {tl`預かり中のコイン: 無料 ${escrowFreeText}・プレミアム ${escrowPremiumText}（お断り・キャンセル・期限切れのときは同じ内訳で戻ります）`}
           </p>
         )}
       </section>
@@ -437,8 +445,7 @@ function ActionPanel(props: {
   act: ActFn
 }) {
   const { request: r, isCreator, act, busy } = props
-  const t = useTranslation()
-  const { t: tl } = useLingui()
+  const { t: tl, i18n } = useLingui()
   const [mode, setMode] = useState<null | "decline" | "deliver" | "revise">(
     null,
   )
@@ -720,12 +727,13 @@ function ActionPanel(props: {
           : tl`期限までに承諾されませんでした。`,
       ADMIN_CANCELED: tl`運営がキャンセルしました。`,
     }
+    const refundCoinsText = formatCoins(
+      r.priceCoins,
+      i18n.locale !== DEFAULT_LOCALE,
+    )
     const refund = isCreator
       ? ""
-      : t(
-          `${formatCoins(r.priceCoins)} コインは全額戻っています。`,
-          ` All ${formatCoins(r.priceCoins, true)} coins have been returned.`,
-        )
+      : tl`${refundCoinsText} コインは全額戻っています。`
     return (
       <Panel
         title={tl`この依頼は終了しました`}
@@ -755,8 +763,13 @@ function Panel(props: {
 function Settlement(props: { request: CoinRequest; isCreator: boolean }) {
   const t = useTranslation()
   const { t: tl } = useLingui()
+  const locale = useLocale()
   const s = props.request.settlement
   if (!s) return null
+  const earnedYenText = s.earnedYen.toLocaleString(
+    getLocaleConfig(locale).intlLocale,
+  )
+  const feeCoinsText = formatCoins(s.feeCoins, locale !== DEFAULT_LOCALE)
   if (!props.isCreator) {
     return (
       <Panel
@@ -772,12 +785,7 @@ function Settlement(props: { request: CoinRequest; isCreator: boolean }) {
         {s.earnedYen > 0 && (
           <div className="flex justify-between">
             <dt>{tl`報酬（7 日後から振込の対象）`}</dt>
-            <dd className="font-bold">
-              {t(
-                `${s.earnedYen.toLocaleString("ja-JP")} 円`,
-                `¥${s.earnedYen.toLocaleString("en-US")}`,
-              )}
-            </dd>
+            <dd className="font-bold">{tl`${earnedYenText} 円`}</dd>
           </div>
         )}
         {s.premiumCoins > 0 && (
@@ -798,12 +806,7 @@ function Settlement(props: { request: CoinRequest; isCreator: boolean }) {
         )}
         <div className="flex justify-between text-muted-foreground text-xs">
           <dt>{tl`手数料（10%）`}</dt>
-          <dd>
-            {t(
-              `${formatCoins(s.feeCoins)} コイン`,
-              `${formatCoins(s.feeCoins, true)} coins`,
-            )}
-          </dd>
+          <dd>{tl`${feeCoinsText} コイン`}</dd>
         </div>
       </dl>
       {s.earnedYen > 0 && (

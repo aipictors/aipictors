@@ -1,7 +1,7 @@
 import { useLingui } from "@lingui/react/macro"
 import { CheckIcon, ChevronDownIcon, MinusIcon } from "lucide-react"
 import { useState } from "react"
-import { useTranslation } from "~/hooks/use-translation"
+import { DEFAULT_LOCALE } from "~/lib/i18n/locales"
 import { Link } from "~/lib/app/locale-router"
 import { cn } from "~/lib/utils"
 import {
@@ -29,8 +29,8 @@ const MOBILE_ROWS = 10
  * 無料とプランの比較表
  */
 export function PlusComparisonTable() {
-  const t = useTranslation()
-  const { t: tl } = useLingui()
+  const { t: tl, i18n } = useLingui()
+  const isDefaultLocale = i18n.locale === DEFAULT_LOCALE
   const specs = PLAN_KEYS.map((plan) => getPlanSpec(plan))
   // スマホでは 4 プランを横に並べると読めないので、無料と選んだプランの 2 つを並べる
   const [mobilePlan, setMobilePlan] = useState<PlanKey>("STANDARD")
@@ -41,13 +41,12 @@ export function PlusComparisonTable() {
   const rows: Row[] = [
     {
       label: tl({ message: `月額（税込）`, context: "Monthly price" }),
-      value: (spec) =>
-        spec.price > 0
-          ? t(
-              `¥${toMoneyNumberText(spec.price)}`,
-              `¥${toMoneyNumberText(spec.price)} (${toApproxUsdText(spec.price)})`,
-            )
-          : `¥${toMoneyNumberText(spec.price)}`,
+      value: (spec) => {
+        const price = toMoneyNumberText(spec.price)
+        if (spec.price <= 0) return `¥${price}`
+        const usd = isDefaultLocale ? "" : toApproxUsdText(spec.price)
+        return tl`¥${price}${usd}`
+      },
     },
     {
       label: tl`年払い（1か月あたり）`,
@@ -193,7 +192,7 @@ export function PlusComparisonTable() {
                   : "text-muted-foreground",
               )}
             >
-              {t(spec.name, spec.enName)}
+              {isDefaultLocale ? spec.name : spec.enName}
             </button>
           ))}
       </div>
@@ -216,7 +215,7 @@ export function PlusComparisonTable() {
                     isHiddenOnMobile(spec.plan) && "hidden md:table-cell",
                   )}
                 >
-                  {t(spec.name, spec.enName)}
+                  {isDefaultLocale ? spec.name : spec.enName}
                 </th>
               ))}
             </tr>

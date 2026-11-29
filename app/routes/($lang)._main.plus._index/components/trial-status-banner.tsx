@@ -1,6 +1,7 @@
 import { useLingui } from "@lingui/react/macro"
 import { GiftIcon } from "lucide-react"
 import { useTranslation } from "~/hooks/use-translation"
+import { DEFAULT_LOCALE } from "~/lib/i18n/locales"
 import { toApproxUsdText } from "~/utils/to-approx-usd-text"
 import { toTrialDateText } from "~/utils/to-trial-date-text"
 
@@ -18,8 +19,9 @@ type Props = {
  */
 export function TrialStatusBanner(props: Props) {
   const t = useTranslation()
-  const { t: tl } = useLingui()
+  const { t: tl, i18n } = useLingui()
   const date = toTrialDateText(props.trialEnd, t.isEnglish)
+  const usd = i18n.locale === DEFAULT_LOCALE ? "" : toApproxUsdText(480)
 
   return (
     <div className="mb-4 rounded-2xl border border-violet-500/40 bg-violet-500/5 p-4 md:p-5">
@@ -38,17 +40,14 @@ export function TrialStatusBanner(props: Props) {
               <dt className="text-muted-foreground text-xs">
                 {tl`無料の期間`}
               </dt>
-              <dd className="font-bold">{t(`${date} まで`, date)}</dd>
+              <dd className="font-bold">{tl`${date} まで`}</dd>
             </div>
             <div className="rounded-xl bg-background/70 px-3 py-2">
               <dt className="text-muted-foreground text-xs">
                 {tl`その後の料金`}
               </dt>
               <dd className="font-bold">
-                {t(
-                  `${date} から ¥480/月（税込）`,
-                  `¥480/mo from ${date} (${toApproxUsdText(480)})`,
-                )}
+                {tl`${date} から ¥480/月（税込）${usd}`}
               </dd>
             </div>
           </dl>

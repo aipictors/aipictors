@@ -2,7 +2,8 @@ import { useLingui } from "@lingui/react/macro"
 import { Link } from "~/lib/app/locale-router"
 import { type FragmentOf, graphql } from "gql.tada"
 import { Card } from "~/components/ui/card"
-import { useTranslation } from "~/hooks/use-translation"
+import { useLocale } from "~/hooks/use-locale"
+import { DEFAULT_LOCALE } from "~/lib/i18n/locales"
 import { toElapsedTimeEnText } from "~/utils/to-elapsed-time-en-text"
 import { toElapsedTimeText } from "~/utils/to-elapsed-time-text"
 
@@ -11,7 +12,7 @@ type Props = {
 }
 
 export function SenderMessage(props: Props) {
-  const t = useTranslation()
+  const locale = useLocale()
   const { t: tl } = useLingui()
 
   const parseTextWithLinks = (text: string) => {
@@ -54,10 +55,9 @@ export function SenderMessage(props: Props) {
             {props.message.isRead ? tl`既読` : ""}
           </span>
           <p className="text-xs">
-            {t(
-              toElapsedTimeText(props.message.createdAt),
-              toElapsedTimeEnText(props.message.createdAt),
-            )}
+            {locale === DEFAULT_LOCALE
+              ? toElapsedTimeText(props.message.createdAt)
+              : toElapsedTimeEnText(props.message.createdAt)}
           </p>
         </div>
       </div>

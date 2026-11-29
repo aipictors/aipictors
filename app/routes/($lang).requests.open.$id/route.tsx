@@ -193,6 +193,10 @@ export default function OpenRequestPage() {
     await act({ ...body, action: "report", reason }, tl`通報しました`)
   }
 
+  const awardeeName =
+    users[awardTarget?.userId ?? ""]?.name ??
+    tl({ message: `提案者`, context: "the creator" })
+
   return (
     <div className="mx-auto flex w-full max-w-3xl flex-col gap-4 px-3 pt-4 pb-24 md:px-6">
       <Link
@@ -355,10 +359,7 @@ export default function OpenRequestPage() {
           <AlertDialogHeader>
             <AlertDialogTitle>{tl`この提案を採用しますか？`}</AlertDialogTitle>
             <AlertDialogDescription>
-              {t(
-                `${users[awardTarget?.userId ?? ""]?.name ?? "提案者"}さんに報酬が届き、募集は終了します。採用は取り消せません。`,
-                `The reward goes to ${users[awardTarget?.userId ?? ""]?.name ?? "the creator"} and the request closes. This cannot be undone.`,
-              )}
+              {tl`${awardeeName}さんに報酬が届き、募集は終了します。採用は取り消せません。`}
             </AlertDialogDescription>
           </AlertDialogHeader>
           {awardTarget?.imageUrls[0] && (

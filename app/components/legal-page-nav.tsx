@@ -1,7 +1,6 @@
 import { useLingui } from "@lingui/react/macro"
 import { useLocation } from "@remix-run/react"
 import { ChevronRightIcon, ListChecksIcon } from "lucide-react"
-import { useTranslation } from "~/hooks/use-translation"
 import { Link } from "~/lib/app/locale-router"
 import { LEGAL_PAGES } from "~/lib/legal-pages"
 import { parseLocalePath } from "~/utils/locale-path"
@@ -10,8 +9,7 @@ import { parseLocalePath } from "~/utils/locale-path"
  * 規約・ポリシーのページの冒頭に出す「このページの要点」（本文の言い換え。正文は本文）
  */
 export function LegalPageSummary(props: { path: string }) {
-  const t = useTranslation()
-  const { t: tl } = useLingui()
+  const { t: tl, i18n } = useLingui()
   const page = LEGAL_PAGES.find((item) => item.path === props.path)
   if (!page?.points?.length) return null
 
@@ -29,7 +27,7 @@ export function LegalPageSummary(props: { path: string }) {
       </h2>
       <ul className="list-disc space-y-1 pl-5 text-sm leading-6">
         {page.points.map((point) => (
-          <li key={point.ja}>{t(point.ja, point.en)}</li>
+          <li key={point.id}>{i18n._(point)}</li>
         ))}
       </ul>
       <p className="text-muted-foreground text-xs">
@@ -43,8 +41,7 @@ export function LegalPageSummary(props: { path: string }) {
  * 規約・ポリシーのページの下に出す、関連ページへのナビ（使い方ガイドへのリンクつき）
  */
 export function LegalPageNav(props: { currentPath?: string }) {
-  const t = useTranslation()
-  const { t: tl } = useLingui()
+  const { t: tl, i18n } = useLingui()
   const { pathname } = useLocation()
   const currentPath = props.currentPath ?? parseLocalePath(pathname).remainder
 
@@ -64,14 +61,14 @@ export function LegalPageNav(props: { currentPath?: string }) {
                 aria-current="page"
                 className="flex items-center rounded-lg bg-muted px-2 py-1.5 font-semibold text-sm"
               >
-                {t(page.title.ja, page.title.en)}
+                {i18n._(page.title)}
               </span>
             ) : (
               <Link
                 to={page.path}
                 className="flex items-center justify-between gap-2 rounded-lg px-2 py-1.5 text-sm hover:bg-muted"
               >
-                {t(page.title.ja, page.title.en)}
+                {i18n._(page.title)}
                 <ChevronRightIcon
                   aria-hidden
                   className="size-4 shrink-0 text-muted-foreground"

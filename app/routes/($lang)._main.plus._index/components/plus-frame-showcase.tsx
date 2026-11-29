@@ -1,9 +1,11 @@
+import type { MessageDescriptor } from "@lingui/core"
+import { msg } from "@lingui/core/macro"
 import { useLingui } from "@lingui/react/macro"
 import { UserRoundIcon } from "lucide-react"
 import { useContext, useEffect, useRef, useState } from "react"
 import { AuthContext } from "~/contexts/auth-context"
-import { useTranslation } from "~/hooks/use-translation"
 import { Link } from "~/lib/app/locale-router"
+import { DEFAULT_LOCALE } from "~/lib/i18n/locales"
 import { cn } from "~/lib/utils"
 import {
   getPlanSpec,
@@ -13,30 +15,27 @@ import {
 type Frame = {
   /** public/avatar-frames/deco の画像の名前 */
   file: string
-  ja: string
-  en: string
+  label: MessageDescriptor
 }
 
 const groups: { plan: Exclude<PlanKey, "FREE">; frames: Frame[] }[] = [
   {
     plan: "LITE",
     frames: [
-      { file: "plan-lite-silver", ja: "銀細工の輪", en: "Silver filigree" },
+      { file: "plan-lite-silver", label: msg`銀細工の輪` },
       {
         file: "plan-lite-rose",
-        ja: "ローズゴールドの小枝",
-        en: "Rose gold sprig",
+        label: msg`ローズゴールドの小枝`,
       },
     ],
   },
   {
     plan: "STANDARD",
     frames: [
-      { file: "plan-standard-laurel", ja: "黄金の月桂冠", en: "Golden laurel" },
+      { file: "plan-standard-laurel", label: msg`黄金の月桂冠` },
       {
         file: "plan-standard-sapphire",
-        ja: "蒼玉の金環",
-        en: "Sapphire gold ring",
+        label: msg`蒼玉の金環`,
       },
     ],
   },
@@ -45,18 +44,15 @@ const groups: { plan: Exclude<PlanKey, "FREE">; frames: Frame[] }[] = [
     frames: [
       {
         file: "plan-premium-crown",
-        ja: "白金とダイヤの王冠",
-        en: "Platinum diamond crown",
+        label: msg`白金とダイヤの王冠`,
       },
       {
         file: "plan-premium-aurora",
-        ja: "極光の星冠",
-        en: "Aurora star diadem",
+        label: msg`極光の星冠`,
       },
       {
         file: "plan-premium-noir",
-        ja: "漆黒と黄金の王冠",
-        en: "Onyx and gold crown",
+        label: msg`漆黒と黄金の王冠`,
       },
     ],
   },
@@ -69,8 +65,8 @@ const ANIMATED_FILE = "plan-premium-crown"
  * プラン限定のアイコン枠の見本
  */
 export function PlusFrameShowcase() {
-  const t = useTranslation()
-  const { t: tl } = useLingui()
+  const { t: tl, i18n } = useLingui()
+  const isDefaultLocale = i18n.locale === DEFAULT_LOCALE
   const authContext = useContext(AuthContext)
   const ref = useRef<HTMLElement>(null)
   const [isInView, setIsInView] = useState(false)
@@ -113,7 +109,7 @@ export function PlusFrameShowcase() {
             >
               <p className="flex items-baseline justify-between gap-2">
                 <span className="font-bold text-sm">
-                  {t(spec.name, spec.enName)}
+                  {isDefaultLocale ? spec.name : spec.enName}
                 </span>
                 <span className="text-muted-foreground text-xs tabular-nums">
                   {tl`限定 ${group.frames.length}種・合わせて ${spec.avatarFrames}種`}
@@ -162,7 +158,7 @@ export function PlusFrameShowcase() {
                       </span>
                     </span>
                     <span className="line-clamp-2 text-xs leading-4">
-                      {t(frame.ja, frame.en)}
+                      {i18n._(frame.label)}
                     </span>
                   </li>
                 ))}

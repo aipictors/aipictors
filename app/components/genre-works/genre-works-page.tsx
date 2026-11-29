@@ -1,3 +1,4 @@
+import type { MessageDescriptor } from "@lingui/core"
 import { useLingui } from "@lingui/react/macro"
 import { useLocation } from "@remix-run/react"
 import { Link } from "~/lib/app/locale-router"
@@ -64,7 +65,7 @@ const WORK_ROW_SIZES =
  */
 export function GenreWorksPage(props: Props) {
   const t = useTranslation()
-  const { t: tl } = useLingui()
+  const { t: tl, i18n } = useLingui()
   const location = useLocation()
   const isSensitive = props.isSensitive === true
   const genre = toGenreConfig(props.genreKey, isSensitive)
@@ -77,7 +78,7 @@ export function GenreWorksPage(props: Props) {
     `${localePrefix}${isSensitive ? "/r" : ""}${path}`
   /** 生成・モデル・ガイドラインなど、全年齢と R18 で同じページ */
   const toSharedPath = (path: string) => `${localePrefix}${path}`
-  const text = (value: readonly [string, string]) => t(value[0], value[1])
+  const text = (value: MessageDescriptor) => i18n._(value)
 
   const homeUrl = `${config.siteURL}${localePrefix}`
   const sectionUrl = `${homeUrl}${isSensitive ? "/r" : ""}`
@@ -244,7 +245,7 @@ export function GenreWorksPage(props: Props) {
             {text(genre.aboutTitle)}
           </h2>
           {genre.about.map((paragraph) => (
-            <p key={paragraph[0]} className="text-muted-foreground">
+            <p key={paragraph.message} className="text-muted-foreground">
               {text(paragraph)}
             </p>
           ))}
@@ -292,7 +293,7 @@ export function GenreWorksPage(props: Props) {
           <div className="space-y-2">
             {genre.faqs.map((faq) => (
               <details
-                key={faq.question[0]}
+                key={faq.question.message}
                 className="rounded-lg border bg-background p-3"
               >
                 <summary className="cursor-pointer font-semibold">
@@ -362,10 +363,9 @@ function GenreHero(props: {
   toPath: (path: string) => string
   toSharedPath: (path: string) => string
 }) {
-  const t = useTranslation()
-  const { t: tl } = useLingui()
+  const { t: tl, i18n } = useLingui()
   const { genre } = props
-  const text = (value: readonly [string, string]) => t(value[0], value[1])
+  const text = (value: MessageDescriptor) => i18n._(value)
   const isFilmstrip = genre.heroLayout === "filmstrip"
 
   return (
@@ -630,8 +630,7 @@ function GenreSwitcher(props: {
   toPath: (path: string) => string
   isSensitive: boolean
 }) {
-  const t = useTranslation()
-  const { t: tl } = useLingui()
+  const { t: tl, i18n } = useLingui()
 
   return (
     <nav aria-label={tl`テイストの切り替え`}>
@@ -664,9 +663,9 @@ function GenreSwitcher(props: {
                 ) : (
                   <span className="size-8 shrink-0 rounded-full bg-muted" />
                 )}
-                {t(item.label[0], item.label[1])}
+                {i18n._(item.label)}
                 <span className="hidden font-normal text-xs opacity-75 sm:inline">
-                  {t(item.subLabel[0], item.subLabel[1])}
+                  {i18n._(item.subLabel)}
                 </span>
               </Link>
             </li>
@@ -683,16 +682,15 @@ function GenreTastes(props: {
   trendingTags: GenreWorksData["trendingTags"]
   toPath: (path: string) => string
 }) {
-  const t = useTranslation()
-  const { t: tl } = useLingui()
+  const { t: tl, i18n } = useLingui()
   const { genre } = props
 
   return (
     <GenreSection
       id="genre-tastes"
       icon={<HashIcon className="size-5 text-sky-500" />}
-      title={t(genre.tastesTitle[0], genre.tastesTitle[1])}
-      lead={t(genre.tastesLead[0], genre.tastesLead[1])}
+      title={i18n._(genre.tastesTitle)}
+      lead={i18n._(genre.tastesLead)}
       link={{ to: props.toPath("/tags"), label: tl`タグ一覧` }}
     >
       <ul className="grid grid-cols-2 gap-2 empty:hidden sm:grid-cols-4 md:gap-3">
@@ -725,7 +723,7 @@ function GenreTastes(props: {
                   </span>
                   {description && (
                     <span className="block truncate text-[11px] text-white/85 md:text-xs">
-                      {t(description[0], description[1])}
+                      {i18n._(description)}
                     </span>
                   )}
                 </span>
@@ -763,10 +761,9 @@ function GenreHowTo(props: {
   toPath: (path: string) => string
   toSharedPath: (path: string) => string
 }) {
-  const t = useTranslation()
-  const { t: tl } = useLingui()
+  const { t: tl, i18n } = useLingui()
   const { genre } = props
-  const text = (value: readonly [string, string]) => t(value[0], value[1])
+  const text = (value: MessageDescriptor) => i18n._(value)
 
   return (
     <section
@@ -792,7 +789,7 @@ function GenreHowTo(props: {
         <ol className="grid gap-3 md:grid-cols-3">
           {genre.steps.map((step, index) => (
             <li
-              key={step.title[0]}
+              key={step.title.message}
               className="rounded-xl border bg-background/70 p-4 text-sm leading-relaxed"
             >
               <h3 className="mb-1 flex items-center gap-2 font-bold">
@@ -857,8 +854,7 @@ function GenreRelated(props: {
   covers: GenreWorksData["covers"]
   toPath: (path: string) => string
 }) {
-  const t = useTranslation()
-  const { t: tl } = useLingui()
+  const { t: tl, i18n } = useLingui()
   const others = GENRE_KEYS.filter((key) => key !== props.genre.key)
 
   return (
@@ -888,10 +884,10 @@ function GenreRelated(props: {
                 <span className="absolute inset-0 bg-gradient-to-r from-black/70 to-black/10" />
                 <span className="absolute bottom-2.5 left-3 text-white">
                   <span className="block font-bold text-lg md:text-2xl">
-                    {t(item.label[0], item.label[1])}
+                    {i18n._(item.label)}
                   </span>
                   <span className="block text-white/85 text-xs">
-                    {t(item.subLabel[0], item.subLabel[1])}
+                    {i18n._(item.subLabel)}
                   </span>
                 </span>
               </Link>

@@ -2,7 +2,7 @@ import { useLingui } from "@lingui/react/macro"
 import { Loader2 } from "lucide-react"
 import { Button } from "~/components/ui/button"
 import { usePrepaidPass } from "~/hooks/use-prepaid-pass"
-import { useTranslation } from "~/hooks/use-translation"
+import { DEFAULT_LOCALE } from "~/lib/i18n/locales"
 import { getPlanSpec } from "~/routes/($lang)._main.plus._index/utils/plan-specs"
 import { toDateText } from "~/utils/to-date-text"
 import { toMoneyNumberText } from "~/utils/to-money-number-text"
@@ -21,8 +21,8 @@ const PASS_TYPES = ["LITE", "STANDARD", "PREMIUM"] as const
  * 自動更新なしのプラン（1 か月・1 年のパス）の購入。PayPay で払いたい人向け
  */
 export function PrepaidPassPanel(props: Props) {
-  const t = useTranslation()
-  const { t: tl } = useLingui()
+  const { t: tl, i18n } = useLingui()
+  const isDefaultLocale = i18n.locale === DEFAULT_LOCALE
 
   const prepaid = usePrepaidPass()
 
@@ -56,7 +56,9 @@ export function PrepaidPassPanel(props: Props) {
               key={type}
               className="space-y-1.5 rounded-xl border bg-background p-3"
             >
-              <p className="font-bold text-sm">{t(spec.name, spec.enName)}</p>
+              <p className="font-bold text-sm">
+                {isDefaultLocale ? spec.name : spec.enName}
+              </p>
               {(["month", "year"] as const).map((interval) => (
                 <Button
                   key={interval}

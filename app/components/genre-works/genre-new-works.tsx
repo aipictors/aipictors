@@ -20,7 +20,6 @@ import {
 } from "~/components/ui/select"
 import type { GenreConfig } from "~/components/genre-works/genre-works-config"
 import type { GenreWorksData } from "~/components/genre-works/genre-works-loader.server"
-import { useTranslation } from "~/hooks/use-translation"
 import { cn } from "~/lib/utils"
 import { HomeSensitiveWorksSection } from "~/routes/($lang)._main._index/components/home-sensitive-works-section"
 import { HomeViewModeToggles } from "~/routes/($lang)._main._index/components/home-view-mode-toggles"
@@ -63,8 +62,7 @@ const parsePage = (value: string | null) => {
  * - 下のよくある質問まで届くように、最初は「もっと見る」で止め、押したあとは続けて読む
  */
 export function GenreNewWorks(props: Props) {
-  const t = useTranslation()
-  const { t: tl } = useLingui()
+  const { t: tl, i18n } = useLingui()
   const navigate = useNavigate()
   const client = useApolloClient()
   const [searchParams] = useSearchParams()
@@ -299,7 +297,7 @@ export function GenreNewWorks(props: Props) {
           className="flex items-center gap-1.5 font-bold text-lg md:text-xl"
         >
           <SparklesIcon className="size-5 text-primary" />
-          {t(props.genre.newTitle[0], props.genre.newTitle[1])}
+          {i18n._(props.genre.newTitle)}
         </h2>
         <HomeViewModeToggles
           isPagination={isPagination}

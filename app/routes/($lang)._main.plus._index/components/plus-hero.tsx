@@ -6,7 +6,7 @@ import {
   useFirstMonthOffer,
 } from "~/hooks/use-first-month-offer"
 import { TRIAL_DAYS, useLiteOffer } from "~/hooks/use-lite-offer"
-import { useTranslation } from "~/hooks/use-translation"
+import { DEFAULT_LOCALE } from "~/lib/i18n/locales"
 import { Link } from "~/lib/app/locale-router"
 import { planCtaClassName } from "~/routes/($lang)._main.plus._index/components/pass-plan-description"
 import { getPlanSpec } from "~/routes/($lang)._main.plus._index/utils/plan-specs"
@@ -24,10 +24,12 @@ const sampleImages = [
  * プランページの最初の案内
  */
 export function PlusHero() {
-  const t = useTranslation()
-  const { t: tl } = useLingui()
+  const { t: tl, i18n } = useLingui()
   const lite = getPlanSpec("LITE")
   const premium = getPlanSpec("PREMIUM")
+  const { imagesPerRequest } = lite
+  const { dailyFreeCoins, dailyImages } = premium
+  const usd = i18n.locale === DEFAULT_LOCALE ? "" : toApproxUsdText(lite.price)
   const liteOffer = useLiteOffer()
   const isTrial = liteOffer.offer === "trial"
   // 確認中は、お試しとも初月半額とも書かない
@@ -49,7 +51,7 @@ export function PlusHero() {
     },
     {
       icon: WalletIcon,
-      label: t("月額", `Monthly (${toApproxUsdText(lite.price)})`),
+      label: tl`月額${usd}`,
       value: tl`¥${toMoneyNumberText(lite.price)}〜`,
     },
   ]
@@ -85,10 +87,7 @@ export function PlusHero() {
             {tl`無料は1回1枚・1日${getPlanSpec("FREE").dailyImages}枚。プランなら1回${lite.imagesPerRequest}枚・1日最大${premium.dailyImages}枚、広告なし。`}
           </p>
           <p className="mt-4 hidden max-w-2xl text-muted-foreground text-sm leading-relaxed md:block md:text-base">
-            {t(
-              `プランに加入すると、1回の生成で4枚（無料は1枚）。毎日のフリーコインも最大${premium.dailyFreeCoins}コインに増えて、1日最大${premium.dailyImages}枚まで生成できます。広告なしで、もっと気軽に創作を楽しめます。`,
-              `On a plan, every click makes ${lite.imagesPerRequest} images instead of 1, and you can create up to ${premium.dailyImages} images a day. No ads, cancel anytime.`,
-            )}
+            {tl`プランに加入すると、1回の生成で${imagesPerRequest}枚（無料は1枚）。毎日のフリーコインも最大${dailyFreeCoins}コインに増えて、1日最大${dailyImages}枚まで生成できます。広告なしで、もっと気軽に創作を楽しめます。`}
           </p>
           <div className="mt-6 hidden max-w-xl grid-cols-3 gap-2 md:grid">
             {points.map((point) => (

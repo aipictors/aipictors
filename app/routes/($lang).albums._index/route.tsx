@@ -27,7 +27,6 @@ import {
 } from "~/components/ui/select"
 import { config } from "~/config"
 import { AuthContext } from "~/contexts/auth-context"
-import { useTranslation } from "~/hooks/use-translation"
 import { loaderClient } from "~/lib/loader-client"
 import { toAlbumsRating } from "~/routes/($lang).albums._index/albums-rating"
 import { createMeta } from "~/utils/create-meta"
@@ -143,7 +142,6 @@ export const meta: MetaFunction = (props) => {
 }
 
 export default function AlbumsIndex() {
-  const t = useTranslation()
   const { t: tl } = useLingui()
   const data = useLoaderData<typeof loader>()
   const navigate = useNavigate()
@@ -151,6 +149,7 @@ export default function AlbumsIndex() {
   const apolloClient = useApolloClient()
   const authContext = useContext(AuthContext)
   const [searchText, setSearchText] = useState(data.search ?? "")
+  const searchWord = data.search
   const [viewerAlbums, setViewerAlbums] = useState(data.albums)
   const [viewerAlbumsCount, setViewerAlbumsCount] = useState(data.albumsCount)
   const [isViewerQueryLoading, setIsViewerQueryLoading] = useState(false)
@@ -541,11 +540,8 @@ export default function AlbumsIndex() {
           !isClientRefreshing &&
           !(needsViewerFilters && !authContext.isLoggedIn) && (
             <div className="rounded-2xl border border-dashed p-10 text-center text-muted-foreground text-sm">
-              {data.search
-                ? t(
-                    "「{{q}}」に一致するシリーズは見つかりませんでした。別の言葉でお試しください。",
-                    "No series matched “{{q}}”. Try another word.",
-                  ).replace("{{q}}", data.search)
+              {searchWord
+                ? tl`「${searchWord}」に一致するシリーズは見つかりませんでした。別の言葉でお試しください。`
                 : tl`条件に一致するシリーズはありません。`}
             </div>
           )

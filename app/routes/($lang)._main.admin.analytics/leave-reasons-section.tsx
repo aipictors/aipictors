@@ -189,7 +189,7 @@ function LeaveStatsCard(props: {
                         return (
                           <div key={group.id} className="space-y-1">
                             <p className="text-slate-400 text-xs">
-                              {group.question[0]}
+                              {group.question.message}
                             </p>
                             {rows.map((row) => (
                               <div

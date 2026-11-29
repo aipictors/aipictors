@@ -1,3 +1,5 @@
+import type { MessageDescriptor } from "@lingui/core"
+import { msg, plural } from "@lingui/core/macro"
 import { useLingui } from "@lingui/react/macro"
 import {
   CheckIcon,
@@ -15,6 +17,7 @@ import {
 } from "~/hooks/use-first-month-offer"
 import { TRIAL_DAYS, useLiteOffer } from "~/hooks/use-lite-offer"
 import { useTranslation } from "~/hooks/use-translation"
+import { DEFAULT_LOCALE } from "~/lib/i18n/locales"
 import { Link } from "~/lib/app/locale-router"
 import { cn } from "~/lib/utils"
 import {
@@ -53,12 +56,12 @@ type Props = {
   onShowYearly?(): void
 }
 
-const tagline = {
-  FREE: ["まずはお試し", "Try it out"],
-  LITE: ["毎日気軽に生成したい方に", "For everyday creating"],
-  STANDARD: ["しっかり創作したい方に", "For regular creators"],
-  PREMIUM: ["とにかくたくさん生成したい方に", "For high-volume creators"],
-} as const
+const tagline: Record<PlanKey, MessageDescriptor> = {
+  FREE: msg`まずはお試し`,
+  LITE: msg`毎日気軽に生成したい方に`,
+  STANDARD: msg`しっかり創作したい方に`,
+  PREMIUM: msg`とにかくたくさん生成したい方に`,
+}
 
 export const planCtaClassName =
   "h-11 w-full rounded-xl bg-gradient-to-r from-violet-600 to-sky-500 font-bold text-white shadow-lg shadow-violet-500/25 transition-all duration-200 hover:opacity-95 hover:shadow-violet-500/40 active:scale-[0.98] motion-safe:hover:-translate-y-0.5 motion-reduce:transition-none dark:text-white"
@@ -68,8 +71,17 @@ export const planCtaClassName =
  */
 export function PassPlanDescription(props: Props) {
   const t = useTranslation()
-  const { t: tl } = useLingui()
+  const { t: tl, i18n } = useLingui()
+  const isDefaultLocale = i18n.locale === DEFAULT_LOCALE
   const spec = getPlanSpec(props.plan)
+  const planName = isDefaultLocale ? spec.name : spec.enName
+  /** 英語の文にだけ入れるプラン名（日本語の文には出さない） */
+  const targetPlan = isDefaultLocale ? "" : spec.enName
+  const price = toMoneyNumberText(spec.price)
+  const yearlyPrice = toMoneyNumberText(spec.yearlyPrice)
+  const usd = isDefaultLocale ? "" : toApproxUsdText(spec.price)
+  const yearlyUsd = isDefaultLocale ? "" : toApproxUsdText(spec.yearlyPrice)
+  const { imagesPerRequest } = spec
   const isFree = props.plan === "FREE"
   const isButtonVisible = props.isHide !== true
   const isYearly = props.interval === "year" && !isFree
@@ -121,11 +133,9 @@ export function PassPlanDescription(props: Props) {
           {tl`おすすめ`}
         </span>
       )}
-      <p className="font-bold text-lg leading-tight">
-        {t(spec.name, spec.enName)}
-      </p>
+      <p className="font-bold text-lg leading-tight">{planName}</p>
       <p className="mt-0.5 text-muted-foreground text-xs">
-        {t(tagline[props.plan][0], tagline[props.plan][1])}
+        {i18n._(tagline[props.plan])}
       </p>
       {/* 横に並ぶとき（PC）は、どのカードも金額の欄を同じ高さにして、下の枚数とボタンの位置をそろえる */}
       <div className="mt-3 flex @xl:min-h-[5.75rem] flex-col justify-end">
@@ -149,10 +159,7 @@ export function PassPlanDescription(props: Props) {
               </span>
             </p>
             <p className={priceNote}>
-              {t(
-                `年 ¥${toMoneyNumberText(spec.yearlyPrice)}（税込）をまとめてお支払い`,
-                `¥${toMoneyNumberText(spec.yearlyPrice)} billed yearly · ${toApproxUsdText(spec.yearlyPrice)}/year`,
-              )}
+              {tl`年 ¥${yearlyPrice}（税込）をまとめてお支払い${yearlyUsd}`}
             </p>
           </>
         ) : isTrialOffer ? (
@@ -169,10 +176,7 @@ export function PassPlanDescription(props: Props) {
               </span>
             </p>
             <p className={cn(priceNote, "text-foreground/80")}>
-              {t(
-                `その後 ¥${toMoneyNumberText(spec.price)}/月（税込）`,
-                `then ¥${toMoneyNumberText(spec.price)}/mo (${toApproxUsdText(spec.price)})`,
-              )}
+              {tl`その後 ¥${price}/月（税込）${usd}`}
             </p>
           </>
         ) : isFirstMonthOffer ? (
@@ -193,10 +197,7 @@ export function PassPlanDescription(props: Props) {
               </span>
             </p>
             <p className={priceNote}>
-              {t(
-                `2か月目から ¥${toMoneyNumberText(spec.price)}/月（税込）`,
-                `then ¥${toMoneyNumberText(spec.price)}/mo (${toApproxUsdText(spec.price)})`,
-              )}
+              {tl`2か月目から ¥${price}/月（税込）${usd}`}
             </p>
           </>
         ) : (
@@ -210,9 +211,7 @@ export function PassPlanDescription(props: Props) {
               </span>
             </p>
             <p className={priceNote}>
-              {isFree
-                ? tl`ずっと無料`
-                : t("毎月自動で更新", `${toApproxUsdText(spec.price)}/mo`)}
+              {isFree ? tl`ずっと無料` : tl`毎月自動で更新${usd}`}
             </p>
           </>
         )}
@@ -229,7 +228,7 @@ export function PassPlanDescription(props: Props) {
             <span className="font-bold text-fuchsia-700 dark:text-fuchsia-300">
               {`¥${toMoneyNumberText(yearlyPerMonth)}`}
             </span>
-            {t("", "/mo")}
+            {isDefaultLocale ? null : tl`/月`}
           </span>
           <span className="block text-[11px] text-muted-foreground">
             {tl`2か月分おトク →`}
@@ -248,7 +247,7 @@ export function PassPlanDescription(props: Props) {
           <p className="font-extrabold text-2xl tabular-nums">
             {spec.imagesPerRequest}
             <span className="ml-0.5 font-bold text-sm">
-              {t("枚", spec.imagesPerRequest === 1 ? " image" : " images")}
+              {tl`${plural(imagesPerRequest, { other: "枚" })}`}
             </span>
           </p>
         </div>
@@ -256,7 +255,9 @@ export function PassPlanDescription(props: Props) {
           <p className="text-[11px] text-muted-foreground">{tl`1日の生成`}</p>
           <p className="font-extrabold text-2xl tabular-nums">
             {spec.dailyImages}
-            <span className="ml-0.5 font-bold text-sm">{t("枚", "")}</span>
+            <span className="ml-0.5 font-bold text-sm">
+              {isDefaultLocale && tl`枚`}
+            </span>
           </p>
         </div>
       </div>
@@ -276,14 +277,11 @@ export function PassPlanDescription(props: Props) {
             </Button>
           ) : props.isLoggedOut ? (
             <LoginDialogButton
-              description={t(
+              description={
                 isTrialOffer
-                  ? `ログインすると、そのまま${spec.name}の無料お試しの手続きへ進みます（以前プランに入っていた方は初月半額になります）。`
-                  : `ログインすると、そのまま${spec.name}の決済画面へ進みます。`,
-                isTrialOffer
-                  ? `Log in or create a free account, and we'll take you straight to your ${spec.enName} free trial. (If you've had a plan before, you'll get 50% off the first month instead.)`
-                  : `Log in or create a free account, and we'll take you straight to checkout for ${spec.enName}.`,
-              )}
+                  ? tl`ログインすると、そのまま${planName}の無料お試しの手続きへ進みます（以前プランに入っていた方は初月半額になります）。`
+                  : tl`ログインすると、そのまま${planName}の決済画面へ進みます。`
+              }
               triggerChildren={
                 <Button
                   className={planCtaClassName}
@@ -291,7 +289,7 @@ export function PassPlanDescription(props: Props) {
                 >
                   {isTrialOffer
                     ? tl`${TRIAL_DAYS}日間無料で試す`
-                    : t("ログインして登録する", `Get ${spec.enName}`)}
+                    : tl`ログインして登録する${targetPlan}`}
                 </Button>
               }
             />
@@ -312,13 +310,13 @@ export function PassPlanDescription(props: Props) {
               ) : props.isDisabled ? (
                 tl`準備中`
               ) : isYearly ? (
-                t("年払いで登録する", `Get ${spec.enName} yearly`)
+                tl`年払いで登録する${targetPlan}`
               ) : isTrialOffer ? (
                 tl`${TRIAL_DAYS}日間無料で試す`
               ) : isFirstMonthOffer ? (
                 tl`初月¥${toMoneyNumberText(firstMonthPrice)}ではじめる`
               ) : (
-                t(`${spec.name}に登録する`, `Get ${spec.enName}`)
+                tl`${planName}に登録する`
               )}
             </Button>
           )}

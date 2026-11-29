@@ -22,7 +22,9 @@ import { useLiteOffer } from "~/hooks/use-lite-offer"
 import { useStandardUpgradeOffer } from "~/hooks/use-member-plan-change"
 import { usePrepaidPass } from "~/hooks/use-prepaid-pass"
 import { useTranslation } from "~/hooks/use-translation"
+import { useLocale } from "~/hooks/use-locale"
 import { Link } from "~/lib/app/locale-router"
+import { DEFAULT_LOCALE, getLocaleConfig } from "~/lib/i18n/locales"
 import { cn } from "~/lib/utils"
 import { PassBenefitList } from "~/routes/($lang)._main.plus._index/components/pass-benefit-list"
 import { PassImageGenerationBenefitList } from "~/routes/($lang)._main.plus._index/components/pass-image-generation-benefit-list"
@@ -86,7 +88,9 @@ async function parseActionResponse<T>(response: Response): Promise<{
 
 export function PlusForm() {
   const t = useTranslation()
-  const { t: tl } = useLingui()
+  const { t: tl, i18n } = useLingui()
+  const isDefaultLocale = i18n.locale === DEFAULT_LOCALE
+  const { intlLocale } = getLocaleConfig(useLocale())
   // 英語の画面では、日付とプラン名を英語にする
   const toDate = (time: number) => toTrialDateText(time, t.isEnglish)
   const toName = (type: "LITE" | "STANDARD" | "PREMIUM" | "TWO_DAYS") =>
@@ -193,10 +197,8 @@ export function PlusForm() {
         return
       }
       toast(
-        t(
-          json?.error ?? "お支払い方法の変更画面を開けませんでした。",
-          "We couldn't open the page to change your payment method.",
-        ),
+        (isDefaultLocale ? json?.error : undefined) ??
+          tl`お支払い方法の変更画面を開けませんでした。`,
       )
     } catch {
       toast(tl`お支払い方法の変更画面を開けませんでした。`)
@@ -255,10 +257,8 @@ export function PlusForm() {
 
       if (!ok || json?.error || !json?.data) {
         toast(
-          t(
-            json?.error ?? "解約に失敗しました。",
-            "We couldn't cancel your plan.",
-          ),
+          (isDefaultLocale ? json?.error : undefined) ??
+            tl`解約に失敗しました。`,
         )
         return
       }
@@ -321,30 +321,24 @@ export function PlusForm() {
       }>(response)
       if (!ok || json?.error || !json?.data) {
         toast(
-          t(
-            json?.error ??
-              "休止の手続きに失敗しました。時間をおいてもう一度お試しください。",
-            "We couldn't pause your plan. Please try again in a moment.",
-          ),
+          (isDefaultLocale ? json?.error : undefined) ??
+            tl`休止の手続きに失敗しました。時間をおいてもう一度お試しください。`,
         )
         return
       }
       setPause(json.data)
       setIsRetentionOpen(false)
+      const toPauseDate = isDefaultLocale ? toDateText : toDate
+      const pausedFrom = toPauseDate(json.data.pausedFrom)
+      const resumesAt = toPauseDate(json.data.nextBillingAt)
       toast(
-        t(
-          `${toDateText(json.data.pausedFrom)} から1か月休止します。${toDateText(json.data.nextBillingAt)} に自動で再開します。`,
-          `Your plan pauses for one month from ${toDate(json.data.pausedFrom)} and resumes automatically on ${toDate(json.data.nextBillingAt)}.`,
-        ),
+        tl`${pausedFrom} から1か月休止します。${resumesAt} に自動で再開します。`,
       )
     } catch (error) {
       toast(
-        t(
-          error instanceof Error
-            ? error.message
-            : "休止の手続きに失敗しました。",
-          "We couldn't pause your plan.",
-        ),
+        isDefaultLocale && error instanceof Error
+          ? error.message
+          : tl`休止の手続きに失敗しました。`,
       )
     } finally {
       setIsSubmitting(false)
@@ -364,10 +358,8 @@ export function PlusForm() {
       )
       if (!ok || json?.error) {
         toast(
-          t(
-            json?.error ?? "休止の取り消しに失敗しました。",
-            "We couldn't undo the pause.",
-          ),
+          (isDefaultLocale ? json?.error : undefined) ??
+            tl`休止の取り消しに失敗しました。`,
         )
         return
       }
@@ -376,12 +368,9 @@ export function PlusForm() {
       toast(tl`休止を取り消しました。これまでどおり続きます。`)
     } catch (error) {
       toast(
-        t(
-          error instanceof Error
-            ? error.message
-            : "休止の取り消しに失敗しました。",
-          "We couldn't undo the pause.",
-        ),
+        isDefaultLocale && error instanceof Error
+          ? error.message
+          : tl`休止の取り消しに失敗しました。`,
       )
     } finally {
       setIsSubmitting(false)
@@ -419,10 +408,8 @@ export function PlusForm() {
 
       if (!ok || json?.error || !json?.data) {
         toast(
-          t(
-            json?.error ?? "解約取り消しに失敗しました。",
-            "We couldn't undo the cancellation.",
-          ),
+          (isDefaultLocale ? json?.error : undefined) ??
+            tl`解約取り消しに失敗しました。`,
         )
         return
       }
@@ -483,10 +470,8 @@ export function PlusForm() {
 
       if (!ok || json?.error || !json?.data) {
         toast(
-          t(
-            json?.error ?? "プラン変更に失敗しました。",
-            "We couldn't change your plan.",
-          ),
+          (isDefaultLocale ? json?.error : undefined) ??
+            tl`プラン変更に失敗しました。`,
         )
         return
       }
@@ -569,10 +554,8 @@ export function PlusForm() {
       if (!ok || json?.error || !json?.data) {
         setIsPlanChangeDialogOpen(false)
         toast(
-          t(
-            json?.error ?? "プラン変更内容の確認に失敗しました。",
-            "We couldn't load the details of the plan change.",
-          ),
+          (isDefaultLocale ? json?.error : undefined) ??
+            tl`プラン変更内容の確認に失敗しました。`,
         )
         return
       }
@@ -597,6 +580,23 @@ export function PlusForm() {
   const nextDateText = currentPass ? toDate(currentPass.periodEnd) : ""
 
   const currentPassName = currentPass ? toName(currentPass.type) : ""
+  // 日本語の画面は桁区切りなし（英語は桁区切りあり）
+  const currentPassPrice = currentPass
+    ? isDefaultLocale
+      ? String(currentPass.price)
+      : currentPass.price.toLocaleString(intlLocale)
+    : ""
+  const upgradeFirstMonthPrice =
+    planChangePreview?.upgradeOffer?.firstMonthYen.toLocaleString(intlLocale)
+  const renewalAmount = planChangePreview?.renewalAmountJpy ?? 0
+  const standardFirstMonthPrice =
+    standardUpgradeOffer?.firstMonthYen.toLocaleString(intlLocale)
+  const unpaidPassName = unpaidInvoice
+    ? toName(
+        unpaidInvoice.passType as "LITE" | "STANDARD" | "PREMIUM" | "TWO_DAYS",
+      )
+    : ""
+  const unpaidAmount = unpaidInvoice?.amount.toLocaleString() ?? ""
 
   // 更新のたびに付く継続ボーナス（プレミアムコイン）
   const loyaltyCoins =
@@ -785,10 +785,7 @@ export function PlusForm() {
                   {planChangePreview?.upgradeOffer ? (
                     <>
                       <p className="font-bold text-fuchsia-700 dark:text-fuchsia-300">
-                        {t(
-                          `ライトの方だけの初月 ¥${planChangePreview.upgradeOffer.firstMonthYen.toLocaleString("ja-JP")} が適用されます。`,
-                          `Lite members get the first month for ¥${planChangePreview.upgradeOffer.firstMonthYen.toLocaleString("en-US")}.`,
-                        )}
+                        {tl`ライトの方だけの初月 ¥${upgradeFirstMonthPrice} が適用されます。`}
                       </p>
                       <p>
                         {tl`今回の決済額は ${planChangePreview.chargedNowAmountJpy}円 です（${currentPassName}の残りの日数分を差し引き済み）。今日から1か月が新しい期間になり、その後は月額 ${planChangePreview.upgradeOffer.regularYen}円 で継続されます。`}
@@ -803,10 +800,9 @@ export function PlusForm() {
                           : tl`今回は即時請求は発生しません。`}
                       </p>
                       <p>
-                        {t(
-                          `次回更新日 ${nextDateText} 以降は、${planChangePreview?.interval === "year" ? "年額" : "月額"} ${planChangePreview?.renewalAmountJpy ?? 0}円 で継続されます。`,
-                          `From your next renewal on ${nextDateText}, it continues at ¥${planChangePreview?.renewalAmountJpy ?? 0} a ${planChangePreview?.interval === "year" ? "year" : "month"}.`,
-                        )}
+                        {planChangePreview?.interval === "year"
+                          ? tl`次回更新日 ${nextDateText} 以降は、年額 ${renewalAmount}円 で継続されます。`
+                          : tl`次回更新日 ${nextDateText} 以降は、月額 ${renewalAmount}円 で継続されます。`}
                       </p>
                     </>
                   )}
@@ -923,12 +919,7 @@ export function PlusForm() {
                     <span className="mr-2 mb-2 rounded-full bg-gray-200 px-3 py-1 font-semibold text-gray-700 text-sm dark:bg-gray-700 dark:text-gray-200">
                       {tl`次回の請求額`}
                     </span>
-                    <p>
-                      {t(
-                        `${currentPass.price}円（税込）`,
-                        `¥${currentPass.price.toLocaleString()} (tax included)`,
-                      )}
-                    </p>
+                    <p>{tl`${currentPassPrice}円（税込）`}</p>
                   </div>
                 )}
                 {!isCancelScheduled && !isManagedElsewhere && (
@@ -1013,10 +1004,7 @@ export function PlusForm() {
                       disabled={isSubmitting}
                     >
                       {standardUpgradeOffer && !isManagedElsewhere
-                        ? t(
-                            `スタンダードに変更する（初月¥${standardUpgradeOffer.firstMonthYen.toLocaleString("ja-JP")}）`,
-                            `Switch to Standard (¥${standardUpgradeOffer.firstMonthYen.toLocaleString("en-US")} first month)`,
-                          )
+                        ? tl`スタンダードに変更する（初月¥${standardFirstMonthPrice}）`
                         : tl`スタンダードに変更する`}
                     </Button>
                   )}
@@ -1114,10 +1102,7 @@ export function PlusForm() {
           </CardHeader>
           <CardContent className="flex flex-col gap-3 text-sm">
             <p>
-              {t(
-                `${toPassName(unpaidInvoice.passType as "LITE" | "STANDARD" | "PREMIUM" | "TWO_DAYS")}（${unpaidInvoice.amount.toLocaleString()}円）の更新のお支払いができなかったため、プランが一時停止しています。`,
-                `We couldn't take the renewal payment for ${toName(unpaidInvoice.passType as "LITE" | "STANDARD" | "PREMIUM" | "TWO_DAYS")} (¥${unpaidInvoice.amount.toLocaleString()}), so your plan is on hold.`,
-              )}
+              {tl`${unpaidPassName}（${unpaidAmount}円）の更新のお支払いができなかったため、プランが一時停止しています。`}
             </p>
             <p>
               {tl`下のボタンからお支払いいただくと、すぐにプランが再開されます。カードの残高不足の場合は、別のカードを入力してお支払いいただけます。`}

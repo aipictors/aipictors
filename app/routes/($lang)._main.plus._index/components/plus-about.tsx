@@ -1,10 +1,11 @@
+import { useLingui } from "@lingui/react/macro"
 import { getAnalytics, logEvent } from "firebase/analytics"
 import { useEffect, useRef, useState } from "react"
 import { toast } from "sonner"
 import { config } from "~/config"
 import { useLiteOffer } from "~/hooks/use-lite-offer"
 import { usePassCheckout } from "~/hooks/use-pass-checkout"
-import { useTranslation } from "~/hooks/use-translation"
+import { DEFAULT_LOCALE } from "~/lib/i18n/locales"
 import type { IntrospectionEnum } from "~/lib/introspection-enum"
 import { PassPlanList } from "~/routes/($lang)._main.plus._index/components/pass-plan-list"
 import { PlusStickyCta } from "~/routes/($lang)._main.plus._index/components/plus-sticky-cta"
@@ -46,7 +47,7 @@ type Props = {
 }
 
 export function PlusAbout(props: Props) {
-  const t = useTranslation()
+  const { t: tl, i18n } = useLingui()
 
   const checkout = usePassCheckout()
 
@@ -143,12 +144,8 @@ export function PlusAbout(props: Props) {
     if (pending === null) return
     setBillingInterval(pending.interval)
     const spec = getPlanSpec(pending.passType)
-    toast(
-      t(
-        `${spec.name}の決済画面へ進みます…`,
-        `Taking you to checkout for ${spec.enName}…`,
-      ),
-    )
+    const planName = i18n.locale === DEFAULT_LOCALE ? spec.name : spec.enName
+    toast(tl`${planName}の決済画面へ進みます…`)
     void startCheckout(
       pending.passType,
       pending.interval,

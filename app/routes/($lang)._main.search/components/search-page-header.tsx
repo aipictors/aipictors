@@ -1,7 +1,7 @@
 import { useLingui } from "@lingui/react/macro"
 import { ChevronRightIcon } from "lucide-react"
-import { useTranslation } from "~/hooks/use-translation"
 import { Link } from "~/lib/app/locale-router"
+import { DEFAULT_LOCALE } from "~/lib/i18n/locales"
 import { TEXT_SEARCH_COUNT_LIMIT } from "~/lib/work-text-search-constants"
 import type { SearchLoaderData } from "~/routes/($lang)._main.search/search-loader.server"
 import type { SearchFilterChange } from "~/routes/($lang)._main.search/utils/search-filters"
@@ -14,9 +14,16 @@ export function SearchPageHeader(props: {
   navigateToSearch: (tagName?: string | null, next?: SearchFilterChange) => void
   pagePrefix: string
 }) {
-  const t = useTranslation()
-  const { t: tl } = useLingui()
+  const { t: tl, i18n } = useLingui()
   const { data, navigateToSearch, pagePrefix } = props
+  const searchQuery = data.searchQuery
+  const isOverLimit =
+    data.mode === "text" && data.worksCount >= TEXT_SEARCH_COUNT_LIMIT
+  // 日本語は上限を超えたら「上限の数件以上」、英語はいつも件数そのもの
+  const worksCountText =
+    isOverLimit && i18n.locale === DEFAULT_LOCALE
+      ? TEXT_SEARCH_COUNT_LIMIT.toLocaleString()
+      : data.worksCount.toLocaleString()
 
   return (
     <div className="mb-4">
@@ -30,16 +37,11 @@ export function SearchPageHeader(props: {
         </h1>
         <p className="mt-1 text-muted-foreground text-sm">
           {data.searchQuery
-            ? t(
-                data.mode === "text"
-                  ? `タイトル・説明に「${data.searchQuery}」を含む作品 ${
-                      data.worksCount >= TEXT_SEARCH_COUNT_LIMIT
-                        ? `${TEXT_SEARCH_COUNT_LIMIT.toLocaleString()}件以上`
-                        : `${data.worksCount.toLocaleString()}件`
-                    }`
-                  : `タグ「${data.searchQuery}」の作品 ${data.worksCount.toLocaleString()}件`,
-                `${data.worksCount.toLocaleString()} works`,
-              )
+            ? data.mode === "text"
+              ? isOverLimit
+                ? tl`タイトル・説明に「${searchQuery}」を含む作品 ${worksCountText}件以上`
+                : tl`タイトル・説明に「${searchQuery}」を含む作品 ${worksCountText}件`
+              : tl`タグ「${searchQuery}」の作品 ${worksCountText}件`
             : tl`キーワードを入力するか、人気のタグから選んでください`}
         </p>
         {data.searchQuery && (

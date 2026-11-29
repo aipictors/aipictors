@@ -1,3 +1,4 @@
+import { plural } from "@lingui/core/macro"
 import { useLingui } from "@lingui/react/macro"
 import { useLocation } from "@remix-run/react"
 import { CheckIcon, Loader2, SparklesIcon, XIcon } from "lucide-react"
@@ -10,6 +11,7 @@ import {
 } from "~/hooks/use-subscription-summary"
 import { useTranslation } from "~/hooks/use-translation"
 import { Link } from "~/lib/app/locale-router"
+import { DEFAULT_LOCALE } from "~/lib/i18n/locales"
 import { cn } from "~/lib/utils"
 import { postAsViewer } from "~/lib/viewer-request-headers"
 import {
@@ -77,7 +79,7 @@ type EndingProps = {
  */
 export function PlanEndingNotice(props: EndingProps) {
   const t = useTranslation()
-  const { t: tl } = useLingui()
+  const { t: tl, i18n } = useLingui()
   const { pathname } = useLocation()
   const isHiddenPath =
     props.variant === "floating" &&
@@ -111,6 +113,7 @@ export function PlanEndingNotice(props: EndingProps) {
   if (!isPlanKey(summary.type)) return null
 
   const spec = getPlanSpec(summary.type)
+  const planName = i18n.locale === DEFAULT_LOCALE ? spec.name : spec.enName
   const date = toTrialDateText(periodEnd, t.isEnglish)
   const daysLeft = Math.max(1, Math.ceil((periodEnd - now) / DAY))
 
@@ -140,10 +143,7 @@ export function PlanEndingNotice(props: EndingProps) {
       trackGrowthEvent("ending_keep", props.variant)
       setIsClosed(true)
       toast(
-        t(
-          `解約を取り消しました。${spec.name}プランを引き続きご利用いただけます。`,
-          `Cancellation undone. Your ${spec.enName} plan continues.`,
-        ),
+        tl`解約を取り消しました。${planName}プランを引き続きご利用いただけます。`,
       )
     } catch (_error) {
       toast(
@@ -157,10 +157,9 @@ export function PlanEndingNotice(props: EndingProps) {
   const body = (
     <div className="relative rounded-xl border border-amber-500/40 bg-amber-50 p-3 pr-9 text-sm shadow-sm dark:bg-amber-950/60">
       <p className="font-bold">
-        {t(
-          `${spec.name}プランは ${date} に終了します（あと${daysLeft}日）`,
-          `Your ${spec.enName} plan ends on ${date} (${daysLeft} day${daysLeft === 1 ? "" : "s"} left)`,
-        )}
+        {tl`${plural(daysLeft, {
+          other: `${planName}プランは ${date} に終了します（あと${daysLeft}日）`,
+        })}`}
       </p>
       <p className="mt-0.5 text-muted-foreground text-xs">
         {tl`終了後は 1回${spec.imagesPerRequest}枚・1日${spec.dailyImages}枚の生成と広告なしが使えなくなります。続ける場合は、解約を取り消せます。`}
@@ -239,8 +238,7 @@ export function PlanEndingNotice(props: EndingProps) {
  * 入った直後に使い方が分からないまま終わっているので、使う画面で伝える
  */
 export function NewMemberGuide(props: { className?: string }) {
-  const t = useTranslation()
-  const { t: tl } = useLingui()
+  const { t: tl, i18n } = useLingui()
   const summary = useSubscriptionSummary()
   const [isClosed, setIsClosed] = useState(true)
 
@@ -269,6 +267,7 @@ export function NewMemberGuide(props: { className?: string }) {
   if (!isVisible || summary === null || !isPlanKey(summary.type)) return null
 
   const spec = getPlanSpec(summary.type)
+  const planName = i18n.locale === DEFAULT_LOCALE ? spec.name : spec.enName
 
   const items = [
     tl`同時生成枚数を${spec.imagesPerRequest}枚にすると、1回で${spec.imagesPerRequest}枚まとめて作れます`,
@@ -287,10 +286,7 @@ export function NewMemberGuide(props: { className?: string }) {
     >
       <p className="flex items-center gap-1.5 font-bold">
         <SparklesIcon className="size-4 text-violet-500" />
-        {t(
-          `${spec.name}プランが使えます。まずはここから`,
-          `Your ${spec.enName} plan is active — start here`,
-        )}
+        {tl`${planName}プランが使えます。まずはここから`}
       </p>
       <ul className="mt-1.5 space-y-1 text-xs">
         {items.map((text) => (

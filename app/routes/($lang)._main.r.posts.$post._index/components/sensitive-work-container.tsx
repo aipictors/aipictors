@@ -10,6 +10,7 @@ import { AuthContext } from "~/contexts/auth-context"
 import { NO_VIEW_CONTEXT, useCountWorkView } from "~/hooks/use-count-work-view"
 import { useLayoutVariant } from "~/hooks/use-layout-variant"
 import { useTranslation } from "~/hooks/use-translation"
+import { DEFAULT_LOCALE } from "~/lib/i18n/locales"
 import { Link, useNavigate } from "~/lib/app/locale-router"
 import {
   HomeAwardWorksSection,
@@ -205,13 +206,15 @@ export function SensitiveWorkContainer(props: Props) {
     passData?.type === "PREMIUM"
 
   const t = useTranslation()
-  const { t: tl } = useLingui()
+  const { t: tl, i18n } = useLingui()
   const randomTagLabel = randomTag
     ? t.tag(
         randomTag,
         work?.enTagNames?.[work.tagNames.indexOf(randomTag)] ?? null,
       )
     : null
+  const isDefaultLocale = i18n.locale === DEFAULT_LOCALE
+  const randomTagName = isDefaultLocale ? randomTag : randomTagLabel
 
   if (work === null || work.isDeleted === true) {
     return null
@@ -404,12 +407,9 @@ export function SensitiveWorkContainer(props: Props) {
               <div className="space-y-3">
                 <div className="flex items-center justify-between gap-3">
                   <h2 className="truncate font-bold text-base">
-                    {t(
-                      `#${randomTag} のおすすめ`,
-                      randomTagLabel
-                        ? `More #${randomTagLabel}`
-                        : "Recommended works",
-                    )}
+                    {isDefaultLocale || randomTagName
+                      ? tl`#${randomTagName} のおすすめ`
+                      : tl`おすすめ作品`}
                   </h2>
                   <Link
                     to={`/r/tags/${encodeURIComponent(randomTag)}`}

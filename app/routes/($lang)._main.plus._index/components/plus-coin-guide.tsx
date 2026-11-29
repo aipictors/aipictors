@@ -1,6 +1,6 @@
 import { useLingui } from "@lingui/react/macro"
 import { CoinsIcon } from "lucide-react"
-import { useTranslation } from "~/hooks/use-translation"
+import { DEFAULT_LOCALE } from "~/lib/i18n/locales"
 import {
   GENERATION_COIN_COST,
   getPlanSpec,
@@ -12,8 +12,8 @@ import { toMoneyNumberText } from "~/utils/to-money-number-text"
  * コインの仕組み
  */
 export function PlusCoinGuide() {
-  const t = useTranslation()
-  const { t: tl } = useLingui()
+  const { t: tl, i18n } = useLingui()
+  const isDefaultLocale = i18n.locale === DEFAULT_LOCALE
   const free = getPlanSpec("FREE")
   const standard = getPlanSpec("STANDARD")
 
@@ -61,7 +61,9 @@ export function PlusCoinGuide() {
               key={plan}
               className="rounded-2xl border bg-card p-3 text-center"
             >
-              <p className="font-bold text-sm">{t(spec.name, spec.enName)}</p>
+              <p className="font-bold text-sm">
+                {isDefaultLocale ? spec.name : spec.enName}
+              </p>
               <p className="mt-1 flex items-center justify-center gap-1 font-extrabold text-xl">
                 <CoinsIcon className="size-4 text-amber-500" />
                 {toMoneyNumberText(spec.dailyFreeCoins)}

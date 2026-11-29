@@ -1,3 +1,4 @@
+import { msg, plural } from "@lingui/core/macro"
 import { useLingui } from "@lingui/react/macro"
 import type {
   HeadersFunction,
@@ -42,10 +43,10 @@ export const meta: MetaFunction = (props) =>
   createMeta(META.REQUEST_PLANS, undefined, props.params.lang)
 
 const SORTS = [
-  { value: "popular", ja: "人気", en: "Popular" },
-  { value: "new", ja: "新着", en: "Newest" },
-  { value: "price_asc", ja: "安い順", en: "Lowest price" },
-  { value: "fast", ja: "納期が早い", en: "Fastest delivery" },
+  { value: "popular", label: msg`人気` },
+  { value: "new", label: msg({ message: `新着`, context: "Newest" }) },
+  { value: "price_asc", label: msg`安い順` },
+  { value: "fast", label: msg`納期が早い` },
 ]
 const PRICES = [500, 1000, 3000, 10000]
 const DAYS = [3, 7, 14]
@@ -75,7 +76,7 @@ export default function RequestPlansPage() {
   const navigation = useNavigation()
   const contentMode = useContentMode()
   const t = useTranslation()
-  const { t: tl } = useLingui()
+  const { t: tl, i18n } = useLingui()
   const category = searchParams.get("category") ?? ""
   const sort = searchParams.get("sort") ?? "popular"
   const maxPrice = searchParams.get("maxPrice") ?? ""
@@ -136,10 +137,7 @@ export default function RequestPlansPage() {
         >
           <Inbox className="size-5 shrink-0 text-sky-500" />
           <span className="flex-1 font-bold">
-            {t(
-              `対応が必要な依頼が ${manageCount} 件あります`,
-              `${manageCount} request${manageCount === 1 ? "" : "s"} need your action`,
-            )}
+            {tl`${plural(manageCount, { other: `対応が必要な依頼が ${manageCount} 件あります` })}`}
           </span>
           <ChevronRight className="size-4 text-muted-foreground" />
         </Link>
@@ -175,7 +173,7 @@ export default function RequestPlansPage() {
                 setParam("sort", s.value === "popular" ? "" : s.value)
               }
             >
-              {t(s.ja, s.en)}
+              {i18n._(s.label)}
             </button>
           ))}
           <span className="mx-1 w-px shrink-0 bg-border" />

@@ -20,11 +20,11 @@ describe("toSupportReceiveStatus", () => {
 
   test("プレミアム・フリーの片方だけ止めているときは一部だけ", () => {
     expect(
-      toSupportReceiveStatus({ ...off, isRejectPremium: true }).ja,
+      toSupportReceiveStatus({ ...off, isRejectPremium: true }).label.message,
     ).toContain("フリーコインでの推しだけ")
-    expect(toSupportReceiveStatus({ ...off, isRejectFree: true }).ja).toContain(
-      "フリーコインは受け取りません",
-    )
+    expect(
+      toSupportReceiveStatus({ ...off, isRejectFree: true }).label.message,
+    ).toContain("フリーコインは受け取りません")
     expect(
       toSupportReceiveStatus({
         ...off,

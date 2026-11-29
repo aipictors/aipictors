@@ -9,7 +9,7 @@ import {
   useFirstMonthOffer,
 } from "~/hooks/use-first-month-offer"
 import { useLiteOffer } from "~/hooks/use-lite-offer"
-import { useTranslation } from "~/hooks/use-translation"
+import { DEFAULT_LOCALE } from "~/lib/i18n/locales"
 import { cn } from "~/lib/utils"
 import {
   type BillingInterval,
@@ -37,8 +37,8 @@ const PLANS: PaidPlan[] = ["LITE", "STANDARD", "PREMIUM"]
  * 初月の金額・2 か月目からの金額・解約できることをボタンの横に書く
  */
 export function PlusStickyCta(props: Props) {
-  const t = useTranslation()
-  const { t: tl } = useLingui()
+  const { t: tl, i18n } = useLingui()
+  const isDefaultLocale = i18n.locale === DEFAULT_LOCALE
   const liteOffer = useLiteOffer()
   // お試しの対象の人には、最初からライト（7 日間無料）を選んでおく。それ以外はおすすめのスタンダード
   const [selectedPlan, setPlan] = useState<PaidPlan | null>(null)
@@ -72,20 +72,18 @@ export function PlusStickyCta(props: Props) {
     )
   }, [isScrolled, props.isLoggedOut])
 
+  const planName = isDefaultLocale ? spec.name : spec.enName
+  const price = toMoneyNumberText(spec.price)
+  const yearlyPrice = toMoneyNumberText(spec.yearlyPrice)
+  const firstMonthPrice = toMoneyNumberText(toFirstMonthPrice(spec.price))
+  const usd = isDefaultLocale
+    ? ""
+    : toApproxUsdText(isYearly ? spec.yearlyPrice : spec.price)
   const priceText = isYearly
-    ? t(
-        `¥${toMoneyNumberText(spec.yearlyPrice)}/年（税込）・解約すると更新日まで使えます`,
-        `¥${toMoneyNumberText(spec.yearlyPrice)}/year (${toApproxUsdText(spec.yearlyPrice)}) · cancel anytime`,
-      )
+    ? tl`¥${yearlyPrice}/年（税込）${usd}・解約すると更新日まで使えます`
     : isFirstMonthOffer
-      ? t(
-          `初月¥${toMoneyNumberText(toFirstMonthPrice(spec.price))}・2か月目から¥${toMoneyNumberText(spec.price)}/月・いつでも解約OK`,
-          `¥${toMoneyNumberText(toFirstMonthPrice(spec.price))} first month, then ¥${toMoneyNumberText(spec.price)}/mo (${toApproxUsdText(spec.price)})`,
-        )
-      : t(
-          `¥${toMoneyNumberText(spec.price)}/月（税込）・いつでも解約OK`,
-          `¥${toMoneyNumberText(spec.price)}/mo (${toApproxUsdText(spec.price)}) · cancel anytime`,
-        )
+      ? tl`初月¥${firstMonthPrice}・2か月目から¥${price}/月${usd}・いつでも解約OK`
+      : tl`¥${price}/月（税込）${usd}・いつでも解約OK`
 
   const buttonClassName =
     "h-11 min-w-[6.5rem] shrink-0 rounded-xl bg-gradient-to-r from-violet-600 to-sky-500 px-4 font-bold text-white shadow-lg shadow-violet-500/25 active:scale-[0.98] dark:text-white"
@@ -123,21 +121,18 @@ export function PlusStickyCta(props: Props) {
                     : "text-muted-foreground",
                 )}
               >
-                {t(item.name, item.enName)}
+                {isDefaultLocale ? item.name : item.enName}
               </button>
             )
           })}
         </div>
         {props.isLoggedOut ? (
           <LoginDialogButton
-            description={t(
+            description={
               isTrialOffer
-                ? `ログインすると、そのまま${spec.name}の無料お試しの手続きへ進みます（以前プランに入っていた方は初月半額になります）。`
-                : `ログインすると、そのまま${spec.name}の決済画面へ進みます。`,
-              isTrialOffer
-                ? `Log in or create a free account, and we'll take you straight to your ${spec.enName} free trial. (If you've had a plan before, you'll get 50% off the first month instead.)`
-                : `Log in or create a free account, and we'll take you straight to checkout for ${spec.enName}.`,
-            )}
+                ? tl`ログインすると、そのまま${planName}の無料お試しの手続きへ進みます（以前プランに入っていた方は初月半額になります）。`
+                : tl`ログインすると、そのまま${planName}の決済画面へ進みます。`
+            }
             triggerChildren={
               <Button
                 className={buttonClassName}

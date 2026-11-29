@@ -12,7 +12,7 @@ import { config, META } from "~/config"
 import { AuthContext } from "~/contexts/auth-context"
 import { useLiteOffer } from "~/hooks/use-lite-offer"
 import { usePlusStatus } from "~/hooks/use-plus-status"
-import { useTranslation } from "~/hooks/use-translation"
+import { DEFAULT_LOCALE } from "~/lib/i18n/locales"
 import { PlusAbout } from "~/routes/($lang)._main.plus._index/components/plus-about"
 import { PlusCoinUses } from "~/routes/($lang)._main.plus._index/components/plus-coin-uses"
 import { PlusPersonaBenefits } from "~/routes/($lang)._main.plus._index/components/plus-persona-benefits"
@@ -88,11 +88,11 @@ export const headers: HeadersFunction = () => ({
  * サブスク
  */
 export default function Plus() {
-  const t = useTranslation()
-  const { t: tl } = useLingui()
+  const { t: tl, i18n } = useLingui()
   const authContext = useContext(AuthContext)
   const plusStatus = usePlusStatus()
   const isNotMember = plusStatus === "guest" || plusStatus === "free"
+  const usd = i18n.locale === DEFAULT_LOCALE ? "" : toApproxUsdText(480)
 
   // プランのページが開かれた回数（未ログイン・プランなし・加入中に分けて数える）
   useEffect(() => {
@@ -158,10 +158,7 @@ export default function Plus() {
           {tl`生成も、推しも、ガチャも。`}
         </p>
         <p className="mt-2 text-sm text-white/90">
-          {t(
-            "毎日コインが届いて、広告も消える。月額480円（1日あたり約16円）から、いつでも解約できます。",
-            `Daily coins, no ads. From ¥480 a month (${toApproxUsdText(480)}). Cancel anytime.`,
-          )}
+          {tl`毎日コインが届いて、広告も消える。月額480円（1日あたり約16円）から、いつでも解約できます。${usd}`}
         </p>
         <div className="mt-5 flex flex-col justify-center gap-2 sm:flex-row">
           <Button

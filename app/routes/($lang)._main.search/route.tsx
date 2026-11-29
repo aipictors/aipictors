@@ -1,3 +1,4 @@
+import { msg } from "@lingui/core/macro"
 import { useLingui } from "@lingui/react/macro"
 import type {
   HeadersFunction,
@@ -15,7 +16,6 @@ import { useEffect, useState } from "react"
 import { SearchRateLimitDialog } from "~/components/search/search-rate-limit-dialog"
 import { config } from "~/config"
 import { useSearchRateLimit } from "~/hooks/use-search-rate-limit"
-import { useTranslation } from "~/hooks/use-translation"
 import { Link, useNavigate } from "~/lib/app/locale-router"
 import { TEXT_SEARCH_COUNT_LIMIT } from "~/lib/work-text-search-constants"
 import { HomeHeaderContentToggle } from "~/routes/($lang)._main._index/components/home-header-content-toggle"
@@ -308,25 +308,19 @@ const READING_WORKS_HINTS = [
   {
     words: ["小説", "ノベル", "web小説", "novel", "novels"],
     path: "/novels",
-    label: ["小説の作品をすべて見る", "See all novels"],
-    note: [
-      "タグに「小説」が付いていない小説も、こちらにまとめて並んでいます",
-      "Includes novels without the tag",
-    ],
+    label: msg`小説の作品をすべて見る`,
+    note: msg`タグに「小説」が付いていない小説も、こちらにまとめて並んでいます`,
   },
   {
     words: ["コラム", "column", "columns"],
     path: "/notes",
-    label: ["コラムの作品をすべて見る", "See all columns"],
-    note: [
-      "タグに「コラム」が付いていないコラムも、こちらにまとめて並んでいます",
-      "Includes columns without the tag",
-    ],
+    label: msg`コラムの作品をすべて見る`,
+    note: msg`タグに「コラム」が付いていないコラムも、こちらにまとめて並んでいます`,
   },
 ] as const
 
 function ReadingWorksHint(props: { query: string | null }) {
-  const t = useTranslation()
+  const { i18n } = useLingui()
   const query = props.query?.trim().toLowerCase()
   if (!query) {
     return null
@@ -343,11 +337,9 @@ function ReadingWorksHint(props: { query: string | null }) {
       className="mb-4 flex items-center justify-between gap-3 rounded-lg border bg-muted/40 px-4 py-3 text-sm transition-colors hover:bg-muted"
     >
       <span className="min-w-0">
-        <span className="block font-bold">
-          {t(hint.label[0], hint.label[1])}
-        </span>
+        <span className="block font-bold">{i18n._(hint.label)}</span>
         <span className="block text-muted-foreground text-xs">
-          {t(hint.note[0], hint.note[1])}
+          {i18n._(hint.note)}
         </span>
       </span>
       <span aria-hidden="true" className="shrink-0 text-muted-foreground">

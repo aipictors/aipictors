@@ -25,7 +25,9 @@ describe("設定のページの判定", () => {
     expect(findSettingsPageHref("/settings/push-notification")).toBe(
       "/settings/notification",
     )
-    expect(findSettingsPage("/settings/push-notification")?.ja).toBe("Push通知")
+    expect(findSettingsPage("/settings/push-notification")?.label.message).toBe(
+      "Push通知",
+    )
   })
 
   test("似た名前の別ページに当たらない", () => {

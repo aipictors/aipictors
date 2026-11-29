@@ -1,3 +1,4 @@
+import { msg } from "@lingui/core/macro"
 import { useLingui } from "@lingui/react/macro"
 import { useQuery } from "@apollo/client/index"
 import type { MetaFunction } from "@remix-run/cloudflare"
@@ -34,12 +35,12 @@ export const meta: MetaFunction = (props) =>
   createMeta(META.REQUESTS, undefined, props.params.lang)
 
 const STATUS_TABS = [
-  { value: "open", ja: "進行中", en: "Open" },
-  { value: "pending", ja: "承諾待ち", en: "Pending" },
-  { value: "active", ja: "制作中", en: "In progress" },
-  { value: "delivered", ja: "納品済み", en: "Delivered" },
-  { value: "done", ja: "完了", en: "Completed" },
-  { value: "closed", ja: "終了", en: "Closed" },
+  { value: "open", label: msg`進行中` },
+  { value: "pending", label: msg`承諾待ち` },
+  { value: "active", label: msg`制作中` },
+  { value: "delivered", label: msg`納品済み` },
+  { value: "done", label: msg({ message: `完了`, context: "Completed" }) },
+  { value: "closed", label: msg({ message: `終了`, context: "Closed" }) },
 ] as const
 
 /** リクエストの通知を確認済みにする（種類 REQUEST の一覧を読むとベルの数字から消える） */
@@ -64,7 +65,7 @@ type ListData = {
 export default function RequestsPage() {
   const auth = useContext(AuthContext)
   const t = useTranslation()
-  const { t: tl } = useLingui()
+  const { t: tl, i18n } = useLingui()
   const [searchParams, setSearchParams] = useSearchParams()
   const role = searchParams.get("role") === "sent" ? "sent" : "received"
   const status = searchParams.get("status") ?? "open"
@@ -150,7 +151,7 @@ export default function RequestsPage() {
             className={appFilterChipClassName(status === tab.value)}
             onClick={() => setParam("status", tab.value)}
           >
-            {t(tab.ja, tab.en)}
+            {i18n._(tab.label)}
             {data && (data.counts[tab.value] ?? 0) > 0 && (
               <span className="ml-1 opacity-70">{data.counts[tab.value]}</span>
             )}

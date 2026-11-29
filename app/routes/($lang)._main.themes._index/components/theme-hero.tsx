@@ -12,7 +12,7 @@ import {
 import { useEffect, useState } from "react"
 import { Avatar, AvatarFallback, AvatarImage } from "~/components/ui/avatar"
 import { Button } from "~/components/ui/button"
-import { useTranslation } from "~/hooks/use-translation"
+import { DEFAULT_LOCALE } from "~/lib/i18n/locales"
 import { cn } from "~/lib/utils"
 import { getJstDate } from "~/utils/jst-date"
 import { toResizedImageUrl } from "~/utils/resized-image-url"
@@ -51,15 +51,15 @@ const WEEK_DAYS_EN = ["Sun", "Mon", "Tue", "Wed", "Thu", "Fri", "Sat"]
  * お題ページの一番上に出す、表示中のお題の大きなカード
  */
 export function ThemeHero(props: Props) {
-  const t = useTranslation()
-  const { t: tl } = useLingui()
+  const { t: tl, i18n } = useLingui()
 
   const weekDay = new Date(props.year, props.month - 1, props.day).getDay()
+  const { month, day } = props
+  const weekDayText = (
+    i18n.locale === DEFAULT_LOCALE ? WEEK_DAYS_JA : WEEK_DAYS_EN
+  )[weekDay]
 
-  const dateLabel = t(
-    `${props.month}月${props.day}日（${WEEK_DAYS_JA[weekDay]}）`,
-    `${WEEK_DAYS_EN[weekDay]}, ${props.month}/${props.day}`,
-  )
+  const dateLabel = tl`${month}月${day}日（${weekDayText}）`
 
   const timingLabel =
     props.timing === "today"
@@ -248,7 +248,7 @@ export function ThemeHero(props: Props) {
  * サーバーとブラウザで時刻がずれるので、表示はマウント後だけ
  */
 function ThemeCountdown() {
-  const t = useTranslation()
+  const { t } = useLingui()
 
   const [remainingMinutes, setRemainingMinutes] = useState<number | null>(null)
 
@@ -284,10 +284,9 @@ function ThemeCountdown() {
       )}
     >
       <ClockIcon className="size-4" />
-      {t(
-        `締め切りまで ${hours > 0 ? `${hours}時間` : ""}${minutes}分`,
-        `${hours > 0 ? `${hours}h ` : ""}${minutes}m left`,
-      )}
+      {hours > 0
+        ? t`締め切りまで ${hours}時間${minutes}分`
+        : t`締め切りまで ${minutes}分`}
     </span>
   )
 }

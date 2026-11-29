@@ -14,8 +14,8 @@ import {
   GACHA_FREE_DAILY_LIMIT,
   GACHA_PRICES,
 } from "~/components/gacha/gacha-rules"
-import { useTranslation } from "~/hooks/use-translation"
 import { Link } from "~/lib/app/locale-router"
+import { DEFAULT_LOCALE } from "~/lib/i18n/locales"
 import { cn } from "~/lib/utils"
 import { HelpFourKoma } from "~/routes/($lang)._main.help._index/components/help-four-koma"
 import type { HelpMangaPanel } from "~/routes/($lang)._main.help._index/components/help-sections"
@@ -85,112 +85,93 @@ type CoinUse = {
   icon: LucideIcon
   /** アイコンの色 */
   tone: string
-  title: { ja: string; en: string }
-  body: { ja: string; en: string }
+  title: string
+  body: string
   /** 使えるコイン */
   coins: "both" | "premium"
   to: string
-  link: { ja: string; en: string }
+  link: string
 }
 
 /**
  * プランのページの「コインの使い道」。4 コマと、使い道すべての一覧、プランごとの 1 日の目安
  */
 export function PlusCoinUses() {
-  const t = useTranslation()
   const { t: tl } = useLingui()
 
+  const standardCost = GENERATION_COIN_COST.standard
+  const gachaPrice = GACHA_PRICES.free
+  const gachaDailyLimit = GACHA_FREE_DAILY_LIMIT
   const uses: CoinUse[] = [
     {
       id: "generation",
       icon: BrushIcon,
       tone: "text-violet-500 bg-violet-500/10",
-      title: { ja: "画像生成", en: "Generate images" },
-      body: {
-        ja: `通常生成は1枚${GENERATION_COIN_COST.standard}コイン。高解像度・画像から生成・Gemini にも使えます。`,
-        en: `${GENERATION_COIN_COST.standard} coins per standard image. Also high-res, image-to-image and Gemini.`,
-      },
+      title: tl({ message: `画像生成`, context: "Generate images" }),
+      body: tl`通常生成は1枚${standardCost}コイン。高解像度・画像から生成・Gemini にも使えます。`,
       coins: "both",
       to: "/generation",
-      link: { ja: "生成する", en: "Generate" },
+      link: tl`生成する`,
     },
     {
       id: "support",
       icon: HandHeartIcon,
       tone: "text-pink-500 bg-pink-500/10",
-      title: { ja: "推し（応援）", en: "Support creators" },
-      body: {
-        ja: "プロフィールの「推す」や作品ページの「作者を推す」から、クリエイターをコインで応援。フリーコインもプレミアムコインも使え、推しランキングにも載ります（推しはユーザーへの推しだけで、作品への推しは終了しました）。",
-        en: 'Support creators with coins from Support on their profile or "Support creator" on a work page. Free and Premium Coins both work, and support counts toward the rankings (support goes to users only; support on works has ended).',
-      },
+      title: tl`推し（応援）`,
+      body: tl`プロフィールの「推す」や作品ページの「作者を推す」から、クリエイターをコインで応援。フリーコインもプレミアムコインも使え、推しランキングにも載ります（推しはユーザーへの推しだけで、作品への推しは終了しました）。`,
       coins: "both",
       to: "/coin-rankings?kind=received",
-      link: { ja: "推しランキングを見る", en: "See the rankings" },
+      link: tl`推しランキングを見る`,
     },
     {
       id: "gacha",
       icon: SparklesIcon,
       tone: "text-amber-500 bg-amber-500/10",
-      title: { ja: "スペシャル枠ガチャ", en: "Frame gacha" },
-      body: {
-        ja: `ガチャでしか出ない限定アイコン枠。フリーコインなら${GACHA_PRICES.free}コインで1日${GACHA_FREE_DAILY_LIMIT}回まで（プレミアムコインなら何回でも）。`,
-        en: `Gacha-only avatar frames. With free coins it's ${GACHA_PRICES.free} coins, up to ${GACHA_FREE_DAILY_LIMIT} pull a day (unlimited with premium coins).`,
-      },
+      title: tl({ message: `スペシャル枠ガチャ`, context: "Frame gacha" }),
+      body: tl`ガチャでしか出ない限定アイコン枠。フリーコインなら${gachaPrice}コインで1日${gachaDailyLimit}回まで（プレミアムコインなら何回でも）。`,
       coins: "both",
       to: "/gacha",
-      link: { ja: "ガチャを引く", en: "Pull the gacha" },
+      link: tl`ガチャを引く`,
     },
     {
       id: "frames",
       icon: FrameIcon,
       tone: "text-sky-500 bg-sky-500/10",
-      title: { ja: "アイコン枠を買う", en: "Buy avatar frames" },
-      body: {
-        ja: "プロフィールやコメントのアイコンを飾る枠をコインで。スペシャル枠はプレミアムコイン限定です。",
-        en: "Frames for your avatar on your profile and comments. Special frames are premium coins only.",
-      },
+      title: tl`アイコン枠を買う`,
+      body: tl`プロフィールやコメントのアイコンを飾る枠をコインで。スペシャル枠はプレミアムコイン限定です。`,
       coins: "both",
       to: "/settings/profile",
-      link: { ja: "枠を選ぶ", en: "Pick a frame" },
+      link: tl({ message: `枠を選ぶ`, context: "Pick a frame" }),
     },
     {
       id: "promotion",
       icon: MegaphoneIcon,
       tone: "text-orange-500 bg-orange-500/10",
-      title: { ja: "作品の宣伝枠", en: "Promote your work" },
-      body: {
-        ja: "プレミアムコイン500枚で、作品を7日間トップの「おすすめ作品」の先頭に PR の印付きで。スタンダード以上なら週1作品が無料です。",
-        en: "500 premium coins shows your work first in Recommended works on the home page, with a PR mark, for 7 days. Free once a week on Standard and up.",
-      },
+      title: tl`作品の宣伝枠`,
+      body: tl`プレミアムコイン500枚で、作品を7日間トップの「おすすめ作品」の先頭に PR の印付きで。スタンダード以上なら週1作品が無料です。`,
       coins: "premium",
       to: "/promotion",
-      link: { ja: "宣伝枠について", en: "About promotions" },
+      link: tl`宣伝枠について`,
     },
     {
       id: "requests",
       icon: GiftIcon,
       tone: "text-emerald-500 bg-emerald-500/10",
-      title: { ja: "リクエスト（依頼）", en: "Paid requests" },
-      body: {
-        ja: "クリエイターのプランからコインで作品を依頼。フリーかプレミアムのどちらか一方で払います（「プレミアムコインのみ」のプランもあります）。お断り・期限切れなら全額戻ります。",
-        en: "Commission a work from a creator's menu, paid with either free or premium coins (some plans take premium only). Declined or expired? You get every coin back.",
-      },
+      title: tl`リクエスト（依頼）`,
+      body: tl`クリエイターのプランからコインで作品を依頼。フリーかプレミアムのどちらか一方で払います（「プレミアムコインのみ」のプランもあります）。お断り・期限切れなら全額戻ります。`,
       coins: "both",
       to: "/requests",
-      link: { ja: "リクエストを見る", en: "Browse requests" },
+      link: tl`リクエストを見る`,
     },
     {
       id: "rewards",
       icon: WalletIcon,
       tone: "text-teal-600 bg-teal-500/10",
-      title: { ja: "受け取って報酬に", en: "Earn rewards" },
-      body: {
-        ja: "あなたへの推しが購入したプレミアムコインで届くと、1,000コインにつき500円の報酬として振り込まれます（クリエイター報酬に参加した方。R18・R18G の作品を公開している方は対象外）。",
-        en: "When you receive support with purchased premium coins, every 1,000 coins pays out ¥500 (Creator Rewards members who don't publish R18 / R18G works).",
-      },
+      title: tl`受け取って報酬に`,
+      body: tl`あなたへの推しが購入したプレミアムコインで届くと、1,000コインにつき500円の報酬として振り込まれます（クリエイター報酬に参加した方。R18・R18G の作品を公開している方は対象外）。`,
       coins: "premium",
       to: "/settings/creator-rewards",
-      link: { ja: "クリエイター報酬", en: "Creator Rewards" },
+      link: tl`クリエイター報酬`,
     },
   ]
 
@@ -234,7 +215,7 @@ export function PlusCoinUses() {
               >
                 <use.icon className="size-5" />
               </span>
-              <p className="font-bold">{t(use.title.ja, use.title.en)}</p>
+              <p className="font-bold">{use.title}</p>
               <span
                 className={cn(
                   "ml-auto shrink-0 rounded-full px-2 py-0.5 font-bold text-[10px]",
@@ -249,14 +230,14 @@ export function PlusCoinUses() {
               </span>
             </div>
             <p className="flex-1 text-muted-foreground text-sm leading-relaxed">
-              {t(use.body.ja, use.body.en)}
+              {use.body}
             </p>
             <Link
               to={use.to}
               onClick={() => trackGrowthEvent("plus_coin_use_click", use.id)}
               className="font-bold text-sm text-violet-600 underline-offset-4 hover:underline dark:text-violet-400"
             >
-              {t(use.link.ja, use.link.en)}
+              {use.link}
               {" →"}
             </Link>
           </li>
@@ -272,8 +253,8 @@ export function PlusCoinUses() {
  * プランごとに、毎日のフリーコインでできることの目安
  */
 function PlusDailyCoinTable() {
-  const t = useTranslation()
-  const { t: tl } = useLingui()
+  const { t: tl, i18n } = useLingui()
+  const isDefaultLocale = i18n.locale === DEFAULT_LOCALE
 
   return (
     <div className="overflow-hidden rounded-2xl border">
@@ -308,7 +289,7 @@ function PlusDailyCoinTable() {
                   className={cn(plan === "STANDARD" && "bg-violet-500/5")}
                 >
                   <td className="px-2 py-2.5 sm:px-3 text-left font-bold">
-                    {t(spec.name, spec.enName)}
+                    {isDefaultLocale ? spec.name : spec.enName}
                   </td>
                   <td
                     className={cn(

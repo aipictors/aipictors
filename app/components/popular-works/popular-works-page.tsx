@@ -11,8 +11,9 @@ import {
 import { ResponsivePhotoWorksAlbum } from "~/components/responsive-photo-works-album"
 import { Button } from "~/components/ui/button"
 import { AuthContext } from "~/contexts/auth-context"
-import { useTranslation } from "~/hooks/use-translation"
+import { useLocale } from "~/hooks/use-locale"
 import { Link, useNavigate } from "~/lib/app/locale-router"
+import { DEFAULT_LOCALE, getLocaleConfig } from "~/lib/i18n/locales"
 import { cn } from "~/lib/utils"
 import type { ResultOf } from "gql.tada"
 import {
@@ -35,20 +36,23 @@ type Props = {
  * 今日の人気作品（毎日お昼に、投稿から 2 週間以上の画像作品からいいねの多い順に 1 人 1 作品で 100 件選ばれる）
  */
 export function PopularWorksPage(props: Props) {
-  const t = useTranslation()
   const { t: tl } = useLingui()
+  const locale = useLocale()
   const navigate = useNavigate()
 
   const [year, month, day] = props.date.split("-")
-  const dateLabel = t(
-    `${year}年${Number(month)}月${Number(day)}日`,
-    new Date(`${props.date}T00:00:00Z`).toLocaleDateString("en-US", {
-      year: "numeric",
-      month: "short",
-      day: "numeric",
-      timeZone: "UTC",
-    }),
-  )
+  const dateLabel =
+    locale === DEFAULT_LOCALE
+      ? `${year}年${Number(month)}月${Number(day)}日`
+      : new Date(`${props.date}T00:00:00Z`).toLocaleDateString(
+          getLocaleConfig(locale).intlLocale,
+          {
+            year: "numeric",
+            month: "short",
+            day: "numeric",
+            timeZone: "UTC",
+          },
+        )
 
   const previousDate = shiftDateString(props.date, -1)
   const nextDate = shiftDateString(props.date, 1)

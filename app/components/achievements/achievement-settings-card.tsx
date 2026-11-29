@@ -6,6 +6,7 @@ import { toast } from "sonner"
 import { AchievementBadge } from "~/components/achievements/achievement-badge"
 import { Switch } from "~/components/ui/switch"
 import { useTranslation } from "~/hooks/use-translation"
+import { DEFAULT_LOCALE } from "~/lib/i18n/locales"
 import { cn } from "~/lib/utils"
 
 type CommentBadgeMode = "LEVEL" | "BADGE" | "OFF"
@@ -33,7 +34,7 @@ type Props = {
  */
 export function AchievementSettingsCard(props: Props) {
   const t = useTranslation()
-  const { t: tl } = useLingui()
+  const { t: tl, i18n } = useLingui()
 
   const { data } = useQuery(achievementSettingsQuery, {
     fetchPolicy: "cache-and-network",
@@ -97,6 +98,13 @@ export function AchievementSettingsCard(props: Props) {
   const selectedBadge = badges.find(
     (badge) => badge.key === settings.commentBadgeKey,
   )
+  // 実績の名前はサーバーから日本語・英語で届く（日本語以外は英語）
+  const selectedBadgeName =
+    selectedBadge === undefined
+      ? ""
+      : i18n.locale === DEFAULT_LOCALE
+        ? selectedBadge.name
+        : selectedBadge.enName
 
   const commentBadgeModes: { value: CommentBadgeMode; label: string }[] = [
     { value: "LEVEL", label: tl`レベル` },
@@ -208,10 +216,7 @@ export function AchievementSettingsCard(props: Props) {
             : settings.commentBadgeMode === "BADGE"
               ? selectedBadge === undefined
                 ? tl`おまかせは、達成した中でいちばん上のランクのバッジが出ます`
-                : t(
-                    `「${selectedBadge.name}」のバッジが出ます`,
-                    `Showing "${selectedBadge.enName}"`,
-                  )
+                : tl`「${selectedBadgeName}」のバッジが出ます`
               : tl`押すと、あなたの実績ページが開きます`}
         </p>
       </div>

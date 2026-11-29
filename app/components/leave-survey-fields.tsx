@@ -1,5 +1,4 @@
 import { useLingui } from "@lingui/react/macro"
-import { useTranslation } from "~/hooks/use-translation"
 import { cn } from "~/lib/utils"
 import {
   LEAVE_SURVEY_MIN_TEXT,
@@ -20,8 +19,7 @@ export function LeaveSurveyFields(props: {
   onChange: (value: LeaveSurveyAnswer) => void
   onReasonSelect?: (reason: string) => void
 }) {
-  const t = useTranslation()
-  const { t: tl } = useLingui()
+  const { t: tl, i18n } = useLingui()
   const reasons = leaveSurveyReasons(props.kind)
   const reason = reasons.find((item) => item.value === props.value.reason)
   const groups = visibleLeaveSurveyGroups(reason, props.value.choices)
@@ -68,7 +66,7 @@ export function LeaveSurveyFields(props: {
                 props.onReasonSelect?.(option.value)
               }}
             />
-            {t(option.label[0], option.label[1])}
+            {i18n._(option.label)}
           </label>
         ))}
       </div>
@@ -78,7 +76,7 @@ export function LeaveSurveyFields(props: {
           {groups.map((group) => (
             <div key={group.id} className="grid gap-1.5">
               <p className="font-medium text-sm">
-                {t(group.question[0], group.question[1])}
+                {i18n._(group.question)}
                 <span className="ml-1 text-red-500 text-xs">{tl`必須`}</span>
                 <span className="ml-1 font-normal text-muted-foreground text-xs">
                   {tl`（いくつでも）`}
@@ -102,7 +100,7 @@ export function LeaveSurveyFields(props: {
                           : "bg-background hover:bg-muted",
                       )}
                     >
-                      {t(option.label[0], option.label[1])}
+                      {i18n._(option.label)}
                     </button>
                   )
                 })}
@@ -112,7 +110,7 @@ export function LeaveSurveyFields(props: {
           {reason.text && (
             <div className="grid gap-1.5">
               <p className="font-medium text-sm">
-                {t(reason.text.label[0], reason.text.label[1])}
+                {i18n._(reason.text.label)}
                 {reason.text.required && (
                   <span className="ml-1 text-red-500 text-xs">{tl`必須`}</span>
                 )}
@@ -124,10 +122,7 @@ export function LeaveSurveyFields(props: {
                 }
                 maxLength={500}
                 rows={3}
-                placeholder={t(
-                  reason.text.placeholder[0],
-                  reason.text.placeholder[1],
-                )}
+                placeholder={i18n._(reason.text.placeholder)}
                 className="w-full rounded-lg border bg-background px-3 py-2 text-sm"
               />
               {reason.text.required && textLength < LEAVE_SURVEY_MIN_TEXT && (

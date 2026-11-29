@@ -1,3 +1,5 @@
+import type { MessageDescriptor } from "@lingui/core"
+import { msg } from "@lingui/core/macro"
 import { useLingui } from "@lingui/react/macro"
 import {
   BookOpenIcon,
@@ -24,21 +26,25 @@ import { toR18Path } from "~/utils/content-mode"
 import { toResizedImageUrl } from "~/utils/resized-image-url"
 
 /** 探すの入口（アプリの「探す」と同じ並び。Web にあるページだけ） */
-const EXPLORE_LINKS: [LucideIcon, string, string, string][] = [
-  [SparklesIcon, "新着", "New", "/new-works"],
-  [HashIcon, "タグ", "Tags", "/tags"],
-  [BrushIcon, "2D", "2D", "/posts/2d"],
-  [WandSparklesIcon, "2.5D", "2.5D", "/posts/2.5d"],
-  [BoxIcon, "3D", "3D", "/posts/3d"],
-  [TrophyIcon, "ランキング", "Rankings", "/rankings"],
-  [FlameIcon, "AI ランキング", "AI rankings", "/ai-rankings"],
-  [HeartHandshakeIcon, "推しランキング", "Support rankings", "/coin-rankings"],
-  [CalendarDaysIcon, "お題", "Themes", "/themes"],
-  [PartyPopperIcon, "イベント", "Events", "/events"],
-  [BookOpenIcon, "小説", "Novels", "/novels"],
-  [FileTextIcon, "コラム", "Columns", "/notes"],
-  [LayersIcon, "シリーズ", "Series", "/albums"],
-  [NetworkIcon, "モデル", "Models", "/models"],
+const EXPLORE_LINKS: [LucideIcon, MessageDescriptor, string][] = [
+  [SparklesIcon, msg`新着`, "/new-works"],
+  [HashIcon, msg`タグ`, "/tags"],
+  [BrushIcon, msg`2D`, "/posts/2d"],
+  [WandSparklesIcon, msg`2.5D`, "/posts/2.5d"],
+  [BoxIcon, msg`3D`, "/posts/3d"],
+  [TrophyIcon, msg`ランキング`, "/rankings"],
+  [FlameIcon, msg`AI ランキング`, "/ai-rankings"],
+  [
+    HeartHandshakeIcon,
+    msg({ message: `推しランキング`, context: "Support rankings" }),
+    "/coin-rankings",
+  ],
+  [CalendarDaysIcon, msg({ message: `お題`, context: "Themes" }), "/themes"],
+  [PartyPopperIcon, msg`イベント`, "/events"],
+  [BookOpenIcon, msg({ message: `小説`, context: "Novels" }), "/novels"],
+  [FileTextIcon, msg`コラム`, "/notes"],
+  [LayersIcon, msg`シリーズ`, "/albums"],
+  [NetworkIcon, msg({ message: `モデル`, context: "Models" }), "/models"],
 ]
 
 /**
@@ -49,7 +55,7 @@ export function SearchExplore(props: {
   pagePrefix: string
 }) {
   const t = useTranslation()
-  const { t: tl } = useLingui()
+  const { t: tl, i18n } = useLingui()
   const isHideCoinSupport = useHideCoinSupport()
   const { data, pagePrefix } = props
 
@@ -58,15 +64,15 @@ export function SearchExplore(props: {
       <nav aria-label={tl`探す`} className="flex flex-wrap gap-1.5">
         {EXPLORE_LINKS.filter(
           // 推しを表示しない設定の人には推しランキングの入口を出さない
-          ([, , , path]) => !(isHideCoinSupport && path === "/coin-rankings"),
-        ).map(([Icon, ja, en, path]) => (
+          ([, , path]) => !(isHideCoinSupport && path === "/coin-rankings"),
+        ).map(([Icon, label, path]) => (
           <Link
             key={path}
             to={data.isSensitiveMode ? (toR18Path(path) ?? path) : path}
             className="inline-flex h-10 items-center gap-1.5 rounded-full border bg-card px-3.5 font-semibold text-sm transition-colors hover:bg-muted active:scale-95"
           >
             <Icon className="size-4 text-muted-foreground" />
-            {t(ja, en)}
+            {i18n._(label)}
           </Link>
         ))}
       </nav>

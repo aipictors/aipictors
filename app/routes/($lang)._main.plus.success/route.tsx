@@ -7,6 +7,8 @@ import { useContext, useEffect, useState } from "react"
 import { AuthContext } from "~/contexts/auth-context"
 import { getViewerRequestHeaders } from "~/lib/viewer-request-headers"
 import { useTranslation } from "~/hooks/use-translation"
+import { useLocale } from "~/hooks/use-locale"
+import { DEFAULT_LOCALE, getLocaleConfig } from "~/lib/i18n/locales"
 import { InviteLinkRow } from "~/components/invite-link-row"
 import { clearTrialStatusCache } from "~/hooks/use-lite-offer"
 import { fetchTrialStatus } from "~/lib/trial-api"
@@ -27,7 +29,9 @@ export default function PlusSuccess() {
   const [searchParams] = useSearchParams()
 
   const t = useTranslation()
-  const { t: tl } = useLingui()
+  const { t: tl, i18n } = useLingui()
+  const isDefaultLocale = i18n.locale === DEFAULT_LOCALE
+  const { intlLocale } = getLocaleConfig(useLocale())
 
   const navigate = useNavigate()
 
@@ -156,6 +160,7 @@ export default function PlusSuccess() {
       trialState.kind === "trialing"
         ? toTrialDateText(trialState.trialEnd, t.isEnglish)
         : ""
+    const usd = isDefaultLocale ? "" : toApproxUsdText(480)
     return (
       <div className="mx-auto w-full max-w-md space-y-6 px-6 pt-12 text-center">
         <div className="flex w-full justify-center">
@@ -184,17 +189,14 @@ export default function PlusSuccess() {
                 <dt className="text-muted-foreground text-xs">
                   {tl`無料の期間`}
                 </dt>
-                <dd className="font-bold">{t(`${date} まで`, date)}</dd>
+                <dd className="font-bold">{tl`${date} まで`}</dd>
               </div>
               <div className="rounded-xl border bg-card px-3 py-2">
                 <dt className="text-muted-foreground text-xs">
                   {tl`その後の料金`}
                 </dt>
                 <dd className="font-bold">
-                  {t(
-                    `${date} から ¥480/月（税込）`,
-                    `¥480/mo from ${date} (${toApproxUsdText(480)})`,
-                  )}
+                  {tl`${date} から ¥480/月（税込）${usd}`}
                 </dd>
               </div>
             </dl>
@@ -264,6 +266,21 @@ export default function PlusSuccess() {
     )
   }
 
+  const passEndDate =
+    prepaidState.kind === "done" && prepaidState.periodEnd
+      ? isDefaultLocale
+        ? toDateText(prepaidState.periodEnd)
+        : new Date(prepaidState.periodEnd * 1000).toLocaleDateString(
+            intlLocale,
+            {
+              year: "numeric",
+              month: "long",
+              day: "numeric",
+              timeZone: "Asia/Tokyo",
+            },
+          )
+      : ""
+
   return (
     <>
       <div className="mx-auto w-full max-w-sm space-y-16 px-6 pt-16">
@@ -292,10 +309,7 @@ export default function PlusSuccess() {
               ) : prepaidState.kind === "done" ? (
                 <p>
                   {prepaidState.periodEnd
-                    ? t(
-                        `ご購入ありがとうございます。${toDateText(prepaidState.periodEnd)} までプランをご利用いただけます（自動更新はありません）。`,
-                        `Thank you! Your pass is active until ${new Date(prepaidState.periodEnd * 1000).toLocaleDateString("en-US", { year: "numeric", month: "long", day: "numeric", timeZone: "Asia/Tokyo" })} and won't renew.`,
-                      )
+                    ? tl`ご購入ありがとうございます。${passEndDate} までプランをご利用いただけます（自動更新はありません）。`
                     : tl`ご購入ありがとうございます。プランをご利用いただけます（自動更新はありません）。`}
                 </p>
               ) : (

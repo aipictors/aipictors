@@ -15,7 +15,6 @@ import { Switch } from "~/components/ui/switch"
 import { Tabs, TabsList, TabsTrigger } from "~/components/ui/tabs"
 import { config, META } from "~/config"
 import { useListLikeCountHidden } from "~/hooks/use-list-like-count-hidden"
-import { useTranslation } from "~/hooks/use-translation"
 import { cn } from "~/lib/utils"
 import { SettingsHeader } from "~/routes/($lang).settings/components/settings-header"
 import { createMeta } from "~/utils/create-meta"
@@ -39,7 +38,6 @@ export const headers: HeadersFunction = () => ({
 })
 
 export default function SettingColor() {
-  const t = useTranslation()
   const { t: tl } = useLingui()
   const [activeTab, setActiveTab] = useState<string>("sampleTab1")
   const [activePage, setActivePage] = useState<number>(1)
@@ -89,7 +87,7 @@ export default function SettingColor() {
         className="flex w-full cursor-pointer items-center peer-checked:text-blue-500"
       >
         <span className="flex size-4 items-center justify-center rounded-full border border-gray-300 transition duration-150 peer-checked:border-blue-500 peer-checked:bg-blue-500" />
-        <span className="ml-2">{t(label, label)}</span>
+        <span className="ml-2">{label}</span>
       </label>
     </div>
   )
@@ -116,7 +114,7 @@ export default function SettingColor() {
             colorValue,
           )}
         />
-        <span className="ml-2">{t(label, label)}</span>
+        <span className="ml-2">{label}</span>
       </label>
     </div>
   )

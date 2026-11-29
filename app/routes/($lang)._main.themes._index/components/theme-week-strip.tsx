@@ -2,7 +2,7 @@ import { useLingui } from "@lingui/react/macro"
 import { Link } from "~/lib/app/locale-router"
 import { LockIcon } from "lucide-react"
 import { useEffect, useRef } from "react"
-import { useTranslation } from "~/hooks/use-translation"
+import { DEFAULT_LOCALE } from "~/lib/i18n/locales"
 import { cn } from "~/lib/utils"
 import { toResizedImageUrl } from "~/utils/resized-image-url"
 
@@ -35,8 +35,8 @@ const WEEK_DAYS_EN = ["Sun", "Mon", "Tue", "Wed", "Thu", "Fri", "Sat"]
  * 前後のお題を横に並べた帯（サムネイル付き）
  */
 export function ThemeWeekStrip(props: Props) {
-  const t = useTranslation()
-  const { t: tl } = useLingui()
+  const { t: tl, i18n } = useLingui()
+  const weekDays = i18n.locale === DEFAULT_LOCALE ? WEEK_DAYS_JA : WEEK_DAYS_EN
 
   const scrollerRef = useRef<HTMLDivElement>(null)
 
@@ -124,7 +124,7 @@ export function ThemeWeekStrip(props: Props) {
               >
                 {theme.month}/{theme.day}
                 <span className="ml-0.5 font-normal">
-                  ({t(WEEK_DAYS_JA[weekDay], WEEK_DAYS_EN[weekDay])})
+                  ({weekDays[weekDay]})
                 </span>
               </span>
               {isToday ? (

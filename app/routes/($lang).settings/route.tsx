@@ -4,7 +4,6 @@ import { useContext, useEffect, useState } from "react"
 import { AppCommonLayout } from "~/components/app/app-common-layout"
 import { AppLoadingPage } from "~/components/app/app-loading-page"
 import { AuthContext } from "~/contexts/auth-context"
-import { useTranslation } from "~/hooks/use-translation"
 import { hasViewerRequestSession } from "~/lib/viewer-request-headers"
 import { SettingsLoginPrompt } from "~/routes/($lang).settings/components/settings-login-prompt"
 import {
@@ -25,8 +24,7 @@ export function HydrateFallback() {
 export default function SettingsLayout() {
   const authContext = useContext(AuthContext)
   const hasViewerSession = hasViewerRequestSession()
-  const t = useTranslation()
-  const { t: tl } = useLingui()
+  const { t: tl, i18n } = useLingui()
   const location = useLocation()
   const page = findSettingsPage(location.pathname)
   const isIndex = isSettingsIndexPath(location.pathname)
@@ -91,10 +89,10 @@ export default function SettingsLayout() {
                 {page && (
                   <header className="mb-6 hidden border-b pb-5 md:block">
                     <h1 className="font-bold text-2xl tracking-tight">
-                      {t(page.ja, page.en)}
+                      {i18n._(page.label)}
                     </h1>
                     <p className="mt-1 text-muted-foreground text-sm">
-                      {t(page.descriptionJa, page.descriptionEn)}
+                      {i18n._(page.description)}
                     </p>
                   </header>
                 )}

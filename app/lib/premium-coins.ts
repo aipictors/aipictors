@@ -1,3 +1,5 @@
+import { msg } from "@lingui/core/macro"
+
 type PremiumCoinPackageId =
   | "PREMIUM_COINS_100"
   | "PREMIUM_COINS_1000"
@@ -87,8 +89,7 @@ export const calcOfferBonusCoins = (
  */
 export const COIN_CAMPAIGN = {
   id: "4th-anniversary-eve",
-  name: "4周年前夜祭",
-  enName: "4th Anniversary Eve",
+  label: msg`4周年前夜祭`,
   rate: 0.2,
   // 日本時間の 11/15 0:00 〜 11/21 0:00
   startAt: Date.UTC(2026, 10, 14, 15),

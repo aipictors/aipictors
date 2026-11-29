@@ -32,7 +32,9 @@ const getNextLot = (lots: ExpiringCoinLot[], coinType: "FREE" | "PREMIUM") => {
 
 export function CoinBalanceCard(props: Props) {
   const t = useTranslation()
-  const { t: tl } = useLingui()
+  const { t: tl, i18n } = useLingui()
+  const campaignName = i18n._(COIN_CAMPAIGN.label)
+  const campaignPercent = Math.round(COIN_CAMPAIGN.rate * 100)
   const nowSeconds = Math.floor(Date.now() / 1000)
   const lots = props.summary?.expiringLots ?? []
 
@@ -112,10 +114,7 @@ export function CoinBalanceCard(props: Props) {
 
       {isCoinCampaignActive() && (
         <p className="border-t bg-gradient-to-r from-fuchsia-500/10 to-amber-400/10 px-4 py-2 font-bold text-fuchsia-700 text-sm md:px-5 dark:text-fuchsia-300">
-          {t(
-            `${COIN_CAMPAIGN.name}：11月20日まで、コインの購入が${Math.round(COIN_CAMPAIGN.rate * 100)}%増量`,
-            `${COIN_CAMPAIGN.enName}: ${Math.round(COIN_CAMPAIGN.rate * 100)}% extra coins until Nov 20 (JST)`,
-          )}
+          {tl`${campaignName}：11月20日まで、コインの購入が${campaignPercent}%増量`}
         </p>
       )}
       <div className="flex gap-2 border-t p-3 md:px-5">

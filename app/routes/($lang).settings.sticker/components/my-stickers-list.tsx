@@ -1,3 +1,4 @@
+import { msg } from "@lingui/core/macro"
 import { useLingui } from "@lingui/react/macro"
 import { useQuery } from "@apollo/client/index"
 import { useSearchParams } from "@remix-run/react"
@@ -25,7 +26,6 @@ import {
 } from "~/components/ui/select"
 import { Skeleton } from "~/components/ui/skeleton"
 import { AuthContext } from "~/contexts/auth-context"
-import { useTranslation } from "~/hooks/use-translation"
 import { Link } from "~/lib/app/locale-router"
 import { cn } from "~/lib/utils"
 import { AddStickerDialog } from "~/routes/($lang)._main.posts.$post._index/components/add-sticker-dialog"
@@ -50,28 +50,20 @@ const TABS = [
   {
     param: "added",
     value: "DOWNLOADED",
-    ja: "マイスタンプ",
-    en: "My Stickers",
-    hintJa:
-      "広場から追加したスタンプです。標準の5種類は追加しなくても使えます。",
-    hintEn:
-      "Stickers you added from the Square. The 5 standard stickers are always available.",
+    label: msg`マイスタンプ`,
+    hint: msg`広場から追加したスタンプです。標準の5種類は追加しなくても使えます。`,
   },
   {
     param: "private",
     value: "PRIVATE_CREATED",
-    ja: "作成（非公開）",
-    en: "Created (private)",
-    hintJa: "自分だけが使えます。押すと見え方の確認や公開ができます。",
-    hintEn: "Only you can use these. Tap one to preview or publish it.",
+    label: msg`作成（非公開）`,
+    hint: msg`自分だけが使えます。押すと見え方の確認や公開ができます。`,
   },
   {
     param: "public",
     value: "PUBLIC_CREATED",
-    ja: "作成（公開）",
-    en: "Created (public)",
-    hintJa: "広場に並んでいて、誰でも追加して使えます。",
-    hintEn: "Listed in the Square. Anyone can add and use them.",
+    label: msg`作成（公開）`,
+    hint: msg`広場に並んでいて、誰でも追加して使えます。`,
   },
 ] as const
 
@@ -80,8 +72,7 @@ const TABS = [
  */
 export function MyStickersList() {
   const authContext = useContext(AuthContext)
-  const t = useTranslation()
-  const { t: tl } = useLingui()
+  const { t: tl, i18n } = useLingui()
 
   const [searchParams, setSearchParams] = useSearchParams()
 
@@ -275,7 +266,7 @@ export function MyStickersList() {
                 : "bg-muted text-muted-foreground hover:text-foreground",
             )}
           >
-            {t(item.ja, item.en)}
+            {i18n._(item.label)}
             <span className="text-xs tabular-nums opacity-70">
               {countOf(item.value)?.toLocaleString() ?? "-"}
             </span>
@@ -284,7 +275,7 @@ export function MyStickersList() {
       </div>
 
       <p className="text-muted-foreground text-xs leading-5">
-        {t(currentTab.hintJa, currentTab.hintEn)}
+        {i18n._(currentTab.hint)}
       </p>
 
       <div className="flex flex-wrap gap-2">

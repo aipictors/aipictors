@@ -4,7 +4,8 @@ import { toElapsedTimeText } from "~/utils/to-elapsed-time-text"
 import { AvatarFallback } from "@radix-ui/react-avatar"
 import { type FragmentOf, graphql } from "gql.tada"
 import { toElapsedTimeEnText } from "~/utils/to-elapsed-time-en-text"
-import { useTranslation } from "~/hooks/use-translation"
+import { useLocale } from "~/hooks/use-locale"
+import { DEFAULT_LOCALE } from "~/lib/i18n/locales"
 import { Link } from "~/lib/app/locale-router"
 
 type Props = {
@@ -12,8 +13,8 @@ type Props = {
   recipientIconImageURL: string
 }
 
-export function RecipientMessage (props: Props) {
-  const t = useTranslation()
+export function RecipientMessage(props: Props) {
+  const locale = useLocale()
 
   const parseTextWithLinks = (text: string) => {
     const urlRegex =
@@ -52,10 +53,9 @@ export function RecipientMessage (props: Props) {
         </Card>
         <div className="flex justify-start">
           <p className="text-muted-foreground text-xs">
-            {t(
-              toElapsedTimeText(props.message.createdAt),
-              toElapsedTimeEnText(props.message.createdAt),
-            )}
+            {locale === DEFAULT_LOCALE
+              ? toElapsedTimeText(props.message.createdAt)
+              : toElapsedTimeEnText(props.message.createdAt)}
           </p>
         </div>
       </div>

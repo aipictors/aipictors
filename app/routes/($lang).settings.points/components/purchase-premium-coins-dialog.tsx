@@ -13,7 +13,6 @@ import {
 } from "~/components/ui/dialog"
 import { Input } from "~/components/ui/input"
 import { Label } from "~/components/ui/label"
-import { useTranslation } from "~/hooks/use-translation"
 import { Link } from "~/lib/app/locale-router"
 import {
   BONUS_RATE,
@@ -89,8 +88,9 @@ export function PurchasePremiumCoinsDialog(props: {
   /** 開いたときに選んでおく枚数（足りない分だけ買うときなど） */
   initialCoinAmount?: number
 }) {
-  const t = useTranslation()
-  const { t: tl } = useLingui()
+  const { t: tl, i18n } = useLingui()
+  const campaignName = i18n._(COIN_CAMPAIGN.label)
+  const campaignPercent = Math.round(COIN_CAMPAIGN.rate * 100)
   const [internalOpen, setInternalOpen] = useState(false)
   const [coinAmount, setCoinAmount] = useState(() =>
     clampCoinAmount(props.initialCoinAmount ?? MIN_CUSTOM_COINS),
@@ -231,10 +231,7 @@ export function PurchasePremiumCoinsDialog(props: {
           {isCampaign && (
             <div className="rounded-lg border border-fuchsia-500/40 bg-gradient-to-r from-fuchsia-500/10 to-amber-400/10 px-3 py-2 text-sm">
               <p className="font-bold text-fuchsia-700 dark:text-fuchsia-300">
-                {t(
-                  `${COIN_CAMPAIGN.name}：いまだけ全コイン${Math.round(COIN_CAMPAIGN.rate * 100)}%増量`,
-                  `${COIN_CAMPAIGN.enName}: ${Math.round(COIN_CAMPAIGN.rate * 100)}% extra coins on every purchase`,
-                )}
+                {tl`${campaignName}：いまだけ全コイン${campaignPercent}%増量`}
               </p>
               <p className="text-muted-foreground text-xs">
                 {tl`11月20日 23:59 まで。ほかのおまけにも重なります。`}{" "}

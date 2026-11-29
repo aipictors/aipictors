@@ -15,16 +15,15 @@ import {
   WorkPromotionBanner,
   WorkPromotionMark,
 } from "~/components/work/work-promotion"
-import { useTranslation } from "~/hooks/use-translation"
 import { Link } from "~/lib/app/locale-router"
+import { DEFAULT_LOCALE } from "~/lib/i18n/locales"
 
 /**
  * 宣伝枠のご案内。何が・どこに・どう出るかを見本で見せ、出し方（プラン / プレミアムコイン）とルールをまとめる。
  * 値段・日数・枠の数は aipictors-system の lib/work-promotion-purchase.ts と同じ
  */
 export function PromotionGuidePage() {
-  const t = useTranslation()
-  const { t: tl } = useLingui()
+  const { t: tl, i18n } = useLingui()
 
   return (
     <div className="mx-auto max-w-3xl space-y-10 px-4 py-8">
@@ -50,7 +49,7 @@ export function PromotionGuidePage() {
           <p className="flex flex-wrap items-center gap-1.5 text-muted-foreground text-xs">
             {tl`トップのお知らせのすぐ下（見本）。宣伝の作品は先頭に`}
             <WorkPromotionMark />
-            {t("の印付きで並びます", "")}
+            {i18n.locale === DEFAULT_LOCALE ? "の印付きで並びます" : ""}
           </p>
           <div className="grid grid-cols-2 gap-3 sm:grid-cols-3">
             <PromotionWorkCard

@@ -41,7 +41,7 @@ type Props = {
  */
 export function CommentAchievementChip(props: Props) {
   const t = useTranslation()
-  const { t: tl } = useLingui()
+  const { t: tl, i18n } = useLingui()
   const isHideCoinSupport = useHideCoinSupport()
 
   if (!props.badge) return null
@@ -75,7 +75,9 @@ export function CommentAchievementChip(props: Props) {
 
   const level = props.badge.level
   const { tier, next, index } = toAchievementLevelTier(level)
-  const tierName = t(tier.name, tier.enName)
+  const tierName = i18n._(tier.label)
+  const nextName = next ? i18n._(next.label) : ""
+  const nextMinLevel = next?.minLevel
 
   // 段階の印だけを出し、押すとレベルと段階の一覧を見せる（場所を取らず、名前の横がうるさくならないように）
   return (
@@ -96,10 +98,7 @@ export function CommentAchievementChip(props: Props) {
             </p>
             <p className="text-muted-foreground text-xs">
               {next
-                ? t(
-                    `${tierName}・Lv.${next.minLevel} で${next.name}`,
-                    `${tierName} · ${next.enName} at Lv.${next.minLevel}`,
-                  )
+                ? tl`${tierName}・Lv.${nextMinLevel} で${nextName}`
                 : tierName}
             </p>
           </div>
@@ -113,7 +112,7 @@ export function CommentAchievementChip(props: Props) {
                 i === index ? "bg-muted ring-1 ring-border" : "",
                 i > index ? "opacity-45" : "",
               )}
-              title={t(item.name, item.enName)}
+              title={i18n._(item.label)}
             >
               <AchievementLevelIcon tier={item} size={20} />
               <span className="mt-0.5 text-[9px] text-muted-foreground tabular-nums leading-none">

@@ -1,7 +1,7 @@
 import { useLingui } from "@lingui/react/macro"
 import { ImageIcon, ThumbsUp } from "lucide-react"
-import { useTranslation } from "~/hooks/use-translation"
 import { Link } from "~/lib/app/locale-router"
+import { DEFAULT_LOCALE } from "~/lib/i18n/locales"
 import { cn } from "~/lib/utils"
 import { toDateTimeText } from "~/utils/to-date-time-text"
 import { toElapsedTimeEnText } from "~/utils/to-elapsed-time-en-text"
@@ -51,8 +51,8 @@ type Props = {
  * 新着コメント 1 件（左に作品のサムネイル、右に「だれが・いつ・何を」）
  */
 export function NewCommentCard(props: Props) {
-  const t = useTranslation()
-  const { t: tl } = useLingui()
+  const { t: tl, i18n } = useLingui()
+  const isDefaultLocale = i18n.locale === DEFAULT_LOCALE
 
   const { item } = props
 
@@ -77,6 +77,8 @@ export function NewCommentCard(props: Props) {
   const userName = item.user?.name || tl`匿名`
 
   const dateTimeText = toDateTimeText(item.createdAt)
+  const workTitle =
+    item.work?.title || tl({ message: `作品`, context: "the work" })
 
   return (
     <article className="flex gap-3 py-3 sm:gap-4 sm:rounded-2xl sm:border sm:bg-card sm:p-4 sm:transition-colors sm:hover:bg-accent/30">
@@ -85,10 +87,7 @@ export function NewCommentCard(props: Props) {
         <Link
           to={workHref}
           className="relative size-16 shrink-0 overflow-hidden rounded-xl bg-muted focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring sm:size-24"
-          aria-label={t(
-            `${item.work.title || "作品"}のコメントを見る`,
-            `View comment on ${item.work.title || "the work"}`,
-          )}
+          aria-label={tl`${workTitle}のコメントを見る`}
         >
           {item.work.smallThumbnailImageURL ? (
             <img
@@ -144,10 +143,9 @@ export function NewCommentCard(props: Props) {
             title={dateTimeText}
             className="shrink-0 text-muted-foreground text-xs"
           >
-            {t(
-              toElapsedTimeText(item.createdAt),
-              toElapsedTimeEnText(item.createdAt),
-            )}
+            {isDefaultLocale
+              ? toElapsedTimeText(item.createdAt)
+              : toElapsedTimeEnText(item.createdAt)}
           </time>
         </div>
 

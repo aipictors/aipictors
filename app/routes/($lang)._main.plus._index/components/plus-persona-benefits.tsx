@@ -2,7 +2,7 @@ import { useLingui } from "@lingui/react/macro"
 import { BrushIcon, CheckIcon, HeartIcon, ImageUpIcon } from "lucide-react"
 import { useState } from "react"
 import { Button } from "~/components/ui/button"
-import { useTranslation } from "~/hooks/use-translation"
+import { DEFAULT_LOCALE } from "~/lib/i18n/locales"
 import { cn } from "~/lib/utils"
 import { planCtaClassName } from "~/routes/($lang)._main.plus._index/components/pass-plan-description"
 import { toDailyGachaPulls } from "~/routes/($lang)._main.plus._index/components/plus-coin-uses"
@@ -20,104 +20,71 @@ type PersonaId = "create" | "post" | "fan"
  * （生成しない人にもプランの良さが伝わるように）
  */
 export function PlusPersonaBenefits() {
-  const t = useTranslation()
-  const { t: tl } = useLingui()
+  const { t: tl, i18n } = useLingui()
   const [persona, setPersona] = useState<PersonaId>("create")
   const free = getPlanSpec("FREE")
   const lite = getPlanSpec("LITE")
   const standard = getPlanSpec("STANDARD")
   const premium = getPlanSpec("PREMIUM")
 
+  const liteImagesPerRequest = lite.imagesPerRequest
+  const premiumDailyImages = premium.dailyImages
+  const standardLoraModels = standard.loraModels
+  const premiumModelSlots = premium.modelSlots
+  const liteVideoSeconds = lite.video.maxDurationSeconds
+  const liteVideoDailySeconds = lite.video.dailyTotalDurationSeconds
+  const freeVideoSeconds = free.video.maxDurationSeconds
+  const liteDailyCoins = toMoneyNumberText(lite.dailyFreeCoins)
+  const premiumDailyCoins = toMoneyNumberText(premium.dailyFreeCoins)
+  const dailyGachaPulls = toDailyGachaPulls(lite.dailyFreeCoins)
+  const liteAvatarFrames = lite.avatarFrames
+  const premiumAvatarFrames = premium.avatarFrames
+
   const personas: Array<{
     id: PersonaId
     icon: typeof BrushIcon
-    label: { ja: string; en: string }
+    label: string
     recommended: PlanKey
-    headline: { ja: string; en: string }
-    points: Array<{ ja: string; en: string }>
+    headline: string
+    points: string[]
   }> = [
     {
       id: "create",
       icon: BrushIcon,
-      label: { ja: "AIで生成する", en: "I generate" },
+      label: tl`AIで生成する`,
       recommended: "STANDARD",
-      headline: {
-        ja: "待ち時間が減って、作れる枚数が増える",
-        en: "Less waiting, way more images",
-      },
+      headline: tl`待ち時間が減って、作れる枚数が増える`,
       points: [
-        {
-          ja: `1回のクリックで${lite.imagesPerRequest}枚（無料は1枚）、1日最大${premium.dailyImages}枚`,
-          en: `${lite.imagesPerRequest} images per click (1 on Free), up to ${premium.dailyImages} a day`,
-        },
-        {
-          ja: "スタンダード以上は混んでいても最優先で生成・高速モード・予約生成",
-          en: "Standard and up: first in the queue, fast mode and scheduled generation",
-        },
-        {
-          ja: "画像から生成・部分修正・Gemini Nano Banana",
-          en: "Image-to-image, inpainting and Gemini Nano Banana",
-        },
-        {
-          ja: `LoRA を最大${standard.loraModels}個、モデル登録は毎月最大${premium.modelSlots}GB`,
-          en: `Up to ${standard.loraModels} LoRAs and ${premium.modelSlots}GB of model uploads a month`,
-        },
+        tl`1回のクリックで${liteImagesPerRequest}枚（無料は1枚）、1日最大${premiumDailyImages}枚`,
+        tl`スタンダード以上は混んでいても最優先で生成・高速モード・予約生成`,
+        tl`画像から生成・部分修正・Gemini Nano Banana`,
+        tl`LoRA を最大${standardLoraModels}個、モデル登録は毎月最大${premiumModelSlots}GB`,
       ],
     },
     {
       id: "post",
       icon: ImageUpIcon,
-      label: { ja: "作品を投稿する", en: "I post my work" },
+      label: tl({ message: `作品を投稿する`, context: "I post my work" }),
       recommended: "STANDARD",
-      headline: {
-        ja: "作品をもっと多くの人に見てもらえる",
-        en: "Get your work in front of more people",
-      },
+      headline: tl`作品をもっと多くの人に見てもらえる`,
       points: [
-        {
-          ja: "スタンダード以上は毎週1作品、トップの「おすすめ作品」の先頭に PR の印付きで7日間",
-          en: "Standard and up: one work a week shown first in Recommended works on the home page, with a PR mark, for 7 days",
-        },
-        {
-          ja: "名前の横に認証マーク",
-          en: "A verified badge next to your name",
-        },
-        {
-          ja: `動画は1本${lite.video.maxDurationSeconds}秒・1日${lite.video.dailyTotalDurationSeconds}秒まで投稿できる（無料は${free.video.maxDurationSeconds}秒）`,
-          en: `Post videos up to ${lite.video.maxDurationSeconds}s each, ${lite.video.dailyTotalDurationSeconds}s a day (${free.video.maxDurationSeconds}s on Free)`,
-        },
-        {
-          ja: "生成した画像をそのまま投稿。保存期間も最大2年に",
-          en: "Post straight from your generations, kept for up to 2 years",
-        },
+        tl`スタンダード以上は毎週1作品、トップの「おすすめ作品」の先頭に PR の印付きで7日間`,
+        tl`名前の横に認証マーク`,
+        tl`動画は1本${liteVideoSeconds}秒・1日${liteVideoDailySeconds}秒まで投稿できる（無料は${freeVideoSeconds}秒）`,
+        tl`生成した画像をそのまま投稿。保存期間も最大2年に`,
       ],
     },
     {
       id: "fan",
       icon: HeartIcon,
-      label: { ja: "見る・推す", en: "I browse & support" },
+      label: tl`見る・推す`,
       recommended: "LITE",
-      headline: {
-        ja: "広告なしで見て、毎日のコインで推せる",
-        en: "No ads, and daily coins to support with",
-      },
+      headline: tl`広告なしで見て、毎日のコインで推せる`,
       points: [
-        {
-          ja: "サイトの広告がすべて消える",
-          en: "Every ad on the site disappears",
-        },
-        {
-          ja: `毎日${toMoneyNumberText(lite.dailyFreeCoins)}〜${toMoneyNumberText(premium.dailyFreeCoins)}フリーコイン。推しやリクエストに使える`,
-          en: `${toMoneyNumberText(lite.dailyFreeCoins)}–${toMoneyNumberText(premium.dailyFreeCoins)} free coins every day for support and requests`,
-        },
-        {
-          ja: `毎日のフリーコインで限定枠ガチャを1日${toDailyGachaPulls(lite.dailyFreeCoins)}回引ける`,
-          en: `Daily free coins cover ${toDailyGachaPulls(lite.dailyFreeCoins)} limited-frame gacha pull a day`,
-        },
-        {
-          ja: `プラン限定のアイコン枠（ライト${lite.avatarFrames}種〜プレミアム${premium.avatarFrames}種）と認証マーク`,
-          en: `Plan-only avatar frames (${lite.avatarFrames} on Lite up to ${premium.avatarFrames} on Premium) and a verified badge`,
-        },
+        tl`サイトの広告がすべて消える`,
+        tl`毎日${liteDailyCoins}〜${premiumDailyCoins}フリーコイン。推しやリクエストに使える`,
+        tl`毎日のフリーコインで限定枠ガチャを1日${dailyGachaPulls}回引ける`,
+        tl`プラン限定のアイコン枠（ライト${liteAvatarFrames}種〜プレミアム${premiumAvatarFrames}種）と認証マーク`,
       ],
     },
   ]
@@ -126,6 +93,7 @@ export function PlusPersonaBenefits() {
   const plan = getPlanSpec(current.recommended)
   // 1 か月を 30 日として 1 日あたりの目安
   const perDay = Math.round(plan.price / 30)
+  const planName = i18n.locale === DEFAULT_LOCALE ? plan.name : plan.enName
 
   return (
     <section className="space-y-4">
@@ -160,7 +128,7 @@ export function PlusPersonaBenefits() {
             )}
           >
             <item.icon className="size-4" />
-            {t(item.label.ja, item.label.en)}
+            {item.label}
           </button>
         ))}
       </div>
@@ -170,13 +138,13 @@ export function PlusPersonaBenefits() {
       >
         <div className="space-y-3">
           <p className="font-extrabold text-lg md:text-xl">
-            {t(current.headline.ja, current.headline.en)}
+            {current.headline}
           </p>
           <ul className="space-y-2">
             {current.points.map((point) => (
-              <li key={point.ja} className="flex items-start gap-2 text-sm">
+              <li key={point} className="flex items-start gap-2 text-sm">
                 <CheckIcon className="mt-0.5 size-4 shrink-0 text-violet-500" />
-                <span>{t(point.ja, point.en)}</span>
+                <span>{point}</span>
               </li>
             ))}
           </ul>
@@ -185,7 +153,7 @@ export function PlusPersonaBenefits() {
           <p className="text-muted-foreground text-xs">
             {tl({ message: `おすすめ`, context: "Our pick" })}
           </p>
-          <p className="font-extrabold text-xl">{t(plan.name, plan.enName)}</p>
+          <p className="font-extrabold text-xl">{planName}</p>
           <p className="mt-1 font-bold text-2xl tabular-nums">
             {`¥${toMoneyNumberText(plan.price)}`}
             <span className="font-normal text-muted-foreground text-xs">
@@ -206,7 +174,7 @@ export function PlusPersonaBenefits() {
                 trackGrowthEvent("plus_persona_cta", current.recommended)
               }
             >
-              {t(`${plan.name}を見る`, `See ${plan.enName}`)}
+              {tl`${planName}を見る`}
             </a>
           </Button>
         </div>

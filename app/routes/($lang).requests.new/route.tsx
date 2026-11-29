@@ -1,3 +1,4 @@
+import { plural } from "@lingui/core/macro"
 import { useLingui } from "@lingui/react/macro"
 import type { MetaFunction } from "@remix-run/cloudflare"
 import { useLocation, useSearchParams } from "@remix-run/react"
@@ -33,6 +34,7 @@ import { META } from "~/config"
 import { AuthContext } from "~/contexts/auth-context"
 import { useTranslation } from "~/hooks/use-translation"
 import { Link, useNavigate } from "~/lib/app/locale-router"
+import { DEFAULT_LOCALE } from "~/lib/i18n/locales"
 import {
   type CreatorRequestProfile,
   formatCoins,
@@ -84,7 +86,7 @@ export default function NewRequestPage() {
   const navigate = useNavigate()
   const auth = useContext(AuthContext)
   const t = useTranslation()
-  const { t: tl } = useLingui()
+  const { t: tl, i18n } = useLingui()
   const planId = searchParams.get("plan")
   const creatorParam = searchParams.get("creator")
   const target = planId ? `plan-${planId}` : `creator-${creatorParam ?? ""}`
@@ -249,6 +251,13 @@ export default function NewRequestPage() {
   const shortage = balance ? Math.max(0, price - payable) : 0
   /** プレミアムコインで払うときに足りない分（購入の案内に使う） */
   const premiumShortage = balance ? Math.max(0, price - balance.premium) : 0
+  const isDefaultLocale = i18n.locale === DEFAULT_LOCALE
+  const minCoinsText = formatCoins(minCoins, !isDefaultLocale)
+  const remainingText = formatCoins(payable - price, !isDefaultLocale)
+  const shortageText = formatCoins(shortage, !isDefaultLocale)
+  const planDeliveryDays = plan?.deliveryDays ?? 0
+  const planImageCount = plan?.imageCount ?? 0
+  const planRevisionCount = plan?.revisionCount ?? 0
   const openPurchase = () => {
     // 購入するのはプレミアムコインなので、払い方もプレミアムにする
     if (!premiumOnly) setCoinChoice("PREMIUM")
@@ -361,10 +370,7 @@ export default function NewRequestPage() {
           <RequestUserChip user={creator} link={false} />
           {plan && (
             <p className="text-muted-foreground text-xs">
-              {t(
-                `納期 ${plan.deliveryDays} 日・${plan.imageCount} 枚・修正 ${plan.revisionCount} 回`,
-                `${plan.deliveryDays}-day delivery · ${plan.imageCount} ${plan.imageCount === 1 ? "image" : "images"} · ${plan.revisionCount} ${plan.revisionCount === 1 ? "revision" : "revisions"}`,
-              )}
+              {tl`納期 ${planDeliveryDays} 日・${plural(planImageCount, { other: `${planImageCount} 枚` })}・${plural(planRevisionCount, { other: `修正 ${planRevisionCount} 回` })}`}
             </p>
           )}
         </div>
@@ -396,10 +402,7 @@ export default function NewRequestPage() {
             <div>
               <p className="font-bold text-sm">{tl`金額`}</p>
               <p className="text-muted-foreground text-xs">
-                {t(
-                  `${formatCoins(minCoins)} コインから`,
-                  `From ${formatCoins(minCoins, true)} coins`,
-                )}
+                {tl`${minCoinsText} コインから`}
               </p>
             </div>
             <Input
@@ -441,10 +444,7 @@ export default function NewRequestPage() {
           </div>
           {draft.priceCoins > 0 && draft.priceCoins < minCoins && (
             <p className="text-destructive text-xs">
-              {t(
-                `${formatCoins(minCoins)} コイン以上にしてください`,
-                `Please enter at least ${formatCoins(minCoins, true)} coins`,
-              )}
+              {tl`${minCoinsText} コイン以上にしてください`}
             </p>
           )}
           <div>
@@ -527,14 +527,9 @@ export default function NewRequestPage() {
               {tl`クリエイターの実績として公開してOK`}
             </span>
             <span className="block text-muted-foreground text-xs">
-              {t(
-                allowsR18 && draft.isR18
-                  ? "完成した作品を、透かしを入れてクリエイターの実績に載せられます（R18 は年齢の確認のあとにだけ表示）。あとから取り消せます"
-                  : "完成した作品を、透かしを入れてクリエイターのプランやマイページの実績に載せられます。あとから取り消せます",
-                allowsR18 && draft.isR18
-                  ? "The finished work can be shown with a watermark in the creator's works (R18 only after age confirmation). You can change this later"
-                  : "The finished work can be shown with a watermark on the creator's plan and profile. You can change this later",
-              )}
+              {allowsR18 && draft.isR18
+                ? tl`完成した作品を、透かしを入れてクリエイターの実績に載せられます（R18 は年齢の確認のあとにだけ表示）。あとから取り消せます`
+                : tl`完成した作品を、透かしを入れてクリエイターのプランやマイページの実績に載せられます。あとから取り消せます`}
             </span>
           </span>
           <Switch
@@ -572,6 +567,8 @@ export default function NewRequestPage() {
                 : type === "FREE"
                   ? balance.free
                   : balance.premium
+            const amountText =
+              amount === null ? "" : formatCoins(amount, !isDefaultLocale)
             return (
               <button
                 key={type}
@@ -596,10 +593,7 @@ export default function NewRequestPage() {
                   {amount === null ? (
                     <Loader2 className="size-3.5 animate-spin" />
                   ) : (
-                    t(
-                      `残高 ${formatCoins(amount)}`,
-                      `Balance ${formatCoins(amount, true)}`,
-                    )
+                    tl`残高 ${amountText}`
                   )}
                 </span>
               </button>
@@ -613,14 +607,8 @@ export default function NewRequestPage() {
           <p className="flex items-center gap-1.5 rounded-xl bg-emerald-50 px-3 py-2 text-emerald-800 text-xs dark:bg-emerald-500/10 dark:text-emerald-300">
             <CheckCircle2 className="size-4 shrink-0" />
             {coinType === "FREE"
-              ? t(
-                  `足りています。依頼後のフリーコインは ${formatCoins(payable - price)} です`,
-                  `You have enough. You'll have ${formatCoins(payable - price, true)} free coins left`,
-                )
-              : t(
-                  `足りています。依頼後のプレミアムコインは ${formatCoins(payable - price)} です`,
-                  `You have enough. You'll have ${formatCoins(payable - price, true)} premium coins left`,
-                )}
+              ? tl`足りています。依頼後のフリーコインは ${remainingText} です`
+              : tl`足りています。依頼後のプレミアムコインは ${remainingText} です`}
           </p>
         )}
         {balance !== null && shortage > 0 && (
@@ -628,14 +616,8 @@ export default function NewRequestPage() {
             <p className="flex items-center gap-1.5 font-bold text-amber-900 text-sm dark:text-amber-200">
               <AlertCircle className="size-4" />
               {coinType === "FREE"
-                ? t(
-                    `フリーコインがあと ${formatCoins(shortage)} 足りません`,
-                    `You need ${formatCoins(shortage, true)} more free coins`,
-                  )
-                : t(
-                    `プレミアムコインがあと ${formatCoins(shortage)} 足りません`,
-                    `You need ${formatCoins(shortage, true)} more premium coins`,
-                  )}
+                ? tl`フリーコインがあと ${shortageText} 足りません`
+                : tl`プレミアムコインがあと ${shortageText} 足りません`}
             </p>
             <p className="text-amber-900/80 text-xs dark:text-amber-200/80">
               {coinType === "FREE" && premiumShortage === 0
@@ -666,11 +648,11 @@ export default function NewRequestPage() {
             className="mt-0.5"
           />
           <span>
-            {t("", "I agree to the ")}
+            {isDefaultLocale ? null : "I agree to the "}
             <Link to="/requests/terms" target="_blank" className="underline">
               {tl`有料リクエスト規約`}
             </Link>
-            {t("に同意します", "")}
+            {isDefaultLocale ? "に同意します" : null}
           </span>
         </label>
       </section>

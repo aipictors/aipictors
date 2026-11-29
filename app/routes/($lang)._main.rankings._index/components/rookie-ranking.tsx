@@ -2,8 +2,8 @@ import { useLingui } from "@lingui/react/macro"
 import { ChevronLeftIcon, ChevronRightIcon, SproutIcon } from "lucide-react"
 import { graphql, type ResultOf } from "gql.tada"
 import { Button } from "~/components/ui/button"
-import { useTranslation } from "~/hooks/use-translation"
 import { Link } from "~/lib/app/locale-router"
+import { DEFAULT_LOCALE } from "~/lib/i18n/locales"
 import { loaderClient } from "~/lib/loader-client"
 import {
   RankingSensitiveWorkList,
@@ -79,8 +79,7 @@ type Props = {
  * ルーキーランキング: 新しいクリエイターと、まだ通常のランキングに入ったことがないクリエイターだけの毎日のランキング
  */
 export function RookieRanking(props: Props) {
-  const t = useTranslation()
-  const { t: tl } = useLingui()
+  const { t: tl, i18n } = useLingui()
   const basePath = props.isSensitive ? "/r/rankings/rookie" : "/rankings/rookie"
   const rankingsPath = props.isSensitive ? "/r/rankings" : "/rankings"
   const [year, month, day] = (props.date ?? "").split("-").map(Number)
@@ -128,7 +127,9 @@ export function RookieRanking(props: Props) {
             )}
             <p className="font-bold text-lg">
               {props.date
-                ? t(`${year}年${month}月${day}日`, props.date)
+                ? i18n.locale === DEFAULT_LOCALE
+                  ? `${year}年${month}月${day}日`
+                  : props.date
                 : tl`まだ集計がありません`}
             </p>
             {props.date && (

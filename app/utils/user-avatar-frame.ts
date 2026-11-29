@@ -1,3 +1,5 @@
+import { msg } from "@lingui/core/macro"
+
 export type UserAvatarFramePassType =
   | "LITE"
   | "STANDARD"
@@ -121,21 +123,21 @@ export const toUserAvatarDecorationSrcSet = (url: string) => {
 }
 
 export const USER_AVATAR_FRAME_CATEGORIES = [
-  { key: "all", ja: "すべて", en: "All" },
+  { key: "all", label: msg`すべて` },
   // プレミアムコインだけで買える、いちばん豪華な枠
-  { key: "special", ja: "スペシャル", en: "Special" },
+  { key: "special", label: msg`スペシャル` },
   // そのプラン以上でないと使えない枠（ライト → スタンダード → プレミアムで豪華になる）
-  { key: "plan", ja: "プラン限定", en: "Plan exclusive" },
-  { key: "sweets", ja: "スイーツ", en: "Sweets" },
-  { key: "cute", ja: "かわいい", en: "Cute" },
-  { key: "cool", ja: "かっこいい", en: "Cool" },
-  { key: "nature", ja: "自然", en: "Nature" },
-  { key: "fantasy", ja: "ファンタジー", en: "Fantasy" },
-  { key: "element", ja: "炎・氷・宇宙", en: "Elements" },
-  { key: "cyber", ja: "サイバー", en: "Cyber" },
-  { key: "wa", ja: "和", en: "Japanese" },
-  { key: "creator", ja: "クリエイター", en: "Creator" },
-  { key: "basic", ja: "シンプル", en: "Simple" },
+  { key: "plan", label: msg`プラン限定` },
+  { key: "sweets", label: msg`スイーツ` },
+  { key: "cute", label: msg`かわいい` },
+  { key: "cool", label: msg`かっこいい` },
+  { key: "nature", label: msg`自然` },
+  { key: "fantasy", label: msg`ファンタジー` },
+  { key: "element", label: msg`炎・氷・宇宙` },
+  { key: "cyber", label: msg`サイバー` },
+  { key: "wa", label: msg`和` },
+  { key: "creator", label: msg`クリエイター` },
+  { key: "basic", label: msg`シンプル` },
 ] as const
 
 export type UserAvatarFrameCategory =

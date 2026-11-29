@@ -6,7 +6,6 @@ import { useContext, useEffect, useId } from "react"
 import { toast } from "sonner"
 import { Switch } from "~/components/ui/switch"
 import { AuthContext } from "~/contexts/auth-context"
-import { useTranslation } from "~/hooks/use-translation"
 import {
   SettingsSection,
   SettingsSwitchRow,
@@ -24,8 +23,7 @@ export function PremiumCoinSupportSetting(props: {
   id?: string
 }) {
   const authContext = useContext(AuthContext)
-  const t = useTranslation()
-  const { t: tl } = useLingui()
+  const { t: tl, i18n } = useLingui()
   const switchId = useId()
   const freeSwitchId = useId()
   const allSwitchId = useId()
@@ -92,7 +90,7 @@ export function PremiumCoinSupportSetting(props: {
           }
         >
           {tl`いまの状態: `}
-          <span className="font-semibold">{t(status.ja, status.en)}</span>
+          <span className="font-semibold">{i18n._(status.label)}</span>
         </p>
       )}
       <SettingsSwitchRow

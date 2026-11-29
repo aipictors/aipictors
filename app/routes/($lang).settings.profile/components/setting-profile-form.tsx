@@ -1,3 +1,4 @@
+import { msg } from "@lingui/core/macro"
 import { useLingui } from "@lingui/react/macro"
 import { useMutation, useQuery } from "@apollo/client/index"
 import { graphql } from "gql.tada"
@@ -24,7 +25,6 @@ import { Button } from "~/components/ui/button"
 import { UserAvatarWithFrame } from "~/components/user/user-avatar-with-frame"
 import { AuthContext } from "~/contexts/auth-context"
 import { usePlusStatus } from "~/hooks/use-plus-status"
-import { useTranslation } from "~/hooks/use-translation"
 import { Link, useNavigate } from "~/lib/app/locale-router"
 import { SelectCreatedSensitiveWorksDialog } from "~/routes/($lang).my._index/components/select-created-sensitive-works-dialog"
 import {
@@ -57,11 +57,17 @@ const textareaClassName =
 
 /** プロフィールの中の移動（長いページなので、上から各まとまりへ飛べるようにする） */
 const PROFILE_SECTIONS = [
-  { id: "profile-frames", ja: "枠", en: "Frames" },
-  { id: "profile-basic", ja: "基本情報", en: "Basics" },
-  { id: "profile-links", ja: "リンク", en: "Links" },
-  { id: "profile-pickups", ja: "ピックアップ", en: "Pickups" },
-  { id: "r18-profile", ja: "R18", en: "R18" },
+  { id: "profile-frames", label: msg`枠` },
+  {
+    id: "profile-basic",
+    label: msg({ message: `基本情報`, context: "Basics" }),
+  },
+  { id: "profile-links", label: msg`リンク` },
+  {
+    id: "profile-pickups",
+    label: msg({ message: `ピックアップ`, context: "Pickups" }),
+  },
+  { id: "r18-profile", label: msg`R18` },
 ] as const
 
 /** R18 のプロフィールのリンクの上限（API と同じ） */
@@ -79,8 +85,7 @@ type Props = {
 
 export function SettingProfileForm(props: Props) {
   const authContext = useContext(AuthContext)
-  const t = useTranslation()
-  const { t: tl } = useLingui()
+  const { t: tl, i18n } = useLingui()
   const navigate = useNavigate()
   // アイコン・ヘッダーのアニメーションは Aipictors+ の特典（いたずら対策。サーバーでも確かめる）
   const isAnimatedProfileAllowed = usePlusStatus() === "member"
@@ -512,7 +517,7 @@ export function SettingProfileForm(props: Props) {
             }}
             className="flex min-h-11 shrink-0 items-center rounded-full border bg-card px-3.5 py-1.5 font-medium text-xs shadow-xs transition-colors hover:bg-muted md:min-h-0"
           >
-            {t(item.ja, item.en)}
+            {i18n._(item.label)}
           </a>
         ))}
       </nav>

@@ -30,7 +30,6 @@ import {
   SelectTrigger,
   SelectValue,
 } from "~/components/ui/select"
-import { useTranslation } from "~/hooks/use-translation"
 import type { IntrospectionEnum } from "~/lib/introspection-enum"
 import { AlbumArticleEditorDialogFragment } from "~/routes/($lang)._main.$user.albums.$album._index/components/album-article-editor-dialog-fragment"
 import { AlbumWorkLimitUpgradeDialog } from "~/routes/($lang).my._index/components/album-work-limit-upgrade-dialog"
@@ -56,7 +55,6 @@ type Props = {
 }
 
 export function AlbumArticleEditorDialog(props: Props) {
-  const t = useTranslation()
   const { t: tl } = useLingui()
   const [isOpen, setIsOpen] = useState(false)
 
@@ -82,6 +80,7 @@ export function AlbumArticleEditorDialog(props: Props) {
   const currentPassType = currentPassData?.viewer?.currentPass?.type ?? null
   const albumWorksMax = getAlbumWorksLimit(currentPassType)
   const nextUpgrade = getAlbumWorksLimitUpgradeTarget(currentPassType)
+  const upgradeLimit = nextUpgrade?.limit
   const selectedWorksCount = selectedWorks.length
   const hasCoverImage = Boolean(thumbnailImageBase64 || props.thumbnail)
 
@@ -271,10 +270,9 @@ export function AlbumArticleEditorDialog(props: Props) {
                       className="w-fit font-medium text-primary text-xs underline-offset-4 hover:underline"
                       onClick={() => setIsUpgradeDialogOpen(true)}
                     >
-                      {t(
-                        `${nextUpgrade.passType === "LITE" ? "ライト" : "スタンダード"}で${nextUpgrade.limit}作品まで拡張`,
-                        `Upgrade to ${nextUpgrade.passType} for up to ${nextUpgrade.limit} works`,
-                      )}
+                      {nextUpgrade.passType === "LITE"
+                        ? tl`ライトで${upgradeLimit}作品まで拡張`
+                        : tl`スタンダードで${upgradeLimit}作品まで拡張`}
                     </button>
                   )}
 

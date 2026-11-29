@@ -1,3 +1,5 @@
+import type { MessageDescriptor } from "@lingui/core"
+import { msg } from "@lingui/core/macro"
 import { useLingui } from "@lingui/react/macro"
 import { useQuery } from "@apollo/client/index"
 import { graphql } from "gql.tada"
@@ -33,26 +35,27 @@ type UserSearchOrderBy =
   | "FOLLOWERS_COUNT"
   | "ACTIVITY_PERIOD"
 
-const ORDER_OPTIONS: { value: UserSearchOrderBy; ja: string; en: string }[] = [
-  { value: "RELEVANCE", ja: "おすすめ", en: "Recommended" },
-  { value: "WORKS_COUNT", ja: "投稿数", en: "Posts" },
-  { value: "AWARDS_COUNT", ja: "入賞数", en: "Awards" },
-  { value: "LIKES_COUNT", ja: "いいね数", en: "Likes" },
-  { value: "COMMENTS_COUNT", ja: "コメント数", en: "Comments" },
-  { value: "VIEWS_COUNT", ja: "閲覧数", en: "Views" },
-  { value: "LOGGED_IN_DAYS", ja: "活動日数", en: "Active days" },
-  { value: "FOLLOWERS_COUNT", ja: "フォロワー数", en: "Followers" },
-  { value: "ACTIVITY_PERIOD", ja: "活動期間", en: "Activity period" },
-]
+const ORDER_OPTIONS: { value: UserSearchOrderBy; label: MessageDescriptor }[] =
+  [
+    { value: "RELEVANCE", label: msg`おすすめ` },
+    { value: "WORKS_COUNT", label: msg`投稿数` },
+    { value: "AWARDS_COUNT", label: msg`入賞数` },
+    { value: "LIKES_COUNT", label: msg`いいね数` },
+    { value: "COMMENTS_COUNT", label: msg`コメント数` },
+    { value: "VIEWS_COUNT", label: msg`閲覧数` },
+    { value: "LOGGED_IN_DAYS", label: msg`活動日数` },
+    { value: "FOLLOWERS_COUNT", label: msg`フォロワー数` },
+    { value: "ACTIVITY_PERIOD", label: msg`活動期間` },
+  ]
 
 const WORKS_OPTIONS = [0, 1, 10, 50, 100]
 const AWARDS_OPTIONS = [0, 1, 10, 50]
-const ACTIVITY_OPTIONS: { days: number; ja: string; en: string }[] = [
-  { days: 0, ja: "活動期間: 指定なし", en: "Activity: any" },
-  { days: 30, ja: "1か月以上", en: "1+ month" },
-  { days: 180, ja: "半年以上", en: "6+ months" },
-  { days: 365, ja: "1年以上", en: "1+ year" },
-  { days: 730, ja: "2年以上", en: "2+ years" },
+const ACTIVITY_OPTIONS: { days: number; label: MessageDescriptor }[] = [
+  { days: 0, label: msg`活動期間: 指定なし` },
+  { days: 30, label: msg`1か月以上` },
+  { days: 180, label: msg`半年以上` },
+  { days: 365, label: msg`1年以上` },
+  { days: 730, label: msg`2年以上` },
 ]
 
 /**
@@ -64,7 +67,7 @@ export function SearchUsersPanel(props: {
   pagePrefix: string
 }) {
   const t = useTranslation()
-  const { t: tl } = useLingui()
+  const { t: tl, i18n } = useLingui()
   const [isLoadingMore, setIsLoadingMore] = useState(false)
   const [hasMore, setHasMore] = useState(true)
   const [orderBy, setOrderBy] = useState<UserSearchOrderBy>("RELEVANCE")
@@ -112,7 +115,7 @@ export function SearchUsersPanel(props: {
         <SelectContent>
           {ORDER_OPTIONS.map((option) => (
             <SelectItem key={option.value} value={option.value}>
-              {t(option.ja, option.en)}
+              {i18n._(option.label)}
             </SelectItem>
           ))}
         </SelectContent>
@@ -181,7 +184,7 @@ export function SearchUsersPanel(props: {
         <SelectContent>
           {ACTIVITY_OPTIONS.map((option) => (
             <SelectItem key={option.days} value={String(option.days)}>
-              {t(option.ja, option.en)}
+              {i18n._(option.label)}
             </SelectItem>
           ))}
         </SelectContent>

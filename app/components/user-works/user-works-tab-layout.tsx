@@ -1,7 +1,6 @@
 import { useLingui } from "@lingui/react/macro"
 import { GridLayoutToggle } from "~/components/grid-layout-toggle"
 import { LinkPagination } from "~/components/link-pagination"
-import { useTranslation } from "~/hooks/use-translation"
 import { Link } from "~/lib/app/locale-router"
 import { cn } from "~/lib/utils"
 
@@ -53,8 +52,8 @@ type Props = {
  * ページ送りと並び替えはリンクにして、検索エンジンが 2 ページ目以降もたどれるようにする
  */
 export function UserWorksTabLayout(props: Props) {
-  const t = useTranslation()
   const { t: tl } = useLingui()
+  const countText = props.count.toLocaleString()
   const lastPage = Math.max(
     0,
     Math.min(Math.ceil(props.count / props.perPage), 100) - 1,
@@ -66,8 +65,7 @@ export function UserWorksTabLayout(props: Props) {
         <h2 className="font-bold text-lg">
           {props.title}
           <span className="ml-2 font-normal text-muted-foreground text-sm tabular-nums">
-            {props.count.toLocaleString()}
-            {t("件", "")}
+            {tl`${countText}件`}
           </span>
         </h2>
         <div className="flex flex-wrap items-center gap-2">

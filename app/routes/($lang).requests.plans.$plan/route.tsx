@@ -1,3 +1,4 @@
+import { plural } from "@lingui/core/macro"
 import { useLingui } from "@lingui/react/macro"
 import type {
   HeadersFunction,
@@ -97,6 +98,7 @@ export default function RequestPlanPage() {
   const full =
     plan.activeCount !== undefined && plan.activeCount >= plan.maxActive
   const canRequest = plan.isAccepting && !full && !isOwner
+  const { deliveryDays, imageCount } = plan
 
   const report = async () => {
     const reason = window.prompt(tl`通報の理由を書いてください`)
@@ -190,18 +192,12 @@ export default function RequestPlanPage() {
             <Spec
               icon={<CalendarClock className="size-4" />}
               label={tl({ message: `納期`, context: "Delivery" })}
-              value={t(
-                `承諾から ${plan.deliveryDays} 日`,
-                `${plan.deliveryDays} ${plan.deliveryDays === 1 ? "day" : "days"} after acceptance`,
-              )}
+              value={tl`${plural(deliveryDays, { other: `承諾から ${deliveryDays} 日` })}`}
             />
             <Spec
               icon={<Images className="size-4" />}
               label={tl({ message: `枚数`, context: "Images" })}
-              value={t(
-                `${plan.imageCount} 枚`,
-                `${plan.imageCount} ${plan.imageCount === 1 ? "image" : "images"}`,
-              )}
+              value={tl`${plural(imageCount, { other: `${imageCount} 枚` })}`}
             />
             <Spec
               icon={<RefreshCcw className="size-4" />}

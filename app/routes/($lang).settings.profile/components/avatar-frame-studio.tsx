@@ -24,7 +24,6 @@ import {
 } from "~/components/ui/dialog"
 import { UserAvatarWithFrame } from "~/components/user/user-avatar-with-frame"
 import { useCoinBalance } from "~/hooks/use-coin-balance"
-import { useTranslation } from "~/hooks/use-translation"
 import { cn } from "~/lib/utils"
 import { trackGrowthEvent } from "~/utils/track-growth-event"
 import {
@@ -115,8 +114,7 @@ export function AvatarFrameStudio(props: Props) {
 }
 
 function StudioBody(props: Props & { onClose: () => void }) {
-  const t = useTranslation()
-  const { t: tl } = useLingui()
+  const { t: tl, i18n } = useLingui()
   const coins = useCoinBalance()
   const [previewId, setPreviewId] = useState<string | null>(
     props.appliedFrameId,
@@ -375,7 +373,7 @@ function StudioBody(props: Props & { onClose: () => void }) {
                     : "text-muted-foreground hover:bg-muted",
                 )}
               >
-                {t(item.ja, item.en)}
+                {i18n._(item.label)}
               </button>
             ))}
           </div>

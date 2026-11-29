@@ -9,7 +9,7 @@ import {
 } from "lucide-react"
 import { type FormEvent, useEffect, useId, useRef, useState } from "react"
 import { useDebounceValue } from "usehooks-ts"
-import { useTranslation } from "~/hooks/use-translation"
+import { DEFAULT_LOCALE } from "~/lib/i18n/locales"
 import { cn } from "~/lib/utils"
 import {
   isListableTagName,
@@ -48,8 +48,7 @@ const SUGGEST_DEBOUNCE_MS = 350
  * 候補は「タグ」タブと同じ問い合わせ・同じ条件なので、タグタブを開いたときは取り直さない
  */
 export function SearchBox(props: Props) {
-  const t = useTranslation()
-  const { t: tl } = useLingui()
+  const { t: tl, i18n } = useLingui()
   const listId = useId()
   const rootRef = useRef<HTMLDivElement>(null)
   const inputRef = useRef<HTMLInputElement>(null)
@@ -306,7 +305,7 @@ export function SearchBox(props: Props) {
                   </span>
                   <span className="min-w-0 truncate text-[15px]">
                     <span className="font-extrabold">「{text}」</span>
-                    {t(" で検索", "")}
+                    {i18n.locale === DEFAULT_LOCALE ? " で検索" : ""}
                   </span>
                 </button>
               </li>

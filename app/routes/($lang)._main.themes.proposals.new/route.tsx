@@ -31,7 +31,7 @@ import { Input } from "~/components/ui/input"
 import { Switch } from "~/components/ui/switch"
 import { Textarea } from "~/components/ui/textarea"
 import { AuthContext } from "~/contexts/auth-context"
-import { useTranslation } from "~/hooks/use-translation"
+import { DEFAULT_LOCALE } from "~/lib/i18n/locales"
 import { cn } from "~/lib/utils"
 import { createCalendarCells } from "~/routes/($lang)._main.themes._index/utils/create-calendar-cells"
 import { getJstDate } from "~/utils/jst-date"
@@ -104,8 +104,7 @@ const THEME_PROPOSAL_DEADLINE_DAYS = 30
 const THEME_PROPOSAL_MAX_MONTHS_AHEAD = 3
 
 export default function NewThemeProposalPage() {
-  const t = useTranslation()
-  const { t: tl } = useLingui()
+  const { t: tl, i18n } = useLingui()
   const navigate = useNavigate()
   const authContext = useContext(AuthContext)
   const today = startOfDay(getJstDate(new Date()))
@@ -309,6 +308,13 @@ export default function NewThemeProposalPage() {
   }
 
   const dateLabel = format(parseISO(date), "M月d日（EEE）", { locale: ja })
+  const isDefaultLocale = i18n.locale === DEFAULT_LOCALE
+  // 英語の文は日付をそのまま（yyyy-MM-dd）出す
+  const proposalDateText = isDefaultLocale ? dateLabel : date
+  const visibleMonthText = format(
+    visibleMonth,
+    isDefaultLocale ? "yyyy年M月" : "MMM yyyy",
+  )
 
   const submitPanel = (
     <div className="space-y-3 rounded-3xl border bg-card p-4 shadow-sm">
@@ -319,10 +325,7 @@ export default function NewThemeProposalPage() {
         </Avatar>
         <p className="min-w-0 rounded-2xl rounded-tl-sm bg-muted px-3 py-2 text-sm">
           {trimmedTheme.length > 0
-            ? t(
-                `${dateLabel}のお題に「${trimmedTheme}」だね！`,
-                `"${trimmedTheme}" for ${date}, got it!`,
-              )
+            ? tl`${proposalDateText}のお題に「${trimmedTheme}」だね！`
             : tl`どんなお題にする？上で入力してね`}
         </p>
       </div>
@@ -537,10 +540,7 @@ export default function NewThemeProposalPage() {
                 <ChevronLeftIcon className="size-5" />
               </Button>
               <p className="flex items-center gap-2 font-bold text-lg">
-                {t(
-                  format(visibleMonth, "yyyy年M月"),
-                  format(visibleMonth, "MMM yyyy"),
-                )}
+                {visibleMonthText}
                 {(isCalendarLoading || isProposalCalendarLoading) && (
                   <Loader2Icon className="size-4 animate-spin text-muted-foreground" />
                 )}
@@ -771,10 +771,13 @@ function DayDetail(props: {
   isSelected: boolean
   onSelect(): void
 }) {
-  const t = useTranslation()
-  const { t: tl } = useLingui()
+  const { t: tl, i18n } = useLingui()
 
   const day = props.day
+  const deadlineText = format(
+    addDays(parseISO(day.dateText), -(THEME_PROPOSAL_DEADLINE_DAYS + 1)),
+    i18n.locale === DEFAULT_LOCALE ? "M月d日" : "MMM d",
+  )
 
   const visibleProposals = day.proposals.filter(
     (item) => item.status !== "CANCELED",
@@ -822,10 +825,7 @@ function DayDetail(props: {
 
       {(day.state === "open" || day.state === "proposed") && (
         <p className="text-muted-foreground text-xs">
-          {t(
-            `${format(addDays(parseISO(day.dateText), -(THEME_PROPOSAL_DEADLINE_DAYS + 1)), "M月d日")}まで受付。それまでに出た案の中から、いいねがいちばん多い案を採用します`,
-            `Open until ${format(addDays(parseISO(day.dateText), -(THEME_PROPOSAL_DEADLINE_DAYS + 1)), "MMM d")}. The proposal with the most likes by then is adopted.`,
-          )}
+          {tl`${deadlineText}まで受付。それまでに出た案の中から、いいねがいちばん多い案を採用します`}
         </p>
       )}
 

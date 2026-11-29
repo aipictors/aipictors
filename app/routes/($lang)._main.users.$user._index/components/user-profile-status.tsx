@@ -1,3 +1,5 @@
+import type { MessageDescriptor } from "@lingui/core"
+import { msg } from "@lingui/core/macro"
 import { useLingui } from "@lingui/react/macro"
 import { useMutation, useQuery } from "@apollo/client/index"
 import { graphql } from "gql.tada"
@@ -13,7 +15,6 @@ import {
 } from "~/components/ui/dialog"
 import { Input } from "~/components/ui/input"
 import { Switch } from "~/components/ui/switch"
-import { useTranslation } from "~/hooks/use-translation"
 import { cn } from "~/lib/utils"
 
 const STATUS_MAX_LENGTH = 60
@@ -21,14 +22,14 @@ const STATUS_MAX_LENGTH = 60
 const SWITCH_ID = "user-status-visible"
 
 /** 消えるまでの時間（分）。null は消さない */
-const EXPIRY_OPTIONS: { minutes: number | null; ja: string; en: string }[] = [
-  { minutes: 30, ja: "30分", en: "30 minutes" },
-  { minutes: 60, ja: "1時間", en: "1 hour" },
-  { minutes: 240, ja: "4時間", en: "4 hours" },
-  { minutes: 1440, ja: "24時間", en: "24 hours" },
-  { minutes: 4320, ja: "3日", en: "3 days" },
-  { minutes: 10080, ja: "7日", en: "7 days" },
-  { minutes: null, ja: "消さない", en: "Don't clear" },
+const EXPIRY_OPTIONS: { minutes: number | null; label: MessageDescriptor }[] = [
+  { minutes: 30, label: msg`30分` },
+  { minutes: 60, label: msg`1時間` },
+  { minutes: 240, label: msg`4時間` },
+  { minutes: 1440, label: msg`24時間` },
+  { minutes: 4320, label: msg`3日` },
+  { minutes: 10080, label: msg`7日` },
+  { minutes: null, label: msg`消さない` },
 ]
 
 /** 選択肢の「今の期限のまま」 */
@@ -165,8 +166,7 @@ function UserStatusDialog(props: {
   expiresAt: number | null
   onClose: () => void
 }) {
-  const t = useTranslation()
-  const { t: tl } = useLingui()
+  const { t: tl, i18n } = useLingui()
   const [text, setText] = useState(props.text)
   const [isVisible, setIsVisible] = useState(props.isVisible)
   const [expiryChoice, setExpiryChoice] = useState<ExpiryChoice>(
@@ -211,7 +211,7 @@ function UserStatusDialog(props: {
       : []),
     ...EXPIRY_OPTIONS.map((option) => ({
       value: option.minutes,
-      label: t(option.ja, option.en),
+      label: i18n._(option.label),
     })),
   ]
 

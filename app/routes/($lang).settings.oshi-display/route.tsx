@@ -6,8 +6,8 @@ import type {
 } from "@remix-run/cloudflare"
 import { HandCoins } from "lucide-react"
 import { config, META } from "~/config"
-import { useTranslation } from "~/hooks/use-translation"
 import { Link } from "~/lib/app/locale-router"
+import { DEFAULT_LOCALE } from "~/lib/i18n/locales"
 import { HideCoinSupportSetting } from "~/routes/($lang).settings/components/hide-coin-support-setting"
 import { SettingsHeader } from "~/routes/($lang).settings/components/settings-header"
 import { createMeta } from "~/utils/create-meta"
@@ -29,8 +29,7 @@ export const headers: HeadersFunction = () => ({
  * 以前は「応援コイン受け取り」の中にあり見つけにくかったので、独立したページにした
  */
 export default function SettingOshiDisplay() {
-  const t = useTranslation()
-  const { t: tl } = useLingui()
+  const { t: tl, i18n } = useLingui()
 
   return (
     <div className="w-full space-y-4">
@@ -48,7 +47,7 @@ export default function SettingOshiDisplay() {
           >
             {tl`応援コイン受け取り`}
           </Link>
-          {t(" で設定します", "")}
+          {i18n.locale === DEFAULT_LOCALE ? " で設定します" : ""}
         </span>
       </p>
     </div>

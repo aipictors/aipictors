@@ -34,6 +34,7 @@ import {
   formatCloseDays,
   formatYen,
 } from "~/lib/creator-rewards"
+import { DEFAULT_LOCALE } from "~/lib/i18n/locales"
 import { cn } from "~/lib/utils"
 import { PremiumCoinSupportSetting } from "~/routes/($lang).settings/components/premium-coin-support-setting"
 
@@ -161,7 +162,26 @@ export function CreatorRewardsPage() {
   const c = summary.config
   const yenPer1000 = c.rateMilliyen // 1 枚あたりのミリ円 = 1,000 枚あたりの円
   const profile = summary.profile
-  const closeDaysText = formatCloseDays(c)
+  // 英語の文は日本語と書式が違う（円の書き方・日の区切り）ので、言語ごとに作って同じ変数で埋める
+  const isDefaultLocale = locale === DEFAULT_LOCALE
+  const closeDaysText = isDefaultLocale
+    ? formatCloseDays(c)
+    : (c.closeDays ?? [c.closeDay]).join(" and ")
+  const holdDays = c.holdDays
+  const newAccountDays = c.newAccountDays
+  const minYenText = isDefaultLocale
+    ? formatYen(c.minYen)
+    : `¥${c.minYen.toLocaleString()}`
+  const maxYenText = isDefaultLocale
+    ? formatYen(c.maxYen)
+    : `¥${c.maxYen.toLocaleString()}`
+  const newAccountMaxYenText = !c.newAccountMaxYen
+    ? ""
+    : isDefaultLocale
+      ? formatYen(c.newAccountMaxYen)
+      : `¥${c.newAccountMaxYen.toLocaleString()}`
+  const feeYenText = isDefaultLocale ? formatYen(c.feeYen) : `¥${c.feeYen}`
+  const withholdingPercent = (c.withholdingPpm / 10000).toFixed(2)
   // いまどこまで進んでいるか（1: 参加する → 2: 振込先を登録する → 3: あとは待つだけ）
   const step = !summary.joined ? 1 : profile?.payoutReady ? 3 : 2
   const needsMore = !!profile?.requirements?.disabledReason
@@ -396,10 +416,7 @@ export function CreatorRewardsPage() {
               title={tl`あとは待つだけ`}
             >
               <p className="text-muted-foreground text-sm leading-6">
-                {t(
-                  `毎月 ${closeDaysText} 日にまとめて、自動で口座に振り込みます。手続きはいりません。`,
-                  `Paid automatically on day ${(c.closeDays ?? [c.closeDay]).join(" and ")} of each month. Nothing else to do.`,
-                )}
+                {tl`毎月 ${closeDaysText} 日にまとめて、自動で口座に振り込みます。手続きはいりません。`}
               </p>
             </StepItem>
           </ol>
@@ -421,28 +438,16 @@ export function CreatorRewardsPage() {
         </summary>
         <dl className="mt-3 space-y-3 leading-6">
           <FaqItem q={tl`いつ振り込まれますか？`}>
-            {t(
-              `推されてから ${c.holdDays} 日の確認期間のあと、毎月 ${closeDaysText} 日にまとめて振り込みます。`,
-              `After a ${c.holdDays}-day check period, on day ${(c.closeDays ?? [c.closeDay]).join(" and ")} of each month.`,
-            )}
+            {tl`推されてから ${holdDays} 日の確認期間のあと、毎月 ${closeDaysText} 日にまとめて振り込みます。`}
           </FaqItem>
           <FaqItem q={tl`いくらから振り込まれますか？`}>
-            {t(
-              `${formatYen(c.minYen, t.isEnglish)} 以上たまったら振り込みます（それまでは次回に持ち越し）。1か月 ${formatYen(c.maxYen, t.isEnglish)} までです。`,
-              `Paid once you have ¥${c.minYen.toLocaleString()} or more (otherwise carried over). Up to ¥${c.maxYen.toLocaleString()} per month.`,
-            )}
+            {tl`${minYenText} 以上たまったら振り込みます（それまでは次回に持ち越し）。1か月 ${maxYenText} までです。`}
             {c.newAccountMaxYen && c.newAccountDays
-              ? t(
-                  `口座を登録してから ${c.newAccountDays} 日のあいだは、1回 ${formatYen(c.newAccountMaxYen, t.isEnglish)} までです。`,
-                  ` For the first ${c.newAccountDays} days after registering, up to ¥${c.newAccountMaxYen.toLocaleString()} per payout.`,
-                )
+              ? tl`口座を登録してから ${newAccountDays} 日のあいだは、1回 ${newAccountMaxYenText} までです。`
               : ""}
           </FaqItem>
           <FaqItem q={tl`差し引かれるお金はありますか？`}>
-            {t(
-              `振込のたびに手数料 ${formatYen(c.feeYen, t.isEnglish)} がかかります。個人の方は、法律で決まった所得税（${(c.withholdingPpm / 10000).toFixed(2)}%）を差し引き、Aipictors が代わりに国へ納めます（源泉徴収）。`,
-              `A ¥${c.feeYen} fee per payout. For individuals, ${(c.withholdingPpm / 10000).toFixed(2)}% income tax is withheld and paid to the government by us.`,
-            )}
+            {tl`振込のたびに手数料 ${feeYenText} がかかります。個人の方は、法律で決まった所得税（${withholdingPercent}%）を差し引き、Aipictors が代わりに国へ納めます（源泉徴収）。`}
           </FaqItem>
           <FaqItem q={tl`口座の情報は安全ですか？`}>
             {tl`口座や本人確認の情報は、世界中のネットショップで使われている送金サービス Stripe が管理します。Aipictors は口座番号を保存しません。`}

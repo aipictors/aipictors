@@ -22,6 +22,7 @@ import {
   openRequestsGet,
   openRequestsPost,
 } from "~/lib/open-requests-api"
+import { DEFAULT_LOCALE } from "~/lib/i18n/locales"
 import { formatCoins } from "~/lib/requests-api"
 import { getViewerRequestHeaders } from "~/lib/viewer-request-headers"
 import { LazyPurchasePremiumCoinsDialog as PurchasePremiumCoinsDialog } from "~/routes/($lang).settings.points/components/lazy-purchase-premium-coins-dialog"
@@ -71,7 +72,7 @@ const loadDraft = (): Draft => {
 /** 募集リクエストを出す */
 export default function NewOpenRequestPage() {
   const t = useTranslation()
-  const { t: tl } = useLingui()
+  const { t: tl, i18n } = useLingui()
   const auth = useContext(AuthContext)
   const navigate = useNavigate()
   const location = useLocation()
@@ -151,6 +152,15 @@ export default function NewOpenRequestPage() {
   const minCoins = config?.minCoins ?? 100
   const maxCoins = config?.maxCoins ?? 100000
   const feeRate = (config?.feePpm ?? 100000) / 1000000
+  const isDefaultLocale = i18n.locale === DEFAULT_LOCALE
+  const minCoinsText = formatCoins(minCoins, !isDefaultLocale)
+  const maxCoinsText = formatCoins(maxCoins, !isDefaultLocale)
+  const feePercent = Math.round(feeRate * 100)
+  const receivedCoinsText = formatCoins(
+    Math.floor(draft.rewardCoins * (1 - feeRate)),
+    !isDefaultLocale,
+  )
+  const shortageText = formatCoins(shortage, !isDefaultLocale)
   const rewardOk =
     draft.rewardCoins >= minCoins && draft.rewardCoins <= maxCoins
   const canSubmit =
@@ -275,10 +285,7 @@ export default function NewOpenRequestPage() {
             }
           />
           <p className="text-muted-foreground text-xs">
-            {t(
-              `${formatCoins(minCoins)}〜${formatCoins(maxCoins)} コイン。採用された人には手数料 ${Math.round(feeRate * 100)}% を引いた ${formatCoins(Math.floor(draft.rewardCoins * (1 - feeRate)))} コイン分が届きます。`,
-              `${formatCoins(minCoins, true)}–${formatCoins(maxCoins, true)} coins. The picked creator receives ${formatCoins(Math.floor(draft.rewardCoins * (1 - feeRate)), true)} coins after the ${Math.round(feeRate * 100)}% fee.`,
-            )}
+            {tl`${minCoinsText}〜${maxCoinsText} コイン。採用された人には手数料 ${feePercent}% を引いた ${receivedCoinsText} コイン分が届きます。`}
           </p>
         </div>
         <div className="flex flex-col gap-2">
@@ -351,10 +358,7 @@ export default function NewOpenRequestPage() {
             className="h-11 rounded-full font-bold"
             onClick={() => setPurchaseOpen(true)}
           >
-            {t(
-              `あと ${formatCoins(shortage)} コイン必要です（購入する）`,
-              `You need ${formatCoins(shortage, true)} more coins (buy)`,
-            )}
+            {tl`あと ${shortageText} コイン必要です（購入する）`}
           </Button>
         )}
         <p className="flex items-start gap-1.5 text-muted-foreground text-xs">
@@ -370,11 +374,11 @@ export default function NewOpenRequestPage() {
             className="mt-0.5"
           />
           <span>
-            {t("", "I agree to the ")}
+            {isDefaultLocale ? null : "I agree to the "}
             <Link to="/requests/terms" target="_blank" className="underline">
               {tl`有料リクエスト規約`}
             </Link>
-            {t("に同意します", "")}
+            {isDefaultLocale ? "に同意します" : null}
           </span>
         </label>
       </section>

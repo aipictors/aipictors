@@ -1,3 +1,4 @@
+import { msg } from "@lingui/core/macro"
 import { useLingui } from "@lingui/react/macro"
 import type { MetaFunction } from "@remix-run/cloudflare"
 import { useSearchParams } from "@remix-run/react"
@@ -17,7 +18,6 @@ import type { RequestUsers } from "~/components/requests/request-ui"
 import { Button } from "~/components/ui/button"
 import { AuthContext } from "~/contexts/auth-context"
 import { useContentMode } from "~/hooks/use-content-mode"
-import { useTranslation } from "~/hooks/use-translation"
 import { Link } from "~/lib/app/locale-router"
 import { type OpenRequest, openRequestsGet } from "~/lib/open-requests-api"
 import { cn } from "~/lib/utils"
@@ -34,23 +34,22 @@ export const meta: MetaFunction = () => [
 ]
 
 const TABS = [
-  { value: "open", ja: "募集中", en: "Open" },
-  { value: "done", ja: "採用済み", en: "Awarded" },
-  { value: "requested", ja: "自分の募集", en: "My requests", login: true },
-  { value: "proposed", ja: "提案した募集", en: "My entries", login: true },
+  { value: "open", label: msg`募集中` },
+  { value: "done", label: msg`採用済み` },
+  { value: "requested", label: msg`自分の募集`, login: true },
+  { value: "proposed", label: msg`提案した募集`, login: true },
 ] as const
 
 const SORTS = [
-  { value: "new", ja: "新着", en: "Newest" },
-  { value: "deadline", ja: "締切間近", en: "Ending soon" },
-  { value: "reward", ja: "報酬が高い", en: "Highest reward" },
-  { value: "proposals", ja: "提案が多い", en: "Most entries" },
+  { value: "new", label: msg({ message: `新着`, context: "Newest" }) },
+  { value: "deadline", label: msg`締切間近` },
+  { value: "reward", label: msg`報酬が高い` },
+  { value: "proposals", label: msg`提案が多い` },
 ]
 
 /** 募集リクエストの一覧（募集中 / 採用済み / 自分の募集 / 提案した募集） */
 export default function OpenRequestsPage() {
-  const t = useTranslation()
-  const { t: tl } = useLingui()
+  const { t: tl, i18n } = useLingui()
   const auth = useContext(AuthContext)
   const contentMode = useContentMode()
   const [searchParams, setSearchParams] = useSearchParams()
@@ -155,7 +154,7 @@ export default function OpenRequestsPage() {
                     setParam("tab", item.value === "open" ? "" : item.value)
                   }
                 >
-                  {t(item.ja, item.en)}
+                  {i18n._(item.label)}
                 </button>
               ),
             )}
@@ -174,7 +173,7 @@ export default function OpenRequestsPage() {
                   setParam("sort", s.value === "new" ? "" : s.value)
                 }
               >
-                {t(s.ja, s.en)}
+                {i18n._(s.label)}
               </button>
             ))}
           </div>
