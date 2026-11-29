@@ -2,7 +2,7 @@ import { useLingui } from "@lingui/react/macro"
 import type { FragmentOf } from "gql.tada"
 import { ChevronLeftIcon, ChevronRightIcon } from "lucide-react"
 import { useEffect } from "react"
-import { useTranslation } from "~/hooks/use-translation"
+import { useContentText } from "~/hooks/use-content-text"
 import { Link, useNavigate } from "~/lib/app/locale-router"
 import { cn } from "~/lib/utils"
 import type { workArticleFragment } from "~/routes/($lang)._main.posts.$post._index/components/work-article"
@@ -117,7 +117,7 @@ function NeighborLink(props: {
   direction: "newer" | "older"
   label: string
 }) {
-  const t = useTranslation()
+  const t = useContentText()
   const isOlder = props.direction === "older"
 
   return (

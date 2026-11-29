@@ -8,7 +8,7 @@ import { useContext } from "react"
 import { FollowButton } from "~/components/button/follow-button"
 import { UserAvatarWithFrame } from "~/components/user/user-avatar-with-frame"
 import { AuthContext } from "~/contexts/auth-context"
-import { useTranslation } from "~/hooks/use-translation"
+import { useContentText } from "~/hooks/use-content-text"
 import { cn } from "~/lib/utils"
 import { toIconImageUrl } from "~/utils/with-icon-url-fallback"
 
@@ -32,7 +32,7 @@ type Props = {
  * 作品のサムネイルを 3 枚ずつ見せて、その場でフォローできるようにする
  */
 export function FollowSuggestions(props: Props) {
-  const t = useTranslation()
+  const t = useContentText()
   const { t: tl } = useLingui()
 
   const authContext = useContext(AuthContext)

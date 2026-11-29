@@ -24,7 +24,7 @@ import {
 import { Skeleton } from "~/components/ui/skeleton"
 import { UserAvatarWithFrame } from "~/components/user/user-avatar-with-frame"
 import { AuthContext } from "~/contexts/auth-context"
-import { useTranslation } from "~/hooks/use-translation"
+import { useContentText } from "~/hooks/use-content-text"
 import { Link } from "~/lib/app/locale-router"
 import { cn } from "~/lib/utils"
 import { toResizedImageUrl } from "~/utils/resized-image-url"
@@ -493,7 +493,7 @@ function RelationFollowButton(props: { user: RelationUser; kind: Kind }) {
 }
 
 function RelationCard(props: { user: RelationUser; kind: Kind }) {
-  const t = useTranslation()
+  const t = useContentText()
   const works = props.user.works ?? []
 
   return (

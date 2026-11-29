@@ -12,7 +12,7 @@ import { config } from "~/config"
 import { AuthContext } from "~/contexts/auth-context"
 import { NO_VIEW_CONTEXT, useCountWorkView } from "~/hooks/use-count-work-view"
 import { useLayoutVariant } from "~/hooks/use-layout-variant"
-import { useTranslation } from "~/hooks/use-translation"
+import { useContentText } from "~/hooks/use-content-text"
 import { Link } from "~/lib/app/locale-router"
 import {
   HomeAwardWorksSection,
@@ -231,7 +231,7 @@ export function WorkContainer(props: Props) {
     passData?.type === "STANDARD" ||
     passData?.type === "PREMIUM"
 
-  const t = useTranslation()
+  const t = useContentText()
   const { t: tl } = useLingui()
   const randomTagLabel = randomTag
     ? t.tag(

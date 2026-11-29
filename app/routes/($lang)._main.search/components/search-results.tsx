@@ -7,7 +7,7 @@ import { Avatar, AvatarFallback, AvatarImage } from "~/components/ui/avatar"
 import { WorkViewerDialog } from "~/components/work/lazy-work-viewer-dialog"
 import { useGridLayout } from "~/hooks/use-grid-layout"
 import { useLayoutVariant } from "~/hooks/use-layout-variant"
-import { useTranslation } from "~/hooks/use-translation"
+import { useContentText } from "~/hooks/use-content-text"
 import { useWorkDialogUrl } from "~/hooks/use-work-dialog-url"
 import { Link } from "~/lib/app/locale-router"
 import { isPlainLeftClick } from "~/lib/is-plain-left-click"
@@ -32,7 +32,7 @@ export function SearchResults(props: {
   navigateToSearch: (tagName?: string | null, next?: SearchFilterChange) => void
   pagePrefix: string
 }) {
-  const t = useTranslation()
+  const t = useContentText()
   const { t: tl } = useLingui()
   const { data, navigateToSearch, pagePrefix } = props
   const hasResults = data.searchQuery !== null

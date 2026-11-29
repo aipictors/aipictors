@@ -4,7 +4,7 @@ import { graphql } from "gql.tada"
 import { ChevronRightIcon, HeartIcon } from "lucide-react"
 import { CroppedWorkSquare } from "~/components/cropped-work-square"
 import { PhotoAlbumWorkFragment } from "~/components/responsive-photo-works-album"
-import { useTranslation } from "~/hooks/use-translation"
+import { useContentText } from "~/hooks/use-content-text"
 import { useViewerRatings } from "~/hooks/use-viewer-ratings"
 import { Link } from "~/lib/app/locale-router"
 
@@ -16,7 +16,7 @@ type Props = {
  * 「ユーザからの推薦」を横に並べる（おすすめの一番上。縦に場所を取らないように 1 列で横に流す）
  */
 export function HomePromotionStrip(props: Props) {
-  const t = useTranslation()
+  const t = useContentText()
   const { t: tl } = useLingui()
   const viewerRatings = useViewerRatings()
 

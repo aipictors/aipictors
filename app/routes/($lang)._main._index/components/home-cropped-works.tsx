@@ -4,7 +4,7 @@ import { LikeButton } from "~/components/like-button"
 import type { PhotoAlbumWorkFragment } from "~/components/responsive-photo-works-album"
 import { WorkPromotionMark } from "~/components/work/work-promotion"
 import { useLayoutVariant } from "~/hooks/use-layout-variant"
-import { useTranslation } from "~/hooks/use-translation"
+import { useContentText } from "~/hooks/use-content-text"
 import { Link } from "~/lib/app/locale-router"
 import { isR18Work } from "~/lib/is-r18-work"
 import { cn } from "~/lib/utils"
@@ -41,7 +41,7 @@ const isSensitiveWork = (work: FragmentOf<typeof PhotoAlbumWorkFragment>) =>
  * クロップ済み作品一覧
  */
 export function HomeCroppedWorks(props: Props) {
-  const t = useTranslation()
+  const t = useContentText()
   const { showDesktop, showMobile } = useLayoutVariant()
 
   if (!props.works || props.works.length === 0) {

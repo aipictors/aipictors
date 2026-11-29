@@ -2,7 +2,7 @@ import { type FragmentOf, graphql } from "gql.tada"
 import { Heart } from "lucide-react"
 import { OptimizedImage } from "~/components/optimized-image"
 import { WorkMediaBadge } from "~/components/work-media-badge"
-import { useTranslation } from "~/hooks/use-translation"
+import { useContentText } from "~/hooks/use-content-text"
 import { Link } from "~/lib/app/locale-router"
 import { cn } from "~/lib/utils"
 import {
@@ -34,7 +34,7 @@ const RANK_CLASS_NAMES: Record<number, string> = {
  * 枠の縦横比を CSS で先に決めるので、画像が読み終わっても並びがずれない
  */
 export function GenreWorkCard(props: Props) {
-  const t = useTranslation()
+  const t = useContentText()
   const { work } = props
 
   const imageUrl = work.smallThumbnailImageURL

@@ -1,7 +1,7 @@
 import { type FragmentOf, graphql } from "gql.tada"
 import { RowsPhotoAlbum } from "react-photo-album"
 import SSR from "react-photo-album/ssr"
-import { useTranslation } from "~/hooks/use-translation"
+import { useContentText } from "~/hooks/use-content-text"
 import { useViewerHiddenUserIds } from "~/hooks/use-viewer-hidden-user-ids"
 import { filterWorksByHiddenUsers } from "~/utils/hidden-user-works"
 import { toResizedImageUrl } from "~/utils/resized-image-url"
@@ -32,7 +32,7 @@ export function ResponsivePhotoVideoWorksAlbum(props: Props): React.ReactNode {
   const works = props.isShowingHiddenUsersWorks
     ? props.works
     : filterWorksByHiddenUsers(props.works, hiddenUserIds)
-  const t = useTranslation()
+  const t = useContentText()
   if (works.length === 1) {
     return (
       <div className="relative transition-all" style={{ position: "relative" }}>

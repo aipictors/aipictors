@@ -22,7 +22,7 @@ import {
 import { WorkCommentSectionEnhanced } from "~/components/work/work-comment-section-final"
 import { logWorkView } from "~/hooks/use-count-work-view"
 import { useLocalizedWork } from "~/hooks/use-localized-work"
-import { useTranslation } from "~/hooks/use-translation"
+import { useContentText } from "~/hooks/use-content-text"
 import { WorkActionContainer } from "~/routes/($lang)._main.posts.$post._index/components/work-action-container"
 import { WorkArticle } from "~/routes/($lang)._main.posts.$post._index/components/work-article"
 import { toResizedImageUrl } from "~/utils/resized-image-url"
@@ -86,7 +86,7 @@ export function WorkViewerDialog({
   isLoadingMore = false,
   startWorkId,
 }: Props): React.ReactNode {
-  const t = useTranslation()
+  const t = useContentText()
   // ────────── State / Refs ──────────
   const initialIndex = useMemo(() => {
     if (startWorkId) {

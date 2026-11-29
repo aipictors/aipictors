@@ -3,7 +3,7 @@ import { HeartIcon, LightbulbIcon } from "lucide-react"
 import { useEffect, useState } from "react"
 import { LikeButton } from "~/components/like-button"
 import { Skeleton } from "~/components/ui/skeleton"
-import { useTranslation } from "~/hooks/use-translation"
+import { useContentText } from "~/hooks/use-content-text"
 import { useViewerHiddenUserIds } from "~/hooks/use-viewer-hidden-user-ids"
 import { useViewerRatings } from "~/hooks/use-viewer-ratings"
 import { Link } from "~/lib/app/locale-router"
@@ -88,7 +88,7 @@ function HomeTagWorksRowView(props: {
   row: HomeTagWorksRow
   isSensitive?: boolean
 }) {
-  const t = useTranslation()
+  const t = useContentText()
   const { t: tl } = useLingui()
   const { row } = props
   const label = t.tag(row.tag, row.enTag) ?? row.tag
@@ -122,7 +122,7 @@ export function HomeWorksShelf(props: {
   /** R18 の作品（作品ページを /r に） */
   isSensitive?: boolean
 }) {
-  const t = useTranslation()
+  const t = useContentText()
   const { t: tl } = useLingui()
   const viewerRatings = useViewerRatings()
   const hiddenUserIds = useViewerHiddenUserIds()

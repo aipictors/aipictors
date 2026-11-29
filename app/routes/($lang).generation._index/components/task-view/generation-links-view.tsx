@@ -1,4 +1,4 @@
-import { useTranslation } from "~/hooks/use-translation"
+import { useContentText } from "~/hooks/use-content-text"
 import { Link } from "~/lib/app/locale-router"
 import { GenerationViewCard } from "~/routes/($lang).generation._index/components/generation-view-card"
 import { useGenerationContext } from "~/routes/($lang).generation._index/hooks/use-generation-context"
@@ -8,7 +8,7 @@ import { useGenerationContext } from "~/routes/($lang).generation._index/hooks/u
  */
 export function GenerationLinksView() {
   const context = useGenerationContext()
-  const t = useTranslation()
+  const t = useContentText()
 
   const isNonSubscription = !context.currentPass
 

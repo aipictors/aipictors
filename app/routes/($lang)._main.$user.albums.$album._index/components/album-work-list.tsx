@@ -15,7 +15,7 @@ import {
   SelectValue,
 } from "~/components/ui/select"
 import { ToggleGroup, ToggleGroupItem } from "~/components/ui/toggle-group"
-import { useTranslation } from "~/hooks/use-translation"
+import { useContentText } from "~/hooks/use-content-text"
 import { Link } from "~/lib/app/locale-router"
 import { cn } from "~/lib/utils"
 import {
@@ -259,7 +259,7 @@ function SquareAlbumWorkGrid(props: {
   firstNumber: number | null
   isAdultSeries: boolean
 }) {
-  const t = useTranslation()
+  const t = useContentText()
   const { t: tl } = useLingui()
 
   return (

@@ -10,7 +10,7 @@ import {
 import { useEffect, useRef, useState } from "react"
 import { LikeButton } from "~/components/like-button"
 import { OptimizedImage } from "~/components/optimized-image"
-import { useTranslation } from "~/hooks/use-translation"
+import { useContentText } from "~/hooks/use-content-text"
 import { Link } from "~/lib/app/locale-router"
 import { cn } from "~/lib/utils"
 import type { LayoutHint } from "~/utils/layout-hint"
@@ -57,7 +57,7 @@ const formatCount = (value: number) =>
 export function HomeHotCarousel(props: {
   works: FragmentOf<typeof HomeHotWorkFragment>[]
 }) {
-  const t = useTranslation()
+  const t = useContentText()
   const { t: tl } = useLingui()
   const scrollerRef = useRef<HTMLDivElement>(null)
   const rootData = useRouteLoaderData("root") as

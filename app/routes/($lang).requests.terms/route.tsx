@@ -7,7 +7,7 @@ import termsMarkdownText from "~/assets/request-terms.md?raw"
 import { AppMarkdown } from "~/components/app/app-markdown"
 import { LegalPageNav, LegalPageSummary } from "~/components/legal-page-nav"
 import { config, META } from "~/config"
-import { useTranslation } from "~/hooks/use-translation"
+import { useContentText } from "~/hooks/use-content-text"
 import { createMeta } from "~/utils/create-meta"
 
 export const meta: MetaFunction = (props) => {
@@ -44,7 +44,7 @@ Effective: November 16, 2026
 `
 
 export default function RequestTermsPage() {
-  const t = useTranslation()
+  const t = useContentText()
   return (
     <div className="mx-auto max-w-4xl space-y-8 px-4 py-8">
       <LegalPageSummary path="/requests/terms" />

@@ -1,5 +1,5 @@
 import { toResizedImageUrl } from "~/utils/resized-image-url"
-import { useTranslation } from "~/hooks/use-translation"
+import { useContentText } from "~/hooks/use-content-text"
 import { FollowButton } from "~/components/button/follow-button"
 import { Link } from "~/lib/app/locale-router"
 import { type FragmentOf, graphql } from "gql.tada"
@@ -12,8 +12,8 @@ type Props = {
   works: FragmentOf<typeof UserSearchListItemWorkFragment>[]
 }
 
-export function UserSearchItem (props: Props) {
-  const t = useTranslation()
+export function UserSearchItem(props: Props) {
+  const t = useContentText()
   const MAX_LENGTH = 40 // Set your desired maximum length
 
   const truncateText = (text: string, maxLength: number) => {

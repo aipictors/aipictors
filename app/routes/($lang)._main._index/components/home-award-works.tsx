@@ -2,7 +2,7 @@ import { useLingui } from "@lingui/react/macro"
 import { type FragmentOf, graphql } from "gql.tada"
 import { CroppedWorkSquare } from "~/components/cropped-work-square"
 import { Avatar, AvatarFallback, AvatarImage } from "~/components/ui/avatar"
-import { useTranslation } from "~/hooks/use-translation"
+import { useContentText } from "~/hooks/use-content-text"
 import { Link } from "~/lib/app/locale-router"
 import type { HomeWorkAwardFragment } from "~/routes/($lang)._main._index/components/home-award-work-section"
 import { toIconImageUrl } from "~/utils/with-icon-url-fallback"
@@ -17,7 +17,7 @@ type Props = {
  * ランキング一覧
  */
 export function HomeAwardWorksSection(props: Props) {
-  const t = useTranslation()
+  const t = useContentText()
   const { t: tl } = useLingui()
 
   return (

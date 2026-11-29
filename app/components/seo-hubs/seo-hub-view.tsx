@@ -19,7 +19,7 @@ import { ResponsivePhotoWorksAlbum } from "~/components/responsive-photo-works-a
 import { Button } from "~/components/ui/button"
 import { config } from "~/config"
 import { AuthContext } from "~/contexts/auth-context"
-import { useTranslation } from "~/hooks/use-translation"
+import { useContentText } from "~/hooks/use-content-text"
 import { Link } from "~/lib/app/locale-router"
 import { GUIDE_SUMMARIES } from "~/lib/guides/guide-summaries"
 import type { SeoHubData } from "~/lib/seo-hubs/seo-hub-data.server"
@@ -162,7 +162,7 @@ function TryCard(props: { name: string; isSensitive: boolean }) {
  */
 export function SeoHubView(props: Props) {
   const { data } = props
-  const t = useTranslation()
+  const t = useContentText()
   const { t: tl } = useLingui()
   const location = useLocation()
   const locale = getPathLocale(location.pathname)

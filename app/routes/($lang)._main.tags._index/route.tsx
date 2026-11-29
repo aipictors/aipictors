@@ -10,7 +10,7 @@ import { loaderClient } from "~/lib/loader-client"
 import { TagsIndexView } from "~/routes/($lang)._main.tags._index/components/tags-index-view"
 import { toHotTagThumbnailUrl } from "~/routes/($lang)._main.tags._index/hot-tag-thumbnail"
 import { isR18Path } from "~/utils/content-mode"
-import { createContentText } from "~/hooks/use-translation"
+import { createContentText } from "~/hooks/use-content-text"
 import { createMeta } from "~/utils/create-meta"
 import { isFeaturableSensitiveTag } from "~/utils/sensitive-tag-filter"
 

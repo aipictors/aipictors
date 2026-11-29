@@ -13,7 +13,7 @@ import { CroppedWorkSquare } from "~/components/cropped-work-square"
 import { LikeButton } from "~/components/like-button"
 import { Button } from "~/components/ui/button"
 import { AuthContext } from "~/contexts/auth-context"
-import { useTranslation } from "~/hooks/use-translation"
+import { useContentText } from "~/hooks/use-content-text"
 import { Link } from "~/lib/app/locale-router"
 import { UserNameBadge } from "~/routes/($lang)._main._index/components/user-name-badge"
 import { withIconUrlFallback } from "~/utils/with-icon-url-fallback"
@@ -56,7 +56,7 @@ export function EventAwardWorkList(props: Props) {
       : (resp?.userEvent?.sensitiveAwardWorks ??
         props.works.filter((work) => isSensitiveWork(work)))
 
-  const t = useTranslation()
+  const t = useContentText()
   const { t: tl } = useLingui()
 
   const rankingSections = [

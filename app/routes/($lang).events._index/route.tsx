@@ -29,7 +29,7 @@ import {
 import { Button } from "~/components/ui/button"
 import { Input } from "~/components/ui/input"
 import { config, META } from "~/config"
-import { createContentText } from "~/hooks/use-translation"
+import { createContentText } from "~/hooks/use-content-text"
 import { Link } from "~/lib/app/locale-router"
 import { getLinguiI18n, getLinguiI18nForLang } from "~/lib/i18n/lingui"
 import { DEFAULT_LOCALE } from "~/lib/i18n/locales"

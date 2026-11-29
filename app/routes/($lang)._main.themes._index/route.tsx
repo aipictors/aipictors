@@ -1,4 +1,4 @@
-import { useTranslation } from "~/hooks/use-translation"
+import { useContentText } from "~/hooks/use-content-text"
 import { loaderClient } from "~/lib/loader-client"
 import { type MetaFunction, useLoaderData, useParams } from "@remix-run/react"
 import { AppJsonLdScript } from "~/components/app/app-jsonld-script"
@@ -176,7 +176,7 @@ export const meta: MetaFunction = (props) => {
 }
 
 export default function Themes() {
-  const t = useTranslation()
+  const t = useContentText()
   const data = useLoaderData<typeof loader>()
   const params = useParams()
 

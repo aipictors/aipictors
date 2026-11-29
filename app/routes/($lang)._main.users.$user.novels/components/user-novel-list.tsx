@@ -8,7 +8,7 @@ import {
   UserWorksTabLayout,
 } from "~/components/user-works/user-works-tab-layout"
 import { AuthContext } from "~/contexts/auth-context"
-import { useTranslation } from "~/hooks/use-translation"
+import { useContentText } from "~/hooks/use-content-text"
 
 type Props = {
   works: FragmentOf<typeof UserNovelsItemFragment>[]
@@ -25,7 +25,7 @@ type Props = {
  */
 export function UserNovelList(props: Props) {
   const authContext = useContext(AuthContext)
-  const t = useTranslation()
+  const t = useContentText()
   const { t: tl } = useLingui()
   const userId = props.works[0]?.user?.id ?? ""
 

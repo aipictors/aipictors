@@ -4,7 +4,7 @@ import { graphql } from "gql.tada"
 import { useCallback, useContext } from "react"
 import { toast } from "sonner"
 import { AuthContext } from "~/contexts/auth-context"
-import { useTranslation } from "~/hooks/use-translation"
+import { useContentText } from "~/hooks/use-content-text"
 
 const STORAGE_KEY = "follow_nudge_v1"
 
@@ -59,7 +59,7 @@ export function useFollowNudge() {
 
   const authContext = useContext(AuthContext)
 
-  const t = useTranslation()
+  const t = useContentText()
   const { t: tl } = useLingui()
 
   return useCallback(

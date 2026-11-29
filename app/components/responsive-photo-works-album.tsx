@@ -10,7 +10,7 @@ import { WorkPromotionMark } from "~/components/work/work-promotion"
 import { WorkMediaBadge } from "~/components/work-media-badge"
 import { useGridLayout } from "~/hooks/use-grid-layout"
 import { useLayoutVariant } from "~/hooks/use-layout-variant"
-import { useTranslation } from "~/hooks/use-translation"
+import { useContentText } from "~/hooks/use-content-text"
 import { useViewerHiddenUserIds } from "~/hooks/use-viewer-hidden-user-ids"
 import { Link } from "~/lib/app/locale-router"
 import { isR18Work } from "~/lib/is-r18-work"
@@ -87,7 +87,7 @@ export function ResponsivePhotoWorksAlbum(props: Props): React.ReactNode {
     props.isShowingHiddenUsersWorks || props.padWorks === undefined
       ? props.padWorks
       : filterWorksByHiddenUsers(props.padWorks, hiddenUserIds)
-  const t = useTranslation()
+  const t = useContentText()
   const { showDesktop, showMobile } = useLayoutVariant()
   const { gridLayout } = useGridLayout()
   const chipClassName =

@@ -9,14 +9,14 @@ import { useQuery } from "@apollo/client/index"
 import { graphql } from "gql.tada"
 import { useEffect, useState } from "react"
 import { useContext } from "react"
-import { useTranslation } from "~/hooks/use-translation"
+import { useContentText } from "~/hooks/use-content-text"
 
 /**
  * エディタの設定
  * ローカルストレージにより設定内容が保存されて、復元されるのでサーバレンダリングと
  * クライアントレンダリングの不一致を解決するため遅延インポートで本コンポーネントを読み込むこと
  */
-export function GenerationDemoConfigView () {
+export function GenerationDemoConfigView() {
   const context = useGenerationContext()
 
   const queryData = useGenerationQuery()
@@ -98,7 +98,7 @@ export function GenerationDemoConfigView () {
     context.resetForInit()
   }, [])
 
-  const _t = useTranslation()
+  const _t = useContentText()
 
   // modelsについてfluxという名前のモデルで絞る
   const _fluxModels = context.imageModels.filter((model) => {

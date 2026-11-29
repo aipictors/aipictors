@@ -1,7 +1,7 @@
 import { useLingui } from "@lingui/react/macro"
 import { type FragmentOf, graphql, readFragment } from "gql.tada"
 import { ChevronRightIcon } from "lucide-react"
-import { containsJapanese, useTranslation } from "~/hooks/use-translation"
+import { containsJapanese, useContentText } from "~/hooks/use-content-text"
 import { DEFAULT_LOCALE } from "~/lib/i18n/locales"
 import { Link } from "~/lib/app/locale-router"
 import { isEmptyComment } from "~/utils/empty-comment"
@@ -19,7 +19,7 @@ type Props = {
  * 新規コメント一覧（テキストのみに絞り込み）
  */
 export function HomeNewCommentsSection(props: Props) {
-  const t = useTranslation()
+  const t = useContentText()
   const { t: tl, i18n } = useLingui()
 
   // コメントは毎回翻訳すると翻訳の回数の上限に届くので、英語の画面では日本語のものを出さない

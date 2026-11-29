@@ -1,6 +1,6 @@
 import { useLingui } from "@lingui/react/macro"
 import { Avatar, AvatarFallback, AvatarImage } from "~/components/ui/avatar"
-import { useTranslation } from "~/hooks/use-translation"
+import { useContentText } from "~/hooks/use-content-text"
 import { Link } from "~/lib/app/locale-router"
 import type { SearchLoaderData } from "~/routes/($lang)._main.search/search-loader.server"
 import { toResizedImageUrl } from "~/utils/resized-image-url"
@@ -13,7 +13,7 @@ export function SearchSidebar(props: {
   data: SearchLoaderData
   pagePrefix: string
 }) {
-  const t = useTranslation()
+  const t = useContentText()
   const { t: tl } = useLingui()
   const { data, pagePrefix } = props
 

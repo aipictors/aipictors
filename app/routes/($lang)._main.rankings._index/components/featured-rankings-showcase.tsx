@@ -9,7 +9,7 @@ import {
   SparklesIcon,
 } from "lucide-react"
 import { Avatar, AvatarFallback, AvatarImage } from "~/components/ui/avatar"
-import { type ContentText, useContentText } from "~/hooks/use-translation"
+import { type ContentText, useContentText } from "~/hooks/use-content-text"
 import { Link } from "~/lib/app/locale-router"
 import { cn } from "~/lib/utils"
 import { toResizedImageUrl } from "~/utils/resized-image-url"

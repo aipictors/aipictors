@@ -7,7 +7,7 @@ import {
   RankCrown,
   RankMedalBadge,
 } from "~/components/ranking/ranking-medal"
-import { useTranslation } from "~/hooks/use-translation"
+import { useContentText } from "~/hooks/use-content-text"
 import { useViewerHiddenUserIds } from "~/hooks/use-viewer-hidden-user-ids"
 import { Link } from "~/lib/app/locale-router"
 import { cn } from "~/lib/utils"
@@ -115,7 +115,7 @@ function PodiumCard(props: {
   rank: 1 | 2 | 3
   isHidden?: boolean
 }) {
-  const t = useTranslation()
+  const t = useContentText()
   const { t: tl } = useLingui()
   const { rank } = props
   const work = props.item.work
@@ -287,7 +287,7 @@ function RankingListItem(props: {
   rank: number
   isHidden?: boolean
 }) {
-  const t = useTranslation()
+  const t = useContentText()
   const { t: tl } = useLingui()
   const { rank } = props
   const work = props.item.work

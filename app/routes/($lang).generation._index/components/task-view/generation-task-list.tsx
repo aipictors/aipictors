@@ -9,7 +9,7 @@ import { Button } from "~/components/ui/button"
 import { Input } from "~/components/ui/input"
 import { ScrollArea } from "~/components/ui/scroll-area"
 import { useLayoutVariant } from "~/hooks/use-layout-variant"
-import { useTranslation } from "~/hooks/use-translation"
+import { useContentText } from "~/hooks/use-content-text"
 import { cn } from "~/lib/utils"
 import { ErrorResultCard } from "~/routes/($lang).generation._index/components/error-result-card"
 import { FallbackTaskCard } from "~/routes/($lang).generation._index/components/fallback-task-card"
@@ -65,7 +65,7 @@ export function GenerationTaskList(props: Props) {
 
   const queryData = useGenerationQuery()
 
-  const t = useTranslation()
+  const t = useContentText()
   const { t: tl } = useLingui()
 
   const state = GenerationConfigContext.useSelector((snap) => {

@@ -9,7 +9,7 @@ import { CroppedWorkSquare } from "~/components/cropped-work-square"
 import { LikeButton } from "~/components/like-button"
 import { Avatar, AvatarFallback, AvatarImage } from "~/components/ui/avatar"
 import { AuthContext } from "~/contexts/auth-context"
-import { useTranslation } from "~/hooks/use-translation"
+import { useContentText } from "~/hooks/use-content-text"
 import { Link } from "~/lib/app/locale-router"
 import { UserNameBadge } from "~/routes/($lang)._main._index/components/user-name-badge"
 import { withIconUrlFallback } from "~/utils/with-icon-url-fallback"
@@ -112,7 +112,7 @@ function RankingWorkCard(props: {
   index: number
   featured?: boolean
 }) {
-  const t = useTranslation()
+  const t = useContentText()
   const { t: tl, i18n } = useLingui()
   const { workItem, featured = false } = props
 

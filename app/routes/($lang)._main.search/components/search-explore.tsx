@@ -19,7 +19,7 @@ import {
   WandSparklesIcon,
 } from "lucide-react"
 import { useHideCoinSupport } from "~/hooks/use-hide-coin-support"
-import { useTranslation } from "~/hooks/use-translation"
+import { useContentText } from "~/hooks/use-content-text"
 import { Link } from "~/lib/app/locale-router"
 import type { SearchLoaderData } from "~/routes/($lang)._main.search/search-loader.server"
 import { toR18Path } from "~/utils/content-mode"
@@ -54,7 +54,7 @@ export function SearchExplore(props: {
   data: SearchLoaderData
   pagePrefix: string
 }) {
-  const t = useTranslation()
+  const t = useContentText()
   const { t: tl, i18n } = useLingui()
   const isHideCoinSupport = useHideCoinSupport()
   const { data, pagePrefix } = props

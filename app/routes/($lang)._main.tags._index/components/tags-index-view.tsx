@@ -7,7 +7,7 @@ import { AppJsonLdScript } from "~/components/app/app-jsonld-script"
 import { Button } from "~/components/ui/button"
 import { Input } from "~/components/ui/input"
 import { config } from "~/config"
-import { useTranslation } from "~/hooks/use-translation"
+import { useContentText } from "~/hooks/use-content-text"
 import { DEFAULT_LOCALE } from "~/lib/i18n/locales"
 import { getPathLocale } from "~/utils/locale-path"
 
@@ -58,7 +58,7 @@ function TagImageCard(props: {
  * タグ一覧（/tags）
  */
 export function TagsIndexView(props: Props) {
-  const t = useTranslation()
+  const t = useContentText()
   const { t: tl } = useLingui()
   const navigate = useNavigate()
   const location = useLocation()

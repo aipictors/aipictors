@@ -1,7 +1,7 @@
 import { useLingui } from "@lingui/react/macro"
 import type { FragmentOf } from "gql.tada"
 import { ChevronLeftIcon, ChevronRightIcon } from "lucide-react"
-import { useTranslation } from "~/hooks/use-translation"
+import { useContentText } from "~/hooks/use-content-text"
 import { Link } from "~/lib/app/locale-router"
 import { cn } from "~/lib/utils"
 import type { workArticleFragment } from "~/routes/($lang)._main.posts.$post._index/components/work-article"
@@ -28,7 +28,7 @@ export function WorkImagesEndCard(props: {
   /** R18 の作品ページ（リンクを /r にする） */
   isSensitive?: boolean
 }) {
-  const t = useTranslation()
+  const t = useContentText()
   const { t: tl } = useLingui()
   const prefix = props.isSensitive ? "/r" : ""
   const older = props.work.previousWork
@@ -132,7 +132,7 @@ function NeighborCard(props: {
   label: string
   direction: "newer" | "older"
 }) {
-  const t = useTranslation()
+  const t = useContentText()
   const isOlder = props.direction === "older"
   return (
     <Link

@@ -7,7 +7,7 @@ import { useContext, useEffect, useRef, useState } from "react"
 import { LoginDialogContent } from "~/components/login-dialog-content"
 import { Button } from "~/components/ui/button"
 import { AuthContext } from "~/contexts/auth-context"
-import { useTranslation } from "~/hooks/use-translation"
+import { useContentText } from "~/hooks/use-content-text"
 import { useNavigate } from "~/lib/app/locale-router"
 import { rememberLoginNext, takeLoginNext } from "~/utils/login-flow"
 
@@ -40,7 +40,7 @@ export function LoginForm() {
 
   const navigate = useNavigate()
 
-  const t = useTranslation()
+  const t = useContentText()
   const { t: tl } = useLingui()
 
   // ログイン後の行き先を、ログインする前に覚えておく（LINE は別のサイトを経由して戻ってくる）

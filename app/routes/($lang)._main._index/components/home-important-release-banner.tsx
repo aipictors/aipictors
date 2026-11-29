@@ -1,6 +1,6 @@
 import { useLingui } from "@lingui/react/macro"
 import { AlertTriangle, ChevronRight } from "lucide-react"
-import { containsJapanese, useTranslation } from "~/hooks/use-translation"
+import { containsJapanese, useContentText } from "~/hooks/use-content-text"
 import { Link } from "~/lib/app/locale-router"
 import type { MicroCmsApiRelease } from "~/types/micro-cms-release-response"
 import { getReleasePublishedAtMs } from "~/utils/micro-cms-release"
@@ -28,7 +28,7 @@ const formatReleaseDateTime = (release: MicroCmsApiRelease) => {
 }
 
 export function HomeImportantReleaseBanner(props: Props) {
-  const t = useTranslation()
+  const t = useContentText()
   const { t: tl } = useLingui()
   const publishedAtText = formatReleaseDateTime(props.release)
 

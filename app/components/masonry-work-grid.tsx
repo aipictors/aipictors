@@ -5,7 +5,7 @@ import { LikeButton } from "~/components/like-button"
 import { OptimizedImage } from "~/components/optimized-image"
 import type { PhotoAlbumWorkFragment } from "~/components/responsive-photo-works-album"
 import { Skeleton } from "~/components/ui/skeleton"
-import { useTranslation } from "~/hooks/use-translation"
+import { useContentText } from "~/hooks/use-content-text"
 import { useViewerHiddenUserIds } from "~/hooks/use-viewer-hidden-user-ids"
 import { Link } from "~/lib/app/locale-router"
 import { filterWorksByHiddenUsers } from "~/utils/hidden-user-works"
@@ -228,7 +228,7 @@ export function MasonryWorkGrid(props: Props): React.ReactNode {
  * - 親Linkに `leading-none` を入れて行高由来の隙間も予防
  */
 function WorkItem(props: WorkItemProps) {
-  const t = useTranslation()
+  const t = useContentText()
   const { work, baseUrl = "posts/gallery", wideAspectRatio } = props
 
   const aspectRatio =

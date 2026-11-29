@@ -1,4 +1,4 @@
-import { useTranslation } from "~/hooks/use-translation"
+import { useContentText } from "~/hooks/use-content-text"
 import { Link } from "~/lib/app/locale-router"
 import { toResizedImageSrcSet } from "~/utils/resized-image-url"
 
@@ -9,7 +9,7 @@ type Props = {
 }
 
 export function HomeTagsSectionItem(props: Props) {
-  const t = useTranslation()
+  const t = useContentText()
   const label = t.tag(props.tagName, props.enTagName)
   if (label === null) return null
 

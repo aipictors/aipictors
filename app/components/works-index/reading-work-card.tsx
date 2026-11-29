@@ -1,7 +1,7 @@
 import { graphql, type ResultOf } from "gql.tada"
 import { BookOpenIcon, Heart, MessageCircle } from "lucide-react"
 import { OptimizedImage } from "~/components/optimized-image"
-import { useTranslation } from "~/hooks/use-translation"
+import { useContentText } from "~/hooks/use-content-text"
 import { Link } from "~/lib/app/locale-router"
 import {
   toResizedImageSrcSet,
@@ -52,7 +52,7 @@ type Props = {
  * 表紙の枠は CSS で先に決めるので、画像が読み終わっても並びがずれない
  */
 export function ReadingWorkCard(props: Props) {
-  const t = useTranslation()
+  const t = useContentText()
   const { work } = props
   const imageUrl = work.smallThumbnailImageURL
 

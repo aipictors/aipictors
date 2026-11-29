@@ -14,7 +14,7 @@ import {
 } from "~/components/ui/carousel"
 import { config } from "~/config"
 import { AuthContext } from "~/contexts/auth-context"
-import { useTranslation } from "~/hooks/use-translation"
+import { useContentText } from "~/hooks/use-content-text"
 import { HomeSectionHeading } from "~/routes/($lang)._main._index/components/home-section-heading"
 import { UserNameBadge } from "~/routes/($lang)._main._index/components/user-name-badge"
 import { withIconUrlFallback } from "~/utils/with-icon-url-fallback"
@@ -60,7 +60,7 @@ export function HomeAwardWorkSection(props: Props) {
     yesterday.getMonth() + 1
   }/${yesterday.getDate()}`
 
-  const t = useTranslation()
+  const t = useContentText()
   const { t: tl } = useLingui()
 
   return (

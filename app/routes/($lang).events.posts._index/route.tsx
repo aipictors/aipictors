@@ -6,7 +6,7 @@ import { useMemo } from "react"
 import { Button } from "~/components/ui/button"
 import { Input } from "~/components/ui/input"
 import { config, META } from "~/config"
-import { useTranslation } from "~/hooks/use-translation"
+import { useContentText } from "~/hooks/use-content-text"
 import { loaderClient } from "~/lib/loader-client"
 import {
   AppEventCard,
@@ -118,7 +118,7 @@ export const headers: HeadersFunction = () => ({
 
 export default function EventsPostsIndexRoute() {
   const data = useLoaderData<typeof loader>()
-  const t = useTranslation()
+  const t = useContentText()
   const { t: tl } = useLingui()
 
   const title = useMemo(

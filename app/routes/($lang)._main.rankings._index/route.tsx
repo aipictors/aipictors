@@ -8,7 +8,7 @@ import { useLoaderData, useParams, useSearchParams } from "@remix-run/react"
 import { graphql } from "gql.tada"
 import { AppJsonLdScript } from "~/components/app/app-jsonld-script"
 import { config, META } from "~/config"
-import { useTranslation } from "~/hooks/use-translation"
+import { useContentText } from "~/hooks/use-content-text"
 import { loaderClient } from "~/lib/loader-client"
 import { fetchSupportPeriodRanking } from "~/lib/server/support-rankings.server"
 import { RankingHeader } from "~/routes/($lang)._main.rankings._index/components/ranking-header"
@@ -161,7 +161,7 @@ export const meta: MetaFunction = (props) => {
  * ランキングの履歴
  */
 export default function Rankings() {
-  const t = useTranslation()
+  const t = useContentText()
   const data = useLoaderData<typeof loader>()
   const params = useParams()
   const [searchParams, setSearchParams] = useSearchParams()

@@ -7,7 +7,7 @@ import { FollowButton } from "~/components/button/follow-button"
 import { LikeButton } from "~/components/like-button"
 import { Button } from "~/components/ui/button"
 import { AuthContext } from "~/contexts/auth-context"
-import { useTranslation } from "~/hooks/use-translation"
+import { useContentText } from "~/hooks/use-content-text"
 import { useViewerHiddenUserIds } from "~/hooks/use-viewer-hidden-user-ids"
 import { useViewerRatings } from "~/hooks/use-viewer-ratings"
 import { Link } from "~/lib/app/locale-router"
@@ -364,7 +364,7 @@ export function HomePromotionWorksSection(props: {
    */
   initialWorks?: FragmentOf<typeof PromotionPickWorkFragment>[]
 }) {
-  const t = useTranslation()
+  const t = useContentText()
   const { t: tl } = useLingui()
   const authContext = useContext(AuthContext)
   const viewerRatings = useViewerRatings()

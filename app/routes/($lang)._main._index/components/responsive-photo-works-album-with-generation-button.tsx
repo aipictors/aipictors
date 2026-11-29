@@ -8,7 +8,7 @@ import { Badge } from "~/components/ui/badge"
 import { UserAvatarWithFrame } from "~/components/user/user-avatar-with-frame"
 import { WorkMediaBadge } from "~/components/work-media-badge"
 import { useGridLayout } from "~/hooks/use-grid-layout"
-import { useTranslation } from "~/hooks/use-translation"
+import { useContentText } from "~/hooks/use-content-text"
 import { Link } from "~/lib/app/locale-router"
 import { cn } from "~/lib/utils"
 import { ReferenceGenerationButton } from "~/routes/($lang)._main._index/components/reference-generation-button"
@@ -50,7 +50,7 @@ type Props = {
  * 各サムネイル下に参照生成ボタンが表示される
  */
 export function ResponsivePhotoWorksAlbumWithGenerationButton(props: Props) {
-  const t = useTranslation()
+  const t = useContentText()
   const { gridLayout } = useGridLayout()
   const chipClassName =
     "gap-x-1 border-border/40 bg-background/70 text-foreground backdrop-blur-sm"
@@ -423,7 +423,7 @@ function HomeCroppedWorksWithGenerationButton(props: {
   isShowProfile?: boolean
   onSelect?: (index: string) => void
 }) {
-  const t = useTranslation()
+  const t = useContentText()
   const chipClassName =
     "gap-x-1 border-border/40 bg-background/70 text-foreground backdrop-blur-sm"
 

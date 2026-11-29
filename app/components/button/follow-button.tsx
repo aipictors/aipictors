@@ -26,7 +26,7 @@ import {
   AlertDialogTitle,
 } from "~/components/ui/alert-dialog"
 import { AuthContext } from "~/contexts/auth-context"
-import { useTranslation } from "~/hooks/use-translation"
+import { useContentText } from "~/hooks/use-content-text"
 import { requestAchievementCheck } from "~/lib/achievements/achievement-ui"
 import { cn } from "~/lib/utils"
 import { logEvent } from "~/utils/event-log"
@@ -97,7 +97,7 @@ function useOptimisticFollow(props: {
 }) {
   const client = useApolloClient()
 
-  const t = useTranslation()
+  const t = useContentText()
   const { t: tl } = useLingui()
 
   const [isFollow, setIsFollow] = useState(props.isFollow)

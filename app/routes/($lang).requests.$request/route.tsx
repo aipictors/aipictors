@@ -40,7 +40,7 @@ import { Textarea } from "~/components/ui/textarea"
 import { META } from "~/config"
 import { AuthContext } from "~/contexts/auth-context"
 import { useLocale } from "~/hooks/use-locale"
-import { useTranslation } from "~/hooks/use-translation"
+import { useContentText } from "~/hooks/use-content-text"
 import { Link } from "~/lib/app/locale-router"
 import { getLocaleConfig } from "~/lib/i18n/locales"
 import {
@@ -64,7 +64,7 @@ export default function RequestDetailPage() {
   const params = useParams()
   const [searchParams] = useSearchParams()
   const auth = useContext(AuthContext)
-  const t = useTranslation()
+  const t = useContentText()
   const { t: tl, i18n } = useLingui()
   const locale = useLocale()
   const id = String(params.request ?? "")

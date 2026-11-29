@@ -2,7 +2,7 @@ import { useLingui } from "@lingui/react/macro"
 import type { FragmentOf } from "gql.tada"
 import { CrossPlatformTooltip } from "~/components/cross-platform-tooltip"
 import { Skeleton } from "~/components/ui/skeleton"
-import { useTranslation } from "~/hooks/use-translation"
+import { useContentText } from "~/hooks/use-content-text"
 import { Link } from "~/lib/app/locale-router"
 import { HomeNewCreators } from "~/routes/($lang)._main._index/components/home-discovery-links"
 import { HomeNewCommentsSection } from "~/routes/($lang)._main._index/components/home-new-comments"
@@ -20,7 +20,7 @@ export function HomeSidebar(
     isSensitive?: boolean
   },
 ) {
-  const t = useTranslation()
+  const t = useContentText()
   const { t: tl } = useLingui()
   const {
     advertisements,

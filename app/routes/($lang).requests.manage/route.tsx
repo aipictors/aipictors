@@ -20,7 +20,7 @@ import { useRequestsOutletBadge } from "~/components/requests/requests-hub-nav"
 import { Button } from "~/components/ui/button"
 import { META } from "~/config"
 import { AuthContext } from "~/contexts/auth-context"
-import { useTranslation } from "~/hooks/use-translation"
+import { useContentText } from "~/hooks/use-content-text"
 import { Link } from "~/lib/app/locale-router"
 import {
   type CoinRequest,
@@ -64,7 +64,7 @@ type ListData = {
 /** 依頼の管理: 受けた依頼/出した依頼（下線タブ）× 状態（丸いタブ） */
 export default function RequestsPage() {
   const auth = useContext(AuthContext)
-  const t = useTranslation()
+  const t = useContentText()
   const { t: tl, i18n } = useLingui()
   const [searchParams, setSearchParams] = useSearchParams()
   const role = searchParams.get("role") === "sent" ? "sent" : "received"

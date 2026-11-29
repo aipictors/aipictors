@@ -34,7 +34,7 @@ import { Button } from "~/components/ui/button"
 import { Skeleton } from "~/components/ui/skeleton"
 import { Switch } from "~/components/ui/switch"
 import { AuthContext } from "~/contexts/auth-context"
-import { useTranslation } from "~/hooks/use-translation"
+import { useContentText } from "~/hooks/use-content-text"
 import { ACHIEVEMENT_TIERS } from "~/lib/achievements/achievement-ui"
 import { cn } from "~/lib/utils"
 import { getViewerRequestHeaders } from "~/lib/viewer-request-headers"
@@ -105,7 +105,7 @@ const callStatusApi = async (body?: Record<string, unknown>) => {
  * Discord 連携のページ
  */
 export function DiscordLinkPage() {
-  const t = useTranslation()
+  const t = useContentText()
   const { t: tl } = useLingui()
   const authContext = useContext(AuthContext)
   const [searchParams, setSearchParams] = useSearchParams()

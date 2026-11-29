@@ -5,7 +5,7 @@ import { ReleaseTagBadge } from "~/components/release-tag-badge"
 import { Avatar, AvatarFallback, AvatarImage } from "~/components/ui/avatar"
 import { Badge } from "~/components/ui/badge"
 import { Button } from "~/components/ui/button"
-import { useTranslation } from "~/hooks/use-translation"
+import { useContentText } from "~/hooks/use-content-text"
 import { Link } from "~/lib/app/locale-router"
 import type { HomePreviewEvent } from "~/routes/($lang)._main._index/components/home-event-preview-list"
 import { useRotatingHomeEvents } from "~/routes/($lang)._main._index/components/use-rotating-home-events"
@@ -71,7 +71,7 @@ function DismissButton(props: { card: HomeNoticeCard; keys: HomeNoticeKeys }) {
 }
 
 export function HomeQuickPreviewBar(props: Props) {
-  const t = useTranslation()
+  const t = useContentText()
   const { t: tl } = useLingui()
   const { currentIndex } = useRotatingHomeEvents(props.events, {
     fadeMs: 0,

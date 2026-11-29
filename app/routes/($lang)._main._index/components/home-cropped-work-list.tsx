@@ -3,7 +3,7 @@
 import { type FragmentOf, graphql } from "gql.tada"
 import { CroppedWorkSquare } from "~/components/cropped-work-square"
 import { useLayoutVariant } from "~/hooks/use-layout-variant"
-import { useTranslation } from "~/hooks/use-translation"
+import { useContentText } from "~/hooks/use-content-text"
 import { Link } from "~/lib/app/locale-router"
 import { cn } from "~/lib/utils"
 import { UserNameBadge } from "~/routes/($lang)._main._index/components/user-name-badge"
@@ -44,7 +44,7 @@ type Props = {
  * クロップ済み作品一覧
  */
 export function HomeCroppedWorkList(props: Props) {
-  const t = useTranslation()
+  const t = useContentText()
   const { showDesktop, showMobile } = useLayoutVariant()
 
   if (!props.works || props.works.length === 0) {

@@ -1,7 +1,7 @@
 import { type FragmentOf, graphql } from "gql.tada"
 import { CarouselWithGradation } from "~/components/carousel-with-gradation"
 import { LikeButton } from "~/components/like-button"
-import { useTranslation } from "~/hooks/use-translation"
+import { useContentText } from "~/hooks/use-content-text"
 import { UserNameBadge } from "~/routes/($lang)._main._index/components/user-name-badge"
 import { NovelWorkPreviewItem } from "~/routes/($lang)._main._index/components/video-work-preview-item"
 import { withIconUrlFallback } from "~/utils/with-icon-url-fallback"
@@ -19,7 +19,7 @@ type Props = {
  * 小説作品一覧
  */
 export function HomeNovelsWorksSection(props: Props) {
-  const t = useTranslation()
+  const t = useContentText()
   if (!props.works) {
     return null
   }

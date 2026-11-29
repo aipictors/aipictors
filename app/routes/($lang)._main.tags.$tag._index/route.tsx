@@ -22,7 +22,7 @@ import {
   toRatings,
 } from "~/routes/($lang)._main.tags.$tag._index/tag-page-query"
 import { findHubTag, toHubTagPath } from "~/lib/seo-hubs/seo-hub-catalog.server"
-import { createContentText } from "~/hooks/use-translation"
+import { createContentText } from "~/hooks/use-content-text"
 import { createMeta } from "~/utils/create-meta"
 import { isMinorRelatedTag } from "~/utils/sensitive-tag-filter"
 import { toListWorks } from "~/utils/to-list-works"

@@ -22,7 +22,7 @@ import type { CarouselApi } from "~/components/ui/carousel"
 import { Separator } from "~/components/ui/separator"
 import { UserAvatarWithFrame } from "~/components/user/user-avatar-with-frame"
 import { usePersistentState } from "~/hooks/use-persistent-state"
-import { useTranslation } from "~/hooks/use-translation"
+import { useContentText } from "~/hooks/use-content-text"
 import { Link } from "~/lib/app/locale-router"
 import { cn } from "~/lib/utils"
 import { useIsNearViewport } from "~/routes/($lang)._main.posts.$post._index/components/work-lazy-section"
@@ -59,7 +59,7 @@ type Props = {
  * 直近の作品一覧
  */
 export function WorkRelatedList(props: Props) {
-  const t = useTranslation()
+  const t = useContentText()
   return (
     <div className="relative space-y-4">
       <CarouselWithGradation
@@ -210,7 +210,7 @@ function WorkAuthorWorks(props: {
   renderHeader: (viewToggle: React.ReactNode) => React.ReactNode
   seeAllTo: string
 }) {
-  const t = useTranslation()
+  const t = useContentText()
   const { t: tl } = useLingui()
   const client = useApolloClient()
   const [api, setApi] = useState<CarouselApi>()
@@ -490,7 +490,7 @@ export function WorkAuthorWorksSection(props: {
   currentWorkId: string
   ratings: AuthorWorksRating[]
 }) {
-  const t = useTranslation()
+  const t = useContentText()
   const { t: tl } = useLingui()
   return (
     <WorkAuthorWorks

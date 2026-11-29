@@ -25,7 +25,7 @@ import { Textarea } from "~/components/ui/textarea"
 import { config, META } from "~/config"
 import { AuthContext } from "~/contexts/auth-context"
 import { useLocale } from "~/hooks/use-locale"
-import { useTranslation } from "~/hooks/use-translation"
+import { useContentText } from "~/hooks/use-content-text"
 import { Link } from "~/lib/app/locale-router"
 import {
   type CreatorRequestProfile,
@@ -111,7 +111,7 @@ const toDraft = (plan: RequestPlan): PlanDraft => ({
  */
 export default function MyRequestPlansPage() {
   const auth = useContext(AuthContext)
-  const t = useTranslation()
+  const t = useContentText()
   const { t: tl, i18n } = useLingui()
   const [profile, setProfile] = useState<CreatorRequestProfile | null>(null)
   const [draft, setDraft] = useState<PlanDraft | null>(null)

@@ -10,7 +10,7 @@ import { toAiModelPageText } from "~/routes/($lang)._main.models.$model/ai-model
 import { resolveAiModelFallback } from "~/routes/($lang)._main.models.$model/ai-model-fallback.server"
 import { AiModelWorksLayout } from "~/routes/($lang)._main.models.$model/components/ai-model-works-layout"
 import { findModelDetail } from "~/lib/model-details/model-details.server"
-import { useTranslation } from "~/hooks/use-translation"
+import { useContentText } from "~/hooks/use-content-text"
 import { ParamsError } from "~/errors/params-error"
 import { loaderClient } from "~/lib/loader-client"
 import type {
@@ -250,7 +250,7 @@ const toGeneratorModelMeta = (
  * モデルの詳細
  */
 export default function ModelPage() {
-  const t = useTranslation()
+  const t = useContentText()
   const { t: tl } = useLingui()
   const params = useParams()
 

@@ -10,7 +10,7 @@ import { AppJsonLdScript } from "~/components/app/app-jsonld-script"
 import { loadPopularWorks } from "~/components/popular-works/popular-works-loader.server"
 import { PopularWorksPage } from "~/components/popular-works/popular-works-page"
 import { config, META } from "~/config"
-import { useTranslation } from "~/hooks/use-translation"
+import { useContentText } from "~/hooks/use-content-text"
 import { createCollectionJsonLd } from "~/utils/collection-json-ld"
 import { createMeta } from "~/utils/create-meta"
 
@@ -45,7 +45,7 @@ export const meta: MetaFunction<typeof loader> = (props) => {
  * 今日の人気作品（全年齢）
  */
 export default function PopularWorks() {
-  const t = useTranslation()
+  const t = useContentText()
   const { t: tl } = useLingui()
   const data = useLoaderData<typeof loader>()
   const params = useParams()

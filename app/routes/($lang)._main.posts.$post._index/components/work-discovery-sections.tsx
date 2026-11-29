@@ -1,7 +1,7 @@
 import { useLingui } from "@lingui/react/macro"
 import { ChevronRightIcon } from "lucide-react"
 import { ResponsivePhotoWorksAlbum } from "~/components/responsive-photo-works-album"
-import { useTranslation } from "~/hooks/use-translation"
+import { useContentText } from "~/hooks/use-content-text"
 import { Link } from "~/lib/app/locale-router"
 import type { WorkDiscovery } from "~/routes/($lang)._main.posts.$post._index/utils/work-discovery"
 
@@ -37,7 +37,7 @@ export function WorkDiscoverySections(props: {
   discovery: WorkDiscovery
   isSensitive?: boolean
 }) {
-  const t = useTranslation()
+  const t = useContentText()
   const { t: tl } = useLingui()
   const { discovery } = props
   const pathPrefix = props.isSensitive ? "/r" : ""

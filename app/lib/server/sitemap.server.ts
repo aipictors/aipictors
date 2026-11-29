@@ -8,7 +8,7 @@ import {
 } from "~/utils/locale-path"
 import { fetchPublicUserModels } from "~/lib/server/user-models.server"
 import type { UserModel } from "~/lib/user-models/types"
-import { createContentText } from "~/hooks/use-translation"
+import { createContentText } from "~/hooks/use-content-text"
 import { isSuggestableSensitiveTag } from "~/utils/sensitive-tag-filter"
 
 /**

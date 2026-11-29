@@ -9,7 +9,7 @@ import { FollowSuggestions } from "~/components/user/follow-suggestions"
 import { AuthContext } from "~/contexts/auth-context"
 import { NO_VIEW_CONTEXT, useCountWorkView } from "~/hooks/use-count-work-view"
 import { useLayoutVariant } from "~/hooks/use-layout-variant"
-import { useTranslation } from "~/hooks/use-translation"
+import { useContentText } from "~/hooks/use-content-text"
 import { DEFAULT_LOCALE } from "~/lib/i18n/locales"
 import { Link, useNavigate } from "~/lib/app/locale-router"
 import {
@@ -205,7 +205,7 @@ export function SensitiveWorkContainer(props: Props) {
     passData?.type === "STANDARD" ||
     passData?.type === "PREMIUM"
 
-  const t = useTranslation()
+  const t = useContentText()
   const { t: tl, i18n } = useLingui()
   const randomTagLabel = randomTag
     ? t.tag(

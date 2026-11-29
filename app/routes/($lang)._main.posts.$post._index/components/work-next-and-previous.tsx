@@ -10,14 +10,14 @@ import type { workArticleFragment } from "~/routes/($lang)._main.posts.$post._in
 import type { FragmentOf } from "gql.tada"
 import { HelpCircleIcon } from "lucide-react"
 import { useEffect } from "react"
-import { useTranslation } from "~/hooks/use-translation"
+import { useContentText } from "~/hooks/use-content-text"
 
 type Props = {
   work: FragmentOf<typeof workArticleFragment>
 }
 
 export function WorkNextAndPrevious(props: Props) {
-  const t = useTranslation()
+  const t = useContentText()
   const { t: tl } = useLingui()
 
   if (props.work === null) return null

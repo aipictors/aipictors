@@ -1,5 +1,5 @@
 import { useEffect, useState } from "react"
-import { useTranslation } from "~/hooks/use-translation"
+import { useContentText } from "~/hooks/use-content-text"
 import {
   shouldAutoTranslate,
   translateAutomatically,
@@ -23,7 +23,7 @@ export type AutoTranslation = {
 export function useAutoTranslation(
   text: string | null | undefined,
 ): AutoTranslation {
-  const t = useTranslation()
+  const t = useContentText()
   const source = text ?? ""
   const shouldTranslate = t.isEnglish && shouldAutoTranslate(source, "en")
 

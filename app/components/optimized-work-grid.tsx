@@ -1,4 +1,4 @@
-import { useTranslation } from "~/hooks/use-translation"
+import { useContentText } from "~/hooks/use-content-text"
 import { memo, useMemo } from "react"
 import { LazyLoadComponent } from "~/components/lazy-load-component"
 import { OptimizedImage } from "~/components/optimized-image"
@@ -119,7 +119,7 @@ const WorkItem = memo(
     itemHeight: number
     onClick: () => void
   }) => {
-  const t = useTranslation()
+    const t = useContentText()
     return (
       <button
         type="button"

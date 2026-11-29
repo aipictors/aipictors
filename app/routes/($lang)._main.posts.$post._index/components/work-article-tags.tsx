@@ -1,7 +1,7 @@
 import { useLingui } from "@lingui/react/macro"
 import type { Tag } from "~/components/tag/tag-input"
 import { Button } from "~/components/ui/button"
-import { useTranslation } from "~/hooks/use-translation"
+import { useContentText } from "~/hooks/use-content-text"
 import { WorkTagInput } from "~/routes/($lang)._main.posts.$post._index/components/work-tag-input"
 import { Link } from "~/lib/app/locale-router"
 import { PlusIcon } from "lucide-react"
@@ -19,7 +19,7 @@ type Props = {
 }
 
 export function WorkArticleTags(props: Props) {
-  const t = useTranslation()
+  const t = useContentText()
   const { t: tl } = useLingui()
 
   const [isOpenEdit, setIsOpenEdit] = React.useState(false)

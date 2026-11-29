@@ -17,7 +17,7 @@ import {
 import { Tabs, TabsContent, TabsList, TabsTrigger } from "~/components/ui/tabs"
 import { AuthContext } from "~/contexts/auth-context"
 import { useHideCoinSupport } from "~/hooks/use-hide-coin-support"
-import { useTranslation } from "~/hooks/use-translation"
+import { useContentText } from "~/hooks/use-content-text"
 import { Link, useNavigate } from "~/lib/app/locale-router"
 import { cn } from "~/lib/utils"
 import {
@@ -125,7 +125,7 @@ const toCoinTab = (value: string | null): CoinTab => {
 }
 
 export function PointsSettingsForm() {
-  const t = useTranslation()
+  const t = useContentText()
   const { t: tl } = useLingui()
   const isHideCoinSupport = useHideCoinSupport()
   const [isPremiumCoinConfirmEnabled, setIsPremiumCoinConfirmEnabled] =

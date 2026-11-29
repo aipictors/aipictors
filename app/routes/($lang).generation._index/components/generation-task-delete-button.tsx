@@ -1,5 +1,5 @@
 import { Loader2Icon } from "lucide-react"
-import { useTranslation } from "~/hooks/use-translation"
+import { useContentText } from "~/hooks/use-content-text"
 import { cn } from "~/lib/utils"
 import { GenerationTaskDeleteConfirmDialog } from "~/routes/($lang).generation._index/components/generation-task-delete-confirm-dialog"
 
@@ -12,7 +12,7 @@ type Props = {
  * 画像生成の削除ボタン
  */
 export function GenerationTaskDeleteButton(props: Props) {
-  const _t = useTranslation()
+  const _t = useContentText()
 
   return (
     <button

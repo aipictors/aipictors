@@ -33,7 +33,7 @@ import { Textarea } from "~/components/ui/textarea"
 import { META } from "~/config"
 import { AuthContext } from "~/contexts/auth-context"
 import { useLocale } from "~/hooks/use-locale"
-import { useTranslation } from "~/hooks/use-translation"
+import { useContentText } from "~/hooks/use-content-text"
 import { Link, useNavigate } from "~/lib/app/locale-router"
 import { DEFAULT_LOCALE } from "~/lib/i18n/locales"
 import {
@@ -86,7 +86,7 @@ export default function NewRequestPage() {
   const location = useLocation()
   const navigate = useNavigate()
   const auth = useContext(AuthContext)
-  const t = useTranslation()
+  const t = useContentText()
   const { t: tl, i18n } = useLingui()
   const locale = useLocale()
   const planId = searchParams.get("plan")
