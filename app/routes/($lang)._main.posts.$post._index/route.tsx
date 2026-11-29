@@ -150,6 +150,7 @@ export async function loader(props: LoaderFunctionArgs) {
       id: workResp.data.work.id,
       rating: workResp.data.work.rating,
       tagNames: workResp.data.work.tagNames ?? [],
+      enTagNames: workResp.data.work.enTagNames ?? [],
       dailyTheme: workResp.data.work.dailyTheme,
       model: workResp.data.work.model ?? null,
     }),

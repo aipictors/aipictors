@@ -78,7 +78,10 @@ export function WorkNextAndPrevious(props: Props) {
         {props.work.nextWork && (
           <div className="w-full">
             <CroppedWorkSquare
-              title={props.work.nextWork.title}
+              title={t.workTitle(
+                props.work.nextWork.title,
+                props.work.nextWork.enTitle,
+              )}
               workId={props.work.nextWork.id}
               imageUrl={props.work.nextWork.smallThumbnailImageURL}
               imageWidth={props.work.nextWork.smallThumbnailImageWidth}
@@ -107,7 +110,10 @@ export function WorkNextAndPrevious(props: Props) {
         {props.work.previousWork && (
           <div className="w-full">
             <CroppedWorkSquare
-              title={props.work.previousWork.title}
+              title={t.workTitle(
+                props.work.previousWork.title,
+                props.work.previousWork.enTitle,
+              )}
               workId={props.work.previousWork.id}
               imageUrl={props.work.previousWork.smallThumbnailImageURL}
               imageWidth={props.work.previousWork.smallThumbnailImageWidth}

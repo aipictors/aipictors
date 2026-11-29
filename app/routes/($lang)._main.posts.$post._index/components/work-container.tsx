@@ -231,6 +231,12 @@ export function WorkContainer(props: Props) {
     passData?.type === "PREMIUM"
 
   const t = useTranslation()
+  const randomTagLabel = randomTag
+    ? t.tag(
+        randomTag,
+        work?.enTagNames?.[work.tagNames.indexOf(randomTag)] ?? null,
+      )
+    : null
 
   // Google 広告は全年齢の作品だけ（R15 以上は規約で出せない）
   const isAdAllowed = work?.rating === "G"
@@ -430,7 +436,12 @@ export function WorkContainer(props: Props) {
               <div className="space-y-3">
                 <div className="flex items-center justify-between gap-3">
                   <h2 className="truncate font-bold text-base">
-                    {t(`#${randomTag} のおすすめ`, `More #${randomTag}`)}
+                    {t(
+                      `#${randomTag} のおすすめ`,
+                      randomTagLabel
+                        ? `More #${randomTagLabel}`
+                        : "Recommended works",
+                    )}
                   </h2>
                   <Link
                     to={`/tags/${encodeURIComponent(randomTag)}`}

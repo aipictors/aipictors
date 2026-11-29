@@ -43,6 +43,12 @@ export function WorkDiscoverySections(props: {
   const modelWorks = discovery.modelWorks ?? []
   const newWorks = discovery.newWorks ?? []
   const hotTags = discovery.hotTags ?? []
+  const tagLabel = discovery.tagName
+    ? t.tag(discovery.tagName, discovery.tagEnName)
+    : null
+  const themeLabel = discovery.theme
+    ? t.tag(discovery.theme.title, discovery.theme.enTitle)
+    : null
   const awardRanks = new Map(
     discovery.awardWorks.map((work, index) => [work.id.toString(), index + 1]),
   )
@@ -56,7 +62,7 @@ export function WorkDiscoverySections(props: {
               discovery.tagName
                 ? t(
                     `#${discovery.tagName} のおすすめ`,
-                    `More #${discovery.tagName}`,
+                    tagLabel ? `More #${tagLabel}` : "Recommended works",
                   )
                 : t("新着作品", "New works")
             }
@@ -109,7 +115,7 @@ export function WorkDiscoverySections(props: {
           <SectionHeader
             title={t(
               `お題「${discovery.theme.title}」の作品`,
-              `Theme: ${discovery.theme.title}`,
+              themeLabel ? `Theme: ${themeLabel}` : "Works for the same theme",
             )}
             to={`/themes/${discovery.theme.dateText.replace(/-/g, "/")}`}
           />
@@ -160,16 +166,20 @@ export function WorkDiscoverySections(props: {
             to={`${pathPrefix}/tags`}
           />
           <ul className="flex flex-wrap gap-2">
-            {hotTags.map((tag) => (
-              <li key={tag}>
-                <Link
-                  to={`${pathPrefix}/tags/${encodeURIComponent(tag)}`}
-                  className="block rounded-full bg-muted px-3 py-1 text-sm hover:bg-muted/70"
-                >
-                  #{t.tag(tag, null) ?? tag}
-                </Link>
-              </li>
-            ))}
+            {hotTags.map((tag, index) => {
+              const label = t.tag(tag, discovery.hotTagEnNames?.[index])
+              if (label === null) return null
+              return (
+                <li key={tag}>
+                  <Link
+                    to={`${pathPrefix}/tags/${encodeURIComponent(tag)}`}
+                    className="block rounded-full bg-muted px-3 py-1 text-sm hover:bg-muted/70"
+                  >
+                    #{label}
+                  </Link>
+                </li>
+              )
+            })}
           </ul>
         </section>
       )}

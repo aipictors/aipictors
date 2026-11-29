@@ -1,5 +1,6 @@
 import type { Tag } from "~/components/tag/tag-input"
 import { Button } from "~/components/ui/button"
+import { useTranslation } from "~/hooks/use-translation"
 import { WorkTagInput } from "~/routes/($lang)._main.posts.$post._index/components/work-tag-input"
 import { Link } from "~/lib/app/locale-router"
 import { PlusIcon } from "lucide-react"
@@ -7,6 +8,8 @@ import React, { useEffect } from "react"
 
 type Props = {
   tagNames: string[]
+  /** タグ名 → 英語名。英語の画面では英語名を表示し、英語で表せないタグは出さない */
+  enTagNames?: ReadonlyMap<string, string | null>
   setTagNames: React.Dispatch<React.SetStateAction<string[]>>
   isEditable?: boolean
   postId: string
@@ -15,6 +18,8 @@ type Props = {
 }
 
 export function WorkArticleTags(props: Props) {
+  const t = useTranslation()
+
   const [isOpenEdit, setIsOpenEdit] = React.useState(false)
 
   const [tags, setTags] = React.useState<Tag[]>([
@@ -30,21 +35,25 @@ export function WorkArticleTags(props: Props) {
   return (
     <>
       <div className="flex flex-row flex-wrap items-center gap-x-4">
-        {props.tagNames.map((tagName) => (
-          <Link
-            to={`${props.isSensitive ? "/r" : ""}/tags/${tagName}`}
-            key={tagName}
-            className="p-0"
-          >
-            <Button className="p-0" variant={"link"}>{`#${tagName}`}</Button>
-          </Link>
-        ))}
+        {props.tagNames.map((tagName) => {
+          const label = t.tag(tagName, props.enTagNames?.get(tagName))
+          if (label === null) return null
+          return (
+            <Link
+              to={`${props.isSensitive ? "/r" : ""}/tags/${tagName}`}
+              key={tagName}
+              className="p-0"
+            >
+              <Button className="p-0" variant={"link"}>{`#${label}`}</Button>
+            </Link>
+          )
+        })}
         {props.isEditable && (
           <Button
             onClick={() => {
               setIsOpenEdit(!isOpenEdit)
             }}
-            aria-label="タグを編集"
+            aria-label={t("タグを編集", "Edit tags")}
             className="size-8"
             size={"icon"}
             variant={"ghost"}

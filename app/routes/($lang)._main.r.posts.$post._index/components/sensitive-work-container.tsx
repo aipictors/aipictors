@@ -204,6 +204,12 @@ export function SensitiveWorkContainer(props: Props) {
     passData?.type === "PREMIUM"
 
   const t = useTranslation()
+  const randomTagLabel = randomTag
+    ? t.tag(
+        randomTag,
+        work?.enTagNames?.[work.tagNames.indexOf(randomTag)] ?? null,
+      )
+    : null
 
   if (work === null || work.isDeleted === true) {
     return null
@@ -399,7 +405,12 @@ export function SensitiveWorkContainer(props: Props) {
               <div className="space-y-3">
                 <div className="flex items-center justify-between gap-3">
                   <h2 className="truncate font-bold text-base">
-                    {t(`#${randomTag} のおすすめ`, `More #${randomTag}`)}
+                    {t(
+                      `#${randomTag} のおすすめ`,
+                      randomTagLabel
+                        ? `More #${randomTagLabel}`
+                        : "Recommended works",
+                    )}
                   </h2>
                   <Link
                     to={`/r/tags/${encodeURIComponent(randomTag)}`}

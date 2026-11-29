@@ -72,6 +72,14 @@ export function WorkArticle(props: Props) {
 
   const [tagNames, setTagNames] = useState<string[]>(props.work.tagNames)
 
+  // タグ名 → 英語名（タグを編集して増えたタグは英語名がわからないので含まない）
+  const enTagNames = new Map(
+    props.work.tagNames.map((name, index) => [
+      name,
+      props.work.enTagNames[index] ?? null,
+    ]),
+  )
+
   const [isDescriptionExpanded, setIsDescriptionExpanded] = useState(false)
 
   const bookmarkFolderId = data?.viewer?.bookmarkFolderId ?? null
@@ -396,13 +404,19 @@ export function WorkArticle(props: Props) {
               <span className="text-muted-foreground">
                 {t("参加お題", "Theme")}:
               </span>{" "}
-              <span className="font-medium">{props.work.dailyTheme.title}</span>
+              <span className="font-medium">
+                {t.tag(
+                  props.work.dailyTheme.title,
+                  props.work.dailyTheme.enTitle,
+                ) ?? props.work.dailyTheme.dateText}
+              </span>
             </Link>
           )}
           <WorkArticleTags
             isSensitive={props.isSensitive}
             postId={props.work.id}
             tagNames={tagNames}
+            enTagNames={enTagNames}
             setTagNames={setTagNames}
             isEditable={props.work.isTagEditable}
           />

@@ -106,9 +106,11 @@ export const workArticleFragment = graphql(
     dailyTheme {
       id
       title
+      enTitle
       dateText
     }
     tagNames
+    enTagNames
     createdAt
     likesCount
     viewsCount
@@ -120,6 +122,7 @@ export const workArticleFragment = graphql(
     nextWork {
       id
       title
+      enTitle
       smallThumbnailImageURL
       smallThumbnailImageWidth
       smallThumbnailImageHeight
@@ -128,6 +131,7 @@ export const workArticleFragment = graphql(
     previousWork {
       id
       title
+      enTitle
       smallThumbnailImageURL
       smallThumbnailImageWidth
       smallThumbnailImageHeight
@@ -309,9 +313,11 @@ export const sensitiveWorkArticleFragment = graphql(
     dailyTheme {
       id
       title
+      enTitle
       dateText
     }
     tagNames
+    enTagNames
     createdAt
     likesCount
     viewsCount
@@ -323,6 +329,7 @@ export const sensitiveWorkArticleFragment = graphql(
     nextWork {
       id
       title
+      enTitle
       smallThumbnailImageURL
       smallThumbnailImageWidth
       smallThumbnailImageHeight
@@ -331,6 +338,7 @@ export const sensitiveWorkArticleFragment = graphql(
     previousWork {
       id
       title
+      enTitle
       smallThumbnailImageURL
       smallThumbnailImageWidth
       smallThumbnailImageHeight

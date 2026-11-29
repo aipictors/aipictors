@@ -83,7 +83,11 @@ export function WorkImagesEndCard(props: {
                 key={work.id}
                 to={`${prefix}/posts/${work.id}`}
                 className="block overflow-hidden rounded-lg bg-muted"
-                aria-label={work.title || t("作品を見る", "View work")}
+                aria-label={
+                  work.title
+                    ? t.workTitle(work.title, work.enTitle)
+                    : t("作品を見る", "View work")
+                }
               >
                 <Thumbnail
                   work={{
@@ -131,6 +135,7 @@ function NeighborCard(props: {
   label: string
   direction: "newer" | "older"
 }) {
+  const t = useTranslation()
   const isOlder = props.direction === "older"
   return (
     <Link
@@ -154,7 +159,9 @@ function NeighborCard(props: {
         <span className="truncate whitespace-nowrap text-muted-foreground text-xs">
           {props.label}
         </span>
-        <span className="truncate font-bold text-sm">{props.work.title}</span>
+        <span className="truncate font-bold text-sm">
+          {t.workTitle(props.work.title, props.work.enTitle)}
+        </span>
       </span>
     </Link>
   )

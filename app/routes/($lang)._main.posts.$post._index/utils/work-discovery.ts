@@ -11,16 +11,20 @@ type DiscoveryWork = FragmentOf<typeof PhotoAlbumWorkFragment>
 
 export type WorkDiscovery = {
   tagName: string | null
+  /** tagName の英語名（ない・古いキャッシュでは null か undefined） */
+  tagEnName?: string | null
   tagWorks: DiscoveryWork[]
   awardDate: { year: number; month: number; day: number } | null
   awardWorks: DiscoveryWork[]
-  theme: { title: string; dateText: string } | null
+  theme: { title: string; enTitle?: string | null; dateText: string } | null
   themeWorks: DiscoveryWork[]
   /** 同じモデルの作品（モデルが分からない作品は null） */
   modelName: string | null
   modelWorks: DiscoveryWork[]
   newWorks: DiscoveryWork[]
   hotTags: string[]
+  /** hotTags と同じ順の英語名（ない・古いキャッシュでは null か undefined） */
+  hotTagEnNames?: (string | null)[]
 }
 
 /**

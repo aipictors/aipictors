@@ -2,6 +2,7 @@ import { Suspense, useContext } from "react"
 import { LikeButton } from "~/components/like-button"
 import { DialogLikeButton } from "~/components/work/dialog-like-button"
 import { AuthContext } from "~/contexts/auth-context"
+import { useTranslation } from "~/hooks/use-translation"
 import type { IntrospectionEnum } from "~/lib/introspection-enum"
 import { RecommendButton } from "~/routes/($lang)._main.posts.$post._index/components/recommend-button"
 import { WorkActionBookmark } from "~/routes/($lang)._main.posts.$post._index/components/work-action-bookmark"
@@ -45,6 +46,7 @@ type Props = {
  */
 export function WorkAction(props: Props) {
   const appContext = useContext(AuthContext)
+  const t = useTranslation()
 
   const stripFileExtension = (name: string): string => {
     return name.replace(/\.[^./\\]+$/, "")
@@ -111,7 +113,7 @@ export function WorkAction(props: Props) {
           <>
             <LikeButton
               size={40}
-              countLabel={props.likeButtonLabel ?? "いいね"}
+              countLabel={props.likeButtonLabel ?? t("いいね", "Like")}
               defaultLiked={props.defaultLiked}
               defaultLikedCount={props.workLikesCount}
               isSensitive={props.isSensitive}

@@ -121,6 +121,7 @@ function NeighborLink(props: {
   direction: "newer" | "older"
   label: string
 }) {
+  const t = useTranslation()
   const isOlder = props.direction === "older"
 
   return (
@@ -155,7 +156,9 @@ function NeighborLink(props: {
       />
       <span className="flex min-w-0 flex-col">
         <span className="text-muted-foreground text-xs">{props.label}</span>
-        <span className="truncate font-bold text-sm">{props.work.title}</span>
+        <span className="truncate font-bold text-sm">
+          {t.workTitle(props.work.title, props.work.enTitle)}
+        </span>
       </span>
     </Link>
   )

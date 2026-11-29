@@ -31,9 +31,11 @@ const workDiscoverySharedQuery = graphql(
     }
     hotTags @skip(if: $isSensitive) {
       name
+      enName
     }
     hotSensitiveTags @include(if: $isSensitive) {
       name
+      enName
     }
     workAwards(offset: 0, limit: 20, where: $awardsWhere) {
       id
@@ -87,13 +89,22 @@ type DiscoveryTarget = {
   id: string
   rating: DiscoveryRating | null
   tagNames: string[]
-  dailyTheme: { id: string; title: string; dateText: string } | null
+  /** tagNames と同じ順の英語名 */
+  enTagNames?: (string | null)[]
+  dailyTheme: {
+    id: string
+    title: string
+    enTitle?: string | null
+    dateText: string
+  } | null
   model: string | null
 }
 
 type SharedSection = {
   newWorks: DiscoveryWork[]
   hotTagNames: string[]
+  /** hotTagNames と同じ順の英語名（項目を足す前のキャッシュにはない） */
+  hotTagEnNames?: (string | null)[]
   awardWorks: DiscoveryWork[]
   olderAwardWorks: DiscoveryWork[]
 }
@@ -188,13 +199,23 @@ export async function fetchWorkDiscovery(
   const modelName = work.model?.trim() || null
   const hasModel = modelName !== null && !UNKNOWN_MODEL_NAMES.has(modelName)
 
+  const tagEnName =
+    tagName === null
+      ? null
+      : (work.enTagNames?.[work.tagNames.indexOf(tagName)] ?? null)
+
   const empty: WorkDiscovery = {
     tagName,
+    tagEnName,
     tagWorks: [],
     awardDate,
     awardWorks: [],
     theme: work.dailyTheme
-      ? { title: work.dailyTheme.title, dateText: work.dailyTheme.dateText }
+      ? {
+          title: work.dailyTheme.title,
+          enTitle: work.dailyTheme.enTitle ?? null,
+          dateText: work.dailyTheme.dateText,
+        }
       : null,
     themeWorks: [],
     modelName: hasModel ? modelName : null,
@@ -238,13 +259,14 @@ export async function fetchWorkDiscovery(
             olderAwardsWhere: { ...olderAwardDate, isSensitive },
           },
         })
+        const hotTags = isSensitive
+          ? (resp.data.hotSensitiveTags ?? [])
+          : (resp.data.hotTags ?? [])
         return {
           data: {
             newWorks: toWorks(resp.data.newWorks),
-            hotTagNames: (isSensitive
-              ? (resp.data.hotSensitiveTags ?? [])
-              : (resp.data.hotTags ?? [])
-            ).map((tag) => tag.name),
+            hotTagNames: hotTags.map((tag) => tag.name),
+            hotTagEnNames: hotTags.map((tag) => tag.enName ?? null),
             awardWorks: toWorks(
               (resp.data.workAwards ?? []).map((award) => award.work),
             ),
@@ -344,9 +366,13 @@ export async function fetchWorkDiscovery(
   }
   const modelWorks = withoutShown(withoutSelf(modelSection.data))
   const newWorks = withoutShown(withoutSelf(shared.data.newWorks))
-  const hotTagNames = shared.data.hotTagNames
+  const hotTags = shared.data.hotTagNames
+    .map((name, index) => ({
+      name,
+      enName: shared.data.hotTagEnNames?.[index] ?? null,
+    }))
     // R18 は一覧に出してよいタグだけ（おすすめのタグと同じ）
-    .filter((name) => !isSensitive || isSuggestableSensitiveTag(name))
+    .filter((tag) => !isSensitive || isSuggestableSensitiveTag(tag.name))
     .slice(0, HOT_TAGS_COUNT)
 
   return {
@@ -358,7 +384,8 @@ export async function fetchWorkDiscovery(
       themeWorks,
       modelWorks,
       newWorks,
-      hotTags: hotTagNames,
+      hotTags: hotTags.map((tag) => tag.name),
+      hotTagEnNames: hotTags.map((tag) => tag.enName),
     },
     isComplete:
       shared.ok && tagSection.ok && themeSection.ok && modelSection.ok,
