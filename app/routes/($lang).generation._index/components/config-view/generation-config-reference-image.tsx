@@ -144,15 +144,16 @@ export function GenerationConfigReferenceImage() {
           "『画像から生成』と『ControlNet』はどちらか一方のみ選べます。切り替えると反対側の設定は解除されます。「3Dで構図」では人形とカメラでポーズやアングルを決められます。",
           "Choose either 'Generate from image' or 'ControlNet'. Switching clears the other setting. '3D composer' lets you set pose and camera angle with figures.",
         )}
-      >
-        <Scene3dButton
-          isControlNetAvailable={controlNetUnsupportedLabel === null}
-          onBeforeApplyControlNet={() => {
-            clearI2i()
-            setMode("controlnet")
-          }}
-        />
-      </ConfigSectionHeader>
+      />
+
+      <Scene3dButton
+        variant="card"
+        isControlNetAvailable={controlNetUnsupportedLabel === null}
+        onBeforeApplyControlNet={() => {
+          clearI2i()
+          setMode("controlnet")
+        }}
+      />
 
       <RadioGroup
         value={mode}

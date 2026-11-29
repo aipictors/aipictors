@@ -4,8 +4,10 @@
 - モデル: SmilingWolf/wd-vit-tagger-v3（アニメ・AI イラスト向けのタグ付けモデル。Apache-2.0）
 - CPU だけで動く。1 枚 0.5〜2 秒ほど。外部の有料 API は使わない
 - POST /classify {"images": ["https://...", ...]} → 画像ごとの判定と、作品全体の判定
+- POST /tags {"image": "<base64>"} → キャラの名前と見た目などのタグ（生成画面の「3Dで構図」の人形のキャラ）
 """
 
+import base64
 import io
 import json
 import os
@@ -72,6 +74,10 @@ def load_image(url):
     req = urllib.request.Request(url, headers={"User-Agent": "aipictors-image-tagger"})
     with urllib.request.urlopen(req, timeout=20) as res:
         data = res.read(32 * 1024 * 1024)
+    return prepare_image(data)
+
+
+def prepare_image(data):
     image = Image.open(io.BytesIO(data))
     image.seek(0)
     image = image.convert("RGBA")
@@ -181,6 +187,31 @@ def classify(urls):
     }
 
 
+# 生成画面の「3Dで構図」で、人形に付けるキャラを画像から読む（キャラの名前と、見た目などのタグ）
+CHARACTER_THRESHOLD = 0.7
+GENERAL_THRESHOLD = 0.35
+
+
+def find_tags(data):
+    tensor, _ = prepare_image(data)
+    with lock:
+        probs = session.run(None, {INPUT.name: tensor})[0][0]
+    characters = []
+    general = []
+    for i, name in enumerate(NAMES):
+        p = float(probs[i])
+        if CATEGORIES[i] == 4 and p >= CHARACTER_THRESHOLD:
+            characters.append((p, name))
+        elif CATEGORIES[i] == 0 and p >= GENERAL_THRESHOLD:
+            general.append((p, name))
+    characters.sort(reverse=True)
+    general.sort(reverse=True)
+    return {
+        "characters": [n.replace("_", " ") for _, n in characters[:3]],
+        "tags": [n if len(n) <= 3 else n.replace("_", " ") for _, n in general[:40]],
+    }
+
+
 class Handler(BaseHTTPRequestHandler):
     def _send(self, status, body):
         data = json.dumps(body, ensure_ascii=False).encode()
@@ -196,6 +227,17 @@ class Handler(BaseHTTPRequestHandler):
         return self._send(404, {"error": "not found"})
 
     def do_POST(self):
+        if self.path == "/tags":
+            try:
+                length = int(self.headers.get("Content-Length", "0"))
+                body = json.loads(self.rfile.read(min(length, 8 * 1024 * 1024)))
+                image = body.get("image")
+                if not isinstance(image, str) or image == "":
+                    return self._send(400, {"error": "image が空です"})
+                data = base64.b64decode(image.split(",", 1)[-1])
+                return self._send(200, find_tags(data))
+            except Exception as error:
+                return self._send(500, {"error": str(error)})
         if self.path != "/classify":
             return self._send(404, {"error": "not found"})
         try:

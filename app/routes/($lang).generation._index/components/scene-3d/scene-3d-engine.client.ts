@@ -28,8 +28,10 @@ import {
   findVisibleKeypoints,
   normalizeDegrees,
   type PersonSkeleton,
+  type PoseJoint,
   type ProjectedKeypoint,
   type ScenePerson,
+  scenePersonColors,
 } from "~/routes/($lang).generation._index/utils/scene-3d"
 import type { CameraAngle } from "~/routes/($lang).generation._index/utils/scene-3d-prompt"
 
@@ -58,6 +60,14 @@ export type SceneEngineCallbacks = {
   onSelectPerson: (id: string | null) => void
   onMovePerson: (id: string, x: number, z: number) => void
   onChangeCamera: (camera: SceneCamera) => void
+  /** ポーズを付けるとき: 手足をタップして選んだ */
+  onSelectJoint: (personId: string, joint: PoseJoint) => void
+  /** ポーズを付けるとき: 選んだ手足をドラッグして曲げた（度。今の角度に足す） */
+  onRotateJoint: (
+    personId: string,
+    joint: PoseJoint,
+    delta: { pitch: number; roll: number },
+  ) => void
 }
 
 export type SceneEngine = {
@@ -69,10 +79,18 @@ export type SceneEngine = {
   renderPoseImage: (width: number, height: number) => string
   renderDepthImage: (width: number, height: number) => string
   findCameraAngle: (personId: string | null) => CameraAngle | null
+  /** 画面の左から順の人形の ID（キャラをプロンプトに並べる順） */
+  findScreenOrder: () => string[]
+  /** 人形の頭の上の位置（画面の幅・高さに対する 0〜1。キャラの画像を出す） */
+  findHeadPositions: () => { id: string; x: number; y: number }[]
+  /** ポーズを付ける操作にする（手足のドラッグで曲げる。人形は動かさない） */
+  setJointMode: (isJointMode: boolean, selectedJoint: PoseJoint | null) => void
   dispose: () => void
 }
 
-const personColors = [0xf4a3b8, 0x8fc7f4, 0xa8e0a0, 0xf6d38a, 0xc9a8f0]
+const personColors = scenePersonColors.map((color) =>
+  Number.parseInt(color.slice(1), 16),
+)
 
 const unitCylinder = new CylinderGeometry(1, 1, 1, 14)
 const unitSphere = new SphereGeometry(1, 18, 14)
@@ -99,6 +117,53 @@ const depthMaterial = new ShaderMaterial({
     }
   `,
 })
+
+/** 関節を曲げたときに動く先（指で付いてくる点） */
+const jointTip = (skeleton: PersonSkeleton, joint: PoseJoint): Vector3 => {
+  const k = skeleton.keypoints
+  switch (joint) {
+    case "body":
+    case "torso":
+      return k[1]
+    case "head":
+      return skeleton.headCenter
+    case "rightUpperArm":
+      return k[3]
+    case "rightLowerArm":
+      return skeleton.rightHandTip
+    case "leftUpperArm":
+      return k[6]
+    case "leftLowerArm":
+      return skeleton.leftHandTip
+    case "rightUpperLeg":
+      return k[9]
+    case "rightLowerLeg":
+      return k[10]
+    case "leftUpperLeg":
+      return k[12]
+    case "leftLowerLeg":
+      return k[13]
+  }
+}
+
+/** タップで選びやすいように、手足ごとの真ん中の点 */
+const jointHandles = (skeleton: PersonSkeleton) => {
+  const k = skeleton.keypoints
+  const mid = (a: Vector3, b: Vector3) => a.clone().lerp(b, 0.5)
+  return [
+    { joint: "head" as const, point: skeleton.headCenter },
+    { joint: "torso" as const, point: mid(k[1], skeleton.pelvis) },
+    { joint: "body" as const, point: skeleton.pelvis },
+    { joint: "rightUpperArm" as const, point: mid(k[2], k[3]) },
+    { joint: "rightLowerArm" as const, point: mid(k[3], k[4]) },
+    { joint: "leftUpperArm" as const, point: mid(k[5], k[6]) },
+    { joint: "leftLowerArm" as const, point: mid(k[6], k[7]) },
+    { joint: "rightUpperLeg" as const, point: mid(k[8], k[9]) },
+    { joint: "rightLowerLeg" as const, point: mid(k[9], k[10]) },
+    { joint: "leftUpperLeg" as const, point: mid(k[11], k[12]) },
+    { joint: "leftLowerLeg" as const, point: mid(k[12], k[13]) },
+  ]
+}
 
 export const createSceneEngine = (
   container: HTMLElement,
@@ -164,6 +229,8 @@ export const createSceneEngine = (
   let skeletons = new Map<string, PersonSkeleton>()
   let selectedId: string | null = null
   let viewMode: SceneViewMode = "model"
+  let isJointMode = false
+  let selectedJoint: PoseJoint | null = null
   let aspect = 1
   let isDisposed = false
   let frame = 0
@@ -236,42 +303,75 @@ export const createSceneEngine = (
       group.userData.personId = person.id
       const k = skeleton.keypoints
       const s = skeleton.scale
-      const add = (mesh: Mesh) => {
+      const jointMaterial = new MeshStandardMaterial({
+        color: 0xffd23f,
+        roughness: 0.5,
+        emissive: 0x664400,
+      })
+      materials.push(jointMaterial)
+      const add = (mesh: Mesh, joint?: PoseJoint) => {
         mesh.userData.personId = person.id
+        if (joint !== undefined) {
+          mesh.userData.joint = joint
+          if (isJointMode && isSelected && joint === selectedJoint) {
+            mesh.material = jointMaterial
+          }
+        }
         group.add(mesh)
       }
       // 胴体
       const chest = k[1].clone().lerp(skeleton.pelvis, 0.12)
-      add(segment(skeleton.pelvis, chest, 0.1 * s, material))
-      add(segment(k[2], k[5], 0.055 * s, material))
-      add(segment(k[8], k[11], 0.075 * s, material))
-      add(ball(skeleton.pelvis, 0.11 * s, material))
-      add(segment(k[1], skeleton.headCenter, 0.04 * s, material))
+      add(segment(skeleton.pelvis, chest, 0.1 * s, material), "torso")
+      add(segment(k[2], k[5], 0.055 * s, material), "torso")
+      add(segment(k[8], k[11], 0.075 * s, material), "body")
+      add(ball(skeleton.pelvis, 0.11 * s, material), "body")
+      add(segment(k[1], skeleton.headCenter, 0.04 * s, material), "head")
       // 頭と、向きが分かるように鼻
-      add(ball(skeleton.headCenter, skeleton.headRadius, material))
+      add(ball(skeleton.headCenter, skeleton.headRadius, material), "head")
       add(ball(k[0], 0.028 * s, accent))
       // 腕
-      for (const [shoulder, elbow, wrist, tip] of [
-        [k[2], k[3], k[4], skeleton.rightHandTip],
-        [k[5], k[6], k[7], skeleton.leftHandTip],
-      ]) {
-        add(ball(shoulder, 0.055 * s, material))
-        add(segment(shoulder, elbow, 0.042 * s, material))
-        add(ball(elbow, 0.04 * s, material))
-        add(segment(elbow, wrist, 0.036 * s, material))
-        add(ball(tip, 0.042 * s, material))
-        add(segment(wrist, tip, 0.032 * s, material))
+      for (const [shoulder, elbow, wrist, tip, upper, lower] of [
+        [
+          k[2],
+          k[3],
+          k[4],
+          skeleton.rightHandTip,
+          "rightUpperArm",
+          "rightLowerArm",
+        ],
+        [
+          k[5],
+          k[6],
+          k[7],
+          skeleton.leftHandTip,
+          "leftUpperArm",
+          "leftLowerArm",
+        ],
+      ] as const) {
+        add(ball(shoulder, 0.055 * s, material), upper)
+        add(segment(shoulder, elbow, 0.042 * s, material), upper)
+        add(ball(elbow, 0.04 * s, material), lower)
+        add(segment(elbow, wrist, 0.036 * s, material), lower)
+        add(ball(tip, 0.042 * s, material), lower)
+        add(segment(wrist, tip, 0.032 * s, material), lower)
       }
       // 脚
-      for (const [hip, knee, ankle, toe] of [
-        [k[8], k[9], k[10], skeleton.rightToe],
-        [k[11], k[12], k[13], skeleton.leftToe],
-      ]) {
-        add(segment(hip, knee, 0.065 * s, material))
-        add(ball(knee, 0.058 * s, material))
-        add(segment(knee, ankle, 0.05 * s, material))
-        add(ball(ankle, 0.045 * s, material))
-        add(segment(ankle, toe, 0.04 * s, accent))
+      for (const [hip, knee, ankle, toe, upper, lower] of [
+        [
+          k[8],
+          k[9],
+          k[10],
+          skeleton.rightToe,
+          "rightUpperLeg",
+          "rightLowerLeg",
+        ],
+        [k[11], k[12], k[13], skeleton.leftToe, "leftUpperLeg", "leftLowerLeg"],
+      ] as const) {
+        add(segment(hip, knee, 0.065 * s, material), upper)
+        add(ball(knee, 0.058 * s, material), lower)
+        add(segment(knee, ankle, 0.05 * s, material), lower)
+        add(ball(ankle, 0.045 * s, material), lower)
+        add(segment(ankle, toe, 0.04 * s, accent), lower)
       }
       peopleGroup.add(group)
     })
@@ -392,6 +492,7 @@ export const createSceneEngine = (
     | { kind: "orbit"; x: number; y: number }
     | { kind: "pan"; x: number; y: number }
     | { kind: "move"; id: string; offsetX: number; offsetZ: number }
+    | { kind: "bend"; id: string; joint: PoseJoint; x: number; y: number }
     | { kind: "pinch"; distance: number; midX: number; midY: number }
     | null = null
 
@@ -414,6 +515,83 @@ export const createSceneEngine = (
     const hit = raycaster.intersectObjects(peopleGroup.children, true)[0]
     const id = hit?.object.userData.personId
     return typeof id === "string" ? id : null
+  }
+
+  /**
+   * 指の下の手足。細い手足は指で当てにくいので、当たらなければ近くの関節（画面で 28px 以内）を選ぶ
+   */
+  const pickJoint = (clientX: number, clientY: number) => {
+    raycaster.setFromCamera(toNdc(clientX, clientY), camera)
+    const hit = raycaster.intersectObjects(peopleGroup.children, true)[0]
+    const personId = hit?.object.userData.personId
+    const joint = hit?.object.userData.joint
+    if (typeof personId === "string" && typeof joint === "string") {
+      return { personId, joint: joint as PoseJoint }
+    }
+    const rect = renderer.domElement.getBoundingClientRect()
+    let best: { personId: string; joint: PoseJoint; d: number } | null = null
+    for (const person of people) {
+      const skeleton = skeletons.get(person.id)
+      if (skeleton === undefined) continue
+      for (const item of jointHandles(skeleton)) {
+        const p = project(item.point, rect.width, rect.height)
+        if (p.isBehind) continue
+        const d = Math.hypot(
+          p.x - (clientX - rect.left),
+          p.y - (clientY - rect.top),
+        )
+        if (d < 28 && (best === null || d < best.d)) {
+          best = { personId: person.id, joint: item.joint, d }
+        }
+      }
+    }
+    return best ? { personId: best.personId, joint: best.joint } : null
+  }
+
+  /**
+   * 指の動きに手足の先が付いてくるように曲げる角度。
+   * 前後（pitch）・横（roll）を少し動かしたときに先が画面でどちらへ動くかを測り、指の動きに近くなる組み合わせを解く
+   */
+  const findBendDelta = (
+    person: ScenePerson,
+    joint: PoseJoint,
+    dx: number,
+    dy: number,
+  ) => {
+    const rect = renderer.domElement.getBoundingClientRect()
+    const tipOf = (target: ScenePerson) => {
+      const point = jointTip(computeSkeleton(target), joint)
+      return project(point, rect.width, rect.height)
+    }
+    const step = 4
+    const base = tipOf(person)
+    const moved = (axis: "pitch" | "roll") => {
+      const rotation = person.pose[joint]
+      const p = tipOf({
+        ...person,
+        pose: {
+          ...person.pose,
+          [joint]: { ...rotation, [axis]: rotation[axis] + step },
+        },
+      })
+      return { x: (p.x - base.x) / step, y: (p.y - base.y) / step }
+    }
+    const a = moved("pitch")
+    const b = moved("roll")
+    // [a b] [pitch roll]^T = [dx dy] を、動きにくい向きで暴れないよう少しだけ抑えて解く
+    const damping = 0.5
+    const m11 = a.x * a.x + a.y * a.y + damping
+    const m12 = a.x * b.x + a.y * b.y
+    const m22 = b.x * b.x + b.y * b.y + damping
+    const r1 = a.x * dx + a.y * dy
+    const r2 = b.x * dx + b.y * dy
+    const det = m11 * m22 - m12 * m12
+    if (Math.abs(det) < 1e-9) return { pitch: 0, roll: 0 }
+    const clamp = (value: number) => Math.max(-25, Math.min(25, value))
+    return {
+      pitch: clamp((m22 * r1 - m12 * r2) / det),
+      roll: clamp((m11 * r2 - m12 * r1) / det),
+    }
   }
 
   const emitCamera = () => {
@@ -462,6 +640,23 @@ export const createSceneEngine = (
     }
     if (event.button === 2 || event.shiftKey) {
       drag = { kind: "pan", x: event.clientX, y: event.clientY }
+      return
+    }
+    if (isJointMode) {
+      const picked = pickJoint(event.clientX, event.clientY)
+      if (picked !== null) {
+        callbacks.onSelectPerson(picked.personId)
+        callbacks.onSelectJoint(picked.personId, picked.joint)
+        drag = {
+          kind: "bend",
+          id: picked.personId,
+          joint: picked.joint,
+          x: event.clientX,
+          y: event.clientY,
+        }
+        return
+      }
+      drag = { kind: "orbit", x: event.clientX, y: event.clientY }
       return
     }
     const id = pickPerson(event.clientX, event.clientY)
@@ -516,6 +711,22 @@ export const createSceneEngine = (
       drag = { kind: "pan", x: event.clientX, y: event.clientY }
       emitCamera()
       requestRender()
+      return
+    }
+    if (drag.kind === "bend") {
+      const bendId = drag.id
+      const person = people.find((item) => item.id === bendId)
+      if (person === undefined) return
+      const delta = findBendDelta(
+        person,
+        drag.joint,
+        event.clientX - drag.x,
+        event.clientY - drag.y,
+      )
+      drag = { ...drag, x: event.clientX, y: event.clientY }
+      if (delta.pitch !== 0 || delta.roll !== 0) {
+        callbacks.onRotateJoint(person.id, drag.joint, delta)
+      }
       return
     }
     if (drag.kind === "move") {
@@ -592,6 +803,18 @@ export const createSceneEngine = (
       aspect = next
       requestRender()
     },
+    setJointMode: (nextIsJointMode, nextSelectedJoint) => {
+      if (
+        isJointMode === nextIsJointMode &&
+        selectedJoint === nextSelectedJoint
+      ) {
+        return
+      }
+      isJointMode = nextIsJointMode
+      selectedJoint = nextSelectedJoint
+      rebuildPeople()
+      requestRender()
+    },
     renderPoseImage: (width, height) =>
       renderAtSize(width, height, () => {
         const canvas = document.createElement("canvas")
@@ -620,6 +843,32 @@ export const createSceneEngine = (
         renderScene()
         return dataUrl
       }),
+    findHeadPositions: () => {
+      applyCamera()
+      return people.flatMap((person) => {
+        const skeleton = skeletons.get(person.id)
+        if (skeleton === undefined) return []
+        const point = skeleton.headCenter
+          .clone()
+          .add(new Vector3(0, skeleton.headRadius * 2.2, 0))
+          .project(camera)
+        if (point.z > 1) return []
+        return [{ id: person.id, x: (point.x + 1) / 2, y: (1 - point.y) / 2 }]
+      })
+    },
+    findScreenOrder: () => {
+      applyCamera()
+      return people
+        .map((person) => {
+          const skeleton = skeletons.get(person.id)
+          const point = skeleton
+            ? skeleton.pelvis.clone()
+            : new Vector3(person.x, person.height * 0.5, person.z)
+          return { id: person.id, x: point.project(camera).x }
+        })
+        .sort((a, b) => a.x - b.x)
+        .map((item) => item.id)
+    },
     findCameraAngle: (personId) => {
       applyCamera()
       const person =

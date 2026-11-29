@@ -1,5 +1,4 @@
 import {
-  ChevronDownIcon,
   FlipHorizontal2Icon,
   Loader2Icon,
   PlusIcon,
@@ -13,6 +12,7 @@ import { Switch } from "~/components/ui/switch"
 import { useTranslation } from "~/hooks/use-translation"
 import { cn } from "~/lib/utils"
 import { configChipClass } from "~/routes/($lang).generation._index/components/config-view/generation-config-parts"
+import { Scene3dCharacterPanel } from "~/routes/($lang).generation._index/components/scene-3d/scene-3d-character-panel"
 import type {
   SceneCamera,
   SceneEngine,
@@ -25,7 +25,9 @@ import {
   poseJoints,
   posePresets,
   type ScenePerson,
+  scenePersonColors,
 } from "~/routes/($lang).generation._index/utils/scene-3d"
+import { toCharacterPrompt } from "~/routes/($lang).generation._index/utils/scene-3d-character"
 import { findCameraAngleTags } from "~/routes/($lang).generation._index/utils/scene-3d-prompt"
 import {
   createInitialScene3dState,
@@ -42,6 +44,8 @@ type Props = {
   height: number
   /** ControlNet を使えるモデルか（使えないときはアングルの言葉だけ） */
   isControlNetAvailable: boolean
+  /** プロンプトを BREAK で区切れるモデルか（SD 系。人形ごとのキャラを区切る） */
+  isBreakSupported: boolean
   onCancel: () => void
   onApply: (result: {
     state: Scene3dState
@@ -49,6 +53,8 @@ type Props = {
     imageDataUrl: string | null
     weight: number
     angleTags: string[] | null
+    /** 人形のキャラをプロンプトに足す部分（キャラが無ければ空） */
+    characterPrompt: string
   }) => void
 }
 
@@ -198,9 +204,12 @@ export default function Scene3dEditor(props: Props) {
   const [isLoading, setIsLoading] = useState(true)
   const [loadError, setLoadError] = useState(false)
   const [viewMode, setViewMode] = useState<SceneViewMode>("model")
-  const [tab, setTab] = useState<"camera" | "person">("person")
+  const [tab, setTab] = useState<"camera" | "person" | "pose">("person")
   const [joint, setJoint] = useState<PoseJoint | null>(null)
   const [angleTags, setAngleTags] = useState<string[]>([])
+  const [headPositions, setHeadPositions] = useState<
+    { id: string; x: number; y: number }[]
+  >([])
 
   const output: Scene3dOutput = props.isControlNetAvailable
     ? state.output
@@ -225,7 +234,10 @@ export default function Scene3dEditor(props: Props) {
         const engine = createSceneEngine(container, {
           onSelectPerson: (id) => {
             setState((prev) => ({ ...prev, selectedId: id }))
-            if (id !== null) setTab("person")
+            // ポーズを付けている途中は、人形をタップしてもポーズのタブのまま
+            if (id !== null) {
+              setTab((prev) => (prev === "pose" ? prev : "person"))
+            }
           },
           onMovePerson: (id, x, z) => {
             setState((prev) => ({
@@ -237,6 +249,31 @@ export default function Scene3dEditor(props: Props) {
           },
           onChangeCamera: (camera) => {
             setState((prev) => ({ ...prev, camera }))
+          },
+          onSelectJoint: (_personId, selected) => {
+            setJoint(selected)
+          },
+          onRotateJoint: (personId, selected, delta) => {
+            const clampAngle = (value: number) =>
+              Math.max(-180, Math.min(180, Math.round(value)))
+            setState((prev) => ({
+              ...prev,
+              people: prev.people.map((person) => {
+                if (person.id !== personId) return person
+                const current = person.pose[selected]
+                return {
+                  ...person,
+                  pose: {
+                    ...person.pose,
+                    [selected]: {
+                      ...current,
+                      pitch: clampAngle(current.pitch + delta.pitch),
+                      roll: clampAngle(current.roll + delta.roll),
+                    },
+                  },
+                }
+              }),
+            }))
           },
         })
         engineRef.current = engine
@@ -267,11 +304,17 @@ export default function Scene3dEditor(props: Props) {
     engine.setCamera(state.camera)
     const angle = engine.findCameraAngle(state.selectedId)
     setAngleTags(angle ? findCameraAngleTags(angle) : [])
+    setHeadPositions(engine.findHeadPositions())
   }, [state.people, state.selectedId, state.camera, isLoading])
 
   useEffect(() => {
     engineRef.current?.setViewMode(viewMode)
   }, [viewMode, isLoading])
+
+  // ポーズのタブでは、3D の画面で手足をドラッグして曲げる（人形は動かさない）
+  useEffect(() => {
+    engineRef.current?.setJointMode(tab === "pose", joint)
+  }, [tab, joint, isLoading])
 
   const updateCamera = (changes: Partial<SceneCamera>) => {
     setState((prev) => ({ ...prev, camera: { ...prev.camera, ...changes } }))
@@ -324,12 +367,21 @@ export default function Scene3dEditor(props: Props) {
         : output === "depth"
           ? engine.renderDepthImage(props.width, props.height)
           : null
+    const order = engine.findScreenOrder()
+    const characterPrompt = toCharacterPrompt({
+      characters: order.map(
+        (id) =>
+          state.people.find((person) => person.id === id)?.character ?? null,
+      ),
+      isBreakSupported: props.isBreakSupported,
+    })
     props.onApply({
       state,
       output,
       imageDataUrl,
       weight: state.weight,
       angleTags: state.isAddAngleTags || output === "angle" ? angleTags : null,
+      characterPrompt,
     })
   }
 
@@ -340,7 +392,7 @@ export default function Scene3dEditor(props: Props) {
   }[] = [
     {
       value: "pose",
-      label: t("ポーズ", "Pose"),
+      label: t("骨格", "Skeleton"),
       description: t(
         "人形の骨格（棒人間）で、ポーズと配置を固定します。",
         "Locks pose and placement with a stick figure.",
@@ -374,15 +426,89 @@ export default function Scene3dEditor(props: Props) {
     )
   }, [selectedPerson])
 
+  const personPicker = (
+    <div className="flex flex-wrap items-center gap-1">
+      {state.people.map((person, index) => (
+        <button
+          key={person.id}
+          type="button"
+          onClick={() =>
+            setState((prev) => ({ ...prev, selectedId: person.id }))
+          }
+          className={configChipClass({
+            isSelected: person.id === state.selectedId,
+            className: "min-h-9 gap-1.5 px-2 text-xs",
+          })}
+        >
+          {person.character?.imageUrl ? (
+            <img
+              src={person.character.imageUrl}
+              alt=""
+              className="size-6 rounded-full border-2 object-cover"
+              style={{
+                borderColor:
+                  scenePersonColors[index % scenePersonColors.length],
+              }}
+            />
+          ) : (
+            <span
+              className="size-3 rounded-full"
+              style={{
+                backgroundColor:
+                  scenePersonColors[index % scenePersonColors.length],
+              }}
+            />
+          )}
+          {t(`人${index + 1}`, `#${index + 1}`)}
+        </button>
+      ))}
+      {tab === "person" && (
+        <>
+          <Button
+            size="sm"
+            variant="outline"
+            className="h-9 border-dashed px-2 text-xs"
+            onClick={addPerson}
+            disabled={state.people.length >= maxScenePeople}
+          >
+            <PlusIcon className="size-3.5" />
+            {t("人形を追加", "Add figure")}
+          </Button>
+          <Button
+            size="sm"
+            variant="ghost"
+            className="ml-auto h-9 px-2 text-muted-foreground"
+            onClick={removePerson}
+            disabled={state.people.length <= 1}
+            aria-label={t("選んだ人形を消す", "Remove figure")}
+          >
+            <Trash2Icon className="size-4" />
+          </Button>
+        </>
+      )}
+    </div>
+  )
+
+  const hint =
+    tab === "pose"
+      ? t(
+          "手足をタップして選び、ドラッグで曲げます。何もない所のドラッグで回す・ピンチで寄る",
+          "Tap a limb to select it and drag to bend. Drag empty space to orbit, pinch to zoom",
+        )
+      : t(
+          "ドラッグで回す・ピンチ / ホイールで寄る・2本指 / 右ドラッグで平行移動・人形はドラッグで動かせます",
+          "Drag to orbit, pinch/wheel to zoom, two fingers/right-drag to pan, drag a figure to move it",
+        )
+
   return (
-    <div className="flex min-h-0 flex-col gap-3 md:flex-row">
-      {/* 3D の画面（生成のサイズと同じ縦横比） */}
-      <div className="flex min-w-0 flex-1 flex-col gap-1.5">
+    <div className="flex min-h-0 flex-1 flex-col gap-2 md:flex-row md:gap-3">
+      {/* 3D の画面（生成のサイズと同じ縦横比）。スマホでは画面の上 4 割ほどに収め、下の操作と決定ボタンが隠れないようにする */}
+      <div className="flex min-w-0 shrink-0 flex-col gap-1.5 md:flex-1">
         <div className="flex gap-1">
           {(
             [
               ["model", t("3D", "3D")],
-              ["pose", t("ポーズ", "Pose")],
+              ["pose", t("骨格", "Skeleton")],
               ["depth", t("奥行き", "Depth")],
             ] as const
           ).map(([mode, label]) => (
@@ -392,7 +518,7 @@ export default function Scene3dEditor(props: Props) {
               onClick={() => setViewMode(mode)}
               className={configChipClass({
                 isSelected: viewMode === mode,
-                className: "min-h-7 px-2.5 text-xs",
+                className: "min-h-8 px-2.5 text-xs",
               })}
             >
               {label}
@@ -402,14 +528,14 @@ export default function Scene3dEditor(props: Props) {
             {t("出力の見え方", "Output preview")}
           </span>
         </div>
-        <div className="flex items-center justify-center rounded-lg bg-muted/40">
+        <div className="flex items-center justify-center rounded-lg bg-muted/40 [--scene-h:min(36dvh,560px)] md:[--scene-h:min(52vh,560px)]">
           <div
             ref={containerRef}
             className="relative w-full overflow-hidden rounded-lg"
             style={{
               aspectRatio: `${props.width} / ${props.height}`,
-              maxHeight: "min(52vh, 560px)",
-              maxWidth: `calc(min(52vh, 560px) * ${props.width / props.height})`,
+              maxHeight: "var(--scene-h)",
+              maxWidth: `calc(var(--scene-h) * ${props.width / props.height})`,
             }}
           >
             {(isLoading || loadError) && (
@@ -421,16 +547,40 @@ export default function Scene3dEditor(props: Props) {
                 )}
               </div>
             )}
+            {/* キャラを付けた人形の頭の上に、キャラの画像を出す */}
+            {state.people.map((person) => {
+              const position = headPositions.find(
+                (item) => item.id === person.id,
+              )
+              if (!person.character?.imageUrl || position === undefined) {
+                return null
+              }
+              const index = state.people.indexOf(person)
+              return (
+                <img
+                  key={person.id}
+                  src={person.character.imageUrl}
+                  alt=""
+                  className="pointer-events-none absolute size-9 -translate-x-1/2 -translate-y-full rounded-full border-2 object-cover shadow md:size-11"
+                  style={{
+                    left: `${position.x * 100}%`,
+                    top: `${position.y * 100}%`,
+                    borderColor:
+                      scenePersonColors[index % scenePersonColors.length],
+                  }}
+                />
+              )
+            })}
+            {tab === "pose" && joint !== null && (
+              <span className="pointer-events-none absolute top-2 left-2 rounded-full bg-black/60 px-2 py-0.5 text-[11px] text-white">
+                {t(poseJointLabels[joint][0], poseJointLabels[joint][1])}
+              </span>
+            )}
           </div>
         </div>
-        <p className="text-[11px] text-muted-foreground">
-          {t(
-            "ドラッグで回す・ピンチ / ホイールで寄る・2本指 / 右ドラッグで平行移動・人形はドラッグで動かせます",
-            "Drag to orbit, pinch/wheel to zoom, two fingers/right-drag to pan, drag a figure to move it",
-          )}
-        </p>
+        <p className="text-[11px] text-muted-foreground">{hint}</p>
         {angleTags.length > 0 && (
-          <p className="truncate text-[11px] text-muted-foreground">
+          <p className="hidden truncate text-[11px] text-muted-foreground md:block">
             {t("アングル：", "Angle: ")}
             <span className="font-mono text-foreground">
               {angleTags.join(", ")}
@@ -439,12 +589,13 @@ export default function Scene3dEditor(props: Props) {
         )}
       </div>
 
-      {/* 操作 */}
-      <div className="flex w-full shrink-0 flex-col gap-3 md:w-64">
-        <div className="grid grid-cols-2 gap-1">
+      {/* 操作。スマホでは残りの高さでスクロールし、決定ボタンはいつも下に見えている */}
+      <div className="flex min-h-0 w-full flex-1 flex-col gap-2 md:w-64 md:flex-none md:shrink-0 md:gap-3">
+        <div className="grid shrink-0 grid-cols-3 gap-1">
           {(
             [
               ["person", t("人形", "Figures")],
+              ["pose", t("ポーズ", "Pose")],
               ["camera", t("カメラ", "Camera")],
             ] as const
           ).map(([value, label]) => (
@@ -454,7 +605,7 @@ export default function Scene3dEditor(props: Props) {
               onClick={() => setTab(value)}
               className={configChipClass({
                 isSelected: tab === value,
-                className: "min-h-8 text-xs",
+                className: "min-h-9 text-xs",
               })}
             >
               {label}
@@ -462,7 +613,7 @@ export default function Scene3dEditor(props: Props) {
           ))}
         </div>
 
-        <div className="flex max-h-[34vh] flex-col gap-3 overflow-y-auto pr-1 md:max-h-[52vh]">
+        <div className="flex min-h-0 flex-1 flex-col gap-3 overflow-y-auto overscroll-contain pr-1 md:max-h-[52vh] md:flex-none">
           {tab === "camera" && (
             <>
               <div className="grid grid-cols-4 gap-1">
@@ -473,7 +624,7 @@ export default function Scene3dEditor(props: Props) {
                     onClick={() => updateCamera(item.camera)}
                     className={configChipClass({
                       isSelected: false,
-                      className: "min-h-7 px-1 text-[11px]",
+                      className: "min-h-9 px-1 text-[11px]",
                     })}
                   >
                     {t(item.label, item.labelEn)}
@@ -493,7 +644,7 @@ export default function Scene3dEditor(props: Props) {
                     }
                     className={configChipClass({
                       isSelected: false,
-                      className: "min-h-7 px-1 text-[11px]",
+                      className: "min-h-9 px-1 text-[11px]",
                     })}
                   >
                     {t(item.label, item.labelEn)}
@@ -554,71 +705,20 @@ export default function Scene3dEditor(props: Props) {
 
           {tab === "person" && (
             <>
-              <div className="flex flex-wrap items-center gap-1">
-                {state.people.map((person, index) => (
-                  <button
-                    key={person.id}
-                    type="button"
-                    onClick={() =>
-                      setState((prev) => ({ ...prev, selectedId: person.id }))
-                    }
-                    className={configChipClass({
-                      isSelected: person.id === state.selectedId,
-                      className: "min-h-7 px-2 text-xs",
-                    })}
-                  >
-                    {t(`人${index + 1}`, `#${index + 1}`)}
-                  </button>
-                ))}
-                <Button
-                  size="sm"
-                  variant="ghost"
-                  className="h-7 px-1.5 text-xs"
-                  onClick={addPerson}
-                  disabled={state.people.length >= maxScenePeople}
-                >
-                  <PlusIcon className="size-3.5" />
-                  {t("追加", "Add")}
-                </Button>
-                <Button
-                  size="sm"
-                  variant="ghost"
-                  className="ml-auto h-7 px-1.5 text-muted-foreground"
-                  onClick={removePerson}
-                  disabled={state.people.length <= 1}
-                  aria-label={t("選んだ人形を消す", "Remove figure")}
-                >
-                  <Trash2Icon className="size-3.5" />
-                </Button>
-              </div>
-
+              {personPicker}
               {selectedPerson !== null && (
                 <>
-                  <div className="grid grid-cols-3 gap-1">
-                    {posePresets.map((item) => (
-                      <button
-                        key={item.id}
-                        type="button"
-                        onClick={() => updatePerson({ pose: item.pose })}
-                        className={configChipClass({
-                          isSelected: presetId === item.id,
-                          className: "min-h-7 px-1 text-[11px]",
-                        })}
-                      >
-                        {t(item.label, item.labelEn)}
-                      </button>
-                    ))}
-                  </div>
-                  <Button
-                    size="sm"
-                    variant="outline"
-                    onClick={() =>
-                      updatePerson({ pose: mirrorPose(selectedPerson.pose) })
+                  <Scene3dCharacterPanel
+                    key={selectedPerson.id}
+                    character={selectedPerson.character ?? null}
+                    color={
+                      scenePersonColors[
+                        state.people.indexOf(selectedPerson) %
+                          scenePersonColors.length
+                      ]
                     }
-                  >
-                    <FlipHorizontal2Icon className="size-3.5" />
-                    {t("ポーズを左右反転", "Mirror pose")}
-                  </Button>
+                    onChange={(character) => updatePerson({ character })}
+                  />
                   <LabeledSlider
                     label={t("向き", "Facing")}
                     value={selectedPerson.yaw}
@@ -655,102 +755,105 @@ export default function Scene3dEditor(props: Props) {
                       onChange={(z) => updatePerson({ z })}
                     />
                   </div>
-
-                  <details className="group rounded-md border px-2 py-1.5">
-                    <summary className="flex cursor-pointer list-none items-center justify-between text-xs">
-                      {t("関節を細かく動かす", "Adjust joints")}
-                      <ChevronDownIcon className="size-3.5 transition-transform group-open:rotate-180" />
-                    </summary>
-                    <div className="mt-2 flex flex-col gap-2">
-                      <div className="grid grid-cols-3 gap-1">
-                        {poseJoints.map((item) => (
-                          <button
-                            key={item}
-                            type="button"
-                            onClick={() => setJoint(item)}
-                            className={configChipClass({
-                              isSelected: joint === item,
-                              className: "min-h-7 px-0.5 text-[10px]",
-                            })}
-                          >
-                            {t(
-                              poseJointLabels[item][0],
-                              poseJointLabels[item][1],
-                            )}
-                          </button>
-                        ))}
-                      </div>
-                      {joint !== null &&
-                        jointValue !== null &&
-                        (
-                          [
-                            ["pitch", t("前・後ろ", "Forward / back")],
-                            ["roll", t("横", "Sideways")],
-                            ["yaw", t("ひねり", "Twist")],
-                          ] as const
-                        ).map(([axis, label]) => (
-                          <LabeledSlider
-                            key={axis}
-                            label={label}
-                            value={jointValue[axis]}
-                            min={-180}
-                            max={180}
-                            step={1}
-                            unit="°"
-                            onChange={(value) =>
-                              updatePerson({
-                                pose: {
-                                  ...selectedPerson.pose,
-                                  [joint]: { ...jointValue, [axis]: value },
-                                },
-                              })
-                            }
-                          />
-                        ))}
-                    </div>
-                  </details>
                 </>
               )}
             </>
           )}
-        </div>
 
-        {/* 生成への使い方 */}
-        <div className="flex flex-col gap-2 border-t pt-2">
-          <div className="grid grid-cols-3 gap-1">
-            {outputOptions.map((option) => {
-              const isDisabled =
-                option.value !== "angle" && !props.isControlNetAvailable
-              return (
-                <button
-                  key={option.value}
-                  type="button"
-                  disabled={isDisabled}
-                  onClick={() =>
-                    setState((prev) => ({ ...prev, output: option.value }))
-                  }
-                  className={configChipClass({
-                    isSelected: output === option.value,
-                    isDisabled,
-                    className: "min-h-8 px-1 text-xs",
-                  })}
-                >
-                  {option.label}
-                </button>
-              )
-            })}
-          </div>
-          <p className="text-[11px] text-muted-foreground">
-            {outputOptions.find((option) => option.value === output)
-              ?.description ?? ""}
-            {!props.isControlNetAvailable &&
-              t(
-                "（このモデルは ControlNet を使えないため、アングルだけ使えます）",
-                " (This model cannot use ControlNet.)",
-              )}
-          </p>
-          {output !== "angle" && (
+          {tab === "pose" && (
             <>
+              {state.people.length > 1 && personPicker}
+              {selectedPerson !== null && (
+                <>
+                  <div className="grid grid-cols-3 gap-1">
+                    {posePresets.map((item) => (
+                      <button
+                        key={item.id}
+                        type="button"
+                        onClick={() => updatePerson({ pose: item.pose })}
+                        className={configChipClass({
+                          isSelected: presetId === item.id,
+                          className: "min-h-9 px-1 text-[11px]",
+                        })}
+                      >
+                        {t(item.label, item.labelEn)}
+                      </button>
+                    ))}
+                  </div>
+                  <Button
+                    size="sm"
+                    variant="outline"
+                    onClick={() =>
+                      updatePerson({ pose: mirrorPose(selectedPerson.pose) })
+                    }
+                  >
+                    <FlipHorizontal2Icon className="size-3.5" />
+                    {t("ポーズを左右反転", "Mirror pose")}
+                  </Button>
+                  <div className="flex flex-col gap-2 rounded-md border px-2 py-2">
+                    <p className="text-xs">{t("曲げる所", "Part to bend")}</p>
+                    <div className="grid grid-cols-3 gap-1">
+                      {poseJoints.map((item) => (
+                        <button
+                          key={item}
+                          type="button"
+                          onClick={() => setJoint(item)}
+                          className={configChipClass({
+                            isSelected: joint === item,
+                            className: "min-h-9 px-0.5 text-[10px]",
+                          })}
+                        >
+                          {t(
+                            poseJointLabels[item][0],
+                            poseJointLabels[item][1],
+                          )}
+                        </button>
+                      ))}
+                    </div>
+                    {joint === null && (
+                      <p className="text-[11px] text-muted-foreground">
+                        {t(
+                          "3D の画面で手足をタップするか、上から選んでください。",
+                          "Tap a limb in the 3D view or pick one above.",
+                        )}
+                      </p>
+                    )}
+                    {joint !== null &&
+                      jointValue !== null &&
+                      (
+                        [
+                          ["pitch", t("前・後ろ", "Forward / back")],
+                          ["roll", t("横", "Sideways")],
+                          ["yaw", t("ひねり", "Twist")],
+                        ] as const
+                      ).map(([axis, label]) => (
+                        <LabeledSlider
+                          key={axis}
+                          label={label}
+                          value={jointValue[axis]}
+                          min={-180}
+                          max={180}
+                          step={1}
+                          unit="°"
+                          onChange={(value) =>
+                            updatePerson({
+                              pose: {
+                                ...selectedPerson.pose,
+                                [joint]: { ...jointValue, [axis]: value },
+                              },
+                            })
+                          }
+                        />
+                      ))}
+                  </div>
+                </>
+              )}
+            </>
+          )}
+
+          {/* 生成への使い方の細かい設定（スマホでは決定ボタンの上を狭くしないようにここへ） */}
+          {output !== "angle" && (
+            <div className="flex flex-col gap-2 border-t pt-2">
               <LabeledSlider
                 label={t("強さ", "Weight")}
                 value={state.weight}
@@ -774,18 +877,54 @@ export default function Scene3dEditor(props: Props) {
                   }
                 />
               </div>
-            </>
+            </div>
           )}
+        </div>
+
+        {/* 生成への使い方と決定（いつも見えている） */}
+        <div className="flex shrink-0 flex-col gap-2 border-t pt-2 pb-[env(safe-area-inset-bottom)]">
+          <div className="grid grid-cols-3 gap-1">
+            {outputOptions.map((option) => {
+              const isDisabled =
+                option.value !== "angle" && !props.isControlNetAvailable
+              return (
+                <button
+                  key={option.value}
+                  type="button"
+                  disabled={isDisabled}
+                  onClick={() =>
+                    setState((prev) => ({ ...prev, output: option.value }))
+                  }
+                  className={configChipClass({
+                    isSelected: output === option.value,
+                    isDisabled,
+                    className: "min-h-9 px-1 text-xs",
+                  })}
+                >
+                  {option.label}
+                </button>
+              )
+            })}
+          </div>
+          <p className="text-[11px] text-muted-foreground">
+            {outputOptions.find((option) => option.value === output)
+              ?.description ?? ""}
+            {!props.isControlNetAvailable &&
+              t(
+                "（このモデルは ControlNet を使えないため、アングルだけ使えます）",
+                " (This model cannot use ControlNet.)",
+              )}
+          </p>
           <div className="flex gap-2">
             <Button
               variant="secondary"
-              className="flex-1"
+              className="h-11 flex-1"
               onClick={props.onCancel}
             >
               {t("キャンセル", "Cancel")}
             </Button>
             <Button
-              className={cn("flex-1")}
+              className={cn("h-11 flex-1")}
               onClick={apply}
               disabled={isLoading || loadError}
             >

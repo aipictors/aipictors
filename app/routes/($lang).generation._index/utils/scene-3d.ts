@@ -1,4 +1,5 @@
 import { Quaternion, Vector3 } from "three"
+import type { SceneCharacter } from "~/routes/($lang).generation._index/utils/scene-3d-character"
 
 /**
  * 3D で構図を作る画面の、人形の骨格・ポーズ・カメラのアングルの計算（描画はしない）
@@ -57,6 +58,15 @@ export const poseJointLabels: Record<PoseJoint, [string, string]> = {
 }
 
 /** 人形 1 体の置き方 */
+/** 人形の色（3D の画面と、人形を選ぶボタンで同じ色） */
+export const scenePersonColors = [
+  "#f4a3b8",
+  "#8fc7f4",
+  "#a8e0a0",
+  "#f6d38a",
+  "#c9a8f0",
+]
+
 export type ScenePerson = {
   id: string
   /** 床の上の位置 */
@@ -67,6 +77,8 @@ export type ScenePerson = {
   /** 身長（メートル） */
   height: number
   pose: Pose
+  /** キャラ（見た目のタグ）。無ければプロンプトのまま */
+  character?: SceneCharacter | null
 }
 
 const zero = (): JointRotation => ({ pitch: 0, yaw: 0, roll: 0 })

@@ -1,4 +1,4 @@
-import { Rotate3dIcon } from "lucide-react"
+import { ChevronRightIcon, Rotate3dIcon } from "lucide-react"
 import { lazy, Suspense, useState } from "react"
 import { toast } from "sonner"
 import {
@@ -16,6 +16,7 @@ import {
   controlNetModuleWithoutPreprocess,
   findControlNet3dModelName,
 } from "~/routes/($lang).generation._index/utils/controlnet-methods"
+import { replaceCharacterPrompt } from "~/routes/($lang).generation._index/utils/scene-3d-character"
 import { replaceCameraAngleTags } from "~/routes/($lang).generation._index/utils/scene-3d-prompt"
 import type { Scene3dState } from "~/routes/($lang).generation._index/utils/scene-3d-state"
 
@@ -29,11 +30,19 @@ const Scene3dEditor = lazy(
 /** 閉じても、同じページにいるあいだは続きから作れるように */
 let savedState: Scene3dState | null = null
 
+/** 前にプロンプトへ足した人形のキャラ（次に決定したとき入れ替える） */
+let savedCharacterPrompt: string | null = null
+
+/** プロンプトを BREAK で区切れるモデル（ComfyUI の smZ のパーサーを通るもの） */
+const breakSupportedModelTypes = ["SD1", "SD2", "SDXL"]
+
 type Props = {
   isControlNetAvailable: boolean
   /** ポーズ・奥行きの画像を ControlNet に入れる前（画像から生成を外し、ControlNet の欄を開く） */
   onBeforeApplyControlNet: () => void
   className?: string
+  /** 参照画像の欄に出す、サムネイル付きの大きいボタンにする（機能があることに気づきやすく） */
+  variant?: "link" | "card"
 }
 
 /**
@@ -50,24 +59,58 @@ export function Scene3dButton(props: Props) {
 
   return (
     <>
-      <button
-        type="button"
-        onClick={() => setIsOpen(true)}
-        className={cn(
-          "flex items-center gap-1 text-muted-foreground text-xs hover:text-foreground",
-          props.className,
-        )}
-      >
-        <Rotate3dIcon className="size-3.5" />
-        {t("3Dで構図", "3D composer")}
-      </button>
+      {props.variant === "card" ? (
+        <button
+          type="button"
+          onClick={() => setIsOpen(true)}
+          className={cn(
+            "group flex w-full items-center gap-3 rounded-xl border bg-gradient-to-r from-sky-500/10 via-violet-500/10 to-pink-500/10 p-2 text-left transition-colors hover:border-violet-400",
+            props.className,
+          )}
+        >
+          <img
+            src="/images/generation/scene-3d-thumbnail.webp"
+            alt=""
+            width={128}
+            height={128}
+            loading="lazy"
+            className="size-16 shrink-0 rounded-lg bg-[#1f2430] object-cover"
+          />
+          <span className="flex min-w-0 flex-1 flex-col gap-0.5">
+            <span className="flex items-center gap-1 font-bold text-sm">
+              <Rotate3dIcon className="size-4 text-violet-500" />
+              {t("3Dで構図", "3D composer")}
+            </span>
+            <span className="text-muted-foreground text-xs leading-snug">
+              {t(
+                "人形にポーズを付けて、カメラのアングルを決められます",
+                "Pose figures and set the camera angle",
+              )}
+            </span>
+          </span>
+          <ChevronRightIcon className="size-4 shrink-0 text-muted-foreground transition-transform group-hover:translate-x-0.5" />
+        </button>
+      ) : (
+        <button
+          type="button"
+          onClick={() => setIsOpen(true)}
+          className={cn(
+            "flex items-center gap-1 text-muted-foreground text-xs hover:text-foreground",
+            props.className,
+          )}
+        >
+          <Rotate3dIcon className="size-3.5" />
+          {t("3Dで構図", "3D composer")}
+        </button>
+      )}
       <Dialog open={isOpen} onOpenChange={setIsOpen}>
-        <DialogContent className="max-h-[96vh] max-w-4xl overflow-y-auto p-4 sm:p-5">
-          <DialogHeader>
-            <DialogTitle>
+        {/* スマホでは画面いっぱいに出し、3D の画面・操作・決定ボタンを 1 画面に収める（ダイアログをスクロールさせない） */}
+        <DialogContent className="flex max-h-[96vh] max-w-4xl flex-col gap-2 overflow-y-auto p-4 max-sm:top-0 max-sm:left-0 max-sm:h-dvh max-sm:max-h-dvh max-sm:w-full max-sm:max-w-none max-sm:translate-x-0 max-sm:overflow-hidden max-sm:rounded-none max-sm:border-0 max-sm:p-3 sm:gap-4 sm:p-5">
+          <DialogHeader className="shrink-0 pr-10 text-left">
+            <DialogTitle className="text-base sm:text-lg">
               {t("3Dでアングル・配置を決める", "Set angle and layout in 3D")}
             </DialogTitle>
-            <DialogDescription className="text-xs">
+            <DialogDescription className="text-xs max-sm:hidden">
               {t(
                 "人形を置いてポーズを付け、カメラを回して構図を決めます。",
                 "Place and pose figures, then orbit the camera to frame the shot.",
@@ -85,6 +128,9 @@ export function Scene3dButton(props: Props) {
                 width={size.width}
                 height={size.height}
                 isControlNetAvailable={props.isControlNetAvailable}
+                isBreakSupported={breakSupportedModelTypes.includes(
+                  context.config.modelType,
+                )}
                 onCancel={() => setIsOpen(false)}
                 onApply={(result) => {
                   savedState = result.state
@@ -104,13 +150,36 @@ export function Scene3dButton(props: Props) {
                       result.weight,
                     )
                   }
-                  if (result.angleTags !== null) {
+                  if (
+                    result.angleTags !== null ||
+                    result.characterPrompt !== "" ||
+                    savedCharacterPrompt !== null
+                  ) {
+                    // 前に足したキャラを外してからアングルを入れ替え、キャラを最後に足す
+                    // （BREAK の後ろにアングルが入ると、最後の人形だけのものになるため）
+                    const withoutCharacter = replaceCharacterPrompt({
+                      prompt: context.config.promptText,
+                      previous: savedCharacterPrompt,
+                      next: "",
+                    })
+                    const withAngle =
+                      result.angleTags !== null
+                        ? replaceCameraAngleTags(
+                            withoutCharacter,
+                            result.angleTags,
+                          )
+                        : withoutCharacter
                     context.updatePrompt(
-                      replaceCameraAngleTags(
-                        context.config.promptText,
-                        result.angleTags,
-                      ),
+                      replaceCharacterPrompt({
+                        prompt: withAngle,
+                        previous: null,
+                        next: result.characterPrompt,
+                      }),
                     )
+                    savedCharacterPrompt =
+                      result.characterPrompt === ""
+                        ? null
+                        : result.characterPrompt
                   }
                   setIsOpen(false)
                   toast(
@@ -123,6 +192,14 @@ export function Scene3dButton(props: Props) {
                           "3D の構図を ControlNet に設定しました",
                           "Set the 3D layout as ControlNet",
                         ),
+                    result.characterPrompt !== ""
+                      ? {
+                          description: t(
+                            "人形のキャラもプロンプトに足しました",
+                            "Also added the figures' characters to the prompt",
+                          ),
+                        }
+                      : undefined,
                   )
                 }}
               />
