@@ -61,7 +61,11 @@ import {
 import { isPostEditPath } from "~/utils/is-post-edit-path"
 import { getLayoutHint, type LayoutHint } from "~/utils/layout-hint"
 import { LIST_LIKE_COUNT_INLINE_SCRIPT } from "~/utils/list-like-count-preference"
-import { buildAlternateLocaleUrls, getPathLocale } from "~/utils/locale-path"
+import {
+  buildAlternateLocaleUrls,
+  getPathLocale,
+  buildLocalePath,
+} from "~/utils/locale-path"
 import { LinguiProvider } from "~/lib/i18n/lingui-provider"
 import {
   classifyPath,
@@ -76,6 +80,12 @@ import {
 import { runAfterLoadIdle } from "~/utils/run-after-load-idle"
 import { serializeJsonLd } from "~/utils/serialize-json-ld"
 import { createSiteJsonLd } from "~/utils/site-json-ld"
+import {
+  DEFAULT_LOCALE,
+  LOCALE_PREFIX_PATTERN,
+  PREFIXED_LOCALE_PATTERN,
+  toLocaleFromPathPrefix,
+} from "~/lib/i18n/locales"
 
 // パフォーマンス監視コンポーネントを遅延読み込み
 const PerformanceMonitor = lazy(() =>
@@ -249,8 +259,6 @@ const getMaintenanceStatus = async (): Promise<RootLoaderData> => {
 }
 
 /** ($lang) に入ってよい値。それ以外は存在しないページ（/xyz がトップとして 200 を返していた） */
-const VALID_LANG_PARAMS = new Set(["ja", "en", "r"])
-
 export const loader = async ({
   request,
   params,
@@ -275,7 +283,11 @@ export const loader = async ({
       throw redirect(localeRedirect.headers.Location, localeRedirect.status)
     }
 
-    if (params.lang !== undefined && !VALID_LANG_PARAMS.has(params.lang)) {
+    if (
+      params.lang !== undefined &&
+      params.lang !== "r" &&
+      toLocaleFromPathPrefix(params.lang) === null
+    ) {
       throw new Response(null, { status: 404 })
     }
 
@@ -342,7 +354,7 @@ export const links: LinksFunction = () => {
  */
 export const meta: MetaFunction = ({ error, location }) => {
   if (!error) return []
-  const isEn = getPathLocale(location.pathname) === "en"
+  const isEn = getPathLocale(location.pathname) !== DEFAULT_LOCALE
   const isNotFound = isRouteErrorResponse(error) && error.status === 404
   const title = isNotFound
     ? isEn
@@ -480,8 +492,12 @@ export function Layout(props: Props): React.ReactNode {
 
     // 投稿画面と編集画面は、その場のドロップゾーンで受ける
     const isInPostFormPage =
-      /^\/(en\/)?(r\/)?new(\/|$)/.test(location.pathname) ||
-      /^\/r\/en\/new(\/|$)/.test(location.pathname) ||
+      new RegExp(
+        String.raw`^\/(${PREFIXED_LOCALE_PATTERN}\/)?(r\/)?new(\/|$)`,
+      ).test(location.pathname) ||
+      new RegExp(String.raw`^\/r\/${PREFIXED_LOCALE_PATTERN}\/new(\/|$)`).test(
+        location.pathname,
+      ) ||
       isPostEditPath(location.pathname)
 
     const getDropTargetPath = (pathname: string) => {
@@ -490,15 +506,18 @@ export function Layout(props: Props): React.ReactNode {
       const first = segments[0]
       const second = segments[1]
 
-      const isLangEn = first === "en" || second === "en"
+      const prefix = [first, second].find(
+        (segment) =>
+          toLocaleFromPathPrefix(segment) !== null && segment !== "ja",
+      )
       const isSensitive = first === "r" || second === "r"
 
-      if (isLangEn && isSensitive) {
-        if (first === "en") return "/en/r/new/image"
-        if (first === "r") return "/r/en/new/image"
+      if (prefix && isSensitive) {
+        if (first === prefix) return `/${prefix}/r/new/image`
+        if (first === "r") return `/r/${prefix}/new/image`
       }
 
-      if (isLangEn) return "/en/new/image"
+      if (prefix) return `/${prefix}/new/image`
       if (isSensitive) return "/r/new/image"
       return "/new/image"
     }
@@ -669,7 +688,9 @@ export function Layout(props: Props): React.ReactNode {
           // biome-ignore lint/security/noDangerouslySetInnerHtml: 固定の短いスクリプト
           dangerouslySetInnerHTML={{ __html: HEADER_USER_INLINE_SCRIPT }}
         />
-        {/^(?:\/(?:ja|en))?\/generation\/?$/.test(location.pathname) && (
+        {new RegExp(
+          String.raw`^(?:\/${LOCALE_PREFIX_PATTERN})?\/generation\/?$`,
+        ).test(location.pathname) && (
           <script
             // はじめての人は /generation/home へ（HEADER_USER_INLINE_SCRIPT の data-aip-auth を見るのでその後に置く）。
             // 本文に置くと、移るまでに <head> の埋め込み CSS（約 70KB）を読み終える必要があった
@@ -699,12 +720,12 @@ export function Layout(props: Props): React.ReactNode {
           dangerouslySetInnerHTML={{ __html: HEADER_USER_INLINE_STYLE }}
         />
         {/* R18 のページは検索エンジンのセーフサーチで正しく扱われるようにする */}
-        {/^(?:\/en)?\/r(?:\/|$)/.test(location.pathname) && (
-          <meta name="rating" content="adult" />
-        )}
+        {new RegExp(
+          String.raw`^(?:\/${PREFIXED_LOCALE_PATTERN})?\/r(?:\/|$)`,
+        ).test(location.pathname) && <meta name="rating" content="adult" />}
         <link rel="canonical" href={alternateLocaleUrls.canonical} />
         <meta property="og:url" content={alternateLocaleUrls.canonical} />
-        {(location.pathname === "/" || location.pathname === "/en") && (
+        {location.pathname === buildLocalePath(htmlLang, "/") && (
           <script
             type="application/ld+json"
             // biome-ignore lint/security/noDangerouslySetInnerHtml: 固定の構造化データ
@@ -827,14 +848,17 @@ function KeepEnglishLocale(): null {
   useEffect(() => {
     const locale = getPathLocale(pathname)
     if (
-      previousLocaleRef.current === "en" &&
-      locale === "ja" &&
+      previousLocaleRef.current !== DEFAULT_LOCALE &&
+      locale === DEFAULT_LOCALE &&
       !/(?:^|;\s*)locale=ja(?:;|$)/.test(document.cookie) &&
-      toLocalePathname("en", pathname) !== pathname
+      toLocalePathname(previousLocaleRef.current, pathname) !== pathname
     ) {
-      navigate(`${toLocalePathname("en", pathname)}${search}${hash}`, {
-        replace: true,
-      })
+      navigate(
+        `${toLocalePathname(previousLocaleRef.current, pathname)}${search}${hash}`,
+        {
+          replace: true,
+        },
+      )
       return
     }
     previousLocaleRef.current = locale

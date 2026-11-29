@@ -2,6 +2,8 @@ import { redirect } from "@remix-run/cloudflare"
 import { graphql } from "gql.tada"
 import { loaderClient } from "~/lib/loader-client"
 import { resolveAiModelParam } from "~/routes/($lang)._main.models.$model/ai-model-resolve"
+import { toLocaleFromLang } from "~/lib/i18n/locales"
+import { toLocalePathPrefix } from "~/utils/locale-path"
 
 const aiModelNamesQuery = graphql(
   `query AiModelNames($limit: Int!) {
@@ -47,7 +49,7 @@ export const resolveAiModelFallback = async <T extends ImageModel>(props: {
 
   if (result.kind === "redirect") {
     const url = new URL(props.request.url)
-    const prefix = `${props.lang === "en" ? "/en" : ""}${props.isSensitive ? "/r" : ""}`
+    const prefix = `${toLocalePathPrefix(toLocaleFromLang(props.lang))}${props.isSensitive ? "/r" : ""}`
     throw redirect(
       `${prefix}/models/${encodeURIComponent(result.name)}${url.search}`,
       301,

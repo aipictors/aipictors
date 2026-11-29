@@ -16,7 +16,7 @@ import { Input } from "~/components/ui/input"
 import { config } from "~/config"
 import { Link } from "~/lib/app/locale-router"
 import { GUIDE_SUMMARIES } from "~/lib/guides/guide-summaries"
-import { getPathLocale } from "~/utils/locale-path"
+import { getPathLocale, toLocalePathPrefix } from "~/utils/locale-path"
 
 type Item = { name: string; count: number }
 
@@ -92,7 +92,7 @@ export function SeoHubIndexView(props: Props) {
   const [query, setQuery] = useState("")
   const filter = normalize(useDeferredValue(query).trim())
   const prefix = props.isSensitive ? "/r" : ""
-  const homeUrl = locale === "en" ? `${config.siteURL}/en` : config.siteURL
+  const homeUrl = `${config.siteURL}${toLocalePathPrefix(locale)}`
   const tagPath = (name: string) =>
     `${prefix}/prompts/tags/${encodeURIComponent(name)}`
   const modelPath = (name: string) =>

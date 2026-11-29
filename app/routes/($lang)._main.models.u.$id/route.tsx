@@ -18,6 +18,8 @@ import { splitTriggerWords } from "~/lib/user-models/generation"
 import type { UserModel } from "~/lib/user-models/types"
 import { UserModelDetail } from "~/routes/($lang)._main.models.u.$id/components/user-model-detail"
 import { createMeta } from "~/utils/create-meta"
+import { toLocaleFromLang, usesEnglishContent } from "~/lib/i18n/locales"
+import { toLocalePathPrefix } from "~/utils/locale-path"
 
 /**
  * 公開情報と似ているモデルをサーバーで取得する（失敗してもクライアントで再取得する）
@@ -142,8 +144,8 @@ export default function UserModelPage() {
     )
   }
 
-  const lang = params.lang === "en" ? "en" : "ja"
-  const homeUrl = lang === "en" ? `${config.siteURL}/en` : config.siteURL
+  const lang = toLocaleFromLang(params.lang)
+  const homeUrl = `${config.siteURL}${toLocalePathPrefix(lang)}`
   const pageUrl = `${homeUrl}/models/u/${model.id}`
   const images = [model.thumbnailUrl, ...model.sampleImageUrls].filter(
     (url): url is string => typeof url === "string" && url.length > 0,
@@ -197,7 +199,7 @@ export default function UserModelPage() {
         {
           "@type": "ListItem",
           position: 2,
-          name: lang === "en" ? "Models" : "モデル",
+          name: usesEnglishContent(lang) ? "Models" : "モデル",
           item: `${homeUrl}/models`,
         },
         { "@type": "ListItem", position: 3, name: model.name, item: pageUrl },

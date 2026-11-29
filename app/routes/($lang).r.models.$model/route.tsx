@@ -26,6 +26,8 @@ import {
   AiModelSensitiveArticle,
   ModelSensitiveItemFragment,
 } from "~/routes/($lang)._main.models.$model/components/ai-model-sensitive-article"
+import { toLocaleFromLang, usesEnglishContent } from "~/lib/i18n/locales"
+import { toLocalePathPrefix } from "~/utils/locale-path"
 
 export async function loader(props: LoaderFunctionArgs) {
   if (props.params.model === undefined) {
@@ -74,7 +76,7 @@ export async function loader(props: LoaderFunctionArgs) {
       lang: props.params.lang,
     })
     throw redirect(
-      `${props.params.lang === "en" ? "/en" : ""}/models/${encodeURIComponent(current.displayName)}`,
+      `${toLocalePathPrefix(toLocaleFromLang(props.params.lang))}/models/${encodeURIComponent(current.displayName)}`,
       301,
     )
   }
@@ -111,7 +113,9 @@ export const meta: MetaFunction<typeof loader> = (props) => {
     page: props.data.search.page,
     pageCount: toAiModelWorksPageCount(model.worksCount),
     workTitles: model.works.map((work) =>
-      props.params.lang === "en" && work.enTitle ? work.enTitle : work.title,
+      usesEnglishContent(props.params.lang) && work.enTitle
+        ? work.enTitle
+        : work.title,
     ),
     modelType: generation?.type ?? null,
     lang: props.params.lang,

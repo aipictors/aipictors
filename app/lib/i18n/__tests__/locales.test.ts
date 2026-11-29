@@ -2,8 +2,12 @@ import { describe, expect, test } from "bun:test"
 import {
   getLocaleConfig,
   isSupportedLocale,
+  LOCALE_PREFIX_PATTERN,
   LOCALES,
+  PREFIXED_LOCALE_PATTERN,
+  toLocaleFromLang,
   toLocaleFromPathPrefix,
+  usesEnglishContent,
 } from "~/lib/i18n/locales"
 import { createMeta } from "~/utils/create-meta"
 import {
@@ -49,10 +53,12 @@ describe("言語の一覧", () => {
   })
 
   test("ブラウザの言語は対応している言語のうち先にあるもの。どれもなければ英語、指定がなければ日本語", () => {
-    expect(toLocaleFromAcceptLanguage("ko-KR,ko;q=0.9,ja;q=0.8,en;q=0.7")).toBe(
+    expect(toLocaleFromAcceptLanguage("fr-FR,fr;q=0.9,ja;q=0.8,en;q=0.7")).toBe(
       "ja",
     )
-    expect(toLocaleFromAcceptLanguage("zh-TW,zh;q=0.9")).toBe("en")
+    expect(toLocaleFromAcceptLanguage("ko-KR,ko;q=0.9,ja;q=0.8")).toBe("ko")
+    expect(toLocaleFromAcceptLanguage("zh-TW,zh;q=0.9")).toBe("zh-Hant")
+    expect(toLocaleFromAcceptLanguage("zh-CN,zh;q=0.9")).toBe("en")
     expect(toLocaleFromAcceptLanguage("en-US,ja;q=0.5")).toBe("en")
     expect(toLocaleFromAcceptLanguage("")).toBe("ja")
   })
@@ -86,5 +92,64 @@ describe("og:locale", () => {
     expect(ogLocales("en")).toEqual(["en_US", "ja_JP"])
     expect(ogLocales(undefined)).toEqual(["ja_JP", "en_US"])
     expect(getLocaleConfig("en").ogLocale).toBe("en_US")
+  })
+})
+
+describe("検索に載せていない言語（韓国語・繁体字の中国語）", () => {
+  const robots = (lang?: string) =>
+    createMeta({ title: "t", enTitle: "t" }, undefined, lang).find(
+      (tag) => "name" in tag && tag.name === "robots",
+    )
+
+  test("URL の接頭辞は /ko・/zh-hant、言語のコードは ko・zh-Hant", () => {
+    expect(toLocaleFromPathPrefix("ko")).toBe("ko")
+    expect(toLocaleFromPathPrefix("zh-hant")).toBe("zh-Hant")
+    expect(toLocaleFromPathPrefix("zh-Hant")).toBeNull()
+    expect(toLocaleFromLang("zh-hant")).toBe("zh-Hant")
+    expect(toLocaleFromLang("zh-Hant")).toBe("zh-Hant")
+    expect(toLocaleFromLang(undefined)).toBe("ja")
+    expect(buildLocalePath("zh-Hant", "/r/posts/1")).toBe("/zh-hant/r/posts/1")
+    expect(buildLocalePath("ja", "/ko/r/posts/1")).toBe("/r/posts/1")
+    expect(parseLocalePath("/ko/r/tags/猫").locale).toBe("ko")
+  })
+
+  test("日本語・英語で持つ値は、日本語以外のすべての言語で英語", () => {
+    expect(usesEnglishContent("ko")).toBe(true)
+    expect(usesEnglishContent("zh-hant")).toBe(true)
+    expect(usesEnglishContent("en")).toBe(true)
+    expect(usesEnglishContent("ja")).toBe(false)
+    expect(usesEnglishContent(undefined)).toBe(false)
+    expect(usesEnglishContent("r")).toBe(false)
+  })
+
+  test("URL を見分ける正規表現の部分", () => {
+    expect(LOCALE_PREFIX_PATTERN).toBe("(?:ja|en|zh-hant|ko)")
+    expect(PREFIXED_LOCALE_PATTERN).toBe("(?:en|zh-hant|ko)")
+  })
+
+  test("noindex にして、hreflang・og:locale:alternate に出さない", () => {
+    expect(robots("ko")).toEqual({ name: "robots", content: "noindex, follow" })
+    expect(robots("zh-hant")).toEqual({
+      name: "robots",
+      content: "noindex, follow",
+    })
+    expect(robots("en")).toEqual({
+      name: "robots",
+      content: "index, follow, max-image-preview:large",
+    })
+    expect(
+      buildAlternateLocaleUrls("/ko/events", SITE_URL).alternates.map(
+        (item) => item.hreflang,
+      ),
+    ).toEqual(["ja", "en", "x-default"])
+    expect(buildAlternateLocaleUrls("/ko/events", SITE_URL).canonical).toBe(
+      `${SITE_URL}/ko/events`,
+    )
+    const ogLocales = createMeta({ title: "t" }, undefined, "ko")
+      .filter(
+        (tag) => "property" in tag && tag.property?.startsWith("og:locale"),
+      )
+      .map((tag) => ("content" in tag ? tag.content : null))
+    expect(ogLocales).toEqual(["ko_KR", "ja_JP", "en_US"])
   })
 })

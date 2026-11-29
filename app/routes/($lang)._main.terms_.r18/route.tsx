@@ -12,6 +12,7 @@ import { Card, CardContent, CardHeader } from "~/components/ui/card"
 import { config, META } from "~/config"
 import { useContentText } from "~/hooks/use-content-text"
 import { createMeta } from "~/utils/create-meta"
+import { usesEnglishContent } from "~/lib/i18n/locales"
 
 export const meta: MetaFunction<typeof loader> = ({ data }) => {
   return createMeta(META.R18_TERMS, data?.meta)
@@ -24,15 +25,16 @@ export const headers: HeadersFunction = () => {
 }
 
 export const loader = async ({ context }: LoaderFunctionArgs) => {
-  const { lang } = context
+  const lang = typeof context.lang === "string" ? context.lang : undefined
 
   return {
     meta: {
-      title: lang === "en" ? "R18 Content Terms" : "R18コンテンツ利用規約",
-      description:
-        lang === "en"
-          ? "Additional rules for posting and publishing R18/R18G content on Aipictors"
-          : "AipictorsでR18/R18Gコンテンツを投稿・公開する際の追加ルール",
+      title: usesEnglishContent(lang)
+        ? "R18 Content Terms"
+        : "R18コンテンツ利用規約",
+      description: usesEnglishContent(lang)
+        ? "Additional rules for posting and publishing R18/R18G content on Aipictors"
+        : "AipictorsでR18/R18Gコンテンツを投稿・公開する際の追加ルール",
     },
   }
 }

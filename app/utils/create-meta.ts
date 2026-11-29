@@ -1,9 +1,11 @@
 import { config, type MetaData } from "~/config"
 import {
   getLocaleConfig,
-  isSupportedLocale,
+  isIndexedLocale,
   LOCALES,
-  DEFAULT_LOCALE,
+  toLocaleFromLang,
+  UNINDEXED_LOCALE_ROBOTS,
+  usesEnglishContent,
 } from "~/lib/i18n/locales"
 
 export function createMeta(
@@ -26,23 +28,22 @@ export function createMeta(
     isTop = false,
   } = data
 
-  const locale = isSupportedLocale(lang) ? lang : DEFAULT_LOCALE
+  const locale = toLocaleFromLang(lang)
 
   // テンプレートを動的に置換
-  const title =
-    lang === "en"
-      ? replacePlaceholders(
-          metaEnTitle && metaEnTitle?.length > 0
-            ? `${metaEnTitle} - ${metadata.nameEN} - ${metadata.catchphraseEN}`
-            : metaTitle && metaTitle?.length > 0
-              ? `${metaTitle} - ${metadata.nameEN} - ${metadata.catchphraseEN}`
-              : metadata.titleEN,
-        )
-      : replacePlaceholders(
-          metaTitle && metaTitle?.length > 0
-            ? `${metaTitle} - ${metadata.nameJA} - ${metadata.catchphraseJA}`
-            : metadata.titleJA,
-        )
+  const title = usesEnglishContent(lang)
+    ? replacePlaceholders(
+        metaEnTitle && metaEnTitle?.length > 0
+          ? `${metaEnTitle} - ${metadata.nameEN} - ${metadata.catchphraseEN}`
+          : metaTitle && metaTitle?.length > 0
+            ? `${metaTitle} - ${metadata.nameEN} - ${metadata.catchphraseEN}`
+            : metadata.titleEN,
+      )
+    : replacePlaceholders(
+        metaTitle && metaTitle?.length > 0
+          ? `${metaTitle} - ${metadata.nameJA} - ${metadata.catchphraseJA}`
+          : metadata.titleJA,
+      )
 
   const imageUrl = metaImage?.length
     ? replacePlaceholders(metaImage)
@@ -57,22 +58,23 @@ export function createMeta(
     replacePlaceholders(metaDescription || ""),
   )
 
-  const description =
-    lang === "en"
-      ? enDescriptionText.length > 155
-        ? `${enDescriptionText.substring(0, 152)}...`
-        : enDescriptionText
-      : jaDescriptionText.length > 155
-        ? `${jaDescriptionText.substring(0, 152)}...`
-        : jaDescriptionText
+  const description = usesEnglishContent(lang)
+    ? enDescriptionText.length > 155
+      ? `${enDescriptionText.substring(0, 152)}...`
+      : enDescriptionText
+    : jaDescriptionText.length > 155
+      ? `${jaDescriptionText.substring(0, 152)}...`
+      : jaDescriptionText
 
   const metaTags = [
     { title: title },
     {
       name: "robots",
-      content: metaIndex
-        ? "index, follow, max-image-preview:large"
-        : "noindex, nofollow",
+      content: !metaIndex
+        ? "noindex, nofollow"
+        : isIndexedLocale(locale)
+          ? "index, follow, max-image-preview:large"
+          : UNINDEXED_LOCALE_ROBOTS,
     },
     { name: "description", content: description },
     { name: "twitter:title", content: title },
@@ -84,16 +86,18 @@ export function createMeta(
     { property: "og:image", content: imageUrl },
     {
       property: "og:site_name",
-      content: lang === "en" ? metadata.nameEN : metadata.nameJA,
+      content: usesEnglishContent(lang) ? metadata.nameEN : metadata.nameJA,
     },
     {
       property: "og:locale",
       content: getLocaleConfig(locale).ogLocale,
     },
-    ...LOCALES.filter((item) => item.code !== locale).map((item) => ({
-      property: "og:locale:alternate",
-      content: item.ogLocale,
-    })),
+    ...LOCALES.filter((item) => item.code !== locale && item.isIndexed).map(
+      (item) => ({
+        property: "og:locale:alternate",
+        content: item.ogLocale,
+      }),
+    ),
     { property: "og:type", content: isTop ? "website" : "article" },
     // og:url は root の Layout で canonical と同じ URL を出力する
   ]

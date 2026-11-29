@@ -10,13 +10,18 @@ import {
 } from "~/components/requests/requests-hub-nav"
 import { SidebarProvider } from "~/components/sidebar-provider"
 import HomeHeader from "~/routes/($lang)._main._index/components/home-header"
+import { toLocaleFromPathPrefix } from "~/lib/i18n/locales"
 
 /**
  * /foo/requests の foo が言語として受け付けられてしまうので、404 にする（_main と同じ）
  */
 export function loader(props: LoaderFunctionArgs) {
   const lang = props.params.lang
-  if (lang !== undefined && lang !== "en" && lang !== "ja" && lang !== "r") {
+  if (
+    lang !== undefined &&
+    lang !== "r" &&
+    toLocaleFromPathPrefix(lang) === null
+  ) {
     throw new Response("Not Found", { status: 404 })
   }
   return null

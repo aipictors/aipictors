@@ -1,3 +1,4 @@
+import { PREFIXED_LOCALE_PATTERN } from "~/lib/i18n/locales"
 /**
  * 全年齢 / R18 のどちらを見ているか（モード）
  *
@@ -58,8 +59,10 @@ export const subscribeContentMode = (listener: () => void) => {
 export const CONTENT_MODE_INLINE_SCRIPT = `try{document.documentElement.dataset.aipMode=localStorage.getItem("${CONTENT_MODE_KEY}")==="r18"?"r18":"all"}catch(e){}`
 
 const splitLocale = (pathname: string) => {
-  const match = pathname.match(/^\/en(?=\/|$)/)
-  const localePrefix = match ? "/en" : ""
+  const match = pathname.match(
+    new RegExp(String.raw`^\/${PREFIXED_LOCALE_PATTERN}(?=\/|$)`),
+  )
+  const localePrefix = match ? match[0] : ""
   return {
     localePrefix,
     path: pathname.slice(localePrefix.length) || "/",

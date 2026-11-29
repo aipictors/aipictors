@@ -8,7 +8,12 @@ import { useNavigate } from "~/lib/app/locale-router"
 import { useLocale } from "~/hooks/use-locale"
 import { cn } from "~/lib/utils"
 import { writeContentMode } from "~/utils/content-mode"
-import { buildLocalePath, parseLocalePath } from "~/utils/locale-path"
+import {
+  buildLocalePath,
+  parseLocalePath,
+  toLocalePathPrefix,
+  getPathLocale,
+} from "~/utils/locale-path"
 import {
   AlertDialog,
   AlertDialogAction,
@@ -63,8 +68,14 @@ export function SensitiveToggle({
   }, [location.pathname, cookieKey])
 
   const mapRankingPath = (pathname: string, enableR18: boolean) => {
-    const localePrefix = pathname.startsWith("/en/") ? "/en" : ""
-    const withoutLocale = localePrefix ? pathname.replace("/en", "") : pathname
+    const localePrefix = pathname.startsWith(
+      `${toLocalePathPrefix(getPathLocale(pathname))}/`,
+    )
+      ? toLocalePathPrefix(getPathLocale(pathname))
+      : ""
+    const withoutLocale = localePrefix
+      ? pathname.slice(localePrefix.length)
+      : pathname
 
     if (enableR18) {
       if (/^\/rankings(\/.*)?$/.test(withoutLocale)) {

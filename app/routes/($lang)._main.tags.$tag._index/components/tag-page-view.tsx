@@ -38,7 +38,7 @@ import {
   toTagPageSearch,
 } from "~/routes/($lang)._main.tags.$tag._index/tag-page-query"
 import { DEFAULT_LOCALE } from "~/lib/i18n/locales"
-import { getPathLocale } from "~/utils/locale-path"
+import { getPathLocale, toLocalePathPrefix } from "~/utils/locale-path"
 import { toResizedImageUrl } from "~/utils/resized-image-url"
 import { withIconUrlFallback } from "~/utils/with-icon-url-fallback"
 
@@ -214,11 +214,11 @@ export function TagPageView(props: Props) {
   const pagePrefix = props.isSensitive ? "/r" : ""
   const tagHref = (name: string) =>
     `${pagePrefix}/tags/${encodeURIComponent(name)}`
-  const homeUrl = locale === "en" ? `${config.siteURL}/en` : config.siteURL
+  const homeUrl = `${config.siteURL}${toLocalePathPrefix(locale)}`
   const tagsUrl = `${homeUrl}${pagePrefix}/tags`
   const pageUrl = `${homeUrl}${pagePrefix}/tags/${encodeURIComponent(props.tag)}`
   // 英語の画面のタグ名（英語名がなければ元の名前）
-  const tagLabel = (locale === "en" && props.enTagName) || props.tag
+  const tagLabel = (locale !== DEFAULT_LOCALE && props.enTagName) || props.tag
   // 関連タグも英語の画面では英語名にする。全年齢は英語名のないタグを出さない（R18 は訳さないので元の名前）
   const relatedTags = props.relatedTags.flatMap((related) => {
     const label =
@@ -245,7 +245,8 @@ export function TagPageView(props: Props) {
         "@type": "ListItem",
         position: query.page * TAG_PAGE_SIZE + index + 1,
         url: `${homeUrl}${pagePrefix}/posts/${work.id}`,
-        name: locale === "en" && work.enTitle ? work.enTitle : work.title,
+        name:
+          locale !== DEFAULT_LOCALE && work.enTitle ? work.enTitle : work.title,
         image: work.largeThumbnailImageURL || work.smallThumbnailImageURL,
       })),
     },

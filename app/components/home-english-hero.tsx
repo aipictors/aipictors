@@ -6,6 +6,7 @@ import { AuthContext } from "~/contexts/auth-context"
 import { Link } from "~/lib/app/locale-router"
 import { getPathLocale } from "~/utils/locale-path"
 import { toApproxUsdText } from "~/utils/to-approx-usd-text"
+import { DEFAULT_LOCALE } from "~/lib/i18n/locales"
 
 const POINTS = [
   { value: "10", label: "free images every day" },
@@ -20,7 +21,7 @@ export function HomeEnglishHero() {
   const { pathname } = useLocation()
   const authContext = useContext(AuthContext)
 
-  if (getPathLocale(pathname) !== "en" || authContext.isLoggedIn) {
+  if (getPathLocale(pathname) === DEFAULT_LOCALE || authContext.isLoggedIn) {
     return null
   }
 

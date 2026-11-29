@@ -5,7 +5,7 @@ import { useLocation } from "@remix-run/react"
 import { SearchIcon } from "lucide-react"
 import { lazy, Suspense, useState } from "react"
 import { AppStatusPageShell } from "~/components/app/app-status-page-shell"
-import { getPathLocale } from "~/utils/locale-path"
+import { getPathLocale, toLocalePathPrefix } from "~/utils/locale-path"
 import {
   BIRTHDAY_LINE,
   getDailyLineIndex,
@@ -40,7 +40,7 @@ type Props = Readonly<{
 export function AppNotFoundPage(props: Props): React.ReactNode {
   const { t: tl, i18n } = useLingui()
   const { pathname } = useLocation()
-  const prefix = getPathLocale(pathname) === "en" ? "/en" : ""
+  const prefix = toLocalePathPrefix(getPathLocale(pathname))
 
   const [lines] = useState(() => {
     const now = new Date()

@@ -1,3 +1,4 @@
+import { toLocalePathPrefix, type SupportedLocale } from "~/utils/locale-path"
 /**
  * 紹介リンク（?ref=<コード>）を端末に覚えておき、登録したあとでひも付ける
  * ページは URL ごとにキャッシュされるので、サーバーでは ref を読まない（ブラウザだけで扱う）
@@ -23,7 +24,9 @@ export type StoredReferral = {
 }
 
 /** 紹介コードとして受け付ける形（英小文字と数字。大文字は小文字にそろえる） */
-export function toReferralCode(value: string | null | undefined): string | null {
+export function toReferralCode(
+  value: string | null | undefined,
+): string | null {
   if (typeof value !== "string") return null
   const code = value.trim().toLowerCase()
   return /^[a-z0-9]{6,16}$/.test(code) ? code : null
@@ -137,9 +140,9 @@ export function dismissReferralBanner() {
 export function buildReferralUrl(
   siteUrl: string,
   code: string,
-  locale: "ja" | "en",
+  locale: SupportedLocale,
 ): string {
-  return `${siteUrl}${locale === "en" ? "/en" : ""}/invite?${REFERRAL_PARAM}=${code}`
+  return `${siteUrl}${toLocalePathPrefix(locale)}/invite?${REFERRAL_PARAM}=${code}`
 }
 
 // 同じ画面の複数の場所（紹介ページ・下の案内）で使うので、1 回取った結果を使い回す

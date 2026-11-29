@@ -40,6 +40,8 @@ import {
   isSuggestableSensitiveTag,
 } from "~/utils/sensitive-tag-filter"
 import { redirectToWorkRatingPath } from "~/utils/work-rating-redirect"
+import { toLocaleFromLang, usesEnglishContent } from "~/lib/i18n/locales"
+import { toLocalePathPrefix } from "~/utils/locale-path"
 
 /**
  * 予約投稿などで見つからないときは、持ち主なら下書き表示に移す
@@ -164,7 +166,7 @@ export const headers: HeadersFunction = ({ loaderHeaders }) => {
 
 export const meta: MetaFunction = (props) => {
   if (!props.data) {
-    if (props.params.lang === "en") {
+    if (usesEnglishContent(props.params.lang)) {
       return [{ title: "Aipictors works page" }]
     }
     return [{ title: "Aipictorsの作品ページ" }]
@@ -172,11 +174,11 @@ export const meta: MetaFunction = (props) => {
 
   const work = props.data as { work: FragmentOf<typeof workArticleFragment> }
 
-  const localePrefix = props.params.lang === "en" ? "/en" : ""
+  const localePrefix = toLocalePathPrefix(toLocaleFromLang(props.params.lang))
   const baseUrl = `${config.siteURL}${localePrefix}`
   const pageUrl = `${baseUrl}/r/posts/${encodeURIComponent(props.params.post ?? work.work.id)}`
 
-  const isEn = props.params.lang === "en"
+  const isEn = usesEnglishContent(props.params.lang)
   const workTitle =
     isEn && work.work.enTitle.length > 0 ? work.work.enTitle : work.work.title
   const userName = work.work.user?.name ?? ""
@@ -253,9 +255,9 @@ export default function Work() {
     return null
   }
 
-  const localePrefix = params.lang === "en" ? "/en" : ""
+  const localePrefix = toLocalePathPrefix(toLocaleFromLang(params.lang))
   const baseUrl = `${config.siteURL}${localePrefix}`
-  const lang = params.lang === "en" ? "en" : "ja"
+  const lang = toLocaleFromLang(params.lang)
   const pageUrl = `${baseUrl}/r/posts/${encodeURIComponent(data.post)}`
   const userUrl = data.work.user?.login
     ? `${baseUrl}/users/${encodeURIComponent(data.work.user.login)}`
@@ -282,7 +284,7 @@ export default function Work() {
       {
         "@type": "ListItem",
         position: 2,
-        name: lang === "en" ? "R18" : "R18",
+        name: usesEnglishContent(lang) ? "R18" : "R18",
         item: `${baseUrl}/r`,
       },
       {

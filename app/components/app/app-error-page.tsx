@@ -2,7 +2,7 @@ import { useLingui } from "@lingui/react/macro"
 import { useLocation } from "@remix-run/react"
 import { useEffect, useState } from "react"
 import { AppStatusPageShell } from "~/components/app/app-status-page-shell"
-import { getPathLocale } from "~/utils/locale-path"
+import { getPathLocale, toLocalePathPrefix } from "~/utils/locale-path"
 import { ERROR_LINES, getDailyLineIndex } from "~/utils/pictor-chan-lines"
 
 /** 同じページは 1 分に 3 回まで読み込み直す（temporarily-unavailable-page と同じ決まり）。回数を超えたら null */
@@ -36,7 +36,7 @@ type Props = Readonly<{
 export function AppErrorPage(props: Props): React.ReactNode {
   const { t: tl, i18n } = useLingui()
   const { pathname } = useLocation()
-  const prefix = getPathLocale(pathname) === "en" ? "/en" : ""
+  const prefix = toLocalePathPrefix(getPathLocale(pathname))
 
   const [line] = useState(
     () => ERROR_LINES[getDailyLineIndex(ERROR_LINES.length, new Date())],

@@ -26,6 +26,13 @@ import {
   SITE_MAINTENANCE_KV_KEY,
 } from "../app/lib/maintenance-mode"
 import { createTemporarilyUnavailablePage } from "../app/lib/temporarily-unavailable-page"
+import {
+  DEFAULT_LOCALE,
+  INTERNATIONAL_LOCALE,
+  isIndexedLocale,
+  LOCALE_PREFIX_PATTERN,
+  UNINDEXED_LOCALE_ROBOTS,
+} from "../app/lib/i18n/locales"
 import { checkLocaleRedirect } from "../app/utils/check-locale-redirect"
 import { getLegacyRedirectPath } from "../app/utils/legacy-redirect"
 import {
@@ -73,7 +80,7 @@ const withLinguiCatalogPreload = async (
 ): Promise<Response> => {
   const locale = getPathLocale(pathname)
   if (
-    locale === "ja" ||
+    locale === DEFAULT_LOCALE ||
     !(response.headers.get("Content-Type") ?? "").includes("text/html")
   ) {
     return response
@@ -92,10 +99,22 @@ const withLinguiCatalogPreload = async (
     .transform(response)
 }
 
+/**
+ * まだ検索に載せていない言語（app/lib/i18n/locales.ts の isIndexed: false）のページは noindex にする。
+ * meta の robots を出さないページもあるので、ヘッダーでも付ける
+ */
+const withUnindexedLocaleRobots = (
+  response: Response,
+  pathname: string,
+): Response => {
+  if (isIndexedLocale(getPathLocale(pathname))) return response
+  const marked = new Response(response.body, response)
+  marked.headers.set("X-Robots-Tag", UNINDEXED_LOCALE_ROBOTS)
+  return marked
+}
+
 // デプロイごとにキャッシュのキーを変える
-const edgePageCache = createEdgePageCache(
-  String(buildVersion.version),
-)
+const edgePageCache = createEdgePageCache(String(buildVersion.version))
 
 /**
  * メンテナンス状態のキャッシュの場所（app/root.tsx の loader も同じものを読む）
@@ -260,15 +279,15 @@ const isLocaleRedirectTarget = (request: Request, url: URL): boolean => {
 }
 
 /**
- * 言語の転送先が「同じページの英語版」か（/home → /en/home）。パスの整理（/ja/home → /home など）は転送のままにする
+ * 言語の転送先が「同じページの英語版」か（/home → /en/home）。ほかの言語（/ko など）は転送する。パスの整理（/ja/home → /home など）は転送のままにする
  */
 const isInPlaceLocaleSwitch = (from: URL, to: URL): boolean =>
   from.origin === to.origin &&
   from.search === to.search &&
   normalizeLocalePath(from.pathname) === from.pathname &&
-  getPathLocale(from.pathname) === "ja" &&
-  getPathLocale(to.pathname) === "en" &&
-  buildLocalePath("en", from.pathname) === to.pathname
+  getPathLocale(from.pathname) === DEFAULT_LOCALE &&
+  getPathLocale(to.pathname) === INTERNATIONAL_LOCALE &&
+  buildLocalePath(INTERNATIONAL_LOCALE, from.pathname) === to.pathname
 
 /**
  * リクエストだけを差し替えた ctx（関数は元の ctx に結びつけておく）
@@ -587,7 +606,9 @@ const getMaintenanceStatus = async (
 }
 
 /** 生成画面（/generation 以下、ページのデータの .data も） */
-const GENERATION_PAGE_PATH = /^\/(?:(?:ja|en)\/)?generation(?:[/.]|$)/
+const GENERATION_PAGE_PATH = new RegExp(
+  `^/(?:${LOCALE_PREFIX_PATTERN}/)?generation(?:[/.]|$)`,
+)
 
 /** メンテナンス中にページではなく JSON を返すもの（API・ページのデータ・送信） */
 const isMaintenanceJsonRequest = (request: Request, url: URL): boolean => {
@@ -709,7 +730,10 @@ export const onRequest: PagesFunction = async (ctx) => {
       return await imageResize.fetch(ctx.request)
     } catch {
       // 大きい画像の変換でメモリが足りなかったときは、元の画像を見せる
-      const key = new URL(ctx.request.url).pathname.split("/").slice(3).join("/")
+      const key = new URL(ctx.request.url).pathname
+        .split("/")
+        .slice(3)
+        .join("/")
       return new Response(null, {
         status: 302,
         headers: {
@@ -731,7 +755,8 @@ export const onRequest: PagesFunction = async (ctx) => {
       // 配信のキャッシュに置いて、別の拠点でも描画し直さない
       "Cache-Control": "public, max-age=172800",
     }
-    if (cached !== null) return new Response(cached, { headers: contextHeaders })
+    if (cached !== null)
+      return new Response(cached, { headers: contextHeaders })
     // HTML を別の拠点で描画したときは、この拠点にデータがないので描画し直す
     const pagePath = earlyUrl.searchParams.get("p")
     if (!pagePath?.startsWith("/") || pagePath.startsWith("//")) {
@@ -1178,7 +1203,7 @@ export const onRequest: PagesFunction = async (ctx) => {
       await rendered.body?.cancel()
       return createTemporarilyUnavailablePage(requestUrl.pathname)
     }
-    return inlineCriticalCss(
+    const page = await inlineCriticalCss(
       // ローダーのデータは HTML に入れたままにする（/__ctx に外さない）。
       // 外していたときは /__ctx が保存したデータを見つけられずにページを描き直すことが多く、
       // 描き直したデータ（ランダムなタグの並び・数）が HTML と食い違って hydration をやり直していた（React #418/#425）。
@@ -1190,6 +1215,7 @@ export const onRequest: PagesFunction = async (ctx) => {
       (await loadCriticalCssSource()) as CriticalCssSource,
       { deferStylesheets: shouldWaitForInteraction(requestUrl.pathname) },
     )
+    return withUnindexedLocaleRobots(page, requestUrl.pathname)
   }
   // 画像生成のメンテナンス中は、生成画面をキャッシュから返さない（帯の出ていない画面を返さないため）。
   // メンテナンス中に描画した画面は loader が no-store にするので保存されない

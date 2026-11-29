@@ -28,6 +28,7 @@ import {
 import { AuthContext } from "~/contexts/auth-context"
 import { useLocale } from "~/hooks/use-locale"
 import { buildLocalePath } from "~/utils/locale-path"
+import { toLocaleFromLang, LOCALES } from "~/lib/i18n/locales"
 
 type Props = {
   /** row: 左のメニューの中に、文字つきの行として出す（スマホ） */
@@ -95,7 +96,7 @@ export const HomeHeaderNotLoggedInMenu = (props: Props) => {
     document.cookie = `locale=${locale}; path=/; max-age=31536000; SameSite=Lax`
 
     const newUrl = `${buildLocalePath(
-      locale === "en" ? "en" : "ja",
+      toLocaleFromLang(locale),
       location.pathname,
     )}${location.search}${location.hash}`
 
@@ -147,12 +148,12 @@ export const HomeHeaderNotLoggedInMenu = (props: Props) => {
                     setLocale(newLocale)
                   }}
                 >
-                  <DropdownMenuRadioItem value="ja">
-                    {t`日本語`}
-                  </DropdownMenuRadioItem>
-                  <DropdownMenuRadioItem value="en">
-                    {t`English`}
-                  </DropdownMenuRadioItem>
+                  {/* 言語の名前はどの言語の画面でもその言語で書く */}
+                  {LOCALES.map((item) => (
+                    <DropdownMenuRadioItem key={item.code} value={item.code}>
+                      {item.nativeName}
+                    </DropdownMenuRadioItem>
+                  ))}
                 </DropdownMenuRadioGroup>
               </DropdownMenuSubContent>
             </DropdownMenuPortal>

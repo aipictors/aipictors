@@ -6,6 +6,7 @@ import { Button } from "~/components/ui/button"
 import { AuthContext } from "~/contexts/auth-context"
 import { Link } from "~/lib/app/locale-router"
 import { getPathLocale } from "~/utils/locale-path"
+import { DEFAULT_LOCALE } from "~/lib/i18n/locales"
 
 /**
  * はじめて来た人に、何のサイトかと最初にできることを伝える（ログインしていない人だけ）
@@ -18,7 +19,7 @@ export function HomeGuestHero() {
   const authContext = useContext(AuthContext)
   const { t } = useLingui()
 
-  if (getPathLocale(pathname) === "en" || authContext.isLoggedIn) {
+  if (getPathLocale(pathname) !== DEFAULT_LOCALE || authContext.isLoggedIn) {
     return null
   }
 

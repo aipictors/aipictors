@@ -25,8 +25,9 @@ import { GUIDE_SUMMARIES } from "~/lib/guides/guide-summaries"
 import type { SeoHubData } from "~/lib/seo-hubs/seo-hub-data.server"
 import { buildHubIntro, buildHubTitle } from "~/lib/seo-hubs/seo-hub-text"
 import { cn } from "~/lib/utils"
-import { getPathLocale } from "~/utils/locale-path"
+import { getPathLocale, toLocalePathPrefix } from "~/utils/locale-path"
 import { toResizedImageUrl } from "~/utils/resized-image-url"
+import { usesEnglishContent } from "~/lib/i18n/locales"
 
 type Props = { data: SeoHubData }
 
@@ -167,15 +168,17 @@ export function SeoHubView(props: Props) {
   const location = useLocation()
   const locale = getPathLocale(location.pathname)
   const prefix = data.isSensitive ? "/r" : ""
-  const homeUrl = locale === "en" ? `${config.siteURL}/en` : config.siteURL
+  const homeUrl = `${config.siteURL}${toLocalePathPrefix(locale)}`
   const indexPath = `${prefix}/prompts`
   const listPath =
     data.type === "model"
       ? `${prefix}/models/${encodeURIComponent(data.name)}`
       : `${prefix}/tags/${encodeURIComponent(data.name)}`
   const pagePath = `${prefix}/prompts/${data.type === "model" ? "models" : "tags"}/${encodeURIComponent(data.name)}`
-  const title = buildHubTitle(data, locale)
-  const intro = buildHubIntro(data, locale)
+  // 集計の文は日本語と英語だけ。ほかの言語は英語
+  const textLang = usesEnglishContent(locale) ? "en" : "ja"
+  const title = buildHubTitle(data, textLang)
+  const intro = buildHubIntro(data, textLang)
   const kindLabel =
     data.type === "model"
       ? tl`モデル`

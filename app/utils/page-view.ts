@@ -3,6 +3,7 @@ import {
   SESSION_IDLE_MS,
   SESSION_KEY,
 } from "~/utils/event-log"
+import { PREFIXED_LOCALE_PATTERN } from "~/lib/i18n/locales"
 
 /**
  * ページ表示の計測（/api/pv へのアクセスを Cloudflare の集計で数える。中身は保存しない）
@@ -44,7 +45,11 @@ export function classifyReferrer(referrer: string) {
 
 /** パス → ページの種類（/en は外して数える） */
 export function classifyPath(pathname: string) {
-  const path = pathname.replace(/^\/en(?=\/|$)/, "") || "/"
+  const path =
+    pathname.replace(
+      new RegExp(String.raw`^\/${PREFIXED_LOCALE_PATTERN}(?=\/|$)`),
+      "",
+    ) || "/"
   if (path === "/") return "top"
   if (path.startsWith("/r/posts/")) return "r_post"
   if (/^\/posts\/\d+(\/|$)/.test(path)) return "post"

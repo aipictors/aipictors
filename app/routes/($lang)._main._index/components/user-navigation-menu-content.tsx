@@ -50,6 +50,7 @@ import { fetchCoinSummaryShared } from "~/utils/fetch-coin-summary-shared"
 import { buildLocalePath } from "~/utils/locale-path"
 import { toIconImageUrl } from "~/utils/with-icon-url-fallback"
 import { userNavigationStyles } from "./user-navigation-styles"
+import { toLocaleFromLang, LOCALES } from "~/lib/i18n/locales"
 
 type Props = {
   onLogout(): void
@@ -182,7 +183,7 @@ function UserNavigationMenuContent(props: Props) {
     }
 
     const newUrl = `${buildLocalePath(
-      locale === "en" ? "en" : "ja",
+      toLocaleFromLang(locale),
       location.pathname,
     )}${location.search}${location.hash}`
 
@@ -460,12 +461,12 @@ function UserNavigationMenuContent(props: Props) {
                   setLocale(newLocale)
                 }}
               >
-                <DropdownMenuRadioItem value="ja">
-                  {t`日本語`}
-                </DropdownMenuRadioItem>
-                <DropdownMenuRadioItem value="en">
-                  {t`English`}
-                </DropdownMenuRadioItem>
+                {/* 言語の名前はどの言語の画面でもその言語で書く */}
+                {LOCALES.map((item) => (
+                  <DropdownMenuRadioItem key={item.code} value={item.code}>
+                    {item.nativeName}
+                  </DropdownMenuRadioItem>
+                ))}
               </DropdownMenuRadioGroup>
             </DropdownMenuSubContent>
           </DropdownMenuPortal>

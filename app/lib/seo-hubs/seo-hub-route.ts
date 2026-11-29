@@ -1,12 +1,10 @@
 import type { HeadersFunction } from "@remix-run/cloudflare"
 import { config, META } from "~/config"
 import type { SeoHubData } from "~/lib/seo-hubs/seo-hub-data.server"
-import {
-  buildHubDescription,
-  buildHubTitle,
-} from "~/lib/seo-hubs/seo-hub-text"
+import { buildHubDescription, buildHubTitle } from "~/lib/seo-hubs/seo-hub-text"
 import { createMeta } from "~/utils/create-meta"
 import { createSensitiveMeta } from "~/utils/create-sensitive-meta"
+import { toLocaleFromLang } from "~/lib/i18n/locales"
 
 /**
  * 呪文まとめのルートで共通の headers・meta
@@ -22,9 +20,12 @@ export const seoHubHeaders: HeadersFunction = () => ({
 })
 
 export function seoHubMeta(data: SeoHubData | undefined, lang?: string) {
-  const locale = lang === "en" ? "en" : "ja"
+  const locale = toLocaleFromLang(lang)
   if (!data) {
-    return [{ title: "404 - Aipictors" }, { name: "robots", content: "noindex" }]
+    return [
+      { title: "404 - Aipictors" },
+      { name: "robots", content: "noindex" },
+    ]
   }
   const values = {
     title: buildHubTitle(data, "ja"),

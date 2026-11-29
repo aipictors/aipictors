@@ -17257,8 +17257,6 @@ msgstr "{planName}プランになりました。今日のコインも差額分�
 msgid "報告理由を選択してください"
 msgstr "報告理由を選択してください"
 
-#: app/routes/($lang)._main._index/components/home-header-not-logged-in-menu.tsx
-#: app/routes/($lang)._main._index/components/user-navigation-menu-content.tsx
 #: app/routes/($lang)._main.specified-commercial-transaction-act/route.tsx
 msgid "English"
 msgstr "English"
@@ -30022,8 +30020,8 @@ msgstr "{imagesPerRequest, plural, other {1回の生成で{imagesPerRequest}枚}
 
 #: app/routes/($lang)._main._index/components/home-header-not-logged-in-menu.tsx
 #: app/routes/($lang)._main._index/components/user-navigation-menu-content.tsx
-msgid "日本語"
-msgstr "日本語"
+#~ msgid "日本語"
+#~ msgstr "日本語"
 
 #: app/routes/($lang)._main.stickers.$sticker/components/sticker-article.tsx
 msgid "追加すると、作品のコメント欄のスタンプボタンから使えるようになります。"

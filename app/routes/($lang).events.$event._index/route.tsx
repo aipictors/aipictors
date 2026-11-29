@@ -50,7 +50,12 @@ import { AuthContext } from "~/contexts/auth-context"
 import { usePersistentState } from "~/hooks/use-persistent-state"
 import { createContentText, useContentText } from "~/hooks/use-content-text"
 import { Link } from "~/lib/app/locale-router"
-import { DEFAULT_LOCALE, toLocaleFromPathPrefix } from "~/lib/i18n/locales"
+import {
+  DEFAULT_LOCALE,
+  toLocaleFromPathPrefix,
+  toLocaleFromLang,
+  usesEnglishContent,
+} from "~/lib/i18n/locales"
 import type { IntrospectionEnum } from "~/lib/introspection-enum"
 import { isR18Work } from "~/lib/is-r18-work"
 import { loaderClient } from "~/lib/loader-client"
@@ -713,7 +718,7 @@ const createEventJsonLd = (props: {
         {
           "@type": "ListItem",
           position: 2,
-          name: props.lang === "en" ? "Events" : "イベント・企画",
+          name: usesEnglishContent(props.lang) ? "Events" : "イベント・企画",
           item: `${config.siteURL}${prefix}/events`,
         },
         {
@@ -871,7 +876,7 @@ export default function EventDetailPage() {
           .slice(0, 3)
       : []
 
-  const pageUrl = `${config.siteURL}${params.lang === "en" ? "/en" : ""}/events/${event.slug}`
+  const pageUrl = `${config.siteURL}${toLocalePathPrefix(toLocaleFromLang(params.lang))}/events/${event.slug}`
 
   const eventTitle = event.title
   const joinedTagText = event.mainTag ? ` #${event.mainTag}` : ""

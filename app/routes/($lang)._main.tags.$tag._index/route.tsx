@@ -26,6 +26,7 @@ import { createContentText } from "~/hooks/use-content-text"
 import { createMeta } from "~/utils/create-meta"
 import { isMinorRelatedTag } from "~/utils/sensitive-tag-filter"
 import { toListWorks } from "~/utils/to-list-works"
+import { toLocaleFromLang, usesEnglishContent } from "~/lib/i18n/locales"
 
 export async function loader(props: LoaderFunctionArgs) {
   if (props.params.tag === undefined) {
@@ -96,7 +97,9 @@ export async function loader(props: LoaderFunctionArgs) {
         })
         .then((result) => result.data.tagEnName ?? null)
         .catch(() => null)
-  const enTagName = props.params.lang === "en" ? storedEnTagName : null
+  const enTagName = usesEnglishContent(props.params.lang)
+    ? storedEnTagName
+    : null
 
   return {
     tag: tagName,
@@ -132,7 +135,7 @@ export const meta: MetaFunction<typeof loader> = (props) => {
     props.data
   const enTag = enTagName ? `${enTagName} (${tag})` : tag
   const coverWork = props.data.works[0]
-  const lang = props.params.lang === "en" ? "en" : "ja"
+  const lang = toLocaleFromLang(props.params.lang)
   const pageSuffixJa = query.page > 0 ? `（${query.page + 1}ページ目）` : ""
   const pageSuffixEn = query.page > 0 ? ` (page ${query.page + 1})` : ""
   // 検索結果に出る説明文には、未成年を連想させるタグ名（JC など）を並べない
@@ -159,7 +162,7 @@ export const meta: MetaFunction<typeof loader> = (props) => {
         worksCount > 0 &&
         !isR18Fallback &&
         isTagPageDefaultView(query) &&
-        (lang !== "en" || props.data.hasEnglishVersion),
+        (!usesEnglishContent(lang) || props.data.hasEnglishVersion),
     },
     {
       title: `${tag}のAIイラスト・画像 ${worksCount.toLocaleString()}件${pageSuffixJa}`,

@@ -15,6 +15,13 @@ export const LOCALES = [
     intlLocale: "ja-JP",
     /** 画面の文言・投稿者の文に訳がないときに使う言語（順に探す） */
     fallbacks: [],
+    /**
+     * 検索に載せるか。false の言語は noindex にして、hreflang・サイトマップに出さない
+     * （訳を確かめてから true にする。docs/i18n.md の段階 4）
+     */
+    isIndexed: true,
+    /** 言語の切り替えのメニューに出す名前（その言語での名前） */
+    nativeName: "日本語",
   },
   {
     code: "en",
@@ -23,6 +30,28 @@ export const LOCALES = [
     ogLocale: "en_US",
     intlLocale: "en-US",
     fallbacks: [],
+    isIndexed: true,
+    nativeName: "English",
+  },
+  {
+    code: "zh-Hant",
+    pathPrefix: "zh-hant",
+    hreflang: "zh-Hant",
+    ogLocale: "zh_TW",
+    intlLocale: "zh-TW",
+    fallbacks: ["en"],
+    isIndexed: false,
+    nativeName: "繁體中文",
+  },
+  {
+    code: "ko",
+    pathPrefix: "ko",
+    hreflang: "ko",
+    ogLocale: "ko_KR",
+    intlLocale: "ko-KR",
+    fallbacks: ["en"],
+    isIndexed: false,
+    nativeName: "한국어",
   },
 ] as const satisfies readonly LocaleDefinition[]
 
@@ -33,6 +62,8 @@ type LocaleDefinition = {
   ogLocale: string
   intlLocale: string
   fallbacks: readonly string[]
+  isIndexed: boolean
+  nativeName: string
 }
 
 export type SupportedLocale = (typeof LOCALES)[number]["code"]
@@ -69,3 +100,39 @@ export const toLocaleFromPathPrefix = (
   if (segment === DEFAULT_LOCALE) return DEFAULT_LOCALE
   return LOCALES.find((item) => item.pathPrefix === segment)?.code ?? null
 }
+
+/** URL の言語（params.lang）か言語コードを対応している言語に。対応していない値・接頭辞のない URL は日本語 */
+export const toLocaleFromLang = (
+  lang: string | null | undefined,
+): SupportedLocale =>
+  isSupportedLocale(lang)
+    ? lang
+    : (toLocaleFromPathPrefix(lang ?? undefined) ?? DEFAULT_LOCALE)
+
+/**
+ * 日本語と英語の 2 つで持つ値（meta の文・投稿者の文・API の日英の値）で、英語の方を出す言語か。
+ * 日本語以外の言語はすべて英語を出す（docs/i18n.md）
+ */
+export const usesEnglishContent = (lang: string | null | undefined) =>
+  toLocaleFromLang(lang) !== DEFAULT_LOCALE
+
+/** 検索に載せる言語か（false の言語は noindex にして、hreflang・サイトマップに出さない） */
+export const isIndexedLocale = (locale: SupportedLocale) =>
+  getLocaleConfig(locale).isIndexed
+
+/** 検索に載せていない言語の robots */
+export const UNINDEXED_LOCALE_ROBOTS = "noindex, follow"
+
+/**
+ * パスの先頭の言語の接頭辞にあたる正規表現の部分（"(?:ja|en|zh-hant|ko)"）。
+ * 正規表現で URL を見分けるときに、言語を直接書かずにここから作る
+ */
+export const LOCALE_PREFIX_PATTERN = `(?:${[
+  DEFAULT_LOCALE,
+  ...LOCALES.flatMap((item) => (item.pathPrefix ? [item.pathPrefix] : [])),
+].join("|")})`
+
+/** 接頭辞のある言語（日本語以外）の部分だけ（"(?:en|zh-hant|ko)"） */
+export const PREFIXED_LOCALE_PATTERN = `(?:${LOCALES.flatMap((item) =>
+  item.pathPrefix ? [item.pathPrefix] : [],
+).join("|")})`

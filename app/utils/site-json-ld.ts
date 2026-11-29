@@ -1,12 +1,21 @@
 import { config } from "~/config"
+import {
+  DEFAULT_LOCALE,
+  type SupportedLocale,
+  usesEnglishContent,
+} from "~/lib/i18n/locales"
+import { toLocalePathPrefix } from "~/utils/locale-path"
 
 /**
  * トップページ用のサイト全体の構造化データ（WebSite / Organization）。
  * 検索エンジンのサイト名表示・サイト内検索ボックス・ナレッジパネルの手がかりになる。
  */
-export function createSiteJsonLd(lang: "ja" | "en") {
+export function createSiteJsonLd(lang: SupportedLocale) {
   const siteUrl = config.siteURL
-  const homeUrl = lang === "en" ? `${siteUrl}/en` : `${siteUrl}/`
+  const homeUrl =
+    lang === DEFAULT_LOCALE
+      ? `${siteUrl}/`
+      : `${siteUrl}${toLocalePathPrefix(lang)}`
 
   return {
     "@context": "https://schema.org",
@@ -17,10 +26,9 @@ export function createSiteJsonLd(lang: "ja" | "en") {
         url: homeUrl,
         name: "Aipictors",
         alternateName: ["AIピクターズ", "Aipictors（AIピクターズ）"],
-        description:
-          lang === "en"
-            ? "Aipictors is a Japanese community site to post, browse and generate AI illustrations, AI photos and prompts."
-            : "Aipictors（AIピクターズ）は、AIイラスト・AIフォト・プロンプトを投稿・閲覧・生成できる日本のAI画像投稿サイトです。",
+        description: usesEnglishContent(lang)
+          ? "Aipictors is a Japanese community site to post, browse and generate AI illustrations, AI photos and prompts."
+          : "Aipictors（AIピクターズ）は、AIイラスト・AIフォト・プロンプトを投稿・閲覧・生成できる日本のAI画像投稿サイトです。",
         inLanguage: ["ja", "en"],
         publisher: { "@id": `${siteUrl}/#organization` },
         potentialAction: {

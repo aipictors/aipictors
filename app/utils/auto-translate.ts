@@ -1,3 +1,4 @@
+import { DEFAULT_LOCALE, INTERNATIONAL_LOCALE } from "~/lib/i18n/locales"
 import type { SupportedLocale } from "~/utils/locale-path"
 
 const JAPANESE = /[぀-ヿ㐀-䶿一-鿿]/
@@ -16,7 +17,7 @@ export const shouldAutoTranslate = (
 ): boolean => {
   if (!text) return false
   const isJapanese = JAPANESE.test(text)
-  if (locale === "en") return isJapanese
+  if (locale !== DEFAULT_LOCALE) return isJapanese
   return !isJapanese && /\p{L}{3}/u.test(text)
 }
 
@@ -71,8 +72,11 @@ const flush = () => {
  */
 export const translateAutomatically = (
   text: string,
-  target: SupportedLocale,
+  locale: SupportedLocale,
 ): Promise<string> => {
+  // /api/translate は日本語と英語だけ。日本語以外の言語のページは英語に訳す（投稿者の文と同じ）
+  const target =
+    locale === DEFAULT_LOCALE ? DEFAULT_LOCALE : INTERNATIONAL_LOCALE
   const trimmed = text.trim()
   const key = `${target}:${trimmed}`
   const cached = cache.get(key)

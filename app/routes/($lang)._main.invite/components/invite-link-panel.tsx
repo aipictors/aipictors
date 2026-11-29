@@ -49,11 +49,7 @@ export function InviteLinkPanel(props: Props) {
     return <Skeleton className="h-36 w-full max-w-xl rounded-2xl" />
   }
 
-  const url = buildReferralUrl(
-    config.siteURL,
-    props.code,
-    locale === "en" ? "en" : "ja",
-  )
+  const url = buildReferralUrl(config.siteURL, props.code, locale)
   const shareText = t`AIイラストの投稿・生成サイト「Aipictors」に招待します。このリンクから登録すると、フリーコイン${props.signupCoins.toLocaleString()}枚がもらえます。`
 
   const onCopy = async () => {

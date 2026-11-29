@@ -114,3 +114,51 @@ describe("toLocaleFromAcceptLanguage", () => {
     expect(toLocaleFromAcceptLanguage("*")).toBe("ja")
   })
 })
+
+describe("韓国語・繁体字の中国語", () => {
+  test("ko は韓国語、台湾・香港・マカオと Hant は繁体字。簡体字は今までどおり英語", () => {
+    expect(toLocaleFromAcceptLanguage("ko-KR,ko;q=0.9,en;q=0.8")).toBe("ko")
+    expect(toLocaleFromAcceptLanguage("ko")).toBe("ko")
+    expect(toLocaleFromAcceptLanguage("zh-TW,zh;q=0.9")).toBe("zh-Hant")
+    expect(toLocaleFromAcceptLanguage("zh-HK")).toBe("zh-Hant")
+    expect(toLocaleFromAcceptLanguage("zh-MO")).toBe("zh-Hant")
+    expect(toLocaleFromAcceptLanguage("zh-Hant-TW")).toBe("zh-Hant")
+    expect(toLocaleFromAcceptLanguage("zh-Hans-HK")).toBe("en")
+    expect(toLocaleFromAcceptLanguage("zh,zh-CN;q=0.9")).toBe("en")
+    expect(toLocaleFromAcceptLanguage("zh-CN,ja;q=0.5")).toBe("ja")
+  })
+
+  test("ブラウザの言語・cookie で /ko・/zh-hant へ転送する", () => {
+    const ko = checkLocaleRedirect(
+      createMockRequest("http://example.com/rankings", {
+        "Accept-Language": "ko-KR,ko;q=0.9",
+      }),
+    )
+    expect(ko?.status).toBe(302)
+    expect(ko?.headers.Location).toBe("/ko/rankings")
+
+    const zh = checkLocaleRedirect(
+      createMockRequest("http://example.com/en/posts/1?page=2", {
+        Cookie: "locale=zh-Hant",
+      }),
+    )
+    expect(zh?.headers.Location).toBe("/zh-hant/posts/1?page=2")
+
+    expect(
+      checkLocaleRedirect(
+        createMockRequest("http://example.com/ko/rankings", {
+          "Accept-Language": "ko",
+        }),
+      ),
+    ).toBeNull()
+  })
+
+  test("cookie で日本語を選んだ人は /ko から日本語へ戻す", () => {
+    const result = checkLocaleRedirect(
+      createMockRequest("http://example.com/ko/r/posts/1", {
+        Cookie: "locale=ja",
+      }),
+    )
+    expect(result?.headers.Location).toBe("/r/posts/1")
+  })
+})

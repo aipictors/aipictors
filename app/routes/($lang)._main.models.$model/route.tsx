@@ -35,6 +35,8 @@ import {
   aiModelQuery,
   ModelItemFragment,
 } from "~/routes/($lang)._main.models.$model/components/ai-model-article"
+import { toLocaleFromLang, usesEnglishContent } from "~/lib/i18n/locales"
+import { toLocalePathPrefix } from "~/utils/locale-path"
 
 export async function loader(props: LoaderFunctionArgs) {
   if (props.params.model === undefined) {
@@ -146,7 +148,9 @@ export const meta: MetaFunction<typeof loader> = (props) => {
     page: page,
     pageCount: pageCount,
     workTitles: model.works.map((work) =>
-      props.params.lang === "en" && work.enTitle ? work.enTitle : work.title,
+      usesEnglishContent(props.params.lang) && work.enTitle
+        ? work.enTitle
+        : work.title,
     ),
     modelType: generation?.type ?? null,
     lang: props.params.lang,
@@ -180,7 +184,7 @@ export const meta: MetaFunction<typeof loader> = (props) => {
   const search = props.data.search
   const isFiltered =
     search.hasPrompt || search.isMoreRatings || search.sort !== "new"
-  const basePath = `${config.siteURL}${props.params.lang === "en" ? "/en" : ""}/models/${encodeURIComponent(model.name)}`
+  const basePath = `${config.siteURL}${toLocalePathPrefix(toLocaleFromLang(props.params.lang))}/models/${encodeURIComponent(model.name)}`
   const toPageUrl = (value: number) =>
     value > 0 ? `${basePath}?page=${value}` : basePath
   const pageLinks = isFiltered
@@ -219,7 +223,7 @@ const toGeneratorModelMeta = (
   lang: string | undefined,
 ) => {
   const name = data.generation.displayName
-  const isEn = lang === "en"
+  const isEn = usesEnglishContent(lang)
   const summary =
     (isEn ? data.detail?.en.summary : data.detail?.ja.summary) ??
     (isEn ? "" : data.generation.explanation)

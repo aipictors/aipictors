@@ -3,6 +3,7 @@ import {
   getLocaleConfig,
   INTERNATIONAL_LOCALE,
   LOCALES,
+  PREFIXED_LOCALE_PATTERN,
   type SupportedLocale,
   toLocaleFromPathPrefix,
 } from "~/lib/i18n/locales"
@@ -40,7 +41,7 @@ export const toLocaleFromAcceptLanguage = (
         .map((param) => param.trim().match(/^q=([\d.]+)$/)?.[1])
         .find((value) => value !== undefined)
       return {
-        language: tag.trim().split("-")[0],
+        language: tag.trim(),
         q: q === undefined ? 1 : Number(q),
         index,
       }
@@ -52,10 +53,29 @@ export const toLocaleFromAcceptLanguage = (
 
   if (languages.length === 0) return DEFAULT_LOCALE
   for (const item of languages) {
-    const locale = LOCALES.find((config) => config.code === item.language)
-    if (locale) return locale.code
+    const locale = toLocaleFromLanguageTag(item.language)
+    if (locale) return locale
   }
   return INTERNATIONAL_LOCALE
+}
+
+/** 繁体字の中国語の地域（台湾・香港・マカオ）。簡体字（zh・zh-CN など）は対応していない */
+const TRADITIONAL_CHINESE_REGIONS = new Set(["tw", "hk", "mo"])
+
+/**
+ * ブラウザの言語タグ 1 つ（小文字の "ko-kr"・"zh-tw" など）を対応している言語に。対応していなければ null
+ */
+const toLocaleFromLanguageTag = (tag: string): SupportedLocale | null => {
+  const [language, ...subtags] = tag.split("-")
+  if (language === "zh") {
+    const isTraditional =
+      subtags.includes("hant") ||
+      subtags.some((subtag) => TRADITIONAL_CHINESE_REGIONS.has(subtag))
+    return isTraditional && !subtags.includes("hans")
+      ? (LOCALES.find((config) => config.code === "zh-Hant")?.code ?? null)
+      : null
+  }
+  return LOCALES.find((config) => config.code === language)?.code ?? null
 }
 
 export const parseLocalePath = (pathname: string): LocalePathState => {
@@ -134,14 +154,19 @@ export const toLocalePathPrefix = (locale: SupportedLocale) => {
 const toCanonicalSearch = (search: string, pathname = "") => {
   // 作品ページには一覧のページ番号がないので、?page= も外す
   if (
-    /^\/(?:en\/)?(?:r\/)?posts\/(?:\d+|[0-9a-f]{8}-[0-9a-f-]{27})\/?$/i.test(
-      pathname,
-    )
+    new RegExp(
+      String.raw`^\/(?:${PREFIXED_LOCALE_PATTERN}\/)?(?:r\/)?posts\/(?:\d+|[0-9a-f]{8}-[0-9a-f-]{27})\/?$`,
+      "i",
+    ).test(pathname)
   ) {
     return ""
   }
   // ジャンルの入口は ?page= でもサーバーの HTML が同じ（ページ送りは画面で読む）ので 1 つにまとめる
-  if (/^\/(?:en\/)?posts\/(?:2d|2\.5d|3d)\/?$/.test(pathname)) {
+  if (
+    new RegExp(
+      String.raw`^\/(?:${PREFIXED_LOCALE_PATTERN}\/)?posts\/(?:2d|2\.5d|3d)\/?$`,
+    ).test(pathname)
+  ) {
     return ""
   }
   const params = new URLSearchParams(search)
@@ -150,7 +175,9 @@ const toCanonicalSearch = (search: string, pathname = "") => {
   // イベント一覧は開催予定・終了で別の一覧なので残す（終了したイベントも検索に残す）
   const eventStatus = params.get("status")
   if (
-    /^\/(?:en\/)?events\/?$/.test(pathname) &&
+    new RegExp(String.raw`^\/(?:${PREFIXED_LOCALE_PATTERN}\/)?events\/?$`).test(
+      pathname,
+    ) &&
     (eventStatus === "UPCOMING" || eventStatus === "ENDED")
   ) {
     return `?status=${eventStatus}${pageQuery ? `&${pageQuery}` : ""}`
@@ -227,7 +254,8 @@ export const buildAlternateLocaleUrls = (
 export const buildLocaleAlternates = (
   toUrl: (locale: SupportedLocale) => string,
 ): { hreflang: string; href: string }[] => [
-  ...LOCALES.map((locale) => ({
+  // 検索に載せていない言語（isIndexed: false）は案内しない
+  ...LOCALES.filter((locale) => locale.isIndexed).map((locale) => ({
     hreflang: locale.hreflang,
     href: toUrl(locale.code),
   })),
