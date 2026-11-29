@@ -9,7 +9,12 @@ const MACRO_IMPORT = /from\s+["']@lingui\/(?:react|core)\/macro["']/
 plugin({
   name: "lingui-macro",
   async setup(build) {
-    const { transform } = await import("@lingui/native-tools")
+    const { transform, mapMacroOptions } = await import("@lingui/native-tools")
+    const { getConfig } = await import("@lingui/conf")
+    // ビルド（@lingui/vite-plugin）と同じく lingui.config.ts の設定を使う
+    const macro = mapMacroOptions(getConfig({ skipValidation: true }), {
+      descriptorFields: "message",
+    })
     build.onLoad({ filter: /\/app\/.+\.[jt]sx?$/ }, async (args) => {
       const code = await Bun.file(args.path).text()
       const loader = args.path.endsWith("x") ? "jsx" : ("js" as "jsx" | "js")
@@ -24,7 +29,7 @@ plugin({
         }
       }
       const result = await transform(code, args.path, {
-        macro: { descriptorFields: "message" },
+        macro,
         sourceMaps: "inline",
       })
       return { contents: result.code, loader }

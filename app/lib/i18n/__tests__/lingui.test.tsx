@@ -36,3 +36,8 @@ describe("画面の文言（Lingui）", () => {
     expect(getLinguiI18n("en").locale).toBe("en")
   })
 })
+
+test("言語の設定の外で描いても元の文（日本語）を出す", () => {
+  render(<Greeting name="もみ" />)
+  expect(screen.getByText("もみ のほかの作品")).toBeTruthy()
+})

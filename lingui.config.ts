@@ -21,4 +21,8 @@ export default defineConfig({
   // 行番号を残すと、文と関係のない変更でも PO の差分が出る
   format: formatter({ lineNumbers: false }),
   orderBy: "messageId",
+  // 言語の設定の外で描いたとき（テストなど）も落ちないように、変換後の useLingui を差し替える
+  runtimeConfigModule: {
+    useLingui: ["~/lib/i18n/use-lingui", "useLingui"],
+  },
 })
