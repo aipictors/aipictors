@@ -38,6 +38,7 @@ import {
 } from "~/routes/($lang).generation._index/components/config-view/generation-model-library-provider"
 import { useGenerationContext } from "~/routes/($lang).generation._index/hooks/use-generation-context"
 import { useUserModelSelection } from "~/routes/($lang).generation._index/hooks/use-user-model-selection"
+import { getGenerationModelSeconds } from "~/routes/($lang).generation._index/utils/generation-model-seconds"
 import { toResizedImageUrl } from "~/utils/resized-image-url"
 
 type Props = {
@@ -107,6 +108,16 @@ export function GenerationModelSection(props: Props) {
     officialModel?.name,
     userCheckpoint?.baseModel ?? null,
   )
+  // 1 枚のおおよその生成時間（時間のかかるモデルほどコインが多い目安）
+  const generationSeconds = getGenerationModelSeconds({
+    modelName: userCheckpoint ? null : officialModel?.name,
+    modelType: userCheckpoint
+      ? userCheckpoint.baseModel === "SD1.5"
+        ? "SD1"
+        : "SDXL"
+      : officialModel?.type,
+    userCheckpointBaseModel: userCheckpoint?.baseModel ?? null,
+  })
   const isNoQueue =
     !userCheckpoint && isNoQueueModel(officialModel?.name, officialModel?.type)
   const isLiteOnly = !userCheckpoint && isLiteOnlyModel(officialModel?.name)
@@ -200,6 +211,9 @@ export function GenerationModelSection(props: Props) {
                   <CoinIcon className="size-3" />
                   {coinCost}
                 </Tag>
+              )}
+              {generationSeconds !== null && (
+                <Tag>{t`1枚 約${generationSeconds}秒`}</Tag>
               )}
               {isLiteOnly && (
                 <Tag>

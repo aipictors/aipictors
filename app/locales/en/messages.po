@@ -11286,6 +11286,10 @@ msgstr "Request {title} expired because it was not accepted in time"
 msgid "画像から作る"
 msgstr "From an image"
 
+#: app/routes/($lang).generation._index/components/config-view/generation-model-section.tsx
+msgid "1枚 約{generationSeconds}秒"
+msgstr "~{generationSeconds}s per image"
+
 #: app/routes/($lang).requests.open._index/route.tsx
 msgid "18 歳以上であることを確認してから表示します。あなたは 18 歳以上ですか？"
 msgstr "Shown after confirming you are 18 or older. Are you 18 or older?"
@@ -11983,6 +11987,10 @@ msgstr "— I have read and agree"
 #: app/routes/($lang).generation._index/components/config-view/generation-config-memo-update-contents.tsx
 msgid "Seeds"
 msgstr "Seeds"
+
+#: app/components/model-library/model-library-items.tsx
+msgid "1枚 {coins}コイン・約{seconds}秒"
+msgstr "{coins} coins · about {seconds}s per image"
 
 #: app/components/hide-coin-support-button.tsx
 #: app/routes/($lang)._main.posts.$post._index/components/work-comment-response.tsx

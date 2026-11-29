@@ -28,6 +28,9 @@ import {
 import { Link } from "~/lib/app/locale-router"
 import { formatBytes, formatCount } from "~/lib/user-models/generation"
 import { cn } from "~/lib/utils"
+import { useLingui } from "@lingui/react/macro"
+import { getGenerationModelSeconds } from "~/routes/($lang).generation._index/utils/generation-model-seconds"
+import { getGenerationModelCoinMultiplier } from "~/routes/($lang).generation._index/utils/generation-submit-coin"
 
 export type ModelLibraryItemActions = {
   /**
@@ -72,6 +75,44 @@ export const libraryItemHref = (item: ModelLibraryItem): string | null => {
     return `/models/lora/${encodeURIComponent(item.officialLora.name)}`
   }
   return null
+}
+
+/**
+ * チェックポイントの 1 枚のコインとおおよその生成時間（時間のかかるモデルほどコインが多い目安）。
+ * LoRA・Gemini・FLUX など目安を出さないものは null
+ */
+export const toLibraryItemGenerationCost = (
+  item: ModelLibraryItem,
+): { coins: number; seconds: number } | null => {
+  if (item.kind !== "CHECKPOINT") return null
+  const modelName = item.officialCheckpoint?.name ?? null
+  const userCheckpointBaseModel = item.userModel ? item.baseModel : null
+  const seconds = getGenerationModelSeconds({
+    modelName,
+    modelType: item.officialCheckpoint
+      ? item.officialCheckpoint.type
+      : item.baseModel === "SD1.5"
+        ? "SD1"
+        : "SDXL",
+    userCheckpointBaseModel,
+  })
+  if (seconds === null) return null
+  const coins =
+    10 *
+    getGenerationModelCoinMultiplier({ modelName, userCheckpointBaseModel })
+  return { coins, seconds }
+}
+
+function GenerationCostText(props: { item: ModelLibraryItem }) {
+  const { t } = useLingui()
+  const cost = toLibraryItemGenerationCost(props.item)
+  if (cost === null) return null
+  const { coins, seconds } = cost
+  return (
+    <span className="truncate tabular-nums">
+      {t`1枚 ${coins}コイン・約${seconds}秒`}
+    </span>
+  )
 }
 
 export const canUseLibraryItem = (item: ModelLibraryItem): boolean => {
@@ -325,6 +366,12 @@ export function ModelLibraryGridItem(props: ItemProps) {
                 </span>
               </>
             ) : null}
+            {toLibraryItemGenerationCost(item) !== null && (
+              <>
+                <span aria-hidden>·</span>
+                <GenerationCostText item={item} />
+              </>
+            )}
           </p>
           {item.isOwn &&
             item.userModel &&
@@ -394,6 +441,11 @@ export function ModelLibraryListItem(props: ItemProps) {
             {item.baseLabel && <span>{item.baseLabel}</span>}
             {item.sizeBytes ? <span>{formatBytes(item.sizeBytes)}</span> : null}
           </span>
+          {toLibraryItemGenerationCost(item) !== null && (
+            <span className="mt-0.5 flex text-muted-foreground text-xs">
+              <GenerationCostText item={item} />
+            </span>
+          )}
           {item.kind === "LORA" &&
             props.actions.isUsableWithCurrentModel?.(item) === false && (
               <UnusableMark className="mt-1" />
