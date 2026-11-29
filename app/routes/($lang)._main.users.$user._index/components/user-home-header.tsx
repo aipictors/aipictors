@@ -14,7 +14,8 @@ type Props = {
 
 /**
  * ユーザーページの上部（ヘッダー画像＋プロフィール）
- * ヘッダー画像は本文と同じ幅で、スマホは 5:2・PC は 3:1（設定画面のプレビューと切り抜きも同じ比率。高さの上限で上下が切れないようにする）。
+ * ヘッダー画像は本文と同じ幅で、スマホも PC も 3:1（設定画面の切り抜き 1200×400 と同じ比率。スマホだけ 5:2 にしていた頃は画像の左右と枠が切れていた）。
+ * スマホも左右に少し余白を取って角を丸め、枠の飾りが画面の端で切れないようにする。
  * 画像は 1 枚だけ読み込む（以前は背景とぼかし用に同じ画像を 2 回描いていた）
  */
 export function UserHomeHeader(props: Props) {
@@ -35,12 +36,12 @@ export function UserHomeHeader(props: Props) {
 
   return (
     <div
-      className="group/user-header mx-auto w-full max-w-6xl px-0 md:px-8 md:pt-4"
+      className="group/user-header mx-auto w-full max-w-6xl px-2 pt-2 md:px-8 md:pt-4"
       data-header-frame={user.headerFrame ? "" : undefined}
     >
       {/* ヘッダー枠は角の飾りまで画像いっぱいに描いてあるので、角丸で切り抜く画像の箱の外に重ねる */}
       <div className="relative">
-        <div className="relative aspect-[5/2] w-full overflow-hidden bg-muted md:aspect-[3/1] md:rounded-3xl">
+        <div className="relative aspect-[3/1] w-full overflow-hidden rounded-xl bg-muted md:rounded-3xl">
           {showHeaderImage && headerImageUrl ? (
             <img
               ref={headerRef}

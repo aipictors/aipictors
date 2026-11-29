@@ -372,7 +372,7 @@ export function SettingProfileForm(props: Props) {
     <div className="space-y-5">
       <section className="overflow-hidden rounded-2xl border bg-card shadow-sm">
         {/* ユーザーページのヘッダー（user-home-header）と同じ比率・切り方・枠で見せる */}
-        <div className="relative aspect-[5/2] w-full overflow-hidden bg-muted md:aspect-[3/1]">
+        <div className="relative aspect-[3/1] w-full overflow-hidden bg-muted">
           {headerImageSrc ? (
             <img
               className="absolute inset-0 size-full object-cover"
@@ -767,7 +767,7 @@ export function SettingProfileForm(props: Props) {
         <div className="space-y-4">
           <div className="space-y-1.5">
             <p className="font-medium text-sm">{tl`R18 用のヘッダー画像`}</p>
-            <div className="relative aspect-[5/2] w-full overflow-hidden rounded-xl bg-muted md:aspect-[3/1] md:rounded-3xl">
+            <div className="relative aspect-[3/1] w-full overflow-hidden rounded-xl bg-muted md:rounded-3xl">
               {hasOwnSensitiveHeader ? (
                 <img
                   className="absolute inset-0 size-full object-cover"
