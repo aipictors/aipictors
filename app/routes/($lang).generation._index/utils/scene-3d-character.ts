@@ -154,6 +154,9 @@ const ignoredTags = new Set([
   "surprised",
   "expressionless",
   "chibi",
+  // 絵の種類（キャラではない）
+  "virtual youtuber",
+  "heart",
   // 背景
   "simple background",
   "white background",
@@ -274,8 +277,9 @@ export const toCharacterPrompt = (props: {
   characters: (SceneCharacter | null)[]
   isBreakSupported: boolean
 }): string => {
+  // 1 人分が長いと区切り（75 トークン）を超えて次の人に混ざるので、先頭の 16 個まで
   const groups = props.characters.map((character) =>
-    character === null ? [] : extractCharacterTags(character.tags, 32),
+    character === null ? [] : extractCharacterTags(character.tags, 16),
   )
   if (groups.every((group) => group.length === 0)) return ""
   const countTags = toCharacterCountTags(
@@ -287,9 +291,14 @@ export const toCharacterPrompt = (props: {
   if (props.isBreakSupported) {
     // 1 つ目の区切りに全体（人数）、続けて左の人形から 1 人ずつ
     const head = countTags.length > 0 ? countTags.join(", ") : ""
-    const segments = groups.map((group) =>
-      group.length > 0 ? group.join(", ") : "",
-    )
+    // 区切りごとに 1girl / 1boy を付けると、人ごとの性別が混ざりにくい
+    const segments = groups.map((group, index) => {
+      if (group.length === 0) return ""
+      const gender = props.characters[index]?.gender
+      return [gender ? `1${gender}` : null, ...group]
+        .filter((tag) => tag !== null)
+        .join(", ")
+    })
     return [head, ...segments]
       .map((segment, index) => (index === 0 ? segment : `BREAK ${segment}`))
       .filter((segment) => segment !== "" && segment !== "BREAK ")

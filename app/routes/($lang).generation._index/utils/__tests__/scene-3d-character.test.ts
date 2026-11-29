@@ -57,14 +57,14 @@ describe("toCharacterPrompt", () => {
     expect(
       toCharacterPrompt({ characters: [miku, rin], isBreakSupported: true }),
     ).toBe(
-      "2girls, BREAK hatsune miku, twintails, BREAK kagamine rin, short hair",
+      "2girls, BREAK 1girl, hatsune miku, twintails, BREAK 1girl, kagamine rin, short hair",
     )
   })
 
   test("キャラの無い人形があっても区切りの数は人形の数（人数は付けない）", () => {
     expect(
       toCharacterPrompt({ characters: [null, rin], isBreakSupported: true }),
-    ).toBe("BREAK kagamine rin, short hair")
+    ).toBe("BREAK 1girl, kagamine rin, short hair")
   })
 
   test("1 体なら区切らない", () => {

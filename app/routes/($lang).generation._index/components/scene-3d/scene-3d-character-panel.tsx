@@ -132,11 +132,18 @@ export function Scene3dCharacterPanel(props: Props) {
       const headers = await getViewerRequestHeaders({
         includeJsonContentType: true,
       })
-      const response = await fetch("/api/generation/character-tags", {
-        method: "POST",
-        headers,
-        body: JSON.stringify({ image }),
-      })
+      const request = () =>
+        fetch("/api/generation/character-tags", {
+          method: "POST",
+          headers,
+          body: JSON.stringify({ image }),
+        })
+      // 読み取りのサーバーが起動し直している途中だと 1 回目が失敗することがあるので、1 回だけやり直す
+      let response = await request()
+      if (response.status >= 500) {
+        await new Promise((resolve) => setTimeout(resolve, 2000))
+        response = await request()
+      }
       const json = (await response.json().catch(() => null)) as {
         data: { characters: string[]; tags: string[] } | null
       } | null
