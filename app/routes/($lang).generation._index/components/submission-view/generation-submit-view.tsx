@@ -37,6 +37,8 @@ import {
 } from "~/routes/($lang).generation._index/hooks/use-generation-coin-summary"
 import { useGenerationContext } from "~/routes/($lang).generation._index/hooks/use-generation-context"
 import { useGenerationFaceFix } from "~/routes/($lang).generation._index/hooks/use-generation-face-fix"
+import { useGenerationNoise } from "~/routes/($lang).generation._index/hooks/use-generation-noise"
+import { toGenerationNoiseInput } from "~/routes/($lang).generation._index/utils/generation-noise"
 import { useGenerationNoticeConfirm } from "~/routes/($lang).generation._index/hooks/use-generation-notice-confirm"
 import { useGenerationQuery } from "~/routes/($lang).generation._index/hooks/use-generation-query"
 import { useGenerationScheduler } from "~/routes/($lang).generation._index/hooks/use-generation-scheduler"
@@ -98,6 +100,8 @@ export function GenerationSubmissionView(props: Props) {
   const [scheduler] = useGenerationScheduler()
 
   const [faceFix] = useGenerationFaceFix()
+
+  const [noise] = useGenerationNoise()
 
   const userModelSelection = useUserModelSelection()
 
@@ -240,6 +244,7 @@ export function GenerationSubmissionView(props: Props) {
       t2tImageUrl: i2iFileUrl,
       t2tDenoisingStrengthSize:
         context.config.i2iDenoisingStrengthSize.toString(),
+      noise: noise.preset === null ? null : noise,
     }
     const generationParamsJson = JSON.stringify(generationParams)
     if (beforeGenerationParams === generationParamsJson) {
@@ -746,6 +751,13 @@ export function GenerationSubmissionView(props: Props) {
       config: context.config,
       scheduler,
       faceFix: faceFix && context.config.modelType !== "GEMINI",
+      noiseInput: toGenerationNoiseInput({
+        preset: noise.preset,
+        strength: noise.strength,
+        generationType,
+        modelType: context.config.modelType,
+        modelName,
+      }),
       imagesPerRequest,
       inProgressImageGenerationTasksCount,
       maxTasksCount,

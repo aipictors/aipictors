@@ -1395,6 +1395,14 @@ input CreateImageGenerationTaskInput {
   """ネガティブプロンプト"""
   negativePrompt: String!
 
+  """
+  ノイズ法の種類（color・mono・bright・dark・warm・cool・clouds・coarse）。TEXT_TO_IMAGE の SDXL 系モデルだけ。運営のノイズ画像を下地にする
+  """
+  noisePreset: String
+
+  """ノイズ法の変化の強さ（0.5〜0.95。小さいほどノイズの影響が強い）"""
+  noiseStrength: Float
+
   """プロンプト"""
   prompt: String!
 
@@ -1502,6 +1510,12 @@ input CreateReservedImageGenerationTaskInput {
   isPromptGenerationEnabled: Boolean
   model: String!
   negativePrompt: String!
+
+  """ノイズ法の種類（createImageGenerationTask と同じ）"""
+  noisePreset: String
+
+  """ノイズ法の変化の強さ（0.5〜0.95）"""
+  noiseStrength: Float
   prompt: String!
 
   """無料リトライ元の履歴ID"""

@@ -52,6 +52,8 @@ export const toReservedTaskInput = (props: {
   seed: number
   controlNetImageUrl: string | null
   faceFix?: boolean
+  /** ノイズ法（使わないときは空） */
+  noiseInput?: { noisePreset?: string; noiseStrength?: number }
 }) => {
   const { config } = props
 
@@ -59,6 +61,7 @@ export const toReservedTaskInput = (props: {
     count: 1,
     // 古いサーバーが知らない項目で失敗しないよう、オンのときだけ送る
     ...(props.faceFix ? { isFaceFixEnabled: true } : {}),
+    ...props.noiseInput,
     model: props.modelName,
     vae: config.vae ?? "",
     prompt: config.promptText,
@@ -150,6 +153,8 @@ export const toImageGenerationTaskInput = (props: {
   i2iFileUrl: string
   controlNetImageUrl: string | null
   faceFix?: boolean
+  /** ノイズ法（使わないときは空。TEXT_TO_IMAGE のときだけ） */
+  noiseInput?: { noisePreset?: string; noiseStrength?: number }
   /** 3D の人形ごとのキャラを描く範囲（JSON）。無ければ null */
   regionalPromptsJson?: string | null
 }) => {
@@ -163,6 +168,7 @@ export const toImageGenerationTaskInput = (props: {
     // 1 回で作る枚数（サーバー側で上限に収める）
     count: props.imagesPerRequest,
     ...(props.faceFix ? { isFaceFixEnabled: true } : {}),
+    ...props.noiseInput,
     model: props.modelName,
     vae: config.vae ?? "",
     prompt: props.prompt,

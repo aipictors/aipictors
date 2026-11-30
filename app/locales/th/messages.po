@@ -2846,6 +2846,10 @@ msgstr "ค้นหาผลงาน"
 msgid "夕やけの砂漠"
 msgstr "ทะเลทรายยามเย็น"
 
+#: app/routes/($lang).generation._index/components/config-view/generation-config-noise.tsx
+msgid "選ぶ"
+msgstr "เลือก"
+
 #: app/routes/($lang)._main.search/components/search-filter-bar.tsx
 msgid "絞り込み {activeCount}"
 msgstr "ตัวกรอง {activeCount}"
@@ -4090,6 +4094,10 @@ msgctxt "meta"
 msgid "Aipictorsの使い方をぴくたーちゃんの4コマ漫画で解説。作品の投稿・AI画像生成・いいねやコメント・コインでの推しから、クリエイター報酬（換金）・有料リクエスト・宣伝枠などの新機能まで、初めてでもわかります。"
 msgstr "เรียนรู้วิธีใช้ Aipictors จากการ์ตูน 4 ช่องของ Pictor-chan ตั้งแต่การโพสต์ผลงาน, สร้างรูปภาพ AI, ถูกใจและแสดงความคิดเห็น, สนับสนุนด้วยเหรียญ ไปจนถึงฟีเจอร์ใหม่ๆ เช่น รางวัลครีเอเตอร์ (ถอนเงิน), คอมมิชชันแบบเสียเงิน และพื้นที่โปรโมต มือใหม่ก็เข้าใจได้ง่ายๆ"
 
+#: app/routes/($lang).generation._index/components/config-view/generation-config-noise.tsx
+msgid "暗め"
+msgstr "มืด"
+
 #: app/components/login-dialog-button.tsx
 #: app/lib/achievements/achievement-ui.ts
 #: app/routes/($lang)._main._index/components/home-header-auth-placeholder.tsx
@@ -4686,6 +4694,10 @@ msgstr "ส่งอีเมลยืนยันแล้ว เปิดล�
 msgid "ライトは初月¥{firstMonthPrice}、2か月目から¥{litePrice}/月。いつでも解約できます{usd}"
 msgstr "Lite เดือนแรก ¥{firstMonthPrice} เดือนที่ 2 เป็นต้นไป ¥{litePrice}/เดือน ยกเลิกได้ทุกเมื่อ {usd}"
 
+#: app/routes/($lang).generation._index/components/config-view/generation-config-noise.tsx
+msgid "ノイズ法をやめる"
+msgstr "ปิดใช้วิธีนอยส์"
+
 #: app/routes/($lang).settings/components/premium-coin-support-setting.tsx
 msgid "推し（コイン）を受け取らないようにできます。パロディ作品などで、お金に相当するものを受け取りたくないときに使えます。"
 msgstr "คุณสามารถปิดการรับสนับสนุน (เหรียญ) ได้ ใช้ในกรณีที่คุณไม่ต้องการรับสิ่งที่มีมูลค่าเทียบเท่าเงิน เช่น สำหรับผลงานล้อเลียน"
@@ -4884,6 +4896,7 @@ msgstr "ฉันสร้างรูปภาพด้วย Aipictors #Aipict
 
 #: app/routes/($lang)._main._index/components/home-works-filter-panel.tsx
 #: app/routes/($lang)._main.plus._index/components/plus-comparison-table.tsx
+#: app/routes/($lang).generation._index/components/config-view/generation-config-noise.tsx
 msgid "なし"
 msgstr "ไม่มี"
 
@@ -7535,6 +7548,10 @@ msgstr "ปรับเล็กน้อย"
 msgid "状態が変わりました。画面を更新してください"
 msgstr "สถานะมีการเปลี่ยนแปลง กรุณารีเฟรชหน้าเว็บ"
 
+#: app/routes/($lang).generation._index/components/config-view/generation-config-noise.tsx
+msgid "明るめ"
+msgstr "สว่าง"
+
 #: app/routes/($lang).generation.demonstration/components/prompt-view/generation-demo-prompt-view.tsx
 msgid "つくりたい画像"
 msgstr "พรอมต์"
@@ -8584,6 +8601,10 @@ msgstr "ยอดเหรียญคงเหลือจะเป็นอย
 #: app/routes/($lang).events.aipictors-4th-anniversary/route.tsx
 msgid "年"
 msgstr "ปี"
+
+#: app/routes/($lang).generation._index/components/config-view/generation-config-noise.tsx
+msgid "もや"
+msgstr "หมอก"
 
 #: app/config.ts
 msgctxt "meta"
@@ -9990,6 +10011,10 @@ msgstr "สิทธิ์การมองเห็น"
 msgid "今日のコイン"
 msgstr "เหรียญวันนี้"
 
+#: app/routes/($lang).generation._index/components/config-view/generation-config-noise.tsx
+msgid "弱め"
+msgstr "อ่อน"
+
 #: app/routes/($lang).generation._index/utils/controlnet-methods.ts
 msgid "まっすぐな線（建物・部屋）だけを拾う"
 msgstr "ตรวจจับเฉพาะเส้นตรง (อาคาร, ห้อง)"
@@ -10516,6 +10541,10 @@ msgctxt "meta"
 msgid "ロードマップ"
 msgstr "โรดแมป"
 
+#: app/routes/($lang).generation._index/components/config-view/generation-config-noise.tsx
+msgid "描き込み・陰影が増え、雰囲気も選べます"
+msgstr "เพิ่มรายละเอียดและเงา และสามารถเลือกบรรยากาศได้"
+
 #: app/utils/leave-survey.ts
 msgid "どんなときに足りませんでしたか？"
 msgstr "ไม่พอใช้ตอนไหน?"
@@ -10632,6 +10661,10 @@ msgstr "ข้อกำหนดคอมมิชชัน"
 #: app/routes/($lang).requests.$request/route.tsx
 msgid "直してほしいところを具体的に"
 msgstr "อธิบายสิ่งที่คุณต้องการให้แก้ไขอย่างชัดเจน"
+
+#: app/routes/($lang).generation._index/components/config-view/generation-config-noise.tsx
+msgid "大きな色の粒で、細部に変化"
+msgstr "เม็ดสีขนาดใหญ่ เปลี่ยนรายละเอียด"
 
 #: app/routes/($lang)._main.plus._index/components/plus-coin-uses.tsx
 msgctxt "Go, fave!"
@@ -11124,6 +11157,10 @@ msgstr "ป้ายสถานะข้างชื่อของคุณ"
 msgid "登録が済んでいます"
 msgstr "ลงทะเบียนบัญชีธนาคารแล้ว"
 
+#: app/routes/($lang).generation._index/components/config-view/generation-config-noise.tsx
+msgid "ふつう"
+msgstr "ปกติ"
+
 #: app/routes/($lang)._main.themes.proposals.new/route.tsx
 msgid "火"
 msgstr "อ."
@@ -11600,6 +11637,10 @@ msgstr "ไม่สามารถตั้งค่าได้ โปรด�
 #: app/routes/($lang)._main.pictor-chan.run._index/components/pictor-run-landing.tsx
 msgid "遠くまで走る"
 msgstr "วิ่งให้ไกลที่สุด"
+
+#: app/routes/($lang).generation._index/components/config-view/generation-config-noise.tsx
+msgid "夜や水辺の、透明感のある青に"
+msgstr "สีฟ้าใส สำหรับกลางคืนหรือริมน้ำ"
 
 #: app/routes/($lang).my._index/components/my-home-contents.tsx
 msgid "自分のモデルや LoRA を登録すると、生成で使えるようになります"
@@ -12206,6 +12247,10 @@ msgstr "ดูหน้าโมเดล"
 #: app/routes/($lang)._main.themes.new/route.tsx
 msgid "お題に戻る"
 msgstr "กลับไปที่หัวข้อ"
+
+#: app/routes/($lang).generation._index/components/config-view/generation-config-noise.tsx
+msgid "・コイン・枚数はいつもの生成と同じです"
+msgstr "- จำนวนเหรียญและรูปภาพเท่ากับการสร้างปกติ"
 
 #: app/components/plus-member-notice.tsx
 msgctxt "Never mind"
@@ -12853,6 +12898,10 @@ msgstr "แบ่งปันเคล็ดลับการสร้างส
 #: app/components/pictor-run/pictor-run-overlay.tsx
 msgid "ここでやめてロビーへ"
 msgstr "หยุดตรงนี้แล้วกลับไปที่ล็อบบี้"
+
+#: app/routes/($lang).generation._index/components/config-view/generation-config-noise.tsx
+msgid "ノイズ法の見本を見る"
+msgstr "ดูตัวอย่างวิธีนอยส์"
 
 #: app/routes/($lang)._main.plus._index/components/plus-frame-showcase.tsx
 msgid "白金とダイヤの王冠"
@@ -14504,6 +14553,10 @@ msgstr "อีก {remaining} ครั้ง แลกเปลี่ยนเ�
 msgid "定番の人気モチーフ"
 msgstr "ธีมยอดฮิตสุดคลาสสิก"
 
+#: app/routes/($lang).generation._index/components/config-view/generation-config-noise.tsx
+msgid "ノイズ法で画質アップ"
+msgstr "เพิ่มคุณภาพรูปภาพด้วยวิธีนอยส์"
+
 #: app/routes/($lang).my._index/components/my-collected-works.tsx
 msgid "いいねを外しました"
 msgstr "เลิกถูกใจแล้ว"
@@ -16080,6 +16133,10 @@ msgstr "ค้นหาการตั้งค่า"
 msgid "アイプロのそれぞれのAIアイドルのプロンプトを公開して生成機能で生成できるような投稿企画を開催いたします。"
 msgstr "เรากำลังจัดโปรเจกต์เปิดเผยพรอมต์ของ AI ไอดอลแต่ละคนจาก AiPro เพื่อให้คุณนำไปใช้สร้างภาพและโพสต์ได้"
 
+#: app/routes/($lang).generation._index/components/config-view/generation-config-noise.tsx
+msgid "ノイズの種類を変える"
+msgstr "เปลี่ยนประเภทนอยส์"
+
 #: app/routes/($lang)._main.posts.$post._index/components/work-promotion-button.tsx
 msgid "宣伝枠に出しました（{days}日後 まで）"
 msgstr "ผลงานของคุณอยู่ในพื้นที่โปรโมตแล้ว (จนถึงอีก {days} วัน)"
@@ -16478,6 +16535,10 @@ msgstr "เขียนข้อความ"
 #: app/routes/($lang).generation._index/components/scene-3d/scene-3d-button.tsx
 msgid "人形のキャラ・背景もプロンプトに足しました"
 msgstr "เพิ่มตัวละครและพื้นหลังของหุ่นลงในพรอมต์แล้ว"
+
+#: app/routes/($lang).generation._index/components/config-view/generation-config-noise.tsx
+msgid "SDXL 系のモデル（Illustrious・NoobAI など）で使えます"
+msgstr "ใช้กับโมเดล SDXL ได้ (เช่น Illustrious, NoobAI)"
 
 #: app/routes/($lang)._main.guideline/components/guideline-article.tsx
 msgid "年齢制限違反"
@@ -17645,6 +17706,10 @@ msgstr "แบบอัตโนมัติจะแสดงป้ายคว
 msgid "作品を探す"
 msgstr "ค้นหาผลงาน"
 
+#: app/routes/($lang).generation._index/components/config-view/generation-config-noise.tsx
+msgid "ノイズ画像を下地にして描くと、描き込みや陰影が増えます。ノイズの色や形で、雰囲気や構図も変わります。下の見本はすべて同じプロンプト・同じ Seed で作りました。"
+msgstr "การสร้างโดยใช้ภาพนอยส์เป็นพื้นฐานจะเพิ่มรายละเอียดและเงา สีและรูปทรงของนอยส์ยังช่วยเปลี่ยนบรรยากาศและองค์ประกอบภาพ ตัวอย่างด้านล่างทั้งหมดสร้างด้วยพรอมต์และ Seed เดียวกัน"
+
 #: app/routes/($lang)._main.plus._index/components/plus-faq.tsx
 msgid "そのほかのご質問は"
 msgstr "คำถามอื่นๆ เพิ่มเติม"
@@ -17808,6 +17873,10 @@ msgstr "กรุณาตอบคำถามที่จำเป็นให
 msgid "フォロー中（押すと解除）"
 msgstr "กำลังติดตาม (กดเพื่อเลิกติดตาม)"
 
+#: app/routes/($lang).generation._index/components/config-view/generation-config-noise.tsx
+msgid "ノイズ法"
+msgstr "วิธีนอยส์"
+
 #: app/config.ts
 msgctxt "meta"
 msgid "AipictorsのAI画像生成は毎日10枚まで無料。イラストからリアル系まで、みんなのモデルやLoRAで本格生成できます。無料は1回1枚、ライト・スタンダード・プレミアムプランなら1回のクリックで4枚、1日最大200枚まで生成できます。"
@@ -17849,6 +17918,10 @@ msgstr "ลากเพื่อเปลี่ยนลำดับซีรี
 #: app/routes/($lang)._main.plus._index/components/plus-sticky-cta.tsx
 msgid "登録する"
 msgstr "สมัคร"
+
+#: app/routes/($lang).generation._index/components/config-view/generation-config-noise.tsx
+msgid "描き込みが増える、基本のノイズ法"
+msgstr "วิธีนอยส์พื้นฐานที่ช่วยเพิ่มรายละเอียด"
 
 #: app/routes/($lang)._main.new.image/components/content-type-selector.tsx
 msgid "キャラクターセリフ風"
@@ -18084,6 +18157,10 @@ msgstr "การตั้งค่าจะถูกบันทึกไว้
 #: app/routes/($lang)._main.gacha.rates/route.tsx
 msgid "上の表は、いまの UUR の残り数（{remaining} / {total}）での実際の割合です。"
 msgstr "ตารางด้านบนแสดงอัตราจริงโดยใช้จำนวนที่เหลือของ UUR ในปัจจุบัน ({remaining} / {total})"
+
+#: app/routes/($lang).generation._index/components/config-view/generation-config-noise.tsx
+msgid "強め"
+msgstr "แรง"
 
 #: app/components/gacha/gacha-prize-messages.ts
 msgctxt "gacha-prize"
@@ -20422,6 +20499,10 @@ msgstr "กรุณาโพสต์ผลงานตามแนวทาง
 msgid "R18 お題"
 msgstr "หัวข้อ R18"
 
+#: app/routes/($lang).generation._index/components/config-view/generation-config-noise.tsx
+msgid "寒色"
+msgstr "สีโทนเย็น"
+
 #: app/routes/($lang)._main.gacha._index/components/special-gacha-page.tsx
 msgid "下のコレクションで、まだ持っていない枠を選ぶと交換できます"
 msgstr "เลือกกรอบที่ยังไม่มีในคอลเลกชันด้านล่างเพื่อแลกได้"
@@ -20648,6 +20729,10 @@ msgstr "คุณไม่มีสิทธิ์เข้าถึงหน้
 #: app/routes/($lang).events.user-events._index/route.tsx
 msgid "条件に一致する企画は見つかりませんでした。別のキーワードや状態でお試しください。"
 msgstr "ไม่พบอีเวนต์ที่ตรงกับเงื่อนไข ลองใช้คำค้นหาหรือสถานะอื่น"
+
+#: app/routes/($lang).generation._index/components/config-view/generation-config-noise.tsx
+msgid "この設定で生成する"
+msgstr "สร้างด้วยการตั้งค่านี้"
 
 #: app/routes/($lang).settings.points/components/coin-expiry-tab.tsx
 msgid "生成ではフリーコインから先に使い、同じ種類の中では期限の近いものから減ります。毎日のフリーコインは当日24:00まで、購入したプレミアムコインは3か月有効です。"
@@ -20926,6 +21011,10 @@ msgstr "ความสำเร็จ {0} รายการ"
 #: app/routes/($lang)._main.help._index/components/help-sections.ts
 msgid "1,000 枚以上なら 1 割おまけ！"
 msgstr "ซื้อตั้งแต่ 1,000 ใบขึ้นไป รับเพิ่มอีก 10%!"
+
+#: app/routes/($lang).generation._index/components/config-view/generation-config-noise.tsx
+msgid "・同じ設定でも Seed やプロンプトで仕上がりは変わります。何回か試してみてください"
+msgstr "- แม้ตั้งค่าเหมือนกัน แต่ผลลัพธ์จะเปลี่ยนไปตาม Seed และพรอมต์ ลองใช้งานดูหลายๆ ครั้ง"
 
 #: app/config.ts
 msgctxt "meta"
@@ -21953,6 +22042,11 @@ msgstr "ด้านบน"
 msgid "{tagLabel}のAIイラスト・画像"
 msgstr "ภาพประกอบและรูปภาพ AI {tagLabel}"
 
+#. placeholder {0}: labels[props.value.preset].name
+#: app/routes/($lang).generation._index/components/config-view/generation-config-noise.tsx
+msgid "{0}・効き{strengthLabel}"
+msgstr "{0} - ความแรง {strengthLabel}"
+
 #: app/lib/moderation/moderation-report-guide.ts
 msgid "18 歳未満に見える人物の性的な表現は、年齢区分にかかわらず投稿できません"
 msgstr "ไม่สามารถโพสต์เนื้อหาทางเพศของบุคคลที่ดูอายุต่ำกว่า 18 ปีได้ ไม่ว่าจะตั้งระดับอายุใดก็ตาม"
@@ -22283,6 +22377,10 @@ msgstr "แสดงที่อยู่ IP และข้อมูลทา�
 #: app/routes/($lang).generation._index/components/scene-3d/scene-3d-editor.tsx
 msgid "傾き"
 msgstr "เอียง"
+
+#: app/routes/($lang).generation._index/components/config-view/generation-config-noise.tsx
+msgid "色はそのまま、陰影と細かさをプラス"
+msgstr "คงสีเดิม เพิ่มเงาและรายละเอียด"
 
 #: app/routes/($lang).settings.account.withdrawal/components/withdraw-account-form.tsx
 msgid "アカウントIDが6文字未満の場合は、その全文字を入力してください。"
@@ -22722,6 +22820,10 @@ msgstr "แอป Aipictors คือแอปโซเชียลที่ค�
 #: app/routes/($lang).settings.sticker/components/my-stickers-list.tsx
 msgid "まだ追加したスタンプはありません"
 msgstr "คุณยังไม่ได้เพิ่มสติกเกอร์เลย"
+
+#: app/routes/($lang).generation._index/components/config-view/generation-config-noise.tsx
+msgid "陰影が深く、しっとりドラマチック"
+msgstr "เงาลึก ให้อารมณ์และดูดราม่า"
 
 #: app/routes/($lang)._main.new.image/components/post-text-cover-crop-button.tsx
 msgid "カバー画像を切り抜きました"
@@ -23723,6 +23825,10 @@ msgstr "ดูในรูปแบบ 3D"
 #: app/routes/($lang)._main.plus._index/components/plus-form.tsx
 msgid "プラン変更が完了しました。{nextPassName}に即時変更し、今回 {chargedNowAmountJpy}円を決済しました。次回以降は月額{renewalAmountJpy}円です。"
 msgstr "เปลี่ยนแพ็กเกจเรียบร้อยแล้ว เปลี่ยนเป็น {nextPassName} ทันทีและหักเงินจำนวน ¥{chargedNowAmountJpy} ในรอบถัดไปจะคิดค่าบริการเดือนละ ¥{renewalAmountJpy}"
+
+#: app/routes/($lang).generation._index/components/config-view/generation-config-noise.tsx
+msgid "やわらかく明るい、パステル寄り"
+msgstr "นุ่มนวลและสว่าง ออกแนวพาสเทล"
 
 #: app/components/pictor-run/pictor-run-overlay.tsx
 msgid "ころんじゃった…！"
@@ -25001,6 +25107,10 @@ msgstr "หากใช้งานต่อเนื่อง: Lite เดื�
 msgid "X でポスト"
 msgstr "โพสต์บน X"
 
+#: app/routes/($lang).generation._index/components/config-view/generation-config-noise.tsx
+msgid "カラー（定番）"
+msgstr "สี (มาตรฐาน)"
+
 #: app/routes/($lang).settings.account.withdrawal/components/withdraw-account-form.tsx
 msgid "退会すると、アカウント情報は削除され、作品は非公開になります。スタンプ履歴は残りますが、どのユーザのものかは表示されなくなります。ウェブで加入中の有料プランは退会と同時に解約され、以降の請求は発生しません。"
 msgstr "หากลบบัญชี ข้อมูลบัญชีจะถูกลบและผลงานจะถูกตั้งเป็นส่วนตัว ประวัติสติกเกอร์จะยังคงอยู่ แต่จะไม่แสดงว่าเป็นของผู้ใช้คนใด แพ็กเกจที่สมัครผ่านเว็บจะถูกยกเลิกพร้อมกันและจะไม่มีการเรียกเก็บเงินอีก"
@@ -25250,6 +25360,10 @@ msgstr "ผลการค้นหาอีเวนต์และโปรเ
 #: app/routes/($lang)._main.new.image/route.tsx
 msgid "画像・動画"
 msgstr "รูปภาพ / วิดีโอ"
+
+#: app/routes/($lang).generation._index/components/config-view/generation-config-noise.tsx
+msgid "「画像から生成」の画像があるときは使われません"
+msgstr "ไม่ใช้งานเมื่อมีรูปภาพสำหรับ “สร้างจากรูปภาพ”"
 
 #: app/routes/($lang)._main.promotion._index/components/promotion-guide-page.tsx
 msgid "トップのお知らせのすぐ下（見本）。宣伝の作品は先頭に<0/>の印付きで並びます"
@@ -25929,6 +26043,10 @@ msgstr "สวมใส่"
 #: app/components/pictor-run/pictor-run-overlay.tsx
 msgid "音: オン"
 msgstr "เสียง: เปิด"
+
+#: app/routes/($lang).generation._index/components/config-view/generation-config-noise.tsx
+msgid "夕焼けや灯りの、あたたかい色に"
+msgstr "สีโทนอุ่น สำหรับพระอาทิตย์ตกหรือแสงไฟ"
 
 #: app/routes/($lang).settings.account.withdrawal/components/account-leave-flow.tsx
 msgid "一時停止しても Google Play の定期購入は止まりません。Google Play ストアの［お支払いと定期購入］→［定期購入］から解約してください。"
@@ -26924,6 +27042,10 @@ msgstr "รายงานแล้ว ทีมงานจะตรวจส�
 #: app/routes/($lang).settings.profile/components/setting-profile-form.tsx
 msgid "Aipictors+ の特典で、GIF・APNG・アニメーション WebP の動くアイコン・ヘッダーにできます。"
 msgstr "ด้วยสิทธิพิเศษของ Aipictors+ คุณสามารถใช้ไอคอนและส่วนหัวแบบเคลื่อนไหวด้วย GIF, APNG หรือ WebP ได้"
+
+#: app/routes/($lang).generation._index/components/config-view/generation-config-noise.tsx
+msgid "モノクロ"
+msgstr "ขาวดำ"
 
 #: app/components/support-button.tsx
 msgid "匿名で推す"
@@ -30972,6 +31094,10 @@ msgstr "สามารถตั้งค่าว่าจะรับการ
 msgid "画像をここにドラッグ＆ドロップ、または押して選ぶ"
 msgstr "ลากรูปภาพมาวางที่นี่ หรือคลิกเพื่อเลือก"
 
+#: app/routes/($lang).generation._index/components/config-view/generation-config-noise.tsx
+msgid "ノイズの効き"
+msgstr "ความแรงของนอยส์"
+
 #: app/routes/($lang)._main.plus._index/components/plus-form.tsx
 msgid "解約手続きが完了しました。メールが届かない場合でも、この画面に解約予定日が表示されていれば完了しています。"
 msgstr "ยกเลิกแพ็กเกจสำเร็จแล้ว แม้จะไม่ได้รับอีเมล แต่หากหน้านี้แสดงวันที่สิ้นสุดการใช้งาน ก็ถือว่าเสร็จสิ้นสมบูรณ์"
@@ -31472,6 +31598,10 @@ msgstr "ความสำเร็จ “{name}”"
 #: app/routes/($lang)._main.help._index/components/help-sections.ts
 msgid "推しにエール！"
 msgstr "สนับสนุนคนโปรด!"
+
+#: app/routes/($lang).generation._index/components/config-view/generation-config-noise.tsx
+msgid "色の塊で、構図や背景が大きく変わる"
+msgstr "ก้อนสี เปลี่ยนองค์ประกอบและพื้นหลังอย่างชัดเจน"
 
 #: app/routes/($lang).events._index/route.tsx
 #: app/routes/($lang).events.user-events._index/route.tsx
@@ -33529,6 +33659,10 @@ msgstr "เกิดข้อผิดพลาด"
 msgid "{campaignName}：11月20日まで、コインの購入が{campaignPercent}%増量"
 msgstr "{campaignName}: ซื้อเหรียญเพิ่มขึ้น {campaignPercent}% จนถึง 20 พ.ย."
 
+#: app/routes/($lang).generation._index/components/config-view/generation-config-noise.tsx
+msgid "ふつう（おすすめ）"
+msgstr "ปกติ (แนะนำ)"
+
 #: app/routes/($lang).generation._index/components/generation-task-sheet-view-content.tsx
 msgid "Weight"
 msgstr "Weight"
@@ -33878,6 +34012,10 @@ msgstr "รองรับ Markdown (# หัวข้อ, **ตัวหนา*
 msgid "切り替えない"
 msgstr "ยกเลิก"
 
+#: app/routes/($lang).generation._index/components/config-view/generation-config-noise.tsx
+msgid "暖色"
+msgstr "สีโทนอุ่น"
+
 #. placeholder {0}: uploadedImageUrls.length
 #: app/routes/($lang)._main.new.image/components/text-editor-uploader-dialog.tsx
 msgid "まとめて本文に入れる（{0}枚）"
@@ -34163,6 +34301,10 @@ msgstr "การตั้งค่าเพิ่มเติม (ไม่บ�
 #: app/routes/($lang)._main.themes._index/components/theme-hero.tsx
 msgid "このお題の受付は終わりました。みんなの作品を見てみましょう。"
 msgstr "ปิดรับผลงานสำหรับหัวข้อนี้แล้ว ไปดูผลงานของทุกคนกันเถอะ"
+
+#: app/routes/($lang).generation._index/components/config-view/generation-config-noise.tsx
+msgid "・SDXL 系のモデル（Illustrious・NoobAI・animagine など）で使えます"
+msgstr "- ใช้กับโมเดล SDXL ได้ (เช่น Illustrious, NoobAI, animagine)"
 
 #: app/routes/($lang)._main.help.withdrawal/route.tsx
 msgid "プロフィールのメールアドレス、通知用のトークン"
@@ -35316,6 +35458,10 @@ msgstr "สำหรับเกณฑ์การจัดหมวดหมู
 msgid "重要なお知らせ"
 msgstr "ประกาศสำคัญ"
 
+#: app/routes/($lang).generation._index/components/config-view/generation-config-noise.tsx
+msgid "いつもの生成"
+msgstr "การสร้างปกติ"
+
 #: app/routes/($lang)._main.gacha._index/route.tsx
 msgctxt "meta"
 msgid "ここでしか手に入らないアイコン枠・ヘッダー枠のガチャ。10 連は SR 以上 1 枠確定、200 回引くと好きな枠と交換できます。毎日 1 回目はお得。"
@@ -35805,6 +35951,10 @@ msgstr "ภาพวาดและรูปภาพ AI {tag} ({count}) (หน
 msgid "入賞数"
 msgstr "รางวัล"
 
+#: app/routes/($lang).generation._index/components/config-view/generation-config-noise.tsx
+msgid "粗め"
+msgstr "หยาบ"
+
 #: app/components/pictor-run/pictor-run-chat.tsx
 msgid "するとチャットに参加できます"
 msgstr "เพื่อเข้าร่วมแชต"
@@ -35839,6 +35989,10 @@ msgstr "สามารถตรวจสอบคะแนนสะสมที
 #: app/routes/($lang)._main.help._index/components/help-sections.ts
 msgid "宣伝枠を使うと、自分の作品が 7 日間、トップの「おすすめ作品」の一覧の先頭に、PR の印付きで表示されます。作品集やショップへのリンクボタンも付きます。"
 msgstr "เมื่อใช้พื้นที่โปรโมต ผลงานของคุณจะแสดงอยู่เป็นอันดับแรกในรายการ “ผลงานแนะนำ” บนหน้าแรกพร้อมมีสัญลักษณ์ PR เป็นเวลา 7 วัน และมีปุ่มลิงก์ไปยังพอร์ตโฟลิโอหรือร้านค้าของคุณด้วย"
+
+#: app/routes/($lang).generation._index/components/config-view/generation-config-noise.tsx
+msgid "強め: 変化が大きい"
+msgstr "แรง: เปลี่ยนแปลงมาก"
 
 #: app/components/paint-canvas.tsx
 msgid "消しゴム"
@@ -37073,6 +37227,10 @@ msgstr "หมวดหมู่ในโปรไฟล์"
 #: app/components/requests/user-request-plans-section.tsx
 msgid "内容を自由に決めてリクエスト"
 msgstr "คอมมิชชันตามสั่ง"
+
+#: app/routes/($lang).generation._index/components/config-view/generation-config-noise.tsx
+msgid "弱め: いつもの絵に近い"
+msgstr "อ่อน: ใกล้เคียงรูปปกติ"
 
 #: app/routes/($lang).events.aipictors-4th-anniversary/anniversary-4th-labels.ts
 msgctxt "4th anniversary stats"

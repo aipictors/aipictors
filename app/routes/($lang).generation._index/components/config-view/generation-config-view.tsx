@@ -16,6 +16,7 @@ import { toGenerationModelType } from "~/lib/user-models/generation"
 import { GenerationConfigClipSkip } from "~/routes/($lang).generation._index/components/config-view/generation-config-clip-skip"
 import { GenerationConfigCount } from "~/routes/($lang).generation._index/components/config-view/generation-config-count"
 import { GenerationConfigFaceFix } from "~/routes/($lang).generation._index/components/config-view/generation-config-face-fix"
+import { GenerationConfigNoise } from "~/routes/($lang).generation._index/components/config-view/generation-config-noise"
 import { GenerationConfigMemoButton } from "~/routes/($lang).generation._index/components/config-view/generation-config-memo-button"
 import { GenerationConfigMemoSettingDialog } from "~/routes/($lang).generation._index/components/config-view/generation-config-memo-setting-dialog"
 import { GenerationConfigModelRecommendation } from "~/routes/($lang).generation._index/components/config-view/generation-config-model-recommendation"
@@ -36,6 +37,9 @@ import { GenerationViewCard } from "~/routes/($lang).generation._index/component
 import { GenerationConfigContext } from "~/routes/($lang).generation._index/contexts/generation-config-context"
 import { useGenerationContext } from "~/routes/($lang).generation._index/hooks/use-generation-context"
 import { useGenerationFaceFix } from "~/routes/($lang).generation._index/hooks/use-generation-face-fix"
+import { useGenerationNoise } from "~/routes/($lang).generation._index/hooks/use-generation-noise"
+import { toDitCheckModelName } from "~/routes/($lang).generation._index/utils/dit-models"
+import { isGenerationNoiseSupportedModel } from "~/routes/($lang).generation._index/utils/generation-noise"
 import { useGenerationQuery } from "~/routes/($lang).generation._index/hooks/use-generation-query"
 import { useGenerationScheduler } from "~/routes/($lang).generation._index/hooks/use-generation-scheduler"
 import { useUserModelSelection } from "~/routes/($lang).generation._index/hooks/use-user-model-selection"
@@ -80,6 +84,8 @@ export function GenerationConfigView(props: Props) {
   const [scheduler, setScheduler] = useGenerationScheduler()
 
   const [faceFix, setFaceFix] = useGenerationFaceFix()
+
+  const [noise, setNoise] = useGenerationNoise()
 
   /**
    * 選択中のモデル
@@ -149,6 +155,33 @@ export function GenerationConfigView(props: Props) {
     configModelType !== "GEMINI" &&
     configModelType !== "FLUX" &&
     configModelType !== "SD5"
+
+  /**
+   * ノイズ法は SDXL 系のモデルだけ。「画像から生成」が実際に使われるとき（有料プランで画像あり）はそちらが優先
+   */
+  const isNoiseSupported = isGenerationNoiseSupportedModel({
+    modelType: configModelType,
+    modelName: toDitCheckModelName({
+      officialModelName: currentModel?.name,
+      userCheckpointBaseModel: userModelSelection.checkpoint?.baseModel,
+    }),
+  })
+  const isPaidPass =
+    context.currentPass?.type === "LITE" ||
+    context.currentPass?.type === "STANDARD" ||
+    context.currentPass?.type === "PREMIUM"
+  const usesI2iImage = context.config.i2iImageBase64 !== "" && isPaidPass
+
+  const renderNoiseCard = (isMobileCard = false) =>
+    canUseFaceFix ? (
+      <GenerationConfigNoise
+        value={noise}
+        onChange={setNoise}
+        isSupported={isNoiseSupported}
+        hasI2iImage={usesI2iImage}
+        isMobileCard={isMobileCard}
+      />
+    ) : null
 
   const renderDetailsAccordion = (includesSeed = false) => (
     <Accordion type="single" collapsible>
@@ -223,7 +256,10 @@ export function GenerationConfigView(props: Props) {
    * 顔の自動修正のカード（詳細設定に埋もれないよう、解像度のすぐ下に出す）
    */
   const faceFixCard = canUseFaceFix ? (
-    <GenerationConfigFaceFix value={faceFix} onChange={setFaceFix} />
+    <>
+      {renderNoiseCard()}
+      <GenerationConfigFaceFix value={faceFix} onChange={setFaceFix} />
+    </>
   ) : null
 
   const configBody = (
@@ -345,6 +381,7 @@ export function GenerationConfigView(props: Props) {
           <GenerationMobileCard>
             <GenerationConfigOutput modelType={configModelType} part="size" />
           </GenerationMobileCard>
+          {renderNoiseCard(true)}
           {canUseFaceFix && (
             <GenerationConfigFaceFix
               value={faceFix}

@@ -39,6 +39,10 @@ type Props = {
    * 顔の自動修正
    */
   faceFix?: boolean
+  /**
+   * ノイズ法（toGenerationNoiseInput の結果。使わないときは空）
+   */
+  noiseInput?: { noisePreset?: string; noiseStrength?: number }
   imagesPerRequest: number
   inProgressImageGenerationTasksCount: number
   maxTasksCount: number
@@ -64,6 +68,7 @@ export const requestGenerationTasks = async (props: Props) => {
     config,
     scheduler,
     faceFix,
+    noiseInput,
     imagesPerRequest,
     inProgressImageGenerationTasksCount,
     maxTasksCount,
@@ -155,6 +160,7 @@ export const requestGenerationTasks = async (props: Props) => {
             seed: seeds[i],
             controlNetImageUrl,
             faceFix,
+            noiseInput,
           }),
         },
       })
@@ -227,6 +233,7 @@ export const requestGenerationTasks = async (props: Props) => {
           i2iFileUrl,
           controlNetImageUrl,
           faceFix,
+          noiseInput: generationType === "TEXT_TO_IMAGE" ? noiseInput : undefined,
           regionalPromptsJson: findScene3dRegionsJson(promptsTexts[i] ?? ""),
         }),
       },
