@@ -148,6 +148,26 @@ describe("韓国語・繁体字の中国語", () => {
     expect(toLocaleFromAcceptLanguage("fr;q=0.5,ja;q=0.9")).toBe("ja")
   })
 
+  test("ベトナム語・タイ語", () => {
+    expect(toLocaleFromAcceptLanguage("vi-VN,vi;q=0.9,en;q=0.8")).toBe("vi")
+    expect(toLocaleFromAcceptLanguage("vi")).toBe("vi")
+    expect(toLocaleFromAcceptLanguage("th-TH,th;q=0.9,en;q=0.8")).toBe("th")
+    expect(toLocaleFromAcceptLanguage("th")).toBe("th")
+    expect(toLocaleFromAcceptLanguage("th;q=0.5,ja;q=0.9")).toBe("ja")
+  })
+
+  test("ブラウザの言語で /vi・/th へ転送する", () => {
+    for (const lang of ["vi", "th"]) {
+      const response = checkLocaleRedirect(
+        createMockRequest("http://example.com/rankings", {
+          "Accept-Language": lang,
+        }),
+      )
+      expect(response?.status).toBe(302)
+      expect(response?.headers.Location).toBe(`/${lang}/rankings`)
+    }
+  })
+
   test("ブラウザの言語・cookie で /es・/zh-hans へ転送する", () => {
     const es = checkLocaleRedirect(
       createMockRequest("http://example.com/rankings", {

@@ -153,6 +153,26 @@ export const LOCALES = [
     isIndexed: false,
     nativeName: "हिन्दी",
   },
+  {
+    code: "vi",
+    pathPrefix: "vi",
+    hreflang: "vi",
+    ogLocale: "vi_VN",
+    intlLocale: "vi-VN",
+    fallbacks: ["en"],
+    isIndexed: false,
+    nativeName: "Tiếng Việt",
+  },
+  {
+    code: "th",
+    pathPrefix: "th",
+    hreflang: "th",
+    ogLocale: "th_TH",
+    intlLocale: "th-TH",
+    fallbacks: ["en"],
+    isIndexed: false,
+    nativeName: "ไทย",
+  },
 ] as const satisfies readonly LocaleDefinition[]
 
 type LocaleDefinition = {

@@ -19847,7 +19847,7 @@ msgstr "{imageCount, plural, other {{imageCount}장}}"
 
 #: app/routes/($lang)._main.plus._index/route.tsx
 msgid "上位プランへの変更は日割りの差額だけで切り替わります。"
-msgstr "상위 플랜으로 변경하면 일할 차액만 결제하고 바로 전환돼요."
+msgstr " 상위 플랜으로 변경하면 일할 차액만 결제하고 바로 전환돼요."
 
 #: app/routes/($lang)._main.plus._index/components/plus-frame-showcase.tsx
 msgid "黄金の月桂冠"

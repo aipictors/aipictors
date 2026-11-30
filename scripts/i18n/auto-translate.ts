@@ -35,6 +35,8 @@ const LOCALE_NAMES: Record<string, string> = {
   id: "Indonesian",
   sv: "Swedish",
   hi: "Hindi (Devanagari script)",
+  vi: "Vietnamese",
+  th: "Thai",
 }
 
 const BATCH_SIZE = 60

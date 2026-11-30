@@ -19823,7 +19823,7 @@ msgstr "{imageCount, plural, other {{imageCount} gambar}}"
 
 #: app/routes/($lang)._main.plus._index/route.tsx
 msgid "上位プランへの変更は日割りの差額だけで切り替わります。"
-msgstr "Perubahan ke paket lebih tinggi hanya dikenakan selisih harga secara prorata."
+msgstr " Perubahan ke paket lebih tinggi hanya dikenakan selisih harga secara prorata."
 
 #: app/routes/($lang)._main.plus._index/components/plus-frame-showcase.tsx
 msgid "黄金の月桂冠"

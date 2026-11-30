@@ -19823,7 +19823,7 @@ msgstr "{imageCount, plural, one {{imageCount} bild} other {{imageCount} bilder}
 
 #: app/routes/($lang)._main.plus._index/route.tsx
 msgid "上位プランへの変更は日割りの差額だけで切り替わります。"
-msgstr "Byte till ett högre abonnemang kostar endast den proportionerliga mellanskillnaden."
+msgstr " Byte till ett högre abonnemang kostar endast den proportionerliga mellanskillnaden."
 
 #: app/routes/($lang)._main.plus._index/components/plus-frame-showcase.tsx
 msgid "黄金の月桂冠"

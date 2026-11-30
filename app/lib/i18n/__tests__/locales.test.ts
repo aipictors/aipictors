@@ -125,10 +125,10 @@ describe("検索に載せていない言語（韓国語・繁体字の中国語�
 
   test("URL を見分ける正規表現の部分", () => {
     expect(LOCALE_PREFIX_PATTERN).toBe(
-      "(?:ja|en|zh-hant|ko|zh-hans|ru|es|pt|de|fr|it|id|sv|hi)",
+      "(?:ja|en|zh-hant|ko|zh-hans|ru|es|pt|de|fr|it|id|sv|hi|vi|th)",
     )
     expect(PREFIXED_LOCALE_PATTERN).toBe(
-      "(?:en|zh-hant|ko|zh-hans|ru|es|pt|de|fr|it|id|sv|hi)",
+      "(?:en|zh-hant|ko|zh-hans|ru|es|pt|de|fr|it|id|sv|hi|vi|th)",
     )
     expect(toLocaleFromPathPrefix("zh-hans")).toBe("zh-Hans")
     expect(toLocaleFromPathPrefix("pt")).toBe("pt")

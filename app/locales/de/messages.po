@@ -4437,7 +4437,7 @@ msgstr "Seite {0}"
 #: app/config.ts
 msgctxt "meta"
 msgid "センシティブ週間お題ランキング"
-msgstr "Ranking für sensible wöchentliche Tagesthemen"
+msgstr "Wöchentliches Themen-Ranking (sensibel)"
 
 #: app/routes/($lang).my._index/components/reported-list-container.tsx
 msgid "規約に合わせて作品を変更したときや、直してほしいところがあるときにお知らせします。編集して「更新」を押すと、完了報告は自動で届きます。"
@@ -19821,7 +19821,7 @@ msgstr "{imageCount, plural, one {{imageCount} Bild} other {{imageCount} Bilder}
 
 #: app/routes/($lang)._main.plus._index/route.tsx
 msgid "上位プランへの変更は日割りの差額だけで切り替わります。"
-msgstr "Beim Wechsel in einen höheren Tarif zahlst du nur die anteilige Differenz."
+msgstr " Beim Wechsel in einen höheren Tarif zahlst du nur die anteilige Differenz."
 
 #: app/routes/($lang)._main.plus._index/components/plus-frame-showcase.tsx
 msgid "黄金の月桂冠"

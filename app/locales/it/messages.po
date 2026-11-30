@@ -19823,7 +19823,7 @@ msgstr "{imageCount, plural, one {{imageCount} immagine} other {{imageCount} imm
 
 #: app/routes/($lang)._main.plus._index/route.tsx
 msgid "上位プランへの変更は日割りの差額だけで切り替わります。"
-msgstr "Il passaggio a un piano superiore avviene pagando solo la differenza proporzionale."
+msgstr " Il passaggio a un piano superiore avviene pagando solo la differenza proporzionale."
 
 #: app/routes/($lang)._main.plus._index/components/plus-frame-showcase.tsx
 msgid "黄金の月桂冠"

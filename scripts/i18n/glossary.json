@@ -15,7 +15,9 @@
       "it": "Aipictors",
       "id": "Aipictors",
       "sv": "Aipictors",
-      "hi": "Aipictors"
+      "hi": "Aipictors",
+      "vi": "Aipictors",
+      "th": "Aipictors"
     },
     {
       "ja": "ぴくたーちゃん",
@@ -31,7 +33,9 @@
       "it": "Pictor-chan",
       "id": "Pictor-chan",
       "sv": "Pictor-chan",
-      "hi": "Pictor-chan"
+      "hi": "Pictor-chan",
+      "vi": "Pictor-chan",
+      "th": "Pictor-chan"
     },
     {
       "ja": "R18G",
@@ -46,7 +50,9 @@
       "it": "R18G",
       "id": "R18G",
       "sv": "R18G",
-      "hi": "R18G"
+      "hi": "R18G",
+      "vi": "R18G",
+      "th": "R18G"
     },
     {
       "ja": "R18",
@@ -61,7 +67,9 @@
       "it": "R18",
       "id": "R18",
       "sv": "R18",
-      "hi": "R18"
+      "hi": "R18",
+      "vi": "R18",
+      "th": "R18"
     },
     {
       "ja": "R15",
@@ -76,7 +84,9 @@
       "it": "R15",
       "id": "R15",
       "sv": "R15",
-      "hi": "R15"
+      "hi": "R15",
+      "vi": "R15",
+      "th": "R15"
     }
   ],
   "keepJapanese": [
@@ -104,7 +114,9 @@
       "it": "opera",
       "id": "karya",
       "sv": "verk",
-      "hi": "कृति"
+      "hi": "कृति",
+      "vi": "tác phẩm",
+      "th": "ผลงาน"
     },
     {
       "ja": "投稿",
@@ -120,7 +132,9 @@
       "it": "pubblicazione / pubblicare",
       "id": "postingan / posting",
       "sv": "inlägg / publicera",
-      "hi": "पोस्ट"
+      "hi": "पोस्ट",
+      "vi": "bài đăng / đăng",
+      "th": "โพสต์"
     },
     {
       "ja": "生成",
@@ -136,7 +150,9 @@
       "it": "generazione / generare",
       "id": "pembuatan / buat (generate)",
       "sv": "generering / generera",
-      "hi": "जनरेशन / जनरेट करना"
+      "hi": "जनरेशन / जनरेट करना",
+      "vi": "tạo (ảnh) / tạo",
+      "th": "การสร้าง / สร้าง"
     },
     {
       "ja": "いいね",
@@ -152,7 +168,9 @@
       "it": "mi piace",
       "id": "suka",
       "sv": "gilla-markering / gilla",
-      "hi": "लाइक"
+      "hi": "लाइक",
+      "vi": "lượt thích / thích",
+      "th": "ถูกใจ"
     },
     {
       "ja": "お題",
@@ -168,7 +186,9 @@
       "it": "tema / tema del giorno",
       "id": "tema / tema harian",
       "sv": "tema / dagens tema",
-      "hi": "थीम / आज की थीम"
+      "hi": "थीम / आज की थीम",
+      "vi": "chủ đề / chủ đề hôm nay",
+      "th": "หัวข้อ / หัวข้อประจำวัน"
     },
     {
       "ja": "推し・応援（コインを送る）",
@@ -184,7 +204,9 @@
       "it": "supporto / supportare",
       "id": "dukungan / dukung",
       "sv": "stöd / stödja",
-      "hi": "सपोर्ट"
+      "hi": "सपोर्ट",
+      "vi": "ủng hộ",
+      "th": "สนับสนุน"
     },
     {
       "ja": "フリーコイン",
@@ -200,7 +222,9 @@
       "it": "monete gratuite",
       "id": "koin gratis",
       "sv": "gratismynt",
-      "hi": "फ़्री कॉइन"
+      "hi": "फ़्री कॉइन",
+      "vi": "xu miễn phí",
+      "th": "เหรียญฟรี"
     },
     {
       "ja": "プレミアムコイン",
@@ -216,7 +240,9 @@
       "it": "monete premium",
       "id": "koin premium",
       "sv": "premiummynt",
-      "hi": "प्रीमियम कॉइन"
+      "hi": "प्रीमियम कॉइन",
+      "vi": "xu premium",
+      "th": "เหรียญพรีเมียม"
     },
     {
       "ja": "コイン",
@@ -232,7 +258,9 @@
       "it": "monete",
       "id": "koin",
       "sv": "mynt",
-      "hi": "कॉइन"
+      "hi": "कॉइन",
+      "vi": "xu",
+      "th": "เหรียญ"
     },
     {
       "ja": "フォロー",
@@ -248,7 +276,9 @@
       "it": "seguire / follower",
       "id": "ikuti / pengikut",
       "sv": "följa / följare",
-      "hi": "फ़ॉलो"
+      "hi": "फ़ॉलो",
+      "vi": "theo dõi / người theo dõi",
+      "th": "ติดตาม / ผู้ติดตาม"
     },
     {
       "ja": "リクエスト（有料の依頼）",
@@ -264,7 +294,9 @@
       "it": "commissione",
       "id": "komisi",
       "sv": "beställning",
-      "hi": "कमीशन"
+      "hi": "कमीशन",
+      "vi": "đặt hàng",
+      "th": "คอมมิชชัน"
     },
     {
       "ja": "実績",
@@ -280,7 +312,9 @@
       "it": "obiettivi",
       "id": "pencapaian",
       "sv": "prestationer",
-      "hi": "उपलब्धियाँ"
+      "hi": "उपलब्धियाँ",
+      "vi": "thành tích",
+      "th": "ความสำเร็จ"
     },
     {
       "ja": "スタンプ",
@@ -296,7 +330,9 @@
       "it": "sticker",
       "id": "stiker",
       "sv": "klistermärke",
-      "hi": "स्टिकर"
+      "hi": "स्टिकर",
+      "vi": "sticker",
+      "th": "สติกเกอร์"
     },
     {
       "ja": "シリーズ",
@@ -312,7 +348,9 @@
       "it": "serie",
       "id": "seri",
       "sv": "serie",
-      "hi": "सीरीज़"
+      "hi": "सीरीज़",
+      "vi": "series",
+      "th": "ซีรีส์"
     },
     {
       "ja": "ブックマーク",
@@ -328,7 +366,9 @@
       "it": "segnalibri",
       "id": "markah",
       "sv": "bokmärken",
-      "hi": "बुकमार्क"
+      "hi": "बुकमार्क",
+      "vi": "dấu trang",
+      "th": "บุ๊กมาร์ก"
     },
     {
       "ja": "ランキング",
@@ -344,7 +384,9 @@
       "it": "classifica",
       "id": "peringkat",
       "sv": "topplista",
-      "hi": "रैंकिंग"
+      "hi": "रैंकिंग",
+      "vi": "bảng xếp hạng",
+      "th": "อันดับ"
     },
     {
       "ja": "センシティブ",
@@ -360,7 +402,9 @@
       "it": "contenuti sensibili",
       "id": "konten sensitif",
       "sv": "känsligt innehåll",
-      "hi": "संवेदनशील कंटेंट"
+      "hi": "संवेदनशील कंटेंट",
+      "vi": "nội dung nhạy cảm",
+      "th": "เนื้อหาละเอียดอ่อน"
     },
     {
       "ja": "全年齢",
@@ -376,7 +420,9 @@
       "it": "per tutte le età",
       "id": "semua umur",
       "sv": "alla åldrar",
-      "hi": "सभी उम्र"
+      "hi": "सभी उम्र",
+      "vi": "mọi lứa tuổi",
+      "th": "ทุกวัย"
     },
     {
       "ja": "下書き",
@@ -392,7 +438,9 @@
       "it": "bozza",
       "id": "draf",
       "sv": "utkast",
-      "hi": "ड्राफ़्ट"
+      "hi": "ड्राफ़्ट",
+      "vi": "bản nháp",
+      "th": "ฉบับร่าง"
     },
     {
       "ja": "ガチャ",
@@ -408,7 +456,9 @@
       "it": "gacha",
       "id": "gacha",
       "sv": "gacha",
-      "hi": "गाचा"
+      "hi": "गाचा",
+      "vi": "gacha",
+      "th": "กาชา"
     },
     {
       "ja": "通知",
@@ -424,7 +474,9 @@
       "it": "notifiche",
       "id": "notifikasi",
       "sv": "aviseringar",
-      "hi": "सूचनाएँ"
+      "hi": "सूचनाएँ",
+      "vi": "thông báo",
+      "th": "การแจ้งเตือน"
     },
     {
       "ja": "コメント",
@@ -440,7 +492,9 @@
       "it": "commento",
       "id": "komentar",
       "sv": "kommentar",
-      "hi": "कमेंट"
+      "hi": "कमेंट",
+      "vi": "bình luận",
+      "th": "ความคิดเห็น"
     },
     {
       "ja": "アカウント",
@@ -456,7 +510,9 @@
       "it": "account",
       "id": "akun",
       "sv": "konto",
-      "hi": "अकाउंट"
+      "hi": "अकाउंट",
+      "vi": "tài khoản",
+      "th": "บัญชี"
     },
     {
       "ja": "プロンプト・呪文",
@@ -472,7 +528,9 @@
       "it": "prompt",
       "id": "prompt",
       "sv": "prompt",
-      "hi": "प्रॉम्प्ट"
+      "hi": "प्रॉम्प्ट",
+      "vi": "prompt",
+      "th": "พรอมต์"
     },
     {
       "ja": "ネガティブプロンプト",
@@ -488,7 +546,9 @@
       "it": "prompt negativo",
       "id": "prompt negatif",
       "sv": "negativ prompt",
-      "hi": "नेगेटिव प्रॉम्प्ट"
+      "hi": "नेगेटिव प्रॉम्प्ट",
+      "vi": "negative prompt",
+      "th": "พรอมต์เชิงลบ"
     },
     {
       "ja": "ログイン",
@@ -504,7 +564,9 @@
       "it": "accedi / accesso",
       "id": "masuk",
       "sv": "logga in",
-      "hi": "लॉग इन"
+      "hi": "लॉग इन",
+      "vi": "đăng nhập",
+      "th": "เข้าสู่ระบบ"
     },
     {
       "ja": "動画",
@@ -520,7 +582,9 @@
       "it": "video",
       "id": "video",
       "sv": "video",
-      "hi": "वीडियो"
+      "hi": "वीडियो",
+      "vi": "video",
+      "th": "วิดีโอ"
     },
     {
       "ja": "小説",
@@ -536,7 +600,9 @@
       "it": "romanzo",
       "id": "novel",
       "sv": "novell",
-      "hi": "कहानी"
+      "hi": "कहानी",
+      "vi": "truyện",
+      "th": "นิยาย"
     },
     {
       "ja": "画像",
@@ -552,7 +618,9 @@
       "it": "immagine",
       "id": "gambar",
       "sv": "bild",
-      "hi": "इमेज"
+      "hi": "इमेज",
+      "vi": "hình ảnh",
+      "th": "รูปภาพ"
     },
     {
       "ja": "イベント",
@@ -568,7 +636,9 @@
       "it": "evento",
       "id": "event",
       "sv": "evenemang",
-      "hi": "इवेंट"
+      "hi": "इवेंट",
+      "vi": "sự kiện",
+      "th": "อีเวนต์"
     },
     {
       "ja": "ユーザー",
@@ -584,7 +654,9 @@
       "it": "utente",
       "id": "pengguna",
       "sv": "användare",
-      "hi": "यूज़र"
+      "hi": "यूज़र",
+      "vi": "người dùng",
+      "th": "ผู้ใช้"
     },
     {
       "ja": "タグ",
@@ -600,7 +672,9 @@
       "it": "tag",
       "id": "tag",
       "sv": "tagg",
-      "hi": "टैग"
+      "hi": "टैग",
+      "vi": "thẻ",
+      "th": "แท็ก"
     },
     {
       "ja": "クリエイター報酬",
@@ -616,7 +690,9 @@
       "it": "ricompense per i creator",
       "id": "hadiah kreator",
       "sv": "kreatörsbelöningar",
-      "hi": "क्रिएटर रिवॉर्ड"
+      "hi": "क्रिएटर रिवॉर्ड",
+      "vi": "phần thưởng nhà sáng tạo",
+      "th": "รางวัลครีเอเตอร์"
     },
     {
       "ja": "モデル",
@@ -632,7 +708,9 @@
       "it": "modello",
       "id": "model",
       "sv": "modell",
-      "hi": "मॉडल"
+      "hi": "मॉडल",
+      "vi": "mô hình",
+      "th": "โมเดล"
     },
     {
       "ja": "みんなのモデル",
@@ -648,7 +726,9 @@
       "it": "modelli della community",
       "id": "model komunitas",
       "sv": "communitymodeller",
-      "hi": "कम्युनिटी मॉडल"
+      "hi": "कम्युनिटी मॉडल",
+      "vi": "mô hình cộng đồng",
+      "th": "โมเดลของชุมชน"
     },
     {
       "ja": "コレクション",
@@ -664,7 +744,9 @@
       "it": "raccolta",
       "id": "koleksi",
       "sv": "samling",
-      "hi": "कलेक्शन"
+      "hi": "कलेक्शन",
+      "vi": "bộ sưu tập",
+      "th": "คอลเลกชัน"
     },
     {
       "ja": "設定",
@@ -680,7 +762,9 @@
       "it": "impostazioni",
       "id": "pengaturan",
       "sv": "inställningar",
-      "hi": "सेटिंग्स"
+      "hi": "सेटिंग्स",
+      "vi": "cài đặt",
+      "th": "การตั้งค่า"
     },
     {
       "ja": "プラン",
@@ -696,7 +780,9 @@
       "it": "piano",
       "id": "paket",
       "sv": "abonnemang",
-      "hi": "प्लान"
+      "hi": "प्लान",
+      "vi": "gói",
+      "th": "แพ็กเกจ"
     },
     {
       "ja": "メッセージ",
@@ -712,7 +798,9 @@
       "it": "messaggio",
       "id": "pesan",
       "sv": "meddelande",
-      "hi": "मैसेज"
+      "hi": "मैसेज",
+      "vi": "tin nhắn",
+      "th": "ข้อความ"
     },
     {
       "ja": "アルバム",
@@ -728,7 +816,9 @@
       "it": "album",
       "id": "album",
       "sv": "album",
-      "hi": "एल्बम"
+      "hi": "एल्बम",
+      "vi": "album",
+      "th": "อัลบั้ม"
     },
     {
       "ja": "Lite / Standard / Premium（プラン名）",
@@ -744,7 +834,9 @@
       "it": "Lite / Standard / Premium",
       "id": "Lite / Standard / Premium",
       "sv": "Lite / Standard / Premium",
-      "hi": "Lite / Standard / Premium"
+      "hi": "Lite / Standard / Premium",
+      "vi": "Lite / Standard / Premium",
+      "th": "Lite / Standard / Premium"
     },
     {
       "ja": "AI評価",
@@ -760,7 +852,9 @@
       "it": "valutazione IA",
       "id": "penilaian AI",
       "sv": "AI-bedömning",
-      "hi": "AI रेटिंग"
+      "hi": "AI रेटिंग",
+      "vi": "đánh giá AI",
+      "th": "คะแนน AI"
     },
     {
       "ja": "プロバイダー（IP 確認ページ）",
@@ -777,7 +871,9 @@
       "it": "provider internet",
       "id": "penyedia layanan internet",
       "sv": "internetleverantör",
-      "hi": "इंटरनेट सेवा प्रदाता"
+      "hi": "इंटरनेट सेवा प्रदाता",
+      "vi": "nhà cung cấp dịch vụ Internet",
+      "th": "ผู้ให้บริการอินเทอร์เน็ต"
     },
     {
       "ja": "AIフォト",
@@ -793,7 +889,9 @@
       "it": "foto IA",
       "id": "foto AI",
       "sv": "AI-foton",
-      "hi": "AI फ़ोटो"
+      "hi": "AI फ़ोटो",
+      "vi": "ảnh AI",
+      "th": "ภาพถ่าย AI"
     },
     {
       "ja": "プロフィール",
@@ -809,7 +907,9 @@
       "it": "profilo",
       "id": "profil",
       "sv": "profil",
-      "hi": "प्रोफ़ाइल"
+      "hi": "प्रोफ़ाइल",
+      "vi": "hồ sơ",
+      "th": "โปรไฟล์"
     },
     {
       "ja": "宣伝枠",
@@ -825,7 +925,9 @@
       "it": "spazio promozionale",
       "id": "slot promosi",
       "sv": "kampanjplats",
-      "hi": "प्रमोशन स्लॉट"
+      "hi": "प्रमोशन स्लॉट",
+      "vi": "vị trí quảng bá",
+      "th": "พื้นที่โปรโมต"
     },
     {
       "ja": "アイコン枠",
@@ -841,7 +943,9 @@
       "it": "cornice avatar",
       "id": "bingkai avatar",
       "sv": "avatarram",
-      "hi": "अवतार फ़्रेम"
+      "hi": "अवतार फ़्रेम",
+      "vi": "khung ảnh đại diện",
+      "th": "กรอบรูปโปรไฟล์"
     },
     {
       "ja": "利用規約",
@@ -857,7 +961,9 @@
       "it": "termini di utilizzo",
       "id": "ketentuan penggunaan",
       "sv": "användarvillkor",
-      "hi": "उपयोग की शर्तें"
+      "hi": "उपयोग की शर्तें",
+      "vi": "điều khoản sử dụng",
+      "th": "ข้อกำหนดการใช้งาน"
     },
     {
       "ja": "連携",
@@ -874,7 +980,9 @@
       "it": "collegare / collegamento",
       "id": "tautkan / penautan",
       "sv": "koppla / koppling",
-      "hi": "लिंक करना"
+      "hi": "लिंक करना",
+      "vi": "liên kết",
+      "th": "เชื่อมต่อ / เชื่อมโยง"
     }
   ],
   "style": {
@@ -889,6 +997,8 @@
     "it": "Address the user informally as «tu». Buttons: short imperative or infinitive (Salva). Quotes “ ”. Never use 「」 or ・.",
     "id": "Address the user as «Anda» (never kamu/-mu). Natural, short UI Indonesian. Quotes “ ”. Never use 「」 or ・.",
     "sv": "Address the user as «du». Buttons: imperative (Spara). Quotes ” ”. Never use 「」 or ・.",
-    "hi": "Hindi in Devanagari. Address the user as «आप». Use the English loanwords Indian apps use, written in Devanagari (इमेज, प्रॉम्प्ट, सेटिंग्स). Western digits. Never use 「」 or ・."
+    "hi": "Hindi in Devanagari. Address the user as «आप». Use the English loanwords Indian apps use, written in Devanagari (इमेज, प्रॉम्प्ट, सेटिंग्स). Western digits. Never use 「」 or ・.",
+    "vi": "Vietnamese. Address the user as «bạn» consistently (never quý khách/anh/chị). Natural, short UI Vietnamese with full diacritics. Buttons: short verb phrase (Lưu, Đăng). Quotes “ ”. Never use 「」 or ・.",
+    "th": "Thai. Casual-neutral UI tone like popular Thai apps: never end sentences with ค่ะ/ครับ/คะ, avoid overly formal words (กรุณา only in warnings). Address the user as คุณ only when needed. Buttons: short verbs (บันทึก, โพสต์). Use common English loanwords in Thai script (โพสต์, พรอมต์). Western digits. Quotes “ ”. Never use 「」 or ・."
   }
 }

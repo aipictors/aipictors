@@ -2054,7 +2054,7 @@ msgstr "Сортировка"
 
 #: app/routes/($lang)._main.plus._index/components/pass-plan-description.tsx
 msgid "ログインして登録する{targetPlan}"
-msgstr "Войти и оформить {targetPlan}"
+msgstr "Оформить {targetPlan}"
 
 #: app/routes/($lang).generation._index/components/generation-view/generation-side-nav.tsx
 msgid "メニューを開く"
@@ -19821,7 +19821,7 @@ msgstr "{imageCount, plural, one {{imageCount} изображение} few {{ima
 
 #: app/routes/($lang)._main.plus._index/route.tsx
 msgid "上位プランへの変更は日割りの差額だけで切り替わります。"
-msgstr "При переходе на более высокий тариф оплачивается только разница за оставшиеся дни."
+msgstr " При переходе на более высокий тариф оплачивается только разница за оставшиеся дни."
 
 #: app/routes/($lang)._main.plus._index/components/plus-frame-showcase.tsx
 msgid "黄金の月桂冠"
