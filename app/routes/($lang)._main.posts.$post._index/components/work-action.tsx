@@ -1,5 +1,5 @@
 import { useLingui } from "@lingui/react/macro"
-import { Suspense, useContext } from "react"
+import { useContext } from "react"
 import { LikeButton } from "~/components/like-button"
 import { DialogLikeButton } from "~/components/work/dialog-like-button"
 import { AuthContext } from "~/contexts/auth-context"
@@ -124,13 +124,12 @@ export function WorkAction(props: Props) {
               isUsedShortcutKey={true}
               isTargetUserBlocked={props.isTargetUserBlocked}
             />
-            <Suspense fallback={null}>
-              <RecommendButton
-                workId={props.targetWorkId}
-                ownerUserId={props.targetWorkOwnerUserId}
-                isRecommended={props.isRecommended}
-              />
-            </Suspense>
+            {/* Suspense で囲まない（遅延読み込みではないので不要。囲むと hydration が終わる前のログイン状態の更新でこの枠を作り直し、React error #421 になっていた） */}
+            <RecommendButton
+              workId={props.targetWorkId}
+              ownerUserId={props.targetWorkOwnerUserId}
+              isRecommended={props.isRecommended}
+            />
             {!props.isHideEditButton && (
               <WorkEditorButton
                 targetWorkId={props.targetWorkId}
