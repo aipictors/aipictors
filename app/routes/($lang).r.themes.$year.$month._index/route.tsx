@@ -14,6 +14,7 @@ import { getJstDate } from "~/utils/jst-date"
 import { SensitiveThemeContainer } from "~/routes/($lang)._main.themes._index/components/sensitive-theme-container"
 import { config, META } from "~/config"
 import { createSensitiveMeta } from "~/utils/create-sensitive-meta"
+import { createThemeMonthMeta } from "~/utils/theme-meta"
 
 export async function loader(props: LoaderFunctionArgs) {
   if (props.params.year === undefined) {
@@ -80,46 +81,50 @@ export async function loader(props: LoaderFunctionArgs) {
 
   const formatDate = (date: Date) => date.toISOString().split("T")[0]
 
-  const [dailyThemesResp, todayThemesResp, afterSevenDayThemesResp, dailyBeforeThemes] =
-    await Promise.all([
-      loaderClient.query({
-        query: dailyThemesQuery,
-        variables: {
-          offset: 0,
-          limit: 31,
-          where: { year: year, month: month },
+  const [
+    dailyThemesResp,
+    todayThemesResp,
+    afterSevenDayThemesResp,
+    dailyBeforeThemes,
+  ] = await Promise.all([
+    loaderClient.query({
+      query: dailyThemesQuery,
+      variables: {
+        offset: 0,
+        limit: 31,
+        where: { year: year, month: month },
+      },
+    }),
+    loaderClient.query({
+      query: dailyThemesQuery,
+      variables: {
+        offset: 0,
+        limit: 32,
+        where: { year: todayYear, month: todayMonth, day: todayDay },
+      },
+    }),
+    loaderClient.query({
+      query: dailyThemesQuery,
+      variables: {
+        offset: 0,
+        limit: 7,
+        where: { startDate, endDate },
+      },
+    }),
+    loaderClient.query({
+      query: dailyThemesQuery,
+      variables: {
+        offset: 0,
+        limit: 14,
+        where: {
+          startDate: formatDate(sevenDaysAgo),
+          endDate: formatDate(sevenDaysAfter),
+          orderBy: "DATE_STARTED",
+          sort: "ASC",
         },
-      }),
-      loaderClient.query({
-        query: dailyThemesQuery,
-        variables: {
-          offset: 0,
-          limit: 32,
-          where: { year: todayYear, month: todayMonth, day: todayDay },
-        },
-      }),
-      loaderClient.query({
-        query: dailyThemesQuery,
-        variables: {
-          offset: 0,
-          limit: 7,
-          where: { startDate, endDate },
-        },
-      }),
-      loaderClient.query({
-        query: dailyThemesQuery,
-        variables: {
-          offset: 0,
-          limit: 14,
-          where: {
-            startDate: formatDate(sevenDaysAgo),
-            endDate: formatDate(sevenDaysAfter),
-            orderBy: "DATE_STARTED",
-            sort: "ASC",
-          },
-        },
-      }),
-    ])
+      },
+    }),
+  ])
 
   const todayTheme = todayThemesResp.data.dailyThemes[0] ?? null
   const subjectId = todayTheme ? Number(todayTheme.id) : null
@@ -153,8 +158,21 @@ export async function loader(props: LoaderFunctionArgs) {
   }
 }
 
-export const meta: MetaFunction = (props) => {
-  return createSensitiveMeta(META.SENSITIVE_THEMES, undefined, props.params.lang)
+export const meta: MetaFunction<typeof loader> = (props) => {
+  if (props.data === undefined) {
+    return createSensitiveMeta(
+      META.SENSITIVE_THEMES,
+      undefined,
+      props.params.lang,
+    )
+  }
+  return createThemeMonthMeta({
+    lang: props.params.lang,
+    year: props.data.year,
+    month: props.data.month,
+    page: props.data.page,
+    isSensitive: true,
+  })
 }
 
 export const headers: HeadersFunction = () => ({
@@ -164,7 +182,7 @@ export const headers: HeadersFunction = () => ({
 /**
  * その月のテーマ一覧
  */
-export default function MonthThemes () {
+export default function MonthThemes() {
   const params = useParams()
 
   if (params.year === undefined) {

@@ -956,6 +956,11 @@ msgstr "Dejaste de seguir"
 msgid "伝説級"
 msgstr "Legendaria"
 
+#: app/utils/theme-meta.ts
+msgctxt "meta"
+msgid "お題「{theme}」のAIイラスト（{date}）"
+msgstr "Arte con IA para el tema del día \"{theme}\" ({date})"
+
 #: app/utils/leave-survey.ts
 msgid "Midjourney"
 msgstr "Midjourney"
@@ -5065,6 +5070,11 @@ msgstr "El 2.5D está entre la ilustración 2D y el fotorrealismo. En Aipictors,
 msgid "タグ一覧"
 msgstr "Todas las etiquetas"
 
+#: app/utils/theme-meta.ts
+msgctxt "meta"
+msgid "R18お題「{theme}」のAIイラスト（{date}）"
+msgstr "Arte con IA R18 para el tema del día \"{theme}\" ({date})"
+
 #: app/components/seo-hubs/seo-hub-view.tsx
 msgid "関連するタグ"
 msgstr "Etiquetas relacionadas"
@@ -5887,6 +5897,11 @@ msgstr "Cambia y guárdalos para que se muestren como tu recomendación."
 #: app/routes/($lang).settings.profile/components/setting-profile-form.tsx
 msgid "動くアイコン・ヘッダー（GIF・APNG・アニメーション WebP）は Aipictors+ の特典です。今回は静止画として登録します"
 msgstr "Los iconos y encabezados animados (GIF, APNG, WebP animado) son un beneficio de Aipictors+. Esta imagen se añadirá como imagen fija"
+
+#: app/utils/theme-meta.ts
+msgctxt "meta"
+msgid "{date}のお題「{theme}」に投稿された18歳以上の方向けのAIイラスト{count}件。毎日変わるお題に沿ったR18 AIイラストを見られます。"
+msgstr "{count} ilustraciones con IA para mayores de 18 publicadas para el tema del día \"{theme}\" el {date}. Explora arte con IA R18 creado para el tema de cada día."
 
 #. placeholder {0}: (pixels / 1_000_000).toFixed(1)
 #: app/routes/($lang).generation._index/components/config-view/generation-config-custom-size.tsx
@@ -10302,6 +10317,11 @@ msgstr "No se encontraron obras"
 msgid "画像から生成（元画像ベース）"
 msgstr "Generar a partir de imagen (imagen base)"
 
+#: app/utils/create-meta.ts
+msgctxt "meta"
+msgid "Aipictors（AIピクターズ）- AIイラスト・AI画像の投稿・生成サイト"
+msgstr "Aipictors - Comunidad de arte con IA y generador de imágenes gratis"
+
 #: app/routes/($lang).generation._index/hooks/use-generation-plan-hint.ts
 msgid "生成できました。プランなら同じ1回で4枚まとめて作れます（初月半額）"
 msgstr "¡Generación completada! Con un plan, puedes generar 4 imágenes a la vez en un solo intento (primer mes a mitad de precio)."
@@ -10326,6 +10346,11 @@ msgstr "Todos los tipos de ranking"
 #: app/components/trial-terms.tsx
 msgid "7日間無料、その後 ¥480/月（税込）{usd}で自動更新。お試し中に解約すれば料金はかかりません。カードの登録が必要です。"
 msgstr "Gratis durante 7 días, luego ¥480/mes ({usd}, impuestos incluidos) con renovación automática. Si cancelas durante la prueba no se te cobrará. Requiere registrar una tarjeta."
+
+#: app/utils/theme-meta.ts
+msgctxt "meta"
+msgid "{date}のお題一覧・AIイラスト"
+msgstr "Temas del día y arte con IA de {date}"
 
 #: app/routes/($lang)._main.help._index/components/help-article.tsx
 msgid "投稿・AI 画像生成・コインと推し・クリエイター報酬・有料リクエスト・プランまで。章ごとにぴくたーちゃんの 4 コマで解説しています。"
@@ -19016,6 +19041,11 @@ msgctxt "gacha-prize"
 msgid "ステッチの入った布のふちと、上の真ん中の星"
 msgstr "Borde de tela cosida con una estrella en la parte superior central"
 
+#: app/utils/theme-meta.ts
+msgctxt "meta"
+msgid "{date}の毎日のお題と、お題に沿って投稿されたAIイラストの一覧です。Aipictorsでは毎日0時にお題が変わります。"
+msgstr "Los temas del día de {date} y las ilustraciones con IA publicadas para ellos. En Aipictors el tema cambia cada día a medianoche (JST)."
+
 #: app/routes/($lang).settings.discord/components/discord-link-page.tsx
 msgid "設定を見る"
 msgstr "Ver ajustes"
@@ -20331,6 +20361,11 @@ msgstr "Gemini Nano Banana está disponible en el plan Lite o superior, y Nano B
 #: app/components/user/follow-relation-view.tsx
 msgid "最近更新した順"
 msgstr "Actualizados recientemente"
+
+#: app/utils/theme-meta.ts
+msgctxt "meta"
+msgid "{date}のお題「{theme}」に投稿されたAIイラスト{count}件。Aipictorsでは毎日0時にお題が変わり、お題に沿ったAIイラストを誰でも投稿できます。"
+msgstr "{count} ilustraciones con IA publicadas para el tema del día \"{theme}\" el {date}. En Aipictors el tema cambia cada día a medianoche (JST) y cualquiera puede publicar arte con IA sobre él."
 
 #: app/routes/($lang).generation._index/components/config-view/generation-config-output.tsx
 msgid "画像から生成は1枚ずつ"
@@ -23340,6 +23375,11 @@ msgstr "Leído"
 msgid "モデル（LoRA・チェックポイント）"
 msgstr "Modelos (LoRA y checkpoints)"
 
+#: app/utils/theme-meta.ts
+msgctxt "meta"
+msgid "{date}のR18お題一覧・AIイラスト"
+msgstr "Temas del día R18 y arte con IA de {date}"
+
 #: app/components/model-library/model-library-upload-panel.tsx
 #: app/routes/($lang)._main.models.upload/components/user-model-upload-form.tsx
 #: app/routes/($lang).generation._index/components/in-progress-generation-card.tsx
@@ -23799,9 +23839,9 @@ msgid "This page is displayed when the settings are completed"
 msgstr "¡Has completado los ajustes con éxito!"
 
 #: app/utils/create-meta.ts
-msgctxt "meta"
-msgid "AI画像投稿サイト・生成サイト"
-msgstr "Sitio de publicación y generación de imágenes por IA"
+#~ msgctxt "meta"
+#~ msgid "AI画像投稿サイト・生成サイト"
+#~ msgstr "Sitio de publicación y generación de imágenes por IA"
 
 #: app/routes/($lang).settings._index/components/settings-navigation.tsx
 #: app/routes/($lang).settings._index/utils/settings-pages.ts
@@ -34303,6 +34343,11 @@ msgstr "Monedas y apoyo"
 msgctxt "meta"
 msgid "お問い合わせ"
 msgstr "Contacto"
+
+#: app/utils/theme-meta.ts
+msgctxt "meta"
+msgid "{date}の毎日のお題に沿って投稿された、18歳以上の方向けのAIイラストの一覧です。"
+msgstr "Ilustraciones con IA para mayores de 18 publicadas para cada tema del día de {date}."
 
 #: app/routes/($lang)._main.new.profile._index/components/new-profile-editor-form.tsx
 msgid "もっと設定する（任意）"

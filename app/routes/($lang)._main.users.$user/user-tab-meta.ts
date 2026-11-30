@@ -48,7 +48,7 @@ export const createUserTabMeta =
         enTitle: `${r18En}${en} by ${name} (@${user.login})${pageEn}`,
         description: `${name}（@${user.login}）さんがAipictorsに投稿した${r18Ja}${ja}の一覧です。`,
         enDescription: `${r18En}${en} posted by ${name} (@${user.login}) on Aipictors.`,
-        url: user.headerImageUrl ?? user.iconUrl ?? "",
+        url: user.headerImageUrl || user.iconUrl || "",
       },
       props.params.lang,
     )

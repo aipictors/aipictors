@@ -1,12 +1,18 @@
-import type { HeadersFunction, LoaderFunctionArgs } from "@remix-run/cloudflare"
+import type {
+  HeadersFunction,
+  LoaderFunctionArgs,
+  MetaFunction,
+} from "@remix-run/cloudflare"
 import { useLoaderData } from "@remix-run/react"
 import { graphql } from "gql.tada"
 import { PhotoAlbumWorkFragment } from "~/components/responsive-photo-works-album"
-import { config } from "~/config"
+import { config, META } from "~/config"
 import { loaderClient } from "~/lib/loader-client"
 import { ThemeContainer } from "~/routes/($lang)._main.themes._index/components/theme-container"
 import { ThemeWorkFragment } from "~/routes/($lang)._main.themes.$year.$month.$day._index/components/theme-article"
+import { createMeta } from "~/utils/create-meta"
 import { getJstDate } from "~/utils/jst-date"
+import { createThemeDayMeta } from "~/utils/theme-meta"
 import { toListWorks } from "~/utils/to-list-works"
 
 export async function loader(props: LoaderFunctionArgs) {
@@ -160,6 +166,26 @@ export async function loader(props: LoaderFunctionArgs) {
     tab,
     themeId: Number(targetThemesResp.data.dailyThemes[0].id),
   }
+}
+
+export const meta: MetaFunction<typeof loader> = (props) => {
+  if (props.data === undefined) {
+    return createMeta(META.THEMES, undefined, props.params.lang)
+  }
+  const [theme = null] = props.data.targetThemesResp
+  const [firstWork = null] = props.data.worksResp.data.works
+  return createThemeDayMeta({
+    lang: props.params.lang,
+    year: props.data.year,
+    month: props.data.month,
+    day: props.data.day,
+    theme,
+    worksCount: props.data.worksResp.data.worksCount,
+    page: props.data.page,
+    imageUrl: firstWork?.largeThumbnailImageURL || null,
+    isSensitive: false,
+    fallback: META.THEMES,
+  })
 }
 
 export const headers: HeadersFunction = () => ({

@@ -12,6 +12,7 @@ import { SensitiveThemeContainer } from "~/routes/($lang)._main.themes._index/co
 import { ThemeWorkFragment } from "~/routes/($lang)._main.themes.$year.$month.$day._index/components/theme-article"
 import { createSensitiveMeta } from "~/utils/create-sensitive-meta"
 import { getJstDate } from "~/utils/jst-date"
+import { createThemeDayMeta } from "~/utils/theme-meta"
 import { toListWorks } from "~/utils/to-list-works"
 
 export async function loader(props: LoaderFunctionArgs) {
@@ -167,12 +168,27 @@ export async function loader(props: LoaderFunctionArgs) {
   }
 }
 
-export const meta: MetaFunction = (props) => {
-  return createSensitiveMeta(
-    META.SENSITIVE_THEMES,
-    undefined,
-    props.params.lang,
-  )
+export const meta: MetaFunction<typeof loader> = (props) => {
+  if (props.data === undefined) {
+    return createSensitiveMeta(
+      META.SENSITIVE_THEMES,
+      undefined,
+      props.params.lang,
+    )
+  }
+  const [theme = null] = props.data.targetThemesResp
+  return createThemeDayMeta({
+    lang: props.params.lang,
+    year: props.data.year,
+    month: props.data.month,
+    day: props.data.day,
+    theme,
+    worksCount: props.data.worksResp.data.worksCount,
+    page: props.data.page,
+    imageUrl: null,
+    isSensitive: true,
+    fallback: META.SENSITIVE_THEMES,
+  })
 }
 
 export const headers: HeadersFunction = () => ({

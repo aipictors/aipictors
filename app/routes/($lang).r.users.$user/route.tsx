@@ -29,7 +29,6 @@ import {
 } from "~/routes/($lang)._main.users.$user._index/components/user-tabs"
 import { createSensitiveMeta } from "~/utils/create-sensitive-meta"
 import { toHasSensitiveProfile } from "~/utils/has-sensitive-profile"
-import { withIconUrlFallback } from "~/utils/with-icon-url-fallback"
 
 export async function loader(props: LoaderFunctionArgs) {
   if (props.params.user === undefined) {
@@ -90,7 +89,7 @@ export const meta: MetaFunction<typeof loader> = (props) => {
   const r18WorksCount = props.data.r18WorksCount
   const countText = r18WorksCount.toLocaleString()
 
-  const iconUrl = user.iconUrl !== null ? withIconUrlFallback(user.iconUrl) : ""
+  const iconUrl = user.iconUrl || ""
 
   return createSensitiveMeta(
     // R18 の作品がないページは全年齢のページと中身が変わらないので検索エンジンに載せない
@@ -106,7 +105,7 @@ export const meta: MetaFunction<typeof loader> = (props) => {
           : `${user.name} (@${login}) - R18 works`,
       description: `${user.name}（@${login}）さんがAipictorsに投稿した18歳以上の方向けのAIイラスト・AI画像の一覧です（${countText}作品）。人気の作品やプロンプトを見られます。`,
       enDescription: `${countText} adult AI illustrations and images posted by ${user.name} (@${login}) on Aipictors, for people aged 18 and over.`,
-      url: user.headerImageUrl ?? iconUrl,
+      url: user.headerImageUrl || iconUrl,
     },
     props.params.lang,
   )

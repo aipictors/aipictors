@@ -64,7 +64,6 @@ export function createMeta(
     )
   }
 
-  const catchphrase = i18n._(siteMessages.catchphrase)
   const baseTitle = resolveText(metaTitle, metaEnTitle)
   const pageTitle =
     pageNumber > 1
@@ -73,14 +72,21 @@ export function createMeta(
           values: { title: baseTitle, page: String(pageNumber) },
         })
       : baseTitle
+  // 各ページはページの名前の後ろにサイト名だけ付ける。以前はキャッチコピーも付けていて、どのページも 50〜180 文字になり、
+  // 検索結果ではページの名前の途中で切られていた。キャッチコピーはトップのタイトル（siteMessages.topTitle）にだけ入れる
   const title =
     pageTitle.length > 0
-      ? `${pageTitle} - ${metadata.nameEN} - ${catchphrase}`
-      : `${metadata.nameEN} - ${catchphrase}`
+      ? `${pageTitle} - ${metadata.nameEN}`
+      : i18n._(siteMessages.topTitle)
 
-  const imageUrl = metaImage?.length
+  // 画像の URL の変数が空（ヘッダー画像のないユーザーなど）のときも既定の画像にする（空の og:image を出していた）
+  const resolvedImageUrl = metaImage?.length
     ? replacePlaceholders(metaImage)
     : metaImage
+  const imageUrl =
+    resolvedImageUrl && resolvedImageUrl.length > 0
+      ? resolvedImageUrl
+      : config.defaultOgpImageUrl
 
   // 改行や連続した空白は検索結果のスニペットで崩れるので 1 つの空白にまとめる
   const normalizeText = (text: string) => text.replace(/\s+/g, " ").trim()
@@ -94,10 +100,7 @@ export function createMeta(
         : i18n._(siteMessages.description),
   )
 
-  const description =
-    descriptionText.length > 155
-      ? `${descriptionText.substring(0, 152)}...`
-      : descriptionText
+  const description = truncateDescription(descriptionText)
 
   const metaTags = [
     { title: title },
@@ -138,11 +141,30 @@ export function createMeta(
   return metaTags
 }
 
+/** description の最大の長さ（検索結果に出るのは日本語で 120 文字前後・英語で 155 文字前後） */
+const DESCRIPTION_MAX_LENGTH = 155
+
+/**
+ * 長い description を切る。空白で区切る言語は単語の途中で切らない（以前は「in t...」のように切れていた）
+ */
+export function truncateDescription(text: string) {
+  if (text.length <= DESCRIPTION_MAX_LENGTH) return text
+  const cut = text.slice(0, DESCRIPTION_MAX_LENGTH - 1)
+  const lastSpace = cut.lastIndexOf(" ")
+  const isMidWord = /\S/.test(text.charAt(DESCRIPTION_MAX_LENGTH - 1))
+  const trimmed =
+    isMidWord && lastSpace >= DESCRIPTION_MAX_LENGTH - 40
+      ? cut.slice(0, lastSpace)
+      : cut
+  return `${trimmed.replace(/[\s,.、。・|｜:：…-]+$/u, "")}…`
+}
+
 /** サイトのキャッチコピー・説明（日本語は metadata の JA と同じ文。英語などは訳のファイル） */
 export const siteMessages = {
   pagedTitle: msg({ message: "{title}（{page}ページ目）", context: "meta" }),
-  catchphrase: msg({
-    message: "AI画像投稿サイト・生成サイト",
+  /** トップ（タイトルが空のページ）のタイトル。ほかのページは「ページの名前 - Aipictors」 */
+  topTitle: msg({
+    message: "Aipictors（AIピクターズ）- AIイラスト・AI画像の投稿・生成サイト",
     context: "meta",
   }),
   description: msg({
@@ -156,14 +178,8 @@ export const siteMessages = {
 export const metadata = {
   nameJA: "Aipictors",
   nameEN: "Aipictors",
-  get titleJA() {
-    return `${this.nameJA} - ${this.catchphraseJA}`
-  },
-  get titleEN() {
-    return `${this.nameEN} - ${this.catchphraseEN}`
-  },
-  catchphraseJA: "AI画像投稿サイト・生成サイト",
-  catchphraseEN: "AI Illustration & Generation",
+  titleJA: "Aipictors（AIピクターズ）- AIイラスト・AI画像の投稿・生成サイト",
+  titleEN: "Aipictors - AI Art Community & Free AI Image Generator",
   descriptionJA:
     "AI画像投稿サイト・生成サイト「Aipictors」で作品を公開してみよう！AIイラスト、AIフォト、AIグラビアなどプロンプトが数多く投稿されています！数十万作品の中からお気に入りの作品を見つけよう！",
   descriptionEN:

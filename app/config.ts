@@ -519,7 +519,7 @@ export const META: { [key: string]: MetaData } = {
     isIndex: true,
   },
   HOME: {
-    // 空にするとサイト名だけのタイトル（Aipictors - AI画像投稿サイト・生成サイト）になる
+    // 空にするとトップのタイトル（create-meta.ts の siteMessages.topTitle）になる
     title: "",
     enTitle: "",
     description: msg({

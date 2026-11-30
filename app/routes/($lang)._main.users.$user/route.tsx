@@ -100,7 +100,8 @@ export const meta: MetaFunction<typeof loader> = (props) => {
   const name = user.name.length > 0 ? user.name : user.login
   const worksCount = user.worksCount.toLocaleString()
 
-  const iconUrl = user.iconUrl !== null ? withIconUrlFallback(user.iconUrl) : ""
+  // アイコンのないユーザーは仮のアイコンではなく既定の OGP 画像にする（createMeta）
+  const iconUrl = user.iconUrl || ""
   const biography = toDescription(user.biography ?? "")
   const enBiography = toDescription(user.enBiography || user.biography || "")
 
@@ -116,15 +117,16 @@ export const meta: MetaFunction<typeof loader> = (props) => {
         user.worksCount > 0
           ? `${name} (@${user.login}) - AI illustrations (${worksCount} works)`
           : `${name} (@${user.login})`,
+      // 作品数などの要約を先に置き、自己紹介はその後ろ（以前は自己紹介が先で、長いと要約が検索結果から切れていた）
       description:
         biography.length > 0
-          ? `${biography} ｜ ${name}さんがAipictorsに投稿したAIイラスト・AI画像${worksCount}作品を見られます。`
+          ? `${name}（@${user.login}）さんのAIイラスト・AI画像${worksCount}作品。${biography}`
           : `${name}（@${user.login}）さんがAipictorsに投稿したAIイラスト・AI画像の作品一覧です。${worksCount}作品・フォロワー${user.followersCount.toLocaleString()}人。人気の作品やプロンプト、シリーズ、モデルを見られます。`,
       enDescription:
         enBiography.length > 0
-          ? `${enBiography} | ${worksCount} AI illustrations by ${name} on Aipictors.`
+          ? `${worksCount} AI illustrations by ${name} (@${user.login}) on Aipictors. ${enBiography}`
           : `AI illustrations and AI images posted by ${name} (@${user.login}) on Aipictors. ${worksCount} works, ${user.followersCount.toLocaleString()} followers.`,
-      url: user.headerImageUrl ?? iconUrl,
+      url: user.headerImageUrl || iconUrl,
     },
     props.params.lang,
   )

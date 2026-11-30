@@ -956,6 +956,11 @@ msgstr "已取消追蹤"
 msgid "伝説級"
 msgstr "傳說級"
 
+#: app/utils/theme-meta.ts
+msgctxt "meta"
+msgid "お題「{theme}」のAIイラスト（{date}）"
+msgstr "每日主題「{theme}」的 AI 插畫（{date}）"
+
 #: app/utils/leave-survey.ts
 msgid "Midjourney"
 msgstr "Midjourney"
@@ -5065,6 +5070,11 @@ msgstr "2.5D 是介於 2D 插畫與寫實之間的表現。在 Aipictors，發�
 msgid "タグ一覧"
 msgstr "所有標籤"
 
+#: app/utils/theme-meta.ts
+msgctxt "meta"
+msgid "R18お題「{theme}」のAIイラスト（{date}）"
+msgstr "R18 每日主題「{theme}」的 AI 插畫（{date}）"
+
 #: app/components/seo-hubs/seo-hub-view.tsx
 msgid "関連するタグ"
 msgstr "相關標籤"
@@ -5887,6 +5897,11 @@ msgstr "修改並儲存後，會顯示為你的推薦設定。"
 #: app/routes/($lang).settings.profile/components/setting-profile-form.tsx
 msgid "動くアイコン・ヘッダー（GIF・APNG・アニメーション WebP）は Aipictors+ の特典です。今回は静止画として登録します"
 msgstr "動態頭像與封面圖（GIF、APNG、動態 WebP）是 Aipictors+ 的專屬福利。這張圖片將以靜態圖片設定"
+
+#: app/utils/theme-meta.ts
+msgctxt "meta"
+msgid "{date}のお題「{theme}」に投稿された18歳以上の方向けのAIイラスト{count}件。毎日変わるお題に沿ったR18 AIイラストを見られます。"
+msgstr "{date}的每日主題「{theme}」共有 {count} 件限 18 歲以上的 AI 插畫投稿。可以瀏覽依每日主題創作的 R18 AI 插畫。"
 
 #. placeholder {0}: (pixels / 1_000_000).toFixed(1)
 #: app/routes/($lang).generation._index/components/config-view/generation-config-custom-size.tsx
@@ -10302,6 +10317,11 @@ msgstr "找不到作品"
 msgid "画像から生成（元画像ベース）"
 msgstr "以圖生圖（以原圖為基礎）"
 
+#: app/utils/create-meta.ts
+msgctxt "meta"
+msgid "Aipictors（AIピクターズ）- AIイラスト・AI画像の投稿・生成サイト"
+msgstr "Aipictors - AI 插畫與 AI 圖片發布、生成網站"
+
 #: app/routes/($lang).generation._index/hooks/use-generation-plan-hint.ts
 msgid "生成できました。プランなら同じ1回で4枚まとめて作れます（初月半額）"
 msgstr "生成完成。訂閱方案同樣一次可生成 4 張（首月半價）"
@@ -10326,6 +10346,11 @@ msgstr "所有排行榜類型"
 #: app/components/trial-terms.tsx
 msgid "7日間無料、その後 ¥480/月（税込）{usd}で自動更新。お試し中に解約すれば料金はかかりません。カードの登録が必要です。"
 msgstr "免費 7 天，之後以 ¥480／月（含稅）{usd}自動續訂。在試用期間取消則不會收費。需要登錄信用卡。"
+
+#: app/utils/theme-meta.ts
+msgctxt "meta"
+msgid "{date}のお題一覧・AIイラスト"
+msgstr "{date}的每日主題一覽與 AI 插畫"
 
 #: app/routes/($lang)._main.help._index/components/help-article.tsx
 msgid "投稿・AI 画像生成・コインと推し・クリエイター報酬・有料リクエスト・プランまで。章ごとにぴくたーちゃんの 4 コマで解説しています。"
@@ -19016,6 +19041,11 @@ msgctxt "gacha-prize"
 msgid "ステッチの入った布のふちと、上の真ん中の星"
 msgstr "帶縫線的布料邊緣，正上方有一顆星"
 
+#: app/utils/theme-meta.ts
+msgctxt "meta"
+msgid "{date}の毎日のお題と、お題に沿って投稿されたAIイラストの一覧です。Aipictorsでは毎日0時にお題が変わります。"
+msgstr "{date}的每日主題，以及依主題投稿的 AI 插畫一覽。Aipictors 的主題每天 0 點更新。"
+
 #: app/routes/($lang).settings.discord/components/discord-link-page.tsx
 msgid "設定を見る"
 msgstr "查看設定"
@@ -20331,6 +20361,11 @@ msgstr "Gemini Nano Banana 需 Lite 以上方案，Nano Banana 2 需 Standard �
 #: app/components/user/follow-relation-view.tsx
 msgid "最近更新した順"
 msgstr "最近更新"
+
+#: app/utils/theme-meta.ts
+msgctxt "meta"
+msgid "{date}のお題「{theme}」に投稿されたAIイラスト{count}件。Aipictorsでは毎日0時にお題が変わり、お題に沿ったAIイラストを誰でも投稿できます。"
+msgstr "{date}的每日主題「{theme}」共有 {count} 件 AI 插畫投稿。Aipictors 的主題每天 0 點更新，任何人都可以依主題投稿 AI 插畫。"
 
 #: app/routes/($lang).generation._index/components/config-view/generation-config-output.tsx
 msgid "画像から生成は1枚ずつ"
@@ -23340,6 +23375,11 @@ msgstr "已讀"
 msgid "モデル（LoRA・チェックポイント）"
 msgstr "模型（LoRA 與 checkpoint）"
 
+#: app/utils/theme-meta.ts
+msgctxt "meta"
+msgid "{date}のR18お題一覧・AIイラスト"
+msgstr "{date}的 R18 每日主題一覽與 AI 插畫"
+
 #: app/components/model-library/model-library-upload-panel.tsx
 #: app/routes/($lang)._main.models.upload/components/user-model-upload-form.tsx
 #: app/routes/($lang).generation._index/components/in-progress-generation-card.tsx
@@ -23799,9 +23839,9 @@ msgid "This page is displayed when the settings are completed"
 msgstr "設定完成時顯示的頁面"
 
 #: app/utils/create-meta.ts
-msgctxt "meta"
-msgid "AI画像投稿サイト・生成サイト"
-msgstr "AI 圖片發布與生成網站"
+#~ msgctxt "meta"
+#~ msgid "AI画像投稿サイト・生成サイト"
+#~ msgstr "AI 圖片發布與生成網站"
 
 #: app/routes/($lang).settings._index/components/settings-navigation.tsx
 #: app/routes/($lang).settings._index/utils/settings-pages.ts
@@ -34303,6 +34343,11 @@ msgstr "金幣與應援"
 msgctxt "meta"
 msgid "お問い合わせ"
 msgstr "聯絡我們"
+
+#: app/utils/theme-meta.ts
+msgctxt "meta"
+msgid "{date}の毎日のお題に沿って投稿された、18歳以上の方向けのAIイラストの一覧です。"
+msgstr "{date}依每日主題投稿、限 18 歲以上的 AI 插畫一覽。"
 
 #: app/routes/($lang)._main.new.profile._index/components/new-profile-editor-form.tsx
 msgid "もっと設定する（任意）"

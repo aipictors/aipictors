@@ -33,6 +33,16 @@ function toStyleLabel(work: WorkDescriptionSource, lang: "ja" | "en") {
   return lang === "ja" ? "AIイラスト" : "AI illustration"
 }
 
+/**
+ * 説明文に入れるモデル名。「CustomModel(その他)」のようにどのモデルか分からない名前は入れない
+ * （検索結果の先頭が「この作品は「CustomModel(その他)」で生成された」になっていた）
+ */
+export function toDescriptionModel(model: string | null) {
+  const name = model?.trim() ?? ""
+  if (name.length === 0 || /^custom\s*model/i.test(name)) return null
+  return name
+}
+
 function truncate(text: string) {
   const normalized = text.replace(/\s+/g, " ").trim()
   return normalized.length > DESCRIPTION_MAX_LENGTH
@@ -48,7 +58,7 @@ export function buildWorkMetaDescription(
     .map((tag) => tag.trim())
     .filter((tag) => tag.length > 0)
     .slice(0, DESCRIPTION_TAG_LIMIT)
-  const model = work.model?.trim() || null
+  const model = toDescriptionModel(work.model)
   const own = (work.description ?? "").trim()
   const style = toStyleLabel(work, lang)
 
@@ -71,7 +81,8 @@ export function buildWorkMetaDescription(
 
 const localizedMessages = {
   leadWithUser: msg({
-    message: "「{title}」は「{userName}」さんがAipictorsに投稿した{style}です。",
+    message:
+      "「{title}」は「{userName}」さんがAipictorsに投稿した{style}です。",
     context: "meta",
   }),
   lead: msg({

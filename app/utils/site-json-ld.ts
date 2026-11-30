@@ -1,7 +1,11 @@
 import { msg } from "@lingui/core/macro"
 import { config } from "~/config"
 import { getLinguiI18n } from "~/lib/i18n/lingui"
-import { DEFAULT_LOCALE, type SupportedLocale } from "~/lib/i18n/locales"
+import {
+  DEFAULT_LOCALE,
+  LOCALES,
+  type SupportedLocale,
+} from "~/lib/i18n/locales"
 import { toLocalePathPrefix } from "~/utils/locale-path"
 
 /**
@@ -31,7 +35,10 @@ export function createSiteJsonLd(lang: SupportedLocale) {
             context: "meta",
           }),
         ),
-        inLanguage: ["ja", "en"],
+        // 検索に出している全言語（以前は日本語・英語だけ）
+        inLanguage: LOCALES.filter((item) => item.isIndexed).map(
+          (item) => item.hreflang,
+        ),
         publisher: { "@id": `${siteUrl}/#organization` },
         potentialAction: {
           "@type": "SearchAction",

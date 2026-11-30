@@ -956,6 +956,11 @@ msgstr "Đã bỏ theo dõi"
 msgid "伝説級"
 msgstr "Huyền thoại"
 
+#: app/utils/theme-meta.ts
+msgctxt "meta"
+msgid "お題「{theme}」のAIイラスト（{date}）"
+msgstr "Tranh AI theo chủ đề ngày \"{theme}\" ({date})"
+
 #: app/utils/leave-survey.ts
 msgid "Midjourney"
 msgstr "Midjourney"
@@ -5066,6 +5071,11 @@ msgstr "2.5D là phong cách nằm giữa hình minh họa 2D và ảnh thực t
 msgid "タグ一覧"
 msgstr "Danh sách thẻ"
 
+#: app/utils/theme-meta.ts
+msgctxt "meta"
+msgid "R18お題「{theme}」のAIイラスト（{date}）"
+msgstr "Tranh AI R18 theo chủ đề ngày \"{theme}\" ({date})"
+
 #: app/components/seo-hubs/seo-hub-view.tsx
 msgid "関連するタグ"
 msgstr "Thẻ liên quan"
@@ -5888,6 +5898,11 @@ msgstr "Sau khi thay đổi và lưu, cài đặt này sẽ hiển thị như đ
 #: app/routes/($lang).settings.profile/components/setting-profile-form.tsx
 msgid "動くアイコン・ヘッダー（GIF・APNG・アニメーション WebP）は Aipictors+ の特典です。今回は静止画として登録します"
 msgstr "Ảnh đại diện và ảnh bìa động (GIF, APNG, WebP động) là đặc quyền của Aipictors+. Lần này ảnh sẽ được lưu ở dạng ảnh tĩnh"
+
+#: app/utils/theme-meta.ts
+msgctxt "meta"
+msgid "{date}のお題「{theme}」に投稿された18歳以上の方向けのAIイラスト{count}件。毎日変わるお題に沿ったR18 AIイラストを見られます。"
+msgstr "{count} tranh minh họa AI dành cho người từ 18 tuổi được đăng theo chủ đề ngày \"{theme}\" vào {date}. Xem tranh AI R18 theo chủ đề mỗi ngày."
 
 #. placeholder {0}: (pixels / 1_000_000).toFixed(1)
 #: app/routes/($lang).generation._index/components/config-view/generation-config-custom-size.tsx
@@ -10303,6 +10318,11 @@ msgstr "Không tìm thấy tác phẩm nào"
 msgid "画像から生成（元画像ベース）"
 msgstr "Tạo từ hình ảnh (dựa trên ảnh gốc)"
 
+#: app/utils/create-meta.ts
+msgctxt "meta"
+msgid "Aipictors（AIピクターズ）- AIイラスト・AI画像の投稿・生成サイト"
+msgstr "Aipictors - Cộng đồng tranh AI và tạo ảnh AI miễn phí"
+
 #: app/routes/($lang).generation._index/hooks/use-generation-plan-hint.ts
 msgid "生成できました。プランなら同じ1回で4枚まとめて作れます（初月半額）"
 msgstr "Đã tạo xong! Với gói trả phí, mỗi lần tạo được tối đa 4 ảnh cùng lúc (giảm nửa giá tháng đầu)."
@@ -10327,6 +10347,11 @@ msgstr "Tất cả bảng xếp hạng"
 #: app/components/trial-terms.tsx
 msgid "7日間無料、その後 ¥480/月（税込）{usd}で自動更新。お試し中に解約すれば料金はかかりません。カードの登録が必要です。"
 msgstr "Miễn phí 7 ngày, sau đó tự động gia hạn với giá ¥480/tháng (đã bao gồm thuế) {usd}. Hủy trong thời gian dùng thử sẽ không bị tính phí. Cần thêm thẻ thanh toán."
+
+#: app/utils/theme-meta.ts
+msgctxt "meta"
+msgid "{date}のお題一覧・AIイラスト"
+msgstr "Chủ đề ngày và tranh AI {date}"
 
 #: app/routes/($lang)._main.help._index/components/help-article.tsx
 msgid "投稿・AI 画像生成・コインと推し・クリエイター報酬・有料リクエスト・プランまで。章ごとにぴくたーちゃんの 4 コマで解説しています。"
@@ -19018,6 +19043,11 @@ msgctxt "gacha-prize"
 msgid "ステッチの入った布のふちと、上の真ん中の星"
 msgstr "Viền vải may chỉ với một ngôi sao ở chính giữa phía trên"
 
+#: app/utils/theme-meta.ts
+msgctxt "meta"
+msgid "{date}の毎日のお題と、お題に沿って投稿されたAIイラストの一覧です。Aipictorsでは毎日0時にお題が変わります。"
+msgstr "Các chủ đề ngày của {date} và tranh minh họa AI được đăng theo từng chủ đề. Trên Aipictors, chủ đề đổi mỗi ngày lúc 0 giờ (JST)."
+
 #: app/routes/($lang).settings.discord/components/discord-link-page.tsx
 msgid "設定を見る"
 msgstr "Xem cài đặt"
@@ -20333,6 +20363,11 @@ msgstr "Gemini Nano Banana có sẵn cho gói Lite trở lên, và Nano Banana 2
 #: app/components/user/follow-relation-view.tsx
 msgid "最近更新した順"
 msgstr "Cập nhật gần đây"
+
+#: app/utils/theme-meta.ts
+msgctxt "meta"
+msgid "{date}のお題「{theme}」に投稿されたAIイラスト{count}件。Aipictorsでは毎日0時にお題が変わり、お題に沿ったAIイラストを誰でも投稿できます。"
+msgstr "{count} tranh minh họa AI được đăng theo chủ đề ngày \"{theme}\" vào {date}. Trên Aipictors, chủ đề đổi mỗi ngày lúc 0 giờ (JST) và ai cũng có thể đăng tranh AI theo chủ đề."
 
 #: app/routes/($lang).generation._index/components/config-view/generation-config-output.tsx
 msgid "画像から生成は1枚ずつ"
@@ -23342,6 +23377,11 @@ msgstr "Đã đọc"
 msgid "モデル（LoRA・チェックポイント）"
 msgstr "Mô hình (LoRA & checkpoint)"
 
+#: app/utils/theme-meta.ts
+msgctxt "meta"
+msgid "{date}のR18お題一覧・AIイラスト"
+msgstr "Chủ đề ngày R18 và tranh AI {date}"
+
 #: app/components/model-library/model-library-upload-panel.tsx
 #: app/routes/($lang)._main.models.upload/components/user-model-upload-form.tsx
 #: app/routes/($lang).generation._index/components/in-progress-generation-card.tsx
@@ -23801,9 +23841,9 @@ msgid "This page is displayed when the settings are completed"
 msgstr "Bạn đã hoàn tất cài đặt!"
 
 #: app/utils/create-meta.ts
-msgctxt "meta"
-msgid "AI画像投稿サイト・生成サイト"
-msgstr "Nơi đăng và tạo hình ảnh AI"
+#~ msgctxt "meta"
+#~ msgid "AI画像投稿サイト・生成サイト"
+#~ msgstr "Nơi đăng và tạo hình ảnh AI"
 
 #: app/routes/($lang).settings._index/components/settings-navigation.tsx
 #: app/routes/($lang).settings._index/utils/settings-pages.ts
@@ -34305,6 +34345,11 @@ msgstr "Xu và ủng hộ"
 msgctxt "meta"
 msgid "お問い合わせ"
 msgstr "Liên hệ"
+
+#: app/utils/theme-meta.ts
+msgctxt "meta"
+msgid "{date}の毎日のお題に沿って投稿された、18歳以上の方向けのAIイラストの一覧です。"
+msgstr "Tranh minh họa AI dành cho người từ 18 tuổi được đăng theo từng chủ đề ngày của {date}."
 
 #: app/routes/($lang)._main.new.profile._index/components/new-profile-editor-form.tsx
 msgid "もっと設定する（任意）"

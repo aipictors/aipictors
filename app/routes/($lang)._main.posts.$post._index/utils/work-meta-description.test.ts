@@ -23,6 +23,25 @@ describe("buildWorkMetaDescription", () => {
     )
   })
 
+  test("どのモデルか分からない CustomModel は入れない", () => {
+    expect(
+      buildWorkMetaDescription(
+        { ...base, model: "CustomModel(その他)", isPromptPublic: false },
+        "ja",
+      ),
+    ).toBe(
+      "この作品は「サイバー」「女の子」「SF」タグがついた「ココアパン」さんのAIイラストです。",
+    )
+    expect(
+      buildWorkMetaDescription(
+        { ...base, model: "CustomModel", isPromptPublic: false },
+        "en",
+      ),
+    ).toBe(
+      '"宇宙警察" is an AI illustration by ココアパン, tagged サイバー, 女の子, SF on Aipictors.',
+    )
+  })
+
   test("作者の説明は後ろに付け、長いと切る", () => {
     const text = buildWorkMetaDescription(
       { ...base, isPromptPublic: false, description: "あ".repeat(300) },
