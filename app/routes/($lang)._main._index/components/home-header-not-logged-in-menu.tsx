@@ -25,7 +25,6 @@ import {
   DropdownMenuTrigger,
 } from "~/components/ui/dropdown-menu"
 import { AuthContext } from "~/contexts/auth-context"
-import { LocaleDropdownSub } from "~/components/locale-switcher"
 
 type Props = {
   /** row: 左のメニューの中に、文字つきの行として出す（スマホ） */
@@ -95,7 +94,7 @@ export const HomeHeaderNotLoggedInMenu = (props: Props) => {
             className="flex w-full items-center rounded-md px-3 py-2 font-medium text-muted-foreground text-sm transition-colors hover:bg-muted/20 hover:text-foreground"
           >
             <SettingsIcon className="size-5 shrink-0" />
-            <span className="ml-3">{t`テーマ・言語`}</span>
+            <span className="ml-3">{t`表示の設定`}</span>
           </button>
         ) : (
           <Button
@@ -149,7 +148,6 @@ export const HomeHeaderNotLoggedInMenu = (props: Props) => {
             </DropdownMenuSubContent>
           </DropdownMenuPortal>
         </DropdownMenuSub>
-        <LocaleDropdownSub />
         <ListLikeCountMenuItem iconClassName="mr-2 inline-block w-4" />
         {/* {isSensitiveToggleVisible && <DropdownMenuSeparator />}
         {isSensitiveToggleVisible && (

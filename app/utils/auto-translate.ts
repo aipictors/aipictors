@@ -21,6 +21,43 @@ export const shouldAutoTranslate = (
   return !isJapanese && /\p{L}{3}/u.test(text)
 }
 
+const KANA = /[\p{Script=Hiragana}\p{Script=Katakana}]/u
+const HAN = /\p{Script=Han}/u
+/** ラテン文字の言語（英語・スペイン語など）の文に出ない文字 */
+const NON_LATIN_LETTER =
+  /[\p{Script=Hiragana}\p{Script=Katakana}\p{Script=Han}\p{Script=Hangul}\p{Script=Cyrillic}\p{Script=Thai}\p{Script=Devanagari}\p{Script=Arabic}\p{Script=Hebrew}\p{Script=Greek}]/u
+
+/**
+ * 文がすでにその言語らしいか（「〇〇語に翻訳」を出さない）。文字の種類だけで見るので、
+ * ラテン文字の言語どうし（英語の画面のスペイン語など）は見分けず、英語の画面だけ「英語らしい」とする。
+ * 文字がない文（絵文字だけなど）は訳すものがないので true
+ */
+export const isProbablyInLocale = (
+  text: string,
+  locale: SupportedLocale,
+): boolean => {
+  if (!/\p{L}/u.test(text)) return true
+  switch (locale) {
+    case "ja":
+      return KANA.test(text) || HAN.test(text)
+    case "zh-Hant":
+    case "zh-Hans":
+      return HAN.test(text) && !KANA.test(text)
+    case "ko":
+      return /\p{Script=Hangul}/u.test(text)
+    case "ru":
+      return /\p{Script=Cyrillic}/u.test(text)
+    case "th":
+      return /\p{Script=Thai}/u.test(text)
+    case "hi":
+      return /\p{Script=Devanagari}/u.test(text)
+    case INTERNATIONAL_LOCALE:
+      return !NON_LATIN_LETTER.test(text)
+    default:
+      return false
+  }
+}
+
 type Pending = {
   text: string
   target: SupportedLocale

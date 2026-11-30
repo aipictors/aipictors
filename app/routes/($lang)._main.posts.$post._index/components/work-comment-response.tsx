@@ -1,6 +1,5 @@
 import { useLingui } from "@lingui/react/macro"
 import { useMutation } from "@apollo/client/index"
-import { useLocation } from "@remix-run/react"
 import { graphql } from "gql.tada"
 import {
   ArrowDownToLine,
@@ -18,11 +17,13 @@ import {
   type CommentAchievementBadge,
   CommentAchievementChip,
 } from "~/components/achievements/comment-achievement-chip"
+import { AutoTranslationToggle } from "~/components/auto-translated-text"
 import { CommentUserLink } from "~/components/comment-user-link"
 import { OfficialBadge } from "~/components/official-badge"
 import { Avatar, AvatarFallback, AvatarImage } from "~/components/ui/avatar"
 import { Button } from "~/components/ui/button"
 import { UserAvatarWithFrame } from "~/components/user/user-avatar-with-frame"
+import { useAutoTranslation } from "~/hooks/use-auto-translation"
 import { Link } from "~/lib/app/locale-router"
 import { cn } from "~/lib/utils"
 import { CommentAppealDialog } from "~/routes/($lang)._main.posts.$post._index/components/comment-appeal-dialog"
@@ -34,14 +35,8 @@ import { ReplyCommentInput } from "~/routes/($lang)._main.posts.$post._index/com
 import type { Comment } from "~/routes/($lang)._main.posts.$post._index/components/work-comment-list-utils"
 import { useIsReportedComment } from "~/routes/($lang)._main.posts.$post._index/hooks/use-reported-comment"
 import { StickerInfoDialog } from "~/routes/($lang)._main.users.$user._index/components/sticker-info-dialog"
-import {
-  shouldAutoTranslate,
-  translateAutomatically,
-} from "~/utils/auto-translate"
-import { parseLocalePath } from "~/utils/locale-path"
 import { toResizedImageUrl } from "~/utils/resized-image-url"
 import { toDateTimeText } from "~/utils/to-date-time-text"
-import { translateText } from "~/utils/translate-text"
 import type { UserAvatarFramePresentation } from "~/utils/user-avatar-frame"
 import { toIconImageUrl } from "~/utils/with-icon-url-fallback"
 
@@ -92,10 +87,6 @@ type Props = {
 export function WorkCommentResponse(props: Props) {
   const { t } = useLingui()
 
-  const [targetLanguage, setTargetLanguage] = React.useState<string | null>(
-    null,
-  )
-
   const [deleteMutation, { loading: isDeleteLoading }] = useMutation(
     deleteCommentMutation,
   )
@@ -106,82 +97,11 @@ export function WorkCommentResponse(props: Props) {
   const [showMutedComment, setShowMutedComment] = React.useState(false)
   const [showSensitiveComment, setShowSensitiveComment] = React.useState(false)
 
-  const [isShowingTranslation, setIsShowingTranslation] = React.useState(false)
-  const [translatedText, setTranslatedText] = React.useState<string | null>(
-    null,
-  )
-  const [isTranslating, setIsTranslating] = React.useState(false)
-
-  React.useEffect(() => {
-    setTargetLanguage((navigator.language ?? "en").split("-")[0] ?? "en")
-  }, [])
-
-  // 表示中の言語と違うコメントは自動で訳す（R18 のページは「翻訳」を押したときだけ）
-  const { pathname } = useLocation()
-  React.useEffect(() => {
-    const { locale, isSensitive } = parseLocalePath(pathname)
-    if (isSensitive || !shouldAutoTranslate(props.text, locale)) return
-    let isCanceled = false
-    void translateAutomatically(props.text ?? "", locale).then((result) => {
-      if (isCanceled || result.length === 0) return
-      setTranslatedText(result)
-      setIsShowingTranslation(true)
-    })
-    return () => {
-      isCanceled = true
-    }
-  }, [pathname, props.text])
-
-  const isProbablyJapanese = (text: string) =>
-    /[\u3040-\u30FF\u3400-\u4DBF\u4E00-\u9FFF]/.test(text)
-
-  const shouldShowTranslateLink = Boolean(
-    props.text &&
-      targetLanguage &&
-      !(targetLanguage === "ja" && isProbablyJapanese(props.text)),
-  )
-
-  const translateLinkLabel = targetLanguage === "ja" ? t`日本語に翻訳` : t`翻訳`
-
-  const onClickTranslate = async () => {
-    if (!props.text) return
-
-    if (isShowingTranslation) {
-      setIsShowingTranslation(false)
-      return
-    }
-
-    setIsShowingTranslation(true)
-
-    if (translatedText) return
-    if (typeof window === "undefined") return
-
-    const language =
-      targetLanguage ?? (navigator.language ?? "en").split("-")[0] ?? "en"
-
-    setIsTranslating(true)
-    try {
-      const result = await translateText({
-        text: props.text,
-        sourceLanguage: "auto",
-        targetLanguage: language,
-      })
-
-      if (!result) {
-        setIsShowingTranslation(false)
-        toast.error(t`翻訳に失敗しました。しばらくしてからお試しください。`)
-        return
-      }
-
-      setTranslatedText(result)
-    } catch (e) {
-      console.error(e)
-      setIsShowingTranslation(false)
-      toast.error(t`翻訳に失敗しました。しばらくしてからお試しください。`)
-    } finally {
-      setIsTranslating(false)
-    }
-  }
+  // 表示中の言語と違う返信は自動で訳す（R18 のページは「〇〇語に翻訳」を押したときだけ）。どちらも原文に戻せる
+  const translation = useAutoTranslation(props.text, {
+    auto: true,
+    manual: true,
+  })
 
   const onDeleteComment = async () => {
     props.onDeleteComment()
@@ -322,7 +242,7 @@ export function WorkCommentResponse(props: Props) {
           </div>
           <div className="space-y-2">
             <p className="overflow-hidden whitespace-pre-wrap break-words text-[15px] leading-relaxed">
-              {props.text}
+              {translation.text}
             </p>
             {props.moderationSummary?.moderationStatus === "REJECTED" && (
               <div className="rounded-md border border-amber-200 bg-amber-50 p-2 text-amber-900 text-xs">
@@ -337,29 +257,7 @@ export function WorkCommentResponse(props: Props) {
                 )}
               </div>
             )}
-            {shouldShowTranslateLink && (
-              <button
-                type="button"
-                onClick={onClickTranslate}
-                disabled={isTranslating}
-                className="text-muted-foreground text-xs underline underline-offset-2 hover:text-foreground disabled:cursor-default disabled:opacity-50"
-              >
-                {isShowingTranslation ? t`原文を表示` : translateLinkLabel}
-              </button>
-            )}
-            {isShowingTranslation && (
-              <div className="rounded-md bg-muted p-2">
-                {isTranslating ? (
-                  <p className="text-muted-foreground text-xs">
-                    {t`翻訳中...`}
-                  </p>
-                ) : (
-                  <p className="whitespace-pre-wrap break-words text-muted-foreground text-sm">
-                    {translatedText}
-                  </p>
-                )}
-              </div>
-            )}
+            <AutoTranslationToggle translation={translation} />
           </div>
           {props.stickerImageURL && props.stickerAccessType === "PUBLIC" && (
             <Link

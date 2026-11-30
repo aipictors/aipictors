@@ -25,6 +25,7 @@ import { Sheet, SheetContent, SheetTrigger } from "~/components/ui/sheet"
 import { AuthContext } from "~/contexts/auth-context"
 import { useContentMode } from "~/hooks/use-content-mode"
 import { useSearchRateLimit } from "~/hooks/use-search-rate-limit"
+import { LocaleSwitcherIconButton } from "~/components/locale-switcher"
 import { Link, useNavigate } from "~/lib/app/locale-router"
 import { cn } from "~/lib/utils"
 import { HomeHeaderContentToggle } from "~/routes/($lang)._main._index/components/home-header-content-toggle"
@@ -612,6 +613,8 @@ function HomeHeader(props: Props) {
             </Button>
           </div>
         )}
+        {/* 言語の切り替え（日本語が読めない人が最初に探す地球のアイコン。ログインの有無に関係なく出す） */}
+        {!isSearchFormOpen && <LocaleSwitcherIconButton />}
         {/* お知らせアイコンとプロフィールアイコン */}
         {!isSearchFormOpen &&
           (authContext.isLoading ? (
@@ -641,7 +644,7 @@ function HomeHeader(props: Props) {
           ) : (
             // 未ログイン時のUI
             <div className="flex items-center gap-0.5 md:ml-1 md:gap-1">
-              {/* スマホではテーマ・言語は左のメニューの下にある */}
+              {/* スマホでは表示の設定（テーマなど）は左のメニューの下にある */}
               <div className="hidden md:contents">
                 <HomeHeaderNotLoggedInMenu />
               </div>

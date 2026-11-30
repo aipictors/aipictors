@@ -4353,6 +4353,7 @@ msgstr "공개 중인 모델·LoRA"
 msgid "18歳以上ですか？"
 msgstr "만 18세 이상인가요?"
 
+#: app/routes/($lang)._main._index/components/home-header-not-logged-in-menu.tsx
 #: app/routes/($lang).generation._index/components/task-view/generation-task-action-dropdown-menu.tsx
 msgid "表示の設定"
 msgstr "표시 설정"
@@ -5389,6 +5390,10 @@ msgstr "관심 있는 모델은 ‘…’에서 공개 페이지를 열면 샘�
 #: app/components/pictor-run/pictor-run-sticker-panel.tsx
 msgid "スタンプをさがす"
 msgstr "스티커 찾기"
+
+#: app/components/auto-translated-text.tsx
+msgid "{languageName}に翻訳"
+msgstr "{languageName}로 번역"
 
 #: app/lib/generation-sampler.ts
 msgid "基本の減らし方"
@@ -9571,6 +9576,10 @@ msgctxt "meta"
 msgid "お知らせ一覧"
 msgstr "공지사항 목록"
 
+#: app/components/auto-translated-text.tsx
+msgid "翻訳中…"
+msgstr "번역 중…"
+
 #: app/components/seo-hubs/seo-hub-view.tsx
 msgid "にまとめています。"
 msgstr "에서 확인하세요."
@@ -10607,8 +10616,8 @@ msgstr "클릭 / P로 재개"
 #: app/routes/($lang)._main.posts.$post._index/components/work-article.tsx
 #: app/routes/($lang)._main.posts.$post._index/components/work-comment-response.tsx
 #: app/routes/($lang)._main.posts.$post._index/components/work-comment.tsx
-msgid "日本語に翻訳"
-msgstr "일본어로 번역"
+#~ msgid "日本語に翻訳"
+#~ msgstr "일본어로 번역"
 
 #: app/lib/user-models/constants.ts
 msgid "絵柄のベースになるモデル本体（最大 7.5GB、サブスクなら 10GB）"
@@ -13484,6 +13493,10 @@ msgstr "구매한 코인으로 받은 응원"
 msgid "10 連は SR 以上 1 枠確定"
 msgstr "10연차는 SR 이상 1개 확정"
 
+#: app/components/auto-translated-text.tsx
+msgid "翻訳を表示"
+msgstr "번역 보기"
+
 #: app/utils/leave-survey.ts
 msgid "料金が安い"
 msgstr "요금이 저렴하다"
@@ -15502,8 +15515,8 @@ msgstr "전체 이미지 보기"
 #: app/routes/($lang)._main.posts.$post._index/components/work-article.tsx
 #: app/routes/($lang)._main.posts.$post._index/components/work-comment-response.tsx
 #: app/routes/($lang)._main.posts.$post._index/components/work-comment.tsx
-msgid "翻訳"
-msgstr "번역"
+#~ msgid "翻訳"
+#~ msgstr "번역"
 
 #: app/routes/($lang).events.$event._index/route.tsx
 msgid "あなたの作品もここに並べよう"
@@ -16896,8 +16909,7 @@ msgstr "이어서 쓰기"
 msgid "メールアドレスを正しく入力してください。"
 msgstr "올바른 이메일 주소를 입력해 주세요."
 
-#: app/routes/($lang)._main.posts.$post._index/components/work-comment-response.tsx
-#: app/routes/($lang)._main.posts.$post._index/components/work-comment.tsx
+#: app/components/auto-translated-text.tsx
 msgid "翻訳に失敗しました。しばらくしてからお試しください。"
 msgstr "번역에 실패했어요. 잠시 후 다시 시도해 주세요."
 
@@ -22049,9 +22061,7 @@ msgstr "프롬프트 없음"
 msgid "サイト運営を手伝って頂いております。"
 msgstr "사이트 운영을 돕고 있어요."
 
-#: app/routes/($lang)._main.posts.$post._index/components/work-article-description.tsx
-#: app/routes/($lang)._main.posts.$post._index/components/work-comment-response.tsx
-#: app/routes/($lang)._main.posts.$post._index/components/work-comment.tsx
+#: app/components/auto-translated-text.tsx
 msgid "原文を表示"
 msgstr "원문 보기"
 
@@ -22222,8 +22232,8 @@ msgstr "여기로 드래그 앤 드롭"
 #: app/routes/($lang)._main.posts.$post._index/components/work-article-description.tsx
 #: app/routes/($lang)._main.posts.$post._index/components/work-comment-response.tsx
 #: app/routes/($lang)._main.posts.$post._index/components/work-comment.tsx
-msgid "翻訳中..."
-msgstr "번역 중..."
+#~ msgid "翻訳中..."
+#~ msgstr "번역 중..."
 
 #. placeholder {0}: lite.imagesPerRequest
 #. placeholder {1}: premium.dailyImages
@@ -26000,8 +26010,8 @@ msgid "気に入った画像は、投稿画面でテイストを「イラスト�
 msgstr "게시할 때 “일러스트” 테이스트를 선택하면 작품이 이 페이지에 표시돼요."
 
 #: app/routes/($lang)._main._index/components/home-header-not-logged-in-menu.tsx
-msgid "テーマ・言語"
-msgstr "테마 & 언어"
+#~ msgid "テーマ・言語"
+#~ msgstr "테마 & 언어"
 
 #: app/routes/($lang)._main.search/components/search-mode-tabs.tsx
 msgid "タイトル・説明から {textCount}件"
@@ -33740,6 +33750,10 @@ msgstr "연간 결제·할인이 있었다면 계속 썼을 것이다"
 #: app/routes/($lang)._main.gacha._index/components/special-gacha-unique-prizes.tsx
 msgid "残り {remaining} / {totalCount}・1 回あたり合計 {totalRate}"
 msgstr "남은 수 {remaining} / {totalCount} · 1회당 총 {totalRate}"
+
+#: app/components/auto-translated-text.tsx
+msgid "翻訳済み"
+msgstr "번역됨"
 
 #: app/routes/($lang)._main.users.$user._index/components/user-profile-mode-switch.tsx
 msgid "R18 の作品を表示中"

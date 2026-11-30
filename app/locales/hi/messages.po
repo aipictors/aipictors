@@ -4353,6 +4353,7 @@ msgstr "पब्लिक मॉडल और LoRA"
 msgid "18歳以上ですか？"
 msgstr "क्या आपकी उम्र 18 वर्ष या उससे अधिक है?"
 
+#: app/routes/($lang)._main._index/components/home-header-not-logged-in-menu.tsx
 #: app/routes/($lang).generation._index/components/task-view/generation-task-action-dropdown-menu.tsx
 msgid "表示の設定"
 msgstr "डिस्प्ले सेटिंग्स"
@@ -5389,6 +5390,10 @@ msgstr "जिन मॉडल में आपकी रुचि है, उ�
 #: app/components/pictor-run/pictor-run-sticker-panel.tsx
 msgid "スタンプをさがす"
 msgstr "स्टिकर खोजें"
+
+#: app/components/auto-translated-text.tsx
+msgid "{languageName}に翻訳"
+msgstr "{languageName} में अनुवाद करें"
 
 #: app/lib/generation-sampler.ts
 msgid "基本の減らし方"
@@ -9571,6 +9576,10 @@ msgctxt "meta"
 msgid "お知らせ一覧"
 msgstr "रिपोर्ट इतिहास"
 
+#: app/components/auto-translated-text.tsx
+msgid "翻訳中…"
+msgstr "अनुवाद हो रहा है…"
+
 #: app/components/seo-hubs/seo-hub-view.tsx
 msgid "にまとめています。"
 msgstr "में जानें।"
@@ -10607,8 +10616,8 @@ msgstr "फिर से शुरू करने के लिए क्लि
 #: app/routes/($lang)._main.posts.$post._index/components/work-article.tsx
 #: app/routes/($lang)._main.posts.$post._index/components/work-comment-response.tsx
 #: app/routes/($lang)._main.posts.$post._index/components/work-comment.tsx
-msgid "日本語に翻訳"
-msgstr "जापानी में अनुवाद करें"
+#~ msgid "日本語に翻訳"
+#~ msgstr "जापानी में अनुवाद करें"
 
 #: app/lib/user-models/constants.ts
 msgid "絵柄のベースになるモデル本体（最大 7.5GB、サブスクなら 10GB）"
@@ -13484,6 +13493,10 @@ msgstr "खरीदे गए कॉइन से सपोर्ट मिल�
 msgid "10 連は SR 以上 1 枠確定"
 msgstr "10-पुल में 1 SR या उससे अधिक की गारंटी"
 
+#: app/components/auto-translated-text.tsx
+msgid "翻訳を表示"
+msgstr "अनुवाद दिखाएँ"
+
 #: app/utils/leave-survey.ts
 msgid "料金が安い"
 msgstr "सस्ता"
@@ -15502,8 +15515,8 @@ msgstr "पूरी इमेज दिखाएँ"
 #: app/routes/($lang)._main.posts.$post._index/components/work-article.tsx
 #: app/routes/($lang)._main.posts.$post._index/components/work-comment-response.tsx
 #: app/routes/($lang)._main.posts.$post._index/components/work-comment.tsx
-msgid "翻訳"
-msgstr "अनुवाद करें"
+#~ msgid "翻訳"
+#~ msgstr "अनुवाद करें"
 
 #: app/routes/($lang).events.$event._index/route.tsx
 msgid "あなたの作品もここに並べよう"
@@ -16896,8 +16909,7 @@ msgstr "वापस लाएँ"
 msgid "メールアドレスを正しく入力してください。"
 msgstr "कोई मान्य ईमेल पता डालें।"
 
-#: app/routes/($lang)._main.posts.$post._index/components/work-comment-response.tsx
-#: app/routes/($lang)._main.posts.$post._index/components/work-comment.tsx
+#: app/components/auto-translated-text.tsx
 msgid "翻訳に失敗しました。しばらくしてからお試しください。"
 msgstr "अनुवाद करने में विफल। कृपया थोड़ी देर बाद फिर से कोशिश करें।"
 
@@ -22049,9 +22061,7 @@ msgstr "बिना प्रॉम्प्ट के"
 msgid "サイト運営を手伝って頂いております。"
 msgstr "साइट चलाने में मदद करते हैं।"
 
-#: app/routes/($lang)._main.posts.$post._index/components/work-article-description.tsx
-#: app/routes/($lang)._main.posts.$post._index/components/work-comment-response.tsx
-#: app/routes/($lang)._main.posts.$post._index/components/work-comment.tsx
+#: app/components/auto-translated-text.tsx
 msgid "原文を表示"
 msgstr "ओरिजिनल दिखाएं"
 
@@ -22222,8 +22232,8 @@ msgstr "यहाँ ड्रैग और ड्रॉप करें"
 #: app/routes/($lang)._main.posts.$post._index/components/work-article-description.tsx
 #: app/routes/($lang)._main.posts.$post._index/components/work-comment-response.tsx
 #: app/routes/($lang)._main.posts.$post._index/components/work-comment.tsx
-msgid "翻訳中..."
-msgstr "अनुवाद हो रहा है..."
+#~ msgid "翻訳中..."
+#~ msgstr "अनुवाद हो रहा है..."
 
 #. placeholder {0}: lite.imagesPerRequest
 #. placeholder {1}: premium.dailyImages
@@ -26000,8 +26010,8 @@ msgid "気に入った画像は、投稿画面でテイストを「イラスト�
 msgstr "पोस्ट करते समय “इलस्ट्रेशन” शैली चुनें और आपकी कृति इस पेज पर दिखेगी।"
 
 #: app/routes/($lang)._main._index/components/home-header-not-logged-in-menu.tsx
-msgid "テーマ・言語"
-msgstr "थीम और भाषा"
+#~ msgid "テーマ・言語"
+#~ msgstr "थीम और भाषा"
 
 #: app/routes/($lang)._main.search/components/search-mode-tabs.tsx
 msgid "タイトル・説明から {textCount}件"
@@ -33740,6 +33750,10 @@ msgstr "अगर सालाना प्लान या डिस्का�
 #: app/routes/($lang)._main.gacha._index/components/special-gacha-unique-prizes.tsx
 msgid "残り {remaining} / {totalCount}・1 回あたり合計 {totalRate}"
 msgstr "बाकी {remaining} / {totalCount} · प्रति पुल कुल {totalRate}"
+
+#: app/components/auto-translated-text.tsx
+msgid "翻訳済み"
+msgstr "अनुवादित"
 
 #: app/routes/($lang)._main.users.$user._index/components/user-profile-mode-switch.tsx
 msgid "R18 の作品を表示中"

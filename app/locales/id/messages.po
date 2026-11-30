@@ -4353,6 +4353,7 @@ msgstr "Model & LoRA yang dipublikasikan"
 msgid "18歳以上ですか？"
 msgstr "Apakah Anda berusia 18 tahun ke atas?"
 
+#: app/routes/($lang)._main._index/components/home-header-not-logged-in-menu.tsx
 #: app/routes/($lang).generation._index/components/task-view/generation-task-action-dropdown-menu.tsx
 msgid "表示の設定"
 msgstr "Pengaturan tampilan"
@@ -5390,6 +5391,10 @@ msgstr "Untuk model yang Anda minati, buka halaman publik dari “...” untuk m
 #: app/components/pictor-run/pictor-run-sticker-panel.tsx
 msgid "スタンプをさがす"
 msgstr "Cari stiker"
+
+#: app/components/auto-translated-text.tsx
+msgid "{languageName}に翻訳"
+msgstr "Terjemahkan ke {languageName}"
 
 #: app/lib/generation-sampler.ts
 msgid "基本の減らし方"
@@ -9572,6 +9577,10 @@ msgctxt "meta"
 msgid "お知らせ一覧"
 msgstr "Daftar pemberitahuan"
 
+#: app/components/auto-translated-text.tsx
+msgid "翻訳中…"
+msgstr "Menerjemahkan…"
+
 #: app/components/seo-hubs/seo-hub-view.tsx
 msgid "にまとめています。"
 msgstr "dirangkum."
@@ -10608,8 +10617,8 @@ msgstr "Klik / P untuk melanjutkan"
 #: app/routes/($lang)._main.posts.$post._index/components/work-article.tsx
 #: app/routes/($lang)._main.posts.$post._index/components/work-comment-response.tsx
 #: app/routes/($lang)._main.posts.$post._index/components/work-comment.tsx
-msgid "日本語に翻訳"
-msgstr "Terjemahkan ke bahasa Jepang"
+#~ msgid "日本語に翻訳"
+#~ msgstr "Terjemahkan ke bahasa Jepang"
 
 #: app/lib/user-models/constants.ts
 msgid "絵柄のベースになるモデル本体（最大 7.5GB、サブスクなら 10GB）"
@@ -13486,6 +13495,10 @@ msgstr "Didukung dengan koin yang dibeli"
 msgid "10 連は SR 以上 1 枠確定"
 msgstr "Gacha 10x menjamin 1 SR atau lebih tinggi"
 
+#: app/components/auto-translated-text.tsx
+msgid "翻訳を表示"
+msgstr "Tampilkan terjemahan"
+
 #: app/utils/leave-survey.ts
 msgid "料金が安い"
 msgstr "Lebih murah"
@@ -15504,8 +15517,8 @@ msgstr "Tampilkan gambar utuh"
 #: app/routes/($lang)._main.posts.$post._index/components/work-article.tsx
 #: app/routes/($lang)._main.posts.$post._index/components/work-comment-response.tsx
 #: app/routes/($lang)._main.posts.$post._index/components/work-comment.tsx
-msgid "翻訳"
-msgstr "Terjemahkan"
+#~ msgid "翻訳"
+#~ msgstr "Terjemahkan"
 
 #: app/routes/($lang).events.$event._index/route.tsx
 msgid "あなたの作品もここに並べよう"
@@ -16898,8 +16911,7 @@ msgstr "Pulihkan"
 msgid "メールアドレスを正しく入力してください。"
 msgstr "Masukkan alamat email yang valid."
 
-#: app/routes/($lang)._main.posts.$post._index/components/work-comment-response.tsx
-#: app/routes/($lang)._main.posts.$post._index/components/work-comment.tsx
+#: app/components/auto-translated-text.tsx
 msgid "翻訳に失敗しました。しばらくしてからお試しください。"
 msgstr "Gagal menerjemahkan. Silakan coba lagi nanti."
 
@@ -22051,9 +22063,7 @@ msgstr "Tanpa prompt"
 msgid "サイト運営を手伝って頂いております。"
 msgstr "Membantu mengelola situs."
 
-#: app/routes/($lang)._main.posts.$post._index/components/work-article-description.tsx
-#: app/routes/($lang)._main.posts.$post._index/components/work-comment-response.tsx
-#: app/routes/($lang)._main.posts.$post._index/components/work-comment.tsx
+#: app/components/auto-translated-text.tsx
 msgid "原文を表示"
 msgstr "Tampilkan teks asli"
 
@@ -22224,8 +22234,8 @@ msgstr "Seret & lepas ke sini"
 #: app/routes/($lang)._main.posts.$post._index/components/work-article-description.tsx
 #: app/routes/($lang)._main.posts.$post._index/components/work-comment-response.tsx
 #: app/routes/($lang)._main.posts.$post._index/components/work-comment.tsx
-msgid "翻訳中..."
-msgstr "Menerjemahkan..."
+#~ msgid "翻訳中..."
+#~ msgstr "Menerjemahkan..."
 
 #. placeholder {0}: lite.imagesPerRequest
 #. placeholder {1}: premium.dailyImages
@@ -26002,8 +26012,8 @@ msgid "気に入った画像は、投稿画面でテイストを「イラスト�
 msgstr "Pilih gaya “Ilustrasi” saat memposting dan karya Anda akan muncul di halaman ini."
 
 #: app/routes/($lang)._main._index/components/home-header-not-logged-in-menu.tsx
-msgid "テーマ・言語"
-msgstr "Tema & bahasa"
+#~ msgid "テーマ・言語"
+#~ msgstr "Tema & bahasa"
 
 #: app/routes/($lang)._main.search/components/search-mode-tabs.tsx
 msgid "タイトル・説明から {textCount}件"
@@ -33742,6 +33752,10 @@ msgstr "Saya akan tetap berlangganan dengan paket tahunan atau diskon"
 #: app/routes/($lang)._main.gacha._index/components/special-gacha-unique-prizes.tsx
 msgid "残り {remaining} / {totalCount}・1 回あたり合計 {totalRate}"
 msgstr "Sisa {remaining} / {totalCount} · Total {totalRate} per tarikan"
+
+#: app/components/auto-translated-text.tsx
+msgid "翻訳済み"
+msgstr "Diterjemahkan"
 
 #: app/routes/($lang)._main.users.$user._index/components/user-profile-mode-switch.tsx
 msgid "R18 の作品を表示中"

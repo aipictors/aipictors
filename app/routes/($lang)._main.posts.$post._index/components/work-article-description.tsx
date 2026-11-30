@@ -25,80 +25,45 @@ export const parseTextWithLinks = (text: string) => {
 }
 
 /**
- * 作品の説明と翻訳のリンク
+ * 作品の説明（訳と原文の切り替えはタイトルの下の翻訳ボタンでまとめて行う）
  */
 export function WorkArticleDescription(props: {
   displayDescription: string
   isDescriptionExpanded: boolean
   isDescriptionLong: boolean
-  isShowingTranslation: boolean
-  isTranslating: boolean
-  onClickTranslate: () => void
   setIsDescriptionExpanded: Dispatch<SetStateAction<boolean>>
-  shouldShowTranslateLink: boolean
-  translateLinkLabel: string
-  translatedDescription: string
 }) {
   const { t } = useLingui()
   const {
     displayDescription,
     isDescriptionExpanded,
     isDescriptionLong,
-    isShowingTranslation,
-    isTranslating,
-    onClickTranslate,
     setIsDescriptionExpanded,
-    shouldShowTranslateLink,
-    translateLinkLabel,
-    translatedDescription,
   } = props
 
+  // キャプションがタグや生成情報に埋もれないように背景を付ける（空なら枠も出さない）
+  if (displayDescription.trim().length === 0) return null
+
   return (
-    <div className="space-y-2">
-      {/* キャプションがタグや生成情報に埋もれないように背景を付ける（空なら枠も出さない） */}
-      {displayDescription.trim().length > 0 && (
-        <div className="space-y-2 rounded-lg bg-muted px-3 py-2.5">
-          <p
-            className={cn(
-              "overflow-hidden whitespace-pre-wrap break-words text-sm leading-relaxed md:text-base",
-              isDescriptionLong && !isDescriptionExpanded && "line-clamp-6",
-            )}
-          >
-            {parseTextWithLinks(displayDescription)}
-          </p>
-          {isDescriptionLong && (
-            <button
-              type="button"
-              className="font-medium text-muted-foreground text-sm hover:text-foreground"
-              onClick={() => setIsDescriptionExpanded((value) => !value)}
-            >
-              {isDescriptionExpanded
-                ? t({ message: `閉じる`, context: "Show less" })
-                : t`続きを読む`}
-            </button>
-          )}
-        </div>
-      )}
-      {shouldShowTranslateLink && (
+    <div className="space-y-2 rounded-lg bg-muted px-3 py-2.5">
+      <p
+        className={cn(
+          "overflow-hidden whitespace-pre-wrap break-words text-sm leading-relaxed md:text-base",
+          isDescriptionLong && !isDescriptionExpanded && "line-clamp-6",
+        )}
+      >
+        {parseTextWithLinks(displayDescription)}
+      </p>
+      {isDescriptionLong && (
         <button
           type="button"
-          onClick={onClickTranslate}
-          disabled={isTranslating}
-          className="text-muted-foreground text-xs underline underline-offset-2 hover:text-foreground disabled:cursor-default disabled:opacity-50"
+          className="font-medium text-muted-foreground text-sm hover:text-foreground"
+          onClick={() => setIsDescriptionExpanded((value) => !value)}
         >
-          {isShowingTranslation ? t`原文を表示` : translateLinkLabel}
+          {isDescriptionExpanded
+            ? t({ message: `閉じる`, context: "Show less" })
+            : t`続きを読む`}
         </button>
-      )}
-      {isShowingTranslation && displayDescription.length > 0 && (
-        <div className="rounded-md bg-muted p-2">
-          {isTranslating ? (
-            <p className="text-muted-foreground text-xs">{t`翻訳中...`}</p>
-          ) : (
-            <p className="whitespace-pre-wrap break-words text-muted-foreground text-sm">
-              {translatedDescription}
-            </p>
-          )}
-        </div>
       )}
     </div>
   )

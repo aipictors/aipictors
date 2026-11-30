@@ -4353,6 +4353,7 @@ msgstr "Открытые модели и LoRA"
 msgid "18歳以上ですか？"
 msgstr "Вам есть 18 лет?"
 
+#: app/routes/($lang)._main._index/components/home-header-not-logged-in-menu.tsx
 #: app/routes/($lang).generation._index/components/task-view/generation-task-action-dropdown-menu.tsx
 msgid "表示の設定"
 msgstr "Настройки отображения"
@@ -5389,6 +5390,10 @@ msgstr "Откройте публичную страницу интересую�
 #: app/components/pictor-run/pictor-run-sticker-panel.tsx
 msgid "スタンプをさがす"
 msgstr "Найти стикеры"
+
+#: app/components/auto-translated-text.tsx
+msgid "{languageName}に翻訳"
+msgstr "Перевести на {languageName}"
 
 #: app/lib/generation-sampler.ts
 msgid "基本の減らし方"
@@ -9571,6 +9576,10 @@ msgctxt "meta"
 msgid "お知らせ一覧"
 msgstr "История уведомлений"
 
+#: app/components/auto-translated-text.tsx
+msgid "翻訳中…"
+msgstr "Перевод…"
+
 #: app/components/seo-hubs/seo-hub-view.tsx
 msgid "にまとめています。"
 msgstr "."
@@ -10607,8 +10616,8 @@ msgstr "Кликните / P для возобновления"
 #: app/routes/($lang)._main.posts.$post._index/components/work-article.tsx
 #: app/routes/($lang)._main.posts.$post._index/components/work-comment-response.tsx
 #: app/routes/($lang)._main.posts.$post._index/components/work-comment.tsx
-msgid "日本語に翻訳"
-msgstr "Перевести на японский"
+#~ msgid "日本語に翻訳"
+#~ msgstr "Перевести на японский"
 
 #: app/lib/user-models/constants.ts
 msgid "絵柄のベースになるモデル本体（最大 7.5GB、サブスクなら 10GB）"
@@ -13484,6 +13493,10 @@ msgstr "поддержка купленными монетами"
 msgid "10 連は SR 以上 1 枠確定"
 msgstr "10 круток гарантируют 1 SR или выше"
 
+#: app/components/auto-translated-text.tsx
+msgid "翻訳を表示"
+msgstr "Показать перевод"
+
 #: app/utils/leave-survey.ts
 msgid "料金が安い"
 msgstr "Дешевле"
@@ -15502,8 +15515,8 @@ msgstr "Показывать целиком"
 #: app/routes/($lang)._main.posts.$post._index/components/work-article.tsx
 #: app/routes/($lang)._main.posts.$post._index/components/work-comment-response.tsx
 #: app/routes/($lang)._main.posts.$post._index/components/work-comment.tsx
-msgid "翻訳"
-msgstr "Перевести"
+#~ msgid "翻訳"
+#~ msgstr "Перевести"
 
 #: app/routes/($lang).events.$event._index/route.tsx
 msgid "あなたの作品もここに並べよう"
@@ -16896,8 +16909,7 @@ msgstr "Продолжить"
 msgid "メールアドレスを正しく入力してください。"
 msgstr "Введите корректный адрес email."
 
-#: app/routes/($lang)._main.posts.$post._index/components/work-comment-response.tsx
-#: app/routes/($lang)._main.posts.$post._index/components/work-comment.tsx
+#: app/components/auto-translated-text.tsx
 msgid "翻訳に失敗しました。しばらくしてからお試しください。"
 msgstr "Не удалось перевести. Пожалуйста, попробуйте позже."
 
@@ -22049,9 +22061,7 @@ msgstr "Без промпта"
 msgid "サイト運営を手伝って頂いております。"
 msgstr "Помогает управлять сайтом."
 
-#: app/routes/($lang)._main.posts.$post._index/components/work-article-description.tsx
-#: app/routes/($lang)._main.posts.$post._index/components/work-comment-response.tsx
-#: app/routes/($lang)._main.posts.$post._index/components/work-comment.tsx
+#: app/components/auto-translated-text.tsx
 msgid "原文を表示"
 msgstr "Показать оригинал"
 
@@ -22222,8 +22232,8 @@ msgstr "Перетащите сюда"
 #: app/routes/($lang)._main.posts.$post._index/components/work-article-description.tsx
 #: app/routes/($lang)._main.posts.$post._index/components/work-comment-response.tsx
 #: app/routes/($lang)._main.posts.$post._index/components/work-comment.tsx
-msgid "翻訳中..."
-msgstr "Перевод..."
+#~ msgid "翻訳中..."
+#~ msgstr "Перевод..."
 
 #. placeholder {0}: lite.imagesPerRequest
 #. placeholder {1}: premium.dailyImages
@@ -26000,8 +26010,8 @@ msgid "気に入った画像は、投稿画面でテイストを「イラスト�
 msgstr "Выберите при публикации стиль «Иллюстрация» — и ваша работа появится на этой странице."
 
 #: app/routes/($lang)._main._index/components/home-header-not-logged-in-menu.tsx
-msgid "テーマ・言語"
-msgstr "Тема и язык"
+#~ msgid "テーマ・言語"
+#~ msgstr "Тема и язык"
 
 #: app/routes/($lang)._main.search/components/search-mode-tabs.tsx
 msgid "タイトル・説明から {textCount}件"
@@ -33740,6 +33750,10 @@ msgstr "Я бы остался при наличии годовой оплаты
 #: app/routes/($lang)._main.gacha._index/components/special-gacha-unique-prizes.tsx
 msgid "残り {remaining} / {totalCount}・1 回あたり合計 {totalRate}"
 msgstr "Осталось {remaining} / {totalCount} · Итого {totalRate} за попытку"
+
+#: app/components/auto-translated-text.tsx
+msgid "翻訳済み"
+msgstr "Переведено"
 
 #: app/routes/($lang)._main.users.$user._index/components/user-profile-mode-switch.tsx
 msgid "R18 の作品を表示中"

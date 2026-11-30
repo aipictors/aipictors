@@ -4,6 +4,7 @@ import { type FragmentOf, graphql } from "gql.tada"
 import { Heart, ShieldAlert, ShoppingCartIcon } from "lucide-react"
 import type React from "react"
 import { startTransition, useContext, useEffect, useState } from "react"
+import { AutoTranslationToggle } from "~/components/auto-translated-text"
 import { CarouselWithGradation } from "~/components/carousel-with-gradation"
 import { OfficialBadge } from "~/components/official-badge"
 import { ToggleContent } from "~/components/toggle-content"
@@ -13,6 +14,7 @@ import { Separator } from "~/components/ui/separator"
 import { UserAvatarWithFrame } from "~/components/user/user-avatar-with-frame"
 import { WorkPromotionBanner } from "~/components/work/work-promotion"
 import { AuthContext } from "~/contexts/auth-context"
+import { useAutoTranslations } from "~/hooks/use-auto-translation"
 import { useContentText } from "~/hooks/use-content-text"
 import { Link } from "~/lib/app/locale-router"
 import { AiEvaluationDisplay } from "~/routes/($lang)._main.posts.$post._index/components/ai-evaluation-display"
@@ -31,7 +33,6 @@ import type {
 } from "~/routes/($lang)._main.posts.$post._index/components/work-article-fragments"
 import { WorkArticleGenerationParameters } from "~/routes/($lang)._main.posts.$post._index/components/work-article-generation-parameters"
 import { WorkArticleTags } from "~/routes/($lang)._main.posts.$post._index/components/work-article-tags"
-import { detectLanguage } from "~/routes/($lang)._main.posts.$post._index/components/work-article-utils"
 import { WorkAuthorFollowButton } from "~/routes/($lang)._main.posts.$post._index/components/work-author-follow-button"
 import { WorkImageView } from "~/routes/($lang)._main.posts.$post._index/components/work-image-view"
 import { WorkImagesEndCard } from "~/routes/($lang)._main.posts.$post._index/components/work-images-end-card"
@@ -39,7 +40,6 @@ import { WorkLikedUser } from "~/routes/($lang)._main.posts.$post._index/compone
 import { WorkVideoView } from "~/routes/($lang)._main.posts.$post._index/components/work-video-view"
 import { fetchMarkdownText } from "~/utils/fetch-markdown-text"
 import { toDateTimeText } from "~/utils/to-date-time-text"
-import { translateText } from "~/utils/translate-text"
 import { toIconImageUrl } from "~/utils/with-icon-url-fallback"
 import { getWorkThumbnailHint } from "~/utils/work-thumbnail-hint"
 
@@ -101,16 +101,6 @@ export function WorkArticle(props: Props) {
   const t = useContentText()
   const { t: tl } = useLingui()
 
-  const [targetLanguage, setTargetLanguage] = useState<string | null>(null)
-  const [isShowingTranslation, setIsShowingTranslation] = useState(false)
-  const [isTranslating, setIsTranslating] = useState(false)
-  const [translatedTitle, setTranslatedTitle] = useState("")
-  const [translatedDescription, setTranslatedDescription] = useState("")
-
-  useEffect(() => {
-    setTargetLanguage((navigator.language ?? "en").split("-")[0] ?? "en")
-  }, [])
-
   const [markdownContent, setMarkdownContent] = useState<string>("")
 
   useEffect(() => {
@@ -140,85 +130,34 @@ export function WorkArticle(props: Props) {
   )
 
   useEffect(() => {
-    setIsShowingTranslation(false)
-    setIsTranslating(false)
-    setTranslatedTitle("")
-    setTranslatedDescription("")
   }, [props.work.id])
 
-  const displayTitle = t.workTitle(
+  // 用意した訳（API）があれば最初から訳を出し、なければ「〇〇語に翻訳」で訳す。どちらも原文に戻せる
+  // （訳がなくて出せない文は、Untitled や空にせず原文のまま出して訳せるようにする）
+  const preTranslatedTitle = t.workTitle(
     props.work.title,
     props.work.enTitle,
     props.work,
   )
-
-  const displayDescription = t.text(
-    props.work.description,
-    props.work.enDescription,
+  const translation = useAutoTranslations(
+    [props.work.title, props.work.description],
     {
-      translations: props.work.descriptionTranslations,
-      sourceLocale: props.work.sourceLocale,
+      preTranslated: [
+        preTranslatedTitle === "Untitled" ? null : preTranslatedTitle,
+        t.text(props.work.description, props.work.enDescription, {
+          translations: props.work.descriptionTranslations,
+          sourceLocale: props.work.sourceLocale,
+        }),
+      ],
+      manual: true,
     },
   )
-
-  const combinedText = `${displayTitle}\n${displayDescription}`.trim()
+  const displayTitle = translation.texts[0] || preTranslatedTitle
+  const displayDescription = translation.texts[1] ?? ""
 
   // 長い説明は畳んで、コメントや他の作品まで早くたどり着けるようにする
   const isDescriptionLong =
     displayDescription.length > 240 || displayDescription.split("\n").length > 6
-  const sourceLanguage = combinedText ? detectLanguage(combinedText) : null
-
-  const shouldShowTranslateLink = Boolean(
-    combinedText &&
-      targetLanguage &&
-      (sourceLanguage === null || sourceLanguage !== targetLanguage),
-  )
-
-  const translateLinkLabel =
-    targetLanguage === "ja" ? tl`日本語に翻訳` : tl`翻訳`
-
-  const onClickTranslate = async () => {
-    if (!combinedText) return
-
-    if (isShowingTranslation) {
-      setIsShowingTranslation(false)
-      return
-    }
-
-    if (translatedTitle.length > 0 || translatedDescription.length > 0) {
-      setIsShowingTranslation(true)
-      return
-    }
-
-    const language =
-      targetLanguage ?? (navigator.language ?? "en").split("-")[0] ?? "en"
-
-    setIsShowingTranslation(true)
-    setIsTranslating(true)
-    try {
-      const [titleResult, descriptionResult] = await Promise.all([
-        displayTitle.length > 0
-          ? translateText({
-              text: displayTitle,
-              sourceLanguage: "auto",
-              targetLanguage: language,
-            })
-          : Promise.resolve(""),
-        displayDescription.length > 0
-          ? translateText({
-              text: displayDescription,
-              sourceLanguage: "auto",
-              targetLanguage: language,
-            })
-          : Promise.resolve(""),
-      ])
-
-      setTranslatedTitle(titleResult)
-      setTranslatedDescription(descriptionResult)
-    } finally {
-      setIsTranslating(false)
-    }
-  }
 
   const workImageAspectRatio =
     props.work.largeThumbnailImageHeight > 0
@@ -243,13 +182,7 @@ export function WorkArticle(props: Props) {
       displayDescription={displayDescription}
       isDescriptionExpanded={isDescriptionExpanded}
       isDescriptionLong={isDescriptionLong}
-      isShowingTranslation={isShowingTranslation}
-      isTranslating={isTranslating}
-      onClickTranslate={onClickTranslate}
       setIsDescriptionExpanded={setIsDescriptionExpanded}
-      shouldShowTranslateLink={shouldShowTranslateLink}
-      translateLinkLabel={translateLinkLabel}
-      translatedDescription={translatedDescription}
     />
   )
 
@@ -291,7 +224,7 @@ export function WorkArticle(props: Props) {
         <WorkVideoView
           videoUrl={props.work.url ?? ""}
           posterUrl={props.work.smallThumbnailImageURL}
-          title={t.workTitle(props.work.title, props.work.enTitle, props.work)}
+          title={displayTitle}
           caption={captionForViewer}
           aspectRatio={workImageAspectRatio}
         />
@@ -301,7 +234,7 @@ export function WorkArticle(props: Props) {
         <WorkMarkdownView
           thumbnailUrl={props.work.imageURL}
           md={markdownContent}
-          title={t.workTitle(props.work.title, props.work.enTitle, props.work)}
+          title={displayTitle}
           workId={props.work.id}
           workType="COLUMN"
           authorName={props.work.user?.name}
@@ -312,7 +245,7 @@ export function WorkArticle(props: Props) {
         <WorkMarkdownView
           thumbnailUrl={props.work.imageURL}
           md={markdownContent}
-          title={t.workTitle(props.work.title, props.work.enTitle, props.work)}
+          title={displayTitle}
           workId={props.work.id}
           workType="NOVEL"
           authorName={props.work.user?.name}
@@ -335,15 +268,15 @@ export function WorkArticle(props: Props) {
         <h1 className="break-words font-bold text-xl leading-snug tracking-tight md:text-2xl">
           {displayTitle}
         </h1>
-        {isShowingTranslation && translatedTitle.length > 0 && (
-          <p className="whitespace-pre-wrap break-words text-muted-foreground text-sm">
-            {translatedTitle}
-          </p>
-        )}
+        {/* タイトルと説明をまとめて訳・原文に切り替える（結果がボタンのすぐ近くで見えるようにタイトルの下） */}
+        <AutoTranslationToggle
+          translation={translation}
+          className="-mt-3 mb-0"
+        />
         <WorkActionContainer
           accessType={props.work.accessType}
           workLikesCount={props.work.likesCount}
-          title={t.workTitle(props.work.title, props.work.enTitle, props.work)}
+          title={displayTitle}
           description={
             (props.work.description?.length ?? 0) > 100
               ? `${props.work.description?.slice(0, 100)}...`

@@ -4353,6 +4353,7 @@ msgstr "公開しているモデル・LoRA"
 msgid "18歳以上ですか？"
 msgstr "18歳以上ですか？"
 
+#: app/routes/($lang)._main._index/components/home-header-not-logged-in-menu.tsx
 #: app/routes/($lang).generation._index/components/task-view/generation-task-action-dropdown-menu.tsx
 msgid "表示の設定"
 msgstr "表示の設定"
@@ -5390,6 +5391,10 @@ msgstr "気になるモデルは「…」から公開ページを開くと、サ
 #: app/components/pictor-run/pictor-run-sticker-panel.tsx
 msgid "スタンプをさがす"
 msgstr "スタンプをさがす"
+
+#: app/components/auto-translated-text.tsx
+msgid "{languageName}に翻訳"
+msgstr "{languageName}に翻訳"
 
 #: app/lib/generation-sampler.ts
 msgid "基本の減らし方"
@@ -9572,6 +9577,10 @@ msgctxt "meta"
 msgid "お知らせ一覧"
 msgstr "お知らせ一覧"
 
+#: app/components/auto-translated-text.tsx
+msgid "翻訳中…"
+msgstr "翻訳中…"
+
 #: app/components/seo-hubs/seo-hub-view.tsx
 msgid "にまとめています。"
 msgstr "にまとめています。"
@@ -10608,8 +10617,8 @@ msgstr "クリック / P で再開"
 #: app/routes/($lang)._main.posts.$post._index/components/work-article.tsx
 #: app/routes/($lang)._main.posts.$post._index/components/work-comment-response.tsx
 #: app/routes/($lang)._main.posts.$post._index/components/work-comment.tsx
-msgid "日本語に翻訳"
-msgstr "日本語に翻訳"
+#~ msgid "日本語に翻訳"
+#~ msgstr "日本語に翻訳"
 
 #: app/lib/user-models/constants.ts
 msgid "絵柄のベースになるモデル本体（最大 7.5GB、サブスクなら 10GB）"
@@ -13486,6 +13495,10 @@ msgstr "買ったコインで推される"
 msgid "10 連は SR 以上 1 枠確定"
 msgstr "10 連は SR 以上 1 枠確定"
 
+#: app/components/auto-translated-text.tsx
+msgid "翻訳を表示"
+msgstr "翻訳を表示"
+
 #: app/utils/leave-survey.ts
 msgid "料金が安い"
 msgstr "料金が安い"
@@ -15504,8 +15517,8 @@ msgstr "切り抜かずに全体を表示"
 #: app/routes/($lang)._main.posts.$post._index/components/work-article.tsx
 #: app/routes/($lang)._main.posts.$post._index/components/work-comment-response.tsx
 #: app/routes/($lang)._main.posts.$post._index/components/work-comment.tsx
-msgid "翻訳"
-msgstr "翻訳"
+#~ msgid "翻訳"
+#~ msgstr "翻訳"
 
 #: app/routes/($lang).events.$event._index/route.tsx
 msgid "あなたの作品もここに並べよう"
@@ -16898,8 +16911,7 @@ msgstr "続きから書く"
 msgid "メールアドレスを正しく入力してください。"
 msgstr "メールアドレスを正しく入力してください。"
 
-#: app/routes/($lang)._main.posts.$post._index/components/work-comment-response.tsx
-#: app/routes/($lang)._main.posts.$post._index/components/work-comment.tsx
+#: app/components/auto-translated-text.tsx
 msgid "翻訳に失敗しました。しばらくしてからお試しください。"
 msgstr "翻訳に失敗しました。しばらくしてからお試しください。"
 
@@ -22051,9 +22063,7 @@ msgstr "プロンプトなし"
 msgid "サイト運営を手伝って頂いております。"
 msgstr "サイト運営を手伝って頂いております。"
 
-#: app/routes/($lang)._main.posts.$post._index/components/work-article-description.tsx
-#: app/routes/($lang)._main.posts.$post._index/components/work-comment-response.tsx
-#: app/routes/($lang)._main.posts.$post._index/components/work-comment.tsx
+#: app/components/auto-translated-text.tsx
 msgid "原文を表示"
 msgstr "原文を表示"
 
@@ -22224,8 +22234,8 @@ msgstr "ここにドラッグ＆ドロップ"
 #: app/routes/($lang)._main.posts.$post._index/components/work-article-description.tsx
 #: app/routes/($lang)._main.posts.$post._index/components/work-comment-response.tsx
 #: app/routes/($lang)._main.posts.$post._index/components/work-comment.tsx
-msgid "翻訳中..."
-msgstr "翻訳中..."
+#~ msgid "翻訳中..."
+#~ msgstr "翻訳中..."
 
 #. placeholder {0}: lite.imagesPerRequest
 #. placeholder {1}: premium.dailyImages
@@ -26002,8 +26012,8 @@ msgid "気に入った画像は、投稿画面でテイストを「イラスト�
 msgstr "気に入った画像は、投稿画面でテイストを「イラスト」にして公開すると、このページに載ります。"
 
 #: app/routes/($lang)._main._index/components/home-header-not-logged-in-menu.tsx
-msgid "テーマ・言語"
-msgstr "テーマ・言語"
+#~ msgid "テーマ・言語"
+#~ msgstr "テーマ・言語"
 
 #: app/routes/($lang)._main.search/components/search-mode-tabs.tsx
 msgid "タイトル・説明から {textCount}件"
@@ -33742,6 +33752,10 @@ msgstr "年払い・割引があれば続けた"
 #: app/routes/($lang)._main.gacha._index/components/special-gacha-unique-prizes.tsx
 msgid "残り {remaining} / {totalCount}・1 回あたり合計 {totalRate}"
 msgstr "残り {remaining} / {totalCount}・1 回あたり合計 {totalRate}"
+
+#: app/components/auto-translated-text.tsx
+msgid "翻訳済み"
+msgstr "翻訳済み"
 
 #: app/routes/($lang)._main.users.$user._index/components/user-profile-mode-switch.tsx
 msgid "R18 の作品を表示中"

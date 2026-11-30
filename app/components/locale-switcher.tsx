@@ -118,6 +118,44 @@ export function LocaleSwitcherButton(props: ButtonProps) {
   )
 }
 
+/**
+ * ヘッダーの地球のアイコン（ログインの有無・PC とスマホに関係なくいつも出す）。
+ * 日本語が読めない人が最初に探す場所なので、メニューの奥にしまわない。押すと言語の一覧を出す
+ */
+export function LocaleSwitcherIconButton(props: { className?: string }) {
+  const { t } = useLingui()
+  const locale = useLocale()
+  const [isOpen, setIsOpen] = useState(false)
+  const { nativeName } = getLocaleConfig(locale)
+  const label = `${t`言語/Language`}: ${nativeName}`
+
+  return (
+    <Popover open={isOpen} onOpenChange={setIsOpen}>
+      <PopoverTrigger asChild>
+        <Button
+          variant="ghost"
+          size="icon"
+          aria-label={label}
+          title={label}
+          className={cn("size-9 shrink-0 md:size-10", props.className)}
+        >
+          <GlobeIcon aria-hidden className="size-[22px]" />
+        </Button>
+      </PopoverTrigger>
+      <PopoverContent
+        side="bottom"
+        align="end"
+        className="z-[100] max-h-[min(70vh,26rem)] w-[min(22rem,calc(100vw-1rem))] overflow-y-auto p-2"
+      >
+        <p className="px-2 pt-1 pb-1.5 font-semibold text-muted-foreground text-xs">
+          {t`言語/Language`}
+        </p>
+        <LocaleOptionGrid onSelect={() => setIsOpen(false)} />
+      </PopoverContent>
+    </Popover>
+  )
+}
+
 type SubProps = {
   triggerClassName?: string
   iconClassName?: string

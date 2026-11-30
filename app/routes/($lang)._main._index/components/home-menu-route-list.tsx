@@ -168,7 +168,7 @@ export function HomeMenuRouteList({
         )
       })}
 
-      {/* 未ログインのテーマ・言語（スマホのヘッダーからはここへ移した） */}
+      {/* 未ログインの表示の設定（テーマなど。言語はヘッダーの地球のアイコン） */}
       {authContext.isNotLoggedIn && (
         <div className="pt-3">
           <HomeHeaderNotLoggedInMenu variant="row" />
