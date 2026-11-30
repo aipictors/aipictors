@@ -926,7 +926,7 @@ msgstr "새 R18 AI 포토·3D 작품"
 #. placeholder {3}: formatModelQuotaReset(props.resetsAt)
 #: app/components/model-library/model-library-usage-meter.tsx
 msgid "<0>今月 {0} / {1}</0>（{2}・{3}にリセット）"
-msgstr "<0>이번 달 {0} / {1}</0> ({2}・{3}에 초기화)"
+msgstr "<0>이번 달 {0} / {1}</0> ({2}, {3}에 초기화)"
 
 #: app/routes/($lang).generation._index/components/generation-seo-section.tsx
 msgid "アニメ系・リアル系など、作りたい絵柄に合うモデルを選びます。LoRA を足して画風やキャラクターを寄せることもできます。"
@@ -1986,7 +1986,7 @@ msgstr "밸런타인데이를 테마로 캐릭터 프롬프트를 활용해 즐�
 
 #: app/routes/($lang).my._index/components/create-album-dialog.tsx
 msgid "カバー画像<0>任意・未設定なら作品の画像を使います</0>"
-msgstr "커버 이미지<0>선택 사항・미설정 시 작품의 이미지를 사용해요</0>"
+msgstr "커버 이미지<0>선택 사항, 미설정 시 작품의 이미지를 사용해요</0>"
 
 #: app/utils/leave-survey.ts
 msgid "コインを買い足すのが高い"
@@ -6001,7 +6001,7 @@ msgstr "매번"
 #. placeholder {1}: GACHA_PRICES.premiumDailyTen.toLocaleString()
 #: app/routes/($lang)._main.gacha.rates/route.tsx
 msgid "{0} 枚（1 日 1 回目だけ半額の {1} 枚）"
-msgstr "{0}장(하루 첫 회만 반값인 {1}장)"
+msgstr "{0}개(하루 첫 회만 반값인 {1}개)"
 
 #: app/routes/($lang)._main._index/components/home-quick-preview-bar.tsx
 msgid "サイトのお知らせ"
@@ -6672,7 +6672,7 @@ msgstr "- 2차 창작을 부정하지 않으며, 일률적으로 금지하지도
 
 #: app/routes/($lang)._main.models.u.$id/components/user-model-detail.tsx
 msgid "作者のライセンス"
-msgstr "제작자 라이선"
+msgstr "제작자 라이선스"
 
 #: app/routes/($lang)._main.posts.$post._index/components/comment-report-dialog.tsx
 msgid "禁止コンテンツへの誘導"
@@ -10534,7 +10534,7 @@ msgstr "헤더 프레임을 해제했어요"
 
 #: app/components/model-library/model-library-upload-dialog.tsx
 msgid "safetensors として読み込めませんでした。ファイルが壊れていないか確認してください"
-msgstr "safetensors로 불러올 수 없습니다. 파일이 손상되지 않았는지 확인해 주세요."
+msgstr "safetensors로 불러올 수 없어요. 파일이 손상되지 않았는지 확인해 주세요."
 
 #: app/routes/($lang).settings.discord/components/discord-link-page.tsx
 msgid "連携しています…"
@@ -10823,7 +10823,7 @@ msgstr "홍보 슬롯은 어디서 사용하나요?"
 #. placeholder {0}: formatModelQuotaReset(props.resetsAt)
 #: app/components/model-library/model-library-usage-meter.tsx
 msgid "今月の上限に達しています。{0} に枠が戻るか、プランを変えると追加できます。登録したモデルは削除できません。"
-msgstr "이번 달 한도에 도달했습니다. {0}에 한도가 초기화되거나 플랜을 변경하면 추가할 수 있습니다. 등록한 모델은 삭제할 수 없습니다."
+msgstr "이번 달 한도에 도달했어요. {0}에 한도가 초기화되거나 플랜을 변경하면 추가할 수 있어요. 등록한 모델은 삭제할 수 없어요."
 
 #: app/components/pictor-run/pictor-run-lobby.ts
 msgid "話しかけてOK"
@@ -11499,7 +11499,7 @@ msgstr "오늘의 재요청 횟수 한도에 도달했어요."
 
 #: app/routes/($lang)._main.support.chat/components/support-desk.tsx
 msgid "ごめんなさい。詳しい状況（作品の URL・日時・画面のメッセージ）を書いて送るか、下の「運営に確認してもらう」を押してください"
-msgstr "죄송합니다. 자세한 상황(작품 URL, 일시, 화면 메시지)을 적어서 보내주시거나, 아래의 ‘운영팀에 확인 요청하기’를 눌러주세요."
+msgstr "죄송해요. 자세한 상황(작품 URL, 일시, 화면 메시지)을 적어서 보내주시거나, 아래의 ‘운영팀에 확인 요청하기’를 눌러주세요."
 
 #: app/routes/($lang).settings.creator-rewards/components/creator-rewards-page.tsx
 msgid "参加をやめる"
@@ -11576,7 +11576,7 @@ msgstr "결제를 기다리고 있어요"
 
 #: app/components/model-library/model-library-import-dialog.tsx
 msgid "このモデルには全年齢の作例がありません。サムネイルにする画像を選んでください。"
-msgstr "이 모델에는 전체 이용가 예시 작품이 없습니다. 썸네일로 사용할 이미지를 선택해 주세요."
+msgstr "이 모델에는 전체 이용가 예시 작품이 없어요. 썸네일로 사용할 이미지를 선택해 주세요."
 
 #. placeholder {0}: props.imageGenerationWaitCount
 #: app/routes/($lang).generation._index/components/in-progress-generation-card.tsx
@@ -11789,7 +11789,7 @@ msgstr "리벤지 포르노 또는 무단 촬영 이미지"
 #. placeholder {0}: shortage.shortage.toLocaleString()
 #: app/components/gacha/gacha-coin-shortage-dialog.tsx
 msgid "コインがあと {0} 枚足りません"
-msgstr "코인이 {0}개 부족합니다"
+msgstr "코인이 {0}개 부족해요"
 
 #: app/routes/($lang)._main.themes.proposals._index/route.tsx
 msgctxt "All periods"
@@ -11921,7 +11921,7 @@ msgstr "플래티넘 다이아몬드 왕관"
 #. placeholder {3}: formatGachaRate(GACHA_RATES.N + GACHA_RATES.UUR)
 #: app/routes/($lang)._main.gacha.rates/route.tsx
 msgid "この {0} は {GACHA_UNIQUE_FALLBACK} の割合から引いています（UUR を入れる前の {GACHA_UNIQUE_FALLBACK} は {1}、いまは {2}）。ほかのレア度の割合は変わりません。{total} 種すべてが取られたら UUR は 0% になり、{GACHA_UNIQUE_FALLBACK} は {3} に戻ります。"
-msgstr "이 {0}은(는) {GACHA_UNIQUE_FALLBACK}의 비율에서 차감됩니다(UUR을 넣기 전의 {GACHA_UNIQUE_FALLBACK}은(는) {1}, 현재는 {2}). 다른 레어도의 비율은 변하지 않습니다. {total}종이 모두 뽑히면 UUR은 0%가 되고, {GACHA_UNIQUE_FALLBACK}은(는) {3}(으)로 돌아갑니다."
+msgstr "이 {0}은(는) {GACHA_UNIQUE_FALLBACK}의 비율에서 차감돼요(UUR을 넣기 전의 {GACHA_UNIQUE_FALLBACK}은(는) {1}, 현재는 {2}). 다른 레어도의 비율은 변하지 않아요. {total}종이 모두 뽑히면 UUR은 0%가 되고, {GACHA_UNIQUE_FALLBACK}은(는) {3}(으)로 돌아가요."
 
 #: app/routes/($lang).generation._index/components/scene-3d/scene-3d-editor.tsx
 msgid "顔アップ"
@@ -11981,7 +11981,7 @@ msgstr "일간 랭킹 ({0})"
 
 #: app/routes/($lang)._main.stickers._index/components/sticker-effects-controls.tsx
 msgid "レイヤーを選択するとエフェクトを使えます"
-msgstr "레이어를 선택하면 효과를 사용할 수 있습니다"
+msgstr "레이어를 선택하면 효과를 사용할 수 있어요"
 
 #: app/routes/($lang).settings.points/components/support-ranking-section.tsx
 msgid "集計の読み込みに失敗しました"
@@ -12613,7 +12613,7 @@ msgstr "40장 더 생성 가능"
 
 #: app/components/model-library/model-library.tsx
 msgid "最近使ったモデルはありません"
-msgstr "최근 사용한 모델이 없습니다"
+msgstr "최근 사용한 모델이 없어요"
 
 #: app/routes/($lang)._main.help._index/components/help-sections.ts
 #: app/routes/($lang).requests._index/route.tsx
@@ -12872,7 +12872,7 @@ msgstr "31일 후~3개월 후의 주제를 누구나 제안할 수 있어요. �
 
 #: app/routes/($lang).generation._index/components/generation-update-setting-confirm-dialog.tsx
 msgid "選択した作品で復元しますか？"
-msgstr "선택한 작품으로 복원하시겠습니까?"
+msgstr "선택한 작품으로 복원할까요?"
 
 #: app/routes/($lang).settings/components/settings-login-prompt.tsx
 msgid "このページを開くにはログインしてください"
@@ -12956,7 +12956,7 @@ msgstr "키"
 
 #: app/routes/($lang)._main.posts.$post.image.edit._index/components/ai-evaluation-section.tsx
 msgid "AIによる作品の評価とコメントを受け取れます"
-msgstr "AI를 통한 작품 평가와 댓글을 받을 수 있습니다"
+msgstr "AI를 통한 작품 평가와 댓글을 받을 수 있어요"
 
 #. placeholder {0}: toDateText(activePass.periodEnd)
 #: app/routes/($lang)._main.plus._index/components/prepaid-pass-panel.tsx
@@ -12981,7 +12981,7 @@ msgstr "일시 중지 처리에 실패했어요. 잠시 후 다시 시도해 주
 
 #: app/routes/($lang)._main.models.upload/components/user-model-upload-form.tsx
 msgid "アップロードが完了しました"
-msgstr "업로드가 완료되었습니다"
+msgstr "업로드가 완료되었어요"
 
 #: app/utils/work/to-rating-text.ts
 msgctxt "G"
@@ -14061,7 +14061,7 @@ msgstr "제출"
 
 #: app/components/gacha/gacha-performance.tsx
 msgid "世界でひとりだけの UUR<0/><1>{names}</1>があなたのものになりました"
-msgstr "세상에 단 하나뿐인 UUR<0/><1>{names}</1>이(가) 당신의 것이 되었습니다"
+msgstr "세상에 단 하나뿐인 UUR<0/><1>{names}</1>이(가) 당신의 것이 되었어요"
 
 #: app/config.ts
 msgctxt "meta"
@@ -14192,7 +14192,7 @@ msgstr "월간 랭킹"
 
 #: app/components/model-library/model-library-items.tsx
 msgid "種類の違うモデルを選んでいるため、このLoRAは効きません"
-msgstr "종류가 다른 모델을 선택했기 때문에 이 LoRA는 적용되지 않습니다."
+msgstr "종류가 다른 모델을 선택했기 때문에 이 LoRA는 적용되지 않아요."
 
 #: app/routes/($lang)._main.plus._index/components/billing-interval-toggle.tsx
 msgid "年払い"
@@ -14542,7 +14542,7 @@ msgstr "접수"
 
 #: app/routes/($lang)._main.stickers._index/components/sticker-text-controls.tsx
 msgid "このフォントは太さ変更に対応していません"
-msgstr "이 폰트는 굵기 변경을 지원하지 않습니다."
+msgstr "이 폰트는 굵기 변경을 지원하지 않아요."
 
 #: app/routes/($lang)._main.gacha._index/components/special-gacha-hero.tsx
 msgid "ここでしか手に入らないアイコン枠・ヘッダー枠"
@@ -14819,7 +14819,7 @@ msgstr "로그인"
 
 #: app/routes/($lang)._main.gacha.rates/route.tsx
 msgid "同時に引いた人が同じ UUR に当たったときは、先に記録された 1 人のものになり、もう 1 人の枠は UUR を除いて引き直します（10 連でその UUR がただ 1 つの {GACHA_TEN_PULL_GUARANTEE} 以上だったときは {GACHA_TEN_PULL_GUARANTEE} 以上で引き直します）。"
-msgstr "동시에 뽑은 사람이 같은 UUR에 당첨되었을 경우, 먼저 기록된 1명의 소유가 되며, 다른 1명의 슬롯은 UUR을 제외하고 다시 뽑습니다(10연차에서 해당 UUR이 유일한 {GACHA_TEN_PULL_GUARANTEE} 이상이었을 경우 {GACHA_TEN_PULL_GUARANTEE} 이상으로 다시 뽑습니다)."
+msgstr "동시에 뽑은 사람이 같은 UUR에 당첨되었을 경우, 먼저 기록된 1명의 소유가 되며, 다른 1명의 슬롯은 UUR을 제외하고 다시 뽑아요(10연차에서 해당 UUR이 유일한 {GACHA_TEN_PULL_GUARANTEE} 이상이었을 경우 {GACHA_TEN_PULL_GUARANTEE} 이상으로 다시 뽑아요)."
 
 #: app/routes/($lang).requests.my-plans/route.tsx
 msgid "出品すると"
@@ -14937,7 +14937,7 @@ msgstr "많은 순"
 
 #: app/components/user-models/user-model-generate-flow.tsx
 msgid "「このモデルで生成」を押すと、モデルを選んだ状態で生成画面が開きます"
-msgstr "‘이 모델로 생성’을 누르면 모델이 선택된 상태로 생성 화면이 열립니다."
+msgstr "‘이 모델로 생성’을 누르면 모델이 선택된 상태로 생성 화면이 열려요."
 
 #: app/routes/($lang)._main.help._index/components/help-sections.ts
 msgid "2027 年 1 月 1 日から、生成画像の保存期間は今のプランで決まります（無料 3 か月・ライト 6 か月・スタンダード 1 年・プレミアム 2 年）。期限を過ぎた画像は 30 日間グレーで残り、そのあいだに上のプランに入ると戻ります。そのあと画像は消えますが、プロンプトなどの生成情報は履歴に残ります。「保護」した画像は消えません。残したい画像は早めにダウンロードか保護をしてください。"
@@ -15332,7 +15332,7 @@ msgstr "자주 묻는 질문｜사용 가이드"
 
 #: app/routes/($lang)._main.models.upload/components/user-model-upload-form.tsx
 msgid "ファイルの確認中に入力できます。あとから編集もできます"
-msgstr "파일을 확인하는 동안 입력할 수 있습니다. 나중에 편집할 수도 있습니다."
+msgstr "파일을 확인하는 동안 입력할 수 있어요. 나중에 편집할 수도 있어요."
 
 #: app/routes/($lang)._main.themes._index/components/user-hosted-themes-section.tsx
 msgid "開催中のお題はまだありません。最初のお題を立ててみませんか？"
@@ -15473,7 +15473,7 @@ msgstr "네. 오른쪽 아래 눈 버튼을 누르면 모든 작품 이미지가
 #. placeholder {1}: formatGachaRate(GACHA_RATES.N + GACHA_RATES.UUR)
 #: app/routes/($lang)._main.gacha._index/components/special-gacha-lineup.tsx
 msgid "UUR は取られた枠が抜け、残りの枠で合計 {0} を分けます（全部取られたら 0% で、N は {1}）。いまの割合は提供割合のページで見られます"
-msgstr "UUR은 획득된 슬롯이 제외되며, 남은 슬롯으로 총 {0}을(를) 나눕니다(전부 획득되면 0%가 되며, N은 {1}입니다). 현재 비율은 제공 비율 페이지에서 볼 수 있습니다."
+msgstr "UUR은 획득된 슬롯이 제외되며, 남은 슬롯으로 총 {0}을(를) 나눠요(전부 획득되면 0%가 되며, N은 {1}이에요). 현재 비율은 제공 비율 페이지에서 볼 수 있어요."
 
 #: app/utils/notify-rejected-files.ts
 msgid "一度に選べる数を超えています"
@@ -15803,7 +15803,7 @@ msgstr "점검"
 #. placeholder {0}: GACHA_PRICES.free
 #: app/routes/($lang)._main.gacha.rates/route.tsx
 msgid "{0} 枚（1 日 {GACHA_FREE_DAILY_LIMIT} 回まで。10 連はありません）"
-msgstr "{0}장 (하루 {GACHA_FREE_DAILY_LIMIT}회까지. 10연 뽑기는 없어요)"
+msgstr "{0}개 (하루 {GACHA_FREE_DAILY_LIMIT}회까지. 10연 뽑기는 없어요)"
 
 #: app/routes/($lang)._main.help._index/components/help-sections.ts
 msgid "スタンプで伝えよう"
@@ -16674,7 +16674,7 @@ msgstr "Aipictors는 AI 일러스트·AI 포토·프롬프트를 게시·열람�
 
 #: app/components/model-library/model-library-import-dialog.tsx
 msgid "LoRA とチェックポイント（.safetensors）に対応しています。バージョンを選んだページの URL なら、そのバージョンを取り込みます"
-msgstr "LoRA와 체크포인트(.safetensors)를 지원합니다. 버전을 선택한 페이지의 URL을 입력하면 해당 버전을 가져옵니다."
+msgstr "LoRA와 체크포인트(.safetensors)를 지원해요. 버전을 선택한 페이지의 URL을 입력하면 해당 버전을 가져와요."
 
 #: app/routes/($lang)._main.new.image/components/post-form-item-generation-params.tsx
 msgid "Strength"
@@ -16773,7 +16773,7 @@ msgstr "🤫 달성 조건은 비밀로 해 주세요"
 #. placeholder {1}: exact.priceYen.toLocaleString()
 #: app/components/gacha/gacha-coin-shortage-dialog.tsx
 msgid "{0} コイン ・¥{1}"
-msgstr "{0} 코인 ・¥{1}"
+msgstr "{0} 코인 · ¥{1}"
 
 #: app/routes/($lang).generation._index/components/prompt-view/generation-prompt-view.tsx
 #: app/routes/($lang).generation.demonstration/components/prompt-view/generation-demo-prompt-view.tsx
@@ -17730,7 +17730,7 @@ msgstr "강도 1.0"
 #. placeholder {0}: GACHA_PRICES.free
 #: app/routes/($lang)._main.gacha._index/components/special-gacha-hero.tsx
 msgid "今日のフリーコインの 1 回（{0} 枚）"
-msgstr "오늘의 무료 코인 1회({0}장)"
+msgstr "오늘의 무료 코인 1회({0}개)"
 
 #: app/routes/($lang)._main.posts.$post._index/components/work-comment-response.tsx
 msgid "隠し付き（もしくはセンシティブ）な返信です"
@@ -17933,7 +17933,7 @@ msgstr "Pictor-chan LoRA"
 
 #: app/routes/($lang)._main.gacha._index/components/special-gacha-collection.tsx
 msgid "UUR は世界でひとりだけの枠です。ガチャで最初に当てた人だけが持てて、交換 pt・かけらでは交換できません"
-msgstr "UUR은 세계에서 단 하나뿐인 프레임입니다. 가챠에서 처음으로 뽑은 사람만 가질 수 있으며, 교환pt나 조각으로는 교환할 수 없어요."
+msgstr "UUR은 세계에서 단 하나뿐인 프레임이에요. 가챠에서 처음으로 뽑은 사람만 가질 수 있으며, 교환 pt나 조각으로는 교환할 수 없어요."
 
 #: app/routes/($lang).events.halloween-2024/route.tsx
 msgid "和気あいAI3開催決定"
@@ -18280,7 +18280,7 @@ msgstr "다음"
 #: app/routes/($lang)._main.posts.$post._index/utils/work-meta-description.ts
 msgctxt "meta"
 msgid "AIフォト"
-msgstr "AI 사진"
+msgstr "AI 포토"
 
 #: app/routes/($lang)._main.posts.$post._index/components/work-action-menu.tsx
 msgid "投稿者に通知を送信しました"
@@ -21043,7 +21043,7 @@ msgstr "자동으로 지울 때까지의 시간"
 
 #: app/routes/($lang)._main.gacha._index/components/special-gacha-unique-prizes.tsx
 msgid "最初に当てた 1 人だけが持てる枠です。当たった枠はガチャから抜け、残りの枠で同じ割合を分けます。交換 pt・かけらでは交換できません。"
-msgstr "처음 뽑은 1명만 가질 수 있는 프레임입니다. 당첨된 프레임은 가챠에서 제외되며, 남은 프레임끼리 같은 비율을 나눕니다. 교환pt나 조각으로는 교환할 수 없어요."
+msgstr "처음 뽑은 1명만 가질 수 있는 프레임이에요. 당첨된 프레임은 가챠에서 제외되며, 남은 프레임끼리 같은 비율을 나눠요. 교환 pt나 조각으로는 교환할 수 없어요."
 
 #: app/routes/($lang).app._index/components/app-footer.tsx
 msgid "Aipictorsアプリは、AIイラスト・AIフォト・AI小説を投稿できるSNSアプリです。"
@@ -21268,7 +21268,7 @@ msgstr "회전"
 
 #: app/routes/($lang).my._index/components/create-album-dialog.tsx
 msgid "説明・カバー・年齢制限"
-msgstr "설명・커버・연령 제한"
+msgstr "설명·커버·연령 제한"
 
 #: app/routes/($lang)._main.help._index/components/help-sections.ts
 msgctxt "About promotion"
@@ -21554,7 +21554,7 @@ msgstr "코인 내역"
 
 #: app/routes/($lang)._main.gacha.rates/route.tsx
 msgid "景品は Aipictors のアカウントで使える見た目の飾り（アイコン枠・ヘッダー枠）です。お金や他のサービスのものとの交換、ほかの人への譲渡、払い戻しはできません。"
-msgstr "경품은 Aipictors 계정에서 사용할 수 있는 외형 장식(아이콘 프레임・헤더 프레임)이에요. 돈이나 다른 서비스의 물품으로 교환, 타인에게 양도, 환불은 할 수 없어요."
+msgstr "경품은 Aipictors 계정에서 사용할 수 있는 외형 장식(아이콘 프레임·헤더 프레임)이에요. 돈이나 다른 서비스의 물품으로 교환, 타인에게 양도, 환불은 할 수 없어요."
 
 #: app/routes/($lang).settings.discord/components/discord-link-page.tsx
 msgid "ニックネームは変更しません。バッジは Aipictors のサーバーの中で表示されます。"
@@ -22171,7 +22171,7 @@ msgstr "프리미엄 코인 {0}개로 구매"
 
 #: app/routes/($lang)._main.gacha._index/components/special-gacha-page.tsx
 msgid "提供割合・ご注意"
-msgstr "제공 비율・주의사항"
+msgstr "제공 비율·주의사항"
 
 #: app/routes/($lang).requests.$request/route.tsx
 msgid "キャンセルしました。コインを返却しました"
@@ -22926,7 +22926,7 @@ msgstr "아이콘은 그 주제를 제안한 사람이에요. 7일 후까지의 
 
 #: app/routes/($lang)._main.gacha.rates/route.tsx
 msgid "スペシャル枠ガチャの提供割合・ご注意"
-msgstr "스페셜 슬롯 가챠 제공 비율・주의사항"
+msgstr "스페셜 슬롯 가챠 제공 비율·주의사항"
 
 #: app/routes/($lang)._main.plus._index/components/plus-form.tsx
 msgid "プラン変更内容の確認に失敗しました。"
@@ -23920,7 +23920,7 @@ msgstr "이용 시 주의사항"
 
 #: app/routes/($lang)._main.gacha.rates/route.tsx
 msgid "くわしくは<0>プレミアムコイン規約</0>・<1>特定商取引法に基づく表記</1>・<2>利用規約</2>をご覧ください。"
-msgstr "자세한 내용은 <0>프리미엄 코인 약관</0>・<1>특정 상거래법에 따른 표기</1>・<2>이용 약관</2>을 확인해 주세요."
+msgstr "자세한 내용은 <0>프리미엄 코인 약관</0>·<1>특정 상거래법에 따른 표기</1>·<2>이용 약관</2>을 확인해 주세요."
 
 #: app/routes/($lang)._main.premium-coins.policy/route.tsx
 msgid "・購入したプレミアムコインは購入日から 3 か月で失効します。"
@@ -24089,7 +24089,7 @@ msgstr "누적"
 
 #: app/routes/($lang)._main.gacha._index/components/special-gacha-page.tsx
 msgid "<0>提供割合（確率）・天井・ご注意</0>／景品はアイコン枠・ヘッダー枠（デジタルの見た目の飾り）です。プレミアムコインは有償、フリーコインは無償のコインです。"
-msgstr "<0>제공 비율(확률)・천장・주의사항</0> / 경품은 아이콘 프레임・헤더 프레임(디지털 외형 장식)이에요. 프리미엄 코인은 유료, 무료 코인은 무료 코인이에요."
+msgstr "<0>제공 비율(확률)·천장·주의사항</0> / 경품은 아이콘 프레임·헤더 프레임(디지털 외형 장식)이에요. 프리미엄 코인은 유상, 무료 코인은 무상 코인이에요."
 
 #: app/routes/($lang)._main.help._index/components/help-sections.ts
 msgid "描いてほしいを頼もう"
@@ -26178,7 +26178,7 @@ msgstr "프리미엄 코인의 유효기간, 이용 조건, 환불 방침, 응�
 
 #: app/components/model-library/model-library-upload-dialog.tsx
 msgid "トリガーワード<0>任意・カンマ区切り</0>"
-msgstr "트리거 워드<0>선택・쉼표로 구분</0>"
+msgstr "트리거 워드<0>선택, 쉼표로 구분</0>"
 
 #: app/routes/($lang)._main.posts.$post._index/components/work-article-badges.tsx
 #: app/routes/($lang)._main.posts.$post.draft/components/draft-work-article.tsx
@@ -26663,7 +26663,7 @@ msgstr "표시 방법"
 
 #: app/routes/($lang)._main.gacha.rates/route.tsx
 msgid "提供割合・料金・ラインナップを変えるときは、事前にこのページとお知らせでお伝えします。"
-msgstr "제공 비율・요금・라인업을 변경할 때는 사전에 이 페이지와 공지사항을 통해 알려드려요."
+msgstr "제공 비율·요금·라인업을 변경할 때는 사전에 이 페이지와 공지사항을 통해 알려드려요."
 
 #: app/routes/($lang).settings.discord/components/discord-link-page.tsx
 msgid "コインの失効前に DM で知らせる"
@@ -30105,7 +30105,7 @@ msgstr "Pictor-chan을 생성하기 위한 LoRA 모델을 다운로드할 수 �
 
 #: app/routes/($lang)._main.gacha.rates/route.tsx
 msgid "レア度ごとの提供割合"
-msgstr "희귀도별 제공 비율"
+msgstr "레어도별 제공 비율"
 
 #: app/components/model-library/model-library-dialog.tsx
 #: app/components/model-library/model-library.tsx
@@ -31034,7 +31034,7 @@ msgstr "응원은 사용자에게만 보낼 수 있어요 (무료·프리미엄 
 
 #: app/routes/($lang)._main.posts.$post.image.edit._index/components/ai-evaluation-section.tsx
 msgid "リクエスト時の公開設定"
-msgstr "의뢰 시 공개 설정"
+msgstr "요청 시 공개 설정"
 
 #: app/routes/($lang).my.events/route.tsx
 msgid "タイトル・タグで検索"
@@ -31295,7 +31295,7 @@ msgstr "모두 보기"
 
 #: app/components/user-models/user-model-metadata-fields.tsx
 msgid "Markdown（# 見出し・**太字**・- 箇条書き・[リンク](https://...)）が使えます"
-msgstr "Markdown(# 제목·**굵게**·-목록·[링크](https://...))을 사용할 수 있습니다"
+msgstr "Markdown(# 제목·**굵게**·- 목록·[링크](https://...))을 사용할 수 있어요"
 
 #: app/routes/($lang).generation._index/components/config-view/generation-lora-switch-dialog.tsx
 msgid "切り替えない"
@@ -32527,7 +32527,7 @@ msgstr "마음에 드는 작품의 모델 확인하기"
 
 #: app/routes/($lang)._main.gacha.rates/route.tsx
 msgid "景品"
-msgstr "상품"
+msgstr "경품"
 
 #: app/routes/($lang)._main.guideline/components/guideline-article.tsx
 msgid "コミュニティ交流のルール"
@@ -32998,7 +32998,7 @@ msgstr "프롬프트 공유 (선택)"
 
 #: app/routes/($lang)._main.gacha._index/components/special-gacha-lineup.tsx
 msgid "種・"
-msgstr "종・"
+msgstr "종·"
 
 #: app/routes/($lang).settings.profile/components/setting-profile-form.tsx
 msgid "英語で見ている人に出します。空なら日本語のプロフィールを出します。"
@@ -33041,7 +33041,7 @@ msgstr "{pausedFrom}부터 한 달 동안 플랜이 일시 중지되고, {resume
 
 #: app/routes/($lang)._main.stickers._index/components/sticker-image-controls.tsx
 msgid "透明にする色との近さ（色の差）の許容範囲です。0は完全一致のみ、上げるほど近い色も透明になります。"
-msgstr "투명하게 만들 색상과의 근접도(색상 차이) 허용 범위입니다. 0은 완전 일치만 허용하며, 높일수록 비슷한 색상도 투명해져요."
+msgstr "투명하게 만들 색상과의 근접도(색상 차이) 허용 범위예요. 0은 완전 일치만 허용하며, 높일수록 비슷한 색상도 투명해져요."
 
 #: app/routes/($lang)._main.archive._index/components/archive-page.tsx
 msgid "{year}年の{seasonName}"
@@ -33327,7 +33327,7 @@ msgstr "(선택)"
 
 #: app/components/user-models/user-model-metadata-fields.tsx
 msgid "サムネイルは必須です。選ばなかった場合は Civitai の作例から自動で設定し、見つからないときは登録の前に選んでもらいます。 このモデルで生成した画像を載せると、使ってもらいやすくなります。★ を押した画像がサムネイルになります。"
-msgstr "썸네일은 필수입니다. 선택하지 않으면 Civitai의 예시 작품에서 자동으로 설정되며, 찾을 수 없을 때는 등록 전에 선택해야 합니다. 이 모델로 생성한 이미지를 올리면 다른 사용자가 더 쉽게 사용할 수 있습니다. ★을 누른 이미지가 썸네일이 됩니다."
+msgstr "썸네일은 필수예요. 선택하지 않으면 Civitai의 예시 작품에서 자동으로 설정되며, 찾을 수 없을 때는 등록 전에 선택해야 해요. 이 모델로 생성한 이미지를 올리면 다른 사용자가 더 쉽게 사용할 수 있어요. ★을 누른 이미지가 썸네일이 돼요."
 
 #. placeholder {0}: props.tag
 #: app/routes/($lang).events.$event._index/route.tsx

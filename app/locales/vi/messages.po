@@ -2572,7 +2572,7 @@ msgstr "Khác"
 
 #: app/routes/($lang)._main.models.u.$id/components/user-model-detail.tsx
 msgid "アップロードが完了していません。<0>同じファイルを選び直すと続きから再開できます</0>"
-msgstr "Chưa hoàn tất quá trình tải lên. <0>Chọn lại tệp tương tự để tiếp tục</0>"
+msgstr "Chưa hoàn tất quá trình tải lên. <0>Chọn lại đúng tệp đó để tiếp tục từ chỗ đã dừng</0>"
 
 #: app/routes/($lang).settings.color/route.tsx
 msgid "入力済み"
@@ -3105,7 +3105,7 @@ msgstr "Xu hàng ngày của bạn sẽ đến sau {0} giờ {1} phút nữa"
 
 #: app/routes/($lang)._main.models.upload/components/user-model-upload-form.tsx
 msgid "ページを閉じても、同じファイルを選び直すと続きから再開できます"
-msgstr "Ngay cả khi bạn đóng trang, bạn vẫn có thể tiếp tục bằng cách chọn lại tệp tương tự."
+msgstr "Ngay cả khi bạn đóng trang, bạn vẫn có thể tiếp tục từ chỗ đã dừng bằng cách chọn lại đúng tệp đó."
 
 #: app/components/work/work-comment-section-final.tsx
 #: app/routes/($lang)._main.posts.$post._index/components/work-comment-response.tsx
@@ -3802,7 +3802,7 @@ msgstr "Chế độ nhẹ: Tắt"
 
 #: app/components/gacha/gacha-performance.tsx
 msgid "もう 1 回"
-msgstr "Thử lại lần nữa"
+msgstr "Quay thêm 1 lần"
 
 #: app/routes/($lang)._main.new.settings._index/components/new-user-settings-form.tsx
 msgid "コメントの通知"
@@ -4470,7 +4470,7 @@ msgstr "Mới thêm gần đây"
 #. placeholder {0}: GACHA_PRICES.free
 #: app/routes/($lang)._main.gacha._index/components/special-gacha-page.tsx
 msgid "フリーコイン {0} 枚で 1 日 1 回、プレミアムコインの 10 連は 1 日 1 回半額です"
-msgstr "1 lần 1 ngày với {0} xu miễn phí và giảm nửa giá khi quay gacha 10 lần bằng xu premium 1 lần 1 ngày."
+msgstr "Mỗi ngày được quay 1 lần bằng {0} xu miễn phí, và 1 lần quay 10 lần bằng xu premium với giá nửa."
 
 #: app/routes/($lang).generation._index/components/generation-info-only-card.tsx
 msgid "生成情報のみ"
@@ -4814,7 +4814,7 @@ msgstr "Thông tin địa chỉ IP"
 
 #: app/routes/($lang)._main.gacha.rates/route.tsx
 msgid "同じレア度の中では、どの景品も同じ割合です。持っているかどうかで割合は変わりません（UUR は下の「UUR について」のとおり、取られた枠がなくなります）。"
-msgstr "Các phần thưởng có cùng độ hiếm chia sẻ tỷ lệ rơi như nhau. Tỷ lệ không thay đổi dù bạn có sở hữu chúng hay không (Đối với UUR, như được nêu trong “Về UUR” bên dưới, các lượt đã nhận sẽ bị loại bỏ)."
+msgstr "Các phần thưởng có cùng độ hiếm có tỷ lệ rơi như nhau. Tỷ lệ không thay đổi dù bạn đã sở hữu chúng hay chưa (riêng UUR, như nêu trong “Về UUR” bên dưới, các khung đã có người lấy sẽ bị loại bỏ)."
 
 #: app/routes/($lang)._main.posts.$post.image.edit._index/components/ai-evaluation-section.tsx
 msgid "AIの性格"
@@ -5015,7 +5015,7 @@ msgstr "Tiếp tục miễn phí trong {TRIAL_DAYS} ngày"
 
 #: app/components/model-library/model-library.tsx
 msgid "気になるモデルは「…」から公開ページを開くと、サンプル画像や使い方を確認できます"
-msgstr "Đối với các mô hình bạn quan tâm, hãy mở trang công khai từ \"...\" để kiểm tra hình ảnh mẫu và cách sử dụng."
+msgstr "Đối với các mô hình bạn quan tâm, hãy mở trang công khai từ “…” để xem hình ảnh mẫu và cách sử dụng."
 
 #: app/components/pictor-run/pictor-run-sticker-panel.tsx
 msgid "スタンプをさがす"
@@ -5182,7 +5182,7 @@ msgstr "Hiển thị nút chuyển “Mọi lứa tuổi / R18” trên header"
 
 #: app/routes/($lang)._main.gacha.rates/route.tsx
 msgid "引いたあとの取り消し・コインの返却はできません（不具合で景品が付かなかったときは、お問い合わせください）。"
-msgstr "Không thể hủy bỏ và hoàn trả xu sau khi quay (nếu bạn không nhận được phần thưởng do lỗi, vui lòng liên hệ với chúng tôi)."
+msgstr "Không thể hủy lượt quay hoặc hoàn trả xu sau khi quay (nếu bạn không nhận được phần thưởng do lỗi, vui lòng liên hệ với chúng tôi)."
 
 #: app/routes/($lang).requests.my-plans/route.tsx
 msgctxt "images"
@@ -6002,7 +6002,7 @@ msgstr "Mỗi lần"
 #. placeholder {1}: GACHA_PRICES.premiumDailyTen.toLocaleString()
 #: app/routes/($lang)._main.gacha.rates/route.tsx
 msgid "{0} 枚（1 日 1 回目だけ半額の {1} 枚）"
-msgstr "{0} (Giảm nửa giá còn {1} cho lần đầu mỗi ngày)"
+msgstr "{0} xu (chỉ lần đầu mỗi ngày được giảm nửa giá còn {1} xu)"
 
 #: app/routes/($lang)._main._index/components/home-quick-preview-bar.tsx
 msgid "サイトのお知らせ"
@@ -7705,7 +7705,7 @@ msgstr "Nếu chưa đăng ký gói, bạn có thể tiếp tục tạo ảnh mi
 
 #: app/routes/($lang)._main.stickers._index/components/sticker-creator.tsx
 msgid "素材を追加してドラッグ・回転・拡大縮小ができます。"
-msgstr "Thêm vật liệu để kéo, xoay và thay đổi kích thước chúng."
+msgstr "Thêm tài nguyên rồi kéo, xoay và thu phóng."
 
 #: app/routes/($lang)._main._index/components/home-view-mode-toggles.tsx
 msgid "ダイアログ"
@@ -9680,7 +9680,7 @@ msgstr "Thêm 5 sticker mặc định trước đây vào danh sách sticker."
 
 #: app/components/model-library/model-library-import-dialog.tsx
 msgid "同じファイルが保存済みなので、すぐに使えます"
-msgstr "Tệp tương tự đã được lưu, vì vậy bạn có thể sử dụng nó ngay lập tức."
+msgstr "Tệp này đã được lưu sẵn nên bạn có thể dùng ngay."
 
 #: app/routes/($lang)._main.contact/route.tsx
 msgid "AI があなたのプランやコインの状況を見てすぐにお答えします。AI で解決できないことは、運営が調べてこのチャットでお返事します"
@@ -11867,7 +11867,7 @@ msgstr "Khi bạn chọn một đề xuất ưng ý, phần thưởng (đã tr�
 #. placeholder {1}: GACHA_POOL.length
 #: app/routes/($lang)._main.gacha._index/components/special-gacha-lineup.tsx
 msgid "UR {0}・全 {1} 種"
-msgstr "UR {0}・Tổng {1} loại"
+msgstr "UR {0} / Tổng {1} loại"
 
 #: app/routes/($lang).events/components/user-event-editor-page.tsx
 msgid "開催日時を設定してください"
@@ -14417,7 +14417,7 @@ msgstr "Về mục đích sử dụng thông tin cá nhân, v.v."
 
 #: app/routes/($lang)._main.models.upload/components/user-model-upload-form.tsx
 msgid "続けてアップロード"
-msgstr "Tiếp tục tải lên"
+msgstr "Tải lên thêm"
 
 #: app/routes/($lang).my._index/components/select-created-sensitive-works-dialog.tsx
 #: app/routes/($lang).my._index/components/select-created-works-dialog.tsx
@@ -14483,7 +14483,7 @@ msgstr "Đây là bình luận từ người dùng đã bị tắt tiếng"
 
 #: app/components/model-library/model-library.tsx
 msgid "R-18 も表示"
-msgstr "Hiển thị cả R18"
+msgstr "Hiển thị cả R-18"
 
 #: app/routes/($lang)._main.new.image/components/post-form-auto-mosaic-bar.tsx
 msgid "自動の判定なので、見間違えることがあります。自分でかけ済みなら、そのままで大丈夫です。"
@@ -15805,7 +15805,7 @@ msgstr "Bảo trì"
 #. placeholder {0}: GACHA_PRICES.free
 #: app/routes/($lang)._main.gacha.rates/route.tsx
 msgid "{0} 枚（1 日 {GACHA_FREE_DAILY_LIMIT} 回まで。10 連はありません）"
-msgstr "{0} (Tối đa {GACHA_FREE_DAILY_LIMIT} lần 1 ngày. Không có quay 10 lần)"
+msgstr "{0} xu (tối đa {GACHA_FREE_DAILY_LIMIT} lần mỗi ngày. Không có quay 10 lần)"
 
 #: app/routes/($lang)._main.help._index/components/help-sections.ts
 msgid "スタンプで伝えよう"
@@ -17116,7 +17116,7 @@ msgstr "Thần thoại"
 
 #: app/routes/($lang)._main.stickers._index/components/sticker-image-controls.tsx
 msgid "横伸縮"
-msgstr "Thu phóng ngang"
+msgstr "Kéo giãn ngang"
 
 #: app/routes/($lang)._main.generation.about/components/generation-about-plan-section.tsx
 msgid "1回で4枚、毎日のフリーコインも増えます。広告の非表示・画像から生成・高速生成モードなども使えます。"
@@ -17303,7 +17303,7 @@ msgstr "đã tham gia"
 
 #: app/routes/($lang)._main.stickers._index/components/sticker-image-controls.tsx
 msgid "歪み（X）"
-msgstr "Độ nghiêng (X)"
+msgstr "Độ xiên (X)"
 
 #: app/routes/($lang).requests.plans.$plan/route.tsx
 msgid "{deliveryDays, plural, other {承諾から {deliveryDays} 日}}"
@@ -17414,7 +17414,7 @@ msgstr "Thịnh hành mới nhất"
 
 #: app/components/paint-canvas.tsx
 msgid "色相: {hue}°"
-msgstr "Sắc độ: {hue}°"
+msgstr "Sắc màu: {hue}°"
 
 #: app/routes/($lang)._main.stickers._index/components/sticker-effects-controls.tsx
 msgid "画像/文字にフィルタ適用"
@@ -17714,7 +17714,7 @@ msgstr "Xóa các hình ảnh đã chọn"
 #. placeholder {0}: progress.pityCount
 #: app/components/gacha/gacha-pity-meter.tsx
 msgid "1 回引くごとに交換 pt が 1 たまり、{0} pt でラインナップの中から好きな景品（UUR 以外。UR も）を 1 つ選んでもらえます。UR が出ても pt は減りません。フリーコインで引いた分も 10 連もたまります。"
-msgstr "Mỗi lần quay sẽ tích được 1 pt đổi thưởng. Với {0} pt, bạn có thể chọn 1 phần thưởng bất kỳ từ danh sách (ngoại trừ UUR. UR cũng được). Việc quay trúng UR không làm giảm pt. Quay bằng xu miễn phí và quay 10 lần cũng được tích lũy pt."
+msgstr "Mỗi lần quay sẽ tích được 1 pt đổi thưởng. Với {0} pt, bạn có thể chọn 1 phần thưởng bất kỳ từ danh sách (trừ UUR, kể cả UR). Quay trúng UR không làm giảm pt. Quay bằng xu miễn phí và quay 10 lần cũng được tích pt."
 
 #: app/routes/($lang).settings.color/route.tsx
 msgid "ブルー"
@@ -17732,7 +17732,7 @@ msgstr "Mức độ 1.0"
 #. placeholder {0}: GACHA_PRICES.free
 #: app/routes/($lang)._main.gacha._index/components/special-gacha-hero.tsx
 msgid "今日のフリーコインの 1 回（{0} 枚）"
-msgstr "1 lần quay bằng xu miễn phí hôm nay ({0})"
+msgstr "1 lần quay bằng xu miễn phí hôm nay ({0} xu)"
 
 #: app/routes/($lang)._main.posts.$post._index/components/work-comment-response.tsx
 msgid "隠し付き（もしくはセンシティブ）な返信です"
@@ -18943,7 +18943,7 @@ msgstr "Chủ đề R18"
 
 #: app/routes/($lang)._main.gacha._index/components/special-gacha-page.tsx
 msgid "下のコレクションで、まだ持っていない枠を選ぶと交換できます"
-msgstr "Bạn có thể đổi bằng cách chọn một khung ảnh đại diện mà mình chưa có trong bộ sưu tập dưới đây."
+msgstr "Chọn một khung bạn chưa có trong bộ sưu tập bên dưới để đổi."
 
 #: app/routes/($lang)._main.plus._index/components/plus-comparison-table.tsx
 msgctxt "Monthly price"
@@ -19892,7 +19892,7 @@ msgstr "Tìm LoRA và checkpoint cho SDXL, Illustrious, NoobAI, Pony và nhiều
 
 #: app/routes/($lang).r.albums._index/route.tsx
 msgid "すべての年齢制限"
-msgstr "Mọi độ tuổi"
+msgstr "Tất cả giới hạn độ tuổi"
 
 #: app/routes/($lang)._main.posts.$post._index/utils/work-meta-description.ts
 msgctxt "meta"
@@ -22928,7 +22928,7 @@ msgstr "Biểu tượng hiển thị người đề xuất chủ đề. Bạn c�
 
 #: app/routes/($lang)._main.gacha.rates/route.tsx
 msgid "スペシャル枠ガチャの提供割合・ご注意"
-msgstr "Tỉ lệ rơi gacha vị trí đặc biệt & lưu ý"
+msgstr "Tỉ lệ rơi & lưu ý của gacha khung đặc biệt"
 
 #: app/routes/($lang)._main.plus._index/components/plus-form.tsx
 msgid "プラン変更内容の確認に失敗しました。"
@@ -24021,7 +24021,7 @@ msgstr "Xếp hạng hàng ngày"
 
 #: app/routes/($lang).settings.blocked.users/components/blocked-user-list.tsx
 msgid "ユーザーページの「…」からブロックすると、ここに並びます。"
-msgstr "Khi bạn chặn từ “...” trên trang người dùng, họ sẽ hiển thị ở đây."
+msgstr "Khi bạn chặn từ “…” trên trang người dùng, họ sẽ hiển thị ở đây."
 
 #: app/routes/($lang)._main.new.image/components/post-form-item-rating.tsx
 msgid "全年齢（性的描写あり）"
@@ -24091,7 +24091,7 @@ msgstr "Tích lũy"
 
 #: app/routes/($lang)._main.gacha._index/components/special-gacha-page.tsx
 msgid "<0>提供割合（確率）・天井・ご注意</0>／景品はアイコン枠・ヘッダー枠（デジタルの見た目の飾り）です。プレミアムコインは有償、フリーコインは無償のコインです。"
-msgstr "<0>Tỉ lệ rơi (xác suất), bảo hiểm & lưu ý</0> / Phần thưởng là khung ảnh đại diện và khung ảnh bìa (trang trí hiển thị kỹ thuật số). Xu premium là xu trả phí, còn xu miễn phí là xu không trả phí."
+msgstr "<0>Tỉ lệ rơi (xác suất), mức trần & lưu ý</0> / Phần thưởng là khung ảnh đại diện và khung ảnh bìa (trang trí hiển thị kỹ thuật số). Xu premium là xu trả phí, còn xu miễn phí là xu không trả phí."
 
 #: app/routes/($lang)._main.help._index/components/help-sections.ts
 msgid "描いてほしいを頼もう"
@@ -25198,7 +25198,7 @@ msgstr "Thẻ đề xuất"
 #. placeholder {1}: kindLabel(model.kind)
 #: app/routes/($lang)._main.models.u.$id/components/user-model-detail.tsx
 msgid "{0}の{1}をもっと見る"
-msgstr "Xem thêm {1} cho {0}"
+msgstr "Xem thêm {1} của {0}"
 
 #: app/routes/($lang).settings/components/premium-coin-support-setting.tsx
 msgid "オンにすると、フリーコインで推されても推しの pt だけが付き、フリーコインは届きません。これまでに受け取った分はそのままです。"
@@ -29163,7 +29163,7 @@ msgstr "Chính sách quyền riêng tư"
 
 #: app/routes/($lang)._main.stickers._index/components/sticker-image-controls.tsx
 msgid "画像レイヤーを選択すると色透過を使えます"
-msgstr "Chọn layer hình ảnh để dùng màu trong suốt"
+msgstr "Chọn lớp hình ảnh để dùng màu trong suốt"
 
 #: app/routes/($lang)._main.pictor-chan._index/components/pictor-chan-game-section.tsx
 msgid "スタンプも使える、みんな共通のチャット"
@@ -29209,7 +29209,7 @@ msgstr "T6"
 
 #: app/routes/($lang)._main.stickers._index/components/sticker-image-controls.tsx
 msgid "歪み（Y）"
-msgstr "Kéo xiên (Y)"
+msgstr "Độ xiên (Y)"
 
 #: app/routes/($lang).requests.$request/route.tsx
 msgid "リクエストを送りました"
@@ -31036,7 +31036,7 @@ msgstr "Ủng hộ hiện chỉ dành cho người dùng (bằng xu miễn phí 
 
 #: app/routes/($lang)._main.posts.$post.image.edit._index/components/ai-evaluation-section.tsx
 msgid "リクエスト時の公開設定"
-msgstr "Cài đặt hiển thị khi đặt hàng"
+msgstr "Cài đặt hiển thị khi gửi yêu cầu"
 
 #: app/routes/($lang).my.events/route.tsx
 msgid "タイトル・タグで検索"
@@ -33677,7 +33677,7 @@ msgstr "Không có thẻ nền trong prompt của hình ảnh này"
 
 #: app/routes/($lang)._main.models.upload/components/user-model-upload-form.tsx
 msgid "同じファイルがすでにある場合は転送を省略します"
-msgstr "Bỏ qua việc chuyển nếu tệp tương tự đã tồn tại"
+msgstr "Bỏ qua việc truyền tệp nếu đã có tệp giống hệt"
 
 #: app/routes/($lang).generation._index/components/config-view/generation-config-control-net.tsx
 msgid "サムネを押すと「参考画像 → 抽出 → 生成結果」の見本が出ます。画像を入れたあとで手法を選びます。"
@@ -33782,7 +33782,7 @@ msgstr "Đặt trạng thái"
 #. placeholder {0}: formatClaimedAt(item.claimedAt)
 #: app/routes/($lang)._main.gacha._index/components/special-gacha-unique-prizes.tsx
 msgid "{0} 獲得"
-msgstr "Đã nhận lúc {0}"
+msgstr "Đã nhận vào {0}"
 
 #: app/components/pictor-run/pictor-run-wardrobe.ts
 msgid "ねこみみ"
@@ -34291,7 +34291,7 @@ msgstr "Dùng prompt này"
 #. placeholder {0}: props.periodLabel
 #: app/routes/($lang)._main.rankings._index/components/support-period-ranking-list.tsx
 msgid "フリーコイン 1pt / プレミアムコイン 10pt で換算した {0} の集計です。"
-msgstr "Tổng thống kê của {0}, quy đổi 1pt cho xu miễn phí và 10pt cho xu premium."
+msgstr "Thống kê {0}, quy đổi 1 xu miễn phí = 1pt và 1 xu premium = 10pt."
 
 #: app/utils/leave-survey.ts
 msgid "毎日のコインがすぐなくなる"
@@ -34423,7 +34423,7 @@ msgstr "Không thể theo dõi. Vui lòng thử lại"
 
 #: app/routes/($lang)._main.gacha._index/components/special-gacha-hero.tsx
 msgid "200 回で好きな枠と交換"
-msgstr "Đổi khung yêu thích ở 200 lần rút"
+msgstr "Quay 200 lần để đổi khung bạn thích"
 
 #: app/routes/($lang)._main.gacha._index/components/special-gacha-page.tsx
 msgid "プレミアム 1 回"

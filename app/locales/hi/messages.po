@@ -4470,7 +4470,7 @@ msgstr "हाल ही में जोड़े गए"
 #. placeholder {0}: GACHA_PRICES.free
 #: app/routes/($lang)._main.gacha._index/components/special-gacha-page.tsx
 msgid "フリーコイン {0} 枚で 1 日 1 回、プレミアムコインの 10 連は 1 日 1 回半額です"
-msgstr "दिन में एक बार {0} फ़्री कॉइन के लिए, और प्रीमियम कॉइन के साथ एक 10-पुल दिन में एक बार आधी कीमत पर है।"
+msgstr "{0} फ़्री कॉइन से दिन में एक बार पुल करें, और प्रीमियम कॉइन का 10-पुल दिन में एक बार आधी कीमत पर।"
 
 #: app/routes/($lang).generation._index/components/generation-info-only-card.tsx
 msgid "生成情報のみ"
@@ -6001,7 +6001,7 @@ msgstr "हर बार"
 #. placeholder {1}: GACHA_PRICES.premiumDailyTen.toLocaleString()
 #: app/routes/($lang)._main.gacha.rates/route.tsx
 msgid "{0} 枚（1 日 1 回目だけ半額の {1} 枚）"
-msgstr "{0} (दिन में पहली बार आधी कीमत {1})"
+msgstr "{0} कॉइन (दिन में केवल पहली बार आधी कीमत, {1} कॉइन)"
 
 #: app/routes/($lang)._main._index/components/home-quick-preview-bar.tsx
 msgid "サイトのお知らせ"
@@ -6279,7 +6279,7 @@ msgstr "उल्लंघन की रिपोर्ट"
 
 #: app/components/model-library/model-library.tsx
 msgid "生成時間は 1 枚の目安です。待ち人数による待ち時間は別にかかります"
-msgstr "जनरेशन का समय एक इमेज का अनुमान है। इंतज़ार करने वालों की संख्या के आधार पर इंतज़ार का समय अलग होता है।"
+msgstr "जनरेशन का समय एक इमेज का अनुमान है। कतार में इंतज़ार का समय इसके अलावा लगता है।"
 
 #: app/routes/($lang)._main._index/components/user-navigation-menu-content.tsx
 msgid "ログアウト"
@@ -7795,7 +7795,7 @@ msgstr "मेरा अकाउंट पॉज़ करें"
 
 #: app/routes/($lang)._main.gacha.rates/route.tsx
 msgid "10 連の 10 枠目は、1〜9 枠目に {GACHA_TEN_PULL_GUARANTEE} 以上が出ていないときだけ「確定枠」の割合（{GACHA_TEN_PULL_GUARANTEE} 以上だけ）で抽選します。出ているときは「通常」の割合です。"
-msgstr "10-पुल के 10वें स्लॉट के लिए, यदि 1वें-9वें स्लॉट में कोई {GACHA_TEN_PULL_GUARANTEE} या उससे अधिक नहीं आता है, तो ड्रॉ \"गारंटीड स्लॉट\" दर (केवल {GACHA_TEN_PULL_GUARANTEE} या उससे अधिक) का उपयोग करता है। यदि कोई आ गया है, तो \"सामान्य\" दर लागू होती है。"
+msgstr "10-पुल के 10वें स्लॉट के लिए, यदि पहले से 9वें स्लॉट में कोई {GACHA_TEN_PULL_GUARANTEE} या उससे अधिक नहीं आता है, तभी ड्रॉ \"गारंटीड स्लॉट\" दर (केवल {GACHA_TEN_PULL_GUARANTEE} या उससे अधिक) का उपयोग करता है। यदि कोई आ गया है, तो \"सामान्य\" दर लागू होती है।"
 
 #: app/routes/($lang)._main.plus._index/components/plus-form.tsx
 msgid "休止の手続きに失敗しました。"
@@ -11921,7 +11921,7 @@ msgstr "प्लैटिनम हीरे का ताज"
 #. placeholder {3}: formatGachaRate(GACHA_RATES.N + GACHA_RATES.UUR)
 #: app/routes/($lang)._main.gacha.rates/route.tsx
 msgid "この {0} は {GACHA_UNIQUE_FALLBACK} の割合から引いています（UUR を入れる前の {GACHA_UNIQUE_FALLBACK} は {1}、いまは {2}）。ほかのレア度の割合は変わりません。{total} 種すべてが取られたら UUR は 0% になり、{GACHA_UNIQUE_FALLBACK} は {3} に戻ります。"
-msgstr "यह {0} {GACHA_UNIQUE_FALLBACK} की दर से लिया गया है (UUR जोड़ने से पहले {GACHA_UNIQUE_FALLBACK} दर {1} थी, अब यह {2} है)। अन्य दुर्लभताओं की दरें नहीं बदलेंगी। यदि सभी {total} प्रकार ले लिए जाते हैं, तो UUR 0% हो जाएगा और {GACHA_UNIQUE_FALLBACK} वापस {3} हो जाएगा।"
+msgstr "यह {0} {GACHA_UNIQUE_FALLBACK} की दर से लिया गया है (UUR जोड़ने से पहले {GACHA_UNIQUE_FALLBACK} दर {1} थी, अब यह {2} है)। अन्य रेयरिटी की दरें नहीं बदलेंगी। यदि सभी {total} प्रकार ले लिए जाते हैं, तो UUR 0% हो जाएगा और {GACHA_UNIQUE_FALLBACK} वापस {3} हो जाएगा।"
 
 #: app/routes/($lang).generation._index/components/scene-3d/scene-3d-editor.tsx
 msgid "顔アップ"
@@ -15803,7 +15803,7 @@ msgstr "मेंटेनेंस"
 #. placeholder {0}: GACHA_PRICES.free
 #: app/routes/($lang)._main.gacha.rates/route.tsx
 msgid "{0} 枚（1 日 {GACHA_FREE_DAILY_LIMIT} 回まで。10 連はありません）"
-msgstr "{0} (दिन में {GACHA_FREE_DAILY_LIMIT} बार तक। कोई 10-पुल नहीं)"
+msgstr "{0} कॉइन (दिन में {GACHA_FREE_DAILY_LIMIT} बार तक। कोई 10-पुल नहीं)"
 
 #: app/routes/($lang)._main.help._index/components/help-sections.ts
 msgid "スタンプで伝えよう"
@@ -16773,7 +16773,7 @@ msgstr "🤫 कृपया शर्त को राज़ ही रखे�
 #. placeholder {1}: exact.priceYen.toLocaleString()
 #: app/components/gacha/gacha-coin-shortage-dialog.tsx
 msgid "{0} コイン ・¥{1}"
-msgstr "{0} कॉइन ・¥{1}"
+msgstr "{0} कॉइन · ¥{1}"
 
 #: app/routes/($lang).generation._index/components/prompt-view/generation-prompt-view.tsx
 #: app/routes/($lang).generation.demonstration/components/prompt-view/generation-demo-prompt-view.tsx
@@ -17730,7 +17730,7 @@ msgstr "वेट 1.0"
 #. placeholder {0}: GACHA_PRICES.free
 #: app/routes/($lang)._main.gacha._index/components/special-gacha-hero.tsx
 msgid "今日のフリーコインの 1 回（{0} 枚）"
-msgstr "आज का फ़्री कॉइन से 1 पुल ({0})"
+msgstr "आज का फ़्री कॉइन से 1 पुल ({0} कॉइन)"
 
 #: app/routes/($lang)._main.posts.$post._index/components/work-comment-response.tsx
 msgid "隠し付き（もしくはセンシティブ）な返信です"
@@ -17933,7 +17933,7 @@ msgstr "Pictor-chan LoRA"
 
 #: app/routes/($lang)._main.gacha._index/components/special-gacha-collection.tsx
 msgid "UUR は世界でひとりだけの枠です。ガチャで最初に当てた人だけが持てて、交換 pt・かけらでは交換できません"
-msgstr "UUR एक ग्लोबली यूनीक फ़्रेम है। जो इसे गाचा में सबसे पहले जीतता है, केवल उसे ही यह मिलता है, और इसे एक्सचेंज पॉइंट या फ्रैगमेंट के इस्तेमाल से एक्सचेंज नहीं किया जा सकता।"
+msgstr "UUR एक ग्लोबली यूनीक फ़्रेम है। जो इसे गाचा में सबसे पहले जीतता है, केवल उसे ही यह मिलता है, और इसे एक्सचेंज पॉइंट या शार्ड के इस्तेमाल से एक्सचेंज नहीं किया जा सकता।"
 
 #: app/routes/($lang).events.halloween-2024/route.tsx
 msgid "和気あいAI3開催決定"
@@ -19732,7 +19732,7 @@ msgstr "लड़का"
 
 #: app/routes/($lang)._main.gacha.rates/route.tsx
 msgid "UUR は交換 pt・かけらでは交換できません（ガチャで当てた人だけのものです）。かぶることもありません。"
-msgstr "UUR को एक्सचेंज पॉइंट या फ़्रैगमेंट से नहीं बदला जा सकता (सिर्फ़ उनके लिए है जो इसे गाचा में जीतते हैं)। इसके डुप्लीकेट नहीं होते हैं।"
+msgstr "UUR को एक्सचेंज पॉइंट या शार्ड से नहीं बदला जा सकता (सिर्फ़ उनके लिए है जो इसे गाचा में जीतते हैं)। इसके डुप्लीकेट नहीं होते हैं।"
 
 #: app/routes/($lang)._main.themes.new/route.tsx
 msgid "終了日は開始日より後にしてください"
@@ -21043,7 +21043,7 @@ msgstr "अपने आप साफ़ होने का समय"
 
 #: app/routes/($lang)._main.gacha._index/components/special-gacha-unique-prizes.tsx
 msgid "最初に当てた 1 人だけが持てる枠です。当たった枠はガチャから抜け、残りの枠で同じ割合を分けます。交換 pt・かけらでは交換できません。"
-msgstr "केवल इसे जीतने वाले पहले व्यक्ति को ही यह फ़्रेम मिलता है। एक बार जीतने के बाद, इसे गाचा से हटा दिया जाता है और बाकी फ़्रेम में समान संभावनाएँ बँट जाती हैं। इसे एक्सचेंज पॉइंट या फ्रैगमेंट के इस्तेमाल से एक्सचेंज नहीं किया जा सकता।"
+msgstr "केवल इसे जीतने वाले पहले व्यक्ति को ही यह फ़्रेम मिलता है। एक बार जीतने के बाद, इसे गाचा से हटा दिया जाता है और बाकी फ़्रेम में समान संभावनाएँ बँट जाती हैं। इसे एक्सचेंज पॉइंट या शार्ड के इस्तेमाल से एक्सचेंज नहीं किया जा सकता।"
 
 #: app/routes/($lang).app._index/components/app-footer.tsx
 msgid "Aipictorsアプリは、AIイラスト・AIフォト・AI小説を投稿できるSNSアプリです。"
@@ -24693,7 +24693,7 @@ msgstr "आपको एक नया कमीशन {title} मिला ह�
 
 #: app/routes/($lang)._main.gacha.rates/route.tsx
 msgid "抽選は 1 回ずつ独立して、サーバーで行います。表示の割合は小数第 3 位あたりで丸めています。"
-msgstr "हर ड्रॉ सर्वर पर स्वतंत्र रूप से किया जाता है। दिखाई गई दरें तीसरे दशमलव स्थान तक राउंड की गई हैं。"
+msgstr "हर ड्रॉ सर्वर पर स्वतंत्र रूप से किया जाता है। दिखाई गई दरें लगभग तीसरे दशमलव स्थान तक राउंड की गई हैं।"
 
 #: app/routes/($lang).settings.points/components/coin-history-tab.tsx
 msgid "履歴を更新"
@@ -30105,7 +30105,7 @@ msgstr "Pictor-chan जनरेट करने के लिए LoRA मॉड
 
 #: app/routes/($lang)._main.gacha.rates/route.tsx
 msgid "レア度ごとの提供割合"
-msgstr "दुर्लभता के अनुसार ड्रॉप रेट"
+msgstr "रेयरिटी के अनुसार ड्रॉप रेट"
 
 #: app/components/model-library/model-library-dialog.tsx
 #: app/components/model-library/model-library.tsx
@@ -31034,7 +31034,7 @@ msgstr "सपोर्ट सिर्फ़ यूज़र्स को ज�
 
 #: app/routes/($lang)._main.posts.$post.image.edit._index/components/ai-evaluation-section.tsx
 msgid "リクエスト時の公開設定"
-msgstr "कमीशन के लिए विज़िबिलिटी सेटिंग्स"
+msgstr "रिक्वेस्ट करते समय विज़िबिलिटी सेटिंग्स"
 
 #: app/routes/($lang).my.events/route.tsx
 msgid "タイトル・タグで検索"

@@ -4222,7 +4222,7 @@ msgstr "Какое изображение вы хотели создать?"
 
 #: app/routes/($lang)._main.gacha.rates/route.tsx
 msgid "購入したプレミアムコインは購入日から 3 か月で失効します。未成年の方は、保護者の方の同意を得てからプレミアムコインを購入してください。"
-msgstr "Купленные премиум-монеты сгорают через 3 месяца после покупки. Несовершеннолетние должны получить согласие опекуна перед покупкой премиум-монет."
+msgstr "Купленные премиум-монеты сгорают через 3 месяца после даты покупки. Если вы несовершеннолетний, получите согласие родителя или законного представителя, прежде чем покупать премиум-монеты."
 
 #: app/routes/($lang)._main.contact/route.tsx
 msgid "ご質問やご要望がございましたら、お気軽にお問い合わせください"
@@ -5847,7 +5847,7 @@ msgstr "Поза"
 
 #: app/routes/($lang).settings.muted.users/components/mute-setting.tsx
 msgid "ミュートは自分の画面だけで表示を減らす機能です。検索結果・タグ経由の作品一覧・コメント欄のスタンプやコメント・スタンプ広場などで相手を見えにくくできます。ブロックはそれに加えて、相互の交流自体を強く制限します。"
-msgstr "Игнорирование скрывает пользователя только на вашем экране. Он перестанет отображаться в результатах поиска, в списках работ по тегам, его стикеры и комментарии будут скрыты. Блокировка дополнительно к этому строго ограничивает любые взаимные взаимодействия."
+msgstr "Заглушение скрывает пользователя только на вашем экране: он будет реже попадаться в результатах поиска, в списках работ по тегам, среди стикеров и комментариев в комментариях, на площади стикеров и т. д. Блокировка, помимо этого, строго ограничивает любое взаимодействие между вами."
 
 #: app/routes/($lang).settings.push-notification/route.tsx
 msgid "通知が届くのは最後に設定したブラウザ1つだけです。別のパソコンやブラウザで設定すると、こちらには届かなくなります。届けたいブラウザでこのページを開き、「このブラウザに切り替える」を押してください。"
@@ -6001,7 +6001,7 @@ msgstr "Каждый раз"
 #. placeholder {1}: GACHA_PRICES.premiumDailyTen.toLocaleString()
 #: app/routes/($lang)._main.gacha.rates/route.tsx
 msgid "{0} 枚（1 日 1 回目だけ半額の {1} 枚）"
-msgstr "{0} шт. (половина цены {1} шт. при первом использовании за день)"
+msgstr "{0} монет (первая крутка за день — за полцены, {1} монет)"
 
 #: app/routes/($lang)._main._index/components/home-quick-preview-bar.tsx
 msgid "サイトのお知らせ"
@@ -7553,7 +7553,7 @@ msgstr "Лимит на публикацию видео"
 
 #: app/routes/($lang)._main.gacha.rates/route.tsx
 msgid "交換 pt とかけらに有効期限はありません。ガチャを終える・ラインナップを入れ替えるときは、扱いを 30 日以上前にお知らせします。"
-msgstr "Очки обмена и осколки не имеют срока действия. Мы уведомим вас об их использовании не менее чем за 30 дней до завершения гачи или изменения ассортимента."
+msgstr "Очки обмена и осколки не имеют срока действия. Если гача будет завершена или ассортимент изменится, мы сообщим, что будет с ними, не менее чем за 30 дней."
 
 #: app/routes/($lang).requests.plans.$plan/route.tsx
 msgctxt "No slots available"
@@ -7712,7 +7712,7 @@ msgstr "Диалог"
 
 #: app/routes/($lang)._main.gacha._index/components/special-gacha-collection.tsx
 msgid "交換 pt は 1 回引くごとに 1 たまります"
-msgstr "Вы получаете 1 очко обмена за каждое использование."
+msgstr "За каждую крутку начисляется 1 очко обмена"
 
 #: app/routes/($lang).my._index/components/reported-list-container.tsx
 msgctxt "View"
@@ -8193,7 +8193,7 @@ msgstr "Для просмотра серий пользователей, на к
 
 #: app/routes/($lang).settings.muted.users/components/muted-user-list.tsx
 msgid "ミュートしているユーザはいません"
-msgstr "Нет пользователей в игноре"
+msgstr "Нет заглушённых пользователей"
 
 #: app/routes/($lang)._main.help._index/components/help-sections.ts
 msgid "公開する日時を予約できます。投稿したあとも、編集画面で画像を 1 枚ずつ外す・追加する・並べ替えることができます。"
@@ -8334,7 +8334,7 @@ msgstr "Фактура шёлка"
 
 #: app/components/gacha/gacha-performance.tsx
 msgid "もう 10 連！"
-msgstr "Еще 10 раз!"
+msgstr "Ещё 10 круток!"
 
 #. placeholder {0}: planChangePreview.chargedNowAmountJpy
 #. placeholder {1}: planChangePreview.upgradeOffer.regularYen
@@ -9765,7 +9765,7 @@ msgstr "Повысьте тариф, чтобы генерировать бол�
 
 #: app/routes/($lang)._main.gacha._index/components/special-gacha-page.tsx
 msgid "ログインして引く"
-msgstr "Войти и использовать"
+msgstr "Войти и крутить"
 
 #. placeholder {0}: spec.avatarFrames
 #: app/routes/($lang)._main.plus._index/components/plus-comparison-table.tsx
@@ -10839,7 +10839,7 @@ msgstr "Пример: Коты в дождливый день"
 
 #: app/routes/($lang)._main.models.u.$id/components/user-model-detail.tsx
 msgid "登録者本人（自作）"
-msgstr "Загрузивший (оригинал)"
+msgstr "Сам загрузивший (собственная модель)"
 
 #: app/routes/($lang)._main.about._index/route.tsx
 msgid "当サービスについて"
@@ -13848,7 +13848,7 @@ msgstr "Например: EasyNegative"
 #. placeholder {1}: props.shards.toLocaleString()
 #: app/routes/($lang)._main.gacha._index/components/special-gacha-collection.tsx
 msgid "かけら {0} で交換（いま {1}）"
-msgstr "Обменять на {0} осколков (сейчас {1})"
+msgstr "Обменять за {0} осколков (сейчас {1})"
 
 #: app/components/pictor-run/pictor-run-overlay.tsx
 msgid "つける"
@@ -15803,7 +15803,7 @@ msgstr "Техническое обслуживание"
 #. placeholder {0}: GACHA_PRICES.free
 #: app/routes/($lang)._main.gacha.rates/route.tsx
 msgid "{0} 枚（1 日 {GACHA_FREE_DAILY_LIMIT} 回まで。10 連はありません）"
-msgstr "{0} (до {GACHA_FREE_DAILY_LIMIT} раз в день. Без 10 круток подряд)"
+msgstr "{0} монет (до {GACHA_FREE_DAILY_LIMIT} раз в день; 10 круток недоступны)"
 
 #: app/routes/($lang)._main.help._index/components/help-sections.ts
 msgid "スタンプで伝えよう"
@@ -16773,7 +16773,7 @@ msgstr "🤫 Пожалуйста, держите условие в секрет
 #. placeholder {1}: exact.priceYen.toLocaleString()
 #: app/components/gacha/gacha-coin-shortage-dialog.tsx
 msgid "{0} コイン ・¥{1}"
-msgstr "{0} монет ・ ¥{1}"
+msgstr "{0} монет — ¥{1}"
 
 #: app/routes/($lang).generation._index/components/prompt-view/generation-prompt-view.tsx
 #: app/routes/($lang).generation.demonstration/components/prompt-view/generation-demo-prompt-view.tsx
@@ -18608,7 +18608,7 @@ msgstr "Бонус за тариф начисляется, когда ваш д�
 
 #: app/routes/($lang)._main.gacha._index/components/special-gacha-page.tsx
 msgid "フリーで 1 回"
-msgstr "1 раз бесплатно"
+msgstr "1 крутка за бесплатные монеты"
 
 #: app/routes/($lang)._main.new.image/components/post-image-form-input.tsx
 msgid "許可の設定・AI評価・関連リンク・宣伝作品など"
@@ -18941,7 +18941,7 @@ msgstr "Темы R18"
 
 #: app/routes/($lang)._main.gacha._index/components/special-gacha-page.tsx
 msgid "下のコレクションで、まだ持っていない枠を選ぶと交換できます"
-msgstr "Вы можете обменять, выбрав из коллекции ниже рамку аватара, которой у вас еще нет."
+msgstr "Выберите в коллекции ниже рамку, которой у вас ещё нет, чтобы обменять её."
 
 #: app/routes/($lang)._main.plus._index/components/plus-comparison-table.tsx
 msgctxt "Monthly price"
@@ -19683,7 +19683,7 @@ msgstr "{firstNumber}–{lastNumber} из {0}"
 
 #: app/components/model-library/model-library.tsx
 msgid "チェックポイント"
-msgstr "Чекпойнт"
+msgstr "Чекпоинт"
 
 #: app/components/paint-canvas.tsx
 msgid "適用"
@@ -20702,7 +20702,7 @@ msgstr "Толщина ({0})"
 
 #: app/routes/($lang)._main.gacha.rates/route.tsx
 msgid "プレミアムコイン（有償）で 10 連"
-msgstr "10 круток за премиум-монеты (платно)"
+msgstr "10 круток за премиум-монеты (платные)"
 
 #: app/routes/($lang)._main.achievements._index/components/achievements-page.tsx
 msgid "超レア"
@@ -21067,7 +21067,7 @@ msgstr "Качество миниатюры"
 
 #: app/components/gacha/gacha-coin-shortage-dialog.tsx
 msgid "はじめての購入は 2 倍！買った枚数と同じだけおまけ"
-msgstr "Первая покупка удваивается! Получите столько же в качестве бонуса"
+msgstr "Первая покупка — вдвойне! Бонусом столько же монет, сколько вы купили"
 
 #: app/components/ads/ad-slot.tsx
 msgid "広告"
@@ -21503,7 +21503,7 @@ msgstr "Подготовка..."
 
 #: app/routes/($lang).settings.muted.users/components/mute-setting.tsx
 msgid "ミュートしたユーザのコメントを表示する"
-msgstr "Показывать комментарии пользователей в муте"
+msgstr "Показывать комментарии заглушённых пользователей"
 
 #: app/routes/($lang).generation._index/components/prompt-view/generation-mobile-prompt-card.tsx
 #: app/routes/($lang).generation._index/components/prompt-view/generation-mobile-prompt-composer.tsx
@@ -21554,7 +21554,7 @@ msgstr "История монет"
 
 #: app/routes/($lang)._main.gacha.rates/route.tsx
 msgid "景品は Aipictors のアカウントで使える見た目の飾り（アイコン枠・ヘッダー枠）です。お金や他のサービスのものとの交換、ほかの人への譲渡、払い戻しはできません。"
-msgstr "Призы — это визуальные украшения (рамки аватара, рамки шапки) для вашего аккаунта Aipictors. Их нельзя обменять на деньги или другие услуги, передать другим лицам или вернуть за них средства."
+msgstr "Призы — это визуальные украшения (рамки аватара, рамки шапки) для вашего аккаунта Aipictors. Их нельзя обменять на деньги или на товары других сервисов, передать другим людям или вернуть за них деньги."
 
 #: app/routes/($lang).settings.discord/components/discord-link-page.tsx
 msgid "ニックネームは変更しません。バッジは Aipictors のサーバーの中で表示されます。"
@@ -22926,7 +22926,7 @@ msgstr "Иконка показывает, кто предложил эту те
 
 #: app/routes/($lang)._main.gacha.rates/route.tsx
 msgid "スペシャル枠ガチャの提供割合・ご注意"
-msgstr "Шансы выпадения в специальном слоте и примечания"
+msgstr "Гача специальных рамок: шансы выпадения и примечания"
 
 #: app/routes/($lang)._main.plus._index/components/plus-form.tsx
 msgid "プラン変更内容の確認に失敗しました。"
@@ -24693,7 +24693,7 @@ msgstr "Вы получили новый заказ {title}"
 
 #: app/routes/($lang)._main.gacha.rates/route.tsx
 msgid "抽選は 1 回ずつ独立して、サーバーで行います。表示の割合は小数第 3 位あたりで丸めています。"
-msgstr "Каждая крутка проводится независимо на сервере. Отображаемые шансы округлены до третьего знака после запятой."
+msgstr "Каждая крутка разыгрывается независимо на сервере. Отображаемые шансы округлены примерно до третьего знака после запятой."
 
 #: app/routes/($lang).settings.points/components/coin-history-tab.tsx
 msgid "履歴を更新"
@@ -28153,7 +28153,7 @@ msgstr "Введите время по японскому стандартном
 
 #: app/routes/($lang).settings.muted.users/components/mute-setting.tsx
 msgid "ミュートしたユーザの作品を表示する"
-msgstr "Показывать работы скрытых пользователей"
+msgstr "Показывать работы заглушённых пользователей"
 
 #: app/routes/($lang)._main.themes.proposals.new/route.tsx
 msgid "同じ月のお題は1人5件まで提案できます。同じ月に3件採用された方は、ほかの方の案がある日はその案に譲ります。"
@@ -29359,7 +29359,7 @@ msgstr "Сброс через {days} д. {hours} ч. (в понедельник 
 
 #: app/routes/($lang).settings.muted.users/components/muted-user-list.tsx
 msgid "ユーザーページの「…」からミュートすると、ここに並びます。"
-msgstr "Здесь появятся пользователи, которых вы скрыли через меню «…» на их странице."
+msgstr "Здесь появятся пользователи, которых вы заглушили через «…» на их странице."
 
 #: app/routes/($lang)._main.search/components/search-users-panel.tsx
 msgid "少ない順"
@@ -31034,7 +31034,7 @@ msgstr "Поддержать можно только пользователей 
 
 #: app/routes/($lang)._main.posts.$post.image.edit._index/components/ai-evaluation-section.tsx
 msgid "リクエスト時の公開設定"
-msgstr "Настройки приватности для заказов"
+msgstr "Настройки публичности при запросе"
 
 #: app/routes/($lang).my.events/route.tsx
 msgid "タイトル・タグで検索"
@@ -32373,7 +32373,7 @@ msgstr "При подписке на Aipictors+ верификация не тр
 
 #: app/routes/($lang).settings.muted.users/components/mute-setting.tsx
 msgid "検索結果、タグ経由の作品一覧、スタンプ広場などでミュートしたユーザの投稿を表示するか切り替えます。"
-msgstr "Включите или отключите показ публикаций пользователей из черного списка в результатах поиска, списках работ по тегам, на площади стикеров и т. д."
+msgstr "Включает или отключает показ публикаций заглушённых пользователей в результатах поиска, списках работ по тегам, на площади стикеров и т. д."
 
 #. placeholder {0}: replyTo.user.name
 #: app/components/pictor-run/pictor-run-chat.tsx
@@ -32675,7 +32675,7 @@ msgstr "Скрыто модераторами"
 
 #: app/routes/($lang)._main.gacha._index/components/special-gacha-lineup.tsx
 msgid "目玉の UR"
-msgstr "Главная UR"
+msgstr "Главный приз UR"
 
 #: app/routes/($lang)._main.promotion._index/components/promotion-guide-page.tsx
 msgid "作品ページの帯（見本）"
@@ -33780,7 +33780,7 @@ msgstr "Указать статус"
 #. placeholder {0}: formatClaimedAt(item.claimedAt)
 #: app/routes/($lang)._main.gacha._index/components/special-gacha-unique-prizes.tsx
 msgid "{0} 獲得"
-msgstr "Получено в {0}"
+msgstr "Получено {0}"
 
 #: app/components/pictor-run/pictor-run-wardrobe.ts
 msgid "ねこみみ"
@@ -34289,7 +34289,7 @@ msgstr "Использовать этот промпт"
 #. placeholder {0}: props.periodLabel
 #: app/routes/($lang)._main.rankings._index/components/support-period-ranking-list.tsx
 msgid "フリーコイン 1pt / プレミアムコイン 10pt で換算した {0} の集計です。"
-msgstr "Итоги за {0}. Расчет: бесплатные монеты = 1 очко, премиум-монеты = 10 очков."
+msgstr "Итоги за {0} в пересчёте: 1 бесплатная монета = 1 очко, 1 премиум-монета = 10 очков."
 
 #: app/utils/leave-survey.ts
 msgid "毎日のコインがすぐなくなる"

@@ -655,7 +655,7 @@ msgstr "管理方案"
 #: app/routes/($lang).events.aipictors-4th-anniversary/anniversary-4th-labels.ts
 msgctxt "4th anniversary stats"
 msgid "4年間"
-msgstr "4年間"
+msgstr "4 年來"
 
 #: app/routes/($lang)._main._index/components/home-notifications-panel.tsx
 msgid "通知の履歴をすべて見る"
@@ -689,7 +689,7 @@ msgstr "{imageCount, plural, other {{imageCount} 張}}"
 #. placeholder {0}: props.exchangePoints
 #: app/routes/($lang)._main.gacha._index/components/special-gacha-collection.tsx
 msgid "交換 pt {GACHA_EXCHANGE_POINTS} で交換（いま {0}）"
-msgstr "使用交換 pt {GACHA_EXCHANGE_POINTS} 進行交換（目前 {0}）"
+msgstr "使用兌換 pt {GACHA_EXCHANGE_POINTS} 進行兌換（目前 {0}）"
 
 #: app/routes/($lang)._main.tags._index/components/tags-index-view.tsx
 msgid "作品に付けられたタグから、好きなジャンル・キャラクター・雰囲気のAIイラストを探せます。タグ名を入れるとそのタグの作品一覧を開きます。"
@@ -5847,7 +5847,7 @@ msgstr "姿勢"
 
 #: app/routes/($lang).settings.muted.users/components/mute-setting.tsx
 msgid "ミュートは自分の画面だけで表示を減らす機能です。検索結果・タグ経由の作品一覧・コメント欄のスタンプやコメント・スタンプ広場などで相手を見えにくくできます。ブロックはそれに加えて、相互の交流自体を強く制限します。"
-msgstr "靜音是僅在自己的畫面上減少顯示的功能。可以讓對方在搜尋結果／透過標籤的作​​品列表／留言區的貼圖與留言／貼圖廣場等地方較難被看見。除了上述效果外，封鎖還會強力限制雙方的交流互動。"
+msgstr "靜音是僅在自己的畫面上減少顯示的功能。可以讓對方在搜尋結果／透過標籤的作品列表／留言區的貼圖與留言／貼圖廣場等地方較難被看見。除了上述效果外，封鎖還會強力限制雙方的交流互動。"
 
 #: app/routes/($lang).settings.push-notification/route.tsx
 msgid "通知が届くのは最後に設定したブラウザ1つだけです。別のパソコンやブラウザで設定すると、こちらには届かなくなります。届けたいブラウザでこのページを開き、「このブラウザに切り替える」を押してください。"
@@ -7553,7 +7553,7 @@ msgstr "影片發布上限"
 
 #: app/routes/($lang)._main.gacha.rates/route.tsx
 msgid "交換 pt とかけらに有効期限はありません。ガチャを終える・ラインナップを入れ替えるときは、扱いを 30 日以上前にお知らせします。"
-msgstr "兌換 pt 與碎片沒有有效期限。若要結束轉蛋或更換獎品陣容，我們將在 30 天前通知其處理方式。"
+msgstr "兌換 pt 與碎片沒有有效期限。若要結束轉蛋或更換獎品陣容，我們將至少提前 30 天通知其處理方式。"
 
 #: app/routes/($lang).requests.plans.$plan/route.tsx
 msgctxt "No slots available"
@@ -14481,7 +14481,7 @@ msgstr "這是已靜音使用者的留言"
 
 #: app/components/model-library/model-library.tsx
 msgid "R-18 も表示"
-msgstr "顯示 R-18"
+msgstr "也顯示 R-18"
 
 #: app/routes/($lang)._main.new.image/components/post-form-auto-mosaic-bar.tsx
 msgid "自動の判定なので、見間違えることがあります。自分でかけ済みなら、そのままで大丈夫です。"
@@ -17712,7 +17712,7 @@ msgstr "批次刪除所選圖片"
 #. placeholder {0}: progress.pityCount
 #: app/components/gacha/gacha-pity-meter.tsx
 msgid "1 回引くごとに交換 pt が 1 たまり、{0} pt でラインナップの中から好きな景品（UUR 以外。UR も）を 1 つ選んでもらえます。UR が出ても pt は減りません。フリーコインで引いた分も 10 連もたまります。"
-msgstr "每抽 1 次可累積 1 交換 pt，累積滿 {0} pt 即可從獎池中任選 1 個喜歡的獎品（UUR 除外，包含 UR）。抽中 UR 也不會扣除 pt。使用免費金幣抽及 10 連抽也能累積。"
+msgstr "每抽 1 次可累積 1 兌換 pt，累積滿 {0} pt 即可從獎池中任選 1 個喜歡的獎品（UUR 除外，包含 UR）。抽中 UR 也不會扣除 pt。使用免費金幣抽及 10 連抽也能累積。"
 
 #: app/routes/($lang).settings.color/route.tsx
 msgid "ブルー"
@@ -19732,7 +19732,7 @@ msgstr "男孩"
 
 #: app/routes/($lang)._main.gacha.rates/route.tsx
 msgid "UUR は交換 pt・かけらでは交換できません（ガチャで当てた人だけのものです）。かぶることもありません。"
-msgstr "UUR 無法使用交換 pt 或碎片兌換（僅限轉蛋抽中者擁有）。也不會重複獲得。"
+msgstr "UUR 無法使用兌換 pt 或碎片兌換（僅限轉蛋抽中者擁有）。也不會重複獲得。"
 
 #: app/routes/($lang)._main.themes.new/route.tsx
 msgid "終了日は開始日より後にしてください"
@@ -24089,7 +24089,7 @@ msgstr "累計"
 
 #: app/routes/($lang)._main.gacha._index/components/special-gacha-page.tsx
 msgid "<0>提供割合（確率）・天井・ご注意</0>／景品はアイコン枠・ヘッダー枠（デジタルの見た目の飾り）です。プレミアムコインは有償、フリーコインは無償のコインです。"
-msgstr "<0>獲得機率（機率） ／ 保底 ／ 注意事項</0> ／ 獎品為頭像框及橫幅框（數位外觀裝飾）。進階金幣為付費，免費金幣為免費的金幣。"
+msgstr "<0>獲得機率（機率） ／ 保底 ／ 注意事項</0> ／ 獎品為頭像框及橫幅框（數位外觀裝飾）。進階金幣為付費金幣，免費金幣為無償金幣。"
 
 #: app/routes/($lang)._main.help._index/components/help-sections.ts
 msgid "描いてほしいを頼もう"
@@ -30211,7 +30211,7 @@ msgstr "作品列表"
 
 #: app/components/work/work-viewer-dialog.tsx
 msgid "次"
-msgstr "下一張"
+msgstr "下一個"
 
 #: app/routes/($lang).requests._index/route.tsx
 msgid "コインで描いてもらおう"
@@ -31034,7 +31034,7 @@ msgstr "應援只能給使用者（免費金幣與進階金幣皆同）。可從
 
 #: app/routes/($lang)._main.posts.$post.image.edit._index/components/ai-evaluation-section.tsx
 msgid "リクエスト時の公開設定"
-msgstr "委託時的公開設定"
+msgstr "請求時的公開設定"
 
 #: app/routes/($lang).my.events/route.tsx
 msgid "タイトル・タグで検索"

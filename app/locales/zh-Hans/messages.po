@@ -655,7 +655,7 @@ msgstr "管理方案"
 #: app/routes/($lang).events.aipictors-4th-anniversary/anniversary-4th-labels.ts
 msgctxt "4th anniversary stats"
 msgid "4年間"
-msgstr "全部4年"
+msgstr "4 年来"
 
 #: app/routes/($lang)._main._index/components/home-notifications-panel.tsx
 msgid "通知の履歴をすべて見る"
@@ -1986,7 +1986,7 @@ msgstr "以情人节为主题，我们准备了许多利用角色提示词来享
 
 #: app/routes/($lang).my._index/components/create-album-dialog.tsx
 msgid "カバー画像<0>任意・未設定なら作品の画像を使います</0>"
-msgstr "封面图片<0>可选、如果未设置，将使用作品的图片</0>"
+msgstr "封面图片<0>可选，若未设置则使用作品的图片</0>"
 
 #: app/utils/leave-survey.ts
 msgid "コインを買い足すのが高い"
@@ -4583,7 +4583,7 @@ msgstr "分享此作品"
 
 #: app/components/model-library/model-library.tsx
 msgid "LoRA やチェックポイントをアップロードして、Aipictors の生成機で使えるようになります。"
-msgstr "上传 LoRA 或大模型，即可在 Aipictors 生成器中使用。"
+msgstr "上传 LoRA 或 Checkpoint，即可在 Aipictors 生成器中使用。"
 
 #: app/config.ts
 msgctxt "meta"
@@ -4813,7 +4813,7 @@ msgstr "IP地址信息"
 
 #: app/routes/($lang)._main.gacha.rates/route.tsx
 msgid "同じレア度の中では、どの景品も同じ割合です。持っているかどうかで割合は変わりません（UUR は下の「UUR について」のとおり、取られた枠がなくなります）。"
-msgstr "在同一稀有度中，所有奖品的概率相同。概率不会因为你是否拥有而改变（UUR 则如以下“关于 UUR”所述，已被抽走的份额将会减少）。"
+msgstr "在同一稀有度中，所有奖品的概率相同。概率不会因为你是否拥有而改变（UUR 则如以下“关于 UUR”所述，已被抽走的名额会消失）。"
 
 #: app/routes/($lang)._main.posts.$post.image.edit._index/components/ai-evaluation-section.tsx
 msgid "AIの性格"
@@ -5847,7 +5847,7 @@ msgstr "姿势"
 
 #: app/routes/($lang).settings.muted.users/components/mute-setting.tsx
 msgid "ミュートは自分の画面だけで表示を減らす機能です。検索結果・タグ経由の作品一覧・コメント欄のスタンプやコメント・スタンプ広場などで相手を見えにくくできます。ブロックはそれに加えて、相互の交流自体を強く制限します。"
-msgstr "屏蔽是只在自己屏幕上减少显示的功能。可以在搜索结果、通过标签查看的作品列表、评论区的贴纸和评论、贴纸广场等地方减少对方的出现。拉黑除此以外，还会严格限制双方的互动本身。"
+msgstr "静音是只在自己屏幕上减少显示的功能。可以在搜索结果、通过标签查看的作品列表、评论区的贴纸和评论、贴纸广场等地方减少对方的出现。拉黑除此以外，还会严格限制双方的互动本身。"
 
 #: app/routes/($lang).settings.push-notification/route.tsx
 msgid "通知が届くのは最後に設定したブラウザ1つだけです。別のパソコンやブラウザで設定すると、こちらには届かなくなります。届けたいブラウザでこのページを開き、「このブラウザに切り替える」を押してください。"
@@ -8193,7 +8193,7 @@ msgstr "需要登录才能查看已关注用户的系列。"
 
 #: app/routes/($lang).settings.muted.users/components/muted-user-list.tsx
 msgid "ミュートしているユーザはいません"
-msgstr "没有屏蔽的用户"
+msgstr "没有已静音的用户"
 
 #: app/routes/($lang)._main.help._index/components/help-sections.ts
 msgid "公開する日時を予約できます。投稿したあとも、編集画面で画像を 1 枚ずつ外す・追加する・並べ替えることができます。"
@@ -8254,7 +8254,7 @@ msgstr "模糊"
 
 #: app/components/work/work-viewer-dialog.tsx
 msgid "前"
-msgstr "上一页"
+msgstr "上一个"
 
 #: app/routes/($lang)._main.help._index/components/help-guide-meta.ts
 msgid "有料リクエストの納品・メッセージで GIF アニメと動画を送れるように"
@@ -14481,7 +14481,7 @@ msgstr "这是已静音用户的评论"
 
 #: app/components/model-library/model-library.tsx
 msgid "R-18 も表示"
-msgstr "显示 R18"
+msgstr "也显示 R18"
 
 #: app/routes/($lang)._main.new.image/components/post-form-auto-mosaic-bar.tsx
 msgid "自動の判定なので、見間違えることがあります。自分でかけ済みなら、そのままで大丈夫です。"
@@ -15912,7 +15912,7 @@ msgstr "是哪个功能？"
 
 #: app/routes/($lang)._main.gacha.rates/route.tsx
 msgid "フリーコイン（無償）で 1 回"
-msgstr "免费金币 1 次"
+msgstr "使用免费金币（无偿）抽取 1 次"
 
 #: app/routes/($lang)._main._index/route.tsx
 msgid "新着のAIイラスト・AI画像"
@@ -17730,7 +17730,7 @@ msgstr "权重 1.0"
 #. placeholder {0}: GACHA_PRICES.free
 #: app/routes/($lang)._main.gacha._index/components/special-gacha-hero.tsx
 msgid "今日のフリーコインの 1 回（{0} 枚）"
-msgstr "今天的免费金币 1 次（{0} 枚）"
+msgstr "今日免费金币抽 1 次（{0} 枚）"
 
 #: app/routes/($lang)._main.posts.$post._index/components/work-comment-response.tsx
 msgid "隠し付き（もしくはセンシティブ）な返信です"
@@ -18335,7 +18335,7 @@ msgstr "收藏标签"
 
 #: app/routes/($lang).settings.muted.users/components/mute-setting.tsx
 msgid "ミュートとブロックの違い"
-msgstr "静音和屏蔽的区别"
+msgstr "静音和拉黑的区别"
 
 #: app/routes/($lang).generation._index/components/task-view/generation-task-list-actions.tsx
 #: app/routes/($lang).my._index/components/works-list.tsx
@@ -19520,7 +19520,7 @@ msgstr "制作中"
 
 #: app/routes/($lang)._main.models.upload/route.tsx
 msgid "LoRA やチェックポイントを公開すると、みんなが Aipictors の生成機で使えるようになります。"
-msgstr "公开 LoRA 和大模型后，大家就可以在 Aipictors 的生成器中使用了。"
+msgstr "公开 LoRA 或 Checkpoint 后，大家就可以在 Aipictors 的生成器中使用了。"
 
 #: app/routes/($lang).generation._index/components/submission-view/generation-premium-coin-confirm-dialog.tsx
 msgid "プレミアムコインを使います"
@@ -19732,7 +19732,7 @@ msgstr "男孩"
 
 #: app/routes/($lang)._main.gacha.rates/route.tsx
 msgid "UUR は交換 pt・かけらでは交換できません（ガチャで当てた人だけのものです）。かぶることもありません。"
-msgstr "UUR 无法使用交换点数或碎片兑换（仅限通过扭蛋抽中的用户）。也不会出现重复。"
+msgstr "UUR 无法使用兑换 pt 或碎片兑换（仅限通过扭蛋抽中的用户）。也不会出现重复。"
 
 #: app/routes/($lang)._main.themes.new/route.tsx
 msgid "終了日は開始日より後にしてください"
@@ -21554,7 +21554,7 @@ msgstr "金币历史记录"
 
 #: app/routes/($lang)._main.gacha.rates/route.tsx
 msgid "景品は Aipictors のアカウントで使える見た目の飾り（アイコン枠・ヘッダー枠）です。お金や他のサービスのものとの交換、ほかの人への譲渡、払い戻しはできません。"
-msgstr "奖品为可用于 Aipictors 账号的外观装饰（头像框、主页背景框）。无法兑换现金或其他服务物品，不可转让给他人或退款。"
+msgstr "奖品为可用于 Aipictors 账号的外观装饰（头像框、背景框）。无法兑换现金或其他服务物品，不可转让给他人或退款。"
 
 #: app/routes/($lang).settings.discord/components/discord-link-page.tsx
 msgid "ニックネームは変更しません。バッジは Aipictors のサーバーの中で表示されます。"
@@ -24089,7 +24089,7 @@ msgstr "累计"
 
 #: app/routes/($lang)._main.gacha._index/components/special-gacha-page.tsx
 msgid "<0>提供割合（確率）・天井・ご注意</0>／景品はアイコン枠・ヘッダー枠（デジタルの見た目の飾り）です。プレミアムコインは有償、フリーコインは無償のコインです。"
-msgstr "<0>概率、保底与注意事项</0> / 奖品为头像框和头部背景框（数字外观装饰）。高级金币为付费金币，免费金币为无偿金币。"
+msgstr "<0>概率、保底与注意事项</0> / 奖品为头像框和背景框（数字外观装饰）。高级金币为付费金币，免费金币为无偿金币。"
 
 #: app/routes/($lang)._main.help._index/components/help-sections.ts
 msgid "描いてほしいを頼もう"
@@ -28153,7 +28153,7 @@ msgstr "请输入日本时间。保存时也会作为日本时间处理。"
 
 #: app/routes/($lang).settings.muted.users/components/mute-setting.tsx
 msgid "ミュートしたユーザの作品を表示する"
-msgstr "显示已屏蔽用户的作品"
+msgstr "显示已静音用户的作品"
 
 #: app/routes/($lang)._main.themes.proposals.new/route.tsx
 msgid "同じ月のお題は1人5件まで提案できます。同じ月に3件採用された方は、ほかの方の案がある日はその案に譲ります。"
@@ -29359,7 +29359,7 @@ msgstr "还有 {days} 天 {hours} 小时（周一 0 点）恢复额度"
 
 #: app/routes/($lang).settings.muted.users/components/muted-user-list.tsx
 msgid "ユーザーページの「…」からミュートすると、ここに並びます。"
-msgstr "从用户主页的“…”菜单将其屏蔽后，会显示在此处。"
+msgstr "从用户主页的“…”菜单将其静音后，会显示在此处。"
 
 #: app/routes/($lang)._main.search/components/search-users-panel.tsx
 msgid "少ない順"
@@ -31034,7 +31034,7 @@ msgstr "应援只面向用户（免费金币或高级金币均可）。请使用
 
 #: app/routes/($lang)._main.posts.$post.image.edit._index/components/ai-evaluation-section.tsx
 msgid "リクエスト時の公開設定"
-msgstr "约稿时的公开设置"
+msgstr "请求时的公开设置"
 
 #: app/routes/($lang).my.events/route.tsx
 msgid "タイトル・タグで検索"

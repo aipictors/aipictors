@@ -4722,7 +4722,7 @@ msgstr "Peringkat dukungan"
 
 #: app/routes/($lang).generation._index/components/task-view/generation-work-action-dropdown-menu.tsx
 msgid "サムネイルサイズ変更など"
-msgstr "Ubah ukuran keluku, dll."
+msgstr "Ubah ukuran thumbnail, dll."
 
 #: app/components/pictor-run/pictor-run-overlay.tsx
 msgid "はずす"
@@ -4814,7 +4814,7 @@ msgstr "Informasi Alamat IP"
 
 #: app/routes/($lang)._main.gacha.rates/route.tsx
 msgid "同じレア度の中では、どの景品も同じ割合です。持っているかどうかで割合は変わりません（UUR は下の「UUR について」のとおり、取られた枠がなくなります）。"
-msgstr "Setiap hadiah memiliki rasio yang sama dalam tingkat kelangkaan yang sama. Rasio tidak berubah terlepas Anda sudah memilikinya atau belum (Untuk UUR, seperti yang tertulis di \"Tentang UUR\" di bawah, slot yang diambil akan hilang)."
+msgstr "Setiap hadiah memiliki rasio yang sama dalam tingkat kelangkaan yang sama. Rasio tidak berubah terlepas Anda sudah memilikinya atau belum (Untuk UUR, seperti yang tertulis di “Tentang UUR” di bawah, slot yang diambil akan hilang)."
 
 #: app/routes/($lang)._main.posts.$post.image.edit._index/components/ai-evaluation-section.tsx
 msgid "AIの性格"
@@ -5671,7 +5671,7 @@ msgstr "Karakter Maskot Resmi Aipictors"
 
 #: app/routes/($lang)._main.gacha.rates/route.tsx
 msgid "当てた人はふつうの景品と同じように着けられます。ガチャのページに、当てた人の名前・アイコンと日付が載ります（退会した人は「退会したユーザー」と出ます）。"
-msgstr "Pemenang dapat menggunakannya seperti hadiah biasa. Nama, avatar, dan tanggal pemenang akan ditampilkan di halaman gacha (pengguna yang telah keluar akan ditampilkan sebagai \"Pengguna Dihapus\")."
+msgstr "Pemenang dapat menggunakannya seperti hadiah biasa. Nama, avatar, dan tanggal pemenang akan ditampilkan di halaman gacha (pengguna yang telah keluar akan ditampilkan sebagai “Pengguna yang telah keluar”)."
 
 #: app/routes/($lang).settings.discord/components/discord-link-page.tsx
 msgid "解除できませんでした"
@@ -5719,7 +5719,7 @@ msgstr "Opsi Lanjutan"
 #. placeholder {1}: props.state.shards.toLocaleString()
 #: app/routes/($lang)._main.gacha._index/components/special-gacha-collection.tsx
 msgid "交換 pt {0}・かけら {1}"
-msgstr "Pt pertukaran {0} / Serpihan {1}"
+msgstr "Pt pertukaran {0} / Pecahan {1}"
 
 #: app/components/support-button.tsx
 msgid "全部"
@@ -6002,7 +6002,7 @@ msgstr "Setiap kali"
 #. placeholder {1}: GACHA_PRICES.premiumDailyTen.toLocaleString()
 #: app/routes/($lang)._main.gacha.rates/route.tsx
 msgid "{0} 枚（1 日 1 回目だけ半額の {1} 枚）"
-msgstr "{0} (Setengah harga {1} untuk pertama kali setiap hari)"
+msgstr "{0} koin (setengah harga, {1} koin, hanya untuk tarikan pertama setiap hari)"
 
 #: app/routes/($lang)._main._index/components/home-quick-preview-bar.tsx
 msgid "サイトのお知らせ"
@@ -6280,7 +6280,7 @@ msgstr "Laporkan pelanggaran"
 
 #: app/components/model-library/model-library.tsx
 msgid "生成時間は 1 枚の目安です。待ち人数による待ち時間は別にかかります"
-msgstr "Waktu pembuatan adalah perkiraan untuk 1 gambar. Waktu tunggu berdasarkan jumlah orang yang antre berbeda."
+msgstr "Waktu pembuatan adalah perkiraan untuk 1 gambar. Waktu tunggu antrean dihitung terpisah."
 
 #: app/routes/($lang)._main._index/components/user-navigation-menu-content.tsx
 msgid "ログアウト"
@@ -7554,7 +7554,7 @@ msgstr "Batas postingan video"
 
 #: app/routes/($lang)._main.gacha.rates/route.tsx
 msgid "交換 pt とかけらに有効期限はありません。ガチャを終える・ラインナップを入れ替えるときは、扱いを 30 日以上前にお知らせします。"
-msgstr "Pt pertukaran dan serpihan tidak memiliki masa kedaluwarsa. Kami akan memberitahu penanganannya minimal 30 hari sebelum gacha berakhir atau pergantian lineup."
+msgstr "Pt pertukaran dan pecahan tidak memiliki masa kedaluwarsa. Kami akan memberitahu penanganannya minimal 30 hari sebelum gacha berakhir atau pergantian lineup."
 
 #: app/routes/($lang).requests.plans.$plan/route.tsx
 msgctxt "No slots available"
@@ -7705,7 +7705,7 @@ msgstr "Jika Anda tidak memiliki paket, verifikasi identitas (Google atau LINE) 
 
 #: app/routes/($lang)._main.stickers._index/components/sticker-creator.tsx
 msgid "素材を追加してドラッグ・回転・拡大縮小ができます。"
-msgstr "Tambahkan materi untuk menarik, memutar, dan mengubah ukurannya."
+msgstr "Tambahkan materi untuk menyeret, memutar, dan mengubah ukurannya."
 
 #: app/routes/($lang)._main._index/components/home-view-mode-toggles.tsx
 msgid "ダイアログ"
@@ -15805,7 +15805,7 @@ msgstr "Pemeliharaan"
 #. placeholder {0}: GACHA_PRICES.free
 #: app/routes/($lang)._main.gacha.rates/route.tsx
 msgid "{0} 枚（1 日 {GACHA_FREE_DAILY_LIMIT} 回まで。10 連はありません）"
-msgstr "{0} (Maks {GACHA_FREE_DAILY_LIMIT} kali sehari. Tidak ada tarikan 10x)"
+msgstr "{0} koin (Maks {GACHA_FREE_DAILY_LIMIT} kali sehari. Tidak ada tarikan 10x)"
 
 #: app/routes/($lang)._main.help._index/components/help-sections.ts
 msgid "スタンプで伝えよう"
@@ -16775,7 +16775,7 @@ msgstr "🤫 Tolong rahasiakan syaratnya ya"
 #. placeholder {1}: exact.priceYen.toLocaleString()
 #: app/components/gacha/gacha-coin-shortage-dialog.tsx
 msgid "{0} コイン ・¥{1}"
-msgstr "{0} koin ・¥{1}"
+msgstr "{0} koin · ¥{1}"
 
 #: app/routes/($lang).generation._index/components/prompt-view/generation-prompt-view.tsx
 #: app/routes/($lang).generation.demonstration/components/prompt-view/generation-demo-prompt-view.tsx
@@ -17490,7 +17490,7 @@ msgstr "\"{keyword}\" terdeteksi sebagai kata kunci sensitif."
 
 #: app/components/user-models/user-model-metadata-fields.tsx
 msgid "サムネイル・サンプル画像"
-msgstr "Tumbnail / gambar sampel"
+msgstr "Thumbnail / gambar sampel"
 
 #: app/routes/($lang)._main.posts.$post._index/components/sticker-publish-fields.tsx
 msgid "タグを入力して Enter"
@@ -17520,7 +17520,7 @@ msgstr "Misal: \"1 ikon, 1.000 koin, pengiriman 7 hari, 1 revisi\""
 
 #: app/routes/($lang).my._index/components/create-album-dialog.tsx
 msgid "どんなシリーズか、ひとことで"
-msgstr "Deskripsikan seri ini dalam satu kata"
+msgstr "Jelaskan seri ini secara singkat"
 
 #: app/routes/($lang).settings._index/utils/settings-pages.ts
 #: app/routes/($lang).settings._index/utils/settings-search.ts
@@ -17732,7 +17732,7 @@ msgstr "Bobot 1.0"
 #. placeholder {0}: GACHA_PRICES.free
 #: app/routes/($lang)._main.gacha._index/components/special-gacha-hero.tsx
 msgid "今日のフリーコインの 1 回（{0} 枚）"
-msgstr "1 tarikan dengan koin gratis hari ini ({0})"
+msgstr "1 tarikan dengan koin gratis hari ini ({0} koin)"
 
 #: app/routes/($lang)._main.posts.$post._index/components/work-comment-response.tsx
 msgid "隠し付き（もしくはセンシティブ）な返信です"
@@ -18956,7 +18956,7 @@ msgstr "Sekitar {generationSeconds} detik"
 
 #: app/routes/($lang)._main.models.u.$id/components/user-model-detail.tsx
 msgid "生成画面でこのモデルを選ぶと「おすすめ設定を使う」で反映できます"
-msgstr "Pilih model ini pada layar pembuatan untuk menerapkannya dengan \"Gunakan pengaturan yang direkomendasikan\"."
+msgstr "Pilih model ini pada layar pembuatan untuk menerapkannya dengan “Gunakan pengaturan yang direkomendasikan”."
 
 #: app/routes/($lang)._main._index/components/home-works-users-recommended-section.tsx
 msgid "Aipictors＋の会員が推薦した作品"
@@ -19734,7 +19734,7 @@ msgstr "Anak laki-laki"
 
 #: app/routes/($lang)._main.gacha.rates/route.tsx
 msgid "UUR は交換 pt・かけらでは交換できません（ガチャで当てた人だけのものです）。かぶることもありません。"
-msgstr "UUR tidak dapat ditukar dengan poin tukar atau fragmen (hanya bagi yang menang dari gacha). Tidak akan ada duplikat."
+msgstr "UUR tidak dapat ditukar dengan poin tukar atau pecahan (hanya bagi yang menang dari gacha). Tidak akan ada duplikat."
 
 #: app/routes/($lang)._main.themes.new/route.tsx
 msgid "終了日は開始日より後にしてください"
@@ -21069,7 +21069,7 @@ msgstr "Kualitas thumbnail"
 
 #: app/components/gacha/gacha-coin-shortage-dialog.tsx
 msgid "はじめての購入は 2 倍！買った枚数と同じだけおまけ"
-msgstr "Pembelian pertama berlipat ganda! Dapatkan jumlah yang sama sebagai bonus"
+msgstr "Pembelian pertama 2x lipat! Bonus koin sebanyak jumlah yang dibeli"
 
 #: app/components/ads/ad-slot.tsx
 msgid "広告"
@@ -21556,7 +21556,7 @@ msgstr "Riwayat koin"
 
 #: app/routes/($lang)._main.gacha.rates/route.tsx
 msgid "景品は Aipictors のアカウントで使える見た目の飾り（アイコン枠・ヘッダー枠）です。お金や他のサービスのものとの交換、ほかの人への譲渡、払い戻しはできません。"
-msgstr "Hadiah berupa hiasan visual (bingkai avatar, bingkai header) untuk akun Aipictors Anda. Tidak dapat ditukar dengan uang atau layanan lain, dipindahtangankan, atau diuangkan."
+msgstr "Hadiah berupa hiasan visual (bingkai avatar, bingkai header) untuk akun Aipictors Anda. Tidak dapat ditukar dengan uang atau barang dari layanan lain, dipindahtangankan, atau dikembalikan dananya."
 
 #: app/routes/($lang).settings.discord/components/discord-link-page.tsx
 msgid "ニックネームは変更しません。バッジは Aipictors のサーバーの中で表示されます。"
@@ -22155,7 +22155,7 @@ msgstr "Bebas iklan dan dukung dengan koin harian"
 
 #: app/components/model-library/model-library-upload-dialog.tsx
 msgid "説明やサンプル画像はアップロード後に「編集」から追加できます"
-msgstr "Deskripsi dan contoh gambar bisa ditambahkan dari \"Edit\" setelah diunggah"
+msgstr "Deskripsi dan contoh gambar bisa ditambahkan dari “Edit” setelah diunggah"
 
 #. placeholder {0}: props.daysLeft
 #: app/routes/($lang).generation._index/components/generation-retention-badges.tsx
@@ -23457,7 +23457,7 @@ msgstr "Informasi Jaringan"
 
 #: app/components/model-library/model-library-import-dialog.tsx
 msgid "取り込んだモデルは「みんなのモデル」に公開され、元のモデルと作者が表示されます。説明やサンプル画像はあとから編集できます"
-msgstr "Model yang diimpor akan dipublikasikan ke \"Model komunitas\" serta akan menampilkan model dan pembuat asli. Deskripsi dan contoh gambar dapat diedit nanti."
+msgstr "Model yang diimpor akan dipublikasikan ke “Model komunitas” serta akan menampilkan model dan pembuat asli. Deskripsi dan contoh gambar dapat diedit nanti."
 
 #: app/routes/($lang).settings/components/premium-coin-support-setting.tsx
 msgid "いまの状態: "
@@ -24021,7 +24021,7 @@ msgstr "Peringkat Harian"
 
 #: app/routes/($lang).settings.blocked.users/components/blocked-user-list.tsx
 msgid "ユーザーページの「…」からブロックすると、ここに並びます。"
-msgstr "Pengguna yang diblokir dari \"...\" di halaman penggunanya akan muncul di sini."
+msgstr "Pengguna yang diblokir dari “...” di halaman penggunanya akan muncul di sini."
 
 #: app/routes/($lang)._main.new.image/components/post-form-item-rating.tsx
 msgid "全年齢（性的描写あり）"
@@ -25160,7 +25160,7 @@ msgstr "ID pengguna baru"
 
 #: app/components/user-models/user-model-generate-flow.tsx
 msgid "気に入った画像の「投稿」を押すと、生成情報つきでそのまま投稿できます"
-msgstr "Klik \"Posting\" pada gambar yang Anda suka untuk mempostingnya langsung dengan info pembuatannya."
+msgstr "Klik “Posting” pada gambar yang Anda suka untuk mempostingnya langsung dengan info pembuatannya."
 
 #: app/routes/($lang)._main.plus._index/components/plus-faq.tsx
 msgid "今プランに入っていない方が月払いのプランを選ぶと対象です（以前入っていた方も含みます）。（無料お試しの対象の方は、ライトはお試しから始まります。）割引は決済画面で自動で適用されます。2か月目からは通常の料金です。年払いと自動更新なしのパスは割引になりません。"
@@ -31036,7 +31036,7 @@ msgstr "Dukungan hanya untuk pengguna (dengan koin gratis atau premium). Gunakan
 
 #: app/routes/($lang)._main.posts.$post.image.edit._index/components/ai-evaluation-section.tsx
 msgid "リクエスト時の公開設定"
-msgstr "Pengaturan visibilitas untuk komisi"
+msgstr "Pengaturan visibilitas saat meminta penilaian"
 
 #: app/routes/($lang).my.events/route.tsx
 msgid "タイトル・タグで検索"

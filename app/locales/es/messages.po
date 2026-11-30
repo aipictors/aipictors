@@ -689,7 +689,7 @@ msgstr "{imageCount, plural, one {{imageCount} imagen} other {{imageCount} imág
 #. placeholder {0}: props.exchangePoints
 #: app/routes/($lang)._main.gacha._index/components/special-gacha-collection.tsx
 msgid "交換 pt {GACHA_EXCHANGE_POINTS} で交換（いま {0}）"
-msgstr "Canjear por {GACHA_EXCHANGE_POINTS} pt de canje (Actualmente {0})"
+msgstr "Canjear con {GACHA_EXCHANGE_POINTS} pt de intercambio (tienes {0})"
 
 #: app/routes/($lang)._main.tags._index/components/tags-index-view.tsx
 msgid "作品に付けられたタグから、好きなジャンル・キャラクター・雰囲気のAIイラストを探せます。タグ名を入れるとそのタグの作品一覧を開きます。"
@@ -926,7 +926,7 @@ msgstr "Fotos con IA y obras 3D R18 nuevas"
 #. placeholder {3}: formatModelQuotaReset(props.resetsAt)
 #: app/components/model-library/model-library-usage-meter.tsx
 msgid "<0>今月 {0} / {1}</0>（{2}・{3}にリセット）"
-msgstr "<0>Este mes {0} / {1}</0> ({2} / Se reinicia el {3})"
+msgstr "<0>Este mes {0} / {1}</0> ({2}, se reinicia el {3})"
 
 #: app/routes/($lang).generation._index/components/generation-seo-section.tsx
 msgid "アニメ系・リアル系など、作りたい絵柄に合うモデルを選びます。LoRA を足して画風やキャラクターを寄せることもできます。"
@@ -1290,7 +1290,7 @@ msgstr "Tus obras, monedas y pases se conservan. Inicia sesión de nuevo en cual
 
 #: app/components/home-international-hero.tsx
 msgid "アニメ風の AI アートを無料で生成して、好きな人たちと共有しよう"
-msgstr "Genera arte de IA estilo anime gratis y compártelo con quienes les encanta"
+msgstr "Genera arte de IA estilo anime gratis y compártelo con quienes tienen tus mismos gustos"
 
 #: app/components/mosaic-editor.tsx
 #: app/components/requests/request-ui.tsx
@@ -2420,7 +2420,7 @@ msgstr "¡Vinculado!"
 
 #: app/components/user-models/user-model-metadata-fields.tsx
 msgid "例: ふんわり水彩 LoRA"
-msgstr "Ej: LoRA de acuarela suave"
+msgstr "Ej.: LoRA de acuarela suave"
 
 #: app/routes/($lang)._main.help._index/components/help-quick-facts.tsx
 msgid "画像から生成・Nano Banana"
@@ -2513,7 +2513,7 @@ msgstr "Ranking de novatos"
 
 #: app/routes/($lang)._main.new.image/components/post-form-item-fix.tsx
 msgid "例: 3枚目の画像を差し替えました"
-msgstr "Ej: Se ha sustituido la tercera imagen"
+msgstr "Ej.: Se ha sustituido la tercera imagen"
 
 #: app/routes/($lang).settings.points/utils/coin-ledger.ts
 msgid "画像生成（Gemini Nano Banana）"
@@ -4470,7 +4470,7 @@ msgstr "Añadido recientemente"
 #. placeholder {0}: GACHA_PRICES.free
 #: app/routes/($lang)._main.gacha._index/components/special-gacha-page.tsx
 msgid "フリーコイン {0} 枚で 1 日 1 回、プレミアムコインの 10 連は 1 日 1 回半額です"
-msgstr "Una vez al día por {0} monedas gratis, y una tirada de 10 con monedas premium a mitad de precio una vez al día."
+msgstr "1 tirada al día con {0} monedas gratis, y la tirada de 10 con monedas premium es a mitad de precio una vez al día."
 
 #: app/routes/($lang).generation._index/components/generation-info-only-card.tsx
 msgid "生成情報のみ"
@@ -4813,7 +4813,7 @@ msgstr "Información de dirección IP"
 
 #: app/routes/($lang)._main.gacha.rates/route.tsx
 msgid "同じレア度の中では、どの景品も同じ割合です。持っているかどうかで割合は変わりません（UUR は下の「UUR について」のとおり、取られた枠がなくなります）。"
-msgstr "Los premios de la misma rareza comparten la misma probabilidad. La probabilidad no cambia en función de si ya lo tienes (para los UUR, como se indica en “Acerca de los UUR” más abajo, los puestos ocupados se eliminan)."
+msgstr "Los premios de la misma rareza tienen la misma probabilidad. La probabilidad no cambia según si ya lo tienes (en los UUR, como se indica en “Sobre UUR” más abajo, los marcos ya obtenidos desaparecen)."
 
 #: app/routes/($lang)._main.posts.$post.image.edit._index/components/ai-evaluation-section.tsx
 msgid "AIの性格"
@@ -5181,7 +5181,7 @@ msgstr "Mostrar el interruptor de Para todas las edades / R18 en el encabezado"
 
 #: app/routes/($lang)._main.gacha.rates/route.tsx
 msgid "引いたあとの取り消し・コインの返却はできません（不具合で景品が付かなかったときは、お問い合わせください）。"
-msgstr "No es posible cancelar o devolver las monedas tras tirar (si no recibes tu premio por un error, contáctanos)."
+msgstr "Después de tirar no se puede cancelar la tirada ni recuperar las monedas (si no recibes tu premio por un error, contáctanos)."
 
 #: app/routes/($lang).requests.my-plans/route.tsx
 msgctxt "images"
@@ -6001,7 +6001,7 @@ msgstr "Siempre"
 #. placeholder {1}: GACHA_PRICES.premiumDailyTen.toLocaleString()
 #: app/routes/($lang)._main.gacha.rates/route.tsx
 msgid "{0} 枚（1 日 1 回目だけ半額の {1} 枚）"
-msgstr "{0} (a mitad de precio la primera vez del día: {1})"
+msgstr "{0} monedas (solo la primera vez del día, a mitad de precio: {1} monedas)"
 
 #: app/routes/($lang)._main._index/components/home-quick-preview-bar.tsx
 msgid "サイトのお知らせ"
@@ -7835,7 +7835,7 @@ msgstr "Esta reacción no está disponible"
 
 #: app/components/guides/guide-article-view.tsx
 msgid "キャラクター・タグ・モデルごとに、人気作品の呪文を集計"
-msgstr "Agrupando prompts de obras populares por personaje, etiqueta y modelo"
+msgstr "Prompts de obras populares agrupados por personaje, etiqueta y modelo"
 
 #. placeholder {0}: pending.modelName
 #: app/routes/($lang).generation._index/components/config-view/generation-lora-switch-dialog.tsx
@@ -12503,7 +12503,7 @@ msgstr "Apoyado con monedas compradas"
 
 #: app/routes/($lang)._main.gacha._index/components/special-gacha-hero.tsx
 msgid "10 連は SR 以上 1 枠確定"
-msgstr "Tirada de 10 garantiza 1 SR o superior"
+msgstr "La tirada de 10 garantiza 1 SR o superior"
 
 #: app/utils/leave-survey.ts
 msgid "料金が安い"
@@ -13848,7 +13848,7 @@ msgstr "Ej.: EasyNegative"
 #. placeholder {1}: props.shards.toLocaleString()
 #: app/routes/($lang)._main.gacha._index/components/special-gacha-collection.tsx
 msgid "かけら {0} で交換（いま {1}）"
-msgstr "Canjear por {0} fragmentos (tienes {1})"
+msgstr "Canjear con {0} fragmentos (tienes {1})"
 
 #: app/components/pictor-run/pictor-run-overlay.tsx
 msgid "つける"
@@ -15473,7 +15473,7 @@ msgstr "Sí. El botón del ojo abajo a la derecha difumina todas las imágenes d
 #. placeholder {1}: formatGachaRate(GACHA_RATES.N + GACHA_RATES.UUR)
 #: app/routes/($lang)._main.gacha._index/components/special-gacha-lineup.tsx
 msgid "UUR は取られた枠が抜け、残りの枠で合計 {0} を分けます（全部取られたら 0% で、N は {1}）。いまの割合は提供割合のページで見られます"
-msgstr "Los espacios de UUR obtenidos se eliminan y los restantes se reparten un total del {0} (si se obtienen todos, es el 0% y N es el {1}). Puedes ver los porcentajes actuales en la página de probabilidades."
+msgstr "Los marcos UUR ya obtenidos se retiran y los que quedan se reparten un total del {0} (si se obtienen todos, UUR pasa al 0% y N queda en el {1}). Puedes ver los porcentajes actuales en la página de probabilidades."
 
 #: app/utils/notify-rejected-files.ts
 msgid "一度に選べる数を超えています"
@@ -15803,7 +15803,7 @@ msgstr "Mantenimiento"
 #. placeholder {0}: GACHA_PRICES.free
 #: app/routes/($lang)._main.gacha.rates/route.tsx
 msgid "{0} 枚（1 日 {GACHA_FREE_DAILY_LIMIT} 回まで。10 連はありません）"
-msgstr "{0} (Hasta {GACHA_FREE_DAILY_LIMIT} veces al día. Sin tiradas de 10)"
+msgstr "{0} monedas (hasta {GACHA_FREE_DAILY_LIMIT} veces al día; sin tiradas de 10)"
 
 #: app/routes/($lang)._main.help._index/components/help-sections.ts
 msgid "スタンプで伝えよう"
@@ -16773,7 +16773,7 @@ msgstr "🤫 Mantén la condición en secreto, porfa"
 #. placeholder {1}: exact.priceYen.toLocaleString()
 #: app/components/gacha/gacha-coin-shortage-dialog.tsx
 msgid "{0} コイン ・¥{1}"
-msgstr "{0} monedas ・¥{1}"
+msgstr "{0} monedas · ¥{1}"
 
 #: app/routes/($lang).generation._index/components/prompt-view/generation-prompt-view.tsx
 #: app/routes/($lang).generation.demonstration/components/prompt-view/generation-demo-prompt-view.tsx
@@ -16952,7 +16952,7 @@ msgstr "Eliminado de tus logros"
 #. placeholder {3}: formatModelQuotaReset(props.resetsAt)
 #: app/components/user-models/user-model-limit-card.tsx
 msgid "{0}は毎月合計 {1} まで登録できます（個数は無制限・残り {2}）。枠は {3} に戻ります。登録したモデルは削除できません"
-msgstr "{0} puede registrar hasta un total de {1} al mes (cantidad ilimitada, quedan {2}). El límite se reinicia el {3}. Los modelos registrados no se pueden eliminar."
+msgstr "Con {0} puedes registrar hasta {1} en total al mes (sin límite de cantidad; quedan {2}). El cupo se reinicia el {3}. Los modelos registrados no se pueden eliminar."
 
 #: app/routes/($lang).generation._index/components/config-view/generation-model-section.tsx
 msgid "すべてのモデルを見る"
@@ -17114,7 +17114,7 @@ msgstr "Mítico"
 
 #: app/routes/($lang)._main.stickers._index/components/sticker-image-controls.tsx
 msgid "横伸縮"
-msgstr "Escala horizontal"
+msgstr "Estiramiento horizontal"
 
 #: app/routes/($lang)._main.generation.about/components/generation-about-plan-section.tsx
 msgid "1回で4枚、毎日のフリーコインも増えます。広告の非表示・画像から生成・高速生成モードなども使えます。"
@@ -17301,7 +17301,7 @@ msgstr "se unió"
 
 #: app/routes/($lang)._main.stickers._index/components/sticker-image-controls.tsx
 msgid "歪み（X）"
-msgstr "Distorsión (X)"
+msgstr "Inclinación (X)"
 
 #: app/routes/($lang).requests.plans.$plan/route.tsx
 msgid "{deliveryDays, plural, other {承諾から {deliveryDays} 日}}"
@@ -17518,7 +17518,7 @@ msgstr "Ej.: “1 icono, 1.000 monedas, entrega en 7 días, 1 revisión”"
 
 #: app/routes/($lang).my._index/components/create-album-dialog.tsx
 msgid "どんなシリーズか、ひとことで"
-msgstr "Describe la serie en una palabra"
+msgstr "Describe la serie en pocas palabras"
 
 #: app/routes/($lang).settings._index/utils/settings-pages.ts
 #: app/routes/($lang).settings._index/utils/settings-search.ts
@@ -17712,7 +17712,7 @@ msgstr "Eliminar las imágenes seleccionadas"
 #. placeholder {0}: progress.pityCount
 #: app/components/gacha/gacha-pity-meter.tsx
 msgid "1 回引くごとに交換 pt が 1 たまり、{0} pt でラインナップの中から好きな景品（UUR 以外。UR も）を 1 つ選んでもらえます。UR が出ても pt は減りません。フリーコインで引いた分も 10 連もたまります。"
-msgstr "Gana 1 pt de intercambio por cada tirada. A los {0} pt, puedes elegir cualquier premio disponible (excepto UUR. UR incluido). Obtener un UR no reduce los pt. Las tiradas con monedas gratis y las tiradas de 10 también acumulan pt."
+msgstr "Ganas 1 pt de intercambio por cada tirada. Con {0} pt, puedes elegir cualquier premio de la lista (excepto UUR; UR incluido). Obtener un UR no reduce los pt. Las tiradas con monedas gratis y las tiradas de 10 también acumulan pt."
 
 #: app/routes/($lang).settings.color/route.tsx
 msgid "ブルー"
@@ -17730,7 +17730,7 @@ msgstr "Peso 1.0"
 #. placeholder {0}: GACHA_PRICES.free
 #: app/routes/($lang)._main.gacha._index/components/special-gacha-hero.tsx
 msgid "今日のフリーコインの 1 回（{0} 枚）"
-msgstr "La tirada de hoy con monedas gratis ({0})"
+msgstr "La tirada de hoy con monedas gratis ({0} monedas)"
 
 #: app/routes/($lang)._main.posts.$post._index/components/work-comment-response.tsx
 msgid "隠し付き（もしくはセンシティブ）な返信です"
@@ -17933,7 +17933,7 @@ msgstr "LoRA de Pictor-chan"
 
 #: app/routes/($lang)._main.gacha._index/components/special-gacha-collection.tsx
 msgid "UUR は世界でひとりだけの枠です。ガチャで最初に当てた人だけが持てて、交換 pt・かけらでは交換できません"
-msgstr "UUR es un marco único en el mundo. Solo lo obtiene la primera persona que lo gane en el gacha, y no se puede cambiar usando puntos de intercambio o fragmentos."
+msgstr "UUR es un marco único en el mundo. Solo puede tenerlo la primera persona que lo consiga en el gacha, y no se puede canjear con pt de intercambio ni con fragmentos."
 
 #: app/routes/($lang).events.halloween-2024/route.tsx
 msgid "和気あいAI3開催決定"
@@ -18608,7 +18608,7 @@ msgstr "La bonificación por plan llega cuando se completa el primer pago de tu 
 
 #: app/routes/($lang)._main.gacha._index/components/special-gacha-page.tsx
 msgid "フリーで 1 回"
-msgstr "1 tirada gratis"
+msgstr "1 tirada con monedas gratis"
 
 #: app/routes/($lang)._main.new.image/components/post-image-form-input.tsx
 msgid "許可の設定・AI評価・関連リンク・宣伝作品など"
@@ -18941,7 +18941,7 @@ msgstr "Temas R18"
 
 #: app/routes/($lang)._main.gacha._index/components/special-gacha-page.tsx
 msgid "下のコレクションで、まだ持っていない枠を選ぶと交換できます"
-msgstr "Puedes intercambiar eligiendo un marco de avatar que aún no tengas en la colección de abajo."
+msgstr "Puedes canjear un premio eligiendo en la colección de abajo un marco que aún no tengas."
 
 #: app/routes/($lang)._main.plus._index/components/plus-comparison-table.tsx
 msgctxt "Monthly price"
@@ -19732,7 +19732,7 @@ msgstr "Chico"
 
 #: app/routes/($lang)._main.gacha.rates/route.tsx
 msgid "UUR は交換 pt・かけらでは交換できません（ガチャで当てた人だけのものです）。かぶることもありません。"
-msgstr "Los UUR no se pueden cambiar por puntos de intercambio o fragmentos (solo para quienes los ganan en el gacha). No hay duplicados."
+msgstr "Los UUR no se pueden canjear con pt de intercambio ni con fragmentos (solo son para quien los gana en el gacha). Tampoco salen duplicados."
 
 #: app/routes/($lang)._main.themes.new/route.tsx
 msgid "終了日は開始日より後にしてください"
@@ -20462,7 +20462,7 @@ msgstr "Hasta el techo"
 #. placeholder {1}: formatGachaRate(100 - GACHA_RATES.UUR)
 #: app/routes/($lang)._main.gacha.rates/route.tsx
 msgid "確定枠では、UUR が残っていれば UUR が {0}、残りの {1} を {GACHA_TEN_PULL_GUARANTEE} 以上で分けます。UUR は {GACHA_TEN_PULL_GUARANTEE} 以上として数えます。"
-msgstr "En el espacio garantizado, si quedan UUR, los UUR son {0} y el {1} restante se divide entre {GACHA_TEN_PULL_GUARANTEE} o superior. Los UUR cuentan como {GACHA_TEN_PULL_GUARANTEE} o superior."
+msgstr "En el puesto garantizado, si quedan UUR, los UUR tienen un {0} y el {1} restante se reparte entre {GACHA_TEN_PULL_GUARANTEE} o superior. Los UUR cuentan como {GACHA_TEN_PULL_GUARANTEE} o superior."
 
 #: app/routes/($lang)._main.plus._index/components/plus-form.tsx
 msgid "解約せずに、来月だけお休みしませんか？"
@@ -21043,7 +21043,7 @@ msgstr "Borrar después de"
 
 #: app/routes/($lang)._main.gacha._index/components/special-gacha-unique-prizes.tsx
 msgid "最初に当てた 1 人だけが持てる枠です。当たった枠はガチャから抜け、残りの枠で同じ割合を分けます。交換 pt・かけらでは交換できません。"
-msgstr "Solo lo obtiene la primera persona que lo gane. Una vez obtenido, el marco se retira del gacha y los marcos restantes comparten las mismas probabilidades. No se puede cambiar por puntos de intercambio o fragmentos."
+msgstr "Solo puede tenerlo la primera persona que lo consiga. Una vez obtenido, el marco se retira del gacha y los marcos restantes se reparten la misma probabilidad. No se puede canjear con pt de intercambio ni con fragmentos."
 
 #: app/routes/($lang).app._index/components/app-footer.tsx
 msgid "Aipictorsアプリは、AIイラスト・AIフォト・AI小説を投稿できるSNSアプリです。"
@@ -21554,7 +21554,7 @@ msgstr "Historial de monedas"
 
 #: app/routes/($lang)._main.gacha.rates/route.tsx
 msgid "景品は Aipictors のアカウントで使える見た目の飾り（アイコン枠・ヘッダー枠）です。お金や他のサービスのものとの交換、ほかの人への譲渡、払い戻しはできません。"
-msgstr "Los premios son decoraciones visuales (marcos de avatar, marcos de cabecera) para tu cuenta de Aipictors. No se pueden canjear por dinero u otros servicios, transferir a otras personas ni reembolsar."
+msgstr "Los premios son decoraciones visuales (marcos de avatar y de cabecera) para tu cuenta de Aipictors. No se pueden cambiar por dinero ni por artículos de otros servicios, transferir a otras personas ni reembolsar."
 
 #: app/routes/($lang).settings.discord/components/discord-link-page.tsx
 msgid "ニックネームは変更しません。バッジは Aipictors のサーバーの中で表示されます。"
@@ -26663,7 +26663,7 @@ msgstr "Visualización"
 
 #: app/routes/($lang)._main.gacha.rates/route.tsx
 msgid "提供割合・料金・ラインナップを変えるときは、事前にこのページとお知らせでお伝えします。"
-msgstr "Cualquier cambio en las tasas de aparición, precios o disponibilidad se anunciará con antelación en esta página y en las noticias."
+msgstr "Cualquier cambio en las probabilidades, los precios o los premios disponibles se anunciará con antelación en esta página y en las noticias."
 
 #: app/routes/($lang).settings.discord/components/discord-link-page.tsx
 msgid "コインの失効前に DM で知らせる"
@@ -27719,7 +27719,7 @@ msgstr "Palabras activadoras"
 #: app/routes/($lang).events.aipictors-4th-anniversary/anniversary-4th-labels.ts
 msgctxt "4th anniversary stats"
 msgid "フォロー"
-msgstr "Seguidores"
+msgstr "Seguimientos"
 
 #: app/routes/($lang)._main.login/components/login-form.tsx
 msgid "Aipictorsを引き続き楽しんでください！🎊"
@@ -28098,7 +28098,7 @@ msgstr "Retirada"
 
 #: app/components/gacha/gacha-coin-shortage-dialog.tsx
 msgid "まとめて買うとおまけ付き"
-msgstr "Compra por lote para obtener un extra"
+msgstr "Monedas extra al comprar más cantidad"
 
 #: app/hooks/use-pass-checkout.ts
 msgid "無料お試しの対象外のため、初月半額の決済画面へ進みます。"
@@ -28610,7 +28610,7 @@ msgstr "Encuentra creadores de Aipictors por nombre y descubre a tus nuevos arti
 
 #: app/routes/($lang)._main.models.u.$id/components/user-model-works-section.tsx
 msgid "このモデルを使った作品<0>{count}件</0>"
-msgstr "Obras usando este modelo <0>{count}</0>"
+msgstr "Obras que usan este modelo <0>{count}</0>"
 
 #: app/routes/($lang)._main.search/components/search-users-panel.tsx
 msgctxt "Sort by"
@@ -30105,7 +30105,7 @@ msgstr "Descarga el modelo LoRA para generar a Pictor-chan (Google Drive)."
 
 #: app/routes/($lang)._main.gacha.rates/route.tsx
 msgid "レア度ごとの提供割合"
-msgstr "Tasas de aparición por rareza"
+msgstr "Probabilidad por rareza"
 
 #: app/components/model-library/model-library-dialog.tsx
 #: app/components/model-library/model-library.tsx
@@ -31034,7 +31034,7 @@ msgstr "El apoyo va solo a usuarios (con monedas gratis o premium). Usa el botó
 
 #: app/routes/($lang)._main.posts.$post.image.edit._index/components/ai-evaluation-section.tsx
 msgid "リクエスト時の公開設定"
-msgstr "Ajustes de visibilidad de los encargos"
+msgstr "Visibilidad al solicitar la evaluación"
 
 #: app/routes/($lang).my.events/route.tsx
 msgid "タイトル・タグで検索"
@@ -32625,7 +32625,7 @@ msgstr "Resumen del evento"
 #: app/routes/($lang).events.aipictors-4th-anniversary/anniversary-4th-labels.ts
 msgctxt "4th anniversary stats"
 msgid "スタンプが使われた回数"
-msgstr "Stickers usados"
+msgstr "Veces que se usaron stickers"
 
 #: app/routes/($lang)._main.terms/route.tsx
 msgid "重要なお知らせ"
@@ -33933,7 +33933,7 @@ msgstr "Intensidad de LoRA"
 
 #: app/routes/($lang).my._index/components/works-series-add-button.tsx
 msgid "シリーズを作ってみましょう"
-msgstr "Vamos a crear una serie"
+msgstr "Crea una serie"
 
 #: app/routes/($lang).settings.notification/components/setting-notification-form.tsx
 msgid "いいねの表示"
@@ -34289,7 +34289,7 @@ msgstr "Usar este prompt"
 #. placeholder {0}: props.periodLabel
 #: app/routes/($lang)._main.rankings._index/components/support-period-ranking-list.tsx
 msgid "フリーコイン 1pt / プレミアムコイン 10pt で換算した {0} の集計です。"
-msgstr "Total para {0}, calculado a 1 pt por las monedas gratis y a 10 pts por las monedas premium."
+msgstr "Total de {0}, calculado a 1 pt por moneda gratis y 10 pt por moneda premium."
 
 #: app/utils/leave-survey.ts
 msgid "毎日のコインがすぐなくなる"

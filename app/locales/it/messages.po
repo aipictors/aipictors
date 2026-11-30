@@ -926,7 +926,7 @@ msgstr "Nuove foto IA R18 e opere 3D"
 #. placeholder {3}: formatModelQuotaReset(props.resetsAt)
 #: app/components/model-library/model-library-usage-meter.tsx
 msgid "<0>今月 {0} / {1}</0>（{2}・{3}にリセット）"
-msgstr "<0>Questo mese {0} / {1}</0> ({2} / Reset: {3})"
+msgstr "<0>Questo mese {0} / {1}</0> ({2}, si azzera il {3})"
 
 #: app/routes/($lang).generation._index/components/generation-seo-section.tsx
 msgid "アニメ系・リアル系など、作りたい絵柄に合うモデルを選びます。LoRA を足して画風やキャラクターを寄せることもできます。"
@@ -3802,7 +3802,7 @@ msgstr "Modalità leggera: off"
 
 #: app/components/gacha/gacha-performance.tsx
 msgid "もう 1 回"
-msgstr "Ancora un'altra"
+msgstr "Ancora 1"
 
 #: app/routes/($lang)._main.new.settings._index/components/new-user-settings-form.tsx
 msgid "コメントの通知"
@@ -4470,7 +4470,7 @@ msgstr "Aggiunti di recente"
 #. placeholder {0}: GACHA_PRICES.free
 #: app/routes/($lang)._main.gacha._index/components/special-gacha-page.tsx
 msgid "フリーコイン {0} 枚で 1 日 1 回、プレミアムコインの 10 連は 1 日 1 回半額です"
-msgstr "Una volta al giorno per {0} monete gratuite e una pescata da 10 con monete premium a metà prezzo una volta al giorno."
+msgstr "1 estrazione al giorno con {0} monete gratuite; l'estrazione da 10 con monete premium è a metà prezzo una volta al giorno."
 
 #: app/routes/($lang).generation._index/components/generation-info-only-card.tsx
 msgid "生成情報のみ"
@@ -4814,7 +4814,7 @@ msgstr "Informazioni indirizzo IP"
 
 #: app/routes/($lang)._main.gacha.rates/route.tsx
 msgid "同じレア度の中では、どの景品も同じ割合です。持っているかどうかで割合は変わりません（UUR は下の「UUR について」のとおり、取られた枠がなくなります）。"
-msgstr "I premi della stessa rarità hanno la stessa probabilità. Le probabilità non cambiano a seconda che tu li possieda o meno (per gli UUR, come indicato in “Informazioni sugli UUR” di seguito, gli slot presi vengono rimossi)."
+msgstr "I premi della stessa rarità hanno la stessa probabilità. Le probabilità non cambiano a seconda che tu li possieda o meno (per gli UUR, come indicato in “Informazioni su UUR” di seguito, gli slot presi vengono rimossi)."
 
 #: app/routes/($lang)._main.posts.$post.image.edit._index/components/ai-evaluation-section.tsx
 msgid "AIの性格"
@@ -5885,7 +5885,7 @@ msgstr "Viola"
 
 #: app/routes/($lang)._main.models.u.$id/components/user-model-detail.tsx
 msgid "から取り込み中です。完了すると生成に使えるようになります（大きなモデルは少し時間がかかります）"
-msgstr "è in fase di importazione. Potrai usarlo per la generazione una volta completata (i modelli di grandi dimensioni richiedono un po' di tempo)."
+msgstr "– importazione in corso. Al termine potrai usarlo per la generazione (per i modelli grandi serve un po' di tempo)."
 
 #: app/routes/($lang).events/components/user-event-editor-page.tsx
 msgid "タイトル、タグ、開催期間、ランキング設定を入力して企画を公開できます。"
@@ -5907,7 +5907,7 @@ msgstr "L’acquisto è stato confermato."
 #: app/routes/($lang).events.aipictors-4th-anniversary/anniversary-4th-labels.ts
 msgctxt "4th anniversary stats"
 msgid "記録のある全期間（2025年7月〜）"
-msgstr "Tutti i registrati (da lug 2025)"
+msgstr "Tutto il periodo registrato (da lug 2025)"
 
 #: app/components/gallery-search-filters.tsx
 #: app/routes/($lang).generation._index/components/generation-side-tabs-view/generation-logs-tab.tsx
@@ -6002,7 +6002,7 @@ msgstr "Ogni volta"
 #. placeholder {1}: GACHA_PRICES.premiumDailyTen.toLocaleString()
 #: app/routes/($lang)._main.gacha.rates/route.tsx
 msgid "{0} 枚（1 日 1 回目だけ半額の {1} 枚）"
-msgstr "{0} (Metà prezzo {1} per la prima volta ogni giorno)"
+msgstr "{0} monete (solo la prima estrazione di ogni giorno a metà prezzo: {1} monete)"
 
 #: app/routes/($lang)._main._index/components/home-quick-preview-bar.tsx
 msgid "サイトのお知らせ"
@@ -6979,7 +6979,7 @@ msgstr "Fino al {date}"
 
 #: app/components/model-library/model-library-import-dialog.tsx
 msgid "作者:"
-msgstr "Creator:"
+msgstr "Autore:"
 
 #: app/routes/($lang)._main.rankings._index/components/ranking-sensitive-user-list-modern.tsx
 #: app/routes/($lang)._main.rankings._index/components/ranking-sensitive-user-list.tsx
@@ -10840,7 +10840,7 @@ msgstr "Es: Gatti in un giorno di pioggia"
 
 #: app/routes/($lang)._main.models.u.$id/components/user-model-detail.tsx
 msgid "登録者本人（自作）"
-msgstr "Uploader (Originale)"
+msgstr "L'uploader stesso (opera propria)"
 
 #: app/routes/($lang)._main.about._index/route.tsx
 msgid "当サービスについて"
@@ -15805,7 +15805,7 @@ msgstr "Manutenzione"
 #. placeholder {0}: GACHA_PRICES.free
 #: app/routes/($lang)._main.gacha.rates/route.tsx
 msgid "{0} 枚（1 日 {GACHA_FREE_DAILY_LIMIT} 回まで。10 連はありません）"
-msgstr "{0} (Fino a {GACHA_FREE_DAILY_LIMIT} volte al giorno. Nessuna pescata da 10)"
+msgstr "{0} monete (fino a {GACHA_FREE_DAILY_LIMIT} volte al giorno. Nessuna estrazione da 10)"
 
 #: app/routes/($lang)._main.help._index/components/help-sections.ts
 msgid "スタンプで伝えよう"
@@ -16954,7 +16954,7 @@ msgstr "Rimosso dalle tue opere"
 #. placeholder {3}: formatModelQuotaReset(props.resetsAt)
 #: app/components/user-models/user-model-limit-card.tsx
 msgid "{0}は毎月合計 {1} まで登録できます（個数は無制限・残り {2}）。枠は {3} に戻ります。登録したモデルは削除できません"
-msgstr "{0} può registrare fino a un totale di {1} al mese (numero illimitato, {2} rimanenti). Il limite si azzera il {3}. I modelli registrati non possono essere eliminati."
+msgstr "Con {0} puoi registrare fino a un totale di {1} al mese (numero illimitato, {2} rimanenti). Il limite si azzera il {3}. I modelli registrati non possono essere eliminati."
 
 #: app/routes/($lang).generation._index/components/config-view/generation-model-section.tsx
 msgid "すべてのモデルを見る"
@@ -17021,7 +17021,7 @@ msgstr "Le nuove opere delle persone che segui appariranno qui"
 
 #: app/routes/($lang).generation._index/components/config-view/generation-config-count.tsx
 msgid "生成枚数"
-msgstr "Numero di generazioni"
+msgstr "Numero di immagini"
 
 #: app/routes/($lang).settings.creator-rewards/components/creator-rewards-page.tsx
 msgid "振込手数料"
@@ -17732,7 +17732,7 @@ msgstr "Peso 1.0"
 #. placeholder {0}: GACHA_PRICES.free
 #: app/routes/($lang)._main.gacha._index/components/special-gacha-hero.tsx
 msgid "今日のフリーコインの 1 回（{0} 枚）"
-msgstr "1 pescata di oggi con monete gratuite ({0})"
+msgstr "1 estrazione di oggi con monete gratuite ({0} monete)"
 
 #: app/routes/($lang)._main.posts.$post._index/components/work-comment-response.tsx
 msgid "隠し付き（もしくはセンシティブ）な返信です"
@@ -18319,7 +18319,7 @@ msgstr "Saldo monete e acquisto"
 
 #: app/routes/($lang)._main.models.upload/route.tsx
 msgid "自分が権利を持っている（再配布が許可されている）モデルのみアップロードできます"
-msgstr "Puoi caricare solo modelli di cui possiedi i diritti (è consentita la ridistribuzione)."
+msgstr "Puoi caricare solo modelli di cui possiedi i diritti (e di cui è consentita la ridistribuzione)."
 
 #: app/components/user-models/user-model-metadata-fields.tsx
 msgid "生成画面でこのモデルを選ぶと、プロンプトに自動で追加されます"
@@ -18943,7 +18943,7 @@ msgstr "Temi R18"
 
 #: app/routes/($lang)._main.gacha._index/components/special-gacha-page.tsx
 msgid "下のコレクションで、まだ持っていない枠を選ぶと交換できます"
-msgstr "Puoi scambiare scegliendo una cornice avatar che non possiedi ancora nella raccolta qui sotto."
+msgstr "Puoi effettuare lo scambio scegliendo nella raccolta qui sotto una cornice che non possiedi ancora."
 
 #: app/routes/($lang)._main.plus._index/components/plus-comparison-table.tsx
 msgctxt "Monthly price"
@@ -22928,7 +22928,7 @@ msgstr "Le icone indicano chi ha proposto il tema. Puoi vedere i temi fino a 7 g
 
 #: app/routes/($lang)._main.gacha.rates/route.tsx
 msgid "スペシャル枠ガチャの提供割合・ご注意"
-msgstr "Probabilità e avvisi del gacha per lo slot speciale"
+msgstr "Probabilità e avvisi del gacha delle cornici speciali"
 
 #: app/routes/($lang)._main.plus._index/components/plus-form.tsx
 msgid "プラン変更内容の確認に失敗しました。"
@@ -24091,7 +24091,7 @@ msgstr "Totale"
 
 #: app/routes/($lang)._main.gacha._index/components/special-gacha-page.tsx
 msgid "<0>提供割合（確率）・天井・ご注意</0>／景品はアイコン枠・ヘッダー枠（デジタルの見た目の飾り）です。プレミアムコインは有償、フリーコインは無償のコインです。"
-msgstr "<0>Probabilità (drop rate), limite massimo e avvisi</0> / I premi sono cornici avatar e cornici per l'intestazione (decorazioni visive digitali). Le monete premium sono a pagamento, quelle gratuite no."
+msgstr "<0>Probabilità (drop rate), pity e avvisi</0> / I premi sono cornici avatar e cornici per l'intestazione (decorazioni visive digitali). Le monete premium sono a pagamento, quelle gratuite no."
 
 #: app/routes/($lang)._main.help._index/components/help-sections.ts
 msgid "描いてほしいを頼もう"
@@ -31036,7 +31036,7 @@ msgstr "Il supporto va solo agli utenti (con monete gratuite o monete premium). 
 
 #: app/routes/($lang)._main.posts.$post.image.edit._index/components/ai-evaluation-section.tsx
 msgid "リクエスト時の公開設定"
-msgstr "Impostazioni di visibilità per le commissioni"
+msgstr "Visibilità al momento della richiesta"
 
 #: app/routes/($lang).my.events/route.tsx
 msgid "タイトル・タグで検索"

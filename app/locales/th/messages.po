@@ -2572,7 +2572,7 @@ msgstr "อื่นๆ"
 
 #: app/routes/($lang)._main.models.u.$id/components/user-model-detail.tsx
 msgid "アップロードが完了していません。<0>同じファイルを選び直すと続きから再開できます</0>"
-msgstr "อัปโหลดไม่สำเร็จ <0>เลือกไฟล์เดิมอีกครั้งเพื่อทำต่อ</0>"
+msgstr "การอัปโหลดยังไม่เสร็จ <0>เลือกไฟล์เดิมอีกครั้งเพื่อทำต่อ</0>"
 
 #: app/routes/($lang).settings.color/route.tsx
 msgid "入力済み"
@@ -5907,7 +5907,7 @@ msgstr "ยืนยันการซื้อสำเร็จ"
 #: app/routes/($lang).events.aipictors-4th-anniversary/anniversary-4th-labels.ts
 msgctxt "4th anniversary stats"
 msgid "記録のある全期間（2025年7月〜）"
-msgstr "สถิติทั้งหมด (ตั้งแต่ ก.ค. 2025)"
+msgstr "ตลอดช่วงที่มีบันทึก (ตั้งแต่ ก.ค. 2025)"
 
 #: app/components/gallery-search-filters.tsx
 #: app/routes/($lang).generation._index/components/generation-side-tabs-view/generation-logs-tab.tsx
@@ -6002,7 +6002,7 @@ msgstr "ทุกครั้ง"
 #. placeholder {1}: GACHA_PRICES.premiumDailyTen.toLocaleString()
 #: app/routes/($lang)._main.gacha.rates/route.tsx
 msgid "{0} 枚（1 日 1 回目だけ半額の {1} 枚）"
-msgstr "{0} (ครึ่งราคา {1} สำหรับครั้งแรกของวัน)"
+msgstr "{0} เหรียญ (ครึ่งราคา {1} เหรียญ เฉพาะครั้งแรกของวัน)"
 
 #: app/routes/($lang)._main._index/components/home-quick-preview-bar.tsx
 msgid "サイトのお知らせ"
@@ -8194,7 +8194,7 @@ msgstr "กรุณาเข้าสู่ระบบเพื่อดูซ
 
 #: app/routes/($lang).settings.muted.users/components/muted-user-list.tsx
 msgid "ミュートしているユーザはいません"
-msgstr "ไม่มีผู้ใช้ที่ถูกซ่อน"
+msgstr "ไม่มีผู้ใช้ที่ปิดเสียง"
 
 #: app/routes/($lang)._main.help._index/components/help-sections.ts
 msgid "公開する日時を予約できます。投稿したあとも、編集画面で画像を 1 枚ずつ外す・追加する・並べ替えることができます。"
@@ -14417,7 +14417,7 @@ msgstr "เกี่ยวกับวัตถุประสงค์การ
 
 #: app/routes/($lang)._main.models.upload/components/user-model-upload-form.tsx
 msgid "続けてアップロード"
-msgstr "อัปโหลดต่อ"
+msgstr "อัปโหลดเพิ่ม"
 
 #: app/routes/($lang).my._index/components/select-created-sensitive-works-dialog.tsx
 #: app/routes/($lang).my._index/components/select-created-works-dialog.tsx
@@ -15805,7 +15805,7 @@ msgstr "ปิดปรับปรุง"
 #. placeholder {0}: GACHA_PRICES.free
 #: app/routes/($lang)._main.gacha.rates/route.tsx
 msgid "{0} 枚（1 日 {GACHA_FREE_DAILY_LIMIT} 回まで。10 連はありません）"
-msgstr "{0} (สูงสุด {GACHA_FREE_DAILY_LIMIT} ครั้งต่อวัน ไม่มีสุ่ม 10 ครั้ง)"
+msgstr "{0} เหรียญ (สูงสุด {GACHA_FREE_DAILY_LIMIT} ครั้งต่อวัน ไม่มีสุ่ม 10 ครั้ง)"
 
 #: app/routes/($lang)._main.help._index/components/help-sections.ts
 msgid "スタンプで伝えよう"
@@ -17303,7 +17303,7 @@ msgstr "เข้าร่วม"
 
 #: app/routes/($lang)._main.stickers._index/components/sticker-image-controls.tsx
 msgid "歪み（X）"
-msgstr "บิดเบี้ยว (X)"
+msgstr "เอียง (X)"
 
 #: app/routes/($lang).requests.plans.$plan/route.tsx
 msgid "{deliveryDays, plural, other {承諾から {deliveryDays} 日}}"
@@ -17732,7 +17732,7 @@ msgstr "น้ำหนัก 1.0"
 #. placeholder {0}: GACHA_PRICES.free
 #: app/routes/($lang)._main.gacha._index/components/special-gacha-hero.tsx
 msgid "今日のフリーコインの 1 回（{0} 枚）"
-msgstr "สุ่ม 1 ครั้งด้วยเหรียญฟรีของวันนี้ ({0})"
+msgstr "สุ่ม 1 ครั้งด้วยเหรียญฟรีของวันนี้ ({0} เหรียญ)"
 
 #: app/routes/($lang)._main.posts.$post._index/components/work-comment-response.tsx
 msgid "隠し付き（もしくはセンシティブ）な返信です"
@@ -18943,7 +18943,7 @@ msgstr "หัวข้อ R18"
 
 #: app/routes/($lang)._main.gacha._index/components/special-gacha-page.tsx
 msgid "下のコレクションで、まだ持っていない枠を選ぶと交換できます"
-msgstr "สามารถแลกเปลี่ยนได้โดยเลือกกรอบรูปโปรไฟล์ที่ยังไม่มีในคอลเลกชันด้านล่าง"
+msgstr "เลือกกรอบที่ยังไม่มีในคอลเลกชันด้านล่างเพื่อแลกได้"
 
 #: app/routes/($lang)._main.plus._index/components/plus-comparison-table.tsx
 msgctxt "Monthly price"
@@ -18990,7 +18990,7 @@ msgstr "แก้ไขได้อีก {0} ครั้ง"
 
 #: app/components/user-models/user-model-delete-dialog.tsx
 msgid "削除すると一覧に表示されなくなり、生成にも使えなくなります。登録数の枠は空きます。この操作は取り消せません。"
-msgstr "หากลบ จะไม่แสดงในรายการอีกและไม่สามารถใช้สร้างได้ โควตาลงทะเบียนจะว่างลง การดำเนินการนี้ไม่สามารถยกเลิกได้"
+msgstr "หากลบ จะไม่แสดงในรายการอีกและไม่สามารถใช้สร้างได้ โควตาลงทะเบียนจะว่างลง การดำเนินการนี้ไม่สามารถย้อนกลับได้"
 
 #: app/routes/($lang).generation._index/components/generation-user-model-from-url.tsx
 msgid "このモデルはまだ生成に使えません"
@@ -19734,7 +19734,7 @@ msgstr "เด็กผู้ชาย"
 
 #: app/routes/($lang)._main.gacha.rates/route.tsx
 msgid "UUR は交換 pt・かけらでは交換できません（ガチャで当てた人だけのものです）。かぶることもありません。"
-msgstr "ไม่สามารถแลกเปลี่ยน UUR ด้วยแต้มแลกเปลี่ยนหรือเศษส่วน (เฉพาะผู้ที่ได้จากกาชาเท่านั้น) และจะไม่มีการได้ซ้ำ"
+msgstr "ไม่สามารถแลก UUR ด้วยแต้มแลกเปลี่ยนหรือชิ้นส่วนได้ (เป็นของผู้ที่สุ่มได้จากกาชาเท่านั้น) และจะไม่ได้ซ้ำ"
 
 #: app/routes/($lang)._main.themes.new/route.tsx
 msgid "終了日は開始日より後にしてください"
@@ -22928,7 +22928,7 @@ msgstr "ไอคอนคือผู้ที่เสนอหัวข้อ
 
 #: app/routes/($lang)._main.gacha.rates/route.tsx
 msgid "スペシャル枠ガチャの提供割合・ご注意"
-msgstr "อัตราสุ่มกาชาช่องพิเศษและหมายเหตุ"
+msgstr "อัตราสุ่มกาชากรอบพิเศษและหมายเหตุ"
 
 #: app/routes/($lang)._main.plus._index/components/plus-form.tsx
 msgid "プラン変更内容の確認に失敗しました。"
@@ -24695,7 +24695,7 @@ msgstr "คุณได้รับคอมมิชชันใหม่ {titl
 
 #: app/routes/($lang)._main.gacha.rates/route.tsx
 msgid "抽選は 1 回ずつ独立して、サーバーで行います。表示の割合は小数第 3 位あたりで丸めています。"
-msgstr "การสุ่มแต่ละครั้งทำบนเซิร์ฟเวอร์แยกกัน อัตราส่วนที่แสดงถูกปัดเศษเป็นทศนิยมตำแหน่งที่ 3"
+msgstr "การสุ่มแต่ละครั้งเป็นอิสระต่อกันและทำบนเซิร์ฟเวอร์ อัตราที่แสดงปัดเศษไว้ราวทศนิยมตำแหน่งที่ 3"
 
 #: app/routes/($lang).settings.points/components/coin-history-tab.tsx
 msgid "履歴を更新"
@@ -25598,7 +25598,7 @@ msgstr "เพิ่มลงในบุ๊กมาร์ก"
 
 #: app/routes/($lang)._main.stickers._index/components/sticker-image-controls.tsx
 msgid "縦伸縮"
-msgstr "ยืดแนวตั้ง"
+msgstr "ยืดหดแนวตั้ง"
 
 #: app/routes/($lang)._main.plus._index/utils/to-pass-features.ts
 msgid "Gemini Nano Banana / Nano Banana 2（フリーコインで週{geminiWeeklyImages}枚まで）"
@@ -29083,7 +29083,7 @@ msgstr "สร้างอีเวนต์"
 
 #: app/components/gacha/gacha-performance.tsx
 msgid "<0>📣</0>全体のお知らせ"
-msgstr "<0>📣</0>ประกาศทั้งหมด"
+msgstr "<0>📣</0>ประกาศถึงทุกคน"
 
 #: app/routes/($lang)._main.guideline/components/guideline-article.tsx
 msgid "適切な措置を実施"
@@ -31036,7 +31036,7 @@ msgstr "การสนับสนุนมีให้เฉพาะผู้
 
 #: app/routes/($lang)._main.posts.$post.image.edit._index/components/ai-evaluation-section.tsx
 msgid "リクエスト時の公開設定"
-msgstr "การตั้งค่าการแสดงผลสำหรับคอมมิชชัน"
+msgstr "การตั้งค่าการเผยแพร่เมื่อส่งคำขอ"
 
 #: app/routes/($lang).my.events/route.tsx
 msgid "タイトル・タグで検索"
@@ -31700,7 +31700,7 @@ msgstr "ล้างคำค้นหา"
 
 #: app/routes/($lang).generation._index/components/config-view/generation-config-memo-button.tsx
 msgid "メモ"
-msgstr "บันทึก"
+msgstr "โน้ต"
 
 #: app/config.ts
 msgctxt "meta"
@@ -32446,7 +32446,7 @@ msgstr "เหรียญฟรีหมดอายุ"
 
 #: app/routes/($lang)._main.gacha.rates/route.tsx
 msgid "UUR は全 {total} 種で、どれも最初に当てた 1 人だけが持てます。誰かが当てた枠はその時点でガチャから抜け、ほかの人には二度と出ません。"
-msgstr "UUR มีทั้งหมด {total} แบบ และแต่ละแบบจะมีเพียงผู้ที่สุ่มได้คนแรกเท่านั้นที่ได้ครอบครอง เมื่อมีคนสุ่มได้กรอบใดไป กรอบนั้นจะถูกนำออกจากกาชาและจะไม่ปรากฏให้คนอื่นเห็นอีก"
+msgstr "UUR มีทั้งหมด {total} แบบ และแต่ละแบบจะมีเพียงผู้ที่สุ่มได้คนแรกเท่านั้นที่ได้ครอบครอง เมื่อมีคนสุ่มได้กรอบใดไป กรอบนั้นจะถูกนำออกจากกาชาทันที และคนอื่นจะไม่สามารถสุ่มได้อีก"
 
 #: app/routes/($lang)._main.plus._index/components/plus-form.tsx
 msgid "解約予約中"
@@ -34172,7 +34172,7 @@ msgstr "การสร้างจากรูปภาพสำหรับท
 
 #: app/components/moderation/moderation-fix-banner.tsx
 msgid "運営への完了報告は自動で届きます（何を直したかも自動で書きます。ひとこと添えたいときは下の欄へ）"
-msgstr "รายงานความสำเร็จจะถูกส่งไปยังทีมงานโดยอัตโนมัติ (จะระบุสิ่งที่แก้ไขโดยอัตโนมัติด้วย หากต้องการเพิ่มข้อความ สามารถกรอกในช่องด้านล่าง)"
+msgstr "รายงานว่าแก้ไขเสร็จแล้วจะถูกส่งถึงทีมงานโดยอัตโนมัติ (จะระบุสิ่งที่แก้ไขโดยอัตโนมัติด้วย หากต้องการเพิ่มข้อความ สามารถกรอกในช่องด้านล่าง)"
 
 #: app/routes/($lang)._main.plus._index/components/pass-plan-description.tsx
 msgid "ずっと無料"
