@@ -18,6 +18,7 @@ import {
   type CommentAchievementBadge,
   CommentAchievementChip,
 } from "~/components/achievements/comment-achievement-chip"
+import { CommentUserLink } from "~/components/comment-user-link"
 import { OfficialBadge } from "~/components/official-badge"
 import { Avatar, AvatarFallback, AvatarImage } from "~/components/ui/avatar"
 import { Button } from "~/components/ui/button"
@@ -45,6 +46,8 @@ import type { UserAvatarFramePresentation } from "~/utils/user-avatar-frame"
 import { toIconImageUrl } from "~/utils/with-icon-url-fallback"
 
 type Props = {
+  /** 退会済みの人は名前・アイコンをユーザーページへのリンクにしない */
+  userIsWithdrawn?: boolean | null
   isMine: boolean
   userIconImageURL?: string
   userAvatarFrame?: UserAvatarFramePresentation | null
@@ -266,7 +269,11 @@ export function WorkCommentResponse(props: Props) {
             "border-gray-300 border-l-2 pl-[66px] opacity-60 dark:border-gray-700",
         )}
       >
-        <Link className="block size-10 shrink-0" to={`/users/${props.userId}`}>
+        <CommentUserLink
+          className="block size-10 shrink-0"
+          userId={props.userId}
+          isWithdrawn={props.userIsWithdrawn}
+        >
           <UserAvatarWithFrame
             alt={props.userName ?? ""}
             frame={props.userAvatarFrame}
@@ -274,7 +281,7 @@ export function WorkCommentResponse(props: Props) {
             sizeClassName="size-10"
             src={props.userIconImageURL}
           />
-        </Link>
+        </CommentUserLink>
         <div className="min-w-0 flex-1 space-y-1.5">
           {props.replyToUserName && (
             <p className="flex items-center gap-1 text-muted-foreground text-xs">
@@ -285,11 +292,14 @@ export function WorkCommentResponse(props: Props) {
             </p>
           )}
           <div className="flex flex-wrap items-center gap-x-2">
-            <Link to={`/users/${props.userId}`}>
+            <CommentUserLink
+              userId={props.userId}
+              isWithdrawn={props.userIsWithdrawn}
+            >
               <p className="font-semibold text-base hover:underline">
                 {props.userName}
               </p>
-            </Link>
+            </CommentUserLink>
             <OfficialBadge
               isOfficial={props.userIsOfficial}
               isModerator={props.userIsModerator}

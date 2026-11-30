@@ -47,6 +47,7 @@ export function WorkCommentNewList(
         <div key={`${props.workId}-${comment.id}`}>
           <WorkComment
             userId={comment.user?.id ?? ""}
+            userIsWithdrawn={comment.user?.isWithdrawn}
             isMine={comment.user?.id === appContext.userId}
             createdAt={comment.createdAt}
             stickerImageURL={comment.sticker?.imageUrl ?? ""}

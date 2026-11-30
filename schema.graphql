@@ -6709,6 +6709,9 @@ type UserNode implements Node {
   """モデレーターかどうか"""
   isModerator: Boolean!
 
+  """退会済みか（コメントなどで名前をユーザーページへのリンクにしないために使う）"""
+  isWithdrawn: Boolean!
+
   """ミュートしている"""
   isMuted: Boolean!
 

@@ -15,6 +15,7 @@ export const WorkCommentFragment = graphql(
       login
       isOfficial
       isModerator
+      isWithdrawn
       iconUrl
       avatarFrame {
         id

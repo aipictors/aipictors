@@ -901,6 +901,7 @@ const WorkCommentFragment =
     login
     isOfficial
     isModerator
+    isWithdrawn
     iconUrl
     avatarFrame {
       id

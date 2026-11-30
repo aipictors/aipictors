@@ -58,6 +58,7 @@ export function WorkCommentExpandedThread(
     <div key={comment.id} className="space-y-4">
       <WorkComment
         userId={comment.user?.id ?? ""}
+        userIsWithdrawn={comment.user?.isWithdrawn}
         isMine={comment.user?.id === appContext.userId}
         createdAt={comment.createdAt}
         stickerImageURL={comment.sticker?.imageUrl ?? ""}
@@ -102,6 +103,7 @@ export function WorkCommentExpandedThread(
           <WorkCommentResponse
             key={newReply.id}
             userId={newReply.user?.id ?? ""}
+            userIsWithdrawn={newReply.user?.isWithdrawn}
             isMine={newReply.user?.id === appContext.userId}
             createdAt={newReply.createdAt}
             stickerImageURL={newReply.sticker?.imageUrl ?? ""}
@@ -154,6 +156,7 @@ export function WorkCommentExpandedThread(
             <WorkCommentResponse
               key={reply.id}
               userId={reply.user?.id ?? ""}
+              userIsWithdrawn={reply.user?.isWithdrawn}
               isMine={reply.user?.id === appContext.userId}
               createdAt={reply.createdAt}
               stickerImageURL={reply.sticker?.imageUrl ?? ""}
