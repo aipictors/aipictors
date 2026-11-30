@@ -6,6 +6,7 @@ import { WorkPromotionMark } from "~/components/work/work-promotion"
 import { useLayoutVariant } from "~/hooks/use-layout-variant"
 import { useContentText } from "~/hooks/use-content-text"
 import { Link } from "~/lib/app/locale-router"
+import { isPlainLeftClick } from "~/lib/is-plain-left-click"
 import { isR18Work } from "~/lib/is-r18-work"
 import { cn } from "~/lib/utils"
 import { UserNameBadge } from "~/routes/($lang)._main._index/components/user-name-badge"
@@ -21,6 +22,8 @@ type Props = {
   isShowProfile?: boolean
   hasReferenceButton?: boolean
   onSelect?: (index: string) => void
+  /** リンクは残したまま、修飾キーなしの左クリックだけ受け取る（ダイアログで開くなど） */
+  onLinkClick?: (workId: string) => void
   shouldMaskSensitiveWorks?: boolean
   /** 先頭から何件の画像を優先して読み込むか（LCP 対策） */
   priorityCount?: number
@@ -46,6 +49,15 @@ export function HomeCroppedWorks(props: Props) {
 
   if (!props.works || props.works.length === 0) {
     return null
+  }
+
+  const onClickWorkLink = (
+    event: React.MouseEvent<HTMLAnchorElement>,
+    workId: string,
+  ) => {
+    if (!props.onLinkClick || !isPlainLeftClick(event)) return
+    event.preventDefault()
+    props.onLinkClick(workId)
   }
 
   const uniqueWorks = props.works.filter(
@@ -115,7 +127,11 @@ export function HomeCroppedWorks(props: Props) {
             {likeButton}
           </button>
         ) : (
-          <Link to={`/posts/${work.id}`} className="relative block">
+          <Link
+            to={`/posts/${work.id}`}
+            className="relative block"
+            onClick={(event) => onClickWorkLink(event, work.id)}
+          >
             {square}
             {likeButton}
           </Link>
@@ -154,7 +170,11 @@ export function HomeCroppedWorks(props: Props) {
             )
             .map((work, index) => (
               <div className="flex flex-col space-y-2" key={work.id}>
-                <Link to={`/posts/${work.id}`} className="group relative">
+                <Link
+                  to={`/posts/${work.id}`}
+                  className="group relative"
+                  onClick={(event) => onClickWorkLink(event, work.id)}
+                >
                   <CroppedWorkSquare
                     isPriority={index < (props.priorityCount ?? 0)}
                     isLowPriority={

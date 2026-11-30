@@ -13,6 +13,7 @@ import { useLayoutVariant } from "~/hooks/use-layout-variant"
 import { useContentText } from "~/hooks/use-content-text"
 import { useViewerHiddenUserIds } from "~/hooks/use-viewer-hidden-user-ids"
 import { Link } from "~/lib/app/locale-router"
+import { isPlainLeftClick } from "~/lib/is-plain-left-click"
 import { isR18Work } from "~/lib/is-r18-work"
 import { cn } from "~/lib/utils"
 import { HomeCroppedWorks } from "~/routes/($lang)._main._index/components/home-cropped-works"
@@ -36,6 +37,11 @@ type Props = {
   autoPlayVideoPreview?: boolean
   /** 作品クリック時に index を返す。未指定なら従来通りリンク遷移 */
   onSelect?: (index: string) => void
+  /**
+   * リンク（作品ページ）は残したまま、修飾キーなしの左クリックだけ受け取る（ダイアログで開くなど）。
+   * onSelect と違い、新しいタブで開く・直リンク・検索エンジンはこれまでどおり作品ページへ行く
+   */
+  onLinkClick?: (workId: string) => void
   /** ユーザリンクのプレフィックス（例: "/users" または "/posts/gallery/users"） */
   userLinkPrefix?: string
   shouldMaskSensitiveWorks?: boolean
@@ -90,6 +96,14 @@ export function ResponsivePhotoWorksAlbum(props: Props): React.ReactNode {
   const t = useContentText()
   const { showDesktop, showMobile } = useLayoutVariant()
   const { gridLayout } = useGridLayout()
+  const onClickWorkLink = (
+    event: React.MouseEvent<HTMLAnchorElement>,
+    workId: string,
+  ) => {
+    if (!props.onLinkClick || !isPlainLeftClick(event)) return
+    event.preventDefault()
+    props.onLinkClick(workId)
+  }
   const chipClassName =
     "gap-x-1 border-border/40 bg-background/70 text-foreground backdrop-blur-sm"
 
@@ -158,6 +172,7 @@ export function ResponsivePhotoWorksAlbum(props: Props): React.ReactNode {
                     size="auto"
                     displayWidth={isFew ? undefined : SQUARE_GRID_SIZES}
                     onSelect={props.onSelect}
+                    onLinkClick={props.onLinkClick}
                     imageWidth={workItem.smallThumbnailImageWidth}
                     imageHeight={workItem.smallThumbnailImageHeight}
                     isPromptPublic={
@@ -207,6 +222,7 @@ export function ResponsivePhotoWorksAlbum(props: Props): React.ReactNode {
                       <Link
                         className="min-w-0 font-bold hover:underline"
                         to={`/posts/${workItem.id}`}
+                        onClick={(event) => onClickWorkLink(event, workItem.id)}
                       >
                         <p className="truncate text-sm">
                           {t.workTitle(
@@ -368,6 +384,7 @@ export function ResponsivePhotoWorksAlbum(props: Props): React.ReactNode {
                         isAutoPlay={props.autoPlayVideoPreview}
                         alt={t.workTitle(work.title, work.enTitle, work)}
                         to={`/posts/${work.id}`}
+                        onLinkClick={props.onLinkClick}
                         width={width}
                         height={height}
                         fetchPriority={
@@ -466,6 +483,7 @@ export function ResponsivePhotoWorksAlbum(props: Props): React.ReactNode {
                         <Link
                           className="min-w-0 font-bold hover:underline"
                           to={`/posts/${work.id}`}
+                          onClick={(event) => onClickWorkLink(event, work.id)}
                         >
                           <p className="truncate text-sm">
                             {t.workTitle(work.title, work.enTitle, work)}
@@ -520,6 +538,7 @@ export function ResponsivePhotoWorksAlbum(props: Props): React.ReactNode {
             isShowProfile={true}
             hasReferenceButton={false}
             onSelect={props.onSelect}
+            onLinkClick={props.onLinkClick}
             shouldMaskSensitiveWorks={props.shouldMaskSensitiveWorks}
             renderItemOverlay={props.renderItemOverlay}
           />

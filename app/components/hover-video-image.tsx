@@ -1,6 +1,7 @@
 import { Link } from "~/lib/app/locale-router"
 import { OptimizedImage } from "~/components/optimized-image"
 import { SensitiveThumbnailOverlay } from "~/components/sensitive/sensitive-thumbnail-overlay"
+import { isPlainLeftClick } from "~/lib/is-plain-left-click"
 import { cn } from "~/lib/utils"
 
 type Props = {
@@ -13,6 +14,8 @@ type Props = {
   fetchPriority?: "high" | "low" | "auto"
   to?: string
   onClick?: () => void
+  /** リンクは残したまま、修飾キーなしの左クリックだけ受け取る（ダイアログで開くなど。新しいタブで開く操作はそのまま） */
+  onLinkClick?: (workId: string) => void
   width?: number
   height?: number
   loading?: "lazy" | "eager"
@@ -81,6 +84,15 @@ export function HoverVideoImage(props: Props): React.ReactNode {
       <Link
         to={props.to}
         className={cn("relative overflow-hidden", props.className)}
+        onClick={
+          props.onLinkClick
+            ? (event) => {
+                if (!isPlainLeftClick(event)) return
+                event.preventDefault()
+                props.onLinkClick?.(props.workId)
+              }
+            : undefined
+        }
       >
         {imageContent}
       </Link>

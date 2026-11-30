@@ -3,7 +3,7 @@ import type {
   LoaderFunctionArgs,
   MetaFunction,
 } from "@remix-run/cloudflare"
-import { useLoaderData } from "@remix-run/react"
+import { type ShouldRevalidateFunction, useLoaderData } from "@remix-run/react"
 import { config, META } from "~/config"
 import { TagPageView } from "~/routes/($lang)._main.tags.$tag._index/components/tag-page-view"
 import {
@@ -79,6 +79,24 @@ export async function loader(props: LoaderFunctionArgs) {
       ? toHubTagPath(decodedTag, true)
       : null,
   }
+}
+
+/** 作品のダイアログ（?work=）の開け閉めでは一覧を読み直さない（「もっと見る」で足した作品も残す） */
+export const shouldRevalidate: ShouldRevalidateFunction = (props) => {
+  if (props.formMethod && props.formMethod !== "GET") {
+    return props.defaultShouldRevalidate
+  }
+  const current = new URLSearchParams(props.currentUrl.search)
+  const next = new URLSearchParams(props.nextUrl.search)
+  current.delete("work")
+  next.delete("work")
+  if (
+    props.currentUrl.pathname === props.nextUrl.pathname &&
+    current.toString() === next.toString()
+  ) {
+    return false
+  }
+  return props.defaultShouldRevalidate
 }
 
 export const headers: HeadersFunction = () => ({

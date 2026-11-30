@@ -22,10 +22,13 @@ import { GridLayoutToggle } from "~/components/grid-layout-toggle"
 import { LinkPagination } from "~/components/link-pagination"
 import { ResponsivePhotoWorksAlbum } from "~/components/responsive-photo-works-album"
 import { Button } from "~/components/ui/button"
+import { WorkViewerDialog } from "~/components/work/lazy-work-viewer-dialog"
 import { config } from "~/config"
 import { AuthContext } from "~/contexts/auth-context"
 import { useContentText } from "~/hooks/use-content-text"
+import { useWorkDialogUrl } from "~/hooks/use-work-dialog-url"
 import { Link, useNavigate } from "~/lib/app/locale-router"
+import { isPlainLeftClick } from "~/lib/is-plain-left-click"
 import { cn } from "~/lib/utils"
 import { TagActionOther } from "~/routes/($lang)._main.tags._index/components/tag-action-other"
 import type { loader } from "~/routes/($lang)._main.tags.$tag._index/route"
@@ -166,6 +169,23 @@ export function TagPageView(props: Props) {
     () => [...props.works, ...extraWorks],
     [props.works, extraWorks],
   )
+
+  // R18 のタグページ（/r/tags/:tag）だけ、作品を R18 検索と同じダイアログで開く（URL に ?work= が付き、戻るで閉じる）。
+  // 一覧→作品ページ→一覧の行き来が多く、戻るたびに一覧を読み直していた（/r/tags の quick back 約 50%）。
+  // 全年齢のタグページは R18 の結果を見てから広げる。リンクは残すので、新しいタブ・直リンク・検索エンジンは作品ページへ行く
+  const isWorkDialogEnabled = props.isSensitive === true
+  const workDialog = useWorkDialogUrl()
+  const onLinkClickWork = isWorkDialogEnabled
+    ? workDialog.openDialog
+    : undefined
+  const onClickCoverLink = (
+    event: React.MouseEvent<HTMLAnchorElement>,
+    workId: string,
+  ) => {
+    if (!isWorkDialogEnabled || !isPlainLeftClick(event)) return
+    event.preventDefault()
+    workDialog.openDialog(workId)
+  }
 
   const lastPage = Math.min(
     Math.max(Math.ceil(props.worksCount / TAG_PAGE_SIZE) - 1, 0),
@@ -337,6 +357,7 @@ export function TagPageView(props: Props) {
                 <Link
                   key={work.id}
                   to={`${pagePrefix}/posts/${work.id}`}
+                  onClick={(event) => onClickCoverLink(event, work.id)}
                   className={cn(
                     "block overflow-hidden rounded-xl border-2 border-background shadow-md",
                     index === 0 ? "size-28" : "mt-6 size-20",
@@ -483,6 +504,7 @@ export function TagPageView(props: Props) {
           works={works}
           isShowProfile={true}
           priorityCount={4}
+          onLinkClick={onLinkClickWork}
         />
       ) : (
         <div className="flex flex-col items-center gap-3 rounded-2xl border border-dashed px-6 py-16 text-center">
@@ -636,6 +658,15 @@ export function TagPageView(props: Props) {
             </div>
           )}
         </section>
+      )}
+      {isWorkDialogEnabled && workDialog.isOpen && workDialog.workId && (
+        <WorkViewerDialog
+          works={works}
+          startWorkId={workDialog.workId}
+          onClose={workDialog.closeDialog}
+          hasNextPage={false}
+          isLoadingMore={false}
+        />
       )}
     </div>
   )
