@@ -34,3 +34,76 @@ describe("日本語の画面", () => {
     expect(t.tag("オリジナル", "Original")).toBe("オリジナル")
   })
 })
+
+describe("投稿者の文の訳（API の titleTranslations など）", () => {
+  const work = {
+    titleTranslations: [
+      { locale: "en", text: "Sunset city" },
+      { locale: "ko", text: "노을 지는 거리" },
+    ],
+    sourceLocale: "ja",
+  }
+
+  test("その言語の訳 → 英語の訳 → 今までの英語の欄", () => {
+    expect(createContentText("ko").workTitle("夕焼けの街", "", work)).toBe(
+      "노을 지는 거리",
+    )
+    expect(createContentText("zh-Hant").workTitle("夕焼けの街", "", work)).toBe(
+      "Sunset city",
+    )
+    expect(
+      createContentText("zh-Hant").workTitle("夕焼けの街", "Sunset", {}),
+    ).toBe("Sunset")
+    expect(createContentText("ko").workTitle("夕焼けの街", "", {})).toBe(
+      "Untitled",
+    )
+    expect(createContentText("ja").workTitle("夕焼けの街", "", work)).toBe(
+      "夕焼けの街",
+    )
+  })
+
+  test("英語で書いた作品は、日本語の画面で訳があれば訳、なければ原文", () => {
+    const en = {
+      titleTranslations: [{ locale: "ja", text: "夕焼けの街" }],
+      sourceLocale: "en",
+    }
+    expect(createContentText("ja").workTitle("Sunset city", "", en)).toBe(
+      "夕焼けの街",
+    )
+    expect(
+      createContentText("ja").workTitle("Sunset city", "", {
+        sourceLocale: "en",
+      }),
+    ).toBe("Sunset city")
+    expect(
+      createContentText("ko").workTitle("Sunset city", "", {
+        sourceLocale: "en",
+      }),
+    ).toBe("Sunset city")
+  })
+
+  test("原文が画面の言語ならそのまま（漢字だけの繁体字でも出す）", () => {
+    expect(
+      createContentText("zh-Hant").workTitle("夕陽城市", "", {
+        sourceLocale: "zh-Hant",
+      }),
+    ).toBe("夕陽城市")
+  })
+
+  test("説明とタグ", () => {
+    const t = createContentText("ko")
+    expect(
+      t.text("きれいな空", null, {
+        translations: [{ locale: "ko", text: "아름다운 하늘" }],
+        sourceLocale: "ja",
+      }),
+    ).toBe("아름다운 하늘")
+    expect(
+      t.text("きれいな空", null, { translations: [], sourceLocale: "ja" }),
+    ).toBe("")
+    expect(t.tag("猫", "Cat", [{ locale: "ko", text: "고양이" }])).toBe(
+      "고양이",
+    )
+    expect(t.tag("猫", "Cat")).toBe("Cat")
+  })
+})

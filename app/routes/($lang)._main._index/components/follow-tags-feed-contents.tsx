@@ -83,9 +83,12 @@ const workFieldsFragment = graphql(`
     id
     title
     enTitle
+    titleTranslations { locale text }
+    sourceLocale
     largeThumbnailImageURL
     description
     enDescription
+    descriptionTranslations { locale text }
     tagNames
     enTagNames
     isLiked
@@ -738,7 +741,7 @@ function TimelineView({
                           work.largeThumbnailImageURL,
                           640,
                         )}
-                        alt={t.workTitle(work.title, work.enTitle)}
+                        alt={t.workTitle(work.title, work.enTitle, work)}
                         className="w-full rounded-md"
                       />
                     </Link>
@@ -754,7 +757,7 @@ function TimelineView({
                               work.largeThumbnailImageURL,
                               640,
                             )}
-                            alt={t.workTitle(work.title, work.enTitle)}
+                            alt={t.workTitle(work.title, work.enTitle, work)}
                             className="w-full rounded-md"
                           />
                         </Link>
@@ -766,7 +769,7 @@ function TimelineView({
                             work.largeThumbnailImageURL,
                             640,
                           )}
-                          alt={t.workTitle(work.title, work.enTitle)}
+                          alt={t.workTitle(work.title, work.enTitle, work)}
                           className="w-full rounded-md"
                         />
                       </Link>
@@ -796,7 +799,11 @@ function TimelineView({
                                 >
                                   <img
                                     src={sw.imageUrl}
-                                    alt={t.workTitle(work.title, work.enTitle)}
+                                    alt={t.workTitle(
+                                      work.title,
+                                      work.enTitle,
+                                      work,
+                                    )}
                                     className="w-full rounded-md"
                                   />
                                 </Link>
@@ -806,9 +813,14 @@ function TimelineView({
                     ) : null}
                   </div>
                   <div className="font-semibold text-md">
-                    {t.workTitle(work.title, work.enTitle)}
+                    {t.workTitle(work.title, work.enTitle, work)}
                   </div>
-                  <div>{t.text(work.description, work.enDescription)}</div>
+                  <div>
+                    {t.text(work.description, work.enDescription, {
+                      translations: work.descriptionTranslations,
+                      sourceLocale: work.sourceLocale,
+                    })}
+                  </div>
                   <div className="flex items-center space-x-4">
                     <LikeButton
                       size={40}
@@ -885,7 +897,7 @@ function GridView({
   if (isMobile) {
     const optimizedWorks = works.map((work) => ({
       id: work.id,
-      title: t.workTitle(work.title, work.enTitle),
+      title: t.workTitle(work.title, work.enTitle, work),
       imageUrl: work.largeThumbnailImageURL,
       width: 300, // fallback width for mobile
       height: 200, // fallback height for mobile

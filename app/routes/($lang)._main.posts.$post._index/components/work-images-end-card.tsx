@@ -82,7 +82,7 @@ export function WorkImagesEndCard(props: {
                 className="block overflow-hidden rounded-lg bg-muted"
                 aria-label={
                   work.title
-                    ? t.workTitle(work.title, work.enTitle)
+                    ? t.workTitle(work.title, work.enTitle, work)
                     : tl`作品を見る`
                 }
               >
@@ -157,7 +157,7 @@ function NeighborCard(props: {
           {props.label}
         </span>
         <span className="truncate font-bold text-sm">
-          {t.workTitle(props.work.title, props.work.enTitle)}
+          {t.workTitle(props.work.title, props.work.enTitle, props.work)}
         </span>
       </span>
     </Link>

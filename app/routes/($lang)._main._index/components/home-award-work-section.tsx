@@ -86,7 +86,11 @@ export function HomeAwardWorkSection(props: Props) {
                     work.work.smallThumbnailImageWidth &&
                     work.work.smallThumbnailImageHeight && (
                       <CroppedWorkSquare
-                        title={t.workTitle(work.work.title, work.work.enTitle)}
+                        title={t.workTitle(
+                          work.work.title,
+                          work.work.enTitle,
+                          work.work,
+                        )}
                         workId={work.work.id}
                         imageUrl={work.work?.smallThumbnailImageURL}
                         subWorksCount={work.work.subWorksCount}
@@ -116,7 +120,7 @@ export function HomeAwardWorkSection(props: Props) {
                 </div>
                 <p className="max-w-40 overflow-hidden text-ellipsis text-nowrap font-bold text-md">
                   {work.work
-                    ? t.workTitle(work.work.title, work.work.enTitle)
+                    ? t.workTitle(work.work.title, work.work.enTitle, work.work)
                     : ""}
                 </p>
                 <div className="flex max-w-40 items-center justify-between">
@@ -162,6 +166,8 @@ export const HomeWorkAwardFragment = graphql(
         id
         title
         enTitle
+        titleTranslations { locale text }
+        sourceLocale
         likesCount
         isLiked
         smallThumbnailImageURL

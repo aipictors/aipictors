@@ -324,7 +324,7 @@ export function SearchUsersPanel(props: {
                   >
                     <img
                       src={toResizedImageUrl(work.smallThumbnailImageURL, 240)}
-                      alt={t.workTitle(work.title, work.enTitle)}
+                      alt={t.workTitle(work.title, work.enTitle, work)}
                       loading="lazy"
                       decoding="async"
                       className="size-full object-cover"
@@ -382,6 +382,8 @@ const searchUsersQuery = graphql(
         id
         title
         enTitle
+        titleTranslations { locale text }
+        sourceLocale
         smallThumbnailImageURL
       }
     }

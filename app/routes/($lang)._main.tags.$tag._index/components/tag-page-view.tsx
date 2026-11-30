@@ -274,7 +274,7 @@ export function TagPageView(props: Props) {
   const isDefaultLocale = locale === DEFAULT_LOCALE
   const worksCount = props.worksCount.toLocaleString()
   const topWorkTitle = topWork
-    ? t.workTitle(topWork.title, topWork.enTitle)
+    ? t.workTitle(topWork.title, topWork.enTitle, topWork)
     : ""
   const topWorkUserName = topWork?.user?.name
   const relatedList = isDefaultLocale
@@ -345,7 +345,7 @@ export function TagPageView(props: Props) {
                   <img
                     // PC だけで見える小さな表紙（112px 以下）。スマホで優先して読むと一覧の画像（LCP）が遅れるので優先しない
                     src={toResizedImageUrl(work.smallThumbnailImageURL, 240)}
-                    alt={t.workTitle(work.title, work.enTitle)}
+                    alt={t.workTitle(work.title, work.enTitle, work)}
                     width={work.smallThumbnailImageWidth}
                     height={work.smallThumbnailImageHeight}
                     className="size-full object-cover"

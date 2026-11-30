@@ -222,6 +222,7 @@ export default function Rankings() {
                           name: t.workTitle(
                             award.work.title,
                             award.work.enTitle,
+                            award.work,
                           ),
                           path: `/posts/${award.work.id}`,
                         },

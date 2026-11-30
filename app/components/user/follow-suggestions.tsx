@@ -105,7 +105,7 @@ export function FollowSuggestions(props: Props) {
                 <img
                   key={work.id}
                   src={toResizedImageUrl(work.smallThumbnailImageURL, 240)}
-                  alt={t.workTitle(work.title, work.enTitle)}
+                  alt={t.workTitle(work.title, work.enTitle, work)}
                   loading="lazy"
                   className="aspect-square w-full bg-muted object-cover"
                 />
@@ -138,6 +138,8 @@ const suggestedFollowUsersQuery = graphql(
         id
         title
         enTitle
+        titleTranslations { locale text }
+        sourceLocale
         smallThumbnailImageURL
       }
     }

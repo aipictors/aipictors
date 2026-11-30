@@ -16,7 +16,7 @@ export function WorkList(props: Props) {
       {props.works.map((work) => (
         <div key={work.id}>
           <CroppedWorkSquare
-            title={t.workTitle(work.title, work.enTitle)}
+            title={t.workTitle(work.title, work.enTitle, work)}
             workId={work.id}
             imageUrl={work.smallThumbnailImageURL}
             thumbnailImagePosition={work.thumbnailImagePosition ?? 0}
@@ -35,7 +35,10 @@ export const WorkListItemFragment = graphql(
     id
     title
     enTitle
+    titleTranslations { locale text }
+    sourceLocale
     enDescription
+    descriptionTranslations { locale text }
     accessType
     adminAccessType
     type

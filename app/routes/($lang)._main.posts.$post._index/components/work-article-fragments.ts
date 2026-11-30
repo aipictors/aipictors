@@ -16,7 +16,10 @@ export const workArticleFragment = graphql(
     isCaptionBeforeBody
     isSensitive
     enTitle
+    titleTranslations { locale text }
+    sourceLocale
     enDescription
+    descriptionTranslations { locale text }
     imageURL
     imageWidth
     largeThumbnailImageURL
@@ -66,6 +69,8 @@ export const workArticleFragment = graphql(
         userId
         title
         enTitle
+        titleTranslations { locale text }
+        sourceLocale
         largeThumbnailImageURL
         largeThumbnailImageWidth
         largeThumbnailImageHeight
@@ -107,6 +112,7 @@ export const workArticleFragment = graphql(
       id
       title
       enTitle
+      titleTranslations { locale text }
       dateText
     }
     tagNames
@@ -123,6 +129,8 @@ export const workArticleFragment = graphql(
       id
       title
       enTitle
+      titleTranslations { locale text }
+      sourceLocale
       smallThumbnailImageURL
       smallThumbnailImageWidth
       smallThumbnailImageHeight
@@ -132,6 +140,8 @@ export const workArticleFragment = graphql(
       id
       title
       enTitle
+      titleTranslations { locale text }
+      sourceLocale
       smallThumbnailImageURL
       smallThumbnailImageWidth
       smallThumbnailImageHeight
@@ -224,7 +234,10 @@ export const sensitiveWorkArticleFragment = graphql(
     isCaptionBeforeBody
     isSensitive
     enTitle
+    titleTranslations { locale text }
+    sourceLocale
     enDescription
+    descriptionTranslations { locale text }
     imageURL
     imageWidth
     largeThumbnailImageURL
@@ -273,6 +286,8 @@ export const sensitiveWorkArticleFragment = graphql(
         userId
         title
         enTitle
+        titleTranslations { locale text }
+        sourceLocale
         largeThumbnailImageURL
         largeThumbnailImageWidth
         largeThumbnailImageHeight
@@ -314,6 +329,7 @@ export const sensitiveWorkArticleFragment = graphql(
       id
       title
       enTitle
+      titleTranslations { locale text }
       dateText
     }
     tagNames
@@ -330,6 +346,8 @@ export const sensitiveWorkArticleFragment = graphql(
       id
       title
       enTitle
+      titleTranslations { locale text }
+      sourceLocale
       smallThumbnailImageURL
       smallThumbnailImageWidth
       smallThumbnailImageHeight
@@ -339,6 +357,8 @@ export const sensitiveWorkArticleFragment = graphql(
       id
       title
       enTitle
+      titleTranslations { locale text }
+      sourceLocale
       smallThumbnailImageURL
       smallThumbnailImageWidth
       smallThumbnailImageHeight

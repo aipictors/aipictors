@@ -66,7 +66,11 @@ export function ResponsivePhotoWorksAlbumWithGenerationButton(props: Props) {
             >
               <div className="relative">
                 <CroppedWorkSquare
-                  title={t.workTitle(workItem.title, workItem.enTitle)}
+                  title={t.workTitle(
+                    workItem.title,
+                    workItem.enTitle,
+                    workItem,
+                  )}
                   workId={workItem.id}
                   subWorksCount={workItem.subWorksCount}
                   commentsCount={workItem.commentsCount}
@@ -133,7 +137,7 @@ export function ResponsivePhotoWorksAlbumWithGenerationButton(props: Props) {
             >
               <div className="relative">
                 <CroppedWorkSquare
-                  title={t.workTitle(work.title, work.enTitle)}
+                  title={t.workTitle(work.title, work.enTitle, work)}
                   workId={work.id}
                   subWorksCount={work.subWorksCount}
                   commentsCount={work.commentsCount}
@@ -170,10 +174,10 @@ export function ResponsivePhotoWorksAlbumWithGenerationButton(props: Props) {
                       type="button"
                       className="min-w-0 cursor-pointer text-left font-bold"
                       onClick={() => props.onSelect?.(work.id.toString())}
-                      aria-label={`Open ${t.workTitle(work.title, work.enTitle)}`}
+                      aria-label={`Open ${t.workTitle(work.title, work.enTitle, work)}`}
                     >
                       <p className="truncate text-sm">
-                        {t.workTitle(work.title, work.enTitle)}
+                        {t.workTitle(work.title, work.enTitle, work)}
                       </p>
                     </button>
                   ) : (
@@ -182,7 +186,7 @@ export function ResponsivePhotoWorksAlbumWithGenerationButton(props: Props) {
                       to={`/posts/${work.id}`}
                     >
                       <p className="truncate text-sm">
-                        {t.workTitle(work.title, work.enTitle)}
+                        {t.workTitle(work.title, work.enTitle, work)}
                       </p>
                     </Link>
                   )}
@@ -251,7 +255,7 @@ export function ResponsivePhotoWorksAlbumWithGenerationButton(props: Props) {
             const image = (
               <OptimizedImage
                 src={imageUrl}
-                alt={t.workTitle(work.title, work.enTitle)}
+                alt={t.workTitle(work.title, work.enTitle, work)}
                 className="h-full w-full object-cover transition-transform duration-300 ease-in-out hover:scale-105"
                 width={width}
                 height={height}
@@ -276,7 +280,7 @@ export function ResponsivePhotoWorksAlbumWithGenerationButton(props: Props) {
                       type="button"
                       className="absolute inset-0 block h-full w-full cursor-pointer overflow-hidden"
                       onClick={() => props.onSelect?.(work.id.toString())}
-                      aria-label={`Open ${t.workTitle(work.title, work.enTitle)}`}
+                      aria-label={`Open ${t.workTitle(work.title, work.enTitle, work)}`}
                     >
                       {image}
                     </button>
@@ -358,10 +362,10 @@ export function ResponsivePhotoWorksAlbumWithGenerationButton(props: Props) {
                           e.stopPropagation()
                           props.onSelect?.(work.id.toString())
                         }}
-                        aria-label={`Open ${t.workTitle(work.title, work.enTitle)}`}
+                        aria-label={`Open ${t.workTitle(work.title, work.enTitle, work)}`}
                       >
                         <p className="truncate text-sm">
-                          {t.workTitle(work.title, work.enTitle)}
+                          {t.workTitle(work.title, work.enTitle, work)}
                         </p>
                       </button>
                     ) : (
@@ -370,7 +374,7 @@ export function ResponsivePhotoWorksAlbumWithGenerationButton(props: Props) {
                         to={`/posts/${work.id}`}
                       >
                         <p className="truncate text-sm">
-                          {t.workTitle(work.title, work.enTitle)}
+                          {t.workTitle(work.title, work.enTitle, work)}
                         </p>
                       </Link>
                     )}
@@ -446,7 +450,7 @@ function HomeCroppedWorksWithGenerationButton(props: {
         >
           <div className="relative">
             <CroppedWorkSquare
-              title={t.workTitle(work.title, work.enTitle)}
+              title={t.workTitle(work.title, work.enTitle, work)}
               workId={work.id}
               imageUrl={work.smallThumbnailImageURL}
               thumbnailImagePosition={work.thumbnailImagePosition ?? 0}
@@ -487,13 +491,13 @@ function HomeCroppedWorksWithGenerationButton(props: {
                   className="mt-1.5 min-w-0 cursor-pointer text-left"
                 >
                   <p className="overflow-hidden text-ellipsis text-nowrap font-bold text-sm">
-                    {t.workTitle(work.title, work.enTitle)}
+                    {t.workTitle(work.title, work.enTitle, work)}
                   </p>
                 </button>
               ) : (
                 <Link className="mt-1.5 min-w-0" to={`/posts/${work.id}`}>
                   <p className="overflow-hidden text-ellipsis text-nowrap font-bold text-sm">
-                    {t.workTitle(work.title, work.enTitle)}
+                    {t.workTitle(work.title, work.enTitle, work)}
                   </p>
                 </Link>
               )}

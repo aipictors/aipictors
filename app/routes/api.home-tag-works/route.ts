@@ -244,6 +244,7 @@ const homeTagWorksTagsQuery = graphql(
       id
       title
       enTitle
+      titleTranslations { locale text }
     }
     recommendedTags(limit: 10, where: { isSensitive: false }) {
       tagName
@@ -257,6 +258,8 @@ export const HomeTagRowWorkFragment = graphql(
     id
     title
     enTitle
+    titleTranslations { locale text }
+    sourceLocale
     likesCount
     smallThumbnailImageURL
     smallThumbnailImageWidth
@@ -306,6 +309,7 @@ const homeTagWorksSensitiveTagsQuery = graphql(
       id
       title
       enTitle
+      titleTranslations { locale text }
     }
     recommendedTags(limit: 20, where: { isSensitive: true }) {
       tagName

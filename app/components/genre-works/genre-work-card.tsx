@@ -55,7 +55,7 @@ export function GenreWorkCard(props: Props) {
             maxWidth: work.smallThumbnailImageWidth || undefined,
           })}
           sizes={props.sizes}
-          alt={t.workTitle(work.title, work.enTitle)}
+          alt={t.workTitle(work.title, work.enTitle, work)}
           width={work.smallThumbnailImageWidth}
           height={work.smallThumbnailImageHeight}
           className="absolute inset-0 size-full object-cover transition-transform duration-300 group-hover:scale-105"
@@ -81,7 +81,7 @@ export function GenreWorkCard(props: Props) {
         </span>
       </Link>
       <Link to={props.to} className="block truncate font-bold text-sm">
-        {t.workTitle(work.title, work.enTitle)}
+        {t.workTitle(work.title, work.enTitle, work)}
       </Link>
       <div className="flex items-center justify-between gap-2">
         {work.user ? (
@@ -123,6 +123,8 @@ export const GenreWorkCardFragment = graphql(
     id
     title
     enTitle
+    titleTranslations { locale text }
+    sourceLocale
     likesCount
     url
     isGeneration
@@ -151,6 +153,8 @@ export const GenreNewWorkFragment = graphql(
     id
     title
     enTitle
+    titleTranslations { locale text }
+    sourceLocale
     likesCount
     commentsCount
     isLiked

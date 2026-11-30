@@ -100,7 +100,11 @@ export default function AiEvaluationRankingsIndex() {
                 item.work
                   ? [
                       {
-                        name: t.workTitle(item.work.title, item.work.enTitle),
+                        name: t.workTitle(
+                          item.work.title,
+                          item.work.enTitle,
+                          item.work,
+                        ),
                         path: `/posts/${item.work.id}`,
                       },
                     ]

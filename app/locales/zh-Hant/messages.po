@@ -3037,8 +3037,8 @@ msgid "AipictorsのContributors一覧ページです！"
 msgstr "這是 Aipictors 的貢獻者列表頁面！"
 
 #: app/routes/($lang)._main.new.image/components/post-image-form-input.tsx
-msgid "英語版・許可の設定・AI評価・関連リンク・宣伝作品など"
-msgstr "英文版、權限設定、AI 評分、相關連結、宣傳作品等"
+#~ msgid "英語版・許可の設定・AI評価・関連リンク・宣伝作品など"
+#~ msgstr "英文版、權限設定、AI 評分、相關連結、宣傳作品等"
 
 #: app/components/support-button.tsx
 msgid "1枚 = 10pt"
@@ -4538,8 +4538,8 @@ msgid "投稿に失敗しました。{0}秒後にリトライします..."
 msgstr "發布失敗，將在 {0} 秒後重試…"
 
 #: app/routes/($lang)._main.new.image/components/post-text-form-input.tsx
-msgid "英語版・許可の設定・関連リンク・宣伝作品など"
-msgstr "英文版、權限設定、相關連結、宣傳作品等"
+#~ msgid "英語版・許可の設定・関連リンク・宣伝作品など"
+#~ msgstr "英文版、權限設定、相關連結、宣傳作品等"
 
 #: app/routes/($lang)._main._index/components/home-sensitive-works-users-recommended-section.tsx
 msgid "直近の作品から、反応の多い作品やあなたの好みに近い作品"
@@ -6113,6 +6113,10 @@ msgstr "{tag}的 AI 插畫／圖片 {count}件"
 msgid "次回の更新日"
 msgstr "下次續約日"
 
+#: app/routes/($lang)._main.new.image/components/post-form-auto-translate-note.tsx
+msgid "日本語・英語など、どの言語で書いても大丈夫です。タイトル・説明は自動で各言語に翻訳されます"
+msgstr "無論用日文、英文或其他語言撰寫都沒問題。標題與說明會自動翻譯成各種語言。"
+
 #: app/components/achievements/comment-achievement-chip.tsx
 msgid "Lv.{level} {tierName}"
 msgstr "Lv.{level} {tierName}"
@@ -7105,8 +7109,8 @@ msgid "生成履歴から選ぶ"
 msgstr "從生成紀錄中選擇"
 
 #: app/routes/($lang)._main.new.image/components/post-form-item-english.tsx
-msgid "英語バージョンを編集する"
-msgstr "編輯英文版"
+#~ msgid "英語バージョンを編集する"
+#~ msgstr "編輯英文版"
 
 #: app/routes/($lang)._main.specified-commercial-transaction-act/route.tsx
 msgid "「Aipictors」 AIコンテンツに出会えるプラットフォームを提供しています。新しいクリエイター、ユーザとのコミュニケーションを支えます。"
@@ -7674,7 +7678,6 @@ msgid "再開"
 msgstr "繼續"
 
 #: app/components/images-preview.tsx
-#: app/routes/($lang)._main.new.image/components/post-form-item-english.tsx
 #: app/routes/($lang)._main.posts.$post._index/components/work-video-view.tsx
 msgid "キャプション"
 msgstr "說明文字"
@@ -11627,6 +11630,10 @@ msgstr "請指定 {customGenerationSizeMin}～{customGenerationSizeMax} 範圍�
 msgid "選択中・並び順"
 msgstr "已選取／排列順序"
 
+#: app/routes/($lang)._main.new.image/components/post-text-form-input.tsx
+msgid "許可の設定・関連リンク・宣伝作品など"
+msgstr "權限設定、相關連結、宣傳作品等"
+
 #: app/routes/($lang).generation._index/utils/scene-3d.ts
 msgid "腰に手"
 msgstr "雙手叉腰"
@@ -15089,8 +15096,8 @@ msgid "保存"
 msgstr "儲存"
 
 #: app/routes/($lang)._main.new.image/components/post-form-item-english.tsx
-msgid "翻訳する日本語のタイトルかキャプションを入力してください"
-msgstr "請輸入要翻譯的日文標題或說明"
+#~ msgid "翻訳する日本語のタイトルかキャプションを入力してください"
+#~ msgstr "請輸入要翻譯的日文標題或說明"
 
 #: app/routes/($lang)._main.themes.new/route.tsx
 msgid "参加タグ"
@@ -17436,6 +17443,10 @@ msgstr "你的方案將於 {nextBilling} 自動恢復，屆時才會收費。若
 msgid "プランに加入したときの特典は、友だちのはじめての支払い（自動更新のプラン、または自動更新なしのパス）が完了したときに届きます。無料お試しの開始では届かず、有料に切り替わったときに届きます。"
 msgstr "朋友加入方案的獎勵，會在朋友首次付款（自動續訂方案或不自動續訂的通行證）完成時送達。開始免費試用時不會送達，轉為付費後才會送達。"
 
+#: app/routes/($lang)._main.new.image/components/post-image-form-input.tsx
+msgid "許可の設定・AI評価・関連リンク・宣伝作品など"
+msgstr "權限設定、AI 評分、相關連結、宣傳作品等"
+
 #: app/routes/($lang)._main.search/components/search-filter-bar.tsx
 msgid "自分の作品だけ"
 msgstr "僅限自己的作品"
@@ -17698,7 +17709,6 @@ msgid "アンコモン"
 msgstr "少見"
 
 #: app/routes/($lang)._main.$user.albums.$album._index/components/album-article-editor-dialog.tsx
-#: app/routes/($lang)._main.new.image/components/post-form-item-english.tsx
 #: app/routes/($lang)._main.new.image/components/post-form-item-title-caption.tsx
 #: app/routes/($lang)._main.new.image/components/post-form-item-title.tsx
 #: app/routes/($lang)._main.new.image/route.tsx
@@ -19281,7 +19291,6 @@ msgstr "顯示在名稱旁的徽章"
 msgid "詳細を入力してください"
 msgstr "請輸入詳細內容"
 
-#: app/routes/($lang)._main.new.image/components/post-form-item-english.tsx
 #: app/routes/($lang)._main.posts.$post._index/components/work-article-description.tsx
 #: app/routes/($lang)._main.posts.$post._index/components/work-comment-response.tsx
 #: app/routes/($lang)._main.posts.$post._index/components/work-comment.tsx
@@ -19888,8 +19897,8 @@ msgid "紅葉の里"
 msgstr "楓紅之鄉"
 
 #: app/routes/($lang)._main.new.image/components/post-form-item-english.tsx
-msgid "英語バージョンを閉じる"
-msgstr "關閉英文版"
+#~ msgid "英語バージョンを閉じる"
+#~ msgstr "關閉英文版"
 
 #: app/routes/($lang)._main.pictor-chan.run._index/components/pictor-run-landing.tsx
 msgid "ランキングにのるには？"
@@ -20258,8 +20267,8 @@ msgid "一時停止"
 msgstr "暫停"
 
 #: app/routes/($lang)._main.new.image/components/post-form-item-english.tsx
-msgid "翻訳に失敗しました"
-msgstr "翻譯失敗"
+#~ msgid "翻訳に失敗しました"
+#~ msgstr "翻譯失敗"
 
 #. placeholder {0}: Math.max(1, page)
 #: app/components/book-reader/book-reader.tsx
@@ -32167,8 +32176,8 @@ msgid "空いている日を探しています"
 msgstr "正在尋找空檔日期"
 
 #: app/routes/($lang)._main.new.image/components/post-form-item-english.tsx
-msgid "日本語翻訳"
-msgstr "翻譯成英文"
+#~ msgid "日本語翻訳"
+#~ msgstr "翻譯成英文"
 
 #: app/routes/($lang)._main.users.$user._index/components/user-tabs.tsx
 msgid "ユーザーページの項目"

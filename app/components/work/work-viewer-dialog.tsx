@@ -509,7 +509,7 @@ export function WorkViewerDialog({
             </span>
           </button>
           <DialogTitle className="min-w-0 flex-1 truncate font-bold text-base">
-            {t.workTitle(currentWork.title, currentWork.enTitle)}
+            {t.workTitle(currentWork.title, currentWork.enTitle, currentWork)}
           </DialogTitle>
           <span className="shrink-0 text-muted-foreground text-xs tabular-nums">
             {index + 1} / {works.length}
@@ -541,7 +541,7 @@ export function WorkViewerDialog({
                 <div className="relative">
                   <img
                     src={toResizedImageUrl(work.smallThumbnailImageURL, 240)}
-                    alt={t.workTitle(work.title, work.enTitle)}
+                    alt={t.workTitle(work.title, work.enTitle, work)}
                     className="max-h-[60vh] max-w-full rounded-lg object-contain opacity-60 blur-[2px]"
                   />
                   <div className="absolute inset-0 flex items-center justify-center">
@@ -717,7 +717,11 @@ export function WorkViewerDialog({
             <WorkActionContainer
               accessType={currentWork.accessType}
               workLikesCount={currentWork.likesCount}
-              title={t.workTitle(currentWork.title, currentWork.enTitle)}
+              title={t.workTitle(
+                currentWork.title,
+                currentWork.enTitle,
+                currentWork,
+              )}
               description=""
               currentImageUrl={currentWork.imageURL}
               imageUrls={[currentWork.imageURL]}
@@ -765,7 +769,10 @@ const workArticleFragment = graphql(`fragment WorkArticle on WorkNode @_unmask {
   description
   isSensitive
   enTitle
+  titleTranslations { locale text }
+  sourceLocale
   enDescription
+  descriptionTranslations { locale text }
   imageURL
   largeThumbnailImageURL
   largeThumbnailImageWidth

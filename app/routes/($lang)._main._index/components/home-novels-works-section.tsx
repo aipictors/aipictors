@@ -45,8 +45,11 @@ export function HomeNovelsWorksSection(props: Props) {
               <NovelWorkPreviewItem
                 workId={work.id}
                 imageUrl={work.smallThumbnailImageURL}
-                title={t.workTitle(work.title, work.enTitle)}
-                text={t.text(work.description, work.enDescription)}
+                title={t.workTitle(work.title, work.enTitle, work)}
+                text={t.text(work.description, work.enDescription, {
+                  translations: work.descriptionTranslations,
+                  sourceLocale: work.sourceLocale,
+                })}
                 tags={[]}
               />
             </div>
@@ -84,8 +87,11 @@ export const HomeNovelsWorkListItemFragment = graphql(
     id
     title
     enTitle
+    titleTranslations { locale text }
+    sourceLocale
     description
     enDescription
+    descriptionTranslations { locale text }
     smallThumbnailImageURL
     isLiked
     user {

@@ -64,7 +64,7 @@ export function ResponsivePhotoVideoWorksAlbum(props: Props): React.ReactNode {
         photos={works.map((work, _index) => ({
           key: work.id,
           src: work.smallThumbnailImageURL,
-          alt: t.workTitle(work.title, work.enTitle),
+          alt: t.workTitle(work.title, work.enTitle, work),
           url: work.url,
           streamUid: work.streamUid,
           width: work.smallThumbnailImageWidth,
@@ -183,6 +183,8 @@ export const PhotoAlbumVideoWorkFragment = graphql(
     id
     title
     enTitle
+    titleTranslations { locale text }
+    sourceLocale
     url
     streamUid
     smallThumbnailImageHeight

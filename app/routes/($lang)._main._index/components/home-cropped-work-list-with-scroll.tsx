@@ -10,6 +10,8 @@ export const HomeCoppedWorkFragment = graphql(
     id
     title
     enTitle
+    titleTranslations { locale text }
+    sourceLocale
     likesCount
     isLiked
     smallThumbnailImageURL

@@ -34,7 +34,11 @@ export function HomeAwardWorksSection(props: Props) {
                 <CroppedWorkSquare
                   title={
                     work.work
-                      ? t.workTitle(work.work.title, work.work.enTitle)
+                      ? t.workTitle(
+                          work.work.title,
+                          work.work.enTitle,
+                          work.work,
+                        )
                       : undefined
                   }
                   workId={work.work?.id ?? ""}
@@ -50,7 +54,11 @@ export function HomeAwardWorksSection(props: Props) {
                   <Link to={`/posts/${work.work?.id}`}>
                     <p className="font-semibold">
                       {work.work
-                        ? t.workTitle(work.work.title, work.work.enTitle)
+                        ? t.workTitle(
+                            work.work.title,
+                            work.work.enTitle,
+                            work.work,
+                          )
                         : ""}
                     </p>
                   </Link>
@@ -91,6 +99,8 @@ export const HomeAwardWorksFragment = graphql(
       thumbnailImagePosition
       title
       enTitle
+      titleTranslations { locale text }
+      sourceLocale
       user {
         id
         iconUrl

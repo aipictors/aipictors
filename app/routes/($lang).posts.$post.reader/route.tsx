@@ -150,8 +150,11 @@ export default function PostReader() {
     }
   }, [data.md, work.mdUrl])
 
-  const title = t.workTitle(work.title, work.enTitle)
-  const description = t.text(work.description, work.enDescription)
+  const title = t.workTitle(work.title, work.enTitle, work)
+  const description = t.text(work.description, work.enDescription, {
+    translations: work.descriptionTranslations,
+    sourceLocale: work.sourceLocale,
+  })
   const foreword =
     work.isCaptionBeforeBody === true && description.trim() !== ""
       ? description
@@ -210,12 +213,15 @@ const readerWorkQuery = graphql(
       id
       title
       enTitle
+      titleTranslations { locale text }
+      sourceLocale
       type
       accessType
       mdUrl
       imageURL
       description
       enDescription
+      descriptionTranslations { locale text }
       isCaptionBeforeBody
       user {
         id

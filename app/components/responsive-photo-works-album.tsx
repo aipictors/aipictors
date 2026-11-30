@@ -140,7 +140,11 @@ export function ResponsivePhotoWorksAlbum(props: Props): React.ReactNode {
                       props.priorityCount !== undefined &&
                       index >= props.priorityCount
                     }
-                    title={t.workTitle(workItem.title, workItem.enTitle)}
+                    title={t.workTitle(
+                      workItem.title,
+                      workItem.enTitle,
+                      workItem,
+                    )}
                     workId={workItem.id}
                     subWorksCount={workItem.subWorksCount}
                     commentsCount={workItem.commentsCount}
@@ -189,10 +193,14 @@ export function ResponsivePhotoWorksAlbum(props: Props): React.ReactNode {
                         type="button"
                         className="min-w-0 cursor-pointer text-left font-bold"
                         onClick={() => props.onSelect?.(workItem.id.toString())}
-                        aria-label={`Open ${t.workTitle(workItem.title, workItem.enTitle)}`}
+                        aria-label={`Open ${t.workTitle(workItem.title, workItem.enTitle, workItem)}`}
                       >
                         <p className="truncate text-sm">
-                          {t.workTitle(workItem.title, workItem.enTitle)}
+                          {t.workTitle(
+                            workItem.title,
+                            workItem.enTitle,
+                            workItem,
+                          )}
                         </p>
                       </button>
                     ) : (
@@ -201,7 +209,11 @@ export function ResponsivePhotoWorksAlbum(props: Props): React.ReactNode {
                         to={`/posts/${workItem.id}`}
                       >
                         <p className="truncate text-sm">
-                          {t.workTitle(workItem.title, workItem.enTitle)}
+                          {t.workTitle(
+                            workItem.title,
+                            workItem.enTitle,
+                            workItem,
+                          )}
                         </p>
                       </Link>
                     )}
@@ -316,7 +328,7 @@ export function ResponsivePhotoWorksAlbum(props: Props): React.ReactNode {
                         type="button"
                         className="absolute inset-0 block h-full w-full cursor-pointer overflow-hidden"
                         onClick={() => props.onSelect?.(work.id.toString())}
-                        aria-label={`Open ${t.workTitle(work.title, work.enTitle)}`}
+                        aria-label={`Open ${t.workTitle(work.title, work.enTitle, work)}`}
                       >
                         <HoverVideoImage
                           workId={work.id}
@@ -324,7 +336,7 @@ export function ResponsivePhotoWorksAlbum(props: Props): React.ReactNode {
                           videoUrl={work.url}
                           streamUid={work.streamUid}
                           isAutoPlay={props.autoPlayVideoPreview}
-                          alt={t.workTitle(work.title, work.enTitle)}
+                          alt={t.workTitle(work.title, work.enTitle, work)}
                           width={width}
                           height={height}
                           fetchPriority={
@@ -354,7 +366,7 @@ export function ResponsivePhotoWorksAlbum(props: Props): React.ReactNode {
                         videoUrl={work.url}
                         streamUid={work.streamUid}
                         isAutoPlay={props.autoPlayVideoPreview}
-                        alt={t.workTitle(work.title, work.enTitle)}
+                        alt={t.workTitle(work.title, work.enTitle, work)}
                         to={`/posts/${work.id}`}
                         width={width}
                         height={height}
@@ -444,10 +456,10 @@ export function ResponsivePhotoWorksAlbum(props: Props): React.ReactNode {
                             e.stopPropagation()
                             props.onSelect?.(work.id.toString())
                           }}
-                          aria-label={`Open ${t.workTitle(work.title, work.enTitle)}`}
+                          aria-label={`Open ${t.workTitle(work.title, work.enTitle, work)}`}
                         >
                           <p className="truncate text-sm">
-                            {t.workTitle(work.title, work.enTitle)}
+                            {t.workTitle(work.title, work.enTitle, work)}
                           </p>
                         </button>
                       ) : (
@@ -456,7 +468,7 @@ export function ResponsivePhotoWorksAlbum(props: Props): React.ReactNode {
                           to={`/posts/${work.id}`}
                         >
                           <p className="truncate text-sm">
-                            {t.workTitle(work.title, work.enTitle)}
+                            {t.workTitle(work.title, work.enTitle, work)}
                           </p>
                         </Link>
                       )}
@@ -531,7 +543,10 @@ export const PhotoAlbumWorkFragment = graphql(
     description
     isSensitive
     enTitle
+    titleTranslations { locale text }
+    sourceLocale
     enDescription
+    descriptionTranslations { locale text }
     imageURL
     largeThumbnailImageURL
     largeThumbnailImageWidth

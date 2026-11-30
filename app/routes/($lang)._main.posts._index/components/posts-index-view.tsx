@@ -162,7 +162,7 @@ export function PostsIndexView(props: Props) {
       itemListElement: data.works.map((work, index) => ({
         "@type": "ListItem",
         position: data.page * WORKS_INDEX_PER_PAGE + index + 1,
-        name: t.workTitle(work.title, work.enTitle),
+        name: t.workTitle(work.title, work.enTitle, work),
         url: `${homeUrl}/posts/${work.id}`,
       })),
     },

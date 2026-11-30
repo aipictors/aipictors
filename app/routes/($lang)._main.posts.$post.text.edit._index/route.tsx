@@ -785,6 +785,8 @@ const workQuery = graphql(
       isCaptionBeforeBody
       isSensitive
       enTitle
+      titleTranslations { locale text }
+      sourceLocale
       enDescription
       imageURL
       largeThumbnailImageURL

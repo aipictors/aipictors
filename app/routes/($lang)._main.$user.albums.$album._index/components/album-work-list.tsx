@@ -281,7 +281,7 @@ function SquareAlbumWorkGrid(props: {
             ) : (
               <>
                 <CroppedWorkSquare
-                  title={t.workTitle(work.title, work.enTitle)}
+                  title={t.workTitle(work.title, work.enTitle, work)}
                   workId={work.id}
                   subWorksCount={work.subWorksCount}
                   commentsCount={work.commentsCount}
@@ -323,7 +323,7 @@ function SquareAlbumWorkGrid(props: {
               </span>
             )}
             <span className="truncate">
-              {t.workTitle(work.title, work.enTitle)}
+              {t.workTitle(work.title, work.enTitle, work)}
             </span>
           </Link>
         </li>

@@ -10,7 +10,7 @@ import { PostFormItemAdvertising } from "~/routes/($lang)._main.new.image/compon
 import { PostFormItemAlbum } from "~/routes/($lang)._main.new.image/components/post-form-item-album"
 import { PostFormItemCaption } from "~/routes/($lang)._main.new.image/components/post-form-item-caption"
 import { PostFormItemDate } from "~/routes/($lang)._main.new.image/components/post-form-item-date"
-import { PostFormItemEnglish } from "~/routes/($lang)._main.new.image/components/post-form-item-english"
+import { PostFormAutoTranslateNote } from "~/routes/($lang)._main.new.image/components/post-form-auto-translate-note"
 import { PostFormItemEvent } from "~/routes/($lang)._main.new.image/components/post-form-item-event"
 import { PostFormItemFix } from "~/routes/($lang)._main.new.image/components/post-form-item-fix"
 import { PostFormItemModel } from "~/routes/($lang)._main.new.image/components/post-form-item-model"
@@ -267,18 +267,7 @@ export function PostAnimationFormInput(props: Props) {
         }}
         caption={props.state.caption}
       />
-      <PostFormItemEnglish
-        onChangeTitle={(title) => {
-          props.dispatch({ type: "SET_EN_TITLE", payload: title })
-        }}
-        onChangeCaption={(caption) => {
-          props.dispatch({ type: "SET_EN_CAPTION", payload: caption })
-        }}
-        title={props.state.enTitle}
-        caption={props.state.enCaption}
-        sourceTitle={props.state.title}
-        sourceCaption={props.state.caption}
-      />
+      <PostFormAutoTranslateNote />
       <PostFormItemRating
         setRating={(value) => {
           props.dispatch({ type: "SET_RATING_RESTRICTION", payload: value })

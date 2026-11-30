@@ -299,7 +299,7 @@ export default function ModelPage() {
           lang: params.lang,
           parents: [{ name: tl`モデル一覧`, path: "/models" }],
           items: model.works.map((work) => ({
-            name: t.workTitle(work.title, work.enTitle),
+            name: t.workTitle(work.title, work.enTitle, work),
             path: `/posts/${work.id}`,
           })),
         })}

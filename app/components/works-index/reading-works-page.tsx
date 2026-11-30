@@ -93,7 +93,7 @@ export function ReadingWorksPage(props: Props) {
       itemListElement: data.works.map((work, index) => ({
         "@type": "ListItem",
         position: data.page * WORKS_INDEX_PER_PAGE + index + 1,
-        name: t.workTitle(work.title, work.enTitle),
+        name: t.workTitle(work.title, work.enTitle, work),
         url: `${siteConfig.siteURL}${toPath(`/posts/${work.id}`)}`,
       })),
     },

@@ -60,7 +60,7 @@ export function HomeNewCommentsSection(props: Props) {
             <li key={comment.comment?.id}>
               <Link
                 to={`${props.isSensitive ? "/r" : ""}/posts/${work.id}`}
-                title={t.workTitle(work.title, work.enTitle)}
+                title={t.workTitle(work.title, work.enTitle, work)}
                 className="flex gap-2.5 rounded-xl p-2 transition-colors hover:bg-muted"
               >
                 <img
@@ -112,6 +112,8 @@ export const HomeNewCommentsFragment = graphql(
       id
       title
       enTitle
+      titleTranslations { locale text }
+      sourceLocale
       smallThumbnailImageURL
       smallThumbnailImageHeight
       smallThumbnailImageWidth

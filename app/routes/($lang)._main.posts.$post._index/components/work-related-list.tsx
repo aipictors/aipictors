@@ -67,7 +67,9 @@ export function WorkRelatedList(props: Props) {
           <div key={work.id} className="relative">
             <CroppedWorkSquare
               title={
-                work.title ? t.workTitle(work.title, work.enTitle) : undefined
+                work.title
+                  ? t.workTitle(work.title, work.enTitle, work)
+                  : undefined
               }
               workId={work.id}
               subWorksCount={work.subWorksCount}
@@ -287,7 +289,7 @@ function WorkAuthorWorks(props: {
             smallThumbnailImageHeight: work.smallThumbnailImageHeight,
             id: work.id,
             title: work.title
-              ? t.workTitle(work.title, work.enTitle)
+              ? t.workTitle(work.title, work.enTitle, work)
               : undefined,
             userId: work.userId,
             isLiked: work.isLiked,
@@ -341,7 +343,9 @@ function WorkAuthorWorks(props: {
   const renderWork = (work: Props["works"][number], isAuto: boolean) => (
     <div key={work.id} className="relative">
       <CroppedWorkSquare
-        title={work.title ? t.workTitle(work.title, work.enTitle) : undefined}
+        title={
+          work.title ? t.workTitle(work.title, work.enTitle, work) : undefined
+        }
         workId={work.id}
         subWorksCount={work.subWorksCount}
         imageUrl={work.smallThumbnailImageURL}
@@ -455,6 +459,8 @@ const authorMoreWorksQuery = graphql(
         userId
         title
         enTitle
+        titleTranslations { locale text }
+        sourceLocale
         smallThumbnailImageURL
         smallThumbnailImageWidth
         smallThumbnailImageHeight
@@ -505,7 +511,9 @@ export function WorkAuthorWorksSection(props: {
         smallThumbnailImageWidth: work.smallThumbnailImageWidth,
         smallThumbnailImageHeight: work.smallThumbnailImageHeight,
         id: work.id,
-        title: work.title ? t.workTitle(work.title, work.enTitle) : undefined,
+        title: work.title
+          ? t.workTitle(work.title, work.enTitle, work)
+          : undefined,
         userId: work.userId,
         isLiked: work.isLiked,
         subWorksCount: work.subWorksCount,

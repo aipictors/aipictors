@@ -62,7 +62,7 @@ export function SearchResults(props: {
     <article key={work.id} className="min-w-0">
       <div className="group relative">
         <CroppedWorkSquare
-          title={t.workTitle(work.title, work.enTitle)}
+          title={t.workTitle(work.title, work.enTitle, work)}
           workId={work.id}
           imageUrl={work.smallThumbnailImageURL}
           thumbnailImagePosition={work.thumbnailImagePosition ?? 0}
@@ -100,7 +100,7 @@ export function SearchResults(props: {
           className="line-clamp-2 flex-1 font-semibold text-sm leading-snug hover:underline"
           onClick={(event) => onClickWorkLink(event, work.id)}
         >
-          {t.workTitle(work.title, work.enTitle)}
+          {t.workTitle(work.title, work.enTitle, work)}
         </Link>
 
         <div

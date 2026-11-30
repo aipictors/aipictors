@@ -146,7 +146,7 @@ export function HomeWorksShelf(props: {
       />
       <ul className={gridClassName}>
         {works.map((work, index) => {
-          const title = t.workTitle(work.title, work.enTitle)
+          const title = t.workTitle(work.title, work.enTitle, work)
           return (
             // どの画面幅でも最後の段に穴を空けない（埋まらない分はその幅でだけ隠す）
             <li

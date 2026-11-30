@@ -78,6 +78,7 @@ export function WorkNextAndPrevious(props: Props) {
               title={t.workTitle(
                 props.work.nextWork.title,
                 props.work.nextWork.enTitle,
+                props.work.nextWork,
               )}
               workId={props.work.nextWork.id}
               imageUrl={props.work.nextWork.smallThumbnailImageURL}
@@ -95,7 +96,11 @@ export function WorkNextAndPrevious(props: Props) {
 
         <div className="w-full opacity-50">
           <CroppedWorkSquare
-            title={t.workTitle(props.work.title, props.work.enTitle)}
+            title={t.workTitle(
+              props.work.title,
+              props.work.enTitle,
+              props.work,
+            )}
             workId={props.work.id}
             imageUrl={props.work.smallThumbnailImageURL}
             imageWidth={props.work.smallThumbnailImageWidth}
@@ -110,6 +115,7 @@ export function WorkNextAndPrevious(props: Props) {
               title={t.workTitle(
                 props.work.previousWork.title,
                 props.work.previousWork.enTitle,
+                props.work.previousWork,
               )}
               workId={props.work.previousWork.id}
               imageUrl={props.work.previousWork.smallThumbnailImageURL}

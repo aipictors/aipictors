@@ -197,7 +197,7 @@ export function DraftWorkArticle(props: Props) {
           workType={props.work.type}
         />
         <h1 className="font-bold text-lg">
-          {t.workTitle(props.work.title, props.work.enTitle)}
+          {t.workTitle(props.work.title, props.work.enTitle, props.work)}
         </h1>
         <div className="flex flex-col space-y-4">
           {/* いいねしたユーザ一覧 */}
@@ -410,6 +410,8 @@ const workArticleFragment = graphql(
     isCaptionBeforeBody
     isSensitive
     enTitle
+    titleTranslations { locale text }
+    sourceLocale
     enDescription
     imageURL
     largeThumbnailImageURL

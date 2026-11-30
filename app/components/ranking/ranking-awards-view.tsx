@@ -159,7 +159,7 @@ function PodiumCard(props: {
       </div>
     )
   }
-  const title = t.workTitle(work.title, work.enTitle)
+  const title = t.workTitle(work.title, work.enTitle, work)
   const imageUrl = work.largeThumbnailImageURL || work.smallThumbnailImageURL
   return (
     <div
@@ -292,7 +292,7 @@ function RankingListItem(props: {
   const { rank } = props
   const work = props.item.work
   if (!work) return null
-  const title = t.workTitle(work.title, work.enTitle)
+  const title = t.workTitle(work.title, work.enTitle, work)
   const rankDigits = String(props.rank).length
   if (props.isHidden) {
     return (

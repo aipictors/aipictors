@@ -137,7 +137,7 @@ export function SearchExplore(props: {
                   <span className="relative block aspect-[3/4] overflow-hidden rounded-[14px] bg-muted">
                     <img
                       src={toResizedImageUrl(work.smallThumbnailImageURL, 320)}
-                      alt={t.workTitle(work.title, work.enTitle)}
+                      alt={t.workTitle(work.title, work.enTitle, work)}
                       loading="lazy"
                       decoding="async"
                       className="size-full object-cover"
@@ -147,7 +147,7 @@ export function SearchExplore(props: {
                     </span>
                   </span>
                   <span className="mt-1.5 block truncate font-bold text-sm">
-                    {t.workTitle(work.title, work.enTitle)}
+                    {t.workTitle(work.title, work.enTitle, work)}
                   </span>
                   <span className="block truncate text-muted-foreground text-xs">
                     {work.user?.name}

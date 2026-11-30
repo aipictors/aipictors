@@ -153,7 +153,7 @@ function NeighborLink(props: {
       <span className="flex min-w-0 flex-col">
         <span className="text-muted-foreground text-xs">{props.label}</span>
         <span className="truncate font-bold text-sm">
-          {t.workTitle(props.work.title, props.work.enTitle)}
+          {t.workTitle(props.work.title, props.work.enTitle, props.work)}
         </span>
       </span>
     </Link>

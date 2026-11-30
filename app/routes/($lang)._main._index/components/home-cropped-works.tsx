@@ -66,7 +66,7 @@ export function HomeCroppedWorks(props: Props) {
           props.priorityCount !== undefined && index >= props.priorityCount
         }
         media={props.isMobileOnly ? "(max-width: 767.98px)" : undefined}
-        title={t.workTitle(work.title, work.enTitle)}
+        title={t.workTitle(work.title, work.enTitle, work)}
         workId={work.id}
         imageUrl={work.smallThumbnailImageURL}
         thumbnailImagePosition={work.thumbnailImagePosition ?? 0}
@@ -127,7 +127,7 @@ export function HomeCroppedWorks(props: Props) {
         {work.user && props.isShowProfile && (
           <>
             <p className="mt-1.5 overflow-hidden text-ellipsis text-nowrap px-0.5 font-bold text-sm">
-              {t.workTitle(work.title, work.enTitle)}
+              {t.workTitle(work.title, work.enTitle, work)}
             </p>
             <UserNameBadge
               userId={work.user.id}
@@ -161,7 +161,7 @@ export function HomeCroppedWorks(props: Props) {
                       props.priorityCount !== undefined &&
                       index >= props.priorityCount
                     }
-                    title={t.workTitle(work.title, work.enTitle)}
+                    title={t.workTitle(work.title, work.enTitle, work)}
                     isInsideInteractive={true}
                     workId={work.id}
                     imageUrl={work.smallThumbnailImageURL}
@@ -194,7 +194,7 @@ export function HomeCroppedWorks(props: Props) {
                   </div>
                 </Link>
                 <p className="max-w-40 overflow-hidden text-ellipsis text-nowrap font-bold text-md">
-                  {t.workTitle(work.title, work.enTitle)}
+                  {t.workTitle(work.title, work.enTitle, work)}
                 </p>
                 {work.user && (
                   <UserNameBadge

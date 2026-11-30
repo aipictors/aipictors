@@ -409,14 +409,14 @@ export default function Aipictors3rdAnniversary() {
                             work.smallThumbnailImageURL,
                             240,
                           )}
-                          alt={t.workTitle(work.title, work.enTitle)}
+                          alt={t.workTitle(work.title, work.enTitle, work)}
                           className="h-full w-full object-cover transition-transform duration-300 group-hover:scale-110"
                         />
                         <div className="absolute inset-0 bg-gradient-to-t from-black/60 to-transparent opacity-0 transition-opacity group-hover:opacity-100" />
                       </div>
                       <CardContent className="p-4">
                         <p className="line-clamp-2 font-medium text-sm dark:text-white">
-                          {t.workTitle(work.title, work.enTitle)}
+                          {t.workTitle(work.title, work.enTitle, work)}
                         </p>
                       </CardContent>
                     </Card>

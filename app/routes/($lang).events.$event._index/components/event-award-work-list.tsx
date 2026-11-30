@@ -129,7 +129,7 @@ export function EventAwardWorkList(props: Props) {
                       )}
                     >
                       <CroppedWorkSquare
-                        title={t.workTitle(work.title, work.enTitle)}
+                        title={t.workTitle(work.title, work.enTitle, work)}
                         workId={work.id}
                         imageUrl={work.smallThumbnailImageURL}
                         subWorksCount={work.subWorksCount}
@@ -159,7 +159,7 @@ export function EventAwardWorkList(props: Props) {
                       </div>
                     </div>
                     <p className="overflow-hidden text-ellipsis text-nowrap font-bold text-md">
-                      {t.workTitle(work.title, work.enTitle)}
+                      {t.workTitle(work.title, work.enTitle, work)}
                     </p>
                     <div className="flex items-center justify-between gap-2">
                       <UserNameBadge
@@ -194,6 +194,8 @@ export const EventAwardWorkListItemFragment = graphql(
     id
     title
     enTitle
+    titleTranslations { locale text }
+    sourceLocale
     accessType
     adminAccessType
     type

@@ -1,5 +1,5 @@
 import { useLocation } from "@remix-run/react"
-import { DEFAULT_LOCALE } from "~/lib/i18n/locales"
+import { DEFAULT_LOCALE, INTERNATIONAL_LOCALE } from "~/lib/i18n/locales"
 import { getPathLocale } from "~/utils/locale-path"
 
 const JAPANESE = /[\p{Script=Hiragana}\p{Script=Katakana}\p{Script=Han}]/u
@@ -8,8 +8,42 @@ export const containsJapanese = (text: string) => JAPANESE.test(text)
 
 type EnText = string | null | undefined
 
-/** 投稿者が書いた文を画面の言語に合わせる */
-export const createContentText = (isEnglish: boolean) => {
+/** API の訳（titleTranslations・descriptionTranslations・nameTranslations の 1 つ） */
+type Translation = { readonly locale: string; readonly text: string }
+
+/**
+ * 投稿者の文の訳（API の titleTranslations / descriptionTranslations と sourceLocale）。
+ * 作品のオブジェクトをそのまま渡せる（フィールドを取っていない一覧は今までどおり英語の欄だけで決まる）
+ */
+export type ContentTranslations = {
+  readonly titleTranslations?: readonly Translation[] | null
+  readonly sourceLocale?: string | null
+}
+
+export type TextTranslations = {
+  readonly translations?: readonly Translation[] | null
+  readonly sourceLocale?: string | null
+}
+
+const findText = (
+  translations: readonly Translation[] | null | undefined,
+  locale: string,
+) => translations?.find((item) => item.locale === locale)?.text?.trim() || null
+
+/**
+ * 投稿者が書いた文を画面の言語に合わせる
+ * - 引数は画面の言語（true / false は今までの「英語の画面か」。true は英語、false は日本語）
+ * - 決め方: その言語の訳 → 原文がその言語なら原文（日本語の画面は訳がなければ原文）→ 英語の訳 → 日本語を含まない原文
+ */
+export const createContentText = (localeOrIsEnglish: string | boolean) => {
+  const locale =
+    typeof localeOrIsEnglish === "boolean"
+      ? localeOrIsEnglish
+        ? INTERNATIONAL_LOCALE
+        : DEFAULT_LOCALE
+      : localeOrIsEnglish
+  const isEnglish = locale !== DEFAULT_LOCALE
+
   const toEnglish = (jaText: EnText, enText: EnText) => {
     const en = enText?.trim()
     if (en && !containsJapanese(en)) return en
@@ -17,14 +51,54 @@ export const createContentText = (isEnglish: boolean) => {
     return ja && !containsJapanese(ja) ? ja : null
   }
 
+  /** 訳から画面の言語の文を選ぶ。null は今までの日英の決め方に任せる */
+  const fromTranslations = (
+    original: EnText,
+    translations: readonly Translation[] | null | undefined,
+    sourceLocale: string | null | undefined,
+  ) => {
+    const text = original?.trim()
+    if (!text) return null
+    if (sourceLocale === locale) return text
+    const translated = findText(translations, locale)
+    if (translated) return translated
+    if (!isEnglish) return text
+    if (sourceLocale === INTERNATIONAL_LOCALE) return text
+    return findText(translations, INTERNATIONAL_LOCALE)
+  }
+
   return {
     isEnglish,
-    workTitle: (title: string, enTitle: EnText) =>
-      isEnglish ? (toEnglish(title, enTitle) ?? "Untitled") : title,
-    text: (jaText: EnText, enText?: EnText) =>
-      isEnglish ? (toEnglish(jaText, enText) ?? "") : (jaText ?? ""),
-    tag: (name: string, enName: EnText) =>
-      isEnglish ? toEnglish(name, enName) : name,
+    locale,
+    workTitle: (
+      title: string,
+      enTitle: EnText,
+      // object との交差: 訳のフィールドを取っていない作品のオブジェクトも渡せるように（すべて省略できる型は TS の weak type の判定で弾かれる）
+      translations?: (object & ContentTranslations) | null,
+    ) =>
+      fromTranslations(
+        title,
+        translations?.titleTranslations,
+        translations?.sourceLocale,
+      ) ?? (isEnglish ? (toEnglish(title, enTitle) ?? "Untitled") : title),
+    text: (
+      jaText: EnText,
+      enText?: EnText,
+      translations?: (object & TextTranslations) | null,
+    ) =>
+      fromTranslations(
+        jaText,
+        translations?.translations,
+        translations?.sourceLocale,
+      ) ?? (isEnglish ? (toEnglish(jaText, enText) ?? "") : (jaText ?? "")),
+    tag: (
+      name: string,
+      enName: EnText,
+      translations?: readonly Translation[] | null,
+    ) => {
+      if (!isEnglish) return name
+      return findText(translations, locale) ?? toEnglish(name, enName)
+    },
     /** API・ファイルの日英の値（実績の名前・集計のラベルなど）。日本語以外の画面では英語、英語がなければ元の文 */
     value: (jaText: string, enText: EnText) =>
       isEnglish ? enText?.trim() || jaText : jaText,
@@ -38,9 +112,10 @@ export type ContentText = ReturnType<typeof createContentText>
 
 /**
  * 投稿者が書いた文（作品のタイトル・説明・タグ・お題・API の日英の値）を画面の言語で出す。
- * 日本語の画面は日本語、ほかの言語は英語の訳（日本語・英語以外の言語に訳がなければ英語。docs/i18n.md）
+ * 日本語の画面は日本語（英語などで書いた作品は日本語の訳があれば訳）、ほかの言語はその言語の訳 → 英語の訳
+ * （訳は API の titleTranslations など。docs/i18n.md）
  */
 export function useContentText(): ContentText {
   const { pathname } = useLocation()
-  return createContentText(getPathLocale(pathname) !== DEFAULT_LOCALE)
+  return createContentText(getPathLocale(pathname))
 }

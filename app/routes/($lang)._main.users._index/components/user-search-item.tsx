@@ -59,7 +59,7 @@ export function UserSearchItem(props: Props) {
             <div className="size-32 rounded-md">
               <img
                 className="size-32 rounded-md object-cover"
-                alt={t.workTitle(work.title, work.enTitle)}
+                alt={t.workTitle(work.title, work.enTitle, work)}
                 src={toResizedImageUrl(work.smallThumbnailImageURL, 240)}
                 width={128}
                 height={128}
@@ -107,6 +107,8 @@ export const UserSearchListItemWorkFragment = graphql(
     id
     title
     enTitle
+    titleTranslations { locale text }
+    sourceLocale
     smallThumbnailImageURL
     isLiked
     user {

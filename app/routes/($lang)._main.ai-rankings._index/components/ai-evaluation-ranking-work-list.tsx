@@ -134,7 +134,11 @@ function RankingWorkCard(props: {
           <div className="space-y-3">
             <div className="relative overflow-hidden rounded-[24px] bg-muted/30">
               <CroppedWorkSquare
-                title={t.workTitle(workItem.work.title, workItem.work.enTitle)}
+                title={t.workTitle(
+                  workItem.work.title,
+                  workItem.work.enTitle,
+                  workItem.work,
+                )}
                 workId={workItem.work.id}
                 subWorksCount={workItem.work.subWorksCount}
                 imageUrl={workItem.work.smallThumbnailImageURL}
@@ -171,7 +175,11 @@ function RankingWorkCard(props: {
                     : "line-clamp-2 font-bold text-sm text-foreground sm:text-base"
                 }
               >
-                {t.workTitle(workItem.work.title, workItem.work.enTitle)}
+                {t.workTitle(
+                  workItem.work.title,
+                  workItem.work.enTitle,
+                  workItem.work,
+                )}
               </p>
               <div className="flex flex-wrap items-center gap-2 text-xs">
                 <span className="rounded-full bg-amber-100 px-2.5 py-1 font-semibold text-amber-700 dark:bg-amber-950/60 dark:text-amber-200">
@@ -203,6 +211,7 @@ function RankingWorkCard(props: {
                   title={t.workTitle(
                     workItem.work.title,
                     workItem.work.enTitle,
+                    workItem.work,
                   )}
                   comment={workItem.pictorComment}
                   score={workItem.overallScore}
@@ -321,6 +330,8 @@ export const AiEvaluationRankingListItemFragment = graphql(
       id
       title
       enTitle
+      titleTranslations { locale text }
+      sourceLocale
       likesCount
       commentsCount
       viewsCount

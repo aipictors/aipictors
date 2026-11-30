@@ -1057,6 +1057,15 @@ input CommentsWhereInput {
   ratings: [Rating!]
 }
 
+"""投稿者の文の訳（1 つの言語の分）"""
+type ContentTranslationNode {
+  """言語（ja / en / ko / zh-Hant）"""
+  locale: String!
+
+  """訳"""
+  text: String!
+}
+
 """ControlNetテンプレート"""
 type ControlNetCategoryNode implements Node {
   contents: [ControlNetContentNode!]!
@@ -1800,6 +1809,9 @@ type DailyThemeNode implements Node {
   firstWork: WorkNode
   id: ID!
 
+  """画面の言語の名前。その言語の訳 → 英語 → 日本語を含まない名前（日本語の画面は名前のまま）。なければ null"""
+  localizedTitle(locale: String!): String
+
   """月"""
   month: Int!
 
@@ -1814,6 +1826,9 @@ type DailyThemeNode implements Node {
 
   """タイトル"""
   title: String!
+
+  """名前の訳（英語は tag_en_names、ほかの言語は訳があれば）"""
+  titleTranslations(locales: [String!]): [ContentTranslationNode!]!
 
   """不明"""
   type: String!
@@ -5786,8 +5801,14 @@ type TagNode implements Node {
   """いいね数"""
   likesCount: Int!
 
+  """画面の言語の名前。その言語の訳 → 英語 → 日本語を含まない名前（日本語の画面は名前のまま）。なければ null"""
+  localizedName(locale: String!): String
+
   """名前"""
   name: String!
+
+  """名前の訳（英語は tag_en_names、ほかの言語は訳があれば）"""
+  nameTranslations(locales: [String!]): [ContentTranslationNode!]!
   viewer: TagViewerNode @deprecated(reason: "")
 
   """関連する作品"""
@@ -7635,6 +7656,9 @@ type WorkNode implements Node {
   """説明"""
   description: String
 
+  """説明の訳（今の説明に合うものだけ。原文の言語の分は無い）"""
+  descriptionTranslations(locales: [String!]): [ContentTranslationNode!]!
+
   """説明(英語)"""
   enDescription: String
 
@@ -7729,6 +7753,11 @@ type WorkNode implements Node {
   """画像の自動判定でセンシティブ（リアルな作風で子どもに見える人物の際どい表現の疑い）とした作品。一覧や作品ページでぼかす"""
   isSensitiveFlagged: Boolean!
 
+  """
+  アプリストア向けに安全か（年齢 G かつ画像の自動判定で水着・下着・露出・性的なポーズが無い。lib/store-safety.ts）。クライアントに関係なく同じ値で、Android アプリはこれが false の作品を一覧から外す
+  """
+  isStoreSafe: Boolean!
+
   """タグ編集許可"""
   isTagEditable: Boolean!
 
@@ -7750,6 +7779,19 @@ type WorkNode implements Node {
 
   """いいね数"""
   likesCount: Int!
+
+  """画面の言語の説明（決め方は localizedTitle と同じ）。なければ null"""
+  localizedDescription(locale: String!): String
+
+  """
+  画面の言語のタグ名。tagNames と同じ順で、その言語の訳 → 英語 → 日本語を含まない名前（日本語の画面は名前のまま）。ない場合は null
+  """
+  localizedTagNames(locale: String!): [String]!
+
+  """
+  画面の言語のタイトル。その言語の訳 → 原文がその言語なら原文（日本語は訳がなければ原文）→ 英語の訳 → 日本語を含まない原文。なければ null
+  """
+  localizedTitle(locale: String!): String
 
   """マークダウン（コラム、小説用）のURL"""
   mdUrl: String!
@@ -7849,6 +7891,11 @@ type WorkNode implements Node {
   """画像（小）の幅"""
   smallThumbnailImageWidth: Int!
 
+  """
+  タイトル・説明を書いた言語（ja / en / ko / zh-Hant、ほかは ISO 639-1 の 2 文字。翻訳処理の判定、なければ文字の種類から推したもの。分からなければ und、空なら null）
+  """
+  sourceLocale: String
+
   """画像生成関連の設定"""
   steps: Int
 
@@ -7880,6 +7927,9 @@ type WorkNode implements Node {
 
   """タイトル"""
   title: String!
+
+  """タイトルの訳（今のタイトルに合うものだけ。原文の言語の分は無い。英語の訳がここに無くても enTitle にあることがある）"""
+  titleTranslations(locales: [String!]): [ContentTranslationNode!]!
 
   """種類"""
   type: String!

@@ -3043,8 +3043,8 @@ msgid "AipictorsのContributors一覧ページです！"
 msgstr "This is the Contributors List page for Aipictors!"
 
 #: app/routes/($lang)._main.new.image/components/post-image-form-input.tsx
-msgid "英語版・許可の設定・AI評価・関連リンク・宣伝作品など"
-msgstr "English version, permissions, AI evaluation, related link, promotion and more"
+#~ msgid "英語版・許可の設定・AI評価・関連リンク・宣伝作品など"
+#~ msgstr "English version, permissions, AI evaluation, related link, promotion and more"
 
 #: app/components/support-button.tsx
 msgid "1枚 = 10pt"
@@ -4544,8 +4544,8 @@ msgid "投稿に失敗しました。{0}秒後にリトライします..."
 msgstr "Post failed. Retrying in {0} seconds..."
 
 #: app/routes/($lang)._main.new.image/components/post-text-form-input.tsx
-msgid "英語版・許可の設定・関連リンク・宣伝作品など"
-msgstr "English version, permissions, related link, promotion and more"
+#~ msgid "英語版・許可の設定・関連リンク・宣伝作品など"
+#~ msgstr "English version, permissions, related link, promotion and more"
 
 #: app/routes/($lang)._main._index/components/home-sensitive-works-users-recommended-section.tsx
 msgid "直近の作品から、反応の多い作品やあなたの好みに近い作品"
@@ -6123,6 +6123,10 @@ msgstr "{tag} AI art & images ({count})"
 msgid "次回の更新日"
 msgstr "Next renewal"
 
+#: app/routes/($lang)._main.new.image/components/post-form-auto-translate-note.tsx
+msgid "日本語・英語など、どの言語で書いても大丈夫です。タイトル・説明は自動で各言語に翻訳されます"
+msgstr "You can write in any language, such as Japanese or English. Titles and descriptions are automatically translated into each language."
+
 #: app/components/achievements/comment-achievement-chip.tsx
 msgid "Lv.{level} {tierName}"
 msgstr "Lv.{level} {tierName}"
@@ -7115,8 +7119,8 @@ msgid "生成履歴から選ぶ"
 msgstr "Choose from generated images"
 
 #: app/routes/($lang)._main.new.image/components/post-form-item-english.tsx
-msgid "英語バージョンを編集する"
-msgstr "Edit English Version"
+#~ msgid "英語バージョンを編集する"
+#~ msgstr "Edit English Version"
 
 #: app/routes/($lang)._main.specified-commercial-transaction-act/route.tsx
 msgid "「Aipictors」 AIコンテンツに出会えるプラットフォームを提供しています。新しいクリエイター、ユーザとのコミュニケーションを支えます。"
@@ -7688,7 +7692,6 @@ msgid "再開"
 msgstr "Resume"
 
 #: app/components/images-preview.tsx
-#: app/routes/($lang)._main.new.image/components/post-form-item-english.tsx
 #: app/routes/($lang)._main.posts.$post._index/components/work-video-view.tsx
 msgid "キャプション"
 msgstr "Caption"
@@ -11641,6 +11644,10 @@ msgstr "Use a value from {customGenerationSizeMin} to {customGenerationSizeMax}"
 msgid "選択中・並び順"
 msgstr "Selected"
 
+#: app/routes/($lang)._main.new.image/components/post-text-form-input.tsx
+msgid "許可の設定・関連リンク・宣伝作品など"
+msgstr "Permissions, related link, promotion and more"
+
 #: app/routes/($lang).generation._index/utils/scene-3d.ts
 msgid "腰に手"
 msgstr "Hands on hips"
@@ -15103,8 +15110,8 @@ msgid "保存"
 msgstr "Save"
 
 #: app/routes/($lang)._main.new.image/components/post-form-item-english.tsx
-msgid "翻訳する日本語のタイトルかキャプションを入力してください"
-msgstr "Please enter a Japanese title or caption to translate"
+#~ msgid "翻訳する日本語のタイトルかキャプションを入力してください"
+#~ msgstr "Please enter a Japanese title or caption to translate"
 
 #: app/routes/($lang)._main.themes.new/route.tsx
 msgid "参加タグ"
@@ -17454,6 +17461,10 @@ msgstr "Your plan resumes automatically on {nextBilling}, and that's when you're
 msgid "プランに加入したときの特典は、友だちのはじめての支払い（自動更新のプラン、または自動更新なしのパス）が完了したときに届きます。無料お試しの開始では届かず、有料に切り替わったときに届きます。"
 msgstr "The plan bonus arrives when your friend's first payment for a plan completes. Starting a free trial doesn't count until it converts to a paid plan."
 
+#: app/routes/($lang)._main.new.image/components/post-image-form-input.tsx
+msgid "許可の設定・AI評価・関連リンク・宣伝作品など"
+msgstr "Permissions, AI evaluation, related link, promotion and more"
+
 #: app/routes/($lang)._main.search/components/search-filter-bar.tsx
 msgid "自分の作品だけ"
 msgstr "My works only"
@@ -17716,7 +17727,6 @@ msgid "アンコモン"
 msgstr "Uncommon"
 
 #: app/routes/($lang)._main.$user.albums.$album._index/components/album-article-editor-dialog.tsx
-#: app/routes/($lang)._main.new.image/components/post-form-item-english.tsx
 #: app/routes/($lang)._main.new.image/components/post-form-item-title-caption.tsx
 #: app/routes/($lang)._main.new.image/components/post-form-item-title.tsx
 #: app/routes/($lang)._main.new.image/route.tsx
@@ -19303,7 +19313,6 @@ msgstr "Badge next to your name"
 msgid "詳細を入力してください"
 msgstr "Please provide details"
 
-#: app/routes/($lang)._main.new.image/components/post-form-item-english.tsx
 #: app/routes/($lang)._main.posts.$post._index/components/work-article-description.tsx
 #: app/routes/($lang)._main.posts.$post._index/components/work-comment-response.tsx
 #: app/routes/($lang)._main.posts.$post._index/components/work-comment.tsx
@@ -19910,8 +19919,8 @@ msgid "紅葉の里"
 msgstr "Autumn Village"
 
 #: app/routes/($lang)._main.new.image/components/post-form-item-english.tsx
-msgid "英語バージョンを閉じる"
-msgstr "Close English Version"
+#~ msgid "英語バージョンを閉じる"
+#~ msgstr "Close English Version"
 
 #: app/routes/($lang)._main.pictor-chan.run._index/components/pictor-run-landing.tsx
 msgid "ランキングにのるには？"
@@ -20280,8 +20289,8 @@ msgid "一時停止"
 msgstr "Pause"
 
 #: app/routes/($lang)._main.new.image/components/post-form-item-english.tsx
-msgid "翻訳に失敗しました"
-msgstr "Failed to translate"
+#~ msgid "翻訳に失敗しました"
+#~ msgstr "Failed to translate"
 
 #. placeholder {0}: Math.max(1, page)
 #: app/components/book-reader/book-reader.tsx
@@ -32194,8 +32203,8 @@ msgid "空いている日を探しています"
 msgstr "Finding an open day"
 
 #: app/routes/($lang)._main.new.image/components/post-form-item-english.tsx
-msgid "日本語翻訳"
-msgstr "Translate to English"
+#~ msgid "日本語翻訳"
+#~ msgstr "Translate to English"
 
 #: app/routes/($lang)._main.users.$user._index/components/user-tabs.tsx
 msgid "ユーザーページの項目"

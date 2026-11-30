@@ -91,6 +91,8 @@ export const workQuery = graphql(
       description
       isSensitive
       enTitle
+      titleTranslations { locale text }
+      sourceLocale
       enDescription
       imageURL
       largeThumbnailImageURL

@@ -41,7 +41,7 @@ export async function loader(props: LoaderFunctionArgs) {
   }
 }
 
-export default function EditImage () {
+export default function EditImage() {
   const authContext = useContext(AuthContext)
 
   const data = useLoaderData<typeof loader>()
@@ -260,11 +260,11 @@ export default function EditImage () {
       )
         ? null
         : await resizeThumbnail(
-          formResult.output.thumbnailBase64,
-          400,
-          1200,
-          "webp",
-        )
+            formResult.output.thumbnailBase64,
+            400,
+            1200,
+            "webp",
+          )
 
       dispatch({ type: "SET_PROGRESS", payload: 20 })
 
@@ -273,11 +273,11 @@ export default function EditImage () {
       )
         ? null
         : await resizeThumbnail(
-          formResult.output.thumbnailBase64,
-          600,
-          1600,
-          "webp",
-        )
+            formResult.output.thumbnailBase64,
+            600,
+            1600,
+            "webp",
+          )
 
       dispatch({ type: "SET_PROGRESS", payload: 30 })
 
@@ -614,6 +614,8 @@ const workQuery = graphql(
       description
       isSensitive
       enTitle
+      titleTranslations { locale text }
+      sourceLocale
       enDescription
       imageURL
       largeThumbnailImageURL

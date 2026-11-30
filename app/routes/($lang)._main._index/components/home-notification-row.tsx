@@ -95,7 +95,7 @@ export function NotificationRowView(props: {
         <RowTitle item={item} group={group} />
         {item.kind === "liked" && item.work?.title && (
           <p className="truncate text-muted-foreground text-xs">
-            {t.workTitle(item.work.title, item.work.enTitle)}
+            {t.workTitle(item.work.title, item.work.enTitle, item.work)}
           </p>
         )}
         {item.parentComment && (
@@ -167,7 +167,7 @@ export function NotificationRowView(props: {
           src={toResizedImageUrl(item.work.smallThumbnailImageURL, 240)}
           alt={
             item.work.title
-              ? t.workTitle(item.work.title, item.work.enTitle)
+              ? t.workTitle(item.work.title, item.work.enTitle, item.work)
               : ""
           }
           loading="lazy"

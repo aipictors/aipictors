@@ -160,6 +160,8 @@ const homeRankingQuery = graphql(
         id
         title
         enTitle
+        titleTranslations { locale text }
+        sourceLocale
         rating
         likesCount
         subWorksCount

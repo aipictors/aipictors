@@ -137,11 +137,19 @@ export function WorkArticle(props: Props) {
     setTranslatedDescription("")
   }, [props.work.id])
 
-  const displayTitle = t.workTitle(props.work.title, props.work.enTitle)
+  const displayTitle = t.workTitle(
+    props.work.title,
+    props.work.enTitle,
+    props.work,
+  )
 
   const displayDescription = t.text(
     props.work.description,
     props.work.enDescription,
+    {
+      translations: props.work.descriptionTranslations,
+      sourceLocale: props.work.sourceLocale,
+    },
   )
 
   const combinedText = `${displayTitle}\n${displayDescription}`.trim()
@@ -274,7 +282,7 @@ export function WorkArticle(props: Props) {
         <WorkVideoView
           videoUrl={props.work.url ?? ""}
           posterUrl={props.work.smallThumbnailImageURL}
-          title={t.workTitle(props.work.title, props.work.enTitle)}
+          title={t.workTitle(props.work.title, props.work.enTitle, props.work)}
           caption={captionForViewer}
         />
       )}
@@ -283,7 +291,7 @@ export function WorkArticle(props: Props) {
         <WorkMarkdownView
           thumbnailUrl={props.work.imageURL}
           md={markdownContent}
-          title={t.workTitle(props.work.title, props.work.enTitle)}
+          title={t.workTitle(props.work.title, props.work.enTitle, props.work)}
           workId={props.work.id}
           workType="COLUMN"
           authorName={props.work.user?.name}
@@ -294,7 +302,7 @@ export function WorkArticle(props: Props) {
         <WorkMarkdownView
           thumbnailUrl={props.work.imageURL}
           md={markdownContent}
-          title={t.workTitle(props.work.title, props.work.enTitle)}
+          title={t.workTitle(props.work.title, props.work.enTitle, props.work)}
           workId={props.work.id}
           workType="NOVEL"
           authorName={props.work.user?.name}
@@ -325,7 +333,7 @@ export function WorkArticle(props: Props) {
         <WorkActionContainer
           accessType={props.work.accessType}
           workLikesCount={props.work.likesCount}
-          title={t.workTitle(props.work.title, props.work.enTitle)}
+          title={t.workTitle(props.work.title, props.work.enTitle, props.work)}
           description={
             (props.work.description?.length ?? 0) > 100
               ? `${props.work.description?.slice(0, 100)}...`

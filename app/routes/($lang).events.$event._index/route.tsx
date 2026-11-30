@@ -695,7 +695,7 @@ const createEventJsonLd = (props: {
               position: index + 1,
               url: `${config.siteURL}${prefix}/posts/${work.id}`,
               name: work.title
-                ? content.workTitle(work.title, work.enTitle)
+                ? content.workTitle(work.title, work.enTitle, work)
                 : `${content.text(event.title) || event.title} #${index + 1}`,
               ...(work.smallThumbnailImageURL && {
                 image: work.smallThumbnailImageURL,
@@ -1251,7 +1251,7 @@ export default function EventDetailPage() {
                   )}
                 </div>
                 <p className="truncate font-bold text-xs">
-                  {t.workTitle(work.title ?? "", work.enTitle ?? "")}
+                  {t.workTitle(work.title ?? "", work.enTitle ?? "", work)}
                 </p>
               </Link>
             ))}
@@ -1382,7 +1382,11 @@ export default function EventDetailPage() {
                           work.largeThumbnailImageURL ??
                           work.smallThumbnailImageURL
                         }
-                        alt={t.workTitle(work.title ?? "", work.enTitle ?? "")}
+                        alt={t.workTitle(
+                          work.title ?? "",
+                          work.enTitle ?? "",
+                          work,
+                        )}
                         className="size-full object-cover"
                         loading="lazy"
                       />
@@ -1393,7 +1397,7 @@ export default function EventDetailPage() {
                     />
                   </Link>
                   <p className="w-full truncate text-center font-bold text-xs md:text-sm">
-                    {t.workTitle(work.title ?? "", work.enTitle ?? "")}
+                    {t.workTitle(work.title ?? "", work.enTitle ?? "", work)}
                   </p>
                   {work.user && (
                     <Link

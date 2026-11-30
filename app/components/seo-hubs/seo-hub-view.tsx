@@ -216,7 +216,7 @@ export function SeoHubView(props: Props) {
           "@type": "ListItem",
           position: index + 1,
           url: `${homeUrl}${prefix}/posts/${work.id}`,
-          name: t.workTitle(work.title, work.enTitle),
+          name: t.workTitle(work.title, work.enTitle, work),
           ...(!data.isSensitive && {
             image: work.largeThumbnailImageURL || work.smallThumbnailImageURL,
           }),
@@ -370,7 +370,11 @@ export function SeoHubView(props: Props) {
                     {!data.isSensitive && (
                       <img
                         src={toResizedImageUrl(example.thumbnailUrl, 160)}
-                        alt={t.workTitle(example.title, example.enTitle)}
+                        alt={t.workTitle(
+                          example.title,
+                          example.enTitle,
+                          example,
+                        )}
                         loading="lazy"
                         decoding="async"
                         className="size-full object-cover"
@@ -383,7 +387,7 @@ export function SeoHubView(props: Props) {
                         to={`${prefix}/posts/${example.workId}`}
                         className="hover:underline"
                       >
-                        {t.workTitle(example.title, example.enTitle)}
+                        {t.workTitle(example.title, example.enTitle, example)}
                       </Link>
                     </h3>
                     <p className="text-muted-foreground text-xs">

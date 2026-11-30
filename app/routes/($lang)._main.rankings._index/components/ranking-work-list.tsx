@@ -71,6 +71,8 @@ export const WorkAwardListItemFragment = graphql(
         id
         title
         enTitle
+        titleTranslations { locale text }
+        sourceLocale
         accessType
         adminAccessType
         type

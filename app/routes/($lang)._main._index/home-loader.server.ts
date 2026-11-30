@@ -635,6 +635,7 @@ const query = graphql(
       id
       title
       enTitle
+      titleTranslations { locale text }
       year
       month
       day

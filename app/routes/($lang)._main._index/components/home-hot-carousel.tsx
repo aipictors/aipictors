@@ -25,6 +25,8 @@ export const HomeHotWorkFragment = graphql(
     id
     title
     enTitle
+    titleTranslations { locale text }
+    sourceLocale
     rating
     likesCount
     largeThumbnailImageURL
@@ -134,7 +136,7 @@ export function HomeHotCarousel(props: {
         className="-mx-4 flex snap-x snap-mandatory gap-3 overflow-x-auto scroll-smooth px-4 pb-1 [scrollbar-width:none] md:mx-0 md:px-0 [&::-webkit-scrollbar]:hidden"
       >
         {props.works.map((work, index) => {
-          const title = t.workTitle(work.title, work.enTitle)
+          const title = t.workTitle(work.title, work.enTitle, work)
           const isTop = index < 3
           return (
             <div

@@ -12,7 +12,7 @@ import { PostFormItemAlbum } from "~/routes/($lang)._main.new.image/components/p
 import { PostFormItemCaption } from "~/routes/($lang)._main.new.image/components/post-form-item-caption"
 import { PostFormItemCaptionPosition } from "~/routes/($lang)._main.new.image/components/post-form-item-caption-position"
 import { PostFormItemDate } from "~/routes/($lang)._main.new.image/components/post-form-item-date"
-import { PostFormItemEnglish } from "~/routes/($lang)._main.new.image/components/post-form-item-english"
+import { PostFormAutoTranslateNote } from "~/routes/($lang)._main.new.image/components/post-form-auto-translate-note"
 import { PostFormItemEvent } from "~/routes/($lang)._main.new.image/components/post-form-item-event"
 import { PostFormItemFanzaLink } from "~/routes/($lang)._main.new.image/components/post-form-item-fanza-link"
 import { PostFormItemFix } from "~/routes/($lang)._main.new.image/components/post-form-item-fix"
@@ -337,6 +337,7 @@ export function PostTextFormInput(props: Props) {
         }}
         caption={props.state.caption}
       />
+      <PostFormAutoTranslateNote />
       <PostFormItemCaptionPosition
         isCaptionBeforeBody={props.state.isCaptionBeforeBody}
         onChange={(value) => {
@@ -502,20 +503,8 @@ export function PostTextFormInput(props: Props) {
       />
       <PostFormAdvancedSection
         isCollapsed={props.isAdvancedCollapsed}
-        summary={t`英語版・許可の設定・関連リンク・宣伝作品など`}
+        summary={t`許可の設定・関連リンク・宣伝作品など`}
       >
-        <PostFormItemEnglish
-          onChangeTitle={(title) => {
-            props.dispatch({ type: "SET_EN_TITLE", payload: title })
-          }}
-          onChangeCaption={(caption) => {
-            props.dispatch({ type: "SET_EN_CAPTION", payload: caption })
-          }}
-          title={props.state.enTitle}
-          caption={props.state.enCaption}
-          sourceTitle={props.state.title}
-          sourceCaption={props.state.caption}
-        />
         <PostFormPermissionSetting
           isTagEditableChecked={props.state.useTagFeature}
           onTagEditableChange={(value) => {

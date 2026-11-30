@@ -83,7 +83,7 @@ function createStandardCardData(
   return {
     id: item.work.id,
     href: `/posts/${item.work.id}`,
-    title: content.workTitle(item.work.title, item.work.enTitle),
+    title: content.workTitle(item.work.title, item.work.enTitle, item.work),
     imageUrl:
       item.work.largeThumbnailImageURL ?? item.work.smallThumbnailImageURL,
     userName: item.work.user?.name ?? i18n._(msg`不明なユーザー`),
@@ -112,7 +112,7 @@ function createAiCardData(
   return {
     id: item.work.id,
     href: `/posts/${item.work.id}`,
-    title: content.workTitle(item.work.title, item.work.enTitle),
+    title: content.workTitle(item.work.title, item.work.enTitle, item.work),
     imageUrl:
       item.work.largeThumbnailImageURL ?? item.work.smallThumbnailImageURL,
     userName: item.work.user?.name ?? i18n._(msg`不明なユーザー`),

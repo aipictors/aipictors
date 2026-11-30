@@ -70,6 +70,8 @@ export const UserVideosItemFragment = graphql(
     id
     title
     enTitle
+    titleTranslations { locale text }
+    sourceLocale
     url
     streamUid
     smallThumbnailImageHeight

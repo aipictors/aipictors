@@ -70,7 +70,7 @@ export function HomeCroppedWorkList(props: Props) {
           {works.map((work, index) => {
             const renderContent = (isInsideInteractive: boolean) => (
               <CroppedWorkSquare
-                title={t.workTitle(work.title, work.enTitle)}
+                title={t.workTitle(work.title, work.enTitle, work)}
                 isInsideInteractive={isInsideInteractive}
                 workId={work.id}
                 imageUrl={work.smallThumbnailImageURL}
@@ -116,7 +116,7 @@ export function HomeCroppedWorkList(props: Props) {
                   </Link>
                 )}
                 <p className="overflow-hidden text-ellipsis text-nowrap font-bold text-md">
-                  {t.workTitle(work.title, work.enTitle)}
+                  {t.workTitle(work.title, work.enTitle, work)}
                 </p>
                 {work.user && (
                   <UserNameBadge
@@ -147,7 +147,7 @@ export function HomeCroppedWorkList(props: Props) {
                 className="relative overflow-hidden"
               >
                 <CroppedWorkSquare
-                  title={t.workTitle(work.title, work.enTitle)}
+                  title={t.workTitle(work.title, work.enTitle, work)}
                   isInsideInteractive={true}
                   workId={work.id}
                   imageUrl={work.smallThumbnailImageURL}
@@ -170,7 +170,7 @@ export function HomeCroppedWorkList(props: Props) {
               {work.user && props.isShowProfile && (
                 <>
                   <p className="overflow-hidden text-ellipsis text-nowrap font-bold text-md">
-                    {t.workTitle(work.title, work.enTitle)}
+                    {t.workTitle(work.title, work.enTitle, work)}
                   </p>
                   <UserNameBadge
                     userId={work.user.id}
@@ -194,6 +194,8 @@ const HomeCoppedWorkFragment = graphql(
     id
     title
     enTitle
+    titleTranslations { locale text }
+    sourceLocale
     likesCount
     isLiked
     smallThumbnailImageURL

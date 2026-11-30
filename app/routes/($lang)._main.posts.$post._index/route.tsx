@@ -326,9 +326,16 @@ export default function Work() {
     ? `${baseUrl}/users/${encodeURIComponent(data.work.user.login)}`
     : undefined
 
-  const title = t.workTitle(data.work.title, data.work.enTitle)
+  const title = t.workTitle(data.work.title, data.work.enTitle, data.work)
 
-  const descriptionRaw = t.text(data.work.description, data.work.enDescription)
+  const descriptionRaw = t.text(
+    data.work.description,
+    data.work.enDescription,
+    {
+      translations: data.work.descriptionTranslations,
+      sourceLocale: data.work.sourceLocale,
+    },
+  )
   const description =
     descriptionRaw.length > 300
       ? `${descriptionRaw.slice(0, 297)}...`

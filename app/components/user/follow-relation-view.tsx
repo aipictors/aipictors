@@ -78,6 +78,8 @@ export const FollowRelationWorkFragment = graphql(
     id
     title
     enTitle
+    titleTranslations { locale text }
+    sourceLocale
     smallThumbnailImageURL
     isLiked
     user {
@@ -516,7 +518,7 @@ function RelationCard(props: { user: RelationUser; kind: Kind }) {
               <Link to={`/posts/${work.id}`} className="block">
                 <img
                   className="aspect-square w-full rounded-md bg-muted object-cover"
-                  alt={t.workTitle(work.title, work.enTitle)}
+                  alt={t.workTitle(work.title, work.enTitle, work)}
                   src={toResizedImageUrl(work.smallThumbnailImageURL, 240)}
                   loading="lazy"
                   decoding="async"

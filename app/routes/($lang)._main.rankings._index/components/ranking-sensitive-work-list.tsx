@@ -55,6 +55,8 @@ export const SensitiveWorkAwardListItemFragment = graphql(
         id
         title
         enTitle
+        titleTranslations { locale text }
+        sourceLocale
         accessType
         adminAccessType
         type

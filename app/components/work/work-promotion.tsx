@@ -425,7 +425,7 @@ export function HomePromotionWorksSection(props: {
             isFollowee={work.user?.isFollowee}
             workId={work.id}
             imageUrl={toResizedImageUrl(work.largeThumbnailImageURL, 640)}
-            title={t.workTitle(work.title, work.enTitle)}
+            title={t.workTitle(work.title, work.enTitle, work)}
             userLogin={work.user?.login}
             userName={work.user?.name}
             userIconUrl={work.user?.iconUrl}
@@ -442,7 +442,7 @@ export function HomePromotionWorksSection(props: {
             className={layout.hiddenClassName(works.length + index)}
             workId={work.id}
             imageUrl={toResizedImageUrl(work.largeThumbnailImageURL, 640)}
-            title={t.workTitle(work.title, work.enTitle)}
+            title={t.workTitle(work.title, work.enTitle, work)}
             userLogin={work.user?.login}
             userName={work.user?.name}
             userIconUrl={work.user?.iconUrl}
@@ -496,6 +496,8 @@ export const PromotionPickWorkFragment = graphql(
     id
     title
     enTitle
+    titleTranslations { locale text }
+    sourceLocale
     largeThumbnailImageURL
     relatedUrl
     user {

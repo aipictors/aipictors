@@ -58,7 +58,7 @@ export default function PopularWorks() {
           path: "/popular",
           lang: params.lang,
           items: data.works.map((work) => ({
-            name: t.workTitle(work.title, work.enTitle),
+            name: t.workTitle(work.title, work.enTitle, work),
             path: `/posts/${work.id}`,
           })),
         })}

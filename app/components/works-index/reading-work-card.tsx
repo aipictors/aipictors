@@ -14,6 +14,8 @@ export const ReadingWorkFragment = graphql(
     id
     title
     enTitle
+    titleTranslations { locale text }
+    sourceLocale
     description
     rating
     likesCount
@@ -86,7 +88,7 @@ export function ReadingWorkCard(props: Props) {
       <div className="flex min-w-0 flex-1 flex-col gap-1">
         <h3 className="font-bold text-sm leading-snug md:text-base">
           <Link to={props.to} className="line-clamp-2 hover:underline">
-            {t.workTitle(work.title, work.enTitle)}
+            {t.workTitle(work.title, work.enTitle, work)}
           </Link>
         </h3>
         {work.excerpt !== "" && (

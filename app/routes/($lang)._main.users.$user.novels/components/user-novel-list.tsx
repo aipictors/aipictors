@@ -63,7 +63,7 @@ export function UserNovelList(props: Props) {
           <TextWorkCard
             key={work.id}
             id={work.id}
-            title={t.workTitle(work.title, work.enTitle)}
+            title={t.workTitle(work.title, work.enTitle, work)}
             description={work.description ?? null}
             thumbnailUrl={work.smallThumbnailImageURL}
             likesCount={work.likesCount}
@@ -80,6 +80,8 @@ export const UserNovelsItemFragment = graphql(
     smallThumbnailImageURL
     title
     enTitle
+    titleTranslations { locale text }
+    sourceLocale
     likesCount
     description
     isLiked

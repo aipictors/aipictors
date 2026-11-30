@@ -51,7 +51,7 @@ export function HomePromotionStrip(props: Props) {
           <div key={work.id} className="w-36 shrink-0 snap-start sm:w-44">
             <CroppedWorkSquare
               workId={work.id}
-              title={t.workTitle(work.title, work.enTitle)}
+              title={t.workTitle(work.title, work.enTitle, work)}
               imageUrl={work.smallThumbnailImageURL}
               imageWidth={work.smallThumbnailImageWidth}
               imageHeight={work.smallThumbnailImageHeight}
@@ -66,7 +66,7 @@ export function HomePromotionStrip(props: Props) {
               onSelect={props.onSelect}
             />
             <p className="mt-1 truncate font-bold text-xs">
-              {t.workTitle(work.title, work.enTitle)}
+              {t.workTitle(work.title, work.enTitle, work)}
             </p>
             <p className="flex items-center justify-between gap-1 text-[11px] text-muted-foreground">
               <span className="truncate">{work.user?.name}</span>

@@ -200,6 +200,7 @@ const dailyThemesQuery = graphql(
       id
       title
       enTitle
+      titleTranslations { locale text }
       note
       dateText
       year

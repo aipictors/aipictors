@@ -606,7 +606,7 @@ function FeedContent({
                                 work.largeThumbnailImageURL,
                                 640,
                               )}
-                              alt={t.workTitle(work.title, work.enTitle)}
+                              alt={t.workTitle(work.title, work.enTitle, work)}
                               className="w-full rounded-md"
                             />
                           </button>
@@ -617,7 +617,7 @@ function FeedContent({
                                 work.largeThumbnailImageURL,
                                 640,
                               )}
-                              alt={t.workTitle(work.title, work.enTitle)}
+                              alt={t.workTitle(work.title, work.enTitle, work)}
                               className="w-full rounded-md"
                             />
                           </Link>
@@ -649,6 +649,7 @@ function FeedContent({
                                         alt={t.workTitle(
                                           work.title,
                                           work.enTitle,
+                                          work,
                                         )}
                                         className="w-full rounded-md"
                                       />
@@ -659,9 +660,14 @@ function FeedContent({
                         )}
                       </div>
                       <div className="font-semibold text-md">
-                        {t.workTitle(work.title, work.enTitle)}
+                        {t.workTitle(work.title, work.enTitle, work)}
                       </div>
-                      <div>{t.text(work.description, work.enDescription)}</div>
+                      <div>
+                        {t.text(work.description, work.enDescription, {
+                          translations: work.descriptionTranslations,
+                          sourceLocale: work.sourceLocale,
+                        })}
+                      </div>
                       <div className="flex items-center space-x-4">
                         <div className="flex items-center">
                           <LikeButton
@@ -747,9 +753,12 @@ const workFieldsFragment = graphql(
     id
     title
     enTitle
+    titleTranslations { locale text }
+    sourceLocale
     largeThumbnailImageURL
     description
     enDescription
+    descriptionTranslations { locale text }
     tagNames
     enTagNames
     isLiked

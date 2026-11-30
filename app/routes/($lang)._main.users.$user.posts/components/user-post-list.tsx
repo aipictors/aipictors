@@ -74,7 +74,10 @@ export const UserPostsItemFragment = graphql(
     id
     title
     enTitle
+    titleTranslations { locale text }
+    sourceLocale
     enDescription
+    descriptionTranslations { locale text }
     accessType
     adminAccessType
     type
