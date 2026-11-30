@@ -146,7 +146,8 @@ export function GenerationTaskSheetViewContent(props: Props) {
         <div
           className={cn("h-full min-h-0 px-4 pt-4 pb-0", {
             "mx-auto w-full": props.isListFullSize,
-            "max-h-[88vh]": props.isScroll,
+            // ダイアログ: 画像の上と左右は 12px にそろえ、最後の行が下の縁にくっつかないよう下にも余白を入れる
+            "max-h-[88vh] px-3 pt-3 pb-4": props.isScroll,
           })}
         >
           <SwipeArea
@@ -158,13 +159,24 @@ export function GenerationTaskSheetViewContent(props: Props) {
             }}
           >
             <div
-              className="!h-full relative flex max-h-full min-h-0 items-center justify-center overflow-hidden rounded-xl bg-background px-3 pt-3 pb-0"
+              className={cn(
+                "!h-full relative flex max-h-full min-h-0 items-center justify-center overflow-hidden rounded-xl bg-background",
+                // ダイアログでは画像のまわりの内側の余白をなくし、下のボタンと左右の端をそろえる
+                props.isScroll
+                  ? "rounded-lg bg-muted/40 p-0"
+                  : "px-3 pt-3 pb-0",
+              )}
               style={{ height: "100%" }}
             >
               {/* 前ボタン */}
               {canPrevTask() && (
                 <Button
-                  className="absolute top-[50%] left-8"
+                  className={cn(
+                    "absolute top-[50%]",
+                    props.isScroll
+                      ? "-translate-y-1/2 left-2 z-10 rounded-full bg-background/70 backdrop-blur-sm hover:bg-background"
+                      : "left-8",
+                  )}
                   variant={"ghost"}
                   size={"icon"}
                   onClick={props.onPrevTask}
@@ -286,7 +298,12 @@ export function GenerationTaskSheetViewContent(props: Props) {
               {/* 次ボタン */}
               {canNextTask() && (
                 <Button
-                  className="absolute top-[50%] right-8"
+                  className={cn(
+                    "absolute top-[50%]",
+                    props.isScroll
+                      ? "-translate-y-1/2 right-2 z-10 rounded-full bg-background/70 backdrop-blur-sm hover:bg-background"
+                      : "right-8",
+                  )}
                   variant={"ghost"}
                   size={"icon"}
                   onClick={props.onNextTask}
@@ -298,7 +315,7 @@ export function GenerationTaskSheetViewContent(props: Props) {
           </SwipeArea>
           {props.task.status !== "RESERVED" && (
             <>
-              <div className="flex flex-wrap gap-x-2 gap-y-2 pt-2">
+              <div className="flex flex-wrap gap-2 pt-3">
                 <GenerationMenuButton
                   title={
                     props.rating > 0
@@ -345,7 +362,7 @@ export function GenerationTaskSheetViewContent(props: Props) {
                 </GenerationReferenceDialog>
               </div>
               {/* 削除は 2 行目の先頭に置く（スマホで 1 行目からあふれ、削除だけが改行されて横が空く） */}
-              <div className="flex flex-wrap gap-x-2 gap-y-2 pt-2">
+              <div className="flex flex-wrap gap-2 pt-2">
                 <GenerationTaskDeleteMemoConfirmDialog
                   onDelete={props.onDelete}
                   isDeletedLoading={props.isDeletedLoading}
@@ -382,10 +399,10 @@ export function GenerationTaskSheetViewContent(props: Props) {
                   isLoading={props.isProtectedLoading}
                 />
               </div>
-              <div className="py-2">
+              <div className="py-3">
                 <Separator />
               </div>
-              <div className="my-4 flex flex-wrap items-start justify-end gap-2">
+              <div className="flex flex-wrap items-start justify-end gap-2">
                 <StarRating
                   // 星は 5 つを 1 行に保つ（AI修正の説明と並ぶと 3・2 に折り返されていた）
                   className="flex shrink-0"
@@ -410,7 +427,7 @@ export function GenerationTaskSheetViewContent(props: Props) {
                   </p>
                 </div>
               </div>
-              <div className="py-2">
+              <div className="py-3">
                 <Separator />
               </div>
             </>
@@ -427,18 +444,20 @@ export function GenerationTaskSheetViewContent(props: Props) {
               <p>{extractStringBeforeComma(props.task.model?.name)}</p>
             </div>
           </div>
-          <div className="py-0">
+          <div className="py-2">
             <Separator />
           </div>
           <div className="space-y-2">
-            <p className="font-bold">{t`prompt`}</p>
+            <div className="flex items-center justify-between gap-2">
+              <p className="font-bold">{t`prompt`}</p>
+              <CopyButton text={props.task.prompt} />
+            </div>
             <AutoResizeTextarea
               disabled={true}
               className="max-h-24 w-[100%] overflow-y-auto rounded-md border p-2 text-sm disabled:opacity-100"
             >
               {props.task.prompt}
             </AutoResizeTextarea>
-            <CopyButton text={props.task.prompt} />
           </div>
           <div className="py-2">
             <Separator />
@@ -446,14 +465,16 @@ export function GenerationTaskSheetViewContent(props: Props) {
           {props.task.promptsText && (
             <>
               <div className="space-y-2">
-                <p className="font-bold">{t`元の文章`}</p>
+                <div className="flex items-center justify-between gap-2">
+                  <p className="font-bold">{t`元の文章`}</p>
+                  <CopyButton text={props.task.promptsText} />
+                </div>
                 <AutoResizeTextarea
                   disabled={true}
                   className="max-h-24 w-[100%] overflow-y-auto rounded-md border p-2 text-sm disabled:opacity-100"
                 >
                   {props.task.promptsText}
                 </AutoResizeTextarea>
-                <CopyButton text={props.task.promptsText} />
               </div>
               <div className="py-2">
                 <Separator />
@@ -461,15 +482,16 @@ export function GenerationTaskSheetViewContent(props: Props) {
             </>
           )}
           <div className="space-y-2">
-            <p className="font-bold">{t`NegativePrompt`}</p>
+            <div className="flex items-center justify-between gap-2">
+              <p className="font-bold">{t`NegativePrompt`}</p>
+              <CopyButton text={props.task.negativePrompt} />
+            </div>
             <AutoResizeTextarea
               disabled={true}
               className="max-h-24 w-[100%] overflow-y-auto rounded-md border p-2 text-sm disabled:opacity-100"
             >
               {props.task.negativePrompt}
             </AutoResizeTextarea>
-
-            <CopyButton text={props.task.negativePrompt} />
           </div>
           <div className="py-2">
             <Separator />

@@ -97,7 +97,8 @@ export function GenerationTaskDialogButton(props: Props) {
             setIsOpen((prev) => (prev !== isOpen ? isOpen : prev))
           }}
         >
-          <DialogContent className="flex flex-col gap-0 p-0">
+          {/* スマホでは画面の端からの余白を 8px にして、画像を大きく見せる */}
+          <DialogContent className="top-2 flex max-h-[calc(100dvh-1rem)] w-[calc(100%-1rem)] flex-col gap-0 p-0 sm:max-h-[calc(100dvh-2rem)]">
             <GenerationTaskSheetView
               isScroll={true}
               task={props.task}
