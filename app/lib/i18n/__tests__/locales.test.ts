@@ -72,6 +72,10 @@ describe("hreflang", () => {
     ).toEqual([
       { hreflang: "ja", href: `${SITE_URL}/events?page=2` },
       { hreflang: "en", href: `${SITE_URL}/en/events?page=2` },
+      ...LOCALES.slice(2).map((locale) => ({
+        hreflang: locale.hreflang,
+        href: `${SITE_URL}/${locale.pathPrefix}/events?page=2`,
+      })),
       { hreflang: "x-default", href: `${SITE_URL}/en/events?page=2` },
     ])
   })
@@ -89,14 +93,15 @@ describe("og:locale", () => {
       .map((tag) => ("content" in tag ? tag.content : null))
 
   test("今の言語と、ほかの言語を alternate に出す", () => {
-    expect(ogLocales("ja")).toEqual(["ja_JP", "en_US"])
-    expect(ogLocales("en")).toEqual(["en_US", "ja_JP"])
-    expect(ogLocales(undefined)).toEqual(["ja_JP", "en_US"])
+    const others = LOCALES.slice(2).map((locale) => locale.ogLocale)
+    expect(ogLocales("ja")).toEqual(["ja_JP", "en_US", ...others])
+    expect(ogLocales("en")).toEqual(["en_US", "ja_JP", ...others])
+    expect(ogLocales(undefined)).toEqual(["ja_JP", "en_US", ...others])
     expect(getLocaleConfig("en").ogLocale).toBe("en_US")
   })
 })
 
-describe("検索に載せていない言語（韓国語・繁体字の中国語）", () => {
+describe("日本語・英語以外の言語（韓国語・繁体字の中国語など）", () => {
   const robots = (lang?: string) =>
     createMeta({ title: "t", enTitle: "t" }, undefined, lang).find(
       (tag) => "name" in tag && tag.name === "robots",
@@ -135,21 +140,23 @@ describe("検索に載せていない言語（韓国語・繁体字の中国語�
     expect(getLocaleConfig("pt").hreflang).toBe("pt-BR")
   })
 
-  test("noindex にして、hreflang・og:locale:alternate に出さない", () => {
-    expect(robots("ko")).toEqual({ name: "robots", content: "noindex, follow" })
-    expect(robots("zh-hant")).toEqual({
-      name: "robots",
-      content: "noindex, follow",
-    })
-    expect(robots("en")).toEqual({
-      name: "robots",
-      content: "index, follow, max-image-preview:large",
-    })
+  test("全言語を検索に載せ、hreflang・og:locale:alternate で互いに案内する", () => {
+    for (const lang of ["ko", "zh-hant", "en", "th"]) {
+      expect(robots(lang)).toEqual({
+        name: "robots",
+        content: "index, follow, max-image-preview:large",
+      })
+    }
+    const hreflangs = buildAlternateLocaleUrls(
+      "/ko/events",
+      SITE_URL,
+    ).alternates.map((item) => item.hreflang)
+    expect(hreflangs).toHaveLength(17)
+    expect(hreflangs.slice(0, 4)).toEqual(["ja", "en", "zh-Hant", "ko"])
+    expect(hreflangs.at(-1)).toBe("x-default")
     expect(
-      buildAlternateLocaleUrls("/ko/events", SITE_URL).alternates.map(
-        (item) => item.hreflang,
-      ),
-    ).toEqual(["ja", "en", "x-default"])
+      buildAlternateLocaleUrls("/ko/events", SITE_URL).alternates.at(-1)?.href,
+    ).toBe(`${SITE_URL}/en/events`)
     expect(buildAlternateLocaleUrls("/ko/events", SITE_URL).canonical).toBe(
       `${SITE_URL}/ko/events`,
     )
@@ -158,6 +165,7 @@ describe("検索に載せていない言語（韓国語・繁体字の中国語�
         (tag) => "property" in tag && tag.property?.startsWith("og:locale"),
       )
       .map((tag) => ("content" in tag ? tag.content : null))
-    expect(ogLocales).toEqual(["ko_KR", "ja_JP", "en_US"])
+    expect(ogLocales).toHaveLength(16)
+    expect(ogLocales.slice(0, 3)).toEqual(["ko_KR", "ja_JP", "en_US"])
   })
 })

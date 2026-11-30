@@ -74,8 +74,8 @@ describe("日本語だけのページ（解説記事）", () => {
   })
 })
 
-describe("作品の詳細ページ（英語版は noindex）", () => {
-  test("日本語・英語・R18 とも hreflang を出さない", () => {
+describe("作品の詳細ページ（訳のある言語版だけ検索に載せる）", () => {
+  test("載せる言語を渡されなければ hreflang を出さない（R18 の作品ページなど）", () => {
     for (const path of [
       "/posts/123",
       "/en/posts/123",
@@ -88,11 +88,49 @@ describe("作品の詳細ページ（英語版は noindex）", () => {
     }
   })
 
-  test("作品の一覧などは今までどおり hreflang を出す", () => {
-    for (const path of ["/posts", "/posts/2d", "/en", "/tags/猫"]) {
-      expect(buildAlternateLocaleUrls(path, SITE_URL).hasLocaleAlternates).toBe(
-        true,
-      )
+  test("訳のある言語版だけを hreflang で案内する", () => {
+    const urls = buildAlternateLocaleUrls("/de/posts/123", SITE_URL, "", [
+      "ja",
+      "en",
+      "de",
+    ])
+    expect(urls.hasLocaleAlternates).toBe(true)
+    expect(urls.canonical).toBe(`${SITE_URL}/de/posts/123`)
+    expect(urls.alternates).toEqual([
+      { hreflang: "ja", href: `${SITE_URL}/posts/123` },
+      { hreflang: "en", href: `${SITE_URL}/en/posts/123` },
+      { hreflang: "de", href: `${SITE_URL}/de/posts/123` },
+      { hreflang: "x-default", href: `${SITE_URL}/en/posts/123` },
+    ])
+  })
+
+  test("訳のない言語版（noindex）と、ほかの言語版がない作品は hreflang を出さない", () => {
+    expect(
+      buildAlternateLocaleUrls("/ko/posts/123", SITE_URL, "", ["ja", "en"])
+        .hasLocaleAlternates,
+    ).toBe(false)
+    expect(
+      buildAlternateLocaleUrls("/posts/123", SITE_URL, "", ["ja"])
+        .hasLocaleAlternates,
+    ).toBe(false)
+  })
+
+  test("英語版のない作品の x-default は日本語版", () => {
+    const urls = buildAlternateLocaleUrls("/posts/123", SITE_URL, "", [
+      "ja",
+      "ko",
+    ])
+    expect(urls.alternates.at(-1)).toEqual({
+      hreflang: "x-default",
+      href: `${SITE_URL}/posts/123`,
+    })
+  })
+
+  test("作品の一覧などは全言語の hreflang を出す", () => {
+    for (const path of ["/posts", "/posts/2d", "/en", "/tags/猫", "/es/rankings"]) {
+      const urls = buildAlternateLocaleUrls(path, SITE_URL)
+      expect(urls.hasLocaleAlternates).toBe(true)
+      expect(urls.alternates).toHaveLength(17)
     }
     expect(
       buildAlternateLocaleUrls("/guides/prompt-basics", SITE_URL)

@@ -4699,6 +4699,11 @@ msgstr "모든 태그"
 msgid "関連するタグ"
 msgstr "관련 태그"
 
+#: app/routes/($lang)._main.posts.$post._index/utils/work-meta-description.ts
+msgctxt "meta"
+msgid "「{title}」は「{userName}」さんがAipictorsに投稿した{style}です。"
+msgstr "Aipictors에 올라온 {userName} 님의 {style} ‘{title}’"
+
 #: app/routes/($lang).settings.followed.tags/components/followed-tag-editor.tsx
 msgctxt "Failed"
 msgid "追加できませんでした"
@@ -12634,6 +12639,11 @@ msgstr "{0}년 인기 작품 더 보기"
 msgid "タグに「コラム」が付いていないコラムも、こちらにまとめて並んでいます"
 msgstr "‘칼럼’ 태그가 붙지 않은 칼럼도 여기에 함께 모아 두었어요"
 
+#: app/routes/($lang)._main.posts.$post._index/utils/work-meta-description.ts
+msgctxt "meta"
+msgid "プロンプトも公開されています。"
+msgstr "프롬프트도 공개되어 있어요."
+
 #: app/routes/($lang)._main.help._index/components/help-sections.ts
 msgid "AIで描く"
 msgstr "AI로 만들기"
@@ -13345,6 +13355,11 @@ msgstr "샘플 이미지 2"
 #: app/routes/($lang)._main.admin.ai-models/route.tsx
 msgid "統合しました"
 msgstr "통합했어요"
+
+#: app/routes/($lang)._main.posts.$post._index/utils/work-meta-description.ts
+msgctxt "meta"
+msgid "AI動画"
+msgstr "AI 동영상"
 
 #: app/components/guides/guide-article-view.tsx
 #: app/components/seo-hubs/seo-hub-view.tsx
@@ -15903,6 +15918,11 @@ msgstr "무료 코인(무상)으로 1회"
 msgid "新着のAIイラスト・AI画像"
 msgstr "새로운 AI 일러스트와 이미지"
 
+#: app/routes/($lang)._main.posts.$post._index/utils/work-meta-description.ts
+msgctxt "meta"
+msgid "AI小説"
+msgstr "AI 소설"
+
 #: app/routes/($lang)._main.help._index/components/help-quick-facts.tsx
 msgid "宣伝枠の特典"
 msgstr "홍보 슬롯 혜택"
@@ -17225,6 +17245,11 @@ msgstr "{0} 소개"
 msgid "コイン履歴"
 msgstr "코인 기록"
 
+#: app/routes/($lang)._main.posts.$post._index/utils/work-meta-description.ts
+msgctxt "meta"
+msgid "「{title}」はAipictorsに投稿された{style}です。"
+msgstr "Aipictors에 올라온 {style} ‘{title}’"
+
 #: app/routes/($lang).events.halloween-2024/route.tsx
 msgid "2024年8月17日(土)～8月24日(土)23:59"
 msgstr "2024년 8월 17일(토) ~ 8월 24일(토) 23:59"
@@ -18251,6 +18276,11 @@ msgstr "생성 방식이 바뀌었어요"
 #: app/routes/($lang).settings.account.withdrawal/components/account-leave-flow.tsx
 msgid "次へ"
 msgstr "다음"
+
+#: app/routes/($lang)._main.posts.$post._index/utils/work-meta-description.ts
+msgctxt "meta"
+msgid "AIフォト"
+msgstr "AI 사진"
 
 #: app/routes/($lang)._main.posts.$post._index/components/work-action-menu.tsx
 msgid "投稿者に通知を送信しました"
@@ -19861,6 +19891,11 @@ msgstr "SDXL, Illustrious, NoobAI, Pony 등의 LoRA 및 체크포인트를 찾�
 #: app/routes/($lang).r.albums._index/route.tsx
 msgid "すべての年齢制限"
 msgstr "모든 연령 제한"
+
+#: app/routes/($lang)._main.posts.$post._index/utils/work-meta-description.ts
+msgctxt "meta"
+msgid "AIイラスト"
+msgstr "AI 일러스트"
 
 #: app/utils/leave-survey.ts
 msgid "3分くらい"

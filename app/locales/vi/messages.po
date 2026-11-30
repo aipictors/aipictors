@@ -4700,6 +4700,11 @@ msgstr "Danh sách thẻ"
 msgid "関連するタグ"
 msgstr "Thẻ liên quan"
 
+#: app/routes/($lang)._main.posts.$post._index/utils/work-meta-description.ts
+msgctxt "meta"
+msgid "「{title}」は「{userName}」さんがAipictorsに投稿した{style}です。"
+msgstr "{style} “{title}” của {userName} trên Aipictors."
+
 #: app/routes/($lang).settings.followed.tags/components/followed-tag-editor.tsx
 msgctxt "Failed"
 msgid "追加できませんでした"
@@ -12636,6 +12641,11 @@ msgstr "Xem thêm các tác phẩm phổ biến năm {0}"
 msgid "タグに「コラム」が付いていないコラムも、こちらにまとめて並んでいます"
 msgstr "Các bài viết không có thẻ “column” cũng được tổng hợp tại đây"
 
+#: app/routes/($lang)._main.posts.$post._index/utils/work-meta-description.ts
+msgctxt "meta"
+msgid "プロンプトも公開されています。"
+msgstr "Prompt được công khai."
+
 #: app/routes/($lang)._main.help._index/components/help-sections.ts
 msgid "AIで描く"
 msgstr "Vẽ bằng AI"
@@ -13347,6 +13357,11 @@ msgstr "Ảnh tham khảo 2"
 #: app/routes/($lang)._main.admin.ai-models/route.tsx
 msgid "統合しました"
 msgstr "Đã hợp nhất"
+
+#: app/routes/($lang)._main.posts.$post._index/utils/work-meta-description.ts
+msgctxt "meta"
+msgid "AI動画"
+msgstr "Video AI"
 
 #: app/components/guides/guide-article-view.tsx
 #: app/components/seo-hubs/seo-hub-view.tsx
@@ -15905,6 +15920,11 @@ msgstr "Quay 1 lần bằng xu miễn phí"
 msgid "新着のAIイラスト・AI画像"
 msgstr "Minh họa và hình ảnh AI mới"
 
+#: app/routes/($lang)._main.posts.$post._index/utils/work-meta-description.ts
+msgctxt "meta"
+msgid "AI小説"
+msgstr "Truyện AI"
+
 #: app/routes/($lang)._main.help._index/components/help-quick-facts.tsx
 msgid "宣伝枠の特典"
 msgstr "Đặc quyền vị trí quảng bá"
@@ -17227,6 +17247,11 @@ msgstr "Về {0}"
 msgid "コイン履歴"
 msgstr "Lịch sử xu"
 
+#: app/routes/($lang)._main.posts.$post._index/utils/work-meta-description.ts
+msgctxt "meta"
+msgid "「{title}」はAipictorsに投稿された{style}です。"
+msgstr "{style} “{title}” trên Aipictors."
+
 #: app/routes/($lang).events.halloween-2024/route.tsx
 msgid "2024年8月17日(土)～8月24日(土)23:59"
 msgstr "17 tháng 8 năm 2024 (T7) – 24 tháng 8 năm 2024 (T7) 23:59"
@@ -18253,6 +18278,11 @@ msgstr "Cơ chế tạo ảnh đã thay đổi"
 #: app/routes/($lang).settings.account.withdrawal/components/account-leave-flow.tsx
 msgid "次へ"
 msgstr "Tiếp theo"
+
+#: app/routes/($lang)._main.posts.$post._index/utils/work-meta-description.ts
+msgctxt "meta"
+msgid "AIフォト"
+msgstr "Ảnh AI"
 
 #: app/routes/($lang)._main.posts.$post._index/components/work-action-menu.tsx
 msgid "投稿者に通知を送信しました"
@@ -19863,6 +19893,11 @@ msgstr "Tìm LoRA và checkpoint cho SDXL, Illustrious, NoobAI, Pony và nhiều
 #: app/routes/($lang).r.albums._index/route.tsx
 msgid "すべての年齢制限"
 msgstr "Mọi độ tuổi"
+
+#: app/routes/($lang)._main.posts.$post._index/utils/work-meta-description.ts
+msgctxt "meta"
+msgid "AIイラスト"
+msgstr "Tranh minh họa AI"
 
 #: app/utils/leave-survey.ts
 msgid "3分くらい"

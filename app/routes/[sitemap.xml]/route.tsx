@@ -9,7 +9,7 @@ import {
 
 /**
  * サイトマップのインデックス
- * 固定ページ・タグ・モデルと、投稿日ごとの作品のサイトマップをまとめる
+ * 固定ページ・タグ・モデルと、投稿日ごとの作品のサイトマップをまとめる（日本語・英語以外の言語版は *-intl.xml）
  */
 export async function loader({ request, context }: LoaderFunctionArgs) {
   return withEdgeCache(request, context.cloudflare?.ctx?.waitUntil?.bind(context.cloudflare.ctx), async () => {
@@ -18,6 +18,7 @@ export async function loader({ request, context }: LoaderFunctionArgs) {
       { loc: `${SITE_URL}/sitemaps/pages.xml` },
       { loc: `${SITE_URL}/sitemaps/prompts.xml` },
       { loc: `${SITE_URL}/sitemaps/tags.xml` },
+      { loc: `${SITE_URL}/sitemaps/tags-intl.xml` },
       { loc: `${SITE_URL}/sitemaps/sensitive-tags.xml` },
       { loc: `${SITE_URL}/sitemaps/models.xml` },
       { loc: `${SITE_URL}/sitemaps/users.xml` },
@@ -26,6 +27,10 @@ export async function loader({ request, context }: LoaderFunctionArgs) {
       })),
       ...dates.map((date) => ({
         loc: `${SITE_URL}/sitemaps/r-works-${date}.xml`,
+      })),
+      // 日本語・英語以外の言語版（タイトルの訳がある作品だけ）
+      ...dates.map((date) => ({
+        loc: `${SITE_URL}/sitemaps/works-${date}-intl.xml`,
       })),
     ]
     return xmlResponse(toSitemapIndexXml(sitemaps), 60 * 60)

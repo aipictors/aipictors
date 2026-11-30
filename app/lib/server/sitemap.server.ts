@@ -1,5 +1,11 @@
 import { config } from "~/config"
 import {
+  DEFAULT_LOCALE,
+  INTERNATIONAL_LOCALE,
+  LOCALES,
+  type SupportedLocale,
+} from "~/lib/i18n/locales"
+import {
   buildLocaleAlternates,
   buildLocalePath,
   isJaOnlyPath,
@@ -8,7 +14,7 @@ import {
 } from "~/utils/locale-path"
 import { fetchPublicUserModels } from "~/lib/server/user-models.server"
 import type { UserModel } from "~/lib/user-models/types"
-import { createContentText } from "~/hooks/use-content-text"
+import { getIndexedTagLocales } from "~/utils/content-locale-index"
 import { isSuggestableSensitiveTag } from "~/utils/sensitive-tag-filter"
 
 /**
@@ -33,10 +39,33 @@ type SitemapUrl = {
   lastmod?: string
   changefreq?: "always" | "hourly" | "daily" | "weekly" | "monthly"
   priority?: number
-  images?: { loc: string; title?: string; enTitle?: string }[]
-  /** false なら英語の URL を載せない（英語名のないタグのページなど、英語版が日本語版と同じ中身のもの） */
-  hasEnglish?: boolean
+  /** titles は言語ごとの画像のタイトル（なければ title） */
+  images?: {
+    loc: string
+    title?: string
+    titles?: Partial<Record<SupportedLocale, string>>
+  }[]
+  /**
+   * 検索に載せる言語版（app/utils/content-locale-index.ts）。省略すると検索に載せる全言語。
+   * 作品の詳細ページは渡したときだけ言語版を載せる
+   */
+  locales?: readonly SupportedLocale[]
 }
+
+/** 日本語と英語の URL を載せるサイトマップ（今までのファイル） */
+export const PRIMARY_SITEMAP_LOCALES: readonly SupportedLocale[] = [
+  DEFAULT_LOCALE,
+  INTERNATIONAL_LOCALE,
+]
+
+/** ほかの言語の URL を載せるサイトマップ（*-intl.xml） */
+export const INTL_SITEMAP_LOCALES: readonly SupportedLocale[] = LOCALES.map(
+  (locale) => locale.code,
+).filter((code) => !PRIMARY_SITEMAP_LOCALES.includes(code))
+
+/** 1 ファイルの上限（URL 5 万件・50MB）。余裕を持たせて、超える分は載せない */
+const MAX_URLS_PER_SITEMAP = 50_000
+const MAX_BYTES_PER_SITEMAP = 45 * 1024 * 1024
 
 const escapeXml = (value: string) =>
   value
@@ -50,72 +79,102 @@ const escapeXml = (value: string) =>
     .replace(/[\u0000-\u0008\u000B\u000C\u000E-\u001F]/g, "")
 
 /**
- * 日本語と英語の両方の URL を、互いの別言語版として載せる（hreflang）
+ * 各言語版の URL を、互いの別言語版として載せる（hreflang）。
+ * fileLocales はこのファイルに <loc> を載せる言語（hreflang にはファイルに関係なく全部の言語版を出す）
  */
-const toLocalizedUrls = (url: SitemapUrl) => {
+const toLocalizedUrls = (
+  url: SitemapUrl,
+  fileLocales: readonly SupportedLocale[],
+) => {
   const path = url.loc.slice(SITE_URL.length) || "/"
-  // R18 のページ・日本語だけのページ（解説記事）・作品の詳細ページ（英語版は noindex）は英語の検索に広げない
+  const jaOnly = fileLocales.includes(DEFAULT_LOCALE)
+    ? [{ url, loc: url.loc, alternates: "" }]
+    : []
+  // R18 のページ・日本語だけのページ（解説記事）は日本語の URL だけ（言語版の検索に広げない）。
+  // 作品の詳細ページは、載せる言語を渡されたときだけ言語版を載せる
   if (
     parseLocalePath(path).isSensitive ||
     isJaOnlyPath(path) ||
-    isWorkDetailPath(path) ||
-    url.hasEnglish === false
+    (isWorkDetailPath(path) && url.locales === undefined)
   ) {
-    return [{ url, loc: url.loc, alternates: "" }]
+    return jaOnly
   }
-  const ja = `${SITE_URL}${buildLocalePath("ja", path)}`
-  const en = `${SITE_URL}${buildLocalePath("en", path)}`
+  const locales = LOCALES.filter(
+    (locale) =>
+      locale.isIndexed &&
+      (url.locales === undefined || url.locales.includes(locale.code)),
+  ).map((locale) => locale.code)
+  if (locales.length <= 1) {
+    return locales.includes(DEFAULT_LOCALE) ? jaOnly : []
+  }
   const alternates = buildLocaleAlternates(
     (locale) => `${SITE_URL}${buildLocalePath(locale, path)}`,
+    locales,
   )
     .map(
       (alternate) =>
         `<xhtml:link rel="alternate" hreflang="${alternate.hreflang}" href="${escapeXml(alternate.href)}"/>`,
     )
     .join("")
-  return [
-    { url, loc: ja, alternates },
-    {
+  return locales
+    .filter((locale) => fileLocales.includes(locale))
+    .map((locale) => ({
       url: {
         ...url,
         images: url.images?.map((image) => ({
           ...image,
-          title: image.enTitle || image.title,
+          title: image.titles?.[locale] || image.title,
         })),
       },
-      loc: en,
+      loc: `${SITE_URL}${buildLocalePath(locale, path)}`,
       alternates,
-    },
-  ]
+    }))
 }
 
-export function toUrlSetXml(urls: SitemapUrl[]): string {
-  const body = urls
-    .flatMap(toLocalizedUrls)
-    .map(({ url, loc, alternates }) => {
-      const parts = [`<loc>${escapeXml(loc)}</loc>`, alternates]
-      if (url.lastmod) parts.push(`<lastmod>${url.lastmod}</lastmod>`)
-      if (url.changefreq)
-        parts.push(`<changefreq>${url.changefreq}</changefreq>`)
-      if (url.priority !== undefined) {
-        parts.push(`<priority>${url.priority.toFixed(1)}</priority>`)
-      }
-      for (const image of url.images ?? []) {
-        parts.push(
-          `<image:image><image:loc>${escapeXml(image.loc)}</image:loc>${
-            image.title
-              ? `<image:title>${escapeXml(image.title.slice(0, 200))}</image:title>`
-              : ""
-          }</image:image>`,
-        )
-      }
-      return `<url>${parts.join("")}</url>`
-    })
-    .join("\n")
+/**
+ * @param options.locales このファイルに <loc> を載せる言語（省略すると全言語）
+ */
+export function toUrlSetXml(
+  urls: SitemapUrl[],
+  options: { locales?: readonly SupportedLocale[] } = {},
+): string {
+  const fileLocales = options.locales ?? LOCALES.map((locale) => locale.code)
+  const entries: string[] = []
+  let bytes = 0
+  for (const { url, loc, alternates } of urls.flatMap((item) =>
+    toLocalizedUrls(item, fileLocales),
+  )) {
+    const parts = [`<loc>${escapeXml(loc)}</loc>`, alternates]
+    if (url.lastmod) parts.push(`<lastmod>${url.lastmod}</lastmod>`)
+    if (url.changefreq) parts.push(`<changefreq>${url.changefreq}</changefreq>`)
+    if (url.priority !== undefined) {
+      parts.push(`<priority>${url.priority.toFixed(1)}</priority>`)
+    }
+    for (const image of url.images ?? []) {
+      parts.push(
+        `<image:image><image:loc>${escapeXml(image.loc)}</image:loc>${
+          image.title
+            ? `<image:title>${escapeXml(image.title.slice(0, 200))}</image:title>`
+            : ""
+        }</image:image>`,
+      )
+    }
+    const entry = `<url>${parts.join("")}</url>`
+    // 上限を超える分は載せない（UTF-8 のバイト数。ASCII 以外は 3 バイトとして多めに見る）
+    bytes += entry.length + (entry.match(/[^\p{ASCII}]/gu)?.length ?? 0) * 2
+    if (
+      entries.length >= MAX_URLS_PER_SITEMAP ||
+      bytes > MAX_BYTES_PER_SITEMAP
+    ) {
+      console.warn("sitemap: 上限を超えたので残りを載せない", entries.length)
+      break
+    }
+    entries.push(entry)
+  }
 
   return `<?xml version="1.0" encoding="UTF-8"?>
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9" xmlns:image="http://www.google.com/schemas/sitemap-image/1.1" xmlns:xhtml="http://www.w3.org/1999/xhtml">
-${body}
+${entries.join("\n")}
 </urlset>`
 }
 
@@ -147,8 +206,11 @@ export function xmlResponse(xml: string, maxAgeSeconds: number): Response {
   })
 }
 
-/** 2: 作品のサイトマップに投稿者のユーザーページを追加 4: 呪文まとめ（prompts.xml）を追加 */
-const SITEMAP_CACHE_VERSION = "4"
+/**
+ * 2: 作品のサイトマップに投稿者のユーザーページを追加 4: 呪文まとめ（prompts.xml）を追加
+ * 5: 16 言語の hreflang・訳のある言語だけの作品とタグ・*-intl.xml を追加
+ */
+const SITEMAP_CACHE_VERSION = "5"
 
 type SitemapKv = {
   get(key: string): Promise<string | null>
@@ -293,6 +355,8 @@ type SitemapWork = {
   id: string
   title: string
   enTitle?: string | null
+  sourceLocale?: string | null
+  titleTranslations?: { locale: string; text: string }[] | null
   createdAt: number
   largeThumbnailImageURL: string
   rating?: string | null
@@ -300,11 +364,14 @@ type SitemapWork = {
   user: { login: string } | null
 }
 
+/** 全年齢の作品は、訳のある言語版も載せるのでタイトルの訳と原文の言語も取る */
 const dayWorksQuery = `query SitemapDayWorks($offset: Int!, $limit: Int!, $where: WorksWhereInput) {
   works(offset: $offset, limit: $limit, where: $where) {
     id
     title
     enTitle
+    sourceLocale
+    titleTranslations { locale text }
     createdAt
     largeThumbnailImageURL
     user {
@@ -419,12 +486,52 @@ const hotTagsQuery = `query SitemapHotTags {
   homeTags { name enName }
 }`
 
+const TAG_TRANSLATIONS_BATCH = 50
+
 /**
- * 人気のタグ。hasEnglish は英語のページを載せられるか（英語名がある・名前が英語）。
- * 英語名のないタグ（未成年を示す語など訳さないもの・まだ訳していないもの）は日本語のページだけ
+ * タグ名の訳（API の tag.nameTranslations）。1 回に 50 件ずつ別名を付けてまとめて問い合わせる
+ */
+async function fetchTagNameTranslations(
+  names: string[],
+): Promise<Map<string, { locale: string; text: string }[]>> {
+  const batches: string[][] = []
+  for (let index = 0; index < names.length; index += TAG_TRANSLATIONS_BATCH) {
+    batches.push(names.slice(index, index + TAG_TRANSLATIONS_BATCH))
+  }
+  const translations = new Map<string, { locale: string; text: string }[]>()
+  // API に負荷をかけすぎないよう 4 回ずつ
+  for (let index = 0; index < batches.length; index += 4) {
+    await Promise.all(
+      batches.slice(index, index + 4).map(async (batch) => {
+        const variables = Object.fromEntries(
+          batch.map((name, position) => [`n${position}`, name]),
+        )
+        const query = `query SitemapTagTranslations(${batch
+          .map((_, position) => `$n${position}: String!`)
+          .join(", ")}) {${batch
+          .map(
+            (_, position) =>
+              ` t${position}: tag(name: $n${position}) { nameTranslations { locale text } }`,
+          )
+          .join("")} }`
+        const data = await graphqlRequest<
+          Record<string, { nameTranslations: { locale: string; text: string }[] } | null>
+        >(query, variables)
+        batch.forEach((name, position) => {
+          translations.set(name, data?.[`t${position}`]?.nameTranslations ?? [])
+        })
+      }),
+    )
+  }
+  return translations
+}
+
+/**
+ * 人気のタグ。locales は検索に載せる言語版（その言語の名前の訳があるもの。app/utils/content-locale-index.ts）。
+ * 訳のないタグ（未成年を示す語など訳さないもの・まだ訳していないもの）は日本語のページだけ
  */
 export async function fetchSitemapTagNames(): Promise<
-  { name: string; hasEnglish: boolean }[]
+  { name: string; locales: SupportedLocale[] }[]
 > {
   const [recommended, hot] = await Promise.all([
     graphqlRequest<{
@@ -435,8 +542,7 @@ export async function fetchSitemapTagNames(): Promise<
       homeTags: { name: string; enName: string | null }[]
     }>(hotTagsQuery, {}),
   ])
-  const toEnglish = createContentText(true).tag
-  const tags = new Map<string, boolean>()
+  const tags = new Map<string, string | null>()
   for (const [name, enName] of [
     ...(hot?.hotTags ?? []).map((tag) => [tag.name, tag.enName] as const),
     ...(hot?.homeTags ?? []).map((tag) => [tag.name, tag.enName] as const),
@@ -446,10 +552,17 @@ export async function fetchSitemapTagNames(): Promise<
   ]) {
     const trimmed = name.trim()
     if (trimmed.length === 0) continue
-    const hasEnglish = toEnglish(trimmed, enName) !== null
-    tags.set(trimmed, (tags.get(trimmed) ?? false) || hasEnglish)
+    tags.set(trimmed, tags.get(trimmed) || enName)
   }
-  return Array.from(tags, ([name, hasEnglish]) => ({ name, hasEnglish }))
+  const translations = await fetchTagNameTranslations([...tags.keys()])
+  return Array.from(tags, ([name, enName]) => ({
+    name,
+    locales: getIndexedTagLocales({
+      name,
+      enName,
+      nameTranslations: translations.get(name) ?? [],
+    }),
+  }))
 }
 
 const hotSensitiveTagsQuery = `query SitemapHotSensitiveTags {

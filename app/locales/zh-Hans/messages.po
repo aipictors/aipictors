@@ -4699,6 +4699,11 @@ msgstr "全部标签"
 msgid "関連するタグ"
 msgstr "相关标签"
 
+#: app/routes/($lang)._main.posts.$post._index/utils/work-meta-description.ts
+msgctxt "meta"
+msgid "「{title}」は「{userName}」さんがAipictorsに投稿した{style}です。"
+msgstr "{userName} 在 Aipictors 发布的{style}“{title}”。"
+
 #: app/routes/($lang).settings.followed.tags/components/followed-tag-editor.tsx
 msgctxt "Failed"
 msgid "追加できませんでした"
@@ -12634,6 +12639,11 @@ msgstr "查看更多{0}年的热门作品"
 msgid "タグに「コラム」が付いていないコラムも、こちらにまとめて並んでいます"
 msgstr "未添加“专栏”标签的专栏也统一展示在这里"
 
+#: app/routes/($lang)._main.posts.$post._index/utils/work-meta-description.ts
+msgctxt "meta"
+msgid "プロンプトも公開されています。"
+msgstr "提示词已公开。"
+
 #: app/routes/($lang)._main.help._index/components/help-sections.ts
 msgid "AIで描く"
 msgstr "用 AI 创作"
@@ -13345,6 +13355,11 @@ msgstr "示例图片 2"
 #: app/routes/($lang)._main.admin.ai-models/route.tsx
 msgid "統合しました"
 msgstr "已合并"
+
+#: app/routes/($lang)._main.posts.$post._index/utils/work-meta-description.ts
+msgctxt "meta"
+msgid "AI動画"
+msgstr "AI 视频"
 
 #: app/components/guides/guide-article-view.tsx
 #: app/components/seo-hubs/seo-hub-view.tsx
@@ -15903,6 +15918,11 @@ msgstr "免费金币 1 次"
 msgid "新着のAIイラスト・AI画像"
 msgstr "最新 AI 插画与图片"
 
+#: app/routes/($lang)._main.posts.$post._index/utils/work-meta-description.ts
+msgctxt "meta"
+msgid "AI小説"
+msgstr "AI 小说"
+
 #: app/routes/($lang)._main.help._index/components/help-quick-facts.tsx
 msgid "宣伝枠の特典"
 msgstr "推广位权益"
@@ -17225,6 +17245,11 @@ msgstr "关于 {0}"
 msgid "コイン履歴"
 msgstr "金币记录"
 
+#: app/routes/($lang)._main.posts.$post._index/utils/work-meta-description.ts
+msgctxt "meta"
+msgid "「{title}」はAipictorsに投稿された{style}です。"
+msgstr "Aipictors 上的{style}“{title}”。"
+
 #: app/routes/($lang).events.halloween-2024/route.tsx
 msgid "2024年8月17日(土)～8月24日(土)23:59"
 msgstr "2024年8月17日(周六)～8月24日(周六)23:59"
@@ -18251,6 +18276,11 @@ msgstr "已更改生成机制"
 #: app/routes/($lang).settings.account.withdrawal/components/account-leave-flow.tsx
 msgid "次へ"
 msgstr "下一页"
+
+#: app/routes/($lang)._main.posts.$post._index/utils/work-meta-description.ts
+msgctxt "meta"
+msgid "AIフォト"
+msgstr "AI 照片"
 
 #: app/routes/($lang)._main.posts.$post._index/components/work-action-menu.tsx
 msgid "投稿者に通知を送信しました"
@@ -19861,6 +19891,11 @@ msgstr "查找适用于 SDXL、Illustrious、NoobAI、Pony 等的 LoRA 和 check
 #: app/routes/($lang).r.albums._index/route.tsx
 msgid "すべての年齢制限"
 msgstr "所有年龄限制"
+
+#: app/routes/($lang)._main.posts.$post._index/utils/work-meta-description.ts
+msgctxt "meta"
+msgid "AIイラスト"
+msgstr "AI 插画"
 
 #: app/utils/leave-survey.ts
 msgid "3分くらい"

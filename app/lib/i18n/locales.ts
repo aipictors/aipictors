@@ -40,7 +40,7 @@ export const LOCALES = [
     ogLocale: "zh_TW",
     intlLocale: "zh-TW",
     fallbacks: ["en"],
-    isIndexed: false,
+    isIndexed: true,
     nativeName: "繁體中文",
   },
   {
@@ -50,7 +50,7 @@ export const LOCALES = [
     ogLocale: "ko_KR",
     intlLocale: "ko-KR",
     fallbacks: ["en"],
-    isIndexed: false,
+    isIndexed: true,
     nativeName: "한국어",
   },
   {
@@ -60,7 +60,7 @@ export const LOCALES = [
     ogLocale: "zh_CN",
     intlLocale: "zh-CN",
     fallbacks: ["en"],
-    isIndexed: false,
+    isIndexed: true,
     nativeName: "简体中文",
   },
   {
@@ -70,7 +70,7 @@ export const LOCALES = [
     ogLocale: "ru_RU",
     intlLocale: "ru-RU",
     fallbacks: ["en"],
-    isIndexed: false,
+    isIndexed: true,
     nativeName: "Русский",
   },
   {
@@ -80,7 +80,7 @@ export const LOCALES = [
     ogLocale: "es_ES",
     intlLocale: "es-ES",
     fallbacks: ["en"],
-    isIndexed: false,
+    isIndexed: true,
     nativeName: "Español",
   },
   {
@@ -90,7 +90,7 @@ export const LOCALES = [
     ogLocale: "pt_BR",
     intlLocale: "pt-BR",
     fallbacks: ["en"],
-    isIndexed: false,
+    isIndexed: true,
     nativeName: "Português",
   },
   {
@@ -100,7 +100,7 @@ export const LOCALES = [
     ogLocale: "de_DE",
     intlLocale: "de-DE",
     fallbacks: ["en"],
-    isIndexed: false,
+    isIndexed: true,
     nativeName: "Deutsch",
   },
   {
@@ -110,7 +110,7 @@ export const LOCALES = [
     ogLocale: "fr_FR",
     intlLocale: "fr-FR",
     fallbacks: ["en"],
-    isIndexed: false,
+    isIndexed: true,
     nativeName: "Français",
   },
   {
@@ -120,7 +120,7 @@ export const LOCALES = [
     ogLocale: "it_IT",
     intlLocale: "it-IT",
     fallbacks: ["en"],
-    isIndexed: false,
+    isIndexed: true,
     nativeName: "Italiano",
   },
   {
@@ -130,7 +130,7 @@ export const LOCALES = [
     ogLocale: "id_ID",
     intlLocale: "id-ID",
     fallbacks: ["en"],
-    isIndexed: false,
+    isIndexed: true,
     nativeName: "Bahasa Indonesia",
   },
   {
@@ -140,7 +140,7 @@ export const LOCALES = [
     ogLocale: "sv_SE",
     intlLocale: "sv-SE",
     fallbacks: ["en"],
-    isIndexed: false,
+    isIndexed: true,
     nativeName: "Svenska",
   },
   {
@@ -150,7 +150,7 @@ export const LOCALES = [
     ogLocale: "hi_IN",
     intlLocale: "hi-IN",
     fallbacks: ["en"],
-    isIndexed: false,
+    isIndexed: true,
     nativeName: "हिन्दी",
   },
   {
@@ -160,7 +160,7 @@ export const LOCALES = [
     ogLocale: "vi_VN",
     intlLocale: "vi-VN",
     fallbacks: ["en"],
-    isIndexed: false,
+    isIndexed: true,
     nativeName: "Tiếng Việt",
   },
   {
@@ -170,7 +170,7 @@ export const LOCALES = [
     ogLocale: "th_TH",
     intlLocale: "th-TH",
     fallbacks: ["en"],
-    isIndexed: false,
+    isIndexed: true,
     nativeName: "ไทย",
   },
 ] as const satisfies readonly LocaleDefinition[]

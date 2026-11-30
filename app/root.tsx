@@ -87,6 +87,7 @@ import { createSiteJsonLd } from "~/utils/site-json-ld"
 import {
   DEFAULT_LOCALE,
   getLocaleConfig,
+  isSupportedLocale,
   LOCALE_PREFIX_PATTERN,
   PREFIXED_LOCALE_PATTERN,
   toLocaleFromPathPrefix,
@@ -462,18 +463,22 @@ export function Layout(props: Props): React.ReactNode {
   const dragCounterRef = useRef(0)
 
   const htmlLang = getPathLocale(location.pathname)
+  // 訳のある言語版だけ検索に載せるページ（作品・タグ）は、loader が indexedLocales を返す。hreflang はその言語だけ
+  const indexedLocales = matches
+    .map((match) =>
+      typeof match.data === "object" &&
+      match.data !== null &&
+      "indexedLocales" in match.data &&
+      Array.isArray(match.data.indexedLocales)
+        ? match.data.indexedLocales.filter(isSupportedLocale)
+        : undefined,
+    )
+    .findLast((locales) => locales !== undefined)
   const alternateLocaleUrls = buildAlternateLocaleUrls(
     location.pathname,
     config.siteURL,
     location.search,
-  )
-  // 英語版のないページ（英語名のないタグなど）は loader が hasEnglishVersion: false を返す。hreflang を出さない
-  const hasNoEnglishVersion = matches.some(
-    (match) =>
-      typeof match.data === "object" &&
-      match.data !== null &&
-      "hasEnglishVersion" in match.data &&
-      match.data.hasEnglishVersion === false,
+    indexedLocales,
   )
 
   useEffect(() => {
@@ -752,7 +757,7 @@ export function Layout(props: Props): React.ReactNode {
             }}
           />
         )}
-        {alternateLocaleUrls.hasLocaleAlternates && !hasNoEnglishVersion && (
+        {alternateLocaleUrls.hasLocaleAlternates && (
           <>
             {alternateLocaleUrls.alternates.map((alternate) => (
               <link

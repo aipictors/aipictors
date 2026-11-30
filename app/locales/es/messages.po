@@ -4699,6 +4699,11 @@ msgstr "Todas las etiquetas"
 msgid "関連するタグ"
 msgstr "Etiquetas relacionadas"
 
+#: app/routes/($lang)._main.posts.$post._index/utils/work-meta-description.ts
+msgctxt "meta"
+msgid "「{title}」は「{userName}」さんがAipictorsに投稿した{style}です。"
+msgstr "{style} “{title}” de {userName} en Aipictors."
+
 #: app/routes/($lang).settings.followed.tags/components/followed-tag-editor.tsx
 msgctxt "Failed"
 msgid "追加できませんでした"
@@ -12634,6 +12639,11 @@ msgstr "Más obras populares de {0}"
 msgid "タグに「コラム」が付いていないコラムも、こちらにまとめて並んでいます"
 msgstr "Incluye columnas sin la etiqueta"
 
+#: app/routes/($lang)._main.posts.$post._index/utils/work-meta-description.ts
+msgctxt "meta"
+msgid "プロンプトも公開されています。"
+msgstr "El prompt es público."
+
 #: app/routes/($lang)._main.help._index/components/help-sections.ts
 msgid "AIで描く"
 msgstr "Crea con IA"
@@ -13345,6 +13355,11 @@ msgstr "Imagen de ejemplo 2"
 #: app/routes/($lang)._main.admin.ai-models/route.tsx
 msgid "統合しました"
 msgstr "Fusionado"
+
+#: app/routes/($lang)._main.posts.$post._index/utils/work-meta-description.ts
+msgctxt "meta"
+msgid "AI動画"
+msgstr "Video con IA"
 
 #: app/components/guides/guide-article-view.tsx
 #: app/components/seo-hubs/seo-hub-view.tsx
@@ -15903,6 +15918,11 @@ msgstr "1 tirada con monedas gratis"
 msgid "新着のAIイラスト・AI画像"
 msgstr "Nuevas ilustraciones e imágenes con IA"
 
+#: app/routes/($lang)._main.posts.$post._index/utils/work-meta-description.ts
+msgctxt "meta"
+msgid "AI小説"
+msgstr "Relato con IA"
+
 #: app/routes/($lang)._main.help._index/components/help-quick-facts.tsx
 msgid "宣伝枠の特典"
 msgstr "Beneficio de espacio de promoción"
@@ -17225,6 +17245,11 @@ msgstr "Acerca de {0}"
 msgid "コイン履歴"
 msgstr "Historial de monedas"
 
+#: app/routes/($lang)._main.posts.$post._index/utils/work-meta-description.ts
+msgctxt "meta"
+msgid "「{title}」はAipictorsに投稿された{style}です。"
+msgstr "{style} “{title}” en Aipictors."
+
 #: app/routes/($lang).events.halloween-2024/route.tsx
 msgid "2024年8月17日(土)～8月24日(土)23:59"
 msgstr "17 de agosto de 2024 (sáb) - 24 de agosto de 2024 (sáb) 23:59"
@@ -18251,6 +18276,11 @@ msgstr "Se ha modificado el sistema de generación"
 #: app/routes/($lang).settings.account.withdrawal/components/account-leave-flow.tsx
 msgid "次へ"
 msgstr "Siguiente"
+
+#: app/routes/($lang)._main.posts.$post._index/utils/work-meta-description.ts
+msgctxt "meta"
+msgid "AIフォト"
+msgstr "Foto con IA"
 
 #: app/routes/($lang)._main.posts.$post._index/components/work-action-menu.tsx
 msgid "投稿者に通知を送信しました"
@@ -19861,6 +19891,11 @@ msgstr "Encuentra modelos LoRA y checkpoints para SDXL, Illustrious, NoobAI, Pon
 #: app/routes/($lang).r.albums._index/route.tsx
 msgid "すべての年齢制限"
 msgstr "Todas las clasificaciones por edad"
+
+#: app/routes/($lang)._main.posts.$post._index/utils/work-meta-description.ts
+msgctxt "meta"
+msgid "AIイラスト"
+msgstr "Ilustración con IA"
 
 #: app/utils/leave-survey.ts
 msgid "3分くらい"

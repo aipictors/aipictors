@@ -4699,6 +4699,11 @@ msgstr "सभी टैग"
 msgid "関連するタグ"
 msgstr "संबंधित टैग"
 
+#: app/routes/($lang)._main.posts.$post._index/utils/work-meta-description.ts
+msgctxt "meta"
+msgid "「{title}」は「{userName}」さんがAipictorsに投稿した{style}です。"
+msgstr "{style} “{title}” — {userName}, Aipictors पर।"
+
 #: app/routes/($lang).settings.followed.tags/components/followed-tag-editor.tsx
 msgctxt "Failed"
 msgid "追加できませんでした"
@@ -12634,6 +12639,11 @@ msgstr "{0} की और लोकप्रिय कृतियाँ दे�
 msgid "タグに「コラム」が付いていないコラムも、こちらにまとめて並んでいます"
 msgstr "वे कॉलम भी यहाँ एक साथ सूचीबद्ध हैं जिनमें 'कॉलम' टैग नहीं है"
 
+#: app/routes/($lang)._main.posts.$post._index/utils/work-meta-description.ts
+msgctxt "meta"
+msgid "プロンプトも公開されています。"
+msgstr "प्रॉम्प्ट सार्वजनिक है।"
+
 #: app/routes/($lang)._main.help._index/components/help-sections.ts
 msgid "AIで描く"
 msgstr "AI से बनाएँ"
@@ -13345,6 +13355,11 @@ msgstr "सैंपल इमेज 2"
 #: app/routes/($lang)._main.admin.ai-models/route.tsx
 msgid "統合しました"
 msgstr "मर्ज किया गया"
+
+#: app/routes/($lang)._main.posts.$post._index/utils/work-meta-description.ts
+msgctxt "meta"
+msgid "AI動画"
+msgstr "AI वीडियो"
 
 #: app/components/guides/guide-article-view.tsx
 #: app/components/seo-hubs/seo-hub-view.tsx
@@ -15903,6 +15918,11 @@ msgstr "फ़्री कॉइन से 1 पुल"
 msgid "新着のAIイラスト・AI画像"
 msgstr "नए AI इलस्ट्रेशन और इमेज"
 
+#: app/routes/($lang)._main.posts.$post._index/utils/work-meta-description.ts
+msgctxt "meta"
+msgid "AI小説"
+msgstr "AI कहानी"
+
 #: app/routes/($lang)._main.help._index/components/help-quick-facts.tsx
 msgid "宣伝枠の特典"
 msgstr "प्रमोशन स्लॉट का फ़ायदा"
@@ -17225,6 +17245,11 @@ msgstr "{0} के बारे में"
 msgid "コイン履歴"
 msgstr "कॉइन हिस्ट्री"
 
+#: app/routes/($lang)._main.posts.$post._index/utils/work-meta-description.ts
+msgctxt "meta"
+msgid "「{title}」はAipictorsに投稿された{style}です。"
+msgstr "{style} “{title}” — Aipictors पर।"
+
 #: app/routes/($lang).events.halloween-2024/route.tsx
 msgid "2024年8月17日(土)～8月24日(土)23:59"
 msgstr "17 अगस्त 2024 (शनिवार) - 24 अगस्त 2024 (शनिवार) 23:59"
@@ -18251,6 +18276,11 @@ msgstr "जनरेशन के तरीके में बदलाव क�
 #: app/routes/($lang).settings.account.withdrawal/components/account-leave-flow.tsx
 msgid "次へ"
 msgstr "अगला"
+
+#: app/routes/($lang)._main.posts.$post._index/utils/work-meta-description.ts
+msgctxt "meta"
+msgid "AIフォト"
+msgstr "AI फ़ोटो"
 
 #: app/routes/($lang)._main.posts.$post._index/components/work-action-menu.tsx
 msgid "投稿者に通知を送信しました"
@@ -19861,6 +19891,11 @@ msgstr "SDXL, Illustrious, NoobAI, Pony और दूसरे मॉडल क�
 #: app/routes/($lang).r.albums._index/route.tsx
 msgid "すべての年齢制限"
 msgstr "सभी उम्र की रेटिंग"
+
+#: app/routes/($lang)._main.posts.$post._index/utils/work-meta-description.ts
+msgctxt "meta"
+msgid "AIイラスト"
+msgstr "AI चित्र"
 
 #: app/utils/leave-survey.ts
 msgid "3分くらい"

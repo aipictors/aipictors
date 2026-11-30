@@ -17,6 +17,7 @@ import {
   parseTagPageQuery,
   TAG_PAGE_DEFAULT_RATING,
 } from "~/routes/($lang)._main.tags.$tag._index/tag-page-query"
+import { DEFAULT_LOCALE } from "~/lib/i18n/locales"
 import { findHubTag, toHubTagPath } from "~/lib/seo-hubs/seo-hub-catalog.server"
 import { createSensitiveMeta } from "~/utils/create-sensitive-meta"
 import {
@@ -134,7 +135,7 @@ export default function SensitiveTagPage() {
       key={data.tag}
       {...data}
       enTagName={null}
-      hasEnglishVersion={false}
+      indexedLocales={[DEFAULT_LOCALE]}
       isSensitive
     />
   )

@@ -1,3 +1,6 @@
+import type { I18n } from "@lingui/core"
+import { msg } from "@lingui/core/macro"
+
 /**
  * 作品ページの説明文（meta description）。
  * 検索結果で何の作品か分かるように、必ず「モデル・タグ・作者・種類」の 1 文から始め、作者の説明はその後ろに付ける
@@ -64,4 +67,55 @@ export function buildWorkMetaDescription(
     work.isPromptPublic ? "プロンプト（呪文）も公開されています。" : ""
   }`
   return truncate(own ? `${lead}${own}` : lead)
+}
+
+const localizedMessages = {
+  leadWithUser: msg({
+    message: "「{title}」は「{userName}」さんがAipictorsに投稿した{style}です。",
+    context: "meta",
+  }),
+  lead: msg({
+    message: "「{title}」はAipictorsに投稿された{style}です。",
+    context: "meta",
+  }),
+  promptPublic: msg({
+    message: "プロンプトも公開されています。",
+    context: "meta",
+  }),
+  illustration: msg({ message: "AIイラスト", context: "meta" }),
+  photo: msg({ message: "AIフォト", context: "meta" }),
+  video: msg({ message: "AI動画", context: "meta" }),
+  story: msg({ message: "AI小説", context: "meta" }),
+}
+
+/**
+ * 日本語・英語以外の言語の説明文。その言語の訳のタイトルで「〜さんが投稿した AI イラスト」の 1 文を作り、
+ * 作者の説明の訳（なければ付けない）を後ろに付ける
+ */
+export function buildLocalizedWorkMetaDescription(
+  work: Omit<WorkDescriptionSource, "model" | "tagNames">,
+  i18n: I18n,
+): string {
+  const style = i18n._(
+    work.type === "VIDEO"
+      ? localizedMessages.video
+      : work.type === "NOVEL" || work.type === "COLUMN"
+        ? localizedMessages.story
+        : work.style === "REAL"
+          ? localizedMessages.photo
+          : localizedMessages.illustration,
+  )
+  const lead = `${
+    work.userName
+      ? i18n._({
+          ...localizedMessages.leadWithUser,
+          values: { title: work.title, userName: work.userName, style },
+        })
+      : i18n._({
+          ...localizedMessages.lead,
+          values: { title: work.title, style },
+        })
+  }${work.isPromptPublic ? ` ${i18n._(localizedMessages.promptPublic)}` : ""}`
+  const own = (work.description ?? "").trim()
+  return truncate(own ? `${lead} ${own}` : lead)
 }

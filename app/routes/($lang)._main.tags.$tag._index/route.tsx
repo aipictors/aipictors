@@ -28,7 +28,14 @@ import { createContentText } from "~/hooks/use-content-text"
 import { createMeta } from "~/utils/create-meta"
 import { isMinorRelatedTag } from "~/utils/sensitive-tag-filter"
 import { toListWorks } from "~/utils/to-list-works"
-import { toLocaleFromLang, usesEnglishContent } from "~/lib/i18n/locales"
+import {
+  DEFAULT_LOCALE,
+  INTERNATIONAL_LOCALE,
+  LOCALES,
+  toLocaleFromLang,
+  usesEnglishContent,
+} from "~/lib/i18n/locales"
+import { getIndexedTagLocales } from "~/utils/content-locale-index"
 
 export async function loader(props: LoaderFunctionArgs) {
   if (props.params.tag === undefined) {
@@ -89,27 +96,45 @@ export async function loader(props: LoaderFunctionArgs) {
     }
   }
 
-  // 英語の検索で見つかるように、英語のページのタイトルと見出しは英語名にする
-  const storedEnTagName = isR18Fallback
+  // その言語の検索で見つかるように、日本語以外のページのタイトルと見出しはその言語の名前（訳がなければ英語名）にする
+  const tagNames = isR18Fallback
     ? null
     : await loaderClient
         .query({
           query: tagEnNameQuery,
-          variables: { name: tagName },
+          // 検索に載せる言語版を決めるため、名前の訳は全言語の分を取る
+          variables: {
+            name: tagName,
+            locales: LOCALES.map((item) => item.code).filter(
+              (code) => code !== DEFAULT_LOCALE,
+            ),
+          },
         })
-        .then((result) => result.data.tagEnName ?? null)
+        .then((result) => ({
+          enName: result.data.tagEnName ?? null,
+          translations: result.data.tag?.nameTranslations ?? [],
+        }))
         .catch(() => null)
+  const locale = toLocaleFromLang(props.params.lang)
   const enTagName = usesEnglishContent(props.params.lang)
-    ? storedEnTagName
+    ? ((locale !== INTERNATIONAL_LOCALE &&
+        tagNames?.translations
+          .find((item) => item.locale === locale)
+          ?.text.trim()) ||
+      (tagNames?.enName ?? null))
     : null
 
   return {
     tag: tagName,
     enTagName,
-    // 英語名のないタグ（訳さない語・まだ訳していないもの）は英語版を案内しない（root の hreflang）
-    hasEnglishVersion:
-      !isR18Fallback &&
-      createContentText(true).tag(tagName, storedEnTagName) !== null,
+    // その言語の名前の訳がないタグ（訳さない語・まだ訳していないもの）は、その言語版を検索に載せない（root の hreflang も）
+    indexedLocales: isR18Fallback
+      ? [DEFAULT_LOCALE]
+      : getIndexedTagLocales({
+          name: tagName,
+          enName: tagNames?.enName ?? null,
+          nameTranslations: tagNames?.translations ?? [],
+        }),
     works: toListWorks(works),
     worksCount,
     query,
@@ -159,12 +184,12 @@ export const meta: MetaFunction<typeof loader> = (props) => {
     {
       ...META.TAGS,
       // 作品のないタグ・R18 のみのタグ・並び替えた一覧は検索結果に出さない。
-      // 英語のページは英語名のあるタグだけ（英語名のないタグは日本語のページと中身が同じになる。未成年を示す語は訳さない）
+      // 日本語以外のページはその言語の名前の訳があるタグだけ（訳のないタグは日本語のページと中身が同じになる。未成年を示す語は訳さない）
       isIndex:
         worksCount > 0 &&
         !isR18Fallback &&
         isTagPageDefaultView(query) &&
-        (!usesEnglishContent(lang) || props.data.hasEnglishVersion),
+        props.data.indexedLocales.includes(lang),
     },
     {
       title: `${tag}のAIイラスト・画像 ${worksCount.toLocaleString()}件${pageSuffixJa}`,
@@ -231,8 +256,11 @@ export default function TagPage() {
 }
 
 const tagEnNameQuery = graphql(
-  `query TagEnName($name: String!) {
+  `query TagEnName($name: String!, $locales: [String!]) {
     tagEnName(name: $name)
+    tag(name: $name) {
+      nameTranslations(locales: $locales) { locale text }
+    }
   }`,
 )
 

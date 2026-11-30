@@ -212,8 +212,9 @@ export const isJaOnlyPath = (pathname: string) => {
 }
 
 /**
- * 作品の詳細ページ（/posts/:id、/r/posts/:id）。英語の URL は検索に載せない（noindex）ので、
- * hreflang・サイトマップで英語版を案内しない
+ * 作品の詳細ページ（/posts/:id、/r/posts/:id）。言語版はタイトルの訳がある言語だけ検索に載せる
+ * （app/utils/content-locale-index.ts）。hreflang・サイトマップには、ページ（loader）が
+ * 載せる言語を渡したときだけ出す
  */
 const WORK_DETAIL_PATH =
   /^\/posts\/(?:\d+|[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12})\/?$/i
@@ -236,37 +237,65 @@ const toCanonicalPath = (pathname: string) => {
   return normalizeLocalePath(pathname)
 }
 
+/**
+ * @param indexedLocales そのページの言語版のうち検索に載せるもの（訳のある作品・タグ）。
+ * 省略すると検索に載せる全言語。作品の詳細ページは渡したときだけ hreflang を出す
+ */
 export const buildAlternateLocaleUrls = (
   rawPathname: string,
   siteUrl: string,
   search = "",
+  indexedLocales?: readonly SupportedLocale[],
 ) => {
   const pathname = toCanonicalPath(rawPathname)
   const normalizedSearch = toCanonicalSearch(search ?? "", pathname)
   const toUrl = (locale: SupportedLocale) =>
     `${siteUrl}${buildLocalePath(locale, pathname)}${normalizedSearch}`
+  const alternates = buildLocaleAlternates(toUrl, indexedLocales)
+  const { locale } = parseLocalePath(rawPathname)
 
   return {
     /** 日本語だけのページ。hreflang を出さない */
     isJaOnly: isJaOnlyPath(pathname),
-    /** 各言語版を hreflang で互いに案内する（日本語だけのページ・作品の詳細ページは出さない） */
-    hasLocaleAlternates: !isJaOnlyPath(pathname) && !isWorkDetailPath(pathname),
+    /**
+     * 各言語版を hreflang で互いに案内する。日本語だけのページ・載せる言語を渡されていない作品の詳細ページ・
+     * 今の言語版が検索に載らないページ（訳のない作品・タグ）・ほかの言語版がないページは出さない
+     */
+    hasLocaleAlternates:
+      !isJaOnlyPath(pathname) &&
+      (indexedLocales !== undefined || !isWorkDetailPath(pathname)) &&
+      (indexedLocales === undefined || indexedLocales.includes(locale)) &&
+      alternates.filter((item) => item.hreflang !== "x-default").length > 1,
     canonical: `${siteUrl}${normalizeLocalePath(pathname)}${normalizedSearch}`,
     /** hreflang に出す各言語版の URL。最後の x-default は対応していない言語の人に出す URL */
-    alternates: buildLocaleAlternates(toUrl),
+    alternates,
   }
 }
 
 /**
  * hreflang に出す、各言語版と x-default の URL（ページの <link> とサイトマップで同じものを使う）
+ * @param indexedLocales 検索に載せる言語版（省略すると検索に載せる全言語）
  */
 export const buildLocaleAlternates = (
   toUrl: (locale: SupportedLocale) => string,
-): { hreflang: string; href: string }[] => [
-  // 検索に載せていない言語（isIndexed: false）は案内しない
-  ...LOCALES.filter((locale) => locale.isIndexed).map((locale) => ({
-    hreflang: locale.hreflang,
-    href: toUrl(locale.code),
-  })),
-  { hreflang: "x-default", href: toUrl(INTERNATIONAL_LOCALE) },
-]
+  indexedLocales?: readonly SupportedLocale[],
+): { hreflang: string; href: string }[] => {
+  // 検索に載せていない言語（isIndexed: false）・訳のない言語版は案内しない
+  const locales = LOCALES.filter(
+    (locale) =>
+      locale.isIndexed &&
+      (indexedLocales === undefined || indexedLocales.includes(locale.code)),
+  )
+  if (locales.length === 0) return []
+  // x-default は英語版。英語版を載せないページ（英語の訳のない作品）は最初の言語（日本語）
+  const xDefault = locales.some((locale) => locale.code === INTERNATIONAL_LOCALE)
+    ? INTERNATIONAL_LOCALE
+    : locales[0].code
+  return [
+    ...locales.map((locale) => ({
+      hreflang: locale.hreflang,
+      href: toUrl(locale.code),
+    })),
+    { hreflang: "x-default", href: toUrl(xDefault) },
+  ]
+}

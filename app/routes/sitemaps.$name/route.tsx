@@ -17,8 +17,10 @@ import {
   fetchUserModelsForSitemap,
   fetchWorksOfDay,
   getSitemapKv,
+  INTL_SITEMAP_LOCALES,
   isValidSitemapDate,
   jstDayStartSeconds,
+  PRIMARY_SITEMAP_LOCALES,
   SITE_URL,
   toJstDateString,
   toUrlSetXml,
@@ -27,7 +29,9 @@ import {
 } from "~/lib/server/sitemap.server"
 import { HELP_UPDATED_AT } from "~/routes/($lang)._main.help._index/components/help-guide-meta"
 import { HELP_SECTIONS } from "~/routes/($lang)._main.help._index/components/help-sections"
+import { getIndexedWorkLocales } from "~/utils/content-locale-index"
 import { isIndexableSensitiveWork } from "~/utils/sensitive-tag-filter"
+import type { SupportedLocale } from "~/lib/i18n/locales"
 
 /** よく見られる固定ページ */
 const STATIC_PAGES: {
@@ -110,14 +114,17 @@ const ONE_DAY = 24 * ONE_HOUR
 
 /**
  * 個別のサイトマップ
- * - /sitemaps/pages.xml 固定ページ
+ * 各ページの言語版を hreflang で互いに案内する。日本語・英語の URL は今までのファイル、ほかの言語の URL は *-intl.xml に分けて
+ * 1 ファイルの上限（5 万 URL・50MB）に収める。作品・タグは訳のある言語版だけ（app/utils/content-locale-index.ts）
+ * - /sitemaps/pages.xml 固定ページ（全言語）
  * - /sitemaps/agent-search.xml Search for Agents（AI Search）に読ませるヘルプ・規約・ガイドのページ（日本語のみ）
- * - /sitemaps/tags.xml 人気のタグ
+ * - /sitemaps/tags.xml 人気のタグ（日本語・英語）、/sitemaps/tags-intl.xml 同じタグのほかの言語版
  * - /sitemaps/sensitive-tags.xml R18 の人気のタグ（検索に載せられるものだけ）
  * - /sitemaps/models.xml 公式モデル・みんなのモデル
  * - /sitemaps/prompts.xml 呪文まとめ（キャラ・タグ・モデル、全年齢と R18）と解説記事
  * - /sitemaps/users.xml 作品のあるユーザーのページ（最近投稿した人・ランキング上位）
- * - /sitemaps/works-YYYY-MM-DD.xml その日（JST）に投稿された作品と、投稿した人のユーザーページ
+ * - /sitemaps/works-YYYY-MM-DD.xml その日（JST）に投稿された作品と、投稿した人のユーザーページ（日本語・英語）
+ * - /sitemaps/works-YYYY-MM-DD-intl.xml その日の作品のうち、タイトルの訳がある言語版
  * - /sitemaps/r-works-YYYY-MM-DD.xml その日（JST）に投稿された R18 の作品（検索に載せられるものだけ）
  */
 export async function loader({ request, params, context }: LoaderFunctionArgs) {
@@ -145,7 +152,7 @@ export async function loader({ request, params, context }: LoaderFunctionArgs) {
         AGENT_SEARCH_PAGES.map((page) => ({
           loc: `${SITE_URL}${page.path}`,
           lastmod: page.lastmod,
-          hasEnglish: false,
+          locales: ["ja"] satisfies SupportedLocale[],
         })),
       ),
       ONE_DAY,
@@ -182,26 +189,38 @@ export async function loader({ request, params, context }: LoaderFunctionArgs) {
         ...hubUrls(false),
         { loc: `${SITE_URL}/r/prompts`, changefreq: "weekly", priority: 0.5 },
         ...hubUrls(true),
-      ]),
+      ], { locales: PRIMARY_SITEMAP_LOCALES }),
       ONE_DAY,
     )
   }
 
-  if (name === "tags.xml") {
-    return withEdgeCache(request, waitUntil, async () => {
-      const tags = await fetchSitemapTagNames()
-      return xmlResponse(
-        toUrlSetXml(
-          tags.map((tag) => ({
-            loc: `${SITE_URL}/tags/${encodeURIComponent(tag.name)}`,
-            changefreq: "daily",
-            priority: 0.7,
-            hasEnglish: tag.hasEnglish,
-          })),
-        ),
-        ONE_DAY,
-      )
-    })
+  if (name === "tags.xml" || name === "tags-intl.xml") {
+    return withEdgeCache(
+      request,
+      waitUntil,
+      async () => {
+        const tags = await fetchSitemapTagNames()
+        return xmlResponse(
+          toUrlSetXml(
+            tags.map((tag) => ({
+              loc: `${SITE_URL}/tags/${encodeURIComponent(tag.name)}`,
+              changefreq: "daily",
+              priority: 0.7,
+              locales: tag.locales,
+            })),
+            {
+              locales:
+                name === "tags.xml"
+                  ? PRIMARY_SITEMAP_LOCALES
+                  : INTL_SITEMAP_LOCALES,
+            },
+          ),
+          ONE_DAY,
+        )
+      },
+      // タグ名の訳を数百件読むので、全拠点共通の KV にも置く
+      { kv: getSitemapKv(context), ttlSeconds: ONE_DAY },
+    )
   }
 
   if (name === "sensitive-tags.xml") {
@@ -244,7 +263,7 @@ export async function loader({ request, params, context }: LoaderFunctionArgs) {
               ? [{ loc: model.thumbnailUrl, title: model.name }]
               : undefined,
           })),
-        ]),
+        ], { locales: PRIMARY_SITEMAP_LOCALES }),
         ONE_DAY / 4,
       )
     })
@@ -260,6 +279,7 @@ export async function loader({ request, params, context }: LoaderFunctionArgs) {
             changefreq: "weekly" as const,
             priority: Math.min(0.4 + Math.log10(user.worksCount + 1) / 10, 0.7),
           })),
+          { locales: PRIMARY_SITEMAP_LOCALES },
         ),
         ONE_DAY / 2,
       )
@@ -304,9 +324,10 @@ export async function loader({ request, params, context }: LoaderFunctionArgs) {
     )
   }
 
-  const worksMatch = name.match(/^works-(\d{4}-\d{2}-\d{2})\.xml$/)
+  const worksMatch = name.match(/^works-(\d{4}-\d{2}-\d{2})(-intl)?\.xml$/)
   if (worksMatch && isValidSitemapDate(worksMatch[1])) {
     const date = worksMatch[1]
+    const isIntl = worksMatch[2] !== undefined
     const today = toJstDateString(Math.floor(Date.now() / 1000))
     // 今日・昨日の分は投稿が増えるので短め、それより前はほとんど変わらないので長めにキャッシュ
     const isRecent =
@@ -315,7 +336,10 @@ export async function loader({ request, params, context }: LoaderFunctionArgs) {
       request,
       waitUntil,
       async () => {
-        const works = await fetchWorksOfDay(date)
+        const works = await fetchWorksOfDayShared(
+          date,
+          isRecent ? undefined : getSitemapKv(context),
+        )
         // その日に投稿した人のユーザーページも載せる（全期間の日付をたどれば、作品のある人は全員入る）
         const userLogins = [
           ...new Set(
@@ -329,22 +353,29 @@ export async function loader({ request, params, context }: LoaderFunctionArgs) {
             ...works.map((work) => ({
               loc: `${SITE_URL}/posts/${work.id}`,
               lastmod: new Date(work.createdAt * 1000).toISOString(),
+              // タイトルの訳がある言語版だけ（訳のない言語版は noindex）
+              locales: getIndexedWorkLocales(work),
               images: work.largeThumbnailImageURL
                 ? [
                     {
                       loc: work.largeThumbnailImageURL,
                       title: work.title,
-                      enTitle: work.enTitle ?? undefined,
+                      titles: toLocalizedTitles(work),
                     },
                   ]
                 : undefined,
             })),
-            ...userLogins.map((login) => ({
-              loc: `${SITE_URL}/users/${encodeURIComponent(login)}`,
-              changefreq: "weekly" as const,
-              priority: 0.5,
-            })),
-          ]),
+            // ユーザーページは日本語・英語のファイルだけに載せる（ほかの言語版は hreflang で案内）
+            ...(isIntl
+              ? []
+              : userLogins.map((login) => ({
+                  loc: `${SITE_URL}/users/${encodeURIComponent(login)}`,
+                  changefreq: "weekly" as const,
+                  priority: 0.5,
+                }))),
+          ], {
+            locales: isIntl ? INTL_SITEMAP_LOCALES : PRIMARY_SITEMAP_LOCALES,
+          }),
           isRecent ? ONE_HOUR : ONE_DAY * 7,
         )
       },
@@ -363,4 +394,44 @@ export async function loader({ request, params, context }: LoaderFunctionArgs) {
   }
 
   throw new Response("Not Found", { status: 404 })
+}
+
+type DayWork = Awaited<ReturnType<typeof fetchWorksOfDay>>[number]
+
+/** 画像のタイトルを言語ごとに（その言語の訳 → 英語は enTitle） */
+const toLocalizedTitles = (work: DayWork) => {
+  const titles: Partial<Record<SupportedLocale, string>> = {}
+  if (work.enTitle) titles.en = work.enTitle
+  for (const item of work.titleTranslations ?? []) {
+    if (item.text.trim().length > 0) {
+      titles[item.locale as SupportedLocale] = item.text
+    }
+  }
+  return titles
+}
+
+/**
+ * その日の作品。日本語・英語のファイルと *-intl.xml で同じ日の作品を読むので、
+ * 過去の日は全拠点共通の KV に置いて API を 2 回読まないようにする
+ */
+const fetchWorksOfDayShared = async (
+  date: string,
+  kv: ReturnType<typeof getSitemapKv>,
+): Promise<DayWork[]> => {
+  const key = `sitemap:day-works:v1:${date}`
+  if (kv) {
+    try {
+      const cached = await kv.get(key)
+      if (cached !== null) return JSON.parse(cached) as DayWork[]
+    } catch {
+      // 読めなければ API から取る
+    }
+  }
+  const works = await fetchWorksOfDay(date)
+  if (kv && works.length > 0) {
+    await kv
+      .put(key, JSON.stringify(works), { expirationTtl: ONE_DAY })
+      .catch(() => undefined)
+  }
+  return works
 }

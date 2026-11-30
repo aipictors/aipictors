@@ -1,3 +1,6 @@
+import { DEFAULT_LOCALE } from "~/lib/i18n/locales"
+import { getIndexedWorkLocales } from "~/utils/content-locale-index"
+import { buildLocalePath } from "~/utils/locale-path"
 import { isIndexableSensitiveWork } from "~/utils/sensitive-tag-filter"
 
 /**
@@ -16,9 +19,18 @@ const PAGE_SIZE = 64
 /** cron は毎時なので、取りこぼさないよう少し重ねて見る（重ねて送っても害はない） */
 export const INDEXNOW_WINDOW_SECONDS = 65 * 60
 
+/**
+ * 1 回に送る言語版の URL の上限。全年齢の作品はタイトルの訳がある言語版も送る（訳は投稿の数分後にできる）。
+ * 1 時間の投稿 × 15 言語で多い時間でも収まり、送りすぎないように
+ */
+export const INDEXNOW_MAX_LOCALIZED_URLS = 1000
+
 type RecentWork = {
   id: string
   title: string
+  enTitle?: string | null
+  sourceLocale?: string | null
+  titleTranslations?: { locale: string; text: string }[] | null
   createdAt: number
   rating?: string | null
   tagNames?: string[] | null
@@ -28,6 +40,9 @@ const recentWorksQuery = `query IndexNowRecentWorks($offset: Int!, $limit: Int!,
   works(offset: $offset, limit: $limit, where: $where) {
     id
     title
+    enTitle
+    sourceLocale
+    titleTranslations { locale text }
     createdAt
     rating
     tagNames
@@ -73,13 +88,23 @@ export function selectIndexNowUrls(
   const isRecent = (work: RecentWork) =>
     work.createdAt <= nowSeconds &&
     work.createdAt > nowSeconds - INDEXNOW_WINDOW_SECONDS
+  const general = works.general.filter(isRecent)
   return [
-    ...works.general
-      .filter(isRecent)
-      .map((work) => `${SITE_URL}/posts/${work.id}`),
+    ...general.map((work) => `${SITE_URL}/posts/${work.id}`),
     ...works.sensitive
       .filter((work) => isRecent(work) && isIndexableSensitiveWork(work))
       .map((work) => `${SITE_URL}/r/posts/${work.id}`),
+    // 検索に載せる言語版（タイトルの訳がある言語。R18 は日本語だけ）
+    ...general
+      .flatMap((work) =>
+        getIndexedWorkLocales(work)
+          .filter((locale) => locale !== DEFAULT_LOCALE)
+          .map(
+            (locale) =>
+              `${SITE_URL}${buildLocalePath(locale, `/posts/${work.id}`)}`,
+          ),
+      )
+      .slice(0, INDEXNOW_MAX_LOCALIZED_URLS),
   ]
 }
 

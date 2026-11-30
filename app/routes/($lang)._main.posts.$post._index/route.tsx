@@ -28,14 +28,15 @@ import { HomeNewCommentsFragment } from "~/routes/($lang)._main._index/component
 import { workArticleFragment } from "~/routes/($lang)._main.posts.$post._index/components/work-article"
 import { CommentListItemFragment } from "~/routes/($lang)._main.posts.$post._index/components/work-comment-list"
 import { WorkContainer } from "~/routes/($lang)._main.posts.$post._index/components/work-container"
-import { buildWorkMetaDescription } from "~/routes/($lang)._main.posts.$post._index/utils/work-meta-description"
+import {
+  buildLocalizedWorkMetaDescription,
+  buildWorkMetaDescription,
+} from "~/routes/($lang)._main.posts.$post._index/utils/work-meta-description"
 import { fetchWorkDiscovery } from "~/routes/($lang)._main.posts.$post._index/utils/work-discovery.server"
 import { redirectToWorkRatingPath } from "~/utils/work-rating-redirect"
 import { createMeta } from "~/utils/create-meta"
-import {
-  isEnglishLang,
-  withEnglishWorkRobots,
-} from "~/utils/english-work-robots"
+import { getIndexedWorkLocales } from "~/utils/content-locale-index"
+import { withWorkRobots } from "~/utils/english-work-robots"
 import { getJstDate } from "~/utils/jst-date"
 import {
   applyWorkLocalization,
@@ -44,7 +45,13 @@ import {
   parseAcceptLanguage,
   pickWorkLanguage,
 } from "~/utils/work-localization"
-import { toLocaleFromLang, usesEnglishContent } from "~/lib/i18n/locales"
+import {
+  DEFAULT_LOCALE,
+  INTERNATIONAL_LOCALE,
+  LOCALES,
+  toLocaleFromLang,
+  usesEnglishContent,
+} from "~/lib/i18n/locales"
 import { toLocalePathPrefix } from "~/utils/locale-path"
 
 const PUBLIC_POST_CACHE_CONTROL =
@@ -107,6 +114,10 @@ export async function loader(props: LoaderFunctionArgs) {
     query: workQuery,
     variables: {
       id: props.params.post,
+      // 検索に載せる言語版を決めるため、タイトルの訳は全言語の分を取る（画面に使う訳は今の言語と英語だけ）
+      indexLocales: LOCALES.map((locale) => locale.code).filter(
+        (code) => code !== DEFAULT_LOCALE,
+      ),
     },
     context: {
       headers: {
@@ -159,9 +170,10 @@ export async function loader(props: LoaderFunctionArgs) {
       model: workResp.data.work.model ?? null,
     }),
   ])
+  const { indexTitleTranslations, ...fetchedWork } = workResp.data.work
   const work = localization
     ? applyWorkLocalization(
-        workResp.data.work,
+        fetchedWork,
         localization,
         pickWorkLanguage(
           localization,
@@ -169,13 +181,23 @@ export async function loader(props: LoaderFunctionArgs) {
           parseAcceptLanguage(props.request.headers.get("accept-language")),
         ),
       )
-    : workResp.data.work
+    : fetchedWork
+
+  // タイトルの訳がある言語版だけ検索に載せる（app/utils/content-locale-index.ts）。root の hreflang もこの言語だけ
+  const indexedLocales = getIndexedWorkLocales({
+    ...fetchedWork,
+    titleTranslations: indexTitleTranslations,
+  })
+  const isIndexedLocale = indexedLocales.includes(
+    toLocaleFromLang(props.params.lang),
+  )
 
   return json(
     {
       post: props.params.post,
       work,
       discovery: discoveryResult.discovery,
+      indexedLocales,
     },
     {
       headers: {
@@ -187,8 +209,8 @@ export async function loader(props: LoaderFunctionArgs) {
             : discoveryResult.isComplete
               ? PUBLIC_POST_CACHE_CONTROL
               : PARTIAL_POST_CACHE_CONTROL,
-        // 英語の作品ページは検索に載せない（app/utils/english-work-robots.ts）
-        ...(isEnglishLang(props.params.lang) && { "X-Robots-Tag": "noindex" }),
+        // 訳のない言語版は検索に載せない（app/utils/english-work-robots.ts）
+        ...(!isIndexedLocale && { "X-Robots-Tag": "noindex" }),
       },
     },
   )
@@ -211,6 +233,10 @@ export const meta: MetaFunction = (props) => {
   }
 
   const work = props.data as { work: FragmentOf<typeof workArticleFragment> }
+  const isIndexed =
+    "indexedLocales" in props.data &&
+    Array.isArray(props.data.indexedLocales) &&
+    props.data.indexedLocales.includes(toLocaleFromLang(props.params.lang))
 
   const localePrefix = toLocalePathPrefix(toLocaleFromLang(props.params.lang))
   const baseUrl = `${config.siteURL}${localePrefix}`
@@ -267,15 +293,32 @@ export const meta: MetaFunction = (props) => {
       ? work.work.enTitle
       : work.work.title)
 
+  // 日本語・英語以外は、その言語のタイトルと作者の説明の訳で説明文を作る
+  const locale = toLocaleFromLang(props.params.lang)
+  const description =
+    locale === DEFAULT_LOCALE
+      ? descriptionJa
+      : locale === INTERNATIONAL_LOCALE
+        ? descriptionEn
+        : buildLocalizedWorkMetaDescription(
+            {
+              ...descriptionSource,
+              title: localizedTitle,
+              description:
+                work.work.descriptionTranslations.find(
+                  (item) => item.locale === locale,
+                )?.text ?? null,
+            },
+            getLinguiI18n(locale),
+          )
+
   const metaTags = createMeta(
     META.POSTS,
     {
       title: `${localizedTitle}${userPart}`,
       enTitle: `${localizedTitle}${userPart}`,
-      description: usesEnglishContent(props.params.lang)
-        ? descriptionEn
-        : descriptionJa,
-      enDescription: descriptionEn,
+      description,
+      enDescription: description,
       url: metaImageUrl,
       pageUrl,
     },
@@ -285,11 +328,11 @@ export const meta: MetaFunction = (props) => {
   // メイン画像の先読みは、画面に合う縮小版を選べる Link ヘッダー（app/lib/image-preload-links.ts）で行う。
   // ここで原寸の URL を preload すると、縮小版とは別に原寸も読んでいた
   if (work.work.accessType !== "PUBLIC" && work.work.accessType !== "SILENT") {
-    return withEnglishWorkRobots(metaTags, props.params.lang)
+    return withWorkRobots(metaTags, isIndexed)
   }
   // URL を貼るだけで埋め込みにするサービス向け（app/lib/work-embed.ts）
   return [
-    ...withEnglishWorkRobots(metaTags, props.params.lang),
+    ...withWorkRobots(metaTags, isIndexed),
     {
       tagName: "link",
       rel: "alternate",
@@ -477,9 +520,13 @@ export const workCommentsQuery = graphql(
 )
 
 const workQuery = graphql(
-  `query Work($id: ID!) {
+  `query Work($id: ID!, $indexLocales: [String!]) {
     work(id: $id) {
       ...WorkArticle
+      indexTitleTranslations: titleTranslations(locales: $indexLocales) {
+        locale
+        text
+      }
     }
   }`,
   [workArticleFragment],
