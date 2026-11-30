@@ -1,3 +1,5 @@
+import { useLingui } from "@lingui/react/macro"
+import { toLocalizedErrorMessage } from "~/utils/localized-error-message"
 import { AppFixedContent } from "~/components/app/app-fixed-content"
 import { uploadPublicImage } from "~/utils/upload-public-image"
 import { config } from "~/config"
@@ -59,7 +61,8 @@ type Props = {
   termsText: string
 }
 
-export function GenerationDemoSubmissionView (props: Props) {
+export function GenerationDemoSubmissionView(props: Props) {
+  const { t, i18n } = useLingui()
   const context = useGenerationContext()
 
   const queryData = useGenerationQuery()
@@ -87,9 +90,14 @@ export function GenerationDemoSubmissionView (props: Props) {
       awaitRefetchQueries: true,
       onError(error) {
         if (isDesktop) {
-          toast.error(error.message)
+          toast.error(
+            toLocalizedErrorMessage(i18n, error, t`エラーが発生しました`),
+          )
         } else {
-          toast.error(error.message, { position: "top-center" })
+          toast.error(
+            toLocalizedErrorMessage(i18n, error, t`エラーが発生しました`),
+            { position: "top-center" },
+          )
         }
       },
     },
@@ -100,9 +108,14 @@ export function GenerationDemoSubmissionView (props: Props) {
     awaitRefetchQueries: true,
     onError(error) {
       if (isDesktop) {
-        toast.error(error.message)
+        toast.error(
+          toLocalizedErrorMessage(i18n, error, t`エラーが発生しました`),
+        )
       } else {
-        toast.error(error.message, { position: "top-center" })
+        toast.error(
+          toLocalizedErrorMessage(i18n, error, t`エラーが発生しました`),
+          { position: "top-center" },
+        )
       }
     },
   })
@@ -119,16 +132,21 @@ export function GenerationDemoSubmissionView (props: Props) {
     onCompleted(data) {
       // Geminiタスク作成後の成功メッセージ
       if (data?.createGeminiImageGenerationTask) {
-        toast("Geminiタスクが作成されました。完了後に結果が表示されます。", {
+        toast(t`Geminiタスクが作成されました。完了後に結果が表示されます。`, {
           position: isDesktop ? "bottom-right" : "top-center",
         })
       }
     },
     onError(error) {
       if (isDesktop) {
-        toast.error(error.message)
+        toast.error(
+          toLocalizedErrorMessage(i18n, error, t`エラーが発生しました`),
+        )
       } else {
-        toast.error(error.message, { position: "top-center" })
+        toast.error(
+          toLocalizedErrorMessage(i18n, error, t`エラーが発生しました`),
+          { position: "top-center" },
+        )
       }
     },
   })
@@ -140,9 +158,14 @@ export function GenerationDemoSubmissionView (props: Props) {
       awaitRefetchQueries: true,
       onError(error) {
         if (isDesktop) {
-          toast.error(error.message)
+          toast.error(
+            toLocalizedErrorMessage(i18n, error, t`エラーが発生しました`),
+          )
         } else {
-          toast.error(error.message, { position: "top-center" })
+          toast.error(
+            toLocalizedErrorMessage(i18n, error, t`エラーが発生しました`),
+            { position: "top-center" },
+          )
         }
       },
     },
@@ -168,11 +191,11 @@ export function GenerationDemoSubmissionView (props: Props) {
   const onSignTerms = async () => {
     try {
       await signTerms({ variables: { input: { version: 1 } } })
-      toast("画像生成の利用規約に同意しました")
+      toast(t`画像生成の利用規約に同意しました`)
       window.location.reload()
     } catch (error) {
       if (error instanceof Error) {
-        toast(error.message)
+        toast(toLocalizedErrorMessage(i18n, error, t`エラーが発生しました`))
       }
     }
   }
@@ -206,7 +229,7 @@ export function GenerationDemoSubmissionView (props: Props) {
     const generationParamsJson = JSON.stringify(generationParams)
     if (beforeGenerationParams === generationParamsJson) {
       toast(
-        "前回と同じ生成条件での連続生成はできません。Seedを変更してください。",
+        t`前回と同じ生成条件での連続生成はできません。Seedを変更してください。`,
       )
       return true
     }
@@ -223,7 +246,7 @@ export function GenerationDemoSubmissionView (props: Props) {
 
     const viewerToken = tokenData?.viewer?.token
     if (!viewerToken) {
-      toast("認証エラーが発生しました。ログインし直してください。")
+      toast(t`認証エラーが発生しました。ログインし直してください。`)
       return null
     }
 
@@ -271,7 +294,7 @@ export function GenerationDemoSubmissionView (props: Props) {
     ) {
       await refetchPass()
       if (!pass?.viewer?.currentPass?.type) {
-        toast("本人確認が完了していません。本人確認を完了してください。")
+        toast(t`本人確認が完了していません。本人確認を完了してください。`)
         openVerificationModal()
         return
       }
@@ -292,7 +315,7 @@ export function GenerationDemoSubmissionView (props: Props) {
 
     if (isGeminiNanoBananaModel && !isLiteOrStandardOrPremium) {
       toast(
-        "Gemini Nano Banana / Gemini Nano Banana 2 はLite以上のプランでご利用いただけます。",
+        t`Gemini Nano Banana / Gemini Nano Banana 2 はLite以上のプランでご利用いただけます。`,
       )
       return
     }
@@ -303,18 +326,18 @@ export function GenerationDemoSubmissionView (props: Props) {
       !isLiteOrStandardOrPremium &&
       context.config.modelType !== "GEMINI"
     ) {
-      toast("img2imgはLITE以上のプランでご利用いただけます。")
+      toast(t`img2imgはLITE以上のプランでご利用いただけます。`)
       return
     }
 
     if (context.config.generationCount > 1 && !isStandardOrPremium) {
-      toast("STANDARD以上のプランで2枚以上を同時指定可能です。")
+      toast(t`STANDARD以上のプランで2枚以上を同時指定可能です。`)
       return
     }
 
     // 生成中かつスタンダード、プレミアム以外ならサブスクに誘導
     if (inProgressImageGenerationTasksCount !== 0 && !isStandardOrPremium) {
-      toast("STANDARD以上のプランで複数枚同時生成可能です。")
+      toast(t`STANDARD以上のプランで複数枚同時生成可能です。`)
       return
     }
 
@@ -324,7 +347,7 @@ export function GenerationDemoSubmissionView (props: Props) {
       inProgressImageGenerationTasksCount + context.config.generationCount >
         maxTasksCount
     ) {
-      toast("同時生成枚数の上限です。")
+      toast(t`同時生成枚数の上限です。`)
       return
     }
 
@@ -332,7 +355,7 @@ export function GenerationDemoSubmissionView (props: Props) {
       context.config.generationCount > 1 &&
       context.config.controlNetImageBase64 !== null
     ) {
-      toast("ControlNetを使用する場合は1枚ずつ生成下さい。")
+      toast(t`ControlNetを使用する場合は1枚ずつ生成下さい。`)
       return
     }
 
@@ -341,10 +364,10 @@ export function GenerationDemoSubmissionView (props: Props) {
       context.config.controlNetImageBase64 !== null
     ) {
       if (isDesktop) {
-        toast("FLUXモデルはControlNetを使用できません。")
+        toast(t`FLUXモデルはControlNetを使用できません。`)
         return
       }
-      toast("FLUXモデルはControlNetを使用できません。", {
+      toast(t`FLUXモデルはControlNetを使用できません。`, {
         position: "top-center",
       })
       return
@@ -353,12 +376,12 @@ export function GenerationDemoSubmissionView (props: Props) {
     if (context.config.modelType === "FLUX" && context.config.i2iImageBase64) {
       if (isDesktop) {
         toast(
-          "FLUXモデルは画像から生成を一時的に停止しています、申し訳ございません",
+          t`FLUXモデルは画像から生成を一時的に停止しています、申し訳ございません`,
         )
         return
       }
       toast(
-        "FLUXモデルは画像から生成を一時的に停止しています、申し訳ございません",
+        t`FLUXモデルは画像から生成を一時的に停止しています、申し訳ございません`,
         {
           position: "top-center",
         },
@@ -369,12 +392,12 @@ export function GenerationDemoSubmissionView (props: Props) {
     if (context.config.upscaleSize === 2 && context.config.i2iImageBase64) {
       if (isDesktop) {
         toast(
-          "高解像度とi2iの組み合わせは現在一時停止しております、申し訳ございません",
+          t`高解像度とi2iの組み合わせは現在一時停止しております、申し訳ございません`,
         )
         return
       }
       toast(
-        "高解像度とi2iの組み合わせは現在一時停止しております、申し訳ございません",
+        t`高解像度とi2iの組み合わせは現在一時停止しております、申し訳ございません`,
         {
           position: "top-center",
         },
@@ -388,7 +411,7 @@ export function GenerationDemoSubmissionView (props: Props) {
         context.config.controlNetModule === null)
     ) {
       toast(
-        "ControlNetの画像が設定されていますが、詳細設定が完了していません。画像を消すか、設定を完了して下さい。",
+        t`ControlNetの画像が設定されていますが、詳細設定が完了していません。画像を消すか、設定を完了して下さい。`,
       )
       return
     }
@@ -409,7 +432,7 @@ export function GenerationDemoSubmissionView (props: Props) {
     })
 
     if (typeof model === "undefined") {
-      toast("モデルが見つかりません、再度モデルを選択しなおしてください。")
+      toast(t`モデルが見つかりません、再度モデルを選択しなおしてください。`)
       return
     }
 
@@ -417,7 +440,7 @@ export function GenerationDemoSubmissionView (props: Props) {
       (model.name === "flux.1 schnell" || model.name === "flux.1 pro") &&
       !isStandardOrPremium
     ) {
-      toast("flux.1は、STANDARD以上のプランで生成可能です。")
+      toast(t`flux.1は、STANDARD以上のプランで生成可能です。`)
       return
     }
 
@@ -433,7 +456,7 @@ export function GenerationDemoSubmissionView (props: Props) {
       if (generationType === "IMAGE_TO_IMAGE") {
         const viewerToken = tokenData?.viewer?.token
         if (!viewerToken) {
-          toast("認証エラーが発生しました。ログインし直してください。")
+          toast(t`認証エラーが発生しました。ログインし直してください。`)
           return
         }
 
@@ -457,7 +480,7 @@ export function GenerationDemoSubmissionView (props: Props) {
       }
     } catch (error) {
       if (error instanceof Error) {
-        toast(error.message)
+        toast(toLocalizedErrorMessage(i18n, error, t`エラーが発生しました`))
       }
     }
   }
@@ -641,10 +664,10 @@ export function GenerationDemoSubmissionView (props: Props) {
       }
     })
     // タスクの作成後も呼び出す必要がある
-    toast("タスク作成をリクエストしました", { position: "top-center" })
+    toast(t`タスク作成をリクエストしました`, { position: "top-center" })
     await Promise.all(promises)
     if (typeof context.user?.nanoid !== "string") {
-      toast("画面更新して再度お試し下さい。")
+      toast(t`画面更新して再度お試し下さい。`)
       return
     }
   }

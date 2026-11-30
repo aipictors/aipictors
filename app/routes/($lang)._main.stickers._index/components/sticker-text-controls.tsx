@@ -26,7 +26,7 @@ type Props = {
  * 文字の追加と、選択中の文字レイヤーの設定
  */
 export function StickerTextControls(props: Props) {
-  const { t } = useLingui()
+  const { t, i18n } = useLingui()
   const {
     activeLayer,
     addTextLayer,
@@ -65,7 +65,7 @@ export function StickerTextControls(props: Props) {
         >
           {fontFamilies.map((font) => (
             <option key={font.value} value={font.value}>
-              {font.label}
+              {i18n._(font.label)}
             </option>
           ))}
         </select>
@@ -194,7 +194,7 @@ export function StickerTextControls(props: Props) {
               >
                 {fontFamilies.map((font) => (
                   <option key={font.value} value={font.value}>
-                    {font.label}
+                    {i18n._(font.label)}
                   </option>
                 ))}
               </select>

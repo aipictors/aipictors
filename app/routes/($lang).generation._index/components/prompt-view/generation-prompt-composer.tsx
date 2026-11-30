@@ -64,7 +64,7 @@ export function GenerationPromptComposer({
 }: Props) {
   const context = useGenerationContext()
 
-  const { t } = useLingui()
+  const { t, i18n } = useLingui()
 
   const [isExpanded, setIsExpanded] = useState(false)
 
@@ -135,7 +135,7 @@ export function GenerationPromptComposer({
       onValueChange={context.updatePrompt}
       allowsKanaQuery={!isJapanesePrompt}
       onBlur={onBlur}
-      onSubmitShortcut={requestGenerationSubmit}
+      onSubmitShortcut={() => requestGenerationSubmit(i18n)}
       autoResize
       minHeight="88px"
       maxLength={20000}
@@ -301,7 +301,7 @@ export function GenerationPromptComposer({
               "flex size-9 items-center justify-center rounded-full bg-linear-to-tr from-fuchsia-600 to-purple-500 text-white shadow transition-opacity hover:opacity-85 active:scale-95",
               !showGenerateButton && "hidden",
             )}
-            onClick={requestGenerationSubmit}
+            onClick={() => requestGenerationSubmit(i18n)}
           >
             <ArrowUpIcon className="size-4" />
           </button>
@@ -342,7 +342,7 @@ export function GenerationPromptComposer({
               allowsKanaQuery={!isJapanesePrompt}
               onSubmitShortcut={() => {
                 setIsExpanded(false)
-                requestGenerationSubmit()
+                requestGenerationSubmit(i18n)
               }}
               maxLength={20000}
               placeholder={placeholder}

@@ -1,5 +1,6 @@
 import { Trans, useLingui } from "@lingui/react/macro"
 import { RarityBadge } from "~/components/gacha/admin-gacha-parts"
+import { toGachaPrizeName } from "~/components/gacha/gacha-prize-text"
 import {
   formatGachaRate,
   GACHA_POOL,
@@ -15,7 +16,7 @@ const STYLE = `
  * 目玉の UR（アイコン枠は動く絵で見せる）と、レア度ごとの数・確率
  */
 export function SpecialGachaLineup() {
-  const { t } = useLingui()
+  const { t, i18n } = useLingui()
   const urs = GACHA_POOL.filter(
     (prize) => prize.rarity === "UR" && prize.kind === "ICON_FRAME",
   )
@@ -43,7 +44,7 @@ export function SpecialGachaLineup() {
               <div className="absolute inset-[17%] rounded-full bg-gradient-to-br from-pink-200 via-amber-100 to-sky-200" />
               <img
                 src={toUserAvatarDecorationAnimatedUrl(prize.imageUrl)}
-                alt={prize.name}
+                alt={toGachaPrizeName(i18n, prize)}
                 loading="lazy"
                 className="absolute inset-0 size-full object-contain"
                 style={{
@@ -52,7 +53,9 @@ export function SpecialGachaLineup() {
               />
             </div>
             <RarityBadge rarity="UR" />
-            <span className="text-center font-bold text-xs">{prize.name}</span>
+            <span className="text-center font-bold text-xs">
+              {toGachaPrizeName(i18n, prize)}
+            </span>
           </div>
         ))}
       </div>
@@ -63,9 +66,15 @@ export function SpecialGachaLineup() {
             className="flex items-center gap-1 rounded-full bg-muted px-2 py-1"
           >
             <RarityBadge rarity={item.rarity} />
-            {item.count} {t`種・`}
-            {item.rarity === "UUR" ? "合計 " : ""}
-            {formatGachaRate(GACHA_RATES[item.rarity])}
+            {item.rarity === "UUR" ? (
+              <Trans>
+                {item.count} 種・合計 {formatGachaRate(GACHA_RATES[item.rarity])}
+              </Trans>
+            ) : (
+              <Trans>
+                {item.count} 種・{formatGachaRate(GACHA_RATES[item.rarity])}
+              </Trans>
+            )}
           </li>
         ))}
       </ul>

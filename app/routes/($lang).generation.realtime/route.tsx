@@ -1,3 +1,4 @@
+import { msg } from "@lingui/core/macro"
 import { useLingui } from "@lingui/react/macro"
 import { AppLoadingPage } from "~/components/app/app-loading-page"
 import { LoginDialogButton } from "~/components/login-dialog-button"
@@ -6,6 +7,7 @@ import { Slider } from "~/components/ui/slider"
 import { AuthContext } from "~/contexts/auth-context"
 import { loaderClient } from "~/lib/loader-client"
 import { config } from "~/config"
+import { getLinguiI18nForLang } from "~/lib/i18n/lingui"
 import { useGenerationContext } from "~/routes/($lang).generation._index/hooks/use-generation-context"
 import type { HeadersFunction, MetaFunction } from "@remix-run/cloudflare"
 import { useLoaderData } from "@remix-run/react"
@@ -15,11 +17,20 @@ import { useContext } from "react"
 import RealTimeCanvas from "~/routes/($lang).generation.realtime/components/realtime-canvas"
 import { PaintCanvas } from "~/components/paint-canvas"
 
-export const meta: MetaFunction = () => {
-  const siteName = "無料AIイラスト生成 - スマホ対応"
+export const meta: MetaFunction = ({ params }) => {
+  const i18n = getLinguiI18nForLang(params.lang)
 
-  const description =
-    "無料で画像生成することができます。1日無料10枚でたくさん生成できます。LoRA、ControlNetにも対応、多数のモデルからお気に入りのイラストを生成できます。生成した画像はすぐに投稿したり、自由に利用したりすることができます。"
+  const siteName = i18n._(
+    msg({ message: "無料AIイラスト生成 - スマホ対応", context: "meta" }),
+  )
+
+  const description = i18n._(
+    msg({
+      message:
+        "無料で画像生成することができます。1日無料10枚でたくさん生成できます。LoRA、ControlNetにも対応、多数のモデルからお気に入りのイラストを生成できます。生成した画像はすぐに投稿したり、自由に利用したりすることができます。",
+      context: "meta",
+    }),
+  )
 
   return [
     { title: siteName },
@@ -178,7 +189,7 @@ export default function GenerationLayout() {
             <div className="relative max-w-[1120px]">
               <div className="w-full">
                 <h1 className="mb-4 font-bold text-2xl">
-                  {"リアルタイム生成"}
+                  {t`リアルタイム生成`}
                 </h1>
                 <div className="flex items-center">
                   <p className="w-auto font-bold text-sm">{t`プロンプト：`}</p>
@@ -237,7 +248,7 @@ export default function GenerationLayout() {
   return (
     <>
       <div className="w-full">
-        <h1 className="mb-4 font-bold text-2xl">{"リアルタイム生成"}</h1>
+        <h1 className="mb-4 font-bold text-2xl">{t`リアルタイム生成`}</h1>
         <div className="flex items-center">
           <p className="w-auto font-bold text-sm">{t`プロンプト：`}</p>
           <Input

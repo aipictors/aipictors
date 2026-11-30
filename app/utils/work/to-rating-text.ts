@@ -16,7 +16,7 @@ export const toRatingText: (
     case "G":
       return t({ message: `全年齢`, context: "G" })
     case "R15":
-      return "軽度な性的、流血描写あり"
+      return t`軽度な性的、流血描写あり`
     case "R18":
       return "R18"
     case "R18G":

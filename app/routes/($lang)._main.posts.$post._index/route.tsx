@@ -1,4 +1,4 @@
-import { getLinguiI18n } from "~/lib/i18n/lingui"
+import { getLinguiI18n, getLinguiI18nForLang } from "~/lib/i18n/lingui"
 import { msg } from "@lingui/core/macro"
 import {
   type HeadersFunction,
@@ -217,11 +217,12 @@ export async function loader(props: LoaderFunctionArgs) {
 }
 
 export const meta: MetaFunction = (props) => {
+  const fallbackTitle = getLinguiI18nForLang(props.params.lang)._(
+    msg({ message: "Aipictorsの作品ページ", context: "meta" }),
+  )
+
   if (!props.data) {
-    if (usesEnglishContent(props.params.lang)) {
-      return [{ title: "Aipictors works page" }]
-    }
-    return [{ title: "Aipictorsの作品ページ" }]
+    return [{ title: fallbackTitle }]
   }
 
   if (
@@ -229,7 +230,7 @@ export const meta: MetaFunction = (props) => {
     props.data === null ||
     !("work" in props.data)
   ) {
-    return [{ title: "Aipictorsの作品ページ" }]
+    return [{ title: fallbackTitle }]
   }
 
   const work = props.data as { work: FragmentOf<typeof workArticleFragment> }

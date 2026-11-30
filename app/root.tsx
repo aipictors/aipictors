@@ -73,6 +73,7 @@ import {
 } from "~/utils/locale-path"
 import { LinguiProvider } from "~/lib/i18n/lingui-provider"
 import { getLinguiI18n } from "~/lib/i18n/lingui"
+import { toLocalizedErrorMessage } from "~/utils/localized-error-message"
 import {
   classifyPath,
   PAGE_VIEW_INLINE_SCRIPT,
@@ -369,15 +370,11 @@ export const links: LinksFunction = () => {
  */
 export const meta: MetaFunction = ({ error, location }) => {
   if (!error) return []
-  const isEn = getPathLocale(location.pathname) !== DEFAULT_LOCALE
+  const i18n = getLinguiI18n(getPathLocale(location.pathname))
   const isNotFound = isRouteErrorResponse(error) && error.status === 404
   const title = isNotFound
-    ? isEn
-      ? "Page not found"
-      : "ページが見つかりません"
-    : isEn
-      ? "Something went wrong"
-      : "うまく表示できませんでした"
+    ? i18n._(msg({ message: "ページが見つかりません", context: "meta" }))
+    : i18n._(msg({ message: "うまく表示できませんでした", context: "meta" }))
   return [
     { title: `${title} - Aipictors` },
     { name: "robots", content: "noindex" },
@@ -409,10 +406,13 @@ export function ErrorBoundary(): React.ReactNode {
 }
 
 function MaintenancePage(props: { message: string | null }): React.ReactNode {
-  const message =
-    props.message && props.message.trim().length > 0
-      ? props.message
-      : "平素よりご利用いただき、誠にありがとうございます。現在、システムメンテナンス実施中のため、サービスをご利用いただくことができません。ご利用の皆様にはご不便をおかけしておりますこと、深くお詫び申し上げます。メンテナンス完了次第、順次サービスを再開いたしますので、今しばらくお待ちくださいますようお願い申し上げます。"
+  const { t, i18n } = useLingui()
+  // 運営の文（日本語）は、日本語以外の画面では代わりの文にする
+  const message = toLocalizedErrorMessage(
+    i18n,
+    props.message ?? "",
+    t`平素よりご利用いただき、誠にありがとうございます。現在、システムメンテナンス実施中のため、サービスをご利用いただくことができません。ご利用の皆様にはご不便をおかけしておりますこと、深くお詫び申し上げます。メンテナンス完了次第、順次サービスを再開いたしますので、今しばらくお待ちくださいますようお願い申し上げます。`,
+  )
 
   return (
     <main className="flex min-h-screen items-center justify-center bg-[#0b1220] px-6 py-10 text-center text-slate-200">

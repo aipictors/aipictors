@@ -55,7 +55,7 @@ type Props = {
  * 生成画面ではモデル欄のタイルに出す
  */
 export function UserModelPickupBanner(props: Props) {
-  const { t } = useLingui()
+  const { t, i18n } = useLingui()
   const { data } = useUserModelPickup(props.initialPickup)
   // サーバーの QueryClient はリクエストをまたいで 1 つなので、initialData は先に作られた空の項目に負けることがある。
   // 取れていないうちはサーバーで取った分をそのまま使う
@@ -127,7 +127,7 @@ export function UserModelPickupBanner(props: Props) {
               <UserModelBaseBadge baseModel={model.baseModel} />
             </span>
             <span>
-              {t`使用`} {formatCount(model.useCount)}
+              {t`使用`} {formatCount(model.useCount, i18n.locale)}
               {t({ message: `回`, context: " times" })}
             </span>
           </div>

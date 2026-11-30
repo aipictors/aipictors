@@ -18,6 +18,7 @@ import { UserModelRecommendedSettingsFields } from "~/components/user-models/use
 import {
   USER_MODEL_RATINGS,
   userModelBaseModelsFor,
+  userModelOptionLabel,
 } from "~/lib/user-models/constants"
 import type {
   UserModelBaseModel,
@@ -26,6 +27,7 @@ import type {
   UserModelRating,
 } from "~/lib/user-models/types"
 import { cn } from "~/lib/utils"
+import { toLocalizedErrorMessage } from "~/utils/localized-error-message"
 
 const MAX_SAMPLE_IMAGES = 8
 const MAX_TAGS = 10
@@ -63,7 +65,7 @@ function FieldLabel(props: {
  * モデルの情報入力欄（アップロード・編集で共通）
  */
 export function UserModelMetadataFields(props: Props) {
-  const { t } = useLingui()
+  const { t, i18n } = useLingui()
   const { value } = props
   const uploader = useModelImageUploader()
   const [uploadingCount, setUploadingCount] = useState(0)
@@ -94,9 +96,11 @@ export function UserModelMetadataFields(props: Props) {
         urls.push(await uploader.upload(file))
       } catch (error) {
         toast(
-          error instanceof Error
-            ? error.message
-            : "画像のアップロードに失敗しました",
+          toLocalizedErrorMessage(
+            i18n,
+            error,
+            t`画像のアップロードに失敗しました`,
+          ),
         )
       } finally {
         changeUploading(-1)
@@ -117,7 +121,8 @@ export function UserModelMetadataFields(props: Props) {
     const room = MAX_SAMPLE_IMAGES - value.sampleImageUrls.length
     const selected = Array.from(files).slice(0, Math.max(0, room))
     if (selected.length < files.length) {
-      toast(`サンプル画像は ${MAX_SAMPLE_IMAGES} 枚までです`)
+      const maxSampleImages = MAX_SAMPLE_IMAGES
+      toast(t`サンプル画像は ${maxSampleImages} 枚までです`)
     }
     const urls = await uploadImages(selected)
     if (urls.length > 0) {
@@ -326,7 +331,7 @@ export function UserModelMetadataFields(props: Props) {
             <SelectContent>
               {userModelBaseModelsFor(props.kind).map((item) => (
                 <SelectItem key={item.value} value={item.value}>
-                  {item.label}
+                  {userModelOptionLabel(item.label, i18n)}
                 </SelectItem>
               ))}
             </SelectContent>
@@ -351,7 +356,7 @@ export function UserModelMetadataFields(props: Props) {
                     : "text-muted-foreground hover:text-foreground",
                 )}
               >
-                {item.label}
+                {userModelOptionLabel(item.label, i18n)}
               </button>
             ))}
           </div>
@@ -359,7 +364,7 @@ export function UserModelMetadataFields(props: Props) {
       </div>
 
       <div className="space-y-2">
-        <FieldLabel htmlFor="user-model-trigger" hint="カンマ区切り">
+        <FieldLabel htmlFor="user-model-trigger" hint={t`カンマ区切り`}>
           {t`トリガーワード`}
         </FieldLabel>
         <Input
@@ -418,7 +423,7 @@ export function UserModelMetadataFields(props: Props) {
               #{tag}
               <button
                 type="button"
-                aria-label={`${tag} を削除`}
+                aria-label={t`${tag} を削除`}
                 onClick={() =>
                   update({ tags: value.tags.filter((item) => item !== tag) })
                 }
@@ -448,7 +453,7 @@ export function UserModelMetadataFields(props: Props) {
             }}
             onBlur={() => addTags(tagText)}
             placeholder={
-              value.tags.length === 0 ? "Enter で追加（例: 水彩, 背景）" : ""
+              value.tags.length === 0 ? t`Enter で追加（例: 水彩, 背景）` : ""
             }
             className="min-w-24 flex-1 bg-transparent text-sm outline-none placeholder:text-muted-foreground"
             disabled={value.tags.length >= MAX_TAGS}

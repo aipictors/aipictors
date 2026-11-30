@@ -57,7 +57,7 @@ const PLANS = [
  * 続ける方法が分からなかったので、上のプランを並べて押したらそのまま決済へ進めるようにする
  */
 export function UserModelLimitUpgradeDialog(props: Props) {
-  const { t } = useLingui()
+  const { t, i18n } = useLingui()
   const checkout = usePassCheckout()
 
   const isFree =
@@ -78,7 +78,7 @@ export function UserModelLimitUpgradeDialog(props: Props) {
     trackGrowthEvent("model_limit_view", source)
   }, [props.open])
 
-  const resetText = formatModelQuotaReset(props.resetsAt)
+  const resetText = formatModelQuotaReset(i18n, props.resetsAt)
 
   return (
     <Dialog open={props.open} onOpenChange={props.onOpenChange}>
@@ -102,8 +102,8 @@ export function UserModelLimitUpgradeDialog(props: Props) {
           </DialogTitle>
           <DialogDescription>
             {plans.length > 0
-              ? `プランを上げると、すぐに続けて登録できます。待つ場合は ${resetText} に枠が戻ります。`
-              : `${resetText} に枠が戻ります。登録したモデルは削除できません。`}
+              ? t`プランを上げると、すぐに続けて登録できます。待つ場合は ${resetText} に枠が戻ります。`
+              : t`${resetText} に枠が戻ります。登録したモデルは削除できません。`}
           </DialogDescription>
         </DialogHeader>
 
@@ -183,7 +183,7 @@ export function UserModelLimitUpgradeDialog(props: Props) {
                       {checkout.isLoadingFor(plan.type) ? (
                         <Loader2Icon className="ml-auto size-3 animate-spin" />
                       ) : (
-                        "決済へ進む →"
+                        t`決済へ進む →`
                       )}
                     </div>
                   </div>

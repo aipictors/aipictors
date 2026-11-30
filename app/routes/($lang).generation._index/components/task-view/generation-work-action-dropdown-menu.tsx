@@ -41,10 +41,10 @@ export function GenerationWorkActionDropdownMenu(props: Props) {
       </DropdownMenuTrigger>
       <DropdownMenuContent>
         <DropdownMenuSub>
-          <DropdownMenuSubTrigger>{"サイズ"}</DropdownMenuSubTrigger>
+          <DropdownMenuSubTrigger>{t`サイズ`}</DropdownMenuSubTrigger>
           <DropdownMenuPortal>
             <DropdownMenuSubContent>
-              <DropdownMenuLabel>{"サイズ変更"}</DropdownMenuLabel>
+              <DropdownMenuLabel>{t`サイズ変更`}</DropdownMenuLabel>
               <DropdownMenuSeparator />
               <Slider
                 className="color-pink w-32 px-2 py-4"
@@ -60,10 +60,10 @@ export function GenerationWorkActionDropdownMenu(props: Props) {
         </DropdownMenuSub>
 
         <DropdownMenuSub>
-          <DropdownMenuSubTrigger>{"ソート"}</DropdownMenuSubTrigger>
+          <DropdownMenuSubTrigger>{t`ソート`}</DropdownMenuSubTrigger>
           <DropdownMenuPortal>
             <DropdownMenuSubContent>
-              <DropdownMenuLabel>{"ソート順変更"}</DropdownMenuLabel>
+              <DropdownMenuLabel>{t`ソート順変更`}</DropdownMenuLabel>
               <DropdownMenuSeparator />
 
               <DropdownMenuCheckboxItem
@@ -73,7 +73,7 @@ export function GenerationWorkActionDropdownMenu(props: Props) {
                   "DATE_CREATED",
                 )}
               >
-                {"新着順"}
+                {t`新着順`}
               </DropdownMenuCheckboxItem>
               <DropdownMenuCheckboxItem
                 checked={props.sortType === "LIKES_COUNT"}
@@ -82,7 +82,7 @@ export function GenerationWorkActionDropdownMenu(props: Props) {
                   "LIKES_COUNT",
                 )}
               >
-                {"いいね順"}
+                {t`いいね順`}
               </DropdownMenuCheckboxItem>
             </DropdownMenuSubContent>
           </DropdownMenuPortal>

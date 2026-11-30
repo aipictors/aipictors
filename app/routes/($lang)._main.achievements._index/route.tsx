@@ -3,11 +3,13 @@ import type {
   LoaderFunctionArgs,
   MetaFunction,
 } from "@remix-run/cloudflare"
+import { msg } from "@lingui/core/macro"
 import { graphql } from "gql.tada"
 import { Suspense } from "react"
 import { AppLoadingPage } from "~/components/app/app-loading-page"
 import { config, META } from "~/config"
 import { toAchievementShareCardUrl } from "~/lib/achievements/achievement-share"
+import { getLinguiI18nForLang } from "~/lib/i18n/lingui"
 import { loaderClient } from "~/lib/loader-client"
 import { AchievementsPage } from "~/routes/($lang)._main.achievements._index/components/achievements-page"
 import { createMeta } from "~/utils/create-meta"
@@ -61,14 +63,25 @@ export const meta: MetaFunction<typeof loader> = (props) => {
   if (!share) {
     return createMeta(META.ACHIEVEMENTS, undefined, props.params.lang)
   }
+  const i18n = getLinguiI18nForLang(props.params.lang)
+  const { name, level, unlockedCount, totalCount, highlightName } = share
+  const title = i18n._(
+    msg`${name}さんの実績 Lv.${level}（${unlockedCount}/${totalCount}）`,
+  )
+  const description = highlightName
+    ? i18n._(
+        msg`${name}さんが実績「${highlightName}」を達成しました！投稿・いいね・毎日のログインでバッジを集めよう`,
+      )
+    : i18n._(
+        msg`${name}さんは実績を ${unlockedCount} 個達成しています。投稿・いいね・毎日のログインでバッジを集めよう`,
+      )
   return createMeta(
     {
       ...META.ACHIEVEMENTS,
-      title: `${share.name}さんの実績 Lv.${share.level}（${share.unlockedCount}/${share.totalCount}）`,
-      enTitle: `${share.name}'s achievements Lv.${share.level} (${share.unlockedCount}/${share.totalCount})`,
-      description: share.highlightName
-        ? `${share.name}さんが実績「${share.highlightName}」を達成しました！投稿・いいね・毎日のログインでバッジを集めよう`
-        : `${share.name}さんは実績を ${share.unlockedCount} 個達成しています。投稿・いいね・毎日のログインでバッジを集めよう`,
+      title,
+      enTitle: title,
+      description,
+      enDescription: description,
       image: share.image,
       isIndex: false,
     },

@@ -36,6 +36,7 @@ import {
   baseModelLabel,
   kindLabel,
   USER_MODEL_RATINGS,
+  userModelOptionLabel,
 } from "~/lib/user-models/constants"
 import { formatBytes } from "~/lib/user-models/generation"
 import {
@@ -48,6 +49,7 @@ import type {
 } from "~/lib/user-models/types"
 import { enqueueUserModelImport } from "~/lib/user-models/upload-queue"
 import { cn } from "~/lib/utils"
+import { toLocalizedErrorMessage } from "~/utils/localized-error-message"
 
 type Props = {
   isOpen: boolean
@@ -78,7 +80,7 @@ type Props = {
  * URL（Civitai）からモデルを取り込む。URL を貼る →「確認」→ 内容を見て「取り込む」
  */
 export function ModelLibraryImportDialog(props: Props) {
-  const { t } = useLingui()
+  const { t, i18n } = useLingui()
   const [url, setUrl] = useState("")
   const [preview, setPreview] = useState<UserModelImportPreview | null>(null)
   const [isChecking, setIsChecking] = useState(false)
@@ -99,9 +101,11 @@ export function ModelLibraryImportDialog(props: Props) {
       setThumbnailUrl(await uploader.upload(file))
     } catch (error) {
       toast(
-        error instanceof Error
-          ? error.message
-          : "画像のアップロードに失敗しました",
+        toLocalizedErrorMessage(
+          i18n,
+          error,
+          t`画像のアップロードに失敗しました`,
+        ),
       )
     } finally {
       setIsUploadingThumbnail(false)
@@ -121,12 +125,12 @@ export function ModelLibraryImportDialog(props: Props) {
   const check = async (value: string) => {
     const target = value.trim()
     if (!target) {
-      setError("URL を入力してください")
+      setError(t`URL を入力してください`)
       return
     }
     if (!isImportableModelUrl(target)) {
       setError(
-        "今は Civitai のモデルページの URL（civitai.com/models/…）だけ取り込めます",
+        t`今は Civitai のモデルページの URL（civitai.com/models/…）だけ取り込めます`,
       )
       return
     }
@@ -144,9 +148,11 @@ export function ModelLibraryImportDialog(props: Props) {
     } catch (e) {
       if (requestRef.current !== requestId) return
       setError(
-        e instanceof Error && e.message
-          ? e.message
-          : "モデルの情報を取得できませんでした",
+        toLocalizedErrorMessage(
+          i18n,
+          e instanceof Error ? e : null,
+          t`モデルの情報を取得できませんでした`,
+        ),
       )
       const isLimit = e instanceof UserModelsApiError && e.status === 403
       setIsLimitExceeded(isLimit)
@@ -170,7 +176,7 @@ export function ModelLibraryImportDialog(props: Props) {
     if (!preview) return
     const trimmed = name.trim()
     if (!trimmed) {
-      toast("名前を入力してください")
+      toast(t`名前を入力してください`)
       return
     }
     enqueueUserModelImport({
@@ -184,12 +190,13 @@ export function ModelLibraryImportDialog(props: Props) {
         ? undefined
         : (thumbnailUrl ?? undefined),
       onComplete: (job) => {
-        toast(`「${job.name}」を取り込みました。マイモデルから使えます`)
+        const jobName = job.name
+        toast(t`「${jobName}」を取り込みました。マイモデルから使えます`)
         props.onImported?.()
       },
     })
     if (!preview.alreadyStored) {
-      toast("取り込みを始めました。進み具合は右下に表示されます")
+      toast(t`取り込みを始めました。進み具合は右下に表示されます`)
     }
     props.onStarted?.()
     props.onOpenChange(false)
@@ -199,7 +206,7 @@ export function ModelLibraryImportDialog(props: Props) {
     preview !== null && !preview.thumbnailUrl && !thumbnailUrl
 
   const baseNote = preview
-    ? unsupportedBaseNoteText(preview.baseModel, preview.sourceBaseModel)
+    ? unsupportedBaseNoteText(i18n, preview.baseModel, preview.sourceBaseModel)
     : null
 
   return (
@@ -252,7 +259,7 @@ export function ModelLibraryImportDialog(props: Props) {
                 {isChecking ? (
                   <Loader2Icon className="size-4 animate-spin" />
                 ) : (
-                  "確認"
+                  t({ message: "確認", context: "Check" })
                 )}
               </Button>
             </div>
@@ -290,10 +297,10 @@ export function ModelLibraryImportDialog(props: Props) {
                   onClick={() => thumbnailInputRef.current?.click()}
                 >
                   {isUploadingThumbnail
-                    ? "アップロード中…"
+                    ? t`アップロード中…`
                     : thumbnailUrl
-                      ? "画像を選び直す"
-                      : "画像を選ぶ"}
+                      ? t`画像を選び直す`
+                      : t`画像を選ぶ`}
                 </Button>
                 <input
                   ref={thumbnailInputRef}
@@ -353,7 +360,8 @@ export function ModelLibraryImportDialog(props: Props) {
                   </Tag>
                   <Tag>
                     {preview.baseModel === "OTHER"
-                      ? (preview.sourceBaseModel ?? "その他")
+                      ? (preview.sourceBaseModel ??
+                        t({ message: "その他", context: "Other" }))
                       : baseModelLabel(preview.baseModel)}
                   </Tag>
                   {preview.sizeBytes > 0 && (
@@ -416,7 +424,7 @@ export function ModelLibraryImportDialog(props: Props) {
                 <SelectContent>
                   {USER_MODEL_RATINGS.map((item) => (
                     <SelectItem key={item.value} value={item.value}>
-                      {item.label}
+                      {userModelOptionLabel(item.label, i18n)}
                     </SelectItem>
                   ))}
                 </SelectContent>

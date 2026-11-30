@@ -22,6 +22,7 @@ type Props = {
 
 export function UserActionShare(props: Props) {
   const { t } = useLingui()
+  const userName = props.name
 
   const currentUrl = `${"https://www.aipictors.com/users/"}${props.login}`
 
@@ -56,7 +57,7 @@ export function UserActionShare(props: Props) {
           <div className="grid gap-2">
             <CopyWorkUrlButton currentUrl={currentUrl} />
             <XIntent
-              text={`${t`AIイラスト投稿サイトAipictors`} ${props.name}${t`のマイページ`}\n`}
+              text={`${t`AIイラスト投稿サイトAipictors ${userName}のマイページ`}\n`}
               url={`${currentUrl}\n`}
               hashtags={["Aipictors", "AIIllust"]}
             />

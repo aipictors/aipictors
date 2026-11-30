@@ -1,3 +1,5 @@
+import { useLingui } from "@lingui/react/macro"
+import { toLocalizedErrorMessage } from "~/utils/localized-error-message"
 import { useMutation, useQuery } from "@apollo/client/index"
 import type { HeadersFunction, LoaderFunctionArgs } from "@remix-run/cloudflare"
 import { useBeforeUnload, useLoaderData } from "@remix-run/react"
@@ -20,7 +22,7 @@ import {
 } from "~/routes/($lang)._main.new.image/components/post-text-form-input"
 import { PostTextPreviewDialog } from "~/routes/($lang)._main.new.image/components/post-text-preview-dialog"
 import { SuccessCreatedWorkDialog } from "~/routes/($lang)._main.new.image/components/success-created-work-dialog"
-import { vPostTextForm } from "~/routes/($lang)._main.new.image/validations/post-text-form"
+import { createPostTextFormSchema } from "~/routes/($lang)._main.new.image/validations/post-text-form"
 import { postTextFormInputReducer } from "~/routes/($lang)._main.new.text/reducers/post-text-form-input-reducer"
 import { postTextFormReducer } from "~/routes/($lang)._main.new.text/reducers/post-text-form-reducer"
 import { EditTextFormUploader } from "~/routes/($lang)._main.posts.$post.text.edit._index/components/edit-text-form-uploader"
@@ -52,6 +54,8 @@ export const headers: HeadersFunction = () => ({
 })
 
 export default function EditText() {
+  const { t, i18n } = useLingui()
+
   const authContext = useContext(AuthContext)
 
   const data = useLoaderData<typeof loader>()
@@ -317,7 +321,7 @@ export default function EditText() {
   const [updateWork, { loading: isUpdatedLoading }] =
     useMutation(updateWorkMutation)
 
-  const formResult = safeParse(vPostTextForm, {
+  const formResult = safeParse(createPostTextFormSchema(i18n), {
     title: inputState.title,
     caption: inputState.caption,
     enTitle: inputState.enTitle,
@@ -356,7 +360,7 @@ export default function EditText() {
 
     // 画像を外せるようになったので、全部外したときは保存前に止める（カバー画像は 1 枚以上いる）
     if (state.items.length === 0) {
-      toast("カバー画像を1枚以上入れてください")
+      toast(t`カバー画像を1枚以上入れてください`)
       return
     }
 
@@ -372,7 +376,7 @@ export default function EditText() {
       inputState.reservationDate !== null &&
       inputState.reservationTime === null
     ) {
-      toast("予約投稿の時間を入力してください")
+      toast(t`予約投稿の時間を入力してください`)
       return
     }
 
@@ -380,7 +384,7 @@ export default function EditText() {
       inputState.reservationDate === null &&
       inputState.reservationTime !== null
     ) {
-      toast("予約投稿の時間を入力してください")
+      toast(t`予約投稿の時間を入力してください`)
       return
     }
 
@@ -475,7 +479,7 @@ export default function EditText() {
       const imageUrls = uploadResults.filter((url) => url !== null)
 
       if (imageUrls.length === 0) {
-        toast("画像の取得に失敗しました")
+        toast(t`画像の取得に失敗しました`)
         return
       }
 
@@ -556,7 +560,7 @@ export default function EditText() {
       })
 
       if (updatedWork?.data?.updateWork === undefined) {
-        toast("作品の更新に失敗しました")
+        toast(t`作品の更新に失敗しました`)
         return
       }
 
@@ -568,10 +572,10 @@ export default function EditText() {
         },
       })
 
-      toast("作品を投稿しました")
+      toast(t`作品を投稿しました`)
     } catch (error) {
       if (error instanceof Error) {
-        toast(error.message)
+        toast(toLocalizedErrorMessage(i18n, error, t`エラーが発生しました`))
       }
       const promises = uploadedImageUrls.map((url) => {
         return deleteUploadedImage(url)
@@ -600,13 +604,12 @@ export default function EditText() {
       (event) => {
         // 変更していないとき・更新が済んだあとは確認しない
         if (isDirty && state.progress !== 100) {
-          const confirmationMessage =
-            "ページ遷移すると変更が消えますが問題無いですか？"
+          const confirmationMessage = t`ページ遷移すると変更が消えますが問題無いですか？`
           event.returnValue = confirmationMessage
           return confirmationMessage
         }
       },
-      [isDirty, state.progress],
+      [isDirty, state.progress, t],
     ),
   )
 
@@ -650,19 +653,19 @@ export default function EditText() {
         <PostFormSubmitBar
           requirements={[
             {
-              label: "カバー画像",
+              label: t`カバー画像`,
               isDone: state.items.length > 0 || state.thumbnailBase64 !== null,
             },
-            { label: "タイトル", isDone: inputState.title.trim().length > 0 },
-            { label: "本文", isDone: inputState.md.trim().length > 0 },
+            { label: t`タイトル`, isDone: inputState.title.trim().length > 0 },
+            { label: t`本文`, isDone: inputState.md.trim().length > 0 },
           ]}
           isNotLoggedIn={authContext.isNotLoggedIn}
           isLoading={authContext.isLoading}
           isDisabled={disabledSubmit || state.progress !== 0}
           onSubmit={onPost}
-          submitLabel="更新する"
+          submitLabel={t`更新する`}
           onPreview={() => setIsPreviewOpen(true)}
-          note={isDirty ? "未保存の変更があります" : undefined}
+          note={isDirty ? t`未保存の変更があります` : undefined}
         />
       </div>
       <PostTextPreviewDialog
@@ -689,7 +692,7 @@ export default function EditText() {
       <CreatingWorkDialog
         progress={state.progress}
         isOpen={state.progress !== 0 && state.progress !== 100}
-        text={"更新中"}
+        text={t`更新中`}
       />
     </div>
   ) : (

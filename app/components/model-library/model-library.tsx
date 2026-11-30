@@ -1,3 +1,5 @@
+import type { MessageDescriptor } from "@lingui/core"
+import { msg } from "@lingui/core/macro"
 import { useLingui } from "@lingui/react/macro"
 import {
   ClockIcon,
@@ -74,7 +76,10 @@ import { UserModelEditDialog } from "~/components/user-models/user-model-edit-di
 import { UserModelLimitUpgradeDialog } from "~/components/user-models/user-model-limit-upgrade-dialog"
 import { AuthContext } from "~/contexts/auth-context"
 import { useNavigate } from "~/lib/app/locale-router"
-import { USER_MODEL_BASE_MODELS } from "~/lib/user-models/constants"
+import {
+  USER_MODEL_BASE_MODELS,
+  userModelOptionLabel,
+} from "~/lib/user-models/constants"
 import { extractDroppedUrl } from "~/lib/user-models/import-utils"
 import {
   monthlyLimitOf,
@@ -130,46 +135,46 @@ export type ModelLibraryProps = {
 
 const sections: {
   value: ModelLibrarySection
-  label: string
-  description: string
+  label: MessageDescriptor
+  description: MessageDescriptor
   icon: typeof FolderIcon
 }[] = [
   {
     value: "official",
-    label: "公式モデル",
-    description: "Aipictors で用意しているモデルです",
+    label: msg`公式モデル`,
+    description: msg`Aipictors で用意しているモデルです`,
     icon: ShieldCheckIcon,
   },
   {
     value: "community",
-    label: "みんなのモデル",
-    description: "ユーザーが公開している LoRA・チェックポイントです",
+    label: msg`みんなのモデル`,
+    description: msg`ユーザーが公開している LoRA・チェックポイントです`,
     icon: UsersIcon,
   },
   {
     value: "mine",
-    label: "マイモデル",
-    description: "自分がアップロードしたモデルです",
+    label: msg`マイモデル`,
+    description: msg`自分がアップロードしたモデルです`,
     icon: FolderIcon,
   },
   {
     value: "favorites",
-    label: "お気に入り",
-    description: "お気に入りに追加した公式モデルです",
+    label: msg({ message: "お気に入り", context: "Favorites" }),
+    description: msg`お気に入りに追加した公式モデルです`,
     icon: StarIcon,
   },
   {
     value: "recent",
-    label: "最近使った",
-    description: "生成に使ったモデルが新しい順に並びます",
+    label: msg`最近使った`,
+    description: msg`生成に使ったモデルが新しい順に並びます`,
     icon: ClockIcon,
   },
 ]
 
-const sortOptions: { value: ModelLibrarySort; label: string }[] = [
-  { value: "popular", label: "人気順" },
-  { value: "new", label: "新着順" },
-  { value: "name", label: "名前順" },
+const sortOptions: { value: ModelLibrarySort; label: MessageDescriptor }[] = [
+  { value: "popular", label: msg`人気順` },
+  { value: "new", label: msg`新着順` },
+  { value: "name", label: msg`名前順` },
 ]
 
 const baseOptions = USER_MODEL_BASE_MODELS.filter(
@@ -242,7 +247,7 @@ const isSafetensors = (file: File) =>
  * 生成画面のダイアログと /models/library の両方で使う
  */
 export function ModelLibrary(props: ModelLibraryProps) {
-  const { t } = useLingui()
+  const { t, i18n } = useLingui()
   const authContext = useContext(AuthContext)
   const isDialog = props.variant === "dialog"
   const navigate = useNavigate()
@@ -447,7 +452,7 @@ export function ModelLibrary(props: ModelLibraryProps) {
   const applyItem = (item: ModelLibraryItem) => {
     if (!props.onUse) return
     if (!canUseLibraryItem(item)) {
-      toast("このモデルはまだ生成に使えません")
+      toast(t`このモデルはまだ生成に使えません`)
       return
     }
     const isRemoving = item.kind === "LORA" && selectedKeys.includes(item.key)
@@ -506,7 +511,7 @@ export function ModelLibrary(props: ModelLibraryProps) {
    */
   const canStartUpload = (): boolean => {
     if (!authContext.isLoggedIn) {
-      toast("アップロードするにはログインしてください")
+      toast(t`アップロードするにはログインしてください`)
       changeSection("mine")
       return false
     }
@@ -523,7 +528,7 @@ export function ModelLibrary(props: ModelLibraryProps) {
     const accepted = files.filter(isSafetensors)
     if (accepted.length < files.length) {
       toast(
-        ".safetensors 形式のファイルだけアップロードできます（.ckpt / .pt は安全のため使えません）",
+        t`.safetensors 形式のファイルだけアップロードできます（.ckpt / .pt は安全のため使えません）`,
       )
     }
     if (accepted.length === 0) return
@@ -839,7 +844,7 @@ export function ModelLibrary(props: ModelLibraryProps) {
                 )}
               >
                 <Icon className="hidden size-4 md:block" />
-                <span className="flex-1 text-left">{item.label}</span>
+                <span className="flex-1 text-left">{i18n._(item.label)}</span>
                 {count !== null && (
                   <span className="hidden text-xs tabular-nums opacity-70 md:inline">
                     {count}
@@ -941,7 +946,7 @@ export function ModelLibrary(props: ModelLibraryProps) {
                     })
                   }
                 >
-                  {base.label}
+                  {userModelOptionLabel(base.label, i18n)}
                 </Chip>
               ))}
               {section === "community" && (
@@ -971,10 +976,10 @@ export function ModelLibrary(props: ModelLibraryProps) {
           <div className="mb-4 flex items-center justify-between gap-3">
             <div className="min-w-0">
               <h2 className="font-semibold text-base">
-                {currentSection.label}
+                {i18n._(currentSection.label)}
               </h2>
               <p className="truncate text-muted-foreground text-xs">
-                {currentSection.description}
+                {i18n._(currentSection.description)}
               </p>
             </div>
             <div className="flex shrink-0 items-center gap-1.5">
@@ -994,7 +999,7 @@ export function ModelLibrary(props: ModelLibraryProps) {
                   <SelectContent align="end">
                     {sortOptions.map((option) => (
                       <SelectItem key={option.value} value={option.value}>
-                        {option.label}
+                        {i18n._(option.label)}
                       </SelectItem>
                     ))}
                   </SelectContent>
@@ -1006,8 +1011,12 @@ export function ModelLibrary(props: ModelLibraryProps) {
               >
                 {(
                   [
-                    { value: "grid", label: "グリッド", icon: LayoutGridIcon },
-                    { value: "list", label: "リスト", icon: ListIcon },
+                    {
+                      value: "grid",
+                      label: t`グリッドで表示`,
+                      icon: LayoutGridIcon,
+                    },
+                    { value: "list", label: t`リストで表示`, icon: ListIcon },
                   ] as const
                 ).map((option) => {
                   const Icon = option.icon
@@ -1017,8 +1026,8 @@ export function ModelLibrary(props: ModelLibraryProps) {
                       key={option.value}
                       type="button"
                       aria-pressed={isActive}
-                      aria-label={`${option.label}で表示`}
-                      title={`${option.label}で表示`}
+                      aria-label={option.label}
+                      title={option.label}
                       onClick={() => setViewMode(option.value)}
                       className={cn(
                         "flex size-7 items-center justify-center rounded-full transition-colors",

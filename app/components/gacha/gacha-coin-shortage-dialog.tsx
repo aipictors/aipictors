@@ -15,6 +15,7 @@ import {
 import { calcOfferBonusCoins, type PremiumCoinOffer } from "~/lib/premium-coins"
 import { createPremiumCoinCheckoutUrl } from "~/lib/start-premium-coin-checkout"
 import { cn } from "~/lib/utils"
+import { toLocalizedErrorMessage } from "~/utils/localized-error-message"
 import { getViewerRequestHeaders } from "~/lib/viewer-request-headers"
 import { LazyPurchasePremiumCoinsDialog as PurchasePremiumCoinsDialog } from "~/routes/($lang).settings.points/components/lazy-purchase-premium-coins-dialog"
 
@@ -46,7 +47,7 @@ type Props = {
  * いちばん大きいボタンは「足りない分だけ買う」。まとめ買いと、好きな枚数を選ぶ画面も出す
  */
 export function GachaCoinShortageDialog(props: Props) {
-  const { t } = useLingui()
+  const { t, i18n } = useLingui()
   const shortage = toGachaCoinShortage({
     balance: props.balance,
     cost: props.cost,
@@ -91,9 +92,7 @@ export function GachaCoinShortageDialog(props: Props) {
       })
       window.location.href = url
     } catch (error) {
-      toast.error(
-        error instanceof Error ? error.message : "エラーが発生しました",
-      )
+      toast.error(toLocalizedErrorMessage(i18n, error, t`エラーが発生しました`))
     } finally {
       setLoadingCoins(null)
     }
@@ -146,7 +145,7 @@ export function GachaCoinShortageDialog(props: Props) {
               {loadingCoins === exact.coins && (
                 <Loader2 className="size-4 animate-spin" />
               )}
-              足りない分を買って{props.label}を引く
+              <Trans>足りない分を買って{props.label}を引く</Trans>
             </span>
             <span className="flex items-center gap-1 font-bold text-sm text-white/90">
               <PremiumCoinIcon className="size-3.5" />

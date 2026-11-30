@@ -1,3 +1,5 @@
+import type { I18n } from "@lingui/core"
+import { msg } from "@lingui/core/macro"
 import { useLingui } from "@lingui/react/macro"
 import {
   AtSignIcon,
@@ -67,16 +69,16 @@ type Props = Readonly<{
   onDeleted: (messageId: string) => void
 }>
 
-const toTimeText = (epoch: number, now: number, isJa: boolean): string => {
+const toTimeText = (epoch: number, now: number, i18n: I18n): string => {
   const seconds = Math.max(0, now - epoch)
-  if (seconds < 60) return isJa ? "たった今" : "now"
+  if (seconds < 60) return i18n._(msg`たった今`)
   if (seconds < 3600) {
     const minutes = Math.floor(seconds / 60)
-    return isJa ? `${minutes}分前` : `${minutes}m`
+    return i18n._(msg`${minutes}分前`)
   }
   if (seconds < 86400) {
     const hours = Math.floor(seconds / 3600)
-    return isJa ? `${hours}時間前` : `${hours}h`
+    return i18n._(msg`${hours}時間前`)
   }
   const date = new Date(epoch * 1000)
   return `${date.getMonth() + 1}/${date.getDate()}`
@@ -134,8 +136,7 @@ function MessageBody(props: {
  * みんなで共通のチャット欄（コメントとスタンプ。返信・メンションができる）
  */
 export function PictorRunChatPanel(props: Props): React.ReactNode {
-  const { t } = useLingui()
-  const isJa = t`ja` === "ja"
+  const { t, i18n } = useLingui()
   const listRef = useRef<HTMLDivElement>(null)
   const inputRef = useRef<HTMLTextAreaElement>(null)
   const isAtBottomRef = useRef(true)
@@ -444,7 +445,7 @@ export function PictorRunChatPanel(props: Props): React.ReactNode {
                         background.dark ? "text-white/70" : "text-slate-700",
                       )}
                     >
-                      {toTimeText(message.createdAt, now, isJa)}
+                      {toTimeText(message.createdAt, now, i18n)}
                     </span>
                   </div>
                   {isSelected && (

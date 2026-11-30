@@ -1,3 +1,4 @@
+import { useLingui } from "@lingui/react/macro"
 import { useContentText } from "~/hooks/use-content-text"
 import type {
   HeadersFunction,
@@ -82,6 +83,7 @@ export const meta: MetaFunction = (props) => {
 }
 
 export default function AiEvaluationRankingsIndex() {
+  const { t: tl } = useLingui()
   const t = useContentText()
   const data = useLoaderData<typeof loader>()
   const params = useParams()
@@ -91,10 +93,10 @@ export default function AiEvaluationRankingsIndex() {
       <div className="space-y-6 pb-8">
         <AppJsonLdScript
           jsonLd={createCollectionJsonLd({
-            name: "AI評価デイリーランキング",
+            name: tl`AI評価デイリーランキング`,
             path: "/ai-rankings",
             lang: params.lang,
-            parents: [{ name: "ランキング", path: "/rankings" }],
+            parents: [{ name: tl`ランキング`, path: "/rankings" }],
             items: (data.rankings?.data.aiEvaluationWorkRankings ?? []).flatMap(
               (item) =>
                 item.work

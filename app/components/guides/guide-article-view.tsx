@@ -171,8 +171,8 @@ export function GuideArticleView(props: { article: GuideArticle }) {
       <aside className="flex flex-col gap-3 rounded-2xl border bg-gradient-to-br from-sky-500/5 to-violet-500/10 p-5 md:flex-row md:items-center md:justify-between">
         <p className="text-sm">
           {authContext.isLoggedIn
-            ? "読んだ内容は、生成画面ですぐに試せます。"
-            : "Aipictors は無料のアカウントで毎日 AI 画像を生成でき、そのまま投稿もできます。"}
+            ? t`読んだ内容は、生成画面ですぐに試せます。`
+            : t`Aipictors は無料のアカウントで毎日 AI 画像を生成でき、そのまま投稿もできます。`}
         </p>
         <div className="flex shrink-0 flex-wrap gap-2">
           <Button asChild className="rounded-full">

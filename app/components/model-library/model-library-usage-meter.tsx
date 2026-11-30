@@ -33,7 +33,8 @@ type Props = {
  * 今月登録したモデルの合計サイズ（ドライブの容量表示のようなメーター）。枠は毎月 1 日に戻る
  */
 export function ModelLibraryUsageMeter(props: Props) {
-  const { t } = useLingui()
+  const { t, i18n } = useLingui()
+  const resetText = formatModelQuotaReset(i18n, props.resetsAt)
   const ratio =
     props.limit > 0
       ? Math.min(1, props.used / props.limit)
@@ -82,8 +83,7 @@ export function ModelLibraryUsageMeter(props: Props) {
               今月 {formatModelQuotaBytes(props.used)} /{" "}
               {formatModelQuotaBytes(props.limit)}
             </span>
-            （{planName(props.planType)}・
-            {formatModelQuotaReset(props.resetsAt)}
+            （{planName(props.planType)}・{resetText}
             にリセット）
           </Trans>
         </p>
@@ -103,7 +103,7 @@ export function ModelLibraryUsageMeter(props: Props) {
       {isFull && !props.compact && (
         <p className="text-muted-foreground text-xs">
           <Trans>
-            今月の上限に達しています。{formatModelQuotaReset(props.resetsAt)}{" "}
+            今月の上限に達しています。{resetText}{" "}
             に枠が戻るか、プランを変えると追加できます。登録したモデルは削除できません。
           </Trans>
         </p>

@@ -1,3 +1,4 @@
+import { plural } from "@lingui/core/macro"
 import { Trans, useLingui } from "@lingui/react/macro"
 import { useQueryClient } from "@tanstack/react-query"
 import { FileBoxIcon, Loader2Icon, WandSparklesIcon } from "lucide-react"
@@ -33,6 +34,7 @@ import {
   USER_MODEL_SUBSCRIBER_CHECKPOINT_MAX_BYTES,
   userModelBaseModelsFor,
   userModelMaxBytes,
+  userModelOptionLabel,
 } from "~/lib/user-models/constants"
 import { formatBytes } from "~/lib/user-models/generation"
 import type {
@@ -73,7 +75,7 @@ type Draft = {
  * ドロップしたファイルの情報を入れてアップロードを始める（詳しい説明やサンプル画像はあとから編集）
  */
 export function ModelLibraryUploadDialog(props: Props) {
-  const { t } = useLingui()
+  const { t, i18n } = useLingui()
   const queryClient = useQueryClient()
   const [info, setInfo] = useState<SafetensorsInfo | null | "loading">(
     "loading",
@@ -124,7 +126,7 @@ export function ModelLibraryUploadDialog(props: Props) {
   const onSubmit = () => {
     if (!file) return
     if (draft.name.trim() === "") {
-      toast("名前を入力してください")
+      toast(t`名前を入力してください`)
       return
     }
     const fields: UserModelEditableFields = {
@@ -144,16 +146,24 @@ export function ModelLibraryUploadDialog(props: Props) {
       fields,
       onComplete: (job) => {
         queryClient.invalidateQueries({ queryKey: userModelsQueryKeys.all })
+        const jobName = job.name
         toast(
           job.deduplicated
-            ? `「${job.name}」は登録済みのファイルでした`
-            : `「${job.name}」をアップロードしました`,
+            ? t`「${jobName}」は登録済みのファイルでした`
+            : t`「${jobName}」をアップロードしました`,
         )
         props.onUploaded?.()
       },
     })
     props.onDone()
   }
+
+  const remainingCount = props.remainingCount
+  const kindName = kindLabel(draft.kind)
+  const maxSize = formatBytes(maxBytes)
+  const subscriberMaxSize = formatBytes(
+    USER_MODEL_SUBSCRIBER_CHECKPOINT_MAX_BYTES,
+  )
 
   return (
     <Dialog
@@ -177,8 +187,8 @@ export function ModelLibraryUploadDialog(props: Props) {
               <p className="truncate font-medium text-sm">{file.name}</p>
               <p className="text-muted-foreground text-xs">
                 {formatBytes(file.size)}
-                {props.remainingCount > 0 &&
-                  `・ほかに ${props.remainingCount} 件`}
+                {remainingCount > 0 &&
+                  t`${plural(remainingCount, { other: `・ほかに ${remainingCount} 件` })}`}
               </p>
             </div>
             {isLoading && (
@@ -226,16 +236,16 @@ export function ModelLibraryUploadDialog(props: Props) {
                         : "text-muted-foreground hover:text-foreground",
                     )}
                   >
-                    {kind.value === "LORA" ? "LoRA" : "チェックポイント"}
+                    {kind.value === "LORA" ? "LoRA" : t`チェックポイント`}
                   </button>
                 ))}
               </div>
               {isTooLarge && (
                 <p className="text-destructive text-xs">
-                  {kindLabel(draft.kind)} は {formatBytes(maxBytes)} までです
                   {draft.kind === "CHECKPOINT" &&
-                    maxBytes < USER_MODEL_SUBSCRIBER_CHECKPOINT_MAX_BYTES &&
-                    `（サブスクなら ${formatBytes(USER_MODEL_SUBSCRIBER_CHECKPOINT_MAX_BYTES)} まで）`}
+                  maxBytes < USER_MODEL_SUBSCRIBER_CHECKPOINT_MAX_BYTES
+                    ? t`${kindName} は ${maxSize} までです（サブスクなら ${subscriberMaxSize} まで）`
+                    : t`${kindName} は ${maxSize} までです`}
                 </p>
               )}
             </div>
@@ -273,7 +283,7 @@ export function ModelLibraryUploadDialog(props: Props) {
                   <SelectContent>
                     {userModelBaseModelsFor(draft.kind).map((base) => (
                       <SelectItem key={base.value} value={base.value}>
-                        {base.label}
+                        {userModelOptionLabel(base.label, i18n)}
                       </SelectItem>
                     ))}
                   </SelectContent>
@@ -296,7 +306,7 @@ export function ModelLibraryUploadDialog(props: Props) {
                   <SelectContent>
                     {USER_MODEL_RATINGS.map((rating) => (
                       <SelectItem key={rating.value} value={rating.value}>
-                        {rating.label}
+                        {userModelOptionLabel(rating.label, i18n)}
                       </SelectItem>
                     ))}
                   </SelectContent>
@@ -341,7 +351,7 @@ export function ModelLibraryUploadDialog(props: Props) {
 
         <DialogFooter className="gap-2 sm:gap-0">
           <Button variant="ghost" onClick={props.onDone}>
-            {props.remainingCount > 0 ? "このファイルはやめる" : "キャンセル"}
+            {remainingCount > 0 ? t`このファイルはやめる` : t`キャンセル`}
           </Button>
           <Button
             onClick={onSubmit}

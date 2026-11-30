@@ -48,7 +48,7 @@ export function WorkArticleGenerationParameters(props: Props) {
   const copyToClipboard = (text: string | null) => {
     if (!text) return
     navigator.clipboard.writeText(text).then(() => {
-      toast("コピーしました")
+      toast(t`コピーしました`)
     })
   }
 
@@ -247,7 +247,7 @@ export function WorkArticleGenerationParameters(props: Props) {
                   props.seed ||
                   props.sampler) && (
                   <div>
-                    <p className="text-md">{"Stepsなど"}</p>
+                    <p className="text-md">{t`Stepsなど`}</p>
                     <Card className="m-0 max-h-32 overflow-y-auto whitespace-pre-wrap p-2">
                       <div className="flex items-center justify-between">
                         <span className="text-center text-sm text-muted-foreground">

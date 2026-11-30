@@ -163,7 +163,7 @@ export function HomeNewCreators(props: {
         )}
       >
         {props.users.map((user, index) => {
-          const name = user.name?.length ? user.name : "名無し"
+          const name = user.name?.length ? user.name : t`名無し`
           return (
             <li
               key={user.id}

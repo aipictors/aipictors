@@ -27,13 +27,13 @@ export function UserSubscriptionIcon(props: Props) {
 
   const iconDescription = () => {
     if (props.passType === "PREMIUM") {
-      return "このアカウントはプレミアムプランで認証されたユーザです"
+      return t`このアカウントはプレミアムプランで認証されたユーザです`
     }
     if (props.passType === "STANDARD") {
-      return "このアカウントはスタンダードプランで認証されたユーザです"
+      return t`このアカウントはスタンダードプランで認証されたユーザです`
     }
     if (props.passType === "LITE") {
-      return "このアカウントはライトプランで認証されたユーザです"
+      return t`このアカウントはライトプランで認証されたユーザです`
     }
     return null
   }

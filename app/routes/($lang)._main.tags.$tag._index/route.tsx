@@ -117,11 +117,11 @@ export async function loader(props: LoaderFunctionArgs) {
         .catch(() => null)
   const locale = toLocaleFromLang(props.params.lang)
   const enTagName = usesEnglishContent(props.params.lang)
-    ? ((locale !== INTERNATIONAL_LOCALE &&
+    ? (locale !== INTERNATIONAL_LOCALE &&
         tagNames?.translations
           .find((item) => item.locale === locale)
           ?.text.trim()) ||
-      (tagNames?.enName ?? null))
+      (tagNames?.enName ?? null)
     : null
 
   return {
@@ -155,7 +155,13 @@ export const headers: HeadersFunction = () => ({
 
 export const meta: MetaFunction<typeof loader> = (props) => {
   if (!props.data) {
-    return [{ title: "タグ" }]
+    return [
+      {
+        title: getLinguiI18nForLang(props.params.lang)._(
+          msg({ message: "タグ", context: "meta" }),
+        ),
+      },
+    ]
   }
 
   const { tag, enTagName, worksCount, query, relatedTags, isR18Fallback } =

@@ -1,3 +1,5 @@
+import { msg } from "@lingui/core/macro"
+import { getLinguiI18nForLang } from "~/lib/i18n/lingui"
 import {
   AI_MODEL_WORKS_PER_PAGE,
   parseAiModelWorksSearch,
@@ -100,7 +102,13 @@ export const headers: HeadersFunction = () => ({
 
 export const meta: MetaFunction<typeof loader> = (props) => {
   if (!props.data) {
-    return [{ title: "モデル作品一覧" }]
+    return [
+      {
+        title: getLinguiI18nForLang(props.params.lang)._(
+          msg({ message: "モデル作品一覧", context: "meta" }),
+        ),
+      },
+    ]
   }
 
   const model = readFragment(ModelSensitiveItemFragment, props.data.data)

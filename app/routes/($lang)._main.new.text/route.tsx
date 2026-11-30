@@ -25,7 +25,7 @@ import {
   mergePostFormEvents,
   type RawEventOption,
 } from "~/routes/($lang)._main.new.image/utils/post-form-event"
-import { vPostTextForm } from "~/routes/($lang)._main.new.image/validations/post-text-form"
+import { createPostTextFormSchema } from "~/routes/($lang)._main.new.image/validations/post-text-form"
 import { usePostTextGenerationResults } from "~/routes/($lang)._main.new.text/hooks/use-post-text-generation-results"
 import { usePostTextSubmit } from "~/routes/($lang)._main.new.text/hooks/use-post-text-submit"
 import { useTextDraft } from "~/routes/($lang)._main.new.text/hooks/use-text-draft"
@@ -166,7 +166,7 @@ export default function NewText() {
     dispatch,
   })
 
-  const formResult = safeParse(vPostTextForm, {
+  const formResult = safeParse(createPostTextFormSchema(i18n), {
     title: inputState.title,
     caption: inputState.caption,
     enTitle: inputState.enTitle,

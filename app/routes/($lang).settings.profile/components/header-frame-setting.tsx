@@ -8,6 +8,7 @@ import { gachaRarityRank } from "~/components/gacha/gacha-direction"
 import { GACHA_PRIZES, type GachaPrize } from "~/components/gacha/gacha-prizes"
 import { Button } from "~/components/ui/button"
 import { Link } from "~/lib/app/locale-router"
+import { toGachaPrizeName } from "~/components/gacha/gacha-prize-text"
 import { cn } from "~/lib/utils"
 import {
   selectGachaHeaderFrameMutation,
@@ -30,7 +31,7 @@ type Props = {
  * 持っていないときは、ガチャで手に入ることを見本と一緒に案内する
  */
 export function HeaderFrameSetting(props: Props) {
-  const { t } = useLingui()
+  const { t, i18n } = useLingui()
   const { data, loading } = useQuery(viewerGachaQuery, {
     fetchPolicy: "cache-and-network",
   })
@@ -162,7 +163,7 @@ export function HeaderFrameSetting(props: Props) {
             isSelected={selectedSlug === prize.slug}
             isPending={pendingSlug === prize.slug}
             disabled={isSelecting}
-            label={prize.name}
+            label={toGachaPrizeName(i18n, prize)}
             badge={<RarityBadge rarity={prize.rarity} />}
             onSelect={() => void apply(prize.slug)}
           >

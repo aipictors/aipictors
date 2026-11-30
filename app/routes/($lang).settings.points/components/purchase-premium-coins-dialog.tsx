@@ -32,6 +32,7 @@ import {
 import { createPremiumCoinCheckoutUrl } from "~/lib/start-premium-coin-checkout"
 import { cn } from "~/lib/utils"
 import { getViewerRequestHeaders } from "~/lib/viewer-request-headers"
+import { toLocalizedErrorMessage } from "~/utils/localized-error-message"
 import { trackGrowthEvent } from "~/utils/track-growth-event"
 
 type PackageKey = keyof typeof PREMIUM_COIN_PACKAGES
@@ -201,7 +202,7 @@ export function PurchasePremiumCoinsDialog(props: {
       window.location.href = checkoutUrl
     } catch (error) {
       toast.error(
-        error instanceof Error ? error.message : tl`エラーが発生しました`,
+        toLocalizedErrorMessage(i18n, error, tl`エラーが発生しました`),
       )
     } finally {
       setIsLoading(false)

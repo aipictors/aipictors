@@ -78,7 +78,7 @@ const ThreadsLogo = () => (
  * 実績カードのシェア（カードの見本・X / LINE / Bluesky / Threads・リンクのコピー・画像の保存・端末の共有）
  */
 export function AchievementShareDialog(props: Props) {
-  const { t } = useLingui()
+  const { t, i18n } = useLingui()
   const [isImageLoaded, setIsImageLoaded] = useState(false)
   const [isCopied, setIsCopied] = useState(false)
 
@@ -124,7 +124,7 @@ export function AchievementShareDialog(props: Props) {
     userId: target.userId,
     highlight: target.highlight?.key,
   })
-  const text = toAchievementShareText({
+  const text = toAchievementShareText(i18n, {
     level: summary.level,
     unlockedCount: summary.unlockedCount,
     totalCount: summary.totalCount,

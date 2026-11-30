@@ -1,3 +1,5 @@
+import { plural } from "@lingui/core/macro"
+import { useLingui } from "@lingui/react/macro"
 import type { Dispatch } from "react"
 import { toast } from "sonner"
 import { MosaicEditor } from "~/components/mosaic-editor"
@@ -24,12 +26,14 @@ type Props = {
 }
 
 export function PostTextFormUploader(props: Props) {
+  const { t } = useLingui()
+
   const selectedFilesSizeText = () =>
     getImageItemsSizeText(props.state.items.map((item) => item.content))
 
   const selectedImagesCountText = () => {
     const imageCount = props.state.items.filter((item) => item.content).length
-    return `イラスト${imageCount}枚`
+    return t`${plural(imageCount, { other: `イラスト${imageCount}枚` })}`
   }
 
   const _onInputPngInfo = () => {
@@ -47,11 +51,11 @@ export function PostTextFormUploader(props: Props) {
           type: "SET_PNG_INFO",
           payload: pngInfo,
         })
-        toast("PNG情報を取得しました")
+        toast(t`PNG情報を取得しました`)
         return
       }
       props.dispatch({ type: "SET_PNG_INFO", payload: null })
-      toast("PNG情報を取得できませんでした")
+      toast(t`PNG情報を取得できませんでした`)
     }
     input.click()
   }
@@ -77,7 +81,7 @@ export function PostTextFormUploader(props: Props) {
           <PostFormItemDraggableImages
             indexList={props.state.indexList}
             items={props.state.items ?? []}
-            submitText={"カバー画像を選ぶ"}
+            submitText={t`カバー画像を選ぶ`}
             isThemedEmptyState
             setItems={(items) => {
               props.dispatch({ type: "SET_ITEMS", payload: items })
@@ -170,7 +174,7 @@ export function PostTextFormUploader(props: Props) {
             })
           }}
         >
-          {"生成履歴から選ぶ"}
+          {t`生成履歴から選ぶ`}
         </Button>
       </div>
       <ImageGenerationSelectorDialog

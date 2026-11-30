@@ -22,6 +22,7 @@ import { Textarea } from "~/components/ui/textarea"
 import { reportUserModel } from "~/lib/user-models/client"
 import { USER_MODEL_REPORT_REASONS } from "~/lib/user-models/constants"
 import type { UserModel, UserModelReportReason } from "~/lib/user-models/types"
+import { toLocalizedErrorMessage } from "~/utils/localized-error-message"
 
 type Props = {
   model: Pick<UserModel, "id" | "name">
@@ -35,7 +36,7 @@ const DETAIL_MAX_LENGTH = 1000
  * モデルの通報
  */
 export function UserModelReportDialog(props: Props) {
-  const { t } = useLingui()
+  const { t, i18n } = useLingui()
   const [reason, setReason] = useState<UserModelReportReason | "">("")
   const [detail, setDetail] = useState("")
   const [isSubmitting, setIsSubmitting] = useState(false)
@@ -50,12 +51,12 @@ export function UserModelReportDialog(props: Props) {
         reason,
         detail: detail.trim() || undefined,
       })
-      toast("通報を受け付けました。確認します")
+      toast(t`通報を受け付けました。確認します`)
       setReason("")
       setDetail("")
       props.onOpenChange(false)
     } catch (error) {
-      toast(error instanceof Error ? error.message : "通報に失敗しました")
+      toast(toLocalizedErrorMessage(i18n, error, t`通報に失敗しました`))
     } finally {
       setIsSubmitting(false)
     }
@@ -89,7 +90,7 @@ export function UserModelReportDialog(props: Props) {
               <SelectContent>
                 {USER_MODEL_REPORT_REASONS.map((item) => (
                   <SelectItem key={item.value} value={item.value}>
-                    {item.label}
+                    {i18n._(item.label)}
                   </SelectItem>
                 ))}
               </SelectContent>
@@ -132,7 +133,7 @@ export function UserModelReportDialog(props: Props) {
             onClick={onSubmit}
             disabled={!reason || isSubmitting}
           >
-            {isSubmitting ? "送信中…" : "通報する"}
+            {isSubmitting ? t`送信中…` : t`通報する`}
           </Button>
         </DialogFooter>
       </DialogContent>

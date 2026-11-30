@@ -1,3 +1,4 @@
+import { useLingui } from "@lingui/react/macro"
 import { Button } from "~/components/ui/button"
 
 type Props = {
@@ -6,6 +7,7 @@ type Props = {
 }
 
 export function GenerationCancelButton(props: Props) {
+  const { t } = useLingui()
   return (
     <Button
       variant={"destructive"}
@@ -14,7 +16,7 @@ export function GenerationCancelButton(props: Props) {
       size={"lg"}
       disabled={props.isLoading}
     >
-      {props.isLoading ? "キャンセル中.." : "キャンセルする"}
+      {props.isLoading ? t`キャンセル中..` : t`キャンセルする`}
     </Button>
   )
 }

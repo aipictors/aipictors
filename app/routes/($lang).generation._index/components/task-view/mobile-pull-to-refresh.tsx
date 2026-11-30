@@ -1,3 +1,4 @@
+import { useLingui } from "@lingui/react/macro"
 import { Loader2Icon } from "lucide-react"
 import { useCallback, useEffect, useRef, useState } from "react"
 import { cn } from "~/lib/utils"
@@ -16,6 +17,7 @@ type Props = {
 }
 
 export function MobilePullToRefresh(props: Props) {
+  const { t } = useLingui()
   const thresholdPx = props.thresholdPx ?? 64
   const maxPullPx = props.maxPullPx ?? 96
 
@@ -148,10 +150,10 @@ export function MobilePullToRefresh(props: Props) {
           />
           <span className="text-muted-foreground text-xs">
             {isRefreshing
-              ? "更新中..."
+              ? t`更新中...`
               : pullDistance >= thresholdPx
-                ? "離して更新"
-                : "下に引いて更新"}
+                ? t`離して更新`
+                : t`下に引いて更新`}
           </span>
         </div>
       </div>

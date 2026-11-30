@@ -1,3 +1,5 @@
+import type { I18n } from "@lingui/core"
+import { msg } from "@lingui/core/macro"
 import { Trans, useLingui } from "@lingui/react/macro"
 import { CrownIcon } from "lucide-react"
 import { Button } from "~/components/ui/button"
@@ -25,18 +27,18 @@ type Props = {
   className?: string
 }
 
-const planLabel = (planType: string | null): string => {
+const planLabel = (i18n: I18n, planType: string | null): string => {
   if (planType === "LITE") return "LITE"
   if (planType === "STANDARD") return "STANDARD"
   if (planType === "PREMIUM") return "PREMIUM"
-  return "無料プラン"
+  return i18n._(msg`無料プラン`)
 }
 
 /**
  * 今月の登録容量 / 上限 と、上限に達したとき（選んだファイルが残りに収まらないとき）のプラン案内
  */
 export function UserModelLimitCard(props: Props) {
-  const { t } = useLingui()
+  const { t, i18n } = useLingui()
   const remaining = Math.max(0, props.limit - props.used)
   const isFull =
     props.limit > 0 &&
@@ -45,6 +47,13 @@ export function UserModelLimitCard(props: Props) {
   const ratio =
     props.limit > 0 ? Math.min(100, (props.used / props.limit) * 100) : 0
   const canUpgrade = props.planType !== "PREMIUM"
+  const resetText = formatModelQuotaReset(i18n, props.resetsAt)
+  const fileSize =
+    props.fileBytes !== undefined ? formatModelQuotaBytes(props.fileBytes) : ""
+  const freeLimit = USER_MODEL_PLAN_LIMITS.FREE
+  const liteLimit = USER_MODEL_PLAN_LIMITS.LITE
+  const standardLimit = USER_MODEL_PLAN_LIMITS.STANDARD
+  const premiumLimit = USER_MODEL_PLAN_LIMITS.PREMIUM
 
   return (
     <div
@@ -69,25 +78,22 @@ export function UserModelLimitCard(props: Props) {
       <Progress value={ratio} className="mt-2 h-1.5" />
       <p className="mt-2 text-muted-foreground text-xs">
         <Trans>
-          {planLabel(props.planType)}は毎月合計{" "}
+          {planLabel(i18n, props.planType)}は毎月合計{" "}
           {formatModelQuotaBytes(props.limit)}{" "}
           まで登録できます（個数は無制限・残り{" "}
           {formatModelQuotaBytes(remaining)}
-          ）。枠は {formatModelQuotaReset(props.resetsAt)}{" "}
-          に戻ります。登録したモデルは削除できません
+          ）。枠は {resetText} に戻ります。登録したモデルは削除できません
         </Trans>
       </p>
       {isFull && (
         <div className="mt-3 space-y-2">
           <p className="text-sm">
             {props.used < props.limit && props.fileBytes !== undefined
-              ? `このファイル（${formatModelQuotaBytes(props.fileBytes)}）は今月の残り容量に収まりません。`
-              : "今月の上限に達しています。"}
-            {formatModelQuotaReset(props.resetsAt)}{" "}
-            に枠が戻るか、プランを変更すると追加できます。
+              ? t`このファイル（${fileSize}）は今月の残り容量に収まりません。${resetText} に枠が戻るか、プランを変更すると追加できます。`
+              : t`今月の上限に達しています。${resetText} に枠が戻るか、プランを変更すると追加できます。`}
           </p>
           <p className="text-muted-foreground text-xs">
-            {`1か月に登録できる容量：無料 ${USER_MODEL_PLAN_LIMITS.FREE}GB・ライト ${USER_MODEL_PLAN_LIMITS.LITE}GB・スタンダード ${USER_MODEL_PLAN_LIMITS.STANDARD}GB・プレミアム ${USER_MODEL_PLAN_LIMITS.PREMIUM}GB`}
+            {t`1か月に登録できる容量：無料 ${freeLimit}GB・ライト ${liteLimit}GB・スタンダード ${standardLimit}GB・プレミアム ${premiumLimit}GB`}
           </p>
           <div className="flex gap-2">
             {canUpgrade && props.onUpgrade && (

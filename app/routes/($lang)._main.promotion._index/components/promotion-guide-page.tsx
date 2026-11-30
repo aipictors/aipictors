@@ -1,4 +1,4 @@
-import { useLingui } from "@lingui/react/macro"
+import { Trans, useLingui } from "@lingui/react/macro"
 import {
   CalendarClockIcon,
   CoinsIcon,
@@ -16,14 +16,13 @@ import {
   WorkPromotionMark,
 } from "~/components/work/work-promotion"
 import { Link } from "~/lib/app/locale-router"
-import { DEFAULT_LOCALE } from "~/lib/i18n/locales"
 
 /**
  * 宣伝枠のご案内。何が・どこに・どう出るかを見本で見せ、出し方（プラン / プレミアムコイン）とルールをまとめる。
  * 値段・日数・枠の数は aipictors-system の lib/work-promotion-purchase.ts と同じ
  */
 export function PromotionGuidePage() {
-  const { t: tl, i18n } = useLingui()
+  const { t: tl } = useLingui()
 
   return (
     <div className="mx-auto max-w-3xl space-y-10 px-4 py-8">
@@ -47,9 +46,11 @@ export function PromotionGuidePage() {
         <div className="space-y-2 rounded-2xl border bg-muted/30 p-4">
           <p className="font-bold">{tl`おすすめ作品`}</p>
           <p className="flex flex-wrap items-center gap-1.5 text-muted-foreground text-xs">
-            {tl`トップのお知らせのすぐ下（見本）。宣伝の作品は先頭に`}
-            <WorkPromotionMark />
-            {i18n.locale === DEFAULT_LOCALE ? "の印付きで並びます" : ""}
+            <Trans>
+              トップのお知らせのすぐ下（見本）。宣伝の作品は先頭に
+              <WorkPromotionMark />
+              の印付きで並びます
+            </Trans>
           </p>
           <div className="grid grid-cols-2 gap-3 sm:grid-cols-3">
             <PromotionWorkCard

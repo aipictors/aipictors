@@ -1,3 +1,4 @@
+import { useLingui } from "@lingui/react/macro"
 import { Button } from "~/components/ui/button"
 import { Card } from "~/components/ui/card"
 import type { Contributor } from "~/routes/($lang)._main.contributors/types/contributor"
@@ -12,7 +13,8 @@ type Props = {
 /**
  * コントリビュータのカード
  */
-export function ContributorCard (props: Props) {
+export function ContributorCard(props: Props) {
+  const { i18n } = useLingui()
   return (
     <div className="group motion-safe:hover:-translate-y-0.5 relative transition-transform duration-200">
       <Card className="relative z-10 h-full">
@@ -43,11 +45,16 @@ export function ContributorCard (props: Props) {
           <div className="flex min-w-0 flex-1 flex-col gap-2 overflow-hidden px-1 pt-2 md:gap-3">
             <h3 className="font-bold text-sm">{props.user.name}</h3>
             <p className="min-w-0 flex-1 text-muted-foreground text-sm">
-              {props.user.message}
+              {props.user.message && i18n._(props.user.message)}
             </p>
             <div className="flex flex-wrap gap-1">
               {props.user.homeUrl !== null && (
-                <Button asChild size={"icon"} variant={"outline"} className="size-11">
+                <Button
+                  asChild
+                  size={"icon"}
+                  variant={"outline"}
+                  className="size-11"
+                >
                   <Link
                     to={props.user.homeUrl}
                     target="_blank"
@@ -59,7 +66,12 @@ export function ContributorCard (props: Props) {
                 </Button>
               )}
               {props.user.xId !== null && (
-                <Button asChild size={"icon"} variant={"outline"} className="size-11">
+                <Button
+                  asChild
+                  size={"icon"}
+                  variant={"outline"}
+                  className="size-11"
+                >
                   <Link
                     to={`https://x.com/${props.user.xId}`}
                     target="_blank"
@@ -72,7 +84,12 @@ export function ContributorCard (props: Props) {
               )}
               {props.user.aipictorsId !== null &&
                 props.user.aipictorsId !== "" && (
-                  <Button asChild size={"icon"} variant={"outline"} className="size-11">
+                  <Button
+                    asChild
+                    size={"icon"}
+                    variant={"outline"}
+                    className="size-11"
+                  >
                     <Link
                       to={`/users/${props.user.aipictorsId}`}
                       target="_blank"

@@ -1,3 +1,4 @@
+import { useLingui } from "@lingui/react/macro"
 import { useContext, useEffect } from "react"
 import { config } from "~/config"
 import { AuthContext } from "~/contexts/auth-context"
@@ -8,6 +9,7 @@ import { resetCookieLoginToken } from "~/utils/reset-cookie-login-token"
  * 自動ログアウトフォーム
  */
 export function AutoLogoutForm() {
+  const { t } = useLingui()
   const authContext = useContext(AuthContext)
 
   const handleLogout = async () => {
@@ -30,8 +32,8 @@ export function AutoLogoutForm() {
   return (
     <div className="w-full text-center">
       {authContext.isNotLoggedIn
-        ? "ログアウト済みです、数秒後にトップページへ遷移します"
-        : "ログアウトします、数秒後にトップページへ遷移します"}
+        ? t`ログアウト済みです、数秒後にトップページへ遷移します`
+        : t`ログアウトします、数秒後にトップページへ遷移します`}
     </div>
   )
 }

@@ -15,6 +15,8 @@ type Props = {
  */
 export function UserModelGenerateFlow(props: Props) {
   const { t } = useLingui()
+  const eventTag = props.pickupEventTag
+  const pickupEventSlug = props.pickupEventSlug
   return (
     <div className="rounded-xl border bg-muted/30 p-3 text-xs leading-relaxed">
       <ol className="flex flex-col gap-1.5">
@@ -36,20 +38,23 @@ export function UserModelGenerateFlow(props: Props) {
               <CrownIcon className="size-3" />
             </span>
             <span>
-              今週のピックアップモデルです。投稿するとお題「
-              {props.pickupEventTag}
-              」に自動で参加し、いいねの数で今週のランキングに入ります
-              {props.pickupEventSlug && (
-                <>
-                  {"（"}
+              {pickupEventSlug ? (
+                <Trans>
+                  今週のピックアップモデルです。投稿するとお題「{eventTag}
+                  」に自動で参加し、いいねの数で今週のランキングに入ります（
                   <Link
-                    to={`/events/${props.pickupEventSlug}`}
+                    to={`/events/${pickupEventSlug}`}
                     className="text-primary hover:underline"
                   >
-                    {t`参加作品とランキング`}
+                    参加作品とランキング
                   </Link>
-                  {"）"}
-                </>
+                  ）
+                </Trans>
+              ) : (
+                <Trans>
+                  今週のピックアップモデルです。投稿するとお題「{eventTag}
+                  」に自動で参加し、いいねの数で今週のランキングに入ります
+                </Trans>
               )}
             </span>
           </li>

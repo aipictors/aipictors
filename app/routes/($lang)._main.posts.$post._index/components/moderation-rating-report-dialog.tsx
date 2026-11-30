@@ -1,4 +1,5 @@
 import { useLingui } from "@lingui/react/macro"
+import { toLocalizedErrorMessage } from "~/utils/localized-error-message"
 import { Button } from "~/components/ui/button"
 import {
   Dialog,
@@ -35,7 +36,7 @@ type Props = {
  * モデレーター向け作品の年齢種別変更ダイアログ
  */
 export function ModerationRatingReportDialog(props: Props) {
-  const { t } = useLingui()
+  const { t, i18n } = useLingui()
   const [rating, setRating] = useState("")
 
   const [mutation, { loading: isLoading }] = useMutation(
@@ -47,12 +48,12 @@ export function ModerationRatingReportDialog(props: Props) {
   const onReport = async () => {
     try {
       if (authContext.isNotLoggedIn) {
-        toast("ログインしてください")
+        toast(t`ログインしてください`)
         return
       }
 
       if (rating === "") {
-        toast("報告内容を選択してください")
+        toast(t`報告内容を選択してください`)
         return
       }
 
@@ -64,11 +65,11 @@ export function ModerationRatingReportDialog(props: Props) {
           },
         },
       }).then(async (_result) => {
-        toast("報告いたしました、ご協力ありがとうございます。")
+        toast(t`報告いたしました、ご協力ありがとうございます。`)
       })
     } catch (error) {
       if (error instanceof Error) {
-        toast(error.message)
+        toast(toLocalizedErrorMessage(i18n, error, t`エラーが発生しました`))
       }
     }
   }
@@ -78,23 +79,23 @@ export function ModerationRatingReportDialog(props: Props) {
       <DialogTrigger asChild>
         <Button className="flex items-center gap-2" variant="outline">
           <FlagIcon />
-          {"年齢種別を変更して通知する"}
+          {t`年齢種別を変更して通知する`}
         </Button>
       </DialogTrigger>
       <DialogContent>
         <DialogHeader>
-          <DialogTitle>{"年齢種別を変更して通知する"}</DialogTitle>
+          <DialogTitle>{t`年齢種別を変更して通知する`}</DialogTitle>
         </DialogHeader>
-        <h4 className="text-md">{"報告内容"}</h4>
+        <h4 className="text-md">{t`報告内容`}</h4>
         <Select onValueChange={(value) => setRating(value)}>
           <SelectTrigger>
             <SelectValue placeholder={t`選択してください`} />
           </SelectTrigger>
           <SelectContent>
             <SelectGroup>
-              <SelectLabel>{"選択してください"}</SelectLabel>
-              <SelectItem value="G">{"全年齢"}</SelectItem>
-              <SelectItem value="R15">{"軽度な性的、流血描写あり"}</SelectItem>
+              <SelectLabel>{t`選択してください`}</SelectLabel>
+              <SelectItem value="G">{t`全年齢`}</SelectItem>
+              <SelectItem value="R15">{t`軽度な性的、流血描写あり`}</SelectItem>
               <SelectItem value="R18">{"R18"}</SelectItem>
               <SelectItem value="R18G">{"R18G"}</SelectItem>
             </SelectGroup>
@@ -103,7 +104,7 @@ export function ModerationRatingReportDialog(props: Props) {
         <DialogFooter>
           <DialogClose asChild>
             <Button onClick={onReport} disabled={isLoading}>
-              {"送信"}
+              {t({ message: "送信", context: "Submit" })}
             </Button>
           </DialogClose>
         </DialogFooter>

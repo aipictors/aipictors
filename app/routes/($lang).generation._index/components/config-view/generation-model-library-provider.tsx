@@ -192,8 +192,9 @@ export function GenerationModelLibraryProvider(props: Props) {
         !isSelected &&
         context.promptLoraModels.length >= context.availableLoraModelsCount
       ) {
+        const maxLoraCount = context.availableLoraModelsCount
         toast(
-          `LoRA は ${context.availableLoraModelsCount} 個まで使えます。どれかを外してから追加してください`,
+          t`LoRA は ${maxLoraCount} 個まで使えます。どれかを外してから追加してください`,
         )
         return
       }

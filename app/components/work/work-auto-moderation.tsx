@@ -1,3 +1,5 @@
+import type { I18n } from "@lingui/core"
+import { msg } from "@lingui/core/macro"
 import { useLingui } from "@lingui/react/macro"
 import { gql, useMutation, useQuery } from "@apollo/client/index"
 import { ShieldAlertIcon } from "lucide-react"
@@ -46,11 +48,14 @@ const appealMutation = gql`
   }
 `
 
-export const ratingLabel = (rating: string | null | undefined) => {
+/** 年齢区分の表示名（i18n を渡すと「全年齢」を画面の言語で。管理画面は渡さず日本語） */
+export const ratingLabel = (rating: string | null | undefined, i18n?: I18n) => {
   if (rating === "R18G") return "R-18G"
   if (rating === "R18") return "R-18"
   if (rating === "R15") return "R-15"
-  return "全年齢"
+  return i18n
+    ? i18n._(msg({ message: "全年齢", context: "All Ages" }))
+    : "全年齢"
 }
 
 /**
@@ -106,7 +111,7 @@ export function WorkAutoModerationPostNotice(props: { workId: string | null }) {
 }
 
 function WorkAutoModerationSummary(props: { autoModeration: AutoModeration }) {
-  const { t } = useLingui()
+  const { t, i18n } = useLingui()
   const { autoModeration } = props
   const isRaised =
     autoModeration.previousRating !== autoModeration.appliedRating
@@ -119,7 +124,7 @@ function WorkAutoModerationSummary(props: { autoModeration: AutoModeration }) {
       </p>
       {isRaised && (
         <p>
-          {t`年齢区分を「${ratingLabel(autoModeration.previousRating)}」から「${ratingLabel(autoModeration.appliedRating)}」に変更しました。`}
+          {t`年齢区分を「${ratingLabel(autoModeration.previousRating, i18n)}」から「${ratingLabel(autoModeration.appliedRating, i18n)}」に変更しました。`}
         </p>
       )}
       {autoModeration.isHidden && (
@@ -140,7 +145,7 @@ function WorkAutoModerationSummary(props: { autoModeration: AutoModeration }) {
  * 運営からのお知らせの中で、自動判定のときだけ「判定が違う」を出す
  */
 export function WorkAutoModerationAppeal(props: { workId: string }) {
-  const { t } = useLingui()
+  const { t, i18n } = useLingui()
   const [isOpen, setIsOpen] = useState(false)
   const [message, setMessage] = useState("")
 
@@ -160,7 +165,7 @@ export function WorkAutoModerationAppeal(props: { workId: string }) {
   if (autoModeration.status === "RESOLVED") {
     return (
       <p className="text-muted-foreground text-xs">
-        {t`自動判定について運営が確認しました（区分: ${ratingLabel(autoModeration.moderatorRating)}）`}
+        {t`自動判定について運営が確認しました（区分: ${ratingLabel(autoModeration.moderatorRating, i18n)}）`}
       </p>
     )
   }

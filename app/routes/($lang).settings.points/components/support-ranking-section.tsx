@@ -1,4 +1,5 @@
 import { useLingui } from "@lingui/react/macro"
+import { toLocalizedErrorMessage } from "~/utils/localized-error-message"
 import { Award } from "lucide-react"
 import { useContext, useEffect, useMemo, useState } from "react"
 import { toast } from "sonner"
@@ -163,7 +164,7 @@ export function SupportRankingSection() {
 }
 
 function SupportRankingSectionContent() {
-  const { t } = useLingui()
+  const { t, i18n } = useLingui()
   const authContext = useContext(AuthContext)
 
   const [summary, setSummary] = useState<SupportSummaryResponse["data"]>(null)
@@ -256,7 +257,9 @@ function SupportRankingSectionContent() {
       setSelectedWeekStartDate(next)
       await loadRankings(next)
     } catch (e) {
-      if (e instanceof Error) toast.error(e.message)
+      if (e instanceof Error) {
+        toast.error(toLocalizedErrorMessage(i18n, e, t`エラーが発生しました`))
+      }
     } finally {
       setIsLoading(false)
     }
@@ -273,7 +276,9 @@ function SupportRankingSectionContent() {
       setIsLoading(true)
       await loadRankings(weekStartDate)
     } catch (e) {
-      if (e instanceof Error) toast.error(e.message)
+      if (e instanceof Error) {
+        toast.error(toLocalizedErrorMessage(i18n, e, t`エラーが発生しました`))
+      }
     } finally {
       setIsLoading(false)
     }
@@ -459,11 +464,13 @@ function RankingCard({
     const parts = []
 
     if (row.freePtAmount > 0) {
-      parts.push(`${formatNumber(row.freePtAmount)} pt${t`（フリー）`}`)
+      const freeAmount = formatNumber(row.freePtAmount)
+      parts.push(t`${freeAmount} pt（フリー）`)
     }
 
     if (row.premiumPtAmount > 0) {
-      parts.push(`${formatNumber(row.premiumPtAmount)} pt${t`（プレミアム）`}`)
+      const premiumAmount = formatNumber(row.premiumPtAmount)
+      parts.push(t`${premiumAmount} pt（プレミアム）`)
     }
 
     return parts.join(" + ")

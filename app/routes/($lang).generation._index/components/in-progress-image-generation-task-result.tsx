@@ -1,3 +1,4 @@
+import { useLingui } from "@lingui/react/macro"
 import { type FragmentOf, graphql } from "gql.tada"
 import {
   ArrowDownToLine,
@@ -29,6 +30,7 @@ type Props = {
  * 生成中の履歴詳細
  */
 export function InProgressImageGenerationTaskResult(props: Props) {
+  const { t } = useLingui()
   if (props.task === undefined) return null
 
   const generationSize: GenerationSize = parseGenerationSize(
@@ -59,40 +61,40 @@ export function InProgressImageGenerationTaskResult(props: Props) {
     <>
       <div className="mx-auto w-full max-w-fit p-4">
         {props.task.status === "RESERVED" ? (
-          <p className="mb-1 text-center font-semibold">{"予約生成中"}</p>
+          <p className="mb-1 text-center font-semibold">{t`予約生成中`}</p>
         ) : (
-          <p className="mb-1 text-center font-semibold">{"生成中"}</p>
+          <p className="mb-1 text-center font-semibold">{t`生成中`}</p>
         )}
         <Skeleton className="m-auto h-[400px] w-[400px] rounded-xl" />
         <div className="my-4 flex justify-end gap-x-2">
           <GenerationMenuButton
-            title={"同じ情報で生成する"}
+            title={t`同じ情報で生成する`}
             onClick={() => {}}
             disabled={true}
-            text={"再利用"}
+            text={t`再利用`}
             icon={ArrowUpRightSquare}
           />
           <GenerationMenuButton
-            title={"投稿する"}
+            title={t`投稿する`}
             onClick={() => {}}
             disabled={true}
-            text={"投稿"}
+            text={t`投稿`}
             icon={FileUp}
           />
           <GenerationMenuButton
-            title={"生成情報をコピーする"}
+            title={t`生成情報をコピーする`}
             onClick={() => {}}
             disabled={true}
             icon={ClipboardCopy}
           />
           <GenerationMenuButton
-            title={"画像を保存する"}
+            title={t`画像を保存する`}
             onClick={() => {}}
             disabled={true}
             icon={ArrowDownToLine}
           />
           <GenerationMenuButton
-            title={"生成履歴を削除する"}
+            title={t`生成履歴を削除する`}
             onClick={() => {}}
             disabled={true}
             icon={Trash2}

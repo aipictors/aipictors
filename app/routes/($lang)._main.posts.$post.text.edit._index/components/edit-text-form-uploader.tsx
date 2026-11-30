@@ -1,3 +1,5 @@
+import { plural } from "@lingui/core/macro"
+import { useLingui } from "@lingui/react/macro"
 import type { Dispatch } from "react"
 import { MosaicEditor } from "~/components/mosaic-editor"
 import { config } from "~/config"
@@ -18,12 +20,14 @@ type Props = {
 }
 
 export function EditTextFormUploader(props: Props) {
+  const { t } = useLingui()
+
   const selectedFilesSizeText = () =>
     getImageItemsSizeText(props.state.items.map((item) => item.content))
 
   const selectedImagesCountText = () => {
     const imageCount = props.state.items.filter((item) => item.content).length
-    return `イラスト${imageCount}枚`
+    return t`${plural(imageCount, { other: `イラスト${imageCount}枚` })}`
   }
 
   return (

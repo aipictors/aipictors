@@ -1,3 +1,4 @@
+import { useLingui } from "@lingui/react/macro"
 import type React from "react"
 import { useEffect, useId, useMemo, useRef, useState } from "react"
 import { toast } from "sonner"
@@ -39,6 +40,7 @@ import {
  * スタンプ作成ツールの状態と操作
  */
 export function useStickerEditor(props: { onClose?: () => void }) {
+  const { t } = useLingui()
   const [activeCategory, setActiveCategory] =
     useState<StickerAssetCategory>("japanese")
   const [activeLayerId, setActiveLayerId] = useState<string | null>(null)
@@ -218,7 +220,7 @@ export function useStickerEditor(props: { onClose?: () => void }) {
       console.error("Failed to apply color removal", error)
       updateLayer(layerId, { removeColorBackground: false })
       setColorRemovalError(
-        "色透過に失敗しました（外部画像はCORS制約で処理できない場合があります）",
+        t`色透過に失敗しました（外部画像はCORS制約で処理できない場合があります）`,
       )
     } finally {
       setColorRemovalBusy((prev) => ({ ...prev, [layerId]: false }))
@@ -276,7 +278,7 @@ export function useStickerEditor(props: { onClose?: () => void }) {
 
     if (failed > 0) {
       setColorRemovalError(
-        `一部の画像で色透過に失敗しました（${failed}件）。外部画像はCORS制約で処理できない場合があります。`,
+        t`一部の画像で色透過に失敗しました（${failed}件）。外部画像はCORS制約で処理できない場合があります。`,
       )
     }
   }
@@ -568,7 +570,7 @@ export function useStickerEditor(props: { onClose?: () => void }) {
     try {
       const canvas = await createExportCanvas()
       if (!canvas) {
-        toast("登録用画像の生成に失敗しました")
+        toast(t`登録用画像の生成に失敗しました`)
         return
       }
       const base64 = canvas.toDataURL("image/png")
@@ -576,7 +578,7 @@ export function useStickerEditor(props: { onClose?: () => void }) {
       setIsRegisterDialogOpen(true)
     } catch (error) {
       console.error(error)
-      toast("登録用画像の生成に失敗しました")
+      toast(t`登録用画像の生成に失敗しました`)
     } finally {
       setIsRegisterPreparing(false)
     }

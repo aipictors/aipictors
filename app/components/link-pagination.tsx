@@ -1,3 +1,4 @@
+import { useLingui } from "@lingui/react/macro"
 import { ChevronLeftIcon, ChevronRightIcon } from "lucide-react"
 import { Link } from "~/lib/app/locale-router"
 import { cn } from "~/lib/utils"
@@ -39,6 +40,7 @@ export function buildPageItems(
  * 検索エンジンが 2 ページ目以降もたどれるよう、ボタンではなくリンクにする
  */
 export function LinkPagination(props: Props) {
+  const { t } = useLingui()
   const lastPage = Math.min(
     Math.max(Math.ceil(props.totalCount / props.perPage) - 1, 0),
     props.maxPage ?? Number.POSITIVE_INFINITY,
@@ -53,9 +55,9 @@ export function LinkPagination(props: Props) {
   const narrowItems = buildPageItems(current, lastPage, 1)
 
   const labels = props.labels ?? {
-    prev: "前へ",
-    next: "次へ",
-    nav: "ページ送り",
+    prev: t`前へ`,
+    next: t`次へ`,
+    nav: t`ページ送り`,
   }
 
   const itemClassName =

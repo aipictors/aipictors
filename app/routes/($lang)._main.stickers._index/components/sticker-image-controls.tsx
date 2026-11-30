@@ -174,7 +174,7 @@ export function StickerImageControls(props: Props) {
                   const picked = await pickColorWithEyeDropper()
                   if (!picked) {
                     setColorRemovalError(
-                      "スポイトが使えません（未対応ブラウザの可能性があります）",
+                      t`スポイトが使えません（未対応ブラウザの可能性があります）`,
                     )
                     return
                   }
@@ -240,7 +240,7 @@ export function StickerImageControls(props: Props) {
                 colorRemovalAllBusy || colorRemovalBusy[activeLayer.id] === true
               }
             >
-              {colorRemovalBusy[activeLayer.id] ? "処理中…" : "適用/更新"}
+              {colorRemovalBusy[activeLayer.id] ? t`処理中…` : t`適用/更新`}
             </Button>
             <Button
               variant="secondary"
@@ -256,7 +256,7 @@ export function StickerImageControls(props: Props) {
               }
               disabled={colorRemovalAllBusy}
             >
-              {colorRemovalAllBusy ? "全体に適用中…" : "全画像レイヤーに適用"}
+              {colorRemovalAllBusy ? t`全体に適用中…` : t`全画像レイヤーに適用`}
             </Button>
           </div>
 

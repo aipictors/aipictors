@@ -1,5 +1,5 @@
 import { useQuery } from "@apollo/client/index"
-import { useLingui } from "@lingui/react/macro"
+import { Trans, useLingui } from "@lingui/react/macro"
 import {
   ArrowUpLeftIcon,
   HashIcon,
@@ -9,7 +9,6 @@ import {
 } from "lucide-react"
 import { type FormEvent, useEffect, useId, useRef, useState } from "react"
 import { useDebounceValue } from "usehooks-ts"
-import { DEFAULT_LOCALE } from "~/lib/i18n/locales"
 import { cn } from "~/lib/utils"
 import {
   isListableTagName,
@@ -48,7 +47,7 @@ const SUGGEST_DEBOUNCE_MS = 350
  * 候補は「タグ」タブと同じ問い合わせ・同じ条件なので、タグタブを開いたときは取り直さない
  */
 export function SearchBox(props: Props) {
-  const { t: tl, i18n } = useLingui()
+  const { t: tl } = useLingui()
   const listId = useId()
   const rootRef = useRef<HTMLDivElement>(null)
   const inputRef = useRef<HTMLInputElement>(null)
@@ -304,12 +303,9 @@ export function SearchBox(props: Props) {
                     <SearchIcon className="size-5" />
                   </span>
                   <span className="min-w-0 truncate text-[15px]">
-                    <span className="font-extrabold">
-                      {i18n.locale === DEFAULT_LOCALE
-                        ? `「${text}」`
-                        : `"${text}"`}
-                    </span>
-                    {i18n.locale === DEFAULT_LOCALE ? " で検索" : ""}
+                    <Trans>
+                      <span className="font-extrabold">「{text}」</span> で検索
+                    </Trans>
                   </span>
                 </button>
               </li>

@@ -171,7 +171,7 @@ function ReportCard(props: {
   group: Tab
   onResponded: () => void
 }) {
-  const { t } = useLingui()
+  const { t, i18n } = useLingui()
   const { report } = props
   const guide = getModerationReportGuide(report.reportType)
   const [isOpen, setIsOpen] = useState(props.group === "ACTION")
@@ -249,7 +249,7 @@ function ReportCard(props: {
           <p className="truncate font-bold text-sm">
             {work ? `「${work.title}」` : t`（削除された作品）`}
           </p>
-          <p className="text-sm">{guide.title}</p>
+          <p className="text-sm">{i18n._(guide.title)}</p>
         </div>
       </div>
 
@@ -280,9 +280,10 @@ function ReportCard(props: {
           )}
           {props.group !== "DONE" && (
             <ol className="list-decimal space-y-1 pl-5">
-              {guide.steps.map((step) => (
-                <li key={step}>{step}</li>
-              ))}
+              {guide.steps.map((step) => {
+                const stepText = i18n._(step)
+                return <li key={stepText}>{stepText}</li>
+              })}
             </ol>
           )}
           {work && <WorkAutoModerationAppeal workId={work.id} />}

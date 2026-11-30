@@ -15,6 +15,7 @@ import {
 import { userModelsQueryKeys } from "~/components/user-models/use-user-models"
 import { deleteUserModel } from "~/lib/user-models/client"
 import type { UserModel } from "~/lib/user-models/types"
+import { toLocalizedErrorMessage } from "~/utils/localized-error-message"
 
 type Props = {
   model: Pick<UserModel, "id" | "name">
@@ -27,7 +28,7 @@ type Props = {
  * モデル削除の確認（作者のみ）
  */
 export function UserModelDeleteDialog(props: Props) {
-  const { t } = useLingui()
+  const { t, i18n } = useLingui()
   const queryClient = useQueryClient()
   const [isDeleting, setIsDeleting] = useState(false)
 
@@ -39,11 +40,11 @@ export function UserModelDeleteDialog(props: Props) {
         queryKey: userModelsQueryKeys.detail(props.model.id),
       })
       queryClient.invalidateQueries({ queryKey: userModelsQueryKeys.all })
-      toast("モデルを削除しました")
+      toast(t`モデルを削除しました`)
       props.onOpenChange(false)
       props.onDeleted?.()
     } catch (error) {
-      toast(error instanceof Error ? error.message : "削除に失敗しました")
+      toast(toLocalizedErrorMessage(i18n, error, t`削除に失敗しました`))
     } finally {
       setIsDeleting(false)
     }
@@ -72,7 +73,7 @@ export function UserModelDeleteDialog(props: Props) {
             disabled={isDeleting}
             className="bg-destructive text-destructive-foreground hover:bg-destructive/90"
           >
-            {isDeleting ? "削除中…" : "削除する"}
+            {isDeleting ? t`削除中…` : t`削除する`}
           </AlertDialogAction>
         </AlertDialogFooter>
       </AlertDialogContent>

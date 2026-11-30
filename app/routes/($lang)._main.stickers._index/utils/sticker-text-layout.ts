@@ -1,23 +1,28 @@
+import { msg } from "@lingui/core/macro"
 import type { FontFamilyOption } from "~/routes/($lang)._main.stickers._index/types/sticker-layer"
 import { CANVAS_SIZE } from "~/routes/($lang)._main.stickers._index/utils/sticker-canvas-size"
 
 export const fontFamilies: FontFamilyOption[] = [
   {
-    label: "丸み",
+    label: msg({ message: "丸み", context: "Font" }),
     value: "'M PLUS Rounded 1c', system-ui",
     weights: [400, 700, 900],
   },
   {
-    label: "ゴシック",
+    label: msg({ message: "ゴシック", context: "Font" }),
     value: "'Noto Sans JP', system-ui",
     weights: [400, 700, 900],
   },
   {
-    label: "明朝",
+    label: msg({ message: "明朝", context: "Font" }),
     value: "'Noto Serif JP', serif",
     weights: [400, 700, 900],
   },
-  { label: "手書き風", value: "'Yomogi', system-ui", weights: [400] },
+  {
+    label: msg({ message: "手書き風", context: "Font" }),
+    value: "'Yomogi', system-ui",
+    weights: [400],
+  },
 ]
 
 export const DEFAULT_TEXT_FONT_WEIGHT = 400

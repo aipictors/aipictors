@@ -1,3 +1,4 @@
+import { useLingui } from "@lingui/react/macro"
 import { skipToken, useSuspenseQuery } from "@apollo/client/index"
 import { useSearchParams } from "@remix-run/react"
 import { graphql } from "gql.tada"
@@ -20,6 +21,7 @@ type Props = {
  * @param props
  */
 export function GenerationConfigRestoration(props: Props) {
+  const { t } = useLingui()
   const authContext = useContext(AuthContext)
 
   const context = useGenerationContext()
@@ -90,13 +92,13 @@ export function GenerationConfigRestoration(props: Props) {
           null,
         )
         setScheduler(task.scheduler ?? null)
-        toast("タスクを復元しました。", { position: "top-center" })
+        toast(t`タスクを復元しました。`, { position: "top-center" })
         removeParams(["ref", "work"])
         return
       }
     } catch (_error) {
       // captureException(error)
-      toast("タスクの復元に失敗しました。")
+      toast(t`タスクの復元に失敗しました。`)
       removeParams(["ref"])
       return
     }
@@ -119,7 +121,7 @@ export function GenerationConfigRestoration(props: Props) {
               workData.negativePrompt?.trim() ||
                 context.config.negativePromptText,
             )
-            toast("作品のプロンプトを読み込みました。", {
+            toast(t`作品のプロンプトを読み込みました。`, {
               position: "top-center",
             })
           } else {
@@ -131,12 +133,12 @@ export function GenerationConfigRestoration(props: Props) {
             if (tagPrompt.length > 0) {
               context.updatePrompt(tagPrompt)
               toast(
-                "この作品はプロンプトが非公開のため、タグからプロンプトを作りました。",
+                t`この作品はプロンプトが非公開のため、タグからプロンプトを作りました。`,
                 { position: "top-center" },
               )
             } else {
               toast(
-                "この作品はプロンプトが非公開のため、読み込める情報がありませんでした。",
+                t`この作品はプロンプトが非公開のため、読み込める情報がありませんでした。`,
                 { position: "top-center" },
               )
             }
@@ -165,14 +167,14 @@ export function GenerationConfigRestoration(props: Props) {
           )
           // 作品には Schedule type が残っていないので自動に戻す
           setScheduler(null)
-          toast("タスクを復元しました。", { position: "top-center" })
+          toast(t`タスクを復元しました。`, { position: "top-center" })
           removeParams(["work"])
           return
         }
       }
     } catch (_error) {
       // captureException(error)
-      toast("タスクの復元に失敗しました。")
+      toast(t`タスクの復元に失敗しました。`)
       removeParams(["work"])
       return
     }
@@ -186,10 +188,10 @@ export function GenerationConfigRestoration(props: Props) {
       } else {
         context.updatePrompt(promptText)
       }
-      toast("プロンプトを復元しました。", { position: "top-center" })
+      toast(t`プロンプトを復元しました。`, { position: "top-center" })
     } catch (_error) {
       // captureException(error)
-      toast("プロンプトの復元に失敗しました。")
+      toast(t`プロンプトの復元に失敗しました。`)
     }
     removeParams(["prompts", "negativeprompts"])
   }, [promptText])

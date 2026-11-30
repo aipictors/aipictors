@@ -1,3 +1,5 @@
+import type { I18n, MessageDescriptor } from "@lingui/core"
+import { msg } from "@lingui/core/macro"
 import type {
   UserModelBaseModel,
   UserModelKind,
@@ -5,9 +7,26 @@ import type {
   UserModelReportReason,
 } from "~/lib/user-models/types"
 
+/**
+ * 選択肢のラベル。日本語の語は msg の記述子（表示するところで userModelOptionLabel）
+ */
+export type UserModelOptionLabel = string | MessageDescriptor
+
+/**
+ * ラベルの表示。i18n を渡さないとき（管理画面）は元の日本語
+ */
+export const userModelOptionLabel = (
+  label: UserModelOptionLabel,
+  i18n?: I18n,
+): string => {
+  if (typeof label === "string") return label
+  if (i18n) return i18n._(label)
+  return label.message ?? label.id
+}
+
 export const USER_MODEL_BASE_MODELS: {
   value: UserModelBaseModel
-  label: string
+  label: UserModelOptionLabel
 }[] = [
   { value: "SDXL", label: "SDXL" },
   { value: "ILLUSTRIOUS", label: "Illustrious" },
@@ -16,32 +35,31 @@ export const USER_MODEL_BASE_MODELS: {
   { value: "SD1.5", label: "SD 1.5" },
   // チェックポイントだけ（LoRA は生成で使えない）
   { value: "MOSS", label: "MOSS Image" },
-  { value: "OTHER", label: "その他" },
+  { value: "OTHER", label: msg({ message: "その他", context: "Other" }) },
 ]
 
 export const USER_MODEL_KINDS: {
   value: UserModelKind
   label: string
-  description: string
+  description: MessageDescriptor
 }[] = [
   {
     value: "LORA",
     label: "LoRA",
-    description: "画風やキャラクターを追加する小さなモデル（最大 400MB）",
+    description: msg`画風やキャラクターを追加する小さなモデル（最大 400MB）`,
   },
   {
     value: "CHECKPOINT",
     label: "Checkpoint",
-    description:
-      "絵柄のベースになるモデル本体（最大 7.5GB、サブスクなら 10GB）",
+    description: msg`絵柄のベースになるモデル本体（最大 7.5GB、サブスクなら 10GB）`,
   },
 ]
 
 export const USER_MODEL_RATINGS: {
   value: UserModelRating
-  label: string
+  label: UserModelOptionLabel
 }[] = [
-  { value: "G", label: "全年齢" },
+  { value: "G", label: msg`全年齢` },
   { value: "R15", label: "R-15" },
   { value: "R18", label: "R-18" },
   { value: "R18G", label: "R-18G" },
@@ -98,36 +116,38 @@ export const USER_MODEL_PLAN_LIMITS = {
   PREMIUM: 150,
 } as const
 
-export const baseModelLabel = (value: string): string => {
-  return (
-    USER_MODEL_BASE_MODELS.find((item) => item.value === value)?.label ?? value
-  )
+export const baseModelLabel = (value: string, i18n?: I18n): string => {
+  const label = USER_MODEL_BASE_MODELS.find(
+    (item) => item.value === value,
+  )?.label
+  return label === undefined ? value : userModelOptionLabel(label, i18n)
 }
 
 export const kindLabel = (value: string): string => {
   return USER_MODEL_KINDS.find((item) => item.value === value)?.label ?? value
 }
 
-export const ratingLabel = (value: string): string => {
-  return USER_MODEL_RATINGS.find((item) => item.value === value)?.label ?? value
+export const ratingLabel = (value: string, i18n?: I18n): string => {
+  const label = USER_MODEL_RATINGS.find((item) => item.value === value)?.label
+  return label === undefined ? value : userModelOptionLabel(label, i18n)
 }
 
 export const USER_MODEL_REPORT_REASONS: {
   value: UserModelReportReason
-  label: string
+  label: MessageDescriptor
 }[] = [
-  { value: "COPYRIGHT", label: "権利侵害・無断転載" },
-  { value: "REAL_PERSON", label: "実在の人物を再現している" },
-  { value: "ILLEGAL", label: "違法・有害な内容" },
-  { value: "WRONG_RATING", label: "年齢区分が正しくない" },
-  { value: "BROKEN", label: "壊れている・生成に使えない" },
-  { value: "SPAM", label: "スパム・宣伝" },
-  { value: "OTHER", label: "その他" },
+  { value: "COPYRIGHT", label: msg`権利侵害・無断転載` },
+  { value: "REAL_PERSON", label: msg`実在の人物を再現している` },
+  { value: "ILLEGAL", label: msg`違法・有害な内容` },
+  { value: "WRONG_RATING", label: msg`年齢区分が正しくない` },
+  { value: "BROKEN", label: msg`壊れている・生成に使えない` },
+  { value: "SPAM", label: msg`スパム・宣伝` },
+  { value: "OTHER", label: msg({ message: "その他", context: "Other" }) },
 ]
 
-export const reportReasonLabel = (value: string): string => {
-  return (
-    USER_MODEL_REPORT_REASONS.find((item) => item.value === value)?.label ??
-    value
-  )
+export const reportReasonLabel = (value: string, i18n?: I18n): string => {
+  const label = USER_MODEL_REPORT_REASONS.find(
+    (item) => item.value === value,
+  )?.label
+  return label === undefined ? value : userModelOptionLabel(label, i18n)
 }

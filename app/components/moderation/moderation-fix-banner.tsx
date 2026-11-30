@@ -14,8 +14,9 @@ type Props = {
  * 何が問題で、どう直せばよいか、保存すると完了報告が自動で届くことを伝える
  */
 export function ModerationFixBanner(props: Props) {
-  const { t } = useLingui()
+  const { t, i18n } = useLingui()
   const guide = getModerationReportGuide(props.reportType)
+  const guideTitle = i18n._(guide.title)
 
   return (
     <section
@@ -35,7 +36,7 @@ export function ModerationFixBanner(props: Props) {
         />
         <div className="min-w-0 space-y-1">
           <p className="font-bold">
-            <Trans>運営からの修正依頼：{guide.title}</Trans>
+            <Trans>運営からの修正依頼：{guideTitle}</Trans>
           </p>
           {props.isTemporaryPrivate && (
             <p className="text-sm">
@@ -53,9 +54,10 @@ export function ModerationFixBanner(props: Props) {
         </div>
       </div>
       <ol className="list-decimal space-y-1 pl-9 text-sm">
-        {guide.steps.map((step) => (
-          <li key={step}>{step}</li>
-        ))}
+        {guide.steps.map((step) => {
+          const stepText = i18n._(step)
+          return <li key={stepText}>{stepText}</li>
+        })}
       </ol>
       <p className="flex items-center gap-1.5 pl-8 text-muted-foreground text-xs">
         <CheckCircle2Icon className="size-3.5 text-emerald-500" />

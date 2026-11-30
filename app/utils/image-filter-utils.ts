@@ -1,3 +1,6 @@
+import type { I18n, MessageDescriptor } from "@lingui/core"
+import { msg } from "@lingui/core/macro"
+
 /**
  * 画像フィルター適用ユーティリティ
  */
@@ -747,10 +750,13 @@ function _apply3DFilter(data: Uint8ClampedArray, intensity: number): void {
 }
 
 /**
- * フィルター名を日本語で取得
+ * フィルター名を画面の言語で取得（英語の名前はそのまま）
  */
-export function getFilterDisplayName(filterType: FilterType): string {
-  const names: Record<FilterType, string> = {
+export function getFilterDisplayName(
+  i18n: I18n,
+  filterType: FilterType,
+): string {
+  const names: Record<FilterType, string | MessageDescriptor> = {
     // レンズフィルター
     warming_85: "Warming Filter (85)",
     warming_lba: "Warming Filter (LBA)",
@@ -760,44 +766,46 @@ export function getFilterDisplayName(filterType: FilterType): string {
     cooling_82: "Cooling Filter (82)",
 
     // カラーフィルター
-    red: "レッド",
-    orange: "オレンジ",
-    yellow: "イエロー",
-    green: "グリーン",
-    cyan: "シアン",
-    blue: "ブルー",
-    violet: "バイオレット",
-    magenta: "マゼンタ",
-    sepia: "セピア",
-    deep_red: "ディープレッド",
-    deep_blue: "ディープブルー",
-    deep_emerald: "ディープエメラルド",
-    deep_yellow: "ディープイエロー",
-    underwater: "水中",
+    red: msg`レッド`,
+    orange: msg`オレンジ`,
+    yellow: msg`イエロー`,
+    green: msg`グリーン`,
+    cyan: msg`シアン`,
+    blue: msg`ブルー`,
+    violet: msg`バイオレット`,
+    magenta: msg`マゼンタ`,
+    sepia: msg`セピア`,
+    deep_red: msg`ディープレッド`,
+    deep_blue: msg`ディープブルー`,
+    deep_emerald: msg`ディープエメラルド`,
+    deep_yellow: msg`ディープイエロー`,
+    underwater: msg`水中`,
 
     // レンズ補正（UIに存在）
-    wide_angle_correction: "広角補正",
-    camera_raw: "Camera Raw フィルター",
-    lens_correction: "レンズ補正",
-    distortion: "ゆがみ",
+    wide_angle_correction: msg`広角補正`,
+    camera_raw: msg`Camera Raw フィルター`,
+    lens_correction: msg`レンズ補正`,
+    distortion: msg`ゆがみ`,
     vanishing_point: "Vanishing Point",
     three_d: "3D",
 
     // 画質調整
-    sharpen: "シャープ",
-    noise: "ノイズ",
-    pixelate: "ピクセレート",
-    video: "ビデオ",
+    sharpen: msg`シャープ`,
+    noise: msg`ノイズ`,
+    pixelate: msg`ピクセレート`,
+    video: msg`ビデオ`,
 
     // ぼかし
-    blur: "ぼかし",
-    blur_gallery: "ぼかしギャラリー",
+    blur: msg`ぼかし`,
+    blur_gallery: msg`ぼかしギャラリー`,
 
     // 表現手法
-    artistic: "表現手法",
-    sketch: "描画",
-    transform: "変形",
+    artistic: msg`表現手法`,
+    sketch: msg`描画`,
+    transform: msg`変形`,
   }
 
-  return names[filterType] || filterType
+  const name = names[filterType]
+  if (!name) return filterType
+  return typeof name === "string" ? name : i18n._(name)
 }

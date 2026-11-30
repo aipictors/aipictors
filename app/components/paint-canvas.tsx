@@ -1017,10 +1017,10 @@ export function PaintCanvas(props: Props): React.ReactNode {
             }}
             title={
               props.isMosaicMode && isMosaicApplied
-                ? "モザイク適用後はフィルターを使用できません"
+                ? t`モザイク適用後はフィルターを使用できません`
                 : props.isMosaicMode
-                  ? "フィルターモードに切り替え"
-                  : "基本フィルター"
+                  ? t`フィルターモードに切り替え`
+                  : t`基本フィルター`
             }
           >
             <FilterIcon className="h-6 w-6" />
@@ -1097,8 +1097,8 @@ export function PaintCanvas(props: Props): React.ReactNode {
             onClick={() => setTool("eraser")}
             title={
               props.isMosaicMode && isFilterPanelOpen
-                ? "フィルター適用中はモザイクツールを使用できません"
-                : "消しゴム"
+                ? t`フィルター適用中はモザイクツールを使用できません`
+                : t`消しゴム`
             }
           >
             <EraserIcon className="h-6 w-6" />
@@ -1120,8 +1120,8 @@ export function PaintCanvas(props: Props): React.ReactNode {
               onClick={() => setTool("lasso-mosaic")}
               title={
                 isFilterPanelOpen
-                  ? "フィルター適用中はモザイクツールを使用できません"
-                  : "投げ縄（モザイク）"
+                  ? t`フィルター適用中はモザイクツールを使用できません`
+                  : t`投げ縄（モザイク）`
               }
             >
               <LassoIcon className="h-6 w-6" />

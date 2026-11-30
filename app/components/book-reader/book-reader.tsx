@@ -1767,7 +1767,7 @@ function SettingsPanel(props: {
           onChange={(font) => onChange({ font })}
           options={(Object.keys(FONT_LABELS) as ReaderFont[]).map((font) => ({
             value: font,
-            label: FONT_LABELS[font],
+            label: i18n._(FONT_LABELS[font]),
             style: { fontFamily: FONT_FAMILIES[font] },
           }))}
         />,

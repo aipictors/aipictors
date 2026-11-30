@@ -20,14 +20,14 @@ export function UserModelImportCallout() {
 
   const onOpen = () => {
     if (!authContext.isLoggedIn) {
-      toast("URL から追加するにはログインしてください")
+      toast(t`URL から追加するにはログインしてください`)
       return
     }
     const used = mine.data ? monthlyUsedOf(mine.data) : 0
     const limit = mine.data ? monthlyLimitOf(mine.data) : 0
     if (mine.data && limit > 0 && used >= limit) {
       toast(
-        "今月登録できるモデルの容量の上限に達しています（毎月1日にリセット）",
+        t`今月登録できるモデルの容量の上限に達しています（毎月1日にリセット）`,
       )
       return
     }

@@ -1,3 +1,6 @@
+import type { MessageDescriptor } from "@lingui/core"
+import { msg } from "@lingui/core/macro"
+import { useLingui } from "@lingui/react/macro"
 import {
   baseModelLabel,
   kindLabel,
@@ -33,6 +36,7 @@ type BaseProps = {
 }
 
 export function UserModelBaseBadge(props: BaseProps) {
+  const { i18n } = useLingui()
   return (
     <span
       className={cn(
@@ -40,7 +44,7 @@ export function UserModelBaseBadge(props: BaseProps) {
         props.className,
       )}
     >
-      {baseModelLabel(props.baseModel)}
+      {baseModelLabel(props.baseModel, i18n)}
     </span>
   )
 }
@@ -76,14 +80,15 @@ type StatusProps = {
   className?: string
 }
 
-const statusLabels: Record<UserModel["status"], string> = {
-  READY: "公開中",
-  UPLOADING: "アップロード未完了",
-  DISABLED: "無効",
-  DELETED: "削除済み",
+const statusLabels: Record<UserModel["status"], MessageDescriptor> = {
+  READY: msg`公開中`,
+  UPLOADING: msg`アップロード未完了`,
+  DISABLED: msg`無効`,
+  DELETED: msg`削除済み`,
 }
 
 export function UserModelStatusBadge(props: StatusProps) {
+  const { t, i18n } = useLingui()
   return (
     <span
       className={cn(
@@ -107,8 +112,8 @@ export function UserModelStatusBadge(props: StatusProps) {
         )}
       />
       {props.status === "UPLOADING" && props.isImporting
-        ? "取り込み中"
-        : statusLabels[props.status]}
+        ? t`取り込み中`
+        : i18n._(statusLabels[props.status])}
     </span>
   )
 }

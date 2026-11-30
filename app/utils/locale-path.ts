@@ -201,10 +201,11 @@ const toCanonicalSearch = (search: string, pathname = "") => {
 const SENSITIVE_ALIAS_PATHS = new Set(["/generation"])
 
 /**
- * 日本語だけのページ（解説記事）。英語の URL でも開けるが、canonical は日本語の URL にし、
- * hreflang で英語版を案内しない
+ * 日本語だけのページ（解説記事と、文言を訳していない過去のイベントの特設ページ）。ほかの言語の URL でも開けるが、
+ * canonical は日本語の URL にし、hreflang でほかの言語版を案内しない（サイトマップも日本語だけ）
  */
-const JA_ONLY_PATH = /^\/guides(?:\/|$)/
+const JA_ONLY_PATH =
+  /^\/(?:guides|events\/(?:aipictors-3rd-anniversary|wakiaiai4|halloween-2024|halloween-2025|vtuber-valentain-2025|blendai|ai-idol-project))(?:\/|$)/
 
 export const isJaOnlyPath = (pathname: string) => {
   const { isSensitive, remainder } = parseLocalePath(pathname)

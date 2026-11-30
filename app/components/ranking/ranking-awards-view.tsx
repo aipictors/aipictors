@@ -8,8 +8,14 @@ import {
   RankMedalBadge,
 } from "~/components/ranking/ranking-medal"
 import { useContentText } from "~/hooks/use-content-text"
+import { useLocale } from "~/hooks/use-locale"
 import { useViewerHiddenUserIds } from "~/hooks/use-viewer-hidden-user-ids"
 import { Link } from "~/lib/app/locale-router"
+import {
+  DEFAULT_LOCALE,
+  getLocaleConfig,
+  type SupportedLocale,
+} from "~/lib/i18n/locales"
 import { cn } from "~/lib/utils"
 import { toResizedImageSrcSet } from "~/utils/resized-image-url"
 import { toIconImageUrl } from "~/utils/with-icon-url-fallback"
@@ -36,10 +42,18 @@ export type RankingAwardItem = {
   } | null
 }
 
-const formatCount = (value: number) =>
-  value >= 10000
+/** いいね数（日本語は「1.2万」、ほかの言語は「12K」のように画面の言語の短い書き方） */
+const formatCount = (value: number, locale: SupportedLocale) => {
+  if (locale !== DEFAULT_LOCALE) {
+    return new Intl.NumberFormat(getLocaleConfig(locale).intlLocale, {
+      notation: value >= 10000 ? "compact" : "standard",
+      maximumFractionDigits: 1,
+    }).format(value)
+  }
+  return value >= 10000
     ? `${(value / 10000).toFixed(value >= 100000 ? 0 : 1)}万`
     : value.toLocaleString("ja-JP")
+}
 
 const likesOf = (item: RankingAwardItem) =>
   item.snapshotLikedCount ?? item.work?.likesCount ?? 0
@@ -71,6 +85,7 @@ function RankingUserLine(props: {
 }
 
 function LikesCount(props: { count: number; className?: string }) {
+  const locale = useLocale()
   return (
     <span
       className={cn(
@@ -79,7 +94,7 @@ function LikesCount(props: { count: number; className?: string }) {
       )}
     >
       <HeartIcon aria-hidden className="size-3.5 fill-pink-500 text-pink-500" />
-      {formatCount(props.count)}
+      {formatCount(props.count, locale)}
     </span>
   )
 }

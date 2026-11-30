@@ -1,4 +1,4 @@
-import { Trans, useLingui } from "@lingui/react/macro"
+import { useLingui } from "@lingui/react/macro"
 import { useQuery } from "@apollo/client/index"
 import Blockquote from "@tiptap/extension-blockquote"
 import CodeBlock from "@tiptap/extension-code-block"
@@ -371,10 +371,9 @@ const RichTextEditorToolbar = ({
         </ToolButton>
         <ToolButton label={t`ルビ`} showLabel onClick={insertRuby}>
           <span className="text-[10px] leading-none">
-            <ruby>
-              <Trans>
-                漢<rt>かん</rt>
-              </Trans>
+            {/* ルビの書き方の見本（日本語の書き方なので訳さない。ボタンの名前は label） */}
+            <ruby aria-hidden="true">
+              漢<rt>かん</rt>
             </ruby>
           </span>
         </ToolButton>

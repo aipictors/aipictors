@@ -147,6 +147,7 @@ function ModelKindLabel(props: {
   kind: ModelLibraryItem["kind"]
   className?: string
 }) {
+  const { t } = useLingui()
   return (
     <span
       className={cn(
@@ -160,7 +161,7 @@ function ModelKindLabel(props: {
           props.kind === "LORA" ? "bg-violet-500" : "bg-sky-500",
         )}
       />
-      {props.kind === "LORA" ? "LoRA" : "チェックポイント"}
+      {props.kind === "LORA" ? "LoRA" : t`チェックポイント`}
     </span>
   )
 }
@@ -204,6 +205,8 @@ function ItemMenu(props: {
     ? { target: "_blank", rel: "noreferrer" }
     : {}
 
+  const itemName = item.name
+
   return (
     <DropdownMenu modal={false}>
       <DropdownMenuTrigger asChild>
@@ -211,7 +214,7 @@ function ItemMenu(props: {
           size="icon"
           variant="ghost"
           className={cn("size-8 shrink-0 rounded-full", props.className)}
-          aria-label={`${item.name}の操作`}
+          aria-label={t`${itemName}の操作`}
           onClick={(event) => event.stopPropagation()}
         >
           <MoreHorizontalIcon className="size-4" />
@@ -230,8 +233,8 @@ function ItemMenu(props: {
               <WandSparklesIcon className="mr-2 size-4" />
             )}
             {isSelected && item.kind === "LORA"
-              ? "LoRA から外す"
-              : "生成に使う"}
+              ? t`LoRA から外す`
+              : t`生成に使う`}
           </DropdownMenuItem>
         )}
         {item.isOwn &&
@@ -259,7 +262,7 @@ function ItemMenu(props: {
                   item.isFavorite && "fill-amber-400 text-amber-400",
                 )}
               />
-              {item.isFavorite ? "お気に入りから外す" : "お気に入りに追加"}
+              {item.isFavorite ? t`お気に入りから外す` : t`お気に入りに追加`}
             </DropdownMenuItem>
           )}
         {href && (
@@ -412,9 +415,11 @@ export function ModelLibraryGridItem(props: ItemProps) {
  * リスト表示の行
  */
 export function ModelLibraryListItem(props: ItemProps) {
+  const { t } = useLingui()
   const { item, actions } = props
   const isSelected = actions.isSelected(item)
   const isUnavailable = item.userModel !== null && !canUseLibraryItem(item)
+  const useCount = item.useCount !== null ? formatCount(item.useCount) : null
 
   return (
     <div
@@ -484,7 +489,7 @@ export function ModelLibraryListItem(props: ItemProps) {
         {item.sizeBytes ? formatBytes(item.sizeBytes) : "—"}
       </span>
       <span className="@2xl:block hidden text-muted-foreground text-xs tabular-nums">
-        {item.useCount !== null ? `${formatCount(item.useCount)} 回` : "—"}
+        {useCount !== null ? t`${useCount} 回` : "—"}
       </span>
       <span className="@2xl:block hidden text-muted-foreground text-xs tabular-nums">
         {formatLibraryDate(item.updatedAt)}

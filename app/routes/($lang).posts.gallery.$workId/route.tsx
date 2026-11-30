@@ -1,4 +1,6 @@
 import { useLingui } from "@lingui/react/macro"
+import { msg } from "@lingui/core/macro"
+import { getLinguiI18nForLang } from "~/lib/i18n/lingui"
 import { useQuery } from "@apollo/client/index"
 import type { LoaderFunctionArgs, MetaFunction } from "@remix-run/cloudflare"
 import { json, redirect } from "@remix-run/cloudflare"
@@ -160,9 +162,15 @@ export async function loader(props: LoaderFunctionArgs) {
   })
 }
 
-export const meta: MetaFunction<typeof loader> = ({ data }) => {
+export const meta: MetaFunction<typeof loader> = ({ data, params }) => {
   if (!data || "status" in data || !data.work) {
-    return [{ title: "作品が見つかりません" }]
+    return [
+      {
+        title: getLinguiI18nForLang(params.lang)._(
+          msg({ message: "作品が見つかりません", context: "meta" }),
+        ),
+      },
+    ]
   }
 
   const work = data.work
@@ -232,6 +240,9 @@ function WorkDetailContent(props: {
   const sharePath =
     work.accessType === "LIMITED" && work.uuid ? work.uuid : work.id
   const shareUrl = `https://www.aipictors.com/posts/${sharePath}`
+  const shareTitle = work.title
+  const shareDescription = work.description ?? ""
+  const shareText = t`AIイラスト投稿サイトAipictorsに投稿された作品\n「${shareTitle}」\n\n${shareDescription}`
 
   // ダウンロード機能
   const onDownload = async () => {
@@ -300,7 +311,7 @@ function WorkDetailContent(props: {
                           <div className="grid gap-2">
                             <CopyWorkUrlButton currentUrl={shareUrl} />
                             <XIntent
-                              text={`AIイラスト投稿サイトAipictorsに投稿された作品\n「${work.title}」\n\n${work.description ?? ""}`}
+                              text={shareText}
                               url={shareUrl}
                               hashtags={["Aipictors", "AIイラスト"]}
                             />

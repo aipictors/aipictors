@@ -1,3 +1,5 @@
+import { useLingui } from "@lingui/react/macro"
+
 type Props = {
   disabled?: boolean
   onClick(): void
@@ -10,7 +12,8 @@ type Props = {
  * LINEログインボタン
  */
 export function LineLoggedInButton(props: Props): React.ReactNode {
-  const buttonText = props.text || "LINEログイン"
+  const { t } = useLingui()
+  const buttonText = props.text || t`LINEログイン`
 
   return (
     <button

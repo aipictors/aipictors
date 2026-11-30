@@ -1,3 +1,5 @@
+import { toLocalizedErrorMessage } from "~/utils/localized-error-message"
+import { useLingui } from "@lingui/react/macro"
 import { useMutation } from "@apollo/client/index"
 import { toast } from "sonner"
 import {
@@ -21,13 +23,17 @@ export function useGenerationTaskMutations(props: {
   isDesktop: boolean
   setIsCoinShortageOpen: (isOpen: boolean) => void
 }) {
+  const { t, i18n } = useLingui()
   const { isDesktop, setIsCoinShortageOpen } = props
 
-  const showError = (error: { message: string }) => {
+  const showError = (error: Error) => {
     if (isDesktop) {
-      toast.error(error.message)
+      toast.error(toLocalizedErrorMessage(i18n, error, t`エラーが発生しました`))
     } else {
-      toast.error(error.message, { position: "top-center" })
+      toast.error(
+        toLocalizedErrorMessage(i18n, error, t`エラーが発生しました`),
+        { position: "top-center" },
+      )
     }
   }
 
@@ -105,7 +111,7 @@ export function useGenerationTaskMutations(props: {
           },
         })
         trackFunnelEvent("generate_success", { kind: "gemini" })
-        toast("Geminiタスクが作成されました。完了後に結果が表示されます。", {
+        toast(t`Geminiタスクが作成されました。完了後に結果が表示されます。`, {
           position: isDesktop ? "bottom-right" : "top-center",
         })
       }
@@ -121,10 +127,13 @@ export function useGenerationTaskMutations(props: {
         reason: toGenerateErrorReason(error),
       })
       // 理由を読めるように長めに出す（生成に時間がかかり、画面を見ていないことがある）
-      toast.error(error.message, {
-        duration: 12_000,
-        ...(isDesktop ? {} : { position: "top-center" as const }),
-      })
+      toast.error(
+        toLocalizedErrorMessage(i18n, error, t`エラーが発生しました`),
+        {
+          duration: 12_000,
+          ...(isDesktop ? {} : { position: "top-center" as const }),
+        },
+      )
     },
   })
 

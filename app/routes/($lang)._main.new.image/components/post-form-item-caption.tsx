@@ -1,3 +1,4 @@
+import { useLingui } from "@lingui/react/macro"
 import { useEffect, useRef, useState } from "react"
 import { AutoResizeTextarea } from "~/components/auto-resize-textarea"
 import { Card, CardContent } from "~/components/ui/card"
@@ -13,6 +14,7 @@ type Props = {
  * キャプション入力
  */
 export function PostFormItemCaption(props: Props) {
+  const { t } = useLingui()
   const [localCaption, setLocalCaption] = useState(props.caption || "")
 
   const isFilled = localCaption.trim() !== ""
@@ -51,13 +53,13 @@ export function PostFormItemCaption(props: Props) {
     <Card>
       <CardContent className="space-y-2 p-4">
         <p className="font-bold text-sm">
-          {props.label ? props.label : "キャプション（任意）"}
+          {props.label ? props.label : t`キャプション（任意）`}
         </p>
         <AutoResizeTextarea
           onChange={handleChange}
           value={localCaption}
           maxLength={3000}
-          placeholder={props.label ? props.label : "キャプション"}
+          placeholder={props.label ? props.label : t`キャプション`}
           className={`w-full ${
             isFilled ? "border-green-500" : "border-gray-300"
           }`}

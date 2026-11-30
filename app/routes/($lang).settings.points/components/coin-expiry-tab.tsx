@@ -1,10 +1,9 @@
-import { useLingui } from "@lingui/react/macro"
+import { Trans, useLingui } from "@lingui/react/macro"
 import { useState } from "react"
 import { CoinIcon } from "~/components/coin-icon"
 import { PremiumCoinIcon } from "~/components/premium-coin-icon"
 import { Button } from "~/components/ui/button"
 import { Skeleton } from "~/components/ui/skeleton"
-import { DEFAULT_LOCALE } from "~/lib/i18n/locales"
 import { formatExpiry } from "~/routes/($lang).settings.points/utils/coin-ledger"
 import type { CachedCoinSummary } from "~/routes/($lang).settings.points/utils/coin-summary-cache"
 
@@ -78,10 +77,10 @@ export function CoinExpiryTab(props: Props) {
                 <CoinIcon className="h-5 w-5 shrink-0" />
               )}
               <span className="min-w-0 flex-1 text-sm tabular-nums">
-                {formatExpiry(lot.expiresAt, nowSeconds, i18n)}
-                <span className="text-muted-foreground">
-                  {i18n.locale === DEFAULT_LOCALE ? " まで" : ""}
-                </span>
+                <Trans>
+                  {formatExpiry(lot.expiresAt, nowSeconds, i18n)}
+                  <span className="text-muted-foreground"> まで</span>
+                </Trans>
               </span>
               <span className="shrink-0 font-semibold text-sm tabular-nums">
                 {lot.amount.toLocaleString()}

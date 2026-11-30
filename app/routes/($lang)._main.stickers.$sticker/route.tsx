@@ -136,7 +136,7 @@ export default function Sticker() {
       {
         "@type": "ListItem",
         position: 2,
-        name: "AIイラストスタンプ広場",
+        name: t`AIイラストスタンプ広場`,
         item: `${SITE_URL}/stickers`,
       },
       { "@type": "ListItem", position: 3, name: sticker.title, item: pageUrl },

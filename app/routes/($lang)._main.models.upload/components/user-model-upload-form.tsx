@@ -63,6 +63,7 @@ import {
   readSafetensorsInfo,
 } from "~/lib/user-models/upload-engine"
 import { cn } from "~/lib/utils"
+import { toLocalizedErrorMessage } from "~/utils/localized-error-message"
 
 type Phase =
   | { type: "idle" }
@@ -125,7 +126,7 @@ function StepTitle(props: {
  * モデルのアップロード
  */
 export function UserModelUploadForm() {
-  const { t } = useLingui()
+  const { t, i18n } = useLingui()
   const authContext = useContext(AuthContext)
   const queryClient = useQueryClient()
   const mine = useMyUserModels()
@@ -172,7 +173,7 @@ export function UserModelUploadForm() {
     if (!selected || isBusy) return
     if (!selected.name.toLowerCase().endsWith(".safetensors")) {
       toast(
-        ".safetensors 形式のファイルを選択してください（.ckpt / .pt は安全のため使えません）",
+        t`.safetensors 形式のファイルを選択してください（.ckpt / .pt は安全のため使えません）`,
       )
       return
     }
@@ -187,7 +188,7 @@ export function UserModelUploadForm() {
     const info = await readSafetensorsInfo(selected)
     if (info === null) {
       toast(
-        "safetensors として読み込めませんでした。ファイルが壊れていないか確認してください",
+        t`safetensors として読み込めませんでした。ファイルが壊れていないか確認してください`,
       )
       setFile(null)
       return
@@ -195,7 +196,8 @@ export function UserModelUploadForm() {
 
     const nextKind = info.kind ?? kind
     if (info.kind && info.kind !== kind) {
-      toast(`ファイルの中身から「${kindLabel(info.kind)}」と判定しました`)
+      const detectedKind = kindLabel(info.kind)
+      toast(t`ファイルの中身から「${detectedKind}」と判定しました`)
     }
     setKind(nextKind)
     setFields((current) => ({
@@ -240,10 +242,11 @@ export function UserModelUploadForm() {
       if (controller.signal.aborted) return
       setHash({
         type: "error",
-        message:
-          error instanceof Error
-            ? error.message
-            : "ファイルを読み込めませんでした",
+        message: toLocalizedErrorMessage(
+          i18n,
+          error,
+          t`ファイルを読み込めませんでした`,
+        ),
       })
     }
   }
@@ -280,13 +283,15 @@ export function UserModelUploadForm() {
         setPhase({ type: "paused", progress: uploader.progress })
         return
       }
+      const fallbackMessage = t`送信に失敗しました`
+      const errorMessage = toLocalizedErrorMessage(i18n, error, fallbackMessage)
       setPhase({
         type: "paused",
         progress: uploader.progress,
         message:
           error instanceof Error
-            ? `${error.message}。「再開」で続きから送信できます`
-            : "送信に失敗しました",
+            ? t`${errorMessage}。「再開」で続きから送信できます`
+            : fallbackMessage,
       })
     }
   }
@@ -294,12 +299,12 @@ export function UserModelUploadForm() {
   const onSubmit = async () => {
     if (!file || hash.type !== "done") return
     if (fields.name.trim() === "") {
-      toast("名前を入力してください")
+      toast(t`名前を入力してください`)
       return
     }
     if (isTooLarge) return
     if (!isAuthorshipComplete(fields)) {
-      toast("作者を選んでください（他の人のモデルは元の URL と作者名も）")
+      toast(t`作者を選んでください（他の人のモデルは元の URL と作者名も）`)
       return
     }
     setLimitError(null)
@@ -379,15 +384,23 @@ export function UserModelUploadForm() {
     } catch (error) {
       setPhase({ type: "idle" })
       if (error instanceof UserModelsApiError && error.isLimitExceeded) {
-        setLimitError(error.message)
+        setLimitError(
+          toLocalizedErrorMessage(
+            i18n,
+            error,
+            t`今月登録できるモデルの容量の上限に達しています`,
+          ),
+        )
         mine.refetch()
         setIsLimitDialogOpen(true)
         return
       }
       toast(
-        error instanceof Error
-          ? error.message
-          : "アップロードを開始できませんでした",
+        toLocalizedErrorMessage(
+          i18n,
+          error,
+          t`アップロードを開始できませんでした`,
+        ),
       )
     }
   }
@@ -413,7 +426,7 @@ export function UserModelUploadForm() {
       writeResumeCache(session.sha256, null)
       try {
         await abortUserModelUpload(session.modelId)
-        toast("アップロードを中止しました")
+        toast(t`アップロードを中止しました`)
       } catch {
         // 破棄に失敗しても API 側の期限切れで消える
       }
@@ -442,8 +455,8 @@ export function UserModelUploadForm() {
           <p className="font-bold text-xl">{t`アップロードが完了しました`}</p>
           <p className="text-muted-foreground text-sm">
             {phase.deduplicated
-              ? "同じファイルがすでに保存されていたため、転送せずに登録しました。"
-              : "みんなのモデルに公開されました。生成画面からすぐに使えます。"}
+              ? t`同じファイルがすでに保存されていたため、転送せずに登録しました。`
+              : t`みんなのモデルに公開されました。生成画面からすぐに使えます。`}
           </p>
         </div>
         <div className="flex flex-wrap justify-center gap-2">
@@ -510,16 +523,28 @@ export function UserModelUploadForm() {
     !isLimitReached &&
     phase.type === "idle"
 
+  const kindName = kindLabel(kind)
+  const maxSize = formatBytes(maxBytes)
+  const subscriberMaxSize = formatBytes(
+    USER_MODEL_SUBSCRIBER_CHECKPOINT_MAX_BYTES,
+  )
+  const uploadSpeed = progress ? formatBytes(progress.bytesPerSecond) : ""
+  const remainingTime = progress
+    ? formatDuration(progress.etaSeconds ?? Number.NaN, i18n)
+    : ""
+  const completedParts = progress?.completedParts ?? 0
+  const totalParts = progress?.totalParts ?? 0
+
   const submitLabel = (() => {
     // 上限のときは押すとプランの案内が出るので、先にそれを伝える
-    if (isLimitReached) return "今月の上限です・プランを上げて続ける"
-    if (!file) return "ファイルを選択してください"
-    if (isTooLarge) return "ファイルが大きすぎます"
-    if (hash.type === "hashing") return `ファイルを確認中… ${hashPercent}%`
-    if (fields.name.trim() === "") return "名前を入力してください"
-    if (!isAuthorshipComplete(fields)) return "作者を入力してください"
-    if (isUploadingImage) return "画像をアップロード中…"
-    return "アップロードして公開"
+    if (isLimitReached) return t`今月の上限です・プランを上げて続ける`
+    if (!file) return t`ファイルを選択してください`
+    if (isTooLarge) return t`ファイルが大きすぎます`
+    if (hash.type === "hashing") return t`ファイルを確認中… ${hashPercent}%`
+    if (fields.name.trim() === "") return t`名前を入力してください`
+    if (!isAuthorshipComplete(fields)) return t`作者を入力してください`
+    if (isUploadingImage) return t`画像をアップロード中…`
+    return t`アップロードして公開`
   })()
 
   return (
@@ -546,7 +571,7 @@ export function UserModelUploadForm() {
               >
                 <span className="font-bold">{item.label}</span>
                 <span className="text-muted-foreground text-xs leading-relaxed">
-                  {item.description}
+                  {i18n._(item.description)}
                 </span>
               </button>
             ))}
@@ -605,11 +630,10 @@ export function UserModelUploadForm() {
                   {formatBytes(file.size)}
                   {isTooLarge && (
                     <span className="ml-2 text-destructive">
-                      {kindLabel(kind)} の上限 {formatBytes(maxBytes)}{" "}
-                      を超えています
                       {kind === "CHECKPOINT" &&
-                        maxBytes < USER_MODEL_SUBSCRIBER_CHECKPOINT_MAX_BYTES &&
-                        `（サブスクなら ${formatBytes(USER_MODEL_SUBSCRIBER_CHECKPOINT_MAX_BYTES)} まで）`}
+                      maxBytes < USER_MODEL_SUBSCRIBER_CHECKPOINT_MAX_BYTES
+                        ? t`${kindName} の上限 ${maxSize} を超えています（サブスクなら ${subscriberMaxSize} まで）`
+                        : t`${kindName} の上限 ${maxSize} を超えています`}
                     </span>
                   )}
                 </p>
@@ -726,12 +750,12 @@ export function UserModelUploadForm() {
               <div className="flex items-baseline justify-between">
                 <p className="font-semibold text-sm">
                   {phase.type === "completing"
-                    ? "仕上げ中…"
+                    ? t`仕上げ中…`
                     : phase.type === "paused"
-                      ? "一時停止中"
+                      ? t({ message: "一時停止中", context: "Paused" })
                       : progress === null
-                        ? "準備中…"
-                        : "アップロード中"}
+                        ? t`準備中…`
+                        : t`アップロード中`}
                 </p>
                 <p className="font-bold text-lg tabular-nums">
                   {phase.type === "completing" ? 100 : progressPercent}%
@@ -749,8 +773,8 @@ export function UserModelUploadForm() {
                   </span>
                   <span>
                     {phase.type === "uploading" && progress.bytesPerSecond > 0
-                      ? `${formatBytes(progress.bytesPerSecond)}/s ・ 残り ${formatDuration(progress.etaSeconds ?? Number.NaN)}`
-                      : `${progress.completedParts}/${progress.totalParts} パート`}
+                      ? t`${uploadSpeed}/s ・ 残り ${remainingTime}`
+                      : t`${completedParts}/${totalParts} パート`}
                   </span>
                 </div>
               )}

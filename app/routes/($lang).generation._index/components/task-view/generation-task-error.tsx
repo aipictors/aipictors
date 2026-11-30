@@ -16,7 +16,7 @@ export function GenerationTaskError() {
     <div className="flex flex-col gap-y-2 p-4">
       <FrownIcon className="size-6" />
       <span className="text-sm">
-        {"エラーが発生しました、画面を更新ください。"}
+        {t`エラーが発生しました、画面を更新ください。`}
       </span>
       <Button onClick={reloadPage} className="mt-4">
         {t`更新`}

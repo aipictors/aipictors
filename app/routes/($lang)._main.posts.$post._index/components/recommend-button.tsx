@@ -1,4 +1,5 @@
 import { useLingui } from "@lingui/react/macro"
+import { toLocalizedErrorMessage } from "~/utils/localized-error-message"
 import { useContext, useEffect, useState } from "react"
 import { AuthContext } from "~/contexts/auth-context"
 import { Button } from "~/components/ui/button"
@@ -14,7 +15,7 @@ type Props = {
 }
 
 export function RecommendButton(props: Props) {
-  const { t } = useLingui()
+  const { t, i18n } = useLingui()
 
   const authContext = useContext(AuthContext)
 
@@ -57,25 +58,25 @@ export function RecommendButton(props: Props) {
       setIsRecommended(false)
     } catch (error) {
       if (error instanceof Error) {
-        toast(error.message)
+        toast(toLocalizedErrorMessage(i18n, error, t`エラーが発生しました`))
       }
     }
   }
 
   const onCreateRecommend = async () => {
     if (authContext.isNotLoggedIn) {
-      toast("ログインしてください")
+      toast(t`ログインしてください`)
       return
     }
     if (!isSubscriptionUser) {
       toast(
-        "作品を推薦して、注目度をアップできます！Aipictors＋ユーザのみ対応しています",
+        t`作品を推薦して、注目度をアップできます！Aipictors＋ユーザのみ対応しています`,
       )
       return
     }
 
     if (isLitePlanUser && props.ownerUserId !== authContext.userId) {
-      toast("ライトプランユーザは自身の作品のみ推薦できます")
+      toast(t`ライトプランユーザは自身の作品のみ推薦できます`)
       return
     }
 
@@ -90,7 +91,7 @@ export function RecommendButton(props: Props) {
       setIsRecommended(true)
     } catch (error) {
       if (error instanceof Error) {
-        toast(error.message)
+        toast(toLocalizedErrorMessage(i18n, error, t`エラーが発生しました`))
       }
     }
   }

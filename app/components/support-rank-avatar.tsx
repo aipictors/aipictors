@@ -4,6 +4,7 @@
  * - 4位以降: グレー丸バッジ（白数字）をアバター左下に表示
  */
 
+import { useLingui } from "@lingui/react/macro"
 import firstFrameUrl from "~/assets/rank-frames/1st-frame.webp"
 import secondFrameUrl from "~/assets/rank-frames/2st-frame.webp"
 import thirdFrameUrl from "~/assets/rank-frames/3st-frame.webp"
@@ -51,6 +52,7 @@ export function SupportRankAvatar({
   name = "",
   size = "md",
 }: Props) {
+  const { t } = useLingui()
   const frameUrl =
     rank >= 1 && rank <= 3 ? RANK_FRAME_URLS[rank as 1 | 2 | 3] : null
   const px = SIZE_PX[size]
@@ -61,7 +63,10 @@ export function SupportRankAvatar({
       <div className={`${SIZE_CLASS[size]} relative shrink-0`}>
         <img
           src={toIconImageUrl(iconUrl)}
-          srcSet={toResizedImageSrcSet(iconUrl, { minWidth: px, maxWidth: 240 })}
+          srcSet={toResizedImageSrcSet(iconUrl, {
+            minWidth: px,
+            maxWidth: 240,
+          })}
           sizes={`${px}px`}
           alt={name || `rank-${rank}`}
           width={px}
@@ -74,7 +79,7 @@ export function SupportRankAvatar({
         {frameUrl && (
           <img
             src={frameUrl}
-            alt={`${rank}位フレーム`}
+            alt={t`${rank}位フレーム`}
             width={px}
             height={px}
             loading="lazy"

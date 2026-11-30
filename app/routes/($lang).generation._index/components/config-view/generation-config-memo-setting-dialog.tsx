@@ -44,7 +44,7 @@ export function GenerationConfigMemoSettingDialog(props: Props) {
               props.onClose()
             }}
           >
-            {"閉じる"}
+            {t`閉じる`}
           </Button>
           <GenerationConfigMemoOperationParts refetchMemos={props.refetch} />
         </DialogFooter>

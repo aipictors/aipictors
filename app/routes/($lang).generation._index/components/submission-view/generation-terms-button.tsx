@@ -40,13 +40,13 @@ export function GenerationTermsButton(props: Props) {
           props.triggerChildren
         ) : (
           <Button disabled={props.isLoading} className="w-full">
-            {props.isLoading ? "処理中.." : "生成"}
+            {props.isLoading ? t`処理中..` : t`生成`}
           </Button>
         )}
       </AlertDialogTrigger>
       <AlertDialogContent>
         <AlertDialogHeader>
-          <AlertDialogTitle>{"規約確認"}</AlertDialogTitle>
+          <AlertDialogTitle>{t`規約確認`}</AlertDialogTitle>
         </AlertDialogHeader>
         <AlertDialogDescription>
           <ScrollArea className="h-64 w-full">

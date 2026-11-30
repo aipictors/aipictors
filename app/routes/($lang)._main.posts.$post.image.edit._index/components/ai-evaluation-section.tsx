@@ -140,7 +140,7 @@ export function AiEvaluationSection(props: Props) {
   // AI評価リクエストの実行
   const handleRequest = async () => {
     if (!props.userToken || !props.smallThumbnailImageURL) {
-      toast.error("リクエストに必要な情報が不足しています")
+      toast.error(t`リクエストに必要な情報が不足しています`)
       return
     }
 
@@ -173,14 +173,14 @@ export function AiEvaluationSection(props: Props) {
       })
 
       if (result.data?.requestWorkBotGrading) {
-        toast.success("AI評価をリクエストしました。結果をお待ちください。")
+        toast.success(t`AI評価をリクエストしました。結果をお待ちください。`)
         setIsDialogOpen(false)
       } else {
         throw new Error("リクエストの処理に失敗しました")
       }
     } catch (error) {
       console.error("AI評価リクエストエラー:", error)
-      toast.error("AI評価のリクエストに失敗しました")
+      toast.error(t`AI評価のリクエストに失敗しました`)
     } finally {
       setIsRequesting(false)
     }
@@ -190,7 +190,7 @@ export function AiEvaluationSection(props: Props) {
   const getButtonConfig = () => {
     if (props.isAlreadyEvaluated) {
       return {
-        text: "AI評価完了",
+        text: t`AI評価完了`,
         disabled: true,
         variant: "secondary" as const,
         icon: CheckCircle,
@@ -198,7 +198,7 @@ export function AiEvaluationSection(props: Props) {
     }
     if (props.evaluationStatus === "REFUSED") {
       return {
-        text: "AI評価はありません",
+        text: t`AI評価はありません`,
         disabled: true,
         variant: "secondary" as const,
         icon: CircleSlash,
@@ -206,7 +206,7 @@ export function AiEvaluationSection(props: Props) {
     }
     if (props.evaluationStatus === "FAILED") {
       return {
-        text: "AI評価を作成できませんでした（作品ページでやり直せます）",
+        text: t`AI評価を作成できませんでした（作品ページでやり直せます）`,
         disabled: true,
         variant: "secondary" as const,
         icon: CircleSlash,
@@ -214,14 +214,14 @@ export function AiEvaluationSection(props: Props) {
     }
     if (props.isAlreadyRequested) {
       return {
-        text: "AI評価を作成中です",
+        text: t`AI評価を作成中です`,
         disabled: true,
         variant: "secondary" as const,
         icon: Loader2Icon,
       }
     }
     return {
-      text: "AI評価をリクエスト",
+      text: t`AI評価をリクエスト`,
       disabled: false,
       variant: "default" as const,
       icon: Sparkles,

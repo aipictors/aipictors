@@ -112,10 +112,10 @@ export function SortableAlbumsList(props: Props) {
           },
         },
       })
-      toast("シリーズの並び順を更新しました")
+      toast(t`シリーズの並び順を更新しました`)
       props.refetch()
     } catch {
-      toast("シリーズの並び順の更新に失敗しました")
+      toast(t`シリーズの並び順の更新に失敗しました`)
       setOrderedAlbums(props.albums)
     }
   }
@@ -146,7 +146,7 @@ export function SortableAlbumsList(props: Props) {
         },
       },
     })
-    toast("シリーズを削除しました")
+    toast(t`シリーズを削除しました`)
     props.refetch()
   }
 

@@ -1,4 +1,6 @@
+import { plural } from "@lingui/core/macro"
 import { useLingui } from "@lingui/react/macro"
+import { toLocalizedErrorMessage } from "~/utils/localized-error-message"
 import {
   ImageIcon,
   Loader2Icon,
@@ -166,7 +168,7 @@ export function PostImageFormUploader(props: Props) {
 
   const selectedImagesCountText = () => {
     const imageCount = props.state.items.filter((item) => item.content).length
-    return `${tl({ message: `イラスト`, context: "Images" })}${imageCount}${tl`枚`}`
+    return tl`${plural(imageCount, { other: `イラスト${imageCount}枚` })}`
   }
 
   const onInputPngInfo = () => {
@@ -363,7 +365,7 @@ export function PostImageFormUploader(props: Props) {
         await applyVideoFile(videoFiles[0])
       } catch (error) {
         if (error instanceof Error) {
-          toast(error.message)
+          toast(toLocalizedErrorMessage(i18n, error, tl`エラーが発生しました`))
         }
       }
       return
@@ -373,7 +375,7 @@ export function PostImageFormUploader(props: Props) {
       await applyImageFiles(imageFiles)
     } catch (error) {
       if (error instanceof Error) {
-        toast(error.message)
+        toast(toLocalizedErrorMessage(i18n, error, tl`エラーが発生しました`))
       }
     }
   }

@@ -1,3 +1,4 @@
+import { useLingui } from "@lingui/react/macro"
 import { useEffect, useRef, useState } from "react"
 import { toast } from "sonner"
 import {
@@ -15,6 +16,7 @@ import { fetchCoinSummaryShared } from "~/utils/fetch-coin-summary-shared"
  * コインの残高を読む（本日の付与があればトーストで伝える）
  */
 export function useGenerationCoinSummary(props: { isLoggedIn: boolean }) {
+  const { t } = useLingui()
   const [coinSummary, setCoinSummary] =
     useState<CoinSummaryResponse["data"]>(null)
 
@@ -40,8 +42,10 @@ export function useGenerationCoinSummary(props: { isLoggedIn: boolean }) {
 
     if (json.data.granted && !initialGrantToastShownRef.current) {
       initialGrantToastShownRef.current = true
+      const grantedCoins =
+        json.data.grantedFreeCoins + json.data.grantedPremiumCoins
       toast(
-        `本日の付与コインとして${json.data.grantedFreeCoins + json.data.grantedPremiumCoins}コインが付与されました。本日24:00まで有効です。`,
+        t`本日の付与コインとして${grantedCoins}コインが付与されました。本日24:00まで有効です。`,
         { position: "top-center" },
       )
     }

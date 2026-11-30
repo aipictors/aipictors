@@ -72,7 +72,7 @@ import {
   createInitialPostImageFormInputState,
   INITIAL_POST_IMAGE_FORM_MEDIA_STATE,
 } from "~/routes/($lang)._main.new.image/utils/post-image-draft"
-import { vPostImageForm } from "~/routes/($lang)._main.new.image/validations/post-image-form"
+import { createPostImageFormSchema } from "~/routes/($lang)._main.new.image/validations/post-image-form"
 import { preloadAutoMosaic } from "~/utils/auto-mosaic"
 import { createMeta } from "~/utils/create-meta"
 import type { PNGInfo } from "~/utils/get-extract-info-from-png"
@@ -264,13 +264,14 @@ export default function NewImage() {
    */
   const onContentGenerated = (data: PostFormGeneratedContent) => {
     applyGeneratedContentToPostForm({
+      i18n,
       data,
       tags: inputState.tags,
       dispatchInput,
     })
   }
 
-  const formResult = safeParse(vPostImageForm, {
+  const formResult = safeParse(createPostImageFormSchema(i18n), {
     title: inputState.title,
     caption: inputState.caption,
     enTitle: inputState.enTitle,

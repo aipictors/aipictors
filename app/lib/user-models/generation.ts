@@ -1,3 +1,5 @@
+import type { I18n } from "@lingui/core"
+import { msg } from "@lingui/core/macro"
 import type {
   UserModel,
   UserModelBaseModel,
@@ -92,16 +94,34 @@ export const formatBytes = (bytes: number): string => {
   return `${value >= 100 || index === 0 ? value.toFixed(0) : value.toFixed(1)} ${units[index]}`
 }
 
-export const formatDuration = (seconds: number): string => {
+/** 残り時間の表示（i18n を渡すと画面の言語で。渡さないと日本語） */
+export const formatDuration = (seconds: number, i18n?: I18n): string => {
   if (!Number.isFinite(seconds) || seconds < 0) return "--"
-  if (seconds < 60) return `${Math.max(1, Math.round(seconds))}秒`
+  if (seconds < 60) {
+    const secs = Math.max(1, Math.round(seconds))
+    return i18n ? i18n._(msg`${secs}秒`) : `${secs}秒`
+  }
   const minutes = Math.floor(seconds / 60)
-  if (minutes < 60) return `${minutes}分${Math.round(seconds % 60)}秒`
-  return `${Math.floor(minutes / 60)}時間${minutes % 60}分`
+  if (minutes < 60) {
+    const secs = Math.round(seconds % 60)
+    return i18n ? i18n._(msg`${minutes}分${secs}秒`) : `${minutes}分${secs}秒`
+  }
+  const hours = Math.floor(minutes / 60)
+  const restMinutes = minutes % 60
+  return i18n
+    ? i18n._(msg`${hours}時間${restMinutes}分`)
+    : `${hours}時間${restMinutes}分`
 }
 
-export const formatCount = (count: number): string => {
+/** 回数の短い表示（日本語は「1.2万」。locale を渡すとその言語の短い書き方） */
+export const formatCount = (count: number, locale?: string): string => {
   if (!Number.isFinite(count)) return "0"
+  if (locale && locale !== "ja" && count >= 10000) {
+    return new Intl.NumberFormat(locale, {
+      notation: "compact",
+      maximumFractionDigits: 1,
+    }).format(count)
+  }
   if (count >= 10000)
     return `${(count / 10000).toFixed(count >= 100000 ? 0 : 1)}万`
   if (count >= 1000) return `${(count / 1000).toFixed(1)}k`

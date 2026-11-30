@@ -142,7 +142,7 @@ export function GenerationTaskList(props: Props) {
       null,
     )
     setScheduler(task.scheduler ?? null)
-    toast("設定を復元しました")
+    toast(tl`設定を復元しました`)
   }
 
   // 保存期間を過ぎて画像だけ消えた履歴は、生成情報のカードとして出す
@@ -176,12 +176,12 @@ export function GenerationTaskList(props: Props) {
 
   const onSelectTask = (taskId: string | null, status?: string) => {
     if (status !== "DONE") {
-      toast("選択できない履歴です")
+      toast(tl`選択できない履歴です`)
       return
     }
 
     if (!taskId) {
-      toast("存在しない履歴です")
+      toast(tl`存在しない履歴です`)
       return
     }
 

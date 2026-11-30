@@ -1,3 +1,4 @@
+import { useLingui } from "@lingui/react/macro"
 import { useQuery } from "@apollo/client/index"
 import { graphql } from "gql.tada"
 import { toast } from "sonner"
@@ -13,6 +14,7 @@ type Props = {
  * LINEログインボタン
  */
 export function LineLoggedInWithUrlButton(props: Props): React.ReactNode {
+  const { t } = useLingui()
   const { data } = useQuery(authenticationLineAccountUrlQuery, {})
 
   const url = data?.authenticationLineAccountUrl
@@ -31,7 +33,7 @@ export function LineLoggedInWithUrlButton(props: Props): React.ReactNode {
         text={props.text}
         badge={props.badge}
         onClick={() => {
-          toast("LINEログインのURLが取得できませんでした。")
+          toast(t`LINEログインのURLが取得できませんでした。`)
         }}
         disabled={true}
       />

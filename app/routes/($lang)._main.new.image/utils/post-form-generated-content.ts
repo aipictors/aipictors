@@ -1,3 +1,5 @@
+import type { I18n } from "@lingui/core"
+import { msg } from "@lingui/core/macro"
 import type { Dispatch } from "react"
 import { toast } from "sonner"
 import type { PostImageFormInputAction } from "~/routes/($lang)._main.new.image/reducers/actions/post-image-form-input-action"
@@ -56,6 +58,7 @@ export const pickGeneratedTagsToAdd = (props: {
 }
 
 const addGeneratedTags = (props: {
+  i18n: I18n
   tags: string[]
   currentTags: { text: string }[]
   dispatchInput: Dispatch<PostImageFormInputAction>
@@ -74,8 +77,11 @@ const addGeneratedTags = (props: {
 
   // 上限に達した場合はユーザーに通知
   if (picked.isLimitReached) {
+    const maxTags = MAX_POST_TAGS
     toast.warning(
-      `タグの上限は${MAX_POST_TAGS}個までです。一部のタグが追加されませんでした。`,
+      props.i18n._(
+        msg`タグの上限は${maxTags}個までです。一部のタグが追加されませんでした。`,
+      ),
     )
   }
 }
@@ -84,6 +90,7 @@ const addGeneratedTags = (props: {
  * AI生成されたコンテンツをフォームに反映する
  */
 export const applyGeneratedContentToPostForm = (props: {
+  i18n: I18n
   data: PostFormGeneratedContent
   tags: PostImageFormInputState["tags"]
   dispatchInput: Dispatch<PostImageFormInputAction>
@@ -125,6 +132,7 @@ export const applyGeneratedContentToPostForm = (props: {
   // タグが設定されている場合はタグを追加（上限まで）
   if (data.tags && data.tags.length > 0) {
     addGeneratedTags({
+      i18n: props.i18n,
       tags: data.tags,
       currentTags: props.tags,
       dispatchInput,
@@ -134,6 +142,7 @@ export const applyGeneratedContentToPostForm = (props: {
   // 英語タグが設定されている場合は英語タグを追加（上限まで）
   if (data.tagsEn && data.tagsEn.length > 0) {
     addGeneratedTags({
+      i18n: props.i18n,
       tags: data.tagsEn,
       currentTags: props.tags,
       dispatchInput,

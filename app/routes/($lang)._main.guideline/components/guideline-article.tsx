@@ -1,4 +1,4 @@
-import { useLingui } from "@lingui/react/macro"
+import { Trans, useLingui } from "@lingui/react/macro"
 import { AlertTriangle, CheckCircle, Info, XCircle } from "lucide-react"
 import { LegalPageNav, LegalPageSummary } from "~/components/legal-page-nav"
 import { Alert, AlertDescription } from "~/components/ui/alert"
@@ -6,10 +6,9 @@ import { Card, CardContent, CardHeader, CardTitle } from "~/components/ui/card"
 import { Separator } from "~/components/ui/separator"
 import { Tabs, TabsContent, TabsList, TabsTrigger } from "~/components/ui/tabs"
 import { Link } from "~/lib/app/locale-router"
-import { DEFAULT_LOCALE } from "~/lib/i18n/locales"
 
 export function GuidelineArticle() {
-  const { t: tl, i18n } = useLingui()
+  const { t: tl } = useLingui()
 
   return (
     <div className="container mx-auto max-w-4xl space-y-8 py-8">
@@ -334,14 +333,16 @@ export function GuidelineArticle() {
                   </li>
                   <li>{tl`違反理由を選択し、詳細を記入`}</li>
                   <li>
-                    {tl`緊急の場合は`}
-                    <Link
-                      to="/contact"
-                      className="mx-1 text-blue-600 hover:underline"
-                    >
-                      {tl`お問い合わせフォーム`}
-                    </Link>
-                    {i18n.locale === DEFAULT_LOCALE ? "からご連絡" : ""}
+                    <Trans>
+                      緊急の場合は
+                      <Link
+                        to="/contact"
+                        className="mx-1 text-blue-600 hover:underline"
+                      >
+                        お問い合わせフォーム
+                      </Link>
+                      からご連絡
+                    </Trans>
                   </li>
                 </ol>
               </div>

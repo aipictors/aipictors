@@ -1,3 +1,5 @@
+import { toLocalizedErrorMessage } from "~/utils/localized-error-message"
+import { useLingui } from "@lingui/react/macro"
 import { ArrowDownToLine, Loader2 } from "lucide-react"
 import { useState } from "react"
 import { toast } from "sonner"
@@ -16,6 +18,7 @@ type Props = {
  * 生成画像のZip形式のダウンロードボタン
  */
 export function GenerationImageDownloadButton(props: Props) {
+  const { t, i18n } = useLingui()
   const _context = useGenerationContext()
 
   const [isLoading, setIsLoading] = useState(false)
@@ -25,14 +28,16 @@ export function GenerationImageDownloadButton(props: Props) {
     setIsLoading(true)
     downloadGeneratedImageFiles(props.selectedTaskIds)
       .then(() => {
-        toast.success("ダウンロードを開始しました")
+        toast.success(t`ダウンロードを開始しました`)
       })
       .catch((error: unknown) => {
         if (error instanceof Error) {
-          toast.error(error.message)
+          toast.error(
+            toLocalizedErrorMessage(i18n, error, t`エラーが発生しました`),
+          )
           return
         }
-        toast.error("ダウンロードに失敗しました")
+        toast.error(t`ダウンロードに失敗しました`)
       })
       .finally(() => {
         setIsLoading(false)
@@ -42,7 +47,7 @@ export function GenerationImageDownloadButton(props: Props) {
   return props.isEnable ? (
     <Button
       onClick={() => {
-        toast("ダウンロード対象の履歴を選択してください。")
+        toast(t`ダウンロード対象の履歴を選択してください。`)
       }}
       title={props.title}
       disabled={props.disabled}

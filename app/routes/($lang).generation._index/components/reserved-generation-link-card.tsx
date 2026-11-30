@@ -1,3 +1,5 @@
+import { toLocalizedErrorMessage } from "~/utils/localized-error-message"
+import { useLingui } from "@lingui/react/macro"
 import { useMutation } from "@apollo/client/index"
 import { graphql } from "gql.tada"
 import { Loader2Icon } from "lucide-react"
@@ -14,6 +16,7 @@ type Props = {
  * 生成予約の履歴
  */
 export function ReservedGenerationLinkCard(props: Props) {
+  const { t, i18n } = useLingui()
   const [cancelReservedTask, { loading: isCancelingReservedTask }] =
     useMutation(cancelImageGenerationReservedTaskMutation)
 
@@ -29,10 +32,10 @@ export function ReservedGenerationLinkCard(props: Props) {
       if (typeof window !== "undefined") {
         window.dispatchEvent(new CustomEvent("generation:task-requested"))
       }
-      toast("予約タスクをキャンセルしました")
+      toast(t`予約タスクをキャンセルしました`)
     } catch (error) {
       if (error instanceof Error) {
-        toast(error.message)
+        toast(toLocalizedErrorMessage(i18n, error, t`エラーが発生しました`))
       }
     }
   }

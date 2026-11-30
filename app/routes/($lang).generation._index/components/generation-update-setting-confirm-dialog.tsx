@@ -26,7 +26,7 @@ export function GenerationUpdateSettingConfirmDialog(props: Props) {
 
   const handleNext = () => {
     props.onRestore()
-    toast("設定を復元しました")
+    toast(t`設定を復元しました`)
     setIsOpen(false)
   }
 

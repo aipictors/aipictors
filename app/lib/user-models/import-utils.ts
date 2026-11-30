@@ -1,3 +1,5 @@
+import type { I18n } from "@lingui/core"
+import { msg } from "@lingui/core/macro"
 import type {
   UserModelBaseModel,
   UserModelImportState,
@@ -56,11 +58,14 @@ export const extractDroppedUrl = (data: {
  * 今の生成サーバーで使えない可能性がある系統の注意書き
  */
 export const unsupportedBaseNoteText = (
+  i18n: I18n,
   baseModel: UserModelBaseModel,
   sourceBaseModel: string | null | undefined,
 ): string | null => {
   if (baseModel !== "OTHER" || !sourceBaseModel) return null
-  return `この系統（${sourceBaseModel}）は今の生成サーバーでは生成できない場合があります`
+  return i18n._(
+    msg`この系統（${sourceBaseModel}）は今の生成サーバーでは生成できない場合があります`,
+  )
 }
 
 /**

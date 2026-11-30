@@ -1,3 +1,5 @@
+import { useLingui } from "@lingui/react/macro"
+import { toLocalizedErrorMessage } from "~/utils/localized-error-message"
 import { Button } from "~/components/ui/button"
 import { AuthContext } from "~/contexts/auth-context"
 import { deleteUploadedImage } from "~/utils/delete-uploaded-image"
@@ -7,7 +9,7 @@ import { sha256 } from "~/utils/sha256"
 import { uploadPublicImage } from "~/utils/upload-public-image"
 import { CreatingWorkDialog } from "~/routes/($lang)._main.new.image/components/creating-work-dialog"
 import { SuccessCreatedWorkDialog } from "~/routes/($lang)._main.new.image/components/success-created-work-dialog"
-import { vPostImageForm } from "~/routes/($lang)._main.new.image/validations/post-image-form"
+import { createPostImageFormSchema } from "~/routes/($lang)._main.new.image/validations/post-image-form"
 import { useQuery, useMutation } from "@apollo/client/index"
 import { graphql } from "gql.tada"
 import { useContext, useEffect, useReducer } from "react"
@@ -42,6 +44,8 @@ export async function loader(props: LoaderFunctionArgs) {
 }
 
 export default function EditImage() {
+  const { t, i18n } = useLingui()
+
   const authContext = useContext(AuthContext)
 
   const data = useLoaderData<typeof loader>()
@@ -205,7 +209,7 @@ export default function EditImage() {
 
   const [updateWork] = useMutation(updateWorkMutation)
 
-  const formResult = safeParse(vPostImageForm, {
+  const formResult = safeParse(createPostImageFormSchema(i18n), {
     title: inputState.title,
     caption: inputState.caption,
     enTitle: inputState.enTitle,
@@ -230,7 +234,7 @@ export default function EditImage() {
       !inputState.correctionMessage &&
       work?.moderatorReport?.status === "UNHANDLED"
     ) {
-      toast("修正メッセージを入力してください")
+      toast(t`修正メッセージを入力してください`)
       return
     }
 
@@ -238,7 +242,7 @@ export default function EditImage() {
       inputState.reservationDate !== null &&
       inputState.reservationTime === null
     ) {
-      toast("予約投稿の時間を入力してください")
+      toast(t`予約投稿の時間を入力してください`)
       return
     }
 
@@ -246,7 +250,7 @@ export default function EditImage() {
       inputState.reservationDate === null &&
       inputState.reservationTime !== null
     ) {
-      toast("予約投稿の時間を入力してください")
+      toast(t`予約投稿の時間を入力してください`)
       return
     }
 
@@ -406,7 +410,7 @@ export default function EditImage() {
       })
 
       if (updatedWork?.data?.updateWork === undefined) {
-        toast("作品の更新に失敗しました")
+        toast(t`作品の更新に失敗しました`)
         return
       }
 
@@ -418,10 +422,10 @@ export default function EditImage() {
         },
       })
 
-      toast("作品を投稿しました")
+      toast(t`作品を投稿しました`)
     } catch (error) {
       if (error instanceof Error) {
-        toast(error.message)
+        toast(toLocalizedErrorMessage(i18n, error, t`エラーが発生しました`))
       }
       const promises = uploadedImageUrls.map((url) => {
         return deleteUploadedImage(url)
@@ -441,13 +445,12 @@ export default function EditImage() {
     React.useCallback(
       (event) => {
         if (state) {
-          const confirmationMessage =
-            "ページ遷移すると変更が消えますが問題無いですか？"
+          const confirmationMessage = t`ページ遷移すると変更が消えますが問題無いですか？`
           event.returnValue = confirmationMessage
           return confirmationMessage
         }
       },
-      [state],
+      [state, t],
     ),
   )
 
@@ -492,7 +495,7 @@ export default function EditImage() {
           type="submit"
           onClick={onPost}
         >
-          {"更新"}
+          {t({ message: "更新", context: "Update" })}
         </Button>
       </div>
       <SuccessCreatedWorkDialog
@@ -509,7 +512,7 @@ export default function EditImage() {
       <CreatingWorkDialog
         progress={state.progress}
         isOpen={state.progress !== 0 && state.progress !== 100}
-        text={"更新中"}
+        text={t`更新中`}
       />
     </div>
   ) : (

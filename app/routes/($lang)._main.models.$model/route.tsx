@@ -1,3 +1,5 @@
+import { msg } from "@lingui/core/macro"
+import { getLinguiI18nForLang } from "~/lib/i18n/lingui"
 import { useLingui } from "@lingui/react/macro"
 import {
   AI_MODEL_WORKS_PER_PAGE,
@@ -122,7 +124,13 @@ export const headers: HeadersFunction = () => ({
 
 export const meta: MetaFunction<typeof loader> = (props) => {
   if (!props.data) {
-    return [{ title: "モデル作品一覧" }]
+    return [
+      {
+        title: getLinguiI18nForLang(props.params.lang)._(
+          msg({ message: "モデル作品一覧", context: "meta" }),
+        ),
+      },
+    ]
   }
 
   if (props.data.data === null) {
@@ -131,7 +139,13 @@ export const meta: MetaFunction<typeof loader> = (props) => {
           { generation: props.data.generation, detail: props.data.detail },
           props.params.lang,
         )
-      : [{ title: "モデル作品一覧" }]
+      : [
+          {
+            title: getLinguiI18nForLang(props.params.lang)._(
+              msg({ message: "モデル作品一覧", context: "meta" }),
+            ),
+          },
+        ]
   }
 
   const model = readFragment(ModelItemFragment, props.data.data)

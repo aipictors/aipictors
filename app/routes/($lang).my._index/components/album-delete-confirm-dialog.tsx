@@ -19,6 +19,7 @@ type Props = {
 
 export function AlbumDeleteConfirmDialog(props: Props) {
   const { t } = useLingui()
+  const seriesTitle = props.seriesTitle
   const [isOpen, setIsOpen] = useState(false)
 
   const handleNext = async () => {
@@ -42,7 +43,7 @@ export function AlbumDeleteConfirmDialog(props: Props) {
         <AlertDialogHeader>
           <AlertDialogTitle>{t`確認`}</AlertDialogTitle>
           <AlertDialogDescription>
-            {`シリーズ「${props.seriesTitle}」を削除しますか？`}
+            {t`シリーズ「${seriesTitle}」を削除しますか？`}
           </AlertDialogDescription>
         </AlertDialogHeader>
         <AlertDialogFooter>

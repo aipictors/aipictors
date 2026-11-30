@@ -23,8 +23,8 @@ export function InPaintingSetting(props: Props) {
     <div className="flex">
       <div className="space-y-4">
         <div className="flex">
-          <p>{"ノイズ除去強度："}</p>
-          <p>{"弱"}</p>
+          <p>{t`ノイズ除去強度：`}</p>
+          <p>{t`弱`}</p>
           <Slider
             onChange={handleStrengthSizeChange}
             className="color-pink w-32"
@@ -34,22 +34,22 @@ export function InPaintingSetting(props: Props) {
             step={0.1}
             defaultValue={[0.5]}
           />
-          <p>{"強"}</p>
+          <p>{t`強`}</p>
         </div>
         <div>
-          <p>{"マスク方式："}</p>
+          <p>{t`マスク方式：`}</p>
           <RadioGroup defaultValue="0" onValueChange={handleRadioChange}>
             <div className="flex">
               <div className="w-48 flex-col space-x-5">
                 <RadioGroupItem value="0" id="r1" />
                 <Label className="color-blue" htmlFor="r1">
-                  {"塗りつぶし"}
+                  {t`塗りつぶし`}
                 </Label>
               </div>
               <div className="w-48 flex-col space-x-5">
                 <RadioGroupItem value="1" id="r2" />
                 <Label className="color-blue" htmlFor="r2">
-                  {"もとに近い"}
+                  {t`もとに近い`}
                 </Label>
               </div>
             </div>
@@ -57,13 +57,13 @@ export function InPaintingSetting(props: Props) {
               <div className="w-48 flex-col space-x-5">
                 <RadioGroupItem value="2" id="r3" />
                 <Label className="color-blue" htmlFor="r3">
-                  {"もとから大きく変更"}
+                  {t`もとから大きく変更`}
                 </Label>
               </div>
               <div className="w-48 flex-col space-x-5">
                 <RadioGroupItem value="3" id="r4" />
                 <Label className="color-blue" htmlFor="r4">
-                  {"ほぼ変えない"}
+                  {t`ほぼ変えない`}
                 </Label>
               </div>
             </div>

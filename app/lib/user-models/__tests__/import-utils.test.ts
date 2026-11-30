@@ -1,4 +1,5 @@
 import { describe, expect, test } from "bun:test"
+import { getLinguiI18n } from "~/lib/i18n/lingui"
 import {
   extractDroppedUrl,
   importPercent,
@@ -7,6 +8,8 @@ import {
   parseStoredImportJobs,
   unsupportedBaseNoteText,
 } from "~/lib/user-models/import-utils"
+
+const i18n = getLinguiI18n("ja")
 
 describe("isImportableModelUrl", () => {
   test("Civitai のモデルページ・ダウンロード URL は取り込める", () => {
@@ -62,11 +65,13 @@ describe("extractDroppedUrl", () => {
 
 describe("注意書き", () => {
   test("OTHER の系統は元の系統名を入れて注意を出す", () => {
-    expect(unsupportedBaseNoteText("OTHER", "Anima")).toBe(
+    expect(unsupportedBaseNoteText(i18n, "OTHER", "Anima")).toBe(
       "この系統（Anima）は今の生成サーバーでは生成できない場合があります",
     )
-    expect(unsupportedBaseNoteText("OTHER", null)).toBeNull()
-    expect(unsupportedBaseNoteText("ILLUSTRIOUS", "Illustrious")).toBeNull()
+    expect(unsupportedBaseNoteText(i18n, "OTHER", null)).toBeNull()
+    expect(
+      unsupportedBaseNoteText(i18n, "ILLUSTRIOUS", "Illustrious"),
+    ).toBeNull()
   })
 })
 

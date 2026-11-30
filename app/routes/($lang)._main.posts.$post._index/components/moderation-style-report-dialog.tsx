@@ -1,4 +1,5 @@
 import { useLingui } from "@lingui/react/macro"
+import { toLocalizedErrorMessage } from "~/utils/localized-error-message"
 import { Button } from "~/components/ui/button"
 import {
   Dialog,
@@ -35,7 +36,7 @@ type Props = {
  * モデレーター向け作品のテイスト変更ダイアログ
  */
 export function ModerationStyleReportDialog(props: Props) {
-  const { t } = useLingui()
+  const { t, i18n } = useLingui()
   const [rating, setRating] = useState("")
 
   const [mutation, { loading: isLoading }] = useMutation(
@@ -47,12 +48,12 @@ export function ModerationStyleReportDialog(props: Props) {
   const onReport = async () => {
     try {
       if (authContext.isNotLoggedIn) {
-        toast("ログインしてください")
+        toast(t`ログインしてください`)
         return
       }
 
       if (rating === "") {
-        toast("報告内容を選択してください")
+        toast(t`報告内容を選択してください`)
         return
       }
 
@@ -64,11 +65,11 @@ export function ModerationStyleReportDialog(props: Props) {
           },
         },
       }).then(async (_result) => {
-        toast("報告いたしました、ご協力ありがとうございます。")
+        toast(t`報告いたしました、ご協力ありがとうございます。`)
       })
     } catch (error) {
       if (error instanceof Error) {
-        toast(error.message)
+        toast(toLocalizedErrorMessage(i18n, error, t`エラーが発生しました`))
       }
     }
   }
@@ -78,31 +79,31 @@ export function ModerationStyleReportDialog(props: Props) {
       <DialogTrigger asChild>
         <Button className="flex items-center gap-2" variant="outline">
           <FlagIcon />
-          {"テイストを変更して通知する"}
+          {t`テイストを変更して通知する`}
         </Button>
       </DialogTrigger>
       <DialogContent>
         <DialogHeader>
-          <DialogTitle>{"テイストを変更して通知する"}</DialogTitle>
+          <DialogTitle>{t`テイストを変更して通知する`}</DialogTitle>
         </DialogHeader>
-        <h4 className="text-md">{"報告内容"}</h4>
+        <h4 className="text-md">{t`報告内容`}</h4>
         <Select onValueChange={(value) => setRating(value)}>
           <SelectTrigger>
             <SelectValue placeholder={t`選択してください`} />
           </SelectTrigger>
           <SelectContent>
             <SelectGroup>
-              <SelectLabel>{"選択してください"}</SelectLabel>
-              <SelectItem value="ILLUSTRATION">{"イラスト"}</SelectItem>
-              <SelectItem value="SEMI_REAL">{"セミリアル"}</SelectItem>
-              <SelectItem value="REAL">{"リアル"}</SelectItem>
+              <SelectLabel>{t`選択してください`}</SelectLabel>
+              <SelectItem value="ILLUSTRATION">{t`イラスト`}</SelectItem>
+              <SelectItem value="SEMI_REAL">{t`セミリアル`}</SelectItem>
+              <SelectItem value="REAL">{t`リアル`}</SelectItem>
             </SelectGroup>
           </SelectContent>
         </Select>
         <DialogFooter>
           <DialogClose asChild>
             <Button onClick={onReport} disabled={isLoading}>
-              {"送信"}
+              {t({ message: "送信", context: "Submit" })}
             </Button>
           </DialogClose>
         </DialogFooter>

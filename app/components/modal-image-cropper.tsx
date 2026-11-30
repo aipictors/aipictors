@@ -1,3 +1,4 @@
+import { useLingui } from "@lingui/react/macro"
 import { ZoomInIcon, ZoomOutIcon } from "lucide-react"
 import { lazy, Suspense, useState } from "react"
 import type { Area } from "react-easy-crop"
@@ -35,6 +36,7 @@ type Props = {
  * モーダル画像クロップ
  */
 export function ImageCropperModal(props: Props): React.ReactNode {
+  const { t } = useLingui()
   const [crop, setCrop] = useState({ x: 0, y: 0 })
 
   const [zoom, setZoom] = useState(1)
@@ -105,7 +107,7 @@ export function ImageCropperModal(props: Props): React.ReactNode {
     >
       <DialogContent className="flex w-[calc(100%-1.5rem)] max-w-3xl flex-col gap-3 p-4 sm:p-5">
         <DialogTitle className="pr-10 text-base">
-          {props.title ?? "画像を切り抜く"}
+          {props.title ?? t`画像を切り抜く`}
         </DialogTitle>
         <div className="relative h-[min(60dvh,560px)] w-full overflow-hidden rounded-lg bg-muted">
           <Suspense fallback={null}>
@@ -165,13 +167,13 @@ export function ImageCropperModal(props: Props): React.ReactNode {
               className="flex-1 sm:flex-none"
               onClick={props.onClose}
             >
-              {"キャンセル"}
+              {t`キャンセル`}
             </Button>
             <Button
               className="flex-[2] sm:min-w-32 sm:flex-none"
               onClick={onSubmit}
             >
-              {"切り抜く"}
+              {t`切り抜く`}
             </Button>
           </div>
         </div>

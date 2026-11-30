@@ -1,3 +1,5 @@
+import type { I18n } from "@lingui/core"
+import { msg, plural } from "@lingui/core/macro"
 import { useLingui } from "@lingui/react/macro"
 import { useQueryClient } from "@tanstack/react-query"
 import {
@@ -24,48 +26,66 @@ import {
   pauseUserModelUpload,
   resumeUserModelUpload,
   type UploadJob,
+  type UploadJobMessage,
   uploadJobPercent,
   useUserModelUploads,
 } from "~/lib/user-models/upload-queue"
 import { cn } from "~/lib/utils"
+import { toLocalizedErrorMessage } from "~/utils/localized-error-message"
 
-const statusText = (job: UploadJob): string => {
+const jobMessageText = (i18n: I18n, message: UploadJobMessage) =>
+  toLocalizedErrorMessage(i18n, message.detail, i18n._(message.fallback))
+
+const statusText = (job: UploadJob, i18n: I18n): string => {
   switch (job.status) {
-    case "hashing":
-      return `ファイルを確認中 ${Math.floor(uploadJobPercent(job))}%`
+    case "hashing": {
+      const percent = Math.floor(uploadJobPercent(job))
+      return i18n._(msg`ファイルを確認中 ${percent}%`)
+    }
     case "starting":
-      return job.source === "url" ? "Civitai を確認中…" : "準備中…"
+      return job.source === "url"
+        ? i18n._(msg`Civitai を確認中…`)
+        : i18n._(msg`準備中…`)
     case "uploading": {
       const progress = job.progress
-      if (!progress) return "送信中…"
-      const eta =
-        progress.etaSeconds !== null
-          ? `・残り ${formatDuration(progress.etaSeconds)}`
-          : ""
-      return `${formatBytes(progress.uploadedBytes)} / ${formatBytes(progress.totalBytes)}${eta}`
+      if (!progress) return i18n._(msg`送信中…`)
+      const uploadedSize = formatBytes(progress.uploadedBytes)
+      const totalSize = formatBytes(progress.totalBytes)
+      if (progress.etaSeconds === null) return `${uploadedSize} / ${totalSize}`
+      const remainingTime = formatDuration(progress.etaSeconds, i18n)
+      return i18n._(msg`${uploadedSize} / ${totalSize}・残り ${remainingTime}`)
     }
-    case "paused":
-      return job.message ?? "一時停止中"
+    case "paused": {
+      if (!job.message)
+        return i18n._(msg({ message: "一時停止中", context: "Paused" }))
+      const reason = jobMessageText(i18n, job.message)
+      return i18n._(msg`${reason}。再開すると続きから送れます`)
+    }
     case "completing":
-      return "仕上げ中…"
+      return i18n._(msg`仕上げ中…`)
     case "importing": {
       const progress = job.importProgress
       if (!progress || progress.state === "QUEUED") {
-        return "取り込みの準備中…（ページを閉じても続きます）"
+        return i18n._(msg`取り込みの準備中…（ページを閉じても続きます）`)
       }
-      return `取り込み中 ${Math.floor(uploadJobPercent(job))}%（ページを閉じても続きます）`
+      const percent = Math.floor(uploadJobPercent(job))
+      return i18n._(msg`取り込み中 ${percent}%（ページを閉じても続きます）`)
     }
     case "done":
       if (job.source === "url") {
         return job.deduplicated
-          ? "保存済みのファイルだったので、すぐ使えます"
-          : "取り込みが完了しました"
+          ? i18n._(msg`保存済みのファイルだったので、すぐ使えます`)
+          : i18n._(msg`取り込みが完了しました`)
       }
-      return job.deduplicated ? "登録済みのファイルでした" : "完了"
+      return job.deduplicated
+        ? i18n._(msg`登録済みのファイルでした`)
+        : i18n._(msg`完了`)
     case "error":
-      return job.message ?? "アップロードできませんでした"
+      return job.message
+        ? jobMessageText(i18n, job.message)
+        : i18n._(msg`アップロードできませんでした`)
     case "canceled":
-      return "中止しました"
+      return i18n._(msg`中止しました`)
   }
 }
 
@@ -74,7 +94,7 @@ function JobRow(props: {
   modelHrefTarget?: string
   onShowPlans?(): void
 }) {
-  const { t } = useLingui()
+  const { t, i18n } = useLingui()
   const { job } = props
   const percent = uploadJobPercent(job)
   const isActive = isActiveUploadStatus(job.status)
@@ -108,7 +128,7 @@ function JobRow(props: {
               : "text-muted-foreground",
           )}
         >
-          {statusText(job)}
+          {statusText(job, i18n)}
         </p>
         {job.isLimitExceeded && props.onShowPlans && (
           <button
@@ -203,7 +223,7 @@ function JobRow(props: {
                 : dismissUserModelUpload(job.id)
             }
             aria-label={t`中止`}
-            title={isActive || job.status === "paused" ? "中止" : "閉じる"}
+            title={isActive || job.status === "paused" ? t`中止` : t`閉じる`}
           >
             <XIcon className="size-3.5" />
           </Button>
@@ -262,13 +282,13 @@ export function ModelLibraryUploadPanel(props: Props) {
   const title =
     activeCount > 0
       ? importingCount === activeCount
-        ? `${activeCount} 件を取り込み中`
-        : `${activeCount} 件をアップロード中`
+        ? t`${plural(activeCount, { other: `${activeCount} 件を取り込み中` })}`
+        : t`${plural(activeCount, { other: `${activeCount} 件をアップロード中` })}`
       : jobs.some((job) => job.status === "paused")
-        ? "一時停止中のアップロードがあります"
+        ? t`一時停止中のアップロードがあります`
         : jobs.some((job) => job.status === "error")
-          ? "アップロードできなかったファイルがあります"
-          : `${doneCount} 件のアップロードが完了`
+          ? t`アップロードできなかったファイルがあります`
+          : t`${plural(doneCount, { other: `${doneCount} 件のアップロードが完了` })}`
   const canClose =
     activeCount === 0 && !jobs.some((job) => job.status === "paused")
 
@@ -287,7 +307,7 @@ export function ModelLibraryUploadPanel(props: Props) {
           variant="ghost"
           className="size-8 rounded-full"
           onClick={() => setIsCollapsed((value) => !value)}
-          aria-label={isCollapsed ? "開く" : "折りたたむ"}
+          aria-label={isCollapsed ? t`開く` : t`折りたたむ`}
           aria-expanded={!isCollapsed}
         >
           <ChevronDownIcon

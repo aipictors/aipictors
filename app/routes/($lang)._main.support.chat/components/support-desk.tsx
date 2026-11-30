@@ -1,3 +1,5 @@
+import type { MessageDescriptor } from "@lingui/core"
+import { msg } from "@lingui/core/macro"
 import { Trans, useLingui } from "@lingui/react/macro"
 import { useQuery } from "@apollo/client/index"
 import { useSearchParams } from "@remix-run/react"
@@ -22,6 +24,7 @@ import { Button } from "~/components/ui/button"
 import { AuthContext } from "~/contexts/auth-context"
 import { cn } from "~/lib/utils"
 import { getViewerRequestHeaders } from "~/lib/viewer-request-headers"
+import { toLocalizedErrorMessage } from "~/utils/localized-error-message"
 
 type SupportMessage = {
   id: string
@@ -48,23 +51,23 @@ type ThreadData = {
 
 /** よくある相談（押すとそのまま送る） */
 const QUICK_TOPICS = [
-  "感謝コインや継続ボーナスが届いていません",
-  "クレジットカードを変更したい",
-  "画像の生成が失敗する・終わらない",
-  "作品を投稿できません",
-  "ログインできない・アカウントが別になった",
-  "退会（アカウント削除）したい",
-  "不快な作品を通報したい",
-  "プランを解約したい",
+  msg`感謝コインや継続ボーナスが届いていません`,
+  msg`クレジットカードを変更したい`,
+  msg`画像の生成が失敗する・終わらない`,
+  msg`作品を投稿できません`,
+  msg`ログインできない・アカウントが別になった`,
+  msg`退会（アカウント削除）したい`,
+  msg`不快な作品を通報したい`,
+  msg`プランを解約したい`,
 ]
 
 const MAX_LENGTH = 4000
 
-const STATUS_LABEL: Record<SupportTicket["status"], string> = {
-  ai: "AI が回答します",
-  waiting_staff: "運営が確認中です（このチャットでお返事します）",
-  staff_replied: "運営からお返事しました",
-  resolved: "解決済み",
+const STATUS_LABEL: Record<SupportTicket["status"], MessageDescriptor> = {
+  ai: msg`AI が回答します`,
+  waiting_staff: msg`運営が確認中です（このチャットでお返事します）`,
+  staff_replied: msg`運営からお返事しました`,
+  resolved: msg`解決済み`,
 }
 
 const callSupportApi = async <T,>(
@@ -118,7 +121,7 @@ const formatTime = (epoch: number): string => {
  * 運営からのメッセージ（規約違反の連絡など）もここに出し、そのまま AI に質問できる
  */
 export function SupportDesk() {
-  const { t } = useLingui()
+  const { t, i18n } = useLingui()
   const authContext = useContext(AuthContext)
   const [thread, setThread] = useState<ThreadData | null>(null)
   const [isLoading, setIsLoading] = useState(true)
@@ -160,7 +163,7 @@ export function SupportDesk() {
       setThread(data)
     } catch (error) {
       toast.error(
-        error instanceof Error ? error.message : "読み込みに失敗しました",
+        toLocalizedErrorMessage(i18n, error, t`読み込みに失敗しました`),
       )
     } finally {
       setIsLoading(false)
@@ -192,7 +195,7 @@ export function SupportDesk() {
     const body = value.trim()
     if (body.length === 0 || isSending) return
     if (body.length > MAX_LENGTH) {
-      toast.error(`${MAX_LENGTH}文字以内で入力してください`)
+      toast.error(t`${MAX_LENGTH}文字以内で入力してください`)
       return
     }
     setIsSending(true)
@@ -225,7 +228,7 @@ export function SupportDesk() {
       })
     } catch (error) {
       setText(body)
-      toast.error(error instanceof Error ? error.message : "送信に失敗しました")
+      toast.error(toLocalizedErrorMessage(i18n, error, t`送信に失敗しました`))
     } finally {
       setPendingText(null)
       setIsSending(false)
@@ -240,9 +243,9 @@ export function SupportDesk() {
         ticketId: ticket.id,
       })
       setThread((prev) => (prev ? { ...prev, ticket: data.ticket } : prev))
-      toast.success("解決済みにしました。ご利用ありがとうございました")
+      toast.success(t`解決済みにしました。ご利用ありがとうございました`)
     } catch (error) {
-      toast.error(error instanceof Error ? error.message : "失敗しました")
+      toast.error(toLocalizedErrorMessage(i18n, error, t`失敗しました`))
     }
   }
 
@@ -264,7 +267,7 @@ export function SupportDesk() {
           : prev,
       )
     } catch (error) {
-      toast.error(error instanceof Error ? error.message : "失敗しました")
+      toast.error(toLocalizedErrorMessage(i18n, error, t`失敗しました`))
     }
   }
 
@@ -312,8 +315,8 @@ export function SupportDesk() {
           <h1 className="font-bold text-base">{t`お問い合わせ`}</h1>
           <p className="truncate text-muted-foreground text-xs">
             {ticket && isOpenTicket
-              ? STATUS_LABEL[ticket.status]
-              : "AI がすぐにお答えします"}
+              ? i18n._(STATUS_LABEL[ticket.status])
+              : t`AI がすぐにお答えします`}
           </p>
         </div>
         {ticket && (
@@ -331,12 +334,14 @@ export function SupportDesk() {
             letters={letters}
             focusedLetterId={focusedLetterId}
             disabled={isSending}
-            onAsk={(letter) =>
+            onAsk={(letter) => {
+              const sentAt = formatTime(letter.createdAt)
+              const letterText = letter.text.slice(0, 300)
               void send(
-                `運営からのメッセージ（${formatTime(letter.createdAt)}）について教えてください。\n「${letter.text.slice(0, 300)}」`,
+                t`運営からのメッセージ（${sentAt}）について教えてください。\n「${letterText}」`,
                 { newTicket: !isOpenTicket },
               )
-            }
+            }}
           />
         )}
         {isLoading && (
@@ -358,17 +363,20 @@ export function SupportDesk() {
                 {t`よくある相談`}
               </p>
               <div className="flex flex-wrap gap-2">
-                {QUICK_TOPICS.map((topic) => (
-                  <button
-                    key={topic}
-                    type="button"
-                    disabled={isSending}
-                    onClick={() => void send(topic, { newTicket: true })}
-                    className="rounded-full border bg-background px-3 py-1.5 text-left text-sm transition hover:border-sky-400 hover:bg-sky-500/5 disabled:opacity-50"
-                  >
-                    {topic}
-                  </button>
-                ))}
+                {QUICK_TOPICS.map((topicMessage) => {
+                  const topic = i18n._(topicMessage)
+                  return (
+                    <button
+                      key={topic}
+                      type="button"
+                      disabled={isSending}
+                      onClick={() => void send(topic, { newTicket: true })}
+                      className="rounded-full border bg-background px-3 py-1.5 text-left text-sm transition hover:border-sky-400 hover:bg-sky-500/5 disabled:opacity-50"
+                    >
+                      {topic}
+                    </button>
+                  )
+                })}
               </div>
             </div>
             <p className="text-muted-foreground text-xs">
@@ -449,9 +457,7 @@ export function SupportDesk() {
             value={text}
             rows={1}
             maxLength={MAX_LENGTH}
-            placeholder={
-              "困っていることを書いてください（例: コインが減った、運営からのメッセージの意味）"
-            }
+            placeholder={t`困っていることを書いてください（例: コインが減った、運営からのメッセージの意味）`}
             onChange={(event) => {
               setText(event.target.value)
               event.target.style.height = "auto"
@@ -543,7 +549,7 @@ function MessageBubble(props: {
       </div>
       <div className="min-w-0 max-w-[85%]">
         <p className="mb-1 font-medium text-muted-foreground text-xs">
-          {isStaff ? "運営" : "AI サポート"}
+          {isStaff ? t`運営` : t`AI サポート`}
           <span className="ml-2 font-normal">
             {formatTime(message.createdAt)}
           </span>
@@ -613,6 +619,7 @@ function SupportLetters(props: {
   const { t } = useLingui()
   const [isOpen, setIsOpen] = useState(props.focusedLetterId !== null)
   const visible = isOpen ? props.letters : props.letters.slice(0, 1)
+  const letterCount = props.letters.length
   return (
     <section className="rounded-xl border border-amber-500/30 bg-amber-500/5 p-3">
       <div className="mb-2 flex items-center gap-2">
@@ -630,7 +637,9 @@ function SupportLetters(props: {
             className="ml-auto text-muted-foreground text-xs underline"
             onClick={() => setIsOpen((value) => !value)}
           >
-            {isOpen ? "閉じる" : `すべて見る（${props.letters.length}件）`}
+            {isOpen
+              ? t({ message: "閉じる", context: "Show less" })
+              : t`すべて見る（${letterCount}件）`}
           </button>
         )}
       </div>

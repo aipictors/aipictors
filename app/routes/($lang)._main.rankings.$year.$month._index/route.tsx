@@ -1,3 +1,4 @@
+import { useLingui } from "@lingui/react/macro"
 import type {
   HeadersFunction,
   LoaderFunctionArgs,
@@ -115,6 +116,7 @@ export const meta: MetaFunction = (props) => {
  * ある月のランキングの履歴
  */
 export default function MonthlyAwards() {
+  const { t: tl } = useLingui()
   const params = useParams()
   const [searchParams, setSearchParams] = useSearchParams()
 
@@ -161,7 +163,7 @@ export default function MonthlyAwards() {
           <SupportPeriodRankingList
             receivedRanking={data.supportReceived}
             sentRanking={data.supportSent}
-            periodLabel="月間"
+            periodLabel={tl({ message: "月間", context: "Ranking period" })}
           />
         ) : (
           <RankingWorkList
@@ -185,4 +187,3 @@ const workAwardsQuery = graphql(
   }`,
   [WorkAwardListItemFragment],
 )
-

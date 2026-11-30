@@ -5,6 +5,7 @@ import {
   toAchievementShareText,
   toShareIntentUrls,
 } from "~/lib/achievements/achievement-share"
+import { getLinguiI18n } from "~/lib/i18n/lingui"
 
 test("カードの URL は達成数と日付（JST）をパスに入れる", () => {
   // 2026-11-01 23:30 JST
@@ -27,7 +28,7 @@ test("シェアの文と各サービスの URL", () => {
   expect(url).toBe(
     "https://www.aipictors.com/achievements?user=1&highlight=works-300",
   )
-  const text = toAchievementShareText({
+  const text = toAchievementShareText(getLinguiI18n("ja"), {
     level: 24,
     unlockedCount: 115,
     totalCount: 179,

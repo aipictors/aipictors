@@ -1,4 +1,4 @@
-import { useLingui } from "@lingui/react/macro"
+import { Trans, useLingui } from "@lingui/react/macro"
 import { useApolloClient, useQuery } from "@apollo/client/index"
 import { type FragmentOf, graphql } from "gql.tada"
 import { EyeOffIcon, Loader2Icon, SparklesIcon } from "lucide-react"
@@ -20,7 +20,6 @@ import { AuthContext } from "~/contexts/auth-context"
 import { useGridLayout } from "~/hooks/use-grid-layout"
 import { useViewerHiddenUserIds } from "~/hooks/use-viewer-hidden-user-ids"
 import { useViewerRatings } from "~/hooks/use-viewer-ratings"
-import { DEFAULT_LOCALE } from "~/lib/i18n/locales"
 import { Link } from "~/lib/app/locale-router"
 import { HomeGuestJoinCard } from "~/routes/($lang)._main._index/components/home-guest-join-card"
 import { HomeNewWorksSkeleton } from "~/routes/($lang)._main._index/components/home-new-works-skeleton"
@@ -57,7 +56,7 @@ type Props = {
  * ログイン中はフォロー・いいねの傾向に合わせた並び、ログインしていなければ反応の勢いと新しさの並び
  */
 export function RecommendedFeedContents(props: Props) {
-  const { t: tl, i18n } = useLingui()
+  const { t: tl } = useLingui()
   const authContext = useContext(AuthContext)
   const viewerRatings = useViewerRatings()
   const isSquare = useGridLayout().gridLayout === "square"
@@ -381,14 +380,16 @@ export function RecommendedFeedContents(props: Props) {
       )}
       {!hasNext && (
         <p className="py-6 text-center text-muted-foreground text-sm">
-          {tl`ここ3日のおすすめは以上です。もっと見るなら`}
-          <Link
-            to={isSensitive ? "/r?tab=new" : "/new-works"}
-            className="mx-1 underline"
-          >
-            {tl`新着`}
-          </Link>
-          {i18n.locale === DEFAULT_LOCALE ? "へ" : ""}
+          <Trans>
+            ここ3日のおすすめは以上です。もっと見るなら
+            <Link
+              to={isSensitive ? "/r?tab=new" : "/new-works"}
+              className="mx-1 underline"
+            >
+              新着
+            </Link>
+            へ
+          </Trans>
         </p>
       )}
     </div>

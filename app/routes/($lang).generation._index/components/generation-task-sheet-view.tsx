@@ -1,3 +1,7 @@
+import type { I18n } from "@lingui/core"
+import { msg } from "@lingui/core/macro"
+import { toLocalizedErrorMessage } from "~/utils/localized-error-message"
+import { useLingui } from "@lingui/react/macro"
 import { useMutation } from "@apollo/client/index"
 import { type FragmentOf, graphql } from "gql.tada"
 import { useCallback, useEffect, useState } from "react"
@@ -41,13 +45,16 @@ type Props = {
  * 生成情報をクリップボードにコピーする
  * @param generationParameters
  */
-function copyGeneration(generationParameters: GenerationParameters) {
+function copyGeneration(
+  i18n: I18n,
+  generationParameters: GenerationParameters,
+) {
   const text = `${generationParameters.prompt}\nNegative prompt:${generationParameters.negativePrompt},\nSteps:${generationParameters.steps}, Size:${generationParameters.width}x${generationParameters.height}, Seed:${generationParameters.seed}, Model:${generationParameters.modelName}, Sampler:${generationParameters.sampler}, CFG scale:${generationParameters.scale}`
 
   navigator.clipboard
     .writeText(text)
     .then(() => {
-      toast("クリップボードにコピーされました")
+      toast(i18n._(msg`クリップボードにコピーされました`))
     })
     .catch((err) => {
       console.error("クリップボードへのコピーに失敗しました:", err)
@@ -58,14 +65,14 @@ function copyGeneration(generationParameters: GenerationParameters) {
  * URLをクリップボードにコピーする
  * @param generationParameters
  */
-function copyUrl(taskId: string) {
+function copyUrl(i18n: I18n, taskId: string) {
   const sitUrl = config.siteURL
   const text = `${sitUrl}/generation/tasks/${taskId}`
 
   navigator.clipboard
     .writeText(text)
     .then(() => {
-      toast("クリップボードにコピーされました")
+      toast(i18n._(msg`クリップボードにコピーされました`))
     })
     .catch((err) => {
       console.error("クリップボードへのコピーに失敗しました:", err)
@@ -76,6 +83,7 @@ function copyUrl(taskId: string) {
  * 履歴一覧の履歴シートの中に表示する履歴情報
  */
 export function GenerationTaskSheetView(props: Props) {
+  const { t, i18n } = useLingui()
   const [mutation, { loading: isRatingLoading }] = useMutation(
     updateRatingImageGenerationResultMutation,
     {
@@ -90,7 +98,7 @@ export function GenerationTaskSheetView(props: Props) {
    */
   const saveGenerationImage = async (taskId: string, imageUrl: string) => {
     if (!imageUrl || typeof imageUrl !== "string") {
-      toast("画像が存在しません")
+      toast(t`画像が存在しません`)
       return
     }
 
@@ -143,7 +151,7 @@ export function GenerationTaskSheetView(props: Props) {
       null,
     )
     setScheduler(props.task.scheduler ?? null)
-    toast("設定を復元しました")
+    toast(t`設定を復元しました`)
   }
 
   const onReroll = () => {
@@ -154,7 +162,7 @@ export function GenerationTaskSheetView(props: Props) {
 
   const onChangeRating = async (taskId: string, rating: number) => {
     if (taskId === "") {
-      toast("選択できない履歴です")
+      toast(t`選択できない履歴です`)
       return
     }
     try {
@@ -169,7 +177,7 @@ export function GenerationTaskSheetView(props: Props) {
       setRating(rating)
     } catch (error) {
       if (error instanceof Error) {
-        toast(error.message)
+        toast(toLocalizedErrorMessage(i18n, error, t`エラーが発生しました`))
       }
     }
   }
@@ -191,7 +199,7 @@ export function GenerationTaskSheetView(props: Props) {
     ) {
       window.location.href = `/generation/?ref=${taskNanoid}`
     } else {
-      toast("不明なエラーです。")
+      toast(t`不明なエラーです。`)
     }
   }
 
@@ -213,7 +221,7 @@ export function GenerationTaskSheetView(props: Props) {
 
   const onPost = () => {
     if (!imageGenerationTask) {
-      toast("履歴が見つかりません、画面更新下さい。")
+      toast(t`履歴が見つかりません、画面更新下さい。`)
       return
     }
 
@@ -223,7 +231,7 @@ export function GenerationTaskSheetView(props: Props) {
         : null
 
     if (!taskNanoid || typeof taskNanoid !== "string") {
-      toast("履歴が見つかりません、画面更新下さい。")
+      toast(t`履歴が見つかりません、画面更新下さい。`)
       return
     }
 
@@ -237,7 +245,7 @@ export function GenerationTaskSheetView(props: Props) {
 
   const onDelete = async () => {
     if (!imageGenerationTask) {
-      toast("存在しない履歴です")
+      toast(t`存在しない履歴です`)
       return
     }
 
@@ -247,7 +255,7 @@ export function GenerationTaskSheetView(props: Props) {
         : null
 
     if (taskNanoid === null || typeof taskNanoid !== "string") {
-      toast("存在しない履歴です")
+      toast(t`存在しない履歴です`)
       return
     }
 
@@ -258,7 +266,7 @@ export function GenerationTaskSheetView(props: Props) {
         },
       },
     })
-    toast("削除しました")
+    toast(t`削除しました`)
   }
 
   const [protectTask, { loading: isProtectedLoading }] = useMutation(
@@ -270,7 +278,7 @@ export function GenerationTaskSheetView(props: Props) {
       props.task && "nanoid" in props.task ? props.task.nanoid : null
 
     if (taskNanoid === null || typeof taskNanoid !== "string") {
-      toast("存在しない履歴です")
+      toast(t`存在しない履歴です`)
       return
     }
 
@@ -434,8 +442,10 @@ export function GenerationTaskSheetView(props: Props) {
       setRating={setRating}
       setShowAiModificationDialog={setShowInPaintChange}
       saveGenerationImage={saveGenerationImage}
-      copyGeneration={copyGeneration}
-      copyUrl={copyUrl}
+      copyGeneration={(generationParameters) =>
+        copyGeneration(i18n, generationParameters)
+      }
+      copyUrl={(taskId) => copyUrl(i18n, taskId)}
     />
   )
 }

@@ -11,6 +11,10 @@ import {
   GACHA_RARITIES,
   type GachaRarity,
 } from "~/components/gacha/gacha-direction"
+import {
+  toGachaPrizeDescription,
+  toGachaPrizeName,
+} from "~/components/gacha/gacha-prize-text"
 import type { GachaPrize } from "~/components/gacha/gacha-prizes"
 import {
   GACHA_EXCHANGE_POINTS,
@@ -26,6 +30,7 @@ import {
   DialogTitle,
 } from "~/components/ui/dialog"
 import { cn } from "~/lib/utils"
+import { toLocalizedErrorMessage } from "~/utils/localized-error-message"
 import type { SpecialGachaState } from "~/routes/($lang)._main.gacha._index/components/special-gacha-page"
 import {
   applyGachaAvatarFrameMutation,
@@ -43,6 +48,7 @@ export function SpecialGachaCollection(props: {
   state: SpecialGachaState
   onStateChange: (state: SpecialGachaState) => void
 }) {
+  const { t, i18n } = useLingui()
   const [kind, setKind] = useState<GachaPrize["kind"]>("ICON_FRAME")
   const [selected, setSelected] = useState<GachaPrize | null>(null)
   const owned = useMemo(
@@ -93,12 +99,11 @@ export function SpecialGachaCollection(props: {
       })
       if (result.data) props.onStateChange(result.data.exchangeGachaPrize)
       await frames.refetch()
-      toast.success(`「${prize.name}」を手に入れました`)
+      const prizeName = toGachaPrizeName(i18n, prize)
+      toast.success(t`「${prizeName}」を手に入れました`)
       setSelected(prize)
     } catch (error) {
-      toast.error(
-        error instanceof Error ? error.message : "交換できませんでした",
-      )
+      toast.error(toLocalizedErrorMessage(i18n, error, t`交換できませんでした`))
     }
   }
 
@@ -112,7 +117,7 @@ export function SpecialGachaCollection(props: {
       } else {
         const frameId = on ? iconFrameIdOf(prize) : null
         if (on && frameId === null) {
-          toast.error("枠を読み込み中です。少し待ってからお試しください")
+          toast.error(t`枠を読み込み中です。少し待ってからお試しください`)
           return
         }
         await applyIcon({
@@ -120,12 +125,10 @@ export function SpecialGachaCollection(props: {
         })
         await frames.refetch()
       }
-      toast.success(on ? "着けました" : "外しました")
+      toast.success(on ? t`着けました` : t`外しました`)
       setSelected(null)
     } catch (error) {
-      toast.error(
-        error instanceof Error ? error.message : "変更できませんでした",
-      )
+      toast.error(toLocalizedErrorMessage(i18n, error, t`変更できませんでした`))
     }
   }
 
@@ -160,7 +163,7 @@ export function SpecialGachaCollection(props: {
                 : "bg-muted text-muted-foreground",
             )}
           >
-            {value === "ICON_FRAME" ? "アイコン枠" : "ヘッダー枠"}
+            {value === "ICON_FRAME" ? t`アイコン枠` : t`ヘッダー枠`}
           </button>
         ))}
       </div>
@@ -194,7 +197,9 @@ export function SpecialGachaCollection(props: {
                 <Check className="absolute top-2 right-2 size-4 text-pink-500" />
               )}
               <RarityBadge rarity={prize.rarity} />
-              <span className="line-clamp-1 text-xs">{prize.name}</span>
+              <span className="line-clamp-1 text-xs">
+                {toGachaPrizeName(i18n, prize)}
+              </span>
               {count > 1 && (
                 <span className="text-[10px] text-muted-foreground">
                   ×{count}
@@ -233,18 +238,19 @@ function PrizeDialog(props: {
   onExchange: (method: "POINTS" | "SHARDS") => void
   onWear: (on: boolean) => void
 }) {
-  const { t } = useLingui()
+  const { t, i18n } = useLingui()
   const shardCost = GACHA_EXCHANGE_SHARDS[props.prize.rarity as GachaRarity]
   return (
     <Dialog open onOpenChange={(open) => !open && props.onClose()}>
       <DialogContent className="max-w-sm">
         <DialogTitle className="flex items-center gap-2">
           <RarityBadge rarity={props.prize.rarity} />
-          {props.prize.name}
+          {toGachaPrizeName(i18n, props.prize)}
         </DialogTitle>
         <DialogDescription>
-          {props.prize.kind === "ICON_FRAME" ? "アイコン枠" : "ヘッダー枠"}・
-          {props.prize.description}
+          {props.prize.kind === "ICON_FRAME" ? t`アイコン枠` : t`ヘッダー枠`}
+          {t({ message: "・", context: "list-separator" })}
+          {toGachaPrizeDescription(i18n, props.prize)}
         </DialogDescription>
         <div className="flex justify-center py-2">
           <PrizeThumbnail prize={props.prize} />
@@ -255,7 +261,7 @@ function PrizeDialog(props: {
             variant={props.isWearing ? "secondary" : "default"}
             onClick={() => props.onWear(!props.isWearing)}
           >
-            {props.isWearing ? "外す" : "着ける"}
+            {props.isWearing ? t`外す` : t`着ける`}
           </Button>
         ) : isUniqueGachaPrize(props.prize) ? (
           <p className="text-center text-muted-foreground text-xs">

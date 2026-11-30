@@ -31,6 +31,7 @@ type Props = {
  */
 export function GenerationOptionExplanation(props: Props) {
   const { t } = useLingui()
+  const exampleAlt = props.example?.alt ?? ""
 
   return (
     <div className={cn("space-y-2", props.className)}>
@@ -43,12 +44,12 @@ export function GenerationOptionExplanation(props: Props) {
         <div className="grid max-w-[360px] grid-cols-2 gap-1.5">
           <OptionExampleImage
             imageUrl={props.example.offImageUrl}
-            alt={`${props.example.alt}（${t`オフ`}）`}
+            alt={t`${exampleAlt}（オフ）`}
             label={t`オフ`}
           />
           <OptionExampleImage
             imageUrl={props.example.onImageUrl}
-            alt={`${props.example.alt}（${t`オン`}）`}
+            alt={t`${exampleAlt}（オン）`}
             label={t`オン`}
             isOn
           />

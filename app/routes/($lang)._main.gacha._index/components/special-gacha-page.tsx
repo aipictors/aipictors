@@ -1,3 +1,5 @@
+import type { I18n } from "@lingui/core"
+import { msg } from "@lingui/core/macro"
 import { Trans, useLingui } from "@lingui/react/macro"
 import { ApolloError, useMutation, useQuery } from "@apollo/client/index"
 import { Info } from "lucide-react"
@@ -10,6 +12,7 @@ import type { GachaItem } from "~/components/gacha/gacha-direction"
 import { toPityProgress } from "~/components/gacha/gacha-lottery"
 import { GachaPerformance } from "~/components/gacha/gacha-performance"
 import { GachaPityMeter } from "~/components/gacha/gacha-pity-meter"
+import { toGachaPrizeName } from "~/components/gacha/gacha-prize-text"
 import { GACHA_PRIZES } from "~/components/gacha/gacha-prizes"
 import {
   GACHA_EXCHANGE_POINTS,
@@ -24,6 +27,7 @@ import { AuthContext } from "~/contexts/auth-context"
 import { useCoinBalance } from "~/hooks/use-coin-balance"
 import { Link } from "~/lib/app/locale-router"
 import { cn } from "~/lib/utils"
+import { toLocalizedErrorMessage } from "~/utils/localized-error-message"
 import { SpecialGachaCollection } from "~/routes/($lang)._main.gacha._index/components/special-gacha-collection"
 import { SpecialGachaHero } from "~/routes/($lang)._main.gacha._index/components/special-gacha-hero"
 import { SpecialGachaLineup } from "~/routes/($lang)._main.gacha._index/components/special-gacha-lineup"
@@ -54,6 +58,7 @@ const toGraphQLCode = (error: unknown) => {
 }
 
 const toGachaItems = (
+  i18n: I18n,
   drawId: string,
   pulls: readonly {
     prizeId: string
@@ -66,17 +71,19 @@ const toGachaItems = (
     const prize = GACHA_PRIZES.find((item) => item.id === pull.prizeId)
     if (!prize) return []
     const notes = [
-      pull.byGuarantee ? "確定枠" : null,
-      pull.shards > 0 ? `かぶり → かけら+${pull.shards}` : null,
+      pull.byGuarantee ? i18n._(msg`確定枠`) : null,
+      pull.shards > 0
+        ? i18n._(msg`かぶり → かけら+${pull.shards}`)
+        : null,
     ].filter(Boolean)
     return [
       {
         id: `${drawId}-${index}`,
         rarity: prize.rarity,
-        name: prize.name,
+        name: toGachaPrizeName(i18n, prize),
         imageUrl: prize.imageUrl,
         isNew: pull.isNew,
-        note: notes.length > 0 ? notes.join("・") : undefined,
+        note: notes.length > 0 ? notes.join(i18n._(msg({ message: "・", context: "list-separator" }))) : undefined,
       },
     ]
   })
@@ -85,7 +92,7 @@ const toGachaItems = (
  * スペシャル枠ガチャ（/gacha）。抽選・コインの支払いはサーバー（drawGacha）で行い、ここは見せるだけ
  */
 export function SpecialGachaPage() {
-  const { t } = useLingui()
+  const { t, i18n } = useLingui()
   const auth = useContext(AuthContext)
   const isLoggedIn = !auth.isLoading && !auth.isNotLoggedIn
   const { data, refetch } = useQuery(viewerGachaQuery, {
@@ -139,7 +146,7 @@ export function SpecialGachaPage() {
     const price = priceOf(coinType, count)
     if (price === null) {
       toast.error(
-        `フリーコインで引けるのは 1 日 ${GACHA_FREE_DAILY_LIMIT} 回までです。プレミアムコインなら何回でも引けます`,
+        t`フリーコインで引けるのは 1 日 ${GACHA_FREE_DAILY_LIMIT} 回までです。プレミアムコインなら何回でも引けます`,
       )
       return
     }
@@ -151,8 +158,9 @@ export function SpecialGachaPage() {
     }
     if (coinType === "FREE" && freeBalance !== null) {
       if (freeBalance < price.costCoins) {
+        const missingCoins = (price.costCoins - freeBalance).toLocaleString()
         toast.error(
-          `フリーコインが足りません（あと ${(price.costCoins - freeBalance).toLocaleString()} 枚）。フリーコインは毎日もらえます`,
+          t`フリーコインが足りません（あと ${missingCoins} 枚）。フリーコインは毎日もらえます`,
         )
         return
       }
@@ -180,7 +188,7 @@ export function SpecialGachaPage() {
         coinType,
         shards: payload.pulls.reduce((sum, pull) => sum + pull.shards, 0),
       })
-      setPerformanceItems(toGachaItems(payload.drawId, payload.pulls))
+      setPerformanceItems(toGachaItems(i18n, payload.drawId, payload.pulls))
       if (
         payload.pulls.some((pull) =>
           GACHA_PRIZES.some(
@@ -200,7 +208,7 @@ export function SpecialGachaPage() {
         setOverride(null)
         await refetch()
       }
-      toast.error(error instanceof Error ? error.message : "引けませんでした")
+      toast.error(toLocalizedErrorMessage(i18n, error, t`引けませんでした`))
     }
   }
 
@@ -262,9 +270,9 @@ export function SpecialGachaPage() {
             icon={<CoinIcon className="size-5" />}
             cost={freePrice?.costCoins ?? null}
             originalCost={null}
-            badge={freePrice === null ? null : "1 日 1 回"}
-            sub={`今日 ${freePullsToday} / ${GACHA_FREE_DAILY_LIMIT} 回`}
-            disabledLabel={freePrice === null ? "今日は終わり" : null}
+            badge={freePrice === null ? null : t`1 日 1 回`}
+            sub={t`今日 ${freePullsToday} / ${GACHA_FREE_DAILY_LIMIT} 回`}
+            disabledLabel={freePrice === null ? t`今日は終わり` : null}
             isLoading={isDrawing}
             onClick={() => draw("FREE", 1)}
           />
@@ -272,7 +280,7 @@ export function SpecialGachaPage() {
             title={t`プレミアム 1 回`}
             icon={<PremiumCoinIcon className="size-5" />}
             cost={premiumSinglePrice?.costCoins ?? null}
-            sub="何回でも引けます"
+            sub={t`何回でも引けます`}
             isLoading={isDrawing}
             onClick={() => draw("PREMIUM", 1)}
           />
@@ -283,8 +291,8 @@ export function SpecialGachaPage() {
             originalCost={
               premiumTenPrice?.isDeal ? GACHA_PRICES.premiumTen : null
             }
-            badge={premiumTenPrice?.isDeal ? "今日だけ半額" : null}
-            sub="SR 以上 1 枠確定"
+            badge={premiumTenPrice?.isDeal ? t`今日だけ半額` : null}
+            sub={t`SR 以上 1 枠確定`}
             isHighlighted
             isLoading={isDrawing}
             onClick={() => draw("PREMIUM", 10)}
@@ -325,9 +333,11 @@ export function SpecialGachaPage() {
               <div className="space-y-2">
                 {last && last.shards > 0 && (
                   <p className="text-center font-bold text-sky-200 text-xs">
-                    かぶりはかけらになりました +{last.shards}（いま{" "}
-                    {(state?.shards ?? 0).toLocaleString()}
-                    。まだ持っていない枠と交換できます）
+                    <Trans>
+                      かぶりはかけらになりました +{last.shards}（いま{" "}
+                      {(state?.shards ?? 0).toLocaleString()}
+                      。まだ持っていない枠と交換できます）
+                    </Trans>
                   </p>
                 )}
                 <GachaPityMeter progress={pity} compact />
@@ -344,7 +354,7 @@ export function SpecialGachaPage() {
           }}
           balance={premiumBalance}
           cost={priceOf("PREMIUM", shortage.count)?.costCoins ?? 0}
-          label={shortage.count === 10 ? "10 連" : "1 回"}
+          label={shortage.count === 10 ? t`10 連` : t`1 回`}
           bundleCost={GACHA_PRICES.premiumTen}
           singleCost={GACHA_PRICES.premiumSingle}
           onDrawSingle={

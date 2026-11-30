@@ -1,3 +1,4 @@
+import { useLingui } from "@lingui/react/macro"
 import { Button } from "~/components/ui/button"
 import { Link } from "~/lib/app/locale-router"
 
@@ -9,6 +10,7 @@ type Props = {
 }
 
 export function MutedUser(props: Props) {
+  const { t } = useLingui()
   return (
     <div className="flex items-center gap-3 rounded-2xl border bg-card p-3 shadow-xs">
       <Link
@@ -35,7 +37,7 @@ export function MutedUser(props: Props) {
         className="shrink-0 rounded-full"
         onClick={props.onClick}
       >
-        {"ミュート解除"}
+        {t`ミュート解除`}
       </Button>
     </div>
   )

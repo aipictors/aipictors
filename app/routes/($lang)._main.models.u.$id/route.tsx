@@ -1,4 +1,5 @@
-import { getLinguiI18n } from "~/lib/i18n/lingui"
+import type { I18n } from "@lingui/core"
+import { getLinguiI18n, getLinguiI18nForLang } from "~/lib/i18n/lingui"
 import { msg } from "@lingui/core/macro"
 import type {
   HeadersFunction,
@@ -88,30 +89,40 @@ const isSensitiveRating = (rating: string) =>
 /**
  * 検索結果の説明文（説明が短いモデルでも内容が伝わるように種類・系統・トリガーワードを入れる）
  */
-const toModelDescription = (model: UserModel) => {
+const toModelDescription = (model: UserModel, i18n: I18n) => {
   const triggerWords = splitTriggerWords(model.triggerWords).slice(0, 5)
+  const name = model.name
+  const baseModel = baseModelLabel(model.baseModel, i18n)
+  const kind = kindLabel(model.kind)
+  const words = triggerWords.join(", ")
   const parts = [
-    `${model.name}は${baseModelLabel(model.baseModel)}向けの${kindLabel(model.kind)}です。`,
-    triggerWords.length > 0
-      ? `トリガーワード: ${triggerWords.join(", ")}。`
-      : "",
+    i18n._(msg`${name}は${baseModel}向けの${kind}です。`),
+    triggerWords.length > 0 ? i18n._(msg`トリガーワード: ${words}。`) : "",
     model.description
       ? model.description.replace(/\s+/g, " ").slice(0, 80)
       : "",
-    "Aipictors の画像生成でそのまま使えます。",
+    i18n._(msg`Aipictors の画像生成でそのまま使えます。`),
   ]
   return parts.filter(Boolean).join(" ")
 }
 
 export const meta: MetaFunction<typeof loader> = (props) => {
   const model = props.data?.model
+  const i18n = getLinguiI18nForLang(props.params.lang)
   if (!model) {
     return createMeta(
       { ...META.USER_MODEL, isIndex: false },
-      { title: "モデル", description: "Aipictors のみんなのモデル", url: "" },
+      {
+        title: i18n._(msg({ message: "モデル", context: "meta" })),
+        description: i18n._(msg`Aipictors のみんなのモデル`),
+        url: "",
+      },
       props.params.lang,
     )
   }
+  const modelName = model.name
+  const modelKind = kindLabel(model.kind)
+  const modelBaseModel = baseModelLabel(model.baseModel, i18n)
   return createMeta(
     {
       ...META.USER_MODEL,
@@ -119,8 +130,8 @@ export const meta: MetaFunction<typeof loader> = (props) => {
       isIndex: model.status === "READY" && !isSensitiveRating(model.rating),
     },
     {
-      title: `${model.name}（${kindLabel(model.kind)}・${baseModelLabel(model.baseModel)}）`,
-      description: toModelDescription(model),
+      title: i18n._(msg`${modelName}（${modelKind}・${modelBaseModel}）`),
+      description: toModelDescription(model, i18n),
       url: model.thumbnailUrl ?? config.defaultOgpImageUrl,
     },
     props.params.lang,
@@ -147,6 +158,7 @@ export default function UserModelPage() {
   }
 
   const lang = toLocaleFromLang(params.lang)
+  const i18n = getLinguiI18n(lang)
   const homeUrl = `${config.siteURL}${toLocalePathPrefix(lang)}`
   const pageUrl = `${homeUrl}/models/u/${model.id}`
   const images = [model.thumbnailUrl, ...model.sampleImageUrls].filter(
@@ -160,11 +172,11 @@ export default function UserModelPage() {
       "@id": pageUrl,
       name: model.name,
       url: pageUrl,
-      description: toModelDescription(model),
-      genre: `${kindLabel(model.kind)} (${baseModelLabel(model.baseModel)})`,
+      description: toModelDescription(model, i18n),
+      genre: `${kindLabel(model.kind)} (${baseModelLabel(model.baseModel, i18n)})`,
       keywords: [
         kindLabel(model.kind),
-        baseModelLabel(model.baseModel),
+        baseModelLabel(model.baseModel, i18n),
         ...model.tags,
         ...splitTriggerWords(model.triggerWords).slice(0, 10),
       ].join(", "),
@@ -201,9 +213,7 @@ export default function UserModelPage() {
         {
           "@type": "ListItem",
           position: 2,
-          name: getLinguiI18n(toLocaleFromLang(lang))._(
-            msg({ message: "モデル", context: "meta" }),
-          ),
+          name: i18n._(msg({ message: "モデル", context: "meta" })),
           item: `${homeUrl}/models`,
         },
         { "@type": "ListItem", position: 3, name: model.name, item: pageUrl },

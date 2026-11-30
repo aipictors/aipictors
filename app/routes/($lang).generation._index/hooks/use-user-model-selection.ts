@@ -1,3 +1,4 @@
+import { useLingui } from "@lingui/react/macro"
 import { toast } from "sonner"
 import { useLocalStorage } from "usehooks-ts"
 import {
@@ -20,6 +21,7 @@ const STORAGE_KEY = "generation.userCheckpoint"
  * - LoRA: 既存の LoRA と同じくプロンプトに <lora:user_<id>:<weight>> を入れる
  */
 export function useUserModelSelection() {
+  const { t } = useLingui()
   const context = useGenerationContext()
 
   // 公式モデル一覧（id と種類だけ使う）
@@ -101,8 +103,9 @@ export function useUserModelSelection() {
       !isSelected &&
       context.promptLoraModels.length >= context.availableLoraModelsCount
     ) {
+      const maxLoraCount = context.availableLoraModelsCount
       toast(
-        `LoRA は ${context.availableLoraModelsCount} 個まで使えます。どれかを外してから追加してください`,
+        t`LoRA は ${maxLoraCount} 個まで使えます。どれかを外してから追加してください`,
       )
       return
     }

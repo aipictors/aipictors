@@ -1,3 +1,4 @@
+import { useLingui } from "@lingui/react/macro"
 import { Button } from "~/components/ui/button"
 
 type Props = {
@@ -5,14 +6,15 @@ type Props = {
   onClick(): void
 }
 
-export function MutedTag (props: Props) {
+export function MutedTag(props: Props) {
+  const { t } = useLingui()
   return (
     <div className="flex justify-between">
       <div>
         <p>{props.name}</p>
       </div>
       <Button className="p-4" onClick={props.onClick}>
-        {"解除"}
+        {t({ message: "解除", context: "Unmute" })}
       </Button>
     </div>
   )

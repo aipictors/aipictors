@@ -1,3 +1,4 @@
+import { plural } from "@lingui/core/macro"
 import { useLingui } from "@lingui/react/macro"
 import type { Dispatch } from "react"
 import { toast } from "sonner"
@@ -30,7 +31,7 @@ export function EditImageFormUploader(props: Props) {
 
   const selectedImagesCountText = () => {
     const imageCount = props.state.items.filter((item) => item.content).length
-    return `${t({ message: `イラスト`, context: "Images" })}${imageCount}${t`枚`}`
+    return t`${plural(imageCount, { other: `イラスト${imageCount}枚` })}`
   }
 
   const onInputPngInfo = () => {

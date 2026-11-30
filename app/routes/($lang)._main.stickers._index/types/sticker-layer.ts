@@ -1,3 +1,5 @@
+import type { MessageDescriptor } from "@lingui/core"
+
 export type LayerType = "image" | "text"
 
 export type LayerSparkleEffect = {
@@ -88,7 +90,8 @@ export type HistoryState = {
 }
 
 export type FontFamilyOption = {
-  label: string
+  /** 表示名（i18n._ で引く） */
+  label: MessageDescriptor
   value: string
   weights: number[]
 }

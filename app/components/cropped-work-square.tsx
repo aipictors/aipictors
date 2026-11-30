@@ -1,3 +1,4 @@
+import { useLingui } from "@lingui/react/macro"
 import { Images, MessageCircleIcon } from "lucide-react"
 import { OptimizedImage } from "~/components/optimized-image"
 import { SensitiveThumbnailOverlay } from "~/components/sensitive/sensitive-thumbnail-overlay"
@@ -100,6 +101,7 @@ function toSizes(props: Props): string {
  * 四角形で作品をクロップして表示するコンポーネント
  */
 export function CroppedWorkSquare(props: Props): React.ReactNode {
+  const { t } = useLingui()
   // 仕様: 常に表示領域は正方形。auto は親グリッドセル幅にフィットして aspect-square。固定サイズは size-* で正方形。
   // 仕様: 短辺フィット (object-cover) + 長辺方向のみ object-position で位置を合わせる。オーバーレイのズレ防止のためラッパーを正方形サイズそのものにする。
 
@@ -208,7 +210,7 @@ export function CroppedWorkSquare(props: Props): React.ReactNode {
             ) : (
               <Link
                 to={`/posts/${props.workId}`}
-                aria-label={props.title ? undefined : "作品を見る"}
+                aria-label={props.title ? undefined : t`作品を見る`}
                 className="block h-full w-full transition-all duration-300 ease-in-out"
                 onClick={onClickLink}
               >
@@ -292,7 +294,7 @@ export function CroppedWorkSquare(props: Props): React.ReactNode {
       ) : (
         <Link
           to={`/posts/${props.workId}`}
-          aria-label={props.title ? undefined : "作品を見る"}
+          aria-label={props.title ? undefined : t`作品を見る`}
           className="block h-full w-full transition-all duration-300 ease-in-out"
           onClick={onClickLink}
         >

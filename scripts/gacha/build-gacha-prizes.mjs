@@ -3,6 +3,7 @@
  * アイコン枠: scripts/avatar-frames/decorations.mjs の gachaOnly な枠
  * ヘッダー枠: scripts/header-frames/header-frames.mjs の HEADER_FRAMES
  * reserve の枠は inPool: false（作ってあるが、いまのガチャには入れない）
+ * 名前・説明の訳の元（Lingui の msg）は app/components/gacha/gacha-prize-messages.ts に書き出す
  *
  * 使い方: node scripts/gacha/build-gacha-prizes.mjs
  */
@@ -64,4 +65,28 @@ export const GACHA_PRIZES: readonly GachaPrize[] = ${JSON.stringify(prizes, null
 `
 
 writeFileSync(join(root, "app/components/gacha/gacha-prizes.ts"), body)
+
+const descriptor = (text) =>
+  `msg({ message: ${JSON.stringify(text)}, context: "gacha-prize" })`
+const messages = `// scripts/gacha/build-gacha-prizes.mjs で書き出したファイル。手で直さず、枠の定義を直して書き出し直す
+import type { MessageDescriptor } from "@lingui/core"
+import { msg } from "@lingui/core/macro"
+
+/** 景品の名前・説明の訳の元（キーは GachaPrize の id。表示は gacha-prize-text.ts） */
+export const GACHA_PRIZE_MESSAGES: Record<
+  string,
+  { name: MessageDescriptor; description: MessageDescriptor }
+> = {
+${prizes
+  .map(
+    (prize) =>
+      `  ${JSON.stringify(prize.id)}: {\n    name: ${descriptor(prize.name)},\n    description: ${descriptor(prize.description)},\n  },`,
+  )
+  .join("\n")}
+}
+`
+writeFileSync(
+  join(root, "app/components/gacha/gacha-prize-messages.ts"),
+  messages,
+)
 console.log(`${prizes.length} prizes (${prizes.filter((p) => p.inPool).length} in pool)`)

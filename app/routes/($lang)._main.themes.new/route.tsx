@@ -33,7 +33,7 @@ export const meta: MetaFunction = (props) => {
 }
 
 const RATINGS = [
-  { value: "G", label: "全年齢" },
+  { value: "G", label: msg({ message: "全年齢", context: "All Ages" }) },
   { value: "R15", label: "R15" },
   { value: "R18", label: "R18" },
   { value: "R18G", label: "R18G" },
@@ -63,7 +63,7 @@ const randomSuffix = () => crypto.randomUUID().replace(/-/g, "").slice(0, 8)
  * ユーザー主催のお題を立てる（ユーザー企画の作成を、お題向けに必要な項目だけにした入り口）
  */
 export default function NewUserThemePage() {
-  const { t } = useLingui()
+  const { t, i18n } = useLingui()
   const navigate = useNavigate()
   const authContext = useContext(AuthContext)
   const today = getJstDate(new Date())
@@ -252,7 +252,9 @@ export default function NewUserThemePage() {
                   : "hover:bg-muted",
               )}
             >
-              {rating.label}
+              {typeof rating.label === "string"
+                ? rating.label
+                : i18n._(rating.label)}
             </button>
           ))}
         </div>

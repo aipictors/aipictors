@@ -1,3 +1,4 @@
+import { useLingui } from "@lingui/react/macro"
 import { useQuery } from "@apollo/client/index"
 import { type FragmentOf, graphql } from "gql.tada"
 import { useContext, useEffect } from "react"
@@ -19,6 +20,7 @@ type Props = {
  * 生成された作品セクション
  */
 export function HomeWorksGeneratedSection(props: Props) {
+  const { t } = useLingui()
   const appContext = useContext(AuthContext)
 
   const { data: resp } = useQuery(WorksQuery, {
@@ -50,7 +52,7 @@ export function HomeWorksGeneratedSection(props: Props) {
   return (
     <>
       <HomeGenerationWorkSection
-        title={"作品を選んで無料生成"}
+        title={t`作品を選んで無料生成`}
         works={workDisplayed}
         isCropped={false}
         isShowProfile={true}

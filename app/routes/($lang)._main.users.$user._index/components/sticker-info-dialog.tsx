@@ -1,4 +1,4 @@
-import { Trans } from "@lingui/react/macro"
+import { Trans, useLingui } from "@lingui/react/macro"
 import { useMutation } from "@apollo/client/index"
 import { Link } from "~/lib/app/locale-router"
 import { graphql } from "gql.tada"
@@ -26,6 +26,7 @@ type Props = {
  * スタンプ情報ダイアログ
  */
 export function StickerInfoDialog(props: Props) {
+  const { t } = useLingui()
   const [createUserSticker, { loading: isCreatingUserSticker }] = useMutation(
     createUserStickerMutation,
   )
@@ -71,12 +72,12 @@ export function StickerInfoDialog(props: Props) {
               {isCreatingUserSticker ? (
                 <Loader2Icon className="mr-2 size-4 animate-spin" />
               ) : (
-                <span>{"マイスタンプに追加"}</span>
+                <span>{t`マイスタンプに追加`}</span>
               )}
             </Button>
           ) : (
             <Button disabled={true} className="w-full" onClick={onDownload}>
-              {"追加済み"}
+              {t`追加済み`}
             </Button>
           )}
         </DialogFooter>

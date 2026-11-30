@@ -54,7 +54,10 @@ export const headers: HeadersFunction = () => ({
   "Cache-Control": config.cacheControl.home,
 })
 
-const breadcrumbJsonLd: WithContext<BreadcrumbList> = {
+/** パンくず（name = スタンプ広場の名前。画面の言語で渡す） */
+const toBreadcrumbJsonLd = (
+  stickerSquareName: string,
+): WithContext<BreadcrumbList> => ({
   "@context": "https://schema.org",
   "@type": "BreadcrumbList",
   itemListElement: [
@@ -62,21 +65,22 @@ const breadcrumbJsonLd: WithContext<BreadcrumbList> = {
     {
       "@type": "ListItem",
       position: 2,
-      name: "AIイラストスタンプ広場",
+      name: stickerSquareName,
       item: `${SITE_URL}/stickers`,
     },
   ],
-}
+})
 
 export default function StickersPage() {
   const data = useLoaderData<typeof loader>()
 
   const { t } = useLingui()
+  const stickerSquareName = t`AIイラストスタンプ広場`
 
   const jsonLd: WithContext<CollectionPage> = {
     "@context": "https://schema.org",
     "@type": "CollectionPage",
-    name: "AIイラストスタンプ広場",
+    name: stickerSquareName,
     url: `${SITE_URL}/stickers`,
     mainEntity: {
       "@type": "ItemList",
@@ -91,7 +95,9 @@ export default function StickersPage() {
 
   return (
     <div className="flex flex-col gap-5 pb-8">
-      <AppJsonLdScript jsonLd={[jsonLd, breadcrumbJsonLd]} />
+      <AppJsonLdScript
+        jsonLd={[jsonLd, toBreadcrumbJsonLd(stickerSquareName)]}
+      />
       <StickerListHeader />
       <StickerSearchForm />
       <StickerListSection

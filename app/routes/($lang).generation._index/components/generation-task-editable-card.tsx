@@ -1,3 +1,4 @@
+import { toLocalizedErrorMessage } from "~/utils/localized-error-message"
 import { useLingui } from "@lingui/react/macro"
 import { useMutation } from "@apollo/client/index"
 import { type FragmentOf, graphql } from "gql.tada"
@@ -71,7 +72,7 @@ type Props = {
  * 画像生成の編集可能な履歴
  */
 export function GenerationTaskEditableCard(props: Props) {
-  const { t } = useLingui()
+  const { t, i18n } = useLingui()
   const context = useGenerationContext()
 
   const data = useGenerationQuery()
@@ -122,10 +123,10 @@ export function GenerationTaskEditableCard(props: Props) {
       if (typeof window !== "undefined") {
         window.dispatchEvent(new CustomEvent("generation:task-requested"))
       }
-      toast("タスクをキャンセルしました")
+      toast(t`タスクをキャンセルしました`)
     } catch (error) {
       if (error instanceof Error) {
-        toast(error.message)
+        toast(toLocalizedErrorMessage(i18n, error, t`エラーが発生しました`))
       }
     }
   }
@@ -135,7 +136,7 @@ export function GenerationTaskEditableCard(props: Props) {
    */
   const onDeleteTask = async () => {
     if (props.taskNanoid === null) {
-      toast("削除に失敗しました。")
+      toast(t`削除に失敗しました。`)
       return
     }
 
@@ -147,12 +148,12 @@ export function GenerationTaskEditableCard(props: Props) {
           },
         },
       })
-      toast("削除しました。")
+      toast(t`削除しました。`)
       if (props.onDelete) {
         props.onDelete(props.taskNanoid)
       }
     } catch (_e) {
-      toast("削除に失敗しました。")
+      toast(t`削除に失敗しました。`)
     }
   }
 
@@ -171,22 +172,22 @@ export function GenerationTaskEditableCard(props: Props) {
       if (typeof window !== "undefined") {
         window.dispatchEvent(new CustomEvent("generation:task-requested"))
       }
-      toast("予約タスクをキャンセルしました")
+      toast(t`予約タスクをキャンセルしました`)
     } catch (error) {
       if (error instanceof Error) {
-        toast(error.message)
+        toast(toLocalizedErrorMessage(i18n, error, t`エラーが発生しました`))
       }
     }
   }
 
   const onRetryTask = async () => {
     if (generationMaintenance.enabled) {
-      toast("画像生成はメンテナンス中です")
+      toast(t`画像生成はメンテナンス中です`)
       return
     }
 
     if (props.taskNanoid === null) {
-      toast("リトライ対象が見つかりません。")
+      toast(t`リトライ対象が見つかりません。`)
       return
     }
 
@@ -205,7 +206,7 @@ export function GenerationTaskEditableCard(props: Props) {
         props.task.generationType === "IMAGE_TO_IMAGE" &&
         !props.task.t2tImageUrl
       ) {
-        toast("この履歴は参照画像付きリトライに未対応です。")
+        toast(t`この履歴は参照画像付きリトライに未対応です。`)
         return
       }
 
@@ -280,16 +281,16 @@ export function GenerationTaskEditableCard(props: Props) {
         })
       }
 
-      toast("リトライをリクエストしました")
+      toast(t`リトライをリクエストしました`)
 
       if (typeof window !== "undefined") {
         window.dispatchEvent(new CustomEvent("generation:task-requested"))
       }
     } catch (error) {
       if (error instanceof Error) {
-        toast(error.message)
+        toast(toLocalizedErrorMessage(i18n, error, t`リトライに失敗しました。`))
       } else {
-        toast("リトライに失敗しました。")
+        toast(t`リトライに失敗しました。`)
       }
     }
   }
@@ -352,8 +353,8 @@ export function GenerationTaskEditableCard(props: Props) {
     const isGeminiTask =
       props.task.model.type === "GEMINI" || props.task.model.type === "SD5"
     const errorDescription = isGeminiTask
-      ? "コイン消費なしで同じ条件の再リクエストができます。Nano Banana は Google の安全フィルターで止められることがあります。続けて失敗するときはプロンプトの表現を変えてお試しください。"
-      : "画像の生成に失敗しました。コイン消費なしで同じ条件の再リクエストができます。"
+      ? t`コイン消費なしで同じ条件の再リクエストができます。Nano Banana は Google の安全フィルターで止められることがあります。続けて失敗するときはプロンプトの表現を変えてお試しください。`
+      : t`画像の生成に失敗しました。コイン消費なしで同じ条件の再リクエストができます。`
 
     return (
       // 正方形の枠に収める。枠が小さいときは説明を省いて、印とリトライだけにする
@@ -391,10 +392,10 @@ export function GenerationTaskEditableCard(props: Props) {
             <CoinIcon className="h-3.5 w-3.5 shrink-0" />
             <span className="truncate">
               {isRetrying
-                ? "リトライ中..."
+                ? t`リトライ中...`
                 : isCompactTile
                   ? "0"
-                  : "0でリトライ"}
+                  : t`0でリトライ`}
             </span>
           </Button>
           {props.isSelectDisabled && (

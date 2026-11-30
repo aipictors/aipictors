@@ -1,3 +1,5 @@
+import { msg } from "@lingui/core/macro"
+import { getLinguiI18nForLang } from "~/lib/i18n/lingui"
 import { useLingui } from "@lingui/react/macro"
 import { useQuery } from "@apollo/client/index"
 import type { HeadersFunction, LoaderFunctionArgs } from "@remix-run/cloudflare"
@@ -78,7 +80,13 @@ export async function loader(props: LoaderFunctionArgs) {
 
 export const meta: MetaFunction<typeof loader> = (props) => {
   if (!props.data) {
-    return [{ title: "シリーズ" }]
+    return [
+      {
+        title: getLinguiI18nForLang(props.params.lang)._(
+          msg({ message: "シリーズ", context: "meta" }),
+        ),
+      },
+    ]
   }
 
   const album = props.data.album

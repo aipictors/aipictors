@@ -1,3 +1,6 @@
+import type { I18n } from "@lingui/core"
+import { msg } from "@lingui/core/macro"
+
 /**
  * 実績のシェア（カード画像・シェア用 URL・各 SNS の投稿画面）
  */
@@ -35,16 +38,25 @@ export function toAchievementSharePageUrl(props: {
   return `${SITE_ORIGIN}/achievements?${params.toString()}`
 }
 
-export function toAchievementShareText(props: {
-  level: number
-  unlockedCount: number
-  totalCount: number
-  highlightName?: string | null
-}) {
-  if (props.highlightName) {
-    return `Aipictorsで実績「${props.highlightName}」を達成しました🏅（実績 ${props.unlockedCount}/${props.totalCount}・Lv.${props.level}）\n#Aipictors #Aipictors実績`
+/** シェアの文（画面の言語で書く） */
+export function toAchievementShareText(
+  i18n: I18n,
+  props: {
+    level: number
+    unlockedCount: number
+    totalCount: number
+    highlightName?: string | null
+  },
+) {
+  const { level, unlockedCount, totalCount, highlightName } = props
+  if (highlightName) {
+    return i18n._(
+      msg`Aipictorsで実績「${highlightName}」を達成しました🏅（実績 ${unlockedCount}/${totalCount}・Lv.${level}）\n#Aipictors #Aipictors実績`,
+    )
   }
-  return `Aipictorsの実績 ${props.unlockedCount}/${props.totalCount} を達成！実績レベル Lv.${props.level}🏅\n#Aipictors #Aipictors実績`
+  return i18n._(
+    msg`Aipictorsの実績 ${unlockedCount}/${totalCount} を達成！実績レベル Lv.${level}🏅\n#Aipictors #Aipictors実績`,
+  )
 }
 
 export function toShareIntentUrls(props: { text: string; url: string }) {

@@ -64,7 +64,7 @@ export function GachaPerformance(props: Props): React.ReactNode {
       <div className="absolute top-[max(12px,env(safe-area-inset-top))] right-3 flex gap-2">
         <button
           type="button"
-          aria-label={isMuted ? "音を出す" : "音を消す"}
+          aria-label={isMuted ? t`音を出す` : t`音を消す`}
           className="rounded-full bg-black/40 px-3 py-1.5 font-bold text-sm backdrop-blur"
           onClick={() => {
             gachaSound.setMuted(!isMuted)
@@ -165,6 +165,7 @@ function GachaResultActions(props: {
 
 /** 結果を画像にして共有する。画像は出た時点で作っておく（押した瞬間に共有シートを開くため） */
 function GachaShareButton(props: { items: readonly GachaItem[] }) {
+  const { t, i18n } = useLingui()
   const [image, setImage] = useState<Blob | null>(null)
   const [isReady, setIsReady] = useState(false)
   const [notice, setNotice] = useState<string | null>(null)
@@ -172,7 +173,7 @@ function GachaShareButton(props: { items: readonly GachaItem[] }) {
   useEffect(() => {
     let cancelled = false
     setIsReady(false)
-    renderGachaShareImage(props.items)
+    renderGachaShareImage(i18n, props.items)
       .catch(() => null)
       .then((blob) => {
         if (cancelled) return
@@ -190,14 +191,14 @@ function GachaShareButton(props: { items: readonly GachaItem[] }) {
       disabled={!isReady}
       className="flex-1 rounded-2xl border-2 border-pink-200 bg-gradient-to-r from-pink-500 to-violet-500 py-3 font-bold text-base text-white disabled:opacity-60"
       onClick={async () => {
-        const result = await shareGachaResult(props.items, image)
+        const result = await shareGachaResult(i18n, props.items, image)
         if (result === "fallback" && image) {
-          setNotice("画像を保存しました")
+          setNotice(t`画像を保存しました`)
           window.setTimeout(() => setNotice(null), 2500)
         }
       }}
     >
-      {notice ?? (isReady ? "結果をシェア" : "画像を準備中…")}
+      {notice ?? (isReady ? t`結果をシェア` : t`画像を準備中…`)}
     </button>
   )
 }
@@ -306,8 +307,8 @@ function GachaUniqueAnnouncement(props: { items: readonly GachaItem[] }) {
     return () => window.clearTimeout(timer)
   }, [])
   if (won.length === 0 || !isOpen) return null
-  const names = won.map((item) => `「${item.name}」`).join("")
-  const ticker = `世界でひとりだけの UUR ${names} を獲得しました　★　`
+  const names = won.map((item) => t`「${item.name}」`).join("")
+  const ticker = t`世界でひとりだけの UUR ${names} を獲得しました　★　`
   return (
     // biome-ignore lint/a11y/useKeyWithClickEvents: 押すと閉じる（閉じなくても結果の操作はできる）
     // biome-ignore lint/a11y/noStaticElementInteractions: 同上

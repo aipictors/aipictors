@@ -1,3 +1,6 @@
+import type { MessageDescriptor } from "@lingui/core"
+import { msg } from "@lingui/core/macro"
+
 /**
  * 本のように読む画面の設定・しおり・続きの位置（この端末の localStorage に保存する）
  */
@@ -38,11 +41,12 @@ export type ReaderProgress = {
 
 export const FONT_SIZES = [14, 15, 16, 17, 18, 20, 22, 24, 27, 30] as const
 
-export const FONT_LABELS: Record<ReaderFont, string> = {
-  shippori: "しっぽり",
-  mincho: "明朝",
-  gothic: "ゴシック",
-  maru: "丸ゴシック",
+/** 書体の名前（表示するときに i18n._ で引く） */
+export const FONT_LABELS: Record<ReaderFont, MessageDescriptor> = {
+  shippori: msg({ message: "しっぽり", context: "Font" }),
+  mincho: msg({ message: "明朝", context: "Font" }),
+  gothic: msg({ message: "ゴシック", context: "Font" }),
+  maru: msg({ message: "丸ゴシック", context: "Font" }),
 }
 
 export const FONT_FAMILIES: Record<ReaderFont, string> = {

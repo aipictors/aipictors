@@ -1,3 +1,5 @@
+import type { I18n, MessageDescriptor } from "@lingui/core"
+import { msg } from "@lingui/core/macro"
 import { Trans, useLingui } from "@lingui/react/macro"
 import { UserMarkdown } from "~/components/user-markdown"
 import { useQueryClient } from "@tanstack/react-query"
@@ -61,6 +63,7 @@ import {
   toResizedImageSrcSet,
   toResizedImageUrl,
 } from "~/utils/resized-image-url"
+import { toLocalizedErrorMessage } from "~/utils/localized-error-message"
 
 type Props = {
   id: string
@@ -72,19 +75,19 @@ type Props = {
 /**
  * 公開日（日本時間の「MM月dd日」）。サーバー（UTC）とブラウザで同じ文字列になるよう時差を固定で足す
  */
-const toJstMonthDayText = (unixSeconds: number) => {
+const toJstMonthDay = (unixSeconds: number) => {
   const date = new Date((unixSeconds + 9 * 60 * 60) * 1000)
   const month = String(date.getUTCMonth() + 1).padStart(2, "0")
   const day = String(date.getUTCDate()).padStart(2, "0")
-  return `${month}月${day}日`
+  return { month, day }
 }
 
-const copyText = async (text: string, label: string) => {
+const copyText = async (i18n: I18n, text: string, label: string) => {
   try {
     await navigator.clipboard.writeText(text)
-    toast(`${label}をコピーしました`)
+    toast(i18n._(msg`${label}をコピーしました`))
   } catch {
-    toast("コピーできませんでした")
+    toast(i18n._(msg`コピーできませんでした`))
   }
 }
 
@@ -109,17 +112,24 @@ const civitaiCreatorUrl = (
  * 作者のライセンス（Civitai の許可の設定）の要点
  */
 const licenseItems = (license: NonNullable<UserModel["sourceLicense"]>) => {
-  const items: Array<{ label: string; ok: boolean | null }> = [
+  const items: Array<{
+    key: string
+    label: MessageDescriptor
+    ok: boolean | null
+  }> = [
     {
-      label: "作者名の表記なしで使う",
+      key: "noCredit",
+      label: msg`作者名の表記なしで使う`,
       ok: license.allowNoCredit,
     },
     {
-      label: "生成した画像の販売",
+      key: "commercialImage",
+      label: msg`生成した画像の販売`,
       ok: license.allowCommercialUse.includes("Image"),
     },
     {
-      label: "マージなどの派生モデル",
+      key: "derivatives",
+      label: msg`マージなどの派生モデル`,
       ok: license.allowDerivatives,
     },
   ]
@@ -130,9 +140,10 @@ const licenseItems = (license: NonNullable<UserModel["sourceLicense"]>) => {
  * 作者・出典・ライセンス。登録者と作者が違うことがわかるように、必ず表示する
  */
 function UserModelSource(props: { model: UserModel; isOwner: boolean }) {
-  const { t } = useLingui()
+  const { t, i18n } = useLingui()
   const { model } = props
   const baseNote = unsupportedBaseNoteText(
+    i18n,
     model.baseModel,
     model.sourceBaseModel,
   )
@@ -195,27 +206,30 @@ function UserModelSource(props: { model: UserModel; isOwner: boolean }) {
         <p className="flex gap-1.5 text-amber-700 dark:text-amber-400">
           <AlertTriangleIcon className="mt-0.5 size-3.5 shrink-0" />
           {props.isOwner
-            ? "作者・出典が登録されていません。「編集」から作者を登録してください"
-            : "作者・出典が登録されていません。登録者がこのモデルの作者とは限りません"}
+            ? t`作者・出典が登録されていません。「編集」から作者を登録してください`
+            : t`作者・出典が登録されていません。登録者がこのモデルの作者とは限りません`}
         </p>
       )}
       {model.sourceLicense && (
         <div className="space-y-1">
           <p className="text-muted-foreground">{t`作者のライセンス`}</p>
           <ul className="flex flex-wrap gap-1.5">
-            {licenseItems(model.sourceLicense).map((item) => (
-              <li
-                key={item.label}
-                className={cn(
-                  "rounded-full border px-2 py-0.5",
-                  item.ok
-                    ? "border-emerald-500/40 text-emerald-700 dark:text-emerald-400"
-                    : "border-rose-500/40 text-rose-700 dark:text-rose-400",
-                )}
-              >
-                {item.label}: {item.ok ? "可" : "不可"}
-              </li>
-            ))}
+            {licenseItems(model.sourceLicense).map((item) => {
+              const licenseLabel = i18n._(item.label)
+              return (
+                <li
+                  key={item.key}
+                  className={cn(
+                    "rounded-full border px-2 py-0.5",
+                    item.ok
+                      ? "border-emerald-500/40 text-emerald-700 dark:text-emerald-400"
+                      : "border-rose-500/40 text-rose-700 dark:text-rose-400",
+                  )}
+                >
+                  {item.ok ? t`${licenseLabel}: 可` : t`${licenseLabel}: 不可`}
+                </li>
+              )
+            })}
           </ul>
           <p className="text-muted-foreground">
             {t`詳しい条件は元のモデルのページで確認してください`}
@@ -252,7 +266,7 @@ function StatItem(props: {
  * みんなのモデルの詳細
  */
 export function UserModelDetail(props: Props) {
-  const { t } = useLingui()
+  const { t, i18n } = useLingui()
   const authContext = useContext(AuthContext)
   const { data: pickup } = useUserModelPickup()
   const navigate = useNavigate()
@@ -279,9 +293,11 @@ export function UserModelDetail(props: Props) {
         <ImageOffIcon className="size-10 text-muted-foreground" />
         <p className="font-semibold">{t`モデルが見つかりませんでした`}</p>
         <p className="text-muted-foreground text-sm">
-          {query.error instanceof Error
-            ? query.error.message
-            : "削除されたか、URL が間違っている可能性があります"}
+          {toLocalizedErrorMessage(
+            i18n,
+            query.error,
+            t`削除されたか、URL が間違っている可能性があります`,
+          )}
         </p>
         <Button asChild variant="outline" className="rounded-full">
           <Link to="/models">{t`モデル一覧へ`}</Link>
@@ -302,6 +318,23 @@ export function UserModelDetail(props: Props) {
   const isReady = model.status === "READY"
 
   const loraTag = `<lora:${toUserLoraName(model.id)}:${weight}>`
+  const modelName = model.name
+  const modelKind = kindLabel(model.kind)
+  const sampleImageAlt = t`${modelName}のサンプル画像`
+  const sourceBaseModel =
+    model.baseModel === "OTHER" && model.sourceBaseModel
+      ? model.sourceBaseModel
+      : null
+  const aboutBaseModel =
+    sourceBaseModel ?? baseModelLabel(model.baseModel, i18n)
+  const aboutTriggerWords = triggerWords.slice(0, 5).join("」「")
+  const useCount = formatCount(model.useCount)
+  const sourceSite = model.sourceUrl ? sourceSiteName(model.sourceUrl) : null
+  const importSource = sourceSite ?? "URL"
+  const sourceCreator = model.sourceCreator || null
+  const createdAt = model.createdAt ? toJstMonthDay(model.createdAt) : null
+  const createdMonth = createdAt?.month ?? ""
+  const createdDay = createdAt?.day ?? ""
 
   return (
     <div className="mx-auto w-full max-w-(--breakpoint-xl) px-3 py-4 md:px-6 md:py-6">
@@ -333,8 +366,7 @@ export function UserModelDetail(props: Props) {
           <div>
             {model.status === "UPLOADING" && model.importStatus && (
               <p>
-                {model.sourceUrl ? sourceSiteName(model.sourceUrl) : "URL"}{" "}
-                {t`から取り込み中です。完了すると生成に使えるようになります（大きなモデルは少し時間がかかります）`}
+                {t`${importSource} から取り込み中です。完了すると生成に使えるようになります（大きなモデルは少し時間がかかります）`}
               </p>
             )}
             {model.status === "UPLOADING" && !model.importStatus && (
@@ -374,7 +406,7 @@ export function UserModelDetail(props: Props) {
                   src={toResizedImageUrl(mainImage, 1280)}
                   srcSet={toResizedImageSrcSet(mainImage, { minWidth: 480 })}
                   sizes="(min-width: 1024px) calc(100vw - 460px), 100vw"
-                  alt={`${model.name}のサンプル画像`}
+                  alt={sampleImageAlt}
                   fetchPriority="high"
                   className="relative max-h-full max-w-full object-contain"
                 />
@@ -400,7 +432,7 @@ export function UserModelDetail(props: Props) {
                 >
                   <img
                     src={url}
-                    alt={`${model.name}のサンプル画像`}
+                    alt={sampleImageAlt}
                     className="size-full object-cover"
                     loading="lazy"
                   />
@@ -454,7 +486,7 @@ export function UserModelDetail(props: Props) {
             <StatItem
               icon={<CalendarIcon className="size-3" />}
               label={t`公開日`}
-              value={model.createdAt ? toJstMonthDayText(model.createdAt) : "-"}
+              value={createdAt ? t`${createdMonth}月${createdDay}日` : "-"}
             />
           </div>
 
@@ -490,7 +522,7 @@ export function UserModelDetail(props: Props) {
               <Button
                 variant="outline"
                 className="rounded-xl"
-                onClick={() => copyText(loraTag, "LoRA タグ")}
+                onClick={() => copyText(i18n, loraTag, t`LoRA タグ`)}
               >
                 <CopyIcon className="mr-1.5 size-4" />
                 <code className="truncate text-xs">{loraTag}</code>
@@ -507,7 +539,7 @@ export function UserModelDetail(props: Props) {
                     type="button"
                     className="text-primary hover:underline"
                     onClick={() =>
-                      copyText(triggerWords.join(", "), "トリガーワード")
+                      copyText(i18n, triggerWords.join(", "), t`トリガーワード`)
                     }
                   >
                     {t`すべてコピー`}
@@ -518,7 +550,7 @@ export function UserModelDetail(props: Props) {
                     <button
                       key={word}
                       type="button"
-                      onClick={() => copyText(word, `「${word}」`)}
+                      onClick={() => copyText(i18n, word, t`「${word}」`)}
                       className="rounded-md bg-secondary px-2 py-1 font-mono text-xs hover:bg-secondary/70"
                     >
                       {word}
@@ -558,8 +590,8 @@ export function UserModelDetail(props: Props) {
                 {model.recommendedSettings.source && (
                   <dd className="text-muted-foreground text-xs">
                     {model.recommendedSettings.source === "civitai"
-                      ? "Civitai の作例の生成情報から自動で作成"
-                      : "ベースモデルの定番の設定（自動）"}
+                      ? t`Civitai の作例の生成情報から自動で作成`
+                      : t`ベースモデルの定番の設定（自動）`}
                   </dd>
                 )}
                 <dd className="text-muted-foreground text-xs">
@@ -570,14 +602,16 @@ export function UserModelDetail(props: Props) {
             <div className="flex items-center justify-between p-4">
               <dt className="text-muted-foreground text-xs">{t`ベースモデル`}</dt>
               <dd className="font-semibold">
-                {model.baseModel === "OTHER" && model.sourceBaseModel
-                  ? `その他（${model.sourceBaseModel}）`
-                  : baseModelLabel(model.baseModel)}
+                {sourceBaseModel
+                  ? t`その他（${sourceBaseModel}）`
+                  : baseModelLabel(model.baseModel, i18n)}
               </dd>
             </div>
             <div className="flex items-center justify-between p-4">
               <dt className="text-muted-foreground text-xs">{t`年齢区分`}</dt>
-              <dd className="font-semibold">{ratingLabel(model.rating)}</dd>
+              <dd className="font-semibold">
+                {ratingLabel(model.rating, i18n)}
+              </dd>
             </div>
             {model.tags.length > 0 && (
               <div className="space-y-2 p-4">
@@ -675,26 +709,18 @@ export function UserModelDetail(props: Props) {
           <Trans>{model.name}について</Trans>
         </h2>
         <p className="text-muted-foreground text-sm leading-relaxed">
-          {`${model.name}は${
-            model.baseModel === "OTHER" && model.sourceBaseModel
-              ? model.sourceBaseModel
-              : baseModelLabel(model.baseModel)
-          }向けの${kindLabel(model.kind)}です。`}
+          {t`${modelName}は${aboutBaseModel}向けの${modelKind}です。`}
           {triggerWords.length > 0 &&
-            `トリガーワード「${triggerWords.slice(0, 5).join("」「")}」をプロンプトに入れて使います。`}
-          {model.kind === "LORA" && `推奨ウェイトは${weight}です。`}
-          {`Aipictors の画像生成で「このモデルで生成」を押すとそのまま使えます${
-            model.useCount > 0
-              ? `（これまでに${formatCount(model.useCount)}回使われています）`
-              : ""
-          }。`}
-          {model.sourceUrl &&
-            `元のモデルは${sourceSiteName(model.sourceUrl)}で公開されています${
-              model.sourceCreator ? `（作者: ${model.sourceCreator}）` : ""
-            }。`}
-          {!model.sourceUrl &&
-            model.sourceCreator &&
-            `作者は${model.sourceCreator}です。`}
+            t`トリガーワード「${aboutTriggerWords}」をプロンプトに入れて使います。`}
+          {model.kind === "LORA" && t`推奨ウェイトは${weight}です。`}
+          {model.useCount > 0
+            ? t`Aipictors の画像生成で「このモデルで生成」を押すとそのまま使えます（これまでに${useCount}回使われています）。`
+            : t`Aipictors の画像生成で「このモデルで生成」を押すとそのまま使えます。`}
+          {sourceSite &&
+            (sourceCreator
+              ? t`元のモデルは${sourceSite}で公開されています（作者: ${sourceCreator}）。`
+              : t`元のモデルは${sourceSite}で公開されています。`)}
+          {!sourceSite && sourceCreator && t`作者は${sourceCreator}です。`}
         </p>
       </section>
 
@@ -707,7 +733,7 @@ export function UserModelDetail(props: Props) {
           <div className="mb-4 flex items-end justify-between gap-3">
             <h2 id="related-models-heading" className="font-bold text-lg">
               <Trans>
-                {baseModelLabel(model.baseModel)}の{kindLabel(model.kind)}
+                {baseModelLabel(model.baseModel, i18n)}の{kindLabel(model.kind)}
                 をもっと見る
               </Trans>
             </h2>

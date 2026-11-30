@@ -105,7 +105,7 @@ export function UserModelWorksSection(props: Props) {
             onClick={() => void onMore()}
           >
             {isFetchingMore && <Loader2Icon className="size-4 animate-spin" />}
-            もっと見る
+            {t({ message: "もっと見る", context: "Load more" })}
           </Button>
         </div>
       )}

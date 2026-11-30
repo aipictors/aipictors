@@ -14,7 +14,7 @@ import { PostImageFormInput } from "~/routes/($lang)._main.new.image/components/
 import { SuccessCreatedWorkDialog } from "~/routes/($lang)._main.new.image/components/success-created-work-dialog"
 import { postImageFormInputReducer } from "~/routes/($lang)._main.new.image/reducers/post-image-form-input-reducer"
 import { postImageFormReducer } from "~/routes/($lang)._main.new.image/reducers/post-image-form-reducer"
-import { vPostImageForm } from "~/routes/($lang)._main.new.image/validations/post-image-form"
+import { createPostImageFormSchema } from "~/routes/($lang)._main.new.image/validations/post-image-form"
 import { EditImageFormUploader } from "~/routes/($lang)._main.posts.$post.image.edit._index/components/edit-image-form-uploader"
 import { useEditImageSubmit } from "~/routes/($lang)._main.posts.$post.image.edit._index/hooks/use-edit-image-submit"
 import {
@@ -52,7 +52,7 @@ export const headers: HeadersFunction = () => ({
 export default function EditImage() {
   const authContext = useContext(AuthContext)
 
-  const { t } = useLingui()
+  const { t, i18n } = useLingui()
 
   const data = useLoaderData<typeof loader>()
 
@@ -169,7 +169,7 @@ export default function EditImage() {
     },
   })
 
-  const formResult = safeParse(vPostImageForm, {
+  const formResult = safeParse(createPostImageFormSchema(i18n), {
     title: inputState.title,
     caption: inputState.caption,
     enTitle: inputState.enTitle,
@@ -256,13 +256,12 @@ export default function EditImage() {
     useCallback(
       (event) => {
         if (state) {
-          const confirmationMessage =
-            "ページ遷移すると変更が消えますが問題無いですか？"
+          const confirmationMessage = t`ページ遷移すると変更が消えますが問題無いですか？`
           event.returnValue = confirmationMessage
           return confirmationMessage
         }
       },
-      [state],
+      [state, t],
     ),
   )
 
@@ -342,7 +341,7 @@ export default function EditImage() {
           type="submit"
           onClick={onPost}
         >
-          {"更新"}
+          {t({ message: "更新", context: "Update" })}
         </Button>
       </div>
       <SuccessCreatedWorkDialog
@@ -360,7 +359,7 @@ export default function EditImage() {
       <CreatingWorkDialog
         progress={state.progress}
         isOpen={state.progress !== 0 && state.progress !== 100}
-        text={"更新中"}
+        text={t`更新中`}
       />
     </div>
   ) : (

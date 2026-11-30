@@ -1,3 +1,5 @@
+import type { I18n } from "@lingui/core"
+import { msg } from "@lingui/core/macro"
 import {
   type GachaItem,
   type GachaRarity,
@@ -80,6 +82,7 @@ const fitText = (g: CanvasRenderingContext2D, text: string, max: number) => {
 
 /** 結果の画像（1080×1350、PNG） */
 export async function renderGachaShareImage(
+  i18n: I18n,
   items: readonly GachaItem[],
 ): Promise<Blob | null> {
   const canvas = document.createElement("canvas")
@@ -149,7 +152,9 @@ export async function renderGachaShareImage(
   g.shadowColor = "rgba(255,122,217,.8)"
   g.shadowBlur = 24
   g.fillText(
-    items.length > 1 ? `ガチャ ${items.length}連の結果` : "ガチャの結果",
+    items.length > 1
+      ? i18n._(msg`ガチャ ${items.length}連の結果`)
+      : i18n._(msg`ガチャの結果`),
     WIDTH / 2,
     110,
   )
@@ -270,15 +275,20 @@ export async function renderGachaShareImage(
 }
 
 /** 共有する文（いちばん上のレア度の景品を書く） */
-export function gachaShareText(items: readonly GachaItem[]): string {
+export function gachaShareText(
+  i18n: I18n,
+  items: readonly GachaItem[],
+): string {
   const best = [...items].sort(
     (a, b) => gachaRarityRank(b.rarity) - gachaRarityRank(a.rarity),
   )[0]
   const head =
     items.length > 1
-      ? `Aipictorsのガチャ${items.length}連を引いたよ！`
-      : "Aipictorsのガチャを引いたよ！"
-  const body = best ? `${best.rarity}「${best.name}」が出た✨` : ""
+      ? i18n._(msg`Aipictorsのガチャ${items.length}連を引いたよ！`)
+      : i18n._(msg`Aipictorsのガチャを引いたよ！`)
+  const body = best
+    ? i18n._(msg`${best.rarity}「${best.name}」が出た✨`)
+    : ""
   return `${head}${body}\n#Aipictors #ぴくたーガチャ`
 }
 
@@ -287,10 +297,11 @@ export function gachaShareText(items: readonly GachaItem[]): string {
  * 押した瞬間に呼ぶこと（画像は先に作っておく）
  */
 export async function shareGachaResult(
+  i18n: I18n,
   items: readonly GachaItem[],
   image: Blob | null,
 ): Promise<"shared" | "fallback" | "cancelled"> {
-  const text = gachaShareText(items)
+  const text = gachaShareText(i18n, items)
   const file = image
     ? new File([image], "aipictors-gacha.png", { type: "image/png" })
     : null

@@ -1,3 +1,4 @@
+import { useLingui } from "@lingui/react/macro"
 import { useState } from "react"
 import { Button } from "~/components/ui/button"
 import {
@@ -18,6 +19,7 @@ type Props = {
  * 履歴メモ設定ダイアログ
  */
 export function GenerationMemoItemContents(props: Props) {
+  const { t } = useLingui()
   const [isOpen, setIsOpen] = useState<boolean>(false)
 
   const closeDialog = () => {
@@ -72,7 +74,7 @@ export function GenerationMemoItemContents(props: Props) {
       >
         <DialogContent>
           <DialogHeader />
-          <div>{"保存したプリセットは復元できます"}</div>
+          <div>{t`保存したプリセットは復元できます`}</div>
           <ScrollArea className="h-full">
             <GenerationConfigMemoUpdateContent
               refetchMemos={props.refetchMemos}
@@ -87,7 +89,7 @@ export function GenerationMemoItemContents(props: Props) {
                 closeDialog()
               }}
             >
-              {"閉じる"}
+              {t`閉じる`}
             </Button>
           </DialogFooter>
         </DialogContent>

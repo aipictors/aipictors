@@ -1,3 +1,4 @@
+import { useLingui } from "@lingui/react/macro"
 import { toast } from "sonner"
 import {
   AlertDialog,
@@ -22,29 +23,30 @@ type Props = {
  * ログアウト・ダイアログ
  */
 export function LogoutDialogLegacy(props: Props): React.ReactNode {
+  const { t } = useLingui()
   const handleLogout = async () => {
     await logoutFirebase()
     props.onClose()
     resetCookieLoginToken()
-    toast("ログアウトしました。")
+    toast(t`ログアウトしました。`)
   }
 
   return (
     <AlertDialog open={props.isOpen} onOpenChange={props.onClose}>
       <AlertDialogContent>
         <AlertDialogHeader>
-          <AlertDialogTitle>{"本当にログアウトしますか？"}</AlertDialogTitle>
+          <AlertDialogTitle>{t`本当にログアウトしますか？`}</AlertDialogTitle>
         </AlertDialogHeader>
         <AlertDialogDescription>
-          {
-            "ログアウトすると、再度ログインするまでアップロードやコメントができなくなります。"
-          }
+          {t`ログアウトすると、再度ログインするまでアップロードやコメントができなくなります。`}
         </AlertDialogDescription>
         <AlertDialogFooter>
           <AlertDialogCancel onClick={props.onClose}>
-            {"やめとく"}
+            {t`やめとく`}
           </AlertDialogCancel>
-          <AlertDialogAction onClick={handleLogout}>{"はい"}</AlertDialogAction>
+          <AlertDialogAction
+            onClick={handleLogout}
+          >{t`はい`}</AlertDialogAction>
         </AlertDialogFooter>
       </AlertDialogContent>
     </AlertDialog>

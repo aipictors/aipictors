@@ -27,7 +27,7 @@ type Props = {
  * 様々なフィルターを選択・プレビュー・適用できる
  */
 export function ImageFilterPanel(props: Props): React.ReactNode {
-  const { t } = useLingui()
+  const { t, i18n } = useLingui()
   const {
     isOpen,
     onClose,
@@ -48,7 +48,7 @@ export function ImageFilterPanel(props: Props): React.ReactNode {
   // フィルターカテゴリー定義
   const filterCategories = {
     lens: {
-      title: "レンズフィルター",
+      title: t`レンズフィルター`,
       filters: [
         "warming_85",
         "warming_lba",
@@ -58,7 +58,7 @@ export function ImageFilterPanel(props: Props): React.ReactNode {
       ] as FilterType[],
     },
     color: {
-      title: "カラーフィルター",
+      title: t`カラーフィルター`,
       filters: [
         "red",
         "orange",
@@ -77,7 +77,7 @@ export function ImageFilterPanel(props: Props): React.ReactNode {
       ] as FilterType[],
     },
     other: {
-      title: "その他",
+      title: t({ message: "その他", context: "Other" }),
       filters: [
         "sharpen",
         "noise",
@@ -204,7 +204,7 @@ export function ImageFilterPanel(props: Props): React.ReactNode {
                           onMouseEnter={() => handleFilterHover(filterType)}
                           onMouseLeave={() => handleFilterHover(null)}
                         >
-                          {getFilterDisplayName(filterType)}
+                          {getFilterDisplayName(i18n, filterType)}
                         </Button>
                       ))}
                     </div>
@@ -240,7 +240,8 @@ export function ImageFilterPanel(props: Props): React.ReactNode {
                         variant="secondary"
                         className="text-xs"
                       >
-                        {getFilterDisplayName(filter.type)} ({filter.intensity}
+                        {getFilterDisplayName(i18n, filter.type)} (
+                        {filter.intensity}
                         %)
                       </Badge>
                     ))}
@@ -286,6 +287,7 @@ export function ImageFilterPanel(props: Props): React.ReactNode {
                 <div className="text-gray-600 text-sm">
                   {t`プレビュー中:`}{" "}
                   {getFilterDisplayName(
+                    i18n,
                     selectedFilter || (hoveredFilter as FilterType),
                   )}
                 </div>

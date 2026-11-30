@@ -213,7 +213,7 @@ export function PostFormItemDraggableImages(props: Props) {
         })
         props.onChangeItems([...props.items])
         updateThumbnail()
-        toast("画像をクリップボードから貼り付けました")
+        toast(tl`画像をクリップボードから貼り付けました`)
         await nextFrame()
       } catch (error) {
         console.error(error)
@@ -643,7 +643,7 @@ export function PostFormItemDraggableImages(props: Props) {
               {tl`1枚${maxSizeLabel}以内、最大200枚`}
             </p>
             <p className="text-center text-sm">
-              {"クリップボードから貼り付けも可能"}
+              {tl`クリップボードから貼り付けも可能`}
             </p>
           </div>
         )}

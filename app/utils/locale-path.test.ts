@@ -67,6 +67,25 @@ describe("日本語だけのページ（解説記事）", () => {
     expect(urls.canonical).toBe(`${SITE_URL}/guides/prompt-basics`)
   })
 
+  test("過去のイベントの特設ページも日本語だけ", () => {
+    for (const path of [
+      "/es/events/aipictors-3rd-anniversary",
+      "/en/events/wakiaiai4",
+      "/zh-hant/events/halloween-2025",
+    ]) {
+      const urls = buildAlternateLocaleUrls(path, SITE_URL)
+      expect(urls.isJaOnly).toBe(true)
+      expect(urls.hasLocaleAlternates).toBe(false)
+      expect(urls.canonical).toBe(
+        `${SITE_URL}${path.replace(/^\/[^/]+/, "")}`,
+      )
+    }
+    expect(
+      buildAlternateLocaleUrls("/es/events/aipictors-4th-anniversary", SITE_URL)
+        .isJaOnly,
+    ).toBe(false)
+  })
+
   test("ほかのページは今までどおり", () => {
     const urls = buildAlternateLocaleUrls("/en/prompts/tags/猫耳", SITE_URL)
     expect(urls.isJaOnly).toBe(false)

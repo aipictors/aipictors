@@ -1,5 +1,5 @@
 import { msg } from "@lingui/core/macro"
-import { useLingui } from "@lingui/react/macro"
+import { Trans, useLingui } from "@lingui/react/macro"
 import type { MetaFunction } from "@remix-run/cloudflare"
 import { useLocation, useSearchParams } from "@remix-run/react"
 import { ChevronLeft, Loader2, ShieldCheck } from "lucide-react"
@@ -18,7 +18,6 @@ import { useContentMode } from "~/hooks/use-content-mode"
 import { useLocale } from "~/hooks/use-locale"
 import { Link, useNavigate } from "~/lib/app/locale-router"
 import { getLinguiI18nForLang } from "~/lib/i18n/lingui"
-import { DEFAULT_LOCALE } from "~/lib/i18n/locales"
 import {
   type OpenRequestConfig,
   openRequestErrorMessage,
@@ -158,7 +157,6 @@ export default function NewOpenRequestPage() {
   const minCoins = config?.minCoins ?? 100
   const maxCoins = config?.maxCoins ?? 100000
   const feeRate = (config?.feePpm ?? 100000) / 1000000
-  const isDefaultLocale = i18n.locale === DEFAULT_LOCALE
   const minCoinsText = formatCoins(minCoins, locale)
   const maxCoinsText = formatCoins(maxCoins, locale)
   const feePercent = Math.round(feeRate * 100)
@@ -371,8 +369,12 @@ export default function NewOpenRequestPage() {
           <ShieldCheck className="mt-0.5 size-3.5 shrink-0" />
           {tl`報酬は採用まで預かりになります。提案が届く前なら取り下げられ、全額戻ります。届いた提案はみんなが見られます。`}
         </p>
-        <label className="flex items-start gap-2 text-sm">
+        <label
+          htmlFor="open-request-terms-agreement"
+          className="flex items-start gap-2 text-sm"
+        >
           <Checkbox
+            id="open-request-terms-agreement"
             checked={draft.agreed}
             onCheckedChange={(v) =>
               setDraft((d) => ({ ...d, agreed: v === true }))
@@ -380,11 +382,12 @@ export default function NewOpenRequestPage() {
             className="mt-0.5"
           />
           <span>
-            {isDefaultLocale ? null : "I agree to the "}
-            <Link to="/requests/terms" target="_blank" className="underline">
-              {tl`有料リクエスト規約`}
-            </Link>
-            {isDefaultLocale ? "に同意します" : null}
+            <Trans>
+              <Link to="/requests/terms" target="_blank" className="underline">
+                有料リクエスト規約
+              </Link>
+              に同意します
+            </Trans>
           </span>
         </label>
       </section>

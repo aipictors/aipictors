@@ -5,6 +5,8 @@ import {
   pickGeneratedTagsOnly,
   pickGeneratedTagsToAdd,
 } from "~/routes/($lang)._main.new.image/utils/post-form-generated-content"
+import { getLinguiI18n } from "~/lib/i18n/lingui"
+import { DEFAULT_LOCALE } from "~/lib/i18n/locales"
 
 const tagsOf = (count: number) =>
   Array.from({ length: count }, (_, i) => ({ id: String(i), text: `tag${i}` }))
@@ -39,6 +41,7 @@ describe("applyGeneratedContentToPostForm", () => {
   test("日本語・英語の順に入れて、空のものは入れない", () => {
     const actions: PostImageFormInputAction[] = []
     applyGeneratedContentToPostForm({
+      i18n: getLinguiI18n(DEFAULT_LOCALE),
       data: {
         title: "題",
         titleEn: "  ",

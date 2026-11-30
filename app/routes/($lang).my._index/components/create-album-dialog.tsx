@@ -1,3 +1,5 @@
+import type { MessageDescriptor } from "@lingui/core"
+import { msg } from "@lingui/core/macro"
 import { Trans, useLingui } from "@lingui/react/macro"
 import { useMutation, useQuery } from "@apollo/client/index"
 import { graphql } from "gql.tada"
@@ -18,6 +20,7 @@ import {
 import { Input } from "~/components/ui/input"
 import { AuthContext } from "~/contexts/auth-context"
 import type { IntrospectionEnum } from "~/lib/introspection-enum"
+import { DEFAULT_LOCALE } from "~/lib/i18n/locales"
 import { cn } from "~/lib/utils"
 import { createRandomString } from "~/routes/($lang).generation._index/utils/create-random-string"
 import { AlbumWorkLimitUpgradeDialog } from "~/routes/($lang).my._index/components/album-work-limit-upgrade-dialog"
@@ -27,6 +30,7 @@ import {
   getAlbumWorksLimitUpgradeTarget,
 } from "~/utils/album-work-limit"
 import { getBase64FromImageUrl } from "~/utils/get-base64-from-image-url"
+import { toLocalizedErrorMessage } from "~/utils/localized-error-message"
 import { uploadPublicImage } from "~/utils/upload-public-image"
 
 type Props = {
@@ -40,9 +44,9 @@ const SLUG_MAX_LENGTH = 32
 
 const RATING_OPTIONS: {
   value: IntrospectionEnum<"AlbumRating">
-  label: string
+  label: string | MessageDescriptor
 }[] = [
-  { value: "G", label: "全年齢" },
+  { value: "G", label: msg({ message: "全年齢", context: "All Ages" }) },
   { value: "R15", label: "R15" },
   { value: "R18", label: "R18" },
   { value: "R18G", label: "R18G" },
@@ -61,7 +65,7 @@ const createDefaultSlug = () => {
  * リンク名は自動で入れておき、変えたい人だけ開いて編集する。
  */
 export function CreateAlbumDialog(props: Props) {
-  const { t } = useLingui()
+  const { t, i18n } = useLingui()
   const appContext = useContext(AuthContext)
   const formId = useId()
 
@@ -101,6 +105,7 @@ export function CreateAlbumDialog(props: Props) {
   const currentPassType = currentPassData?.viewer?.currentPass?.type ?? null
   const albumWorksMax = getAlbumWorksLimit(currentPassType)
   const nextUpgrade = getAlbumWorksLimitUpgradeTarget(currentPassType)
+  const upgradeLimit = nextUpgrade?.limit ?? 0
 
   const trimmedTitle = title.trim()
   const trimmedSlug = slug.trim()
@@ -108,10 +113,15 @@ export function CreateAlbumDialog(props: Props) {
   const isSlugMissing = trimmedSlug === ""
   const isWorksMissing = selectedWorkIds.length === 0
   const missingItems = [
-    isWorksMissing ? "作品" : null,
-    isTitleMissing ? "タイトル" : null,
-    isSlugMissing ? "リンク名" : null,
+    isWorksMissing ? t`作品` : null,
+    isTitleMissing ? t`タイトル` : null,
+    isSlugMissing ? t`リンク名` : null,
   ].filter((item): item is string => item !== null)
+  // 日本語は「作品・タイトル」、ほかの言語はその言語の並べ方（「Works and Title」など）
+  const missingItemsText =
+    i18n.locale === DEFAULT_LOCALE
+      ? missingItems.join("・")
+      : new Intl.ListFormat(i18n.locale).format(missingItems)
 
   const resetForm = () => {
     setThumbnailImageBase64("")
@@ -155,7 +165,7 @@ export function CreateAlbumDialog(props: Props) {
     setSubmitError(null)
 
     if (appContext.userId === null) {
-      toast("ログインしてください")
+      toast(t`ログインしてください`)
       return
     }
 
@@ -183,7 +193,7 @@ export function CreateAlbumDialog(props: Props) {
         },
       })
 
-      toast("シリーズを作成しました")
+      toast(t`シリーズを作成しました`)
       setIsOpen(false)
       resetForm()
       props.refetch()
@@ -193,13 +203,14 @@ export function CreateAlbumDialog(props: Props) {
       if (message.includes("スラッグ")) {
         setIsSlugEditing(true)
         setSubmitError(
-          "同じリンク名のシリーズがすでにあります。リンク名を変えてください。",
+          t`同じリンク名のシリーズがすでにあります。リンク名を変えてください。`,
         )
       } else {
+        const fallbackMessage = t`シリーズを作成できませんでした。時間をおいてもう一度お試しください。`
         setSubmitError(
           message && !message.startsWith("Internal")
-            ? message
-            : "シリーズを作成できませんでした。時間をおいてもう一度お試しください。",
+            ? toLocalizedErrorMessage(i18n, error, fallbackMessage)
+            : fallbackMessage,
         )
       }
     } finally {
@@ -272,7 +283,9 @@ export function CreateAlbumDialog(props: Props) {
                   className="font-medium text-primary text-xs underline-offset-4 hover:underline"
                   onClick={() => setIsUpgradeDialogOpen(true)}
                 >
-                  {`${nextUpgrade.passType === "LITE" ? "ライト" : "スタンダード"}プランで${nextUpgrade.limit}作品まで追加できます`}
+                  {nextUpgrade.passType === "LITE"
+                    ? t`ライトプランで${upgradeLimit}作品まで追加できます`
+                    : t`スタンダードプランで${upgradeLimit}作品まで追加できます`}
                 </button>
               )}
             </section>
@@ -488,14 +501,14 @@ export function CreateAlbumDialog(props: Props) {
                           : "text-muted-foreground hover:text-foreground",
                       )}
                     >
-                      {option.label}
+                      {typeof option.label === "string"
+                        ? option.label
+                        : i18n._(option.label)}
                     </button>
                   ))}
                 </fieldset>
                 <p className="text-muted-foreground text-xs">
-                  {
-                    "R15・R18 の作品が入っている場合は、それに合わせて自動で上がります"
-                  }
+                  {t`R15・R18 の作品が入っている場合は、それに合わせて自動で上がります`}
                 </p>
               </div>
             </section>
@@ -510,7 +523,7 @@ export function CreateAlbumDialog(props: Props) {
             )}
             {hasTriedSubmit && missingItems.length > 0 && (
               <p className="text-destructive text-xs">
-                {`${missingItems.join("・")}を入力してください`}
+                {t`${missingItemsText}を入力してください`}
               </p>
             )}
             <div className="flex items-center justify-end gap-2">
@@ -534,7 +547,7 @@ export function CreateAlbumDialog(props: Props) {
                     {t`作成中…`}
                   </>
                 ) : (
-                  "作成する"
+                  t`作成する`
                 )}
               </Button>
             </div>

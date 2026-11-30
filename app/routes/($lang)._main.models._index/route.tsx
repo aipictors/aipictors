@@ -127,9 +127,7 @@ export default function ModelsPage() {
               {t`モデル（LoRA・チェックポイント）`}
             </h1>
             <p className="max-w-xl text-muted-foreground text-sm leading-relaxed">
-              {
-                "みんながアップロードした LoRA・チェックポイントを、そのまま画像生成に使えます。気に入ったモデルを開いて「このモデルで生成」を押すだけ。"
-              }
+              {t`みんながアップロードした LoRA・チェックポイントを、そのまま画像生成に使えます。気に入ったモデルを開いて「このモデルで生成」を押すだけ。`}
             </p>
           </div>
           <div className="flex gap-2">

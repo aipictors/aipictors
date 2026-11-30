@@ -1,3 +1,4 @@
+import { msg } from "@lingui/core/macro"
 import type { LoaderFunctionArgs, MetaFunction } from "@remix-run/cloudflare"
 import { json } from "@remix-run/cloudflare"
 import { useLoaderData } from "@remix-run/react"
@@ -6,13 +7,16 @@ import { loaderClient } from "~/lib/loader-client"
 import { createMeta } from "~/utils/create-meta"
 import { NewCommentsPageContent } from "./components/new-comments-page-content"
 
-export const meta: MetaFunction = () => {
-  return createMeta(META)
+export const meta: MetaFunction = (props) => {
+  return createMeta(META, undefined, props.params.lang)
 }
 
 const META = {
-  title: "新規コメント一覧",
-  description: "新規投稿されたコメントを確認できます",
+  title: msg({ message: "新規コメント一覧", context: "meta" }),
+  description: msg({
+    message: "新規投稿されたコメントを確認できます",
+    context: "meta",
+  }),
   keywords: ["新規", "コメント", "最新", "作品"],
 }
 

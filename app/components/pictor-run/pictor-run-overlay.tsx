@@ -590,6 +590,7 @@ export default function PictorRunOverlay(props: Props): React.ReactNode {
         const game = await createPictorRunGame(canvas, MODEL_URL, callbacks, {
           lite,
           sound: soundRef.current,
+          i18n,
         })
         if (cancelled) {
           game.dispose()
@@ -615,7 +616,7 @@ export default function PictorRunOverlay(props: Props): React.ReactNode {
       gameRef.current?.dispose()
       gameRef.current = null
     }
-  }, [submit, lite])
+  }, [submit, lite, i18n])
 
   // 今週の記録の看板（記録を送ったあとは、取り直して立て直す）。
   // ロビーのランキングボードは「今週」と「累計」を 8 秒ごとに切り替えて出す

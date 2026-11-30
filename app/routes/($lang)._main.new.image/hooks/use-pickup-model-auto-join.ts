@@ -1,3 +1,4 @@
+import { useLingui } from "@lingui/react/macro"
 import type { Dispatch } from "react"
 import { useEffect, useRef } from "react"
 import { toast } from "sonner"
@@ -36,6 +37,7 @@ type Props = {
  * 生成画面から投稿するとき、ピックアップモデルで作った画像なら、その週のお題のタグを付けて参加させる
  */
 export function usePickupModelAutoJoin(props: Props) {
+  const { t } = useLingui()
   const { data: pickup } = useUserModelPickup()
   const appliedRef = useRef(false)
 
@@ -50,8 +52,9 @@ export function usePickupModelAutoJoin(props: Props) {
       type: "ADD_TAG",
       payload: { id: Math.random().toString(), text: pickup.eventTag },
     })
+    const eventTag = pickup.eventTag
     toast(
-      `今週のピックアップモデルで作った画像なので、お題「${pickup.eventTag}」のタグを付けました`,
+      t`今週のピックアップモデルで作った画像なので、お題「${eventTag}」のタグを付けました`,
       { position: "top-center" },
     )
   }, [pickup, props.generationResults])

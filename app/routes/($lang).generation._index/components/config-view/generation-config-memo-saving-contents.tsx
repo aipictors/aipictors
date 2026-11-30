@@ -27,9 +27,10 @@ type Props = {
  * 履歴メモ保存コンテンツ
  */
 export function GenerationConfigMemoSavingContent(props: Props) {
+  const { t } = useLingui()
   const context = useGenerationContext()
 
-  const [title, setTitle] = useState("設定")
+  const [title, setTitle] = useState(t`設定`)
 
   const [description, setDescription] = useState("")
 
@@ -72,8 +73,6 @@ export function GenerationConfigMemoSavingContent(props: Props) {
       awaitRefetchQueries: true,
     },
   )
-
-  const { t } = useLingui()
 
   const onCreateMemo = async () => {
     await createMemo({
@@ -244,7 +243,7 @@ export function GenerationConfigMemoSavingContent(props: Props) {
             onCreateMemo()
           }}
         >
-          {"保存する"}
+          {t`保存する`}
         </Button>
       )}
     </>

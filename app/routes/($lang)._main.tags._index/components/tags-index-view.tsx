@@ -1,4 +1,4 @@
-import { useLingui } from "@lingui/react/macro"
+import { Trans, useLingui } from "@lingui/react/macro"
 import { useLocation } from "@remix-run/react"
 import { Link, useNavigate } from "~/lib/app/locale-router"
 import { HashIcon, SearchIcon, TrendingUpIcon } from "lucide-react"
@@ -8,7 +8,6 @@ import { Button } from "~/components/ui/button"
 import { Input } from "~/components/ui/input"
 import { config } from "~/config"
 import { useContentText } from "~/hooks/use-content-text"
-import { DEFAULT_LOCALE } from "~/lib/i18n/locales"
 import { getPathLocale, toLocalePathPrefix } from "~/utils/locale-path"
 
 type TagName = { name: string; enName: string | null }
@@ -145,11 +144,13 @@ export function TagsIndexView(props: Props) {
             </Button>
           </form>
           <p className="text-muted-foreground text-xs">
-            {tl`タイトルや説明からも探したいときは`}
-            <Link to="/search" className="text-primary hover:underline">
-              {tl({ message: `作品検索`, context: "Search" })}
-            </Link>
-            {locale === DEFAULT_LOCALE ? "へ" : ""}
+            <Trans>
+              タイトルや説明からも探したいときは
+              <Link to="/search" className="text-primary hover:underline">
+                作品検索
+              </Link>
+              へ
+            </Trans>
           </p>
         </div>
       </header>

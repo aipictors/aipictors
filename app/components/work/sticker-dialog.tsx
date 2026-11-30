@@ -412,7 +412,7 @@ export function StickerDialog(props: Props): React.ReactNode {
             className="m-auto w-full"
             onClick={props.onClose}
           >
-            {"キャンセル"}
+            {t`キャンセル`}
           </Button>
         </DialogFooter>
       </DialogContent>

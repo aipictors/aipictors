@@ -1,3 +1,4 @@
+import { useLingui } from "@lingui/react/macro"
 import { useContentText } from "~/hooks/use-content-text"
 import { loaderClient } from "~/lib/loader-client"
 import { type MetaFunction, useLoaderData, useParams } from "@remix-run/react"
@@ -176,6 +177,7 @@ export const meta: MetaFunction = (props) => {
 }
 
 export default function Themes() {
+  const { t: tl } = useLingui()
   const t = useContentText()
   const data = useLoaderData<typeof loader>()
   const params = useParams()
@@ -184,13 +186,15 @@ export default function Themes() {
     return null
   }
 
+  const todayThemeTitle = data.todayTheme?.title
+
   return (
     <>
       <AppJsonLdScript
         jsonLd={createCollectionJsonLd({
-          name: data.todayTheme?.title
-            ? `お題「${data.todayTheme.title}」の作品`
-            : "お題",
+          name: todayThemeTitle
+            ? tl`お題「${todayThemeTitle}」の作品`
+            : tl`お題`,
           path: "/themes",
           lang: params.lang,
           items: (data.works ?? []).map((work) => ({

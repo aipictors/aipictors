@@ -1,3 +1,4 @@
+import { msg } from "@lingui/core/macro"
 import { Trans, useLingui } from "@lingui/react/macro"
 import { Input } from "~/components/ui/input"
 import { Label } from "~/components/ui/label"
@@ -24,15 +25,15 @@ export const isAuthorshipComplete = (value: Authorship) =>
     Boolean(value.sourceCreator?.trim()))
 
 const OPTIONS = [
-  { value: true, label: "自分で作ったモデル" },
-  { value: false, label: "他の人が作ったモデル" },
+  { value: true, label: msg`自分で作ったモデル` },
+  { value: false, label: msg`他の人が作ったモデル` },
 ] as const
 
 /**
  * 作者の申告（アップロード・編集で共通）。他の人のモデルは元のモデルの URL と作者名を出典として表示する
  */
 export function UserModelAuthorshipFields(props: Props) {
-  const { t } = useLingui()
+  const { t, i18n } = useLingui()
   const { value } = props
   return (
     <div className="space-y-3">
@@ -50,7 +51,7 @@ export function UserModelAuthorshipFields(props: Props) {
       <div className="grid gap-2 sm:grid-cols-2">
         {OPTIONS.map((option) => (
           <button
-            key={option.label}
+            key={String(option.value)}
             type="button"
             onClick={() =>
               props.onChange({ ...value, isOriginal: option.value })
@@ -62,7 +63,7 @@ export function UserModelAuthorshipFields(props: Props) {
                 : "hover:bg-muted",
             )}
           >
-            {option.label}
+            {i18n._(option.label)}
           </button>
         ))}
       </div>

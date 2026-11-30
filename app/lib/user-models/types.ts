@@ -1,3 +1,6 @@
+import type { I18n } from "@lingui/core"
+import { msg } from "@lingui/core/macro"
+
 export type UserModelKind = "LORA" | "CHECKPOINT"
 
 export type UserModelBaseModel =
@@ -228,9 +231,19 @@ export const formatModelQuotaBytes = (bytes: number) => {
   return `${Math.max(1, Math.round(bytes / 1024 ** 2))}MB`
 }
 
-/** 枠が戻る日の表示（例: 12/1） */
-export const formatModelQuotaReset = (resetsAt: number | undefined) => {
-  if (!resetsAt) return "毎月1日"
+/** 枠が戻る日の表示（日本語は「12/1」、ほかの言語はその言語の月日の書き方。日本時間で） */
+export const formatModelQuotaReset = (
+  i18n: I18n,
+  resetsAt: number | undefined,
+) => {
+  if (!resetsAt) return i18n._(msg`毎月1日`)
+  if (i18n.locale !== "ja") {
+    return new Intl.DateTimeFormat(i18n.locale, {
+      month: "short",
+      day: "numeric",
+      timeZone: "Asia/Tokyo",
+    }).format(new Date(resetsAt * 1000))
+  }
   const d = new Date((resetsAt + 9 * 3600) * 1000)
   return `${d.getUTCMonth() + 1}/${d.getUTCDate()}`
 }

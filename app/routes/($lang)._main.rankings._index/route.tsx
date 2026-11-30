@@ -1,3 +1,4 @@
+import { useLingui } from "@lingui/react/macro"
 import {
   type HeadersFunction,
   json,
@@ -161,6 +162,7 @@ export const meta: MetaFunction = (props) => {
  * ランキングの履歴
  */
 export default function Rankings() {
+  const { t: tl } = useLingui()
   const t = useContentText()
   const data = useLoaderData<typeof loader>()
   const params = useParams()
@@ -211,7 +213,7 @@ export default function Rankings() {
         <div className="space-y-6 pb-8">
           <AppJsonLdScript
             jsonLd={createCollectionJsonLd({
-              name: "AIイラストランキング",
+              name: tl`AIイラストランキング`,
               path: "/rankings",
               lang: params.lang,
               items: (data.workAwards?.data.workAwards ?? []).flatMap(
@@ -252,7 +254,7 @@ export default function Rankings() {
             <SupportPeriodRankingList
               receivedRanking={data.supportReceived}
               sentRanking={data.supportSent}
-              periodLabel="日間"
+              periodLabel={tl({ message: "日間", context: "Ranking period" })}
             />
           ) : rankingType === "users" && isDaily ? (
             <RankingUserList

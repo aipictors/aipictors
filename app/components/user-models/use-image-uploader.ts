@@ -1,4 +1,5 @@
 import { useQuery } from "@apollo/client/index"
+import { useLingui } from "@lingui/react/macro"
 import { graphql } from "gql.tada"
 import { useContext } from "react"
 import { AuthContext } from "~/contexts/auth-context"
@@ -9,6 +10,7 @@ import { uploadPublicImage } from "~/utils/upload-public-image"
  */
 const fileToResizedDataUrl = (
   file: File,
+  unreadableMessage: string,
   maxSize = 1280,
 ): Promise<string> => {
   return new Promise((resolve, reject) => {
@@ -22,7 +24,7 @@ const fileToResizedDataUrl = (
       const context = canvas.getContext("2d")
       URL.revokeObjectURL(url)
       if (!context) {
-        reject(new Error("画像を読み込めませんでした"))
+        reject(new Error(unreadableMessage))
         return
       }
       context.drawImage(image, 0, 0, canvas.width, canvas.height)
@@ -30,7 +32,7 @@ const fileToResizedDataUrl = (
     }
     image.onerror = () => {
       URL.revokeObjectURL(url)
-      reject(new Error("画像を読み込めませんでした"))
+      reject(new Error(unreadableMessage))
     }
     image.src = url
   })
@@ -40,6 +42,7 @@ const fileToResizedDataUrl = (
  * サムネイル・サンプル画像を既存の画像アップローダーへ送る
  */
 export function useModelImageUploader() {
+  const { t } = useLingui()
   const authContext = useContext(AuthContext)
   const { data } = useQuery(userModelViewerTokenQuery, {
     skip: !authContext.isLoggedIn,
@@ -48,9 +51,12 @@ export function useModelImageUploader() {
 
   const upload = async (file: File): Promise<string> => {
     if (!file.type.startsWith("image/")) {
-      throw new Error("画像ファイルを選択してください")
+      throw new Error(t`画像ファイルを選択してください`)
     }
-    const dataUrl = await fileToResizedDataUrl(file)
+    const dataUrl = await fileToResizedDataUrl(
+      file,
+      t`画像を読み込めませんでした`,
+    )
     return uploadPublicImage(dataUrl, data?.viewer?.token)
   }
 

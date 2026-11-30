@@ -10,9 +10,10 @@ import {
   SettingsSection,
   SettingsSwitchRow,
 } from "~/routes/($lang).settings/components/settings-section"
+import { toLocalizedErrorMessage } from "~/utils/localized-error-message"
 
 export function MuteSetting() {
-  const { t } = useLingui()
+  const { t, i18n } = useLingui()
   const appContext = useContext(AuthContext)
 
   const { data: settingData } = useSuspenseQuery(userSettingQuery, {
@@ -68,13 +69,9 @@ export function MuteSetting() {
         },
       })
       // 以前は保存しても何も出なかった
-      toast("保存しました")
+      toast(t({ message: "保存しました", context: "Saved" }))
     } catch (error) {
-      toast(
-        error instanceof Error && error.message
-          ? error.message
-          : "保存できませんでした",
-      )
+      toast(toLocalizedErrorMessage(i18n, error, t`保存できませんでした`))
     }
   }
 

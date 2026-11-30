@@ -1,3 +1,5 @@
+import type { MessageDescriptor } from "@lingui/core"
+import { msg } from "@lingui/core/macro"
 import { useLingui } from "@lingui/react/macro"
 import type {
   HeadersFunction,
@@ -79,10 +81,18 @@ export async function loader(_props: LoaderFunctionArgs) {
   }
 }
 
+/** 会社情報の項目名（loader の title から画面の言語の名前を引く） */
+const COMPANY_ITEM_LABELS: Record<string, MessageDescriptor> = {
+  商号: msg`商号`,
+  住所: msg`住所`,
+  電話番号: msg`電話番号`,
+  代表取締役: msg`代表取締役`,
+}
+
 export default function SpecifiedCommercialTransactionActPage() {
   const data = useLoaderData<typeof loader>()
 
-  const { t } = useLingui()
+  const { t, i18n } = useLingui()
 
   if (data === null) {
     return null
@@ -129,7 +139,11 @@ export default function SpecifiedCommercialTransactionActPage() {
               <TableBody>
                 {data.company.map((item) => (
                   <TableRow key={`company-${item.title}`}>
-                    <TableCell className="font-medium">{item.title}</TableCell>
+                    <TableCell className="font-medium">
+                      {COMPANY_ITEM_LABELS[item.title]
+                        ? i18n._(COMPANY_ITEM_LABELS[item.title])
+                        : item.title}
+                    </TableCell>
                     <TableCell>{item.content}</TableCell>
                     <TableCell className="text-muted-foreground">
                       {item.enContent}

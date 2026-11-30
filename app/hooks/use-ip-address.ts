@@ -1,3 +1,4 @@
+import { useLingui } from "@lingui/react/macro"
 import { useState, useEffect } from "react"
 
 type IpAddressInfo = {
@@ -18,6 +19,7 @@ type IpAddressInfo = {
  * IPアドレス情報を取得するhook
  */
 export function useIpAddress() {
+  const { t } = useLingui()
   const [ipInfo, setIpInfo] = useState<IpAddressInfo | null>(null)
   const [isLoading, setIsLoading] = useState(false)
   const [error, setError] = useState<string | null>(null)
@@ -54,7 +56,7 @@ export function useIpAddress() {
       setIpInfo(info)
     } catch (err) {
       setError(
-        "IPアドレス情報の取得に失敗しました。ネットワーク接続を確認してください。",
+        t`IPアドレス情報の取得に失敗しました。ネットワーク接続を確認してください。`,
       )
     } finally {
       setIsLoading(false)

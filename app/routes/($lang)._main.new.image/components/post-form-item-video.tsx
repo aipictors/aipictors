@@ -125,13 +125,13 @@ export function PostFormItemVideo(props: Props) {
               })
               .catch((error) => {
                 console.error("サムネイル生成エラー:", error)
-                toast("サムネイルの生成に失敗しました")
+                toast(tl`サムネイルの生成に失敗しました`)
               })
           }
 
           video.onerror = (error) => {
             console.error("動画メタデータ読み込みエラー:", error)
-            toast("動画ファイルの読み込みに失敗しました")
+            toast(tl`動画ファイルの読み込みに失敗しました`)
           }
         }
       })

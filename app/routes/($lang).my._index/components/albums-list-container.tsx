@@ -26,6 +26,7 @@ type Props = {
  */
 export function AlbumsListContainer(props: Props) {
   const { t } = useLingui()
+  const albumsCountText = props.albumsMaxCount.toLocaleString()
   const authContext = useContext(AuthContext)
   const isManualOrder = props.orderBy === "MANUAL"
 
@@ -64,7 +65,7 @@ export function AlbumsListContainer(props: Props) {
       ) : (
         <div className="mb-3 flex items-center justify-between gap-3">
           <p className="text-muted-foreground text-sm tabular-nums">
-            {`${props.albumsMaxCount.toLocaleString()}件のシリーズ`}
+            {t`${albumsCountText}件のシリーズ`}
           </p>
           <WorksSeriesAddButton refetch={refetchAlbums} />
         </div>

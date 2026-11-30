@@ -1,3 +1,4 @@
+import { toLocalizedErrorMessage } from "~/utils/localized-error-message"
 import { useLingui } from "@lingui/react/macro"
 import { FileDownIcon, FileUpIcon } from "lucide-react"
 import { useRef, useState } from "react"
@@ -77,7 +78,7 @@ export function GenerationInfoDownloadButton(props: {
  */
 export function GenerationInfoImportButton() {
   const locale = useLocale()
-  const { t: tl } = useLingui()
+  const { t: tl, i18n } = useLingui()
   const apply = useApplyGenerationInfo()
   const inputRef = useRef<HTMLInputElement>(null)
   const [entries, setEntries] = useState<GenerationInfoEntry[] | null>(null)
@@ -88,12 +89,14 @@ export function GenerationInfoImportButton() {
       setEntries(parseGenerationInfoFile(await file.text()))
     } catch (error) {
       toast.error(
-        error instanceof Error
-          ? error.message
-          : tl({
-              message: `読み込めませんでした`,
-              context: "Could not read the file",
-            }),
+        toLocalizedErrorMessage(
+          i18n,
+          error,
+          tl({
+            message: `読み込めませんでした`,
+            context: "Could not read the file",
+          }),
+        ),
       )
     } finally {
       if (inputRef.current) inputRef.current.value = ""

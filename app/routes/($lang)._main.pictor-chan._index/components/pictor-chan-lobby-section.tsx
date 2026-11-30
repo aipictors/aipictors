@@ -1,12 +1,10 @@
-import { useLingui } from "@lingui/react/macro"
+import { Trans, useLingui } from "@lingui/react/macro"
 import { ArmchairIcon, MessageCircleIcon } from "lucide-react"
 import { useEffect, useState } from "react"
 import {
   fetchPictorRunMessages,
   type PictorRunMessage,
 } from "~/components/pictor-run/pictor-run-api"
-import { useLocale } from "~/hooks/use-locale"
-import { DEFAULT_LOCALE } from "~/lib/i18n/locales"
 import { PictorChanReveal } from "~/routes/($lang)._main.pictor-chan._index/components/pictor-chan-reveal"
 import { toIconImageUrl } from "~/utils/with-icon-url-fallback"
 
@@ -25,10 +23,9 @@ const DISCORD_CHANNEL_URL =
  * ロビーの入口。いまいる人数と、チャットの新しい書き込みを見せる
  */
 export function PictorChanLobbySection(props: Props): React.ReactNode {
-  const locale = useLocale()
-  /** 英語などでは人数に単位を付けない */
-  const peopleUnit = locale === DEFAULT_LOCALE ? "人" : ""
   const { t: tl } = useLingui()
+  const lobbyCount = props.crowd ? props.crowd.lobby : "–"
+  const playingCount = props.crowd ? props.crowd.playing : "–"
   const [messages, setMessages] = useState<PictorRunMessage[] | null>(null)
 
   useEffect(() => {
@@ -72,18 +69,17 @@ export function PictorChanLobbySection(props: Props): React.ReactNode {
             <div className="space-y-3">
               <p className="flex flex-wrap gap-2 font-black text-sm">
                 <span className="rounded-full bg-white/80 px-3 py-1 text-slate-900">
-                  ☕ {tl`ロビー`}{" "}
-                  <span className="tabular-nums">
-                    {props.crowd ? props.crowd.lobby : "–"}
-                  </span>{" "}
-                  {peopleUnit}
+                  ☕{" "}
+                  <Trans>
+                    ロビー <span className="tabular-nums">{lobbyCount}</span> 人
+                  </Trans>
                 </span>
                 <span className="rounded-full bg-white/80 px-3 py-1 text-slate-900">
-                  🏃 {tl`プレイ中`}{" "}
-                  <span className="tabular-nums">
-                    {props.crowd ? props.crowd.playing : "–"}
-                  </span>{" "}
-                  {peopleUnit}
+                  🏃{" "}
+                  <Trans>
+                    プレイ中{" "}
+                    <span className="tabular-nums">{playingCount}</span> 人
+                  </Trans>
                 </span>
               </p>
               <button

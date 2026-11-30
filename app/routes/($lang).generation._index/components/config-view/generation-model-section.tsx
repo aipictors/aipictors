@@ -154,8 +154,10 @@ export function GenerationModelSection(props: Props) {
   const pickup = pickupData ?? null
   const isPickupSelected =
     pickup !== null && userCheckpoint?.id === pickup.model.id
+  const pickupWeek = pickup ? formatPickupWeek(pickup) : ""
+  const pickupModelName = pickup?.model.name ?? ""
   const pickupTitle = pickup
-    ? `${t`今週のピックアップモデル`} ${formatPickupWeek(pickup)}: ${pickup.model.name}`
+    ? t`今週のピックアップモデル ${pickupWeek}: ${pickupModelName}`
     : undefined
 
   return (
@@ -315,22 +317,25 @@ export function GenerationModelSection(props: Props) {
               )}
             />
           )}
-          {recentModels.map((model) => (
-            <ConfigThumbTile
-              key={model.id}
-              imageUrl={model.thumbnailImageURL ?? null}
-              label={trimModelName(model.displayName ?? model.name)}
-              caption={toModelCostCaption(model.name, model.type)}
-              title={`${t`最近`}: ${model.displayName ?? model.name}`}
-              onClick={() =>
-                library.selectOfficialModel(
-                  model.id,
-                  model.type,
-                  model.prompts.join(","),
-                )
-              }
-            />
-          ))}
+          {recentModels.map((model) => {
+            const recentModelName = model.displayName ?? model.name
+            return (
+              <ConfigThumbTile
+                key={model.id}
+                imageUrl={model.thumbnailImageURL ?? null}
+                label={trimModelName(model.displayName ?? model.name)}
+                caption={toModelCostCaption(model.name, model.type)}
+                title={t`最近: ${recentModelName}`}
+                onClick={() =>
+                  library.selectOfficialModel(
+                    model.id,
+                    model.type,
+                    model.prompts.join(","),
+                  )
+                }
+              />
+            )
+          })}
         </ConfigThumbGrid>
       )}
 

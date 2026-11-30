@@ -1,28 +1,40 @@
+import type { I18n } from "@lingui/core"
+import { msg } from "@lingui/core/macro"
 import { maxLength, minLength, object, pipe, string } from "valibot"
+import { getLinguiI18n } from "~/lib/i18n/lingui"
+import { DEFAULT_LOCALE } from "~/lib/i18n/locales"
+import { postFormMessages } from "~/routes/($lang)._main.new.image/validations/post-image-form"
 
-export const vPostTextForm = object({
-  title: pipe(
-    string(),
-    minLength(1, "タイトルを入力してください"),
-    maxLength(120, "タイトルは120文字以内で入力してください"),
-  ),
-  caption: pipe(
-    string(),
-    maxLength(3000, "キャプションは3000文字以内で入力してください"),
-  ),
-  // 英語は自動翻訳で入り、日本語より長くなることがある（上限はサーバーと同じ）
-  enTitle: pipe(
-    string(),
-    maxLength(1000, "英語のタイトルは1000文字以内で入力してください"),
-  ),
-  enCaption: pipe(
-    string(),
-    maxLength(6000, "英語のキャプションは6000文字以内で入力してください"),
-  ),
-  thumbnailBase64: string("サムネイル画像を設定してください"),
-  md: pipe(
-    string(),
-    minLength(1, "本文を入力してください"),
-    maxLength(50000, "本文は50000文字以内で入力してください"),
-  ),
-})
+/** 画面の言語の文で入力チェックする */
+export const createPostTextFormSchema = (i18n: I18n) =>
+  object({
+    title: pipe(
+      string(),
+      minLength(1, i18n._(postFormMessages.titleRequired)),
+      maxLength(120, i18n._(postFormMessages.titleTooLong)),
+    ),
+    caption: pipe(
+      string(),
+      maxLength(3000, i18n._(postFormMessages.captionTooLong)),
+    ),
+    // 英語は自動翻訳で入り、日本語より長くなることがある（上限はサーバーと同じ）
+    enTitle: pipe(
+      string(),
+      maxLength(1000, i18n._(postFormMessages.enTitleTooLong)),
+    ),
+    enCaption: pipe(
+      string(),
+      maxLength(6000, i18n._(postFormMessages.enCaptionTooLong)),
+    ),
+    thumbnailBase64: string(i18n._(postFormMessages.thumbnailRequired)),
+    md: pipe(
+      string(),
+      minLength(1, i18n._(msg`本文を入力してください`)),
+      maxLength(50000, i18n._(msg`本文は50000文字以内で入力してください`)),
+    ),
+  })
+
+/** 型・テスト用（日本語の文） */
+export const vPostTextForm = createPostTextFormSchema(
+  getLinguiI18n(DEFAULT_LOCALE),
+)

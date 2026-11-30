@@ -1,3 +1,4 @@
+import { useLingui } from "@lingui/react/macro"
 import { useMutation } from "@apollo/client/index"
 import type { Dispatch } from "react"
 import { toast } from "sonner"
@@ -11,6 +12,7 @@ import type { EditImageWork } from "~/routes/($lang)._main.posts.$post.image.edi
 import { updateWorkMutation } from "~/routes/($lang)._main.posts.$post.image.edit._index/utils/edit-image-queries"
 import { toUpdateWorkInput } from "~/routes/($lang)._main.posts.$post.image.edit._index/utils/edit-image-work-input"
 import { deleteUploadedImage } from "~/utils/delete-uploaded-image"
+import { toLocalizedErrorMessage } from "~/utils/localized-error-message"
 import { getSizeFromBase64 } from "~/utils/get-size-from-base64"
 import { resizeThumbnail } from "~/utils/resize-image"
 import { resolveEditThumbnailSource } from "~/utils/resolve-edit-thumbnail-source"
@@ -31,6 +33,7 @@ type Props = {
  * 作品の更新
  */
 export function useEditImageSubmit(props: Props) {
+  const { t, i18n } = useLingui()
   const { work, state, inputState, dispatch, formResult, token, userId } = props
 
   const [updateWork] = useMutation(updateWorkMutation)
@@ -89,7 +92,7 @@ export function useEditImageSubmit(props: Props) {
       inputState.reservationDate !== null &&
       inputState.reservationTime === null
     ) {
-      toast("予約投稿の時間を入力してください")
+      toast(t`予約投稿の時間を入力してください`)
       return
     }
 
@@ -97,12 +100,12 @@ export function useEditImageSubmit(props: Props) {
       inputState.reservationDate === null &&
       inputState.reservationTime !== null
     ) {
-      toast("予約投稿の時間を入力してください")
+      toast(t`予約投稿の時間を入力してください`)
       return
     }
 
     if (inputState.ratingRestriction === null) {
-      toast("年齢種別を選択してください")
+      toast(t`年齢種別を選択してください`)
       return
     }
 
@@ -116,53 +119,31 @@ export function useEditImageSubmit(props: Props) {
         work,
       )
 
-      const smallThumbnail = thumbnailSource.startsWith(
-        "https://",
-      )
+      const smallThumbnail = thumbnailSource.startsWith("https://")
         ? null
-        : await resizeThumbnail(
-            thumbnailSource,
-            400,
-            1200,
-            "webp",
-          )
+        : await resizeThumbnail(thumbnailSource, 400, 1200, "webp")
 
       dispatch({ type: "SET_PROGRESS", payload: 20 })
 
-      const largeThumbnail = thumbnailSource.startsWith(
-        "https://",
-      )
+      const largeThumbnail = thumbnailSource.startsWith("https://")
         ? null
-        : await resizeThumbnail(
-            thumbnailSource,
-            600,
-            1600,
-            "webp",
-          )
+        : await resizeThumbnail(thumbnailSource, 600, 1600, "webp")
 
       dispatch({ type: "SET_PROGRESS", payload: 30 })
 
       const smallThumbnailUrl =
-        thumbnailSource.startsWith("https://") ||
-        smallThumbnail === null
+        thumbnailSource.startsWith("https://") || smallThumbnail === null
           ? (work.smallThumbnailImageURL ?? "")
-          : await uploadPublicImage(
-              smallThumbnail.base64,
-              token,
-            )
+          : await uploadPublicImage(smallThumbnail.base64, token)
 
       dispatch({ type: "SET_PROGRESS", payload: 40 })
 
       uploadedImageUrls.push(smallThumbnailUrl)
 
       const largeThumbnailUrl =
-        thumbnailSource.startsWith("https://") ||
-        largeThumbnail === null
+        thumbnailSource.startsWith("https://") || largeThumbnail === null
           ? (work.largeThumbnailImageURL ?? "")
-          : await uploadPublicImage(
-              largeThumbnail.base64,
-              token,
-            )
+          : await uploadPublicImage(largeThumbnail.base64, token)
 
       uploadedImageUrls.push(largeThumbnailUrl)
 
@@ -175,10 +156,7 @@ export function useEditImageSubmit(props: Props) {
         state.ogpBase64 === "" ||
         state.ogpBase64?.startsWith("https://")
           ? work.ogpThumbnailImageUrl
-          : await uploadPublicImage(
-              state.ogpBase64 ?? "",
-              token,
-            )
+          : await uploadPublicImage(state.ogpBase64 ?? "", token)
 
       dispatch({ type: "SET_PROGRESS", payload: 60 })
 
@@ -193,9 +171,7 @@ export function useEditImageSubmit(props: Props) {
 
       const mainImageSha256 = await sha256(thumbnailSource)
 
-      const mainImageSize = await getSizeFromBase64(
-        thumbnailSource,
-      )
+      const mainImageSize = await getSizeFromBase64(thumbnailSource)
 
       dispatch({ type: "SET_PROGRESS", payload: 70 })
 
@@ -204,7 +180,7 @@ export function useEditImageSubmit(props: Props) {
       const imageUrls = uploadResults.filter((url) => url !== null)
 
       if (imageUrls.length === 0) {
-        toast("画像の取得に失敗しました")
+        toast(t`画像の取得に失敗しました`)
         return
       }
 
@@ -279,7 +255,7 @@ export function useEditImageSubmit(props: Props) {
       }
 
       if (updatedWork?.data?.updateWork === undefined) {
-        toast("作品の更新に失敗しました")
+        toast(t`作品の更新に失敗しました`)
         return
       }
 
@@ -291,10 +267,10 @@ export function useEditImageSubmit(props: Props) {
         },
       })
 
-      toast("作品を投稿しました")
+      toast(t`作品を投稿しました`)
     } catch (error) {
       if (error instanceof Error) {
-        toast(error.message)
+        toast(toLocalizedErrorMessage(i18n, error, t`エラーが発生しました`))
       }
       const promises = uploadedImageUrls.map((url) => {
         return deleteUploadedImage(url)

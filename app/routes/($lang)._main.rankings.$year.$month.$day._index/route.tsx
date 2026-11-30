@@ -1,3 +1,4 @@
+import { useLingui } from "@lingui/react/macro"
 import type {
   HeadersFunction,
   LoaderFunctionArgs,
@@ -126,6 +127,7 @@ export const meta: MetaFunction = (props) => {
  * ある日のランキングの履歴
  */
 export default function DayAwards() {
+  const { t: tl } = useLingui()
   const params = useParams()
   const data = useLoaderData<typeof loader>()
   const [searchParams, setSearchParams] = useSearchParams()
@@ -192,7 +194,9 @@ export default function DayAwards() {
           day={data.day}
           weekIndex={null}
           rankingType={rankingFamily === "standard" ? rankingType : undefined}
-          onRankingTypeChange={rankingFamily === "standard" ? handleRankingTypeChange : undefined}
+          onRankingTypeChange={
+            rankingFamily === "standard" ? handleRankingTypeChange : undefined
+          }
           rankingFamily={rankingFamily}
           onRankingFamilyChange={handleRankingFamilyChange}
         />
@@ -200,7 +204,7 @@ export default function DayAwards() {
           <SupportPeriodRankingList
             receivedRanking={data.supportReceived}
             sentRanking={data.supportSent}
-            periodLabel="日間"
+            periodLabel={tl({ message: "日間", context: "Ranking period" })}
           />
         ) : rankingType === "users" ? (
           <RankingUserList year={data.year} month={data.month} day={data.day} />
@@ -226,4 +230,3 @@ const workAwardsQuery = graphql(
   }`,
   [WorkAwardListItemFragment],
 )
-

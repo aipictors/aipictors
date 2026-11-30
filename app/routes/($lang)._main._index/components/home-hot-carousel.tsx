@@ -12,6 +12,7 @@ import { LikeButton } from "~/components/like-button"
 import { OptimizedImage } from "~/components/optimized-image"
 import { useContentText } from "~/hooks/use-content-text"
 import { Link } from "~/lib/app/locale-router"
+import { DEFAULT_LOCALE } from "~/lib/i18n/locales"
 import { cn } from "~/lib/utils"
 import type { LayoutHint } from "~/utils/layout-hint"
 import {
@@ -46,10 +47,18 @@ export const HomeHotWorkFragment = graphql(
 /** カルーセルに出す件数（アプリと同じ） */
 export const HOME_HOT_WORKS_COUNT = 10
 
-const formatCount = (value: number) =>
-  value >= 10000
+/** いいね数（日本語は「1.2万」、ほかの言語は「12K」のように画面の言語の短い書き方） */
+const formatCount = (value: number, locale: string) => {
+  if (locale !== DEFAULT_LOCALE) {
+    return new Intl.NumberFormat(locale, {
+      notation: value >= 10000 ? "compact" : "standard",
+      maximumFractionDigits: 1,
+    }).format(value)
+  }
+  return value >= 10000
     ? `${(value / 10000).toFixed(1)}万`
     : value.toLocaleString("ja-JP")
+}
 
 /**
  * いま人気（アプリのホームと同じ大きなカルーセル）
@@ -60,7 +69,7 @@ export function HomeHotCarousel(props: {
   works: FragmentOf<typeof HomeHotWorkFragment>[]
 }) {
   const t = useContentText()
-  const { t: tl } = useLingui()
+  const { t: tl, i18n } = useLingui()
   const scrollerRef = useRef<HTMLDivElement>(null)
   const rootData = useRouteLoaderData("root") as
     | { layoutHint?: LayoutHint }
@@ -205,7 +214,7 @@ export function HomeHotCarousel(props: {
                     )}
                     <HeartIcon className="ml-auto size-4 shrink-0 fill-pink-500 text-pink-500" />
                     <span className="font-bold tabular-nums">
-                      {formatCount(work.likesCount)}
+                      {formatCount(work.likesCount, i18n.locale)}
                     </span>
                   </div>
                 </div>

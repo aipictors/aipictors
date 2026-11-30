@@ -21,6 +21,7 @@ import {
   USER_MODEL_BASE_MODELS,
   USER_MODEL_KINDS,
   USER_MODEL_RATINGS,
+  userModelOptionLabel,
 } from "~/lib/user-models/constants"
 import type {
   UserModel,
@@ -93,7 +94,7 @@ function FilterChip(props: {
  * みんなのモデルの検索・フィルタ・無限スクロール一覧
  */
 export function UserModelBrowser(props: Props) {
-  const { t } = useLingui()
+  const { t, i18n } = useLingui()
   const [filters, setFilters] = useState<UserModelBrowserFilters>({
     ...defaultUserModelBrowserFilters,
     ...props.initialFilters,
@@ -246,7 +247,7 @@ export function UserModelBrowser(props: Props) {
                 })
               }
             >
-              {item.label}
+              {userModelOptionLabel(item.label, i18n)}
             </FilterChip>
           ))}
           <span className="mx-1 h-5 w-px shrink-0 bg-border" />
@@ -256,7 +257,7 @@ export function UserModelBrowser(props: Props) {
               isActive={filters.ratings.includes(item.value)}
               onClick={() => toggleRating(item.value)}
             >
-              {item.label}
+              {userModelOptionLabel(item.label, i18n)}
             </FilterChip>
           ))}
         </div>
@@ -291,7 +292,7 @@ export function UserModelBrowser(props: Props) {
         <div className="flex flex-col items-center justify-center gap-3 rounded-2xl border border-dashed py-16 text-center">
           <PictorChanSays>
             {hasActiveFilter
-              ? "条件に合うモデルが見つかりませんでした。キーワードやフィルタを変えてみてくださいね！"
+              ? t`条件に合うモデルが見つかりませんでした。キーワードやフィルタを変えてみてくださいね！`
               : t`まだモデルがありません。最初のモデルをアップロードしてみませんか？`}
           </PictorChanSays>
           {!hasActiveFilter && (

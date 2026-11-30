@@ -1,3 +1,5 @@
+import type { MessageDescriptor } from "@lingui/core"
+import { msg } from "@lingui/core/macro"
 import { useSyncExternalStore } from "react"
 import {
   abortUserModelUpload,
@@ -50,6 +52,14 @@ export type UploadJobStatus =
 /**
  * 画面に出すアップロードの状態（ファイル本体などは内部に持つ）
  */
+/**
+ * 失敗したときの文。detail は API などから受け取った文（日本語のことがある）、fallback は detail がないときの文
+ */
+export type UploadJobMessage = {
+  detail: string | null
+  fallback: MessageDescriptor
+}
+
 export type UploadJob = {
   id: string
   name: string
@@ -59,7 +69,7 @@ export type UploadJob = {
   status: UploadJobStatus
   hashedBytes: number
   progress: MultipartUploadProgress | null
-  message: string | null
+  message: UploadJobMessage | null
   isLimitExceeded: boolean
   modelId: string | null
   model: UserModel | null
@@ -141,9 +151,13 @@ const syncBeforeUnload = () => {
   }
 }
 
-const errorMessage = (error: unknown, fallback: string) => {
-  return error instanceof Error && error.message ? error.message : fallback
-}
+const errorMessage = (
+  error: unknown,
+  fallback: MessageDescriptor,
+): UploadJobMessage => ({
+  detail: error instanceof Error && error.message ? error.message : null,
+  fallback,
+})
 
 const runUploader = async (id: string) => {
   const internal = internals.get(id)
@@ -173,7 +187,7 @@ const runUploader = async (id: string) => {
     patchJob(id, {
       status: "paused",
       progress: uploader.progress,
-      message: `${errorMessage(error, "送信に失敗しました")}。再開すると続きから送れます`,
+      message: errorMessage(error, msg`送信に失敗しました`),
     })
   }
 }
@@ -204,7 +218,7 @@ const startJob = async (id: string) => {
       if (controller.signal.aborted) return
       patchJob(id, {
         status: "error",
-        message: errorMessage(error, "ファイルを読み込めませんでした"),
+        message: errorMessage(error, msg`ファイルを読み込めませんでした`),
       })
       return
     } finally {
@@ -289,7 +303,7 @@ const startJob = async (id: string) => {
     patchJob(id, {
       status: "error",
       isLimitExceeded,
-      message: errorMessage(error, "アップロードを開始できませんでした"),
+      message: errorMessage(error, msg`アップロードを開始できませんでした`),
     })
   }
 }
@@ -414,7 +428,10 @@ const pollImport = (id: string, attempt: number, delayMs: number) => {
         finishImport(id, {
           status: "error",
           importProgress,
-          message: status.error ?? "取り込みに失敗しました",
+          message: {
+            detail: status.error ?? null,
+            fallback: msg`取り込みに失敗しました`,
+          },
         })
         return
       }
@@ -431,7 +448,10 @@ const pollImport = (id: string, attempt: number, delayMs: number) => {
       if (error instanceof UserModelsApiError && error.status === 404) {
         finishImport(id, {
           status: "error",
-          message: "取り込みが見つかりませんでした",
+          message: {
+            detail: null,
+            fallback: msg`取り込みが見つかりませんでした`,
+          },
         })
         return
       }
@@ -488,7 +508,7 @@ const startImportJob = async (id: string) => {
       status: "error",
       isLimitExceeded:
         error instanceof UserModelsApiError && error.isLimitExceeded,
-      message: errorMessage(error, "取り込みを開始できませんでした"),
+      message: errorMessage(error, msg`取り込みを開始できませんでした`),
     })
   }
 }

@@ -1,6 +1,10 @@
 import { Trans, useLingui } from "@lingui/react/macro"
 import { useQuery } from "@apollo/client/index"
 import { RarityBadge } from "~/components/gacha/admin-gacha-parts"
+import {
+  toGachaPrizeDescription,
+  toGachaPrizeName,
+} from "~/components/gacha/gacha-prize-text"
 import { GACHA_PRIZES } from "~/components/gacha/gacha-prizes"
 import {
   formatGachaRate,
@@ -30,7 +34,7 @@ const formatClaimedAt = (iso: string) =>
  * 獲得した人はアイコンを枠に入れて見せ、名前からプロフィールへ。退会した人は名前を出さない
  */
 export function SpecialGachaUniquePrizes() {
-  const { t } = useLingui()
+  const { t, i18n } = useLingui()
   const { data } = useQuery(gachaUniquePrizesQuery, {
     fetchPolicy: "cache-and-network",
   })
@@ -47,6 +51,8 @@ export function SpecialGachaUniquePrizes() {
       owner: null,
     }))
   const remaining = list.filter((item) => !item.isClaimed).length
+  const totalCount = list.length
+  const totalRate = formatGachaRate(remaining > 0 ? GACHA_RATES.UUR : 0)
   return (
     <section className="relative overflow-hidden rounded-3xl bg-[#07060d] p-4 text-white sm:p-6">
       <style>{STYLE}</style>
@@ -69,8 +75,9 @@ export function SpecialGachaUniquePrizes() {
           {t`世界でひとりだけの枠`}
         </h2>
         <span className="text-white/70 text-xs">
-          残り {remaining} / {list.length}・1 回あたり合計{" "}
-          {formatGachaRate(remaining > 0 ? GACHA_RATES.UUR : 0)}
+          <Trans>
+            残り {remaining} / {totalCount}・1 回あたり合計 {totalRate}
+          </Trans>
         </span>
       </div>
       <p className="mt-1 text-white/70 text-xs leading-relaxed">
@@ -78,9 +85,11 @@ export function SpecialGachaUniquePrizes() {
       </p>
       <ul className="mt-4 grid grid-cols-2 gap-3 sm:grid-cols-5">
         {list.map((item) => {
-          const description =
-            GACHA_PRIZES.find((prize) => prize.id === item.prizeId)
-              ?.description ?? ""
+          const prize = GACHA_PRIZES.find(
+            (prize) => prize.id === item.prizeId,
+          )
+          const description = prize ? toGachaPrizeDescription(i18n, prize) : ""
+          const name = toGachaPrizeName(i18n, { id: item.prizeId, name: item.name })
           return (
             <li
               key={item.prizeId}
@@ -109,7 +118,7 @@ export function SpecialGachaUniquePrizes() {
                 )}
                 <img
                   src={toUserAvatarDecorationAnimatedUrl(item.imageUrl)}
-                  alt={item.name}
+                  alt={name}
                   title={description}
                   loading="lazy"
                   className="absolute inset-0 size-full object-contain"
@@ -119,7 +128,7 @@ export function SpecialGachaUniquePrizes() {
                   }}
                 />
               </div>
-              <span className="font-bold text-sm">{item.name}</span>
+              <span className="font-bold text-sm">{name}</span>
               {!item.isClaimed ? (
                 <span className="text-[11px] text-white/60">
                   {t`まだ誰も持っていない`}
@@ -140,7 +149,7 @@ export function SpecialGachaUniquePrizes() {
                 </span>
               ) : (
                 <span className="text-[11px] text-white/60">
-                  {item.isOwnerWithdrawn ? "退会したユーザー" : "獲得済み"}
+                  {item.isOwnerWithdrawn ? t`退会したユーザー` : t`獲得済み`}
                   {item.claimedAt && (
                     <span className="block text-white/50">
                       <Trans>{formatClaimedAt(item.claimedAt)} 獲得</Trans>

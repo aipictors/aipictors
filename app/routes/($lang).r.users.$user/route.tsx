@@ -1,3 +1,5 @@
+import { msg } from "@lingui/core/macro"
+import { getLinguiI18nForLang } from "~/lib/i18n/lingui"
 import { useQuery } from "@apollo/client/index"
 import type { HeadersFunction } from "@remix-run/cloudflare"
 import {
@@ -74,7 +76,13 @@ export const headers: HeadersFunction = () => ({
 
 export const meta: MetaFunction<typeof loader> = (props) => {
   if (!props.data) {
-    return [{ title: "ユーザのマイページ" }]
+    return [
+      {
+        title: getLinguiI18nForLang(props.params.lang)._(
+          msg({ message: "ユーザのマイページ", context: "meta" }),
+        ),
+      },
+    ]
   }
 
   const user = readFragment(MetaUserFragment, props.data.user)

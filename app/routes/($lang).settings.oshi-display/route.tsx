@@ -1,4 +1,4 @@
-import { useLingui } from "@lingui/react/macro"
+import { Trans, useLingui } from "@lingui/react/macro"
 import type {
   HeadersFunction,
   LoaderFunctionArgs,
@@ -7,7 +7,6 @@ import type {
 import { HandCoins } from "lucide-react"
 import { config, META } from "~/config"
 import { Link } from "~/lib/app/locale-router"
-import { DEFAULT_LOCALE } from "~/lib/i18n/locales"
 import { HideCoinSupportSetting } from "~/routes/($lang).settings/components/hide-coin-support-setting"
 import { SettingsHeader } from "~/routes/($lang).settings/components/settings-header"
 import { createMeta } from "~/utils/create-meta"
@@ -29,7 +28,7 @@ export const headers: HeadersFunction = () => ({
  * 以前は「応援コイン受け取り」の中にあり見つけにくかったので、独立したページにした
  */
 export default function SettingOshiDisplay() {
-  const { t: tl, i18n } = useLingui()
+  const { t: tl } = useLingui()
 
   return (
     <div className="w-full space-y-4">
@@ -40,14 +39,16 @@ export default function SettingOshiDisplay() {
       <p className="flex items-center gap-1.5 px-1 text-muted-foreground text-xs">
         <HandCoins className="size-3.5 shrink-0" aria-hidden />
         <span>
-          {tl`推しを受け付けるかどうかは`}{" "}
-          <Link
-            to="/settings/support-received#receive-setting"
-            className="text-primary underline-offset-4 hover:underline"
-          >
-            {tl`応援コイン受け取り`}
-          </Link>
-          {i18n.locale === DEFAULT_LOCALE ? " で設定します" : ""}
+          <Trans>
+            推しを受け付けるかどうかは{" "}
+            <Link
+              to="/settings/support-received#receive-setting"
+              className="text-primary underline-offset-4 hover:underline"
+            >
+              応援コイン受け取り
+            </Link>{" "}
+            で設定します
+          </Trans>
         </span>
       </p>
     </div>

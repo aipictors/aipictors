@@ -1,3 +1,4 @@
+import { useLingui } from "@lingui/react/macro"
 import { GradientBlueButton } from "~/components/button/gradient-blue-button"
 import { Loader2Icon } from "lucide-react"
 import { useState, useCallback } from "react"
@@ -11,7 +12,8 @@ type Props = {
   onClick(): void
 }
 
-export function GenerationDemoSubmitButton (props: Props) {
+export function GenerationDemoSubmitButton(props: Props) {
+  const { t } = useLingui()
   const [isClickDisabled, setIsClickDisabled] = useState(false)
 
   const _maxGeneratingCount =
@@ -46,9 +48,9 @@ export function GenerationDemoSubmitButton (props: Props) {
     >
       <div className="flex items-center">
         {props.isLoading
-          ? "処理中.."
+          ? t`処理中..`
           : isClickDisabled
-            ? "少々お待ちください..."
+            ? t`少々お待ちください...`
             : `${props.buttonActionCaption}`}
         {props.generatingCount > 0 && (
           <Loader2Icon

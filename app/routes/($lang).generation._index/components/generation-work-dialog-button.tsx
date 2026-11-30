@@ -1,3 +1,4 @@
+import { useLingui } from "@lingui/react/macro"
 import { Suspense } from "react"
 import { Dialog, DialogContent, DialogTrigger } from "~/components/ui/dialog"
 import { GenerationTaskContentImagePlaceHolder } from "~/routes/($lang).generation._index/components/generation-task-content-image-place-holder"
@@ -14,6 +15,7 @@ type Props = {
  * 生成作品のダイアログのボタン
  */
 export function GenerationWorkDialogButton(props: Props) {
+  const { t } = useLingui()
   const _context = useGenerationContext()
 
   const normalizedImageUrl = normalizeGenerativeFileUrl(props.imageUrl)
@@ -51,7 +53,7 @@ export function GenerationWorkDialogButton(props: Props) {
               img.dataset.generativeFallback = "true"
               img.src = raw
             }}
-            alt={"作品プレビュー"}
+            alt={t`作品プレビュー`}
           />
         </Suspense>
       </DialogContent>

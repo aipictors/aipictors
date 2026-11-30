@@ -1,3 +1,4 @@
+import { useLingui } from "@lingui/react/macro"
 import type { FragmentOf } from "gql.tada"
 import {
   Accordion,
@@ -23,6 +24,7 @@ type Props = {
 }
 
 export function PromptCategoriesDialogContent(props: Props) {
+  const { t } = useLingui()
   const defaultOpenCategories = props.promptCategories
     .filter((category) =>
       category.prompts.some((prompt) =>
@@ -75,7 +77,7 @@ export function PromptCategoriesDialogContent(props: Props) {
         </ScrollArea>
         <DialogFooter>
           <Button className="w-full" onClick={props.onClose}>
-            {"完了"}
+            {t`完了`}
           </Button>
         </DialogFooter>
       </DialogContent>

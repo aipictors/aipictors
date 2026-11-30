@@ -204,7 +204,7 @@ function HomeHeader(props: Props) {
     )
 
     if (hasInvalidChar) {
-      toast("入力された検索文字列には使用できない文字が含まれています。")
+      toast(t`入力された検索文字列には使用できない文字が含まれています。`)
       return
     }
 

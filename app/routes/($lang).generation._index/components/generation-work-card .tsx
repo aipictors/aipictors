@@ -1,3 +1,4 @@
+import { useLingui } from "@lingui/react/macro"
 import { type FragmentOf, graphql } from "gql.tada"
 import { useState } from "react"
 import { toast } from "sonner"
@@ -14,6 +15,7 @@ type Props = {
  * 画像作品カード
  */
 export function GenerationWorkCard(props: Props) {
+  const { t } = useLingui()
   const [isHovered, setIsHovered] = useState(false)
 
   const context = useGenerationContext()
@@ -49,7 +51,7 @@ export function GenerationWorkCard(props: Props) {
             null,
             null,
           )
-          toast("設定を復元しました")
+          toast(t`設定を復元しました`)
         }}
       />
       {/* 拡大ボタン */}

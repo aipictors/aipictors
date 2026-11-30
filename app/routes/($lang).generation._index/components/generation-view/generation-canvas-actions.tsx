@@ -1,3 +1,4 @@
+import { toLocalizedErrorMessage } from "~/utils/localized-error-message"
 import { useLingui } from "@lingui/react/macro"
 import { useMutation, useQuery } from "@apollo/client/index"
 import { graphql } from "gql.tada"
@@ -47,7 +48,7 @@ type Props = {
  * 処理は履歴詳細（GenerationTaskSheetView）と同じものを使う
  */
 export function GenerationCanvasActions(props: Props) {
-  const { t } = useLingui()
+  const { t, i18n } = useLingui()
 
   const context = useGenerationContext()
 
@@ -159,7 +160,7 @@ export function GenerationCanvasActions(props: Props) {
 
   const onPost = () => {
     if (!task.nanoid) {
-      toast("履歴が見つかりません、画面更新下さい。")
+      toast(t`履歴が見つかりません、画面更新下さい。`)
       return
     }
     openPostPage(`/new/image?generation=${task.nanoid}`)
@@ -184,7 +185,7 @@ export function GenerationCanvasActions(props: Props) {
       null,
     )
     setScheduler(task.scheduler ?? null)
-    toast("設定を復元しました")
+    toast(t`設定を復元しました`)
   }
 
   const onReroll = () => {
@@ -195,7 +196,7 @@ export function GenerationCanvasActions(props: Props) {
 
   const onToggleFavorite = async () => {
     if (!task.nanoid) {
-      toast("選択できない履歴です")
+      toast(t`選択できない履歴です`)
       return
     }
     const nextRating = rating > 0 ? 0 : 1
@@ -205,7 +206,8 @@ export function GenerationCanvasActions(props: Props) {
       })
       setRating(nextRating)
     } catch (error) {
-      if (error instanceof Error) toast(error.message)
+      if (error instanceof Error)
+        toast(toLocalizedErrorMessage(i18n, error, t`エラーが発生しました`))
     }
   }
 

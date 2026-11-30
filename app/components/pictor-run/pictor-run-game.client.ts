@@ -1,3 +1,5 @@
+import type { I18n } from "@lingui/core"
+import { msg } from "@lingui/core/macro"
 import {
   AmbientLight,
   type AnimationAction,
@@ -171,6 +173,8 @@ export type PictorRunOptions = {
   /** 軽量モード（影なし・粗めの解像度・置くものを減らす） */
   lite: boolean
   sound: PictorRunSound
+  /** 看板などの文を画面の言語で書く */
+  i18n: I18n
 }
 
 export type PictorRunGame = {
@@ -291,7 +295,7 @@ export async function createPictorRunGame(
   callbacks: PictorRunCallbacks,
   options: PictorRunOptions,
 ): Promise<PictorRunGame> {
-  const { lite } = options
+  const { lite, i18n } = options
   const audio = createPictorRunAudio(options.sound, { lite })
   const renderer = new WebGLRenderer({
     canvas,
@@ -1574,8 +1578,11 @@ export async function createPictorRunGame(
       ctx.textAlign = "left"
       ctx.fillStyle = accent
       ctx.font = "900 28px system-ui, sans-serif"
+      const markerRank = marker.rank
       ctx.fillText(
-        marker.isMe ? `YOU ・ ${marker.rank}位` : `今週 ${marker.rank}位`,
+        marker.isMe
+          ? i18n._(msg`YOU ・ ${markerRank}位`)
+          : i18n._(msg`今週 ${markerRank}位`),
         138,
         38,
       )
@@ -1943,8 +1950,8 @@ export async function createPictorRunGame(
       x: 0,
       z: -LOBBY_SIGN_RING,
       icon: "🏃",
-      title: "もういちど走る",
-      sub: "ここからスタート",
+      title: i18n._(msg`もういちど走る`),
+      sub: i18n._(msg`ここからスタート`),
       color: "#ff8a1f",
     },
     {
@@ -1952,8 +1959,8 @@ export async function createPictorRunGame(
       x: -LOBBY_SIGN_RING * 0.83,
       z: -LOBBY_SIGN_RING * 0.56,
       icon: "🏆",
-      title: "ランキング",
-      sub: "今週の記録を見る",
+      title: i18n._(msg`ランキング`),
+      sub: i18n._(msg`今週の記録を見る`),
       color: "#e0a800",
     },
     {
@@ -1961,8 +1968,8 @@ export async function createPictorRunGame(
       x: LOBBY_SIGN_RING * 0.83,
       z: -LOBBY_SIGN_RING * 0.56,
       icon: "💬",
-      title: "チャット",
-      sub: "みんなと話す",
+      title: i18n._(msg`チャット`),
+      sub: i18n._(msg`みんなと話す`),
       color: "#2d6cdf",
     },
     {
@@ -1970,8 +1977,8 @@ export async function createPictorRunGame(
       x: LOBBY_SIGN_RING * 0.93,
       z: LOBBY_SIGN_RING * 0.36,
       icon: "👗",
-      title: "きせかえ",
-      sub: "コインで買う",
+      title: i18n._(msg`きせかえ`),
+      sub: i18n._(msg`コインで買う`),
       color: "#d6457f",
     },
   ]

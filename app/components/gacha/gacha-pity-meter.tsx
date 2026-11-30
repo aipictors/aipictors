@@ -1,4 +1,4 @@
-import { Trans } from "@lingui/react/macro"
+import { Trans, useLingui } from "@lingui/react/macro"
 import type { GachaPityProgress } from "~/components/gacha/gacha-lottery"
 import { cn } from "~/lib/utils"
 
@@ -17,7 +17,9 @@ export function GachaPityMeter(props: {
   compact?: boolean
   className?: string
 }) {
+  const { t } = useLingui()
   const { progress } = props
+  const remaining = progress.remaining
   if (progress.isOff) return null
   const isNear = progress.reachesInTen || progress.canExchange
   if (props.compact) {
@@ -30,10 +32,10 @@ export function GachaPityMeter(props: {
             {isNear ? (
               <span className="bg-gradient-to-r from-pink-300 via-amber-200 to-sky-300 bg-clip-text text-transparent">
                 {progress.canExchange
-                  ? "好きな景品（UUR 以外）と交換できます！"
-                  : progress.remaining === 1
-                    ? "次の 1 回で好きな景品（UUR 以外）と交換！"
-                    : `あと ${progress.remaining} 回で好きな景品（UUR 以外）と交換！`}
+                  ? t`好きな景品（UUR 以外）と交換できます！`
+                  : remaining === 1
+                    ? t`次の 1 回で好きな景品（UUR 以外）と交換！`
+                    : t`あと ${remaining} 回で好きな景品（UUR 以外）と交換！`}
               </span>
             ) : (
               <>
@@ -72,10 +74,10 @@ export function GachaPityMeter(props: {
           {isNear ? (
             <span className="bg-gradient-to-r from-pink-300 via-amber-200 to-sky-300 bg-clip-text text-transparent">
               {progress.canExchange
-                ? "交換 pt がたまりました！好きな景品（UUR 以外。UR も）と交換できます"
-                : progress.remaining === 1
-                  ? "次の 1 回で好きな景品（UUR 以外）と交換できます！"
-                  : `あと ${progress.remaining} 回で交換！次の 10 連で届きます`}
+                ? t`交換 pt がたまりました！好きな景品（UUR 以外。UR も）と交換できます`
+                : remaining === 1
+                  ? t`次の 1 回で好きな景品（UUR 以外）と交換できます！`
+                  : t`あと ${remaining} 回で交換！次の 10 連で届きます`}
             </span>
           ) : (
             <>

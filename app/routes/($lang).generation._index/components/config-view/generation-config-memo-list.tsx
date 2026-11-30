@@ -36,7 +36,7 @@ export function GenerationConfigMemoList(props: Props) {
   }, [props.memos, props.refetchMemos])
 
   if (props.memos === undefined) {
-    return <>{"プリセットから設定を復元できます"}</>
+    return <>{t`プリセットから設定を復元できます`}</>
   }
 
   const isMemo = (value: unknown): value is Memo => {
@@ -60,7 +60,7 @@ export function GenerationConfigMemoList(props: Props) {
 
   return (
     <>
-      {"プリセットから設定を復元できます"}
+      {t`プリセットから設定を復元できます`}
       <Input
         onChange={(event) => {
           setSearchWord(event.target.value)

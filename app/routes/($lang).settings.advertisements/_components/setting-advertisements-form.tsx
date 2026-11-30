@@ -193,7 +193,7 @@ export function SettingAdvertisementsForm() {
   ) => {
     const file = event.target.files?.[0]
     if (!file) {
-      toast("画像を選択してください")
+      toast(t`画像を選択してください`)
       return
     }
 
@@ -207,19 +207,19 @@ export function SettingAdvertisementsForm() {
       }
     }
 
-    reader.onerror = () => toast("画像読み込みに失敗しました")
+    reader.onerror = () => toast(t`画像読み込みに失敗しました`)
     reader.readAsDataURL(file)
   }
 
   const onUpload = async () => {
     if (!imageBase64) {
-      toast("画像を選択してください")
+      toast(t`画像を選択してください`)
       return
     }
 
     if (count >= 30) {
       toast(
-        "画像アップロード上限です、下書きで一時投稿ののち、時間を置いて画面更新してください",
+        t`画像アップロード上限です、下書きで一時投稿ののち、時間を置いて画面更新してください`,
       )
       return
     }
@@ -236,7 +236,7 @@ export function SettingAdvertisementsForm() {
       setCount(count + 1)
       setNewAdvertisement({ ...newAdvertisement, imageUrl: url })
     } else {
-      toast("画像のアップロードに失敗しました")
+      toast(t`画像のアップロードに失敗しました`)
     }
   }
 

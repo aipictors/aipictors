@@ -1,3 +1,4 @@
+import { useLingui } from "@lingui/react/macro"
 import { Loader2Icon, StarIcon } from "lucide-react"
 import { useCallback, useEffect, useRef } from "react"
 import { Button } from "~/components/ui/button"
@@ -16,6 +17,7 @@ type Props = {
  * レーティング
  */
 export function StarRating(props: Props) {
+  const { t } = useLingui()
   const starOneRef = useRef<HTMLButtonElement>(null)
   const starTwoRef = useRef<HTMLButtonElement>(null)
   const starThreeRef = useRef<HTMLButtonElement>(null)
@@ -64,29 +66,32 @@ export function StarRating(props: Props) {
   return (
     <div className={props.className} title={props.title}>
       {[starOneRef, starTwoRef, starThreeRef, starFourRef, starFiveRef].map(
-        (ref, index) => (
-          <Button
-            // biome-ignore lint/suspicious/noArrayIndexKey: Intentional
-            key={index}
-            ref={ref}
-            disabled={props.disabled}
-            aria-label={`お気に入り ${index + 1}`}
-            size="icon"
-            variant="ghost"
-            onClick={() => {
-              const newRating = index + 1
-              props.onChange(props.value === newRating ? 0 : newRating)
-            }}
-          >
-            {props.isLoading ? (
-              <Loader2Icon className="size-6 animate-spin" />
-            ) : (
-              <StarIcon
-                className={cn(props.value > index && "fill-yellow-500")}
-              />
-            )}
-          </Button>
-        ),
+        (ref, index) => {
+          const starNumber = index + 1
+          return (
+            <Button
+              // biome-ignore lint/suspicious/noArrayIndexKey: Intentional
+              key={index}
+              ref={ref}
+              disabled={props.disabled}
+              aria-label={t`お気に入り ${starNumber}`}
+              size="icon"
+              variant="ghost"
+              onClick={() => {
+                const newRating = index + 1
+                props.onChange(props.value === newRating ? 0 : newRating)
+              }}
+            >
+              {props.isLoading ? (
+                <Loader2Icon className="size-6 animate-spin" />
+              ) : (
+                <StarIcon
+                  className={cn(props.value > index && "fill-yellow-500")}
+                />
+              )}
+            </Button>
+          )
+        },
       )}
     </div>
   )

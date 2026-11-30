@@ -24,6 +24,7 @@ import {
   toGachaPrizeRate,
   toGachaRarityRates,
 } from "~/components/gacha/gacha-rules"
+import { toGachaPrizeName } from "~/components/gacha/gacha-prize-text"
 import { Link } from "~/lib/app/locale-router"
 import { gachaRatesQuery } from "~/routes/($lang)._main.gacha._index/components/special-gacha-queries"
 import { createMeta } from "~/utils/create-meta"
@@ -56,7 +57,7 @@ const SHARD_RARITIES = RARITIES_DESC.filter((rarity) => rarity !== "UUR")
  * 景品ごとの割合は、サーバーの「取られた UUR」から gacha-rules.ts で計算する（サーバーと同じ計算）
  */
 export default function GachaRatesRoute() {
-  const { t } = useLingui()
+  const { t, i18n } = useLingui()
   const { data } = useQuery(gachaRatesQuery, {
     fetchPolicy: "cache-and-network",
   })
@@ -87,6 +88,20 @@ export default function GachaRatesRoute() {
   const remaining =
     data?.gachaRates.remainingUniquePrizes ?? GACHA_UNIQUE_PRIZES.length
   const total = GACHA_UNIQUE_PRIZES.length
+  const uniqueTotalRate = formatGachaRate(GACHA_RATES.UUR)
+  const uniquePrizeRate = formatGachaRate(
+    data?.gachaRates.uniquePrizeRate ??
+      (remaining > 0 ? GACHA_RATES.UUR / remaining : 0),
+  )
+  const listSeparator = t({ message: "・", context: "list-separator" })
+  const duplicateShardsText = SHARD_RARITIES.map((rarity) => {
+    const count = GACHA_DUPLICATE_SHARDS[rarity]
+    return t`${rarity} ${count} 個`
+  }).join(listSeparator)
+  const exchangeShardsText = SHARD_RARITIES.map((rarity) => {
+    const count = GACHA_EXCHANGE_SHARDS[rarity].toLocaleString()
+    return t`${rarity} ${count} 個`
+  }).join(listSeparator)
   const prizes = [...GACHA_POOL].sort(
     (a, b) =>
       RARITIES_DESC.indexOf(a.rarity) - RARITIES_DESC.indexOf(b.rarity) ||
@@ -160,8 +175,8 @@ export default function GachaRatesRoute() {
                 </td>
                 <td>
                   {rarity === "UUR"
-                    ? `${remaining} 種（全 ${total} 種）`
-                    : `${GACHA_POOL.filter((p) => p.rarity === rarity).length} 種`}
+                    ? t`${remaining} 種（全 ${total} 種）`
+                    : t`${GACHA_POOL.filter((p) => p.rarity === rarity).length} 種`}
                 </td>
                 <td>{formatGachaRate(normal[rarity])}</td>
                 <td>{formatGachaRate(guaranteed[rarity])}</td>
@@ -171,9 +186,17 @@ export default function GachaRatesRoute() {
         </table>
         <ul className="list-disc space-y-1 pl-5 text-muted-foreground text-xs">
           <li>
-            上の表は、いまの UUR の残り数（{remaining} / {total}
-            ）での実際の割合です
-            {data ? "" : "（読み込み中は全部残っているときの値）"}。
+            {data ? (
+              <Trans>
+                上の表は、いまの UUR の残り数（{remaining} / {total}
+                ）での実際の割合です。
+              </Trans>
+            ) : (
+              <Trans>
+                上の表は、いまの UUR の残り数（{remaining} / {total}
+                ）での実際の割合です（読み込み中は全部残っているときの値）。
+              </Trans>
+            )}
           </li>
           <li>{t`1 回引きと、10 連の 1〜9 枠目は「通常」の割合です。`}</li>
           <li>
@@ -206,14 +229,13 @@ export default function GachaRatesRoute() {
             </Trans>
           </li>
           <li>
-            UUR の割合は 1 回あたり合計 {formatGachaRate(GACHA_RATES.UUR)}
-            （10 連の 10 枠目の確定枠も同じ）で、残っている UUR
-            で等分します。いまは {remaining} 種が残っていて、1 種あたり{" "}
-            {formatGachaRate(
-              data?.gachaRates.uniquePrizeRate ??
-                (remaining > 0 ? GACHA_RATES.UUR / remaining : 0),
-            )}
-            です。
+            <Trans>
+              UUR の割合は 1 回あたり合計 {uniqueTotalRate}
+              （10 連の 10 枠目の確定枠も同じ）で、残っている UUR
+              で等分します。いまは {remaining} 種が残っていて、1 種あたり{" "}
+              {uniquePrizeRate}
+              です。
+            </Trans>
           </li>
           <li>
             <Trans>
@@ -265,15 +287,13 @@ export default function GachaRatesRoute() {
             </Trans>
           </li>
           <li>
-            すでに持っている景品が出たときは、かけらになります（
-            {SHARD_RARITIES.map(
-              (r) => `${r} ${GACHA_DUPLICATE_SHARDS[r]} 個`,
-            ).join("・")}
-            ）。かけらで、まだ持っていない景品と交換できます（
-            {SHARD_RARITIES.map(
-              (r) => `${r} ${GACHA_EXCHANGE_SHARDS[r].toLocaleString()} 個`,
-            ).join("・")}
-            ）。
+            <Trans>
+              すでに持っている景品が出たときは、かけらになります（
+              {duplicateShardsText}
+              ）。かけらで、まだ持っていない景品と交換できます（
+              {exchangeShardsText}
+              ）。
+            </Trans>
           </li>
           <li>
             {t`交換 pt とかけらに有効期限はありません。ガチャを終える・ラインナップを入れ替えるときは、扱いを 30 日以上前にお知らせします。`}
@@ -300,7 +320,7 @@ export default function GachaRatesRoute() {
                   <RarityBadge rarity={prize.rarity} />
                 </td>
                 <td>
-                  {prize.name}
+                  {toGachaPrizeName(i18n, prize)}
                   {isUniqueGachaPrize(prize) && takenIds.includes(prize.id) && (
                     <span className="ml-1 text-muted-foreground">
                       {t`（獲得済み）`}
@@ -308,7 +328,7 @@ export default function GachaRatesRoute() {
                   )}
                 </td>
                 <td>
-                  {prize.kind === "ICON_FRAME" ? "アイコン枠" : "ヘッダー枠"}
+                  {prize.kind === "ICON_FRAME" ? t`アイコン枠` : t`ヘッダー枠`}
                 </td>
                 <td>
                   {formatGachaRate(toGachaPrizeRate(prize, "normal", pool))}

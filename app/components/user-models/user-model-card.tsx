@@ -33,7 +33,7 @@ type Props = {
  * みんなのモデルのカード
  */
 export function UserModelCard(props: Props) {
-  const { t } = useLingui()
+  const { t, i18n } = useLingui()
   const { model } = props
   const isSensitive = model.rating === "R18" || model.rating === "R18G"
 
@@ -100,7 +100,7 @@ export function UserModelCard(props: Props) {
               title={t`使用回数`}
             >
               <PlayIcon className="size-3 fill-current" />
-              {formatCount(model.useCount)}
+              {formatCount(model.useCount, i18n.locale)}
             </span>
           </div>
         </div>

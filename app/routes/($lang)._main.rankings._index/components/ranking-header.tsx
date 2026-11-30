@@ -349,7 +349,7 @@ export function RankingHeader(props: Props) {
 
         items.push({
           link: linkWithParams,
-          name: `第${weekNumber}週`,
+          name: t`第${weekNumber}週`,
           border: weekIndex === weekNumber,
         })
       }

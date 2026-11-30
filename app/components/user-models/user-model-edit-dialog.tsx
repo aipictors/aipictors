@@ -23,6 +23,7 @@ import type {
   UserModel,
   UserModelEditableFields,
 } from "~/lib/user-models/types"
+import { toLocalizedErrorMessage } from "~/utils/localized-error-message"
 
 type Props = {
   model: UserModel
@@ -53,7 +54,7 @@ const toEditable = (model: UserModel): UserModelEditableFields => ({
  * モデル情報の編集（作者のみ）
  */
 export function UserModelEditDialog(props: Props) {
-  const { t } = useLingui()
+  const { t, i18n } = useLingui()
   const queryClient = useQueryClient()
   const [value, setValue] = useState<UserModelEditableFields>(() =>
     toEditable(props.model),
@@ -63,11 +64,11 @@ export function UserModelEditDialog(props: Props) {
 
   const onSave = async () => {
     if (value.name.trim() === "") {
-      toast("名前を入力してください")
+      toast(t`名前を入力してください`)
       return
     }
     if (value.isOriginal === false && !isAuthorshipComplete(value)) {
-      toast("元のモデルの URL と作者名を入力してください")
+      toast(t`元のモデルの URL と作者名を入力してください`)
       return
     }
     setIsSaving(true)
@@ -86,10 +87,10 @@ export function UserModelEditDialog(props: Props) {
       )
       queryClient.invalidateQueries({ queryKey: userModelsQueryKeys.all })
       props.onUpdated?.(updated)
-      toast("モデル情報を更新しました")
+      toast(t`モデル情報を更新しました`)
       props.onOpenChange(false)
     } catch (error) {
-      toast(error instanceof Error ? error.message : "更新に失敗しました")
+      toast(toLocalizedErrorMessage(i18n, error, t`更新に失敗しました`))
     } finally {
       setIsSaving(false)
     }

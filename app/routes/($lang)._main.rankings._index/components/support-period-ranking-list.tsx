@@ -17,16 +17,19 @@ type ColumnProps = {
 }
 
 function RankingColumn(props: ColumnProps) {
+  const { t } = useLingui()
   const items = props.data?.items ?? []
   const formatBreakdown = (row: (typeof items)[number]) => {
     const parts = []
 
     if (row.freePtAmount > 0) {
-      parts.push(`${formatNumber(row.freePtAmount)} pt（フリー）`)
+      const freeAmount = formatNumber(row.freePtAmount)
+      parts.push(t`${freeAmount} pt（フリー）`)
     }
 
     if (row.premiumPtAmount > 0) {
-      parts.push(`${formatNumber(row.premiumPtAmount)} pt（プレミアム）`)
+      const premiumAmount = formatNumber(row.premiumPtAmount)
+      parts.push(t`${premiumAmount} pt（プレミアム）`)
     }
 
     return parts.join(" + ")
@@ -147,13 +150,13 @@ export function SupportPeriodRankingList(props: {
         <RankingColumn
           title={t`推しランキング`}
           colorClass="text-amber-500"
-          emptyText="この期間の推しランキングはまだありません。"
+          emptyText={t`この期間の推しランキングはまだありません。`}
           data={props.receivedRanking}
         />
         <RankingColumn
           title={t`貢献度ランキング`}
           colorClass="text-sky-500"
-          emptyText="この期間の貢献度ランキングはまだありません。"
+          emptyText={t`この期間の貢献度ランキングはまだありません。`}
           data={props.sentRanking}
         />
       </div>
