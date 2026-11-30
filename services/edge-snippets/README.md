@@ -7,11 +7,14 @@
 ## x-aip-locale（見ている人の言語）
 
 `app/utils/locale-path.ts` の `toLocaleFromAcceptLanguage` に近い決め方にする（違うとキャッシュに保存しないだけで、表示は壊れない）。
-後のルールが前のルールを上書きする。言語を足したら、ここと Transform Rules の両方に足す。
+後のルールが前のルールを上書きする。言語を足したら、ここと Transform Rules の両方に足す（このフェーズはルール数に上限があるので、言語ごとに 1 本ずつ足さず、下の 2 文字のルールと cookie のルールの一覧に足す）。
 
 1. 既定値 `ja`
 2. Accept-Language の先頭が `ja` を含まない → `en`
 3. 先頭が `en` で始まる → `en`
-4. 先頭が `ko` で始まる → `ko`
-5. 先頭が `zh-tw` `zh-hk` `zh-mo` `zh-hant` で始まる → `zh-Hant`（簡体の `zh`・`zh-cn` は `en` のまま）
-6. cookie `locale` が `en` `ja` `ko` `zh-Hant` → その値
+4. 先頭が `ko` → `ko`
+5. 先頭が `zh-tw` `zh-hk` `zh-mo` `zh-hant` → `zh-Hant`
+6. 先頭が `zh` で、5 以外 → `zh-Hans`
+7. 先頭 2 文字が `ru` `es` `pt` `de` `fr` `it` `sv` `hi` → その 2 文字（値は `substring(…, 0, 2)` の式）
+8. 先頭が `id` か `in` → `id`
+9. cookie `locale` がサイトの言語（14 言語の一覧）→ その値（値は `http.request.cookies["locale"][0]` の式）
