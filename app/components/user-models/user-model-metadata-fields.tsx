@@ -176,6 +176,10 @@ export function UserModelMetadataFields(props: Props) {
           placeholder="どんな絵柄になるか、おすすめの使い方、学習元の権利についてなど"
           onChange={(event) => update({ description: event.target.value })}
         />
+        <p className="text-muted-foreground text-xs">
+          Markdown（# 見出し・**太字**・-
+          箇条書き・[リンク](https://...)）が使えます
+        </p>
       </div>
 
       <div className="space-y-2">

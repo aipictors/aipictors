@@ -1,3 +1,4 @@
+import { UserMarkdown } from "~/components/user-markdown"
 import { useQueryClient } from "@tanstack/react-query"
 import {
   AlertTriangleIcon,
@@ -17,7 +18,6 @@ import {
 } from "lucide-react"
 import { useContext, useState } from "react"
 import { toast } from "sonner"
-import { LinkifiedText } from "~/components/linkified-text"
 import { LoginDialogButton } from "~/components/login-dialog-button"
 import { Button } from "~/components/ui/button"
 import {
@@ -407,9 +407,7 @@ export function UserModelDetail(props: Props) {
           {model.description && (
             <section className="mt-2 hidden rounded-2xl border p-5 lg:block">
               <h2 className="mb-2 font-semibold">説明</h2>
-              <p className="whitespace-pre-wrap break-words text-sm leading-relaxed">
-                <LinkifiedText text={model.description} />
-              </p>
+              <UserMarkdown text={model.description} />
             </section>
           )}
         </div>
@@ -595,9 +593,7 @@ export function UserModelDetail(props: Props) {
           {model.description && (
             <section className="rounded-2xl border p-4 lg:hidden">
               <h2 className="mb-2 font-semibold text-sm">説明</h2>
-              <p className="whitespace-pre-wrap break-words text-sm leading-relaxed">
-                <LinkifiedText text={model.description} />
-              </p>
+              <UserMarkdown text={model.description} />
             </section>
           )}
 

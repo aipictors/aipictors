@@ -99,6 +99,10 @@ type ThumbTileProps = {
    * タイルの右上の操作（外す など）。タイル本体とは別のボタンにする
    */
   action?: React.ReactNode
+  /**
+   * 名前の下の小さい文字（コインと生成時間の目安など）
+   */
+  caption?: React.ReactNode
   children?: React.ReactNode
 }
 
@@ -165,6 +169,11 @@ export function ConfigThumbTile(
       >
         {props.label}
       </span>
+      {props.caption && (
+        <span className="-mt-0.5 flex items-center gap-0.5 truncate text-[10px] text-muted-foreground leading-4 tabular-nums">
+          {props.caption}
+        </span>
+      )}
     </>
   )
 

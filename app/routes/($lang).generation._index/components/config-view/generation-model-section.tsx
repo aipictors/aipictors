@@ -1,4 +1,4 @@
-import { useLingui } from "@lingui/react/macro"
+import { Trans, useLingui } from "@lingui/react/macro"
 import {
   CrownIcon,
   FolderCogIcon,
@@ -79,6 +79,20 @@ function Tag(props: { children: React.ReactNode; className?: string }) {
 /**
  * 生成画面のモデル欄（選択中のモデル、すぐ選べるモデルのタイル、モデル一覧・管理・アップロード）
  */
+/**
+ * 最近のモデルのタイルに出すコインと生成時間の目安（時間を出さないモデルは出さない）
+ */
+const toModelCostCaption = (modelName: string, modelType: string) => {
+  const seconds = getGenerationModelSeconds({ modelName, modelType })
+  if (seconds === null) return undefined
+  return (
+    <>
+      <CoinIcon className="size-3 shrink-0" />
+      {modelCoinCost(modelName)}・<Trans>約{seconds}秒</Trans>
+    </>
+  )
+}
+
 export function GenerationModelSection(props: Props) {
   const { t } = useLingui()
   const context = useGenerationContext()
@@ -213,7 +227,7 @@ export function GenerationModelSection(props: Props) {
                 </Tag>
               )}
               {generationSeconds !== null && (
-                <Tag>{t`1枚 約${generationSeconds}秒`}</Tag>
+                <Tag>{t`生成 約${generationSeconds}秒`}</Tag>
               )}
               {isLiteOnly && (
                 <Tag>
@@ -272,6 +286,14 @@ export function GenerationModelSection(props: Props) {
             imageUrl={thumbnailUrl}
             label={name}
             isSelected
+            caption={
+              generationSeconds !== null ? (
+                <>
+                  <CoinIcon className="size-3 shrink-0" />
+                  {coinCost}・{t`約${generationSeconds}秒`}
+                </>
+              ) : undefined
+            }
             badge={isPickupSelected ? "PICKUP" : undefined}
             title={isPickupSelected ? pickupTitle : name}
             onClick={openLibrary}
@@ -298,6 +320,7 @@ export function GenerationModelSection(props: Props) {
               key={model.id}
               imageUrl={model.thumbnailImageURL ?? null}
               label={trimModelName(model.displayName ?? model.name)}
+              caption={toModelCostCaption(model.name, model.type)}
               title={`${t`最近`}: ${model.displayName ?? model.name}`}
               onClick={() =>
                 library.selectOfficialModel(

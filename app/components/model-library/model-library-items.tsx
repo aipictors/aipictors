@@ -6,10 +6,12 @@ import {
   MoreHorizontalIcon,
   PencilIcon,
   StarIcon,
+  TimerIcon,
   Trash2Icon,
   UploadIcon,
   WandSparklesIcon,
 } from "lucide-react"
+import { CoinIcon } from "~/components/coin-icon"
 import type { ModelLibraryItem } from "~/components/model-library/model-library-types"
 import { formatLibraryDate } from "~/components/model-library/model-library-utils"
 import { Button } from "~/components/ui/button"
@@ -103,14 +105,34 @@ export const toLibraryItemGenerationCost = (
   return { coins, seconds }
 }
 
-function GenerationCostText(props: { item: ModelLibraryItem }) {
+/**
+ * 1 枚のコインと生成時間の目安。スマホの細いカードでも切れないよう、1 行を使って折り返せるようにする。
+ * 時間は生成そのものの目安で、待ち人数による待ち時間は別（一覧の説明にも書く）
+ */
+function GenerationCostText(props: {
+  item: ModelLibraryItem
+  className?: string
+}) {
   const { t } = useLingui()
   const cost = toLibraryItemGenerationCost(props.item)
   if (cost === null) return null
   const { coins, seconds } = cost
   return (
-    <span className="truncate tabular-nums">
-      {t`1枚 ${coins}コイン・約${seconds}秒`}
+    <span
+      className={cn(
+        "flex flex-wrap items-center gap-x-2 gap-y-0.5 text-muted-foreground text-xs tabular-nums",
+        props.className,
+      )}
+      title={t`生成時間は1枚の目安です（待ち人数による待ち時間は含みません）`}
+    >
+      <span className="inline-flex items-center gap-0.5 font-medium text-sky-600 dark:text-sky-400">
+        <CoinIcon className="size-3.5 shrink-0" />
+        {t`${coins}コイン`}
+      </span>
+      <span className="inline-flex items-center gap-0.5">
+        <TimerIcon className="size-3.5 shrink-0" />
+        {t`生成 約${seconds}秒`}
+      </span>
     </span>
   )
 }
@@ -366,13 +388,8 @@ export function ModelLibraryGridItem(props: ItemProps) {
                 </span>
               </>
             ) : null}
-            {toLibraryItemGenerationCost(item) !== null && (
-              <>
-                <span aria-hidden>·</span>
-                <GenerationCostText item={item} />
-              </>
-            )}
           </p>
+          <GenerationCostText item={item} className="mt-1" />
           {item.isOwn &&
             item.userModel &&
             item.userModel.status !== "READY" && (
@@ -441,11 +458,7 @@ export function ModelLibraryListItem(props: ItemProps) {
             {item.baseLabel && <span>{item.baseLabel}</span>}
             {item.sizeBytes ? <span>{formatBytes(item.sizeBytes)}</span> : null}
           </span>
-          {toLibraryItemGenerationCost(item) !== null && (
-            <span className="mt-0.5 flex text-muted-foreground text-xs">
-              <GenerationCostText item={item} />
-            </span>
-          )}
+          <GenerationCostText item={item} className="mt-1" />
           {item.kind === "LORA" &&
             props.actions.isUsableWithCurrentModel?.(item) === false && (
               <UnusableMark className="mt-1" />

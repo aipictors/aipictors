@@ -3799,6 +3799,10 @@ msgstr "大まかな輪郭だけをなぞる"
 msgid "表示の切り替え"
 msgstr "表示の切り替え"
 
+#: app/components/model-library/model-library-items.tsx
+msgid "{coins}コイン"
+msgstr "{coins}コイン"
+
 #: app/routes/($lang).my._index/components/my-work-items.tsx
 msgid "操作"
 msgstr "操作"
@@ -11813,8 +11817,8 @@ msgid "画像から作る"
 msgstr "画像から作る"
 
 #: app/routes/($lang).generation._index/components/config-view/generation-model-section.tsx
-msgid "1枚 約{generationSeconds}秒"
-msgstr "1枚 約{generationSeconds}秒"
+#~ msgid "1枚 約{generationSeconds}秒"
+#~ msgstr "1枚 約{generationSeconds}秒"
 
 #: app/routes/($lang).requests.open._index/route.tsx
 msgid "18 歳以上であることを確認してから表示します。あなたは 18 歳以上ですか？"
@@ -11889,6 +11893,10 @@ msgstr "画像から生成・ControlNet で、ポーズや構図を指定する�
 #: app/routes/($lang)._main.plus._index/components/plus-form.tsx
 msgid "解約予定日"
 msgstr "解約予定日"
+
+#: app/components/model-library/model-library-items.tsx
+msgid "生成 約{seconds}秒"
+msgstr "生成 約{seconds}秒"
 
 #: app/routes/($lang).generation._index/components/task-view/generation-task-list.tsx
 msgid "2027年1月1日から、生成画像の保存期間は無料3か月・ライト6か月・スタンダード1年・プレミアム2年になります（保護した画像は消えません）。期限を過ぎた画像は30日間グレーで残り、プランに入ると戻せます。そのあと画像は消えますが、生成情報（プロンプト・設定）は履歴に残ります。"
@@ -12525,8 +12533,8 @@ msgid "Seeds"
 msgstr "Seeds"
 
 #: app/components/model-library/model-library-items.tsx
-msgid "1枚 {coins}コイン・約{seconds}秒"
-msgstr "1枚 {coins}コイン・約{seconds}秒"
+#~ msgid "1枚 {coins}コイン・約{seconds}秒"
+#~ msgstr "1枚 {coins}コイン・約{seconds}秒"
 
 #: app/components/hide-coin-support-button.tsx
 #: app/routes/($lang)._main.posts.$post._index/components/work-comment-response.tsx
@@ -17757,6 +17765,10 @@ msgstr "R18 お題"
 msgctxt "Monthly price"
 msgid "月額（税込）"
 msgstr "月額（税込）"
+
+#: app/routes/($lang).generation._index/components/config-view/generation-model-section.tsx
+msgid "約{generationSeconds}秒"
+msgstr "約{generationSeconds}秒"
 
 #: app/routes/($lang)._main._index/components/home-works-users-recommended-section.tsx
 msgid "Aipictors＋の会員が推薦した作品"
@@ -25065,6 +25077,10 @@ msgstr "退会（アカウントの削除）について"
 msgid "AIデイリー入賞"
 msgstr "AIデイリー入賞"
 
+#: app/components/model-library/model-library-items.tsx
+msgid "生成時間は1枚の目安です（待ち人数による待ち時間は含みません）"
+msgstr "生成時間は1枚の目安です（待ち人数による待ち時間は含みません）"
+
 #: app/routes/($lang)._main.posts.$post._index/components/work-action-menu.tsx
 msgid "作品の非公開理由や修正依頼を入力してください"
 msgstr "作品の非公開理由や修正依頼を入力してください"
@@ -28256,6 +28272,10 @@ msgstr "FBX（ZIP）"
 #: app/routes/($lang).generation._index/components/task-view/generation-info-file-buttons.tsx
 msgid "{0}件の生成情報をダウンロードしました"
 msgstr "{0}件の生成情報をダウンロードしました"
+
+#: app/routes/($lang).generation._index/components/config-view/generation-model-section.tsx
+msgid "生成 約{generationSeconds}秒"
+msgstr "生成 約{generationSeconds}秒"
 
 #: app/routes/($lang)._main.pictor-chan._index/components/pictor-chan-profile.tsx
 msgid "ぴくたーちゃんを生成するためのLoRAモデルをダウンロードできます（Google Drive）。"
@@ -31510,6 +31530,10 @@ msgstr "依頼の管理"
 #: app/routes/($lang).generation._index/components/config-view/generation-config-view.tsx
 msgid "モデルで絵柄が変わります。「モデルを管理」から自分のモデルのアップロードや整理ができます。"
 msgstr "モデルで絵柄が変わります。「モデルを管理」から自分のモデルのアップロードや整理ができます。"
+
+#: app/routes/($lang).generation._index/components/config-view/generation-model-section.tsx
+msgid "約{seconds}秒"
+msgstr "約{seconds}秒"
 
 #: app/routes/($lang)._main.users.$user._index/components/user-profile-mode-switch.tsx
 msgid "R18 の作品 {countText} 件は R18 のページで見られます"

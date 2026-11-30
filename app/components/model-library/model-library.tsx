@@ -135,7 +135,8 @@ const sections: {
   {
     value: "official",
     label: "公式モデル",
-    description: "Aipictors で用意しているモデルです",
+    description:
+      "Aipictors で用意しているモデルです。生成時間は 1 枚の目安で、待ち人数による待ち時間は含みません",
     icon: ShieldCheckIcon,
   },
   {
