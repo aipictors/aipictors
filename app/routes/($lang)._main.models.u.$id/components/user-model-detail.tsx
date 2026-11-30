@@ -1,7 +1,6 @@
 import type { I18n, MessageDescriptor } from "@lingui/core"
 import { msg } from "@lingui/core/macro"
 import { Trans, useLingui } from "@lingui/react/macro"
-import { UserMarkdown } from "~/components/user-markdown"
 import { useQueryClient } from "@tanstack/react-query"
 import {
   AlertTriangleIcon,
@@ -19,10 +18,12 @@ import {
   Trash2Icon,
   WandSparklesIcon,
 } from "lucide-react"
-import { useContext, useState } from "react"
+import { useContext, useEffect, useRef, useState } from "react"
 import { toast } from "sonner"
+import { ImagesPreview } from "~/components/images-preview"
 import { LoginDialogButton } from "~/components/login-dialog-button"
 import { Button } from "~/components/ui/button"
+import { UserMarkdown } from "~/components/user-markdown"
 import {
   userModelsQueryKeys,
   useUserModel,
@@ -59,10 +60,6 @@ import type { UserModel } from "~/lib/user-models/types"
 import { cn } from "~/lib/utils"
 import { UserModelWorksSection } from "~/routes/($lang)._main.models.u.$id/components/user-model-works-section"
 import { dedupeModelImages } from "~/utils/dedupe-model-images"
-import {
-  toResizedImageSrcSet,
-  toResizedImageUrl,
-} from "~/utils/resized-image-url"
 import { toLocalizedErrorMessage } from "~/utils/localized-error-message"
 
 type Props = {
@@ -275,7 +272,24 @@ export function UserModelDetail(props: Props) {
   const query = useUserModel(props.id)
   const model = query.data ?? props.initialModel
 
-  const [activeImage, setActiveImage] = useState<string | null>(null)
+  const [activeImageIndex, setActiveImageIndex] = useState(0)
+  const thumbnailListRef = useRef<HTMLDivElement>(null)
+  // 左右キー・ボタンで切り替えたとき、選んでいるサムネイルが列の外に隠れないよう横にだけ送る
+  // （scrollIntoView はページも縦に動かすので使わない）
+  useEffect(() => {
+    const list = thumbnailListRef.current
+    const item = list?.children[activeImageIndex]
+    if (!list || !(item instanceof HTMLElement)) return
+    const left = item.offsetLeft - list.offsetLeft
+    if (left < list.scrollLeft) {
+      list.scrollTo({ left, behavior: "smooth" })
+    } else if (left + item.offsetWidth > list.scrollLeft + list.clientWidth) {
+      list.scrollTo({
+        left: left + item.offsetWidth - list.clientWidth,
+        behavior: "smooth",
+      })
+    }
+  }, [activeImageIndex])
   const [isEditOpen, setIsEditOpen] = useState(false)
   const [isDeleteOpen, setIsDeleteOpen] = useState(false)
   const [isReportOpen, setIsReportOpen] = useState(false)
@@ -312,7 +326,9 @@ export function UserModelDetail(props: Props) {
       (url): url is string => typeof url === "string" && url.length > 0,
     ),
   )
-  const mainImage = activeImage ?? images[0] ?? null
+  const currentImageIndex =
+    activeImageIndex < images.length ? activeImageIndex : 0
+  const mainImage = images[currentImageIndex] ?? null
   const triggerWords = splitTriggerWords(model.triggerWords)
   const weight = normalizeLoraWeight(model.recommendedWeight)
   const isReady = model.status === "READY"
@@ -392,36 +408,37 @@ export function UserModelDetail(props: Props) {
       <div className="grid grid-cols-1 gap-6 lg:grid-cols-[minmax(0,1fr)_380px] lg:gap-8">
         {/* 画像 */}
         <div className="flex min-w-0 flex-col gap-3">
-          <div className="relative flex aspect-[4/5] max-h-[78vh] w-full items-center justify-center overflow-hidden rounded-2xl border bg-muted md:aspect-[4/3]">
-            {mainImage ? (
-              <>
-                <img
-                  // ぼかして敷くだけなので小さい縮小版
-                  src={toResizedImageUrl(mainImage, 240)}
-                  alt=""
-                  aria-hidden
-                  className="absolute inset-0 size-full scale-110 object-cover opacity-40 blur-2xl"
-                />
-                <img
-                  src={toResizedImageUrl(mainImage, 1280)}
-                  srcSet={toResizedImageSrcSet(mainImage, { minWidth: 480 })}
-                  sizes="(min-width: 1024px) calc(100vw - 460px), 100vw"
-                  alt={sampleImageAlt}
-                  fetchPriority="high"
-                  className="relative max-h-full max-w-full object-contain"
-                />
-              </>
-            ) : (
+          {/* 作品ページと同じ: 押すと拡大表示、左右キー（A / D）・左右のボタン・スワイプで前後の画像へ */}
+          {mainImage && images.length > 1 ? (
+            <ImagesPreview
+              isFixedHeight
+              thumbnailUrl={mainImage}
+              imageURLs={images}
+              currentIndex={currentImageIndex}
+              setCurrentIndex={setActiveImageIndex}
+            />
+          ) : mainImage ? (
+            <ImagesPreview
+              thumbnailUrl={mainImage}
+              imageURLs={[mainImage]}
+              currentIndex={0}
+              setCurrentIndex={() => {}}
+            />
+          ) : (
+            <div className="flex aspect-[4/5] w-full items-center justify-center rounded-2xl border bg-muted md:aspect-[4/3]">
               <ImageOffIcon className="size-10 text-muted-foreground" />
-            )}
-          </div>
+            </div>
+          )}
           {images.length > 1 && (
-            <div className="flex gap-2 overflow-x-auto pb-1">
-              {images.map((url) => (
+            <div
+              ref={thumbnailListRef}
+              className="flex gap-2 overflow-x-auto pb-1"
+            >
+              {images.map((url, index) => (
                 <button
                   key={url}
                   type="button"
-                  onClick={() => setActiveImage(url)}
+                  onClick={() => setActiveImageIndex(index)}
                   className={cn(
                     "size-20 shrink-0 overflow-hidden rounded-lg border-2 transition-opacity",
                     url === mainImage
