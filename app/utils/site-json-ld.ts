@@ -1,9 +1,7 @@
+import { msg } from "@lingui/core/macro"
 import { config } from "~/config"
-import {
-  DEFAULT_LOCALE,
-  type SupportedLocale,
-  usesEnglishContent,
-} from "~/lib/i18n/locales"
+import { getLinguiI18n } from "~/lib/i18n/lingui"
+import { DEFAULT_LOCALE, type SupportedLocale } from "~/lib/i18n/locales"
 import { toLocalePathPrefix } from "~/utils/locale-path"
 
 /**
@@ -26,9 +24,13 @@ export function createSiteJsonLd(lang: SupportedLocale) {
         url: homeUrl,
         name: "Aipictors",
         alternateName: ["AIピクターズ", "Aipictors（AIピクターズ）"],
-        description: usesEnglishContent(lang)
-          ? "Aipictors is a Japanese community site to post, browse and generate AI illustrations, AI photos and prompts."
-          : "Aipictors（AIピクターズ）は、AIイラスト・AIフォト・プロンプトを投稿・閲覧・生成できる日本のAI画像投稿サイトです。",
+        description: getLinguiI18n(lang)._(
+          msg({
+            message:
+              "Aipictors（AIピクターズ）は、AIイラスト・AIフォト・プロンプトを投稿・閲覧・生成できる日本のAI画像投稿サイトです。",
+            context: "meta",
+          }),
+        ),
         inLanguage: ["ja", "en"],
         publisher: { "@id": `${siteUrl}/#organization` },
         potentialAction: {

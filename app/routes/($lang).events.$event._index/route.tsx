@@ -54,7 +54,6 @@ import {
   DEFAULT_LOCALE,
   toLocaleFromPathPrefix,
   toLocaleFromLang,
-  usesEnglishContent,
 } from "~/lib/i18n/locales"
 import type { IntrospectionEnum } from "~/lib/introspection-enum"
 import { isR18Work } from "~/lib/is-r18-work"
@@ -77,7 +76,7 @@ import { toJstDisplayDate } from "~/utils/to-jst-display-date"
 import { toSafeUserEventDescriptionHtml } from "~/utils/user-event-description-html"
 import { toIconImageUrl } from "~/utils/with-icon-url-fallback"
 import { msg } from "@lingui/core/macro"
-import { getLinguiI18nForLang } from "~/lib/i18n/lingui"
+import { getLinguiI18n, getLinguiI18nForLang } from "~/lib/i18n/lingui"
 import { toLocalePathPrefix } from "~/utils/locale-path"
 
 const DEFAULT_WORK_ORDER_BY: IntrospectionEnum<"WorkOrderBy"> = "DATE_CREATED"
@@ -718,7 +717,9 @@ const createEventJsonLd = (props: {
         {
           "@type": "ListItem",
           position: 2,
-          name: usesEnglishContent(props.lang) ? "Events" : "イベント・企画",
+          name: getLinguiI18n(toLocaleFromLang(props.lang))._(
+            msg({ message: "イベント・企画", context: "meta" }),
+          ),
           item: `${config.siteURL}${prefix}/events`,
         },
         {

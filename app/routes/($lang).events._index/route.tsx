@@ -246,9 +246,8 @@ export const meta: MetaFunction<typeof loader> = (props) => {
 
   const status = data.filters.status
   const title = getLinguiI18n(DEFAULT_LOCALE)._(STATUS_TITLES[status])
-  const enTitle = getLinguiI18nForLang(props.params.lang)._(
-    STATUS_TITLES[status],
-  )
+  const i18n = getLinguiI18nForLang(props.params.lang)
+  const enTitle = i18n._(STATUS_TITLES[status])
   // 投稿者の文（イベント名）は、英語などでは日本語を含まないときだけ出す
   const content = createContentText(true)
   const events = [...data.events]
@@ -263,7 +262,6 @@ export const meta: MetaFunction<typeof loader> = (props) => {
     .join(", ")
   const cover = events.find((event) => !event.isR18Only)?.thumbnailImageUrl
   const pageSuffix = data.page > 0 ? `（${data.page + 1}ページ）` : ""
-  const enPageSuffix = data.page > 0 ? ` (page ${data.page + 1})` : ""
 
   return createMeta(
     META.EVENTS_INDEX,
@@ -272,7 +270,23 @@ export const meta: MetaFunction<typeof loader> = (props) => {
         status === "ONGOING"
           ? `AIイラストのイベント・コンテスト一覧（開催中${data.ongoingSummary.ongoingEventCount}件）${pageSuffix}`
           : `${title}${pageSuffix}`,
-      enTitle: `${enTitle} - AI art events & contests${enPageSuffix}`,
+      enTitle:
+        data.page > 0
+          ? i18n._({
+              ...msg({
+                message:
+                  "{title} - AIイラストのイベント・コンテスト（{page}ページ）",
+                context: "meta",
+              }),
+              values: { title: enTitle, page: String(data.page + 1) },
+            })
+          : i18n._({
+              ...msg({
+                message: "{title} - AIイラストのイベント・コンテスト",
+                context: "meta",
+              }),
+              values: { title: enTitle },
+            }),
       description: `Aipictors で${
         status === "ENDED"
           ? "過去に開催された"
@@ -282,9 +296,25 @@ export const meta: MetaFunction<typeof loader> = (props) => {
       }AIイラストのイベント・コンテスト・ユーザー企画。${
         names ? `${names}など。` : ""
       }タグを付けて投稿するだけで参加でき、ランキングや入賞作品も見られます。`,
-      enDescription: `${enTitle} on Aipictors.${
-        enNames ? ` ${enNames}.` : ""
-      } Join AI art events and contests by posting with the event tag.`,
+      enDescription: i18n._(
+        enNames
+          ? {
+              ...msg({
+                message:
+                  "Aipictors の{title}。{names}。イベントのタグを付けて投稿すると、AIイラストのイベント・コンテストに参加できます。",
+                context: "meta",
+              }),
+              values: { title: enTitle, names: enNames },
+            }
+          : {
+              ...msg({
+                message:
+                  "Aipictors の{title}。イベントのタグを付けて投稿すると、AIイラストのイベント・コンテストに参加できます。",
+                context: "meta",
+              }),
+              values: { title: enTitle },
+            },
+      ),
       url: cover ?? config.defaultOgpImageUrl,
     },
     props.params.lang,

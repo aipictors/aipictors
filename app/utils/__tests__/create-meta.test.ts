@@ -1,8 +1,20 @@
-import { describe, expect, test } from "bun:test"
+import { beforeAll, describe, expect, test } from "bun:test"
 import { createMeta, metadata } from "~/utils/create-meta"
-import { config } from "~/config"
+import { config, META } from "~/config"
+import { loadLinguiCatalogForTest } from "../../../scripts/test/load-lingui-catalog"
+
+const titleOf = (tags: ReturnType<typeof createMeta>) =>
+  tags.find((tag) => "title" in tag)?.title
+const descriptionOf = (tags: ReturnType<typeof createMeta>) =>
+  tags.find((tag) => "name" in tag && tag.name === "description")?.content
 
 describe("createMeta", () => {
+  beforeAll(() => {
+    loadLinguiCatalogForTest("en")
+    loadLinguiCatalogForTest("ko")
+    loadLinguiCatalogForTest("zh-Hant")
+  })
+
   test("日本語のメタデータが正しく生成される", () => {
     const data = {
       title: "テストタイトル",
@@ -115,5 +127,36 @@ describe("createMeta", () => {
       property: "og:site_name",
       content: metadata.nameEN,
     })
+  })
+
+  test("固定の文（META）は言語ごとの訳を使う", () => {
+    expect(titleOf(createMeta(META.ARCHIVE))).toBe(
+      "過去の名作 - Aipictors - AI画像投稿サイト・生成サイト",
+    )
+    expect(titleOf(createMeta(META.ARCHIVE, undefined, "en"))).toBe(
+      "Past Masterpieces - Aipictors - AI Illustration & Generation",
+    )
+    const ko = createMeta(META.ARCHIVE, undefined, "ko")
+    expect(titleOf(ko)).not.toContain("Past Masterpieces")
+    expect(titleOf(ko)).toContain("Aipictors")
+    expect(descriptionOf(ko)).not.toContain("Pictor-chan picks")
+    expect(
+      titleOf(createMeta(META.ARCHIVE, undefined, "zh-hant")),
+    ).not.toContain("Past Masterpieces")
+  })
+
+  test("記述子の文の変数を埋める（渡されなかった変数は空）", () => {
+    const tags = createMeta(META.STICKER, { title: "ねこ", user: "みやび" })
+    expect(titleOf(tags)).toBe(
+      "「ねこ」のAIイラストスタンプ - Aipictors - AI画像投稿サイト・生成サイト",
+    )
+    expect(titleOf(createMeta(META.STICKER, { title: "cat" }, "en"))).toBe(
+      '"cat" AI illustration sticker - Aipictors - AI Illustration & Generation',
+    )
+  })
+
+  test("投稿者の文（文字列）は日本語以外では英語の値を使う", () => {
+    const data = { title: "ねこ", enTitle: "Cat" }
+    expect(titleOf(createMeta(data, undefined, "ko"))).toStartWith("Cat - ")
   })
 })

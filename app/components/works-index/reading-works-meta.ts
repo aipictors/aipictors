@@ -32,8 +32,7 @@ export const toReadingMeta = (
 
   return {
     ...base,
-    title: page > 0 ? `${base.title}（${page + 1}ページ目）` : base.title,
-    enTitle: page > 0 ? `${base.enTitle} (Page ${page + 1})` : base.enTitle,
+    pageNumber: page + 1,
     image: data?.works[0]?.smallThumbnailImageURL || undefined,
     isIndex: isDefaultList,
   }

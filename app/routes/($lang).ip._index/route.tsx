@@ -1,3 +1,4 @@
+import { msg } from "@lingui/core/macro"
 import { useLingui } from "@lingui/react/macro"
 import { Card, CardContent, CardHeader, CardTitle } from "~/components/ui/card"
 import { Badge } from "~/components/ui/badge"
@@ -365,11 +366,11 @@ export const headers: HeadersFunction = () => ({
 export const meta: MetaFunction = (props) => {
   return createMeta(
     {
-      title: "IPアドレス情報",
-      enTitle: "IP Address Information",
-      description: "現在アクセスしている端末のIPアドレス情報を表示します。",
-      enDescription:
-        "Shows the IP address information of the currently accessing device.",
+      title: msg({ message: "IPアドレス情報", context: "meta" }),
+      description: msg({
+        message: "現在アクセスしている端末のIPアドレス情報を表示します。",
+        context: "meta",
+      }),
       isIndex: false, // no index指定
     },
     undefined,

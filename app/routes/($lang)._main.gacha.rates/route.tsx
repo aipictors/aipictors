@@ -1,3 +1,4 @@
+import { msg } from "@lingui/core/macro"
 import { useQuery } from "@apollo/client/index"
 import type { MetaFunction } from "@remix-run/cloudflare"
 import { RarityBadge } from "~/components/gacha/admin-gacha-parts"
@@ -29,12 +30,15 @@ import { createMeta } from "~/utils/create-meta"
 export const meta: MetaFunction = (props) =>
   createMeta(
     {
-      title: "スペシャル枠ガチャの提供割合・ご注意",
-      enTitle: "Special Frame Gacha Rates",
-      description:
-        "スペシャル枠ガチャのレア度ごと・景品ごとの提供割合（確率）、10 連の確定枠、天井（交換 pt）、料金とご注意。",
-      enDescription:
-        "Drop rates per rarity and per prize, the 10-pull guarantee, exchange points and notes for the special frame gacha.",
+      title: msg({
+        message: "スペシャル枠ガチャの提供割合・ご注意",
+        context: "meta",
+      }),
+      description: msg({
+        message:
+          "スペシャル枠ガチャのレア度ごと・景品ごとの提供割合（確率）、10 連の確定枠、天井（交換 pt）、料金とご注意。",
+        context: "meta",
+      }),
     },
     undefined,
     props.params.lang,

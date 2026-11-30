@@ -1,3 +1,4 @@
+import { msg } from "@lingui/core/macro"
 import type {
   HeadersFunction,
   LoaderFunctionArgs,
@@ -10,12 +11,15 @@ import { createMeta } from "~/utils/create-meta"
 export const meta: MetaFunction = (props) => {
   return createMeta(
     {
-      title: "友だちを招待してフリーコインをもらおう",
-      enTitle: "Invite friends and earn free coins",
-      description:
-        "Aipictors の紹介特典。あなたの紹介リンクから登録した友だちにフリーコイン300枚、友だちがはじめて生成・投稿するとあなたに300枚、プランに加入すると2,000枚。",
-      enDescription:
-        "Aipictors invite program. Friends who sign up from your link get 300 free coins. You get 300 when they first generate or post, and 2,000 when they join a plan.",
+      title: msg({
+        message: "友だちを招待してフリーコインをもらおう",
+        context: "meta",
+      }),
+      description: msg({
+        message:
+          "Aipictors の紹介特典。あなたの紹介リンクから登録した友だちにフリーコイン300枚、友だちがはじめて生成・投稿するとあなたに300枚、プランに加入すると2,000枚。",
+        context: "meta",
+      }),
       // 紹介リンク（?ref=）ごとのページが検索に並ばないように
       isIndex: false,
     },

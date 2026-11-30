@@ -1,3 +1,5 @@
+import { msg } from "@lingui/core/macro"
+import { getLinguiI18nForLang } from "~/lib/i18n/lingui"
 import { loaderClient } from "~/lib/loader-client"
 import type {
   HeadersFunction,
@@ -137,7 +139,7 @@ export const meta: MetaFunction<typeof loader> = (props) => {
   const coverWork = props.data.works[0]
   const lang = toLocaleFromLang(props.params.lang)
   const pageSuffixJa = query.page > 0 ? `（${query.page + 1}ページ目）` : ""
-  const pageSuffixEn = query.page > 0 ? ` (page ${query.page + 1})` : ""
+  const i18n = getLinguiI18nForLang(props.params.lang)
   // 検索結果に出る説明文には、未成年を連想させるタグ名（JC など）を並べない
   const describableTags = relatedTags.filter(
     (related) => !isMinorRelatedTag(related.name),
@@ -166,13 +168,52 @@ export const meta: MetaFunction<typeof loader> = (props) => {
     },
     {
       title: `${tag}のAIイラスト・画像 ${worksCount.toLocaleString()}件${pageSuffixJa}`,
-      enTitle: `${enTag} AI art & images (${worksCount.toLocaleString()})${pageSuffixEn}`,
+      enTitle:
+        query.page > 0
+          ? i18n._({
+              ...msg({
+                message: "{tag}のAIイラスト・画像 {count}件（{page}ページ目）",
+                context: "meta",
+              }),
+              values: {
+                tag: enTag,
+                count: worksCount.toLocaleString(),
+                page: String(query.page + 1),
+              },
+            })
+          : i18n._({
+              ...msg({
+                message: "{tag}のAIイラスト・画像 {count}件",
+                context: "meta",
+              }),
+              values: { tag: enTag, count: worksCount.toLocaleString() },
+            }),
       description: `「${tag}」タグのAIイラスト・AI画像を${worksCount.toLocaleString()}件掲載。${
         relatedText ? `${relatedText} など関連タグの作品や、` : ""
       }プロンプト付きの作品も探せます。AI画像投稿・生成サイト Aipictors（AIピクターズ）`,
-      enDescription: `Browse ${worksCount.toLocaleString()} AI illustrations and images tagged "${enTag}" on Aipictors${
-        enRelatedText ? `, with related tags like ${enRelatedText}` : ""
-      }. Many works include their prompts and generation settings.`,
+      enDescription: i18n._(
+        enRelatedText
+          ? {
+              ...msg({
+                message:
+                  "「{tag}」タグのAIイラスト・AI画像を{count}件掲載。{related} など関連タグの作品や、プロンプトと生成の設定付きの作品も探せます。",
+                context: "meta",
+              }),
+              values: {
+                tag: enTag,
+                count: worksCount.toLocaleString(),
+                related: enRelatedText,
+              },
+            }
+          : {
+              ...msg({
+                message:
+                  "「{tag}」タグのAIイラスト・AI画像を{count}件掲載。プロンプトと生成の設定付きの作品も探せます。",
+                context: "meta",
+              }),
+              values: { tag: enTag, count: worksCount.toLocaleString() },
+            },
+      ),
       url:
         coverWork?.largeThumbnailImageURL ??
         coverWork?.smallThumbnailImageURL ??

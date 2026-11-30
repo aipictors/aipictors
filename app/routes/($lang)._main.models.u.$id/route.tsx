@@ -1,3 +1,5 @@
+import { getLinguiI18n } from "~/lib/i18n/lingui"
+import { msg } from "@lingui/core/macro"
 import type {
   HeadersFunction,
   LoaderFunctionArgs,
@@ -18,7 +20,7 @@ import { splitTriggerWords } from "~/lib/user-models/generation"
 import type { UserModel } from "~/lib/user-models/types"
 import { UserModelDetail } from "~/routes/($lang)._main.models.u.$id/components/user-model-detail"
 import { createMeta } from "~/utils/create-meta"
-import { toLocaleFromLang, usesEnglishContent } from "~/lib/i18n/locales"
+import { toLocaleFromLang } from "~/lib/i18n/locales"
 import { toLocalePathPrefix } from "~/utils/locale-path"
 
 /**
@@ -199,7 +201,9 @@ export default function UserModelPage() {
         {
           "@type": "ListItem",
           position: 2,
-          name: usesEnglishContent(lang) ? "Models" : "モデル",
+          name: getLinguiI18n(toLocaleFromLang(lang))._(
+            msg({ message: "モデル", context: "meta" }),
+          ),
           item: `${homeUrl}/models`,
         },
         { "@type": "ListItem", position: 3, name: model.name, item: pageUrl },

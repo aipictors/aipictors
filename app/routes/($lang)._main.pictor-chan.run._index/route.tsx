@@ -1,3 +1,4 @@
+import { msg } from "@lingui/core/macro"
 import { useLingui } from "@lingui/react/macro"
 import type {
   HeadersFunction,
@@ -22,13 +23,16 @@ const IMAGE_URL = "https://www.aipictors.com/images/pictor-chan/run/ogp-2.jpg"
 export const meta: MetaFunction = (props) => {
   return createMeta(
     {
-      title:
-        "ぴくたーちゃんラン｜無料で遊べる 3D ランゲーム（ブラウザ・スマホ対応）",
-      enTitle: "Pictor-chan Run | Free 3D Runner Game in Your Browser",
-      description:
-        "ぴくたーちゃんランは、Aipictors のマスコット「ぴくたーちゃん」が走る無料のブラウザゲームです。インストールも登録もなしで、スマホや PC ですぐ遊べます。ジャンプで障害物をよけて全 15 ステージを走り、ランキングやロビーでみんなと遊べます。",
-      enDescription:
-        "Pictor-chan Run is a free 3D runner game starring the Aipictors mascot. No install or sign-up. Run 15 stages and meet others in the lobby.",
+      title: msg({
+        message:
+          "ぴくたーちゃんラン｜無料で遊べる 3D ランゲーム（ブラウザ・スマホ対応）",
+        context: "meta",
+      }),
+      description: msg({
+        message:
+          "ぴくたーちゃんランは、Aipictors のマスコット「ぴくたーちゃん」が走る無料のブラウザゲームです。インストールも登録もなしで、スマホや PC ですぐ遊べます。ジャンプで障害物をよけて全 15 ステージを走り、ランキングやロビーでみんなと遊べます。",
+        context: "meta",
+      }),
       image: IMAGE_URL,
       // 記事ではなく、ゲームそのもののページ（og:type = website）
       isTop: true,

@@ -1,0 +1,74 @@
+name: Translate new UI strings
+
+# main に画面の文言の変更が push されたら、繁体字・韓国語（と英語）で訳のない文を LLM で訳して main にコミットする（docs/i18n.md）。
+# secret の ANTHROPIC_API_KEY（なければ GEMINI_API_KEY）がなければ何もしない。
+# GITHUB_TOKEN の push ではほかのワークフローが動かないので、コミットしたらデプロイを workflow_dispatch で呼ぶ
+on:
+  push:
+    branches: ["main"]
+    paths:
+      - "app/**"
+  workflow_dispatch:
+
+concurrency:
+  group: i18n-translate
+  cancel-in-progress: false
+
+permissions:
+  contents: write
+  actions: write
+
+jobs:
+  translate:
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    env:
+      ANTHROPIC_API_KEY: ${{ secrets.ANTHROPIC_API_KEY }}
+      GEMINI_API_KEY: ${{ secrets.GEMINI_API_KEY }}
+      I18N_TRANSLATE_MODEL: ${{ vars.I18N_TRANSLATE_MODEL }}
+    steps:
+      - name: Skip without an LLM key
+        if: env.ANTHROPIC_API_KEY == '' && env.GEMINI_API_KEY == ''
+        run: echo "::notice::ANTHROPIC_API_KEY / GEMINI_API_KEY が未登録なので訳さない"
+      - uses: actions/checkout@v6
+        if: env.ANTHROPIC_API_KEY != '' || env.GEMINI_API_KEY != ''
+        with:
+          ref: main
+      - uses: oven-sh/setup-bun@v2
+        if: env.ANTHROPIC_API_KEY != '' || env.GEMINI_API_KEY != ''
+      - name: Install deps
+        if: env.ANTHROPIC_API_KEY != '' || env.GEMINI_API_KEY != ''
+        run: bun install --ignore-scripts --frozen-lockfile
+      - name: Translate and commit
+        id: commit
+        if: env.ANTHROPIC_API_KEY != '' || env.GEMINI_API_KEY != ''
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          translate() {
+            bun run i18n:translate
+            bun run i18n:check
+            git add app/locales
+            git diff --cached --quiet && return 1
+            git commit -q -m "多言語化: 訳のない文を自動で訳した（i18n-translate.yml）"
+          }
+          if ! translate; then
+            echo "訳のない文はない"
+            exit 0
+          fi
+          # ほかの人の push と重なったら、新しい main で訳し直す
+          for attempt in 1 2 3; do
+            if git pull -q --rebase origin main && git push -q origin HEAD:main; then
+              echo "pushed=true" >> "$GITHUB_OUTPUT"
+              exit 0
+            fi
+            git rebase --abort 2>/dev/null || true
+            git fetch -q origin main && git reset -q --hard origin/main
+            translate || exit 0
+          done
+          exit 1
+      - name: Deploy the translations
+        if: steps.commit.outputs.pushed == 'true'
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: gh workflow run deploy.yml --ref main

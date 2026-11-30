@@ -1,3 +1,4 @@
+import { msg } from "@lingui/core/macro"
 import { useLingui } from "@lingui/react/macro"
 import { gql, useMutation } from "@apollo/client/index"
 import type { MetaFunction } from "@remix-run/cloudflare"
@@ -18,11 +19,12 @@ import { getJstDate } from "~/utils/jst-date"
 export const meta: MetaFunction = (props) => {
   return createMeta(
     {
-      title: "お題を立てる",
-      enTitle: "Host a theme",
-      description:
-        "期間・参加タグ・対象年齢を決めて、みんなが参加できるお題を立てられます。",
-      enDescription: "Host a theme with its own period, entry tag and ratings.",
+      title: msg({ message: "お題を立てる", context: "meta" }),
+      description: msg({
+        message:
+          "期間・参加タグ・対象年齢を決めて、みんなが参加できるお題を立てられます。",
+        context: "meta",
+      }),
       isIndex: false,
     },
     undefined,

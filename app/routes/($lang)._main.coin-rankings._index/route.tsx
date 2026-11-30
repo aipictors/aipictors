@@ -1,3 +1,4 @@
+import { msg } from "@lingui/core/macro"
 /**
  * コイン推し・貢献度ランキング全体一覧ページ
  * /coin-rankings?kind=received|sent&weekStartDate=YYYY-MM-DD
@@ -163,12 +164,12 @@ const CoinBreakdown = (props: {
 export const meta: MetaFunction = (props) =>
   createMeta(
     {
-      title: "推し・貢献度ランキング",
-      enTitle: "Support & Contribution Rankings",
-      description:
-        "週ごとのコイン支援ランキングです。推しランキング・貢献度ランキングを確認できます。",
-      enDescription:
-        "Weekly coin support rankings. See who received and contributed the most pt.",
+      title: msg({ message: "推し・貢献度ランキング", context: "meta" }),
+      description: msg({
+        message:
+          "週ごとのコイン支援ランキングです。推しランキング・貢献度ランキングを確認できます。",
+        context: "meta",
+      }),
       isIndex: true,
     },
     undefined,

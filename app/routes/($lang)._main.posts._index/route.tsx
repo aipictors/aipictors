@@ -138,9 +138,7 @@ export const meta: MetaFunction<typeof loader> = (props) => {
   return createMeta(
     {
       ...base,
-      title: page > 0 ? `${base?.title}（${page + 1}ページ目）` : base?.title,
-      enTitle:
-        page > 0 ? `${base?.enTitle} (Page ${page + 1})` : base?.enTitle,
+      pageNumber: page + 1,
       image: props.data?.entries?.covers["2d"] ?? undefined,
       // 人気順は同じ作品の並べ替えなので、新着順だけを検索エンジンに載せる
       isIndex: props.data === undefined || props.data.sort === "new",

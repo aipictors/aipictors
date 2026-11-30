@@ -1,3 +1,4 @@
+import { msg } from "@lingui/core/macro"
 import type {
   HeadersFunction,
   LoaderFunctionArgs,
@@ -21,12 +22,12 @@ export const headers: HeadersFunction = () => ({
 export const meta: MetaFunction = (props) => {
   return createMeta(
     {
-      title: "よくある質問｜使い方ガイド",
-      enTitle: "FAQ | User Guide",
-      description:
-        "Aipictorsのよくある質問。生成の失敗とコイン、プランの解約・二重請求、コインの期限と使われる順、閲覧数の数え方、年齢区分、推し、ログイン、通報など。プラン・コイン・上限の早見表つき。",
-      enDescription:
-        "Aipictors FAQ: failed generations and coins, cancelling plans and double charges, coin expiry, how views are counted, age ratings, support, login and reporting — with a quick reference of plans, coins and limits.",
+      title: msg({ message: "よくある質問｜使い方ガイド", context: "meta" }),
+      description: msg({
+        message:
+          "Aipictorsのよくある質問。生成の失敗とコイン、プランの解約・二重請求、コインの期限と使われる順、閲覧数の数え方、年齢区分、推し、ログイン、通報など。プラン・コイン・上限の早見表つき。",
+        context: "meta",
+      }),
       image: META.HELP.image,
       isIndex: true,
     },

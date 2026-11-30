@@ -115,16 +115,16 @@ export const headers: HeadersFunction = () => ({
 
 export const meta: MetaFunction = (props) => {
   return createMeta(
-    META.EVENTS_INDEX,
     {
-      title: "Aipictors 4周年記念祭",
-      enTitle: "Aipictors 4th Anniversary",
-      description:
-        "Aipictorsは4周年を迎えました。投稿数・生成数・よく使われたモデルなど4年分のデータと、期間限定の実績がもらえる記念イベント（2026年11月21日〜12月6日）。",
-      enDescription:
-        "Aipictors turns 4! Four years of data — works, generations, most-used models — and a limited-time event with exclusive achievements (Nov 21 – Dec 6, 2026).",
-      url: BANNER,
+      ...META.EVENTS_INDEX,
+      title: msg({ message: "Aipictors 4周年記念祭", context: "meta" }),
+      description: msg({
+        message:
+          "Aipictorsは4周年を迎えました。投稿数・生成数・よく使われたモデルなど4年分のデータと、期間限定の実績がもらえる記念イベント（2026年11月21日〜12月6日）。",
+        context: "meta",
+      }),
     },
+    { url: BANNER },
     props.params.lang,
   )
 }

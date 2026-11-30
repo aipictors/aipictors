@@ -1,3 +1,4 @@
+import { msg } from "@lingui/core/macro"
 import { useLingui } from "@lingui/react/macro"
 import { useApolloClient } from "@apollo/client/index"
 import type {
@@ -131,10 +132,11 @@ export const headers: HeadersFunction = () => ({
 export const meta: MetaFunction = (props) => {
   return createMeta(
     {
-      title: "シリーズ一覧",
-      enTitle: "Series List",
-      description: "すべてのユーザのシリーズを閲覧できます",
-      enDescription: "Browse public series from all users.",
+      title: msg({ message: "シリーズ一覧", context: "meta" }),
+      description: msg({
+        message: "すべてのユーザのシリーズを閲覧できます",
+        context: "meta",
+      }),
     },
     undefined,
     props.params.lang,

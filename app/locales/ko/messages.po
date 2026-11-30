@@ -87,6 +87,11 @@ msgstr "다른 사람 앞에서 열 때"
 msgid "説明"
 msgstr "설명"
 
+#: app/config.ts
+msgctxt "meta"
+msgid "3D・実写風のAI画像とAIフォト"
+msgstr "3D·실사풍 AI 이미지와 AI 포토"
+
 #: app/routes/($lang).requests.$request/route.tsx
 msgid "受け取り完了"
 msgstr "수령 완료"
@@ -122,6 +127,11 @@ msgstr "노출 우선도 (전체 숫자 합계로 나누어 확률을 계산하�
 #: app/lib/legal-pages.ts
 msgid "参加できるのは 18 歳以上で、日本国内の銀行口座を持ち、Stripe で本人確認と口座登録をした方です。"
 msgstr "참여자는 만 18세 이상이어야 하며, 일본 내 은행 계좌를 보유하고 Stripe에서 본인 인증과 계좌 등록을 완료해야 해요."
+
+#: app/config.ts
+msgctxt "meta"
+msgid "AIイラストのコラム一覧"
+msgstr "AI 일러스트 칼럼 목록"
 
 #: app/components/works-index/reading-works-config.ts
 msgid "AIイラストのコラム一覧"
@@ -281,7 +291,7 @@ msgstr "Other"
 #. placeholder {1}: data.totalCount
 #: app/routes/($lang)._main.releases._index/route.tsx
 msgid "「{0}」のお知らせ {1}件"
-msgstr "「{0}」 공지 {1}건"
+msgstr "‘{0}’ 공지 {1}건"
 
 #: app/routes/($lang)._main.invite/components/invite-note-list.tsx
 msgid "友だちがはじめて生成・投稿したときの特典は、数分ほどで届きます。"
@@ -458,7 +468,7 @@ msgstr "만료 전 알림 (희망자)"
 
 #: app/routes/($lang).albums._index/route.tsx
 msgid "「{searchWord}」に一致するシリーズは見つかりませんでした。別の言葉でお試しください。"
-msgstr "「{searchWord}」와(과) 일치하는 시리즈를 찾지 못했어요. 다른 단어로 시도해 보세요."
+msgstr "‘{searchWord}’와(과) 일치하는 시리즈를 찾지 못했어요. 다른 단어로 시도해 보세요."
 
 #: app/components/requests/request-image-picker.tsx
 msgid "アニメーション画像・動画は32MBまでです"
@@ -471,6 +481,11 @@ msgstr "다음 날 주제"
 #: app/routes/($lang).generation._index/components/scene-3d/scene-3d-character-panel.tsx
 msgid "ドロップしてこの人形のキャラに"
 msgstr "드롭해서 이 인형의 캐릭터로"
+
+#: app/config.ts
+msgctxt "meta"
+msgid "コインでリクエストする"
+msgstr "코인으로 의뢰하기"
 
 #: app/routes/($lang)._main.posts.$post._index/components/work-article-badges.tsx
 #: app/routes/($lang)._main.posts.$post.draft/components/draft-work-article.tsx
@@ -519,6 +534,11 @@ msgstr "이 브라우저에서 알림 받기"
 #: app/routes/($lang)._main.guideline/components/guideline-article.tsx
 msgid "年齢制限の適切な設定"
 msgstr "적절한 연령 등급 설정"
+
+#: app/config.ts
+msgctxt "meta"
+msgid "広告設定"
+msgstr "광고 설정"
 
 #. placeholder {0}: crowd.lobby
 #: app/components/pictor-run/pictor-run-overlay.tsx
@@ -601,7 +621,7 @@ msgstr "제안자"
 
 #: app/routes/($lang).generation._index/components/config-view/generation-config-scheduler.tsx
 msgid "仕上がりの質感が少し変わります。ふつうは「自動」のままで大丈夫です。"
-msgstr "완성된 질감이 조금 달라져요. 보통은 「자동」 그대로 두셔도 괜찮아요."
+msgstr "완성된 질감이 조금 달라져요. 보통은 ‘자동’ 그대로 두셔도 괜찮아요."
 
 #: app/lib/achievements/achievement-ui.ts
 msgid "スタンプを作る"
@@ -702,6 +722,11 @@ msgstr "생성 결과"
 #: app/utils/leave-survey.ts
 msgid "お試し"
 msgstr "한번 써 보려고"
+
+#: app/config.ts
+msgctxt "meta"
+msgid "おすすめ - ここ3日の人気・あなた向けのAIイラスト"
+msgstr "추천 - 최근 3일간의 인기·맞춤형 AI 일러스트"
 
 #: app/routes/($lang)._main.login/route.tsx
 msgid "今日はどんな作品に会えるでしょう？"
@@ -804,6 +829,11 @@ msgstr "전설"
 msgid "Midjourney"
 msgstr "Midjourney"
 
+#: app/config.ts
+msgctxt "meta"
+msgid "You can configure your login settings"
+msgstr "로그인 설정을 관리할 수 있어요."
+
 #: app/lib/requests-api.ts
 msgid "壁紙"
 msgstr "배경화면"
@@ -880,6 +910,11 @@ msgstr "이미지 복사"
 msgid "シェア"
 msgstr "공유"
 
+#: app/config.ts
+msgctxt "meta"
+msgid "R18 AI小説の一覧"
+msgstr "R18 AI 소설 목록"
+
 #: app/routes/($lang)._main.plus._index/components/plus-form.tsx
 msgid "お支払いカードを変更する"
 msgstr "결제 카드 변경"
@@ -904,6 +939,11 @@ msgstr "모집 1건당 최대 3건까지 제안할 수 있어요"
 #: app/routes/($lang)._main.help._index/components/help-guide-meta.ts
 msgid "作品ページからのプレミアムコインの推しはオリジナル作品だけに（プロフィールからの推しはプレミアムコインも可）"
 msgstr "작품 페이지에서의 프리미엄 코인 응원은 오리지널 작품만 가능해요 (프로필 응원은 프리미엄 코인 사용 가능)"
+
+#: app/config.ts
+msgctxt "meta"
+msgid "作品を 7 日間トップの「おすすめ作品」の先頭に PR の印付きで出せる宣伝枠の見え方・出し方（プランの特典・プレミアムコイン）・ルール"
+msgstr "작품을 7일간 최상단 ‘추천 작품’에 PR 마크와 함께 노출하는 홍보 슬롯의 노출 방식·설정법(플랜 혜택·프리미엄 코인)·규칙"
 
 #: app/routes/($lang).generation._index/components/generation-seo-section.tsx
 msgid "料金"
@@ -1007,6 +1047,11 @@ msgstr "마이페이지에서 보기"
 msgid "このモデルの作品"
 msgstr "이 모델의 작품"
 
+#: app/config.ts
+msgctxt "meta"
+msgid "You can configure your notification and like settings"
+msgstr "알림 및 좋아요 설정을 관리할 수 있어요."
+
 #: app/components/book-reader/book-reader.tsx
 msgid "挿絵を大きく表示"
 msgstr "삽화 크게 보기"
@@ -1051,6 +1096,11 @@ msgstr "페이지 나누기"
 #: app/routes/($lang)._main.collections.$collection/components/collection-header.tsx
 msgid "コレクションを管理"
 msgstr "컬렉션 관리"
+
+#: app/config.ts
+msgctxt "meta"
+msgid "You can configure your user mute settings"
+msgstr "사용자 뮤트 설정을 관리할 수 있어요."
 
 #: app/routes/($lang).events.aipictors-4th-anniversary/route.tsx
 msgid "上位8作品のいいねの数は2026年11月20日時点、続きの作品は11月21日時点です。"
@@ -1255,6 +1305,11 @@ msgstr "해지를 취소할게요. {date}에 정상 요금으로 자동 갱신�
 msgid "よく使う順"
 msgstr "자주 쓰는 순"
 
+#: app/config.ts
+msgctxt "meta"
+msgid "閲覧履歴"
+msgstr "열람 내역"
+
 #: app/lib/achievements/achievement-level-tier.ts
 msgid "クラウン"
 msgstr "크라운"
@@ -1279,6 +1334,11 @@ msgstr "채팅"
 #: app/routes/($lang).settings.discord/components/discord-link-page.tsx
 msgid "サーバーに参加"
 msgstr "서버 참가"
+
+#: app/config.ts
+msgctxt "meta"
+msgid "R18およびR18Gコンテンツ投稿時の追加ルール"
+msgstr "R18 및 R18G 콘텐츠 게시 시 추가 규칙"
 
 #: app/components/work/work-comment-section-final.tsx
 msgctxt "Initially hidden from view. Click to display."
@@ -1336,6 +1396,11 @@ msgctxt "Most liked"
 msgid "人気順"
 msgstr "좋아요순"
 
+#: app/config.ts
+msgctxt "meta"
+msgid "List of contributors to Aipictors"
+msgstr "Aipictors 기여자 목록"
+
 #: app/routes/($lang).settings.color/route.tsx
 msgid "タブ1"
 msgstr "탭 1"
@@ -1380,6 +1445,16 @@ msgstr "옷이나 배경은 바꾸고 같은 포즈로 그리고 싶을 때"
 #: app/routes/($lang)._main.pictor-chan._index/components/pictor-chan-lobby-section.tsx
 msgid "ロビーに入る"
 msgstr "로비 입장"
+
+#: app/config.ts
+msgctxt "meta"
+msgid "操作履歴"
+msgstr "작업 내역"
+
+#: app/config.ts
+msgctxt "meta"
+msgid "Aipictors のクリエイター報酬（推しに応じた報酬の銀行振込）の規約"
+msgstr "Aipictors 크리에이터 보상(응원에 따른 보상의 은행 송금) 약관"
 
 #: app/routes/($lang).generation._index/components/config-view/generation-config-i2i.tsx
 msgid "元画像重視（輪郭・構図が残りやすい）"
@@ -1426,6 +1501,11 @@ msgstr "실패"
 #: app/routes/($lang).settings.sticker/components/my-stickers-list.tsx
 msgid "並び順"
 msgstr "정렬"
+
+#: app/config.ts
+msgctxt "meta"
+msgid "アップロードしたモデルの管理"
+msgstr "업로드한 모델 관리"
 
 #: app/routes/($lang)._main.rankings._index/components/ranking-header.tsx
 msgid "ルーキー"
@@ -1495,6 +1575,11 @@ msgstr "응모 방법: '!和気あいAIハロウィン企画' 태그를 붙여 A
 #: app/routes/($lang)._main.plus._index/components/plus-coin-uses.tsx
 msgid "アイコン枠を買ったり、限定枠ガチャを引いたり"
 msgstr "아바타 프레임을 사거나 프레임 가챠를 돌려요"
+
+#: app/routes/($lang).events.aipictors-4th-anniversary/route.tsx
+msgctxt "meta"
+msgid "Aipictors 4周年記念祭"
+msgstr "Aipictors 4주년 기념제"
 
 #: app/routes/($lang)._main.milestones/route.tsx
 msgid "開発予定"
@@ -1680,6 +1765,11 @@ msgstr "자세한 내용을 적어 주세요"
 msgid "30秒くらい"
 msgstr "30초 정도"
 
+#: app/config.ts
+msgctxt "meta"
+msgid "退会"
+msgstr "탈퇴"
+
 #: app/routes/($lang).settings.creator-rewards/components/creator-rewards-page.tsx
 msgid "ルール（クリエイター報酬規約）"
 msgstr "규칙(크리에이터 보상 약관)"
@@ -1746,6 +1836,11 @@ msgstr "코인 이용 가이드라인"
 #: app/routes/($lang)._main.models.$model/route.tsx
 msgid "{0}の作品一覧"
 msgstr "{0}(으)로 생성한 작품"
+
+#: app/config.ts
+msgctxt "meta"
+msgid "リクエストする"
+msgstr "의뢰하기"
 
 #: app/routes/($lang).events.vtuber-valentain-2025/route.tsx
 msgid "バレンタインをテーマに、キャラクターのプロンプトを活用して楽しむ企画を多数用意しました。あなたの思い描く理想のバレンタインを、一緒に作りましょう！"
@@ -2075,10 +2170,25 @@ msgstr "현재 값은 베이스 모델의 일반적인 설정으로 자동 입�
 msgid "追加のカード認証が必要です。Stripe の決済画面へ移動します。"
 msgstr "카드 추가 인증이 필요해요. Stripe로 이동할게요."
 
+#: app/routes/($lang)._main.coin-rankings._index/route.tsx
+msgctxt "meta"
+msgid "週ごとのコイン支援ランキングです。推しランキング・貢献度ランキングを確認できます。"
+msgstr "주간 코인 지원 랭킹이에요. 응원 랭킹·기여도 랭킹을 확인할 수 있어요."
+
+#: app/config.ts
+msgctxt "meta"
+msgid "Aipictorsの最新のアップデート、不具合対応、メンテナンスのお知らせをまとめています。"
+msgstr "Aipictors의 최신 업데이트, 버그 수정 및 점검 공지를 모아두었어요."
+
 #: app/routes/($lang)._main.users.$user._index/components/user-profile-status.tsx
 #: app/routes/($lang).settings.sticker/components/my-sticker-dialog.tsx
 msgid "更新できませんでした"
 msgstr "업데이트하지 못했어요"
+
+#: app/config.ts
+msgctxt "meta"
+msgid "プラン一覧（有料リクエスト）"
+msgstr "플랜 목록(유료 의뢰)"
 
 #: app/components/coin-help-content.tsx
 #: app/routes/($lang)._main.coin-rankings._index/route.tsx
@@ -2243,6 +2353,11 @@ msgstr "현재는 AI 판정을 다시 요청할 수 없어요."
 #: app/components/search/sensitive-keyword-warning.tsx
 msgid "R18ページに移動します"
 msgstr "R18 페이지로 이동"
+
+#: app/config.ts
+msgctxt "meta"
+msgid "パスワード設定"
+msgstr "비밀번호 설정"
 
 #: app/components/support-button.tsx
 msgid "この作者はフリーコインを受け取らない設定です。推しの pt は届きます"
@@ -2465,6 +2580,11 @@ msgstr "그만두려면"
 msgid "年齢区分を「{0}」から「{1}」に変更しました。"
 msgstr "연령 등급이 {0}에서 {1}(으)로 변경되었어요."
 
+#: app/config.ts
+msgctxt "meta"
+msgid "続きものやテーマごとにまとめられた、18歳以上の方向けのAIイラストのシリーズ一覧です。"
+msgstr "연작이나 테마별로 정리된, 18세 이상 이용자를 위한 AI 일러스트 시리즈 목록이에요."
+
 #: app/routes/($lang).generation._index/components/submission-view/generation-server-status-badge.tsx
 msgid "やや混雑"
 msgstr "약간 혼잡"
@@ -2562,6 +2682,11 @@ msgstr "단, 부적절한 콘텐츠나 다른 사람에게 상처를 주는 표�
 msgid "画像を変更"
 msgstr "이미지 변경"
 
+#: app/config.ts
+msgctxt "meta"
+msgid "AIイラストや動画を投稿できます。"
+msgstr "AI 일러스트나 동영상을 게시할 수 있어요."
+
 #: app/routes/($lang)._main._index/components/home-quick-preview-bar.tsx
 msgid "予定"
 msgstr "예정"
@@ -2586,6 +2711,11 @@ msgstr "R18 가능"
 #: app/routes/($lang)._main.guideline/components/guideline-article.tsx
 msgid "他のユーザーの作品や意見を尊重し、建設的なコミュニケーションを心がけましょう。"
 msgstr "다른 사용자의 작품과 의견을 존중하고 건설적으로 소통해 주세요."
+
+#: app/config.ts
+msgctxt "meta"
+msgid "アカウントの削除（退会）について"
+msgstr "계정 삭제(탈퇴) 안내"
 
 #: app/routes/($lang)._main.help._index/components/help-sections.ts
 #: app/routes/($lang)._main.models.$model/components/ai-model-detail-section.tsx
@@ -2719,9 +2849,19 @@ msgstr "테이스트 전환"
 msgid "チャットサポート（AI）"
 msgstr "채팅 지원 (AI)"
 
+#: app/config.ts
+msgctxt "meta"
+msgid "This service is a platform for communication and creative activities centered on AI-generated illustrations"
+msgstr "본 서비스는 AI 생성 일러스트를 중심으로 한 소통 및 창작 활동 플랫폼이에요."
+
 #: app/routes/($lang)._main.new.profile._index/components/new-profile-editor-form.tsx
 msgid "前にAipictorsを使っていた方へ"
 msgstr "이미 Aipictors 계정이 있나요?"
+
+#: app/config.ts
+msgctxt "meta"
+msgid "生成機能の利用規約"
+msgstr "생성 기능 이용 약관"
 
 #: app/routes/($lang)._main.models.$model/components/ai-model-works-toolbar.tsx
 msgid "プロンプト有"
@@ -2772,7 +2912,7 @@ msgstr "¥{0}(연 ¥{1})"
 
 #: app/routes/($lang).generation._index/components/config-view/generation-config-vae.tsx
 msgid "「None」はモデルに入っている VAE を使います。色や線がおかしいときはほかの VAE を選んでください。"
-msgstr "「None」은 모델에 내장된 VAE를 사용해요. 색이나 선이 이상할 때는 다른 VAE를 선택하세요."
+msgstr "‘None’은 모델에 내장된 VAE를 사용해요. 색이나 선이 이상할 때는 다른 VAE를 선택하세요."
 
 #: app/components/support-button.tsx
 msgid "1枚 = 1pt"
@@ -2871,6 +3011,11 @@ msgstr "STANDARD 플랜 이상이면 좋아하는 작품을 추천해 많은 사
 msgid "クレジットカードを変更・更新するには？"
 msgstr "카드는 어떻게 변경하나요?"
 
+#: app/config.ts
+msgctxt "meta"
+msgid "AI illustration daily ranking information"
+msgstr "AI 일러스트 일간 랭킹 정보"
+
 #: app/routes/($lang)._main.plus._index/components/plus-coin-uses.tsx
 msgid "生成しない人にも"
 msgstr "생성하지 않는 분에게도"
@@ -2931,6 +3076,11 @@ msgstr "그림자와 효과를 줄여 가볍게 해요"
 msgid "今日の無料分を使い切りました"
 msgstr "오늘의 무료분을 다 사용했어요"
 
+#: app/config.ts
+msgctxt "meta"
+msgid "You can manage your series"
+msgstr "시리즈를 관리할 수 있어요."
+
 #: app/routes/($lang).requests._index/route.tsx
 msgid "好きなクリエイターに"
 msgstr "좋아하는 크리에이터에게"
@@ -2960,6 +3110,11 @@ msgstr "다크 모드"
 msgid "絵柄の雰囲気が少し変わります。アニメ系のモデルはふつう 2 です。"
 msgstr "그림체 분위기가 조금 바뀌어요. 애니메이션 계열 모델은 보통 2예요."
 
+#: app/config.ts
+msgctxt "meta"
+msgid "ユーザ設定作成"
+msgstr "사용자 설정 생성"
+
 #: app/components/login-dialog-content.tsx
 msgid "Xで続ける"
 msgstr "X로 계속하기"
@@ -2979,7 +3134,7 @@ msgstr "예: 귀여운 SD 아이콘 1장"
 #. placeholder {0}: props.month
 #: app/routes/($lang)._main.themes._index/components/theme-list.tsx
 msgid "{0}月{day}日のお題「{title}」"
-msgstr "{0}월 {day}일의 주제 「{title}」"
+msgstr "{0}월 {day}일의 주제 ‘{title}’"
 
 #: app/routes/($lang).settings.account._index/components/sns-connect-section.tsx
 msgid "メールアドレスを入力してください"
@@ -3097,6 +3252,11 @@ msgstr "FANZA 판매 작품"
 msgid "フリーコインとプレミアムコインの違いは？"
 msgstr "무료 코인과 프리미엄 코인의 차이는?"
 
+#: app/config.ts
+msgctxt "meta"
+msgid "Discord 連携"
+msgstr "Discord 연동"
+
 #: app/components/requests/user-request-plans-section.tsx
 msgctxt "All plans"
 msgid "プラン一覧"
@@ -3144,6 +3304,11 @@ msgstr "매일 지급되는 무료 코인은 당일 24:00에 만료돼요. 무�
 #: app/routes/($lang)._main.pictor-chan._index/components/pictor-chan-profile.tsx
 msgid "3Dモデルの利用条件（ぴくたーちゃんライセンス）"
 msgstr "3D 모델 이용 조건(Pictor-chan 라이선스)"
+
+#: app/routes/($lang)._main.themes.new/route.tsx
+msgctxt "meta"
+msgid "期間・参加タグ・対象年齢を決めて、みんなが参加できるお題を立てられます。"
+msgstr "기간·참가 태그·대상 연령을 정해서, 모두가 참가할 수 있는 주제를 만들 수 있어요."
 
 #: app/components/album/public-album-list.tsx
 msgid "シリーズをお気に入り登録するにはログインが必要です。"
@@ -3206,6 +3371,11 @@ msgstr "답글 완료"
 msgctxt "Add favorite"
 msgid "お気に入り登録"
 msgstr "즐겨찾기 추가"
+
+#: app/config.ts
+msgctxt "meta"
+msgid "Aipictorsに投稿された過去のAIイラスト・AIフォトから、ぴくたーちゃんが毎日選び直して紹介します。年別・春夏秋冬・殿堂から探せます。"
+msgstr "Aipictors에 게시된 과거의 AI 일러스트와 AI 포토 중에서 Pictor-chan이 매일 새롭게 엄선하여 소개해요. 연도별, 사계절, 명예의 전당에서 찾아볼 수 있어요."
 
 #: app/routes/($lang)._main.help._index/components/help-section-page.tsx
 msgid "次の章"
@@ -3359,6 +3529,11 @@ msgstr "코인이 부족했다"
 msgid "この表記についてご質問がございましたら、お問い合わせください"
 msgstr "이 표기에 관해 궁금한 점이 있으면 문의해 주세요"
 
+#: app/config.ts
+msgctxt "meta"
+msgid "Aipictorsの使い方をぴくたーちゃんの4コマ漫画で解説。作品の投稿・AI画像生成・いいねやコメント・コインでの推しから、クリエイター報酬（換金）・有料リクエスト・宣伝枠などの新機能まで、初めてでもわかります。"
+msgstr "Aipictors 사용법을 Pictor-chan의 4컷 만화로 설명해요. 작품 게시, AI 이미지 생성, 좋아요와 댓글, 코인 응원부터 크리에이터 보상(환전), 유료 의뢰, 홍보 슬롯 등 새로운 기능까지 처음이어도 쉽게 알 수 있어요."
+
 #: app/components/login-dialog-button.tsx
 #: app/lib/achievements/achievement-ui.ts
 #: app/routes/($lang)._main._index/components/home-header-auth-placeholder.tsx
@@ -3428,6 +3603,11 @@ msgstr "Nano Banana는 Lite 이상, Nano Banana 2는 Standard 이상 전용이�
 #: app/routes/($lang)._main.admin.ai-models/route.tsx
 msgid "利用者が追加したモデル"
 msgstr "사용자가 추가한 모델"
+
+#: app/routes/($lang).events.aipictors-4th-anniversary/route.tsx
+msgctxt "meta"
+msgid "Aipictorsは4周年を迎えました。投稿数・生成数・よく使われたモデルなど4年分のデータと、期間限定の実績がもらえる記念イベント（2026年11月21日〜12月6日）。"
+msgstr "Aipictors가 4주년을 맞이했어요. 게시 수·생성 수·자주 사용된 모델 등 4년 치의 데이터와, 기간 한정 업적을 받을 수 있는 기념 이벤트(2026년 11월 21일~12월 6일)."
 
 #: app/utils/leave-survey.ts
 msgid "アニメ・イラスト調"
@@ -3675,6 +3855,11 @@ msgstr "명예의 전당"
 msgid "提案が多い"
 msgstr "제안 많은 순"
 
+#: app/config.ts
+msgctxt "meta"
+msgid "You can withdraw your account"
+msgstr "계정을 탈퇴할 수 있어요."
+
 #: app/routes/($lang).requests.$request/route.tsx
 msgid "投稿された作品を見る"
 msgstr "게시된 작품 보기"
@@ -3761,6 +3946,11 @@ msgstr "궁금한 점이나 요청 사항이 있으면 편하게 문의해 주�
 msgid "ブラウザだけで AI 画像を生成できます。毎日もらえるフリーコインで無料で試せて、できた画像はそのまま投稿できます。"
 msgstr "브라우저에서 바로 AI 이미지를 생성할 수 있어요. 매일 받는 무료 코인으로 무료로 체험하고, 결과물을 바로 게시해 보세요."
 
+#: app/config.ts
+msgctxt "meta"
+msgid "Discord の名前の横に実績やレベルを表示できます"
+msgstr "Discord 이름 옆에 업적이나 레벨을 표시할 수 있어요."
+
 #: app/routes/($lang)._main.pictor-chan.license/route.tsx
 msgid "Aipictors株式会社"
 msgstr "Aipictors Inc."
@@ -3772,7 +3962,7 @@ msgstr "AI로 Pictor-chan 생성하기"
 #. placeholder {0}: data.searchQuery
 #: app/routes/($lang)._main.search/components/search-mode-tabs.tsx
 msgid "タグ「{0}」"
-msgstr "태그 「{0}」"
+msgstr "태그 ‘{0}’"
 
 #. placeholder {0}: toMoneyNumberText(lite.price)
 #: app/routes/($lang)._main.plus._index/components/plus-hero.tsx
@@ -3909,6 +4099,11 @@ msgstr "연간(월 기준)"
 #: app/routes/($lang)._main.users.$user._index/components/user-profile-name-icon.tsx
 msgid "作品"
 msgstr "작품"
+
+#: app/config.ts
+msgctxt "meta"
+msgid "18歳以上の方向けのAIイラストの週間ランキングです。その週に人気だった作品を順位で見られます。"
+msgstr "18세 이상 이용자를 위한 AI 일러스트 주간 랭킹이에요. 그 주에 인기 있었던 작품을 순위별로 볼 수 있어요."
 
 #: app/routes/($lang)._main.users.$user._index/components/user-action-share.tsx
 msgid "マイページを共有する"
@@ -4073,6 +4268,11 @@ msgstr "업적 카드 공유하기"
 msgid "FLUXモデルは提供を終了しました。ほかのモデルを選んでください。"
 msgstr "FLUX 모델은 제공이 종료되었어요. 다른 모델을 선택해 주세요."
 
+#: app/config.ts
+msgctxt "meta"
+msgid "リクエストの実績"
+msgstr "의뢰 실적"
+
 #: app/routes/($lang).generation.demonstration/components/task-view/generation-demo-task-list-actions.tsx
 msgid "複数選択して一括削除できます。"
 msgstr "여러 개를 선택해 일괄 삭제할 수 있어요."
@@ -4080,6 +4280,16 @@ msgstr "여러 개를 선택해 일괄 삭제할 수 있어요."
 #: app/routes/($lang)._main.new.image/components/success-created-work-dialog.tsx
 msgid "この作品をシェアする"
 msgstr "이 작품 공유하기"
+
+#: app/config.ts
+msgctxt "meta"
+msgid "18歳以上の方向けのAIイラストのデイリーランキングです。その日に人気だった作品を順位で見られます。"
+msgstr "18세 이상 이용자를 위한 AI 일러스트 일간 랭킹이에요. 그날 인기 있었던 작품을 순위별로 볼 수 있어요."
+
+#: app/config.ts
+msgctxt "meta"
+msgid "Choose tags you like"
+msgstr "마음에 드는 태그를 선택할 수 있어요."
 
 #: app/routes/($lang)._main.rankings._index/components/ranking-header.tsx
 msgid "推し・貢献度"
@@ -4223,6 +4433,11 @@ msgstr "{imageCount}장 한꺼번에"
 #: app/routes/($lang)._main.posts._index/components/posts-index-view.tsx
 msgid "{0}ページ目"
 msgstr "{0}페이지"
+
+#: app/config.ts
+msgctxt "meta"
+msgid "センシティブ週間お題ランキング"
+msgstr "민감한 콘텐츠 주간 주제 랭킹"
 
 #: app/routes/($lang).my._index/components/reported-list-container.tsx
 msgid "規約に合わせて作品を変更したときや、直してほしいところがあるときにお知らせします。編集して「更新」を押すと、完了報告は自動で届きます。"
@@ -4388,6 +4603,11 @@ msgstr "실적"
 msgid "作品を見てもらう"
 msgstr "조회수 얻기"
 
+#: app/config.ts
+msgctxt "meta"
+msgid "Aipictors（AIピクターズ）は、AIイラスト・AIフォト・AI動画を投稿・閲覧できるAI画像投稿サイトです。60万件以上の作品とプロンプト、タグ・ランキング・お題から好きな作品を見つけられ、ブラウザで無料のAI画像生成もできます。"
+msgstr "Aipictors는 AI 일러스트, AI 포토, AI 동영상을 게시하고 열람할 수 있는 AI 이미지 게시 사이트예요. 60만 건 이상의 작품과 프롬프트, 태그, 랭킹, 주제에서 원하는 작품을 찾을 수 있으며, 브라우저에서 무료로 AI 이미지를 생성할 수도 있어요."
+
 #: app/routes/($lang)._main._index/components/home-guest-hero.tsx
 msgid "毎日10枚"
 msgstr "하루 10장"
@@ -4546,6 +4766,11 @@ msgstr "SVG 파일 및 기타 형식의 로고 소재는 Google Drive에서 제�
 msgid "画像や細かい設定もするならこちら"
 msgstr "이미지나 세부 설정도 하려면 여기로"
 
+#: app/config.ts
+msgctxt "meta"
+msgid "ログイン"
+msgstr "로그인"
+
 #: app/routes/($lang).requests.plans.$plan/route.tsx
 msgid "安心のしくみ"
 msgstr "안심 시스템"
@@ -4642,7 +4867,7 @@ msgstr "선택한 이미지의 프롬프트에서 장소·시간·날씨 등 배
 
 #: app/routes/($lang)._main.stickers._index/route.tsx
 msgid "スタンプのページで「マイスタンプに追加」を押すと、自分のスタンプになります。"
-msgstr "스티커 페이지에서 「내 스티커에 추가」를 누르면 내 스티커가 돼요."
+msgstr "스티커 페이지에서 ‘내 스티커에 추가’를 누르면 내 스티커가 돼요."
 
 #: app/routes/($lang)._main.help._index/components/help-sections.ts
 msgid "フリーコインは毎日やキャンペーンでもらえる無料のコインで、毎日の分はその日のうちに使います（フリーコインの推しで受け取った分は 30 日もちます）。プレミアムコインは購入するコインで、推しでは 1 枚 10pt になり、クリエイターの報酬につながります。"
@@ -4899,6 +5124,11 @@ msgstr "움직이는 아이콘·헤더(GIF, APNG, 애니메이션 WebP)는 Aipic
 msgid "{customGenerationSizeMin}〜{customGenerationSizeMax} の範囲で指定してください（8 の倍数にそろえます）。今のサイズは約 {0} メガピクセルです。"
 msgstr "{customGenerationSizeMin}~{customGenerationSizeMax} 범위로 지정하세요(8의 배수로 맞춰요). 현재 크기는 약 {0}메가픽셀이에요."
 
+#: app/config.ts
+msgctxt "meta"
+msgid "AI評価週間ランキング"
+msgstr "AI 평가 주간 랭킹"
+
 #: app/routes/($lang)._main.help.withdrawal/route.tsx
 msgid "退会時のログインID、表示名、メールアドレス、URL、登録日時"
 msgstr "탈퇴 시점의 로그인 ID, 표시 이름, 이메일 주소, URL, 가입 일시"
@@ -4975,7 +5205,7 @@ msgstr "Discord에 반영했어요"
 
 #: app/routes/($lang).app._index/components/app-about-header.tsx
 msgid "AIイラスト投稿サイト「Aipictors」のSNS機能がアプリになりました。アプリならどこにいても通知を受け取ったりフォローしているクリエーターの作品をチェックできます。"
-msgstr "AI 일러스트 게시 사이트 「Aipictors」의 SNS 기능이 앱으로 나왔어요. 앱으로 어디서든 알림을 받고 팔로우한 크리에이터의 작품을 확인할 수 있어요."
+msgstr "AI 일러스트 게시 사이트 ‘Aipictors’의 SNS 기능이 앱으로 나왔어요. 앱으로 어디서든 알림을 받고 팔로우한 크리에이터의 작품을 확인할 수 있어요."
 
 #: app/routes/($lang).generation.demonstration/components/prompt-view/generation-demo-prompt-view.tsx
 msgctxt "Please enter the illustration you want to generate in words. Example: cute girl"
@@ -5029,7 +5259,7 @@ msgstr "갱신 결제가 완료되지 않았어요"
 
 #: app/routes/($lang)._main.promotion._index/components/promotion-guide-page.tsx
 msgid "投稿画面の下の方にある「宣伝作品」で「宣伝作品に設定する」にチェック"
-msgstr "게시 화면 아래쪽의 「홍보 작품」에서 「홍보 작품으로 설정」에 체크"
+msgstr "게시 화면 아래쪽의 ‘홍보 작품’에서 ‘홍보 작품으로 설정’에 체크"
 
 #: app/components/gacha/gacha-achievements.ts
 msgid "おそろいコーデ"
@@ -5060,6 +5290,11 @@ msgstr "Aipictors 공식 마스코트"
 #: app/routes/($lang).settings.discord/components/discord-link-page.tsx
 msgid "解除できませんでした"
 msgstr "해제하지 못했어요"
+
+#: app/config.ts
+msgctxt "meta"
+msgid "You can manage your collections"
+msgstr "컬렉션을 관리할 수 있어요."
 
 #: app/components/gacha/gacha-achievements.ts
 msgid "ガチャを合計 100 回引く"
@@ -5114,6 +5349,11 @@ msgstr "질문 {matchedCount}개"
 msgid "開催イベント"
 msgstr "진행 중인 이벤트"
 
+#: app/config.ts
+msgctxt "meta"
+msgid "ユーザー検索"
+msgstr "사용자 검색"
+
 #: app/routes/($lang)._main.help._index/components/help-sections.ts
 msgid "設定 → アカウント → 退会 から手続きできます。元には戻せません。ウェブで入った有料プランは退会と同時に解約されますが、アプリで購入したプランは先に各ストアで解約してください。削除されるデータと手順は「退会について」（/help/withdrawal）にまとめています。"
 msgstr "설정 → 계정 → 계정 삭제에서 진행할 수 있어요. 되돌릴 수 없어요. 웹에서 가입한 플랜은 자동으로 해지되지만, 앱에서 구매한 플랜은 먼저 스토어에서 해지해 주세요. 절차와 삭제되는 데이터는 \"계정 삭제\"(/help/withdrawal)에서 확인하세요."
@@ -5155,6 +5395,11 @@ msgstr "플랜에 가입하면 선택한 이미지로 바로 생성할 수 있�
 msgid "認証に失敗いたしました、時間をおいて再度お試しください。"
 msgstr "인증에 실패했어요. 잠시 후 다시 시도해 주세요."
 
+#: app/config.ts
+msgctxt "meta"
+msgid "ユーザブロック設定"
+msgstr "사용자 차단 설정"
+
 #: app/routes/($lang).settings._index/utils/settings-pages.ts
 msgid "あなたに関われないようにしたユーザー"
 msgstr "나와 상호작용할 수 없게 한 사용자"
@@ -5180,6 +5425,11 @@ msgstr "최근 {0}건"
 #: app/routes/($lang).generation._index/components/submission-view/generation-plan-upgrade-dialog.tsx
 msgid "いつでも解約できます"
 msgstr "언제든지 해지 가능"
+
+#: app/config.ts
+msgctxt "meta"
+msgid "Aipictorsのお題を誰でも提案できます。お題の日の30日前に締め切り、いいねがいちばん多い案を採用。採用されるとお題ページに名前が載ります。"
+msgstr "Aipictors의 주제는 누구나 제안할 수 있어요. 주제 진행일 30일 전에 마감되며, 좋아요가 가장 많은 제안이 채택돼요. 채택되면 주제 페이지에 이름이 등록돼요."
 
 #: app/routes/($lang)._main.achievements._index/components/achievements-page.tsx
 msgid "実績ポイント"
@@ -5306,6 +5556,11 @@ msgstr "참고"
 msgid "ほかの人のぴくたーちゃんと同じ広場に入って、あいさつのスタンプ・ダンス・ベンチにすわる・チャットができます。走って集めたコインで、ぼうしや服の色などのきせかえも買えます。"
 msgstr "다른 사람의 Pictor-chan과 같은 광장에 들어가 스티커로 인사하고, 춤추고, 벤치에 앉고, 채팅할 수 있어요. 달리며 모은 코인으로 모자나 옷 색 같은 꾸미기 아이템도 살 수 있어요."
 
+#: app/config.ts
+msgctxt "meta"
+msgid "コレクション一覧"
+msgstr "컬렉션 목록"
+
 #: app/routes/($lang).my._index/components/reported-list-container.tsx
 msgid "お知らせのみ"
 msgstr "안내만"
@@ -5352,6 +5607,11 @@ msgstr "푸시 알림을 설정하려면 로그인해 주세요."
 msgid "フォロー・ミュート"
 msgstr "팔로우·뮤트"
 
+#: app/config.ts
+msgctxt "meta"
+msgid "You can configure your followed tag settings"
+msgstr "팔로우한 태그 설정을 관리할 수 있어요."
+
 #: app/routes/($lang)._main.guideline/components/guideline-article.tsx
 msgid "望ましい交流"
 msgstr "권장하는 교류"
@@ -5377,6 +5637,11 @@ msgstr "매일 코인이 지급되고 광고도 사라져요. 월 480엔(하루 
 msgctxt "Robots"
 msgid "ロボット"
 msgstr "로봇"
+
+#: app/config.ts
+msgctxt "meta"
+msgid "アニメと実写の中間の質感を持つ2.5D（セミリアル）のAIイラストを、今週の人気作品やタグから探せます。プロンプトを参考に自分でも無料で生成できます。"
+msgstr "애니메이션과 실사 중간 느낌의 2.5D(반실사) AI 일러스트를 이번 주 인기 작품이나 태그에서 찾아볼 수 있어요. 프롬프트를 참고하여 직접 무료로 생성할 수도 있어요."
 
 #: app/lib/requests-api.ts
 msgid "修正の回数が残っていません"
@@ -5409,6 +5674,11 @@ msgstr "해지 취소하고 플랜 유지"
 #: app/routes/($lang).generation._index/utils/scene-3d.ts
 msgid "頭"
 msgstr "머리"
+
+#: app/config.ts
+msgctxt "meta"
+msgid "18歳以上の方向けの、成人向けのコラムの一覧です。人気順・新着順で読めます。"
+msgstr "18세 이상 이용자를 위한 성인용 칼럼 목록이에요. 인기순 및 최신순으로 읽을 수 있어요."
 
 #: app/components/genre-works/genre-works-config.ts
 msgid "アニメ系のモデルを選ぶ"
@@ -5489,6 +5759,11 @@ msgstr "기본 정보"
 msgid "いいね（同じ時間に続いたときは10分に1回まで）"
 msgstr "좋아요(연달아 올 때는 10분에 1회까지)"
 
+#: app/config.ts
+msgctxt "meta"
+msgid "今日のR18人気作品"
+msgstr "오늘의 R18 인기 작품"
+
 #: app/routes/($lang)._main.posts._index/components/posts-index-view.tsx
 msgid "イラスト・アニメ調"
 msgstr "일러스트／애니메이션풍"
@@ -5513,6 +5788,11 @@ msgstr "이번 주 인기 AI 포토"
 #: app/components/verification-dialog.tsx
 msgid "LINE で本人確認"
 msgstr "LINE으로 본인 인증"
+
+#: app/config.ts
+msgctxt "meta"
+msgid "You can configure your password settings"
+msgstr "비밀번호 설정을 관리할 수 있어요."
 
 #: app/lib/generation-sampler.ts
 msgid "turbo・lightning 系のモデル向け"
@@ -5623,6 +5903,11 @@ msgstr "인기순"
 msgid "決済確認中です。しばらくしてから残高をご確認ください。"
 msgstr "결제를 확인하는 중이에요. 잠시 후 잔액을 확인해 주세요."
 
+#: app/config.ts
+msgctxt "meta"
+msgid "写真のようなAIフォト、ポートレート、AIグラビア、3D調のAI画像を、今週の人気作品やタグから探せます。プロンプトを参考に自分でも無料で生成できます。"
+msgstr "사진 같은 AI 포토, 인물 사진, AI 그라비아, 3D풍 AI 이미지를 이번 주 인기 작품이나 태그에서 찾아볼 수 있어요. 프롬프트를 참고하여 직접 무료로 생성할 수도 있어요."
+
 #: app/routes/($lang)._main.about._index/route.tsx
 msgid "当サービスのロゴ素材をダウンロード"
 msgstr "서비스 로고 자료 다운로드"
@@ -5690,6 +5975,11 @@ msgstr "저작권 침해 콘텐츠"
 #: app/routes/($lang)._main.help._index/components/help-sections.ts
 msgid "Aipictors（アイピクターズ）は、AIイラスト・AIフォトを投稿して、見て、AIで生成して、クリエイターを応援できる日本最大級の AI 画像投稿サイトです。見るだけならログインは要りません。"
 msgstr "Aipictors는 AI 일러스트와 포토를 게시하고, 감상하고, AI로 이미지를 생성하고, 크리에이터를 응원할 수 있는 일본 최대급 AI 아트 사이트예요. 로그인하지 않아도 둘러볼 수 있어요."
+
+#: app/config.ts
+msgctxt "meta"
+msgid "フォト一覧"
+msgstr "포토 목록"
 
 #: app/routes/($lang)._main.help._index/components/help-quick-facts.tsx
 msgctxt "Standard"
@@ -5809,6 +6099,11 @@ msgstr "연동됨"
 #: app/components/support-button.tsx
 msgid "自分のお気に入りのクリエイターを支援・応援でき、送ったコインに応じて推し pt が加算されます。"
 msgstr "좋아하는 크리에이터를 응원할 수 있으며, 보낸 코인은 응원 pt로 환산돼요."
+
+#: app/routes/($lang)._main.tags.$tag._index/route.tsx
+msgctxt "meta"
+msgid "{tag}のAIイラスト・画像 {count}件"
+msgstr "{tag} AI 일러스트·이미지 {count}건"
 
 #: app/routes/($lang)._main.plus._index/components/plus-form.tsx
 msgid "次回の更新日"
@@ -5961,7 +6256,7 @@ msgstr "취소하고 코인 돌려받기"
 #. placeholder {0}: tag.name
 #: app/routes/($lang)._main.search/components/search-box.tsx
 msgid "「{0}」を入力欄に入れる"
-msgstr "「{0}」 입력란에 넣기"
+msgstr "‘{0}’ 입력란에 넣기"
 
 #: app/routes/($lang).settings.account.withdrawal/components/account-leave-flow.tsx
 msgid "退会する前に、理由を教えてください"
@@ -6018,6 +6313,11 @@ msgstr "첫 달 50% 할인"
 #: app/routes/($lang).settings.account.withdrawal/components/account-leave-flow.tsx
 msgid "これからの改善に使わせていただきます。退会の代わりに、データを残したまま「一時停止」することもできます。"
 msgstr "앞으로의 개선에 활용할게요. 탈퇴 대신 데이터를 남겨 둔 채 \"일시 정지\"할 수도 있어요."
+
+#: app/config.ts
+msgctxt "meta"
+msgid "デイリーランキング"
+msgstr "일간 랭킹"
 
 #: app/routes/($lang)._main.new.image/components/post-form-item-md.tsx
 msgid "傍点：文字を選んで「傍点」を押します（手で書くときは「《《強調》》」）"
@@ -6084,6 +6384,11 @@ msgstr "로그인하면 R18 인기 작품을 볼 수 있어요"
 #: app/routes/($lang)._main._index/components/home-quick-links.tsx
 msgid "毎日 1 回目はお得・10 連は SR 以上確定"
 msgstr "매일 첫 뽑기 할인"
+
+#: app/config.ts
+msgctxt "meta"
+msgid "18歳以上の方向けに、過去に人気だったR18のAIイラストを毎日選び直して紹介します。年別・春夏秋冬・殿堂から探せます。"
+msgstr "18세 이상 이용자를 위해, 과거 인기 있었던 R18 AI 일러스트를 매일 새롭게 엄선하여 소개해요. 연도별, 사계절, 명예의 전당에서 찾아볼 수 있어요."
 
 #: app/routes/($lang).my._index/components/albums-settings.tsx
 msgid "手動で並べる"
@@ -6162,6 +6467,11 @@ msgstr "Aipictors (베타)"
 #: app/routes/($lang)._main.rankings._index/components/featured-rankings-showcase.tsx
 msgid "本日の注目ランキング"
 msgstr "오늘의 주목 랭킹"
+
+#: app/config.ts
+msgctxt "meta"
+msgid "You can manage your recommended works"
+msgstr "추천 작품을 관리할 수 있어요."
 
 #: app/routes/($lang).generation._index/components/scene-3d/scene-3d-background-panel.tsx
 msgid "合成は「画像から生成」を使うため、ライト以上のプランで使えます。"
@@ -6369,6 +6679,16 @@ msgstr "사생활 또는 초상권을 침해함"
 msgid "その年いちばん愛された作品"
 msgstr "그해 가장 사랑받은 작품"
 
+#: app/config.ts
+msgctxt "meta"
+msgid "You can create your profile"
+msgstr "프로필을 생성할 수 있어요."
+
+#: app/config.ts
+msgctxt "meta"
+msgid "18歳以上の方向けの、2Dの成人向けAIイラスト一覧です。新着と人気の作品をプロンプトと一緒に探せます。"
+msgstr "18세 이상 이용자를 위한 2D 성인용 AI 일러스트 목록이에요. 최신 및 인기 작품을 프롬프트와 함께 찾아볼 수 있어요."
+
 #: app/routes/($lang)._main._index/components/user-navigation-menu-content.tsx
 msgctxt "Premium Coins"
 msgid "プレミアムコイン"
@@ -6486,6 +6806,11 @@ msgstr "제목순"
 msgid "{date} から ¥480/月（税込）{usd}"
 msgstr "{date}부터 월 ¥480(세금 포함){usd}"
 
+#: app/config.ts
+msgctxt "meta"
+msgid "Generate AI illustrations"
+msgstr "AI 일러스트 생성"
+
 #: app/components/pictor-run/pictor-run-lobby.ts
 msgid "ごはん中"
 msgstr "식사 중"
@@ -6530,6 +6855,11 @@ msgstr "팔로우한 순 (오래된 순)"
 msgid "{totalCount}件"
 msgstr "{totalCount}개"
 
+#: app/routes/($lang)._main.home.recommended/route.tsx
+msgctxt "meta"
+msgid "ユーザから推薦された作品一覧です。"
+msgstr "사용자가 추천한 작품 목록이에요."
+
 #: app/routes/($lang)._main.new.image/components/post-next-steps.tsx
 msgid "お題の作品はお題のページにまとめて表示されます"
 msgstr "주제 작품은 주제 페이지에 모아서 표시돼요"
@@ -6537,6 +6867,11 @@ msgstr "주제 작품은 주제 페이지에 모아서 표시돼요"
 #: app/routes/($lang)._main.achievements._index/components/achievements-page.tsx
 msgid "Aipictors+ なら実績のコインが2倍"
 msgstr "Aipictors+라면 업적 코인 2배"
+
+#: app/config.ts
+msgctxt "meta"
+msgid "画像投稿"
+msgstr "이미지 게시"
 
 #: app/routes/($lang)._main.help._index/components/help-sections.ts
 msgid "たくさんの人に届きますように！"
@@ -6637,6 +6972,11 @@ msgstr "고객 지원"
 msgid "スカート"
 msgstr "스커트"
 
+#: app/config.ts
+msgctxt "meta"
+msgid "いいね"
+msgstr "좋아요"
+
 #: app/routes/($lang).generation._index/components/prompt-view/generation-mobile-prompt-card.tsx
 #: app/routes/($lang).generation._index/components/prompt-view/generation-prompt-composer.tsx
 #: app/routes/($lang).generation._index/components/prompt-view/generation-prompt-view.tsx
@@ -6668,6 +7008,11 @@ msgstr "역대 인기 작품"
 #: app/routes/($lang)._main.posts.$post._index/components/report-dialog.tsx
 msgid "商業用の広告や宣伝、勧誘を目的とする情報が含まれている"
 msgstr "상업적 광고, 홍보, 권유를 목적으로 한 정보가 포함됨"
+
+#: app/config.ts
+msgctxt "meta"
+msgid "ルーキーランキング"
+msgstr "루키 랭킹"
 
 #: app/routes/($lang)._main.new.image/components/post-form-item-bot-grading.tsx
 #: app/routes/($lang)._main.posts.$post.image.edit._index/components/ai-evaluation-section.tsx
@@ -6761,7 +7106,7 @@ msgstr "영어 버전 편집"
 
 #: app/routes/($lang)._main.specified-commercial-transaction-act/route.tsx
 msgid "「Aipictors」 AIコンテンツに出会えるプラットフォームを提供しています。新しいクリエイター、ユーザとのコミュニケーションを支えます。"
-msgstr "「Aipictors」 AI 콘텐츠를 만날 수 있는 플랫폼을 제공하고 있어요. 새로운 크리에이터 및 사용자와의 소통을 지원해요."
+msgstr "‘Aipictors’ AI 콘텐츠를 만날 수 있는 플랫폼을 제공하고 있어요. 새로운 크리에이터 및 사용자와의 소통을 지원해요."
 
 #: app/routes/($lang).generation._index/components/submission-view/lite-day-trial-card.tsx
 msgid "ライト1日体験"
@@ -6939,6 +7284,11 @@ msgstr "태그 뮤트"
 msgid "説明（できること・できないこと・使い方の範囲）"
 msgstr "설명(가능한 것·불가능한 것·사용 범위)"
 
+#: app/config.ts
+msgctxt "meta"
+msgid "有料リクエスト規約"
+msgstr "유료 의뢰 약관"
+
 #: app/routes/($lang).events._index/route.tsx
 #: app/routes/($lang).events.user-events._index/route.tsx
 msgid "絞り込み中"
@@ -6951,7 +7301,7 @@ msgstr "이 리액션은 사용할 수 없어요"
 #. placeholder {0}: pending.modelName
 #: app/routes/($lang).generation._index/components/config-view/generation-lora-switch-dialog.tsx
 msgid "「{0}」は LoRA に対応していないモデルです。LoRA を外して切り替えますか？"
-msgstr "「{0}」은(는) LoRA를 지원하지 않는 모델이에요. LoRA를 빼고 전환할까요?"
+msgstr "‘{0}’은(는) LoRA를 지원하지 않는 모델이에요. LoRA를 빼고 전환할까요?"
 
 #: app/routes/($lang).settings.push-notification/route.tsx
 msgid "「設定」→「システム」→「通知」で、通知とお使いのブラウザがオンになっているか確認してください。「応答不可（集中モード）」がオンだと表示されません。"
@@ -7005,6 +7355,11 @@ msgstr "프로필 항목"
 #: app/routes/($lang)._main.plus._index/components/plus-form.tsx
 msgid "{currentPassPrice}円（税込）"
 msgstr "¥{currentPassPrice}(세금 포함)"
+
+#: app/config.ts
+msgctxt "meta"
+msgid "Aipictorsのロゴ素材をダウンロードできます。メディア掲載や紹介記事などでご活用ください。"
+msgstr "Aipictors의 로고 소재를 다운로드할 수 있어요. 미디어 게재나 소개 기사 등에 활용해 보세요."
 
 #: app/routes/($lang).settings.creator-rewards/components/creator-rewards-page.tsx
 msgid "送金済み"
@@ -7094,6 +7449,11 @@ msgstr "코인 잔액은 어떻게 되나요?"
 msgid "年"
 msgstr "년"
 
+#: app/config.ts
+msgctxt "meta"
+msgid "R18 AIイラストのシリーズ"
+msgstr "R18 AI 일러스트 시리즈"
+
 #: app/routes/($lang)._main.generation.about/components/generation-about-count-section.tsx
 msgid "プラン加入"
 msgstr "플랜 이용 시"
@@ -7109,6 +7469,11 @@ msgstr "응원 보내기"
 #: app/routes/($lang)._main.help._index/components/help-sections.ts
 msgid "参加は「設定 → 収益の受け取り」から。18 歳以上で、日本の銀行口座と住所が必要です。"
 msgstr "설정 → 크리에이터 보상에서 참여할 수 있어요. 만 18세 이상이어야 하며, 일본 내 은행 계좌와 주소가 필요해요 (지급은 엔화)."
+
+#: app/config.ts
+msgctxt "meta"
+msgid "ランキング"
+msgstr "랭킹"
 
 #: app/routes/($lang).my._index/components/works-list-container.tsx
 msgid "作品を読み込めませんでした"
@@ -7166,7 +7531,7 @@ msgstr "모델 검색"
 #. placeholder {0}: props.query
 #: app/routes/($lang)._main.search/components/search-tags-panel.tsx
 msgid "「{0}」を含むタグは見つかりませんでした"
-msgstr "「{0}」을(를) 포함한 태그를 찾을 수 없어요"
+msgstr "‘{0}’을(를) 포함한 태그를 찾을 수 없어요"
 
 #: app/components/horizontal-scroll-track.tsx
 #: app/routes/($lang)._main._index/components/home-hot-carousel.tsx
@@ -7315,6 +7680,11 @@ msgctxt "Confirmation"
 msgid "確認"
 msgstr "확인"
 
+#: app/config.ts
+msgctxt "meta"
+msgid "List of followers"
+msgstr "팔로워 목록"
+
 #: app/routes/($lang)._main.posts.$post._index/components/report-dialog.tsx
 msgid "報告内容を選択してください"
 msgstr "신고 내용을 선택해 주세요"
@@ -7439,6 +7809,11 @@ msgstr "응원·응원 랭킹 숨기기"
 msgid "参考画像4"
 msgstr "샘플 이미지 4"
 
+#: app/config.ts
+msgctxt "meta"
+msgid "R18 AIイラストのお題"
+msgstr "R18 AI 일러스트 주제"
+
 #: app/routes/($lang)._main.help._index/components/help-sections.ts
 msgid "はじめての投稿"
 msgstr "첫 게시"
@@ -7473,9 +7848,19 @@ msgstr "문의하기"
 msgid "一緒に付けられることが多いタグは{relatedList}です。"
 msgstr "함께 자주 붙는 태그는 {relatedList}예요."
 
+#: app/config.ts
+msgctxt "meta"
+msgid "18歳以上の方向けの、成人向けのAI小説の一覧です。新着順・人気順で読めます。"
+msgstr "18세 이상 성인을 위한 AI 소설 목록이에요. 최신순·인기순으로 읽을 수 있어요."
+
 #: app/routes/($lang)._main.plus._index/components/plus-comparison-table.tsx
 msgid "週1作品・ホームに7日間"
 msgstr "주 1회, 7일간 노출"
+
+#: app/config.ts
+msgctxt "meta"
+msgid "生成機能について"
+msgstr "생성 기능에 대하여"
 
 #: app/routes/($lang)._main.pictor-chan._index/components/pictor-chan-profile.tsx
 msgid "ひみつ（不明）"
@@ -7592,6 +7977,11 @@ msgstr "유료 의뢰"
 msgid "本人確認がうまくいかない"
 msgstr "본인 인증이 잘 안 되나요?"
 
+#: app/config.ts
+msgctxt "meta"
+msgid "フォロワー"
+msgstr "팔로워"
+
 #: app/routes/($lang)._main.search/components/search-users-panel.tsx
 msgid "投稿数: 指定なし"
 msgstr "게시 수: 지정 안 함"
@@ -7670,11 +8060,16 @@ msgstr "GitHub에서 확인"
 #. placeholder {0}: props.query
 #: app/routes/($lang)._main.search/components/search-users-panel.tsx
 msgid "「{0}」のユーザーは見つかりませんでした。名前やユーザー ID の一部でも探せますよ！"
-msgstr "「{0}」 사용자를 찾을 수 없어요. 이름이나 사용자 ID의 일부로도 찾을 수 있어요!"
+msgstr "‘{0}’ 사용자를 찾을 수 없어요. 이름이나 사용자 ID의 일부로도 찾을 수 있어요!"
 
 #: app/routes/($lang)._main.plus._index/components/pass-plan-description.tsx
 msgid "とにかくたくさん生成したい方に"
 msgstr "대량으로 생성하는 크리에이터에게"
+
+#: app/routes/($lang)._main.coin-rankings._index/route.tsx
+msgctxt "meta"
+msgid "推し・貢献度ランキング"
+msgstr "응원·기여도 랭킹"
 
 #: app/utils/leave-survey.ts
 msgid "どんな不具合でしたか？"
@@ -7880,6 +8275,11 @@ msgstr "구매한 프리미엄 코인은 구매일로부터 3개월 후 소멸�
 msgid "削除対象の履歴を選択してください。"
 msgstr "삭제할 기록을 선택하세요."
 
+#: app/config.ts
+msgctxt "meta"
+msgid "Aipictors に投稿された新着のAIイラスト・AIフォト・AI動画の一覧です。プロンプトつきの作品をいちばん新しい順に見られます。"
+msgstr "Aipictors에 게시된 신규 AI 일러스트·AI 사진·AI 동영상 목록이에요. 프롬프트가 포함된 작품을 최신순으로 볼 수 있어요."
+
 #: app/routes/($lang).generation._index/utils/controlnet-methods.ts
 msgid "手描きのラフを清書したいとき"
 msgstr "손으로 그린 러프를 완성하고 싶을 때"
@@ -7919,6 +8319,11 @@ msgstr "댓글"
 #: app/routes/($lang)._main.new.image/components/text-editor.tsx
 msgid "箇条書き"
 msgstr "글머리 기호 목록"
+
+#: app/config.ts
+msgctxt "meta"
+msgid "お知らせ一覧"
+msgstr "공지사항 목록"
 
 #: app/components/seo-hubs/seo-hub-view.tsx
 msgid "にまとめています。"
@@ -8024,7 +8429,7 @@ msgstr "30분"
 #. placeholder {0}: props.query
 #: app/routes/($lang)._main.search/components/search-users-panel.tsx
 msgid "条件に合う「{0}」のユーザーは見つかりませんでした。絞り込みをゆるめてみてください"
-msgstr "조건에 맞는 「{0}」 사용자를 찾을 수 없어요. 필터를 완화해 보세요"
+msgstr "조건에 맞는 ‘{0}’ 사용자를 찾을 수 없어요. 필터를 완화해 보세요"
 
 #: app/components/coin-help-content.tsx
 msgid "Aipictors では、画像生成に使うコインと、ユーザーを応援するときの pt が連動しています。どのコインが何に使えるか、ランキングがどう決まるかをここでまとめて確認できます。"
@@ -8087,6 +8492,11 @@ msgstr "홍보 문구 복사"
 msgid "法的問題に関わる行為"
 msgstr "법적 문제가 되는 행위"
 
+#: app/config.ts
+msgctxt "meta"
+msgid "List of your reported works"
+msgstr "신고한 작품 목록"
+
 #: app/components/work/work-promotion.tsx
 #: app/routes/($lang)._main.posts.$post._index/components/work-container.tsx
 #: app/routes/($lang)._main.posts.$post._index/components/work-discovery-sections.tsx
@@ -8106,7 +8516,7 @@ msgstr "좋아요, 팔로우 & 댓글"
 
 #: app/routes/($lang)._main.tags.$tag._index/components/tag-page-view.tsx
 msgid "「{tagLabel}」のR18 AIイラストについて"
-msgstr "「{tagLabel}」 R18 AI 일러스트 소개"
+msgstr "‘{tagLabel}’ R18 AI 일러스트 소개"
 
 #: app/routes/($lang)._main.posts.$post._index/components/comment-report-dialog.tsx
 msgid "コメントを報告しました。あなたの画面では非表示にしました。ご協力ありがとうございます。"
@@ -8416,6 +8826,11 @@ msgstr "응원 숨기기"
 msgid "キーワード・タグ・ユーザーで検索"
 msgstr "키워드, 태그, 사용자로 검색"
 
+#: app/config.ts
+msgctxt "meta"
+msgid "18歳以上の方向けの、毎日お昼に選ばれるいいねの多いAIイラストの人気作品です。過去の日の人気作品も見られます。"
+msgstr "18세 이상 성인을 위한 콘텐츠로, 매일 정오에 선정되는 좋아요가 많은 AI 일러스트 인기 작품이에요. 과거의 인기 작품도 볼 수 있어요."
+
 #: app/routes/($lang).events.$event._index/route.tsx
 msgctxt "Creators"
 msgid "参加者"
@@ -8584,6 +8999,11 @@ msgstr "Lite 이상 · 무료 코인 주간 한도 있음"
 msgid "投稿・AI 画像生成・コインと推し・クリエイター報酬・有料リクエスト・プランまで。章ごとにぴくたーちゃんの 4 コマで解説しています。"
 msgstr "게시, AI 이미지 생성, 코인과 응원, 크리에이터 보상, 유료 의뢰, 플랜까지 — 각 장을 Pictor-chan 만화로 설명해요."
 
+#: app/config.ts
+msgctxt "meta"
+msgid "設定完了！"
+msgstr "설정 완료!"
+
 #: app/routes/($lang).requests.new/route.tsx
 msgid "1 つのリクエストは、フリーコインかプレミアムコインのどちらか一方で払います（混ぜて払うことはできません）。"
 msgstr "하나의 의뢰는 무료 코인이나 프리미엄 코인 중 한 가지로만 결제해요(섞어서 결제할 수 없어요)."
@@ -8599,6 +9019,11 @@ msgstr "문구 후보를 적용했어요"
 #: app/routes/($lang).requests.plans.$plan/route.tsx
 msgid "通報の理由を書いてください"
 msgstr "신고 사유를 입력해 주세요"
+
+#: app/routes/($lang)._main.invite/route.tsx
+msgctxt "meta"
+msgid "Aipictors の紹介特典。あなたの紹介リンクから登録した友だちにフリーコイン300枚、友だちがはじめて生成・投稿するとあなたに300枚、プランに加入すると2,000枚。"
+msgstr "Aipictors 초대 혜택이에요. 나의 초대 링크로 가입한 친구에게 무료 코인 300개, 친구가 처음 생성·게시하면 나에게 300개, 플랜에 가입하면 2,000개를 드려요."
 
 #: app/routes/($lang)._main.new.image/components/post-form-item-bot-grading.tsx
 msgctxt "AI grading"
@@ -8627,6 +9052,11 @@ msgstr "전체 이용가"
 #: app/routes/($lang).generation._index/components/generation-retention-badges.tsx
 msgid "{planLabel}で復活"
 msgstr "{planLabel}(으)로 복구"
+
+#: app/config.ts
+msgctxt "meta"
+msgid "You can configure your profile settings"
+msgstr "프로필 설정을 변경할 수 있어요."
 
 #: app/routes/($lang).settings.push-notification/components/setting-fcm-form.tsx
 msgid "Push通知はオフです"
@@ -8726,6 +9156,11 @@ msgstr "{0}종"
 #: app/routes/($lang)._main.help._index/components/help-guide-meta.ts
 msgid "生成画像の保存期間（2027 年 1 月 1 日から、プランごと）。期限を過ぎた画像は 30 日グレーで残る"
 msgstr "플랜별 생성 이미지 보관 기간 (2027년 1월 1일부터). 기간이 지난 이미지는 30일간 회색으로 남아요"
+
+#: app/config.ts
+msgctxt "meta"
+msgid "ロードマップ"
+msgstr "로드맵"
 
 #: app/utils/leave-survey.ts
 msgid "どんなときに足りませんでしたか？"
@@ -9133,6 +9568,11 @@ msgctxt "{0} images"
 msgid "{0}枚"
 msgstr "{0}장"
 
+#: app/config.ts
+msgctxt "meta"
+msgid "Explanation of the terms of use for the generation feature"
+msgstr "생성 기능 이용 약관 설명"
+
 #: app/routes/($lang)._main._index/components/home-notification-lists.tsx
 msgid "この1週間"
 msgstr "이번 주"
@@ -9157,6 +9597,16 @@ msgstr "이미지를 불러오지 못했어요. 다른 파일로 시도해 주�
 #: app/utils/leave-survey.ts
 msgid "似た絵ばかり出る"
 msgstr "비슷한 그림만 나온다"
+
+#: app/config.ts
+msgctxt "meta"
+msgid "通知・いいね設定"
+msgstr "알림·좋아요 설정"
+
+#: app/routes/($lang)._main.models.lora.$name/route.tsx
+#~ msgctxt "meta"
+#~ msgid "LoRA"
+#~ msgstr "LoRA"
 
 #: app/routes/($lang)._main.models.lora.$name/components/official-lora-article.tsx
 msgid "ほかの LoRA を探す"
@@ -9257,6 +9707,11 @@ msgstr "가이드 목차로"
 #: app/routes/($lang)._main.new.image/route.tsx
 msgid "AIでテイスト、年齢種別を判定中"
 msgstr "AI로 이미지의 테이스트와 연령 제한을 분석하는 중"
+
+#: app/config.ts
+msgctxt "meta"
+msgid "すべての作品"
+msgstr "모든 작품"
 
 #: app/components/sensitive/sensitive-toggle.tsx
 msgid "年齢制限コンテンツ"
@@ -9436,6 +9891,11 @@ msgstr "다른 사람의 새 작품에 좋아요·댓글 남기기"
 #: app/routes/($lang).generation._index/components/scene-3d/scene-3d-editor.tsx
 msgid "人形はドラッグで動かす・頭の上の丸でキャラを決める（画像を人形に落としても可）。何もない所のドラッグで回す・ピンチで寄る"
 msgstr "인형은 드래그로 움직이고, 머리 위의 원으로 캐릭터를 정해요(이미지를 인형에 드롭해도 돼요). 빈 곳을 드래그하면 회전, 핀치하면 확대"
+
+#: app/routes/($lang)._main.gacha._index/route.tsx
+msgctxt "meta"
+msgid "スペシャル枠ガチャ"
+msgstr "스페셜 프레임 가챠"
 
 #: app/routes/($lang).settings.account._index/components/sns-connect-section.tsx
 msgid "SNSアカウントを紐付けけると、そのアカウントでログインできるようになります"
@@ -9640,6 +10100,11 @@ msgstr "최대한 멀리 달리기"
 msgid "自分のモデルや LoRA を登録すると、生成で使えるようになります"
 msgstr "내 모델이나 LoRA를 등록하면 생성에 사용할 수 있어요"
 
+#: app/config.ts
+msgctxt "meta"
+msgid "Aipictors の有料リクエスト（プラン）の規約・禁止事項・トラブルのときの扱い"
+msgstr "Aipictors의 유료 의뢰(플랜) 약관·금지 사항·문제 발생 시 대응"
+
 #: app/components/pictor-run/pictor-run-stages.ts
 msgid "星の世界"
 msgstr "별빛 우주"
@@ -9648,7 +10113,7 @@ msgstr "별빛 우주"
 #. placeholder {1}: i18n._(loraFamilyLabel(pending.family))
 #: app/routes/($lang).generation._index/components/config-view/generation-lora-switch-dialog.tsx
 msgid "「{0}」は {1} のモデルです。種類の違う LoRA は生成に反映されません。LoRA を外して切り替えますか？"
-msgstr "「{0}」은(는) {1} 모델이에요. 종류가 다른 LoRA는 생성에 반영되지 않아요. LoRA를 빼고 전환할까요?"
+msgstr "‘{0}’은(는) {1} 모델이에요. 종류가 다른 LoRA는 생성에 반영되지 않아요. LoRA를 빼고 전환할까요?"
 
 #: app/routes/($lang)._main.new.image/components/post-form-item-tags.tsx
 #: app/routes/($lang)._main.new.image/components/post-form-item-title-caption.tsx
@@ -9754,6 +10219,11 @@ msgstr "문제 신고하기"
 msgid "毎日500コイン（1日50枚）・1回4枚の生成・広告なしを、料金を抑えたまま続けられます。変更前に請求の内容を確認できます。"
 msgstr "하루 500코인(50장), 1회 4장 생성, 광고 제거를 더 저렴하게 유지할 수 있어요. 확정 전에 청구 금액을 확인할 수 있어요."
 
+#: app/config.ts
+msgctxt "meta"
+msgid "フォロー中"
+msgstr "팔로우 중"
+
 #: app/routes/($lang).generation._index/components/in-progress-generation-card.tsx
 msgid "生成中 {percent}%"
 msgstr "생성 중 {percent}%"
@@ -9818,6 +10288,11 @@ msgctxt "Created At"
 msgid "作成日"
 msgstr "생성일"
 
+#: app/routes/($lang).ip._index/route.tsx
+msgctxt "meta"
+msgid "IPアドレス情報"
+msgstr "IP 주소 정보"
+
 #: app/routes/($lang).generation._index/components/generation-info-only-card.tsx
 #: app/routes/($lang).generation._index/components/task-view/generation-info-file-buttons.tsx
 msgid "（プロンプトなし）"
@@ -9862,7 +10337,7 @@ msgstr "결제 완료하기"
 
 #: app/routes/($lang)._main.search/components/search-box.tsx
 msgid "「{item}」を消す"
-msgstr "「{item}」 지우기"
+msgstr "‘{item}’ 지우기"
 
 #: app/components/user/follow-relation-view.tsx
 msgid "{option}件"
@@ -9944,6 +10419,11 @@ msgstr "스티커 목록"
 #: app/routes/($lang)._main.posts.$post._index/components/work-video-view.tsx
 msgid "自動再生"
 msgstr "자동 재생"
+
+#: app/routes/($lang)._main.help.faq/route.tsx
+msgctxt "meta"
+msgid "Aipictorsのよくある質問。生成の失敗とコイン、プランの解約・二重請求、コインの期限と使われる順、閲覧数の数え方、年齢区分、推し、ログイン、通報など。プラン・コイン・上限の早見表つき。"
+msgstr "Aipictors의 자주 묻는 질문. 생성 실패와 코인, 플랜 해지·중복 청구, 코인 기한과 사용 순서, 조회수 집계 방식, 연령 구분, 응원, 로그인, 신고 등. 플랜·코인·한도 요약표 포함."
 
 #: app/routes/($lang)._main.help._index/components/help-sections.ts
 msgid "投稿画面の「宣伝作品」の欄で、ホームでの見え方をプレビューできます。"
@@ -10087,10 +10567,20 @@ msgstr "상위 플랜은 한 번에 4장!"
 msgid "プロフィールや表示設定は、いつでも "
 msgstr "프로필과 표시 설정은 언제든지 "
 
+#: app/config.ts
+msgctxt "meta"
+msgid "実績"
+msgstr "업적"
+
 #: app/routes/($lang)._main._index/components/home-navigation-sections.tsx
 msgctxt "Following"
 msgid "フォロー新着"
 msgstr "팔로잉"
+
+#: app/config.ts
+msgctxt "meta"
+msgid "You can configure your content display settings"
+msgstr "콘텐츠 표시 설정을 변경할 수 있어요."
 
 #: app/routes/($lang)._main.new.text/route.tsx
 msgctxt "Are you sure to leave this page? Changes may be lost."
@@ -10153,6 +10643,11 @@ msgstr "(댓글 내용 없음)"
 #: app/routes/($lang)._main.users.$user._index/components/user-profile-status.tsx
 msgid "24時間"
 msgstr "24시간"
+
+#: app/config.ts
+msgctxt "meta"
+msgid "アプリ"
+msgstr "앱"
 
 #: app/components/genre-works/genre-works-config.ts
 msgid "3D・実写風のAI画像とは"
@@ -10244,6 +10739,11 @@ msgstr "사용자 ID"
 msgctxt "Receiving support (decline coins)"
 msgid "推しの受け取り（受け取り拒否）"
 msgstr "응원 수령(수령 거부)"
+
+#: app/config.ts
+msgctxt "meta"
+msgid "Aipictors のAIイラスト・AI画像のランキングです。デイリー・ウィークリー・マンスリーで人気の作品とクリエイターを見られます。"
+msgstr "Aipictors의 AI 일러스트·AI 이미지 랭킹이에요. 일간·주간·월간 인기 작품과 크리에이터를 볼 수 있어요."
 
 #: app/routes/($lang)._main.pictor-chan.run.$result/route.tsx
 msgid "Aipictors のマスコット「ぴくたーちゃん」が走るミニゲーム。ジャンプで障害物をよけて、15 のステージを走りぬけよう。無料ですぐ遊べます。"
@@ -10360,13 +10860,18 @@ msgstr "구매"
 msgid "次の振込に入る"
 msgstr "다음 입금 예정"
 
+#: app/config.ts
+msgctxt "meta"
+msgid "You can check your notification history"
+msgstr "알림 내역을 확인할 수 있어요."
+
 #: app/routes/($lang)._main.search/components/search-box.tsx
 msgid "タグ・キーワード・ユーザーを検索"
 msgstr "태그·키워드·사용자 검색"
 
 #: app/routes/($lang)._main.tags.$tag._index/components/tag-page-view.tsx
 msgid "いま人気の作品は「{topWorkTitle}」などです。"
-msgstr "지금 인기 있는 작품으로는 「{topWorkTitle}」 등이 있어요."
+msgstr "지금 인기 있는 작품으로는 ‘{topWorkTitle}’ 등이 있어요."
 
 #: app/routes/($lang)._main.users.$user._index/components/user-login-edit-dialog.tsx
 msgid "新しい URL："
@@ -10528,6 +11033,11 @@ msgstr "일시 정지하기 (추천)"
 msgid "テイスト「セミリアル」で投稿する"
 msgstr "“세미리얼”로 게시하기"
 
+#: app/utils/create-meta.ts
+msgctxt "meta"
+msgid "AI画像投稿サイト・生成サイト「Aipictors」で作品を公開してみよう！AIイラスト、AIフォト、AIグラビアなどプロンプトが数多く投稿されています！数十万作品の中からお気に入りの作品を見つけよう！"
+msgstr "AI 이미지 게시·생성 사이트 ‘Aipictors’에서 작품을 공개해 보세요! AI 일러스트, AI 사진, AI 그라비아 등 수많은 프롬프트가 게시되어 있어요! 수십만 개의 작품 중에서 마음에 드는 작품을 찾아보세요!"
+
 #: app/routes/($lang)._main.posts.$post._index/components/work-article-generation-parameters.tsx
 #: app/routes/($lang).generation._index/components/config-view/generation-config-memo-saving-contents.tsx
 #: app/routes/($lang).generation._index/components/prompt-view/generation-prompt-view.tsx
@@ -10553,6 +11063,11 @@ msgstr "접수 중"
 #: app/routes/($lang)._main.themes.proposals.new/route.tsx
 msgid "どんなお題にする？上で入力してね"
 msgstr "어떤 주제로 할까요? 위에 입력해 주세요"
+
+#: app/config.ts
+msgctxt "meta"
+msgid "フォロー中・お気に入りタグの新着"
+msgstr "팔로우 중·즐겨찾기 태그의 신작"
 
 #: app/routes/($lang)._main.help._index/components/help-sections.ts
 msgid "改めてよろしくね！"
@@ -10885,6 +11400,11 @@ msgstr "플랜을 해지하지 못했어요."
 msgid "黒線"
 msgstr "검은색"
 
+#: app/config.ts
+msgctxt "meta"
+msgid "小説・コラム投稿"
+msgstr "소설·칼럼 게시"
+
 #: app/routes/($lang)._main._index/components/home-navigation-sections.tsx
 #: app/routes/($lang)._main.search/components/search-explore.tsx
 #: app/routes/($lang)._main.users.$user._index/components/user-tabs.tsx
@@ -10907,6 +11427,16 @@ msgstr "Flux·Gemini 등의 코인 소모가 크다"
 #: app/routes/($lang).events.aipictors-4th-anniversary/route.tsx
 msgid "4周年おめでとう！"
 msgstr "4주년 축하해요!"
+
+#: app/config.ts
+msgctxt "meta"
+msgid "ログイン設定"
+msgstr "로그인 설정"
+
+#: app/config.ts
+msgctxt "meta"
+msgid "検索"
+msgstr "검색"
 
 #: app/routes/($lang).settings.muted.tags/components/muted-tag-list.tsx
 msgid "タグを追加"
@@ -11323,7 +11853,7 @@ msgstr "{0}년 인기 작품 더 보기"
 
 #: app/routes/($lang)._main.search/route.tsx
 msgid "タグに「コラム」が付いていないコラムも、こちらにまとめて並んでいます"
-msgstr "「칼럼」 태그가 붙지 않은 칼럼도 여기에 함께 모아 두었어요"
+msgstr "‘칼럼’ 태그가 붙지 않은 칼럼도 여기에 함께 모아 두었어요"
 
 #: app/routes/($lang)._main.help._index/components/help-sections.ts
 msgid "AIで描く"
@@ -11858,6 +12388,11 @@ msgstr "이벤트 목록에서 사라지고 다른 사람은 볼 수 없게 돼�
 msgid "3D の構図を ControlNet に設定しました"
 msgstr "3D 구도를 ControlNet에 설정했어요"
 
+#: app/config.ts
+msgctxt "meta"
+msgid "新着コメント（R18）"
+msgstr "신규 댓글 (R18)"
+
 #: app/components/account-pause/account-pause-watcher.tsx
 msgid "停止した日"
 msgstr "일시 정지한 날"
@@ -11919,6 +12454,11 @@ msgstr "결제는 Stripe를 통한 신용카드 결제예요. 카드 번호는 S
 msgid "プランの比較"
 msgstr "플랜 비교"
 
+#: app/config.ts
+msgctxt "meta"
+msgid "List of your viewed works"
+msgstr "조회한 작품 목록"
+
 #: app/routes/($lang)._main.themes.proposals._index/route.tsx
 msgid "提案を取り消しました"
 msgstr "제안을 취소했어요"
@@ -11964,7 +12504,7 @@ msgstr "다음 계획을 준비 중이에요. 기대해 주세요!"
 
 #: app/routes/($lang)._main.promotion._index/components/promotion-guide-page.tsx
 msgid "公開中の自分の作品のページで「宣伝する」を押す"
-msgstr "공개 중인 내 작품 페이지에서 「홍보하기」를 누르기"
+msgstr "공개 중인 내 작품 페이지에서 ‘홍보하기’를 누르기"
 
 #: app/routes/($lang).settings.creator-rewards/components/creator-rewards-page.tsx
 msgid " を読んで同意します"
@@ -12013,6 +12553,16 @@ msgstr "루키 랭킹 보기"
 #: app/components/login-dialog-content.tsx
 msgid "コピーできませんでした。"
 msgstr "복사하지 못했어요."
+
+#: app/config.ts
+msgctxt "meta"
+msgid "Aipictors における個人情報の利用目的、第三者開示、Cookie の使用、アクセス解析についての方針です。"
+msgstr "Aipictors의 개인정보 이용 목적, 제3자 제공, 쿠키 사용, 접속 통계 분석에 관한 방침이에요."
+
+#: app/config.ts
+msgctxt "meta"
+msgid "{title}（プラン）"
+msgstr "{title} (플랜)"
 
 #: app/routes/($lang).settings.push-notification/components/setting-fcm-form.tsx
 msgid "このブラウザではPush通知を使えません"
@@ -12082,6 +12632,11 @@ msgstr "제목, 태그, 연령 등급을 정해요"
 msgid "投稿対象の履歴を選択してください。"
 msgstr "게시할 기록을 선택해 주세요."
 
+#: app/routes/($lang)._main.guides._index/route.tsx
+#~ msgctxt "meta"
+#~ msgid "AIイラストの呪文（プロンプト）の書き方、ネガティブプロンプト、モデルの選び方、キャラクターを安定させるコツ、Aipictors で生成して投稿する手順をまとめた解説記事です。"
+#~ msgstr "AI 일러스트의 프롬프트 작성법, 네거티브 프롬프트, 모델 선택 방법, 캐릭터를 안정시키는 팁, Aipictors에서 생성하고 게시하는 과정을 정리한 해설 기사예요."
+
 #: app/routes/($lang).requests._index/route.tsx
 msgid "安い順"
 msgstr "낮은 가격순"
@@ -12108,6 +12663,11 @@ msgstr "AI 일러스트·이미지 {0}건"
 #: app/routes/($lang)._main.users.$user._index/components/user-profile-name-icon.tsx
 msgid "開始"
 msgstr "시작"
+
+#: app/config.ts
+msgctxt "meta"
+msgid "有料リクエストの管理"
+msgstr "유료 의뢰 관리"
 
 #: app/components/home-footer.tsx
 msgid "サイトについて"
@@ -12214,9 +12774,19 @@ msgstr "좋아요 {0}"
 msgid "画像修正はFreeプランでは1日3回まで、Liteプランでは1日5回まで、Standard / Premiumプランは回数制限なしです。"
 msgstr "이미지 수정은 Free 플랜은 하루 3회, Lite 플랜은 하루 5회까지이며, Standard / Premium 플랜은 횟수 제한이 없어요."
 
+#: app/config.ts
+msgctxt "meta"
+msgid "Aipictorsのアカウントと関連データを削除する手順と、削除されるデータ、残るデータを説明します。"
+msgstr "Aipictors 계정 및 관련 데이터를 삭제하는 절차와 삭제되는 데이터, 남는 데이터에 대해 설명해요."
+
 #: app/routes/($lang)._main.promotion._index/components/promotion-guide-page.tsx
 msgid "宣伝枠に出した作品は7日間、トップの「おすすめ作品」の一覧の先頭に、PR の印付きで表示されます。作品集や自分のサービス、依頼の受付などを、より多くの人に見てもらえます。"
-msgstr "홍보 슬롯에 올린 작품은 7일 동안 홈의 「추천 작품」 목록 맨 앞에 PR 표시와 함께 표시돼요. 포트폴리오나 자신의 서비스, 의뢰 접수 등을 더 많은 사람에게 알릴 수 있어요."
+msgstr "홍보 슬롯에 올린 작품은 7일 동안 홈의 ‘추천 작품’ 목록 맨 앞에 PR 표시와 함께 표시돼요. 포트폴리오나 자신의 서비스, 의뢰 접수 등을 더 많은 사람에게 알릴 수 있어요."
+
+#: app/config.ts
+msgctxt "meta"
+msgid "You can configure your user block settings"
+msgstr "사용자 차단 설정을 변경할 수 있어요."
 
 #: app/routes/($lang).generation._index/components/submission-view/lite-day-trial-followup-dialog.tsx
 msgid "ライトプランなら、毎日1回4枚・1日50枚まで作れます。"
@@ -12237,6 +12807,11 @@ msgstr "이 컬렉션 공유하기"
 #: app/routes/($lang).generation._index/components/submission-view/generation-notice.tsx
 msgid "詳しく"
 msgstr "자세히"
+
+#: app/config.ts
+msgctxt "meta"
+msgid "Aipictorsを安全で創造的なコミュニティとして維持するための、投稿や交流のルールと禁止事項です。"
+msgstr "Aipictors를 안전하고 창조적인 커뮤니티로 유지하기 위한 게시 및 교류 규칙과 금지 사항이에요."
 
 #: app/routes/($lang)._main.presskit._index/route.tsx
 msgid "ロゴ素材"
@@ -12342,6 +12917,11 @@ msgstr "수량"
 #: app/routes/($lang)._main.new.image/components/post-form-item-draggable-images.tsx
 msgid "画像を指やマウスでそのまま動かすか、◀ ▶ で1つずつ動かせます。スクロールは画像の外で"
 msgstr "이미지를 드래그하거나 ◀ ▶로 한 칸씩 이동하세요. 스크롤은 이미지 바깥에서 하세요"
+
+#: app/config.ts
+msgctxt "meta"
+msgid "チャットでAipictorsのサポートにお問い合わせいただけます。"
+msgstr "채팅을 통해 Aipictors 고객 센터에 문의할 수 있어요."
 
 #: app/routes/($lang).generation._index/components/submission-view/generation-coin-shortage-dialog.tsx
 #: app/routes/($lang).generation._index/components/submission-view/lite-day-trial-card.tsx
@@ -12540,6 +13120,11 @@ msgstr "2개월째부터 {0}/월"
 msgid "達成済みだけ"
 msgstr "달성한 업적만"
 
+#: app/routes/($lang).albums._index/route.tsx
+msgctxt "meta"
+msgid "すべてのユーザのシリーズを閲覧できます"
+msgstr "모든 사용자의 시리즈를 열람할 수 있어요"
+
 #: app/components/ads/ad-slot.tsx
 msgid "広告を非表示にする"
 msgstr "광고 제거"
@@ -12560,6 +13145,11 @@ msgstr "댓글로 응원함"
 #: app/components/gallery-header.tsx
 msgid "作品・タグ・ユーザー名を検索..."
 msgstr "작품, 태그, 사용자 이름 검색..."
+
+#: app/config.ts
+msgctxt "meta"
+msgid "フォローしているクリエイターとお気に入りタグの新しい作品の一覧です。"
+msgstr "팔로우 중인 크리에이터와 즐겨찾기한 태그의 신규 작품 목록이에요."
 
 #: app/utils/leave-survey.ts
 msgid "どんなことが心配ですか？"
@@ -12584,6 +13174,11 @@ msgstr "내 제안"
 #: app/routes/($lang)._main.achievements._index/components/achievements-page.tsx
 msgid "達成した人"
 msgstr "달성한 사람"
+
+#: app/config.ts
+msgctxt "meta"
+msgid "リクエストの詳細"
+msgstr "의뢰 상세"
 
 #: app/routes/($lang)._main._index/components/home-header-not-logged-in-menu.tsx
 #: app/routes/($lang)._main._index/components/user-navigation-menu-content.tsx
@@ -12628,6 +13223,11 @@ msgctxt "Submitted"
 msgid "送信"
 msgstr "제출"
 
+#: app/config.ts
+msgctxt "meta"
+msgid "Aipictors で毎日お昼に選ばれる、いいねの多いAIイラストの人気作品 100 件です。過去の日の人気作品も見られます。"
+msgstr "Aipictors에서 매일 정오에 선정되는, 좋아요가 많은 AI 일러스트 인기 작품 100개예요. 과거의 인기 작품도 볼 수 있어요."
+
 #: app/routes/($lang).requests._index/route.tsx
 msgid "R18可のみ"
 msgstr "R18 가능만"
@@ -12648,6 +13248,11 @@ msgstr "최고 {best} m"
 #: app/routes/($lang).generation._index/components/config-view/controlnet-method-picker.tsx
 msgid "{methodLabel}の見本"
 msgstr "{methodLabel} 예시"
+
+#: app/config.ts
+msgctxt "meta"
+msgid "推しで受け取った報酬の明細と、銀行口座への振込"
+msgstr "응원으로 받은 보상 내역 및 은행 계좌 입금"
 
 #: app/routes/($lang)._main.guideline/components/guideline-article.tsx
 msgid "投稿ルール"
@@ -12727,9 +13332,19 @@ msgstr "추천 Schedule type"
 msgid "pt は応援の強さを表すポイントです。フリーコイン 1 枚で 1 pt、プレミアムコイン 1 枚で 10 pt として集計されます。"
 msgstr "pt는 응원의 크기를 나타내는 점수예요. 무료 코인 1개는 1 pt, 프리미엄 코인 1개는 10 pt로 집계돼요."
 
+#: app/config.ts
+msgctxt "meta"
+msgid "R18 ルーキーランキング"
+msgstr "R18 루키 랭킹"
+
 #: app/routes/($lang)._main.generation.about/components/generation-about-page.tsx
 msgid "みんなの投稿した作品を検索して、参考にしながら生成できます！もし、お気に入りの作品が完成したら、自分でも投稿してみましょう♪"
 msgstr "모두가 게시한 작품을 검색하고 참고해서 생성할 수 있어요! 마음에 드는 작품이 완성되면 직접 게시해 보세요!"
+
+#: app/config.ts
+msgctxt "meta"
+msgid "月間ランキング"
+msgstr "월간 랭킹"
 
 #: app/routes/($lang)._main.plus._index/components/billing-interval-toggle.tsx
 msgid "年払い"
@@ -12988,6 +13603,16 @@ msgstr "/년"
 msgid "R18・R18G の追加規約"
 msgstr "R18 / R18G 약관"
 
+#: app/routes/($lang)._main.tags._index/route.tsx
+msgctxt "meta"
+msgid "AIイラストを人気のタグ・いま増えているタグから探せます。タグごとにAIイラスト・AI画像の一覧を見られます。"
+msgstr "AI 일러스트를 인기 태그·상승 중인 태그에서 찾을 수 있어요. 태그별로 AI 일러스트·AI 이미지 목록을 볼 수 있어요."
+
+#: app/config.ts
+msgctxt "meta"
+msgid "推し・推しランキングを自分の画面に表示しない設定"
+msgstr "응원·응원 랭킹을 내 화면에 표시하지 않기 설정"
+
 #: app/components/work/work-comment-section-final.tsx
 #: app/routes/($lang)._main.posts.$post._index/components/work-comment.tsx
 msgid "ミュートしているユーザのコメントです"
@@ -13050,6 +13675,11 @@ msgctxt "Slots"
 msgid "受付"
 msgstr "접수"
 
+#: app/config.ts
+msgctxt "meta"
+msgid "二次創作の投稿と推し・クリエイター報酬についての Aipictors 運営の立場"
+msgstr "2차 창작물 게시와 응원·크리에이터 보상에 관한 Aipictors 운영진의 입장"
+
 #: app/routes/($lang).events.$event._index/route.tsx
 msgid "イベント概要"
 msgstr "이벤트 개요"
@@ -13095,6 +13725,11 @@ msgstr "404 (Pictor-chan과 놀기)"
 msgid "#{0} のタグページを見る"
 msgstr "#{0} 태그 페이지 보기"
 
+#: app/config.ts
+msgctxt "meta"
+msgid "R18 コラムの一覧"
+msgstr "R18 칼럼 목록"
+
 #: app/routes/($lang).generation._index/components/generation-seo-section.tsx
 msgid "折りたたむ"
 msgstr "접기"
@@ -13130,6 +13765,16 @@ msgstr "[Q][E] 키로도 이동할 수 있어요"
 #: app/routes/($lang).albums._index/route.tsx
 msgid "の検索結果 "
 msgstr "검색 결과 "
+
+#: app/config.ts
+msgctxt "meta"
+msgid "R18 AIフォト一覧"
+msgstr "R18 AI 사진 목록"
+
+#: app/config.ts
+msgctxt "meta"
+msgid "18歳以上の方向けのAIイラストのランキングです。毎日の人気作品を、作品とクリエイターの両方で見られます。"
+msgstr "18세 이상 성인을 위한 AI 일러스트 랭킹이에요. 매일의 인기 작품을 작품과 크리에이터 기준으로 모두 볼 수 있어요."
 
 #: app/routes/($lang)._main.guideline/components/guideline-article.tsx
 msgid "相互尊重"
@@ -13373,7 +14018,7 @@ msgstr "프로필 공유"
 
 #: app/routes/($lang).generation._index/components/config-view/generation-config-sampling-presets.tsx
 msgid "変えすぎて分からなくなったら「標準」を押すと元に戻ります。"
-msgstr "너무 많이 바꿔서 헷갈리면 「표준」을 누르면 원래대로 돌아가요."
+msgstr "너무 많이 바꿔서 헷갈리면 ‘표준’을 누르면 원래대로 돌아가요."
 
 #: app/routes/($lang)._main.stickers.search.$search/route.tsx
 msgid "スタンプが見つかりませんでした"
@@ -13444,6 +14089,11 @@ msgstr "친구 초대"
 #: app/routes/($lang)._main.generation.about/components/generation-about-plan-section.tsx
 msgid "毎日{coins}フリーコイン・同時{concurrentTasks}件"
 msgstr "매일 {coins}코인, 동시 {concurrentTasks}건"
+
+#: app/config.ts
+msgctxt "meta"
+msgid "プロフィール作成"
+msgstr "프로필 작성"
 
 #: app/components/user-models/user-model-browser.tsx
 msgid "モデル名・タグ・作者で検索"
@@ -13703,6 +14353,11 @@ msgstr "연령 등급 위반"
 msgid "宣伝作品に設定する"
 msgstr "홍보 작품으로 설정"
 
+#: app/config.ts
+msgctxt "meta"
+msgid "R18 AIイラスト 月間ランキング"
+msgstr "R18 AI 일러스트 월간 랭킹"
+
 #: app/components/leave-survey-fields.tsx
 msgid "（いくつでも）"
 msgstr "(복수 선택 가능)"
@@ -13751,6 +14406,11 @@ msgstr "Discord에서 이야기하기"
 #: app/routes/($lang).my._index/components/works-settings.tsx
 msgid "閲覧が多い順"
 msgstr "조회수 많은 순"
+
+#: app/routes/($lang)._main.help.faq/route.tsx
+msgctxt "meta"
+msgid "よくある質問｜使い方ガイド"
+msgstr "자주 묻는 질문｜사용 가이드"
 
 #: app/routes/($lang)._main.themes._index/components/user-hosted-themes-section.tsx
 msgid "開催中のお題はまだありません。最初のお題を立ててみませんか？"
@@ -13901,7 +14561,7 @@ msgstr "고속 모드"
 
 #: app/routes/($lang).generation._index/components/config-view/generation-config-sampling-presets.tsx
 msgid "「{presetName}」にしました"
-msgstr "「{presetName}」(으)로 설정했어요"
+msgstr "‘{presetName}’(으)로 설정했어요"
 
 #: app/routes/($lang)._main.plus._index/components/plus-form.tsx
 msgid "次回の請求日"
@@ -13972,6 +14632,11 @@ msgstr "AI로 해결되지 않는 문제(환불, 이중 결제, 로그인 문제
 msgid "推し・推しランキングをあなたの画面に表示しないようにできます"
 msgstr "응원·응원 랭킹을 내 화면에 표시하지 않을 수 있어요"
 
+#: app/config.ts
+msgctxt "meta"
+msgid "プライバシーポリシー"
+msgstr "개인정보 처리방침"
+
 #. placeholder {0}: file.name
 #: app/routes/($lang)._main.new.image/components/text-editor-uploader-dialog.tsx
 msgid "画像のリサイズに失敗しました（{0}）"
@@ -14007,6 +14672,11 @@ msgstr "저장했어요"
 msgid "Aipictorsは、お客様の個人情報を適切に管理し、プライバシーを保護することを最優先に考えています。"
 msgstr "Aipictors는 고객의 개인정보를 적절히 관리하고 프라이버시를 보호하는 것을 최우선으로 생각해요."
 
+#: app/config.ts
+msgctxt "meta"
+msgid "ブックマーク"
+msgstr "북마크"
+
 #: app/routes/($lang).generation._index/components/config-view/generation-lora-switch-dialog.tsx
 msgid "このモデルでは LoRA を使えません"
 msgstr "이 모델에서는 LoRA를 사용할 수 없어요"
@@ -14018,6 +14688,11 @@ msgstr "플랜 변경 확인"
 #: app/components/book-reader/book-reader.tsx
 msgid "文字の大きさ"
 msgstr "글자 크기"
+
+#: app/config.ts
+msgctxt "meta"
+msgid "Information based on the Specified Commercial Transaction Law"
+msgstr "특정 상거래법에 따른 표기"
 
 #. placeholder {0}: props.remaining
 #: app/routes/($lang).requests.open.$id/route.tsx
@@ -14255,6 +14930,11 @@ msgstr "Discord"
 msgid "たくさん生成したい方向けの有料プランです。1 日に生成できる枚数が増え、宣伝枠などの特典も付きます。いつでも解約できます。"
 msgstr "더 많이 생성하고 싶은 분을 위한 유료 플랜이에요. 하루 생성 매수가 늘어나고 홍보 슬롯 같은 혜택도 받을 수 있어요. 언제든 해지할 수 있어요."
 
+#: app/config.ts
+msgctxt "meta"
+msgid "18歳以上の方向けの、実写風の成人向けAI画像の一覧です。新着と人気の作品をプロンプトと一緒に探せます。"
+msgstr "18세 이상 성인을 위한 실사 느낌의 성인용 AI 이미지 목록이에요. 신규 및 인기 작품을 프롬프트와 함께 찾을 수 있어요."
+
 #: app/routes/($lang)._main._index/components/home-sidebar.tsx
 msgid "人気タグ"
 msgstr "인기 태그"
@@ -14291,6 +14971,11 @@ msgstr "무료 코인 차감"
 msgid "キャプションを本文の前に表示する"
 msgstr "캡션을 본문 앞에 표시"
 
+#: app/config.ts
+msgctxt "meta"
+msgid "R18 AIイラストランキング"
+msgstr "R18 AI 일러스트 랭킹"
+
 #: app/routes/($lang).generation._index/components/submission-view/generation-plan-upgrade-dialog.tsx
 msgid "今はしない"
 msgstr "나중에"
@@ -14314,6 +14999,11 @@ msgstr "설정에서 계정을 보호하세요"
 #: app/routes/($lang).generation._index/utils/find-generation-submit-block.ts
 msgid "スタンダード以上なら、待たずに続けて生成できます（優先生成つき）。今の生成が終わるのを待てば、無料のままでも次を作れます。"
 msgstr "Standard 이상이면 기다리지 않고 계속 생성할 수 있어요(우선 생성 포함). 지금 생성이 끝날 때까지 기다리면 무료로도 다음 이미지를 만들 수 있어요."
+
+#: app/config.ts
+msgctxt "meta"
+msgid "クリエイター報酬規約"
+msgstr "크리에이터 보상 약관"
 
 #: app/routes/($lang).events.ai-idol-project/route.tsx
 msgid "投稿いただいた作品はイベントページにて一覧して確認いただくことができます。"
@@ -14584,6 +15274,11 @@ msgstr "참고 이미지에서 무엇을 따라 할지 선택해요."
 msgid "AI生成のコツ"
 msgstr "AI 생성 팁"
 
+#: app/config.ts
+msgctxt "meta"
+msgid "プレミアムコインの有効期限、利用条件、前払式支払手段に関する表示"
+msgstr "프리미엄 코인 유효기간, 이용 조건, 선불식 지급 수단에 관한 표시"
+
 #: app/routes/($lang)._main.new.image/components/post-form-item-draggable-images.tsx
 msgid "並べ替えは「並べ替え」を押すか、画像を長押し（PCはドラッグ）"
 msgstr "순서를 바꾸려면 순서 변경을 누르거나 이미지를 길게 누르세요 (PC는 드래그)"
@@ -14631,6 +15326,11 @@ msgstr "스티커 사용법"
 msgid "AI を使っていると知られたくない"
 msgstr "AI를 쓴다는 걸 알리고 싶지 않다"
 
+#: app/config.ts
+msgctxt "meta"
+msgid "ユーザミュート設定"
+msgstr "사용자 뮤트 설정"
+
 #: app/components/achievements/achievement-settings-card.tsx
 msgid "おまかせは、達成した中でいちばん上のランクのバッジが出ます"
 msgstr "자동은 달성한 배지 중 가장 높은 등급의 배지를 표시해요"
@@ -14671,6 +15371,11 @@ msgstr "프롬프트를 일본어로 입력할 수 있게 돼요"
 #: app/routes/($lang)._main.new.image/components/auto-mosaic-zoom-viewer.tsx
 msgid "修正する"
 msgstr "수정"
+
+#: app/routes/($lang)._main.tags._index/route.tsx
+msgctxt "meta"
+msgid "AIイラストを人気のタグ・いま増えているタグから探せます。{sample}など、タグごとにAIイラスト・AI画像の一覧を見られます。"
+msgstr "AI 일러스트를 인기 태그·상승 중인 태그에서 찾을 수 있어요. {sample} 등 태그별로 AI 일러스트·AI 이미지 목록을 볼 수 있어요."
 
 #: app/routes/($lang)._main.new.image/components/post-form-auto-mosaic-bar.tsx
 msgid "モザイクが必要そうな所が見つかりました。押すとかかり、下のプレビューで確かめて鉛筆ボタンから直せます（範囲の追加・削除、種類、濃さ）。"
@@ -14737,7 +15442,12 @@ msgstr "의상과 캐릭터"
 
 #: app/routes/($lang).generation._index/components/generation-user-model-from-url.tsx
 msgid "「{modelName}」を選択しました"
-msgstr "「{modelName}」을(를) 선택했어요"
+msgstr "‘{modelName}’을(를) 선택했어요"
+
+#: app/routes/($lang)._main.models.u.$id/route.tsx
+msgctxt "meta"
+msgid "モデル"
+msgstr "모델"
 
 #: app/routes/($lang).settings.points/components/coin-expiry-tab.tsx
 msgid "有効期限なし（推してもらった分など）"
@@ -14774,6 +15484,11 @@ msgstr "필수 질문에 모두 답하고 자세한 내용을 적어 주세요"
 #: app/components/button/follow-button.tsx
 msgid "フォロー中（押すと解除）"
 msgstr "팔로우 중 (클릭하면 취소)"
+
+#: app/config.ts
+msgctxt "meta"
+msgid "AipictorsのAI画像生成は毎日10枚まで無料。イラストからリアル系まで、みんなのモデルやLoRAで本格生成できます。無料は1回1枚、ライト・スタンダード・プレミアムプランなら1回のクリックで4枚、1日最大200枚まで生成できます。"
+msgstr "Aipictors의 AI 이미지 생성은 매일 10장까지 무료. 일러스트부터 실사까지, 커뮤니티 모델과 LoRA로 본격적으로 생성할 수 있어요. 무료는 1회 1장, Lite, Standard, Premium 플랜이라면 한 번의 클릭으로 4장, 하루 최대 200장까지 생성할 수 있어요."
 
 #: app/routes/($lang).requests.$request/route.tsx
 msgid "メッセージの送信を取り消しました"
@@ -14949,9 +15664,24 @@ msgstr "Nano Banana 2는 Standard 이상에서 사용할 수 있어요"
 msgid "累計はサービス開始からの合計値、ランキングページは週ごとの順位です。フリーとプレミアムの内訳を見ると、どの種類の応援が多いかも確認できます。"
 msgstr "누적 값은 기능 시작 이후의 합계이고, 랭킹 페이지는 주간 순위를 보여 줘요. 무료/프리미엄 내역을 보면 어떤 종류의 응원이 많았는지 알 수 있어요."
 
+#: app/utils/site-json-ld.ts
+msgctxt "meta"
+msgid "Aipictors（AIピクターズ）は、AIイラスト・AIフォト・プロンプトを投稿・閲覧・生成できる日本のAI画像投稿サイトです。"
+msgstr "Aipictors는 AI 일러스트·AI 사진·프롬프트를 게시·열람·생성할 수 있는 일본의 AI 이미지 게시 사이트예요."
+
 #: app/routes/($lang)._main.new.image/components/post-form-item-generation-params.tsx
 msgid "Strength"
 msgstr "Strength"
+
+#: app/config.ts
+msgctxt "meta"
+msgid "{user} さんが作ったAIイラストのスタンプ「{title}」。マイスタンプに追加すると、作品のコメントで使えます。"
+msgstr "{user} 님이 만든 AI 일러스트 스티커 ‘{title}’. 내 스티커에 추가하면 작품 댓글에서 사용할 수 있어요."
+
+#: app/config.ts
+msgctxt "meta"
+msgid "R18の作品に寄せられた新着コメントの一覧です。"
+msgstr "R18 작품에 달린 최신 댓글 목록이에요."
 
 #: app/routes/($lang)._main.plus._index/components/plus-faq.tsx
 msgid "無料でも生成できますか？"
@@ -15007,7 +15737,7 @@ msgid "AIイラスト投稿サイトAipictorsに投稿された作品\n"
 "\n"
 "{1}"
 msgstr "AI 일러스트 게시 사이트 Aipictors에 게시된 작품\n"
-"「{0}」\n"
+"‘{0}’\n"
 "\n"
 "{1}"
 
@@ -15131,6 +15861,11 @@ msgstr "{currentPassName}에서 {nextPassName}(으)로 즉시 전환돼요."
 #: app/routes/($lang)._main.new.image/components/post-form-item-draggable-images.tsx
 msgid "ファイル名順です"
 msgstr "파일 이름순으로 정렬됨"
+
+#: app/config.ts
+msgctxt "meta"
+msgid "You can configure your account settings"
+msgstr "계정 설정을 할 수 있어요."
 
 #: app/routes/($lang)._main.help._index/components/help-sections.ts
 msgid "見たくない作品はミュートで隠せる"
@@ -15258,6 +15993,11 @@ msgstr "해제"
 msgid "参加できる作品の対象年齢"
 msgstr "참여 가능한 작품의 연령 등급"
 
+#: app/config.ts
+msgctxt "meta"
+msgid "表示コンテンツ設定"
+msgstr "표시 콘텐츠 설정"
+
 #: app/routes/($lang).generation._index/components/submission-view/generation-plan-upgrade-dialog.tsx
 msgid "決済へ進む →"
 msgstr "결제하기 →"
@@ -15265,6 +16005,11 @@ msgstr "결제하기 →"
 #: app/routes/($lang)._main.new.image/components/post-form-item-md.tsx
 msgid "ルビ：文字を選んで「ルビ」を押し、《》の中に読みを入れます（手で書くときは「｜漢字《かんじ》」）"
 msgstr "루비: 글자를 선택하고 '루비'를 누른 뒤 《》 안에 읽는 법을 입력해요(직접 쓸 때는 '｜漢字《kanji》')"
+
+#: app/config.ts
+msgctxt "meta"
+msgid "貢献者一覧"
+msgstr "기여자 목록"
 
 #: app/routes/($lang).ip._index/route.tsx
 msgid "再試行"
@@ -15633,6 +16378,11 @@ msgstr "2. 로컬 환경에서 이미지를 생성해 SNS 등에 공유하는 �
 msgid "期間限定の実績"
 msgstr "기간 한정 업적"
 
+#: app/config.ts
+msgctxt "meta"
+msgid "二次創作と収益化についての運営の考え方"
+msgstr "2차 창작 및 수익화에 대한 운영진의 생각"
+
 #: app/components/search/sensitive-keyword-warning.tsx
 msgid "「{keyword}」はセンシティブなキーワードとして検出されました。"
 msgstr "\"{keyword}\"은(는) 민감한 키워드로 감지되었어요."
@@ -15679,7 +16429,7 @@ msgstr "다시 시도하지 못했어요. 잠시 후 다시 시도해 주세요"
 
 #: app/routes/($lang)._main.themes.new/route.tsx
 msgid "作品にタグ「{mainTag}」を付けて投稿すると参加できます。"
-msgstr "작품에 태그 「{mainTag}」를 붙여 게시하면 참여할 수 있어요."
+msgstr "작품에 태그 ‘{mainTag}’를 붙여 게시하면 참여할 수 있어요."
 
 #: app/routes/($lang).settings.discord/components/discord-link-page.tsx
 msgid "設定を見る"
@@ -15688,6 +16438,11 @@ msgstr "설정 보기"
 #: app/routes/($lang).settings.points/components/purchase-premium-coins-dialog.tsx
 msgid "100 枚減らす"
 msgstr "100개 줄이기"
+
+#: app/config.ts
+msgctxt "meta"
+msgid "好きなタグを選ぶ"
+msgstr "관심 태그 선택"
 
 #: app/routes/($lang).events.ai-idol-project/route.tsx
 msgid "クリックすることでプロンプトがセットされた状態で生成できます！"
@@ -15810,6 +16565,11 @@ msgstr "보류 기간, 마감일, 지급, 세금, 취소에 대해서는 전문�
 #: app/routes/($lang).generation._index/components/generation-task-sheet-view-content.tsx
 msgid "保護"
 msgstr "보호"
+
+#: app/config.ts
+msgctxt "meta"
+msgid "小説やコラムを投稿できます。"
+msgstr "소설이나 칼럼을 게시할 수 있어요."
 
 #: app/routes/($lang)._main.new.image/components/post-form-item-title-caption.tsx
 msgid "タイトル（必須）・キャプション"
@@ -16324,6 +17084,11 @@ msgstr "컬렉션"
 msgid "運営が確認します。複数の方から通報があったお題は、確認するまで非表示になります。"
 msgstr "운영팀이 확인할게요. 여러 명에게 신고된 기획은 확인이 끝날 때까지 숨겨져요."
 
+#: app/config.ts
+msgctxt "meta"
+msgid "2.5D・セミリアルのAIイラスト"
+msgstr "2.5D·반실사 AI 일러스트"
+
 #: app/routes/($lang)._main._index/components/home-feed-tab-content.tsx
 #: app/routes/($lang)._main._index/components/home-new-users-works-section.tsx
 #: app/routes/($lang).r._index/route.tsx
@@ -16388,6 +17153,11 @@ msgstr "태그"
 #: app/utils/leave-survey.ts
 msgid "特定のモデル・機能を使うため"
 msgstr "특정 모델·기능을 쓰기 위해"
+
+#: app/config.ts
+msgctxt "meta"
+msgid "AIイラスト投稿サイトAipictorsの利用規約です。ご利用の前にご確認ください。"
+msgstr "AI 일러스트 게시 사이트 Aipictors의 이용 약관이에요. 이용 전에 확인해 주세요."
 
 #: app/routes/($lang)._main.help._index/components/help-sections.ts
 msgid "コインの残高・購入"
@@ -16495,6 +17265,11 @@ msgstr "정사각형 그리드"
 #: app/routes/($lang).settings.profile/components/avatar-frame-studio.tsx
 msgid "スペシャル枠ガチャ"
 msgstr "스페셜 프레임 가챠"
+
+#: app/config.ts
+msgctxt "meta"
+msgid "コイン"
+msgstr "코인"
 
 #: app/routes/($lang).my._index/components/my-collected-works.tsx
 msgid "新しいタブで開く"
@@ -16656,6 +17431,11 @@ msgstr "플랜 보너스는 친구의 첫 플랜 결제가 완료되면 지급�
 #: app/routes/($lang)._main.search/components/search-filter-bar.tsx
 msgid "自分の作品だけ"
 msgstr "내 작품만"
+
+#: app/routes/($lang).events._index/route.tsx
+msgctxt "meta"
+msgid "{title} - AIイラストのイベント・コンテスト（{page}ページ）"
+msgstr "{title} - AI 일러스트 이벤트·콘테스트({page}페이지)"
 
 #: app/routes/($lang)._main.help._index/components/help-sections.ts
 msgid "画像を生成したときのプロンプトやモデルは、公開・非公開を選べます。"
@@ -16837,6 +17617,11 @@ msgstr "이의 신청"
 #: app/utils/leave-survey.ts
 msgid "生成した絵の品質が合わなかった"
 msgstr "생성한 그림의 품질이 맞지 않았다"
+
+#: app/config.ts
+msgctxt "meta"
+msgid "R18コンテンツ利用規約"
+msgstr "R18 콘텐츠 이용 약관"
 
 #: app/routes/($lang)._main.plus._index/components/pass-plan-description.tsx
 #: app/routes/($lang)._main.plus._index/components/plus-hero.tsx
@@ -17255,6 +18040,11 @@ msgstr "이미지 생성: 사용하는 모델과 기능에 따라 코인이 소�
 msgid "累計pt"
 msgstr "누적 pt"
 
+#: app/config.ts
+msgctxt "meta"
+msgid "You can check your posting and editing history"
+msgstr "게시 및 편집 내역을 확인할 수 있어요."
+
 #: app/routes/($lang).requests.$request/route.tsx
 msgid "取引が完了しました"
 msgstr "거래가 완료되었어요"
@@ -17378,9 +18168,24 @@ msgstr "{0}건 완료"
 msgid "1,000 枚以上なら 1 割おまけ！"
 msgstr "1,000개 이상 사면 10% 추가!"
 
+#: app/config.ts
+msgctxt "meta"
+msgid "生成機能のプラン"
+msgstr "생성 기능 플랜"
+
 #: app/utils/leave-survey.ts
 msgid "差し支えない範囲で、状況を教えてください（運営で確認して対応します）"
 msgstr "가능한 범위에서 상황을 알려 주세요(운영팀이 확인 후 대응할게요)"
+
+#: app/config.ts
+msgctxt "meta"
+msgid "ブラウザだけで使える無料のAI画像生成。日本語のプロンプトからAIイラスト・アニメ絵・リアル系の画像を作れます。毎日10枚まで無料、SDXL・Illustrious・Pony などのモデルやLoRA、みんながアップロードしたモデルにも対応。できた画像はそのまま投稿できます。"
+msgstr "브라우저에서 바로 사용할 수 있는 무료 AI 이미지 생성. 일본어 프롬프트로 AI 일러스트, 애니메이션풍, 실사풍 이미지를 만들 수 있어요. 매일 10장까지 무료, SDXL, Illustrious, Pony 등의 모델과 LoRA, 커뮤니티 모델도 지원해요. 완성된 이미지는 그대로 게시할 수 있어요."
+
+#: app/config.ts
+msgctxt "meta"
+msgid "You can configure your sticker settings"
+msgstr "스티커 설정을 할 수 있어요."
 
 #: app/routes/($lang)._main.new.image/components/post-form-item-draggable-images.tsx
 msgid "並べ替えを終える"
@@ -17526,6 +18331,11 @@ msgstr "{offerPrice}에 {nextName}(으)로 변경"
 #: app/routes/($lang)._main.help._index/components/help-sections.ts
 msgid "推しはいくらの報酬になりますか？"
 msgstr "응원은 얼마의 보상이 되나요?"
+
+#: app/routes/($lang)._main.tags.$tag._index/route.tsx
+msgctxt "meta"
+msgid "「{tag}」タグのAIイラスト・AI画像を{count}件掲載。プロンプトと生成の設定付きの作品も探せます。"
+msgstr "‘{tag}’ 태그의 AI 일러스트·AI 이미지가 {count}건 게시되어 있어요. 프롬프트와 생성 설정이 포함된 작품도 찾을 수 있어요."
 
 #. placeholder {0}: selectedIds.length
 #: app/routes/($lang)._main.new.image/components/image-generation-selector-dialog.tsx
@@ -17734,6 +18544,11 @@ msgstr "게재 중인 광고의 내용과 노출 현황"
 msgid "ぴくたーちゃんは個人利用・商用利用ともに自由にご利用いただけます"
 msgstr "Pictor-chan은 개인·상업적 용도 모두 자유롭게 사용할 수 있어요"
 
+#: app/config.ts
+msgctxt "meta"
+msgid "スタンプ設定"
+msgstr "스티커 설정"
+
 #: app/routes/($lang)._main.new.settings._index/components/new-user-settings-form.tsx
 msgid "成人向けの作品（性的な表現を含む）"
 msgstr "성적인 표현을 포함한 성인 작품"
@@ -17777,6 +18592,11 @@ msgstr "모델 관리"
 #: app/components/genre-works/genre-works-config.ts
 msgid "おいしそうな質感"
 msgstr "먹음직스러운 질감"
+
+#: app/config.ts
+msgctxt "meta"
+msgid "SDXL・Illustrious・NoobAI・Pony などの LoRA・チェックポイントを探して、そのままブラウザで画像生成できます。みんながアップロードしたモデルと公式モデルを、人気順・新着順やトリガーワードで探せます。"
+msgstr "SDXL, Illustrious, NoobAI, Pony 등의 LoRA 및 체크포인트를 찾아 브라우저에서 바로 이미지를 생성할 수 있어요. 커뮤니티 모델과 공식 모델을 인기순, 최신순이나 트리거 워드로 찾을 수 있어요."
 
 #: app/utils/leave-survey.ts
 msgid "3分くらい"
@@ -17899,6 +18719,11 @@ msgstr "사용자 랭킹"
 msgid "{0}さんの提案"
 msgstr "{0}님의 제안"
 
+#: app/config.ts
+msgctxt "meta"
+msgid "動画投稿"
+msgstr "동영상 게시"
+
 #: app/routes/($lang).settings.push-notification/components/setting-fcm-form.tsx
 msgid "ボタンを押してブラウザの確認で「許可」を選ぶと、すぐにテスト通知が届きます。"
 msgstr "버튼을 누르고 브라우저 확인 창에서 '허용'을 선택하면 바로 테스트 알림이 도착해요."
@@ -17966,6 +18791,11 @@ msgstr "안녕! 나는 Pictor-chan이야!"
 #: app/routes/($lang).generation._index/components/submission-view/generation-plan-upgrade-dialog.tsx
 msgid "その後{0}/月"
 msgstr "이후 {0}/월"
+
+#: app/config.ts
+msgctxt "meta"
+msgid "生成"
+msgstr "생성"
 
 #: app/components/gallery-search-filters.tsx
 #: app/components/genre-works/genre-new-works.tsx
@@ -18061,6 +18891,11 @@ msgstr "다른 사용자 작품의 무단 전재"
 msgid "終了する"
 msgstr "종료하기"
 
+#: app/config.ts
+msgctxt "meta"
+msgid "プランとリクエストの受付"
+msgstr "플랜 및 의뢰 접수"
+
 #: app/routes/($lang)._main.help._index/components/help-quick-facts.tsx
 msgid "100 枚 80 円から。1,000 枚以上は 1 割おまけ{coinUsd}"
 msgstr "100개 80엔부터. 1,000개 이상은 10% 보너스{coinUsd}"
@@ -18072,6 +18907,17 @@ msgstr "기모노"
 #: app/routes/($lang)._main.pictor-chan._index/components/pictor-chan-lobby-section.tsx
 msgid "まだ書き込みがありません。最初のひとことをどうぞ。"
 msgstr "아직 메시지가 없어요. 첫 메시지를 남겨 보세요."
+
+#: app/routes/($lang)._main.tags.$tag._index/route.tsx
+msgctxt "meta"
+msgid "「{tag}」タグのAIイラスト・AI画像を{count}件掲載。{related} など関連タグの作品や、プロンプトと生成の設定付きの作品も探せます。"
+msgstr "‘{tag}’ 태그의 AI 일러스트·AI 이미지가 {count}건 게시되어 있어요. {related} 등 관련 태그의 작품이나 프롬프트와 생성 설정이 포함된 작품도 찾을 수 있어요."
+
+#: app/config.ts
+#: app/routes/($lang).albums._index/route.tsx
+msgctxt "meta"
+msgid "シリーズ一覧"
+msgstr "시리즈 목록"
 
 #: app/routes/($lang).settings.advertisements/_components/settings-advertisements-delete-confirm-dialog.tsx
 msgid "本当にこの作品を削除しますか？"
@@ -18234,7 +19080,7 @@ msgstr "인터넷 서비스 제공업체"
 
 #: app/routes/($lang).generation._index/components/config-view/generation-config-reference-image.tsx
 msgid "「3Dで構図」の合成：背景の絵に人形を重ねた画像（画像から生成）と、人形の骨格・奥行き（ControlNet）を一緒に使います。上のボタンを選ぶと、どちらか一方だけになります。"
-msgstr "「3D 구도」 합성: 배경 그림에 인형을 겹친 이미지(이미지로 생성)와 인형의 골격·깊이(ControlNet)를 함께 사용해요. 위 버튼을 선택하면 둘 중 하나만 사용돼요."
+msgstr "‘3D 구도’ 합성: 배경 그림에 인형을 겹친 이미지(이미지로 생성)와 인형의 골격·깊이(ControlNet)를 함께 사용해요. 위 버튼을 선택하면 둘 중 하나만 사용돼요."
 
 #: app/components/works-index/reading-works-config.ts
 msgid "AIと一緒に書かれた小説や、AIイラストの挿絵がついた物語を読めます。"
@@ -18308,6 +19154,11 @@ msgstr "연동 보너스"
 #: app/routes/($lang).requests.new/route.tsx
 msgid "R18 のリクエストはクリエイターの報酬（現金）の対象外です"
 msgstr "R18 의뢰는 크리에이터 보상(현금) 대상이 아니에요"
+
+#: app/config.ts
+msgctxt "meta"
+msgid "You can manage your works"
+msgstr "작품을 관리할 수 있어요."
 
 #: app/routes/($lang)._main.about._index/route.tsx
 msgid "Aipictorsを始めよう"
@@ -18431,6 +19282,11 @@ msgstr "번역 중..."
 msgid "1回のクリックで{0}枚まとめて生成。1日最大{1}枚まで生成できます。"
 msgstr "1회 {0}장, 하루 최대 {1}장."
 
+#: app/config.ts
+msgctxt "meta"
+msgid "AI評価デイリーランキング"
+msgstr "AI 평가 일간 랭킹"
+
 #: app/routes/($lang)._main.users.$user._index/components/user-action-other.tsx
 #: app/routes/($lang)._main.users.$user._index/components/user-mute-button.tsx
 msgid "ミュート"
@@ -18453,6 +19309,11 @@ msgstr "작성일"
 msgid "数十万の作品から好きな絵が見つかるよ"
 msgstr "수십만 개의 작품 중에서 마음에 드는 작품을 찾아보세요"
 
+#: app/config.ts
+msgctxt "meta"
+msgid "AI評価月間ランキング"
+msgstr "AI 평가 월간 랭킹"
+
 #: app/routes/($lang).ip._index/route.tsx
 msgid "現在アクセスしている端末のIPアドレスや地理的情報を表示します。"
 msgstr "현재 접속 중인 기기의 IP 주소와 지리 정보를 표시해요."
@@ -18472,6 +19333,11 @@ msgstr "이미지 전체 보기"
 #: app/routes/($lang)._main.help._index/components/help-sections.ts
 msgid "AI でお絵かき"
 msgstr "AI로 그림 그리기"
+
+#: app/config.ts
+msgctxt "meta"
+msgid "18歳以上の方向けの成人向けAIイラスト・AIエロ画像の投稿コーナーです。新着作品、デイリーランキング、人気タグ、シリーズから探せて、プロンプト（呪文）を公開している作品もあります。"
+msgstr "18세 이상을 위한 성인용 AI 일러스트 및 성인 AI 이미지 게시 공간이에요. 최신 작품, 일간 랭킹, 인기 태그, 시리즈에서 찾을 수 있으며 프롬프트를 공개한 작품도 있어요."
 
 #: app/components/pictor-run/pictor-run-ranking.tsx
 msgid "別のタブで開きます"
@@ -18517,6 +19383,11 @@ msgstr "\"{0}\" 검색 결과"
 msgid "2D AIイラスト"
 msgstr "2D AI 일러스트"
 
+#: app/routes/($lang)._main.gacha.rates/route.tsx
+msgctxt "meta"
+msgid "スペシャル枠ガチャの提供割合・ご注意"
+msgstr "스페셜 프레임 가챠 제공 비율·주의사항"
+
 #: app/routes/($lang)._main.tags.$tag._index/components/tag-page-view.tsx
 msgid "絞り込みを外すと見つかるかもしれません"
 msgstr "필터를 해제하면 찾을 수 있을지도 몰라요"
@@ -18535,6 +19406,11 @@ msgstr "작품은 최대 {0}개까지 선택할 수 있어요."
 #: app/routes/($lang).generation.demonstration/components/negative-prompt-view/generation-demo-negative-prompt-view.tsx
 msgid "うまくつくれないときに、つくりたくない画像の言葉を入れてください"
 msgstr "잘 만들어지지 않을 때 만들고 싶지 않은 이미지의 단어를 입력해 주세요"
+
+#: app/routes/($lang).events.$event._index/route.tsx
+msgctxt "meta"
+msgid "イベント・企画"
+msgstr "이벤트·기획"
 
 #: app/routes/($lang)._main.help._index/components/help-sections.ts
 msgid "検索では、年齢区分・画風（イラスト / フォト）・プロンプトありなどで絞り込めます。"
@@ -18583,6 +19459,11 @@ msgstr "Aipictors에서 밸런타인데이와 관련된 작품 만들기"
 #: app/routes/($lang)._main.specified-commercial-transaction-act/route.tsx
 msgid "コンテンツプラットフォーム"
 msgstr "콘텐츠 플랫폼"
+
+#: app/config.ts
+msgctxt "meta"
+msgid "AI illustration monthly ranking information"
+msgstr "AI 일러스트 월간 랭킹 정보예요."
 
 #: app/lib/requests-api.ts
 msgid "納品と修正のお願いは取り消せません"
@@ -18651,9 +19532,19 @@ msgstr "(일반 모드) R15 작품 표시"
 msgid "プレミアムコイン限定。いちばん豪華な枠です"
 msgstr "프리미엄 코인 전용. 가장 화려한 프레임이에요"
 
+#: app/config.ts
+msgctxt "meta"
+msgid "Information about the Aipictors terms of use"
+msgstr "Aipictors 이용 약관 정보예요."
+
 #: app/routes/($lang)._main.new.profile._index/components/new-profile-editor-form.tsx
 msgid "好きなジャンルや、作っているものなど"
 msgstr "좋아하는 장르나 만들고 있는 것 등"
+
+#: app/config.ts
+msgctxt "meta"
+msgid "18歳以上の方向けの、2.5Dの成人向けAIイラスト一覧です。新着と人気の作品をプロンプトと一緒に探せます。"
+msgstr "18세 이상을 위한 2.5D 성인용 AI 일러스트 목록이에요. 최신 및 인기 작품을 프롬프트와 함께 찾을 수 있어요."
 
 #: app/routes/($lang).generation.demonstration/components/task-view/generation-demo-task-list-actions.tsx
 msgid "複数選択して一括ダウンロードできます。"
@@ -18662,6 +19553,11 @@ msgstr "여러 개를 선택해 일괄 다운로드할 수 있어요."
 #: app/routes/($lang)._main.guideline/components/guideline-article.tsx
 msgid "スパム行為"
 msgstr "스팸 행위"
+
+#: app/config.ts
+msgctxt "meta"
+msgid "有料リクエストの通報・強制キャンセル・強制完了"
+msgstr "유료 의뢰 신고·강제 취소·강제 완료"
 
 #: app/routes/($lang)._main.help._index/components/help-sections.ts
 msgid "フォローやブックマークで後から見返せる"
@@ -18845,6 +19741,11 @@ msgstr "플랜에 가입하면 이미지를 오래 보관할 수 있어요"
 msgid "ウェイト"
 msgstr "가중치"
 
+#: app/config.ts
+msgctxt "meta"
+msgid "最新・人気のAIイラスト一覧です。いろいろなモデルで生成された2DのAIイラストを、プロンプトと一緒に探せます。"
+msgstr "최신 및 인기 AI 일러스트 목록이에요. 다양한 모델로 생성된 2D AI 일러스트를 프롬프트와 함께 찾을 수 있어요."
+
 #: app/routes/($lang).generation._index/components/config-view/generation-lora-section.tsx
 msgid "別の種類"
 msgstr "다른 종류"
@@ -18927,6 +19828,11 @@ msgstr " 언제든지 해지할 수 있어요."
 msgid "黄金の月桂冠"
 msgstr "황금 월계관"
 
+#: app/config.ts
+msgctxt "meta"
+msgid "有料リクエストのプランで作られ、依頼者が公開を許可した作品（透かし入り）"
+msgstr "유료 의뢰 플랜으로 제작되어 의뢰자가 공개를 허용한 작품(워터마크 포함)"
+
 #: app/routes/($lang)._main.posts.$post._index/components/add-sticker-dialog.tsx
 msgid "PNG・JPG・WebP・アニメーション（GIF / APNG / WebP）"
 msgstr "PNG, JPG, WebP, 애니메이션(GIF / APNG / WebP)"
@@ -19000,7 +19906,7 @@ msgstr "R18 모자이크 해제"
 
 #: app/routes/($lang).generation._index/components/generation-user-model-from-url.tsx
 msgid "LoRA「{modelName}」を追加しました"
-msgstr "LoRA 「{modelName}」을(를) 추가했어요"
+msgstr "LoRA ‘{modelName}’을(를) 추가했어요"
 
 #: app/routes/($lang).settings.push-notification/route.tsx
 msgid "ブラウザでこのサイトの通知を許可しているか"
@@ -19025,6 +19931,11 @@ msgstr "등록한 모델"
 #: app/routes/($lang).events.ai-idol-project/route.tsx
 msgid "イベント専用ページはこちら"
 msgstr "이벤트 전용 페이지는 여기"
+
+#: app/routes/($lang)._main.tags._index/route.tsx
+msgctxt "meta"
+msgid "R18 のタグ一覧"
+msgstr "R18 태그 목록"
 
 #: app/routes/($lang)._main.help._index/components/help-sections.ts
 msgid "アイコン・ヘッダー・自己紹介はプロフィール設定から。公開するメールアドレスは任意で、ログイン用のメールとは別です。"
@@ -19074,7 +19985,7 @@ msgstr "{0}회"
 
 #: app/routes/($lang).albums._index/route.tsx
 msgid "作品をまとめたシリーズを探せます。気に入ったシリーズはブックマークで「お気に入り」に入ります。"
-msgstr "작품을 모은 시리즈를 찾아볼 수 있어요. 마음에 드는 시리즈는 북마크하면 「즐겨찾기」에 들어가요."
+msgstr "작품을 모은 시리즈를 찾아볼 수 있어요. 마음에 드는 시리즈는 북마크하면 ‘즐겨찾기’에 들어가요."
 
 #: app/routes/($lang).generation._index/components/scene-3d/scene-3d-editor.tsx
 msgid "3D を読み込めませんでした"
@@ -19087,6 +19998,11 @@ msgstr "구매한 프리미엄 코인으로 응원을 받으면 현금 보상으
 #: app/lib/open-requests-api.ts
 msgid "終了（返却済み）"
 msgstr "종료 (반환 완료)"
+
+#: app/config.ts
+msgctxt "meta"
+msgid "Sensitive AI illustration weekly theme ranking information"
+msgstr "민감한 AI 일러스트 주간 주제 랭킹 정보예요."
 
 #: app/routes/($lang)._main._index/components/user-navigation-menu-content.tsx
 msgid "自分の作品"
@@ -19138,6 +20054,11 @@ msgstr "생성 정보는 비공개 상태로, 본인만 볼 수 있어요"
 msgid "ブックマークする"
 msgstr "작품 북마크하기"
 
+#: app/config.ts
+msgctxt "meta"
+msgid "Aipictorsの画像生成のプラン。ライト月額480円・スタンダード月額1,980円・プレミアム月額3,980円で、1回のクリックで4枚、1日最大200枚まで生成できます。"
+msgstr "Aipictors 이미지 생성 플랜. Lite 월 480엔, Standard 월 1,980엔, Premium 월 3,980엔으로 한 번의 클릭에 4장, 하루 최대 200장까지 생성할 수 있어요."
+
 #. placeholder {0}: (b?.paidYen ?? 0).toLocaleString()
 #: app/routes/($lang).my._index/components/my-home-contents.tsx
 msgid "受け取り予定・振込済み {0}円"
@@ -19152,6 +20073,11 @@ msgstr "페이지"
 #: app/components/genre-works/genre-works-page.tsx
 msgid "ほかのテイストも見る"
 msgstr "다른 테이스트 둘러보기"
+
+#: app/config.ts
+msgctxt "meta"
+msgid "コインの残高・履歴・有効期限を確認できます"
+msgstr "코인 잔액, 내역, 유효기간을 확인할 수 있어요."
 
 #: app/routes/($lang)._main.themes.proposals._index/route.tsx
 msgid "絞り込みを変えるか、最初の提案をしてみましょう。"
@@ -19282,6 +20208,11 @@ msgstr "오늘 자정(JST)까지 Lite 플랜처럼 이용할 수 있어요(1인 
 #: app/routes/($lang).my._index/components/my-home-contents.tsx
 msgid "使えます"
 msgstr "사용 가능"
+
+#: app/config.ts
+msgctxt "meta"
+msgid "リクエストの管理"
+msgstr "의뢰 관리"
 
 #: app/routes/($lang)._main._index/components/home-guest-join-card.tsx
 msgid "無料でアカウントを作ると、もっと楽しめます"
@@ -19441,6 +20372,11 @@ msgstr "플랜이라면 이 제한이 없어요"
 msgid "本プランは何らかの理由により内容を追加、又は廃止する場合があります。"
 msgstr "플랜 내용은 추가되거나 폐지될 수 있어요."
 
+#: app/config.ts
+msgctxt "meta"
+msgid "R18 AIイラスト（2.5D）一覧"
+msgstr "R18 AI 일러스트(2.5D) 목록"
+
 #: app/routes/($lang).generation._index/components/generation-seo-section.tsx
 msgid "モデルを探す"
 msgstr "모델 찾기"
@@ -19483,6 +20419,11 @@ msgstr "개인정보의 이용 목적과 제3자에게 제공될 수 있는 경�
 msgid "走ろう！"
 msgstr "달려 보자!"
 
+#: app/config.ts
+msgctxt "meta"
+msgid "You can manage your account information"
+msgstr "계정 정보를 관리할 수 있어요."
+
 #: app/components/app/app-not-found-page.tsx
 #: app/routes/($lang)._main.pictor-chan._index/components/pictor-chan-profile.tsx
 #: app/routes/($lang).generation._index/components/scene-3d/scene-3d-character-panel.tsx
@@ -19495,7 +20436,7 @@ msgstr "작품 댓글란의 스티커 버튼에서 보낼 수 있어요."
 
 #: app/routes/($lang).generation._index/components/config-view/generation-config-reference-image.tsx
 msgid "{controlNetUnsupportedLabel} のモデルでは ControlNet を使えません（「画像から生成」は使えます）。"
-msgstr "{controlNetUnsupportedLabel} 모델에서는 ControlNet을 사용할 수 없어요(「이미지로 생성」은 사용할 수 있어요)."
+msgstr "{controlNetUnsupportedLabel} 모델에서는 ControlNet을 사용할 수 없어요(‘이미지로 생성’은 사용할 수 있어요)."
 
 #: app/routes/($lang).settings.advertisements/_components/setting-advertisements-form.tsx
 msgid "サムネイル"
@@ -19529,6 +20470,11 @@ msgstr "AI가 작품을 보고 코멘트와 점수를 매겨요. 게시 몇 분 
 #: app/routes/($lang).events.user-events._index/route.tsx
 msgid "企画を検索"
 msgstr "기획 검색"
+
+#: app/config.ts
+msgctxt "meta"
+msgid "18歳以上の方向けのAIイラストの月間ランキングです。その月に人気だった作品を順位で見られます。"
+msgstr "18세 이상을 위한 AI 일러스트 월간 랭킹이에요. 해당 월의 인기 작품을 순위별로 볼 수 있어요."
 
 #: app/utils/leave-survey.ts
 msgid "例: ランキングが同じ人ばかりで見る気がしない"
@@ -19572,11 +20518,26 @@ msgstr "의뢰 {title}의 납기가 다가오고 있어요"
 msgid "納品済み"
 msgstr "납품 완료"
 
+#: app/config.ts
+msgctxt "meta"
+msgid "This page is displayed when the settings are completed"
+msgstr "설정이 완료되었을 때 표시되는 페이지예요."
+
+#: app/utils/create-meta.ts
+msgctxt "meta"
+msgid "AI画像投稿サイト・生成サイト"
+msgstr "AI 이미지 게시 및 생성 사이트"
+
 #: app/routes/($lang).settings._index/components/settings-navigation.tsx
 #: app/routes/($lang).settings._index/utils/settings-pages.ts
 #: app/routes/($lang).settings.advertisements/route.tsx
 msgid "広告設定"
 msgstr "광고 설정"
+
+#: app/config.ts
+msgctxt "meta"
+msgid "R18 AIイラスト デイリーランキング"
+msgstr "R18 AI 일러스트 일간 랭킹"
 
 #: app/routes/($lang)._main.help._index/components/help-sections.ts
 msgid "はじめる"
@@ -19662,6 +20623,11 @@ msgstr "생성하고 싶지 않은 요소를 영어 단어로 입력해 주세�
 msgid "現在コメントできません。"
 msgstr "지금은 댓글을 남길 수 없어요."
 
+#: app/config.ts
+msgctxt "meta"
+msgid "自分のモデル"
+msgstr "내 모델"
+
 #: app/routes/($lang)._main.premium-coins.policy/route.tsx
 msgid "・コインを現金やギフト券に換えることはできません（Amazon ギフトカード交換は 2026年11月16日に終了）。クリエイター報酬に参加しているユーザーが有料のコインで推されると、運営からそのユーザーへクリエイター報酬が支払われます（推しはユーザーへの推しだけです。作品への推しは終了しました）。"
 msgstr "・코인은 현금이나 상품권으로 바꿀 수 없어요(Amazon 기프트 카드 교환은 2026년 11월 16일에 종료). 크리에이터 보상에 참여한 사용자가 유료 코인으로 응원을 받으면, 운영팀이 해당 사용자에게 크리에이터 보상을 지급해요(응원은 사용자에 대한 응원만 가능해요. 작품에 대한 응원은 종료되었어요)."
@@ -19716,6 +20682,16 @@ msgstr "아직 스티커 댓글이 없어요"
 msgid "画像を選択"
 msgstr "이미지 선택"
 
+#: app/config.ts
+msgctxt "meta"
+msgid "ここ3日に投稿されたAIイラスト・AI画像から、反応の多い作品やフォロー・いいねに合わせた作品を選んで並べています。"
+msgstr "최근 3일간 게시된 AI 일러스트, AI 이미지 중 반응이 많은 작품이나 팔로우, 좋아요에 맞춘 작품을 선별하여 보여드려요."
+
+#: app/config.ts
+msgctxt "meta"
+msgid "モデルライブラリ"
+msgstr "모델 라이브러리"
+
 #: app/routes/($lang).generation._index/components/generation-seo-section.tsx
 msgid "日本語の文章からプロンプトを作って生成できます。"
 msgstr "일본어 문장으로 프롬프트를 만들어 생성할 수 있어요."
@@ -19739,6 +20715,11 @@ msgstr "제목·태그 편집"
 #: app/routes/($lang).requests.open.$id/route.tsx
 msgid "R18 の募集です"
 msgstr "R18 모집이에요"
+
+#: app/config.ts
+msgctxt "meta"
+msgid "今日の人気作品"
+msgstr "오늘의 인기 작품"
 
 #: app/routes/($lang).my._index/components/my-home-contents.tsx
 msgid "フリー"
@@ -19803,6 +20784,11 @@ msgstr "홍보 안내"
 msgid "例: 名前を変えたいが、ID を変える方法が分からない"
 msgstr "예: 이름을 바꾸고 싶은데 ID를 바꾸는 방법을 모르겠다"
 
+#: app/config.ts
+msgctxt "meta"
+msgid "Aipictorsにログインして、作品へのいいねやフォロー、画像生成、作品の投稿を楽しみましょう。"
+msgstr "Aipictors에 로그인하여 작품 좋아요, 팔로우, 이미지 생성, 작품 게시를 즐겨보세요."
+
 #: app/components/login-dialog-content.tsx
 msgid "確認メールを送りました"
 msgstr "이메일을 확인해 주세요"
@@ -19827,6 +20813,11 @@ msgstr "마음에 드는 작품을 찾아보세요"
 #: app/components/plus-entry-notice.tsx
 msgid "ライトを{TRIAL_DAYS}日間無料で"
 msgstr "Lite {TRIAL_DAYS}일 무료 체험"
+
+#: app/config.ts
+msgctxt "meta"
+msgid "カラー設定"
+msgstr "컬러 설정"
 
 #: app/routes/($lang)._main.pictor-chan._index/components/pictor-chan-profile.tsx
 #: app/routes/($lang)._main.pictor-chan.run._index/components/pictor-run-landing.tsx
@@ -19859,6 +20850,11 @@ msgstr "버튼"
 msgid "推し・応援: ユーザーを応援すると、pt としてランキングに反映されます。推しはフリーコイン・プレミアムコインともユーザーへの推しだけで、プロフィールの「推す」か作品ページの作者の欄の「作者を推す」から送れます（作品への推しは終了しました）。権利者さんと作者さんへの配慮として、作品にお金がひもづかないようにしています。"
 msgstr "응원: 사용자를 응원하면 pt로 랭킹에 반영돼요. 무료 코인과 프리미엄 코인을 이용한 응원은 모두 사용자에게만 보낼 수 있어요. 프로필의 '응원하기' 또는 작품 페이지 크리에이터 영역의 '크리에이터 응원하기'를 이용해 주세요(작품 응원은 종료되었어요). 권리자와 크리에이터를 배려해 작품에 금전이 연결되지 않도록 하고 있어요."
 
+#: app/config.ts
+msgctxt "meta"
+msgid "モデルをアップロード"
+msgstr "모델 업로드"
+
 #: app/routes/($lang)._main.help._index/components/help-sections.ts
 msgid "Stripe だから安心だよ！"
 msgstr "Stripe라서 안심이야!"
@@ -19870,6 +20866,11 @@ msgstr "로그인하고 팔로우해 보세요!"
 #: app/routes/($lang)._main.new.image/components/post-form-item-draggable-images.tsx
 msgid "{maxSizeLabel}以内の画像を貼り付けてください"
 msgstr "{maxSizeLabel} 이하의 이미지를 붙여넣어 주세요"
+
+#: app/config.ts
+msgctxt "meta"
+msgid "Aipictorsに投稿されたAI小説の一覧です。AIと一緒に書かれた物語や、AIイラストの挿絵つきの小説を、新着順・人気順で読めます。"
+msgstr "Aipictors에 게시된 AI 소설 목록이에요. AI와 함께 쓴 이야기나 AI 일러스트 삽화가 포함된 소설을 최신순, 인기순으로 읽을 수 있어요."
 
 #: app/routes/($lang).events.aipictors-4th-anniversary/route.tsx
 msgid "4年間でつくったもの"
@@ -20149,6 +21150,11 @@ msgstr "사용자가 추가한 모델이 아직 없어요."
 msgid "混み合っているときは数分かかることがあります。できあがるとここに表示します"
 msgstr "혼잡할 때는 몇 분 걸릴 수 있어요. 완성되면 여기에 표시돼요"
 
+#: app/config.ts
+msgctxt "meta"
+msgid "AI illustration weekly ranking information"
+msgstr "AI 일러스트 주간 랭킹 정보예요."
+
 #: app/routes/($lang).settings.profile/components/setting-profile-form.tsx
 msgid "FANZA 同人のサークルのページ（作品一覧）の URL を入れると、R18 のプロフィールに販売中の作品をサムネイル付きで並べます。"
 msgstr "FANZA 동인 서클 페이지(작품 목록)의 URL을 입력하면 R18 프로필에 판매 중인 작품을 썸네일과 함께 보여 줘요."
@@ -20338,6 +21344,11 @@ msgstr "오류가 발생했어요. 다시 시도해 주세요."
 msgid "登録・ログインの方法と、最初にしておく設定"
 msgstr "가입, 로그인, 처음 해 두면 좋은 설정"
 
+#: app/config.ts
+msgctxt "meta"
+msgid "毎日 0 時に変わるお題に沿って、AIイラストを投稿して楽しめます。今日のお題と過去のお題、投稿された作品を見られます。"
+msgstr "매일 0시에 바뀌는 주제에 맞춰 AI 일러스트를 게시하고 즐길 수 있어요. 오늘의 주제와 지난 주제, 게시된 작품을 볼 수 있어요."
+
 #: app/routes/($lang).events._index/route.tsx
 msgid "開催予定のイベント・企画"
 msgstr "개최 예정 이벤트/기획"
@@ -20376,6 +21387,11 @@ msgstr "반응이 오면 기분 좋아!"
 #: app/routes/($lang).settings.points/components/support-ranking-section.tsx
 msgid "順位"
 msgstr "순위"
+
+#: app/config.ts
+msgctxt "meta"
+msgid "お題"
+msgstr "주제"
 
 #: app/routes/($lang).events.user-events._index/route.tsx
 msgid "企画名・説明・タグで検索"
@@ -20424,6 +21440,11 @@ msgstr "책갈피 목록"
 msgid "ページ番号"
 msgstr "페이지 번호"
 
+#: app/config.ts
+msgctxt "meta"
+msgid "List of followings"
+msgstr "팔로우 목록"
+
 #: app/routes/($lang).requests.$request/route.tsx
 msgid "新規投稿"
 msgstr "새 게시물"
@@ -20440,6 +21461,11 @@ msgstr "4가지 형식: VRM, glTF, FBX, Blender"
 msgid "AIイラストの作り方のコツや、制作の裏話、使ってみた感想を読めます。"
 msgstr "AI 일러스트 제작 팁, 비하인드 스토리, 사용 후기를 읽을 수 있어요."
 
+#: app/config.ts
+msgctxt "meta"
+msgid "Aipictorsでいま開発している機能と、これまでにリリースした機能の一覧です。"
+msgstr "Aipictors에서 현재 개발 중인 기능과 지금까지 출시된 기능 목록이에요."
+
 #: app/components/book-reader/book-reader.tsx
 msgid "縦書き"
 msgstr "세로쓰기"
@@ -20450,6 +21476,16 @@ msgstr "세로쓰기"
 #: app/routes/($lang)._main.rankings.$year.$month.$day._index/components/ranking-user-list.tsx
 msgid "3位"
 msgstr "3위"
+
+#: app/config.ts
+msgctxt "meta"
+msgid "プロフィール設定"
+msgstr "프로필 설정"
+
+#: app/config.ts
+msgctxt "meta"
+msgid "AI小説の一覧"
+msgstr "AI 소설 목록"
 
 #: app/routes/($lang)._main.themes._index/components/theme-list.tsx
 msgid "アイコンはそのお題を提案した人です。7日後までのお題が見られます。"
@@ -20506,6 +21542,11 @@ msgstr "위반 사유를 선택하고 상세 내용 입력"
 #: app/routes/($lang).requests.my-plans/route.tsx
 msgid "購入したプレミアムコインでの依頼だけを受け付けます。全年齢の依頼は報酬（円）になります。"
 msgstr "구매한 프리미엄 코인으로 결제된 의뢰만 받아요. 전체 이용가 의뢰는 보상(엔)이 돼요."
+
+#: app/config.ts
+msgctxt "meta"
+msgid "AI evaluation weekly ranking information"
+msgstr "AI 평가 주간 랭킹 정보"
 
 #: app/routes/($lang)._main.help._index/components/help-quick-facts.tsx
 msgid "プラン・コイン・上限をまとめました。くわしい条件は各章とプランのページを見てください。"
@@ -20815,6 +21856,11 @@ msgstr "이전과 같은 생성 조건으로 연속 생성할 수 없어요. See
 msgid "テーマに合わせて描いて、タグを付けて投稿するだけ。みんなの作品と並んで、ランキングや入賞を目指そう。"
 msgstr "주제에 맞춰 그리고 태그를 붙여 게시하기만 하면 돼요. 모두의 작품과 함께 랭킹과 입상을 노려 보세요."
 
+#: app/config.ts
+msgctxt "meta"
+msgid "推し設定"
+msgstr "응원 설정"
+
 #: app/routes/($lang)._main.themes.proposals._index/route.tsx
 msgid "日付で"
 msgstr "일별"
@@ -21013,7 +22059,7 @@ msgstr "런"
 
 #: app/routes/($lang)._main.users._index/components/user-search-list.tsx
 msgid "「{search}」さんは見つかりませんでした。名前の一部だけでも探せますよ！"
-msgstr "「{search}」님을 찾지 못했어요. 이름의 일부만으로도 찾을 수 있어요!"
+msgstr "‘{search}’님을 찾지 못했어요. 이름의 일부만으로도 찾을 수 있어요!"
 
 #: app/routes/($lang)._main.new.image/components/post-form-item-title-caption.tsx
 msgid "キャプションを入力してください"
@@ -21110,6 +22156,11 @@ msgstr "최종 확인이에요. 탈퇴를 실행하면 이 작업은 취소할 �
 #: app/routes/($lang)._main.help._index/components/help-sections.ts
 msgid "以前のデフォルトのスタンプ（Love / Good など）は、スタンプの設定で「以前のデフォルトのスタンプも使う」をオンにすると出ます。"
 msgstr "스티커 설정에서 “이전 기본 스티커 사용”을 켜면 예전 스티커(Love, Good 등)를 다시 쓸 수 있어요."
+
+#: app/config.ts
+msgctxt "meta"
+msgid "AIイラストスタンプ広場"
+msgstr "AI 일러스트 스티커 광장"
 
 #: app/routes/($lang).generation._index/components/generation-side-tabs-view/generation-coin-history-tab.tsx
 msgctxt "Loading..."
@@ -21266,6 +22317,11 @@ msgstr "탭하면 바로 전송돼요"
 msgid "別の作品を見る"
 msgstr "다른 작품 보기"
 
+#: app/routes/($lang)._main.themes.new/route.tsx
+msgctxt "meta"
+msgid "お題を立てる"
+msgstr "주제 만들기"
+
 #: app/routes/($lang).events.aipictors-4th-anniversary/route.tsx
 msgctxt " images"
 msgid "枚"
@@ -21356,7 +22412,7 @@ msgstr "조건에 맞는 작품이 없어요"
 #. placeholder {0}: proposal.inputTheme
 #: app/routes/($lang)._main.themes.proposals._index/components/theme-proposal-card.tsx
 msgid "今回は「{0}」は見送りになったよ。また素敵なお題を待ってるね。"
-msgstr "이번에는 「{0}」이(가) 채택되지 않았어요. 또 멋진 주제를 기다릴게요."
+msgstr "이번에는 ‘{0}’이(가) 채택되지 않았어요. 또 멋진 주제를 기다릴게요."
 
 #: app/routes/($lang)._main.plus.success/route.tsx
 msgid "プランを反映しています..."
@@ -21409,7 +22465,7 @@ msgstr "R18 모집을 표시해요"
 
 #: app/routes/($lang)._main.tags.$tag._index/components/tag-page-view.tsx
 msgid "Aipictors には「{tagLabel}」タグが付いたAIイラスト・AI画像が{worksCount}件投稿されています。"
-msgstr "Aipictors에는 「{tagLabel}」 태그가 붙은 AI 일러스트·AI 이미지가 {worksCount}건 게시되어 있어요."
+msgstr "Aipictors에는 ‘{tagLabel}’ 태그가 붙은 AI 일러스트·AI 이미지가 {worksCount}건 게시되어 있어요."
 
 #: app/routes/($lang)._main.plus._index/components/plus-about.tsx
 msgid "{planName}の決済画面へ進みます…"
@@ -21578,6 +22634,11 @@ msgstr "이전 이미지"
 msgid "見る"
 msgstr "플랜 보기"
 
+#: app/routes/($lang)._main.invite/route.tsx
+msgctxt "meta"
+msgid "友だちを招待してフリーコインをもらおう"
+msgstr "친구를 초대하고 무료 코인을 받아보세요"
+
 #: app/routes/($lang).settings.sticker/components/my-sticker-dialog.tsx
 msgid "タイトルを変更しました"
 msgstr "제목을 변경했어요"
@@ -21661,6 +22722,11 @@ msgstr "예문을 넣었어요. 그대로 '생성하기'를 누르거나 원하�
 msgid "同じお題の作品"
 msgstr "같은 주제의 작품"
 
+#: app/config.ts
+msgctxt "meta"
+msgid "Aipictorsに投稿されたAIイラスト・AIフォト・AI動画・AI小説の新着一覧です。2D・2.5D・3Dのジャンル別の入口や、今週の人気作品からも探せます。"
+msgstr "Aipictors에 게시된 AI 일러스트, AI 사진, AI 동영상, AI 소설의 신규 목록이에요. 2D, 2.5D, 3D 장르별 입구나 이번 주 인기 작품에서도 찾아볼 수 있어요."
+
 #: app/routes/($lang)._main.search/components/search-query-summary.tsx
 msgid "言葉を変える"
 msgstr "검색어 바꾸기"
@@ -21718,6 +22784,11 @@ msgstr "노출 우선도"
 #: app/lib/legal-pages.ts
 msgid "参加者が受けた推しに応じて、運営が売上から参加者に報酬を支払うプログラムの条件です。"
 msgstr "참여자가 받은 응원에 따라 운영이 매출에서 참여자에게 보상을 지급하는 프로그램의 조건이에요."
+
+#: app/config.ts
+msgctxt "meta"
+msgid "無料のAI画像生成・AIイラスト生成（日本語OK）"
+msgstr "무료 AI 이미지 생성 및 AI 일러스트 생성(일본어 가능)"
 
 #: app/routes/($lang).settings.color/route.tsx
 msgid "secondary"
@@ -21836,6 +22907,11 @@ msgstr "팔로워 수"
 #: app/routes/($lang)._main.pictor-chan.run._index/components/pictor-run-landing.tsx
 msgid "無料ブラウザゲーム・登録なしで遊べる"
 msgstr "무료 브라우저 게임 · 가입 불필요"
+
+#: app/config.ts
+msgctxt "meta"
+msgid "通知履歴"
+msgstr "알림 내역"
 
 #: app/utils/leave-survey.ts
 msgid "リアル・写真風"
@@ -21993,6 +23069,11 @@ msgstr "🏆 채택했어요"
 msgid "プランを出品してリクエストを受けよう"
 msgstr "플랜을 등록하고 의뢰를 받아 보세요"
 
+#: app/config.ts
+msgctxt "meta"
+msgid "Aipictors+の料金プラン。ライト月額480円・スタンダード月額1,980円・プレミアム月額3,980円、初月半額キャンペーン中。1回のクリックで4枚生成、1日最大200枚、広告の非表示、画像から生成など。いつでも解約できます。"
+msgstr "Aipictors+의 요금 플랜이에요. Lite 월 480엔, Standard 월 1,980엔, Premium 월 3,980엔, 첫 달 반값 캠페인 중이에요. 한 번의 클릭으로 4장 생성, 하루 최대 200장, 광고 숨기기, 이미지에서 생성 등을 제공해요. 언제든지 해지할 수 있어요."
+
 #: app/routes/($lang).my._index/components/my-collected-works.tsx
 msgid "ブックマークから外しました"
 msgstr "북마크에서 제거했어요"
@@ -22045,6 +23126,11 @@ msgstr "인증 안내"
 #: app/routes/($lang)._main.help._index/components/help-sections.ts
 msgid "プレミアムコインの推しがお金になる条件と振込の流れ"
 msgstr "프리미엄 코인 응원이 현금이 되는 조건과 지급 방식"
+
+#: app/config.ts
+msgctxt "meta"
+msgid "プレミアムコイン規約・ポリシー"
+msgstr "프리미엄 코인 약관 및 정책"
 
 #: app/routes/($lang).requests.new/route.tsx
 msgid "フリーコインで払う"
@@ -22182,6 +23268,11 @@ msgstr "애니메이션 이미지는 그대로 추가돼요(자르기는 지원�
 msgid "スタンダード"
 msgstr "Standard"
 
+#: app/routes/($lang).ip._index/route.tsx
+msgctxt "meta"
+msgid "現在アクセスしている端末のIPアドレス情報を表示します。"
+msgstr "현재 접속 중인 기기의 IP 주소 정보를 표시해요."
+
 #: app/routes/($lang)._main._index/components/follow-tags-feed-contents.tsx
 msgid "好きなタグを登録しましょう"
 msgstr "좋아하는 태그를 추가해 보세요"
@@ -22268,6 +23359,11 @@ msgstr "PayPay로 결제할 수 있나요?"
 #: app/routes/($lang).settings._index/utils/settings-search.ts
 msgid "R15作品を表示する"
 msgstr "R15 작품 표시"
+
+#: app/config.ts
+msgctxt "meta"
+msgid "AI が評価した点数で決まる、AIイラストのデイリーランキングです。上位の作品にはぴくたーちゃんのコメントがつきます。"
+msgstr "AI가 평가한 점수로 결정되는 AI 일러스트 일간 랭킹이에요. 상위 작품에는 Pictor-chan의 댓글이 달려요."
 
 #: app/routes/($lang)._main.help._index/components/help-sections.ts
 msgid "好きな作品に「いいね」"
@@ -22504,6 +23600,11 @@ msgstr "코인·혜택을 위해"
 msgid "AI評価は非公開設定です"
 msgstr "AI 평가는 비공개로 설정되어 있어요"
 
+#: app/config.ts
+msgctxt "meta"
+msgid "受けたリクエスト・出したリクエストの管理"
+msgstr "받은 의뢰 및 보낸 의뢰 관리"
+
 #: app/routes/($lang)._main.users.$user._index/components/user-login-edit-dialog.tsx
 msgid "新しいユーザー ID"
 msgstr "새 사용자 ID"
@@ -22648,7 +23749,7 @@ msgstr "제목(예: 최애 캐릭터 아이콘)"
 
 #: app/routes/($lang)._main.users.$user._index/components/user-login-edit-dialog.tsx
 msgid "半角の英字を 1 文字以上含み、半角英数字と「_」「-」だけ使えます"
-msgstr "영문자를 1자 이상 포함해야 하며, 영문·숫자와 「_」「-」만 사용할 수 있어요"
+msgstr "영문자를 1자 이상 포함해야 하며, 영문·숫자와 ‘_’‘-’만 사용할 수 있어요"
 
 #: app/components/legal-page-nav.tsx
 msgid "、よくある質問は"
@@ -22732,6 +23833,11 @@ msgstr "이미지"
 #: app/routes/($lang)._main.posts.$post._index/components/ai-evaluation-display.tsx
 msgid "いい感じ"
 msgstr "괜찮음"
+
+#: app/config.ts
+msgctxt "meta"
+msgid "投稿・いいね・ログインなどで達成できる実績とバッジ。達成するとフリーコインがもらえます"
+msgstr "게시, 좋아요, 로그인 등으로 달성할 수 있는 업적과 배지. 달성하면 무료 코인을 받을 수 있어요."
 
 #: app/routes/($lang).generation._index/components/submission-view/generation-coin-shortage-dialog.tsx
 msgid "/月（税込）{usd}"
@@ -22907,6 +24013,11 @@ msgstr "곧 시작"
 msgid "受け取り集計の読み込みに失敗しました"
 msgstr "받은 응원 집계를 불러오지 못했어요"
 
+#: app/config.ts
+msgctxt "meta"
+msgid "AI画像生成モデル一覧（LoRA・チェックポイント）"
+msgstr "AI 이미지 생성 모델 목록(LoRA 및 체크포인트)"
+
 #: app/routes/($lang)._main.posts.$post._index/components/work-action-bookmark.tsx
 msgid "ブックマークに追加"
 msgstr "북마크에 추가"
@@ -22966,6 +24077,11 @@ msgstr "가챠에서만 나오는 한정 아이콘 프레임. 무료 코인이�
 #: app/routes/($lang)._main.new.image/components/image-generation-selector-dialog.tsx
 msgid "{0}枚を選択中"
 msgstr "{0}장 선택됨"
+
+#: app/config.ts
+msgctxt "meta"
+msgid "2DのAIイラスト・アニメ調の人気作品"
+msgstr "2D AI 일러스트 및 애니메이션풍 인기 작품"
 
 #: app/routes/($lang)._main.search/components/search-mode-tabs.tsx
 msgid "検索の種類"
@@ -23186,6 +24302,11 @@ msgstr "주제 제안을 신고했어요. 협조해 주셔서 감사해요."
 msgid "紹介文は{0}などで公開されている情報をもとに、Aipictors がまとめたものです。利用条件は配布元のライセンスをご確認ください。"
 msgstr "{0} 등에 공개된 정보를 바탕으로 Aipictors가 정리했어요. 이용 조건은 원본 라이선스를 확인해 주세요."
 
+#: app/config.ts
+msgctxt "meta"
+msgid "クリエイター報酬"
+msgstr "크리에이터 보상"
+
 #: app/routes/($lang)._main.posts.$post._index/components/comment-reactions.tsx
 #: app/routes/($lang).requests.$request/route.tsx
 msgid "リアクションを外す"
@@ -23194,6 +24315,11 @@ msgstr "반응 취소"
 #: app/utils/leave-survey.ts
 msgid "サイトの雰囲気・ルールが合わない"
 msgstr "사이트 분위기·규칙이 맞지 않는다"
+
+#: app/config.ts
+msgctxt "meta"
+msgid "18歳以上の方向けの、新しいクリエイターとまだランキングに入ったことがないクリエイターの作品だけで競う毎日のランキングです。"
+msgstr "18세 이상을 위한, 신규 크리에이터와 아직 랭킹에 진입한 적 없는 크리에이터의 작품만으로 경쟁하는 일간 랭킹이에요."
 
 #: app/routes/($lang).generation._index/components/generation-view/generation-mobile-view.tsx
 msgid "Aipictors+ でコインを増やす"
@@ -23206,6 +24332,11 @@ msgstr "제안했어요"
 #: app/routes/($lang)._main.plus._index/components/billing-interval-toggle.tsx
 msgid "月払い"
 msgstr "월간"
+
+#: app/routes/($lang)._main.posts.$post._index/route.tsx
+msgctxt "meta"
+msgid "作品"
+msgstr "작품"
 
 #: app/components/account-pause/account-pause-watcher.tsx
 msgid "再開する"
@@ -23302,7 +24433,7 @@ msgstr "(설정)"
 #. placeholder {0}: proposal.inputTheme
 #: app/routes/($lang)._main.themes.proposals._index/components/theme-proposal-card.tsx
 msgid "「{0}」の提案を取り消します。"
-msgstr "「{0}」 제안을 취소해요."
+msgstr "‘{0}’ 제안을 취소해요."
 
 #: app/routes/($lang).generation._index/components/config-view/generation-config-reference-image.tsx
 msgid "参照画像を使いません。"
@@ -23405,7 +24536,7 @@ msgstr "이미지를 어떻게 수정(50코인 소비)하고 싶은지 자세히
 
 #: app/routes/($lang).generation._index/components/config-view/generation-config-reference-image.tsx
 msgid "『画像から生成』と『ControlNet』はどちらか一方のみ選べます。切り替えると反対側の設定は解除されます。「3Dで構図」では人形とカメラでポーズやアングルを決められ、背景の絵との合成では両方を一緒に使います。"
-msgstr "「이미지로 생성」과 「ControlNet」은 둘 중 하나만 선택할 수 있어요. 전환하면 다른 쪽 설정은 해제돼요. 「3D 구도」에서는 인형과 카메라로 포즈나 앵글을 정할 수 있고, 배경 그림과 합성할 때는 둘 다 함께 사용해요."
+msgstr "‘이미지로 생성’과 ‘ControlNet’은 둘 중 하나만 선택할 수 있어요. 전환하면 다른 쪽 설정은 해제돼요. ‘3D 구도’에서는 인형과 카메라로 포즈나 앵글을 정할 수 있고, 배경 그림과 합성할 때는 둘 다 함께 사용해요."
 
 #: app/routes/($lang).settings.push-notification/route.tsx
 msgid "通知・いいねの設定"
@@ -23470,6 +24601,11 @@ msgstr "AI 모델로 찾아보기"
 msgid "おすすめ設定を使う"
 msgstr "추천 설정 사용"
 
+#: app/config.ts
+msgctxt "meta"
+msgid "プラン（出品メニュー）の作成とリクエストの受付"
+msgstr "플랜(출품 메뉴) 작성 및 의뢰 접수"
+
 #. placeholder {0}: lite.imagesPerRequest
 #. placeholder {1}: free.imagesPerRequest
 #: app/routes/($lang)._main.plus._index/components/plus-faq.tsx
@@ -23524,6 +24660,11 @@ msgstr "이미지에서 배경 특징을 읽지 못했어요. 말로 입력해 �
 msgid "マイスタンプに追加"
 msgstr "내 스티커에 추가"
 
+#: app/config.ts
+msgctxt "meta"
+msgid "フォローしているタグ設定"
+msgstr "팔로우 중인 태그 설정"
+
 #: app/routes/($lang)._main.plus._index/components/pass-plan-description.tsx
 msgid "{TRIAL_DAYS}日間無料で試す"
 msgstr "{TRIAL_DAYS}일 무료 체험 시작"
@@ -23556,6 +24697,11 @@ msgstr "49개월 타임라인"
 msgctxt "Add image"
 msgid "画像を追加"
 msgstr "이미지 추가"
+
+#: app/config.ts
+msgctxt "meta"
+msgid "アカウント設定"
+msgstr "계정 설정"
 
 #: app/routes/($lang).settings.profile/components/setting-profile-form.tsx
 msgid "プロフィールの更新に失敗しました。"
@@ -23871,6 +25017,11 @@ msgstr "할 수 있는 것"
 msgid "返信用"
 msgstr "답글용"
 
+#: app/config.ts
+msgctxt "meta"
+msgid "お題の提案"
+msgstr "주제 제안"
+
 #: app/components/gacha/gacha-achievements.ts
 msgid "1 回引きで UR を引く"
 msgstr "1회 뽑기로 UR 뽑기"
@@ -23878,6 +25029,11 @@ msgstr "1회 뽑기로 UR 뽑기"
 #: app/routes/($lang).generation._index/components/config-view/generation-config-model-recommendation.tsx
 msgid "品質プロンプト（先頭に足す）"
 msgstr "품질 프롬프트(앞에 추가)"
+
+#: app/config.ts
+msgctxt "meta"
+msgid "イベント一覧"
+msgstr "이벤트 목록"
 
 #: app/routes/($lang).settings.discord/components/discord-link-page.tsx
 msgid "コインの失効前に DM で知らせる"
@@ -23931,6 +25087,11 @@ msgstr "{0}월 {day}일"
 #: app/components/popular-works/popular-works-page.tsx
 msgid "毎日お昼に、投稿から2週間以上たった画像作品の中から、いいねの多い作品を1人1作品ずつ選んでいます（その日のベスト作品と、60日以内に選ばれた作品を除く）。"
 msgstr "매일 정오에 게시된 지 2주 이상 지난 이미지 작품 중에서 좋아요가 많은 작품을 크리에이터당 1개씩 선정해요 (그날의 베스트 작품과 최근 60일 이내에 선정된 작품은 제외)."
+
+#: app/routes/($lang)._main.tags._index/route.tsx
+msgctxt "meta"
+msgid "タグ一覧・人気のタグ"
+msgstr "태그 목록·인기 태그"
 
 #: app/routes/events.wakiaiai/route.tsx
 msgid "展示：東海市芸術劇場 4階ギャラリー（愛知県東海市大田町下浜田137）"
@@ -24025,6 +25186,11 @@ msgstr "이미지 생성으로 돌아가기"
 #: app/components/gacha/gacha-achievements.ts
 msgid "ガチャの達人"
 msgstr "가챠 달인"
+
+#: app/routes/($lang)._main.pictor-chan.run._index/route.tsx
+msgctxt "meta"
+msgid "ぴくたーちゃんランは、Aipictors のマスコット「ぴくたーちゃん」が走る無料のブラウザゲームです。インストールも登録もなしで、スマホや PC ですぐ遊べます。ジャンプで障害物をよけて全 15 ステージを走り、ランキングやロビーでみんなと遊べます。"
+msgstr "Pictor-chan 런은 Aipictors의 마스코트 ‘Pictor-chan’이 달리는 무료 브라우저 게임이에요. 설치도 가입도 없이, 스마트폰이나 PC에서 바로 즐길 수 있어요. 점프로 장애물을 피하며 총 15개의 스테이지를 달리고, 랭킹이나 로비에서 다 함께 즐길 수 있어요."
 
 #: app/routes/($lang).app._index/components/app-about-header.tsx
 msgid "アプリでも、みんなの作品を巡回しています。向こうで会いましょう！"
@@ -24153,7 +25319,7 @@ msgstr "죄송해요, 이 기기에서는 게임을 표시할 수 없었어요."
 
 #: app/routes/($lang)._main.presskit._index/route.tsx
 msgid "画像を右クリックして「名前を付けて保存」からも保存できます"
-msgstr "이미지를 마우스 오른쪽 버튼으로 클릭한 뒤 「다른 이름으로 저장」으로도 저장할 수 있어요"
+msgstr "이미지를 마우스 오른쪽 버튼으로 클릭한 뒤 ‘다른 이름으로 저장’으로도 저장할 수 있어요"
 
 #: app/routes/($lang).posts.gallery._index/components/gallery-view.tsx
 msgid "別のキーワードで検索してみてください"
@@ -24184,7 +25350,7 @@ msgstr "코인 이용 방법"
 #. placeholder {0}: props.title
 #: app/routes/($lang)._main.stickers._index/components/sticker-list-header.tsx
 msgid "「{0}」のAIイラストスタンプ"
-msgstr "「{0}」 AI 일러스트 스티커"
+msgstr "‘{0}’ AI 일러스트 스티커"
 
 #: app/routes/($lang).settings.profile/components/setting-profile-form.tsx
 msgid "ヘッダーを追加"
@@ -24505,6 +25671,11 @@ msgstr "R18 모집은 연령 확인을 마친 사용자에게만 표시돼요. �
 msgid "購入内容の反映に失敗しました。再読み込み後も反映されない場合はお問い合わせください。"
 msgstr "구매 내용을 반영하지 못했어요. 새로고침 후에도 반영되지 않으면 문의해 주세요."
 
+#: app/config.ts
+msgctxt "meta"
+msgid "You can configure your support settings"
+msgstr "응원 설정을 구성할 수 있어요"
+
 #: app/components/genre-works/genre-works-config.ts
 msgid "AIグラビアの作品は見られますか？"
 msgstr "AI 그라비아 이미지도 볼 수 있나요?"
@@ -24611,6 +25782,11 @@ msgstr "네. 설정 → 알림 및 좋아요에서 전체 이용가 작품과 �
 msgid "{count}件ずつ"
 msgstr "{count}개씩"
 
+#: app/config.ts
+msgctxt "meta"
+msgid "宣伝枠のご案内"
+msgstr "홍보 공간 안내"
+
 #: app/components/support-button.tsx
 msgid "フリーコインがありません"
 msgstr "무료 코인이 없어요"
@@ -24661,6 +25837,11 @@ msgstr "크리에이터 보상 약관(전문)"
 #: app/routes/($lang)._main.posts.$post._index/components/work-article-badges.tsx
 msgid "運営がオリジナル作品と確認した作品です"
 msgstr "운영팀이 오리지널 작품으로 확인한 작품이에요"
+
+#: app/config.ts
+msgctxt "meta"
+msgid "過去の名作"
+msgstr "과거 명작"
 
 #: app/routes/($lang)._main._index/components/home-newcomer-reactions-card.tsx
 msgid "初投稿を見る"
@@ -24927,6 +26108,11 @@ msgstr "현재 기한 ({0})"
 msgid "フォローしたタグの作品をホームに出します"
 msgstr "팔로우한 태그의 작품을 홈에 표시해요"
 
+#: app/config.ts
+msgctxt "meta"
+msgid "List of your liked works"
+msgstr "좋아요한 작품 목록"
+
 #: app/components/coin-help-content.tsx
 msgid "詳しい画面"
 msgstr "도움이 되는 페이지"
@@ -25034,6 +26220,11 @@ msgstr "무료 코인"
 #: app/routes/($lang).settings.creator-rewards/components/creator-rewards-page.tsx
 msgid "いくらから振り込まれますか？"
 msgstr "얼마부터 입금되나요?"
+
+#: app/utils/create-meta.ts
+msgctxt "meta"
+msgid "{title}（{page}ページ目）"
+msgstr "{title}({page}페이지)"
 
 #: app/components/pictor-run/pictor-run-lobby.ts
 msgid "離席中"
@@ -25347,6 +26538,11 @@ msgstr "어떤 때 느리다고 느꼈나요?"
 msgid "マイスタンプ"
 msgstr "내 스티커"
 
+#: app/config.ts
+msgctxt "meta"
+msgid "You can post videos"
+msgstr "동영상을 게시할 수 있어요"
+
 #: app/routes/($lang)._main.themes.proposals.new/route.tsx
 msgid "水"
 msgstr "수"
@@ -25433,6 +26629,11 @@ msgstr "소설"
 #: app/routes/($lang).generation._index/components/generation-view/generation-sidebar-recent-history.tsx
 msgid "生成履歴"
 msgstr "생성 내역"
+
+#: app/config.ts
+msgctxt "meta"
+msgid "18歳以上の方向けの成人向けAIイラストのページです。"
+msgstr "18세 이상을 위한 성인용 AI 일러스트 페이지예요."
 
 #: app/routes/($lang)._main.pictor-chan._index/components/pictor-chan-profile.tsx
 msgid "Aipictorsの質問"
@@ -25577,6 +26778,11 @@ msgstr "이 페이지의 내용"
 msgid "この内容で提案する"
 msgstr "이 내용으로 제안하기"
 
+#: app/config.ts
+msgctxt "meta"
+msgid "プレスキット"
+msgstr "프레스 키트"
+
 #: app/routes/($lang)._main.themes.proposals._index/components/theme-proposal-card.tsx
 msgid "整えたお題"
 msgstr "다듬은 주제"
@@ -25677,6 +26883,11 @@ msgstr "이미지를 여기로 끌어다 놓거나 클릭해서 선택하세요"
 msgid "解約手続きが完了しました。メールが届かない場合でも、この画面に解約予定日が表示されていれば完了しています。"
 msgstr "플랜이 해지되었어요. 이메일을 받지 못했더라도 이 페이지에 종료일이 표시되면 해지가 완료된 거예요."
 
+#: app/config.ts
+msgctxt "meta"
+msgid "Aipictorsのクリエーターを名前で探せます。作品のサムネイルを見ながらお気に入りの作者を見つけましょう。"
+msgstr "Aipictors의 크리에이터를 이름으로 검색할 수 있어요. 작품의 썸네일을 보면서 마음에 드는 작가를 찾아보세요."
+
 #: app/routes/($lang)._main.search/components/search-users-panel.tsx
 msgctxt "Sort by"
 msgid "並び順"
@@ -25705,7 +26916,7 @@ msgstr "완료 예정"
 
 #: app/routes/($lang)._main.search/components/search-page-header.tsx
 msgid "タイトル・説明に「{searchQuery}」を含む作品 {worksCountText}件以上"
-msgstr "제목·설명에 「{searchQuery}」을(를) 포함한 작품 {worksCountText}건 이상"
+msgstr "제목·설명에 ‘{searchQuery}’을(를) 포함한 작품 {worksCountText}건 이상"
 
 #: app/lib/user-models/lora-compat.ts
 msgid "LoRA非対応"
@@ -25739,6 +26950,11 @@ msgstr "{planLabel} 플랜(보관 {period})에 가입하면 이 이미지가 돌
 #: app/components/pictor-run/pictor-run-overlay.tsx
 msgid "表示を戻す"
 msgstr "UI 표시"
+
+#: app/config.ts
+msgctxt "meta"
+msgid "You can search the latest AI illustrations"
+msgstr "최신 AI 일러스트를 검색할 수 있어요"
 
 #: app/routes/($lang).generation._index/components/config-view/config-model-button.tsx
 #: app/routes/($lang).generation._index/components/config-view/image-model-card.tsx
@@ -25816,6 +27032,11 @@ msgstr "다중 계정은 허용되지 않아요. 단, R18용 서브 계정 1개�
 #: app/routes/($lang).settings.profile/components/avatar-frame-studio.tsx
 msgid "やめる"
 msgstr "취소"
+
+#: app/config.ts
+msgctxt "meta"
+msgid "Aipictorsに投稿されたコラムの一覧です。AIイラストの作り方のコツ、プロンプトの工夫、制作の裏話などを、人気順・新着順で読めます。"
+msgstr "Aipictors에 게시된 칼럼 목록이에요. AI 일러스트를 만드는 요령, 프롬프트 활용법, 제작 비하인드 스토리 등을 인기순 및 최신순으로 읽어볼 수 있어요."
 
 #: app/routes/($lang)._main._index/components/home-award-work-section.tsx
 #: app/routes/($lang)._main._index/components/home-generation-work-section.tsx
@@ -25902,6 +27123,11 @@ msgstr "최근 작품"
 msgid "読んだら、すぐ試してみたくなるかもしれません！"
 msgstr "읽고 나면 바로 해 보고 싶어질지도 몰라요!"
 
+#: app/config.ts
+msgctxt "meta"
+msgid "You can create your user settings"
+msgstr "사용자 설정을 구성할 수 있어요"
+
 #. placeholder {0}: matchingTitles.join(", ")
 #: app/routes/($lang)._main.new.image/components/post-form-item-theme.tsx
 msgid "お題「{0}」に参加する"
@@ -25931,6 +27157,11 @@ msgstr "그리드"
 #: app/routes/($lang)._main.plus._index/components/plus-form.tsx
 msgid "プランの変更・解約は、Google Play ストアアプリの［プロフィール］→［お支払いと定期購入］→［定期購入］から行えます。お支払いは Google が管理しているため、この画面からは変更・解約できません。"
 msgstr "변경하거나 해지하려면 Google Play 스토어 앱에서 프로필 → 결제 및 정기 결제 → 정기 결제로 이동하세요. 결제는 Google에서 관리하므로 이 페이지에서는 변경하거나 해지할 수 없어요."
+
+#: app/config.ts
+msgctxt "meta"
+msgid "イラスト一覧"
+msgstr "일러스트 목록"
 
 #: app/components/pictor-run/pictor-run-wardrobe.ts
 msgid "あたま"
@@ -26053,7 +27284,7 @@ msgstr "댓글만"
 #. placeholder {0}: proposal.inputTheme
 #: app/routes/($lang)._main.themes.proposals._index/components/theme-proposal-card.tsx
 msgid "「{0}」を採用したよ。みんなの支持が集まった注目のお題だね。"
-msgstr "「{0}」을(를) 채택했어요. 모두의 지지를 모은 주목할 만한 주제예요."
+msgstr "‘{0}’을(를) 채택했어요. 모두의 지지를 모은 주목할 만한 주제예요."
 
 #: app/components/achievements/comment-achievement-chip.tsx
 msgid "実績「{name}」"
@@ -26297,6 +27528,11 @@ msgstr "예:\n"
 "・SNS 아이콘으로 사용 가능(상업적 이용은 문의)\n"
 "・실존 인물, 다른 작품의 캐릭터는 받지 않아요"
 
+#: app/config.ts
+msgctxt "meta"
+msgid "R18 AIイラスト 週間ランキング"
+msgstr "R18 AI 일러스트 주간 랭킹"
+
 #: app/lib/achievements/achievement-level-tier.ts
 msgid "若葉"
 msgstr "새싹"
@@ -26433,6 +27669,11 @@ msgstr "R18 작품은 어떻게 처리되나요?"
 #: app/routes/($lang)._main.achievements._index/components/achievements-page.tsx
 msgid "期間中だけ手に入る実績です"
 msgstr "특별 이벤트 기간에만 얻을 수 있어요"
+
+#: app/config.ts
+msgctxt "meta"
+msgid "クリエイターのプラン（イラスト・アイコン・キャラクターなど）を選んで、コインでリクエスト。お断り・期限切れのときはコインを全額返却"
+msgstr "크리에이터의 플랜(일러스트, 아이콘, 캐릭터 등)을 선택해 코인으로 의뢰하세요. 거절되거나 기한이 만료되면 코인을 전액 반환해 드려요."
 
 #: app/utils/leave-survey.ts
 msgid "例: 仕事が忙しく、週末に少し触っただけだった"
@@ -26571,6 +27812,11 @@ msgstr "프리미엄 코인은 충분해요. 위에서 프리미엄 코인을 �
 msgid "前のページ"
 msgstr "이전"
 
+#: app/config.ts
+msgctxt "meta"
+msgid "リリース情報"
+msgstr "릴리스 정보"
+
 #: app/routes/($lang)._main.users.$user._index/components/user-profile-status.tsx
 msgid "（非表示）"
 msgstr "(숨김)"
@@ -26670,6 +27916,11 @@ msgstr "설정 재사용"
 msgid "生成{seedLabel}"
 msgstr "생성{seedLabel}"
 
+#: app/config.ts
+msgctxt "meta"
+msgid "このサイトについて"
+msgstr "이 사이트에 관하여"
+
 #: app/routes/($lang)._main.new.profile._index/components/new-profile-editor-form.tsx
 #: app/routes/($lang).settings.profile/components/setting-profile-form.tsx
 msgid "ヘッダー画像を変更"
@@ -26679,6 +27930,11 @@ msgstr "헤더 이미지 변경"
 #: app/routes/($lang).generation._index/components/in-progress-generation-card.tsx
 msgid "まもなく開始（あと{0}件）"
 msgstr "곧 시작(앞에 {0}건)"
+
+#: app/config.ts
+msgctxt "meta"
+msgid "Contact us for inquiries and feedback"
+msgstr "문의 및 의견이 있으시면 연락해 주세요"
 
 #: app/routes/($lang).posts.gallery._index/components/gallery-view.tsx
 #: app/routes/($lang).posts.gallery.users.$user/components/user-gallery-view.tsx
@@ -26924,6 +28180,11 @@ msgstr "비즈니스 문의는 문의 페이지의 이메일 주소를 이용해
 msgid "表示コンテンツ"
 msgstr "표시 콘텐츠"
 
+#: app/config.ts
+msgctxt "meta"
+msgid "You can configure your color settings"
+msgstr "색상 설정을 구성할 수 있어요"
+
 #: app/components/login-dialog-content.tsx
 msgid "もう一度送る"
 msgstr "다시 보내기"
@@ -27054,6 +28315,11 @@ msgstr "이 제안을 채택할까요?"
 msgid "デルタもん生成をして投稿・シェアしてみましょう！"
 msgstr "Deltamon을 생성해서 게시하고 공유해 보세요!"
 
+#: app/config.ts
+msgctxt "meta"
+msgid "LoRA やチェックポイントをアップロードして、みんなで生成に使えます"
+msgstr "LoRA 및 체크포인트를 업로드하여 다 함께 생성에 사용할 수 있어요."
+
 #. placeholder {0}: data.page
 #: app/routes/($lang)._main.releases._index/route.tsx
 msgid "{0} / {totalPages} ページ"
@@ -27072,6 +28338,11 @@ msgstr "접기"
 msgid "このモデルでは選択中の LoRA が効きません"
 msgstr "이 모델에서는 선택한 LoRA가 적용되지 않아요"
 
+#: app/config.ts
+msgctxt "meta"
+msgid "作品一覧"
+msgstr "작품 목록"
+
 #: app/routes/($lang).requests._index/route.tsx
 msgid "コインで描いてもらおう"
 msgstr "코인으로 그림을 의뢰해 보세요"
@@ -27087,7 +28358,7 @@ msgstr "{LEAVE_SURVEY_MIN_TEXT}자 이상 입력해 주세요 ({0}자 더)"
 
 #: app/routes/($lang)._main.search/components/search-page-header.tsx
 msgid "タグ「{searchQuery}」の作品 {worksCountText}件"
-msgstr "태그 「{searchQuery}」 작품 {worksCountText}건"
+msgstr "태그 ‘{searchQuery}’ 작품 {worksCountText}건"
 
 #: app/routes/($lang)._main.plus._index/components/plus-hero.tsx
 msgid "生成しなくても："
@@ -27153,6 +28424,11 @@ msgstr "2D AI 일러스트·애니메이션풍 작품"
 #: app/routes/($lang).generation._index/components/submission-view/lite-day-trial-card.tsx
 msgid "今日だけ無料"
 msgstr "오늘만 무료"
+
+#: app/config.ts
+msgctxt "meta"
+msgid "特定商取引法に基づく表示"
+msgstr "특정상거래법에 따른 표기"
 
 #: app/routes/($lang).ip._index/route.tsx
 msgid "プライバシーについて"
@@ -27276,6 +28552,11 @@ msgstr "{0}개"
 #: app/routes/($lang).generation._index/components/submission-view/generation-coin-shortage-dialog.tsx
 msgid "おかえりなさい！今なら初月半額でプランに戻れます。1回4枚・1日最大200枚まで作れます。"
 msgstr "다시 오신 걸 환영해요! 지금이라면 첫 달 반값으로 플랜에 돌아올 수 있어요. 1회 4장·하루 최대 200장까지 만들 수 있어요."
+
+#: app/config.ts
+msgctxt "meta"
+msgid "公式モデル・みんなのモデル・自分のモデルをまとめて探して、アップロードや整理ができます"
+msgstr "공식 모델, 커뮤니티 모델, 내 모델을 한 번에 찾고 업로드 및 정리할 수 있어요."
 
 #: app/routes/($lang).settings.advertisements/_components/setting-advertisements-form.tsx
 msgid "選択した画像を削除"
@@ -27401,6 +28682,11 @@ msgstr "같은 설정으로 몇 번 연속 생성할지 정해요. 동시에 진
 #: app/routes/($lang)._main.users.$user._index/components/user-block-button.tsx
 msgid "ブロックの設定に失敗しました"
 msgstr "차단 설정에 실패했어요"
+
+#: app/config.ts
+msgctxt "meta"
+msgid "Aipictors に来たばかりのクリエイターと、まだランキングに入ったことがないクリエイターの作品だけで競う、毎日のランキングです。"
+msgstr "Aipictors에 갓 합류한 크리에이터와 아직 랭킹에 진입한 적 없는 크리에이터의 작품만으로 경쟁하는 일간 랭킹이에요."
 
 #: app/components/genre-works/genre-works-config.ts
 msgid "光とレンズを書く"
@@ -27565,6 +28851,11 @@ msgstr " · 입금 예정 {0}(최단)"
 msgid "プラン「{planTitle}」の実績"
 msgstr "플랜 \"{planTitle}\"의 업적"
 
+#: app/config.ts
+msgctxt "meta"
+msgid "R18 AIイラスト（2D）一覧"
+msgstr "R18 AI 일러스트(2D) 목록"
+
 #: app/routes/($lang)._main.help._index/components/help-sections.ts
 msgid "毎日かわる「今日のお題」"
 msgstr "매일 새로운 오늘의 주제"
@@ -27576,6 +28867,11 @@ msgstr "태그 후보 표시"
 #: app/routes/($lang).requests.$request/route.tsx
 msgid "作品として投稿した場合は作品の URL（任意）"
 msgstr "작품으로 게시했다면 작품 URL(선택)"
+
+#: app/config.ts
+msgctxt "meta"
+msgid "「{title}」のAIイラストスタンプ"
+msgstr "‘{title}’ AI 일러스트 스티커"
 
 #: app/components/requests/request-ui.tsx
 msgid "{deliveryDays, plural, other {{deliveryDays}日}}"
@@ -27692,6 +28988,11 @@ msgctxt "Retry"
 msgid "やり直す"
 msgstr "다시 하기"
 
+#: app/config.ts
+msgctxt "meta"
+msgid "新着のAIイラスト・AI画像"
+msgstr "신규 AI 일러스트 및 AI 이미지"
+
 #: app/routes/($lang).events._index/components/app-event-card.tsx
 #: app/routes/($lang).events._index/route.tsx
 #: app/routes/($lang).events.user-events._index/route.tsx
@@ -27758,7 +29059,7 @@ msgstr "인형 순서(왼쪽부터)대로 프롬프트에 들어가요"
 
 #: app/routes/($lang)._main.tags.$tag._index/components/tag-page-view.tsx
 msgid "いま人気の作品は「{topWorkTitle}」（{topWorkUserName}）などです。"
-msgstr "지금 인기 있는 작품으로는 「{topWorkTitle}」({topWorkUserName}) 등이 있어요."
+msgstr "지금 인기 있는 작품으로는 ‘{topWorkTitle}’({topWorkUserName}) 등이 있어요."
 
 #: app/routes/($lang).settings.profile/components/header-frame-setting.tsx
 msgid "ガチャでもっと集める"
@@ -27814,6 +29115,11 @@ msgstr "Weight"
 msgid "設定"
 msgstr "설정"
 
+#: app/config.ts
+msgctxt "meta"
+msgid "ダッシュボード"
+msgstr "대시보드"
+
 #: app/routes/($lang).requests.open._index/route.tsx
 msgid "最初の募集をする"
 msgstr "첫 모집 올리기"
@@ -27821,6 +29127,11 @@ msgstr "첫 모집 올리기"
 #: app/routes/($lang)._main.posts.$post._index/components/ai-evaluation-display.tsx
 msgid "作風の傾向（高いほど良いわけではありません）"
 msgstr "작풍 경향(높을수록 좋은 것은 아니에요)"
+
+#: app/routes/($lang)._main.pictor-chan.run._index/route.tsx
+msgctxt "meta"
+msgid "ぴくたーちゃんラン｜無料で遊べる 3D ランゲーム（ブラウザ・スマホ対応）"
+msgstr "Pictor-chan 런｜무료로 즐기는 3D 런 게임(브라우저·스마트폰 지원)"
 
 #: app/routes/($lang)._main.help._index/components/help-sections.ts
 msgid "推しはユーザーへの推しだけです（フリーコイン・プレミアムコインとも）。プロフィールの「推す」か、作品ページの作者の欄の「作者を推す」から推せます。作品への推し（作品の推すボタン・コメントの推し）は終了しました。"
@@ -27841,6 +29152,16 @@ msgstr "3D Pictor-chan이 달리는 미니 게임. 점프로 장애물을 피하
 #: app/routes/($lang).requests.open.new/route.tsx
 msgid "報酬（プレミアムコイン）"
 msgstr "보상(프리미엄 코인)"
+
+#: app/config.ts
+msgctxt "meta"
+msgid "R18 AIイラスト・AIエロ画像｜新着・ランキング・人気タグ"
+msgstr "R18 AI 일러스트 및 AI 성인 이미지 | 신규, 랭킹, 인기 태그"
+
+#: app/config.ts
+msgctxt "meta"
+msgid "Aipictors で開催中・過去のAIイラストのイベント・コンテストの一覧です。"
+msgstr "Aipictors에서 진행 중이거나 과거에 열린 AI 일러스트 이벤트 및 콘테스트 목록이에요."
 
 #: app/routes/($lang)._main.new.tags._index/components/recommended-creators.tsx
 msgid "フォローすると新しい作品がホームに届きます"
@@ -27918,7 +29239,7 @@ msgstr "구독하지 않은 경우 2048×2048(약 4메가픽셀)까지예요."
 
 #: app/routes/($lang)._main.themes.proposals.new/route.tsx
 msgid "{proposalDateText}のお題に「{trimmedTheme}」だね！"
-msgstr "{proposalDateText}의 주제로 「{trimmedTheme}」이군요!"
+msgstr "{proposalDateText}의 주제로 ‘{trimmedTheme}’이군요!"
 
 #: app/utils/leave-survey.ts
 msgid "例: 職場の人にアカウントを見つけられた"
@@ -27959,6 +29280,11 @@ msgstr "떠오른 주제를 부담 없이 보내 보세요."
 #: app/routes/($lang).my.events/route.tsx
 msgid "開催中"
 msgstr "진행 중"
+
+#: app/config.ts
+msgctxt "meta"
+msgid "アニメ調・イラスト調の2D AIイラストを、今週の人気作品やタグから探せます。公開されているプロンプトを参考に、自分でも無料で生成・投稿できます。"
+msgstr "애니메이션풍 및 일러스트풍의 2D AI 일러스트를 이번 주 인기 작품이나 태그로 찾아볼 수 있어요. 공개된 프롬프트를 참고하여 직접 무료로 생성하고 게시할 수 있어요."
 
 #: app/utils/leave-survey.ts
 msgid "年払い・割引があれば続けた"
@@ -28081,6 +29407,11 @@ msgstr "더 보기"
 msgid "使用モデル名"
 msgstr "사용 모델명"
 
+#: app/config.ts
+msgctxt "meta support chat"
+msgid "お問い合わせ"
+msgstr "문의"
+
 #: app/routes/($lang).events.aipictors-4th-anniversary/route.tsx
 msgctxt "Age ratings"
 msgid "年齢区分"
@@ -28138,7 +29469,7 @@ msgstr "색채"
 
 #: app/routes/($lang)._main.search/route.tsx
 msgid "タグに「小説」が付いていない小説も、こちらにまとめて並んでいます"
-msgstr "「소설」 태그가 붙지 않은 소설도 여기에 함께 모아 두었어요"
+msgstr "‘소설’ 태그가 붙지 않은 소설도 여기에 함께 모아 두었어요"
 
 #: app/routes/($lang).r._index/components/sensitive-home-about.tsx
 msgid "R18 シリーズ"
@@ -28160,6 +29491,11 @@ msgstr "댓글·좋아요 알림을 받을지는 '알림·좋아요' 설정에�
 msgid "表示する作品の対象年齢"
 msgstr "콘텐츠 연령 등급"
 
+#: app/config.ts
+msgctxt "meta"
+msgid "推しの表示"
+msgstr "응원 표시"
+
 #: app/routes/($lang)._main.posts.$post._index/components/delete-work-confirm-dialog.tsx
 msgid "作品を削除しました、しばらくしたらアクセスできなくなります"
 msgstr "작품을 삭제했어요. 잠시 후 접근할 수 없게 돼요"
@@ -28172,6 +29508,11 @@ msgstr "{0}건이 있어요. 사용할 설정을 선택하면 생성 화면에 �
 #: app/routes/($lang).settings.creator-rewards/components/creator-rewards-page.tsx
 msgid "受け取りまでの 3 ステップ"
 msgstr "받기까지 3단계"
+
+#: app/config.ts
+msgctxt "meta"
+msgid "過去の名作（R18）"
+msgstr "과거 명작(R18)"
 
 #: app/components/genre-works/genre-works-config.ts
 msgid "Aipictors では同じものとして扱っています。投稿時のテイストで「セミリアル」が選ばれた作品が2.5Dとしてこのページに並びます。"
@@ -28274,6 +29615,11 @@ msgstr "알림은 마지막으로 설정한 브라우저 1곳에만 와요. 이 
 #: app/routes/($lang)._main.help._index/components/help-sections.ts
 msgid "コインと推し（応援）"
 msgstr "코인 & 응원"
+
+#: app/config.ts
+msgctxt "meta"
+msgid "お問い合わせ"
+msgstr "문의"
 
 #: app/routes/($lang)._main.new.profile._index/components/new-profile-editor-form.tsx
 msgid "もっと設定する（任意）"
@@ -28391,6 +29737,11 @@ msgstr "이제 운영팀의 심사를 기다려 주세요. 수상자에게는 �
 msgid "コメントが多い順"
 msgstr "댓글 많은 순"
 
+#: app/routes/($lang)._main.gacha.rates/route.tsx
+msgctxt "meta"
+msgid "スペシャル枠ガチャのレア度ごと・景品ごとの提供割合（確率）、10 連の確定枠、天井（交換 pt）、料金とご注意。"
+msgstr "스페셜 프레임 가챠의 레어도 및 경품별 제공 비율(확률), 10연차 확정 프레임, 천장(교환 pt), 요금 및 주의사항."
+
 #: app/routes/($lang)._main.new.image/components/post-form-item-tags.tsx
 msgid "タグは{MAX_POST_TAGS}個までです"
 msgstr "태그는 최대 {MAX_POST_TAGS}개까지 추가할 수 있어요"
@@ -28407,6 +29758,11 @@ msgstr "이용약관"
 #: app/routes/($lang)._main.search/components/search-query-summary.tsx
 msgid "検索語を外す"
 msgstr "검색어 지우기"
+
+#: app/config.ts
+msgctxt "meta"
+msgid "タグミュート設定"
+msgstr "태그 뮤트 설정"
 
 #: app/routes/($lang).settings.support-received/components/support-received-summary-page.tsx
 msgid "フリー応援を受け取り"
@@ -28465,9 +29821,24 @@ msgstr "추천 설정 사용 중"
 msgid "利用条件"
 msgstr "라이선스"
 
+#: app/config.ts
+msgctxt "meta"
+msgid "AIイラスト投稿サイトAipictorsのアプリ。通知を受け取ったり、フォローしたクリエーターの作品をどこでもチェックできます。"
+msgstr "AI 일러스트 게시 사이트 Aipictors 앱이에요. 알림을 받거나 팔로우한 크리에이터의 작품을 언제 어디서나 확인할 수 있어요."
+
+#: app/routes/($lang)._main.home.recommended/route.tsx
+msgctxt "meta recommended"
+msgid "推薦作品一覧"
+msgstr "추천 작품 목록"
+
 #: app/routes/($lang).generation.demonstration/components/submission-view/generation-demo-submit-operation-parts.tsx
 msgid "2枚消費"
 msgstr "2장 소모"
+
+#: app/config.ts
+msgctxt "meta"
+msgid "料金プラン（Aipictors+）"
+msgstr "요금 플랜(Aipictors+)"
 
 #: app/components/genre-works/genre-works-page.tsx
 #: app/components/seo-hubs/seo-hub-index-view.tsx
@@ -28495,6 +29866,11 @@ msgstr "링크 URL"
 msgid "R18 AI小説の一覧"
 msgstr "R18 AI 소설"
 
+#: app/config.ts
+msgctxt "meta"
+msgid "リクエスト"
+msgstr "의뢰"
+
 #: app/routes/($lang).generation._index/components/config-view/generation-config-i2i.tsx
 msgid "変化強め（雰囲気を変えたい時）"
 msgstr "강한 변화(분위기를 바꾸고 싶을 때)"
@@ -28506,6 +29882,11 @@ msgstr "동영상은 1개당 {liteVideoSeconds}초, 하루 {liteVideoDailySecond
 #: app/routes/($lang)._main.help._index/components/help-sections.ts
 msgid "お題の提案もできます（採用されると今日のお題になります）。"
 msgstr "주제를 제안할 수도 있어요. 채택되면 오늘의 주제가 돼요."
+
+#: app/config.ts
+msgctxt "meta"
+msgid "You can configure your advertisement settings"
+msgstr "광고 설정을 관리할 수 있어요"
 
 #: app/routes/($lang).my._index/components/albums-settings.tsx
 #: app/routes/($lang).my._index/components/works-settings.tsx
@@ -28556,6 +29937,11 @@ msgstr "스티커 광장"
 #: app/routes/($lang)._main.posts.$post._index/components/sticker-dialog.tsx
 msgid "保存日"
 msgstr "저장일"
+
+#: app/config.ts
+msgctxt "meta"
+msgid "開発予定"
+msgstr "개발 예정"
 
 #: app/routes/($lang)._main.about._index/route.tsx
 msgctxt "Related Links"
@@ -28623,6 +30009,11 @@ msgstr "숨김"
 msgid "企画を作る →"
 msgstr "기획 만들기 →"
 
+#: app/config.ts
+msgctxt "meta"
+msgid "最新・人気のAIフォト・3D作品の一覧です。実写風・3DのAI画像を、使われたモデルやプロンプトと一緒に探せます。"
+msgstr "최신 및 인기 AI 사진·3D 작품 목록이에요. 실사풍·3D AI 이미지를 사용된 모델 및 프롬프트와 함께 찾을 수 있어요."
+
 #: app/routes/($lang)._main.posts.$post._index/components/report-dialog.tsx
 msgid "詳細（任意）"
 msgstr "상세 내용(선택)"
@@ -28656,6 +30047,11 @@ msgstr "숨김 댓글"
 #: app/routes/($lang)._main.new.image/components/post-form-item-tags.tsx
 msgid "タグ自動生成"
 msgstr "태그 자동 생성"
+
+#: app/config.ts
+msgctxt "meta"
+msgid "毎日変わるお題に沿って投稿された、18歳以上の方向けのAIイラストの一覧です。今日のお題と過去のお題を見られます。"
+msgstr "매일 바뀌는 주제에 맞춰 게시된 18세 이상 사용자를 위한 AI 일러스트 목록이에요. 오늘의 주제와 지난 주제를 볼 수 있어요."
 
 #: app/routes/($lang)._main.new.image/components/text-editor.tsx
 msgid "太字"
@@ -28964,7 +30360,7 @@ msgstr "팔로잉"
 
 #: app/routes/($lang).generation._index/components/config-view/generation-config-sampler.tsx
 msgid "ノイズから絵を描いていく方法です。迷ったら「DPM++ 2M」のままで大丈夫です。"
-msgstr "노이즈에서 그림을 그려 나가는 방법이에요. 고민되면 「DPM++ 2M」 그대로 두셔도 괜찮아요."
+msgstr "노이즈에서 그림을 그려 나가는 방법이에요. 고민되면 ‘DPM++ 2M’ 그대로 두셔도 괜찮아요."
 
 #: app/routes/($lang)._main.promotion._index/components/promotion-guide-page.tsx
 msgid "プレミアムコインで（いつでも）"
@@ -29030,6 +30426,11 @@ msgstr "추천 취소"
 #: app/routes/($lang)._main.new.image/components/post-image-form-uploader.tsx
 msgid "PNG情報を取得と反映を実行しました、取得できない画像の場合は反映されないことがあります"
 msgstr "PNG 정보를 가져왔어요"
+
+#: app/config.ts
+msgctxt "meta"
+msgid "List of your bookmarked works"
+msgstr "북마크한 작품 목록"
 
 #: app/utils/login-flow.ts
 msgid "このアカウントは利用できません。お問い合わせください。"
@@ -29112,6 +30513,11 @@ msgstr "생성 화면에서 프롬프트를 써요"
 #: app/routes/($lang)._main.guideline/components/guideline-article.tsx
 msgid "使用したAIモデルの記載"
 msgstr "사용한 AI 모델 명시"
+
+#: app/config.ts
+msgctxt "meta"
+msgid "利用規約"
+msgstr "이용 약관"
 
 #: app/components/user/follow-relation-view.tsx
 msgid "フォローの一覧"
@@ -29210,6 +30616,11 @@ msgstr "이벤트 개요"
 msgid "重要なお知らせ"
 msgstr "중요 공지"
 
+#: app/routes/($lang)._main.gacha._index/route.tsx
+msgctxt "meta"
+msgid "ここでしか手に入らないアイコン枠・ヘッダー枠のガチャ。10 連は SR 以上 1 枠確定、200 回引くと好きな枠と交換できます。毎日 1 回目はお得。"
+msgstr "여기서만 얻을 수 있는 아이콘 프레임·헤더 프레임 가챠예요. 10연차는 SR 이상 1개 확정, 200번 뽑으면 원하는 프레임과 교환할 수 있어요. 매일 첫 번째는 더 저렴해요."
+
 #: app/routes/($lang).settings.profile/components/setting-profile-form.tsx
 msgid "プロフィールの上の方に出す作品です。それぞれ 3 つまで選べます。"
 msgstr "프로필 상단에 표시할 작품이에요. 각각 최대 3개까지 고를 수 있어요."
@@ -29229,7 +30640,7 @@ msgstr "받는 알림"
 
 #: app/routes/($lang).generation._index/components/generation-user-model-from-url.tsx
 msgid "LoRA「{loraName}」は {familyLabel} 用なので、モデルを「{modelName}」に切り替えました"
-msgstr "LoRA 「{loraName}」은(는) {familyLabel}용이라서 모델을 「{modelName}」(으)로 전환했어요"
+msgstr "LoRA ‘{loraName}’은(는) {familyLabel}용이라서 모델을 ‘{modelName}’(으)로 전환했어요"
 
 #: app/routes/($lang)._main._index/components/home-header-content-toggle.tsx
 msgid "表示する作品の対象年齢を切り替えます"
@@ -29322,7 +30733,7 @@ msgstr "자연"
 
 #: app/routes/($lang)._main.tags.$tag._index/components/tag-page-view.tsx
 msgid "「{tagLabel}」のAIイラストについて"
-msgstr "「{tagLabel}」 AI 일러스트 소개"
+msgstr "‘{tagLabel}’ AI 일러스트 소개"
 
 #: app/routes/($lang)._main.help._index/components/help-sections.ts
 msgid "もっと生成したいなら"
@@ -29495,6 +30906,11 @@ msgstr "프리미엄 코인은 받고, 무료 코인은 받지 않아요(응원 
 msgid "高クオリティな作品を"
 msgstr "고퀄리티 작품을"
 
+#: app/routes/($lang).events._index/route.tsx
+msgctxt "meta"
+msgid "{title} - AIイラストのイベント・コンテスト"
+msgstr "{title} - AI 일러스트 이벤트·콘테스트"
+
 #: app/routes/($lang)._main.rankings._index/components/ranking-header.tsx
 msgid "最高いいね数で順位付け"
 msgstr "최고 좋아요 수로 순위 결정"
@@ -29537,7 +30953,7 @@ msgstr "작품을 정리하고 새로 시작하고 싶다"
 
 #: app/routes/($lang)._main.promotion._index/components/promotion-guide-page.tsx
 msgid "作品の「関連リンク」に入れたページへのボタンが付きます（作品集・ショップ・依頼の受付など）"
-msgstr "작품의 「관련 링크」에 넣은 페이지로 가는 버튼이 붙어요(포트폴리오·숍·의뢰 접수 등)"
+msgstr "작품의 ‘관련 링크’에 넣은 페이지로 가는 버튼이 붙어요(포트폴리오·숍·의뢰 접수 등)"
 
 #: app/components/book-reader/book-reader.tsx
 msgid "ページの表示"
@@ -29570,9 +30986,14 @@ msgstr "가끔"
 msgid "宣伝枠に出せませんでした"
 msgstr "홍보 슬롯에 올리지 못했어요"
 
+#: app/config.ts
+msgctxt "meta"
+msgid "コミュニティガイドライン"
+msgstr "커뮤니티 가이드라인"
+
 #: app/routes/($lang)._main.search/components/search-page-header.tsx
 msgid "タイトル・説明に「{searchQuery}」を含む作品 {worksCountText}件"
-msgstr "제목·설명에 「{searchQuery}」을(를) 포함한 작품 {worksCountText}건"
+msgstr "제목·설명에 ‘{searchQuery}’을(를) 포함한 작품 {worksCountText}건"
 
 #. placeholder {0}: images.otherCount
 #: app/routes/($lang).generation._index/components/config-view/generation-config-output.tsx
@@ -29620,6 +31041,11 @@ msgstr "음, 찾지 못했어요… 더 짧은 단어로 검색해 볼까요?"
 #: app/routes/($lang)._main.generation.about/components/generation-about-plan-section.tsx
 msgid "まずは無料で生成"
 msgstr "무료로 체험하기"
+
+#: app/routes/($lang)._main.tags.$tag._index/route.tsx
+msgctxt "meta"
+msgid "{tag}のAIイラスト・画像 {count}件（{page}ページ目）"
+msgstr "{tag} AI 일러스트·이미지 {count}건({page}페이지)"
 
 #: app/routes/($lang)._main.search/components/search-users-panel.tsx
 msgid "入賞数"
@@ -29789,7 +31215,7 @@ msgstr "사용 코인 {0}"
 
 #: app/routes/($lang)._main.promotion._index/components/promotion-guide-page.tsx
 msgid "7日間、トップの「おすすめ作品」の一覧の先頭に、PR の印付きで表示されます"
-msgstr "7일 동안 홈의 「추천 작품」 목록 맨 앞에 PR 표시와 함께 표시돼요"
+msgstr "7일 동안 홈의 ‘추천 작품’ 목록 맨 앞에 PR 표시와 함께 표시돼요"
 
 #: app/routes/($lang)._main.new.image/components/post-form-header.tsx
 msgctxt "Post your work"
@@ -29848,6 +31274,11 @@ msgstr "상태 페이지"
 #: app/routes/($lang)._main.invite/components/invite-guest-panel.tsx
 msgid "登録は無料です。リンクを友だちに送るだけで、コインを受け取れます。"
 msgstr "무료예요. 친구에게 링크를 보내고 코인을 받으세요."
+
+#: app/routes/($lang).events._index/route.tsx
+msgctxt "meta"
+msgid "Aipictors の{title}。イベントのタグを付けて投稿すると、AIイラストのイベント・コンテストに参加できます。"
+msgstr "Aipictors의 {title}. 이벤트 태그를 달아 게시하면 AI 일러스트 이벤트·콘테스트에 참가할 수 있어요."
 
 #: app/components/leave-survey-fields.tsx
 msgid "（任意）"
@@ -29926,6 +31357,11 @@ msgstr "첫 페이지로"
 #: app/routes/($lang)._main.plus._index/components/pass-plan-description.tsx
 msgid "特典をたたむ"
 msgstr "혜택 접기"
+
+#: app/routes/($lang)._main.collections.$collection/route.tsx
+#~ msgctxt "meta"
+#~ msgid "コレクション"
+#~ msgstr "컬렉션"
 
 #: app/utils/pictor-chan-lines.ts
 msgid "URL をすみずみまで探したのですが、見つかりませんでした…ごめんなさい！"
@@ -30050,7 +31486,7 @@ msgstr "내 의뢰"
 
 #: app/routes/($lang).generation._index/components/config-view/generation-config-view.tsx
 msgid "モデルで絵柄が変わります。「モデルを管理」から自分のモデルのアップロードや整理ができます。"
-msgstr "모델에 따라 그림체가 달라져요. 「모델 관리」에서 내 모델을 업로드하거나 정리할 수 있어요."
+msgstr "모델에 따라 그림체가 달라져요. ‘모델 관리’에서 내 모델을 업로드하거나 정리할 수 있어요."
 
 #: app/routes/($lang)._main.users.$user._index/components/user-profile-mode-switch.tsx
 msgid "R18 の作品 {countText} 件は R18 のページで見られます"
@@ -30175,7 +31611,7 @@ msgstr "이 이미지의 프롬프트에 배경 태그가 없어요"
 
 #: app/routes/($lang).generation._index/components/config-view/generation-config-control-net.tsx
 msgid "サムネを押すと「参考画像 → 抽出 → 生成結果」の見本が出ます。画像を入れたあとで手法を選びます。"
-msgstr "썸네일을 누르면 「참고 이미지 → 추출 → 생성 결과」 예시가 표시돼요. 이미지를 넣은 뒤 방식을 선택하세요."
+msgstr "썸네일을 누르면 ‘참고 이미지 → 추출 → 생성 결과’ 예시가 표시돼요. 이미지를 넣은 뒤 방식을 선택하세요."
 
 #: app/components/verification-dialog.tsx
 msgid "本人確認できませんでした。しばらくしてからお試しください。"
@@ -30205,6 +31641,11 @@ msgstr "표시"
 #: app/routes/events.wakiaiai/route.tsx
 msgid "AI TEC AI PICTURES様、erot様、haru@t2i(@3724_haru)様、KAMO@AI様、KarmaNeko様、nawashi様、Ozmo/AIart様、roiyaruRIZ様、sk panda様、STIS様、うほうほめもたろう様、える様、がーすー様、かけうどん様、かすみ様、さとー様、せぴぃ様、のとろ様、ミカエル翔@ShoSecAI様、花笠万夜様、街のパン屋さん様、甘党坊主様、京すけ様、呉春華様、今日桔梗様、沙乱・さみだれNFT様、神音様、猫黒夏躯様、白うさ王国観光課様、緋鏡悠様、碧燕工房様"
 msgstr "AI TEC AI PICTURES 님, erot 님, haru@t2i(@3724_haru) 님, KAMO@AI 님, KarmaNeko 님, nawashi 님, Ozmo/AIart 님, roiyaruRIZ 님, sk panda 님, STIS 님, Uhuhomemotaro 님, El 님, Garsuu 님, Kakeudon 님, Kasumi 님, Sato 님, Sepii 님, Notoro 님, Michael Sho@ShoSecAI 님, Manya Hanagasa 님, Town Bakery 님, Sweet Monk 님, Kyousuke 님, Kure Haruka 님, Kyou Kikyō 님, Saran/SamidareNFT 님, Kamine 님, Nekokuro Natsu 님, Shiro Usagi Kingdom Tourism 님, Hikagami Yuu 님, Hekien Koubou 님"
+
+#: app/config.ts
+msgctxt "meta"
+msgid "週間ランキング"
+msgstr "주간 랭킹"
 
 #: app/routes/($lang)._main.plus._index/components/plus-form.tsx
 msgid "休止を取り消しました。これまでどおり続きます。"
@@ -30376,6 +31817,11 @@ msgstr "스페이스 / 클릭으로 시작"
 msgid "ここから先はログインが必要みたい。"
 msgstr "계속하려면 로그인이 필요한 것 같아요."
 
+#: app/config.ts
+msgctxt "meta"
+msgid "R18 AIイラスト"
+msgstr "R18 AI 일러스트"
+
 #: app/routes/($lang).generation._index/components/task-view/generation-task-details-view.tsx
 msgid "履歴に関する操作が可能です"
 msgstr "기록과 관련된 작업을 할 수 있어요"
@@ -30481,6 +31927,11 @@ msgstr "광고 편집"
 #: app/routes/($lang).settings.profile/components/avatar-frame-studio.tsx
 msgid "コインを増やす"
 msgstr "코인 충전"
+
+#: app/config.ts
+msgctxt "meta"
+msgid "みんなが作ったAIイラストのスタンプを探して、作品のコメントで使えます。作成ツールや手元の画像からスタンプを作って公開することもできます。"
+msgstr "모두가 만든 AI 일러스트 스티커를 찾아 작품 댓글에 사용할 수 있어요. 제작 도구나 가지고 있는 이미지로 스티커를 만들어 공개할 수도 있어요."
 
 #: app/routes/($lang).requests.open.$id/route.tsx
 #: app/routes/($lang).requests.open.new/route.tsx
@@ -30596,6 +32047,11 @@ msgstr "특징"
 #: app/routes/($lang).r._index/components/sensitive-display-settings.tsx
 msgid "タグのミュート"
 msgstr "태그 뮤트"
+
+#: app/routes/($lang)._main.guides._index/route.tsx
+#~ msgctxt "meta"
+#~ msgid "AIイラストの作り方ガイド｜呪文・モデル・投稿のしかた"
+#~ msgstr "AI 일러스트 만드는 법 가이드｜프롬프트·모델·게시 방법"
 
 #: app/components/mosaic-editor.tsx
 msgid "ブラシの太さ"
@@ -30879,6 +32335,16 @@ msgctxt "Decided"
 msgid "決定"
 msgstr "확정"
 
+#: app/config.ts
+msgctxt "meta"
+msgid "推薦作品一覧"
+msgstr "추천 작품 목록"
+
+#: app/config.ts
+msgctxt "meta"
+msgid "You can configure your tag mute settings"
+msgstr "태그 뮤트를 설정할 수 있어요"
+
 #: app/routes/($lang)._main.models.$model/components/ai-model-detail-section.tsx
 #: app/routes/($lang)._main.models.lora.$name/components/official-lora-article.tsx
 msgid "公開日"
@@ -30911,6 +32377,11 @@ msgstr "제목을 입력해 주세요"
 #: app/routes/($lang).generation._index/components/submission-view/lite-day-trial-followup-dialog.tsx
 msgid "2か月目から¥480/月（税込）"
 msgstr "2개월째부터 ¥480/월(세금 포함)"
+
+#: app/config.ts
+msgctxt "meta"
+msgid "使い方ガイド｜ぴくたーちゃんの4コマでわかる投稿・AI生成・推し・換金"
+msgstr "사용 가이드｜Pictor-chan의 4컷 만화로 알아보는 게시·AI 생성·응원·환전"
 
 #: app/routes/($lang)._main.help._index/components/help-sections.ts
 msgid "投稿した作品の年齢区分が R18 などに変わっていました"
@@ -30969,7 +32440,7 @@ msgstr "응원"
 
 #: app/routes/($lang).generation._index/components/generation-seo-section.tsx
 msgid "できます。プロンプト欄の「日本語で入力」をオンにすると、日本語の文章からプロンプトを作って生成します。キーワード一覧から選んで組み立てることもできます。"
-msgstr "네. 프롬프트란의 「일본어로 입력」을 켜면 일본어 문장으로 프롬프트를 만들어 생성해요. 키워드 목록에서 골라 조합할 수도 있어요."
+msgstr "네. 프롬프트란의 ‘일본어로 입력’을 켜면 일본어 문장으로 프롬프트를 만들어 생성해요. 키워드 목록에서 골라 조합할 수도 있어요."
 
 #: app/routes/($lang)._main.themes.proposals.new/route.tsx
 msgctxt "S"
@@ -31130,6 +32601,11 @@ msgstr "다시 활성화하면 프로필, 작품, 댓글이 다시 다른 사람
 msgid "達成でもらえる"
 msgstr "보상"
 
+#: app/config.ts
+msgctxt "meta"
+msgid "AIpictorsの歩みと展望 - これまでの軌跡と今後の開発計画"
+msgstr "Aipictors의 발자취와 전망 - 그동안의 궤적과 향후 개발 계획"
+
 #: app/routes/($lang)._main.posts.$post._index/components/add-sticker-dialog.tsx
 msgid "画像を選ぶ"
 msgstr "이미지 선택"
@@ -31151,6 +32627,11 @@ msgstr "주황·파랑·초록 머리가 트레이드마크. 모두의 작품을
 #: app/routes/($lang).r.users.$user._index/components/user-fanza-items-section.tsx
 msgid "FANZA で販売中"
 msgstr "FANZA에서 판매 중"
+
+#: app/routes/($lang).events._index/route.tsx
+msgctxt "meta"
+msgid "Aipictors の{title}。{names}。イベントのタグを付けて投稿すると、AIイラストのイベント・コンテストに参加できます。"
+msgstr "Aipictors의 {title}. {names}. 이벤트 태그를 달아 게시하면 AI 일러스트 이벤트·콘테스트에 참가할 수 있어요."
 
 #: app/components/sensitive/sensitive-age-gate.tsx
 msgid "Aipictors は AI で作ったイラストの投稿・生成サイトです。"
@@ -31244,6 +32725,11 @@ msgstr "무료 코인을 먼저 사용하고, 부족한 만큼 프리미엄 코�
 #: app/lib/requests-api.ts
 msgid "納期を過ぎるまでキャンセルできません"
 msgstr "납기일이 지나기 전에는 취소할 수 없어요"
+
+#: app/config.ts
+msgctxt "meta"
+msgid "AI evaluation monthly ranking information"
+msgstr "AI 평가 월간 랭킹 정보"
 
 #. placeholder {0}: request.deliveryDays
 #: app/routes/($lang).requests.$request/route.tsx

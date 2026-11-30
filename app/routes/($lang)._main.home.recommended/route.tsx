@@ -1,3 +1,4 @@
+import { msg } from "@lingui/core/macro"
 import { useLingui } from "@lingui/react/macro"
 import { useQuery } from "@apollo/client/index"
 import type {
@@ -18,10 +19,11 @@ const PER_PAGE = 32
 export const meta: MetaFunction = (props) => {
   return createMeta(
     {
-      title: "推薦作品一覧",
-      enTitle: "Recommended Works",
-      description: "ユーザから推薦された作品一覧です。",
-      enDescription: "A list of works recommended by users.",
+      title: msg({ message: "推薦作品一覧", context: "meta recommended" }),
+      description: msg({
+        message: "ユーザから推薦された作品一覧です。",
+        context: "meta",
+      }),
     },
     undefined,
     props.params.lang,

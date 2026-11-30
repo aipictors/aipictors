@@ -284,7 +284,7 @@ export default function Work() {
       {
         "@type": "ListItem",
         position: 2,
-        name: usesEnglishContent(lang) ? "R18" : "R18",
+        name: "R18",
         item: `${baseUrl}/r`,
       },
       {

@@ -1,3 +1,5 @@
+import { getLinguiI18n } from "~/lib/i18n/lingui"
+import { msg } from "@lingui/core/macro"
 import {
   type HeadersFunction,
   json,
@@ -351,7 +353,9 @@ export default function Work() {
       {
         "@type": "ListItem",
         position: 2,
-        name: usesEnglishContent(lang) ? "Works" : "作品",
+        name: getLinguiI18n(toLocaleFromLang(lang))._(
+          msg({ message: "作品", context: "meta" }),
+        ),
         item: `${baseUrl}/posts`,
       },
       {

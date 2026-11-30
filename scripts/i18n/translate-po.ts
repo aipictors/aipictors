@@ -3,8 +3,9 @@
  *
  *   bun scripts/i18n/translate-po.ts tm <言語> <下訳の JSON>          # 以前の別方式の訳（messageId(日本語, 英語) → 訳）から引ける分を入れる
  *   bun scripts/i18n/translate-po.ts export <言語> <出力先> [--size 200]  # 訳のない文を JSON に分けて書き出す
+ *   bun scripts/i18n/translate-po.ts review-export <言語> <出力先> [--size 250]  # 入っている訳を見直す用に全部書き出す（current に今の訳）
  *   bun scripts/i18n/translate-po.ts import <言語> <訳の JSON>...       # 訳（{ キー: 訳 }）を確かめて入れる
- *   bun scripts/i18n/translate-po.ts check-file <言語> <書き出した JSON> <訳の JSON>...  # 訳の JSON を PO に入れる前に確かめる
+ *   bun scripts/i18n/translate-po.ts check-file <言語> <書き出した JSON> <訳の JSON>... [--changed-only]  # 訳の JSON を PO に入れる前に確かめる（--changed-only は直した文だけの JSON）
  *   bun scripts/i18n/translate-po.ts normalize <言語>                    # 入っている訳の表記を用語集にそろえる
  *   bun scripts/i18n/translate-po.ts verify [言語...]                    # 全部の訳の変数・形・かなの残り・用語集を確かめる
  *
@@ -23,12 +24,12 @@ import { compileMessage } from "@lingui/message-utils/compileMessage"
 import { entryKey, type PoEntry, readPo, writePoTranslations } from "./po-file"
 
 const ROOT = join(import.meta.dir, "..", "..")
-const poPath = (locale: string) =>
+export const poPath = (locale: string) =>
   join(ROOT, "app", "locales", locale, "messages.po")
 const GLOSSARY_PATH = join(import.meta.dir, "glossary.json")
 
 /** export・import で文を指すキー（msgctxt と msgid から作る短い ID） */
-const shortKey = (entry: { context: string | null; msgid: string }) =>
+export const shortKey = (entry: { context: string | null; msgid: string }) =>
   createHash("sha1").update(entryKey(entry)).digest("hex").slice(0, 10)
 
 /** 表示したときに埋める変数の名前（plural・select の中も含む）と、plural・select の形 */
@@ -92,13 +93,15 @@ export const checkTranslation = (msgid: string, translation: string) => {
 /**
  * 訳の表記をそろえる（用語集の固定の表記）。下訳には日本語のまま残ったマスコットの名前・中黒があった
  */
-const glossary = JSON.parse(readFileSync(GLOSSARY_PATH, "utf8")) as {
+export const glossary = JSON.parse(readFileSync(GLOSSARY_PATH, "utf8")) as {
   fixed: { ja: string; [locale: string]: string }[]
   keepJapanese: string[]
+  terms: { ja: string; [locale: string]: string }[]
+  style: Record<string, string>
 }
 
 /** 日本語のまま残してよいもの（改ページの記号・タグ名）を除いた文 */
-const withoutKeptJapanese = (text: string) =>
+export const withoutKeptJapanese = (text: string) =>
   glossary.keepJapanese.reduce((rest, kept) => rest.split(kept).join(""), text)
 
 export const normalizeTranslation = (locale: string, text: string) => {
@@ -111,8 +114,11 @@ export const normalizeTranslation = (locale: string, text: string) => {
   next = next.replace(/ぴくたーちゃん/g, "Pictor-chan")
   // 台湾の文では中黒を使わない
   // （行頭の箇条書きの・は残す）
-  if (locale === "zh-Hant")
+  if (locale === "zh-Hant") {
     next = next.replace(/(?<=\S)[ \t]*・[ \t]*(?=\S)/g, "、")
+    // コインは「金幣」（免費金幣・進階金幣）。「幣」だけ・「代幣」にしない（貨幣はそのまま）
+    next = next.replace(/(?<![金貨])代?幣/g, "金幣")
+  }
   return next.replace(
     /\uE000(\d+)\uE000/g,
     (_, index: string) => kept[Number(index)],
@@ -120,7 +126,7 @@ export const normalizeTranslation = (locale: string, text: string) => {
 }
 
 /** 訳に残った日本語のかな（マスコットの名前などの訳し忘れ） */
-const KANA = /[\u3040-\u309f\u30a0-\u30fa\u30fc-\u30ff]/
+export const KANA = /[\u3040-\u309f\u30a0-\u30fa\u30fc-\u30ff]/
 
 const enMessages = () => {
   const map = new Map<string, string>()
@@ -219,9 +225,16 @@ const placeholderHints = (entry: PoEntry) =>
     .filter((comment) => comment.startsWith("placeholder "))
     .map((comment) => comment.replace(/^placeholder /, ""))
 
-const runExport = (locale: string, outDir: string, size: number) => {
+const runExport = (
+  locale: string,
+  outDir: string,
+  size: number,
+  review = false,
+) => {
   const en = enMessages()
-  const pending = activeEntries(locale).filter((entry) => entry.msgstr === "")
+  const pending = activeEntries(locale).filter(
+    (entry) => review || entry.msgstr === "",
+  )
   // 同じ画面の文が同じ組に入るように、使っているファイルの順に並べる
   pending.sort((a, b) =>
     (a.references[0] ?? "").localeCompare(b.references[0] ?? ""),
@@ -239,6 +252,7 @@ const runExport = (locale: string, outDir: string, size: number) => {
           ? { placeholders: placeholderHints(entry) }
           : {}),
         file: (entry.references[0] ?? "").replace(/^app\/routes\//, ""),
+        ...(review ? { current: entry.msgstr } : {}),
       }
     }
     batch++
@@ -248,7 +262,7 @@ const runExport = (locale: string, outDir: string, size: number) => {
     )
   }
   console.log(
-    `${locale}: 訳のない ${pending.length} 件を ${batch} 個に分けて ${outDir} へ`,
+    `${locale}: ${review ? "" : "訳のない "}${pending.length} 件を ${batch} 個に分けて ${outDir} へ`,
   )
 }
 
@@ -319,6 +333,7 @@ const runCheckFile = (
   locale: string,
   inputPath: string,
   outputPaths: string[],
+  changedOnly = false,
 ) => {
   const input = JSON.parse(readFileSync(inputPath, "utf8")) as Record<
     string,
@@ -332,6 +347,7 @@ const runCheckFile = (
   for (const [key, item] of Object.entries(input)) {
     const value = output[key]
     if (typeof value !== "string") {
+      if (changedOnly && value === undefined) continue
       problems.push(`${key}\t訳がない`)
       continue
     }
@@ -404,15 +420,19 @@ if (import.meta.main) {
   const [command, ...args] = process.argv.slice(2)
   const sizeIndex = args.indexOf("--size")
   const size = sizeIndex === -1 ? 200 : Number(args.splice(sizeIndex, 2)[1])
+  const changedOnlyIndex = args.indexOf("--changed-only")
+  if (changedOnlyIndex !== -1) args.splice(changedOnlyIndex, 1)
 
   if (command === "tm" && args.length === 2) {
     runTm(args[0], args[1])
   } else if (command === "export" && args.length === 2) {
     runExport(args[0], args[1], size)
+  } else if (command === "review-export" && args.length === 2) {
+    runExport(args[0], args[1], size, true)
   } else if (command === "import" && args.length >= 2) {
     runImport(args[0], args.slice(1))
   } else if (command === "check-file" && args.length >= 3) {
-    runCheckFile(args[0], args[1], args.slice(2))
+    runCheckFile(args[0], args[1], args.slice(2), changedOnlyIndex !== -1)
   } else if (command === "normalize" && args.length === 1) {
     runNormalize(args[0])
   } else if (command === "verify") {
@@ -421,7 +441,7 @@ if (import.meta.main) {
     console.log(
       readFileSync(import.meta.path, "utf8")
         .split("\n")
-        .slice(1, 9)
+        .slice(1, 11)
         .join("\n"),
     )
     process.exit(1)

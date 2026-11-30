@@ -1,3 +1,5 @@
+import { msg } from "@lingui/core/macro"
+import { getLinguiI18nForLang } from "~/lib/i18n/lingui"
 import type {
   HeadersFunction,
   LoaderFunctionArgs,
@@ -82,17 +84,35 @@ export const meta: MetaFunction<typeof loader> = (props) => {
     .filter((name): name is string => name !== null)
     .slice(0, 6)
     .join(", ")
+  const i18n = getLinguiI18nForLang(props.params.lang)
   return createMeta(
     { ...META.TAGS, isIndex: !isSensitive },
     {
       title: isSensitive ? "R18 のタグ一覧" : "タグ一覧・人気のタグ",
-      enTitle: isSensitive ? "Sensitive tags" : "Tags",
+      enTitle: i18n._(
+        isSensitive
+          ? msg({ message: "R18 のタグ一覧", context: "meta" })
+          : msg({ message: "タグ一覧・人気のタグ", context: "meta" }),
+      ),
       description: `AIイラストを人気のタグ・いま増えているタグから探せます。${
         sample ? `${sample}など、` : ""
       }タグごとにAIイラスト・AI画像の一覧を見られます。`,
-      enDescription: `Browse AI illustrations by popular and trending tags on Aipictors${
-        !isSensitive && enSample ? `, such as ${enSample}` : ""
-      }.`,
+      enDescription: i18n._(
+        !isSensitive && enSample
+          ? {
+              ...msg({
+                message:
+                  "AIイラストを人気のタグ・いま増えているタグから探せます。{sample}など、タグごとにAIイラスト・AI画像の一覧を見られます。",
+                context: "meta",
+              }),
+              values: { sample: enSample },
+            }
+          : msg({
+              message:
+                "AIイラストを人気のタグ・いま増えているタグから探せます。タグごとにAIイラスト・AI画像の一覧を見られます。",
+              context: "meta",
+            }),
+      ),
       url:
         props.data?.hotTags?.[0]?.thumbnailUrl ??
         props.data?.popularTags?.[0]?.thumbnailUrl ??
