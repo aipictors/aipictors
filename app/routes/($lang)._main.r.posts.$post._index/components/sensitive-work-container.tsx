@@ -286,7 +286,7 @@ export function SensitiveWorkContainer(props: Props) {
               <WorkAlbumCard album={workForArticle.album} />
             )}
             {!isSubscriptionUser && (
-              <div className="md:hidden">
+              <div className="aip-ad-free-hide md:hidden">
                 <DlsiteAffiliateCard tags={tags} source="r_post_mobile" />
               </div>
             )}
@@ -363,7 +363,9 @@ export function SensitiveWorkContainer(props: Props) {
                     </div>
                   )}
                 {!isSubscriptionUser && (
-                  <DlsiteAffiliateCard tags={tags} source="r_post_side" />
+                  <div className="aip-ad-free-hide">
+                    <DlsiteAffiliateCard tags={tags} source="r_post_side" />
+                  </div>
                 )}
                 {newComments.length > 0 ? (
                   <HomeNewCommentsSection comments={newComments} isSensitive />

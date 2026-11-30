@@ -5,6 +5,7 @@ import {
   toR18FallbackPath,
 } from "~/utils/content-mode"
 import { SIDEBAR_STATE_INLINE_SCRIPT } from "~/utils/sidebar-state"
+import { AD_FREE_INLINE_SCRIPT } from "~/utils/ad-free-state"
 import { installWorkThumbnailHints } from "~/utils/work-thumbnail-hint"
 import "react-photo-view/dist/react-photo-view.css"
 
@@ -722,6 +723,11 @@ export function Layout(props: Props): React.ReactNode {
           // PC のサイドバーをたたんでいる人の余白を描画前に決める（app/utils/sidebar-state.ts）
           // biome-ignore lint/security/noDangerouslySetInnerHtml: 固定の短いスクリプト
           dangerouslySetInnerHTML={{ __html: SIDEBAR_STATE_INLINE_SCRIPT }}
+        />
+        <script
+          // 最近サブスクだった人には広告などの枠を描画前から出さない（app/utils/ad-free-state.ts）
+          // biome-ignore lint/security/noDangerouslySetInnerHtml: 固定の短いスクリプト
+          dangerouslySetInnerHTML={{ __html: AD_FREE_INLINE_SCRIPT }}
         />
         <script
           // ヘッダーの「全年齢 / R18」の選択を描画前に決める（app/utils/content-mode.ts）

@@ -7,6 +7,8 @@ import { useContext, useEffect, useRef, useState } from "react"
 import { config } from "~/config"
 import { AuthContext } from "~/contexts/auth-context"
 import { Link } from "~/lib/app/locale-router"
+import { cn } from "~/lib/utils"
+import { AD_FREE_STORAGE_KEY } from "~/utils/ad-free-state"
 
 type Props = {
   /**
@@ -36,7 +38,6 @@ type Props = {
 
 const SCRIPT_ID = "aipictors-adsbygoogle"
 
-const AD_FREE_STORAGE_KEY = "aipictors-ad-free-until"
 const AD_FREE_REMEMBER_MS = 3 * 24 * 60 * 60 * 1000
 
 const rememberAdFree = () => {
@@ -177,11 +178,12 @@ function AdSlotInner(props: Props) {
     return () => observer.disconnect()
   }, [isNear])
 
-  // 大きさを固定した枠（画面の上の方）は、確認中も場所を取っておく（出てからずれないように）
+  // 大きさを固定した枠（画面の上の方）は、確認中も場所を取っておく（出てからずれないように）。
+  // 最近サブスクだった人は描画前に隠す（app/utils/ad-free-state.ts）
   if (visibility === "unknown" && props.enabled && props.fixedSize) {
     return (
       <div
-        className={props.className}
+        className={cn(props.className, "aip-ad-free-hide")}
         style={{ height: props.fixedSize.height + 20 }}
       />
     )

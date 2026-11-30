@@ -508,7 +508,8 @@ function HomeHeader(props: Props) {
                 <span className="whitespace-nowrap font-bold text-xl">
                   {title}
                 </span>
-                <PlanLogoBadge className="ml-1" />
+                {/* 見えない控え（hasSidebarBrand）ではプランの印を出さない。プランが届いてから幅が増え、検索欄が右へずれていた */}
+                {!props.hasSidebarBrand && <PlanLogoBadge className="ml-1" />}
               </div>
             </Button>
           )}

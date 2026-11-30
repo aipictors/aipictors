@@ -1144,3 +1144,11 @@ html[data-theme="dark-violet"] {
     visibility: hidden;
   }
 }
+
+/**
+ * 最近サブスクだった人には、広告・DLsite・プランの案内の枠を描画前から出さない（app/utils/ad-free-state.ts）。
+ * サーバーはプランが分からないので枠を出して描画し、プランが届いてから消して右の列が上へずれていた（CLS）
+ */
+html[data-aip-ad-free] .aip-ad-free-hide {
+  display: none;
+}

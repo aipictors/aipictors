@@ -359,7 +359,10 @@ export function WorkContainer(props: Props) {
             />
             {/* R15 など Google 広告を出せない作品では、同じ場所にプランの案内を出す */}
             {!isAdAllowed && !isSubscriptionUser && (
-              <PlusUpsellCard className="w-full" source="work_side_noad" />
+              <PlusUpsellCard
+                className="aip-ad-free-hide w-full"
+                source="work_side_noad"
+              />
             )}
             <div className="flex w-full flex-col space-y-4">
               <div className="relative grid gap-4">
