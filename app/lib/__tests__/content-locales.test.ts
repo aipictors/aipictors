@@ -1,6 +1,11 @@
 import { describe, expect, test } from "bun:test"
 import { parse, print } from "graphql"
-import { addContentLocales, contentLocalesFor } from "~/lib/content-locales"
+import {
+  addContentLocale,
+  addContentLocales,
+  contentLocalesFor,
+} from "~/lib/content-locales"
+import { createContentText } from "~/hooks/use-content-text"
 
 describe("contentLocalesFor", () => {
   test("画面の言語と英語の分だけ", () => {
@@ -24,5 +29,29 @@ describe("addContentLocales", () => {
     expect(printed).toContain('descriptionTranslations(locales: ["ko"])')
     expect(printed.match(/titleTranslations\(locales/g)?.length).toBe(2)
     expect(printed).toContain("title\n")
+  })
+})
+
+describe("addContentLocale", () => {
+  test("localizedTagNames に画面の言語を足す（書いてあればそのまま）", () => {
+    const document = parse(`
+      query Work { work { tagNames localizedTagNames enTagNames }
+        other: work { localizedTagNames(locale: "fr") } }
+    `)
+    const printed = print(addContentLocale(document, "ko"))
+    expect(printed).toContain('localizedTagNames(locale: "ko")')
+    expect(printed).toContain('localizedTagNames(locale: "fr")')
+    expect(printed).toContain("tagNames\n")
+  })
+})
+
+describe("createContentText の tag", () => {
+  test("API の localizedTagNames があればそれ、日本語の画面は元の名前", () => {
+    expect(createContentText("ko").tag("猫", "cat", null, "고양이")).toBe(
+      "고양이",
+    )
+    expect(createContentText("ko").tag("ロリ", null, null, null)).toBeNull()
+    expect(createContentText("ko").tag("猫", "cat")).toBe("cat")
+    expect(createContentText("ja").tag("猫", "cat", null, "cat")).toBe("猫")
   })
 })

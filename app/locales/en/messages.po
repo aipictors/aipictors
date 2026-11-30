@@ -17391,7 +17391,7 @@ msgstr "What kind of story shall we read today?"
 #: app/routes/($lang)._main.posts.$post._index/components/work-article.tsx
 #: app/routes/($lang)._main.posts.$post.draft/components/draft-work-article.tsx
 msgid "参照生成する"
-msgstr "Generate reference"
+msgstr "Generate from this work"
 
 #: app/routes/($lang).settings._index/components/settings-navigation.tsx
 msgid "コイン・サポート"

@@ -17387,7 +17387,7 @@ msgstr "Vad för slags berättelse ska vi läsa i dag?"
 #: app/routes/($lang)._main.posts.$post._index/components/work-article.tsx
 #: app/routes/($lang)._main.posts.$post.draft/components/draft-work-article.tsx
 msgid "参照生成する"
-msgstr "Generera referens"
+msgstr "Generera utifrån detta verk"
 
 #: app/routes/($lang).settings._index/components/settings-navigation.tsx
 msgid "コイン・サポート"

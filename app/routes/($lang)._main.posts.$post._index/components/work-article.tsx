@@ -80,6 +80,15 @@ export function WorkArticle(props: Props) {
       props.work.enTagNames?.[index] ?? null,
     ]),
   )
+  // タグ名 → 画面の言語の名前（API の localizedTagNames。取っていなければ英語名から決める）
+  const localizedTagNames = props.work.localizedTagNames
+    ? new Map(
+        props.work.tagNames.map((name, index) => [
+          name,
+          props.work.localizedTagNames?.[index] ?? null,
+        ]),
+      )
+    : undefined
 
   const [isDescriptionExpanded, setIsDescriptionExpanded] = useState(false)
 
@@ -418,6 +427,7 @@ export function WorkArticle(props: Props) {
             postId={props.work.id}
             tagNames={tagNames}
             enTagNames={enTagNames}
+            localizedTagNames={localizedTagNames}
             setTagNames={setTagNames}
             isEditable={props.work.isTagEditable}
           />

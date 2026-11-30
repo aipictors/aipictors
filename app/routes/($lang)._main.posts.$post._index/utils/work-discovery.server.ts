@@ -1,5 +1,6 @@
 import { type FragmentOf, graphql } from "gql.tada"
 import { PhotoAlbumWorkFragment } from "~/components/responsive-photo-works-album"
+import { LOCALES } from "~/lib/i18n/locales"
 import { loaderClient } from "~/lib/loader-client"
 import {
   type DiscoveryRating,
@@ -25,6 +26,7 @@ const workDiscoverySharedQuery = graphql(
     $isSensitive: Boolean!
     $awardsWhere: WorkAwardsWhereInput!
     $olderAwardsWhere: WorkAwardsWhereInput!
+    $tagLocales: [String!]
   ) {
     newWorks: works(offset: 0, limit: 24, where: $newWhere) {
       ...PhotoAlbumWork
@@ -32,10 +34,18 @@ const workDiscoverySharedQuery = graphql(
     hotTags @skip(if: $isSensitive) {
       name
       enName
+      nameTranslations(locales: $tagLocales) {
+        locale
+        text
+      }
     }
     hotSensitiveTags @include(if: $isSensitive) {
       name
       enName
+      nameTranslations(locales: $tagLocales) {
+        locale
+        text
+      }
     }
     workAwards(offset: 0, limit: 20, where: $awardsWhere) {
       id
@@ -91,6 +101,8 @@ type DiscoveryTarget = {
   tagNames: string[]
   /** tagNames と同じ順の英語名 */
   enTagNames?: (string | null)[]
+  /** tagNames と同じ順の画面の言語の名前（API の localizedTagNames） */
+  localizedTagNames?: (string | null)[]
   dailyTheme: {
     id: string
     title: string
@@ -105,6 +117,8 @@ type SharedSection = {
   hotTagNames: string[]
   /** hotTagNames と同じ順の英語名（項目を足す前のキャッシュにはない） */
   hotTagEnNames?: (string | null)[]
+  /** hotTagNames と同じ順の名前の訳。全言語の分（キャッシュを言語で分けないため。項目を足す前のキャッシュにはない） */
+  hotTagTranslations?: ({ locale: string; text: string }[] | null)[]
   awardWorks: DiscoveryWork[]
   olderAwardWorks: DiscoveryWork[]
 }
@@ -204,9 +218,15 @@ export async function fetchWorkDiscovery(
       ? null
       : (work.enTagNames?.[work.tagNames.indexOf(tagName)] ?? null)
 
+  const tagLocalizedName =
+    tagName === null || work.localizedTagNames === undefined
+      ? undefined
+      : (work.localizedTagNames[work.tagNames.indexOf(tagName)] ?? null)
+
   const empty: WorkDiscovery = {
     tagName,
     tagEnName,
+    tagLocalizedName,
     tagWorks: [],
     awardDate,
     awardWorks: [],
@@ -257,6 +277,7 @@ export async function fetchWorkDiscovery(
             isSensitive,
             awardsWhere: { ...awardDate, isSensitive },
             olderAwardsWhere: { ...olderAwardDate, isSensitive },
+            tagLocales: LOCALES.map((locale) => locale.code),
           },
         })
         const hotTags = isSensitive
@@ -267,6 +288,9 @@ export async function fetchWorkDiscovery(
             newWorks: toWorks(resp.data.newWorks),
             hotTagNames: hotTags.map((tag) => tag.name),
             hotTagEnNames: hotTags.map((tag) => tag.enName ?? null),
+            hotTagTranslations: hotTags.map(
+              (tag) => tag.nameTranslations ?? null,
+            ),
             awardWorks: toWorks(
               (resp.data.workAwards ?? []).map((award) => award.work),
             ),
@@ -370,6 +394,7 @@ export async function fetchWorkDiscovery(
     .map((name, index) => ({
       name,
       enName: shared.data.hotTagEnNames?.[index] ?? null,
+      translations: shared.data.hotTagTranslations?.[index] ?? null,
     }))
     // R18 は一覧に出してよいタグだけ（おすすめのタグと同じ）
     .filter((tag) => !isSensitive || isSuggestableSensitiveTag(tag.name))
@@ -386,6 +411,7 @@ export async function fetchWorkDiscovery(
       newWorks,
       hotTags: hotTags.map((tag) => tag.name),
       hotTagEnNames: hotTags.map((tag) => tag.enName),
+      hotTagTranslations: hotTags.map((tag) => tag.translations),
     },
     isComplete:
       shared.ok && tagSection.ok && themeSection.ok && modelSection.ok,

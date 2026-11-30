@@ -91,12 +91,18 @@ export const createContentText = (localeOrIsEnglish: string | boolean) => {
         translations?.translations,
         translations?.sourceLocale,
       ) ?? (isEnglish ? (toEnglish(jaText, enText) ?? "") : (jaText ?? "")),
+    /**
+     * localized は API の localizedTagNames（画面の言語の訳 → 英語 → 日本語を含まない名前。出せなければ null）。
+     * 取っていない（undefined）ときは translations・英語名から決める
+     */
     tag: (
       name: string,
       enName: EnText,
       translations?: readonly Translation[] | null,
+      localized?: string | null,
     ) => {
       if (!isEnglish) return name
+      if (localized !== undefined) return localized?.trim() || null
       return findText(translations, locale) ?? toEnglish(name, enName)
     },
     /** API・ファイルの日英の値（実績の名前・集計のラベルなど）。日本語以外の画面では英語、英語がなければ元の文 */

@@ -17385,7 +17385,7 @@ msgstr "今天要讀什麼樣的故事呢？"
 #: app/routes/($lang)._main.posts.$post._index/components/work-article.tsx
 #: app/routes/($lang)._main.posts.$post.draft/components/draft-work-article.tsx
 msgid "参照生成する"
-msgstr "參考生成"
+msgstr "參考此作品生成"
 
 #: app/routes/($lang).settings._index/components/settings-navigation.tsx
 msgid "コイン・サポート"

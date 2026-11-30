@@ -11,6 +11,8 @@ type Props = {
   tagNames: string[]
   /** タグ名 → 英語名。英語の画面では英語名を表示し、英語で表せないタグは出さない */
   enTagNames?: ReadonlyMap<string, string | null>
+  /** タグ名 → 画面の言語の名前（API の localizedTagNames）。編集で増えたタグは含まない */
+  localizedTagNames?: ReadonlyMap<string, string | null>
   setTagNames: React.Dispatch<React.SetStateAction<string[]>>
   isEditable?: boolean
   postId: string
@@ -38,7 +40,12 @@ export function WorkArticleTags(props: Props) {
     <>
       <div className="flex flex-row flex-wrap items-center gap-x-4">
         {props.tagNames.map((tagName) => {
-          const label = t.tag(tagName, props.enTagNames?.get(tagName))
+          const label = t.tag(
+            tagName,
+            props.enTagNames?.get(tagName),
+            null,
+            props.localizedTagNames?.get(tagName),
+          )
           if (label === null) return null
           return (
             <Link

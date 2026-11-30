@@ -211,6 +211,8 @@ export function SensitiveWorkContainer(props: Props) {
     ? t.tag(
         randomTag,
         work?.enTagNames?.[work.tagNames.indexOf(randomTag)] ?? null,
+        null,
+        work?.localizedTagNames?.[work.tagNames.indexOf(randomTag)],
       )
     : null
   const isDefaultLocale = i18n.locale === DEFAULT_LOCALE

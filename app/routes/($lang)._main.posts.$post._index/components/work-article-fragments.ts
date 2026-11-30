@@ -117,6 +117,7 @@ export const workArticleFragment = graphql(
     }
     tagNames
     enTagNames
+    localizedTagNames
     createdAt
     likesCount
     viewsCount
@@ -334,6 +335,7 @@ export const sensitiveWorkArticleFragment = graphql(
     }
     tagNames
     enTagNames
+    localizedTagNames
     createdAt
     likesCount
     viewsCount

@@ -46,7 +46,12 @@ export function WorkDiscoverySections(props: {
   const newWorks = discovery.newWorks ?? []
   const hotTags = discovery.hotTags ?? []
   const tagLabel = discovery.tagName
-    ? t.tag(discovery.tagName, discovery.tagEnName)
+    ? t.tag(
+        discovery.tagName,
+        discovery.tagEnName,
+        null,
+        discovery.tagLocalizedName,
+      )
     : null
   const themeLabel = discovery.theme
     ? t.tag(discovery.theme.title, discovery.theme.enTitle)
@@ -161,7 +166,11 @@ export function WorkDiscoverySections(props: {
           <SectionHeader title={tl`人気のタグ`} to={`${pathPrefix}/tags`} />
           <ul className="flex flex-wrap gap-2">
             {hotTags.map((tag, index) => {
-              const label = t.tag(tag, discovery.hotTagEnNames?.[index])
+              const label = t.tag(
+                tag,
+                discovery.hotTagEnNames?.[index],
+                discovery.hotTagTranslations?.[index],
+              )
               if (label === null) return null
               return (
                 <li key={tag}>

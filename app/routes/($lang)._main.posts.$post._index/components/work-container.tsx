@@ -237,6 +237,8 @@ export function WorkContainer(props: Props) {
     ? t.tag(
         randomTag,
         work?.enTagNames?.[work.tagNames.indexOf(randomTag)] ?? null,
+        null,
+        work?.localizedTagNames?.[work.tagNames.indexOf(randomTag)],
       )
     : null
 

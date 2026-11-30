@@ -17385,7 +17385,7 @@ msgstr "Que tipo de história vamos ler hoje?"
 #: app/routes/($lang)._main.posts.$post._index/components/work-article.tsx
 #: app/routes/($lang)._main.posts.$post.draft/components/draft-work-article.tsx
 msgid "参照生成する"
-msgstr "Gerar com referência"
+msgstr "Gerar a partir desta obra"
 
 #: app/routes/($lang).settings._index/components/settings-navigation.tsx
 msgid "コイン・サポート"

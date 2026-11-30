@@ -42,6 +42,38 @@ export const contentLocalesFor = (locale: SupportedLocale): string[] => [
   ]),
 ]
 
+/**
+ * 画面の言語を引数に取るフィールド（API が訳 → 英語の順に選んだ値を返す）。locale を自動で足す。
+ * locale は必須なので、画面の言語が分からないときも英語で足す（日本語の画面は useContentText が使わない）
+ */
+const LOCALE_FIELDS = new Set(["localizedTagNames"])
+
+const localeArgument = (locale: string): ArgumentNode => ({
+  kind: Kind.ARGUMENT,
+  name: { kind: Kind.NAME, value: "locale" },
+  value: { kind: Kind.STRING, value: locale },
+})
+
+/** 画面の言語を引数に取るフィールドに locale を足す */
+export const addContentLocale = (
+  document: DocumentNode,
+  locale: string,
+): DocumentNode =>
+  visit(document, {
+    Field(node: FieldNode) {
+      if (
+        !LOCALE_FIELDS.has(node.name.value) ||
+        node.arguments?.some((argument) => argument.name.value === "locale")
+      ) {
+        return undefined
+      }
+      return {
+        ...node,
+        arguments: [...(node.arguments ?? []), localeArgument(locale)],
+      }
+    },
+  })
+
 const localesArgument = (locales: readonly string[]): ArgumentNode => ({
   kind: Kind.ARGUMENT,
   name: { kind: Kind.NAME, value: "locales" },
@@ -77,9 +109,13 @@ export const addContentLocales = (
 export const contentLocalesTransform = new DocumentTransform(
   (document) => {
     const locale = currentContentLocale()
+    const withLocale = addContentLocale(
+      document,
+      locale ?? INTERNATIONAL_LOCALE,
+    )
     return locale === null
-      ? document
-      : addContentLocales(document, contentLocalesFor(locale))
+      ? withLocale
+      : addContentLocales(withLocale, contentLocalesFor(locale))
   },
   { getCacheKey: (document) => [document, currentContentLocale() ?? ""] },
 )

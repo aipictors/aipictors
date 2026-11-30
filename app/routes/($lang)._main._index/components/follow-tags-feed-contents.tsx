@@ -91,6 +91,7 @@ const workFieldsFragment = graphql(`
     descriptionTranslations { locale text }
     tagNames
     enTagNames
+    localizedTagNames
     isLiked
     likesCount
     createdAt
@@ -843,7 +844,12 @@ function TimelineView({
                   </div>
                   <div className="flex flex-wrap gap-x-4">
                     {work.tagNames?.map((tag, index) => {
-                      const label = t.tag(tag, work.enTagNames?.[index])
+                      const label = t.tag(
+                        tag,
+                        work.enTagNames?.[index],
+                        null,
+                        work.localizedTagNames?.[index],
+                      )
                       if (label === null) return null
                       return (
                         <Link key={tag} to={`/tags/${tag}`} className="p-0">

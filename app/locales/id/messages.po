@@ -17387,7 +17387,7 @@ msgstr "Cerita seperti apa yang akan kita baca hari ini?"
 #: app/routes/($lang)._main.posts.$post._index/components/work-article.tsx
 #: app/routes/($lang)._main.posts.$post.draft/components/draft-work-article.tsx
 msgid "参照生成する"
-msgstr "Buat dengan referensi"
+msgstr "Buat dari karya ini"
 
 #: app/routes/($lang).settings._index/components/settings-navigation.tsx
 msgid "コイン・サポート"

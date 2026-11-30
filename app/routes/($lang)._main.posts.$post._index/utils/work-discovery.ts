@@ -13,6 +13,8 @@ export type WorkDiscovery = {
   tagName: string | null
   /** tagName の英語名（ない・古いキャッシュでは null か undefined） */
   tagEnName?: string | null
+  /** tagName の画面の言語の名前（API の localizedTagNames。取っていない・古いキャッシュでは undefined） */
+  tagLocalizedName?: string | null
   tagWorks: DiscoveryWork[]
   awardDate: { year: number; month: number; day: number } | null
   awardWorks: DiscoveryWork[]
@@ -25,6 +27,8 @@ export type WorkDiscovery = {
   hotTags: string[]
   /** hotTags と同じ順の英語名（ない・古いキャッシュでは null か undefined） */
   hotTagEnNames?: (string | null)[]
+  /** hotTags と同じ順の名前の訳（全言語。古いキャッシュにはない） */
+  hotTagTranslations?: ({ locale: string; text: string }[] | null)[]
 }
 
 /**

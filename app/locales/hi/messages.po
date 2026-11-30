@@ -17385,7 +17385,7 @@ msgstr "आज हम कौन-सी कहानी पढ़ें?"
 #: app/routes/($lang)._main.posts.$post._index/components/work-article.tsx
 #: app/routes/($lang)._main.posts.$post.draft/components/draft-work-article.tsx
 msgid "参照生成する"
-msgstr "रेफ़रेंस जनरेट करें"
+msgstr "इस कृति के आधार पर जनरेट करें"
 
 #: app/routes/($lang).settings._index/components/settings-navigation.tsx
 msgid "コイン・サポート"

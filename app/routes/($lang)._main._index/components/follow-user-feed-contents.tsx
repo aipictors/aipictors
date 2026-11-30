@@ -773,7 +773,12 @@ function FeedContent({
                       </div>
                       <div className="flex flex-wrap gap-x-4">
                         {work.tagNames?.map((tagName, index) => {
-                          const label = t.tag(tagName, work.enTagNames?.[index])
+                          const label = t.tag(
+                            tagName,
+                            work.enTagNames?.[index],
+                            null,
+                            work.localizedTagNames?.[index],
+                          )
                           if (label === null) return null
                           return (
                             <Link
@@ -844,6 +849,7 @@ const workFieldsFragment = graphql(
     descriptionTranslations { locale text }
     tagNames
     enTagNames
+    localizedTagNames
     isLiked
     likesCount
     createdAt

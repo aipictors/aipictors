@@ -17385,7 +17385,7 @@ msgstr "오늘은 어떤 이야기를 읽어 볼까요?"
 #: app/routes/($lang)._main.posts.$post._index/components/work-article.tsx
 #: app/routes/($lang)._main.posts.$post.draft/components/draft-work-article.tsx
 msgid "参照生成する"
-msgstr "참조 생성하기"
+msgstr "이 작품을 참고해 생성"
 
 #: app/routes/($lang).settings._index/components/settings-navigation.tsx
 msgid "コイン・サポート"
