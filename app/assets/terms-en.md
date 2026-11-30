@@ -113,6 +113,6 @@ Posting of copyrighted material by others without permission or altering it thro
 
 # Last updated
 
-November 27, 2026 (supports are limited to supports to users, and Creator Rewards eligibility is revised; effective December 11, 2026)
+November 27, 2026 (supports are limited to supports to users, and Creator Rewards eligibility is revised; effective December 15, 2026)
 
 November 16, 2026 (added "Paid coins and creator rewards" and "Paid requests")

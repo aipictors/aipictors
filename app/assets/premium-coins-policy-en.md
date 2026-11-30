@@ -1,6 +1,6 @@
 # Premium Coin Policy and Prepaid Payment Instrument Notice
 
-Last updated: November 27, 2026 (revised section 4, Supports and Creator Rewards; effective December 11, 2026)
+Last updated: November 27, 2026 (revised section 4, Supports and Creator Rewards; effective December 15, 2026)
 
 This page summarizes the usage rules, expiration, refund handling, the relationship to Creator Rewards, and prepaid payment instrument disclosures related to Premium Coins on Aipictors.
 

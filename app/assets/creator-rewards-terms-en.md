@@ -59,4 +59,4 @@ We may change these terms in accordance with the Civil Code provisions on standa
 
 Established: November 16, 2026 (amended the same day: 7-day holding, closings on the 10th and 25th, and a per-payout limit for the first 30 days)
 
-Amended: November 27, 2026 (effective December 11, 2026). As supports are now limited to supports to users, eligible supports changed from "supports through all-ages works" to "supports to the participant (excluding participants who publish R18 / R18G works)". Rewards recorded before the effective date, including those on hold, are paid under the previous conditions.
+Amended: November 27, 2026 (effective December 15, 2026). As supports are now limited to supports to users, eligible supports changed from "supports through all-ages works" to "supports to the participant (excluding participants who publish R18 / R18G works)". Rewards recorded before the effective date, including those on hold, are paid under the previous conditions.
