@@ -284,6 +284,7 @@ export function WorkArticle(props: Props) {
           posterUrl={props.work.smallThumbnailImageURL}
           title={t.workTitle(props.work.title, props.work.enTitle, props.work)}
           caption={captionForViewer}
+          aspectRatio={workImageAspectRatio}
         />
       )}
       {isCaptionBeforeBody && descriptionView}

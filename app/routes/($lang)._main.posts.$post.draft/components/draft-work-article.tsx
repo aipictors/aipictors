@@ -142,6 +142,12 @@ export function DraftWorkArticle(props: Props) {
           videoUrl={props.work.url ?? ""}
           posterUrl={props.work.smallThumbnailImageURL}
           title={props.work.title}
+          aspectRatio={
+            props.work.largeThumbnailImageHeight > 0
+              ? props.work.largeThumbnailImageWidth /
+                props.work.largeThumbnailImageHeight
+              : undefined
+          }
         />
       )}
       {isCaptionBeforeBody && descriptionView}

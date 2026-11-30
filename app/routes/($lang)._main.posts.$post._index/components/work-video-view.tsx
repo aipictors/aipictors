@@ -39,6 +39,8 @@ type Props = {
   title?: string
   /** 動画の下に並べて読めるようにするキャプション（空なら切り替えも出さない） */
   caption?: ReactNode
+  /** 動画の幅 / 高さ（サムネイルの縦横比）。あれば再生前から同じ大きさの枠を取る */
+  aspectRatio?: number
 }
 
 const STREAM_READY_CACHE_TTL_MS = 1000 * 60 * 60 * 6
@@ -145,7 +147,13 @@ function VideoToggleButton(props: {
   )
 }
 
-export function WorkVideoView({ videoUrl, posterUrl, title, caption }: Props) {
+export function WorkVideoView({
+  videoUrl,
+  posterUrl,
+  title,
+  caption,
+  aspectRatio,
+}: Props) {
   const { t } = useLingui()
   const isStream = isCloudflareStreamUrl(videoUrl)
   const uid = getCloudflareStreamUid(videoUrl)
@@ -167,6 +175,14 @@ export function WorkVideoView({ videoUrl, posterUrl, title, caption }: Props) {
   const [isLoop, setIsLoop] = useState(DEFAULT_VIDEO_LOOP)
   const [isCaptionShown, setIsCaptionShown] = useState(false)
   const hasCaption = caption !== undefined && caption !== null && caption !== ""
+  // ファイルの動画は再生前の枠と動画を同じ大きさにする（読み込み中に 300×150 へ縮んでから伸びると下が上下にずれる。CLS）
+  const fileFrameStyle =
+    !isStream && aspectRatio !== undefined && aspectRatio > 0
+      ? {
+          aspectRatio: `${aspectRatio}`,
+          width: `min(100%, calc(80vh * ${aspectRatio}))`,
+        }
+      : undefined
 
   useEffect(() => {
     setIsAutoPlayEnabled(readVideoAutoPlay())
@@ -391,7 +407,11 @@ export function WorkVideoView({ videoUrl, posterUrl, title, caption }: Props) {
     <button
       type="button"
       onClick={() => setHasRequestedPlayback(true)}
-      className="group relative mx-auto aspect-video w-full max-w-[1280px] overflow-hidden bg-zinc-100 dark:bg-zinc-900"
+      className={cn(
+        "group relative mx-auto block overflow-hidden bg-zinc-100 dark:bg-zinc-900",
+        fileFrameStyle === undefined && "aspect-video w-full max-w-[1280px]",
+      )}
+      style={fileFrameStyle}
       aria-label={title ? t`${title} を再生` : t`動画を再生`}
     >
       {posterUrl ? (
@@ -517,7 +537,12 @@ export function WorkVideoView({ videoUrl, posterUrl, title, caption }: Props) {
         <video
           ref={fileVideoRef}
           controls
-          className="m-auto h-auto w-auto object-contain xl:max-h-[80vh]"
+          className={
+            fileFrameStyle === undefined
+              ? "m-auto h-auto w-auto object-contain xl:max-h-[80vh]"
+              : "mx-auto block h-auto object-contain"
+          }
+          style={fileFrameStyle}
           src={videoUrl}
           autoPlay
           muted={isAutoPlayback}

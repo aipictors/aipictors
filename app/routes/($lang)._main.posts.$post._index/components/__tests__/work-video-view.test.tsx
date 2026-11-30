@@ -61,3 +61,25 @@ describe("作品ページの動画の切り替え", () => {
     expect(screen.queryByRole("button", { name: /キャプション/ })).toBeNull()
   })
 })
+
+describe("作品ページの動画の枠（CLS）", () => {
+  test("縦横比があれば再生前の枠と動画を同じ縦横比にする", () => {
+    render(
+      <MemoryRouter>
+        <WorkVideoView videoUrl={VIDEO_URL} title="動画" aspectRatio={0.75} />
+      </MemoryRouter>,
+    )
+    const poster = screen.getByRole("button", { name: "動画 を再生" })
+    expect(poster.style.aspectRatio).toContain("0.75")
+    fireEvent.click(poster)
+    const video = document.querySelector("video")
+    expect(video?.style.aspectRatio).toContain("0.75")
+  })
+
+  test("縦横比がなければ今までどおり", () => {
+    renderVideo()
+    const poster = screen.getByRole("button", { name: "動画 を再生" })
+    expect(poster.className).toContain("aspect-video")
+    expect(poster.style.aspectRatio).toBe("")
+  })
+})
