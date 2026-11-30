@@ -7,7 +7,8 @@ import {
   LightbulbIcon,
   WandSparklesIcon,
 } from "lucide-react"
-import { useState } from "react"
+import { useEffect, useRef, useState } from "react"
+import { ImagesPreview } from "~/components/images-preview"
 import { Badge } from "~/components/ui/badge"
 import {
   Breadcrumb,
@@ -22,6 +23,7 @@ import { useContentText } from "~/hooks/use-content-text"
 import { Link } from "~/lib/app/locale-router"
 import type { LoraDetail } from "~/lib/lora-details/lora-detail"
 import { officialLoraFamily } from "~/lib/user-models/lora-compat"
+import { cn } from "~/lib/utils"
 
 export type OfficialLoraSummary = {
   name: string
@@ -75,6 +77,28 @@ export function OfficialLoraArticle(props: Props) {
 
   const [isCopied, setIsCopied] = useState(false)
 
+  const [activeImageIndex, setActiveImageIndex] = useState(0)
+  const currentImageIndex =
+    activeImageIndex < images.length ? activeImageIndex : 0
+  const mainImage = images[currentImageIndex] ?? null
+  const thumbnailListRef = useRef<HTMLDivElement>(null)
+  // 左右キー・ボタンで切り替えたとき、選んでいるサムネイルが列の外に隠れないよう横にだけ送る
+  // （scrollIntoView はページも縦に動かすので使わない）
+  useEffect(() => {
+    const list = thumbnailListRef.current
+    const item = list?.children[activeImageIndex]
+    if (!list || !(item instanceof HTMLElement)) return
+    const left = item.offsetLeft - list.offsetLeft
+    if (left < list.scrollLeft) {
+      list.scrollTo({ left, behavior: "smooth" })
+    } else if (left + item.offsetWidth > list.scrollLeft + list.clientWidth) {
+      list.scrollTo({
+        left: left + item.offsetWidth - list.clientWidth,
+        behavior: "smooth",
+      })
+    }
+  }, [activeImageIndex])
+
   const onCopy = async () => {
     try {
       await navigator.clipboard.writeText(promptExample)
@@ -109,7 +133,7 @@ export function OfficialLoraArticle(props: Props) {
       : null
 
   return (
-    <article className="mx-auto flex w-full max-w-5xl flex-col gap-6 px-2 py-4 md:px-4">
+    <article className="mx-auto flex w-full max-w-(--breakpoint-xl) flex-col gap-6 px-2 py-4 md:px-4">
       <Breadcrumb>
         <BreadcrumbList>
           <BreadcrumbItem>
@@ -130,16 +154,60 @@ export function OfficialLoraArticle(props: Props) {
         </BreadcrumbList>
       </Breadcrumb>
 
-      <header className="flex flex-col gap-4 md:flex-row md:items-start">
-        {images[0] && (
-          <img
-            src={images[0]}
-            alt={title}
-            className="aspect-square w-full rounded-2xl object-cover md:w-72"
-            loading="eager"
-          />
+      <header
+        className={cn(
+          "grid grid-cols-1 gap-6",
+          mainImage && "lg:grid-cols-[minmax(0,1fr)_380px] lg:gap-8",
         )}
-        <div className="flex min-w-0 flex-1 flex-col gap-3">
+      >
+        {/* 作例: ユーザーモデルのページ・作品ページと同じ。押すと拡大表示、左右キー（A / D）・左右のボタン・スワイプで前後の画像へ */}
+        {mainImage && (
+          <div className="flex min-w-0 flex-col gap-3">
+            <ImagesPreview
+              isFixedHeight={images.length > 1}
+              thumbnailUrl={mainImage}
+              imageURLs={images}
+              currentIndex={currentImageIndex}
+              setCurrentIndex={setActiveImageIndex}
+            />
+            {images.length > 1 && (
+              <div
+                ref={thumbnailListRef}
+                className="flex gap-2 overflow-x-auto pb-1"
+              >
+                {images.map((url, index) => (
+                  <button
+                    key={url}
+                    type="button"
+                    onClick={() => setActiveImageIndex(index)}
+                    className={cn(
+                      "size-20 shrink-0 overflow-hidden rounded-lg border-2 transition-opacity",
+                      index === currentImageIndex
+                        ? "border-primary"
+                        : "border-transparent opacity-70 hover:opacity-100",
+                    )}
+                    aria-label={tl`サンプル画像を表示`}
+                  >
+                    <img
+                      src={url}
+                      alt={title}
+                      className="size-full object-cover"
+                      loading="lazy"
+                    />
+                  </button>
+                ))}
+              </div>
+            )}
+            {props.detail && images.length > 1 && (
+              <p className="text-muted-foreground text-xs">
+                {props.detail.imagesByAipictors
+                  ? tl`作例は Aipictors の生成機でこの LoRA を使って生成した画像です。`
+                  : tl`作例は配布元（Civitai）で公開されている画像です。`}
+              </p>
+            )}
+          </div>
+        )}
+        <div className="flex min-w-0 flex-col gap-3 lg:sticky lg:top-20 lg:self-start">
           <div className="flex flex-wrap items-center gap-1.5">
             <Badge variant="secondary">{tl`公式 LoRA`}</Badge>
             <Badge variant="outline">{familyLabel}</Badge>
@@ -201,31 +269,6 @@ export function OfficialLoraArticle(props: Props) {
           )}
         </div>
       </header>
-
-      {images.length > 1 && (
-        <section className="flex flex-col gap-2">
-          <h2 className="font-bold text-base">{tl`作例`}</h2>
-          <ul className="grid grid-cols-2 gap-2 md:grid-cols-4">
-            {images.map((url) => (
-              <li key={url}>
-                <img
-                  src={url}
-                  alt={title}
-                  className="aspect-[3/4] w-full rounded-xl object-cover"
-                  loading="lazy"
-                />
-              </li>
-            ))}
-          </ul>
-          {props.detail && (
-            <p className="text-muted-foreground text-xs">
-              {props.detail.imagesByAipictors
-                ? tl`作例は Aipictors の生成機でこの LoRA を使って生成した画像です。`
-                : tl`作例は配布元（Civitai）で公開されている画像です。`}
-            </p>
-          )}
-        </section>
-      )}
 
       {props.detail && text && (
         <section className="flex flex-col gap-4 rounded-2xl border p-4 md:p-5">
