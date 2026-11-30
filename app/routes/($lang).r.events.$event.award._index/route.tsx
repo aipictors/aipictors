@@ -1,3 +1,4 @@
+import { Trans, useLingui } from "@lingui/react/macro"
 import { toSafeUserEventDescriptionHtml } from "~/utils/user-event-description-html"
 import type { HeadersFunction, LoaderFunctionArgs } from "@remix-run/cloudflare"
 import { useLoaderData } from "@remix-run/react"
@@ -115,6 +116,7 @@ export const headers: HeadersFunction = () => ({
 })
 
 export default function FollowingLayout() {
+  const { t } = useLingui()
   const data = useLoaderData<typeof loader>()
 
   const locale = useLocale()
@@ -144,10 +146,12 @@ export default function FollowingLayout() {
               {toEventDateTimeText(locale, data.event.endAt)}
             </div>
             <div className="mt-2 mr-auto text-sm">
-              応募作品数: {data.event.worksCount?.toString() ?? "0"}
+              {t`応募作品数:`} {data.event.worksCount?.toString() ?? "0"}
             </div>
             <div className="mt-2 mr-auto text-sm">
-              <span>参加タグ: {data.event.tag}</span>
+              <span>
+                <Trans>参加タグ: {data.event.tag}</Trans>
+              </span>
             </div>
             <Button
               className="mt-4 flex w-40 cursor-pointer justify-center"

@@ -1,3 +1,4 @@
+import { useLingui } from "@lingui/react/macro"
 // 太さは fontFamilies の weights で選べるものだけ読む
 import "@fontsource/m-plus-rounded-1c/400.css"
 import "@fontsource/m-plus-rounded-1c/700.css"
@@ -22,7 +23,8 @@ import { StickerTextControls } from "~/routes/($lang)._main.stickers._index/comp
 import { StickerToolbar } from "~/routes/($lang)._main.stickers._index/components/sticker-toolbar"
 import { useStickerEditor } from "~/routes/($lang)._main.stickers._index/hooks/use-sticker-editor"
 
-export function StickerCreator (props: { onClose?: () => void }) {
+export function StickerCreator(props: { onClose?: () => void }) {
+  const { t } = useLingui()
   const editor = useStickerEditor(props)
   const {
     handlePanelResizePointerDown,
@@ -45,11 +47,11 @@ export function StickerCreator (props: { onClose?: () => void }) {
             className="w-full justify-between"
             onClick={() => setIsOpen(true)}
           >
-            スタンプを作成する
+            {t`スタンプを作成する`}
             <Plus className="h-5 w-5" />
           </Button>
           <p className="text-muted-foreground text-xs">
-            素材を追加してドラッグ・回転・拡大縮小ができます。
+            {t`素材を追加してドラッグ・回転・拡大縮小ができます。`}
           </p>
         </div>
       </section>
@@ -70,13 +72,17 @@ export function StickerCreator (props: { onClose?: () => void }) {
       />
       <div className="flex flex-wrap items-center justify-between gap-2">
         <div className="flex flex-col gap-1">
-          <h2 className="font-bold text-lg">スタンプ作成ツール</h2>
+          <h2 className="font-bold text-lg">{t`スタンプ作成ツール`}</h2>
           <p className="text-muted-foreground text-sm">
-            素材を追加してドラッグ・回転・拡大縮小ができます。
+            {t`素材を追加してドラッグ・回転・拡大縮小ができます。`}
           </p>
         </div>
-        <Button variant="ghost" size="sm" onClick={() => (props.onClose ? props.onClose() : setIsOpen(false))}>
-          閉じる
+        <Button
+          variant="ghost"
+          size="sm"
+          onClick={() => (props.onClose ? props.onClose() : setIsOpen(false))}
+        >
+          {t`閉じる`}
         </Button>
       </div>
 
@@ -123,17 +129,17 @@ export function StickerCreator (props: { onClose?: () => void }) {
           </div>
 
           <div className="space-y-3">
-            <h3 className="font-semibold text-sm">エフェクト</h3>
+            <h3 className="font-semibold text-sm">{t`エフェクト`}</h3>
             <StickerEffectsControls editor={editor} />
           </div>
 
           <div className="space-y-3">
-            <h3 className="font-semibold text-sm">テキスト</h3>
+            <h3 className="font-semibold text-sm">{t`テキスト`}</h3>
             <StickerTextControls editor={editor} layout="sidebar" />
           </div>
 
           <div className="space-y-3">
-            <h3 className="font-semibold text-sm">画像</h3>
+            <h3 className="font-semibold text-sm">{t`画像`}</h3>
             <StickerImageControls editor={editor} layout="sidebar" />
           </div>
         </aside>

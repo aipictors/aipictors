@@ -1,3 +1,4 @@
+import { useLingui } from "@lingui/react/macro"
 import { AppLoadingPage } from "~/components/app/app-loading-page"
 import { LoginDialogButton } from "~/components/login-dialog-button"
 import { Input } from "~/components/ui/input"
@@ -96,6 +97,7 @@ export function HydrateFallback() {
 }
 
 export default function GenerationLayout() {
+  const { t } = useLingui()
   const _data = useLoaderData<typeof loader>()
 
   const authContext = useContext(AuthContext)
@@ -164,9 +166,9 @@ export default function GenerationLayout() {
   if (context.user === null) {
     return (
       <>
-        <p>ログインしてください</p>
+        <p>{t`ログインしてください`}</p>
         <LoginDialogButton
-          label="生成"
+          label={t`生成`}
           isLoading={
             authContext.isLoading ||
             (authContext.isLoggedIn && context.user === null)
@@ -179,7 +181,7 @@ export default function GenerationLayout() {
                   {"リアルタイム生成"}
                 </h1>
                 <div className="flex items-center">
-                  <p className="w-auto font-bold text-sm">プロンプト：</p>
+                  <p className="w-auto font-bold text-sm">{t`プロンプト：`}</p>
                   <Input
                     value={prompts}
                     className="mr-2 w-80"
@@ -188,7 +190,7 @@ export default function GenerationLayout() {
                     }}
                   />
                   <p className="w-auto font-bold text-sm">
-                    元画像を参考にする度合：
+                    {t`元画像を参考にする度合：`}
                   </p>
                   <div className="w-32">
                     <Slider
@@ -237,7 +239,7 @@ export default function GenerationLayout() {
       <div className="w-full">
         <h1 className="mb-4 font-bold text-2xl">{"リアルタイム生成"}</h1>
         <div className="flex items-center">
-          <p className="w-auto font-bold text-sm">プロンプト：</p>
+          <p className="w-auto font-bold text-sm">{t`プロンプト：`}</p>
           <Input
             value={prompts}
             className="mr-2 w-80"
@@ -245,7 +247,7 @@ export default function GenerationLayout() {
               setPrompts(event.target.value)
             }}
           />
-          <p className="w-auto font-bold text-sm">元画像を参考にする度合：</p>
+          <p className="w-auto font-bold text-sm">{t`元画像を参考にする度合：`}</p>
           <div className="w-32">
             <Slider
               aria-label="slider-ex-2"

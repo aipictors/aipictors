@@ -1,3 +1,4 @@
+import { Trans, useLingui } from "@lingui/react/macro"
 import { CrownIcon, Loader2Icon } from "lucide-react"
 import { useEffect } from "react"
 import { TrialTerms } from "~/components/trial-terms"
@@ -56,6 +57,7 @@ const PLANS = [
  * 続ける方法が分からなかったので、上のプランを並べて押したらそのまま決済へ進めるようにする
  */
 export function UserModelLimitUpgradeDialog(props: Props) {
+  const { t } = useLingui()
   const checkout = usePassCheckout()
 
   const isFree =
@@ -92,9 +94,11 @@ export function UserModelLimitUpgradeDialog(props: Props) {
       >
         <DialogHeader className="pr-6">
           <DialogTitle className="text-balance leading-snug">
-            今月のモデル登録容量の上限です（
-            {formatModelQuotaBytes(props.used)} /{" "}
-            {formatModelQuotaBytes(props.limit)}）
+            <Trans>
+              今月のモデル登録容量の上限です（
+              {formatModelQuotaBytes(props.used)} /{" "}
+              {formatModelQuotaBytes(props.limit)}）
+            </Trans>
           </DialogTitle>
           <DialogDescription>
             {plans.length > 0
@@ -134,23 +138,25 @@ export function UserModelLimitUpgradeDialog(props: Props) {
                       {plan.name}
                       {isTrialPlan && (
                         <span className="rounded-md bg-fuchsia-600 px-1.5 py-0.5 font-bold text-white text-xs">
-                          {TRIAL_DAYS}日間無料
+                          <Trans>{TRIAL_DAYS}日間無料</Trans>
                         </span>
                       )}
                     </div>
                     <div className="text-muted-foreground text-xs">
-                      モデルを毎月 {USER_MODEL_PLAN_LIMITS[plan.type]}GB
-                      まで登録（個数は無制限）
+                      <Trans>
+                        モデルを毎月 {USER_MODEL_PLAN_LIMITS[plan.type]}GB
+                        まで登録（個数は無制限）
+                      </Trans>
                     </div>
                   </div>
                   <div className="text-right font-bold">
                     {isTrialPlan ? (
                       <>
                         <span className="text-fuchsia-600 dark:text-fuchsia-300">
-                          無料
+                          {t`無料`}
                         </span>
                         <div className="font-normal text-muted-foreground text-xs">
-                          その後{plan.price}/月
+                          <Trans>その後{plan.price}/月</Trans>
                         </div>
                       </>
                     ) : isFree ? (
@@ -159,17 +165,17 @@ export function UserModelLimitUpgradeDialog(props: Props) {
                           {plan.firstMonth}
                         </span>
                         <span className="font-normal text-muted-foreground text-xs">
-                          /初月
+                          {t`/初月`}
                         </span>
                         <div className="font-normal text-muted-foreground text-xs">
-                          2か月目から{plan.price}
+                          <Trans>2か月目から{plan.price}</Trans>
                         </div>
                       </>
                     ) : (
                       <>
                         {plan.price}
                         <span className="font-normal text-muted-foreground text-xs">
-                          /月
+                          {t`/月`}
                         </span>
                       </>
                     )}
@@ -188,7 +194,7 @@ export function UserModelLimitUpgradeDialog(props: Props) {
               <TrialTerms />
             ) : (
               <p className="text-center text-[11px] text-muted-foreground">
-                いつでも解約できます
+                {t`いつでも解約できます`}
               </p>
             )}
           </div>
@@ -206,7 +212,7 @@ export function UserModelLimitUpgradeDialog(props: Props) {
               className="inline-flex min-h-9 items-center gap-1 text-muted-foreground underline-offset-4 hover:text-foreground hover:underline"
             >
               <CrownIcon className="size-3.5" />
-              プランを比べる（年払いあり）
+              {t`プランを比べる（年払いあり）`}
             </Link>
           )}
           <button
@@ -214,7 +220,7 @@ export function UserModelLimitUpgradeDialog(props: Props) {
             onClick={() => props.onOpenChange(false)}
             className="min-h-9 text-muted-foreground underline-offset-4 hover:text-foreground hover:underline"
           >
-            {resetText} まで待つ
+            <Trans>{resetText} まで待つ</Trans>
           </button>
         </div>
       </DialogContent>

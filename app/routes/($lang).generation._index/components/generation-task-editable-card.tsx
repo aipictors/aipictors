@@ -1,3 +1,4 @@
+import { useLingui } from "@lingui/react/macro"
 import { useMutation } from "@apollo/client/index"
 import { type FragmentOf, graphql } from "gql.tada"
 import { useState } from "react"
@@ -70,6 +71,7 @@ type Props = {
  * 画像生成の編集可能な履歴
  */
 export function GenerationTaskEditableCard(props: Props) {
+  const { t } = useLingui()
   const context = useGenerationContext()
 
   const data = useGenerationQuery()
@@ -368,7 +370,7 @@ export function GenerationTaskEditableCard(props: Props) {
             title={errorDescription}
           >
             <div className="inline-flex w-fit shrink-0 rounded-full bg-destructive/10 px-2 py-0.5 font-semibold text-[11px] text-destructive">
-              生成失敗
+              {t`生成失敗`}
             </div>
             {!isCompactTile && (
               <p className="line-clamp-4 text-muted-foreground text-xs">
@@ -384,7 +386,7 @@ export function GenerationTaskEditableCard(props: Props) {
             className="h-7 min-w-0 gap-1 px-2 text-xs"
             onClick={onRetryTask}
             disabled={isRetrying}
-            title="コイン消費なしで同じ条件で作り直します"
+            title={t`コイン消費なしで同じ条件で作り直します`}
           >
             <CoinIcon className="h-3.5 w-3.5 shrink-0" />
             <span className="truncate">
@@ -404,7 +406,7 @@ export function GenerationTaskEditableCard(props: Props) {
               onClick={onDeleteTask}
               disabled={isDeletedLoading}
             >
-              削除
+              {t`削除`}
             </Button>
           )}
         </div>

@@ -71,7 +71,7 @@ function RankingCommentPreview(props: {
               src={PICTOR_CHAN_ICON_URL}
               alt={tl`ぴくたーちゃん`}
             />
-            <AvatarFallback>ぴ</AvatarFallback>
+            <AvatarFallback>{tl`ぴ`}</AvatarFallback>
           </Avatar>
         </Link>
 

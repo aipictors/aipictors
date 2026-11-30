@@ -1,3 +1,4 @@
+import { useLingui } from "@lingui/react/macro"
 import { ImagePlusIcon, Loader2Icon, StarIcon, XIcon } from "lucide-react"
 import { useRef, useState } from "react"
 import { toast } from "sonner"
@@ -62,6 +63,7 @@ function FieldLabel(props: {
  * モデルの情報入力欄（アップロード・編集で共通）
  */
 export function UserModelMetadataFields(props: Props) {
+  const { t } = useLingui()
   const { value } = props
   const uploader = useModelImageUploader()
   const [uploadingCount, setUploadingCount] = useState(0)
@@ -150,13 +152,13 @@ export function UserModelMetadataFields(props: Props) {
           required
           hint={`${value.name.length}/80`}
         >
-          名前
+          {t`名前`}
         </FieldLabel>
         <Input
           id="user-model-name"
           value={value.name}
           maxLength={80}
-          placeholder="例: ふんわり水彩 LoRA"
+          placeholder={t`例: ふんわり水彩 LoRA`}
           onChange={(event) => update({ name: event.target.value })}
         />
       </div>
@@ -166,19 +168,18 @@ export function UserModelMetadataFields(props: Props) {
           htmlFor="user-model-description"
           hint={`${value.description.length}/3000`}
         >
-          説明
+          {t`説明`}
         </FieldLabel>
         <Textarea
           id="user-model-description"
           value={value.description}
           maxLength={3000}
           rows={5}
-          placeholder="どんな絵柄になるか、おすすめの使い方、学習元の権利についてなど"
+          placeholder={t`どんな絵柄になるか、おすすめの使い方、学習元の権利についてなど`}
           onChange={(event) => update({ description: event.target.value })}
         />
         <p className="text-muted-foreground text-xs">
-          Markdown（# 見出し・**太字**・-
-          箇条書き・[リンク](https://...)）が使えます
+          {t`Markdown（# 見出し・**太字**・- 箇条書き・[リンク](https://...)）が使えます`}
         </p>
       </div>
 
@@ -186,13 +187,10 @@ export function UserModelMetadataFields(props: Props) {
         <FieldLabel
           hint={`${value.sampleImageUrls.length}/${MAX_SAMPLE_IMAGES}`}
         >
-          サムネイル・サンプル画像
+          {t`サムネイル・サンプル画像`}
         </FieldLabel>
         <p className="text-muted-foreground text-xs">
-          サムネイルは必須です。選ばなかった場合は Civitai
-          の作例から自動で設定し、見つからないときは登録の前に選んでもらいます。
-          このモデルで生成した画像を載せると、使ってもらいやすくなります。★
-          を押した画像がサムネイルになります。
+          {t`サムネイルは必須です。選ばなかった場合は Civitai の作例から自動で設定し、見つからないときは登録の前に選んでもらいます。 このモデルで生成した画像を載せると、使ってもらいやすくなります。★ を押した画像がサムネイルになります。`}
         </p>
         <div className="grid grid-cols-3 gap-2 sm:grid-cols-4 md:grid-cols-5">
           {value.thumbnailUrl &&
@@ -200,15 +198,15 @@ export function UserModelMetadataFields(props: Props) {
               <div className="relative aspect-[3/4] overflow-hidden rounded-lg border-2 border-primary">
                 <img
                   src={value.thumbnailUrl}
-                  alt="サムネイル"
+                  alt={t`サムネイル`}
                   className="size-full object-cover"
                 />
                 <span className="absolute top-1 left-1 rounded bg-primary px-1.5 py-0.5 font-bold text-[10px] text-primary-foreground">
-                  サムネイル
+                  {t`サムネイル`}
                 </span>
                 <button
                   type="button"
-                  aria-label="サムネイルを削除"
+                  aria-label={t`サムネイルを削除`}
                   onClick={() => update({ thumbnailUrl: null })}
                   className="absolute top-1 right-1 rounded-full bg-black/60 p-1 text-white"
                 >
@@ -228,12 +226,12 @@ export function UserModelMetadataFields(props: Props) {
               >
                 <img
                   src={url}
-                  alt="サンプル"
+                  alt={t`サンプル`}
                   className="size-full object-cover"
                 />
                 <button
                   type="button"
-                  aria-label="サムネイルにする"
+                  aria-label={t`サムネイルにする`}
                   onClick={() => update({ thumbnailUrl: url })}
                   className={cn(
                     "absolute top-1 left-1 rounded-full p-1",
@@ -248,7 +246,7 @@ export function UserModelMetadataFields(props: Props) {
                 </button>
                 <button
                   type="button"
-                  aria-label="画像を削除"
+                  aria-label={t`画像を削除`}
                   onClick={() =>
                     props.onChange({
                       ...value,
@@ -277,7 +275,7 @@ export function UserModelMetadataFields(props: Props) {
               ) : (
                 <ImagePlusIcon className="size-6" />
               )}
-              <span className="text-xs">画像を追加</span>
+              <span className="text-xs">{t`画像を追加`}</span>
             </button>
           )}
         </div>
@@ -287,7 +285,7 @@ export function UserModelMetadataFields(props: Props) {
             className="text-primary text-xs underline-offset-2 hover:underline"
             onClick={() => thumbnailInputRef.current?.click()}
           >
-            サムネイルだけを設定する
+            {t`サムネイルだけを設定する`}
           </button>
         )}
         <input
@@ -315,14 +313,14 @@ export function UserModelMetadataFields(props: Props) {
 
       <div className="grid gap-6 sm:grid-cols-2">
         <div className="space-y-2">
-          <FieldLabel required>ベースモデル</FieldLabel>
+          <FieldLabel required>{t`ベースモデル`}</FieldLabel>
           <Select
             value={value.baseModel}
             onValueChange={(next) =>
               update({ baseModel: next as UserModelBaseModel })
             }
           >
-            <SelectTrigger aria-label="ベースモデル">
+            <SelectTrigger aria-label={t`ベースモデル`}>
               <SelectValue />
             </SelectTrigger>
             <SelectContent>
@@ -336,7 +334,7 @@ export function UserModelMetadataFields(props: Props) {
         </div>
 
         <div className="space-y-2">
-          <FieldLabel required>年齢区分</FieldLabel>
+          <FieldLabel required>{t`年齢区分`}</FieldLabel>
           <div className="grid grid-cols-4 gap-1 rounded-lg bg-muted p-1">
             {USER_MODEL_RATINGS.map((item) => (
               <button
@@ -362,24 +360,24 @@ export function UserModelMetadataFields(props: Props) {
 
       <div className="space-y-2">
         <FieldLabel htmlFor="user-model-trigger" hint="カンマ区切り">
-          トリガーワード
+          {t`トリガーワード`}
         </FieldLabel>
         <Input
           id="user-model-trigger"
           value={value.triggerWords}
           maxLength={500}
-          placeholder="例: watercolor, soft lighting"
+          placeholder={t`例: watercolor, soft lighting`}
           onChange={(event) => update({ triggerWords: event.target.value })}
         />
         <p className="text-muted-foreground text-xs">
-          生成画面でこのモデルを選ぶと、プロンプトに自動で追加されます
+          {t`生成画面でこのモデルを選ぶと、プロンプトに自動で追加されます`}
         </p>
       </div>
 
       {props.kind === "LORA" && (
         <div className="space-y-3">
           <FieldLabel hint={value.recommendedWeight.toFixed(2)}>
-            推奨ウェイト
+            {t`推奨ウェイト`}
           </FieldLabel>
           <Slider
             value={[value.recommendedWeight]}
@@ -387,7 +385,7 @@ export function UserModelMetadataFields(props: Props) {
             max={1}
             step={0.05}
             onValueChange={(next) => update({ recommendedWeight: next[0] })}
-            aria-label="推奨ウェイト"
+            aria-label={t`推奨ウェイト`}
           />
           <div className="flex justify-between text-muted-foreground text-xs">
             <span>-1</span>
@@ -409,7 +407,7 @@ export function UserModelMetadataFields(props: Props) {
           htmlFor="user-model-tags"
           hint={`${value.tags.length}/${MAX_TAGS}`}
         >
-          タグ
+          {t`タグ`}
         </FieldLabel>
         <div className="flex min-h-10 flex-wrap items-center gap-1.5 rounded-md border bg-background px-2 py-1.5 focus-within:ring-2 focus-within:ring-ring">
           {value.tags.map((tag) => (

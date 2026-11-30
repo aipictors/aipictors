@@ -211,7 +211,7 @@ export function SeoHubIndexView(props: Props) {
               href="#guides"
               className="rounded-full bg-muted px-3 py-1.5 hover:bg-muted/70"
             >
-              作り方ガイド
+              {t`作り方ガイド`}
             </a>
           )}
         </nav>
@@ -259,7 +259,7 @@ export function SeoHubIndexView(props: Props) {
         <section id="guides" className="scroll-mt-20 space-y-3">
           <h2 className="flex items-center gap-2 font-bold text-xl">
             <BookOpenIcon className="size-5 text-muted-foreground" />
-            AIイラストの作り方ガイド
+            {t`AIイラストの作り方ガイド`}
           </h2>
           <ul className="grid gap-3 md:grid-cols-2 lg:grid-cols-3">
             {GUIDE_SUMMARIES.map((guide) => (

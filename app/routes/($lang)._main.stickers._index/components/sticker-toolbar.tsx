@@ -1,3 +1,4 @@
+import { useLingui } from "@lingui/react/macro"
 import { Download, Loader2, Redo2, Trash2, Undo2, Upload } from "lucide-react"
 import { Button } from "~/components/ui/button"
 import { Input } from "~/components/ui/input"
@@ -7,6 +8,7 @@ import { Switch } from "~/components/ui/switch"
 import type { StickerEditor } from "~/routes/($lang)._main.stickers._index/hooks/use-sticker-editor"
 
 export function StickerToolbar(props: { editor: StickerEditor }) {
+  const { t } = useLingui()
   const {
     activeLayerId,
     backgroundColor,
@@ -28,7 +30,7 @@ export function StickerToolbar(props: { editor: StickerEditor }) {
   return (
     <div className="flex flex-wrap items-center justify-between gap-2 rounded-xl border bg-muted/20 p-3">
       <div className="flex flex-wrap items-center gap-3">
-        <Label className="text-sm">背景</Label>
+        <Label className="text-sm">{t`背景`}</Label>
         <Switch
           checked={backgroundEnabled}
           onCheckedChange={setBackgroundEnabled}
@@ -47,7 +49,7 @@ export function StickerToolbar(props: { editor: StickerEditor }) {
           onClick={() => exportCanvas("png")}
         >
           <Download className="mr-1 h-4 w-4" />
-          保存
+          {t`保存`}
         </Button>
         <Button
           variant="secondary"
@@ -60,12 +62,9 @@ export function StickerToolbar(props: { editor: StickerEditor }) {
           ) : (
             <Upload className="mr-1 h-4 w-4" />
           )}
-          登録
+          {t`登録`}
         </Button>
-        <Separator
-          orientation="vertical"
-          className="hidden h-6 sm:block"
-        />
+        <Separator orientation="vertical" className="hidden h-6 sm:block" />
         <Button
           variant="secondary"
           size="icon"
@@ -94,7 +93,7 @@ export function StickerToolbar(props: { editor: StickerEditor }) {
           }}
           disabled={!activeLayerId}
         >
-          複製
+          {t`複製`}
         </Button>
         <Button
           variant="secondary"
@@ -107,7 +106,7 @@ export function StickerToolbar(props: { editor: StickerEditor }) {
           disabled={!activeLayerId}
         >
           <Trash2 className="mr-1 h-4 w-4" />
-          削除
+          {t`削除`}
         </Button>
       </div>
     </div>

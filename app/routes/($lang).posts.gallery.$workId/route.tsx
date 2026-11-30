@@ -227,6 +227,7 @@ function WorkDetailContent(props: {
     mainTags: string[]
   }
 }) {
+  const { t } = useLingui()
   const { work, data } = props
   const sharePath =
     work.accessType === "LIMITED" && work.uuid ? work.uuid : work.id
@@ -293,7 +294,7 @@ function WorkDetailContent(props: {
                         <div className="grid gap-4">
                           <div className="space-y-2">
                             <h4 className="font-medium leading-none">
-                              作品を共有する
+                              {t`作品を共有する`}
                             </h4>
                           </div>
                           <div className="grid gap-2">

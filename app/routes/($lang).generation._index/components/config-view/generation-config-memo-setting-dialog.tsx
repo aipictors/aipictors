@@ -1,3 +1,4 @@
+import { useLingui } from "@lingui/react/macro"
 import { Button } from "~/components/ui/button"
 import {
   Dialog,
@@ -20,6 +21,7 @@ type Props = {
  * 履歴メモ設定ダイアログ
  */
 export function GenerationConfigMemoSettingDialog(props: Props) {
+  const { t } = useLingui()
   return (
     <Dialog
       open={props.isOpen}
@@ -29,7 +31,7 @@ export function GenerationConfigMemoSettingDialog(props: Props) {
     >
       <DialogContent>
         <DialogHeader>
-          <DialogTitle>履歴メモ設定</DialogTitle>
+          <DialogTitle>{t`履歴メモ設定`}</DialogTitle>
         </DialogHeader>
         <GenerationConfigMemoList
           memos={props.memos}

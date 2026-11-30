@@ -1,3 +1,4 @@
+import { useLingui } from "@lingui/react/macro"
 import { FrownIcon } from "lucide-react"
 import { useCallback } from "react"
 import { Button } from "~/components/ui/button"
@@ -6,6 +7,7 @@ import { Button } from "~/components/ui/button"
  * エラーになった履歴
  */
 export function GenerationTaskError() {
+  const { t } = useLingui()
   const reloadPage = useCallback(() => {
     window.location.reload()
   }, [])
@@ -17,7 +19,7 @@ export function GenerationTaskError() {
         {"エラーが発生しました、画面を更新ください。"}
       </span>
       <Button onClick={reloadPage} className="mt-4">
-        更新
+        {t`更新`}
       </Button>{" "}
       {/* 更新ボタンを追加 */}
     </div>

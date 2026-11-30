@@ -1,3 +1,4 @@
+import { Trans, useLingui } from "@lingui/react/macro"
 import {
   AlertTriangleIcon,
   CheckCircle2Icon,
@@ -77,6 +78,7 @@ type Props = {
  * URL（Civitai）からモデルを取り込む。URL を貼る →「確認」→ 内容を見て「取り込む」
  */
 export function ModelLibraryImportDialog(props: Props) {
+  const { t } = useLingui()
   const [url, setUrl] = useState("")
   const [preview, setPreview] = useState<UserModelImportPreview | null>(null)
   const [isChecking, setIsChecking] = useState(false)
@@ -204,10 +206,9 @@ export function ModelLibraryImportDialog(props: Props) {
     <Dialog open={props.isOpen} onOpenChange={props.onOpenChange}>
       <DialogContent className="max-h-[90vh] max-w-md gap-5 overflow-y-auto">
         <DialogHeader>
-          <DialogTitle>URL からモデルを追加</DialogTitle>
+          <DialogTitle>{t`URL からモデルを追加`}</DialogTitle>
           <DialogDescription>
-            Civitai のモデルページの URL
-            を貼り付けると、ファイルを自分で用意しなくても取り込めます
+            {t`Civitai のモデルページの URL を貼り付けると、ファイルを自分で用意しなくても取り込めます`}
           </DialogDescription>
         </DialogHeader>
 
@@ -219,7 +220,7 @@ export function ModelLibraryImportDialog(props: Props) {
               check(url)
             }}
           >
-            <Label htmlFor="library-import-url">モデルの URL</Label>
+            <Label htmlFor="library-import-url">{t`モデルの URL`}</Label>
             <div className="flex gap-2">
               <Input
                 id="library-import-url"
@@ -264,15 +265,13 @@ export function ModelLibraryImportDialog(props: Props) {
                     target={props.linkTarget}
                     className="ml-1 font-medium underline"
                   >
-                    プランを見る
+                    {t`プランを見る`}
                   </Link>
                 )}
               </p>
             ) : (
               <p className="text-muted-foreground text-xs leading-relaxed">
-                LoRA
-                とチェックポイント（.safetensors）に対応しています。バージョンを選んだページの
-                URL なら、そのバージョンを取り込みます
+                {t`LoRA とチェックポイント（.safetensors）に対応しています。バージョンを選んだページの URL なら、そのバージョンを取り込みます`}
               </p>
             )}
           </form>
@@ -281,7 +280,7 @@ export function ModelLibraryImportDialog(props: Props) {
             {preview && !preview.thumbnailUrl && (
               <div className="space-y-2 rounded-xl border border-amber-500/40 bg-amber-500/5 p-3">
                 <p className="text-sm">
-                  このモデルには全年齢の作例がありません。サムネイルにする画像を選んでください。
+                  {t`このモデルには全年齢の作例がありません。サムネイルにする画像を選んでください。`}
                 </p>
                 <Button
                   type="button"
@@ -327,7 +326,7 @@ export function ModelLibraryImportDialog(props: Props) {
                 </p>
                 {preview.creator && (
                   <p className="truncate text-muted-foreground text-xs">
-                    作者:{" "}
+                    {t`作者:`}{" "}
                     {preview.creatorUrl ? (
                       <a
                         href={preview.creatorUrl}
@@ -367,7 +366,7 @@ export function ModelLibraryImportDialog(props: Props) {
                   rel="noopener noreferrer"
                   className="inline-flex items-center gap-1 text-primary text-xs hover:underline"
                 >
-                  Civitai で見る
+                  {t`Civitai で見る`}
                   <ExternalLinkIcon className="size-3" />
                 </a>
               </div>
@@ -375,14 +374,16 @@ export function ModelLibraryImportDialog(props: Props) {
 
             {preview.tooLarge && (
               <p className="rounded-lg bg-destructive/10 px-3 py-2 text-destructive text-sm">
-                {kindLabel(preview.kind)} は {formatBytes(preview.maxBytes)}{" "}
-                までのため取り込めません
+                <Trans>
+                  {kindLabel(preview.kind)} は {formatBytes(preview.maxBytes)}{" "}
+                  までのため取り込めません
+                </Trans>
               </p>
             )}
             {preview.alreadyStored && !preview.tooLarge && (
               <p className="flex items-center gap-1.5 text-emerald-600 text-xs dark:text-emerald-400">
                 <CheckCircle2Icon className="size-3.5 shrink-0" />
-                同じファイルが保存済みなので、すぐに使えます
+                {t`同じファイルが保存済みなので、すぐに使えます`}
               </p>
             )}
             {baseNote && (
@@ -395,7 +396,7 @@ export function ModelLibraryImportDialog(props: Props) {
             )}
 
             <div className="grid gap-1.5">
-              <Label htmlFor="library-import-name">名前</Label>
+              <Label htmlFor="library-import-name">{t`名前`}</Label>
               <Input
                 id="library-import-name"
                 value={name}
@@ -404,7 +405,7 @@ export function ModelLibraryImportDialog(props: Props) {
               />
             </div>
             <div className="grid gap-1.5">
-              <Label>年齢区分</Label>
+              <Label>{t`年齢区分`}</Label>
               <Select
                 value={rating}
                 onValueChange={(value) => setRating(value as UserModelRating)}
@@ -422,12 +423,12 @@ export function ModelLibraryImportDialog(props: Props) {
               </Select>
               {preview.nsfw && (
                 <p className="text-muted-foreground text-xs">
-                  Civitai で成人向けとされているため R-18 にしています
+                  {t`Civitai で成人向けとされているため R-18 にしています`}
                 </p>
               )}
             </div>
             <p className="text-muted-foreground text-xs leading-relaxed">
-              取り込んだモデルは「みんなのモデル」に公開され、元のモデルと作者が表示されます。説明やサンプル画像はあとから編集できます
+              {t`取り込んだモデルは「みんなのモデル」に公開され、元のモデルと作者が表示されます。説明やサンプル画像はあとから編集できます`}
             </p>
           </div>
         )}
@@ -435,7 +436,7 @@ export function ModelLibraryImportDialog(props: Props) {
         {preview !== null && (
           <DialogFooter className="gap-2 sm:gap-0">
             <Button variant="ghost" onClick={reset}>
-              別の URL
+              {t`別の URL`}
             </Button>
             <Button
               onClick={onSubmit}
@@ -446,7 +447,7 @@ export function ModelLibraryImportDialog(props: Props) {
                 isUploadingThumbnail
               }
             >
-              取り込む
+              {t`取り込む`}
             </Button>
           </DialogFooter>
         )}

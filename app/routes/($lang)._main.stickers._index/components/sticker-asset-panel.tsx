@@ -1,3 +1,4 @@
+import { useLingui } from "@lingui/react/macro"
 import { Upload } from "lucide-react"
 import { Label } from "~/components/ui/label"
 import {
@@ -23,16 +24,17 @@ type Props = {
  * 素材の一覧（画像の追加・カテゴリ・素材）
  */
 export function StickerAssetPanel(props: Props) {
+  const { t } = useLingui()
   const { activeCategory, addImageLayer, onUploadImage, setActiveCategory } =
     props.editor
 
   return (
     <>
       <div className="flex items-center justify-between">
-        <h3 className="font-semibold text-sm">素材一覧</h3>
+        <h3 className="font-semibold text-sm">{t`素材一覧`}</h3>
         <label className="flex items-center gap-2 text-muted-foreground text-xs">
           <Upload className="h-4 w-4" />
-          画像追加
+          {t`画像追加`}
           <input
             type="file"
             accept="image/*"
@@ -49,7 +51,7 @@ export function StickerAssetPanel(props: Props) {
       </div>
 
       <div className={props.categoryClassName}>
-        <Label className="text-muted-foreground text-xs">カテゴリ</Label>
+        <Label className="text-muted-foreground text-xs">{t`カテゴリ`}</Label>
         <Select
           value={activeCategory}
           onValueChange={(value) =>
@@ -57,7 +59,7 @@ export function StickerAssetPanel(props: Props) {
           }
         >
           <SelectTrigger className="h-9">
-            <SelectValue placeholder="カテゴリを選択" />
+            <SelectValue placeholder={t`カテゴリを選択`} />
           </SelectTrigger>
           <SelectContent>
             <SelectItem value="japanese">Japanese</SelectItem>

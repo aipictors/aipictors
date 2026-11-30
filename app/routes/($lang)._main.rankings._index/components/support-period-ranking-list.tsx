@@ -1,3 +1,4 @@
+import { Trans, useLingui } from "@lingui/react/macro"
 import { Trophy } from "lucide-react"
 import { HiddenCoinSupportNotice } from "~/components/hidden-coin-support-notice"
 import { SupportRankAvatar } from "~/components/support-rank-avatar"
@@ -118,6 +119,7 @@ export function SupportPeriodRankingList(props: {
   sentRanking: SupportPeriodRankingData | null
   periodLabel: string
 }) {
+  const { t } = useLingui()
   // 推しを表示しない設定の人には、ランキングの代わりに設定のお知らせを出す
   const isHideCoinSupport = useHideCoinSupport()
   if (isHideCoinSupport) return <HiddenCoinSupportNotice />
@@ -130,10 +132,12 @@ export function SupportPeriodRankingList(props: {
             <Trophy className="h-5 w-5" />
           </div>
           <div>
-            <h3 className="font-semibold text-lg">推し・貢献度ランキング</h3>
+            <h3 className="font-semibold text-lg">{t`推し・貢献度ランキング`}</h3>
             <p className="mt-1 text-muted-foreground text-sm">
-              フリーコイン 1pt / プレミアムコイン 10pt で換算した{" "}
-              {props.periodLabel} の集計です。
+              <Trans>
+                フリーコイン 1pt / プレミアムコイン 10pt で換算した{" "}
+                {props.periodLabel} の集計です。
+              </Trans>
             </p>
           </div>
         </div>
@@ -141,13 +145,13 @@ export function SupportPeriodRankingList(props: {
 
       <div className="grid gap-4 lg:grid-cols-2">
         <RankingColumn
-          title="推しランキング"
+          title={t`推しランキング`}
           colorClass="text-amber-500"
           emptyText="この期間の推しランキングはまだありません。"
           data={props.receivedRanking}
         />
         <RankingColumn
-          title="貢献度ランキング"
+          title={t`貢献度ランキング`}
           colorClass="text-sky-500"
           emptyText="この期間の貢献度ランキングはまだありません。"
           data={props.sentRanking}

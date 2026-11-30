@@ -1,3 +1,4 @@
+import { useLingui } from "@lingui/react/macro"
 import {
   Popover,
   PopoverContent,
@@ -10,6 +11,7 @@ type Props = {
 }
 
 export function UserSubscriptionIcon(props: Props) {
+  const { t } = useLingui()
   const iconUrl = () => {
     if (props.passType === "PREMIUM") {
       return "https://assets.aipictors.com/aipictors_stainless_premium_mark.webp"
@@ -45,7 +47,7 @@ export function UserSubscriptionIcon(props: Props) {
   return (
     <Popover>
       <PopoverTrigger asChild>
-        <img src={url} alt="Aipictorsサブスクアイコン" className="h-4" />
+        <img src={url} alt={t`Aipictorsサブスクアイコン`} className="h-4" />
       </PopoverTrigger>
       <PopoverContent className="whitespace-pre-wrap font-size-md">
         {iconDescription()}

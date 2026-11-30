@@ -1,3 +1,4 @@
+import { useLingui } from "@lingui/react/macro"
 import { useMutation, useSuspenseQuery } from "@apollo/client/index"
 import { graphql } from "gql.tada"
 import { useContext, useEffect, useState } from "react"
@@ -11,6 +12,7 @@ import {
 } from "~/routes/($lang).settings/components/settings-section"
 
 export function MuteSetting() {
+  const { t } = useLingui()
   const appContext = useContext(AuthContext)
 
   const { data: settingData } = useSuspenseQuery(userSettingQuery, {
@@ -83,17 +85,17 @@ export function MuteSetting() {
   return (
     <div className="space-y-5">
       <div className="rounded-2xl border bg-muted/40 p-4 text-sm leading-6">
-        <p className="font-medium">ミュートとブロックの違い</p>
+        <p className="font-medium">{t`ミュートとブロックの違い`}</p>
         <p className="mt-1 text-muted-foreground">
-          ミュートは自分の画面だけで表示を減らす機能です。検索結果・タグ経由の作品一覧・コメント欄のスタンプやコメント・スタンプ広場などで相手を見えにくくできます。ブロックはそれに加えて、相互の交流自体を強く制限します。
+          {t`ミュートは自分の画面だけで表示を減らす機能です。検索結果・タグ経由の作品一覧・コメント欄のスタンプやコメント・スタンプ広場などで相手を見えにくくできます。ブロックはそれに加えて、相互の交流自体を強く制限します。`}
         </p>
       </div>
-      <SettingsSection title="ミュートしたユーザの表示">
+      <SettingsSection title={t`ミュートしたユーザの表示`}>
         <div className="divide-y">
           <SettingsSwitchRow
             htmlFor="mute-show-works"
-            title="ミュートしたユーザの作品を表示する"
-            description="検索結果、タグ経由の作品一覧、スタンプ広場などでミュートしたユーザの投稿を表示するか切り替えます。"
+            title={t`ミュートしたユーザの作品を表示する`}
+            description={t`検索結果、タグ経由の作品一覧、スタンプ広場などでミュートしたユーザの投稿を表示するか切り替えます。`}
           >
             <Switch
               id="mute-show-works"
@@ -103,8 +105,8 @@ export function MuteSetting() {
           </SettingsSwitchRow>
           <SettingsSwitchRow
             htmlFor="mute-show-comments"
-            title="ミュートしたユーザのコメントを表示する"
-            description="コメント欄のコメントやスタンプ付きコメントを表示するか切り替えます。表示する場合は、最初は隠した状態で出ます。非表示にするとミュートしたユーザの反応は一覧に出ません。"
+            title={t`ミュートしたユーザのコメントを表示する`}
+            description={t`コメント欄のコメントやスタンプ付きコメントを表示するか切り替えます。表示する場合は、最初は隠した状態で出ます。非表示にするとミュートしたユーザの反応は一覧に出ません。`}
           >
             <Switch
               id="mute-show-comments"

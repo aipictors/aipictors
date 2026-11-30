@@ -1,3 +1,4 @@
+import { useLingui } from "@lingui/react/macro"
 import { Label } from "~/components/ui/label"
 import { RadioGroup, RadioGroupItem } from "~/components/ui/radio-group"
 import { Slider } from "~/components/ui/slider"
@@ -8,6 +9,7 @@ type Props = {
 }
 
 export function InPaintingSetting(props: Props) {
+  const { t } = useLingui()
   const handleRadioChange = (value: string) => {
     props.onChangeMaskType(value)
   }
@@ -26,7 +28,7 @@ export function InPaintingSetting(props: Props) {
           <Slider
             onChange={handleStrengthSizeChange}
             className="color-pink w-32"
-            aria-label="ノイズ除去強度"
+            aria-label={t`ノイズ除去強度`}
             max={1}
             min={0.1}
             step={0.1}

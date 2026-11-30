@@ -1,3 +1,4 @@
+import { useLingui } from "@lingui/react/macro"
 import { RotateCcw } from "lucide-react"
 import { useState } from "react"
 import {
@@ -18,6 +19,7 @@ type Props = {
 }
 
 export function GenerationConfigResetConfirmDialog(props: Props) {
+  const { t } = useLingui()
   const [isOpen, setIsOpen] = useState(false)
 
   const handleNext = () => {
@@ -41,22 +43,24 @@ export function GenerationConfigResetConfirmDialog(props: Props) {
         >
           <Button variant="secondary">
             <RotateCcw className="w-4" />
-            リセット
+            {t`リセット`}
           </Button>
         </div>
       </AlertDialogTrigger>
       <AlertDialogContent>
         <AlertDialogHeader>
-          <AlertDialogTitle>確認</AlertDialogTitle>
+          <AlertDialogTitle>{t`確認`}</AlertDialogTitle>
           <AlertDialogDescription>
-            本当にリセットしますか？
+            {t`本当にリセットしますか？`}
           </AlertDialogDescription>
         </AlertDialogHeader>
         <AlertDialogFooter>
           <AlertDialogCancel onClick={() => setIsOpen(false)}>
-            キャンセル
+            {t`キャンセル`}
           </AlertDialogCancel>
-          <AlertDialogAction onClick={handleNext}>リセット</AlertDialogAction>
+          <AlertDialogAction
+            onClick={handleNext}
+          >{t`リセット`}</AlertDialogAction>
         </AlertDialogFooter>
       </AlertDialogContent>
     </AlertDialog>

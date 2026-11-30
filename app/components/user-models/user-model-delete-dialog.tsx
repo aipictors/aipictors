@@ -1,3 +1,4 @@
+import { Trans, useLingui } from "@lingui/react/macro"
 import { useQueryClient } from "@tanstack/react-query"
 import { useState } from "react"
 import { toast } from "sonner"
@@ -26,6 +27,7 @@ type Props = {
  * モデル削除の確認（作者のみ）
  */
 export function UserModelDeleteDialog(props: Props) {
+  const { t } = useLingui()
   const queryClient = useQueryClient()
   const [isDeleting, setIsDeleting] = useState(false)
 
@@ -52,15 +54,15 @@ export function UserModelDeleteDialog(props: Props) {
       <AlertDialogContent>
         <AlertDialogHeader>
           <AlertDialogTitle>
-            「{props.model.name}」を削除しますか？
+            <Trans>「{props.model.name}」を削除しますか？</Trans>
           </AlertDialogTitle>
           <AlertDialogDescription>
-            削除すると一覧に表示されなくなり、生成にも使えなくなります。登録数の枠は空きます。この操作は取り消せません。
+            {t`削除すると一覧に表示されなくなり、生成にも使えなくなります。登録数の枠は空きます。この操作は取り消せません。`}
           </AlertDialogDescription>
         </AlertDialogHeader>
         <AlertDialogFooter>
           <AlertDialogCancel disabled={isDeleting}>
-            キャンセル
+            {t`キャンセル`}
           </AlertDialogCancel>
           <AlertDialogAction
             onClick={(event) => {

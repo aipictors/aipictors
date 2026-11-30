@@ -1,3 +1,4 @@
+import { useLingui } from "@lingui/react/macro"
 import { useQuery } from "@apollo/client/index"
 import { useLocation } from "@remix-run/react"
 import { graphql } from "gql.tada"
@@ -57,9 +58,9 @@ const addDismissedAnnouncement = (contentHash: string): void => {
  * 緊急お知らせバナー
  */
 export function AppAnnouncementBanner(): React.ReactNode {
+  const { t } = useLingui()
   const [isAnnouncementVisible, setIsAnnouncementVisible] = useState(true)
   const location = useLocation()
-
 
   // 表示対象のパスを判定（トップ画面専用）
   // `($lang)` を使っているため、`/` と `/<lang>` の両方をトップ扱いにする
@@ -124,7 +125,7 @@ export function AppAnnouncementBanner(): React.ReactNode {
             type="button"
             onClick={handleClose}
             className="-translate-y-1/2 absolute top-1/2 right-4 rounded-lg p-1 text-slate-400 transition-colors hover:bg-slate-200 hover:text-slate-600 dark:hover:bg-slate-700 dark:hover:text-slate-300"
-            aria-label="お知らせを閉じる"
+            aria-label={t`お知らせを閉じる`}
           >
             <X className="h-4 w-4" />
           </button>

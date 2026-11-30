@@ -1022,8 +1022,8 @@ export function ImagesPreview(props: Props): React.ReactNode {
           )}
           <button
             type="button"
-            aria-label="前の画像"
-            title="前の画像（A / ←）"
+            aria-label={t`前の画像`}
+            title={t`前の画像（A / ←）`}
             onClick={prevImage}
             className={cn(
               "absolute left-2 z-[2] flex size-10 items-center justify-center rounded-full bg-black/45 text-white backdrop-blur-sm transition hover:bg-black/65 md:opacity-0 md:group-hover/stage:opacity-100 md:focus-visible:opacity-100",
@@ -1035,8 +1035,8 @@ export function ImagesPreview(props: Props): React.ReactNode {
           </button>
           <button
             type="button"
-            aria-label="次の画像"
-            title="次の画像（D / →）"
+            aria-label={t`次の画像`}
+            title={t`次の画像（D / →）`}
             onClick={nextImage}
             className={cn(
               "absolute right-2 z-[2] flex size-10 items-center justify-center rounded-full bg-black/45 text-white backdrop-blur-sm transition hover:bg-black/65 md:opacity-0 md:group-hover/stage:opacity-100 md:focus-visible:opacity-100",

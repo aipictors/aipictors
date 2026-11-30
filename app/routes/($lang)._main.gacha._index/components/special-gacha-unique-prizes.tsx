@@ -1,3 +1,4 @@
+import { Trans, useLingui } from "@lingui/react/macro"
 import { useQuery } from "@apollo/client/index"
 import { RarityBadge } from "~/components/gacha/admin-gacha-parts"
 import { GACHA_PRIZES } from "~/components/gacha/gacha-prizes"
@@ -29,6 +30,7 @@ const formatClaimedAt = (iso: string) =>
  * 獲得した人はアイコンを枠に入れて見せ、名前からプロフィールへ。退会した人は名前を出さない
  */
 export function SpecialGachaUniquePrizes() {
+  const { t } = useLingui()
   const { data } = useQuery(gachaUniquePrizesQuery, {
     fetchPolicy: "cache-and-network",
   })
@@ -64,7 +66,7 @@ export function SpecialGachaUniquePrizes() {
       <div className="flex flex-wrap items-baseline justify-between gap-2">
         <h2 className="flex items-center gap-2 font-black text-lg">
           <RarityBadge rarity="UUR" />
-          世界でひとりだけの枠
+          {t`世界でひとりだけの枠`}
         </h2>
         <span className="text-white/70 text-xs">
           残り {remaining} / {list.length}・1 回あたり合計{" "}
@@ -72,9 +74,7 @@ export function SpecialGachaUniquePrizes() {
         </span>
       </div>
       <p className="mt-1 text-white/70 text-xs leading-relaxed">
-        最初に当てた 1
-        人だけが持てる枠です。当たった枠はガチャから抜け、残りの枠で同じ割合を分けます。交換
-        pt・かけらでは交換できません。
+        {t`最初に当てた 1 人だけが持てる枠です。当たった枠はガチャから抜け、残りの枠で同じ割合を分けます。交換 pt・かけらでは交換できません。`}
       </p>
       <ul className="mt-4 grid grid-cols-2 gap-3 sm:grid-cols-5">
         {list.map((item) => {
@@ -122,7 +122,7 @@ export function SpecialGachaUniquePrizes() {
               <span className="font-bold text-sm">{item.name}</span>
               {!item.isClaimed ? (
                 <span className="text-[11px] text-white/60">
-                  まだ誰も持っていない
+                  {t`まだ誰も持っていない`}
                 </span>
               ) : item.owner ? (
                 <span className="text-[11px] text-white/80">
@@ -134,7 +134,7 @@ export function SpecialGachaUniquePrizes() {
                   </Link>
                   {item.claimedAt && (
                     <span className="block text-white/50">
-                      {formatClaimedAt(item.claimedAt)} 獲得
+                      <Trans>{formatClaimedAt(item.claimedAt)} 獲得</Trans>
                     </span>
                   )}
                 </span>
@@ -143,7 +143,7 @@ export function SpecialGachaUniquePrizes() {
                   {item.isOwnerWithdrawn ? "退会したユーザー" : "獲得済み"}
                   {item.claimedAt && (
                     <span className="block text-white/50">
-                      {formatClaimedAt(item.claimedAt)} 獲得
+                      <Trans>{formatClaimedAt(item.claimedAt)} 獲得</Trans>
                     </span>
                   )}
                 </span>

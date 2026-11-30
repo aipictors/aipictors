@@ -1,3 +1,4 @@
+import { Trans, useLingui } from "@lingui/react/macro"
 import { Button } from "~/components/ui/button"
 import { Input } from "~/components/ui/input"
 import { Label } from "~/components/ui/label"
@@ -6,6 +7,7 @@ import type { StickerEditor } from "~/routes/($lang)._main.stickers._index/hooks
 import { normalizeLayerEffects } from "~/routes/($lang)._main.stickers._index/utils/sticker-layer-effects"
 
 export function StickerEffectsControls(props: { editor: StickerEditor }) {
+  const { t } = useLingui()
   const {
     activeLayer,
     commitLayerEffects,
@@ -25,7 +27,7 @@ export function StickerEffectsControls(props: { editor: StickerEditor }) {
             })
           }
         >
-          左右反転
+          {t`左右反転`}
         </Button>
         <Button
           variant="secondary"
@@ -36,14 +38,16 @@ export function StickerEffectsControls(props: { editor: StickerEditor }) {
             })
           }
         >
-          上下反転
+          {t`上下反転`}
         </Button>
       </div>
 
       <div className="space-y-1">
         <Label className="text-xs">
-          ブラー（{normalizeLayerEffects(activeLayer.effects).blur}
-          px）
+          <Trans>
+            ブラー（{normalizeLayerEffects(activeLayer.effects).blur}
+            px）
+          </Trans>
         </Label>
         <div className="flex items-center gap-2">
           <Input
@@ -77,19 +81,17 @@ export function StickerEffectsControls(props: { editor: StickerEditor }) {
       <div className="flex items-center justify-between gap-2">
         <div className="flex items-center gap-2">
           <Switch
-            checked={
-              normalizeLayerEffects(activeLayer.effects).invert
-            }
+            checked={normalizeLayerEffects(activeLayer.effects).invert}
             onCheckedChange={(value) =>
               commitLayerEffects(activeLayer.id, {
                 invert: value,
               })
             }
           />
-          <Label className="text-xs">色反転</Label>
+          <Label className="text-xs">{t`色反転`}</Label>
         </div>
         <span className="text-muted-foreground text-xs">
-          画像/文字にフィルタ適用
+          {t`画像/文字にフィルタ適用`}
         </span>
       </div>
 
@@ -98,33 +100,32 @@ export function StickerEffectsControls(props: { editor: StickerEditor }) {
           <div className="flex items-center gap-2">
             <Switch
               checked={
-                normalizeLayerEffects(activeLayer.effects).sparkle
-                  .enabled
+                normalizeLayerEffects(activeLayer.effects).sparkle.enabled
               }
               onCheckedChange={(value) =>
                 commitLayerEffects(activeLayer.id, {
                   sparkle: {
                     enabled: value,
-                    intensity: normalizeLayerEffects(
-                      activeLayer.effects,
-                    ).sparkle.intensity,
+                    intensity: normalizeLayerEffects(activeLayer.effects)
+                      .sparkle.intensity,
                   },
                 })
               }
             />
-            <Label className="text-xs">キラキラ</Label>
+            <Label className="text-xs">{t`キラキラ`}</Label>
           </div>
           <span className="text-muted-foreground text-xs">
-            強さ:{" "}
-            {Math.round(
-              normalizeLayerEffects(activeLayer.effects).sparkle
-                .intensity * 100,
-            )}
+            <Trans>
+              強さ:{" "}
+              {Math.round(
+                normalizeLayerEffects(activeLayer.effects).sparkle.intensity *
+                  100,
+              )}
+            </Trans>
           </span>
         </div>
 
-        {normalizeLayerEffects(activeLayer.effects).sparkle
-          .enabled && (
+        {normalizeLayerEffects(activeLayer.effects).sparkle.enabled && (
           <div className="flex items-center gap-2">
             <Input
               type="range"
@@ -132,8 +133,7 @@ export function StickerEffectsControls(props: { editor: StickerEditor }) {
               max={1}
               step={0.05}
               value={
-                normalizeLayerEffects(activeLayer.effects).sparkle
-                  .intensity
+                normalizeLayerEffects(activeLayer.effects).sparkle.intensity
               }
               onChange={(event) =>
                 updateLayerEffects(activeLayer.id, {
@@ -149,8 +149,7 @@ export function StickerEffectsControls(props: { editor: StickerEditor }) {
               max={1}
               step={0.05}
               value={
-                normalizeLayerEffects(activeLayer.effects).sparkle
-                  .intensity
+                normalizeLayerEffects(activeLayer.effects).sparkle.intensity
               }
               onChange={(event) =>
                 updateLayerEffects(activeLayer.id, {
@@ -167,7 +166,7 @@ export function StickerEffectsControls(props: { editor: StickerEditor }) {
     </div>
   ) : (
     <p className="text-muted-foreground text-xs">
-      レイヤーを選択するとエフェクトを使えます
+      {t`レイヤーを選択するとエフェクトを使えます`}
     </p>
   )
 }

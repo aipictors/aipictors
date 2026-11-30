@@ -1,3 +1,4 @@
+import { useLingui } from "@lingui/react/macro"
 import { Button } from "~/components/ui/button"
 import {
   Dialog,
@@ -34,6 +35,7 @@ type Props = {
  * モデレーター向け作品の年齢種別変更ダイアログ
  */
 export function ModerationRatingReportDialog(props: Props) {
+  const { t } = useLingui()
   const [rating, setRating] = useState("")
 
   const [mutation, { loading: isLoading }] = useMutation(
@@ -86,7 +88,7 @@ export function ModerationRatingReportDialog(props: Props) {
         <h4 className="text-md">{"報告内容"}</h4>
         <Select onValueChange={(value) => setRating(value)}>
           <SelectTrigger>
-            <SelectValue placeholder="選択してください" />
+            <SelectValue placeholder={t`選択してください`} />
           </SelectTrigger>
           <SelectContent>
             <SelectGroup>

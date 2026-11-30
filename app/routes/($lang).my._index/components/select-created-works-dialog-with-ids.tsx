@@ -65,6 +65,7 @@ type SortableItemProps = {
 }
 
 function SortableItem(props: SortableItemProps) {
+  const { t } = useLingui()
   const {
     attributes,
     listeners,
@@ -102,7 +103,7 @@ function SortableItem(props: SortableItemProps) {
       <div className="min-w-0 flex-1">
         <p className="line-clamp-2 font-medium text-sm">{props.work.title}</p>
         {props.isInOtherAlbum && (
-          <p className="mt-1 text-amber-600 text-xs">他シリーズにも登録済み</p>
+          <p className="mt-1 text-amber-600 text-xs">{t`他シリーズにも登録済み`}</p>
         )}
       </div>
       <div className="flex items-center gap-1 self-stretch">
@@ -112,7 +113,7 @@ function SortableItem(props: SortableItemProps) {
           size="icon"
           className="size-10 shrink-0"
           onClick={removeWork}
-          aria-label="作品を選択解除"
+          aria-label={t`作品を選択解除`}
         >
           <XIcon className="size-4" />
         </Button>
@@ -122,7 +123,7 @@ function SortableItem(props: SortableItemProps) {
           size="icon"
           className="size-10 shrink-0 cursor-grab touch-none"
           ref={setActivatorNodeRef}
-          aria-label="作品を並び替え"
+          aria-label={t`作品を並び替え`}
           {...attributes}
           {...listeners}
         >

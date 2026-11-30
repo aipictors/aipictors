@@ -1,3 +1,4 @@
+import { Trans } from "@lingui/react/macro"
 import { useLoaderData, useParams } from "@remix-run/react"
 import { json, type LoaderFunctionArgs } from "@remix-run/cloudflare"
 import { loaderClient } from "~/lib/loader-client"
@@ -39,7 +40,7 @@ export const headers: HeadersFunction = () => ({
 /**
  * ギャラリー内のユーザー専用ページ
  */
-export default function GalleryUserPage () {
+export default function GalleryUserPage() {
   const params = useParams()
 
   if (params.user === undefined) {
@@ -61,7 +62,7 @@ export default function GalleryUserPage () {
         {/* ユーザー情報ヘッダー */}
         <div className="mb-6">
           <h1 className="font-bold text-2xl text-foreground">
-            {data.userName}のギャラリー
+            <Trans>{data.userName}のギャラリー</Trans>
           </h1>
           <p className="text-muted-foreground">@{data.userLogin}</p>
         </div>

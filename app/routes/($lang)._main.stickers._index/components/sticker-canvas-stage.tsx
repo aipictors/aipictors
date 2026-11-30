@@ -1,3 +1,4 @@
+import { useLingui } from "@lingui/react/macro"
 import { MoveDiagonal2, RotateCcw, X } from "lucide-react"
 import { LayerSparkleOverlay } from "~/routes/($lang)._main.stickers._index/components/sticker-layer-sparkle-overlay"
 import type { StickerEditor } from "~/routes/($lang)._main.stickers._index/hooks/use-sticker-editor"
@@ -8,6 +9,7 @@ import {
 import { normalizeVerticalPreviewText } from "~/routes/($lang)._main.stickers._index/utils/sticker-text-layout"
 
 export function StickerCanvasStage(props: { editor: StickerEditor }) {
+  const { t } = useLingui()
   const {
     activeLayerId,
     backgroundColor,
@@ -30,9 +32,7 @@ export function StickerCanvasStage(props: { editor: StickerEditor }) {
         ref={canvasRef}
         className="relative aspect-square w-full max-w-[768px] overflow-hidden rounded-lg border"
         style={{
-          backgroundColor: backgroundEnabled
-            ? backgroundColor
-            : "transparent",
+          backgroundColor: backgroundEnabled ? backgroundColor : "transparent",
           backgroundImage: backgroundEnabled
             ? "none"
             : "linear-gradient(45deg, rgba(0,0,0,0.05) 25%, transparent 25%), linear-gradient(-45deg, rgba(0,0,0,0.05) 25%, transparent 25%), linear-gradient(45deg, transparent 75%, rgba(0,0,0,0.05) 75%), linear-gradient(-45deg, transparent 75%, rgba(0,0,0,0.05) 75%)",
@@ -181,7 +181,7 @@ export function StickerCanvasStage(props: { editor: StickerEditor }) {
       </div>
 
       <p className="text-muted-foreground text-xs">
-        レイヤーをドラッグで移動。右上で回転、右下で拡大縮小。
+        {t`レイヤーをドラッグで移動。右上で回転、右下で拡大縮小。`}
       </p>
     </div>
   )

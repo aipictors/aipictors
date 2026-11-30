@@ -1733,7 +1733,7 @@ function SettingsPanel(props: {
       className="flex size-10 shrink-0 items-center justify-center rounded-full font-bold disabled:opacity-30"
       style={{ border: `1px solid ${palette.border}`, fontSize: size }}
     >
-      あ
+      {tl`あ`}
     </button>
   )
   return (

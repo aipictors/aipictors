@@ -106,7 +106,7 @@ export function GenerationConfigI2i() {
               </div>
 
               <Slider
-                aria-label="画像の影響度"
+                aria-label={t`画像の影響度`}
                 className="color-pink w-full"
                 min={CHANGE_STRENGTH_MIN}
                 max={CHANGE_STRENGTH_MAX}

@@ -1,6 +1,10 @@
+import { useLingui } from "@lingui/react/macro"
 import { DownloadIcon, StampIcon } from "lucide-react"
 import { type FragmentOf, graphql } from "gql.tada"
-import { toResizedImageSrcSet, toResizedImageUrl } from "~/utils/resized-image-url"
+import {
+  toResizedImageSrcSet,
+  toResizedImageUrl,
+} from "~/utils/resized-image-url"
 
 type Props = {
   sticker: FragmentOf<typeof StickerCardFragment>
@@ -8,7 +12,8 @@ type Props = {
   isEager?: boolean
 }
 
-export function StickerCard (props: Props) {
+export function StickerCard(props: Props) {
+  const { t } = useLingui()
   const title = props.sticker.title ?? "no title"
 
   return (
@@ -35,7 +40,7 @@ export function StickerCard (props: Props) {
           <DownloadIcon className="size-3" />
           {props.sticker.downloadsCount}
         </span>
-        <span className="flex items-center gap-0.5" title="使用">
+        <span className="flex items-center gap-0.5" title={t`使用`}>
           <StampIcon className="size-3" />
           {props.sticker.usesCount}
         </span>

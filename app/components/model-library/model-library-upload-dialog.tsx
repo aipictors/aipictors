@@ -1,3 +1,4 @@
+import { Trans, useLingui } from "@lingui/react/macro"
 import { useQueryClient } from "@tanstack/react-query"
 import { FileBoxIcon, Loader2Icon, WandSparklesIcon } from "lucide-react"
 import { useEffect, useState } from "react"
@@ -72,6 +73,7 @@ type Draft = {
  * ドロップしたファイルの情報を入れてアップロードを始める（詳しい説明やサンプル画像はあとから編集）
  */
 export function ModelLibraryUploadDialog(props: Props) {
+  const { t } = useLingui()
   const queryClient = useQueryClient()
   const [info, setInfo] = useState<SafetensorsInfo | null | "loading">(
     "loading",
@@ -162,9 +164,9 @@ export function ModelLibraryUploadDialog(props: Props) {
     >
       <DialogContent className="max-w-md gap-5">
         <DialogHeader>
-          <DialogTitle>モデルをアップロード</DialogTitle>
+          <DialogTitle>{t`モデルをアップロード`}</DialogTitle>
           <DialogDescription>
-            説明やサンプル画像はアップロード後に「編集」から追加できます
+            {t`説明やサンプル画像はアップロード後に「編集」から追加できます`}
           </DialogDescription>
         </DialogHeader>
 
@@ -187,18 +189,17 @@ export function ModelLibraryUploadDialog(props: Props) {
 
         {isUnreadable ? (
           <p className="rounded-lg bg-destructive/10 px-3 py-2 text-destructive text-sm">
-            safetensors
-            として読み込めませんでした。ファイルが壊れていないか確認してください
+            {t`safetensors として読み込めませんでした。ファイルが壊れていないか確認してください`}
           </p>
         ) : (
           <div className={cn("grid gap-4", isLoading && "opacity-60")}>
             <div className="grid gap-1.5">
               <Label className="flex items-center justify-between">
-                <span>種類</span>
+                <span>{t`種類`}</span>
                 {info !== "loading" && info?.kind && (
                   <span className="flex items-center gap-1 font-normal text-muted-foreground text-xs">
                     <WandSparklesIcon className="size-3" />
-                    ファイルから判定
+                    {t`ファイルから判定`}
                   </span>
                 )}
               </Label>
@@ -240,7 +241,7 @@ export function ModelLibraryUploadDialog(props: Props) {
             </div>
 
             <div className="grid gap-1.5">
-              <Label htmlFor="library-upload-name">名前</Label>
+              <Label htmlFor="library-upload-name">{t`名前`}</Label>
               <Input
                 id="library-upload-name"
                 value={draft.name}
@@ -256,7 +257,7 @@ export function ModelLibraryUploadDialog(props: Props) {
 
             <div className="grid grid-cols-2 gap-3">
               <div className="grid gap-1.5">
-                <Label>ベースモデル</Label>
+                <Label>{t`ベースモデル`}</Label>
                 <Select
                   value={draft.baseModel}
                   onValueChange={(value) =>
@@ -279,7 +280,7 @@ export function ModelLibraryUploadDialog(props: Props) {
                 </Select>
               </div>
               <div className="grid gap-1.5">
-                <Label>年齢区分</Label>
+                <Label>{t`年齢区分`}</Label>
                 <Select
                   value={draft.rating}
                   onValueChange={(value) =>
@@ -306,15 +307,17 @@ export function ModelLibraryUploadDialog(props: Props) {
             {draft.kind === "LORA" && (
               <div className="grid gap-1.5">
                 <Label htmlFor="library-upload-trigger">
-                  トリガーワード
-                  <span className="ml-1.5 font-normal text-muted-foreground text-xs">
-                    任意・カンマ区切り
-                  </span>
+                  <Trans>
+                    トリガーワード
+                    <span className="ml-1.5 font-normal text-muted-foreground text-xs">
+                      任意・カンマ区切り
+                    </span>
+                  </Trans>
                 </Label>
                 <Input
                   id="library-upload-trigger"
                   value={draft.triggerWords}
-                  placeholder="例: watercolor, soft lighting"
+                  placeholder={t`例: watercolor, soft lighting`}
                   onChange={(event) =>
                     setDraft((current) => ({
                       ...current,
@@ -326,10 +329,12 @@ export function ModelLibraryUploadDialog(props: Props) {
             )}
 
             <p className="text-muted-foreground text-xs leading-relaxed">
-              自分が権利を持っている（再配布できる）モデルだけをアップロードしてください。実在の人物を再現するモデルは使えません。
-              <Link to="/terms" target="_blank" className="ml-1 underline">
-                利用規約
-              </Link>
+              <Trans>
+                自分が権利を持っている（再配布できる）モデルだけをアップロードしてください。実在の人物を再現するモデルは使えません。
+                <Link to="/terms" target="_blank" className="ml-1 underline">
+                  利用規約
+                </Link>
+              </Trans>
             </p>
           </div>
         )}
@@ -344,7 +349,7 @@ export function ModelLibraryUploadDialog(props: Props) {
               isLoading || isUnreadable || isTooLarge || !draft.name.trim()
             }
           >
-            アップロード
+            {t`アップロード`}
           </Button>
         </DialogFooter>
       </DialogContent>

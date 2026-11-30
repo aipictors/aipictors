@@ -1,3 +1,4 @@
+import { useLingui } from "@lingui/react/macro"
 import { Button } from "~/components/ui/button"
 import { Input } from "~/components/ui/input"
 import { Label } from "~/components/ui/label"
@@ -19,6 +20,7 @@ type Props = {
  * 選択中の画像レイヤーの変形と色透過
  */
 export function StickerImageControls(props: Props) {
+  const { t } = useLingui()
   const {
     activeLayer,
     applyColorRemovalToAllImageLayers,
@@ -50,7 +52,7 @@ export function StickerImageControls(props: Props) {
                 })
               }
             >
-              左右反転
+              {t`左右反転`}
             </Button>
             <Button
               variant="secondary"
@@ -61,7 +63,7 @@ export function StickerImageControls(props: Props) {
                 })
               }
             >
-              上下反転
+              {t`上下反転`}
             </Button>
             <Button
               variant="secondary"
@@ -79,13 +81,13 @@ export function StickerImageControls(props: Props) {
                 })
               }
             >
-              変形リセット
+              {t`変形リセット`}
             </Button>
           </div>
 
           <StickerFieldGroup layout={props.layout}>
             <StickerRangeField
-              label="横伸縮"
+              label={t`横伸縮`}
               min={0.2}
               max={3}
               step={0.01}
@@ -95,7 +97,7 @@ export function StickerImageControls(props: Props) {
               }
             />
             <StickerRangeField
-              label="縦伸縮"
+              label={t`縦伸縮`}
               min={0.2}
               max={3}
               step={0.01}
@@ -108,7 +110,7 @@ export function StickerImageControls(props: Props) {
 
           <StickerFieldGroup layout={props.layout}>
             <StickerRangeField
-              label="歪み（X）"
+              label={t`歪み（X）`}
               min={-45}
               max={45}
               step={1}
@@ -118,7 +120,7 @@ export function StickerImageControls(props: Props) {
               }
             />
             <StickerRangeField
-              label="歪み（Y）"
+              label={t`歪み（Y）`}
               min={-45}
               max={45}
               step={1}
@@ -145,15 +147,15 @@ export function StickerImageControls(props: Props) {
                   colorRemovalBusy[activeLayer.id] === true
                 }
               />
-              <Label className="text-xs">指定色を透過</Label>
+              <Label className="text-xs">{t`指定色を透過`}</Label>
             </div>
             <span className="text-muted-foreground text-xs">
-              許容範囲: {activeLayer.colorThreshold ?? 40}
+              {t`許容範囲:`} {activeLayer.colorThreshold ?? 40}
             </span>
           </div>
 
           <div className="space-y-1">
-            <Label className="text-xs">透過する色</Label>
+            <Label className="text-xs">{t`透過する色`}</Label>
             <div className="flex items-center gap-2">
               <Input
                 type="color"
@@ -186,13 +188,13 @@ export function StickerImageControls(props: Props) {
                   colorRemovalBusy[activeLayer.id] === true
                 }
               >
-                スポイト
+                {t`スポイト`}
               </Button>
             </div>
           </div>
 
           <div className="space-y-1">
-            <Label className="text-xs">許容範囲</Label>
+            <Label className="text-xs">{t`許容範囲`}</Label>
             <div className="flex items-center gap-2">
               <Input
                 type="range"
@@ -225,7 +227,7 @@ export function StickerImageControls(props: Props) {
               />
             </div>
             <p className="text-muted-foreground text-xs">
-              透明にする色との近さ（色の差）の許容範囲です。0は完全一致のみ、上げるほど近い色も透明になります。
+              {t`透明にする色との近さ（色の差）の許容範囲です。0は完全一致のみ、上げるほど近い色も透明になります。`}
             </p>
           </div>
 
@@ -233,12 +235,9 @@ export function StickerImageControls(props: Props) {
             <Button
               variant="secondary"
               size="sm"
-              onClick={() =>
-                void applyColorRemovalToLayer(activeLayer.id)
-              }
+              onClick={() => void applyColorRemovalToLayer(activeLayer.id)}
               disabled={
-                colorRemovalAllBusy ||
-                colorRemovalBusy[activeLayer.id] === true
+                colorRemovalAllBusy || colorRemovalBusy[activeLayer.id] === true
               }
             >
               {colorRemovalBusy[activeLayer.id] ? "処理中…" : "適用/更新"}
@@ -257,19 +256,17 @@ export function StickerImageControls(props: Props) {
               }
               disabled={colorRemovalAllBusy}
             >
-              {colorRemovalAllBusy
-                ? "全体に適用中…"
-                : "全画像レイヤーに適用"}
+              {colorRemovalAllBusy ? "全体に適用中…" : "全画像レイヤーに適用"}
             </Button>
           </div>
 
           <p className="text-muted-foreground text-xs">
-            アップロード画像はOK。外部画像はCORSの都合で失敗する場合があります。
+            {t`アップロード画像はOK。外部画像はCORSの都合で失敗する場合があります。`}
           </p>
         </div>
       ) : (
         <p className="text-muted-foreground text-xs">
-          画像レイヤーを選択すると色透過を使えます
+          {t`画像レイヤーを選択すると色透過を使えます`}
         </p>
       )}
     </>

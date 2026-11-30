@@ -1,3 +1,4 @@
+import { useLingui } from "@lingui/react/macro"
 import { useQueryClient } from "@tanstack/react-query"
 import { Loader2Icon } from "lucide-react"
 import { useState } from "react"
@@ -52,6 +53,7 @@ const toEditable = (model: UserModel): UserModelEditableFields => ({
  * モデル情報の編集（作者のみ）
  */
 export function UserModelEditDialog(props: Props) {
+  const { t } = useLingui()
   const queryClient = useQueryClient()
   const [value, setValue] = useState<UserModelEditableFields>(() =>
     toEditable(props.model),
@@ -103,9 +105,9 @@ export function UserModelEditDialog(props: Props) {
     >
       <DialogContent className="flex max-h-[90vh] flex-col gap-0 p-0 sm:max-w-2xl">
         <DialogHeader className="border-b p-5">
-          <DialogTitle>モデル情報を編集</DialogTitle>
+          <DialogTitle>{t`モデル情報を編集`}</DialogTitle>
           <DialogDescription>
-            ファイル以外の情報はいつでも変更できます
+            {t`ファイル以外の情報はいつでも変更できます`}
           </DialogDescription>
         </DialogHeader>
         <div className="min-h-0 flex-1 overflow-y-auto p-5">
@@ -126,11 +128,11 @@ export function UserModelEditDialog(props: Props) {
         </div>
         <DialogFooter className="gap-2 border-t p-4">
           <Button variant="ghost" onClick={() => props.onOpenChange(false)}>
-            キャンセル
+            {t`キャンセル`}
           </Button>
           <Button onClick={onSave} disabled={isSaving || isUploadingImage}>
             {isSaving && <Loader2Icon className="mr-1.5 size-4 animate-spin" />}
-            保存
+            {t`保存`}
           </Button>
         </DialogFooter>
       </DialogContent>

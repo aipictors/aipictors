@@ -1,3 +1,4 @@
+import { Trans, useLingui } from "@lingui/react/macro"
 import type React from "react"
 import { useEffect, useRef, useState } from "react"
 import { Button } from "~/components/ui/button"
@@ -51,7 +52,8 @@ interface CanvasState {
 /**
  * ペイント機能を提供する、ツールバーも提供する
  */
-export function PaintCanvas (props: Props): React.ReactNode {
+export function PaintCanvas(props: Props): React.ReactNode {
+  const { t } = useLingui()
   const imageCanvasRef = useRef<HTMLCanvasElement | null>(null)
   const brushCanvasRef = useRef<HTMLCanvasElement | null>(null)
   const assistedCanvasRef = useRef<HTMLCanvasElement | null>(null)
@@ -1175,7 +1177,7 @@ export function PaintCanvas (props: Props): React.ReactNode {
                 value={color}
                 onChange={(e) => setColor(e.target.value)}
                 className="h-12 w-12 cursor-pointer rounded border-2 border-gray-600 md:h-16 md:w-16"
-                title="ブラシの色を選択"
+                title={t`ブラシの色を選択`}
               />
             </div>
           )}
@@ -1189,7 +1191,7 @@ export function PaintCanvas (props: Props): React.ReactNode {
                 size="icon"
                 variant="ghost"
                 onClick={props.onClose}
-                title="閉じる"
+                title={t`閉じる`}
               >
                 <XIcon className="h-6 w-6" />
               </Button>
@@ -1330,7 +1332,7 @@ export function PaintCanvas (props: Props): React.ReactNode {
             {/* プレビューエリア */}
             <div className="mb-6">
               <h3 className="mb-3 font-bold text-gray-300 text-sm">
-                プレビュー
+                {t`プレビュー`}
               </h3>
               <div className="aspect-square w-full overflow-hidden rounded-lg border border-gray-600 bg-gray-700">
                 <canvas
@@ -1347,7 +1349,7 @@ export function PaintCanvas (props: Props): React.ReactNode {
               <div className="space-y-4">
                 <div>
                   <div className="mb-2 text-gray-400 text-xs">
-                    明度: {brightness}%
+                    <Trans>明度: {brightness}%</Trans>
                   </div>
                   <Slider
                     value={[brightness]}
@@ -1361,7 +1363,7 @@ export function PaintCanvas (props: Props): React.ReactNode {
 
                 <div>
                   <div className="mb-2 text-gray-400 text-xs">
-                    コントラスト: {contrast}%
+                    <Trans>コントラスト: {contrast}%</Trans>
                   </div>
                   <Slider
                     value={[contrast]}
@@ -1375,7 +1377,7 @@ export function PaintCanvas (props: Props): React.ReactNode {
 
                 <div>
                   <div className="mb-2 text-gray-400 text-xs">
-                    彩度: {saturation}%
+                    <Trans>彩度: {saturation}%</Trans>
                   </div>
                   <Slider
                     value={[saturation]}
@@ -1388,7 +1390,9 @@ export function PaintCanvas (props: Props): React.ReactNode {
                 </div>
 
                 <div>
-                  <div className="mb-2 text-gray-400 text-xs">色相: {hue}°</div>
+                  <div className="mb-2 text-gray-400 text-xs">
+                    <Trans>色相: {hue}°</Trans>
+                  </div>
                   <Slider
                     value={[hue]}
                     onValueChange={(value) => setHue(value[0])}
@@ -1404,14 +1408,14 @@ export function PaintCanvas (props: Props): React.ReactNode {
                     onClick={applyFilter}
                     className="flex-1 bg-blue-600 text-white hover:bg-blue-700"
                   >
-                    適用
+                    {t`適用`}
                   </Button>
                   <Button
                     onClick={resetFilters}
                     variant="outline"
                     className="flex-1 border-gray-600 "
                   >
-                    リセット
+                    {t`リセット`}
                   </Button>
                 </div>
 
@@ -1430,7 +1434,7 @@ export function PaintCanvas (props: Props): React.ReactNode {
                   variant="outline"
                   className="w-full border-gray-600 "
                 >
-                  キャンセル
+                  {t`キャンセル`}
                 </Button>
               </div>
             )}
@@ -1439,7 +1443,7 @@ export function PaintCanvas (props: Props): React.ReactNode {
             {(tool === "brush" || tool === "eraser") && (
               <div className="mt-6">
                 <div className="mb-2 text-gray-400 text-xs">
-                  ブラシサイズ: {brushSize}px
+                  <Trans>ブラシサイズ: {brushSize}px</Trans>
                 </div>
                 <Slider
                   value={[brushSize]}
@@ -1477,7 +1481,7 @@ export function PaintCanvas (props: Props): React.ReactNode {
               }}
             >
               <XIcon className="mr-2 h-6 w-6" />
-              キャンセル
+              {t`キャンセル`}
             </Button>
 
             {/* 決定ボタン */}
@@ -1515,7 +1519,7 @@ export function PaintCanvas (props: Props): React.ReactNode {
                 }
               }}
             >
-              決定
+              {t`決定`}
             </Button>
           </div>
         )}

@@ -1,3 +1,4 @@
+import { Trans, useLingui } from "@lingui/react/macro"
 import { useState, useEffect, useRef } from "react"
 import { Button } from "./ui/button"
 import { Slider } from "./ui/slider"
@@ -25,7 +26,8 @@ type Props = {
  * 画像フィルターパネルコンポーネント
  * 様々なフィルターを選択・プレビュー・適用できる
  */
-export function ImageFilterPanel (props: Props): React.ReactNode {
+export function ImageFilterPanel(props: Props): React.ReactNode {
+  const { t } = useLingui()
   const {
     isOpen,
     onClose,
@@ -169,7 +171,7 @@ export function ImageFilterPanel (props: Props): React.ReactNode {
     <div className="fixed inset-0 z-50 flex items-center justify-center bg-black/50">
       <Card className="h-4/5 max-h-screen w-4/5 max-w-4xl overflow-hidden">
         <CardHeader className="flex flex-row items-center justify-between">
-          <CardTitle>高度な画像フィルター</CardTitle>
+          <CardTitle>{t`高度な画像フィルター`}</CardTitle>
           <Button variant="ghost" size="sm" onClick={onClose}>
             <X className="h-4 w-4" />
           </Button>
@@ -181,8 +183,8 @@ export function ImageFilterPanel (props: Props): React.ReactNode {
             <div className="space-y-4">
               <Tabs value={activeTab} onValueChange={setActiveTab}>
                 <TabsList className="grid w-full grid-cols-2">
-                  <TabsTrigger value="lens">レンズ</TabsTrigger>
-                  <TabsTrigger value="color">カラー</TabsTrigger>
+                  <TabsTrigger value="lens">{t`レンズ`}</TabsTrigger>
+                  <TabsTrigger value="color">{t`カラー`}</TabsTrigger>
                 </TabsList>
 
                 {Object.entries(filterCategories).map(([key, category]) => (
@@ -213,7 +215,9 @@ export function ImageFilterPanel (props: Props): React.ReactNode {
               {/* 強度調整 */}
               {selectedFilter && (
                 <div className="space-y-2">
-                  <div className="font-medium text-sm">強度: {intensity}%</div>
+                  <div className="font-medium text-sm">
+                    <Trans>強度: {intensity}%</Trans>
+                  </div>
                   <Slider
                     value={[intensity]}
                     onValueChange={handleIntensityChange}
@@ -228,7 +232,7 @@ export function ImageFilterPanel (props: Props): React.ReactNode {
               {/* 適用済みフィルター一覧 */}
               {appliedFilters.length > 0 && (
                 <div className="space-y-2">
-                  <h4 className="font-medium text-sm">適用済みフィルター</h4>
+                  <h4 className="font-medium text-sm">{t`適用済みフィルター`}</h4>
                   <div className="flex flex-wrap gap-1">
                     {appliedFilters.map((filter) => (
                       <Badge
@@ -248,7 +252,7 @@ export function ImageFilterPanel (props: Props): React.ReactNode {
               <div className="flex gap-2">
                 {selectedFilter && (
                   <Button onClick={handleApply} className="flex-1">
-                    フィルターを適用
+                    {t`フィルターを適用`}
                   </Button>
                 )}
 
@@ -258,14 +262,14 @@ export function ImageFilterPanel (props: Props): React.ReactNode {
                   className="flex items-center gap-2"
                 >
                   <RotateCcw className="h-4 w-4" />
-                  すべてリセット
+                  {t`すべてリセット`}
                 </Button>
               </div>
             </div>
 
             {/* プレビューパネル */}
             <div className="space-y-4">
-              <h3 className="font-medium text-lg">プレビュー</h3>
+              <h3 className="font-medium text-lg">{t`プレビュー`}</h3>
               <div className="relative overflow-hidden rounded-lg border bg-gray-100">
                 <canvas
                   ref={previewCanvasRef}
@@ -280,7 +284,7 @@ export function ImageFilterPanel (props: Props): React.ReactNode {
 
               {(selectedFilter || hoveredFilter) && (
                 <div className="text-gray-600 text-sm">
-                  プレビュー中:{" "}
+                  {t`プレビュー中:`}{" "}
                   {getFilterDisplayName(
                     selectedFilter || (hoveredFilter as FilterType),
                   )}

@@ -1,3 +1,4 @@
+import { useLingui } from "@lingui/react/macro"
 import { Input } from "~/components/ui/input"
 
 type Props = {
@@ -8,6 +9,7 @@ type Props = {
 }
 
 export function GenerationReserveCountInput(props: Props) {
+  const { t } = useLingui()
   return (
     <Input
       disabled={props.disabled}
@@ -23,7 +25,7 @@ export function GenerationReserveCountInput(props: Props) {
       min={1}
       value={props.count}
       type="number"
-      placeholder="枚数"
+      placeholder={t`枚数`}
     />
   )
 }

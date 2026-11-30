@@ -1,4 +1,4 @@
-import { useLingui } from "@lingui/react/macro"
+import { Trans, useLingui } from "@lingui/react/macro"
 import { Link } from "~/lib/app/locale-router"
 import type {
   HeadersFunction,
@@ -199,7 +199,7 @@ export default function Presskit() {
                           variant="default"
                         >
                           <DownloadIcon className="h-4 w-4" />
-                          {format.type}形式でダウンロード
+                          <Trans>{format.type}形式でダウンロード</Trans>
                         </Button>
                       ))}
                     </div>

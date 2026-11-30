@@ -1,3 +1,4 @@
+import { useLingui } from "@lingui/react/macro"
 import { msg } from "@lingui/core/macro"
 import {
   CONTENT_MODE_INLINE_SCRIPT,
@@ -437,6 +438,7 @@ type Props = Readonly<{
  * https://remix.run/docs/en/main/file-conventions/root#layout-export
  */
 export function Layout(props: Props): React.ReactNode {
+  const { t } = useLingui()
   const loaderData = useRootLoaderData()
 
   // 引き継ぎ（hydration）が終わるまでは、サーバーが描画した時刻で経過時間を出す
@@ -758,7 +760,7 @@ export function Layout(props: Props): React.ReactNode {
         )}
         {loaderData.isMaintenance && (
           <>
-            <title>メンテナンス中 | Aipictors</title>
+            <title>{t`メンテナンス中 | Aipictors`}</title>
             <meta name="robots" content="noindex,nofollow,noarchive" />
           </>
         )}

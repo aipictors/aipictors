@@ -1,3 +1,4 @@
+import { useLingui } from "@lingui/react/macro"
 import type { LoaderFunctionArgs, MetaFunction } from "@remix-run/cloudflare"
 import { BookOpenIcon, ChevronRightIcon } from "lucide-react"
 import { config, META } from "~/config"
@@ -32,27 +33,28 @@ export const meta: MetaFunction = (props) =>
   )
 
 export default function GuidesIndexPage() {
+  const { t } = useLingui()
   return (
     <div
       className="mx-auto flex w-full max-w-3xl flex-col gap-6 pb-12"
       lang="ja"
     >
       <nav
-        aria-label="パンくずリスト"
+        aria-label={t`パンくずリスト`}
         className="flex items-center gap-1 text-muted-foreground text-xs"
       >
         <Link to="/" className="hover:text-foreground">
-          ホーム
+          {t`ホーム`}
         </Link>
         <ChevronRightIcon className="size-3" />
-        <span className="text-foreground">作り方ガイド</span>
+        <span className="text-foreground">{t`作り方ガイド`}</span>
       </nav>
       <header className="space-y-2">
         <h1 className="font-bold text-2xl tracking-tight md:text-3xl">
-          AIイラストの作り方ガイド
+          {t`AIイラストの作り方ガイド`}
         </h1>
         <p className="text-muted-foreground text-sm leading-relaxed">
-          呪文（プロンプト）の書き方やモデルの選び方など、AIイラストを作るときに知っておきたいことをまとめました。実際の作品で使われている呪文は、呪文まとめで見られます。
+          {t`呪文（プロンプト）の書き方やモデルの選び方など、AIイラストを作るときに知っておきたいことをまとめました。実際の作品で使われている呪文は、呪文まとめで見られます。`}
         </p>
       </header>
       <ul className="flex flex-col gap-3">
@@ -80,10 +82,10 @@ export default function GuidesIndexPage() {
             <ChevronRightIcon className="mt-0.5 size-5 shrink-0 text-muted-foreground" />
             <span className="space-y-1">
               <span className="block font-semibold">
-                AIイラストの呪文（プロンプト）まとめ
+                {t`AIイラストの呪文（プロンプト）まとめ`}
               </span>
               <span className="block text-muted-foreground text-sm">
-                キャラクター・タグ・モデルごとに、人気作品の呪文を集計しています
+                {t`キャラクター・タグ・モデルごとに、人気作品の呪文を集計しています`}
               </span>
             </span>
           </Link>

@@ -331,7 +331,7 @@ export function ThemeProposalsPageContent(
             <div className="flex items-start gap-4">
               <Avatar className="hidden size-16 shrink-0 border-4 border-white/70 bg-white shadow-lg sm:block">
                 <AvatarImage src={PICTOR_CHAN_ICON_URL} alt="" />
-                <AvatarFallback>ぴ</AvatarFallback>
+                <AvatarFallback>{tl`ぴ`}</AvatarFallback>
               </Avatar>
               <div className="space-y-1.5">
                 <h1 className="font-black text-2xl md:text-3xl">
@@ -652,7 +652,7 @@ function EmptyState(props: { title: string; description?: string }) {
     <div className="flex flex-col items-center gap-3 rounded-3xl border border-dashed px-6 py-14 text-center">
       <Avatar className="size-14">
         <AvatarImage src={PICTOR_CHAN_ICON_URL} alt="" />
-        <AvatarFallback>ぴ</AvatarFallback>
+        <AvatarFallback>{t`ぴ`}</AvatarFallback>
       </Avatar>
       <p className="font-semibold">{props.title}</p>
       {props.description && (

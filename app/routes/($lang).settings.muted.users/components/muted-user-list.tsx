@@ -1,3 +1,4 @@
+import { useLingui } from "@lingui/react/macro"
 import { useMutation, useSuspenseQuery } from "@apollo/client/index"
 import { graphql } from "gql.tada"
 import { UserXIcon } from "lucide-react"
@@ -8,6 +9,7 @@ import { MutedUser } from "~/routes/($lang).settings.muted.users/components/mute
 import { withIconUrlFallback } from "~/utils/with-icon-url-fallback"
 
 export function MutedUserList() {
+  const { t } = useLingui()
   const appContext = useContext(AuthContext)
 
   const { data = null, refetch } = useSuspenseQuery(viewerMutedUsersQuery, {
@@ -33,8 +35,8 @@ export function MutedUserList() {
       {data?.viewer?.mutedUsers.length === 0 && (
         <SettingsEmptyState
           icon={<UserXIcon />}
-          title="ミュートしているユーザはいません"
-          description="ユーザーページの「…」からミュートすると、ここに並びます。"
+          title={t`ミュートしているユーザはいません`}
+          description={t`ユーザーページの「…」からミュートすると、ここに並びます。`}
         />
       )}
       <div className="space-y-2">

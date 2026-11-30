@@ -1,3 +1,4 @@
+import { useLingui } from "@lingui/react/macro"
 import {
   ChevronDown,
   ChevronUp,
@@ -19,6 +20,7 @@ type Props = {
 }
 
 export function StickerLayerList(props: Props) {
+  const { t } = useLingui()
   const {
     activeLayerId,
     commitLayerPatch,
@@ -31,9 +33,9 @@ export function StickerLayerList(props: Props) {
 
   return (
     <>
-      <h3 className="font-semibold text-sm">レイヤー</h3>
+      <h3 className="font-semibold text-sm">{t`レイヤー`}</h3>
       <p className="text-muted-foreground text-xs">
-        上にあるほど前面に表示されます
+        {t`上にあるほど前面に表示されます`}
       </p>
       <div className="space-y-2">
         {[...layers].reverse().map((layer, index) => {
@@ -164,7 +166,7 @@ export function StickerLayerList(props: Props) {
         })}
         {layers.length === 0 && (
           <p className="text-muted-foreground text-xs">
-            まだレイヤーがありません
+            {t`まだレイヤーがありません`}
           </p>
         )}
       </div>

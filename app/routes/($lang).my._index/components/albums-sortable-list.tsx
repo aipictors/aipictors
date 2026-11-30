@@ -1,3 +1,4 @@
+import { useLingui } from "@lingui/react/macro"
 import { useMutation } from "@apollo/client/index"
 import {
   DndContext,
@@ -35,6 +36,7 @@ type SortableItemProps = {
 }
 
 function SortableItem(props: SortableItemProps) {
+  const { t } = useLingui()
   const { attributes, listeners, setNodeRef, transform, transition } =
     useSortable({ id: props.album.id })
 
@@ -50,7 +52,7 @@ function SortableItem(props: SortableItemProps) {
       <button
         type="button"
         className="cursor-grab rounded-md p-2 text-muted-foreground hover:bg-muted"
-        aria-label="シリーズの順序を変更"
+        aria-label={t`シリーズの順序を変更`}
         {...attributes}
         {...listeners}
       >
@@ -87,8 +89,10 @@ function SortableItem(props: SortableItemProps) {
 }
 
 export function SortableAlbumsList(props: Props) {
+  const { t } = useLingui()
   const [orderedAlbums, setOrderedAlbums] = useState(props.albums)
-  const [deleteAlbum, { loading: isDeleting }] = useMutation(deleteAlbumMutation)
+  const [deleteAlbum, { loading: isDeleting }] =
+    useMutation(deleteAlbumMutation)
   const [updateAlbumsOrder] = useMutation(updateAlbumsOrderMutation)
 
   useEffect(() => {
@@ -97,7 +101,9 @@ export function SortableAlbumsList(props: Props) {
 
   const sensors = useSensors(useSensor(PointerSensor), useSensor(TouchSensor))
 
-  const persistOrder = async (nextAlbums: FragmentOf<typeof SortableAlbumListItemFragment>[]) => {
+  const persistOrder = async (
+    nextAlbums: FragmentOf<typeof SortableAlbumListItemFragment>[],
+  ) => {
     try {
       await updateAlbumsOrder({
         variables: {
@@ -147,7 +153,7 @@ export function SortableAlbumsList(props: Props) {
   return (
     <div className="space-y-3">
       <div className="rounded-xl border border-dashed p-3 text-sm text-muted-foreground">
-        ドラッグしてシリーズの順序を変更できます。
+        {t`ドラッグしてシリーズの順序を変更できます。`}
       </div>
       <DndContext
         sensors={sensors}

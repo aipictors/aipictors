@@ -1,3 +1,4 @@
+import { useLingui } from "@lingui/react/macro"
 import type { MetaFunction } from "@remix-run/cloudflare"
 import { useState } from "react"
 import type {
@@ -140,13 +141,14 @@ const randomSlugs = () => {
 }
 
 export default function GachaPreview() {
+  const { t } = useLingui()
   const [playing, setPlaying] = useState<{
     items: GachaItem[]
     direction?: GachaDirection
   } | null>(null)
   return (
     <div className="mx-auto max-w-md space-y-3 p-6">
-      <h1 className="font-bold text-xl">ガチャ演出の確認</h1>
+      <h1 className="font-bold text-xl">{t`ガチャ演出の確認`}</h1>
       {PATTERNS.map((pattern) => (
         <button
           key={pattern.label}

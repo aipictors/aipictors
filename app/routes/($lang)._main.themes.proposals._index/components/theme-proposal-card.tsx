@@ -218,7 +218,7 @@ export function ThemeProposalCard(props: Props) {
           >
             <Avatar className="size-6 shrink-0">
               <AvatarImage src={PICTOR_CHAN_ICON_URL} alt="" />
-              <AvatarFallback>ぴ</AvatarFallback>
+              <AvatarFallback>{tl`ぴ`}</AvatarFallback>
             </Avatar>
             <p
               className={cn(

@@ -1,4 +1,4 @@
-import { useLingui } from "@lingui/react/macro"
+import { Trans, useLingui } from "@lingui/react/macro"
 import type {
   HeadersFunction,
   LoaderFunctionArgs,
@@ -124,7 +124,9 @@ export default function SensitiveAlbumsIndex() {
     <div className="space-y-4">
       <h1 className="font-bold text-2xl md:text-3xl">{t`R18 のシリーズ`}</h1>
       <div className="flex items-center justify-between gap-4">
-        <p className="text-muted-foreground text-sm">{data.albumsCount}件</p>
+        <p className="text-muted-foreground text-sm">
+          <Trans>{data.albumsCount}件</Trans>
+        </p>
         <div className="w-48">
           <Select
             value={data.rating ?? "ALL"}
@@ -136,10 +138,10 @@ export default function SensitiveAlbumsIndex() {
             }}
           >
             <SelectTrigger>
-              <SelectValue placeholder="すべての年齢制限" />
+              <SelectValue placeholder={t`すべての年齢制限`} />
             </SelectTrigger>
             <SelectContent>
-              <SelectItem value="ALL">すべて</SelectItem>
+              <SelectItem value="ALL">{t`すべて`}</SelectItem>
               <SelectItem value="R18">{toRatingText("R18")}</SelectItem>
               <SelectItem value="R18G">{toRatingText("R18G")}</SelectItem>
             </SelectContent>

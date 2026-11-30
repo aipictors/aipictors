@@ -1,3 +1,4 @@
+import { Trans, useLingui } from "@lingui/react/macro"
 import { CrownIcon } from "lucide-react"
 import { Button } from "~/components/ui/button"
 import { Progress } from "~/components/ui/progress"
@@ -35,6 +36,7 @@ const planLabel = (planType: string | null): string => {
  * 今月の登録容量 / 上限 と、上限に達したとき（選んだファイルが残りに収まらないとき）のプラン案内
  */
 export function UserModelLimitCard(props: Props) {
+  const { t } = useLingui()
   const remaining = Math.max(0, props.limit - props.used)
   const isFull =
     props.limit > 0 &&
@@ -53,7 +55,7 @@ export function UserModelLimitCard(props: Props) {
       )}
     >
       <div className="flex items-baseline justify-between gap-2">
-        <p className="font-semibold text-sm">今月の登録容量</p>
+        <p className="font-semibold text-sm">{t`今月の登録容量`}</p>
         <p className="text-sm tabular-nums">
           <span className="font-bold text-lg">
             {formatModelQuotaBytes(props.used)}
@@ -66,11 +68,14 @@ export function UserModelLimitCard(props: Props) {
       </div>
       <Progress value={ratio} className="mt-2 h-1.5" />
       <p className="mt-2 text-muted-foreground text-xs">
-        {planLabel(props.planType)}は毎月合計{" "}
-        {formatModelQuotaBytes(props.limit)}{" "}
-        まで登録できます（個数は無制限・残り {formatModelQuotaBytes(remaining)}
-        ）。枠は {formatModelQuotaReset(props.resetsAt)}{" "}
-        に戻ります。登録したモデルは削除できません
+        <Trans>
+          {planLabel(props.planType)}は毎月合計{" "}
+          {formatModelQuotaBytes(props.limit)}{" "}
+          まで登録できます（個数は無制限・残り{" "}
+          {formatModelQuotaBytes(remaining)}
+          ）。枠は {formatModelQuotaReset(props.resetsAt)}{" "}
+          に戻ります。登録したモデルは削除できません
+        </Trans>
       </p>
       {isFull && (
         <div className="mt-3 space-y-2">
@@ -92,14 +97,14 @@ export function UserModelLimitCard(props: Props) {
                 onClick={props.onUpgrade}
               >
                 <CrownIcon className="mr-1 size-4" />
-                プランを上げて続ける
+                {t`プランを上げて続ける`}
               </Button>
             )}
             {canUpgrade && !props.onUpgrade && (
               <Button asChild size="sm" className="rounded-full">
                 <Link to="/plus">
                   <CrownIcon className="mr-1 size-4" />
-                  プランを見る
+                  {t`プランを見る`}
                 </Link>
               </Button>
             )}
@@ -109,7 +114,7 @@ export function UserModelLimitCard(props: Props) {
               variant="outline"
               className="rounded-full"
             >
-              <Link to="/models/library?section=mine">自分のモデルを見る</Link>
+              <Link to="/models/library?section=mine">{t`自分のモデルを見る`}</Link>
             </Button>
           </div>
         </div>

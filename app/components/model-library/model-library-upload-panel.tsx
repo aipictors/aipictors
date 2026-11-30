@@ -1,3 +1,4 @@
+import { useLingui } from "@lingui/react/macro"
 import { useQueryClient } from "@tanstack/react-query"
 import {
   AlertCircleIcon,
@@ -73,6 +74,7 @@ function JobRow(props: {
   modelHrefTarget?: string
   onShowPlans?(): void
 }) {
+  const { t } = useLingui()
   const { job } = props
   const percent = uploadJobPercent(job)
   const isActive = isActiveUploadStatus(job.status)
@@ -114,7 +116,7 @@ function JobRow(props: {
             onClick={props.onShowPlans}
             className="mt-1 inline-block font-medium text-primary text-xs hover:underline"
           >
-            プランを上げて続ける
+            {t`プランを上げて続ける`}
           </button>
         )}
         {job.isLimitExceeded && !props.onShowPlans && (
@@ -123,7 +125,7 @@ function JobRow(props: {
             target={props.modelHrefTarget}
             className="mt-1 inline-block font-medium text-primary text-xs hover:underline"
           >
-            プランを見る
+            {t`プランを見る`}
           </Link>
         )}
         {job.status === "done" && job.modelId && (
@@ -132,7 +134,7 @@ function JobRow(props: {
             target={props.modelHrefTarget}
             className="mt-1 inline-block font-medium text-primary text-xs hover:underline"
           >
-            モデルページを見る
+            {t`モデルページを見る`}
           </Link>
         )}
         {job.status !== "done" && !isError && (
@@ -157,8 +159,8 @@ function JobRow(props: {
             variant="ghost"
             className="size-7 rounded-full"
             onClick={() => resumeUserModelUpload(job.id)}
-            aria-label="やり直す"
-            title="やり直す"
+            aria-label={t`やり直す`}
+            title={t`やり直す`}
           >
             <RotateCwIcon className="size-3.5" />
           </Button>
@@ -172,8 +174,8 @@ function JobRow(props: {
             variant="ghost"
             className="size-7 rounded-full"
             onClick={() => pauseUserModelUpload(job.id)}
-            aria-label="一時停止"
-            title="一時停止"
+            aria-label={t`一時停止`}
+            title={t`一時停止`}
           >
             <PauseIcon className="size-3.5" />
           </Button>
@@ -184,8 +186,8 @@ function JobRow(props: {
             variant="ghost"
             className="size-7 rounded-full"
             onClick={() => resumeUserModelUpload(job.id)}
-            aria-label="再開"
-            title="再開"
+            aria-label={t`再開`}
+            title={t`再開`}
           >
             <PlayIcon className="size-3.5" />
           </Button>
@@ -200,7 +202,7 @@ function JobRow(props: {
                 ? cancelUserModelUpload(job.id)
                 : dismissUserModelUpload(job.id)
             }
-            aria-label="中止"
+            aria-label={t`中止`}
             title={isActive || job.status === "paused" ? "中止" : "閉じる"}
           >
             <XIcon className="size-3.5" />
@@ -227,6 +229,7 @@ type Props = {
  * 右下のアップロード状況（Google ドライブのような折りたためるパネル）
  */
 export function ModelLibraryUploadPanel(props: Props) {
+  const { t } = useLingui()
   const jobs = useUserModelUploads()
   const [isCollapsed, setIsCollapsed] = useState(false)
   const queryClient = useQueryClient()
@@ -300,7 +303,7 @@ export function ModelLibraryUploadPanel(props: Props) {
             variant="ghost"
             className="size-8 rounded-full"
             onClick={clearFinishedUserModelUploads}
-            aria-label="閉じる"
+            aria-label={t`閉じる`}
           >
             <XIcon className="size-4" />
           </Button>

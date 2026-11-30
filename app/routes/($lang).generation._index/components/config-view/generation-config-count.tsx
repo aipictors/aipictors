@@ -73,7 +73,7 @@ export function GenerationConfigCount(props: Props) {
           />
         )}
         <Slider
-          aria-label="生成枚数"
+          aria-label={t`生成枚数`}
           disabled={!isStandardOrPremium}
           defaultValue={[context.config.generationCount]}
           min={1}

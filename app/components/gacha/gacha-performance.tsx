@@ -1,3 +1,4 @@
+import { Trans, useLingui } from "@lingui/react/macro"
 import { useEffect, useMemo, useState } from "react"
 import {
   type GachaDirection,
@@ -29,6 +30,7 @@ type Props = {
  * 動きを減らす設定の人には、結果だけを出す
  */
 export function GachaPerformance(props: Props): React.ReactNode {
+  const { t } = useLingui()
   const direction = useMemo(
     () => props.direction ?? planGachaDirection(props.items),
     [props.direction, props.items],
@@ -77,7 +79,7 @@ export function GachaPerformance(props: Props): React.ReactNode {
             className="rounded-full bg-black/40 px-4 py-1.5 font-bold text-sm backdrop-blur"
             onClick={() => setSkipSignal((value) => value + 1)}
           >
-            スキップ ≫
+            {t`スキップ ≫`}
           </button>
         )}
       </div>
@@ -107,6 +109,7 @@ function GachaResultActions(props: {
   onDrawAgain?: (count: 1 | 10) => void
   extra?: React.ReactNode
 }) {
+  const { t } = useLingui()
   return (
     <div
       className="absolute inset-x-0 bottom-0 bg-gradient-to-t from-black via-black/85 to-transparent px-4 pt-10 pb-[max(16px,env(safe-area-inset-bottom))]"
@@ -124,7 +127,7 @@ function GachaResultActions(props: {
               className="flex-1 rounded-2xl border-2 border-white bg-white py-3.5 font-black text-base text-violet-700 shadow-[inset_0_-4px_0_rgba(0,0,0,.12)] active:translate-y-0.5"
               onClick={() => props.onDrawAgain?.(1)}
             >
-              もう 1 回
+              {t`もう 1 回`}
             </button>
             <button
               type="button"
@@ -141,7 +144,7 @@ function GachaResultActions(props: {
                   animation: "gacha-again-shine 1.8s ease-in-out infinite",
                 }}
               />
-              <span className="relative">もう 10 連！</span>
+              <span className="relative">{t`もう 10 連！`}</span>
             </button>
           </div>
         )}
@@ -152,7 +155,7 @@ function GachaResultActions(props: {
             className="flex-1 rounded-2xl border-2 border-white/60 bg-white/10 py-3 font-bold text-base text-white"
             onClick={props.onClose}
           >
-            閉じる
+            {t`閉じる`}
           </button>
         </div>
       </div>
@@ -294,6 +297,7 @@ const ANNOUNCE_STYLE = `
  * 世界でひとりだけの枠なので、ガチャのページに名前が載ることもここで伝える
  */
 function GachaUniqueAnnouncement(props: { items: readonly GachaItem[] }) {
+  const { t } = useLingui()
   const won = props.items.filter((item) => item.rarity === "UUR")
   const [isOpen, setIsOpen] = useState(true)
   // カードの上に重なるので、しばらくしたら引っ込める（押しても閉じる）
@@ -326,19 +330,23 @@ function GachaUniqueAnnouncement(props: { items: readonly GachaItem[] }) {
       >
         <div className="rounded-[14px] bg-[#07060d]/95 px-4 py-3 text-center">
           <div className="flex items-center justify-center gap-2 font-black text-[11px] text-amber-200 tracking-widest">
-            <span aria-hidden>📣</span>
-            全体のお知らせ
+            <Trans>
+              <span aria-hidden>📣</span>
+              全体のお知らせ
+            </Trans>
           </div>
           <p className="mt-1 font-black text-base leading-snug sm:text-lg">
-            世界でひとりだけの UUR
-            <br />
-            <span className="bg-gradient-to-r from-amber-100 via-white to-amber-200 bg-clip-text text-transparent">
-              {names}
-            </span>
-            があなたのものになりました
+            <Trans>
+              世界でひとりだけの UUR
+              <br />
+              <span className="bg-gradient-to-r from-amber-100 via-white to-amber-200 bg-clip-text text-transparent">
+                {names}
+              </span>
+              があなたのものになりました
+            </Trans>
           </p>
           <p className="mt-1 text-[11px] text-white/70">
-            ガチャのページに獲得者として名前が載ります
+            {t`ガチャのページに獲得者として名前が載ります`}
           </p>
           <div className="mt-2 overflow-hidden whitespace-nowrap border-amber-200/30 border-t pt-1.5 font-bold text-[11px] text-amber-100/80">
             <div

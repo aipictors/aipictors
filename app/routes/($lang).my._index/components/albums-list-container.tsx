@@ -1,3 +1,4 @@
+import { useLingui } from "@lingui/react/macro"
 import { useSuspenseQuery } from "@apollo/client/index"
 import { graphql } from "gql.tada"
 import { useContext } from "react"
@@ -24,6 +25,7 @@ type Props = {
  * シリーズ一覧コンテナ
  */
 export function AlbumsListContainer(props: Props) {
+  const { t } = useLingui()
   const authContext = useContext(AuthContext)
   const isManualOrder = props.orderBy === "MANUAL"
 
@@ -76,7 +78,7 @@ export function AlbumsListContainer(props: Props) {
       )}
       {albums.length === 0 && props.rating !== null && (
         <p className="rounded-xl border border-dashed px-6 py-14 text-center text-muted-foreground text-sm">
-          この年齢制限のシリーズはありません
+          {t`この年齢制限のシリーズはありません`}
         </p>
       )}
       {!isManualOrder && props.albumsMaxCount > 16 && (

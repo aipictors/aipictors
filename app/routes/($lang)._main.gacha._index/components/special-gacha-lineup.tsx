@@ -1,3 +1,4 @@
+import { Trans, useLingui } from "@lingui/react/macro"
 import { RarityBadge } from "~/components/gacha/admin-gacha-parts"
 import {
   formatGachaRate,
@@ -14,6 +15,7 @@ const STYLE = `
  * 目玉の UR（アイコン枠は動く絵で見せる）と、レア度ごとの数・確率
  */
 export function SpecialGachaLineup() {
+  const { t } = useLingui()
   const urs = GACHA_POOL.filter(
     (prize) => prize.rarity === "UR" && prize.kind === "ICON_FRAME",
   )
@@ -27,9 +29,11 @@ export function SpecialGachaLineup() {
     <section className="space-y-4 rounded-3xl border bg-card p-4 sm:p-6">
       <style>{STYLE}</style>
       <div className="flex items-baseline justify-between gap-2">
-        <h2 className="font-black text-lg">目玉の UR</h2>
+        <h2 className="font-black text-lg">{t`目玉の UR`}</h2>
         <span className="text-muted-foreground text-xs">
-          UR {formatGachaRate(GACHA_RATES.UR)}・全 {GACHA_POOL.length} 種
+          <Trans>
+            UR {formatGachaRate(GACHA_RATES.UR)}・全 {GACHA_POOL.length} 種
+          </Trans>
         </span>
       </div>
       <div className="grid grid-cols-3 gap-3">
@@ -59,16 +63,19 @@ export function SpecialGachaLineup() {
             className="flex items-center gap-1 rounded-full bg-muted px-2 py-1"
           >
             <RarityBadge rarity={item.rarity} />
-            {item.count} 種・{item.rarity === "UUR" ? "合計 " : ""}
+            {item.count} {t`種・`}
+            {item.rarity === "UUR" ? "合計 " : ""}
             {formatGachaRate(GACHA_RATES[item.rarity])}
           </li>
         ))}
       </ul>
       <p className="text-center text-[11px] text-muted-foreground">
-        UUR は取られた枠が抜け、残りの枠で合計{" "}
-        {formatGachaRate(GACHA_RATES.UUR)} を分けます（全部取られたら 0% で、N
-        は {formatGachaRate(GACHA_RATES.N + GACHA_RATES.UUR)}
-        ）。いまの割合は提供割合のページで見られます
+        <Trans>
+          UUR は取られた枠が抜け、残りの枠で合計{" "}
+          {formatGachaRate(GACHA_RATES.UUR)} を分けます（全部取られたら 0% で、N
+          は {formatGachaRate(GACHA_RATES.N + GACHA_RATES.UUR)}
+          ）。いまの割合は提供割合のページで見られます
+        </Trans>
       </p>
     </section>
   )

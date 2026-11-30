@@ -1,3 +1,4 @@
+import { Trans, useLingui } from "@lingui/react/macro"
 import { Link } from "~/lib/app/locale-router"
 import {
   formatModelQuotaBytes,
@@ -32,6 +33,7 @@ type Props = {
  * 今月登録したモデルの合計サイズ（ドライブの容量表示のようなメーター）。枠は毎月 1 日に戻る
  */
 export function ModelLibraryUsageMeter(props: Props) {
+  const { t } = useLingui()
   const ratio =
     props.limit > 0
       ? Math.min(1, props.used / props.limit)
@@ -54,7 +56,7 @@ export function ModelLibraryUsageMeter(props: Props) {
         aria-valuemin={0}
         aria-valuemax={props.limit}
         aria-valuenow={props.used}
-        aria-label="今月のモデルの登録容量"
+        aria-label={t`今月のモデルの登録容量`}
       >
         <div
           className={cn(
@@ -75,12 +77,15 @@ export function ModelLibraryUsageMeter(props: Props) {
             props.compact ? "text-xs" : "text-sm",
           )}
         >
-          <span className="font-medium text-foreground">
-            今月 {formatModelQuotaBytes(props.used)} /{" "}
-            {formatModelQuotaBytes(props.limit)}
-          </span>
-          （{planName(props.planType)}・{formatModelQuotaReset(props.resetsAt)}
-          にリセット）
+          <Trans>
+            <span className="font-medium text-foreground">
+              今月 {formatModelQuotaBytes(props.used)} /{" "}
+              {formatModelQuotaBytes(props.limit)}
+            </span>
+            （{planName(props.planType)}・
+            {formatModelQuotaReset(props.resetsAt)}
+            にリセット）
+          </Trans>
         </p>
         {canUpgrade && (isFull || isNearFull) && (
           <Link
@@ -91,14 +96,16 @@ export function ModelLibraryUsageMeter(props: Props) {
               isFull ? "text-destructive" : "text-primary",
             )}
           >
-            プランを見る
+            {t`プランを見る`}
           </Link>
         )}
       </div>
       {isFull && !props.compact && (
         <p className="text-muted-foreground text-xs">
-          今月の上限に達しています。{formatModelQuotaReset(props.resetsAt)}{" "}
-          に枠が戻るか、プランを変えると追加できます。登録したモデルは削除できません。
+          <Trans>
+            今月の上限に達しています。{formatModelQuotaReset(props.resetsAt)}{" "}
+            に枠が戻るか、プランを変えると追加できます。登録したモデルは削除できません。
+          </Trans>
         </p>
       )}
     </div>

@@ -1,3 +1,4 @@
+import { Trans, useLingui } from "@lingui/react/macro"
 import { useMutation, useQuery } from "@apollo/client/index"
 import { Check, Lock } from "lucide-react"
 import { useMemo, useState } from "react"
@@ -132,14 +133,18 @@ export function SpecialGachaCollection(props: {
     <section className="space-y-4 rounded-3xl border bg-card p-4 sm:p-6">
       <div className="flex flex-wrap items-baseline justify-between gap-2">
         <h2 className="font-black text-lg">
-          コレクション{" "}
-          <span className="font-bold text-muted-foreground text-sm">
-            {ownedCount} / {collectable.length}
-          </span>
+          <Trans>
+            コレクション{" "}
+            <span className="font-bold text-muted-foreground text-sm">
+              {ownedCount} / {collectable.length}
+            </span>
+          </Trans>
         </h2>
         <span className="text-muted-foreground text-xs">
-          交換 pt {props.state.exchangePoints.toLocaleString()}・かけら{" "}
-          {props.state.shards.toLocaleString()}
+          <Trans>
+            交換 pt {props.state.exchangePoints.toLocaleString()}・かけら{" "}
+            {props.state.shards.toLocaleString()}
+          </Trans>
         </span>
       </div>
       <div className="flex gap-2">
@@ -228,6 +233,7 @@ function PrizeDialog(props: {
   onExchange: (method: "POINTS" | "SHARDS") => void
   onWear: (on: boolean) => void
 }) {
+  const { t } = useLingui()
   const shardCost = GACHA_EXCHANGE_SHARDS[props.prize.rarity as GachaRarity]
   return (
     <Dialog open onOpenChange={(open) => !open && props.onClose()}>
@@ -253,9 +259,7 @@ function PrizeDialog(props: {
           </Button>
         ) : isUniqueGachaPrize(props.prize) ? (
           <p className="text-center text-muted-foreground text-xs">
-            UUR
-            は世界でひとりだけの枠です。ガチャで最初に当てた人だけが持てて、交換
-            pt・かけらでは交換できません
+            {t`UUR は世界でひとりだけの枠です。ガチャで最初に当てた人だけが持てて、交換 pt・かけらでは交換できません`}
           </p>
         ) : (
           <div className="space-y-2">
@@ -266,8 +270,10 @@ function PrizeDialog(props: {
               }
               onClick={() => props.onExchange("POINTS")}
             >
-              交換 pt {GACHA_EXCHANGE_POINTS} で交換（いま{" "}
-              {props.exchangePoints}）
+              <Trans>
+                交換 pt {GACHA_EXCHANGE_POINTS} で交換（いま{" "}
+                {props.exchangePoints}）
+              </Trans>
             </Button>
             <Button
               className="w-full"
@@ -275,11 +281,13 @@ function PrizeDialog(props: {
               disabled={props.isBusy || props.shards < shardCost}
               onClick={() => props.onExchange("SHARDS")}
             >
-              かけら {shardCost.toLocaleString()} で交換（いま{" "}
-              {props.shards.toLocaleString()}）
+              <Trans>
+                かけら {shardCost.toLocaleString()} で交換（いま{" "}
+                {props.shards.toLocaleString()}）
+              </Trans>
             </Button>
             <p className="text-center text-muted-foreground text-xs">
-              交換 pt は 1 回引くごとに 1 たまります
+              {t`交換 pt は 1 回引くごとに 1 たまります`}
             </p>
           </div>
         )}

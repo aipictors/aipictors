@@ -169,9 +169,10 @@ function CenteredLoader() {
 }
 
 function NoData() {
+  const { t } = useLingui()
   return (
     <div className="flex h-40 items-center justify-center text-muted-foreground text-sm">
-      <p>該当する作品がありません</p>
+      <p>{t`該当する作品がありません`}</p>
     </div>
   )
 }

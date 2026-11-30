@@ -1,3 +1,4 @@
+import { useLingui } from "@lingui/react/macro"
 import { Link } from "~/lib/app/locale-router"
 import { Layers3 } from "lucide-react"
 import { Badge } from "~/components/ui/badge"
@@ -15,6 +16,7 @@ type Props = {
 }
 
 export function WorkAlbumCard(props: Props) {
+  const { t } = useLingui()
   const href =
     props.album.slug && props.album.user?.login
       ? `/${props.album.user.login}/albums/${props.album.slug}`
@@ -28,7 +30,7 @@ export function WorkAlbumCard(props: Props) {
         </div>
         <div className="min-w-0 flex-1">
           <Badge variant="secondary" className="mb-2">
-            シリーズ
+            {t`シリーズ`}
           </Badge>
           <div className="font-semibold">{props.album.title}</div>
           {props.album.description.length > 0 && (

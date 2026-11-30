@@ -1,3 +1,4 @@
+import { Trans, useLingui } from "@lingui/react/macro"
 import { UserMarkdown } from "~/components/user-markdown"
 import { useQueryClient } from "@tanstack/react-query"
 import {
@@ -129,6 +130,7 @@ const licenseItems = (license: NonNullable<UserModel["sourceLicense"]>) => {
  * 作者・出典・ライセンス。登録者と作者が違うことがわかるように、必ず表示する
  */
 function UserModelSource(props: { model: UserModel; isOwner: boolean }) {
+  const { t } = useLingui()
   const { model } = props
   const baseNote = unsupportedBaseNoteText(
     model.baseModel,
@@ -141,7 +143,7 @@ function UserModelSource(props: { model: UserModel; isOwner: boolean }) {
   return (
     <div className="space-y-2 rounded-xl border bg-muted/30 px-3.5 py-3 text-xs leading-relaxed">
       <dl className="grid grid-cols-[auto_minmax(0,1fr)] items-center gap-x-3 gap-y-1.5">
-        <dt className="text-muted-foreground">作者</dt>
+        <dt className="text-muted-foreground">{t`作者`}</dt>
         <dd className="min-w-0 font-medium">
           {model.sourceCreator ? (
             creatorUrl ? (
@@ -158,18 +160,18 @@ function UserModelSource(props: { model: UserModel; isOwner: boolean }) {
               <span className="truncate">{model.sourceCreator}</span>
             )
           ) : model.isOriginal ? (
-            <span>登録者本人（自作）</span>
+            <span>{t`登録者本人（自作）`}</span>
           ) : (
-            <span className="text-amber-700 dark:text-amber-400">未登録</span>
+            <span className="text-amber-700 dark:text-amber-400">{t`未登録`}</span>
           )}
         </dd>
-        <dt className="text-muted-foreground">登録者</dt>
+        <dt className="text-muted-foreground">{t`登録者`}</dt>
         <dd className="min-w-0">
           <UserModelAuthor userId={model.userId} user={model.user} linked />
         </dd>
         {model.sourceUrl && (
           <>
-            <dt className="text-muted-foreground">元のモデル</dt>
+            <dt className="text-muted-foreground">{t`元のモデル`}</dt>
             <dd>
               <a
                 href={model.sourceUrl}
@@ -177,7 +179,7 @@ function UserModelSource(props: { model: UserModel; isOwner: boolean }) {
                 rel="noopener noreferrer nofollow ugc"
                 className="inline-flex items-center gap-1 font-medium text-primary hover:underline"
               >
-                {sourceSiteName(model.sourceUrl)} で見る
+                <Trans>{sourceSiteName(model.sourceUrl)} で見る</Trans>
                 <ExternalLinkIcon className="size-3" />
               </a>
             </dd>
@@ -186,7 +188,7 @@ function UserModelSource(props: { model: UserModel; isOwner: boolean }) {
       </dl>
       {hasSource && (
         <p className="text-muted-foreground">
-          モデルの権利は作者にあります。登録者と作者は別の人の場合があります
+          {t`モデルの権利は作者にあります。登録者と作者は別の人の場合があります`}
         </p>
       )}
       {!hasSource && !model.isOriginal && (
@@ -199,7 +201,7 @@ function UserModelSource(props: { model: UserModel; isOwner: boolean }) {
       )}
       {model.sourceLicense && (
         <div className="space-y-1">
-          <p className="text-muted-foreground">作者のライセンス</p>
+          <p className="text-muted-foreground">{t`作者のライセンス`}</p>
           <ul className="flex flex-wrap gap-1.5">
             {licenseItems(model.sourceLicense).map((item) => (
               <li
@@ -216,7 +218,7 @@ function UserModelSource(props: { model: UserModel; isOwner: boolean }) {
             ))}
           </ul>
           <p className="text-muted-foreground">
-            詳しい条件は元のモデルのページで確認してください
+            {t`詳しい条件は元のモデルのページで確認してください`}
           </p>
         </div>
       )}
@@ -250,6 +252,7 @@ function StatItem(props: {
  * みんなのモデルの詳細
  */
 export function UserModelDetail(props: Props) {
+  const { t } = useLingui()
   const authContext = useContext(AuthContext)
   const { data: pickup } = useUserModelPickup()
   const navigate = useNavigate()
@@ -274,14 +277,14 @@ export function UserModelDetail(props: Props) {
     return (
       <div className="mx-auto flex min-h-[60vh] max-w-md flex-col items-center justify-center gap-3 p-6 text-center">
         <ImageOffIcon className="size-10 text-muted-foreground" />
-        <p className="font-semibold">モデルが見つかりませんでした</p>
+        <p className="font-semibold">{t`モデルが見つかりませんでした`}</p>
         <p className="text-muted-foreground text-sm">
           {query.error instanceof Error
             ? query.error.message
             : "削除されたか、URL が間違っている可能性があります"}
         </p>
         <Button asChild variant="outline" className="rounded-full">
-          <Link to="/models">モデル一覧へ</Link>
+          <Link to="/models">{t`モデル一覧へ`}</Link>
         </Button>
       </div>
     )
@@ -303,15 +306,15 @@ export function UserModelDetail(props: Props) {
   return (
     <div className="mx-auto w-full max-w-(--breakpoint-xl) px-3 py-4 md:px-6 md:py-6">
       <nav
-        aria-label="パンくずリスト"
+        aria-label={t`パンくずリスト`}
         className="mb-4 flex items-center gap-1 overflow-x-auto whitespace-nowrap text-muted-foreground text-xs"
       >
         <Link to="/" className="hover:text-foreground">
-          ホーム
+          {t`ホーム`}
         </Link>
         <ChevronRightIcon className="size-3 shrink-0" />
         <Link to="/models" className="hover:text-foreground">
-          モデル
+          {t`モデル`}
         </Link>
         <ChevronRightIcon className="size-3 shrink-0" />
         <span className="truncate text-foreground">{model.name}</span>
@@ -331,20 +334,22 @@ export function UserModelDetail(props: Props) {
             {model.status === "UPLOADING" && model.importStatus && (
               <p>
                 {model.sourceUrl ? sourceSiteName(model.sourceUrl) : "URL"}{" "}
-                から取り込み中です。完了すると生成に使えるようになります（大きなモデルは少し時間がかかります）
+                {t`から取り込み中です。完了すると生成に使えるようになります（大きなモデルは少し時間がかかります）`}
               </p>
             )}
             {model.status === "UPLOADING" && !model.importStatus && (
               <p>
-                アップロードが完了していません。
-                <Link to="/models/upload" className="font-medium underline">
-                  同じファイルを選び直すと続きから再開できます
-                </Link>
+                <Trans>
+                  アップロードが完了していません。
+                  <Link to="/models/upload" className="font-medium underline">
+                    同じファイルを選び直すと続きから再開できます
+                  </Link>
+                </Trans>
               </p>
             )}
             {model.status === "DISABLED" && (
               <p>
-                このモデルは現在無効になっています。ファイルの検証に失敗したか、利用規約に沿わない内容として非公開になった可能性があります。
+                {t`このモデルは現在無効になっています。ファイルの検証に失敗したか、利用規約に沿わない内容として非公開になった可能性があります。`}
               </p>
             )}
           </div>
@@ -391,7 +396,7 @@ export function UserModelDetail(props: Props) {
                       ? "border-primary"
                       : "border-transparent opacity-70 hover:opacity-100",
                   )}
-                  aria-label="サンプル画像を表示"
+                  aria-label={t`サンプル画像を表示`}
                 >
                   <img
                     src={url}
@@ -406,7 +411,7 @@ export function UserModelDetail(props: Props) {
 
           {model.description && (
             <section className="mt-2 hidden rounded-2xl border p-5 lg:block">
-              <h2 className="mb-2 font-semibold">説明</h2>
+              <h2 className="mb-2 font-semibold">{t`説明`}</h2>
               <UserMarkdown text={model.description} />
             </section>
           )}
@@ -425,7 +430,7 @@ export function UserModelDetail(props: Props) {
               {pickup?.modelId === model.id && (
                 <span className="inline-flex items-center gap-1 rounded-full bg-amber-500 px-2 py-0.5 font-semibold text-[11px] text-white">
                   <CrownIcon className="size-3" />
-                  今週のピックアップ
+                  {t`今週のピックアップ`}
                 </span>
               )}
             </div>
@@ -438,17 +443,17 @@ export function UserModelDetail(props: Props) {
           <div className="grid grid-cols-3 gap-2">
             <StatItem
               icon={<PlayIcon className="size-3" />}
-              label="使用回数"
+              label={t`使用回数`}
               value={formatCount(model.useCount)}
             />
             <StatItem
               icon={<HardDriveIcon className="size-3" />}
-              label="サイズ"
+              label={t`サイズ`}
               value={formatBytes(model.sizeBytes)}
             />
             <StatItem
               icon={<CalendarIcon className="size-3" />}
-              label="公開日"
+              label={t`公開日`}
               value={model.createdAt ? toJstMonthDayText(model.createdAt) : "-"}
             />
           </div>
@@ -463,10 +468,10 @@ export function UserModelDetail(props: Props) {
               {isReady ? (
                 <Link to={`/generation?userModel=${model.id}`}>
                   <WandSparklesIcon className="mr-2 size-5" />
-                  このモデルで生成
+                  {t`このモデルで生成`}
                 </Link>
               ) : (
-                <span>まだ生成に使えません</span>
+                <span>{t`まだ生成に使えません`}</span>
               )}
             </Button>
             {isReady && (
@@ -497,7 +502,7 @@ export function UserModelDetail(props: Props) {
             {triggerWords.length > 0 && (
               <div className="space-y-2 p-4">
                 <dt className="flex items-center justify-between text-muted-foreground text-xs">
-                  トリガーワード
+                  {t`トリガーワード`}
                   <button
                     type="button"
                     className="text-primary hover:underline"
@@ -505,7 +510,7 @@ export function UserModelDetail(props: Props) {
                       copyText(triggerWords.join(", "), "トリガーワード")
                     }
                   >
-                    すべてコピー
+                    {t`すべてコピー`}
                   </button>
                 </dt>
                 <dd className="flex flex-wrap gap-1.5">
@@ -524,27 +529,29 @@ export function UserModelDetail(props: Props) {
             )}
             {model.kind === "LORA" && (
               <div className="flex items-center justify-between p-4">
-                <dt className="text-muted-foreground text-xs">推奨ウェイト</dt>
+                <dt className="text-muted-foreground text-xs">{t`推奨ウェイト`}</dt>
                 <dd className="font-semibold tabular-nums">{weight}</dd>
               </div>
             )}
             {model.recommendedSettings && (
               <div className="space-y-1 p-4">
                 <dt className="text-muted-foreground text-xs">
-                  おすすめの生成設定
+                  {t`おすすめの生成設定`}
                 </dt>
                 <dd className="font-semibold">
                   {describeRecommendedSettings(model.recommendedSettings)}
                 </dd>
                 {model.recommendedSettings.qualityPrompt && (
                   <dd className="break-words text-xs">
-                    <span className="text-muted-foreground">品質: </span>
+                    <span className="text-muted-foreground">{t`品質:`} </span>
                     {model.recommendedSettings.qualityPrompt}
                   </dd>
                 )}
                 {model.recommendedSettings.negativePrompt && (
                   <dd className="break-words text-xs">
-                    <span className="text-muted-foreground">ネガティブ: </span>
+                    <span className="text-muted-foreground">
+                      {t`ネガティブ:`}{" "}
+                    </span>
                     {model.recommendedSettings.negativePrompt}
                   </dd>
                 )}
@@ -556,12 +563,12 @@ export function UserModelDetail(props: Props) {
                   </dd>
                 )}
                 <dd className="text-muted-foreground text-xs">
-                  生成画面でこのモデルを選ぶと「おすすめ設定を使う」で反映できます
+                  {t`生成画面でこのモデルを選ぶと「おすすめ設定を使う」で反映できます`}
                 </dd>
               </div>
             )}
             <div className="flex items-center justify-between p-4">
-              <dt className="text-muted-foreground text-xs">ベースモデル</dt>
+              <dt className="text-muted-foreground text-xs">{t`ベースモデル`}</dt>
               <dd className="font-semibold">
                 {model.baseModel === "OTHER" && model.sourceBaseModel
                   ? `その他（${model.sourceBaseModel}）`
@@ -569,12 +576,12 @@ export function UserModelDetail(props: Props) {
               </dd>
             </div>
             <div className="flex items-center justify-between p-4">
-              <dt className="text-muted-foreground text-xs">年齢区分</dt>
+              <dt className="text-muted-foreground text-xs">{t`年齢区分`}</dt>
               <dd className="font-semibold">{ratingLabel(model.rating)}</dd>
             </div>
             {model.tags.length > 0 && (
               <div className="space-y-2 p-4">
-                <dt className="text-muted-foreground text-xs">タグ</dt>
+                <dt className="text-muted-foreground text-xs">{t`タグ`}</dt>
                 <dd className="flex flex-wrap gap-1.5">
                   {model.tags.map((tag) => (
                     <Link
@@ -592,7 +599,7 @@ export function UserModelDetail(props: Props) {
 
           {model.description && (
             <section className="rounded-2xl border p-4 lg:hidden">
-              <h2 className="mb-2 font-semibold text-sm">説明</h2>
+              <h2 className="mb-2 font-semibold text-sm">{t`説明`}</h2>
               <UserMarkdown text={model.description} />
             </section>
           )}
@@ -606,7 +613,7 @@ export function UserModelDetail(props: Props) {
                   onClick={() => setIsEditOpen(true)}
                 >
                   <PencilIcon className="mr-1.5 size-4" />
-                  編集
+                  {t`編集`}
                 </Button>
                 {model.status === "UPLOADING" && (
                   <Button
@@ -615,13 +622,13 @@ export function UserModelDetail(props: Props) {
                     onClick={() => setIsDeleteOpen(true)}
                   >
                     <Trash2Icon className="mr-1.5 size-4" />
-                    削除
+                    {t`削除`}
                   </Button>
                 )}
               </div>
               {model.status !== "UPLOADING" && (
                 <p className="text-muted-foreground text-xs">
-                  登録したモデルは削除できません。公開をやめたいときは運営にご連絡ください
+                  {t`登録したモデルは削除できません。公開をやめたいときは運営にご連絡ください`}
                 </p>
               )}
             </div>
@@ -637,11 +644,11 @@ export function UserModelDetail(props: Props) {
                   onClick={() => setIsReportOpen(true)}
                 >
                   <FlagIcon className="mr-1 size-3.5" />
-                  通報
+                  {t`通報`}
                 </Button>
               ) : (
                 <LoginDialogButton
-                  description="モデルを通報するにはログインしてください"
+                  description={t`モデルを通報するにはログインしてください`}
                   triggerChildren={
                     <Button
                       variant="ghost"
@@ -650,7 +657,7 @@ export function UserModelDetail(props: Props) {
                       disabled={authContext.isLoading}
                     >
                       <FlagIcon className="mr-1 size-3.5" />
-                      通報
+                      {t`通報`}
                     </Button>
                   }
                 />
@@ -665,7 +672,7 @@ export function UserModelDetail(props: Props) {
         className="mt-10 rounded-2xl border bg-muted/30 p-5 md:p-7"
       >
         <h2 id="model-about-heading" className="mb-2 font-bold text-lg">
-          {model.name}について
+          <Trans>{model.name}について</Trans>
         </h2>
         <p className="text-muted-foreground text-sm leading-relaxed">
           {`${model.name}は${
@@ -699,14 +706,16 @@ export function UserModelDetail(props: Props) {
         <section aria-labelledby="related-models-heading" className="mt-10">
           <div className="mb-4 flex items-end justify-between gap-3">
             <h2 id="related-models-heading" className="font-bold text-lg">
-              {baseModelLabel(model.baseModel)}の{kindLabel(model.kind)}
-              をもっと見る
+              <Trans>
+                {baseModelLabel(model.baseModel)}の{kindLabel(model.kind)}
+                をもっと見る
+              </Trans>
             </h2>
             <Link
               to={`/models?kind=${model.kind}&base=${model.baseModel}`}
               className="shrink-0 text-primary text-sm hover:underline"
             >
-              すべて見る
+              {t`すべて見る`}
             </Link>
           </div>
           <div className="grid grid-cols-2 gap-3 sm:grid-cols-3 md:grid-cols-4 xl:grid-cols-6">

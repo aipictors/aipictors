@@ -1,3 +1,4 @@
+import { Trans } from "@lingui/react/macro"
 import { useMutation } from "@apollo/client/index"
 import { Link } from "~/lib/app/locale-router"
 import { graphql } from "gql.tada"
@@ -51,7 +52,9 @@ export function StickerInfoDialog(props: Props) {
       <DialogTrigger asChild>{props.children}</DialogTrigger>
       <DialogContent>
         <DialogHeader>
-          <DialogTitle>タイトル：{props.title}</DialogTitle>
+          <DialogTitle>
+            <Trans>タイトル：{props.title}</Trans>
+          </DialogTitle>
         </DialogHeader>
         {props.imageUrl && (
           <Link className="m-auto w-24" to={`/stickers/${props.stickerId}`}>

@@ -1,3 +1,4 @@
+import { useLingui } from "@lingui/react/macro"
 import { lazy, Suspense } from "react"
 import {
   AlertDialog,
@@ -31,6 +32,7 @@ type Props = {
  * 画像生成の利用規約のダイアログ
  */
 export function GenerationTermsButton(props: Props) {
+  const { t } = useLingui()
   return (
     <AlertDialog>
       <AlertDialogTrigger asChild>
@@ -54,9 +56,9 @@ export function GenerationTermsButton(props: Props) {
           </ScrollArea>
         </AlertDialogDescription>
         <AlertDialogFooter>
-          <AlertDialogCancel>同意しない</AlertDialogCancel>
+          <AlertDialogCancel>{t`同意しない`}</AlertDialogCancel>
           <AlertDialogAction onClick={props.onSubmit}>
-            同意する
+            {t`同意する`}
           </AlertDialogAction>
         </AlertDialogFooter>
       </AlertDialogContent>

@@ -520,7 +520,7 @@ export function SeoHubView(props: Props) {
       )}
 
       {locale === "ja" && (
-        <Section id="hub-guides" title="AIイラストの作り方ガイド">
+        <Section id="hub-guides" title={tl`AIイラストの作り方ガイド`}>
           <ul className="grid gap-3 md:grid-cols-2 lg:grid-cols-4">
             {GUIDE_SUMMARIES.map((guide) => (
               <li key={guide.slug}>

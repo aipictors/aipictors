@@ -1,3 +1,4 @@
+import { Trans, useLingui } from "@lingui/react/macro"
 import { ChevronRightIcon, LightbulbIcon, WandSparklesIcon } from "lucide-react"
 import { useContext } from "react"
 import type { Thing, WithContext } from "schema-dts"
@@ -14,7 +15,9 @@ function Block(props: { block: GuideBlock }) {
   const { block } = props
   switch (block.type) {
     case "h2":
-      return <h2 className="pt-6 font-bold text-xl md:text-2xl">{block.text}</h2>
+      return (
+        <h2 className="pt-6 font-bold text-xl md:text-2xl">{block.text}</h2>
+      )
     case "p":
       return <p className="leading-relaxed">{block.text}</p>
     case "list": {
@@ -56,7 +59,9 @@ function Block(props: { block: GuideBlock }) {
     case "links":
       return (
         <div className="space-y-2 rounded-xl border bg-card p-4">
-          {block.title && <p className="font-semibold text-sm">{block.title}</p>}
+          {block.title && (
+            <p className="font-semibold text-sm">{block.title}</p>
+          )}
           <ul className="flex flex-wrap gap-2">
             {block.items.map((item) => (
               <li key={item.to}>
@@ -79,6 +84,7 @@ function Block(props: { block: GuideBlock }) {
  * 解説記事（/guides/:slug）。日本語のみ
  */
 export function GuideArticleView(props: { article: GuideArticle }) {
+  const { t } = useLingui()
   const { article } = props
   const authContext = useContext(AuthContext)
   const url = `${config.siteURL}/guides/${article.slug}`
@@ -92,7 +98,11 @@ export function GuideArticleView(props: { article: GuideArticle }) {
       dateModified: article.updatedAt,
       inLanguage: "ja",
       mainEntityOfPage: url,
-      author: { "@type": "Organization", name: "Aipictors", url: config.siteURL },
+      author: {
+        "@type": "Organization",
+        name: "Aipictors",
+        url: config.siteURL,
+      },
       publisher: {
         "@type": "Organization",
         name: "Aipictors",
@@ -104,7 +114,12 @@ export function GuideArticleView(props: { article: GuideArticle }) {
       "@context": "https://schema.org",
       "@type": "BreadcrumbList",
       itemListElement: [
-        { "@type": "ListItem", position: 1, name: "Aipictors", item: config.siteURL },
+        {
+          "@type": "ListItem",
+          position: 1,
+          name: "Aipictors",
+          item: config.siteURL,
+        },
         {
           "@type": "ListItem",
           position: 2,
@@ -118,18 +133,21 @@ export function GuideArticleView(props: { article: GuideArticle }) {
   const others = GUIDE_SUMMARIES.filter((guide) => guide.slug !== article.slug)
 
   return (
-    <div className="mx-auto flex w-full max-w-3xl flex-col gap-6 pb-12" lang="ja">
+    <div
+      className="mx-auto flex w-full max-w-3xl flex-col gap-6 pb-12"
+      lang="ja"
+    >
       <AppJsonLdScript jsonLd={jsonLd} />
       <nav
-        aria-label="パンくずリスト"
+        aria-label={t`パンくずリスト`}
         className="flex items-center gap-1 overflow-x-auto whitespace-nowrap text-muted-foreground text-xs"
       >
         <Link to="/" className="hover:text-foreground">
-          ホーム
+          {t`ホーム`}
         </Link>
         <ChevronRightIcon className="size-3 shrink-0" />
         <Link to="/guides" className="hover:text-foreground">
-          作り方ガイド
+          {t`作り方ガイド`}
         </Link>
       </nav>
       <header className="space-y-2">
@@ -137,7 +155,9 @@ export function GuideArticleView(props: { article: GuideArticle }) {
           {article.title}
         </h1>
         <p className="text-muted-foreground text-sm">
-          更新日 <time dateTime={article.updatedAt}>{article.updatedAt}</time>
+          <Trans>
+            更新日 <time dateTime={article.updatedAt}>{article.updatedAt}</time>
+          </Trans>
         </p>
       </header>
       <article className="flex flex-col gap-4 text-[15px] md:text-base">
@@ -158,21 +178,21 @@ export function GuideArticleView(props: { article: GuideArticle }) {
           <Button asChild className="rounded-full">
             <Link to="/generation" rel="nofollow">
               <WandSparklesIcon className="mr-1 size-4" />
-              生成してみる
+              {t`生成してみる`}
             </Link>
           </Button>
           {!authContext.isLoggedIn && !authContext.isLoading && (
             <LoginDialogButton
               variant="outline"
               className="rounded-full"
-              label="無料で登録・ログイン"
+              label={t`無料で登録・ログイン`}
             />
           )}
         </div>
       </aside>
 
       <section className="space-y-3">
-        <h2 className="font-bold text-lg">ほかのガイド</h2>
+        <h2 className="font-bold text-lg">{t`ほかのガイド`}</h2>
         <ul className="grid gap-3 md:grid-cols-2">
           {others.map((guide) => (
             <li key={guide.slug}>
@@ -193,10 +213,10 @@ export function GuideArticleView(props: { article: GuideArticle }) {
               className="flex h-full flex-col gap-1 rounded-xl border bg-card p-4 hover:border-foreground/40"
             >
               <span className="font-semibold text-sm">
-                AIイラストの呪文（プロンプト）まとめ
+                {t`AIイラストの呪文（プロンプト）まとめ`}
               </span>
               <span className="text-muted-foreground text-xs">
-                キャラクター・タグ・モデルごとに、人気作品の呪文を集計
+                {t`キャラクター・タグ・モデルごとに、人気作品の呪文を集計`}
               </span>
             </Link>
           </li>

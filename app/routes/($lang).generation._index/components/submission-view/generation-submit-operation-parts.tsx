@@ -330,7 +330,7 @@ export function GenerationSubmitOperationParts(props: Props) {
             to="/settings/points"
             className="shrink-0 rounded-full border border-border/60 bg-background/95 px-3 py-2 font-medium text-[11px] text-foreground/80 shadow-sm"
           >
-            詳細
+            {t`詳細`}
           </Link>
           <div className="flex min-w-0 items-center gap-1 rounded-full border border-border/60 bg-background/95 px-3 py-2 shadow-sm">
             <CoinIcon className="h-3.5 w-3.5 shrink-0" />

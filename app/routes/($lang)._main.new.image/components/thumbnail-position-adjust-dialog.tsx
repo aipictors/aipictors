@@ -1,3 +1,4 @@
+import { useLingui } from "@lingui/react/macro"
 import { useEffect, useRef, useState } from "react"
 import { Button } from "~/components/ui/button"
 import {
@@ -32,6 +33,7 @@ const clampTranslate = (
 }
 
 export function ThumbnailPositionAdjustDialog(props: Props) {
+  const { t } = useLingui()
   const [isOpen, setIsOpen] = useState<boolean>(false)
   const [translate, setTranslate] = useState<{ x: number; y: number }>({
     x: 0,
@@ -136,7 +138,7 @@ export function ThumbnailPositionAdjustDialog(props: Props) {
       <DialogTrigger asChild>{props.children}</DialogTrigger>
       <DialogContent className="p-8">
         <DialogHeader>
-          <DialogTitle>サムネイル調整</DialogTitle>
+          <DialogTitle>{t`サムネイル調整`}</DialogTitle>
         </DialogHeader>
         <div
           ref={containerRef}
@@ -176,14 +178,14 @@ export function ThumbnailPositionAdjustDialog(props: Props) {
             className="m-auto w-full"
             onClick={onClose}
           >
-            キャンセル
+            {t`キャンセル`}
           </Button>
           <Button
             disabled={props.thumbnailBase64 === ""}
             className="m-auto w-full"
             onClick={onSubmit}
           >
-            決定
+            {t`決定`}
           </Button>
         </DialogFooter>
       </DialogContent>

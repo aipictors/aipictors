@@ -1,3 +1,4 @@
+import { Trans, useLingui } from "@lingui/react/macro"
 import { useQuery } from "@apollo/client/index"
 import { useSearchParams } from "@remix-run/react"
 import { Link } from "~/lib/app/locale-router"
@@ -117,6 +118,7 @@ const formatTime = (epoch: number): string => {
  * 運営からのメッセージ（規約違反の連絡など）もここに出し、そのまま AI に質問できる
  */
 export function SupportDesk() {
+  const { t } = useLingui()
   const authContext = useContext(AuthContext)
   const [thread, setThread] = useState<ThreadData | null>(null)
   const [isLoading, setIsLoading] = useState(true)
@@ -307,7 +309,7 @@ export function SupportDesk() {
           <HeadsetIcon className="size-5" />
         </div>
         <div className="min-w-0 flex-1">
-          <h1 className="font-bold text-base">お問い合わせ</h1>
+          <h1 className="font-bold text-base">{t`お問い合わせ`}</h1>
           <p className="truncate text-muted-foreground text-xs">
             {ticket && isOpenTicket
               ? STATUS_LABEL[ticket.status]
@@ -317,7 +319,7 @@ export function SupportDesk() {
         {ticket && (
           <Button variant="outline" size="sm" onClick={startNew}>
             <PlusIcon className="mr-1 size-4" />
-            新しい相談
+            {t`新しい相談`}
           </Button>
         )}
       </div>
@@ -346,16 +348,14 @@ export function SupportDesk() {
         {showWelcome && (
           <div className="space-y-4">
             <div className="rounded-xl border bg-muted/40 p-4 text-sm leading-relaxed">
-              <p className="font-bold">こんにちは！Aipictors のサポートです</p>
+              <p className="font-bold">{t`こんにちは！Aipictors のサポートです`}</p>
               <p className="mt-1 text-muted-foreground">
-                あなたのプランやコイン、最近の生成の記録、運営からのメッセージを確認しながら
-                AI がお答えします。返金や不具合の調査など AI
-                で解決できないものは、運営が調べてこのチャットでお返事します。
+                {t`あなたのプランやコイン、最近の生成の記録、運営からのメッセージを確認しながら AI がお答えします。返金や不具合の調査など AI で解決できないものは、運営が調べてこのチャットでお返事します。`}
               </p>
             </div>
             <div>
               <p className="mb-2 font-medium text-muted-foreground text-xs">
-                よくある相談
+                {t`よくある相談`}
               </p>
               <div className="flex flex-wrap gap-2">
                 {QUICK_TOPICS.map((topic) => (
@@ -372,15 +372,17 @@ export function SupportDesk() {
               </div>
             </div>
             <p className="text-muted-foreground text-xs">
-              使い方は
-              <Link to="/help" className="mx-1 underline">
-                ヘルプ
-              </Link>
-              、プランやお支払いは
-              <Link to="/plus" className="mx-1 underline">
-                Aipictors+ のページ
-              </Link>
-              にもまとまっています。
+              <Trans>
+                使い方は
+                <Link to="/help" className="mx-1 underline">
+                  ヘルプ
+                </Link>
+                、プランやお支払いは
+                <Link to="/plus" className="mx-1 underline">
+                  Aipictors+ のページ
+                </Link>
+                にもまとまっています。
+              </Trans>
             </p>
           </div>
         )}
@@ -405,7 +407,7 @@ export function SupportDesk() {
             {!isStaffHandling && (
               <div className="flex items-center gap-2 text-muted-foreground text-sm">
                 <BotIcon className="size-4" />
-                <span>確認しています…</span>
+                <span>{t`確認しています…`}</span>
                 <Loader2Icon className="size-4 animate-spin" />
               </div>
             )}
@@ -414,7 +416,7 @@ export function SupportDesk() {
 
         {ticket?.status === "resolved" && messages.length > 0 && (
           <p className="text-center text-muted-foreground text-xs">
-            前回のお問い合わせは解決済みです。新しく書くと新しい相談になります
+            {t`前回のお問い合わせは解決済みです。新しく書くと新しい相談になります`}
           </p>
         )}
         <div ref={bottomRef} />
@@ -432,12 +434,12 @@ export function SupportDesk() {
                 onClick={() => void escalate()}
               >
                 <MessagesSquareIcon className="mr-1 size-4" />
-                運営に確認してもらう
+                {t`運営に確認してもらう`}
               </Button>
             )}
             <Button variant="ghost" size="sm" onClick={() => void resolve()}>
               <CheckCircle2Icon className="mr-1 size-4" />
-              解決した
+              {t`解決した`}
             </Button>
           </div>
         )}
@@ -475,7 +477,7 @@ export function SupportDesk() {
             className="size-11 shrink-0 rounded-xl"
             disabled={isSending || text.trim().length === 0}
             onClick={() => void send(text)}
-            aria-label="送信"
+            aria-label={t`送信`}
           >
             {isSending ? (
               <Loader2Icon className="size-4 animate-spin" />
@@ -485,8 +487,7 @@ export function SupportDesk() {
           </Button>
         </div>
         <p className="mt-1 text-[11px] text-muted-foreground">
-          Enter で送信・Shift+Enter
-          で改行。パスワードやカード番号は書かないでください
+          {t`Enter で送信・Shift+Enter で改行。パスワードやカード番号は書かないでください`}
         </p>
       </div>
     </div>
@@ -498,6 +499,7 @@ function MessageBubble(props: {
   showFeedback: boolean
   onFeedback: (helpful: boolean) => void
 }) {
+  const { t } = useLingui()
   const { message } = props
 
   if (message.role === "system") {
@@ -559,14 +561,14 @@ function MessageBubble(props: {
           <div className="mt-1.5 flex flex-wrap items-center gap-1 text-muted-foreground text-xs">
             {message.helpful === null ? (
               <>
-                <span className="mr-1">この回答で解決しましたか？</span>
+                <span className="mr-1">{t`この回答で解決しましたか？`}</span>
                 <button
                   type="button"
                   className="rounded-full px-2 py-1 hover:bg-muted"
                   onClick={() => props.onFeedback(true)}
                 >
                   <ThumbsUpIcon className="mr-1 inline size-3.5" />
-                  解決した
+                  {t`解決した`}
                 </button>
                 <button
                   type="button"
@@ -576,15 +578,14 @@ function MessageBubble(props: {
                   }}
                 >
                   <ThumbsDownIcon className="mr-1 inline size-3.5" />
-                  解決しない
+                  {t`解決しない`}
                 </button>
               </>
             ) : message.helpful > 0 ? (
-              <span>ありがとうございます！</span>
+              <span>{t`ありがとうございます！`}</span>
             ) : (
               <span>
-                ごめんなさい。詳しい状況（作品の
-                URL・日時・画面のメッセージ）を書いて送るか、下の「運営に確認してもらう」を押してください
+                {t`ごめんなさい。詳しい状況（作品の URL・日時・画面のメッセージ）を書いて送るか、下の「運営に確認してもらう」を押してください`}
               </span>
             )}
           </div>
@@ -609,18 +610,19 @@ function SupportLetters(props: {
   disabled: boolean
   onAsk: (letter: SupportLetter) => void
 }) {
+  const { t } = useLingui()
   const [isOpen, setIsOpen] = useState(props.focusedLetterId !== null)
   const visible = isOpen ? props.letters : props.letters.slice(0, 1)
   return (
     <section className="rounded-xl border border-amber-500/30 bg-amber-500/5 p-3">
       <div className="mb-2 flex items-center gap-2">
         <MailIcon className="size-4 text-amber-600 dark:text-amber-300" />
-        <h2 className="font-bold text-sm">運営からのメッセージ</h2>
+        <h2 className="font-bold text-sm">{t`運営からのメッセージ`}</h2>
         <Link
           to="/my/reports"
           className="text-sky-600 text-xs underline dark:text-sky-300"
         >
-          作品へのお知らせ・修正依頼を見る
+          {t`作品へのお知らせ・修正依頼を見る`}
         </Link>
         {props.letters.length > 1 && (
           <button
@@ -655,7 +657,7 @@ function SupportLetters(props: {
               onClick={() => props.onAsk(letter)}
             >
               <BotIcon className="mr-1 size-4" />
-              このメッセージについて AI に聞く
+              {t`このメッセージについて AI に聞く`}
             </Button>
           </li>
         ))}

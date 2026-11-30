@@ -57,15 +57,16 @@ export type ModelLibraryItemActions = {
  * 今のモデルで効かない LoRA の印
  */
 function UnusableMark(props: { className?: string }) {
+  const { t } = useLingui()
   return (
     <span
       className={cn(
         "inline-flex items-center rounded-md bg-amber-500 px-1.5 py-0.5 font-medium text-[10px] text-white leading-none",
         props.className,
       )}
-      title="種類の違うモデルを選んでいるため、このLoRAは効きません"
+      title={t`種類の違うモデルを選んでいるため、このLoRAは効きません`}
     >
-      今のモデルでは効きません
+      {t`今のモデルでは効きません`}
     </span>
   )
 }
@@ -194,6 +195,7 @@ function ItemMenu(props: {
   actions: ModelLibraryItemActions
   className?: string
 }) {
+  const { t } = useLingui()
   const { item, actions } = props
   const href = libraryItemHref(item)
   const isSelected = actions.isSelected(item)
@@ -238,14 +240,14 @@ function ItemMenu(props: {
             <DropdownMenuItem asChild>
               <Link to="/models/upload" {...linkProps}>
                 <UploadIcon className="mr-2 size-4" />
-                アップロードを再開
+                {t`アップロードを再開`}
               </Link>
             </DropdownMenuItem>
           )}
         {item.isOwn && (
           <DropdownMenuItem onSelect={() => actions.onEdit(item)}>
             <PencilIcon className="mr-2 size-4" />
-            編集
+            {t`編集`}
           </DropdownMenuItem>
         )}
         {(item.officialCheckpoint || item.officialLora) &&
@@ -264,7 +266,7 @@ function ItemMenu(props: {
           <DropdownMenuItem asChild>
             <Link to={href} {...linkProps}>
               <ExternalLinkIcon className="mr-2 size-4" />
-              公開ページを開く
+              {t`公開ページを開く`}
             </Link>
           </DropdownMenuItem>
         )}
@@ -277,7 +279,7 @@ function ItemMenu(props: {
               className="text-destructive focus:text-destructive"
             >
               <Trash2Icon className="mr-2 size-4" />
-              削除
+              {t`削除`}
             </DropdownMenuItem>
           </>
         )}
@@ -496,14 +498,15 @@ export function ModelLibraryListItem(props: ItemProps) {
  * リスト表示の見出し行
  */
 export function ModelLibraryListHeader() {
+  const { t } = useLingui()
   return (
     <div className="sticky top-0 z-10 @2xl:grid hidden grid-cols-[minmax(0,1fr)_7.5rem_6.5rem_5rem_5rem_6rem_2rem] gap-3 border-b bg-background/95 px-2 py-2 font-medium text-muted-foreground text-xs backdrop-blur">
-      <span className="pl-[3.25rem]">名前</span>
-      <span>種類</span>
-      <span>ベース</span>
-      <span>サイズ</span>
-      <span>使用回数</span>
-      <span>更新日</span>
+      <span className="pl-[3.25rem]">{t`名前`}</span>
+      <span>{t`種類`}</span>
+      <span>{t`ベース`}</span>
+      <span>{t`サイズ`}</span>
+      <span>{t`使用回数`}</span>
+      <span>{t`更新日`}</span>
       <span />
     </div>
   )

@@ -1,3 +1,4 @@
+import { useLingui } from "@lingui/react/macro"
 import { useMutation, useSuspenseQuery } from "@apollo/client/index"
 import { graphql } from "gql.tada"
 import { UserXIcon } from "lucide-react"
@@ -14,6 +15,7 @@ type BlockedUserType = {
 }
 
 export function BlockedUserList() {
+  const { t } = useLingui()
   const appContext = useContext(AuthContext)
 
   const { data = null, refetch } = useSuspenseQuery(viewerBlockedUsersQuery, {
@@ -42,8 +44,8 @@ export function BlockedUserList() {
       {blockedUsers.length === 0 && (
         <SettingsEmptyState
           icon={<UserXIcon />}
-          title="ブロックしているユーザはいません"
-          description="ユーザーページの「…」からブロックすると、ここに並びます。"
+          title={t`ブロックしているユーザはいません`}
+          description={t`ユーザーページの「…」からブロックすると、ここに並びます。`}
         />
       )}
       <div className="space-y-2">

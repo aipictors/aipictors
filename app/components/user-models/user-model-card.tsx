@@ -1,3 +1,4 @@
+import { Trans, useLingui } from "@lingui/react/macro"
 import { Link } from "~/lib/app/locale-router"
 import { CheckIcon, ImageOffIcon, PlayIcon } from "lucide-react"
 import { UserModelAuthor } from "~/components/user-models/user-model-author"
@@ -32,6 +33,7 @@ type Props = {
  * みんなのモデルのカード
  */
 export function UserModelCard(props: Props) {
+  const { t } = useLingui()
   const { model } = props
   const isSensitive = model.rating === "R18" || model.rating === "R18G"
 
@@ -84,7 +86,7 @@ export function UserModelCard(props: Props) {
             {/* 他の人のモデルは登録者ではなく作者を出す（登録者が作者に見えないように） */}
             {model.sourceCreator ? (
               <span className="min-w-0 truncate text-white/90 text-xs">
-                作者: {model.sourceCreator}
+                <Trans>作者: {model.sourceCreator}</Trans>
               </span>
             ) : (
               <UserModelAuthor
@@ -95,7 +97,7 @@ export function UserModelCard(props: Props) {
             )}
             <span
               className="flex shrink-0 items-center gap-0.5 text-white/90 text-xs"
-              title="使用回数"
+              title={t`使用回数`}
             >
               <PlayIcon className="size-3 fill-current" />
               {formatCount(model.useCount)}

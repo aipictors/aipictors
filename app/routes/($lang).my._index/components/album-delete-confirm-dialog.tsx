@@ -1,3 +1,4 @@
+import { useLingui } from "@lingui/react/macro"
 import { TrashIcon } from "lucide-react"
 import { useState } from "react"
 import {
@@ -16,7 +17,8 @@ type Props = {
   seriesTitle: string
 }
 
-export function AlbumDeleteConfirmDialog (props: Props) {
+export function AlbumDeleteConfirmDialog(props: Props) {
+  const { t } = useLingui()
   const [isOpen, setIsOpen] = useState(false)
 
   const handleNext = async () => {
@@ -38,16 +40,16 @@ export function AlbumDeleteConfirmDialog (props: Props) {
       </AlertDialogTrigger>
       <AlertDialogContent>
         <AlertDialogHeader>
-          <AlertDialogTitle>確認</AlertDialogTitle>
+          <AlertDialogTitle>{t`確認`}</AlertDialogTitle>
           <AlertDialogDescription>
             {`シリーズ「${props.seriesTitle}」を削除しますか？`}
           </AlertDialogDescription>
         </AlertDialogHeader>
         <AlertDialogFooter>
           <AlertDialogCancel onClick={() => setIsOpen(false)}>
-            キャンセル
+            {t`キャンセル`}
           </AlertDialogCancel>
-          <AlertDialogAction onClick={handleNext}>削除</AlertDialogAction>
+          <AlertDialogAction onClick={handleNext}>{t`削除`}</AlertDialogAction>
         </AlertDialogFooter>
       </AlertDialogContent>
     </AlertDialog>

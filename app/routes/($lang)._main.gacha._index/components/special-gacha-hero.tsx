@@ -1,3 +1,4 @@
+import { Trans, useLingui } from "@lingui/react/macro"
 import { useEffect, useState } from "react"
 import { GACHA_PRICES } from "~/components/gacha/gacha-rules"
 
@@ -29,6 +30,7 @@ export function SpecialGachaHero(props: {
   isPremiumDealAvailable: boolean
   isFreeFirstAvailable: boolean
 }) {
+  const { t } = useLingui()
   const [remaining, setRemaining] = useState<number | null>(null)
   useEffect(() => {
     const tick = () => setRemaining(toMsUntilJstMidnight(Date.now()))
@@ -48,7 +50,7 @@ export function SpecialGachaHero(props: {
         />
         <img
           src="/images/gacha/special-gacha-banner.webp"
-          alt="スペシャル枠ガチャ"
+          alt={t`スペシャル枠ガチャ`}
           width={1584}
           height={672}
           className="aspect-[1584/672] w-full object-cover object-left"
@@ -65,10 +67,10 @@ export function SpecialGachaHero(props: {
           SPECIAL FRAME GACHA
         </p>
         <h1 className="bg-gradient-to-r from-fuchsia-600 via-violet-600 to-sky-500 bg-clip-text font-black text-2xl text-transparent leading-tight max-sm:from-pink-200 max-sm:via-amber-100 max-sm:to-sky-200 sm:text-4xl">
-          スペシャル枠ガチャ
+          {t`スペシャル枠ガチャ`}
         </h1>
         <p className="font-bold text-slate-700 text-xs max-sm:text-white/85 sm:text-sm">
-          ここでしか手に入らないアイコン枠・ヘッダー枠
+          {t`ここでしか手に入らないアイコン枠・ヘッダー枠`}
         </p>
         <div className="flex flex-wrap justify-end gap-1.5 max-sm:justify-start">
           <span
@@ -77,33 +79,39 @@ export function SpecialGachaHero(props: {
               animation: "special-gacha-float 2.4s ease-in-out infinite",
             }}
           >
-            10 連は SR 以上 1 枠確定
+            {t`10 連は SR 以上 1 枠確定`}
           </span>
           <span className="rounded-full bg-white/90 px-3 py-1 font-black text-violet-700 text-xs shadow-md">
-            200 回で好きな枠と交換
+            {t`200 回で好きな枠と交換`}
           </span>
         </div>
         {hasDeal && (
           <div className="rounded-2xl bg-white/90 px-3 py-2 text-left shadow-md">
             <p className="font-black text-pink-600 text-xs">
-              🎁 今日のお得
+              {t`🎁 今日のお得`}
               {remaining !== null && (
                 <span className="ml-1 font-bold text-slate-500 tabular-nums">
-                  残り {formatCountdown(remaining)}
+                  <Trans>残り {formatCountdown(remaining)}</Trans>
                 </span>
               )}
             </p>
             <ul className="mt-0.5 space-y-0.5 font-bold text-[11px] text-slate-700">
               {props.isPremiumDealAvailable && (
                 <li>
-                  10 連が半額 {GACHA_PRICES.premiumDailyTen.toLocaleString()}
-                  <span className="ml-1 text-slate-400 line-through">
-                    {GACHA_PRICES.premiumTen.toLocaleString()}
-                  </span>
+                  <Trans>
+                    10 連が半額 {GACHA_PRICES.premiumDailyTen.toLocaleString()}
+                    <span className="ml-1 text-slate-400 line-through">
+                      {GACHA_PRICES.premiumTen.toLocaleString()}
+                    </span>
+                  </Trans>
                 </li>
               )}
               {props.isFreeFirstAvailable && (
-                <li>今日のフリーコインの 1 回（{GACHA_PRICES.free} 枚）</li>
+                <li>
+                  <Trans>
+                    今日のフリーコインの 1 回（{GACHA_PRICES.free} 枚）
+                  </Trans>
+                </li>
               )}
             </ul>
           </div>

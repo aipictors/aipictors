@@ -340,7 +340,7 @@ export default function NewThemeProposalPage() {
       <div className="flex items-start gap-3">
         <Avatar className="size-10 shrink-0">
           <AvatarImage src={PICTOR_CHAN_ICON_URL} alt="" />
-          <AvatarFallback>ぴ</AvatarFallback>
+          <AvatarFallback>{tl`ぴ`}</AvatarFallback>
         </Avatar>
         <p className="min-w-0 rounded-2xl rounded-tl-sm bg-muted px-3 py-2 text-sm">
           {trimmedTheme.length > 0

@@ -1,3 +1,4 @@
+import { useLingui } from "@lingui/react/macro"
 import {
   ClockIcon,
   FileUpIcon,
@@ -241,6 +242,7 @@ const isSafetensors = (file: File) =>
  * 生成画面のダイアログと /models/library の両方で使う
  */
 export function ModelLibrary(props: ModelLibraryProps) {
+  const { t } = useLingui()
   const authContext = useContext(AuthContext)
   const isDialog = props.variant === "dialog"
   const navigate = useNavigate()
@@ -609,11 +611,11 @@ export function ModelLibrary(props: ModelLibraryProps) {
     <DropdownMenuContent align="end" className="w-48">
       <DropdownMenuItem onSelect={openFilePicker}>
         <FileUpIcon className="mr-2 size-4" />
-        ファイルを選ぶ
+        {t`ファイルを選ぶ`}
       </DropdownMenuItem>
       <DropdownMenuItem onSelect={() => openImportDialog()}>
         <LinkIcon className="mr-2 size-4" />
-        URL から追加
+        {t`URL から追加`}
       </DropdownMenuItem>
     </DropdownMenuContent>
   )
@@ -623,7 +625,7 @@ export function ModelLibrary(props: ModelLibraryProps) {
       <DropdownMenuTrigger asChild>
         <Button className="h-9 shrink-0 gap-1.5 rounded-full px-4">
           <PlusIcon className="size-4" />
-          <span>アップロード</span>
+          <span>{t`アップロード`}</span>
         </Button>
       </DropdownMenuTrigger>
       {uploadMenuItems}
@@ -635,10 +637,10 @@ export function ModelLibrary(props: ModelLibraryProps) {
       return (
         <EmptyState
           icon={FolderIcon}
-          title="ログインすると自分のモデルを管理できます"
-          description="LoRA やチェックポイントをアップロードして、Aipictors の生成機で使えるようになります。"
+          title={t`ログインすると自分のモデルを管理できます`}
+          description={t`LoRA やチェックポイントをアップロードして、Aipictors の生成機で使えるようになります。`}
         >
-          <LoginDialogButton label="ログイン" />
+          <LoginDialogButton label={t`ログイン`} />
         </EmptyState>
       )
     }
@@ -651,11 +653,11 @@ export function ModelLibrary(props: ModelLibraryProps) {
       return (
         <EmptyState
           icon={UsersIcon}
-          title="読み込めませんでした"
-          description="通信状態を確認して、もう一度お試しください。"
+          title={t`読み込めませんでした`}
+          description={t`通信状態を確認して、もう一度お試しください。`}
         >
           <Button variant="outline" onClick={() => community.refetch()}>
-            再読み込み
+            {t`再読み込み`}
           </Button>
         </EmptyState>
       )
@@ -666,8 +668,8 @@ export function ModelLibrary(props: ModelLibraryProps) {
         return (
           <EmptyState
             icon={SearchIcon}
-            title="条件に合うモデルはありません"
-            description="キーワードや絞り込みを変えてみてください。"
+            title={t`条件に合うモデルはありません`}
+            description={t`キーワードや絞り込みを変えてみてください。`}
           >
             <Button
               variant="outline"
@@ -676,7 +678,7 @@ export function ModelLibrary(props: ModelLibraryProps) {
                 updateFilters({ q: "", kind: null, baseModel: null })
               }}
             >
-              条件をクリア
+              {t`条件をクリア`}
             </Button>
           </EmptyState>
         )
@@ -687,15 +689,14 @@ export function ModelLibrary(props: ModelLibraryProps) {
             <span className="mb-4 flex size-14 items-center justify-center rounded-2xl bg-primary/10 text-primary">
               <UploadCloudIcon className="size-7" />
             </span>
-            <span className="font-semibold">まだモデルがありません</span>
+            <span className="font-semibold">{t`まだモデルがありません`}</span>
             <span className="mt-1.5 max-w-sm text-muted-foreground text-sm leading-relaxed">
-              .safetensors ファイルか Civitai のモデルページの URL
-              をここにドラッグしてください。種類やベースモデルは自動で入ります。
+              {t`.safetensors ファイルか Civitai のモデルページの URL をここにドラッグしてください。種類やベースモデルは自動で入ります。`}
             </span>
             <div className="mt-5 flex flex-wrap justify-center gap-2">
               <Button onClick={openFilePicker} className="rounded-full">
                 <FileUpIcon className="mr-1.5 size-4" />
-                ファイルを選ぶ
+                {t`ファイルを選ぶ`}
               </Button>
               <Button
                 variant="outline"
@@ -703,7 +704,7 @@ export function ModelLibrary(props: ModelLibraryProps) {
                 className="rounded-full"
               >
                 <LinkIcon className="mr-1.5 size-4" />
-                URL から追加
+                {t`URL から追加`}
               </Button>
             </div>
           </div>
@@ -713,11 +714,11 @@ export function ModelLibrary(props: ModelLibraryProps) {
         return (
           <EmptyState
             icon={StarIcon}
-            title="お気に入りはまだありません"
-            description="公式モデルの「…」メニューからお気に入りに追加すると、ここからすぐ選べます。"
+            title={t`お気に入りはまだありません`}
+            description={t`公式モデルの「…」メニューからお気に入りに追加すると、ここからすぐ選べます。`}
           >
             <Button variant="outline" onClick={() => changeSection("official")}>
-              公式モデルを見る
+              {t`公式モデルを見る`}
             </Button>
           </EmptyState>
         )
@@ -726,11 +727,11 @@ export function ModelLibrary(props: ModelLibraryProps) {
         return (
           <EmptyState
             icon={ClockIcon}
-            title="最近使ったモデルはありません"
-            description="生成に使ったモデルがここに並びます。"
+            title={t`最近使ったモデルはありません`}
+            description={t`生成に使ったモデルがここに並びます。`}
           >
             <Button variant="outline" onClick={() => changeSection("official")}>
-              公式モデルを見る
+              {t`公式モデルを見る`}
             </Button>
           </EmptyState>
         )
@@ -738,12 +739,12 @@ export function ModelLibrary(props: ModelLibraryProps) {
       return (
         <EmptyState
           icon={UsersIcon}
-          title="まだモデルがありません"
-          description="最初のモデルをアップロードしてみませんか。"
+          title={t`まだモデルがありません`}
+          description={t`最初のモデルをアップロードしてみませんか。`}
         >
           <Button onClick={openFilePicker}>
             <PlusIcon className="mr-1 size-4" />
-            アップロード
+            {t`アップロード`}
           </Button>
         </EmptyState>
       )
@@ -810,14 +811,14 @@ export function ModelLibrary(props: ModelLibraryProps) {
 
       {/* サイドバー（スマホでは上部の切り替え） */}
       <nav
-        aria-label="モデルライブラリ"
+        aria-label={t`モデルライブラリ`}
         className={cn(
           "flex shrink-0 flex-col md:w-56 md:border-r",
           "md:bg-muted/30",
         )}
       >
         <div className="hidden px-5 pt-5 pb-3 md:block">
-          <p className="font-bold text-base">モデルライブラリ</p>
+          <p className="font-bold text-base">{t`モデルライブラリ`}</p>
         </div>
         <div className="flex gap-1 overflow-x-auto px-3 pt-3 pb-2 md:flex-col md:gap-0.5 md:overflow-visible md:pt-0">
           {sections.map((item) => {
@@ -850,7 +851,7 @@ export function ModelLibrary(props: ModelLibraryProps) {
         </div>
         {authContext.isLoggedIn && mine.data && (
           <div className="mt-auto hidden border-t px-5 py-4 md:block">
-            <p className="mb-2 font-medium text-xs">今月の登録容量</p>
+            <p className="mb-2 font-medium text-xs">{t`今月の登録容量`}</p>
             <ModelLibraryUsageMeter
               compact
               used={monthlyUsedOf(mine.data)}
@@ -878,7 +879,7 @@ export function ModelLibrary(props: ModelLibraryProps) {
                 type="search"
                 value={searchText}
                 onChange={(event) => setSearchText(event.target.value)}
-                placeholder="モデルを検索"
+                placeholder={t`モデルを検索`}
                 className="h-10 w-full rounded-full border border-transparent bg-muted/70 pr-9 pl-10 text-sm outline-none transition-colors placeholder:text-muted-foreground focus:border-ring focus:bg-background"
               />
               {searchText && (
@@ -886,7 +887,7 @@ export function ModelLibrary(props: ModelLibraryProps) {
                   type="button"
                   onClick={() => setSearchText("")}
                   className="-translate-y-1/2 absolute top-1/2 right-2 rounded-full p-1 text-muted-foreground hover:bg-muted hover:text-foreground"
-                  aria-label="検索をクリア"
+                  aria-label={t`検索をクリア`}
                 >
                   <XIcon className="size-3.5" />
                 </button>
@@ -898,7 +899,7 @@ export function ModelLibrary(props: ModelLibraryProps) {
                 <Button
                   size="icon"
                   className="size-10 shrink-0 rounded-full sm:hidden"
-                  aria-label="アップロード"
+                  aria-label={t`アップロード`}
                 >
                   <PlusIcon className="size-5" />
                 </Button>
@@ -926,7 +927,7 @@ export function ModelLibrary(props: ModelLibraryProps) {
                   })
                 }
               >
-                チェックポイント
+                {t`チェックポイント`}
               </Chip>
               <span className="mx-1 h-4 w-px shrink-0 bg-border" />
               {baseOptions.map((base) => (
@@ -952,7 +953,7 @@ export function ModelLibrary(props: ModelLibraryProps) {
                       updateFilters({ includeR18: !filters.includeR18 })
                     }
                   >
-                    R-18 も表示
+                    {t`R-18 も表示`}
                   </Chip>
                 </>
               )}
@@ -986,7 +987,7 @@ export function ModelLibrary(props: ModelLibraryProps) {
                 >
                   <SelectTrigger
                     className="h-8 w-auto shrink-0 gap-1 rounded-full border-none bg-transparent px-2.5 text-xs hover:bg-muted"
-                    aria-label="並び順"
+                    aria-label={t`並び順`}
                   >
                     <SelectValue />
                   </SelectTrigger>
@@ -1001,7 +1002,7 @@ export function ModelLibrary(props: ModelLibraryProps) {
               )}
               <fieldset
                 className="flex shrink-0 items-center rounded-full border p-0.5"
-                aria-label="表示方法"
+                aria-label={t`表示方法`}
               >
                 {(
                   [
@@ -1037,7 +1038,7 @@ export function ModelLibrary(props: ModelLibraryProps) {
             // カードの「生成 約◯秒」は生成そのものの時間。混んでいるときの待ち時間は別にかかる
             <p className="-mt-2 mb-3 flex items-start gap-1 text-muted-foreground text-xs">
               <TimerIcon className="mt-px size-3.5 shrink-0" />
-              生成時間は 1 枚の目安です。待ち人数による待ち時間は別にかかります
+              {t`生成時間は 1 枚の目安です。待ち人数による待ち時間は別にかかります`}
             </p>
           )}
           {section === "mine" && authContext.isLoggedIn && mine.data && (
@@ -1053,7 +1054,7 @@ export function ModelLibrary(props: ModelLibraryProps) {
           {renderContent()}
           {section === "community" && !props.onUse && items.length > 0 && (
             <p className="pt-2 pb-6 text-center text-muted-foreground text-xs">
-              気になるモデルは「…」から公開ページを開くと、サンプル画像や使い方を確認できます
+              {t`気になるモデルは「…」から公開ページを開くと、サンプル画像や使い方を確認できます`}
             </p>
           )}
         </div>
@@ -1064,9 +1065,9 @@ export function ModelLibrary(props: ModelLibraryProps) {
       {isDragging && (
         <div className="pointer-events-none absolute inset-2 z-40 flex flex-col items-center justify-center rounded-2xl border-2 border-primary border-dashed bg-primary/10 backdrop-blur-[2px]">
           <UploadCloudIcon className="mb-3 size-10 text-primary" />
-          <p className="font-semibold text-primary">ドロップしてアップロード</p>
+          <p className="font-semibold text-primary">{t`ドロップしてアップロード`}</p>
           <p className="mt-1 text-muted-foreground text-sm">
-            .safetensors（LoRA・チェックポイント）または Civitai の URL
+            {t`.safetensors（LoRA・チェックポイント）または Civitai の URL`}
           </p>
         </div>
       )}

@@ -1,3 +1,4 @@
+import { useLingui } from "@lingui/react/macro"
 import { MoreHorizontalIcon } from "lucide-react"
 import { Button } from "~/components/ui/button"
 import {
@@ -26,13 +27,14 @@ type Props = {
  * その他ボタン
  */
 export function GenerationWorkActionDropdownMenu(props: Props) {
+  const { t } = useLingui()
   return (
     <DropdownMenu>
       <DropdownMenuTrigger asChild>
         <Button
           variant={"ghost"}
           size={"icon"}
-          title="サムネイルサイズ変更など"
+          title={t`サムネイルサイズ変更など`}
         >
           <MoreHorizontalIcon className="w-4" />
         </Button>

@@ -76,7 +76,7 @@ export default function BlendAi() {
             prompts="1girl,deltamon_beta, solo, blue eyes, simple background, thighhighs, long sleeves, white background, dress, animal ears, shoulders, blue tail, earrings,pink boots, detached sleeves, green hair, sleeveless, cat ears, bag, white dress, white thighhighs, cat tail,pink backpack,yellow delta tie,pink randseru <lora:deltamon_v1:1>"
           >
             <img
-              alt="デルタもん"
+              alt={t`デルタもん`}
               src="https://www.aipictors.com/wp-content/uploads/2024/03/deltamon.K3cATy8R.webp"
             />
           </ImageGenerationReferenceCard>

@@ -1,3 +1,4 @@
+import { Trans } from "@lingui/react/macro"
 import type { GachaPityProgress } from "~/components/gacha/gacha-lottery"
 import { cn } from "~/lib/utils"
 
@@ -36,11 +37,13 @@ export function GachaPityMeter(props: {
               </span>
             ) : (
               <>
-                好きな景品（UUR 以外）と交換まで あと{" "}
-                <span className="font-black text-amber-200 text-sm tabular-nums">
-                  {progress.remaining}
-                </span>{" "}
-                回
+                <Trans>
+                  好きな景品（UUR 以外）と交換まで あと{" "}
+                  <span className="font-black text-amber-200 text-sm tabular-nums">
+                    {progress.remaining}
+                  </span>{" "}
+                  回
+                </Trans>
               </>
             )}
           </span>
@@ -76,11 +79,13 @@ export function GachaPityMeter(props: {
             </span>
           ) : (
             <>
-              好きな景品（UUR 以外）と交換まで あと{" "}
-              <span className="font-black text-amber-200 text-lg tabular-nums">
-                {progress.remaining}
-              </span>{" "}
-              回
+              <Trans>
+                好きな景品（UUR 以外）と交換まで あと{" "}
+                <span className="font-black text-amber-200 text-lg tabular-nums">
+                  {progress.remaining}
+                </span>{" "}
+                回
+              </Trans>
             </>
           )}
         </span>
@@ -90,10 +95,12 @@ export function GachaPityMeter(props: {
       </div>
       <PityBar ratio={progress.ratio} className="mt-2 h-3" />
       <p className="mt-2 text-[11px] text-white/65 leading-relaxed">
-        1 回引くごとに交換 pt が 1 たまり、{progress.pityCount} pt
-        でラインナップの中から好きな景品（UUR 以外。UR も）を 1
-        つ選んでもらえます。UR が出ても pt
-        は減りません。フリーコインで引いた分も 10 連もたまります。
+        <Trans>
+          1 回引くごとに交換 pt が 1 たまり、{progress.pityCount} pt
+          でラインナップの中から好きな景品（UUR 以外。UR も）を 1
+          つ選んでもらえます。UR が出ても pt
+          は減りません。フリーコインで引いた分も 10 連もたまります。
+        </Trans>
       </p>
     </div>
   )

@@ -1,3 +1,4 @@
+import { Trans, useLingui } from "@lingui/react/macro"
 import { useQuery } from "@apollo/client/index"
 import { graphql } from "gql.tada"
 import { Loader2Icon } from "lucide-react"
@@ -31,6 +32,7 @@ export const toUserModelWorksRatings = (
  * このモデルを使って投稿された作品（プロンプトを公開している作品だけ。API が作品のプロンプトから見つける）
  */
 export function UserModelWorksSection(props: Props) {
+  const { t } = useLingui()
   const ratings = toUserModelWorksRatings(props.modelRating)
   const [isFetchingMore, setIsFetchingMore] = useState(false)
   const [isEnd, setIsEnd] = useState(false)
@@ -82,10 +84,12 @@ export function UserModelWorksSection(props: Props) {
     <section aria-labelledby="model-works-heading" className="mt-10">
       <div className="mb-4 flex items-end justify-between gap-3">
         <h2 id="model-works-heading" className="font-bold text-lg">
-          このモデルを使った作品
-          <span className="ml-2 font-normal text-muted-foreground text-sm">
-            {count}件
-          </span>
+          <Trans>
+            このモデルを使った作品
+            <span className="ml-2 font-normal text-muted-foreground text-sm">
+              {count}件
+            </span>
+          </Trans>
         </h2>
       </div>
       <ResponsivePhotoWorksAlbum
@@ -106,7 +110,7 @@ export function UserModelWorksSection(props: Props) {
         </div>
       )}
       <p className="mt-3 text-muted-foreground text-xs">
-        プロンプトを公開している作品から、このモデルを使ったものを表示しています。
+        {t`プロンプトを公開している作品から、このモデルを使ったものを表示しています。`}
       </p>
     </section>
   )

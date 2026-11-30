@@ -234,7 +234,7 @@ export function AiEvaluationSection(props: Props) {
   return (
     <Card>
       <CardHeader>
-        <CardTitle className="text-sm">AI評価設定</CardTitle>
+        <CardTitle className="text-sm">{t`AI評価設定`}</CardTitle>
       </CardHeader>
       <CardContent className="space-y-4">
         {/* AI評価設定 - AI評価が有効な場合のみ表示 */}
@@ -260,7 +260,7 @@ export function AiEvaluationSection(props: Props) {
                 htmlFor={requestPublicId}
                 className="cursor-pointer text-sm"
               >
-                AI評価を公開する
+                {t`AI評価を公開する`}
               </Label>
             </div>
 
@@ -284,7 +284,7 @@ export function AiEvaluationSection(props: Props) {
                 htmlFor={requestRankingId}
                 className="cursor-pointer text-sm"
               >
-                AI評価をランキングに使用する
+                {t`AI評価をランキングに使用する`}
               </Label>
             </div>
 
@@ -296,9 +296,9 @@ export function AiEvaluationSection(props: Props) {
         <div className="space-y-4">
           <div className="flex items-center justify-between">
             <div>
-              <h4 className="font-medium">AI評価リクエスト</h4>
+              <h4 className="font-medium">{t`AI評価リクエスト`}</h4>
               <p className="text-muted-foreground text-sm">
-                AIによる作品の評価とコメントを受け取れます
+                {t`AIによる作品の評価とコメントを受け取れます`}
               </p>
             </div>
           </div>
@@ -321,14 +321,14 @@ export function AiEvaluationSection(props: Props) {
             </DialogTrigger>
             <DialogContent>
               <DialogHeader>
-                <DialogTitle>AI評価をリクエスト</DialogTitle>
+                <DialogTitle>{t`AI評価をリクエスト`}</DialogTitle>
                 <DialogDescription>
-                  AIによる作品の評価とコメントを受け取ります。評価の設定を選択してください。
+                  {t`AIによる作品の評価とコメントを受け取ります。評価の設定を選択してください。`}
                 </DialogDescription>
               </DialogHeader>
               <div className="space-y-4">
                 <div className="space-y-2">
-                  <Label htmlFor="personality">AIの性格</Label>
+                  <Label htmlFor="personality">{t`AIの性格`}</Label>
                   <Select
                     value={selectedPersonality}
                     onValueChange={(value: BotPersonalityType) =>
@@ -356,7 +356,7 @@ export function AiEvaluationSection(props: Props) {
                 </div>
 
                 <div className="space-y-2">
-                  <Label htmlFor="grading-type">評価タイプ</Label>
+                  <Label htmlFor="grading-type">{t`評価タイプ`}</Label>
                   <Select
                     value={selectedGradingType}
                     onValueChange={(value: BotGradingType) =>
@@ -380,7 +380,7 @@ export function AiEvaluationSection(props: Props) {
 
                 <div className="space-y-3">
                   <Label className="font-medium text-sm">
-                    リクエスト時の公開設定
+                    {t`リクエスト時の公開設定`}
                   </Label>
 
                   <div className="flex items-center space-x-2">
@@ -395,7 +395,7 @@ export function AiEvaluationSection(props: Props) {
                       htmlFor={requestDialogPublicId}
                       className="cursor-pointer text-sm"
                     >
-                      AI評価を公開する
+                      {t`AI評価を公開する`}
                     </Label>
                   </div>
 
@@ -411,7 +411,7 @@ export function AiEvaluationSection(props: Props) {
                       htmlFor={requestDialogRankingId}
                       className="cursor-pointer text-sm"
                     >
-                      AI評価をランキングに使用する
+                      {t`AI評価をランキングに使用する`}
                     </Label>
                   </div>
                 </div>
@@ -421,18 +421,18 @@ export function AiEvaluationSection(props: Props) {
                   variant="outline"
                   onClick={() => setIsDialogOpen(false)}
                 >
-                  キャンセル
+                  {t`キャンセル`}
                 </Button>
                 <Button onClick={handleRequest} disabled={isRequesting}>
                   {isRequesting ? (
                     <>
                       <Loader2Icon className="mr-2 h-4 w-4 animate-spin" />
-                      リクエスト中...
+                      {t`リクエスト中...`}
                     </>
                   ) : (
                     <>
                       <Sparkles className="mr-2 h-4 w-4" />
-                      リクエスト
+                      {t`リクエスト`}
                     </>
                   )}
                 </Button>

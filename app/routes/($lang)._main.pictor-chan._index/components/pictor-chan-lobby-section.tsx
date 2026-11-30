@@ -181,7 +181,7 @@ export function PictorChanLobbySection(props: Props): React.ReactNode {
                 rel="noreferrer"
                 className="font-bold underline"
               >
-                #🏃ぴくたーちゃんラン
+                {tl`#🏃ぴくたーちゃんラン`}
               </a>
               {tl` ともつながっています。`}
             </p>

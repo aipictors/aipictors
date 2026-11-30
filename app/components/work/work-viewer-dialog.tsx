@@ -1,3 +1,4 @@
+import { useLingui } from "@lingui/react/macro"
 import { useQuery } from "@apollo/client/index"
 import { type FragmentOf, graphql } from "gql.tada"
 import { ChevronLeft, ChevronRight, ExternalLink, X } from "lucide-react"
@@ -86,6 +87,7 @@ export function WorkViewerDialog({
   isLoadingMore = false,
   startWorkId,
 }: Props): React.ReactNode {
+  const { t: tl } = useLingui()
   const t = useContentText()
   // ────────── State / Refs ──────────
   const initialIndex = useMemo(() => {
@@ -378,7 +380,7 @@ export function WorkViewerDialog({
       <Dialog open onOpenChange={onClose}>
         <DialogContent className="flex h-[90vh] w-[100vw] max-w-[88vw] overflow-hidden p-0">
           <div className="flex flex-1 items-center justify-center">
-            <p className="text-muted-foreground">作品が見つかりませんでした</p>
+            <p className="text-muted-foreground">{tl`作品が見つかりませんでした`}</p>
           </div>
         </DialogContent>
       </Dialog>
@@ -486,7 +488,7 @@ export function WorkViewerDialog({
             onClick={onClose}
             variant="ghost"
             size="icon"
-            aria-label="閉じる"
+            aria-label={tl`閉じる`}
             className="shrink-0"
           >
             <X className="size-5" />
@@ -525,7 +527,7 @@ export function WorkViewerDialog({
               }
             }}
           >
-            作品ページ
+            {tl`作品ページ`}
             <ExternalLink className="size-3.5" />
           </Button>
         </DialogHeader>
@@ -644,7 +646,7 @@ export function WorkViewerDialog({
           <Button
             variant="secondary"
             size="icon"
-            aria-label="前の作品"
+            aria-label={tl`前の作品`}
             onClick={prev}
             disabled={!hasPrev}
             className="-translate-y-1/2 absolute top-1/2 left-3 z-10 hidden size-11 rounded-full shadow-md disabled:opacity-0 md:inline-flex"
@@ -654,7 +656,7 @@ export function WorkViewerDialog({
           <Button
             variant="secondary"
             size="icon"
-            aria-label="次の作品"
+            aria-label={tl`次の作品`}
             onClick={next}
             disabled={!hasNext}
             className="-translate-y-1/2 absolute top-1/2 right-[7.5rem] z-10 hidden size-11 rounded-full shadow-md disabled:opacity-0 md:inline-flex"
@@ -662,7 +664,7 @@ export function WorkViewerDialog({
             <ChevronRight className="size-6" />
           </Button>
           <p className="pointer-events-none absolute bottom-3 left-3 z-10 hidden rounded-full bg-background/80 px-3 py-1 text-muted-foreground text-xs shadow-sm backdrop-blur md:block">
-            ↑ ↓（J / K）キーで前後の作品
+            {tl`↑ ↓（J / K）キーで前後の作品`}
           </p>
 
           {/* PC: 一覧の作品（右の列） */}
@@ -709,9 +711,10 @@ export function WorkViewerDialog({
             onClick={prev}
             disabled={!hasPrev}
             className="h-11 shrink-0 gap-1 px-3"
-            aria-label="前の作品"
+            aria-label={tl`前の作品`}
           >
-            <ChevronLeft className="size-5" />前
+            <ChevronLeft className="size-5" />
+            {tl`前`}
           </Button>
           <div className="min-w-0 flex-1">
             <WorkActionContainer
@@ -744,9 +747,9 @@ export function WorkViewerDialog({
             onClick={next}
             disabled={!hasNext}
             className="h-11 shrink-0 gap-1 px-3"
-            aria-label="次の作品"
+            aria-label={tl`次の作品`}
           >
-            次
+            {tl`次`}
             <ChevronRight className="size-5" />
           </Button>
         </div>

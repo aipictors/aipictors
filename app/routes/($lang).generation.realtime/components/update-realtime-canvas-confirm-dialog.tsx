@@ -1,3 +1,4 @@
+import { useLingui } from "@lingui/react/macro"
 import { useState } from "react"
 import {
   AlertDialog,
@@ -16,7 +17,8 @@ type Props = {
   updatedPaintCanvasBase64: () => void
 }
 
-export function UpdateRealtimeCanvasConfirmDialog (props: Props) {
+export function UpdateRealtimeCanvasConfirmDialog(props: Props) {
+  const { t } = useLingui()
   const [isOpen, setIsOpen] = useState(false)
 
   const handleNext = () => {
@@ -33,21 +35,23 @@ export function UpdateRealtimeCanvasConfirmDialog (props: Props) {
           onClick={() => setIsOpen(true)}
           className="absolute bottom-2 left-2"
         >
-          ベース画像にする
+          {t`ベース画像にする`}
         </Button>
       </AlertDialogTrigger>
       <AlertDialogContent>
         <AlertDialogHeader>
-          <AlertDialogTitle>確認</AlertDialogTitle>
+          <AlertDialogTitle>{t`確認`}</AlertDialogTitle>
           <AlertDialogDescription>
-            現在のキャンバスを上書きしますか？
+            {t`現在のキャンバスを上書きしますか？`}
           </AlertDialogDescription>
         </AlertDialogHeader>
         <AlertDialogFooter>
           <AlertDialogCancel onClick={() => setIsOpen(false)}>
-            キャンセル
+            {t`キャンセル`}
           </AlertDialogCancel>
-          <AlertDialogAction onClick={handleNext}>上書きする</AlertDialogAction>
+          <AlertDialogAction
+            onClick={handleNext}
+          >{t`上書きする`}</AlertDialogAction>
         </AlertDialogFooter>
       </AlertDialogContent>
     </AlertDialog>

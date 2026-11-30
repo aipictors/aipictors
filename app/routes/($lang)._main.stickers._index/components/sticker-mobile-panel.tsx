@@ -1,3 +1,4 @@
+import { useLingui } from "@lingui/react/macro"
 import { Download, Loader2, Upload } from "lucide-react"
 import { Button } from "~/components/ui/button"
 import { Input } from "~/components/ui/input"
@@ -15,6 +16,7 @@ import type { StickerEditor } from "~/routes/($lang)._main.stickers._index/hooks
  * スマホで出すタブ（素材・レイヤー・文字・出力）
  */
 export function StickerMobilePanel(props: { editor: StickerEditor }) {
+  const { t } = useLingui()
   const {
     backgroundColor,
     backgroundEnabled,
@@ -35,10 +37,10 @@ export function StickerMobilePanel(props: { editor: StickerEditor }) {
         onValueChange={(v) => setMobilePanel(v as typeof mobilePanel)}
       >
         <TabsList className="grid grid-cols-4">
-          <TabsTrigger value="assets">素材</TabsTrigger>
-          <TabsTrigger value="layers">レイヤー</TabsTrigger>
-          <TabsTrigger value="text">文字</TabsTrigger>
-          <TabsTrigger value="export">出力</TabsTrigger>
+          <TabsTrigger value="assets">{t`素材`}</TabsTrigger>
+          <TabsTrigger value="layers">{t`レイヤー`}</TabsTrigger>
+          <TabsTrigger value="text">{t`文字`}</TabsTrigger>
+          <TabsTrigger value="export">{t`出力`}</TabsTrigger>
         </TabsList>
         <TabsContent value="assets" className="mt-4">
           <StickerAssetPanel
@@ -50,15 +52,18 @@ export function StickerMobilePanel(props: { editor: StickerEditor }) {
 
         <TabsContent value="layers" className="mt-4">
           <div className="space-y-3">
-            <StickerLayerList editor={props.editor} showDuplicateButton={false} />
+            <StickerLayerList
+              editor={props.editor}
+              showDuplicateButton={false}
+            />
 
             <div className="mt-4 space-y-3 rounded-lg border bg-background p-3">
-              <h4 className="font-semibold text-sm">画像</h4>
+              <h4 className="font-semibold text-sm">{t`画像`}</h4>
               <StickerImageControls editor={props.editor} layout="tabs" />
             </div>
 
             <div className="mt-4 space-y-3 rounded-lg border bg-background p-3">
-              <h4 className="font-semibold text-sm">エフェクト</h4>
+              <h4 className="font-semibold text-sm">{t`エフェクト`}</h4>
               <StickerEffectsControls editor={props.editor} />
             </div>
           </div>
@@ -66,16 +71,16 @@ export function StickerMobilePanel(props: { editor: StickerEditor }) {
 
         <TabsContent value="text" className="mt-4">
           <div className="space-y-3">
-            <h3 className="font-semibold text-sm">テキスト</h3>
+            <h3 className="font-semibold text-sm">{t`テキスト`}</h3>
             <StickerTextControls editor={props.editor} layout="tabs" />
           </div>
         </TabsContent>
 
         <TabsContent value="export" className="mt-4">
           <div className="space-y-3">
-            <h3 className="font-semibold text-sm">出力</h3>
+            <h3 className="font-semibold text-sm">{t`出力`}</h3>
             <div className="flex flex-wrap items-center gap-3">
-              <Label className="text-sm">背景</Label>
+              <Label className="text-sm">{t`背景`}</Label>
               <Switch
                 checked={backgroundEnabled}
                 onCheckedChange={setBackgroundEnabled}
@@ -83,9 +88,7 @@ export function StickerMobilePanel(props: { editor: StickerEditor }) {
               <Input
                 type="color"
                 value={backgroundColor}
-                onChange={(event) =>
-                  setBackgroundColor(event.target.value)
-                }
+                onChange={(event) => setBackgroundColor(event.target.value)}
                 className="h-9 w-14 p-1"
               />
             </div>
@@ -96,7 +99,7 @@ export function StickerMobilePanel(props: { editor: StickerEditor }) {
                 onClick={() => exportCanvas("png")}
               >
                 <Download className="mr-1 h-4 w-4" />
-                保存
+                {t`保存`}
               </Button>
               <Button
                 variant="secondary"
@@ -109,7 +112,7 @@ export function StickerMobilePanel(props: { editor: StickerEditor }) {
                 ) : (
                   <Upload className="mr-1 h-4 w-4" />
                 )}
-                登録
+                {t`登録`}
               </Button>
             </div>
           </div>

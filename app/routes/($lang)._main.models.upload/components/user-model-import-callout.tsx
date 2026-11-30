@@ -1,3 +1,4 @@
+import { useLingui } from "@lingui/react/macro"
 import { LinkIcon } from "lucide-react"
 import { useContext, useState } from "react"
 import { toast } from "sonner"
@@ -12,6 +13,7 @@ import { monthlyLimitOf, monthlyUsedOf } from "~/lib/user-models/types"
  * アップロードページの「URL から追加」。取り込みの進み具合は右下のパネルに出す
  */
 export function UserModelImportCallout() {
+  const { t } = useLingui()
   const authContext = useContext(AuthContext)
   const mine = useMyUserModels()
   const [isOpen, setIsOpen] = useState(false)
@@ -40,11 +42,10 @@ export function UserModelImportCallout() {
         </span>
         <div className="min-w-0 flex-1">
           <p className="font-semibold text-sm">
-            Civitai のモデルは URL から追加できます
+            {t`Civitai のモデルは URL から追加できます`}
           </p>
           <p className="text-muted-foreground text-xs leading-relaxed">
-            ファイルをダウンロードしなくても、モデルページの URL
-            を貼るだけで取り込めます。ページを閉じても取り込みは続きます
+            {t`ファイルをダウンロードしなくても、モデルページの URL を貼るだけで取り込めます。ページを閉じても取り込みは続きます`}
           </p>
         </div>
         <Button
@@ -52,7 +53,7 @@ export function UserModelImportCallout() {
           className="shrink-0 rounded-full"
           onClick={onOpen}
         >
-          URL から追加
+          {t`URL から追加`}
         </Button>
       </div>
       <ModelLibraryImportDialog

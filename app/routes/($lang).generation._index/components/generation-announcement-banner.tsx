@@ -1,3 +1,4 @@
+import { useLingui } from "@lingui/react/macro"
 import { useQuery } from "@apollo/client/index"
 import { graphql } from "gql.tada"
 import { Info, X } from "lucide-react"
@@ -56,6 +57,7 @@ const addDismissedAnnouncement = (contentHash: string): void => {
  * 生成画面用緊急お知らせバナー
  */
 export function GenerationAnnouncementBanner() {
+  const { t } = useLingui()
   const [isAnnouncementVisible, setIsAnnouncementVisible] = useState(true)
 
   const {
@@ -118,7 +120,7 @@ export function GenerationAnnouncementBanner() {
           <button
             onClick={handleClose}
             className="-translate-y-1/2 absolute top-1/2 right-4 rounded-lg p-1.5 text-slate-400 transition-colors hover:bg-slate-200 hover:text-slate-600 dark:hover:bg-slate-700 dark:hover:text-slate-300"
-            aria-label="お知らせを閉じる"
+            aria-label={t`お知らせを閉じる`}
           >
             <X className="h-4 w-4" />
           </button>

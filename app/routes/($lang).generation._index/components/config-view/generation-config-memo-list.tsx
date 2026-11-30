@@ -1,3 +1,4 @@
+import { useLingui } from "@lingui/react/macro"
 import { useEffect, useState } from "react"
 import { Input } from "~/components/ui/input"
 import { ScrollArea } from "~/components/ui/scroll-area"
@@ -19,6 +20,7 @@ type Memo = {
  * 履歴メモ一覧
  */
 export function GenerationConfigMemoList(props: Props) {
+  const { t } = useLingui()
   const [searchWord, setSearchWord] = useState("")
 
   const toRecord = (value: unknown): Record<string, unknown> => {
@@ -65,7 +67,7 @@ export function GenerationConfigMemoList(props: Props) {
         }}
         type="text"
         value={searchWord}
-        placeholder="タイトル、説明、プロンプトで検索"
+        placeholder={t`タイトル、説明、プロンプトで検索`}
       />
       <ScrollArea className="h-full max-h-96 p-4">
         {filterModels.map(

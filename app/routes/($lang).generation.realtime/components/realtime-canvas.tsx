@@ -1,3 +1,4 @@
+import { Trans, useLingui } from "@lingui/react/macro"
 import { useEffect, useRef, useState } from "react"
 import { UpdateRealtimeCanvasConfirmDialog } from "~/routes/($lang).generation.realtime/components/update-realtime-canvas-confirm-dialog"
 
@@ -18,6 +19,7 @@ const RealTimeCanvas: React.FC<IProps> = ({
   isGenerating,
   updatedPaintCanvasBase64,
 }) => {
+  const { t } = useLingui()
   const imageCanvasRef = useRef<HTMLCanvasElement | null>(null)
   const [time, setTime] = useState(0)
   const [timerId, setTimerId] = useState<NodeJS.Timeout | null>(null)
@@ -57,13 +59,13 @@ const RealTimeCanvas: React.FC<IProps> = ({
     <div className="relative flex h-full items-center justify-center">
       {isDrawing && !isGenerating && (
         <div className="absolute top-4 m-auto w-40 items-center justify-center rounded-md bg-black bg-opacity-50 p-1">
-          <div className="text-center text-white">描画中...</div>
+          <div className="text-center text-white">{t`描画中...`}</div>
         </div>
       )}
       {isGenerating && (
         <div className="absolute top-4 m-auto w-40 items-center justify-center rounded-md bg-black bg-opacity-50 p-1">
           <div className="text-center text-white">
-            生成中...({time.toFixed(4)}秒)
+            <Trans>生成中...({time.toFixed(4)}秒)</Trans>
           </div>
         </div>
       )}

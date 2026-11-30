@@ -1,3 +1,4 @@
+import { Trans, useLingui } from "@lingui/react/macro"
 import { ApolloError, useMutation, useQuery } from "@apollo/client/index"
 import { Info } from "lucide-react"
 import { useContext, useMemo, useState } from "react"
@@ -84,6 +85,7 @@ const toGachaItems = (
  * スペシャル枠ガチャ（/gacha）。抽選・コインの支払いはサーバー（drawGacha）で行い、ここは見せるだけ
  */
 export function SpecialGachaPage() {
+  const { t } = useLingui()
   const auth = useContext(AuthContext)
   const isLoggedIn = !auth.isLoading && !auth.isNotLoggedIn
   const { data, refetch } = useQuery(viewerGachaQuery, {
@@ -207,13 +209,15 @@ export function SpecialGachaPage() {
       <div className="mx-auto w-full max-w-5xl space-y-6 pb-16">
         <SpecialGachaHero isPremiumDealAvailable isFreeFirstAvailable />
         <div className="rounded-3xl border bg-card p-6 text-center">
-          <p className="font-bold text-lg">ログインしてガチャを引こう</p>
+          <p className="font-bold text-lg">{t`ログインしてガチャを引こう`}</p>
           <p className="mt-1 text-muted-foreground text-sm">
-            フリーコイン {GACHA_PRICES.free} 枚で 1 日 1 回、プレミアムコインの
-            10 連は 1 日 1 回半額です
+            <Trans>
+              フリーコイン {GACHA_PRICES.free} 枚で 1 日 1
+              回、プレミアムコインの 10 連は 1 日 1 回半額です
+            </Trans>
           </p>
           <div className="mx-auto mt-4 w-fit">
-            <LoginDialogButton label="ログインして引く" />
+            <LoginDialogButton label={t`ログインして引く`} />
           </div>
         </div>
         <SpecialGachaUniquePrizes />
@@ -248,13 +252,13 @@ export function SpecialGachaPage() {
             className="flex items-center gap-1 text-white/70 text-xs underline-offset-2 hover:underline"
           >
             <Info className="size-3.5" />
-            提供割合・ご注意
+            {t`提供割合・ご注意`}
           </Link>
         </div>
 
         <div className="grid gap-3 sm:grid-cols-3">
           <DrawButton
-            title="フリーで 1 回"
+            title={t`フリーで 1 回`}
             icon={<CoinIcon className="size-5" />}
             cost={freePrice?.costCoins ?? null}
             originalCost={null}
@@ -265,7 +269,7 @@ export function SpecialGachaPage() {
             onClick={() => draw("FREE", 1)}
           />
           <DrawButton
-            title="プレミアム 1 回"
+            title={t`プレミアム 1 回`}
             icon={<PremiumCoinIcon className="size-5" />}
             cost={premiumSinglePrice?.costCoins ?? null}
             sub="何回でも引けます"
@@ -273,7 +277,7 @@ export function SpecialGachaPage() {
             onClick={() => draw("PREMIUM", 1)}
           />
           <DrawButton
-            title="プレミアム 10 連"
+            title={t`プレミアム 10 連`}
             icon={<PremiumCoinIcon className="size-5" />}
             cost={premiumTenPrice?.costCoins ?? null}
             originalCost={
@@ -290,7 +294,7 @@ export function SpecialGachaPage() {
         <GachaPityMeter progress={pity} />
         {pity.canExchange && (
           <p className="text-center font-bold text-pink-200 text-sm">
-            下のコレクションで、まだ持っていない枠を選ぶと交換できます
+            {t`下のコレクションで、まだ持っていない枠を選ぶと交換できます`}
           </p>
         )}
       </section>
@@ -419,10 +423,12 @@ function DrawButton(props: {
 function RatesLink() {
   return (
     <p className="text-center text-muted-foreground text-xs leading-relaxed">
-      <Link to="/gacha/rates" className="underline underline-offset-2">
-        提供割合（確率）・天井・ご注意
-      </Link>
-      ／景品はアイコン枠・ヘッダー枠（デジタルの見た目の飾り）です。プレミアムコインは有償、フリーコインは無償のコインです。
+      <Trans>
+        <Link to="/gacha/rates" className="underline underline-offset-2">
+          提供割合（確率）・天井・ご注意
+        </Link>
+        ／景品はアイコン枠・ヘッダー枠（デジタルの見た目の飾り）です。プレミアムコインは有償、フリーコインは無償のコインです。
+      </Trans>
     </p>
   )
 }

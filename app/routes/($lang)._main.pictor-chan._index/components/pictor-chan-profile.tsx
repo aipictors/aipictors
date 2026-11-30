@@ -188,7 +188,7 @@ export function PictorChanProfile(): React.ReactNode {
             </p>
             <h1 className="font-black leading-none">
               <span className="pkc-shine block bg-[linear-gradient(90deg,#ffb15e,#ffffff,#7fd8ff,#8ff0c8,#ffb15e)] bg-clip-text text-5xl text-transparent drop-shadow-[0_4px_18px_rgba(0,0,0,0.35)] md:text-7xl">
-                ぴくたーちゃん
+                {t`ぴくたーちゃん`}
               </span>
               <span className="mt-3 block font-bold text-base text-white/80 tracking-[0.4em] md:text-lg">
                 PICTOR-CHAN

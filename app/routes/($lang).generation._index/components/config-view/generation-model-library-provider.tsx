@@ -1,3 +1,4 @@
+import { Trans, useLingui } from "@lingui/react/macro"
 import { useMutation } from "@apollo/client/index"
 import { graphql } from "gql.tada"
 import { createContext, lazy, Suspense, useContext, useState } from "react"
@@ -81,6 +82,7 @@ type Props = {
  * 生成画面のモデルライブラリ（ダイアログは開くときに読み込む）
  */
 export function GenerationModelLibraryProvider(props: Props) {
+  const { t } = useLingui()
   const context = useGenerationContext()
   const authContext = useContext(AuthContext)
   const userModelSelection = useUserModelSelection()
@@ -263,17 +265,19 @@ export function GenerationModelLibraryProvider(props: Props) {
               loraCount > 0 || options.kind === "LORA" ? (
                 <div className="flex shrink-0 items-center justify-between gap-3 border-t bg-background px-4 py-3 md:px-5">
                   <p className="text-muted-foreground text-sm">
-                    LoRA{" "}
-                    <span className="font-semibold text-foreground tabular-nums">
-                      {loraCount} / {context.availableLoraModelsCount}
-                    </span>{" "}
-                    個を使用中
+                    <Trans>
+                      LoRA{" "}
+                      <span className="font-semibold text-foreground tabular-nums">
+                        {loraCount} / {context.availableLoraModelsCount}
+                      </span>{" "}
+                      個を使用中
+                    </Trans>
                   </p>
                   <Button
                     onClick={() => setIsOpen(false)}
                     className="rounded-full px-6"
                   >
-                    完了
+                    {t`完了`}
                   </Button>
                 </div>
               ) : null

@@ -1,3 +1,4 @@
+import { useLingui } from "@lingui/react/macro"
 import {
   ModelLibrary,
   type ModelLibraryProps,
@@ -18,6 +19,7 @@ type Props = Omit<ModelLibraryProps, "variant"> & {
  * モデルライブラリのダイアログ（生成画面から遅延読み込みする）
  */
 export default function ModelLibraryDialog(props: Props) {
+  const { t } = useLingui()
   const { isOpen, onOpenChange, ...libraryProps } = props
 
   return (
@@ -28,11 +30,11 @@ export default function ModelLibraryDialog(props: Props) {
       >
         <div className="shrink-0 px-4 pt-4 pr-14 pb-1 md:sr-only">
           <DialogTitle className="font-bold text-base">
-            モデルライブラリ
+            {t`モデルライブラリ`}
           </DialogTitle>
         </div>
         <DialogDescription className="sr-only">
-          公式モデル・みんなのモデル・自分のモデルから選んで生成に使えます
+          {t`公式モデル・みんなのモデル・自分のモデルから選んで生成に使えます`}
         </DialogDescription>
         <div className="min-h-0 flex-1">
           <ModelLibrary variant="dialog" {...libraryProps} />

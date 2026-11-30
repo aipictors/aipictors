@@ -1,3 +1,4 @@
+import { Trans, useLingui } from "@lingui/react/macro"
 import { Loader2 } from "lucide-react"
 import { useEffect, useState } from "react"
 import { toast } from "sonner"
@@ -45,6 +46,7 @@ type Props = {
  * いちばん大きいボタンは「足りない分だけ買う」。まとめ買いと、好きな枚数を選ぶ画面も出す
  */
 export function GachaCoinShortageDialog(props: Props) {
+  const { t } = useLingui()
   const shortage = toGachaCoinShortage({
     balance: props.balance,
     cost: props.cost,
@@ -116,18 +118,22 @@ export function GachaCoinShortageDialog(props: Props) {
         <DialogContent className="max-h-[92dvh] max-w-sm overflow-y-auto">
           <DialogHeader className="pr-6 text-left">
             <DialogTitle className="leading-snug">
-              コインがあと {shortage.shortage.toLocaleString()} 枚足りません
+              <Trans>
+                コインがあと {shortage.shortage.toLocaleString()} 枚足りません
+              </Trans>
             </DialogTitle>
             <DialogDescription>
-              {props.label}は {props.cost.toLocaleString()} コイン。いまの残高は{" "}
-              {props.balance.toLocaleString()}{" "}
-              コインです。買ったらそのまま引けます。
+              <Trans>
+                {props.label}は {props.cost.toLocaleString()}{" "}
+                コイン。いまの残高は {props.balance.toLocaleString()}{" "}
+                コインです。買ったらそのまま引けます。
+              </Trans>
             </DialogDescription>
           </DialogHeader>
 
           {offer?.isFirstPurchase && (
             <p className="rounded-lg border border-emerald-500/40 bg-emerald-500/5 px-3 py-2 font-bold text-emerald-700 text-sm dark:text-emerald-300">
-              はじめての購入は 2 倍！買った枚数と同じだけおまけ
+              {t`はじめての購入は 2 倍！買った枚数と同じだけおまけ`}
             </p>
           )}
 
@@ -144,15 +150,17 @@ export function GachaCoinShortageDialog(props: Props) {
             </span>
             <span className="flex items-center gap-1 font-bold text-sm text-white/90">
               <PremiumCoinIcon className="size-3.5" />
-              {totalOf(exact.coins, exact.bonusCoins).toLocaleString()} コイン
-              ・¥{exact.priceYen.toLocaleString()}
+              <Trans>
+                {totalOf(exact.coins, exact.bonusCoins).toLocaleString()} コイン
+                ・¥{exact.priceYen.toLocaleString()}
+              </Trans>
             </span>
           </Button>
 
           {shortage.options.length > 1 && (
             <div className="space-y-1.5">
               <p className="text-muted-foreground text-xs">
-                まとめて買うとおまけ付き
+                {t`まとめて買うとおまけ付き`}
               </p>
               <div
                 className={cn(
@@ -184,7 +192,9 @@ export function GachaCoinShortageDialog(props: Props) {
                       </span>
                       {option.bonusCoins > 0 && (
                         <span className="text-[11px] text-emerald-600 dark:text-emerald-400">
-                          {option.bonusCoins.toLocaleString()} 枚おまけ
+                          <Trans>
+                            {option.bonusCoins.toLocaleString()} 枚おまけ
+                          </Trans>
                         </span>
                       )}
                       <span className="mt-0.5 font-semibold text-sm">
@@ -206,7 +216,7 @@ export function GachaCoinShortageDialog(props: Props) {
                 }}
                 className="min-h-9 text-muted-foreground underline-offset-4 hover:text-foreground hover:underline"
               >
-                いまのコインで 1 回引く
+                {t`いまのコインで 1 回引く`}
               </button>
             )}
             {!props.onPurchase && (
@@ -218,7 +228,7 @@ export function GachaCoinShortageDialog(props: Props) {
                 }}
                 className="min-h-9 text-muted-foreground underline-offset-4 hover:text-foreground hover:underline"
               >
-                ほかの枚数を選ぶ
+                {t`ほかの枚数を選ぶ`}
               </button>
             )}
           </div>

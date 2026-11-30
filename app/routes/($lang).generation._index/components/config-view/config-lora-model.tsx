@@ -1,3 +1,4 @@
+import { useLingui } from "@lingui/react/macro"
 import { XIcon } from "lucide-react"
 import { Button } from "~/components/ui/button"
 import { Card, CardContent } from "~/components/ui/card"
@@ -14,6 +15,7 @@ type Props = {
 }
 
 export function ConfigLoraModel(props: Props) {
+  const { t } = useLingui()
   return (
     <Card>
       <CardContent className="flex items-center space-x-2 p-2">
@@ -43,7 +45,7 @@ export function ConfigLoraModel(props: Props) {
           </div>
           <div className="flex items-center gap-x-2">
             <Slider
-              aria-label="LoRAの強さ"
+              aria-label={t`LoRAの強さ`}
               defaultValue={[props.value]}
               min={-1}
               max={1}

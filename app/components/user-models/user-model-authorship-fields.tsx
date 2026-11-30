@@ -1,3 +1,4 @@
+import { Trans, useLingui } from "@lingui/react/macro"
 import { Input } from "~/components/ui/input"
 import { Label } from "~/components/ui/label"
 import type { UserModelEditableFields } from "~/lib/user-models/types"
@@ -31,16 +32,19 @@ const OPTIONS = [
  * 作者の申告（アップロード・編集で共通）。他の人のモデルは元のモデルの URL と作者名を出典として表示する
  */
 export function UserModelAuthorshipFields(props: Props) {
+  const { t } = useLingui()
   const { value } = props
   return (
     <div className="space-y-3">
       <div className="flex items-baseline justify-between gap-2">
         <Label className="font-semibold text-sm">
-          作者
-          <span className="ml-0.5 text-rose-500">*</span>
+          <Trans>
+            作者
+            <span className="ml-0.5 text-rose-500">*</span>
+          </Trans>
         </Label>
         <span className="text-muted-foreground text-xs">
-          モデルのページに表示されます
+          {t`モデルのページに表示されます`}
         </span>
       </div>
       <div className="grid gap-2 sm:grid-cols-2">
@@ -66,8 +70,10 @@ export function UserModelAuthorshipFields(props: Props) {
         <div className="space-y-2 rounded-xl border bg-muted/30 p-3">
           <div className="space-y-1">
             <Label htmlFor="user-model-source-url" className="text-xs">
-              元のモデルの URL（Civitai など）
-              <span className="ml-0.5 text-rose-500">*</span>
+              <Trans>
+                元のモデルの URL（Civitai など）
+                <span className="ml-0.5 text-rose-500">*</span>
+              </Trans>
             </Label>
             <Input
               id="user-model-source-url"
@@ -81,8 +87,10 @@ export function UserModelAuthorshipFields(props: Props) {
           </div>
           <div className="space-y-1">
             <Label htmlFor="user-model-source-creator" className="text-xs">
-              作者名
-              <span className="ml-0.5 text-rose-500">*</span>
+              <Trans>
+                作者名
+                <span className="ml-0.5 text-rose-500">*</span>
+              </Trans>
             </Label>
             <Input
               id="user-model-source-creator"
@@ -94,8 +102,7 @@ export function UserModelAuthorshipFields(props: Props) {
             />
           </div>
           <p className="text-muted-foreground text-xs leading-relaxed">
-            作者のライセンスで再配布・他サービスでの利用が許可されているモデルだけ登録できます。説明欄に作者の文章をそのまま貼るのではなく、自分の言葉で紹介してください。Civitai
-            に同じファイルがあるときは、作者・出典・ライセンスが自動で入ります
+            {t`作者のライセンスで再配布・他サービスでの利用が許可されているモデルだけ登録できます。説明欄に作者の文章をそのまま貼るのではなく、自分の言葉で紹介してください。Civitai に同じファイルがあるときは、作者・出典・ライセンスが自動で入ります`}
           </p>
         </div>
       )}

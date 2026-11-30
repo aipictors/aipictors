@@ -1,3 +1,4 @@
+import { useLingui } from "@lingui/react/macro"
 import { useState } from "react"
 import { toast } from "sonner"
 import { SelectableCardButton } from "~/components/selectable-card-button"
@@ -20,6 +21,7 @@ type Props = {
 }
 
 export function GenerationUpdateSettingConfirmDialog(props: Props) {
+  const { t } = useLingui()
   const [isOpen, setIsOpen] = useState(false)
 
   const handleNext = () => {
@@ -43,14 +45,14 @@ export function GenerationUpdateSettingConfirmDialog(props: Props) {
         <AlertDialogHeader>
           <AlertDialogTitle>{props.title}</AlertDialogTitle>
           <AlertDialogDescription>
-            選択した作品で復元しますか？
+            {t`選択した作品で復元しますか？`}
           </AlertDialogDescription>
         </AlertDialogHeader>
         <AlertDialogFooter>
           <AlertDialogCancel onClick={() => setIsOpen(false)}>
-            キャンセル
+            {t`キャンセル`}
           </AlertDialogCancel>
-          <AlertDialogAction onClick={handleNext}>復元</AlertDialogAction>
+          <AlertDialogAction onClick={handleNext}>{t`復元`}</AlertDialogAction>
         </AlertDialogFooter>
       </AlertDialogContent>
     </AlertDialog>

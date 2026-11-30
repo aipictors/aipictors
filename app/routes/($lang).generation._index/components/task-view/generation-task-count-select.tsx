@@ -1,3 +1,4 @@
+import { useLingui } from "@lingui/react/macro"
 import {
   Select,
   SelectContent,
@@ -17,6 +18,7 @@ type Props = {
  * 枚数指定
  */
 export function GenerationTaskCountSelect(props: Props) {
+  const { t } = useLingui()
   return (
     <Select
       value={props.value.toString()}
@@ -25,7 +27,7 @@ export function GenerationTaskCountSelect(props: Props) {
       }}
     >
       <SelectTrigger className="w-16">
-        <SelectValue placeholder="枚数" />
+        <SelectValue placeholder={t`枚数`} />
       </SelectTrigger>
       <SelectContent>
         <SelectGroup>

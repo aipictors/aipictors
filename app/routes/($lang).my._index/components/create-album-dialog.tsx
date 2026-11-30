@@ -1,3 +1,4 @@
+import { Trans, useLingui } from "@lingui/react/macro"
 import { useMutation, useQuery } from "@apollo/client/index"
 import { graphql } from "gql.tada"
 import { ImagePlusIcon, Loader2Icon, PencilIcon, XIcon } from "lucide-react"
@@ -60,6 +61,7 @@ const createDefaultSlug = () => {
  * リンク名は自動で入れておき、変えたい人だけ開いて編集する。
  */
 export function CreateAlbumDialog(props: Props) {
+  const { t } = useLingui()
   const appContext = useContext(AuthContext)
   const formId = useId()
 
@@ -219,9 +221,9 @@ export function CreateAlbumDialog(props: Props) {
         <DialogTrigger asChild>{props.children}</DialogTrigger>
         <DialogContent className="flex max-h-[92svh] w-[calc(100vw-1rem)] max-w-2xl flex-col gap-0 overflow-hidden p-0 sm:w-full">
           <DialogHeader className="shrink-0 border-b px-4 py-4 pr-12 text-left sm:px-6">
-            <DialogTitle>シリーズを作成</DialogTitle>
+            <DialogTitle>{t`シリーズを作成`}</DialogTitle>
             <DialogDescription>
-              作品をまとめて、シリーズとして公開できます
+              {t`作品をまとめて、シリーズとして公開できます`}
             </DialogDescription>
           </DialogHeader>
 
@@ -237,7 +239,7 @@ export function CreateAlbumDialog(props: Props) {
             <section className="space-y-2">
               <FieldLabel
                 step={1}
-                label="作品を選ぶ"
+                label={t`作品を選ぶ`}
                 required
                 error={hasTriedSubmit && isWorksMissing}
                 aside={
@@ -261,7 +263,7 @@ export function CreateAlbumDialog(props: Props) {
               />
               {hasTriedSubmit && isWorksMissing && (
                 <p className="text-destructive text-xs">
-                  作品を1つ以上選んでください
+                  {t`作品を1つ以上選んでください`}
                 </p>
               )}
               {nextUpgrade && selectedWorkIds.length >= albumWorksMax && (
@@ -279,7 +281,7 @@ export function CreateAlbumDialog(props: Props) {
             <section className="space-y-2">
               <FieldLabel
                 step={2}
-                label="タイトル"
+                label={t`タイトル`}
                 required
                 htmlFor={`${formId}-title`}
                 error={hasTriedSubmit && isTitleMissing}
@@ -291,7 +293,7 @@ export function CreateAlbumDialog(props: Props) {
               />
               <Input
                 id={`${formId}-title`}
-                placeholder="例: 夏のイラストまとめ"
+                placeholder={t`例: 夏のイラストまとめ`}
                 value={title}
                 type="text"
                 onChange={(event) => {
@@ -305,7 +307,7 @@ export function CreateAlbumDialog(props: Props) {
               />
               {hasTriedSubmit && isTitleMissing && (
                 <p className="text-destructive text-xs">
-                  タイトルを入力してください
+                  {t`タイトルを入力してください`}
                 </p>
               )}
 
@@ -317,7 +319,7 @@ export function CreateAlbumDialog(props: Props) {
                       htmlFor={`${formId}-slug`}
                       className="font-medium text-xs"
                     >
-                      リンク名（英数字のみ）
+                      {t`リンク名（英数字のみ）`}
                     </label>
                     <div className="flex items-center gap-1 text-muted-foreground text-xs">
                       <span className="hidden shrink-0 sm:inline">
@@ -340,7 +342,7 @@ export function CreateAlbumDialog(props: Props) {
                     </div>
                     {isSlugMissing && (
                       <p className="text-destructive text-xs">
-                        リンク名を入力してください
+                        {t`リンク名を入力してください`}
                       </p>
                     )}
                   </div>
@@ -356,7 +358,7 @@ export function CreateAlbumDialog(props: Props) {
                       onClick={() => setIsSlugEditing(true)}
                     >
                       <PencilIcon className="size-3" />
-                      変更
+                      {t`変更`}
                     </button>
                   </div>
                 )}
@@ -365,7 +367,7 @@ export function CreateAlbumDialog(props: Props) {
 
             {/* 3. 説明・カバー・年齢制限（任意） */}
             <section className="space-y-4">
-              <FieldLabel step={3} label="説明・カバー・年齢制限" />
+              <FieldLabel step={3} label={t`説明・カバー・年齢制限`} />
 
               <div className="space-y-1.5">
                 <div className="flex items-center justify-between">
@@ -373,10 +375,12 @@ export function CreateAlbumDialog(props: Props) {
                     htmlFor={`${formId}-description`}
                     className="font-medium text-sm"
                   >
-                    説明
-                    <span className="ml-1.5 font-normal text-muted-foreground text-xs">
-                      任意
-                    </span>
+                    <Trans>
+                      説明
+                      <span className="ml-1.5 font-normal text-muted-foreground text-xs">
+                        任意
+                      </span>
+                    </Trans>
                   </label>
                   <span className="text-muted-foreground text-xs tabular-nums">
                     {description.length} / {DESCRIPTION_MAX_LENGTH}
@@ -384,7 +388,7 @@ export function CreateAlbumDialog(props: Props) {
                 </div>
                 <AutoResizeTextarea
                   id={`${formId}-description`}
-                  placeholder="どんなシリーズか、ひとことで"
+                  placeholder={t`どんなシリーズか、ひとことで`}
                   value={description}
                   onChange={(event) => {
                     setDescription(event.target.value)
@@ -395,16 +399,18 @@ export function CreateAlbumDialog(props: Props) {
 
               <div className="space-y-1.5">
                 <p className="font-medium text-sm">
-                  カバー画像
-                  <span className="ml-1.5 font-normal text-muted-foreground text-xs">
-                    任意・未設定なら作品の画像を使います
-                  </span>
+                  <Trans>
+                    カバー画像
+                    <span className="ml-1.5 font-normal text-muted-foreground text-xs">
+                      任意・未設定なら作品の画像を使います
+                    </span>
+                  </Trans>
                 </p>
                 {thumbnailPreviewUrl ? (
                   <div className="relative overflow-hidden rounded-lg border">
                     <img
                       src={thumbnailPreviewUrl}
-                      alt="カバー画像"
+                      alt={t`カバー画像`}
                       className="aspect-[1200/627] w-full object-cover"
                     />
                     <div className="absolute top-2 right-2 flex gap-1">
@@ -422,7 +428,7 @@ export function CreateAlbumDialog(props: Props) {
                           variant="secondary"
                           className="h-8 bg-background/90 backdrop-blur"
                         >
-                          変更
+                          {t`変更`}
                         </Button>
                       </CropImageField>
                       <Button
@@ -431,7 +437,7 @@ export function CreateAlbumDialog(props: Props) {
                         variant="secondary"
                         className="size-8 bg-background/90 backdrop-blur"
                         onClick={onResetThumbnail}
-                        aria-label="カバー画像を削除"
+                        aria-label={t`カバー画像を削除`}
                       >
                         <XIcon className="size-4" />
                       </Button>
@@ -451,23 +457,23 @@ export function CreateAlbumDialog(props: Props) {
                       className="flex h-28 w-full flex-col items-center justify-center gap-1.5 rounded-lg border-2 border-dashed text-muted-foreground transition-colors hover:border-primary/50 hover:bg-muted/40 hover:text-foreground"
                     >
                       <ImagePlusIcon className="size-6" />
-                      <span className="text-sm">画像を選ぶ</span>
+                      <span className="text-sm">{t`画像を選ぶ`}</span>
                       <span className="text-xs">
-                        横長（1200×627）に切り抜きます
+                        {t`横長（1200×627）に切り抜きます`}
                       </span>
                     </button>
                   </CropImageField>
                 )}
                 <p className="text-muted-foreground text-xs">
-                  カバーにはR18の部分を含めないでください
+                  {t`カバーにはR18の部分を含めないでください`}
                 </p>
               </div>
 
               <div className="space-y-1.5">
-                <p className="font-medium text-sm">年齢制限</p>
+                <p className="font-medium text-sm">{t`年齢制限`}</p>
                 <fieldset
                   className="grid grid-cols-4 gap-1 rounded-lg bg-muted p-1"
-                  aria-label="年齢制限"
+                  aria-label={t`年齢制限`}
                 >
                   {RATING_OPTIONS.map((option) => (
                     <button
@@ -514,7 +520,7 @@ export function CreateAlbumDialog(props: Props) {
                 disabled={isCreating}
                 onClick={() => setIsOpen(false)}
               >
-                キャンセル
+                {t`キャンセル`}
               </Button>
               <Button
                 type="submit"
@@ -525,7 +531,7 @@ export function CreateAlbumDialog(props: Props) {
                 {isCreating ? (
                   <>
                     <Loader2Icon className="mr-1.5 size-4 animate-spin" />
-                    作成中…
+                    {t`作成中…`}
                   </>
                 ) : (
                   "作成する"
@@ -555,6 +561,7 @@ type FieldLabelProps = {
 }
 
 function FieldLabel(props: FieldLabelProps) {
+  const { t } = useLingui()
   const content = (
     <span className="flex items-center gap-2">
       <span
@@ -571,10 +578,10 @@ function FieldLabel(props: FieldLabelProps) {
       <span className="font-semibold text-sm">{props.label}</span>
       {props.required ? (
         <span className="rounded bg-primary/10 px-1.5 py-0.5 font-medium text-[10px] text-primary">
-          必須
+          {t`必須`}
         </span>
       ) : (
-        <span className="text-muted-foreground text-xs">任意</span>
+        <span className="text-muted-foreground text-xs">{t`任意`}</span>
       )}
     </span>
   )

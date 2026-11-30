@@ -1,3 +1,4 @@
+import { Trans, useLingui } from "@lingui/react/macro"
 import { useQueryClient } from "@tanstack/react-query"
 import {
   CheckCircle2Icon,
@@ -124,6 +125,7 @@ function StepTitle(props: {
  * モデルのアップロード
  */
 export function UserModelUploadForm() {
+  const { t } = useLingui()
   const authContext = useContext(AuthContext)
   const queryClient = useQueryClient()
   const mine = useMyUserModels()
@@ -423,10 +425,10 @@ export function UserModelUploadForm() {
       <div className="mx-auto flex max-w-md flex-col items-center gap-3 rounded-2xl border p-8 text-center">
         <UploadCloudIcon className="size-10 text-muted-foreground" />
         <p className="font-semibold">
-          モデルをアップロードするにはログインが必要です
+          {t`モデルをアップロードするにはログインが必要です`}
         </p>
         <Button asChild className="rounded-full">
-          <Link to="/login">ログイン</Link>
+          <Link to="/login">{t`ログイン`}</Link>
         </Button>
       </div>
     )
@@ -437,7 +439,7 @@ export function UserModelUploadForm() {
       <div className="mx-auto flex max-w-lg flex-col items-center gap-4 rounded-2xl border p-8 text-center">
         <CheckCircle2Icon className="size-14 text-emerald-500" />
         <div className="space-y-1">
-          <p className="font-bold text-xl">アップロードが完了しました</p>
+          <p className="font-bold text-xl">{t`アップロードが完了しました`}</p>
           <p className="text-muted-foreground text-sm">
             {phase.deduplicated
               ? "同じファイルがすでに保存されていたため、転送せずに登録しました。"
@@ -448,11 +450,13 @@ export function UserModelUploadForm() {
           <Button asChild className="rounded-full">
             <Link to={`/generation?userModel=${phase.modelId}`}>
               <WandSparklesIcon className="mr-1.5 size-4" />
-              このモデルで生成
+              {t`このモデルで生成`}
             </Link>
           </Button>
           <Button asChild variant="outline" className="rounded-full">
-            <Link to={`/models/u/${phase.modelId}`}>モデルページを見る</Link>
+            <Link
+              to={`/models/u/${phase.modelId}`}
+            >{t`モデルページを見る`}</Link>
           </Button>
           <Button
             variant="ghost"
@@ -464,7 +468,7 @@ export function UserModelUploadForm() {
               setPhase({ type: "idle" })
             }}
           >
-            続けてアップロード
+            {t`続けてアップロード`}
           </Button>
         </div>
       </div>
@@ -522,7 +526,7 @@ export function UserModelUploadForm() {
     <div className="grid gap-6 lg:grid-cols-[minmax(0,1fr)_340px] lg:gap-8">
       <div className="flex flex-col gap-8">
         <section>
-          <StepTitle step={1} title="種類を選ぶ" />
+          <StepTitle step={1} title={t`種類を選ぶ`} />
           <div className="grid gap-3 sm:grid-cols-2">
             {USER_MODEL_KINDS.map((item) => (
               <button
@@ -552,8 +556,8 @@ export function UserModelUploadForm() {
         <section>
           <StepTitle
             step={2}
-            title="ファイルを選ぶ"
-            description=".safetensors のみ（安全のため .ckpt / .pt は使えません）"
+            title={t`ファイルを選ぶ`}
+            description={t`.safetensors のみ（安全のため .ckpt / .pt は使えません）`}
           />
           {file === null ? (
             <button
@@ -577,10 +581,12 @@ export function UserModelUploadForm() {
               )}
             >
               <UploadCloudIcon className="size-10 text-muted-foreground" />
-              <span className="font-semibold">ここにドラッグ＆ドロップ</span>
+              <span className="font-semibold">{t`ここにドラッグ＆ドロップ`}</span>
               <span className="text-muted-foreground text-sm">
-                またはクリックして選択（{kindLabel(kind)} は最大{" "}
-                {formatBytes(maxBytes)}）
+                <Trans>
+                  またはクリックして選択（{kindLabel(kind)} は最大{" "}
+                  {formatBytes(maxBytes)}）
+                </Trans>
               </span>
             </button>
           ) : (
@@ -611,17 +617,19 @@ export function UserModelUploadForm() {
                   <div className="flex items-center gap-2">
                     <Progress value={hashPercent} className="h-1" />
                     <span className="shrink-0 text-muted-foreground text-xs tabular-nums">
-                      確認中 {hashPercent}%
+                      <Trans>確認中 {hashPercent}%</Trans>
                     </span>
                   </div>
                 )}
                 {hash.type === "done" && (
                   <p className="flex items-center gap-1 text-emerald-600 text-xs dark:text-emerald-400">
                     <ShieldCheckIcon className="size-3.5" />
-                    ファイルを確認しました
-                    <code className="ml-1 text-muted-foreground">
-                      sha256:{hash.sha256.slice(0, 12)}…
-                    </code>
+                    <Trans>
+                      ファイルを確認しました
+                      <code className="ml-1 text-muted-foreground">
+                        sha256:{hash.sha256.slice(0, 12)}…
+                      </code>
+                    </Trans>
                   </p>
                 )}
                 {hash.type === "error" && (
@@ -633,7 +641,7 @@ export function UserModelUploadForm() {
                 size="icon"
                 onClick={clearFile}
                 disabled={phase.type !== "idle"}
-                aria-label="ファイルを外す"
+                aria-label={t`ファイルを外す`}
               >
                 <XIcon className="size-4" />
               </Button>
@@ -654,8 +662,8 @@ export function UserModelUploadForm() {
         <section>
           <StepTitle
             step={3}
-            title="モデルの情報"
-            description="ファイルの確認中に入力できます。あとから編集もできます"
+            title={t`モデルの情報`}
+            description={t`ファイルの確認中に入力できます。あとから編集もできます`}
           />
           <div className="mb-6">
             <UserModelAuthorshipFields
@@ -705,7 +713,7 @@ export function UserModelUploadForm() {
               className="mt-2 rounded-full"
               onClick={() => setIsLimitDialogOpen(true)}
             >
-              プランを上げて続ける
+              {t`プランを上げて続ける`}
             </Button>
           </div>
         )}
@@ -757,23 +765,23 @@ export function UserModelUploadForm() {
                     onClick={onPause}
                   >
                     <PauseIcon className="mr-1.5 size-4" />
-                    一時停止
+                    {t`一時停止`}
                   </Button>
                 )}
                 {phase.type === "paused" && (
                   <Button className="flex-1" onClick={onResume}>
                     <PlayIcon className="mr-1.5 size-4" />
-                    再開
+                    {t`再開`}
                   </Button>
                 )}
                 {phase.type !== "completing" && (
                   <Button variant="ghost" onClick={onCancel}>
-                    中止
+                    {t`中止`}
                   </Button>
                 )}
               </div>
               <p className="text-muted-foreground text-xs">
-                ページを閉じても、同じファイルを選び直すと続きから再開できます
+                {t`ページを閉じても、同じファイルを選び直すと続きから再開できます`}
               </p>
             </div>
           )}
@@ -804,12 +812,12 @@ export function UserModelUploadForm() {
               </Button>
               <ul className="list-disc space-y-1 pl-4 text-muted-foreground text-xs leading-relaxed">
                 <li>
-                  アップロードしたモデルは全ユーザーが生成に使えるよう公開されます
+                  {t`アップロードしたモデルは全ユーザーが生成に使えるよう公開されます`}
                 </li>
                 <li>
-                  権利を持っていない・再配布が禁止されているモデルはアップロードしないでください
+                  {t`権利を持っていない・再配布が禁止されているモデルはアップロードしないでください`}
                 </li>
-                <li>同じファイルがすでにある場合は転送を省略します</li>
+                <li>{t`同じファイルがすでにある場合は転送を省略します`}</li>
               </ul>
             </>
           )}

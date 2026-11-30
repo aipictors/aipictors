@@ -148,7 +148,7 @@ export function WorkMarkdownView(props: Props) {
               type="button"
               className="h-3/4 w-3/4 cursor-zoom-in"
               onClick={() => setZoomedImageUrl(props.thumbnailUrl)}
-              aria-label="表紙を大きく表示"
+              aria-label={t`表紙を大きく表示`}
             >
               <img
                 src={toResizedImageUrl(props.thumbnailUrl, 1280)}
@@ -236,7 +236,7 @@ export function WorkMarkdownView(props: Props) {
           className="fixed inset-0 z-50 flex items-center justify-center bg-black/90 p-2"
           role="dialog"
           aria-modal="true"
-          aria-label="画像を大きく表示"
+          aria-label={t`画像を大きく表示`}
           onClick={() => setZoomedImageUrl(null)}
           onKeyUp={(event) => {
             if (event.key === "Escape") setZoomedImageUrl(null)
@@ -252,7 +252,7 @@ export function WorkMarkdownView(props: Props) {
             type="button"
             className="absolute top-3 right-3 rounded-full bg-black/60 p-2 text-white"
             onClick={() => setZoomedImageUrl(null)}
-            aria-label="閉じる"
+            aria-label={t`閉じる`}
           >
             <XIcon className="size-6" />
           </button>
