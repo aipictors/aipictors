@@ -19467,6 +19467,10 @@ msgstr "แสงสีฟ้าอ่อนและชมพูวิ่งผ
 msgid "確認しています…"
 msgstr "กำลังตรวจสอบ…"
 
+#: app/routes/($lang)._main.posts.$post._index/components/work-article-user-model-badges.tsx
+msgid "生成モデル"
+msgstr "โมเดลที่ใช้สร้าง"
+
 #: app/routes/($lang)._main.new.image/route.tsx
 #: app/routes/($lang)._main.posts.$post._index/components/delete-comment-confirm-dialog.tsx
 #: app/routes/($lang)._main.posts.$post._index/components/delete-work-confirm-dialog.tsx

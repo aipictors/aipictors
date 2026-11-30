@@ -1,5 +1,5 @@
-import { useLingui } from "@lingui/react/macro"
 import { useMutation } from "@apollo/client/index"
+import { useLingui } from "@lingui/react/macro"
 import { graphql } from "gql.tada"
 import { Loader2Icon, PlusIcon, Search, XIcon } from "lucide-react"
 import { type SetStateAction, useEffect, useState } from "react"
@@ -19,6 +19,8 @@ import type { AiModel } from "~/routes/($lang)._main.new.image/types/model"
 import {
   canAddAiModel,
   filterAiModels,
+  isRetiredAiModel,
+  selectableAiModels,
 } from "~/routes/($lang)._main.new.image/utils/filter-ai-models"
 
 type Props = {
@@ -101,9 +103,14 @@ export function PostFormItemModel({ model, models, setModel }: Props) {
 
   // 初期レンダリング時にlocalStorageから値を取得
   useEffect(() => {
-    if (typeof window !== "undefined") {
+    // 一覧が届いてから戻す（もう選ばせないモデルかどうかを名前で見るため）
+    if (typeof window !== "undefined" && models.length > 0) {
       const savedModel = localStorage.getItem("selectedModel")
-      if (savedModel) {
+      // もう選ばせないモデル（CustomModel）は前回の選択でも戻さない
+      const saved = models.find((item) => item.id === savedModel)
+      if (saved && isRetiredAiModel(saved)) {
+        localStorage.removeItem("selectedModel")
+      } else if (savedModel) {
         setModel(savedModel)
       }
     }
@@ -125,7 +132,10 @@ export function PostFormItemModel({ model, models, setModel }: Props) {
   }
 
   // モデル名でソートし、検索語でフィルタリング
-  const filteredModels = filterAiModels(allModels, searchTerm)
+  const filteredModels = filterAiModels(
+    selectableAiModels(allModels, model),
+    searchTerm,
+  )
 
   return (
     <Card>

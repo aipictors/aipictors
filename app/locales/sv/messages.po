@@ -19467,6 +19467,10 @@ msgstr "Ljusblå och rosa ljus som löper genom en krets"
 msgid "確認しています…"
 msgstr "Kontrollerar..."
 
+#: app/routes/($lang)._main.posts.$post._index/components/work-article-user-model-badges.tsx
+msgid "生成モデル"
+msgstr "Genereringsmodell"
+
 #: app/routes/($lang)._main.new.image/route.tsx
 #: app/routes/($lang)._main.posts.$post._index/components/delete-comment-confirm-dialog.tsx
 #: app/routes/($lang)._main.posts.$post._index/components/delete-work-confirm-dialog.tsx

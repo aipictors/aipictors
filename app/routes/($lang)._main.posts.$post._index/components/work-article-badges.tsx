@@ -1,11 +1,13 @@
-import { useLingui } from "@lingui/react/macro"
 import { gql, useQuery } from "@apollo/client/index"
+import { useLingui } from "@lingui/react/macro"
 import type { FragmentOf } from "gql.tada"
 import { BadgeCheck, ShieldCheck } from "lucide-react"
 import { Badge } from "~/components/ui/badge"
 import { Link } from "~/lib/app/locale-router"
+import { extractWorkUserModels } from "~/lib/user-models/work-user-models"
 import { useWorkOriginalJudgment } from "~/lib/work-original-judgment"
 import type { workArticleFragment } from "~/routes/($lang)._main.posts.$post._index/components/work-article-fragments"
+import { WorkArticleUserModelBadges } from "~/routes/($lang)._main.posts.$post._index/components/work-article-user-model-badges"
 import {
   toAiRankingPath,
   toDateTextUrl,
@@ -41,6 +43,18 @@ export function WorkArticleBadges(props: {
   const { t } = useLingui()
   const originalJudgment = useWorkOriginalJudgment(props.work.id)
   const ratingDecision = useWorkRatingDecision(props.work.id)
+  // 生成に使った「みんなのモデル」（生成情報を公開している作品だけ prompt / pngInfo が届く）
+  const userModels = extractWorkUserModels([
+    props.work.prompt,
+    props.work.pngInfo,
+  ])
+  const hasUserCheckpoint = userModels.some(
+    (model) => model.kind === "CHECKPOINT",
+  )
+  // どのモデルか分からない名前は、生成モデルが分かるときは出さない
+  const isVagueModel =
+    /^custommodel/i.test(props.work.model ?? "") ||
+    props.work.model === "その他"
 
   return (
     <div className="flex flex-wrap items-center gap-2">
@@ -57,7 +71,8 @@ export function WorkArticleBadges(props: {
       )}
       {props.work.model !== undefined &&
         props.work.model !== null &&
-        props.work.model?.length !== 0 && (
+        props.work.model?.length !== 0 &&
+        !(hasUserCheckpoint && isVagueModel) && (
           <Link to={`/models/${props.work.model}`}>
             <Badge variant="secondary" className="flex items-center space-x-2">
               <span className="text-md">
@@ -68,6 +83,9 @@ export function WorkArticleBadges(props: {
             </Badge>
           </Link>
         )}
+      {userModels.length > 0 && (
+        <WorkArticleUserModelBadges refs={userModels} />
+      )}
       {props.work.rating !== null && (
         <Badge variant="secondary" className="flex items-center space-x-2">
           <span className="text-md">
@@ -108,7 +126,7 @@ export function WorkArticleBadges(props: {
       {props.work.isPromotion === true && (
         <Badge variant="secondary" className="flex items-center space-x-2">
           <span className="text-md">
-            {t({ message: `宣伝作品`, context: "Promoted" })}
+            {t({ message: "宣伝作品", context: "Promoted" })}
           </span>
         </Badge>
       )}

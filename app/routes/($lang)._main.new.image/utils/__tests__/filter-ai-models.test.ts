@@ -2,6 +2,8 @@ import { expect, test } from "bun:test"
 import {
   canAddAiModel,
   filterAiModels,
+  findAiModelByGenerationModelName,
+  selectableAiModels,
 } from "~/routes/($lang)._main.new.image/utils/filter-ai-models"
 
 const models = [
@@ -46,4 +48,26 @@ test("一覧にない名前は足せる。空・記号だけは足せない", ()
   expect(canAddAiModel(models, "Krea")).toBe(true)
   expect(canAddAiModel(models, "")).toBe(false)
   expect(canAddAiModel(models, " - . ")).toBe(false)
+})
+
+test("CustomModel は選ばれているときだけ一覧に残す", () => {
+  expect(selectableAiModels(models, null).map((m) => m.id)).toEqual([
+    "3",
+    "130",
+    "125",
+  ])
+  expect(selectableAiModels(models, "10").map((m) => m.id)).toContain("10")
+})
+
+test("PNG info のモデル名（拡張子・ハッシュ・表記ゆれ付き）から同じ名前のモデルを選ぶ", () => {
+  expect(
+    findAiModelByGenerationModelName(models, "krea_2.safetensors")?.id,
+  ).toBe("130")
+  expect(
+    findAiModelByGenerationModelName(models, "FLUX.2 [3fa2af39e8]")?.id,
+  ).toBe("125")
+  expect(findAiModelByGenerationModelName(models, "flux2-dev")).toBeNull()
+  expect(findAiModelByGenerationModelName(models, "CustomModel")).toBeNull()
+  expect(findAiModelByGenerationModelName(models, "")).toBeNull()
+  expect(findAiModelByGenerationModelName(models, null)).toBeNull()
 })

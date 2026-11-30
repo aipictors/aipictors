@@ -1,5 +1,5 @@
-import { useLingui } from "@lingui/react/macro"
 import { useQuery } from "@apollo/client/index"
+import { useLingui } from "@lingui/react/macro"
 import type { HeadersFunction } from "@remix-run/cloudflare"
 import {
   type MetaFunction,
@@ -53,6 +53,7 @@ import { usePostImageSubmit } from "~/routes/($lang)._main.new.image/hooks/use-p
 import { postImageFormInputReducer } from "~/routes/($lang)._main.new.image/reducers/post-image-form-input-reducer"
 import { postImageFormReducer } from "~/routes/($lang)._main.new.image/reducers/post-image-form-reducer"
 import { isTentaclePost } from "~/routes/($lang)._main.new.image/utils/auto-mosaic-confirm"
+import { findAiModelByGenerationModelName } from "~/routes/($lang)._main.new.image/utils/filter-ai-models"
 import {
   SelectedUserEventQuery,
   UserEventsQuery,
@@ -231,6 +232,16 @@ export default function NewImage() {
       type: "SET_IMAGE_INFORMATION",
       payload: imageInformation,
     })
+    // PNG info のモデル名と同じ名前のモデルが一覧にあれば「使用AI」に選ぶ（CustomModel のままにしない）
+    const generationModel = findAiModelByGenerationModelName(
+      currentAiModels.flatMap((model) =>
+        model.workModelId ? [{ id: model.workModelId, name: model.name }] : [],
+      ),
+      imageInformation.params.model,
+    )
+    if (generationModel !== null) {
+      dispatchInput({ type: "SET_AI_MODEL_ID", payload: generationModel.id })
+    }
   }
 
   usePostImageGenerationResults({

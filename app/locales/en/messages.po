@@ -19471,6 +19471,10 @@ msgstr "Light blue and pink lights running through a circuit"
 msgid "確認しています…"
 msgstr "Checking…"
 
+#: app/routes/($lang)._main.posts.$post._index/components/work-article-user-model-badges.tsx
+msgid "生成モデル"
+msgstr "Generation model"
+
 #: app/routes/($lang)._main.new.image/route.tsx
 #: app/routes/($lang)._main.posts.$post._index/components/delete-comment-confirm-dialog.tsx
 #: app/routes/($lang)._main.posts.$post._index/components/delete-work-confirm-dialog.tsx
