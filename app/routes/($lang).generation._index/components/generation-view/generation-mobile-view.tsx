@@ -249,11 +249,12 @@ function GenerationMobileHeader(props: {
 
   return (
     <div className="flex items-center gap-2 px-4 pt-2 pb-3">
-      <span className="flex size-9 shrink-0 items-center justify-center rounded-xl bg-linear-to-br from-[#0170C8] via-[#6D5DF6] to-[#FF5C8A] text-white">
+      {/* 幅の狭いスマホでは飾りのアイコンを出さない。コイン残高が届くとボタンが広がり、見出しが 2 行に折り返して下が 25px ずれていた（CLS） */}
+      <span className="flex size-9 shrink-0 items-center justify-center rounded-xl bg-linear-to-br from-[#0170C8] via-[#6D5DF6] to-[#FF5C8A] text-white max-[429px]:hidden">
         <SparklesIcon className="size-5" />
       </span>
       <div className="min-w-0 flex-1">
-        <h1 className="font-black text-xl leading-tight tracking-tight">
+        <h1 className="truncate font-black text-xl leading-tight tracking-tight">
           {t`画像生成`}
         </h1>
         <p className="truncate font-semibold text-muted-foreground text-xs">
