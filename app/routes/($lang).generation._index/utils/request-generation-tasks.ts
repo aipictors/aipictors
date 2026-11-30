@@ -1,4 +1,6 @@
 import { config as appConfig } from "~/config"
+import { findControlNet3dDepthGuide } from "~/routes/($lang).generation._index/utils/controlnet-methods"
+import { findScene3dDepthGuide } from "~/routes/($lang).generation._index/utils/scene-3d-depth-guide"
 import { findScene3dRegionsJson } from "~/routes/($lang).generation._index/utils/scene-3d-regions"
 import type { useGenerationTaskMutations } from "~/routes/($lang).generation._index/hooks/use-generation-task-mutations"
 import type { GenerationConfigState } from "~/routes/($lang).generation._index/machines/models/generation-config-state"
@@ -125,6 +127,23 @@ export const requestGenerationTasks = async (props: Props) => {
     config.controlNetImageBase64,
   )
 
+  // 3D の骨格で作るときは、一緒に決定した奥行きを 2 つ目の ControlNet として添える
+  const depthGuide =
+    controlNetImageUrl !== null
+      ? findScene3dDepthGuide(config.controlNetImageBase64)
+      : null
+  const depthGuideImageUrl =
+    depthGuide !== null
+      ? await getControlNetImageUrl(depthGuide.depthImageDataUrl)
+      : null
+  const secondControlNet =
+    depthGuideImageUrl !== null
+      ? {
+          imageUrl: depthGuideImageUrl,
+          ...findControlNet3dDepthGuide(config.modelType),
+        }
+      : null
+
   const nowGeneratingCount = inProgressImageGenerationTasksCount
   const promises = taskCounts.map((i) => {
     if (i2iFileUrl !== "" && i + 1 + nowGeneratingCount > maxTasksCount) {
@@ -159,6 +178,7 @@ export const requestGenerationTasks = async (props: Props) => {
             modelName,
             seed: seeds[i],
             controlNetImageUrl,
+            secondControlNet,
             faceFix,
             noiseInput,
           }),
@@ -232,8 +252,10 @@ export const requestGenerationTasks = async (props: Props) => {
           generationType,
           i2iFileUrl,
           controlNetImageUrl,
+          secondControlNet,
           faceFix,
-          noiseInput: generationType === "TEXT_TO_IMAGE" ? noiseInput : undefined,
+          noiseInput:
+            generationType === "TEXT_TO_IMAGE" ? noiseInput : undefined,
           regionalPromptsJson: findScene3dRegionsJson(promptsTexts[i] ?? ""),
         }),
       },

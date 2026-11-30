@@ -98,6 +98,16 @@ export type SceneEngine = {
   findScreenBoxes: () => Map<string, SceneBox>
   /** 人形ごとの骨格の点（画面の左上 0・右下 1、画面の外もそのままの値。カメラの後ろの点は除く） */
   findScreenKeypoints: () => { x: number; y: number }[][]
+  /** 人形の骨格がある範囲（床の上の座標、m）。人形がいなければ null */
+  findWorldBounds: () => {
+    min: { x: number; y: number; z: number }
+    max: { x: number; y: number; z: number }
+  } | null
+  /** 奥行きの画像の描き方（人形の奥の余白 farMargin・床の明るさ floorScale） */
+  setDepthOptions: (options: {
+    farMargin?: number
+    floorScale?: number
+  }) => void
   /** 人形の頭の上の位置（画面の幅・高さに対する 0〜1。キャラの画像を出す） */
   findHeadPositions: () => { id: string; x: number; y: number }[]
   /** ポーズを付ける操作にする（手足のドラッグで曲げる。人形は動かさない） */
@@ -120,11 +130,18 @@ const unitSphere = new SphereGeometry(1, 18, 14)
 const up = new Vector3(0, 1, 0)
 
 const depthMaterial = new ShaderMaterial({
-  uniforms: { uNear: { value: 1 }, uFar: { value: 10 } },
+  uniforms: {
+    uNear: { value: 1 },
+    uFar: { value: 10 },
+    uFloorScale: { value: 1 },
+  },
   vertexShader: `
     varying float vViewZ;
+    varying float vWorldY;
     void main() {
-      vec4 viewPosition = modelViewMatrix * vec4(position, 1.0);
+      vec4 worldPosition = modelMatrix * vec4(position, 1.0);
+      vWorldY = worldPosition.y;
+      vec4 viewPosition = viewMatrix * worldPosition;
       vViewZ = -viewPosition.z;
       gl_Position = projectionMatrix * viewPosition;
     }
@@ -132,10 +149,14 @@ const depthMaterial = new ShaderMaterial({
   fragmentShader: `
     uniform float uNear;
     uniform float uFar;
+    uniform float uFloorScale;
     varying float vViewZ;
+    varying float vWorldY;
     void main() {
       float d = clamp((vViewZ - uNear) / (uFar - uNear), 0.0, 1.0);
       float v = pow(1.0 - d, 1.4);
+      // 床（高さ 0 の面）は人形より暗く描き、人形を際立たせる
+      if (vWorldY < 0.002) v *= uFloorScale;
       gl_FragColor = vec4(vec3(v), 1.0);
     }
   `,
@@ -451,6 +472,9 @@ export const createSceneEngine = (
     )
   }
 
+  /** 奥行きの画像の描き方（scene3dDepthStyles。モデルの種類で変える） */
+  let depthOptions = { farMargin: 2.5, floorScale: 1 }
+
   /** 奥行きの近い・遠いを人形に合わせる */
   const fitDepthRange = () => {
     const forward = new Vector3()
@@ -469,7 +493,9 @@ export const createSceneEngine = (
       far = 5
     }
     depthMaterial.uniforms.uNear.value = Math.max(0.01, near - 0.35)
-    depthMaterial.uniforms.uFar.value = far + Math.max(2.5, far - near)
+    depthMaterial.uniforms.uFar.value =
+      far + Math.max(depthOptions.farMargin, far - near)
+    depthMaterial.uniforms.uFloorScale.value = depthOptions.floorScale
   }
 
   const renderScene = () => {
@@ -957,6 +983,30 @@ export const createSceneEngine = (
         if (box !== null) boxes.set(person.id, box)
       }
       return boxes
+    },
+    findWorldBounds: () => {
+      const points = [...skeletons.values()].flatMap((skeleton) => [
+        ...skeleton.keypoints,
+        skeleton.headCenter,
+      ])
+      if (points.length === 0) return null
+      const pick = (axis: "x" | "y" | "z", f: (...v: number[]) => number) =>
+        f(...points.map((p) => p[axis]))
+      return {
+        min: {
+          x: pick("x", Math.min),
+          y: pick("y", Math.min),
+          z: pick("z", Math.min),
+        },
+        max: {
+          x: pick("x", Math.max),
+          y: pick("y", Math.max),
+          z: pick("z", Math.max),
+        },
+      }
+    },
+    setDepthOptions: (options: Partial<typeof depthOptions>) => {
+      depthOptions = { ...depthOptions, ...options }
     },
     findScreenKeypoints: () => {
       applyCamera()

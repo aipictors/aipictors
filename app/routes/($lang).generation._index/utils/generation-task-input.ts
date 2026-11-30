@@ -4,6 +4,27 @@ import type { GenerationConfigState } from "~/routes/($lang).generation._index/m
 import { toGenerationSizeInput } from "~/routes/($lang).generation._index/types/generation-size"
 import type { GeminiImageSize } from "~/types/gemini-image-generation"
 
+/** 2 つ目の ControlNet（3D の骨格に添える奥行き） */
+export type SecondControlNetInput = {
+  imageUrl: string
+  model: string
+  weight: number
+  guidanceEnd: number
+}
+
+/** 古いサーバーが知らない項目で失敗しないよう、あるときだけ送る */
+const toSecondControlNetFields = (
+  value: SecondControlNetInput | null | undefined,
+) =>
+  value
+    ? {
+        controlNet2ImageUrl: value.imageUrl,
+        controlNet2Model: value.model,
+        controlNet2Weight: value.weight,
+        controlNet2GuidanceEnd: value.guidanceEnd,
+      }
+    : {}
+
 /**
  * UIサイズタイプをGeminiImageSizeに変換する
  */
@@ -51,6 +72,7 @@ export const toReservedTaskInput = (props: {
   modelName: string
   seed: number
   controlNetImageUrl: string | null
+  secondControlNet?: SecondControlNetInput | null
   faceFix?: boolean
   /** ノイズ法（使わないときは空） */
   noiseInput?: { noisePreset?: string; noiseStrength?: number }
@@ -62,6 +84,7 @@ export const toReservedTaskInput = (props: {
     // 古いサーバーが知らない項目で失敗しないよう、オンのときだけ送る
     ...(props.faceFix ? { isFaceFixEnabled: true } : {}),
     ...props.noiseInput,
+    ...toSecondControlNetFields(props.secondControlNet),
     model: props.modelName,
     vae: config.vae ?? "",
     prompt: config.promptText,
@@ -152,6 +175,7 @@ export const toImageGenerationTaskInput = (props: {
   generationType: string
   i2iFileUrl: string
   controlNetImageUrl: string | null
+  secondControlNet?: SecondControlNetInput | null
   faceFix?: boolean
   /** ノイズ法（使わないときは空。TEXT_TO_IMAGE のときだけ） */
   noiseInput?: { noisePreset?: string; noiseStrength?: number }
@@ -169,6 +193,7 @@ export const toImageGenerationTaskInput = (props: {
     count: props.imagesPerRequest,
     ...(props.faceFix ? { isFaceFixEnabled: true } : {}),
     ...props.noiseInput,
+    ...toSecondControlNetFields(props.secondControlNet),
     model: props.modelName,
     vae: config.vae ?? "",
     prompt: props.prompt,

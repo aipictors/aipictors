@@ -1354,6 +1354,20 @@ input CreateImageGenerationMemoInput {
 input CreateImageGenerationTaskInput {
   """clipSkip"""
   clipSkip: Int
+
+  """2 つ目の ControlNet を効かせる終わり（0〜1）"""
+  controlNet2GuidanceEnd: Float
+
+  """
+  2 つ目の ControlNet の画像 URL（3D の骨格に添える奥行きなど。前処理なしでそのまま使う）。1 つ目の ControlNet があるときだけ使う
+  """
+  controlNet2ImageUrl: String
+
+  """2 つ目の ControlNet のモデル（3D の骨格・奥行きのモデルだけ）"""
+  controlNet2Model: String
+
+  """2 つ目の ControlNet の強さ（0〜2）"""
+  controlNet2Weight: Float
   controlNetControlMode: String
   controlNetEnabled: Boolean
   controlNetGuidance: Float
@@ -1476,6 +1490,20 @@ input CreateRecommendedWorkInput {
 
 input CreateReservedImageGenerationTaskInput {
   clipSkip: Int
+
+  """2 つ目の ControlNet を効かせる終わり（0〜1）"""
+  controlNet2GuidanceEnd: Float
+
+  """
+  2 つ目の ControlNet の画像 URL（3D の骨格に添える奥行きなど。前処理なしでそのまま使う）。1 つ目の ControlNet があるときだけ使う
+  """
+  controlNet2ImageUrl: String
+
+  """2 つ目の ControlNet のモデル（3D の骨格・奥行きのモデルだけ）"""
+  controlNet2Model: String
+
+  """2 つ目の ControlNet の強さ（0〜2）"""
+  controlNet2Weight: Float
   controlNetControlMode: String
   controlNetEnabled: Boolean
   controlNetGuidance: Float

@@ -61,6 +61,7 @@ import {
   type Scene3dState,
 } from "~/routes/($lang).generation._index/utils/scene-3d-state"
 import {
+  findFittingCameraForBounds,
   findSceneFramingIssue,
   type SceneFramingIssue,
 } from "~/routes/($lang).generation._index/utils/scene-3d-framing"
@@ -77,11 +78,15 @@ type Props = {
   isBreakSupported: boolean
   /** 背景の絵との合成（画像から生成）を使えるか（ライト以上） */
   isCompositeAvailable: boolean
+  /** 奥行きの画像の描き方（findScene3dDepthStyle） */
+  depthStyle: { farMargin: number; floorScale: number }
   onCancel: () => void
   onApply: (result: {
     state: Scene3dState
     output: Scene3dOutput
     imageDataUrl: string | null
+    /** 骨格のときに一緒に送る奥行きの画像（骨格以外は null） */
+    depthGuideImageDataUrl: string | null
     weight: number
     angleTags: string[] | null
     /** 人形のキャラ・背景をプロンプトに足す部分（どちらも無ければ空） */
@@ -351,8 +356,14 @@ export default function Scene3dEditor(props: Props) {
   ])
 
   useEffect(() => {
+    engineRef.current?.setDepthOptions(props.depthStyle)
     engineRef.current?.setViewMode(viewMode)
-  }, [viewMode, isLoading])
+  }, [
+    viewMode,
+    isLoading,
+    props.depthStyle.farMargin,
+    props.depthStyle.floorScale,
+  ])
 
   const backdropUrl = state.background?.imageUrl ?? null
   const isComposite =
@@ -468,9 +479,17 @@ export default function Scene3dEditor(props: Props) {
     })
   }
 
-  /** 人形が画面に収まるように注視点を真ん中へ */
+  /**
+   * 人形が画面に収まるように注視点を真ん中へ。骨格の実際の範囲で合わせる
+   * （身長だけで合わせると、寝そべり・座りのとき注視点が高すぎて人形が画面の下にずれた）
+   */
   const fitCamera = () => {
-    updateCamera(findFittingCamera(state.people))
+    const bounds = engineRef.current?.findWorldBounds() ?? null
+    updateCamera(
+      bounds !== null
+        ? findFittingCameraForBounds(bounds)
+        : findFittingCamera(state.people),
+    )
   }
 
   const apply = async () => {
@@ -482,6 +501,10 @@ export default function Scene3dEditor(props: Props) {
         : output === "depth"
           ? engine.renderDepthImage(props.width, props.height)
           : null
+    const depthGuideImageDataUrl =
+      output === "pose"
+        ? engine.renderDepthImage(props.width, props.height)
+        : null
     const order = engine.findScreenOrder()
     const orderedCharacters = order.map(
       (id) =>
@@ -525,6 +548,7 @@ export default function Scene3dEditor(props: Props) {
       state,
       output,
       imageDataUrl,
+      depthGuideImageDataUrl,
       weight: state.weight,
       angleTags: state.isAddAngleTags || output === "angle" ? angleTags : null,
       characterPrompt,

@@ -1,5 +1,8 @@
 import { describe, expect, test } from "bun:test"
-import { findSceneFramingIssue } from "~/routes/($lang).generation._index/utils/scene-3d-framing"
+import {
+  findFittingCameraForBounds,
+  findSceneFramingIssue,
+} from "~/routes/($lang).generation._index/utils/scene-3d-framing"
 
 /** 縦に並んだ点（頭から足まで） */
 const person = (x: number, top: number, bottom: number) =>
@@ -33,5 +36,22 @@ describe("findSceneFramingIssue", () => {
   test("人形がいない・全部カメラの後ろなら何も言わない", () => {
     expect(findSceneFramingIssue([])).toBeNull()
     expect(findSceneFramingIssue([[]])).toBeNull()
+  })
+})
+
+describe("findFittingCameraForBounds", () => {
+  test("立っている人は体の真ん中、寝そべりは床の近くを見る", () => {
+    const standing = findFittingCameraForBounds({
+      min: { x: -0.25, y: 0, z: -0.1 },
+      max: { x: 0.25, y: 1.7, z: 0.1 },
+    })
+    expect(standing.target.y).toBeCloseTo(0.85)
+    expect(standing.distance).toBeCloseTo((1.7 + 0.5) * 1.6)
+    const lying = findFittingCameraForBounds({
+      min: { x: -0.85, y: 0, z: -0.3 },
+      max: { x: 0.85, y: 0.3, z: 0.3 },
+    })
+    expect(lying.target.y).toBeCloseTo(0.15)
+    expect(lying.distance).toBeCloseTo(3.2)
   })
 })

@@ -16,7 +16,10 @@ import {
   controlNetModuleWithoutPreprocess,
   findControlNet3dGuidanceEnd,
   findControlNet3dModelName,
+  findControlNet3dWeight,
+  findScene3dDepthStyle,
 } from "~/routes/($lang).generation._index/utils/controlnet-methods"
+import { setScene3dDepthGuide } from "~/routes/($lang).generation._index/utils/scene-3d-depth-guide"
 import { replaceCharacterPrompt } from "~/routes/($lang).generation._index/utils/scene-3d-character"
 import { setScene3dRegions } from "~/routes/($lang).generation._index/utils/scene-3d-regions"
 import { replaceCameraAngleTags } from "~/routes/($lang).generation._index/utils/scene-3d-prompt"
@@ -137,10 +140,21 @@ export function Scene3dButton(props: Props) {
                   context.config.modelType,
                 )}
                 isCompositeAvailable={isCompositeAvailable}
+                depthStyle={findScene3dDepthStyle(context.config.modelType)}
                 onCancel={() => setIsOpen(false)}
                 onApply={(result) => {
                   savedState = result.state
                   setScene3dRegions(result.characterRegions)
+                  setScene3dDepthGuide(
+                    result.output === "pose" &&
+                      result.imageDataUrl !== null &&
+                      result.depthGuideImageDataUrl !== null
+                      ? {
+                          poseImageDataUrl: result.imageDataUrl,
+                          depthImageDataUrl: result.depthGuideImageDataUrl,
+                        }
+                      : null,
+                  )
                   if (
                     result.imageDataUrl !== null &&
                     result.output !== "angle"
@@ -156,7 +170,11 @@ export function Scene3dButton(props: Props) {
                       controlNetModuleWithoutPreprocess,
                       result.imageDataUrl,
                       null,
-                      result.weight,
+                      findControlNet3dWeight(
+                        result.output,
+                        context.config.modelType,
+                        result.weight,
+                      ),
                       findControlNet3dGuidanceEnd(
                         result.output,
                         context.config.modelType,

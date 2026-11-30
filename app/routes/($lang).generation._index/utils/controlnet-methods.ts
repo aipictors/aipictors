@@ -202,6 +202,46 @@ export const findControlNet3dGuidanceEnd = (
   return isSdxl(modelType) ? 0.3 : 0.6
 }
 
+/**
+ * 3D の ControlNet に送る強さ。SDXL の奥行きだけで作るときは、画面の強さの 0.6 倍にする
+ * （強さ 1 のままだと、床を消しても絵が白っぽく霞んだ。0.6 で霞みが取れ、ポーズ・配置は残った）
+ */
+export const findControlNet3dWeight = (
+  kind: ControlNet3dKind,
+  modelType: string | null | undefined,
+  weight: number,
+): number => {
+  if (kind === "depth" && isSdxl(modelType)) {
+    return Math.round(weight * 0.6 * 100) / 100
+  }
+  return weight
+}
+
+/**
+ * 3D の奥行きの画像の描き方（farMargin: 人形の奥の余白 m、floorScale: 床の明るさ）。
+ * SDXL は床を描かず（黒）、近い・遠いの幅を人形に合わせる。床を描くと手前の床がいちばん白く（近く）なって
+ * 人形が灰色に沈み、生成した絵が全体に白っぽく霞んだ（寝そべりでは人形が床と見分けにくい）。
+ * SD1.5 は床を消すと背景が無地の壁になったので、床を描く今までの形のまま
+ */
+export const findScene3dDepthStyle = (
+  modelType: string | null | undefined,
+): { farMargin: number; floorScale: number } =>
+  isSdxl(modelType)
+    ? { farMargin: 0.6, floorScale: 0 }
+    : { farMargin: 2.5, floorScale: 1 }
+
+/**
+ * 骨格で作るときに一緒に送る奥行き（2 つ目の ControlNet）。骨格だけだと人の前後・体の向きが伝わらず、
+ * 3 人以上の並びや寝そべりで崩れた。奥行きを弱く・最初だけ添えると、ポーズどおりにくっきり描けた
+ */
+export const findControlNet3dDepthGuide = (
+  modelType: string | null | undefined,
+): { model: string; weight: number; guidanceEnd: number } => {
+  return isSdxl(modelType)
+    ? { model: sdxlDepthModel, weight: 0.5, guidanceEnd: 0.3 }
+    : { model: sd1DepthModel, weight: 0.5, guidanceEnd: 0.5 }
+}
+
 export type ControlNetDisplay = {
   /** 知らない module は module の名前のまま */
   label: MessageDescriptor | string

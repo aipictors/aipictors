@@ -2,7 +2,10 @@ import { describe, expect, test } from "bun:test"
 import type { MessageDescriptor } from "@lingui/core"
 import { getLinguiI18n } from "~/lib/i18n/lingui"
 import {
+  findControlNet3dDepthGuide,
   findControlNet3dGuidanceEnd,
+  findControlNet3dWeight,
+  findScene3dDepthStyle,
   findControlNet3dModelName,
   findControlNetDisplay,
   findControlNetModelName,
@@ -85,5 +88,38 @@ describe("findControlNet3dGuidanceEnd", () => {
     expect(findControlNet3dGuidanceEnd("depth", "SD1")).toBe(0.6)
     expect(findControlNet3dGuidanceEnd("pose", "SDXL")).toBeNull()
     expect(findControlNet3dGuidanceEnd("pose", "SD1")).toBeNull()
+  })
+})
+
+describe("3D の奥行きの送り方", () => {
+  test("SDXL の奥行きだけは強さを 0.6 倍、骨格・SD1.5 はそのまま", () => {
+    expect(findControlNet3dWeight("depth", "SDXL", 1)).toBe(0.6)
+    expect(findControlNet3dWeight("depth", "SDXL", 1.5)).toBe(0.9)
+    expect(findControlNet3dWeight("depth", "SD1", 1)).toBe(1)
+    expect(findControlNet3dWeight("pose", "SDXL", 1)).toBe(1)
+  })
+
+  test("骨格に添える奥行きはモデルの種類に合わせる", () => {
+    expect(findControlNet3dDepthGuide("SDXL")).toEqual({
+      model: "diffusers_xl_depth_mid [39c49e13]",
+      weight: 0.5,
+      guidanceEnd: 0.3,
+    })
+    expect(findControlNet3dDepthGuide("SD1")).toEqual({
+      model: "control_v11f1p_sd15_depth [cfd03158]",
+      weight: 0.5,
+      guidanceEnd: 0.5,
+    })
+  })
+
+  test("奥行きの画像は SDXL だけ床を描かない", () => {
+    expect(findScene3dDepthStyle("SDXL")).toEqual({
+      farMargin: 0.6,
+      floorScale: 0,
+    })
+    expect(findScene3dDepthStyle("SD1")).toEqual({
+      farMargin: 2.5,
+      floorScale: 1,
+    })
   })
 })

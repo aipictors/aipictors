@@ -39,3 +39,26 @@ export const findSceneFramingIssue = (
   if (tallest < sceneFramingMinHeight) return "small"
   return null
 }
+
+/** 骨格の範囲（m）が画面に収まるカメラの注視点と距離 */
+export const findFittingCameraForBounds = (bounds: {
+  min: { x: number; y: number; z: number }
+  max: { x: number; y: number; z: number }
+}): {
+  target: { x: number; y: number; z: number }
+  distance: number
+} => {
+  const height = bounds.max.y - bounds.min.y
+  const spread = Math.max(
+    bounds.max.x - bounds.min.x,
+    bounds.max.z - bounds.min.z,
+  )
+  return {
+    target: {
+      x: (bounds.min.x + bounds.max.x) / 2,
+      y: (bounds.min.y + bounds.max.y) / 2,
+      z: (bounds.min.z + bounds.max.z) / 2,
+    },
+    distance: Math.max(2.5, (height + spread) * 1.6),
+  }
+}
