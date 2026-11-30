@@ -12230,6 +12230,10 @@ msgctxt "meta"
 msgid "You can configure your content display settings"
 msgstr "Cấu hình cài đặt hiển thị nội dung của bạn"
 
+#: app/routes/($lang).generation._index/components/scene-3d/scene-3d-editor.tsx
+msgid "人形が画面から大きくはみ出していて、ポーズが伝わりにくい状態です"
+msgstr "Mô hình tràn ra khỏi màn hình quá nhiều, rất khó nhìn rõ dáng."
+
 #: app/routes/($lang)._main.new.text/route.tsx
 msgctxt "Are you sure to leave this page? Changes may be lost."
 msgid "ページ遷移すると変更が消えますが問題無いですか？"
@@ -13029,6 +13033,10 @@ msgstr "Tác phẩm chủ đề “{themeLabel}”"
 #: app/routes/($lang).generation.home/components/generation-home-view.tsx
 msgid "夕焼けの海辺で笑う女の子、やわらかい光、アニメ風"
 msgstr "cô gái mỉm cười trên bãi biển lúc hoàng hôn, ánh sáng dịu nhẹ, phong cách anime"
+
+#: app/routes/($lang).generation._index/components/scene-3d/scene-3d-editor.tsx
+msgid "人形が小さすぎて、ポーズが伝わりにくい状態です"
+msgstr "Mô hình quá nhỏ, rất khó nhìn rõ dáng."
 
 #: app/routes/($lang)._main.plus.cancel/route.tsx
 msgid "決済画面から戻りました。料金は請求されていません。プランはいつでも選び直せます。"

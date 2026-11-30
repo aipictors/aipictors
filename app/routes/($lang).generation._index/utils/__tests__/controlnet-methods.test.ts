@@ -2,6 +2,7 @@ import { describe, expect, test } from "bun:test"
 import type { MessageDescriptor } from "@lingui/core"
 import { getLinguiI18n } from "~/lib/i18n/lingui"
 import {
+  findControlNet3dGuidanceEnd,
   findControlNet3dModelName,
   findControlNetDisplay,
   findControlNetModelName,
@@ -74,5 +75,15 @@ describe("findControlNetDisplay", () => {
   test("未設定は null、知らない module はそのまま", () => {
     expect(findControlNetDisplay(null, null)).toBeNull()
     expect(findControlNetDisplay("lineart", "x")?.label).toBe("lineart")
+  })
+})
+
+describe("findControlNet3dGuidanceEnd", () => {
+  test("奥行きは最初だけ効かせる（SDXL 0.3・SD1.5 0.6）。骨格は最後まで", () => {
+    // SDXL は 0.6・0.4 だと人形がロボット・マネキンの絵になった
+    expect(findControlNet3dGuidanceEnd("depth", "SDXL")).toBe(0.3)
+    expect(findControlNet3dGuidanceEnd("depth", "SD1")).toBe(0.6)
+    expect(findControlNet3dGuidanceEnd("pose", "SDXL")).toBeNull()
+    expect(findControlNet3dGuidanceEnd("pose", "SD1")).toBeNull()
   })
 })

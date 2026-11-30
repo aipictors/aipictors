@@ -12229,6 +12229,10 @@ msgctxt "meta"
 msgid "You can configure your content display settings"
 msgstr "你可以設定內容顯示偏好"
 
+#: app/routes/($lang).generation._index/components/scene-3d/scene-3d-editor.tsx
+msgid "人形が画面から大きくはみ出していて、ポーズが伝わりにくい状態です"
+msgstr "人偶超出畫面太多，難以看清姿勢。"
+
 #: app/routes/($lang)._main.new.text/route.tsx
 msgctxt "Are you sure to leave this page? Changes may be lost."
 msgid "ページ遷移すると変更が消えますが問題無いですか？"
@@ -13027,6 +13031,10 @@ msgstr "主題「{themeLabel}」的作品"
 #: app/routes/($lang).generation.home/components/generation-home-view.tsx
 msgid "夕焼けの海辺で笑う女の子、やわらかい光、アニメ風"
 msgstr "在夕陽海邊微笑的女孩，柔和光線，動漫風"
+
+#: app/routes/($lang).generation._index/components/scene-3d/scene-3d-editor.tsx
+msgid "人形が小さすぎて、ポーズが伝わりにくい状態です"
+msgstr "人偶太小，難以看清姿勢。"
 
 #: app/routes/($lang)._main.plus.cancel/route.tsx
 msgid "決済画面から戻りました。料金は請求されていません。プランはいつでも選び直せます。"

@@ -189,13 +189,17 @@ export const findControlNet3dModelName = (
 
 /**
  * 3D の骨格・奥行きを効かせる終わり（全体の段数に対する 0〜1。null は最後まで）。
- * 奥行きを最後まで効かせると、人形の丸い手足・つるっとした体がそのまま描かれる（人形の絵になる）ので、
- * 形が決まる前半だけにして、後半は髪・服・指を描かせる。骨格は最後まで効かせる
+ * 奥行きを長く効かせると、人形の丸い手足・つるっとした体がそのまま描かれる（人形の絵になる）ので、
+ * 配置と体の向きが決まる最初だけにして、残りは髪・服・指を描かせる。骨格は最後まで効かせる。
+ * SDXL は 0.6 でも 0.4 でも人形がロボット・マネキン・着ぐるみの頭になった（本番の依頼の奥行き画像で確認）。
+ * 0.3 なら位置・ポーズはそのままで人の絵になる。SD1.5 は 0.6 で人の絵になる
  */
 export const findControlNet3dGuidanceEnd = (
   kind: ControlNet3dKind,
+  modelType?: string | null,
 ): number | null => {
-  return kind === "depth" ? 0.6 : null
+  if (kind !== "depth") return null
+  return isSdxl(modelType) ? 0.3 : 0.6
 }
 
 export type ControlNetDisplay = {

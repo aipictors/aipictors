@@ -12229,6 +12229,10 @@ msgctxt "meta"
 msgid "You can configure your content display settings"
 msgstr "콘텐츠 표시 설정을 변경할 수 있어요."
 
+#: app/routes/($lang).generation._index/components/scene-3d/scene-3d-editor.tsx
+msgid "人形が画面から大きくはみ出していて、ポーズが伝わりにくい状態です"
+msgstr "인형이 화면에서 크게 벗어나 있어 포즈를 알아보기 어려운 상태예요."
+
 #: app/routes/($lang)._main.new.text/route.tsx
 msgctxt "Are you sure to leave this page? Changes may be lost."
 msgid "ページ遷移すると変更が消えますが問題無いですか？"
@@ -13027,6 +13031,10 @@ msgstr "주제 ‘{themeLabel}’ 작품"
 #: app/routes/($lang).generation.home/components/generation-home-view.tsx
 msgid "夕焼けの海辺で笑う女の子、やわらかい光、アニメ風"
 msgstr "노을 지는 바닷가에서 웃는 여자아이, 부드러운 빛, 애니메이션풍"
+
+#: app/routes/($lang).generation._index/components/scene-3d/scene-3d-editor.tsx
+msgid "人形が小さすぎて、ポーズが伝わりにくい状態です"
+msgstr "인형이 너무 작아서 포즈를 알아보기 어려운 상태예요."
 
 #: app/routes/($lang)._main.plus.cancel/route.tsx
 msgid "決済画面から戻りました。料金は請求されていません。プランはいつでも選び直せます。"

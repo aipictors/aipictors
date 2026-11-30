@@ -96,6 +96,8 @@ export type SceneEngine = {
   findScreenOrder: () => string[]
   /** 人形の画面の上の範囲（幅・高さに対する 0〜1。キャラを描く範囲に使う） */
   findScreenBoxes: () => Map<string, SceneBox>
+  /** 人形ごとの骨格の点（画面の左上 0・右下 1、画面の外もそのままの値。カメラの後ろの点は除く） */
+  findScreenKeypoints: () => { x: number; y: number }[][]
   /** 人形の頭の上の位置（画面の幅・高さに対する 0〜1。キャラの画像を出す） */
   findHeadPositions: () => { id: string; x: number; y: number }[]
   /** ポーズを付ける操作にする（手足のドラッグで曲げる。人形は動かさない） */
@@ -955,6 +957,19 @@ export const createSceneEngine = (
         if (box !== null) boxes.set(person.id, box)
       }
       return boxes
+    },
+    findScreenKeypoints: () => {
+      applyCamera()
+      return people.flatMap((person) => {
+        const skeleton = skeletons.get(person.id)
+        if (skeleton === undefined) return []
+        return [
+          skeleton.keypoints
+            .map((point) => project(point, 1, 1))
+            .filter((p) => !p.isBehind)
+            .map((p) => ({ x: p.x, y: p.y })),
+        ]
+      })
     },
     findScreenOrder: () => {
       applyCamera()

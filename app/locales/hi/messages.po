@@ -12229,6 +12229,10 @@ msgctxt "meta"
 msgid "You can configure your content display settings"
 msgstr "कंटेंट डिस्प्ले सेटिंग्स मैनेज करें"
 
+#: app/routes/($lang).generation._index/components/scene-3d/scene-3d-editor.tsx
+msgid "人形が画面から大きくはみ出していて、ポーズが伝わりにくい状態です"
+msgstr "फ़िगर स्क्रीन से बहुत ज़्यादा बाहर जा रहा है, जिससे पोज़ ठीक से नहीं दिख रहा है"
+
 #: app/routes/($lang)._main.new.text/route.tsx
 msgctxt "Are you sure to leave this page? Changes may be lost."
 msgid "ページ遷移すると変更が消えますが問題無いですか？"
@@ -13027,6 +13031,10 @@ msgstr "थीम: {themeLabel}"
 #: app/routes/($lang).generation.home/components/generation-home-view.tsx
 msgid "夕焼けの海辺で笑う女の子、やわらかい光、アニメ風"
 msgstr "सूर्यास्त के समय समुद्र तट पर मुस्कुराती हुई लड़की, हल्की रोशनी, एनीमे स्टाइल"
+
+#: app/routes/($lang).generation._index/components/scene-3d/scene-3d-editor.tsx
+msgid "人形が小さすぎて、ポーズが伝わりにくい状態です"
+msgstr "फ़िगर बहुत छोटा है, जिससे पोज़ ठीक से नहीं दिख रहा है"
 
 #: app/routes/($lang)._main.plus.cancel/route.tsx
 msgid "決済画面から戻りました。料金は請求されていません。プランはいつでも選び直せます。"

@@ -2,6 +2,7 @@ import type { MessageDescriptor } from "@lingui/core"
 import { msg } from "@lingui/core/macro"
 import { useLingui } from "@lingui/react/macro"
 import {
+  AlertTriangleIcon,
   FlipHorizontal2Icon,
   ImagePlusIcon,
   Loader2Icon,
@@ -59,6 +60,10 @@ import {
   type Scene3dOutput,
   type Scene3dState,
 } from "~/routes/($lang).generation._index/utils/scene-3d-state"
+import {
+  findSceneFramingIssue,
+  type SceneFramingIssue,
+} from "~/routes/($lang).generation._index/utils/scene-3d-framing"
 import { FILE_DROP_ZONE_ATTRIBUTE } from "~/utils/file-drop-zone"
 
 type Props = {
@@ -222,6 +227,8 @@ export default function Scene3dEditor(props: Props) {
     () => props.initialState ?? createInitialScene3dState(),
   )
   const [isLoading, setIsLoading] = useState(true)
+  /** 人形が小さすぎる・はみ出している（骨格・奥行きがポーズとして読まれにくい） */
+  const [framingIssue, setFramingIssue] = useState<SceneFramingIssue>(null)
   const [loadError, setLoadError] = useState(false)
   const [viewMode, setViewMode] = useState<SceneViewMode>("model")
   const [tab, setTab] = useState<"camera" | "person" | "pose" | "background">(
@@ -333,7 +340,15 @@ export default function Scene3dEditor(props: Props) {
     const angle = engine.findCameraAngle(state.selectedId)
     setAngleTags(angle ? findCameraAngleTags(angle) : [])
     setHeadPositions(engine.findHeadPositions())
-  }, [state.people, state.selectedId, state.camera, isLoading])
+    setFramingIssue(findSceneFramingIssue(engine.findScreenKeypoints()))
+  }, [
+    state.people,
+    state.selectedId,
+    state.camera,
+    isLoading,
+    props.width,
+    props.height,
+  ])
 
   useEffect(() => {
     engineRef.current?.setViewMode(viewMode)
@@ -1130,6 +1145,25 @@ export default function Scene3dEditor(props: Props) {
               )
             })}
           </div>
+          {framingIssue !== null && output !== "angle" && (
+            <div className="flex items-center gap-2 rounded-lg border border-amber-300 bg-amber-50 px-2.5 py-1.5 text-amber-900 text-xs dark:border-amber-700 dark:bg-amber-950 dark:text-amber-100">
+              <AlertTriangleIcon className="size-4 shrink-0" />
+              <span className="flex-1">
+                {framingIssue === "small"
+                  ? tl`人形が小さすぎて、ポーズが伝わりにくい状態です`
+                  : tl`人形が画面から大きくはみ出していて、ポーズが伝わりにくい状態です`}
+              </span>
+              <Button
+                type="button"
+                size="sm"
+                variant="outline"
+                className="h-7 shrink-0 bg-background px-2 text-xs"
+                onClick={fitCamera}
+              >
+                {tl`人形に合わせる`}
+              </Button>
+            </div>
+          )}
           <p className="text-[11px] text-muted-foreground">
             {outputOptions.find((option) => option.value === output)
               ?.description ?? ""}

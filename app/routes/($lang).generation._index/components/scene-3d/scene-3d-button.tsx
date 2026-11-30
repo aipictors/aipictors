@@ -157,7 +157,10 @@ export function Scene3dButton(props: Props) {
                       result.imageDataUrl,
                       null,
                       result.weight,
-                      findControlNet3dGuidanceEnd(result.output),
+                      findControlNet3dGuidanceEnd(
+                        result.output,
+                        context.config.modelType,
+                      ),
                     )
                   } else if (result.composite !== null) {
                     // アングルだけで合成するときは、前の 3D の骨格・奥行きを残さない
