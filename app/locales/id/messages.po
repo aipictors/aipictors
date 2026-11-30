@@ -7319,10 +7319,6 @@ msgstr "Jelajahi tag populer"
 msgid "分からないことは、サポートや Discord のお問い合わせでお気軽にどうぞ。"
 msgstr "Jika ada pertanyaan, jangan ragu untuk bertanya ke layanan dukungan atau hubungi kami di Discord."
 
-#: app/routes/($lang)._main.plus._index/components/plus-faq.tsx
-msgid "これまで一度も有料プランに入ったことがない方は、ライト（月払い）を7日間無料で試せます（お1人1回）。申込みにはカードの登録が必要です。7日間は料金がかからず、8日目から ¥480/月（税込）{usd}で自動更新されます。お試し中にこのページから解約すれば料金はかからず、お試しの終わりまではそのまま使えます。終了の3日前にメールでお知らせします。同じカードでのお試しは1回だけで、2回目は申込みが取り消され、料金は発生しません。以前プランに入っていた方と、スタンダード・プレミアムの月払いは初月半額です。"
-msgstr "Bila Anda belum pernah berlangganan paket berbayar, Anda bisa mencoba Lite (bulanan) gratis selama 7 hari (sekali per orang). Pendaftaran memerlukan kartu. 7 hari tanpa biaya, diperpanjang otomatis pada hari ke-8 sebesar ¥480/bln (termasuk pajak) {usd}. Jika dibatalkan dari halaman ini selama masa uji coba, tidak ada biaya, dan Anda tetap dapat menggunakannya hingga usai. Kami akan mengirim email 3 hari sebelum berakhir. Satu kartu hanya untuk satu kali uji coba, percobaan kedua akan dibatalkan tanpa biaya. Jika Anda pernah berlangganan, atau memilih paket Standard / Premium bulanan, Anda mendapatkan diskon 50% untuk bulan pertama."
-
 #: app/routes/($lang)._main.help._index/components/help-sections.ts
 msgid "自分の絵からスタンプを作れる"
 msgstr "Buat stiker dari gambar Anda sendiri"
@@ -14779,6 +14775,10 @@ msgstr "Bagikan koleksi ini"
 #: app/routes/($lang).generation._index/components/submission-view/generation-notice.tsx
 msgid "詳しく"
 msgstr "Detail"
+
+#: app/routes/($lang)._main.plus.success/route.tsx
+msgid "お試し中に解約すれば料金はかかりません（解約しても、お試しの終わりまで使えます）。解約はプランのページからいつでもできます。"
+msgstr "Jika Anda membatalkan selama masa uji coba, Anda tidak akan dikenakan biaya (Anda tetap dapat mengaksesnya hingga akhir masa uji coba). Anda bisa membatalkannya kapan saja dari halaman paket."
 
 #: app/config.ts
 msgctxt "meta"
@@ -35928,6 +35928,10 @@ msgstr "{seasonName} {year}"
 msgid "この週はまだデータがありません。"
 msgstr "Belum ada data untuk minggu ini."
 
+#: app/routes/($lang)._main.plus._index/components/plus-faq.tsx
+msgid "これまで一度も有料プランに入ったことがない方は、ライト（月払い）を7日間無料で試せます（お1人1回）。申込みにはカードの登録が必要です。7日間は料金がかからず、8日目から ¥480/月（税込）{usd}で自動更新されます。お試し中にこのページから解約すれば料金はかからず、お試しの終わりまではそのまま使えます。同じカードでのお試しは1回だけで、2回目は申込みが取り消され、料金は発生しません。以前プランに入っていた方と、スタンダード・プレミアムの月払いは初月半額です。"
+msgstr "Bila Anda belum pernah berlangganan paket berbayar, Anda bisa mencoba Lite (bulanan) gratis selama 7 hari (sekali per orang). Pendaftaran memerlukan kartu. 7 hari tanpa biaya, diperpanjang otomatis pada hari ke-8 sebesar ¥480/bln (termasuk pajak) {usd}. Jika dibatalkan dari halaman ini selama masa uji coba, tidak ada biaya, dan Anda tetap dapat menggunakannya hingga usai. Satu kartu hanya untuk satu kali uji coba, percobaan kedua akan dibatalkan tanpa biaya. Jika Anda pernah berlangganan, atau memilih paket Standard / Premium bulanan, Anda mendapatkan diskon 50% untuk bulan pertama."
+
 #: app/routes/($lang).requests.new/route.tsx
 msgid "足りています。依頼後のフリーコインは {remainingText} です"
 msgstr "Anda punya cukup. Koin gratis yang tersisa setelah komisi adalah {remainingText}"
@@ -37558,10 +37562,6 @@ msgstr "Ketuk gambar untuk memilih"
 msgctxt "View"
 msgid "見る"
 msgstr "Lihat"
-
-#: app/routes/($lang)._main.plus.success/route.tsx
-msgid "お試し中に解約すれば料金はかかりません（解約しても、お試しの終わりまで使えます）。解約はプランのページからいつでもできます。終了の3日前にメールでお知らせします。"
-msgstr "Jika Anda membatalkan selama masa uji coba, Anda tidak akan dikenakan biaya (Anda tetap dapat mengaksesnya hingga akhir masa uji coba). Anda bisa membatalkannya kapan saja dari halaman paket. Kami akan memberitahu Anda via email 3 hari sebelum berakhir."
 
 #: app/components/sensitive/sensitive-toggle.tsx
 msgid "この選択を記憶する（30日間、次回から確認をスキップ）"

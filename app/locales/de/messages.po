@@ -7318,10 +7318,6 @@ msgstr "Beliebte Tags durchstöbern"
 msgid "分からないことは、サポートや Discord のお問い合わせでお気軽にどうぞ。"
 msgstr "Fragen? Frag den Support oder auf unserem Discord."
 
-#: app/routes/($lang)._main.plus._index/components/plus-faq.tsx
-msgid "これまで一度も有料プランに入ったことがない方は、ライト（月払い）を7日間無料で試せます（お1人1回）。申込みにはカードの登録が必要です。7日間は料金がかからず、8日目から ¥480/月（税込）{usd}で自動更新されます。お試し中にこのページから解約すれば料金はかからず、お試しの終わりまではそのまま使えます。終了の3日前にメールでお知らせします。同じカードでのお試しは1回だけで、2回目は申込みが取り消され、料金は発生しません。以前プランに入っていた方と、スタンダード・プレミアムの月払いは初月半額です。"
-msgstr "Wenn du noch nie einen bezahlten Tarif hattest, kannst du Lite (monatlich) 7 Tage lang kostenlos testen (einmal pro Person). Dafür musst du eine Karte hinterlegen. In den ersten 7 Tagen fallen keine Kosten an; ab dem 8. Tag verlängert sich der Tarif automatisch für ¥480/Monat ({usd}, inkl. Steuern). Wenn du während des Testzeitraums auf dieser Seite kündigst, wird dir nichts berechnet – und du kannst ihn bis zum Ende des Tests weiter nutzen. Wir informieren dich 3 Tage vor Ablauf per E-Mail. Eine Karte kann nur für einen Test genutzt werden; ein zweiter Versuch wird storniert und es fallen keine Gebühren an. Wenn du bereits einen Tarif hattest oder Standard bzw. Premium wählst, erhältst du stattdessen 50 % Rabatt auf den ersten Monat."
-
 #: app/routes/($lang)._main.help._index/components/help-sections.ts
 msgid "自分の絵からスタンプを作れる"
 msgstr "Erstelle Sticker aus deinen eigenen Werken"
@@ -14777,6 +14773,10 @@ msgstr "Diese Sammlung teilen"
 #: app/routes/($lang).generation._index/components/submission-view/generation-notice.tsx
 msgid "詳しく"
 msgstr "Details"
+
+#: app/routes/($lang)._main.plus.success/route.tsx
+msgid "お試し中に解約すれば料金はかかりません（解約しても、お試しの終わりまで使えます）。解約はプランのページからいつでもできます。"
+msgstr "Wenn du während der Probezeit kündigst, fallen keine Gebühren an (du kannst es bis zum Ende der Probezeit weiter nutzen). Du kannst jederzeit auf der Tarif-Seite kündigen."
 
 #: app/config.ts
 msgctxt "meta"
@@ -35926,6 +35926,10 @@ msgstr "{seasonName} {year}"
 msgid "この週はまだデータがありません。"
 msgstr "Noch keine Daten für diese Woche."
 
+#: app/routes/($lang)._main.plus._index/components/plus-faq.tsx
+msgid "これまで一度も有料プランに入ったことがない方は、ライト（月払い）を7日間無料で試せます（お1人1回）。申込みにはカードの登録が必要です。7日間は料金がかからず、8日目から ¥480/月（税込）{usd}で自動更新されます。お試し中にこのページから解約すれば料金はかからず、お試しの終わりまではそのまま使えます。同じカードでのお試しは1回だけで、2回目は申込みが取り消され、料金は発生しません。以前プランに入っていた方と、スタンダード・プレミアムの月払いは初月半額です。"
+msgstr "Wenn du noch nie einen bezahlten Tarif hattest, kannst du Lite (monatlich) 7 Tage lang kostenlos testen (einmal pro Person). Dafür musst du eine Karte hinterlegen. In den ersten 7 Tagen fallen keine Kosten an; ab dem 8. Tag verlängert sich der Tarif automatisch für ¥480/Monat ({usd}, inkl. Steuern). Wenn du während des Testzeitraums auf dieser Seite kündigst, wird dir nichts berechnet – und du kannst ihn bis zum Ende des Tests weiter nutzen. Eine Karte kann nur für einen Test genutzt werden; ein zweiter Versuch wird storniert und es fallen keine Gebühren an. Wenn du bereits einen Tarif hattest oder Standard bzw. Premium wählst, erhältst du stattdessen 50 % Rabatt auf den ersten Monat."
+
 #: app/routes/($lang).requests.new/route.tsx
 msgid "足りています。依頼後のフリーコインは {remainingText} です"
 msgstr "Ausreichend. Nach dem Auftrag verbleiben {remainingText} Gratis-Münzen"
@@ -37556,10 +37560,6 @@ msgstr "Tippe auf Bilder, um sie auszuwählen"
 msgctxt "View"
 msgid "見る"
 msgstr "Ansehen"
-
-#: app/routes/($lang)._main.plus.success/route.tsx
-msgid "お試し中に解約すれば料金はかかりません（解約しても、お試しの終わりまで使えます）。解約はプランのページからいつでもできます。終了の3日前にメールでお知らせします。"
-msgstr "Wenn du während der Probezeit kündigst, fallen keine Gebühren an (du kannst es bis zum Ende der Probezeit weiter nutzen). Du kannst jederzeit auf der Tarif-Seite kündigen. Wir benachrichtigen dich 3 Tage vor Ablauf per E-Mail."
 
 #: app/components/sensitive/sensitive-toggle.tsx
 msgid "この選択を記憶する（30日間、次回から確認をスキップ）"
