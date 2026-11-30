@@ -10,6 +10,11 @@ import {
   toLocaleFromLang,
   UNINDEXED_LOCALE_ROBOTS,
 } from "~/lib/i18n/locales"
+import {
+  OGP_IMAGE_HEIGHT,
+  OGP_IMAGE_WIDTH,
+  toOgpImageUrl,
+} from "~/utils/to-ogp-image-url"
 
 /**
  * 記述子の文の変数（{title} など）に埋める値。渡されなかった変数は空にする（{{title}} の置き換えと同じ）
@@ -83,10 +88,25 @@ export function createMeta(
   const resolvedImageUrl = metaImage?.length
     ? replacePlaceholders(metaImage)
     : metaImage
-  const imageUrl =
+  const ogpImage = toOgpImageUrl(
     resolvedImageUrl && resolvedImageUrl.length > 0
       ? resolvedImageUrl
-      : config.defaultOgpImageUrl
+      : config.defaultOgpImageUrl,
+  )
+  const imageUrl = ogpImage.url
+  // 大きさを知っている画像は縦横も付ける（LINE・Facebook は初めての共有でも画像の読み込みを待たずにカードを出せる）
+  const imageSizeTags: {
+    property: string
+    content: string
+    title?: undefined
+  }[] =
+    ogpImage.isConverted || imageUrl === config.defaultOgpImageUrl
+      ? [
+          { property: "og:image:width", content: String(OGP_IMAGE_WIDTH) },
+          { property: "og:image:height", content: String(OGP_IMAGE_HEIGHT) },
+          { property: "og:image:type", content: "image/jpeg" },
+        ]
+      : []
 
   // 改行や連続した空白は検索結果のスニペットで崩れるので 1 つの空白にまとめる
   const normalizeText = (text: string) => text.replace(/\s+/g, " ").trim()
@@ -120,6 +140,7 @@ export function createMeta(
     { property: "og:title", content: title },
     { property: "og:description", content: description },
     { property: "og:image", content: imageUrl },
+    ...imageSizeTags,
     {
       property: "og:site_name",
       content: metadata.nameEN,
