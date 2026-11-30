@@ -32,7 +32,7 @@ import { config, META } from "~/config"
 import { createContentText } from "~/hooks/use-content-text"
 import { Link } from "~/lib/app/locale-router"
 import { getLinguiI18n, getLinguiI18nForLang } from "~/lib/i18n/lingui"
-import { DEFAULT_LOCALE } from "~/lib/i18n/locales"
+import { DEFAULT_LOCALE, toLocaleFromLang } from "~/lib/i18n/locales"
 import { loaderClient } from "~/lib/loader-client"
 import { cn } from "~/lib/utils"
 import {
@@ -42,6 +42,10 @@ import {
 } from "~/routes/($lang).events._index/components/app-event-card"
 import { createCollectionJsonLd } from "~/utils/collection-json-ld"
 import { createMeta } from "~/utils/create-meta"
+import {
+  localizeEventDescription,
+  localizeEventTitle,
+} from "~/utils/event-localization"
 
 type EventSortType =
   | "SCHEDULE"
@@ -82,11 +86,12 @@ const getEventPriority = (status: string) => {
   return 0
 }
 
-const normalizeOfficialEvent = (event: any): EventCardItem => ({
+// 題名・説明は画面の言語の訳（なければ原文。app/utils/event-localization.ts）
+const normalizeOfficialEvent = (event: any, locale: string): EventCardItem => ({
   id: event.id,
   slug: event.slug,
-  title: event.title,
-  description: event.description,
+  title: localizeEventTitle(locale, event),
+  description: localizeEventDescription(locale, event).text,
   thumbnailImageUrl: event.thumbnailImageUrl,
   startAt: event.startAt,
   endAt: event.endAt,
@@ -100,11 +105,11 @@ const normalizeOfficialEvent = (event: any): EventCardItem => ({
   userName: "Aipictors",
 })
 
-const normalizeUserEvent = (event: any): EventCardItem => ({
+const normalizeUserEvent = (event: any, locale: string): EventCardItem => ({
   id: event.id,
   slug: event.slug,
-  title: event.title,
-  description: event.description,
+  title: localizeEventTitle(locale, event),
+  description: localizeEventDescription(locale, event).text,
   thumbnailImageUrl:
     event.thumbnailImageUrl || event.headerImageUrl || "/images/opepnepe.png",
   startAt: event.startAt,
@@ -395,16 +400,23 @@ export async function loader(props: LoaderFunctionArgs) {
         }),
   ])
 
+  const locale = toLocaleFromLang(props.params.lang)
+
   const userEvents = resp.data.userEvents.map((event: any) =>
-    normalizeUserEvent({
-      ...event,
-      userIconUrl: event.userId
-        ? (userIconMap.get(event.userId) ?? null)
-        : null,
-    }),
+    normalizeUserEvent(
+      {
+        ...event,
+        userIconUrl: event.userId
+          ? (userIconMap.get(event.userId) ?? null)
+          : null,
+      },
+      locale,
+    ),
   )
 
-  const officialEvents = resp.data.appEvents.map(normalizeOfficialEvent)
+  const officialEvents = resp.data.appEvents.map((event: any) =>
+    normalizeOfficialEvent(event, locale),
+  )
 
   const events = sortEvents([...userEvents, ...officialEvents], sort)
 
@@ -912,6 +924,15 @@ const eventsQuery = gql`
       tag
       status
       worksCount
+      sourceLocale
+      titleTranslations {
+        locale
+        text
+      }
+      descriptionTranslations {
+        locale
+        text
+      }
     }
     userEvents(limit: $limit, offset: $offset, where: $userEventWhere) {
       id
@@ -935,6 +956,15 @@ const eventsQuery = gql`
       userId
       userName
       ratings
+      sourceLocale
+      titleTranslations {
+        locale
+        text
+      }
+      descriptionTranslations {
+        locale
+        text
+      }
     }
   }
 `

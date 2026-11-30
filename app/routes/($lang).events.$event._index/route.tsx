@@ -52,6 +52,7 @@ import { createContentText, useContentText } from "~/hooks/use-content-text"
 import { Link } from "~/lib/app/locale-router"
 import {
   DEFAULT_LOCALE,
+  LOCALES,
   toLocaleFromPathPrefix,
   toLocaleFromLang,
 } from "~/lib/i18n/locales"
@@ -72,6 +73,13 @@ import {
 import { UserEventReportDialog } from "~/routes/($lang).events.$event._index/components/user-event-report-dialog"
 import type { SortType } from "~/types/sort-type"
 import { createMeta } from "~/utils/create-meta"
+import { withWorkRobots } from "~/utils/english-work-robots"
+import {
+  getIndexedEventLocales,
+  localizeEventDescription,
+  localizeEventTitle,
+  localizeOfficialEventDescriptionHtml,
+} from "~/utils/event-localization"
 import { toJstDisplayDate } from "~/utils/to-jst-display-date"
 import { toSafeUserEventDescriptionHtml } from "~/utils/user-event-description-html"
 import { toIconImageUrl } from "~/utils/with-icon-url-fallback"
@@ -144,12 +152,16 @@ const buildEventAnnouncementText = (props: {
   return `${props.title}\n開催期間: ${startAt}〜${endAt}\n参加タグ: #${props.tag}\n詳細: https://www.aipictors.com/events/${props.slug}`
 }
 
-const normalizeOfficialEvent = (event: any): NormalizedEvent => ({
+// 題名・説明は画面の言語の訳（なければ原文。app/utils/event-localization.ts）。告知文は原文のまま
+const normalizeOfficialEvent = (
+  event: any,
+  locale: string,
+): NormalizedEvent => ({
   eventSource: "OFFICIAL",
   id: event.id,
   slug: event.slug,
-  title: event.title,
-  description: event.description,
+  title: localizeEventTitle(locale, event),
+  description: localizeOfficialEventDescriptionHtml(locale, event),
   thumbnailImageUrl: event.thumbnailImageUrl,
   headerImageUrl: event.headerImageUrl,
   startAt: event.startAt,
@@ -176,13 +188,15 @@ const normalizeOfficialEvent = (event: any): NormalizedEvent => ({
   awardWorks: event.awardWorks ?? [],
 })
 
-const normalizeUserEvent = (event: any): NormalizedEvent => ({
+const normalizeUserEvent = (event: any, locale: string): NormalizedEvent => ({
   eventSource: "USER",
   isOfficial: event.isOfficial === true,
   id: event.id,
   slug: event.slug,
-  title: event.title,
-  description: toSafeUserEventDescriptionHtml(event.description),
+  title: localizeEventTitle(locale, event),
+  description: toSafeUserEventDescriptionHtml(
+    localizeEventDescription(locale, event).text,
+  ),
   thumbnailImageUrl:
     event.thumbnailImageUrl || event.headerImageUrl || "/images/opepnepe.png",
   headerImageUrl:
@@ -506,6 +520,10 @@ export async function loader(props: LoaderFunctionArgs) {
         sort,
       },
       isSensitive: true,
+      // 検索に載せる言語版を決めるため、題名の訳は全言語の分を取る（画面に使う訳は今の言語と英語だけ）
+      indexLocales: LOCALES.map((locale) => locale.code).filter(
+        (code) => code !== DEFAULT_LOCALE,
+      ),
     },
   })
 
@@ -516,12 +534,24 @@ export async function loader(props: LoaderFunctionArgs) {
     throw new Response(null, { status: 404 })
   }
 
+  const locale = toLocaleFromLang(props.params.lang)
+  const source = appEvent ?? userEvent
+  // 題名の訳がある言語版だけ検索に載せる（作品と同じ。root の hreflang もこの言語だけ）
+  const indexedLocales = source
+    ? getIndexedEventLocales({
+        title: source.title,
+        sourceLocale: source.sourceLocale,
+        titleTranslations: source.indexTitleTranslations,
+      })
+    : [DEFAULT_LOCALE]
+
   return {
     appEvent: appEvent
-      ? normalizeOfficialEvent(appEvent)
-      : normalizeUserEvent(userEvent),
+      ? normalizeOfficialEvent(appEvent, locale)
+      : normalizeUserEvent(userEvent, locale),
     page,
     isSensitivePage,
+    indexedLocales,
   }
 }
 
@@ -571,8 +601,10 @@ export const meta: MetaFunction<typeof loader> = ({ data, params }) => {
   const imageAlt =
     content.text(appEvent.title) ||
     i18n._(msg({ message: `AIイラストイベント`, context: "AI art event" }))
+  // 訳のない言語版は検索に載せない（noindex, follow）
+  const isIndexed = data.indexedLocales.includes(toLocaleFromLang(params.lang))
   return [
-    ...meta,
+    ...withWorkRobots(meta, isIndexed),
     { property: "og:image:alt", content: imageAlt },
     { name: "twitter:image:alt", content: imageAlt },
   ]
@@ -1570,11 +1602,24 @@ function XLogo(props: { className?: string }) {
 }
 
 const eventDetailQuery = graphql(
-  `query EventDetail($slug: String!, $offset: Int!, $limit: Int!, $where: WorksWhereInput!, $isSensitive: Boolean!) {
+  `query EventDetail($slug: String!, $offset: Int!, $limit: Int!, $where: WorksWhereInput!, $isSensitive: Boolean!, $indexLocales: [String!]) {
     appEvent(slug: $slug) {
       id
       description
       title
+      sourceLocale
+      titleTranslations {
+        locale
+        text
+      }
+      descriptionTranslations {
+        locale
+        text
+      }
+      indexTitleTranslations: titleTranslations(locales: $indexLocales) {
+        locale
+        text
+      }
       slug
       thumbnailImageUrl
       headerImageUrl
@@ -1597,6 +1642,19 @@ const eventDetailQuery = graphql(
       title
       slug
       description
+      sourceLocale
+      titleTranslations {
+        locale
+        text
+      }
+      descriptionTranslations {
+        locale
+        text
+      }
+      indexTitleTranslations: titleTranslations(locales: $indexLocales) {
+        locale
+        text
+      }
       thumbnailImageUrl
       headerImageUrl
       startAt

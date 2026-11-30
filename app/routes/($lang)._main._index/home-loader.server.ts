@@ -29,6 +29,7 @@ import {
 } from "~/routes/($lang)._main._index/components/home-works-users-recommended-section"
 import { RECOMMENDED_PER_PAGE } from "~/routes/($lang)._main._index/components/recommended-feed-contents"
 import { buildHomeEventPreviews } from "~/routes/($lang)._main._index/utils/home-event-previews"
+import { toLocaleFromLang } from "~/lib/i18n/locales"
 import {
   createEmptyReleaseList,
   getRandomHomeCategories,
@@ -333,7 +334,11 @@ export async function homeLoader(props: LoaderFunctionArgs) {
   const userEvents = Array.isArray(resultData?.userEvents)
     ? resultData.userEvents
     : []
-  const eventPreviews = buildHomeEventPreviews(appEvents, userEvents)
+  const eventPreviews = buildHomeEventPreviews(
+    appEvents,
+    userEvents,
+    toLocaleFromLang(props.params.lang),
+  )
 
   // イベントは eventPreviews に変換したものだけを HTML に入れる
   const {
@@ -669,6 +674,11 @@ const query = graphql(
       endAt
       tag
       worksCount
+      sourceLocale
+      titleTranslations {
+        locale
+        text
+      }
     }
     userEvents(limit: 12, offset: 0) {
       id
@@ -687,6 +697,11 @@ const query = graphql(
       userId
       userIconUrl
       userName
+      sourceLocale
+      titleTranslations {
+        locale
+        text
+      }
     }
   }`,
   [

@@ -33,7 +33,7 @@ import { config, META } from "~/config"
 import { AuthContext } from "~/contexts/auth-context"
 import { useWorkDialogUrl } from "~/hooks/use-work-dialog-url"
 import { useNavigate } from "~/lib/app/locale-router"
-import { getLocaleConfig } from "~/lib/i18n/locales"
+import { getLocaleConfig, toLocaleFromLang } from "~/lib/i18n/locales"
 import { getPathLocale, toLocalePathPrefix } from "~/utils/locale-path"
 import type { IntrospectionEnum } from "~/lib/introspection-enum"
 import { loaderClient } from "~/lib/loader-client"
@@ -236,7 +236,11 @@ export async function loader(props: LoaderFunctionArgs) {
   return {
     ...homeData,
     ...releases,
-    eventPreviews: buildHomeEventPreviews(appEvents ?? [], userEvents ?? []),
+    eventPreviews: buildHomeEventPreviews(
+      appEvents ?? [],
+      userEvents ?? [],
+      toLocaleFromLang(props.params.lang),
+    ),
     // 選んで見せる枠には、ガイドラインに触れそうなタグの作品を出さない
     promotionWorks,
     // トップの「おすすめ作品」（宣伝の後ろ）、推薦の最後の行の穴埋めと「ほかのおすすめ」（全年齢のトップと同じ）
@@ -1133,6 +1137,11 @@ const query = graphql(
       endAt
       tag
       worksCount
+      sourceLocale
+      titleTranslations {
+        locale
+        text
+      }
     }
     userEvents(limit: 12, offset: 0) {
       id
@@ -1151,6 +1160,11 @@ const query = graphql(
       userId
       userIconUrl
       userName
+      sourceLocale
+      titleTranslations {
+        locale
+        text
+      }
     }
   }`,
   [

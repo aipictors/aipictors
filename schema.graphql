@@ -677,6 +677,9 @@ type AppEventNode implements Node {
   awardWorks(isSensitive: Boolean!, limit: Int!, offset: Int!): [WorkNode!]
   awards(limit: Int!, offset: Int!, where: UserWorksWhereInput): [WorkNode!]
   description: String!
+
+  """説明の訳（今の説明に合うものだけ。原文の言語の分は無い）"""
+  descriptionTranslations(locales: [String!]): [ContentTranslationNode!]!
   endAt: Int!
   headerImageUrl: String!
   id: ID!
@@ -690,9 +693,20 @@ type AppEventNode implements Node {
   """開催予定かどうか"""
   isUpcoming: Boolean!
 
+  """画面の言語の説明（決め方は localizedTitle と同じ）。なければ null"""
+  localizedDescription(locale: String!): String
+
+  """
+  画面の言語の題名。その言語の訳 → 原文がその言語なら原文（日本語は訳がなければ原文）→ 英語の訳 → 日本語を含まない原文。なければ null
+  """
+  localizedTitle(locale: String!): String
+
   """終了までの残り日数"""
   remainingDays: Int!
   slug: String!
+
+  """題名・説明を書いた言語（翻訳処理の判定、なければ文字の種類から推したもの。分からなければ und、空なら null）"""
+  sourceLocale: String
   startAt: Int!
 
   """開催状態"""
@@ -700,6 +714,9 @@ type AppEventNode implements Node {
   tag: String!
   thumbnailImageUrl: String!
   title: String!
+
+  """題名の訳（今の題名に合うものだけ。原文の言語の分は無い）"""
+  titleTranslations(locales: [String!]): [ContentTranslationNode!]!
 
   """参加方法"""
   wayToJoin: String!
@@ -1059,7 +1076,9 @@ input CommentsWhereInput {
 
 """投稿者の文の訳（1 つの言語の分）"""
 type ContentTranslationNode {
-  """言語（ja / en / ko / zh-Hant）"""
+  """
+  言語（ja / en / zh-Hant / ko / zh-Hans / ru / es / pt / de / fr / it / id / sv / hi）
+  """
   locale: String!
 
   """訳"""
@@ -6469,6 +6488,9 @@ type UserEventNode implements Node {
   announcementText: String!
   awardWorks(isSensitive: Boolean!, limit: Int!, offset: Int!): [WorkNode!]!
   description: String!
+
+  """説明の訳（今の説明に合うものだけ。原文の言語の分は無い）"""
+  descriptionTranslations(locales: [String!]): [ContentTranslationNode!]!
   endAt: Int!
   entryCount: Int!
   favoriteCount: Int!
@@ -6476,6 +6498,14 @@ type UserEventNode implements Node {
   id: ID!
   isOfficial: Boolean!
   isSensitive: Boolean!
+
+  """画面の言語の説明（決め方は localizedTitle と同じ）。なければ null"""
+  localizedDescription(locale: String!): String
+
+  """
+  画面の言語の題名。その言語の訳 → 原文がその言語なら原文（日本語は訳がなければ原文）→ 英語の訳 → 日本語を含まない原文。なければ null
+  """
+  localizedTitle(locale: String!): String
   mainTag: String!
   participantCount: Int!
 
@@ -6489,11 +6519,17 @@ type UserEventNode implements Node {
   ratings: [Rating!]!
   remainingDays: Int!
   slug: String!
+
+  """題名・説明を書いた言語（翻訳処理の判定、なければ文字の種類から推したもの。分からなければ und、空なら null）"""
+  sourceLocale: String
   startAt: Int!
   status: String!
   tags: [String!]!
   thumbnailImageUrl: String!
   title: String!
+
+  """題名の訳（今の題名に合うものだけ。原文の言語の分は無い）"""
+  titleTranslations(locales: [String!]): [ContentTranslationNode!]!
   userIconUrl: String
   userId: ID!
   userLogin: String
@@ -6709,9 +6745,6 @@ type UserNode implements Node {
   """モデレーターかどうか"""
   isModerator: Boolean!
 
-  """退会済みか（コメントなどで名前をユーザーページへのリンクにしないために使う）"""
-  isWithdrawn: Boolean!
-
   """ミュートしている"""
   isMuted: Boolean!
 
@@ -6720,6 +6753,9 @@ type UserNode implements Node {
 
   """作品投稿がBANされているかどうか"""
   isPostBanned: Boolean!
+
+  """退会済みか（コメントなどで名前をユーザーページへのリンクにしないために使う）"""
+  isWithdrawn: Boolean!
 
   """いいね作品"""
   likedWorks(limit: Int!, offset: Int!, where: UserWorksWhereInput): [WorkNode!]!
@@ -7895,7 +7931,7 @@ type WorkNode implements Node {
   smallThumbnailImageWidth: Int!
 
   """
-  タイトル・説明を書いた言語（ja / en / ko / zh-Hant、ほかは ISO 639-1 の 2 文字。翻訳処理の判定、なければ文字の種類から推したもの。分からなければ und、空なら null）
+  タイトル・説明を書いた言語（ja / en / ko / zh-Hant / zh-Hans、ほかは ISO 639-1 の 2 文字。翻訳処理の判定、なければ文字の種類から推したもの。分からなければ und、空なら null）
   """
   sourceLocale: String
 
