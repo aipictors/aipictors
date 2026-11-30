@@ -22,14 +22,15 @@ export function AppContents(props: Props): React.ReactNode {
   // サイドバーの状態に応じてマージンを調整
   const getContentMargin = () => {
     switch (sidebarState) {
+      // aip-sidebar-expanded: 描画前にたたんだ状態の余白へ上書きする目印（app/utils/sidebar-state.ts）
       case "expanded":
-        return "sm:ml-[0px] md:ml-[232px] md:max-w-[calc(100vw-276px)] md:pl-10"
+        return "aip-sidebar-expanded sm:ml-[0px] md:ml-[232px] md:max-w-[calc(100vw-276px)] md:pl-10"
       case "collapsed":
         return "sm:ml-[0px] md:ml-[80px] md:max-w-[calc(100vw-104px)]"
       case "minimal":
         return "sm:ml-[0px] md:ml-[0px] md:max-w-full"
       default:
-        return "sm:ml-[0px] md:ml-[232px] md:max-w-[calc(100vw-276px)] md:pl-10"
+        return "aip-sidebar-expanded sm:ml-[0px] md:ml-[232px] md:max-w-[calc(100vw-276px)] md:pl-10"
     }
   }
 

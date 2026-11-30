@@ -131,7 +131,8 @@ export function HomeRouteList({ title: propTitle, onClickMenuItem }: Props) {
       <div
         className={cn(
           "fixed top-16 bottom-0 hidden flex-col overflow-y-auto overflow-x-hidden bg-background px-2 pt-2 transition-[width] duration-200 [scrollbar-width:thin] sm:z-30 md:z-[60] md:flex",
-          isExpanded ? "w-[232px]" : "w-20",
+          // aip-sidebar-expanded: たたむ人には描画前に隠す目印（app/utils/sidebar-state.ts）
+          isExpanded ? "aip-sidebar-expanded-panel w-[232px]" : "w-20",
         )}
       >
         {/* Navigation Items（PC のサイドバーとスマホのメニューで共通の項目） */}

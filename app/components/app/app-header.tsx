@@ -23,7 +23,8 @@ export function AppHeader(props: Props): React.ReactNode {
     // Add extra breathing room so header items never feel cramped/overlapped.
     if (sidebarState === "collapsed") return "md:pl-[136px]"
     if (sidebarState === "minimal") return "md:pl-14"
-    return "md:pl-[288px]"
+    // aip-sidebar-expanded: 描画前にたたんだ状態の余白へ上書きする目印（app/utils/sidebar-state.ts）
+    return "aip-sidebar-expanded-header md:pl-[288px]"
   })()
 
   return (

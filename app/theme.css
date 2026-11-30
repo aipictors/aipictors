@@ -1115,3 +1115,32 @@ html[data-theme="dark-violet"] {
     transform: none;
   }
 }
+
+/**
+ * PC のサイドバーをたたんでいる人の余白を描画前から当てる（app/utils/sidebar-state.ts）。
+ * サーバーはいつも展開（aip-sidebar-expanded）で描画し、hydration のあとにたたんだ状態へ変わると本文・ヘッダーが横にずれていた（CLS）。
+ * 値は app/components/app/app-contents.tsx・app-header.tsx の collapsed / minimal と同じ
+ */
+@media (min-width: 768px) {
+  html[data-aip-sidebar="collapsed"] .aip-sidebar-expanded {
+    margin-left: 80px;
+    max-width: calc(100vw - 104px);
+    padding-left: 0;
+  }
+  html[data-aip-sidebar="minimal"] .aip-sidebar-expanded {
+    margin-left: 0;
+    max-width: 100%;
+    padding-left: 0;
+  }
+  html[data-aip-sidebar="collapsed"] .aip-sidebar-expanded-header {
+    padding-left: 136px;
+  }
+  html[data-aip-sidebar="minimal"] .aip-sidebar-expanded-header {
+    padding-left: 3.5rem;
+  }
+  /* 展開のまま描画されたサイドバーは、状態が切り替わるまで隠す（本文に重ならないように） */
+  html[data-aip-sidebar="collapsed"] .aip-sidebar-expanded-panel,
+  html[data-aip-sidebar="minimal"] .aip-sidebar-expanded-panel {
+    visibility: hidden;
+  }
+}
