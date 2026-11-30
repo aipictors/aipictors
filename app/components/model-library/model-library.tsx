@@ -10,6 +10,7 @@ import {
   SearchIcon,
   ShieldCheckIcon,
   StarIcon,
+  TimerIcon,
   UploadCloudIcon,
   UsersIcon,
   XIcon,
@@ -135,8 +136,7 @@ const sections: {
   {
     value: "official",
     label: "公式モデル",
-    description:
-      "Aipictors で用意しているモデルです。生成時間は 1 枚の目安で、待ち人数による待ち時間は含みません",
+    description: "Aipictors で用意しているモデルです",
     icon: ShieldCheckIcon,
   },
   {
@@ -1033,6 +1033,13 @@ export function ModelLibrary(props: ModelLibraryProps) {
               </fieldset>
             </div>
           </div>
+          {filters.kind !== "LORA" && (
+            // カードの「生成 約◯秒」は生成そのものの時間。混んでいるときの待ち時間は別にかかる
+            <p className="-mt-2 mb-3 flex items-start gap-1 text-muted-foreground text-xs">
+              <TimerIcon className="mt-px size-3.5 shrink-0" />
+              生成時間は 1 枚の目安です。待ち人数による待ち時間は別にかかります
+            </p>
+          )}
           {section === "mine" && authContext.isLoggedIn && mine.data && (
             <ModelLibraryUsageMeter
               used={monthlyUsedOf(mine.data)}
