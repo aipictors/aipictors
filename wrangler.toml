@@ -1,5 +1,7 @@
 name = "aipictors"
 compatibility_date = "2024-11-11"
+# AsyncLocalStorage（functions/[[path]].ts で描画中のリクエストの言語を渡す）
+compatibility_flags = ["nodejs_als"]
 main = "./worker-entry.ts"
 assets = { directory = "./build/client" }
 # Worker のモジュールを小さくして起動の CPU 時間を減らす

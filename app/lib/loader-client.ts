@@ -7,6 +7,7 @@ import {
 } from "@apollo/client/index"
 import { type ContextSetter, setContext } from "@apollo/client/link/context"
 import { config } from "~/config"
+import { contentLocalesTransform } from "~/lib/content-locales"
 import { hasTransientGraphQLError } from "~/lib/transient-graphql-error"
 
 const API_TIMEOUT_MS = 10_000
@@ -65,6 +66,8 @@ export const loaderClient: ApolloClient<NormalizedCacheObject> =
     queryDeduplication: false,
     link: authLink.concat(httpLink),
     cache: new InMemoryCache({}),
+    // 投稿者の文の訳は描画中のリクエストの言語の分だけ取る（functions/[[path]].ts が言語を渡す）
+    documentTransform: contentLocalesTransform,
     // Worker の isolate が生きている間ずっと前の結果を返していた（作品を更新しても数分〜10 分古いまま）。
     // 使い回しはページ単位の拠点キャッシュ（app/lib/edge-page-cache.ts）で行う
     defaultOptions: {

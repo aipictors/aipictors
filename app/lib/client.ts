@@ -25,6 +25,7 @@ import { getMainDefinition } from "@apollo/client/utilities"
 import { getApps } from "firebase/app"
 import { getAuth, getIdToken } from "firebase/auth"
 import { config } from "~/config"
+import { contentLocalesTransform } from "~/lib/content-locales"
 import {
   DEVICE_SIGNAL_HEADER,
   getDeviceSignal,
@@ -166,4 +167,5 @@ export const apolloClient: ApolloClient<NormalizedCacheObject> =
       .concat(authLink)
       .concat(httpLink),
     cache,
+    documentTransform: contentLocalesTransform,
   })

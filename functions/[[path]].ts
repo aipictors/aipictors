@@ -1,3 +1,4 @@
+import { AsyncLocalStorage } from "node:async_hooks"
 import { createPagesFunctionHandler } from "@remix-run/cloudflare-pages"
 import {
   type CriticalCssSource,
@@ -25,12 +26,14 @@ import {
   readMaintenanceFlag,
   SITE_MAINTENANCE_KV_KEY,
 } from "../app/lib/maintenance-mode"
+import { setRequestLocaleGetter } from "../app/lib/request-locale"
 import { createTemporarilyUnavailablePage } from "../app/lib/temporarily-unavailable-page"
 import {
   DEFAULT_LOCALE,
   INTERNATIONAL_LOCALE,
   isIndexedLocale,
   LOCALE_PREFIX_PATTERN,
+  type SupportedLocale,
   UNINDEXED_LOCALE_ROBOTS,
 } from "../app/lib/i18n/locales"
 import { checkLocaleRedirect } from "../app/utils/check-locale-redirect"
@@ -59,7 +62,17 @@ const loadRemix = () => {
   return loadedRemix
 }
 
-const remix: RemixHandler = async (ctx) => (await loadRemix())(ctx)
+/** 描画中のリクエストの画面の言語（API の訳をその言語の分だけ取る。app/lib/content-locales.ts） */
+const requestLocale = new AsyncLocalStorage<SupportedLocale>()
+setRequestLocaleGetter(() => requestLocale.getStore())
+
+const remix: RemixHandler = async (ctx) => {
+  const handler = await loadRemix()
+  return requestLocale.run(
+    getPathLocale(new URL(ctx.request.url).pathname),
+    () => handler(ctx),
+  )
+}
 
 const loadCriticalCssSource = async () =>
   // @ts-ignore - remix vite:build が書き出す（vite.config.ts の criticalCssSource）
