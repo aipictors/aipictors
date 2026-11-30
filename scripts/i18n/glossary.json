@@ -327,6 +327,13 @@
       "en": "terms of use",
       "ko": "이용 약관",
       "zh-Hant": "使用條款"
+    },
+    {
+      "ja": "連携",
+      "en": "link",
+      "ko": "연동",
+      "zh-Hant": "綁定",
+      "note": "アカウント・Discord との連携"
     }
   ],
   "style": {

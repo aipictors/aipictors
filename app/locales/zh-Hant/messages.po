@@ -2251,7 +2251,7 @@ msgstr "主題"
 
 #: app/routes/($lang).settings.discord/components/discord-link-page.tsx
 msgid "連携しました！"
-msgstr "連動完成！"
+msgstr "綁定完成！"
 
 #: app/routes/($lang)._main.help._index/components/help-quick-facts.tsx
 msgid "画像から生成・Nano Banana"
@@ -5293,7 +5293,7 @@ msgstr "Aipictors 官方吉祥物"
 
 #: app/routes/($lang).settings.discord/components/discord-link-page.tsx
 msgid "解除できませんでした"
-msgstr "無法解除連動"
+msgstr "無法解除綁定"
 
 #: app/config.ts
 msgctxt "meta"
@@ -5996,7 +5996,7 @@ msgstr "移除建議的馬賽克"
 
 #: app/routes/($lang).settings.discord/components/discord-link-page.tsx
 msgid "Discord アプリが入っていればアプリで開きます。いつでも解除でき、解除すると表示も元に戻ります"
-msgstr "若已安裝 Discord App，會在 App 中開啟。隨時都能解除連動，解除後顯示也會恢復原狀"
+msgstr "若已安裝 Discord App，會在 App 中開啟。隨時都能解除綁定，解除後顯示也會恢復原狀"
 
 #: app/lib/open-requests-api.ts
 msgctxt "You cannot like your own entry"
@@ -8100,7 +8100,7 @@ msgstr "複製失敗"
 
 #: app/routes/($lang).settings.discord/components/discord-link-page.tsx
 msgid "連携を始めたときと別の Aipictors アカウントでログインしています。同じアカウントでやり直してください"
-msgstr "你目前登入的 Aipictors 帳號與開始連動時不同。請使用相同帳號重新操作"
+msgstr "你目前登入的 Aipictors 帳號與開始綁定時不同。請使用相同帳號重新操作"
 
 #: app/routes/($lang)._main.plus._index/components/plus-form.tsx
 msgid "これからの改善に使わせていただきます。解約しても、今の期間の終わりまではそのまま使えます。"
@@ -9881,7 +9881,7 @@ msgstr "已取下頁首框"
 
 #: app/routes/($lang).settings.discord/components/discord-link-page.tsx
 msgid "連携しています…"
-msgstr "連動中…"
+msgstr "綁定中…"
 
 #: app/routes/($lang).events.vtuber-valentain-2025/route.tsx
 msgid "AI VTuber × Aipictors バレンタインイベント"
@@ -10372,7 +10372,7 @@ msgstr "沒有發現需要馬賽克的地方。如有需要，請用鉛筆按鈕
 
 #: app/routes/($lang).settings.discord/components/discord-link-page.tsx
 msgid "連携しました！フリーコイン {bonus} 枚をプレゼントしました"
-msgstr "連動完成！已贈送你 {bonus} 枚免費金幣"
+msgstr "綁定完成！已贈送你 {bonus} 枚免費金幣"
 
 #: app/routes/($lang)._main.plus.success/route.tsx
 msgid "生成画面で「同時生成枚数」を4枚に"
@@ -10384,7 +10384,7 @@ msgstr "電子郵件驗證失敗。"
 
 #: app/routes/($lang).settings.discord/components/discord-link-page.tsx
 msgid "連携するとできること"
-msgstr "連動後可以做的事"
+msgstr "綁定後可以做的事"
 
 #: app/components/achievements/achievement-settings-card.tsx
 msgid "オンにすると、実績を達成しても画面にカードを出しません（コインは今までどおり届きます）"
@@ -11699,7 +11699,7 @@ msgstr "每頁顯示數"
 
 #: app/routes/($lang).settings.discord/components/discord-link-page.tsx
 msgid "連携ボーナスは受け取り済みです"
-msgstr "已領取連動獎勵"
+msgstr "已領取綁定獎勵"
 
 #: app/routes/($lang)._main.contact/route.tsx
 msgid "利用規約を確認"
@@ -12430,7 +12430,7 @@ msgstr "如對本規約有任何疑問，請與我們聯絡"
 
 #: app/routes/($lang).settings.discord/components/discord-link-page.tsx
 msgid "連携を解除する"
-msgstr "解除連動"
+msgstr "解除綁定"
 
 #: app/routes/($lang)._main.plus._index/components/plus-faq.tsx
 msgid "どの通貨で請求されますか？"
@@ -13915,7 +13915,7 @@ msgstr "餘額足夠。委託後進階金幣剩餘 {remainingText}"
 
 #: app/routes/($lang).settings.discord/components/discord-link-page.tsx
 msgid "時間が経ったため連携できませんでした。もう一度お試しください"
-msgstr "等待時間過長，無法連動。請再試一次"
+msgstr "等待時間過長，無法綁定。請再試一次"
 
 #: app/routes/($lang).my._index/components/reported-list-container.tsx
 msgid "対応が必要なお知らせはありません"
@@ -15595,7 +15595,7 @@ msgstr "音效"
 
 #: app/routes/($lang).settings.discord/components/discord-link-page.tsx
 msgid "はじめて連携したときに 1 回だけもらえます（7 日間有効）"
-msgstr "首次連動時可獲得一次（有效期 7 天）"
+msgstr "首次綁定時可獲得一次（有效期 7 天）"
 
 #: app/routes/($lang)._main.new.tags._index/components/new-follow-tags-form.tsx
 msgid "ほかのタグを探す（例: 猫耳、風景）"
@@ -16155,7 +16155,7 @@ msgstr "一鍵就能送出！"
 
 #: app/routes/($lang).settings.discord/components/discord-link-page.tsx
 msgid "Discord と連携する"
-msgstr "與 Discord 連動"
+msgstr "與 Discord 綁定"
 
 #: app/routes/($lang)._main.help._index/components/help-quick-facts.tsx
 msgid "生成画像の保存期間（2027/1/1 から）"
@@ -17867,7 +17867,7 @@ msgstr "可用於目前模型"
 
 #: app/routes/($lang).settings.discord/components/discord-link-page.tsx
 msgid "連携を解除しますか？"
-msgstr "要解除連動嗎？"
+msgstr "要解除綁定嗎？"
 
 #: app/routes/($lang).settings.support-received/components/support-received-summary-page.tsx
 msgid "まだ応援コインの受け取り履歴はありません。"
@@ -19171,7 +19171,7 @@ msgstr "登入 / 免費註冊"
 
 #: app/routes/($lang).settings.discord/components/discord-link-page.tsx
 msgid "連携ボーナス"
-msgstr "連動獎勵"
+msgstr "綁定獎勵"
 
 #: app/routes/($lang).requests.new/route.tsx
 msgid "R18 のリクエストはクリエイターの報酬（現金）の対象外です"
@@ -21780,7 +21780,7 @@ msgstr "生成伺服器狀態"
 
 #: app/routes/($lang).settings.discord/components/discord-link-page.tsx
 msgid "別の Discord アカウントと連携済みです。解除してからやり直してください"
-msgstr "已與其他 Discord 帳號連動。請先解除後再重新操作"
+msgstr "已與其他 Discord 帳號綁定。請先解除後再重新操作"
 
 #: app/routes/($lang).settings.muted.tags/components/muted-tag-list.tsx
 msgid "ミュートしているタグはありません"
@@ -21940,7 +21940,7 @@ msgstr "查看全部"
 
 #: app/routes/($lang).settings.discord/components/discord-link-page.tsx
 msgid "連携するだけで、レベルや実績のバッジが Aipictors の Discord サーバーで自動で表示されます。"
-msgstr "只要連動，你的等級和成就徽章就會自動顯示在 Aipictors 的 Discord 伺服器中。"
+msgstr "只要綁定，你的等級和成就徽章就會自動顯示在 Aipictors 的 Discord 伺服器中。"
 
 #: app/routes/($lang)._main.new.image/components/post-form-item-model.tsx
 msgid "選択をクリア"
@@ -22527,7 +22527,7 @@ msgstr "進行中的活動"
 
 #: app/routes/($lang).settings.discord/components/discord-link-page.tsx
 msgid "連携を解除しました"
-msgstr "已解除連動"
+msgstr "已解除綁定"
 
 #: app/routes/($lang)._main.notifications/components/notification-list-contents.tsx
 msgid "一覧から消す"
@@ -24765,7 +24765,7 @@ msgstr "瀏覽"
 
 #: app/routes/($lang).settings.discord/components/discord-link-page.tsx
 msgid "この Discord アカウントは別の Aipictors アカウントと連携済みです"
-msgstr "這個 Discord 帳號已與其他 Aipictors 帳號連動"
+msgstr "這個 Discord 帳號已與其他 Aipictors 帳號綁定"
 
 #: app/routes/($lang)._main.stickers._index/components/sticker-search-form.tsx
 msgid "お疲れ様"
@@ -25501,7 +25501,7 @@ msgstr "開始時間"
 
 #: app/routes/($lang).settings.discord/components/discord-link-page.tsx
 msgid "サーバーのバッジを外します。また連携できますが、連携ボーナスは 1 回だけです。"
-msgstr "將移除伺服器中的徽章。之後仍可再次連動，但連動獎勵只有一次。"
+msgstr "將移除伺服器中的徽章。之後仍可再次綁定，但綁定獎勵只有一次。"
 
 #: app/routes/($lang).events/components/user-event-editor-page.tsx
 msgid "主タグ以外の関連語・別表記・検索補助用タグです。主タグは自動で含まれるので、ここには補足したいタグだけを入れてください。#は不要です。"
@@ -28806,7 +28806,7 @@ msgstr "參考生成畫面"
 
 #: app/routes/($lang).settings.discord/components/discord-link-page.tsx
 msgid "連携できませんでした。もう一度お試しください"
-msgstr "無法連動。請再試一次"
+msgstr "無法綁定。請再試一次"
 
 #: app/routes/($lang).settings.followed.tags/components/followed-tag-list.tsx
 msgid "登録中のタグ"
@@ -29944,7 +29944,7 @@ msgstr "委託{title}已被接受"
 
 #: app/routes/($lang).settings.discord/components/discord-link-page.tsx
 msgid "連携中"
-msgstr "連動中"
+msgstr "綁定中"
 
 #: app/components/plus-upsell-card.tsx
 msgid "ライトは¥{litePrice}/月。いつでも解約できます{usd}"
