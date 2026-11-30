@@ -1152,3 +1152,20 @@ html[data-theme="dark-violet"] {
 html[data-aip-ad-free] .aip-ad-free-hide {
   display: none;
 }
+
+/**
+ * R18 トップの「前回の続きから」の帯が出そうな人は、描画前から帯の場所を取る（app/utils/sensitive-new-works-progress.ts）。
+ * 帯は表示のあとに読み込んでから差し込まれ、下のタブ・一覧が押し下げられていた（CLS）。高さは帯と同じ（スマホは文が 2 行になる）
+ */
+.aip-r-continue-reserve {
+  display: none;
+}
+html[data-aip-r-continue] .aip-r-continue-reserve {
+  display: block;
+  height: 58px;
+}
+@media (min-width: 768px) {
+  html[data-aip-r-continue] .aip-r-continue-reserve {
+    height: 54px;
+  }
+}

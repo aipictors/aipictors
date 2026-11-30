@@ -31,6 +31,7 @@ export function SensitiveContinueBanner(props: Props): React.ReactNode {
     null,
   )
   const [isDismissed, setIsDismissed] = useState(false)
+  const [isRead, setIsRead] = useState(false)
   const isInitialized = useRef(false)
 
   // サーバーの HTML と合わせるため、読むのは表示のあと
@@ -38,6 +39,7 @@ export function SensitiveContinueBanner(props: Props): React.ReactNode {
     if (isInitialized.current) return
     isInitialized.current = true
     setPrevious(readSensitiveNewWorksProgress())
+    setIsRead(true)
   }, [])
 
   // 新着を見ているあいだは今の位置と時刻を記録する
@@ -63,8 +65,23 @@ export function SensitiveContinueBanner(props: Props): React.ReactNode {
     },
   })
 
-  if (previous === null || isDismissed) {
+  if (isDismissed) {
     return null
+  }
+
+  // 位置を読む前と、新着の数が届く前は、帯が出そうな人（head のスクリプトが html に印を付ける）だけ場所を取っておく
+  const reserve = <div aria-hidden className="aip-r-continue-reserve" />
+
+  if (!isRead) {
+    return reserve
+  }
+
+  if (previous === null) {
+    return null
+  }
+
+  if (data === undefined && previous.page === 0) {
+    return props.currentPage !== null && props.currentPage > 0 ? null : reserve
   }
 
   const newCount = data?.worksCount ?? 0

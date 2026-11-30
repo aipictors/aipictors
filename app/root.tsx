@@ -5,6 +5,7 @@ import {
   toR18FallbackPath,
 } from "~/utils/content-mode"
 import { SIDEBAR_STATE_INLINE_SCRIPT } from "~/utils/sidebar-state"
+import { CONTINUE_BANNER_INLINE_SCRIPT } from "~/utils/sensitive-new-works-progress"
 import { AD_FREE_INLINE_SCRIPT } from "~/utils/ad-free-state"
 import { installWorkThumbnailHints } from "~/utils/work-thumbnail-hint"
 import "react-photo-view/dist/react-photo-view.css"
@@ -723,6 +724,11 @@ export function Layout(props: Props): React.ReactNode {
           // PC のサイドバーをたたんでいる人の余白を描画前に決める（app/utils/sidebar-state.ts）
           // biome-ignore lint/security/noDangerouslySetInnerHtml: 固定の短いスクリプト
           dangerouslySetInnerHTML={{ __html: SIDEBAR_STATE_INLINE_SCRIPT }}
+        />
+        <script
+          // R18 トップの「前回の続きから」の帯の場所を描画前に取る（app/utils/sensitive-new-works-progress.ts）
+          // biome-ignore lint/security/noDangerouslySetInnerHtml: 固定の短いスクリプト
+          dangerouslySetInnerHTML={{ __html: CONTINUE_BANNER_INLINE_SCRIPT }}
         />
         <script
           // 最近サブスクだった人には広告などの枠を描画前から出さない（app/utils/ad-free-state.ts）
