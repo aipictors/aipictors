@@ -7981,6 +7981,10 @@ msgstr "正方形で表示"
 msgid "とじる"
 msgstr "とじる"
 
+#: app/routes/($lang)._main.plus._index/components/plus-coin-guide.tsx
+msgid "スタンダード以上・フリーコインで作れる枚数に週の枠あり"
+msgstr "スタンダード以上・フリーコインで作れる枚数に週の枠あり"
+
 #: app/routes/($lang)._main.posts.$post._index/components/work-next-and-previous.tsx
 msgid "前後の作品"
 msgstr "前後の作品"
@@ -9006,10 +9010,6 @@ msgstr "ランキング条件すべて"
 #: app/components/trial-terms.tsx
 msgid "7日間無料、その後 ¥480/月（税込）{usd}で自動更新。お試し中に解約すれば料金はかかりません。カードの登録が必要です。"
 msgstr "7日間無料、その後 ¥480/月（税込）{usd}で自動更新。お試し中に解約すれば料金はかかりません。カードの登録が必要です。"
-
-#: app/routes/($lang)._main.plus._index/components/plus-coin-guide.tsx
-msgid "ライト以上・フリーコインで作れる枚数に1日の枠あり"
-msgstr "ライト以上・フリーコインで作れる枚数に1日の枠あり"
 
 #: app/routes/($lang)._main.help._index/components/help-article.tsx
 msgid "投稿・AI 画像生成・コインと推し・クリエイター報酬・有料リクエスト・プランまで。章ごとにぴくたーちゃんの 4 コマで解説しています。"
@@ -16339,10 +16339,6 @@ msgstr "動画ファイルを選択してください"
 msgid "ControlNetの手法を選ぶ"
 msgstr "ControlNetの手法を選ぶ"
 
-#: app/routes/($lang)._main.plus._index/components/plus-coin-guide.tsx
-msgid "スタンダード以上・フリーコインで作れる枚数に1日の枠あり"
-msgstr "スタンダード以上・フリーコインで作れる枚数に1日の枠あり"
-
 #: app/routes/($lang)._main._index/components/home-recommended-tab-content.tsx
 #: app/routes/($lang).r._index/route.tsx
 msgid "いま人気の新着"
@@ -19254,6 +19250,10 @@ msgstr "最優先で生成（ライト・無料の方より先）"
 msgctxt "eink"
 msgid "電子ペーパー"
 msgstr "電子ペーパー"
+
+#: app/routes/($lang)._main.plus._index/components/plus-coin-guide.tsx
+msgid "ライト以上・フリーコインで作れる枚数に週の枠あり"
+msgstr "ライト以上・フリーコインで作れる枚数に週の枠あり"
 
 #: app/components/ranking/ranking-awards-view.tsx
 msgid "{rank}位 {title}"

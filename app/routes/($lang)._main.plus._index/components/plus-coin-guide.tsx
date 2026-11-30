@@ -36,12 +36,12 @@ export function PlusCoinGuide() {
     {
       label: "Gemini Nano Banana",
       cost: GENERATION_COIN_COST.nanoBanana,
-      note: tl`ライト以上・フリーコインで作れる枚数に1日の枠あり`,
+      note: tl`ライト以上・フリーコインで作れる枚数に週の枠あり`,
     },
     {
       label: "Nano Banana 2",
       cost: GENERATION_COIN_COST.nanoBanana2,
-      note: tl`スタンダード以上・フリーコインで作れる枚数に1日の枠あり`,
+      note: tl`スタンダード以上・フリーコインで作れる枚数に週の枠あり`,
     },
   ]
 

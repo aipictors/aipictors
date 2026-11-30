@@ -7972,6 +7972,10 @@ msgstr "以正方形顯示"
 msgid "とじる"
 msgstr "關閉"
 
+#: app/routes/($lang)._main.plus._index/components/plus-coin-guide.tsx
+msgid "スタンダード以上・フリーコインで作れる枚数に週の枠あり"
+msgstr "Standard 以上，免費金幣有每週上限"
+
 #: app/routes/($lang)._main.posts.$post._index/components/work-next-and-previous.tsx
 msgid "前後の作品"
 msgstr "前後作品"
@@ -8997,10 +9001,6 @@ msgstr "所有排行榜類型"
 #: app/components/trial-terms.tsx
 msgid "7日間無料、その後 ¥480/月（税込）{usd}で自動更新。お試し中に解約すれば料金はかかりません。カードの登録が必要です。"
 msgstr "免費 7 天，之後以 ¥480／月（含稅）{usd}自動續訂。在試用期間取消則不會收費。需要登錄信用卡。"
-
-#: app/routes/($lang)._main.plus._index/components/plus-coin-guide.tsx
-msgid "ライト以上・フリーコインで作れる枚数に1日の枠あり"
-msgstr "Lite 以上，免費金幣有每週上限"
 
 #: app/routes/($lang)._main.help._index/components/help-article.tsx
 msgid "投稿・AI 画像生成・コインと推し・クリエイター報酬・有料リクエスト・プランまで。章ごとにぴくたーちゃんの 4 コマで解説しています。"
@@ -16325,10 +16325,6 @@ msgstr "請選擇影片檔案"
 msgid "ControlNetの手法を選ぶ"
 msgstr "選擇 ControlNet 方法"
 
-#: app/routes/($lang)._main.plus._index/components/plus-coin-guide.tsx
-msgid "スタンダード以上・フリーコインで作れる枚数に1日の枠あり"
-msgstr "Standard 以上，免費金幣有每週上限"
-
 #: app/routes/($lang)._main._index/components/home-recommended-tab-content.tsx
 #: app/routes/($lang).r._index/route.tsx
 msgid "いま人気の新着"
@@ -19236,6 +19232,10 @@ msgstr "生成順序最優先，先於 Lite 與免費使用者"
 msgctxt "eink"
 msgid "電子ペーパー"
 msgstr "電子紙"
+
+#: app/routes/($lang)._main.plus._index/components/plus-coin-guide.tsx
+msgid "ライト以上・フリーコインで作れる枚数に週の枠あり"
+msgstr "Lite 以上，免費金幣有每週上限"
 
 #: app/components/ranking/ranking-awards-view.tsx
 msgid "{rank}位 {title}"
