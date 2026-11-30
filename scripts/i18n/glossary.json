@@ -297,6 +297,36 @@
       "ko": "인터넷 서비스 제공업체",
       "zh-Hant": "網路服務供應商",
       "note": "回線の ISP。ログイン連携の provider ではない"
+    },
+    {
+      "ja": "AIフォト",
+      "en": "AI photos",
+      "ko": "AI 포토",
+      "zh-Hant": "AI 照片"
+    },
+    {
+      "ja": "プロフィール",
+      "en": "profile",
+      "ko": "프로필",
+      "zh-Hant": "個人檔案（個人資料は個人情報の意味）"
+    },
+    {
+      "ja": "宣伝枠",
+      "en": "promotion slot",
+      "ko": "홍보 슬롯",
+      "zh-Hant": "宣傳欄位"
+    },
+    {
+      "ja": "アイコン枠",
+      "en": "avatar frame",
+      "ko": "아이콘 프레임",
+      "zh-Hant": "頭像框"
+    },
+    {
+      "ja": "利用規約",
+      "en": "terms of use",
+      "ko": "이용 약관",
+      "zh-Hant": "使用條款"
     }
   ],
   "style": {
