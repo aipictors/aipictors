@@ -104,6 +104,10 @@ msgstr "ID người dùng phải chứa chữ cái, chỉ được dùng chữ c
 msgid "備考を編集"
 msgstr "Sửa ghi chú"
 
+#: app/components/home-international-hero.tsx
+msgid "毎日の無料の生成枚数"
+msgstr "ảnh miễn phí mỗi ngày"
+
 #: app/components/genre-works/genre-works-config.ts
 msgid "雲の上のお城"
 msgstr "Lâu đài trên mây"
@@ -301,6 +305,11 @@ msgstr "Phần thưởng khi bạn bè tạo hoặc đăng bài lần đầu s�
 #: app/routes/($lang).settings.points/components/purchase-premium-coins-dialog.tsx
 msgid "はじめての購入は2倍！買った枚数と同じだけおまけ（最大{0}枚）"
 msgstr "Nhân đôi cho lần mua đầu tiên! Tặng thêm lượng xu bằng với số đã mua (tối đa {0} xu)"
+
+#: app/routes/($lang).events.aipictors-4th-anniversary/anniversary-4th-labels.ts
+msgctxt "4th anniversary stats"
+msgid "いちばん長い連続ログイン"
+msgstr "Chuỗi đăng nhập dài nhất"
 
 #: app/components/requests/requests-hub-nav.tsx
 msgid "募集"
@@ -602,6 +611,11 @@ msgstr "Không thể tải lịch sử tạo ảnh"
 msgid "プランの管理"
 msgstr "Quản lý gói"
 
+#: app/routes/($lang).events.aipictors-4th-anniversary/anniversary-4th-labels.ts
+msgctxt "4th anniversary stats"
+msgid "4年間"
+msgstr "Trọn 4 năm"
+
 #: app/routes/($lang)._main._index/components/home-notifications-panel.tsx
 msgid "通知の履歴をすべて見る"
 msgstr "Xem tất cả lịch sử thông báo"
@@ -787,6 +801,11 @@ msgstr "{weekDayText}, ngày {day} tháng {month}"
 #: app/routes/($lang).generation._index/components/scene-3d/scene-3d-editor.tsx
 msgid "あおり"
 msgstr "Góc thấp"
+
+#: app/routes/($lang).events.aipictors-4th-anniversary/anniversary-4th-labels.ts
+msgctxt "4th anniversary stats"
+msgid "日本"
+msgstr "Nhật Bản"
 
 #: app/routes/($lang).generation._index/components/generation-side-tabs-view/generation-coin-history-tab.tsx
 msgid "Gemini Nano Banana 2"
@@ -1194,6 +1213,10 @@ msgstr "Nhận xu ủng hộ"
 #: app/routes/($lang).settings.account.withdrawal/components/account-leave-flow.tsx
 msgid "作品・コイン・パスなどのデータは消えません。もう一度ログインすれば、いつでも元に戻せます（停止する前に非公開だった作品は非公開のまま）"
 msgstr "Tác phẩm, xu và thẻ thông hành của bạn được giữ nguyên. Đăng nhập lại bất kỳ lúc nào để khôi phục mọi thứ (các tác phẩm riêng tư trước đó vẫn ở trạng thái riêng tư)"
+
+#: app/components/home-international-hero.tsx
+msgid "アニメ風の AI アートを無料で生成して、好きな人たちと共有しよう"
+msgstr "Tạo nghệ thuật AI phong cách anime miễn phí và chia sẻ với những người yêu thích"
 
 #: app/components/mosaic-editor.tsx
 #: app/components/requests/request-ui.tsx
@@ -1733,6 +1756,11 @@ msgstr "Tệp SVG & Tài nguyên khác"
 msgid "レジェンド"
 msgstr "Huyền thoại"
 
+#: app/routes/($lang).events.aipictors-4th-anniversary/anniversary-4th-labels.ts
+msgctxt "4th anniversary stats"
+msgid "ブックマーク"
+msgstr "Dấu trang"
+
 #: app/components/verification-dialog.tsx
 msgid "認証が失敗いたしました。"
 msgstr "Xác thực thất bại."
@@ -1804,6 +1832,11 @@ msgstr "Xem tác phẩm đầu tiên"
 msgid "R18コンテンツは非表示です"
 msgstr "Nội dung R18 đang bị ẩn"
 
+#: app/routes/($lang).events.aipictors-4th-anniversary/anniversary-4th-labels.ts
+msgctxt "4th anniversary stats"
+msgid "{count} 作品"
+msgstr "{count} tác phẩm"
+
 #: app/components/ranking/ranking-awards-view.tsx
 msgid "ミュート・ブロック中のユーザーの作品"
 msgstr "Tác phẩm của người dùng đã bị tắt tiếng hoặc chặn"
@@ -1855,6 +1888,11 @@ msgstr "Tham gia"
 #: app/routes/($lang).generation._index/components/config-view/generation-config-model-recommendation.tsx
 msgid "Civitai の作例{sampleCountState, select, some { {sampleCount} 枚} other {}}の生成情報から自動で作成"
 msgstr "Được tạo tự động từ thông tin tạo của{sampleCountState, select, some { {sampleCount} hình} other {}} mẫu trên Civitai"
+
+#: app/routes/($lang).events.aipictors-4th-anniversary/anniversary-4th-labels.ts
+msgctxt "4th anniversary times"
+msgid "{count} 回"
+msgstr "{count} lần"
 
 #: app/routes/($lang).generation._index/utils/controlnet-methods.ts
 msgid "3D のポーズ"
@@ -3430,6 +3468,11 @@ msgstr "Trừ xu premium"
 #: app/routes/($lang)._main.plus.success/route.tsx
 msgid "その後の料金"
 msgstr "Phí sau đó"
+
+#: app/routes/($lang).events.aipictors-4th-anniversary/anniversary-4th-labels.ts
+msgctxt "4th anniversary stats"
+msgid "生成された画像（目安）"
+msgstr "Ảnh đã tạo (ước tính)"
 
 #: app/routes/($lang)._main._index/components/home-navigation-sections.tsx
 #: app/routes/($lang)._main.archive._index/components/archive-page.tsx
@@ -5142,6 +5185,11 @@ msgstr "Hiển thị lại"
 msgid "他シリーズ"
 msgstr "Series khác"
 
+#: app/routes/($lang).events.aipictors-4th-anniversary/anniversary-4th-labels.ts
+msgctxt "4th anniversary stats"
+msgid "登録したユーザー"
+msgstr "Thành viên"
+
 #: app/routes/($lang).settings/components/premium-coin-support-setting.tsx
 msgid "プレミアムコインでの推しを受け取らない"
 msgstr "Không nhận ủng hộ bằng xu premium"
@@ -5191,6 +5239,10 @@ msgstr "Sinh nhật"
 #: app/routes/($lang).settings.creator-rewards/components/creator-rewards-page.tsx
 msgid "（個人）"
 msgstr "(cá nhân)"
+
+#: app/components/home-international-hero.tsx
+msgid "無料で生成を始める"
+msgstr "Bắt đầu tạo miễn phí"
 
 #: app/routes/($lang).settings.discord/components/discord-link-page.tsx
 msgid "Discord に反映しました"
@@ -5487,6 +5539,11 @@ msgstr "Nhanh hơn miễn phí"
 msgid "購入完了を確認しました。"
 msgstr "Đã xác nhận giao dịch mua thành công."
 
+#: app/routes/($lang).events.aipictors-4th-anniversary/anniversary-4th-labels.ts
+msgctxt "4th anniversary stats"
+msgid "記録のある全期間（2025年7月〜）"
+msgstr "Toàn bộ thời gian được ghi nhận (từ tháng 7/2025)"
+
 #: app/components/gallery-search-filters.tsx
 #: app/routes/($lang).generation._index/components/generation-side-tabs-view/generation-logs-tab.tsx
 #: app/routes/($lang).generation._index/components/prompt-view/generation-mobile-prompt-composer.tsx
@@ -5557,6 +5614,11 @@ msgstr "Danh sách bộ sưu tập"
 #: app/routes/($lang).my._index/components/reported-list-container.tsx
 msgid "お知らせのみ"
 msgstr "Chỉ thông báo"
+
+#: app/routes/($lang).events.aipictors-4th-anniversary/anniversary-4th-labels.ts
+msgctxt "4th anniversary stats"
+msgid "動画作品"
+msgstr "Tác phẩm video"
 
 #: app/components/gallery-search-filters.tsx
 msgctxt "Has Prompt"
@@ -5704,6 +5766,10 @@ msgstr "Danh sách sự kiện người dùng tổ chức"
 #: app/components/pictor-run/pictor-run-lobby.ts
 msgid "すわる"
 msgstr "Ngồi"
+
+#: app/routes/($lang)._main._index/components/home-header-not-logged-in-menu.tsx
+msgid "カラーの設定"
+msgstr "Cài đặt màu sắc"
 
 #: app/routes/($lang)._main.themes._index/components/theme-list.tsx
 #: app/routes/($lang).events.aipictors-4th-anniversary/components/anniversary-charts.tsx
@@ -6485,6 +6551,10 @@ msgstr "Tìm người dùng"
 #: app/components/release-tag-badge.tsx
 msgid "不具合対応"
 msgstr "Sửa lỗi"
+
+#: app/routes/($lang)._main._index/components/home-quick-preview-bar.tsx
+msgid "イベントを見る"
+msgstr "Xem sự kiện"
 
 #: app/routes/($lang).generation._index/components/negative-prompt-view/generation-negative-prompt-view.tsx
 msgid "EasyNegativeなど"
@@ -7467,6 +7537,11 @@ msgstr "Tham gia từ “Cài đặt → Nhận doanh thu”. Bạn phải từ 
 msgctxt "meta"
 msgid "ランキング"
 msgstr "Bảng xếp hạng"
+
+#: app/routes/($lang).events.aipictors-4th-anniversary/anniversary-4th-labels.ts
+msgctxt "4th anniversary stats"
+msgid "投稿された作品"
+msgstr "Tác phẩm đã đăng"
 
 #: app/routes/($lang).my._index/components/works-list-container.tsx
 msgid "作品を読み込めませんでした"
@@ -9177,6 +9252,11 @@ msgstr "Xem trên {0}"
 msgid "コミュニティを害する行為"
 msgstr "Hành vi gây hại cho cộng đồng"
 
+#: app/routes/($lang).events.aipictors-4th-anniversary/anniversary-4th-labels.ts
+msgctxt "4th anniversary stats"
+msgid "作品の閲覧"
+msgstr "Lượt xem tác phẩm"
+
 #: app/components/genre-works/genre-works-config.ts
 msgid "和の色合いと柄"
 msgstr "Màu sắc và họa tiết Nhật Bản"
@@ -9638,6 +9718,11 @@ msgstr "Thẻ đã tắt tiếng"
 #: app/routes/($lang).generation._index/components/config-view/generation-styles-section.tsx
 msgid "画風を読み込めませんでした"
 msgstr "Không thể tải phong cách vẽ"
+
+#: app/routes/($lang).events.aipictors-4th-anniversary/anniversary-4th-labels.ts
+msgctxt "4th anniversary stats"
+msgid "{count} 日"
+msgstr "{count} ngày"
 
 #: app/routes/($lang)._main.themes.proposals.new/route.tsx
 msgid "日本語でも英語でもOK。送信後にタイトルを整えて翻訳します。"
@@ -10615,6 +10700,7 @@ msgstr "Không chỉ định"
 msgid "隠し付き：最初は伏せて表示され、押すと見えます"
 msgstr "Ẩn: ban đầu bị che, nhấn vào để xem"
 
+#: app/routes/($lang)._main.tags._index/components/tag-action-other.tsx
 #: app/routes/($lang).my._index/components/my-collected-works.tsx
 #: app/routes/($lang).my._index/components/my-collection-card.tsx
 #: app/routes/($lang).my._index/components/my-work-items.tsx
@@ -12538,6 +12624,11 @@ msgstr "Đăng ký / Đăng nhập miễn phí"
 msgid "ルーキーランキングを見る"
 msgstr "Xem bảng xếp hạng tân binh"
 
+#: app/routes/($lang).events.aipictors-4th-anniversary/anniversary-4th-labels.ts
+msgctxt "4th anniversary stats"
+msgid "{count} 種類"
+msgstr "{count} mô hình"
+
 #: app/components/login-dialog-content.tsx
 msgid "コピーできませんでした。"
 msgstr "Không thể sao chép."
@@ -13163,8 +13254,7 @@ msgctxt "meta"
 msgid "リクエストの詳細"
 msgstr "Chi tiết đặt hàng"
 
-#: app/routes/($lang)._main._index/components/home-header-not-logged-in-menu.tsx
-#: app/routes/($lang)._main._index/components/user-navigation-menu-content.tsx
+#: app/components/locale-switcher.tsx
 msgid "言語/Language"
 msgstr "Ngôn ngữ/Language"
 
@@ -14284,6 +14374,11 @@ msgstr "Phát từ đầu có âm thanh"
 msgid "欲しい機能が増えたら"
 msgstr "Các tính năng tôi muốn thêm"
 
+#: app/routes/($lang).events.aipictors-4th-anniversary/anniversary-4th-labels.ts
+msgctxt "4th anniversary stats"
+msgid "いちばん見られた作品"
+msgstr "Tác phẩm được xem nhiều nhất"
+
 #: app/routes/($lang).requests.open.$id/route.tsx
 msgid "採用する"
 msgstr "Chọn"
@@ -15107,6 +15202,11 @@ msgstr "Xu & Hỗ trợ"
 msgid "ログインして Discord と連携すると、サーバーの名前の横にレベルや実績のバッジが表示されます。"
 msgstr "Đăng nhập và liên kết với Discord để hiển thị cấp độ và huy hiệu thành tích bên cạnh tên bạn trong máy chủ."
 
+#: app/routes/($lang).events.aipictors-4th-anniversary/anniversary-4th-labels.ts
+msgctxt "4th anniversary stats"
+msgid "作られたスタンプ"
+msgstr "Sticker đã tạo"
+
 #: app/components/feed-load-error.tsx
 msgid "このページに作品はありません。"
 msgstr "Không có tác phẩm nào trên trang này."
@@ -15231,6 +15331,11 @@ msgstr "Giới hạn độ tuổi"
 #: app/routes/($lang)._main.plus._index/utils/to-pass-features.ts
 msgid "同時に{concurrentTasks}件まで生成"
 msgstr "Tạo đồng thời tối đa {concurrentTasks} lượt"
+
+#: app/routes/($lang).events.aipictors-4th-anniversary/anniversary-4th-labels.ts
+msgctxt "4th anniversary stats"
+msgid "コメント（スタンプを含む）"
+msgstr "Bình luận (bao gồm sticker)"
 
 #: app/components/works-index/reading-works-config.ts
 msgid "気に入ったお話には、いいねで感想を伝えてみましょう！"
@@ -15687,6 +15792,10 @@ msgstr "Dành cho các mô hình tạo nhanh (có tên chứa turbo, lightning, 
 msgid "苦手なタグやユーザーはミュートすると一覧に出なくなります。"
 msgstr "Tắt tiếng các thẻ và người dùng bạn không thích để ẩn khỏi danh sách."
 
+#: app/components/home-international-hero.tsx
+msgid "日本発の AI アートのコミュニティ"
+msgstr "Cộng đồng nghệ thuật AI từ Nhật Bản"
+
 #: app/components/genre-works/genre-works-config.ts
 msgid "これまでに人気の R18 AIフォト"
 msgstr "Ảnh AI R18 được yêu thích nhất"
@@ -15698,6 +15807,10 @@ msgstr "Không có chủ đề trùng trong 1 năm qua"
 #: app/components/search/sensitive-keyword-warning.tsx
 msgid "設定はブラウザのローカルストレージに保存されます"
 msgstr "Cài đặt sẽ được lưu trong bộ nhớ cục bộ của trình duyệt"
+
+#: app/components/home-international-hero.tsx
+msgid "クレジットカードは不要です。プランは月 480 円（{price}）から、最初の月は半額です。"
+msgstr "Không cần thẻ tín dụng. Gói chỉ từ ¥480/tháng ({price}), giảm nửa giá cho tháng đầu tiên."
 
 #: app/routes/($lang)._main.plus._index/components/pass-plan-description.tsx
 msgid "準備中"
@@ -15765,6 +15878,11 @@ msgstr "Việc tạo ảnh sẽ tốn xu. Xu premium không dùng để tạo �
 msgid "長く保存"
 msgstr "Lưu giữ lâu hơn"
 
+#: app/routes/($lang).events.aipictors-4th-anniversary/anniversary-4th-labels.ts
+msgctxt "4th anniversary stats"
+msgid "2026年"
+msgstr "Năm 2026"
+
 #: app/routes/($lang).settings.sticker/components/my-sticker-dialog.tsx
 #: app/routes/($lang).settings.sticker/components/my-stickers-list.tsx
 msgid "タイトルなし"
@@ -15784,6 +15902,10 @@ msgstr "Xóa tìm kiếm"
 #: app/routes/($lang)._main.themes.new/route.tsx
 msgid "立てられる条件: アカウント作成から 7 日以上・作品を 3 件以上公開。1 か月に 20 件・開催中と開催予定は 5 件まで。通報が重なったお題は運営が確認するまで非表示になります。"
 msgstr "Điều kiện tạo: tạo tài khoản từ 7 ngày trở lên & có ít nhất 3 tác phẩm công khai. Tối đa 20 chủ đề/tháng, 5 chủ đề đang & sắp diễn ra cùng lúc. Chủ đề bị báo cáo nhiều sẽ bị ẩn cho đến khi ban quản trị xem xét."
+
+#: app/routes/($lang)._main._index/components/home-quick-preview-bar.tsx
+msgid "最新のお知らせを見る"
+msgstr "Xem thông báo mới nhất"
 
 #: app/utils/leave-survey.ts
 msgid "投稿・交流の場がある"
@@ -16214,6 +16336,7 @@ msgstr "Tham gia sự kiện này (đăng)"
 msgid "非公開に戻しますか？"
 msgstr "Chuyển về riêng tư?"
 
+#: app/routes/($lang)._main._index/components/home-header-not-logged-in-menu.tsx
 #: app/routes/($lang)._main._index/components/user-navigation-menu-content.tsx
 msgid "テーマ変更"
 msgstr "Đổi chủ đề"
@@ -16264,6 +16387,11 @@ msgstr "Giảm 50% tháng đầu"
 msgctxt "Hidden"
 msgid "隠し付き"
 msgstr "Bị ẩn"
+
+#: app/routes/($lang).events.aipictors-4th-anniversary/anniversary-4th-labels.ts
+msgctxt "4th anniversary stats"
+msgid "画像"
+msgstr "Hình ảnh"
 
 #: app/routes/($lang)._main.new.tags._index/components/new-follow-tags-form.tsx
 msgid "気になるタグをタップしてね！"
@@ -17377,6 +17505,11 @@ msgstr "Bạn cần đăng nhập để xem các series yêu thích của mình.
 #: app/utils/leave-survey.ts
 msgid "例: イベント用に10枚作った。新しいモデルが来たらまた入りたい"
 msgstr "VD: Đã tạo 10 hình ảnh cho một sự kiện; tôi muốn quay lại khi có các mô hình mới"
+
+#: app/routes/($lang).events.aipictors-4th-anniversary/anniversary-4th-labels.ts
+msgctxt "4th anniversary stats"
+msgid "2025年（7〜12月）"
+msgstr "Năm 2025 (Tháng 7–12)"
 
 #: app/routes/($lang).events.aipictors-4th-anniversary/route.tsx
 msgid "生成（累計）"
@@ -18594,6 +18727,7 @@ msgstr "Hiển thị kèm tác phẩm"
 
 #: app/components/achievements/achievement-watcher.tsx
 #: app/components/book-reader/book-reader.tsx
+#: app/components/locale-suggestion.tsx
 #: app/components/member-thanks-banner.tsx
 #: app/components/mosaic-editor.tsx
 #: app/components/referral/referral-watcher.tsx
@@ -20872,6 +21006,10 @@ msgstr "Đang kiểm tra hình ảnh (còn {0} ảnh)"
 msgid "ja"
 msgstr "vi"
 
+#: app/components/home-international-hero.tsx
+msgid "モデルを選び、英語でプロンプトを書けば、数秒で画像ができます。プロンプト付きの作品を見て、気に入った設定を使い回し、自分の作品も投稿できます。コメントは自動で翻訳されます。"
+msgstr "Chọn mô hình, viết prompt bằng tiếng Anh và bạn sẽ có ảnh trong vài giây. Xem các tác phẩm có kèm prompt, sử dụng lại các cài đặt bạn thích và đăng tác phẩm của riêng mình. Bình luận được dịch tự động."
+
 #: app/routes/($lang).settings/utils/support-receive-status.ts
 msgid "すべての推しを受け付けています"
 msgstr "Đang nhận mọi ủng hộ"
@@ -22079,6 +22217,11 @@ msgstr "Còn {minutes} phút nữa là hết hạn"
 msgid "割引・キャンペーン"
 msgstr "Giảm giá / Chiến dịch"
 
+#: app/routes/($lang).events.aipictors-4th-anniversary/anniversary-4th-labels.ts
+msgctxt "4th anniversary stats"
+msgid "達成された実績"
+msgstr "Thành tích đã đạt"
+
 #: app/routes/($lang)._main.users._index/components/user-search-list.tsx
 msgid "50件"
 msgstr "50 mục"
@@ -22364,6 +22507,11 @@ msgstr "Aipictors là trang web giúp bạn đăng, tạo ảnh AI và ủng h�
 #: app/routes/($lang)._main.$user.albums.$album._index/components/album-article-editor-dialog.tsx
 msgid "一覧や共有時に表示されるカバーです。R18 部分は含めないでください。"
 msgstr "Ảnh bìa này sẽ hiển thị ở danh sách và khi chia sẻ. Vui lòng không chứa nội dung R18."
+
+#: app/routes/($lang).events.aipictors-4th-anniversary/anniversary-4th-labels.ts
+msgctxt "4th anniversary stats"
+msgid "海外"
+msgstr "Nước ngoài"
 
 #: app/routes/($lang).settings.account.withdrawal/components/withdraw-account-form.tsx
 msgid "退会処理に失敗しました"
@@ -23006,6 +23154,7 @@ msgctxt "Special Frame Gacha"
 msgid "スペシャル枠ガチャ"
 msgstr "Gacha khung đặc biệt"
 
+#: app/routes/($lang)._main._index/components/home-header-not-logged-in-menu.tsx
 #: app/routes/($lang)._main._index/components/user-navigation-menu-content.tsx
 msgid "デバイスモード使用"
 msgstr "Sử dụng chế độ thiết bị"
@@ -23560,6 +23709,11 @@ msgstr "Duyệt thẻ"
 msgctxt "Wed"
 msgid "水"
 msgstr "T4"
+
+#: app/routes/($lang).events.aipictors-4th-anniversary/anniversary-4th-labels.ts
+msgctxt "4th anniversary stats"
+msgid "この1年で投稿された作品"
+msgstr "Tác phẩm đã đăng trong năm qua"
 
 #: app/utils/leave-survey.ts
 msgid "コイン・特典のため"
@@ -24192,8 +24346,8 @@ msgstr "Có các gói Lite, Standard và Premium!"
 
 #: app/routes/($lang)._main._index/components/home-header-not-logged-in-menu.tsx
 #: app/routes/($lang)._main._index/components/user-navigation-menu-content.tsx
-msgid "言語変更"
-msgstr "Đổi ngôn ngữ"
+#~ msgid "言語変更"
+#~ msgstr "Đổi ngôn ngữ"
 
 #: app/routes/($lang).events.aipictors-4th-anniversary/route.tsx
 msgid "お祝いのイラスト、4年間の思い出、これからの創作など、どんな作品でも大歓迎です。期間中に投稿すると限定実績「4周年の記念作品」も手に入ります。"
@@ -24265,6 +24419,11 @@ msgstr "Đăng tác phẩm"
 #: app/routes/($lang)._main.themes.proposals._index/components/theme-proposal-report-dialog.tsx
 msgid "お題提案を通報しました。ご協力ありがとうございます。"
 msgstr "Đã báo cáo đề xuất chủ đề. Cảm ơn bạn đã hợp tác."
+
+#: app/routes/($lang).events.aipictors-4th-anniversary/anniversary-4th-labels.ts
+msgctxt "4th anniversary stats"
+msgid "毎日のお題"
+msgstr "Chủ đề hàng ngày"
 
 #. placeholder {0}: props.detail.source.label
 #: app/routes/($lang)._main.models.$model/components/ai-model-detail-section.tsx
@@ -24727,6 +24886,11 @@ msgstr "Mặt hoặc tay bị biến dạng"
 msgid "生成スタイル"
 msgstr "Kiểu tạo"
 
+#: app/routes/($lang).events.aipictors-4th-anniversary/anniversary-4th-labels.ts
+msgctxt "4th anniversary stats"
+msgid "2025年"
+msgstr "Năm 2025"
+
 #: app/routes/($lang)._main.help._index/components/help-faq-page.tsx
 msgid "質問を検索（例: 解約、コイン 期限、R18）"
 msgstr "Tìm kiếm câu hỏi (ví dụ: hủy, hạn của xu, R18)"
@@ -25097,6 +25261,7 @@ msgstr "Vui lòng cho biết cụ thể (tính năng còn thiếu, số tiền b
 msgid "コインでクリエイターを「推し」て応援"
 msgstr "Dùng xu để “ủng hộ” nhà sáng tạo"
 
+#: app/routes/($lang)._main._index/components/home-header-not-logged-in-menu.tsx
 #: app/routes/($lang)._main._index/components/user-navigation-menu-content.tsx
 msgid "その他のカラー"
 msgstr "Màu khác"
@@ -25380,6 +25545,11 @@ msgstr "Không thể tải bảng xếp hạng đóng góp"
 #: app/routes/($lang)._main._index/components/home-view-mode-toggles.tsx
 msgid "ページごとに表示"
 msgstr "Hiển thị theo trang"
+
+#: app/routes/($lang).events.aipictors-4th-anniversary/anniversary-4th-labels.ts
+msgctxt "4th anniversary stats"
+msgid "動画"
+msgstr "Video"
 
 #: app/routes/($lang)._main.help._index/components/help-sections.ts
 msgid "安心して頼めるね"
@@ -26001,6 +26171,11 @@ msgstr "Nhấn vào sẽ mở trang thành tích của bạn"
 msgid "トリガーワード"
 msgstr "Từ kích hoạt"
 
+#: app/routes/($lang).events.aipictors-4th-anniversary/anniversary-4th-labels.ts
+msgctxt "4th anniversary stats"
+msgid "フォロー"
+msgstr "Theo dõi"
+
 #: app/routes/($lang)._main.login/components/login-form.tsx
 msgid "Aipictorsを引き続き楽しんでください！🎊"
 msgstr "Hãy tiếp tục tận hưởng Aipictors nhé! 🎊"
@@ -26423,6 +26598,10 @@ msgstr "Vui lòng nhập theo giờ Nhật Bản. Thời gian lưu cũng sẽ đ
 msgid "同じ月のお題は1人5件まで提案できます。同じ月に3件採用された方は、ほかの方の案がある日はその案に譲ります。"
 msgstr "Mỗi người có thể đề xuất tối đa 5 chủ đề trong cùng một tháng. Nếu có 3 đề xuất của bạn được chọn trong tháng, bạn sẽ nhường quyền cho đề xuất của người khác vào những ngày có trùng đề xuất."
 
+#: app/components/home-international-hero.tsx
+msgid "AI アートを見る"
+msgstr "Xem nghệ thuật AI"
+
 #: app/routes/($lang)._main.help._index/components/help-sections.ts
 msgid "コメントにはスタンプも送れます。よく使うスタンプはコメント欄に固定できます。"
 msgstr "Bạn cũng có thể gửi sticker trong bình luận. Sticker hay dùng có thể ghim vào khung bình luận."
@@ -26628,6 +26807,7 @@ msgstr "Có thể đặt lịch đăng và chọn công khai prompt"
 msgid "オンにすると、プレミアムコイン・フリーコインとも、だれもあなたを推せなくなります。これまでに受け取った分はそのままです。"
 msgstr "Khi bật, không ai có thể ủng hộ bạn bằng xu premium hoặc xu miễn phí. Phần đã nhận trước đó vẫn giữ nguyên."
 
+#: app/routes/($lang)._main._index/components/home-header-not-logged-in-menu.tsx
 #: app/routes/($lang)._main._index/components/user-navigation-menu-content.tsx
 msgid "ライト"
 msgstr "Sáng"
@@ -26805,6 +26985,10 @@ msgstr "Đã thêm prompt của tác phẩm này. Nhấn \"Tạo\" để tạo �
 msgid "動画を再生"
 msgstr "Phát video"
 
+#: app/components/home-international-hero.tsx
+msgid "プロンプト付きの AI 作品"
+msgstr "Tác phẩm AI kèm prompt"
+
 #: app/lib/achievements/achievement-level-tier.ts
 #: app/lib/achievements/achievement-ui.ts
 msgid "ゴールド"
@@ -26966,6 +27150,16 @@ msgstr "Dấu trang"
 #: app/routes/($lang)._main.help._index/components/help-parts.tsx
 msgid "通報とブロック"
 msgstr "Báo cáo và chặn"
+
+#: app/routes/($lang).events.aipictors-4th-anniversary/anniversary-4th-labels.ts
+msgctxt "4th anniversary stats"
+msgid "いいね"
+msgstr "Lượt thích"
+
+#: app/routes/($lang).events.aipictors-4th-anniversary/anniversary-4th-labels.ts
+msgctxt "4th anniversary views"
+msgid "{count} 回"
+msgstr "{count} lượt xem"
 
 #: app/lib/requests-api.ts
 msgid "金額は 100〜100,000 コインで指定してください"
@@ -27241,6 +27435,11 @@ msgstr "Tác phẩm có dấu “P” được công khai prompt. Bài đăng tu
 #: app/routes/($lang)._main.$user.albums.$album._index/components/album-work-list.tsx
 msgid "R18 の作品です"
 msgstr "Tác phẩm R18"
+
+#: app/routes/($lang).events.aipictors-4th-anniversary/anniversary-4th-labels.ts
+msgctxt "4th anniversary stats"
+msgid "小説"
+msgstr "Truyện"
 
 #: app/routes/($lang).events.aipictors-4th-anniversary/route.tsx
 msgid "登録した人（累計）"
@@ -27558,6 +27757,7 @@ msgctxt "Model List"
 msgid "モデル一覧"
 msgstr "Danh sách mô hình"
 
+#: app/root.tsx
 #: app/routes/($lang)._main._index/components/home-notifications-menu.tsx
 #: app/routes/($lang)._main._index/components/home-notifications-panel.tsx
 #: app/routes/($lang)._main.notifications/components/notification-list-contents.tsx
@@ -28014,6 +28214,11 @@ msgstr "Chạm để bắt đầu"
 #: app/routes/($lang)._main.new.image/components/post-form-item-advertising.tsx
 msgid "作品のタイトル"
 msgstr "Tiêu đề tác phẩm"
+
+#: app/routes/($lang).events.aipictors-4th-anniversary/anniversary-4th-labels.ts
+msgctxt "4th anniversary stats"
+msgid "生成機で使われたモデル（2025年7月〜）"
+msgstr "Mô hình được sử dụng trong trình tạo (từ tháng 7/2025)"
 
 #: app/utils/leave-survey.ts
 msgid "絵の品質"
@@ -28897,6 +29102,10 @@ msgstr "Tác phẩm R18"
 msgid "見下ろし"
 msgstr "Từ trên xuống"
 
+#: app/components/home-international-hero.tsx
+msgid "登録メンバー"
+msgstr "thành viên đã đăng ký"
+
 #: app/routes/events.wakiaiai/route.tsx
 msgid "クラウドファンディング応援スポンサーさま✨"
 msgstr "Nhà tài trợ ủng hộ qua gọi vốn cộng đồng✨"
@@ -29318,6 +29527,7 @@ msgstr "Chỉnh sửa gói"
 msgid "おかえりなさい！はじめての方も、ようこそAipictorsへ！"
 msgstr "Chào mừng bạn trở lại! Nếu là người mới, chào mừng bạn đến với Aipictors!"
 
+#: app/components/home-international-hero.tsx
 #: app/components/plus-upsell-card.tsx
 #: app/routes/($lang)._main.generation.about/components/generation-about-plan-section.tsx
 #: app/routes/($lang)._main.help._index/components/help-sections.ts
@@ -29511,6 +29721,7 @@ msgstr "Bỏ theo dõi"
 msgid "あなたのページを作りましょう。名前だけ決めれば、ほかはあとからでOK。"
 msgstr "Hãy tạo trang của bạn. Chỉ cần chọn tên, các phần khác có thể cập nhật sau."
 
+#: app/routes/($lang)._main._index/components/home-header-not-logged-in-menu.tsx
 #: app/routes/($lang)._main._index/components/user-navigation-menu-content.tsx
 msgid "ダーク"
 msgstr "Tối"
@@ -29731,6 +29942,11 @@ msgctxt "meta"
 msgid "タグミュート設定"
 msgstr "Cài đặt ẩn thẻ"
 
+#: app/routes/($lang).events.aipictors-4th-anniversary/anniversary-4th-labels.ts
+msgctxt "4th anniversary stats"
+msgid "2023年"
+msgstr "Năm 2023"
+
 #: app/routes/($lang).settings.support-received/components/support-received-summary-page.tsx
 msgid "フリー応援を受け取り"
 msgstr "Đã nhận ủng hộ miễn phí"
@@ -29828,6 +30044,11 @@ msgstr "Các tác phẩm có chứa yếu tố bạo lực nhẹ hoặc nội du
 #: app/routes/($lang).settings.advertisements/_components/setting-advertisements-form.tsx
 msgid "リンクURL"
 msgstr "URL liên kết"
+
+#: app/routes/($lang).events.aipictors-4th-anniversary/anniversary-4th-labels.ts
+msgctxt "4th anniversary stats"
+msgid "コラム"
+msgstr "Chuyên mục"
 
 #: app/components/works-index/reading-works-config.ts
 msgid "R18 AI小説の一覧"
@@ -30201,6 +30422,11 @@ msgstr "Viền ngoài"
 #: app/routes/($lang)._main.rankings._index/components/ranking-user-list.tsx
 msgid "投稿作品の最大いいね数によってランキングされています"
 msgstr "Được xếp hạng theo số lượt thích cao nhất của bài đăng"
+
+#: app/routes/($lang).events.aipictors-4th-anniversary/anniversary-4th-labels.ts
+msgctxt "4th anniversary stats"
+msgid "直近1年"
+msgstr "1 năm gần nhất"
 
 #: app/components/pictor-run/pictor-run-overlay.tsx
 msgid "ハート {hearts}"
@@ -30582,6 +30808,11 @@ msgstr "Ghim"
 msgctxt "Event Overview"
 msgid "イベント概要"
 msgstr "Tổng quan sự kiện"
+
+#: app/routes/($lang).events.aipictors-4th-anniversary/anniversary-4th-labels.ts
+msgctxt "4th anniversary stats"
+msgid "スタンプが使われた回数"
+msgstr "Số lần sử dụng sticker"
 
 #: app/routes/($lang)._main.terms/route.tsx
 msgid "重要なお知らせ"
@@ -31958,6 +32189,10 @@ msgstr "Sẽ chốt và chuyển khoản vào ngày {closeDays} hàng tháng."
 msgid "ユーザーが主催する投稿企画の一覧です。テーマに合わせて描いて、企画のタグを付けて投稿すると参加できます。"
 msgstr "Danh sách sự kiện do người dùng tổ chức. Hãy vẽ theo chủ đề, gắn thẻ sự kiện và đăng bài để tham gia."
 
+#: app/routes/($lang)._main._index/components/home-header-not-logged-in-menu.tsx
+msgid "ログインして、カラーの設定を変更してみましょう！"
+msgstr "Đăng nhập để thay đổi cài đặt màu sắc!"
+
 #: app/routes/($lang)._main.posts.$post._index/components/work-promotion-button.tsx
 msgid "宣伝する"
 msgstr "Quảng bá"
@@ -32114,6 +32349,11 @@ msgstr "Các mục hồ sơ"
 #: app/components/requests/user-request-plans-section.tsx
 msgid "内容を自由に決めてリクエスト"
 msgstr "Đặt hàng với nội dung tùy chọn"
+
+#: app/routes/($lang).events.aipictors-4th-anniversary/anniversary-4th-labels.ts
+msgctxt "4th anniversary stats"
+msgid "2024年"
+msgstr "Năm 2024"
 
 #: app/routes/($lang).settings.sticker/components/my-sticker-dialog.tsx
 msgid "広場からも消え、ほかの人も新しく追加できなくなります。元に戻せません。"

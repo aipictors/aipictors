@@ -1,3 +1,4 @@
+import { useLingui } from "@lingui/react/macro"
 import { Button } from "~/components/ui/button"
 import {
   Popover,
@@ -12,8 +13,9 @@ type Props = {
   tag: string
 }
 
-export function TagActionOther (props: Props) {
+export function TagActionOther(props: Props) {
   const location = useLocation()
+  const { t } = useLingui()
 
   // センシティブページかどうかを判定
   const isSensitivePage = location.pathname.includes("/r/")
@@ -28,7 +30,7 @@ export function TagActionOther (props: Props) {
   return (
     <Popover>
       <PopoverTrigger asChild>
-        <Button size={"icon"} variant="secondary" aria-label="その他の操作">
+        <Button size={"icon"} variant="secondary" aria-label={t`その他の操作`}>
           <EllipsisIcon className="h-4 w-4" />
         </Button>
       </PopoverTrigger>

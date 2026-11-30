@@ -13,8 +13,8 @@ import { Avatar, AvatarFallback, AvatarImage } from "~/components/ui/avatar"
 import { Button } from "~/components/ui/button"
 import { useContentText } from "~/hooks/use-content-text"
 import { Link } from "~/lib/app/locale-router"
-import { DEFAULT_LOCALE } from "~/lib/i18n/locales"
 import { cn } from "~/lib/utils"
+import { toWeekDayNames } from "~/utils/week-day-names"
 import { getJstDate } from "~/utils/jst-date"
 import { toResizedImageUrl } from "~/utils/resized-image-url"
 
@@ -22,6 +22,7 @@ type ThemeHeroTheme = {
   id: string
   title: string
   enTitle?: string | null
+  titleTranslations?: readonly { locale: string; text: string }[] | null
   year: number
   month: number
   day: number
@@ -46,9 +47,6 @@ type Props = {
   onNextDay: () => void
 }
 
-const WEEK_DAYS_JA = ["日", "月", "火", "水", "木", "金", "土"]
-const WEEK_DAYS_EN = ["Sun", "Mon", "Tue", "Wed", "Thu", "Fri", "Sat"]
-
 /**
  * お題ページの一番上に出す、表示中のお題の大きなカード
  */
@@ -56,15 +54,17 @@ export function ThemeHero(props: Props) {
   const { t: tl, i18n } = useLingui()
   const content = useContentText()
   const themeTitle = props.theme
-    ? content.tag(props.theme.title, props.theme.enTitle)
+    ? content.tag(
+        props.theme.title,
+        props.theme.enTitle,
+        props.theme.titleTranslations,
+      )
     : null
   const themeNote = content.text(props.theme?.note)
 
   const weekDay = new Date(props.year, props.month - 1, props.day).getDay()
   const { month, day } = props
-  const weekDayText = (
-    i18n.locale === DEFAULT_LOCALE ? WEEK_DAYS_JA : WEEK_DAYS_EN
-  )[weekDay]
+  const weekDayText = toWeekDayNames(i18n.locale)[weekDay]
 
   const dateLabel = tl`${month}月${day}日（${weekDayText}）`
 

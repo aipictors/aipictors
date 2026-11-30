@@ -168,7 +168,7 @@ export function HomeQuickPreviewBar(props: Props) {
                   {firstEvent.status === "ONGOING" ? tl`開催中` : tl`予定`}
                 </Badge>
                 <span className="line-clamp-1 min-w-0 flex-1 text-sm">
-                  {t.text(firstEvent.title) || "See the event"}
+                  {t.text(firstEvent.title) || tl`イベントを見る`}
                 </span>
               </div>
               <div className="mt-0.5 hidden truncate text-[11px] text-muted-foreground md:block">
@@ -245,7 +245,7 @@ export function HomeQuickPreviewBar(props: Props) {
                   className="px-1.5 py-0 text-[10px]"
                 />
                 <span className="line-clamp-1 flex-1 text-sm">
-                  {t.text(firstRelease.title) || "See the latest news"}
+                  {t.text(firstRelease.title) || tl`最新のお知らせを見る`}
                 </span>
               </div>
               <div className="mt-0.5 hidden text-[11px] text-muted-foreground md:block">

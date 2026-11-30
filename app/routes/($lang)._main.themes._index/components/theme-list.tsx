@@ -115,7 +115,9 @@ export function ThemeList(props: Props) {
               ? (theme?.firstWork?.smallThumbnailImageURL ?? null)
               : null
           const title =
-            isHidden || !theme ? null : content.tag(theme.title, theme.enTitle)
+            isHidden || !theme
+              ? null
+              : content.tag(theme.title, theme.enTitle, theme.titleTranslations)
 
           return (
             <div

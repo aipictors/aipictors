@@ -31,7 +31,10 @@ import { AchievementBadge } from "~/components/achievements/achievement-badge"
 import { Button } from "~/components/ui/button"
 import { config, META } from "~/config"
 import { AuthContext } from "~/contexts/auth-context"
-import { useContentText } from "~/hooks/use-content-text"
+import {
+  toAnniversaryLabel,
+  toAnniversaryValue,
+} from "~/routes/($lang).events.aipictors-4th-anniversary/anniversary-4th-labels"
 import { Link } from "~/lib/app/locale-router"
 import {
   DEFAULT_LOCALE,
@@ -161,7 +164,6 @@ const LIMITED_ACHIEVEMENTS = [
  * Aipictors 4 周年の特設ページ（4 年分のデータ・記念作品・期間限定の実績）
  */
 export default function Aipictors4thAnniversary() {
-  const t = useContentText()
   const { t: tl, i18n } = useLingui()
   const isDefaultLocale = i18n.locale === DEFAULT_LOCALE
   const data = useLoaderData<typeof loader>()
@@ -248,7 +250,7 @@ export default function Aipictors4thAnniversary() {
                     className="min-w-0 rounded-2xl bg-violet-950/45 p-2.5 ring-1 ring-white/20 md:p-3"
                   >
                     <div className="truncate text-[10px] text-white/75 md:text-[11px]">
-                      {t.value(item.label, item.enLabel)}
+                      {toAnniversaryLabel(i18n, item.label, item.enLabel)}
                     </div>
                     <div className="font-black text-sm sm:text-lg md:text-2xl">
                       <CountUp value={item.value} />
@@ -322,7 +324,7 @@ export default function Aipictors4thAnniversary() {
               >
                 <div className="-right-6 -top-6 absolute size-20 rounded-full bg-gradient-to-br from-fuchsia-400/20 to-violet-400/20 transition duration-500 group-hover:scale-150" />
                 <div className="text-muted-foreground text-xs">
-                  {t.value(item.label, item.enLabel)}
+                  {toAnniversaryLabel(i18n, item.label, item.enLabel)}
                 </div>
                 <div className="mt-1 bg-gradient-to-r from-violet-600 to-pink-500 bg-clip-text font-black text-transparent text-xl tabular-nums md:text-2xl lg:text-3xl">
                   {item.value >= 100_000_000 ? (
@@ -501,7 +503,7 @@ export default function Aipictors4thAnniversary() {
                 <ShareBarsTabs
                   tabs={stats.generationModels.map((group) => ({
                     key: group.key,
-                    label: t.value(group.label, group.enLabel),
+                    label: toAnniversaryLabel(i18n, group.label, group.enLabel),
                     items: group.items,
                   }))}
                   unit={isDefaultLocale ? "回" : ""}
@@ -514,7 +516,7 @@ export default function Aipictors4thAnniversary() {
                 <ShareBarsTabs
                   tabs={stats.postedModels.map((group) => ({
                     key: group.key,
-                    label: t.value(group.label, group.enLabel),
+                    label: toAnniversaryLabel(i18n, group.label, group.enLabel),
                     items: group.items,
                   }))}
                   unit={isDefaultLocale ? "作品" : ""}
@@ -558,7 +560,7 @@ export default function Aipictors4thAnniversary() {
               <ChartCard title={tl`作品の種類`}>
                 <StackedShare
                   items={stats.workTypes.map((item, index) => ({
-                    label: t.value(item.label, item.enLabel),
+                    label: toAnniversaryLabel(i18n, item.label, item.enLabel),
                     share: item.share,
                     className: STACK_COLORS[index % STACK_COLORS.length] ?? "",
                   }))}
@@ -590,7 +592,7 @@ export default function Aipictors4thAnniversary() {
               >
                 <StackedShare
                   items={stats.countries.map((item, index) => ({
-                    label: t.value(item.label, item.enLabel),
+                    label: toAnniversaryLabel(i18n, item.label, item.enLabel),
                     share: item.share,
                     className: STACK_COLORS[index % STACK_COLORS.length] ?? "",
                   }))}
@@ -616,10 +618,10 @@ export default function Aipictors4thAnniversary() {
                   className="hover:-translate-y-1 rounded-2xl border bg-gradient-to-br from-fuchsia-50 to-violet-50 p-4 transition hover:shadow-lg dark:from-fuchsia-950/40 dark:to-violet-950/40"
                 >
                   <div className="text-muted-foreground text-xs">
-                    {t.value(item.label, item.enLabel)}
+                    {toAnniversaryLabel(i18n, item.label, item.enLabel)}
                   </div>
                   <div className="mt-1 font-bold text-xl">
-                    {t.value(item.value, item.enValue)}
+                    {toAnniversaryValue(i18n, item.value, item.enValue)}
                   </div>
                 </Reveal>
               ))}
@@ -907,8 +909,7 @@ function TagCloud(props: {
   }[]
   thumbnails: Record<string, { workId: string; thumbnail: string }>
 }) {
-  const t = useContentText()
-  const { t: tl } = useLingui()
+  const { t: tl, i18n } = useLingui()
   const [selected, setSelected] = useState(props.groups[0]?.key ?? "")
   const group =
     props.groups.find((item) => item.key === selected) ?? props.groups[0]
@@ -935,7 +936,7 @@ function TagCloud(props: {
                 : "hover:bg-muted",
             )}
           >
-            {t.value(item.label, item.enLabel)}
+            {toAnniversaryLabel(i18n, item.label, item.enLabel)}
           </button>
         ))}
       </div>

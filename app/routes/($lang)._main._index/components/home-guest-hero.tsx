@@ -10,7 +10,7 @@ import { DEFAULT_LOCALE } from "~/lib/i18n/locales"
 
 /**
  * はじめて来た人に、何のサイトかと最初にできることを伝える（ログインしていない人だけ）
- * 英語のページには専用の入口（HomeEnglishHero）があるので出さない。
+ * 英語のページには専用の入口（HomeInternationalHero）があるので出さない。
  * 出す・隠すは html の data-aip-auth（描画前に head のスクリプトが入れる）で切り替える。
  * ログインの確認を待ってから消すと、ログイン中の人の画面が毎回ずれるため
  */

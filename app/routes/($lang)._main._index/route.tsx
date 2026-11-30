@@ -7,7 +7,7 @@ import type {
 import { useLoaderData } from "@remix-run/react"
 import { useId, useState } from "react"
 import { AppAnimatedTabs } from "~/components/app/app-animated-tabs"
-import { HomeEnglishHero } from "~/components/home-english-hero"
+import { HomeInternationalHero } from "~/components/home-international-hero"
 import { Tabs } from "~/components/ui/tabs"
 import { WorkViewerDialog } from "~/components/work/lazy-work-viewer-dialog"
 import { META } from "~/config"
@@ -103,7 +103,7 @@ export function HomeIndexPage(props: HomeIndexPageProps = {}) {
         onValueChange={handleTabChange}
         className="space-y-3"
       >
-        <HomeEnglishHero />
+        <HomeInternationalHero />
         {currentTab === "home" && !isRankingOpen && <HomeGuestHero />}
         {/* ヘッダー部分: タブ */}
         <div className="-mx-4 bg-background/98 px-4 py-1">

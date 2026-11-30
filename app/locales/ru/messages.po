@@ -104,6 +104,10 @@ msgstr "ID пользователя должен содержать латинс
 msgid "備考を編集"
 msgstr "Редактировать примечание"
 
+#: app/components/home-international-hero.tsx
+msgid "毎日の無料の生成枚数"
+msgstr "бесплатных изображений каждый день"
+
 #: app/components/genre-works/genre-works-config.ts
 msgid "雲の上のお城"
 msgstr "Замок над облаками"
@@ -301,6 +305,11 @@ msgstr "Бонус за первую генерацию или публикац�
 #: app/routes/($lang).settings.points/components/purchase-premium-coins-dialog.tsx
 msgid "はじめての購入は2倍！買った枚数と同じだけおまけ（最大{0}枚）"
 msgstr "Удвоение при первой покупке! Бонус равен купленным монетам (до {0})"
+
+#: app/routes/($lang).events.aipictors-4th-anniversary/anniversary-4th-labels.ts
+msgctxt "4th anniversary stats"
+msgid "いちばん長い連続ログイン"
+msgstr "Самая длинная серия входов"
 
 #: app/components/requests/requests-hub-nav.tsx
 msgid "募集"
@@ -602,6 +611,11 @@ msgstr "Не удалось загрузить историю генераций
 msgid "プランの管理"
 msgstr "Управление тарифом"
 
+#: app/routes/($lang).events.aipictors-4th-anniversary/anniversary-4th-labels.ts
+msgctxt "4th anniversary stats"
+msgid "4年間"
+msgstr "Все 4 года"
+
 #: app/routes/($lang)._main._index/components/home-notifications-panel.tsx
 msgid "通知の履歴をすべて見る"
 msgstr "Посмотреть всю историю уведомлений"
@@ -791,6 +805,11 @@ msgstr "{day}.{month} ({weekDayText})"
 #: app/routes/($lang).generation._index/components/scene-3d/scene-3d-editor.tsx
 msgid "あおり"
 msgstr "Снизу"
+
+#: app/routes/($lang).events.aipictors-4th-anniversary/anniversary-4th-labels.ts
+msgctxt "4th anniversary stats"
+msgid "日本"
+msgstr "Япония"
 
 #: app/routes/($lang).generation._index/components/generation-side-tabs-view/generation-coin-history-tab.tsx
 msgid "Gemini Nano Banana 2"
@@ -1198,6 +1217,10 @@ msgstr "Получить монеты за поддержку"
 #: app/routes/($lang).settings.account.withdrawal/components/account-leave-flow.tsx
 msgid "作品・コイン・パスなどのデータは消えません。もう一度ログインすれば、いつでも元に戻せます（停止する前に非公開だった作品は非公開のまま）"
 msgstr "Ваши работы, монеты и допуски не будут удалены. Войдите в аккаунт снова, чтобы все восстановить (приватные работы останутся приватными)"
+
+#: app/components/home-international-hero.tsx
+msgid "アニメ風の AI アートを無料で生成して、好きな人たちと共有しよう"
+msgstr "Генерируйте аниме ИИ-арт бесплатно и делитесь с теми, кому это нравится"
 
 #: app/components/mosaic-editor.tsx
 #: app/components/requests/request-ui.tsx
@@ -1737,6 +1760,11 @@ msgstr "SVG-файлы и другие материалы"
 msgid "レジェンド"
 msgstr "Легенда"
 
+#: app/routes/($lang).events.aipictors-4th-anniversary/anniversary-4th-labels.ts
+msgctxt "4th anniversary stats"
+msgid "ブックマーク"
+msgstr "Закладки"
+
 #: app/components/verification-dialog.tsx
 msgid "認証が失敗いたしました。"
 msgstr "Проверка не удалась."
@@ -1808,6 +1836,11 @@ msgstr "Смотреть первую работу"
 msgid "R18コンテンツは非表示です"
 msgstr "Контент R18 скрыт"
 
+#: app/routes/($lang).events.aipictors-4th-anniversary/anniversary-4th-labels.ts
+msgctxt "4th anniversary stats"
+msgid "{count} 作品"
+msgstr "{count} работ"
+
 #: app/components/ranking/ranking-awards-view.tsx
 msgid "ミュート・ブロック中のユーザーの作品"
 msgstr "Работа скрытого или заблокированного пользователя"
@@ -1859,6 +1892,11 @@ msgstr "Участвовать"
 #: app/routes/($lang).generation._index/components/config-view/generation-config-model-recommendation.tsx
 msgid "Civitai の作例{sampleCountState, select, some { {sampleCount} 枚} other {}}の生成情報から自動で作成"
 msgstr "Автоматически создано на основе параметров генерации {sampleCountState, select, some {{sampleCount} } other {}}примеров из Civitai"
+
+#: app/routes/($lang).events.aipictors-4th-anniversary/anniversary-4th-labels.ts
+msgctxt "4th anniversary times"
+msgid "{count} 回"
+msgstr "{count} раз"
 
 #: app/routes/($lang).generation._index/utils/controlnet-methods.ts
 msgid "3D のポーズ"
@@ -3434,6 +3472,11 @@ msgstr "Списание премиум-монет"
 #: app/routes/($lang)._main.plus.success/route.tsx
 msgid "その後の料金"
 msgstr "Затем"
+
+#: app/routes/($lang).events.aipictors-4th-anniversary/anniversary-4th-labels.ts
+msgctxt "4th anniversary stats"
+msgid "生成された画像（目安）"
+msgstr "Сгенерировано изображений (прим.)"
 
 #: app/routes/($lang)._main._index/components/home-navigation-sections.tsx
 #: app/routes/($lang)._main.archive._index/components/archive-page.tsx
@@ -5145,6 +5188,11 @@ msgstr "Показать"
 msgid "他シリーズ"
 msgstr "Другие серии"
 
+#: app/routes/($lang).events.aipictors-4th-anniversary/anniversary-4th-labels.ts
+msgctxt "4th anniversary stats"
+msgid "登録したユーザー"
+msgstr "Зарегистрированные пользователи"
+
 #: app/routes/($lang).settings/components/premium-coin-support-setting.tsx
 msgid "プレミアムコインでの推しを受け取らない"
 msgstr "Не принимать поддержку премиум-монетами"
@@ -5194,6 +5242,10 @@ msgstr "День рождения"
 #: app/routes/($lang).settings.creator-rewards/components/creator-rewards-page.tsx
 msgid "（個人）"
 msgstr "(частное лицо)"
+
+#: app/components/home-international-hero.tsx
+msgid "無料で生成を始める"
+msgstr "Начать бесплатную генерацию"
 
 #: app/routes/($lang).settings.discord/components/discord-link-page.tsx
 msgid "Discord に反映しました"
@@ -5490,6 +5542,11 @@ msgstr "Раньше бесплатных"
 msgid "購入完了を確認しました。"
 msgstr "Покупка подтверждена."
 
+#: app/routes/($lang).events.aipictors-4th-anniversary/anniversary-4th-labels.ts
+msgctxt "4th anniversary stats"
+msgid "記録のある全期間（2025年7月〜）"
+msgstr "За всё время (с июля 2025)"
+
 #: app/components/gallery-search-filters.tsx
 #: app/routes/($lang).generation._index/components/generation-side-tabs-view/generation-logs-tab.tsx
 #: app/routes/($lang).generation._index/components/prompt-view/generation-mobile-prompt-composer.tsx
@@ -5560,6 +5617,11 @@ msgstr "Список коллекций"
 #: app/routes/($lang).my._index/components/reported-list-container.tsx
 msgid "お知らせのみ"
 msgstr "Только информация"
+
+#: app/routes/($lang).events.aipictors-4th-anniversary/anniversary-4th-labels.ts
+msgctxt "4th anniversary stats"
+msgid "動画作品"
+msgstr "Видеоработы"
 
 #: app/components/gallery-search-filters.tsx
 msgctxt "Has Prompt"
@@ -5707,6 +5769,10 @@ msgstr "События от пользователей"
 #: app/components/pictor-run/pictor-run-lobby.ts
 msgid "すわる"
 msgstr "Сесть"
+
+#: app/routes/($lang)._main._index/components/home-header-not-logged-in-menu.tsx
+msgid "カラーの設定"
+msgstr "Настройки цвета"
 
 #: app/routes/($lang)._main.themes._index/components/theme-list.tsx
 #: app/routes/($lang).events.aipictors-4th-anniversary/components/anniversary-charts.tsx
@@ -6488,6 +6554,10 @@ msgstr "Поиск пользователей"
 #: app/components/release-tag-badge.tsx
 msgid "不具合対応"
 msgstr "Исправление ошибок"
+
+#: app/routes/($lang)._main._index/components/home-quick-preview-bar.tsx
+msgid "イベントを見る"
+msgstr "Посмотреть событие"
 
 #: app/routes/($lang).generation._index/components/negative-prompt-view/generation-negative-prompt-view.tsx
 msgid "EasyNegativeなど"
@@ -7470,6 +7540,11 @@ msgstr "Подключиться можно в «Настройки → Возн
 msgctxt "meta"
 msgid "ランキング"
 msgstr "Рейтинг"
+
+#: app/routes/($lang).events.aipictors-4th-anniversary/anniversary-4th-labels.ts
+msgctxt "4th anniversary stats"
+msgid "投稿された作品"
+msgstr "Опубликованные работы"
 
 #: app/routes/($lang).my._index/components/works-list-container.tsx
 msgid "作品を読み込めませんでした"
@@ -9184,6 +9259,11 @@ msgstr "Смотреть на {0}"
 msgid "コミュニティを害する行為"
 msgstr "Действия, вредящие сообществу"
 
+#: app/routes/($lang).events.aipictors-4th-anniversary/anniversary-4th-labels.ts
+msgctxt "4th anniversary stats"
+msgid "作品の閲覧"
+msgstr "Просмотры работ"
+
 #: app/components/genre-works/genre-works-config.ts
 msgid "和の色合いと柄"
 msgstr "Японские узоры"
@@ -9645,6 +9725,11 @@ msgstr "Заглушенные теги"
 #: app/routes/($lang).generation._index/components/config-view/generation-styles-section.tsx
 msgid "画風を読み込めませんでした"
 msgstr "Не удалось загрузить стили"
+
+#: app/routes/($lang).events.aipictors-4th-anniversary/anniversary-4th-labels.ts
+msgctxt "4th anniversary stats"
+msgid "{count} 日"
+msgstr "{count} дней"
 
 #: app/routes/($lang)._main.themes.proposals.new/route.tsx
 msgid "日本語でも英語でもOK。送信後にタイトルを整えて翻訳します。"
@@ -10622,6 +10707,7 @@ msgstr "Не задано"
 msgid "隠し付き：最初は伏せて表示され、押すと見えます"
 msgstr "Скрытый: изначально свернут, открывается по клику"
 
+#: app/routes/($lang)._main.tags._index/components/tag-action-other.tsx
 #: app/routes/($lang).my._index/components/my-collected-works.tsx
 #: app/routes/($lang).my._index/components/my-collection-card.tsx
 #: app/routes/($lang).my._index/components/my-work-items.tsx
@@ -12548,6 +12634,11 @@ msgstr "Бесплатная регистрация / Вход"
 msgid "ルーキーランキングを見る"
 msgstr "Рейтинг новичков"
 
+#: app/routes/($lang).events.aipictors-4th-anniversary/anniversary-4th-labels.ts
+msgctxt "4th anniversary stats"
+msgid "{count} 種類"
+msgstr "{count} моделей"
+
 #: app/components/login-dialog-content.tsx
 msgid "コピーできませんでした。"
 msgstr "Не удалось скопировать."
@@ -13173,8 +13264,7 @@ msgctxt "meta"
 msgid "リクエストの詳細"
 msgstr "Детали заказа"
 
-#: app/routes/($lang)._main._index/components/home-header-not-logged-in-menu.tsx
-#: app/routes/($lang)._main._index/components/user-navigation-menu-content.tsx
+#: app/components/locale-switcher.tsx
 msgid "言語/Language"
 msgstr "Язык/Language"
 
@@ -14294,6 +14384,11 @@ msgstr "Воспроизвести сначала со звуком"
 msgid "欲しい機能が増えたら"
 msgstr "Желаемые функции"
 
+#: app/routes/($lang).events.aipictors-4th-anniversary/anniversary-4th-labels.ts
+msgctxt "4th anniversary stats"
+msgid "いちばん見られた作品"
+msgstr "Самая просматриваемая работа"
+
 #: app/routes/($lang).requests.open.$id/route.tsx
 msgid "採用する"
 msgstr "Принять"
@@ -15117,6 +15212,11 @@ msgstr "Монеты и поддержка"
 msgid "ログインして Discord と連携すると、サーバーの名前の横にレベルや実績のバッジが表示されます。"
 msgstr "Войдите и привяжите Discord, чтобы рядом с вашим именем на сервере отображались значки уровня и достижений."
 
+#: app/routes/($lang).events.aipictors-4th-anniversary/anniversary-4th-labels.ts
+msgctxt "4th anniversary stats"
+msgid "作られたスタンプ"
+msgstr "Создано стикеров"
+
 #: app/components/feed-load-error.tsx
 msgid "このページに作品はありません。"
 msgstr "На этой странице нет работ."
@@ -15241,6 +15341,11 @@ msgstr "Возрастное ограничение"
 #: app/routes/($lang)._main.plus._index/utils/to-pass-features.ts
 msgid "同時に{concurrentTasks}件まで生成"
 msgstr "Одновременных генераций: {concurrentTasks}"
+
+#: app/routes/($lang).events.aipictors-4th-anniversary/anniversary-4th-labels.ts
+msgctxt "4th anniversary stats"
+msgid "コメント（スタンプを含む）"
+msgstr "Комментарии (включая стикеры)"
 
 #: app/components/works-index/reading-works-config.ts
 msgid "気に入ったお話には、いいねで感想を伝えてみましょう！"
@@ -15697,6 +15802,10 @@ msgstr "Для моделей с малым числом шагов (с turbo, l
 msgid "苦手なタグやユーザーはミュートすると一覧に出なくなります。"
 msgstr "Скройте нежелательные теги и пользователей, чтобы они не появлялись в списках."
 
+#: app/components/home-international-hero.tsx
+msgid "日本発の AI アートのコミュニティ"
+msgstr "Сообщество ИИ-арта из Японии"
+
 #: app/components/genre-works/genre-works-config.ts
 msgid "これまでに人気の R18 AIフォト"
 msgstr "Популярные ИИ-фото R18 за всё время"
@@ -15708,6 +15817,10 @@ msgstr "За последний год таких тем не было"
 #: app/components/search/sensitive-keyword-warning.tsx
 msgid "設定はブラウザのローカルストレージに保存されます"
 msgstr "Настройки будут сохранены в локальном хранилище браузера"
+
+#: app/components/home-international-hero.tsx
+msgid "クレジットカードは不要です。プランは月 480 円（{price}）から、最初の月は半額です。"
+msgstr "Кредитная карта не требуется. Тарифы от ¥480/мес ({price}), первый месяц за полцены."
 
 #: app/routes/($lang)._main.plus._index/components/pass-plan-description.tsx
 msgid "準備中"
@@ -15775,6 +15888,11 @@ msgstr "На генерацию тратятся монеты. Премиум-м
 msgid "長く保存"
 msgstr "Хранить дольше"
 
+#: app/routes/($lang).events.aipictors-4th-anniversary/anniversary-4th-labels.ts
+msgctxt "4th anniversary stats"
+msgid "2026年"
+msgstr "2026 год"
+
 #: app/routes/($lang).settings.sticker/components/my-sticker-dialog.tsx
 #: app/routes/($lang).settings.sticker/components/my-stickers-list.tsx
 msgid "タイトルなし"
@@ -15794,6 +15912,10 @@ msgstr "Очистить поиск"
 #: app/routes/($lang)._main.themes.new/route.tsx
 msgid "立てられる条件: アカウント作成から 7 日以上・作品を 3 件以上公開。1 か月に 20 件・開催中と開催予定は 5 件まで。通報が重なったお題は運営が確認するまで非表示になります。"
 msgstr "Условия: аккаунту не менее 7 дней, опубликовано от 3 работ. До 20 тем в месяц, до 5 активных и запланированных одновременно. Темы с жалобами скрываются до проверки модераторами."
+
+#: app/routes/($lang)._main._index/components/home-quick-preview-bar.tsx
+msgid "最新のお知らせを見る"
+msgstr "Смотреть последние новости"
 
 #: app/utils/leave-survey.ts
 msgid "投稿・交流の場がある"
@@ -16224,6 +16346,7 @@ msgstr "Участвовать в событии (опубликовать)"
 msgid "非公開に戻しますか？"
 msgstr "Сделать снова приватным?"
 
+#: app/routes/($lang)._main._index/components/home-header-not-logged-in-menu.tsx
 #: app/routes/($lang)._main._index/components/user-navigation-menu-content.tsx
 msgid "テーマ変更"
 msgstr "Изменить тему"
@@ -16274,6 +16397,11 @@ msgstr "Скидка 50% на первый месяц"
 msgctxt "Hidden"
 msgid "隠し付き"
 msgstr "Скрыто"
+
+#: app/routes/($lang).events.aipictors-4th-anniversary/anniversary-4th-labels.ts
+msgctxt "4th anniversary stats"
+msgid "画像"
+msgstr "Изображения"
 
 #: app/routes/($lang)._main.new.tags._index/components/new-follow-tags-form.tsx
 msgid "気になるタグをタップしてね！"
@@ -17395,6 +17523,11 @@ msgstr "Для просмотра списка избранных серий н�
 #: app/utils/leave-survey.ts
 msgid "例: イベント用に10枚作った。新しいモデルが来たらまた入りたい"
 msgstr "Например: сгенерировал 10 изображений для события, вернусь, когда появятся новые модели"
+
+#: app/routes/($lang).events.aipictors-4th-anniversary/anniversary-4th-labels.ts
+msgctxt "4th anniversary stats"
+msgid "2025年（7〜12月）"
+msgstr "2025 (июль–дек.)"
 
 #: app/routes/($lang).events.aipictors-4th-anniversary/route.tsx
 msgid "生成（累計）"
@@ -18612,6 +18745,7 @@ msgstr "Показывать с работами"
 
 #: app/components/achievements/achievement-watcher.tsx
 #: app/components/book-reader/book-reader.tsx
+#: app/components/locale-suggestion.tsx
 #: app/components/member-thanks-banner.tsx
 #: app/components/mosaic-editor.tsx
 #: app/components/referral/referral-watcher.tsx
@@ -20894,6 +21028,10 @@ msgstr "Проверка изображений (осталось: {0})"
 msgid "ja"
 msgstr "ru"
 
+#: app/components/home-international-hero.tsx
+msgid "モデルを選び、英語でプロンプトを書けば、数秒で画像ができます。プロンプト付きの作品を見て、気に入った設定を使い回し、自分の作品も投稿できます。コメントは自動で翻訳されます。"
+msgstr "Выберите модель, напишите промпт на английском и получите изображения за секунды. Просматривайте работы с промптами, используйте понравившиеся настройки и публикуйте свои. Комментарии переводятся автоматически."
+
 #: app/routes/($lang).settings/utils/support-receive-status.ts
 msgid "すべての推しを受け付けています"
 msgstr "Принимается любая поддержка"
@@ -22101,6 +22239,11 @@ msgstr "Осталось {minutes} мин."
 msgid "割引・キャンペーン"
 msgstr "Скидки и акции"
 
+#: app/routes/($lang).events.aipictors-4th-anniversary/anniversary-4th-labels.ts
+msgctxt "4th anniversary stats"
+msgid "達成された実績"
+msgstr "Полученные достижения"
+
 #: app/routes/($lang)._main.users._index/components/user-search-list.tsx
 msgid "50件"
 msgstr "50 результатов"
@@ -22386,6 +22529,11 @@ msgstr "Aipictors — сайт для публикации, генерации �
 #: app/routes/($lang)._main.$user.albums.$album._index/components/album-article-editor-dialog.tsx
 msgid "一覧や共有時に表示されるカバーです。R18 部分は含めないでください。"
 msgstr "Эта обложка отображается в списках и при ссылках. Пожалуйста, не используйте элементы R18."
+
+#: app/routes/($lang).events.aipictors-4th-anniversary/anniversary-4th-labels.ts
+msgctxt "4th anniversary stats"
+msgid "海外"
+msgstr "За рубежом"
 
 #: app/routes/($lang).settings.account.withdrawal/components/withdraw-account-form.tsx
 msgid "退会処理に失敗しました"
@@ -23028,6 +23176,7 @@ msgctxt "Special Frame Gacha"
 msgid "スペシャル枠ガチャ"
 msgstr "Гача особых рамок"
 
+#: app/routes/($lang)._main._index/components/home-header-not-logged-in-menu.tsx
 #: app/routes/($lang)._main._index/components/user-navigation-menu-content.tsx
 msgid "デバイスモード使用"
 msgstr "Использовать режим устройства"
@@ -23582,6 +23731,11 @@ msgstr "Обзор тегов"
 msgctxt "Wed"
 msgid "水"
 msgstr "Ср"
+
+#: app/routes/($lang).events.aipictors-4th-anniversary/anniversary-4th-labels.ts
+msgctxt "4th anniversary stats"
+msgid "この1年で投稿された作品"
+msgstr "Работы, опубликованные за год"
 
 #: app/utils/leave-survey.ts
 msgid "コイン・特典のため"
@@ -24214,8 +24368,8 @@ msgstr "Доступны тарифы Lite, Standard и Premium!"
 
 #: app/routes/($lang)._main._index/components/home-header-not-logged-in-menu.tsx
 #: app/routes/($lang)._main._index/components/user-navigation-menu-content.tsx
-msgid "言語変更"
-msgstr "Сменить язык"
+#~ msgid "言語変更"
+#~ msgstr "Сменить язык"
 
 #: app/routes/($lang).events.aipictors-4th-anniversary/route.tsx
 msgid "お祝いのイラスト、4年間の思い出、これからの創作など、どんな作品でも大歓迎です。期間中に投稿すると限定実績「4周年の記念作品」も手に入ります。"
@@ -24287,6 +24441,11 @@ msgstr "Публикация работы"
 #: app/routes/($lang)._main.themes.proposals._index/components/theme-proposal-report-dialog.tsx
 msgid "お題提案を通報しました。ご協力ありがとうございます。"
 msgstr "Жалоба на предложенную тему отправлена. Спасибо за сотрудничество."
+
+#: app/routes/($lang).events.aipictors-4th-anniversary/anniversary-4th-labels.ts
+msgctxt "4th anniversary stats"
+msgid "毎日のお題"
+msgstr "Темы дня"
 
 #. placeholder {0}: props.detail.source.label
 #: app/routes/($lang)._main.models.$model/components/ai-model-detail-section.tsx
@@ -24749,6 +24908,11 @@ msgstr "Проблемы с лицами или руками"
 msgid "生成スタイル"
 msgstr "Стиль генерации"
 
+#: app/routes/($lang).events.aipictors-4th-anniversary/anniversary-4th-labels.ts
+msgctxt "4th anniversary stats"
+msgid "2025年"
+msgstr "2025 год"
+
 #: app/routes/($lang)._main.help._index/components/help-faq-page.tsx
 msgid "質問を検索（例: 解約、コイン 期限、R18）"
 msgstr "Поиск вопросов (например: отмена, срок действия монет, R18)"
@@ -25119,6 +25283,7 @@ msgstr "Пожалуйста, расскажите подробнее (каки�
 msgid "コインでクリエイターを「推し」て応援"
 msgstr "Поддерживайте авторов монетами"
 
+#: app/routes/($lang)._main._index/components/home-header-not-logged-in-menu.tsx
 #: app/routes/($lang)._main._index/components/user-navigation-menu-content.tsx
 msgid "その他のカラー"
 msgstr "Другие цвета"
@@ -25402,6 +25567,11 @@ msgstr "Не удалось загрузить рейтинг поддержки
 #: app/routes/($lang)._main._index/components/home-view-mode-toggles.tsx
 msgid "ページごとに表示"
 msgstr "По страницам"
+
+#: app/routes/($lang).events.aipictors-4th-anniversary/anniversary-4th-labels.ts
+msgctxt "4th anniversary stats"
+msgid "動画"
+msgstr "Видео"
 
 #: app/routes/($lang)._main.help._index/components/help-sections.ts
 msgid "安心して頼めるね"
@@ -26023,6 +26193,11 @@ msgstr "По нажатию открывается страница ваших �
 msgid "トリガーワード"
 msgstr "Триггерные слова"
 
+#: app/routes/($lang).events.aipictors-4th-anniversary/anniversary-4th-labels.ts
+msgctxt "4th anniversary stats"
+msgid "フォロー"
+msgstr "Подписки"
+
 #: app/routes/($lang)._main.login/components/login-form.tsx
 msgid "Aipictorsを引き続き楽しんでください！🎊"
 msgstr "Продолжайте наслаждаться Aipictors! 🎊"
@@ -26445,6 +26620,10 @@ msgstr "Введите время по японскому стандартном
 msgid "同じ月のお題は1人5件まで提案できます。同じ月に3件採用された方は、ほかの方の案がある日はその案に譲ります。"
 msgstr "Каждый может предложить до 5 тем в месяц. Если 3 ваши темы за месяц уже приняты, приоритет отдается предложениям других пользователей."
 
+#: app/components/home-international-hero.tsx
+msgid "AI アートを見る"
+msgstr "Смотреть ИИ-арт"
+
 #: app/routes/($lang)._main.help._index/components/help-sections.ts
 msgid "コメントにはスタンプも送れます。よく使うスタンプはコメント欄に固定できます。"
 msgstr "В комментариях можно отправлять стикеры. Часто используемые стикеры можно закрепить."
@@ -26650,6 +26829,7 @@ msgstr "Можно планировать публикации и выбират
 msgid "オンにすると、プレミアムコイン・フリーコインとも、だれもあなたを推せなくなります。これまでに受け取った分はそのままです。"
 msgstr "Если включено, никто не сможет поддержать вас бесплатными или премиум-монетами. Уже полученная поддержка останется у вас."
 
+#: app/routes/($lang)._main._index/components/home-header-not-logged-in-menu.tsx
 #: app/routes/($lang)._main._index/components/user-navigation-menu-content.tsx
 msgid "ライト"
 msgstr "Светлая"
@@ -26827,6 +27007,10 @@ msgstr "Промпт этой работы добавлен. Нажмите «С
 msgid "動画を再生"
 msgstr "Воспроизвести видео"
 
+#: app/components/home-international-hero.tsx
+msgid "プロンプト付きの AI 作品"
+msgstr "ИИ-работы с промптами"
+
 #: app/lib/achievements/achievement-level-tier.ts
 #: app/lib/achievements/achievement-ui.ts
 msgid "ゴールド"
@@ -26988,6 +27172,16 @@ msgstr "В закладках"
 #: app/routes/($lang)._main.help._index/components/help-parts.tsx
 msgid "通報とブロック"
 msgstr "Жалобы и блокировка"
+
+#: app/routes/($lang).events.aipictors-4th-anniversary/anniversary-4th-labels.ts
+msgctxt "4th anniversary stats"
+msgid "いいね"
+msgstr "Лайки"
+
+#: app/routes/($lang).events.aipictors-4th-anniversary/anniversary-4th-labels.ts
+msgctxt "4th anniversary views"
+msgid "{count} 回"
+msgstr "{count} просмотров"
 
 #: app/lib/requests-api.ts
 msgid "金額は 100〜100,000 コインで指定してください"
@@ -27263,6 +27457,11 @@ msgstr "У работ с отметкой «P» открыт промпт. На 
 #: app/routes/($lang)._main.$user.albums.$album._index/components/album-work-list.tsx
 msgid "R18 の作品です"
 msgstr "Работа R18"
+
+#: app/routes/($lang).events.aipictors-4th-anniversary/anniversary-4th-labels.ts
+msgctxt "4th anniversary stats"
+msgid "小説"
+msgstr "Рассказы"
 
 #: app/routes/($lang).events.aipictors-4th-anniversary/route.tsx
 msgid "登録した人（累計）"
@@ -27586,6 +27785,7 @@ msgctxt "Model List"
 msgid "モデル一覧"
 msgstr "Список моделей"
 
+#: app/root.tsx
 #: app/routes/($lang)._main._index/components/home-notifications-menu.tsx
 #: app/routes/($lang)._main._index/components/home-notifications-panel.tsx
 #: app/routes/($lang)._main.notifications/components/notification-list-contents.tsx
@@ -28042,6 +28242,11 @@ msgstr "Нажмите, чтобы начать"
 #: app/routes/($lang)._main.new.image/components/post-form-item-advertising.tsx
 msgid "作品のタイトル"
 msgstr "Название вашей работы"
+
+#: app/routes/($lang).events.aipictors-4th-anniversary/anniversary-4th-labels.ts
+msgctxt "4th anniversary stats"
+msgid "生成機で使われたモデル（2025年7月〜）"
+msgstr "Использованные в генераторе модели (с июля 2025)"
 
 #: app/utils/leave-survey.ts
 msgid "絵の品質"
@@ -28929,6 +29134,10 @@ msgstr "Работы R18"
 msgid "見下ろし"
 msgstr "Сверху"
 
+#: app/components/home-international-hero.tsx
+msgid "登録メンバー"
+msgstr "зарегистрированных пользователей"
+
 #: app/routes/events.wakiaiai/route.tsx
 msgid "クラウドファンディング応援スポンサーさま✨"
 msgstr "Спонсоры краудфандинга✨"
@@ -29350,6 +29559,7 @@ msgstr "Изменить тариф"
 msgid "おかえりなさい！はじめての方も、ようこそAipictorsへ！"
 msgstr "С возвращением! А если вы здесь впервые — добро пожаловать в Aipictors!"
 
+#: app/components/home-international-hero.tsx
 #: app/components/plus-upsell-card.tsx
 #: app/routes/($lang)._main.generation.about/components/generation-about-plan-section.tsx
 #: app/routes/($lang)._main.help._index/components/help-sections.ts
@@ -29543,6 +29753,7 @@ msgstr "Отписаться"
 msgid "あなたのページを作りましょう。名前だけ決めれば、ほかはあとからでOK。"
 msgstr "Давайте настроим вашу страницу. Достаточно выбрать имя — остальное можно позже."
 
+#: app/routes/($lang)._main._index/components/home-header-not-logged-in-menu.tsx
 #: app/routes/($lang)._main._index/components/user-navigation-menu-content.tsx
 msgid "ダーク"
 msgstr "Темная"
@@ -29763,6 +29974,11 @@ msgctxt "meta"
 msgid "タグミュート設定"
 msgstr "Настройки скрытия тегов"
 
+#: app/routes/($lang).events.aipictors-4th-anniversary/anniversary-4th-labels.ts
+msgctxt "4th anniversary stats"
+msgid "2023年"
+msgstr "2023 год"
+
 #: app/routes/($lang).settings.support-received/components/support-received-summary-page.tsx
 msgid "フリー応援を受け取り"
 msgstr "Получена бесплатная поддержка"
@@ -29860,6 +30076,11 @@ msgstr "Работы с умеренным насилием или провок�
 #: app/routes/($lang).settings.advertisements/_components/setting-advertisements-form.tsx
 msgid "リンクURL"
 msgstr "URL ссылки"
+
+#: app/routes/($lang).events.aipictors-4th-anniversary/anniversary-4th-labels.ts
+msgctxt "4th anniversary stats"
+msgid "コラム"
+msgstr "Статьи"
 
 #: app/components/works-index/reading-works-config.ts
 msgid "R18 AI小説の一覧"
@@ -30233,6 +30454,11 @@ msgstr "Контур"
 #: app/routes/($lang)._main.rankings._index/components/ranking-user-list.tsx
 msgid "投稿作品の最大いいね数によってランキングされています"
 msgstr "Рейтинг по максимальному количеству лайков за опубликованную работу"
+
+#: app/routes/($lang).events.aipictors-4th-anniversary/anniversary-4th-labels.ts
+msgctxt "4th anniversary stats"
+msgid "直近1年"
+msgstr "Последние 12 месяцев"
 
 #: app/components/pictor-run/pictor-run-overlay.tsx
 msgid "ハート {hearts}"
@@ -30614,6 +30840,11 @@ msgstr "Закрепить"
 msgctxt "Event Overview"
 msgid "イベント概要"
 msgstr "Обзор события"
+
+#: app/routes/($lang).events.aipictors-4th-anniversary/anniversary-4th-labels.ts
+msgctxt "4th anniversary stats"
+msgid "スタンプが使われた回数"
+msgstr "Использовано стикеров"
 
 #: app/routes/($lang)._main.terms/route.tsx
 msgid "重要なお知らせ"
@@ -31990,6 +32221,10 @@ msgstr "Выплаты производятся {closeDays} числа кажд�
 msgid "ユーザーが主催する投稿企画の一覧です。テーマに合わせて描いて、企画のタグを付けて投稿すると参加できます。"
 msgstr "Список событий, организованных пользователями. Рисуйте на заданную тему и публикуйте работы с тегом события, чтобы принять участие."
 
+#: app/routes/($lang)._main._index/components/home-header-not-logged-in-menu.tsx
+msgid "ログインして、カラーの設定を変更してみましょう！"
+msgstr "Войдите, чтобы изменить настройки цвета!"
+
 #: app/routes/($lang)._main.posts.$post._index/components/work-promotion-button.tsx
 msgid "宣伝する"
 msgstr "Продвигать"
@@ -32146,6 +32381,11 @@ msgstr "Разделы профиля"
 #: app/components/requests/user-request-plans-section.tsx
 msgid "内容を自由に決めてリクエスト"
 msgstr "Индивидуальный заказ"
+
+#: app/routes/($lang).events.aipictors-4th-anniversary/anniversary-4th-labels.ts
+msgctxt "4th anniversary stats"
+msgid "2024年"
+msgstr "2024 год"
 
 #: app/routes/($lang).settings.sticker/components/my-sticker-dialog.tsx
 msgid "広場からも消え、ほかの人も新しく追加できなくなります。元に戻せません。"

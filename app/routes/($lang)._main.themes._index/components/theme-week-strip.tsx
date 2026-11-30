@@ -1,14 +1,17 @@
 import { useLingui } from "@lingui/react/macro"
+import { useContentText } from "~/hooks/use-content-text"
 import { Link } from "~/lib/app/locale-router"
 import { LockIcon } from "lucide-react"
 import { useEffect, useRef } from "react"
-import { DEFAULT_LOCALE } from "~/lib/i18n/locales"
 import { cn } from "~/lib/utils"
+import { toWeekDayNames } from "~/utils/week-day-names"
 import { toResizedImageUrl } from "~/utils/resized-image-url"
 
 type StripTheme = {
   id: string
   title: string
+  enTitle?: string | null
+  titleTranslations?: readonly { locale: string; text: string }[] | null
   year: number
   month: number
   day: number
@@ -28,15 +31,13 @@ type Props = {
   basePath: string
 }
 
-const WEEK_DAYS_JA = ["日", "月", "火", "水", "木", "金", "土"]
-const WEEK_DAYS_EN = ["Sun", "Mon", "Tue", "Wed", "Thu", "Fri", "Sat"]
-
 /**
  * 前後のお題を横に並べた帯（サムネイル付き）
  */
 export function ThemeWeekStrip(props: Props) {
   const { t: tl, i18n } = useLingui()
-  const weekDays = i18n.locale === DEFAULT_LOCALE ? WEEK_DAYS_JA : WEEK_DAYS_EN
+  const content = useContentText()
+  const weekDays = toWeekDayNames(i18n.locale)
 
   const scrollerRef = useRef<HTMLDivElement>(null)
 
@@ -142,7 +143,11 @@ export function ThemeWeekStrip(props: Props) {
                   isFuture ? "text-foreground" : "text-white drop-shadow",
                 )}
               >
-                {theme.title}
+                {content.tag(
+                  theme.title,
+                  theme.enTitle,
+                  theme.titleTranslations,
+                )}
               </p>
               {!isFuture && (
                 <p className="mt-0.5 text-[10px] text-white/80">

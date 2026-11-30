@@ -48,6 +48,7 @@ function UserWorkCard(props: {
 }) {
   const t = useContentText()
   const work = props.work
+  const title = t.workTitle(work.title, work.enTitle, work)
   const hasVideo = Boolean(work.url || work.streamUid)
   const imageAspectRatio =
     work.largeThumbnailImageWidth > 0 && work.largeThumbnailImageHeight > 0
@@ -70,7 +71,7 @@ function UserWorkCard(props: {
       <Link
         to={`/posts/${work.id}`}
         className="absolute inset-0 block focus-visible:outline-none"
-        aria-label={work.title}
+        aria-label={title}
       >
         {props.isContained && (
           <img
@@ -111,7 +112,7 @@ function UserWorkCard(props: {
         />
         <div className="absolute inset-x-0 bottom-0 bg-gradient-to-t from-black/75 via-black/30 to-transparent px-3 pt-10 pr-12 pb-2.5 text-white transition-opacity duration-300 group-focus-within:opacity-100 group-hover:opacity-100 md:opacity-0">
           <p className="truncate font-bold text-sm drop-shadow">
-            {t.workTitle(work.title, work.enTitle, work)}
+            {title}
           </p>
           <p
             data-list-like-count

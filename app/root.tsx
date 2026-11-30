@@ -1,3 +1,4 @@
+import { msg } from "@lingui/core/macro"
 import {
   CONTENT_MODE_INLINE_SCRIPT,
   toR18FallbackPath,
@@ -67,6 +68,7 @@ import {
   buildLocalePath,
 } from "~/utils/locale-path"
 import { LinguiProvider } from "~/lib/i18n/lingui-provider"
+import { getLinguiI18n } from "~/lib/i18n/lingui"
 import {
   classifyPath,
   PAGE_VIEW_INLINE_SCRIPT,
@@ -92,6 +94,13 @@ import {
 const PerformanceMonitor = lazy(() =>
   import("~/components/performance-monitor").then((mod) => ({
     default: mod.PerformanceMonitor,
+  })),
+)
+
+// ブラウザの言語とページの言語が違うときの「〇〇語で見る」（画面を出してから読み込む）
+const LocaleSuggestion = lazy(() =>
+  import("~/components/locale-suggestion").then((mod) => ({
+    default: mod.LocaleSuggestion,
   })),
 )
 
@@ -829,7 +838,14 @@ export function Layout(props: Props): React.ReactNode {
           </div>
         )}
 
-        <Toaster />
+        <Toaster
+          // 読み上げの名前（既定は英語の Notifications。日本語の画面は今のまま）
+          containerAriaLabel={
+            htmlLang === DEFAULT_LOCALE
+              ? undefined
+              : getLinguiI18n(htmlLang)._(msg`通知`)
+          }
+        />
         <ScrollRestoration />
         <Scripts />
       </body>
@@ -886,6 +902,11 @@ export default function App(): React.ReactNode {
     <>
       <Outlet />
       <KeepEnglishLocale />
+      {isMounted && (
+        <Suspense fallback={null}>
+          <LocaleSuggestion />
+        </Suspense>
+      )}
       <PageViewTracker />
       <ContentModeGuard />
       {/* SSR時は非表示、クライアントサイドでのみ表示 */}

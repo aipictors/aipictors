@@ -10,6 +10,7 @@ import { useLiteOffer } from "~/hooks/use-lite-offer"
 import { usePlusStatus } from "~/hooks/use-plus-status"
 import { Link, useNavigate } from "~/lib/app/locale-router"
 import { HomeHeaderNotLoggedInMenu } from "~/routes/($lang)._main._index/components/home-header-not-logged-in-menu"
+import { LocaleSwitcherButton } from "~/components/locale-switcher"
 import { HomeMenuNavigationButton } from "~/routes/($lang)._main._index/components/home-menu-navigation-button"
 import { getHomeNavigationSections } from "~/routes/($lang)._main._index/components/home-navigation-sections"
 import {
@@ -214,6 +215,7 @@ export function HomeMenuRouteList({
 
           {/* フッターコンテンツ */}
           <div className="space-y-3 pt-2">
+            <LocaleSwitcherButton />
             {/* ナビゲーションリンク */}
             <div className="flex flex-wrap items-center gap-x-3 gap-y-1 text-muted-foreground text-xs">
               <Link className="hover:text-foreground" to="/contact">

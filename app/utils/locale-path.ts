@@ -73,6 +73,10 @@ const findLocale = (code: string): SupportedLocale | null =>
  */
 const toLocaleFromLanguageTag = (tag: string): SupportedLocale | null => {
   const [language, ...subtags] = tag.split("-")
+  // 広東語（yue）は香港の人が多いので、地域や文字の指定がなければ繁体字
+  if (language === "yue") {
+    return findLocale(subtags.includes("hans") ? "zh-hans" : "zh-hant")
+  }
   if (language === "zh") {
     if (subtags.includes("hans")) return findLocale("zh-hans")
     const isTraditional =

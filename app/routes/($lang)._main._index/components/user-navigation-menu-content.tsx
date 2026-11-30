@@ -1,6 +1,6 @@
 import { useLingui } from "@lingui/react/macro"
 import { type ApolloClient, useQuery } from "@apollo/client/index"
-import { useLocation, useNavigate } from "@remix-run/react"
+import { useLocation } from "@remix-run/react"
 import { graphql } from "gql.tada"
 import {
   BanknoteIcon,
@@ -9,7 +9,6 @@ import {
   GemIcon,
   GiftIcon,
   HandCoinsIcon,
-  Languages,
   LogOutIcon,
   MedalIcon,
   MessageCircleIcon,
@@ -39,7 +38,7 @@ import {
 import { ScrollArea } from "~/components/ui/scroll-area"
 import { UserAvatarWithFrame } from "~/components/user/user-avatar-with-frame"
 import { AuthContext } from "~/contexts/auth-context"
-import { useLocale } from "~/hooks/use-locale"
+import { LocaleDropdownSub } from "~/components/locale-switcher"
 import { Link } from "~/lib/app/locale-router"
 import {
   getViewerRequestHeaders,
@@ -47,10 +46,8 @@ import {
 } from "~/lib/viewer-request-headers"
 import { MenuItemLink } from "~/routes/($lang)._main._index/components/menu-item-link"
 import { fetchCoinSummaryShared } from "~/utils/fetch-coin-summary-shared"
-import { buildLocalePath } from "~/utils/locale-path"
 import { toIconImageUrl } from "~/utils/with-icon-url-fallback"
 import { userNavigationStyles } from "./user-navigation-styles"
-import { toLocaleFromLang, LOCALES } from "~/lib/i18n/locales"
 
 type Props = {
   onLogout(): void
@@ -144,10 +141,8 @@ function UserNavigationMenuContent(props: Props) {
   }, [authContext.isLoading, authContext.isNotLoggedIn, authContext.login])
 
   const { theme, setTheme } = useTheme()
-  const navigate = useNavigate()
   const location = useLocation()
   const { t } = useLingui()
-  const locale = useLocale()
 
   const followerCount = data?.viewer?.user?.followersCount ?? 0
   const followCount = data?.viewer?.user?.followCount ?? 0
@@ -177,20 +172,6 @@ function UserNavigationMenuContent(props: Props) {
     setTheme(newTheme)
   }
 
-  const setLocale = (locale: string) => {
-    if (typeof document !== "undefined") {
-      document.cookie = `locale=${locale}; path=/; max-age=31536000; SameSite=Lax`
-    }
-
-    const newUrl = `${buildLocalePath(
-      toLocaleFromLang(locale),
-      location.pathname,
-    )}${location.search}${location.hash}`
-
-    if (`${location.pathname}${location.search}${location.hash}` !== newUrl) {
-      navigate(newUrl)
-    }
-  }
 
   const setMode = (theme: string) => {
     if (theme === "system" || theme === "light" || theme === "dark") {
@@ -442,35 +423,11 @@ function UserNavigationMenuContent(props: Props) {
           className={userNavigationStyles.menuItem}
           iconClassName={userNavigationStyles.menuIcon}
         />
-        <DropdownMenuSub>
-          <DropdownMenuSubTrigger className={userNavigationStyles.menuItem}>
-            <Languages className={userNavigationStyles.menuIcon} />
-            <span
-              className={`${userNavigationStyles.menuText} ${userNavigationStyles.menuItemText}`}
-            >
-              {t`言語/Language`}
-            </span>
-          </DropdownMenuSubTrigger>
-          <DropdownMenuPortal>
-            <DropdownMenuSubContent className="max-w-[160px] sm:max-w-[180px]">
-              <DropdownMenuLabel>{t`言語変更`}</DropdownMenuLabel>
-              <DropdownMenuSeparator />
-              <DropdownMenuRadioGroup
-                value={locale}
-                onValueChange={(newLocale) => {
-                  setLocale(newLocale)
-                }}
-              >
-                {/* 言語の名前はどの言語の画面でもその言語で書く */}
-                {LOCALES.map((item) => (
-                  <DropdownMenuRadioItem key={item.code} value={item.code}>
-                    {item.nativeName}
-                  </DropdownMenuRadioItem>
-                ))}
-              </DropdownMenuRadioGroup>
-            </DropdownMenuSubContent>
-          </DropdownMenuPortal>
-        </DropdownMenuSub>
+        <LocaleDropdownSub
+          triggerClassName={userNavigationStyles.menuItem}
+          iconClassName={userNavigationStyles.menuIcon}
+          textClassName={`${userNavigationStyles.menuText} ${userNavigationStyles.menuItemText}`}
+        />
         {/* {userSetting?.userSetting &&
           (userSetting?.userSetting.preferenceRating === "R18" ||
             userSetting?.userSetting.preferenceRating === "R18G") &&

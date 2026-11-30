@@ -104,6 +104,10 @@ msgstr "ID pengguna harus mengandung huruf dan hanya boleh menggunakan alfanumer
 msgid "備考を編集"
 msgstr "Edit catatan"
 
+#: app/components/home-international-hero.tsx
+msgid "毎日の無料の生成枚数"
+msgstr "gambar gratis setiap hari"
+
 #: app/components/genre-works/genre-works-config.ts
 msgid "雲の上のお城"
 msgstr "Kastel di atas awan"
@@ -301,6 +305,11 @@ msgstr "Bonus saat teman pertama kali buat atau posting akan dikirim dalam beber
 #: app/routes/($lang).settings.points/components/purchase-premium-coins-dialog.tsx
 msgid "はじめての購入は2倍！買った枚数と同じだけおまけ（最大{0}枚）"
 msgstr "Pembelian pertama digandakan! Bonus sebanyak jumlah pembelian (maksimal {0})"
+
+#: app/routes/($lang).events.aipictors-4th-anniversary/anniversary-4th-labels.ts
+msgctxt "4th anniversary stats"
+msgid "いちばん長い連続ログイン"
+msgstr "Masuk berturut-turut terlama"
 
 #: app/components/requests/requests-hub-nav.tsx
 msgid "募集"
@@ -602,6 +611,11 @@ msgstr "Gagal memuat riwayat pembuatan"
 msgid "プランの管理"
 msgstr "Kelola paket"
 
+#: app/routes/($lang).events.aipictors-4th-anniversary/anniversary-4th-labels.ts
+msgctxt "4th anniversary stats"
+msgid "4年間"
+msgstr "Seluruh 4 tahun"
+
 #: app/routes/($lang)._main._index/components/home-notifications-panel.tsx
 msgid "通知の履歴をすべて見る"
 msgstr "Lihat semua riwayat notifikasi"
@@ -791,6 +805,11 @@ msgstr "{day}/{month} ({weekDayText})"
 #: app/routes/($lang).generation._index/components/scene-3d/scene-3d-editor.tsx
 msgid "あおり"
 msgstr "Sudut rendah"
+
+#: app/routes/($lang).events.aipictors-4th-anniversary/anniversary-4th-labels.ts
+msgctxt "4th anniversary stats"
+msgid "日本"
+msgstr "Jepang"
 
 #: app/routes/($lang).generation._index/components/generation-side-tabs-view/generation-coin-history-tab.tsx
 msgid "Gemini Nano Banana 2"
@@ -1198,6 +1217,10 @@ msgstr "Terima koin dukungan"
 #: app/routes/($lang).settings.account.withdrawal/components/account-leave-flow.tsx
 msgid "作品・コイン・パスなどのデータは消えません。もう一度ログインすれば、いつでも元に戻せます（停止する前に非公開だった作品は非公開のまま）"
 msgstr "Karya, koin, dan tiket Anda tidak akan terhapus. Masuk kembali kapan saja untuk memulihkan semuanya (karya privat akan tetap privat)"
+
+#: app/components/home-international-hero.tsx
+msgid "アニメ風の AI アートを無料で生成して、好きな人たちと共有しよう"
+msgstr "Buat art AI bergaya anime secara gratis, dan bagikan kepada orang-orang yang menyukainya"
 
 #: app/components/mosaic-editor.tsx
 #: app/components/requests/request-ui.tsx
@@ -1737,6 +1760,11 @@ msgstr "File SVG & Materi Lainnya"
 msgid "レジェンド"
 msgstr "Legenda"
 
+#: app/routes/($lang).events.aipictors-4th-anniversary/anniversary-4th-labels.ts
+msgctxt "4th anniversary stats"
+msgid "ブックマーク"
+msgstr "Markah"
+
 #: app/components/verification-dialog.tsx
 msgid "認証が失敗いたしました。"
 msgstr "Autentikasi gagal."
@@ -1808,6 +1836,11 @@ msgstr "Lihat karya pertama"
 msgid "R18コンテンツは非表示です"
 msgstr "Konten R18 disembunyikan"
 
+#: app/routes/($lang).events.aipictors-4th-anniversary/anniversary-4th-labels.ts
+msgctxt "4th anniversary stats"
+msgid "{count} 作品"
+msgstr "{count} karya"
+
 #: app/components/ranking/ranking-awards-view.tsx
 msgid "ミュート・ブロック中のユーザーの作品"
 msgstr "Karya pengguna yang dibisukan/diblokir"
@@ -1859,6 +1892,11 @@ msgstr "Ikuti"
 #: app/routes/($lang).generation._index/components/config-view/generation-config-model-recommendation.tsx
 msgid "Civitai の作例{sampleCountState, select, some { {sampleCount} 枚} other {}}の生成情報から自動で作成"
 msgstr "Dibuat otomatis dari informasi pembuatan{sampleCountState, select, some { {sampleCount} gambar} other {}} contoh Civitai"
+
+#: app/routes/($lang).events.aipictors-4th-anniversary/anniversary-4th-labels.ts
+msgctxt "4th anniversary times"
+msgid "{count} 回"
+msgstr "{count} kali"
 
 #: app/routes/($lang).generation._index/utils/controlnet-methods.ts
 msgid "3D のポーズ"
@@ -3434,6 +3472,11 @@ msgstr "Koin premium berkurang"
 #: app/routes/($lang)._main.plus.success/route.tsx
 msgid "その後の料金"
 msgstr "Biaya setelahnya"
+
+#: app/routes/($lang).events.aipictors-4th-anniversary/anniversary-4th-labels.ts
+msgctxt "4th anniversary stats"
+msgid "生成された画像（目安）"
+msgstr "Gambar dibuat (perkiraan)"
 
 #: app/routes/($lang)._main._index/components/home-navigation-sections.tsx
 #: app/routes/($lang)._main.archive._index/components/archive-page.tsx
@@ -5146,6 +5189,11 @@ msgstr "Tampilkan"
 msgid "他シリーズ"
 msgstr "Seri lainnya"
 
+#: app/routes/($lang).events.aipictors-4th-anniversary/anniversary-4th-labels.ts
+msgctxt "4th anniversary stats"
+msgid "登録したユーザー"
+msgstr "Pengguna terdaftar"
+
 #: app/routes/($lang).settings/components/premium-coin-support-setting.tsx
 msgid "プレミアムコインでの推しを受け取らない"
 msgstr "Jangan terima dukungan dengan koin premium"
@@ -5195,6 +5243,10 @@ msgstr "Hari Ulang Tahun"
 #: app/routes/($lang).settings.creator-rewards/components/creator-rewards-page.tsx
 msgid "（個人）"
 msgstr "(individu)"
+
+#: app/components/home-international-hero.tsx
+msgid "無料で生成を始める"
+msgstr "Mulai buat gratis"
 
 #: app/routes/($lang).settings.discord/components/discord-link-page.tsx
 msgid "Discord に反映しました"
@@ -5491,6 +5543,11 @@ msgstr "Lebih dulu dari gratis"
 msgid "購入完了を確認しました。"
 msgstr "Pembelian Anda telah dikonfirmasi."
 
+#: app/routes/($lang).events.aipictors-4th-anniversary/anniversary-4th-labels.ts
+msgctxt "4th anniversary stats"
+msgid "記録のある全期間（2025年7月〜）"
+msgstr "Semua rekaman (sejak Jul 2025)"
+
 #: app/components/gallery-search-filters.tsx
 #: app/routes/($lang).generation._index/components/generation-side-tabs-view/generation-logs-tab.tsx
 #: app/routes/($lang).generation._index/components/prompt-view/generation-mobile-prompt-composer.tsx
@@ -5561,6 +5618,11 @@ msgstr "Daftar Koleksi"
 #: app/routes/($lang).my._index/components/reported-list-container.tsx
 msgid "お知らせのみ"
 msgstr "Info"
+
+#: app/routes/($lang).events.aipictors-4th-anniversary/anniversary-4th-labels.ts
+msgctxt "4th anniversary stats"
+msgid "動画作品"
+msgstr "Karya video"
 
 #: app/components/gallery-search-filters.tsx
 msgctxt "Has Prompt"
@@ -5708,6 +5770,10 @@ msgstr "Acara oleh pengguna"
 #: app/components/pictor-run/pictor-run-lobby.ts
 msgid "すわる"
 msgstr "Duduk"
+
+#: app/routes/($lang)._main._index/components/home-header-not-logged-in-menu.tsx
+msgid "カラーの設定"
+msgstr "Pengaturan warna"
 
 #: app/routes/($lang)._main.themes._index/components/theme-list.tsx
 #: app/routes/($lang).events.aipictors-4th-anniversary/components/anniversary-charts.tsx
@@ -6489,6 +6555,10 @@ msgstr "Pencarian Pengguna"
 #: app/components/release-tag-badge.tsx
 msgid "不具合対応"
 msgstr "Perbaikan bug"
+
+#: app/routes/($lang)._main._index/components/home-quick-preview-bar.tsx
+msgid "イベントを見る"
+msgstr "Lihat event"
 
 #: app/routes/($lang).generation._index/components/negative-prompt-view/generation-negative-prompt-view.tsx
 msgid "EasyNegativeなど"
@@ -7471,6 +7541,11 @@ msgstr "Ikuti melalui Pengaturan → Hadiah kreator. Anda harus berusia 18+ dan 
 msgctxt "meta"
 msgid "ランキング"
 msgstr "Peringkat"
+
+#: app/routes/($lang).events.aipictors-4th-anniversary/anniversary-4th-labels.ts
+msgctxt "4th anniversary stats"
+msgid "投稿された作品"
+msgstr "Karya diposting"
 
 #: app/routes/($lang).my._index/components/works-list-container.tsx
 msgid "作品を読み込めませんでした"
@@ -9185,6 +9260,11 @@ msgstr "Lihat di {0}"
 msgid "コミュニティを害する行為"
 msgstr "Tindakan yang Merugikan Komunitas"
 
+#: app/routes/($lang).events.aipictors-4th-anniversary/anniversary-4th-labels.ts
+msgctxt "4th anniversary stats"
+msgid "作品の閲覧"
+msgstr "Tampilan karya"
+
 #: app/components/genre-works/genre-works-config.ts
 msgid "和の色合いと柄"
 msgstr "Motif Jepang"
@@ -9646,6 +9726,11 @@ msgstr "Tag yang dibisukan"
 #: app/routes/($lang).generation._index/components/config-view/generation-styles-section.tsx
 msgid "画風を読み込めませんでした"
 msgstr "Gagal memuat gaya gambar"
+
+#: app/routes/($lang).events.aipictors-4th-anniversary/anniversary-4th-labels.ts
+msgctxt "4th anniversary stats"
+msgid "{count} 日"
+msgstr "{count} hari"
 
 #: app/routes/($lang)._main.themes.proposals.new/route.tsx
 msgid "日本語でも英語でもOK。送信後にタイトルを整えて翻訳します。"
@@ -10623,6 +10708,7 @@ msgstr "Tidak ditentukan"
 msgid "隠し付き：最初は伏せて表示され、押すと見えます"
 msgstr "Tersembunyi: ditampilkan terlipat, tekan untuk melihat"
 
+#: app/routes/($lang)._main.tags._index/components/tag-action-other.tsx
 #: app/routes/($lang).my._index/components/my-collected-works.tsx
 #: app/routes/($lang).my._index/components/my-collection-card.tsx
 #: app/routes/($lang).my._index/components/my-work-items.tsx
@@ -12550,6 +12636,11 @@ msgstr "Daftar & masuk gratis"
 msgid "ルーキーランキングを見る"
 msgstr "Lihat peringkat pemula"
 
+#: app/routes/($lang).events.aipictors-4th-anniversary/anniversary-4th-labels.ts
+msgctxt "4th anniversary stats"
+msgid "{count} 種類"
+msgstr "{count} model"
+
 #: app/components/login-dialog-content.tsx
 msgid "コピーできませんでした。"
 msgstr "Tidak dapat menyalin."
@@ -13175,8 +13266,7 @@ msgctxt "meta"
 msgid "リクエストの詳細"
 msgstr "Detail komisi"
 
-#: app/routes/($lang)._main._index/components/home-header-not-logged-in-menu.tsx
-#: app/routes/($lang)._main._index/components/user-navigation-menu-content.tsx
+#: app/components/locale-switcher.tsx
 msgid "言語/Language"
 msgstr "Bahasa/Language"
 
@@ -14296,6 +14386,11 @@ msgstr "Putar dari awal dengan suara"
 msgid "欲しい機能が増えたら"
 msgstr "Fitur yang saya inginkan"
 
+#: app/routes/($lang).events.aipictors-4th-anniversary/anniversary-4th-labels.ts
+msgctxt "4th anniversary stats"
+msgid "いちばん見られた作品"
+msgstr "Karya paling banyak dilihat"
+
 #: app/routes/($lang).requests.open.$id/route.tsx
 msgid "採用する"
 msgstr "Pilih"
@@ -15119,6 +15214,11 @@ msgstr "Koin & Dukungan"
 msgid "ログインして Discord と連携すると、サーバーの名前の横にレベルや実績のバッジが表示されます。"
 msgstr "Masuk dan tautkan Discord untuk menampilkan lencana level dan pencapaian di sebelah nama Anda di server."
 
+#: app/routes/($lang).events.aipictors-4th-anniversary/anniversary-4th-labels.ts
+msgctxt "4th anniversary stats"
+msgid "作られたスタンプ"
+msgstr "Stiker dibuat"
+
 #: app/components/feed-load-error.tsx
 msgid "このページに作品はありません。"
 msgstr "Tidak ada karya di halaman ini."
@@ -15243,6 +15343,11 @@ msgstr "Batasan umur"
 #: app/routes/($lang)._main.plus._index/utils/to-pass-features.ts
 msgid "同時に{concurrentTasks}件まで生成"
 msgstr "Membuat {concurrentTasks} secara bersamaan"
+
+#: app/routes/($lang).events.aipictors-4th-anniversary/anniversary-4th-labels.ts
+msgctxt "4th anniversary stats"
+msgid "コメント（スタンプを含む）"
+msgstr "Komentar (termasuk stiker)"
 
 #: app/components/works-index/reading-works-config.ts
 msgid "気に入ったお話には、いいねで感想を伝えてみましょう！"
@@ -15699,6 +15804,10 @@ msgstr "Untuk model langkah sedikit (bernama turbo, lightning, DMD, dll.)"
 msgid "苦手なタグやユーザーはミュートすると一覧に出なくなります。"
 msgstr "Bisukan tag atau pengguna agar tidak muncul di daftar."
 
+#: app/components/home-international-hero.tsx
+msgid "日本発の AI アートのコミュニティ"
+msgstr "Komunitas art AI dari Jepang"
+
 #: app/components/genre-works/genre-works-config.ts
 msgid "これまでに人気の R18 AIフォト"
 msgstr "Foto AI R18 terpopuler sepanjang masa"
@@ -15710,6 +15819,10 @@ msgstr "Tidak ada tema yang sama dalam 1 tahun terakhir"
 #: app/components/search/sensitive-keyword-warning.tsx
 msgid "設定はブラウザのローカルストレージに保存されます"
 msgstr "Pengaturan akan disimpan di penyimpanan lokal peramban"
+
+#: app/components/home-international-hero.tsx
+msgid "クレジットカードは不要です。プランは月 480 円（{price}）から、最初の月は半額です。"
+msgstr "Tidak perlu kartu kredit. Paket mulai dari ¥480/bln ({price}), dengan diskon setengah harga untuk bulan pertama."
 
 #: app/routes/($lang)._main.plus._index/components/pass-plan-description.tsx
 msgid "準備中"
@@ -15777,6 +15890,11 @@ msgstr "Pembuatan menggunakan koin. Koin premium tidak digunakan untuk pembuatan
 msgid "長く保存"
 msgstr "Simpan lebih lama"
 
+#: app/routes/($lang).events.aipictors-4th-anniversary/anniversary-4th-labels.ts
+msgctxt "4th anniversary stats"
+msgid "2026年"
+msgstr "2026"
+
 #: app/routes/($lang).settings.sticker/components/my-sticker-dialog.tsx
 #: app/routes/($lang).settings.sticker/components/my-stickers-list.tsx
 msgid "タイトルなし"
@@ -15796,6 +15914,10 @@ msgstr "Bersihkan pencarian"
 #: app/routes/($lang)._main.themes.new/route.tsx
 msgid "立てられる条件: アカウント作成から 7 日以上・作品を 3 件以上公開。1 か月に 20 件・開催中と開催予定は 5 件まで。通報が重なったお題は運営が確認するまで非表示になります。"
 msgstr "Syarat: Akun berusia 7 hari lebih dan mempublikasikan 3 karya atau lebih. Maksimal 20 tema per bulan dan 5 tema yang sedang atau akan berlangsung. Tema yang banyak dilaporkan akan disembunyikan sampai kami meninjaunya."
+
+#: app/routes/($lang)._main._index/components/home-quick-preview-bar.tsx
+msgid "最新のお知らせを見る"
+msgstr "Lihat info terbaru"
 
 #: app/utils/leave-survey.ts
 msgid "投稿・交流の場がある"
@@ -16226,6 +16348,7 @@ msgstr "Ikuti event ini (posting)"
 msgid "非公開に戻しますか？"
 msgstr "Jadikan privat?"
 
+#: app/routes/($lang)._main._index/components/home-header-not-logged-in-menu.tsx
 #: app/routes/($lang)._main._index/components/user-navigation-menu-content.tsx
 msgid "テーマ変更"
 msgstr "Ubah Tema"
@@ -16276,6 +16399,11 @@ msgstr "Diskon 50% bulan pertama"
 msgctxt "Hidden"
 msgid "隠し付き"
 msgstr "Disembunyikan"
+
+#: app/routes/($lang).events.aipictors-4th-anniversary/anniversary-4th-labels.ts
+msgctxt "4th anniversary stats"
+msgid "画像"
+msgstr "Gambar"
 
 #: app/routes/($lang)._main.new.tags._index/components/new-follow-tags-form.tsx
 msgid "気になるタグをタップしてね！"
@@ -17397,6 +17525,11 @@ msgstr "Anda perlu masuk untuk melihat daftar seri favorit."
 #: app/utils/leave-survey.ts
 msgid "例: イベント用に10枚作った。新しいモデルが来たらまた入りたい"
 msgstr "Contoh: Membuat 10 gambar untuk event. Ingin kembali jika ada model baru"
+
+#: app/routes/($lang).events.aipictors-4th-anniversary/anniversary-4th-labels.ts
+msgctxt "4th anniversary stats"
+msgid "2025年（7〜12月）"
+msgstr "2025 (Jul–Des)"
 
 #: app/routes/($lang).events.aipictors-4th-anniversary/route.tsx
 msgid "生成（累計）"
@@ -18614,6 +18747,7 @@ msgstr "Tampilkan dengan karya"
 
 #: app/components/achievements/achievement-watcher.tsx
 #: app/components/book-reader/book-reader.tsx
+#: app/components/locale-suggestion.tsx
 #: app/components/member-thanks-banner.tsx
 #: app/components/mosaic-editor.tsx
 #: app/components/referral/referral-watcher.tsx
@@ -20896,6 +21030,10 @@ msgstr "Memeriksa gambar (tersisa {0})"
 msgid "ja"
 msgstr "id"
 
+#: app/components/home-international-hero.tsx
+msgid "モデルを選び、英語でプロンプトを書けば、数秒で画像ができます。プロンプト付きの作品を見て、気に入った設定を使い回し、自分の作品も投稿できます。コメントは自動で翻訳されます。"
+msgstr "Pilih model, tulis prompt dalam bahasa Inggris, dan dapatkan gambar Anda dalam hitungan detik. Jelajahi karya beserta promptnya, gunakan ulang pengaturan yang Anda suka, dan posting karya Anda sendiri. Komentar diterjemahkan secara otomatis."
+
 #: app/routes/($lang).settings/utils/support-receive-status.ts
 msgid "すべての推しを受け付けています"
 msgstr "Menerima semua dukungan"
@@ -22103,6 +22241,11 @@ msgstr "Sisa {minutes} menit hingga tenggat waktu"
 msgid "割引・キャンペーン"
 msgstr "Diskon atau kampanye"
 
+#: app/routes/($lang).events.aipictors-4th-anniversary/anniversary-4th-labels.ts
+msgctxt "4th anniversary stats"
+msgid "達成された実績"
+msgstr "Pencapaian diraih"
+
 #: app/routes/($lang)._main.users._index/components/user-search-list.tsx
 msgid "50件"
 msgstr "50 item"
@@ -22388,6 +22531,11 @@ msgstr "Aipictors adalah situs untuk memposting, membuat, dan mendukung ilustras
 #: app/routes/($lang)._main.$user.albums.$album._index/components/album-article-editor-dialog.tsx
 msgid "一覧や共有時に表示されるカバーです。R18 部分は含めないでください。"
 msgstr "Sampul ini ditampilkan dalam daftar dan saat dibagikan. Jangan sertakan konten R18."
+
+#: app/routes/($lang).events.aipictors-4th-anniversary/anniversary-4th-labels.ts
+msgctxt "4th anniversary stats"
+msgid "海外"
+msgstr "Luar Negeri"
 
 #: app/routes/($lang).settings.account.withdrawal/components/withdraw-account-form.tsx
 msgid "退会処理に失敗しました"
@@ -23030,6 +23178,7 @@ msgctxt "Special Frame Gacha"
 msgid "スペシャル枠ガチャ"
 msgstr "Gacha Bingkai Spesial"
 
+#: app/routes/($lang)._main._index/components/home-header-not-logged-in-menu.tsx
 #: app/routes/($lang)._main._index/components/user-navigation-menu-content.tsx
 msgid "デバイスモード使用"
 msgstr "Gunakan mode perangkat"
@@ -23584,6 +23733,11 @@ msgstr "Jelajahi tag"
 msgctxt "Wed"
 msgid "水"
 msgstr "Rab"
+
+#: app/routes/($lang).events.aipictors-4th-anniversary/anniversary-4th-labels.ts
+msgctxt "4th anniversary stats"
+msgid "この1年で投稿された作品"
+msgstr "Karya yang diposting setahun terakhir"
 
 #: app/utils/leave-survey.ts
 msgid "コイン・特典のため"
@@ -24216,8 +24370,8 @@ msgstr "Ada paket Lite, Standard, dan Premium!"
 
 #: app/routes/($lang)._main._index/components/home-header-not-logged-in-menu.tsx
 #: app/routes/($lang)._main._index/components/user-navigation-menu-content.tsx
-msgid "言語変更"
-msgstr "Ubah Bahasa"
+#~ msgid "言語変更"
+#~ msgstr "Ubah Bahasa"
 
 #: app/routes/($lang).events.aipictors-4th-anniversary/route.tsx
 msgid "お祝いのイラスト、4年間の思い出、これからの創作など、どんな作品でも大歓迎です。期間中に投稿すると限定実績「4周年の記念作品」も手に入ります。"
@@ -24289,6 +24443,11 @@ msgstr "Posting karya"
 #: app/routes/($lang)._main.themes.proposals._index/components/theme-proposal-report-dialog.tsx
 msgid "お題提案を通報しました。ご協力ありがとうございます。"
 msgstr "Usulan tema telah dilaporkan. Terima kasih atas kerja sama Anda."
+
+#: app/routes/($lang).events.aipictors-4th-anniversary/anniversary-4th-labels.ts
+msgctxt "4th anniversary stats"
+msgid "毎日のお題"
+msgstr "Tema harian"
 
 #. placeholder {0}: props.detail.source.label
 #: app/routes/($lang)._main.models.$model/components/ai-model-detail-section.tsx
@@ -24751,6 +24910,11 @@ msgstr "Wajah atau tangan cacat"
 msgid "生成スタイル"
 msgstr "Gaya Pembuatan"
 
+#: app/routes/($lang).events.aipictors-4th-anniversary/anniversary-4th-labels.ts
+msgctxt "4th anniversary stats"
+msgid "2025年"
+msgstr "2025"
+
 #: app/routes/($lang)._main.help._index/components/help-faq-page.tsx
 msgid "質問を検索（例: 解約、コイン 期限、R18）"
 msgstr "Cari pertanyaan (mis: batal, kedaluwarsa koin, R18)"
@@ -25121,6 +25285,7 @@ msgstr "Beri tahu kami secara spesifik (fitur yang kurang, harga yang sesuai, dl
 msgid "コインでクリエイターを「推し」て応援"
 msgstr "Gunakan koin untuk “dukung” kreator"
 
+#: app/routes/($lang)._main._index/components/home-header-not-logged-in-menu.tsx
 #: app/routes/($lang)._main._index/components/user-navigation-menu-content.tsx
 msgid "その他のカラー"
 msgstr "Warna lainnya"
@@ -25404,6 +25569,11 @@ msgstr "Gagal memuat peringkat kontribusi"
 #: app/routes/($lang)._main._index/components/home-view-mode-toggles.tsx
 msgid "ページごとに表示"
 msgstr "Tampilkan per halaman"
+
+#: app/routes/($lang).events.aipictors-4th-anniversary/anniversary-4th-labels.ts
+msgctxt "4th anniversary stats"
+msgid "動画"
+msgstr "Video"
 
 #: app/routes/($lang)._main.help._index/components/help-sections.ts
 msgid "安心して頼めるね"
@@ -26025,6 +26195,11 @@ msgstr "Ketuk untuk membuka halaman pencapaian Anda"
 msgid "トリガーワード"
 msgstr "Kata pemicu"
 
+#: app/routes/($lang).events.aipictors-4th-anniversary/anniversary-4th-labels.ts
+msgctxt "4th anniversary stats"
+msgid "フォロー"
+msgstr "Ikuti"
+
 #: app/routes/($lang)._main.login/components/login-form.tsx
 msgid "Aipictorsを引き続き楽しんでください！🎊"
 msgstr "Selamat menikmati Aipictors! 🎊"
@@ -26447,6 +26622,10 @@ msgstr "Masukkan waktu dalam JST. Waktu juga disimpan sebagai waktu JST."
 msgid "同じ月のお題は1人5件まで提案できます。同じ月に3件採用された方は、ほかの方の案がある日はその案に譲ります。"
 msgstr "Maksimal 5 usulan per orang per bulan. Jika 3 usulan Anda diadopsi dalam sebulan, usulan orang lain pada hari yang sama akan didahulukan."
 
+#: app/components/home-international-hero.tsx
+msgid "AI アートを見る"
+msgstr "Jelajahi art AI"
+
 #: app/routes/($lang)._main.help._index/components/help-sections.ts
 msgid "コメントにはスタンプも送れます。よく使うスタンプはコメント欄に固定できます。"
 msgstr "Kirim stiker di komentar, dan sematkan favorit Anda ke kotak komentar."
@@ -26652,6 +26831,7 @@ msgstr "Jadwalkan postingan dan pilih apakah akan menampilkan prompt"
 msgid "オンにすると、プレミアムコイン・フリーコインとも、だれもあなたを推せなくなります。これまでに受け取った分はそのままです。"
 msgstr "Jika diaktifkan, tidak ada yang dapat memberi dukungan kepada Anda dengan koin premium atau koin gratis. Dukungan yang sudah diterima akan tetap ada."
 
+#: app/routes/($lang)._main._index/components/home-header-not-logged-in-menu.tsx
 #: app/routes/($lang)._main._index/components/user-navigation-menu-content.tsx
 msgid "ライト"
 msgstr "Terang"
@@ -26829,6 +27009,10 @@ msgstr "Prompt karya ini telah ditambahkan. Tekan Buat untuk membuatnya (boleh d
 msgid "動画を再生"
 msgstr "Putar video"
 
+#: app/components/home-international-hero.tsx
+msgid "プロンプト付きの AI 作品"
+msgstr "Karya AI dengan prompt"
+
 #: app/lib/achievements/achievement-level-tier.ts
 #: app/lib/achievements/achievement-ui.ts
 msgid "ゴールド"
@@ -26990,6 +27174,16 @@ msgstr "Markah"
 #: app/routes/($lang)._main.help._index/components/help-parts.tsx
 msgid "通報とブロック"
 msgstr "Laporan dan blokir"
+
+#: app/routes/($lang).events.aipictors-4th-anniversary/anniversary-4th-labels.ts
+msgctxt "4th anniversary stats"
+msgid "いいね"
+msgstr "Suka"
+
+#: app/routes/($lang).events.aipictors-4th-anniversary/anniversary-4th-labels.ts
+msgctxt "4th anniversary views"
+msgid "{count} 回"
+msgstr "{count} tayangan"
 
 #: app/lib/requests-api.ts
 msgid "金額は 100〜100,000 コインで指定してください"
@@ -27265,6 +27459,11 @@ msgstr "Karya bertanda “P” membagikan prompt-nya. Semua unggahan tunduk pada
 #: app/routes/($lang)._main.$user.albums.$album._index/components/album-work-list.tsx
 msgid "R18 の作品です"
 msgstr "Karya R18"
+
+#: app/routes/($lang).events.aipictors-4th-anniversary/anniversary-4th-labels.ts
+msgctxt "4th anniversary stats"
+msgid "小説"
+msgstr "Novel"
 
 #: app/routes/($lang).events.aipictors-4th-anniversary/route.tsx
 msgid "登録した人（累計）"
@@ -27588,6 +27787,7 @@ msgctxt "Model List"
 msgid "モデル一覧"
 msgstr "Daftar Model"
 
+#: app/root.tsx
 #: app/routes/($lang)._main._index/components/home-notifications-menu.tsx
 #: app/routes/($lang)._main._index/components/home-notifications-panel.tsx
 #: app/routes/($lang)._main.notifications/components/notification-list-contents.tsx
@@ -28044,6 +28244,11 @@ msgstr "Ketuk untuk mulai"
 #: app/routes/($lang)._main.new.image/components/post-form-item-advertising.tsx
 msgid "作品のタイトル"
 msgstr "Judul karya"
+
+#: app/routes/($lang).events.aipictors-4th-anniversary/anniversary-4th-labels.ts
+msgctxt "4th anniversary stats"
+msgid "生成機で使われたモデル（2025年7月〜）"
+msgstr "Model yang digunakan dalam pembuatan (sejak Jul 2025)"
 
 #: app/utils/leave-survey.ts
 msgid "絵の品質"
@@ -28931,6 +29136,10 @@ msgstr "Karya R18"
 msgid "見下ろし"
 msgstr "Sudut tinggi"
 
+#: app/components/home-international-hero.tsx
+msgid "登録メンバー"
+msgstr "anggota terdaftar"
+
 #: app/routes/events.wakiaiai/route.tsx
 msgid "クラウドファンディング応援スポンサーさま✨"
 msgstr "Sponsor Pendukung Urun Dana✨"
@@ -29352,6 +29561,7 @@ msgstr "Edit paket"
 msgid "おかえりなさい！はじめての方も、ようこそAipictorsへ！"
 msgstr "Selamat datang kembali! Dan bagi Anda yang baru, selamat datang di Aipictors!"
 
+#: app/components/home-international-hero.tsx
 #: app/components/plus-upsell-card.tsx
 #: app/routes/($lang)._main.generation.about/components/generation-about-plan-section.tsx
 #: app/routes/($lang)._main.help._index/components/help-sections.ts
@@ -29545,6 +29755,7 @@ msgstr "Berhenti ikuti"
 msgid "あなたのページを作りましょう。名前だけ決めれば、ほかはあとからでOK。"
 msgstr "Mari siapkan halaman Anda. Pilih nama saja, sisanya bisa nanti."
 
+#: app/routes/($lang)._main._index/components/home-header-not-logged-in-menu.tsx
 #: app/routes/($lang)._main._index/components/user-navigation-menu-content.tsx
 msgid "ダーク"
 msgstr "Gelap"
@@ -29765,6 +29976,11 @@ msgctxt "meta"
 msgid "タグミュート設定"
 msgstr "Pengaturan Tag Dibisukan"
 
+#: app/routes/($lang).events.aipictors-4th-anniversary/anniversary-4th-labels.ts
+msgctxt "4th anniversary stats"
+msgid "2023年"
+msgstr "2023"
+
 #: app/routes/($lang).settings.support-received/components/support-received-summary-page.tsx
 msgid "フリー応援を受け取り"
 msgstr "Dukungan gratis diterima"
@@ -29862,6 +30078,11 @@ msgstr "Karya dengan kekerasan ringan atau konten sugestif"
 #: app/routes/($lang).settings.advertisements/_components/setting-advertisements-form.tsx
 msgid "リンクURL"
 msgstr "URL Tautan"
+
+#: app/routes/($lang).events.aipictors-4th-anniversary/anniversary-4th-labels.ts
+msgctxt "4th anniversary stats"
+msgid "コラム"
+msgstr "Kolom"
 
 #: app/components/works-index/reading-works-config.ts
 msgid "R18 AI小説の一覧"
@@ -30235,6 +30456,11 @@ msgstr "Garis luar"
 #: app/routes/($lang)._main.rankings._index/components/ranking-user-list.tsx
 msgid "投稿作品の最大いいね数によってランキングされています"
 msgstr "Diperingkat berdasarkan jumlah suka maksimal dari karya yang diposting"
+
+#: app/routes/($lang).events.aipictors-4th-anniversary/anniversary-4th-labels.ts
+msgctxt "4th anniversary stats"
+msgid "直近1年"
+msgstr "12 bulan terakhir"
 
 #: app/components/pictor-run/pictor-run-overlay.tsx
 msgid "ハート {hearts}"
@@ -30616,6 +30842,11 @@ msgstr "Sematkan"
 msgctxt "Event Overview"
 msgid "イベント概要"
 msgstr "Ringkasan Event"
+
+#: app/routes/($lang).events.aipictors-4th-anniversary/anniversary-4th-labels.ts
+msgctxt "4th anniversary stats"
+msgid "スタンプが使われた回数"
+msgstr "Stiker digunakan"
 
 #: app/routes/($lang)._main.terms/route.tsx
 msgid "重要なお知らせ"
@@ -31992,6 +32223,10 @@ msgstr "Dibayarkan pada tanggal {closeDays} setiap bulannya."
 msgid "ユーザーが主催する投稿企画の一覧です。テーマに合わせて描いて、企画のタグを付けて投稿すると参加できます。"
 msgstr "Daftar event dari pengguna. Gambarlah sesuai tema dan buat postingan dengan tag event untuk berpartisipasi."
 
+#: app/routes/($lang)._main._index/components/home-header-not-logged-in-menu.tsx
+msgid "ログインして、カラーの設定を変更してみましょう！"
+msgstr "Masuk untuk mengubah pengaturan warna Anda!"
+
 #: app/routes/($lang)._main.posts.$post._index/components/work-promotion-button.tsx
 msgid "宣伝する"
 msgstr "Promosikan"
@@ -32148,6 +32383,11 @@ msgstr "Bagian profil"
 #: app/components/requests/user-request-plans-section.tsx
 msgid "内容を自由に決めてリクエスト"
 msgstr "Komisi kustom"
+
+#: app/routes/($lang).events.aipictors-4th-anniversary/anniversary-4th-labels.ts
+msgctxt "4th anniversary stats"
+msgid "2024年"
+msgstr "2024"
 
 #: app/routes/($lang).settings.sticker/components/my-sticker-dialog.tsx
 msgid "広場からも消え、ほかの人も新しく追加できなくなります。元に戻せません。"

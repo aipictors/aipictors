@@ -21,6 +21,7 @@ import { useSidebar } from "~/contexts/sidebar-context"
 import { useLiteOffer } from "~/hooks/use-lite-offer"
 import { usePlusStatus } from "~/hooks/use-plus-status"
 import { Link } from "~/lib/app/locale-router"
+import { LocaleSwitcherButton } from "~/components/locale-switcher"
 import { cn } from "~/lib/utils"
 import { getHomeNavigationSections } from "~/routes/($lang)._main._index/components/home-navigation-sections"
 import {
@@ -254,6 +255,7 @@ export function HomeRouteList({ title: propTitle, onClickMenuItem }: Props) {
                 <SnsIconLink url="https://github.com/aipictors" />
               </div>
 
+              <LocaleSwitcherButton className="self-start" />
               <div className="flex flex-wrap gap-x-3 gap-y-1 text-muted-foreground text-xs">
                 <Link className="hover:text-foreground" to="/contact">
                   {tl`お問い合わせ`}

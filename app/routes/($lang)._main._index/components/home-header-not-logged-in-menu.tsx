@@ -1,8 +1,7 @@
 import { useLingui } from "@lingui/react/macro"
-import { useLocation, useNavigate } from "@remix-run/react"
+import { useLocation } from "@remix-run/react"
 import {
   EllipsisVerticalIcon,
-  Languages,
   MoonIcon,
   SettingsIcon,
   SunIcon,
@@ -26,9 +25,7 @@ import {
   DropdownMenuTrigger,
 } from "~/components/ui/dropdown-menu"
 import { AuthContext } from "~/contexts/auth-context"
-import { useLocale } from "~/hooks/use-locale"
-import { buildLocalePath } from "~/utils/locale-path"
-import { toLocaleFromLang, LOCALES } from "~/lib/i18n/locales"
+import { LocaleDropdownSub } from "~/components/locale-switcher"
 
 type Props = {
   /** row: 左のメニューの中に、文字つきの行として出す（スマホ） */
@@ -40,7 +37,6 @@ export const HomeHeaderNotLoggedInMenu = (props: Props) => {
 
   const { theme, setTheme } = useTheme()
 
-  const navigate = useNavigate()
   const location = useLocation()
 
   const setColorTheme = (newMode: string) => {
@@ -85,25 +81,10 @@ export const HomeHeaderNotLoggedInMenu = (props: Props) => {
 
   const { t } = useLingui()
 
-  const locale = useLocale()
-
   // const isSensitiveToggleVisible = location.pathname !== "/generation"
 
   // R18モードの状態を検出
   const _isR18Mode = /\/r($|\/)/.test(location.pathname)
-
-  const setLocale = (locale: string) => {
-    document.cookie = `locale=${locale}; path=/; max-age=31536000; SameSite=Lax`
-
-    const newUrl = `${buildLocalePath(
-      toLocaleFromLang(locale),
-      location.pathname,
-    )}${location.search}${location.hash}`
-
-    if (`${location.pathname}${location.search}${location.hash}` !== newUrl) {
-      navigate(newUrl)
-    }
-  }
 
   return (
     <DropdownMenu>
@@ -133,34 +114,9 @@ export const HomeHeaderNotLoggedInMenu = (props: Props) => {
             {getThemeIcon()}
             {t({ message: `テーマ`, context: "theme" })}
           </DropdownMenuSubTrigger>
-          <DropdownMenuSub>
-            <DropdownMenuSubTrigger>
-              <Languages className="mr-2 inline-block w-4" />
-              {t`言語/Language`}
-            </DropdownMenuSubTrigger>
-            <DropdownMenuPortal>
-              <DropdownMenuSubContent>
-                <DropdownMenuLabel>{t`言語変更`}</DropdownMenuLabel>
-                <DropdownMenuSeparator />
-                <DropdownMenuRadioGroup
-                  value={locale}
-                  onValueChange={(newLocale) => {
-                    setLocale(newLocale)
-                  }}
-                >
-                  {/* 言語の名前はどの言語の画面でもその言語で書く */}
-                  {LOCALES.map((item) => (
-                    <DropdownMenuRadioItem key={item.code} value={item.code}>
-                      {item.nativeName}
-                    </DropdownMenuRadioItem>
-                  ))}
-                </DropdownMenuRadioGroup>
-              </DropdownMenuSubContent>
-            </DropdownMenuPortal>
-          </DropdownMenuSub>
           <DropdownMenuPortal>
             <DropdownMenuSubContent>
-              <DropdownMenuLabel>{"テーマ変更"}</DropdownMenuLabel>
+              <DropdownMenuLabel>{t`テーマ変更`}</DropdownMenuLabel>
               <DropdownMenuSeparator />
               <DropdownMenuRadioGroup
                 value={mode}
@@ -169,30 +125,31 @@ export const HomeHeaderNotLoggedInMenu = (props: Props) => {
                 }}
               >
                 <DropdownMenuRadioItem value="system">
-                  デバイスモード使用
+                  {t`デバイスモード使用`}
                 </DropdownMenuRadioItem>
                 <DropdownMenuRadioItem value="light">
-                  ライト
+                  {t`ライト`}
                 </DropdownMenuRadioItem>
                 <DropdownMenuRadioItem value="dark">
-                  ダーク
+                  {t`ダーク`}
                 </DropdownMenuRadioItem>
               </DropdownMenuRadioGroup>
               <LoginDialogButton
-                label="カラーの設定"
+                label={t`カラーの設定`}
                 isLoading={authContext.isLoading || authContext.isLoggedIn}
                 isWidthFull={true}
-                description={"ログインして、カラーの設定を変更してみましょう！"}
+                description={t`ログインして、カラーの設定を変更してみましょう！`}
                 triggerChildren={
                   <div className="cursor-pointer px-2">
                     <SettingsIcon className="mr-2 inline-block w-4" />
-                    <span>{"その他のカラー"}</span>
+                    <span>{t`その他のカラー`}</span>
                   </div>
                 }
               />
             </DropdownMenuSubContent>
           </DropdownMenuPortal>
         </DropdownMenuSub>
+        <LocaleDropdownSub />
         <ListLikeCountMenuItem iconClassName="mr-2 inline-block w-4" />
         {/* {isSensitiveToggleVisible && <DropdownMenuSeparator />}
         {isSensitiveToggleVisible && (
