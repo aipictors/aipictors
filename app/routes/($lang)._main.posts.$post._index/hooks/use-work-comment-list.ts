@@ -298,7 +298,8 @@ export function useWorkCommentList(props: WorkCommentListProps) {
         }
 
         logEvent("comment", {
-          source: stickerId ? "sticker" : "text",
+          // 文字だけのコメントは stickerId に "-1" を渡している（onWorkComment）
+          source: stickerId && stickerId !== "-1" ? "sticker" : "text",
           coins: 0,
         })
         clearCommentDraft()
