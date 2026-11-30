@@ -15,6 +15,6 @@
 4. 先頭が `ko` → `ko`
 5. 先頭が `zh-tw` `zh-hk` `zh-mo` `zh-hant` → `zh-Hant`
 6. 先頭が `zh` で、5 以外 → `zh-Hans`
-7. 先頭 2 文字が `ru` `es` `pt` `de` `fr` `it` `sv` `hi` → その 2 文字（値は `substring(…, 0, 2)` の式）
+7. 先頭 2 文字が `ru` `es` `pt` `de` `fr` `it` `sv` `hi` `vi` `th` → その 2 文字（値は `substring(…, 0, 2)` の式）
 8. 先頭が `id` か `in` → `id`
-9. cookie `locale` がサイトの言語（14 言語の一覧）→ その値（値は `http.request.cookies["locale"][0]` の式）
+9. cookie `locale` がサイトの言語（16 言語の一覧）→ その値（値は `http.request.cookies["locale"][0]` の式）
