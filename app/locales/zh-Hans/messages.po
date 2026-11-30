@@ -15152,8 +15152,8 @@ msgid "この期間の貢献度ランキングはまだありません。"
 msgstr "该时段暂无贡献度排行榜。"
 
 #: app/routes/($lang)._main.models.lora.$name/components/official-lora-article.tsx
-msgid "作例"
-msgstr "示例"
+#~ msgid "作例"
+#~ msgstr "示例"
 
 #: app/routes/($lang).events.halloween-2024/route.tsx
 msgid "募集内容は「ハロウィン」をテーマにした「和気あいAI」イラスト/フォトを制作してください。"
@@ -20930,6 +20930,7 @@ msgctxt "meta"
 msgid "生成機能のプラン"
 msgstr "生成方案"
 
+#: app/routes/($lang)._main.models.lora.$name/components/official-lora-article.tsx
 #: app/routes/($lang)._main.models.u.$id/components/user-model-detail.tsx
 msgid "サンプル画像を表示"
 msgstr "显示示例图片"
