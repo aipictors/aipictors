@@ -17,7 +17,7 @@ export function TrialTerms(props: Props) {
   const { t: tl } = useLingui()
   const locale = useLocale()
   /** 英語などで添えるドルの目安（日本語では出さない） */
-  const usd = locale === DEFAULT_LOCALE ? "" : toApproxUsdText(480)
+  const usd = locale === DEFAULT_LOCALE ? "" : toApproxUsdText(480, locale)
 
   return (
     <p

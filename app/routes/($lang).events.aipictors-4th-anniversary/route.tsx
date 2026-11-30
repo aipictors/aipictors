@@ -33,7 +33,11 @@ import { config, META } from "~/config"
 import { AuthContext } from "~/contexts/auth-context"
 import { useContentText } from "~/hooks/use-content-text"
 import { Link } from "~/lib/app/locale-router"
-import { DEFAULT_LOCALE } from "~/lib/i18n/locales"
+import {
+  DEFAULT_LOCALE,
+  getLocaleConfig,
+  toSupportedLocale,
+} from "~/lib/i18n/locales"
 import type { IntrospectionEnum } from "~/lib/introspection-enum"
 import { loaderClient } from "~/lib/loader-client"
 import { cn } from "~/lib/utils"
@@ -324,14 +328,19 @@ export default function Aipictors4thAnniversary() {
                   {item.value >= 100_000_000 ? (
                     <CountUp
                       value={item.value}
-                      format={(value) => {
-                        const hundredMillions = (value / 100_000_000).toFixed(2)
-                        // 英語は百万の単位（日本語では使わない）
-                        const millions = isDefaultLocale
-                          ? ""
-                          : String(Math.round(value / 1_000_000))
-                        return tl`${hundredMillions}億${millions}`
-                      }}
+                      format={(value) =>
+                        // 日本語は億の単位、ほかの言語はその言語の短い書き方（123M・1,2 Mrd. など）
+                        isDefaultLocale
+                          ? `${(value / 100_000_000).toFixed(2)}億`
+                          : new Intl.NumberFormat(
+                              getLocaleConfig(toSupportedLocale(i18n.locale))
+                                .intlLocale,
+                              {
+                                notation: "compact",
+                                maximumSignificantDigits: 3,
+                              },
+                            ).format(value)
+                      }
                     />
                   ) : (
                     <CountUp value={item.value} />

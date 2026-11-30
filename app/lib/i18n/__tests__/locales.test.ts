@@ -53,12 +53,13 @@ describe("言語の一覧", () => {
   })
 
   test("ブラウザの言語は対応している言語のうち先にあるもの。どれもなければ英語、指定がなければ日本語", () => {
-    expect(toLocaleFromAcceptLanguage("fr-FR,fr;q=0.9,ja;q=0.8,en;q=0.7")).toBe(
+    expect(toLocaleFromAcceptLanguage("nl-NL,nl;q=0.9,ja;q=0.8,en;q=0.7")).toBe(
       "ja",
     )
+    expect(toLocaleFromAcceptLanguage("fr-FR,fr;q=0.9,ja;q=0.8")).toBe("fr")
     expect(toLocaleFromAcceptLanguage("ko-KR,ko;q=0.9,ja;q=0.8")).toBe("ko")
     expect(toLocaleFromAcceptLanguage("zh-TW,zh;q=0.9")).toBe("zh-Hant")
-    expect(toLocaleFromAcceptLanguage("zh-CN,zh;q=0.9")).toBe("en")
+    expect(toLocaleFromAcceptLanguage("zh-CN,zh;q=0.9")).toBe("zh-Hans")
     expect(toLocaleFromAcceptLanguage("en-US,ja;q=0.5")).toBe("en")
     expect(toLocaleFromAcceptLanguage("")).toBe("ja")
   })
@@ -123,8 +124,15 @@ describe("検索に載せていない言語（韓国語・繁体字の中国語�
   })
 
   test("URL を見分ける正規表現の部分", () => {
-    expect(LOCALE_PREFIX_PATTERN).toBe("(?:ja|en|zh-hant|ko)")
-    expect(PREFIXED_LOCALE_PATTERN).toBe("(?:en|zh-hant|ko)")
+    expect(LOCALE_PREFIX_PATTERN).toBe(
+      "(?:ja|en|zh-hant|ko|zh-hans|ru|es|pt|de|fr|it|id|sv|hi)",
+    )
+    expect(PREFIXED_LOCALE_PATTERN).toBe(
+      "(?:en|zh-hant|ko|zh-hans|ru|es|pt|de|fr|it|id|sv|hi)",
+    )
+    expect(toLocaleFromPathPrefix("zh-hans")).toBe("zh-Hans")
+    expect(toLocaleFromPathPrefix("pt")).toBe("pt")
+    expect(getLocaleConfig("pt").hreflang).toBe("pt-BR")
   })
 
   test("noindex にして、hreflang・og:locale:alternate に出さない", () => {

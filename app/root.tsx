@@ -82,6 +82,7 @@ import { serializeJsonLd } from "~/utils/serialize-json-ld"
 import { createSiteJsonLd } from "~/utils/site-json-ld"
 import {
   DEFAULT_LOCALE,
+  getLocaleConfig,
   LOCALE_PREFIX_PATTERN,
   PREFIXED_LOCALE_PATTERN,
   toLocaleFromPathPrefix,
@@ -658,7 +659,7 @@ export function Layout(props: Props): React.ReactNode {
   }, [])
 
   return (
-    <html lang={htmlLang} suppressHydrationWarning>
+    <html lang={getLocaleConfig(htmlLang).hreflang} suppressHydrationWarning>
       <head>
         <meta charSet="utf-8" />
         <meta

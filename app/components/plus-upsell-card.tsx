@@ -41,7 +41,10 @@ export function PlusUpsellCard(props: Props) {
   const litePrice = toMoneyNumberText(lite.price)
   const firstMonthPrice = toMoneyNumberText(toFirstMonthPrice(lite.price))
   // 英語の文だけにある円とドルの目安（日本語の文では空）
-  const usd = i18n.locale === DEFAULT_LOCALE ? "" : toApproxUsdText(lite.price)
+  const usd =
+    i18n.locale === DEFAULT_LOCALE
+      ? ""
+      : toApproxUsdText(lite.price, i18n.locale)
   const premium = getPlanSpec("PREMIUM")
   const free = getPlanSpec("FREE")
   const isCreateLead = props.lead === "create"

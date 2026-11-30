@@ -8,7 +8,22 @@ import { formatter } from "@lingui/format-po"
  */
 export default defineConfig({
   sourceLocale: "ja",
-  locales: ["ja", "en", "zh-Hant", "ko"],
+  locales: [
+    "ja",
+    "en",
+    "zh-Hant",
+    "ko",
+    "zh-Hans",
+    "ru",
+    "es",
+    "pt",
+    "de",
+    "fr",
+    "it",
+    "id",
+    "sv",
+    "hi",
+  ],
   // 日本語・英語以外で訳がない文は英語の訳を出す
   fallbackLocales: { default: "en" },
   catalogs: [

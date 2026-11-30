@@ -22,7 +22,7 @@ export function PlusFaq() {
   const lite = getPlanSpec("LITE")
 
   const isDefaultLocale = i18n.locale === DEFAULT_LOCALE
-  const usd = isDefaultLocale ? "" : toApproxUsdText(480)
+  const usd = isDefaultLocale ? "" : toApproxUsdText(480, i18n.locale)
   const trialItem = {
     id: "trial",
     question: tl`7日間の無料お試しはどういう仕組みですか？`,

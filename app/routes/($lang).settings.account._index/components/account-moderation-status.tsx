@@ -49,21 +49,24 @@ export function AccountModerationStatus() {
         <ShieldAlert className="size-4 text-red-500" />
         {t`アカウントの状態`}
       </div>
-      {restrictions.map((item) => (
-        <p key={item.row.id}>
-          {item.label}
-          {t`は `}
-          {item.row.endsAt === null
-            ? t`運営が解除するまで`
-            : t({
-                message: `${toJstText(item.row.endsAt)} まで`,
-                context: "until {0} (JST)",
-              })}
-          {t` 停止されています（理由: `}
-          {item.row.reason}
-          {t`）`}
-        </p>
-      ))}
+      {restrictions.map((item) => {
+        const label = item.label
+        const reason = item.row.reason
+        // 文を 1 つにしておく（切れ切れの文は語順の違う言語で訳せない）
+        if (item.row.endsAt === null) {
+          return (
+            <p key={item.row.id}>
+              {t`${label}は 運営が解除するまで 停止されています（理由: ${reason}）`}
+            </p>
+          )
+        }
+        const until = toJstText(item.row.endsAt)
+        return (
+          <p key={item.row.id}>
+            {t`${label}は ${until} まで 停止されています（理由: ${reason}）`}
+          </p>
+        )
+      })}
       <p className="text-muted-foreground">
         {t`直近 90 日のガイドライン違反: コメント ${status.commentStrikeCount} 回・投稿 ${status.postStrikeCount} 回。違反は 90 日で消え、回数が増えるほど停止が長くなります。`}
       </p>

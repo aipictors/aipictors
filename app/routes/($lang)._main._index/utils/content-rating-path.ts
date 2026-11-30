@@ -1,8 +1,12 @@
+import { PREFIXED_LOCALE_PATTERN } from "~/lib/i18n/locales"
+
+const LOCALE_PREFIX = new RegExp(`^\\/(${PREFIXED_LOCALE_PATTERN})(?=\\/|$)`)
+
 /**
  * 全年齢と R18 のページを行き来するときの移動先
  */
 export const getLocalePrefix = (pathname: string) => {
-  const localeMatch = pathname.match(/^\/(en)(?=\/|$)/)
+  const localeMatch = pathname.match(LOCALE_PREFIX)
   return localeMatch ? `/${localeMatch[1]}` : ""
 }
 

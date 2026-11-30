@@ -706,8 +706,8 @@ msgid "内容を確認して「受け取り完了」を押してください。7
 msgstr "Check the delivery and press \"Confirm receipt\". It completes automatically after 7 days."
 
 #: app/routes/($lang).settings.account._index/components/account-moderation-status.tsx
-msgid "）"
-msgstr ")"
+#~ msgid "）"
+#~ msgstr ")"
 
 #: app/lib/legal-pages.ts
 msgid "有償のコイン・クリエイター報酬・有料リクエストについては、それぞれの規約もあわせて適用されます。"
@@ -10036,6 +10036,10 @@ msgstr "Dance"
 msgid "作品がありません。"
 msgstr "No works available."
 
+#: app/routes/($lang).settings.account._index/components/account-moderation-status.tsx
+msgid "{label}は {until} まで 停止されています（理由: {reason}）"
+msgstr "{label} is restricted until {until} (JST) (reason: {reason})"
+
 #: app/utils/leave-survey.ts
 msgid "よく起きる"
 msgstr "Often"
@@ -12497,8 +12501,8 @@ msgid "判定が違う"
 msgstr "Not correct"
 
 #: app/routes/($lang).settings.account._index/components/account-moderation-status.tsx
-msgid " 停止されています（理由: "
-msgstr " (reason: "
+#~ msgid " 停止されています（理由: "
+#~ msgstr " (reason: "
 
 #: app/routes/($lang)._main.posts.$post._index/components/work-action-bookmark.tsx
 msgid "ログインして、好きな作品をブックマークしましょう！"
@@ -16852,8 +16856,8 @@ msgid "これまで"
 msgstr "All time"
 
 #: app/routes/($lang).events.aipictors-4th-anniversary/route.tsx
-msgid "{hundredMillions}億{millions}"
-msgstr "{millions}M"
+#~ msgid "{hundredMillions}億{millions}"
+#~ msgstr "{millions}M"
 
 #: app/routes/($lang).settings.push-notification/components/setting-fcm-form.tsx
 msgid "確認しています…"
@@ -19239,8 +19243,8 @@ msgid "納品する画像を選んでください"
 msgstr "Please select images to deliver"
 
 #: app/routes/($lang).settings.account._index/components/account-moderation-status.tsx
-msgid "は "
-msgstr " is restricted "
+#~ msgid "は "
+#~ msgstr " is restricted "
 
 #: app/components/album/public-album-list.tsx
 msgid "お気に入り解除"
@@ -27551,9 +27555,9 @@ msgstr "Already added"
 
 #. placeholder {0}: toJstText(item.row.endsAt)
 #: app/routes/($lang).settings.account._index/components/account-moderation-status.tsx
-msgctxt "until {0} (JST)"
-msgid "{0} まで"
-msgstr "until {0} (JST)"
+#~ msgctxt "until {0} (JST)"
+#~ msgid "{0} まで"
+#~ msgstr "until {0} (JST)"
 
 #: app/routes/($lang).requests.open.$id/route.tsx
 msgid "提案を取り下げました"
@@ -28856,8 +28860,8 @@ msgid "例）白い猫のアイコン"
 msgstr "e.g. An icon of a white cat"
 
 #: app/routes/($lang).settings.account._index/components/account-moderation-status.tsx
-msgid "運営が解除するまで"
-msgstr "until lifted by the staff"
+#~ msgid "運営が解除するまで"
+#~ msgstr "until lifted by the staff"
 
 #: app/routes/($lang)._main.themes.proposals.new/route.tsx
 msgid "月"
@@ -30072,6 +30076,10 @@ msgstr "Details (Optional)"
 #: app/routes/($lang)._main.guideline/components/guideline-article.tsx
 msgid "禁止事項"
 msgstr "Prohibited Actions"
+
+#: app/routes/($lang).settings.account._index/components/account-moderation-status.tsx
+msgid "{label}は 運営が解除するまで 停止されています（理由: {reason}）"
+msgstr "{label} is restricted until lifted by the staff (reason: {reason})"
 
 #: app/routes/($lang)._main.pictor-chan._index/components/pictor-chan-profile.tsx
 msgid "みんなで作る、みんなのぴくたーちゃん"

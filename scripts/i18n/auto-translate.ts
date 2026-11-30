@@ -1,30 +1,40 @@
 /**
- * 訳のない文（en・zh-Hant・ko の msgstr が空）を LLM で訳して PO に入れる（docs/i18n.md の「新しい文言の訳」）。
+ * 訳のない文（en と日本語・英語以外の全言語の msgstr が空）を LLM で訳して PO に入れる（docs/i18n.md の「新しい文言の訳」）。
  *
  *   bun run i18n:translate                                   # lingui extract → この script → lingui extract
- *   bun scripts/i18n/auto-translate.ts [--locales en,ko] [--limit 100] [--dry-run]
+ *   bun scripts/i18n/auto-translate.ts [--locales en,ko] [--limit 100] [--concurrency 4] [--dry-run]
  *
  * キーは環境変数から読む（値は出力しない）。ANTHROPIC_API_KEY があれば Claude、なければ GEMINI_API_KEY で Gemini。
  * モデルは I18N_TRANSLATE_MODEL で変えられる。どちらのキーもなければ何もせずに終わる（exit 0）。
  *
- * 英語を先に訳し（日本語から）、繁体字・韓国語は日本語と英語を見て訳す。用語集（glossary.json）を渡し、
+ * 英語を先に訳し（日本語から）、ほかの言語は日本語と英語を見て訳す（言語の一覧は app/lib/i18n/locales.ts）。用語集（glossary.json）を渡し、
  * 訳は translate-po.ts と同じ確認（変数・plural の形・タグ・かなの残り）を通ったものだけ入れる。通らなければ 1 回だけ訳し直させる。
  */
 import { readPo, entryKey, type PoEntry, writePoTranslations } from "./po-file"
 import {
   checkTranslation,
   glossary,
-  KANA,
+  leftoverJapanese,
   normalizeTranslation,
   poPath,
   shortKey,
-  withoutKeptJapanese,
+  TRANSLATED_LOCALES,
 } from "./translate-po"
 
 const LOCALE_NAMES: Record<string, string> = {
   en: "English",
   "zh-Hant": "Traditional Chinese as used in Taiwan (zh-TW)",
   ko: "Korean",
+  "zh-Hans": "Simplified Chinese as used in mainland China (zh-CN)",
+  ru: "Russian",
+  es: "Spanish (neutral, for Spain and Latin America)",
+  pt: "Brazilian Portuguese (pt-BR)",
+  de: "German",
+  fr: "French",
+  it: "Italian",
+  id: "Indonesian",
+  sv: "Swedish",
+  hi: "Hindi (Devanagari script)",
 }
 
 const BATCH_SIZE = 60
@@ -40,6 +50,28 @@ type Item = {
 type Provider = {
   name: string
   complete: (prompt: string) => Promise<string>
+}
+
+class ApiError extends Error {
+  constructor(
+    message: string,
+    readonly status: number,
+  ) {
+    super(message)
+  }
+}
+
+/** 混んでいる（429・5xx）ときは待って 3 回まで送り直す */
+const completeWithRetry = async (provider: Provider, prompt: string) => {
+  for (let attempt = 0; ; attempt++) {
+    try {
+      return await provider.complete(prompt)
+    } catch (error) {
+      const status = error instanceof ApiError ? error.status : 0
+      if (attempt >= 3 || (status !== 429 && status < 500)) throw error
+      await Bun.sleep(10_000 * 2 ** attempt)
+    }
+  }
 }
 
 const getProvider = (): Provider | null => {
@@ -64,7 +96,10 @@ const getProvider = (): Provider | null => {
           }),
         })
         if (!response.ok) {
-          throw new Error(`Anthropic API ${response.status}`)
+          throw new ApiError(
+            `Anthropic API ${response.status}`,
+            response.status,
+          )
         }
         const json = (await response.json()) as {
           content: { type: string; text?: string }[]
@@ -93,7 +128,9 @@ const getProvider = (): Provider | null => {
             }),
           },
         )
-        if (!response.ok) throw new Error(`Gemini API ${response.status}`)
+        if (!response.ok) {
+          throw new ApiError(`Gemini API ${response.status}`, response.status)
+        }
         const json = (await response.json()) as {
           candidates?: { content?: { parts?: { text?: string }[] } }[]
         }
@@ -123,8 +160,9 @@ const buildPrompt = (
     "- Never put an ASCII apostrophe (') directly before { or }.",
     "- Keep the same leading/trailing whitespace and line breaks (\\n) as ja.",
     "- Short and natural for a UI. Buttons, headings and labels are short.",
-    "- Do not leave any Japanese kana (except tag names starting with # and ［改ページ］).",
-    "- context tells the place or meaning (\"meta\" = page <title> or meta description). file is the source file.",
+    "- Do not leave any Japanese kana or kanji (except tag names starting with # and ［改ページ］).",
+    "- In plural blocks use the plural categories of the target language (e.g. Russian: one, few, many, other) and keep # where ja has it.",
+    '- context tells the place or meaning ("meta" = page <title> or meta description). file is the source file.',
     glossary.style[locale] ? `- Style: ${glossary.style[locale]}` : "",
     locale === "ko"
       ? "- Korean: use 해요체 for sentences; quote UI items with ‘ ’ instead of 「」."
@@ -158,8 +196,8 @@ const parseJson = (text: string): Record<string, unknown> => {
 /** 訳を確かめる。問題があれば理由 */
 const validate = (locale: string, entry: PoEntry, translation: string) =>
   checkTranslation(entry.msgid, translation) ??
-  (locale !== "en" && KANA.test(withoutKeptJapanese(translation))
-    ? "Japanese kana left"
+  (locale !== "en" && leftoverJapanese(locale, translation)
+    ? "Japanese text left untranslated"
     : null)
 
 const withMsgidSpacing = (entry: PoEntry, value: string, locale: string) => {
@@ -171,7 +209,7 @@ const withMsgidSpacing = (entry: PoEntry, value: string, locale: string) => {
 const translateLocale = async (
   provider: Provider,
   locale: string,
-  options: { limit: number; dryRun: boolean },
+  options: { limit: number; dryRun: boolean; concurrency: number },
 ) => {
   const en = new Map(
     readPo(poPath("en"))
@@ -185,11 +223,18 @@ const translateLocale = async (
     console.log(`${locale}: 訳のない文はない`)
     return 0
   }
-  console.log(`${locale}: 訳のない ${pending.length} 件を ${provider.name} で訳す`)
+  console.log(
+    `${locale}: 訳のない ${pending.length} 件を ${provider.name} で訳す`,
+  )
   const translations = new Map<string, string>()
   const failed: string[] = []
+  const batches: PoEntry[][] = []
   for (let i = 0; i < pending.length; i += BATCH_SIZE) {
-    const batch = pending.slice(i, i + BATCH_SIZE)
+    batches.push(pending.slice(i, i + BATCH_SIZE))
+  }
+  let done = 0
+  let unsaved = 0
+  const translateBatch = async (batch: PoEntry[]) => {
     const byKey = new Map(batch.map((entry) => [shortKey(entry), entry]))
     const items: Record<string, Item> = {}
     for (const [key, entry] of byKey) {
@@ -214,7 +259,10 @@ const translateLocale = async (
       let output: Record<string, unknown> = {}
       try {
         output = parseJson(
-          await provider.complete(buildPrompt(locale, request, feedback)),
+          await completeWithRetry(
+            provider,
+            buildPrompt(locale, request, feedback),
+          ),
         )
       } catch (error) {
         console.log(`  ${(error as Error).message}`)
@@ -241,10 +289,23 @@ const translateLocale = async (
     for (const [key, entry] of remaining) {
       failed.push(`${key}\t${entry.msgid.slice(0, 40).replace(/\n/g, " ")}`)
     }
-    console.log(
-      `  ${Math.min(i + BATCH_SIZE, pending.length)}/${pending.length}`,
-    )
+    done += batch.length
+    unsaved++
+    // 長くかかるので、途中までの訳もときどき書き込む
+    if (!options.dryRun && unsaved >= 10) {
+      writePoTranslations(poPath(locale), translations)
+      unsaved = 0
+    }
+    console.log(`  ${locale} ${done}/${pending.length}`)
   }
+  let nextBatch = 0
+  await Promise.all(
+    Array.from({ length: Math.max(1, options.concurrency) }, async () => {
+      while (nextBatch < batches.length) {
+        await translateBatch(batches[nextBatch++])
+      }
+    }),
+  )
   if (!options.dryRun) writePoTranslations(poPath(locale), translations)
   console.log(
     `${locale}: ${translations.size} 件を${options.dryRun ? "訳した（書き込まない）" : "入れた"}、訳せなかった ${failed.length} 件`,
@@ -259,9 +320,13 @@ if (import.meta.main) {
     const index = args.indexOf(name)
     return index === -1 ? undefined : args[index + 1]
   }
-  const locales = (option("--locales") ?? "en,zh-Hant,ko").split(",")
+  const locales = option("--locales")?.split(",") ?? [
+    "en",
+    ...TRANSLATED_LOCALES,
+  ]
   const limit = Number(option("--limit") ?? Number.POSITIVE_INFINITY)
   const dryRun = args.includes("--dry-run")
+  const concurrency = Number(option("--concurrency") ?? 1)
   const provider = getProvider()
   if (!provider) {
     console.log(
@@ -270,9 +335,9 @@ if (import.meta.main) {
     process.exit(0)
   }
   // 英語を先に入れて、ほかの言語の訳の参考にする
-  for (const locale of ["en", "zh-Hant", "ko"].filter((code) =>
+  for (const locale of ["en", ...TRANSLATED_LOCALES].filter((code) =>
     locales.includes(code),
   )) {
-    await translateLocale(provider, locale, { limit, dryRun })
+    await translateLocale(provider, locale, { limit, dryRun, concurrency })
   }
 }

@@ -21,9 +21,15 @@ import {
 } from "node:fs"
 import { join } from "node:path"
 import { compileMessage } from "@lingui/message-utils/compileMessage"
+import { LOCALES } from "../../app/lib/i18n/locales"
 import { entryKey, type PoEntry, readPo, writePoTranslations } from "./po-file"
 
 const ROOT = join(import.meta.dir, "..", "..")
+
+/** 訳を作る言語（日本語・英語以外。app/lib/i18n/locales.ts の一覧から） */
+export const TRANSLATED_LOCALES: string[] = LOCALES.map(
+  (locale) => locale.code,
+).filter((code) => code !== "ja" && code !== "en")
 export const poPath = (locale: string) =>
   join(ROOT, "app", "locales", locale, "messages.po")
 const GLOSSARY_PATH = join(import.meta.dir, "glossary.json")
@@ -112,12 +118,17 @@ export const normalizeTranslation = (locale: string, text: string) => {
     text,
   )
   next = next.replace(/ぴくたーちゃん/g, "Pictor-chan")
-  // 台湾の文では中黒を使わない
+  // 中国語の文では中黒を使わない
   // （行頭の箇条書きの・は残す）
-  if (locale === "zh-Hant") {
+  if (locale === "zh-Hant" || locale === "zh-Hans") {
     next = next.replace(/(?<=\S)[ \t]*・[ \t]*(?=\S)/g, "、")
-    // コインは「金幣」（免費金幣・進階金幣）。「幣」だけ・「代幣」にしない（貨幣はそのまま）
+  }
+  // コインは「金幣」「金币」（免費金幣・進階金幣）。「幣」だけ・「代幣」にしない（貨幣はそのまま）
+  if (locale === "zh-Hant") {
     next = next.replace(/(?<![金貨])代?幣/g, "金幣")
+  }
+  if (locale === "zh-Hans") {
+    next = next.replace(/(?<![金货])代?币/g, "金币")
   }
   return next.replace(
     /\uE000(\d+)\uE000/g,
@@ -127,6 +138,17 @@ export const normalizeTranslation = (locale: string, text: string) => {
 
 /** 訳に残った日本語のかな（マスコットの名前などの訳し忘れ） */
 export const KANA = /[\u3040-\u309f\u30a0-\u30fa\u30fc-\u30ff]/
+
+/** 漢字（中国語以外の訳に残っていれば訳し忘れ） */
+const KANJI = /[\u3400-\u9fff]/
+
+/** 訳に日本語が残っていれば理由（かな。中国語以外は漢字も） */
+export const leftoverJapanese = (locale: string, translation: string) => {
+  const text = withoutKeptJapanese(translation)
+  if (KANA.test(text)) return "かなが残っている"
+  if (!locale.startsWith("zh") && KANJI.test(text)) return "漢字が残っている"
+  return null
+}
 
 const enMessages = () => {
   const map = new Map<string, string>()
@@ -206,7 +228,10 @@ const runTm = (locale: string, tmPath: string) => {
       continue
     }
     const translation = normalizeTranslation(locale, converted)
-    if (checkTranslation(entry.msgid, translation) !== null) {
+    if (
+      checkTranslation(entry.msgid, translation) !== null ||
+      leftoverJapanese(locale, translation) !== null
+    ) {
       rejected++
       continue
     }
@@ -354,7 +379,7 @@ const runCheckFile = (
     const translation = normalizeTranslation(locale, value)
     const problem =
       checkTranslation(item.ja, translation) ??
-      (KANA.test(withoutKeptJapanese(translation)) ? "かなが残っている" : null)
+      leftoverJapanese(locale, translation)
     if (problem) problems.push(`${key}\t${problem}`)
   }
   console.log(problems.length === 0 ? "OK" : problems.slice(0, 50).join("\n"))
@@ -388,9 +413,7 @@ const runVerify = (locales: string[]) => {
         entry.msgstr === ""
           ? "訳がない"
           : (checkTranslation(entry.msgid, entry.msgstr) ??
-            (KANA.test(withoutKeptJapanese(entry.msgstr))
-              ? "かなが残っている"
-              : null))
+            leftoverJapanese(locale, entry.msgstr))
       if (problem)
         problems.push(
           `${shortKey(entry)}\t${problem}\t${entry.msgid.slice(0, 40).replace(/\n/g, " ")}`,
@@ -436,7 +459,7 @@ if (import.meta.main) {
   } else if (command === "normalize" && args.length === 1) {
     runNormalize(args[0])
   } else if (command === "verify") {
-    runVerify(args.length > 0 ? args : ["zh-Hant", "ko"])
+    runVerify(args.length > 0 ? args : TRANSLATED_LOCALES)
   } else {
     console.log(
       readFileSync(import.meta.path, "utf8")

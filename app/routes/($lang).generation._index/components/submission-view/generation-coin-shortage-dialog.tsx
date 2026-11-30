@@ -97,8 +97,9 @@ export function GenerationCoinShortageDialog(props: Props) {
   const { t: tl, i18n } = useLingui()
   const locale = useLocale()
   /** 英語などで添えるドルの目安（日本語では出さない） */
-  const usd = locale === DEFAULT_LOCALE ? "" : toApproxUsdText(480)
-  const coinUsd = locale === DEFAULT_LOCALE ? "" : toApproxUsdText(80)
+  const usd = locale === DEFAULT_LOCALE ? "" : toApproxUsdText(480, i18n.locale)
+  const coinUsd =
+    locale === DEFAULT_LOCALE ? "" : toApproxUsdText(80, i18n.locale)
   const litePrice = LITE.price
 
   const [isCoinDialogOpen, setIsCoinDialogOpen] = useState(false)

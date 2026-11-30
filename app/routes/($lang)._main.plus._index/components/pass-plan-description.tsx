@@ -77,8 +77,10 @@ export function PassPlanDescription(props: Props) {
   const targetPlan = isDefaultLocale ? "" : spec.enName
   const price = toMoneyNumberText(spec.price)
   const yearlyPrice = toMoneyNumberText(spec.yearlyPrice)
-  const usd = isDefaultLocale ? "" : toApproxUsdText(spec.price)
-  const yearlyUsd = isDefaultLocale ? "" : toApproxUsdText(spec.yearlyPrice)
+  const usd = isDefaultLocale ? "" : toApproxUsdText(spec.price, i18n.locale)
+  const yearlyUsd = isDefaultLocale
+    ? ""
+    : toApproxUsdText(spec.yearlyPrice, i18n.locale)
   const { imagesPerRequest } = spec
   const isFree = props.plan === "FREE"
   const isButtonVisible = props.isHide !== true

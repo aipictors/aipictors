@@ -5,9 +5,11 @@
 export const USD_PER_JPY = 0.0063
 
 /**
- * 海外の人向けの料金の目安（例: about $12）。10 ドル未満は小数 1 桁まで
+ * 海外の人向けの料金の目安（例: about $12）。10 ドル未満は小数 1 桁まで。
+ * 英語以外の言語では言葉を使わずに「≈ $12」（訳の文に埋め込むので、英語の about が混ざらないように）
  */
-export const toApproxUsdText = (yen: number): string => {
+export const toApproxUsdText = (yen: number, locale = "en"): string => {
   const usd = yen * USD_PER_JPY
-  return `about $${usd < 10 ? Number(usd.toFixed(1)) : Math.round(usd)}`
+  const amount = `$${usd < 10 ? Number(usd.toFixed(1)) : Math.round(usd)}`
+  return locale === "en" ? `about ${amount}` : `≈ ${amount}`
 }

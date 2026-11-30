@@ -9,4 +9,10 @@ describe("toApproxUsdText", () => {
     expect(toApproxUsdText(1980)).toBe("about $12")
     expect(toApproxUsdText(3980)).toBe("about $25")
   })
+
+  test("英語以外の言語は about を使わない", () => {
+    expect(toApproxUsdText(480, "en")).toBe("about $3")
+    expect(toApproxUsdText(480, "de")).toBe("≈ $3")
+    expect(toApproxUsdText(1980, "zh-Hans")).toBe("≈ $12")
+  })
 })

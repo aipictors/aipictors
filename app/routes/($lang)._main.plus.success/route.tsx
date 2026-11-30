@@ -159,7 +159,7 @@ export default function PlusSuccess() {
       trialState.kind === "trialing"
         ? toTrialDateText(trialState.trialEnd, locale)
         : ""
-    const usd = isDefaultLocale ? "" : toApproxUsdText(480)
+    const usd = isDefaultLocale ? "" : toApproxUsdText(480, i18n.locale)
     return (
       <div className="mx-auto w-full max-w-md space-y-6 px-6 pt-12 text-center">
         <div className="flex w-full justify-center">

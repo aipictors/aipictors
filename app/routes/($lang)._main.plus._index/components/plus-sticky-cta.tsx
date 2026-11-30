@@ -78,7 +78,7 @@ export function PlusStickyCta(props: Props) {
   const firstMonthPrice = toMoneyNumberText(toFirstMonthPrice(spec.price))
   const usd = isDefaultLocale
     ? ""
-    : toApproxUsdText(isYearly ? spec.yearlyPrice : spec.price)
+    : toApproxUsdText(isYearly ? spec.yearlyPrice : spec.price, i18n.locale)
   const priceText = isYearly
     ? tl`¥${yearlyPrice}/年（税込）${usd}・解約すると更新日まで使えます`
     : isFirstMonthOffer

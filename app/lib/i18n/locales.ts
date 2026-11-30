@@ -53,6 +53,106 @@ export const LOCALES = [
     isIndexed: false,
     nativeName: "한국어",
   },
+  {
+    code: "zh-Hans",
+    pathPrefix: "zh-hans",
+    hreflang: "zh-Hans",
+    ogLocale: "zh_CN",
+    intlLocale: "zh-CN",
+    fallbacks: ["en"],
+    isIndexed: false,
+    nativeName: "简体中文",
+  },
+  {
+    code: "ru",
+    pathPrefix: "ru",
+    hreflang: "ru",
+    ogLocale: "ru_RU",
+    intlLocale: "ru-RU",
+    fallbacks: ["en"],
+    isIndexed: false,
+    nativeName: "Русский",
+  },
+  {
+    code: "es",
+    pathPrefix: "es",
+    hreflang: "es",
+    ogLocale: "es_ES",
+    intlLocale: "es-ES",
+    fallbacks: ["en"],
+    isIndexed: false,
+    nativeName: "Español",
+  },
+  {
+    code: "pt",
+    pathPrefix: "pt",
+    hreflang: "pt-BR",
+    ogLocale: "pt_BR",
+    intlLocale: "pt-BR",
+    fallbacks: ["en"],
+    isIndexed: false,
+    nativeName: "Português",
+  },
+  {
+    code: "de",
+    pathPrefix: "de",
+    hreflang: "de",
+    ogLocale: "de_DE",
+    intlLocale: "de-DE",
+    fallbacks: ["en"],
+    isIndexed: false,
+    nativeName: "Deutsch",
+  },
+  {
+    code: "fr",
+    pathPrefix: "fr",
+    hreflang: "fr",
+    ogLocale: "fr_FR",
+    intlLocale: "fr-FR",
+    fallbacks: ["en"],
+    isIndexed: false,
+    nativeName: "Français",
+  },
+  {
+    code: "it",
+    pathPrefix: "it",
+    hreflang: "it",
+    ogLocale: "it_IT",
+    intlLocale: "it-IT",
+    fallbacks: ["en"],
+    isIndexed: false,
+    nativeName: "Italiano",
+  },
+  {
+    code: "id",
+    pathPrefix: "id",
+    hreflang: "id",
+    ogLocale: "id_ID",
+    intlLocale: "id-ID",
+    fallbacks: ["en"],
+    isIndexed: false,
+    nativeName: "Bahasa Indonesia",
+  },
+  {
+    code: "sv",
+    pathPrefix: "sv",
+    hreflang: "sv",
+    ogLocale: "sv_SE",
+    intlLocale: "sv-SE",
+    fallbacks: ["en"],
+    isIndexed: false,
+    nativeName: "Svenska",
+  },
+  {
+    code: "hi",
+    pathPrefix: "hi",
+    hreflang: "hi",
+    ogLocale: "hi_IN",
+    intlLocale: "hi-IN",
+    fallbacks: ["en"],
+    isIndexed: false,
+    nativeName: "हिन्दी",
+  },
 ] as const satisfies readonly LocaleDefinition[]
 
 type LocaleDefinition = {
@@ -124,7 +224,7 @@ export const isIndexedLocale = (locale: SupportedLocale) =>
 export const UNINDEXED_LOCALE_ROBOTS = "noindex, follow"
 
 /**
- * パスの先頭の言語の接頭辞にあたる正規表現の部分（"(?:ja|en|zh-hant|ko)"）。
+ * パスの先頭の言語の接頭辞にあたる正規表現の部分（"(?:ja|en|zh-hant|ko|…)"）。
  * 正規表現で URL を見分けるときに、言語を直接書かずにここから作る
  */
 export const LOCALE_PREFIX_PATTERN = `(?:${[
@@ -132,7 +232,7 @@ export const LOCALE_PREFIX_PATTERN = `(?:${[
   ...LOCALES.flatMap((item) => (item.pathPrefix ? [item.pathPrefix] : [])),
 ].join("|")})`
 
-/** 接頭辞のある言語（日本語以外）の部分だけ（"(?:en|zh-hant|ko)"） */
+/** 接頭辞のある言語（日本語以外）の部分だけ（"(?:en|zh-hant|ko|…)"） */
 export const PREFIXED_LOCALE_PATTERN = `(?:${LOCALES.flatMap((item) =>
   item.pathPrefix ? [item.pathPrefix] : [],
 ).join("|")})`

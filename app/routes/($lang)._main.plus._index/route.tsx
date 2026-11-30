@@ -94,7 +94,8 @@ export default function Plus() {
   const authContext = useContext(AuthContext)
   const plusStatus = usePlusStatus()
   const isNotMember = plusStatus === "guest" || plusStatus === "free"
-  const usd = i18n.locale === DEFAULT_LOCALE ? "" : toApproxUsdText(480)
+  const usd =
+    i18n.locale === DEFAULT_LOCALE ? "" : toApproxUsdText(480, i18n.locale)
 
   // プランのページが開かれた回数（未ログイン・プランなし・加入中に分けて数える）
   useEffect(() => {

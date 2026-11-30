@@ -44,7 +44,9 @@ export function PlusComparisonTable() {
       value: (spec) => {
         const price = toMoneyNumberText(spec.price)
         if (spec.price <= 0) return `¥${price}`
-        const usd = isDefaultLocale ? "" : toApproxUsdText(spec.price)
+        const usd = isDefaultLocale
+          ? ""
+          : toApproxUsdText(spec.price, i18n.locale)
         return tl`¥${price}${usd}`
       },
     },

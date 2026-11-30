@@ -14,6 +14,11 @@ import { AuthContext } from "~/contexts/auth-context"
 import { Link } from "~/lib/app/locale-router"
 import { requestsGet } from "~/lib/requests-api"
 import { cn } from "~/lib/utils"
+import { LOCALE_PREFIX_PATTERN } from "~/lib/i18n/locales"
+
+const LOCALE_OR_SENSITIVE_PREFIX = new RegExp(
+  `^\\/(?:${LOCALE_PREFIX_PATTERN}|r)(?=\\/)`,
+)
 
 export type RequestsHubTab = "find" | "open" | "manage" | "mine"
 
@@ -25,7 +30,9 @@ export type RequestsBadge = { received: number; toConfirm: number }
  * 規約などどのタブでもないページは null
  */
 export const requestsHubTab = (pathname: string): RequestsHubTab | null => {
-  const path = pathname.replace(/^\/(?:en|ja|r)(?=\/)/, "").replace(/\/$/, "")
+  const path = pathname
+    .replace(LOCALE_OR_SENSITIVE_PREFIX, "")
+    .replace(/\/$/, "")
   if (path === "/requests" || path.startsWith("/requests/plans")) return "find"
   if (path === "/requests/new" || path === "/requests/showcase") return "find"
   if (path === "/requests/open" || path.startsWith("/requests/open/")) {

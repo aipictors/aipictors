@@ -6,6 +6,9 @@ import {
   appPillTabClassName,
 } from "~/components/app/app-pill-tab"
 import { Link } from "~/lib/app/locale-router"
+import { LOCALE_PREFIX_PATTERN } from "~/lib/i18n/locales"
+
+const LOCALE_PREFIX = new RegExp(`^\\/${LOCALE_PREFIX_PATTERN}(?=\\/)`)
 
 type Props = {
   user: FragmentOf<typeof UserTabsFragment>
@@ -105,7 +108,7 @@ export function UserTabs(props: Props) {
 
   // /en/users/xxx/posts なども同じに扱う
   const current = location.pathname
-    .replace(/^\/(en|ja)(?=\/)/, "")
+    .replace(LOCALE_PREFIX, "")
     .replace(/\/$/, "")
   const active =
     items

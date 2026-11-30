@@ -21,7 +21,8 @@ export function TrialStatusBanner(props: Props) {
   const locale = useLocale()
   const { t: tl, i18n } = useLingui()
   const date = toTrialDateText(props.trialEnd, locale)
-  const usd = i18n.locale === DEFAULT_LOCALE ? "" : toApproxUsdText(480)
+  const usd =
+    i18n.locale === DEFAULT_LOCALE ? "" : toApproxUsdText(480, i18n.locale)
 
   return (
     <div className="mb-4 rounded-2xl border border-violet-500/40 bg-violet-500/5 p-4 md:p-5">

@@ -103,12 +103,12 @@ describe("toLocaleFromAcceptLanguage", () => {
     expect(toLocaleFromAcceptLanguage("en-US,en;q=0.9,ja;q=0.8")).toBe("en")
     expect(toLocaleFromAcceptLanguage("ja,en-US;q=0.9")).toBe("ja")
     expect(toLocaleFromAcceptLanguage("en;q=0.5,ja;q=0.9")).toBe("ja")
-    expect(toLocaleFromAcceptLanguage("de-DE,de;q=0.9,en;q=0.8")).toBe("en")
-    expect(toLocaleFromAcceptLanguage("de,ja;q=0.5")).toBe("ja")
+    expect(toLocaleFromAcceptLanguage("nl-NL,nl;q=0.9,en;q=0.8")).toBe("en")
+    expect(toLocaleFromAcceptLanguage("nl,ja;q=0.5")).toBe("ja")
   })
 
   test("日本語も英語もない海外のブラウザは英語、言語設定がなければ日本語", () => {
-    expect(toLocaleFromAcceptLanguage("zh-CN,zh;q=0.9")).toBe("en")
+    expect(toLocaleFromAcceptLanguage("nl-NL,nl;q=0.9")).toBe("en")
     expect(toLocaleFromAcceptLanguage(null)).toBe("ja")
     expect(toLocaleFromAcceptLanguage("")).toBe("ja")
     expect(toLocaleFromAcceptLanguage("*")).toBe("ja")
@@ -116,16 +116,53 @@ describe("toLocaleFromAcceptLanguage", () => {
 })
 
 describe("韓国語・繁体字の中国語", () => {
-  test("ko は韓国語、台湾・香港・マカオと Hant は繁体字。簡体字は今までどおり英語", () => {
+  test("ko は韓国語、台湾・香港・マカオと Hant は繁体字。ほかの中国語は簡体字", () => {
     expect(toLocaleFromAcceptLanguage("ko-KR,ko;q=0.9,en;q=0.8")).toBe("ko")
     expect(toLocaleFromAcceptLanguage("ko")).toBe("ko")
     expect(toLocaleFromAcceptLanguage("zh-TW,zh;q=0.9")).toBe("zh-Hant")
     expect(toLocaleFromAcceptLanguage("zh-HK")).toBe("zh-Hant")
     expect(toLocaleFromAcceptLanguage("zh-MO")).toBe("zh-Hant")
     expect(toLocaleFromAcceptLanguage("zh-Hant-TW")).toBe("zh-Hant")
-    expect(toLocaleFromAcceptLanguage("zh-Hans-HK")).toBe("en")
-    expect(toLocaleFromAcceptLanguage("zh,zh-CN;q=0.9")).toBe("en")
-    expect(toLocaleFromAcceptLanguage("zh-CN,ja;q=0.5")).toBe("ja")
+    expect(toLocaleFromAcceptLanguage("zh-Hans-HK")).toBe("zh-Hans")
+    expect(toLocaleFromAcceptLanguage("zh,zh-CN;q=0.9")).toBe("zh-Hans")
+    expect(toLocaleFromAcceptLanguage("zh-CN,ja;q=0.5")).toBe("zh-Hans")
+    expect(toLocaleFromAcceptLanguage("zh-SG")).toBe("zh-Hans")
+    expect(toLocaleFromAcceptLanguage("zh-Hans")).toBe("zh-Hans")
+  })
+
+  test("ロシア語・スペイン語・ポルトガル語・ドイツ語・フランス語・イタリア語・インドネシア語・スウェーデン語・ヒンディー語", () => {
+    expect(toLocaleFromAcceptLanguage("ru-RU,ru;q=0.9,en;q=0.8")).toBe("ru")
+    expect(toLocaleFromAcceptLanguage("es-MX,es;q=0.9")).toBe("es")
+    expect(toLocaleFromAcceptLanguage("es-419")).toBe("es")
+    expect(toLocaleFromAcceptLanguage("pt-BR,pt;q=0.9")).toBe("pt")
+    expect(toLocaleFromAcceptLanguage("pt-PT")).toBe("pt")
+    expect(toLocaleFromAcceptLanguage("de-DE,de;q=0.9,en;q=0.8")).toBe("de")
+    expect(toLocaleFromAcceptLanguage("de-AT")).toBe("de")
+    expect(toLocaleFromAcceptLanguage("fr-CA,fr;q=0.9")).toBe("fr")
+    expect(toLocaleFromAcceptLanguage("it-IT")).toBe("it")
+    expect(toLocaleFromAcceptLanguage("id-ID,id;q=0.9")).toBe("id")
+    expect(toLocaleFromAcceptLanguage("in-ID")).toBe("id")
+    expect(toLocaleFromAcceptLanguage("sv-SE")).toBe("sv")
+    expect(toLocaleFromAcceptLanguage("hi-IN,hi;q=0.9,en;q=0.8")).toBe("hi")
+    expect(toLocaleFromAcceptLanguage("en-IN,hi;q=0.9")).toBe("en")
+    expect(toLocaleFromAcceptLanguage("fr;q=0.5,ja;q=0.9")).toBe("ja")
+  })
+
+  test("ブラウザの言語・cookie で /es・/zh-hans へ転送する", () => {
+    const es = checkLocaleRedirect(
+      createMockRequest("http://example.com/rankings", {
+        "Accept-Language": "es",
+      }),
+    )
+    expect(es?.status).toBe(302)
+    expect(es?.headers.Location).toBe("/es/rankings")
+
+    const zh = checkLocaleRedirect(
+      createMockRequest("http://example.com/posts/1", {
+        Cookie: "locale=zh-Hans",
+      }),
+    )
+    expect(zh?.headers.Location).toBe("/zh-hans/posts/1")
   })
 
   test("ブラウザの言語・cookie で /ko・/zh-hant へ転送する", () => {

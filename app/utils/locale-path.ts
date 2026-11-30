@@ -59,8 +59,14 @@ export const toLocaleFromAcceptLanguage = (
   return INTERNATIONAL_LOCALE
 }
 
-/** 繁体字の中国語の地域（台湾・香港・マカオ）。簡体字（zh・zh-CN など）は対応していない */
+/** 繁体字の中国語の地域（台湾・香港・マカオ）。ほかの中国語（zh・zh-CN・zh-SG など）は簡体字 */
 const TRADITIONAL_CHINESE_REGIONS = new Set(["tw", "hk", "mo"])
+
+/** ブラウザの言語の古い・別のコード（インドネシア語の in は id の古いコード） */
+const LANGUAGE_ALIASES: Record<string, string> = { in: "id" }
+
+const findLocale = (code: string): SupportedLocale | null =>
+  LOCALES.find((config) => config.code.toLowerCase() === code)?.code ?? null
 
 /**
  * ブラウザの言語タグ 1 つ（小文字の "ko-kr"・"zh-tw" など）を対応している言語に。対応していなければ null
@@ -68,14 +74,13 @@ const TRADITIONAL_CHINESE_REGIONS = new Set(["tw", "hk", "mo"])
 const toLocaleFromLanguageTag = (tag: string): SupportedLocale | null => {
   const [language, ...subtags] = tag.split("-")
   if (language === "zh") {
+    if (subtags.includes("hans")) return findLocale("zh-hans")
     const isTraditional =
       subtags.includes("hant") ||
       subtags.some((subtag) => TRADITIONAL_CHINESE_REGIONS.has(subtag))
-    return isTraditional && !subtags.includes("hans")
-      ? (LOCALES.find((config) => config.code === "zh-Hant")?.code ?? null)
-      : null
+    return findLocale(isTraditional ? "zh-hant" : "zh-hans")
   }
-  return LOCALES.find((config) => config.code === language)?.code ?? null
+  return findLocale(LANGUAGE_ALIASES[language] ?? language)
 }
 
 export const parseLocalePath = (pathname: string): LocalePathState => {

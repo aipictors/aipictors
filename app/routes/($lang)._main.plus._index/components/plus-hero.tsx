@@ -29,7 +29,10 @@ export function PlusHero() {
   const premium = getPlanSpec("PREMIUM")
   const { imagesPerRequest } = lite
   const { dailyFreeCoins, dailyImages } = premium
-  const usd = i18n.locale === DEFAULT_LOCALE ? "" : toApproxUsdText(lite.price)
+  const usd =
+    i18n.locale === DEFAULT_LOCALE
+      ? ""
+      : toApproxUsdText(lite.price, i18n.locale)
   const liteOffer = useLiteOffer()
   const isTrial = liteOffer.offer === "trial"
   // 確認中は、お試しとも初月半額とも書かない

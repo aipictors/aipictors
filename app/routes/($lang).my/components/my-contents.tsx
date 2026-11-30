@@ -21,6 +21,9 @@ import { useContext } from "react"
 import { AuthContext } from "~/contexts/auth-context"
 import { Link } from "~/lib/app/locale-router"
 import { cn } from "~/lib/utils"
+import { LOCALE_PREFIX_PATTERN } from "~/lib/i18n/locales"
+
+const LOCALE_PREFIX = new RegExp(`^\\/${LOCALE_PREFIX_PATTERN}(?=\\/|$)`)
 
 type Props = Readonly<{
   outlet: React.ReactNode
@@ -89,7 +92,7 @@ const NAV_ITEMS: NavItem[] = [
  * いま開いているマイページの項目（/my は完全一致、それ以外は前方一致。/en などの言語付きも同じ）
  */
 const isActive = (pathname: string, to: string) => {
-  const path = pathname.replace(/^\/(en|ja)(?=\/|$)/, "") || "/"
+  const path = pathname.replace(LOCALE_PREFIX, "") || "/"
   if (to === "/my") return path === "/my" || path === "/my/"
   return path === to || path.startsWith(`${to}/`)
 }

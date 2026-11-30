@@ -21,7 +21,8 @@ export function HelpQuickFacts() {
   const isDefaultLocale = i18n.locale === DEFAULT_LOCALE
   const specs = PLAN_KEYS.map((plan) => getPlanSpec(plan))
   // 英語の文だけにあるドルの目安（日本語の文では空）
-  const toUsd = (yen: number) => (isDefaultLocale ? "" : toApproxUsdText(yen))
+  const toUsd = (yen: number) =>
+    isDefaultLocale ? "" : toApproxUsdText(yen, i18n.locale)
 
   const retentionText = (plan: PlanKey) => {
     const days = RETENTION_DAYS[plan]
