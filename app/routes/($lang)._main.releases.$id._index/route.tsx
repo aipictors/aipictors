@@ -99,7 +99,7 @@ export default function Release() {
   const { release } = data
 
   return (
-    <div className="container flex flex-col gap-10 pt-2 pb-12 md:pt-4">
+    <div className="container mx-auto flex flex-col gap-10 pt-2 pb-12 md:pt-4">
       <div className="mx-auto w-full max-w-3xl">
         <Link
           to="/releases"

@@ -108,7 +108,7 @@ export default function Milestone() {
   }
 
   return (
-    <div className="container flex flex-col gap-6 pt-2 pb-12 md:gap-8 md:pt-4">
+    <div className="container mx-auto flex max-w-6xl flex-col gap-6 pt-2 pb-12 md:gap-8 md:pt-4">
       <header className="relative overflow-hidden rounded-3xl border bg-gradient-to-br from-sky-50 via-white to-violet-50 px-5 py-6 md:px-8 md:py-8 dark:from-sky-950/40 dark:via-background dark:to-violet-950/40">
         <div className="flex flex-col gap-5 md:flex-row md:items-end md:justify-between">
           <div className="space-y-2">
