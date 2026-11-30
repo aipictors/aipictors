@@ -25,12 +25,17 @@ export function DlsiteAffiliateCard(props: Props) {
   const tags = pickDlsiteSearchTags(props.tags)
 
   const ref = useRef<HTMLDivElement>(null)
-  const [works, setWorks] = useState<DlsiteWork[]>([])
+  // null は読み込み前（下のコメント欄が押し下げられないよう 4 枠分の高さを先に取る）
+  const [works, setWorks] = useState<DlsiteWork[] | null>(null)
 
   // PC とスマホで同じ枠を CSS で出し分けているので、画面に半分以上出たときだけ 1 回数える
   useEffect(() => {
     const element = ref.current
-    if (!element || typeof IntersectionObserver === "undefined") return
+    if (!element) return
+    if (typeof IntersectionObserver === "undefined") {
+      setWorks([])
+      return
+    }
     const observer = new IntersectionObserver(
       (entries) => {
         if (!entries.some((entry) => entry.isIntersecting)) return
@@ -42,7 +47,7 @@ export function DlsiteAffiliateCard(props: Props) {
             (response) => response.json() as Promise<{ works?: DlsiteWork[] }>,
           )
           .then((data) => setWorks(pickRandomWorks(data.works ?? [], 4)))
-          .catch(() => {})
+          .catch(() => setWorks([]))
       },
       { threshold: 0.5 },
     )
@@ -60,7 +65,21 @@ export function DlsiteAffiliateCard(props: Props) {
           PR
         </span>
       </div>
-      {works.length > 0 && (
+      {works === null && (
+        <div className="grid grid-cols-2 gap-2" aria-hidden="true">
+          {[0, 1, 2, 3].map((index) => (
+            <div key={index} className="space-y-1">
+              <div className="aspect-square w-full rounded bg-muted" />
+              <p className="invisible text-xs leading-snug">
+                &nbsp;
+                <br />
+                &nbsp;
+              </p>
+            </div>
+          ))}
+        </div>
+      )}
+      {works !== null && works.length > 0 && (
         <div className="grid grid-cols-2 gap-2">
           {works.map((work) => (
             <a

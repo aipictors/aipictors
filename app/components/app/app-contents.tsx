@@ -46,9 +46,10 @@ export function AppContents(props: Props): React.ReactNode {
           <div className={`w-full ${getContentMargin()}`}>
             <AppAnnouncementBanner />
           </div>
+          {/* 本文をあとから読むページでフッターが押し下げられないよう、最初から 1 画面分の高さを取る（CLS） */}
           <main
             id="main-content"
-            className={`w-full space-y-4 pb-4 ${getContentMargin()}`}
+            className={`min-h-[calc(100svh-4rem)] w-full space-y-4 pb-4 ${getContentMargin()}`}
           >
             <MainLandmarkContext.Provider value={true}>
               {props.outlet}
