@@ -258,11 +258,20 @@ export const meta: MetaFunction = (props) => {
     "en",
   )
 
+  // その言語の訳（API の titleTranslations）があればそれ、なければ今までどおり（日本語以外は英語の欄、それもなければ原文）
+  const localizedTitle =
+    work.work.titleTranslations.find(
+      (item) => item.locale === toLocaleFromLang(props.params.lang),
+    )?.text ??
+    (usesEnglishContent(props.params.lang) && work.work.enTitle.length > 0
+      ? work.work.enTitle
+      : work.work.title)
+
   const metaTags = createMeta(
     META.POSTS,
     {
-      title: `${usesEnglishContent(props.params.lang) ? (work.work.enTitle.length > 0 ? work.work.enTitle : work.work.title) : work.work.title}${userPart}`,
-      enTitle: `${usesEnglishContent(props.params.lang) ? (work.work.enTitle.length > 0 ? work.work.enTitle : work.work.title) : work.work.title}${userPart}`,
+      title: `${localizedTitle}${userPart}`,
+      enTitle: `${localizedTitle}${userPart}`,
       description: usesEnglishContent(props.params.lang)
         ? descriptionEn
         : descriptionJa,
