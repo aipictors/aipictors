@@ -337,7 +337,11 @@ export default function Work() {
       <AppJsonLdScript jsonLd={artwork} />
       <SensitiveAgeGate />
       <SensitiveBlurToggle />
+      {/* 作品ごとに作り直す。使い回すと、戻る・進むで作品が変わったときに下の一覧など同じ要素が前の作品での位置から
+          動いたことになり、元の位置に戻すスクロールと重なって画面ごとずれたと数えられていた（スマホの CLS）。
+          前の作品の状態（説明の高さなど）が 1 フレーム残ることもなくなる */}
       <SensitiveWorkContainer
+        key={data.post}
         post={data.post}
         work={data.work}
         discovery={data.discovery}
