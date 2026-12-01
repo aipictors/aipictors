@@ -1,0 +1,1163 @@
+import type { MessageDescriptor } from "@lingui/core"
+import { useLingui } from "@lingui/react/macro"
+import { ArrowLeftIcon, Loader2Icon, SparklesIcon } from "lucide-react"
+import { useCallback, useContext, useEffect, useMemo, useRef, useState } from "react"
+import { toast } from "sonner"
+import { useLocalStorage, useMediaQuery } from "usehooks-ts"
+import text from "~/assets/terms.md?raw"
+import { AppLoadingPage } from "~/components/app/app-loading-page"
+import { AuthContext } from "~/contexts/auth-context"
+import { Link } from "~/lib/app/locale-router"
+import { cn } from "~/lib/utils"
+import { GenerationSubmissionView } from "~/routes/($lang).generation._index/components/submission-view/generation-submit-view"
+import { useGenerationContext } from "~/routes/($lang).generation._index/hooks/use-generation-context"
+import { useUserModelSelection } from "~/routes/($lang).generation._index/hooks/use-user-model-selection"
+import { parseGenerationSize } from "~/routes/($lang).generation._index/types/generation-size"
+import {
+  controlNetModuleWithoutPreprocess,
+  findControlNet3dGuidanceEnd,
+  findControlNet3dModelName,
+  findControlNet3dWeight,
+  findScene3dDepthStyle,
+} from "~/routes/($lang).generation._index/utils/controlnet-methods"
+import { findControlNetUnsupportedLabel } from "~/routes/($lang).generation._index/utils/controlnet-support"
+import { toDitCheckModelName } from "~/routes/($lang).generation._index/utils/dit-models"
+import type { PoseJoint } from "~/routes/($lang).generation._index/utils/scene-3d"
+import { replaceCharacterPrompt } from "~/routes/($lang).generation._index/utils/scene-3d-character"
+import { setScene3dDepthGuide } from "~/routes/($lang).generation._index/utils/scene-3d-depth-guide"
+import { findFittingCameraForBounds } from "~/routes/($lang).generation._index/utils/scene-3d-framing"
+import {
+  findCameraAngleTags,
+  replaceCameraAngleTags,
+} from "~/routes/($lang).generation._index/utils/scene-3d-prompt"
+import { setScene3dRegions } from "~/routes/($lang).generation._index/utils/scene-3d-regions"
+import { StudioAssetPanel } from "~/routes/($lang).generation_.studio/components/studio-asset-panel"
+import {
+  StudioCameraPanel,
+  StudioViewCube,
+} from "~/routes/($lang).generation_.studio/components/studio-camera-panel"
+import {
+  StudioDrawingCanvas,
+  StudioDrawingInput,
+} from "~/routes/($lang).generation_.studio/components/studio-drawing-canvas"
+import type {
+  StudioEngine,
+  StudioFrameRect,
+  StudioViewMode,
+} from "~/routes/($lang).generation_.studio/components/studio-engine.client"
+import { StudioGeneratePanel } from "~/routes/($lang).generation_.studio/components/studio-generate-panel"
+import { StudioLayerDetail } from "~/routes/($lang).generation_.studio/components/studio-layer-detail"
+import { StudioLayerPanel } from "~/routes/($lang).generation_.studio/components/studio-layer-panel"
+import {
+  type StudioSheetHeight,
+  type StudioSheetTab,
+  StudioMobileSheet,
+} from "~/routes/($lang).generation_.studio/components/studio-mobile-sheet"
+import { StudioModeTabs } from "~/routes/($lang).generation_.studio/components/studio-mode-tabs"
+import {
+  type StudioPreviews,
+  StudioPreviewStrip,
+} from "~/routes/($lang).generation_.studio/components/studio-preview-strip"
+import { StudioSceneMenu } from "~/routes/($lang).generation_.studio/components/studio-scene-menu"
+import {
+  type StudioTool,
+  StudioToolbar,
+  studioPenColors,
+  studioPenWidths,
+} from "~/routes/($lang).generation_.studio/components/studio-toolbar"
+import {
+  createSceneFromPreset,
+  findCharacterModel,
+  findStudioObject,
+  studioScenePresets,
+} from "~/routes/($lang).generation_.studio/utils/studio-catalog"
+import {
+  drawStrokes,
+  splitDrawingLayers,
+  toCompositeOperation,
+} from "~/routes/($lang).generation_.studio/utils/studio-drawing"
+import {
+  findGenerationPeople,
+  findSceneTags,
+  findStudioControlNetOutput,
+  toStudioPrompt,
+} from "~/routes/($lang).generation_.studio/utils/studio-generation"
+import {
+  createHistory,
+  pushHistory,
+  redoHistory,
+  sealHistory,
+  undoHistory,
+} from "~/routes/($lang).generation_.studio/utils/studio-history"
+import {
+  addLayer,
+  countPeople,
+  createBackgroundLayer,
+  createDrawingLayer,
+  createObjectLayer,
+  createPersonLayer,
+  duplicateLayer,
+  findLayer,
+  maxStudioPeople,
+  moveLayer,
+  removeLayer,
+  type StudioCamera,
+  type StudioCharacterId,
+  type StudioLayer,
+  type StudioScene,
+  type StudioStroke,
+  updateLayer,
+} from "~/routes/($lang).generation_.studio/utils/studio-state"
+import {
+  loadCurrentStudioScene,
+  saveCurrentStudioScene,
+} from "~/routes/($lang).generation_.studio/utils/studio-storage"
+
+/** プロンプトを BREAK で区切れるモデル（今の「3Dで構図」と同じ） */
+const breakSupportedModelTypes = ["SD1", "SD2", "SDXL"]
+
+/** 前に足したプロンプト（次に生成するとき入れ替える） */
+const addedPromptKey = "generation-studio-added-prompt"
+
+const emptyPreviews: StudioPreviews = {
+  composite: null,
+  pose: null,
+  depth: null,
+  region: null,
+  lineart: null,
+}
+
+/**
+ * 3Dスタジオ（構図エディタ）の画面
+ */
+export function StudioPage() {
+  const [isHydrated, setIsHydrated] = useState(false)
+
+  useEffect(() => {
+    setIsHydrated(true)
+  }, [])
+
+  // シーンはブラウザに保存してあるので、ブラウザに来てから描く
+  if (!isHydrated) return <AppLoadingPage />
+
+  return <StudioWorkspace />
+}
+
+/** 画像のファイルを、保存できる大きさの data URL にする（長い辺 1280px の JPEG） */
+const readImageFile = (file: File): Promise<string> =>
+  new Promise((resolve, reject) => {
+    const url = URL.createObjectURL(file)
+    const image = new Image()
+    image.onload = () => {
+      const scale = Math.min(1, 1280 / Math.max(image.width, image.height))
+      const canvas = document.createElement("canvas")
+      canvas.width = Math.round(image.width * scale)
+      canvas.height = Math.round(image.height * scale)
+      const ctx = canvas.getContext("2d")
+      URL.revokeObjectURL(url)
+      if (ctx === null) {
+        reject(new Error("canvas"))
+        return
+      }
+      ctx.drawImage(image, 0, 0, canvas.width, canvas.height)
+      resolve(canvas.toDataURL("image/jpeg", 0.85))
+    }
+    image.onerror = () => {
+      URL.revokeObjectURL(url)
+      reject(new Error("image"))
+    }
+    image.src = url
+  })
+
+const loadImage = (src: string): Promise<HTMLImageElement> =>
+  new Promise((resolve, reject) => {
+    const image = new Image()
+    image.onload = () => resolve(image)
+    image.onerror = () => reject(new Error("image"))
+    image.src = src
+  })
+
+/** 枠を覆うように画像を描く */
+const drawCover = (
+  ctx: CanvasRenderingContext2D,
+  image: HTMLImageElement,
+  width: number,
+  height: number,
+) => {
+  const scale = Math.max(width / image.width, height / image.height)
+  const w = image.width * scale
+  const h = image.height * scale
+  ctx.drawImage(image, (width - w) / 2, (height - h) / 2, w, h)
+}
+
+const clampDegrees = (value: number) => Math.max(-180, Math.min(180, value))
+
+function StudioWorkspace() {
+  const { t, i18n } = useLingui()
+  const context = useGenerationContext()
+  const authContext = useContext(AuthContext)
+  const userModelSelection = useUserModelSelection()
+  const isDesktop = useMediaQuery("(min-width: 768px)")
+
+  const translate = useCallback(
+    (descriptor: MessageDescriptor) => i18n._(descriptor),
+    [i18n],
+  )
+
+  const [history, setHistory] = useState(() =>
+    createHistory(
+      loadCurrentStudioScene(localStorage) ??
+        createSceneFromPreset(
+          studioScenePresets.find((preset) => preset.id === "classroom") ??
+            studioScenePresets[0],
+          (descriptor) => i18n._(descriptor),
+        ),
+    ),
+  )
+  const scene = history.present
+
+  const [tool, setTool] = useState<StudioTool>("translate")
+  const [viewMode, setViewMode] = useState<StudioViewMode>("model")
+  const [joint, setJoint] = useState<PoseJoint | null>(null)
+  const [penColor, setPenColor] = useState(studioPenColors[0])
+  const [penWidth, setPenWidth] = useState(studioPenWidths[1])
+  const [draft, setDraft] = useState<StudioStroke | null>(null)
+  const [frame, setFrame] = useState<StudioFrameRect>({ left: 0, top: 0, width: 1, height: 1 })
+  const [loadingCount, setLoadingCount] = useState(0)
+  const [isEngineReady, setIsEngineReady] = useState(false)
+  const [loadError, setLoadError] = useState(false)
+  const [previews, setPreviews] = useState<StudioPreviews>(emptyPreviews)
+  const [sheetTab, setSheetTab] = useState<StudioSheetTab>("assets")
+  const [sheetHeight, setSheetHeight] = useState<StudioSheetHeight>("collapsed")
+  const [pcLeftTab, setPcLeftTab] = useState<"assets" | "camera">("assets")
+  const [weight, setWeight] = useLocalStorage("generation-studio-weight", 1)
+  const [isGenerating, setIsGenerating] = useState(false)
+  const [requestedAt, setRequestedAt] = useState<number | null>(null)
+  /** 生成の設定を入れたあと、画面に反映されたら生成ボタンを押す */
+  const [pendingSubmit, setPendingSubmit] = useState<{ prompt: string; image: string | null } | null>(null)
+  const [submitTarget, setSubmitTarget] = useState<HTMLDivElement | null>(null)
+
+  const containerRef = useRef<HTMLDivElement>(null)
+  const engineRef = useRef<StudioEngine | null>(null)
+  const errorShownRef = useRef(false)
+
+  const size = parseGenerationSize(context.config.sizeType)
+  const aspect = size.width / size.height
+
+  const controlNetUnsupportedLabel = findControlNetUnsupportedLabel({
+    modelType: context.config.modelType,
+    modelName: toDitCheckModelName({
+      officialModelName: context.imageModels.find(
+        (model) => model.id === context.config.modelId,
+      )?.name,
+      userCheckpointBaseModel: userModelSelection.checkpoint?.baseModel,
+    }),
+  })
+
+  const output = findStudioControlNetOutput({
+    scene,
+    isControlNetAvailable: controlNetUnsupportedLabel === null,
+  })
+
+  const selected = findLayer(scene, scene.selectedId)
+  const peopleCount = countPeople(scene)
+
+  // ---------- 変更と履歴 ----------
+
+  const update = useCallback(
+    (
+      updater: (current: StudioScene) => StudioScene,
+      options?: { mergeKey?: string; isTransient?: boolean },
+    ) => {
+      setHistory((current) => pushHistory(current, updater(current.present), options))
+    },
+    [],
+  )
+
+  /** 元に戻す・やり直すときも、カメラは今のままにする（カメラの動きは履歴に入れていない） */
+  const undo = useCallback(() => {
+    setHistory((current) => {
+      const next = undoHistory(current)
+      return next === current
+        ? current
+        : { ...next, present: { ...next.present, camera: current.present.camera } }
+    })
+  }, [])
+
+  const redo = useCallback(() => {
+    setHistory((current) => {
+      const next = redoHistory(current)
+      return next === current
+        ? current
+        : { ...next, present: { ...next.present, camera: current.present.camera } }
+    })
+  }, [])
+
+  const changeLayer = useCallback(
+    (id: string, updater: (layer: StudioLayer) => StudioLayer, mergeKey?: string) => {
+      update((current) => updateLayer(current, id, updater), { mergeKey })
+    },
+    [update],
+  )
+
+  const changeCamera = useCallback(
+    (camera: Partial<StudioCamera>, mergeKey?: string) => {
+      update(
+        (current) => ({
+          ...current,
+          camera: { ...current.camera, ...camera, target: { ...current.camera.target, ...camera.target } },
+        }),
+        { isTransient: true, mergeKey },
+      )
+    },
+    [update],
+  )
+
+  const select = useCallback(
+    (id: string | null) => {
+      update((current) => (current.selectedId === id ? current : { ...current, selectedId: id }), {
+        isTransient: true,
+      })
+    },
+    [update],
+  )
+
+  // ---------- 3D の画面 ----------
+
+  useEffect(() => {
+    let isCancelled = false
+    import("~/routes/($lang).generation_.studio/components/studio-engine.client")
+      .then((module) => {
+        if (isCancelled || containerRef.current === null) return
+        engineRef.current = module.createStudioEngine(containerRef.current, {
+          onSelect: (id) => select(id),
+          onTransform: (id, transform, isEnd) => {
+            update(
+              (current) =>
+                updateLayer(current, id, (layer) =>
+                  layer.kind === "person" || layer.kind === "object"
+                    ? { ...layer, transform }
+                    : layer,
+                ),
+              { mergeKey: `transform:${id}` },
+            )
+            if (isEnd) setHistory((current) => sealHistory(current))
+          },
+          onChangeCamera: (camera) => update((current) => ({ ...current, camera }), { isTransient: true }),
+          onSelectJoint: (_id, nextJoint) => setJoint(nextJoint),
+          onRotateJoint: (id, rotatedJoint, delta) => {
+            update(
+              (current) =>
+                updateLayer(current, id, (layer) => {
+                  if (layer.kind !== "person") return layer
+                  const rotation = layer.pose[rotatedJoint]
+                  return {
+                    ...layer,
+                    pose: {
+                      ...layer.pose,
+                      [rotatedJoint]: {
+                        ...rotation,
+                        pitch: clampDegrees(rotation.pitch + delta.pitch),
+                        roll: clampDegrees(rotation.roll + delta.roll),
+                      },
+                    },
+                  }
+                }),
+              { mergeKey: `bend:${id}:${rotatedJoint}` },
+            )
+          },
+          onLoadingChange: setLoadingCount,
+          onFrameChange: setFrame,
+          onError: () => {
+            if (errorShownRef.current) return
+            errorShownRef.current = true
+            toast(t`3D の素材を読み込めませんでした。通信を確かめて、画面を開き直してください`)
+          },
+        })
+        setIsEngineReady(true)
+        // 開発中だけ: 確かめるスクリプトから骨格・奥行きの画像を作れるように
+        if (import.meta.env.DEV) {
+          ;(window as unknown as { studioEngine?: unknown }).studioEngine = engineRef.current
+        }
+      })
+      .catch(() => setLoadError(true))
+    return () => {
+      isCancelled = true
+      engineRef.current?.dispose()
+      engineRef.current = null
+    }
+  }, [])
+
+  useEffect(() => {
+    if (!isEngineReady) return
+    engineRef.current?.setScene(scene)
+  }, [isEngineReady, scene])
+
+  useEffect(() => {
+    const engine = engineRef.current
+    if (!isEngineReady || engine === null) return
+    engine.setGizmoMode(
+      tool === "translate" || tool === "rotate" || tool === "scale" ? tool : "select",
+    )
+    engine.setJointMode(tool === "pose", joint)
+    engine.setInteractive(tool !== "pen" && tool !== "eraser")
+  }, [isEngineReady, tool, joint])
+
+  useEffect(() => {
+    if (isEngineReady) engineRef.current?.setViewMode(viewMode)
+  }, [isEngineReady, viewMode])
+
+  useEffect(() => {
+    if (isEngineReady) engineRef.current?.setAspect(aspect)
+  }, [isEngineReady, aspect])
+
+  useEffect(() => {
+    if (isEngineReady) {
+      engineRef.current?.setDepthOptions(findScene3dDepthStyle(context.config.modelType))
+    }
+  }, [isEngineReady, context.config.modelType])
+
+  // 今のシーンを自動でブラウザに保存する
+  const saveWarnedRef = useRef(false)
+  useEffect(() => {
+    const timer = window.setTimeout(() => {
+      if (!saveCurrentStudioScene(localStorage, scene) && !saveWarnedRef.current) {
+        saveWarnedRef.current = true
+        toast(t`シーンをブラウザに保存できませんでした（容量が足りません）。背景の画像を外すと保存できることがあります`)
+      }
+    }, 800)
+    return () => window.clearTimeout(timer)
+  }, [scene])
+
+  // ---------- 見本（プレビュー） ----------
+
+  const background = scene.layers.find((layer) => layer.kind === "background") ?? null
+  const drawings = useMemo(() => splitDrawingLayers(scene.layers), [scene.layers])
+
+  useEffect(() => {
+    if (!isEngineReady || loadingCount > 0) return
+    let isCancelled = false
+    const timer = window.setTimeout(async () => {
+      const engine = engineRef.current
+      if (engine === null) return
+      const height = 160
+      const width = Math.round(height * aspect)
+      const pose = engine.renderPoseImage(width, height)
+      const depth = engine.renderDepthImage(width, height)
+      const model = engine.renderModelImage(width, height)
+      const canvas = (fill: string) => {
+        const element = document.createElement("canvas")
+        element.width = width
+        element.height = height
+        const ctx = element.getContext("2d")
+        if (ctx) {
+          ctx.fillStyle = fill
+          ctx.fillRect(0, 0, width, height)
+        }
+        return { element, ctx }
+      }
+      // 表示（合成）: 背景 → 3D の下の描画 → 3D → 3D の上の描画
+      const composite = canvas(
+        background?.kind === "background" && background.isVisible ? background.color : "#1f2430",
+      )
+      try {
+        if (composite.ctx) {
+          const ctx = composite.ctx
+          if (background?.kind === "background" && background.isVisible && background.imageDataUrl) {
+            ctx.globalAlpha = background.opacity
+            drawCover(ctx, await loadImage(background.imageDataUrl), width, height)
+            ctx.globalAlpha = 1
+          }
+          const drawLayer = (layer: (typeof drawings.above)[number]) => {
+            const layerCanvas = canvas("transparent")
+            if (layerCanvas.ctx === null) return
+            layerCanvas.ctx.clearRect(0, 0, width, height)
+            drawStrokes(layerCanvas.ctx, width, height, layer.strokes)
+            ctx.globalAlpha = layer.opacity
+            ctx.globalCompositeOperation = toCompositeOperation(layer.blend)
+            ctx.drawImage(layerCanvas.element, 0, 0)
+            ctx.globalAlpha = 1
+            ctx.globalCompositeOperation = "source-over"
+          }
+          drawings.below.forEach(drawLayer)
+          ctx.drawImage(await loadImage(model), 0, 0)
+          drawings.above.forEach(drawLayer)
+        }
+      } catch {
+        // 見本が作れなくても、編集は続けられる
+      }
+      // 領域: 人物ごとの範囲
+      const region = canvas("#111318")
+      if (region.ctx) {
+        const colors = ["#ff5c8a", "#4fb3ff", "#6bdc6b", "#ffc94f", "#b98bff"]
+        let index = 0
+        for (const [, box] of engine.findScreenBoxes()) {
+          region.ctx.fillStyle = colors[index % colors.length]
+          region.ctx.fillRect(
+            box.x0 * width,
+            box.y0 * height,
+            (box.x1 - box.x0) * width,
+            (box.y1 - box.y0) * height,
+          )
+          index += 1
+        }
+      }
+      // 線画ガイド: ラフとして使う描画（無ければ全部の描画）を白地に黒で
+      const lineart = canvas("#ffffff")
+      if (lineart.ctx) {
+        const allDrawings = [...drawings.below, ...drawings.above]
+        const rough = allDrawings.filter((layer) => layer.isRough)
+        for (const layer of rough.length > 0 ? rough : allDrawings) {
+          drawStrokes(lineart.ctx, width, height, layer.strokes, { color: "#111111" })
+        }
+      }
+      if (isCancelled) return
+      setPreviews({
+        composite: composite.element.toDataURL("image/png"),
+        pose,
+        depth,
+        region: region.element.toDataURL("image/png"),
+        lineart: lineart.element.toDataURL("image/png"),
+      })
+    }, 600)
+    return () => {
+      isCancelled = true
+      window.clearTimeout(timer)
+    }
+  }, [isEngineReady, loadingCount, scene.layers, scene.camera, aspect, background, drawings])
+
+  // ---------- 素材を置く ----------
+
+  const addPerson = (characterId: StudioCharacterId) => {
+    if (peopleCount >= maxStudioPeople) {
+      toast(t`人物は ${maxStudioPeople} 人まで置けます`)
+      return
+    }
+    const people = scene.layers.filter((layer) => layer.kind === "person")
+    const rightmost = people.reduce(
+      (max, layer) => (layer.kind === "person" ? Math.max(max, layer.transform.position.x) : max),
+      Number.NEGATIVE_INFINITY,
+    )
+    const model = findCharacterModel(characterId)
+    update((current) =>
+      addLayer(
+        current,
+        createPersonLayer({
+          name: `${t`人物`} ${people.length + 1}`,
+          characterId,
+          position: {
+            x: people.length === 0 ? current.camera.target.x : rightmost + 0.7,
+            z: people.length === 0 ? current.camera.target.z : 0,
+          },
+          gender: model.gender,
+        }),
+      ),
+    )
+    setTool("translate")
+    if (!isDesktop) setSheetHeight("collapsed")
+  }
+
+  const addObject = (objectId: string) => {
+    const object = findStudioObject(objectId)
+    if (object === null) return
+    update((current) =>
+      addLayer(
+        current,
+        createObjectLayer({
+          name: translate(object.label),
+          objectId,
+          // 注視点の少し横（人物と重ならないように）
+          position: {
+            x: Math.round((current.camera.target.x + 0.8) * 10) / 10,
+            z: Math.round((current.camera.target.z - 0.3) * 10) / 10,
+          },
+          prompt: object.tag,
+        }),
+      ),
+    )
+    setTool("translate")
+    if (!isDesktop) setSheetHeight("collapsed")
+  }
+
+  const addDrawing = () => {
+    update((current) =>
+      addLayer(
+        current,
+        createDrawingLayer({
+          name: `${t`描画`} ${current.layers.filter((layer) => layer.kind === "drawing").length + 1}`,
+          camera: current.camera,
+        }),
+      ),
+    )
+    setTool("pen")
+    if (!isDesktop) setSheetHeight("collapsed")
+  }
+
+  const pickBackground = async (file: File) => {
+    try {
+      const imageDataUrl = await readImageFile(file)
+      update((current) => {
+        const existing = current.layers.find((layer) => layer.kind === "background")
+        if (existing) {
+          return updateLayer(current, existing.id, (layer) =>
+            layer.kind === "background" ? { ...layer, imageDataUrl } : layer,
+          )
+        }
+        const layer = { ...createBackgroundLayer({ name: t`背景` }), imageDataUrl }
+        return addLayer(current, layer)
+      })
+    } catch {
+      toast(t`画像を読み込めませんでした`)
+    }
+  }
+
+  const applyPreset = (presetId: string) => {
+    const preset = studioScenePresets.find((item) => item.id === presetId)
+    if (preset === undefined) return
+    if (
+      scene.layers.length > 0 &&
+      !window.confirm(t`今のシーンを「${translate(preset.label)}」に置き換えます。よろしいですか？（元に戻すで戻せます）`)
+    ) {
+      return
+    }
+    update(() => createSceneFromPreset(preset, translate))
+    if (!isDesktop) setSheetHeight("collapsed")
+  }
+
+  const addStroke = (stroke: StudioStroke) => {
+    update((current) => {
+      const target = findLayer(current, current.selectedId)
+      if (target?.kind === "drawing" && !target.isLocked) {
+        return updateLayer(current, target.id, (layer) =>
+          layer.kind === "drawing" ? { ...layer, strokes: [...layer.strokes, stroke] } : layer,
+        )
+      }
+      // 描画レイヤーを選んでいなければ、新しく作って描く
+      const layer = createDrawingLayer({
+        name: `${t`描画`} ${current.layers.filter((item) => item.kind === "drawing").length + 1}`,
+        camera: current.camera,
+      })
+      return addLayer(current, { ...layer, strokes: [stroke] })
+    })
+  }
+
+  const changeTool = (next: StudioTool) => {
+    setTool(next)
+    if (next === "pose") {
+      setViewMode("model")
+      // 人物を選んでいなければ、いちばん上の人物を選ぶ
+      if (selected?.kind !== "person") {
+        const person = scene.layers.find((layer) => layer.kind === "person")
+        if (person) select(person.id)
+        else toast(t`人物を置くと、関節を曲げられます`)
+      }
+    }
+    if (next === "pen" || next === "eraser") setViewMode("model")
+  }
+
+  const fitCamera = () => {
+    const bounds = engineRef.current?.findWorldBounds() ?? null
+    if (bounds === null) return
+    const fitting = findFittingCameraForBounds(bounds)
+    // 35° の画角で合わせた距離なので、今の画角に直す
+    const ratio = Math.tan((35 * Math.PI) / 360) / Math.tan((scene.camera.fov * Math.PI) / 360)
+    changeCamera({ target: fitting.target, distance: fitting.distance * ratio })
+  }
+
+  // ---------- キーボード ----------
+
+  useEffect(() => {
+    const onKeyDown = (event: KeyboardEvent) => {
+      const target = event.target
+      if (
+        target instanceof HTMLInputElement ||
+        target instanceof HTMLTextAreaElement ||
+        (target instanceof HTMLElement && target.isContentEditable)
+      ) {
+        return
+      }
+      const isMod = event.metaKey || event.ctrlKey
+      if (isMod && event.key.toLowerCase() === "z") {
+        event.preventDefault()
+        if (event.shiftKey) redo()
+        else undo()
+        return
+      }
+      if (isMod && event.key.toLowerCase() === "y") {
+        event.preventDefault()
+        redo()
+        return
+      }
+      if (isMod && event.key.toLowerCase() === "d" && selected) {
+        event.preventDefault()
+        update((current) => duplicateLayer(current, selected.id))
+        return
+      }
+      if ((event.key === "Delete" || event.key === "Backspace") && selected) {
+        event.preventDefault()
+        update((current) => removeLayer(current, selected.id))
+        return
+      }
+      if (isMod || event.altKey) return
+      const tools: Record<string, StudioTool> = {
+        v: "select",
+        w: "translate",
+        e: "rotate",
+        r: "scale",
+        p: "pose",
+        b: "pen",
+        x: "eraser",
+      }
+      const next = tools[event.key.toLowerCase()]
+      if (next) changeTool(next)
+    }
+    window.addEventListener("keydown", onKeyDown)
+    return () => window.removeEventListener("keydown", onKeyDown)
+  })
+
+  // ---------- 生成 ----------
+
+  const generate = () => {
+    const engine = engineRef.current
+    if (engine === null || isGenerating) return
+    if (loadingCount > 0) {
+      toast(t`3D の素材を読み込んでいます。少し待ってからもう一度押してください`)
+      return
+    }
+    const isBreakSupported = breakSupportedModelTypes.includes(context.config.modelType)
+    const order = engine.findScreenOrder()
+    const people = findGenerationPeople(scene)
+    const orderedPeople = order.flatMap((id) => people.filter((person) => person.id === id))
+    const boxes = engine.findScreenBoxes()
+    const promptResult = toStudioPrompt({
+      people: orderedPeople,
+      boxes: orderedPeople.map((person) => boxes.get(person.id) ?? null),
+      sceneTags: findSceneTags(scene),
+      isBreakSupported,
+    })
+    const angle = engine.findCameraAngle(selected?.kind === "person" ? selected.id : null)
+    const angleTags = angle !== null ? findCameraAngleTags(angle) : []
+
+    let image: string | null = null
+    if (output === "pose") {
+      image = engine.renderPoseImage(size.width, size.height)
+      const depthImage = engine.renderDepthImage(size.width, size.height)
+      context.changeControlNetModuleAndModelAndImage(
+        findControlNet3dModelName("pose", context.config.modelType),
+        controlNetModuleWithoutPreprocess,
+        image,
+        null,
+        findControlNet3dWeight("pose", context.config.modelType, weight),
+        findControlNet3dGuidanceEnd("pose", context.config.modelType),
+      )
+      // 骨格に奥行きを弱く添える（2 つ目の ControlNet）
+      setScene3dDepthGuide({ poseImageDataUrl: image, depthImageDataUrl: depthImage })
+    } else if (output === "depth") {
+      image = engine.renderDepthImage(size.width, size.height)
+      context.changeControlNetModuleAndModelAndImage(
+        findControlNet3dModelName("depth", context.config.modelType),
+        controlNetModuleWithoutPreprocess,
+        image,
+        null,
+        findControlNet3dWeight("depth", context.config.modelType, weight),
+        findControlNet3dGuidanceEnd("depth", context.config.modelType),
+      )
+      setScene3dDepthGuide(null)
+    } else {
+      context.changeControlNetModuleAndModelAndImage(null, null, null, null, null)
+      context.changeControlNetEnabled(false)
+      setScene3dDepthGuide(null)
+    }
+    // 3D の構図で作るときは「画像から生成」を使わない
+    if (context.config.i2iImageBase64) context.changeI2iImageBase64("")
+    setScene3dRegions(promptResult.regions)
+
+    // 前に足した部分を外し、アングルを入れ替えてから、人物・物の言葉を最後に足す（BREAK の後ろにアングルが入らないように）
+    const previous = localStorage.getItem(addedPromptKey)
+    const withoutPrevious = replaceCharacterPrompt({
+      prompt: context.config.promptText,
+      previous,
+      next: "",
+    })
+    const withAngle = replaceCameraAngleTags(withoutPrevious, angleTags)
+    const prompt = replaceCharacterPrompt({
+      prompt: withAngle,
+      previous: null,
+      next: promptResult.addition,
+    })
+    if (promptResult.addition === "") localStorage.removeItem(addedPromptKey)
+    else localStorage.setItem(addedPromptKey, promptResult.addition)
+    context.updatePrompt(prompt)
+    setIsGenerating(true)
+    setPendingSubmit({ prompt, image })
+  }
+
+  // 設定が画面に反映されてから、生成ボタン（生成画面と同じ仕組み）を押す
+  useEffect(() => {
+    if (pendingSubmit === null) return
+    if (context.config.promptText !== pendingSubmit.prompt) return
+    if (context.config.controlNetImageBase64 !== pendingSubmit.image && pendingSubmit.image !== null) {
+      return
+    }
+    setPendingSubmit(null)
+    const timer = window.setTimeout(() => {
+      setIsGenerating(false)
+      const button = submitTarget?.querySelector<HTMLButtonElement>("button")
+      if (!button) {
+        toast(t`生成ボタンが見つかりません。画面を更新してください。`)
+        return
+      }
+      if (button.disabled) {
+        toast(t`いまは生成できません。少し待ってからお試しください。`)
+        return
+      }
+      button.click()
+      if (authContext.isLoggedIn) setRequestedAt(Date.now())
+    }, 50)
+    return () => window.clearTimeout(timer)
+  }, [pendingSubmit, context.config.promptText, context.config.controlNetImageBase64, submitTarget])
+
+  // ---------- 画面 ----------
+
+  const detail = selected ? (
+    <StudioLayerDetail
+      key={selected.id}
+      layer={selected}
+      onChange={(updater, mergeKey) => changeLayer(selected.id, updater, mergeKey)}
+      isPoseTool={tool === "pose"}
+      onTogglePoseTool={() => changeTool(tool === "pose" ? "translate" : "pose")}
+      selectedJoint={joint}
+      onSelectJoint={setJoint}
+      onPickBackground={pickBackground}
+      onRestoreCamera={(camera) => changeCamera(camera)}
+    />
+  ) : (
+    <p className="py-6 text-center text-muted-foreground text-sm">
+      {t`レイヤーを選ぶと、ここで詳細を変えられます`}
+    </p>
+  )
+
+  const layerPanel = (
+    <StudioLayerPanel
+      layers={scene.layers}
+      selectedId={scene.selectedId}
+      onSelect={(id) => {
+        select(id)
+        if (!isDesktop) setSheetTab("detail")
+      }}
+      onToggleVisible={(id) =>
+        changeLayer(id, (layer) => ({ ...layer, isVisible: !layer.isVisible }))
+      }
+      onToggleLock={(id) => changeLayer(id, (layer) => ({ ...layer, isLocked: !layer.isLocked }))}
+      onMove={(id, toIndex) => update((current) => moveLayer(current, id, toIndex))}
+      onDuplicate={(id) => update((current) => duplicateLayer(current, id))}
+      onDelete={(id) => update((current) => removeLayer(current, id))}
+    />
+  )
+
+  const assetPanel = (
+    <StudioAssetPanel
+      peopleCount={peopleCount}
+      onApplyPreset={applyPreset}
+      onAddPerson={addPerson}
+      onAddObject={addObject}
+      onAddDrawing={addDrawing}
+      onPickBackground={pickBackground}
+    />
+  )
+
+  const cameraPanel = (
+    <StudioCameraPanel camera={scene.camera} onChange={changeCamera} onFit={fitCamera} />
+  )
+
+  const previewStrip = (
+    <StudioPreviewStrip
+      previews={previews}
+      viewMode={viewMode}
+      aspect={aspect}
+      onChangeViewMode={setViewMode}
+    />
+  )
+
+  const generatePanel = (
+    <StudioGeneratePanel
+      output={output}
+      controlNetUnsupportedLabel={controlNetUnsupportedLabel}
+      weight={weight}
+      onChangeWeight={setWeight}
+      peopleCount={peopleCount}
+      isGenerating={isGenerating}
+      requestedAt={requestedAt}
+      onGenerate={generate}
+      previews={isDesktop ? undefined : previewStrip}
+    />
+  )
+
+  const toolbar = (
+    <StudioToolbar
+      tool={tool}
+      onChangeTool={changeTool}
+      penColor={penColor}
+      onChangePenColor={setPenColor}
+      penWidth={penWidth}
+      onChangePenWidth={setPenWidth}
+      canUndo={history.past.length > 0}
+      canRedo={history.future.length > 0}
+      onUndo={undo}
+      onRedo={redo}
+      isGridVisible={scene.grid.isVisible}
+      onToggleGrid={() =>
+        update((current) => ({ ...current, grid: { ...current.grid, isVisible: !current.grid.isVisible } }))
+      }
+      isSnap={scene.grid.isSnap}
+      onToggleSnap={() =>
+        update((current) => ({ ...current, grid: { ...current.grid, isSnap: !current.grid.isSnap } }))
+      }
+    />
+  )
+
+  const isDrawingTool = tool === "pen" || tool === "eraser"
+  const viewModeLabels: Record<StudioViewMode, string> = {
+    model: t`表示`,
+    pose: t`ポーズ`,
+    depth: t`奥行き`,
+    region: t`領域`,
+  }
+
+  const viewport = (
+    <div className="relative min-h-0 flex-1 overflow-hidden bg-[#1f2430]">
+      {/* 背景（色・画像）は 3D の画面の後ろ */}
+      {background?.kind === "background" && background.isVisible && viewMode === "model" && (
+        <>
+          <div className="absolute inset-0" style={{ backgroundColor: background.color }} />
+          {background.imageDataUrl && (
+            <img
+              src={background.imageDataUrl}
+              alt=""
+              className="pointer-events-none absolute object-cover"
+              style={{
+                left: frame.left,
+                top: frame.top,
+                width: frame.width,
+                height: frame.height,
+                opacity: background.opacity,
+                mixBlendMode: background.blend === "normal" ? undefined : background.blend,
+              }}
+            />
+          )}
+        </>
+      )}
+      {viewMode === "model" &&
+        drawings.below.map((layer) => (
+          <StudioDrawingCanvas
+            key={layer.id}
+            layer={layer}
+            frame={frame}
+            draft={layer.id === scene.selectedId ? draft : null}
+          />
+        ))}
+      <div ref={containerRef} className="absolute inset-0" />
+      {viewMode === "model" &&
+        drawings.above.map((layer) => (
+          <StudioDrawingCanvas
+            key={layer.id}
+            layer={layer}
+            frame={frame}
+            draft={layer.id === scene.selectedId ? draft : null}
+          />
+        ))}
+      {/* 描画レイヤーを選ばずに描き始めたときの線 */}
+      {draft !== null && selected?.kind !== "drawing" && (
+        <StudioDrawingCanvas
+          layer={createDrawingLayer({ name: "", camera: null })}
+          frame={frame}
+          draft={draft}
+        />
+      )}
+      {/* 生成する画像の枠（外を暗くする） */}
+      <div
+        className="pointer-events-none absolute rounded-sm border border-white/70"
+        style={{
+          left: frame.left,
+          top: frame.top,
+          width: frame.width,
+          height: frame.height,
+          boxShadow: "0 0 0 9999px rgba(10, 12, 18, 0.45)",
+        }}
+      />
+      {isDrawingTool && (
+        <StudioDrawingInput
+          frame={frame}
+          tool={tool === "eraser" ? "eraser" : "pen"}
+          color={penColor}
+          width={penWidth}
+          onDraft={setDraft}
+          onStroke={addStroke}
+        />
+      )}
+      <div className="pointer-events-none absolute top-2 right-2 flex flex-col items-end gap-2">
+        <div className="pointer-events-auto">
+          <StudioViewCube camera={scene.camera} onChange={(camera) => changeCamera(camera)} />
+        </div>
+        <span className="rounded-md bg-black/50 px-2 py-0.5 text-[11px] text-white tabular-nums">
+          {Math.round(24 / (2 * Math.tan((scene.camera.fov * Math.PI) / 360)))}mm ・ {viewModeLabels[viewMode]}
+        </span>
+      </div>
+      {(loadingCount > 0 || !isEngineReady) && !loadError && (
+        <div className="pointer-events-none absolute top-2 left-1/2 flex -translate-x-1/2 items-center gap-1.5 rounded-full bg-black/60 px-3 py-1 text-white text-xs">
+          <Loader2Icon className="size-3.5 animate-spin" />
+          {t`3D の素材を読み込んでいます`}
+        </div>
+      )}
+      {loadError && (
+        <div className="absolute inset-0 flex items-center justify-center p-6 text-center text-sm text-white">
+          {t`3D の画面を開けませんでした。お使いのブラウザが WebGL に対応しているか確かめてください`}
+        </div>
+      )}
+      {tool === "pose" && (
+        <div className="pointer-events-none absolute bottom-3 left-1/2 -translate-x-1/2 rounded-full bg-black/60 px-3 py-1 text-white text-xs max-md:bottom-24">
+          {t`手足（白い点）をドラッグして曲げます`}
+        </div>
+      )}
+    </div>
+  )
+
+  // 生成ボタン（生成画面と同じ仕組み）は隠しておき、「この構図でイラストを生成」で押す
+  const hiddenSubmission = (
+    <div className="hidden" aria-hidden="true">
+      <div ref={setSubmitTarget} />
+      <GenerationSubmissionView termsText={text} isComposerSubmit submitButtonTarget={submitTarget} />
+    </div>
+  )
+
+  if (isDesktop) {
+    return (
+      <div className="flex h-dvh flex-col bg-background">
+        <header className="flex h-14 shrink-0 items-center gap-3 border-b px-3">
+          <Link
+            to="/generation"
+            className="flex items-center gap-1 rounded-md px-2 py-1 text-muted-foreground text-sm hover:bg-muted"
+          >
+            <ArrowLeftIcon className="size-4" />
+            {t`生成画面`}
+          </Link>
+          <StudioModeTabs className="min-w-0 flex-1" />
+          <StudioSceneMenu
+            scene={scene}
+            onLoad={(next) => update(() => next)}
+            onNew={() => applyPreset("empty")}
+          />
+        </header>
+        <div className="flex min-h-0 flex-1">
+          <aside className="flex w-72 shrink-0 flex-col border-r">
+            <div className="grid shrink-0 grid-cols-2 gap-1 border-b p-2">
+              {(["assets", "camera"] as const).map((item) => (
+                <button
+                  key={item}
+                  type="button"
+                  onClick={() => setPcLeftTab(item)}
+                  className={cn(
+                    "h-8 rounded-md text-sm",
+                    pcLeftTab === item ? "bg-muted font-semibold" : "text-muted-foreground hover:bg-muted/60",
+                  )}
+                >
+                  {item === "assets" ? t`素材` : t`カメラ`}
+                </button>
+              ))}
+            </div>
+            <div className="min-h-0 flex-1 overflow-y-auto p-3">
+              {pcLeftTab === "assets" ? assetPanel : cameraPanel}
+            </div>
+          </aside>
+          <main className="flex min-w-0 flex-1 flex-col">
+            <div className="relative flex min-h-0 flex-1">
+              {viewport}
+              <div className="absolute top-2 left-2">{toolbar}</div>
+            </div>
+            <div className="shrink-0 border-t p-2">{previewStrip}</div>
+          </main>
+          <aside className="flex w-80 shrink-0 flex-col border-l lg:w-96">
+            <div className="max-h-[38%] shrink-0 overflow-y-auto border-b p-3">
+              <h2 className="mb-2 font-semibold text-sm">{t`レイヤー`}</h2>
+              {layerPanel}
+            </div>
+            <div className="min-h-0 flex-1 overflow-y-auto p-3">
+              <h2 className="mb-2 font-semibold text-sm">{t`レイヤーの詳細`}</h2>
+              {detail}
+              <div className="mt-6 border-t pt-4">
+                <h2 className="mb-2 font-semibold text-sm">{t({ message: `生成`, context: "Generate mode" })}</h2>
+                {generatePanel}
+              </div>
+            </div>
+          </aside>
+        </div>
+        {hiddenSubmission}
+      </div>
+    )
+  }
+
+  return (
+    <div className="fixed inset-0 flex flex-col bg-background">
+      <header className="flex h-12 shrink-0 items-center gap-1 border-b px-2 pt-[env(safe-area-inset-top)]">
+        <Link
+          to="/generation"
+          className="flex size-9 items-center justify-center rounded-md text-muted-foreground"
+          aria-label={t`生成画面に戻る`}
+        >
+          <ArrowLeftIcon className="size-5" />
+        </Link>
+        <StudioModeTabs isCompact className="min-w-0 flex-1" />
+        <StudioSceneMenu
+          isCompact
+          scene={scene}
+          onLoad={(next) => update(() => next)}
+          onNew={() => applyPreset("empty")}
+        />
+      </header>
+      <div className="relative flex min-h-0 flex-1 flex-col">
+        {viewport}
+        <div className="absolute top-2 left-2 max-h-[calc(100%-6rem)] overflow-y-auto">{toolbar}</div>
+      </div>
+      {/* 浮かせた生成ボタン（シートの上） */}
+      <button
+        type="button"
+        onClick={generate}
+        disabled={isGenerating}
+        className={cn(
+          "fixed right-3 z-50 flex h-12 items-center gap-1.5 rounded-full bg-gradient-to-r from-fuchsia-500 to-violet-500 px-5 font-bold text-sm text-white shadow-lg disabled:opacity-60",
+        )}
+        style={{
+          bottom:
+            sheetHeight === "collapsed"
+              ? "calc(4.25rem + env(safe-area-inset-bottom) + 0.75rem)"
+              : sheetHeight === "half"
+                ? "calc(46dvh + env(safe-area-inset-bottom) + 0.75rem)"
+                : "calc(env(safe-area-inset-bottom) + 0.75rem)",
+        }}
+      >
+        {isGenerating ? <Loader2Icon className="size-5 animate-spin" /> : <SparklesIcon className="size-5" />}
+        {t`この構図で生成`}
+      </button>
+      <StudioMobileSheet
+        tab={sheetTab}
+        height={sheetHeight}
+        onChangeTab={setSheetTab}
+        onChangeHeight={setSheetHeight}
+      >
+        {sheetTab === "assets" && (
+          <div className="space-y-4">
+            {assetPanel}
+            <details className="rounded-lg border p-2">
+              <summary className="cursor-pointer font-medium text-sm">{t`カメラ`}</summary>
+              <div className="pt-3">{cameraPanel}</div>
+            </details>
+          </div>
+        )}
+        {sheetTab === "layers" && layerPanel}
+        {sheetTab === "detail" && detail}
+        {sheetTab === "generate" && generatePanel}
+      </StudioMobileSheet>
+      {hiddenSubmission}
+    </div>
+  )
+}

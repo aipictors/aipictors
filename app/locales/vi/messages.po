@@ -248,6 +248,10 @@ msgstr "Bất kỳ ai cũng có thể đề xuất chủ đề hôm nay cho 31 n
 msgid "大きめ"
 msgstr "Mạnh"
 
+#: app/routes/($lang).generation_.studio/components/studio-page.tsx
+msgid "レイヤーを選ぶと、ここで詳細を変えられます"
+msgstr "Chọn một lớp để thay đổi chi tiết tại đây"
+
 #: app/components/gacha/gacha-performance.tsx
 msgid "スキップ ≫"
 msgstr "Bỏ qua ≫"
@@ -672,6 +676,10 @@ msgstr "Liên kết & Liên hệ"
 #~ msgid "漢<0>かん</0>"
 #~ msgstr "Kan<0>ji</0>"
 
+#: app/routes/($lang).generation._index/components/scene-3d/scene-3d-button.tsx
+msgid "家具や人物を自由に置ける「3Dスタジオ」で開く（試験中）"
+msgstr "Mở trong “3D Studio” để tự do bố trí nội thất và nhân vật (Thử nghiệm)"
+
 #: app/routes/($lang).events.vtuber-valentain-2025/route.tsx
 msgid "今年のバレンタインは、AI VTuberと一緒に盛り上がりましょう！Aipictorsでは、AI技術を活用したVTuberたちが、皆さんに“甘い”時間をお届けします。"
 msgstr "Lễ Tình nhân năm nay, hãy cùng chung vui với AI VTuber! Tại Aipictors, các VTuber sử dụng công nghệ AI sẽ mang đến cho các bạn một khoảng thời gian “ngọt ngào”."
@@ -832,6 +840,7 @@ msgstr "Không tìm thấy tác phẩm"
 msgid "現在の状態"
 msgstr "Trạng thái hiện tại"
 
+#: app/routes/($lang).generation_.studio/components/studio-recent-results.tsx
 #: app/routes/($lang).generation._index/utils/controlnet-methods.ts
 msgid "生成結果"
 msgstr "Kết quả tạo"
@@ -913,6 +922,7 @@ msgstr "Đặt phần thưởng và tuyển người"
 msgid "{month}月{day}日（{weekDayText}）"
 msgstr "{weekDayText}, ngày {day} tháng {month}"
 
+#: app/routes/($lang).generation_.studio/components/studio-camera-panel.tsx
 #: app/routes/($lang).generation._index/components/scene-3d/scene-3d-editor.tsx
 msgid "あおり"
 msgstr "Góc thấp"
@@ -1466,6 +1476,7 @@ msgstr "Chỉ tham khảo"
 msgid "創作的なAI写真"
 msgstr "Ảnh AI sáng tạo"
 
+#: app/routes/($lang).generation_.studio/components/studio-layer-detail.tsx
 #: app/routes/($lang).generation._index/components/scene-3d/scene-3d-editor.tsx
 msgid "前後"
 msgstr "Z"
@@ -1602,6 +1613,10 @@ msgstr "Thu thập hơn 400 huy hiệu bằng cách đăng bài, thích và đă
 #: app/routes/($lang)._main.new.image/components/post-form-auto-mosaic-bar.tsx
 msgid "白抜き"
 msgstr "Nền trắng"
+
+#: app/routes/($lang).generation_.studio/components/studio-scene-menu.tsx
+msgid "保存したシーン"
+msgstr "Cảnh đã lưu"
 
 #: app/components/user-models/user-model-report-dialog.tsx
 #: app/routes/($lang)._main.posts.$post._index/components/comment-report-dialog.tsx
@@ -1807,6 +1822,7 @@ msgstr "Được làm qua gói"
 msgid "今のプランでは表示されていません"
 msgstr "Không hiển thị trong gói hiện tại"
 
+#: app/routes/($lang).generation_.studio/components/studio-layer-detail.tsx
 #: app/routes/($lang).generation._index/components/scene-3d/scene-3d-editor.tsx
 msgid "向き"
 msgstr "Hướng nhìn"
@@ -2043,6 +2059,10 @@ msgstr "Cài đặt quyền"
 msgid "投稿者が投稿時に選んだテイスト（イラスト・セミリアル・リアル）で分けています。「イラスト」を選んだ作品がこのページに並びます。"
 msgstr "Được phân loại theo phong cách do người đăng chọn khi đăng (Minh họa, Bán thực, Chân thực). Các tác phẩm chọn “Minh họa” sẽ hiển thị ở trang này."
 
+#: app/routes/($lang).generation_.studio/utils/studio-catalog.ts
+msgid "リビング"
+msgstr "Phòng khách"
+
 #: app/components/leave-survey-fields.tsx
 msgid "詳しい内容を書いてください"
 msgstr "Vui lòng viết thêm chi tiết"
@@ -2073,6 +2093,7 @@ msgstr "Quy định (Điều khoản phần thưởng nhà sáng tạo)"
 #: app/components/button/follow-button.tsx
 #: app/components/hide-coin-support-button.tsx
 #: app/routes/($lang)._main.new.image/components/text-editor.tsx
+#: app/routes/($lang).generation_.studio/components/studio-toolbar.tsx
 #: app/routes/($lang).generation._index/components/config-view/generation-config-model-recommendation.tsx
 #: app/routes/($lang).generation._index/components/generation-user-model-from-url.tsx
 #: app/routes/($lang).settings.followed.tags/components/followed-tag-list.tsx
@@ -2244,6 +2265,7 @@ msgstr "Điều khoản & chính sách"
 msgid "選択中（{0}枚目）"
 msgstr "Đã chọn (#{0})"
 
+#: app/routes/($lang).generation_.studio/components/studio-layer-detail.tsx
 #: app/routes/($lang).generation._index/components/scene-3d/scene-3d-character-panel.tsx
 msgid "指定なし"
 msgstr "Bất kỳ"
@@ -2403,6 +2425,10 @@ msgstr "Những sinh vật lạ"
 #: app/routes/($lang)._main._index/components/home-header-content-toggle.tsx
 msgid "「はい」を選ぶと、アカウントの表示設定でR18作品が見られるようになります（設定 > 表示コンテンツでいつでも戻せます）。"
 msgstr "Nếu chọn “Có”, bạn sẽ thấy được tác phẩm R18 trong cài đặt hiển thị tài khoản (có thể thay đổi lại bất cứ lúc nào trong Cài đặt > Nội dung hiển thị)."
+
+#: app/routes/($lang).generation_.studio/components/studio-layer-detail.tsx
+msgid "プロンプトに足す言葉（例: red sofa）"
+msgstr "Từ thêm vào prompt (VD: red sofa)"
 
 #: app/routes/($lang)._main.plus._index/components/prepaid-pass-panel.tsx
 msgid "PayPayでも払えます（自動更新なしのパス）"
@@ -2595,6 +2621,10 @@ msgstr "Bôi nhọ, chỉ trích cá nhân"
 msgid "{0}の呪文を、自分でも試してみませんか"
 msgstr "Bạn có muốn tự mình thử prompt của {0} không"
 
+#: app/routes/($lang).generation_.studio/utils/studio-catalog.ts
+msgid "公園"
+msgstr "Công viên"
+
 #: app/routes/($lang)._main.posts.$post._index/components/ai-evaluation-display.tsx
 msgid "{strengthLabel}が光る"
 msgstr "{strengthLabel} nổi bật"
@@ -2657,12 +2687,17 @@ msgid "どんなところですか？"
 msgstr "Cụ thể là gì?"
 
 #: app/routes/($lang)._main.stickers._index/components/sticker-toolbar.tsx
+#: app/routes/($lang).generation_.studio/components/studio-layer-panel.tsx
 msgid "複製"
 msgstr "Nhân bản"
 
 #: app/routes/($lang).requests.new/route.tsx
 msgid "必要なコイン"
 msgstr "Số xu cần thiết"
+
+#: app/routes/($lang).generation_.studio/components/studio-camera-panel.tsx
+msgid "上"
+msgstr "Trên"
 
 #: app/components/works-index/reading-works-config.ts
 msgid "AI小説の一覧"
@@ -2701,6 +2736,10 @@ msgstr "Tôi muốn dùng cái này!"
 #: app/components/book-reader/book-reader.tsx
 msgid "本のように読む"
 msgstr "Đọc như sách"
+
+#: app/routes/($lang).generation_.studio/utils/studio-catalog.ts
+msgid "カフェ"
+msgstr "Quán cafe"
 
 #: app/routes/($lang).settings.creator-rewards/components/creator-rewards-page.tsx
 msgid "推してもらったコインが、お金になって振り込まれます"
@@ -3330,6 +3369,7 @@ msgctxt "meta"
 msgid "生成機能の利用規約"
 msgstr "Điều khoản sử dụng tính năng tạo"
 
+#: app/routes/($lang).generation_.studio/components/studio-page.tsx
 #: app/routes/($lang).generation._index/utils/request-generation-submit.ts
 msgid "いまは生成できません。少し待ってからお試しください。"
 msgstr "Hiện tại không thể tạo. Vui lòng đợi một lát và thử lại."
@@ -3351,6 +3391,10 @@ msgstr "Thả hình ảnh hoặc video vào đây"
 msgid "そちらのどこが良かったですか？"
 msgstr "Điểm nào ở đó tốt hơn?"
 
+#: app/routes/($lang).generation_.studio/utils/studio-catalog.ts
+msgid "カーテン"
+msgstr "Rèm"
+
 #: app/routes/($lang)._main.plus._index/components/pass-plan-description.tsx
 msgid "広告の非表示・認証マーク"
 msgstr "Không quảng cáo, cùng huy hiệu xác minh"
@@ -3368,6 +3412,7 @@ msgstr "Ngay cả khi bạn đóng trang, bạn vẫn có thể tiếp tục t�
 #: app/components/work/work-comment-section-final.tsx
 #: app/routes/($lang)._main.posts.$post._index/components/work-comment-response.tsx
 #: app/routes/($lang)._main.posts.$post._index/components/work-comment.tsx
+#: app/routes/($lang).generation_.studio/components/studio-page.tsx
 msgid "表示"
 msgstr "Hiển thị"
 
@@ -3650,6 +3695,10 @@ msgstr "Chủ đề ngày {day} tháng {0}: “{title}”"
 #: app/routes/($lang).settings.account._index/components/sns-connect-section.tsx
 msgid "メールアドレスを入力してください"
 msgstr "Nhập địa chỉ email của bạn"
+
+#: app/routes/($lang).generation_.studio/components/studio-mode-tabs.tsx
+msgid "3Dスタジオ（構図エディタ）"
+msgstr "Studio 3D (Trình chỉnh sửa bố cục)"
 
 #: app/routes/($lang)._main.help._index/components/help-sections.ts
 msgid "宣伝枠など、投稿にうれしい特典も"
@@ -4621,6 +4670,7 @@ msgstr "Bảng xếp hạng hôm qua"
 msgid "ファイルを確認しました<0>sha256:{0}…</0>"
 msgstr "Đã xác minh tệp<0>sha256:{0}…</0>"
 
+#: app/routes/($lang).generation_.studio/components/studio-camera-panel.tsx
 #: app/routes/($lang).generation._index/components/scene-3d/scene-3d-editor.tsx
 msgid "斜め"
 msgstr "Góc 3/4"
@@ -4637,6 +4687,10 @@ msgstr "Chia sẻ"
 msgctxt "Sticker gallery"
 msgid "スタンプ広場"
 msgstr "Thư viện sticker"
+
+#: app/routes/($lang).generation_.studio/components/studio-layer-detail.tsx
+msgid "乗算"
+msgstr "Nhân"
 
 #: app/routes/($lang)._main.contributors/assets/contributors.ts
 msgid "主にnijijourneyでイラストを生成されています。Flutterアプリの開発、拡張機能の開発を頂いております。"
@@ -4687,6 +4741,10 @@ msgstr "Số ảnh mỗi lần tạo"
 msgid "無料で{FREE_ALBUM_WORKS_LIMIT}作品、ライト以上で{LITE_ALBUM_WORKS_LIMIT}作品、スタンダード以上で{STANDARD_ALBUM_WORKS_LIMIT}作品まで追加できます。"
 msgstr "Bạn có thể thêm tối đa {FREE_ALBUM_WORKS_LIMIT} tác phẩm miễn phí, gói Lite trở lên là {LITE_ALBUM_WORKS_LIMIT} tác phẩm, và Standard trở lên là {STANDARD_ALBUM_WORKS_LIMIT} tác phẩm."
 
+#: app/routes/($lang).generation_.studio/components/studio-layer-detail.tsx
+msgid "2 人以上いるとき、この人の範囲だけに効かせます"
+msgstr "Khi có từ 2 người trở lên, chỉ áp dụng cho phạm vi của người này"
+
 #: app/routes/($lang).requests.$request/route.tsx
 msgid "自動で受け取り完了"
 msgstr "Tự động hoàn tất"
@@ -4723,6 +4781,7 @@ msgstr "Nếu báo cáo về việc đăng lại không phép, quyền riêng t�
 msgid "料金の請求は円です。英語の画面のドルの額は目安です。"
 msgstr "Thanh toán được tính bằng Yên Nhật. Số tiền Đô la trên màn hình tiếng Anh chỉ là ước tính."
 
+#: app/routes/($lang).generation_.studio/components/studio-camera-panel.tsx
 #: app/routes/($lang).generation._index/components/scene-3d/scene-3d-editor.tsx
 msgid "後ろ"
 msgstr "Phía sau"
@@ -4873,6 +4932,10 @@ msgstr "Khung ảnh đại diện"
 msgid "最高いいね数でランキング"
 msgstr "Xếp hạng theo nhiều lượt thích nhất"
 
+#: app/routes/($lang).generation_.studio/components/studio-asset-panel.tsx
+msgid "描画レイヤー"
+msgstr "Lớp vẽ"
+
 #: app/components/genre-works/genre-works-config.ts
 msgid "18歳以上の方向けの、アニメ調・イラスト調の作品を集めました。今週の人気作品やタグから探せます。"
 msgstr "Tuyển tập các tác phẩm phong cách anime và minh họa dành cho người từ 18 tuổi trở lên. Hãy khám phá qua thẻ và các tác phẩm phổ biến tuần này."
@@ -4904,6 +4967,10 @@ msgstr "Tôi đã tạo hình ảnh bằng Aipictors #Aipictors #ẢnhAI"
 #: app/routes/($lang).generation._index/components/config-view/generation-config-noise.tsx
 msgid "なし"
 msgstr "Không"
+
+#: app/routes/($lang).generation_.studio/components/studio-camera-panel.tsx
+msgid "右"
+msgstr "Phải"
 
 #: app/components/app/app-mobile-tab-bar.tsx
 msgid "メインメニュー"
@@ -5030,6 +5097,11 @@ msgstr "Đăng hình ảnh"
 msgid "募集する | 募集リクエスト | Aipictors"
 msgstr "Đăng yêu cầu | Đặt hàng đang mở | Aipictors"
 
+#: app/routes/($lang).generation_.studio/components/studio-layer-detail.tsx
+#: app/routes/($lang).generation_.studio/components/studio-toolbar.tsx
+msgid "関節を曲げる"
+msgstr "Uốn khớp"
+
 #: app/components/user/follow-relation-view.tsx
 msgid "ログインするとフォロー中のユーザーとフォロワーを確認できます"
 msgstr "Đăng nhập để xem người bạn đang theo dõi và người theo dõi bạn"
@@ -5075,6 +5147,10 @@ msgstr "Danh sách thẻ"
 msgctxt "meta"
 msgid "R18お題「{theme}」のAIイラスト（{date}）"
 msgstr "Tranh AI R18 theo chủ đề ngày \"{theme}\" ({date})"
+
+#: app/routes/($lang).generation_.studio/components/studio-mobile-sheet.tsx
+msgid "シートの高さを変える"
+msgstr "Thay đổi chiều cao bảng"
 
 #: app/components/seo-hubs/seo-hub-view.tsx
 msgid "関連するタグ"
@@ -5131,6 +5207,10 @@ msgstr "Phạm vi cho phép:"
 #: app/routes/($lang).settings.sticker/components/my-sticker-dialog.tsx
 msgid "公開するとスタンプ広場に並び、誰でもマイスタンプに追加して使えるようになります。"
 msgstr "Khi công khai, sticker sẽ xuất hiện trong Quảng trường Sticker và ai cũng có thể thêm vào sticker của mình để dùng."
+
+#: app/routes/($lang).generation_.studio/components/studio-generate-panel.tsx
+msgid "この構図でイラストを生成"
+msgstr "Tạo hình ảnh với bố cục này"
 
 #: app/routes/($lang).generation._index/components/in-progress-generation-card.tsx
 msgid "{imageCount}枚まとめて"
@@ -5346,6 +5426,10 @@ msgstr "{count} ảnh"
 #: app/routes/($lang)._main.themes.proposals._index/components/theme-proposal-report-dialog.tsx
 msgid "宣伝・勧誘・スパム"
 msgstr "Quảng cáo, dụ dỗ, spam"
+
+#: app/routes/($lang).generation_.studio/components/studio-layer-detail.tsx
+msgid "場所・背景（例: classroom, sunset）"
+msgstr "Vị trí / Nền (VD: classroom, sunset)"
 
 #. placeholder {0}: props.userName
 #: app/components/user/follow-suggestions.tsx
@@ -5999,6 +6083,10 @@ msgstr "(cá nhân)"
 msgid "無料で生成を始める"
 msgstr "Bắt đầu tạo miễn phí"
 
+#: app/routes/($lang).generation_.studio/utils/studio-catalog.ts
+msgid "建築"
+msgstr "Kiến trúc"
+
 #: app/routes/($lang).settings.discord/components/discord-link-page.tsx
 msgid "Discord に反映しました"
 msgstr "Đã cập nhật trên Discord"
@@ -6124,6 +6212,10 @@ msgstr "Không thể hủy liên kết"
 msgctxt "meta"
 msgid "You can manage your collections"
 msgstr "Quản lý bộ sưu tập của bạn trên Aipictors"
+
+#: app/routes/($lang).generation_.studio/utils/studio-catalog.ts
+msgid "観葉植物"
+msgstr "Cây cảnh"
 
 #: app/components/gacha/gacha-achievements.ts
 msgid "ガチャを合計 100 回引く"
@@ -6285,6 +6377,8 @@ msgstr "Điểm thành tích"
 #~ msgid "プレイ中"
 #~ msgstr "Đang chơi"
 
+#: app/routes/($lang).generation_.studio/components/studio-layer-detail.tsx
+#: app/routes/($lang).generation_.studio/components/studio-page.tsx
 #: app/routes/($lang).generation._index/components/scene-3d/scene-3d-editor.tsx
 #: app/routes/($lang).generation._index/utils/controlnet-methods.ts
 msgid "ポーズ"
@@ -6664,6 +6758,10 @@ msgstr "Minh họa & Anime"
 msgid "完了 {0} 件"
 msgstr "Đã hoàn thành {0}"
 
+#: app/routes/($lang).generation_.studio/utils/studio-catalog.ts
+msgid "ドア"
+msgstr "Cửa"
+
 #: app/routes/($lang)._main.users._index/components/user-search-list.tsx
 msgid "作品を投稿しているユーザーのみ"
 msgstr "Chỉ người dùng có tác phẩm đã đăng"
@@ -6864,6 +6962,7 @@ msgstr "từ tháng thứ 2, {litePrice}/tháng (đã gồm thuế) {usd}"
 #: app/components/model-library/model-library-items.tsx
 #: app/components/model-library/model-library-upload-dialog.tsx
 #: app/components/user-models/user-model-metadata-fields.tsx
+#: app/routes/($lang).generation_.studio/components/studio-layer-detail.tsx
 msgid "名前"
 msgstr "Tên"
 
@@ -6966,6 +7065,7 @@ msgstr "Sản phẩm của bạn"
 
 #: app/routes/($lang)._main.gacha.rates/route.tsx
 #: app/routes/($lang)._main.help._index/components/help-quick-facts.tsx
+#: app/routes/($lang).generation_.studio/components/studio-layer-detail.tsx
 msgid "通常"
 msgstr "Bình thường"
 
@@ -7008,6 +7108,7 @@ msgstr "Tạo & đăng"
 
 #: app/components/requests/request-image-picker.tsx
 #: app/routes/($lang)._main.gacha._index/components/special-gacha-collection.tsx
+#: app/routes/($lang).generation_.studio/components/studio-layer-detail.tsx
 #: app/routes/($lang).settings.sticker/components/my-sticker-dialog.tsx
 msgid "外す"
 msgstr "Gỡ"
@@ -7255,6 +7356,10 @@ msgstr "Thêm “{0}” vào ô nhập"
 #: app/routes/($lang).settings.account.withdrawal/components/account-leave-flow.tsx
 msgid "退会する前に、理由を教えてください"
 msgstr "Trước khi rời đi, bạn có thể cho chúng tôi biết lý do không?"
+
+#: app/routes/($lang).generation_.studio/components/studio-layer-panel.tsx
+msgid "生成に使用"
+msgstr "Dùng để tạo"
 
 #: app/routes/($lang)._main.themes.proposals._index/components/theme-proposal-note-edit-dialog.tsx
 #: app/routes/($lang).generation._index/components/config-view/generation-config-memo-saving-contents.tsx
@@ -7840,6 +7945,8 @@ msgstr "Thu gọn dòng trống"
 #: app/routes/($lang)._main.posts.$post._index/components/delete-sticker-confirm-dialog.tsx
 #: app/routes/($lang)._main.posts.$post._index/components/delete-work-confirm-dialog.tsx
 #: app/routes/($lang)._main.stickers._index/components/sticker-toolbar.tsx
+#: app/routes/($lang).generation_.studio/components/studio-layer-panel.tsx
+#: app/routes/($lang).generation_.studio/components/studio-scene-menu.tsx
 #: app/routes/($lang).generation._index/components/config-view/generation-config-delete-memo-confirm-dialog.tsx
 #: app/routes/($lang).generation._index/components/generation-task-delete-confirm-dialog.tsx
 #: app/routes/($lang).generation._index/components/generation-task-delete-memo-confirm-dialog.tsx
@@ -7890,6 +7997,10 @@ msgstr "Tạo hình ảnh AI"
 #: app/components/pictor-run/pictor-run-lobby.ts
 msgid "ごはん中"
 msgstr "Đang ăn"
+
+#: app/routes/($lang).generation_.studio/components/studio-page.tsx
+msgid "生成画面に戻る"
+msgstr "Quay lại màn hình tạo"
 
 #: app/routes/($lang).settings/utils/support-receive-status.ts
 msgid "推しを受け付けていません（だれもあなたを推せません）"
@@ -8397,6 +8508,10 @@ msgstr "Bật bảng xếp hạng"
 msgid "このサイズはライト以上で使えます"
 msgstr "Kích thước này khả dụng cho gói Lite trở lên"
 
+#: app/routes/($lang).generation_.studio/components/studio-layer-panel.tsx
+msgid "レイヤーの順番を変える"
+msgstr "Thay đổi thứ tự lớp"
+
 #: app/routes/($lang).settings.account.withdrawal/components/account-leave-flow.tsx
 msgctxt "Pause my account"
 msgid "一時停止する"
@@ -8529,6 +8644,10 @@ msgstr "Tác phẩm quảng bá"
 #: app/components/pictor-run/pictor-run-overlay.tsx
 msgid "あいさつ"
 msgstr "Chào hỏi"
+
+#: app/routes/($lang).generation_.studio/components/studio-mode-tabs.tsx
+msgid "生成のモード"
+msgstr "Chế độ tạo"
 
 #: app/routes/($lang).settings.account.withdrawal/components/withdraw-account-form.tsx
 msgid "同じSNS連携を使って再登録する場合は、新しいアカウントとして作成されます。"
@@ -8909,6 +9028,7 @@ msgid "{name}さんは実績を {unlockedCount} 個達成しています。投�
 msgstr "{name} đã đạt được {unlockedCount} thành tích. Hãy thu thập huy hiệu bằng cách đăng bài, thích và đăng nhập mỗi ngày"
 
 #: app/components/work/work-viewer-dialog.tsx
+#: app/routes/($lang).generation_.studio/components/studio-camera-panel.tsx
 msgid "前"
 msgstr "Trước"
 
@@ -9242,6 +9362,10 @@ msgstr "Ủng hộ"
 msgid "みんなに募集しよう"
 msgstr "Hãy mở nhận từ mọi người"
 
+#: app/routes/($lang).generation_.studio/components/studio-generate-panel.tsx
+msgid "モデル・LoRA"
+msgstr "Mô hình / LoRA"
+
 #: app/routes/($lang).settings.followed.tags/components/followed-tag-editor.tsx
 msgid "登録済みのタグです"
 msgstr "Thẻ đã được đăng ký"
@@ -9428,6 +9552,10 @@ msgstr "Không thể gửi sticker cho người dùng đang bị chặn"
 #: app/routes/($lang).requests._index/route.tsx
 msgid "あなたが最初のプランを出品してみませんか？"
 msgstr "Bạn có muốn thử đăng gói đầu tiên không?"
+
+#: app/routes/($lang).generation_.studio/components/studio-preview-strip.tsx
+msgid "表示（合成）"
+msgstr "Hiển thị (Tổng hợp)"
 
 #: app/routes/($lang)._main.models.u.$id/components/user-model-detail.tsx
 msgid "トリガーワード「{aboutTriggerWords}」をプロンプトに入れて使います。"
@@ -9786,6 +9914,10 @@ msgstr "Ghim sticker thường dùng vào phần bình luận (tối đa 12 cái
 msgid "告知文をコピー"
 msgstr "Sao chép nội dung thông báo"
 
+#: app/routes/($lang).generation_.studio/components/studio-generate-panel.tsx
+msgid "描きたいものを書いてください（人物・家具の言葉は生成するときに足します）"
+msgstr "Viết những gì bạn muốn vẽ (từ ngữ về người và đồ nội thất sẽ được thêm vào khi tạo)"
+
 #: app/routes/($lang)._main.guideline/components/guideline-article.tsx
 msgid "法的問題に関わる行為"
 msgstr "Hành vi liên quan đến vấn đề pháp lý"
@@ -9841,6 +9973,10 @@ msgstr "Chọn tác phẩm muốn hiển thị"
 #: app/utils/leave-survey.ts
 msgid "メッセージ"
 msgstr "Tin nhắn"
+
+#: app/routes/($lang).generation_.studio/utils/studio-catalog.ts
+msgid "ソファ"
+msgstr "Sofa"
 
 #: app/routes/($lang)._main.help._index/components/help-article.tsx
 msgctxt "Top questions"
@@ -10296,6 +10432,10 @@ msgstr "Đang chờ chấp nhận"
 msgid "一貫性"
 msgstr "Tính nhất quán"
 
+#: app/routes/($lang).generation_.studio/components/studio-layer-detail.tsx
+msgid "描画（2D）"
+msgstr "Vẽ (2D)"
+
 #: app/routes/($lang)._main.$user.albums.$album._index/components/album-article-editor-dialog.tsx
 msgid "カバー画像は未設定です。"
 msgstr "Chưa đặt ảnh bìa."
@@ -10505,6 +10645,10 @@ msgstr "Tìm kiếm cài đặt (ví dụ: mật khẩu, thông báo, R18)"
 msgid "プレミアムコインで払う"
 msgstr "Thanh toán bằng xu premium"
 
+#: app/routes/($lang).generation_.studio/utils/studio-catalog.ts
+msgid "箱"
+msgstr "Hộp"
+
 #: app/components/model-library/model-library-import-dialog.tsx
 msgid "Civitai で成人向けとされているため R-18 にしています"
 msgstr "Được đặt thành R-18 vì nó được đánh dấu cho người lớn trên Civitai."
@@ -10706,6 +10850,10 @@ msgstr "Sự kiện của người dùng"
 msgid "Karras"
 msgstr "Karras"
 
+#: app/routes/($lang).generation_.studio/components/studio-asset-panel.tsx
+msgid "人物を置いて、レイヤーの詳細でポーズを付けます"
+msgstr "Đặt một người và thiết lập tư thế trong chi tiết lớp"
+
 #: app/routes/($lang).generation._index/components/config-view/generation-config-step.tsx
 msgid "ステップ数を増やす"
 msgstr "Tăng số bước"
@@ -10801,6 +10949,10 @@ msgstr "Hình minh họa 2D thịnh hành tuần này"
 msgid "{value} 列で表示"
 msgstr "Hiển thị {value} cột"
 
+#: app/routes/($lang).generation_.studio/components/studio-camera-panel.tsx
+msgid "向きの箱（面を押すとその向きから見ます）"
+msgstr "Hộp hướng (nhấn vào mặt để xem từ hướng đó)"
+
 #: app/routes/($lang).settings.points/components/support-ranking-section.tsx
 msgid "累計貢献 pt"
 msgstr "Điểm đóng góp tích lũy"
@@ -10873,6 +11025,10 @@ msgstr "3 tháng"
 #: app/routes/($lang)._main.plus._index/components/plus-form.tsx
 msgid "画像生成の特典"
 msgstr "Đặc quyền tạo ảnh"
+
+#: app/routes/($lang).generation_.studio/components/studio-layer-detail.tsx
+msgid "人物のモデル"
+msgstr "Mô hình nhân vật"
 
 #: app/components/user/follow-relation-view.tsx
 msgid "フォローされたのが古い順"
@@ -11314,6 +11470,10 @@ msgstr "Tìm kiếm theo tên người dùng"
 msgid "多いほどていねいに描きますが、時間がかかります。ふつうは 20〜28、turbo・lightning 系のモデルは 4〜8 です。"
 msgstr "Càng nhiều bước vẽ càng chi tiết nhưng sẽ chậm hơn. Thường là 20-28; 4-8 đối với các mô hình turbo/lightning."
 
+#: app/routes/($lang).generation_.studio/components/studio-page.tsx
+msgid "3D の画面を開けませんでした。お使いのブラウザが WebGL に対応しているか確かめてください"
+msgstr "Không thể mở màn hình 3D. Vui lòng đảm bảo trình duyệt của bạn hỗ trợ WebGL."
+
 #: app/routes/($lang)._main.posts.$post._index/hooks/use-work-comment-list.ts
 msgid "いいねの取り消しに失敗しました。通信エラーが発生しています。"
 msgstr "Hủy thích thất bại. Đã xảy ra lỗi kết nối."
@@ -11694,6 +11854,10 @@ msgstr "Vui lòng chọn hình ảnh"
 msgid "動かすスティック"
 msgstr "Cần gạt di chuyển"
 
+#: app/routes/($lang).generation_.studio/components/studio-preview-strip.tsx
+msgid "奥行き（深度）"
+msgstr "Độ sâu"
+
 #: app/routes/($lang)._main.help._index/components/help-guide-meta.ts
 msgid "トップの「クリエイターの宣伝」を「おすすめ作品」の一覧に。宣伝した作品は一覧の先頭に PR の印付きで表示し、残りは宣伝ではないおすすめ作品（PR の印なし）で埋めて空きマスを出さない"
 msgstr "Mục “Nhà sáng tạo quảng bá” ở trang chủ đổi thành danh sách “Tác phẩm đề xuất”. Tác phẩm được quảng bá sẽ đứng đầu với dấu PR, phần còn lại là tác phẩm đề xuất thông thường (không có dấu PR) để lấp đầy khoảng trống"
@@ -11776,6 +11940,10 @@ msgstr "{modelName} là {modelKind} dành cho {aboutBaseModel}."
 #: app/routes/($lang).generation._index/components/submission-view/generation-plan-upgrade-dialog.tsx
 msgid "これで使えます"
 msgstr "Dùng được với gói này"
+
+#: app/routes/($lang).generation_.studio/components/studio-scene-menu.tsx
+msgid "例: 教室で2人"
+msgstr "VD: 2 người trong lớp học"
 
 #: app/routes/($lang)._main.pictor-chan._index/components/pictor-chan-lobby-section.tsx
 msgid "#🏃ぴくたーちゃんラン"
@@ -12087,6 +12255,10 @@ msgstr "Chọn mô hình"
 #: app/components/pictor-run/pictor-run-lobby.ts
 msgid "作業中"
 msgstr "Đang xử lý"
+
+#: app/routes/($lang).generation_.studio/components/studio-camera-panel.tsx
+msgid "後"
+msgstr "Sau"
 
 #: app/components/plus-member-notice.tsx
 msgid "このまま続ける"
@@ -12631,6 +12803,10 @@ msgctxt "Generate"
 msgid "画像生成"
 msgstr "Tạo ảnh"
 
+#: app/routes/($lang).generation_.studio/components/studio-scene-menu.tsx
+msgid "新しいシーン"
+msgstr "Cảnh mới"
+
 #: app/routes/($lang).generation._index/components/scene-3d/scene-3d-editor.tsx
 msgid "合成：人形を人物に描き直します"
 msgstr "Ghép: vẽ lại hình nhân thành người"
@@ -12718,6 +12894,10 @@ msgstr "Mỗi ngày sẽ có chủ đề mới vào 0:00 (JST). Hãy đăng tác
 #: app/routes/($lang).events.aipictors-4th-anniversary/route.tsx
 msgid "Aipictorsの生成機で使われたモデル"
 msgstr "Mô hình được dùng trong công cụ tạo ảnh Aipictors"
+
+#: app/routes/($lang).generation_.studio/utils/studio-catalog.ts
+msgid "スタンドライト"
+msgstr "Đèn cây"
 
 #: app/routes/($lang)._main.tags.$tag._index/components/tag-page-view.tsx
 msgid "R18のタグページへ"
@@ -12860,6 +13040,10 @@ msgstr "Lịch sử sticker vẫn còn, nhưng sẽ không còn hiện là của
 msgctxt "Daily themes"
 msgid "今日のお題"
 msgstr "Chủ đề hôm nay"
+
+#: app/routes/($lang).generation_.studio/utils/studio-catalog.ts
+msgid "ノートパソコン"
+msgstr "Laptop"
 
 #: app/routes/($lang).requests.open._index/route.tsx
 msgid "気に入った提案を採用すると、手数料を引いた報酬がその人に届きます。締切までに採用しないと、いいねが一番多い提案が自動で採用されます。"
@@ -13100,6 +13284,10 @@ msgstr "Bạn đã đăng xuất."
 #: app/routes/($lang).settings.account._index/components/sns-connect-section.tsx
 msgid "いまログインに使えるアドレス: {currentEmail}"
 msgstr "Địa chỉ email có thể đăng nhập hiện tại: {currentEmail}"
+
+#: app/routes/($lang).generation_.studio/components/studio-asset-panel.tsx
+msgid "カスタム"
+msgstr "Tùy chỉnh"
 
 #: app/routes/($lang).events.aipictors-4th-anniversary/route.tsx
 msgid "記念祭"
@@ -13378,6 +13566,10 @@ msgstr "Hình nhân"
 msgid "生成（{shortcutLabel}）"
 msgstr "Tạo ({shortcutLabel})"
 
+#: app/routes/($lang).generation_.studio/components/studio-layer-detail.tsx
+msgid "ラフ（線画）として使う"
+msgstr "Dùng làm bản phác thảo (tranh nét)"
+
 #: app/routes/($lang)._main.posts.$post._index/components/add-sticker-dialog.tsx
 msgid "スタンプの作成に失敗しました"
 msgstr "Tạo sticker thất bại"
@@ -13437,6 +13629,7 @@ msgstr "Hình ảnh tham khảo 1"
 
 #: app/components/mosaic-editor.tsx
 #: app/components/user-models/use-image-uploader.ts
+#: app/routes/($lang).generation_.studio/components/studio-page.tsx
 msgid "画像を読み込めませんでした"
 msgstr "Không thể tải hình ảnh"
 
@@ -13826,6 +14019,10 @@ msgstr "Tác phẩm mới hơn"
 msgid "Cookie とアクセス解析ツールの使用についても書かれています。"
 msgstr "Ngoài ra cũng có thông tin về việc sử dụng Cookie và công cụ phân tích truy cập."
 
+#: app/routes/($lang).generation_.studio/components/studio-layer-detail.tsx
+msgid "3D人物"
+msgstr "Nhân vật 3D"
+
 #: app/routes/($lang)._main.promotion._index/components/promotion-guide-page.tsx
 msgid "一度出すと取り消せません。コインで出した場合もコインは戻りません"
 msgstr "Không thể hủy khi đã chạy. Xu đã dùng cũng sẽ không được hoàn lại"
@@ -13917,6 +14114,11 @@ msgstr "Áp dụng cho tất cả lớp ảnh"
 #: app/components/popular-works/popular-works-page.tsx
 msgid "今日のR18人気作品"
 msgstr "Tác phẩm R18 phổ biến hôm nay"
+
+#. placeholder {0}: props.controlNetUnsupportedLabel
+#: app/routes/($lang).generation_.studio/components/studio-generate-panel.tsx
+msgid "このモデル（{0}）は構図の固定（ControlNet）に対応していないので、アングルとプロンプトだけを使います"
+msgstr "Mô hình ({0}) này không hỗ trợ cố định bố cục (ControlNet), nên chỉ góc nhìn và prompt sẽ được sử dụng."
 
 #: app/routes/($lang)._main.users.$user.collections/components/user-collection-list.tsx
 msgid "コレクションは、好きな作品を集めてまとめたものです"
@@ -14055,6 +14257,7 @@ msgstr "Có. Khi bận rộn, ảnh sẽ được tạo theo thứ tự: Standar
 msgid "日付順"
 msgstr "Ngày tạo"
 
+#: app/routes/($lang).generation_.studio/components/studio-layer-detail.tsx
 #: app/routes/($lang).generation._index/components/scene-3d/scene-3d-editor.tsx
 msgid "身長"
 msgstr "Chiều cao"
@@ -14497,6 +14700,10 @@ msgstr "Đang hủy.."
 msgid "参考画像2"
 msgstr "Ảnh tham khảo 2"
 
+#: app/routes/($lang).generation_.studio/utils/studio-catalog.ts
+msgid "本棚"
+msgstr "Giá sách"
+
 #: app/components/gacha/gacha-prize-messages.ts
 msgctxt "gacha-prize"
 msgid "星座の輪"
@@ -14570,6 +14777,7 @@ msgstr "Có bảng xếp hạng"
 msgid "ライト：無料の方より先に生成します"
 msgstr "Lite: Tạo trước người dùng miễn phí"
 
+#: app/routes/($lang).generation_.studio/components/studio-page.tsx
 #: app/routes/($lang).generation._index/components/scene-3d/scene-3d-editor.tsx
 msgid "カメラ"
 msgstr "Máy ảnh"
@@ -14663,6 +14871,10 @@ msgstr "Giới thiệu"
 #: app/routes/($lang)._main.pictor-chan.run._index/components/pictor-run-landing.tsx
 msgid "Aipictors にログインして遊ぶと、記録が今週のランキングと累計のランキングにのります。ログインしなくても遊べます。"
 msgstr "Đăng nhập vào Aipictors và điểm của bạn sẽ được thêm vào bảng xếp hạng hàng tuần và mọi thời đại. Bạn cũng có thể chơi mà không cần đăng nhập."
+
+#: app/routes/($lang).generation_.studio/components/studio-camera-panel.tsx
+msgid "人物が収まるように合わせる"
+msgstr "Khớp với nhân vật"
 
 #: app/routes/($lang)._main.plus._index/components/plus-persona-benefits.tsx
 msgid "生成した画像をそのまま投稿。保存期間も最大2年に"
@@ -14823,6 +15035,10 @@ msgstr "Tài nguyên Logo"
 msgid "納期"
 msgstr "Thời hạn"
 
+#: app/routes/($lang).generation_.studio/utils/studio-catalog.ts
+msgid "ダブルベッド"
+msgstr "Giường đôi"
+
 #: app/routes/($lang).generation.demonstration/components/submission-view/generation-demo-submit-view.tsx
 msgid "タスク作成をリクエストしました"
 msgstr "Đã yêu cầu tạo tác vụ"
@@ -14886,6 +15102,10 @@ msgstr "Hướng dẫn trên /help"
 #: app/components/sensitive/sensitive-toggle.tsx
 msgid "これから表示されるコンテンツには、18歳未満の方には不適切な内容が含まれる可能性があります。"
 msgstr "Nội dung chuẩn bị hiển thị có thể chứa tài liệu không phù hợp với người dưới 18 tuổi."
+
+#: app/routes/($lang).generation_.studio/components/studio-layer-panel.tsx
+msgid "上へ"
+msgstr "Chuyển lên trên"
 
 #: app/routes/($lang).settings.support-received/components/support-received-summary-page.tsx
 msgid "受け取ったコメント"
@@ -14998,6 +15218,10 @@ msgstr "Sao chép"
 #: app/routes/events.wakiaiai/route.tsx
 msgid "即売会：太田川駅西広場 大屋根広場（愛知県東海市大田町下浜田）"
 msgstr "Sự kiện bán hàng: Quảng trường Tây ga Otagawa, Quảng trường Mái lớn (Ota-machi, Tokai-shi, Aichi)"
+
+#: app/routes/($lang).generation_.studio/utils/studio-catalog.ts
+msgid "教室"
+msgstr "Lớp học"
 
 #: app/routes/($lang)._main.help._index/components/help-sections.ts
 msgid "生成に失敗したとき、コインはどうなりますか？"
@@ -15176,6 +15400,10 @@ msgstr "Bạn có thể chọn nhiều ảnh cùng lúc (tối đa {TEXT_EDITOR_
 #: app/routes/($lang).settings.points/utils/coin-ledger.ts
 msgid "コメントで推した"
 msgstr "Đã ủng hộ qua bình luận"
+
+#: app/routes/($lang).generation_.studio/components/studio-layer-detail.tsx
+msgid "背景の色"
+msgstr "Màu nền"
 
 #: app/components/gallery-header.tsx
 msgid "作品・タグ・ユーザー名を検索..."
@@ -15933,6 +16161,10 @@ msgstr "Xem nội dung và cách sửa"
 msgid "下に引いて更新"
 msgstr "Vuốt xuống để làm mới"
 
+#: app/routes/($lang).generation_.studio/utils/studio-catalog.ts
+msgid "クッション"
+msgstr "Đệm"
+
 #: app/components/gacha/gacha-prize-messages.ts
 msgctxt "gacha-prize"
 msgid "おばけのパレード"
@@ -16008,6 +16240,10 @@ msgstr "Quy tắc cơ bản"
 #: app/routes/($lang)._main.pictor-chan.run._index/components/pictor-run-landing.tsx
 msgid "いますぐ遊ぶ"
 msgstr "Chơi ngay"
+
+#: app/routes/($lang).generation_.studio/utils/studio-catalog.ts
+msgid "寝室"
+msgstr "Phòng ngủ"
 
 #: app/components/user-models/user-model-authorship-fields.tsx
 msgid "作者のライセンスで再配布・他サービスでの利用が許可されているモデルだけ登録できます。説明欄に作者の文章をそのまま貼るのではなく、自分の言葉で紹介してください。Civitai に同じファイルがあるときは、作者・出典・ライセンスが自動で入ります"
@@ -16118,6 +16354,13 @@ msgstr "Văn bản dọc khi thêm"
 msgctxt "gacha-prize"
 msgid "日輪と月輪"
 msgstr "Vòng mặt trời và mặt trăng"
+
+#: app/routes/($lang).generation_.studio/components/studio-mobile-sheet.tsx
+#: app/routes/($lang).generation_.studio/components/studio-mode-tabs.tsx
+#: app/routes/($lang).generation_.studio/components/studio-page.tsx
+msgctxt "Generate mode"
+msgid "生成"
+msgstr "Tạo"
 
 #: app/components/home-footer.tsx
 msgid "コンテンツ"
@@ -16281,6 +16524,10 @@ msgstr "Tạo hồ sơ"
 msgid "モデル名・タグ・作者で検索"
 msgstr "Tìm theo tên mô hình, thẻ hoặc tác giả"
 
+#: app/routes/($lang).generation_.studio/components/studio-page.tsx
+msgid "生成画面"
+msgstr "Màn hình tạo"
+
 #: app/routes/($lang)._main.pictor-chan._index/components/pictor-chan-viewer.tsx
 msgid "ドラッグで回せます・タップでジャンプ"
 msgstr "Kéo để xoay, chạm để nhảy"
@@ -16384,6 +16631,10 @@ msgstr "Số tiền tính kỳ tới"
 #: app/routes/($lang)._main.presskit._index/route.tsx
 msgid "正方形ロゴ（パターン1）"
 msgstr "Logo vuông (Mẫu 1)"
+
+#: app/routes/($lang).generation_.studio/components/studio-mode-tabs.tsx
+msgid "一括生成"
+msgstr "Tạo hàng loạt"
 
 #: app/routes/($lang).settings.sticker/components/my-sticker-dialog.tsx
 msgid "スタンプを削除しますか？"
@@ -16729,6 +16980,10 @@ msgstr "Ẩn (bản nháp)"
 msgid "プロフィールの設定"
 msgstr "Cài đặt hồ sơ"
 
+#: app/routes/($lang).generation_.studio/components/studio-layer-detail.tsx
+msgid "スクリーン"
+msgstr "Màn hình"
+
 #: app/routes/($lang).generation._index/components/plan-upgrade-prompt.tsx
 msgid "スタンダードで50ページまで"
 msgstr "Standard: tối đa 50 trang"
@@ -17009,6 +17264,10 @@ msgstr "Vui lòng nhập địa chỉ email hợp lệ."
 msgid "翻訳に失敗しました。しばらくしてからお試しください。"
 msgstr "Dịch thất bại. Vui lòng thử lại sau."
 
+#: app/routes/($lang).generation_.studio/components/studio-page.tsx
+msgid "3D の素材を読み込んでいます"
+msgstr "Đang tải chất liệu 3D..."
+
 #: app/routes/($lang)._main.rankings._index/components/ranking-sensitive-user-list-modern.tsx
 #: app/routes/($lang)._main.rankings._index/components/ranking-sensitive-user-list.tsx
 #: app/routes/($lang)._main.rankings._index/components/ranking-user-list.tsx
@@ -17022,6 +17281,7 @@ msgid "クリップボードにコピーされました"
 msgstr "Đã sao chép vào khay nhớ tạm"
 
 #: app/components/sensitive/sensitive-toggle.tsx
+#: app/routes/($lang).generation_.studio/components/studio-layer-panel.tsx
 msgid "表示する"
 msgstr "Hiển thị"
 
@@ -17450,6 +17710,7 @@ msgstr "Kéo lớp để di chuyển. Xoay ở góc trên bên phải, thu phón
 #: app/routes/($lang)._main.stickers._index/components/sticker-toolbar.tsx
 #: app/routes/($lang)._main.users.$user._index/components/user-pickup-edit-dialog.tsx
 #: app/routes/($lang)._main.users.$user._index/components/user-profile-status.tsx
+#: app/routes/($lang).generation_.studio/components/studio-scene-menu.tsx
 #: app/routes/($lang).generation._index/components/generation-task-sheet-view-content.tsx
 #: app/routes/($lang).settings.sticker/components/my-sticker-dialog.tsx
 msgid "保存"
@@ -17630,6 +17891,10 @@ msgstr "9 biểu cảm (nháy mắt, nháy một mắt, cười tươi, ngạc n
 msgid "サイト方針のご相談、公開モデルの搭載などさせて頂いております。"
 msgstr "Tư vấn về chính sách trang web và hỗ trợ thêm các mô hình công khai."
 
+#: app/routes/($lang).generation_.studio/components/studio-layer-detail.tsx
+msgid "関節を曲げる（オン）: 3D の画面で手足をドラッグ"
+msgstr "Uốn khớp (Bật): Kéo tay chân trên màn hình 3D"
+
 #: app/routes/($lang)._main._index/components/home-daily-theme-card.tsx
 #: app/routes/($lang)._main._index/components/home-tag-list.tsx
 #: app/routes/($lang)._main.themes._index/components/theme-hero.tsx
@@ -17642,6 +17907,10 @@ msgstr "Chủ đề hôm nay"
 #: app/routes/($lang).my._index/components/works-settings.tsx
 msgid "年齢制限"
 msgstr "Giới hạn độ tuổi"
+
+#: app/routes/($lang).generation_.studio/components/studio-page.tsx
+msgid "3D の素材を読み込んでいます。少し待ってからもう一度押してください"
+msgstr "Đang tải chất liệu 3D. Vui lòng chờ một chút và thử lại."
 
 #: app/routes/($lang)._main.plus._index/utils/to-pass-features.ts
 msgid "同時に{concurrentTasks}件まで生成"
@@ -17759,6 +18028,10 @@ msgstr "Bạn có thể đặt hàng bằng xu từ gói của nhà sáng tạo 
 msgid "ガチャ好き"
 msgstr "Fan gacha"
 
+#: app/routes/($lang).generation_.studio/utils/studio-catalog.ts
+msgid "本"
+msgstr "Sách"
+
 #: app/routes/($lang)._main.plus.success/route.tsx
 msgid "Aipictors+ へのご登録ありがとうございます。プランはもう使えます。"
 msgstr "Cảm ơn bạn đã đăng ký Aipictors+. Gói hiện đã có thể sử dụng."
@@ -17857,6 +18130,10 @@ msgstr "Trang phục và nhân vật"
 msgid "「{modelName}」を選択しました"
 msgstr "Đã chọn “{modelName}”"
 
+#: app/routes/($lang).generation_.studio/components/studio-asset-panel.tsx
+msgid "オブジェクト"
+msgstr "Vật thể"
+
 #: app/routes/($lang)._main.models.u.$id/route.tsx
 msgctxt "meta"
 msgid "モデル"
@@ -17897,6 +18174,10 @@ msgstr "Vui lòng nhập tên liên kết"
 #: app/routes/($lang)._main.new.image/components/post-form-item-tags.tsx
 msgid "タグの自動生成に失敗しました"
 msgstr "Tạo thẻ tự động thất bại"
+
+#: app/routes/($lang).generation_.studio/components/studio-preview-strip.tsx
+msgid "領域（セグメント）"
+msgstr "Vùng (Phân đoạn)"
 
 #: app/components/leave-survey-fields.tsx
 msgid "必須の質問にすべて答えて、詳しい内容を書いてください"
@@ -17994,6 +18275,10 @@ msgstr "Đã mua xu premium"
 #: app/routes/($lang)._main.posts.$post._index/components/sticker-dialog-options.tsx
 msgid "ページ表示"
 msgstr "Hiển thị theo trang"
+
+#: app/routes/($lang).generation_.studio/components/studio-generate-panel.tsx
+msgid "構図の強さ"
+msgstr "Độ mạnh của bố cục"
 
 #: app/routes/($lang).settings.advertisements/_components/setting-advertisements-form.tsx
 msgid "広告画像"
@@ -18152,6 +18437,7 @@ msgstr "Tôi có thể tạo miễn phí không?"
 #: app/components/model-library/model-library-upload-panel.tsx
 #: app/components/mosaic-editor.tsx
 #: app/routes/($lang)._main.new.image/components/text-editor.tsx
+#: app/routes/($lang).generation_.studio/components/studio-toolbar.tsx
 msgid "やり直す"
 msgstr "Làm lại"
 
@@ -18205,6 +18491,9 @@ msgid "クレジットカードは不要です。プランは月 480 円（{pric
 msgstr "Không cần thẻ tín dụng. Gói chỉ từ ¥480/tháng ({price}), giảm nửa giá cho tháng đầu tiên."
 
 #: app/routes/($lang)._main.plus._index/components/pass-plan-description.tsx
+#: app/routes/($lang).generation_.studio/components/studio-layer-detail.tsx
+#: app/routes/($lang).generation_.studio/components/studio-mode-tabs.tsx
+#: app/routes/($lang).generation_.studio/components/studio-preview-strip.tsx
 msgid "準備中"
 msgstr "Đang chuẩn bị"
 
@@ -18322,6 +18611,10 @@ msgstr "Có nơi đăng bài và giao lưu"
 msgid "投稿された作品は審査させていただき、各VTuber賞を授与させていただきます！運営で審査させていただき最優秀賞の作品には、1万円分のAmazonギフト券をプレゼントさせていただきます！"
 msgstr "Các tác phẩm đã đăng sẽ được chấm điểm, và trao giải VTuber! Ban quản trị sẽ đánh giá và tác phẩm xuất sắc nhất sẽ được nhận thẻ quà tặng Amazon trị giá 10.000 yên!"
 
+#: app/routes/($lang).generation_.studio/components/studio-mode-tabs.tsx
+msgid "3Dスタジオ"
+msgstr "3D Studio"
+
 #: app/components/work/work-promotion.tsx
 msgid "ここにあなたの作品を宣伝"
 msgstr "Quảng bá tác phẩm của bạn tại đây"
@@ -18385,6 +18678,11 @@ msgstr "Theo thứ tự tên tệp"
 msgid "キャラクター・タグ・モデルごとに、人気作品の呪文を集計しています"
 msgstr "Prompt của các tác phẩm phổ biến được tổng hợp theo nhân vật, thẻ và mô hình."
 
+#: app/routes/($lang).generation_.studio/components/studio-asset-panel.tsx
+#: app/routes/($lang).generation_.studio/components/studio-page.tsx
+msgid "人物は {maxStudioPeople} 人まで置けます"
+msgstr "Có thể đặt tối đa {maxStudioPeople} người"
+
 #: app/config.ts
 msgctxt "meta"
 msgid "You can configure your account settings"
@@ -18419,6 +18717,10 @@ msgstr "Đặt hàng đang mở | Aipictors"
 #: app/routes/($lang)._main._index/components/home-notification-lists.tsx
 msgid "まだ通知はありません"
 msgstr "Chưa có thông báo nào"
+
+#: app/routes/($lang).generation_.studio/components/studio-layer-detail.tsx
+msgid "立ちに戻す"
+msgstr "Đặt lại dáng đứng"
 
 #: app/routes/($lang).requests.$request/route.tsx
 msgid "実績から外しました"
@@ -18919,6 +19221,10 @@ msgstr "Chuyển thành riêng tư"
 msgid "取り込みを開始できませんでした"
 msgstr "Không thể bắt đầu nhập"
 
+#: app/routes/($lang).generation_.studio/utils/studio-catalog.ts
+msgid "モニター"
+msgstr "Màn hình"
+
 #: app/routes/($lang)._main.plus._index/components/pass-plan-description.tsx
 msgid "特典をすべて見る"
 msgstr "Xem toàn bộ đặc quyền"
@@ -18947,6 +19253,10 @@ msgstr "Theo dõi lại"
 #: app/routes/($lang).generation._index/components/task-view/generation-thumbnail-columns-buttons.tsx
 msgid "表示列数"
 msgstr "Số cột"
+
+#: app/routes/($lang).generation_.studio/components/studio-layer-detail.tsx
+msgid "今はプロンプトの最後に足します"
+msgstr "Hiện đang thêm vào cuối prompt"
 
 #. placeholder {0}: props.worksCount.toLocaleString()
 #. placeholder {1}: start.toLocaleString()
@@ -19706,6 +20016,10 @@ msgstr "Không thể khôi phục"
 msgid "採点のみ"
 msgstr "Chỉ chấm điểm"
 
+#: app/routes/($lang).generation_.studio/components/studio-page.tsx
+msgid "領域"
+msgstr "Vùng"
+
 #: app/routes/($lang)._main.new.text/route.tsx
 msgid "下書きを自動保存しました"
 msgstr "Đã tự động lưu bản nháp"
@@ -20042,6 +20356,10 @@ msgstr "Hỗ trợ nhà sáng tạo"
 msgid "デフォルトのスタンプ"
 msgstr "Sticker mặc định"
 
+#: app/routes/($lang).generation_.studio/components/studio-toolbar.tsx
+msgid "回転"
+msgstr "Xoay"
+
 #: app/routes/($lang)._main.generation.about/components/generation-about-plan-section.tsx
 msgid "もっと生成するならプランがおすすめ"
 msgstr "Khuyên dùng gói nếu bạn muốn tạo nhiều hơn"
@@ -20054,6 +20372,10 @@ msgstr "Xem số dư xu"
 msgctxt "Favorite tags"
 msgid "お気に入りタグの管理"
 msgstr "Thẻ yêu thích"
+
+#: app/routes/($lang).generation_.studio/utils/studio-catalog.ts
+msgid "一人掛けソファ"
+msgstr "Ghế bành"
 
 #: app/routes/($lang)._main.help._index/components/help-quick-facts.tsx
 msgid "その日の 24 時（日本時間）に失効。翌日に持ち越せない"
@@ -20176,6 +20498,10 @@ msgctxt "4th anniversary stats"
 msgid "2025年（7〜12月）"
 msgstr "Năm 2025 (Tháng 7–12)"
 
+#: app/routes/($lang).generation_.studio/utils/studio-catalog.ts
+msgid "小物"
+msgstr "Đạo cụ"
+
 #: app/routes/($lang).events.aipictors-4th-anniversary/route.tsx
 msgid "生成（累計）"
 msgstr "Tạo (tổng số)"
@@ -20222,6 +20548,10 @@ msgstr "Bạn có thể chọn công khai hoặc ẩn prompt và mô hình đã 
 msgid "センシティブな画像をぼかして表示する設定があります。"
 msgstr "Bạn có thể cài đặt làm mờ hình ảnh có nội dung nhạy cảm."
 
+#: app/routes/($lang).generation_.studio/components/studio-camera-panel.tsx
+msgid "焦点距離"
+msgstr "Tiêu cự"
+
 #: app/routes/($lang).settings._index/utils/settings-search.ts
 msgid "R18G作品を表示する"
 msgstr "Hiển thị tác phẩm R18G"
@@ -20253,6 +20583,10 @@ msgstr "Giữ nguyên và đăng"
 #: app/routes/($lang)._main.pictor-chan.license/route.tsx
 msgid "性的に露骨な表現・過度に暴力的な表現・誹謗中傷・政治や宗教の活動などには使えません。"
 msgstr "Không dùng cho các nội dung nhạy cảm tình dục lộ liễu, bạo lực quá mức, phỉ báng, hoặc các hoạt động chính trị, tôn giáo."
+
+#: app/routes/($lang).generation_.studio/components/studio-page.tsx
+msgid "3D の素材を読み込めませんでした。通信を確かめて、画面を開き直してください"
+msgstr "Không thể tải tài nguyên 3D. Hãy kiểm tra kết nối và mở lại trang"
 
 #: app/lib/generation-sampler.ts
 msgid "細かいが少し時間がかかる"
@@ -20665,6 +20999,10 @@ msgstr "Tạo hình thu nhỏ thất bại"
 msgid "月を選択"
 msgstr "Chọn tháng"
 
+#: app/routes/($lang).generation_.studio/components/studio-layer-detail.tsx
+msgid "描いたときのカメラ"
+msgstr "Camera khi vẽ"
+
 #. placeholder {0}: next.hours
 #. placeholder {1}: next.minutes
 #: app/routes/($lang).generation._index/components/submission-view/generation-coin-shortage-dialog.tsx
@@ -20674,6 +21012,10 @@ msgstr "Hoặc nếu đợi, 100 xu miễn phí (cho 10 ảnh) tiếp theo sẽ 
 #: app/components/genre-works/genre-works-config.ts
 msgid "プロンプトは見られますか？"
 msgstr "Tôi có thể xem prompt không?"
+
+#: app/routes/($lang).generation_.studio/components/studio-layer-detail.tsx
+msgid "オーバーレイ"
+msgstr "Lớp phủ"
 
 #: app/routes/($lang).requests.$request/route.tsx
 msgid "通報の理由（運営だけが見ます）"
@@ -21018,6 +21360,10 @@ msgstr "Ví dụ về cách hiển thị thực tế"
 msgid "企画を探す・並べ替え"
 msgstr "Tìm và sắp xếp sự kiện"
 
+#: app/routes/($lang).generation_.studio/components/studio-layer-detail.tsx
+msgid "描画は生成する画像の枠に重ねて描きます。線画を生成の形に使うのは準備中で、今は「線画ガイド」で確かめるだけです"
+msgstr "Bản vẽ sẽ được vẽ đè lên khung của hình ảnh tạo. Việc sử dụng nét vẽ để tạo hình dáng đang được chuẩn bị, hiện tại bạn chỉ có thể kiểm tra bằng “Hướng dẫn nét vẽ”"
+
 #: app/routes/($lang).requests.open._index/route.tsx
 msgid "描いてほしい絵を"
 msgstr "Đăng hình ảnh bạn muốn vẽ,"
@@ -21295,6 +21641,10 @@ msgstr "Chưa có kỷ lục nào. Hãy là người đầu tiên!"
 msgid "あと{hours}時間{minutes}分（月曜0時）で枠が戻ります"
 msgstr "Khôi phục sau {hours} giờ {minutes} phút (0h thứ Hai giờ Nhật Bản)"
 
+#: app/routes/($lang).generation_.studio/components/studio-layer-detail.tsx
+msgid "この素材は見つかりませんでした"
+msgstr "Không tìm thấy tài nguyên này"
+
 #: app/components/coin-help-dialog.tsx
 msgid "コインの種類、pt の計算、ランキングや使い道をまとめて確認できます。"
 msgstr "Xem các loại xu, cách tính pt, bảng xếp hạng và cách sử dụng ở cùng một nơi."
@@ -21412,6 +21762,7 @@ msgstr "Truyện AI"
 msgid "順位なし"
 msgstr "Không có hạng"
 
+#: app/routes/($lang).generation_.studio/components/studio-layer-detail.tsx
 #: app/routes/($lang).generation._index/components/scene-3d/scene-3d-character-panel.tsx
 msgid "男の子"
 msgstr "Bé trai"
@@ -21465,6 +21816,10 @@ msgstr "Tạo mỗi ngày"
 #: app/routes/($lang).generation._index/utils/find-generation-submit-block.ts
 msgid "無料の出力サイズは 2048×2048（約4メガピクセル）までです。プランに入ると、このまま大きいサイズで生成できます。"
 msgstr "Kích thước đầu ra miễn phí tối đa là 2048×2048 (khoảng 4 megapixel). Khi đăng ký gói, bạn có thể tạo ảnh với kích thước lớn như thế này."
+
+#: app/routes/($lang).generation_.studio/components/studio-toolbar.tsx
+msgid "スナップ"
+msgstr "Bám dính"
 
 #: app/routes/($lang).generation._index/components/task-view/generation-task-list-actions.tsx
 msgid "選んだ画像をまとめて投稿"
@@ -21527,6 +21882,8 @@ msgstr "Khác"
 
 #: app/routes/($lang)._main.stickers._index/components/sticker-layer-list.tsx
 #: app/routes/($lang)._main.stickers._index/components/sticker-mobile-panel.tsx
+#: app/routes/($lang).generation_.studio/components/studio-mobile-sheet.tsx
+#: app/routes/($lang).generation_.studio/components/studio-page.tsx
 msgid "レイヤー"
 msgstr "Lớp"
 
@@ -21668,6 +22025,10 @@ msgstr "Bạn có {0} thông báo từ đội ngũ Aipictors"
 msgid "100件"
 msgstr "100 mục"
 
+#: app/routes/($lang).generation_.studio/utils/studio-catalog.ts
+msgid "小さな植物"
+msgstr "Cây nhỏ"
+
 #: app/components/sensitive/sensitive-age-gate.tsx
 #: app/routes/($lang)._main._index/components/home-header-content-toggle.tsx
 #: app/routes/($lang).r._index/components/sensitive-display-settings.tsx
@@ -21782,6 +22143,10 @@ msgstr "Trang của tôi"
 #: app/routes/($lang)._main.pictor-chan._index/components/pictor-chan-profile.tsx
 msgid "じゃがいも"
 msgstr "Khoai tây"
+
+#: app/routes/($lang).generation_.studio/components/studio-layer-detail.tsx
+msgid "領域（マスク）"
+msgstr "Vùng (Mặt nạ)"
 
 #: app/routes/($lang).generation._index/components/submission-view/generation-gemini-limit-dialog.tsx
 msgid "ほかのモデルは今まで通りフリーコインで作れます"
@@ -22009,6 +22374,10 @@ msgstr "Sao chép các từ hàng đầu"
 msgid "応援コイン受け取り"
 msgstr "Nhận xu ủng hộ"
 
+#: app/routes/($lang).generation_.studio/components/studio-layer-detail.tsx
+msgid "生成に使用（領域として渡す）"
+msgstr "Dùng để tạo (Truyền dưới dạng vùng)"
+
 #: app/components/gallery-header.tsx
 msgid "ギャラリー"
 msgstr "Thư viện"
@@ -22063,6 +22432,10 @@ msgstr "Chỉnh sửa prompt"
 #: app/routes/($lang)._main.help._index/components/help-sections.ts
 msgid "みんなのスタンプを保存して使える"
 msgstr "Lưu và sử dụng sticker của người khác"
+
+#: app/routes/($lang).generation_.studio/utils/studio-catalog.ts
+msgid "岩"
+msgstr "Đá"
 
 #: app/routes/($lang)._main.plus._index/route.tsx
 msgctxt "Choose your plan"
@@ -22122,6 +22495,7 @@ msgstr "Vui lòng tải lại trang và thử lại."
 msgid "Aipictors（AIピクターズ）- AIイラスト・AI画像の投稿・生成サイト"
 msgstr "Aipictors - Trang web đăng và tạo ảnh minh họa, hình ảnh AI"
 
+#: app/routes/($lang).generation_.studio/components/studio-recent-results.tsx
 #: app/routes/($lang).generation._index/components/generation-view/generation-sidebar-recent-history.tsx
 msgid "この生成結果を表示"
 msgstr "Xem kết quả tạo này"
@@ -22421,6 +22795,7 @@ msgstr "Bảng xếp hạng đánh giá AI hàng tháng"
 msgid "現在アクセスしている端末のIPアドレスや地理的情報を表示します。"
 msgstr "Hiển thị địa chỉ IP và thông tin địa lý của thiết bị đang truy cập."
 
+#: app/routes/($lang).generation_.studio/components/studio-camera-panel.tsx
 #: app/routes/($lang).generation._index/components/scene-3d/scene-3d-editor.tsx
 msgid "傾き"
 msgstr "Độ nghiêng"
@@ -22844,6 +23219,10 @@ msgstr "Vui lòng chọn hình ảnh có kích thước dưới {maxImageSizeLab
 msgid "どんな作品を、どれくらい投稿していましたか"
 msgstr "Bạn đã đăng những loại tác phẩm nào và mức độ thường xuyên ra sao?"
 
+#: app/routes/($lang).generation_.studio/components/studio-layer-panel.tsx
+msgid "素材からシーン・人物・物を置いてください"
+msgstr "Hãy đặt cảnh, người hoặc vật thể từ tài nguyên"
+
 #: app/routes/($lang).generation._index/components/generation-info-only-card.tsx
 msgid "この設定を生成画面に戻す"
 msgstr "Đưa cài đặt này về màn hình tạo"
@@ -22904,6 +23283,10 @@ msgstr "Đang đăng xuất, chuyển về trang chủ sau vài giây"
 #: app/components/mosaic-editor.tsx
 msgid "やり直す（Ctrl+Shift+Z）"
 msgstr "Làm lại (Ctrl+Shift+Z)"
+
+#: app/routes/($lang).generation_.studio/components/studio-scene-menu.tsx
+msgid "今のシーンは自動でも保存しています。次に開いたときは続きから始まります"
+msgstr "Cảnh hiện tại đang được lưu tự động. Lần tới khi mở, bạn sẽ tiếp tục từ đây"
 
 #: app/routes/($lang)._main.generation.about/components/generation-about-page.tsx
 msgid "スマホ対応！"
@@ -23388,6 +23771,10 @@ msgstr "Chủ đề ngày R18 và tranh AI {date}"
 msgid "準備中…"
 msgstr "Đang chuẩn bị…"
 
+#: app/routes/($lang).generation_.studio/utils/studio-catalog.ts
+msgid "フロアライト"
+msgstr "Đèn sàn"
+
 #: app/routes/($lang).settings.muted.users/components/mute-setting.tsx
 msgid "ミュートしたユーザのコメントを表示する"
 msgstr "Hiển thị bình luận của người dùng đã tắt tiếng"
@@ -23401,6 +23788,10 @@ msgstr "Chọn từ khóa"
 #: app/routes/($lang)._main.new.image/components/post-form-item-model.tsx
 msgid "モデル名は50文字までです"
 msgstr "Tên mô hình tối đa 50 ký tự"
+
+#: app/routes/($lang).generation_.studio/utils/studio-catalog.ts
+msgid "机"
+msgstr "Bàn"
 
 #: app/routes/($lang)._main.themes.proposals.new/route.tsx
 msgid "この日はもうお題が決まっています。別の日を選んでください。"
@@ -23476,6 +23867,11 @@ msgstr "Điều khoản đặt hàng trả phí"
 #: app/components/feed-load-error.tsx
 msgid "読み直す"
 msgstr "Thử lại"
+
+#: app/routes/($lang).generation_.studio/components/studio-asset-panel.tsx
+#: app/routes/($lang).generation_.studio/components/studio-scene-menu.tsx
+msgid "シーン"
+msgstr "Cảnh"
 
 #: app/routes/($lang).generation._index/components/generation-side-tabs-view/generation-side-tabs-view.tsx
 #: app/routes/($lang).generation._index/components/generation-view/generation-mobile-view.tsx
@@ -23615,6 +24011,7 @@ msgstr "Thanh toán một lần ¥{yearlyPrice}/năm (đã gồm thuế){yearlyU
 msgid "ランキング一覧"
 msgstr "Tất cả bảng xếp hạng"
 
+#: app/routes/($lang).generation_.studio/components/studio-camera-panel.tsx
 #: app/routes/($lang).generation._index/components/scene-3d/scene-3d-editor.tsx
 msgctxt "Side"
 msgid "横"
@@ -23738,6 +24135,7 @@ msgstr "Quản lý thông tin tài khoản của bạn trên Aipictors"
 
 #: app/components/app/app-not-found-page.tsx
 #: app/routes/($lang)._main.pictor-chan._index/components/pictor-chan-profile.tsx
+#: app/routes/($lang).generation_.studio/components/studio-layer-detail.tsx
 #: app/routes/($lang).generation._index/components/scene-3d/scene-3d-character-panel.tsx
 msgid "女の子"
 msgstr "Cô gái"
@@ -23779,6 +24177,10 @@ msgstr "Tính độc đáo"
 #: app/routes/($lang)._main.themes.proposals._index/components/theme-proposal-note-edit-dialog.tsx
 msgid "採用・不採用が決まる前の提案だけ編集できます。"
 msgstr "Chỉ có thể chỉnh sửa đề xuất trước khi có quyết định chấp nhận hay từ chối."
+
+#: app/routes/($lang).generation_.studio/components/studio-scene-menu.tsx
+msgid "名前を付けて保存（このブラウザ）"
+msgstr "Lưu thành (Trình duyệt này)"
 
 #: app/routes/($lang)._main.new.image/components/post-form-item-bot-grading.tsx
 msgid "AIが作品を見て、コメントと点数を付けます。投稿の数分後に作品ページに出ます"
@@ -24047,6 +24449,10 @@ msgstr "Thành phố tương lai neon"
 #: app/components/official-badge.tsx
 msgid "モデレーター"
 msgstr "Người điều hành"
+
+#: app/routes/($lang).generation_.studio/utils/studio-catalog.ts
+msgid "丸テーブル"
+msgstr "Bàn tròn"
 
 #: app/routes/($lang).settings.sticker/components/my-sticker-dialog.tsx
 msgid "タイトル・タグを編集"
@@ -24632,6 +25038,10 @@ msgstr "Đổi mảnh vỡ tích luỹ từ vật phẩm trùng lặp lấy ph�
 msgid "ちょっとした記録"
 msgstr "Sự thật thú vị"
 
+#: app/routes/($lang).generation_.studio/utils/studio-catalog.ts
+msgid "何もない"
+msgstr "Không có gì"
+
 #: app/routes/($lang).generation._index/components/generation-view/generation-mobile-view.tsx
 msgid "履歴・生成中 {runningCount}"
 msgstr "Lịch sử · {runningCount} đang tạo"
@@ -24792,9 +25202,18 @@ msgstr "Tạo và chia sẻ hình ảnh AI theo chủ đề cập nhật mỗi n
 msgid "開催予定のイベント・企画"
 msgstr "Sự kiện sắp diễn ra"
 
+#: app/routes/($lang).generation_.studio/utils/studio-catalog.ts
+msgid "円柱"
+msgstr "Hình trụ"
+
 #: app/routes/($lang)._main.posts.$post._index/components/work-article-badges.tsx
 msgid "AIウィークリー入賞"
 msgstr "Hạng AI hàng tuần"
+
+#. placeholder {0}: Math.round(width * 1000)
+#: app/routes/($lang).generation_.studio/components/studio-toolbar.tsx
+msgid "太さ {0}"
+msgstr "Độ dày {0}"
 
 #: app/components/achievements/achievement-settings-card.tsx
 msgid "プロフィールに実績を表示しない"
@@ -25417,6 +25836,10 @@ msgstr "Hình ảnh / video"
 msgid "「画像から生成」の画像があるときは使われません"
 msgstr "Không được dùng khi có hình ảnh cho “Tạo từ hình ảnh”"
 
+#: app/routes/($lang).generation_.studio/utils/studio-catalog.ts
+msgid "学習椅子"
+msgstr "Ghế học"
+
 #: app/routes/($lang)._main.promotion._index/components/promotion-guide-page.tsx
 msgid "トップのお知らせのすぐ下（見本）。宣伝の作品は先頭に<0/>の印付きで並びます"
 msgstr "Ngay dưới phần thông báo ở trang chủ (mẫu). Các tác phẩm quảng bá sẽ được xếp đầu tiên, được đánh dấu <0/>"
@@ -25690,6 +26113,10 @@ msgstr "Thành tích đã đạt"
 msgid "50件"
 msgstr "50 mục"
 
+#: app/routes/($lang).generation_.studio/components/studio-layer-detail.tsx
+msgid "割り当てるプロンプト"
+msgstr "Prompt được gán"
+
 #: app/routes/($lang)._main.help._index/components/help-sections.ts
 msgid "混んでいるときはプランの順に生成されるので、無料では待ちが長くなることがあります。画面を更新しても変わらないときは、障害が起きていないかこのページの「困ったときは」にある稼働状況ページとお知らせを見てください。失敗した分のコインは使われません。"
 msgstr "Khi hệ thống đông đúc, các yêu cầu sẽ được tạo theo thứ tự gói, do đó người dùng miễn phí có thể phải đợi lâu hơn. Nếu bạn làm mới màn hình mà vẫn không thay đổi, hãy xem trang trạng thái hoạt động và thông báo trong phần “Khi gặp khó khăn” trên trang này để kiểm tra xem có sự cố nào không. Xu sẽ không bị trừ cho những lần tạo thất bại."
@@ -25902,6 +26329,10 @@ msgstr "Chạm để gửi ngay"
 msgid "別の作品を見る"
 msgstr "Xem tác phẩm khác"
 
+#: app/routes/($lang).generation_.studio/components/studio-page.tsx
+msgid "この構図で生成"
+msgstr "Tạo bằng bố cục này"
+
 #: app/routes/($lang)._main.themes.new/route.tsx
 msgctxt "meta"
 msgid "お題を立てる"
@@ -25933,6 +26364,10 @@ msgstr "Trước / Sau"
 #: app/routes/($lang)._main.help._index/components/help-sections.ts
 msgid "R15・R18・R18G を表示するかは、設定 → 表示するコンテンツ で選べます。苦手なタグはタグのミュートで隠せます。"
 msgstr "Bạn có thể chọn hiển thị R15, R18 và R18G trong Cài đặt → Nội dung hiển thị. Có thể ẩn các thẻ không mong muốn bằng cách tắt tiếng thẻ."
+
+#: app/routes/($lang).generation_.studio/utils/studio-catalog.ts
+msgid "冷蔵庫"
+msgstr "Tủ lạnh"
 
 #: app/routes/($lang).requests.my-plans/route.tsx
 msgid "下書きで保存"
@@ -26765,6 +27200,10 @@ msgstr "Riêng tư · Không thể sử dụng"
 msgid "エラーで生成が失敗する"
 msgstr "Tạo thất bại do lỗi"
 
+#: app/routes/($lang).generation_.studio/components/studio-scene-menu.tsx
+msgid "保存できませんでした。ブラウザの保存容量が足りません（背景の画像を外すと保存できることがあります）"
+msgstr "Không thể lưu. Trình duyệt không đủ dung lượng (có thể lưu được nếu bỏ hình ảnh nền)"
+
 #: app/components/pictor-run/pictor-run-wardrobe.ts
 msgid "てんしのわ"
 msgstr "Vòng hào quang"
@@ -26995,6 +27434,10 @@ msgstr "Hãy chia sẻ cụ thể điều bạn lo lắng nếu có thể"
 msgid "今日のお題はなにかな？"
 msgstr "Chủ đề hôm nay là gì?"
 
+#: app/routes/($lang).generation_.studio/components/studio-layer-detail.tsx
+msgid "性別（人数のタグに使います）"
+msgstr "Giới tính (Dùng cho thẻ số lượng người)"
+
 #: app/components/crop-image-field.tsx
 msgid "アニメーション画像はアニメーションのまま登録します（切り抜きはできません）"
 msgstr "Hình ảnh động sẽ được giữ nguyên hiệu ứng động (không thể cắt)"
@@ -27044,6 +27487,14 @@ msgstr ")."
 #: app/components/home-footer.tsx
 msgid "開催予定の企画"
 msgstr "Sự kiện sắp tới"
+
+#: app/routes/($lang).generation_.studio/components/studio-layer-panel.tsx
+msgid "ロックを外す"
+msgstr "Mở khóa"
+
+#: app/routes/($lang).generation_.studio/components/studio-page.tsx
+msgid "人物を置くと、関節を曲げられます"
+msgstr "Đặt một người để có thể uốn cong khớp"
 
 #: app/components/gallery-search-filters.tsx
 #: app/routes/($lang)._main.search/components/search-users-panel.tsx
@@ -27634,6 +28085,10 @@ msgctxt "gacha-prize"
 msgid "ひまわり"
 msgstr "Hoa hướng dương"
 
+#: app/routes/($lang).generation_.studio/components/studio-layer-detail.tsx
+msgid "ブレンド"
+msgstr "Hòa trộn"
+
 #. placeholder {0}: props.compat.label
 #: app/routes/($lang).generation._index/components/config-view/generation-lora-section.tsx
 msgid "{0}用"
@@ -27812,6 +28267,10 @@ msgctxt "gacha-prize"
 msgid "ソーダ色の輪をめぐる輪切りのレモンと泡"
 msgstr "Lát chanh và bong bóng xoay quanh vòng tròn màu soda"
 
+#: app/routes/($lang).generation_.studio/components/studio-layer-detail.tsx
+msgid "高さ（床から）"
+msgstr "Chiều cao (Từ sàn)"
+
 #: app/utils/leave-survey.ts
 msgid "移る先のサービス名と、そちらを選んだ理由を教えてください"
 msgstr "Vui lòng cho biết tên dịch vụ bạn sẽ chuyển đến và lý do bạn chọn dịch vụ đó"
@@ -27846,6 +28305,11 @@ msgstr "Chỉ hiển thị được khoảng 1.000 thông báo mới nhất"
 #: app/components/pictor-run/pictor-run-overlay.tsx
 msgid "あと {0}m"
 msgstr "Còn lại {0}m"
+
+#: app/routes/($lang).generation_.studio/components/studio-asset-panel.tsx
+#: app/routes/($lang).generation_.studio/components/studio-layer-detail.tsx
+msgid "背景の画像"
+msgstr "Hình ảnh nền"
 
 #: app/routes/($lang).events.$event._index/route.tsx
 msgctxt "Soon"
@@ -27991,6 +28455,10 @@ msgstr "Không thể tải. Vui lòng đợi một lát rồi thử lại."
 msgid "事業内容"
 msgstr "Mô tả doanh nghiệp"
 
+#: app/routes/($lang).generation_.studio/components/studio-generate-panel.tsx
+msgid "人物か物を置くと、構図を固定できます"
+msgstr "Đặt một người hoặc vật thể để cố định bố cục"
+
 #. placeholder {0}: crowd.lobby
 #: app/components/pictor-run/pictor-run-overlay.tsx
 msgid "ロビー {0}人"
@@ -28012,6 +28480,10 @@ msgstr "Chưa có tác phẩm nào. Hãy đăng tác phẩm để tạo series."
 #: app/routes/($lang)._main.pictor-chan._index/components/pictor-chan-profile.tsx
 msgid "ぴくたーちゃんと話そう"
 msgstr "Trò chuyện cùng Pictor-chan"
+
+#: app/routes/($lang).generation_.studio/components/studio-camera-panel.tsx
+msgid "左"
+msgstr "Trái"
 
 #: app/components/book-reader/book-reader-styles.ts
 msgctxt "paper"
@@ -28067,6 +28539,7 @@ msgstr "VD: 1girl, smile, cherry blossoms, masterpiece"
 msgid "AIイラスト・AIフォト・AI小説を投稿できます"
 msgstr "Bạn có thể đăng tranh AI, ảnh AI và truyện AI"
 
+#: app/routes/($lang).generation_.studio/components/studio-layer-detail.tsx
 #: app/routes/($lang).generation._index/components/scene-3d/scene-3d-editor.tsx
 msgid "左右"
 msgstr "Trái phải"
@@ -28378,6 +28851,10 @@ msgstr "Nhận hàng"
 #: app/routes/($lang).settings.creator-rewards/components/creator-rewards-page.tsx
 msgid "取り消し"
 msgstr "Đã hủy"
+
+#: app/routes/($lang).generation_.studio/components/studio-recent-results.tsx
+msgid "生成画面で履歴を見る"
+msgstr "Xem lịch sử ở màn hình tạo"
 
 #: app/components/genre-works/genre-works-config.ts
 #: app/routes/($lang)._main.search/components/search-explore.tsx
@@ -28702,6 +29179,10 @@ msgstr "Có thể ẩn khỏi tầm nhìn"
 msgid "最近使用"
 msgstr "Sử dụng gần đây"
 
+#: app/routes/($lang).generation_.studio/utils/studio-catalog.ts
+msgid "家具"
+msgstr "Đồ nội thất"
+
 #: app/routes/($lang)._main._index/components/follow-tags-feed-contents.tsx
 #: app/routes/($lang)._main.new.image/components/image-generation-selector-dialog.tsx
 #: app/routes/($lang)._main.posts.$post._index/components/sticker-publish-fields.tsx
@@ -28755,6 +29236,10 @@ msgstr "Không có mô hình nào khớp với điều kiện"
 #: app/components/plan-upsell/member-limit-upsell.tsx
 msgid "同時に{concurrentTasks}本まで"
 msgstr "Tối đa {concurrentTasks} cùng lúc"
+
+#: app/routes/($lang).generation_.studio/components/studio-generate-panel.tsx
+msgid "人物ごとの「割り当てるプロンプト」は、その人の範囲だけに効かせます"
+msgstr "“Prompt được gán” cho mỗi người chỉ có tác dụng trong vùng của người đó"
 
 #: app/routes/($lang)._main.new.image/components/post-form-item-draggable-images.tsx
 msgid "{maxSizeLabel}以内の画像を選択してください"
@@ -28958,6 +29443,7 @@ msgstr "Nếu mô hình không có trong danh sách, bạn có thể nhập tên
 msgid "はい。設定 → アカウント → ユーザー ID から変えられます。半角英字を 1 文字以上含め、英数字と「_」「-」が使えます。ユーザーページの URL（/users/ID）も変わります。"
 msgstr "Có. Bạn có thể đổi ở Cài đặt → Tài khoản → ID Người dùng. ID phải chứa ít nhất 1 chữ cái không dấu, có thể dùng chữ cái, số, “_” và “-”. URL trang người dùng của bạn (/users/ID) cũng sẽ thay đổi theo."
 
+#: app/routes/($lang).generation_.studio/components/studio-page.tsx
 #: app/routes/($lang).generation._index/utils/request-generation-submit.ts
 msgid "生成ボタンが見つかりません。画面を更新してください。"
 msgstr "Không tìm thấy nút Tạo. Vui lòng làm mới trang."
@@ -29338,6 +29824,7 @@ msgstr "Chưa đạt được thành tích nào"
 msgid "報告いたしました、ご協力ありがとうございます。"
 msgstr "Đã báo cáo, cảm ơn bạn đã hợp tác."
 
+#: app/routes/($lang).generation_.studio/components/studio-layer-detail.tsx
 #: app/routes/($lang).generation._index/components/config-view/generation-config-reference-image.tsx
 msgid "参照画像"
 msgstr "Ảnh tham khảo"
@@ -29459,9 +29946,21 @@ msgstr "Một logo hình vuông thích hợp để dùng làm ảnh đại diệ
 msgid "貢献度ランキングの読み込みに失敗しました"
 msgstr "Không thể tải bảng xếp hạng đóng góp"
 
+#: app/routes/($lang).generation_.studio/components/studio-preview-strip.tsx
+msgid "ポーズ（人物）"
+msgstr "Tư thế (Người)"
+
+#: app/routes/($lang).generation_.studio/components/studio-layer-detail.tsx
+msgid "不透明度"
+msgstr "Độ mờ"
+
 #: app/routes/($lang)._main._index/components/home-view-mode-toggles.tsx
 msgid "ページごとに表示"
 msgstr "Hiển thị theo trang"
+
+#: app/routes/($lang).generation_.studio/components/studio-page.tsx
+msgid "手足（白い点）をドラッグして曲げます"
+msgstr "Kéo chân tay (các chấm trắng) để uốn cong"
 
 #: app/routes/($lang).events.aipictors-4th-anniversary/anniversary-4th-labels.ts
 msgctxt "4th anniversary stats"
@@ -29496,6 +29995,12 @@ msgstr "Mũ chóp nhọn"
 #: app/routes/($lang)._main.posts.$post.draft/components/draft-work-article.tsx
 msgid "スタイル"
 msgstr "Phong cách"
+
+#: app/routes/($lang).generation_.studio/components/studio-asset-panel.tsx
+#: app/routes/($lang).generation_.studio/components/studio-page.tsx
+#: app/routes/($lang).generation_.studio/utils/studio-catalog.ts
+msgid "人物"
+msgstr "Người"
 
 #. placeholder {0}: summary.suggested
 #: app/routes/($lang)._main.new.image/components/post-form-auto-mosaic-bar.tsx
@@ -29622,6 +30127,7 @@ msgstr "Kết quả tìm kiếm cho “{0}”"
 
 #: app/routes/($lang)._main.pictor-chan._index/components/pictor-chan-profile.tsx
 #: app/routes/($lang).events.aipictors-4th-anniversary/route.tsx
+#: app/routes/($lang).generation_.studio/components/studio-layer-panel.tsx
 msgid "下へ"
 msgstr "Cuộn xuống"
 
@@ -29761,6 +30267,10 @@ msgstr "Ẩn danh lượt thích"
 msgid "R18 の募集は年齢を確認した人にだけ表示されます。報酬は現金の対象外です"
 msgstr "Yêu cầu R18 chỉ hiển thị cho người dùng đã xác minh độ tuổi. Phần thưởng không đủ điều kiện quy đổi thành tiền mặt."
 
+#: app/routes/($lang).generation_.studio/components/studio-preview-strip.tsx
+msgid "線画ガイド"
+msgstr "Hướng dẫn nét vẽ"
+
 #: app/routes/($lang)._main.posts.$post._index/hooks/use-premium-checkout-confirmation.ts
 msgid "購入内容の反映に失敗しました。再読み込み後も反映されない場合はお問い合わせください。"
 msgstr "Không thể cập nhật nội dung đã mua. Nếu vẫn không xuất hiện sau khi tải lại trang, vui lòng liên hệ với chúng tôi."
@@ -29825,6 +30335,10 @@ msgstr "Mục lịch sử này không hỗ trợ thử lại kèm hình ảnh th
 #: app/routes/($lang)._main.support.chat/components/support-desk.tsx
 msgid "AI サポート"
 msgstr "Hỗ trợ AI"
+
+#: app/routes/($lang).generation_.studio/utils/studio-catalog.ts
+msgid "カップ"
+msgstr "Cốc"
 
 #: app/components/coin-help-content.tsx
 msgid "プレミアムコインは購入して増やせるコインです。画像生成や応援に使えます（推しはフリーコインと同じく、ユーザーへの推しに使えます）。生成時はフリーコインを先に消費し、足りない分だけプレミアムコインが使われます。"
@@ -30094,6 +30608,10 @@ msgstr "Xu bạn đã nhận, người đã ủng hộ bạn và cài đặt nh�
 msgid "モデルを読み込めませんでした"
 msgstr "Không thể tải mô hình"
 
+#: app/routes/($lang).generation_.studio/components/studio-scene-menu.tsx
+msgid "「{trimmed}」をこのブラウザに保存しました"
+msgstr "Đã lưu “{trimmed}” vào trình duyệt này"
+
 #: app/routes/($lang)._main.plus._index/components/plus-comparison-table.tsx
 msgid "動画投稿（1本 / 1日合計）"
 msgstr "Đăng video (mỗi video / tổng mỗi ngày)"
@@ -30214,6 +30732,14 @@ msgstr "Kim cương"
 #: app/routes/($lang)._main.plus._index/components/plus-coin-uses.tsx
 msgid "作品の宣伝枠"
 msgstr "Vị trí quảng bá tác phẩm"
+
+#: app/routes/($lang).generation_.studio/components/studio-layer-panel.tsx
+msgid "ロックする"
+msgstr "Khóa"
+
+#: app/routes/($lang).generation_.studio/components/studio-mode-tabs.tsx
+msgid "画像から構図"
+msgstr "Bố cục từ hình ảnh"
 
 #: app/components/support-super-chat.tsx
 msgid "クリエイター報酬とは"
@@ -30377,6 +30903,10 @@ msgstr "Gói: 4 ảnh/lần = {0} xu, miễn phí: {1} ảnh = {2} xu"
 msgid "グラビアからアニメ系まで！"
 msgstr "Từ Gravure đến phong cách Anime!"
 
+#: app/routes/($lang).generation_.studio/components/studio-layer-detail.tsx
+msgid "関節"
+msgstr "Khớp"
+
 #: app/components/seo-hubs/seo-hub-view.tsx
 msgid "このモデルでよく描かれるもの"
 msgstr "Các chủ đề phổ biến của mô hình này"
@@ -30454,6 +30984,10 @@ msgstr "Còn lại {0} xu premium"
 #: app/routes/($lang).settings.discord/components/discord-link-page.tsx
 msgid "コインが失効する前に Discord の DM でお知らせします"
 msgstr "Nhận tin nhắn Discord trước khi xu hết hạn"
+
+#: app/routes/($lang).generation_.studio/utils/studio-catalog.ts
+msgid "テレビ"
+msgstr "TV"
 
 #: app/routes/($lang).requests.open.new/route.tsx
 msgid "例）\n"
@@ -30552,6 +31086,10 @@ msgstr "Bạn có muốn rút lại đề xuất này không?"
 msgid "サイトの稼働状況のページと、お知らせを見てください。自分だけのときは、ページの再読み込み・別のブラウザ・キャッシュの削除を試してください。"
 msgstr "Hãy kiểm tra trang trạng thái hệ thống và thông báo. Nếu chỉ mình bạn gặp lỗi, hãy thử tải lại trang, dùng trình duyệt khác hoặc xóa bộ nhớ cache."
 
+#: app/routes/($lang).generation_.studio/components/studio-layer-detail.tsx
+msgid "生成への反映方法"
+msgstr "Cách áp dụng để tạo"
+
 #: app/routes/($lang)._main.help._index/components/help-sections.ts
 msgctxt "Browse plans"
 msgid "プランを探す"
@@ -30612,6 +31150,7 @@ msgctxt "Font"
 msgid "手書き風"
 msgstr "Viết tay"
 
+#: app/routes/($lang).generation_.studio/components/studio-toolbar.tsx
 #: app/routes/($lang).generation._index/components/task-view/generation-task-list-actions.tsx
 #: app/routes/($lang).generation.demonstration/components/task-view/generation-demo-task-list-actions.tsx
 #: app/routes/($lang).my._index/components/works-list.tsx
@@ -30949,6 +31488,10 @@ msgstr "Đóng"
 msgid "公開するにはタイトルを入力してください"
 msgstr "Vui lòng nhập tiêu đề để đăng"
 
+#: app/routes/($lang).generation_.studio/components/studio-recent-results.tsx
+msgid "最近の生成"
+msgstr "Đã tạo gần đây"
+
 #: app/routes/($lang).settings.advertisements/_components/setting-advertisements-form.tsx
 msgid "画像をアップロード"
 msgstr "Tải hình ảnh lên"
@@ -30994,6 +31537,10 @@ msgstr "Cập nhật bài đăng thất bại"
 msgid "今月、特典の対象になった紹介: {0} / {1} 人"
 msgstr "Lượt giới thiệu nhận thưởng trong tháng này: {0} / {1} người"
 
+#: app/routes/($lang).generation_.studio/components/studio-generate-panel.tsx
+msgid "人物の骨格＋奥行きで、ポーズと配置を固定します"
+msgstr "Cố định tư thế và vị trí bằng bộ xương người + chiều sâu."
+
 #: app/routes/($lang)._main.help._index/components/help-sections.ts
 msgid "コインの期限と、使われる順番は？"
 msgstr "Thời hạn và thứ tự sử dụng xu như thế nào?"
@@ -31006,6 +31553,10 @@ msgstr "Đang mở / Chưa nhận"
 msgctxt "gacha-prize"
 msgid "夜色の輪に小さな星"
 msgstr "Những ngôi sao nhỏ trên vòng màn đêm"
+
+#: app/routes/($lang).generation_.studio/components/studio-toolbar.tsx
+msgid "拡大縮小"
+msgstr "Thu phóng"
 
 #: app/routes/($lang).events.$event._index/route.tsx
 msgid "いいねが多い参加作品"
@@ -31026,6 +31577,10 @@ msgstr "Nội dung trang này"
 #: app/routes/($lang)._main.themes.proposals.new/route.tsx
 msgid "この内容で提案する"
 msgstr "Đề xuất nội dung này"
+
+#: app/routes/($lang).generation_.studio/utils/studio-catalog.ts
+msgid "ラグ"
+msgstr "Thảm"
 
 #: app/config.ts
 msgctxt "meta"
@@ -31447,6 +32002,10 @@ msgstr "Tạo và quản lý cài đặt người dùng của bạn"
 msgid "お題「{0}」に参加する"
 msgstr "Tham gia chủ đề “{0}”"
 
+#: app/routes/($lang).generation_.studio/components/studio-layer-detail.tsx
+msgid "背景の画像は 3D の画面の後ろに出すだけで、生成には今は使いません（場所はプロンプトで伝えます）"
+msgstr "Ảnh nền chỉ hiển thị phía sau màn hình 3D và hiện không được dùng để tạo ảnh (bạn có thể chỉ định vị trí trong prompt)."
+
 #: app/routes/($lang).generation._index/components/scene-3d/scene-3d-editor.tsx
 msgid "曲げる所"
 msgstr "Điểm gập"
@@ -31463,6 +32022,7 @@ msgstr "Báo cáo giao dịch này cho ban quản trị"
 msgid "解約する"
 msgstr "Hủy gói"
 
+#: app/routes/($lang).generation_.studio/components/studio-toolbar.tsx
 #: app/routes/($lang).my._index/components/my-collected-works.tsx
 #: app/routes/($lang).my._index/components/works-list.tsx
 msgid "グリッド"
@@ -31497,6 +32057,10 @@ msgstr "Bạn có thể thay đổi thông tin ngoài tệp bất cứ lúc nào
 #: app/components/model-library/model-library-import-dialog.tsx
 msgid "画像を選び直す"
 msgstr "Chọn hình ảnh khác"
+
+#: app/routes/($lang).generation_.studio/components/studio-asset-panel.tsx
+msgid "シーンを選ぶと、家具と人物を置いた状態から始められます（今のシーンは置き換わります）"
+msgstr "Chọn một bối cảnh để bắt đầu với đồ nội thất và nhân vật đã được đặt (bối cảnh hiện tại sẽ bị thay thế)."
 
 #: app/routes/($lang)._main.plus._index/components/plus-frame-showcase.tsx
 msgid "ローズゴールドの小枝"
@@ -32422,6 +32986,7 @@ msgstr "Những đám mây bồng bềnh"
 msgid "R18 の作品が含まれます。あなたは 18 歳以上ですか？"
 msgstr "Có chứa tác phẩm R18. Bạn đã đủ 18 tuổi chưa?"
 
+#: app/routes/($lang).generation_.studio/components/studio-layer-detail.tsx
 #: app/routes/($lang).generation._index/components/scene-3d/scene-3d-editor.tsx
 msgid "ひねり"
 msgstr "Xoắn"
@@ -32464,6 +33029,7 @@ msgstr "{0} xu premium"
 msgid "Aipictors と過ごす"
 msgstr "Thời gian cùng Aipictors"
 
+#: app/routes/($lang).generation_.studio/components/studio-page.tsx
 #: app/utils/image-filter-utils.ts
 msgid "描画"
 msgstr "Kết xuất"
@@ -32511,6 +33077,7 @@ msgstr "Tôi không dùng nhiều nữa"
 
 #: app/routes/($lang)._main.stickers._index/components/sticker-effects-controls.tsx
 #: app/routes/($lang)._main.stickers._index/components/sticker-image-controls.tsx
+#: app/routes/($lang).generation_.studio/components/studio-layer-detail.tsx
 msgid "左右反転"
 msgstr "Lật ngang"
 
@@ -32575,6 +33142,10 @@ msgstr "• Vui lòng không sửa đổi logo hoặc thay đổi màu sắc"
 #: app/utils/leave-survey.ts
 msgid "ほかのサービスより高い"
 msgstr "Đắt hơn các dịch vụ khác"
+
+#: app/routes/($lang).generation_.studio/utils/studio-catalog.ts
+msgid "椅子"
+msgstr "Ghế"
 
 #: app/routes/($lang).generation._index/components/generation-task-sheet-view-content.tsx
 msgid "prompt"
@@ -32662,6 +33233,10 @@ msgstr "Tác phẩm mới từ những người dùng bạn theo dõi sẽ hiể
 #: app/routes/($lang).events.user-events._index/route.tsx
 msgid "もうすぐ"
 msgstr "Sắp ra mắt"
+
+#: app/routes/($lang).generation_.studio/utils/studio-catalog.ts
+msgid "女の子（VRoid）"
+msgstr "Cô gái (VRoid)"
 
 #: app/routes/($lang)._main.plus._index/components/plus-form.tsx
 msgctxt "Lite"
@@ -32999,6 +33574,7 @@ msgid "募集するにはログインしてください"
 msgstr "Vui lòng đăng nhập để đặt hàng"
 
 #: app/components/responsive-pagination.tsx
+#: app/routes/($lang).generation_.studio/components/studio-toolbar.tsx
 msgid "移動"
 msgstr "Đi"
 
@@ -33260,6 +33836,14 @@ msgstr "Series"
 msgctxt "meta"
 msgid "Aipictors に来たばかりのクリエイターと、まだランキングに入ったことがないクリエイターの作品だけで競う、毎日のランキングです。"
 msgstr "Bảng xếp hạng hàng ngày dành riêng cho nhà sáng tạo mới tham gia Aipictors và những nhà sáng tạo chưa từng lọt vào bảng xếp hạng."
+
+#: app/routes/($lang).generation_.studio/components/studio-page.tsx
+msgid "レイヤーの詳細"
+msgstr "Chi tiết lớp"
+
+#: app/routes/($lang).generation_.studio/components/studio-generate-panel.tsx
+msgid "プロンプト（生成画面と同じ）"
+msgstr "Prompt (giống màn hình tạo ảnh)"
 
 #: app/components/genre-works/genre-works-config.ts
 msgid "光とレンズを書く"
@@ -33524,6 +34108,7 @@ msgstr "Bảng xếp hạng Tân binh R18"
 msgid "R18 の作品"
 msgstr "Tác phẩm R18"
 
+#: app/routes/($lang).generation_.studio/components/studio-camera-panel.tsx
 #: app/routes/($lang).generation._index/components/scene-3d/scene-3d-editor.tsx
 msgid "見下ろし"
 msgstr "Từ trên xuống"
@@ -33576,6 +34161,10 @@ msgstr "Chi tiết lịch sử"
 #: app/routes/($lang)._main.help._index/components/help-sections.ts
 msgid "ロビーでみんなとチャット"
 msgstr "Trò chuyện với mọi người trong sảnh"
+
+#: app/routes/($lang).generation_.studio/components/studio-camera-panel.tsx
+msgid "下"
+msgstr "Dưới"
 
 #: app/components/plan-upsell/member-limit-upsell.tsx
 msgid "1か月後から"
@@ -33659,6 +34248,10 @@ msgstr "Đề xuất"
 #: app/routes/($lang).events.$event._index/route.tsx
 msgid "イベントを共有する"
 msgstr "Chia sẻ sự kiện"
+
+#: app/routes/($lang).generation_.studio/utils/studio-catalog.ts
+msgid "壁"
+msgstr "Tường"
 
 #: app/routes/($lang).generation._index/components/scene-3d/scene-3d-character-panel.tsx
 msgid "人形の並び（左から）の順にプロンプトへ入ります"
@@ -33895,6 +34488,10 @@ msgstr "VD: Đồng nghiệp đã tìm thấy tài khoản của tôi"
 msgid "宣伝枠以外で、作品の説明に有料の商品を書いてもいい？"
 msgstr "Tôi có thể quảng cáo sản phẩm trả phí trong phần mô tả tác phẩm ngoài vị trí quảng bá không?"
 
+#: app/routes/($lang).generation_.studio/components/studio-layer-detail.tsx
+msgid "この人の見た目（例: silver hair, school uniform）"
+msgstr "Ngoại hình người này (VD: silver hair, school uniform)"
+
 #: app/routes/($lang)._main.help._index/components/help-sections.ts
 msgid "二重に請求された・カードを変えたい・更新の支払いに失敗した"
 msgstr "Bị tính phí hai lần, muốn đổi thẻ hoặc thanh toán gia hạn thất bại"
@@ -33956,6 +34553,10 @@ msgstr "Theo chiều ngang"
 msgid "YOU ・ {markerRank}位"
 msgstr "BẠN - Hạng {markerRank}"
 
+#: app/routes/($lang).generation_.studio/components/studio-toolbar.tsx
+msgid "ペン"
+msgstr "Bút"
+
 #: app/utils/leave-survey.ts
 msgid "使い方が分かりにくい"
 msgstr "Cách sử dụng khó hiểu"
@@ -34016,6 +34617,10 @@ msgstr "Thẻ này sẽ hiển thị lớn trên X, Discord và nhiều nơi kh�
 #: app/routes/($lang).requests.my-plans/route.tsx
 msgid "プランを編集"
 msgstr "Chỉnh sửa gói"
+
+#: app/routes/($lang).generation_.studio/components/studio-layer-detail.tsx
+msgid "3Dオブジェクト"
+msgstr "Vật thể 3D"
 
 #: app/routes/($lang)._main.login/route.tsx
 msgid "おかえりなさい！はじめての方も、ようこそAipictorsへ！"
@@ -34098,6 +34703,10 @@ msgstr "Tác phẩm này có prompt bị ẩn nên không có thông tin nào đ
 msgid "使用モデル名"
 msgstr "Tên mô hình đã dùng"
 
+#: app/routes/($lang).generation_.studio/utils/studio-catalog.ts
+msgid "花"
+msgstr "Hoa"
+
 #: app/routes/($lang).generation._index/components/in-progress-image-generation-task-result.tsx
 msgid "同じ情報で生成する"
 msgstr "Tạo với cùng cài đặt"
@@ -34154,6 +34763,7 @@ msgid "本人確認は Google または LINE でできます。うまくいか�
 msgstr "Bạn có thể xác minh bằng Google hoặc LINE. Nếu gặp sự cố, vui lòng liên hệ bộ phận hỗ trợ."
 
 #: app/routes/($lang)._main.themes.proposals.new/route.tsx
+#: app/routes/($lang).generation_.studio/utils/studio-catalog.ts
 msgid "木"
 msgstr "T5"
 
@@ -34410,6 +35020,10 @@ msgstr "Cập nhật tên series, mô tả và giới hạn độ tuổi hiển 
 msgid "作品を作成"
 msgstr "Tạo tác phẩm"
 
+#: app/routes/($lang).generation_.studio/components/studio-layer-detail.tsx
+msgid "全部消す"
+msgstr "Xóa tất cả"
+
 #: app/routes/($lang).settings._index/components/settings-navigation.tsx
 msgid "プロフィール・アイコン枠・ヘッダー枠"
 msgstr "Hồ sơ, khung ảnh đại diện & khung ảnh bìa"
@@ -34425,6 +35039,10 @@ msgstr "Tạo miễn phí"
 #: app/routes/($lang)._main.help._index/components/help-sections.ts
 msgid "ぴくたーちゃんは Aipictors の公式キャラクター。ロビーでみんなとおしゃべりしたり、ミニゲームで遊んだりできます。"
 msgstr "Pictor-chan là linh vật chính thức của Aipictors. Bạn có thể trò chuyện cùng mọi người trong sảnh hoặc chơi minigame."
+
+#: app/routes/($lang).generation_.studio/components/studio-layer-detail.tsx
+msgid "大きさ"
+msgstr "Kích thước"
 
 #: app/routes/($lang)._main.notifications/components/notification-list-contents.tsx
 msgid "消せませんでした"
@@ -34462,6 +35080,10 @@ msgstr "Thứ Bảy, ngày 19 tháng 10 năm 2024"
 #: app/routes/($lang)._main._index/components/home-new-tab-content.tsx
 msgid "新規登録されたユーザの作品一覧です"
 msgstr "Danh sách tác phẩm của người dùng mới đăng ký"
+
+#: app/routes/($lang).generation_.studio/utils/studio-catalog.ts
+msgid "ベッド"
+msgstr "Giường"
 
 #: app/routes/($lang).events.vtuber-valentain-2025/route.tsx
 msgid "あとは運営の審査をお待ちください。受賞者には後日ご連絡いたします！"
@@ -34556,6 +35178,7 @@ msgstr "Thoát toàn màn hình"
 
 #: app/routes/($lang)._main.new.image/components/post-form-item-generation-params.tsx
 #: app/routes/($lang)._main.new.image/components/post-form-item-rating.tsx
+#: app/routes/($lang).generation_.studio/components/studio-mobile-sheet.tsx
 #: app/routes/($lang).generation._index/components/generation-view/generation-canvas-actions.tsx
 #: app/routes/($lang).generation._index/components/submission-view/generation-submit-operation-parts.tsx
 #: app/routes/($lang).my.histories/route.tsx
@@ -34985,6 +35608,10 @@ msgstr "Vui lòng nhập mô tả cho hình ảnh bạn muốn tạo. Ví dụ: 
 msgid "ここまでの記録とコインは残ります"
 msgstr "Thành tích và xu đến hiện tại sẽ được giữ lại"
 
+#: app/routes/($lang).generation_.studio/utils/studio-catalog.ts
+msgid "植え込み"
+msgstr "Bụi cây"
+
 #: app/routes/($lang)._main.home.recommended/route.tsx
 msgid "表示できる推薦作品はまだありません。"
 msgstr "Chưa có tác phẩm đề xuất nào để hiển thị."
@@ -35005,6 +35632,10 @@ msgstr "Đây là mô hình nổi bật của tuần này. Bài đăng sẽ tự
 #: app/routes/($lang).generation._index/components/generation-seo-section.tsx
 msgid "どんな絵柄が作れますか？"
 msgstr "Tôi có thể tạo những phong cách nào?"
+
+#: app/routes/($lang).generation_.studio/utils/studio-catalog.ts
+msgid "シードさん"
+msgstr "Seed-san"
 
 #: app/routes/($lang).generation._index/utils/scene-3d.ts
 msgid "左のもも"
@@ -35043,6 +35674,11 @@ msgstr "Tự mình tạo thử"
 #: app/routes/($lang).generation._index/components/submission-view/generation-premium-coin-confirm-dialog.tsx
 msgid "次から確認しない（設定 > コインで戻せます）"
 msgstr "Không hỏi lại lần sau (có thể đổi ở Cài đặt > Xu)"
+
+#. placeholder {0}: translate(preset.label)
+#: app/routes/($lang).generation_.studio/components/studio-page.tsx
+msgid "今のシーンを「{0}」に置き換えます。よろしいですか？（元に戻すで戻せます）"
+msgstr "Thay thế bối cảnh hiện tại bằng “{0}”? (Bạn có thể hoàn tác)"
 
 #: app/components/achievements/achievement-watcher.tsx
 #: app/components/achievements/comment-achievement-chip.tsx
@@ -35122,6 +35758,10 @@ msgstr "Điểm đóng góp tuần"
 #: app/routes/($lang)._main.achievements._index/components/achievements-page.tsx
 msgid "ログイン日数"
 msgstr "Số ngày đăng nhập"
+
+#: app/routes/($lang).generation_.studio/components/studio-layer-detail.tsx
+msgid "画像を変える"
+msgstr "Đổi ảnh"
 
 #: app/routes/($lang)._main.stickers._index/components/sticker-image-controls.tsx
 msgid "適用/更新"
@@ -35346,6 +35986,10 @@ msgstr "Không tìm thấy tác phẩm nào phù hợp"
 msgid "まずは無料で試してみてね"
 msgstr "Trước tiên hãy dùng thử miễn phí nhé"
 
+#: app/routes/($lang).generation_.studio/components/studio-generate-panel.tsx
+msgid "枚数・サイズなどの設定"
+msgstr "Cài đặt (số lượng, kích thước v.v.)"
+
 #: app/routes/($lang)._main.pictor-chan._index/components/pictor-chan-game-section.tsx
 msgid "草原、ネオン街、海の底、星の世界…走るほど景色が変わる"
 msgstr "Đồng cỏ, phố đèn neon, đáy biển, thế giới ngàn sao... cảnh vật thay đổi theo từng bước chạy"
@@ -35536,6 +36180,11 @@ msgstr "Điều khoản xu premium"
 msgid "タイトルは120文字以内で入力してください"
 msgstr "Tiêu đề tối đa 120 ký tự"
 
+#: app/routes/($lang).generation_.studio/components/studio-recent-results.tsx
+#: app/routes/($lang).generation_.studio/components/studio-scene-menu.tsx
+msgid "まだありません"
+msgstr "Chưa có"
+
 #: app/routes/($lang)._main.help._index/components/help-sections.ts
 #: app/routes/($lang)._main.posts.$post._index/components/sticker-dialog-options.tsx
 msgid "スタンプの設定"
@@ -35647,6 +36296,7 @@ msgstr "Áo sơ mi hồng"
 msgid "全年齢と同じヘッダーに戻す"
 msgstr "Quay lại header mọi lứa tuổi"
 
+#: app/routes/($lang).generation_.studio/utils/studio-catalog.ts
 #: app/utils/user-avatar-frame.ts
 msgid "自然"
 msgstr "Thiên nhiên"
@@ -35800,6 +36450,10 @@ msgstr "Ứng dụng Aipictors đã ra mắt"
 msgid "結果"
 msgstr "Kết quả"
 
+#: app/routes/($lang).generation_.studio/components/studio-page.tsx
+msgid "シーンをブラウザに保存できませんでした（容量が足りません）。背景の画像を外すと保存できることがあります"
+msgstr "Không thể lưu bối cảnh vào trình duyệt (không đủ dung lượng). Việc xóa ảnh nền có thể giúp lưu được."
+
 #: app/routes/($lang)._main.new.image/components/post-form-item-bot-grading.tsx
 msgid "入賞しても通常の入賞数には含まれません"
 msgstr "Dù đạt giải cũng không được tính vào số lượng giải thưởng thông thường"
@@ -35828,6 +36482,10 @@ msgstr "Kết thúc sự kiện này?"
 #: app/routes/($lang)._main.guideline/components/guideline-article.tsx
 msgid "報告・対処"
 msgstr "Báo cáo"
+
+#: app/routes/($lang).generation_.studio/components/studio-layer-detail.tsx
+msgid "ロック中です。3D の画面では選べず、動かせません"
+msgstr "Đang khóa. Không thể chọn hoặc di chuyển trong màn hình 3D."
 
 #. placeholder {0}: index + 1
 #: app/routes/($lang).generation._index/components/scene-3d/scene-3d-editor.tsx
@@ -35985,6 +36643,7 @@ msgstr "Đã đủ. Xu miễn phí sau khi đặt hàng là {remainingText}"
 msgid "タブ3"
 msgstr "Tab 3"
 
+#: app/routes/($lang).generation_.studio/components/studio-camera-panel.tsx
 #: app/routes/($lang).generation._index/components/scene-3d/scene-3d-editor.tsx
 msgid "正面"
 msgstr "Chính diện"
@@ -36051,11 +36710,16 @@ msgstr "Bạn có thể kiểm tra tổng pt xu ủng hộ đã nhận, cùng v�
 msgid "宣伝枠を使うと、自分の作品が 7 日間、トップの「おすすめ作品」の一覧の先頭に、PR の印付きで表示されます。作品集やショップへのリンクボタンも付きます。"
 msgstr "Khi dùng vị trí quảng bá, tác phẩm của bạn sẽ hiển thị trong 7 ngày ở đầu danh sách “Tác phẩm đề xuất” trên trang chủ, kèm theo dấu PR. Đồng thời cũng sẽ có nút liên kết tới bộ sưu tập hoặc cửa hàng."
 
+#: app/routes/($lang).generation_.studio/components/studio-generate-panel.tsx
+msgid "物の奥行きで、配置を固定します"
+msgstr "Cố định vị trí bằng chiều sâu của vật thể."
+
 #: app/routes/($lang).generation._index/components/config-view/generation-config-noise.tsx
 msgid "強め: 変化が大きい"
 msgstr "Mạnh: Thay đổi lớn"
 
 #: app/components/paint-canvas.tsx
+#: app/routes/($lang).generation_.studio/components/studio-toolbar.tsx
 msgid "消しゴム"
 msgstr "Cục tẩy"
 
@@ -36171,6 +36835,9 @@ msgstr "Bỏ thích"
 #: app/lib/requests-api.ts
 #: app/routes/($lang)._main.stickers._index/components/sticker-mobile-panel.tsx
 #: app/routes/($lang)._main.stickers._index/components/sticker-toolbar.tsx
+#: app/routes/($lang).generation_.studio/components/studio-layer-detail.tsx
+#: app/routes/($lang).generation_.studio/components/studio-page.tsx
+#: app/routes/($lang).generation_.studio/utils/studio-catalog.ts
 #: app/routes/($lang).generation._index/components/config-view/generation-styles-section.tsx
 #: app/routes/($lang).generation._index/components/scene-3d/scene-3d-editor.tsx
 msgid "背景"
@@ -36393,6 +37060,10 @@ msgstr "Đã tạo (công khai)"
 msgid "最優先"
 msgstr "Ưu tiên nhất"
 
+#: app/routes/($lang).generation_.studio/components/studio-layer-panel.tsx
+msgid "隠す"
+msgstr "Ẩn"
+
 #: app/routes/($lang).events.$event._index/route.tsx
 msgid "ランキング・入賞"
 msgstr "Bảng xếp hạng & giải thưởng"
@@ -36505,6 +37176,10 @@ msgstr "Đăng tác phẩm thất bại"
 msgid "輪郭・ポーズなどを参考に、より厳密に誘導して生成します。"
 msgstr "Hướng dẫn tạo ảnh chặt chẽ hơn dựa trên đường nét, tư thế, v.v."
 
+#: app/routes/($lang).generation_.studio/utils/studio-catalog.ts
+msgid "サイドテーブル"
+msgstr "Bàn phụ"
+
 #: app/components/requests/requests-hub-nav.tsx
 #: app/routes/($lang).requests.manage/route.tsx
 msgid "依頼の管理"
@@ -36531,6 +37206,8 @@ msgstr "Tiêu chuẩn"
 msgid "英語の表示は、メニューの言語の切り替えから選べます。"
 msgstr "Bạn có thể chọn hiển thị tiếng Anh bằng cách chuyển ngôn ngữ trong menu."
 
+#: app/routes/($lang).generation_.studio/components/studio-layer-detail.tsx
+#: app/routes/($lang).generation_.studio/components/studio-page.tsx
 #: app/routes/($lang).generation._index/components/scene-3d/scene-3d-editor.tsx
 #: app/routes/($lang).generation._index/utils/controlnet-methods.ts
 msgid "奥行き"
@@ -36979,6 +37656,10 @@ msgstr "Ba ngôi sao băng kéo đuôi bay quanh vòng"
 msgid "評価の内容"
 msgstr "Nội dung đánh giá"
 
+#: app/routes/($lang).generation_.studio/utils/studio-catalog.ts
+msgid "窓（壁）"
+msgstr "Cửa sổ (tường)"
+
 #: app/utils/leave-survey.ts
 msgid "ログイン・支払いがうまくいかない"
 msgstr "Lỗi đăng nhập hoặc thanh toán"
@@ -37146,6 +37827,8 @@ msgid "再開できませんでした。時間をおいてもう一度お試し�
 msgstr "Không thể kích hoạt lại. Vui lòng thử lại sau ít phút."
 
 #: app/routes/($lang)._main.stickers._index/components/sticker-mobile-panel.tsx
+#: app/routes/($lang).generation_.studio/components/studio-mobile-sheet.tsx
+#: app/routes/($lang).generation_.studio/components/studio-page.tsx
 msgid "素材"
 msgstr "Tài nguyên"
 
@@ -37800,6 +38483,7 @@ msgstr "Hành trình và Tầm nhìn Aipictors - Cột mốc đã qua và kế h
 
 #: app/components/model-library/model-library-import-dialog.tsx
 #: app/routes/($lang)._main.posts.$post._index/components/add-sticker-dialog.tsx
+#: app/routes/($lang).generation_.studio/components/studio-layer-detail.tsx
 #: app/routes/($lang).my._index/components/create-album-dialog.tsx
 msgid "画像を選ぶ"
 msgstr "Chọn hình ảnh"

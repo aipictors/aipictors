@@ -1,0 +1,1667 @@
+import { type VRM, VRMLoaderPlugin, VRMUtils } from "@pixiv/three-vrm"
+import {
+  AmbientLight,
+  Box3,
+  BoxGeometry,
+  CylinderGeometry,
+  DirectionalLight,
+  DoubleSide,
+  Euler,
+  GridHelper,
+  Group,
+  HemisphereLight,
+  LatheGeometry,
+  type Material,
+  Mesh,
+  MeshBasicMaterial,
+  MeshStandardMaterial,
+  type Object3D,
+  PerspectiveCamera,
+  Plane,
+  PlaneGeometry,
+  Quaternion,
+  Raycaster,
+  Scene,
+  ShaderMaterial,
+  SkinnedMesh,
+  SphereGeometry,
+  SRGBColorSpace,
+  Vector2,
+  Vector3,
+  WebGLRenderer,
+} from "three"
+import { TransformControls } from "three/examples/jsm/controls/TransformControls.js"
+import { type GLTF, GLTFLoader } from "three/examples/jsm/loaders/GLTFLoader.js"
+import {
+  computeSkeleton,
+  drawOpenpose,
+  findVisibleKeypoints,
+  normalizeDegrees,
+  type PersonSkeleton,
+  type PoseJoint,
+  type ProjectedKeypoint,
+  type ScenePerson,
+} from "~/routes/($lang).generation._index/utils/scene-3d"
+import {
+  type SceneBox,
+  toSceneBox,
+} from "~/routes/($lang).generation._index/utils/scene-3d-character"
+import type { CameraAngle } from "~/routes/($lang).generation._index/utils/scene-3d-prompt"
+import {
+  findCharacterModel,
+  findStudioObject,
+  type StudioObject,
+} from "~/routes/($lang).generation_.studio/utils/studio-catalog"
+import { isDepthLayer } from "~/routes/($lang).generation_.studio/utils/studio-generation"
+import {
+  type Studio3dLayer,
+  type StudioCamera,
+  type StudioPersonLayer,
+  type StudioScene,
+  type StudioTransform,
+  is3dLayer,
+} from "~/routes/($lang).generation_.studio/utils/studio-state"
+import {
+  type StudioVrmBoneName,
+  toVrmBoneRotations,
+  toVrmSkeleton,
+} from "~/routes/($lang).generation_.studio/utils/studio-vrm-pose"
+
+/**
+ * 3Dスタジオの three.js 部分。人物（VRM）・家具を並べ、ギズモで動かし、
+ * 生成に使う骨格（OpenPose）・奥行きの画像を描く。three.js ごと、開いたときに読み込む
+ */
+
+export type StudioGizmoMode = "select" | "translate" | "rotate" | "scale"
+
+export type StudioViewMode = "model" | "pose" | "depth" | "region"
+
+/** 生成の枠（3D の画面の中の、生成する画像の範囲。px） */
+export type StudioFrameRect = {
+  left: number
+  top: number
+  width: number
+  height: number
+}
+
+export type StudioEngineCallbacks = {
+  onSelect: (layerId: string | null) => void
+  /** ギズモ・ドラッグで動かした（isEnd は指を離したとき） */
+  onTransform: (
+    layerId: string,
+    transform: StudioTransform,
+    isEnd: boolean,
+  ) => void
+  onChangeCamera: (camera: StudioCamera) => void
+  onSelectJoint: (layerId: string, joint: PoseJoint) => void
+  onRotateJoint: (
+    layerId: string,
+    joint: PoseJoint,
+    delta: { pitch: number; roll: number },
+  ) => void
+  /** 読み込み中の数が変わった */
+  onLoadingChange: (count: number) => void
+  onFrameChange: (rect: StudioFrameRect) => void
+  /** 読み込みに失敗した */
+  onError: (message: string) => void
+}
+
+export type StudioEngine = {
+  setScene: (scene: StudioScene) => void
+  setGizmoMode: (mode: StudioGizmoMode) => void
+  setViewMode: (mode: StudioViewMode) => void
+  /** 生成のサイズの縦横比（幅 / 高さ） */
+  setAspect: (aspect: number) => void
+  setJointMode: (isJointMode: boolean, joint: PoseJoint | null) => void
+  /** 奥行きの画像の描き方（findScene3dDepthStyle） */
+  setDepthOptions: (options: { farMargin: number; floorScale: number }) => void
+  /** ドラッグを人物・物の移動に使わない（描画中） */
+  setInteractive: (isInteractive: boolean) => void
+  renderPoseImage: (width: number, height: number) => string
+  renderDepthImage: (width: number, height: number) => string
+  /** 3D の見た目だけ（地は透明）。背景・描画と重ねてプレビューにする */
+  renderModelImage: (width: number, height: number) => string
+  /** 画面の左から順の、生成に使う人物の ID */
+  findScreenOrder: () => string[]
+  /** 人物の画面の上の範囲（生成の枠の幅・高さに対する 0〜1） */
+  findScreenBoxes: () => Map<string, SceneBox>
+  /** 人物の骨格の点（生成の枠に対する 0〜1） */
+  findScreenKeypoints: () => Map<string, { x: number; y: number }[]>
+  findCameraAngle: (layerId: string | null) => CameraAngle | null
+  /** 人物の骨格がある範囲（床の上の座標、m） */
+  findWorldBounds: () => {
+    min: { x: number; y: number; z: number }
+    max: { x: number; y: number; z: number }
+  } | null
+  getFrameRect: () => StudioFrameRect
+  dispose: () => void
+}
+
+const deg = Math.PI / 180
+
+const depthMaterial = new ShaderMaterial({
+  uniforms: {
+    uNear: { value: 1 },
+    uFar: { value: 10 },
+    uFloorScale: { value: 1 },
+  },
+  // VRM は骨で曲げるので、skinning の部品を入れる（入れないと T ポーズのまま描かれる）
+  vertexShader: `
+    #include <common>
+    #include <morphtarget_pars_vertex>
+    #include <skinning_pars_vertex>
+    varying float vViewZ;
+    varying float vWorldY;
+    void main() {
+      #include <skinbase_vertex>
+      #include <begin_vertex>
+      #include <morphtarget_vertex>
+      #include <skinning_vertex>
+      vec4 worldPosition = modelMatrix * vec4(transformed, 1.0);
+      vWorldY = worldPosition.y;
+      vec4 viewPosition = viewMatrix * worldPosition;
+      vViewZ = -viewPosition.z;
+      gl_Position = projectionMatrix * viewPosition;
+    }
+  `,
+  fragmentShader: `
+    uniform float uNear;
+    uniform float uFar;
+    uniform float uFloorScale;
+    varying float vViewZ;
+    varying float vWorldY;
+    void main() {
+      float d = clamp((vViewZ - uNear) / (uFar - uNear), 0.0, 1.0);
+      float v = pow(1.0 - d, 1.4);
+      if (vWorldY < 0.002) v *= uFloorScale;
+      gl_FragColor = vec4(vec3(v), 1.0);
+    }
+  `,
+  side: DoubleSide,
+})
+
+/** 関節を曲げたときに動く先（指で付いてくる点） */
+const jointTip = (skeleton: PersonSkeleton, joint: PoseJoint): Vector3 => {
+  const k = skeleton.keypoints
+  switch (joint) {
+    case "body":
+    case "torso":
+      return k[1]
+    case "head":
+      return skeleton.headCenter
+    case "rightUpperArm":
+      return k[3]
+    case "rightLowerArm":
+      return skeleton.rightHandTip
+    case "leftUpperArm":
+      return k[6]
+    case "leftLowerArm":
+      return skeleton.leftHandTip
+    case "rightUpperLeg":
+      return k[9]
+    case "rightLowerLeg":
+      return k[10]
+    case "leftUpperLeg":
+      return k[12]
+    case "leftLowerLeg":
+      return k[13]
+  }
+}
+
+/** タップで選びやすいように、手足ごとの真ん中の点 */
+const jointHandles = (skeleton: PersonSkeleton) => {
+  const k = skeleton.keypoints
+  const mid = (a: Vector3, b: Vector3) => a.clone().lerp(b, 0.5)
+  return [
+    { joint: "head" as const, point: skeleton.headCenter },
+    { joint: "torso" as const, point: mid(k[1], skeleton.pelvis) },
+    { joint: "body" as const, point: skeleton.pelvis },
+    { joint: "rightUpperArm" as const, point: mid(k[2], k[3]) },
+    { joint: "rightLowerArm" as const, point: mid(k[3], k[4]) },
+    { joint: "leftUpperArm" as const, point: mid(k[5], k[6]) },
+    { joint: "leftLowerArm" as const, point: mid(k[6], k[7]) },
+    { joint: "rightUpperLeg" as const, point: mid(k[8], k[9]) },
+    { joint: "rightLowerLeg" as const, point: mid(k[9], k[10]) },
+    { joint: "leftUpperLeg" as const, point: mid(k[11], k[12]) },
+    { joint: "leftLowerLeg" as const, point: mid(k[12], k[13]) },
+  ]
+}
+
+/** 人物のレイヤーを、骨格の計算（scene-3d の computeSkeleton）に渡す形にする */
+const toScenePerson = (layer: StudioPersonLayer): ScenePerson => ({
+  id: layer.id,
+  x: layer.transform.position.x,
+  z: layer.transform.position.z,
+  yaw: layer.transform.rotation.y,
+  height: layer.height * layer.transform.scale.y,
+  pose: layer.pose,
+})
+
+/** 形を作る素材（カップ・カーテンなど） */
+const createProceduralMesh = (object: StudioObject): Object3D => {
+  const material = new MeshStandardMaterial({
+    color: object.color ?? "#cccccc",
+    roughness: 0.8,
+    side: DoubleSide,
+  })
+  if (object.procedural === "cup") {
+    const points = [
+      new Vector2(0, 0),
+      new Vector2(0.035, 0),
+      new Vector2(0.04, 0.09),
+      new Vector2(0.037, 0.09),
+      new Vector2(0.032, 0.006),
+      new Vector2(0, 0.006),
+    ]
+    return new Mesh(new LatheGeometry(points, 24), material)
+  }
+  if (object.procedural === "curtain") {
+    const geometry = new PlaneGeometry(0.9, 2.2, 36, 1)
+    const position = geometry.attributes.position
+    for (let i = 0; i < position.count; i += 1) {
+      const x = position.getX(i)
+      position.setZ(i, Math.sin(x * 28) * 0.03)
+      position.setY(i, position.getY(i) + 1.1)
+    }
+    geometry.computeVertexNormals()
+    return new Mesh(geometry, material)
+  }
+  if (object.procedural === "cylinder") {
+    const mesh = new Mesh(new CylinderGeometry(0.2, 0.2, 1, 24), material)
+    mesh.position.y = 0.5
+    return mesh
+  }
+  const mesh = new Mesh(new BoxGeometry(0.5, 0.5, 0.5), material)
+  mesh.position.y = 0.25
+  return mesh
+}
+
+type LayerEntry = {
+  layer: Studio3dLayer
+  root: Group
+  /** 素材の大きさを合わせる入れ物（人物は身長、物は fit） */
+  fit: Group
+  /** 物の素材の ID・人物のモデルの ID（変わったら作り直す） */
+  sourceKey: string
+  vrm: VRM | null
+  /** VRM の T ポーズの高さ */
+  modelHeight: number
+  skeleton: PersonSkeleton | null
+  materials: Material[]
+  isLoading: boolean
+}
+
+export const createStudioEngine = (
+  container: HTMLElement,
+  callbacks: StudioEngineCallbacks,
+): StudioEngine => {
+  const renderer = new WebGLRenderer({ antialias: true, alpha: true })
+  renderer.setPixelRatio(Math.min(window.devicePixelRatio, 2))
+  renderer.outputColorSpace = SRGBColorSpace
+  Object.assign(renderer.domElement.style, {
+    display: "block",
+    width: "100%",
+    height: "100%",
+    touchAction: "none",
+    position: "absolute",
+    inset: "0",
+  })
+  container.appendChild(renderer.domElement)
+
+  // 骨格・範囲の見え方は 2D で重ねて描く
+  const overlay = document.createElement("canvas")
+  Object.assign(overlay.style, {
+    position: "absolute",
+    inset: "0",
+    width: "100%",
+    height: "100%",
+    pointerEvents: "none",
+    display: "none",
+  })
+  container.appendChild(overlay)
+
+  const scene = new Scene()
+  renderer.setClearColor(0x000000, 0)
+
+  scene.add(new HemisphereLight(0xffffff, 0x556070, 1.5))
+  scene.add(new AmbientLight(0xffffff, 0.45))
+  const sun = new DirectionalLight(0xffffff, 1.5)
+  sun.position.set(3, 6, 4)
+  scene.add(sun)
+
+  let grid = new GridHelper(12, 48, 0x7a8499, 0x4a5163)
+  scene.add(grid)
+
+  const floorMaterial = new MeshStandardMaterial({
+    color: 0x3a4152,
+    roughness: 1,
+  })
+  const floor = new Mesh(new PlaneGeometry(60, 60), floorMaterial)
+  floor.rotation.x = -Math.PI / 2
+  floor.position.y = -0.001
+  scene.add(floor)
+
+  // 奥行きの画像にだけ出す床（生成の奥行きは床の明るさを模型の種類で変える）
+  const depthFloor = new Mesh(
+    new PlaneGeometry(60, 60),
+    new MeshBasicMaterial({ color: 0x000000 }),
+  )
+  depthFloor.rotation.x = -Math.PI / 2
+  depthFloor.visible = false
+  scene.add(depthFloor)
+
+  const layersGroup = new Group()
+  scene.add(layersGroup)
+
+  // ポーズを付けるときの関節の印
+  const jointGroup = new Group()
+  scene.add(jointGroup)
+  const jointGeometry = new SphereGeometry(1, 16, 12)
+  const jointMaterial = new MeshBasicMaterial({
+    color: 0xffffff,
+    depthTest: false,
+    transparent: true,
+    opacity: 0.85,
+  })
+  const jointSelectedMaterial = new MeshBasicMaterial({
+    color: 0xff4fa3,
+    depthTest: false,
+  })
+
+  // 画面の操作用のカメラ（生成の枠が画面に収まるように画角を広げる）と、生成の画像を描くカメラ
+  const camera = new PerspectiveCamera(35, 1, 0.05, 200)
+  const outputCamera = new PerspectiveCamera(35, 1, 0.05, 200)
+
+  const transform = new TransformControls(camera, renderer.domElement)
+  // 指でつかみやすいように大きめ
+  transform.setSize(window.matchMedia("(pointer: coarse)").matches ? 1.4 : 1)
+  const transformHelper = transform.getHelper()
+  scene.add(transformHelper)
+
+  let current: StudioScene | null = null
+  let cameraState: StudioCamera = {
+    azimuth: 20,
+    elevation: 8,
+    distance: 4.2,
+    fov: 27,
+    roll: 0,
+    target: { x: 0, y: 0.85, z: 0 },
+  }
+  let gizmoMode: StudioGizmoMode = "translate"
+  let viewMode: StudioViewMode = "model"
+  let isJointMode = false
+  let selectedJoint: PoseJoint | null = null
+  let aspect = 1
+  let isInteractive = true
+  let isDisposed = false
+  let frame = 0
+  let loadingCount = 0
+  let frameRect: StudioFrameRect = { left: 0, top: 0, width: 1, height: 1 }
+  let depthOptions = { farMargin: 2.5, floorScale: 1 }
+
+  const entries = new Map<string, LayerEntry>()
+
+  const gltfLoader = new GLTFLoader()
+  gltfLoader.register((parser) => new VRMLoaderPlugin(parser))
+  const objectCache = new Map<string, Promise<GLTF>>()
+  const vrmBufferCache = new Map<string, Promise<ArrayBuffer>>()
+
+  const changeLoading = (delta: number) => {
+    loadingCount += delta
+    callbacks.onLoadingChange(loadingCount)
+  }
+
+  // ---------- カメラ ----------
+
+  /** 生成の枠（画面の中に余白を取って、縦横比を合わせる） */
+  const findFrameRect = (): StudioFrameRect => {
+    const width = container.clientWidth || 1
+    const height = container.clientHeight || 1
+    const margin = Math.min(width, height) * 0.05
+    const availableWidth = Math.max(1, width - margin * 2)
+    const availableHeight = Math.max(1, height - margin * 2)
+    const frameWidth = Math.min(availableWidth, availableHeight * aspect)
+    const frameHeight = frameWidth / aspect
+    return {
+      left: (width - frameWidth) / 2,
+      top: (height - frameHeight) / 2,
+      width: frameWidth,
+      height: frameHeight,
+    }
+  }
+
+  const placeCamera = (target: PerspectiveCamera) => {
+    const e = cameraState.elevation * deg
+    const a = cameraState.azimuth * deg
+    const t = cameraState.target
+    target.position.set(
+      t.x + cameraState.distance * Math.cos(e) * Math.sin(a),
+      t.y + cameraState.distance * Math.sin(e),
+      t.z + cameraState.distance * Math.cos(e) * Math.cos(a),
+    )
+    target.up.set(0, 1, 0)
+    target.lookAt(t.x, t.y, t.z)
+    target.rotateZ(-cameraState.roll * deg)
+  }
+
+  const applyCamera = () => {
+    placeCamera(outputCamera)
+    outputCamera.fov = cameraState.fov
+    outputCamera.aspect = aspect
+    outputCamera.updateProjectionMatrix()
+    outputCamera.updateMatrixWorld()
+
+    placeCamera(camera)
+    const width = container.clientWidth || 1
+    const height = container.clientHeight || 1
+    // 枠の高さが画面の高さの何割かに合わせて、画面のカメラの画角を広げる（枠の中は生成の画像と同じ見え方）
+    const ratio = height / frameRect.height
+    camera.fov =
+      ((2 * Math.atan(Math.tan((cameraState.fov * deg) / 2) * ratio)) / deg) * 1
+    camera.aspect = width / height
+    camera.updateProjectionMatrix()
+    camera.updateMatrixWorld()
+  }
+
+  // ---------- 人物・物 ----------
+
+  const disposeEntry = (entry: LayerEntry) => {
+    if (transform.object === entry.root) transform.detach()
+    for (const material of entry.materials) material.dispose()
+    if (entry.vrm !== null) VRMUtils.deepDispose(entry.vrm.scene)
+    entry.root.removeFromParent()
+  }
+
+  const loadVrmBuffer = (url: string) => {
+    let promise = vrmBufferCache.get(url)
+    if (promise === undefined) {
+      promise = fetch(url).then((response) => {
+        if (!response.ok) throw new Error(`${response.status} ${url}`)
+        return response.arrayBuffer()
+      })
+      vrmBufferCache.set(url, promise)
+    }
+    return promise
+  }
+
+  const loadObject = (url: string) => {
+    let promise = objectCache.get(url)
+    if (promise === undefined) {
+      promise = gltfLoader.loadAsync(url)
+      objectCache.set(url, promise)
+    }
+    return promise
+  }
+
+  /** 素材を fit の大きさに合わせ、足元の真ん中を原点にする */
+  const fitObject = (object: Object3D, fit: StudioObject["fit"]) => {
+    const box = new Box3().setFromObject(object)
+    const size = box.getSize(new Vector3())
+    const length = size[fit.axis]
+    const scale = length > 0 ? fit.size / length : 1
+    // 横と奥だけ別に合わせるとき（高さはそのまま）
+    const flat =
+      fit.width !== undefined && size.x > 0 ? fit.width / (size.x * scale) : 1
+    object.scale.set(
+      object.scale.x * scale * flat,
+      object.scale.y * scale,
+      object.scale.z * scale * flat,
+    )
+    const center = box.getCenter(new Vector3())
+    object.position.x -= center.x * scale * flat
+    object.position.z -= center.z * scale * flat
+    object.position.y -= box.min.y * scale
+  }
+
+  /** 物・人物の素材のマテリアルを、そのレイヤー用に分ける（不透明度を個別に変える） */
+  const ownMaterials = (entry: LayerEntry, object: Object3D) => {
+    object.traverse((child) => {
+      if (!(child instanceof Mesh)) return
+      child.userData.layerId = entry.layer.id
+      const list: Material[] = Array.isArray(child.material)
+        ? child.material
+        : [child.material]
+      // 不透明度を 1 に戻したときに、元の透過の設定（髪など）に戻せるようにしておく
+      const own =
+        entry.vrm !== null ? list : list.map((material) => material.clone())
+      for (const material of own) {
+        material.userData.wasTransparent = material.transparent
+        material.userData.wasDepthWrite = material.depthWrite
+        material.userData.baseOpacity = material.opacity
+      }
+      if (entry.vrm !== null) return
+      entry.materials.push(...own)
+      child.material = own.length === 1 ? own[0] : own
+    })
+  }
+
+  const applyOpacity = (entry: LayerEntry) => {
+    const opacity = entry.layer.opacity
+    entry.root.traverse((child) => {
+      if (!(child instanceof Mesh)) return
+      const list: Material[] = Array.isArray(child.material)
+        ? child.material
+        : [child.material]
+      for (const material of list) {
+        const isFaded = opacity < 1
+        material.transparent =
+          isFaded || material.userData.wasTransparent === true
+        material.opacity = (material.userData.baseOpacity ?? 1) * opacity
+        material.depthWrite = isFaded
+          ? false
+          : material.userData.wasDepthWrite !== false
+        material.needsUpdate = true
+      }
+    })
+  }
+
+  const createObjectEntry = (layer: Studio3dLayer): LayerEntry => {
+    const root = new Group()
+    root.userData.layerId = layer.id
+    const fit = new Group()
+    root.add(fit)
+    layersGroup.add(root)
+    return {
+      layer,
+      root,
+      fit,
+      sourceKey:
+        layer.kind === "person" ? `vrm:${layer.characterId}` : layer.objectId,
+      vrm: null,
+      modelHeight: 1.55,
+      skeleton: null,
+      materials: [],
+      isLoading: false,
+    }
+  }
+
+  const loadEntry = (entry: LayerEntry) => {
+    const layer = entry.layer
+    if (layer.kind === "object") {
+      const object = findStudioObject(layer.objectId)
+      if (object === null) return
+      if (object.file === null) {
+        const mesh = createProceduralMesh(object)
+        fitObject(mesh, object.fit)
+        entry.fit.add(mesh)
+        ownMaterials(entry, mesh)
+        applyOpacity(entry)
+        return
+      }
+      entry.isLoading = true
+      changeLoading(1)
+      loadObject(object.file)
+        .then((gltf) => {
+          if (isDisposed || entries.get(layer.id) !== entry) return
+          const instance = gltf.scene.clone(true)
+          fitObject(instance, object.fit)
+          entry.fit.add(instance)
+          ownMaterials(entry, instance)
+          applyOpacity(entry)
+        })
+        .catch(() => callbacks.onError(object.file ?? ""))
+        .finally(() => {
+          entry.isLoading = false
+          changeLoading(-1)
+          requestRender()
+        })
+      return
+    }
+    const model = findCharacterModel(layer.characterId)
+    entry.isLoading = true
+    changeLoading(1)
+    loadVrmBuffer(model.url)
+      .then((buffer) => gltfLoader.parseAsync(buffer, ""))
+      .then((gltf) => {
+        const vrm: VRM | undefined = gltf.userData.vrm
+        if (vrm === undefined) throw new Error("not vrm")
+        if (isDisposed || entries.get(layer.id) !== entry) {
+          VRMUtils.deepDispose(vrm.scene)
+          return
+        }
+        VRMUtils.removeUnnecessaryVertices(vrm.scene)
+        VRMUtils.combineSkeletons(vrm.scene)
+        vrm.scene.traverse((child) => {
+          child.frustumCulled = false
+        })
+        const box = new Box3().setFromObject(vrm.scene)
+        entry.modelHeight = Math.max(0.5, box.max.y - box.min.y)
+        entry.vrm = vrm
+        entry.fit.add(vrm.scene)
+        ownMaterials(entry, vrm.scene)
+        applyPose(entry)
+        applyOpacity(entry)
+      })
+      .catch(() => callbacks.onError(model.url))
+      .finally(() => {
+        entry.isLoading = false
+        changeLoading(-1)
+        updateGizmo()
+        requestRender()
+      })
+  }
+
+  const applyTransform = (entry: LayerEntry) => {
+    const { position, rotation, scale } = entry.layer.transform
+    entry.root.position.set(position.x, position.y, position.z)
+    entry.root.rotation.set(rotation.x * deg, rotation.y * deg, rotation.z * deg)
+    if (entry.layer.kind === "person") {
+      // 人物はいつも同じ比率で大きくする
+      entry.root.scale.setScalar(scale.y)
+    } else {
+      entry.root.scale.set(scale.x, scale.y, scale.z)
+    }
+  }
+
+  const boneNames: StudioVrmBoneName[] = [
+    "hips",
+    "spine",
+    "chest",
+    "neck",
+    "head",
+    "leftUpperArm",
+    "leftLowerArm",
+    "leftHand",
+    "rightUpperArm",
+    "rightLowerArm",
+    "rightHand",
+    "leftUpperLeg",
+    "leftLowerLeg",
+    "leftFoot",
+    "rightUpperLeg",
+    "rightLowerLeg",
+    "rightFoot",
+  ]
+
+  /** VRM の骨格（OpenPose の点など）を今のボーンの位置から作る */
+  const readVrmSkeleton = (entry: LayerEntry): PersonSkeleton | null => {
+    const vrm = entry.vrm
+    if (vrm === null) return null
+    const humanoid = vrm.humanoid
+    const position = (name: Parameters<typeof humanoid.getRawBoneNode>[0]) => {
+      const node = humanoid.getRawBoneNode(name)
+      return node ? node.getWorldPosition(new Vector3()) : null
+    }
+    const required = (name: Parameters<typeof humanoid.getRawBoneNode>[0]) =>
+      position(name) ?? new Vector3()
+    const headNode = humanoid.getNormalizedBoneNode("head")
+    // 正規化したボーンは T ポーズで回転が 0 なので、世界の回転がそのまま顔の向きになる
+    const headQuaternion = headNode
+      ? headNode.getWorldQuaternion(new Quaternion())
+      : entry.root.quaternion.clone()
+    const scale =
+      (entry.layer.kind === "person"
+        ? entry.layer.height * entry.layer.transform.scale.y
+        : 1.6) / 1.6
+    return toVrmSkeleton(
+      {
+        hips: required("hips"),
+        neck: required("neck"),
+        head: required("head"),
+        leftUpperArm: required("leftUpperArm"),
+        leftLowerArm: required("leftLowerArm"),
+        leftHand: required("leftHand"),
+        rightUpperArm: required("rightUpperArm"),
+        rightLowerArm: required("rightLowerArm"),
+        rightHand: required("rightHand"),
+        leftUpperLeg: required("leftUpperLeg"),
+        leftLowerLeg: required("leftLowerLeg"),
+        leftFoot: required("leftFoot"),
+        rightUpperLeg: required("rightUpperLeg"),
+        rightLowerLeg: required("rightLowerLeg"),
+        rightFoot: required("rightFoot"),
+        leftEye: position("leftEye"),
+        rightEye: position("rightEye"),
+        leftToes: position("leftToes"),
+        rightToes: position("rightToes"),
+      },
+      headQuaternion,
+      scale,
+    )
+  }
+
+  /** 体のいちばん低い所（root から見た高さ）。頂点を間引いて調べる */
+  const findLowestPoint = (entry: LayerEntry) => {
+    const vrm = entry.vrm
+    if (vrm === null) return 0
+    let lowest = Number.POSITIVE_INFINITY
+    const point = new Vector3()
+    const inverse = entry.root.matrixWorld.clone().invert()
+    vrm.scene.traverse((child) => {
+      if (!(child instanceof SkinnedMesh)) return
+      child.skeleton.update()
+      const count = child.geometry.attributes.position.count
+      const stride = Math.max(1, Math.floor(count / 2500))
+      for (let i = 0; i < count; i += stride) {
+        child.getVertexPosition(i, point)
+        point.applyMatrix4(child.matrixWorld).applyMatrix4(inverse)
+        if (point.y < lowest) lowest = point.y
+      }
+    })
+    return Number.isFinite(lowest) ? lowest : 0
+  }
+
+  const applyPose = (entry: LayerEntry) => {
+    const layer = entry.layer
+    const vrm = entry.vrm
+    if (layer.kind !== "person" || vrm === null) return
+    entry.fit.scale.setScalar(layer.height / entry.modelHeight)
+    entry.fit.position.set(0, 0, 0)
+    const rotations = toVrmBoneRotations(layer.pose)
+    for (const name of boneNames) {
+      vrm.humanoid.getNormalizedBoneNode(name)?.quaternion.copy(rotations[name])
+    }
+    vrm.humanoid.update()
+    entry.root.updateMatrixWorld(true)
+    // 袖など、ボーンに追いかけて動く部分（node constraint）を合わせる。髪の揺れは始めの形に戻す
+    vrm.nodeConstraintManager?.update()
+    vrm.springBoneManager?.reset()
+    entry.root.updateMatrixWorld(true)
+    // 床に着ける（座る・寝ころぶと腰の高さが変わる）
+    const lowest = findLowestPoint(entry)
+    entry.fit.position.y = -lowest / entry.root.scale.y
+    entry.root.updateMatrixWorld(true)
+    entry.skeleton = readVrmSkeleton(entry)
+  }
+
+  const syncLayers = (next: StudioScene) => {
+    const layers = next.layers.filter(is3dLayer)
+    const ids = new Set(layers.map((layer) => layer.id))
+    for (const [id, entry] of entries) {
+      if (!ids.has(id)) {
+        disposeEntry(entry)
+        entries.delete(id)
+      }
+    }
+    for (const layer of layers) {
+      const sourceKey =
+        layer.kind === "person" ? `vrm:${layer.characterId}` : layer.objectId
+      let entry = entries.get(layer.id)
+      if (entry !== undefined && entry.sourceKey !== sourceKey) {
+        disposeEntry(entry)
+        entries.delete(layer.id)
+        entry = undefined
+      }
+      if (entry === undefined) {
+        entry = createObjectEntry(layer)
+        entries.set(layer.id, entry)
+        applyTransform(entry)
+        loadEntry(entry)
+      }
+      const previous = entry.layer
+      entry.layer = layer
+      entry.root.visible = layer.isVisible
+      if (previous !== layer || entry.skeleton === null) {
+        applyTransform(entry)
+        if (
+          layer.kind === "person" &&
+          (previous.kind !== "person" ||
+            previous.pose !== layer.pose ||
+            previous.height !== layer.height ||
+            previous.transform !== layer.transform ||
+            entry.skeleton === null)
+        ) {
+          applyPose(entry)
+        }
+        if (previous.opacity !== layer.opacity) applyOpacity(entry)
+      }
+    }
+  }
+
+  const updateGizmo = () => {
+    const selectedId = current?.selectedId ?? null
+    const entry = selectedId === null ? undefined : entries.get(selectedId)
+    const canAttach =
+      entry !== undefined &&
+      !entry.layer.isLocked &&
+      entry.layer.isVisible &&
+      gizmoMode !== "select" &&
+      !isJointMode &&
+      viewMode === "model"
+    if (canAttach && entry !== undefined) {
+      if (transform.object !== entry.root) transform.attach(entry.root)
+      transform.setMode(gizmoMode === "select" ? "translate" : gizmoMode)
+      const grid = current?.grid
+      transform.setTranslationSnap(grid?.isSnap ? grid.moveStep : null)
+      transform.setRotationSnap(grid?.isSnap ? grid.angleStep * deg : null)
+      transform.setScaleSnap(grid?.isSnap ? 0.1 : null)
+      // 人物は床の上で回す・同じ比率で大きくするだけ
+      const isPerson = entry.layer.kind === "person"
+      transform.showX = !(isPerson && gizmoMode === "rotate")
+      transform.showZ = !(isPerson && gizmoMode === "rotate")
+      transform.showY = true
+    } else if (transform.object !== undefined) {
+      transform.detach()
+    }
+  }
+
+  const rebuildJointHandles = () => {
+    jointGroup.clear()
+    if (!isJointMode || current === null) return
+    const entry =
+      current.selectedId === null ? undefined : entries.get(current.selectedId)
+    if (entry === undefined || entry.skeleton === null) return
+    const radius = 0.028 * entry.skeleton.scale
+    for (const handle of jointHandles(entry.skeleton)) {
+      const mesh = new Mesh(
+        jointGeometry,
+        handle.joint === selectedJoint ? jointSelectedMaterial : jointMaterial,
+      )
+      mesh.position.copy(handle.point)
+      mesh.scale.setScalar(handle.joint === selectedJoint ? radius * 1.4 : radius)
+      mesh.renderOrder = 10
+      jointGroup.add(mesh)
+    }
+  }
+
+  // ---------- 描画 ----------
+
+  const project = (
+    point: Vector3,
+    target: PerspectiveCamera,
+    width: number,
+    height: number,
+  ) => {
+    const p = point.clone().project(target)
+    return {
+      x: ((p.x + 1) / 2) * width,
+      y: ((1 - p.y) / 2) * height,
+      isBehind: p.z > 1,
+    }
+  }
+
+  /** 生成に使う人物（見えていて「生成に使用」のもの）の、画面の左から順 */
+  const generationPeople = () =>
+    [...entries.values()].filter(
+      (entry) =>
+        entry.layer.kind === "person" &&
+        entry.layer.isVisible &&
+        entry.layer.isUsedForGeneration &&
+        entry.skeleton !== null,
+    )
+
+  const projectPeople = (
+    target: PerspectiveCamera,
+    width: number,
+    height: number,
+    offsetX = 0,
+    offsetY = 0,
+  ) => {
+    const result: ProjectedKeypoint[][] = []
+    for (const entry of generationPeople()) {
+      const skeleton = entry.skeleton
+      if (skeleton === null) continue
+      const visible = findVisibleKeypoints(skeleton, target.position)
+      result.push(
+        skeleton.keypoints.map((point, index) => {
+          if (!visible[index]) return null
+          const p = project(point, target, width, height)
+          if (p.isBehind) return null
+          return { x: p.x + offsetX, y: p.y + offsetY }
+        }),
+      )
+    }
+    return result
+  }
+
+  const screenBoxes = () => {
+    const boxes = new Map<string, SceneBox>()
+    for (const entry of generationPeople()) {
+      const skeleton = entry.skeleton
+      if (skeleton === null) continue
+      const points = [...skeleton.keypoints, skeleton.headCenter]
+        .map((point) => project(point, outputCamera, 1, 1))
+        .filter((p) => !p.isBehind)
+      const box = toSceneBox(points)
+      if (box !== null) boxes.set(entry.layer.id, box)
+    }
+    return boxes
+  }
+
+  const regionColors = ["#ff5c8a", "#4fb3ff", "#6bdc6b", "#ffc94f", "#b98bff"]
+
+  const drawOverlay = () => {
+    if (viewMode !== "pose" && viewMode !== "region") {
+      overlay.style.display = "none"
+      return
+    }
+    overlay.style.display = "block"
+    const ratio = Math.min(window.devicePixelRatio, 2)
+    overlay.width = Math.max(1, Math.round(overlay.clientWidth * ratio))
+    overlay.height = Math.max(1, Math.round(overlay.clientHeight * ratio))
+    const ctx = overlay.getContext("2d")
+    if (ctx === null) return
+    ctx.clearRect(0, 0, overlay.width, overlay.height)
+    const rect = {
+      left: frameRect.left * ratio,
+      top: frameRect.top * ratio,
+      width: frameRect.width * ratio,
+      height: frameRect.height * ratio,
+    }
+    if (viewMode === "pose") {
+      ctx.fillStyle = "#000"
+      ctx.fillRect(rect.left, rect.top, rect.width, rect.height)
+      ctx.save()
+      ctx.beginPath()
+      ctx.rect(rect.left, rect.top, rect.width, rect.height)
+      ctx.clip()
+      drawOpenpose(
+        ctx,
+        rect.width,
+        rect.height,
+        projectPeople(outputCamera, rect.width, rect.height, rect.left, rect.top),
+        { background: false },
+      )
+      ctx.restore()
+      return
+    }
+    let index = 0
+    for (const [, box] of screenBoxes()) {
+      const color = regionColors[index % regionColors.length]
+      ctx.fillStyle = `${color}55`
+      ctx.strokeStyle = color
+      ctx.lineWidth = 2 * ratio
+      const x = rect.left + box.x0 * rect.width
+      const y = rect.top + box.y0 * rect.height
+      const w = (box.x1 - box.x0) * rect.width
+      const h = (box.y1 - box.y0) * rect.height
+      ctx.fillRect(x, y, w, h)
+      ctx.strokeRect(x, y, w, h)
+      ctx.fillStyle = color
+      ctx.font = `bold ${14 * ratio}px sans-serif`
+      ctx.fillText(String(index + 1), x + 6 * ratio, y + 18 * ratio)
+      index += 1
+    }
+  }
+
+  /** 奥行きの近い・遠いを、奥行きに入れるレイヤーに合わせる */
+  const fitDepthRange = (target: PerspectiveCamera) => {
+    const forward = new Vector3()
+    target.getWorldDirection(forward)
+    let near = Number.POSITIVE_INFINITY
+    let far = 0
+    let hasObjects = false
+    const add = (point: Vector3) => {
+      const d = point.clone().sub(target.position).dot(forward)
+      if (d <= 0.05) return
+      near = Math.min(near, d)
+      far = Math.max(far, d)
+    }
+    for (const entry of entries.values()) {
+      if (!isDepthLayer(entry.layer)) continue
+      if (entry.skeleton !== null) {
+        for (const point of [...entry.skeleton.keypoints, entry.skeleton.headCenter]) {
+          add(point)
+        }
+        continue
+      }
+      const box = new Box3().setFromObject(entry.root)
+      if (box.isEmpty()) continue
+      hasObjects = true
+      for (const x of [box.min.x, box.max.x]) {
+        for (const y of [box.min.y, box.max.y]) {
+          for (const z of [box.min.z, box.max.z]) add(new Vector3(x, y, z))
+        }
+      }
+    }
+    if (!Number.isFinite(near)) {
+      near = 1
+      far = 5
+    }
+    depthMaterial.uniforms.uNear.value = Math.max(0.01, near - 0.35)
+    depthMaterial.uniforms.uFar.value = hasObjects
+      ? far + depthOptions.farMargin
+      : far + Math.max(depthOptions.farMargin, far - near)
+    depthMaterial.uniforms.uFloorScale.value = depthOptions.floorScale
+  }
+
+  type RenderKind = "view" | "depth" | "model"
+
+  /** 種類ごとに、見せる物を切り替えて描く */
+  const renderWith = (kind: RenderKind, target: PerspectiveCamera) => {
+    const hidden: Object3D[] = []
+    const hide = (object: Object3D) => {
+      if (!object.visible) return
+      object.visible = false
+      hidden.push(object)
+    }
+    if (kind !== "view") {
+      hide(grid)
+      hide(transformHelper)
+      hide(jointGroup)
+    }
+    if (kind === "depth") {
+      fitDepthRange(target)
+      hide(floor)
+      depthFloor.visible = true
+      for (const entry of entries.values()) {
+        if (!isDepthLayer(entry.layer)) hide(entry.root)
+      }
+      scene.overrideMaterial = depthMaterial
+      renderer.setClearColor(0x000000, 1)
+    } else {
+      scene.overrideMaterial = null
+      renderer.setClearColor(0x000000, 0)
+    }
+    renderer.render(scene, target)
+    for (const object of hidden) object.visible = true
+    depthFloor.visible = false
+    scene.overrideMaterial = null
+    renderer.setClearColor(0x000000, 0)
+  }
+
+  const renderScene = () => {
+    applyCamera()
+    if (viewMode === "depth") {
+      // 画面の奥行きの見え方も生成と同じカメラで描き、枠の外は暗くする
+      renderWith("depth", camera)
+    } else {
+      renderWith("view", camera)
+    }
+    drawOverlay()
+  }
+
+  const requestRender = () => {
+    if (frame !== 0 || isDisposed) return
+    frame = requestAnimationFrame(() => {
+      frame = 0
+      renderScene()
+    })
+  }
+
+  const resize = () => {
+    const width = container.clientWidth
+    const height = container.clientHeight
+    if (width === 0 || height === 0) return
+    renderer.setSize(width, height, false)
+    frameRect = findFrameRect()
+    callbacks.onFrameChange(frameRect)
+    requestRender()
+  }
+
+  const observer = new ResizeObserver(resize)
+  observer.observe(container)
+
+  /** 生成のサイズで 1 回だけ描いて画像にする */
+  const renderToImage = (
+    width: number,
+    height: number,
+    kind: RenderKind,
+  ): string => {
+    applyCamera()
+    const previousSize = new Vector2()
+    renderer.getSize(previousSize)
+    const previousRatio = renderer.getPixelRatio()
+    renderer.setPixelRatio(1)
+    renderer.setSize(width, height, false)
+    const previousAspect = outputCamera.aspect
+    outputCamera.aspect = width / height
+    outputCamera.updateProjectionMatrix()
+    renderWith(kind, outputCamera)
+    // 描いた直後（同じタスクの中）なら preserveDrawingBuffer 無しで読める
+    const dataUrl = renderer.domElement.toDataURL("image/png")
+    outputCamera.aspect = previousAspect
+    outputCamera.updateProjectionMatrix()
+    renderer.setPixelRatio(previousRatio)
+    renderer.setSize(previousSize.x, previousSize.y, false)
+    renderScene()
+    return dataUrl
+  }
+
+  // ---------- 操作 ----------
+
+  const raycaster = new Raycaster()
+  const pointers = new Map<number, { x: number; y: number }>()
+  let drag:
+    | { kind: "orbit"; x: number; y: number; startX: number; startY: number }
+    | { kind: "pan"; x: number; y: number }
+    | {
+        kind: "move"
+        id: string
+        offsetX: number
+        offsetZ: number
+        plane: Plane
+        hasMoved: boolean
+        startX: number
+        startY: number
+      }
+    | { kind: "bend"; id: string; joint: PoseJoint; x: number; y: number }
+    | { kind: "pinch"; distance: number; midX: number; midY: number }
+    | { kind: "gizmo" }
+    | null = null
+
+  const toNdc = (clientX: number, clientY: number) => {
+    const rect = renderer.domElement.getBoundingClientRect()
+    return new Vector2(
+      ((clientX - rect.left) / rect.width) * 2 - 1,
+      -((clientY - rect.top) / rect.height) * 2 + 1,
+    )
+  }
+
+  const planePoint = (clientX: number, clientY: number, plane: Plane) => {
+    raycaster.setFromCamera(toNdc(clientX, clientY), camera)
+    const point = new Vector3()
+    return raycaster.ray.intersectPlane(plane, point) ? point : null
+  }
+
+  /** 指の下のレイヤー（ロックしたもの・隠したものは選ばない） */
+  const pickLayer = (clientX: number, clientY: number) => {
+    raycaster.setFromCamera(toNdc(clientX, clientY), camera)
+    const roots = [...entries.values()]
+      .filter((entry) => entry.layer.isVisible && !entry.layer.isLocked)
+      .map((entry) => entry.root)
+    const hit = raycaster.intersectObjects(roots, true)[0]
+    let object: Object3D | null = hit?.object ?? null
+    while (object !== null) {
+      const id = object.userData.layerId
+      if (typeof id === "string") return id
+      object = object.parent
+    }
+    // 細い手足の間を押したときも、近く（画面で 32px 以内）の人物にする
+    const rect = renderer.domElement.getBoundingClientRect()
+    let best: { id: string; d: number } | null = null
+    for (const entry of entries.values()) {
+      if (!entry.layer.isVisible || entry.layer.isLocked) continue
+      if (entry.skeleton === null) continue
+      for (const point of [...entry.skeleton.keypoints, entry.skeleton.headCenter]) {
+        const p = project(point, camera, rect.width, rect.height)
+        if (p.isBehind) continue
+        const d = Math.hypot(p.x - (clientX - rect.left), p.y - (clientY - rect.top))
+        if (d < 32 && (best === null || d < best.d)) {
+          best = { id: entry.layer.id, d }
+        }
+      }
+    }
+    return best?.id ?? null
+  }
+
+  /** 指の下の手足（画面で 36px 以内の関節の印） */
+  const pickJoint = (clientX: number, clientY: number) => {
+    const rect = renderer.domElement.getBoundingClientRect()
+    let best: { id: string; joint: PoseJoint; d: number } | null = null
+    for (const entry of entries.values()) {
+      if (entry.layer.kind !== "person" || entry.skeleton === null) continue
+      if (!entry.layer.isVisible || entry.layer.isLocked) continue
+      for (const item of jointHandles(entry.skeleton)) {
+        const p = project(item.point, camera, rect.width, rect.height)
+        if (p.isBehind) continue
+        const d = Math.hypot(p.x - (clientX - rect.left), p.y - (clientY - rect.top))
+        if (d < 36 && (best === null || d < best.d)) {
+          best = { id: entry.layer.id, joint: item.joint, d }
+        }
+      }
+    }
+    return best
+  }
+
+  /**
+   * 指の動きに手足の先が付いてくるように曲げる角度（今の「3Dで構図」と同じ解き方）。
+   * 曲げたときの先の動きは、同じポーズの決まりで作る棒の人形（computeSkeleton）で測る
+   */
+  const findBendDelta = (
+    layer: StudioPersonLayer,
+    joint: PoseJoint,
+    dx: number,
+    dy: number,
+  ) => {
+    const rect = renderer.domElement.getBoundingClientRect()
+    const person = toScenePerson(layer)
+    const tipOf = (target: ScenePerson) =>
+      project(jointTip(computeSkeleton(target), joint), camera, rect.width, rect.height)
+    const step = 4
+    const base = tipOf(person)
+    const moved = (axis: "pitch" | "roll") => {
+      const rotation = person.pose[joint]
+      const p = tipOf({
+        ...person,
+        pose: {
+          ...person.pose,
+          [joint]: { ...rotation, [axis]: rotation[axis] + step },
+        },
+      })
+      return { x: (p.x - base.x) / step, y: (p.y - base.y) / step }
+    }
+    const a = moved("pitch")
+    const b = moved("roll")
+    const damping = 0.5
+    const m11 = a.x * a.x + a.y * a.y + damping
+    const m12 = a.x * b.x + a.y * b.y
+    const m22 = b.x * b.x + b.y * b.y + damping
+    const r1 = a.x * dx + a.y * dy
+    const r2 = b.x * dx + b.y * dy
+    const det = m11 * m22 - m12 * m12
+    if (Math.abs(det) < 1e-9) return { pitch: 0, roll: 0 }
+    const clamp = (value: number) => Math.max(-25, Math.min(25, value))
+    return {
+      pitch: clamp((m22 * r1 - m12 * r2) / det),
+      roll: clamp((m11 * r2 - m12 * r1) / det),
+    }
+  }
+
+  const emitCamera = () => {
+    callbacks.onChangeCamera({ ...cameraState, target: { ...cameraState.target } })
+  }
+
+  const pan = (dx: number, dy: number) => {
+    const height = renderer.domElement.clientHeight || 1
+    const perPixel =
+      (2 * cameraState.distance * Math.tan((camera.fov * deg) / 2)) / height
+    const right = new Vector3().setFromMatrixColumn(camera.matrixWorld, 0)
+    const cameraUp = new Vector3().setFromMatrixColumn(camera.matrixWorld, 1)
+    const move = right
+      .multiplyScalar(-dx * perPixel)
+      .add(cameraUp.multiplyScalar(dy * perPixel))
+    cameraState.target = {
+      x: cameraState.target.x + move.x,
+      y: Math.max(0, cameraState.target.y + move.y),
+      z: cameraState.target.z + move.z,
+    }
+  }
+
+  const zoom = (factor: number) => {
+    cameraState.distance = Math.min(30, Math.max(0.3, cameraState.distance * factor))
+  }
+
+  const readTransform = (entry: LayerEntry): StudioTransform => {
+    const root = entry.root
+    const euler = new Euler().setFromQuaternion(root.quaternion, "XYZ")
+    const round = (value: number, digits = 1000) =>
+      Math.round(value * digits) / digits
+    const isPerson = entry.layer.kind === "person"
+    const uniform = isPerson
+      ? Math.max(0.2, (root.scale.x + root.scale.y + root.scale.z) / 3)
+      : 1
+    return {
+      position: {
+        x: round(root.position.x),
+        y: round(Math.max(isPerson ? -2 : -5, root.position.y)),
+        z: round(root.position.z),
+      },
+      rotation: {
+        x: round(normalizeDegrees(euler.x / deg), 10),
+        y: round(normalizeDegrees(euler.y / deg), 10),
+        z: round(normalizeDegrees(euler.z / deg), 10),
+      },
+      scale: isPerson
+        ? { x: round(uniform), y: round(uniform), z: round(uniform) }
+        : {
+            x: round(Math.max(0.05, root.scale.x)),
+            y: round(Math.max(0.05, root.scale.y)),
+            z: round(Math.max(0.05, root.scale.z)),
+          },
+    }
+  }
+
+  transform.addEventListener("objectChange", () => {
+    const object = transform.object
+    if (object === undefined) return
+    const id = object.userData.layerId
+    const entry = typeof id === "string" ? entries.get(id) : undefined
+    if (entry === undefined) return
+    callbacks.onTransform(entry.layer.id, readTransform(entry), false)
+  })
+  transform.addEventListener("mouseUp", () => {
+    const object = transform.object
+    const id = object?.userData.layerId
+    const entry = typeof id === "string" ? entries.get(id) : undefined
+    if (entry !== undefined) {
+      callbacks.onTransform(entry.layer.id, readTransform(entry), true)
+    }
+  })
+  transform.addEventListener("change", () => requestRender())
+
+  const onPointerDown = (event: PointerEvent) => {
+    pointers.set(event.pointerId, { x: event.clientX, y: event.clientY })
+    // ギズモをつかんだ（TransformControls が先に受け取っている）
+    if (transform.dragging) {
+      drag = { kind: "gizmo" }
+      return
+    }
+    renderer.domElement.setPointerCapture(event.pointerId)
+    if (pointers.size === 2) {
+      const [a, b] = [...pointers.values()]
+      drag = {
+        kind: "pinch",
+        distance: Math.hypot(a.x - b.x, a.y - b.y),
+        midX: (a.x + b.x) / 2,
+        midY: (a.y + b.y) / 2,
+      }
+      return
+    }
+    if (event.button === 2 || event.shiftKey || event.button === 1) {
+      drag = { kind: "pan", x: event.clientX, y: event.clientY }
+      return
+    }
+    if (!isInteractive) {
+      drag = null
+      return
+    }
+    if (isJointMode) {
+      const picked = pickJoint(event.clientX, event.clientY)
+      if (picked !== null) {
+        callbacks.onSelect(picked.id)
+        callbacks.onSelectJoint(picked.id, picked.joint)
+        drag = {
+          kind: "bend",
+          id: picked.id,
+          joint: picked.joint,
+          x: event.clientX,
+          y: event.clientY,
+        }
+        return
+      }
+    } else {
+      const id = pickLayer(event.clientX, event.clientY)
+      const entry = id === null ? undefined : entries.get(id)
+      if (id !== null && entry !== undefined) {
+        callbacks.onSelect(id)
+        const plane = new Plane(new Vector3(0, 1, 0), -entry.root.position.y)
+        const point = planePoint(event.clientX, event.clientY, plane)
+        if (point !== null) {
+          drag = {
+            kind: "move",
+            id,
+            offsetX: entry.root.position.x - point.x,
+            offsetZ: entry.root.position.z - point.z,
+            plane,
+            hasMoved: false,
+            startX: event.clientX,
+            startY: event.clientY,
+          }
+          return
+        }
+      }
+    }
+    drag = {
+      kind: "orbit",
+      x: event.clientX,
+      y: event.clientY,
+      startX: event.clientX,
+      startY: event.clientY,
+    }
+  }
+
+  const onPointerMove = (event: PointerEvent) => {
+    if (!pointers.has(event.pointerId)) return
+    pointers.set(event.pointerId, { x: event.clientX, y: event.clientY })
+    if (drag === null || drag.kind === "gizmo") return
+    if (drag.kind === "pinch" && pointers.size >= 2) {
+      const [a, b] = [...pointers.values()]
+      const distance = Math.hypot(a.x - b.x, a.y - b.y)
+      const midX = (a.x + b.x) / 2
+      const midY = (a.y + b.y) / 2
+      if (distance > 0 && drag.distance > 0) zoom(drag.distance / distance)
+      pan(midX - drag.midX, midY - drag.midY)
+      drag = { kind: "pinch", distance, midX, midY }
+      emitCamera()
+      requestRender()
+      return
+    }
+    if (drag.kind === "orbit") {
+      const dx = event.clientX - drag.x
+      const dy = event.clientY - drag.y
+      cameraState.azimuth = normalizeDegrees(cameraState.azimuth - dx * 0.4)
+      cameraState.elevation = Math.min(89, Math.max(-60, cameraState.elevation + dy * 0.3))
+      drag = { ...drag, x: event.clientX, y: event.clientY }
+      emitCamera()
+      requestRender()
+      return
+    }
+    if (drag.kind === "pan") {
+      pan(event.clientX - drag.x, event.clientY - drag.y)
+      drag = { kind: "pan", x: event.clientX, y: event.clientY }
+      emitCamera()
+      requestRender()
+      return
+    }
+    if (drag.kind === "bend") {
+      const entry = entries.get(drag.id)
+      if (entry === undefined || entry.layer.kind !== "person") return
+      const delta = findBendDelta(
+        entry.layer,
+        drag.joint,
+        event.clientX - drag.x,
+        event.clientY - drag.y,
+      )
+      drag = { ...drag, x: event.clientX, y: event.clientY }
+      if (delta.pitch !== 0 || delta.roll !== 0) {
+        callbacks.onRotateJoint(entry.layer.id, drag.joint, delta)
+      }
+      return
+    }
+    if (drag.kind === "move") {
+      if (
+        !drag.hasMoved &&
+        Math.hypot(event.clientX - drag.startX, event.clientY - drag.startY) < 6
+      ) {
+        return
+      }
+      const entry = entries.get(drag.id)
+      const point = planePoint(event.clientX, event.clientY, drag.plane)
+      if (entry === undefined || point === null) return
+      drag = { ...drag, hasMoved: true }
+      const grid = current?.grid
+      const snap = (value: number) =>
+        grid?.isSnap ? Math.round(value / grid.moveStep) * grid.moveStep : value
+      entry.root.position.x = snap(Math.min(15, Math.max(-15, point.x + drag.offsetX)))
+      entry.root.position.z = snap(Math.min(15, Math.max(-15, point.z + drag.offsetZ)))
+      callbacks.onTransform(entry.layer.id, readTransform(entry), false)
+    }
+  }
+
+  const onPointerUp = (event: PointerEvent) => {
+    pointers.delete(event.pointerId)
+    const ended = drag
+    if (ended?.kind === "move" && ended.hasMoved) {
+      const entry = entries.get(ended.id)
+      if (entry !== undefined) {
+        callbacks.onTransform(entry.layer.id, readTransform(entry), true)
+      }
+    }
+    // 何もない所を軽く押しただけなら、選択を外す
+    if (
+      ended?.kind === "orbit" &&
+      pointers.size === 0 &&
+      Math.hypot(event.clientX - ended.startX, event.clientY - ended.startY) < 6
+    ) {
+      callbacks.onSelect(null)
+    }
+    if (pointers.size === 0) {
+      drag = null
+      return
+    }
+    // ピンチの片方を離したら、残った指で回す
+    const [rest] = [...pointers.values()]
+    drag = { kind: "orbit", x: rest.x, y: rest.y, startX: -999, startY: -999 }
+  }
+
+  const onWheel = (event: WheelEvent) => {
+    event.preventDefault()
+    zoom(Math.exp(event.deltaY * 0.0015))
+    emitCamera()
+    requestRender()
+  }
+
+  const onContextMenu = (event: Event) => event.preventDefault()
+
+  const element = renderer.domElement
+  element.addEventListener("pointerdown", onPointerDown)
+  element.addEventListener("pointermove", onPointerMove)
+  element.addEventListener("pointerup", onPointerUp)
+  element.addEventListener("pointercancel", onPointerUp)
+  element.addEventListener("wheel", onWheel, { passive: false })
+  element.addEventListener("contextmenu", onContextMenu)
+
+  resize()
+  applyCamera()
+
+  return {
+    setScene: (next) => {
+      const previous = current
+      current = next
+      cameraState = { ...next.camera, target: { ...next.camera.target } }
+      if (previous?.floorColor !== next.floorColor) {
+        floorMaterial.color.set(next.floorColor)
+      }
+      grid.visible = next.grid.isVisible
+      if (previous?.grid.moveStep !== next.grid.moveStep) {
+        const visible = grid.visible
+        grid.removeFromParent()
+        grid.dispose()
+        const divisions = Math.max(4, Math.min(120, Math.round(12 / next.grid.moveStep)))
+        grid = new GridHelper(12, divisions, 0x7a8499, 0x4a5163)
+        grid.visible = visible
+        scene.add(grid)
+      }
+      syncLayers(next)
+      updateGizmo()
+      rebuildJointHandles()
+      requestRender()
+    },
+    setGizmoMode: (mode) => {
+      gizmoMode = mode
+      updateGizmo()
+      requestRender()
+    },
+    setViewMode: (mode) => {
+      viewMode = mode
+      updateGizmo()
+      requestRender()
+    },
+    setAspect: (next) => {
+      if (aspect === next) return
+      aspect = next
+      frameRect = findFrameRect()
+      callbacks.onFrameChange(frameRect)
+      requestRender()
+    },
+    setJointMode: (nextIsJointMode, joint) => {
+      isJointMode = nextIsJointMode
+      selectedJoint = joint
+      updateGizmo()
+      rebuildJointHandles()
+      requestRender()
+    },
+    setDepthOptions: (options) => {
+      depthOptions = { ...depthOptions, ...options }
+      requestRender()
+    },
+    setInteractive: (next) => {
+      isInteractive = next
+      transform.enabled = next
+    },
+    renderPoseImage: (width, height) => {
+      applyCamera()
+      const canvas = document.createElement("canvas")
+      canvas.width = width
+      canvas.height = height
+      const ctx = canvas.getContext("2d")
+      if (ctx === null) return ""
+      const previousAspect = outputCamera.aspect
+      outputCamera.aspect = width / height
+      outputCamera.updateProjectionMatrix()
+      drawOpenpose(ctx, width, height, projectPeople(outputCamera, width, height))
+      outputCamera.aspect = previousAspect
+      outputCamera.updateProjectionMatrix()
+      return canvas.toDataURL("image/png")
+    },
+    renderDepthImage: (width, height) => renderToImage(width, height, "depth"),
+    renderModelImage: (width, height) => renderToImage(width, height, "model"),
+    findScreenOrder: () => {
+      applyCamera()
+      return generationPeople()
+        .map((entry) => ({
+          id: entry.layer.id,
+          x: entry.skeleton
+            ? entry.skeleton.pelvis.clone().project(outputCamera).x
+            : 0,
+        }))
+        .sort((a, b) => a.x - b.x)
+        .map((item) => item.id)
+    },
+    findScreenBoxes: () => {
+      applyCamera()
+      return screenBoxes()
+    },
+    findScreenKeypoints: () => {
+      applyCamera()
+      const result = new Map<string, { x: number; y: number }[]>()
+      for (const entry of generationPeople()) {
+        if (entry.skeleton === null) continue
+        result.set(
+          entry.layer.id,
+          entry.skeleton.keypoints
+            .map((point) => project(point, outputCamera, 1, 1))
+            .filter((p) => !p.isBehind)
+            .map((p) => ({ x: p.x, y: p.y })),
+        )
+      }
+      return result
+    },
+    findCameraAngle: (layerId) => {
+      applyCamera()
+      const people = generationPeople()
+      const entry =
+        people.find((item) => item.layer.id === layerId) ?? people[0] ?? null
+      const skeleton = entry?.skeleton ?? null
+      if (skeleton === null) return null
+      const facing = Math.atan2(skeleton.torsoForward.x, skeleton.torsoForward.z)
+      const toCamera = Math.atan2(
+        outputCamera.position.x - skeleton.pelvis.x,
+        outputCamera.position.z - skeleton.pelvis.z,
+      )
+      const points = [
+        ...skeleton.keypoints,
+        skeleton.headCenter.clone().add(new Vector3(0, skeleton.headRadius, 0)),
+        skeleton.rightToe,
+        skeleton.leftToe,
+      ].map((point) => point.clone().project(outputCamera))
+      const ys = points.map((point) => point.y)
+      return {
+        relativeAzimuth: normalizeDegrees(((toCamera - facing) * 180) / Math.PI),
+        elevation: cameraState.elevation,
+        roll: cameraState.roll,
+        framing: (Math.max(...ys) - Math.min(...ys)) / 2,
+        fov: cameraState.fov,
+      }
+    },
+    findWorldBounds: () => {
+      const points = generationPeople().flatMap((entry) =>
+        entry.skeleton
+          ? [...entry.skeleton.keypoints, entry.skeleton.headCenter]
+          : [],
+      )
+      if (points.length === 0) return null
+      const pick = (axis: "x" | "y" | "z", f: (...v: number[]) => number) =>
+        f(...points.map((p) => p[axis]))
+      return {
+        min: { x: pick("x", Math.min), y: pick("y", Math.min), z: pick("z", Math.min) },
+        max: { x: pick("x", Math.max), y: pick("y", Math.max), z: pick("z", Math.max) },
+      }
+    },
+    getFrameRect: () => frameRect,
+    dispose: () => {
+      isDisposed = true
+      if (frame !== 0) cancelAnimationFrame(frame)
+      observer.disconnect()
+      element.removeEventListener("pointerdown", onPointerDown)
+      element.removeEventListener("pointermove", onPointerMove)
+      element.removeEventListener("pointerup", onPointerUp)
+      element.removeEventListener("pointercancel", onPointerUp)
+      element.removeEventListener("wheel", onWheel)
+      element.removeEventListener("contextmenu", onContextMenu)
+      transform.detach()
+      transform.dispose()
+      for (const entry of entries.values()) disposeEntry(entry)
+      entries.clear()
+      floor.geometry.dispose()
+      floorMaterial.dispose()
+      depthFloor.geometry.dispose()
+      jointGeometry.dispose()
+      grid.dispose()
+      renderer.dispose()
+      element.remove()
+      overlay.remove()
+    },
+  }
+}

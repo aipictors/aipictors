@@ -63,3 +63,6 @@ package-lock.json
 lefthook-local.yml
 # Sentry Config File
 .sentryclirc
+
+# 3Dスタジオの人物モデル（大きいので git に入れない。scripts/studio/README.md の手順で作る）
+/public/generation/studio/characters/*.vrm

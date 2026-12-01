@@ -248,6 +248,10 @@ msgstr "任何人都可以提议 31 天后至 3 个月内的主题。提前 30 �
 msgid "大きめ"
 msgstr "较强"
 
+#: app/routes/($lang).generation_.studio/components/studio-page.tsx
+msgid "レイヤーを選ぶと、ここで詳細を変えられます"
+msgstr "选择图层后，可在此修改详情"
+
 #: app/components/gacha/gacha-performance.tsx
 msgid "スキップ ≫"
 msgstr "跳过 ≫"
@@ -672,6 +676,10 @@ msgstr "链接、联系方式"
 #~ msgid "漢<0>かん</0>"
 #~ msgstr "汉<0>字</0>"
 
+#: app/routes/($lang).generation._index/components/scene-3d/scene-3d-button.tsx
+msgid "家具や人物を自由に置ける「3Dスタジオ」で開く（試験中）"
+msgstr "在可自由放置家具和人物的“3D工作室”中打开（测试中）"
+
 #: app/routes/($lang).events.vtuber-valentain-2025/route.tsx
 msgid "今年のバレンタインは、AI VTuberと一緒に盛り上がりましょう！Aipictorsでは、AI技術を活用したVTuberたちが、皆さんに“甘い”時間をお届けします。"
 msgstr "今年的情人节，和AI VTuber一起狂欢吧！在Aipictors，活用AI技术的VTuber们将为你带来“甜蜜”的时光。"
@@ -832,6 +840,7 @@ msgstr "未找到作品"
 msgid "現在の状態"
 msgstr "当前状态"
 
+#: app/routes/($lang).generation_.studio/components/studio-recent-results.tsx
 #: app/routes/($lang).generation._index/utils/controlnet-methods.ts
 msgid "生成結果"
 msgstr "生成结果"
@@ -913,6 +922,7 @@ msgstr "设置报酬并征稿"
 msgid "{month}月{day}日（{weekDayText}）"
 msgstr "{month}月{day}日（{weekDayText}）"
 
+#: app/routes/($lang).generation_.studio/components/studio-camera-panel.tsx
 #: app/routes/($lang).generation._index/components/scene-3d/scene-3d-editor.tsx
 msgid "あおり"
 msgstr "仰视"
@@ -1466,6 +1476,7 @@ msgstr "保留画风"
 msgid "創作的なAI写真"
 msgstr "有创意的 AI 照片"
 
+#: app/routes/($lang).generation_.studio/components/studio-layer-detail.tsx
 #: app/routes/($lang).generation._index/components/scene-3d/scene-3d-editor.tsx
 msgid "前後"
 msgstr "前后"
@@ -1602,6 +1613,10 @@ msgstr "通过发布、点赞和访问收集 400 多枚徽章。每解锁一枚�
 #: app/routes/($lang)._main.new.image/components/post-form-auto-mosaic-bar.tsx
 msgid "白抜き"
 msgstr "白色"
+
+#: app/routes/($lang).generation_.studio/components/studio-scene-menu.tsx
+msgid "保存したシーン"
+msgstr "已保存的场景"
 
 #: app/components/user-models/user-model-report-dialog.tsx
 #: app/routes/($lang)._main.posts.$post._index/components/comment-report-dialog.tsx
@@ -1807,6 +1822,7 @@ msgstr "通过方案制作"
 msgid "今のプランでは表示されていません"
 msgstr "当前方案不显示"
 
+#: app/routes/($lang).generation_.studio/components/studio-layer-detail.tsx
 #: app/routes/($lang).generation._index/components/scene-3d/scene-3d-editor.tsx
 msgid "向き"
 msgstr "朝向"
@@ -2043,6 +2059,10 @@ msgstr "权限设置"
 msgid "投稿者が投稿時に選んだテイスト（イラスト・セミリアル・リアル）で分けています。「イラスト」を選んだ作品がこのページに並びます。"
 msgstr "根据创作者发布时选择的风格（插画、半写实或写实）分类。标记为“插画”的作品会显示在这里。"
 
+#: app/routes/($lang).generation_.studio/utils/studio-catalog.ts
+msgid "リビング"
+msgstr "客厅"
+
 #: app/components/leave-survey-fields.tsx
 msgid "詳しい内容を書いてください"
 msgstr "请填写详细内容"
@@ -2073,6 +2093,7 @@ msgstr "规则（创作者奖励条款）"
 #: app/components/button/follow-button.tsx
 #: app/components/hide-coin-support-button.tsx
 #: app/routes/($lang)._main.new.image/components/text-editor.tsx
+#: app/routes/($lang).generation_.studio/components/studio-toolbar.tsx
 #: app/routes/($lang).generation._index/components/config-view/generation-config-model-recommendation.tsx
 #: app/routes/($lang).generation._index/components/generation-user-model-from-url.tsx
 #: app/routes/($lang).settings.followed.tags/components/followed-tag-list.tsx
@@ -2244,6 +2265,7 @@ msgstr "条款与政策"
 msgid "選択中（{0}枚目）"
 msgstr "已选择（第 {0} 张）"
 
+#: app/routes/($lang).generation_.studio/components/studio-layer-detail.tsx
 #: app/routes/($lang).generation._index/components/scene-3d/scene-3d-character-panel.tsx
 msgid "指定なし"
 msgstr "不限"
@@ -2403,6 +2425,10 @@ msgstr "奇异生物"
 #: app/routes/($lang)._main._index/components/home-header-content-toggle.tsx
 msgid "「はい」を選ぶと、アカウントの表示設定でR18作品が見られるようになります（設定 > 表示コンテンツでいつでも戻せます）。"
 msgstr "选择“是”后，你的显示设置中将开启 R18 作品。可随时更改。"
+
+#: app/routes/($lang).generation_.studio/components/studio-layer-detail.tsx
+msgid "プロンプトに足す言葉（例: red sofa）"
+msgstr "要添加到提示词的词语（例：red sofa）"
 
 #: app/routes/($lang)._main.plus._index/components/prepaid-pass-panel.tsx
 msgid "PayPayでも払えます（自動更新なしのパス）"
@@ -2595,6 +2621,10 @@ msgstr "对特定个人的诽谤、指名道姓"
 msgid "{0}の呪文を、自分でも試してみませんか"
 msgstr "自己试试这些 {0} 的提示词吧"
 
+#: app/routes/($lang).generation_.studio/utils/studio-catalog.ts
+msgid "公園"
+msgstr "公园"
+
 #: app/routes/($lang)._main.posts.$post._index/components/ai-evaluation-display.tsx
 msgid "{strengthLabel}が光る"
 msgstr "突出的{strengthLabel}"
@@ -2657,12 +2687,17 @@ msgid "どんなところですか？"
 msgstr "具体指什么？"
 
 #: app/routes/($lang)._main.stickers._index/components/sticker-toolbar.tsx
+#: app/routes/($lang).generation_.studio/components/studio-layer-panel.tsx
 msgid "複製"
 msgstr "复制"
 
 #: app/routes/($lang).requests.new/route.tsx
 msgid "必要なコイン"
 msgstr "所需金币"
+
+#: app/routes/($lang).generation_.studio/components/studio-camera-panel.tsx
+msgid "上"
+msgstr "上"
 
 #: app/components/works-index/reading-works-config.ts
 msgid "AI小説の一覧"
@@ -2701,6 +2736,10 @@ msgstr "我想用这个！"
 #: app/components/book-reader/book-reader.tsx
 msgid "本のように読む"
 msgstr "书本阅读模式"
+
+#: app/routes/($lang).generation_.studio/utils/studio-catalog.ts
+msgid "カフェ"
+msgstr "咖啡馆"
 
 #: app/routes/($lang).settings.creator-rewards/components/creator-rewards-page.tsx
 msgid "推してもらったコインが、お金になって振り込まれます"
@@ -3330,6 +3369,7 @@ msgctxt "meta"
 msgid "生成機能の利用規約"
 msgstr "生成功能使用条款"
 
+#: app/routes/($lang).generation_.studio/components/studio-page.tsx
 #: app/routes/($lang).generation._index/utils/request-generation-submit.ts
 msgid "いまは生成できません。少し待ってからお試しください。"
 msgstr "暂时无法生成。请稍后再试。"
@@ -3351,6 +3391,10 @@ msgstr "将图片或视频拖放到这里"
 msgid "そちらのどこが良かったですか？"
 msgstr "它有什么更好的地方？"
 
+#: app/routes/($lang).generation_.studio/utils/studio-catalog.ts
+msgid "カーテン"
+msgstr "窗帘"
+
 #: app/routes/($lang)._main.plus._index/components/pass-plan-description.tsx
 msgid "広告の非表示・認証マーク"
 msgstr "无广告，并显示认证标志"
@@ -3368,6 +3412,7 @@ msgstr "即使关闭页面，重新选择相同文件即可恢复上传"
 #: app/components/work/work-comment-section-final.tsx
 #: app/routes/($lang)._main.posts.$post._index/components/work-comment-response.tsx
 #: app/routes/($lang)._main.posts.$post._index/components/work-comment.tsx
+#: app/routes/($lang).generation_.studio/components/studio-page.tsx
 msgid "表示"
 msgstr "显示"
 
@@ -3650,6 +3695,10 @@ msgstr "{0} 月 {day} 日的主题“{title}”"
 #: app/routes/($lang).settings.account._index/components/sns-connect-section.tsx
 msgid "メールアドレスを入力してください"
 msgstr "请输入电子邮箱"
+
+#: app/routes/($lang).generation_.studio/components/studio-mode-tabs.tsx
+msgid "3Dスタジオ（構図エディタ）"
+msgstr "3D 工作室（构图编辑器）"
 
 #: app/routes/($lang)._main.help._index/components/help-sections.ts
 msgid "宣伝枠など、投稿にうれしい特典も"
@@ -4621,6 +4670,7 @@ msgstr "昨日排行榜"
 msgid "ファイルを確認しました<0>sha256:{0}…</0>"
 msgstr "已验证文件<0>sha256:{0}…</0>"
 
+#: app/routes/($lang).generation_.studio/components/studio-camera-panel.tsx
 #: app/routes/($lang).generation._index/components/scene-3d/scene-3d-editor.tsx
 msgid "斜め"
 msgstr "斜侧面"
@@ -4637,6 +4687,10 @@ msgstr "分享"
 msgctxt "Sticker gallery"
 msgid "スタンプ広場"
 msgstr "贴纸广场"
+
+#: app/routes/($lang).generation_.studio/components/studio-layer-detail.tsx
+msgid "乗算"
+msgstr "正片叠底"
 
 #: app/routes/($lang)._main.contributors/assets/contributors.ts
 msgid "主にnijijourneyでイラストを生成されています。Flutterアプリの開発、拡張機能の開発を頂いております。"
@@ -4687,6 +4741,10 @@ msgstr "每次生成张数"
 msgid "無料で{FREE_ALBUM_WORKS_LIMIT}作品、ライト以上で{LITE_ALBUM_WORKS_LIMIT}作品、スタンダード以上で{STANDARD_ALBUM_WORKS_LIMIT}作品まで追加できます。"
 msgstr "免费用户可添加 {FREE_ALBUM_WORKS_LIMIT} 件作品，Lite 及以上可添加 {LITE_ALBUM_WORKS_LIMIT} 件，Standard 及以上可添加 {STANDARD_ALBUM_WORKS_LIMIT} 件。"
 
+#: app/routes/($lang).generation_.studio/components/studio-layer-detail.tsx
+msgid "2 人以上いるとき、この人の範囲だけに効かせます"
+msgstr "当有 2 人以上时，仅对此人的范围生效"
+
 #: app/routes/($lang).requests.$request/route.tsx
 msgid "自動で受け取り完了"
 msgstr "自动完成接收"
@@ -4723,6 +4781,7 @@ msgstr "如果举报未经授权的转载、隐私或肖像权侵权，请提供
 msgid "料金の請求は円です。英語の画面のドルの額は目安です。"
 msgstr "以日元收费；美元金额仅为估算。"
 
+#: app/routes/($lang).generation_.studio/components/studio-camera-panel.tsx
 #: app/routes/($lang).generation._index/components/scene-3d/scene-3d-editor.tsx
 msgid "後ろ"
 msgstr "背面"
@@ -4873,6 +4932,10 @@ msgstr "头像框"
 msgid "最高いいね数でランキング"
 msgstr "按最高点赞数排行"
 
+#: app/routes/($lang).generation_.studio/components/studio-asset-panel.tsx
+msgid "描画レイヤー"
+msgstr "绘制图层"
+
 #: app/components/genre-works/genre-works-config.ts
 msgid "18歳以上の方向けの、アニメ調・イラスト調の作品を集めました。今週の人気作品やタグから探せます。"
 msgstr "面向 18 岁及以上用户的动漫风、插画风作品。浏览本周热门作品和标签吧。"
@@ -4903,6 +4966,10 @@ msgstr "在Aipictors生成了图片 #Aipictors #AI绘画"
 #: app/routes/($lang).generation._index/components/config-view/generation-config-noise.tsx
 msgid "なし"
 msgstr "无"
+
+#: app/routes/($lang).generation_.studio/components/studio-camera-panel.tsx
+msgid "右"
+msgstr "右"
 
 #: app/components/app/app-mobile-tab-bar.tsx
 msgid "メインメニュー"
@@ -5029,6 +5096,11 @@ msgstr "发布图片"
 msgid "募集する | 募集リクエスト | Aipictors"
 msgstr "发布征稿 | 公开征稿 | Aipictors"
 
+#: app/routes/($lang).generation_.studio/components/studio-layer-detail.tsx
+#: app/routes/($lang).generation_.studio/components/studio-toolbar.tsx
+msgid "関節を曲げる"
+msgstr "弯曲关节"
+
 #: app/components/user/follow-relation-view.tsx
 msgid "ログインするとフォロー中のユーザーとフォロワーを確認できます"
 msgstr "登录后即可查看你关注的人和你的粉丝"
@@ -5074,6 +5146,10 @@ msgstr "全部标签"
 msgctxt "meta"
 msgid "R18お題「{theme}」のAIイラスト（{date}）"
 msgstr "R18 主题“{theme}”的 AI 插画（{date}）"
+
+#: app/routes/($lang).generation_.studio/components/studio-mobile-sheet.tsx
+msgid "シートの高さを変える"
+msgstr "更改面板高度"
 
 #: app/components/seo-hubs/seo-hub-view.tsx
 msgid "関連するタグ"
@@ -5130,6 +5206,10 @@ msgstr "容差："
 #: app/routes/($lang).settings.sticker/components/my-sticker-dialog.tsx
 msgid "公開するとスタンプ広場に並び、誰でもマイスタンプに追加して使えるようになります。"
 msgstr "公开后将显示在贴纸广场，任何人都可以添加到我的贴纸中并使用。"
+
+#: app/routes/($lang).generation_.studio/components/studio-generate-panel.tsx
+msgid "この構図でイラストを生成"
+msgstr "使用此构图生成插画"
 
 #: app/routes/($lang).generation._index/components/in-progress-generation-card.tsx
 msgid "{imageCount}枚まとめて"
@@ -5345,6 +5425,10 @@ msgstr "{count} 张"
 #: app/routes/($lang)._main.themes.proposals._index/components/theme-proposal-report-dialog.tsx
 msgid "宣伝・勧誘・スパム"
 msgstr "宣传、推销、垃圾信息"
+
+#: app/routes/($lang).generation_.studio/components/studio-layer-detail.tsx
+msgid "場所・背景（例: classroom, sunset）"
+msgstr "地点、背景（例：classroom, sunset）"
 
 #. placeholder {0}: props.userName
 #: app/components/user/follow-suggestions.tsx
@@ -5998,6 +6082,10 @@ msgstr "（个人）"
 msgid "無料で生成を始める"
 msgstr "免费开始生成"
 
+#: app/routes/($lang).generation_.studio/utils/studio-catalog.ts
+msgid "建築"
+msgstr "建筑"
+
 #: app/routes/($lang).settings.discord/components/discord-link-page.tsx
 msgid "Discord に反映しました"
 msgstr "已同步至 Discord"
@@ -6123,6 +6211,10 @@ msgstr "无法解除绑定"
 msgctxt "meta"
 msgid "You can manage your collections"
 msgstr "你可以管理你的收藏集"
+
+#: app/routes/($lang).generation_.studio/utils/studio-catalog.ts
+msgid "観葉植物"
+msgstr "观叶植物"
 
 #: app/components/gacha/gacha-achievements.ts
 msgid "ガチャを合計 100 回引く"
@@ -6284,6 +6376,8 @@ msgstr "点数"
 #~ msgid "プレイ中"
 #~ msgstr "游戏中"
 
+#: app/routes/($lang).generation_.studio/components/studio-layer-detail.tsx
+#: app/routes/($lang).generation_.studio/components/studio-page.tsx
 #: app/routes/($lang).generation._index/components/scene-3d/scene-3d-editor.tsx
 #: app/routes/($lang).generation._index/utils/controlnet-methods.ts
 msgid "ポーズ"
@@ -6663,6 +6757,10 @@ msgstr "插画、动漫风"
 msgid "完了 {0} 件"
 msgstr "已完成 {0} 件"
 
+#: app/routes/($lang).generation_.studio/utils/studio-catalog.ts
+msgid "ドア"
+msgstr "门"
+
 #: app/routes/($lang)._main.users._index/components/user-search-list.tsx
 msgid "作品を投稿しているユーザーのみ"
 msgstr "仅限发布过作品的用户"
@@ -6863,6 +6961,7 @@ msgstr "第2个月起 {litePrice}/月（含税）{usd}"
 #: app/components/model-library/model-library-items.tsx
 #: app/components/model-library/model-library-upload-dialog.tsx
 #: app/components/user-models/user-model-metadata-fields.tsx
+#: app/routes/($lang).generation_.studio/components/studio-layer-detail.tsx
 msgid "名前"
 msgstr "名称"
 
@@ -6965,6 +7064,7 @@ msgstr "创作内容"
 
 #: app/routes/($lang)._main.gacha.rates/route.tsx
 #: app/routes/($lang)._main.help._index/components/help-quick-facts.tsx
+#: app/routes/($lang).generation_.studio/components/studio-layer-detail.tsx
 msgid "通常"
 msgstr "普通"
 
@@ -7007,6 +7107,7 @@ msgstr "生成与发布"
 
 #: app/components/requests/request-image-picker.tsx
 #: app/routes/($lang)._main.gacha._index/components/special-gacha-collection.tsx
+#: app/routes/($lang).generation_.studio/components/studio-layer-detail.tsx
 #: app/routes/($lang).settings.sticker/components/my-sticker-dialog.tsx
 msgid "外す"
 msgstr "移除"
@@ -7254,6 +7355,10 @@ msgstr "将“{0}”填入输入框"
 #: app/routes/($lang).settings.account.withdrawal/components/account-leave-flow.tsx
 msgid "退会する前に、理由を教えてください"
 msgstr "注销账号前，请告诉我们原因"
+
+#: app/routes/($lang).generation_.studio/components/studio-layer-panel.tsx
+msgid "生成に使用"
+msgstr "用于生成"
 
 #: app/routes/($lang)._main.themes.proposals._index/components/theme-proposal-note-edit-dialog.tsx
 #: app/routes/($lang).generation._index/components/config-view/generation-config-memo-saving-contents.tsx
@@ -7839,6 +7944,8 @@ msgstr "压缩空行"
 #: app/routes/($lang)._main.posts.$post._index/components/delete-sticker-confirm-dialog.tsx
 #: app/routes/($lang)._main.posts.$post._index/components/delete-work-confirm-dialog.tsx
 #: app/routes/($lang)._main.stickers._index/components/sticker-toolbar.tsx
+#: app/routes/($lang).generation_.studio/components/studio-layer-panel.tsx
+#: app/routes/($lang).generation_.studio/components/studio-scene-menu.tsx
 #: app/routes/($lang).generation._index/components/config-view/generation-config-delete-memo-confirm-dialog.tsx
 #: app/routes/($lang).generation._index/components/generation-task-delete-confirm-dialog.tsx
 #: app/routes/($lang).generation._index/components/generation-task-delete-memo-confirm-dialog.tsx
@@ -7889,6 +7996,10 @@ msgstr "生成 AI 插画"
 #: app/components/pictor-run/pictor-run-lobby.ts
 msgid "ごはん中"
 msgstr "吃饭中"
+
+#: app/routes/($lang).generation_.studio/components/studio-page.tsx
+msgid "生成画面に戻る"
+msgstr "返回生成页面"
 
 #: app/routes/($lang).settings/utils/support-receive-status.ts
 msgid "推しを受け付けていません（だれもあなたを推せません）"
@@ -8396,6 +8507,10 @@ msgstr "启用排行榜"
 msgid "このサイズはライト以上で使えます"
 msgstr "此尺寸适用于 Lite 或以上方案"
 
+#: app/routes/($lang).generation_.studio/components/studio-layer-panel.tsx
+msgid "レイヤーの順番を変える"
+msgstr "更改图层顺序"
+
 #: app/routes/($lang).settings.account.withdrawal/components/account-leave-flow.tsx
 msgctxt "Pause my account"
 msgid "一時停止する"
@@ -8528,6 +8643,10 @@ msgstr "推广作品"
 #: app/components/pictor-run/pictor-run-overlay.tsx
 msgid "あいさつ"
 msgstr "打招呼"
+
+#: app/routes/($lang).generation_.studio/components/studio-mode-tabs.tsx
+msgid "生成のモード"
+msgstr "生成模式"
 
 #: app/routes/($lang).settings.account.withdrawal/components/withdraw-account-form.tsx
 msgid "同じSNS連携を使って再登録する場合は、新しいアカウントとして作成されます。"
@@ -8908,6 +9027,7 @@ msgid "{name}さんは実績を {unlockedCount} 個達成しています。投�
 msgstr "{name}已达成 {unlockedCount} 个成就。通过发布、点赞、每日登录来收集徽章吧"
 
 #: app/components/work/work-viewer-dialog.tsx
+#: app/routes/($lang).generation_.studio/components/studio-camera-panel.tsx
 msgid "前"
 msgstr "上一个"
 
@@ -9241,6 +9361,10 @@ msgstr "应援创作者"
 msgid "みんなに募集しよう"
 msgstr "向大家发起征稿吧"
 
+#: app/routes/($lang).generation_.studio/components/studio-generate-panel.tsx
+msgid "モデル・LoRA"
+msgstr "模型、LoRA"
+
 #: app/routes/($lang).settings.followed.tags/components/followed-tag-editor.tsx
 msgid "登録済みのタグです"
 msgstr "已添加该标签"
@@ -9427,6 +9551,10 @@ msgstr "无法向已屏蔽的用户发送贴纸"
 #: app/routes/($lang).requests._index/route.tsx
 msgid "あなたが最初のプランを出品してみませんか？"
 msgstr "你要不要试试发布第一个方案？"
+
+#: app/routes/($lang).generation_.studio/components/studio-preview-strip.tsx
+msgid "表示（合成）"
+msgstr "显示（合成）"
 
 #: app/routes/($lang)._main.models.u.$id/components/user-model-detail.tsx
 msgid "トリガーワード「{aboutTriggerWords}」をプロンプトに入れて使います。"
@@ -9785,6 +9913,10 @@ msgstr "将喜欢的贴纸置顶到评论框（最多 12 个）"
 msgid "告知文をコピー"
 msgstr "复制公告文本"
 
+#: app/routes/($lang).generation_.studio/components/studio-generate-panel.tsx
+msgid "描きたいものを書いてください（人物・家具の言葉は生成するときに足します）"
+msgstr "请写下你想画的内容（人物、家具的词语将在生成时添加）"
+
 #: app/routes/($lang)._main.guideline/components/guideline-article.tsx
 msgid "法的問題に関わる行為"
 msgstr "涉及法律问题的行为"
@@ -9840,6 +9972,10 @@ msgstr "选择要显示的作品"
 #: app/utils/leave-survey.ts
 msgid "メッセージ"
 msgstr "消息"
+
+#: app/routes/($lang).generation_.studio/utils/studio-catalog.ts
+msgid "ソファ"
+msgstr "沙发"
 
 #: app/routes/($lang)._main.help._index/components/help-article.tsx
 msgctxt "Top questions"
@@ -10295,6 +10431,10 @@ msgstr "待接受"
 msgid "一貫性"
 msgstr "一致性"
 
+#: app/routes/($lang).generation_.studio/components/studio-layer-detail.tsx
+msgid "描画（2D）"
+msgstr "绘制（2D）"
+
 #: app/routes/($lang)._main.$user.albums.$album._index/components/album-article-editor-dialog.tsx
 msgid "カバー画像は未設定です。"
 msgstr "未设置封面图片。"
@@ -10504,6 +10644,10 @@ msgstr "搜索设置（例：密码、通知、R18）"
 msgid "プレミアムコインで払う"
 msgstr "使用高级金币支付"
 
+#: app/routes/($lang).generation_.studio/utils/studio-catalog.ts
+msgid "箱"
+msgstr "箱子"
+
 #: app/components/model-library/model-library-import-dialog.tsx
 msgid "Civitai で成人向けとされているため R-18 にしています"
 msgstr "由于在 Civitai 被标记为成人内容，已设置为 R-18。"
@@ -10705,6 +10849,10 @@ msgstr "用户活动"
 msgid "Karras"
 msgstr "Karras"
 
+#: app/routes/($lang).generation_.studio/components/studio-asset-panel.tsx
+msgid "人物を置いて、レイヤーの詳細でポーズを付けます"
+msgstr "放置人物，并在图层详情中设置姿势"
+
 #: app/routes/($lang).generation._index/components/config-view/generation-config-step.tsx
 msgid "ステップ数を増やす"
 msgstr "增加步数"
@@ -10800,6 +10948,10 @@ msgstr "本周热门 2D 作品"
 msgid "{value} 列で表示"
 msgstr "显示 {value} 列"
 
+#: app/routes/($lang).generation_.studio/components/studio-camera-panel.tsx
+msgid "向きの箱（面を押すとその向きから見ます）"
+msgstr "方向盒（点击面即可从该方向查看）"
+
 #: app/routes/($lang).settings.points/components/support-ranking-section.tsx
 msgid "累計貢献 pt"
 msgstr "累计贡献点"
@@ -10872,6 +11024,10 @@ msgstr "3 个月"
 #: app/routes/($lang)._main.plus._index/components/plus-form.tsx
 msgid "画像生成の特典"
 msgstr "生成权益"
+
+#: app/routes/($lang).generation_.studio/components/studio-layer-detail.tsx
+msgid "人物のモデル"
+msgstr "人物模型"
 
 #: app/components/user/follow-relation-view.tsx
 msgid "フォローされたのが古い順"
@@ -11313,6 +11469,10 @@ msgstr "按用户名搜索"
 msgid "多いほどていねいに描きますが、時間がかかります。ふつうは 20〜28、turbo・lightning 系のモデルは 4〜8 です。"
 msgstr "步数越多画得越细致，但耗时更长。通常为20〜28，turbo、lightning类模型为4〜8。"
 
+#: app/routes/($lang).generation_.studio/components/studio-page.tsx
+msgid "3D の画面を開けませんでした。お使いのブラウザが WebGL に対応しているか確かめてください"
+msgstr "无法打开 3D 画面。请确认你使用的浏览器是否支持 WebGL。"
+
 #: app/routes/($lang)._main.posts.$post._index/hooks/use-work-comment-list.ts
 msgid "いいねの取り消しに失敗しました。通信エラーが発生しています。"
 msgstr "取消点赞失败。发生网络错误。"
@@ -11693,6 +11853,10 @@ msgstr "请选择图片"
 msgid "動かすスティック"
 msgstr "移动摇杆"
 
+#: app/routes/($lang).generation_.studio/components/studio-preview-strip.tsx
+msgid "奥行き（深度）"
+msgstr "纵深（深度）"
+
 #: app/routes/($lang)._main.help._index/components/help-guide-meta.ts
 msgid "トップの「クリエイターの宣伝」を「おすすめ作品」の一覧に。宣伝した作品は一覧の先頭に PR の印付きで表示し、残りは宣伝ではないおすすめ作品（PR の印なし）で埋めて空きマスを出さない"
 msgstr "首页的“创作者推广”已改为“推荐作品”列表：推广的作品带 PR 标记排在最前，其余位置由普通推荐作品（无 PR 标记）填满，不会出现空位"
@@ -11775,6 +11939,10 @@ msgstr "{modelName}是适用于{aboutBaseModel}的{modelKind}。"
 #: app/routes/($lang).generation._index/components/submission-view/generation-plan-upgrade-dialog.tsx
 msgid "これで使えます"
 msgstr "解锁此功能"
+
+#: app/routes/($lang).generation_.studio/components/studio-scene-menu.tsx
+msgid "例: 教室で2人"
+msgstr "例：教室里的 2 个人"
 
 #: app/routes/($lang)._main.pictor-chan._index/components/pictor-chan-lobby-section.tsx
 msgid "#🏃ぴくたーちゃんラン"
@@ -12086,6 +12254,10 @@ msgstr "选择模型"
 #: app/components/pictor-run/pictor-run-lobby.ts
 msgid "作業中"
 msgstr "工作中"
+
+#: app/routes/($lang).generation_.studio/components/studio-camera-panel.tsx
+msgid "後"
+msgstr "后"
 
 #: app/components/plus-member-notice.tsx
 msgid "このまま続ける"
@@ -12630,6 +12802,10 @@ msgctxt "Generate"
 msgid "画像生成"
 msgstr "图片生成"
 
+#: app/routes/($lang).generation_.studio/components/studio-scene-menu.tsx
+msgid "新しいシーン"
+msgstr "新场景"
+
 #: app/routes/($lang).generation._index/components/scene-3d/scene-3d-editor.tsx
 msgid "合成：人形を人物に描き直します"
 msgstr "合成：将人偶重新绘制成人物"
@@ -12716,6 +12892,10 @@ msgstr "每天 0 点发布新主题。发布符合主题的作品来参与吧！
 #: app/routes/($lang).events.aipictors-4th-anniversary/route.tsx
 msgid "Aipictorsの生成機で使われたモデル"
 msgstr "在 Aipictors 生成器中使用的模型"
+
+#: app/routes/($lang).generation_.studio/utils/studio-catalog.ts
+msgid "スタンドライト"
+msgstr "落地灯"
 
 #: app/routes/($lang)._main.tags.$tag._index/components/tag-page-view.tsx
 msgid "R18のタグページへ"
@@ -12858,6 +13038,10 @@ msgstr "贴纸记录会保留，但不再显示属于哪位用户。"
 msgctxt "Daily themes"
 msgid "今日のお題"
 msgstr "每日主题"
+
+#: app/routes/($lang).generation_.studio/utils/studio-catalog.ts
+msgid "ノートパソコン"
+msgstr "笔记本电脑"
 
 #: app/routes/($lang).requests.open._index/route.tsx
 msgid "気に入った提案を採用すると、手数料を引いた報酬がその人に届きます。締切までに採用しないと、いいねが一番多い提案が自動で採用されます。"
@@ -13098,6 +13282,10 @@ msgstr "已退出登录。"
 #: app/routes/($lang).settings.account._index/components/sns-connect-section.tsx
 msgid "いまログインに使えるアドレス: {currentEmail}"
 msgstr "当前可用于登录的邮箱：{currentEmail}"
+
+#: app/routes/($lang).generation_.studio/components/studio-asset-panel.tsx
+msgid "カスタム"
+msgstr "自定义"
 
 #: app/routes/($lang).events.aipictors-4th-anniversary/route.tsx
 msgid "記念祭"
@@ -13376,6 +13564,10 @@ msgstr "人偶"
 msgid "生成（{shortcutLabel}）"
 msgstr "生成（{shortcutLabel}）"
 
+#: app/routes/($lang).generation_.studio/components/studio-layer-detail.tsx
+msgid "ラフ（線画）として使う"
+msgstr "作为草图（线稿）使用"
+
 #: app/routes/($lang)._main.posts.$post._index/components/add-sticker-dialog.tsx
 msgid "スタンプの作成に失敗しました"
 msgstr "贴纸创建失败"
@@ -13435,6 +13627,7 @@ msgstr "参考图片 1"
 
 #: app/components/mosaic-editor.tsx
 #: app/components/user-models/use-image-uploader.ts
+#: app/routes/($lang).generation_.studio/components/studio-page.tsx
 msgid "画像を読み込めませんでした"
 msgstr "图片加载失败"
 
@@ -13824,6 +14017,10 @@ msgstr "较新的作品"
 msgid "Cookie とアクセス解析ツールの使用についても書かれています。"
 msgstr "其中也涵盖 Cookie 和分析工具的使用。"
 
+#: app/routes/($lang).generation_.studio/components/studio-layer-detail.tsx
+msgid "3D人物"
+msgstr "3D 人物"
+
 #: app/routes/($lang)._main.promotion._index/components/promotion-guide-page.tsx
 msgid "一度出すと取り消せません。コインで出した場合もコインは戻りません"
 msgstr "一旦发布便无法取消。使用金币发布时，金币也不会退还"
@@ -13915,6 +14112,11 @@ msgstr "应用于所有图片图层"
 #: app/components/popular-works/popular-works-page.tsx
 msgid "今日のR18人気作品"
 msgstr "今日热门 R18 作品"
+
+#. placeholder {0}: props.controlNetUnsupportedLabel
+#: app/routes/($lang).generation_.studio/components/studio-generate-panel.tsx
+msgid "このモデル（{0}）は構図の固定（ControlNet）に対応していないので、アングルとプロンプトだけを使います"
+msgstr "此模型（{0}）不支持构图固定（ControlNet），因此只使用视角和提示词。"
 
 #: app/routes/($lang)._main.users.$user.collections/components/user-collection-list.tsx
 msgid "コレクションは、好きな作品を集めてまとめたものです"
@@ -14053,6 +14255,7 @@ msgstr "是的。繁忙时，生成顺序为 Standard 和 Premium → Lite → �
 msgid "日付順"
 msgstr "按日期排序"
 
+#: app/routes/($lang).generation_.studio/components/studio-layer-detail.tsx
 #: app/routes/($lang).generation._index/components/scene-3d/scene-3d-editor.tsx
 msgid "身長"
 msgstr "身高"
@@ -14495,6 +14698,10 @@ msgstr "正在取消.."
 msgid "参考画像2"
 msgstr "示例图片 2"
 
+#: app/routes/($lang).generation_.studio/utils/studio-catalog.ts
+msgid "本棚"
+msgstr "书架"
+
 #: app/components/gacha/gacha-prize-messages.ts
 msgctxt "gacha-prize"
 msgid "星座の輪"
@@ -14568,6 +14775,7 @@ msgstr "有排行榜"
 msgid "ライト：無料の方より先に生成します"
 msgstr "Lite：比免费用户优先生成"
 
+#: app/routes/($lang).generation_.studio/components/studio-page.tsx
 #: app/routes/($lang).generation._index/components/scene-3d/scene-3d-editor.tsx
 msgid "カメラ"
 msgstr "相机"
@@ -14661,6 +14869,10 @@ msgstr "关于"
 #: app/routes/($lang)._main.pictor-chan.run._index/components/pictor-run-landing.tsx
 msgid "Aipictors にログインして遊ぶと、記録が今週のランキングと累計のランキングにのります。ログインしなくても遊べます。"
 msgstr "登录 Aipictors 后游玩，成绩会计入本周排行榜和总排行榜。不登录也可以玩。"
+
+#: app/routes/($lang).generation_.studio/components/studio-camera-panel.tsx
+msgid "人物が収まるように合わせる"
+msgstr "调整以容纳人物"
 
 #: app/routes/($lang)._main.plus._index/components/plus-persona-benefits.tsx
 msgid "生成した画像をそのまま投稿。保存期間も最大2年に"
@@ -14821,6 +15033,10 @@ msgstr "Logo 素材"
 msgid "納期"
 msgstr "交稿期限"
 
+#: app/routes/($lang).generation_.studio/utils/studio-catalog.ts
+msgid "ダブルベッド"
+msgstr "双人床"
+
 #: app/routes/($lang).generation.demonstration/components/submission-view/generation-demo-submit-view.tsx
 msgid "タスク作成をリクエストしました"
 msgstr "已请求创建任务"
@@ -14884,6 +15100,10 @@ msgstr "/help 指南"
 #: app/components/sensitive/sensitive-toggle.tsx
 msgid "これから表示されるコンテンツには、18歳未満の方には不適切な内容が含まれる可能性があります。"
 msgstr "你即将查看的内容可能包含不适合未满 18 岁用户观看的内容。"
+
+#: app/routes/($lang).generation_.studio/components/studio-layer-panel.tsx
+msgid "上へ"
+msgstr "向上"
 
 #: app/routes/($lang).settings.support-received/components/support-received-summary-page.tsx
 msgid "受け取ったコメント"
@@ -14996,6 +15216,10 @@ msgstr "复制"
 #: app/routes/events.wakiaiai/route.tsx
 msgid "即売会：太田川駅西広場 大屋根広場（愛知県東海市大田町下浜田）"
 msgstr "展销会：太田川站西广场 大屋顶广场（爱知县东海市大田町下滨田）"
+
+#: app/routes/($lang).generation_.studio/utils/studio-catalog.ts
+msgid "教室"
+msgstr "教室"
 
 #: app/routes/($lang)._main.help._index/components/help-sections.ts
 msgid "生成に失敗したとき、コインはどうなりますか？"
@@ -15174,6 +15398,10 @@ msgstr "可一次选择多张（每次编辑最多 {TEXT_EDITOR_IMAGE_UPLOAD_LIM
 #: app/routes/($lang).settings.points/utils/coin-ledger.ts
 msgid "コメントで推した"
 msgstr "在评论中应援了"
+
+#: app/routes/($lang).generation_.studio/components/studio-layer-detail.tsx
+msgid "背景の色"
+msgstr "背景颜色"
 
 #: app/components/gallery-header.tsx
 msgid "作品・タグ・ユーザー名を検索..."
@@ -15931,6 +16159,10 @@ msgstr "查看内容及修改方法"
 msgid "下に引いて更新"
 msgstr "下拉刷新"
 
+#: app/routes/($lang).generation_.studio/utils/studio-catalog.ts
+msgid "クッション"
+msgstr "靠垫"
+
 #: app/components/gacha/gacha-prize-messages.ts
 msgctxt "gacha-prize"
 msgid "おばけのパレード"
@@ -16006,6 +16238,10 @@ msgstr "基本规则"
 #: app/routes/($lang)._main.pictor-chan.run._index/components/pictor-run-landing.tsx
 msgid "いますぐ遊ぶ"
 msgstr "立即开玩"
+
+#: app/routes/($lang).generation_.studio/utils/studio-catalog.ts
+msgid "寝室"
+msgstr "卧室"
 
 #: app/components/user-models/user-model-authorship-fields.tsx
 msgid "作者のライセンスで再配布・他サービスでの利用が許可されているモデルだけ登録できます。説明欄に作者の文章をそのまま貼るのではなく、自分の言葉で紹介してください。Civitai に同じファイルがあるときは、作者・出典・ライセンスが自動で入ります"
@@ -16116,6 +16352,13 @@ msgstr "添加时竖排"
 msgctxt "gacha-prize"
 msgid "日輪と月輪"
 msgstr "日轮与月轮"
+
+#: app/routes/($lang).generation_.studio/components/studio-mobile-sheet.tsx
+#: app/routes/($lang).generation_.studio/components/studio-mode-tabs.tsx
+#: app/routes/($lang).generation_.studio/components/studio-page.tsx
+msgctxt "Generate mode"
+msgid "生成"
+msgstr "生成"
 
 #: app/components/home-footer.tsx
 msgid "コンテンツ"
@@ -16279,6 +16522,10 @@ msgstr "创建个人资料"
 msgid "モデル名・タグ・作者で検索"
 msgstr "按模型名称、标签或创作者搜索"
 
+#: app/routes/($lang).generation_.studio/components/studio-page.tsx
+msgid "生成画面"
+msgstr "生成页面"
+
 #: app/routes/($lang)._main.pictor-chan._index/components/pictor-chan-viewer.tsx
 msgid "ドラッグで回せます・タップでジャンプ"
 msgstr "拖动旋转，点击跳跃"
@@ -16382,6 +16629,10 @@ msgstr "下次扣款金额"
 #: app/routes/($lang)._main.presskit._index/route.tsx
 msgid "正方形ロゴ（パターン1）"
 msgstr "正方形标志（样式1）"
+
+#: app/routes/($lang).generation_.studio/components/studio-mode-tabs.tsx
+msgid "一括生成"
+msgstr "批量生成"
 
 #: app/routes/($lang).settings.sticker/components/my-sticker-dialog.tsx
 msgid "スタンプを削除しますか？"
@@ -16727,6 +16978,10 @@ msgstr "设为不公开（草稿）"
 msgid "プロフィールの設定"
 msgstr "个人资料设置"
 
+#: app/routes/($lang).generation_.studio/components/studio-layer-detail.tsx
+msgid "スクリーン"
+msgstr "滤色"
+
 #: app/routes/($lang).generation._index/components/plan-upgrade-prompt.tsx
 msgid "スタンダードで50ページまで"
 msgstr "Standard 方案最多支持50页"
@@ -17007,6 +17262,10 @@ msgstr "请输入有效的邮箱地址。"
 msgid "翻訳に失敗しました。しばらくしてからお試しください。"
 msgstr "翻译失败。请稍后再试。"
 
+#: app/routes/($lang).generation_.studio/components/studio-page.tsx
+msgid "3D の素材を読み込んでいます"
+msgstr "正在加载 3D 素材"
+
 #: app/routes/($lang)._main.rankings._index/components/ranking-sensitive-user-list-modern.tsx
 #: app/routes/($lang)._main.rankings._index/components/ranking-sensitive-user-list.tsx
 #: app/routes/($lang)._main.rankings._index/components/ranking-user-list.tsx
@@ -17020,6 +17279,7 @@ msgid "クリップボードにコピーされました"
 msgstr "已复制到剪贴板"
 
 #: app/components/sensitive/sensitive-toggle.tsx
+#: app/routes/($lang).generation_.studio/components/studio-layer-panel.tsx
 msgid "表示する"
 msgstr "显示"
 
@@ -17448,6 +17708,7 @@ msgstr "拖拽图层即可移动。右上角旋转，右下角缩放。"
 #: app/routes/($lang)._main.stickers._index/components/sticker-toolbar.tsx
 #: app/routes/($lang)._main.users.$user._index/components/user-pickup-edit-dialog.tsx
 #: app/routes/($lang)._main.users.$user._index/components/user-profile-status.tsx
+#: app/routes/($lang).generation_.studio/components/studio-scene-menu.tsx
 #: app/routes/($lang).generation._index/components/generation-task-sheet-view-content.tsx
 #: app/routes/($lang).settings.sticker/components/my-sticker-dialog.tsx
 msgid "保存"
@@ -17628,6 +17889,10 @@ msgstr "9 种表情（眨眼、单眨眼、开心、惊讶等）"
 msgid "サイト方針のご相談、公開モデルの搭載などさせて頂いております。"
 msgstr "提供网站政策咨询，并协助添加公共模型。"
 
+#: app/routes/($lang).generation_.studio/components/studio-layer-detail.tsx
+msgid "関節を曲げる（オン）: 3D の画面で手足をドラッグ"
+msgstr "弯曲关节（开启）：在 3D 画面中拖动手脚"
+
 #: app/routes/($lang)._main._index/components/home-daily-theme-card.tsx
 #: app/routes/($lang)._main._index/components/home-tag-list.tsx
 #: app/routes/($lang)._main.themes._index/components/theme-hero.tsx
@@ -17640,6 +17905,10 @@ msgstr "今日主题"
 #: app/routes/($lang).my._index/components/works-settings.tsx
 msgid "年齢制限"
 msgstr "年龄限制"
+
+#: app/routes/($lang).generation_.studio/components/studio-page.tsx
+msgid "3D の素材を読み込んでいます。少し待ってからもう一度押してください"
+msgstr "正在加载 3D 素材。请稍等片刻后再试一次"
 
 #: app/routes/($lang)._main.plus._index/utils/to-pass-features.ts
 msgid "同時に{concurrentTasks}件まで生成"
@@ -17757,6 +18026,10 @@ msgstr "可以使用金币向喜欢的创作者方案发起约稿。"
 msgid "ガチャ好き"
 msgstr "扭蛋爱好者"
 
+#: app/routes/($lang).generation_.studio/utils/studio-catalog.ts
+msgid "本"
+msgstr "书"
+
 #: app/routes/($lang)._main.plus.success/route.tsx
 msgid "Aipictors+ へのご登録ありがとうございます。プランはもう使えます。"
 msgstr "感谢你订阅 Aipictors+。方案已生效，现在每次点击可生成 4 张。"
@@ -17855,6 +18128,10 @@ msgstr "服装与角色"
 msgid "「{modelName}」を選択しました"
 msgstr "已选择“{modelName}”"
 
+#: app/routes/($lang).generation_.studio/components/studio-asset-panel.tsx
+msgid "オブジェクト"
+msgstr "物体"
+
 #: app/routes/($lang)._main.models.u.$id/route.tsx
 msgctxt "meta"
 msgid "モデル"
@@ -17895,6 +18172,10 @@ msgstr "请输入链接名称"
 #: app/routes/($lang)._main.new.image/components/post-form-item-tags.tsx
 msgid "タグの自動生成に失敗しました"
 msgstr "标签生成失败"
+
+#: app/routes/($lang).generation_.studio/components/studio-preview-strip.tsx
+msgid "領域（セグメント）"
+msgstr "区域（分割）"
 
 #: app/components/leave-survey-fields.tsx
 msgid "必須の質問にすべて答えて、詳しい内容を書いてください"
@@ -17992,6 +18273,10 @@ msgstr "已购买高级金币"
 #: app/routes/($lang)._main.posts.$post._index/components/sticker-dialog-options.tsx
 msgid "ページ表示"
 msgstr "分页显示"
+
+#: app/routes/($lang).generation_.studio/components/studio-generate-panel.tsx
+msgid "構図の強さ"
+msgstr "构图强度"
 
 #: app/routes/($lang).settings.advertisements/_components/setting-advertisements-form.tsx
 msgid "広告画像"
@@ -18150,6 +18435,7 @@ msgstr "免费也能生成吗？"
 #: app/components/model-library/model-library-upload-panel.tsx
 #: app/components/mosaic-editor.tsx
 #: app/routes/($lang)._main.new.image/components/text-editor.tsx
+#: app/routes/($lang).generation_.studio/components/studio-toolbar.tsx
 msgid "やり直す"
 msgstr "重做"
 
@@ -18203,6 +18489,9 @@ msgid "クレジットカードは不要です。プランは月 480 円（{pric
 msgstr "无需信用卡。方案低至每月 480 日元（{price}），首月半价。"
 
 #: app/routes/($lang)._main.plus._index/components/pass-plan-description.tsx
+#: app/routes/($lang).generation_.studio/components/studio-layer-detail.tsx
+#: app/routes/($lang).generation_.studio/components/studio-mode-tabs.tsx
+#: app/routes/($lang).generation_.studio/components/studio-preview-strip.tsx
 msgid "準備中"
 msgstr "即将推出"
 
@@ -18320,6 +18609,10 @@ msgstr "有发布和交流的地方"
 msgid "投稿された作品は審査させていただき、各VTuber賞を授与させていただきます！運営で審査させていただき最優秀賞の作品には、1万円分のAmazonギフト券をプレゼントさせていただきます！"
 msgstr "我们将对发布的作品进行评审，并颁发各项VTuber奖！经运营评审获得最优秀奖的作品，将获赠价值1万日元的Amazon礼品卡！"
 
+#: app/routes/($lang).generation_.studio/components/studio-mode-tabs.tsx
+msgid "3Dスタジオ"
+msgstr "3D 工作室"
+
 #: app/components/work/work-promotion.tsx
 msgid "ここにあなたの作品を宣伝"
 msgstr "在这里推广你的作品"
@@ -18383,6 +18676,11 @@ msgstr "已按文件名排序"
 msgid "キャラクター・タグ・モデルごとに、人気作品の呪文を集計しています"
 msgstr "我们按角色、标签、模型统计了热门作品的提示词"
 
+#: app/routes/($lang).generation_.studio/components/studio-asset-panel.tsx
+#: app/routes/($lang).generation_.studio/components/studio-page.tsx
+msgid "人物は {maxStudioPeople} 人まで置けます"
+msgstr "最多可放置 {maxStudioPeople} 个人物"
+
 #: app/config.ts
 msgctxt "meta"
 msgid "You can configure your account settings"
@@ -18417,6 +18715,10 @@ msgstr "公开约稿 | Aipictors"
 #: app/routes/($lang)._main._index/components/home-notification-lists.tsx
 msgid "まだ通知はありません"
 msgstr "还没有通知"
+
+#: app/routes/($lang).generation_.studio/components/studio-layer-detail.tsx
+msgid "立ちに戻す"
+msgstr "恢复站立"
 
 #: app/routes/($lang).requests.$request/route.tsx
 msgid "実績から外しました"
@@ -18917,6 +19219,10 @@ msgstr "设为私密"
 msgid "取り込みを開始できませんでした"
 msgstr "无法开始导入"
 
+#: app/routes/($lang).generation_.studio/utils/studio-catalog.ts
+msgid "モニター"
+msgstr "显示器"
+
 #: app/routes/($lang)._main.plus._index/components/pass-plan-description.tsx
 msgid "特典をすべて見る"
 msgstr "查看全部权益"
@@ -18945,6 +19251,10 @@ msgstr "回关"
 #: app/routes/($lang).generation._index/components/task-view/generation-thumbnail-columns-buttons.tsx
 msgid "表示列数"
 msgstr "显示列数"
+
+#: app/routes/($lang).generation_.studio/components/studio-layer-detail.tsx
+msgid "今はプロンプトの最後に足します"
+msgstr "目前会添加到提示词的末尾"
 
 #. placeholder {0}: props.worksCount.toLocaleString()
 #. placeholder {1}: start.toLocaleString()
@@ -19704,6 +20014,10 @@ msgstr "无法恢复"
 msgid "採点のみ"
 msgstr "仅评分"
 
+#: app/routes/($lang).generation_.studio/components/studio-page.tsx
+msgid "領域"
+msgstr "区域"
+
 #: app/routes/($lang)._main.new.text/route.tsx
 msgid "下書きを自動保存しました"
 msgstr "草稿已自动保存"
@@ -20040,6 +20354,10 @@ msgstr "支持创作者"
 msgid "デフォルトのスタンプ"
 msgstr "默认贴纸"
 
+#: app/routes/($lang).generation_.studio/components/studio-toolbar.tsx
+msgid "回転"
+msgstr "旋转"
+
 #: app/routes/($lang)._main.generation.about/components/generation-about-plan-section.tsx
 msgid "もっと生成するならプランがおすすめ"
 msgstr "订阅方案，生成更多"
@@ -20052,6 +20370,10 @@ msgstr "查看金币余额"
 msgctxt "Favorite tags"
 msgid "お気に入りタグの管理"
 msgstr "管理收藏标签"
+
+#: app/routes/($lang).generation_.studio/utils/studio-catalog.ts
+msgid "一人掛けソファ"
+msgstr "单人沙发"
 
 #: app/routes/($lang)._main.help._index/components/help-quick-facts.tsx
 msgid "その日の 24 時（日本時間）に失効。翌日に持ち越せない"
@@ -20174,6 +20496,10 @@ msgctxt "4th anniversary stats"
 msgid "2025年（7〜12月）"
 msgstr "2025年（7～12月）"
 
+#: app/routes/($lang).generation_.studio/utils/studio-catalog.ts
+msgid "小物"
+msgstr "小物件"
+
 #: app/routes/($lang).events.aipictors-4th-anniversary/route.tsx
 msgid "生成（累計）"
 msgstr "生成（累计）"
@@ -20220,6 +20546,10 @@ msgstr "可以选择是否公开生成图片时使用的提示词和模型。"
 msgid "センシティブな画像をぼかして表示する設定があります。"
 msgstr "可以将敏感图片模糊显示。"
 
+#: app/routes/($lang).generation_.studio/components/studio-camera-panel.tsx
+msgid "焦点距離"
+msgstr "焦距"
+
 #: app/routes/($lang).settings._index/utils/settings-search.ts
 msgid "R18G作品を表示する"
 msgstr "显示 R18G 作品"
@@ -20251,6 +20581,10 @@ msgstr "直接发布"
 #: app/routes/($lang)._main.pictor-chan.license/route.tsx
 msgid "性的に露骨な表現・過度に暴力的な表現・誹謗中傷・政治や宗教の活動などには使えません。"
 msgstr "不得用于露骨的性内容、过度暴力的内容、诽谤中伤、政治或宗教活动等。"
+
+#: app/routes/($lang).generation_.studio/components/studio-page.tsx
+msgid "3D の素材を読み込めませんでした。通信を確かめて、画面を開き直してください"
+msgstr "无法加载 3D 素材。请检查网络并重新打开页面"
 
 #: app/lib/generation-sampler.ts
 msgid "細かいが少し時間がかかる"
@@ -20663,6 +20997,10 @@ msgstr "缩略图生成失败"
 msgid "月を選択"
 msgstr "选择月份"
 
+#: app/routes/($lang).generation_.studio/components/studio-layer-detail.tsx
+msgid "描いたときのカメラ"
+msgstr "绘制时的相机"
+
 #. placeholder {0}: next.hours
 #. placeholder {1}: next.minutes
 #: app/routes/($lang).generation._index/components/submission-view/generation-coin-shortage-dialog.tsx
@@ -20672,6 +21010,10 @@ msgstr "保持免费的话，再过{0}小时{1}分钟就能获得100金币（可
 #: app/components/genre-works/genre-works-config.ts
 msgid "プロンプトは見られますか？"
 msgstr "可以查看提示词吗？"
+
+#: app/routes/($lang).generation_.studio/components/studio-layer-detail.tsx
+msgid "オーバーレイ"
+msgstr "叠加"
 
 #: app/routes/($lang).requests.$request/route.tsx
 msgid "通報の理由（運営だけが見ます）"
@@ -21016,6 +21358,10 @@ msgstr "实际显示效果示例"
 msgid "企画を探す・並べ替え"
 msgstr "查找与排序"
 
+#: app/routes/($lang).generation_.studio/components/studio-layer-detail.tsx
+msgid "描画は生成する画像の枠に重ねて描きます。線画を生成の形に使うのは準備中で、今は「線画ガイド」で確かめるだけです"
+msgstr "绘画将叠加在生成的图片框上。将线稿用于生成形状的功能正在准备中，目前只能通过“线稿参考”查看"
+
 #: app/routes/($lang).requests.open._index/route.tsx
 msgid "描いてほしい絵を"
 msgstr "把想约的图"
@@ -21293,6 +21639,10 @@ msgstr "还没有记录。来争当第一名吧！"
 msgid "あと{hours}時間{minutes}分（月曜0時）で枠が戻ります"
 msgstr "还有{hours}小时{minutes}分（周一0点）即可恢复额度"
 
+#: app/routes/($lang).generation_.studio/components/studio-layer-detail.tsx
+msgid "この素材は見つかりませんでした"
+msgstr "未找到此素材"
+
 #: app/components/coin-help-dialog.tsx
 msgid "コインの種類、pt の計算、ランキングや使い道をまとめて確認できます。"
 msgstr "一站式了解金币的种类、pt 计算方式、排行榜和用途。"
@@ -21410,6 +21760,7 @@ msgstr "AI 小说"
 msgid "順位なし"
 msgstr "无排名"
 
+#: app/routes/($lang).generation_.studio/components/studio-layer-detail.tsx
 #: app/routes/($lang).generation._index/components/scene-3d/scene-3d-character-panel.tsx
 msgid "男の子"
 msgstr "男孩"
@@ -21463,6 +21814,10 @@ msgstr "每日生成"
 #: app/routes/($lang).generation._index/utils/find-generation-submit-block.ts
 msgid "無料の出力サイズは 2048×2048（約4メガピクセル）までです。プランに入ると、このまま大きいサイズで生成できます。"
 msgstr "免费输出尺寸最大为2048×2048（约400万像素）。加入方案后，即可直接以此大尺寸进行生成。"
+
+#: app/routes/($lang).generation_.studio/components/studio-toolbar.tsx
+msgid "スナップ"
+msgstr "吸附"
 
 #: app/routes/($lang).generation._index/components/task-view/generation-task-list-actions.tsx
 msgid "選んだ画像をまとめて投稿"
@@ -21525,6 +21880,8 @@ msgstr "其他"
 
 #: app/routes/($lang)._main.stickers._index/components/sticker-layer-list.tsx
 #: app/routes/($lang)._main.stickers._index/components/sticker-mobile-panel.tsx
+#: app/routes/($lang).generation_.studio/components/studio-mobile-sheet.tsx
+#: app/routes/($lang).generation_.studio/components/studio-page.tsx
 msgid "レイヤー"
 msgstr "图层"
 
@@ -21666,6 +22023,10 @@ msgstr "有 {0} 条来自 Aipictors 运营团队的通知"
 msgid "100件"
 msgstr "100件"
 
+#: app/routes/($lang).generation_.studio/utils/studio-catalog.ts
+msgid "小さな植物"
+msgstr "小型植物"
+
 #: app/components/sensitive/sensitive-age-gate.tsx
 #: app/routes/($lang)._main._index/components/home-header-content-toggle.tsx
 #: app/routes/($lang).r._index/components/sensitive-display-settings.tsx
@@ -21780,6 +22141,10 @@ msgstr "我的主页"
 #: app/routes/($lang)._main.pictor-chan._index/components/pictor-chan-profile.tsx
 msgid "じゃがいも"
 msgstr "土豆"
+
+#: app/routes/($lang).generation_.studio/components/studio-layer-detail.tsx
+msgid "領域（マスク）"
+msgstr "区域（蒙版）"
 
 #: app/routes/($lang).generation._index/components/submission-view/generation-gemini-limit-dialog.tsx
 msgid "ほかのモデルは今まで通りフリーコインで作れます"
@@ -22007,6 +22372,10 @@ msgstr "复制高频词"
 msgid "応援コイン受け取り"
 msgstr "收取应援金币"
 
+#: app/routes/($lang).generation_.studio/components/studio-layer-detail.tsx
+msgid "生成に使用（領域として渡す）"
+msgstr "用于生成（作为区域传入）"
+
 #: app/components/gallery-header.tsx
 msgid "ギャラリー"
 msgstr "画廊"
@@ -22061,6 +22430,10 @@ msgstr "编辑提示词"
 #: app/routes/($lang)._main.help._index/components/help-sections.ts
 msgid "みんなのスタンプを保存して使える"
 msgstr "保存并使用他人的贴纸"
+
+#: app/routes/($lang).generation_.studio/utils/studio-catalog.ts
+msgid "岩"
+msgstr "岩石"
 
 #: app/routes/($lang)._main.plus._index/route.tsx
 msgctxt "Choose your plan"
@@ -22120,6 +22493,7 @@ msgstr "请刷新后再试。"
 msgid "Aipictors（AIピクターズ）- AIイラスト・AI画像の投稿・生成サイト"
 msgstr "Aipictors - AI 插画与图片发布及生成网站"
 
+#: app/routes/($lang).generation_.studio/components/studio-recent-results.tsx
 #: app/routes/($lang).generation._index/components/generation-view/generation-sidebar-recent-history.tsx
 msgid "この生成結果を表示"
 msgstr "查看此生成结果"
@@ -22419,6 +22793,7 @@ msgstr "AI 评分月排行榜"
 msgid "現在アクセスしている端末のIPアドレスや地理的情報を表示します。"
 msgstr "显示当前访问设备的 IP 地址和地理信息。"
 
+#: app/routes/($lang).generation_.studio/components/studio-camera-panel.tsx
 #: app/routes/($lang).generation._index/components/scene-3d/scene-3d-editor.tsx
 msgid "傾き"
 msgstr "倾斜"
@@ -22842,6 +23217,10 @@ msgstr "请选择不超过 {maxImageSizeLabel} 的图片"
 msgid "どんな作品を、どれくらい投稿していましたか"
 msgstr "发布过什么样的作品，频率如何？"
 
+#: app/routes/($lang).generation_.studio/components/studio-layer-panel.tsx
+msgid "素材からシーン・人物・物を置いてください"
+msgstr "请从素材中放置场景、人物或物品"
+
 #: app/routes/($lang).generation._index/components/generation-info-only-card.tsx
 msgid "この設定を生成画面に戻す"
 msgstr "将此设置应用于生成界面"
@@ -22902,6 +23281,10 @@ msgstr "即将退出登录，几秒钟后将跳转至首页"
 #: app/components/mosaic-editor.tsx
 msgid "やり直す（Ctrl+Shift+Z）"
 msgstr "重做（Ctrl+Shift+Z）"
+
+#: app/routes/($lang).generation_.studio/components/studio-scene-menu.tsx
+msgid "今のシーンは自動でも保存しています。次に開いたときは続きから始まります"
+msgstr "当前场景也会自动保存。下次打开时将从此处继续"
 
 #: app/routes/($lang)._main.generation.about/components/generation-about-page.tsx
 msgid "スマホ対応！"
@@ -23386,6 +23769,10 @@ msgstr "{date}的 R18 主题一览与 AI 插画"
 msgid "準備中…"
 msgstr "准备中…"
 
+#: app/routes/($lang).generation_.studio/utils/studio-catalog.ts
+msgid "フロアライト"
+msgstr "落地灯"
+
 #: app/routes/($lang).settings.muted.users/components/mute-setting.tsx
 msgid "ミュートしたユーザのコメントを表示する"
 msgstr "显示已静音用户的评论"
@@ -23399,6 +23786,10 @@ msgstr "从关键词中选择"
 #: app/routes/($lang)._main.new.image/components/post-form-item-model.tsx
 msgid "モデル名は50文字までです"
 msgstr "模型名称最多 50 个字符"
+
+#: app/routes/($lang).generation_.studio/utils/studio-catalog.ts
+msgid "机"
+msgstr "桌子"
 
 #: app/routes/($lang)._main.themes.proposals.new/route.tsx
 msgid "この日はもうお題が決まっています。別の日を選んでください。"
@@ -23474,6 +23865,11 @@ msgstr "付费约稿条款"
 #: app/components/feed-load-error.tsx
 msgid "読み直す"
 msgstr "重试"
+
+#: app/routes/($lang).generation_.studio/components/studio-asset-panel.tsx
+#: app/routes/($lang).generation_.studio/components/studio-scene-menu.tsx
+msgid "シーン"
+msgstr "场景"
 
 #: app/routes/($lang).generation._index/components/generation-side-tabs-view/generation-side-tabs-view.tsx
 #: app/routes/($lang).generation._index/components/generation-view/generation-mobile-view.tsx
@@ -23613,6 +24009,7 @@ msgstr "每年一次性支付 ¥{yearlyPrice}（含税）{yearlyUsd}"
 msgid "ランキング一覧"
 msgstr "全部排行榜"
 
+#: app/routes/($lang).generation_.studio/components/studio-camera-panel.tsx
 #: app/routes/($lang).generation._index/components/scene-3d/scene-3d-editor.tsx
 msgctxt "Side"
 msgid "横"
@@ -23736,6 +24133,7 @@ msgstr "你可以在 Aipictors 管理你的账号信息"
 
 #: app/components/app/app-not-found-page.tsx
 #: app/routes/($lang)._main.pictor-chan._index/components/pictor-chan-profile.tsx
+#: app/routes/($lang).generation_.studio/components/studio-layer-detail.tsx
 #: app/routes/($lang).generation._index/components/scene-3d/scene-3d-character-panel.tsx
 msgid "女の子"
 msgstr "女孩"
@@ -23777,6 +24175,10 @@ msgstr "原创性"
 #: app/routes/($lang)._main.themes.proposals._index/components/theme-proposal-note-edit-dialog.tsx
 msgid "採用・不採用が決まる前の提案だけ編集できます。"
 msgstr "仅在决定采纳或拒绝前的提案可以编辑。"
+
+#: app/routes/($lang).generation_.studio/components/studio-scene-menu.tsx
+msgid "名前を付けて保存（このブラウザ）"
+msgstr "另存为（此浏览器）"
 
 #: app/routes/($lang)._main.new.image/components/post-form-item-bot-grading.tsx
 msgid "AIが作品を見て、コメントと点数を付けます。投稿の数分後に作品ページに出ます"
@@ -24045,6 +24447,10 @@ msgstr "霓虹未来都市"
 #: app/components/official-badge.tsx
 msgid "モデレーター"
 msgstr "管理员"
+
+#: app/routes/($lang).generation_.studio/utils/studio-catalog.ts
+msgid "丸テーブル"
+msgstr "圆桌"
 
 #: app/routes/($lang).settings.sticker/components/my-sticker-dialog.tsx
 msgid "タイトル・タグを編集"
@@ -24630,6 +25036,10 @@ msgstr "用碎片兑换奖品"
 msgid "ちょっとした記録"
 msgstr "一些小记录"
 
+#: app/routes/($lang).generation_.studio/utils/studio-catalog.ts
+msgid "何もない"
+msgstr "无"
+
 #: app/routes/($lang).generation._index/components/generation-view/generation-mobile-view.tsx
 msgid "履歴・生成中 {runningCount}"
 msgstr "历史记录、生成中 {runningCount}"
@@ -24790,9 +25200,18 @@ msgstr "每日主题已更新。根据今天的主题创作并分享你的 AI �
 msgid "開催予定のイベント・企画"
 msgstr "即将举办的活动、企划"
 
+#: app/routes/($lang).generation_.studio/utils/studio-catalog.ts
+msgid "円柱"
+msgstr "圆柱体"
+
 #: app/routes/($lang)._main.posts.$post._index/components/work-article-badges.tsx
 msgid "AIウィークリー入賞"
 msgstr "AI 评分周榜获奖"
+
+#. placeholder {0}: Math.round(width * 1000)
+#: app/routes/($lang).generation_.studio/components/studio-toolbar.tsx
+msgid "太さ {0}"
+msgstr "粗细 {0}"
 
 #: app/components/achievements/achievement-settings-card.tsx
 msgid "プロフィールに実績を表示しない"
@@ -25415,6 +25834,10 @@ msgstr "图片 / 视频"
 msgid "「画像から生成」の画像があるときは使われません"
 msgstr "有“以图生图”的图片时不会被使用"
 
+#: app/routes/($lang).generation_.studio/utils/studio-catalog.ts
+msgid "学習椅子"
+msgstr "学习椅"
+
 #: app/routes/($lang)._main.promotion._index/components/promotion-guide-page.tsx
 msgid "トップのお知らせのすぐ下（見本）。宣伝の作品は先頭に<0/>の印付きで並びます"
 msgstr "首页公告正下方（示例）。推广的作品将排列在最前面，并带有<0/>标记"
@@ -25688,6 +26111,10 @@ msgstr "已达成成就"
 msgid "50件"
 msgstr "50 件"
 
+#: app/routes/($lang).generation_.studio/components/studio-layer-detail.tsx
+msgid "割り当てるプロンプト"
+msgstr "分配的提示词"
+
 #: app/routes/($lang)._main.help._index/components/help-sections.ts
 msgid "混んでいるときはプランの順に生成されるので、無料では待ちが長くなることがあります。画面を更新しても変わらないときは、障害が起きていないかこのページの「困ったときは」にある稼働状況ページとお知らせを見てください。失敗した分のコインは使われません。"
 msgstr "繁忙时会按方案处理生成请求，因此免费用户可能需要等待更久。如果刷新后仍无改善，请查看帮助首页“需要帮助？”中的服务状态页面和公告。生成失败的图片不消耗金币。"
@@ -25900,6 +26327,10 @@ msgstr "点击即可发送"
 msgid "別の作品を見る"
 msgstr "换一批"
 
+#: app/routes/($lang).generation_.studio/components/studio-page.tsx
+msgid "この構図で生成"
+msgstr "使用此构图生成"
+
 #: app/routes/($lang)._main.themes.new/route.tsx
 msgctxt "meta"
 msgid "お題を立てる"
@@ -25931,6 +26362,10 @@ msgstr "前、后"
 #: app/routes/($lang)._main.help._index/components/help-sections.ts
 msgid "R15・R18・R18G を表示するかは、設定 → 表示するコンテンツ で選べます。苦手なタグはタグのミュートで隠せます。"
 msgstr "在“设置 → 内容”中选择是否显示 R15、R18 和 R18G。不想看到的标签可以静音。"
+
+#: app/routes/($lang).generation_.studio/utils/studio-catalog.ts
+msgid "冷蔵庫"
+msgstr "冰箱"
 
 #: app/routes/($lang).requests.my-plans/route.tsx
 msgid "下書きで保存"
@@ -26763,6 +27198,10 @@ msgstr "已转为非公开，无法使用"
 msgid "エラーで生成が失敗する"
 msgstr "报错导致生成失败"
 
+#: app/routes/($lang).generation_.studio/components/studio-scene-menu.tsx
+msgid "保存できませんでした。ブラウザの保存容量が足りません（背景の画像を外すと保存できることがあります）"
+msgstr "无法保存。浏览器存储空间不足（移除背景图片可能会成功保存）"
+
 #: app/components/pictor-run/pictor-run-wardrobe.ts
 msgid "てんしのわ"
 msgstr "光环"
@@ -26993,6 +27432,10 @@ msgstr "如果方便的话，请具体告诉我们你的担忧"
 msgid "今日のお題はなにかな？"
 msgstr "今天的主题是什么呢？"
 
+#: app/routes/($lang).generation_.studio/components/studio-layer-detail.tsx
+msgid "性別（人数のタグに使います）"
+msgstr "性别（用于人数标签）"
+
 #: app/components/crop-image-field.tsx
 msgid "アニメーション画像はアニメーションのまま登録します（切り抜きはできません）"
 msgstr "动图将按原样添加（无法裁剪）"
@@ -27042,6 +27485,14 @@ msgstr "）。"
 #: app/components/home-footer.tsx
 msgid "開催予定の企画"
 msgstr "即将开始的活动"
+
+#: app/routes/($lang).generation_.studio/components/studio-layer-panel.tsx
+msgid "ロックを外す"
+msgstr "解锁"
+
+#: app/routes/($lang).generation_.studio/components/studio-page.tsx
+msgid "人物を置くと、関節を曲げられます"
+msgstr "放置人物后，可以弯曲其关节"
 
 #: app/components/gallery-search-filters.tsx
 #: app/routes/($lang)._main.search/components/search-users-panel.tsx
@@ -27632,6 +28083,10 @@ msgctxt "gacha-prize"
 msgid "ひまわり"
 msgstr "向日葵"
 
+#: app/routes/($lang).generation_.studio/components/studio-layer-detail.tsx
+msgid "ブレンド"
+msgstr "混合"
+
 #. placeholder {0}: props.compat.label
 #: app/routes/($lang).generation._index/components/config-view/generation-lora-section.tsx
 msgid "{0}用"
@@ -27810,6 +28265,10 @@ msgctxt "gacha-prize"
 msgid "ソーダ色の輪をめぐる輪切りのレモンと泡"
 msgstr "环绕苏打色圆环的柠檬片与气泡"
 
+#: app/routes/($lang).generation_.studio/components/studio-layer-detail.tsx
+msgid "高さ（床から）"
+msgstr "高度（距地面）"
+
 #: app/utils/leave-survey.ts
 msgid "移る先のサービス名と、そちらを選んだ理由を教えてください"
 msgstr "请告诉我们你要改用的服务名称，以及选择该服务的原因"
@@ -27844,6 +28303,11 @@ msgstr "最多只能显示最近约 1,000 条通知"
 #: app/components/pictor-run/pictor-run-overlay.tsx
 msgid "あと {0}m"
 msgstr "还剩 {0}m"
+
+#: app/routes/($lang).generation_.studio/components/studio-asset-panel.tsx
+#: app/routes/($lang).generation_.studio/components/studio-layer-detail.tsx
+msgid "背景の画像"
+msgstr "背景图片"
 
 #: app/routes/($lang).events.$event._index/route.tsx
 msgctxt "Soon"
@@ -27989,6 +28453,10 @@ msgstr "加载失败，请稍后重试。"
 msgid "事業内容"
 msgstr "业务内容"
 
+#: app/routes/($lang).generation_.studio/components/studio-generate-panel.tsx
+msgid "人物か物を置くと、構図を固定できます"
+msgstr "放置人物或物品后，可以固定构图"
+
 #. placeholder {0}: crowd.lobby
 #: app/components/pictor-run/pictor-run-overlay.tsx
 msgid "ロビー {0}人"
@@ -28010,6 +28478,10 @@ msgstr "暂未发布任何作品。发布作品后即可创建系列。"
 #: app/routes/($lang)._main.pictor-chan._index/components/pictor-chan-profile.tsx
 msgid "ぴくたーちゃんと話そう"
 msgstr "和 Pictor-chan 聊天吧"
+
+#: app/routes/($lang).generation_.studio/components/studio-camera-panel.tsx
+msgid "左"
+msgstr "左"
 
 #: app/components/book-reader/book-reader-styles.ts
 msgctxt "paper"
@@ -28065,6 +28537,7 @@ msgstr "示例：1girl, smile, cherry blossoms, masterpiece"
 msgid "AIイラスト・AIフォト・AI小説を投稿できます"
 msgstr "可以发布AI插画、AI照片和AI小说"
 
+#: app/routes/($lang).generation_.studio/components/studio-layer-detail.tsx
 #: app/routes/($lang).generation._index/components/scene-3d/scene-3d-editor.tsx
 msgid "左右"
 msgstr "左右"
@@ -28376,6 +28849,10 @@ msgstr "确认收稿"
 #: app/routes/($lang).settings.creator-rewards/components/creator-rewards-page.tsx
 msgid "取り消し"
 msgstr "已取消"
+
+#: app/routes/($lang).generation_.studio/components/studio-recent-results.tsx
+msgid "生成画面で履歴を見る"
+msgstr "在生成页面查看历史记录"
 
 #: app/components/genre-works/genre-works-config.ts
 #: app/routes/($lang)._main.search/components/search-explore.tsx
@@ -28700,6 +29177,10 @@ msgstr "可以把它们隐藏"
 msgid "最近使用"
 msgstr "最近使用"
 
+#: app/routes/($lang).generation_.studio/utils/studio-catalog.ts
+msgid "家具"
+msgstr "家具"
+
 #: app/routes/($lang)._main._index/components/follow-tags-feed-contents.tsx
 #: app/routes/($lang)._main.new.image/components/image-generation-selector-dialog.tsx
 #: app/routes/($lang)._main.posts.$post._index/components/sticker-publish-fields.tsx
@@ -28753,6 +29234,10 @@ msgstr "没有符合条件的模型"
 #: app/components/plan-upsell/member-limit-upsell.tsx
 msgid "同時に{concurrentTasks}本まで"
 msgstr "最多同时进行{concurrentTasks}个"
+
+#: app/routes/($lang).generation_.studio/components/studio-generate-panel.tsx
+msgid "人物ごとの「割り当てるプロンプト」は、その人の範囲だけに効かせます"
+msgstr "每个人物的“分配的提示词”仅在该人物范围内生效"
 
 #: app/routes/($lang)._main.new.image/components/post-form-item-draggable-images.tsx
 msgid "{maxSizeLabel}以内の画像を選択してください"
@@ -28956,6 +29441,7 @@ msgstr "如果列表中没有你的模型，输入名称即可添加。添加的
 msgid "はい。設定 → アカウント → ユーザー ID から変えられます。半角英字を 1 文字以上含め、英数字と「_」「-」が使えます。ユーザーページの URL（/users/ID）も変わります。"
 msgstr "可以，在“设置 → 账号 → 用户 ID”中更改。至少包含一个字母；可使用字母、数字、“_”和“-”。你的个人主页 URL（/users/ID）也会随之改变。"
 
+#: app/routes/($lang).generation_.studio/components/studio-page.tsx
 #: app/routes/($lang).generation._index/utils/request-generation-submit.ts
 msgid "生成ボタンが見つかりません。画面を更新してください。"
 msgstr "找不到生成按钮。请刷新页面。"
@@ -29336,6 +29822,7 @@ msgstr "还没有解锁任何成就"
 msgid "報告いたしました、ご協力ありがとうございます。"
 msgstr "已提交举报，感谢你的协助。"
 
+#: app/routes/($lang).generation_.studio/components/studio-layer-detail.tsx
 #: app/routes/($lang).generation._index/components/config-view/generation-config-reference-image.tsx
 msgid "参照画像"
 msgstr "参考图片"
@@ -29457,9 +29944,21 @@ msgstr "适合用作图标的正方形标志。"
 msgid "貢献度ランキングの読み込みに失敗しました"
 msgstr "贡献度排行榜加载失败"
 
+#: app/routes/($lang).generation_.studio/components/studio-preview-strip.tsx
+msgid "ポーズ（人物）"
+msgstr "姿势（人物）"
+
+#: app/routes/($lang).generation_.studio/components/studio-layer-detail.tsx
+msgid "不透明度"
+msgstr "不透明度"
+
 #: app/routes/($lang)._main._index/components/home-view-mode-toggles.tsx
 msgid "ページごとに表示"
 msgstr "分页"
+
+#: app/routes/($lang).generation_.studio/components/studio-page.tsx
+msgid "手足（白い点）をドラッグして曲げます"
+msgstr "拖动手脚（白点）使其弯曲"
 
 #: app/routes/($lang).events.aipictors-4th-anniversary/anniversary-4th-labels.ts
 msgctxt "4th anniversary stats"
@@ -29494,6 +29993,12 @@ msgstr "尖顶帽"
 #: app/routes/($lang)._main.posts.$post.draft/components/draft-work-article.tsx
 msgid "スタイル"
 msgstr "风格"
+
+#: app/routes/($lang).generation_.studio/components/studio-asset-panel.tsx
+#: app/routes/($lang).generation_.studio/components/studio-page.tsx
+#: app/routes/($lang).generation_.studio/utils/studio-catalog.ts
+msgid "人物"
+msgstr "人物"
 
 #. placeholder {0}: summary.suggested
 #: app/routes/($lang)._main.new.image/components/post-form-auto-mosaic-bar.tsx
@@ -29620,6 +30125,7 @@ msgstr "“{0}”的搜索结果"
 
 #: app/routes/($lang)._main.pictor-chan._index/components/pictor-chan-profile.tsx
 #: app/routes/($lang).events.aipictors-4th-anniversary/route.tsx
+#: app/routes/($lang).generation_.studio/components/studio-layer-panel.tsx
 msgid "下へ"
 msgstr "向下滚动"
 
@@ -29759,6 +30265,10 @@ msgstr "点赞设为匿名"
 msgid "R18 の募集は年齢を確認した人にだけ表示されます。報酬は現金の対象外です"
 msgstr "R18 的征稿仅对确认年龄的用户可见，并且不支持现金奖励"
 
+#: app/routes/($lang).generation_.studio/components/studio-preview-strip.tsx
+msgid "線画ガイド"
+msgstr "线稿参考"
+
 #: app/routes/($lang)._main.posts.$post._index/hooks/use-premium-checkout-confirmation.ts
 msgid "購入内容の反映に失敗しました。再読み込み後も反映されない場合はお問い合わせください。"
 msgstr "购买内容同步失败。如果刷新后仍未同步，请联系支持团队。"
@@ -29823,6 +30333,10 @@ msgstr "此记录不支持带参考图重试。"
 #: app/routes/($lang)._main.support.chat/components/support-desk.tsx
 msgid "AI サポート"
 msgstr "AI 客服"
+
+#: app/routes/($lang).generation_.studio/utils/studio-catalog.ts
+msgid "カップ"
+msgstr "杯子"
 
 #: app/components/coin-help-content.tsx
 msgid "プレミアムコインは購入して増やせるコインです。画像生成や応援に使えます（推しはフリーコインと同じく、ユーザーへの推しに使えます）。生成時はフリーコインを先に消費し、足りない分だけプレミアムコインが使われます。"
@@ -30092,6 +30606,10 @@ msgstr "收到的应援金币、应援你的用户及应援接收设置"
 msgid "モデルを読み込めませんでした"
 msgstr "无法加载模型"
 
+#: app/routes/($lang).generation_.studio/components/studio-scene-menu.tsx
+msgid "「{trimmed}」をこのブラウザに保存しました"
+msgstr "已将“{trimmed}”保存到此浏览器"
+
 #: app/routes/($lang)._main.plus._index/components/plus-comparison-table.tsx
 msgid "動画投稿（1本 / 1日合計）"
 msgstr "视频发布（每个 / 每天合计）"
@@ -30212,6 +30730,14 @@ msgstr "钻石"
 #: app/routes/($lang)._main.plus._index/components/plus-coin-uses.tsx
 msgid "作品の宣伝枠"
 msgstr "作品推广位"
+
+#: app/routes/($lang).generation_.studio/components/studio-layer-panel.tsx
+msgid "ロックする"
+msgstr "锁定"
+
+#: app/routes/($lang).generation_.studio/components/studio-mode-tabs.tsx
+msgid "画像から構図"
+msgstr "从图片提取构图"
 
 #: app/components/support-super-chat.tsx
 msgid "クリエイター報酬とは"
@@ -30375,6 +30901,10 @@ msgstr "付费方案：每次 4 张 = {0} 金币；免费：{1} 张 = {2} 金币
 msgid "グラビアからアニメ系まで！"
 msgstr "从写真到动漫风格！"
 
+#: app/routes/($lang).generation_.studio/components/studio-layer-detail.tsx
+msgid "関節"
+msgstr "关节"
+
 #: app/components/seo-hubs/seo-hub-view.tsx
 msgid "このモデルでよく描かれるもの"
 msgstr "热门题材"
@@ -30452,6 +30982,10 @@ msgstr "剩余 {0} 枚高级金币"
 #: app/routes/($lang).settings.discord/components/discord-link-page.tsx
 msgid "コインが失効する前に Discord の DM でお知らせします"
 msgstr "金币过期前将通过 Discord 私信通知"
+
+#: app/routes/($lang).generation_.studio/utils/studio-catalog.ts
+msgid "テレビ"
+msgstr "电视"
 
 #: app/routes/($lang).requests.open.new/route.tsx
 msgid "例）\n"
@@ -30550,6 +31084,10 @@ msgstr "要撤回这个提案吗？"
 msgid "サイトの稼働状況のページと、お知らせを見てください。自分だけのときは、ページの再読み込み・別のブラウザ・キャッシュの削除を試してください。"
 msgstr "请查看服务状态页面和公告。如果只有你遇到问题，请尝试刷新页面、换个浏览器或清除缓存。"
 
+#: app/routes/($lang).generation_.studio/components/studio-layer-detail.tsx
+msgid "生成への反映方法"
+msgstr "如何应用于生成"
+
 #: app/routes/($lang)._main.help._index/components/help-sections.ts
 msgctxt "Browse plans"
 msgid "プランを探す"
@@ -30610,6 +31148,7 @@ msgctxt "Font"
 msgid "手書き風"
 msgstr "手写风"
 
+#: app/routes/($lang).generation_.studio/components/studio-toolbar.tsx
 #: app/routes/($lang).generation._index/components/task-view/generation-task-list-actions.tsx
 #: app/routes/($lang).generation.demonstration/components/task-view/generation-demo-task-list-actions.tsx
 #: app/routes/($lang).my._index/components/works-list.tsx
@@ -30947,6 +31486,10 @@ msgstr "收起"
 msgid "公開するにはタイトルを入力してください"
 msgstr "请输入标题以发布"
 
+#: app/routes/($lang).generation_.studio/components/studio-recent-results.tsx
+msgid "最近の生成"
+msgstr "最近的生成"
+
 #: app/routes/($lang).settings.advertisements/_components/setting-advertisements-form.tsx
 msgid "画像をアップロード"
 msgstr "上传图片"
@@ -30992,6 +31535,10 @@ msgstr "作品更新失败"
 msgid "今月、特典の対象になった紹介: {0} / {1} 人"
 msgstr "本月计入奖励的邀请：{0} / {1}"
 
+#: app/routes/($lang).generation_.studio/components/studio-generate-panel.tsx
+msgid "人物の骨格＋奥行きで、ポーズと配置を固定します"
+msgstr "使用人物骨架＋深度来固定姿势和位置"
+
 #: app/routes/($lang)._main.help._index/components/help-sections.ts
 msgid "コインの期限と、使われる順番は？"
 msgstr "金币何时过期？先使用哪种？"
@@ -31004,6 +31551,10 @@ msgstr "公开中、未开始"
 msgctxt "gacha-prize"
 msgid "夜色の輪に小さな星"
 msgstr "夜色之环上的小星星"
+
+#: app/routes/($lang).generation_.studio/components/studio-toolbar.tsx
+msgid "拡大縮小"
+msgstr "缩放"
 
 #: app/routes/($lang).events.$event._index/route.tsx
 msgid "いいねが多い参加作品"
@@ -31024,6 +31575,10 @@ msgstr "本页内容"
 #: app/routes/($lang)._main.themes.proposals.new/route.tsx
 msgid "この内容で提案する"
 msgstr "提交该提案"
+
+#: app/routes/($lang).generation_.studio/utils/studio-catalog.ts
+msgid "ラグ"
+msgstr "地毯"
 
 #: app/config.ts
 msgctxt "meta"
@@ -31445,6 +32000,10 @@ msgstr "创建和管理你的用户设置"
 msgid "お題「{0}」に参加する"
 msgstr "参加主题“{0}”"
 
+#: app/routes/($lang).generation_.studio/components/studio-layer-detail.tsx
+msgid "背景の画像は 3D の画面の後ろに出すだけで、生成には今は使いません（場所はプロンプトで伝えます）"
+msgstr "背景图片仅显示在3D画面后方，目前不会用于生成（请在提示词中描述场景）"
+
 #: app/routes/($lang).generation._index/components/scene-3d/scene-3d-editor.tsx
 msgid "曲げる所"
 msgstr "弯曲处"
@@ -31461,6 +32020,7 @@ msgstr "向官方报告此交易"
 msgid "解約する"
 msgstr "取消方案"
 
+#: app/routes/($lang).generation_.studio/components/studio-toolbar.tsx
 #: app/routes/($lang).my._index/components/my-collected-works.tsx
 #: app/routes/($lang).my._index/components/works-list.tsx
 msgid "グリッド"
@@ -31495,6 +32055,10 @@ msgstr "除文件外的信息可随时修改"
 #: app/components/model-library/model-library-import-dialog.tsx
 msgid "画像を選び直す"
 msgstr "重新选择图片"
+
+#: app/routes/($lang).generation_.studio/components/studio-asset-panel.tsx
+msgid "シーンを選ぶと、家具と人物を置いた状態から始められます（今のシーンは置き換わります）"
+msgstr "选择场景后，即可从已放置家具和人物的状态开始（将替换当前场景）"
 
 #: app/routes/($lang)._main.plus._index/components/plus-frame-showcase.tsx
 msgid "ローズゴールドの小枝"
@@ -32420,6 +32984,7 @@ msgstr "软绵绵的云朵"
 msgid "R18 の作品が含まれます。あなたは 18 歳以上ですか？"
 msgstr "包含 R18 作品。你是否已年满 18 岁？"
 
+#: app/routes/($lang).generation_.studio/components/studio-layer-detail.tsx
 #: app/routes/($lang).generation._index/components/scene-3d/scene-3d-editor.tsx
 msgid "ひねり"
 msgstr "扭曲"
@@ -32462,6 +33027,7 @@ msgstr "{0} 高级金币"
 msgid "Aipictors と過ごす"
 msgstr "与 Aipictors 共度的时光"
 
+#: app/routes/($lang).generation_.studio/components/studio-page.tsx
 #: app/utils/image-filter-utils.ts
 msgid "描画"
 msgstr "渲染"
@@ -32509,6 +33075,7 @@ msgstr "不怎么用了"
 
 #: app/routes/($lang)._main.stickers._index/components/sticker-effects-controls.tsx
 #: app/routes/($lang)._main.stickers._index/components/sticker-image-controls.tsx
+#: app/routes/($lang).generation_.studio/components/studio-layer-detail.tsx
 msgid "左右反転"
 msgstr "水平翻转"
 
@@ -32573,6 +33140,10 @@ msgstr "• 请避免修改 Logo 或更改颜色"
 #: app/utils/leave-survey.ts
 msgid "ほかのサービスより高い"
 msgstr "比其他服务贵"
+
+#: app/routes/($lang).generation_.studio/utils/studio-catalog.ts
+msgid "椅子"
+msgstr "椅子"
 
 #: app/routes/($lang).generation._index/components/generation-task-sheet-view-content.tsx
 msgid "prompt"
@@ -32660,6 +33231,10 @@ msgstr "你关注的用户的新作品会按时间顺序显示在这里，最新
 #: app/routes/($lang).events.user-events._index/route.tsx
 msgid "もうすぐ"
 msgstr "即将开始"
+
+#: app/routes/($lang).generation_.studio/utils/studio-catalog.ts
+msgid "女の子（VRoid）"
+msgstr "女孩（VRoid）"
 
 #: app/routes/($lang)._main.plus._index/components/plus-form.tsx
 msgctxt "Lite"
@@ -32997,6 +33572,7 @@ msgid "募集するにはログインしてください"
 msgstr "请登录以发布征稿"
 
 #: app/components/responsive-pagination.tsx
+#: app/routes/($lang).generation_.studio/components/studio-toolbar.tsx
 msgid "移動"
 msgstr "跳转"
 
@@ -33258,6 +33834,14 @@ msgstr "系列"
 msgctxt "meta"
 msgid "Aipictors に来たばかりのクリエイターと、まだランキングに入ったことがないクリエイターの作品だけで競う、毎日のランキングです。"
 msgstr "仅限刚来到 Aipictors 的新创作者和从未进入排行榜的创作者参加的每日排行榜。"
+
+#: app/routes/($lang).generation_.studio/components/studio-page.tsx
+msgid "レイヤーの詳細"
+msgstr "图层详情"
+
+#: app/routes/($lang).generation_.studio/components/studio-generate-panel.tsx
+msgid "プロンプト（生成画面と同じ）"
+msgstr "提示词（与生成画面相同）"
 
 #: app/components/genre-works/genre-works-config.ts
 msgid "光とレンズを書く"
@@ -33522,6 +34106,7 @@ msgstr "R18 新人排行榜"
 msgid "R18 の作品"
 msgstr "R18 作品"
 
+#: app/routes/($lang).generation_.studio/components/studio-camera-panel.tsx
 #: app/routes/($lang).generation._index/components/scene-3d/scene-3d-editor.tsx
 msgid "見下ろし"
 msgstr "俯视"
@@ -33574,6 +34159,10 @@ msgstr "历史记录详情"
 #: app/routes/($lang)._main.help._index/components/help-sections.ts
 msgid "ロビーでみんなとチャット"
 msgstr "在大厅和大家聊天"
+
+#: app/routes/($lang).generation_.studio/components/studio-camera-panel.tsx
+msgid "下"
+msgstr "下"
 
 #: app/components/plan-upsell/member-limit-upsell.tsx
 msgid "1か月後から"
@@ -33657,6 +34246,10 @@ msgstr "推荐"
 #: app/routes/($lang).events.$event._index/route.tsx
 msgid "イベントを共有する"
 msgstr "分享活动"
+
+#: app/routes/($lang).generation_.studio/utils/studio-catalog.ts
+msgid "壁"
+msgstr "墙壁"
 
 #: app/routes/($lang).generation._index/components/scene-3d/scene-3d-character-panel.tsx
 msgid "人形の並び（左から）の順にプロンプトへ入ります"
@@ -33893,6 +34486,10 @@ msgstr "例：被同事发现了账号"
 msgid "宣伝枠以外で、作品の説明に有料の商品を書いてもいい？"
 msgstr "可以在作品说明中宣传付费商品吗？"
 
+#: app/routes/($lang).generation_.studio/components/studio-layer-detail.tsx
+msgid "この人の見た目（例: silver hair, school uniform）"
+msgstr "此人的外观（例：silver hair, school uniform）"
+
 #: app/routes/($lang)._main.help._index/components/help-sections.ts
 msgid "二重に請求された・カードを変えたい・更新の支払いに失敗した"
 msgstr "重复扣费、更换银行卡或续订付款失败"
@@ -33954,6 +34551,10 @@ msgstr "横排"
 msgid "YOU ・ {markerRank}位"
 msgstr "YOU、第{markerRank}名"
 
+#: app/routes/($lang).generation_.studio/components/studio-toolbar.tsx
+msgid "ペン"
+msgstr "画笔"
+
 #: app/utils/leave-survey.ts
 msgid "使い方が分かりにくい"
 msgstr "使用方法难懂"
@@ -34014,6 +34615,10 @@ msgstr "此卡片会在 X、Discord 等平台上以大图显示"
 #: app/routes/($lang).requests.my-plans/route.tsx
 msgid "プランを編集"
 msgstr "编辑方案"
+
+#: app/routes/($lang).generation_.studio/components/studio-layer-detail.tsx
+msgid "3Dオブジェクト"
+msgstr "3D对象"
 
 #: app/routes/($lang)._main.login/route.tsx
 msgid "おかえりなさい！はじめての方も、ようこそAipictorsへ！"
@@ -34096,6 +34701,10 @@ msgstr "该作品的提示词为私密状态，因此没有可读取的信息。
 msgid "使用モデル名"
 msgstr "使用的模型名称"
 
+#: app/routes/($lang).generation_.studio/utils/studio-catalog.ts
+msgid "花"
+msgstr "花"
+
 #: app/routes/($lang).generation._index/components/in-progress-image-generation-task-result.tsx
 msgid "同じ情報で生成する"
 msgstr "使用相同信息生成"
@@ -34152,6 +34761,7 @@ msgid "本人確認は Google または LINE でできます。うまくいか�
 msgstr "你可以使用 Google 或 LINE 进行验证。如遇问题，请联系客服。"
 
 #: app/routes/($lang)._main.themes.proposals.new/route.tsx
+#: app/routes/($lang).generation_.studio/utils/studio-catalog.ts
 msgid "木"
 msgstr "四"
 
@@ -34408,6 +35018,10 @@ msgstr "更新系列标题、说明和显示分级。"
 msgid "作品を作成"
 msgstr "创建"
 
+#: app/routes/($lang).generation_.studio/components/studio-layer-detail.tsx
+msgid "全部消す"
+msgstr "全部清除"
+
 #: app/routes/($lang).settings._index/components/settings-navigation.tsx
 msgid "プロフィール・アイコン枠・ヘッダー枠"
 msgstr "个人资料、头像框、头图框"
@@ -34423,6 +35037,10 @@ msgstr "免费图片"
 #: app/routes/($lang)._main.help._index/components/help-sections.ts
 msgid "ぴくたーちゃんは Aipictors の公式キャラクター。ロビーでみんなとおしゃべりしたり、ミニゲームで遊んだりできます。"
 msgstr "Pictor-chan 是 Aipictors 的官方吉祥物。可以在大厅和大家聊天，或者玩小游戏。"
+
+#: app/routes/($lang).generation_.studio/components/studio-layer-detail.tsx
+msgid "大きさ"
+msgstr "大小"
 
 #: app/routes/($lang)._main.notifications/components/notification-list-contents.tsx
 msgid "消せませんでした"
@@ -34460,6 +35078,10 @@ msgstr "2024年10月19日(周六)"
 #: app/routes/($lang)._main._index/components/home-new-tab-content.tsx
 msgid "新規登録されたユーザの作品一覧です"
 msgstr "新注册用户的作品列表"
+
+#: app/routes/($lang).generation_.studio/utils/studio-catalog.ts
+msgid "ベッド"
+msgstr "床"
 
 #: app/routes/($lang).events.vtuber-valentain-2025/route.tsx
 msgid "あとは運営の審査をお待ちください。受賞者には後日ご連絡いたします！"
@@ -34554,6 +35176,7 @@ msgstr "退出全屏"
 
 #: app/routes/($lang)._main.new.image/components/post-form-item-generation-params.tsx
 #: app/routes/($lang)._main.new.image/components/post-form-item-rating.tsx
+#: app/routes/($lang).generation_.studio/components/studio-mobile-sheet.tsx
 #: app/routes/($lang).generation._index/components/generation-view/generation-canvas-actions.tsx
 #: app/routes/($lang).generation._index/components/submission-view/generation-submit-operation-parts.tsx
 #: app/routes/($lang).my.histories/route.tsx
@@ -34983,6 +35606,10 @@ msgstr "请用文字输入你想生成的插画。例如：可爱的女孩"
 msgid "ここまでの記録とコインは残ります"
 msgstr "目前的记录和金币会保留"
 
+#: app/routes/($lang).generation_.studio/utils/studio-catalog.ts
+msgid "植え込み"
+msgstr "灌木丛"
+
 #: app/routes/($lang)._main.home.recommended/route.tsx
 msgid "表示できる推薦作品はまだありません。"
 msgstr "还没有可显示的推荐作品。"
@@ -35003,6 +35630,10 @@ msgstr "这是本周精选模型。发布后将自动参与“{eventTag}”主�
 #: app/routes/($lang).generation._index/components/generation-seo-section.tsx
 msgid "どんな絵柄が作れますか？"
 msgstr "能生成什么样的画风？"
+
+#: app/routes/($lang).generation_.studio/utils/studio-catalog.ts
+msgid "シードさん"
+msgstr "Seed先生"
 
 #: app/routes/($lang).generation._index/utils/scene-3d.ts
 msgid "左のもも"
@@ -35041,6 +35672,11 @@ msgstr "亲手创作"
 #: app/routes/($lang).generation._index/components/submission-view/generation-premium-coin-confirm-dialog.tsx
 msgid "次から確認しない（設定 > コインで戻せます）"
 msgstr "下次不再确认（可在设置 > 金币中改回）"
+
+#. placeholder {0}: translate(preset.label)
+#: app/routes/($lang).generation_.studio/components/studio-page.tsx
+msgid "今のシーンを「{0}」に置き換えます。よろしいですか？（元に戻すで戻せます）"
+msgstr "确定要将当前场景替换为“{0}”吗？（可以通过撤销恢复）"
 
 #: app/components/achievements/achievement-watcher.tsx
 #: app/components/achievements/comment-achievement-chip.tsx
@@ -35120,6 +35756,10 @@ msgstr "每周贡献pt"
 #: app/routes/($lang)._main.achievements._index/components/achievements-page.tsx
 msgid "ログイン日数"
 msgstr "访问天数"
+
+#: app/routes/($lang).generation_.studio/components/studio-layer-detail.tsx
+msgid "画像を変える"
+msgstr "更换图片"
 
 #: app/routes/($lang)._main.stickers._index/components/sticker-image-controls.tsx
 msgid "適用/更新"
@@ -35344,6 +35984,10 @@ msgstr "未找到符合条件的作品"
 msgid "まずは無料で試してみてね"
 msgstr "先免费试试吧！"
 
+#: app/routes/($lang).generation_.studio/components/studio-generate-panel.tsx
+msgid "枚数・サイズなどの設定"
+msgstr "张数、尺寸等设置"
+
 #: app/routes/($lang)._main.pictor-chan._index/components/pictor-chan-game-section.tsx
 msgid "草原、ネオン街、海の底、星の世界…走るほど景色が変わる"
 msgstr "草原、霓虹都市、海底、星空……跑得越远，风景越多变"
@@ -35534,6 +36178,11 @@ msgstr "高级金币条款"
 msgid "タイトルは120文字以内で入力してください"
 msgstr "标题请限制在120个字符以内"
 
+#: app/routes/($lang).generation_.studio/components/studio-recent-results.tsx
+#: app/routes/($lang).generation_.studio/components/studio-scene-menu.tsx
+msgid "まだありません"
+msgstr "暂无"
+
 #: app/routes/($lang)._main.help._index/components/help-sections.ts
 #: app/routes/($lang)._main.posts.$post._index/components/sticker-dialog-options.tsx
 msgid "スタンプの設定"
@@ -35645,6 +36294,7 @@ msgstr "粉色衬衫"
 msgid "全年齢と同じヘッダーに戻す"
 msgstr "恢复为与全年龄相同的顶部背景"
 
+#: app/routes/($lang).generation_.studio/utils/studio-catalog.ts
 #: app/utils/user-avatar-frame.ts
 msgid "自然"
 msgstr "自然"
@@ -35798,6 +36448,10 @@ msgstr "Aipictors App现已推出"
 msgid "結果"
 msgstr "结果"
 
+#: app/routes/($lang).generation_.studio/components/studio-page.tsx
+msgid "シーンをブラウザに保存できませんでした（容量が足りません）。背景の画像を外すと保存できることがあります"
+msgstr "无法将场景保存到浏览器（存储空间不足）。移除背景图片后可能可以保存"
+
 #: app/routes/($lang)._main.new.image/components/post-form-item-bot-grading.tsx
 msgid "入賞しても通常の入賞数には含まれません"
 msgstr "在此获得的名次不计入常规获奖次数"
@@ -35826,6 +36480,10 @@ msgstr "要结束该活动吗？"
 #: app/routes/($lang)._main.guideline/components/guideline-article.tsx
 msgid "報告・対処"
 msgstr "举报与处理"
+
+#: app/routes/($lang).generation_.studio/components/studio-layer-detail.tsx
+msgid "ロック中です。3D の画面では選べず、動かせません"
+msgstr "已锁定。在3D画面中无法选择和移动"
 
 #. placeholder {0}: index + 1
 #: app/routes/($lang).generation._index/components/scene-3d/scene-3d-editor.tsx
@@ -35983,6 +36641,7 @@ msgstr "余额充足。约稿后剩余免费金币为 {remainingText}"
 msgid "タブ3"
 msgstr "标签页3"
 
+#: app/routes/($lang).generation_.studio/components/studio-camera-panel.tsx
 #: app/routes/($lang).generation._index/components/scene-3d/scene-3d-editor.tsx
 msgid "正面"
 msgstr "正面"
@@ -36049,11 +36708,16 @@ msgstr "你可以查看收到的应援金币累计积分，以及免费和高级
 msgid "宣伝枠を使うと、自分の作品が 7 日間、トップの「おすすめ作品」の一覧の先頭に、PR の印付きで表示されます。作品集やショップへのリンクボタンも付きます。"
 msgstr "推广位会让你的作品带 PR 标记，在首页“推荐作品”最前面展示 7 天，并附带通往你的作品集或商店的按钮。"
 
+#: app/routes/($lang).generation_.studio/components/studio-generate-panel.tsx
+msgid "物の奥行きで、配置を固定します"
+msgstr "使用物体的深度来固定位置"
+
 #: app/routes/($lang).generation._index/components/config-view/generation-config-noise.tsx
 msgid "強め: 変化が大きい"
 msgstr "较强：变化较大"
 
 #: app/components/paint-canvas.tsx
+#: app/routes/($lang).generation_.studio/components/studio-toolbar.tsx
 msgid "消しゴム"
 msgstr "橡皮擦"
 
@@ -36169,6 +36833,9 @@ msgstr "取消点赞"
 #: app/lib/requests-api.ts
 #: app/routes/($lang)._main.stickers._index/components/sticker-mobile-panel.tsx
 #: app/routes/($lang)._main.stickers._index/components/sticker-toolbar.tsx
+#: app/routes/($lang).generation_.studio/components/studio-layer-detail.tsx
+#: app/routes/($lang).generation_.studio/components/studio-page.tsx
+#: app/routes/($lang).generation_.studio/utils/studio-catalog.ts
 #: app/routes/($lang).generation._index/components/config-view/generation-styles-section.tsx
 #: app/routes/($lang).generation._index/components/scene-3d/scene-3d-editor.tsx
 msgid "背景"
@@ -36391,6 +37058,10 @@ msgstr "创建（公开）"
 msgid "最優先"
 msgstr "最优先"
 
+#: app/routes/($lang).generation_.studio/components/studio-layer-panel.tsx
+msgid "隠す"
+msgstr "隐藏"
+
 #: app/routes/($lang).events.$event._index/route.tsx
 msgid "ランキング・入賞"
 msgstr "排行榜及获奖"
@@ -36503,6 +37174,10 @@ msgstr "作品发布失败"
 msgid "輪郭・ポーズなどを参考に、より厳密に誘導して生成します。"
 msgstr "参考轮廓、姿势等，进行更精准的引导生成。"
 
+#: app/routes/($lang).generation_.studio/utils/studio-catalog.ts
+msgid "サイドテーブル"
+msgstr "边几"
+
 #: app/components/requests/requests-hub-nav.tsx
 #: app/routes/($lang).requests.manage/route.tsx
 msgid "依頼の管理"
@@ -36529,6 +37204,8 @@ msgstr "标准"
 msgid "英語の表示は、メニューの言語の切り替えから選べます。"
 msgstr "可在菜单中切换网站语言。"
 
+#: app/routes/($lang).generation_.studio/components/studio-layer-detail.tsx
+#: app/routes/($lang).generation_.studio/components/studio-page.tsx
 #: app/routes/($lang).generation._index/components/scene-3d/scene-3d-editor.tsx
 #: app/routes/($lang).generation._index/utils/controlnet-methods.ts
 msgid "奥行き"
@@ -36977,6 +37654,10 @@ msgstr "拖着尾迹环绕圆环的三颗流星"
 msgid "評価の内容"
 msgstr "评价内容"
 
+#: app/routes/($lang).generation_.studio/utils/studio-catalog.ts
+msgid "窓（壁）"
+msgstr "窗户（墙壁）"
+
 #: app/utils/leave-survey.ts
 msgid "ログイン・支払いがうまくいかない"
 msgstr "无法顺利登录或支付"
@@ -37144,6 +37825,8 @@ msgid "再開できませんでした。時間をおいてもう一度お試し�
 msgstr "无法恢复账号，请稍后再试。"
 
 #: app/routes/($lang)._main.stickers._index/components/sticker-mobile-panel.tsx
+#: app/routes/($lang).generation_.studio/components/studio-mobile-sheet.tsx
+#: app/routes/($lang).generation_.studio/components/studio-page.tsx
 msgid "素材"
 msgstr "素材"
 
@@ -37798,6 +38481,7 @@ msgstr "Aipictors 的历程与愿景——过去的里程碑与未来的开发�
 
 #: app/components/model-library/model-library-import-dialog.tsx
 #: app/routes/($lang)._main.posts.$post._index/components/add-sticker-dialog.tsx
+#: app/routes/($lang).generation_.studio/components/studio-layer-detail.tsx
 #: app/routes/($lang).my._index/components/create-album-dialog.tsx
 msgid "画像を選ぶ"
 msgstr "选择图片"

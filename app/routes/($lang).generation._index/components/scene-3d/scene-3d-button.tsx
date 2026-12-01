@@ -1,5 +1,5 @@
 import { useLingui } from "@lingui/react/macro"
-import { ChevronRightIcon, Rotate3dIcon } from "lucide-react"
+import { BoxIcon, ChevronRightIcon, Rotate3dIcon } from "lucide-react"
 import { lazy, Suspense, useState } from "react"
 import { toast } from "sonner"
 import {
@@ -9,6 +9,7 @@ import {
   DialogHeader,
   DialogTitle,
 } from "~/components/ui/dialog"
+import { Link } from "~/lib/app/locale-router"
 import { cn } from "~/lib/utils"
 import { useGenerationContext } from "~/routes/($lang).generation._index/hooks/use-generation-context"
 import { parseGenerationSize } from "~/routes/($lang).generation._index/types/generation-size"
@@ -74,33 +75,42 @@ export function Scene3dButton(props: Props) {
   return (
     <>
       {props.variant === "card" ? (
-        <button
-          type="button"
-          onClick={() => setIsOpen(true)}
-          className={cn(
-            "group flex w-full items-center gap-3 rounded-xl border bg-gradient-to-r from-sky-500/10 via-violet-500/10 to-pink-500/10 p-2 text-left transition-colors hover:border-violet-400",
-            props.className,
-          )}
-        >
-          <img
-            src="/images/generation/scene-3d-thumbnail.webp"
-            alt=""
-            width={128}
-            height={128}
-            loading="lazy"
-            className="size-16 shrink-0 rounded-lg bg-[#1f2430] object-cover"
-          />
-          <span className="flex min-w-0 flex-1 flex-col gap-0.5">
-            <span className="flex items-center gap-1 font-bold text-sm">
-              <Rotate3dIcon className="size-4 text-violet-500" />
-              {t`3Dで構図`}
+        <div className="flex flex-col gap-1">
+          <button
+            type="button"
+            onClick={() => setIsOpen(true)}
+            className={cn(
+              "group flex w-full items-center gap-3 rounded-xl border bg-gradient-to-r from-sky-500/10 via-violet-500/10 to-pink-500/10 p-2 text-left transition-colors hover:border-violet-400",
+              props.className,
+            )}
+          >
+            <img
+              src="/images/generation/scene-3d-thumbnail.webp"
+              alt=""
+              width={128}
+              height={128}
+              loading="lazy"
+              className="size-16 shrink-0 rounded-lg bg-[#1f2430] object-cover"
+            />
+            <span className="flex min-w-0 flex-1 flex-col gap-0.5">
+              <span className="flex items-center gap-1 font-bold text-sm">
+                <Rotate3dIcon className="size-4 text-violet-500" />
+                {t`3Dで構図`}
+              </span>
+              <span className="text-muted-foreground text-xs leading-snug">
+                {t`人形にポーズを付けて、カメラのアングルを決められます`}
+              </span>
             </span>
-            <span className="text-muted-foreground text-xs leading-snug">
-              {t`人形にポーズを付けて、カメラのアングルを決められます`}
-            </span>
-          </span>
-          <ChevronRightIcon className="size-4 shrink-0 text-muted-foreground transition-transform group-hover:translate-x-0.5" />
-        </button>
+            <ChevronRightIcon className="size-4 shrink-0 text-muted-foreground transition-transform group-hover:translate-x-0.5" />
+          </button>
+          <Link
+            to="/generation/studio"
+            className="flex items-center justify-end gap-1 px-1 text-violet-600 text-xs hover:underline dark:text-violet-300"
+          >
+            <BoxIcon className="size-3.5" />
+            {t`家具や人物を自由に置ける「3Dスタジオ」で開く（試験中）`}
+          </Link>
+        </div>
       ) : (
         <button
           type="button"
