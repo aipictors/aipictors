@@ -19,7 +19,7 @@ describe("チェックポイントの 1 ファイルの上限", () => {
     expect(userModelMaxBytes("CHECKPOINT", "PREMIUM")).toBe(
       USER_MODEL_SUBSCRIBER_CHECKPOINT_MAX_BYTES,
     )
-    expect(userModelMaxBytes("LORA", "PREMIUM")).toBe(400 * 1024 * 1024)
+    expect(userModelMaxBytes("LORA", "PREMIUM")).toBe(1024 * 1024 * 1024)
   })
 })
 

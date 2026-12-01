@@ -23202,10 +23202,6 @@ msgstr "После выхода вы будете получать поддер�
 msgid "プレイ中 <0>{playingCount}</0> 人"
 msgstr "Играют: <0>{playingCount}</0>"
 
-#: app/lib/user-models/constants.ts
-msgid "画風やキャラクターを追加する小さなモデル（最大 400MB）"
-msgstr "Небольшая модель, добавляющая стиль или персонажа (до 400 МБ)"
-
 #: app/components/official-badge.tsx
 msgid "公式アカウント"
 msgstr "Официальный аккаунт"
@@ -24454,6 +24450,10 @@ msgstr "Загрузить модель"
 #: app/routes/($lang)._main.stickers._index/hooks/use-sticker-editor.ts
 msgid "色透過に失敗しました（外部画像はCORS制約で処理できない場合があります）"
 msgstr "Не удалось сделать цвет прозрачным (внешние изображения могут не обрабатываться из-за ограничений CORS)"
+
+#: app/lib/user-models/constants.ts
+msgid "画風やキャラクターを追加する小さなモデル（最大 1GB）"
+msgstr "Небольшая модель, добавляющая стиль или персонажа (до 1 ГБ)"
 
 #: app/routes/($lang)._main.help._index/components/help-sections.ts
 msgid "Stripe だから安心だよ！"

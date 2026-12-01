@@ -46,7 +46,7 @@ export const USER_MODEL_KINDS: {
   {
     value: "LORA",
     label: "LoRA",
-    description: msg`画風やキャラクターを追加する小さなモデル（最大 400MB）`,
+    description: msg`画風やキャラクターを追加する小さなモデル（最大 1GB）`,
   },
   {
     value: "CHECKPOINT",
@@ -69,7 +69,7 @@ export const USER_MODEL_RATINGS: {
  * 種類ごとのサイズ上限（バイト。無料プラン）
  */
 export const USER_MODEL_MAX_BYTES: Record<UserModelKind, number> = {
-  LORA: 400 * 1024 * 1024,
+  LORA: 1024 * 1024 * 1024,
   CHECKPOINT: 7.5 * 1024 * 1024 * 1024,
 }
 

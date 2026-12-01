@@ -23208,10 +23208,6 @@ msgstr "After leaving, future supports are received as coins. Recorded rewards a
 msgid "プレイ中 <0>{playingCount}</0> 人"
 msgstr "Playing <0>{playingCount}</0>"
 
-#: app/lib/user-models/constants.ts
-msgid "画風やキャラクターを追加する小さなモデル（最大 400MB）"
-msgstr "A small model that adds an art style or character (up to 400MB)"
-
 #: app/components/official-badge.tsx
 msgid "公式アカウント"
 msgstr "Official account"
@@ -24460,6 +24456,10 @@ msgstr "Upload a model"
 #: app/routes/($lang)._main.stickers._index/hooks/use-sticker-editor.ts
 msgid "色透過に失敗しました（外部画像はCORS制約で処理できない場合があります）"
 msgstr "Couldn’t make the color transparent (external images may not be processable due to CORS restrictions)"
+
+#: app/lib/user-models/constants.ts
+msgid "画風やキャラクターを追加する小さなモデル（最大 1GB）"
+msgstr "A small model that adds an art style or character (up to 1GB)"
 
 #: app/routes/($lang)._main.help._index/components/help-sections.ts
 msgid "Stripe だから安心だよ！"
