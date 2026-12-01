@@ -15,14 +15,40 @@ import { msg } from "@lingui/core/macro"
  * 作り直したら番号を上げる（長くキャッシュするので、同じ名前で上書きしない）
  */
 export const studioDollUrl =
-  "https://assets.aipictors.com/generation/studio/characters/studio-doll-v2-female.glb"
+  "https://assets.aipictors.com/generation/studio/characters/studio-doll-v3-female.glb"
 
-/** デッサン人形の GLB（女性・男性。どちらも同じボーン・モーフ） */
+/**
+ * デッサン人形の GLB（女性・男性・ややデフォルメ 6 頭身・デフォルメ 3.5 頭身。どれも同じボーン・モーフ。
+ * 頭身ごとに Tripo で別に作った形で、身長 1.6m で作ってある）
+ */
 export const studioDollUrls = {
   doll: studioDollUrl,
   "doll-male":
-    "https://assets.aipictors.com/generation/studio/characters/studio-doll-v2-male.glb",
+    "https://assets.aipictors.com/generation/studio/characters/studio-doll-v3-male.glb",
+  "doll-semi":
+    "https://assets.aipictors.com/generation/studio/characters/studio-doll-v3-semi.glb",
+  "doll-chibi":
+    "https://assets.aipictors.com/generation/studio/characters/studio-doll-v3-chibi.glb",
 } as const
+
+/** 人形を置いたときの身長（m） */
+export const studioDollHeights = {
+  doll: 1.6,
+  "doll-male": 1.75,
+  "doll-semi": 1.5,
+  "doll-chibi": 0.95,
+} as const
+
+/**
+ * 人形ごとに体型パネルで隠す項目（形がもう頭身に合わせてあり、標準の人形の式で作るモーフが合わない）。
+ * プリセット（子ども・少女など。頭の大きさを変える）も隠す
+ */
+export const studioDollHiddenBodyKeys: Partial<
+  Record<keyof typeof studioDollUrls, StudioBodyKey[]>
+> = {
+  "doll-semi": ["youth"],
+  "doll-chibi": ["neckLength", "bust", "masculine", "muscle", "youth"],
+}
 
 /** ガイドライン（体の表面の薄い紫の線。表示だけで生成の画像には入らない） */
 export type StudioGuides = {

@@ -56,11 +56,23 @@ export type StudioCharacterId =
   | "seed-san"
   | "doll"
   | "doll-male"
+  | "doll-semi"
+  | "doll-chibi"
+
+export type StudioDollCharacterId =
+  | "doll"
+  | "doll-male"
+  | "doll-semi"
+  | "doll-chibi"
 
 /** デッサン人形（自前の GLB。体型・髪・表情・足指を変えられる）か */
 export const isDollCharacter = (
   id: StudioCharacterId,
-): id is "doll" | "doll-male" => id === "doll" || id === "doll-male"
+): id is StudioDollCharacterId =>
+  id === "doll" ||
+  id === "doll-male" ||
+  id === "doll-semi" ||
+  id === "doll-chibi"
 
 export type StudioPersonLayer = StudioLayerBase & {
   kind: "person"

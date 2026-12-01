@@ -22,6 +22,7 @@ import {
   studioBodyKeys,
   studioBodyPresets,
   studioBodyRanges,
+  studioDollHiddenBodyKeys,
   studioHairStyles,
   tuftControlCount,
 } from "~/routes/($lang).generation_.studio/utils/studio-doll-shape"
@@ -114,9 +115,15 @@ export function StudioBodyPanel(props: {
 }) {
   const { t } = useLingui()
   const body = normalizeBody(props.layer.body)
+  const characterId = props.layer.characterId
+  const hiddenKeys = isDollCharacter(characterId)
+    ? (studioDollHiddenBodyKeys[characterId] ?? [])
+    : []
+  // 頭身を変えた人形は形がもう頭身に合わせてあるので、頭の大きさを変えるプリセットは出さない
+  const isDeformed = characterId === "doll-semi" || characterId === "doll-chibi"
   return (
     <Section title={t`体型`}>
-      <div className="grid grid-cols-4 gap-1">
+      <div className={isDeformed ? "hidden" : "grid grid-cols-4 gap-1"}>
         {studioBodyPresets.map((preset) => (
           <button
             key={preset.id}
@@ -137,33 +144,35 @@ export function StudioBodyPanel(props: {
       <ValueSlider
         label={t`身長`}
         value={props.layer.height}
-        min={1.0}
-        max={2.0}
+        min={characterId === "doll-chibi" ? 0.5 : 1.0}
+        max={characterId === "doll-chibi" ? 1.4 : 2.0}
         step={0.01}
         unit="m"
         onChange={(value) =>
           props.onChange({ height: value }, `height:${props.layer.id}`)
         }
       />
-      {studioBodyKeys.map((key) => {
-        const range = studioBodyRanges[key]
-        return (
-          <ValueSlider
-            key={key}
-            label={t(range.label)}
-            value={body[key]}
-            min={range.min}
-            max={range.max}
-            step={0.01}
-            onChange={(value) =>
-              props.onChange(
-                { body: { ...body, [key]: value } },
-                `body:${props.layer.id}:${key}`,
-              )
-            }
-          />
-        )
-      })}
+      {studioBodyKeys
+        .filter((key) => !hiddenKeys.includes(key))
+        .map((key) => {
+          const range = studioBodyRanges[key]
+          return (
+            <ValueSlider
+              key={key}
+              label={t(range.label)}
+              value={body[key]}
+              min={range.min}
+              max={range.max}
+              step={0.01}
+              onChange={(value) =>
+                props.onChange(
+                  { body: { ...body, [key]: value } },
+                  `body:${props.layer.id}:${key}`,
+                )
+              }
+            />
+          )
+        })}
     </Section>
   )
 }

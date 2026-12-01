@@ -63,6 +63,22 @@ export const studioCharacterModels: StudioCharacterModel[] = [
     gender: "boy",
   },
   {
+    id: "doll-semi",
+    label: msg`デッサン人形（ややデフォルメ）`,
+    url: studioDollUrls["doll-semi"],
+    credit: "Aipictors（Tripo で作って Blender で整えた人形）",
+    licenseUrl: "",
+    gender: "girl",
+  },
+  {
+    id: "doll-chibi",
+    label: msg`デッサン人形（デフォルメ）`,
+    url: studioDollUrls["doll-chibi"],
+    credit: "Aipictors（Tripo で作って Blender で整えた人形）",
+    licenseUrl: "",
+    gender: "girl",
+  },
+  {
     id: "vroid-sample-girl",
     label: msg`女の子（VRoid / pixiv）`,
     url: `${studioCharacterBaseUrl}/vroid-sample-girl.vrm`,

@@ -84,6 +84,7 @@ import {
   createDefaultHair,
   createStandardBody,
   moveTuftPoint,
+  studioDollHeights,
 } from "~/routes/($lang).generation_.studio/utils/studio-doll-shape"
 import {
   drawStrokes,
@@ -684,7 +685,7 @@ function StudioWorkspace() {
           gender: model.gender,
           ...(isDollCharacter(characterId)
             ? {
-                height: characterId === "doll-male" ? 1.72 : 1.6,
+                height: studioDollHeights[characterId],
                 body: createStandardBody(),
                 hair: { ...createDefaultHair(), style: "bob" as const },
               }

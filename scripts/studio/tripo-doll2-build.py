@@ -1032,6 +1032,11 @@ bpy.ops.object.mode_set(mode="OBJECT")
 body.name = "StudioDoll"
 # 胸はもう形に入っている（体型の胸 bustOffset と同じとみなす）。three.js が glTF の extras で読む
 body["studioBustOffset"] = CONFIG["bustOffset"]
+# 頭の大きさ（額より上の真ん中の前後の半径、m）。頭身の違う人形で髪を頭に合わせるのに使う
+Ph = P[:n_v]
+skull = (np.abs(Ph[:, 0]) < 0.01) & (Ph[:, 2] > EYE["z"] + 2 * EYE["b"]) & (W[:n_v, NAMES.index("head")] > 0.5)
+body["studioHeadSize"] = float((Ph[skull, 1].max() - Ph[skull, 1].min()) / 2)
+print("BUILD head size", round(body["studioHeadSize"], 4))
 body.parent = arm_obj
 mod = body.modifiers.new("Armature", "ARMATURE")
 mod.object = arm_obj

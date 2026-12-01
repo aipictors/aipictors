@@ -82,6 +82,9 @@ export type StudioDoll = {
   dispose: () => void
 }
 
+/** 標準の女性の人形（studio-doll-v3-female）の頭の大きさ（GLB の studioHeadSize） */
+const standardHeadSize = 0.1094
+
 /** GLB から取り出した元の形（体型ごとに作り直すときの元） */
 export type StudioDollTemplate = {
   positions: Float32Array
@@ -93,6 +96,8 @@ export type StudioDollTemplate = {
   morphs: Map<string, Float32Array>
   /** GLB の形にもう入っている胸の大きさ（胸のモーフは体型の胸との差で掛ける） */
   bustOffset: number
+  /** 頭の大きさ（額より上の前後の半径、m。頭身の違う人形で髪を頭に合わせる） */
+  headSize: number
   /** ボーンの名前・親・T ポーズの位置（足元が原点） */
   names: string[]
   parents: (number | null)[]
@@ -344,6 +349,7 @@ export const toStudioDollTemplate = (gltf: GLTF): StudioDollTemplate => {
     morphs.set(name, delta)
   }
   const bustOffset = Number(skinned.userData.studioBustOffset ?? 0)
+  const headSize = Number(skinned.userData.studioHeadSize ?? standardHeadSize)
   const index = geometry.index ? geometry.index.array : null
   const triangles = index ?? Array.from({ length: position.count }, (_, i) => i)
   const { offsets, neighbors } = toNeighbors(position.count, triangles)
@@ -357,6 +363,8 @@ export const toStudioDollTemplate = (gltf: GLTF): StudioDollTemplate => {
     skinWeight: geometry.attributes.skinWeight.array,
     morphs,
     bustOffset: Number.isFinite(bustOffset) ? bustOffset : 0,
+    headSize:
+      Number.isFinite(headSize) && headSize > 0 ? headSize : standardHeadSize,
     names,
     parents,
     rest,
@@ -634,7 +642,10 @@ export const createStudioDoll = (props: {
 }): StudioDoll => {
   const template = props.template
   const body = normalizeBody(props.body)
-  const d = toDollDimensions(body, props.height)
+  // 形は身長 1.6m で作り、身長は全体の拡大で合わせる（頭身の違う人形でも体型の差がずれない）
+  const d = toDollDimensions(body, 1.6)
+  // 髪の大きさ: 体型の頭の大きさ × この人形の頭の大きさ（標準の女性の人形との比）
+  const hairRadius = (d.headRadius * template.headSize) / standardHeadSize
   const hair = normalizeHair(props.hair)
   const targets = toBoneTargets(d)
 
@@ -828,9 +839,10 @@ export const createStudioDoll = (props: {
 
   const head = find("head")
   const hairOrigin = new Object3D()
-  hairOrigin.position.set(0, d.headRadius * 0.82, 0)
+  hairOrigin.position.set(0, hairRadius * 0.82, 0)
   head.add(hairOrigin)
-  buildHair(hairOrigin, hair, d.headRadius, hairMaterial)
+  buildHair(hairOrigin, hair, hairRadius, hairMaterial)
+  root.scale.setScalar(props.height / 1.6)
 
   root.traverse((child) => {
     child.frustumCulled = false
@@ -861,7 +873,7 @@ export const createStudioDoll = (props: {
     fingerDirections,
     leftToes: find("leftToes"),
     rightToes: find("rightToes"),
-    headRadius: d.headRadius,
+    headRadius: hairRadius,
     hairOrigin,
     bodyMeshes: [mesh],
     materials,

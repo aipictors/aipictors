@@ -1021,7 +1021,7 @@ export const createStudioEngine = (
       },
       b.head.getWorldQuaternion(new Quaternion()),
       (layer.height * scale) / 1.6,
-      (doll.headRadius * scale) / 0.11,
+      (doll.headRadius * doll.root.scale.x * scale) / 0.11,
     )
     const dollPosition = (name: string) => {
       const bone = doll.allBones.get(name)
