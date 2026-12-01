@@ -29,7 +29,7 @@ export const studioDollUrls = {
   "doll-semi":
     "https://assets.aipictors.com/generation/studio/characters/studio-doll-v4-semi.glb",
   "doll-chibi":
-    "https://assets.aipictors.com/generation/studio/characters/studio-doll-v4-chibi.glb",
+    "https://assets.aipictors.com/generation/studio/characters/studio-doll-v3-chibi.glb",
 } as const
 
 /** 人形を置いたときの身長（m） */
