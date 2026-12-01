@@ -1043,6 +1043,12 @@ function StudioWorkspace() {
   useEffect(() => {
     const onSent = (event: Event) => {
       const detail = (event as CustomEvent<{ nanoids?: string[] }>).detail
+      if (detail?.nanoids?.length) {
+        setRequestedAt(Date.now())
+        toast(t`生成を始めます`, {
+          action: { label: t`履歴を見る`, onClick: () => setIsHistoryOpen(true) },
+        })
+      }
       const capture = captureRef.current
       if (!capture || !detail?.nanoids?.length) return
       if (Date.now() - capture.at > 5 * 60_000) return
@@ -1234,12 +1240,7 @@ function StudioWorkspace() {
         return
       }
       button.click()
-      if (authContext.isLoggedIn) {
-        setRequestedAt(Date.now())
-        toast(t`生成を始めます`, {
-          action: { label: t`履歴を見る`, onClick: () => setIsHistoryOpen(true) },
-        })
-      }
+      // 実際にタスクが作られたときの知らせ・進み具合は generation:task-sent / task-requested で出す（コイン不足などで止まったときは出さない）
     }, 50)
   }, [
     pendingSubmit,
