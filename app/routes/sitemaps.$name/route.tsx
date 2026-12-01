@@ -1,8 +1,10 @@
 import type { LoaderFunctionArgs } from "@remix-run/cloudflare"
+import { STYLE_NAMES } from "~/components/style-creators/style-names"
 import { findGuideArticle } from "~/lib/guides/guide-articles"
 import { GUIDE_SUMMARIES } from "~/lib/guides/guide-summaries"
-import { STYLE_NAMES } from "~/components/style-creators/style-names"
+import type { SupportedLocale } from "~/lib/i18n/locales"
 import { LEGAL_PAGES } from "~/lib/legal-pages"
+import { isR18OnlyModelName } from "~/lib/model-genre"
 import {
   HUB_MIN_INDEX_WORKS,
   listHubModels,
@@ -32,7 +34,6 @@ import { HELP_UPDATED_AT } from "~/routes/($lang)._main.help._index/components/h
 import { HELP_SECTIONS } from "~/routes/($lang)._main.help._index/components/help-sections"
 import { getIndexedWorkLocales } from "~/utils/content-locale-index"
 import { isIndexableSensitiveWork } from "~/utils/sensitive-tag-filter"
-import type { SupportedLocale } from "~/lib/i18n/locales"
 
 /** よく見られる固定ページ */
 const STATIC_PAGES: {
@@ -185,18 +186,21 @@ export async function loader({ request, params, context }: LoaderFunctionArgs) {
         })),
     ]
     return xmlResponse(
-      toUrlSetXml([
-        { loc: `${SITE_URL}/prompts`, changefreq: "weekly", priority: 0.8 },
-        { loc: `${SITE_URL}/guides`, changefreq: "monthly", priority: 0.6 },
-        ...GUIDE_SUMMARIES.map((guide) => ({
-          loc: `${SITE_URL}/guides/${guide.slug}`,
-          changefreq: "monthly" as const,
-          priority: 0.6,
-        })),
-        ...hubUrls(false),
-        { loc: `${SITE_URL}/r/prompts`, changefreq: "weekly", priority: 0.5 },
-        ...hubUrls(true),
-      ], { locales: PRIMARY_SITEMAP_LOCALES }),
+      toUrlSetXml(
+        [
+          { loc: `${SITE_URL}/prompts`, changefreq: "weekly", priority: 0.8 },
+          { loc: `${SITE_URL}/guides`, changefreq: "monthly", priority: 0.6 },
+          ...GUIDE_SUMMARIES.map((guide) => ({
+            loc: `${SITE_URL}/guides/${guide.slug}`,
+            changefreq: "monthly" as const,
+            priority: 0.6,
+          })),
+          ...hubUrls(false),
+          { loc: `${SITE_URL}/r/prompts`, changefreq: "weekly", priority: 0.5 },
+          ...hubUrls(true),
+        ],
+        { locales: PRIMARY_SITEMAP_LOCALES },
+      ),
       ONE_DAY,
     )
   }
@@ -253,24 +257,29 @@ export async function loader({ request, params, context }: LoaderFunctionArgs) {
         fetchUserModelsForSitemap(context),
       ])
       return xmlResponse(
-        toUrlSetXml([
-          ...aiModels.map((model) => ({
-            loc: `${SITE_URL}/models/${encodeURIComponent(model.name)}`,
-            changefreq: "daily" as const,
-            priority: 0.6,
-          })),
-          ...userModels.map((model) => ({
-            loc: `${SITE_URL}/models/u/${encodeURIComponent(model.id)}`,
-            lastmod: model.updatedAt
-              ? new Date(model.updatedAt * 1000).toISOString()
-              : undefined,
-            changefreq: "weekly" as const,
-            priority: 0.6,
-            images: model.thumbnailUrl
-              ? [{ loc: model.thumbnailUrl, title: model.name }]
-              : undefined,
-          })),
-        ], { locales: PRIMARY_SITEMAP_LOCALES }),
+        toUrlSetXml(
+          [
+            ...aiModels
+              .filter((model) => !isR18OnlyModelName(model.name))
+              .map((model) => ({
+                loc: `${SITE_URL}/models/${encodeURIComponent(model.name)}`,
+                changefreq: "daily" as const,
+                priority: 0.6,
+              })),
+            ...userModels.map((model) => ({
+              loc: `${SITE_URL}/models/u/${encodeURIComponent(model.id)}`,
+              lastmod: model.updatedAt
+                ? new Date(model.updatedAt * 1000).toISOString()
+                : undefined,
+              changefreq: "weekly" as const,
+              priority: 0.6,
+              images: model.thumbnailUrl
+                ? [{ loc: model.thumbnailUrl, title: model.name }]
+                : undefined,
+            })),
+          ],
+          { locales: PRIMARY_SITEMAP_LOCALES },
+        ),
         ONE_DAY / 4,
       )
     })
@@ -356,33 +365,36 @@ export async function loader({ request, params, context }: LoaderFunctionArgs) {
           ),
         ]
         return xmlResponse(
-          toUrlSetXml([
-            ...works.map((work) => ({
-              loc: `${SITE_URL}/posts/${work.id}`,
-              lastmod: new Date(work.createdAt * 1000).toISOString(),
-              // タイトルの訳がある言語版だけ（訳のない言語版は noindex）
-              locales: getIndexedWorkLocales(work),
-              images: work.largeThumbnailImageURL
-                ? [
-                    {
-                      loc: work.largeThumbnailImageURL,
-                      title: work.title,
-                      titles: toLocalizedTitles(work),
-                    },
-                  ]
-                : undefined,
-            })),
-            // ユーザーページは日本語・英語のファイルだけに載せる（ほかの言語版は hreflang で案内）
-            ...(isIntl
-              ? []
-              : userLogins.map((login) => ({
-                  loc: `${SITE_URL}/users/${encodeURIComponent(login)}`,
-                  changefreq: "weekly" as const,
-                  priority: 0.5,
-                }))),
-          ], {
-            locales: isIntl ? INTL_SITEMAP_LOCALES : PRIMARY_SITEMAP_LOCALES,
-          }),
+          toUrlSetXml(
+            [
+              ...works.map((work) => ({
+                loc: `${SITE_URL}/posts/${work.id}`,
+                lastmod: new Date(work.createdAt * 1000).toISOString(),
+                // タイトルの訳がある言語版だけ（訳のない言語版は noindex）
+                locales: getIndexedWorkLocales(work),
+                images: work.largeThumbnailImageURL
+                  ? [
+                      {
+                        loc: work.largeThumbnailImageURL,
+                        title: work.title,
+                        titles: toLocalizedTitles(work),
+                      },
+                    ]
+                  : undefined,
+              })),
+              // ユーザーページは日本語・英語のファイルだけに載せる（ほかの言語版は hreflang で案内）
+              ...(isIntl
+                ? []
+                : userLogins.map((login) => ({
+                    loc: `${SITE_URL}/users/${encodeURIComponent(login)}`,
+                    changefreq: "weekly" as const,
+                    priority: 0.5,
+                  }))),
+            ],
+            {
+              locales: isIntl ? INTL_SITEMAP_LOCALES : PRIMARY_SITEMAP_LOCALES,
+            },
+          ),
           isRecent ? ONE_HOUR : ONE_DAY * 7,
         )
       },

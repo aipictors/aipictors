@@ -98,12 +98,21 @@ export const classifyModelGenre = (model: GenreSource): ModelGenre => {
 }
 
 /**
- * R18 向けにだけ出すモデルか（R18 表示でない人の一覧・検索・おすすめから隠す）
- */
-export const isR18OnlyModelName = (name: string) =>
-  [...R18_MODEL_ONLY_NAMES].some((part) => name.startsWith(part))
-
-/**
- * R18 表示の人にだけ出すモデル（R18 のジャンルに共通で使う既存モデルは含めない）
+ * R18 表示の人にだけ出すモデル（ファイル名・表示名の先頭。記号・大文字小文字は無視して比べる）
  */
 const R18_MODEL_ONLY_NAMES = ["unholyDesireMix_v9", "cyberIllustrious_v12"]
+
+const normalizeModelName = (name: string) =>
+  name.toLowerCase().replace(/[^a-z0-9]/g, "")
+
+/**
+ * R18 向けにだけ出すモデルか（R18 表示でない人の一覧・検索・詳細ページから隠す）
+ * ファイル名（hash 付き）でも表示名（Unholy Desire Mix v9 (R18)）でも判定できる
+ */
+export const isR18OnlyModelName = (name: string | null | undefined) => {
+  if (!name) return false
+  const normalized = normalizeModelName(name)
+  return R18_MODEL_ONLY_NAMES.some((part) =>
+    normalized.startsWith(normalizeModelName(part)),
+  )
+}

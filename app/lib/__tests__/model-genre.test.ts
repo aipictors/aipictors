@@ -82,3 +82,13 @@ describe("isR18OnlyModelName / 新モデルのジャンル", () => {
     ).toBe("semi-real")
   })
 })
+
+describe("isR18OnlyModelName の表示名", () => {
+  it("表示名・hash 付きの名前でも判定する", () => {
+    expect(isR18OnlyModelName("Unholy Desire Mix v9 (R18)")).toBe(true)
+    expect(isR18OnlyModelName("CyberIllustrious v12 (R18)")).toBe(true)
+    expect(isR18OnlyModelName("unholyDesireMix_v9")).toBe(true)
+    expect(isR18OnlyModelName("CyberRealistic XL v10")).toBe(false)
+    expect(isR18OnlyModelName(null)).toBe(false)
+  })
+})

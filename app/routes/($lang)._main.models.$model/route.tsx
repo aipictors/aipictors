@@ -1,43 +1,44 @@
 import { msg } from "@lingui/core/macro"
-import { getLinguiI18nForLang } from "~/lib/i18n/lingui"
 import { useLingui } from "@lingui/react/macro"
+import type {
+  HeadersFunction,
+  LoaderFunctionArgs,
+  MetaFunction,
+} from "@remix-run/cloudflare"
+import { useLoaderData, useParams } from "@remix-run/react"
+import { readFragment } from "gql.tada"
+import { AppJsonLdScript } from "~/components/app/app-jsonld-script"
+import { SensitiveAgeGate } from "~/components/sensitive/sensitive-age-gate"
+import { config, META } from "~/config"
+import { ParamsError } from "~/errors/params-error"
+import { useContentText } from "~/hooks/use-content-text"
+import { getLinguiI18nForLang } from "~/lib/i18n/lingui"
+import { toLocaleFromLang, usesEnglishContent } from "~/lib/i18n/locales"
+import { loaderClient } from "~/lib/loader-client"
+import { findModelDetail } from "~/lib/model-details/model-details.server"
+import { isR18OnlyModelName } from "~/lib/model-genre"
+import {
+  findHubModel,
+  toHubModelPath,
+} from "~/lib/seo-hubs/seo-hub-catalog.server"
+import { resolveAiModelFallback } from "~/routes/($lang)._main.models.$model/ai-model-fallback.server"
+import { findAiModelImageModels } from "~/routes/($lang)._main.models.$model/ai-model-image-models"
+import { toAiModelPageText } from "~/routes/($lang)._main.models.$model/ai-model-seo"
 import {
   AI_MODEL_WORKS_PER_PAGE,
   parseAiModelWorksSearch,
   toAiModelWorksOrderBy,
   toAiModelWorksPageCount,
 } from "~/routes/($lang)._main.models.$model/ai-model-works-page"
-import { findAiModelImageModels } from "~/routes/($lang)._main.models.$model/ai-model-image-models"
-import { toAiModelPageText } from "~/routes/($lang)._main.models.$model/ai-model-seo"
-import { resolveAiModelFallback } from "~/routes/($lang)._main.models.$model/ai-model-fallback.server"
-import { AiModelWorksLayout } from "~/routes/($lang)._main.models.$model/components/ai-model-works-layout"
-import { findModelDetail } from "~/lib/model-details/model-details.server"
-import { useContentText } from "~/hooks/use-content-text"
-import { ParamsError } from "~/errors/params-error"
-import { loaderClient } from "~/lib/loader-client"
-import type {
-  HeadersFunction,
-  LoaderFunctionArgs,
-  MetaFunction,
-} from "@remix-run/cloudflare"
-import { useParams } from "@remix-run/react"
-import { useLoaderData } from "@remix-run/react"
-import { readFragment } from "gql.tada"
-import { AppJsonLdScript } from "~/components/app/app-jsonld-script"
-import { createCollectionJsonLd } from "~/utils/collection-json-ld"
-import { createMeta } from "~/utils/create-meta"
-import {
-  findHubModel,
-  toHubModelPath,
-} from "~/lib/seo-hubs/seo-hub-catalog.server"
-import { config, META } from "~/config"
 import {
   AiModelArticle,
   aiModelImageModelsQuery,
   aiModelQuery,
   ModelItemFragment,
 } from "~/routes/($lang)._main.models.$model/components/ai-model-article"
-import { toLocaleFromLang, usesEnglishContent } from "~/lib/i18n/locales"
+import { AiModelWorksLayout } from "~/routes/($lang)._main.models.$model/components/ai-model-works-layout"
+import { createCollectionJsonLd } from "~/utils/collection-json-ld"
+import { createMeta } from "~/utils/create-meta"
 import { toLocalePathPrefix } from "~/utils/locale-path"
 
 export async function loader(props: LoaderFunctionArgs) {
@@ -122,6 +123,18 @@ export const headers: HeadersFunction = () => ({
   "Cache-Control": config.cacheControl.oneDay,
 })
 
+/** 生成機のモデルの名前（ファイル名・表示名）。R18 専用モデルの判定に使う */
+const generationNames = (
+  generation: { displayName?: string | null } | null | undefined,
+) => {
+  const named = generation as {
+    name?: string
+    modelName?: string
+    displayName?: string
+  } | null
+  return [named?.name, named?.modelName, named?.displayName]
+}
+
 export const meta: MetaFunction<typeof loader> = (props) => {
   if (!props.data) {
     return [
@@ -133,12 +146,22 @@ export const meta: MetaFunction<typeof loader> = (props) => {
     ]
   }
 
+  const isR18Only = [
+    props.params.model,
+    ...generationNames(props.data.generation),
+  ].some(isR18OnlyModelName)
+
   if (props.data.data === null) {
     return props.data.generation
-      ? toGeneratorModelMeta(
-          { generation: props.data.generation, detail: props.data.detail },
-          props.params.lang,
-        )
+      ? [
+          ...toGeneratorModelMeta(
+            { generation: props.data.generation, detail: props.data.detail },
+            props.params.lang,
+          ),
+          ...(isR18Only
+            ? [{ name: "robots", content: "noindex, follow" }]
+            : []),
+        ]
       : [
           {
             title: getLinguiI18nForLang(props.params.lang)._(
@@ -190,7 +213,8 @@ export const meta: MetaFunction<typeof loader> = (props) => {
 
   // 作品のないページ（範囲外のページ・作品のないモデル）は検索結果に出さない。作品がまだ無くても紹介のある 1 ページ目は出す
   const robots =
-    model.works.length === 0 && (props.data.detail === null || page > 0)
+    isR18Only ||
+    (model.works.length === 0 && (props.data.detail === null || page > 0))
       ? [{ name: "robots", content: "noindex, follow" }]
       : []
 
@@ -278,24 +302,31 @@ export default function ModelPage() {
 
   const data = useLoaderData<typeof loader>()
 
+  const isR18Only = [params.model, ...generationNames(data.generation)].some(
+    isR18OnlyModelName,
+  )
+
   // 作品のモデルがまだ無い生成機のモデル: 紹介と「このモデルで生成」を出す
   if (data.data === null) {
     if (data.generation === null) {
       throw new ParamsError()
     }
     return (
-      <AiModelWorksLayout
-        name={data.generation.displayName}
-        thumbnailImageURL={data.generation.thumbnailImageURL}
-        worksCount={0}
-        works={[]}
-        search={data.search}
-        isSensitive={false}
-        generation={data.generation}
-        relatedModels={data.relatedModels}
-        promptHubPath={null}
-        detail={data.detail}
-      />
+      <>
+        {isR18Only && <SensitiveAgeGate />}
+        <AiModelWorksLayout
+          name={data.generation.displayName}
+          thumbnailImageURL={data.generation.thumbnailImageURL}
+          worksCount={0}
+          works={[]}
+          search={data.search}
+          isSensitive={false}
+          generation={data.generation}
+          relatedModels={data.relatedModels}
+          promptHubPath={null}
+          detail={data.detail}
+        />
+      </>
     )
   }
 
@@ -306,6 +337,7 @@ export default function ModelPage() {
 
   return (
     <>
+      {isR18Only && <SensitiveAgeGate />}
       <AppJsonLdScript
         jsonLd={createCollectionJsonLd({
           name: tl`${model.name}の作品一覧`,
