@@ -11837,6 +11837,7 @@ msgstr "사용 코인 {0} · 남은 코인"
 msgid "{workTitle}のコメントを見る"
 msgstr "{workTitle}의 댓글 보기"
 
+#: app/routes/($lang).generation_.studio/components/studio-side-nav.tsx
 #: app/routes/($lang).my._index/components/select-created-sensitive-works-dialog.tsx
 #: app/routes/($lang).my._index/components/select-created-works-dialog.tsx
 msgid "選択解除"
@@ -36933,6 +36934,7 @@ msgstr "Google 또는 LINE으로 본인 인증할 수 있어요. 문제가 있�
 
 #: app/routes/($lang).generation_.studio/components/studio-floating-toolbar.tsx
 #: app/routes/($lang).generation_.studio/components/studio-page.tsx
+#: app/routes/($lang).generation_.studio/components/studio-side-nav.tsx
 msgid "選択を外す"
 msgstr "선택 해제"
 

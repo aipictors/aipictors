@@ -11838,6 +11838,7 @@ msgstr "Pièces utilisées : {0} / Reste"
 msgid "{workTitle}のコメントを見る"
 msgstr "Voir le commentaire sur {workTitle}"
 
+#: app/routes/($lang).generation_.studio/components/studio-side-nav.tsx
 #: app/routes/($lang).my._index/components/select-created-sensitive-works-dialog.tsx
 #: app/routes/($lang).my._index/components/select-created-works-dialog.tsx
 msgid "選択解除"
@@ -36935,6 +36936,7 @@ msgstr "Vous pouvez vous vérifier avec Google ou LINE. En cas de problème, veu
 
 #: app/routes/($lang).generation_.studio/components/studio-floating-toolbar.tsx
 #: app/routes/($lang).generation_.studio/components/studio-page.tsx
+#: app/routes/($lang).generation_.studio/components/studio-side-nav.tsx
 msgid "選択を外す"
 msgstr "Désélectionner"
 

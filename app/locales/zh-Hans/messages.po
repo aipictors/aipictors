@@ -11837,6 +11837,7 @@ msgstr "消耗金币 {0}、剩余"
 msgid "{workTitle}のコメントを見る"
 msgstr "查看 {workTitle} 上的评论"
 
+#: app/routes/($lang).generation_.studio/components/studio-side-nav.tsx
 #: app/routes/($lang).my._index/components/select-created-sensitive-works-dialog.tsx
 #: app/routes/($lang).my._index/components/select-created-works-dialog.tsx
 msgid "選択解除"
@@ -36933,6 +36934,7 @@ msgstr "你可以使用 Google 或 LINE 进行验证。如遇问题，请联系�
 
 #: app/routes/($lang).generation_.studio/components/studio-floating-toolbar.tsx
 #: app/routes/($lang).generation_.studio/components/studio-page.tsx
+#: app/routes/($lang).generation_.studio/components/studio-side-nav.tsx
 msgid "選択を外す"
 msgstr "取消选择"
 

@@ -383,7 +383,20 @@ function StudioWorkspace() {
   const [isGenerating, setIsGenerating] = useState(false)
   const [zoomUrl, setZoomUrl] = useState<string | null>(null)
   const [requestedAt, setRequestedAt] = useState<number | null>(null)
-  const generationStatus = useStudioGenerationStatus(requestedAt)
+  const realGenerationStatus = useStudioGenerationStatus(requestedAt)
+  // 開発中だけ: ?debugGen=1 で「生成中・順番待ち」の表示を強制する（本番ビルドでは消える）
+  const generationStatus =
+    import.meta.env.DEV &&
+    typeof window !== "undefined" &&
+    new URLSearchParams(window.location.search).has("debugGen")
+      ? {
+          ...realGenerationStatus,
+          isGenerating: true,
+          percent: 40,
+          label: "順番待ち 2番目",
+          activeCount: 3,
+        }
+      : realGenerationStatus
   const [isLoginOpen, setIsLoginOpen] = useState(false)
   useEffect(() => {
     if (!authContext.isLoggedIn || !isLoginOpen) return
@@ -1936,10 +1949,6 @@ function StudioWorkspace() {
           </button>
         </div>
       )}
-      <StudioProgressBadge
-        status={generationStatus}
-        onOpen={() => setIsHistoryOpen(true)}
-      />
       <StudioResultCard
         finishedAt={generationStatus.finishedAt}
         onOpenHistory={() => setIsHistoryOpen(true)}
@@ -2318,6 +2327,7 @@ function StudioWorkspace() {
       }}
       layerCount={scene.layers.length}
       hasSelection={selected !== null}
+      onDeselect={() => select(null)}
       isCompact={!isDesktop}
     />
   )
@@ -2336,7 +2346,7 @@ function StudioWorkspace() {
       {rail}
       {isDesktop && section !== null && (
         <aside
-          className="absolute top-16 bottom-20 left-[3.75rem] z-10 flex w-80 flex-col rounded-2xl bg-background/90 shadow-xl ring-1 ring-white/10 backdrop-blur-md xl:w-96"
+          className="absolute top-16 bottom-20 left-[4.5rem] z-10 flex w-80 flex-col rounded-2xl bg-background/90 shadow-xl ring-1 ring-white/10 backdrop-blur-md xl:w-96"
           data-testid="studio-side-panel"
         >
           <div className="flex shrink-0 items-center justify-between px-4 pt-3 pb-2">
@@ -2358,9 +2368,15 @@ function StudioWorkspace() {
         </aside>
       )}
       <div
-        className="pointer-events-none absolute inset-x-2 z-30"
+        className="pointer-events-none absolute inset-x-2 z-30 flex flex-col items-center gap-2"
         style={{ bottom: sheetOffset }}
       >
+        <div className="flex w-full justify-center max-md:pl-14">
+          <StudioProgressBadge
+            status={generationStatus}
+            onOpen={() => setIsHistoryOpen(true)}
+          />
+        </div>
         {bottomBar}
       </div>
     </div>

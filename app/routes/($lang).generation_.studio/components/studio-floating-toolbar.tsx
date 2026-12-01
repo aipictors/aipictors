@@ -64,9 +64,9 @@ export function StudioFloatingToolbar(props: Props) {
     Math.max(props.anchor.x - width / 2, 8),
     props.bounds.width - width - 8,
   )
-  const estimatedHeight = props.bubble && !props.isBubbleHidden ? 96 : 44
+  const estimatedHeight = props.bubble && !props.isBubbleHidden ? 132 : 80
   // 上の「見た目・ポーズ・奥行き」の切り替えに重ならないように
-  const top = Math.max(44, props.anchor.y - estimatedHeight - 10)
+  const top = Math.max(62, props.anchor.y - estimatedHeight - 10)
   const tools: { id: StudioGizmoTool; label: string; icon: typeof MoveIcon }[] =
     [
       { id: "translate", label: t`移動`, icon: MoveIcon },
@@ -163,6 +163,7 @@ export function StudioFloatingToolbar(props: Props) {
           </button>
         )}
       </div>
+      <StudioDeselectButton onClick={props.onDeselect} />
       {props.bubble && !props.isBubbleHidden && (
         <div
           className="pointer-events-auto relative w-full rounded-xl bg-white/80 p-1.5 text-neutral-900 shadow-md backdrop-blur"
@@ -232,14 +233,14 @@ export function StudioFloatingToolbar(props: Props) {
 function StudioMobileSelectionBar(props: Props) {
   const { t } = useLingui()
   const button =
-    "flex size-11 shrink-0 items-center justify-center rounded-full text-white/90 active:bg-white/20"
+    "flex size-10 shrink-0 items-center justify-center rounded-full text-white/90 active:bg-white/20"
   return (
     <div
-      className="pointer-events-none absolute inset-x-2 top-16 z-10 flex justify-center"
+      className="pointer-events-none absolute top-16 right-2 left-16 z-10 flex flex-col items-center gap-1.5"
       data-testid="studio-floating-toolbar"
     >
       <div className="pointer-events-auto flex max-w-full items-center gap-0.5 rounded-full bg-neutral-900/90 py-0.5 pr-1 pl-3 shadow-lg ring-1 ring-white/10 backdrop-blur">
-        <span className="max-w-[5.5rem] truncate text-white text-xs">
+        <span className="max-w-[3.5rem] truncate text-white text-xs">
           {props.name}
         </span>
         {props.onOpenHands && (
@@ -304,17 +305,25 @@ function StudioMobileSelectionBar(props: Props) {
         >
           <Trash2Icon className="size-5" />
         </button>
-        <button
-          type="button"
-          onClick={props.onDeselect}
-          title={t`選択を外す`}
-          aria-label={t`選択を外す`}
-          data-testid="studio-deselect"
-          className={cn(button, "bg-white/15")}
-        >
-          <XIcon className="size-5" />
-        </button>
       </div>
+      <StudioDeselectButton onClick={props.onDeselect} />
     </div>
+  )
+}
+
+/** 選択中に出す、文字付きの「選択を外す」ボタン（アイコンだけにしない） */
+export function StudioDeselectButton(props: { onClick?: () => void }) {
+  const { t } = useLingui()
+  if (!props.onClick) return null
+  return (
+    <button
+      type="button"
+      onClick={props.onClick}
+      data-testid="studio-deselect"
+      className="pointer-events-auto flex h-10 items-center gap-1.5 rounded-full bg-neutral-900 px-4 font-semibold text-sm text-white shadow-lg ring-2 ring-white/70 active:bg-neutral-700"
+    >
+      <XIcon className="size-4" />
+      {t`選択を外す`}
+    </button>
   )
 }

@@ -11837,6 +11837,7 @@ msgstr "Расход {0} · Остаток"
 msgid "{workTitle}のコメントを見る"
 msgstr "Смотреть комментарии к {workTitle}"
 
+#: app/routes/($lang).generation_.studio/components/studio-side-nav.tsx
 #: app/routes/($lang).my._index/components/select-created-sensitive-works-dialog.tsx
 #: app/routes/($lang).my._index/components/select-created-works-dialog.tsx
 msgid "選択解除"
@@ -36933,6 +36934,7 @@ msgstr "Подтвердить личность можно через Google и�
 
 #: app/routes/($lang).generation_.studio/components/studio-floating-toolbar.tsx
 #: app/routes/($lang).generation_.studio/components/studio-page.tsx
+#: app/routes/($lang).generation_.studio/components/studio-side-nav.tsx
 msgid "選択を外す"
 msgstr "Отменить выбор"
 

@@ -14,6 +14,7 @@ import {
   SlidersHorizontalIcon,
   UserRoundIcon,
   VideoIcon,
+  XIcon,
 } from "lucide-react"
 import { useRef, useState } from "react"
 import { Slider } from "~/components/ui/slider"
@@ -61,6 +62,7 @@ export function StudioSideNav(props: {
   onChange: (section: StudioSection | null) => void
   layerCount: number
   hasSelection: boolean
+  onDeselect?: () => void
   isCompact?: boolean
 }) {
   const { t } = useLingui()
@@ -133,6 +135,19 @@ export function StudioSideNav(props: {
           </div>
         )
       })}
+      {props.hasSelection && props.onDeselect && (
+        <button
+          type="button"
+          onClick={props.onDeselect}
+          title={t`選択を外す`}
+          aria-label={t`選択を外す`}
+          data-testid="studio-deselect-rail"
+          className="mt-1 flex w-12 flex-col items-center gap-0.5 rounded-full bg-white px-1 py-1.5 font-semibold text-[10px] text-neutral-900 leading-none"
+        >
+          <XIcon className="size-4" />
+          {t`選択解除`}
+        </button>
+      )}
     </nav>
   )
 }

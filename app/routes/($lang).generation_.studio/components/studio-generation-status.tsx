@@ -165,7 +165,7 @@ export function StudioProgressBadge(props: {
       type="button"
       onClick={props.onOpen}
       title={t`生成履歴を開く`}
-      className="absolute top-16 left-1/2 z-20 flex w-60 max-w-[88%] -translate-x-1/2 items-center gap-2 rounded-xl bg-black/75 p-2 text-left text-white shadow-lg"
+      className="pointer-events-auto flex w-60 max-w-full items-center gap-2 rounded-xl bg-black/75 p-2 text-left text-white shadow-lg"
       role="status"
       aria-live="polite"
       data-testid="studio-progress-badge"
