@@ -1035,8 +1035,13 @@ body["studioBustOffset"] = CONFIG["bustOffset"]
 # 頭の大きさ（額より上の真ん中の前後の半径、m）。頭身の違う人形で髪を頭に合わせるのに使う
 Ph = P[:n_v]
 skull = (np.abs(Ph[:, 0]) < 0.01) & (Ph[:, 2] > EYE["z"] + 2 * EYE["b"]) & (W[:n_v, NAMES.index("head")] > 0.5)
-body["studioHeadSize"] = float((Ph[skull, 1].max() - Ph[skull, 1].min()) / 2)
-print("BUILD head size", round(body["studioHeadSize"], 4))
+crown = (Ph[:, 2] > EYE["z"] + 2 * EYE["b"]) & (W[:n_v, NAMES.index("head")] > 0.5)
+# 前後と左右の半径の大きい方（ちびの頭は横に広い）
+body["studioHeadSize"] = float(max((Ph[skull, 1].max() - Ph[skull, 1].min()) / 2, (Ph[crown, 0].max() - Ph[crown, 0].min()) / 2))
+# 頭の中心（頭のボーンから、three.js の向き。髪の原点に使う）: 前後は額より上の真ん中、高さは頭の上から半径ぶん下
+hc = np.array([0.0, (Ph[skull, 1].max() + Ph[skull, 1].min()) / 2, Ph[skull, 2].max() - (Ph[skull, 1].max() - Ph[skull, 1].min()) / 2])
+body["studioHeadCenter"] = [float(x) for x in to_three(hc - heads["head"])]
+print("BUILD head size", round(body["studioHeadSize"], 4), "center", [round(x, 4) for x in body["studioHeadCenter"]])
 body.parent = arm_obj
 mod = body.modifiers.new("Armature", "ARMATURE")
 mod.object = arm_obj
