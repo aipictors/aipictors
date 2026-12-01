@@ -2338,6 +2338,8 @@ function StudioWorkspace() {
       canRedo={history.future.length > 0}
       onUndo={undo}
       onRedo={redo}
+      onOpenHistory={() => setIsHistoryOpen(true)}
+      isFocused={selected !== null}
     />
   )
 
@@ -2404,7 +2406,12 @@ function StudioWorkspace() {
         className="pointer-events-none absolute inset-x-2 z-30 flex flex-col items-center gap-2"
         style={{ bottom: sheetOffset }}
       >
-        <div className="flex w-full justify-center max-md:pl-14">
+        <div
+          className={cn(
+            "flex w-full justify-center transition-all duration-150 max-md:pl-14",
+            selected !== null && "pointer-events-none h-0 overflow-hidden opacity-0",
+          )}
+        >
           <StudioProgressBadge
             status={generationStatus}
             onOpen={() => setIsHistoryOpen(true)}

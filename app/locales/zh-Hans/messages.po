@@ -2557,6 +2557,7 @@ msgstr "收到应援啦！"
 msgid "プレミアムコイン限定（無料コインは使えません）"
 msgstr "仅限高级金币（不可使用免费金币）"
 
+#: app/routes/($lang).generation_.studio/components/studio-bottom-bar.tsx
 #: app/routes/($lang).generation_.studio/components/studio-generation-status.tsx
 msgid "生成履歴を開く"
 msgstr "打开生成历史记录"
@@ -25406,6 +25407,7 @@ msgstr "重试"
 msgid "シーン"
 msgstr "场景"
 
+#: app/routes/($lang).generation_.studio/components/studio-bottom-bar.tsx
 #: app/routes/($lang).generation._index/components/generation-side-tabs-view/generation-side-tabs-view.tsx
 #: app/routes/($lang).generation._index/components/generation-view/generation-mobile-view.tsx
 #: app/routes/($lang).generation._index/components/generation-view/generation-side-nav.tsx

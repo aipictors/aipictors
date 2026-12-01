@@ -2,6 +2,7 @@ import { useLingui } from "@lingui/react/macro"
 import { Link } from "~/lib/app/locale-router"
 import {
   DicesIcon,
+  HistoryIcon,
   Loader2Icon,
   Redo2Icon,
   SparklesIcon,
@@ -33,6 +34,10 @@ type Props = {
   canRedo?: boolean
   onUndo?: () => void
   onRedo?: () => void
+  /** 生成履歴のモーダルを開く（生成画面の「履歴」ボタンと同じ見た目） */
+  onOpenHistory?: () => void
+  /** 人物・物を選んでいる間は、補助の表示を畳んでピル 1 本の高さにする */
+  isFocused?: boolean
 }
 
 /** 残りのコイン（生成画面のプロンプト欄と同じ。無ければ null） */
@@ -122,7 +127,7 @@ export function StudioBottomBar(props: Props) {
 
   return (
     <div className="flex flex-col items-center gap-1.5">
-      {isCoinShort && (
+      {isCoinShort && !props.isFocused && (
         <Link
           to="/plus#plans"
           data-testid="studio-coin-short-link"
@@ -157,6 +162,27 @@ export function StudioBottomBar(props: Props) {
       >
         <Redo2Icon className="size-5" />
       </button>
+      {props.onOpenHistory && (
+        <button
+          type="button"
+          onClick={props.onOpenHistory}
+          aria-label={t`履歴`}
+          title={t`生成履歴を開く`}
+          data-testid="studio-bottom-history-button"
+          className="relative flex h-10 shrink-0 items-center justify-center gap-1 rounded-full px-3 text-white/85 hover:bg-white/15"
+        >
+          {props.status?.isGenerating ? (
+            <Loader2Icon className="size-5 animate-spin" />
+          ) : (
+            <HistoryIcon className="size-5" />
+          )}
+          {props.status?.isGenerating && (
+            <span className="-top-0.5 -right-0.5 absolute flex size-4 items-center justify-center rounded-full bg-pink-500 font-black text-[10px] text-white tabular-nums">
+              {props.status.activeCount}
+            </span>
+          )}
+        </button>
+      )}
       <button
         type="button"
         onClick={props.onGenerate}
@@ -183,7 +209,12 @@ export function StudioBottomBar(props: Props) {
         <span>
           {props.status?.isGenerating ? props.status.label : t`生成`}
         </span>
-        <span className="font-normal text-xs opacity-90">
+        <span
+          className={cn(
+            "overflow-hidden whitespace-nowrap font-normal text-xs opacity-90 transition-all duration-150",
+            props.isFocused && !isCoinShort && "max-w-[4.5rem]",
+          )}
+        >
           {isCoinShort
             ? t`コイン不足（${cost.coins}必要・残り${(balance ?? 0).toLocaleString()}）`
             : t`${cost.coins}コイン`}

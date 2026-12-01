@@ -2563,6 +2563,7 @@ msgstr "I got support!"
 msgid "プレミアムコイン限定（無料コインは使えません）"
 msgstr "Premium coins only (free coins can't be used)"
 
+#: app/routes/($lang).generation_.studio/components/studio-bottom-bar.tsx
 #: app/routes/($lang).generation_.studio/components/studio-generation-status.tsx
 msgid "生成履歴を開く"
 msgstr "Open generation history"
@@ -25412,6 +25413,7 @@ msgstr "Try again"
 msgid "シーン"
 msgstr "Scene"
 
+#: app/routes/($lang).generation_.studio/components/studio-bottom-bar.tsx
 #: app/routes/($lang).generation._index/components/generation-side-tabs-view/generation-side-tabs-view.tsx
 #: app/routes/($lang).generation._index/components/generation-view/generation-mobile-view.tsx
 #: app/routes/($lang).generation._index/components/generation-view/generation-side-nav.tsx

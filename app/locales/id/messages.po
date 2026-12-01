@@ -2557,6 +2557,7 @@ msgstr "Dukungan diterima!"
 msgid "プレミアムコイン限定（無料コインは使えません）"
 msgstr "Khusus koin premium (koin gratis tidak dapat digunakan)"
 
+#: app/routes/($lang).generation_.studio/components/studio-bottom-bar.tsx
 #: app/routes/($lang).generation_.studio/components/studio-generation-status.tsx
 msgid "生成履歴を開く"
 msgstr "Buka riwayat pembuatan"
@@ -25408,6 +25409,7 @@ msgstr "Coba lagi"
 msgid "シーン"
 msgstr "Adegan"
 
+#: app/routes/($lang).generation_.studio/components/studio-bottom-bar.tsx
 #: app/routes/($lang).generation._index/components/generation-side-tabs-view/generation-side-tabs-view.tsx
 #: app/routes/($lang).generation._index/components/generation-view/generation-mobile-view.tsx
 #: app/routes/($lang).generation._index/components/generation-view/generation-side-nav.tsx

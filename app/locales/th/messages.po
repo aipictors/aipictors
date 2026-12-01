@@ -2557,6 +2557,7 @@ msgstr "ได้รับการสนับสนุนแล้ว!"
 msgid "プレミアムコイン限定（無料コインは使えません）"
 msgstr "เฉพาะเหรียญพรีเมียม (ใช้เหรียญฟรีไม่ได้)"
 
+#: app/routes/($lang).generation_.studio/components/studio-bottom-bar.tsx
 #: app/routes/($lang).generation_.studio/components/studio-generation-status.tsx
 msgid "生成履歴を開く"
 msgstr "เปิดประวัติการสร้าง"
@@ -25408,6 +25409,7 @@ msgstr "ลองอีกครั้ง"
 msgid "シーン"
 msgstr "ฉาก"
 
+#: app/routes/($lang).generation_.studio/components/studio-bottom-bar.tsx
 #: app/routes/($lang).generation._index/components/generation-side-tabs-view/generation-side-tabs-view.tsx
 #: app/routes/($lang).generation._index/components/generation-view/generation-mobile-view.tsx
 #: app/routes/($lang).generation._index/components/generation-view/generation-side-nav.tsx

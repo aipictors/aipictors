@@ -2557,6 +2557,7 @@ msgstr "Пришла поддержка!"
 msgid "プレミアムコイン限定（無料コインは使えません）"
 msgstr "Только за премиум-монеты (бесплатные монеты использовать нельзя)"
 
+#: app/routes/($lang).generation_.studio/components/studio-bottom-bar.tsx
 #: app/routes/($lang).generation_.studio/components/studio-generation-status.tsx
 msgid "生成履歴を開く"
 msgstr "Открыть историю генерации"
@@ -25406,6 +25407,7 @@ msgstr "Повторить"
 msgid "シーン"
 msgstr "Сцена"
 
+#: app/routes/($lang).generation_.studio/components/studio-bottom-bar.tsx
 #: app/routes/($lang).generation._index/components/generation-side-tabs-view/generation-side-tabs-view.tsx
 #: app/routes/($lang).generation._index/components/generation-view/generation-mobile-view.tsx
 #: app/routes/($lang).generation._index/components/generation-view/generation-side-nav.tsx

@@ -2557,6 +2557,7 @@ msgstr "मुझे सपोर्ट मिला!"
 msgid "プレミアムコイン限定（無料コインは使えません）"
 msgstr "केवल प्रीमियम कॉइन (फ़्री कॉइन का उपयोग नहीं किया जा सकता)"
 
+#: app/routes/($lang).generation_.studio/components/studio-bottom-bar.tsx
 #: app/routes/($lang).generation_.studio/components/studio-generation-status.tsx
 msgid "生成履歴を開く"
 msgstr "जनरेशन हिस्ट्री खोलें"
@@ -25406,6 +25407,7 @@ msgstr "फिर कोशिश करें"
 msgid "シーン"
 msgstr "सीन"
 
+#: app/routes/($lang).generation_.studio/components/studio-bottom-bar.tsx
 #: app/routes/($lang).generation._index/components/generation-side-tabs-view/generation-side-tabs-view.tsx
 #: app/routes/($lang).generation._index/components/generation-view/generation-mobile-view.tsx
 #: app/routes/($lang).generation._index/components/generation-view/generation-side-nav.tsx

@@ -2557,6 +2557,7 @@ msgstr "推しが届いたよ〜！"
 msgid "プレミアムコイン限定（無料コインは使えません）"
 msgstr "プレミアムコイン限定（無料コインは使えません）"
 
+#: app/routes/($lang).generation_.studio/components/studio-bottom-bar.tsx
 #: app/routes/($lang).generation_.studio/components/studio-generation-status.tsx
 msgid "生成履歴を開く"
 msgstr "生成履歴を開く"
@@ -25408,6 +25409,7 @@ msgstr "読み直す"
 msgid "シーン"
 msgstr "シーン"
 
+#: app/routes/($lang).generation_.studio/components/studio-bottom-bar.tsx
 #: app/routes/($lang).generation._index/components/generation-side-tabs-view/generation-side-tabs-view.tsx
 #: app/routes/($lang).generation._index/components/generation-view/generation-mobile-view.tsx
 #: app/routes/($lang).generation._index/components/generation-view/generation-side-nav.tsx

@@ -2557,6 +2557,7 @@ msgstr "Ich habe Unterstützung erhalten!"
 msgid "プレミアムコイン限定（無料コインは使えません）"
 msgstr "Nur für Premium-Münzen (Gratis-Münzen können nicht verwendet werden)"
 
+#: app/routes/($lang).generation_.studio/components/studio-bottom-bar.tsx
 #: app/routes/($lang).generation_.studio/components/studio-generation-status.tsx
 msgid "生成履歴を開く"
 msgstr "Generierungsverlauf öffnen"
@@ -25406,6 +25407,7 @@ msgstr "Erneut versuchen"
 msgid "シーン"
 msgstr "Szene"
 
+#: app/routes/($lang).generation_.studio/components/studio-bottom-bar.tsx
 #: app/routes/($lang).generation._index/components/generation-side-tabs-view/generation-side-tabs-view.tsx
 #: app/routes/($lang).generation._index/components/generation-view/generation-mobile-view.tsx
 #: app/routes/($lang).generation._index/components/generation-view/generation-side-nav.tsx

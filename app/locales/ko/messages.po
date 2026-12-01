@@ -2557,6 +2557,7 @@ msgstr "응원이 도착했어!"
 msgid "プレミアムコイン限定（無料コインは使えません）"
 msgstr "프리미엄 코인 전용(무료 코인은 사용할 수 없어요)"
 
+#: app/routes/($lang).generation_.studio/components/studio-bottom-bar.tsx
 #: app/routes/($lang).generation_.studio/components/studio-generation-status.tsx
 msgid "生成履歴を開く"
 msgstr "생성 이력 열기"
@@ -25406,6 +25407,7 @@ msgstr "다시 시도"
 msgid "シーン"
 msgstr "장면"
 
+#: app/routes/($lang).generation_.studio/components/studio-bottom-bar.tsx
 #: app/routes/($lang).generation._index/components/generation-side-tabs-view/generation-side-tabs-view.tsx
 #: app/routes/($lang).generation._index/components/generation-view/generation-mobile-view.tsx
 #: app/routes/($lang).generation._index/components/generation-view/generation-side-nav.tsx

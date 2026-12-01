@@ -2557,6 +2557,7 @@ msgstr "Đã nhận được ủng hộ~!"
 msgid "プレミアムコイン限定（無料コインは使えません）"
 msgstr "Chỉ dành cho xu premium (không thể dùng xu miễn phí)"
 
+#: app/routes/($lang).generation_.studio/components/studio-bottom-bar.tsx
 #: app/routes/($lang).generation_.studio/components/studio-generation-status.tsx
 msgid "生成履歴を開く"
 msgstr "Mở lịch sử tạo ảnh"
@@ -25408,6 +25409,7 @@ msgstr "Thử lại"
 msgid "シーン"
 msgstr "Cảnh"
 
+#: app/routes/($lang).generation_.studio/components/studio-bottom-bar.tsx
 #: app/routes/($lang).generation._index/components/generation-side-tabs-view/generation-side-tabs-view.tsx
 #: app/routes/($lang).generation._index/components/generation-view/generation-mobile-view.tsx
 #: app/routes/($lang).generation._index/components/generation-view/generation-side-nav.tsx
