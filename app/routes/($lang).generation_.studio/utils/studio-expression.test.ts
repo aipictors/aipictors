@@ -3,7 +3,9 @@ import {
   createExpression,
   isExpressionMorph,
   normalizeExpression,
+  studioExpressionPresets,
   toExpressionWeights,
+  toFaceRig,
 } from "~/routes/($lang).generation_.studio/utils/studio-expression"
 
 describe("normalizeExpression", () => {
@@ -39,7 +41,7 @@ describe("toExpressionWeights", () => {
       tongueAngle: 0.5,
     })
     expect(weights.get("tongueOut")).toBe(1)
-    expect(weights.get("mouthOpenSmall")).toBeCloseTo(0.4)
+    expect(weights.get("mouthOpenSmall")).toBeCloseTo(0.8)
     expect(weights.get("tongueUp")).toBeCloseTo(0.5)
     const wide = toExpressionWeights({
       ...createExpression(),
@@ -51,11 +53,53 @@ describe("toExpressionWeights", () => {
   })
 })
 
+describe("眉・視線・舌の骨", () => {
+  test("眉は左右別に高さと角度", () => {
+    const weights = toExpressionWeights({
+      ...createExpression(),
+      leftBrowHeight: 0.5,
+      rightBrowAngle: -1,
+    })
+    expect(weights.get("browUpL")).toBe(0.5)
+    expect(weights.get("browAngryR")).toBe(1)
+    expect(weights.has("browUpR")).toBe(false)
+  })
+
+  test("ウィンクは閉じた目と別のモーフ", () => {
+    const weights = toExpressionWeights({
+      ...createExpression(),
+      rightEye: "wink",
+    })
+    expect(weights.get("eyeWinkR")).toBe(1)
+    expect(weights.has("eyeBlinkR")).toBe(false)
+  })
+
+  test("視線・舌は骨の角度", () => {
+    const rig = toFaceRig({
+      ...createExpression(),
+      gazeX: 1,
+      tongue: 0.5,
+      tongueAngle: 1,
+    })
+    expect(rig.eyeYaw).toBe(25)
+    expect(rig.tongueOut).toBe(0.5)
+    expect(rig.tonguePitch).toBe(0.5)
+    expect(toFaceRig(undefined).tongueOut).toBe(0)
+  })
+
+  test("プリセットは保存して読み直しても同じ", () => {
+    for (const preset of studioExpressionPresets) {
+      expect(normalizeExpression(preset.expression)).toEqual(preset.expression)
+    }
+  })
+})
+
 describe("isExpressionMorph", () => {
   test("体型のモーフは表情ではない", () => {
     expect(isExpressionMorph("eyeBlinkL")).toBe(true)
     expect(isExpressionMorph("mouthA")).toBe(true)
     expect(isExpressionMorph("tongueOut")).toBe(true)
+    expect(isExpressionMorph("browUpL")).toBe(true)
     expect(isExpressionMorph("bust")).toBe(false)
     expect(isExpressionMorph("muscle")).toBe(false)
   })

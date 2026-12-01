@@ -34,7 +34,10 @@ import {
   toShellPoint,
   toTuftPoints,
 } from "~/routes/($lang).generation_.studio/utils/studio-doll-shape"
-import { isExpressionMorph } from "~/routes/($lang).generation_.studio/utils/studio-expression"
+import {
+  isExpressionMorph,
+  type StudioFaceRig,
+} from "~/routes/($lang).generation_.studio/utils/studio-expression"
 import type { StudioVrmBoneName } from "~/routes/($lang).generation_.studio/utils/studio-vrm-pose"
 
 /**
@@ -77,8 +80,10 @@ export type StudioDoll = {
   guides: LineSegments
   /** ガイドラインを今のポーズに合わせる（見えているときだけ呼ぶ） */
   updateGuides: () => void
-  /** 表情のモーフの重み（名前 → 0〜1。無い名前は 0） */
-  setExpression: (weights: Map<string, number>) => void
+  /**
+   * 表情のモーフの重み（名前 → 0〜1。無い名前は 0）と、目・舌の骨の動き（骨の無い人形では無視）
+   */
+  setExpression: (weights: Map<string, number>, rig?: StudioFaceRig) => void
   dispose: () => void
 }
 
@@ -107,6 +112,8 @@ export type StudioDollTemplate = {
   neighbors: Uint32Array
   /** ガイドラインの線分の端（2 点の間の位置: a・b の点の番号と割合 t）。2 つで 1 本 */
   guide: { a: Uint32Array; b: Uint32Array; t: Float32Array }
+  /** 点の色（顔の v3 の人形: 白目・瞳・まつ毛・口の中・舌。肌も肌の色）。無ければ null */
+  colors: Float32Array | null
 }
 
 /**
@@ -353,8 +360,38 @@ export const toStudioDollTemplate = (gltf: GLTF): StudioDollTemplate => {
   const index = geometry.index ? geometry.index.array : null
   const triangles = index ?? Array.from({ length: position.count }, (_, i) => i)
   const { offsets, neighbors } = toNeighbors(position.count, triangles)
+  const colorAttribute = geometry.attributes.color
+  let colors: Float32Array | null = null
+  let guideTriangles: ArrayLike<number> = triangles
+  if (colorAttribute !== undefined) {
+    const read = new Float32Array(position.count * 3)
+    colors = read
+    for (let i = 0; i < position.count; i += 1) {
+      read.set(
+        [
+          colorAttribute.getX(i),
+          colorAttribute.getY(i),
+          colorAttribute.getZ(i),
+        ],
+        i * 3,
+      )
+    }
+    // ガイドラインは肌だけに引く（眼球・口の中・舌・眉は除く）。肌の色 = 最初の点（体）の色
+    const isSkin = (i: number) =>
+      Math.abs(read[i * 3] - read[0]) < 0.01 &&
+      Math.abs(read[i * 3 + 2] - read[2]) < 0.01
+    const kept: number[] = []
+    for (let k = 0; k + 2 < triangles.length; k += 3) {
+      const a = triangles[k]
+      const b = triangles[k + 1]
+      const c = triangles[k + 2]
+      if (isSkin(a) && isSkin(b) && isSkin(c)) kept.push(a, b, c)
+    }
+    guideTriangles = kept
+  }
   return {
-    guide: toGuideSegments(positions, triangles, names, rest),
+    guide: toGuideSegments(positions, guideTriangles, names, rest),
+    colors,
     offsets,
     neighbors,
     positions,
@@ -715,6 +752,9 @@ export const createStudioDoll = (props: {
     "skinWeight",
     new Float32BufferAttribute(Array.from(template.skinWeight), 4),
   )
+  if (template.colors !== null) {
+    geometry.setAttribute("color", new BufferAttribute(template.colors, 3))
+  }
   geometry.computeVertexNormals()
   smoothNormals(geometry, template, 2)
   // 表情のモーフは焼きこまず、毎回の重みで動かす
@@ -753,7 +793,9 @@ export const createStudioDoll = (props: {
   )
   const skeleton = new Skeleton(bones, inverses)
   const bodyMaterial = new MeshStandardMaterial({
-    color: bodyColor,
+    // 点の色がある人形は点の色（肌の色も入っている）で描く
+    color: template.colors !== null ? "#ffffff" : bodyColor,
+    vertexColors: template.colors !== null,
     roughness: 0.62,
     // ガイドラインを面の上に見せる（体の奥行きを少しだけ奥へ。生成の奥行きは別の材質で描く）
     polygonOffset: true,
@@ -805,16 +847,69 @@ export const createStudioDoll = (props: {
     guideGeometry.attributes.position.needsUpdate = true
     guideGeometry.computeBoundingSphere()
   }
-  const setExpression = (weights: Map<string, number>) => {
+  const allBones = new Map(bones.map((bone) => [bone.name, bone]))
+  // 目・舌の骨（顔の v3 の人形だけ）。T ポーズで回転 0 なので、角度は体の向きのまま
+  const faceBone = (name: string) => {
+    const i = template.names.indexOf(name)
+    return i < 0 ? null : { bone: bones[i], rest: rest[i].clone(), parent: i }
+  }
+  const eyeBones = [faceBone("leftEye"), faceBone("rightEye")]
+  const tongueBones = [
+    faceBone("tongue1"),
+    faceBone("tongue2"),
+    faceBone("tongue3"),
+  ]
+  // 舌の長さ（根元 → 先。tongue3 は根元から 74% の所）
+  const tongueLength =
+    tongueBones[0] && tongueBones[2]
+      ? tongueBones[2].rest.distanceTo(tongueBones[0].rest) / 0.74
+      : 0
+  const deg = Math.PI / 180
+  const setExpression = (weights: Map<string, number>, rig?: StudioFaceRig) => {
     const dictionary = mesh.morphTargetDictionary
     const influences = mesh.morphTargetInfluences
-    if (!dictionary || !influences) return
-    for (const [name, i] of Object.entries(dictionary)) {
-      influences[i] = weights.get(name) ?? 0
+    if (dictionary && influences) {
+      for (const [name, i] of Object.entries(dictionary)) {
+        influences[i] = weights.get(name) ?? 0
+      }
+    }
+    // scripts/studio/doll-face-render.py と同じ動かし方（Blender の確認の絵と合わせる）
+    for (const eye of eyeBones) {
+      eye?.bone.rotation.set(
+        -(rig?.eyePitch ?? 0) * deg,
+        (rig?.eyeYaw ?? 0) * deg,
+        0,
+        "YXZ",
+      )
+    }
+    const [t1, t2, t3] = tongueBones
+    if (t1 && t2 && t3) {
+      const out = rig?.tongueOut ?? 0
+      const pitch = rig?.tonguePitch ?? 0
+      const yaw = rig?.tongueYaw ?? 0
+      const parent = template.parents[t1.parent]
+      const base =
+        parent === null ? t1.rest.clone() : t1.rest.clone().sub(rest[parent])
+      t1.bone.position
+        .copy(base)
+        .add(new Vector3(0, 0, tongueLength * out))
+      t1.bone.rotation.set(10 * out * deg, 0, 0, "YXZ")
+      t2.bone.rotation.set(
+        (30 * out - 32 * pitch) * deg,
+        22 * yaw * deg,
+        0,
+        "YXZ",
+      )
+      t2.bone.scale.set(1, 1, 1 + 0.55 * (rig?.tongueLength ?? 0))
+      t3.bone.rotation.set(
+        (22 * out - 26 * pitch) * deg,
+        18 * yaw * deg,
+        0,
+        "YXZ",
+      )
     }
   }
 
-  const allBones = new Map(bones.map((bone) => [bone.name, bone]))
   const find = (name: string) => {
     const bone = allBones.get(name)
     if (bone === undefined) throw new Error(`no bone ${name}`)

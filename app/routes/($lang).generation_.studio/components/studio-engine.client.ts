@@ -66,7 +66,10 @@ import {
   toHairExtentPoints,
   toTuftPoints,
 } from "~/routes/($lang).generation_.studio/utils/studio-doll-shape"
-import { toExpressionWeights } from "~/routes/($lang).generation_.studio/utils/studio-expression"
+import {
+  toExpressionWeights,
+  toFaceRig,
+} from "~/routes/($lang).generation_.studio/utils/studio-expression"
 import { isDepthLayer } from "~/routes/($lang).generation_.studio/utils/studio-generation"
 import {
   drawOpenposeHands,
@@ -989,7 +992,10 @@ export const createStudioEngine = (
     const lowest = (box.min.y - entry.root.position.y) / entry.root.scale.y
     entry.fit.position.y = -lowest
     entry.root.updateMatrixWorld(true)
-    doll.setExpression(toExpressionWeights(layer.expression))
+    doll.setExpression(
+      toExpressionWeights(layer.expression),
+      toFaceRig(layer.expression),
+    )
     const guides = normalizeGuides(layer.guides)
     doll.guides.visible = guides.visible
     ;(doll.guides.material as LineBasicMaterial).opacity = guides.opacity

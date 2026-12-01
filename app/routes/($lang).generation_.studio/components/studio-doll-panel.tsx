@@ -652,7 +652,7 @@ export function StudioHandsPanel(props: {
 }
 
 /**
- * デッサン人形の表情（目は左右別・口・舌）
+ * デッサン人形の表情（目・眉は左右別・視線・口・舌）
  */
 export function StudioExpressionPanel(props: {
   layer: StudioPersonLayer
@@ -663,6 +663,26 @@ export function StudioExpressionPanel(props: {
   const id = props.layer.id
   const change = (patch: Partial<typeof expression>, mergeKey?: string) =>
     props.onChange({ expression: { ...expression, ...patch } }, mergeKey)
+  const slider = (
+    label: string,
+    key:
+      | "gazeX"
+      | "gazeY"
+      | "rightBrowHeight"
+      | "rightBrowAngle"
+      | "leftBrowHeight"
+      | "leftBrowAngle"
+      | "tongueSide",
+  ) => (
+    <ValueSlider
+      label={label}
+      value={expression[key]}
+      min={-1}
+      max={1}
+      step={0.01}
+      onChange={(value) => change({ [key]: value }, `${key}:${id}`)}
+    />
+  )
   const choice = <T extends string>(
     options: { id: T; label: MessageDescriptor }[],
     value: T,
@@ -708,6 +728,12 @@ export function StudioExpressionPanel(props: {
       {choice(studioEyeOptions, expression.leftEye, (next: StudioEyeId) =>
         change({ leftEye: next }),
       )}
+      {slider(t`視線（右 − 左）`, "gazeX")}
+      {slider(t`視線（下 − 上）`, "gazeY")}
+      {slider(t`右眉の高さ`, "rightBrowHeight")}
+      {slider(t`右眉の角度（怒り − 困り）`, "rightBrowAngle")}
+      {slider(t`左眉の高さ`, "leftBrowHeight")}
+      {slider(t`左眉の角度（怒り − 困り）`, "leftBrowAngle")}
       <div className="text-xs font-medium">{t`口`}</div>
       {choice(studioMouthOptions, expression.mouth, (next) =>
         change({ mouth: next }),
@@ -740,6 +766,7 @@ export function StudioExpressionPanel(props: {
           change({ tongueAngle: value }, `tongueAngle:${id}`)
         }
       />
+      {slider(t`舌の横の向き（右 − 左）`, "tongueSide")}
       <button
         type="button"
         onClick={() => props.onChange({ expression: createExpression() })}
