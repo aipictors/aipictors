@@ -4,6 +4,8 @@ import {
   isAdultDoll,
   studioPairPresets,
 } from "~/routes/($lang).generation_.studio/utils/studio-pair-poses"
+import { pairContactSpecs } from "~/routes/($lang).generation_.studio/utils/studio-pair-contacts"
+import { studioPairFits } from "~/routes/($lang).generation_.studio/utils/studio-pair-fits"
 import {
   studioPosePresets,
   studioR18PosePresets,
@@ -87,5 +89,86 @@ describe("ペアポーズ", () => {
     expect(isAdultDoll(base)).toBe(true)
     expect(isAdultDoll({ ...base, height: 1.2 })).toBe(false)
     expect(isAdultDoll({ ...base, characterId: "doll-semi" })).toBe(false)
+  })
+
+  const twoPeople = (a: "girl" | "boy", b: "girl" | "boy") => {
+    const make = (n: number, g: "girl" | "boy") =>
+      createPersonLayer({
+        name: `人物 ${n}`,
+        characterId: g === "boy" ? "doll-male" : "doll",
+        gender: g,
+        height: g === "boy" ? 1.75 : 1.6,
+      })
+    const first = make(1, a)
+    const second = make(2, b)
+    return { first, second, scene: addLayer(addLayer(createEmptyScene(), first), second) }
+  }
+
+  test("役を入れ替えると、姿勢・位置・向き・言葉だけ交換し、体型・見た目は人物に付いたまま", () => {
+    const { first, second, scene } = twoPeople("girl", "boy")
+    const normal = applyPairPreset(scene, "princess-carry", {}, { firstId: first.id })
+    const swapped = applyPairPreset(
+      normal.scene,
+      "princess-carry",
+      normal.tags,
+      { swap: true, firstId: first.id },
+    )
+    const get = (sc: typeof scene, id: string) =>
+      people(sc).filter((person) => person.id === id)[0]
+    const n1 = get(normal.scene, first.id)
+    const n2 = get(normal.scene, second.id)
+    const s1 = get(swapped.scene, first.id)
+    const s2 = get(swapped.scene, second.id)
+    expect(s1.pose).not.toEqual(n1.pose)
+    // 入れ替えると 1 人目は 2 人目の役の姿勢になる（体型の組が変わるので位置は少し違ってよい）
+    expect(s1.transform.rotation.y).toBeCloseTo(n2.transform.rotation.y, -1)
+    expect(s2.transform.rotation.y).toBeCloseTo(n1.transform.rotation.y, -1)
+    expect(s1.characterId).toBe(first.characterId)
+    expect(s2.characterId).toBe(second.characterId)
+    expect(s1.height).toBe(first.height)
+    expect(s1.body).toEqual(first.body)
+    expect(s1.prompt).toContain("carrying")
+    expect(s1.prompt).not.toContain("being carried")
+    expect(s2.prompt).toContain("being carried")
+    // もう一度入れ替えると元に戻る
+    const back = applyPairPreset(swapped.scene, "princess-carry", swapped.tags, {
+      swap: false,
+      firstId: first.id,
+    })
+    expect(get(back.scene, first.id).pose).toEqual(n1.pose)
+    expect(get(back.scene, first.id).transform).toEqual(n1.transform)
+  })
+
+  test("すべてのペアに接触の定義があり、4 つの体型の組の合わせ込みが表にある", () => {
+    for (const item of studioPairPresets) {
+      expect(pairContactSpecs[item.id]).toBeDefined()
+      expect(pairContactSpecs[item.id].contacts.length).toBeGreaterThan(0)
+      for (const combo of ["gb", "bg", "gg", "bb"]) {
+        expect(studioPairFits[item.id]?.[combo]).toBeDefined()
+      }
+      expect(item.roles.length).toBe(2)
+    }
+  })
+
+  test("身長が違うと、位置は 2 人の身長の和に比例して変わる", () => {
+    const { first, scene } = twoPeople("girl", "boy")
+    const base = applyPairPreset(scene, "hug", {}, { firstId: first.id })
+    const tall = applyPairPreset(
+      {
+        ...scene,
+        layers: scene.layers.map((layer) =>
+          layer.kind === "person" ? { ...layer, height: layer.height * 1.1 } : layer,
+        ),
+      },
+      "hug",
+      {},
+      { firstId: first.id },
+    )
+    const a = people(base.scene).filter((p) => p.id === first.id)[0]
+    const b = people(tall.scene).filter((p) => p.id === first.id)[0]
+    expect(Math.abs(b.transform.position.x)).toBeCloseTo(
+      Math.abs(a.transform.position.x) * 1.1,
+      3,
+    )
   })
 })
