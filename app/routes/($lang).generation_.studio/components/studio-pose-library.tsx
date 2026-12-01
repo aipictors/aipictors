@@ -191,7 +191,7 @@ export function StudioPoseLibrary(props: Props) {
               type="button"
               onClick={() => props.onSelectPose(preset)}
               className={cn(
-                "flex flex-col items-center gap-0.5 rounded-lg border bg-background p-1 text-[10px] leading-tight transition-colors hover:border-fuchsia-400",
+                "flex w-full flex-col items-center gap-0.5 rounded-lg border bg-background p-1 text-[10px] leading-tight transition-colors hover:border-fuchsia-400",
                 props.poseId === preset.id &&
                   "border-fuchsia-500 bg-fuchsia-500/10",
               )}
@@ -210,8 +210,8 @@ export function StudioPoseLibrary(props: Props) {
           data-testid="studio-pair-presets"
         >
           {pairs.map((preset) => (
+            <div key={preset.id} className="relative flex">
             <button
-              key={preset.id}
               type="button"
               onClick={() => props.onSelectPair(preset.id, props.isSwapped)}
               className={cn(
@@ -235,6 +235,19 @@ export function StudioPoseLibrary(props: Props) {
                   : `${t(preset.roles[0])} / ${t(preset.roles[1])}`}
               </span>
             </button>
+            {props.pairId === preset.id && (
+              <button
+                type="button"
+                onClick={() => props.onChangeSwapped(!props.isSwapped)}
+                title={t`役を入れ替え`}
+                aria-label={t`役を入れ替え`}
+                className="absolute top-1 right-1 flex size-6 items-center justify-center rounded-full bg-fuchsia-600 text-white text-xs shadow hover:bg-fuchsia-500"
+                data-testid={`studio-pair-swap-badge-${preset.id}`}
+              >
+                ⇄
+              </button>
+            )}
+            </div>
           ))}
         </div>
       )}

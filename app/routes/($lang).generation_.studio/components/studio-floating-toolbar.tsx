@@ -49,6 +49,8 @@ type Props = {
   onOpenDetail?: () => void
   onOpenHands?: () => void
   onDeselect?: () => void
+  /** ペアポーズの人物のとき: 役を入れ替える */
+  onSwapPair?: () => void
 }
 
 /**
@@ -105,6 +107,18 @@ export function StudioFloatingToolbar(props: Props) {
           )
         })}
         <span className="mx-0.5 h-5 w-px bg-white/20" />
+        {props.onSwapPair && (
+          <button
+            type="button"
+            onClick={props.onSwapPair}
+            title={t`役を入れ替え`}
+            aria-label={t`役を入れ替え`}
+            data-testid="studio-floating-pair-swap"
+            className={cn(button, "text-base text-fuchsia-300")}
+          >
+            ⇄
+          </button>
+        )}
         <button
           type="button"
           onClick={props.onDuplicate}
@@ -260,6 +274,18 @@ function StudioMobileSelectionBar(props: Props) {
         >
           <Settings2Icon className="size-5" />
         </button>
+        {props.onSwapPair && (
+          <button
+            type="button"
+            onClick={props.onSwapPair}
+            title={t`役を入れ替え`}
+            aria-label={t`役を入れ替え`}
+            data-testid="studio-floating-pair-swap"
+            className={cn(button, "text-lg text-fuchsia-300")}
+          >
+            ⇄
+          </button>
+        )}
         <button
           type="button"
           onClick={props.onDuplicate}

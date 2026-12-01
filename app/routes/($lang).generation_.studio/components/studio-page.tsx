@@ -219,6 +219,9 @@ const isStudioShareEnabled = import.meta.env.VITE_STUDIO_SHARE === "1"
 /** プロンプトを BREAK で区切れるモデル（今の「3Dで構図」と同じ） */
 const breakSupportedModelTypes = ["SD1", "SD2", "SDXL"]
 
+/** 「役を入れ替えられます」の案内を出し済みか */
+const pairSwapHintKey = "generation-studio-pair-swap-hint"
+
 /** 前に足したプロンプト（次に生成するとき入れ替える） */
 const addedPromptKey = "generation-studio-added-prompt"
 
@@ -966,6 +969,23 @@ function StudioWorkspace() {
   /** ペアポーズ: 2 人の姿勢・位置・向きを合わせ、全員が収まるようにカメラを合わせる */
   const pairTagsRef = useRef<Record<string, string>>({})
   const pairFirstRef = useRef<string | undefined>(undefined)
+  /** 当てているペアポーズ（役の入れ替えチップ・ポーズ一覧の ⇄ のため） */
+  const [pairState, setPairState] = useState<{
+    id: string
+    isSwapped: boolean
+    firstId: string
+    secondId: string
+    /** チップを出した回（新しく当てるたびに増やして、閉じた・消えたあとも出し直す） */
+    shownAt: number
+  } | null>(null)
+  const [isPairChipVisible, setIsPairChipVisible] = useState(false)
+  const [pairAnchor, setPairAnchor] = useState<{ x: number; y: number } | null>(
+    null,
+  )
+  const clearPair = () => {
+    setPairState(null)
+    setIsPairChipVisible(false)
+  }
   const applyPair = (
     presetId: string,
     options: { swap?: boolean; keepFirst?: boolean } = {},
@@ -980,10 +1000,46 @@ function StudioWorkspace() {
     }
     pairTagsRef.current = result.tags
     pairFirstRef.current = result.firstId
+    const ids = Object.keys(result.tags)
+    setPairState({
+      id: presetId,
+      isSwapped: options.swap === true,
+      firstId: result.firstId ?? ids[0],
+      secondId: ids.find((id) => id !== result.firstId) ?? ids[1],
+      shownAt: Date.now(),
+    })
+    setIsPairChipVisible(true)
+    // 初めてのときだけ、役を入れ替えられることを知らせる
+    if (localStorage.getItem(pairSwapHintKey) === null) {
+      localStorage.setItem(pairSwapHintKey, "1")
+      toast(t`役を入れ替えられます（⇄ を押す）`)
+    }
     update(() => result.scene)
     if (result.adjusted > 0) toast(t`成人体型の人形に切り替えました`)
     window.setTimeout(() => fitCamera(), 200)
   }
+
+  /** 役を入れ替える（同じ 2 人のまま、姿勢・位置・向きを交換） */
+  const swapPair = () => {
+    if (pairState === null) return
+    applyPair(pairState.id, {
+      swap: !pairState.isSwapped,
+      keepFirst: true,
+    })
+  }
+
+  // 役の入れ替えチップ: しばらく残して自動で消す。2 人でなくなったら外す
+  useEffect(() => {
+    if (!isPairChipVisible || pairState === null) return
+    const timer = window.setTimeout(() => setIsPairChipVisible(false), 20000)
+    return () => window.clearTimeout(timer)
+  }, [isPairChipVisible, pairState])
+  useEffect(() => {
+    if (pairState === null) return
+    const ids = new Set(scene.layers.map((layer) => layer.id))
+    if (!ids.has(pairState.firstId) || !ids.has(pairState.secondId))
+      clearPair()
+  }, [scene.layers, pairState])
 
   const fitCamera = () => {
     const bounds = engineRef.current?.findWorldBounds() ?? null
@@ -1356,6 +1412,24 @@ function StudioWorkspace() {
     anchorUpdateRef.current = () => {
       const engine = engineRef.current
       const container = containerRef.current
+      // ペアの 2 人の間の上（役の入れ替えチップの位置）
+      if (engine !== null && pairState !== null && isPairChipVisible) {
+        const boxes = engine.findScreenBoxes()
+        const one = boxes.get(pairState.firstId)
+        const two = boxes.get(pairState.secondId)
+        const nextPair =
+          one && two
+            ? {
+                x: Math.round((Math.min(one.x0, two.x0) + Math.max(one.x1, two.x1)) / 2),
+                y: Math.round(Math.min(one.y0, two.y0)),
+              }
+            : null
+        setPairAnchor((current) =>
+          current?.x === nextPair?.x && current?.y === nextPair?.y
+            ? current
+            : nextPair,
+        )
+      }
       if (!isFloatingVisible || engine === null || container === null) {
         setAnchor((current) => (current === null ? current : null))
         return
@@ -1452,6 +1526,12 @@ function StudioWorkspace() {
           changeTool(tool === "pose" ? "translate" : "pose")
         }
         onApplyPair={applyPair}
+        pair={
+          pairState === null
+            ? null
+            : { id: pairState.id, isSwapped: pairState.isSwapped }
+        }
+        onClearPair={clearPair}
         selectedJoint={joint}
         onSelectJoint={setJoint}
         isSymmetric={isSymmetric}
@@ -1722,6 +1802,43 @@ function StudioWorkspace() {
           </button>
         </div>
       )}
+      {isPairChipVisible && pairState !== null && (
+        <div
+          className={cn(
+            "pointer-events-none absolute z-20 flex -translate-x-1/2 justify-center",
+            isDesktop || pairAnchor === null ? "" : "",
+          )}
+          style={
+            isDesktop && pairAnchor !== null
+              ? {
+                  left: Math.min(Math.max(pairAnchor.x, 90), (anchor?.width ?? 9999) - 90),
+                  top: Math.max(52, pairAnchor.y - 48),
+                }
+              : { left: "50%", top: "7.5rem" }
+          }
+          data-testid="studio-pair-chip"
+        >
+          <div className="pointer-events-auto flex items-center rounded-full bg-fuchsia-600 text-white shadow-lg ring-2 ring-white/70">
+            <button
+              type="button"
+              onClick={swapPair}
+              className="flex h-11 items-center gap-1.5 pr-2 pl-4 font-semibold text-sm"
+              data-testid="studio-pair-chip-swap"
+            >
+              <span className="text-base">⇄</span>
+              {t`役を入れ替え`}
+            </button>
+            <button
+              type="button"
+              onClick={() => setIsPairChipVisible(false)}
+              aria-label={t`閉じる`}
+              className="flex size-11 items-center justify-center rounded-full hover:bg-white/20"
+            >
+              <XIcon className="size-4" />
+            </button>
+          </div>
+        </div>
+      )}
       {isFloatingVisible && anchor !== null && selected !== null && (
         <StudioFloatingToolbar
           anchor={anchor}
@@ -1731,6 +1848,13 @@ function StudioWorkspace() {
           onOpenHands={selected.kind === "person" ? openHandsFromBar : undefined}
           onOpenDetail={openDetail}
           onDeselect={() => select(null)}
+          onSwapPair={
+            pairState !== null &&
+            (selected.id === pairState.firstId ||
+              selected.id === pairState.secondId)
+              ? swapPair
+              : undefined
+          }
           tool={floatingTool}
           onChangeTool={changeTool}
           onDuplicate={() =>

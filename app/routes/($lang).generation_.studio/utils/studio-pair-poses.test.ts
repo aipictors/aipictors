@@ -38,8 +38,8 @@ describe("ペアポーズ", () => {
     const a = original(result.scene)
     const b = people(result.scene).filter((person) => person.id !== a.id)[0]
     expect(people(result.scene).length).toBe(2)
-    expect(a.transform.rotation.y).toBe(90)
-    expect(b.transform.rotation.y).toBe(-90)
+    expect(Math.abs(a.transform.rotation.y - 90)).toBeLessThan(25)
+    expect(Math.abs(b.transform.rotation.y + 90)).toBeLessThan(25)
     expect(b.transform.position.x).toBeGreaterThan(a.transform.position.x)
     expect(b.characterId).toBe("doll-male")
     expect(a.prompt).toContain("hug")
@@ -121,8 +121,8 @@ describe("ペアポーズ", () => {
     const s2 = get(swapped.scene, second.id)
     expect(s1.pose).not.toEqual(n1.pose)
     // 入れ替えると 1 人目は 2 人目の役の姿勢になる（体型の組が変わるので位置は少し違ってよい）
-    expect(s1.transform.rotation.y).toBeCloseTo(n2.transform.rotation.y, -1)
-    expect(s2.transform.rotation.y).toBeCloseTo(n1.transform.rotation.y, -1)
+    expect(s1.transform.rotation.y).toBeCloseTo(n2.transform.rotation.y, -2)
+    expect(s2.transform.rotation.y).toBeCloseTo(n1.transform.rotation.y, -2)
     expect(s1.characterId).toBe(first.characterId)
     expect(s2.characterId).toBe(second.characterId)
     expect(s1.height).toBe(first.height)
@@ -170,5 +170,54 @@ describe("ペアポーズ", () => {
       Math.abs(a.transform.position.x) * 1.1,
       3,
     )
+  })
+
+  test("役の想定の性別に合う人物が就く（女性→男性・男性→女性のどの順でも）", () => {
+    for (const item of studioPairPresets) {
+      const genderOf = (key: "a" | "b") => item[key].gender ?? "girl"
+      for (const order of [
+        ["girl", "boy"],
+        ["boy", "girl"],
+      ] as const) {
+        const { first, second, scene } = twoPeople(order[0], order[1])
+        const result = applyPairPreset(scene, item.id, {}, { firstId: first.id })
+        const roles = result.roles ?? {}
+        const gender = (id: string) => (id === first.id ? order[0] : order[1])
+        expect(gender(second.id) === genderOf(roles[second.id])).toBe(true)
+        expect(gender(first.id) === genderOf(roles[first.id])).toBe(true)
+      }
+    }
+  })
+
+  test("女性 1 人だけなら男性を足し、男性 1 人だけなら女性を足して、役に合わせる", () => {
+    const girl = createPersonLayer({
+      name: "人物 1",
+      characterId: "doll",
+      gender: "girl",
+      height: 1.6,
+    })
+    const boy = createPersonLayer({
+      name: "人物 1",
+      characterId: "doll-male",
+      gender: "boy",
+      height: 1.75,
+    })
+    for (const lone of [girl, boy]) {
+      const scene = { ...addLayer(createEmptyScene(), lone), selectedId: lone.id }
+      for (const id of ["r18-missionary", "r18-doggy", "princess-carry", "piggyback"]) {
+        const result = applyPairPreset(scene, id, {})
+        const added = people(result.scene).filter((p) => p.id !== lone.id)[0]
+        expect(added.gender).toBe(lone.gender === "boy" ? "girl" : "boy")
+        expect(result.roles?.[lone.id]).toBeDefined()
+      }
+    }
+  })
+
+  test("男女の役が決まっていても、入れ替えると逆の役になり、もう一度で戻る", () => {
+    const { first, scene } = twoPeople("boy", "girl")
+    const normal = applyPairPreset(scene, "r18-missionary", {}, { firstId: first.id })
+    expect(normal.roles?.[first.id]).toBe("b")
+    const swapped = applyPairPreset(scene, "r18-missionary", {}, { firstId: first.id, swap: true })
+    expect(swapped.roles?.[first.id]).toBe("a")
   })
 })

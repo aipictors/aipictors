@@ -816,6 +816,14 @@ const replaceTags = (current: string, previous: string, next: string) => {
 const bodyCode = (person: StudioPersonLayer) =>
   person.characterId === "doll-male" || person.gender === "boy" ? "b" : "g"
 
+/** 役の想定の性別（既定は女性。挿入する側・抱く側などは gender: "boy"） */
+export const roleGender = (role: StudioPairRole): "girl" | "boy" =>
+  role.gender ?? "girl"
+
+/** 人物の性別（人形・VRM の性別。不明は女性として扱う） */
+export const personGender = (person: StudioPersonLayer): "girl" | "boy" =>
+  bodyCode(person) === "b" ? "boy" : "girl"
+
 /** 合わせ込みを作ったときの身長（女性 1.6m・男性 1.75m） */
 const referenceHeight = (code: string) => (code === "b" ? 1.75 : 1.6)
 
@@ -883,6 +891,8 @@ export type StudioPairResult = {
   tags: Record<string, string>
   /** 1 人目にした人物の ID（入れ替えるとき、同じ人物を 1 人目にする） */
   firstId?: string
+  /** それぞれの人物が就いた役（a / b） */
+  roles?: Record<string, "a" | "b">
 }
 
 /**
@@ -914,8 +924,31 @@ export const applyPairPreset = (
     next.layers.filter(
       (layer): layer is StudioPersonLayer => layer.kind === "person",
     )
-  if (countPeople(next) < 2) {
-    const isMale = pair.b.gender === "boy"
+  const genderA = roleGender(pair.a)
+  const genderB = roleGender(pair.b)
+  // 人物の組が、役 A・役 B の想定の性別にいくつ合うか（normal: 1 人目が役 A、swapped: 1 人目が役 B）
+  const score = (
+    one: StudioPersonLayer,
+    other: StudioPersonLayer,
+    isSwapped: boolean,
+  ) => {
+    const [forOne, forOther] = isSwapped
+      ? [genderB, genderA]
+      : [genderA, genderB]
+    return (
+      Number(personGender(one) === forOne) +
+      Number(personGender(other) === forOther)
+    )
+  }
+  const existing = people()
+  const selectedPerson = existing.find((layer) => layer.id === scene.selectedId)
+  if (existing.length < 2) {
+    // 1 人しかいないとき、2 人目の体型は 1 人目が就かない側の役に合わせる
+    const one = selectedPerson ?? existing[0]
+    const oneGender = one ? personGender(one) : genderA
+    const needed =
+      oneGender === genderA ? genderB : oneGender === genderB ? genderA : genderB
+    const isMale = needed === "boy"
     const added = createPersonLayer({
       name: `人物 ${countPeople(next) + 1}`,
       characterId: isMale ? "doll-male" : "doll",
@@ -935,20 +968,33 @@ export const applyPairPreset = (
     ) ??
     list.find((layer) => layer.id !== addedId) ??
     list[0]
+  // 2 人目は、役の性別がいちばん合う人物（同点なら新しく足した人物、次に先に置いた人物）
+  const others = list.filter((layer) => layer.id !== first.id)
+  const fitScore = (layer: StudioPersonLayer) =>
+    Math.max(score(first, layer, false), score(first, layer, true))
   const second =
-    list.find((layer) => layer.id === addedId) ??
-    list.find((layer) => layer.id !== first.id)
+    others.find((layer) => layer.id === addedId) ??
+    others.reduce<StudioPersonLayer | undefined>(
+      (best, layer) =>
+        best === undefined || fitScore(layer) > fitScore(best) ? layer : best,
+      undefined,
+    )
   if (!second) return failed
+  // 想定の性別に合う向きを自動で選ぶ（役 A が女性・役 B が男性なら、女性→男性でも男性→女性でも役が合う）
+  const isAutoSwapped = score(first, second, true) > score(first, second, false)
   let adjusted = 0
+  const fixQuietly = (person: StudioPersonLayer) =>
+    pair.rating !== "r18" || isAdultDoll(person) ? person : toAdultDoll(person)
   const fix = (person: StudioPersonLayer) => {
-    if (pair.rating !== "r18" || isAdultDoll(person)) return person
-    adjusted += 1
-    return toAdultDoll(person)
+    const fixed = fixQuietly(person)
+    if (fixed !== person) adjusted += 1
+    return fixed
   }
   // R18 の人形の入れ替えを済ませてから、役の体型の組で合わせ込む
   const fixedFirst = fix(first)
   const fixedSecond = fix(second)
-  const isSwapped = options.swap === true
+  // 入れ替えは、自動で選んだ向きの逆にする
+  const isSwapped = isAutoSwapped !== (options.swap === true)
   const holders = isSwapped
     ? { a: fixedSecond, b: fixedFirst }
     : { a: fixedFirst, b: fixedSecond }
@@ -956,10 +1002,10 @@ export const applyPairPreset = (
   const roleB = fitRole(pair.b, "b", pair.id, holders)
   const [roleFirst, roleSecond] = isSwapped ? [roleB, roleA] : [roleA, roleB]
   next = updateLayer<StudioPersonLayer>(next, first.id, (layer) =>
-    applyRole(fix(layer), roleFirst, previousTags[first.id] ?? ""),
+    applyRole(fixQuietly(layer), roleFirst, previousTags[first.id] ?? ""),
   )
   next = updateLayer<StudioPersonLayer>(next, second.id, (layer) =>
-    applyRole(fix(layer), roleSecond, previousTags[second.id] ?? ""),
+    applyRole(fixQuietly(layer), roleSecond, previousTags[second.id] ?? ""),
   )
   return {
     scene: { ...next, selectedId: first.id },
@@ -967,5 +1013,8 @@ export const applyPairPreset = (
     isFailed: false,
     tags: { [first.id]: roleFirst.tags, [second.id]: roleSecond.tags },
     firstId: first.id,
+    roles: isSwapped
+      ? { [first.id]: "b", [second.id]: "a" }
+      : { [first.id]: "a", [second.id]: "b" },
   }
 }

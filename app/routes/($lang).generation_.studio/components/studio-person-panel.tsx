@@ -69,6 +69,10 @@ type Props = {
     presetId: string,
     options?: { swap?: boolean; keepFirst?: boolean },
   ) => void
+  /** 当てているペアポーズ（ID と、役を入れ替えているか） */
+  pair: { id: string; isSwapped: boolean } | null
+  /** ひとり用のポーズを当てたとき、ペアの表示を外す */
+  onClearPair: () => void
   /** 選んでいる関節（部位マップ・3D のハンドルと共通） */
   selectedJoint: PoseJoint | null
   onSelectJoint: (joint: PoseJoint) => void
@@ -173,9 +177,9 @@ export function StudioPersonPanel(props: Props) {
   const hands = normalizeHands(layer.hands)
   const [handSide, setHandSide] = useState<"both" | "left" | "right">("both")
   const [poseId, setPoseId] = useState<string | null>(null)
-  const [pairId, setPairId] = useState<string | null>(null)
-  // 選んでいる人物が役 B か（ペアポーズの役の入れ替え）
-  const [isPairSwapped, setIsPairSwapped] = useState(false)
+  const pairId = props.pair?.id ?? null
+  // 役を入れ替えているか（ペアポーズの役の入れ替え）
+  const isPairSwapped = props.pair?.isSwapped ?? false
   const isDoll = isDollCharacter(layer.characterId)
   const [isHandsOpen, setIsHandsOpen] = useState(false)
   // H キーや手のハンドルから、手の編集を開く
@@ -249,6 +253,7 @@ export function StudioPersonPanel(props: Props) {
               type="button"
               onClick={() => {
                 setPoseId("stand")
+                props.onClearPair()
                 changePerson({ pose: createStandingPose() })
               }}
               className="flex h-7 items-center gap-1 rounded-md px-2 text-muted-foreground text-xs hover:bg-muted"
@@ -279,7 +284,7 @@ export function StudioPersonPanel(props: Props) {
           isAdult={isAdultDoll(layer)}
           onSelectPose={(preset) => {
             setPoseId(preset.id)
-            setPairId(null)
+            props.onClearPair()
             props.onChange((current) => {
               if (preset.rating !== "r18") {
                 return applyPosePreset(current, preset.id)
@@ -292,13 +297,11 @@ export function StudioPersonPanel(props: Props) {
           }}
           isSwapped={isPairSwapped}
           onChangeSwapped={(isSwapped) => {
-            setIsPairSwapped(isSwapped)
             // 当てたあとなら、そのまま役を入れ替える（人物は同じ）
             if (pairId !== null && isSwapped !== isPairSwapped)
               props.onApplyPair(pairId, { swap: isSwapped, keepFirst: true })
           }}
           onSelectPair={(id, swap) => {
-            setPairId(id)
             setPoseId(null)
             props.onApplyPair(id, { swap })
           }}
@@ -307,9 +310,10 @@ export function StudioPersonPanel(props: Props) {
           <button
             type="button"
             onClick={() => {
-              const next = !isPairSwapped
-              setIsPairSwapped(next)
-              props.onApplyPair(pairId, { swap: next, keepFirst: true })
+              props.onApplyPair(pairId, {
+                swap: !isPairSwapped,
+                keepFirst: true,
+              })
             }}
             className={configChipClass({
               isSelected: false,
