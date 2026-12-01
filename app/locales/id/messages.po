@@ -4257,6 +4257,10 @@ msgstr "Kreator menolak komisi."
 msgid "ネガティブを初期値に戻す"
 msgstr "Atur ulang prompt negatif"
 
+#: app/routes/($lang).generation_.studio/components/studio-body-map.tsx
+msgid "手の編集（H）"
+msgstr "Edit tangan (H)"
+
 #: app/routes/($lang).settings.sticker/components/my-stickers-list.tsx
 msgid "まとめて見る"
 msgstr "Lihat semua"
@@ -4794,6 +4798,10 @@ msgstr "Hall of Fame"
 #: app/routes/($lang).requests.open._index/route.tsx
 msgid "提案が多い"
 msgstr "Usulan terbanyak"
+
+#: app/routes/($lang).generation_.studio/components/studio-person-panel.tsx
+msgid "部位を選んで曲げる（腕・ひじ・ひざ・足）"
+msgstr "Pilih bagian tubuh untuk ditekuk (lengan, siku, lutut, kaki)"
 
 #: app/config.ts
 msgctxt "meta"
@@ -5402,6 +5410,10 @@ msgstr "Tekuk sendi"
 #: app/components/user/follow-relation-view.tsx
 msgid "ログインするとフォロー中のユーザーとフォロワーを確認できます"
 msgstr "Masuk untuk melihat pengguna yang Anda ikuti dan pengikut Anda"
+
+#: app/routes/($lang).generation_.studio/components/studio-body-map.tsx
+msgid "ひざの曲げ"
+msgstr "Tekukan lutut"
 
 #: app/components/requests/request-image-picker.tsx
 msgid "画像をアップロードできませんでした"
@@ -7021,6 +7033,10 @@ msgstr "Daftar kolom dewasa untuk usia 18 tahun ke atas, diurutkan berdasarkan p
 #: app/components/genre-works/genre-works-config.ts
 msgid "アニメ系のモデルを選ぶ"
 msgstr "Pilih model anime"
+
+#: app/routes/($lang).generation_.studio/components/studio-body-map.tsx
+msgid "体の部位"
+msgstr "Bagian tubuh"
 
 #: app/components/pictor-run/pictor-run-overlay.tsx
 msgid "スピード"
@@ -13155,6 +13171,10 @@ msgstr "Tersembunyi: ditampilkan terlipat, tekan untuk melihat"
 msgid "その他の操作"
 msgstr "Tindakan lainnya"
 
+#: app/routes/($lang).generation_.studio/components/studio-body-map.tsx
+msgid "部位を選んでください"
+msgstr "Silakan pilih bagian tubuh"
+
 #: app/routes/($lang)._main.plus._index/components/trial-status-banner.tsx
 #: app/routes/($lang)._main.plus.success/route.tsx
 msgid "無料の期間"
@@ -13689,6 +13709,10 @@ msgstr "Baru dari yang diikuti dan tag favorit"
 #: app/routes/($lang)._main.help._index/components/help-sections.ts
 msgid "改めてよろしくね！"
 msgstr "Senang bertemu Anda lagi!"
+
+#: app/routes/($lang).generation_.studio/components/studio-body-map.tsx
+msgid "ひじの曲げ"
+msgstr "Tekukan siku"
 
 #: app/routes/($lang)._main._index/components/home-notification-row.tsx
 msgid "さんが作品にいいねしました"
@@ -16661,6 +16685,10 @@ msgstr "Cari berdasarkan kata kunci atau #tag"
 #: app/routes/($lang).generation_.studio/utils/studio-pose-presets.ts
 msgid "投げキス"
 msgstr "Memberi ciuman"
+
+#: app/routes/($lang).generation_.studio/components/studio-body-map.tsx
+msgid "対称（左右同時に曲げる）"
+msgstr "Simetris (tekuk kedua sisi sekaligus)"
 
 #: app/routes/($lang)._main.users.$user._index/components/user-action-other.tsx
 msgid "自分の画面だけで相手を見えにくくします。検索結果・タグ経由の作品一覧・コメント欄のスタンプやコメント・スタンプ広場などから非表示にしやすくなります。相手には通知されず、交流制限はしません。"
@@ -20538,6 +20566,10 @@ msgstr "Lindungi"
 msgctxt "meta"
 msgid "小説やコラムを投稿できます。"
 msgstr "Posting novel dan kolom baru di Aipictors"
+
+#: app/routes/($lang).generation_.studio/components/studio-body-map.tsx
+msgid "まっすぐ"
+msgstr "Lurus"
 
 #: app/routes/($lang)._main.new.image/components/post-form-item-title-caption.tsx
 msgid "タイトル（必須）・キャプション"
@@ -27897,6 +27929,10 @@ msgstr "Gempal"
 msgid "音: オン"
 msgstr "Suara: nyala"
 
+#: app/routes/($lang).generation_.studio/components/studio-body-map.tsx
+msgid "前後に曲げる"
+msgstr "Tekuk ke depan/belakang"
+
 #: app/routes/($lang).generation._index/components/config-view/generation-config-noise.tsx
 msgid "夕焼けや灯りの、あたたかい色に"
 msgstr "Warna hangat, untuk senja atau lampu"
@@ -30897,6 +30933,7 @@ msgstr "Batas waktu penyimpanan hampir habis. Berlangganan paket untuk memperpan
 msgid "の「判定が違う」から運営にお知らせください。"
 msgstr "melalui “Penilaian salah” untuk melapor ke admin."
 
+#: app/routes/($lang).generation_.studio/components/studio-body-map.tsx
 #: app/routes/($lang).generation_.studio/components/studio-doll-panel.tsx
 #: app/routes/($lang).generation_.studio/components/studio-person-panel.tsx
 msgid "右手"
@@ -34321,6 +34358,7 @@ msgstr "Masuk untuk mendapatkan tautan undangan Anda"
 msgid "新しい書き込み ↓"
 msgstr "Pesan baru ↓"
 
+#: app/routes/($lang).generation_.studio/components/studio-body-map.tsx
 #: app/routes/($lang).generation_.studio/components/studio-doll-panel.tsx
 #: app/routes/($lang).generation_.studio/components/studio-person-panel.tsx
 msgid "左手"
@@ -34677,6 +34715,7 @@ msgstr "Awan Lembut"
 msgid "R18 の作品が含まれます。あなたは 18 歳以上ですか？"
 msgstr "Terdapat karya R18. Apakah Anda berusia 18 tahun ke atas?"
 
+#: app/routes/($lang).generation_.studio/components/studio-body-map.tsx
 #: app/routes/($lang).generation_.studio/components/studio-doll-panel.tsx
 #: app/routes/($lang).generation_.studio/components/studio-layer-detail.tsx
 #: app/routes/($lang).generation._index/components/scene-3d/scene-3d-editor.tsx
@@ -34939,6 +34978,10 @@ msgstr "Karya baru dari pengguna yang Anda ikuti akan muncul di sini dari yang t
 #: app/routes/($lang).events.user-events._index/route.tsx
 msgid "もうすぐ"
 msgstr "Segera hadir"
+
+#: app/routes/($lang).generation_.studio/components/studio-body-map.tsx
+msgid "3D の画面の丸いハンドルをドラッグしても曲げられます。関節の動く範囲に収まります。"
+msgstr "Anda juga dapat menekuk dengan menyeret gagang bulat pada layar 3D. Gerakan terbatas dalam rentang sendi."
 
 #: app/routes/($lang)._main.plus._index/components/plus-form.tsx
 msgctxt "Lite"
@@ -36403,6 +36446,10 @@ msgstr "Beli koin"
 #: app/routes/($lang)._main.guideline/components/guideline-article.tsx
 msgid "作品への具体的な感想"
 msgstr "Kesan spesifik pada karya"
+
+#: app/routes/($lang).generation_.studio/components/studio-body-map.tsx
+msgid "反対側へコピー"
+msgstr "Salin ke sisi berlawanan"
 
 #: app/components/achievements/achievement-share-dialog.tsx
 msgid "このカードが X や Discord に大きく表示されます"
@@ -38481,6 +38528,10 @@ msgstr "Bagikan prompt (opsional)"
 #: app/routes/($lang)._main.gacha._index/components/special-gacha-lineup.tsx
 #~ msgid "種・"
 #~ msgstr "jenis /"
+
+#: app/routes/($lang).generation_.studio/components/studio-body-map.tsx
+msgid "左右に開く"
+msgstr "Buka ke kiri/kanan"
 
 #: app/routes/($lang).settings.profile/components/setting-profile-form.tsx
 msgid "英語で見ている人に出します。空なら日本語のプロフィールを出します。"

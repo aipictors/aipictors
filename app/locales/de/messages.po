@@ -4257,6 +4257,10 @@ msgstr "Der Creator hat den Auftrag abgelehnt."
 msgid "ネガティブを初期値に戻す"
 msgstr "Negativ-Prompt zurücksetzen"
 
+#: app/routes/($lang).generation_.studio/components/studio-body-map.tsx
+msgid "手の編集（H）"
+msgstr "Handbearbeitung (H)"
+
 #: app/routes/($lang).settings.sticker/components/my-stickers-list.tsx
 msgid "まとめて見る"
 msgstr "Alle ansehen"
@@ -4794,6 +4798,10 @@ msgstr "Hall of Fame"
 #: app/routes/($lang).requests.open._index/route.tsx
 msgid "提案が多い"
 msgstr "Die meisten Beiträge"
+
+#: app/routes/($lang).generation_.studio/components/studio-person-panel.tsx
+msgid "部位を選んで曲げる（腕・ひじ・ひざ・足）"
+msgstr "Körperteil zum Biegen auswählen (Arm, Ellbogen, Knie, Bein)"
 
 #: app/config.ts
 msgctxt "meta"
@@ -5401,6 +5409,10 @@ msgstr "Gelenke beugen"
 #: app/components/user/follow-relation-view.tsx
 msgid "ログインするとフォロー中のユーザーとフォロワーを確認できます"
 msgstr "Melde dich an, um zu sehen, wem du folgst und wer deine Follower sind"
+
+#: app/routes/($lang).generation_.studio/components/studio-body-map.tsx
+msgid "ひざの曲げ"
+msgstr "Kniebeugung"
 
 #: app/components/requests/request-image-picker.tsx
 msgid "画像をアップロードできませんでした"
@@ -7020,6 +7032,10 @@ msgstr "Eine Liste mit Kolumnen für Erwachsene (ab 18 Jahren). Du kannst sie na
 #: app/components/genre-works/genre-works-config.ts
 msgid "アニメ系のモデルを選ぶ"
 msgstr "Wähle ein Anime-Modell"
+
+#: app/routes/($lang).generation_.studio/components/studio-body-map.tsx
+msgid "体の部位"
+msgstr "Körperteile"
 
 #: app/components/pictor-run/pictor-run-overlay.tsx
 msgid "スピード"
@@ -13154,6 +13170,10 @@ msgstr "Versteckt: Wird ausgeblendet angezeigt und durch Antippen sichtbar"
 msgid "その他の操作"
 msgstr "Weitere Aktionen"
 
+#: app/routes/($lang).generation_.studio/components/studio-body-map.tsx
+msgid "部位を選んでください"
+msgstr "Bitte wähle ein Körperteil aus"
+
 #: app/routes/($lang)._main.plus._index/components/trial-status-banner.tsx
 #: app/routes/($lang)._main.plus.success/route.tsx
 msgid "無料の期間"
@@ -13687,6 +13707,10 @@ msgstr "Neu von Gefolgten und Lieblings-Tags"
 #: app/routes/($lang)._main.help._index/components/help-sections.ts
 msgid "改めてよろしくね！"
 msgstr "Schön, dich wiederzutreffen!"
+
+#: app/routes/($lang).generation_.studio/components/studio-body-map.tsx
+msgid "ひじの曲げ"
+msgstr "Ellbogenbeugung"
 
 #: app/routes/($lang)._main._index/components/home-notification-row.tsx
 msgid "さんが作品にいいねしました"
@@ -16659,6 +16683,10 @@ msgstr "Suche nach Keyword oder #Tag"
 #: app/routes/($lang).generation_.studio/utils/studio-pose-presets.ts
 msgid "投げキス"
 msgstr "Luftkuss"
+
+#: app/routes/($lang).generation_.studio/components/studio-body-map.tsx
+msgid "対称（左右同時に曲げる）"
+msgstr "Symmetrisch (beide Seiten gleichzeitig beugen)"
 
 #: app/routes/($lang)._main.users.$user._index/components/user-action-other.tsx
 msgid "自分の画面だけで相手を見えにくくします。検索結果・タグ経由の作品一覧・コメント欄のスタンプやコメント・スタンプ広場などから非表示にしやすくなります。相手には通知されず、交流制限はしません。"
@@ -20536,6 +20564,10 @@ msgstr "Schützen"
 msgctxt "meta"
 msgid "小説やコラムを投稿できます。"
 msgstr "Veröffentliche neue Geschichten und Kolumnen auf Aipictors"
+
+#: app/routes/($lang).generation_.studio/components/studio-body-map.tsx
+msgid "まっすぐ"
+msgstr "Gerade"
 
 #: app/routes/($lang)._main.new.image/components/post-form-item-title-caption.tsx
 msgid "タイトル（必須）・キャプション"
@@ -27895,6 +27927,10 @@ msgstr "Pummelig"
 msgid "音: オン"
 msgstr "Ton: an"
 
+#: app/routes/($lang).generation_.studio/components/studio-body-map.tsx
+msgid "前後に曲げる"
+msgstr "Vorwärts/rückwärts beugen"
+
 #: app/routes/($lang).generation._index/components/config-view/generation-config-noise.tsx
 msgid "夕焼けや灯りの、あたたかい色に"
 msgstr "Warme Farben, für Sonnenuntergänge oder Lichter"
@@ -30895,6 +30931,7 @@ msgstr "Die Speicherfrist rückt näher. Mit einem Tarif verlängert sich die Sp
 msgid "の「判定が違う」から運営にお知らせください。"
 msgstr "unter „Falsche Bewertung“ dem Support melden."
 
+#: app/routes/($lang).generation_.studio/components/studio-body-map.tsx
 #: app/routes/($lang).generation_.studio/components/studio-doll-panel.tsx
 #: app/routes/($lang).generation_.studio/components/studio-person-panel.tsx
 msgid "右手"
@@ -34319,6 +34356,7 @@ msgstr "Melde dich an, um deinen Einladungslink zu erstellen"
 msgid "新しい書き込み ↓"
 msgstr "Neue Nachrichten ↓"
 
+#: app/routes/($lang).generation_.studio/components/studio-body-map.tsx
 #: app/routes/($lang).generation_.studio/components/studio-doll-panel.tsx
 #: app/routes/($lang).generation_.studio/components/studio-person-panel.tsx
 msgid "左手"
@@ -34675,6 +34713,7 @@ msgstr "Flauschige Wolken"
 msgid "R18 の作品が含まれます。あなたは 18 歳以上ですか？"
 msgstr "Dies enthält R18-Werke. Bist du 18 Jahre oder älter?"
 
+#: app/routes/($lang).generation_.studio/components/studio-body-map.tsx
 #: app/routes/($lang).generation_.studio/components/studio-doll-panel.tsx
 #: app/routes/($lang).generation_.studio/components/studio-layer-detail.tsx
 #: app/routes/($lang).generation._index/components/scene-3d/scene-3d-editor.tsx
@@ -34937,6 +34976,10 @@ msgstr "Neue Werke von Nutzern, denen du folgst, werden hier nach Neuigkeit ange
 #: app/routes/($lang).events.user-events._index/route.tsx
 msgid "もうすぐ"
 msgstr "Bald verfügbar"
+
+#: app/routes/($lang).generation_.studio/components/studio-body-map.tsx
+msgid "3D の画面の丸いハンドルをドラッグしても曲げられます。関節の動く範囲に収まります。"
+msgstr "Du kannst auch biegen, indem du die runden Griffe auf dem 3D-Bildschirm ziehst. Die Bewegungen bleiben innerhalb des Gelenkbereichs."
 
 #: app/routes/($lang)._main.plus._index/components/plus-form.tsx
 msgctxt "Lite"
@@ -36401,6 +36444,10 @@ msgstr "Münzen kaufen"
 #: app/routes/($lang)._main.guideline/components/guideline-article.tsx
 msgid "作品への具体的な感想"
 msgstr "Konkrete Eindrücke zu Werken"
+
+#: app/routes/($lang).generation_.studio/components/studio-body-map.tsx
+msgid "反対側へコピー"
+msgstr "Auf die andere Seite kopieren"
 
 #: app/components/achievements/achievement-share-dialog.tsx
 msgid "このカードが X や Discord に大きく表示されます"
@@ -38479,6 +38526,10 @@ msgstr "Prompt teilen (optional)"
 #: app/routes/($lang)._main.gacha._index/components/special-gacha-lineup.tsx
 #~ msgid "種・"
 #~ msgstr "Arten /"
+
+#: app/routes/($lang).generation_.studio/components/studio-body-map.tsx
+msgid "左右に開く"
+msgstr "Nach links/rechts öffnen"
 
 #: app/routes/($lang).settings.profile/components/setting-profile-form.tsx
 msgid "英語で見ている人に出します。空なら日本語のプロフィールを出します。"

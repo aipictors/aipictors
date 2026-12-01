@@ -4257,6 +4257,10 @@ msgstr "Автор отклонил заказ."
 msgid "ネガティブを初期値に戻す"
 msgstr "Сбросить негативный промпт"
 
+#: app/routes/($lang).generation_.studio/components/studio-body-map.tsx
+msgid "手の編集（H）"
+msgstr "Редактирование кистей (H)"
+
 #: app/routes/($lang).settings.sticker/components/my-stickers-list.tsx
 msgid "まとめて見る"
 msgstr "Посмотреть все"
@@ -4794,6 +4798,10 @@ msgstr "Зал славы"
 #: app/routes/($lang).requests.open._index/route.tsx
 msgid "提案が多い"
 msgstr "Больше всего предложений"
+
+#: app/routes/($lang).generation_.studio/components/studio-person-panel.tsx
+msgid "部位を選んで曲げる（腕・ひじ・ひざ・足）"
+msgstr "Выберите части тела для сгибания (руки, локти, колени, ноги)"
 
 #: app/config.ts
 msgctxt "meta"
@@ -5401,6 +5409,10 @@ msgstr "Согнуть суставы"
 #: app/components/user/follow-relation-view.tsx
 msgid "ログインするとフォロー中のユーザーとフォロワーを確認できます"
 msgstr "Войдите, чтобы увидеть свои подписки и подписчиков"
+
+#: app/routes/($lang).generation_.studio/components/studio-body-map.tsx
+msgid "ひざの曲げ"
+msgstr "Сгиб колена"
 
 #: app/components/requests/request-image-picker.tsx
 msgid "画像をアップロードできませんでした"
@@ -7020,6 +7032,10 @@ msgstr "Список колонок для взрослых (18+). Можно ч
 #: app/components/genre-works/genre-works-config.ts
 msgid "アニメ系のモデルを選ぶ"
 msgstr "Выберите аниме-модель"
+
+#: app/routes/($lang).generation_.studio/components/studio-body-map.tsx
+msgid "体の部位"
+msgstr "Части тела"
 
 #: app/components/pictor-run/pictor-run-overlay.tsx
 msgid "スピード"
@@ -10813,7 +10829,7 @@ msgstr "Молодец"
 #. placeholder {0}: result.skipped
 #: app/routes/($lang).generation_.studio/components/studio-page.tsx
 msgid "上限などで {0} 個のレイヤーを入れられませんでした"
-msgstr ""
+msgstr "Не удалось добавить {0} слоёв из-за лимитов"
 
 #: app/components/book-reader/book-reader.tsx
 msgid "ページを移動"
@@ -13154,6 +13170,10 @@ msgstr "Скрытый: изначально свернут, открывает�
 msgid "その他の操作"
 msgstr "Другие действия"
 
+#: app/routes/($lang).generation_.studio/components/studio-body-map.tsx
+msgid "部位を選んでください"
+msgstr "Пожалуйста, выберите часть тела"
+
 #: app/routes/($lang)._main.plus._index/components/trial-status-banner.tsx
 #: app/routes/($lang)._main.plus.success/route.tsx
 msgid "無料の期間"
@@ -13687,6 +13707,10 @@ msgstr "Подписки и избранные теги"
 #: app/routes/($lang)._main.help._index/components/help-sections.ts
 msgid "改めてよろしくね！"
 msgstr "Рады снова видеть вас!"
+
+#: app/routes/($lang).generation_.studio/components/studio-body-map.tsx
+msgid "ひじの曲げ"
+msgstr "Сгиб локтя"
 
 #: app/routes/($lang)._main._index/components/home-notification-row.tsx
 msgid "さんが作品にいいねしました"
@@ -16659,6 +16683,10 @@ msgstr "Поиск по ключевым словам или тегам #"
 #: app/routes/($lang).generation_.studio/utils/studio-pose-presets.ts
 msgid "投げキス"
 msgstr "Воздушный поцелуй"
+
+#: app/routes/($lang).generation_.studio/components/studio-body-map.tsx
+msgid "対称（左右同時に曲げる）"
+msgstr "Симметрично (сгибать обе стороны одновременно)"
 
 #: app/routes/($lang)._main.users.$user._index/components/user-action-other.tsx
 msgid "自分の画面だけで相手を見えにくくします。検索結果・タグ経由の作品一覧・コメント欄のスタンプやコメント・スタンプ広場などから非表示にしやすくなります。相手には通知されず、交流制限はしません。"
@@ -20536,6 +20564,10 @@ msgstr "Защитить"
 msgctxt "meta"
 msgid "小説やコラムを投稿できます。"
 msgstr "Вы можете публиковать рассказы и статьи."
+
+#: app/routes/($lang).generation_.studio/components/studio-body-map.tsx
+msgid "まっすぐ"
+msgstr "Прямо"
 
 #: app/routes/($lang)._main.new.image/components/post-form-item-title-caption.tsx
 msgid "タイトル（必須）・キャプション"
@@ -27895,6 +27927,10 @@ msgstr "Пухлый"
 msgid "音: オン"
 msgstr "Звук: вкл."
 
+#: app/routes/($lang).generation_.studio/components/studio-body-map.tsx
+msgid "前後に曲げる"
+msgstr "Сгиб вперёд/назад"
+
 #: app/routes/($lang).generation._index/components/config-view/generation-config-noise.tsx
 msgid "夕焼けや灯りの、あたたかい色に"
 msgstr "Теплые цвета для заката или освещения"
@@ -30895,6 +30931,7 @@ msgstr "Срок хранения истекает. Перейдите на та
 msgid "の「判定が違う」から運営にお知らせください。"
 msgstr "выберите «Неверная оценка», чтобы сообщить администрации."
 
+#: app/routes/($lang).generation_.studio/components/studio-body-map.tsx
 #: app/routes/($lang).generation_.studio/components/studio-doll-panel.tsx
 #: app/routes/($lang).generation_.studio/components/studio-person-panel.tsx
 msgid "右手"
@@ -34319,6 +34356,7 @@ msgstr "Войдите, чтобы создать свою пригласите�
 msgid "新しい書き込み ↓"
 msgstr "Новые сообщения ↓"
 
+#: app/routes/($lang).generation_.studio/components/studio-body-map.tsx
 #: app/routes/($lang).generation_.studio/components/studio-doll-panel.tsx
 #: app/routes/($lang).generation_.studio/components/studio-person-panel.tsx
 msgid "左手"
@@ -34675,6 +34713,7 @@ msgstr "Пушистые облака"
 msgid "R18 の作品が含まれます。あなたは 18 歳以上ですか？"
 msgstr "Здесь есть работы R18. Вам уже исполнилось 18 лет?"
 
+#: app/routes/($lang).generation_.studio/components/studio-body-map.tsx
 #: app/routes/($lang).generation_.studio/components/studio-doll-panel.tsx
 #: app/routes/($lang).generation_.studio/components/studio-layer-detail.tsx
 #: app/routes/($lang).generation._index/components/scene-3d/scene-3d-editor.tsx
@@ -34937,6 +34976,10 @@ msgstr "Новые работы от пользователей, на котор
 #: app/routes/($lang).events.user-events._index/route.tsx
 msgid "もうすぐ"
 msgstr "Скоро"
+
+#: app/routes/($lang).generation_.studio/components/studio-body-map.tsx
+msgid "3D の画面の丸いハンドルをドラッグしても曲げられます。関節の動く範囲に収まります。"
+msgstr "Вы также можете сгибать их, перетаскивая круглые маркеры на 3D-экране. Движения ограничены диапазоном сустава."
 
 #: app/routes/($lang)._main.plus._index/components/plus-form.tsx
 msgctxt "Lite"
@@ -36401,6 +36444,10 @@ msgstr "Купить монеты"
 #: app/routes/($lang)._main.guideline/components/guideline-article.tsx
 msgid "作品への具体的な感想"
 msgstr "Конкретные впечатления от работ"
+
+#: app/routes/($lang).generation_.studio/components/studio-body-map.tsx
+msgid "反対側へコピー"
+msgstr "Копировать на противоположную сторону"
 
 #: app/components/achievements/achievement-share-dialog.tsx
 msgid "このカードが X や Discord に大きく表示されます"
@@ -38479,6 +38526,10 @@ msgstr "Поделиться промптами (необязательно)"
 #: app/routes/($lang)._main.gacha._index/components/special-gacha-lineup.tsx
 #~ msgid "種・"
 #~ msgstr "видов /"
+
+#: app/routes/($lang).generation_.studio/components/studio-body-map.tsx
+msgid "左右に開く"
+msgstr "Раскрытие влево/вправо"
 
 #: app/routes/($lang).settings.profile/components/setting-profile-form.tsx
 msgid "英語で見ている人に出します。空なら日本語のプロフィールを出します。"

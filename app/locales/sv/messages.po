@@ -4257,6 +4257,10 @@ msgstr "Kreatören nekade beställningen."
 msgid "ネガティブを初期値に戻す"
 msgstr "Återställ negativ prompt"
 
+#: app/routes/($lang).generation_.studio/components/studio-body-map.tsx
+msgid "手の編集（H）"
+msgstr "Handredigering (H)"
+
 #: app/routes/($lang).settings.sticker/components/my-stickers-list.tsx
 msgid "まとめて見る"
 msgstr "Visa alla"
@@ -4794,6 +4798,10 @@ msgstr "Hall of Fame"
 #: app/routes/($lang).requests.open._index/route.tsx
 msgid "提案が多い"
 msgstr "Flest bidrag"
+
+#: app/routes/($lang).generation_.studio/components/studio-person-panel.tsx
+msgid "部位を選んで曲げる（腕・ひじ・ひざ・足）"
+msgstr "Välj kroppsdelar att böja (arm, armbåge, knä, ben)"
 
 #: app/config.ts
 msgctxt "meta"
@@ -5402,6 +5410,10 @@ msgstr "Böj leder"
 #: app/components/user/follow-relation-view.tsx
 msgid "ログインするとフォロー中のユーザーとフォロワーを確認できます"
 msgstr "Logga in för att se vilka du följer och dina följare"
+
+#: app/routes/($lang).generation_.studio/components/studio-body-map.tsx
+msgid "ひざの曲げ"
+msgstr "Knäböjning"
 
 #: app/components/requests/request-image-picker.tsx
 msgid "画像をアップロードできませんでした"
@@ -7021,6 +7033,10 @@ msgstr "Vuxenkolumner för personer som är 18 år och äldre, sorterade efter p
 #: app/components/genre-works/genre-works-config.ts
 msgid "アニメ系のモデルを選ぶ"
 msgstr "Välj en animemodell"
+
+#: app/routes/($lang).generation_.studio/components/studio-body-map.tsx
+msgid "体の部位"
+msgstr "Kroppsdelar"
 
 #: app/components/pictor-run/pictor-run-overlay.tsx
 msgid "スピード"
@@ -13155,6 +13171,10 @@ msgstr "Dold: visas dold tills någon trycker på den"
 msgid "その他の操作"
 msgstr "Fler åtgärder"
 
+#: app/routes/($lang).generation_.studio/components/studio-body-map.tsx
+msgid "部位を選んでください"
+msgstr "Vänligen välj en kroppsdel"
+
 #: app/routes/($lang)._main.plus._index/components/trial-status-banner.tsx
 #: app/routes/($lang)._main.plus.success/route.tsx
 msgid "無料の期間"
@@ -13689,6 +13709,10 @@ msgstr "Följer och favorittaggar"
 #: app/routes/($lang)._main.help._index/components/help-sections.ts
 msgid "改めてよろしくね！"
 msgstr "Trevligt att träffas igen!"
+
+#: app/routes/($lang).generation_.studio/components/studio-body-map.tsx
+msgid "ひじの曲げ"
+msgstr "Armbågsböjning"
 
 #: app/routes/($lang)._main._index/components/home-notification-row.tsx
 msgid "さんが作品にいいねしました"
@@ -16661,6 +16685,10 @@ msgstr "Sök med nyckelord eller #tagg"
 #: app/routes/($lang).generation_.studio/utils/studio-pose-presets.ts
 msgid "投げキス"
 msgstr "Slängkyss"
+
+#: app/routes/($lang).generation_.studio/components/studio-body-map.tsx
+msgid "対称（左右同時に曲げる）"
+msgstr "Symmetrisk (böj båda sidor samtidigt)"
 
 #: app/routes/($lang)._main.users.$user._index/components/user-action-other.tsx
 msgid "自分の画面だけで相手を見えにくくします。検索結果・タグ経由の作品一覧・コメント欄のスタンプやコメント・スタンプ広場などから非表示にしやすくなります。相手には通知されず、交流制限はしません。"
@@ -20538,6 +20566,10 @@ msgstr "Skydda"
 msgctxt "meta"
 msgid "小説やコラムを投稿できます。"
 msgstr "Publicera nya noveller och krönikor på Aipictors"
+
+#: app/routes/($lang).generation_.studio/components/studio-body-map.tsx
+msgid "まっすぐ"
+msgstr "Rakt"
 
 #: app/routes/($lang)._main.new.image/components/post-form-item-title-caption.tsx
 msgid "タイトル（必須）・キャプション"
@@ -27897,6 +27929,10 @@ msgstr "Knubbig"
 msgid "音: オン"
 msgstr "Ljud: på"
 
+#: app/routes/($lang).generation_.studio/components/studio-body-map.tsx
+msgid "前後に曲げる"
+msgstr "Böj framåt/bakåt"
+
 #: app/routes/($lang).generation._index/components/config-view/generation-config-noise.tsx
 msgid "夕焼けや灯りの、あたたかい色に"
 msgstr "Varma färger, för solnedgångar eller belysning"
@@ -30897,6 +30933,7 @@ msgstr "Den här bilden närmar sig sin lagringsgräns. Ett abonnemang behåller
 msgid "の「判定が違う」から運営にお知らせください。"
 msgstr "(\"Fel bedömning\") för att meddela oss."
 
+#: app/routes/($lang).generation_.studio/components/studio-body-map.tsx
 #: app/routes/($lang).generation_.studio/components/studio-doll-panel.tsx
 #: app/routes/($lang).generation_.studio/components/studio-person-panel.tsx
 msgid "右手"
@@ -34321,6 +34358,7 @@ msgstr "Logga in för att få din inbjudningslänk"
 msgid "新しい書き込み ↓"
 msgstr "Nya meddelanden ↓"
 
+#: app/routes/($lang).generation_.studio/components/studio-body-map.tsx
 #: app/routes/($lang).generation_.studio/components/studio-doll-panel.tsx
 #: app/routes/($lang).generation_.studio/components/studio-person-panel.tsx
 msgid "左手"
@@ -34677,6 +34715,7 @@ msgstr "Fluffiga moln"
 msgid "R18 の作品が含まれます。あなたは 18 歳以上ですか？"
 msgstr "Detta inkluderar R18-verk. Är du 18 år eller äldre?"
 
+#: app/routes/($lang).generation_.studio/components/studio-body-map.tsx
 #: app/routes/($lang).generation_.studio/components/studio-doll-panel.tsx
 #: app/routes/($lang).generation_.studio/components/studio-layer-detail.tsx
 #: app/routes/($lang).generation._index/components/scene-3d/scene-3d-editor.tsx
@@ -34939,6 +34978,10 @@ msgstr "Nya verk från användare du följer visas här, nyaste först"
 #: app/routes/($lang).events.user-events._index/route.tsx
 msgid "もうすぐ"
 msgstr "Kommer snart"
+
+#: app/routes/($lang).generation_.studio/components/studio-body-map.tsx
+msgid "3D の画面の丸いハンドルをドラッグしても曲げられます。関節の動く範囲に収まります。"
+msgstr "Du kan även böja genom att dra i de runda handtagen på 3D-skärmen. Rörelserna är begränsade inom ledens omfång."
 
 #: app/routes/($lang)._main.plus._index/components/plus-form.tsx
 msgctxt "Lite"
@@ -36403,6 +36446,10 @@ msgstr "Köp mynt"
 #: app/routes/($lang)._main.guideline/components/guideline-article.tsx
 msgid "作品への具体的な感想"
 msgstr "Specifika intryck om verk"
+
+#: app/routes/($lang).generation_.studio/components/studio-body-map.tsx
+msgid "反対側へコピー"
+msgstr "Kopiera till motsatt sida"
 
 #: app/components/achievements/achievement-share-dialog.tsx
 msgid "このカードが X や Discord に大きく表示されます"
@@ -38481,6 +38528,10 @@ msgstr "Dela promptar (valfritt)"
 #: app/routes/($lang)._main.gacha._index/components/special-gacha-lineup.tsx
 #~ msgid "種・"
 #~ msgstr "typer /"
+
+#: app/routes/($lang).generation_.studio/components/studio-body-map.tsx
+msgid "左右に開く"
+msgstr "Öppna åt vänster/höger"
 
 #: app/routes/($lang).settings.profile/components/setting-profile-form.tsx
 msgid "英語で見ている人に出します。空なら日本語のプロフィールを出します。"

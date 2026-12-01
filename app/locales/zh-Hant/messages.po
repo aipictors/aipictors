@@ -4257,6 +4257,10 @@ msgstr "創作者已婉拒。"
 msgid "ネガティブを初期値に戻す"
 msgstr "將負面提示詞重設為預設值"
 
+#: app/routes/($lang).generation_.studio/components/studio-body-map.tsx
+msgid "手の編集（H）"
+msgstr "手部編輯（H）"
+
 #: app/routes/($lang).settings.sticker/components/my-stickers-list.tsx
 msgid "まとめて見る"
 msgstr "一次查看"
@@ -4794,6 +4798,10 @@ msgstr "名人堂"
 #: app/routes/($lang).requests.open._index/route.tsx
 msgid "提案が多い"
 msgstr "應徵最多"
+
+#: app/routes/($lang).generation_.studio/components/studio-person-panel.tsx
+msgid "部位を選んで曲げる（腕・ひじ・ひざ・足）"
+msgstr "選擇部位並彎曲（手臂、手肘、膝蓋、腳）"
 
 #: app/config.ts
 msgctxt "meta"
@@ -5401,6 +5409,10 @@ msgstr "彎曲關節"
 #: app/components/user/follow-relation-view.tsx
 msgid "ログインするとフォロー中のユーザーとフォロワーを確認できます"
 msgstr "登入後即可查看你追蹤的使用者和追蹤者"
+
+#: app/routes/($lang).generation_.studio/components/studio-body-map.tsx
+msgid "ひざの曲げ"
+msgstr "膝蓋彎曲"
 
 #: app/components/requests/request-image-picker.tsx
 msgid "画像をアップロードできませんでした"
@@ -7020,6 +7032,10 @@ msgstr "適合 18 歲以上使用者的成人專欄列表。可依熱門或最�
 #: app/components/genre-works/genre-works-config.ts
 msgid "アニメ系のモデルを選ぶ"
 msgstr "選擇動漫系模型"
+
+#: app/routes/($lang).generation_.studio/components/studio-body-map.tsx
+msgid "体の部位"
+msgstr "身體部位"
 
 #: app/components/pictor-run/pictor-run-overlay.tsx
 msgid "スピード"
@@ -13154,6 +13170,10 @@ msgstr "隱藏：一開始會收合顯示，點選後才能看到"
 msgid "その他の操作"
 msgstr "其他操作"
 
+#: app/routes/($lang).generation_.studio/components/studio-body-map.tsx
+msgid "部位を選んでください"
+msgstr "請選擇部位"
+
 #: app/routes/($lang)._main.plus._index/components/trial-status-banner.tsx
 #: app/routes/($lang)._main.plus.success/route.tsx
 msgid "無料の期間"
@@ -13687,6 +13707,10 @@ msgstr "追蹤中／最愛標籤的最新發布"
 #: app/routes/($lang)._main.help._index/components/help-sections.ts
 msgid "改めてよろしくね！"
 msgstr "再次請多指教！"
+
+#: app/routes/($lang).generation_.studio/components/studio-body-map.tsx
+msgid "ひじの曲げ"
+msgstr "手肘彎曲"
 
 #: app/routes/($lang)._main._index/components/home-notification-row.tsx
 msgid "さんが作品にいいねしました"
@@ -16659,6 +16683,10 @@ msgstr "以關鍵字、#標籤搜尋"
 #: app/routes/($lang).generation_.studio/utils/studio-pose-presets.ts
 msgid "投げキス"
 msgstr "飛吻"
+
+#: app/routes/($lang).generation_.studio/components/studio-body-map.tsx
+msgid "対称（左右同時に曲げる）"
+msgstr "對稱（左右同時彎曲）"
 
 #: app/routes/($lang)._main.users.$user._index/components/user-action-other.tsx
 msgid "自分の画面だけで相手を見えにくくします。検索結果・タグ経由の作品一覧・コメント欄のスタンプやコメント・スタンプ広場などから非表示にしやすくなります。相手には通知されず、交流制限はしません。"
@@ -20536,6 +20564,10 @@ msgstr "保護"
 msgctxt "meta"
 msgid "小説やコラムを投稿できます。"
 msgstr "可發布小說與專欄。"
+
+#: app/routes/($lang).generation_.studio/components/studio-body-map.tsx
+msgid "まっすぐ"
+msgstr "筆直"
 
 #: app/routes/($lang)._main.new.image/components/post-form-item-title-caption.tsx
 msgid "タイトル（必須）・キャプション"
@@ -27895,6 +27927,10 @@ msgstr "豐滿"
 msgid "音: オン"
 msgstr "音效：開"
 
+#: app/routes/($lang).generation_.studio/components/studio-body-map.tsx
+msgid "前後に曲げる"
+msgstr "前後彎曲"
+
 #: app/routes/($lang).generation._index/components/config-view/generation-config-noise.tsx
 msgid "夕焼けや灯りの、あたたかい色に"
 msgstr "適合晚霞或燈光，帶有溫暖的顏色"
@@ -30895,6 +30931,7 @@ msgstr "保存期限即將到期。訂閱方案即可延長保存期間"
 msgid "の「判定が違う」から運営にお知らせください。"
 msgstr "中的「判定有誤」通知我們。"
 
+#: app/routes/($lang).generation_.studio/components/studio-body-map.tsx
 #: app/routes/($lang).generation_.studio/components/studio-doll-panel.tsx
 #: app/routes/($lang).generation_.studio/components/studio-person-panel.tsx
 msgid "右手"
@@ -34319,6 +34356,7 @@ msgstr "登入後即可建立你的邀請連結"
 msgid "新しい書き込み ↓"
 msgstr "新訊息 ↓"
 
+#: app/routes/($lang).generation_.studio/components/studio-body-map.tsx
 #: app/routes/($lang).generation_.studio/components/studio-doll-panel.tsx
 #: app/routes/($lang).generation_.studio/components/studio-person-panel.tsx
 msgid "左手"
@@ -34675,6 +34713,7 @@ msgstr "軟綿綿的雲"
 msgid "R18 の作品が含まれます。あなたは 18 歳以上ですか？"
 msgstr "包含 R18 作品。你已年滿 18 歲嗎？"
 
+#: app/routes/($lang).generation_.studio/components/studio-body-map.tsx
 #: app/routes/($lang).generation_.studio/components/studio-doll-panel.tsx
 #: app/routes/($lang).generation_.studio/components/studio-layer-detail.tsx
 #: app/routes/($lang).generation._index/components/scene-3d/scene-3d-editor.tsx
@@ -34937,6 +34976,10 @@ msgstr "你追蹤的使用者的新作品會依最新順序顯示在這裡"
 #: app/routes/($lang).events.user-events._index/route.tsx
 msgid "もうすぐ"
 msgstr "即將開始"
+
+#: app/routes/($lang).generation_.studio/components/studio-body-map.tsx
+msgid "3D の画面の丸いハンドルをドラッグしても曲げられます。関節の動く範囲に収まります。"
+msgstr "也可以拖曳 3D 畫面上的圓形控制點進行彎曲。活動範圍會限制在關節可動區間內。"
 
 #: app/routes/($lang)._main.plus._index/components/plus-form.tsx
 msgctxt "Lite"
@@ -36401,6 +36444,10 @@ msgstr "購買金幣"
 #: app/routes/($lang)._main.guideline/components/guideline-article.tsx
 msgid "作品への具体的な感想"
 msgstr "對作品的具體感想"
+
+#: app/routes/($lang).generation_.studio/components/studio-body-map.tsx
+msgid "反対側へコピー"
+msgstr "複製到另一側"
 
 #: app/components/achievements/achievement-share-dialog.tsx
 msgid "このカードが X や Discord に大きく表示されます"
@@ -38479,6 +38526,10 @@ msgstr "分享提示詞（選填）"
 #: app/routes/($lang)._main.gacha._index/components/special-gacha-lineup.tsx
 #~ msgid "種・"
 #~ msgstr "種 /"
+
+#: app/routes/($lang).generation_.studio/components/studio-body-map.tsx
+msgid "左右に開く"
+msgstr "左右張開"
 
 #: app/routes/($lang).settings.profile/components/setting-profile-form.tsx
 msgid "英語で見ている人に出します。空なら日本語のプロフィールを出します。"
