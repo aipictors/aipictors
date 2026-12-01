@@ -35740,6 +35740,11 @@ msgstr "ทุกวัน = สร้างปกติ {0} รูป"
 msgid "見本の画像（最大 4 枚、1 枚目がカードに出ます）"
 msgstr "รูปภาพตัวอย่าง (สูงสุด 4 รูป รูปแรกจะแสดงบนการ์ด)"
 
+#. placeholder {0}: data.r18AlbumsCount
+#: app/routes/($lang)._main.users.$user.albums/route.tsx
+msgid "R18 のシリーズ {0} 件は R18 のページで見られます"
+msgstr "ซีรีส์ R18 {0} รายการดูได้ที่หน้า R18"
+
 #: app/routes/($lang)._main.users.$user._index/components/user-profile-name-icon.tsx
 msgid "メール"
 msgstr "อีเมล"

@@ -35740,6 +35740,11 @@ msgstr "Mỗi ngày tạo thông thường {0} ảnh"
 msgid "見本の画像（最大 4 枚、1 枚目がカードに出ます）"
 msgstr "Ảnh mẫu (tối đa 4 ảnh, ảnh đầu tiên sẽ hiển thị trên thẻ)"
 
+#. placeholder {0}: data.r18AlbumsCount
+#: app/routes/($lang)._main.users.$user.albums/route.tsx
+msgid "R18 のシリーズ {0} 件は R18 のページで見られます"
+msgstr "{0} series R18 có thể xem tại trang R18"
+
 #: app/routes/($lang)._main.users.$user._index/components/user-profile-name-icon.tsx
 msgid "メール"
 msgstr "Email"

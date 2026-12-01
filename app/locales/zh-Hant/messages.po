@@ -35738,6 +35738,11 @@ msgstr "每天可一般生成 {0} 張"
 msgid "見本の画像（最大 4 枚、1 枚目がカードに出ます）"
 msgstr "範例圖片（最多 4 張，第 1 張會顯示在卡片上）"
 
+#. placeholder {0}: data.r18AlbumsCount
+#: app/routes/($lang)._main.users.$user.albums/route.tsx
+msgid "R18 のシリーズ {0} 件は R18 のページで見られます"
+msgstr "另有 {0} 個 R18 系列可在 R18 頁面查看"
+
 #: app/routes/($lang)._main.users.$user._index/components/user-profile-name-icon.tsx
 msgid "メール"
 msgstr "郵件"

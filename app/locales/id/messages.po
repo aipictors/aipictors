@@ -35740,6 +35740,11 @@ msgstr "per hari = {0} gambar"
 msgid "見本の画像（最大 4 枚、1 枚目がカードに出ます）"
 msgstr "Gambar sampel (maksimal 4; yang pertama muncul di kartu)"
 
+#. placeholder {0}: data.r18AlbumsCount
+#: app/routes/($lang)._main.users.$user.albums/route.tsx
+msgid "R18 のシリーズ {0} 件は R18 のページで見られます"
+msgstr "{0} seri R18 dapat dilihat di halaman R18"
+
 #: app/routes/($lang)._main.users.$user._index/components/user-profile-name-icon.tsx
 msgid "メール"
 msgstr "Email"

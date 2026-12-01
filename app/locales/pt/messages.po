@@ -35738,6 +35738,11 @@ msgstr "por dia = {0} imagens"
 msgid "見本の画像（最大 4 枚、1 枚目がカードに出ます）"
 msgstr "Imagens de exemplo (até 4; a primeira aparece no cartão)"
 
+#. placeholder {0}: data.r18AlbumsCount
+#: app/routes/($lang)._main.users.$user.albums/route.tsx
+msgid "R18 のシリーズ {0} 件は R18 のページで見られます"
+msgstr "{0} séries R18 podem ser vistas na página R18"
+
 #: app/routes/($lang)._main.users.$user._index/components/user-profile-name-icon.tsx
 msgid "メール"
 msgstr "E-mail"

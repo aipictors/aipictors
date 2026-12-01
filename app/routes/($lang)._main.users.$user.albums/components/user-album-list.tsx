@@ -8,6 +8,8 @@ type Props = {
   albums: FragmentOf<typeof UserAlbumListItemFragment>[]
   /** 見出しの右に出す操作（自分のページの「シリーズを作成」など） */
   action?: ReactNode
+  /** 見出しの下に出す案内（全年齢のページで、R18 のシリーズがあることを伝えるなど） */
+  notice?: ReactNode
 }
 
 /**
@@ -34,6 +36,7 @@ export function UserAlbumList(props: Props) {
         </h2>
         {props.action}
       </div>
+      {props.notice}
 
       {albums.length === 0 ? (
         <div className="flex flex-col items-center gap-2 rounded-2xl border border-dashed px-4 py-16 text-center">

@@ -35740,6 +35740,11 @@ msgstr "毎日・通常生成{0}枚分"
 msgid "見本の画像（最大 4 枚、1 枚目がカードに出ます）"
 msgstr "見本の画像（最大 4 枚、1 枚目がカードに出ます）"
 
+#. placeholder {0}: data.r18AlbumsCount
+#: app/routes/($lang)._main.users.$user.albums/route.tsx
+msgid "R18 のシリーズ {0} 件は R18 のページで見られます"
+msgstr "R18 のシリーズ {0} 件は R18 のページで見られます"
+
 #: app/routes/($lang)._main.users.$user._index/components/user-profile-name-icon.tsx
 msgid "メール"
 msgstr "メール"

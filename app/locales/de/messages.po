@@ -35738,6 +35738,11 @@ msgstr "pro Tag = {0} Bilder"
 msgid "見本の画像（最大 4 枚、1 枚目がカードに出ます）"
 msgstr "Beispielbilder (bis zu 4; das erste erscheint auf der Karte)"
 
+#. placeholder {0}: data.r18AlbumsCount
+#: app/routes/($lang)._main.users.$user.albums/route.tsx
+msgid "R18 のシリーズ {0} 件は R18 のページで見られます"
+msgstr "{0} R18-Serien sind auf der R18-Seite zu sehen"
+
 #: app/routes/($lang)._main.users.$user._index/components/user-profile-name-icon.tsx
 msgid "メール"
 msgstr "E-Mail"

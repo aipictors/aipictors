@@ -35738,6 +35738,11 @@ msgstr "प्रति दिन = {0} इमेज"
 msgid "見本の画像（最大 4 枚、1 枚目がカードに出ます）"
 msgstr "सैंपल इमेज (अधिकतम 4, पहली इमेज कार्ड पर दिखेगी)"
 
+#. placeholder {0}: data.r18AlbumsCount
+#: app/routes/($lang)._main.users.$user.albums/route.tsx
+msgid "R18 のシリーズ {0} 件は R18 のページで見られます"
+msgstr "{0} R18 सीरीज़ R18 पेज पर देखी जा सकती हैं"
+
 #: app/routes/($lang)._main.users.$user._index/components/user-profile-name-icon.tsx
 msgid "メール"
 msgstr "ईमेल"
