@@ -147,14 +147,14 @@ export function StyleCreatorCard(props: Props) {
             <span className="block truncate font-bold text-sm">
               {user.name}
             </span>
-            <span className="flex items-center gap-1 truncate text-[11px] text-muted-foreground">
+            <span className="flex items-start gap-1 text-[11px] text-muted-foreground leading-tight">
               {creator.isActive && (
                 <span
-                  className="size-1.5 shrink-0 rounded-full bg-emerald-500"
+                  className="mt-1 size-1.5 shrink-0 rounded-full bg-emerald-500"
                   title={t`最近アクティブ`}
                 />
               )}
-              <span className="truncate">
+              <span className="line-clamp-2">
                 {postedLabel
                   ? t`${creator.workCount} 作品・${postedLabel}`
                   : t`${creator.workCount} 作品`}
