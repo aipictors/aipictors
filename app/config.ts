@@ -530,6 +530,15 @@ export const META: { [key: string]: MetaData } = {
     isIndex: true,
     isTop: true,
   },
+  STYLES: {
+    title: msg({ message: "絵柄・テイストでさがす", context: "meta" }),
+    description: msg({
+      message:
+        "お題に頼らず自分の絵柄を続けているAIイラストの作家を、水彩・厚塗り・リアル・ちびキャラ・白黒・漫画・風景・ケモノ・メカなどのテイスト別に日替わりで紹介します。好みの絵柄の作家が見つかります。",
+      context: "meta",
+    }),
+    isIndex: true,
+  },
   ARCHIVE: {
     title: msg({ message: "過去の名作", context: "meta" }),
     description: msg({

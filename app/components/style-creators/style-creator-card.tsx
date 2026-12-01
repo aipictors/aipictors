@@ -1,0 +1,143 @@
+import { useLingui } from "@lingui/react/macro"
+import { type FragmentOf, graphql, readFragment } from "gql.tada"
+import { FollowButton } from "~/components/button/follow-button"
+import { findStyleName } from "~/components/style-creators/style-names"
+import { UserAvatarWithFrame } from "~/components/user/user-avatar-with-frame"
+import { useContentText } from "~/hooks/use-content-text"
+import { Link } from "~/lib/app/locale-router"
+import { cn } from "~/lib/utils"
+import { toResizedImageUrl } from "~/utils/resized-image-url"
+import { toIconImageUrl } from "~/utils/with-icon-url-fallback"
+
+export const StyleCreatorFragment = graphql(
+  `fragment StyleCreator on StyleCreatorNode @_unmask {
+    styles
+    topTags
+    freeWorkCount
+    themeRatio
+    user {
+      id
+      login
+      name
+      iconUrl
+      isFollowee
+      isFollower
+    }
+    works {
+      id
+      title
+      enTitle
+      titleTranslations { locale text }
+      sourceLocale
+      smallThumbnailImageURL
+    }
+  }`,
+)
+
+export type StyleCreatorItem = FragmentOf<typeof StyleCreatorFragment>
+
+type Props = {
+  creator: StyleCreatorItem
+  /** 横に流す一覧の中で使う（幅を固定する） */
+  isCompact?: boolean
+  className?: string
+}
+
+/**
+ * 絵柄・テイストでさがすの作家のカード: 見本の作品 4 枚・主なテイスト・よく付けるタグ・フォロー
+ */
+export function StyleCreatorCard(props: Props) {
+  const { t, i18n } = useLingui()
+  const text = useContentText()
+  const creator = readFragment(StyleCreatorFragment, props.creator)
+  const user = creator.user
+  const userPath = `/users/${encodeURIComponent(user.login)}`
+  const themePercent = Math.round(creator.themeRatio * 100)
+
+  return (
+    <article
+      className={cn(
+        "flex flex-col gap-2 rounded-xl border bg-card p-2.5",
+        props.isCompact && "w-60 shrink-0 snap-start sm:w-64",
+        props.className,
+      )}
+    >
+      <Link
+        to={userPath}
+        className="grid grid-cols-2 gap-0.5 overflow-hidden rounded-lg"
+        tabIndex={-1}
+        aria-hidden
+      >
+        {creator.works.slice(0, 4).map((work) => (
+          <img
+            key={work.id}
+            src={toResizedImageUrl(work.smallThumbnailImageURL, 320)}
+            alt={text.workTitle(work.title, work.enTitle, work)}
+            loading="lazy"
+            decoding="async"
+            className={cn(
+              "aspect-square w-full bg-muted object-cover",
+              // 1 枚だけのときは大きく
+              creator.works.length === 1 && "col-span-2 aspect-[2/1]",
+            )}
+          />
+        ))}
+      </Link>
+      <div className="flex items-center gap-2">
+        <Link to={userPath} className="flex min-w-0 flex-1 items-center gap-2">
+          <UserAvatarWithFrame
+            alt={user.name}
+            frame={null}
+            sizeClassName="size-8"
+            src={toIconImageUrl(user.iconUrl)}
+          />
+          <span className="min-w-0">
+            <span className="block truncate font-bold text-sm">
+              {user.name}
+            </span>
+            <span className="block truncate text-[11px] text-muted-foreground">
+              {themePercent <= 10
+                ? t`お題以外 ${creator.freeWorkCount} 作品`
+                : t`お題以外 ${creator.freeWorkCount} 作品・お題参加 ${themePercent}%`}
+            </span>
+          </span>
+        </Link>
+        <FollowButton
+          targetUserId={user.id}
+          targetUserName={user.name}
+          isFollow={user.isFollowee}
+          isFollower={user.isFollower}
+          className="h-7 w-auto shrink-0 px-3 text-xs"
+        />
+      </div>
+      {(creator.styles.length > 0 || creator.topTags.length > 0) && (
+        <ul className="flex flex-wrap gap-1">
+          {creator.styles.map((id) => {
+            const name = findStyleName(id)
+            if (name === null) return null
+            return (
+              <li key={id}>
+                <Link
+                  to={`/styles?style=${encodeURIComponent(id)}`}
+                  className="block rounded-full bg-primary/10 px-2 py-0.5 font-medium text-[11px] text-primary hover:bg-primary/20"
+                >
+                  {i18n._(name)}
+                </Link>
+              </li>
+            )
+          })}
+          {creator.topTags.slice(0, 3).map((tag) => (
+            <li key={tag} className="min-w-0">
+              <Link
+                to={`/tags/${encodeURIComponent(tag)}`}
+                className="block max-w-32 truncate rounded-full bg-muted px-2 py-0.5 text-[11px] text-muted-foreground hover:text-foreground"
+              >
+                #{tag}
+              </Link>
+            </li>
+          ))}
+        </ul>
+      )}
+    </article>
+  )
+}

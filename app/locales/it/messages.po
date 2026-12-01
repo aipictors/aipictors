@@ -2425,6 +2425,10 @@ msgstr "Puoi pagare anche con PayPay (pass senza rinnovo automatico)"
 msgid "初月¥240で続ける"
 msgstr "Continua a ¥240 il primo mese"
 
+#: app/components/style-creators/style-names.ts
+msgid "ダーク・ホラー"
+msgstr ""
+
 #: app/components/gallery-search-filters.tsx
 msgctxt "Sort Order"
 msgid "並び順"
@@ -2487,6 +2491,7 @@ msgstr "Scadenza del pass"
 #: app/routes/($lang)._main.notifications/components/notification-list-contents.tsx
 #: app/routes/($lang)._main.releases._index/route.tsx
 #: app/routes/($lang)._main.search/components/search-filter-bar.tsx
+#: app/routes/($lang)._main.styles._index/route.tsx
 #: app/routes/($lang)._main.tags.$tag._index/components/tag-page-view.tsx
 #: app/routes/($lang)._main.themes.proposals._index/route.tsx
 #: app/routes/($lang).albums._index/route.tsx
@@ -2676,6 +2681,10 @@ msgstr "Duplica"
 #: app/routes/($lang).requests.new/route.tsx
 msgid "必要なコイン"
 msgstr "Monete richieste"
+
+#: app/components/style-creators/style-names.ts
+msgid "動物・いきもの"
+msgstr ""
 
 #: app/components/works-index/reading-works-config.ts
 msgid "AI小説の一覧"
@@ -5590,6 +5599,10 @@ msgstr "Imposta profilo"
 #: app/components/model-library/model-library-import-dialog.tsx
 msgid "Civitai のモデルページの URL を貼り付けると、ファイルを自分で用意しなくても取り込めます"
 msgstr "Incolla l'URL della pagina del modello di Civitai per importarlo senza dover fornire il file tu stesso."
+
+#: app/components/style-creators/style-names.ts
+msgid "リアル・実写調"
+msgstr ""
 
 #: app/components/seo-hubs/seo-hub-view.tsx
 msgid "呪文付きの作品だけ見る"
@@ -9139,6 +9152,11 @@ msgstr "Segreto (Sconosciuto)"
 msgid "コイン設定"
 msgstr "Impostazioni monete"
 
+#: app/components/style-creators/style-creators-shelf.tsx
+#: app/routes/($lang)._main.styles._index/route.tsx
+msgid "あなたの好みに近い作家"
+msgstr ""
+
 #: app/routes/($lang)._main.help._index/components/help-faq-page.tsx
 msgid "🔢 数字の早見表"
 msgstr "🔢 Riferimento rapido"
@@ -9874,6 +9892,10 @@ msgstr "Copia non riuscita."
 msgid "生成例{0}"
 msgstr "Esempio {0}"
 
+#: app/routes/($lang)._main.styles._index/route.tsx
+msgid "今日の作家"
+msgstr ""
+
 #: app/routes/($lang)._main.new.settings._index/components/new-user-settings-form.tsx
 msgid "表示する作品を選びましょう"
 msgstr "Scegli le opere da visualizzare"
@@ -10471,6 +10493,10 @@ msgstr "Per tutti"
 msgid "{planLabel}で復活"
 msgstr "Ripristina con {planLabel}"
 
+#: app/components/style-creators/style-names.ts
+msgid "白黒・線画"
+msgstr ""
+
 #: app/config.ts
 msgctxt "meta"
 msgid "You can configure your profile settings"
@@ -10804,6 +10830,7 @@ msgstr " Vantaggio."
 #: app/components/genre-works/genre-new-works.tsx
 #: app/routes/($lang)._main.posts.$post._index/components/ai-evaluation-display.tsx
 #: app/routes/($lang)._main.posts.$post._index/components/work-related-list.tsx
+#: app/routes/($lang)._main.styles._index/route.tsx
 #: app/routes/($lang)._main.tags.$tag._index/components/tag-page-view.tsx
 #: app/routes/($lang)._main.users.$user._index/components/user-pickup-edit-dialog.tsx
 #: app/routes/($lang)._main.users.$user._index/components/user-profile-name-icon.tsx
@@ -10918,6 +10945,11 @@ msgstr "Imposta correttamente la classificazione per età in base al contenuto."
 #: app/routes/($lang)._main.help.withdrawal/route.tsx
 msgid "Aipictors（アプリ名: Aipictors - AIピクターズ、提供: Aipictors）のアカウントと関連データを削除する方法を説明します。"
 msgstr "Questa pagina spiega come eliminare il tuo account e i dati correlati per Aipictors (nome app: Aipictors, sviluppatore: Aipictors)."
+
+#: app/routes/($lang)._main._index/components/home-navigation-sections.tsx
+#: app/routes/($lang)._main.posts._index/components/posts-index-view.tsx
+msgid "絵柄でさがす"
+msgstr ""
 
 #: app/routes/($lang)._main.plus._index/components/plus-comparison-table.tsx
 msgid "3か月"
@@ -13220,6 +13252,10 @@ msgstr "Torna al piano"
 msgid "かぶり → かけら+{0}"
 msgstr "Doppione → +{0} frammenti"
 
+#: app/components/style-creators/style-names.ts
+msgid "男性キャラ・おじさん"
+msgstr ""
+
 #: app/utils/leave-survey.ts
 msgid "例: しばらく創作から離れるため"
 msgstr "Es. Mi prendo una pausa dalla creazione"
@@ -13517,6 +13553,10 @@ msgstr "Su di te"
 #: app/routes/($lang).settings.points/utils/coin-ledger.ts
 msgid "昨日"
 msgstr "Ieri"
+
+#: app/routes/($lang)._main.styles._index/route.tsx
+msgid "このテイストの作家はまだいません"
+msgstr ""
 
 #: app/routes/($lang).generation._index/components/config-view/generation-config-custom-size.tsx
 msgid "{customGenerationSizeMin}〜{customGenerationSizeMax} の範囲で指定してください"
@@ -13864,6 +13904,11 @@ msgstr "Dettagli"
 #: app/routes/($lang)._main.help._index/components/help-sections.ts
 msgid "こんな絵もあるんだ…！"
 msgstr "Wow, guarda quante opere!"
+
+#. placeholder {0}: creator.freeWorkCount
+#: app/components/style-creators/style-creator-card.tsx
+msgid "お題以外 {0} 作品・お題参加 {themePercent}%"
+msgstr ""
 
 #: app/routes/($lang)._main.plus._index/route.tsx
 msgid "お支払いは Stripe の決済画面でのクレジットカード決済です"
@@ -14801,6 +14846,7 @@ msgstr "Le sue nuove opere non appariranno più nel tuo feed dei seguiti."
 #: app/components/responsive-pagination.tsx
 #: app/components/user-works/user-works-tab-layout.tsx
 #: app/routes/($lang)._main.models.$model/components/ai-model-works-pagination.tsx
+#: app/routes/($lang)._main.styles._index/route.tsx
 #: app/routes/($lang)._main.tags.$tag._index/components/tag-page-view.tsx
 #: app/routes/($lang).events._index/route.tsx
 #: app/routes/($lang).events.user-events._index/route.tsx
@@ -16133,6 +16179,10 @@ msgstr "Gemini Nano Banana (fino a {geminiWeeklyImages} a settimana con monete g
 msgid "{unlockedDate} に達成"
 msgstr "Ottenuto il {unlockedDate}"
 
+#: app/components/style-creators/style-creators-shelf.tsx
+msgid "絵柄で出会う作家"
+msgstr ""
+
 #: app/components/genre-works/genre-works-config.ts
 msgid "このページの3Dは、投稿するときにテイスト「リアル」が選ばれた作品です。写真のように見えるAIフォトを中心に、3DCG調の作品も含まれます。"
 msgstr "Qui “3D” indica le opere pubblicate con lo stile “Reale”: principalmente immagini IA simili a foto, insieme a opere in stile 3DCG."
@@ -16485,6 +16535,11 @@ msgstr "Quale modello dovrei usare?"
 #: app/routes/($lang)._main.guideline/components/guideline-article.tsx
 msgid "建設的なフィードバック"
 msgstr "Feedback costruttivo"
+
+#. placeholder {0}: i18n._(styleName)
+#: app/routes/($lang)._main.styles._index/route.tsx
+msgid "{0}の作家"
+msgstr ""
 
 #: app/routes/($lang).generation.realtime/components/update-realtime-canvas-confirm-dialog.tsx
 msgid "ベース画像にする"
@@ -17249,6 +17304,10 @@ msgstr "Manutenzione"
 #: app/routes/($lang)._main.gacha.rates/route.tsx
 msgid "{0} 枚（1 日 {GACHA_FREE_DAILY_LIMIT} 回まで。10 連はありません）"
 msgstr "{0} monete (fino a {GACHA_FREE_DAILY_LIMIT} volte al giorno. Nessuna estrazione da 10)"
+
+#: app/components/style-creators/style-names.ts
+msgid "漫画・4コマ"
+msgstr ""
 
 #: app/routes/($lang)._main.gacha._index/components/special-gacha-unique-prizes.tsx
 msgid "退会したユーザー"
@@ -18664,6 +18723,10 @@ msgstr "Riepilogo"
 #: app/routes/($lang)._main.help._index/components/help-sections.ts
 msgid "安心して使いたいよね"
 msgstr "Naviga in sicurezza"
+
+#: app/components/style-creators/style-creators-shelf.tsx
+msgid "絵柄やよく描くものが近い作家"
+msgstr ""
 
 #: app/routes/($lang)._main.help._index/components/help-sections.ts
 msgid "みんなで盛り上がろう！"
@@ -20784,6 +20847,11 @@ msgstr "Posso vedere i prompt?"
 #: app/routes/($lang).requests.$request/route.tsx
 msgid "通報の理由（運営だけが見ます）"
 msgstr "Motivo della segnalazione (visibile solo allo staff)"
+
+#: app/config.ts
+msgctxt "meta"
+msgid "お題に頼らず自分の絵柄を続けているAIイラストの作家を、水彩・厚塗り・リアル・ちびキャラ・白黒・漫画・風景・ケモノ・メカなどのテイスト別に日替わりで紹介します。好みの絵柄の作家が見つかります。"
+msgstr ""
 
 #: app/components/genre-works/genre-works-page.tsx
 msgid "作り方"
@@ -23442,6 +23510,7 @@ msgid "受け取り予定・振込済み {0}円"
 msgstr "In sospeso · pagati {0} JPY"
 
 #: app/routes/($lang)._main._index/components/home-view-mode-toggles.tsx
+#: app/routes/($lang)._main.styles._index/route.tsx
 #: app/routes/($lang)._main.users._index/components/user-search-list.tsx
 #: app/routes/($lang).generation._index/components/task-view/generation-task-list.tsx
 msgid "ページ"
@@ -24543,6 +24612,7 @@ msgid "自分で書く（16 文字まで）"
 msgstr "Scrivi il tuo (16 caratteri)"
 
 #: app/routes/($lang)._main.new.image/components/post-form-item-taste.tsx
+#: app/routes/($lang)._main.styles._index/route.tsx
 msgid "テイスト"
 msgstr "Gusto"
 
@@ -25558,6 +25628,7 @@ msgstr "Questa immagine è stata creata con il modello in evidenza della settima
 
 #: app/components/requests/user-request-plans-section.tsx
 #: app/components/seo-hubs/seo-hub-view.tsx
+#: app/components/style-creators/style-creators-shelf.tsx
 #: app/routes/($lang)._main._index/components/home-discovery-links.tsx
 #: app/routes/($lang)._main._index/components/home-tag-works-section.tsx
 #: app/routes/($lang)._main._index/components/recommended-feed-shelf.tsx
@@ -26563,6 +26634,10 @@ msgstr "Attendi un momento."
 msgid "{days} 日"
 msgstr "{days} giorni"
 
+#: app/routes/($lang)._main.styles._index/route.tsx
+msgid "お題に頼らず、自分の絵柄やこだわりを続けている作家を日替わりで紹介しています。お題以外の作品の割合・絵柄の一貫性・よく付けるタグから選び、まだ知られていない作家ほど上に出やすくしています。"
+msgstr ""
+
 #: app/components/gallery-search-filters.tsx
 msgid "基本検索"
 msgstr "Ricerca base"
@@ -26879,6 +26954,10 @@ msgstr "Gacha di cornici speciali"
 #: app/routes/($lang)._main._index/components/user-navigation-menu-content.tsx
 msgid "デバイスモード使用"
 msgstr "Usa modalità dispositivo"
+
+#: app/components/style-creators/style-names.ts
+msgid "風景・背景"
+msgstr ""
 
 #: app/components/mosaic-editor.tsx
 msgid "ブラシ"
@@ -29195,6 +29274,11 @@ msgstr "Condividi i risultati"
 #~ msgid "タイトルや説明からも探したいときは"
 #~ msgstr "Per cercare anche nei titoli, usa"
 
+#. placeholder {0}: creator.freeWorkCount
+#: app/components/style-creators/style-creator-card.tsx
+msgid "お題以外 {0} 作品"
+msgstr ""
+
 #: app/routes/($lang)._main._index/components/follow-user-feed-contents.tsx
 msgid "いま伸びているクリエイター"
 msgstr "Creator di tendenza"
@@ -29389,6 +29473,10 @@ msgstr "Commissione inviata"
 msgid "最初のコメントを投稿してみましょう！"
 msgstr "Scrivi il primo commento!"
 
+#: app/components/style-creators/style-names.ts
+msgid "水彩・厚塗り・絵画調"
+msgstr ""
+
 #: app/routes/($lang)._main.users.$user._index/components/user-profile-status.tsx
 msgid "ステータス"
 msgstr "Stato"
@@ -29406,6 +29494,11 @@ msgstr "Sospensione in corso..."
 #: app/routes/($lang)._main.generation.terms/route.tsx
 msgid "生成トップ"
 msgstr "Home generazione"
+
+#: app/components/style-creators/style-creators-shelf.tsx
+#: app/routes/($lang)._main.styles._index/route.tsx
+msgid "いいねした作品の絵柄・よく描くものから、まだフォローしていない作家を選びました"
+msgstr ""
 
 #: app/routes/($lang).generation._index/utils/controlnet-methods.ts
 msgid "手前・奥の立体感と配置をまねる"
@@ -30058,6 +30151,11 @@ msgstr "Utente anonimo"
 #: app/components/plan-upsell/member-limit-upsell.tsx
 msgid "1日{dailyImages}枚（今の{dailyRatio}倍）"
 msgstr "{dailyImages} al giorno ({dailyRatio}x rispetto a ora)"
+
+#: app/config.ts
+msgctxt "meta"
+msgid "絵柄・テイストでさがす"
+msgstr ""
 
 #: app/routes/($lang)._main.models.upload/components/user-model-upload-form.tsx
 msgid "今月の上限です・プランを上げて続ける"
@@ -30732,6 +30830,10 @@ msgstr "Per il supporto tramite monete gratuite, i 2/3 delle monete inviate dive
 msgctxt "Withdrawn"
 msgid "取り消し"
 msgstr "Ritirato"
+
+#: app/components/style-creators/style-names.ts
+msgid "メカ・ロボ・SF"
+msgstr ""
 
 #: app/components/gacha/gacha-coin-shortage-dialog.tsx
 msgid "まとめて買うとおまけ付き"
@@ -32114,6 +32216,10 @@ msgstr "Clicca \"Aggiorna\" per notificare in automatico la correzione. Aggiungi
 msgid "あと{days}日{hours}時間（月曜0時）で枠が戻ります"
 msgstr "Si ripristina tra {days} giorni e {hours} ore (lunedì a mezzanotte)"
 
+#: app/components/style-creators/style-creators-shelf.tsx
+msgid "お題に頼らず、自分の絵柄を続けている作家を日替わりで紹介"
+msgstr ""
+
 #: app/routes/($lang).settings.muted.users/components/muted-user-list.tsx
 msgid "ユーザーページの「…」からミュートすると、ここに並びます。"
 msgstr "Gli utenti silenziati dal menu \"...\" sulla loro pagina utente appariranno qui."
@@ -32309,6 +32415,10 @@ msgstr "Questa commissione è terminata"
 #: app/routes/($lang)._main.plus._index/components/plus-coin-guide.tsx
 msgid "通常生成"
 msgstr "Generazione standard"
+
+#: app/routes/($lang)._main.styles._index/route.tsx
+msgid "絵柄・テイストでさがす"
+msgstr ""
 
 #: app/components/work/work-auto-moderation.tsx
 msgid "送れませんでした"
@@ -34118,6 +34228,10 @@ msgstr "Mostrando opere R18"
 msgid "横書き"
 msgstr "Orizzontale"
 
+#: app/components/style-creators/style-creators-shelf.tsx
+msgid "この作家が好きな人へ"
+msgstr ""
+
 #: app/components/pictor-run/pictor-run-game.client.ts
 msgid "YOU ・ {markerRank}位"
 msgstr "TU · N. {markerRank}"
@@ -34158,6 +34272,10 @@ msgstr "Il modello originale è pubblicato su {sourceSite} (autore: {sourceCreat
 #: app/components/works-index/reading-works-config.ts
 msgid "すべての小説"
 msgstr "Tutti i romanzi"
+
+#: app/components/style-creators/style-names.ts
+msgid "レトロ・昭和"
+msgstr ""
 
 #: app/routes/($lang).events._index/route.tsx
 msgid "開催中のイベント・企画"
@@ -35202,6 +35320,10 @@ msgstr "Come Aipictors tratta le fan art e la loro relazione con il supporto e l
 msgid "1回1枚・ライト以上"
 msgstr "1 immagine alla volta · Lite o superiore"
 
+#: app/components/style-creators/style-names.ts
+msgid "ちびキャラ・デフォルメ"
+msgstr ""
+
 #: app/components/genre-works/genre-works-config.ts
 msgid "自分でも作ってみる"
 msgstr "Crea la tua"
@@ -35805,6 +35927,10 @@ msgstr "Immagine successiva (D / →)"
 msgid "退会の代わりに、一時停止もできます"
 msgstr "Invece di eliminare l'account, puoi sospenderlo"
 
+#: app/components/style-creators/style-names.ts
+msgid "ケモノ・獣人"
+msgstr ""
+
 #: app/components/pictor-run/pictor-run-wardrobe.ts
 msgid "ピンクのシャツ"
 msgstr "Maglietta rosa"
@@ -36216,6 +36342,10 @@ msgstr "Puoi controllare i pt cumulativi delle monete di supporto ricevute e la 
 #: app/routes/($lang)._main.help._index/components/help-sections.ts
 msgid "宣伝枠を使うと、自分の作品が 7 日間、トップの「おすすめ作品」の一覧の先頭に、PR の印付きで表示されます。作品集やショップへのリンクボタンも付きます。"
 msgstr "Usando uno spazio promozionale, la tua opera viene mostrata per 7 giorni in cima all'elenco delle “Opere consigliate” nella home, con un marchio PR. Include anche un pulsante di collegamento al tuo portfolio o shop."
+
+#: app/components/style-creators/style-names.ts
+msgid "ドット絵"
+msgstr ""
 
 #: app/routes/($lang).generation._index/components/config-view/generation-config-noise.tsx
 msgid "強め: 変化が大きい"
@@ -37421,6 +37551,11 @@ msgstr "Laterale"
 #: app/routes/($lang)._main.posts.$post._index/components/work-images-end-card.tsx
 msgid "次の作品"
 msgstr "Opera successiva"
+
+#. placeholder {0}: props.userName
+#: app/components/style-creators/style-creators-shelf.tsx
+msgid "{0}さんが好きな人へ"
+msgstr ""
 
 #: app/routes/($lang).generation._index/components/config-view/generation-config-output.tsx
 msgid "・1枚 {sizeMultiplier}倍"

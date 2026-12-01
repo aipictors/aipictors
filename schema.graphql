@@ -1774,6 +1774,16 @@ input CreateWorkLikeInput {
   workId: ID!
 }
 
+"""絵柄・テイストの分類"""
+type CreatorStyleNode {
+  """このテイストが主な作家の数"""
+  creatorCount: Int!
+  id: String!
+
+  """日本語の名前"""
+  name: String!
+}
+
 """顧客の宣伝情報一覧"""
 type CustomerAdvertisementNode implements Node {
   """クリック回数"""
@@ -5054,6 +5064,9 @@ type Query {
   """ControlNetテンプレート一覧"""
   controlNetCategories: [ControlNetCategoryNode!]!
 
+  """絵柄・テイストの分類と、そのテイストが主な作家の数"""
+  creatorStyles: [CreatorStyleNode!]!
+
   """広告一覧"""
   customerAdvertisements(limit: Int!, offset: Int!, where: CustomerAdvertisementsWhereInput): [CustomerAdvertisementNode!]!
 
@@ -5155,6 +5168,9 @@ type Query {
 
   """メンテナンス状態"""
   maintenanceStatus: MaintenanceStatusNode!
+
+  """ログイン中の人への、いいねした作品の傾向に近い、まだフォローしていない作家（ログインしていなければ空）"""
+  matchedStyleCreators(limit: Int!, offset: Int): [StyleCreatorNode!]!
 
   """ログインユーザーの素材画像一覧"""
   materialImages(limit: Int!, offset: Int!): [MaterialImageNode!]!
@@ -5267,6 +5283,9 @@ type Query {
   """一覧でぼかす作品の ID（画像の自動判定でセンシティブとしたもの。運営が問題なしとしたものは除く）"""
   sensitiveWorkIds: [ID!]!
 
+  """この作家が好きな人へ: タグ・テイスト・画像の自動タグが似ている作家（最大 8 人）"""
+  similarStyleCreators(limit: Int!, userId: ID!): [StyleCreatorNode!]!
+
   """スタンプ"""
   sticker(id: ID!): StickerNode
 
@@ -5275,6 +5294,9 @@ type Query {
 
   """スタンプ総数"""
   stickersCount(where: StickersWhereInput): Int!
+
+  """お題に頼らず自分の絵柄を続けている作家（日替わり。こだわり度が高くフォロワーが少ない作家ほど上に来やすい）。style でテイストを絞る"""
+  styleCreators(limit: Int!, offset: Int!, style: String): [StyleCreatorNode!]!
 
   """
   このユーザをフォローしている人がよくフォローしている人（フォローした直後のおすすめ）。見る人がフォロー・ブロック・ミュートしている人は出さない
@@ -5746,6 +5768,28 @@ input StickersWhereInput {
 
   """昇順/降順"""
   sort: Sort
+}
+
+"""絵柄・テイストでさがす: お題以外で自分の絵柄を続けている作家（直近 120 日の全年齢の作品から 3 時間ごとに集計）"""
+type StyleCreatorNode {
+  """直近 120 日の、お題以外の全年齢の作品の数"""
+  freeWorkCount: Int!
+
+  """こだわり度（0〜1）。お題以外の割合・テイストの一貫性・タグのまとまり"""
+  kodawariScore: Float!
+
+  """主なテイストの id（お題以外の作品の 20% 以上、多い順に最大 3 つ）。名前は creatorStyles"""
+  styles: [String!]!
+
+  """直近 120 日の作品のうちお題に参加した割合（0〜1）"""
+  themeRatio: Float!
+
+  """よく付けるタグ（お題・イベントのタグを除く。最大 5 つ）"""
+  topTags: [String!]!
+  user: UserNode!
+
+  """見本の作品（お題以外でいいねの多い全年齢の作品。最大 4 つ）"""
+  works: [WorkNode!]!
 }
 
 type SubWorkNode implements Node {

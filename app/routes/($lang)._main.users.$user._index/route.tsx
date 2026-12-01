@@ -4,6 +4,7 @@ import { useLoaderData, useParams } from "@remix-run/react"
 import { graphql } from "gql.tada"
 import { UserOpenRequestAwardsSection } from "~/components/requests/user-open-request-awards-section"
 import { UserRequestPlansSection } from "~/components/requests/user-request-plans-section"
+import { SimilarStyleCreatorsSection } from "~/components/style-creators/style-creators-shelf"
 import { UserModelCard } from "~/components/user-models/user-model-card"
 import { config } from "~/config"
 import { ParamsError } from "~/errors/params-error"
@@ -173,7 +174,7 @@ export default function UserLayout() {
         )}
         {novelWorks.length !== 0 && (
           <HomeNovelsWorksSection
-            title={t({ message: `小説`, context: "Novels" })}
+            title={t({ message: "小説", context: "Novels" })}
             works={novelWorks}
             isCropped={false}
           />
@@ -215,6 +216,8 @@ export default function UserLayout() {
             {t`まだ作品がありません`}
           </p>
         )}
+        {/* この作家が好きな人へ（似た絵柄の作家。お題以外の作品が少ない人は出ない） */}
+        <SimilarStyleCreatorsSection userId={data.user.id} />
         <UserSupportRankingSection
           targetUserId={data.user.id}
           targetUserLogin={decodeURIComponent(params.user)}
