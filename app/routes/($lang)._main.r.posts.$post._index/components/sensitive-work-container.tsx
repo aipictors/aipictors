@@ -120,7 +120,10 @@ export function SensitiveWorkContainer(props: Props) {
       },
     },
   )
-  const isLoadingComments = isFetchingComments || authContext.isLoading
+  // 前に読んだ分があれば取り直し中でも読み込み中の枠を出さない（0 件の作品で戻ると、読み込み中の枠が出てから縮んでいた）
+  const isLoadingComments =
+    (isFetchingComments && workCommentsRet === undefined) ||
+    authContext.isLoading
 
   const comments = workCommentsRet?.work?.comments ?? []
 
