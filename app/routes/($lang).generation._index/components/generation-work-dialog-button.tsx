@@ -1,6 +1,11 @@
 import { useLingui } from "@lingui/react/macro"
 import { Suspense } from "react"
-import { Dialog, DialogContent, DialogTrigger } from "~/components/ui/dialog"
+import {
+  Dialog,
+  DialogClose,
+  DialogContent,
+  DialogTrigger,
+} from "~/components/ui/dialog"
 import { GenerationTaskContentImagePlaceHolder } from "~/routes/($lang).generation._index/components/generation-task-content-image-place-holder"
 import { useGenerationContext } from "~/routes/($lang).generation._index/hooks/use-generation-context"
 import { normalizeGenerativeFileUrl } from "~/utils/normalize-generative-file-url"
@@ -39,22 +44,27 @@ export function GenerationWorkDialogButton(props: Props) {
             />
           }
         >
-          <img
-            className={"m-auto h-[auto] max-h-[88vh] max-w-[88vw]"}
-            src={normalizedImageUrl}
-            data-generative-raw={props.imageUrl}
-            onError={(event) => {
-              const img = event.currentTarget
-              const raw = img.dataset.generativeRaw
-              if (!raw) return
-              if (img.dataset.generativeFallback === "true") {
-                return
+          {/* 大きく出した画像を押したら閉じる（押しても何も起きず、生成ページのスマホで「反応しないクリック」が最も多かった） */}
+          <DialogClose asChild>
+            <img
+              className={
+                "m-auto h-[auto] max-h-[88vh] max-w-[88vw] cursor-zoom-out"
               }
-              img.dataset.generativeFallback = "true"
-              img.src = raw
-            }}
-            alt={t`作品プレビュー`}
-          />
+              src={normalizedImageUrl}
+              data-generative-raw={props.imageUrl}
+              onError={(event) => {
+                const img = event.currentTarget
+                const raw = img.dataset.generativeRaw
+                if (!raw) return
+                if (img.dataset.generativeFallback === "true") {
+                  return
+                }
+                img.dataset.generativeFallback = "true"
+                img.src = raw
+              }}
+              alt={t`作品プレビュー`}
+            />
+          </DialogClose>
         </Suspense>
       </DialogContent>
     </Dialog>

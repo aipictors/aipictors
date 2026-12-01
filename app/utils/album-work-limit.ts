@@ -6,9 +6,9 @@ export type AlbumWorkLimitPassType =
   | null
   | undefined
 
-export const FREE_ALBUM_WORKS_LIMIT = 48
-export const LITE_ALBUM_WORKS_LIMIT = 96
-export const STANDARD_ALBUM_WORKS_LIMIT = 120
+export const FREE_ALBUM_WORKS_LIMIT = 200
+export const LITE_ALBUM_WORKS_LIMIT = 500
+export const STANDARD_ALBUM_WORKS_LIMIT = 1000
 
 export function getAlbumWorksLimit(passType: AlbumWorkLimitPassType) {
   if (passType === "STANDARD" || passType === "PREMIUM") {

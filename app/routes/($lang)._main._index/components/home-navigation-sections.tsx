@@ -19,6 +19,7 @@ import {
   LightbulbIcon,
   type LucideIcon,
   NewspaperIcon,
+  PaletteIcon,
   RocketIcon,
   SearchIcon,
   Shield,
@@ -97,13 +98,13 @@ export function getHomeNavigationSections(
         {
           key: "rankings",
           href: link("/rankings"),
-          label: msg({ message: `ランキング`, context: "Ranking" }),
+          label: msg({ message: "ランキング", context: "Ranking" }),
           icon: AwardIcon,
         },
         {
           key: "follow",
           href: link("/follow-user-works"),
-          label: msg({ message: `フォロー新着`, context: "Following" }),
+          label: msg({ message: "フォロー新着", context: "Following" }),
           icon: UsersIcon,
         },
         // プランのページへの入口がユーザーメニューの中にしかなく、ほとんど開かれていなかった
@@ -119,7 +120,7 @@ export function getHomeNavigationSections(
                     ? // メニューは幅が狭いので短く書く（長いとサービス名が切れる。対象は /plus に書いてある）
                       msg`7日間無料`
                     : options.liteOffer === "half"
-                      ? msg({ message: `初月半額`, context: "50% off" })
+                      ? msg({ message: "初月半額", context: "50% off" })
                       : undefined,
                 isAccent: true,
                 growthEvent: "plus_nav_click",
@@ -132,6 +133,13 @@ export function getHomeNavigationSections(
       key: "discover",
       title: msg`見つける`,
       items: [
+        // お題に参加しない・絵柄にこだわる作家への入口
+        {
+          key: "styles",
+          href: link("/styles"),
+          label: msg`絵柄でさがす`,
+          icon: PaletteIcon,
+        },
         {
           key: "archive",
           href: link("/archive"),
@@ -141,7 +149,7 @@ export function getHomeNavigationSections(
         {
           key: "themes",
           href: link("/themes"),
-          label: msg({ message: `お題`, context: "Themes" }),
+          label: msg({ message: "お題", context: "Themes" }),
           icon: LightbulbIcon,
         },
         {
@@ -165,7 +173,7 @@ export function getHomeNavigationSections(
         {
           key: "illust",
           href: link("/posts/2d"),
-          label: msg({ message: `イラスト`, context: "Illust" }),
+          label: msg({ message: "イラスト", context: "Illust" }),
           icon: ImageIcon,
         },
         {
@@ -177,7 +185,7 @@ export function getHomeNavigationSections(
         {
           key: "novels",
           href: link("/novels"),
-          label: msg({ message: `小説`, context: "Novels" }),
+          label: msg({ message: "小説", context: "Novels" }),
           icon: BookOpenIcon,
         },
         {
@@ -195,13 +203,13 @@ export function getHomeNavigationSections(
         {
           key: "generation",
           href: "/generation",
-          label: msg({ message: `画像生成`, context: "Generate" }),
+          label: msg({ message: "画像生成", context: "Generate" }),
           icon: WandSparklesIcon,
         },
         {
           key: "post",
           href: "/new/image",
-          label: msg({ message: `作品を投稿`, context: "Post" }),
+          label: msg({ message: "作品を投稿", context: "Post" }),
           icon: ImagePlusIcon,
         },
         // リクエストの入口が右上のメニューとマイページにしかなく、プランを探す人がたどり着けなかった
@@ -214,13 +222,13 @@ export function getHomeNavigationSections(
         {
           key: "models",
           href: "/models",
-          label: msg({ message: `モデル`, context: "Models" }),
+          label: msg({ message: "モデル", context: "Models" }),
           icon: BoxesIcon,
         },
         {
           key: "stickers",
           href: link("/stickers"),
-          label: msg({ message: `スタンプ広場`, context: "Stickers" }),
+          label: msg({ message: "スタンプ広場", context: "Stickers" }),
           icon: StampIcon,
         },
         {
@@ -278,7 +286,7 @@ export function getHomeNavigationSections(
   if (options.isModerator && !options.isSensitive) {
     sections.push({
       key: "admin",
-      title: msg({ message: `管理`, context: "Admin" }),
+      title: msg({ message: "管理", context: "Admin" }),
       items: [
         {
           key: "admin",

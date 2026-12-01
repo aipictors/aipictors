@@ -51,10 +51,27 @@ export function SearchBox(props: Props) {
   const listId = useId()
   const rootRef = useRef<HTMLDivElement>(null)
   const inputRef = useRef<HTMLInputElement>(null)
+  const chipsRef = useRef<HTMLUListElement>(null)
   const [isOpen, setIsOpen] = useState(false)
   const [recent, setRecent] = useState<string[]>([])
-  const text = props.value.trim().replace(/^[#＃]+/, "")
+  // スペースで区切った言葉はチップにする（最後の言葉だけ入力欄で打つ）。すべての言葉を含む作品を探す（AND）
+  const { chips, draft } = splitSearchChips(props.value)
+  const setChipsAndDraft = (nextChips: string[], nextDraft: string) => {
+    props.onValueChange(joinSearchChips(nextChips, nextDraft))
+  }
+  // 候補（タグ）は打っている最後の言葉で探す
+  const text = draft.trim().replace(/^[#＃]+/, "")
+  const fullText = [
+    ...new Set([...chips, text].filter((word) => word !== "")),
+  ].join(" ")
   const [debouncedText] = useDebounceValue(text, SUGGEST_DEBOUNCE_MS)
+
+  // チップが増えたら、いちばん新しいチップが見えるように右端まで送る
+  const chipsKey = chips.join(" ")
+  useEffect(() => {
+    const list = chipsRef.current
+    if (list && chipsKey !== "") list.scrollLeft = list.scrollWidth
+  }, [chipsKey])
 
   useEffect(() => {
     if (isOpen) setRecent(loadRecentSearches())
@@ -103,7 +120,10 @@ export function SearchBox(props: Props) {
           .map(({ tag }) => tag)
 
   const submit = (value: string) => {
-    const normalized = value.trim().replace(/^[#＃]+/, "")
+    const normalized = value
+      .trim()
+      .replace(/^[#＃]+/, "")
+      .replace(/[\s\u3000]+/g, " ")
     if (normalized === "") return
     setIsOpen(false)
     inputRef.current?.blur()
@@ -113,8 +133,12 @@ export function SearchBox(props: Props) {
 
   const handleSubmit = (event: FormEvent<HTMLFormElement>) => {
     event.preventDefault()
-    submit(props.value)
+    submit(fullText)
   }
+
+  /** 候補のタグを、打っている最後の言葉の代わりに入れて検索する */
+  const submitWithTag = (tagName: string) =>
+    submit([...chips, tagName].join(" "))
 
   const removeRecent = (value: string) => {
     const next = recent.filter((item) => item !== value)
@@ -145,20 +169,65 @@ export function SearchBox(props: Props) {
                 : "text-muted-foreground",
             )}
           />
+          {chips.length > 0 && (
+            <ul
+              ref={chipsRef}
+              aria-label={tl`検索する言葉（すべて含む）`}
+              className="flex max-w-[60%] shrink-0 items-center gap-1 overflow-x-auto [scrollbar-width:none]"
+            >
+              {chips.map((chip, index) => (
+                <li key={chip} className="shrink-0">
+                  <span
+                    className={cn(
+                      "inline-flex items-center gap-0.5 rounded-full bg-[#0170C8]/10 pr-0.5 pl-2.5 font-semibold text-[#0170C8] dark:text-sky-300",
+                      props.isCompact ? "h-7 text-xs" : "h-8 text-sm",
+                    )}
+                  >
+                    {chip}
+                    <button
+                      type="button"
+                      aria-label={tl`「${chip}」を外す`}
+                      onClick={() => {
+                        setChipsAndDraft(
+                          chips.filter((_, i) => i !== index),
+                          draft,
+                        )
+                        inputRef.current?.focus()
+                      }}
+                      className="flex size-6 items-center justify-center rounded-full hover:bg-[#0170C8]/15"
+                    >
+                      <XIcon className="size-3.5" />
+                    </button>
+                  </span>
+                </li>
+              ))}
+            </ul>
+          )}
           <input
             ref={inputRef}
             type="search"
             enterKeyHint="search"
             autoComplete="off"
-            value={props.value}
+            value={draft}
             onChange={(event) => {
-              props.onValueChange(event.target.value)
+              setChipsAndDraft(chips, event.target.value)
               setIsOpen(true)
             }}
             onFocus={() => setIsOpen(true)}
             // biome-ignore lint/a11y/noAutofocus: スマホのヘッダーで検索を開いたときだけ（押したらすぐ打てるように）
             autoFocus={props.autoFocus}
             onKeyDown={(event) => {
+              // 空の欄で Backspace を押すと、最後のチップを入力欄に戻して直せる
+              if (
+                event.key === "Backspace" &&
+                draft === "" &&
+                chips.length > 0 &&
+                !event.nativeEvent.isComposing
+              ) {
+                event.preventDefault()
+                setChipsAndDraft(chips.slice(0, -1), chips.at(-1) ?? "")
+                return
+              }
               if (event.key === "Escape") {
                 setIsOpen(false)
                 inputRef.current?.blur()
@@ -169,11 +238,13 @@ export function SearchBox(props: Props) {
             aria-controls={listId}
             aria-label={tl`検索する言葉`}
             placeholder={
-              props.placeholder ?? tl`タグ・キーワード・ユーザーを検索`
+              chips.length > 0
+                ? tl`言葉を足す`
+                : (props.placeholder ?? tl`タグ・キーワード・ユーザーを検索`)
             }
             // 16px（iOS Safari がフォーカスで拡大しない大きさ）
             className={cn(
-              "h-full min-w-0 flex-1 bg-transparent font-semibold text-base outline-hidden placeholder:font-normal placeholder:text-muted-foreground [&::-webkit-search-cancel-button]:hidden",
+              "h-full min-w-16 flex-1 bg-transparent font-semibold text-base outline-hidden placeholder:font-normal placeholder:text-muted-foreground [&::-webkit-search-cancel-button]:hidden",
               props.isCompact && "md:text-sm",
             )}
           />
@@ -226,7 +297,7 @@ export function SearchBox(props: Props) {
               <div className="h-full w-1/3 animate-[aip-indeterminate_1s_ease-in-out_infinite] bg-[#0170C8]" />
             )}
           </div>
-          {text === "" ? (
+          {fullText === "" ? (
             <>
               {recent.length > 0 && (
                 <section className="pt-2">
@@ -296,19 +367,50 @@ export function SearchBox(props: Props) {
               <li>
                 <button
                   type="button"
-                  onClick={() => submit(text)}
-                  className="flex h-14 w-full items-center gap-3 px-4 text-left hover:bg-muted"
+                  onClick={() => submit(fullText)}
+                  className="flex min-h-14 w-full items-center gap-3 px-4 py-2 text-left hover:bg-muted"
                 >
                   <span className="flex size-10 shrink-0 items-center justify-center rounded-full bg-[#0170C8]/10 text-[#0170C8] dark:text-sky-400">
                     <SearchIcon className="size-5" />
                   </span>
-                  <span className="min-w-0 truncate text-[15px]">
-                    <Trans>
-                      <span className="font-extrabold">「{text}」</span> で検索
-                    </Trans>
-                  </span>
+                  {fullText.includes(" ") ? (
+                    <span className="min-w-0 text-[15px]">
+                      <span className="flex flex-wrap items-center gap-1">
+                        {fullText.split(" ").map((word, index) => (
+                          <span
+                            key={word}
+                            className="inline-flex items-center gap-1"
+                          >
+                            {index > 0 && (
+                              <span className="font-bold text-[11px] text-muted-foreground">
+                                {tl`かつ`}
+                              </span>
+                            )}
+                            <span className="rounded-full bg-[#0170C8]/10 px-2 py-0.5 font-extrabold text-[#0170C8] text-sm dark:text-sky-300">
+                              {word}
+                            </span>
+                          </span>
+                        ))}
+                      </span>
+                      <span className="mt-0.5 block text-muted-foreground text-xs">
+                        {tl`すべての言葉を含む作品を検索`}
+                      </span>
+                    </span>
+                  ) : (
+                    <span className="min-w-0 truncate text-[15px]">
+                      <Trans>
+                        <span className="font-extrabold">「{fullText}」</span>{" "}
+                        で検索
+                      </Trans>
+                    </span>
+                  )}
                 </button>
               </li>
+              {chips.length === 0 && (
+                <li className="px-4 pb-1 text-muted-foreground text-xs">
+                  {tl`スペースで区切ると、すべての言葉を含む作品を探せます`}
+                </li>
+              )}
               {suggestions.map((tag) => {
                 // 全年齢の検索では、最初の作品が全年齢のときだけ画像を出す（タグタブと同じ）
                 const thumbnailUrl =
@@ -320,7 +422,7 @@ export function SearchBox(props: Props) {
                   <li key={tag.id} className="flex items-center">
                     <button
                       type="button"
-                      onClick={() => submit(tag.name)}
+                      onClick={() => submitWithTag(tag.name)}
                       className="flex h-14 min-w-0 flex-1 items-center gap-3 px-4 text-left hover:bg-muted"
                     >
                       <span className="flex size-10 shrink-0 items-center justify-center overflow-hidden rounded-[10px] bg-linear-to-br from-[#0170C8] via-[#6D5DF6] to-[#FF5C8A] text-white">
@@ -341,7 +443,8 @@ export function SearchBox(props: Props) {
                       type="button"
                       aria-label={tl`「${tag.name}」を入力欄に入れる`}
                       onClick={() => {
-                        props.onValueChange(tag.name)
+                        // タグをチップにして、続けて言葉を足せるようにする
+                        setChipsAndDraft([...chips, tag.name], "")
                         inputRef.current?.focus()
                       }}
                       className="flex size-12 shrink-0 items-center justify-center text-muted-foreground hover:text-foreground"
@@ -374,4 +477,21 @@ function HighlightedName(props: { name: string; query: string }) {
       {props.name.slice(index + props.query.length)}
     </span>
   )
+}
+
+/**
+ * 検索欄の値（スペース区切りの 1 つの文字列）→ チップ（決まった言葉）と打っている最後の言葉。
+ * 最後がスペースなら全部チップで、打っている言葉は空
+ */
+export function splitSearchChips(value: string) {
+  const words = value.split(/[\s\u3000]+/)
+  const hasTrailingSpace = /[\s\u3000]$/.test(value)
+  const draft = hasTrailingSpace ? "" : (words.pop() ?? "")
+  // 同じ言葉は 1 つにする（キーと AND の条件が重ならないように）
+  return { chips: [...new Set(words.filter((word) => word !== ""))], draft }
+}
+
+/** チップと打っている言葉 → 検索欄の値（チップがあれば後ろにスペースを付けてチップのまま残す） */
+export function joinSearchChips(chips: string[], draft: string) {
+  return chips.length > 0 ? `${chips.join(" ")} ${draft}` : draft
 }

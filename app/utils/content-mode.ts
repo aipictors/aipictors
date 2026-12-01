@@ -86,6 +86,7 @@ const R18_TWIN_PATHS: RegExp[] = [
   /^\/albums\/?$/,
   /^\/search(?:\/|$)/,
   /^\/archive\/?$/,
+  /^\/styles(?:\/[^/]+)?\/?$/,
   /^\/home\/?$/,
   /^\/collections(?:\/|$)/,
   /^\/comments\/new\/?$/,

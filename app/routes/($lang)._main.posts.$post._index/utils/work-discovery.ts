@@ -1,8 +1,9 @@
 import type { FragmentOf } from "gql.tada"
 import type { PhotoAlbumWorkFragment } from "~/components/responsive-photo-works-album"
+import type { StyleCreatorItem } from "~/components/style-creators/style-creator-card"
 
 /**
- * 作品ページの下の一覧（おすすめ・前日ランキング・同じお題・同じモデル・新着・人気のタグ）。取得は work-discovery.server.ts
+ * 作品ページの下の一覧（おすすめ・この絵柄が好きなら・前日ランキング・同じお題・同じモデル・新着・人気のタグ）。取得は work-discovery.server.ts
  */
 
 export type DiscoveryRating = "G" | "R15" | "R18" | "R18G"
@@ -29,6 +30,8 @@ export type WorkDiscovery = {
   hotTagEnNames?: (string | null)[]
   /** hotTags と同じ順の名前の訳（全言語。古いキャッシュにはない） */
   hotTagTranslations?: ({ locale: string; text: string }[] | null)[]
+  /** この絵柄が好きなら: 作者と絵柄・よく描くものが近い作家（作者ごとに同じ。古いキャッシュにはない） */
+  styleCreators?: StyleCreatorItem[]
 }
 
 /**

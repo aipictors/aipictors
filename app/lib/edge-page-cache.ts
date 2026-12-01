@@ -147,6 +147,17 @@ const STALE_IF_ERROR_SECONDS = 60 * 60 * 24 * 7
  */
 const BOT_MAX_STALE_SECONDS = 60 * 60 * 24 * 14
 
+/**
+ * URL を貼ったときにカード（OGP）を作りに来るクローラー。共有された直後の 1 回だけ来て、
+ * 古いページを返すとカードの画像・タイトルが昔のまま残るので、ふつうの閲覧者と同じに扱う（数が少なく描画の負担も小さい）
+ */
+const LINK_PREVIEW_BOT_PATTERN =
+  /line-poker|facebookexternalhit|facebot|twitterbot|discordbot|slackbot|telegrambot|whatsapp|skypeuripreview|bluesky|mastodon|misskey/i
+
+/** 古いページを長く返してよいクローラーか（リンクのカードを作るクローラーは除く） */
+export const isStaleTolerantBot = (userAgent: string | null) =>
+  isbot(userAgent) && !LINK_PREVIEW_BOT_PATTERN.test(userAgent ?? "")
+
 export const canServeStaleToBot = (ageSeconds: number) =>
   ageSeconds >= 0 && ageSeconds < BOT_MAX_STALE_SECONDS
 
@@ -450,7 +461,7 @@ export const createEdgePageCache = (version: string) => {
       return withoutSharedCache(await render(), url)
     }
     const cacheKey = toCacheKey(ctx.request, url)
-    const isBot = isbot(ctx.request.headers.get("user-agent"))
+    const isBot = isStaleTolerantBot(ctx.request.headers.get("user-agent"))
     const kv = isSharedPage(url) ? getSharedKv(ctx) : null
     const sharedKey = cacheKey.url
     /** KV にあるものの保存時刻（読んでいないときは undefined） */

@@ -1,4 +1,3 @@
-import { toJsonResponse } from "~/lib/server/json-response.server"
 import type {
   ActionFunctionArgs,
   LoaderFunctionArgs,
@@ -8,6 +7,7 @@ import {
   verifyViewerFromGraphQL,
 } from "~/lib/server/auth.server"
 import { getServerEnvValue } from "~/lib/server/env.server"
+import { toJsonResponse } from "~/lib/server/json-response.server"
 import type { UserModel, UserModelPickup } from "~/lib/user-models/types"
 
 type RouteContext =
@@ -288,7 +288,8 @@ export async function fetchPublicUserModels(
   try {
     const response = await fetch(
       `${target.apiBaseUrl}/internal/user-models?${search.toString()}`,
-      { headers: target.headers },
+      // ユーザーページではタブを出すかの件数にしか使わないので、遅いときは待たずに空にする
+      { headers: target.headers, signal: AbortSignal.timeout(5_000) },
     )
     if (!response.ok) {
       return { models: [], hasMore: false }

@@ -1,0 +1,995 @@
+{
+  "builtAt": "2026-12-01",
+  "groups": [
+    {
+      "title": "ホロライブ",
+      "g": 402,
+      "r": 563,
+      "tags": [
+        { "name": "ホロライブ", "kind": "series", "g": 142, "r": 245 },
+        { "name": "hololive", "kind": "series", "g": 115, "r": 114 },
+        { "name": "癒月ちょこ", "kind": "char", "g": 13, "r": 26 },
+        { "name": "宝鐘マリン", "kind": "char", "g": 10, "r": 29 },
+        { "name": "AZKi", "kind": "char", "g": 14, "r": 23 },
+        { "name": "白銀ノエル", "kind": "char", "g": 14, "r": 18 },
+        { "name": "星街すいせい", "kind": "char", "g": 11, "r": 16 },
+        { "name": "猫又おかゆ", "kind": "char", "g": 13, "r": 13 },
+        { "name": "沙花叉クロヱ", "kind": "char", "g": 13, "r": 13 },
+        { "name": "白上フブキ", "kind": "char", "g": 11, "r": 13 },
+        { "name": "百鬼あやめ", "kind": "char", "g": 9, "r": 13 },
+        { "name": "アキ・ローゼンタール", "kind": "char", "g": 7, "r": 9 }
+      ]
+    },
+    {
+      "title": "東方Project",
+      "g": 548,
+      "r": 298,
+      "tags": [
+        { "name": "東方Project", "kind": "series", "g": 214, "r": 102 },
+        { "name": "東方", "kind": "series", "g": 189, "r": 110 },
+        { "name": "東方project", "kind": "series", "g": 7, "r": 9 },
+        { "name": "チルノ", "kind": "char", "g": 29, "r": 3 },
+        {
+          "name": "フランドール・スカーレット",
+          "kind": "char",
+          "g": 22,
+          "r": 6
+        },
+        { "name": "十六夜咲夜", "kind": "char", "g": 15, "r": 12 },
+        { "name": "博麗霊夢", "kind": "char", "g": 14, "r": 11 },
+        { "name": "八雲紫", "kind": "char", "g": 11, "r": 13 },
+        { "name": "レミリア・スカーレット", "kind": "char", "g": 18, "r": 6 },
+        { "name": "霧雨魔理沙", "kind": "char", "g": 14, "r": 7 },
+        { "name": "東風谷早苗", "kind": "char", "g": 8, "r": 11 },
+        { "name": "アリス・マーガトロイド", "kind": "char", "g": 7, "r": 8 }
+      ]
+    },
+    {
+      "title": "ソードアート・オンライン",
+      "g": 628,
+      "r": 179,
+      "tags": [
+        { "name": "SAO", "kind": "series", "g": 291, "r": 91 },
+        {
+          "name": "ソードアート・オンライン",
+          "kind": "series",
+          "g": 252,
+          "r": 41
+        },
+        { "name": "結城明日奈", "kind": "char", "g": 42, "r": 13 },
+        { "name": "アスナ", "kind": "char", "g": 24, "r": 14 },
+        { "name": "桐ヶ谷直葉", "kind": "char", "g": 11, "r": 12 },
+        { "name": "シノン", "kind": "char", "g": 8, "r": 8 }
+      ]
+    },
+    {
+      "title": "ボーカロイド",
+      "g": 660,
+      "r": 60,
+      "tags": [
+        { "name": "VOCALOID", "kind": "series", "g": 24, "r": 12 },
+        { "name": "ボーカロイド", "kind": "series", "g": 18, "r": 13 },
+        { "name": "Vocaloid", "kind": "series", "g": 16, "r": 1 },
+        { "name": "初音ミク", "kind": "char", "g": 557, "r": 29 },
+        { "name": "鏡音リン", "kind": "char", "g": 22, "r": 3 },
+        { "name": "Hatsune Miku", "kind": "char", "g": 23, "r": 2 }
+      ]
+    },
+    {
+      "title": "原神",
+      "g": 413,
+      "r": 195,
+      "tags": [
+        { "name": "原神", "kind": "series", "g": 276, "r": 124 },
+        { "name": "GenshinImpact", "kind": "series", "g": 7, "r": 29 },
+        { "name": "蛍(原神)", "kind": "char", "g": 51, "r": 11 },
+        { "name": "甘雨", "kind": "char", "g": 13, "r": 11 },
+        { "name": "フリーナ", "kind": "char", "g": 21, "r": 2 },
+        { "name": "胡桃(原神)", "kind": "char", "g": 19, "r": 3 },
+        { "name": "雷電将軍", "kind": "char", "g": 15, "r": 6 },
+        { "name": "エウルア", "kind": "char", "g": 11, "r": 9 }
+      ]
+    },
+    {
+      "title": "ブルーアーカイブ",
+      "g": 273,
+      "r": 249,
+      "tags": [
+        { "name": "ブルアカ", "kind": "series", "g": 102, "r": 130 },
+        { "name": "BlueArchive", "kind": "series", "g": 7, "r": 57 },
+        { "name": "津々見りのは", "kind": "char", "g": 135, "r": 13 },
+        { "name": "早瀬ユウカ", "kind": "char", "g": 13, "r": 10 },
+        { "name": "伊落マリー", "kind": "char", "g": 6, "r": 14 },
+        { "name": "小鳥遊ホシノ", "kind": "char", "g": 8, "r": 11 },
+        { "name": "春原ココナ", "kind": "char", "g": 2, "r": 14 }
+      ]
+    },
+    {
+      "title": "ウマ娘 プリティーダービー",
+      "g": 467,
+      "r": 11,
+      "tags": [
+        {
+          "name": "ウマ娘プリティーダービー",
+          "kind": "series",
+          "g": 272,
+          "r": 2
+        },
+        { "name": "サイレンススズカ", "kind": "char", "g": 151, "r": 0 },
+        { "name": "メジロドーベル", "kind": "char", "g": 20, "r": 0 },
+        { "name": "トウカイテイオー", "kind": "char", "g": 9, "r": 9 },
+        { "name": "ダイワスカーレット", "kind": "char", "g": 15, "r": 0 }
+      ]
+    },
+    {
+      "title": "デッドオアアライブ",
+      "g": 386,
+      "r": 58,
+      "tags": [
+        { "name": "DOA", "kind": "series", "g": 197, "r": 37 },
+        { "name": "デッドオアアライブ", "kind": "series", "g": 189, "r": 21 }
+      ]
+    },
+    {
+      "title": "閃乱カグラ",
+      "g": 370,
+      "r": 33,
+      "tags": [
+        { "name": "閃乱カグラ", "kind": "series", "g": 306, "r": 31 },
+        { "name": "雪泉", "kind": "char", "g": 64, "r": 2 }
+      ]
+    },
+    {
+      "title": "ラブライブ!",
+      "g": 247,
+      "r": 137,
+      "tags": [
+        { "name": "ラブライブ!", "kind": "series", "g": 163, "r": 85 },
+        { "name": "ラブライブ！", "kind": "series", "g": 26, "r": 25 },
+        { "name": "ラブライブ", "kind": "series", "g": 33, "r": 14 },
+        { "name": "矢澤にこ", "kind": "char", "g": 25, "r": 13 }
+      ]
+    },
+    {
+      "title": "とある科学の超電磁砲",
+      "g": 185,
+      "r": 153,
+      "tags": [
+        { "name": "とある科学の超電磁砲", "kind": "series", "g": 58, "r": 76 },
+        { "name": "御坂美琴", "kind": "char", "g": 37, "r": 31 },
+        { "name": "白井黒子", "kind": "char", "g": 30, "r": 14 },
+        { "name": "佐天涙子", "kind": "char", "g": 25, "r": 11 },
+        { "name": "初春飾利", "kind": "char", "g": 24, "r": 11 },
+        { "name": "食蜂操祈", "kind": "char", "g": 11, "r": 10 }
+      ]
+    },
+    {
+      "title": "To LOVEる -とらぶる-",
+      "g": 135,
+      "r": 197,
+      "tags": [
+        { "name": "ToLOVEる", "kind": "series", "g": 46, "r": 79 },
+        { "name": "Toloveる", "kind": "series", "g": 14, "r": 17 },
+        { "name": "結城美柑", "kind": "char", "g": 27, "r": 29 },
+        { "name": "古手川唯", "kind": "char", "g": 16, "r": 32 },
+        { "name": "金色の闇", "kind": "char", "g": 13, "r": 17 },
+        {
+          "name": "ララ・サタリン・デビルーク",
+          "kind": "char",
+          "g": 14,
+          "r": 13
+        },
+        { "name": "西連寺春菜", "kind": "char", "g": 5, "r": 10 }
+      ]
+    },
+    {
+      "title": "ポケットモンスター",
+      "g": 177,
+      "r": 141,
+      "tags": [
+        { "name": "ポケモン", "kind": "series", "g": 117, "r": 106 },
+        { "name": "ポケットモンスター", "kind": "series", "g": 60, "r": 35 }
+      ]
+    },
+    {
+      "title": "アイドルマスター シャイニーカラーズ",
+      "g": 185,
+      "r": 132,
+      "tags": [
+        {
+          "name": "アイドルマスターシャイニーカラーズ",
+          "kind": "series",
+          "g": 54,
+          "r": 53
+        },
+        { "name": "シャニマス", "kind": "series", "g": 53, "r": 28 },
+        { "name": "黛冬優子", "kind": "char", "g": 27, "r": 14 },
+        { "name": "月岡恋鐘", "kind": "char", "g": 20, "r": 7 },
+        { "name": "樋口円香", "kind": "char", "g": 13, "r": 12 },
+        { "name": "桑山千雪", "kind": "char", "g": 9, "r": 10 },
+        { "name": "小宮果穂", "kind": "char", "g": 9, "r": 8 }
+      ]
+    },
+    {
+      "title": "Fate/Grand Order",
+      "g": 209,
+      "r": 105,
+      "tags": [
+        { "name": "Fate/GrandOrder", "kind": "series", "g": 22, "r": 23 },
+        { "name": "巴御前", "kind": "char", "g": 159, "r": 19 },
+        { "name": "アストルフォ", "kind": "char", "g": 4, "r": 43 },
+        { "name": "ジャンヌ・オルタ", "kind": "char", "g": 17, "r": 7 },
+        { "name": "マシュ・キリエライト", "kind": "char", "g": 7, "r": 13 }
+      ]
+    },
+    {
+      "title": "アイドルマスター シンデレラガールズ",
+      "g": 100,
+      "r": 213,
+      "tags": [
+        {
+          "name": "アイドルマスターシンデレラガールズ",
+          "kind": "series",
+          "g": 78,
+          "r": 165
+        },
+        { "name": "姫崎莉波", "kind": "char", "g": 5, "r": 15 },
+        { "name": "櫻井桃華", "kind": "char", "g": 5, "r": 13 },
+        { "name": "佐々木千枝", "kind": "char", "g": 0, "r": 17 },
+        { "name": "本田未央", "kind": "char", "g": 12, "r": 3 }
+      ]
+    },
+    {
+      "title": "ご注文はうさぎですか?",
+      "g": 202,
+      "r": 87,
+      "tags": [
+        { "name": "ごちうさ", "kind": "series", "g": 125, "r": 39 },
+        { "name": "ご注文はうさぎですか?", "kind": "series", "g": 26, "r": 17 },
+        { "name": "ご注文はうさぎですか？", "kind": "series", "g": 10, "r": 7 },
+        { "name": "香風智乃", "kind": "char", "g": 22, "r": 16 },
+        { "name": "保登心愛", "kind": "char", "g": 19, "r": 8 }
+      ]
+    },
+    {
+      "title": "艦隊これくしょん -艦これ-",
+      "g": 127,
+      "r": 140,
+      "tags": [
+        { "name": "艦これ", "kind": "series", "g": 67, "r": 59 },
+        { "name": "艦隊これくしょん", "kind": "series", "g": 32, "r": 62 },
+        { "name": "鹿島", "kind": "char", "g": 8, "r": 19 },
+        { "name": "白露", "kind": "char", "g": 20, "r": 0 }
+      ]
+    },
+    {
+      "title": "アイドルマスター",
+      "g": 151,
+      "r": 78,
+      "tags": [
+        { "name": "アイマス", "kind": "series", "g": 25, "r": 34 },
+        { "name": "如月千早", "kind": "char", "g": 40, "r": 16 },
+        { "name": "天海春香", "kind": "char", "g": 37, "r": 17 },
+        { "name": "星井美希", "kind": "char", "g": 33, "r": 7 },
+        { "name": "四条貴音", "kind": "char", "g": 16, "r": 4 }
+      ]
+    },
+    {
+      "title": "やはり俺の青春ラブコメはまちがっている。",
+      "g": 135,
+      "r": 75,
+      "tags": [
+        { "name": "俺ガイル", "kind": "series", "g": 75, "r": 36 },
+        {
+          "name": "やはり俺の青春ラブコメはまちがっている。",
+          "kind": "series",
+          "g": 4,
+          "r": 16
+        },
+        { "name": "雪ノ下雪乃", "kind": "char", "g": 36, "r": 11 },
+        { "name": "由比ヶ浜結衣", "kind": "char", "g": 20, "r": 12 }
+      ]
+    },
+    {
+      "title": "ガールズ&パンツァー",
+      "g": 43,
+      "r": 161,
+      "tags": [
+        { "name": "ガールズ&パンツァー", "kind": "series", "g": 6, "r": 146 },
+        { "name": "ガルパン", "kind": "series", "g": 15, "r": 11 },
+        { "name": "カチューシャ", "kind": "char", "g": 22, "r": 4 }
+      ]
+    },
+    {
+      "title": "美少女戦士セーラームーン",
+      "g": 118,
+      "r": 86,
+      "tags": [
+        {
+          "name": "美少女戦士セーラームーン",
+          "kind": "series",
+          "g": 33,
+          "r": 28
+        },
+        { "name": "セーラームーン", "kind": "series", "g": 23, "r": 19 },
+        { "name": "セーラー戦士", "kind": "series", "g": 20, "r": 6 },
+        { "name": "セーラーヴィーナス", "kind": "char", "g": 12, "r": 9 },
+        { "name": "セーラーマーキュリー", "kind": "char", "g": 8, "r": 11 },
+        { "name": "セーラージュピター", "kind": "char", "g": 10, "r": 8 },
+        { "name": "セーラーマーズ", "kind": "char", "g": 12, "r": 5 }
+      ]
+    },
+    {
+      "title": "リコリス・リコイル",
+      "g": 61,
+      "r": 125,
+      "tags": [
+        { "name": "リコリス・リコイル", "kind": "series", "g": 26, "r": 62 },
+        { "name": "リコリコ", "kind": "series", "g": 7, "r": 22 },
+        { "name": "錦木千束", "kind": "char", "g": 22, "r": 31 },
+        { "name": "井ノ上たきな", "kind": "char", "g": 6, "r": 10 }
+      ]
+    },
+    {
+      "title": "にじさんじ",
+      "g": 89,
+      "r": 95,
+      "tags": [
+        { "name": "にじさんじ", "kind": "series", "g": 62, "r": 78 },
+        { "name": "星川サラ", "kind": "char", "g": 27, "r": 17 }
+      ]
+    },
+    {
+      "title": "勝利の女神:NIKKE",
+      "g": 39,
+      "r": 133,
+      "tags": [
+        { "name": "NIKKE", "kind": "series", "g": 31, "r": 121 },
+        { "name": "勝利の女神:NIKKE", "kind": "series", "g": 8, "r": 12 }
+      ]
+    },
+    {
+      "title": "五等分の花嫁",
+      "g": 116,
+      "r": 55,
+      "tags": [
+        { "name": "五等分の花嫁", "kind": "series", "g": 35, "r": 24 },
+        { "name": "中野二乃", "kind": "char", "g": 19, "r": 7 },
+        { "name": "中野三玖", "kind": "char", "g": 19, "r": 4 },
+        { "name": "中野四葉", "kind": "char", "g": 16, "r": 6 },
+        { "name": "中野一花", "kind": "char", "g": 14, "r": 8 },
+        { "name": "中野五月", "kind": "char", "g": 13, "r": 6 }
+      ]
+    },
+    {
+      "title": "機動戦士ガンダム",
+      "g": 137,
+      "r": 24,
+      "tags": [
+        { "name": "ガンダム", "kind": "series", "g": 88, "r": 19 },
+        { "name": "機動戦士ガンダム", "kind": "series", "g": 31, "r": 3 },
+        { "name": "セイラ・マス", "kind": "char", "g": 18, "r": 2 }
+      ]
+    },
+    {
+      "title": "ラブライブ!サンシャイン!!",
+      "g": 110,
+      "r": 50,
+      "tags": [
+        {
+          "name": "ラブライブ!サンシャイン!!",
+          "kind": "series",
+          "g": 86,
+          "r": 42
+        },
+        { "name": "黒澤ルビィ", "kind": "char", "g": 24, "r": 8 }
+      ]
+    },
+    {
+      "title": "ゼンレスゾーンゼロ",
+      "g": 26,
+      "r": 113,
+      "tags": [
+        { "name": "ゼンレスゾーンゼロ", "kind": "series", "g": 14, "r": 60 },
+        { "name": "ゼンゼロ", "kind": "series", "g": 9, "r": 39 },
+        { "name": "ZenlessZoneZero", "kind": "series", "g": 3, "r": 14 }
+      ]
+    },
+    {
+      "title": "葬送のフリーレン",
+      "g": 69,
+      "r": 70,
+      "tags": [
+        { "name": "葬送のフリーレン", "kind": "series", "g": 30, "r": 37 },
+        { "name": "フリーレン", "kind": "char", "g": 26, "r": 14 },
+        { "name": "フェルン", "kind": "char", "g": 13, "r": 19 }
+      ]
+    },
+    {
+      "title": "鳴潮",
+      "g": 38,
+      "r": 100,
+      "tags": [{ "name": "鳴潮", "kind": "series", "g": 38, "r": 100 }]
+    },
+    {
+      "title": "魔法少女まどか☆マギカ",
+      "g": 71,
+      "r": 63,
+      "tags": [
+        { "name": "魔法少女まどか☆マギカ", "kind": "series", "g": 25, "r": 43 },
+        { "name": "暁美ほむら", "kind": "char", "g": 17, "r": 8 },
+        { "name": "巴マミ", "kind": "char", "g": 16, "r": 6 },
+        { "name": "鹿目まどか", "kind": "char", "g": 13, "r": 6 }
+      ]
+    },
+    {
+      "title": "新世紀エヴァンゲリオン",
+      "g": 65,
+      "r": 62,
+      "tags": [
+        {
+          "name": "新世紀エヴァンゲリオン",
+          "kind": "series",
+          "g": 20,
+          "r": 21
+        },
+        { "name": "エヴァンゲリオン", "kind": "series", "g": 13, "r": 19 },
+        { "name": "エヴァ", "kind": "series", "g": 8, "r": 8 },
+        { "name": "綾波レイ", "kind": "char", "g": 14, "r": 7 },
+        { "name": "惣流・アスカ・ラングレー", "kind": "char", "g": 10, "r": 7 }
+      ]
+    },
+    {
+      "title": "アズールレーン",
+      "g": 40,
+      "r": 82,
+      "tags": [{ "name": "アズールレーン", "kind": "series", "g": 40, "r": 82 }]
+    },
+    {
+      "title": "けいおん!",
+      "g": 45,
+      "r": 52,
+      "tags": [
+        { "name": "けいおん！", "kind": "series", "g": 14, "r": 42 },
+        { "name": "けいおん!", "kind": "series", "g": 14, "r": 7 },
+        { "name": "平沢唯", "kind": "char", "g": 17, "r": 3 }
+      ]
+    },
+    {
+      "title": "To LOVEる -とらぶる- ダークネス",
+      "g": 44,
+      "r": 52,
+      "tags": [
+        { "name": "ToLOVEるダークネス", "kind": "series", "g": 44, "r": 52 }
+      ]
+    },
+    {
+      "title": "ドラゴンクエスト",
+      "g": 57,
+      "r": 37,
+      "tags": [
+        { "name": "ドラクエ", "kind": "series", "g": 28, "r": 25 },
+        { "name": "ドラゴンクエスト", "kind": "series", "g": 29, "r": 12 }
+      ]
+    },
+    {
+      "title": "涼宮ハルヒの憂鬱",
+      "g": 20,
+      "r": 68,
+      "tags": [
+        { "name": "涼宮ハルヒの憂鬱", "kind": "series", "g": 12, "r": 57 },
+        { "name": "長門有希", "kind": "char", "g": 8, "r": 11 }
+      ]
+    },
+    {
+      "title": "ライザのアトリエ",
+      "g": 50,
+      "r": 32,
+      "tags": [
+        { "name": "ライザのアトリエ", "kind": "series", "g": 26, "r": 18 },
+        { "name": "ライザリン・シュタウト", "kind": "char", "g": 24, "r": 14 }
+      ]
+    },
+    {
+      "title": "Fate/stay night",
+      "g": 42,
+      "r": 40,
+      "tags": [
+        { "name": "遠坂凛", "kind": "char", "g": 15, "r": 10 },
+        {
+          "name": "イリヤスフィール・フォン・アインツベルン",
+          "kind": "char",
+          "g": 6,
+          "r": 16
+        },
+        { "name": "間桐桜", "kind": "char", "g": 12, "r": 7 },
+        { "name": "アルトリア・ペンドラゴン", "kind": "char", "g": 9, "r": 7 }
+      ]
+    },
+    {
+      "title": "ONE PIECE",
+      "g": 19,
+      "r": 54,
+      "tags": [
+        { "name": "ONEPIECE", "kind": "series", "g": 4, "r": 12 },
+        { "name": "ナミ", "kind": "char", "g": 11, "r": 13 },
+        { "name": "ボア・ハンコック", "kind": "char", "g": 4, "r": 14 },
+        { "name": "ハンコック", "kind": "char", "g": 0, "r": 15 }
+      ]
+    },
+    {
+      "title": "その着せ替え人形は恋をする",
+      "g": 56,
+      "r": 16,
+      "tags": [
+        {
+          "name": "その着せ替え人形は恋をする",
+          "kind": "series",
+          "g": 26,
+          "r": 8
+        },
+        { "name": "喜多川海夢", "kind": "char", "g": 30, "r": 8 }
+      ]
+    },
+    {
+      "title": "グランブルーファンタジー",
+      "g": 60,
+      "r": 12,
+      "tags": [
+        {
+          "name": "グランブルーファンタジー",
+          "kind": "series",
+          "g": 31,
+          "r": 7
+        },
+        { "name": "グラブル", "kind": "series", "g": 29, "r": 5 }
+      ]
+    },
+    {
+      "title": "学園アイドルマスター",
+      "g": 22,
+      "r": 49,
+      "tags": [
+        { "name": "学園アイドルマスター", "kind": "series", "g": 13, "r": 43 },
+        { "name": "学マス", "kind": "series", "g": 9, "r": 6 }
+      ]
+    },
+    {
+      "title": "名探偵コナン",
+      "g": 27,
+      "r": 44,
+      "tags": [
+        { "name": "名探偵コナン", "kind": "series", "g": 18, "r": 29 },
+        { "name": "毛利蘭", "kind": "char", "g": 9, "r": 15 }
+      ]
+    },
+    {
+      "title": "この素晴らしい世界に祝福を！",
+      "g": 34,
+      "r": 35,
+      "tags": [
+        {
+          "name": "この素晴らしい世界に祝福を！",
+          "kind": "series",
+          "g": 15,
+          "r": 12
+        },
+        { "name": "このすば", "kind": "series", "g": 7, "r": 16 },
+        { "name": "めぐみん", "kind": "char", "g": 12, "r": 7 }
+      ]
+    },
+    {
+      "title": "ドラゴンボール",
+      "g": 37,
+      "r": 30,
+      "tags": [{ "name": "ドラゴンボール", "kind": "series", "g": 37, "r": 30 }]
+    },
+    {
+      "title": "Re:ゼロから始める異世界生活",
+      "g": 34,
+      "r": 33,
+      "tags": [
+        { "name": "リゼロ", "kind": "series", "g": 7, "r": 20 },
+        {
+          "name": "Re:ゼロから始める異世界生活",
+          "kind": "series",
+          "g": 14,
+          "r": 7
+        },
+        { "name": "レム", "kind": "char", "g": 13, "r": 6 }
+      ]
+    },
+    {
+      "title": "遊☆戯☆王",
+      "g": 41,
+      "r": 25,
+      "tags": [
+        { "name": "遊戯王", "kind": "series", "g": 32, "r": 19 },
+        { "name": "ブラックマジシャンガール", "kind": "char", "g": 9, "r": 6 }
+      ]
+    },
+    {
+      "title": "Fateシリーズ",
+      "g": 17,
+      "r": 49,
+      "tags": [
+        { "name": "fate", "kind": "series", "g": 4, "r": 34 },
+        { "name": "Fate", "kind": "series", "g": 13, "r": 15 }
+      ]
+    },
+    {
+      "title": "らき☆すた",
+      "g": 18,
+      "r": 47,
+      "tags": [{ "name": "らき☆すた", "kind": "series", "g": 18, "r": 47 }]
+    },
+    {
+      "title": "対魔忍",
+      "g": 30,
+      "r": 31,
+      "tags": [{ "name": "対魔忍", "kind": "series", "g": 30, "r": 31 }]
+    },
+    {
+      "title": "食戟のソーマ",
+      "g": 12,
+      "r": 43,
+      "tags": [{ "name": "食戟のソーマ", "kind": "series", "g": 12, "r": 43 }]
+    },
+    {
+      "title": "崩壊：スターレイル",
+      "g": 11,
+      "r": 43,
+      "tags": [
+        { "name": "崩壊スターレイル", "kind": "series", "g": 11, "r": 43 }
+      ]
+    },
+    {
+      "title": "僕のヒーローアカデミア",
+      "g": 13,
+      "r": 38,
+      "tags": [
+        {
+          "name": "僕のヒーローアカデミア",
+          "kind": "series",
+          "g": 13,
+          "r": 22
+        },
+        { "name": "ヒロアカ", "kind": "series", "g": 0, "r": 16 }
+      ]
+    },
+    {
+      "title": "ファイナルファンタジーVII",
+      "g": 13,
+      "r": 37,
+      "tags": [
+        { "name": "ティファ", "kind": "char", "g": 5, "r": 29 },
+        { "name": "ティファ・ロックハート", "kind": "char", "g": 8, "r": 8 }
+      ]
+    },
+    {
+      "title": "ウルトラマン",
+      "g": 39,
+      "r": 10,
+      "tags": [{ "name": "ウルトラマン", "kind": "series", "g": 39, "r": 10 }]
+    },
+    {
+      "title": "ファイナルファンタジー",
+      "g": 32,
+      "r": 16,
+      "tags": [
+        {
+          "name": "ファイナルファンタジー",
+          "kind": "series",
+          "g": 21,
+          "r": 11
+        },
+        { "name": "FF", "kind": "series", "g": 11, "r": 5 }
+      ]
+    },
+    {
+      "title": "アークナイツ",
+      "g": 30,
+      "r": 17,
+      "tags": [
+        { "name": "アークナイツ", "kind": "series", "g": 8, "r": 16 },
+        { "name": "バグパイプ", "kind": "char", "g": 22, "r": 1 }
+      ]
+    },
+    {
+      "title": "きんいろモザイク",
+      "g": 8,
+      "r": 38,
+      "tags": [
+        { "name": "きんいろモザイク", "kind": "series", "g": 8, "r": 38 }
+      ]
+    },
+    {
+      "title": "鬼滅の刃",
+      "g": 20,
+      "r": 25,
+      "tags": [{ "name": "鬼滅の刃", "kind": "series", "g": 20, "r": 25 }]
+    },
+    {
+      "title": "ストリートファイター",
+      "g": 29,
+      "r": 16,
+      "tags": [
+        { "name": "ストリートファイター", "kind": "series", "g": 13, "r": 8 },
+        { "name": "春麗", "kind": "char", "g": 16, "r": 8 }
+      ]
+    },
+    {
+      "title": "THE IDOLM@STER CINDERELLA GIRLS",
+      "g": 16,
+      "r": 29,
+      "tags": [
+        { "name": "橘ありす", "kind": "char", "g": 4, "r": 19 },
+        { "name": "島村卯月", "kind": "char", "g": 12, "r": 10 }
+      ]
+    },
+    {
+      "title": "∀ガンダム",
+      "g": 43,
+      "r": 1,
+      "tags": [{ "name": "∀ガンダム", "kind": "series", "g": 43, "r": 1 }]
+    },
+    {
+      "title": "ペルソナ",
+      "g": 33,
+      "r": 10,
+      "tags": [{ "name": "ペルソナ", "kind": "series", "g": 33, "r": 10 }]
+    },
+    {
+      "title": "プリキュア",
+      "g": 14,
+      "r": 27,
+      "tags": [
+        { "name": "名探偵プリキュア", "kind": "series", "g": 14, "r": 27 }
+      ]
+    },
+    {
+      "title": "とある魔術の禁書目録",
+      "g": 24,
+      "r": 16,
+      "tags": [
+        { "name": "とある魔術の禁書目録", "kind": "series", "g": 24, "r": 16 }
+      ]
+    },
+    {
+      "title": "コードギアス",
+      "g": 18,
+      "r": 21,
+      "tags": [{ "name": "コードギアス", "kind": "series", "g": 18, "r": 21 }]
+    },
+    {
+      "title": "アマガミ",
+      "g": 14,
+      "r": 25,
+      "tags": [{ "name": "アマガミ", "kind": "series", "g": 14, "r": 25 }]
+    },
+    {
+      "title": "アイドルマスター ミリオンライブ!",
+      "g": 23,
+      "r": 16,
+      "tags": [
+        {
+          "name": "アイドルマスターミリオンライブ",
+          "kind": "series",
+          "g": 23,
+          "r": 16
+        }
+      ]
+    },
+    {
+      "title": "ハイスクールD×D",
+      "g": 11,
+      "r": 26,
+      "tags": [
+        { "name": "ハイスクールD×D", "kind": "series", "g": 7, "r": 14 },
+        { "name": "リアス・グレモリー", "kind": "char", "g": 4, "r": 12 }
+      ]
+    },
+    {
+      "title": "バイオハザード",
+      "g": 31,
+      "r": 4,
+      "tags": [{ "name": "バイオハザード", "kind": "series", "g": 31, "r": 4 }]
+    },
+    {
+      "title": "らんま1/2",
+      "g": 3,
+      "r": 31,
+      "tags": [{ "name": "らんま1/2", "kind": "series", "g": 3, "r": 31 }]
+    },
+    {
+      "title": "SPY×FAMILY",
+      "g": 7,
+      "r": 27,
+      "tags": [
+        { "name": "スパイファミリー", "kind": "series", "g": 3, "r": 13 },
+        { "name": "ヨル・フォージャー", "kind": "char", "g": 4, "r": 14 }
+      ]
+    },
+    {
+      "title": "カードキャプターさくら",
+      "g": 6,
+      "r": 28,
+      "tags": [
+        { "name": "カードキャプターさくら", "kind": "series", "g": 4, "r": 13 },
+        { "name": "木之本桜", "kind": "char", "g": 2, "r": 15 }
+      ]
+    },
+    {
+      "title": "けものフレンズ",
+      "g": 26,
+      "r": 6,
+      "tags": [{ "name": "けものフレンズ", "kind": "series", "g": 26, "r": 6 }]
+    },
+    {
+      "title": "ドラえもん",
+      "g": 26,
+      "r": 4,
+      "tags": [{ "name": "ドラえもん", "kind": "series", "g": 26, "r": 4 }]
+    },
+    {
+      "title": "THE KING OF FIGHTERS",
+      "g": 12,
+      "r": 14,
+      "tags": [{ "name": "KOF", "kind": "series", "g": 12, "r": 14 }]
+    },
+    {
+      "title": "BLEACH",
+      "g": 10,
+      "r": 16,
+      "tags": [{ "name": "BLEACH", "kind": "series", "g": 10, "r": 16 }]
+    },
+    {
+      "title": "かぐや様は告らせたい",
+      "g": 6,
+      "r": 18,
+      "tags": [
+        { "name": "かぐや様は告らせたい", "kind": "series", "g": 6, "r": 18 }
+      ]
+    },
+    {
+      "title": "ゆるキャン△",
+      "g": 18,
+      "r": 5,
+      "tags": [{ "name": "ゆるキャン△", "kind": "series", "g": 18, "r": 5 }]
+    },
+    {
+      "title": "おジャ魔女どれみ",
+      "g": 6,
+      "r": 16,
+      "tags": [
+        { "name": "おジャ魔女どれみ", "kind": "series", "g": 6, "r": 16 }
+      ]
+    },
+    {
+      "title": "ワンパンマン",
+      "g": 8,
+      "r": 12,
+      "tags": [{ "name": "ワンパンマン", "kind": "series", "g": 8, "r": 12 }]
+    },
+    {
+      "title": "ヤニねこ",
+      "g": 12,
+      "r": 8,
+      "tags": [{ "name": "ヤニねこ", "kind": "series", "g": 12, "r": 8 }]
+    },
+    {
+      "title": "【推しの子】",
+      "g": 10,
+      "r": 9,
+      "tags": [{ "name": "推しの子", "kind": "series", "g": 10, "r": 9 }]
+    },
+    {
+      "title": "プリンセスコネクト！Re:Dive",
+      "g": 0,
+      "r": 19,
+      "tags": [{ "name": "プリコネ", "kind": "series", "g": 0, "r": 19 }]
+    },
+    {
+      "title": "チェンソーマン",
+      "g": 12,
+      "r": 7,
+      "tags": [{ "name": "チェンソーマン", "kind": "series", "g": 12, "r": 7 }]
+    },
+    {
+      "title": "GUILTY GEAR",
+      "g": 7,
+      "r": 12,
+      "tags": [{ "name": "ギルティギア", "kind": "series", "g": 7, "r": 12 }]
+    },
+    {
+      "title": "呪術廻戦",
+      "g": 17,
+      "r": 1,
+      "tags": [{ "name": "呪術廻戦", "kind": "series", "g": 17, "r": 1 }]
+    },
+    {
+      "title": "仮面ライダーシリーズ",
+      "g": 18,
+      "r": 0,
+      "tags": [{ "name": "仮面ライダー", "kind": "series", "g": 18, "r": 0 }]
+    },
+    {
+      "title": "NARUTO",
+      "g": 3,
+      "r": 15,
+      "tags": [{ "name": "NARUTO", "kind": "series", "g": 3, "r": 15 }]
+    },
+    {
+      "title": "俺の妹がこんなに可愛いわけがない",
+      "g": 8,
+      "r": 9,
+      "tags": [
+        {
+          "name": "俺の妹がこんなに可愛いわけがない",
+          "kind": "series",
+          "g": 8,
+          "r": 9
+        }
+      ]
+    },
+    {
+      "title": "ルパン三世",
+      "g": 17,
+      "r": 0,
+      "tags": [{ "name": "ルパン三世", "kind": "series", "g": 17, "r": 0 }]
+    },
+    {
+      "title": "CLANNAD",
+      "g": 7,
+      "r": 10,
+      "tags": [{ "name": "CLANNAD", "kind": "series", "g": 7, "r": 10 }]
+    },
+    {
+      "title": "機動戦艦ナデシコ",
+      "g": 10,
+      "r": 6,
+      "tags": [
+        { "name": "機動戦艦ナデシコ", "kind": "series", "g": 10, "r": 6 }
+      ]
+    },
+    {
+      "title": "新選組",
+      "g": 16,
+      "r": 0,
+      "tags": [{ "name": "新選組", "kind": "series", "g": 16, "r": 0 }]
+    },
+    {
+      "title": "ゲゲゲの鬼太郎",
+      "g": 10,
+      "r": 6,
+      "tags": [{ "name": "ゲゲゲの鬼太郎", "kind": "series", "g": 10, "r": 6 }]
+    },
+    {
+      "title": "時々ボソッとロシア語でデレる隣のアーリャさん",
+      "g": 4,
+      "r": 11,
+      "tags": [
+        {
+          "name": "時々ボソッとロシア語でデレる隣のアーリャさん",
+          "kind": "series",
+          "g": 4,
+          "r": 11
+        }
+      ]
+    },
+    {
+      "title": "ダンジョンに出会いを求めるのは間違っているだろうか",
+      "g": 2,
+      "r": 13,
+      "tags": [{ "name": "ダンまち", "kind": "series", "g": 2, "r": 13 }]
+    },
+    {
+      "title": "サムライスピリッツ",
+      "g": 3,
+      "r": 12,
+      "tags": [
+        { "name": "サムライスピリッツ", "kind": "series", "g": 3, "r": 12 }
+      ]
+    }
+  ]
+}

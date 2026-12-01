@@ -71,6 +71,10 @@ type Gesture = {
   isMoved: boolean
   /** 画像の外（背景）を押した */
   isOnBackground: boolean
+  /** 画像そのものを押した（1 回のタップ・クリックで拡大・ボタンの表示を切り替える） */
+  isOnImage: boolean
+  /** マウスで押した（指ではない） */
+  isMouse: boolean
   startDistance?: number
   startMidpoint?: { x: number; y: number }
 }
@@ -365,6 +369,8 @@ export function ImagesPreview(props: Props): React.ReactNode {
         isMulti: true,
         isMoved: true,
         isOnBackground: false,
+        isOnImage: false,
+        isMouse: false,
       }
     } else if (points.length === 1) {
       gestureRef.current = {
@@ -375,6 +381,8 @@ export function ImagesPreview(props: Props): React.ReactNode {
         isMulti,
         isMoved: previous?.isMoved ?? false,
         isOnBackground: previous?.isOnBackground ?? false,
+        isOnImage: previous?.isOnImage ?? false,
+        isMouse: previous?.isMouse ?? false,
       }
     } else {
       gestureRef.current = null
@@ -410,6 +418,8 @@ export function ImagesPreview(props: Props): React.ReactNode {
         isMulti: false,
         isMoved: false,
         isOnBackground: e.target === e.currentTarget,
+        isOnImage: e.target === imgRef.current,
+        isMouse: e.pointerType === "mouse",
       }
     } else {
       restartGesture(true)
@@ -533,8 +543,12 @@ export function ImagesPreview(props: Props): React.ReactNode {
     }
 
     lastTapRef.current = { time: Date.now(), ...point }
-    // 1 回だけのタップは、2 回目が来ないのを待ってから扱う（背景なら閉じる・隠したボタンを戻す）
+    // 1 回だけのタップは、2 回目が来ないのを待ってから扱う（背景なら閉じる・隠したボタンを戻す・
+    // 画像ならマウスは拡大縮小（カーソルの虫眼鏡のとおり）、指はボタンの表示を切り替える。
+    // 画像を 1 回押しても何も起きず、Clarity の「反応しないクリック」の最多だった）
     const isOnBackground = gesture.isOnBackground
+    const isOnImage = gesture.isOnImage
+    const isMouse = gesture.isMouse
     if (singleTapTimerRef.current !== null) {
       clearTimeout(singleTapTimerRef.current)
     }
@@ -542,6 +556,14 @@ export function ImagesPreview(props: Props): React.ReactNode {
       singleTapTimerRef.current = null
       if (isControlsHidden) {
         setIsControlsHidden(false)
+        return
+      }
+      if (isOnImage && isMouse) {
+        toggleZoomAt(point)
+        return
+      }
+      if (isOnImage && viewRef.current.scale <= 1) {
+        setIsControlsHidden(true)
         return
       }
       if (isOnBackground && viewRef.current.scale <= 1) {
@@ -1007,6 +1029,9 @@ export function ImagesPreview(props: Props): React.ReactNode {
                   if (url === props.thumbnailUrl) setIsMainImageLoaded(true)
                   markStageImageReady(url)
                 }}
+                // 閲覧ページは最初の操作まで hydration しないので、その前のタップは何も起きなかった
+                // （Clarity の「反応しないクリック」）。hydration の後に押し直す（app/lib/replay-pending-click.ts）
+                data-replay-click=""
                 onTouchStart={handleMainTouchStart}
                 onMouseUp={handleMainMouseUp}
                 onMouseDown={handleMainMouseDown}
@@ -1116,6 +1141,9 @@ export function ImagesPreview(props: Props): React.ReactNode {
                   }
                   setIsMainImageLoaded(true)
                 }}
+                // 閲覧ページは最初の操作まで hydration しないので、その前のタップは何も起きなかった
+                // （Clarity の「反応しないクリック」）。hydration の後に押し直す（app/lib/replay-pending-click.ts）
+                data-replay-click=""
                 onTouchStart={handleMainTouchStart}
                 onMouseUp={handleMainMouseUp}
                 onMouseDown={handleMainMouseDown}

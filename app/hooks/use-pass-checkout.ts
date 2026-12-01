@@ -14,10 +14,19 @@ import {
   getCheckoutLocale,
   rememberCheckoutLocale,
 } from "~/utils/checkout-locale"
+import {
+  type CheckoutResume,
+  rememberCheckoutResume,
+} from "~/utils/generation-perk"
 import { trackFunnelEvent } from "~/utils/track-funnel-event"
 import { trackGrowthEvent } from "~/utils/track-growth-event"
 
 export type CheckoutPassType = "LITE" | "STANDARD" | "PREMIUM"
+
+type CheckoutOptions = {
+  /** 止められた操作から決済へ進んだとき: 決済後にその画面へ戻す（/plus/success が読む） */
+  resume?: Omit<CheckoutResume, "at"> | null
+}
 
 /**
  * プランの決済画面（Stripe）へ移る
@@ -40,6 +49,7 @@ export function usePassCheckout() {
   const startCheckout = async (
     passType: CheckoutPassType,
     interval: BillingInterval = "month",
+    options: CheckoutOptions = {},
   ) => {
     if (!hasViewerRequestSession()) {
       toastLoginRequired()
@@ -62,6 +72,7 @@ export function usePassCheckout() {
       }
       trackFunnelEvent("begin_checkout", { item: passType, interval })
       rememberCheckoutLocale()
+      rememberCheckoutResume(options.resume ?? null)
       window.location.assign(url)
     } catch (error) {
       // 日本語ではエラーの文を出す
@@ -79,7 +90,7 @@ export function usePassCheckout() {
    * ライトの 7 日間無料お試しの決済画面へ移る（対象かどうかは最後にサーバーが決める。
    * 対象外だった場合は、初月半額の通常の決済へ進む）
    */
-  const startTrialCheckout = async () => {
+  const startTrialCheckout = async (options: CheckoutOptions = {}) => {
     if (!hasViewerRequestSession()) {
       toastLoginRequired()
       return
@@ -90,7 +101,7 @@ export function usePassCheckout() {
       if (result.kind === "ineligible") {
         toast(tl`無料お試しの対象外のため、初月半額の決済画面へ進みます。`)
         trackGrowthEvent("trial_ineligible", "checkout")
-        await startCheckout("LITE", "month")
+        await startCheckout("LITE", "month", options)
         return
       }
       if (result.kind === "error") {
@@ -104,6 +115,7 @@ export function usePassCheckout() {
         interval: "month",
       })
       rememberCheckoutLocale()
+      rememberCheckoutResume(options.resume ?? null)
       window.location.assign(result.url)
     } catch (_error) {
       toast(

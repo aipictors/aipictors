@@ -1,8 +1,9 @@
+import { recordTasteView } from "~/utils/local-taste"
 import { useLingui } from "@lingui/react/macro"
 import { useMutation, useQuery } from "@apollo/client/index"
 import { type FragmentOf, graphql } from "gql.tada"
 import { ChevronRightIcon } from "lucide-react"
-import { useContext, useMemo } from "react"
+import { useContext, useEffect, useMemo } from "react"
 import { CrossPlatformTooltip } from "~/components/cross-platform-tooltip"
 import { DlsiteAffiliateCard } from "~/components/sensitive/dlsite-affiliate-card"
 import { FollowSuggestions } from "~/components/user/follow-suggestions"
@@ -106,19 +107,24 @@ export function SensitiveWorkContainer(props: Props) {
   const { showDesktop } = useLayoutVariant()
 
   // コメントはブラウザで取る（全年齢の作品ページと同じ。ページの描画では取らない）。
-  // ログイン状態が分かる前に取ると未ログインとして返り、ミュート・ブロックした人のコメントがそのまま出る
+  // ログイン状態が分かる前に取ると未ログインとして返り、ミュート・ブロックした人のコメントがそのまま出る。
+  // 一度見た作品は前のコメントを先に出して取り直す（戻ったとき読み込み中の枠に縮んで、元の位置に戻した
+  // 下の一覧がコメントが届いてから画面ごと押し下げられていた。スマホの CLS）
   const { data: workCommentsRet, loading: isFetchingComments } = useQuery(
     workCommentsQuery,
     {
       skip: authContext.isLoading,
-      fetchPolicy: "network-only",
+      fetchPolicy: "cache-and-network",
       ssr: false,
       variables: {
         workId: props.post,
       },
     },
   )
-  const isLoadingComments = isFetchingComments || authContext.isLoading
+  // 前に読んだ分があれば取り直し中でも読み込み中の枠を出さない（0 件の作品で戻ると、読み込み中の枠が出てから縮んでいた）
+  const isLoadingComments =
+    (isFetchingComments && workCommentsRet === undefined) ||
+    authContext.isLoading
 
   const comments = workCommentsRet?.work?.comments ?? []
 
@@ -155,6 +161,14 @@ export function SensitiveWorkContainer(props: Props) {
   })
 
   const tags = work?.tagNames ?? []
+
+  // ログインしていない人の好み（この端末の中だけ。R18 は全年齢と別に数える。utils/local-taste.ts）
+  const tasteTagsKey = tags.join("\n")
+  // biome-ignore lint/correctness/useExhaustiveDependencies: tasteTagsKey で中身の変化を見ている
+  useEffect(() => {
+    if (!work?.id || authContext.isLoading || authContext.isLoggedIn) return
+    recordTasteView("R18", work.id, tags)
+  }, [work?.id, tasteTagsKey, authContext.isLoading, authContext.isLoggedIn])
 
   // 描画のたびに選び直すと「おすすめ」一覧の取得がやり直しになり、ページが大きくずれるので作品ごとに 1 回だけ選ぶ
   const tagsKey = tags.join("\n")
@@ -306,7 +320,9 @@ export function SensitiveWorkContainer(props: Props) {
               </div>
             )}
             {workForArticle.user && authContext.isLoggedIn && (
-              <WorkLazySection>
+              <WorkLazySection
+                rememberKey={`follow-suggestions:${workForArticle.user.id}`}
+              >
                 <FollowSuggestions
                   userId={workForArticle.user.id}
                   userName={workForArticle.user.name}

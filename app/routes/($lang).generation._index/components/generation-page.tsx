@@ -1,18 +1,20 @@
 import { GenerationModeSwitch } from "~/routes/($lang).generation._index/components/generation-mode-switch"
 import { useQuery } from "@apollo/client/index"
+import { PrefetchPageLinks, useLocation } from "@remix-run/react"
 import { graphql } from "gql.tada"
 import { jwtDecode } from "jwt-decode"
 import { useCallback, useContext, useEffect, useRef, useState } from "react"
 import text from "~/assets/terms.md?raw"
 import { AppLoadingPage } from "~/components/app/app-loading-page"
+import { CheckoutRecoveryDialog } from "~/components/checkout-recovery-dialog"
 import { AuthContext } from "~/contexts/auth-context"
-import { PrefetchPageLinks, useLocation } from "@remix-run/react"
 import { toLocalePathname, useNavigate } from "~/lib/app/locale-router"
-import { getPathLocale } from "~/utils/locale-path"
 import { GenerationAdvertisementView } from "~/routes/($lang).generation._index/components/advertisement-view/generation-advertisement-view"
 import { GenerationConfigView } from "~/routes/($lang).generation._index/components/config-view/generation-config-view"
 import { GenerationStylesSection } from "~/routes/($lang).generation._index/components/config-view/generation-styles-section"
 import { GenerationFormFooter } from "~/routes/($lang).generation._index/components/generation-form-footer"
+import { GenerationMemberFirstUseHint } from "~/routes/($lang).generation._index/components/generation-member-first-use-hint"
+import { GenerationPerkFromUrl } from "~/routes/($lang).generation._index/components/generation-perk-from-url"
 import { GenerationCoinHistoryTab } from "~/routes/($lang).generation._index/components/generation-side-tabs-view/generation-coin-history-tab"
 import { GenerationLogsTab } from "~/routes/($lang).generation._index/components/generation-side-tabs-view/generation-logs-tab"
 import { GenerationSideTabsView } from "~/routes/($lang).generation._index/components/generation-side-tabs-view/generation-side-tabs-view"
@@ -41,6 +43,7 @@ import { GenerationWorkListModelView } from "~/routes/($lang).generation._index/
 import { useGenerationContext } from "~/routes/($lang).generation._index/hooks/use-generation-context"
 import { useGenerationEntryMode } from "~/routes/($lang).generation._index/hooks/use-generation-entry-mode"
 import { getUserToken } from "~/utils/get-user-token"
+import { getPathLocale } from "~/utils/locale-path"
 import { setUserToken } from "~/utils/set-user-token"
 
 type Props = {
@@ -175,6 +178,12 @@ export function GenerationPage(props: Props) {
               <GenerationModeSwitch current="text" isCompact />
             </div>
           ) : null}
+          {/* 決済のあと: プランで使えるようになった機能を選んだ状態にする（?perk=） */}
+          <GenerationPerkFromUrl />
+          {/* 契約から 3 日たっても生成していない人に一度だけ（トーストなので配置は変えない） */}
+          <GenerationMemberFirstUseHint />
+          {/* 決済を途中でやめた人への「お手続きの続き」（ダイアログなので配置は変えない） */}
+          <CheckoutRecoveryDialog source="generation" />
           <GenerationView
             threeColumn={
               props.layout === "threeColumn" ? (

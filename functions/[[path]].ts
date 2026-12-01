@@ -16,6 +16,14 @@ import {
   withoutSharedCache,
 } from "../app/lib/edge-page-cache"
 import {
+  DEFAULT_LOCALE,
+  INTERNATIONAL_LOCALE,
+  isIndexedLocale,
+  LOCALE_PREFIX_PATTERN,
+  type SupportedLocale,
+  UNINDEXED_LOCALE_ROBOTS,
+} from "../app/lib/i18n/locales"
+import {
   createSiteMaintenanceHtml,
   GENERATION_MAINTENANCE_KV_KEY,
   getMaintenanceRetryAfter,
@@ -28,14 +36,6 @@ import {
 } from "../app/lib/maintenance-mode"
 import { setRequestLocaleGetter } from "../app/lib/request-locale"
 import { createTemporarilyUnavailablePage } from "../app/lib/temporarily-unavailable-page"
-import {
-  DEFAULT_LOCALE,
-  INTERNATIONAL_LOCALE,
-  isIndexedLocale,
-  LOCALE_PREFIX_PATTERN,
-  type SupportedLocale,
-  UNINDEXED_LOCALE_ROBOTS,
-} from "../app/lib/i18n/locales"
 import { checkLocaleRedirect } from "../app/utils/check-locale-redirect"
 import { getLegacyRedirectPath } from "../app/utils/legacy-redirect"
 import {
@@ -707,6 +707,15 @@ const API_BINDINGS = [
 
 let isApiBindingInstalled = false
 
+/** 読むだけの API の呼び出しの上限。描画は 15 秒で打ち切ってやり直すので、それより短くする */
+const API_GET_TIMEOUT_MS = 8_000
+
+/** これより遅い呼び出しはログに残す（どの API が詰まるかを調べるため） */
+const SLOW_API_LOG_MS = 3_000
+
+/** 運営の集計など、時間がかかってよい API（上限を付けない） */
+const SLOW_API_PATH = /\/(?:internal\/analytics|admin)(?:\/|\?|$)/
+
 /**
  * ローダーなどの fetch のうち、自前の API 宛てを Service Binding に通す（isolate で 1 回）
  */
@@ -727,7 +736,31 @@ const installApiBindings = (env: Record<string, unknown>) => {
           ? input.href
           : input.url
     const route = routes.find(({ origin }) => url.startsWith(origin))
-    return route ? route.service.fetch(input, init) : originalFetch(input, init)
+    if (!route) return originalFetch(input, init)
+    // 読むだけの呼び出し（GET）で上限の指定がないものには時間の上限を付ける。API が詰まったときに上限がないと、
+    // ページを返すのに 30〜60 秒かかっていた（描画は 15 秒で打ち切ってやり直すが、2 回目も待ち続ける）。書き込みは途中で切らない
+    const method = (
+      init?.method ?? (input instanceof Request ? input.method : "GET")
+    ).toUpperCase()
+    const needsTimeout =
+      !init?.signal &&
+      !(input instanceof Request) &&
+      (method === "GET" || method === "HEAD") &&
+      !SLOW_API_PATH.test(url)
+    const startedAt = Date.now()
+    return route.service
+      .fetch(
+        input,
+        needsTimeout
+          ? { ...init, signal: AbortSignal.timeout(API_GET_TIMEOUT_MS) }
+          : init,
+      )
+      .finally(() => {
+        const elapsed = Date.now() - startedAt
+        if (elapsed >= SLOW_API_LOG_MS) {
+          console.warn("slow api", { method, url: url.split("?")[0], elapsed })
+        }
+      })
   }) as typeof fetch
 }
 

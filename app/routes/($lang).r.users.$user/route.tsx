@@ -1,6 +1,5 @@
-import { msg } from "@lingui/core/macro"
-import { getLinguiI18nForLang } from "~/lib/i18n/lingui"
 import { useQuery } from "@apollo/client/index"
+import { msg } from "@lingui/core/macro"
 import type { HeadersFunction } from "@remix-run/cloudflare"
 import {
   type MetaFunction,
@@ -11,9 +10,11 @@ import {
 import { graphql, readFragment } from "gql.tada"
 import { useContext } from "react"
 import type { LoaderFunctionArgs } from "react-router-dom"
+import { SimilarStyleCreatorsSection } from "~/components/style-creators/style-creators-shelf"
 import { config, META } from "~/config"
 import { AuthContext } from "~/contexts/auth-context"
 import { ParamsError } from "~/errors/params-error"
+import { getLinguiI18nForLang } from "~/lib/i18n/lingui"
 import { loaderClient } from "~/lib/loader-client"
 import {
   UserHomeHeader,
@@ -160,6 +161,12 @@ export default function UserLayout() {
           isSensitive
         />
         <Outlet />
+        {/* この作家が好きな人へ（R18 の作品で絵柄が近い作家。お題以外の R18 作品が少ない人は出ない） */}
+        <SimilarStyleCreatorsSection
+          userId={user.id}
+          isSensitive
+          className="pt-6 pb-10"
+        />
       </div>
     </div>
   )

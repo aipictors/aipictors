@@ -8,16 +8,16 @@ import {
 } from "~/utils/album-work-limit"
 
 describe("album work limit", () => {
-  test("free users can add 48 works", () => {
+  test("free users can add 200 works", () => {
     expect(getAlbumWorksLimit(null)).toBe(FREE_ALBUM_WORKS_LIMIT)
   })
 
-  test("lite users can add 96 works", () => {
+  test("lite users can add 500 works", () => {
     expect(getAlbumWorksLimit("LITE")).toBe(LITE_ALBUM_WORKS_LIMIT)
     expect(getAlbumWorksLimit("TWO_DAYS")).toBe(LITE_ALBUM_WORKS_LIMIT)
   })
 
-  test("standard and premium users can add 120 works", () => {
+  test("standard and premium users can add 1000 works", () => {
     expect(getAlbumWorksLimit("STANDARD")).toBe(STANDARD_ALBUM_WORKS_LIMIT)
     expect(getAlbumWorksLimit("PREMIUM")).toBe(STANDARD_ALBUM_WORKS_LIMIT)
   })

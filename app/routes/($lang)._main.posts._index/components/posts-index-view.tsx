@@ -77,6 +77,7 @@ const EMPTY_HINTS = [
 const EXPLORE_LINKS: { path: string; label: MessageDescriptor }[] = [
   { path: "/rankings", label: msg`ランキング` },
   { path: "/tags", label: msg`タグ` },
+  { path: "/styles", label: msg`絵柄でさがす` },
   { path: "/themes", label: msg({ message: `お題`, context: "Themes" }) },
   {
     path: "/archive",

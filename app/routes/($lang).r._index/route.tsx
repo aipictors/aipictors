@@ -1,5 +1,5 @@
-import { useLingui } from "@lingui/react/macro"
 import { useMutation, useQuery } from "@apollo/client/index"
+import { useLingui } from "@lingui/react/macro"
 import type {
   HeadersFunction,
   LoaderFunctionArgs,
@@ -21,6 +21,7 @@ import { AppBreadcrumbScript } from "~/components/app/app-breadcrumb-script"
 import { AppJsonLdScript } from "~/components/app/app-jsonld-script"
 import { AppLoadingPage } from "~/components/app/app-loading-page"
 import type { PhotoAlbumWorkFragment } from "~/components/responsive-photo-works-album"
+import { HomeStyleCreatorsSection } from "~/components/style-creators/style-creators-shelf"
 import { Button } from "~/components/ui/button"
 import { Tabs, TabsContent } from "~/components/ui/tabs"
 import { WorkViewerDialog } from "~/components/work/lazy-work-viewer-dialog"
@@ -34,7 +35,6 @@ import { AuthContext } from "~/contexts/auth-context"
 import { useWorkDialogUrl } from "~/hooks/use-work-dialog-url"
 import { useNavigate } from "~/lib/app/locale-router"
 import { getLocaleConfig, toLocaleFromLang } from "~/lib/i18n/locales"
-import { getPathLocale, toLocalePathPrefix } from "~/utils/locale-path"
 import type { IntrospectionEnum } from "~/lib/introspection-enum"
 import { loaderClient } from "~/lib/loader-client"
 import { FollowSensitiveTagsFeedContents } from "~/routes/($lang)._main._index/components/follow-sensitive-tags-feed-contents"
@@ -100,6 +100,7 @@ import {
 } from "~/routes/api.home-tag-works/route"
 import { createSensitiveMeta } from "~/utils/create-sensitive-meta"
 import { getJstDate } from "~/utils/jst-date"
+import { getPathLocale, toLocalePathPrefix } from "~/utils/locale-path"
 import {
   isFeaturableSensitiveTag,
   isFeaturableSensitiveWork,
@@ -615,7 +616,7 @@ export default function SensitiveHomeIndexPage() {
                         ]
                       : []),
                     {
-                      label: t({ message: `おすすめ`, context: "For you" }),
+                      label: t({ message: "おすすめ", context: "For you" }),
                       value: "recommended",
                     },
                     ...(isLoggedIn || currentTab === "follow-tag"
@@ -627,7 +628,7 @@ export default function SensitiveHomeIndexPage() {
                         ]
                       : []),
                     {
-                      label: t({ message: `ランキング`, context: "Ranking" }),
+                      label: t({ message: "ランキング", context: "Ranking" }),
                       value: "ranking",
                     },
                     { label: t`新着`, value: "new" },
@@ -694,6 +695,8 @@ export default function SensitiveHomeIndexPage() {
                     imageWidth={320}
                     isSensitive
                   />
+                  {/* 絵柄で出会う作家（R18 の作品で集計。ログイン中は好みに近い・まだフォローしていない作家） */}
+                  <HomeStyleCreatorsSection isSensitive />
                   {data.rankingWorks.length > 0 && (
                     <HomeWorksShelf
                       title={t`デイリーランキング（${data.rankingDateText.slice(5)}）`}

@@ -176,6 +176,10 @@ export async function searchLoader(props: LoaderFunctionArgs) {
       ? textResultPromise.then((result) => fetchTextWorks(result?.ids ?? []))
       : null
 
+  // スペースで区切った複数の言葉は「すべて含む」検索（AND）だけ。タグが 1 つ一致するものはないので、タグの一覧と件数は取りに行かない
+  const isMultiWord =
+    searchQuery !== null && /[\s\u3000]/.test(searchQuery.trim())
+  const tagQuery = isMultiWord ? null : searchQuery
   const [popularTagsResp, rankingResp, worksResp, worksCountResp] =
     await Promise.all([
       loaderClient.query({
@@ -193,7 +197,7 @@ export async function searchLoader(props: LoaderFunctionArgs) {
           where: rankingWhere,
         },
       }),
-      searchQuery
+      tagQuery
         ? loaderClient.query({
             query: searchTagWorksQuery,
             variables: {
@@ -203,7 +207,7 @@ export async function searchLoader(props: LoaderFunctionArgs) {
             },
           })
         : Promise.resolve(null),
-      searchQuery
+      tagQuery
         ? shouldUseFilteredCount
           ? loaderClient.query({
               query: worksCountQuery,

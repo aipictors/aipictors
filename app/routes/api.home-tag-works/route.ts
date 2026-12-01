@@ -40,6 +40,8 @@ export type HomeTagWorksRow = {
     rating?: string | null
     /** 一覧からいいねするときの作者（自分の作品にはいいねボタンを出さない判定に使う） */
     user: { id: string } | null
+    /** タグ（ログインしていない人の「あなたへのおすすめ」を端末の中で並べるのに使う。R18 では返さない） */
+    tagNames?: string[] | null
   }[]
 }
 
@@ -265,6 +267,7 @@ export const HomeTagRowWorkFragment = graphql(
     smallThumbnailImageWidth
     smallThumbnailImageHeight
     rating
+    tagNames
     user {
       id
     }

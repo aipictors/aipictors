@@ -24,6 +24,7 @@ import { PlusCoinUses } from "~/routes/($lang)._main.plus._index/components/plus
 import { PlusComparisonTable } from "~/routes/($lang)._main.plus._index/components/plus-comparison-table"
 import { PlusFaq } from "~/routes/($lang)._main.plus._index/components/plus-faq"
 import { PlusForm } from "~/routes/($lang)._main.plus._index/components/plus-form"
+import { CheckoutRecoveryDialog } from "~/components/checkout-recovery-dialog"
 import { PlusFrameShowcase } from "~/routes/($lang)._main.plus._index/components/plus-frame-showcase"
 import { PlusHero } from "~/routes/($lang)._main.plus._index/components/plus-hero"
 import { PlusNoteList } from "~/routes/($lang)._main.plus._index/components/plus-note-list"
@@ -116,6 +117,8 @@ export default function Plus() {
     // スマホは画面下に申込みボタンを固定で出すので、その分だけ下を空ける
     <div className="mx-auto w-full max-w-6xl space-y-10 pb-28 md:space-y-16 md:pb-8">
       <AppJsonLdScript jsonLd={createPlusJsonLd(i18n)} />
+      {/* 決済を途中でやめた人への「お手続きの続き」（ダイアログ） */}
+      <CheckoutRecoveryDialog source="plus" />
       <PlusHero />
       <section id="plans" className="scroll-mt-24 space-y-4">
         <div className="space-y-1">

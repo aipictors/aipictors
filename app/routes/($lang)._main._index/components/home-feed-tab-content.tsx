@@ -1,6 +1,9 @@
+import { HomeForYouShelf } from "~/routes/($lang)._main._index/components/home-for-you-shelf"
+import { ShelfTracker } from "~/components/shelf-tracker"
 import { useLingui } from "@lingui/react/macro"
 import type { FragmentOf } from "gql.tada"
-import type { CSSProperties } from "react"
+import { type CSSProperties, useMemo } from "react"
+import { HomeStyleCreatorsSection } from "~/components/style-creators/style-creators-shelf"
 import { TabsContent } from "~/components/ui/tabs"
 import { UserModelPickupBanner } from "~/components/user-models/user-model-pickup-banner"
 import {
@@ -68,6 +71,16 @@ export function HomeFeedTabContent(
     sidebar,
     updateHomeSectionWorks,
   } = props
+  const forYouPool = useMemo(
+    () => [
+      ...data.trendWorks,
+      ...data.rankingWorks,
+      ...(data.newWorksShelf ?? []),
+      ...data.tagWorkRows.flatMap((row) => row.works),
+      ...(data.newUserWorksShelf ?? []),
+    ],
+    [data],
+  )
 
   return (
     <TabsContent value="home" className="m-0 flex flex-col space-y-4">
@@ -89,13 +102,15 @@ export function HomeFeedTabContent(
           />
           {/* おすすめ作品（先頭に宣伝中の作品を PR の印付きで、残りをおすすめで埋める）とユーザからの推薦は、お知らせのすぐ下で一番目立つ位置に。
               おすすめの先頭の作品をここに使う（その作品は下の推薦・ほかのおすすめには出さない） */}
-          <HomePromotionWorksSection
-            initialWorks={data.promotionPickWorks}
-            fillWorks={(data.promotionFillWorks ?? []).slice(
-              0,
-              HOME_PICKS_FILL_COUNT,
-            )}
-          />
+          <ShelfTracker name="home_picks">
+            <HomePromotionWorksSection
+              initialWorks={data.promotionPickWorks}
+              fillWorks={(data.promotionFillWorks ?? []).slice(
+                0,
+                HOME_PICKS_FILL_COUNT,
+              )}
+            />
+          </ShelfTracker>
           {/* おすすめ作品（ユーザからの推薦）。サーバーで取った一覧をすぐ出す（スクロールやログイン確認を待たない） */}
           <HomeWorksUsersRecommendedSection
             works={
@@ -113,8 +128,9 @@ export function HomeFeedTabContent(
               updateHomeSectionWorks("recommended", works)
             }
           />
-          {/* ここから下はちちぷいのトップと同じく、作品の一覧を何段も続ける（いま人気 → ランキング → タグごと）。
+          {/* ここから下はちちぷいのトップと同じく、作品の一覧を何段も続ける（いま人気 → 絵柄で出会う作家 → ランキング → 新着 → タグごと）。
               お題やプランの案内・バナーは作品の一覧の後ろに置く */}
+          <ShelfTracker name="home_trend">
           <HomeWorksShelf
             title={t`いま人気`}
             description={t`いま反応が集まっている作品`}
@@ -122,16 +138,38 @@ export function HomeFeedTabContent(
             works={data.trendWorks}
             imageWidth={320}
           />
+          </ShelfTracker>
+          {/* 絵柄で出会う作家: 絵柄やこだわりで選んだ、最近アクティブな作家（ログイン中は好みに近い・まだフォローしていない作家）。
+              いろいろな絵柄の作家に出会えるように、ランキングより上に置く */}
+          <ShelfTracker name="home_style_creators">
+            <HomeStyleCreatorsSection />
+          </ShelfTracker>
+          {/* あなたへのおすすめ（1 段）。全員共通の HTML はそのままキャッシュし、表示後に作る（ログイン中は学習した並び、
+              ログインしていない人はこの端末で見た作品のタグで上の一覧の作品を並べ替える） */}
+          <ShelfTracker name="home_for_you">
+            <HomeForYouShelf pool={forYouPool} />
+          </ShelfTracker>
           {/* デイリーランキング（上位 12 件） */}
           {data.rankingWorks.length > 0 && (
+            <ShelfTracker name="home_ranking">
             <HomeWorksShelf
               title={t`デイリーランキング（${data.rankingDateText.slice(5)}）`}
               link={`/rankings/${data.rankingDateText}`}
               works={data.rankingWorks}
               showRank
             />
+            </ShelfTracker>
           )}
+          {/* 新着作品（4 段） */}
+          <ShelfTracker name="home_new">
+            <HomeWorksShelf
+              title={t`新着作品`}
+              link="/new-works"
+              works={data.newWorksShelf ?? []}
+            />
+          </ShelfTracker>
           {/* タグごとの作品（今日のお題・人気タグ 5 つ）。loader で取れていれば最初の HTML に入れ、なければ画面に近づいてから読む */}
+          <ShelfTracker name="home_tag_rows">
           <div {...offscreenSectionProps(2400)}>
             {data.tagWorkRows.length > 0 ? (
               <HomeTagWorksSection initialRows={data.tagWorkRows} />
@@ -141,26 +179,25 @@ export function HomeFeedTabContent(
               </HomeDeferredSection>
             )}
           </div>
-          {/* 新着作品（4 段） */}
-          <HomeWorksShelf
-            title={t`新着作品`}
-            link="/new-works"
-            works={data.newWorksShelf ?? []}
-          />
+          </ShelfTracker>
           {/* 作品以外の入口（ちちぷいのトップの「モデルから作品をさがす」「おすすめのユーザー」） */}
           <HomeModelLinks />
-          <HomeTopCreators creators={data.topCreators ?? []} />
+          <ShelfTracker name="home_top_creators">
+            <HomeTopCreators creators={data.topCreators ?? []} />
+          </ShelfTracker>
           {/* 新規クリエイターとその初投稿作品。新規クリエイターは PC では右カラムの新規コメントの上に出すので、ここはスマホだけ */}
           <HomeNewCreators
             className="md:hidden"
             users={sidebar.sidebarNewPostedUsers}
           />
-          <HomeWorksShelf
-            title={t`新規クリエイターの初投稿作品`}
-            description={t`はじめて投稿した人の作品です。いいねで応援しよう`}
-            link="/new-works?view=new-user"
-            works={data.newUserWorksShelf ?? []}
-          />
+          <ShelfTracker name="home_new_user">
+            <HomeWorksShelf
+              title={t`新規クリエイターの初投稿作品`}
+              description={t`はじめて投稿した人の作品です。いいねで応援しよう`}
+              link="/new-works?view=new-user"
+              works={data.newUserWorksShelf ?? []}
+            />
+          </ShelfTracker>
           {/* 今日のお題への参加・ランキング・プランの案内 */}
           <div className="space-y-3">
             {data.dailyTheme && (

@@ -1790,6 +1790,16 @@ input CreateWorkLikeInput {
   workId: ID!
 }
 
+"""絵柄・テイストの分類"""
+type CreatorStyleNode {
+  """このテイストが主な作家の数"""
+  creatorCount: Int!
+  id: String!
+
+  """日本語の名前"""
+  name: String!
+}
+
 """顧客の宣伝情報一覧"""
 type CustomerAdvertisementNode implements Node {
   """クリック回数"""
@@ -5091,6 +5101,12 @@ type Query {
   """ControlNetテンプレート一覧"""
   controlNetCategories: [ControlNetCategoryNode!]!
 
+  """絵柄・テイストの分類と、そのテイストが主な作家の数"""
+  creatorStyles(
+    """true なら R18 の作品から集計した作家"""
+    isSensitive: Boolean
+  ): [CreatorStyleNode!]!
+
   """広告一覧"""
   customerAdvertisements(limit: Int!, offset: Int!, where: CustomerAdvertisementsWhereInput): [CustomerAdvertisementNode!]!
 
@@ -5192,6 +5208,14 @@ type Query {
 
   """メンテナンス状態"""
   maintenanceStatus: MaintenanceStatusNode!
+
+  """ログイン中の人への、いいねした作品の傾向に近い、まだフォローしていない作家（ログインしていなければ空）"""
+  matchedStyleCreators(
+    """true なら R18 の作品から集計した作家"""
+    isSensitive: Boolean
+    limit: Int!
+    offset: Int
+  ): [StyleCreatorNode!]!
 
   """ログインユーザーの素材画像一覧"""
   materialImages(limit: Int!, offset: Int!): [MaterialImageNode!]!
@@ -5304,6 +5328,14 @@ type Query {
   """一覧でぼかす作品の ID（画像の自動判定でセンシティブとしたもの。運営が問題なしとしたものは除く）"""
   sensitiveWorkIds: [ID!]!
 
+  """この作家が好きな人へ: タグ・テイスト・画像の自動タグが似ている作家（最大 8 人）"""
+  similarStyleCreators(
+    """true なら R18 の作品から集計した作家"""
+    isSensitive: Boolean
+    limit: Int!
+    userId: ID!
+  ): [StyleCreatorNode!]!
+
   """スタンプ"""
   sticker(id: ID!): StickerNode
 
@@ -5324,6 +5356,35 @@ type Query {
 
   """studioScenes の件数"""
   studioScenesCount(where: StudioScenesWhereInput): Int!
+  """絵柄・テイストでさがすの、タグで絞るときの候補（作家の数の多い順。先頭は「二次創作」）"""
+  styleCreatorTags(
+    """true なら R18 の作品から集計した作家"""
+    isSensitive: Boolean
+    limit: Int!
+  ): [StyleCreatorTagNode!]!
+
+  """
+  自分の絵柄やこだわりを持って投稿している作家の一覧（前に集計した作家も含む）。既定の並びは、こだわり度に最近の活動を掛けたもの（最近アクティブな作家が先）。style・tag・activeOnly・follow で絞る
+  """
+  styleCreators(
+    """最近アクティブな作家だけ"""
+    activeOnly: Boolean
+
+    """following: フォロー中の作家だけ、notFollowing: フォローしていない作家だけ（ログインしていなければ無視）"""
+    follow: String
+
+    """true なら R18 の作品から集計した作家"""
+    isSensitive: Boolean
+    limit: Int!
+    offset: Int!
+
+    """recommended（既定）・recent（最後に投稿した日の新しい順）"""
+    sort: String
+    style: String
+
+    """よく付けるタグで絞る（作品名・キャラ名ならその二次創作、「二次創作」なら二次創作の作家）"""
+    tag: String
+  ): [StyleCreatorNode!]!
 
   """
   このユーザをフォローしている人がよくフォローしている人（フォローした直後のおすすめ）。見る人がフォロー・ブロック・ミュートしている人は出さない
@@ -5897,6 +5958,51 @@ input StudioScenesWhereInput {
 
   """作者（自分なら非公開も出る）"""
   userId: ID
+}
+
+"""
+絵柄・テイストでさがす: 自分の絵柄やこだわりを持って投稿している作家（直近 120 日の作品から全年齢・R18 で別に 3 時間ごとに集計。前に集計した作家も名簿に残る）
+"""
+type StyleCreatorNode {
+  """直近 120 日の、お題以外の作品の数（その区分の作品だけ）"""
+  freeWorkCount: Int!
+
+  """最近アクティブ（30 日以内に投稿した、または直近 7 日によくいいねしている）"""
+  isActive: Boolean!
+
+  """こだわり度（0〜1）。お題以外の割合・テイストの一貫性・タグのまとまり"""
+  kodawariScore: Float!
+
+  """最後に投稿した日時（Unix 秒）。分からなければ null"""
+  lastPostedAt: Int
+
+  """主なテイストの id（お題以外の作品の 20% 以上、多い順に最大 3 つ）。名前は creatorStyles"""
+  styles: [String!]!
+
+  """直近 120 日の作品のうちお題に参加した割合（0〜1）"""
+  themeRatio: Float!
+
+  """よく付けるタグ（お題・イベントのタグを除く。最大 5 つ）"""
+  topTags: [String!]!
+  user: UserNode!
+
+  """直近 120 日の作品の数（お題の作品も含む。名簿から戻した作家は最後に集計したときの数）"""
+  workCount: Int!
+
+  """見本の作品（お題以外でいいねの多い作品。最大 6 つ）"""
+  works: [WorkNode!]!
+}
+
+"""絵柄・テイストでさがすの、タグで絞るときの候補"""
+type StyleCreatorTagNode {
+  """このタグをよく付けている作家の数"""
+  creatorCount: Int!
+
+  """二次創作（作品名・キャラ名）のタグか"""
+  isFanWork: Boolean!
+
+  """タグ（小文字。「二次創作」は作品名・キャラ名のタグの作家をまとめたもの）"""
+  name: String!
 }
 
 type SubWorkNode implements Node {

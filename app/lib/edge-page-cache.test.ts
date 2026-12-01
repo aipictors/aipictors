@@ -5,6 +5,7 @@ import {
   isGoneOrMoved,
   isSharedPage,
   isSharedWorkData,
+  isStaleTolerantBot,
 } from "~/lib/edge-page-cache"
 
 const shared = (path: string) =>
@@ -60,14 +61,20 @@ describe("isSharedWorkData", () => {
   const routes = "routes/($lang),routes/($lang)._main.posts.$post._index"
 
   test("root を含まない作品ページのデータは共有する", () => {
-    expect(data(`/posts/123.data?_routes=${encodeURIComponent(routes)}`)).toBe(true)
-    expect(data(`/en/posts/123.data?_routes=${encodeURIComponent(routes)}`)).toBe(true)
+    expect(data(`/posts/123.data?_routes=${encodeURIComponent(routes)}`)).toBe(
+      true,
+    )
+    expect(
+      data(`/en/posts/123.data?_routes=${encodeURIComponent(routes)}`),
+    ).toBe(true)
   })
 
   test("root を含むもの・作品以外は共有しない", () => {
     expect(data("/posts/123.data")).toBe(false)
     expect(data("/posts/123.data?_routes=root,routes/x")).toBe(false)
-    expect(data(`/users/1.data?_routes=${encodeURIComponent(routes)}`)).toBe(false)
+    expect(data(`/users/1.data?_routes=${encodeURIComponent(routes)}`)).toBe(
+      false,
+    )
     expect(data(`/posts/123?_routes=${encodeURIComponent(routes)}`)).toBe(false)
   })
 })
@@ -111,5 +118,27 @@ describe("isGoneOrMoved", () => {
   test("通常の応答・サーバーエラーは対象外", () => {
     expect(isGoneOrMoved(new Response("ok", { status: 200 }))).toBe(false)
     expect(isGoneOrMoved(new Response(null, { status: 503 }))).toBe(false)
+  })
+})
+
+describe("isStaleTolerantBot", () => {
+  test("検索エンジンのクローラーには古いページを返してよい", () => {
+    expect(
+      isStaleTolerantBot(
+        "Mozilla/5.0 (compatible; Googlebot/2.1; +http://www.google.com/bot.html)",
+      ),
+    ).toBe(true)
+  })
+
+  test("リンクのカードを作るクローラー（LINE・Facebook・X・Discord）とブラウザは除く", () => {
+    for (const ua of [
+      "facebookexternalhit/1.1;line-poker/1.0",
+      "facebookexternalhit/1.1 (+http://www.facebook.com/externalhit_uatext.php)",
+      "Twitterbot/1.0",
+      "Mozilla/5.0 (compatible; Discordbot/2.0; +https://discordapp.com)",
+      "Mozilla/5.0 (Macintosh; Intel Mac OS X 10_15_7) AppleWebKit/537.36 Chrome/131.0 Safari/537.36",
+    ]) {
+      expect(isStaleTolerantBot(ua)).toBe(false)
+    }
   })
 })

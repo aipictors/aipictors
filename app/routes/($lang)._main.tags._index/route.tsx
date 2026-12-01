@@ -1,5 +1,4 @@
 import { msg } from "@lingui/core/macro"
-import { getLinguiI18nForLang } from "~/lib/i18n/lingui"
 import type {
   HeadersFunction,
   LoaderFunctionArgs,
@@ -8,11 +7,13 @@ import type {
 import { useLoaderData } from "@remix-run/react"
 import { graphql } from "gql.tada"
 import { config, META } from "~/config"
+import { createContentText } from "~/hooks/use-content-text"
+import { getLinguiI18nForLang } from "~/lib/i18n/lingui"
 import { loaderClient } from "~/lib/loader-client"
 import { TagsIndexView } from "~/routes/($lang)._main.tags._index/components/tags-index-view"
+import { loadFanWorkTagGroups } from "~/routes/($lang)._main.tags._index/fan-work-tags.server"
 import { toHotTagThumbnailUrl } from "~/routes/($lang)._main.tags._index/hot-tag-thumbnail"
 import { isR18Path } from "~/utils/content-mode"
-import { createContentText } from "~/hooks/use-content-text"
 import { createMeta } from "~/utils/create-meta"
 import { isFeaturableSensitiveTag } from "~/utils/sensitive-tag-filter"
 
@@ -60,7 +61,9 @@ export async function loader(props: LoaderFunctionArgs) {
         .filter((tag) => !usedNames.has(tag.name))
         .map((tag) => ({ name: tag.name, enName: tag.enName ?? null }))
 
-  return { isSensitive, hotTags, popularTags, commonTags }
+  const fanWorkGroups = loadFanWorkTagGroups(isSensitive)
+
+  return { isSensitive, hotTags, popularTags, commonTags, fanWorkGroups }
 }
 
 export const headers: HeadersFunction = () => ({

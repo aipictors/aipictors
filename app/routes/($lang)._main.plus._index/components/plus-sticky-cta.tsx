@@ -161,8 +161,8 @@ export function PlusStickyCta(props: Props) {
         )}
       </div>
       {isTrialOffer ? (
-        // お試しの条件は省略せずに書く（折り返してよい）
-        <TrialTerms isGuest={liteOffer.isGuest} className="mt-1.5" />
+        // お試しの条件（料金・自動更新・カード・対象）は省略せずに書く（折り返してよい）
+        <TrialTerms isGuest={liteOffer.isGuest} compact className="mt-1.5" />
       ) : (
         <p className="mt-1.5 truncate text-center text-[11px] text-muted-foreground tabular-nums">
           {priceText}

@@ -17,10 +17,10 @@ export const HELP_STATUS_URL = "https://aipictors-status.pages.dev"
  * シリーズに入れられる作品の数（aipictors-system の lib/album-works-limit と同じ値。表示用）
  */
 export const ALBUM_WORKS_LIMIT = {
-  FREE: 48,
-  LITE: 96,
-  STANDARD: 120,
-  PREMIUM: 120,
+  FREE: 200,
+  LITE: 500,
+  STANDARD: 1000,
+  PREMIUM: 1000,
 } as const
 
 /** 最近変わったこと（新しい順。日付はコミットで確かめたもの） */

@@ -2,8 +2,9 @@ import { useLingui } from "@lingui/react/macro"
 import type { HeadersFunction, LoaderFunctionArgs } from "@remix-run/cloudflare"
 import { useLoaderData, useParams, useRevalidator } from "@remix-run/react"
 import { graphql } from "gql.tada"
-import { PlusIcon } from "lucide-react"
+import { ChevronRightIcon, PlusIcon } from "lucide-react"
 import { useContext } from "react"
+import { SensitiveToggle } from "~/components/sensitive/sensitive-toggle"
 import { Button } from "~/components/ui/button"
 import { config } from "~/config"
 import { AuthContext } from "~/contexts/auth-context"
@@ -31,24 +32,33 @@ export async function loader(props: LoaderFunctionArgs) {
     throw new Response(null, { status: 404 })
   }
 
-  const albumsResp = await loaderClient.query({
-    query: userAlbumsQuery,
-    variables: {
-      offset: 0,
-      limit: 32,
-      where: {
-        ownerUserId: userIdResp.data.user.id,
-        ratings: ["G", "R15"],
-        needInspected: false,
-        // 作品がすべて削除・非公開のシリーズは除く（タブの数字と同じ条件）
-        hasWorks: true,
+  const [albumsResp, r18AlbumsCountResp] = await Promise.all([
+    loaderClient.query({
+      query: userAlbumsQuery,
+      variables: {
+        offset: 0,
+        limit: 32,
+        where: {
+          ownerUserId: userIdResp.data.user.id,
+          ratings: ["G", "R15"],
+          needInspected: false,
+          // 作品がすべて削除・非公開のシリーズは除く（タブの数字と同じ条件）
+          hasWorks: true,
+        },
       },
-    },
-  })
+    }),
+    // R18 の作品を 1 つでも入れたシリーズは R18 になり、全年齢のページには出ない。
+    // ダッシュボードには出るのでシリーズが消えたように見えていた。数を取って R18 のページへ案内する
+    loaderClient.query({
+      query: userR18AlbumsCountQuery,
+      variables: { userId: userIdResp.data.user.id },
+    }),
+  ])
 
   return {
     ownerLogin: decodeURIComponent(props.params.user),
     albums: albumsResp.data.albums,
+    r18AlbumsCount: r18AlbumsCountResp.data.r18AlbumsCount,
   }
 }
 
@@ -78,6 +88,23 @@ export default function UserAlbums() {
   return (
     <UserAlbumList
       albums={albums}
+      notice={
+        data.r18AlbumsCount > 0 && (
+          <SensitiveToggle
+            targetUrl={`/r/users/${ownerLogin}/albums`}
+            renderTrigger={({ onToggle }) => (
+              <button
+                type="button"
+                onClick={onToggle}
+                className="flex w-fit items-center gap-1 text-muted-foreground text-xs hover:text-foreground hover:underline"
+              >
+                {t`R18 のシリーズ ${data.r18AlbumsCount} 件は R18 のページで見られます`}
+                <ChevronRightIcon className="size-3.5" />
+              </button>
+            )}
+          />
+        )
+      }
       action={
         isOwnAlbumsPage && (
           <CreateAlbumDialog
@@ -103,6 +130,12 @@ export const userAlbumsQuery = graphql(
     }
   }`,
   [UserAlbumListItemFragment],
+)
+
+const userR18AlbumsCountQuery = graphql(
+  `query UserR18AlbumsCount($userId: ID!) {
+    r18AlbumsCount: albumsCount(where: { ownerUserId: $userId, ratings: [R18, R18G], isSensitive: true, needInspected: false, hasWorks: true })
+  }`,
 )
 
 const userIdQuery = graphql(

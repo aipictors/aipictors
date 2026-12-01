@@ -1,5 +1,9 @@
 import { type FragmentOf, graphql } from "gql.tada"
 import { PhotoAlbumWorkFragment } from "~/components/responsive-photo-works-album"
+import {
+  StyleCreatorFragment,
+  type StyleCreatorItem,
+} from "~/components/style-creators/style-creator-card"
 import { LOCALES } from "~/lib/i18n/locales"
 import { loaderClient } from "~/lib/loader-client"
 import {
@@ -13,7 +17,7 @@ import { isSuggestableSensitiveTag } from "~/utils/sensitive-tag-filter"
 
 /**
  * 作品ページの下の一覧を、作品ページと一緒にサーバーで取る
- * （件数: おすすめ 32・前日ランキング 20・同じお題 16・同じモデル 24・新着 24・人気のタグ 20）。
+ * （件数: おすすめ 32・この絵柄が好きなら 8 人・前日ランキング 20・同じお題 16・同じモデル 24・新着 24・人気のタグ 20）。
  *
  * 新着・前日ランキング・人気のタグはどの作品ページでも同じ（年齢区分ごと）、
  * おすすめ・同じお題・同じモデルも同じタグ・お題・モデルの作品ページで同じなので、
@@ -93,6 +97,15 @@ const workDiscoveryModelQuery = graphql(
   [PhotoAlbumWorkFragment],
 )
 
+const workDiscoveryStyleQuery = graphql(
+  `query WorkDiscoveryStyle($userId: ID!, $isSensitive: Boolean) {
+    similarStyleCreators(userId: $userId, limit: 8, isSensitive: $isSensitive) {
+      ...StyleCreator
+    }
+  }`,
+  [StyleCreatorFragment],
+)
+
 type DiscoveryWork = FragmentOf<typeof PhotoAlbumWorkFragment>
 
 type DiscoveryTarget = {
@@ -110,6 +123,8 @@ type DiscoveryTarget = {
     dateText: string
   } | null
   model: string | null
+  /** 作者のユーザー ID（この絵柄が好きなら に使う。分からなければ null） */
+  authorUserId?: string | null
 }
 
 type SharedSection = {
@@ -260,7 +275,9 @@ export async function fetchWorkDiscovery(
 
   const awardDateKey = `${awardDate.year}-${awardDate.month}-${awardDate.day}`
 
-  const [shared, tagSection, themeSection, modelSection] = await Promise.all([
+  const authorUserId = work.authorUserId ?? null
+  const [shared, tagSection, themeSection, modelSection, styleSection] =
+    await Promise.all([
     guarded(emptyShared, () =>
       withSectionCache(`shared/${ratingsKey}/${awardDateKey}`, async () => {
         const resp = await loaderClient.query({
@@ -369,6 +386,24 @@ export async function fetchWorkDiscovery(
             },
           ),
         ),
+    // この絵柄が好きなら: 絵柄でさがすの 3 時間ごとの集計（作家どうしの似ている度合い）をそのまま使う。作者ごとに同じ
+    authorUserId === null
+      ? skipped<StyleCreatorItem[]>([])
+      : guarded<StyleCreatorItem[]>([], () =>
+          withSectionCache(
+            `style/${isSensitive ? "R18" : "G"}/${encodeURIComponent(authorUserId)}`,
+            async () => {
+              const resp = await loaderClient.query({
+                query: workDiscoveryStyleQuery,
+                variables: { userId: authorUserId, isSensitive },
+              })
+              return {
+                data: resp.data.similarStyleCreators ?? [],
+                ok: !resp.errors?.length,
+              }
+            },
+          ),
+        ),
   ])
 
   const withoutSelf = (works: DiscoveryWork[]) =>
@@ -412,8 +447,13 @@ export async function fetchWorkDiscovery(
       hotTags: hotTags.map((tag) => tag.name),
       hotTagEnNames: hotTags.map((tag) => tag.enName),
       hotTagTranslations: hotTags.map((tag) => tag.translations),
+      styleCreators: styleSection.data,
     },
     isComplete:
-      shared.ok && tagSection.ok && themeSection.ok && modelSection.ok,
+      shared.ok &&
+      tagSection.ok &&
+      themeSection.ok &&
+      modelSection.ok &&
+      styleSection.ok,
   }
 }

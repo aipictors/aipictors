@@ -24,6 +24,9 @@ export function SearchQuerySummary(props: Props) {
   const { t } = useLingui()
   const [isEditing, setIsEditing] = useState(false)
   const [text, setText] = useState(props.query)
+  const words = [
+    ...new Set(props.query.split(/[\s\u3000]+/).filter((w) => w !== "")),
+  ]
 
   useEffect(() => {
     setText(props.query)
@@ -89,7 +92,42 @@ export function SearchQuerySummary(props: Props) {
             aria-hidden
             className="size-4 shrink-0 text-muted-foreground"
           />
-          <span className="min-w-0 truncate font-semibold">{props.query}</span>
+          {words.length > 1 ? (
+            // 複数の言葉はすべて含む作品（AND）。言葉ごとにチップにして、1 つずつ外せるようにする
+            <ul
+              aria-label={t`すべて含む言葉`}
+              className="flex min-w-0 items-center gap-1 overflow-x-auto [scrollbar-width:none]"
+            >
+              {words.map((word, index) => (
+                <li key={word} className="flex shrink-0 items-center gap-1">
+                  {index > 0 && (
+                    <span className="font-bold text-[11px] text-muted-foreground">
+                      {t`かつ`}
+                    </span>
+                  )}
+                  <span className="inline-flex h-7 items-center gap-0.5 rounded-full bg-[#0170C8]/10 pr-0.5 pl-2.5 font-semibold text-[#0170C8] text-xs dark:text-sky-300">
+                    {word}
+                    <button
+                      type="button"
+                      aria-label={t`「${word}」を外して探す`}
+                      onClick={() =>
+                        props.onSubmit(
+                          words.filter((w) => w !== word).join(" "),
+                        )
+                      }
+                      className="flex size-6 items-center justify-center rounded-full hover:bg-[#0170C8]/15"
+                    >
+                      <XIcon className="size-3.5" />
+                    </button>
+                  </span>
+                </li>
+              ))}
+            </ul>
+          ) : (
+            <span className="min-w-0 truncate font-semibold">
+              {props.query}
+            </span>
+          )}
           {props.activeFilterCount > 0 && (
             <span className="shrink-0 rounded-full bg-[#0170C8]/10 px-2 py-0.5 font-semibold text-[#0170C8] text-xs dark:text-sky-400">
               {t`絞り込み ${props.activeFilterCount}`}
