@@ -9,6 +9,8 @@ export type ModelGenre =
   | "real"
   | "background"
   | "other"
+  | "r18-illustration"
+  | "r18-real"
 
 export const MODEL_GENRES: ModelGenre[] = [
   "illustration",
@@ -16,7 +18,42 @@ export const MODEL_GENRES: ModelGenre[] = [
   "real",
   "background",
   "other",
+  "r18-illustration",
+  "r18-real",
 ]
+
+/**
+ * R18 向けのジャンル（R18 表示にしているログイン中の人にだけ出す）
+ */
+export const isR18Genre = (genre: ModelGenre) =>
+  genre === "r18-illustration" || genre === "r18-real"
+
+/**
+ * R18 の絞り込みに入れるモデル（ファイル名の先頭。NSFW に対応した公式モデル）
+ * D1 に R18 の印がないので、フロントの表で持つ。代表モデルを入れ替えたらここも足す
+ */
+export const R18_MODEL_NAMES: Record<
+  "r18-illustration" | "r18-real",
+  string[]
+> = {
+  "r18-illustration": [
+    "oneObsession_15Noobai",
+    "visionaryIllustrious_v3",
+    "flanimeIllustriousXL",
+    "mhillustrious_v10",
+  ],
+  "r18-real": ["beretMixReal_v120VAE", "fudukiMix_v20"],
+}
+
+/**
+ * ジャンルの絞り込みに合うか（R18 は表、それ以外は classifyModelGenre）
+ */
+export const matchesModelGenre = (model: GenreSource, genre: ModelGenre) => {
+  if (genre === "r18-illustration" || genre === "r18-real") {
+    return R18_MODEL_NAMES[genre].some((name) => model.name.startsWith(name))
+  }
+  return classifyModelGenre(model) === genre
+}
 
 type GenreSource = {
   name: string

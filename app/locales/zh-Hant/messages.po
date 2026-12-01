@@ -1738,6 +1738,10 @@ msgstr "分頁 1"
 msgid "投稿 {0}・入賞 {1}"
 msgstr "發布 {0}／得獎 {1}"
 
+#: app/routes/($lang).generation._index/components/config-view/generation-model-section.tsx
+msgid "今のネガティブプロンプトはおすすめに置き換わり、プロンプトの先頭に品質タグが足されます（プロンプトの本文は残ります）。トーストの「元に戻す」で戻せます。"
+msgstr "目前的負面提示詞將會被替換為推薦內容，並在提示詞開頭加上品質標籤（原始提示詞內容會保留）。您可以透過通知訊息中的「復原」功能返回。"
+
 #: app/components/model-library/model-library-items.tsx
 #: app/components/user-models/user-model-card.tsx
 #: app/routes/($lang)._main.models.u.$id/components/user-model-detail.tsx
@@ -2243,6 +2247,7 @@ msgstr "規則（創作者獎勵條款）"
 #: app/routes/($lang).generation_.studio/components/studio-toolbar.tsx
 #: app/routes/($lang).generation._index/components/config-view/generation-config-model-recommendation.tsx
 #: app/routes/($lang).generation._index/components/config-view/generation-model-library-provider.tsx
+#: app/routes/($lang).generation._index/components/config-view/generation-model-section.tsx
 #: app/routes/($lang).generation._index/components/generation-user-model-from-url.tsx
 #: app/routes/($lang).settings.followed.tags/components/followed-tag-list.tsx
 msgid "元に戻す"
@@ -11478,6 +11483,10 @@ msgstr "開發藍圖"
 msgid "描き込み・陰影が増え、雰囲気も選べます"
 msgstr "增加細節與陰影，也能選擇氛圍"
 
+#: app/routes/($lang).generation._index/components/config-view/generation-model-section.tsx
+msgid "おすすめのプロンプトも使う"
+msgstr "同時使用推薦提示詞"
+
 #: app/utils/leave-survey.ts
 msgid "どんなときに足りませんでしたか？"
 msgstr "在什麼情況下不夠用？"
@@ -16080,6 +16089,7 @@ msgstr "每次續約可獲得 {loyaltyCoins} 枚進階金幣（永不過期）"
 msgid "3Dスタジオを開く"
 msgstr "開啟 3D 工作室"
 
+#: app/lib/model-genre-label.ts
 #: app/routes/($lang).r._index/components/sensitive-home-about.tsx
 msgid "R18 イラスト"
 msgstr "R18 插畫"
@@ -17937,6 +17947,10 @@ msgstr "確認轉蛋演出"
 #: app/routes/($lang).generation_.studio/utils/studio-character-words.ts
 msgid "無表情"
 msgstr "無表情"
+
+#: app/routes/($lang).generation._index/components/config-view/generation-model-section.tsx
+msgid "おすすめのプロンプトを使いますか？"
+msgstr "要使用推薦提示詞嗎？"
 
 #: app/lib/requests-api.ts
 msgid "期限切れ"
@@ -20407,6 +20421,10 @@ msgstr "首次發布與近 {newcomerDays} 天內 {otherWorksCount} 件作品的�
 msgid "動画ファイルを選択してください"
 msgstr "請選擇影片檔案"
 
+#: app/routes/($lang).generation._index/components/config-view/generation-model-section.tsx
+msgid "使う"
+msgstr "使用"
+
 #: app/routes/($lang).generation._index/components/config-view/generation-config-control-net.tsx
 msgid "ControlNetの手法を選ぶ"
 msgstr "選擇 ControlNet 方法"
@@ -20851,6 +20869,10 @@ msgstr "從創作者的方案中委託作品，可用免費金幣或進階金幣
 #: app/components/plus-upsell-card.tsx
 msgid "ライトを{TRIAL_DAYS}日間無料で試す"
 msgstr "免費試用 Lite {TRIAL_DAYS} 天"
+
+#: app/routes/($lang).generation._index/components/config-view/generation-model-section.tsx
+msgid "{genreLabel}向けのプロンプトにしました"
+msgstr "已設為 {genreLabel} 專用提示詞"
 
 #: app/routes/($lang)._main.terms_.r18/route.tsx
 msgid "このページは、R18 / R18G作品の投稿・公開時に適用される追加ルールです。"
@@ -22495,6 +22517,7 @@ msgstr "{0} 的貼圖"
 #: app/routes/($lang).generation._index/components/config-view/generation-config-control-net.tsx
 #: app/routes/($lang).generation._index/components/config-view/generation-config-delete-memo-confirm-dialog.tsx
 #: app/routes/($lang).generation._index/components/config-view/generation-config-reset-confirm-dialog.tsx
+#: app/routes/($lang).generation._index/components/config-view/generation-model-section.tsx
 #: app/routes/($lang).generation._index/components/generation-task-delete-confirm-dialog.tsx
 #: app/routes/($lang).generation._index/components/generation-task-delete-memo-confirm-dialog.tsx
 #: app/routes/($lang).generation._index/components/generation-task-post-confirm-dialog.tsx
@@ -23921,6 +23944,10 @@ msgstr "請重新整理後再試一次。"
 #: app/routes/($lang)._main._index/route.tsx
 msgid "Aipictors（AIピクターズ）- AIイラスト・AI画像の投稿・生成サイト"
 msgstr "Aipictors - AI 插畫與 AI 圖片發布、生成網站"
+
+#: app/routes/($lang).generation._index/components/config-view/generation-model-section.tsx
+msgid "実写風・R18"
+msgstr "寫實風／R18"
 
 #: app/routes/($lang).generation_.studio/components/studio-recent-results.tsx
 #: app/routes/($lang).generation._index/components/generation-view/generation-sidebar-recent-history.tsx
@@ -28868,6 +28895,7 @@ msgid "デバイスモード使用"
 msgstr "跟隨裝置設定"
 
 #: app/components/style-creators/style-names.ts
+#: app/routes/($lang).generation._index/components/config-view/generation-model-section.tsx
 msgid "風景・背景"
 msgstr "風景／背景"
 
@@ -32412,6 +32440,11 @@ msgstr "每天 {dailyFreeCoins} 枚免費金幣（{dailyImages} 張圖片）"
 msgid "本文に差し込む画像"
 msgstr "要插入內文的圖片"
 
+#. placeholder {0}: recommended.negativePrompt
+#: app/routes/($lang).generation._index/components/config-view/generation-model-section.tsx
+msgid "ネガティブ: {0}"
+msgstr "負面提示詞: {0}"
+
 #: app/routes/($lang).events.aipictors-4th-anniversary/route.tsx
 msgid "記念作品ギャラリー"
 msgstr "紀念作品藝廊"
@@ -32937,6 +32970,10 @@ msgstr "你的卡片需要額外驗證，但無法開啟付款頁面。請從方
 #: app/routes/($lang)._main.plus._index/components/pass-plan-description.tsx
 msgid "{planName}に登録する"
 msgstr "訂閱 {planName}"
+
+#: app/routes/($lang).generation._index/components/config-view/generation-model-section.tsx
+msgid "アニメ風・R18"
+msgstr "動漫風／R18"
 
 #: app/routes/($lang).generation._index/components/config-view/generation-config-output.tsx
 msgid "縦と横を入れ替える"
@@ -36557,6 +36594,11 @@ msgstr "放大檢視此生成結果"
 msgid "「{jobName}」をアップロードしました"
 msgstr "已上傳「{jobName}」"
 
+#. placeholder {0}: recommended.qualityPrompt
+#: app/routes/($lang).generation._index/components/config-view/generation-model-section.tsx
+msgid "品質: {0}"
+msgstr "品質: {0}"
+
 #: app/config.ts
 msgctxt "meta"
 msgid "Aipictors で開催中・過去のAIイラストのイベント・コンテストの一覧です。"
@@ -38415,6 +38457,10 @@ msgstr "獲得的金幣"
 #: app/routes/($lang).generation_.studio/components/studio-bottom-bar.tsx
 #~ msgid "{0}枚・{1}コイン"
 #~ msgstr "{0} 張，{1} 金幣"
+
+#: app/lib/model-genre-label.ts
+msgid "R18 リアル"
+msgstr "R18 寫實"
 
 #: app/routes/($lang)._main.help._index/components/help-sections.ts
 msgid "閲覧・投稿・いいね・コメントは無料です。画像生成も毎日のフリーコインで無料で使えます。たくさん生成したい方向けに有料プランもあります。"

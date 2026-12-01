@@ -1,5 +1,5 @@
-import { Trans, useLingui } from "@lingui/react/macro"
 import { useMutation } from "@apollo/client/index"
+import { Trans, useLingui } from "@lingui/react/macro"
 import { graphql } from "gql.tada"
 import { createContext, lazy, Suspense, useContext, useState } from "react"
 import { toast } from "sonner"
@@ -9,6 +9,7 @@ import type {
 } from "~/components/model-library/model-library-types"
 import { Button } from "~/components/ui/button"
 import { AuthContext } from "~/contexts/auth-context"
+import { MODEL_GENRE_LABELS } from "~/lib/model-genre-label"
 import { parseUserLoraName } from "~/lib/user-models/generation"
 import {
   type CheckpointLoraFamily,
@@ -17,28 +18,23 @@ import {
   userCheckpointLoraFamily,
   userModelLoraFamily,
 } from "~/lib/user-models/lora-compat"
-import { MODEL_GENRE_LABELS } from "~/lib/model-genre-label"
-import {
-  addNegativePrompt,
-  addQualityPrompt,
-} from "~/lib/user-models/recommended-prompts"
-import {
-  findRepresentativeModel,
-  REPRESENTATIVE_MODELS,
-  type RepresentativeGenre,
-} from "~/routes/($lang).generation._index/utils/representative-models"
-import { useGenerationScheduler } from "~/routes/($lang).generation._index/hooks/use-generation-scheduler"
 import type { UserModel, UserModelKind } from "~/lib/user-models/types"
 import {
   GenerationLoraSwitchDialog,
   type PendingModelSwitch,
 } from "~/routes/($lang).generation._index/components/config-view/generation-lora-switch-dialog"
 import { useGenerationContext } from "~/routes/($lang).generation._index/hooks/use-generation-context"
+import { useGenerationScheduler } from "~/routes/($lang).generation._index/hooks/use-generation-scheduler"
 import {
   imageModelLoraFamily,
   useLoraCompatibility,
 } from "~/routes/($lang).generation._index/hooks/use-lora-compatibility"
 import { useUserModelSelection } from "~/routes/($lang).generation._index/hooks/use-user-model-selection"
+import {
+  findRepresentativeModel,
+  REPRESENTATIVE_MODELS,
+  type RepresentativeGenre,
+} from "~/routes/($lang).generation._index/utils/representative-models"
 
 const ModelLibraryDialog = lazy(
   () => import("~/components/model-library/model-library-dialog"),
@@ -74,7 +70,7 @@ type ContextValue = {
    */
   selectUserCheckpoint(model: UserModel): void
   /**
-   * ジャンルの代表モデルとおすすめ設定をまとめて入れる（プロンプト本文は消さない・元に戻せる）
+   * ジャンルの代表モデルと生成パラメータをまとめて入れる（プロンプトは変えない・元に戻せる）
    */
   selectGenre(genre: RepresentativeGenre): void
 }
@@ -192,8 +188,6 @@ export function GenerationModelLibraryProvider(props: Props) {
           scale: context.config.scale,
           steps: context.config.steps,
           clipSkip: context.config.clipSkip,
-          prompt: context.config.promptText,
-          negativePrompt: context.config.negativePromptText,
           scheduler,
         }
         if (previousCheckpoint) {
@@ -213,11 +207,7 @@ export function GenerationModelLibraryProvider(props: Props) {
           clipSkip: settings.clipSkip,
         })
         setScheduler(settings.scheduler)
-        // プロンプト本文は消さず、品質タグとネガティブを足すだけ
-        context.updatePromptAndNegativePrompt(
-          addQualityPrompt(previous.prompt, settings.qualityPrompt),
-          addNegativePrompt(previous.negativePrompt, settings.negativePrompt),
-        )
+        // プロンプトは変えない（おすすめのプロンプトはボタンの下の「おすすめのプロンプトも使う」で入れる）
         toast(t`${genreLabel}向けの設定にしました`, {
           action: previousCheckpoint
             ? undefined
@@ -238,10 +228,6 @@ export function GenerationModelLibraryProvider(props: Props) {
                     clipSkip: previous.clipSkip,
                   })
                   setScheduler(previous.scheduler)
-                  context.updatePromptAndNegativePrompt(
-                    previous.prompt,
-                    previous.negativePrompt,
-                  )
                 },
               },
         })

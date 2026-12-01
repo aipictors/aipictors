@@ -75,7 +75,10 @@ import { UserModelDeleteDialog } from "~/components/user-models/user-model-delet
 import { UserModelEditDialog } from "~/components/user-models/user-model-edit-dialog"
 import { UserModelLimitUpgradeDialog } from "~/components/user-models/user-model-limit-upgrade-dialog"
 import { AuthContext } from "~/contexts/auth-context"
+import { useR18Allowed } from "~/hooks/use-r18-allowed"
 import { useNavigate } from "~/lib/app/locale-router"
+import { isR18Genre, MODEL_GENRES } from "~/lib/model-genre"
+import { MODEL_GENRE_LABELS } from "~/lib/model-genre-label"
 import {
   USER_MODEL_BASE_MODELS,
   userModelOptionLabel,
@@ -88,8 +91,6 @@ import {
   type UserModelKind,
 } from "~/lib/user-models/types"
 import { useUserModelUploads } from "~/lib/user-models/upload-queue"
-import { MODEL_GENRES } from "~/lib/model-genre"
-import { MODEL_GENRE_LABELS } from "~/lib/model-genre-label"
 import { cn } from "~/lib/utils"
 
 export type ModelLibraryProps = {
@@ -250,7 +251,10 @@ const isSafetensors = (file: File) =>
  */
 export function ModelLibrary(props: ModelLibraryProps) {
   const { t, i18n } = useLingui()
-  const genreOptions = MODEL_GENRES.map((value) => ({
+  const isR18Allowed = useR18Allowed()
+  const genreOptions = MODEL_GENRES.filter(
+    (value) => isR18Allowed || !isR18Genre(value),
+  ).map((value) => ({
     value,
     label: i18n._(MODEL_GENRE_LABELS[value]),
   }))

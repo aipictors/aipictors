@@ -7,24 +7,35 @@ import {
   LayoutGridIcon,
   LockIcon,
   PlusIcon,
+  SparklesIcon,
   XIcon,
 } from "lucide-react"
+import { useState } from "react"
+import { toast } from "sonner"
 import { CoinIcon } from "~/components/coin-icon"
 import { officialBaseModel } from "~/components/model-library/model-library-utils"
+import {
+  AlertDialog,
+  AlertDialogAction,
+  AlertDialogCancel,
+  AlertDialogContent,
+  AlertDialogDescription,
+  AlertDialogFooter,
+  AlertDialogHeader,
+  AlertDialogTitle,
+} from "~/components/ui/alert-dialog"
 import { Button } from "~/components/ui/button"
 import {
   formatPickupWeek,
   useUserModelPickup,
 } from "~/components/user-models/user-model-pickup-banner"
+import { useR18Allowed } from "~/hooks/use-r18-allowed"
 import { Link } from "~/lib/app/locale-router"
-import { baseModelLabel } from "~/lib/user-models/constants"
+import { isR18Genre } from "~/lib/model-genre"
 import { MODEL_GENRE_LABELS } from "~/lib/model-genre-label"
+import { baseModelLabel } from "~/lib/user-models/constants"
+import { addQualityPrompt } from "~/lib/user-models/recommended-prompts"
 import { cn } from "~/lib/utils"
-import {
-  findRepresentativeModel,
-  REPRESENTATIVE_GENRES,
-  type RepresentativeGenre,
-} from "~/routes/($lang).generation._index/utils/representative-models"
 import {
   isLiteOnlyModel,
   isNoQueueModel,
@@ -45,6 +56,12 @@ import {
 import { useGenerationContext } from "~/routes/($lang).generation._index/hooks/use-generation-context"
 import { useUserModelSelection } from "~/routes/($lang).generation._index/hooks/use-user-model-selection"
 import { getGenerationModelSeconds } from "~/routes/($lang).generation._index/utils/generation-model-seconds"
+import {
+  findRepresentativeModel,
+  REPRESENTATIVE_GENRES,
+  REPRESENTATIVE_MODELS,
+  type RepresentativeGenre,
+} from "~/routes/($lang).generation._index/utils/representative-models"
 import { toResizedImageUrl } from "~/utils/resized-image-url"
 
 type Props = {
@@ -100,63 +117,144 @@ const toModelCostCaption = (modelName: string, modelType: string) => {
 }
 
 /**
- * ジャンルのボタン（押すと代表モデルとおすすめ設定をまとめて入れる）
+ * ジャンルのボタン（押すと代表モデルと生成パラメータを入れる。プロンプトは変えない）
+ * 押した直後は、おすすめのプロンプトを使うボタンを下に出す
  */
 function GenreButtons() {
   const { t, i18n } = useLingui()
   const context = useGenerationContext()
   const library = useModelLibraryLauncher()
   const userModelSelection = useUserModelSelection()
+  const isR18Allowed = useR18Allowed()
+  const [lastGenre, setLastGenre] = useState<RepresentativeGenre | null>(null)
+  const [isConfirmOpen, setIsConfirmOpen] = useState(false)
   const genreHints: Record<RepresentativeGenre, string> = {
     illustration: t`アニメ風`,
     real: t`実写風`,
     "semi-real": t`実写とアニメの中間`,
+    background: t`風景・背景`,
+    "r18-illustration": t`アニメ風・R18`,
+    "r18-real": t`実写風・R18`,
   }
   const currentId = userModelSelection.checkpoint
     ? null
     : context.config.modelId
+  const genres = REPRESENTATIVE_GENRES.filter(
+    (genre) => isR18Allowed || !isR18Genre(genre),
+  )
+  const recommended = lastGenre
+    ? REPRESENTATIVE_MODELS[lastGenre].settings
+    : null
+  // 押したあとに別のモデルへ変えたら案内は閉じる
+  const lastModel = lastGenre
+    ? findRepresentativeModel(lastGenre, context.imageModels)
+    : null
+  const isPanelVisible =
+    recommended !== null && lastModel !== null && currentId === lastModel.id
+
+  const applyPrompts = () => {
+    if (!recommended || !lastGenre) return
+    const previousPrompt = context.config.promptText
+    const previousNegative = context.config.negativePromptText
+    const genreLabel = i18n._(MODEL_GENRE_LABELS[lastGenre])
+    // 本文は残して先頭に品質タグ、ネガティブはおすすめに置き換える
+    context.updatePromptAndNegativePrompt(
+      addQualityPrompt(previousPrompt, recommended.qualityPrompt),
+      recommended.negativePrompt,
+    )
+    setIsConfirmOpen(false)
+    setLastGenre(null)
+    toast(t`${genreLabel}向けのプロンプトにしました`, {
+      action: {
+        label: t`元に戻す`,
+        onClick: () =>
+          context.updatePromptAndNegativePrompt(
+            previousPrompt,
+            previousNegative,
+          ),
+      },
+    })
+  }
+
   return (
-    <div className="grid grid-cols-3 gap-2">
-      {REPRESENTATIVE_GENRES.map((genre) => {
-        const model = findRepresentativeModel(genre, context.imageModels)
-        if (!model) return null
-        const label = i18n._(MODEL_GENRE_LABELS[genre])
-        const isSelected = currentId === model.id
-        return (
-          <button
-            key={genre}
-            type="button"
-            onClick={() => library.selectGenre(genre)}
-            aria-pressed={isSelected}
-            title={t`${label}: ${genreHints[genre]}`}
-            className={cn(
-              "group relative overflow-hidden rounded-lg border text-left transition-colors",
-              isSelected
-                ? "border-foreground ring-1 ring-foreground"
-                : "hover:border-foreground/50",
-            )}
-          >
-            <span className="block aspect-[4/3] w-full bg-muted">
-              {model.thumbnailImageURL && (
-                <img
-                  src={toResizedImageUrl(model.thumbnailImageURL, 240)}
-                  alt=""
-                  className="size-full object-cover"
-                  draggable={false}
-                />
+    <div className="space-y-2">
+      <div className="grid grid-cols-2 gap-2">
+        {genres.map((genre) => {
+          const model = findRepresentativeModel(genre, context.imageModels)
+          if (!model) return null
+          const label = i18n._(MODEL_GENRE_LABELS[genre])
+          const isSelected = currentId === model.id && lastGenre === genre
+          return (
+            <button
+              key={genre}
+              type="button"
+              onClick={() => {
+                library.selectGenre(genre)
+                setLastGenre(genre)
+              }}
+              aria-pressed={isSelected}
+              title={t`${label}: ${genreHints[genre]}`}
+              className={cn(
+                "group relative overflow-hidden rounded-lg border text-left transition-colors",
+                isSelected
+                  ? "border-foreground ring-1 ring-foreground"
+                  : "hover:border-foreground/50",
               )}
-            </span>
-            <span className="block bg-background px-2 py-1">
-              <span className="block font-semibold text-sm leading-5">
-                {label}
+            >
+              <span className="block aspect-[16/9] w-full bg-muted">
+                {model.thumbnailImageURL && (
+                  <img
+                    src={toResizedImageUrl(model.thumbnailImageURL, 240)}
+                    alt=""
+                    className="size-full object-cover"
+                    draggable={false}
+                  />
+                )}
               </span>
-              <span className="block truncate text-[11px] text-muted-foreground leading-4">
-                {genreHints[genre]}
+              <span className="block bg-background px-2 py-1">
+                <span className="block font-semibold text-sm leading-5">
+                  {label}
+                </span>
+                <span className="block truncate text-[11px] text-muted-foreground leading-4">
+                  {genreHints[genre]}
+                </span>
               </span>
-            </span>
-          </button>
-        )
-      })}
+            </button>
+          )
+        })}
+      </div>
+      {isPanelVisible && recommended && (
+        <div className="space-y-1.5 rounded-lg border bg-muted/40 p-2.5">
+          <p className="break-words text-[11px] text-muted-foreground leading-4">
+            {t`品質: ${recommended.qualityPrompt}`}
+            <br />
+            {t`ネガティブ: ${recommended.negativePrompt}`}
+          </p>
+          <ConfigWideButton
+            className="bg-background"
+            onClick={() => setIsConfirmOpen(true)}
+          >
+            <SparklesIcon />
+            {t`おすすめのプロンプトも使う`}
+          </ConfigWideButton>
+        </div>
+      )}
+      <AlertDialog open={isConfirmOpen} onOpenChange={setIsConfirmOpen}>
+        <AlertDialogContent>
+          <AlertDialogHeader>
+            <AlertDialogTitle>{t`おすすめのプロンプトを使いますか？`}</AlertDialogTitle>
+            <AlertDialogDescription>
+              {t`今のネガティブプロンプトはおすすめに置き換わり、プロンプトの先頭に品質タグが足されます（プロンプトの本文は残ります）。トーストの「元に戻す」で戻せます。`}
+            </AlertDialogDescription>
+          </AlertDialogHeader>
+          <AlertDialogFooter>
+            <AlertDialogCancel>{t`キャンセル`}</AlertDialogCancel>
+            <AlertDialogAction onClick={applyPrompts}>
+              {t`使う`}
+            </AlertDialogAction>
+          </AlertDialogFooter>
+        </AlertDialogContent>
+      </AlertDialog>
     </div>
   )
 }

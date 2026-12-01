@@ -7,7 +7,7 @@ import type {
   OfficialCheckpoint,
   OfficialLora,
 } from "~/components/model-library/model-library-types"
-import { classifyModelGenre } from "~/lib/model-genre"
+import { matchesModelGenre } from "~/lib/model-genre"
 import { baseModelLabel } from "~/lib/user-models/constants"
 import { officialLoraFamily } from "~/lib/user-models/lora-compat"
 import type { UserModel, UserModelBaseModel } from "~/lib/user-models/types"
@@ -135,7 +135,7 @@ export const filterLibraryItems = (
     if (
       filters.genre &&
       item.officialCheckpoint &&
-      classifyModelGenre(item.officialCheckpoint) !== filters.genre
+      !matchesModelGenre(item.officialCheckpoint, filters.genre)
     ) {
       return false
     }

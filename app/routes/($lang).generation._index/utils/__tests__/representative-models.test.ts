@@ -26,6 +26,6 @@ describe("findRepresentativeModel", () => {
   })
   it("なければ null", () => {
     expect(findRepresentativeModel("real", [])).toBeNull()
-    expect(REPRESENTATIVE_GENRES).toHaveLength(3)
+    expect(REPRESENTATIVE_GENRES).toHaveLength(6)
   })
 })

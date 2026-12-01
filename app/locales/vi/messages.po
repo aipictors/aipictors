@@ -1738,6 +1738,10 @@ msgstr "Thẻ 1"
 msgid "投稿 {0}・入賞 {1}"
 msgstr "Đăng {0} · Giải thưởng {1}"
 
+#: app/routes/($lang).generation._index/components/config-view/generation-model-section.tsx
+msgid "今のネガティブプロンプトはおすすめに置き換わり、プロンプトの先頭に品質タグが足されます（プロンプトの本文は残ります）。トーストの「元に戻す」で戻せます。"
+msgstr "Negative prompt hiện tại sẽ được thay thế bằng gợi ý, và các thẻ chất lượng sẽ được thêm vào đầu prompt (nội dung prompt gốc vẫn được giữ nguyên). Bạn có thể hoàn tác bằng nút \"Hoàn tác\" trên thông báo toast."
+
 #: app/components/model-library/model-library-items.tsx
 #: app/components/user-models/user-model-card.tsx
 #: app/routes/($lang)._main.models.u.$id/components/user-model-detail.tsx
@@ -2243,6 +2247,7 @@ msgstr "Quy định (Điều khoản phần thưởng nhà sáng tạo)"
 #: app/routes/($lang).generation_.studio/components/studio-toolbar.tsx
 #: app/routes/($lang).generation._index/components/config-view/generation-config-model-recommendation.tsx
 #: app/routes/($lang).generation._index/components/config-view/generation-model-library-provider.tsx
+#: app/routes/($lang).generation._index/components/config-view/generation-model-section.tsx
 #: app/routes/($lang).generation._index/components/generation-user-model-from-url.tsx
 #: app/routes/($lang).settings.followed.tags/components/followed-tag-list.tsx
 msgid "元に戻す"
@@ -11479,6 +11484,10 @@ msgstr "Lộ trình"
 msgid "描き込み・陰影が増え、雰囲気も選べます"
 msgstr "Tăng chi tiết, đổ bóng và cho phép chọn không gian"
 
+#: app/routes/($lang).generation._index/components/config-view/generation-model-section.tsx
+msgid "おすすめのプロンプトも使う"
+msgstr "Sử dụng các gợi ý prompt"
+
 #: app/utils/leave-survey.ts
 msgid "どんなときに足りませんでしたか？"
 msgstr "Bạn đã bị thiếu vào lúc nào?"
@@ -16082,6 +16091,7 @@ msgstr "{loyaltyCoins} xu premium ở mỗi lần gia hạn (không hết hạn)
 msgid "3Dスタジオを開く"
 msgstr "Mở Studio 3D"
 
+#: app/lib/model-genre-label.ts
 #: app/routes/($lang).r._index/components/sensitive-home-about.tsx
 msgid "R18 イラスト"
 msgstr "Hình minh họa R18"
@@ -17939,6 +17949,10 @@ msgstr "Xem trước hiệu ứng gacha"
 #: app/routes/($lang).generation_.studio/utils/studio-character-words.ts
 msgid "無表情"
 msgstr "Vô cảm"
+
+#: app/routes/($lang).generation._index/components/config-view/generation-model-section.tsx
+msgid "おすすめのプロンプトを使いますか？"
+msgstr "Bạn có muốn sử dụng các gợi ý prompt không?"
 
 #: app/lib/requests-api.ts
 msgid "期限切れ"
@@ -20409,6 +20423,10 @@ msgstr "Tổng cộng bài đăng đầu tiên và {otherWorksCount} tác phẩm
 msgid "動画ファイルを選択してください"
 msgstr "Vui lòng chọn tệp video"
 
+#: app/routes/($lang).generation._index/components/config-view/generation-model-section.tsx
+msgid "使う"
+msgstr "Sử dụng"
+
 #: app/routes/($lang).generation._index/components/config-view/generation-config-control-net.tsx
 msgid "ControlNetの手法を選ぶ"
 msgstr "Chọn phương thức ControlNet"
@@ -20853,6 +20871,10 @@ msgstr "Đặt hàng tác phẩm từ gói của nhà sáng tạo bằng xu. B�
 #: app/components/plus-upsell-card.tsx
 msgid "ライトを{TRIAL_DAYS}日間無料で試す"
 msgstr "Dùng thử Lite miễn phí {TRIAL_DAYS} ngày"
+
+#: app/routes/($lang).generation._index/components/config-view/generation-model-section.tsx
+msgid "{genreLabel}向けのプロンプトにしました"
+msgstr "Đã đặt prompt cho {genreLabel}"
 
 #: app/routes/($lang)._main.terms_.r18/route.tsx
 msgid "このページは、R18 / R18G作品の投稿・公開時に適用される追加ルールです。"
@@ -22497,6 +22519,7 @@ msgstr "Sticker của {0}"
 #: app/routes/($lang).generation._index/components/config-view/generation-config-control-net.tsx
 #: app/routes/($lang).generation._index/components/config-view/generation-config-delete-memo-confirm-dialog.tsx
 #: app/routes/($lang).generation._index/components/config-view/generation-config-reset-confirm-dialog.tsx
+#: app/routes/($lang).generation._index/components/config-view/generation-model-section.tsx
 #: app/routes/($lang).generation._index/components/generation-task-delete-confirm-dialog.tsx
 #: app/routes/($lang).generation._index/components/generation-task-delete-memo-confirm-dialog.tsx
 #: app/routes/($lang).generation._index/components/generation-task-post-confirm-dialog.tsx
@@ -23923,6 +23946,10 @@ msgstr "Vui lòng tải lại trang và thử lại."
 #: app/routes/($lang)._main._index/route.tsx
 msgid "Aipictors（AIピクターズ）- AIイラスト・AI画像の投稿・生成サイト"
 msgstr "Aipictors - Trang web đăng và tạo ảnh minh họa, hình ảnh AI"
+
+#: app/routes/($lang).generation._index/components/config-view/generation-model-section.tsx
+msgid "実写風・R18"
+msgstr "Ảnh thực tế・R18"
 
 #: app/routes/($lang).generation_.studio/components/studio-recent-results.tsx
 #: app/routes/($lang).generation._index/components/generation-view/generation-sidebar-recent-history.tsx
@@ -28870,6 +28897,7 @@ msgid "デバイスモード使用"
 msgstr "Sử dụng chế độ thiết bị"
 
 #: app/components/style-creators/style-names.ts
+#: app/routes/($lang).generation._index/components/config-view/generation-model-section.tsx
 msgid "風景・背景"
 msgstr "Phong cảnh / Ảnh nền"
 
@@ -32414,6 +32442,11 @@ msgstr "{dailyFreeCoins} xu miễn phí mỗi ngày (tối đa {dailyImages} ả
 msgid "本文に差し込む画像"
 msgstr "Hình ảnh chèn vào văn bản"
 
+#. placeholder {0}: recommended.negativePrompt
+#: app/routes/($lang).generation._index/components/config-view/generation-model-section.tsx
+msgid "ネガティブ: {0}"
+msgstr "Negative: {0}"
+
 #: app/routes/($lang).events.aipictors-4th-anniversary/route.tsx
 msgid "記念作品ギャラリー"
 msgstr "Thư viện tác phẩm kỷ niệm"
@@ -32939,6 +32972,10 @@ msgstr "Thẻ của bạn cần xác thực thêm nhưng không thể mở màn 
 #: app/routes/($lang)._main.plus._index/components/pass-plan-description.tsx
 msgid "{planName}に登録する"
 msgstr "Đăng ký {planName}"
+
+#: app/routes/($lang).generation._index/components/config-view/generation-model-section.tsx
+msgid "アニメ風・R18"
+msgstr "Phong cách anime・R18"
 
 #: app/routes/($lang).generation._index/components/config-view/generation-config-output.tsx
 msgid "縦と横を入れ替える"
@@ -36559,6 +36596,11 @@ msgstr "Phóng to kết quả tạo này"
 msgid "「{jobName}」をアップロードしました"
 msgstr "Đã tải lên “{jobName}”"
 
+#. placeholder {0}: recommended.qualityPrompt
+#: app/routes/($lang).generation._index/components/config-view/generation-model-section.tsx
+msgid "品質: {0}"
+msgstr "Chất lượng: {0}"
+
 #: app/config.ts
 msgctxt "meta"
 msgid "Aipictors で開催中・過去のAIイラストのイベント・コンテストの一覧です。"
@@ -38417,6 +38459,10 @@ msgstr "Xu đã nhận"
 #: app/routes/($lang).generation_.studio/components/studio-bottom-bar.tsx
 #~ msgid "{0}枚・{1}コイン"
 #~ msgstr "{0} ảnh · {1} xu"
+
+#: app/lib/model-genre-label.ts
+msgid "R18 リアル"
+msgstr "R18 ảnh thực tế"
 
 #: app/routes/($lang)._main.help._index/components/help-sections.ts
 msgid "閲覧・投稿・いいね・コメントは無料です。画像生成も毎日のフリーコインで無料で使えます。たくさん生成したい方向けに有料プランもあります。"

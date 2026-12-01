@@ -1,5 +1,9 @@
 import { describe, expect, it } from "bun:test"
-import { classifyModelGenre } from "~/lib/model-genre"
+import {
+  classifyModelGenre,
+  isR18Genre,
+  matchesModelGenre,
+} from "~/lib/model-genre"
 
 describe("classifyModelGenre", () => {
   it("カテゴリから分ける", () => {
@@ -33,5 +37,21 @@ describe("classifyModelGenre", () => {
     expect(classifyModelGenre({ name: "flux.1 pro", type: "FLUX" })).toBe(
       "other",
     )
+  })
+})
+
+describe("matchesModelGenre / R18", () => {
+  it("R18 は名前の表で判定する", () => {
+    expect(
+      matchesModelGenre(
+        { name: "oneObsession_15Noobai.safetensors [x]" },
+        "r18-illustration",
+      ),
+    ).toBe(true)
+    expect(
+      matchesModelGenre({ name: "ProfiteroleMix" }, "r18-illustration"),
+    ).toBe(false)
+    expect(isR18Genre("r18-real")).toBe(true)
+    expect(isR18Genre("real")).toBe(false)
   })
 })

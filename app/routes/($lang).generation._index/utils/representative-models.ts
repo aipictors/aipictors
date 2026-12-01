@@ -7,13 +7,22 @@ import type { ModelGenre } from "~/lib/model-genre"
 
 export type RepresentativeGenre = Extract<
   ModelGenre,
-  "illustration" | "semi-real" | "real"
+  | "illustration"
+  | "semi-real"
+  | "real"
+  | "background"
+  | "r18-illustration"
+  | "r18-real"
 >
 
+/** ボタンの並び順。R18 の 2 つは R18 表示の人にだけ出す */
 export const REPRESENTATIVE_GENRES: RepresentativeGenre[] = [
   "illustration",
-  "real",
   "semi-real",
+  "real",
+  "background",
+  "r18-illustration",
+  "r18-real",
 ]
 
 export type RepresentativeSettings = {
@@ -26,9 +35,9 @@ export type RepresentativeSettings = {
   clipSkip: number
   /** null ならモデルの種類ごとの既定の VAE */
   vae: string | null
-  /** プロンプトの先頭に足す品質タグ（すでにあるタグは足さない） */
+  /** 「おすすめのプロンプトも使う」で先頭に足す品質タグ（ボタンを押しただけでは入れない） */
   qualityPrompt: string
-  /** ネガティブプロンプトの後ろに足す */
+  /** 「おすすめのプロンプトも使う」でネガティブに入れる */
   negativePrompt: string
 }
 
@@ -62,7 +71,7 @@ const sdxlRealSettings: RepresentativeSettings = {
   qualityPrompt:
     "photorealistic, best quality, detailed skin, natural lighting",
   negativePrompt:
-    "worst quality, low quality, cartoon, anime, illustration, watermark",
+    "nsfw, worst quality, low quality, cartoon, anime, illustration, watermark",
 }
 
 const sd1SemiRealSettings: RepresentativeSettings = {
@@ -75,7 +84,31 @@ const sd1SemiRealSettings: RepresentativeSettings = {
   vae: null,
   qualityPrompt: "masterpiece, best quality, extremely detailed",
   negativePrompt:
+    "nsfw, worst quality, low quality, bad anatomy, bad hands, watermark",
+}
+
+const sd1BackgroundSettings: RepresentativeSettings = {
+  sizeType: "SD1_768_512",
+  sampler: "DPM++ 2M",
+  scheduler: "Karras",
+  steps: 25,
+  scale: 7,
+  clipSkip: 1,
+  vae: null,
+  qualityPrompt: "masterpiece, best quality, scenery, no humans, detailed",
+  negativePrompt: "nsfw, person, worst quality, low quality, watermark, text",
+}
+
+const r18IllustrationSettings: RepresentativeSettings = {
+  ...sdxlIllustriousSettings,
+  negativePrompt:
     "worst quality, low quality, bad anatomy, bad hands, watermark",
+}
+
+const r18RealSettings: RepresentativeSettings = {
+  ...sdxlRealSettings,
+  negativePrompt:
+    "worst quality, low quality, cartoon, anime, illustration, watermark",
 }
 
 export const REPRESENTATIVE_MODELS: Record<
@@ -93,6 +126,18 @@ export const REPRESENTATIVE_MODELS: Record<
   "semi-real": {
     modelNames: ["realcartoon3d_v14", "hotarubreedTypeASemi_v10"],
     settings: sd1SemiRealSettings,
+  },
+  background: {
+    modelNames: ["cheeseDaddysLandscapes_35FP16", "ChineseLandscapeArt_v10"],
+    settings: sd1BackgroundSettings,
+  },
+  "r18-illustration": {
+    modelNames: ["oneObsession_15Noobai", "visionaryIllustrious_v3"],
+    settings: r18IllustrationSettings,
+  },
+  "r18-real": {
+    modelNames: ["beretMixReal_v120VAE", "fudukiMix_v20"],
+    settings: r18RealSettings,
   },
 }
 

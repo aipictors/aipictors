@@ -1744,6 +1744,10 @@ msgstr "Tab 1"
 msgid "投稿 {0}・入賞 {1}"
 msgstr "{0} posts · {1} awards"
 
+#: app/routes/($lang).generation._index/components/config-view/generation-model-section.tsx
+msgid "今のネガティブプロンプトはおすすめに置き換わり、プロンプトの先頭に品質タグが足されます（プロンプトの本文は残ります）。トーストの「元に戻す」で戻せます。"
+msgstr "The current negative prompt will be replaced by the recommended one, and quality tags will be added to the beginning of the prompt (the original prompt body will remain). You can revert this using 'Undo' in the toast notification."
+
 #: app/components/model-library/model-library-items.tsx
 #: app/components/user-models/user-model-card.tsx
 #: app/routes/($lang)._main.models.u.$id/components/user-model-detail.tsx
@@ -2249,6 +2253,7 @@ msgstr "the Creator Rewards Terms"
 #: app/routes/($lang).generation_.studio/components/studio-toolbar.tsx
 #: app/routes/($lang).generation._index/components/config-view/generation-config-model-recommendation.tsx
 #: app/routes/($lang).generation._index/components/config-view/generation-model-library-provider.tsx
+#: app/routes/($lang).generation._index/components/config-view/generation-model-section.tsx
 #: app/routes/($lang).generation._index/components/generation-user-model-from-url.tsx
 #: app/routes/($lang).settings.followed.tags/components/followed-tag-list.tsx
 msgid "元に戻す"
@@ -11484,6 +11489,10 @@ msgstr "Roadmap"
 msgid "描き込み・陰影が増え、雰囲気も選べます"
 msgstr "Adds more details and shading, and lets you choose the atmosphere"
 
+#: app/routes/($lang).generation._index/components/config-view/generation-model-section.tsx
+msgid "おすすめのプロンプトも使う"
+msgstr "Use recommended prompts"
+
 #: app/utils/leave-survey.ts
 msgid "どんなときに足りませんでしたか？"
 msgstr "When did you run short?"
@@ -16086,6 +16095,7 @@ msgstr "{loyaltyCoins} premium coins at every renewal (never expire)"
 msgid "3Dスタジオを開く"
 msgstr "Open 3D Studio"
 
+#: app/lib/model-genre-label.ts
 #: app/routes/($lang).r._index/components/sensitive-home-about.tsx
 msgid "R18 イラスト"
 msgstr "R18 illustrations"
@@ -17943,6 +17953,10 @@ msgstr "Preview gacha animation"
 #: app/routes/($lang).generation_.studio/utils/studio-character-words.ts
 msgid "無表情"
 msgstr "Expressionless"
+
+#: app/routes/($lang).generation._index/components/config-view/generation-model-section.tsx
+msgid "おすすめのプロンプトを使いますか？"
+msgstr "Use recommended prompts?"
 
 #: app/lib/requests-api.ts
 msgid "期限切れ"
@@ -20413,6 +20427,10 @@ msgstr "Your first post and {otherWorksCount} recent works"
 msgid "動画ファイルを選択してください"
 msgstr "Please select a video file"
 
+#: app/routes/($lang).generation._index/components/config-view/generation-model-section.tsx
+msgid "使う"
+msgstr "Use"
+
 #: app/routes/($lang).generation._index/components/config-view/generation-config-control-net.tsx
 msgid "ControlNetの手法を選ぶ"
 msgstr "Choose ControlNet method"
@@ -20857,6 +20875,10 @@ msgstr "Commission a work from a creator's menu, paid with either free or premiu
 #: app/components/plus-upsell-card.tsx
 msgid "ライトを{TRIAL_DAYS}日間無料で試す"
 msgstr "Try Lite free for {TRIAL_DAYS} days"
+
+#: app/routes/($lang).generation._index/components/config-view/generation-model-section.tsx
+msgid "{genreLabel}向けのプロンプトにしました"
+msgstr "Set prompt for {genreLabel}"
 
 #: app/routes/($lang)._main.terms_.r18/route.tsx
 msgid "このページは、R18 / R18G作品の投稿・公開時に適用される追加ルールです。"
@@ -22501,6 +22523,7 @@ msgstr "Stickers by {0}"
 #: app/routes/($lang).generation._index/components/config-view/generation-config-control-net.tsx
 #: app/routes/($lang).generation._index/components/config-view/generation-config-delete-memo-confirm-dialog.tsx
 #: app/routes/($lang).generation._index/components/config-view/generation-config-reset-confirm-dialog.tsx
+#: app/routes/($lang).generation._index/components/config-view/generation-model-section.tsx
 #: app/routes/($lang).generation._index/components/generation-task-delete-confirm-dialog.tsx
 #: app/routes/($lang).generation._index/components/generation-task-delete-memo-confirm-dialog.tsx
 #: app/routes/($lang).generation._index/components/generation-task-post-confirm-dialog.tsx
@@ -23927,6 +23950,10 @@ msgstr "Please refresh and try again."
 #: app/routes/($lang)._main._index/route.tsx
 msgid "Aipictors（AIピクターズ）- AIイラスト・AI画像の投稿・生成サイト"
 msgstr "Aipictors - AI illustration & image posting and generation site"
+
+#: app/routes/($lang).generation._index/components/config-view/generation-model-section.tsx
+msgid "実写風・R18"
+msgstr "Photorealistic / R18"
 
 #: app/routes/($lang).generation_.studio/components/studio-recent-results.tsx
 #: app/routes/($lang).generation._index/components/generation-view/generation-sidebar-recent-history.tsx
@@ -28874,6 +28901,7 @@ msgid "デバイスモード使用"
 msgstr "Use device mode"
 
 #: app/components/style-creators/style-names.ts
+#: app/routes/($lang).generation._index/components/config-view/generation-model-section.tsx
 msgid "風景・背景"
 msgstr "Scenery / Backgrounds"
 
@@ -32418,6 +32446,11 @@ msgstr "{dailyFreeCoins} free coins every day ({dailyImages} images)"
 msgid "本文に差し込む画像"
 msgstr "Image to insert in text"
 
+#. placeholder {0}: recommended.negativePrompt
+#: app/routes/($lang).generation._index/components/config-view/generation-model-section.tsx
+msgid "ネガティブ: {0}"
+msgstr "Negative: {0}"
+
 #: app/routes/($lang).events.aipictors-4th-anniversary/route.tsx
 msgid "記念作品ギャラリー"
 msgstr "Anniversary gallery"
@@ -32943,6 +32976,10 @@ msgstr "Your card needs extra verification, but we couldn't open the payment pag
 #: app/routes/($lang)._main.plus._index/components/pass-plan-description.tsx
 msgid "{planName}に登録する"
 msgstr "Get {planName}"
+
+#: app/routes/($lang).generation._index/components/config-view/generation-model-section.tsx
+msgid "アニメ風・R18"
+msgstr "Anime-style / R18"
 
 #: app/routes/($lang).generation._index/components/config-view/generation-config-output.tsx
 msgid "縦と横を入れ替える"
@@ -36563,6 +36600,11 @@ msgstr "Enlarge this generation result"
 msgid "「{jobName}」をアップロードしました"
 msgstr "Uploaded \"{jobName}\""
 
+#. placeholder {0}: recommended.qualityPrompt
+#: app/routes/($lang).generation._index/components/config-view/generation-model-section.tsx
+msgid "品質: {0}"
+msgstr "Quality: {0}"
+
 #: app/config.ts
 msgctxt "meta"
 msgid "Aipictors で開催中・過去のAIイラストのイベント・コンテストの一覧です。"
@@ -38421,6 +38463,10 @@ msgstr "Coins earned"
 #: app/routes/($lang).generation_.studio/components/studio-bottom-bar.tsx
 #~ msgid "{0}枚・{1}コイン"
 #~ msgstr "{0} images / {1} coins"
+
+#: app/lib/model-genre-label.ts
+msgid "R18 リアル"
+msgstr "R18 Photorealistic"
 
 #: app/routes/($lang)._main.help._index/components/help-sections.ts
 msgid "閲覧・投稿・いいね・コメントは無料です。画像生成も毎日のフリーコインで無料で使えます。たくさん生成したい方向けに有料プランもあります。"
