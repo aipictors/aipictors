@@ -87,6 +87,14 @@ const sd1SemiRealSettings: RepresentativeSettings = {
     "nsfw, worst quality, low quality, bad anatomy, bad hands, watermark",
 }
 
+const sdxlSemiRealSettings: RepresentativeSettings = {
+  ...sdxlIllustriousSettings,
+  qualityPrompt:
+    "masterpiece, best quality, amazing quality, very aesthetic, semi-realistic",
+  negativePrompt:
+    "nsfw, worst quality, low quality, bad anatomy, bad hands, watermark",
+}
+
 const sd1BackgroundSettings: RepresentativeSettings = {
   sizeType: "SD1_768_512",
   sampler: "DPM++ 2M",
@@ -106,9 +114,11 @@ const r18IllustrationSettings: RepresentativeSettings = {
 }
 
 const r18RealSettings: RepresentativeSettings = {
-  ...sdxlRealSettings,
+  ...sdxlIllustriousSettings,
+  qualityPrompt:
+    "masterpiece, best quality, amazing quality, very aesthetic, photorealistic",
   negativePrompt:
-    "worst quality, low quality, cartoon, anime, illustration, watermark",
+    "worst quality, low quality, bad anatomy, bad hands, watermark",
 }
 
 export const REPRESENTATIVE_MODELS: Record<
@@ -116,27 +126,47 @@ export const REPRESENTATIVE_MODELS: Record<
   RepresentativeModel
 > = {
   illustration: {
-    modelNames: ["visionaryIllustrious_v3", "oneObsession_15Noobai"],
+    modelNames: [
+      "pieBlueberry_v2",
+      "visionaryIllustrious_v3",
+      "oneObsession_15Noobai",
+    ],
     settings: sdxlIllustriousSettings,
   },
   real: {
-    modelNames: ["beretMixReal_v120VAE", "fudukiMix_v20"],
+    modelNames: [
+      "cyberRealisticXL_v10",
+      "beretMixReal_v120VAE",
+      "fudukiMix_v20",
+    ],
     settings: sdxlRealSettings,
   },
   "semi-real": {
-    modelNames: ["realcartoon3d_v14", "hotarubreedTypeASemi_v10"],
-    settings: sd1SemiRealSettings,
+    modelNames: [
+      "semiRealMM_v5",
+      "realcartoon3d_v14",
+      "hotarubreedTypeASemi_v10",
+    ],
+    settings: sdxlSemiRealSettings,
   },
   background: {
     modelNames: ["cheeseDaddysLandscapes_35FP16", "ChineseLandscapeArt_v10"],
     settings: sd1BackgroundSettings,
   },
   "r18-illustration": {
-    modelNames: ["oneObsession_15Noobai", "visionaryIllustrious_v3"],
+    modelNames: [
+      "unholyDesireMix_v9",
+      "oneObsession_15Noobai",
+      "visionaryIllustrious_v3",
+    ],
     settings: r18IllustrationSettings,
   },
   "r18-real": {
-    modelNames: ["beretMixReal_v120VAE", "fudukiMix_v20"],
+    modelNames: [
+      "cyberIllustrious_v12",
+      "beretMixReal_v120VAE",
+      "fudukiMix_v20",
+    ],
     settings: r18RealSettings,
   },
 }

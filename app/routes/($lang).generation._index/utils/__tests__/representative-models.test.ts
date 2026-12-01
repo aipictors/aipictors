@@ -24,6 +24,23 @@ describe("findRepresentativeModel", () => {
     expect(findRepresentativeModel("real", models)?.id).toBe("3")
     expect(findRepresentativeModel("semi-real", models)?.id).toBe("1")
   })
+  it("新しい代表モデルが登録されていれば先に選ぶ", () => {
+    const withNew = [
+      ...models,
+      {
+        id: "9",
+        name: "pieBlueberry_v2.safetensors [0c251b4dca]",
+        type: "SDXL",
+      },
+      {
+        id: "10",
+        name: "semiRealMM_v5.safetensors [41b1a41b9c]",
+        type: "SDXL",
+      },
+    ]
+    expect(findRepresentativeModel("illustration", withNew)?.id).toBe("9")
+    expect(findRepresentativeModel("semi-real", withNew)?.id).toBe("10")
+  })
   it("なければ null", () => {
     expect(findRepresentativeModel("real", [])).toBeNull()
     expect(REPRESENTATIVE_GENRES).toHaveLength(6)

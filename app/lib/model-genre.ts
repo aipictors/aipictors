@@ -42,7 +42,7 @@ export const R18_MODEL_NAMES: Record<
     "flanimeIllustriousXL",
     "mhillustrious_v10",
   ],
-  "r18-real": ["beretMixReal_v120VAE", "fudukiMix_v20"],
+  "r18-real": ["cyberIllustrious_v12", "beretMixReal_v120VAE", "fudukiMix_v20"],
 }
 
 /**
@@ -70,6 +70,9 @@ const GENRE_BY_NAME: [string, ModelGenre][] = [
   ["hotarubreedtypecsemi", "semi-real"],
   ["blazingdrive_", "semi-real"],
   ["beretmixreal", "real"],
+  ["cyberrealisticxl", "real"],
+  ["cyberillustrious", "real"],
+  ["semirealmm", "semi-real"],
   ["moss_jibmix", "real"],
   ["moss_image", "other"],
   ["z_image", "other"],
