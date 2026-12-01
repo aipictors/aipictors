@@ -2,6 +2,7 @@ import {
   BufferGeometry,
   CapsuleGeometry,
   CatmullRomCurve3,
+  DoubleSide,
   Float32BufferAttribute,
   Group,
   type Material,
@@ -20,6 +21,7 @@ import {
   type StudioPoint,
   toDollDimensions,
   toHairStyleShape,
+  toShellPoint,
   toTuftPoints,
 } from "~/routes/($lang).generation_.studio/utils/studio-doll-shape"
 import type { StudioVrmBoneName } from "~/routes/($lang).generation_.studio/utils/studio-vrm-pose"
@@ -169,22 +171,33 @@ const buildHair = (
   material: Material,
 ) => {
   const shape = toHairStyleShape(hair)
-  if (shape.cap > 0) {
-    // 頭を覆う部分（顔の前・下は空ける）
-    const geometry = new SphereGeometry(
-      headRadius * shape.cap,
-      28,
-      18,
-      0,
-      Math.PI * 2,
-      0,
-      Math.PI * 0.62,
-    )
-    const cap = new Mesh(geometry, material)
-    // 後ろを少し下まで覆い、前は額まで
-    cap.rotation.x = -0.35
-    cap.userData.isHair = true
-    origin.add(cap)
+  if (shape.shell !== null) {
+    const shell = shape.shell
+    const columns = 48
+    const rows = 32
+    const vertices: number[] = []
+    const indices: number[] = []
+    for (let i = 0; i <= columns; i += 1) {
+      const azimuth = (360 * i) / columns - 180
+      for (let j = 0; j <= rows; j += 1) {
+        const point = toShellPoint(shell, azimuth, j / rows)
+        vertices.push(point[0] * headRadius, point[1] * headRadius, point[2] * headRadius)
+      }
+    }
+    for (let i = 0; i < columns; i += 1) {
+      for (let j = 0; j < rows; j += 1) {
+        const a = i * (rows + 1) + j
+        const b = (i + 1) * (rows + 1) + j
+        indices.push(a, a + 1, b, b, a + 1, b + 1)
+      }
+    }
+    const geometry = new BufferGeometry()
+    geometry.setAttribute("position", new Float32BufferAttribute(vertices, 3))
+    geometry.setIndex(indices)
+    geometry.computeVertexNormals()
+    const mesh = new Mesh(geometry, material)
+    mesh.userData.isHair = true
+    origin.add(mesh)
   }
   for (const bun of shape.buns) {
     const mesh = new Mesh(new SphereGeometry(bun.radius * headRadius, 16, 12), material)
@@ -217,7 +230,11 @@ export const createStudioDoll = (props: {
   const hair = normalizeHair(props.hair)
   const bodyMaterial = new MeshStandardMaterial({ color: bodyColor, roughness: 0.55 })
   const jointMaterial = new MeshStandardMaterial({ color: jointColor, roughness: 0.6 })
-  const hairMaterial = new MeshStandardMaterial({ color: hairColor, roughness: 0.75 })
+  const hairMaterial = new MeshStandardMaterial({
+    color: hairColor,
+    roughness: 0.75,
+    side: DoubleSide,
+  })
   const materials = [bodyMaterial, jointMaterial, hairMaterial]
   const meshes: Mesh[] = []
   const root = new Group()
@@ -320,18 +337,19 @@ export const createStudioDoll = (props: {
   capsule(neck, v(0, -d.neckRadius * 0.5, 0), v(0, d.headY - d.neckY, 0), d.neckRadius, d.neckRadius * 0.9, bodyMaterial, meshes)
   ball(neck, v(0, 0, 0), d.neckRadius * 1.15, jointMaterial, meshes)
   const headCenter = v(0, d.headRadius * 0.82, 0)
-  // 頭: 少し縦長の卵、顎を前に
+  // 頭: 下が細い卵（顎へ向かって細く、少し前へ）
   const skull = ball(head, headCenter, d.headRadius, bodyMaterial, meshes, v(0.86, 1, 0.95))
   skull.name = "skull"
-  // 顎（頭の下を少し細く前へ）
-  ball(
-    head,
-    v(0, d.headRadius * 0.38, d.headRadius * 0.2),
-    d.headRadius * 0.62,
-    bodyMaterial,
-    meshes,
-    v(1, 0.9, 1),
-  )
+  skull.geometry = skull.geometry.clone()
+  const skullPosition = skull.geometry.attributes.position
+  for (let i = 0; i < skullPosition.count; i += 1) {
+    const y = skullPosition.getY(i)
+    if (y >= 0) continue
+    const k = -y
+    skullPosition.setX(i, skullPosition.getX(i) * (1 - 0.38 * k * k))
+    skullPosition.setZ(i, skullPosition.getZ(i) * (1 - 0.12 * k) + 0.12 * k)
+  }
+  skull.geometry.computeVertexNormals()
   // 鼻（顔の向きが分かるように、小さなふくらみ）
   ball(head, v(0, d.headRadius * 0.72, d.headRadius * 0.93), d.headRadius * 0.11, bodyMaterial, meshes)
   const hairOrigin = new Object3D()

@@ -551,15 +551,76 @@ export const moveTuftPoint = (
 }
 
 /**
- * 髪型から作る房（保存はしない。髪型・長さ・ボリューム・前髪から毎回作る）
- * @returns 房と、頭を覆う帽子（頭の半径に対する大きさ）・お団子の位置
+ * 頭を覆う髪の殻（頭の座標）。上は頭に沿い、下はまっすぐ垂れる。
+ * 下の端の高さは向きごとに変える（前は額、横・後ろは髪の長さ）
+ */
+export type StudioHairShell = {
+  /** 頭の真ん中からの半径（頭の半径 1 に対する倍率） */
+  radius: number
+  /** 下の端の高さ（頭の真ん中が 0、顎がおよそ -1）: 前・横・後ろ */
+  front: number
+  side: number
+  back: number
+  /** 下へ行くほど広がる（- で内へ巻く） */
+  flare: number
+  /** 後ろの髪が肩・背中を越えるように、下へ行くほど後ろへ出す量 */
+  backShift: number
+}
+
+/**
+ * 殻の、向き（度。0 が正面、90 が人物の左）での下の端の高さ
+ */
+export const toShellBottom = (shell: StudioHairShell, azimuth: number) => {
+  const a = Math.abs(((((azimuth + 180) % 360) + 360) % 360) - 180)
+  const smooth = (x: number) => x * x * (3 - 2 * x)
+  if (a <= 90) {
+    const t = smooth(Math.min(1, Math.max(0, (a - 45) / 45)))
+    return shell.front + (shell.side - shell.front) * t
+  }
+  const t = smooth(Math.min(1, Math.max(0, (a - 90) / 60)))
+  return shell.side + (shell.back - shell.side) * t
+}
+
+/**
+ * 殻の上の点（向き azimuth 度、下の端までの割合 t は 0 が頭頂、1 が下の端）
+ */
+export const toShellPoint = (
+  shell: StudioHairShell,
+  azimuth: number,
+  t: number,
+): StudioPoint => {
+  const r = shell.radius
+  const bottom = toShellBottom(shell, azimuth)
+  // 頭に沿う弧（頭頂から、下の端か頭の真ん中の高さまで）と、その下のまっすぐな部分
+  const endElevation = bottom > 0 ? Math.asin(Math.min(0.99, bottom / r)) : 0
+  const arc = r * (Math.PI / 2 - endElevation)
+  const straight = bottom < 0 ? -bottom : 0
+  const distance = t * (arc + straight)
+  const a = azimuth * deg
+  const dirX = Math.sin(a)
+  const dirZ = Math.cos(a)
+  if (distance <= arc) {
+    const e = Math.PI / 2 - distance / r
+    return [dirX * Math.cos(e) * r, Math.sin(e) * r, dirZ * Math.cos(e) * r]
+  }
+  const y = -(distance - arc)
+  const depth = -y / Math.max(1, straight)
+  const radius = r * (1 + shell.flare * depth)
+  // 顎より下は後ろへ出す（後ろの髪だけ。横は少し）
+  const shift = shell.backShift * Math.min(1, Math.max(0, (-y - 0.6) / 1.2))
+  const backness = Math.max(0, -dirZ)
+  return [dirX * radius, y, dirZ * radius - shift * (0.35 + 0.65 * backness)]
+}
+
+/**
+ * 髪型から作る形（保存はしない。髪型・長さ・ボリューム・前髪から毎回作る）
+ * @returns 頭を覆う殻・房・お団子
  */
 export const toHairStyleShape = (
   hair: StudioHair,
 ): {
+  shell: StudioHairShell | null
   tufts: StudioHairTuft[]
-  /** 頭を覆う部分の大きさ（0 で無し） */
-  cap: number
   /** お団子（頭の座標の真ん中と半径） */
   buns: { center: StudioPoint; radius: number }[]
 } => {
@@ -567,78 +628,82 @@ export const toHairStyleShape = (
   const len = hair.length
   const tufts: StudioHairTuft[] = []
   const buns: { center: StudioPoint; radius: number }[] = []
-  if (hair.style === "none") return { tufts, cap: 0, buns }
-  const make = (
-    id: string,
-    patch: Partial<StudioHairTuft>,
-  ): StudioHairTuft => ({ ...createHairTuft(id), ...patch })
-  // 後ろ・横を覆う房（azimuth は正面 0。顔の前は空ける）
-  const ring = (count: number, length: number, elevation: number, width: number) => {
-    for (let i = 0; i < count; i += 1) {
-      const azimuth = 70 + (220 * i) / (count - 1)
-      tufts.push(
-        make(`ring-${elevation}-${i}`, {
-          azimuth: azimuth > 180 ? azimuth - 360 : azimuth,
-          elevation,
-          length,
-          width: width * v,
-        }),
-      )
+  if (hair.style === "none") return { shell: null, tufts, buns }
+  const make = (id: string, patch: Partial<StudioHairTuft>): StudioHairTuft => ({
+    ...createHairTuft(id),
+    ...patch,
+  })
+  const radius = 1.06 + 0.08 * (v - 1)
+  // 前の端: 前髪があれば前髪が額を隠すので、殻は生え際まで
+  const front = 0.55
+  let shell: StudioHairShell
+  if (hair.style === "short") {
+    shell = { radius, front, side: -0.35 * len, back: -0.75 * len, flare: -0.05, backShift: 0 }
+  } else if (hair.style === "bob") {
+    shell = { radius, front, side: -1.05 * len, back: -1.15 * len, flare: 0.1 * v - 0.12, backShift: 0 }
+  } else if (hair.style === "long") {
+    shell = {
+      radius,
+      front,
+      side: -2.6 * len,
+      back: -4.6 * len,
+      flare: 0.12 * v,
+      backShift: 0.55,
     }
-  }
-  if (hair.style === "short") ring(9, 1.0 * len, 20, 0.5)
-  if (hair.style === "bob") {
-    ring(11, 1.7 * len, 25, 0.55)
-  }
-  if (hair.style === "long") {
-    ring(11, 1.8 * len, 25, 0.55)
-    ring(9, 5.2 * len, 15, 0.55)
-  }
-  if (hair.style === "ponytail" || hair.style === "twintails" || hair.style === "bun") {
-    ring(9, 0.9, 20, 0.45)
+  } else {
+    // まとめ髪（ポニーテール・ツインテール・お団子）: 頭にぴったり
+    shell = { radius: 1.05, front, side: -0.2, back: -0.55, flare: -0.05, backShift: 0 }
   }
   if (hair.style === "ponytail") {
     tufts.push(
-      make("tail", { azimuth: 180, elevation: 35, length: 4.5 * len, width: 0.75 * v, bend: -25 }),
+      make("tail", { azimuth: 180, elevation: 35, length: 4.5 * len, width: 0.8 * v, bend: -25 }),
     )
   }
   if (hair.style === "twintails") {
     for (const side of [1, -1]) {
       tufts.push(
         make(`twin-${side}`, {
-          azimuth: 120 * side,
-          elevation: 45,
+          azimuth: 115 * side,
+          elevation: 40,
           length: 4.2 * len,
-          width: 0.6 * v,
-          sway: 30 * side,
+          width: 0.65 * v,
+          sway: 25 * side,
         }),
       )
     }
   }
   if (hair.style === "bun") {
-    buns.push({ center: [0, 0.75, -0.75], radius: 0.42 * v })
+    buns.push({ center: [0, 0.75, -0.8], radius: 0.45 * v })
   }
   if (hair.hasBangs) {
-    for (let i = 0; i < 5; i += 1) {
+    for (let i = 0; i < 7; i += 1) {
       tufts.push(
         make(`bang-${i}`, {
-          azimuth: -40 + 20 * i,
-          elevation: 55,
+          azimuth: -48 + 16 * i,
+          elevation: 62,
           length: 0.95,
           width: 0.42 * v,
-          bend: 55,
+          bend: 50,
         }),
       )
     }
+  } else {
+    // 前髪なし: 額を出す（殻の前の端を上げる）
+    shell = { ...shell, front: 0.75 }
   }
-  return { tufts, cap: 1.05 + 0.05 * v, buns }
+  return { shell, tufts, buns }
 }
 
 /** 髪の房の、骨格・範囲の画像の外になりうる点（頭の座標）。範囲に入れる */
 export const toHairExtentPoints = (hair: StudioHair): StudioPoint[] => {
   const shape = toHairStyleShape(hair)
-  return [...shape.tufts, ...hair.tufts].flatMap((tuft) => {
+  const shell = shape.shell
+  const shellPoints =
+    shell === null
+      ? []
+      : [90, 135, 180, -135, -90].map((azimuth) => toShellPoint(shell, azimuth, 1))
+  return [...shellPoints, ...[...shape.tufts, ...hair.tufts].flatMap((tuft) => {
     const points = toTuftPoints(tuft)
     return [points[Math.floor(points.length / 2)], points[points.length - 1]]
-  })
+  })]
 }

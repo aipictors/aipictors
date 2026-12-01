@@ -8,6 +8,7 @@ import {
   studioBodyPresets,
   toDollDimensions,
   toHairStyleShape,
+  toShellPoint,
   toTuftPoints,
   tuftControlCount,
 } from "~/routes/($lang).generation_.studio/utils/studio-doll-shape"
@@ -81,7 +82,15 @@ describe("髪の房", () => {
   })
 
   test("髪型から房を作る（なしは空）", () => {
-    expect(toHairStyleShape({ ...normalizeHair({}), style: "none" }).tufts).toHaveLength(0)
+    expect(toHairStyleShape({ ...normalizeHair({}), style: "none" }).shell).toBeNull()
+    const long = toHairStyleShape({ ...normalizeHair({}), style: "long" }).shell
+    const bob = toHairStyleShape({ ...normalizeHair({}), style: "bob" }).shell
+    // 後ろの髪の先は、ロングのほうが下
+    expect(long && toShellPoint(long, 180, 1)[1]).toBeLessThan(
+      (bob && toShellPoint(bob, 180, 1)[1]) ?? 0,
+    )
+    // 前は額で止まる（顔を隠さない）
+    expect(bob && toShellPoint(bob, 0, 1)[1]).toBeGreaterThan(0)
     const pony = toHairStyleShape({ ...normalizeHair({}), style: "ponytail" })
     expect(pony.tufts.some((tuft) => tuft.id === "tail")).toBe(true)
     const bun = toHairStyleShape({ ...normalizeHair({}), style: "bun", hasBangs: false })
