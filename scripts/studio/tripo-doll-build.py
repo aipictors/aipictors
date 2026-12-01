@@ -404,6 +404,8 @@ for name, parent in parents.items():
         edit[name].parent = edit[parent]
 bpy.ops.object.mode_set(mode="OBJECT")
 body.name = "StudioDoll"
+# 胸はもう形に入っている（標準の体型の胸 0.35 と同じとみなす）。three.js が glTF の extras で読む
+body["studioBustOffset"] = 0.35
 body.parent = arm_obj
 mod = body.modifiers.new("Armature", "ARMATURE")
 mod.object = arm_obj
@@ -435,6 +437,7 @@ bpy.ops.export_scene.gltf(
     export_yup=True,
     export_texcoords=False,
     export_normals=True,
+    export_extras=True,
 )
 print("BUILD glb", out.stat().st_size)
 bpy.ops.wm.save_as_mainfile(filepath=str(DIR / "studio-doll-tripo.blend"))

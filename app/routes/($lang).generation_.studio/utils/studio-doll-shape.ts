@@ -10,11 +10,11 @@ import { msg } from "@lingui/core/macro"
  */
 
 /**
- * デッサン人形の GLB（scripts/studio/doll-sdf.py → doll-build.py で作り、R2 に置く）。
+ * デッサン人形の GLB（Tripo の人形を scripts/studio/tripo-doll-prep.py → tripo-doll-build.py で整え、R2 に置く）。
  * 作り直したら番号を上げる（長くキャッシュするので、同じ名前で上書きしない）
  */
 export const studioDollUrl =
-  "https://assets.aipictors.com/generation/studio/characters/studio-doll-v5.glb"
+  "https://assets.aipictors.com/generation/studio/characters/studio-doll-tripo-v1.glb"
 
 /** 体型（1 が標準。胸だけは 0〜1 の大きさ） */
 export type StudioBodyShape = {

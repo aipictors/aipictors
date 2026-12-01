@@ -37,13 +37,15 @@ import type { StudioVrmBoneName } from "~/routes/($lang).generation_.studio/util
 /**
  * デッサン人形（なめらかな一体の体）。
  *
- * 形は scripts/studio/doll-sdf.py・doll-build.py（Blender）で作った GLB（assets.aipictors.com）。
+ * 形は Tripo で作った人形を scripts/studio/tripo-doll-prep.py・tripo-doll-build.py（Blender）で
+ * 整えた GLB（assets.aipictors.com）。前の自作の人形（doll-sdf.py・doll-build.py）も同じ形式で読める。
  * ボーンは VRM 1.0 と同じ名前（指も）で、T ポーズで回転 0・軸は世界の軸（+Z が正面、人物の左が +X）。
  *
  * 体型は 2 つで作る:
  * - モーフ（GLB の shape key）: 胸・女性寄り・男性寄り・筋肉・肉づき・幼さ
  * - ボーンごとの伸び縮み: toDollDimensions の長さ・幅に合わせて、各ボーンの範囲の点を
- *   動かし・伸ばす（身長・頭・首・肩幅・ウエスト・腰・腕脚の長さ太さ）
+ *   動かし・伸ばす（身長・頭・首・肩幅・ウエスト・腰・腕脚の長さ太さ）。GLB の骨の位置を
+ *   標準の体型とみなし、標準からの差だけ動かす（GLB ごとの体の比率はそのまま残る）
  * どちらも T ポーズの形に焼きこんでから（CPU で一度だけ）、新しいボーンでスキンする。
  * 体型・髪を変えたら作り直す（7 千点なので一瞬）
  */
@@ -77,6 +79,8 @@ export type StudioDollTemplate = {
   skinWeight: ArrayLike<number>
   /** モーフの名前 → 点の動き */
   morphs: Map<string, Float32Array>
+  /** GLB の形にもう入っている胸の大きさ（胸のモーフは体型の胸との差で掛ける） */
+  bustOffset: number
   /** ボーンの名前・親・T ポーズの位置（足元が原点） */
   names: string[]
   parents: (number | null)[]
@@ -104,7 +108,7 @@ const toNeighbors = (count: number, index: ArrayLike<number>) => {
   return { offsets, neighbors }
 }
 
-const bodyColor = "#e4d8c8"
+const bodyColor = "#d6cfe0"
 const hairColor = "#5a4636"
 
 /** GLB を読んで、形・重み・モーフ・ボーンを取り出す */
@@ -163,6 +167,7 @@ export const toStudioDollTemplate = (gltf: GLTF): StudioDollTemplate => {
     }
     morphs.set(name, delta)
   }
+  const bustOffset = Number(skinned.userData.studioBustOffset ?? 0)
   const index = geometry.index ? geometry.index.array : null
   const { offsets, neighbors } = toNeighbors(
     position.count,
@@ -176,6 +181,7 @@ export const toStudioDollTemplate = (gltf: GLTF): StudioDollTemplate => {
     skinIndex: geometry.attributes.skinIndex.array,
     skinWeight: geometry.attributes.skinWeight.array,
     morphs,
+    bustOffset: Number.isFinite(bustOffset) ? bustOffset : 0,
     names,
     parents,
     rest,
@@ -307,9 +313,9 @@ const ownerOf = (name: string, names: string[], parents: (number | null)[]) => {
 }
 
 /** 体型 → モーフの重み */
-const toMorphWeights = (body: StudioBodyShape) =>
+const toMorphWeights = (body: StudioBodyShape, bustOffset: number) =>
   new Map<string, number>([
-    ["bust", body.bust],
+    ["bust", body.bust - bustOffset],
     ["female", Math.max(0, -body.masculine)],
     ["male", Math.max(0, body.masculine)],
     ["muscle", body.muscle],
@@ -462,8 +468,13 @@ export const createStudioDoll = (props: {
     ownerOf(name, template.names, template.parents),
   )
   const moves = owners.map((owner) => {
-    const baseHead = baseTargets.heads.get(owner) ?? new Vector3()
-    const head = targets.heads.get(owner) ?? baseHead
+    const standard = baseTargets.heads.get(owner) ?? new Vector3()
+    const restIndex = template.names.indexOf(owner)
+    const baseHead =
+      restIndex < 0 ? standard : template.rest[restIndex].clone()
+    const head = baseHead
+      .clone()
+      .add((targets.heads.get(owner) ?? standard).clone().sub(standard))
     const baseScale = baseTargets.scales.get(owner) ?? new Vector3(1, 1, 1)
     const scale = (targets.scales.get(owner) ?? baseScale)
       .clone()
@@ -486,7 +497,7 @@ export const createStudioDoll = (props: {
   const base = template.positions
   const pointCount = base.length / 3
   const positions = new Float32Array(base)
-  for (const [name, weight] of toMorphWeights(body)) {
+  for (const [name, weight] of toMorphWeights(body, template.bustOffset)) {
     const delta = template.morphs.get(name)
     if (delta === undefined || weight === 0) continue
     for (let i = 0; i < positions.length; i += 1)
