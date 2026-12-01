@@ -1460,6 +1460,10 @@ msgstr "Mostrar R18 / R18G"
 msgid "コメントにいいね"
 msgstr "Me gusta el comentario"
 
+#: app/routes/($lang).generation_.studio/components/studio-doll-panel.tsx
+msgid "両手"
+msgstr "Ambas manos"
+
 #: app/routes/($lang)._main.help._index/components/help-sections.ts
 msgid "プレミアムコインでの推しを受け取りたくない場合は、設定でオフにできます。"
 msgstr "¿No quieres recibir apoyo con monedas premium? Puedes desactivarlo en los ajustes."
@@ -1859,6 +1863,10 @@ msgstr "Hitos de desarrollo"
 #: app/routes/($lang)._main.plus.success/route.tsx
 msgid "広告なし・画像から生成も使えます"
 msgstr "Sin anuncios y con imagen a imagen"
+
+#: app/routes/($lang).generation_.studio/utils/studio-hand-pose.ts
+msgid "リラックス"
+msgstr "Relajado"
 
 #: app/utils/image-filter-utils.ts
 msgid "セピア"
@@ -3752,6 +3760,10 @@ msgstr "(solo gratis)"
 #: app/routes/($lang)._main.generation.about/components/generation-about-page.tsx
 msgid "無料でも毎日100フリーコイン（通常生成10枚分）が届きます。ライト（月額480円）・スタンダード（月額1,980円）・プレミアム（月額3,980円）に加入すると、1回の生成で4枚、1日最大200枚まで生成できます。"
 msgstr "Los usuarios gratuitos reciben 100 monedas (10 imágenes) al día. Lite (¥480), Standard (¥1,980) y Premium (¥3,980) dan 4 imágenes por solicitud y hasta 200 imágenes al día."
+
+#: app/routes/($lang).generation_.studio/utils/studio-hand-pose.ts
+msgid "小指"
+msgstr "Meñique"
 
 #: app/routes/($lang).generation._index/components/generation-task-sheet-view.tsx
 #: app/routes/($lang).generation._index/components/generation-view/generation-canvas-actions.tsx
@@ -5707,6 +5719,10 @@ msgstr "Revisiones"
 #: app/lib/generation-sampler.ts
 msgid "Exponential"
 msgstr "Exponencial"
+
+#: app/routes/($lang).generation_.studio/utils/studio-doll-shape.ts
+msgid "幼さ"
+msgstr "Infantil"
 
 #: app/components/genre-works/genre-works-config.ts
 msgid "銀の鎧の騎士"
@@ -8227,6 +8243,10 @@ msgstr "Me gusta"
 #: app/routes/($lang).generation._index/components/prompt-view/generation-prompt-view.tsx
 msgid "プロンプトをクリア"
 msgstr "Borrar prompt"
+
+#: app/routes/($lang).generation_.studio/utils/studio-catalog.ts
+msgid "シードさん（VirtualCast）"
+msgstr "Seed-san (VirtualCast)"
 
 #: app/routes/($lang)._main.new.image/components/post-form-header.tsx
 msgid "小説・コラム"
@@ -11056,6 +11076,10 @@ msgstr "Cómo funciona"
 msgid "プロフィールを見る"
 msgstr "Ver perfil"
 
+#: app/routes/($lang).generation_.studio/utils/studio-hand-pose.ts
+msgid "薬指"
+msgstr "Anular"
+
 #: app/routes/($lang).generation._index/components/task-view/generation-task-list.tsx
 msgid "+{jumpPages}ページ"
 msgstr "+{jumpPages} páginas"
@@ -12123,6 +12147,10 @@ msgstr "(sin prompt)"
 #: app/routes/($lang)._main.users.$user._index/components/user-profile-status.tsx
 msgid "例: 今週は忙しいので投稿をお休みします"
 msgstr "Ej.: Tomando un descanso de publicar esta semana"
+
+#: app/routes/($lang).generation_.studio/components/studio-doll-panel.tsx
+msgid "曲げ"
+msgstr "Flexión"
 
 #: app/routes/($lang)._main.plus._index/route.tsx
 msgid "この度はAipictorsをご利用いただき、誠にありがとうございます。"
@@ -15651,6 +15679,10 @@ msgstr "Este creador participa en las recompensas para creadores"
 msgid "プレミアムコインをここで購入できます。書いた内容は保存されるので、購入から戻ったらそのまま依頼できます。"
 msgstr "Puedes comprar monedas premium aquí. Tu contenido se guardará, por lo que podrás enviar el encargo al volver."
 
+#: app/routes/($lang).generation_.studio/components/studio-doll-panel.tsx
+msgid "左の足首"
+msgstr "Tobillo izquierdo"
+
 #: app/components/gacha/gacha-prize-messages.ts
 msgctxt "gacha-prize"
 msgid "ローズゴールドのハートのふちと、右下のぴくたーちゃん"
@@ -15793,6 +15825,10 @@ msgstr "Fin (máx. 31 días)"
 #: app/routes/($lang).settings.profile/components/setting-profile-form.tsx
 msgid "ニックネーム"
 msgstr "Apodo"
+
+#: app/routes/($lang).generation_.studio/utils/studio-catalog.ts
+msgid "女の子（VRoid / pixiv）"
+msgstr "Chica (VRoid / pixiv)"
 
 #: app/components/requests/user-request-plans-section.tsx
 msgctxt "Edit plans"
@@ -20227,6 +20263,10 @@ msgstr "Revisión solicitada"
 msgid "LoRA をつけたまま切り替える"
 msgstr "Cambiar y mantener LoRA"
 
+#: app/routes/($lang).generation_.studio/utils/studio-hand-pose.ts
+msgid "親指"
+msgstr "Pulgar"
+
 #: app/components/book-reader/book-reader.tsx
 msgid "書体"
 msgstr "Fuente"
@@ -20597,6 +20637,10 @@ msgstr "Seleccionar “{0}”"
 msgid "振込予定"
 msgstr "Programado"
 
+#: app/routes/($lang).generation_.studio/components/studio-doll-panel.tsx
+msgid "手・足首を戻す"
+msgstr "Restablecer manos/tobillos"
+
 #: app/routes/($lang)._main.plus._index/components/plus-form.tsx
 msgid "{nextBilling} に自動で再開し、そのときに請求します。すぐに戻りたいときは下からプランを選んでください（休止中の契約は自動で止まり、二重には請求されません）。"
 msgstr "Tu plan se reanuda automáticamente el {nextBilling}, y es entonces cuando se te cobra. Para volver antes, elige un plan abajo (la suscripción en pausa se detiene automáticamente, así que no se te cobrará dos veces)."
@@ -20949,6 +20993,10 @@ msgstr "Desbloquear"
 #: app/routes/($lang)._main.new.image/components/text-editor.tsx
 msgid "小見出し"
 msgstr "Encabezado 3"
+
+#: app/routes/($lang).generation_.studio/components/studio-doll-panel.tsx
+msgid "手・足首"
+msgstr "Manos/tobillos"
 
 #: app/routes/($lang)._main.posts.$post._index/components/ai-evaluation-display.tsx
 msgid "とても良い"
@@ -23091,6 +23139,7 @@ msgstr "No se pudo iniciar sesión. Prueba otro método. ({code})"
 #: app/components/model-library/model-library-upload-panel.tsx
 #: app/components/pictor-run/pictor-run-ranking.tsx
 #: app/routes/($lang)._main.tags._index/components/tags-index-view.tsx
+#: app/routes/($lang).generation_.studio/utils/studio-hand-pose.ts
 #: app/routes/($lang).my._index/components/my-collection-card.tsx
 msgid "開く"
 msgstr "Abrir"
@@ -23385,6 +23434,10 @@ msgstr "Error desconocido."
 #: app/routes/($lang)._main.plus._index/components/plus-faq.tsx
 msgid "使わない月だけ止められますか？"
 msgstr "¿Puedo pausar un mes?"
+
+#: app/routes/($lang).generation_.studio/utils/studio-doll-shape.ts
+msgid "筋肉"
+msgstr "Músculo"
 
 #. placeholder {0}: formatNumber(supportSummary?.cumulativeReceivedFreeCoins ?? 0)
 #. placeholder {0}: formatNumber(supportSummary?.cumulativeReceivedPremiumCoins ?? 0)
@@ -24366,6 +24419,10 @@ msgstr "Ver en 3D"
 msgid "プラン変更が完了しました。{nextPassName}に即時変更し、今回 {chargedNowAmountJpy}円を決済しました。次回以降は月額{renewalAmountJpy}円です。"
 msgstr "Plan cambiado. Ahora estás en {nextPassName} y se te cobraron ¥{chargedNowAmountJpy}. Desde la próxima renovación son ¥{renewalAmountJpy} al mes."
 
+#: app/routes/($lang).generation_.studio/utils/studio-doll-shape.ts
+msgid "肉づき"
+msgstr "Corpulencia"
+
 #: app/routes/($lang).generation._index/components/config-view/generation-config-noise.tsx
 msgid "やわらかく明るい、パステル寄り"
 msgstr "Suave y brillante, estilo pastel"
@@ -24866,6 +24923,10 @@ msgstr "{countText} obras"
 #: app/components/achievements/achievement-settings-card.tsx
 msgid "コメントの名前の横に出すもの"
 msgstr "Junto a mi nombre en los comentarios"
+
+#: app/routes/($lang).generation_.studio/utils/studio-hand-pose.ts
+msgid "中指"
+msgstr "Dedo medio"
 
 #: app/routes/($lang)._main.pictor-chan._index/components/pictor-chan-lobby-section.tsx
 msgid " ともつながっています。"
@@ -27617,6 +27678,10 @@ msgstr "Reactivando…"
 msgid "組織的な荒らし行為"
 msgstr "Trolleo organizado"
 
+#: app/routes/($lang).generation_.studio/utils/studio-hand-pose.ts
+msgid "人さし指"
+msgstr "Índice"
+
 #: app/routes/($lang).settings.push-notification/components/setting-fcm-form.tsx
 msgid "パソコンのChrome・Edge・Firefox・Safari、AndroidのChromeなどでお使いください。"
 msgstr "Por favor, utiliza Chrome, Edge, Firefox o Safari en PC, o Chrome en Android."
@@ -29150,6 +29215,10 @@ msgstr "No se pudieron leer las características del fondo desde la imagen. Intr
 msgid "マイスタンプに追加"
 msgstr "Añadir a Mis stickers"
 
+#: app/routes/($lang).generation_.studio/components/studio-doll-panel.tsx
+msgid "右の足首"
+msgstr "Tobillo derecho"
+
 #: app/config.ts
 msgctxt "meta"
 msgid "フォローしているタグ設定"
@@ -29525,6 +29594,10 @@ msgstr "Se acerca el límite de almacenamiento. Suscríbete a un plan para guard
 #: app/components/work/work-auto-moderation.tsx
 msgid "の「判定が違う」から運営にお知らせください。"
 msgstr "(“No es correcto”)."
+
+#: app/routes/($lang).generation_.studio/components/studio-doll-panel.tsx
+msgid "右手"
+msgstr "Mano derecha"
 
 #: app/routes/($lang)._main.presskit._index/route.tsx
 msgid "ぴくたーちゃんの詳細情報やキャラクター設定については、専用ページをご覧ください。"
@@ -30195,6 +30268,10 @@ msgstr "Hortensias azules y rosas floreciendo en la esquina y gotas de lluvia ca
 #: app/routes/($lang)._main.stickers._index/components/sticker-search-form.tsx
 msgid "すごい"
 msgstr "Increíble"
+
+#: app/routes/($lang).generation_.studio/utils/studio-hand-pose.ts
+msgid "握る"
+msgstr "Puño"
 
 #: app/routes/($lang).requests.my-plans/route.tsx
 msgctxt "Hide"
@@ -32765,6 +32842,10 @@ msgstr "Inicia sesión para obtener tu enlace de invitación"
 msgid "新しい書き込み ↓"
 msgstr "Mensajes nuevos ↓"
 
+#: app/routes/($lang).generation_.studio/components/studio-doll-panel.tsx
+msgid "左手"
+msgstr "Mano izquierda"
+
 #: app/routes/($lang)._main.themes.proposals._index/components/theme-proposal-card.tsx
 msgid "この日が見送りでも別の日に回せます"
 msgstr "Se puede mover a otra fecha"
@@ -33104,6 +33185,7 @@ msgstr "Nubes esponjosas"
 msgid "R18 の作品が含まれます。あなたは 18 歳以上ですか？"
 msgstr "Incluye obras R18. ¿Tienes 18 años o más?"
 
+#: app/routes/($lang).generation_.studio/components/studio-doll-panel.tsx
 #: app/routes/($lang).generation_.studio/components/studio-layer-detail.tsx
 #: app/routes/($lang).generation._index/components/scene-3d/scene-3d-editor.tsx
 msgid "ひねり"
@@ -33353,8 +33435,8 @@ msgid "もうすぐ"
 msgstr "Próximamente"
 
 #: app/routes/($lang).generation_.studio/utils/studio-catalog.ts
-msgid "女の子（VRoid）"
-msgstr "Chica (VRoid)"
+#~ msgid "女の子（VRoid）"
+#~ msgstr "Chica (VRoid)"
 
 #: app/routes/($lang)._main.plus._index/components/plus-form.tsx
 msgctxt "Lite"
@@ -33612,6 +33694,10 @@ msgstr "Usar esta imagen tal cual como fondo (composición)"
 #: app/routes/($lang).events._index/components/app-event-card.tsx
 msgid "が参加中"
 msgstr "participando"
+
+#: app/routes/($lang).generation_.studio/components/studio-doll-panel.tsx
+msgid "手首"
+msgstr "Muñeca"
 
 #: app/routes/($lang)._main._index/components/follow-user-feed-contents.tsx
 msgid "フォローを増やすと、新着がもっと楽しくなります"
@@ -35191,6 +35277,7 @@ msgctxt "Albums"
 msgid "シリーズ"
 msgstr "Serie"
 
+#: app/routes/($lang).generation_.studio/components/studio-doll-panel.tsx
 #: app/routes/($lang).generation._index/components/config-view/generation-config-size.tsx
 msgid "横"
 msgstr "Horizontal"
@@ -35776,8 +35863,8 @@ msgid "どんな絵柄が作れますか？"
 msgstr "¿Qué estilos puedo crear?"
 
 #: app/routes/($lang).generation_.studio/utils/studio-catalog.ts
-msgid "シードさん"
-msgstr "Seed-san"
+#~ msgid "シードさん"
+#~ msgstr "Seed-san"
 
 #: app/routes/($lang).generation._index/utils/scene-3d.ts
 msgid "左のもも"
@@ -35808,6 +35895,10 @@ msgstr "Cómo trata Aipictors las fan works y su relación con el apoyo y las re
 #: app/routes/($lang).generation_.studio/utils/studio-doll-shape.ts
 msgid "ショート"
 msgstr "Corto"
+
+#: app/routes/($lang).generation_.studio/utils/studio-hand-pose.ts
+msgid "ピース"
+msgstr "Paz"
 
 #: app/routes/($lang)._main.plus._index/components/plus-coin-guide.tsx
 msgid "1回1枚・ライト以上"
@@ -35949,6 +36040,10 @@ msgstr "Lindo"
 #: app/routes/($lang).requests.open._index/route.tsx
 msgid "内容・参考画像・報酬・締切（3〜14日）を書いて募集します。報酬は購入したプレミアムコインで、いったん預かりになります。"
 msgstr "Describe lo que quieres, añade referencias y fija una recompensa y plazo (3–14 días). La recompensa se paga con monedas premium compradas y se retiene hasta el final."
+
+#: app/routes/($lang).generation_.studio/utils/studio-doll-shape.ts
+msgid "体つき（女性 ↔ 男性）"
+msgstr "Tipo de cuerpo (Mujer ↔ Hombre)"
 
 #: app/components/genre-works/genre-works-config.ts
 msgid "木のテーブルのパスタ"
@@ -37668,6 +37763,10 @@ msgstr "Usuarios silenciados"
 msgid "今日は無料で作る"
 msgstr "Generar gratis hoy"
 
+#: app/routes/($lang).generation_.studio/utils/studio-hand-pose.ts
+msgid "指さし"
+msgstr "Señalar"
+
 #: app/routes/($lang)._main.new.image/components/post-image-form-uploader.tsx
 msgid "おすすめあり"
 msgstr "Con sugerencia"
@@ -38268,6 +38367,10 @@ msgstr "Encargos activos máximos"
 #: app/routes/($lang)._main.contributors/components/contributors-view.tsx
 msgid "新しいAIコンテンツ創作、交流SNSへのご参加をお待ちしております"
 msgstr "¡Esperamos que te unas a crear nuevo contenido con IA y a nuestra red social!"
+
+#: app/routes/($lang).generation_.studio/components/studio-doll-panel.tsx
+msgid "指の開き"
+msgstr "Separación de dedos"
 
 #: app/routes/($lang).r._index/components/sensitive-home-about.tsx
 msgid "投稿ガイドライン"

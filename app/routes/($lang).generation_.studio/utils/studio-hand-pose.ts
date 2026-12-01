@@ -223,7 +223,7 @@ export const studioFingerBoneNames = (["left", "right"] as const).flatMap(
 
 /** 曲げる角度（度）: 付け根・中・先 */
 const curlAngles: Record<StudioFingerName, [number, number, number]> = {
-  thumb: [35, 45, 55],
+  thumb: [15, 40, 50],
   index: [72, 92, 58],
   middle: [74, 92, 58],
   ring: [76, 92, 58],
@@ -269,7 +269,7 @@ export const toFingerRotations = (
           // 開き（手のひらの向きの軸で回す）。親指は握ると手のひらの前へ寄せる
           const spread =
             finger === "thumb"
-              ? spreadAngles.thumb * (hand.spread - 0.4) - 20 * c
+              ? spreadAngles.thumb * (hand.spread - 0.4) - 50 * c
               : spreadAngles[finger] * (hand.spread * 1.6 - 0.3)
           const qs = new Quaternion().setFromAxisAngle(
             new Vector3(0, 1, 0),

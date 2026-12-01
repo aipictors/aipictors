@@ -65,7 +65,7 @@ if pose == "test":
 
 if pose == "hands":
     # studio-hand-pose.ts の toFingerRotations と同じ計算（左: ピース、右: 指さし。腕は前へ）
-    curl_angles = dict(Thumb=(35, 45, 55), Index=(72, 92, 58), Middle=(74, 92, 58), Ring=(76, 92, 58), Little=(78, 92, 58))
+    curl_angles = dict(Thumb=(15, 40, 50), Index=(72, 92, 58), Middle=(74, 92, 58), Ring=(76, 92, 58), Little=(78, 92, 58))
     spread_angles = dict(Thumb=18, Index=9, Middle=1, Ring=-7, Little=-15)
     presets = dict(
         peace=(dict(Thumb=0.9, Index=0, Middle=0, Ring=1, Little=1), 1.0),
@@ -89,7 +89,7 @@ if pose == "hands":
                 axis = d3.cross(Vector((0, -1, 0))).normalized()
                 rot(name, axis, curl_angles[finger][i] * c)
                 if i == 0:
-                    sp = spread_angles["Thumb"] * (spread - 0.4) - 20 * c if finger == "Thumb" else spread_angles[finger] * (spread * 1.6 - 0.3)
+                    sp = spread_angles["Thumb"] * (spread - 0.4) - 50 * c if finger == "Thumb" else spread_angles[finger] * (spread * 1.6 - 0.3)
                     rot(name, (0, 1, 0), -s * sp)
     # 腕は横のまま（手を上から見る）
 

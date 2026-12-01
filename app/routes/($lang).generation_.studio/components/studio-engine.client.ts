@@ -149,6 +149,8 @@ export type StudioEngine = {
   /** ドラッグを人物・物の移動に使わない（描画中） */
   setInteractive: (isInteractive: boolean) => void
   renderPoseImage: (width: number, height: number) => string
+  /** 骨格画像に手の 21 点を描くか（既定は描く） */
+  setHandKeypoints: (enabled: boolean) => void
   renderDepthImage: (width: number, height: number) => string
   /** 3D の見た目だけ（地は透明）。背景・描画と重ねてプレビューにする */
   renderModelImage: (width: number, height: number) => string
@@ -460,6 +462,7 @@ export const createStudioEngine = (
   const gltfLoader = new GLTFLoader()
   gltfLoader.register((parser) => new VRMLoaderPlugin(parser))
   const objectCache = new Map<string, Promise<GLTF>>()
+  let isHandKeypoints = true
   /** デッサン人形の元の形（読みこんだら全員で使う） */
   let dollTemplate: StudioDollTemplate | null = null
   let dollTemplatePromise: Promise<StudioDollTemplate> | null = null
@@ -1226,6 +1229,7 @@ export const createStudioEngine = (
     offsetY = 0,
   ) => {
     const result: ({ x: number; y: number }[] | null)[] = []
+    if (!isHandKeypoints) return result
     for (const entry of generationPeople()) {
       for (const points of entry.handPoints) {
         if (points === null) continue
@@ -1948,6 +1952,10 @@ export const createStudioEngine = (
     setInteractive: (next) => {
       isInteractive = next
       transform.enabled = next
+    },
+    setHandKeypoints: (enabled) => {
+      isHandKeypoints = enabled
+      requestRender()
     },
     renderPoseImage: (width, height) => {
       applyCamera()

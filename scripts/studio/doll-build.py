@@ -113,6 +113,14 @@ bpy.ops.mesh.dissolve_degenerate(threshold=0.0004)
 bpy.ops.mesh.delete_loose()
 bpy.ops.mesh.normals_make_consistent(inside=False)
 bpy.ops.object.mode_set(mode="OBJECT")
+def report(label):
+    c = np.empty(len(mesh.vertices) * 3, dtype=np.float32)
+    mesh.vertices.foreach_get("co", c)
+    c = c.reshape(-1, 3)
+    print("STAGE", label, round(float(np.abs(c[:, 0]).max()), 3), round(float(c[:, 2].max()), 3))
+
+
+report("decimated")
 # 体のでこぼこ（間引きの跡）をならす。手・顔は形が細かいので弱く
 n0 = len(mesh.vertices)
 co0 = np.empty(n0 * 3, dtype=np.float32)
@@ -129,12 +137,14 @@ for i, w in enumerate(weight0):
     if w > 0:
         smooth_group.add([i], float(w), "REPLACE")
 sm = obj.modifiers.new("sm", "LAPLACIANSMOOTH")
-sm.lambda_factor = 0.6
-sm.iterations = 8
-sm.use_volume_preserve = True
+sm.lambda_factor = 0.4
+sm.iterations = 6
+# 体積を保つ設定は全体を大きくする（手がボーンからずれる）ので使わない
+sm.use_volume_preserve = False
 sm.vertex_group = "smooth"
 bpy.ops.object.modifier_apply(modifier="sm")
 obj.vertex_groups.remove(obj.vertex_groups["smooth"])
+report("laplacian")
 for poly in mesh.polygons:
     poly.use_smooth = True
 print("FACES", len(mesh.polygons), "VERTS", len(mesh.vertices))

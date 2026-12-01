@@ -1,7 +1,7 @@
 # 3Dスタジオの素材の出典とライセンス
 
 ## デッサン人形（GLB）
-- characters/studio-doll-v3.glb（assets.aipictors.com）: Aipictors が自作。scripts/studio/doll-sdf.py（楕円体・先細りのカプセルの形の式をなめらかにつなぎ、マーチングキューブで面にする）と doll-build.py（Blender で間引き・ボーン・重み・体型のモーフ）で、数字だけから作る
+- characters/studio-doll-v4.glb（assets.aipictors.com）: Aipictors が自作。scripts/studio/doll-sdf.py（楕円体・先細りのカプセルの形の式をなめらかにつなぎ、マーチングキューブで面にする）と doll-build.py（Blender で間引き・ボーン・重み・体型のモーフ）で、数字だけから作る
 - 市販の人形（DesignDoll・CLIP STUDIO の 3D デッサン人形など）のモデル・データ・テクスチャ、スキャン、MakeHuman などの素体は使っていない。第三者の素材を含まないので、出典の表示は要らない
 
 ## 人物（VRM）

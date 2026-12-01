@@ -14,7 +14,7 @@ import { msg } from "@lingui/core/macro"
  * 作り直したら番号を上げる（長くキャッシュするので、同じ名前で上書きしない）
  */
 export const studioDollUrl =
-  "https://assets.aipictors.com/generation/studio/characters/studio-doll-v3.glb"
+  "https://assets.aipictors.com/generation/studio/characters/studio-doll-v4.glb"
 
 /** 体型（1 が標準。胸だけは 0〜1 の大きさ） */
 export type StudioBodyShape = {

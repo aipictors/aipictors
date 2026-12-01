@@ -1460,6 +1460,10 @@ msgstr "Tampilkan R18 / R18G"
 msgid "コメントにいいね"
 msgstr "Suka komentar"
 
+#: app/routes/($lang).generation_.studio/components/studio-doll-panel.tsx
+msgid "両手"
+msgstr "Kedua tangan"
+
 #: app/routes/($lang)._main.help._index/components/help-sections.ts
 msgid "プレミアムコインでの推しを受け取りたくない場合は、設定でオフにできます。"
 msgstr "Jika Anda tidak ingin menerima dukungan koin premium, Anda dapat mematikannya di pengaturan."
@@ -1859,6 +1863,10 @@ msgstr "Rencana Pengembangan"
 #: app/routes/($lang)._main.plus.success/route.tsx
 msgid "広告なし・画像から生成も使えます"
 msgstr "Tanpa iklan, bisa juga buat dari gambar"
+
+#: app/routes/($lang).generation_.studio/utils/studio-hand-pose.ts
+msgid "リラックス"
+msgstr "Rileks"
 
 #: app/utils/image-filter-utils.ts
 msgid "セピア"
@@ -3752,6 +3760,10 @@ msgstr "(hanya koin gratis)"
 #: app/routes/($lang)._main.generation.about/components/generation-about-page.tsx
 msgid "無料でも毎日100フリーコイン（通常生成10枚分）が届きます。ライト（月額480円）・スタンダード（月額1,980円）・プレミアム（月額3,980円）に加入すると、1回の生成で4枚、1日最大200枚まで生成できます。"
 msgstr "Pengguna gratis mendapat 100 koin gratis (10 gambar) setiap hari. Dengan bergabung ke Lite (¥480/bln), Standard (¥1.980/bln), atau Premium (¥3.980/bln), Anda dapat membuat 4 gambar per permintaan hingga 200 gambar sehari."
+
+#: app/routes/($lang).generation_.studio/utils/studio-hand-pose.ts
+msgid "小指"
+msgstr "Kelingking"
 
 #: app/routes/($lang).generation._index/components/generation-task-sheet-view.tsx
 #: app/routes/($lang).generation._index/components/generation-view/generation-canvas-actions.tsx
@@ -5708,6 +5720,10 @@ msgstr "Jumlah revisi"
 #: app/lib/generation-sampler.ts
 msgid "Exponential"
 msgstr "Exponential"
+
+#: app/routes/($lang).generation_.studio/utils/studio-doll-shape.ts
+msgid "幼さ"
+msgstr "Kekanak-kanakan"
 
 #: app/components/genre-works/genre-works-config.ts
 msgid "銀の鎧の騎士"
@@ -8228,6 +8244,10 @@ msgstr "Suka"
 #: app/routes/($lang).generation._index/components/prompt-view/generation-prompt-view.tsx
 msgid "プロンプトをクリア"
 msgstr "Hapus prompt"
+
+#: app/routes/($lang).generation_.studio/utils/studio-catalog.ts
+msgid "シードさん（VirtualCast）"
+msgstr "Seed-san (VirtualCast)"
 
 #: app/routes/($lang)._main.new.image/components/post-form-header.tsx
 msgid "小説・コラム"
@@ -11057,6 +11077,10 @@ msgstr "Cara kerja"
 msgid "プロフィールを見る"
 msgstr "Lihat profil"
 
+#: app/routes/($lang).generation_.studio/utils/studio-hand-pose.ts
+msgid "薬指"
+msgstr "Jari manis"
+
 #: app/routes/($lang).generation._index/components/task-view/generation-task-list.tsx
 msgid "+{jumpPages}ページ"
 msgstr "+{jumpPages} halaman"
@@ -12124,6 +12148,10 @@ msgstr "(tanpa prompt)"
 #: app/routes/($lang)._main.users.$user._index/components/user-profile-status.tsx
 msgid "例: 今週は忙しいので投稿をお休みします"
 msgstr "Misal: Sedang istirahat dari postingan minggu ini"
+
+#: app/routes/($lang).generation_.studio/components/studio-doll-panel.tsx
+msgid "曲げ"
+msgstr "Tekuk"
 
 #: app/routes/($lang)._main.plus._index/route.tsx
 msgid "この度はAipictorsをご利用いただき、誠にありがとうございます。"
@@ -15653,6 +15681,10 @@ msgstr "Kreator ini tergabung dalam hadiah kreator"
 msgid "プレミアムコインをここで購入できます。書いた内容は保存されるので、購入から戻ったらそのまま依頼できます。"
 msgstr "Anda dapat membeli koin premium di sini. Masukan Anda akan disimpan, jadi Anda bisa langsung mengirimkan komisi setelah kembali."
 
+#: app/routes/($lang).generation_.studio/components/studio-doll-panel.tsx
+msgid "左の足首"
+msgstr "Pergelangan kaki kiri"
+
 #: app/components/gacha/gacha-prize-messages.ts
 msgctxt "gacha-prize"
 msgid "ローズゴールドのハートのふちと、右下のぴくたーちゃん"
@@ -15795,6 +15827,10 @@ msgstr "Selesai (maks. 31 hari)"
 #: app/routes/($lang).settings.profile/components/setting-profile-form.tsx
 msgid "ニックネーム"
 msgstr "Nama panggilan"
+
+#: app/routes/($lang).generation_.studio/utils/studio-catalog.ts
+msgid "女の子（VRoid / pixiv）"
+msgstr "Perempuan (VRoid / pixiv)"
 
 #: app/components/requests/user-request-plans-section.tsx
 msgctxt "Edit plans"
@@ -20229,6 +20265,10 @@ msgstr "Revisi diminta"
 msgid "LoRA をつけたまま切り替える"
 msgstr "Beralih dan simpan LoRA"
 
+#: app/routes/($lang).generation_.studio/utils/studio-hand-pose.ts
+msgid "親指"
+msgstr "Ibu jari"
+
 #: app/components/book-reader/book-reader.tsx
 msgid "書体"
 msgstr "Font"
@@ -20599,6 +20639,10 @@ msgstr "Pilih \"{0}\""
 msgid "振込予定"
 msgstr "Jadwal transfer"
 
+#: app/routes/($lang).generation_.studio/components/studio-doll-panel.tsx
+msgid "手・足首を戻す"
+msgstr "Atur ulang tangan/pergelangan kaki"
+
 #: app/routes/($lang)._main.plus._index/components/plus-form.tsx
 msgid "{nextBilling} に自動で再開し、そのときに請求します。すぐに戻りたいときは下からプランを選んでください（休止中の契約は自動で止まり、二重には請求されません）。"
 msgstr "Paket Anda akan otomatis dilanjutkan pada {nextBilling}, dan Anda akan ditagih saat itu. Untuk kembali lebih cepat, pilih paket di bawah ini (langganan yang dijeda akan otomatis berhenti dan Anda tidak akan ditagih dua kali)."
@@ -20951,6 +20995,10 @@ msgstr "Buka blokir"
 #: app/routes/($lang)._main.new.image/components/text-editor.tsx
 msgid "小見出し"
 msgstr "Subjudul"
+
+#: app/routes/($lang).generation_.studio/components/studio-doll-panel.tsx
+msgid "手・足首"
+msgstr "Tangan/Pergelangan kaki"
 
 #: app/routes/($lang)._main.posts.$post._index/components/ai-evaluation-display.tsx
 msgid "とても良い"
@@ -23093,6 +23141,7 @@ msgstr "Gagal masuk. Silakan coba metode lain. ({code})"
 #: app/components/model-library/model-library-upload-panel.tsx
 #: app/components/pictor-run/pictor-run-ranking.tsx
 #: app/routes/($lang)._main.tags._index/components/tags-index-view.tsx
+#: app/routes/($lang).generation_.studio/utils/studio-hand-pose.ts
 #: app/routes/($lang).my._index/components/my-collection-card.tsx
 msgid "開く"
 msgstr "Buka"
@@ -23387,6 +23436,10 @@ msgstr "Kesalahan tidak diketahui."
 #: app/routes/($lang)._main.plus._index/components/plus-faq.tsx
 msgid "使わない月だけ止められますか？"
 msgstr "Bisakah dijeda sebulan?"
+
+#: app/routes/($lang).generation_.studio/utils/studio-doll-shape.ts
+msgid "筋肉"
+msgstr "Otot"
 
 #. placeholder {0}: formatNumber(supportSummary?.cumulativeReceivedFreeCoins ?? 0)
 #. placeholder {0}: formatNumber(supportSummary?.cumulativeReceivedPremiumCoins ?? 0)
@@ -24368,6 +24421,10 @@ msgstr "Lihat dalam 3D"
 msgid "プラン変更が完了しました。{nextPassName}に即時変更し、今回 {chargedNowAmountJpy}円を決済しました。次回以降は月額{renewalAmountJpy}円です。"
 msgstr "Perubahan paket selesai. Anda telah beralih ke {nextPassName} dan ditagih ¥{chargedNowAmountJpy}. Perpanjangan berikutnya sebesar ¥{renewalAmountJpy} per bulan."
 
+#: app/routes/($lang).generation_.studio/utils/studio-doll-shape.ts
+msgid "肉づき"
+msgstr "Berisi"
+
 #: app/routes/($lang).generation._index/components/config-view/generation-config-noise.tsx
 msgid "やわらかく明るい、パステル寄り"
 msgstr "Lembut dan terang, cenderung ke arah pastel"
@@ -24868,6 +24925,10 @@ msgstr "{countText} karya"
 #: app/components/achievements/achievement-settings-card.tsx
 msgid "コメントの名前の横に出すもの"
 msgstr "Di samping namaku di komentar"
+
+#: app/routes/($lang).generation_.studio/utils/studio-hand-pose.ts
+msgid "中指"
+msgstr "Jari tengah"
 
 #: app/routes/($lang)._main.pictor-chan._index/components/pictor-chan-lobby-section.tsx
 msgid " ともつながっています。"
@@ -27619,6 +27680,10 @@ msgstr "Mengaktifkan kembali…"
 msgid "組織的な荒らし行為"
 msgstr "Aktivitas trolling terorganisir"
 
+#: app/routes/($lang).generation_.studio/utils/studio-hand-pose.ts
+msgid "人さし指"
+msgstr "Jari telunjuk"
+
 #: app/routes/($lang).settings.push-notification/components/setting-fcm-form.tsx
 msgid "パソコンのChrome・Edge・Firefox・Safari、AndroidのChromeなどでお使いください。"
 msgstr "Silakan gunakan Chrome, Edge, Firefox, atau Safari di komputer, atau Chrome di Android."
@@ -29152,6 +29217,10 @@ msgstr "Tidak dapat membaca ciri latar belakang dari gambar. Silakan masukkan de
 msgid "マイスタンプに追加"
 msgstr "Tambahkan ke Stiker Saya"
 
+#: app/routes/($lang).generation_.studio/components/studio-doll-panel.tsx
+msgid "右の足首"
+msgstr "Pergelangan kaki kanan"
+
 #: app/config.ts
 msgctxt "meta"
 msgid "フォローしているタグ設定"
@@ -29527,6 +29596,10 @@ msgstr "Batas waktu penyimpanan hampir habis. Berlangganan paket untuk memperpan
 #: app/components/work/work-auto-moderation.tsx
 msgid "の「判定が違う」から運営にお知らせください。"
 msgstr "melalui “Penilaian salah” untuk melapor ke admin."
+
+#: app/routes/($lang).generation_.studio/components/studio-doll-panel.tsx
+msgid "右手"
+msgstr "Tangan kanan"
 
 #: app/routes/($lang)._main.presskit._index/route.tsx
 msgid "ぴくたーちゃんの詳細情報やキャラクター設定については、専用ページをご覧ください。"
@@ -30197,6 +30270,10 @@ msgstr "Bunga hortensia biru dan merah muda mekar di sudut dengan tetesan hujan"
 #: app/routes/($lang)._main.stickers._index/components/sticker-search-form.tsx
 msgid "すごい"
 msgstr "Luar biasa"
+
+#: app/routes/($lang).generation_.studio/utils/studio-hand-pose.ts
+msgid "握る"
+msgstr "Kepal"
 
 #: app/routes/($lang).requests.my-plans/route.tsx
 msgctxt "Hide"
@@ -32767,6 +32844,10 @@ msgstr "Masuk untuk mendapatkan tautan undangan Anda"
 msgid "新しい書き込み ↓"
 msgstr "Pesan baru ↓"
 
+#: app/routes/($lang).generation_.studio/components/studio-doll-panel.tsx
+msgid "左手"
+msgstr "Tangan kiri"
+
 #: app/routes/($lang)._main.themes.proposals._index/components/theme-proposal-card.tsx
 msgid "この日が見送りでも別の日に回せます"
 msgstr "Bisa dipindahkan ke tanggal lain"
@@ -33106,6 +33187,7 @@ msgstr "Awan Lembut"
 msgid "R18 の作品が含まれます。あなたは 18 歳以上ですか？"
 msgstr "Terdapat karya R18. Apakah Anda berusia 18 tahun ke atas?"
 
+#: app/routes/($lang).generation_.studio/components/studio-doll-panel.tsx
 #: app/routes/($lang).generation_.studio/components/studio-layer-detail.tsx
 #: app/routes/($lang).generation._index/components/scene-3d/scene-3d-editor.tsx
 msgid "ひねり"
@@ -33355,8 +33437,8 @@ msgid "もうすぐ"
 msgstr "Segera hadir"
 
 #: app/routes/($lang).generation_.studio/utils/studio-catalog.ts
-msgid "女の子（VRoid）"
-msgstr "Gadis (VRoid)"
+#~ msgid "女の子（VRoid）"
+#~ msgstr "Gadis (VRoid)"
 
 #: app/routes/($lang)._main.plus._index/components/plus-form.tsx
 msgctxt "Lite"
@@ -33614,6 +33696,10 @@ msgstr "Gunakan gambar ini sebagai latar belakang (gabungkan)"
 #: app/routes/($lang).events._index/components/app-event-card.tsx
 msgid "が参加中"
 msgstr "sedang berpartisipasi"
+
+#: app/routes/($lang).generation_.studio/components/studio-doll-panel.tsx
+msgid "手首"
+msgstr "Pergelangan tangan"
 
 #: app/routes/($lang)._main._index/components/follow-user-feed-contents.tsx
 msgid "フォローを増やすと、新着がもっと楽しくなります"
@@ -35193,6 +35279,7 @@ msgctxt "Albums"
 msgid "シリーズ"
 msgstr "Seri"
 
+#: app/routes/($lang).generation_.studio/components/studio-doll-panel.tsx
 #: app/routes/($lang).generation._index/components/config-view/generation-config-size.tsx
 msgid "横"
 msgstr "Lanskap"
@@ -35778,8 +35865,8 @@ msgid "どんな絵柄が作れますか？"
 msgstr "Gaya apa saja yang bisa saya buat?"
 
 #: app/routes/($lang).generation_.studio/utils/studio-catalog.ts
-msgid "シードさん"
-msgstr "Seed-san"
+#~ msgid "シードさん"
+#~ msgstr "Seed-san"
 
 #: app/routes/($lang).generation._index/utils/scene-3d.ts
 msgid "左のもも"
@@ -35810,6 +35897,10 @@ msgstr "Bagaimana Aipictors menangani karya penggemar, dan hubungannya dengan du
 #: app/routes/($lang).generation_.studio/utils/studio-doll-shape.ts
 msgid "ショート"
 msgstr "Pendek"
+
+#: app/routes/($lang).generation_.studio/utils/studio-hand-pose.ts
+msgid "ピース"
+msgstr "Peace"
 
 #: app/routes/($lang)._main.plus._index/components/plus-coin-guide.tsx
 msgid "1回1枚・ライト以上"
@@ -35951,6 +36042,10 @@ msgstr "Imut"
 #: app/routes/($lang).requests.open._index/route.tsx
 msgid "内容・参考画像・報酬・締切（3〜14日）を書いて募集します。報酬は購入したプレミアムコインで、いったん預かりになります。"
 msgstr "Tuliskan apa yang Anda inginkan, gambar referensi, hadiah, dan tenggat waktu (3–14 hari). Hadiah dibayarkan dengan koin premium yang dibeli dan akan ditahan sementara waktu."
+
+#: app/routes/($lang).generation_.studio/utils/studio-doll-shape.ts
+msgid "体つき（女性 ↔ 男性）"
+msgstr "Bentuk tubuh (Perempuan ↔ Laki-laki)"
 
 #: app/components/genre-works/genre-works-config.ts
 msgid "木のテーブルのパスタ"
@@ -37670,6 +37765,10 @@ msgstr "Pengguna yang dibisukan"
 msgid "今日は無料で作る"
 msgstr "Tetap gratis hari ini"
 
+#: app/routes/($lang).generation_.studio/utils/studio-hand-pose.ts
+msgid "指さし"
+msgstr "Tunjuk"
+
 #: app/routes/($lang)._main.new.image/components/post-image-form-uploader.tsx
 msgid "おすすめあり"
 msgstr "Disarankan"
@@ -38270,6 +38369,10 @@ msgstr "Maks. komisi aktif"
 #: app/routes/($lang)._main.contributors/components/contributors-view.tsx
 msgid "新しいAIコンテンツ創作、交流SNSへのご参加をお待ちしております"
 msgstr "Kami menantikan partisipasi Anda dalam membuat konten AI baru dan bergabung dengan jejaring sosial kami!"
+
+#: app/routes/($lang).generation_.studio/components/studio-doll-panel.tsx
+msgid "指の開き"
+msgstr "Rentangan jari"
 
 #: app/routes/($lang).r._index/components/sensitive-home-about.tsx
 msgid "投稿ガイドライン"
