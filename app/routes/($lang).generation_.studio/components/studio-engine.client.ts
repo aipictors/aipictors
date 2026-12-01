@@ -1,6 +1,7 @@
 import { type VRM, VRMLoaderPlugin, VRMUtils } from "@pixiv/three-vrm"
 import {
   AmbientLight,
+  Bone,
   Box3,
   Box3Helper,
   RingGeometry,
@@ -180,6 +181,13 @@ export type StudioEngine = {
     min: { x: number; y: number; z: number }
     max: { x: number; y: number; z: number }
   } | null
+  /** 計測用（開発中のみ使う）: 人物ごとの骨のワールド座標と、体の頂点（間引き）・いちばん近い骨の名前 */
+  findWorldMesh: (stride?: number) => {
+    id: string
+    bones: Record<string, { parent: string | null; p: [number, number, number] }>
+    verts: number[]
+    vertBone: string[]
+  }[]
   getFrameRect: () => StudioFrameRect
   /** 人物・物の頭の上（3D の画面の左上からの px）。浮かぶツールバー・吹き出しを置く。見えなければ null */
   findScreenAnchor: (layerId: string) => { x: number; y: number } | null
@@ -2592,6 +2600,41 @@ export const createStudioEngine = (
         },
       }
     },
+    findWorldMesh: (stride = 8) =>
+      generationPeople().flatMap((entry) => {
+        const doll = entry.doll
+        if (doll === null) return []
+        entry.root.updateMatrixWorld(true)
+        const bones: Record<
+          string,
+          { parent: string | null; p: [number, number, number] }
+        > = {}
+        const tmp = new Vector3()
+        for (const [name, bone] of doll.allBones) {
+          bone.getWorldPosition(tmp)
+          bones[name] = {
+            parent: bone.parent instanceof Bone ? bone.parent.name : null,
+            p: [tmp.x, tmp.y, tmp.z],
+          }
+        }
+        const verts: number[] = []
+        const vertBone: string[] = []
+        for (const mesh of doll.bodyMeshes) {
+          const skinned = mesh as SkinnedMesh
+          const index = skinned.geometry.getAttribute("skinIndex")
+          const weight = skinned.geometry.getAttribute("skinWeight")
+          for (let i = 0; i < skinned.geometry.attributes.position.count; i += stride) {
+            skinned.getVertexPosition(i, tmp)
+            tmp.applyMatrix4(skinned.matrixWorld)
+            verts.push(tmp.x, tmp.y, tmp.z)
+            let best = 0
+            for (let k = 1; k < 4; k += 1)
+              if (weight.getComponent(i, k) > weight.getComponent(i, best)) best = k
+            vertBone.push(skinned.skeleton.bones[index.getComponent(i, best)].name)
+          }
+        }
+        return [{ id: entry.layer.id, bones, verts, vertBone }]
+      }),
     getFrameRect: () => frameRect,
     findScreenAnchor: (layerId) => {
       const entry = entries.get(layerId)

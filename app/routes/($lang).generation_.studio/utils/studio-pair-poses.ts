@@ -821,6 +821,8 @@ export type StudioPairResult = {
   isFailed: boolean
   /** それぞれの人物に足した言葉（次に別のペアポーズを選ぶとき外すため） */
   tags: Record<string, string>
+  /** 1 人目にした人物の ID（入れ替えるとき、同じ人物を 1 人目にする） */
+  firstId?: string
 }
 
 /**
@@ -831,6 +833,12 @@ export const applyPairPreset = (
   scene: StudioScene,
   presetId: string,
   previousTags: Record<string, string> = {},
+  options: {
+    /** true で役を入れ替える（1 人目に役 B、2 人目に役 A） */
+    swap?: boolean
+    /** 1 人目にする人物（無ければ選んでいる人物） */
+    firstId?: string
+  } = {},
 ): StudioPairResult => {
   const failed: StudioPairResult = {
     scene,
@@ -861,9 +869,12 @@ export const applyPairPreset = (
   if (list.length < 2) return failed
   // 選んでいる人物（新しく足した人物は 2 人目）を 1 人目にする
   const first =
+    list.find((layer) => layer.id === options.firstId) ??
     list.find(
       (layer) => layer.id === scene.selectedId && layer.id !== addedId,
-    ) ?? list.find((layer) => layer.id !== addedId) ?? list[0]
+    ) ??
+    list.find((layer) => layer.id !== addedId) ??
+    list[0]
   const second =
     list.find((layer) => layer.id === addedId) ??
     list.find((layer) => layer.id !== first.id)
@@ -874,16 +885,20 @@ export const applyPairPreset = (
     adjusted += 1
     return toAdultDoll(person)
   }
+  const [roleFirst, roleSecond] = options.swap
+    ? [pair.b, pair.a]
+    : [pair.a, pair.b]
   next = updateLayer<StudioPersonLayer>(next, first.id, (layer) =>
-    applyRole(fix(layer), pair.a, previousTags[first.id] ?? ""),
+    applyRole(fix(layer), roleFirst, previousTags[first.id] ?? ""),
   )
   next = updateLayer<StudioPersonLayer>(next, second.id, (layer) =>
-    applyRole(fix(layer), pair.b, previousTags[second.id] ?? ""),
+    applyRole(fix(layer), roleSecond, previousTags[second.id] ?? ""),
   )
   return {
     scene: { ...next, selectedId: first.id },
     adjusted,
     isFailed: false,
-    tags: { [first.id]: pair.a.tags, [second.id]: pair.b.tags },
+    tags: { [first.id]: roleFirst.tags, [second.id]: roleSecond.tags },
+    firstId: first.id,
   }
 }
