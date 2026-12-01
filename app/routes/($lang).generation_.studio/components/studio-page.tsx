@@ -72,6 +72,7 @@ import {
   type StudioGizmoTool,
   StudioFloatingToolbar,
 } from "~/routes/($lang).generation_.studio/components/studio-floating-toolbar"
+import { applyPairPreset } from "~/routes/($lang).generation_.studio/utils/studio-pair-poses"
 import { StudioCameraControls } from "~/routes/($lang).generation_.studio/components/studio-camera-controls"
 import { StudioGuideMode } from "~/routes/($lang).generation_.studio/components/studio-guide-mode"
 import { StudioOnboarding } from "~/routes/($lang).generation_.studio/components/studio-onboarding"
@@ -860,6 +861,20 @@ function StudioWorkspace() {
     if (next === "pen" || next === "eraser") setViewMode("model")
   }
 
+  /** ペアポーズ: 2 人の姿勢・位置・向きを合わせ、全員が収まるようにカメラを合わせる */
+  const pairTagsRef = useRef<Record<string, string>>({})
+  const applyPair = (presetId: string) => {
+    const result = applyPairPreset(scene, presetId, pairTagsRef.current)
+    if (result.isFailed) {
+      toast(t`2 人にできませんでした。人物の数が上限です`)
+      return
+    }
+    pairTagsRef.current = result.tags
+    update(() => result.scene)
+    if (result.adjusted > 0) toast(t`成人体型の人形に切り替えました`)
+    window.setTimeout(() => fitCamera(), 200)
+  }
+
   const fitCamera = () => {
     const bounds = engineRef.current?.findWorldBounds() ?? null
     if (bounds === null) return
@@ -1176,6 +1191,7 @@ function StudioWorkspace() {
         onTogglePoseTool={() =>
           changeTool(tool === "pose" ? "translate" : "pose")
         }
+        onApplyPair={applyPair}
         jointDetail={jointDetail(selected)}
       />
     ) : (

@@ -1,0 +1,668 @@
+import type { MessageDescriptor } from "@lingui/core"
+import { msg } from "@lingui/core/macro"
+import {
+  createStandingPose,
+  type JointRotation,
+  type Pose,
+} from "~/routes/($lang).generation._index/utils/scene-3d"
+import { studioDollHeights } from "~/routes/($lang).generation_.studio/utils/studio-doll-shape"
+import {
+  applyHandPreset,
+  createDefaultHands,
+  type StudioHandPresetId,
+} from "~/routes/($lang).generation_.studio/utils/studio-hand-pose"
+import {
+  addLayer,
+  countPeople,
+  createPersonLayer,
+  type StudioPersonLayer,
+  type StudioScene,
+  updateLayer,
+} from "~/routes/($lang).generation_.studio/utils/studio-state"
+
+/** ペアポーズの片方の人物（相対位置・向き・姿勢） */
+export type StudioPairRole = {
+  pose: Pose
+  hands?: { left?: StudioHandPresetId; right?: StudioHandPresetId }
+  /** 組の中心からの位置（m。x は右、z は手前） */
+  x: number
+  z: number
+  /** 床からの高さ（m） */
+  y?: number
+  /** 向き（度。0 で手前＝カメラ側を向く。+90 で右を向く） */
+  yaw: number
+  /** 新しく足すときの人形（無ければ女性。男性は doll-male） */
+  gender?: "girl" | "boy"
+  /** その人物の割り当てプロンプトに足す言葉 */
+  tags: string
+}
+
+export type StudioPairPreset = {
+  id: string
+  label: MessageDescriptor
+  rating: "all" | "r18"
+  a: StudioPairRole
+  b: StudioPairRole
+}
+
+const rot = (pitch = 0, roll = 0, yaw = 0): JointRotation => ({
+  pitch,
+  yaw,
+  roll,
+})
+
+const preset = (changes: Partial<Pose>): Pose => ({
+  ...createStandingPose(),
+  ...changes,
+})
+
+/**
+ * 人物 2 人のポーズ。1 つ選ぶと 2 人をそれぞれの姿勢・位置・向きにする。
+ * 向きは度（+90 で画面の右を向く）。2 人の距離は人形の大きさ（女性 1.6m・男性 1.75m）に合わせてある
+ */
+export const studioPairPresets: StudioPairPreset[] = [
+  {
+    id: "hold-hands",
+    rating: "all",
+    label: msg`手をつなぐ`,
+    a: {
+      x: -0.34,
+      z: 0,
+      yaw: 12,
+      tags: "holding hands",
+      pose: preset({
+        head: rot(0, 0, 12),
+        leftUpperArm: rot(6, 24),
+        leftLowerArm: rot(8),
+        rightUpperArm: rot(0, 8),
+      }),
+    },
+    b: {
+      x: 0.34,
+      z: 0,
+      yaw: -12,
+      gender: "boy",
+      tags: "holding hands",
+      pose: preset({
+        head: rot(0, 0, -12),
+        rightUpperArm: rot(6, 24),
+        rightLowerArm: rot(8),
+        leftUpperArm: rot(0, 8),
+      }),
+    },
+  },
+  {
+    id: "hug",
+    rating: "all",
+    label: msg`ハグ`,
+    a: {
+      x: -0.22,
+      z: 0,
+      yaw: 90,
+      tags: "hug, hugging",
+      pose: preset({
+        head: rot(8),
+        rightUpperArm: rot(65, 12),
+        rightLowerArm: rot(55),
+        leftUpperArm: rot(65, 12),
+        leftLowerArm: rot(55),
+      }),
+    },
+    b: {
+      x: 0.22,
+      z: 0,
+      yaw: -90,
+      gender: "boy",
+      tags: "hug, hugging",
+      pose: preset({
+        head: rot(10),
+        rightUpperArm: rot(60, 12),
+        rightLowerArm: rot(70),
+        leftUpperArm: rot(60, 12),
+        leftLowerArm: rot(70),
+      }),
+    },
+  },
+  {
+    id: "back-hug",
+    rating: "all",
+    label: msg`後ろから抱きしめる`,
+    a: {
+      x: 0,
+      z: 0.1,
+      yaw: 0,
+      tags: "hug from behind, hugging",
+      pose: preset({
+        rightUpperArm: rot(20, 8),
+        rightLowerArm: rot(40),
+        leftUpperArm: rot(20, 8),
+        leftLowerArm: rot(40),
+      }),
+    },
+    b: {
+      x: 0,
+      z: -0.3,
+      yaw: 0,
+      gender: "boy",
+      tags: "hug from behind, hugging",
+      pose: preset({
+        head: rot(14),
+        rightUpperArm: rot(55, 14),
+        rightLowerArm: rot(65),
+        leftUpperArm: rot(55, 14),
+        leftLowerArm: rot(65),
+      }),
+    },
+  },
+  {
+    id: "princess-carry",
+    rating: "all",
+    label: msg`お姫様抱っこ`,
+    a: {
+      x: 0.05,
+      z: 0.28,
+      y: 0.95,
+      yaw: 90,
+      tags: "princess carry, being carried",
+      pose: preset({
+        body: rot(-90),
+        head: rot(0, 0, 25),
+        rightUpperArm: rot(10, 8),
+        leftUpperArm: rot(70, 12),
+        leftLowerArm: rot(70),
+      }),
+    },
+    b: {
+      x: 0,
+      z: 0,
+      yaw: 0,
+      gender: "boy",
+      tags: "princess carry, carrying, holding another",
+      pose: preset({
+        head: rot(10),
+        rightUpperArm: rot(70, 6),
+        rightLowerArm: rot(85),
+        leftUpperArm: rot(70, 6),
+        leftLowerArm: rot(85),
+      }),
+    },
+  },
+  {
+    id: "lap-pillow",
+    rating: "all",
+    label: msg`膝枕`,
+    a: {
+      x: 0.25,
+      z: 0,
+      yaw: 0,
+      tags: "lap pillow, sitting, seiza",
+      pose: preset({
+        head: rot(20),
+        rightUpperArm: rot(30, 8),
+        rightLowerArm: rot(60),
+        leftUpperArm: rot(30, 8),
+        leftLowerArm: rot(60),
+        rightUpperLeg: rot(85, 4),
+        rightLowerLeg: rot(-165),
+        leftUpperLeg: rot(85, 4),
+        leftLowerLeg: rot(-165),
+      }),
+    },
+    b: {
+      x: -0.3,
+      z: 0.15,
+      y: 0.2,
+      yaw: 90,
+      gender: "boy",
+      tags: "lap pillow, lying on lap",
+      pose: preset({
+        body: rot(-90),
+        head: rot(0, 0, -25),
+        rightUpperArm: rot(10, 20),
+        leftUpperArm: rot(40, 10),
+        leftLowerArm: rot(80),
+      }),
+    },
+  },
+  {
+    id: "piggyback",
+    rating: "all",
+    label: msg`おんぶ`,
+    a: {
+      x: 0,
+      z: 0,
+      yaw: 0,
+      gender: "boy",
+      tags: "piggyback, carrying on back",
+      pose: preset({
+        torso: rot(18),
+        head: rot(-8),
+        rightUpperArm: rot(-15, 12),
+        rightLowerArm: rot(10),
+        leftUpperArm: rot(-15, 12),
+        leftLowerArm: rot(10),
+        rightUpperLeg: rot(6, 4),
+        leftUpperLeg: rot(6, 4),
+      }),
+    },
+    b: {
+      x: 0,
+      z: -0.28,
+      y: 0.28,
+      yaw: 0,
+      tags: "piggyback, riding on back",
+      pose: preset({
+        torso: rot(-6),
+        rightUpperArm: rot(60, 14),
+        rightLowerArm: rot(40),
+        leftUpperArm: rot(60, 14),
+        leftLowerArm: rot(40),
+        rightUpperLeg: rot(65, 30),
+        rightLowerLeg: rot(-70),
+        leftUpperLeg: rot(65, 30),
+        leftLowerLeg: rot(-70),
+      }),
+    },
+  },
+  {
+    id: "face-to-face",
+    rating: "all",
+    label: msg`見つめ合う`,
+    a: {
+      x: -0.17,
+      z: 0,
+      yaw: 90,
+      tags: "face-to-face, eye contact, close-up",
+      pose: preset({
+        head: rot(-6),
+        rightUpperArm: rot(10, 12),
+        leftUpperArm: rot(40, 12),
+        leftLowerArm: rot(80),
+      }),
+    },
+    b: {
+      x: 0.17,
+      z: 0,
+      yaw: -90,
+      gender: "boy",
+      tags: "face-to-face, eye contact, close-up",
+      pose: preset({
+        head: rot(8),
+        rightUpperArm: rot(30, 10),
+        rightLowerArm: rot(60),
+        leftUpperArm: rot(10, 10),
+      }),
+    },
+  },
+  // ---- R18（成人体型の人形だけ） ----
+  {
+    id: "r18-fellatio",
+    rating: "r18",
+    label: msg`フェラ`,
+    a: {
+      x: -0.05,
+      z: 0.28,
+      yaw: 180,
+      tags: "fellatio, oral, kneeling",
+      pose: preset({
+        torso: rot(18),
+        head: rot(-18),
+        rightUpperArm: rot(40, 12),
+        rightLowerArm: rot(80),
+        leftUpperArm: rot(40, 12),
+        leftLowerArm: rot(80),
+        rightUpperLeg: rot(0, 10),
+        rightLowerLeg: rot(-90),
+        leftUpperLeg: rot(0, 10),
+        leftLowerLeg: rot(-90),
+      }),
+    },
+    b: {
+      x: -0.05,
+      z: 0,
+      yaw: 0,
+      gender: "boy",
+      tags: "fellatio, oral, standing",
+      pose: preset({
+        head: rot(14),
+        rightUpperArm: rot(10, 20),
+        leftUpperArm: rot(-5, 16),
+      }),
+    },
+  },
+  {
+    id: "r18-missionary",
+    rating: "r18",
+    label: msg`正常位`,
+    a: {
+      x: 0,
+      z: 0,
+      yaw: 90,
+      tags: "missionary, lying on back, spread legs, sex",
+      pose: preset({
+        body: rot(-90),
+        head: rot(0, 0, 18),
+        rightUpperArm: rot(10, 38),
+        leftUpperArm: rot(60, 12),
+        leftLowerArm: rot(90),
+        rightUpperLeg: rot(105, 38),
+        rightLowerLeg: rot(-110),
+        leftUpperLeg: rot(105, 38),
+        leftLowerLeg: rot(-110),
+      }),
+    },
+    b: {
+      x: 0.62,
+      z: 0,
+      yaw: -90,
+      gender: "boy",
+      tags: "missionary, on top, sex",
+      pose: preset({
+        body: rot(52),
+        head: rot(-45),
+        rightUpperArm: rot(90, 12),
+        leftUpperArm: rot(90, 12),
+        rightUpperLeg: rot(55, 12),
+        rightLowerLeg: rot(-105),
+        leftUpperLeg: rot(55, 12),
+        leftLowerLeg: rot(-105),
+      }),
+    },
+  },
+  {
+    id: "r18-cowgirl",
+    rating: "r18",
+    label: msg`騎乗位`,
+    a: {
+      x: -0.1,
+      z: 0,
+      y: 0.32,
+      yaw: 0,
+      tags: "cowgirl position, girl on top, straddling, sex",
+      pose: preset({
+        torso: rot(-6),
+        rightUpperArm: rot(60, 14),
+        rightLowerArm: rot(30),
+        leftUpperArm: rot(60, 14),
+        leftLowerArm: rot(30),
+        rightUpperLeg: rot(78, 38),
+        rightLowerLeg: rot(-125),
+        leftUpperLeg: rot(78, 38),
+        leftLowerLeg: rot(-125),
+      }),
+    },
+    b: {
+      x: -0.1,
+      z: 0.12,
+      yaw: 0,
+      gender: "boy",
+      tags: "cowgirl position, lying on back, sex",
+      pose: preset({
+        body: rot(-90),
+        head: rot(10),
+        rightUpperArm: rot(60, 12),
+        rightLowerArm: rot(80),
+        leftUpperArm: rot(60, 12),
+        leftLowerArm: rot(80),
+        rightUpperLeg: rot(0, 12),
+        leftUpperLeg: rot(0, 12),
+      }),
+    },
+  },
+  {
+    id: "r18-doggy",
+    rating: "r18",
+    label: msg`後背位`,
+    a: {
+      x: 0.05,
+      z: 0,
+      yaw: 90,
+      tags: "doggystyle, all fours, from behind, sex",
+      pose: preset({
+        body: rot(90),
+        head: rot(-65, 0, 25),
+        rightUpperArm: rot(90, 6),
+        leftUpperArm: rot(90, 6),
+        rightUpperLeg: rot(90, 8),
+        rightLowerLeg: rot(-90),
+        leftUpperLeg: rot(90, 8),
+        leftLowerLeg: rot(-90),
+      }),
+    },
+    b: {
+      x: -0.62,
+      z: 0,
+      yaw: 90,
+      gender: "boy",
+      tags: "doggystyle, from behind, kneeling, sex",
+      pose: preset({
+        torso: rot(18),
+        head: rot(-18),
+        rightUpperArm: rot(70, 10),
+        rightLowerArm: rot(10),
+        leftUpperArm: rot(70, 10),
+        leftLowerArm: rot(10),
+        rightUpperLeg: rot(0, 12),
+        rightLowerLeg: rot(-90),
+        leftUpperLeg: rot(0, 12),
+        leftLowerLeg: rot(-90),
+      }),
+    },
+  },
+  {
+    id: "r18-standing-back",
+    rating: "r18",
+    label: msg`立ちバック`,
+    a: {
+      x: 0,
+      z: 0.1,
+      yaw: 0,
+      tags: "standing sex, from behind, bent over",
+      pose: preset({
+        torso: rot(62),
+        head: rot(-50),
+        rightUpperArm: rot(95, 10),
+        rightLowerArm: rot(20),
+        leftUpperArm: rot(95, 10),
+        leftLowerArm: rot(20),
+        rightUpperLeg: rot(10, 6),
+        leftUpperLeg: rot(10, 6),
+      }),
+    },
+    b: {
+      x: 0,
+      z: -0.38,
+      yaw: 0,
+      gender: "boy",
+      tags: "standing sex, from behind",
+      pose: preset({
+        torso: rot(10),
+        head: rot(-6),
+        rightUpperArm: rot(48, 10),
+        rightLowerArm: rot(25),
+        leftUpperArm: rot(48, 10),
+        leftLowerArm: rot(25),
+        rightUpperLeg: rot(10, 8),
+        rightLowerLeg: rot(-18),
+        leftUpperLeg: rot(10, 8),
+        leftLowerLeg: rot(-18),
+      }),
+    },
+  },
+  {
+    id: "r18-spooning",
+    rating: "r18",
+    label: msg`側位`,
+    a: {
+      x: 0,
+      z: 0,
+      y: 0.12,
+      yaw: 90,
+      tags: "spooning, lying on side, from behind, sex",
+      pose: preset({
+        body: rot(-90),
+        head: rot(0, 0, 10),
+        rightUpperArm: rot(70, 8),
+        rightLowerArm: rot(60),
+        leftUpperArm: rot(60, 10),
+        leftLowerArm: rot(60),
+        rightUpperLeg: rot(35, 12),
+        rightLowerLeg: rot(-75),
+        leftUpperLeg: rot(55, 10),
+        leftLowerLeg: rot(-90),
+      }),
+    },
+    b: {
+      x: -0.5,
+      z: 0,
+      y: 0.12,
+      yaw: 90,
+      gender: "boy",
+      tags: "spooning, lying on side, from behind, sex",
+      pose: preset({
+        body: rot(-90),
+        head: rot(0, 0, 10),
+        rightUpperArm: rot(70, 8),
+        rightLowerArm: rot(60),
+        leftUpperArm: rot(60, 10),
+        leftLowerArm: rot(60),
+        rightUpperLeg: rot(35, 12),
+        rightLowerLeg: rot(-75),
+        leftUpperLeg: rot(55, 10),
+        leftLowerLeg: rot(-90),
+      }),
+    },
+  },
+]
+
+export const findStudioPairPreset = (id: string) =>
+  studioPairPresets.find((item) => item.id === id) ?? null
+
+/** 大人の体型の人形か（R18 のポーズに使えるのはこの人形だけ。ちび・セミ・VRM・幼さのある体型・小さい身長は不可） */
+export const isAdultDoll = (person: StudioPersonLayer): boolean =>
+  (person.characterId === "doll" || person.characterId === "doll-male") &&
+  (person.body?.youth ?? 0) <= 0.15 &&
+  person.height >= 1.45
+
+/** 人物を大人の体型の人形にする（ちび・セミ・VRM は標準の大人の人形に。幼さは 0 に） */
+export const toAdultDoll = (person: StudioPersonLayer): StudioPersonLayer => {
+  const characterId =
+    person.characterId === "doll-male" || person.gender === "boy"
+      ? "doll-male"
+      : "doll"
+  const isSameDoll = person.characterId === characterId
+  return {
+    ...person,
+    characterId,
+    gender: characterId === "doll-male" ? "boy" : "girl",
+    height: isSameDoll
+      ? Math.max(person.height, 1.5)
+      : studioDollHeights[characterId],
+    ...(person.body ? { body: { ...person.body, youth: 0 } } : {}),
+  }
+}
+
+const splitTags = (text: string) =>
+  text
+    .split(/[,、，]/)
+    .map((tag) => tag.trim())
+    .filter((tag) => tag !== "")
+
+/** 前のペアポーズが足した言葉を外してから、新しい言葉を足す */
+const replaceTags = (current: string, previous: string, next: string) => {
+  const old = splitTags(previous)
+  const kept = splitTags(current).filter((tag) => !old.includes(tag))
+  return [...kept, ...splitTags(next).filter((tag) => !kept.includes(tag))].join(
+    ", ",
+  )
+}
+
+const applyRole = (
+  person: StudioPersonLayer,
+  role: StudioPairRole,
+  previousTags: string,
+): StudioPersonLayer => {
+  const hands = person.hands ?? createDefaultHands()
+  return {
+    ...person,
+    transform: {
+      ...person.transform,
+      position: { x: role.x, y: role.y ?? 0, z: role.z },
+      rotation: { ...person.transform.rotation, y: role.yaw },
+    },
+    pose: structuredClone(role.pose),
+    hands: {
+      ...hands,
+      left: applyHandPreset(hands.left, role.hands?.left ?? "relax"),
+      right: applyHandPreset(hands.right, role.hands?.right ?? "relax"),
+    },
+    prompt: replaceTags(person.prompt, previousTags, role.tags),
+  }
+}
+
+export type StudioPairResult = {
+  scene: StudioScene
+  /** R18 のため大人の体型の人形に直した人数 */
+  adjusted: number
+  /** 人数の上限などで 2 人にできなかった */
+  isFailed: boolean
+  /** それぞれの人物に足した言葉（次に別のペアポーズを選ぶとき外すため） */
+  tags: Record<string, string>
+}
+
+/**
+ * ペアポーズを当てる。選んでいる人物を 1 人目、ほかの人物（なければ新しく足す）を 2 人目にして、
+ * それぞれの姿勢・位置・向きにする。R18 のポーズは、大人の体型の人形に直してから当てる
+ */
+export const applyPairPreset = (
+  scene: StudioScene,
+  presetId: string,
+  previousTags: Record<string, string> = {},
+): StudioPairResult => {
+  const failed: StudioPairResult = {
+    scene,
+    adjusted: 0,
+    isFailed: true,
+    tags: {},
+  }
+  const pair = findStudioPairPreset(presetId)
+  if (pair === null) return failed
+  let next = scene
+  const people = () =>
+    next.layers.filter(
+      (layer): layer is StudioPersonLayer => layer.kind === "person",
+    )
+  if (countPeople(next) < 2) {
+    const isMale = pair.b.gender === "boy"
+    const added = createPersonLayer({
+      name: `人物 ${countPeople(next) + 1}`,
+      characterId: isMale ? "doll-male" : "doll",
+      gender: isMale ? "boy" : "girl",
+      height: isMale ? studioDollHeights["doll-male"] : studioDollHeights.doll,
+    })
+    next = addLayer(next, added)
+  }
+  const list = people()
+  if (list.length < 2) return failed
+  const first = list.find((layer) => layer.id === scene.selectedId) ?? list[0]
+  const second = list.find((layer) => layer.id !== first.id)
+  if (!second) return failed
+  let adjusted = 0
+  const fix = (person: StudioPersonLayer) => {
+    if (pair.rating !== "r18" || isAdultDoll(person)) return person
+    adjusted += 1
+    return toAdultDoll(person)
+  }
+  next = updateLayer<StudioPersonLayer>(next, first.id, (layer) =>
+    applyRole(fix(layer), pair.a, previousTags[first.id] ?? ""),
+  )
+  next = updateLayer<StudioPersonLayer>(next, second.id, (layer) =>
+    applyRole(fix(layer), pair.b, previousTags[second.id] ?? ""),
+  )
+  return {
+    scene: { ...next, selectedId: first.id },
+    adjusted,
+    isFailed: false,
+    tags: { [first.id]: pair.a.tags, [second.id]: pair.b.tags },
+  }
+}

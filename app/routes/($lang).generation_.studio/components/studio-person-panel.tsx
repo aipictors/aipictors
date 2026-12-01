@@ -6,6 +6,7 @@ import {
   RotateCcwIcon,
 } from "lucide-react"
 import { useState } from "react"
+import { toast } from "sonner"
 import { Slider } from "~/components/ui/slider"
 import { Textarea } from "~/components/ui/textarea"
 import { cn } from "~/lib/utils"
@@ -20,7 +21,6 @@ import {
   StudioHandsPanel,
 } from "~/routes/($lang).generation_.studio/components/studio-doll-panel"
 import { StudioExpressionIcon } from "~/routes/($lang).generation_.studio/components/studio-expression-icon"
-import { StudioPoseThumb } from "~/routes/($lang).generation_.studio/components/studio-pose-thumb"
 import { studioCharacterModels } from "~/routes/($lang).generation_.studio/utils/studio-catalog"
 import {
   findExpressionWord,
@@ -42,7 +42,11 @@ import {
   type StudioToePose,
   type StudioWristRotation,
 } from "~/routes/($lang).generation_.studio/utils/studio-hand-pose"
-import { studioPosePresets } from "~/routes/($lang).generation_.studio/utils/studio-pose-presets"
+import { StudioPoseLibrary } from "~/routes/($lang).generation_.studio/components/studio-pose-library"
+import {
+  isAdultDoll,
+  toAdultDoll,
+} from "~/routes/($lang).generation_.studio/utils/studio-pair-poses"
 import { applyPosePreset } from "~/routes/($lang).generation_.studio/utils/studio-random"
 import {
   isDollCharacter,
@@ -57,6 +61,8 @@ type Props = {
   ) => void
   isPoseTool: boolean
   onTogglePoseTool: () => void
+  /** ペアポーズ（人物 2 人の姿勢・位置・向き）を当てる */
+  onApplyPair: (presetId: string) => void
   /** 関節・向き・生成への反映方法など（StudioLayerDetail）。「詳しく」に畳む */
   jointDetail?: React.ReactNode
 }
@@ -146,6 +152,7 @@ export function StudioPersonPanel(props: Props) {
   const hands = normalizeHands(layer.hands)
   const [handSide, setHandSide] = useState<"both" | "left" | "right">("both")
   const [poseId, setPoseId] = useState<string | null>(null)
+  const [pairId, setPairId] = useState<string | null>(null)
   const isDoll = isDollCharacter(layer.characterId)
 
   const changePerson = (patch: Partial<StudioPersonLayer>, mergeKey?: string) =>
@@ -214,30 +221,29 @@ export function StudioPersonPanel(props: Props) {
           </div>
         }
       >
-        <div
-          className="grid grid-cols-4 gap-1.5"
-          data-testid="studio-pose-presets"
-        >
-          {studioPosePresets.map((preset) => (
-            <button
-              key={preset.id}
-              type="button"
-              onClick={() => {
-                setPoseId(preset.id)
-                props.onChange((current) => applyPosePreset(current, preset.id))
-              }}
-              className={cn(
-                "flex flex-col items-center gap-0.5 rounded-lg border bg-background p-1 text-[10px] leading-tight transition-colors hover:border-fuchsia-400",
-                poseId === preset.id && "border-fuchsia-500 bg-fuchsia-500/10",
-              )}
-            >
-              <span className="aspect-square w-full overflow-hidden rounded-md bg-muted/60">
-                <StudioPoseThumb pose={preset.pose} className="size-full" />
-              </span>
-              {t(preset.label)}
-            </button>
-          ))}
-        </div>
+        <StudioPoseLibrary
+          poseId={poseId ?? ""}
+          pairId={pairId}
+          isAdult={isAdultDoll(layer)}
+          onSelectPose={(preset) => {
+            setPoseId(preset.id)
+            setPairId(null)
+            props.onChange((current) => {
+              if (preset.rating !== "r18") {
+                return applyPosePreset(current, preset.id)
+              }
+              // R18 のポーズは大人の体型の人形だけ（そうでなければ切り替える）
+              const adult = isAdultDoll(current) ? current : toAdultDoll(current)
+              if (adult !== current) toast(t`成人体型の人形に切り替えました`)
+              return applyPosePreset(adult, preset.id)
+            })
+          }}
+          onSelectPair={(id) => {
+            setPairId(id)
+            setPoseId(null)
+            props.onApplyPair(id)
+          }}
+        />
         <button
           type="button"
           onClick={props.onTogglePoseTool}
