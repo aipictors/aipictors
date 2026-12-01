@@ -644,6 +644,10 @@ msgstr "限定 {0} 种，共 {1} 种"
 msgid "ログインが必要です。ログインしてから、もう一度お試しください。"
 msgstr "请登录后再试。"
 
+#: app/routes/($lang).generation_.studio/utils/studio-expression.ts
+msgid "すぼめる"
+msgstr "撅嘴"
+
 #: app/routes/($lang).generation._index/components/task-view/generation-task-list-actions.tsx
 msgid "選んだ画像をまとめてダウンロード"
 msgstr "批量下载所选图片"
@@ -827,6 +831,10 @@ msgstr "请确认内容并点击“完成接收”。7天后将自动完成。"
 #: app/lib/legal-pages.ts
 msgid "有償のコイン・クリエイター報酬・有料リクエストについては、それぞれの規約もあわせて適用されます。"
 msgstr "付费金币、创作者奖励和付费约稿也受各自条款约束。"
+
+#: app/routes/($lang).generation_.studio/components/studio-doll-panel.tsx
+msgid "口"
+msgstr "嘴"
 
 #: app/components/coin-help-content.tsx
 msgid "報酬: クリエイター報酬に参加すると、あなたへの推しのうち有料のプレミアムコインの分が報酬として銀行口座へ振り込まれます（1,000 コインにつき 500 円。R18・R18G の作品を公開している人は対象外）。Amazon ギフト券への交換は終了しました。"
@@ -2930,6 +2938,10 @@ msgstr "夕阳沙漠"
 msgid "選ぶ"
 msgstr "选择"
 
+#: app/routes/($lang).generation_.studio/utils/studio-expression.ts
+msgid "舌出し"
+msgstr "吐舌"
+
 #: app/routes/($lang)._main.search/components/search-filter-bar.tsx
 msgid "絞り込み {activeCount}"
 msgstr "筛选 {activeCount}"
@@ -3228,6 +3240,10 @@ msgstr "验证完成。"
 msgid "ランキング・推しの雰囲気"
 msgstr "排行榜或应援的氛围"
 
+#: app/routes/($lang).generation_.studio/components/studio-doll-panel.tsx
+msgid "左目"
+msgstr "左眼"
+
 #: app/components/sensitive/sensitive-toggle.tsx
 msgid "重要な警告"
 msgstr "重要警告"
@@ -3348,6 +3364,10 @@ msgstr "评分类型"
 #: app/routes/($lang).r.users.$user._index/route.tsx
 msgid "動画"
 msgstr "视频"
+
+#: app/routes/($lang).generation_.studio/utils/studio-expression.ts
+msgid "笑顔"
+msgstr "笑容"
 
 #: app/routes/($lang)._main.generation.studio.scenes._index/components/studio-scenes-page.tsx
 msgid "読み込めませんでした。時間をおいてもう一度開いてください"
@@ -3797,6 +3817,7 @@ msgstr "（仅限免费）"
 msgid "無料でも毎日100フリーコイン（通常生成10枚分）が届きます。ライト（月額480円）・スタンダード（月額1,980円）・プレミアム（月額3,980円）に加入すると、1回の生成で4枚、1日最大200枚まで生成できます。"
 msgstr "即使是免费用户，每天也会获得 100 免费金币（普通生成 10 张）。加入 Lite（每月 ¥480）、Standard（每月 ¥1,980）或 Premium（每月 ¥3,980）后，每次生成 4 张，每天最多可生成 200 张。"
 
+#: app/routes/($lang).generation_.studio/components/studio-doll-panel.tsx
 #: app/routes/($lang).generation_.studio/utils/studio-hand-pose.ts
 msgid "小指"
 msgstr "小指"
@@ -5780,6 +5801,10 @@ msgstr "点击的顺序就是系列的排列顺序。再次点击可取消选择
 #: app/routes/($lang).generation._index/components/scene-3d/scene-3d-background-panel.tsx
 msgid "背景をそのまま"
 msgstr "保留背景"
+
+#: app/routes/($lang).generation_.studio/utils/studio-expression.ts
+msgid "ウィンク"
+msgstr "眨眼"
 
 #: app/routes/($lang)._main.gacha.rates/route.tsx
 msgid "レア度"
@@ -8142,6 +8167,10 @@ msgstr "最早关注"
 msgid "{totalCount}件"
 msgstr "{totalCount}件"
 
+#: app/routes/($lang).generation_.studio/utils/studio-hand-pose.ts
+msgid "ハート"
+msgstr "比心"
+
 #: app/routes/($lang)._main.home.recommended/route.tsx
 msgctxt "meta"
 msgid "ユーザから推薦された作品一覧です。"
@@ -8282,6 +8311,7 @@ msgid "サポート"
 msgstr "客服"
 
 #: app/components/book-reader/book-reader.tsx
+#: app/routes/($lang).generation_.studio/utils/studio-expression.ts
 msgid "あ"
 msgstr "A"
 
@@ -8492,6 +8522,10 @@ msgstr "页面显示错乱或按钮无反应"
 #: app/routes/($lang)._main.generation.studio.scenes.$nanoid/components/studio-scene-detail-page.tsx
 msgid "通報する"
 msgstr "举报"
+
+#: app/routes/($lang).generation_.studio/components/studio-doll-panel.tsx
+msgid "表情"
+msgstr "表情"
 
 #: app/routes/($lang)._main.guideline/components/guideline-article.tsx
 #~ msgid "お問い合わせフォーム"
@@ -8969,6 +9003,10 @@ msgstr "搜索模型"
 msgid "「{0}」を含むタグは見つかりませんでした"
 msgstr "未找到包含“{0}”的标签"
 
+#: app/routes/($lang).generation_.studio/utils/studio-expression.ts
+msgid "少し開ける"
+msgstr "微张"
+
 #: app/components/horizontal-scroll-track.tsx
 #: app/routes/($lang)._main._index/components/home-hot-carousel.tsx
 #: app/routes/($lang)._main.$user.albums.$album._index/components/album-work-list.tsx
@@ -9103,6 +9141,10 @@ msgstr "没有已静音的用户"
 #: app/routes/($lang)._main.help._index/components/help-sections.ts
 msgid "公開する日時を予約できます。投稿したあとも、編集画面で画像を 1 枚ずつ外す・追加する・並べ替えることができます。"
 msgstr "可以预约发布时间。发布后，还可以在编辑界面逐张移除、添加和调整图片顺序。"
+
+#: app/routes/($lang).generation_.studio/utils/studio-expression.ts
+msgid "ジト目"
+msgstr "鄙视眼"
 
 #: app/routes/($lang)._main.help._index/components/help-sections.ts
 msgid "作品をホームで宣伝！"
@@ -9320,6 +9362,7 @@ msgstr "同时生成张数"
 #: app/components/genre-works/genre-works-page.tsx
 #: app/routes/($lang)._main.about._index/route.tsx
 #: app/routes/($lang)._main.help._index/components/help-sections.ts
+#: app/routes/($lang).generation_.studio/components/studio-doll-panel.tsx
 msgid "ガイドライン"
 msgstr "准则"
 
@@ -10044,6 +10087,7 @@ msgstr "创作者奖励（提现）"
 
 #: app/lib/generation-sampler.ts
 #: app/routes/($lang).generation_.studio/utils/studio-doll-shape.ts
+#: app/routes/($lang).generation_.studio/utils/studio-expression.ts
 #: app/routes/($lang).generation._index/components/config-view/generation-config-output.tsx
 msgid "標準"
 msgstr "标准"
@@ -10758,6 +10802,10 @@ msgstr "每月可上传最多 {modelSlots}GB 的自有模型"
 #: app/routes/($lang).settings.sticker/components/default-stickers-setting.tsx
 msgid "以前からある 5 つのスタンプを、スタンプの一覧に足します。"
 msgstr "将以前的 5 个默认贴纸加入贴纸列表。"
+
+#: app/routes/($lang).generation_.studio/components/studio-doll-panel.tsx
+msgid "舌の向き（下 − 上）"
+msgstr "舌头方向（下 − 上）"
 
 #: app/components/model-library/model-library-import-dialog.tsx
 msgid "同じファイルが保存済みなので、すぐに使えます"
@@ -13348,8 +13396,8 @@ msgid "途中でプランを変えると日割りになりますか？"
 msgstr "中途更换方案会按天计费吗？"
 
 #: app/routes/($lang).generation_.studio/utils/studio-catalog.ts
-msgid "デッサン人形"
-msgstr "素描人偶"
+#~ msgid "デッサン人形"
+#~ msgstr "素描人偶"
 
 #: app/routes/($lang).generation.realtime/route.tsx
 msgid "リアルタイム生成"
@@ -13557,6 +13605,11 @@ msgstr "“{jobName}”是已注册的文件"
 #: app/routes/($lang)._main.ai-rankings._index/components/ai-evaluation-ranking-work-list.tsx
 msgid "ランクイン"
 msgstr "上榜"
+
+#: app/routes/($lang).generation_.studio/components/studio-doll-panel.tsx
+#: app/routes/($lang).generation_.studio/utils/studio-hand-pose.ts
+msgid "反らす"
+msgstr "向后弯曲"
 
 #: app/routes/($lang).ip._index/route.tsx
 msgid "地域"
@@ -14503,6 +14556,10 @@ msgstr "全年龄"
 #: app/components/home-footer.tsx
 msgid "投稿企画・コンテスト"
 msgstr "活动与比赛"
+
+#: app/routes/($lang).generation_.studio/components/studio-doll-panel.tsx
+msgid "足指の開き"
+msgstr "脚趾张开度"
 
 #: app/components/gacha/gacha-prize-messages.ts
 msgctxt "gacha-prize"
@@ -15845,6 +15902,10 @@ msgstr "搜索大家发布的作品，参考它们进行生成！如果做出了
 msgid "詳しい条件は元のモデルのページで確認してください"
 msgstr "详细条件请在原模型页面查看。"
 
+#: app/routes/($lang).generation_.studio/components/studio-doll-panel.tsx
+msgid "右の足指"
+msgstr "右脚趾"
+
 #: app/routes/($lang)._main.comments.new._index/route.tsx
 msgctxt "meta"
 msgid "新規コメント一覧"
@@ -16335,6 +16396,10 @@ msgstr "点击一次，"
 #: app/utils/leave-survey.ts
 msgid "例: アニメ調の全身絵で、指が6本になることが多い"
 msgstr "例：动漫风格的全身图经常出现6根手指"
+
+#: app/routes/($lang).generation_.studio/components/studio-doll-panel.tsx
+msgid "舌の長さ"
+msgstr "舌头长度"
 
 #: app/routes/($lang).generation._index/components/in-progress-generation-card.tsx
 msgid "1枚"
@@ -17232,6 +17297,10 @@ msgstr "个人资料设置"
 #: app/routes/($lang).generation_.studio/components/studio-layer-detail.tsx
 msgid "スクリーン"
 msgstr "滤色"
+
+#: app/routes/($lang).generation_.studio/utils/studio-catalog.ts
+msgid "デッサン人形（男性）"
+msgstr "素描人偶（男性）"
 
 #: app/routes/($lang).generation._index/components/plan-upgrade-prompt.tsx
 msgid "スタンダードで50ページまで"
@@ -19209,6 +19278,11 @@ msgstr "可以选择多个，进行批量下载、发布或删除"
 msgid "履歴一覧を更新"
 msgstr "刷新历史记录列表"
 
+#: app/routes/($lang).generation_.studio/components/studio-doll-panel.tsx
+#: app/routes/($lang).generation_.studio/utils/studio-hand-pose.ts
+msgid "曲げる"
+msgstr "弯曲"
+
 #: app/routes/($lang).generation._index/components/generation-user-model-from-url.tsx
 msgid "LoRA は {limit} 個まで使えます。どれかを外してから追加してください"
 msgstr "最多可使用 {limit} 个 LoRA。请先移除一个后再添加"
@@ -19782,6 +19856,10 @@ msgstr "保护"
 msgctxt "meta"
 msgid "小説やコラムを投稿できます。"
 msgstr "在 Aipictors 发布新的小说和专栏"
+
+#: app/routes/($lang).generation_.studio/utils/studio-hand-pose.ts
+msgid "まっすぐ"
+msgstr "伸直"
 
 #: app/routes/($lang)._main.new.image/components/post-form-item-title-caption.tsx
 msgid "タイトル（必須）・キャプション"
@@ -20425,6 +20503,7 @@ msgstr "已请求修改"
 msgid "LoRA をつけたまま切り替える"
 msgstr "保留 LoRA 并切换"
 
+#: app/routes/($lang).generation_.studio/components/studio-doll-panel.tsx
 #: app/routes/($lang).generation_.studio/utils/studio-hand-pose.ts
 msgid "親指"
 msgstr "拇指"
@@ -20805,8 +20884,8 @@ msgid "振込予定"
 msgstr "预计汇款"
 
 #: app/routes/($lang).generation_.studio/components/studio-doll-panel.tsx
-msgid "手・足首を戻す"
-msgstr "重置手、脚踝"
+#~ msgid "手・足首を戻す"
+#~ msgstr "重置手、脚踝"
 
 #: app/routes/($lang)._main.plus._index/components/plus-form.tsx
 msgid "{nextBilling} に自動で再開し、そのときに請求します。すぐに戻りたいときは下からプランを選んでください（休止中の契約は自動で止まり、二重には請求されません）。"
@@ -21168,8 +21247,8 @@ msgid "小見出し"
 msgstr "小标题"
 
 #: app/routes/($lang).generation_.studio/components/studio-doll-panel.tsx
-msgid "手・足首"
-msgstr "手、脚踝"
+#~ msgid "手・足首"
+#~ msgstr "手、脚踝"
 
 #: app/routes/($lang)._main.posts.$post._index/components/ai-evaluation-display.tsx
 msgid "とても良い"
@@ -21984,6 +22063,10 @@ msgstr "关闭后仅自己可见"
 msgid "フリーコイン・7日有効"
 msgstr "免费金币，7 天有效"
 
+#: app/routes/($lang).generation_.studio/components/studio-doll-panel.tsx
+msgid "第3指"
+msgstr "第3指"
+
 #: app/routes/($lang)._main.models.u.$id/components/user-model-detail.tsx
 msgid "削除されたか、URL が間違っている可能性があります"
 msgstr "可能已被删除，或 URL 有误"
@@ -22331,6 +22414,8 @@ msgstr "显示作品"
 #: app/routes/($lang)._main.posts.$post._index/components/work-markdown-view.tsx
 #: app/routes/($lang)._main.stickers._index/components/sticker-creator.tsx
 #: app/routes/($lang)._main.users.$user._index/components/user-profile-mode-switch.tsx
+#: app/routes/($lang).generation_.studio/utils/studio-expression.ts
+#: app/routes/($lang).generation_.studio/utils/studio-hand-pose.ts
 #: app/routes/($lang).generation._index/components/advertisement-view/generation-advertisement-view.tsx
 #: app/routes/($lang).generation._index/components/config-view/generation-config-memo-operation-parts.tsx
 #: app/routes/($lang).generation._index/components/config-view/generation-config-memo-setting-dialog.tsx
@@ -22682,6 +22767,10 @@ msgstr "放弃"
 #: app/utils/leave-survey.ts
 msgid "名前・ID を変えたい"
 msgstr "我想修改名称或ID"
+
+#: app/routes/($lang).generation_.studio/utils/studio-expression.ts
+msgid "驚き"
+msgstr "惊讶"
 
 #: app/routes/($lang).requests.$request/route.tsx
 msgid "依頼者"
@@ -23161,6 +23250,10 @@ msgstr "彩虹色边缘和彩色纸屑，右下角有两个 Pictor-chan"
 msgid "{remainingCount, plural, other {・ほかに {remainingCount} 件}}"
 msgstr "{remainingCount, plural, other {、此外还有 {remainingCount} 件}}"
 
+#: app/routes/($lang).generation_.studio/components/studio-doll-panel.tsx
+msgid "表情を戻す"
+msgstr "重置表情"
+
 #: app/components/pictor-run/pictor-run-ranking.tsx
 msgid "別のタブで開きます"
 msgstr "在新标签页中打开"
@@ -23336,6 +23429,7 @@ msgstr "登录失败。请尝试其他方法。（{code}）"
 #: app/components/model-library/model-library-upload-panel.tsx
 #: app/components/pictor-run/pictor-run-ranking.tsx
 #: app/routes/($lang)._main.tags._index/components/tags-index-view.tsx
+#: app/routes/($lang).generation_.studio/utils/studio-expression.ts
 #: app/routes/($lang).generation_.studio/utils/studio-hand-pose.ts
 #: app/routes/($lang).my._index/components/my-collection-card.tsx
 msgid "開く"
@@ -24811,6 +24905,10 @@ msgstr "这是 R18 征稿"
 msgid "ソート順変更"
 msgstr "更改排序方式"
 
+#: app/routes/($lang).generation_.studio/components/studio-doll-panel.tsx
+msgid "左の足指"
+msgstr "左脚趾"
+
 #: app/config.ts
 msgctxt "meta"
 msgid "今日の人気作品"
@@ -24905,6 +25003,10 @@ msgstr "上传模型"
 #: app/routes/($lang)._main._index/components/home-newcomer-reactions-card.tsx
 msgid "お知らせを見る"
 msgstr "查看公告"
+
+#: app/routes/($lang).generation_.studio/components/studio-doll-panel.tsx
+msgid "第4指"
+msgstr "第4指"
 
 #: app/routes/($lang)._main.plus._index/components/plus-faq.tsx
 msgctxt "international"
@@ -25165,6 +25267,10 @@ msgstr "广角校正"
 #: app/routes/($lang).requests.open.$id/route.tsx
 msgid "まだ提案はありません。最初の提案をしてみませんか？"
 msgstr "暂无提案。要不要提交第一个提案？"
+
+#: app/routes/($lang).generation_.studio/utils/studio-expression.ts
+msgid "大きく開ける"
+msgstr "大张"
 
 #: app/routes/($lang)._main.guideline/components/guideline-article.tsx
 msgid "法令遵守"
@@ -26291,6 +26397,10 @@ msgstr "适合想生成更多图片的人的方案"
 msgid "コピーに失敗しました"
 msgstr "复制失败"
 
+#: app/routes/($lang).generation_.studio/components/studio-doll-panel.tsx
+msgid "第2指"
+msgstr "第2指"
+
 #: app/routes/($lang)._main.pictor-chan._index/components/pictor-chan-profile.tsx
 msgid "雑談"
 msgstr "闲聊"
@@ -27060,6 +27170,10 @@ msgstr "年龄限制"
 #: app/routes/($lang)._main.new.image/components/post-image-form-uploader.tsx
 msgid "最大{0}までです"
 msgstr "最多 {0} 张"
+
+#: app/routes/($lang).generation_.studio/components/studio-doll-panel.tsx
+msgid "ガイドラインは編集の目安です。生成に使う画像（骨格・奥行き・領域）には入りません"
+msgstr "辅助线仅供编辑参考。不会出现在用于生成的图片（骨架、深度、区域）中"
 
 #: app/components/popular-works/popular-works-page.tsx
 msgid "R18 の作品を表示する設定を確かめる"
@@ -28242,6 +28356,10 @@ msgstr "模型作品列表"
 #: app/components/pictor-run/pictor-run-overlay.tsx
 msgid "きせかえをとじる"
 msgstr "关闭衣柜"
+
+#: app/routes/($lang).generation_.studio/components/studio-doll-panel.tsx
+msgid "ガイドラインの濃さ"
+msgstr "辅助线深浅"
 
 #: app/routes/($lang).settings.sticker/components/my-sticker-dialog.tsx
 msgid "広場に出なくなり、追加済みの人もコメントで使えなくなります。あとで公開し直せます。"
@@ -29631,6 +29749,10 @@ msgstr "没有符合条件的模型"
 msgid "同時に{concurrentTasks}本まで"
 msgstr "最多同时进行{concurrentTasks}个"
 
+#: app/routes/($lang).generation_.studio/components/studio-doll-panel.tsx
+msgid "舌を出す"
+msgstr "吐舌头"
+
 #: app/routes/($lang).generation_.studio/components/studio-generate-panel.tsx
 msgid "人物ごとの「割り当てるプロンプト」は、その人の範囲だけに効かせます"
 msgstr "每个人物的“分配的提示词”仅在该人物范围内生效"
@@ -30140,6 +30262,10 @@ msgstr "发出的约稿"
 #: app/components/work/work-comment-section-final.tsx
 msgid "最初のコメントを投稿してみましょう！"
 msgstr "来发表第一条评论吧！"
+
+#: app/routes/($lang).generation_.studio/components/studio-doll-panel.tsx
+msgid "手・足"
+msgstr "手脚"
 
 #: app/routes/($lang)._main.users.$user._index/components/user-profile-status.tsx
 msgid "ステータス"
@@ -30862,6 +30988,10 @@ msgstr "提示词列表"
 #: app/routes/($lang).generation._index/components/config-view/generation-config-view.tsx
 msgid "詳細設定（描き方・仕上がり）"
 msgstr "详细设置（画法、效果）"
+
+#: app/routes/($lang).generation_.studio/utils/studio-expression.ts
+msgid "半目"
+msgstr "半睁眼"
 
 #: app/routes/($lang).settings.creator-rewards/components/creator-rewards-page.tsx
 msgid "振込済み"
@@ -32349,6 +32479,10 @@ msgstr "已撤销"
 msgid "最低コイン"
 msgstr "最低金币"
 
+#: app/routes/($lang).generation_.studio/components/studio-doll-panel.tsx
+msgid "手・足を戻す"
+msgstr "重置手脚"
+
 #: app/routes/($lang).settings.advertisements/_components/setting-advertisements-form.tsx
 msgid "有効"
 msgstr "有效"
@@ -33272,6 +33406,10 @@ msgstr "漆黑黄金王冠"
 msgid "入力内容をご確認ください"
 msgstr "请检查输入内容"
 
+#: app/routes/($lang).generation_.studio/utils/studio-expression.ts
+msgid "微笑む"
+msgstr "微笑"
+
 #: app/routes/($lang).requests.new/route.tsx
 msgid "プレミアムコインなら足りています。上でプレミアムコインを選んでください。"
 msgstr "高级金币充足。请在上方选择高级金币。"
@@ -33983,6 +34121,10 @@ msgstr "支持 R18"
 #: app/routes/($lang).settings.muted.users/route.tsx
 msgid "ミュートしているユーザ"
 msgstr "已屏蔽的用户"
+
+#: app/routes/($lang).generation_.studio/utils/studio-catalog.ts
+msgid "デッサン人形（女性）"
+msgstr "素描人偶（女性）"
 
 #: app/routes/($lang)._main.search/components/search-users-panel.tsx
 msgid "投稿 {count} 件以上"
@@ -36907,6 +37049,10 @@ msgstr "想说的话"
 msgid "活動期間"
 msgstr "活跃时间"
 
+#: app/routes/($lang).generation_.studio/components/studio-doll-panel.tsx
+msgid "右目"
+msgstr "右眼"
+
 #: app/routes/($lang)._main.users.$user._index/components/user-profile-status.tsx
 msgid "ステータスを設定"
 msgstr "设置状态"
@@ -37207,6 +37353,10 @@ msgstr "腰围"
 #: app/routes/($lang)._main.generation.about/components/generation-about-plan-section.tsx
 msgid "まずは無料で生成"
 msgstr "免费试用"
+
+#: app/routes/($lang).generation_.studio/utils/studio-expression.ts
+msgid "お"
+msgstr "O"
 
 #: app/routes/($lang)._main.tags.$tag._index/route.tsx
 msgctxt "meta"
@@ -38428,6 +38578,10 @@ msgstr "删除账号"
 #: app/routes/($lang)._main.search/components/search-box.tsx
 msgid "<0>「{text}」</0> で検索"
 msgstr "搜索 <0>“{text}”</0>"
+
+#: app/routes/($lang).generation_.studio/utils/studio-hand-pose.ts
+msgid "OK"
+msgstr "OK"
 
 #: app/components/gacha/gacha-achievements.ts
 msgid "コレクター"

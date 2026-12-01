@@ -644,6 +644,10 @@ msgstr "{0} एक्सक्लूसिव · कुल {1}"
 msgid "ログインが必要です。ログインしてから、もう一度お試しください。"
 msgstr "कृपया लॉग इन करें, फिर दोबारा कोशिश करें।"
 
+#: app/routes/($lang).generation_.studio/utils/studio-expression.ts
+msgid "すぼめる"
+msgstr "सिकोड़ना"
+
 #: app/routes/($lang).generation._index/components/task-view/generation-task-list-actions.tsx
 msgid "選んだ画像をまとめてダウンロード"
 msgstr "चुनी गई इमेज डाउनलोड करें"
@@ -827,6 +831,10 @@ msgstr "कंटेंट चेक करें और \"प्राप्त
 #: app/lib/legal-pages.ts
 msgid "有償のコイン・クリエイター報酬・有料リクエストについては、それぞれの規約もあわせて適用されます。"
 msgstr "पेड कॉइन, क्रिएटर रिवॉर्ड और पेड कमीशन पर उनकी अपनी शर्तें भी लागू होती हैं।"
+
+#: app/routes/($lang).generation_.studio/components/studio-doll-panel.tsx
+msgid "口"
+msgstr "मुँह"
 
 #: app/components/coin-help-content.tsx
 msgid "報酬: クリエイター報酬に参加すると、あなたへの推しのうち有料のプレミアムコインの分が報酬として銀行口座へ振り込まれます（1,000 コインにつき 500 円。R18・R18G の作品を公開している人は対象外）。Amazon ギフト券への交換は終了しました。"
@@ -2930,6 +2938,10 @@ msgstr "सूर्यास्त का रेगिस्तान"
 msgid "選ぶ"
 msgstr "चुनें"
 
+#: app/routes/($lang).generation_.studio/utils/studio-expression.ts
+msgid "舌出し"
+msgstr "जीभ बाहर"
+
 #: app/routes/($lang)._main.search/components/search-filter-bar.tsx
 msgid "絞り込み {activeCount}"
 msgstr "फ़िल्टर {activeCount}"
@@ -3228,6 +3240,10 @@ msgstr "वेरिफ़िकेशन पूरा हो गया।"
 msgid "ランキング・推しの雰囲気"
 msgstr "रैंकिंग या सपोर्ट कल्चर"
 
+#: app/routes/($lang).generation_.studio/components/studio-doll-panel.tsx
+msgid "左目"
+msgstr "बायीं आँख"
+
 #: app/components/sensitive/sensitive-toggle.tsx
 msgid "重要な警告"
 msgstr "ज़रूरी चेतावनी"
@@ -3348,6 +3364,10 @@ msgstr "रेटिंग का प्रकार"
 #: app/routes/($lang).r.users.$user._index/route.tsx
 msgid "動画"
 msgstr "वीडियो"
+
+#: app/routes/($lang).generation_.studio/utils/studio-expression.ts
+msgid "笑顔"
+msgstr "मुस्कान"
 
 #: app/routes/($lang)._main.generation.studio.scenes._index/components/studio-scenes-page.tsx
 msgid "読み込めませんでした。時間をおいてもう一度開いてください"
@@ -3797,6 +3817,7 @@ msgstr "(केवल फ़्री कॉइन)"
 msgid "無料でも毎日100フリーコイン（通常生成10枚分）が届きます。ライト（月額480円）・スタンダード（月額1,980円）・プレミアム（月額3,980円）に加入すると、1回の生成で4枚、1日最大200枚まで生成できます。"
 msgstr "फ़्री में भी रोज़ 100 फ़्री कॉइन (10 सामान्य इमेज) मिलते हैं। Lite (¥480/महीना), Standard (¥1,980/महीना) या Premium (¥3,980/महीना) लेने पर एक बार में 4 इमेज और रोज़ 200 इमेज तक जनरेट कर सकते हैं।"
 
+#: app/routes/($lang).generation_.studio/components/studio-doll-panel.tsx
 #: app/routes/($lang).generation_.studio/utils/studio-hand-pose.ts
 msgid "小指"
 msgstr "छोटी उंगली"
@@ -5780,6 +5801,10 @@ msgstr "अपनी पसंद के क्रम में कृतिय�
 #: app/routes/($lang).generation._index/components/scene-3d/scene-3d-background-panel.tsx
 msgid "背景をそのまま"
 msgstr "बैकग्राउंड बनाए रखें"
+
+#: app/routes/($lang).generation_.studio/utils/studio-expression.ts
+msgid "ウィンク"
+msgstr "विंक"
 
 #: app/routes/($lang)._main.gacha.rates/route.tsx
 msgid "レア度"
@@ -8142,6 +8167,10 @@ msgstr "सबसे पुराना फ़ॉलो"
 msgid "{totalCount}件"
 msgstr "{totalCount} आइटम"
 
+#: app/routes/($lang).generation_.studio/utils/studio-hand-pose.ts
+msgid "ハート"
+msgstr "दिल"
+
 #: app/routes/($lang)._main.home.recommended/route.tsx
 msgctxt "meta"
 msgid "ユーザから推薦された作品一覧です。"
@@ -8282,6 +8311,7 @@ msgid "サポート"
 msgstr "सपोर्ट"
 
 #: app/components/book-reader/book-reader.tsx
+#: app/routes/($lang).generation_.studio/utils/studio-expression.ts
 msgid "あ"
 msgstr "अ"
 
@@ -8492,6 +8522,10 @@ msgstr "पेज टूट जाता है या बटन काम न�
 #: app/routes/($lang)._main.generation.studio.scenes.$nanoid/components/studio-scene-detail-page.tsx
 msgid "通報する"
 msgstr "रिपोर्ट करें"
+
+#: app/routes/($lang).generation_.studio/components/studio-doll-panel.tsx
+msgid "表情"
+msgstr "भाव"
 
 #: app/routes/($lang)._main.guideline/components/guideline-article.tsx
 #~ msgid "お問い合わせフォーム"
@@ -8969,6 +9003,10 @@ msgstr "मॉडल खोजें"
 msgid "「{0}」を含むタグは見つかりませんでした"
 msgstr "किसी भी टैग में \"{0}\" शामिल नहीं है"
 
+#: app/routes/($lang).generation_.studio/utils/studio-expression.ts
+msgid "少し開ける"
+msgstr "थोड़ा खोलें"
+
 #: app/components/horizontal-scroll-track.tsx
 #: app/routes/($lang)._main._index/components/home-hot-carousel.tsx
 #: app/routes/($lang)._main.$user.albums.$album._index/components/album-work-list.tsx
@@ -9103,6 +9141,10 @@ msgstr "कोई म्यूट किया गया यूज़र नह�
 #: app/routes/($lang)._main.help._index/components/help-sections.ts
 msgid "公開する日時を予約できます。投稿したあとも、編集画面で画像を 1 枚ずつ外す・追加する・並べ替えることができます。"
 msgstr "पब्लिश होने का समय शेड्यूल करें। पोस्ट करने के बाद, एडिट स्क्रीन पर आप इमेज एक-एक करके हटा, जोड़ और क्रम बदल सकते हैं।"
+
+#: app/routes/($lang).generation_.studio/utils/studio-expression.ts
+msgid "ジト目"
+msgstr "घूरना"
 
 #: app/routes/($lang)._main.help._index/components/help-sections.ts
 msgid "作品をホームで宣伝！"
@@ -9320,6 +9362,7 @@ msgstr "प्रति जनरेशन इमेज"
 #: app/components/genre-works/genre-works-page.tsx
 #: app/routes/($lang)._main.about._index/route.tsx
 #: app/routes/($lang)._main.help._index/components/help-sections.ts
+#: app/routes/($lang).generation_.studio/components/studio-doll-panel.tsx
 msgid "ガイドライン"
 msgstr "गाइडलाइंस"
 
@@ -10044,6 +10087,7 @@ msgstr "क्रिएटर रिवॉर्ड (कैश आउट)"
 
 #: app/lib/generation-sampler.ts
 #: app/routes/($lang).generation_.studio/utils/studio-doll-shape.ts
+#: app/routes/($lang).generation_.studio/utils/studio-expression.ts
 #: app/routes/($lang).generation._index/components/config-view/generation-config-output.tsx
 msgid "標準"
 msgstr "स्टैंडर्ड"
@@ -10758,6 +10802,10 @@ msgstr "हर महीने अपने {modelSlots}GB तक मॉडल �
 #: app/routes/($lang).settings.sticker/components/default-stickers-setting.tsx
 msgid "以前からある 5 つのスタンプを、スタンプの一覧に足します。"
 msgstr "पिछले पाँच डिफ़ॉल्ट स्टिकर को स्टिकर लिस्ट में जोड़ता है।"
+
+#: app/routes/($lang).generation_.studio/components/studio-doll-panel.tsx
+msgid "舌の向き（下 − 上）"
+msgstr "जीभ की दिशा (नीचे - ऊपर)"
 
 #: app/components/model-library/model-library-import-dialog.tsx
 msgid "同じファイルが保存済みなので、すぐに使えます"
@@ -13348,8 +13396,8 @@ msgid "途中でプランを変えると日割りになりますか？"
 msgstr "अगर मैं प्लान बदलूँ तो क्या होगा?"
 
 #: app/routes/($lang).generation_.studio/utils/studio-catalog.ts
-msgid "デッサン人形"
-msgstr "ड्रॉइंग फ़िगर"
+#~ msgid "デッサン人形"
+#~ msgstr "ड्रॉइंग फ़िगर"
 
 #: app/routes/($lang).generation.realtime/route.tsx
 msgid "リアルタイム生成"
@@ -13557,6 +13605,11 @@ msgstr "\"{jobName}\" पहले से रजिस्टर की गई �
 #: app/routes/($lang)._main.ai-rankings._index/components/ai-evaluation-ranking-work-list.tsx
 msgid "ランクイン"
 msgstr "रैंक में शामिल"
+
+#: app/routes/($lang).generation_.studio/components/studio-doll-panel.tsx
+#: app/routes/($lang).generation_.studio/utils/studio-hand-pose.ts
+msgid "反らす"
+msgstr "पीछे झुकाना"
 
 #: app/routes/($lang).ip._index/route.tsx
 msgid "地域"
@@ -14503,6 +14556,10 @@ msgstr "सभी उम्र"
 #: app/components/home-footer.tsx
 msgid "投稿企画・コンテスト"
 msgstr "इवेंट और प्रतियोगिताएँ"
+
+#: app/routes/($lang).generation_.studio/components/studio-doll-panel.tsx
+msgid "足指の開き"
+msgstr "पैर की उंगलियों का फैलाव"
 
 #: app/components/gacha/gacha-prize-messages.ts
 msgctxt "gacha-prize"
@@ -15845,6 +15902,10 @@ msgstr "सबकी पोस्ट की गई कृतियाँ खो�
 msgid "詳しい条件は元のモデルのページで確認してください"
 msgstr "विस्तृत शर्तों के लिए कृपया मूल मॉडल पेज देखें।"
 
+#: app/routes/($lang).generation_.studio/components/studio-doll-panel.tsx
+msgid "右の足指"
+msgstr "दाएँ पैर की उंगलियां"
+
 #: app/routes/($lang)._main.comments.new._index/route.tsx
 msgctxt "meta"
 msgid "新規コメント一覧"
@@ -16335,6 +16396,10 @@ msgstr "एक क्लिक।"
 #: app/utils/leave-survey.ts
 msgid "例: アニメ調の全身絵で、指が6本になることが多い"
 msgstr "उदा.: फ़ुल-बॉडी एनीमे इमेज में अक्सर 6 उंगलियाँ होती थीं"
+
+#: app/routes/($lang).generation_.studio/components/studio-doll-panel.tsx
+msgid "舌の長さ"
+msgstr "जीभ की लंबाई"
 
 #: app/routes/($lang).generation._index/components/in-progress-generation-card.tsx
 msgid "1枚"
@@ -17232,6 +17297,10 @@ msgstr "अपनी प्रोफ़ाइल सेटिंग्स"
 #: app/routes/($lang).generation_.studio/components/studio-layer-detail.tsx
 msgid "スクリーン"
 msgstr "स्क्रीन"
+
+#: app/routes/($lang).generation_.studio/utils/studio-catalog.ts
+msgid "デッサン人形（男性）"
+msgstr "ड्रॉइंग डॉल (पुरुष)"
 
 #: app/routes/($lang).generation._index/components/plan-upgrade-prompt.tsx
 msgid "スタンダードで50ページまで"
@@ -19209,6 +19278,11 @@ msgstr "कई चुनकर उन्हें एक साथ डाउन�
 msgid "履歴一覧を更新"
 msgstr "हिस्ट्री लिस्ट रिफ़्रेश करें"
 
+#: app/routes/($lang).generation_.studio/components/studio-doll-panel.tsx
+#: app/routes/($lang).generation_.studio/utils/studio-hand-pose.ts
+msgid "曲げる"
+msgstr "मोड़ना"
+
 #: app/routes/($lang).generation._index/components/generation-user-model-from-url.tsx
 msgid "LoRA は {limit} 個まで使えます。どれかを外してから追加してください"
 msgstr "आप ज़्यादा से ज़्यादा {limit} LoRA इस्तेमाल कर सकते हैं। दूसरा जोड़ने से पहले किसी एक को हटाएँ"
@@ -19782,6 +19856,10 @@ msgstr "सुरक्षित करें"
 msgctxt "meta"
 msgid "小説やコラムを投稿できます。"
 msgstr "आप कहानियाँ और कॉलम पोस्ट कर सकते हैं।"
+
+#: app/routes/($lang).generation_.studio/utils/studio-hand-pose.ts
+msgid "まっすぐ"
+msgstr "सीधा"
 
 #: app/routes/($lang)._main.new.image/components/post-form-item-title-caption.tsx
 msgid "タイトル（必須）・キャプション"
@@ -20425,6 +20503,7 @@ msgstr "बदलाव का अनुरोध भेजा गया"
 msgid "LoRA をつけたまま切り替える"
 msgstr "LoRA को रखते हुए स्विच करें"
 
+#: app/routes/($lang).generation_.studio/components/studio-doll-panel.tsx
 #: app/routes/($lang).generation_.studio/utils/studio-hand-pose.ts
 msgid "親指"
 msgstr "अँगूठा"
@@ -20805,8 +20884,8 @@ msgid "振込予定"
 msgstr "शेड्यूल किया गया"
 
 #: app/routes/($lang).generation_.studio/components/studio-doll-panel.tsx
-msgid "手・足首を戻す"
-msgstr "हाथ/टखने रीसेट करें"
+#~ msgid "手・足首を戻す"
+#~ msgstr "हाथ/टखने रीसेट करें"
 
 #: app/routes/($lang)._main.plus._index/components/plus-form.tsx
 msgid "{nextBilling} に自動で再開し、そのときに請求します。すぐに戻りたいときは下からプランを選んでください（休止中の契約は自動で止まり、二重には請求されません）。"
@@ -21168,8 +21247,8 @@ msgid "小見出し"
 msgstr "हेडिंग 3"
 
 #: app/routes/($lang).generation_.studio/components/studio-doll-panel.tsx
-msgid "手・足首"
-msgstr "हाथ/टखने"
+#~ msgid "手・足首"
+#~ msgstr "हाथ/टखने"
 
 #: app/routes/($lang)._main.posts.$post._index/components/ai-evaluation-display.tsx
 msgid "とても良い"
@@ -21984,6 +22063,10 @@ msgstr "ऑफ़ करने पर इसे सिर्फ़ आप दे
 msgid "フリーコイン・7日有効"
 msgstr "फ़्री कॉइन · 7 दिन"
 
+#: app/routes/($lang).generation_.studio/components/studio-doll-panel.tsx
+msgid "第3指"
+msgstr "तीसरी उंगली"
+
 #: app/routes/($lang)._main.models.u.$id/components/user-model-detail.tsx
 msgid "削除されたか、URL が間違っている可能性があります"
 msgstr "यह या तो डिलीट कर दिया गया है, या URL गलत हो सकता है"
@@ -22331,6 +22414,8 @@ msgstr "कृतियों के साथ दिखाएँ"
 #: app/routes/($lang)._main.posts.$post._index/components/work-markdown-view.tsx
 #: app/routes/($lang)._main.stickers._index/components/sticker-creator.tsx
 #: app/routes/($lang)._main.users.$user._index/components/user-profile-mode-switch.tsx
+#: app/routes/($lang).generation_.studio/utils/studio-expression.ts
+#: app/routes/($lang).generation_.studio/utils/studio-hand-pose.ts
 #: app/routes/($lang).generation._index/components/advertisement-view/generation-advertisement-view.tsx
 #: app/routes/($lang).generation._index/components/config-view/generation-config-memo-operation-parts.tsx
 #: app/routes/($lang).generation._index/components/config-view/generation-config-memo-setting-dialog.tsx
@@ -22682,6 +22767,10 @@ msgstr "हटाएँ"
 #: app/utils/leave-survey.ts
 msgid "名前・ID を変えたい"
 msgstr "मैं अपना नाम या ID बदलना चाहता हूँ"
+
+#: app/routes/($lang).generation_.studio/utils/studio-expression.ts
+msgid "驚き"
+msgstr "आश्चर्य"
 
 #: app/routes/($lang).requests.$request/route.tsx
 msgid "依頼者"
@@ -23161,6 +23250,10 @@ msgstr "कंफ़ेटी के साथ सतरंगी बॉर्�
 msgid "{remainingCount, plural, other {・ほかに {remainingCount} 件}}"
 msgstr "{remainingCount, plural, one { - {remainingCount} और फ़ाइल} other { - {remainingCount} और फ़ाइलें}}"
 
+#: app/routes/($lang).generation_.studio/components/studio-doll-panel.tsx
+msgid "表情を戻す"
+msgstr "भाव रीसेट करें"
+
 #: app/components/pictor-run/pictor-run-ranking.tsx
 msgid "別のタブで開きます"
 msgstr "नए टैब में खुलता है"
@@ -23336,6 +23429,7 @@ msgstr "लॉग इन नहीं हो सका। कृपया को
 #: app/components/model-library/model-library-upload-panel.tsx
 #: app/components/pictor-run/pictor-run-ranking.tsx
 #: app/routes/($lang)._main.tags._index/components/tags-index-view.tsx
+#: app/routes/($lang).generation_.studio/utils/studio-expression.ts
 #: app/routes/($lang).generation_.studio/utils/studio-hand-pose.ts
 #: app/routes/($lang).my._index/components/my-collection-card.tsx
 msgid "開く"
@@ -24811,6 +24905,10 @@ msgstr "यह एक R18 कमीशन है"
 msgid "ソート順変更"
 msgstr "सॉर्टिंग बदलें"
 
+#: app/routes/($lang).generation_.studio/components/studio-doll-panel.tsx
+msgid "左の足指"
+msgstr "बाएँ पैर की उंगलियां"
+
 #: app/config.ts
 msgctxt "meta"
 msgid "今日の人気作品"
@@ -24905,6 +25003,10 @@ msgstr "मॉडल अपलोड करें"
 #: app/routes/($lang)._main._index/components/home-newcomer-reactions-card.tsx
 msgid "お知らせを見る"
 msgstr "घोषणाएँ देखें"
+
+#: app/routes/($lang).generation_.studio/components/studio-doll-panel.tsx
+msgid "第4指"
+msgstr "चौथी उंगली"
 
 #: app/routes/($lang)._main.plus._index/components/plus-faq.tsx
 msgctxt "international"
@@ -25165,6 +25267,10 @@ msgstr "वाइड एंगल करेक्शन"
 #: app/routes/($lang).requests.open.$id/route.tsx
 msgid "まだ提案はありません。最初の提案をしてみませんか？"
 msgstr "अभी कोई एंट्री नहीं। पहली एंट्री करें!"
+
+#: app/routes/($lang).generation_.studio/utils/studio-expression.ts
+msgid "大きく開ける"
+msgstr "पूरा खोलें"
 
 #: app/routes/($lang)._main.guideline/components/guideline-article.tsx
 msgid "法令遵守"
@@ -26291,6 +26397,10 @@ msgstr "ज़्यादा जनरेट करना चाहने व�
 msgid "コピーに失敗しました"
 msgstr "कॉपी करने में विफल"
 
+#: app/routes/($lang).generation_.studio/components/studio-doll-panel.tsx
+msgid "第2指"
+msgstr "दूसरी उंगली"
+
 #: app/routes/($lang)._main.pictor-chan._index/components/pictor-chan-profile.tsx
 msgid "雑談"
 msgstr "गपशप"
@@ -27060,6 +27170,10 @@ msgstr "उम्र प्रतिबंध"
 #: app/routes/($lang)._main.new.image/components/post-image-form-uploader.tsx
 msgid "最大{0}までです"
 msgstr "अधिकतम {0} आइटम की अनुमति है"
+
+#: app/routes/($lang).generation_.studio/components/studio-doll-panel.tsx
+msgid "ガイドラインは編集の目安です。生成に使う画像（骨格・奥行き・領域）には入りません"
+msgstr "गाइडलाइंस संपादन के लिए संदर्भ हैं। इन्हें जनरेट करने के लिए उपयोग की जाने वाली इमेज (कंकाल, गहराई, क्षेत्र) में शामिल नहीं किया जाएगा"
 
 #: app/components/popular-works/popular-works-page.tsx
 msgid "R18 の作品を表示する設定を確かめる"
@@ -28242,6 +28356,10 @@ msgstr "मॉडल की कृतियाँ"
 #: app/components/pictor-run/pictor-run-overlay.tsx
 msgid "きせかえをとじる"
 msgstr "वार्डरोब बंद करें"
+
+#: app/routes/($lang).generation_.studio/components/studio-doll-panel.tsx
+msgid "ガイドラインの濃さ"
+msgstr "गाइडलाइन ओपेसिटी"
 
 #: app/routes/($lang).settings.sticker/components/my-sticker-dialog.tsx
 msgid "広場に出なくなり、追加済みの人もコメントで使えなくなります。あとで公開し直せます。"
@@ -29631,6 +29749,10 @@ msgstr "आपके मानदंडों से कोई मॉडल म�
 msgid "同時に{concurrentTasks}本まで"
 msgstr "एक साथ {concurrentTasks} तक"
 
+#: app/routes/($lang).generation_.studio/components/studio-doll-panel.tsx
+msgid "舌を出す"
+msgstr "जीभ बाहर निकालना"
+
 #: app/routes/($lang).generation_.studio/components/studio-generate-panel.tsx
 msgid "人物ごとの「割り当てるプロンプト」は、その人の範囲だけに効かせます"
 msgstr "प्रत्येक व्यक्ति के लिए \"असाइन किया गया प्रॉम्प्ट\" केवल उनके रिजन पर लागू होता है"
@@ -30140,6 +30262,10 @@ msgstr "भेजा गया कमीशन"
 #: app/components/work/work-comment-section-final.tsx
 msgid "最初のコメントを投稿してみましょう！"
 msgstr "पहला कमेंट आप करें!"
+
+#: app/routes/($lang).generation_.studio/components/studio-doll-panel.tsx
+msgid "手・足"
+msgstr "हाथ/पैर"
 
 #: app/routes/($lang)._main.users.$user._index/components/user-profile-status.tsx
 msgid "ステータス"
@@ -30862,6 +30988,10 @@ msgstr "प्रॉम्प्ट लिस्ट"
 #: app/routes/($lang).generation._index/components/config-view/generation-config-view.tsx
 msgid "詳細設定（描き方・仕上がり）"
 msgstr "विस्तृत सेटिंग्स"
+
+#: app/routes/($lang).generation_.studio/utils/studio-expression.ts
+msgid "半目"
+msgstr "आधी बंद"
 
 #: app/routes/($lang).settings.creator-rewards/components/creator-rewards-page.tsx
 msgid "振込済み"
@@ -32349,6 +32479,10 @@ msgstr "रद्द किया गया"
 msgid "最低コイン"
 msgstr "न्यूनतम कॉइन"
 
+#: app/routes/($lang).generation_.studio/components/studio-doll-panel.tsx
+msgid "手・足を戻す"
+msgstr "हाथ/पैर रीसेट करें"
+
 #: app/routes/($lang).settings.advertisements/_components/setting-advertisements-form.tsx
 msgid "有効"
 msgstr "सक्रिय"
@@ -33272,6 +33406,10 @@ msgstr "ओनिक्स और सोने का ताज"
 msgid "入力内容をご確認ください"
 msgstr "कृपया अपना इनपुट जाँचें"
 
+#: app/routes/($lang).generation_.studio/utils/studio-expression.ts
+msgid "微笑む"
+msgstr "हल्की मुस्कान"
+
 #: app/routes/($lang).requests.new/route.tsx
 msgid "プレミアムコインなら足りています。上でプレミアムコインを選んでください。"
 msgstr "आपके पास पर्याप्त प्रीमियम कॉइन हैं। ऊपर प्रीमियम कॉइन चुनें।"
@@ -33983,6 +34121,10 @@ msgstr "R18 स्वीकृत"
 #: app/routes/($lang).settings.muted.users/route.tsx
 msgid "ミュートしているユーザ"
 msgstr "म्यूट किए गए यूज़र"
+
+#: app/routes/($lang).generation_.studio/utils/studio-catalog.ts
+msgid "デッサン人形（女性）"
+msgstr "ड्रॉइंग डॉल (महिला)"
 
 #: app/routes/($lang)._main.search/components/search-users-panel.tsx
 msgid "投稿 {count} 件以上"
@@ -36907,6 +37049,10 @@ msgstr "एक नोट जोड़ें"
 msgid "活動期間"
 msgstr "गतिविधि अवधि"
 
+#: app/routes/($lang).generation_.studio/components/studio-doll-panel.tsx
+msgid "右目"
+msgstr "दायीं आँख"
+
 #: app/routes/($lang)._main.users.$user._index/components/user-profile-status.tsx
 msgid "ステータスを設定"
 msgstr "स्टेटस सेट करें"
@@ -37207,6 +37353,10 @@ msgstr "कमर"
 #: app/routes/($lang)._main.generation.about/components/generation-about-plan-section.tsx
 msgid "まずは無料で生成"
 msgstr "फ़्री में आज़माएँ"
+
+#: app/routes/($lang).generation_.studio/utils/studio-expression.ts
+msgid "お"
+msgstr "ओ"
 
 #: app/routes/($lang)._main.tags.$tag._index/route.tsx
 msgctxt "meta"
@@ -38428,6 +38578,10 @@ msgstr "अपना अकाउंट डिलीट करना"
 #: app/routes/($lang)._main.search/components/search-box.tsx
 msgid "<0>「{text}」</0> で検索"
 msgstr "<0>\"{text}\"</0> से खोजें"
+
+#: app/routes/($lang).generation_.studio/utils/studio-hand-pose.ts
+msgid "OK"
+msgstr "ओके"
 
 #: app/components/gacha/gacha-achievements.ts
 msgid "コレクター"
