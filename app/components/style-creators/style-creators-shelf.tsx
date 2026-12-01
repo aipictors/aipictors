@@ -11,6 +11,7 @@ import {
 import { AuthContext } from "~/contexts/auth-context"
 import { Link } from "~/lib/app/locale-router"
 import { cn } from "~/lib/utils"
+import { HomeSectionHeading } from "~/routes/($lang)._main._index/components/home-section-heading"
 
 /** 作家のカードを横に流す一覧（見出し・「すべて見る」付き） */
 export function StyleCreatorsShelf(props: {
@@ -19,32 +20,59 @@ export function StyleCreatorsShelf(props: {
   creators: StyleCreatorItem[]
   link?: string
   className?: string
+  /** トップの見出しの形（左の色の線つき）にする */
+  isHomeHeading?: boolean
+  /** 読み込み中は同じ高さの枠を出す（トップの中段で、出たときに下の一覧がずれないように） */
+  isLoading?: boolean
 }) {
   const { t } = useLingui()
-  if (props.creators.length === 0) return null
+  if (props.creators.length === 0 && !props.isLoading) return null
   return (
     <section className={cn("space-y-2.5", props.className)}>
-      <div className="flex items-end justify-between gap-3">
-        <div className="min-w-0">
-          <h2 className="font-bold text-lg">{props.title}</h2>
-          {props.description && (
-            <p className="text-muted-foreground text-xs">{props.description}</p>
+      {props.isHomeHeading ? (
+        <HomeSectionHeading
+          title={props.title}
+          description={props.description}
+          link={props.link}
+          linkLabel={t`すべて見る`}
+        />
+      ) : (
+        <div className="flex items-end justify-between gap-3">
+          <div className="min-w-0">
+            <h2 className="font-bold text-lg">{props.title}</h2>
+            {props.description && (
+              <p className="text-muted-foreground text-xs">
+                {props.description}
+              </p>
+            )}
+          </div>
+          {props.link && (
+            <Link
+              to={props.link}
+              className="flex shrink-0 items-center text-muted-foreground text-sm hover:text-foreground"
+            >
+              {t`すべて見る`}
+              <ChevronRightIcon className="size-4" />
+            </Link>
           )}
         </div>
-        {props.link && (
-          <Link
-            to={props.link}
-            className="flex shrink-0 items-center text-muted-foreground text-sm hover:text-foreground"
-          >
-            {t`すべて見る`}
-            <ChevronRightIcon className="size-4" />
-          </Link>
-        )}
-      </div>
+      )}
       <div className="-mx-1 flex snap-x gap-3 overflow-x-auto px-1 pb-2">
-        {props.creators.map((creator) => (
-          <StyleCreatorCard key={creator.user.id} creator={creator} isCompact />
-        ))}
+        {props.creators.length === 0
+          ? Array.from({ length: 4 }, (_, i) => (
+              <div
+                // biome-ignore lint/suspicious/noArrayIndexKey: 中身のない仮の枠
+                key={i}
+                className="h-[330px] w-60 shrink-0 animate-pulse rounded-xl border bg-muted/50 sm:h-[358px] sm:w-64"
+              />
+            ))
+          : props.creators.map((creator) => (
+              <StyleCreatorCard
+                key={creator.user.id}
+                creator={creator}
+                isCompact
+              />
+            ))}
       </div>
     </section>
   )
@@ -109,6 +137,7 @@ export function HomeStyleCreatorsSection(props: { className?: string }) {
         description={t`いいねした作品の絵柄・よく描くものから、まだフォローしていない作家を選びました`}
         creators={matchedCreators}
         link="/styles"
+        isHomeHeading
       />
     )
   }
@@ -119,6 +148,8 @@ export function HomeStyleCreatorsSection(props: { className?: string }) {
       description={t`お題に頼らず、自分の絵柄を続けている作家を日替わりで紹介`}
       creators={spotlight.data?.styleCreators ?? []}
       link="/styles"
+      isHomeHeading
+      isLoading={spotlight.loading || matched.loading}
     />
   )
 }

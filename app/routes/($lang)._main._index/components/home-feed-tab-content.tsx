@@ -1,6 +1,7 @@
 import { useLingui } from "@lingui/react/macro"
 import type { FragmentOf } from "gql.tada"
 import type { CSSProperties } from "react"
+import { HomeStyleCreatorsSection } from "~/components/style-creators/style-creators-shelf"
 import { TabsContent } from "~/components/ui/tabs"
 import { UserModelPickupBanner } from "~/components/user-models/user-model-pickup-banner"
 import {
@@ -113,7 +114,7 @@ export function HomeFeedTabContent(
               updateHomeSectionWorks("recommended", works)
             }
           />
-          {/* ここから下はちちぷいのトップと同じく、作品の一覧を何段も続ける（いま人気 → ランキング → タグごと）。
+          {/* ここから下はちちぷいのトップと同じく、作品の一覧を何段も続ける（いま人気 → 絵柄で出会う作家 → ランキング → 新着 → タグごと）。
               お題やプランの案内・バナーは作品の一覧の後ろに置く */}
           <HomeWorksShelf
             title={t`いま人気`}
@@ -122,6 +123,9 @@ export function HomeFeedTabContent(
             works={data.trendWorks}
             imageWidth={320}
           />
+          {/* 絵柄で出会う作家: お題に頼らず自分の絵柄を続けている作家（ログイン中は好みに近い・まだフォローしていない作家）。
+              お題の作品ばかりが目立たないように、ランキングより上に置く */}
+          <HomeStyleCreatorsSection />
           {/* デイリーランキング（上位 12 件） */}
           {data.rankingWorks.length > 0 && (
             <HomeWorksShelf
@@ -131,6 +135,12 @@ export function HomeFeedTabContent(
               showRank
             />
           )}
+          {/* 新着作品（4 段） */}
+          <HomeWorksShelf
+            title={t`新着作品`}
+            link="/new-works"
+            works={data.newWorksShelf ?? []}
+          />
           {/* タグごとの作品（今日のお題・人気タグ 5 つ）。loader で取れていれば最初の HTML に入れ、なければ画面に近づいてから読む */}
           <div {...offscreenSectionProps(2400)}>
             {data.tagWorkRows.length > 0 ? (
@@ -141,12 +151,6 @@ export function HomeFeedTabContent(
               </HomeDeferredSection>
             )}
           </div>
-          {/* 新着作品（4 段） */}
-          <HomeWorksShelf
-            title={t`新着作品`}
-            link="/new-works"
-            works={data.newWorksShelf ?? []}
-          />
           {/* 作品以外の入口（ちちぷいのトップの「モデルから作品をさがす」「おすすめのユーザー」） */}
           <HomeModelLinks />
           <HomeTopCreators creators={data.topCreators ?? []} />
