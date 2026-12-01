@@ -12,6 +12,8 @@ export type StudioConfigBackup = {
   controlNetEnabled: boolean | null
   i2iImageBase64: string
   promptText: string
+  /** 生成の大きさ（スタジオが人物をくっきり描くために大きくして送るので、離れるときに戻す） */
+  sizeType: string
 }
 
 export const takeStudioConfigBackup = (
@@ -26,6 +28,7 @@ export const takeStudioConfigBackup = (
   controlNetEnabled: config.controlNetEnabled,
   i2iImageBase64: config.i2iImageBase64,
   promptText: config.promptText,
+  sizeType: config.sizeType,
 })
 
 /**

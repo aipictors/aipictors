@@ -1,6 +1,7 @@
 import { describe, expect, test } from "bun:test"
 import {
   findStudioGuideOutput,
+  findStudioSharpSizeType,
   toPersonTags,
   toStudioPrompt,
 } from "~/routes/($lang).generation_.studio/utils/studio-generation"
@@ -87,5 +88,36 @@ describe("findStudioGuideOutput", () => {
         hasDepthLayer: true,
       }),
     ).toEqual({ main: "depth", withDepth: false })
+  })
+})
+
+describe("findStudioSharpSizeType", () => {
+  test("SDXL の決まった大きさは、縦横比そのまま 160 万ピクセル以内で大きくする", () => {
+    for (const sizeType of ["SD3_832_1216", "SD3_1216_832", "SD3_1024_1024"]) {
+      const result = findStudioSharpSizeType({ sizeType, modelType: "SDXL" })
+      expect(result).not.toBeNull()
+      const [, w, h] = (result as string).split("_").map(Number)
+      expect(w * h).toBeLessThanOrEqual(1_600_000)
+      const base = sizeType.split("_").map(Number)
+      expect(w * h).toBeGreaterThan(base[1] * base[2])
+      expect(Math.abs(w / h - base[1] / base[2])).toBeLessThan(0.01)
+    }
+    expect(
+      findStudioSharpSizeType({ sizeType: "SD3_832_1216", modelType: "SDXL" }),
+    ).toBe("CUSTOM_1040_1520")
+  })
+  test("SD1.5・幅高さ指定済み・DiT は変えない", () => {
+    expect(
+      findStudioSharpSizeType({ sizeType: "SD1_512_768", modelType: "SD1" }),
+    ).toBeNull()
+    expect(
+      findStudioSharpSizeType({
+        sizeType: "CUSTOM_1100_1400",
+        modelType: "SDXL",
+      }),
+    ).toBeNull()
+    expect(
+      findStudioSharpSizeType({ sizeType: "SD3_1024_1024", modelType: "FLUX" }),
+    ).toBeNull()
   })
 })

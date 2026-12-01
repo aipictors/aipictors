@@ -23,6 +23,7 @@ import {
 import { GenerationSubmissionView } from "~/routes/($lang).generation._index/components/submission-view/generation-submit-view"
 import { useGenerationContext } from "~/routes/($lang).generation._index/hooks/use-generation-context"
 import { useUserModelSelection } from "~/routes/($lang).generation._index/hooks/use-user-model-selection"
+import { useGenerationFaceFix } from "~/routes/($lang).generation._index/hooks/use-generation-face-fix"
 import { parseGenerationSize } from "~/routes/($lang).generation._index/types/generation-size"
 import {
   controlNetModuleWithoutPreprocess,
@@ -164,7 +165,9 @@ import {
 import {
   findGenerationPeople,
   findSceneTags,
+  canUseStudioFaceFix,
   findStudioControlNetOutput,
+  findStudioSharpSizeType,
   findStudioGuideOutput,
   isDepthLayer,
   splitPromptTags,
@@ -305,6 +308,11 @@ function StudioWorkspace() {
   const contextRef = useRef(context)
   contextRef.current = context
   const configBackupRef = useRef<StudioConfigBackup | null>(null)
+  const faceFixBackupRef = useRef<boolean | null>(null)
+  const sharpSizeTypeRef = useRef<string | null>(null)
+  const [faceFix, setFaceFix] = useGenerationFaceFix()
+  const setFaceFixRef = useRef(setFaceFix)
+  setFaceFixRef.current = setFaceFix
   const authContext = useContext(AuthContext)
   const userModelSelection = useUserModelSelection()
   const isDesktop = useMediaQuery("(min-width: 768px)")
@@ -1236,10 +1244,25 @@ function StudioWorkspace() {
     if (configBackupRef.current === null) {
       configBackupRef.current = takeStudioConfigBackup(context.config)
     }
+    // 人物の顔が小さいので、コインが増えない範囲で大きく描かせ、顔の自動修正も入れる（離れるときに戻す）
+    const sharpSizeType = findStudioSharpSizeType({
+      sizeType: context.config.sizeType,
+      modelType: context.config.modelType,
+    })
+    const outSize =
+      sharpSizeType === null ? size : parseGenerationSize(sharpSizeType)
+    if (sharpSizeType !== null) {
+      sharpSizeTypeRef.current = sharpSizeType
+      context.updateSizeType(sharpSizeType)
+    }
+    if (canUseStudioFaceFix(context.config.modelType) && !faceFix) {
+      if (faceFixBackupRef.current === null) faceFixBackupRef.current = faceFix
+      setFaceFix(true)
+    }
     let image: string | null = null
     if (guide.main === "pose") {
-      image = engine.renderPoseImage(size.width, size.height)
-      const depthImage = engine.renderDepthImage(size.width, size.height)
+      image = engine.renderPoseImage(outSize.width, outSize.height)
+      const depthImage = engine.renderDepthImage(outSize.width, outSize.height)
       context.changeControlNetModuleAndModelAndImage(
         findControlNet3dModelName("pose", context.config.modelType),
         controlNetModuleWithoutPreprocess,
@@ -1255,7 +1278,7 @@ function StudioWorkspace() {
           : null,
       )
     } else if (guide.main === "depth") {
-      image = engine.renderDepthImage(size.width, size.height)
+      image = engine.renderDepthImage(outSize.width, outSize.height)
       context.changeControlNetModuleAndModelAndImage(
         findControlNet3dModelName("depth", context.config.modelType),
         controlNetModuleWithoutPreprocess,
@@ -1343,6 +1366,16 @@ function StudioWorkspace() {
       current.changeControlNetEnabled(target.controlNetEnabled === true)
       current.changeI2iImageBase64(target.i2iImageBase64)
       current.updatePrompt(target.promptText)
+      // スタジオが大きくした大きさのままのときだけ戻す（そのあと自分で選んだ大きさは残す）
+      if (
+        sharpSizeTypeRef.current !== null &&
+        current.config.sizeType === sharpSizeTypeRef.current
+      ) {
+        current.updateSizeType(target.sizeType)
+      }
+      if (faceFixBackupRef.current === false) setFaceFixRef.current(false)
+      faceFixBackupRef.current = null
+      sharpSizeTypeRef.current = null
       localStorage.removeItem(addedPromptKey)
     }
   }, [])

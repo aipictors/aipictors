@@ -1,9 +1,9 @@
 import { describe, expect, test } from "bun:test"
+import { isControlNetIncomplete } from "~/routes/($lang).generation._index/utils/find-generation-submit-block"
 import {
   findStudioRestoreTarget,
   type StudioConfigBackup,
 } from "~/routes/($lang).generation_.studio/utils/studio-config-restore"
-import { isControlNetIncomplete } from "~/routes/($lang).generation._index/utils/find-generation-submit-block"
 
 const base: StudioConfigBackup = {
   controlNetModel: null,
@@ -15,6 +15,7 @@ const base: StudioConfigBackup = {
   controlNetEnabled: null,
   i2iImageBase64: "",
   promptText: "1girl",
+  sizeType: "SD3_832_1216",
 }
 
 describe("studio config restore", () => {

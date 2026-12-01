@@ -1,4 +1,10 @@
 import {
+  isCustomSizeType,
+  normalizeCustomSide,
+  parseGenerationSize,
+  toCustomSizeType,
+} from "~/routes/($lang).generation._index/types/generation-size"
+import {
   type SceneBox,
   type SceneCharacter,
   type SceneCharacterRegion,
@@ -177,3 +183,38 @@ export const findStudioGuideOutput = (props: {
   }
   return { main: "pose", withDepth: props.mode === "pose-depth" }
 }
+
+/** 大きくして送る面積の上限（これを超えるとコインが増える。サーバーの generationPixelsPerCoinUnit と同じ 160 万） */
+const studioSharpMaxPixels = 1_600_000
+const studioSharpMaxScale = 1.25
+
+/**
+ * 人物の顔は画面に対して小さく、そのままの大きさだと目もとがにじむので、縦横比はそのまま
+ * コインが増えない面積（160 万ピクセル以内）まで大きくした大きさを返す（SDXL 系の決まった大きさだけ。変えないときは null）
+ */
+export const findStudioSharpSizeType = (props: {
+  sizeType: string
+  modelType: string | null | undefined
+}): string | null => {
+  if (props.modelType !== "SDXL" || isCustomSizeType(props.sizeType)) {
+    return null
+  }
+  const { width, height } = parseGenerationSize(props.sizeType)
+  if (!(width > 0 && height > 0)) return null
+  const scale = Math.min(
+    studioSharpMaxScale,
+    Math.sqrt((studioSharpMaxPixels * 0.99) / (width * height)),
+  )
+  if (scale < 1.05) return null
+  let w = normalizeCustomSide(width * scale)
+  let h = normalizeCustomSide(height * scale)
+  while (w * h > studioSharpMaxPixels) {
+    if (w >= h) w -= 8
+    else h -= 8
+  }
+  return toCustomSizeType(w, h)
+}
+
+/** スタジオから生成するとき「顔を自動で修正」を入れてよいモデルか（コインは変わらない。自前の生成サーバーのモデルだけ） */
+export const canUseStudioFaceFix = (modelType: string | null | undefined) =>
+  modelType !== "GEMINI" && modelType !== "FLUX" && modelType !== "SD5"
