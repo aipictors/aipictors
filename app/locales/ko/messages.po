@@ -3507,6 +3507,10 @@ msgstr "(제목 없음)"
 msgid "右のもも"
 msgstr "오른쪽 허벅지"
 
+#: app/routes/($lang)._main._index/components/home-for-you-shelf.tsx
+msgid "この端末で見た作品のタグから並べています（サーバーには送りません）"
+msgstr "이 기기에서 본 작품의 태그를 기준으로 정렬하고 있습니다(서버로는 전송하지 않습니다)"
+
 #: app/routes/($lang)._main.themes.proposals._index/components/theme-proposal-report-dialog.tsx
 msgid "お題提案を通報する"
 msgstr "주제 제안 신고"
@@ -5003,6 +5007,10 @@ msgctxt "meta"
 msgid "リクエストの実績"
 msgstr "의뢰 작품"
 
+#: app/routes/($lang)._main._index/components/home-for-you-shelf.tsx
+msgid "オンにする"
+msgstr "켜기"
+
 #: app/routes/($lang).generation.demonstration/components/task-view/generation-demo-task-list-actions.tsx
 msgid "複数選択して一括削除できます。"
 msgstr "여러 개를 선택해 일괄 삭제할 수 있어요."
@@ -6358,6 +6366,10 @@ msgstr "업적 포인트"
 #: app/routes/($lang)._main.pictor-chan._index/components/pictor-chan-lobby-section.tsx
 #~ msgid "プレイ中"
 #~ msgstr "플레이 중"
+
+#: app/routes/($lang)._main._index/components/home-for-you-shelf.tsx
+msgid "見た作品のタグをこの端末の中だけに覚えて、ホームに「あなたへのおすすめ」を並べますか？サーバーには送りません。いつでもオフにして消せます。"
+msgstr "본 작품의 태그를 이 기기에만 저장하여 홈 화면에 ‘당신을 위한 추천’을 표시할까요? 서버로는 전송되지 않습니다. 언제든지 끄고 삭제할 수 있습니다."
 
 #: app/routes/($lang).generation._index/components/scene-3d/scene-3d-editor.tsx
 #: app/routes/($lang).generation._index/utils/controlnet-methods.ts
@@ -7869,6 +7881,10 @@ msgstr "Civitai에서 보기"
 #: app/routes/($lang).requests.new/route.tsx
 msgid "R18 の内容"
 msgstr "R18 내용"
+
+#: app/routes/($lang)._main._index/components/home-for-you-shelf.tsx
+msgid "いいねやフォローの傾向から選んだ作品"
+msgstr "좋아요나 팔로우 경향을 바탕으로 선택한 작품"
 
 #: app/routes/($lang).generation._index/components/generation-view/generation-canvas-output.tsx
 msgid "生成画像"
@@ -15938,6 +15954,10 @@ msgstr "레어"
 #: app/components/drag/file-name-label.tsx
 msgid "ファイル名"
 msgstr "파일 이름"
+
+#: app/routes/($lang)._main._index/components/home-for-you-shelf.tsx
+msgid "オフのまま"
+msgstr "끄기 유지"
 
 #: app/routes/($lang)._main.models._index/components/image-model-list.tsx
 msgid "Aipictors生成機 - 搭載モデル一覧"
@@ -29599,6 +29619,10 @@ msgctxt "gacha-prize"
 msgid "星雲の流れるふちに、角の惑星と小さな白金の王冠"
 msgstr "성운이 흐르는 테두리에, 모서리의 행성과 작은 백금 왕관"
 
+#: app/routes/($lang)._main._index/components/home-for-you-shelf.tsx
+msgid "この機能をオフにする"
+msgstr "이 기능 끄기"
+
 #: app/routes/($lang).requests.$request/route.tsx
 msgctxt "Sent request"
 msgid "出した依頼"
@@ -36094,6 +36118,10 @@ msgstr "탈퇴 대신 일시 정지할 수도 있어요"
 msgid "ケモノ・獣人"
 msgstr "케모노·수인"
 
+#: app/routes/($lang)._main._index/components/home-for-you-shelf.tsx
+msgid "覚えた好みを消す"
+msgstr "저장된 취향 삭제"
+
 #: app/components/pictor-run/pictor-run-wardrobe.ts
 msgid "ピンクのシャツ"
 msgstr "핑크 셔츠"
@@ -37722,6 +37750,7 @@ msgstr "무단 전재함"
 msgid "リクエスト{title}はお断りされました。コインは全額返却されました"
 msgstr "의뢰 {title}이(가) 거절되었어요. 코인은 전액 반환되었어요"
 
+#: app/routes/($lang)._main._index/components/home-for-you-shelf.tsx
 #: app/routes/($lang)._main._index/components/home-recommended-tab-content.tsx
 #: app/routes/($lang).r._index/route.tsx
 msgid "あなたへのおすすめ"

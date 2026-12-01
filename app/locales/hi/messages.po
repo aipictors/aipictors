@@ -3507,6 +3507,10 @@ msgstr "(बिना शीर्षक)"
 msgid "右のもも"
 msgstr "दाहिनी जांघ"
 
+#: app/routes/($lang)._main._index/components/home-for-you-shelf.tsx
+msgid "この端末で見た作品のタグから並べています（サーバーには送りません）"
+msgstr "इस डिवाइस पर देखी गई कृतियों के टैग के आधार पर क्रमबद्ध किया गया है (सर्वर पर नहीं भेजा जाता है)"
+
 #: app/routes/($lang)._main.themes.proposals._index/components/theme-proposal-report-dialog.tsx
 msgid "お題提案を通報する"
 msgstr "इस थीम सुझाव को रिपोर्ट करें"
@@ -5003,6 +5007,10 @@ msgctxt "meta"
 msgid "リクエストの実績"
 msgstr "कमीशन से बनी कृतियाँ"
 
+#: app/routes/($lang)._main._index/components/home-for-you-shelf.tsx
+msgid "オンにする"
+msgstr "चालू करें"
+
 #: app/routes/($lang).generation.demonstration/components/task-view/generation-demo-task-list-actions.tsx
 msgid "複数選択して一括削除できます。"
 msgstr "आप एक साथ कई आइटम चुनकर उन्हें डिलीट कर सकते हैं।"
@@ -6358,6 +6366,10 @@ msgstr "पॉइंट"
 #: app/routes/($lang)._main.pictor-chan._index/components/pictor-chan-lobby-section.tsx
 #~ msgid "プレイ中"
 #~ msgstr "खेल रहे हैं"
+
+#: app/routes/($lang)._main._index/components/home-for-you-shelf.tsx
+msgid "見た作品のタグをこの端末の中だけに覚えて、ホームに「あなたへのおすすめ」を並べますか？サーバーには送りません。いつでもオフにして消せます。"
+msgstr "क्या आप होम स्क्रीन पर \"आपके लिए अनुशंसित\" दिखाने के लिए देखी गई कृतियों के टैग को केवल इस डिवाइस पर सेव करना चाहते हैं? यह हमारे सर्वर पर नहीं भेजा जाता है। आप इसे कभी भी बंद कर सकते हैं और हटा सकते हैं।"
 
 #: app/routes/($lang).generation._index/components/scene-3d/scene-3d-editor.tsx
 #: app/routes/($lang).generation._index/utils/controlnet-methods.ts
@@ -7869,6 +7881,10 @@ msgstr "Civitai पर देखें"
 #: app/routes/($lang).requests.new/route.tsx
 msgid "R18 の内容"
 msgstr "R18 कंटेंट"
+
+#: app/routes/($lang)._main._index/components/home-for-you-shelf.tsx
+msgid "いいねやフォローの傾向から選んだ作品"
+msgstr "आपकी लाइक और फ़ॉलो के आधार पर चुनी गई कृतियाँ"
 
 #: app/routes/($lang).generation._index/components/generation-view/generation-canvas-output.tsx
 msgid "生成画像"
@@ -15938,6 +15954,10 @@ msgstr "रेयर"
 #: app/components/drag/file-name-label.tsx
 msgid "ファイル名"
 msgstr "फ़ाइल का नाम"
+
+#: app/routes/($lang)._main._index/components/home-for-you-shelf.tsx
+msgid "オフのまま"
+msgstr "बंद रखें"
 
 #: app/routes/($lang)._main.models._index/components/image-model-list.tsx
 msgid "Aipictors生成機 - 搭載モデル一覧"
@@ -29599,6 +29619,10 @@ msgctxt "gacha-prize"
 msgid "星雲の流れるふちに、角の惑星と小さな白金の王冠"
 msgstr "बहते हुए नेबुला का बॉर्डर, जिसमें एक कोने पर ग्रह और एक छोटा प्लैटिनम मुकुट है"
 
+#: app/routes/($lang)._main._index/components/home-for-you-shelf.tsx
+msgid "この機能をオフにする"
+msgstr "इस सुविधा को बंद करें"
+
 #: app/routes/($lang).requests.$request/route.tsx
 msgctxt "Sent request"
 msgid "出した依頼"
@@ -36094,6 +36118,10 @@ msgstr "आप इसके बजाय अपना अकाउंट पॉ�
 msgid "ケモノ・獣人"
 msgstr "केमोनो / फरी"
 
+#: app/routes/($lang)._main._index/components/home-for-you-shelf.tsx
+msgid "覚えた好みを消す"
+msgstr "सेव की गई पसंद मिटाएँ"
+
 #: app/components/pictor-run/pictor-run-wardrobe.ts
 msgid "ピンクのシャツ"
 msgstr "गुलाबी शर्ट"
@@ -37722,6 +37750,7 @@ msgstr "अनधिकृत रीपोस्ट"
 msgid "リクエスト{title}はお断りされました。コインは全額返却されました"
 msgstr "कमीशन {title} अस्वीकार कर दिया गया है। आपके कॉइन पूरी तरह से वापस कर दिए गए हैं"
 
+#: app/routes/($lang)._main._index/components/home-for-you-shelf.tsx
 #: app/routes/($lang)._main._index/components/home-recommended-tab-content.tsx
 #: app/routes/($lang).r._index/route.tsx
 msgid "あなたへのおすすめ"

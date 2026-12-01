@@ -24,6 +24,7 @@ import { withIconUrlFallback } from "~/utils/with-icon-url-fallback"
 export const HomeHotWorkFragment = graphql(
   `fragment HomeHotWork on WorkNode @_unmask {
     id
+    tagNames
     title
     enTitle
     titleTranslations { locale text }

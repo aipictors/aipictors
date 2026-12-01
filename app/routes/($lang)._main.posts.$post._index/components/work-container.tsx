@@ -1,3 +1,4 @@
+import { recordTasteView } from "~/utils/local-taste"
 import { useLingui } from "@lingui/react/macro"
 import { useMutation, useQuery } from "@apollo/client/index"
 import { useLocation } from "@remix-run/react"
@@ -182,6 +183,14 @@ export function WorkContainer(props: Props) {
   const awardWorks = awardWorksData?.workAwards ?? []
 
   const tags = work?.tagNames ?? []
+
+  // ログインしていない人の好み（この端末の中だけ。全年齢と R18 は別に数える。utils/local-taste.ts）
+  const tasteTagsKey = tags.join("\n")
+  // biome-ignore lint/correctness/useExhaustiveDependencies: tasteTagsKey で中身の変化を見ている
+  useEffect(() => {
+    if (!work?.id || authContext.isLoading || authContext.isLoggedIn) return
+    recordTasteView("G", work.id, tags)
+  }, [work?.id, tasteTagsKey, authContext.isLoading, authContext.isLoggedIn])
 
   // 描画のたびに選び直すと「おすすめ」一覧の取得がやり直しになり、一覧が消えて出直す（ページが大きくずれる）ので、
   // 作品ごとに 1 回だけ選ぶ

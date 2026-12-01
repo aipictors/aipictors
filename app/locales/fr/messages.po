@@ -3507,6 +3507,10 @@ msgstr "(Sans titre)"
 msgid "右のもも"
 msgstr "Cuisse droite"
 
+#: app/routes/($lang)._main._index/components/home-for-you-shelf.tsx
+msgid "この端末で見た作品のタグから並べています（サーバーには送りません）"
+msgstr "Trié selon les tags des œuvres vues sur cet appareil (non envoyé à notre serveur)"
+
 #: app/routes/($lang)._main.themes.proposals._index/components/theme-proposal-report-dialog.tsx
 msgid "お題提案を通報する"
 msgstr "Signaler cette proposition"
@@ -5004,6 +5008,10 @@ msgctxt "meta"
 msgid "リクエストの実績"
 msgstr "Succès des commandes"
 
+#: app/routes/($lang)._main._index/components/home-for-you-shelf.tsx
+msgid "オンにする"
+msgstr "Activer"
+
 #: app/routes/($lang).generation.demonstration/components/task-view/generation-demo-task-list-actions.tsx
 msgid "複数選択して一括削除できます。"
 msgstr "Vous pouvez supprimer plusieurs éléments sélectionnés en une seule fois."
@@ -6359,6 +6367,10 @@ msgstr "Points"
 #: app/routes/($lang)._main.pictor-chan._index/components/pictor-chan-lobby-section.tsx
 #~ msgid "プレイ中"
 #~ msgstr "En jeu"
+
+#: app/routes/($lang)._main._index/components/home-for-you-shelf.tsx
+msgid "見た作品のタグをこの端末の中だけに覚えて、ホームに「あなたへのおすすめ」を並べますか？サーバーには送りません。いつでもオフにして消せます。"
+msgstr "Souhaitez-vous enregistrer les tags des œuvres que vous avez vues uniquement sur cet appareil pour afficher des « Recommandations pour vous » sur votre accueil ? Ces informations ne sont pas envoyées à notre serveur. Vous pouvez désactiver cette option et les supprimer à tout moment."
 
 #: app/routes/($lang).generation._index/components/scene-3d/scene-3d-editor.tsx
 #: app/routes/($lang).generation._index/utils/controlnet-methods.ts
@@ -7870,6 +7882,10 @@ msgstr "Voir sur Civitai"
 #: app/routes/($lang).requests.new/route.tsx
 msgid "R18 の内容"
 msgstr "Contenu R18"
+
+#: app/routes/($lang)._main._index/components/home-for-you-shelf.tsx
+msgid "いいねやフォローの傾向から選んだ作品"
+msgstr "Œuvres sélectionnées selon vos j'aime et vos abonnements"
 
 #: app/routes/($lang).generation._index/components/generation-view/generation-canvas-output.tsx
 msgid "生成画像"
@@ -15940,6 +15956,10 @@ msgstr "Rare"
 #: app/components/drag/file-name-label.tsx
 msgid "ファイル名"
 msgstr "Nom du fichier"
+
+#: app/routes/($lang)._main._index/components/home-for-you-shelf.tsx
+msgid "オフのまま"
+msgstr "Désactivé"
 
 #: app/routes/($lang)._main.models._index/components/image-model-list.tsx
 msgid "Aipictors生成機 - 搭載モデル一覧"
@@ -29601,6 +29621,10 @@ msgctxt "gacha-prize"
 msgid "星雲の流れるふちに、角の惑星と小さな白金の王冠"
 msgstr "Bordure de nébuleuse fluide avec une planète dans le coin et une petite couronne en platine"
 
+#: app/routes/($lang)._main._index/components/home-for-you-shelf.tsx
+msgid "この機能をオフにする"
+msgstr "Désactiver cette fonctionnalité"
+
 #: app/routes/($lang).requests.$request/route.tsx
 msgctxt "Sent request"
 msgid "出した依頼"
@@ -36096,6 +36120,10 @@ msgstr "Vous pouvez suspendre votre compte à la place"
 msgid "ケモノ・獣人"
 msgstr "Kemono / Furry"
 
+#: app/routes/($lang)._main._index/components/home-for-you-shelf.tsx
+msgid "覚えた好みを消す"
+msgstr "Effacer les préférences enregistrées"
+
 #: app/components/pictor-run/pictor-run-wardrobe.ts
 msgid "ピンクのシャツ"
 msgstr "Chemise rose"
@@ -37724,6 +37752,7 @@ msgstr "Republication non autorisée"
 msgid "リクエスト{title}はお断りされました。コインは全額返却されました"
 msgstr "La commande {title} a été refusée. Vos pièces ont été entièrement remboursées."
 
+#: app/routes/($lang)._main._index/components/home-for-you-shelf.tsx
 #: app/routes/($lang)._main._index/components/home-recommended-tab-content.tsx
 #: app/routes/($lang).r._index/route.tsx
 msgid "あなたへのおすすめ"

@@ -1,8 +1,9 @@
+import { recordTasteView } from "~/utils/local-taste"
 import { useLingui } from "@lingui/react/macro"
 import { useMutation, useQuery } from "@apollo/client/index"
 import { type FragmentOf, graphql } from "gql.tada"
 import { ChevronRightIcon } from "lucide-react"
-import { useContext, useMemo } from "react"
+import { useContext, useEffect, useMemo } from "react"
 import { CrossPlatformTooltip } from "~/components/cross-platform-tooltip"
 import { DlsiteAffiliateCard } from "~/components/sensitive/dlsite-affiliate-card"
 import { FollowSuggestions } from "~/components/user/follow-suggestions"
@@ -160,6 +161,14 @@ export function SensitiveWorkContainer(props: Props) {
   })
 
   const tags = work?.tagNames ?? []
+
+  // ログインしていない人の好み（この端末の中だけ。R18 は全年齢と別に数える。utils/local-taste.ts）
+  const tasteTagsKey = tags.join("\n")
+  // biome-ignore lint/correctness/useExhaustiveDependencies: tasteTagsKey で中身の変化を見ている
+  useEffect(() => {
+    if (!work?.id || authContext.isLoading || authContext.isLoggedIn) return
+    recordTasteView("R18", work.id, tags)
+  }, [work?.id, tasteTagsKey, authContext.isLoading, authContext.isLoggedIn])
 
   // 描画のたびに選び直すと「おすすめ」一覧の取得がやり直しになり、ページが大きくずれるので作品ごとに 1 回だけ選ぶ
   const tagsKey = tags.join("\n")

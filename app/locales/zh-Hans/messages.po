@@ -3507,6 +3507,10 @@ msgstr "（无标题）"
 msgid "右のもも"
 msgstr "右大腿"
 
+#: app/routes/($lang)._main._index/components/home-for-you-shelf.tsx
+msgid "この端末で見た作品のタグから並べています（サーバーには送りません）"
+msgstr "根据你在此设备上浏览过的作品标签进行排序（不会发送至服务器）"
+
 #: app/routes/($lang)._main.themes.proposals._index/components/theme-proposal-report-dialog.tsx
 msgid "お題提案を通報する"
 msgstr "举报主题提案"
@@ -5003,6 +5007,10 @@ msgctxt "meta"
 msgid "リクエストの実績"
 msgstr "约稿作品"
 
+#: app/routes/($lang)._main._index/components/home-for-you-shelf.tsx
+msgid "オンにする"
+msgstr "开启"
+
 #: app/routes/($lang).generation.demonstration/components/task-view/generation-demo-task-list-actions.tsx
 msgid "複数選択して一括削除できます。"
 msgstr "你可以多选并批量删除。"
@@ -6358,6 +6366,10 @@ msgstr "点数"
 #: app/routes/($lang)._main.pictor-chan._index/components/pictor-chan-lobby-section.tsx
 #~ msgid "プレイ中"
 #~ msgstr "游戏中"
+
+#: app/routes/($lang)._main._index/components/home-for-you-shelf.tsx
+msgid "見た作品のタグをこの端末の中だけに覚えて、ホームに「あなたへのおすすめ」を並べますか？サーバーには送りません。いつでもオフにして消せます。"
+msgstr "是否要在本地设备上记忆你浏览过的作品标签，以便在首页显示“为你推荐”？数据不会发送至我们的服务器。你随时可以关闭并清除记录。"
 
 #: app/routes/($lang).generation._index/components/scene-3d/scene-3d-editor.tsx
 #: app/routes/($lang).generation._index/utils/controlnet-methods.ts
@@ -7869,6 +7881,10 @@ msgstr "在 Civitai 查看"
 #: app/routes/($lang).requests.new/route.tsx
 msgid "R18 の内容"
 msgstr "R18 内容"
+
+#: app/routes/($lang)._main._index/components/home-for-you-shelf.tsx
+msgid "いいねやフォローの傾向から選んだ作品"
+msgstr "根据你的点赞和关注偏好选出的作品"
 
 #: app/routes/($lang).generation._index/components/generation-view/generation-canvas-output.tsx
 msgid "生成画像"
@@ -15938,6 +15954,10 @@ msgstr "稀有"
 #: app/components/drag/file-name-label.tsx
 msgid "ファイル名"
 msgstr "文件名"
+
+#: app/routes/($lang)._main._index/components/home-for-you-shelf.tsx
+msgid "オフのまま"
+msgstr "保持关闭"
 
 #: app/routes/($lang)._main.models._index/components/image-model-list.tsx
 msgid "Aipictors生成機 - 搭載モデル一覧"
@@ -29599,6 +29619,10 @@ msgctxt "gacha-prize"
 msgid "星雲の流れるふちに、角の惑星と小さな白金の王冠"
 msgstr "星云流动的边缘上，角落的行星与小小的白金王冠"
 
+#: app/routes/($lang)._main._index/components/home-for-you-shelf.tsx
+msgid "この機能をオフにする"
+msgstr "关闭此功能"
+
 #: app/routes/($lang).requests.$request/route.tsx
 msgctxt "Sent request"
 msgid "出した依頼"
@@ -36094,6 +36118,10 @@ msgstr "你也可以选择暂停账号，而不是注销"
 msgid "ケモノ・獣人"
 msgstr "兽人"
 
+#: app/routes/($lang)._main._index/components/home-for-you-shelf.tsx
+msgid "覚えた好みを消す"
+msgstr "清除已保存的偏好记录"
+
 #: app/components/pictor-run/pictor-run-wardrobe.ts
 msgid "ピンクのシャツ"
 msgstr "粉色衬衫"
@@ -37722,6 +37750,7 @@ msgstr "未经授权转载"
 msgid "リクエスト{title}はお断りされました。コインは全額返却されました"
 msgstr "约稿{title}已被拒绝。金币已全额退还"
 
+#: app/routes/($lang)._main._index/components/home-for-you-shelf.tsx
 #: app/routes/($lang)._main._index/components/home-recommended-tab-content.tsx
 #: app/routes/($lang).r._index/route.tsx
 msgid "あなたへのおすすめ"

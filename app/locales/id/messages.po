@@ -3507,6 +3507,10 @@ msgstr "(Tanpa judul)"
 msgid "右のもも"
 msgstr "Paha kanan"
 
+#: app/routes/($lang)._main._index/components/home-for-you-shelf.tsx
+msgid "この端末で見た作品のタグから並べています（サーバーには送りません）"
+msgstr "Diurutkan berdasarkan tag karya yang Anda lihat di perangkat ini (tidak dikirim ke server kami)"
+
 #: app/routes/($lang)._main.themes.proposals._index/components/theme-proposal-report-dialog.tsx
 msgid "お題提案を通報する"
 msgstr "Laporkan usulan ini"
@@ -5004,6 +5008,10 @@ msgctxt "meta"
 msgid "リクエストの実績"
 msgstr "Pencapaian komisi"
 
+#: app/routes/($lang)._main._index/components/home-for-you-shelf.tsx
+msgid "オンにする"
+msgstr "Aktifkan"
+
 #: app/routes/($lang).generation.demonstration/components/task-view/generation-demo-task-list-actions.tsx
 msgid "複数選択して一括削除できます。"
 msgstr "Anda dapat memilih beberapa item dan menghapusnya sekaligus."
@@ -6359,6 +6367,10 @@ msgstr "Poin pencapaian"
 #: app/routes/($lang)._main.pictor-chan._index/components/pictor-chan-lobby-section.tsx
 #~ msgid "プレイ中"
 #~ msgstr "Sedang bermain"
+
+#: app/routes/($lang)._main._index/components/home-for-you-shelf.tsx
+msgid "見た作品のタグをこの端末の中だけに覚えて、ホームに「あなたへのおすすめ」を並べますか？サーバーには送りません。いつでもオフにして消せます。"
+msgstr "Apakah Anda ingin menyimpan tag karya yang telah Anda lihat hanya di perangkat ini untuk menampilkan \"Rekomendasi untuk Anda\" di layar beranda? Data ini tidak dikirim ke server kami. Anda dapat menonaktifkan dan menghapusnya kapan saja."
 
 #: app/routes/($lang).generation._index/components/scene-3d/scene-3d-editor.tsx
 #: app/routes/($lang).generation._index/utils/controlnet-methods.ts
@@ -7870,6 +7882,10 @@ msgstr "Lihat di Civitai"
 #: app/routes/($lang).requests.new/route.tsx
 msgid "R18 の内容"
 msgstr "Konten R18"
+
+#: app/routes/($lang)._main._index/components/home-for-you-shelf.tsx
+msgid "いいねやフォローの傾向から選んだ作品"
+msgstr "Karya yang dipilih berdasarkan kecenderungan suka dan ikuti Anda"
 
 #: app/routes/($lang).generation._index/components/generation-view/generation-canvas-output.tsx
 msgid "生成画像"
@@ -15940,6 +15956,10 @@ msgstr "Langka"
 #: app/components/drag/file-name-label.tsx
 msgid "ファイル名"
 msgstr "Nama file"
+
+#: app/routes/($lang)._main._index/components/home-for-you-shelf.tsx
+msgid "オフのまま"
+msgstr "Tetap nonaktif"
 
 #: app/routes/($lang)._main.models._index/components/image-model-list.tsx
 msgid "Aipictors生成機 - 搭載モデル一覧"
@@ -29601,6 +29621,10 @@ msgctxt "gacha-prize"
 msgid "星雲の流れるふちに、角の惑星と小さな白金の王冠"
 msgstr "Tepi nebula yang mengalir dengan planet di sudut dan mahkota platinum kecil"
 
+#: app/routes/($lang)._main._index/components/home-for-you-shelf.tsx
+msgid "この機能をオフにする"
+msgstr "Nonaktifkan fitur ini"
+
 #: app/routes/($lang).requests.$request/route.tsx
 msgctxt "Sent request"
 msgid "出した依頼"
@@ -36096,6 +36120,10 @@ msgstr "Anda dapat menjeda akun sebagai gantinya"
 msgid "ケモノ・獣人"
 msgstr "Kemono / Furry"
 
+#: app/routes/($lang)._main._index/components/home-for-you-shelf.tsx
+msgid "覚えた好みを消す"
+msgstr "Hapus preferensi yang tersimpan"
+
 #: app/components/pictor-run/pictor-run-wardrobe.ts
 msgid "ピンクのシャツ"
 msgstr "Kemeja merah muda"
@@ -37724,6 +37752,7 @@ msgstr "Posting ulang tanpa izin"
 msgid "リクエスト{title}はお断りされました。コインは全額返却されました"
 msgstr "Komisi {title} ditolak. Koin Anda telah dikembalikan sepenuhnya"
 
+#: app/routes/($lang)._main._index/components/home-for-you-shelf.tsx
 #: app/routes/($lang)._main._index/components/home-recommended-tab-content.tsx
 #: app/routes/($lang).r._index/route.tsx
 msgid "あなたへのおすすめ"

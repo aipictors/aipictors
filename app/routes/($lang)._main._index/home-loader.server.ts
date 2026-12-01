@@ -443,6 +443,7 @@ function toTrendWorks(
     smallThumbnailImageHeight: work.smallThumbnailImageHeight,
     rating: work.rating ?? null,
     user: work.user ? { id: work.user.id } : null,
+    tagNames: work.tagNames ?? null,
   }))
 }
 

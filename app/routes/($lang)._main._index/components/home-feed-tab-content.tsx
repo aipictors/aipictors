@@ -1,7 +1,8 @@
+import { HomeForYouShelf } from "~/routes/($lang)._main._index/components/home-for-you-shelf"
 import { ShelfTracker } from "~/components/shelf-tracker"
 import { useLingui } from "@lingui/react/macro"
 import type { FragmentOf } from "gql.tada"
-import type { CSSProperties } from "react"
+import { type CSSProperties, useMemo } from "react"
 import { HomeStyleCreatorsSection } from "~/components/style-creators/style-creators-shelf"
 import { TabsContent } from "~/components/ui/tabs"
 import { UserModelPickupBanner } from "~/components/user-models/user-model-pickup-banner"
@@ -70,6 +71,16 @@ export function HomeFeedTabContent(
     sidebar,
     updateHomeSectionWorks,
   } = props
+  const forYouPool = useMemo(
+    () => [
+      ...data.trendWorks,
+      ...data.rankingWorks,
+      ...(data.newWorksShelf ?? []),
+      ...data.tagWorkRows.flatMap((row) => row.works),
+      ...(data.newUserWorksShelf ?? []),
+    ],
+    [data],
+  )
 
   return (
     <TabsContent value="home" className="m-0 flex flex-col space-y-4">
@@ -132,6 +143,11 @@ export function HomeFeedTabContent(
               いろいろな絵柄の作家に出会えるように、ランキングより上に置く */}
           <ShelfTracker name="home_style_creators">
             <HomeStyleCreatorsSection />
+          </ShelfTracker>
+          {/* あなたへのおすすめ（1 段）。全員共通の HTML はそのままキャッシュし、表示後に作る（ログイン中は学習した並び、
+              ログインしていない人はこの端末で見た作品のタグで上の一覧の作品を並べ替える） */}
+          <ShelfTracker name="home_for_you">
+            <HomeForYouShelf pool={forYouPool} />
           </ShelfTracker>
           {/* デイリーランキング（上位 12 件） */}
           {data.rankingWorks.length > 0 && (
