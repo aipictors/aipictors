@@ -66,7 +66,10 @@ export function StudioCameraControls(props: Props) {
 
   return (
     <div
-      className="pointer-events-none absolute bottom-2 left-2 z-10 flex flex-col items-start gap-1.5"
+      className={cn(
+        "pointer-events-none absolute left-2 z-10 flex flex-col items-start gap-1.5",
+        props.isCompact ? "bottom-16" : "bottom-2",
+      )}
       data-testid="studio-camera-controls"
     >
       {!isHintClosed && (

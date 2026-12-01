@@ -628,6 +628,7 @@ export const applyPairPreset = (
   const pair = findStudioPairPreset(presetId)
   if (pair === null) return failed
   let next = scene
+  let addedId: string | null = null
   const people = () =>
     next.layers.filter(
       (layer): layer is StudioPersonLayer => layer.kind === "person",
@@ -641,11 +642,18 @@ export const applyPairPreset = (
       height: isMale ? studioDollHeights["doll-male"] : studioDollHeights.doll,
     })
     next = addLayer(next, added)
+    addedId = added.id
   }
   const list = people()
   if (list.length < 2) return failed
-  const first = list.find((layer) => layer.id === scene.selectedId) ?? list[0]
-  const second = list.find((layer) => layer.id !== first.id)
+  // 選んでいる人物（新しく足した人物は 2 人目）を 1 人目にする
+  const first =
+    list.find(
+      (layer) => layer.id === scene.selectedId && layer.id !== addedId,
+    ) ?? list.find((layer) => layer.id !== addedId) ?? list[0]
+  const second =
+    list.find((layer) => layer.id === addedId) ??
+    list.find((layer) => layer.id !== first.id)
   if (!second) return failed
   let adjusted = 0
   const fix = (person: StudioPersonLayer) => {
