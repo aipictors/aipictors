@@ -6679,6 +6679,10 @@ msgctxt "meta"
 msgid "ユーザブロック設定"
 msgstr "Configurações de bloqueio de usuários"
 
+#: app/routes/($lang).generation_.studio/components/studio-page.tsx
+msgid "一覧"
+msgstr "Lista"
+
 #: app/components/model-library/model-library-upload-dialog.tsx
 msgid "自分が権利を持っている（再配布できる）モデルだけをアップロードしてください。実在の人物を再現するモデルは使えません。<0>利用規約</0>"
 msgstr "Faça upload apenas de modelos sobre os quais você possui direitos (e pode redistribuir). Não é permitido usar modelos que recriam pessoas reais. <0>Termos de uso</0>"
@@ -10954,6 +10958,10 @@ msgstr "Adicionar imagem como base para gerar"
 #: app/routes/($lang)._main.models.u.$id/components/user-model-detail.tsx
 msgid "作者・出典が登録されていません。「編集」から作者を登録してください"
 msgstr "Nenhum autor ou fonte registrada. Adicione o autor a partir de “Editar”"
+
+#: app/routes/($lang).generation_.studio/components/studio-page.tsx
+msgid "重なって選べないときは、レイヤー一覧から選べます"
+msgstr "Se os itens estiverem sobrepostos e não puderem ser selecionados, você pode selecioná-los pela lista de camadas"
 
 #: app/lib/generation-sampler.ts
 msgid "ていねいだが時間がかかる"
@@ -26030,7 +26038,7 @@ msgstr "Leia artigos adultos para maiores de 18 anos."
 
 #: app/routes/($lang)._main.generation.studio.scenes._index/components/studio-scenes-page.tsx
 msgid "{count} 件"
-msgstr ""
+msgstr "{count} item"
 
 #: app/routes/($lang)._main.help._index/components/help-sections.ts
 msgid "さっそく始めよう♪"
@@ -38596,6 +38604,7 @@ msgstr "Programa de convites"
 
 #: app/routes/($lang)._main.themes.proposals.new/route.tsx
 #: app/routes/($lang).generation_.studio/components/studio-mobile-sheet.tsx
+#: app/routes/($lang).generation_.studio/components/studio-page.tsx
 #: app/routes/($lang).my._index/components/select-created-sensitive-works-dialog.tsx
 #: app/routes/($lang).my._index/components/select-created-works-dialog.tsx
 msgid "選択中"

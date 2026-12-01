@@ -6679,6 +6679,10 @@ msgctxt "meta"
 msgid "ユーザブロック設定"
 msgstr "यूज़र ब्लॉक सेटिंग्स"
 
+#: app/routes/($lang).generation_.studio/components/studio-page.tsx
+msgid "一覧"
+msgstr "सूची"
+
 #: app/components/model-library/model-library-upload-dialog.tsx
 msgid "自分が権利を持っている（再配布できる）モデルだけをアップロードしてください。実在の人物を再現するモデルは使えません。<0>利用規約</0>"
 msgstr "केवल वही मॉडल अपलोड करें जिनके अधिकार आपके पास हैं (और जिन्हें आप दोबारा बांट सकते हैं)। असली लोगों को फिर से बनाने वाले मॉडल का उपयोग नहीं किया जा सकता। <0>उपयोग की शर्तें</0>"
@@ -10954,6 +10958,10 @@ msgstr "इमेज से जनरेशन के लिए इमेज ज
 #: app/routes/($lang)._main.models.u.$id/components/user-model-detail.tsx
 msgid "作者・出典が登録されていません。「編集」から作者を登録してください"
 msgstr "कोई लेखक या स्रोत रजिस्टर्ड नहीं है। \"संपादित करें\" से लेखक जोड़ें"
+
+#: app/routes/($lang).generation_.studio/components/studio-page.tsx
+msgid "重なって選べないときは、レイヤー一覧から選べます"
+msgstr "यदि आइटम ओवरलैप हो रहे हैं और उन्हें चुना नहीं जा सकता है, तो आप उन्हें लेयर सूची से चुन सकते हैं"
 
 #: app/lib/generation-sampler.ts
 msgid "ていねいだが時間がかかる"
@@ -38596,6 +38604,7 @@ msgstr "इनवाइट प्रोग्राम"
 
 #: app/routes/($lang)._main.themes.proposals.new/route.tsx
 #: app/routes/($lang).generation_.studio/components/studio-mobile-sheet.tsx
+#: app/routes/($lang).generation_.studio/components/studio-page.tsx
 #: app/routes/($lang).my._index/components/select-created-sensitive-works-dialog.tsx
 #: app/routes/($lang).my._index/components/select-created-works-dialog.tsx
 msgid "選択中"

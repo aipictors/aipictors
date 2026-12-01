@@ -6679,6 +6679,10 @@ msgctxt "meta"
 msgid "ユーザブロック設定"
 msgstr "사용자 차단 설정"
 
+#: app/routes/($lang).generation_.studio/components/studio-page.tsx
+msgid "一覧"
+msgstr "목록"
+
 #: app/components/model-library/model-library-upload-dialog.tsx
 msgid "自分が権利を持っている（再配布できる）モデルだけをアップロードしてください。実在の人物を再現するモデルは使えません。<0>利用規約</0>"
 msgstr "자신이 권리를 가진(재배포할 수 있는) 모델만 업로드해 주세요. 실존 인물을 재현하는 모델은 사용할 수 없어요. <0>이용 약관</0>"
@@ -10954,6 +10958,10 @@ msgstr "이미지에서 생성할 이미지 추가"
 #: app/routes/($lang)._main.models.u.$id/components/user-model-detail.tsx
 msgid "作者・出典が登録されていません。「編集」から作者を登録してください"
 msgstr "작성자·출처가 등록되지 않았어요. ‘편집’에서 작성자를 등록해 주세요"
+
+#: app/routes/($lang).generation_.studio/components/studio-page.tsx
+msgid "重なって選べないときは、レイヤー一覧から選べます"
+msgstr "요소가 겹쳐서 선택할 수 없을 때는 레이어 목록에서 선택할 수 있어요"
 
 #: app/lib/generation-sampler.ts
 msgid "ていねいだが時間がかかる"
@@ -38596,6 +38604,7 @@ msgstr "초대 프로그램"
 
 #: app/routes/($lang)._main.themes.proposals.new/route.tsx
 #: app/routes/($lang).generation_.studio/components/studio-mobile-sheet.tsx
+#: app/routes/($lang).generation_.studio/components/studio-page.tsx
 #: app/routes/($lang).my._index/components/select-created-sensitive-works-dialog.tsx
 #: app/routes/($lang).my._index/components/select-created-works-dialog.tsx
 msgid "選択中"

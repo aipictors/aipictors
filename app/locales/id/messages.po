@@ -6680,6 +6680,10 @@ msgctxt "meta"
 msgid "ユーザブロック設定"
 msgstr "Pengaturan Blokir Pengguna"
 
+#: app/routes/($lang).generation_.studio/components/studio-page.tsx
+msgid "一覧"
+msgstr "Daftar"
+
 #: app/components/model-library/model-library-upload-dialog.tsx
 msgid "自分が権利を持っている（再配布できる）モデルだけをアップロードしてください。実在の人物を再現するモデルは使えません。<0>利用規約</0>"
 msgstr "Hanya unggah model yang Anda miliki haknya (dan dapat didistribusikan kembali). Model yang mereproduksi tokoh nyata tidak dapat digunakan. <0>Ketentuan penggunaan</0>"
@@ -10955,6 +10959,10 @@ msgstr "Tambahkan gambar acuan untuk pembuatan"
 #: app/routes/($lang)._main.models.u.$id/components/user-model-detail.tsx
 msgid "作者・出典が登録されていません。「編集」から作者を登録してください"
 msgstr "Pembuat atau sumber belum terdaftar. Tambahkan pembuat dari “Edit”"
+
+#: app/routes/($lang).generation_.studio/components/studio-page.tsx
+msgid "重なって選べないときは、レイヤー一覧から選べます"
+msgstr "Jika item tumpang tindih dan tidak dapat dipilih, Anda dapat memilihnya dari daftar layer"
 
 #: app/lib/generation-sampler.ts
 msgid "ていねいだが時間がかかる"
@@ -38598,6 +38606,7 @@ msgstr "Program undangan"
 
 #: app/routes/($lang)._main.themes.proposals.new/route.tsx
 #: app/routes/($lang).generation_.studio/components/studio-mobile-sheet.tsx
+#: app/routes/($lang).generation_.studio/components/studio-page.tsx
 #: app/routes/($lang).my._index/components/select-created-sensitive-works-dialog.tsx
 #: app/routes/($lang).my._index/components/select-created-works-dialog.tsx
 msgid "選択中"

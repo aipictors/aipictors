@@ -6679,6 +6679,10 @@ msgctxt "meta"
 msgid "ユーザブロック設定"
 msgstr "Настройки блокировки пользователей"
 
+#: app/routes/($lang).generation_.studio/components/studio-page.tsx
+msgid "一覧"
+msgstr "Список"
+
 #: app/components/model-library/model-library-upload-dialog.tsx
 msgid "自分が権利を持っている（再配布できる）モデルだけをアップロードしてください。実在の人物を再現するモデルは使えません。<0>利用規約</0>"
 msgstr "Загружайте только те модели, на которые у вас есть права (с возможностью распространения). Модели, воссоздающие реальных людей, использовать нельзя. <0>Пользовательское соглашение</0>"
@@ -10955,6 +10959,10 @@ msgstr "Добавить изображение для генерации"
 msgid "作者・出典が登録されていません。「編集」から作者を登録してください"
 msgstr "Автор или источник не указаны. Пожалуйста, добавьте автора через «Редактировать»"
 
+#: app/routes/($lang).generation_.studio/components/studio-page.tsx
+msgid "重なって選べないときは、レイヤー一覧から選べます"
+msgstr "Если объекты перекрываются и их нельзя выбрать, это можно сделать через список слоев"
+
 #: app/lib/generation-sampler.ts
 msgid "ていねいだが時間がかかる"
 msgstr "Тщательно, но долго"
@@ -12942,7 +12950,7 @@ msgstr "Перетащите изображение на пустое место
 #. placeholder {2}: balance.toLocaleString()
 #: app/routes/($lang).generation_.studio/components/studio-bottom-bar.tsx
 msgid "{0}枚・{1}コイン（残り{2}）"
-msgstr ""
+msgstr "{0} шт. · {1} монет (осталось {2})"
 
 #: app/routes/($lang)._main.posts.$post._index/hooks/use-premium-checkout-confirmation.ts
 #: app/routes/($lang).settings.points/components/points-settings-form.tsx
@@ -38596,6 +38604,7 @@ msgstr "Бонусы за приглашения"
 
 #: app/routes/($lang)._main.themes.proposals.new/route.tsx
 #: app/routes/($lang).generation_.studio/components/studio-mobile-sheet.tsx
+#: app/routes/($lang).generation_.studio/components/studio-page.tsx
 #: app/routes/($lang).my._index/components/select-created-sensitive-works-dialog.tsx
 #: app/routes/($lang).my._index/components/select-created-works-dialog.tsx
 msgid "選択中"

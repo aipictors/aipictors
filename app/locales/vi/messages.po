@@ -6680,6 +6680,10 @@ msgctxt "meta"
 msgid "ユーザブロック設定"
 msgstr "Cài đặt chặn người dùng"
 
+#: app/routes/($lang).generation_.studio/components/studio-page.tsx
+msgid "一覧"
+msgstr "Danh sách"
+
 #: app/components/model-library/model-library-upload-dialog.tsx
 msgid "自分が権利を持っている（再配布できる）モデルだけをアップロードしてください。実在の人物を再現するモデルは使えません。<0>利用規約</0>"
 msgstr "Chỉ tải lên những mô hình mà bạn có bản quyền (có thể phân phối lại). Không thể sử dụng mô hình tái tạo người thật. <0>Điều khoản sử dụng</0>"
@@ -10955,6 +10959,10 @@ msgstr "Thêm hình ảnh để tạo"
 #: app/routes/($lang)._main.models.u.$id/components/user-model-detail.tsx
 msgid "作者・出典が登録されていません。「編集」から作者を登録してください"
 msgstr "Chưa đăng ký tác giả hoặc nguồn. Hãy thêm tác giả từ phần \"Sửa\""
+
+#: app/routes/($lang).generation_.studio/components/studio-page.tsx
+msgid "重なって選べないときは、レイヤー一覧から選べます"
+msgstr "Nếu các mục bị chồng lấp và không thể chọn được, bạn có thể chọn chúng từ danh sách lớp"
 
 #: app/lib/generation-sampler.ts
 msgid "ていねいだが時間がかかる"
@@ -38598,6 +38606,7 @@ msgstr "Đặc quyền mời"
 
 #: app/routes/($lang)._main.themes.proposals.new/route.tsx
 #: app/routes/($lang).generation_.studio/components/studio-mobile-sheet.tsx
+#: app/routes/($lang).generation_.studio/components/studio-page.tsx
 #: app/routes/($lang).my._index/components/select-created-sensitive-works-dialog.tsx
 #: app/routes/($lang).my._index/components/select-created-works-dialog.tsx
 msgid "選択中"

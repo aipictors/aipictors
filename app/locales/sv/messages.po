@@ -6680,6 +6680,10 @@ msgctxt "meta"
 msgid "ユーザブロック設定"
 msgstr "Inställningar för blockerade användare"
 
+#: app/routes/($lang).generation_.studio/components/studio-page.tsx
+msgid "一覧"
+msgstr "Lista"
+
 #: app/components/model-library/model-library-upload-dialog.tsx
 msgid "自分が権利を持っている（再配布できる）モデルだけをアップロードしてください。実在の人物を再現するモデルは使えません。<0>利用規約</0>"
 msgstr "Ladda bara upp modeller som du har rättigheter till (och får omdistribuera). Modeller som återskapar verkliga personer får inte användas. <0>Användarvillkor</0>"
@@ -10955,6 +10959,10 @@ msgstr "Lägg till en bild att generera från"
 #: app/routes/($lang)._main.models.u.$id/components/user-model-detail.tsx
 msgid "作者・出典が登録されていません。「編集」から作者を登録してください"
 msgstr "Ingen skapare eller källa är registrerad. Lägg till skaparen från ”Redigera”"
+
+#: app/routes/($lang).generation_.studio/components/studio-page.tsx
+msgid "重なって選べないときは、レイヤー一覧から選べます"
+msgstr "Om objekt överlappar och inte kan väljas, kan du välja dem från lagerlistan"
 
 #: app/lib/generation-sampler.ts
 msgid "ていねいだが時間がかかる"
@@ -38598,6 +38606,7 @@ msgstr "Inbjudningsprogram"
 
 #: app/routes/($lang)._main.themes.proposals.new/route.tsx
 #: app/routes/($lang).generation_.studio/components/studio-mobile-sheet.tsx
+#: app/routes/($lang).generation_.studio/components/studio-page.tsx
 #: app/routes/($lang).my._index/components/select-created-sensitive-works-dialog.tsx
 #: app/routes/($lang).my._index/components/select-created-works-dialog.tsx
 msgid "選択中"
