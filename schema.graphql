@@ -1604,6 +1604,22 @@ input CreateStickerInput {
   title: String
 }
 
+input CreateStudioSceneInput {
+  description: String
+  isPublic: Boolean
+  kind: StudioSceneKind!
+  license: StudioSceneLicense!
+  rating: Rating!
+
+  """スタジオのシーンの JSON（1MB まで。素材は ID、画像は files.aipictors.com の URL か data URL）"""
+  sceneJson: String!
+
+  """10 個・各 30 文字まで"""
+  tags: [String!]
+  thumbnailUrl: String
+  title: String!
+}
+
 input CreateUserEventInput {
   announcementText: String
   description: String
@@ -3791,6 +3807,9 @@ type Mutation {
   """スタンプを作成する"""
   createSticker(input: CreateStickerInput!): StickerNode!
 
+  """3Dスタジオのシーン・素材を公開する"""
+  createStudioScene(input: CreateStudioSceneInput!): StudioSceneNode!
+
   """お題提案を作成する"""
   createThemeProposal(allowOtherDate: Boolean, date: String!, note: String, theme: String!): ThemeProposalNode!
 
@@ -3878,6 +3897,9 @@ type Mutation {
   """スタンプを削除する"""
   deleteSticker(input: DeleteStickerInput!): StickerNode!
 
+  """自分が公開した 3Dスタジオのシーン・素材を削除する"""
+  deleteStudioScene(nanoid: String!): Boolean!
+
   """お題提案のいいねを取り消す"""
   deleteThemeProposalLike(proposalId: ID!): ThemeProposalNode!
 
@@ -3916,6 +3938,9 @@ type Mutation {
 
   """停止を解除する（運営）"""
   liftModerationRestriction(id: ID!): Boolean!
+
+  """3Dスタジオのシーン・素材にいいねする（すでにしていれば false）"""
+  likeStudioScene(nanoid: String!): Boolean!
 
   """SNSプロバイダーをユーザーに紐付ける"""
   linkUserProvider(input: LinkUserProviderInput!): UserProviderNode!
@@ -3959,6 +3984,9 @@ type Mutation {
   """おすすめ一覧での反応（見た・開いた・興味なし）を記録する。ログインしていなければ何もしない"""
   recordFeedEvents(events: [FeedEventInput!]!): Boolean!
 
+  """3Dスタジオのシーン・素材を使ったことを記録する（同じ人は 1 回だけ数える）"""
+  recordStudioSceneUse(nanoid: String!): Boolean!
+
   """キャラクターの表情を再生成する"""
   regenerateCharacterExpression(input: RegenerateCharacterExpressionInput!): CharacterExpressionNode!
 
@@ -3973,6 +4001,9 @@ type Mutation {
 
   """スタンプを報告する"""
   reportSticker(input: ReportStickerInput!): Boolean
+
+  """3Dスタジオのシーン・素材を通報する（通報した人が 5 人に届いたら自動で隠す）"""
+  reportStudioScene(input: ReportStudioSceneInput!): Boolean!
 
   """お題提案を通報する"""
   reportThemeProposal(comment: String, proposalId: ID!, reason: ReportReason!): Boolean
@@ -4082,6 +4113,9 @@ type Mutation {
   """ユーザのフォローを解除する"""
   unfollowUser(input: UnfollowUserInput!): UserNode!
 
+  """3Dスタジオのシーン・素材のいいねを取り消す"""
+  unlikeStudioScene(nanoid: String!): Boolean!
+
   """SNSプロバイダーをユーザーから紐付け解除する"""
   unlinkUserProvider(input: UnlinkUserProviderInput!): Boolean!
 
@@ -4159,6 +4193,9 @@ type Mutation {
 
   """スタンプを更新する"""
   updateSticker(input: UpdateStickerInput!): StickerNode!
+
+  """自分が公開した 3Dスタジオのシーン・素材を更新する"""
+  updateStudioScene(input: UpdateStudioSceneInput!): StudioSceneNode!
 
   """お題提案の備考を更新する（提案者のみ、審査待ちの間のみ）"""
   updateThemeProposalNote(note: String, proposalId: ID!): ThemeProposalNode!
@@ -5276,6 +5313,18 @@ type Query {
   """スタンプ総数"""
   stickersCount(where: StickersWhereInput): Int!
 
+  """3Dスタジオで公開したシーン・素材（非公開・非表示のものは本人にだけ返す）"""
+  studioScene(nanoid: String!): StudioSceneNode
+
+  """3Dスタジオのシーンのタグの入力補完（前方一致・多い順）"""
+  studioSceneTags(limit: Int, search: String!): [StudioSceneTagNode!]!
+
+  """3Dスタジオで公開したシーン・素材の一覧（sceneJson は空）"""
+  studioScenes(limit: Int!, offset: Int!, where: StudioScenesWhereInput): [StudioSceneNode!]!
+
+  """studioScenes の件数"""
+  studioScenesCount(where: StudioScenesWhereInput): Int!
+
   """
   このユーザをフォローしている人がよくフォローしている人（フォローした直後のおすすめ）。見る人がフォロー・ブロック・ミュートしている人は出さない
   """
@@ -5507,6 +5556,11 @@ enum ReportReason {
 input ReportStickerInput {
   reason: ReportReason!
   stickerId: ID!
+}
+
+input ReportStudioSceneInput {
+  nanoid: String!
+  reason: String!
 }
 
 input ReportUserEventInput {
@@ -5746,6 +5800,103 @@ input StickersWhereInput {
 
   """昇順/降順"""
   sort: Sort
+}
+
+"""3Dスタジオで公開するものの種類"""
+enum StudioSceneKind {
+  """描画レイヤー"""
+  DRAWING
+
+  """家具・小物の配置"""
+  OBJECT
+
+  """人物（体型・髪・ポーズ）"""
+  PERSON
+
+  """人物のポーズ"""
+  POSE
+
+  """シーン丸ごと"""
+  SCENE
+}
+
+"""3Dスタジオで公開したものの使い方の決まり"""
+enum StudioSceneLicense {
+  """使ってよいが作者の表記が必要"""
+  CREDIT
+
+  """自由に使ってよい（改変・商用も可）"""
+  FREE
+
+  """商用には使わない"""
+  NON_COMMERCIAL
+
+  """そのまま使う（改変して再配布しない）"""
+  NO_MODIFY
+}
+
+"""3Dスタジオで公開したシーン・素材"""
+type StudioSceneNode {
+  createdAt: Int!
+  description: String!
+  id: ID!
+
+  """通報・運営の判断で隠されている（本人にだけ見える）"""
+  isHidden: Boolean!
+  isLiked: Boolean!
+  isMine: Boolean!
+  isPublic: Boolean!
+  kind: StudioSceneKind!
+  license: StudioSceneLicense!
+  likesCount: Int!
+  nanoid: String!
+  rating: Rating!
+
+  """スタジオのシーンの JSON（一覧では空。詳細の studioScene でだけ入る）"""
+  sceneJson: String!
+  tags: [String!]!
+  thumbnailUrl: String
+  title: String!
+  updatedAt: Int!
+  user: UserNode
+
+  """使った人の数"""
+  usesCount: Int!
+}
+
+"""3Dスタジオのシーンの並び順"""
+enum StudioSceneSort {
+  """新着"""
+  NEW
+
+  """いいねが多い"""
+  POPULAR
+
+  """よく使われている"""
+  USED
+}
+
+"""3Dスタジオのシーンのタグ（入力補完）"""
+type StudioSceneTagNode {
+  count: Int!
+  name: String!
+}
+
+input StudioScenesWhereInput {
+  kinds: [StudioSceneKind!]
+
+  """省略すると G と R15"""
+  ratings: [Rating!]
+
+  """タイトル・説明・タグの言葉（空白で区切ると全部を含む）"""
+  search: String
+  sort: StudioSceneSort
+
+  """全部のタグを持つもの"""
+  tags: [String!]
+
+  """作者（自分なら非公開も出る）"""
+  userId: ID
 }
 
 type SubWorkNode implements Node {
@@ -6166,6 +6317,18 @@ input UpdateStickerInput {
   stickerId: ID!
 
   """タイトル"""
+  title: String
+}
+
+input UpdateStudioSceneInput {
+  description: String
+  isPublic: Boolean
+  license: StudioSceneLicense
+  nanoid: String!
+  rating: Rating
+  sceneJson: String
+  tags: [String!]
+  thumbnailUrl: String
   title: String
 }
 
