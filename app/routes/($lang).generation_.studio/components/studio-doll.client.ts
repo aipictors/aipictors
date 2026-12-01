@@ -322,15 +322,16 @@ export const createStudioDoll = (props: {
   // 肩の球と鎖骨のつなぎ
   for (const s of [1, -1] as const) {
     const x = s * d.shoulderHalfWidth
+    // 首の付け根から肩へ下がる（僧帽筋）。水平だとハンガーのような肩になる
     capsule(
       chest,
-      v(0, armY - d.chestY, 0),
-      v(x * 0.85, armY - d.chestY, 0),
-      d.upperArmRadius * 0.9,
-      d.upperArmRadius * 1.0,
+      v(s * d.neckRadius * 0.8, armY - d.chestY + d.chestHeight * 0.12, -d.chestHalfDepth * 0.15),
+      v(x * 0.82, armY - d.chestY, 0),
+      d.neckRadius * 0.95,
+      d.upperArmRadius * 0.95,
       bodyMaterial,
       meshes,
-      0.9,
+      0.8,
     )
   }
   // 首・頭
@@ -362,7 +363,7 @@ export const createStudioDoll = (props: {
     [1, left],
     [-1, right],
   ] as const) {
-    ball(limb.upperArm, v(0, 0, 0), d.upperArmRadius * 1.2, jointMaterial, meshes)
+    ball(limb.upperArm, v(0, 0, 0), d.upperArmRadius * 1.08, jointMaterial, meshes)
     capsule(limb.upperArm, v(0, 0, 0), v(s * d.upperArm, 0, 0), d.upperArmRadius, d.lowerArmRadius * 1.05, bodyMaterial, meshes)
     ball(limb.lowerArm, v(0, 0, 0), d.lowerArmRadius * 1.15, jointMaterial, meshes)
     capsule(limb.lowerArm, v(0, 0, 0), v(s * d.lowerArm, 0, 0), d.lowerArmRadius, d.lowerArmRadius * 0.75, bodyMaterial, meshes)
