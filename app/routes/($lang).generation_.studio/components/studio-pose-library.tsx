@@ -87,9 +87,12 @@ type Props = {
   /** いま選んでいる人物が大人の体型の人形か（R18 のポーズに使える） */
   isAdult: boolean
   onSelectPose: (preset: StudioPosePreset) => void
-  onSelectPair: (presetId: string) => void
+  onSelectPair: (presetId: string, swap: boolean) => void
   /** 選んでいるペアポーズの ID */
   pairId: string | null
+  /** 選んでいる人物が役 B か（false で役 A） */
+  isSwapped: boolean
+  onChangeSwapped: (isSwapped: boolean) => void
 }
 
 /**
@@ -210,7 +213,7 @@ export function StudioPoseLibrary(props: Props) {
             <button
               key={preset.id}
               type="button"
-              onClick={() => props.onSelectPair(preset.id)}
+              onClick={() => props.onSelectPair(preset.id, props.isSwapped)}
               className={cn(
                 "flex flex-col items-center gap-0.5 rounded-lg border bg-background p-1 text-[10px] leading-tight transition-colors hover:border-fuchsia-400",
                 props.pairId === preset.id &&
@@ -223,6 +226,39 @@ export function StudioPoseLibrary(props: Props) {
                 <StudioPoseThumb pose={preset.b.pose} className="size-full" />
               </span>
               {t(preset.label)}
+              <span
+                className="text-[9px] text-muted-foreground"
+                data-testid={`studio-pair-roles-${preset.id}`}
+              >
+                {props.isSwapped
+                  ? `${t(preset.roles[1])} / ${t(preset.roles[0])}`
+                  : `${t(preset.roles[0])} / ${t(preset.roles[1])}`}
+              </span>
+            </button>
+          ))}
+        </div>
+      )}
+      {kind === "pair" && (
+        <div
+          className="flex items-center gap-1.5 text-[11px]"
+          data-testid="studio-pair-role-choice"
+        >
+          <span className="shrink-0 text-muted-foreground">{t`選んでいる人物は`}</span>
+          {[false, true].map((isSwapped) => (
+            <button
+              key={String(isSwapped)}
+              type="button"
+              onClick={() => props.onChangeSwapped(isSwapped)}
+              aria-pressed={props.isSwapped === isSwapped}
+              className={cn(
+                "h-7 flex-1 rounded-md border text-[11px] transition-colors",
+                props.isSwapped === isSwapped
+                  ? "border-fuchsia-500 bg-fuchsia-500/10 font-semibold text-fuchsia-600"
+                  : "bg-background text-muted-foreground hover:bg-muted",
+              )}
+              data-testid={`studio-pair-role-${isSwapped ? "b" : "a"}`}
+            >
+              {isSwapped ? t`あとの役（右側の名前）` : t`はじめの役（左側の名前）`}
             </button>
           ))}
         </div>

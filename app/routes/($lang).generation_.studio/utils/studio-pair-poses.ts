@@ -11,6 +11,7 @@ import {
   createDefaultHands,
   type StudioHandPresetId,
 } from "~/routes/($lang).generation_.studio/utils/studio-hand-pose"
+import { studioPairFits } from "~/routes/($lang).generation_.studio/utils/studio-pair-fits"
 import {
   addLayer,
   countPeople,
@@ -40,6 +41,8 @@ export type StudioPairRole = {
 export type StudioPairPreset = {
   id: string
   label: MessageDescriptor
+  /** 役の名前（役 A・役 B。サムネの下に出す） */
+  roles: [MessageDescriptor, MessageDescriptor]
   rating: "all" | "r18"
   a: StudioPairRole
   b: StudioPairRole
@@ -65,6 +68,7 @@ export const studioPairPresets: StudioPairPreset[] = [
     id: "hold-hands",
     rating: "all",
     label: msg`手をつなぐ`,
+    roles: [msg`左の人`, msg`右の人`],
     a: {
       x: -0.34,
       z: 0,
@@ -95,6 +99,7 @@ export const studioPairPresets: StudioPairPreset[] = [
     id: "hug",
     rating: "all",
     label: msg`ハグ`,
+    roles: [msg`左の人`, msg`右の人`],
     a: {
       x: -0.22,
       z: 0,
@@ -127,6 +132,7 @@ export const studioPairPresets: StudioPairPreset[] = [
     id: "back-hug",
     rating: "all",
     label: msg`後ろから抱きしめる`,
+    roles: [msg`抱かれる側`, msg`抱きしめる側`],
     a: {
       x: 0,
       z: 0.1,
@@ -158,6 +164,7 @@ export const studioPairPresets: StudioPairPreset[] = [
     id: "princess-carry",
     rating: "all",
     label: msg`お姫様抱っこ`,
+    roles: [msg`抱かれる側`, msg`抱く側`],
     a: {
       x: 0.12,
       z: 0.28,
@@ -198,6 +205,7 @@ export const studioPairPresets: StudioPairPreset[] = [
     id: "lap-pillow",
     rating: "all",
     label: msg`膝枕`,
+    roles: [msg`膝を貸す側`, msg`寝る側`],
     a: {
       x: 0.25,
       z: 0,
@@ -235,6 +243,7 @@ export const studioPairPresets: StudioPairPreset[] = [
     id: "piggyback",
     rating: "all",
     label: msg`おんぶ`,
+    roles: [msg`おんぶする側`, msg`される側`],
     a: {
       x: 0,
       z: 0,
@@ -275,6 +284,7 @@ export const studioPairPresets: StudioPairPreset[] = [
     id: "face-to-face",
     rating: "all",
     label: msg`見つめ合う`,
+    roles: [msg`左の人`, msg`右の人`],
     a: {
       x: -0.17,
       z: 0,
@@ -305,6 +315,7 @@ export const studioPairPresets: StudioPairPreset[] = [
     id: "shoulder-arm",
     rating: "all",
     label: msg`肩を組む`,
+    roles: [msg`肩を組む側`, msg`組まれる側`],
     a: {
       x: -0.26,
       z: 0,
@@ -335,6 +346,7 @@ export const studioPairPresets: StudioPairPreset[] = [
     id: "wall-slam",
     rating: "all",
     label: msg`壁ドン`,
+    roles: [msg`された側`, msg`する側`],
     a: {
       x: -0.2,
       z: 0.1,
@@ -367,6 +379,7 @@ export const studioPairPresets: StudioPairPreset[] = [
     id: "head-pat",
     rating: "all",
     label: msg`頭なでなで`,
+    roles: [msg`なでられる側`, msg`なでる側`],
     a: {
       x: -0.22,
       z: 0,
@@ -396,6 +409,7 @@ export const studioPairPresets: StudioPairPreset[] = [
     id: "back-to-back",
     rating: "all",
     label: msg`背中合わせ`,
+    roles: [msg`手前の人`, msg`奥の人`],
     a: {
       x: -0.1,
       z: 0.12,
@@ -431,6 +445,7 @@ export const studioPairPresets: StudioPairPreset[] = [
     id: "r18-fellatio",
     rating: "r18",
     label: msg`フェラ`,
+    roles: [msg`ひざまずく側`, msg`立つ側`],
     a: {
       x: -0.05,
       z: 0.28,
@@ -466,6 +481,7 @@ export const studioPairPresets: StudioPairPreset[] = [
     id: "r18-missionary",
     rating: "r18",
     label: msg`正常位`,
+    roles: [msg`仰向けの側`, msg`上の側`],
     a: {
       x: 0,
       z: 0,
@@ -505,6 +521,7 @@ export const studioPairPresets: StudioPairPreset[] = [
     id: "r18-cowgirl",
     rating: "r18",
     label: msg`騎乗位`,
+    roles: [msg`上の側`, msg`下の側`],
     a: {
       x: -0.1,
       z: 0,
@@ -545,6 +562,7 @@ export const studioPairPresets: StudioPairPreset[] = [
     id: "r18-doggy",
     rating: "r18",
     label: msg`後背位`,
+    roles: [msg`四つん這いの側`, msg`後ろの側`],
     a: {
       x: 0.05,
       z: 0,
@@ -585,6 +603,7 @@ export const studioPairPresets: StudioPairPreset[] = [
     id: "r18-standing-back",
     rating: "r18",
     label: msg`立ちバック`,
+    roles: [msg`前かがみの側`, msg`後ろの側`],
     a: {
       x: 0,
       z: 0.1,
@@ -625,6 +644,7 @@ export const studioPairPresets: StudioPairPreset[] = [
     id: "r18-spooning",
     rating: "r18",
     label: msg`側位`,
+    roles: [msg`前の側`, msg`後ろの側`],
     a: {
       x: 0,
       z: 0.14,
@@ -667,6 +687,7 @@ export const studioPairPresets: StudioPairPreset[] = [
     id: "r18-reverse-cowgirl",
     rating: "r18",
     label: msg`背面騎乗位`,
+    roles: [msg`上の側`, msg`下の側`],
     a: {
       x: -0.1,
       z: 0,
@@ -708,6 +729,7 @@ export const studioPairPresets: StudioPairPreset[] = [
     id: "r18-seated-face",
     rating: "r18",
     label: msg`対面座位`,
+    roles: [msg`上に座る側`, msg`座られる側`],
     a: {
       x: -0.12,
       z: 0,
@@ -788,6 +810,44 @@ const replaceTags = (current: string, previous: string, next: string) => {
   return [...kept, ...splitTags(next).filter((tag) => !kept.includes(tag))].join(
     ", ",
   )
+}
+
+/** 役の体型の組（g = 女性、b = 男性）。合わせ込みの表の引き方 */
+const bodyCode = (person: StudioPersonLayer) =>
+  person.characterId === "doll-male" || person.gender === "boy" ? "b" : "g"
+
+/** 合わせ込みを作ったときの身長（女性 1.6m・男性 1.75m） */
+const referenceHeight = (code: string) => (code === "b" ? 1.75 : 1.6)
+
+/**
+ * 役の位置・関節を、2 人の体型に合わせた値にする。
+ * 表の値（位置は基準の身長のとき）を、2 人の身長の和に比例して拡大・縮小する
+ */
+const fitRole = (
+  role: StudioPairRole,
+  which: "a" | "b",
+  presetId: string,
+  holders: { a: StudioPersonLayer; b: StudioPersonLayer },
+): StudioPairRole => {
+  const codeA = bodyCode(holders.a)
+  const codeB = bodyCode(holders.b)
+  const fit = studioPairFits[presetId]?.[`${codeA}${codeB}`]?.[which]
+  if (!fit) return role
+  const scale =
+    (holders.a.height + holders.b.height) /
+    (referenceHeight(codeA) + referenceHeight(codeB))
+  const pose = structuredClone(role.pose)
+  for (const [joint, rotation] of Object.entries(fit.joints)) {
+    ;(pose as Record<string, JointRotation>)[joint] = { ...rotation }
+  }
+  return {
+    ...role,
+    x: fit.x * scale,
+    z: fit.z * scale,
+    y: fit.y * scale,
+    yaw: fit.yaw,
+    pose,
+  }
 }
 
 const applyRole = (
@@ -885,9 +945,16 @@ export const applyPairPreset = (
     adjusted += 1
     return toAdultDoll(person)
   }
-  const [roleFirst, roleSecond] = options.swap
-    ? [pair.b, pair.a]
-    : [pair.a, pair.b]
+  // R18 の人形の入れ替えを済ませてから、役の体型の組で合わせ込む
+  const fixedFirst = fix(first)
+  const fixedSecond = fix(second)
+  const isSwapped = options.swap === true
+  const holders = isSwapped
+    ? { a: fixedSecond, b: fixedFirst }
+    : { a: fixedFirst, b: fixedSecond }
+  const roleA = fitRole(pair.a, "a", pair.id, holders)
+  const roleB = fitRole(pair.b, "b", pair.id, holders)
+  const [roleFirst, roleSecond] = isSwapped ? [roleB, roleA] : [roleA, roleB]
   next = updateLayer<StudioPersonLayer>(next, first.id, (layer) =>
     applyRole(fix(layer), roleFirst, previousTags[first.id] ?? ""),
   )

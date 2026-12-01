@@ -949,13 +949,21 @@ function StudioWorkspace() {
 
   /** ペアポーズ: 2 人の姿勢・位置・向きを合わせ、全員が収まるようにカメラを合わせる */
   const pairTagsRef = useRef<Record<string, string>>({})
-  const applyPair = (presetId: string) => {
-    const result = applyPairPreset(scene, presetId, pairTagsRef.current)
+  const pairFirstRef = useRef<string | undefined>(undefined)
+  const applyPair = (
+    presetId: string,
+    options: { swap?: boolean; keepFirst?: boolean } = {},
+  ) => {
+    const result = applyPairPreset(scene, presetId, pairTagsRef.current, {
+      swap: options.swap,
+      firstId: options.keepFirst ? pairFirstRef.current : undefined,
+    })
     if (result.isFailed) {
       toast(t`2 人にできませんでした。人物の数が上限です`)
       return
     }
     pairTagsRef.current = result.tags
+    pairFirstRef.current = result.firstId
     update(() => result.scene)
     if (result.adjusted > 0) toast(t`成人体型の人形に切り替えました`)
     window.setTimeout(() => fitCamera(), 200)

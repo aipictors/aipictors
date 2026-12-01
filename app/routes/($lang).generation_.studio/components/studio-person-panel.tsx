@@ -65,7 +65,10 @@ type Props = {
   isPoseTool: boolean
   onTogglePoseTool: () => void
   /** ペアポーズ（人物 2 人の姿勢・位置・向き）を当てる */
-  onApplyPair: (presetId: string) => void
+  onApplyPair: (
+    presetId: string,
+    options?: { swap?: boolean; keepFirst?: boolean },
+  ) => void
   /** 選んでいる関節（部位マップ・3D のハンドルと共通） */
   selectedJoint: PoseJoint | null
   onSelectJoint: (joint: PoseJoint) => void
@@ -171,6 +174,8 @@ export function StudioPersonPanel(props: Props) {
   const [handSide, setHandSide] = useState<"both" | "left" | "right">("both")
   const [poseId, setPoseId] = useState<string | null>(null)
   const [pairId, setPairId] = useState<string | null>(null)
+  // 選んでいる人物が役 B か（ペアポーズの役の入れ替え）
+  const [isPairSwapped, setIsPairSwapped] = useState(false)
   const isDoll = isDollCharacter(layer.characterId)
   const [isHandsOpen, setIsHandsOpen] = useState(false)
   // H キーや手のハンドルから、手の編集を開く
@@ -285,12 +290,37 @@ export function StudioPersonPanel(props: Props) {
               return applyPosePreset(adult, preset.id)
             })
           }}
-          onSelectPair={(id) => {
+          isSwapped={isPairSwapped}
+          onChangeSwapped={(isSwapped) => {
+            setIsPairSwapped(isSwapped)
+            // 当てたあとなら、そのまま役を入れ替える（人物は同じ）
+            if (pairId !== null && isSwapped !== isPairSwapped)
+              props.onApplyPair(pairId, { swap: isSwapped, keepFirst: true })
+          }}
+          onSelectPair={(id, swap) => {
             setPairId(id)
             setPoseId(null)
-            props.onApplyPair(id)
+            props.onApplyPair(id, { swap })
           }}
         />
+        {pairId !== null && (
+          <button
+            type="button"
+            onClick={() => {
+              const next = !isPairSwapped
+              setIsPairSwapped(next)
+              props.onApplyPair(pairId, { swap: next, keepFirst: true })
+            }}
+            className={configChipClass({
+              isSelected: false,
+              className:
+                "flex h-9 w-full items-center justify-center gap-1.5 text-xs",
+            })}
+            data-testid="studio-pair-swap"
+          >
+            {t`⇄ 役を入れ替え`}
+          </button>
+        )}
         <button
           type="button"
           onClick={props.onTogglePoseTool}
