@@ -433,7 +433,7 @@ def hand_sdf_builder(design, ring):
     def palm(X):
         u, v, w = X[:, 0], X[:, 1], X[:, 2]
         # 中手骨（平たい棒）を混ぜて手のひらの板にする
-        base_w = {"Index": 0.0125, "Middle": 0.003, "Ring": -0.0075, "Little": -0.0165}
+        base_w = {"Index": 0.0145, "Middle": 0.0035, "Ring": -0.0085, "Little": -0.0185}
         d = np.full(len(X), 1e3)
         for f in FINGERS:
             mcp = design[f]["joints"][0]
@@ -448,7 +448,7 @@ def hand_sdf_builder(design, ring):
             e = ellipsoid(X, c, [ax, up, side], [L * 0.5 + 0.006 * s, 0.0118 * s, rw])
             d = smin(d, e, 0.011 * s)
         # 手根（手首の付け根の塊）
-        d = smin(d, ellipsoid(X, np.array([0.014 * s, -0.001 * s, 0.000]), np.eye(3), [0.021 * s, 0.0125 * s, 0.0235 * sw]), 0.012 * s)
+        d = smin(d, ellipsoid(X, np.array([0.016 * s, -0.001 * s, 0.000]), np.eye(3), [0.024 * s, 0.0145 * s, 0.0268 * sw]), 0.014 * s)
         # 母指球（親指の中手骨に沿う）
         cmc = tz["joints"][0]
         mc = tz["joints"][1]
@@ -492,17 +492,19 @@ def hand_sdf_builder(design, ring):
         qv, qw = v - cv, w - cw
         theta = np.arctan2(qw, qv)
         rho = np.hypot(qv, qw)
-        a_w, b_v = 0.0262 * sw, 0.0178 * s
+        a_w, b_v = 0.0272 * sw, 0.0188 * s
         r_ell = 1.0 / np.sqrt((np.cos(theta) / b_v) ** 2 + (np.sin(theta) / a_w) ** 2)
         R = star_r(theta, ring_r) * (1 - t) + r_ell * t
+        # 手首の先は手根の大きさへ細らせて手のひらに埋める
+        R = R * (1 - 0.10 * smoothstep(0.005 * s, 0.032 * s, u))
         lateral = (rho - R) * 0.92
         cap = (u_cut - 0.012) - u
-        cap2 = u - 0.012 * s
-        return np.maximum(np.maximum(lateral, cap), cap2)
+        cap2 = u - 0.034 * s
+        return smax(np.maximum(lateral, cap), cap2, 0.012 * s)
 
     def sdf(X):
         d = boxed(palm, X, np.array([-0.02 * s, -0.04 * s, -0.05 * sw]), np.array([0.12 * s, 0.03 * s, 0.06 * sw]))
-        d = smin(d, wrist(X), 0.014 * s)
+        d = smin(d, wrist(X), 0.018 * s)
         fingers = np.full(len(X), 1e3)
         for f, c in chains.items():
             lo, hi = boxes[f]
@@ -773,7 +775,7 @@ def build_hand(side):
         s_ = params[k][sel]
         if f == "Thumb":
             bn = [f"{side}ThumbMetacarpal", f"{side}ThumbProximal", f"{side}ThumbDistal"]
-            ww = chain_weights(s_, lens, bn, [0.0065 * HS, 0.0055 * HS], f"{side}Hand", (0.010 * HS, 0.016 * HS))
+            ww = chain_weights(s_, lens, bn, [0.0065 * HS, 0.0055 * HS], f"{side}Hand", (0.016 * HS, 0.022 * HS))
         else:
             bn = [f"{side}{f}Proximal", f"{side}{f}Intermediate", f"{side}{f}Distal"]
             ww = chain_weights(s_, lens, bn, [0.0055 * HS, 0.0045 * HS], f"{side}Hand", (0.014 * HS, 0.007 * HS))
@@ -795,6 +797,14 @@ def build_hand(side):
         g[E[:, 0][grow[E[:, 1]]]] = True
         grow |= g
     M = smooth_field(M, E, grow, 6, 0.5)
+    # 親指の付け根（母指球・水かき）は広くならす（回したときに皮膚が折れないように）
+    th = [keys.index(f"{side}Thumb{x}") for x in ("Metacarpal", "Proximal")]
+    zone = (M[:, th].sum(1) > 0.01) & (M[:, th[1]] < 0.5)
+    for _ in range(3):
+        g = np.zeros(len(V), bool)
+        g[E[:, 0][zone[E[:, 1]]]] = True
+        zone |= g
+    M = smooth_field(M, E, zone, 14, 0.5)
     # 手首の筒: 前腕 → 手（切り口の近くは元の体の重みへ寄せる）
     u = V[:, 0]
     w_hand_stub = smoothstep(-0.016 * HS, 0.006 * HS, u)

@@ -3,11 +3,11 @@ import { msg } from "@lingui/core/macro"
 import { Quaternion, Vector3 } from "three"
 
 /**
- * 3Dスタジオの人物の手（指の曲げ・開き・手首）と足首のポーズ（数字と回転だけ。描画はしない）
+ * 3Dスタジオの人物の手（指の関節・開き・親指・手首）と足（足首・足指）のポーズ（数字と回転だけ。描画はしない）
  *
  * 指のボーンは VRM 1.0 と同じ名前（thumbMetacarpal / thumbProximal / thumbDistal、
  * index・middle・ring・little は Proximal / Intermediate / Distal）。
- * VRM の正規化したボーンと同じく、T ポーズで回転 0・軸は世界の軸（手のひらは下 -Y、人物の左が +X）。
+ * VRM の正規化したボーンと同じく、T ポーズで回転 0・軸は世界の軸（手のひらは下 -Y、人物の左が +X、親指は前 +Z）。
  */
 
 export type StudioFingerName = "thumb" | "index" | "middle" | "ring" | "little"
@@ -38,12 +38,19 @@ export type StudioWristRotation = {
   roll: number
 }
 
+/** 指の 3 つの関節の角度（度。曲げ 1 のとき）。親指は [付け根を指の側へ寄せる, MP, IP] */
+export type StudioFingerBend = [number, number, number]
+
 export type StudioHandPose = {
   preset: StudioHandPresetId | "custom"
-  /** 指ごとの曲げ（0 伸ばす 〜 1 握る） */
+  /** 指ごとの曲げ（0 伸ばす 〜 1 握る。関節ごとの角度は bend × curl） */
   curl: Record<StudioFingerName, number>
   /** 指の開き（0 閉じる 〜 1 開く） */
   spread: number
+  /** 親指を手のひらの前へ回して指と向き合わせる（0 横 〜 1 向き合う） */
+  thumbOpposition: number
+  /** 関節ごとの曲がり方（プリセットが決める。曲げのスライダーはこの形のまま曲げの量だけ変える） */
+  bend: Record<StudioFingerName, StudioFingerBend>
   wrist: StudioWristRotation
 }
 
@@ -51,8 +58,10 @@ export type StudioHandPose = {
 export type StudioToePose = {
   /** 指ごとの曲げ（親指 → 小指。-1 反らす 〜 0 まっすぐ 〜 1 曲げる） */
   curl: [number, number, number, number, number]
-  /** 開き（0 閉じる 〜 1 開く） */
+  /** 開き（-1 閉じる 〜 0 ふつう 〜 1 開く） */
   spread: number
+  /** つま先全体を付け根（足指の付け根の線）で曲げる（-1 反らす 〜 1 曲げる）。前のシーンには無い */
+  ball?: number
 }
 
 export type StudioHands = {
@@ -83,44 +92,129 @@ const curl = (
   little: number,
 ): Record<StudioFingerName, number> => ({ thumb, index, middle, ring, little })
 
+/** 曲げ 1 のときの関節の角度（度）: 付け根（MP）・中（PIP）・先（DIP） */
+const defaultBend: Record<StudioFingerName, StudioFingerBend> = {
+  thumb: [15, 35, 45],
+  index: [72, 92, 58],
+  middle: [74, 94, 58],
+  ring: [76, 94, 58],
+  little: [78, 92, 56],
+}
+
+/** 握りこぶし（MP 85〜90°、PIP 100°、DIP 65°） */
+const fistBend: Record<StudioFingerName, StudioFingerBend> = {
+  thumb: [0, 25, 50],
+  index: [84, 102, 62],
+  middle: [88, 104, 64],
+  ring: [90, 104, 64],
+  little: [92, 100, 62],
+}
+
 export const studioHandPresets: {
   id: StudioHandPresetId
   label: MessageDescriptor
   curl: Record<StudioFingerName, number>
   spread: number
+  thumbOpposition: number
+  bend?: Partial<Record<StudioFingerName, StudioFingerBend>>
 }[] = [
   {
     id: "relax",
     label: msg`リラックス`,
-    curl: curl(0.25, 0.25, 0.32, 0.4, 0.48),
-    spread: 0.35,
+    curl: curl(0.3, 0.22, 0.28, 0.34, 0.42),
+    spread: 0.4,
+    thumbOpposition: 0.3,
+    bend: {
+      thumb: [10, 25, 30],
+      index: [45, 60, 35],
+      middle: [48, 62, 36],
+      ring: [50, 62, 36],
+      little: [52, 60, 34],
+    },
   },
-  { id: "open", label: msg`開く`, curl: curl(0, 0, 0, 0, 0), spread: 0.85 },
-  { id: "fist", label: msg`握る`, curl: curl(0.85, 1, 1, 1, 1), spread: 0.15 },
-  { id: "peace", label: msg`ピース`, curl: curl(0.9, 0, 0, 1, 1), spread: 1 },
+  {
+    id: "open",
+    label: msg`開く`,
+    curl: curl(0, 0, 0, 0, 0),
+    spread: 0.9,
+    thumbOpposition: 0,
+  },
+  {
+    id: "fist",
+    label: msg`握る`,
+    curl: curl(1, 1, 1, 1, 1),
+    spread: 0.3,
+    thumbOpposition: 0.4,
+    bend: fistBend,
+  },
+  // 人さし指と中指を伸ばして V に開き、薬指・小指を握って親指で押さえる
+  {
+    id: "peace",
+    label: msg`ピース`,
+    curl: curl(1, 0, 0, 1, 1),
+    spread: 1,
+    thumbOpposition: 0.55,
+    bend: { ...fistBend, thumb: [12, 30, 45] },
+  },
+  // 人さし指だけ伸ばし、ほかは握って親指を中指に添える
   {
     id: "point",
     label: msg`指さし`,
-    curl: curl(0.85, 0, 1, 1, 1),
-    spread: 0.3,
+    curl: curl(1, 0, 1, 1, 1),
+    spread: 0.35,
+    thumbOpposition: 0.4,
+    bend: fistBend,
   },
-  { id: "closed", label: msg`閉じる`, curl: curl(0.1, 0, 0, 0, 0), spread: 0 },
+  {
+    id: "closed",
+    label: msg`閉じる`,
+    curl: curl(0.15, 0, 0, 0, 0),
+    spread: 0,
+    thumbOpposition: 0.1,
+  },
+  // 親指と人さし指の先を合わせて円にし、ほかの 3 本は少し開いて伸ばす
   {
     id: "ok",
     label: msg`OK`,
-    curl: curl(0.55, 0.62, 0.08, 0.12, 0.18),
-    spread: 0.7,
+    curl: curl(1, 1, 0.1, 0.14, 0.2),
+    spread: 0.75,
+    thumbOpposition: 1,
+    bend: {
+      thumb: [0, 15, 15],
+      index: [40, 62, 40],
+      middle: [30, 30, 15],
+      ring: [30, 30, 15],
+      little: [30, 30, 15],
+    },
   },
   // 両手を合わせてハートを作るときの片手の形（指を軽く曲げてそろえ、親指は下へ）
   {
     id: "heart",
     label: msg`ハート`,
-    curl: curl(0.15, 0.55, 0.55, 0.55, 0.55),
+    curl: curl(0.4, 0.55, 0.55, 0.55, 0.55),
     spread: 0.05,
+    thumbOpposition: 0,
+    bend: {
+      thumb: [-10, 20, 20],
+      index: [55, 70, 40],
+      middle: [55, 70, 40],
+      ring: [55, 70, 40],
+      little: [55, 70, 40],
+    },
   },
 ]
 
 const zeroWrist = (): StudioWristRotation => ({ pitch: 0, yaw: 0, roll: 0 })
+
+const presetBend = (
+  item: (typeof studioHandPresets)[number] | undefined,
+): Record<StudioFingerName, StudioFingerBend> =>
+  Object.fromEntries(
+    studioFingerNames.map((name) => [
+      name,
+      [...(item?.bend?.[name] ?? defaultBend[name])],
+    ]),
+  ) as Record<StudioFingerName, StudioFingerBend>
 
 export const createHandPose = (
   preset: StudioHandPresetId = "relax",
@@ -132,6 +226,8 @@ export const createHandPose = (
     preset: item.id,
     curl: { ...item.curl },
     spread: item.spread,
+    thumbOpposition: item.thumbOpposition,
+    bend: presetBend(item),
     wrist: zeroWrist(),
   }
 }
@@ -139,6 +235,7 @@ export const createHandPose = (
 export const createToePose = (): StudioToePose => ({
   curl: [0, 0, 0, 0, 0],
   spread: 0,
+  ball: 0,
 })
 
 export const createDefaultHands = (): StudioHands => ({
@@ -150,27 +247,40 @@ export const createDefaultHands = (): StudioHands => ({
   rightToes: createToePose(),
 })
 
-/** 足指のプリセット */
+/** 足指のプリセット（ankle があれば足首も変える） */
 export const studioToePresets: {
-  id: "straight" | "curl" | "lift" | "spread"
+  id: "straight" | "curl" | "spread" | "close" | "lift" | "pointe"
   label: MessageDescriptor
   toes: StudioToePose
+  ankle?: StudioWristRotation
 }[] = [
-  { id: "straight", label: msg`まっすぐ`, toes: createToePose() },
+  { id: "straight", label: msg`伸ばす`, toes: createToePose() },
   {
     id: "curl",
     label: msg`曲げる`,
-    toes: { curl: [1, 1, 1, 1, 1], spread: 0 },
-  },
-  {
-    id: "lift",
-    label: msg`反らす`,
-    toes: { curl: [-1, -0.8, -0.7, -0.6, -0.5], spread: 0.3 },
+    toes: { curl: [1, 1, 1, 1, 1], spread: -0.2, ball: 0.3 },
   },
   {
     id: "spread",
     label: msg`開く`,
-    toes: { curl: [0, 0, 0, 0, 0], spread: 1 },
+    toes: { curl: [-0.15, 0, 0, 0, 0], spread: 1, ball: -0.1 },
+  },
+  {
+    id: "close",
+    label: msg`閉じる`,
+    toes: { curl: [0, 0, 0, 0, 0], spread: -1, ball: 0 },
+  },
+  {
+    id: "lift",
+    label: msg`反らす`,
+    toes: { curl: [-1, -0.8, -0.7, -0.6, -0.5], spread: 0.3, ball: -0.5 },
+  },
+  // バレエのようにつま先まで伸ばす（足首を下げ、足指は少し曲げる）
+  {
+    id: "pointe",
+    label: msg`つま先を伸ばす`,
+    toes: { curl: [0.25, 0.3, 0.3, 0.3, 0.3], spread: 0, ball: 0.35 },
+    ankle: { pitch: 60, yaw: 0, roll: 0 },
   },
 ]
 
@@ -227,6 +337,13 @@ const normalizeHand = (value: unknown): StudioHandPose => {
   const preset = studioHandPresets.some((item) => item.id === record.preset)
     ? (record.preset as StudioHandPresetId)
     : "custom"
+  // 前のシーンには親指の向き・関節の形が無い: プリセットの値（自由な形なら標準）
+  const item = studioHandPresets.find((entry) => entry.id === preset)
+  const fallbackBend = presetBend(item)
+  const bendRecord =
+    typeof record.bend === "object" && record.bend !== null
+      ? (record.bend as Record<string, unknown>)
+      : {}
   return {
     preset,
     curl: Object.fromEntries(
@@ -236,6 +353,25 @@ const normalizeHand = (value: unknown): StudioHandPose => {
       ]),
     ) as Record<StudioFingerName, number>,
     spread: clamp(record.spread, 0, 1, base.spread),
+    thumbOpposition: clamp(
+      record.thumbOpposition,
+      0,
+      1,
+      item?.thumbOpposition ?? 0.3,
+    ),
+    bend: Object.fromEntries(
+      studioFingerNames.map((name) => {
+        const list = Array.isArray(bendRecord[name])
+          ? (bendRecord[name] as unknown[])
+          : []
+        return [
+          name,
+          [0, 1, 2].map((i) =>
+            clamp(list[i], -30, 120, fallbackBend[name][i]),
+          ) as StudioFingerBend,
+        ]
+      }),
+    ) as Record<StudioFingerName, StudioFingerBend>,
     wrist: normalizeWrist(record.wrist),
   }
 }
@@ -250,7 +386,8 @@ const normalizeToes = (value: unknown): StudioToePose => {
     curl: [0, 1, 2, 3, 4].map((i) =>
       clamp(list[i], -1, 1, 0),
     ) as StudioToePose["curl"],
-    spread: clamp(record.spread, 0, 1, 0),
+    spread: clamp(record.spread, -1, 1, 0),
+    ball: clamp(record.ball, -1, 1, 0),
   }
 }
 
@@ -301,25 +438,52 @@ export const studioFingerBoneNames = (["left", "right"] as const).flatMap(
     studioFingerNames.flatMap((finger) => toFingerBoneNames(side, finger)),
 )
 
-/** 曲げる角度（度）: 付け根・中・先 */
-const curlAngles: Record<StudioFingerName, [number, number, number]> = {
-  thumb: [15, 40, 50],
-  index: [72, 92, 58],
-  middle: [74, 92, 58],
-  ring: [76, 92, 58],
-  little: [78, 92, 58],
-}
-
-/** 開いたときの付け根の向き（度。+ が親指の側） */
-const spreadAngles: Record<StudioFingerName, number> = {
-  thumb: 18,
-  index: 9,
-  middle: 1,
-  ring: -7,
-  little: -15,
+/** 開き（度。spread 0.35 が T ポーズの形、+ が親指の側） */
+const spreadRange: Record<Exclude<StudioFingerName, "thumb">, number> = {
+  index: 16,
+  middle: 2,
+  ring: -12,
+  little: -24,
 }
 
 const palmNormal = new Vector3(0, -1, 0)
+const up = new Vector3(0, 1, 0)
+/** 親指の腹の向き（T ポーズ。手のひらの側と指の側の間）。左右とも同じ */
+const thumbPadHint = new Vector3(0, -0.5, -1)
+
+/** 曲げる軸: 指の向きから腹の向きへ回す軸 */
+const flexAxis = (direction: Vector3, pad: Vector3) => {
+  const p = pad
+    .clone()
+    .sub(direction.clone().multiplyScalar(direction.dot(pad)))
+    .normalize()
+  return direction.clone().cross(p).normalize()
+}
+
+/**
+ * 親指の付け根（CMC）の回転: 腹を指へ向けて回し（回内）、手のひらの前へ出し（掌側外転）、指の側へ寄せる（内転）
+ * @param s 左 1・右 -1
+ */
+const thumbBaseRotation = (
+  direction: Vector3,
+  s: number,
+  opposition: number,
+  adduction: number,
+) => {
+  const roll = new Quaternion().setFromAxisAngle(
+    direction,
+    s * 35 * opposition * deg,
+  )
+  const abduct = new Quaternion().setFromAxisAngle(
+    direction.clone().cross(palmNormal).normalize(),
+    20 * opposition * deg,
+  )
+  const add = new Quaternion().setFromAxisAngle(
+    up,
+    s * (15 * opposition + adduction) * deg,
+  )
+  return add.multiply(abduct).multiply(roll)
+}
 
 /**
  * 指のボーンの回転（親のボーンに対する回転）。
@@ -336,24 +500,40 @@ export const toFingerRotations = (
     for (const finger of studioFingerNames) {
       const names = toFingerBoneNames(side, finger)
       const c = hand.curl[finger]
+      const bend = hand.bend?.[finger] ?? defaultBend[finger]
       names.forEach((name, index) => {
         const direction = directions.get(name)
         if (direction === undefined) return
+        if (finger === "thumb") {
+          if (index === 0) {
+            result.set(
+              name,
+              thumbBaseRotation(
+                direction,
+                s,
+                hand.thumbOpposition ?? 0.3,
+                bend[0] * c,
+              ),
+            )
+            return
+          }
+          result.set(
+            name,
+            new Quaternion().setFromAxisAngle(
+              flexAxis(direction, thumbPadHint),
+              bend[index] * c * deg,
+            ),
+          )
+          return
+        }
         // 手のひらの側へ曲げる軸（指の向き × 手のひらの向き）
         const axis = direction.clone().cross(palmNormal).normalize()
-        const q = new Quaternion().setFromAxisAngle(
-          axis,
-          curlAngles[finger][index] * c * deg,
-        )
+        const q = new Quaternion().setFromAxisAngle(axis, bend[index] * c * deg)
         if (index === 0) {
-          // 開き（手のひらの向きの軸で回す）。親指は握ると手のひらの前へ寄せる
-          const spread =
-            finger === "thumb"
-              ? spreadAngles.thumb * (hand.spread - 0.4) - 50 * c
-              : spreadAngles[finger] * (hand.spread * 1.6 - 0.3)
+          // 開き（手のひらの向きの軸で回す）
           const qs = new Quaternion().setFromAxisAngle(
-            new Vector3(0, 1, 0),
-            -s * spread * deg,
+            up,
+            -s * spreadRange[finger] * (hand.spread - 0.35) * deg,
           )
           q.premultiply(qs)
         }
@@ -408,40 +588,55 @@ export const toAnkleRotation = (
   return yaw.multiply(pitch).multiply(roll)
 }
 
-/** 足指のボーンの名前（独自。1 が親指、関節は付け根・先の 2 つ） */
-export const toToeBoneNames = (side: "left" | "right", toe: number) => [
-  `${side}Toe${toe}Proximal`,
-  `${side}Toe${toe}Distal`,
-]
+/**
+ * 足指のボーンの名前（独自。1 が親指）。親指は付け根・先の 2 つ、ほかは付け根・中・先の 3 つ
+ * （前の人形 v2 は 2 つだけ。無いボーンは飛ばす）
+ */
+export const toToeBoneNames = (side: "left" | "right", toe: number) =>
+  toe === 1
+    ? [`${side}Toe1Proximal`, `${side}Toe1Distal`]
+    : [
+        `${side}Toe${toe}Proximal`,
+        `${side}Toe${toe}Intermediate`,
+        `${side}Toe${toe}Distal`,
+      ]
+
+/** 足指の関節の角度（度）: 曲げるとき・反らすとき */
+const toeFlex = { big: [32, 48], small: [28, 52, 36] }
+const toeExtend = { big: [-48, -8], small: [-45, -6, -4] }
+/** 開き（度、+ が外。親指は内へ、小指は外へ）。閉じるときは半分 */
+const toeSpread = [-13, -4, 2, 8, 15]
 
 /**
  * 足指のボーンの回転（親のボーンに対する回転）。足指は T ポーズで +Z を向く。
- * 曲げは +X まわり（指先が下へ）、開きは Y まわり（親指は内へ、小指は外へ）
+ * 曲げは +X まわり（指先が下へ）、開きは Y まわり（親指は内へ、小指は外へ）。つま先全体は leftToes を回す
  */
 export const toToeRotations = (hands: StudioHands): Map<string, Quaternion> => {
   const result = new Map<string, Quaternion>()
+  const xAxis = new Vector3(1, 0, 0)
   for (const side of ["left", "right"] as const) {
     const toes = side === "left" ? hands.leftToes : hands.rightToes
     const s = side === "left" ? 1 : -1
     toes.curl.forEach((c, i) => {
-      const [proximal, distal] = toToeBoneNames(side, i + 1)
-      const bend = new Quaternion().setFromAxisAngle(
-        new Vector3(1, 0, 0),
-        (c >= 0 ? 40 : 35) * c * deg,
-      )
-      const spread = new Quaternion().setFromAxisAngle(
-        new Vector3(0, 1, 0),
-        s * toes.spread * (i - 2) * 7 * deg,
-      )
-      result.set(proximal, spread.multiply(bend))
-      result.set(
-        distal,
-        new Quaternion().setFromAxisAngle(
-          new Vector3(1, 0, 0),
-          (c >= 0 ? 45 : 10) * c * deg,
-        ),
-      )
+      const names = toToeBoneNames(side, i + 1)
+      const flex = i === 0 ? toeFlex.big : toeFlex.small
+      const extend = i === 0 ? toeExtend.big : toeExtend.small
+      const angles = (c >= 0 ? flex : extend).map((a) => a * Math.abs(c))
+      const open = toes.spread * (toes.spread < 0 ? 0.5 : 1) * toeSpread[i]
+      names.forEach((name, j) => {
+        const bend = new Quaternion().setFromAxisAngle(xAxis, angles[j] * deg)
+        if (j === 0) {
+          const spread = new Quaternion().setFromAxisAngle(up, s * open * deg)
+          result.set(name, spread.multiply(bend))
+        } else {
+          result.set(name, bend)
+        }
+      })
     })
+    result.set(
+      `${side}Toes`,
+      new Quaternion().setFromAxisAngle(xAxis, (toes.ball ?? 0) * 40 * deg),
+    )
   }
   return result
 }
