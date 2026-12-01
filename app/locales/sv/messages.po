@@ -5185,6 +5185,7 @@ msgstr "Svart hår bob"
 msgid "なし"
 msgstr "Ingen"
 
+#: app/routes/($lang).generation_.studio/components/studio-camera-controls.tsx
 #: app/routes/($lang).generation_.studio/components/studio-camera-panel.tsx
 msgid "右"
 msgstr "Höger"
@@ -9420,6 +9421,7 @@ msgid "{name}さんは実績を {unlockedCount} 個達成しています。投�
 msgstr "{name} har låst upp {unlockedCount} prestationer. Samla märken genom att publicera, gilla och logga in varje dag"
 
 #: app/components/work/work-viewer-dialog.tsx
+#: app/routes/($lang).generation_.studio/components/studio-camera-controls.tsx
 #: app/routes/($lang).generation_.studio/components/studio-camera-panel.tsx
 msgid "前"
 msgstr "Föregående"
@@ -12735,6 +12737,7 @@ msgstr "Välj en modell"
 msgid "作業中"
 msgstr "Jobbar"
 
+#: app/routes/($lang).generation_.studio/components/studio-camera-controls.tsx
 #: app/routes/($lang).generation_.studio/components/studio-camera-panel.tsx
 msgid "後"
 msgstr "Bak"
@@ -16268,6 +16271,10 @@ msgstr "Ändra bild med AI (kostar 50 mynt)"
 #: app/routes/($lang).settings.points/components/support-ranking-section.tsx
 msgid "推しポイント・貢献度"
 msgstr "Stöd- & bidragspoäng"
+
+#: app/routes/($lang).generation_.studio/components/studio-camera-controls.tsx
+msgid "上下の角度"
+msgstr "Vertikal vinkel"
 
 #: app/routes/($lang)._main.posts.$post._index/components/work-comment-premium-result-dialog.tsx
 msgid "購入内容を反映しています。残高を更新中です。"
@@ -29553,6 +29560,7 @@ msgstr "Inga publicerade verk ännu. Publicera verk först för att skapa en ser
 msgid "ぴくたーちゃんと話そう"
 msgstr "Chatta med Pictor-chan"
 
+#: app/routes/($lang).generation_.studio/components/studio-camera-controls.tsx
 #: app/routes/($lang).generation_.studio/components/studio-camera-panel.tsx
 msgid "左"
 msgstr "Vänster"
@@ -31371,6 +31379,12 @@ msgstr "Ingen har gett förslag än. Nu har du chansen!"
 msgctxt "Ranking"
 msgid "ランキング"
 msgstr "Topplista"
+
+#. placeholder {0}: dirLabels[direction]
+#. placeholder {1}: Math.round(normalize(camera.azimuth))
+#: app/routes/($lang).generation_.studio/components/studio-camera-controls.tsx
+msgid "{0}から見ています（{1}°）"
+msgstr "Visas från {0} ({1}°)"
 
 #: app/routes/($lang)._main.help._index/components/help-sections.ts
 msgid "年齢区分は 全年齢・R15・R18・R18G から選びます。迷ったら厳しいほうを選んでください。"
@@ -35455,6 +35469,7 @@ msgstr "Historikdetaljer"
 msgid "ロビーでみんなとチャット"
 msgstr "Chatta med alla i lobbyn"
 
+#: app/routes/($lang).generation_.studio/components/studio-camera-controls.tsx
 #: app/routes/($lang).generation_.studio/components/studio-camera-panel.tsx
 msgid "下"
 msgstr "Botten"

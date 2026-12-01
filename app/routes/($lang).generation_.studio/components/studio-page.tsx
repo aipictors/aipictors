@@ -1505,6 +1505,11 @@ function StudioWorkspace() {
         onChange={(camera) => changeCamera(camera)}
         onFit={fitCamera}
         isCompact={!isDesktop}
+        focus={(() => {
+          if (selected?.kind !== "person") return null
+          const p = selected.transform.position
+          return { x: p.x, y: p.y + selected.height * 0.55, z: p.z }
+        })()}
       />
       {isFloatingVisible && anchor !== null && selected !== null && (
         <StudioFloatingToolbar

@@ -5185,6 +5185,7 @@ msgstr "Tóc đen cắt bob"
 msgid "なし"
 msgstr "Không"
 
+#: app/routes/($lang).generation_.studio/components/studio-camera-controls.tsx
 #: app/routes/($lang).generation_.studio/components/studio-camera-panel.tsx
 msgid "右"
 msgstr "Phải"
@@ -9420,6 +9421,7 @@ msgid "{name}さんは実績を {unlockedCount} 個達成しています。投�
 msgstr "{name} đã đạt được {unlockedCount} thành tích. Hãy thu thập huy hiệu bằng cách đăng bài, thích và đăng nhập mỗi ngày"
 
 #: app/components/work/work-viewer-dialog.tsx
+#: app/routes/($lang).generation_.studio/components/studio-camera-controls.tsx
 #: app/routes/($lang).generation_.studio/components/studio-camera-panel.tsx
 msgid "前"
 msgstr "Trước"
@@ -12735,6 +12737,7 @@ msgstr "Chọn mô hình"
 msgid "作業中"
 msgstr "Đang xử lý"
 
+#: app/routes/($lang).generation_.studio/components/studio-camera-controls.tsx
 #: app/routes/($lang).generation_.studio/components/studio-camera-panel.tsx
 msgid "後"
 msgstr "Sau"
@@ -16268,6 +16271,10 @@ msgstr "Chỉnh sửa ảnh bằng AI (tiêu thụ 50 xu)"
 #: app/routes/($lang).settings.points/components/support-ranking-section.tsx
 msgid "推しポイント・貢献度"
 msgstr "Điểm ủng hộ & Mức độ đóng góp"
+
+#: app/routes/($lang).generation_.studio/components/studio-camera-controls.tsx
+msgid "上下の角度"
+msgstr "Góc dọc"
 
 #: app/routes/($lang)._main.posts.$post._index/components/work-comment-premium-result-dialog.tsx
 msgid "購入内容を反映しています。残高を更新中です。"
@@ -29553,6 +29560,7 @@ msgstr "Chưa có tác phẩm nào. Hãy đăng tác phẩm để tạo series."
 msgid "ぴくたーちゃんと話そう"
 msgstr "Trò chuyện cùng Pictor-chan"
 
+#: app/routes/($lang).generation_.studio/components/studio-camera-controls.tsx
 #: app/routes/($lang).generation_.studio/components/studio-camera-panel.tsx
 msgid "左"
 msgstr "Trái"
@@ -31371,6 +31379,12 @@ msgstr "Chưa có ai đề xuất. Cơ hội của bạn đây!"
 msgctxt "Ranking"
 msgid "ランキング"
 msgstr "Bảng xếp hạng"
+
+#. placeholder {0}: dirLabels[direction]
+#. placeholder {1}: Math.round(normalize(camera.azimuth))
+#: app/routes/($lang).generation_.studio/components/studio-camera-controls.tsx
+msgid "{0}から見ています（{1}°）"
+msgstr "Đang xem từ {0} ({1}°)"
 
 #: app/routes/($lang)._main.help._index/components/help-sections.ts
 msgid "年齢区分は 全年齢・R15・R18・R18G から選びます。迷ったら厳しいほうを選んでください。"
@@ -35455,6 +35469,7 @@ msgstr "Chi tiết lịch sử"
 msgid "ロビーでみんなとチャット"
 msgstr "Trò chuyện với mọi người trong sảnh"
 
+#: app/routes/($lang).generation_.studio/components/studio-camera-controls.tsx
 #: app/routes/($lang).generation_.studio/components/studio-camera-panel.tsx
 msgid "下"
 msgstr "Dưới"

@@ -5184,6 +5184,7 @@ msgstr "ब्लैक हेयर बॉब"
 msgid "なし"
 msgstr "कोई नहीं"
 
+#: app/routes/($lang).generation_.studio/components/studio-camera-controls.tsx
 #: app/routes/($lang).generation_.studio/components/studio-camera-panel.tsx
 msgid "右"
 msgstr "दाएँ"
@@ -9419,6 +9420,7 @@ msgid "{name}さんは実績を {unlockedCount} 個達成しています。投�
 msgstr "{name} ने {unlockedCount} उपलब्धियाँ हासिल की हैं। पोस्ट करके, लाइक करके और रोज़ लॉग इन करके बैज इकट्ठा करें"
 
 #: app/components/work/work-viewer-dialog.tsx
+#: app/routes/($lang).generation_.studio/components/studio-camera-controls.tsx
 #: app/routes/($lang).generation_.studio/components/studio-camera-panel.tsx
 msgid "前"
 msgstr "पिछला"
@@ -12734,6 +12736,7 @@ msgstr "एक मॉडल चुनें"
 msgid "作業中"
 msgstr "काम कर रहे हैं"
 
+#: app/routes/($lang).generation_.studio/components/studio-camera-controls.tsx
 #: app/routes/($lang).generation_.studio/components/studio-camera-panel.tsx
 msgid "後"
 msgstr "पीछे"
@@ -16266,6 +16269,10 @@ msgstr "AI से इमेज में बदलाव करें (50 कॉ
 #: app/routes/($lang).settings.points/components/support-ranking-section.tsx
 msgid "推しポイント・貢献度"
 msgstr "सपोर्ट और योगदान पॉइंट्स"
+
+#: app/routes/($lang).generation_.studio/components/studio-camera-controls.tsx
+msgid "上下の角度"
+msgstr "लंबवत कोण"
 
 #: app/routes/($lang)._main.posts.$post._index/components/work-comment-premium-result-dialog.tsx
 msgid "購入内容を反映しています。残高を更新中です。"
@@ -29551,6 +29558,7 @@ msgstr "अभी तक कोई कृति नहीं। सीरीज�
 msgid "ぴくたーちゃんと話そう"
 msgstr "Pictor-chan से चैट करें"
 
+#: app/routes/($lang).generation_.studio/components/studio-camera-controls.tsx
 #: app/routes/($lang).generation_.studio/components/studio-camera-panel.tsx
 msgid "左"
 msgstr "बायां"
@@ -31369,6 +31377,12 @@ msgstr "अभी तक किसी ने प्रस्ताव नही�
 msgctxt "Ranking"
 msgid "ランキング"
 msgstr "रैंकिंग"
+
+#. placeholder {0}: dirLabels[direction]
+#. placeholder {1}: Math.round(normalize(camera.azimuth))
+#: app/routes/($lang).generation_.studio/components/studio-camera-controls.tsx
+msgid "{0}から見ています（{1}°）"
+msgstr "{0} से देख रहे हैं ({1}°)"
 
 #: app/routes/($lang)._main.help._index/components/help-sections.ts
 msgid "年齢区分は 全年齢・R15・R18・R18G から選びます。迷ったら厳しいほうを選んでください。"
@@ -35453,6 +35467,7 @@ msgstr "हिस्ट्री विवरण"
 msgid "ロビーでみんなとチャット"
 msgstr "लॉबी में सबके साथ चैट करें"
 
+#: app/routes/($lang).generation_.studio/components/studio-camera-controls.tsx
 #: app/routes/($lang).generation_.studio/components/studio-camera-panel.tsx
 msgid "下"
 msgstr "नीचे"

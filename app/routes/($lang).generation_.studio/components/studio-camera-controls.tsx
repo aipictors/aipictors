@@ -10,6 +10,7 @@ import {
   ScanIcon,
   XIcon,
 } from "lucide-react"
+import { useRef } from "react"
 import { useLocalStorage } from "usehooks-ts"
 import { cn } from "~/lib/utils"
 import {
@@ -22,6 +23,132 @@ type Props = {
   onChange: (camera: Partial<StudioCamera>) => void
   onFit: () => void
   isCompact?: boolean
+  /** 回る中心（選択中の人物。なければ今の注視点のまま） */
+  focus?: { x: number; y: number; z: number } | null
+}
+
+const normalize = (value: number) => ((((value + 180) % 360) + 360) % 360) - 180
+
+/** 向きの名前（人物の前・右・後・左のどちら側から見ているか） */
+const directionOf = (azimuth: number) => {
+  const a = normalize(azimuth)
+  if (Math.abs(a) <= 45) return "front"
+  if (Math.abs(a) >= 135) return "back"
+  return a < 0 ? "right" : "left"
+}
+
+/** ボタンを押している間、連続で動かす */
+const useHold = (action: () => void) => {
+  const actionRef = useRef(action)
+  actionRef.current = action
+  const timer = useRef<number | null>(null)
+  const stop = () => {
+    if (timer.current !== null) window.clearInterval(timer.current)
+    timer.current = null
+  }
+  return {
+    onPointerDown: () => {
+      actionRef.current()
+      stop()
+      timer.current = window.setInterval(() => actionRef.current(), 90)
+    },
+    onPointerUp: stop,
+    onPointerLeave: stop,
+    onPointerCancel: stop,
+    onKeyDown: (event: React.KeyboardEvent) => {
+      if (event.key === "Enter" || event.key === " ") actionRef.current()
+    },
+  }
+}
+
+/**
+ * 水平 360° のダイヤル（真上から見た図。人物が中心で、カメラの位置の点をドラッグして一周できる）
+ */
+function StudioAzimuthDial(props: {
+  azimuth: number
+  size: number
+  labels: Record<"front" | "right" | "back" | "left", string>
+  onChange: (azimuth: number) => void
+}) {
+  const { size } = props
+  const c = size / 2
+  const r = c - 10
+  const a = (props.azimuth * Math.PI) / 180
+  const handle = { x: c + Math.sin(a) * r, y: c + Math.cos(a) * r }
+  const dragging = useRef(false)
+  const setFromPointer = (event: React.PointerEvent<SVGSVGElement>) => {
+    const box = event.currentTarget.getBoundingClientRect()
+    const dx = event.clientX - box.left - box.width / 2
+    const dy = event.clientY - box.top - box.height / 2
+    props.onChange(Math.round((Math.atan2(dx, dy) * 180) / Math.PI))
+  }
+  const ticks = Array.from({ length: 24 }, (_, i) => i * 15)
+  const direction = directionOf(props.azimuth)
+  return (
+    <svg
+      width={size}
+      height={size}
+      className="pointer-events-auto touch-none select-none rounded-full bg-black/55 backdrop-blur"
+      role="slider"
+      aria-label={props.labels[direction]}
+      aria-valuemin={-180}
+      aria-valuemax={180}
+      aria-valuenow={Math.round(normalize(props.azimuth))}
+      tabIndex={0}
+      onKeyDown={(event) => {
+        if (event.key === "ArrowLeft") props.onChange(props.azimuth + 5)
+        if (event.key === "ArrowRight") props.onChange(props.azimuth - 5)
+      }}
+      onPointerDown={(event) => {
+        dragging.current = true
+        event.currentTarget.setPointerCapture(event.pointerId)
+        setFromPointer(event)
+      }}
+      onPointerMove={(event) => dragging.current && setFromPointer(event)}
+      onPointerUp={() => {
+        dragging.current = false
+      }}
+      onPointerCancel={() => {
+        dragging.current = false
+      }}
+      data-testid="studio-azimuth-dial"
+    >
+      <circle cx={c} cy={c} r={r} fill="none" stroke="white" strokeOpacity={0.5} />
+      {ticks.map((deg) => {
+        const t = (deg * Math.PI) / 180
+        const major = deg % 90 === 0
+        const r2 = r - (major ? 7 : 4)
+        return (
+          <line
+            key={deg}
+            x1={c + Math.sin(t) * r}
+            y1={c + Math.cos(t) * r}
+            x2={c + Math.sin(t) * r2}
+            y2={c + Math.cos(t) * r2}
+            stroke="white"
+            strokeOpacity={major ? 0.9 : 0.4}
+          />
+        )
+      })}
+      {/* 人物（真上から見た印。前＝下） */}
+      <circle cx={c} cy={c} r={7} fill="#e879f9" />
+      <path d={`M${c - 4} ${c + 8} L${c} ${c + 14} L${c + 4} ${c + 8}Z`} fill="#e879f9" />
+      <text x={c} y={c + r - 12} textAnchor="middle" fontSize={9} fill="white">
+        {props.labels.front}
+      </text>
+      <text x={c} y={c - r + 18} textAnchor="middle" fontSize={9} fill="white">
+        {props.labels.back}
+      </text>
+      <text x={c - r + 11} y={c + 3} textAnchor="middle" fontSize={9} fill="white">
+        {props.labels.right}
+      </text>
+      <text x={c + r - 11} y={c + 3} textAnchor="middle" fontSize={9} fill="white">
+        {props.labels.left}
+      </text>
+      <line x1={c} y1={c} x2={handle.x} y2={handle.y} stroke="#e879f9" strokeOpacity={0.6} />
+      <circle cx={handle.x} cy={handle.y} r={7} fill="#fff" stroke="#d946ef" strokeWidth={3} />
+    </svg>
+  )
 }
 
 /** カメラの角度を、ビューポートの隅から 1 タップで変える（左右 15°・上下 10°・ズーム 15%） */
@@ -31,7 +158,7 @@ export const studioCameraNudges = {
   zoom: 1.15,
 } as const
 
-const clampElevation = (value: number) => Math.max(-80, Math.min(89, value))
+const clampElevation = (value: number) => Math.max(-60, Math.min(80, value))
 const clampDistance = (value: number) => Math.max(0.5, Math.min(30, value))
 
 const quickPresets: { id: string; camera: Partial<StudioCamera> }[] = [
@@ -56,6 +183,20 @@ export function StudioCameraControls(props: Props) {
   const button =
     "flex items-center justify-center rounded-full bg-black/55 text-white backdrop-blur hover:bg-black/75 active:bg-black/85"
   const size = props.isCompact ? "size-10" : "size-9"
+  const rotate = (delta: number) =>
+    props.onChange({
+      azimuth: normalize(camera.azimuth + delta),
+      ...(props.focus ? { target: props.focus } : {}),
+    })
+  const left = useHold(() => rotate(5))
+  const right = useHold(() => rotate(-5))
+  const dirLabels = {
+    front: t`前`,
+    right: t`右`,
+    back: t`後`,
+    left: t`左`,
+  }
+  const direction = directionOf(camera.azimuth)
   const presetLabels: Record<string, string> = {
     front: t`正面`,
     side: t`横`,
@@ -89,6 +230,43 @@ export function StudioCameraControls(props: Props) {
           </button>
         </div>
       )}
+      <div className="pointer-events-auto flex flex-wrap items-center gap-2">
+        <StudioAzimuthDial
+          azimuth={camera.azimuth}
+          size={props.isCompact ? 84 : 96}
+          labels={dirLabels}
+          onChange={(azimuth) =>
+            props.onChange({
+              azimuth: normalize(azimuth),
+              ...(props.focus ? { target: props.focus } : {}),
+            })
+          }
+        />
+        <div className="flex flex-col items-center gap-1 rounded-full bg-black/55 px-1.5 py-2 text-[10px] text-white">
+          <span>{t`上`}</span>
+          <input
+            type="range"
+            min={-60}
+            max={80}
+            step={1}
+            value={camera.elevation}
+            onChange={(event) =>
+              props.onChange({ elevation: Number(event.target.value) })
+            }
+            aria-label={t`上下の角度`}
+            data-testid="studio-elevation-slider"
+            className="h-16 w-4 touch-none"
+            style={{ writingMode: "vertical-lr", direction: "rtl" }}
+          />
+          <span>{t`下`}</span>
+        </div>
+        <span
+          className="rounded-md bg-black/60 px-2 py-1 text-[11px] text-white"
+          data-testid="studio-direction-label"
+        >
+          {t`${dirLabels[direction]}から見ています（${Math.round(normalize(camera.azimuth))}°）`}
+        </span>
+      </div>
       <div className="pointer-events-auto flex flex-wrap gap-1">
         {quickPresets.map((preset) => (
           <button
@@ -126,11 +304,7 @@ export function StudioCameraControls(props: Props) {
             className={cn(button, size)}
             aria-label={t`左に回る`}
             title={t`左に回る`}
-            onClick={() =>
-              props.onChange({
-                azimuth: camera.azimuth + studioCameraNudges.azimuth,
-              })
-            }
+            {...left}
           >
             <ChevronLeftIcon className="size-5" />
           </button>
@@ -158,11 +332,7 @@ export function StudioCameraControls(props: Props) {
             className={cn(button, size)}
             aria-label={t`右に回る`}
             title={t`右に回る`}
-            onClick={() =>
-              props.onChange({
-                azimuth: camera.azimuth - studioCameraNudges.azimuth,
-              })
-            }
+            {...right}
           >
             <ChevronRightIcon className="size-5" />
           </button>

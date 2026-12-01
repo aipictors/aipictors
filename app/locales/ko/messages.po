@@ -5184,6 +5184,7 @@ msgstr "검은 머리 단발"
 msgid "なし"
 msgstr "없음"
 
+#: app/routes/($lang).generation_.studio/components/studio-camera-controls.tsx
 #: app/routes/($lang).generation_.studio/components/studio-camera-panel.tsx
 msgid "右"
 msgstr "오른쪽"
@@ -9419,6 +9420,7 @@ msgid "{name}さんは実績を {unlockedCount} 個達成しています。投�
 msgstr "{name}님은 업적을 {unlockedCount}개 달성했어요. 게시·좋아요·매일 로그인으로 배지를 모아보세요"
 
 #: app/components/work/work-viewer-dialog.tsx
+#: app/routes/($lang).generation_.studio/components/studio-camera-controls.tsx
 #: app/routes/($lang).generation_.studio/components/studio-camera-panel.tsx
 msgid "前"
 msgstr "이전"
@@ -12734,6 +12736,7 @@ msgstr "모델 선택"
 msgid "作業中"
 msgstr "작업 중"
 
+#: app/routes/($lang).generation_.studio/components/studio-camera-controls.tsx
 #: app/routes/($lang).generation_.studio/components/studio-camera-panel.tsx
 msgid "後"
 msgstr "뒤"
@@ -16266,6 +16269,10 @@ msgstr "AI로 이미지 수정(50코인 소비)"
 #: app/routes/($lang).settings.points/components/support-ranking-section.tsx
 msgid "推しポイント・貢献度"
 msgstr "응원 포인트·기여도"
+
+#: app/routes/($lang).generation_.studio/components/studio-camera-controls.tsx
+msgid "上下の角度"
+msgstr "수직 각도"
 
 #: app/routes/($lang)._main.posts.$post._index/components/work-comment-premium-result-dialog.tsx
 msgid "購入内容を反映しています。残高を更新中です。"
@@ -29551,6 +29558,7 @@ msgstr "아직 게시한 작품이 없어요. 작품을 게시한 뒤 시리즈�
 msgid "ぴくたーちゃんと話そう"
 msgstr "Pictor-chan과 이야기해요"
 
+#: app/routes/($lang).generation_.studio/components/studio-camera-controls.tsx
 #: app/routes/($lang).generation_.studio/components/studio-camera-panel.tsx
 msgid "左"
 msgstr "왼쪽"
@@ -31369,6 +31377,12 @@ msgstr "아직 아무도 제안하지 않았어요. 기회예요!"
 msgctxt "Ranking"
 msgid "ランキング"
 msgstr "랭킹"
+
+#. placeholder {0}: dirLabels[direction]
+#. placeholder {1}: Math.round(normalize(camera.azimuth))
+#: app/routes/($lang).generation_.studio/components/studio-camera-controls.tsx
+msgid "{0}から見ています（{1}°）"
+msgstr "{0} 방향에서 보고 있습니다({1}°)"
 
 #: app/routes/($lang)._main.help._index/components/help-sections.ts
 msgid "年齢区分は 全年齢・R15・R18・R18G から選びます。迷ったら厳しいほうを選んでください。"
@@ -35453,6 +35467,7 @@ msgstr "기록 상세"
 msgid "ロビーでみんなとチャット"
 msgstr "로비에서 모두와 채팅"
 
+#: app/routes/($lang).generation_.studio/components/studio-camera-controls.tsx
 #: app/routes/($lang).generation_.studio/components/studio-camera-panel.tsx
 msgid "下"
 msgstr "아래"

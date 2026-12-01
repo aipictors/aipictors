@@ -5184,6 +5184,7 @@ msgstr "黑发波波头"
 msgid "なし"
 msgstr "无"
 
+#: app/routes/($lang).generation_.studio/components/studio-camera-controls.tsx
 #: app/routes/($lang).generation_.studio/components/studio-camera-panel.tsx
 msgid "右"
 msgstr "右"
@@ -9419,6 +9420,7 @@ msgid "{name}さんは実績を {unlockedCount} 個達成しています。投�
 msgstr "{name}已达成 {unlockedCount} 个成就。通过发布、点赞、每日登录来收集徽章吧"
 
 #: app/components/work/work-viewer-dialog.tsx
+#: app/routes/($lang).generation_.studio/components/studio-camera-controls.tsx
 #: app/routes/($lang).generation_.studio/components/studio-camera-panel.tsx
 msgid "前"
 msgstr "上一个"
@@ -12734,6 +12736,7 @@ msgstr "选择模型"
 msgid "作業中"
 msgstr "工作中"
 
+#: app/routes/($lang).generation_.studio/components/studio-camera-controls.tsx
 #: app/routes/($lang).generation_.studio/components/studio-camera-panel.tsx
 msgid "後"
 msgstr "后"
@@ -16266,6 +16269,10 @@ msgstr "使用 AI 修正图片（消耗 50 金币）"
 #: app/routes/($lang).settings.points/components/support-ranking-section.tsx
 msgid "推しポイント・貢献度"
 msgstr "应援点数、贡献度"
+
+#: app/routes/($lang).generation_.studio/components/studio-camera-controls.tsx
+msgid "上下の角度"
+msgstr "垂直角度"
 
 #: app/routes/($lang)._main.posts.$post._index/components/work-comment-premium-result-dialog.tsx
 msgid "購入内容を反映しています。残高を更新中です。"
@@ -29551,6 +29558,7 @@ msgstr "暂未发布任何作品。发布作品后即可创建系列。"
 msgid "ぴくたーちゃんと話そう"
 msgstr "和 Pictor-chan 聊天吧"
 
+#: app/routes/($lang).generation_.studio/components/studio-camera-controls.tsx
 #: app/routes/($lang).generation_.studio/components/studio-camera-panel.tsx
 msgid "左"
 msgstr "左"
@@ -31369,6 +31377,12 @@ msgstr "还没有人提案。这是你的机会！"
 msgctxt "Ranking"
 msgid "ランキング"
 msgstr "排行榜"
+
+#. placeholder {0}: dirLabels[direction]
+#. placeholder {1}: Math.round(normalize(camera.azimuth))
+#: app/routes/($lang).generation_.studio/components/studio-camera-controls.tsx
+msgid "{0}から見ています（{1}°）"
+msgstr "从{0}视角观看（{1}°）"
 
 #: app/routes/($lang)._main.help._index/components/help-sections.ts
 msgid "年齢区分は 全年齢・R15・R18・R18G から選びます。迷ったら厳しいほうを選んでください。"
@@ -35453,6 +35467,7 @@ msgstr "历史记录详情"
 msgid "ロビーでみんなとチャット"
 msgstr "在大厅和大家聊天"
 
+#: app/routes/($lang).generation_.studio/components/studio-camera-controls.tsx
 #: app/routes/($lang).generation_.studio/components/studio-camera-panel.tsx
 msgid "下"
 msgstr "下"

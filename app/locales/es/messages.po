@@ -5184,6 +5184,7 @@ msgstr "Pelo negro estilo bob"
 msgid "なし"
 msgstr "Ninguno"
 
+#: app/routes/($lang).generation_.studio/components/studio-camera-controls.tsx
 #: app/routes/($lang).generation_.studio/components/studio-camera-panel.tsx
 msgid "右"
 msgstr "Derecha"
@@ -9419,6 +9420,7 @@ msgid "{name}さんは実績を {unlockedCount} 個達成しています。投�
 msgstr "{name} ha conseguido {unlockedCount} logros. Consigue insignias publicando, dando me gusta e iniciando sesión cada día"
 
 #: app/components/work/work-viewer-dialog.tsx
+#: app/routes/($lang).generation_.studio/components/studio-camera-controls.tsx
 #: app/routes/($lang).generation_.studio/components/studio-camera-panel.tsx
 msgid "前"
 msgstr "Anterior"
@@ -12734,6 +12736,7 @@ msgstr "Elegir modelo"
 msgid "作業中"
 msgstr "Trabajando"
 
+#: app/routes/($lang).generation_.studio/components/studio-camera-controls.tsx
 #: app/routes/($lang).generation_.studio/components/studio-camera-panel.tsx
 msgid "後"
 msgstr "Atrás"
@@ -16266,6 +16269,10 @@ msgstr "Modificar imagen con IA (consume 50 monedas)"
 #: app/routes/($lang).settings.points/components/support-ranking-section.tsx
 msgid "推しポイント・貢献度"
 msgstr "Puntos de apoyo y contribución"
+
+#: app/routes/($lang).generation_.studio/components/studio-camera-controls.tsx
+msgid "上下の角度"
+msgstr "Ángulo vertical"
 
 #: app/routes/($lang)._main.posts.$post._index/components/work-comment-premium-result-dialog.tsx
 msgid "購入内容を反映しています。残高を更新中です。"
@@ -29551,6 +29558,7 @@ msgstr "Todavía no hay obras publicadas. Publica una obra para crear una serie.
 msgid "ぴくたーちゃんと話そう"
 msgstr "Chatea con Pictor-chan"
 
+#: app/routes/($lang).generation_.studio/components/studio-camera-controls.tsx
 #: app/routes/($lang).generation_.studio/components/studio-camera-panel.tsx
 msgid "左"
 msgstr "Izquierda"
@@ -31369,6 +31377,12 @@ msgstr "Aún nadie ha propuesto nada. ¡Es tu oportunidad!"
 msgctxt "Ranking"
 msgid "ランキング"
 msgstr "Ranking"
+
+#. placeholder {0}: dirLabels[direction]
+#. placeholder {1}: Math.round(normalize(camera.azimuth))
+#: app/routes/($lang).generation_.studio/components/studio-camera-controls.tsx
+msgid "{0}から見ています（{1}°）"
+msgstr "Viendo desde {0} ({1}°)"
 
 #: app/routes/($lang)._main.help._index/components/help-sections.ts
 msgid "年齢区分は 全年齢・R15・R18・R18G から選びます。迷ったら厳しいほうを選んでください。"
@@ -35453,6 +35467,7 @@ msgstr "Detalles del historial"
 msgid "ロビーでみんなとチャット"
 msgstr "Chatea con todos en el lobby"
 
+#: app/routes/($lang).generation_.studio/components/studio-camera-controls.tsx
 #: app/routes/($lang).generation_.studio/components/studio-camera-panel.tsx
 msgid "下"
 msgstr "Abajo"
