@@ -344,7 +344,7 @@ if CONFIG["scalpSmooth"] > 0:
     head_mid = 0.5 * (P[hv].min(0) + P[hv].max(0))
     scalp = weight_of(["head"]) * smoothstep((P[:, 2] - (EYE["z"] + EYE["b"] * 0.6)) / 0.01)
     # 耳（横に出ている所）は除く
-    ear = smoothstep((np.abs(P[:, 0]) - 0.07) / 0.006) * smoothstep((EYE["z"] + 0.05 - P[:, 2]) / 0.01) * smoothstep((P[:, 1] - head_mid[1] + 0.03) / 0.01)
+    ear = smoothstep((np.abs(P[:, 0]) - CONFIG.get("earX", 0.07)) / 0.006) * smoothstep((EYE["z"] + 0.05 - P[:, 2]) / 0.01) * smoothstep((P[:, 1] - head_mid[1] + 0.03) / 0.01)
     scalp *= 1 - ear
     # 生え際の段は面が重なっていて、ならしでは消えない。頭の中心からの半径を向きでならした滑らかな頭へ寄せる
     center = np.array([0.0, float(head_mid[1]), EYE["z"] + 0.02])
@@ -379,7 +379,7 @@ def vertex_normals(points):
 debug_move("band")
 # ---- 目のくぼみ（開いた目を形に入れる。閉じる・半目などはモーフで埋める） ----
 NB = vertex_normals(P)
-face_front = ((NB[:, 1] < -0.2) & (P[:, 1] < -0.05) & (P[:, 2] > 1.33) & (weight_of(["head"]) > 0.5)).astype(float)
+face_front = ((NB[:, 1] < -0.2) & (P[:, 1] < -0.05) & (P[:, 2] > CONFIG.get("faceZmin", 1.33)) & (weight_of(["head"]) > 0.5)).astype(float)
 
 
 def eye_uv(sx):
@@ -653,6 +653,18 @@ edges = edges.reshape(-1, 2)
 is_tongue = tongue_along >= 0
 print("BUILD tongue verts", n_t, "mouth_y", round(mouth_y, 4))
 
+# ---- 膝のボーンを脚の断面の前後の真ん中へ（Tripo のリグは前へずれることがあり、深く曲げると膝の前が潰れる） ----
+for side, s_ in (("left", 1.0), ("right", -1.0)):
+    k = side + "LowerLeg"
+    kh = heads[k]
+    sl = (np.abs(P[:, 2] - kh[2]) < 0.006) & (np.abs(P[:, 0] - kh[0]) < 0.09) & (P[:, 0] * s_ > 0)
+    if sl.sum() > 20:
+        y0, y1 = P[sl, 1].min(), P[sl, 1].max()
+        ny = y0 + (y1 - y0) * CONFIG.get("kneeDepth", 0.5)
+        dy = ny - kh[1]
+        heads[k] = kh + np.array([0.0, dy, 0.0])
+        print("BUILD knee", side, round(float(dy) * 1000, 1), "mm")
+
 # ---- 胴の重みを背骨に沿ってなめらかに作り直す ----
 # Tripo の重みは腰・背骨・胸の境目がまだらで、前屈・座るで胸や腹がくしゃっと潰れる。
 # 胴（hips〜neck）の分の合計はそのままに、高さだけで決まる区分線形（隣の骨の真ん中どうしを結ぶ）に配り直し、
@@ -675,6 +687,19 @@ if CONFIG.get("torsoRemap", True):
     sub = smooth_field(sub, int(CONFIG.get("torsoSmooth", 12)), keep=0.5, mask=mask * (other < 0.02))
     W[:, keep_cols] = sub
     W /= W.sum(1, keepdims=True)
+    # 膝・肘: 上と下の骨の分けを関節の前後の短い区間でなめらかに（Tripo の重みは膝の上下でまだら）
+    for side in ("left", "right"):
+        for a_, b_, c_ in (("UpperLeg", "LowerLeg", "Foot"), ("UpperArm", "LowerArm", "Hand")):
+            ca, cb = NAMES.index(side + a_), NAMES.index(side + b_)
+            j0, j1, j2 = heads[side + a_], heads[side + b_], heads[side + c_]
+            F = W[:, ca] + W[:, cb]
+            sel = np.nonzero(F > 0.02)[0]
+            axis = (j2 - j0) / np.linalg.norm(j2 - j0)
+            t = (P[sel] - j1) @ axis
+            delta = CONFIG.get("jointBlend", 0.13) * np.linalg.norm(j2 - j1)
+            wb = smoothstep((t + delta) / (2 * delta))
+            W[sel, ca] = F[sel] * (1 - wb)
+            W[sel, cb] = F[sel] * wb
     print("BUILD torso remap", int((T > 0.02).sum()), [round(float(z), 3) for z in mids])
 
 # ---- 重み（4 つまで） ----
