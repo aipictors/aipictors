@@ -64,22 +64,11 @@ export const toDisplayStyleCreators = (
   })
 }
 
-/** 最後に投稿した日 → 「3日前に投稿」など（分からなければ null） */
-const toLastPostedLabel = (
-  lastPostedAt: number | null,
-  t: ReturnType<typeof useLingui>["t"],
-) => {
-  if (lastPostedAt === null) return null
-  const days = Math.floor((Date.now() / 1000 - lastPostedAt) / 86_400)
-  if (days <= 0) return t`今日投稿`
-  if (days < 30) return t`${days}日前に投稿`
-  if (days < 365) {
-    const months = Math.floor(days / 30)
-    return t`${months}か月前に投稿`
-  }
-  const years = Math.floor(days / 365)
-  return t`${years}年前に投稿`
-}
+/** 最後に投稿してからの日数（分からなければ null） */
+const toDaysSincePost = (lastPostedAt: number | null) =>
+  lastPostedAt === null
+    ? null
+    : Math.max(0, Math.floor((Date.now() / 1000 - lastPostedAt) / 86_400))
 
 type Props = {
   creator: StyleCreatorItem
@@ -100,7 +89,19 @@ export function StyleCreatorCard(props: Props) {
   const user = creator.user
   const prefix = props.isSensitive ? "/r" : ""
   const userPath = `${prefix}/users/${encodeURIComponent(user.login)}`
-  const postedLabel = toLastPostedLabel(creator.lastPostedAt, t)
+  const days = toDaysSincePost(creator.lastPostedAt)
+  const months = days === null ? 0 : Math.floor(days / 30)
+  const years = days === null ? 0 : Math.floor(days / 365)
+  const postedLabel =
+    days === null
+      ? null
+      : days === 0
+        ? t`今日投稿`
+        : days < 30
+          ? t`${days}日前に投稿`
+          : days < 365
+            ? t`${months}か月前に投稿`
+            : t`${years}年前に投稿`
   // 2 列で並べるので、4 枚・2 枚・1 枚のどれかにそろえる
   const shownWorkCount =
     creator.works.length >= 4 ? 4 : creator.works.length >= 2 ? 2 : 1

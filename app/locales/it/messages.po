@@ -5085,6 +5085,10 @@ msgstr "Pubblica un'immagine"
 msgid "募集する | 募集リクエスト | Aipictors"
 msgstr "Pubblica una commissione | Commissioni aperte | Aipictors"
 
+#: app/components/style-creators/style-creator-card.tsx
+msgid "{years}年前に投稿"
+msgstr "Pubblicato {years} anno fa"
+
 #: app/components/user/follow-relation-view.tsx
 msgid "ログインするとフォロー中のユーザーとフォロワーを確認できます"
 msgstr "Accedi per vedere chi segui e i tuoi follower"
@@ -11268,6 +11272,10 @@ msgstr "Tag silenziati"
 #: app/routes/($lang).generation._index/components/config-view/generation-styles-section.tsx
 msgid "画風を読み込めませんでした"
 msgstr "Impossibile caricare gli stili"
+
+#: app/components/style-creators/style-creator-card.tsx
+msgid "{days}日前に投稿"
+msgstr "Pubblicato {days} giorni fa"
 
 #: app/routes/($lang).events.aipictors-4th-anniversary/anniversary-4th-labels.ts
 msgctxt "4th anniversary stats"
@@ -20932,6 +20940,10 @@ msgstr "Motivo della segnalazione (visibile solo allo staff)"
 #~ msgctxt "meta"
 #~ msgid "お題に頼らず自分の絵柄を続けているAIイラストの作家を、水彩・厚塗り・リアル・ちびキャラ・白黒・漫画・風景・ケモノ・メカなどのテイスト別に日替わりで紹介します。好みの絵柄の作家が見つかります。"
 #~ msgstr ""
+
+#: app/components/style-creators/style-creator-card.tsx
+msgid "{months}か月前に投稿"
+msgstr "Pubblicato {months} mesi fa"
 
 #: app/components/genre-works/genre-works-page.tsx
 msgid "作り方"
@@ -33666,6 +33678,10 @@ msgstr "Una classifica giornaliera dedicata esclusivamente ai nuovi creator su A
 #: app/components/genre-works/genre-works-config.ts
 msgid "光とレンズを書く"
 msgstr "Descrivi luce e obiettivo"
+
+#: app/components/style-creators/style-creator-card.tsx
+msgid "今日投稿"
+msgstr "Pubblicato oggi"
 
 #: app/routes/($lang).events._index/components/app-event-card.tsx
 #: app/routes/($lang).events._index/route.tsx

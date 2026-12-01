@@ -5085,6 +5085,10 @@ msgstr "Publicera en bild"
 msgid "募集する | 募集リクエスト | Aipictors"
 msgstr "Gör en beställning | Öppna beställningar | Aipictors"
 
+#: app/components/style-creators/style-creator-card.tsx
+msgid "{years}年前に投稿"
+msgstr "Publicerat för {years} år sedan"
+
 #: app/components/user/follow-relation-view.tsx
 msgid "ログインするとフォロー中のユーザーとフォロワーを確認できます"
 msgstr "Logga in för att se vilka du följer och dina följare"
@@ -11268,6 +11272,10 @@ msgstr "Tystade taggar"
 #: app/routes/($lang).generation._index/components/config-view/generation-styles-section.tsx
 msgid "画風を読み込めませんでした"
 msgstr "Kunde inte läsa in stilar"
+
+#: app/components/style-creators/style-creator-card.tsx
+msgid "{days}日前に投稿"
+msgstr "Publicerat för {days} dagar sedan"
 
 #: app/routes/($lang).events.aipictors-4th-anniversary/anniversary-4th-labels.ts
 msgctxt "4th anniversary stats"
@@ -20932,6 +20940,10 @@ msgstr "Anledning till anmälan (syns bara för personalen)"
 #~ msgctxt "meta"
 #~ msgid "お題に頼らず自分の絵柄を続けているAIイラストの作家を、水彩・厚塗り・リアル・ちびキャラ・白黒・漫画・風景・ケモノ・メカなどのテイスト別に日替わりで紹介します。好みの絵柄の作家が見つかります。"
 #~ msgstr ""
+
+#: app/components/style-creators/style-creator-card.tsx
+msgid "{months}か月前に投稿"
+msgstr "Publicerat för {months} månader sedan"
 
 #: app/components/genre-works/genre-works-page.tsx
 msgid "作り方"
@@ -33666,6 +33678,10 @@ msgstr "En daglig topplista enbart för verk av kreatörer som är nya på Aipic
 #: app/components/genre-works/genre-works-config.ts
 msgid "光とレンズを書く"
 msgstr "Beskriv ljus och objektiv"
+
+#: app/components/style-creators/style-creator-card.tsx
+msgid "今日投稿"
+msgstr "Publicerat idag"
 
 #: app/routes/($lang).events._index/components/app-event-card.tsx
 #: app/routes/($lang).events._index/route.tsx

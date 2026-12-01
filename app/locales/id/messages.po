@@ -5085,6 +5085,10 @@ msgstr "Posting gambar"
 msgid "募集する | 募集リクエスト | Aipictors"
 msgstr "Buka komisi | Komisi terbuka | Aipictors"
 
+#: app/components/style-creators/style-creator-card.tsx
+msgid "{years}年前に投稿"
+msgstr "Diposting {years} tahun lalu"
+
 #: app/components/user/follow-relation-view.tsx
 msgid "ログインするとフォロー中のユーザーとフォロワーを確認できます"
 msgstr "Masuk untuk melihat pengguna yang Anda ikuti dan pengikut Anda"
@@ -11268,6 +11272,10 @@ msgstr "Tag yang dibisukan"
 #: app/routes/($lang).generation._index/components/config-view/generation-styles-section.tsx
 msgid "画風を読み込めませんでした"
 msgstr "Gagal memuat gaya gambar"
+
+#: app/components/style-creators/style-creator-card.tsx
+msgid "{days}日前に投稿"
+msgstr "Diposting {days} hari lalu"
 
 #: app/routes/($lang).events.aipictors-4th-anniversary/anniversary-4th-labels.ts
 msgctxt "4th anniversary stats"
@@ -20932,6 +20940,10 @@ msgstr "Alasan pelaporan (hanya dapat dilihat oleh staf)"
 #~ msgctxt "meta"
 #~ msgid "お題に頼らず自分の絵柄を続けているAIイラストの作家を、水彩・厚塗り・リアル・ちびキャラ・白黒・漫画・風景・ケモノ・メカなどのテイスト別に日替わりで紹介します。好みの絵柄の作家が見つかります。"
 #~ msgstr ""
+
+#: app/components/style-creators/style-creator-card.tsx
+msgid "{months}か月前に投稿"
+msgstr "Diposting {months} bulan lalu"
 
 #: app/components/genre-works/genre-works-page.tsx
 msgid "作り方"
@@ -33666,6 +33678,10 @@ msgstr "Peringkat harian khusus untuk kreator baru di Aipictors dan kreator yang
 #: app/components/genre-works/genre-works-config.ts
 msgid "光とレンズを書く"
 msgstr "Jelaskan cahaya dan lensa"
+
+#: app/components/style-creators/style-creator-card.tsx
+msgid "今日投稿"
+msgstr "Diposting hari ini"
 
 #: app/routes/($lang).events._index/components/app-event-card.tsx
 #: app/routes/($lang).events._index/route.tsx

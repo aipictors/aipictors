@@ -5085,6 +5085,10 @@ msgstr "Đăng hình ảnh"
 msgid "募集する | 募集リクエスト | Aipictors"
 msgstr "Đăng yêu cầu | Đặt hàng đang mở | Aipictors"
 
+#: app/components/style-creators/style-creator-card.tsx
+msgid "{years}年前に投稿"
+msgstr "Đăng {years} năm trước"
+
 #: app/components/user/follow-relation-view.tsx
 msgid "ログインするとフォロー中のユーザーとフォロワーを確認できます"
 msgstr "Đăng nhập để xem người bạn đang theo dõi và người theo dõi bạn"
@@ -11268,6 +11272,10 @@ msgstr "Thẻ đã tắt tiếng"
 #: app/routes/($lang).generation._index/components/config-view/generation-styles-section.tsx
 msgid "画風を読み込めませんでした"
 msgstr "Không thể tải phong cách vẽ"
+
+#: app/components/style-creators/style-creator-card.tsx
+msgid "{days}日前に投稿"
+msgstr "Đăng {days} ngày trước"
 
 #: app/routes/($lang).events.aipictors-4th-anniversary/anniversary-4th-labels.ts
 msgctxt "4th anniversary stats"
@@ -20932,6 +20940,10 @@ msgstr "Lý do báo cáo (chỉ quản trị viên mới thấy)"
 #~ msgctxt "meta"
 #~ msgid "お題に頼らず自分の絵柄を続けているAIイラストの作家を、水彩・厚塗り・リアル・ちびキャラ・白黒・漫画・風景・ケモノ・メカなどのテイスト別に日替わりで紹介します。好みの絵柄の作家が見つかります。"
 #~ msgstr ""
+
+#: app/components/style-creators/style-creator-card.tsx
+msgid "{months}か月前に投稿"
+msgstr "Đăng {months} tháng trước"
 
 #: app/components/genre-works/genre-works-page.tsx
 msgid "作り方"
@@ -33666,6 +33678,10 @@ msgstr "Bảng xếp hạng hàng ngày dành riêng cho nhà sáng tạo mới 
 #: app/components/genre-works/genre-works-config.ts
 msgid "光とレンズを書く"
 msgstr "Mô tả ánh sáng và ống kính"
+
+#: app/components/style-creators/style-creator-card.tsx
+msgid "今日投稿"
+msgstr "Đăng hôm nay"
 
 #: app/routes/($lang).events._index/components/app-event-card.tsx
 #: app/routes/($lang).events._index/route.tsx

@@ -5084,6 +5084,10 @@ msgstr "发布图片"
 msgid "募集する | 募集リクエスト | Aipictors"
 msgstr "发布征稿 | 公开征稿 | Aipictors"
 
+#: app/components/style-creators/style-creator-card.tsx
+msgid "{years}年前に投稿"
+msgstr "{years}年前发布"
+
 #: app/components/user/follow-relation-view.tsx
 msgid "ログインするとフォロー中のユーザーとフォロワーを確認できます"
 msgstr "登录后即可查看你关注的人和你的粉丝"
@@ -11267,6 +11271,10 @@ msgstr "已静音的标签"
 #: app/routes/($lang).generation._index/components/config-view/generation-styles-section.tsx
 msgid "画風を読み込めませんでした"
 msgstr "无法加载画风"
+
+#: app/components/style-creators/style-creator-card.tsx
+msgid "{days}日前に投稿"
+msgstr "{days}天前发布"
 
 #: app/routes/($lang).events.aipictors-4th-anniversary/anniversary-4th-labels.ts
 msgctxt "4th anniversary stats"
@@ -20930,6 +20938,10 @@ msgstr "举报理由（仅运营可见）"
 #~ msgctxt "meta"
 #~ msgid "お題に頼らず自分の絵柄を続けているAIイラストの作家を、水彩・厚塗り・リアル・ちびキャラ・白黒・漫画・風景・ケモノ・メカなどのテイスト別に日替わりで紹介します。好みの絵柄の作家が見つかります。"
 #~ msgstr ""
+
+#: app/components/style-creators/style-creator-card.tsx
+msgid "{months}か月前に投稿"
+msgstr "{months}个月前发布"
 
 #: app/components/genre-works/genre-works-page.tsx
 msgid "作り方"
@@ -33664,6 +33676,10 @@ msgstr "仅限刚来到 Aipictors 的新创作者和从未进入排行榜的创�
 #: app/components/genre-works/genre-works-config.ts
 msgid "光とレンズを書く"
 msgstr "描述光线和镜头"
+
+#: app/components/style-creators/style-creator-card.tsx
+msgid "今日投稿"
+msgstr "今日发布"
 
 #: app/routes/($lang).events._index/components/app-event-card.tsx
 #: app/routes/($lang).events._index/route.tsx
