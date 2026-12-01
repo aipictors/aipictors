@@ -188,6 +188,12 @@ import {
   saveCurrentStudioScene,
 } from "~/routes/($lang).generation_.studio/utils/studio-storage"
 
+/**
+ * シーンの公開・みんなのシーン。API（system の studio_scenes）を本番に出すまでは入口を隠す
+ * （確認用の環境では VITE_STUDIO_SHARE=1 で出せる）
+ */
+const isStudioShareEnabled = import.meta.env.VITE_STUDIO_SHARE === "1"
+
 /** プロンプトを BREAK で区切れるモデル（今の「3Dで構図」と同じ） */
 const breakSupportedModelTypes = ["SD1", "SD2", "SDXL"]
 
@@ -1285,7 +1291,7 @@ function StudioWorkspace() {
       }
       onDuplicate={(id) => update((current) => duplicateLayer(current, id))}
       onDelete={(id) => update((current) => removeLayer(current, id))}
-      onShare={openLayerShare}
+      onShare={isStudioShareEnabled ? openLayerShare : undefined}
     />
   )
 
@@ -1631,6 +1637,7 @@ function StudioWorkspace() {
   // 検索ページの「スタジオで開く」（/generation/studio?scene=xxx）
   useEffect(() => {
     const nanoid = new URLSearchParams(window.location.search).get("scene")
+    if (!isStudioShareEnabled) return
     if (nanoid === null || !/^[0-9A-Za-z_-]{1,32}$/.test(nanoid)) return
     setInitialSharedNanoid(nanoid)
     setIsBrowserOpen(true)
@@ -1792,8 +1799,12 @@ function StudioWorkspace() {
       scene={scene}
       onLoad={(next) => update(() => next)}
       onNew={() => applyPreset("empty")}
-      onPublish={() => setShareTarget({ layerId: null, kinds: ["SCENE"] })}
-      onBrowse={() => setIsBrowserOpen(true)}
+      onPublish={
+        isStudioShareEnabled
+          ? () => setShareTarget({ layerId: null, kinds: ["SCENE"] })
+          : undefined
+      }
+      onBrowse={isStudioShareEnabled ? () => setIsBrowserOpen(true) : undefined}
     />
   )
 
