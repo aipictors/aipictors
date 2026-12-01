@@ -17,6 +17,17 @@ import {
   userCheckpointLoraFamily,
   userModelLoraFamily,
 } from "~/lib/user-models/lora-compat"
+import { MODEL_GENRE_LABELS } from "~/lib/model-genre-label"
+import {
+  addNegativePrompt,
+  addQualityPrompt,
+} from "~/lib/user-models/recommended-prompts"
+import {
+  findRepresentativeModel,
+  REPRESENTATIVE_MODELS,
+  type RepresentativeGenre,
+} from "~/routes/($lang).generation._index/utils/representative-models"
+import { useGenerationScheduler } from "~/routes/($lang).generation._index/hooks/use-generation-scheduler"
 import type { UserModel, UserModelKind } from "~/lib/user-models/types"
 import {
   GenerationLoraSwitchDialog,
@@ -62,12 +73,17 @@ type ContextValue = {
    * みんなのモデルのチェックポイントを選ぶ（LoRA が効かなくなるときは確認する）
    */
   selectUserCheckpoint(model: UserModel): void
+  /**
+   * ジャンルの代表モデルとおすすめ設定をまとめて入れる（プロンプト本文は消さない・元に戻せる）
+   */
+  selectGenre(genre: RepresentativeGenre): void
 }
 
 const ModelLibraryLauncherContext = createContext<ContextValue>({
   open: () => {},
   selectOfficialModel: () => {},
   selectUserCheckpoint: () => {},
+  selectGenre: () => {},
 })
 
 export function useModelLibraryLauncher() {
@@ -82,10 +98,11 @@ type Props = {
  * 生成画面のモデルライブラリ（ダイアログは開くときに読み込む）
  */
 export function GenerationModelLibraryProvider(props: Props) {
-  const { t } = useLingui()
+  const { t, i18n } = useLingui()
   const context = useGenerationContext()
   const authContext = useContext(AuthContext)
   const userModelSelection = useUserModelSelection()
+  const [scheduler, setScheduler] = useGenerationScheduler()
 
   const [isOpen, setIsOpen] = useState(false)
   const [hasOpened, setHasOpened] = useState(false)
@@ -153,6 +170,82 @@ export function GenerationModelLibraryProvider(props: Props) {
       modelName: model.name,
       family: userCheckpointLoraFamily(model.baseModel),
       apply: () => userModelSelection.selectCheckpoint(model),
+    })
+  }
+
+  const selectGenre = (genre: RepresentativeGenre) => {
+    const model = findRepresentativeModel(genre, context.imageModels)
+    if (!model) return
+    const { settings } = REPRESENTATIVE_MODELS[genre]
+    const genreLabel = i18n._(MODEL_GENRE_LABELS[genre])
+    switchWithLoraCheck({
+      modelName: model.displayName ?? model.name,
+      family: imageModelLoraFamily(model),
+      apply: () => {
+        const previousCheckpoint = userModelSelection.checkpoint
+        const previous = {
+          modelId: context.config.modelId,
+          modelType: context.config.modelType,
+          sizeType: context.config.sizeType,
+          vae: context.config.vae,
+          sampler: context.config.sampler,
+          scale: context.config.scale,
+          steps: context.config.steps,
+          clipSkip: context.config.clipSkip,
+          prompt: context.config.promptText,
+          negativePrompt: context.config.negativePromptText,
+          scheduler,
+        }
+        if (previousCheckpoint) {
+          userModelSelection.clearCheckpoint({ restore: false })
+        }
+        context.updateModelId(
+          model.id,
+          model.type,
+          true,
+          settings.vae ?? undefined,
+        )
+        context.updateSizeType(settings.sizeType)
+        context.updateSamplingSettings({
+          sampler: settings.sampler,
+          scale: settings.scale,
+          steps: settings.steps,
+          clipSkip: settings.clipSkip,
+        })
+        setScheduler(settings.scheduler)
+        // プロンプト本文は消さず、品質タグとネガティブを足すだけ
+        context.updatePromptAndNegativePrompt(
+          addQualityPrompt(previous.prompt, settings.qualityPrompt),
+          addNegativePrompt(previous.negativePrompt, settings.negativePrompt),
+        )
+        toast(t`${genreLabel}向けの設定にしました`, {
+          action: previousCheckpoint
+            ? undefined
+            : {
+                label: t`元に戻す`,
+                onClick: () => {
+                  context.updateModelId(
+                    previous.modelId,
+                    previous.modelType,
+                    false,
+                    previous.vae ?? undefined,
+                  )
+                  context.updateSizeType(previous.sizeType)
+                  context.updateSamplingSettings({
+                    sampler: previous.sampler,
+                    scale: previous.scale,
+                    steps: previous.steps,
+                    clipSkip: previous.clipSkip,
+                  })
+                  setScheduler(previous.scheduler)
+                  context.updatePromptAndNegativePrompt(
+                    previous.prompt,
+                    previous.negativePrompt,
+                  )
+                },
+              },
+        })
+      },
     })
   }
 
@@ -224,7 +317,7 @@ export function GenerationModelLibraryProvider(props: Props) {
 
   return (
     <ModelLibraryLauncherContext.Provider
-      value={{ open, selectOfficialModel, selectUserCheckpoint }}
+      value={{ open, selectOfficialModel, selectUserCheckpoint, selectGenre }}
     >
       {props.children}
       <GenerationLoraSwitchDialog

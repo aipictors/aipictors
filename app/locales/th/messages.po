@@ -2242,6 +2242,7 @@ msgstr "กฎ (ข้อกำหนดรางวัลครีเอเต�
 #: app/routes/($lang).generation_.studio/components/studio-page.tsx
 #: app/routes/($lang).generation_.studio/components/studio-toolbar.tsx
 #: app/routes/($lang).generation._index/components/config-view/generation-config-model-recommendation.tsx
+#: app/routes/($lang).generation._index/components/config-view/generation-model-library-provider.tsx
 #: app/routes/($lang).generation._index/components/generation-user-model-from-url.tsx
 #: app/routes/($lang).settings.followed.tags/components/followed-tag-list.tsx
 msgid "元に戻す"
@@ -2677,6 +2678,7 @@ msgid "パスの期限"
 msgstr "วันหมดอายุของพาส"
 
 #: app/components/gallery-search-filters.tsx
+#: app/components/model-library/model-library.tsx
 #: app/components/user-models/user-model-browser.tsx
 #: app/components/work/sticker-dialog.tsx
 #: app/lib/achievements/achievement-ui.ts
@@ -5601,6 +5603,10 @@ msgstr "หน้าที่ {0}"
 msgctxt "meta"
 msgid "センシティブ週間お題ランキング"
 msgstr "อันดับหัวข้อประจำสัปดาห์เนื้อหาละเอียดอ่อน"
+
+#: app/routes/($lang).generation._index/components/config-view/generation-model-section.tsx
+#~ msgid "写真のような実写風"
+#~ msgstr "สไตล์ภาพถ่ายสมจริง"
 
 #: app/routes/($lang).my._index/components/reported-list-container.tsx
 msgid "規約に合わせて作品を変更したときや、直してほしいところがあるときにお知らせします。編集して「更新」を押すと、完了報告は自動で届きます。"
@@ -13620,6 +13626,7 @@ msgstr "URL ใหม่:"
 
 #: app/components/gallery-search-filters.tsx
 #: app/components/genre-works/genre-works-config.ts
+#: app/lib/model-genre-label.ts
 #: app/lib/requests-api.ts
 #: app/routes/($lang)._main.models.$model/components/ai-model-header.tsx
 #: app/routes/($lang)._main.new.image/components/post-form-item-taste.tsx
@@ -18397,6 +18404,10 @@ msgstr "ทิวทัศน์ด่าน {stageNumber} “{stageName}”"
 msgid "公開できないレイヤーです"
 msgstr "ไม่สามารถเผยแพร่เลเยอร์นี้ได้"
 
+#: app/routes/($lang).generation._index/components/config-view/generation-model-library-provider.tsx
+msgid "{genreLabel}向けの設定にしました"
+msgstr "ตั้งค่าสำหรับ {genreLabel} แล้ว"
+
 #: app/routes/($lang)._main.help._index/components/help-sections.ts
 msgid "生成した画像は自分の作品として投稿できますか？"
 msgstr "สามารถโพสต์รูปภาพที่สร้างเป็นผลงานของตัวเองได้หรือไม่?"
@@ -19366,6 +19377,10 @@ msgstr "Aipictors ได้รับการสนับสนุนจาก�
 #: app/routes/($lang).settings.profile/components/setting-profile-form.tsx
 msgid "R18 用の英語プロフィール"
 msgstr "โปรไฟล์ภาษาอังกฤษสำหรับ R18"
+
+#: app/routes/($lang).generation._index/components/config-view/generation-model-section.tsx
+msgid "アニメ風"
+msgstr "สไตล์อนิเมะ"
 
 #: app/routes/($lang).requests.plans.$plan/route.tsx
 msgid "プランを編集する"
@@ -23949,6 +23964,7 @@ msgid "オンにすると、画像生成はフリーコインだけで行いま�
 msgstr "หากเปิดไว้ การสร้างรูปภาพจะใช้เหรียญฟรีเท่านั้น จะไม่สามารถสร้างได้เมื่อเหรียญฟรีหมด ไม่มีผลต่อการสนับสนุน กรอบรูปโปรไฟล์ และอื่นๆ"
 
 #: app/components/genre-works/genre-works-config.ts
+#: app/lib/model-genre-label.ts
 #: app/routes/($lang)._main.models.$model/components/ai-model-header.tsx
 #: app/routes/($lang)._main.new.image/components/post-form-item-taste.tsx
 #: app/routes/($lang)._main.posts.$post._index/components/moderation-style-report-dialog.tsx
@@ -24055,6 +24071,10 @@ msgstr "👑 อันดับสะสม"
 #: app/routes/($lang)._main.guideline/components/guideline-article.tsx
 msgid "外部サイトへの不適切な誘導"
 msgstr "ชักจูงไปยังเว็บไซต์ภายนอกอย่างไม่เหมาะสม"
+
+#: app/routes/($lang).generation._index/components/config-view/generation-model-section.tsx
+msgid "実写風"
+msgstr "สไตล์สมจริง"
 
 #: app/routes/($lang)._main.new.image/components/post-form-item-bot-grading.tsx
 #: app/routes/($lang)._main.posts.$post.image.edit._index/components/ai-evaluation-section.tsx
@@ -26026,6 +26046,11 @@ msgstr "ลบรูปภาพในอีก {0} วัน"
 #: app/routes/($lang).settings.points/components/coin-support-tab.tsx
 msgid "今週 推された"
 msgstr "ได้รับการสนับสนุนในสัปดาห์นี้"
+
+#. placeholder {0}: genreHints[genre]
+#: app/routes/($lang).generation._index/components/config-view/generation-model-section.tsx
+msgid "{label}: {0}"
+msgstr "{label}: {0}"
 
 #. placeholder {0}: price.toLocaleString()
 #: app/routes/($lang).settings.profile/components/avatar-frame-studio.tsx
@@ -29955,6 +29980,7 @@ msgstr "เลือกแล้ว"
 msgid "もっと"
 msgstr "เพิ่มเติม"
 
+#: app/lib/model-genre-label.ts
 #: app/routes/($lang)._main._index/components/home-navigation-sections.tsx
 #: app/routes/($lang)._main.invite/components/invite-link-panel.tsx
 #: app/routes/($lang)._main.users.$user._index/components/user-action-other.tsx
@@ -31355,6 +31381,7 @@ msgid "展示：東海市芸術劇場 4階ギャラリー（愛知県東海市�
 msgstr "นิทรรศการ: แกลเลอรีชั้น 4 โรงละครศิลปะเมืองโทไค (137 เมืองโอตะ, เมืองโทไค, จังหวัดไอจิ)"
 
 #: app/components/genre-works/genre-works-config.ts
+#: app/lib/model-genre-label.ts
 #: app/routes/($lang)._main.models.$model/components/ai-model-header.tsx
 #: app/routes/($lang)._main.new.image/components/post-form-item-taste.tsx
 #: app/routes/($lang)._main.posts.$post._index/components/moderation-style-report-dialog.tsx
@@ -33686,6 +33713,10 @@ msgstr "ประวัติการได้รับ"
 msgctxt "Cancel anytime · charged in JPY"
 msgid "いつでも解約できます"
 msgstr "ยกเลิกได้ตลอดเวลา"
+
+#: app/routes/($lang).generation._index/components/config-view/generation-model-section.tsx
+#~ msgid "アニメ風のイラスト"
+#~ msgstr "ภาพวาดสไตล์อนิเมะ"
 
 #: app/routes/($lang)._main.generation.about/components/generation-about-page.tsx
 msgid "サポートへのお問い合わせはこちら"
@@ -38608,6 +38639,10 @@ msgstr "{pendingCount} รายการ"
 msgid "高画質化・高解像度のコインが重い"
 msgstr "อัปสเกล/ความละเอียดสูงใช้เหรียญมากเกินไป"
 
+#: app/routes/($lang).generation._index/components/config-view/generation-model-section.tsx
+#~ msgid "実写とイラストの中間"
+#~ msgstr "กึ่งสมจริงกึ่งภาพวาด"
+
 #: app/routes/($lang)._main.contributors/assets/contributors.ts
 msgid "アプリの翻訳などにコントリビュート頂いております。"
 msgstr "มีส่วนร่วมในการแปลแอปและอื่นๆ"
@@ -39157,6 +39192,7 @@ msgstr "บริการการสร้างเป็นแบบพยา
 msgid "いいねを取り消す"
 msgstr "เลิกถูกใจ"
 
+#: app/lib/model-genre-label.ts
 #: app/lib/requests-api.ts
 #: app/routes/($lang)._main.stickers._index/components/sticker-mobile-panel.tsx
 #: app/routes/($lang)._main.stickers._index/components/sticker-toolbar.tsx
@@ -39761,6 +39797,10 @@ msgstr "กลับลำดับ"
 #: app/routes/($lang).generation._index/components/config-view/generation-config-output.tsx
 msgid "高解像度は1枚ずつ"
 msgstr "ความละเอียดสูง: ทีละ 1 ภาพ"
+
+#: app/routes/($lang).generation._index/components/config-view/generation-model-section.tsx
+msgid "実写とアニメの中間"
+msgstr "กึ่งสมจริงกึ่งอนิเมะ"
 
 #: app/routes/($lang).settings.profile/components/avatar-frame-studio.tsx
 #: app/utils/user-avatar-frame.ts

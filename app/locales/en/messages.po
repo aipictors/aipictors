@@ -2248,6 +2248,7 @@ msgstr "the Creator Rewards Terms"
 #: app/routes/($lang).generation_.studio/components/studio-page.tsx
 #: app/routes/($lang).generation_.studio/components/studio-toolbar.tsx
 #: app/routes/($lang).generation._index/components/config-view/generation-config-model-recommendation.tsx
+#: app/routes/($lang).generation._index/components/config-view/generation-model-library-provider.tsx
 #: app/routes/($lang).generation._index/components/generation-user-model-from-url.tsx
 #: app/routes/($lang).settings.followed.tags/components/followed-tag-list.tsx
 msgid "元に戻す"
@@ -2683,6 +2684,7 @@ msgid "パスの期限"
 msgstr "Pass ends"
 
 #: app/components/gallery-search-filters.tsx
+#: app/components/model-library/model-library.tsx
 #: app/components/user-models/user-model-browser.tsx
 #: app/components/work/sticker-dialog.tsx
 #: app/lib/achievements/achievement-ui.ts
@@ -5606,6 +5608,10 @@ msgstr "Page {0}"
 msgctxt "meta"
 msgid "センシティブ週間お題ランキング"
 msgstr "Sensitive Weekly Theme Rankings"
+
+#: app/routes/($lang).generation._index/components/config-view/generation-model-section.tsx
+#~ msgid "写真のような実写風"
+#~ msgstr "Photorealistic"
 
 #: app/routes/($lang).my._index/components/reported-list-container.tsx
 msgid "規約に合わせて作品を変更したときや、直してほしいところがあるときにお知らせします。編集して「更新」を押すと、完了報告は自動で届きます。"
@@ -13625,6 +13631,7 @@ msgstr "New URL: "
 
 #: app/components/gallery-search-filters.tsx
 #: app/components/genre-works/genre-works-config.ts
+#: app/lib/model-genre-label.ts
 #: app/lib/requests-api.ts
 #: app/routes/($lang)._main.models.$model/components/ai-model-header.tsx
 #: app/routes/($lang)._main.new.image/components/post-form-item-taste.tsx
@@ -18401,6 +18408,10 @@ msgstr "Stage {stageNumber}: {stageName}"
 msgid "公開できないレイヤーです"
 msgstr "This layer cannot be published."
 
+#: app/routes/($lang).generation._index/components/config-view/generation-model-library-provider.tsx
+msgid "{genreLabel}向けの設定にしました"
+msgstr "Applied settings for {genreLabel}"
+
 #: app/routes/($lang)._main.help._index/components/help-sections.ts
 msgid "生成した画像は自分の作品として投稿できますか？"
 msgstr "Can I post images I generated?"
@@ -19370,6 +19381,10 @@ msgstr "Aipictors is supported by these {0} people. Thank you, always!"
 #: app/routes/($lang).settings.profile/components/setting-profile-form.tsx
 msgid "R18 用の英語プロフィール"
 msgstr "R18 English profile text"
+
+#: app/routes/($lang).generation._index/components/config-view/generation-model-section.tsx
+msgid "アニメ風"
+msgstr "Anime style"
 
 #: app/routes/($lang).requests.plans.$plan/route.tsx
 msgid "プランを編集する"
@@ -23953,6 +23968,7 @@ msgid "オンにすると、画像生成はフリーコインだけで行いま�
 msgstr "When on, image generation uses only free coins. You cannot generate when free coins run out. Support, avatar frames and others are not affected."
 
 #: app/components/genre-works/genre-works-config.ts
+#: app/lib/model-genre-label.ts
 #: app/routes/($lang)._main.models.$model/components/ai-model-header.tsx
 #: app/routes/($lang)._main.new.image/components/post-form-item-taste.tsx
 #: app/routes/($lang)._main.posts.$post._index/components/moderation-style-report-dialog.tsx
@@ -24059,6 +24075,10 @@ msgstr "👑 Total ranking"
 #: app/routes/($lang)._main.guideline/components/guideline-article.tsx
 msgid "外部サイトへの不適切な誘導"
 msgstr "Inappropriate redirection to external sites"
+
+#: app/routes/($lang).generation._index/components/config-view/generation-model-section.tsx
+msgid "実写風"
+msgstr "Photorealistic"
 
 #: app/routes/($lang)._main.new.image/components/post-form-item-bot-grading.tsx
 #: app/routes/($lang)._main.posts.$post.image.edit._index/components/ai-evaluation-section.tsx
@@ -26030,6 +26050,11 @@ msgstr "Deleted in {0} days"
 #: app/routes/($lang).settings.points/components/coin-support-tab.tsx
 msgid "今週 推された"
 msgstr "Received this week"
+
+#. placeholder {0}: genreHints[genre]
+#: app/routes/($lang).generation._index/components/config-view/generation-model-section.tsx
+msgid "{label}: {0}"
+msgstr "{label}: {0}"
 
 #. placeholder {0}: price.toLocaleString()
 #: app/routes/($lang).settings.profile/components/avatar-frame-studio.tsx
@@ -29959,6 +29984,7 @@ msgstr "Picked"
 msgid "もっと"
 msgstr "More"
 
+#: app/lib/model-genre-label.ts
 #: app/routes/($lang)._main._index/components/home-navigation-sections.tsx
 #: app/routes/($lang)._main.invite/components/invite-link-panel.tsx
 #: app/routes/($lang)._main.users.$user._index/components/user-action-other.tsx
@@ -31359,6 +31385,7 @@ msgid "展示：東海市芸術劇場 4階ギャラリー（愛知県東海市�
 msgstr "Exhibition: 4th Floor Gallery, Tokai City Arts Theatre (137 Ota Town, Tokai City, Aichi Prefecture)"
 
 #: app/components/genre-works/genre-works-config.ts
+#: app/lib/model-genre-label.ts
 #: app/routes/($lang)._main.models.$model/components/ai-model-header.tsx
 #: app/routes/($lang)._main.new.image/components/post-form-item-taste.tsx
 #: app/routes/($lang)._main.posts.$post._index/components/moderation-style-report-dialog.tsx
@@ -33690,6 +33717,10 @@ msgstr "Received history"
 msgctxt "Cancel anytime · charged in JPY"
 msgid "いつでも解約できます"
 msgstr "Cancel anytime · charged in JPY"
+
+#: app/routes/($lang).generation._index/components/config-view/generation-model-section.tsx
+#~ msgid "アニメ風のイラスト"
+#~ msgstr "Anime-style illustration"
 
 #: app/routes/($lang)._main.generation.about/components/generation-about-page.tsx
 msgid "サポートへのお問い合わせはこちら"
@@ -38612,6 +38643,10 @@ msgstr "{pendingCount}"
 msgid "高画質化・高解像度のコインが重い"
 msgstr "Upscale / high resolution costs too much"
 
+#: app/routes/($lang).generation._index/components/config-view/generation-model-section.tsx
+#~ msgid "実写とイラストの中間"
+#~ msgstr "Hybrid realistic and illustration"
+
 #: app/routes/($lang)._main.contributors/assets/contributors.ts
 msgid "アプリの翻訳などにコントリビュート頂いております。"
 msgstr "Contributes to app translation and more."
@@ -39161,6 +39196,7 @@ msgstr "The provision of the generation service is on a best-effort basis. It ma
 msgid "いいねを取り消す"
 msgstr "Unlike"
 
+#: app/lib/model-genre-label.ts
 #: app/lib/requests-api.ts
 #: app/routes/($lang)._main.stickers._index/components/sticker-mobile-panel.tsx
 #: app/routes/($lang)._main.stickers._index/components/sticker-toolbar.tsx
@@ -39765,6 +39801,10 @@ msgstr "Reverse"
 #: app/routes/($lang).generation._index/components/config-view/generation-config-output.tsx
 msgid "高解像度は1枚ずつ"
 msgstr "High resolution: 1 image"
+
+#: app/routes/($lang).generation._index/components/config-view/generation-model-section.tsx
+msgid "実写とアニメの中間"
+msgstr "Hybrid style"
 
 #: app/routes/($lang).settings.profile/components/avatar-frame-studio.tsx
 #: app/utils/user-avatar-frame.ts

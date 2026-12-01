@@ -2242,6 +2242,7 @@ msgstr "规则（创作者奖励条款）"
 #: app/routes/($lang).generation_.studio/components/studio-page.tsx
 #: app/routes/($lang).generation_.studio/components/studio-toolbar.tsx
 #: app/routes/($lang).generation._index/components/config-view/generation-config-model-recommendation.tsx
+#: app/routes/($lang).generation._index/components/config-view/generation-model-library-provider.tsx
 #: app/routes/($lang).generation._index/components/generation-user-model-from-url.tsx
 #: app/routes/($lang).settings.followed.tags/components/followed-tag-list.tsx
 msgid "元に戻す"
@@ -2677,6 +2678,7 @@ msgid "パスの期限"
 msgstr "通行证到期日"
 
 #: app/components/gallery-search-filters.tsx
+#: app/components/model-library/model-library.tsx
 #: app/components/user-models/user-model-browser.tsx
 #: app/components/work/sticker-dialog.tsx
 #: app/lib/achievements/achievement-ui.ts
@@ -5600,6 +5602,10 @@ msgstr "第 {0} 页"
 msgctxt "meta"
 msgid "センシティブ週間お題ランキング"
 msgstr "敏感内容每周主题排行榜"
+
+#: app/routes/($lang).generation._index/components/config-view/generation-model-section.tsx
+#~ msgid "写真のような実写風"
+#~ msgstr "照片级写实风格"
 
 #: app/routes/($lang).my._index/components/reported-list-container.tsx
 msgid "規約に合わせて作品を変更したときや、直してほしいところがあるときにお知らせします。編集して「更新」を押すと、完了報告は自動で届きます。"
@@ -13619,6 +13625,7 @@ msgstr "新 URL："
 
 #: app/components/gallery-search-filters.tsx
 #: app/components/genre-works/genre-works-config.ts
+#: app/lib/model-genre-label.ts
 #: app/lib/requests-api.ts
 #: app/routes/($lang)._main.models.$model/components/ai-model-header.tsx
 #: app/routes/($lang)._main.new.image/components/post-form-item-taste.tsx
@@ -18395,6 +18402,10 @@ msgstr "第 {stageNumber} 关：{stageName}"
 msgid "公開できないレイヤーです"
 msgstr "此图层无法发布"
 
+#: app/routes/($lang).generation._index/components/config-view/generation-model-library-provider.tsx
+msgid "{genreLabel}向けの設定にしました"
+msgstr "已应用 {genreLabel} 的设置"
+
 #: app/routes/($lang)._main.help._index/components/help-sections.ts
 msgid "生成した画像は自分の作品として投稿できますか？"
 msgstr "可以发布我生成的图片吗？"
@@ -19364,6 +19375,10 @@ msgstr "Aipictors 由这 {0} 位朋友支持着。一直以来非常感谢！"
 #: app/routes/($lang).settings.profile/components/setting-profile-form.tsx
 msgid "R18 用の英語プロフィール"
 msgstr "R18 英文个人资料"
+
+#: app/routes/($lang).generation._index/components/config-view/generation-model-section.tsx
+msgid "アニメ風"
+msgstr "动漫风"
 
 #: app/routes/($lang).requests.plans.$plan/route.tsx
 msgid "プランを編集する"
@@ -23947,6 +23962,7 @@ msgid "オンにすると、画像生成はフリーコインだけで行いま�
 msgstr "开启后，生成图片将只使用免费金币。免费金币不足时无法生成。应援、头像框等不受此影响。"
 
 #: app/components/genre-works/genre-works-config.ts
+#: app/lib/model-genre-label.ts
 #: app/routes/($lang)._main.models.$model/components/ai-model-header.tsx
 #: app/routes/($lang)._main.new.image/components/post-form-item-taste.tsx
 #: app/routes/($lang)._main.posts.$post._index/components/moderation-style-report-dialog.tsx
@@ -24053,6 +24069,10 @@ msgstr "👑 累计排行榜"
 #: app/routes/($lang)._main.guideline/components/guideline-article.tsx
 msgid "外部サイトへの不適切な誘導"
 msgstr "不当引导至外部网站"
+
+#: app/routes/($lang).generation._index/components/config-view/generation-model-section.tsx
+msgid "実写風"
+msgstr "写实风"
 
 #: app/routes/($lang)._main.new.image/components/post-form-item-bot-grading.tsx
 #: app/routes/($lang)._main.posts.$post.image.edit._index/components/ai-evaluation-section.tsx
@@ -26024,6 +26044,11 @@ msgstr "将在 {0} 天后删除图片"
 #: app/routes/($lang).settings.points/components/coin-support-tab.tsx
 msgid "今週 推された"
 msgstr "本周获得的应援"
+
+#. placeholder {0}: genreHints[genre]
+#: app/routes/($lang).generation._index/components/config-view/generation-model-section.tsx
+msgid "{label}: {0}"
+msgstr "{label}: {0}"
 
 #. placeholder {0}: price.toLocaleString()
 #: app/routes/($lang).settings.profile/components/avatar-frame-studio.tsx
@@ -29953,6 +29978,7 @@ msgstr "采用"
 msgid "もっと"
 msgstr "更多"
 
+#: app/lib/model-genre-label.ts
 #: app/routes/($lang)._main._index/components/home-navigation-sections.tsx
 #: app/routes/($lang)._main.invite/components/invite-link-panel.tsx
 #: app/routes/($lang)._main.users.$user._index/components/user-action-other.tsx
@@ -31353,6 +31379,7 @@ msgid "展示：東海市芸術劇場 4階ギャラリー（愛知県東海市�
 msgstr "展览：东海市艺术剧场 4楼画廊（爱知县东海市大田町下滨田137）"
 
 #: app/components/genre-works/genre-works-config.ts
+#: app/lib/model-genre-label.ts
 #: app/routes/($lang)._main.models.$model/components/ai-model-header.tsx
 #: app/routes/($lang)._main.new.image/components/post-form-item-taste.tsx
 #: app/routes/($lang)._main.posts.$post._index/components/moderation-style-report-dialog.tsx
@@ -33684,6 +33711,10 @@ msgstr "接收记录"
 msgctxt "Cancel anytime · charged in JPY"
 msgid "いつでも解約できます"
 msgstr "随时可以取消"
+
+#: app/routes/($lang).generation._index/components/config-view/generation-model-section.tsx
+#~ msgid "アニメ風のイラスト"
+#~ msgstr "动漫风格插画"
 
 #: app/routes/($lang)._main.generation.about/components/generation-about-page.tsx
 msgid "サポートへのお問い合わせはこちら"
@@ -38606,6 +38637,10 @@ msgstr "{pendingCount} 条"
 msgid "高画質化・高解像度のコインが重い"
 msgstr "提升画质、高分辨率消耗太多金币"
 
+#: app/routes/($lang).generation._index/components/config-view/generation-model-section.tsx
+#~ msgid "実写とイラストの中間"
+#~ msgstr "写实与插画的中间风格"
+
 #: app/routes/($lang)._main.contributors/assets/contributors.ts
 msgid "アプリの翻訳などにコントリビュート頂いております。"
 msgstr "对应用的翻译等工作做出了贡献。"
@@ -39155,6 +39190,7 @@ msgstr "生成服务以尽力而为的方式提供。由于等待时间，达到
 msgid "いいねを取り消す"
 msgstr "取消点赞"
 
+#: app/lib/model-genre-label.ts
 #: app/lib/requests-api.ts
 #: app/routes/($lang)._main.stickers._index/components/sticker-mobile-panel.tsx
 #: app/routes/($lang)._main.stickers._index/components/sticker-toolbar.tsx
@@ -39759,6 +39795,10 @@ msgstr "倒序"
 #: app/routes/($lang).generation._index/components/config-view/generation-config-output.tsx
 msgid "高解像度は1枚ずつ"
 msgstr "高分辨率每次1张"
+
+#: app/routes/($lang).generation._index/components/config-view/generation-model-section.tsx
+msgid "実写とアニメの中間"
+msgstr "动漫与写实之间"
 
 #: app/routes/($lang).settings.profile/components/avatar-frame-studio.tsx
 #: app/utils/user-avatar-frame.ts

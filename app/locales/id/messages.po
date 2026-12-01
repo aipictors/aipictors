@@ -2242,6 +2242,7 @@ msgstr "Aturan (Ketentuan Hadiah Kreator)"
 #: app/routes/($lang).generation_.studio/components/studio-page.tsx
 #: app/routes/($lang).generation_.studio/components/studio-toolbar.tsx
 #: app/routes/($lang).generation._index/components/config-view/generation-config-model-recommendation.tsx
+#: app/routes/($lang).generation._index/components/config-view/generation-model-library-provider.tsx
 #: app/routes/($lang).generation._index/components/generation-user-model-from-url.tsx
 #: app/routes/($lang).settings.followed.tags/components/followed-tag-list.tsx
 msgid "元に戻す"
@@ -2677,6 +2678,7 @@ msgid "パスの期限"
 msgstr "Batas waktu pas"
 
 #: app/components/gallery-search-filters.tsx
+#: app/components/model-library/model-library.tsx
 #: app/components/user-models/user-model-browser.tsx
 #: app/components/work/sticker-dialog.tsx
 #: app/lib/achievements/achievement-ui.ts
@@ -5601,6 +5603,10 @@ msgstr "Halaman {0}"
 msgctxt "meta"
 msgid "センシティブ週間お題ランキング"
 msgstr "Peringkat Tema Mingguan Konten Sensitif"
+
+#: app/routes/($lang).generation._index/components/config-view/generation-model-section.tsx
+#~ msgid "写真のような実写風"
+#~ msgstr "Gaya fotorealistik"
 
 #: app/routes/($lang).my._index/components/reported-list-container.tsx
 msgid "規約に合わせて作品を変更したときや、直してほしいところがあるときにお知らせします。編集して「更新」を押すと、完了報告は自動で届きます。"
@@ -13620,6 +13626,7 @@ msgstr "URL baru:"
 
 #: app/components/gallery-search-filters.tsx
 #: app/components/genre-works/genre-works-config.ts
+#: app/lib/model-genre-label.ts
 #: app/lib/requests-api.ts
 #: app/routes/($lang)._main.models.$model/components/ai-model-header.tsx
 #: app/routes/($lang)._main.new.image/components/post-form-item-taste.tsx
@@ -18397,6 +18404,10 @@ msgstr "Pemandangan Stage {stageNumber}: {stageName}"
 msgid "公開できないレイヤーです"
 msgstr "Layer ini tidak dapat dipublikasikan."
 
+#: app/routes/($lang).generation._index/components/config-view/generation-model-library-provider.tsx
+msgid "{genreLabel}向けの設定にしました"
+msgstr "Pengaturan diterapkan untuk {genreLabel}"
+
 #: app/routes/($lang)._main.help._index/components/help-sections.ts
 msgid "生成した画像は自分の作品として投稿できますか？"
 msgstr "Apakah saya bisa memposting gambar yang dibuat sebagai karya saya?"
@@ -19366,6 +19377,10 @@ msgstr "Aipictors didukung oleh {0} orang ini. Terima kasih selalu!"
 #: app/routes/($lang).settings.profile/components/setting-profile-form.tsx
 msgid "R18 用の英語プロフィール"
 msgstr "Profil bahasa Inggris untuk R18"
+
+#: app/routes/($lang).generation._index/components/config-view/generation-model-section.tsx
+msgid "アニメ風"
+msgstr "Gaya anime"
 
 #: app/routes/($lang).requests.plans.$plan/route.tsx
 msgid "プランを編集する"
@@ -23949,6 +23964,7 @@ msgid "オンにすると、画像生成はフリーコインだけで行いま�
 msgstr "Jika diaktifkan, pembuatan gambar hanya akan menggunakan koin gratis. Anda tidak dapat membuat gambar saat koin gratis habis. Ini tidak memengaruhi dukungan, bingkai avatar, dan lainnya."
 
 #: app/components/genre-works/genre-works-config.ts
+#: app/lib/model-genre-label.ts
 #: app/routes/($lang)._main.models.$model/components/ai-model-header.tsx
 #: app/routes/($lang)._main.new.image/components/post-form-item-taste.tsx
 #: app/routes/($lang)._main.posts.$post._index/components/moderation-style-report-dialog.tsx
@@ -24055,6 +24071,10 @@ msgstr "👑 Peringkat total"
 #: app/routes/($lang)._main.guideline/components/guideline-article.tsx
 msgid "外部サイトへの不適切な誘導"
 msgstr "Pengalihan yang tidak pantas ke situs eksternal"
+
+#: app/routes/($lang).generation._index/components/config-view/generation-model-section.tsx
+msgid "実写風"
+msgstr "Gaya realistis"
 
 #: app/routes/($lang)._main.new.image/components/post-form-item-bot-grading.tsx
 #: app/routes/($lang)._main.posts.$post.image.edit._index/components/ai-evaluation-section.tsx
@@ -26026,6 +26046,11 @@ msgstr "Dihapus dalam {0} hari"
 #: app/routes/($lang).settings.points/components/coin-support-tab.tsx
 msgid "今週 推された"
 msgstr "Dukungan diterima minggu ini"
+
+#. placeholder {0}: genreHints[genre]
+#: app/routes/($lang).generation._index/components/config-view/generation-model-section.tsx
+msgid "{label}: {0}"
+msgstr "{label}: {0}"
 
 #. placeholder {0}: price.toLocaleString()
 #: app/routes/($lang).settings.profile/components/avatar-frame-studio.tsx
@@ -29955,6 +29980,7 @@ msgstr "Terpilih"
 msgid "もっと"
 msgstr "Lainnya"
 
+#: app/lib/model-genre-label.ts
 #: app/routes/($lang)._main._index/components/home-navigation-sections.tsx
 #: app/routes/($lang)._main.invite/components/invite-link-panel.tsx
 #: app/routes/($lang)._main.users.$user._index/components/user-action-other.tsx
@@ -31355,6 +31381,7 @@ msgid "展示：東海市芸術劇場 4階ギャラリー（愛知県東海市�
 msgstr "Pameran: Galeri Lantai 4, Tokai City Arts Theatre (137 Ota Town, Tokai City, Aichi)"
 
 #: app/components/genre-works/genre-works-config.ts
+#: app/lib/model-genre-label.ts
 #: app/routes/($lang)._main.models.$model/components/ai-model-header.tsx
 #: app/routes/($lang)._main.new.image/components/post-form-item-taste.tsx
 #: app/routes/($lang)._main.posts.$post._index/components/moderation-style-report-dialog.tsx
@@ -33686,6 +33713,10 @@ msgstr "Riwayat penerimaan"
 msgctxt "Cancel anytime · charged in JPY"
 msgid "いつでも解約できます"
 msgstr "Bisa dibatalkan kapan saja"
+
+#: app/routes/($lang).generation._index/components/config-view/generation-model-section.tsx
+#~ msgid "アニメ風のイラスト"
+#~ msgstr "Ilustrasi gaya anime"
 
 #: app/routes/($lang)._main.generation.about/components/generation-about-page.tsx
 msgid "サポートへのお問い合わせはこちら"
@@ -38608,6 +38639,10 @@ msgstr "{pendingCount}"
 msgid "高画質化・高解像度のコインが重い"
 msgstr "Peningkatan kualitas/resolusi tinggi memakan terlalu banyak koin"
 
+#: app/routes/($lang).generation._index/components/config-view/generation-model-section.tsx
+#~ msgid "実写とイラストの中間"
+#~ msgstr "Campuran realistik dan ilustrasi"
+
 #: app/routes/($lang)._main.contributors/assets/contributors.ts
 msgid "アプリの翻訳などにコントリビュート頂いております。"
 msgstr "Berkontribusi dalam terjemahan aplikasi, dsb."
@@ -39157,6 +39192,7 @@ msgstr "Layanan pembuatan disediakan secara best-effort. Mungkin butuh waktu unt
 msgid "いいねを取り消す"
 msgstr "Batal suka"
 
+#: app/lib/model-genre-label.ts
 #: app/lib/requests-api.ts
 #: app/routes/($lang)._main.stickers._index/components/sticker-mobile-panel.tsx
 #: app/routes/($lang)._main.stickers._index/components/sticker-toolbar.tsx
@@ -39761,6 +39797,10 @@ msgstr "Balik urutan"
 #: app/routes/($lang).generation._index/components/config-view/generation-config-output.tsx
 msgid "高解像度は1枚ずつ"
 msgstr "Resolusi tinggi: 1 gambar"
+
+#: app/routes/($lang).generation._index/components/config-view/generation-model-section.tsx
+msgid "実写とアニメの中間"
+msgstr "Gaya campuran"
 
 #: app/routes/($lang).settings.profile/components/avatar-frame-studio.tsx
 #: app/utils/user-avatar-frame.ts

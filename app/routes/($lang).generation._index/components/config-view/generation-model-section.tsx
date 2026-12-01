@@ -18,7 +18,13 @@ import {
 } from "~/components/user-models/user-model-pickup-banner"
 import { Link } from "~/lib/app/locale-router"
 import { baseModelLabel } from "~/lib/user-models/constants"
+import { MODEL_GENRE_LABELS } from "~/lib/model-genre-label"
 import { cn } from "~/lib/utils"
+import {
+  findRepresentativeModel,
+  REPRESENTATIVE_GENRES,
+  type RepresentativeGenre,
+} from "~/routes/($lang).generation._index/utils/representative-models"
 import {
   isLiteOnlyModel,
   isNoQueueModel,
@@ -90,6 +96,68 @@ const toModelCostCaption = (modelName: string, modelType: string) => {
       <CoinIcon className="size-3 shrink-0" />
       {modelCoinCost(modelName)}・<Trans>約{seconds}秒</Trans>
     </>
+  )
+}
+
+/**
+ * ジャンルのボタン（押すと代表モデルとおすすめ設定をまとめて入れる）
+ */
+function GenreButtons() {
+  const { t, i18n } = useLingui()
+  const context = useGenerationContext()
+  const library = useModelLibraryLauncher()
+  const userModelSelection = useUserModelSelection()
+  const genreHints: Record<RepresentativeGenre, string> = {
+    illustration: t`アニメ風`,
+    real: t`実写風`,
+    "semi-real": t`実写とアニメの中間`,
+  }
+  const currentId = userModelSelection.checkpoint
+    ? null
+    : context.config.modelId
+  return (
+    <div className="grid grid-cols-3 gap-2">
+      {REPRESENTATIVE_GENRES.map((genre) => {
+        const model = findRepresentativeModel(genre, context.imageModels)
+        if (!model) return null
+        const label = i18n._(MODEL_GENRE_LABELS[genre])
+        const isSelected = currentId === model.id
+        return (
+          <button
+            key={genre}
+            type="button"
+            onClick={() => library.selectGenre(genre)}
+            aria-pressed={isSelected}
+            title={t`${label}: ${genreHints[genre]}`}
+            className={cn(
+              "group relative overflow-hidden rounded-lg border text-left transition-colors",
+              isSelected
+                ? "border-foreground ring-1 ring-foreground"
+                : "hover:border-foreground/50",
+            )}
+          >
+            <span className="block aspect-[4/3] w-full bg-muted">
+              {model.thumbnailImageURL && (
+                <img
+                  src={toResizedImageUrl(model.thumbnailImageURL, 240)}
+                  alt=""
+                  className="size-full object-cover"
+                  draggable={false}
+                />
+              )}
+            </span>
+            <span className="block bg-background px-2 py-1">
+              <span className="block font-semibold text-sm leading-5">
+                {label}
+              </span>
+              <span className="block truncate text-[11px] text-muted-foreground leading-4">
+                {genreHints[genre]}
+              </span>
+            </span>
+          </button>
+        )
+      })}
+    </div>
   )
 }
 
@@ -182,6 +250,8 @@ export function GenerationModelSection(props: Props) {
           {t`アップロード`}
         </ConfigHeaderAction>
       </ConfigSectionHeader>
+
+      <GenreButtons />
 
       {/* 選択中のモデル */}
       <div className="flex items-center gap-3 rounded-lg border bg-background p-2">

@@ -7,6 +7,7 @@ import type {
   OfficialCheckpoint,
   OfficialLora,
 } from "~/components/model-library/model-library-types"
+import { classifyModelGenre } from "~/lib/model-genre"
 import { baseModelLabel } from "~/lib/user-models/constants"
 import { officialLoraFamily } from "~/lib/user-models/lora-compat"
 import type { UserModel, UserModelBaseModel } from "~/lib/user-models/types"
@@ -131,6 +132,13 @@ export const filterLibraryItems = (
   const filtered = items.filter((item) => {
     if (filters.kind && item.kind !== filters.kind) return false
     if (filters.baseModel && item.baseModel !== filters.baseModel) return false
+    if (
+      filters.genre &&
+      item.officialCheckpoint &&
+      classifyModelGenre(item.officialCheckpoint) !== filters.genre
+    ) {
+      return false
+    }
     if (q === "") return true
     const haystack = [
       item.name,

@@ -2242,6 +2242,7 @@ msgstr "Quy định (Điều khoản phần thưởng nhà sáng tạo)"
 #: app/routes/($lang).generation_.studio/components/studio-page.tsx
 #: app/routes/($lang).generation_.studio/components/studio-toolbar.tsx
 #: app/routes/($lang).generation._index/components/config-view/generation-config-model-recommendation.tsx
+#: app/routes/($lang).generation._index/components/config-view/generation-model-library-provider.tsx
 #: app/routes/($lang).generation._index/components/generation-user-model-from-url.tsx
 #: app/routes/($lang).settings.followed.tags/components/followed-tag-list.tsx
 msgid "元に戻す"
@@ -2677,6 +2678,7 @@ msgid "パスの期限"
 msgstr "Hạn của vé"
 
 #: app/components/gallery-search-filters.tsx
+#: app/components/model-library/model-library.tsx
 #: app/components/user-models/user-model-browser.tsx
 #: app/components/work/sticker-dialog.tsx
 #: app/lib/achievements/achievement-ui.ts
@@ -5601,6 +5603,10 @@ msgstr "Trang {0}"
 msgctxt "meta"
 msgid "センシティブ週間お題ランキング"
 msgstr "Bảng xếp hạng chủ đề nội dung nhạy cảm hàng tuần"
+
+#: app/routes/($lang).generation._index/components/config-view/generation-model-section.tsx
+#~ msgid "写真のような実写風"
+#~ msgstr "Phong cách chân thực như ảnh chụp"
 
 #: app/routes/($lang).my._index/components/reported-list-container.tsx
 msgid "規約に合わせて作品を変更したときや、直してほしいところがあるときにお知らせします。編集して「更新」を押すと、完了報告は自動で届きます。"
@@ -13620,6 +13626,7 @@ msgstr "URL mới:"
 
 #: app/components/gallery-search-filters.tsx
 #: app/components/genre-works/genre-works-config.ts
+#: app/lib/model-genre-label.ts
 #: app/lib/requests-api.ts
 #: app/routes/($lang)._main.models.$model/components/ai-model-header.tsx
 #: app/routes/($lang)._main.new.image/components/post-form-item-taste.tsx
@@ -18397,6 +18404,10 @@ msgstr "Cảnh màn {stageNumber} “{stageName}”"
 msgid "公開できないレイヤーです"
 msgstr "Layer này không thể công khai."
 
+#: app/routes/($lang).generation._index/components/config-view/generation-model-library-provider.tsx
+msgid "{genreLabel}向けの設定にしました"
+msgstr "Đã áp dụng cài đặt cho {genreLabel}"
+
 #: app/routes/($lang)._main.help._index/components/help-sections.ts
 msgid "生成した画像は自分の作品として投稿できますか？"
 msgstr "Tôi có thể đăng hình ảnh đã tạo làm tác phẩm của mình không?"
@@ -19366,6 +19377,10 @@ msgstr "Aipictors được hỗ trợ bởi {0} người dùng tại đây. Luô
 #: app/routes/($lang).settings.profile/components/setting-profile-form.tsx
 msgid "R18 用の英語プロフィール"
 msgstr "Hồ sơ tiếng Anh dành cho R18"
+
+#: app/routes/($lang).generation._index/components/config-view/generation-model-section.tsx
+msgid "アニメ風"
+msgstr "Phong cách anime"
 
 #: app/routes/($lang).requests.plans.$plan/route.tsx
 msgid "プランを編集する"
@@ -23949,6 +23964,7 @@ msgid "オンにすると、画像生成はフリーコインだけで行いま�
 msgstr "Khi bật, quá trình tạo ảnh sẽ chỉ dùng xu miễn phí. Bạn không thể tạo khi hết xu miễn phí. Việc ủng hộ, khung ảnh đại diện và các tính năng khác sẽ không bị ảnh hưởng."
 
 #: app/components/genre-works/genre-works-config.ts
+#: app/lib/model-genre-label.ts
 #: app/routes/($lang)._main.models.$model/components/ai-model-header.tsx
 #: app/routes/($lang)._main.new.image/components/post-form-item-taste.tsx
 #: app/routes/($lang)._main.posts.$post._index/components/moderation-style-report-dialog.tsx
@@ -24055,6 +24071,10 @@ msgstr "👑 Bảng xếp hạng tổng"
 #: app/routes/($lang)._main.guideline/components/guideline-article.tsx
 msgid "外部サイトへの不適切な誘導"
 msgstr "Chuyển hướng không phù hợp đến các trang web bên ngoài"
+
+#: app/routes/($lang).generation._index/components/config-view/generation-model-section.tsx
+msgid "実写風"
+msgstr "Phong cách ảnh thực"
 
 #: app/routes/($lang)._main.new.image/components/post-form-item-bot-grading.tsx
 #: app/routes/($lang)._main.posts.$post.image.edit._index/components/ai-evaluation-section.tsx
@@ -26026,6 +26046,11 @@ msgstr "Sẽ xóa hình ảnh sau {0} ngày"
 #: app/routes/($lang).settings.points/components/coin-support-tab.tsx
 msgid "今週 推された"
 msgstr "Được ủng hộ tuần này"
+
+#. placeholder {0}: genreHints[genre]
+#: app/routes/($lang).generation._index/components/config-view/generation-model-section.tsx
+msgid "{label}: {0}"
+msgstr "{label}: {0}"
 
 #. placeholder {0}: price.toLocaleString()
 #: app/routes/($lang).settings.profile/components/avatar-frame-studio.tsx
@@ -29955,6 +29980,7 @@ msgstr "Đã chọn"
 msgid "もっと"
 msgstr "Xem thêm"
 
+#: app/lib/model-genre-label.ts
 #: app/routes/($lang)._main._index/components/home-navigation-sections.tsx
 #: app/routes/($lang)._main.invite/components/invite-link-panel.tsx
 #: app/routes/($lang)._main.users.$user._index/components/user-action-other.tsx
@@ -31355,6 +31381,7 @@ msgid "展示：東海市芸術劇場 4階ギャラリー（愛知県東海市�
 msgstr "Triển lãm: Phòng trưng bày tầng 4, Nhà hát nghệ thuật Tokai (137 Shimohamada, Ota-machi, Tokai, Aichi)"
 
 #: app/components/genre-works/genre-works-config.ts
+#: app/lib/model-genre-label.ts
 #: app/routes/($lang)._main.models.$model/components/ai-model-header.tsx
 #: app/routes/($lang)._main.new.image/components/post-form-item-taste.tsx
 #: app/routes/($lang)._main.posts.$post._index/components/moderation-style-report-dialog.tsx
@@ -33686,6 +33713,10 @@ msgstr "Lịch sử nhận"
 msgctxt "Cancel anytime · charged in JPY"
 msgid "いつでも解約できます"
 msgstr "Có thể hủy bất cứ lúc nào"
+
+#: app/routes/($lang).generation._index/components/config-view/generation-model-section.tsx
+#~ msgid "アニメ風のイラスト"
+#~ msgstr "Minh họa phong cách anime"
 
 #: app/routes/($lang)._main.generation.about/components/generation-about-page.tsx
 msgid "サポートへのお問い合わせはこちら"
@@ -38608,6 +38639,10 @@ msgstr "{pendingCount}"
 msgid "高画質化・高解像度のコインが重い"
 msgstr "Chi phí xu cho độ phân giải cao quá lớn"
 
+#: app/routes/($lang).generation._index/components/config-view/generation-model-section.tsx
+#~ msgid "実写とイラストの中間"
+#~ msgstr "Lai giữa chân thực và minh họa"
+
 #: app/routes/($lang)._main.contributors/assets/contributors.ts
 msgid "アプリの翻訳などにコントリビュート頂いております。"
 msgstr "Đã đóng góp vào việc dịch ứng dụng và hơn thế nữa."
@@ -39157,6 +39192,7 @@ msgstr "Dịch vụ tạo ảnh hoạt động theo nguyên tắc nỗ lực t�
 msgid "いいねを取り消す"
 msgstr "Bỏ thích"
 
+#: app/lib/model-genre-label.ts
 #: app/lib/requests-api.ts
 #: app/routes/($lang)._main.stickers._index/components/sticker-mobile-panel.tsx
 #: app/routes/($lang)._main.stickers._index/components/sticker-toolbar.tsx
@@ -39761,6 +39797,10 @@ msgstr "Đảo ngược"
 #: app/routes/($lang).generation._index/components/config-view/generation-config-output.tsx
 msgid "高解像度は1枚ずつ"
 msgstr "Độ phân giải cao: 1 ảnh mỗi lần"
+
+#: app/routes/($lang).generation._index/components/config-view/generation-model-section.tsx
+msgid "実写とアニメの中間"
+msgstr "Phong cách lai"
 
 #: app/routes/($lang).settings.profile/components/avatar-frame-studio.tsx
 #: app/utils/user-avatar-frame.ts

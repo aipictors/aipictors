@@ -1,3 +1,4 @@
+import type { ModelGenre } from "~/lib/model-genre"
 import type {
   UserModel,
   UserModelBaseModel,
@@ -19,6 +20,10 @@ export type ModelLibraryFilters = {
   q: string
   kind: UserModelKind | null
   baseModel: UserModelBaseModel | null
+  /**
+   * 公式チェックポイントのジャンル（みんなのモデル・LoRA は絞り込まない）
+   */
+  genre: ModelGenre | null
   sort: ModelLibrarySort
   /**
    * みんなのモデルで R-18 も表示する
@@ -30,6 +35,7 @@ export const defaultModelLibraryFilters: ModelLibraryFilters = {
   q: "",
   kind: null,
   baseModel: null,
+  genre: null,
   sort: "popular",
   includeR18: false,
 }
@@ -42,6 +48,7 @@ export type OfficialCheckpoint = {
   name: string
   displayName: string | null
   type: string
+  category?: string | null
   thumbnailImageURL: string | null
   prompts: string[]
   isNew?: boolean | null

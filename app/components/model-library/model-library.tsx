@@ -88,6 +88,8 @@ import {
   type UserModelKind,
 } from "~/lib/user-models/types"
 import { useUserModelUploads } from "~/lib/user-models/upload-queue"
+import { MODEL_GENRES } from "~/lib/model-genre"
+import { MODEL_GENRE_LABELS } from "~/lib/model-genre-label"
 import { cn } from "~/lib/utils"
 
 export type ModelLibraryProps = {
@@ -248,6 +250,10 @@ const isSafetensors = (file: File) =>
  */
 export function ModelLibrary(props: ModelLibraryProps) {
   const { t, i18n } = useLingui()
+  const genreOptions = MODEL_GENRES.map((value) => ({
+    value,
+    label: i18n._(MODEL_GENRE_LABELS[value]),
+  }))
   const authContext = useContext(AuthContext)
   const isDialog = props.variant === "dialog"
   const navigate = useNavigate()
@@ -595,7 +601,10 @@ export function ModelLibrary(props: ModelLibraryProps) {
   const currentSection =
     sections.find((item) => item.value === section) ?? sections[0]
   const hasFilters =
-    filters.q !== "" || filters.kind !== null || filters.baseModel !== null
+    filters.q !== "" ||
+    filters.kind !== null ||
+    filters.baseModel !== null ||
+    filters.genre !== null
   const linkTarget = isDialog ? "_blank" : undefined
 
   const sectionCount = (value: ModelLibrarySection): string | null => {
@@ -680,7 +689,12 @@ export function ModelLibrary(props: ModelLibraryProps) {
               variant="outline"
               onClick={() => {
                 setSearchText("")
-                updateFilters({ q: "", kind: null, baseModel: null })
+                updateFilters({
+                  q: "",
+                  kind: null,
+                  baseModel: null,
+                  genre: null,
+                })
               }}
             >
               {t`条件をクリア`}
@@ -935,6 +949,31 @@ export function ModelLibrary(props: ModelLibraryProps) {
                 {t`チェックポイント`}
               </Chip>
               <span className="mx-1 h-4 w-px shrink-0 bg-border" />
+              {section !== "community" && filters.kind !== "LORA" && (
+                <>
+                  <Chip
+                    isActive={filters.genre === null}
+                    onClick={() => updateFilters({ genre: null })}
+                  >
+                    {t`すべて`}
+                  </Chip>
+                  {genreOptions.map((genre) => (
+                    <Chip
+                      key={genre.value}
+                      isActive={filters.genre === genre.value}
+                      onClick={() =>
+                        updateFilters({
+                          genre:
+                            filters.genre === genre.value ? null : genre.value,
+                        })
+                      }
+                    >
+                      {genre.label}
+                    </Chip>
+                  ))}
+                  <span className="mx-1 h-4 w-px shrink-0 bg-border" />
+                </>
+              )}
               {baseOptions.map((base) => (
                 <Chip
                   key={base.value}
