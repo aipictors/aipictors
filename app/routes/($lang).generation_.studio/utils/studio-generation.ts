@@ -153,7 +153,11 @@ export const findStudioControlNetOutput = (props: {
 /** 構図の守り方（ポーズだけ・ポーズと立体感・シルエット） */
 export type StudioGuideMode = "pose" | "pose-depth" | "depth"
 
-export const studioGuideModes: StudioGuideMode[] = ["pose", "pose-depth", "depth"]
+export const studioGuideModes: StudioGuideMode[] = [
+  "pose",
+  "pose-depth",
+  "depth",
+]
 
 /**
  * 守り方に合わせて使う ControlNet を決める（main: 1 つ目、withDepth: 骨格に奥行きを添えるか）。

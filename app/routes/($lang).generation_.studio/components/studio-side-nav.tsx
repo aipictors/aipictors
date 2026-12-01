@@ -105,9 +105,15 @@ export function StudioSizePanel() {
       <p className="text-muted-foreground text-xs">
         {t`生成する絵の縦横比と大きさです。3D の画面の白い枠が、この比率になります（生成画面と同じ設定）`}
       </p>
-      <GenerationConfigOutput modelType={context.config.modelType} part="size" />
+      <GenerationConfigOutput
+        modelType={context.config.modelType}
+        part="size"
+      />
       <div className="border-t pt-3">
-        <GenerationConfigOutput modelType={context.config.modelType} part="count" />
+        <GenerationConfigOutput
+          modelType={context.config.modelType}
+          part="count"
+        />
       </div>
     </div>
   )
@@ -136,7 +142,9 @@ export function StudioDrawPanel(props: {
       <div className="grid grid-cols-2 gap-1.5">
         <button
           type="button"
-          onClick={() => props.onChangeTool(props.tool === "pen" ? null : "pen")}
+          onClick={() =>
+            props.onChangeTool(props.tool === "pen" ? null : "pen")
+          }
           className={configChipClass({
             isSelected: props.tool === "pen",
             className: "flex h-12 flex-col gap-0.5 text-xs",
@@ -255,7 +263,10 @@ export function StudioSettingsPanel(props: {
       <div className="space-y-3 rounded-lg border p-3">
         <label className={row}>
           <span>{t`人形のガイドライン（中心線・輪切り）`}</span>
-          <Switch checked={props.isGuideVisible} onCheckedChange={props.onToggleGuide} />
+          <Switch
+            checked={props.isGuideVisible}
+            onCheckedChange={props.onToggleGuide}
+          />
         </label>
         {props.isGuideVisible && (
           <div className="space-y-1">
@@ -275,7 +286,10 @@ export function StudioSettingsPanel(props: {
             <Grid3x3Icon className="size-4" />
             {t`グリッド`}
           </span>
-          <Switch checked={props.isGridVisible} onCheckedChange={props.onToggleGrid} />
+          <Switch
+            checked={props.isGridVisible}
+            onCheckedChange={props.onToggleGrid}
+          />
         </label>
         <label className={row}>
           <span className="flex items-center gap-1.5">

@@ -101,7 +101,12 @@ export const createRandomScene = (props: {
   const people = scene.layers.filter(
     (layer): layer is StudioPersonLayer => layer.kind === "person",
   )
-  const characters: StudioDollCharacterId[] = ["doll", "doll", "doll-male", "doll-semi"]
+  const characters: StudioDollCharacterId[] = [
+    "doll",
+    "doll",
+    "doll-male",
+    "doll-semi",
+  ]
   const layers = scene.layers.map((layer) => {
     if (layer.kind !== "person") return layer
     const doll = toDollPerson(layer, pick(characters, random))
@@ -123,7 +128,12 @@ export const createRandomScene = (props: {
     camera: {
       ...scene.camera,
       azimuth: scene.camera.azimuth + Math.round((random() - 0.5) * 60),
-      elevation: Math.round(Math.max(-8, Math.min(25, scene.camera.elevation + (random() - 0.4) * 20))),
+      elevation: Math.round(
+        Math.max(
+          -8,
+          Math.min(25, scene.camera.elevation + (random() - 0.4) * 20),
+        ),
+      ),
     },
   }
   return { scene, prompt: pick(moods, random) }

@@ -58,7 +58,9 @@ export function StudioFloatingToolbar(props: Props) {
     ]
   const button =
     "flex size-8 items-center justify-center rounded-full text-white/85 hover:bg-white/15 hover:text-white"
-  const expression = props.bubble ? findExpressionWord(props.bubble.prompt) : null
+  const expression = props.bubble
+    ? findExpressionWord(props.bubble.prompt)
+    : null
 
   return (
     <div
@@ -79,7 +81,8 @@ export function StudioFloatingToolbar(props: Props) {
               aria-pressed={props.tool === item.id}
               className={cn(
                 button,
-                props.tool === item.id && "bg-fuchsia-500 text-white hover:bg-fuchsia-500",
+                props.tool === item.id &&
+                  "bg-fuchsia-500 text-white hover:bg-fuchsia-500",
               )}
             >
               <Icon className="size-4" />

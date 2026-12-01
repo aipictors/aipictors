@@ -46,7 +46,13 @@ export function StudioMobileSheet(props: Props) {
 
   const tabs: { id: StudioSheetTab; label: string; icon: LucideIcon }[] = [
     ...(props.hasSelection
-      ? [{ id: "detail" as const, label: t`選択中`, icon: SlidersHorizontalIcon }]
+      ? [
+          {
+            id: "detail" as const,
+            label: t`選択中`,
+            icon: SlidersHorizontalIcon,
+          },
+        ]
       : []),
     { id: "scene", label: t`シーン`, icon: MountainIcon },
     { id: "character", label: t`キャラ`, icon: UserRoundIcon },

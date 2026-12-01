@@ -8,11 +8,7 @@ import {
   Undo2Icon,
 } from "lucide-react"
 import { useState } from "react"
-import {
-  Dialog,
-  DialogContent,
-  DialogTitle,
-} from "~/components/ui/dialog"
+import { Dialog, DialogContent, DialogTitle } from "~/components/ui/dialog"
 import { Link } from "~/lib/app/locale-router"
 import { cn } from "~/lib/utils"
 import { GenerationConfigView } from "~/routes/($lang).generation._index/components/config-view/generation-config-view"

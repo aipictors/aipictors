@@ -123,7 +123,10 @@ export function StudioRecentResults(props: Props) {
   if (variant === "strip") {
     return (
       <div
-        className={cn("flex min-w-0 items-center gap-1 overflow-x-auto", props.className)}
+        className={cn(
+          "flex min-w-0 items-center gap-1 overflow-x-auto",
+          props.className,
+        )}
         data-testid="studio-recent-strip"
       >
         {isWaiting && (
@@ -145,7 +148,9 @@ export function StudioRecentResults(props: Props) {
             {loading ? t`読み込んでいます` : t`まだありません`}
           </p>
         ) : (
-          <div className="grid grid-cols-3 gap-1.5">{results.map(thumbnail)}</div>
+          <div className="grid grid-cols-3 gap-1.5">
+            {results.map(thumbnail)}
+          </div>
         )}
         <Link
           to="/generation"
@@ -169,7 +174,9 @@ export function StudioRecentResults(props: Props) {
       {results.length === 0 ? (
         <p className="text-muted-foreground text-xs">{t`まだありません`}</p>
       ) : (
-        <div className="grid grid-cols-4 gap-1">{results.slice(0, 8).map(thumbnail)}</div>
+        <div className="grid grid-cols-4 gap-1">
+          {results.slice(0, 8).map(thumbnail)}
+        </div>
       )}
       {dialog}
     </section>

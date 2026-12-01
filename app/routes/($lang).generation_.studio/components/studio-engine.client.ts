@@ -2186,11 +2186,16 @@ export const createStudioEngine = (
       let top: Vector3
       if (entry.skeleton !== null) {
         top = entry.skeleton.headCenter.clone()
-        top.y += 0.16 * (entry.layer.kind === "person" ? entry.layer.height / 1.6 : 1)
+        top.y +=
+          0.16 * (entry.layer.kind === "person" ? entry.layer.height / 1.6 : 1)
       } else {
         const box = new Box3().setFromObject(entry.root)
         if (box.isEmpty()) return null
-        top = new Vector3((box.min.x + box.max.x) / 2, box.max.y, (box.min.z + box.max.z) / 2)
+        top = new Vector3(
+          (box.min.x + box.max.x) / 2,
+          box.max.y,
+          (box.min.z + box.max.z) / 2,
+        )
       }
       const projected = top.project(camera)
       if (projected.z > 1) return null

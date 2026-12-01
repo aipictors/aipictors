@@ -23,11 +23,21 @@ function GuideIllustration(props: { mode: StudioGuideMode }) {
   const hasPose = props.mode !== "depth"
   return (
     <svg viewBox="0 0 60 60" className="size-full" aria-hidden="true">
-      <rect width="60" height="60" fill={hasDepth ? "#0d0d12" : "#000"} rx="6" />
+      <rect
+        width="60"
+        height="60"
+        fill={hasDepth ? "#0d0d12" : "#000"}
+        rx="6"
+      />
       {hasDepth && (
         <g>
           <defs>
-            <radialGradient id={`depth-${props.mode}`} cx="50%" cy="40%" r="60%">
+            <radialGradient
+              id={`depth-${props.mode}`}
+              cx="50%"
+              cy="40%"
+              r="60%"
+            >
               <stop offset="0%" stopColor="#f2f2f2" />
               <stop offset="100%" stopColor="#555" />
             </radialGradient>
@@ -56,7 +66,14 @@ function GuideIllustration(props: { mode: StudioGuideMode }) {
             [26, 47],
             [34, 47],
           ].map(([x, y]) => (
-            <circle key={`${x}-${y}`} cx={x} cy={y} r="1.8" fill="#fff" stroke="none" />
+            <circle
+              key={`${x}-${y}`}
+              cx={x}
+              cy={y}
+              r="1.8"
+              fill="#fff"
+              stroke="none"
+            />
           ))}
         </g>
       )}

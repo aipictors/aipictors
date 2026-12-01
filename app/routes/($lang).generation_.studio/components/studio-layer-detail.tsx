@@ -2,6 +2,7 @@ import type { MessageDescriptor } from "@lingui/core"
 import { msg } from "@lingui/core/macro"
 import { useLingui } from "@lingui/react/macro"
 import {
+  ChevronDownIcon,
   Camera,
   FlipHorizontal2Icon,
   Hand,
@@ -279,203 +280,216 @@ export function StudioLayerDetail(props: Props) {
         onChange={(value) => change({ opacity: value }, `opacity:${layer.id}`)}
       />
 
-      <div className="space-y-3 rounded-lg border p-3">
-        <label className="flex items-center justify-between gap-2 text-sm">
-          <span>{t`生成に使用（領域として渡す）`}</span>
-          <Switch
-            checked={layer.isUsedForGeneration}
-            onCheckedChange={(checked) =>
-              change({ isUsedForGeneration: checked })
+      <details className="group rounded-lg border">
+        <summary className="flex cursor-pointer list-none items-center justify-between px-3 py-2 text-muted-foreground text-xs">
+          {t`詳しく（生成への反映: 領域・奥行き・参照画像）`}
+          <ChevronDownIcon className="size-4 transition-transform group-open:rotate-180" />
+        </summary>
+        <div className="space-y-3 border-t p-3">
+          <label className="flex items-center justify-between gap-2 text-sm">
+            <span>{t`生成に使用（領域として渡す）`}</span>
+            <Switch
+              checked={layer.isUsedForGeneration}
+              onCheckedChange={(checked) =>
+                change({ isUsedForGeneration: checked })
+              }
+            />
+          </label>
+          <Field
+            label={t`割り当てるプロンプト`}
+            hint={
+              layer.kind === "person"
+                ? t`2 人以上いるとき、この人の範囲だけに効かせます`
+                : t`今はプロンプトの最後に足します`
             }
-          />
-        </label>
-        <Field
-          label={t`割り当てるプロンプト`}
-          hint={
-            layer.kind === "person"
-              ? t`2 人以上いるとき、この人の範囲だけに効かせます`
-              : t`今はプロンプトの最後に足します`
-          }
-        >
-          <Textarea
-            value={layer.prompt}
-            placeholder={promptPlaceholder}
-            rows={2}
-            maxLength={400}
-            onChange={(event) =>
-              change({ prompt: event.target.value }, `prompt:${layer.id}`)
-            }
-            className="min-h-14 text-sm"
-          />
-        </Field>
-        {layer.kind !== "background" && (
-          <Field label={t`生成への反映方法`}>
-            <div className="grid grid-cols-3 gap-1">
-              {influenceOptions.map((option) => (
-                <button
-                  key={option.value}
-                  type="button"
-                  disabled={!option.isAvailable}
-                  onClick={() => toggleInfluence(option.value)}
-                  title={option.isAvailable ? undefined : t`準備中`}
-                  className={configChipClass({
-                    isSelected:
-                      option.isAvailable &&
-                      layer.influences.includes(option.value),
-                    isDisabled: !option.isAvailable,
-                    className: "h-9 px-1 text-[11px]",
-                  })}
-                >
-                  {option.label}
-                </button>
-              ))}
-            </div>
+          >
+            <Textarea
+              value={layer.prompt}
+              placeholder={promptPlaceholder}
+              rows={2}
+              maxLength={400}
+              onChange={(event) =>
+                change({ prompt: event.target.value }, `prompt:${layer.id}`)
+              }
+              className="min-h-14 text-sm"
+            />
           </Field>
-        )}
-      </div>
+          {layer.kind !== "background" && (
+            <Field label={t`生成への反映方法`}>
+              <div className="grid grid-cols-3 gap-1">
+                {influenceOptions.map((option) => (
+                  <button
+                    key={option.value}
+                    type="button"
+                    disabled={!option.isAvailable}
+                    onClick={() => toggleInfluence(option.value)}
+                    title={option.isAvailable ? undefined : t`準備中`}
+                    className={configChipClass({
+                      isSelected:
+                        option.isAvailable &&
+                        layer.influences.includes(option.value),
+                      isDisabled: !option.isAvailable,
+                      className: "h-9 px-1 text-[11px]",
+                    })}
+                  >
+                    {option.label}
+                  </button>
+                ))}
+              </div>
+            </Field>
+          )}
+        </div>
+      </details>
 
       {layer.kind === "person" && (
         <div className="space-y-3">
           {!props.isPersonLookHidden && (
             <>
-          <Field label={t`人物のモデル`}>
-            <div className="grid grid-cols-2 gap-1">
-              {studioCharacterModels.map((model) => (
-                <button
-                  key={model.id}
-                  type="button"
-                  onClick={() =>
-                    changePerson({
-                      characterId: model.id,
-                      // デッサン人形に替えたとき、体型・髪が無ければ標準・ボブにする
-                      ...(isDollCharacter(model.id) && layer.body === undefined
-                        ? { body: createStandardBody() }
-                        : {}),
-                      ...(isDollCharacter(model.id) && layer.hair === undefined
-                        ? {
-                            hair: createDefaultHair(),
-                          }
-                        : {}),
-                    })
+              <Field label={t`人物のモデル`}>
+                <div className="grid grid-cols-2 gap-1">
+                  {studioCharacterModels.map((model) => (
+                    <button
+                      key={model.id}
+                      type="button"
+                      onClick={() =>
+                        changePerson({
+                          characterId: model.id,
+                          // デッサン人形に替えたとき、体型・髪が無ければ標準・ボブにする
+                          ...(isDollCharacter(model.id) &&
+                          layer.body === undefined
+                            ? { body: createStandardBody() }
+                            : {}),
+                          ...(isDollCharacter(model.id) &&
+                          layer.hair === undefined
+                            ? {
+                                hair: createDefaultHair(),
+                              }
+                            : {}),
+                        })
+                      }
+                      className={configChipClass({
+                        isSelected: layer.characterId === model.id,
+                        className: "h-8 px-1 text-xs",
+                      })}
+                    >
+                      {t(model.label)}
+                    </button>
+                  ))}
+                </div>
+              </Field>
+              <Field label={t`性別（人数のタグに使います）`}>
+                <div className="grid grid-cols-3 gap-1">
+                  {(
+                    [
+                      { value: "girl", label: t`女の子` },
+                      { value: "boy", label: t`男の子` },
+                      { value: null, label: t`指定なし` },
+                    ] as const
+                  ).map((item) => (
+                    <button
+                      key={String(item.value)}
+                      type="button"
+                      onClick={() => changePerson({ gender: item.value })}
+                      className={configChipClass({
+                        isSelected: layer.gender === item.value,
+                        className: "h-8 px-1 text-xs",
+                      })}
+                    >
+                      {item.label}
+                    </button>
+                  ))}
+                </div>
+              </Field>
+              <Field label={t`キャラ`}>
+                <Scene3dCharacterPanel
+                  character={layer.character ?? null}
+                  color="#d946ef"
+                  onChange={(character) => changePerson({ character })}
+                />
+              </Field>
+              {isDollCharacter(layer.characterId) ? (
+                <>
+                  <StudioBodyPanel layer={layer} onChange={changePerson} />
+                  <StudioHairPanel
+                    layer={layer}
+                    onChange={changePerson}
+                    selectedTuftId={props.selectedTuftId ?? null}
+                    onSelectTuft={(id) => props.onSelectTuft?.(id)}
+                  />
+                </>
+              ) : (
+                <NumberSlider
+                  label={t`身長`}
+                  value={layer.height}
+                  min={1.0}
+                  max={2.0}
+                  step={0.01}
+                  unit="m"
+                  onChange={(value) =>
+                    changePerson({ height: value }, `height:${layer.id}`)
                   }
-                  className={configChipClass({
-                    isSelected: layer.characterId === model.id,
-                    className: "h-8 px-1 text-xs",
-                  })}
-                >
-                  {t(model.label)}
-                </button>
-              ))}
-            </div>
-          </Field>
-          <Field label={t`性別（人数のタグに使います）`}>
-            <div className="grid grid-cols-3 gap-1">
-              {(
-                [
-                  { value: "girl", label: t`女の子` },
-                  { value: "boy", label: t`男の子` },
-                  { value: null, label: t`指定なし` },
-                ] as const
-              ).map((item) => (
-                <button
-                  key={String(item.value)}
-                  type="button"
-                  onClick={() => changePerson({ gender: item.value })}
-                  className={configChipClass({
-                    isSelected: layer.gender === item.value,
-                    className: "h-8 px-1 text-xs",
-                  })}
-                >
-                  {item.label}
-                </button>
-              ))}
-            </div>
-          </Field>
-          <Field label={t`キャラ`}>
-            <Scene3dCharacterPanel
-              character={layer.character ?? null}
-              color="#d946ef"
-              onChange={(character) => changePerson({ character })}
-            />
-          </Field>
-          {isDollCharacter(layer.characterId) ? (
-            <>
-              <StudioBodyPanel layer={layer} onChange={changePerson} />
-              <StudioHairPanel
-                layer={layer}
-                onChange={changePerson}
-                selectedTuftId={props.selectedTuftId ?? null}
-                onSelectTuft={(id) => props.onSelectTuft?.(id)}
-              />
-            </>
-          ) : (
-            <NumberSlider
-              label={t`身長`}
-              value={layer.height}
-              min={1.0}
-              max={2.0}
-              step={0.01}
-              unit="m"
-              onChange={(value) =>
-                changePerson({ height: value }, `height:${layer.id}`)
-              }
-            />
-          )}
-          <StudioHandsPanel layer={layer} onChange={changePerson} />
-          {isDollCharacter(layer.characterId) && (
-            <>
-              <StudioExpressionPanel layer={layer} onChange={changePerson} />
-              <StudioGuidesPanel layer={layer} onChange={changePerson} />
-            </>
-          )}
-          <Field label={t`ポーズ`}>
-            <div className="grid grid-cols-3 gap-1">
-              {posePresets.map((preset) => (
-                <button
-                  key={preset.id}
-                  type="button"
-                  onClick={() =>
-                    changePerson({ pose: structuredClone(preset.pose) })
-                  }
-                  className="h-9 rounded-md border bg-background px-1 text-xs hover:bg-muted"
-                >
-                  {t(preset.label)}
-                </button>
-              ))}
-            </div>
-            <div className="mt-1 grid grid-cols-2 gap-1">
+                />
+              )}
+              <StudioHandsPanel layer={layer} onChange={changePerson} />
+              {isDollCharacter(layer.characterId) && (
+                <>
+                  <StudioExpressionPanel
+                    layer={layer}
+                    onChange={changePerson}
+                  />
+                  <StudioGuidesPanel layer={layer} onChange={changePerson} />
+                </>
+              )}
+              <Field label={t`ポーズ`}>
+                <div className="grid grid-cols-3 gap-1">
+                  {posePresets.map((preset) => (
+                    <button
+                      key={preset.id}
+                      type="button"
+                      onClick={() =>
+                        changePerson({ pose: structuredClone(preset.pose) })
+                      }
+                      className="h-9 rounded-md border bg-background px-1 text-xs hover:bg-muted"
+                    >
+                      {t(preset.label)}
+                    </button>
+                  ))}
+                </div>
+                <div className="mt-1 grid grid-cols-2 gap-1">
+                  <button
+                    type="button"
+                    onClick={() =>
+                      changePerson({ pose: mirrorPose(layer.pose) })
+                    }
+                    className="flex h-9 items-center justify-center gap-1 rounded-md border bg-background text-xs hover:bg-muted"
+                  >
+                    <FlipHorizontal2Icon className="size-3.5" />
+                    {t`左右反転`}
+                  </button>
+                  <button
+                    type="button"
+                    onClick={() => changePerson({ pose: createStandingPose() })}
+                    className="flex h-9 items-center justify-center gap-1 rounded-md border bg-background text-xs hover:bg-muted"
+                  >
+                    <RotateCcwIcon className="size-3.5" />
+                    {t`立ちに戻す`}
+                  </button>
+                </div>
+              </Field>
               <button
                 type="button"
-                onClick={() => changePerson({ pose: mirrorPose(layer.pose) })}
-                className="flex h-9 items-center justify-center gap-1 rounded-md border bg-background text-xs hover:bg-muted"
+                onClick={props.onTogglePoseTool}
+                className={configChipClass({
+                  isSelected: props.isPoseTool,
+                  className:
+                    "flex h-10 w-full items-center justify-center gap-1.5 text-sm",
+                })}
               >
-                <FlipHorizontal2Icon className="size-3.5" />
-                {t`左右反転`}
+                <Hand className="size-4" />
+                {props.isPoseTool
+                  ? t`関節を曲げる（オン）: 3D の画面で手足をドラッグ`
+                  : t`関節を曲げる`}
               </button>
-              <button
-                type="button"
-                onClick={() => changePerson({ pose: createStandingPose() })}
-                className="flex h-9 items-center justify-center gap-1 rounded-md border bg-background text-xs hover:bg-muted"
-              >
-                <RotateCcwIcon className="size-3.5" />
-                {t`立ちに戻す`}
-              </button>
-            </div>
-          </Field>
-          <button
-            type="button"
-            onClick={props.onTogglePoseTool}
-            className={configChipClass({
-              isSelected: props.isPoseTool,
-              className:
-                "flex h-10 w-full items-center justify-center gap-1.5 text-sm",
-            })}
-          >
-            <Hand className="size-4" />
-            {props.isPoseTool
-              ? t`関節を曲げる（オン）: 3D の画面で手足をドラッグ`
-              : t`関節を曲げる`}
-          </button>
             </>
           )}
           <Field label={t`関節`}>

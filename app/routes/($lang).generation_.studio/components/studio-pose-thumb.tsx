@@ -76,11 +76,7 @@ export function StudioPoseThumb(props: Props) {
   }, [props.pose])
 
   return (
-    <svg
-      viewBox={shape.viewBox}
-      className={props.className}
-      aria-hidden="true"
-    >
+    <svg viewBox={shape.viewBox} className={props.className} aria-hidden="true">
       <g
         stroke="currentColor"
         strokeLinecap="round"

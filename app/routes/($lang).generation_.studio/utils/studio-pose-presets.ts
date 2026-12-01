@@ -39,7 +39,12 @@ const base = (id: string) =>
 export const studioPosePresets: StudioPosePreset[] = [
   { id: "stand", label: msg`立つ`, pose: base("stand") },
   { id: "walk", label: msg`歩く`, pose: base("walk") },
-  { id: "run", label: msg`走る`, pose: base("run"), hands: { left: "fist", right: "fist" } },
+  {
+    id: "run",
+    label: msg`走る`,
+    pose: base("run"),
+    hands: { left: "fist", right: "fist" },
+  },
   { id: "chair", label: msg`座る`, pose: base("chair") },
   { id: "knees", label: msg`体育座り`, pose: base("knees") },
   {
@@ -57,7 +62,12 @@ export const studioPosePresets: StudioPosePreset[] = [
     }),
   },
   { id: "lie", label: msg`寝ころぶ`, pose: base("lie") },
-  { id: "wave", label: msg`手を振る`, pose: base("wave"), hands: { right: "open" } },
+  {
+    id: "wave",
+    label: msg`手を振る`,
+    pose: base("wave"),
+    hands: { right: "open" },
+  },
   {
     id: "arms-crossed",
     label: msg`腕組み`,
@@ -145,15 +155,21 @@ export const studioPosePresets: StudioPosePreset[] = [
       leftLowerLeg: rot(-15),
     }),
   },
-  { id: "raise", label: msg`手を挙げる`, pose: base("raise"), hands: { right: "open" } },
-  { id: "banzai", label: msg`バンザイ`, pose: base("banzai"), hands: { left: "open", right: "open" } },
+  {
+    id: "raise",
+    label: msg`手を挙げる`,
+    pose: base("raise"),
+    hands: { right: "open" },
+  },
+  {
+    id: "banzai",
+    label: msg`バンザイ`,
+    pose: base("banzai"),
+    hands: { left: "open", right: "open" },
+  },
   { id: "hips", label: msg`腰に手`, pose: base("hips") },
   { id: "kneel", label: msg`ひざ立ち`, pose: base("kneel") },
 ]
 
 export const findStudioPosePreset = (id: string) =>
   studioPosePresets.find((item) => item.id === id) ?? null
-
-/** ポーズのサムネ（scripts/studio/pose-thumbnails.mjs で人形を 3D で撮って置く） */
-export const studioPoseThumbnailUrl = (id: string) =>
-  `/generation/studio/poses/${id}.webp`

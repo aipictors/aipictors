@@ -75,6 +75,7 @@ type RowProps = {
   onSelect: () => void
   onToggleVisible: () => void
   onToggleLock: () => void
+  onDelete: () => void
   onShare?: () => void
 }
 
@@ -182,6 +183,15 @@ function LayerRow(props: RowProps) {
           <UnlockIcon className="size-4" />
         )}
       </button>
+      <button
+        type="button"
+        onClick={props.onDelete}
+        className={cn(iconButtonClass, "hover:text-red-500")}
+        aria-label={t`削除`}
+        title={t`削除`}
+      >
+        <Trash2Icon className="size-4" />
+      </button>
       {props.onShare && (
         <DropdownMenu open={isMenuOpen} onOpenChange={setIsMenuOpen}>
           <DropdownMenuTrigger asChild>
@@ -260,6 +270,7 @@ export function StudioLayerPanel(props: Props) {
                   onSelect={() => props.onSelect(layer.id)}
                   onToggleVisible={() => props.onToggleVisible(layer.id)}
                   onToggleLock={() => props.onToggleLock(layer.id)}
+                  onDelete={() => props.onDelete(layer.id)}
                   onShare={
                     props.onShare ? () => props.onShare?.(layer.id) : undefined
                   }

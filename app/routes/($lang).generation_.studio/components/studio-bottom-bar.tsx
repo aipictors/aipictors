@@ -23,11 +23,15 @@ export const useStudioGenerationCost = () => {
   const selectedModel = context.imageModels.find(
     (model) => model.id === context.config.modelId,
   )
-  const count = imagesPerRequest.count * Math.max(1, context.config.generationCount)
+  const count =
+    imagesPerRequest.count * Math.max(1, context.config.generationCount)
   const coins =
     calcGenerationModelCoinCost({
       modelKey:
-        selectedModel?.name ?? selectedModel?.id ?? context.config.modelId ?? "",
+        selectedModel?.name ??
+        selectedModel?.id ??
+        context.config.modelId ??
+        "",
       modelType: context.config.modelType,
       generationType: "TEXT_TO_IMAGE",
       upscaleSize: context.config.upscaleSize,

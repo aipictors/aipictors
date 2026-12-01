@@ -54,22 +54,38 @@ describe("人物のキャラ", () => {
 describe("findStudioGuideOutput", () => {
   test("ポーズと立体感は骨格＋奥行き", () => {
     expect(
-      findStudioGuideOutput({ output: "pose", mode: "pose-depth", hasDepthLayer: true }),
+      findStudioGuideOutput({
+        output: "pose",
+        mode: "pose-depth",
+        hasDepthLayer: true,
+      }),
     ).toEqual({ main: "pose", withDepth: true })
   })
   test("ポーズだけは奥行きを添えない", () => {
     expect(
-      findStudioGuideOutput({ output: "pose", mode: "pose", hasDepthLayer: true }),
+      findStudioGuideOutput({
+        output: "pose",
+        mode: "pose",
+        hasDepthLayer: true,
+      }),
     ).toEqual({ main: "pose", withDepth: false })
   })
   test("シルエットは奥行きだけ", () => {
     expect(
-      findStudioGuideOutput({ output: "pose", mode: "depth", hasDepthLayer: true }),
+      findStudioGuideOutput({
+        output: "pose",
+        mode: "depth",
+        hasDepthLayer: true,
+      }),
     ).toEqual({ main: "depth", withDepth: false })
   })
   test("物だけなら守り方によらず奥行き", () => {
     expect(
-      findStudioGuideOutput({ output: "depth", mode: "pose", hasDepthLayer: true }),
+      findStudioGuideOutput({
+        output: "depth",
+        mode: "pose",
+        hasDepthLayer: true,
+      }),
     ).toEqual({ main: "depth", withDepth: false })
   })
 })

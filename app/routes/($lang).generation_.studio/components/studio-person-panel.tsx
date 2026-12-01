@@ -14,7 +14,6 @@ import { Scene3dCharacterPanel } from "~/routes/($lang).generation._index/compon
 import {
   createStandingPose,
   mirrorPose,
-  type Pose,
 } from "~/routes/($lang).generation._index/utils/scene-3d"
 import {
   StudioBodyPanel,
@@ -43,10 +42,7 @@ import {
   type StudioToePose,
   type StudioWristRotation,
 } from "~/routes/($lang).generation_.studio/utils/studio-hand-pose"
-import {
-  studioPosePresets,
-  studioPoseThumbnailUrl,
-} from "~/routes/($lang).generation_.studio/utils/studio-pose-presets"
+import { studioPosePresets } from "~/routes/($lang).generation_.studio/utils/studio-pose-presets"
 import { applyPosePreset } from "~/routes/($lang).generation_.studio/utils/studio-random"
 import {
   isDollCharacter,
@@ -141,23 +137,6 @@ export function StudioMore(props: {
   )
 }
 
-/** ポーズのサムネ（人形を 3D で撮った画像。無ければ骨格からその場で描く） */
-function PoseThumbnail(props: { id: string; pose: Pose }) {
-  const [isBroken, setIsBroken] = useState(false)
-  if (isBroken) {
-    return <StudioPoseThumb pose={props.pose} className="size-full" />
-  }
-  return (
-    <img
-      src={studioPoseThumbnailUrl(props.id)}
-      alt=""
-      loading="lazy"
-      onError={() => setIsBroken(true)}
-      className="size-full object-contain"
-    />
-  )
-}
-
 /**
  * 人物を選んだときの設定（上から ポーズ → 手・足 → キャラ・表情 → 体型）
  */
@@ -235,7 +214,10 @@ export function StudioPersonPanel(props: Props) {
           </div>
         }
       >
-        <div className="grid grid-cols-4 gap-1.5" data-testid="studio-pose-presets">
+        <div
+          className="grid grid-cols-4 gap-1.5"
+          data-testid="studio-pose-presets"
+        >
           {studioPosePresets.map((preset) => (
             <button
               key={preset.id}
@@ -250,7 +232,7 @@ export function StudioPersonPanel(props: Props) {
               )}
             >
               <span className="aspect-square w-full overflow-hidden rounded-md bg-muted/60">
-                <PoseThumbnail id={preset.id} pose={preset.pose} />
+                <StudioPoseThumb pose={preset.pose} className="size-full" />
               </span>
               {t(preset.label)}
             </button>
@@ -341,7 +323,10 @@ export function StudioPersonPanel(props: Props) {
           }
           className="min-h-14 text-sm"
         />
-        <div className="grid grid-cols-5 gap-1" data-testid="studio-expression-chips">
+        <div
+          className="grid grid-cols-5 gap-1"
+          data-testid="studio-expression-chips"
+        >
           {studioExpressionWords.map((item) => (
             <button
               key={item.id}

@@ -1146,7 +1146,9 @@ function StudioWorkspace() {
       layer={layer}
       onChange={(updater, mergeKey) => changeLayer(layer.id, updater, mergeKey)}
       isPoseTool={tool === "pose"}
-      onTogglePoseTool={() => changeTool(tool === "pose" ? "translate" : "pose")}
+      onTogglePoseTool={() =>
+        changeTool(tool === "pose" ? "translate" : "pose")
+      }
       selectedJoint={joint}
       onSelectJoint={setJoint}
       selectedTuftId={hairTuftId}
@@ -1176,25 +1178,23 @@ function StudioWorkspace() {
         jointDetail={jointDetail(selected)}
       />
     ) : (
-      (
-        <StudioLayerDetail
-          key={selected.id}
-          layer={selected}
-          onChange={(updater, mergeKey) =>
-            changeLayer(selected.id, updater, mergeKey)
-          }
-          isPoseTool={tool === "pose"}
-          onTogglePoseTool={() =>
-            changeTool(tool === "pose" ? "translate" : "pose")
-          }
-          selectedJoint={joint}
-          onSelectJoint={setJoint}
-          selectedTuftId={hairTuftId}
-          onSelectTuft={setHairTuftId}
-          onPickBackground={pickBackground}
-          onRestoreCamera={(camera) => changeCamera(camera)}
-        />
-      )
+      <StudioLayerDetail
+        key={selected.id}
+        layer={selected}
+        onChange={(updater, mergeKey) =>
+          changeLayer(selected.id, updater, mergeKey)
+        }
+        isPoseTool={tool === "pose"}
+        onTogglePoseTool={() =>
+          changeTool(tool === "pose" ? "translate" : "pose")
+        }
+        selectedJoint={joint}
+        onSelectJoint={setJoint}
+        selectedTuftId={hairTuftId}
+        onSelectTuft={setHairTuftId}
+        onPickBackground={pickBackground}
+        onRestoreCamera={(camera) => changeCamera(camera)}
+      />
     )
   ) : (
     <div className="space-y-2 rounded-xl border border-dashed p-4 text-center text-muted-foreground text-sm">
@@ -1431,7 +1431,9 @@ function StudioWorkspace() {
             onClick={() => setViewMode(mode)}
             className={cn(
               "h-7 rounded-full px-2.5",
-              viewMode === mode ? "bg-white text-neutral-900" : "hover:bg-white/15",
+              viewMode === mode
+                ? "bg-white text-neutral-900"
+                : "hover:bg-white/15",
             )}
           >
             {viewModeLabels[mode]}
@@ -1460,7 +1462,9 @@ function StudioWorkspace() {
           onDuplicate={() =>
             update((current) => duplicateLayer(current, selected.id))
           }
-          onDelete={() => update((current) => removeLayer(current, selected.id))}
+          onDelete={() =>
+            update((current) => removeLayer(current, selected.id))
+          }
           isVisible={selected.isVisible}
           onToggleVisible={() =>
             changeLayer(selected.id, (layer) => ({
