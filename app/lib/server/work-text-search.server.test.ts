@@ -1,5 +1,8 @@
 import { describe, expect, test } from "bun:test"
-import { searchWorkIdsByText } from "~/lib/server/work-text-search.server"
+import {
+  searchWorkIdsByText,
+  splitSearchWords,
+} from "~/lib/server/work-text-search.server"
 
 const createDb = (ids: number[], rowsRead = 0) => {
   const calls: { sql: string; params: unknown[] }[] = []
@@ -114,5 +117,32 @@ describe("searchWorkIdsByText", () => {
       limit: 30,
     })
     expect(puts.length).toBe(0)
+  })
+})
+
+describe("AND 検索と作品名・キャラ名の別名", () => {
+  test("空白（半角・全角）で語に分ける", () => {
+    expect(splitSearchWords(" ほむら　まどか  #猫 ほむら ")).toEqual([
+      "ほむら",
+      "まどか",
+      "猫",
+    ])
+  })
+
+  test("語ごとの条件を AND でつなぎ、別名の表も引く", async () => {
+    const { db, calls } = createDb([1, 2])
+    await searchWorkIdsByText({
+      db,
+      query: "ほむら 猫",
+      rating: "G",
+      offset: 0,
+      limit: 30,
+    })
+    const sql = calls[0]?.sql ?? ""
+    expect(sql).toContain("works_fts MATCH ?")
+    expect(sql).toContain("name_aliases WHERE alias = ?")
+    expect(sql).toMatch(/\)\s+AND \(w\.title LIKE/)
+    expect(calls[0]?.params).toContain("ほむら")
+    expect(calls[0]?.params).toContain("%猫%")
   })
 })

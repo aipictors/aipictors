@@ -940,6 +940,11 @@ msgstr "रीफ़्रेश करें"
 msgid "チェックすると、公開から7日間、トップの「おすすめ作品」の一覧の先頭に、PR の印付きで表示されます。作品ページには宣伝の帯と関連リンクへのボタン、一覧のサムネイルには PR のしるしが付きます。"
 msgstr "चुनने पर, पब्लिश होने के बाद 7 दिनों तक आपकी कृति होम पेज पर “सुझाई गई कृतियाँ” में PR निशान के साथ सबसे पहले दिखती है। आपकी कृति के पेज पर प्रमोशन बैनर और आपके संबंधित लिंक का बटन आता है, और लिस्ट के थंबनेल पर PR निशान लगता है।"
 
+#. placeholder {0}: props.fanWorkGroups.length - FAN_WORK_VISIBLE
+#: app/routes/($lang)._main.tags._index/components/tags-index-view.tsx
+msgid "ほかの作品も見る（{0}）"
+msgstr ""
+
 #: app/routes/($lang)._main.search/components/search-users-panel.tsx
 msgid "入賞: 指定なし"
 msgstr "पुरस्कार: कोई भी"
@@ -5367,6 +5372,10 @@ msgstr "क्यों न Deltamon के साथ रचनात्मक �
 msgid "{count}枚"
 msgstr "{count}"
 
+#: app/routes/($lang)._main.search/components/search-box.tsx
+msgid "<0>「{fullText}」</0> で検索"
+msgstr ""
+
 #: app/routes/($lang)._main.posts.$post._index/components/comment-report-dialog.tsx
 #: app/routes/($lang)._main.themes.proposals._index/components/theme-proposal-report-dialog.tsx
 msgid "宣伝・勧誘・スパム"
@@ -6656,6 +6665,10 @@ msgstr "कृति जोड़ें"
 #: app/routes/($lang)._main.guideline/components/guideline-article.tsx
 msgid "サーバーに過度な負荷をかける行為"
 msgstr "सर्वर पर बहुत ज़्यादा लोड डालने वाले काम"
+
+#: app/routes/($lang)._main.search/components/search-box.tsx
+msgid "「{chip}」を外す"
+msgstr ""
 
 #: app/routes/($lang)._main.new.image/components/post-form-item-fix.tsx
 msgid "運営へのひとこと（任意）"
@@ -13330,6 +13343,10 @@ msgstr "पिछले चार वर्षों में Aipictors पर 
 #: app/routes/($lang).settings.sticker/components/my-stickers-list.tsx
 msgid "使われた数"
 msgstr "उपयोग किया गया"
+
+#: app/routes/($lang)._main.search/components/search-query-summary.tsx
+msgid "「{word}」を外して探す"
+msgstr ""
 
 #: app/utils/leave-survey.ts
 msgid "Flux・Gemini などのコインが重い"
@@ -24746,6 +24763,11 @@ msgstr "यह कहाँ हुआ?"
 msgid "画像から生成・部分修正・Gemini Nano Banana"
 msgstr "इमेज-टू-इमेज, इनपेंटिंग और Gemini Nano Banana"
 
+#: app/routes/($lang)._main.search/components/search-box.tsx
+#: app/routes/($lang)._main.search/components/search-query-summary.tsx
+msgid "かつ"
+msgstr ""
+
 #: app/lib/achievements/achievement-share.ts
 msgid "Aipictorsの実績 {unlockedCount}/{totalCount} を達成！実績レベル Lv.{level}🏅\n"
 "#Aipictors #Aipictors実績"
@@ -25943,6 +25965,10 @@ msgstr "लेंस"
 msgctxt "gacha-prize"
 msgid "シャボン玉"
 msgstr "साबुन के बुलबुले"
+
+#: app/routes/($lang)._main.search/components/search-box.tsx
+msgid "検索する言葉（すべて含む）"
+msgstr ""
 
 #: app/routes/($lang).settings.account.withdrawal/components/withdraw-account-form.tsx
 msgid "最終確認です。退会を実行すると、この操作は取り消せません。"
@@ -28886,6 +28912,10 @@ msgstr "कमेंट लोड हो रहे हैं"
 msgid "公開した時から7日間表示されます"
 msgstr "पब्लिश होने के बाद 7 दिनों तक दिखाई देगा"
 
+#: app/routes/($lang)._main.search/components/search-box.tsx
+msgid "スペースで区切ると、すべての言葉を含む作品を探せます"
+msgstr ""
+
 #: app/routes/($lang)._main.users.$user._index/components/user-profile-name-icon.tsx
 #: app/routes/($lang).my._index/components/my-collected-works.tsx
 #: app/routes/($lang).my._index/components/my-work-items.tsx
@@ -31259,6 +31289,10 @@ msgstr "इस महीने रिवॉर्ड के लिए गिन�
 msgid "コインの期限と、使われる順番は？"
 msgstr "कॉइन कब खत्म होते हैं, और पहले कौन-से इस्तेमाल होते हैं?"
 
+#: app/routes/($lang)._main.tags._index/components/tags-index-view.tsx
+msgid "二次創作（作品名・キャラクター）"
+msgstr ""
+
 #: app/routes/($lang)._main.themes.proposals.new/route.tsx
 msgid "公開中・受付前"
 msgstr "पब्लिश / बंद"
@@ -32799,6 +32833,10 @@ msgstr "फ़्री कॉइन पर Gemini इमेज, प्रति
 msgid "全画面を閉じる"
 msgstr "फ़ुल स्क्रीन से बाहर निकलें"
 
+#: app/routes/($lang)._main.search/components/search-query-summary.tsx
+msgid "すべて含む言葉"
+msgstr ""
+
 #: app/routes/($lang).settings.profile/components/avatar-frame-studio.tsx
 msgid "{requiredPlanLabel} プランで使えます。プランを見る"
 msgstr "{requiredPlanLabel} प्लान पर उपलब्ध है। प्लान देखें"
@@ -33395,6 +33433,7 @@ msgstr "सर्वर के अंदर नाम के बगल में
 #. placeholder {0}: data.counts.awarded
 #: app/components/requests/user-open-request-awards-section.tsx
 #: app/routes/($lang)._main.plus._index/components/plus-comparison-table.tsx
+#: app/routes/($lang)._main.tags._index/components/tags-index-view.tsx
 #: app/routes/($lang)._main.users.$user.albums/components/user-album-list.tsx
 #: app/routes/($lang).my.histories/route.tsx
 #: app/routes/($lang).r.albums._index/route.tsx
@@ -36181,6 +36220,10 @@ msgstr "अपलोड हो रहा है…"
 msgid "開催予定"
 msgstr "आगामी"
 
+#: app/routes/($lang)._main.tags._index/components/tags-index-view.tsx
+msgid "アニメ・ゲームなどの作品名とキャラクター名のタグ（直近 1 年の件数）"
+msgstr ""
+
 #: app/routes/($lang)._main.new.animation/components/post-animation-form-input.tsx
 #: app/routes/($lang)._main.new.image/components/post-image-form-input.tsx
 #: app/routes/($lang)._main.new.image/components/post-text-form-input.tsx
@@ -37158,6 +37201,10 @@ msgstr "7 दिन"
 msgid "ライトを無料でお試し中です"
 msgstr "आप Lite फ़्री ट्रायल पर हैं"
 
+#: app/routes/($lang)._main.search/components/search-box.tsx
+msgid "言葉を足す"
+msgstr ""
+
 #: app/routes/($lang).events.aipictors-4th-anniversary/route.tsx
 msgid "どこから見られている？（直近のページ表示）"
 msgstr "विज़िटर कहाँ से आ रहे हैं? (हाल के पेज व्यू)"
@@ -37247,6 +37294,10 @@ msgstr "\"{0}\""
 #: app/routes/($lang).my._index/components/works-series-add-button.tsx
 msgid "シリーズを作ってみましょう"
 msgstr "आइए एक सीरीज़ बनाएँ"
+
+#: app/routes/($lang)._main.search/components/search-box.tsx
+msgid "すべての言葉を含む作品を検索"
+msgstr ""
 
 #: app/routes/($lang).settings.notification/components/setting-notification-form.tsx
 msgid "いいねの表示"
@@ -37497,8 +37548,8 @@ msgid "退会について"
 msgstr "अपना अकाउंट डिलीट करना"
 
 #: app/routes/($lang)._main.search/components/search-box.tsx
-msgid "<0>「{text}」</0> で検索"
-msgstr "<0>\"{text}\"</0> से खोजें"
+#~ msgid "<0>「{text}」</0> で検索"
+#~ msgstr "<0>\"{text}\"</0> से खोजें"
 
 #: app/components/gacha/gacha-achievements.ts
 msgid "コレクター"

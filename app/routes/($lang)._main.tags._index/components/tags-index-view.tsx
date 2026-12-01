@@ -1,13 +1,20 @@
 import { Trans, useLingui } from "@lingui/react/macro"
 import { useLocation } from "@remix-run/react"
-import { Link, useNavigate } from "~/lib/app/locale-router"
-import { HashIcon, SearchIcon, TrendingUpIcon } from "lucide-react"
+import {
+  ChevronDownIcon,
+  HashIcon,
+  SearchIcon,
+  SparklesIcon,
+  TrendingUpIcon,
+} from "lucide-react"
 import { type FormEvent, useState } from "react"
 import { AppJsonLdScript } from "~/components/app/app-jsonld-script"
 import { Button } from "~/components/ui/button"
 import { Input } from "~/components/ui/input"
 import { config } from "~/config"
 import { useContentText } from "~/hooks/use-content-text"
+import { Link, useNavigate } from "~/lib/app/locale-router"
+import type { FanWorkTagGroup } from "~/routes/($lang)._main.tags._index/fan-work-tags.server"
 import { getPathLocale, toLocalePathPrefix } from "~/utils/locale-path"
 
 type TagName = { name: string; enName: string | null }
@@ -17,7 +24,11 @@ type Props = {
   hotTags: (TagName & { worksCount: number; thumbnailUrl: string | null })[]
   popularTags: (TagName & { thumbnailUrl: string | null })[]
   commonTags: TagName[]
+  fanWorkGroups: FanWorkTagGroup[]
 }
+
+/** 最初に開いて見せる作品の数（残りは「もっと見る」） */
+const FAN_WORK_VISIBLE = 24
 
 function TagImageCard(props: {
   to: string
@@ -89,7 +100,7 @@ export function TagsIndexView(props: Props) {
   const jsonLd = {
     "@context": "https://schema.org",
     "@type": "CollectionPage",
-    name: tl({ message: `タグ一覧`, context: "Tags" }),
+    name: tl({ message: "タグ一覧", context: "Tags" }),
     url: `${homeUrl}/tags`,
     mainEntity: {
       "@type": "ItemList",
@@ -185,6 +196,42 @@ export function TagsIndexView(props: Props) {
         </section>
       )}
 
+      {/* 二次創作（作品名・キャラクター） */}
+      {props.fanWorkGroups.length > 0 && (
+        <section aria-labelledby="fan-work-tags-heading" className="space-y-4">
+          <div className="flex flex-wrap items-end justify-between gap-2">
+            <h2
+              id="fan-work-tags-heading"
+              className="flex items-center gap-1.5 font-bold text-lg md:text-xl"
+            >
+              <SparklesIcon className="size-5 text-violet-500" />
+              {tl`二次創作（作品名・キャラクター）`}
+            </h2>
+            <p className="text-muted-foreground text-xs">
+              {tl`アニメ・ゲームなどの作品名とキャラクター名のタグ（直近 1 年の件数）`}
+            </p>
+          </div>
+          <FanWorkGroupList
+            groups={props.fanWorkGroups.slice(0, FAN_WORK_VISIBLE)}
+            tagPath={tagPath}
+          />
+          {props.fanWorkGroups.length > FAN_WORK_VISIBLE && (
+            <details className="group">
+              <summary className="mx-auto flex w-fit cursor-pointer list-none items-center gap-1 rounded-full border px-4 py-2 font-medium text-sm hover:bg-muted [&::-webkit-details-marker]:hidden">
+                {tl`ほかの作品も見る（${props.fanWorkGroups.length - FAN_WORK_VISIBLE}）`}
+                <ChevronDownIcon className="size-4 transition-transform group-open:rotate-180" />
+              </summary>
+              <div className="pt-4">
+                <FanWorkGroupList
+                  groups={props.fanWorkGroups.slice(FAN_WORK_VISIBLE)}
+                  tagPath={tagPath}
+                />
+              </div>
+            </details>
+          )}
+        </section>
+      )}
+
       {/* 人気のタグ */}
       {popularTags.length > 0 && (
         <section aria-labelledby="popular-tags-heading" className="space-y-4">
@@ -237,5 +284,53 @@ export function TagsIndexView(props: Props) {
         </p>
       </section>
     </div>
+  )
+}
+
+/** 作品ごとのカード: 作品名（いちばん多いタグを開く）と件数、その下に別表記・キャラ名のタグ */
+function FanWorkGroupList(props: {
+  groups: FanWorkTagGroup[]
+  tagPath: (name: string) => string
+}) {
+  const { t: tl } = useLingui()
+  return (
+    <ul className="grid grid-cols-1 gap-3 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4">
+      {props.groups.map((group) => (
+        <li
+          key={group.title}
+          className="flex flex-col gap-2 rounded-xl border bg-card p-3"
+        >
+          <Link
+            to={props.tagPath(group.mainTag)}
+            className="flex items-baseline justify-between gap-2 hover:underline"
+          >
+            <span className="min-w-0 truncate font-bold text-[15px]">
+              {group.title}
+            </span>
+            <span className="shrink-0 text-muted-foreground text-xs tabular-nums">
+              {tl`${group.worksCount.toLocaleString()}件`}
+            </span>
+          </Link>
+          {group.tags.length > 0 && (
+            <div className="flex flex-wrap gap-1.5">
+              {group.tags.map((tag) => (
+                <Link
+                  key={tag.name}
+                  to={props.tagPath(tag.name)}
+                  className={
+                    tag.kind === "char"
+                      ? "inline-flex h-7 max-w-full items-center truncate rounded-full bg-violet-500/10 px-2.5 text-violet-700 text-xs hover:bg-violet-500/20 dark:text-violet-300"
+                      : "inline-flex h-7 max-w-full items-center truncate rounded-full border px-2.5 text-xs hover:bg-muted"
+                  }
+                >
+                  <span className="mr-0.5 opacity-60">#</span>
+                  {tag.name}
+                </Link>
+              ))}
+            </div>
+          )}
+        </li>
+      ))}
+    </ul>
   )
 }

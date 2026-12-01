@@ -940,6 +940,11 @@ msgstr "刷新"
 msgid "チェックすると、公開から7日間、トップの「おすすめ作品」の一覧の先頭に、PR の印付きで表示されます。作品ページには宣伝の帯と関連リンクへのボタン、一覧のサムネイルには PR のしるしが付きます。"
 msgstr "勾选后，你的作品将在发布后 7 天内带 PR 标记显示在首页“推荐作品”的最前面。作品页面会显示推广横幅和通往相关链接的按钮，缩略图会带有 PR 标记。"
 
+#. placeholder {0}: props.fanWorkGroups.length - FAN_WORK_VISIBLE
+#: app/routes/($lang)._main.tags._index/components/tags-index-view.tsx
+msgid "ほかの作品も見る（{0}）"
+msgstr ""
+
 #: app/routes/($lang)._main.search/components/search-users-panel.tsx
 msgid "入賞: 指定なし"
 msgstr "获奖：不限"
@@ -5367,6 +5372,10 @@ msgstr "想不想通过与Deltamon的创作活动，开启AI创作的乐趣？"
 msgid "{count}枚"
 msgstr "{count} 张"
 
+#: app/routes/($lang)._main.search/components/search-box.tsx
+msgid "<0>「{fullText}」</0> で検索"
+msgstr ""
+
 #: app/routes/($lang)._main.posts.$post._index/components/comment-report-dialog.tsx
 #: app/routes/($lang)._main.themes.proposals._index/components/theme-proposal-report-dialog.tsx
 msgid "宣伝・勧誘・スパム"
@@ -6656,6 +6665,10 @@ msgstr "添加作品"
 #: app/routes/($lang)._main.guideline/components/guideline-article.tsx
 msgid "サーバーに過度な負荷をかける行為"
 msgstr "给服务器造成过度负荷的行为"
+
+#: app/routes/($lang)._main.search/components/search-box.tsx
+msgid "「{chip}」を外す"
+msgstr ""
 
 #: app/routes/($lang)._main.new.image/components/post-form-item-fix.tsx
 msgid "運営へのひとこと（任意）"
@@ -13330,6 +13343,10 @@ msgstr "多亏了4年来在Aipictors创作、观看、应援的大家，我们�
 #: app/routes/($lang).settings.sticker/components/my-stickers-list.tsx
 msgid "使われた数"
 msgstr "使用次数"
+
+#: app/routes/($lang)._main.search/components/search-query-summary.tsx
+msgid "「{word}」を外して探す"
+msgstr ""
 
 #: app/utils/leave-survey.ts
 msgid "Flux・Gemini などのコインが重い"
@@ -24746,6 +24763,11 @@ msgstr "在哪里发生的？"
 msgid "画像から生成・部分修正・Gemini Nano Banana"
 msgstr "图生图、局部修改、Gemini Nano Banana"
 
+#: app/routes/($lang)._main.search/components/search-box.tsx
+#: app/routes/($lang)._main.search/components/search-query-summary.tsx
+msgid "かつ"
+msgstr ""
+
 #: app/lib/achievements/achievement-share.ts
 msgid "Aipictorsの実績 {unlockedCount}/{totalCount} を達成！実績レベル Lv.{level}🏅\n"
 "#Aipictors #Aipictors実績"
@@ -25943,6 +25965,10 @@ msgstr "镜头"
 msgctxt "gacha-prize"
 msgid "シャボン玉"
 msgstr "肥皂泡"
+
+#: app/routes/($lang)._main.search/components/search-box.tsx
+msgid "検索する言葉（すべて含む）"
+msgstr ""
 
 #: app/routes/($lang).settings.account.withdrawal/components/withdraw-account-form.tsx
 msgid "最終確認です。退会を実行すると、この操作は取り消せません。"
@@ -28886,6 +28912,10 @@ msgstr "正在加载评论"
 msgid "公開した時から7日間表示されます"
 msgstr "自公开起显示7天"
 
+#: app/routes/($lang)._main.search/components/search-box.tsx
+msgid "スペースで区切ると、すべての言葉を含む作品を探せます"
+msgstr ""
+
 #: app/routes/($lang)._main.users.$user._index/components/user-profile-name-icon.tsx
 #: app/routes/($lang).my._index/components/my-collected-works.tsx
 #: app/routes/($lang).my._index/components/my-work-items.tsx
@@ -31259,6 +31289,10 @@ msgstr "本月计入奖励的邀请：{0} / {1}"
 msgid "コインの期限と、使われる順番は？"
 msgstr "金币何时过期？先使用哪种？"
 
+#: app/routes/($lang)._main.tags._index/components/tags-index-view.tsx
+msgid "二次創作（作品名・キャラクター）"
+msgstr ""
+
 #: app/routes/($lang)._main.themes.proposals.new/route.tsx
 msgid "公開中・受付前"
 msgstr "公开中、未开始"
@@ -32799,6 +32833,10 @@ msgstr "每周可用免费金币生成的 Gemini 图片数"
 msgid "全画面を閉じる"
 msgstr "退出全屏"
 
+#: app/routes/($lang)._main.search/components/search-query-summary.tsx
+msgid "すべて含む言葉"
+msgstr ""
+
 #: app/routes/($lang).settings.profile/components/avatar-frame-studio.tsx
 msgid "{requiredPlanLabel} プランで使えます。プランを見る"
 msgstr "需在 {requiredPlanLabel} 方案中使用。查看方案"
@@ -33395,6 +33433,7 @@ msgstr "名字旁边的标识会在服务器中显示。加入后将自动生效
 #. placeholder {0}: data.counts.awarded
 #: app/components/requests/user-open-request-awards-section.tsx
 #: app/routes/($lang)._main.plus._index/components/plus-comparison-table.tsx
+#: app/routes/($lang)._main.tags._index/components/tags-index-view.tsx
 #: app/routes/($lang)._main.users.$user.albums/components/user-album-list.tsx
 #: app/routes/($lang).my.histories/route.tsx
 #: app/routes/($lang).r.albums._index/route.tsx
@@ -36181,6 +36220,10 @@ msgstr "上传中…"
 msgid "開催予定"
 msgstr "即将举办"
 
+#: app/routes/($lang)._main.tags._index/components/tags-index-view.tsx
+msgid "アニメ・ゲームなどの作品名とキャラクター名のタグ（直近 1 年の件数）"
+msgstr ""
+
 #: app/routes/($lang)._main.new.animation/components/post-animation-form-input.tsx
 #: app/routes/($lang)._main.new.image/components/post-image-form-input.tsx
 #: app/routes/($lang)._main.new.image/components/post-text-form-input.tsx
@@ -37158,6 +37201,10 @@ msgstr "7天"
 msgid "ライトを無料でお試し中です"
 msgstr "你正在免费试用 Lite"
 
+#: app/routes/($lang)._main.search/components/search-box.tsx
+msgid "言葉を足す"
+msgstr ""
+
 #: app/routes/($lang).events.aipictors-4th-anniversary/route.tsx
 msgid "どこから見られている？（直近のページ表示）"
 msgstr "访客来源？（最近浏览页面）"
@@ -37247,6 +37294,10 @@ msgstr "“{0}”"
 #: app/routes/($lang).my._index/components/works-series-add-button.tsx
 msgid "シリーズを作ってみましょう"
 msgstr "来创建一个系列吧"
+
+#: app/routes/($lang)._main.search/components/search-box.tsx
+msgid "すべての言葉を含む作品を検索"
+msgstr ""
 
 #: app/routes/($lang).settings.notification/components/setting-notification-form.tsx
 msgid "いいねの表示"
@@ -37497,8 +37548,8 @@ msgid "退会について"
 msgstr "删除账号"
 
 #: app/routes/($lang)._main.search/components/search-box.tsx
-msgid "<0>「{text}」</0> で検索"
-msgstr "搜索 <0>“{text}”</0>"
+#~ msgid "<0>「{text}」</0> で検索"
+#~ msgstr "搜索 <0>“{text}”</0>"
 
 #: app/components/gacha/gacha-achievements.ts
 msgid "コレクター"

@@ -946,6 +946,11 @@ msgstr "Refresh"
 msgid "チェックすると、公開から7日間、トップの「おすすめ作品」の一覧の先頭に、PR の印付きで表示されます。作品ページには宣伝の帯と関連リンクへのボタン、一覧のサムネイルには PR のしるしが付きます。"
 msgstr "When checked, your work is shown first in Recommended works on the home page, with a PR mark, for 7 days after publishing. Your work page gets a promotion banner and a button to your related link, and thumbnails get a PR mark."
 
+#. placeholder {0}: props.fanWorkGroups.length - FAN_WORK_VISIBLE
+#: app/routes/($lang)._main.tags._index/components/tags-index-view.tsx
+msgid "ほかの作品も見る（{0}）"
+msgstr "Show more titles ({0})"
+
 #: app/routes/($lang)._main.search/components/search-users-panel.tsx
 msgid "入賞: 指定なし"
 msgstr "Awards: any"
@@ -5373,6 +5378,10 @@ msgstr "Why not start enjoying AI creation through creative activities with Delt
 msgid "{count}枚"
 msgstr "{count}"
 
+#: app/routes/($lang)._main.search/components/search-box.tsx
+msgid "<0>「{fullText}」</0> で検索"
+msgstr "Search for <0>\"{fullText}\"</0>"
+
 #: app/routes/($lang)._main.posts.$post._index/components/comment-report-dialog.tsx
 #: app/routes/($lang)._main.themes.proposals._index/components/theme-proposal-report-dialog.tsx
 msgid "宣伝・勧誘・スパム"
@@ -6662,6 +6671,10 @@ msgstr "Add works"
 #: app/routes/($lang)._main.guideline/components/guideline-article.tsx
 msgid "サーバーに過度な負荷をかける行為"
 msgstr "Actions causing excessive server load"
+
+#: app/routes/($lang)._main.search/components/search-box.tsx
+msgid "「{chip}」を外す"
+msgstr "Remove \"{chip}\""
 
 #: app/routes/($lang)._main.new.image/components/post-form-item-fix.tsx
 msgid "運営へのひとこと（任意）"
@@ -13336,6 +13349,10 @@ msgstr "We made it this far thanks to everyone who created, browsed and cheered 
 #: app/routes/($lang).settings.sticker/components/my-stickers-list.tsx
 msgid "使われた数"
 msgstr "Used"
+
+#: app/routes/($lang)._main.search/components/search-query-summary.tsx
+msgid "「{word}」を外して探す"
+msgstr "Search without \"{word}\""
 
 #: app/utils/leave-survey.ts
 msgid "Flux・Gemini などのコインが重い"
@@ -24752,6 +24769,11 @@ msgstr "Where did it happen?"
 msgid "画像から生成・部分修正・Gemini Nano Banana"
 msgstr "Image-to-image, inpainting and Gemini Nano Banana"
 
+#: app/routes/($lang)._main.search/components/search-box.tsx
+#: app/routes/($lang)._main.search/components/search-query-summary.tsx
+msgid "かつ"
+msgstr "and"
+
 #: app/lib/achievements/achievement-share.ts
 msgid "Aipictorsの実績 {unlockedCount}/{totalCount} を達成！実績レベル Lv.{level}🏅\n"
 "#Aipictors #Aipictors実績"
@@ -25949,6 +25971,10 @@ msgstr "Lens"
 msgctxt "gacha-prize"
 msgid "シャボン玉"
 msgstr "Soap Bubbles"
+
+#: app/routes/($lang)._main.search/components/search-box.tsx
+msgid "検索する言葉（すべて含む）"
+msgstr "Search words (all must match)"
 
 #: app/routes/($lang).settings.account.withdrawal/components/withdraw-account-form.tsx
 msgid "最終確認です。退会を実行すると、この操作は取り消せません。"
@@ -28892,6 +28918,10 @@ msgstr "Loading comments"
 msgid "公開した時から7日間表示されます"
 msgstr "Shown for 7 days from publishing"
 
+#: app/routes/($lang)._main.search/components/search-box.tsx
+msgid "スペースで区切ると、すべての言葉を含む作品を探せます"
+msgstr "Separate words with spaces to find works that contain all of them"
+
 #: app/routes/($lang)._main.users.$user._index/components/user-profile-name-icon.tsx
 #: app/routes/($lang).my._index/components/my-collected-works.tsx
 #: app/routes/($lang).my._index/components/my-work-items.tsx
@@ -31265,6 +31295,10 @@ msgstr "Invites counted for rewards this month: {0} / {1}"
 msgid "コインの期限と、使われる順番は？"
 msgstr "When do coins expire, and which are used first?"
 
+#: app/routes/($lang)._main.tags._index/components/tags-index-view.tsx
+msgid "二次創作（作品名・キャラクター）"
+msgstr "Fan works (titles and characters)"
+
 #: app/routes/($lang)._main.themes.proposals.new/route.tsx
 msgid "公開中・受付前"
 msgstr "Published / closed"
@@ -32805,6 +32839,10 @@ msgstr "Gemini images on free coins, per week"
 msgid "全画面を閉じる"
 msgstr "Exit full screen"
 
+#: app/routes/($lang)._main.search/components/search-query-summary.tsx
+msgid "すべて含む言葉"
+msgstr "Words that must all match"
+
 #: app/routes/($lang).settings.profile/components/avatar-frame-studio.tsx
 msgid "{requiredPlanLabel} プランで使えます。プランを見る"
 msgstr "Available on {requiredPlanLabel}. See plans"
@@ -33401,6 +33439,7 @@ msgstr "Badges appear inside the server and are applied automatically when you j
 #. placeholder {0}: data.counts.awarded
 #: app/components/requests/user-open-request-awards-section.tsx
 #: app/routes/($lang)._main.plus._index/components/plus-comparison-table.tsx
+#: app/routes/($lang)._main.tags._index/components/tags-index-view.tsx
 #: app/routes/($lang)._main.users.$user.albums/components/user-album-list.tsx
 #: app/routes/($lang).my.histories/route.tsx
 #: app/routes/($lang).r.albums._index/route.tsx
@@ -36187,6 +36226,10 @@ msgstr "Uploading…"
 msgid "開催予定"
 msgstr "Upcoming"
 
+#: app/routes/($lang)._main.tags._index/components/tags-index-view.tsx
+msgid "アニメ・ゲームなどの作品名とキャラクター名のタグ（直近 1 年の件数）"
+msgstr "Tags for anime, game and other titles and characters (counts from the past year)"
+
 #: app/routes/($lang)._main.new.animation/components/post-animation-form-input.tsx
 #: app/routes/($lang)._main.new.image/components/post-image-form-input.tsx
 #: app/routes/($lang)._main.new.image/components/post-text-form-input.tsx
@@ -37164,6 +37207,10 @@ msgstr "7 days"
 msgid "ライトを無料でお試し中です"
 msgstr "You're on the Lite free trial"
 
+#: app/routes/($lang)._main.search/components/search-box.tsx
+msgid "言葉を足す"
+msgstr "Add a word"
+
 #: app/routes/($lang).events.aipictors-4th-anniversary/route.tsx
 msgid "どこから見られている？（直近のページ表示）"
 msgstr "Where visitors come from (recent page views)"
@@ -37253,6 +37300,10 @@ msgstr "“{0}”"
 #: app/routes/($lang).my._index/components/works-series-add-button.tsx
 msgid "シリーズを作ってみましょう"
 msgstr "Let's create a series"
+
+#: app/routes/($lang)._main.search/components/search-box.tsx
+msgid "すべての言葉を含む作品を検索"
+msgstr "Search works containing all words"
 
 #: app/routes/($lang).settings.notification/components/setting-notification-form.tsx
 msgid "いいねの表示"
@@ -37503,8 +37554,8 @@ msgid "退会について"
 msgstr "Deleting your account"
 
 #: app/routes/($lang)._main.search/components/search-box.tsx
-msgid "<0>「{text}」</0> で検索"
-msgstr "Search for <0>\"{text}\"</0>"
+#~ msgid "<0>「{text}」</0> で検索"
+#~ msgstr "Search for <0>\"{text}\"</0>"
 
 #: app/components/gacha/gacha-achievements.ts
 msgid "コレクター"

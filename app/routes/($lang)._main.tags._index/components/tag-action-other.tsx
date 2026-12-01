@@ -1,13 +1,13 @@
 import { useLingui } from "@lingui/react/macro"
+import { useLocation } from "@remix-run/react"
+import { EllipsisIcon } from "lucide-react"
+import { SensitiveToggle } from "~/components/sensitive/sensitive-toggle"
 import { Button } from "~/components/ui/button"
 import {
   Popover,
   PopoverContent,
   PopoverTrigger,
 } from "~/components/ui/popover"
-import { EllipsisIcon } from "lucide-react"
-import { useLocation } from "@remix-run/react"
-import { SensitiveToggle } from "~/components/sensitive/sensitive-toggle"
 
 type Props = {
   tag: string

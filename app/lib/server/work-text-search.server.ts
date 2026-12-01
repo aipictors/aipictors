@@ -176,6 +176,29 @@ async function cachedSearchIds(props: {
   return ids
 }
 
+/** 1 回の検索で使う語の数の上限 */
+const MAX_SEARCH_WORDS = 5
+
+/**
+ * 検索語を空白（半角・全角）で区切った語の並びにする（同じ語は 1 つ、先頭の # は外す）。
+ * 語が 2 つ以上なら、すべての語に当たる作品だけを返す（AND）
+ */
+export const splitSearchWords = (query: string) => {
+  const words: string[] = []
+  for (const raw of query
+    .trim()
+    .slice(0, 100)
+    .split(/[\s　]+/)) {
+    const word = raw.replace(/^[#＃]+/, "")
+    if (word.length > 0 && !words.includes(word)) words.push(word)
+  }
+  return words.slice(0, MAX_SEARCH_WORDS)
+}
+
+/** 作品名・キャラ名の別名を引くときの形（search DB の name_aliases と同じ: NFKC・小文字） */
+export const toNameAlias = (word: string) =>
+  word.normalize("NFKC").toLowerCase().trim()
+
 async function queryWorkIdsByText(props: {
   db: D1Like
   kv?: SearchCacheKv | null
@@ -186,8 +209,8 @@ async function queryWorkIdsByText(props: {
   limit: number
   skipShortScan?: boolean
 }): Promise<{ ids: string[]; count: number }> {
-  const query = props.query.trim().slice(0, 50)
-  if (query.length === 0) {
+  const words = splitSearchWords(props.query.slice(0, 100))
+  if (words.length === 0) {
     return { ids: [], count: 0 }
   }
   const ratings = RATING_CODES[props.rating]
@@ -196,18 +219,40 @@ async function queryWorkIdsByText(props: {
   const isDateOrder = order !== "popular"
   const nowSeconds = Math.floor(Date.now() / 1000)
   const ratingPlaceholders = ratings.map(() => "?").join(",")
-  const likePattern = `%${query.replace(/[\\%_]/g, (c) => `\\${c}`)}%`
+  const toLike = (word: string) =>
+    `%${word.replace(/[\\%_]/g, (c) => `\\${c}`)}%`
+  const likePattern = toLike(words[0] as string)
 
-  // trigram は 3 文字以上でないと使えない
-  const useFts = Array.from(query).length >= 3
+  // trigram は 3 文字以上でないと使えない。語が複数なら、1 つでも 3 文字以上の語があれば索引から絞る
+  const isLong = (word: string) => Array.from(word).length >= 3
+  const useFts = words.some(isLong)
   // クローラーには 2 文字以下の全文検索はしない（タグの一致は別に出る）
   if (!useFts && props.skipShortScan) {
     return { ids: [], count: 0 }
   }
-  const match = `"${query.replace(/"/g, '""')}"`
-  // タイトル・説明の索引とタグの索引のどちらかに当たった作品
-  const matchedIds = `(w.id IN (SELECT rowid FROM works_fts WHERE works_fts MATCH ?)
-        OR w.id IN (SELECT rowid FROM works_tags_fts WHERE works_tags_fts MATCH ?))`
+  // 作品名・キャラ名の印（「ほむら」→ プロンプトに akemi homura と書いた作品も）。表は system の lib/work-name-keys.ts が作る
+  const aliasMatch = (column: string) =>
+    `${column} IN (SELECT work_id FROM work_name_keys WHERE concept IN (SELECT concept FROM name_aliases WHERE alias = ?))`
+  // 語ごとの条件（すべて AND）。3 文字以上はタイトル・説明の索引とタグの索引、2 文字以下は列の LIKE
+  const wordConditions = words.map((word) =>
+    isLong(word)
+      ? {
+          sql: `(w.id IN (SELECT rowid FROM works_fts WHERE works_fts MATCH ?)
+        OR w.id IN (SELECT rowid FROM works_tags_fts WHERE works_tags_fts MATCH ?)
+        OR ${aliasMatch("w.id")})`,
+          params: [
+            `"${word.replace(/"/g, '""')}"`,
+            `"${word.replace(/"/g, '""')}"`,
+            toNameAlias(word),
+          ],
+        }
+      : {
+          sql: `(w.title LIKE ? ESCAPE '\\' OR w.en_title LIKE ? ESCAPE '\\' OR w.tags LIKE ? ESCAPE '\\' OR ${aliasMatch("w.id")})`,
+          params: [toLike(word), toLike(word), toLike(word), toNameAlias(word)],
+        },
+  )
+  const matchedIds = wordConditions.map((c) => c.sql).join("\n        AND ")
+  const matchedParams = wordConditions.flatMap((c) => c.params)
 
   const selectIds = (limit: number, offset: number) =>
     useFts
@@ -224,8 +269,7 @@ async function queryWorkIdsByText(props: {
            LIMIT ? OFFSET ?`,
           )
           .bind(
-            match,
-            match,
+            ...matchedParams,
             ...ratings,
             ...(isDateOrder ? [nowSeconds] : [likePattern]),
             limit,
@@ -238,8 +282,8 @@ async function queryWorkIdsByText(props: {
               SELECT id, title, en_title, tags, rating, likes, created_at FROM works
                ORDER BY ${order === "popular" ? "likes DESC" : toDateOrderSql(order, "created_at")}
                LIMIT ${SHORT_WORD_SCAN_LIMIT}
-            )
-          WHERE (title LIKE ? ESCAPE '\\' OR en_title LIKE ? ESCAPE '\\' OR tags LIKE ? ESCAPE '\\')
+            ) AS w
+          WHERE ${matchedIds}
             AND rating IN (${ratingPlaceholders})
             ${isDateOrder ? "AND created_at <= ?" : ""}
           ORDER BY ${
@@ -249,9 +293,7 @@ async function queryWorkIdsByText(props: {
           } LIMIT ? OFFSET ?`,
           )
           .bind(
-            likePattern,
-            likePattern,
-            likePattern,
+            ...matchedParams,
             ...ratings,
             ...(isDateOrder ? [nowSeconds] : []),
             limit,
@@ -261,7 +303,7 @@ async function queryWorkIdsByText(props: {
 
   if (props.offset + props.limit <= TEXT_SEARCH_COUNT_LIMIT) {
     const ids = await cachedSearchIds({
-      key: JSON.stringify([query, props.rating, order]),
+      key: JSON.stringify([words.join(" "), props.rating, order, "v2"]),
       ttlSeconds: useFts ? FTS_CACHE_TTL_SECONDS : LIKE_CACHE_TTL_SECONDS,
       kv: props.kv,
       shareAll: !useFts,
@@ -286,24 +328,15 @@ async function queryWorkIdsByText(props: {
     return { ids: [], count: TEXT_SEARCH_COUNT_LIMIT }
   }
 
-  const countSql = useFts
-    ? `SELECT count(*) AS c FROM (
+  const countSql = `SELECT count(*) AS c FROM (
              SELECT 1 FROM works w
               WHERE ${matchedIds} AND w.rating IN (${ratingPlaceholders})
               LIMIT ${TEXT_SEARCH_COUNT_LIMIT})`
-    : `SELECT count(*) AS c FROM (
-           SELECT 1 FROM works
-            WHERE (title LIKE ? ESCAPE '\\' OR en_title LIKE ? ESCAPE '\\' OR tags LIKE ? ESCAPE '\\')
-              AND rating IN (${ratingPlaceholders})
-            LIMIT ${TEXT_SEARCH_COUNT_LIMIT})`
   const [rows, countRow] = await Promise.all([
     selectIds(props.limit, props.offset),
     props.db
       .prepare(countSql)
-      .bind(
-        ...(useFts ? [match, match] : [likePattern, likePattern, likePattern]),
-        ...ratings,
-      )
+      .bind(...matchedParams, ...ratings)
       .first<{ c: number }>(),
   ])
   return {
