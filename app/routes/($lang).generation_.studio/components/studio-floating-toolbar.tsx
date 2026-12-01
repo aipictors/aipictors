@@ -49,7 +49,8 @@ export function StudioFloatingToolbar(props: Props) {
     props.bounds.width - width - 8,
   )
   const estimatedHeight = props.bubble ? 150 : 44
-  const top = Math.max(8, props.anchor.y - estimatedHeight - 10)
+  // 上の「見た目・ポーズ・奥行き」の切り替えに重ならないように
+  const top = Math.max(44, props.anchor.y - estimatedHeight - 10)
   const tools: { id: StudioGizmoTool; label: string; icon: typeof MoveIcon }[] =
     [
       { id: "translate", label: t`移動`, icon: MoveIcon },
