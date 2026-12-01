@@ -1,4 +1,5 @@
 import { useLingui } from "@lingui/react/macro"
+import { markCheckoutStarted } from "~/utils/checkout-recovery-storage"
 import { PassPlanList } from "~/routes/($lang)._main.plus._index/components/pass-plan-list"
 import { graphql } from "gql.tada"
 import { useMutation } from "@apollo/client/index"
@@ -43,6 +44,7 @@ export function PlanPage() {
         toast(t`セッションの作成に失敗しました。`)
         return
       }
+      markCheckoutStarted()
       window.location.assign(pageURL)
     } catch (error) {
       if (error instanceof Error) {

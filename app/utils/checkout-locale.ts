@@ -1,4 +1,5 @@
 import { DEFAULT_LOCALE, isSupportedLocale } from "~/lib/i18n/locales"
+import { markCheckoutStarted } from "~/utils/checkout-recovery-storage"
 import { buildLocalePath, getPathLocale } from "~/utils/locale-path"
 
 /**
@@ -8,6 +9,8 @@ import { buildLocalePath, getPathLocale } from "~/utils/locale-path"
 const STORAGE_KEY = "aipictors-checkout-locale"
 
 export function rememberCheckoutLocale() {
+  // 決済を途中でやめた人への「お手続きの続き」を確かめる間隔を短くする（app/utils/checkout-recovery-storage.ts）
+  markCheckoutStarted()
   try {
     const locale = getPathLocale(window.location.pathname)
     if (locale !== DEFAULT_LOCALE) {

@@ -2088,6 +2088,10 @@ msgctxt "gacha-prize"
 msgid "パステルの輪にめぐる白い水玉"
 msgstr "環繞柔和光環的白色圓點"
 
+#: app/components/checkout-recovery-dialog.tsx
+msgid "カードが使えなかった方・カードを登録したくない方向けです。1回払いで、カード以外の支払い方法も選べます。"
+msgstr "適合信用卡無法使用或不想綁定信用卡的使用者。一次性付款，也可以選擇信用卡以外的付款方式。"
+
 #: app/routes/($lang)._main.new.profile._index/components/new-profile-editor-form.tsx
 #: app/routes/($lang)._main.new.settings._index/components/new-user-settings-form.tsx
 msgid "保存できませんでした。"
@@ -7308,6 +7312,10 @@ msgstr "要刪除此貼圖嗎？"
 msgid "初月半額キャンペーン中"
 msgstr "首月半價優惠中"
 
+#: app/components/checkout-recovery-dialog.tsx
+msgid "前回はお支払いの途中で終わっていました。選んでいた内容のまま、続きから進められます。"
+msgstr "您上次的付款沒有完成。可以照原本的選擇繼續。"
+
 #: app/routes/($lang).settings.account.withdrawal/components/account-leave-flow.tsx
 msgid "これからの改善に使わせていただきます。退会の代わりに、データを残したまま「一時停止」することもできます。"
 msgstr "你的回答將用於日後的改善。除了刪除帳號，你也可以保留資料並「暫停」帳號。"
@@ -10342,6 +10350,10 @@ msgstr "霓虹夜街"
 #: app/routes/($lang).events.user-events._index/route.tsx
 msgid "ランキング条件すべて"
 msgstr "所有排行榜類型"
+
+#: app/components/checkout-recovery-dialog.tsx
+msgid "{prepaidPlan}の1年パスを先払いで買う（{prepaidPrice}・自動更新なし）"
+msgstr "預付購買{prepaidPlan} 1年通行證（{prepaidPrice}・不自動續訂）"
 
 #: app/components/trial-terms.tsx
 msgid "7日間無料、その後 ¥480/月（税込）{usd}で自動更新。お試し中に解約すれば料金はかかりません。カードの登録が必要です。"
@@ -14757,6 +14769,10 @@ msgstr "接受"
 msgid "いいね {0}"
 msgstr "讚 {0}"
 
+#: app/components/checkout-recovery-dialog.tsx
+msgid "{plan}の1か月パス {price}（自動更新なし）"
+msgstr "{plan} 1個月通行證 {price}（不自動續訂）"
+
 #: app/routes/($lang).generation._index/components/submission-view/gemini-image-modification-dialog.tsx
 msgid "画像修正はFreeプランでは1日3回まで、Liteプランでは1日5回まで、Standard / Premiumプランは回数制限なしです。"
 msgstr "圖片修改在 Free 方案每天最多 3 次、Lite 方案每天最多 5 次，Standard／Premium 方案無次數限制。"
@@ -15483,6 +15499,10 @@ msgstr "以 {0} 金幣購買"
 #: app/components/user-models/user-model-recommended-settings-fields.tsx
 msgid "例: 20"
 msgstr "例：20"
+
+#: app/components/checkout-recovery-dialog.tsx
+msgid "{plan}・月払い {price}/月（初月は半額）"
+msgstr "{plan}・月繳 {price}/月（首月半價）"
 
 #: app/lib/achievements/achievement-level-tier.ts
 msgid "サファイア"
@@ -17329,6 +17349,7 @@ msgstr "R18 AI 插畫排行榜"
 msgid "{0} 種・{1}"
 msgstr "{0} 種 ／ {1}"
 
+#: app/components/checkout-recovery-dialog.tsx
 #: app/routes/($lang).generation._index/components/submission-view/generation-plan-upgrade-dialog.tsx
 msgid "今はしない"
 msgstr "暫時不要"
@@ -17867,6 +17888,10 @@ msgstr "無期限（收到的應援等）"
 #: app/routes/($lang)._main.notifications/components/notification-list-contents.tsx
 msgid "返信を入力"
 msgstr "輸入回覆"
+
+#: app/components/checkout-recovery-dialog.tsx
+msgid "{plan}の無料お試し（お試しのあとは {price}/月）"
+msgstr "{plan}免費試用（試用後 {price}/月）"
 
 #: app/routes/($lang)._main.promotion._index/components/promotion-guide-page.tsx
 #~ msgid "トップのお知らせのすぐ下（見本）。宣伝の作品は先頭に"
@@ -18804,6 +18829,10 @@ msgstr "參加此活動（發布作品）"
 #: app/routes/($lang).settings.sticker/components/my-sticker-dialog.tsx
 msgid "非公開に戻しますか？"
 msgstr "要改回非公開嗎？"
+
+#: app/components/checkout-recovery-dialog.tsx
+msgid "{plan}・年払い {price}/年"
+msgstr "{plan}・年繳 {price}/年"
 
 #: app/routes/($lang)._main._index/components/home-header-not-logged-in-menu.tsx
 #: app/routes/($lang)._main._index/components/user-navigation-menu-content.tsx
@@ -20353,6 +20382,10 @@ msgstr "作品預覽"
 #: app/routes/($lang).settings.discord/components/discord-link-page.tsx
 msgid "あと少し！Aipictors の Discord サーバーに参加してください"
 msgstr "就差一步！請加入 Aipictors 的 Discord 伺服器"
+
+#: app/components/checkout-recovery-dialog.tsx
+msgid "この内容で手続きを続ける"
+msgstr "依此內容繼續"
 
 #: app/routes/($lang).generation._index/utils/find-generation-submit-block.ts
 msgid "Gemini Nano Banana はライト以上、Nano Banana 2 はスタンダード以上のプランで利用できます。"
@@ -21909,6 +21942,7 @@ msgstr "常見問題"
 msgid "最後まで読んでくださって、ありがとうございます！いっしょに楽しい場所にしていきましょう。"
 msgstr "感謝你讀到最後！讓我們一起打造一個快樂的地方吧。"
 
+#: app/components/checkout-recovery-dialog.tsx
 #: app/hooks/use-member-plan-change.ts
 #: app/routes/($lang).generation._index/components/submission-view/generation-coin-shortage-dialog.tsx
 #: app/routes/($lang).generation._index/components/submission-view/generation-plan-upgrade-dialog.tsx
@@ -25257,6 +25291,10 @@ msgstr "價格或金幣的設計不適合我"
 msgid "生成サーバーの状況"
 msgstr "生成伺服器狀態"
 
+#: app/components/checkout-recovery-dialog.tsx
+msgid "{plan}・月払い {price}/月"
+msgstr "{plan}・月繳 {price}/月"
+
 #: app/routes/($lang)._main.stickers._index/components/sticker-creator.tsx
 msgid "スタンプ作成ツール"
 msgstr "貼圖建立工具"
@@ -26542,6 +26580,10 @@ msgstr "發布後經營運自動判定變更為此年齡分級，並非發布者
 msgid "{unpaidPassName}（{unpaidAmount}円）の更新のお支払いができなかったため、プランが一時停止しています。"
 msgstr "{unpaidPassName}（¥{unpaidAmount}）的續約款項無法扣款，因此你的方案已暫停。"
 
+#: app/components/checkout-recovery-dialog.tsx
+msgid "{prepaidPlan}の1か月パスを先払いで買う（{prepaidPrice}・自動更新なし）"
+msgstr "預付購買{prepaidPlan} 1個月通行證（{prepaidPrice}・不自動續訂）"
+
 #: app/components/verification-dialog.tsx
 msgid "LINE でうまくいかないときは、Google アカウントでも本人確認できます。"
 msgstr "如果 LINE 無法使用，也可以用 Google 帳號進行身分驗證。"
@@ -26968,6 +27010,10 @@ msgstr "購買不足的金幣並抽 {0}"
 msgid "作品を見に行く"
 msgstr "去看作品"
 
+#: app/components/checkout-recovery-dialog.tsx
+msgid "{plan}の1年パス {price}（自動更新なし）"
+msgstr "{plan} 1年通行證 {price}（不自動續訂）"
+
 #: app/routes/($lang)._main.posts._index/components/posts-index-view.tsx
 msgid "プロンプトが公開されている作品は、生成のヒントになりますよ！"
 msgstr "公開提示詞的作品，可以作為生成的靈感喔！"
@@ -26997,6 +27043,7 @@ msgstr "今天的主題是什麼呢？"
 msgid "アニメーション画像はアニメーションのまま登録します（切り抜きはできません）"
 msgstr "動態圖片會直接加入（無法裁切）"
 
+#: app/components/checkout-recovery-dialog.tsx
 #: app/hooks/use-member-plan-change.ts
 #: app/routes/($lang).generation._index/components/submission-view/generation-coin-shortage-dialog.tsx
 #: app/routes/($lang).generation._index/components/submission-view/generation-plan-upgrade-dialog.tsx
@@ -29772,6 +29819,7 @@ msgstr "你可以調整應援設定"
 msgid "AIグラビアの作品は見られますか？"
 msgstr "找得到 AI 寫真作品嗎？"
 
+#: app/components/checkout-recovery-dialog.tsx
 #: app/components/support-button.tsx
 #: app/hooks/use-member-plan-change.ts
 #: app/routes/($lang).generation._index/components/generation-side-tabs-view/generation-coin-history-tab.tsx
@@ -30427,6 +30475,10 @@ msgstr "從官方模型的「…」選單加入我的最愛後，就可以直接
 #: app/routes/($lang)._main.plus._index/components/plus-faq.tsx
 msgid "「1回で4枚」とはどういうことですか？"
 msgstr "「每次 4 張」是什麼意思？"
+
+#: app/components/checkout-recovery-dialog.tsx
+msgid "お手続きの続き"
+msgstr "繼續完成付款"
 
 #: app/routes/($lang).generation._index/components/config-view/generation-config-output.tsx
 msgid "幅と高さを指定する"

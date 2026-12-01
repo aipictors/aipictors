@@ -2088,6 +2088,10 @@ msgctxt "gacha-prize"
 msgid "パステルの輪にめぐる白い水玉"
 msgstr "Chấm bi trắng xoay quanh vòng tròn pastel"
 
+#: app/components/checkout-recovery-dialog.tsx
+msgid "カードが使えなかった方・カードを登録したくない方向けです。1回払いで、カード以外の支払い方法も選べます。"
+msgstr "Dành cho người bị từ chối thẻ hoặc không muốn lưu thẻ. Thanh toán một lần, có thể chọn phương thức khác ngoài thẻ."
+
 #: app/routes/($lang)._main.new.profile._index/components/new-profile-editor-form.tsx
 #: app/routes/($lang)._main.new.settings._index/components/new-user-settings-form.tsx
 msgid "保存できませんでした。"
@@ -7309,6 +7313,10 @@ msgstr "Bạn có muốn xóa sticker này không?"
 msgid "初月半額キャンペーン中"
 msgstr "Đang có ưu đãi giảm 50% tháng đầu"
 
+#: app/components/checkout-recovery-dialog.tsx
+msgid "前回はお支払いの途中で終わっていました。選んでいた内容のまま、続きから進められます。"
+msgstr "Lần thanh toán trước chưa hoàn tất. Bạn có thể tiếp tục với lựa chọn cũ."
+
 #: app/routes/($lang).settings.account.withdrawal/components/account-leave-flow.tsx
 msgid "これからの改善に使わせていただきます。退会の代わりに、データを残したまま「一時停止」することもできます。"
 msgstr "Câu trả lời của bạn sẽ giúp chúng tôi cải thiện hệ thống. Thay vì xóa tài khoản, bạn cũng có thể chọn “Tạm dừng” để giữ lại dữ liệu của mình."
@@ -10343,6 +10351,10 @@ msgstr "Phố neon về đêm"
 #: app/routes/($lang).events.user-events._index/route.tsx
 msgid "ランキング条件すべて"
 msgstr "Tất cả bảng xếp hạng"
+
+#: app/components/checkout-recovery-dialog.tsx
+msgid "{prepaidPlan}の1年パスを先払いで買う（{prepaidPrice}・自動更新なし）"
+msgstr "Mua trước gói {prepaidPlan} 1 năm ({prepaidPrice}, không tự động gia hạn)"
 
 #: app/components/trial-terms.tsx
 msgid "7日間無料、その後 ¥480/月（税込）{usd}で自動更新。お試し中に解約すれば料金はかかりません。カードの登録が必要です。"
@@ -14759,6 +14771,10 @@ msgstr "Chấp nhận"
 msgid "いいね {0}"
 msgstr "{0} lượt thích"
 
+#: app/components/checkout-recovery-dialog.tsx
+msgid "{plan}の1か月パス {price}（自動更新なし）"
+msgstr "Gói {plan} 1 tháng {price} (không tự động gia hạn)"
+
 #: app/routes/($lang).generation._index/components/submission-view/gemini-image-modification-dialog.tsx
 msgid "画像修正はFreeプランでは1日3回まで、Liteプランでは1日5回まで、Standard / Premiumプランは回数制限なしです。"
 msgstr "Sửa ảnh được giới hạn 3 lần/ngày với gói Free và 5 lần/ngày với gói Lite. Gói Standard và Premium không giới hạn số lần."
@@ -15485,6 +15501,10 @@ msgstr "Mua với {0} xu"
 #: app/components/user-models/user-model-recommended-settings-fields.tsx
 msgid "例: 20"
 msgstr "VD: 20"
+
+#: app/components/checkout-recovery-dialog.tsx
+msgid "{plan}・月払い {price}/月（初月は半額）"
+msgstr "{plan} · theo tháng {price}/tháng (tháng đầu giảm nửa giá)"
 
 #: app/lib/achievements/achievement-level-tier.ts
 msgid "サファイア"
@@ -17331,6 +17351,7 @@ msgstr "Bảng xếp hạng minh họa AI R18"
 msgid "{0} 種・{1}"
 msgstr "{0} loại - {1}"
 
+#: app/components/checkout-recovery-dialog.tsx
 #: app/routes/($lang).generation._index/components/submission-view/generation-plan-upgrade-dialog.tsx
 msgid "今はしない"
 msgstr "Lúc khác"
@@ -17869,6 +17890,10 @@ msgstr "Không có hạn sử dụng (nhận từ ủng hộ, v.v.)"
 #: app/routes/($lang)._main.notifications/components/notification-list-contents.tsx
 msgid "返信を入力"
 msgstr "Viết phản hồi"
+
+#: app/components/checkout-recovery-dialog.tsx
+msgid "{plan}の無料お試し（お試しのあとは {price}/月）"
+msgstr "Dùng thử miễn phí {plan} (sau đó {price}/tháng)"
 
 #: app/routes/($lang)._main.promotion._index/components/promotion-guide-page.tsx
 #~ msgid "トップのお知らせのすぐ下（見本）。宣伝の作品は先頭に"
@@ -18806,6 +18831,10 @@ msgstr "Tham gia sự kiện này (đăng)"
 #: app/routes/($lang).settings.sticker/components/my-sticker-dialog.tsx
 msgid "非公開に戻しますか？"
 msgstr "Chuyển về riêng tư?"
+
+#: app/components/checkout-recovery-dialog.tsx
+msgid "{plan}・年払い {price}/年"
+msgstr "{plan} · theo năm {price}/năm"
 
 #: app/routes/($lang)._main._index/components/home-header-not-logged-in-menu.tsx
 #: app/routes/($lang)._main._index/components/user-navigation-menu-content.tsx
@@ -20355,6 +20384,10 @@ msgstr "Xem trước tác phẩm"
 #: app/routes/($lang).settings.discord/components/discord-link-page.tsx
 msgid "あと少し！Aipictors の Discord サーバーに参加してください"
 msgstr "Sắp xong rồi! Hãy tham gia máy chủ Discord của Aipictors"
+
+#: app/components/checkout-recovery-dialog.tsx
+msgid "この内容で手続きを続ける"
+msgstr "Tiếp tục với lựa chọn này"
 
 #: app/routes/($lang).generation._index/utils/find-generation-submit-block.ts
 msgid "Gemini Nano Banana はライト以上、Nano Banana 2 はスタンダード以上のプランで利用できます。"
@@ -21911,6 +21944,7 @@ msgstr "Câu hỏi thường gặp"
 msgid "最後まで読んでくださって、ありがとうございます！いっしょに楽しい場所にしていきましょう。"
 msgstr "Cảm ơn bạn đã đọc đến cuối! Hãy cùng nhau giữ cho nơi này luôn thú vị nhé."
 
+#: app/components/checkout-recovery-dialog.tsx
 #: app/hooks/use-member-plan-change.ts
 #: app/routes/($lang).generation._index/components/submission-view/generation-coin-shortage-dialog.tsx
 #: app/routes/($lang).generation._index/components/submission-view/generation-plan-upgrade-dialog.tsx
@@ -25259,6 +25293,10 @@ msgstr "Giá cả hoặc xu không phù hợp"
 msgid "生成サーバーの状況"
 msgstr "Trạng thái máy chủ tạo"
 
+#: app/components/checkout-recovery-dialog.tsx
+msgid "{plan}・月払い {price}/月"
+msgstr "{plan} · theo tháng {price}/tháng"
+
 #: app/routes/($lang)._main.stickers._index/components/sticker-creator.tsx
 msgid "スタンプ作成ツール"
 msgstr "Công cụ tạo sticker"
@@ -26544,6 +26582,10 @@ msgstr "Sau khi đăng, hệ thống tự động đánh giá và đổi thành 
 msgid "{unpaidPassName}（{unpaidAmount}円）の更新のお支払いができなかったため、プランが一時停止しています。"
 msgstr "Không thể thanh toán gia hạn cho {unpaidPassName} ({unpaidAmount} yên), do đó gói của bạn đã bị tạm ngưng."
 
+#: app/components/checkout-recovery-dialog.tsx
+msgid "{prepaidPlan}の1か月パスを先払いで買う（{prepaidPrice}・自動更新なし）"
+msgstr "Mua trước gói {prepaidPlan} 1 tháng ({prepaidPrice}, không tự động gia hạn)"
+
 #: app/components/verification-dialog.tsx
 msgid "LINE でうまくいかないときは、Google アカウントでも本人確認できます。"
 msgstr "Nếu xác minh qua LINE không được, bạn cũng có thể xác minh danh tính bằng tài khoản Google."
@@ -26970,6 +27012,10 @@ msgstr "Mua xu còn thiếu và quay {0}"
 msgid "作品を見に行く"
 msgstr "Xem tác phẩm"
 
+#: app/components/checkout-recovery-dialog.tsx
+msgid "{plan}の1年パス {price}（自動更新なし）"
+msgstr "Gói {plan} 1 năm {price} (không tự động gia hạn)"
+
 #: app/routes/($lang)._main.posts._index/components/posts-index-view.tsx
 msgid "プロンプトが公開されている作品は、生成のヒントになりますよ！"
 msgstr "Các tác phẩm công khai prompt sẽ là gợi ý tuyệt vời để bạn tạo ảnh đấy!"
@@ -26999,6 +27045,7 @@ msgstr "Chủ đề hôm nay là gì?"
 msgid "アニメーション画像はアニメーションのまま登録します（切り抜きはできません）"
 msgstr "Hình ảnh động sẽ được giữ nguyên hiệu ứng động (không thể cắt)"
 
+#: app/components/checkout-recovery-dialog.tsx
 #: app/hooks/use-member-plan-change.ts
 #: app/routes/($lang).generation._index/components/submission-view/generation-coin-shortage-dialog.tsx
 #: app/routes/($lang).generation._index/components/submission-view/generation-plan-upgrade-dialog.tsx
@@ -29774,6 +29821,7 @@ msgstr "Quản lý cài đặt ủng hộ của bạn"
 msgid "AIグラビアの作品は見られますか？"
 msgstr "Tôi có thể xem các tác phẩm gravure AI không?"
 
+#: app/components/checkout-recovery-dialog.tsx
 #: app/components/support-button.tsx
 #: app/hooks/use-member-plan-change.ts
 #: app/routes/($lang).generation._index/components/generation-side-tabs-view/generation-coin-history-tab.tsx
@@ -30429,6 +30477,10 @@ msgstr "Thêm mô hình chính thức vào danh sách yêu thích từ menu “�
 #: app/routes/($lang)._main.plus._index/components/plus-faq.tsx
 msgid "「1回で4枚」とはどういうことですか？"
 msgstr "“4 ảnh 1 lần” nghĩa là gì?"
+
+#: app/components/checkout-recovery-dialog.tsx
+msgid "お手続きの続き"
+msgstr "Tiếp tục thanh toán"
 
 #: app/routes/($lang).generation._index/components/config-view/generation-config-output.tsx
 msgid "幅と高さを指定する"

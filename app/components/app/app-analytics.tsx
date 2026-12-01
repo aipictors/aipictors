@@ -2,7 +2,14 @@ import { useLocation, useSearchParams } from "@remix-run/react"
 import { getApps } from "firebase/app"
 import { useEffect } from "react"
 import { withFirebaseAnalytics } from "~/utils/run-after-load-idle"
-import { trackFunnelEventOnce } from "~/utils/track-funnel-event"
+import {
+  clearCheckoutStarted,
+  takeCheckoutRecoveryResumed,
+} from "~/utils/checkout-recovery-storage"
+import {
+  trackFunnelEvent,
+  trackFunnelEventOnce,
+} from "~/utils/track-funnel-event"
 
 export function AppAnalytics(): React.ReactNode {
   const { pathname } = useLocation()
@@ -22,6 +29,16 @@ export function AppAnalytics(): React.ReactNode {
       })
     })
   }, [pathname, searchParams])
+
+  // プランの決済を終えて戻ってきた。「お手続きの続き」を押してから払った人は別に数える（1 回だけ）
+  useEffect(() => {
+    if (!pathname.endsWith("/plus/success")) return
+    clearCheckoutStarted()
+    const kind = takeCheckoutRecoveryResumed()
+    if (kind !== null) {
+      trackFunnelEvent("checkout_recovery_purchase", { kind })
+    }
+  }, [pathname])
 
   // Stripe の決済を終えて戻ってきたら課金の完了として数える（同じ決済は 1 回だけ）
   useEffect(() => {

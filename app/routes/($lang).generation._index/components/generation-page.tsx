@@ -4,6 +4,7 @@ import { jwtDecode } from "jwt-decode"
 import { useCallback, useContext, useEffect, useRef, useState } from "react"
 import text from "~/assets/terms.md?raw"
 import { AppLoadingPage } from "~/components/app/app-loading-page"
+import { CheckoutRecoveryDialog } from "~/components/checkout-recovery-dialog"
 import { AuthContext } from "~/contexts/auth-context"
 import { PrefetchPageLinks, useLocation } from "@remix-run/react"
 import { toLocalePathname, useNavigate } from "~/lib/app/locale-router"
@@ -169,6 +170,8 @@ export function GenerationPage(props: Props) {
       ) : (
         <>
           <GenerationUserModelFromUrl />
+          {/* 決済を途中でやめた人への「お手続きの続き」（ダイアログなので配置は変えない） */}
+          <CheckoutRecoveryDialog source="generation" />
           <GenerationView
             threeColumn={
               props.layout === "threeColumn" ? (

@@ -2088,6 +2088,10 @@ msgctxt "gacha-prize"
 msgid "パステルの輪にめぐる白い水玉"
 msgstr "Polkadot putih yang mengelilingi cincin pastel"
 
+#: app/components/checkout-recovery-dialog.tsx
+msgid "カードが使えなかった方・カードを登録したくない方向けです。1回払いで、カード以外の支払い方法も選べます。"
+msgstr "Untuk Anda yang kartunya gagal atau tidak ingin menyimpan kartu. Pembayaran sekali, dan bisa memakai metode selain kartu."
+
 #: app/routes/($lang)._main.new.profile._index/components/new-profile-editor-form.tsx
 #: app/routes/($lang)._main.new.settings._index/components/new-user-settings-form.tsx
 msgid "保存できませんでした。"
@@ -7309,6 +7313,10 @@ msgstr "Apakah Anda ingin menghapus stiker ini?"
 msgid "初月半額キャンペーン中"
 msgstr "Promo diskon 50% di bulan pertama"
 
+#: app/components/checkout-recovery-dialog.tsx
+msgid "前回はお支払いの途中で終わっていました。選んでいた内容のまま、続きから進められます。"
+msgstr "Pembayaran terakhir Anda belum selesai. Anda bisa melanjutkannya dengan pilihan yang sama."
+
 #: app/routes/($lang).settings.account.withdrawal/components/account-leave-flow.tsx
 msgid "これからの改善に使わせていただきます。退会の代わりに、データを残したまま「一時停止」することもできます。"
 msgstr "Akan kami gunakan untuk peningkatan di masa mendatang. Sebagai ganti hapus akun, Anda juga bisa “jeda” dan tetap menyimpan data Anda."
@@ -10343,6 +10351,10 @@ msgstr "Kota Neon Malam"
 #: app/routes/($lang).events.user-events._index/route.tsx
 msgid "ランキング条件すべて"
 msgstr "Semua kondisi peringkat"
+
+#: app/components/checkout-recovery-dialog.tsx
+msgid "{prepaidPlan}の1年パスを先払いで買う（{prepaidPrice}・自動更新なし）"
+msgstr "Beli di muka pass 1 tahun {prepaidPlan} ({prepaidPrice}, tanpa perpanjangan otomatis)"
 
 #: app/components/trial-terms.tsx
 msgid "7日間無料、その後 ¥480/月（税込）{usd}で自動更新。お試し中に解約すれば料金はかかりません。カードの登録が必要です。"
@@ -14759,6 +14771,10 @@ msgstr "Terima"
 msgid "いいね {0}"
 msgstr "Suka {0}"
 
+#: app/components/checkout-recovery-dialog.tsx
+msgid "{plan}の1か月パス {price}（自動更新なし）"
+msgstr "Pass 1 bulan {plan} {price} (tanpa perpanjangan otomatis)"
+
 #: app/routes/($lang).generation._index/components/submission-view/gemini-image-modification-dialog.tsx
 msgid "画像修正はFreeプランでは1日3回まで、Liteプランでは1日5回まで、Standard / Premiumプランは回数制限なしです。"
 msgstr "Koreksi gambar dibatasi hingga 3 kali/hari untuk paket Free dan 5 kali/hari untuk paket Lite. Paket Standard / Premium tidak terbatas."
@@ -15485,6 +15501,10 @@ msgstr "Beli dengan {0} koin"
 #: app/components/user-models/user-model-recommended-settings-fields.tsx
 msgid "例: 20"
 msgstr "Contoh: 20"
+
+#: app/components/checkout-recovery-dialog.tsx
+msgid "{plan}・月払い {price}/月（初月は半額）"
+msgstr "{plan} · bulanan {price}/bulan (bulan pertama setengah harga)"
 
 #: app/lib/achievements/achievement-level-tier.ts
 msgid "サファイア"
@@ -17331,6 +17351,7 @@ msgstr "Peringkat Ilustrasi AI R18"
 msgid "{0} 種・{1}"
 msgstr "{0} jenis · {1}"
 
+#: app/components/checkout-recovery-dialog.tsx
 #: app/routes/($lang).generation._index/components/submission-view/generation-plan-upgrade-dialog.tsx
 msgid "今はしない"
 msgstr "Tidak sekarang"
@@ -17869,6 +17890,10 @@ msgstr "Tanpa masa berlaku (dari dukungan, dll.)"
 #: app/routes/($lang)._main.notifications/components/notification-list-contents.tsx
 msgid "返信を入力"
 msgstr "Ketik balasan"
+
+#: app/components/checkout-recovery-dialog.tsx
+msgid "{plan}の無料お試し（お試しのあとは {price}/月）"
+msgstr "Uji coba gratis {plan} (setelahnya {price}/bulan)"
 
 #: app/routes/($lang)._main.promotion._index/components/promotion-guide-page.tsx
 #~ msgid "トップのお知らせのすぐ下（見本）。宣伝の作品は先頭に"
@@ -18806,6 +18831,10 @@ msgstr "Ikuti event ini (posting)"
 #: app/routes/($lang).settings.sticker/components/my-sticker-dialog.tsx
 msgid "非公開に戻しますか？"
 msgstr "Jadikan privat?"
+
+#: app/components/checkout-recovery-dialog.tsx
+msgid "{plan}・年払い {price}/年"
+msgstr "{plan} · tahunan {price}/tahun"
 
 #: app/routes/($lang)._main._index/components/home-header-not-logged-in-menu.tsx
 #: app/routes/($lang)._main._index/components/user-navigation-menu-content.tsx
@@ -20355,6 +20384,10 @@ msgstr "Pratinjau karya"
 #: app/routes/($lang).settings.discord/components/discord-link-page.tsx
 msgid "あと少し！Aipictors の Discord サーバーに参加してください"
 msgstr "Hampir selesai! Bergabunglah dengan server Discord Aipictors"
+
+#: app/components/checkout-recovery-dialog.tsx
+msgid "この内容で手続きを続ける"
+msgstr "Lanjutkan dengan pilihan ini"
 
 #: app/routes/($lang).generation._index/utils/find-generation-submit-block.ts
 msgid "Gemini Nano Banana はライト以上、Nano Banana 2 はスタンダード以上のプランで利用できます。"
@@ -21911,6 +21944,7 @@ msgstr "FAQ"
 msgid "最後まで読んでくださって、ありがとうございます！いっしょに楽しい場所にしていきましょう。"
 msgstr "Terima kasih telah membaca sampai akhir! Mari bersama-sama menjadikan tempat ini menyenangkan."
 
+#: app/components/checkout-recovery-dialog.tsx
 #: app/hooks/use-member-plan-change.ts
 #: app/routes/($lang).generation._index/components/submission-view/generation-coin-shortage-dialog.tsx
 #: app/routes/($lang).generation._index/components/submission-view/generation-plan-upgrade-dialog.tsx
@@ -25259,6 +25293,10 @@ msgstr "Harga atau koin tidak sesuai"
 msgid "生成サーバーの状況"
 msgstr "Status server pembuatan"
 
+#: app/components/checkout-recovery-dialog.tsx
+msgid "{plan}・月払い {price}/月"
+msgstr "{plan} · bulanan {price}/bulan"
+
 #: app/routes/($lang)._main.stickers._index/components/sticker-creator.tsx
 msgid "スタンプ作成ツール"
 msgstr "Alat pembuat stiker"
@@ -26544,6 +26582,10 @@ msgstr "Pengecekan otomatis Aipictors mengubah klasifikasi umur setelah dipostin
 msgid "{unpaidPassName}（{unpaidAmount}円）の更新のお支払いができなかったため、プランが一時停止しています。"
 msgstr "Pembayaran perpanjangan untuk {unpaidPassName} (¥{unpaidAmount}) gagal, sehingga paket Anda ditangguhkan sementara."
 
+#: app/components/checkout-recovery-dialog.tsx
+msgid "{prepaidPlan}の1か月パスを先払いで買う（{prepaidPrice}・自動更新なし）"
+msgstr "Beli di muka pass 1 bulan {prepaidPlan} ({prepaidPrice}, tanpa perpanjangan otomatis)"
+
 #: app/components/verification-dialog.tsx
 msgid "LINE でうまくいかないときは、Google アカウントでも本人確認できます。"
 msgstr "Jika LINE tidak berhasil, Anda juga bisa melakukan verifikasi dengan akun Google."
@@ -26970,6 +27012,10 @@ msgstr "Beli koin yang kurang dan tarik {0}"
 msgid "作品を見に行く"
 msgstr "Telusuri karya"
 
+#: app/components/checkout-recovery-dialog.tsx
+msgid "{plan}の1年パス {price}（自動更新なし）"
+msgstr "Pass 1 tahun {plan} {price} (tanpa perpanjangan otomatis)"
+
 #: app/routes/($lang)._main.posts._index/components/posts-index-view.tsx
 msgid "プロンプトが公開されている作品は、生成のヒントになりますよ！"
 msgstr "Karya dengan prompt publik dapat menjadi petunjuk buat Anda!"
@@ -26999,6 +27045,7 @@ msgstr "Apa tema hari ini?"
 msgid "アニメーション画像はアニメーションのまま登録します（切り抜きはできません）"
 msgstr "Gambar animasi ditambahkan apa adanya (tidak bisa dipotong)"
 
+#: app/components/checkout-recovery-dialog.tsx
 #: app/hooks/use-member-plan-change.ts
 #: app/routes/($lang).generation._index/components/submission-view/generation-coin-shortage-dialog.tsx
 #: app/routes/($lang).generation._index/components/submission-view/generation-plan-upgrade-dialog.tsx
@@ -29774,6 +29821,7 @@ msgstr "Anda dapat mengatur pengaturan dukungan Anda"
 msgid "AIグラビアの作品は見られますか？"
 msgstr "Bisakah aku menemukan gambar gravure AI?"
 
+#: app/components/checkout-recovery-dialog.tsx
 #: app/components/support-button.tsx
 #: app/hooks/use-member-plan-change.ts
 #: app/routes/($lang).generation._index/components/generation-side-tabs-view/generation-coin-history-tab.tsx
@@ -30429,6 +30477,10 @@ msgstr "Tambahkan model resmi ke favorit dari menu “...” untuk memudahkan pe
 #: app/routes/($lang)._main.plus._index/components/plus-faq.tsx
 msgid "「1回で4枚」とはどういうことですか？"
 msgstr "Apa maksudnya \"4 gambar per klik\"?"
+
+#: app/components/checkout-recovery-dialog.tsx
+msgid "お手続きの続き"
+msgstr "Lanjutkan pembayaran Anda"
 
 #: app/routes/($lang).generation._index/components/config-view/generation-config-output.tsx
 msgid "幅と高さを指定する"

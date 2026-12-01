@@ -2088,6 +2088,10 @@ msgctxt "gacha-prize"
 msgid "パステルの輪にめぐる白い水玉"
 msgstr "Pois blancs encerclant un anneau pastel"
 
+#: app/components/checkout-recovery-dialog.tsx
+msgid "カードが使えなかった方・カードを登録したくない方向けです。1回払いで、カード以外の支払い方法も選べます。"
+msgstr "Pour ceux dont la carte a été refusée ou qui préfèrent ne pas enregistrer de carte. Paiement unique, avec d'autres moyens de paiement que la carte."
+
 #: app/routes/($lang)._main.new.profile._index/components/new-profile-editor-form.tsx
 #: app/routes/($lang)._main.new.settings._index/components/new-user-settings-form.tsx
 msgid "保存できませんでした。"
@@ -7309,6 +7313,10 @@ msgstr "Voulez-vous supprimer ce sticker ?"
 msgid "初月半額キャンペーン中"
 msgstr "Moitié prix le premier mois"
 
+#: app/components/checkout-recovery-dialog.tsx
+msgid "前回はお支払いの途中で終わっていました。選んでいた内容のまま、続きから進められます。"
+msgstr "Votre dernier paiement n'a pas été finalisé. Vous pouvez reprendre là où vous vous êtes arrêté, avec le même choix."
+
 #: app/routes/($lang).settings.account.withdrawal/components/account-leave-flow.tsx
 msgid "これからの改善に使わせていただきます。退会の代わりに、データを残したまま「一時停止」することもできます。"
 msgstr "Vos réponses nous aident à nous améliorer. Au lieu de supprimer votre compte, vous pouvez le « mettre en pause » et conserver vos données."
@@ -10343,6 +10351,10 @@ msgstr "Ville néon"
 #: app/routes/($lang).events.user-events._index/route.tsx
 msgid "ランキング条件すべて"
 msgstr "Toutes les conditions de classement"
+
+#: app/components/checkout-recovery-dialog.tsx
+msgid "{prepaidPlan}の1年パスを先払いで買う（{prepaidPrice}・自動更新なし）"
+msgstr "Acheter à l'avance un pass 1 an {prepaidPlan} ({prepaidPrice}, sans renouvellement automatique)"
 
 #: app/components/trial-terms.tsx
 msgid "7日間無料、その後 ¥480/月（税込）{usd}で自動更新。お試し中に解約すれば料金はかかりません。カードの登録が必要です。"
@@ -14759,6 +14771,10 @@ msgstr "Accepter"
 msgid "いいね {0}"
 msgstr "{0} J'aime"
 
+#: app/components/checkout-recovery-dialog.tsx
+msgid "{plan}の1か月パス {price}（自動更新なし）"
+msgstr "Pass 1 mois {plan} {price} (sans renouvellement automatique)"
+
 #: app/routes/($lang).generation._index/components/submission-view/gemini-image-modification-dialog.tsx
 msgid "画像修正はFreeプランでは1日3回まで、Liteプランでは1日5回まで、Standard / Premiumプランは回数制限なしです。"
 msgstr "La modification d'images est limitée à 3 fois par jour pour l'offre gratuite et 5 fois par jour pour l'offre Lite. Les offres Standard et Premium sont illimitées."
@@ -15485,6 +15501,10 @@ msgstr "Acheter pour {0} pièces"
 #: app/components/user-models/user-model-recommended-settings-fields.tsx
 msgid "例: 20"
 msgstr "Ex. : 20"
+
+#: app/components/checkout-recovery-dialog.tsx
+msgid "{plan}・月払い {price}/月（初月は半額）"
+msgstr "{plan} · mensuel {price}/mois (premier mois à moitié prix)"
 
 #: app/lib/achievements/achievement-level-tier.ts
 msgid "サファイア"
@@ -17331,6 +17351,7 @@ msgstr "Classement des illustrations IA R18"
 msgid "{0} 種・{1}"
 msgstr "{0} types - {1}"
 
+#: app/components/checkout-recovery-dialog.tsx
 #: app/routes/($lang).generation._index/components/submission-view/generation-plan-upgrade-dialog.tsx
 msgid "今はしない"
 msgstr "Pas maintenant"
@@ -17869,6 +17890,10 @@ msgstr "Sans expiration (reçues par soutien, etc.)"
 #: app/routes/($lang)._main.notifications/components/notification-list-contents.tsx
 msgid "返信を入力"
 msgstr "Écrire une réponse"
+
+#: app/components/checkout-recovery-dialog.tsx
+msgid "{plan}の無料お試し（お試しのあとは {price}/月）"
+msgstr "Essai gratuit {plan} (puis {price}/mois)"
 
 #: app/routes/($lang)._main.promotion._index/components/promotion-guide-page.tsx
 #~ msgid "トップのお知らせのすぐ下（見本）。宣伝の作品は先頭に"
@@ -18806,6 +18831,10 @@ msgstr "Participer à cet événement (publier)"
 #: app/routes/($lang).settings.sticker/components/my-sticker-dialog.tsx
 msgid "非公開に戻しますか？"
 msgstr "Rendre privé ?"
+
+#: app/components/checkout-recovery-dialog.tsx
+msgid "{plan}・年払い {price}/年"
+msgstr "{plan} · annuel {price}/an"
 
 #: app/routes/($lang)._main._index/components/home-header-not-logged-in-menu.tsx
 #: app/routes/($lang)._main._index/components/user-navigation-menu-content.tsx
@@ -20355,6 +20384,10 @@ msgstr "Aperçu de l'œuvre"
 #: app/routes/($lang).settings.discord/components/discord-link-page.tsx
 msgid "あと少し！Aipictors の Discord サーバーに参加してください"
 msgstr "Presque fini ! Rejoignez le serveur Discord d'Aipictors"
+
+#: app/components/checkout-recovery-dialog.tsx
+msgid "この内容で手続きを続ける"
+msgstr "Continuer avec ce choix"
 
 #: app/routes/($lang).generation._index/utils/find-generation-submit-block.ts
 msgid "Gemini Nano Banana はライト以上、Nano Banana 2 はスタンダード以上のプランで利用できます。"
@@ -21911,6 +21944,7 @@ msgstr "FAQ"
 msgid "最後まで読んでくださって、ありがとうございます！いっしょに楽しい場所にしていきましょう。"
 msgstr "Merci d'avoir lu jusqu'à la fin ! Faisons-en ensemble un endroit amusant."
 
+#: app/components/checkout-recovery-dialog.tsx
 #: app/hooks/use-member-plan-change.ts
 #: app/routes/($lang).generation._index/components/submission-view/generation-coin-shortage-dialog.tsx
 #: app/routes/($lang).generation._index/components/submission-view/generation-plan-upgrade-dialog.tsx
@@ -25259,6 +25293,10 @@ msgstr "Les prix ou les pièces ne me conviennent pas"
 msgid "生成サーバーの状況"
 msgstr "État du serveur de génération"
 
+#: app/components/checkout-recovery-dialog.tsx
+msgid "{plan}・月払い {price}/月"
+msgstr "{plan} · mensuel {price}/mois"
+
 #: app/routes/($lang)._main.stickers._index/components/sticker-creator.tsx
 msgid "スタンプ作成ツール"
 msgstr "Outil de création de sticker"
@@ -26544,6 +26582,10 @@ msgstr "La vérification automatique d'Aipictors a modifié la catégorie d'âge
 msgid "{unpaidPassName}（{unpaidAmount}円）の更新のお支払いができなかったため、プランが一時停止しています。"
 msgstr "Le paiement de renouvellement pour {unpaidPassName} ({unpaidAmount} ¥) a échoué, votre offre est donc suspendue."
 
+#: app/components/checkout-recovery-dialog.tsx
+msgid "{prepaidPlan}の1か月パスを先払いで買う（{prepaidPrice}・自動更新なし）"
+msgstr "Acheter à l'avance un pass 1 mois {prepaidPlan} ({prepaidPrice}, sans renouvellement automatique)"
+
 #: app/components/verification-dialog.tsx
 msgid "LINE でうまくいかないときは、Google アカウントでも本人確認できます。"
 msgstr "Si cela ne fonctionne pas avec LINE, vous pouvez également vérifier votre identité avec un compte Google."
@@ -26970,6 +27012,10 @@ msgstr "Acheter les pièces manquantes et lancer : {0}"
 msgid "作品を見に行く"
 msgstr "Parcourir les œuvres"
 
+#: app/components/checkout-recovery-dialog.tsx
+msgid "{plan}の1年パス {price}（自動更新なし）"
+msgstr "Pass 1 an {plan} {price} (sans renouvellement automatique)"
+
 #: app/routes/($lang)._main.posts._index/components/posts-index-view.tsx
 msgid "プロンプトが公開されている作品は、生成のヒントになりますよ！"
 msgstr "Les œuvres avec un prompt public sont d'excellentes idées pour vos générations !"
@@ -26999,6 +27045,7 @@ msgstr "Quel est le thème du jour ?"
 msgid "アニメーション画像はアニメーションのまま登録します（切り抜きはできません）"
 msgstr "Les images animées sont ajoutées telles quelles (recadrage indisponible)"
 
+#: app/components/checkout-recovery-dialog.tsx
 #: app/hooks/use-member-plan-change.ts
 #: app/routes/($lang).generation._index/components/submission-view/generation-coin-shortage-dialog.tsx
 #: app/routes/($lang).generation._index/components/submission-view/generation-plan-upgrade-dialog.tsx
@@ -29774,6 +29821,7 @@ msgstr "Gérer vos paramètres de soutien"
 msgid "AIグラビアの作品は見られますか？"
 msgstr "Puis-je trouver des images gravure IA ?"
 
+#: app/components/checkout-recovery-dialog.tsx
 #: app/components/support-button.tsx
 #: app/hooks/use-member-plan-change.ts
 #: app/routes/($lang).generation._index/components/generation-side-tabs-view/generation-coin-history-tab.tsx
@@ -30429,6 +30477,10 @@ msgstr "Ajoutez un modèle officiel aux favoris depuis le menu « ... » pour le
 #: app/routes/($lang)._main.plus._index/components/plus-faq.tsx
 msgid "「1回で4枚」とはどういうことですか？"
 msgstr "Que signifie « 4 images en une fois » ?"
+
+#: app/components/checkout-recovery-dialog.tsx
+msgid "お手続きの続き"
+msgstr "Reprendre votre commande"
 
 #: app/routes/($lang).generation._index/components/config-view/generation-config-output.tsx
 msgid "幅と高さを指定する"
