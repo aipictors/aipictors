@@ -1423,6 +1423,10 @@ msgstr "轻松生成！"
 msgid "投稿・編集ができない"
 msgstr "无法发布或编辑"
 
+#: app/routes/($lang).generation_.studio/components/studio-page.tsx
+msgid "役を入れ替えられます（⇄ を押す）"
+msgstr "可以交换角色（点击 ⇄）"
+
 #: app/routes/($lang)._main.users.$user._index/components/user-profile-status.tsx
 msgid "プロフィールに表示する"
 msgstr "在个人资料中显示"
@@ -1589,6 +1593,10 @@ msgstr "已使用"
 #: app/components/plus-member-notice.tsx
 msgid "解約を取り消します。{date} に、通常の料金で自動更新されます。"
 msgstr "将撤销取消。你的方案将于 {date} 按原价自动续订。"
+
+#: app/routes/($lang).generation_.studio/utils/studio-pair-poses.ts
+msgid "抱く側"
+msgstr "抱人的一方"
 
 #: app/components/pictor-run/pictor-run-sticker-panel.tsx
 msgid "よく使う順"
@@ -2441,6 +2449,10 @@ msgstr "关注失败"
 msgid "推しランキング"
 msgstr "应援排行榜"
 
+#: app/routes/($lang).generation_.studio/utils/studio-pair-poses.ts
+msgid "する側"
+msgstr "主动的一方"
+
 #: app/components/genre-works/genre-works-config.ts
 msgid "生成して選ぶ"
 msgstr "生成并挑选"
@@ -2757,6 +2769,10 @@ msgstr "每周金币应援排行榜。查看获得和贡献 pt 最多的人。"
 msgctxt "meta"
 msgid "Aipictorsの最新のアップデート、不具合対応、メンテナンスのお知らせをまとめています。"
 msgstr "及时了解 Aipictors 最新的版本发布信息"
+
+#: app/routes/($lang).generation_.studio/utils/studio-pair-poses.ts
+msgid "前の側"
+msgstr "前方的一方"
 
 #: app/routes/($lang)._main.users.$user._index/components/user-profile-status.tsx
 #: app/routes/($lang).settings.sticker/components/my-sticker-dialog.tsx
@@ -4758,6 +4774,10 @@ msgstr "我的模型"
 #: app/routes/($lang).generation._index/components/config-view/generation-config-reference-image.tsx
 msgid "元画像をベースに生成します（構図や雰囲気を引き継ぎたいとき）。"
 msgstr "基于原图生成（想要保留构图和氛围时）。"
+
+#: app/routes/($lang).generation_.studio/components/studio-pose-library.tsx
+msgid "選んでいる人物は"
+msgstr "所选人物为"
 
 #: app/routes/($lang).generation._index/utils/controlnet-methods.ts
 msgid "大まかな輪郭だけをなぞる"
@@ -7160,6 +7180,10 @@ msgstr "添加作品"
 msgid "サーバーに過度な負荷をかける行為"
 msgstr "给服务器造成过度负荷的行为"
 
+#: app/routes/($lang).generation_.studio/utils/studio-pair-poses.ts
+msgid "おんぶする側"
+msgstr "背人的一方"
+
 #: app/routes/($lang)._main.search/components/search-box.tsx
 msgid "「{chip}」を外す"
 msgstr "移除“{chip}”"
@@ -8261,6 +8285,10 @@ msgstr "已发布作品（累计）"
 msgid "プレミアムコインの購入"
 msgstr "购买高级金币"
 
+#: app/routes/($lang).generation_.studio/components/studio-pose-library.tsx
+msgid "はじめの役（左側の名前）"
+msgstr "初始角色（左侧名称）"
+
 #: app/routes/($lang).requests.my-plans/route.tsx
 msgid "に参加していれば、有料コインの分は報酬（円）に）。"
 msgstr "（如果参与了该计划，付费金币部分将转化为日元奖励）。"
@@ -8974,6 +9002,10 @@ msgstr "R18 推广位"
 msgid "プランに入っていない方は、お試しの生成のあとに本人確認（Google か LINE のどちらか 1 つ）をすると、毎日無料で生成を続けられます。"
 msgstr "如果你没有订阅方案，在试用生成后使用 Google 或 LINE（任选其一）完成身份验证，即可每天继续免费生成。"
 
+#: app/routes/($lang).generation_.studio/utils/studio-pair-poses.ts
+msgid "左の人"
+msgstr "左侧人物"
+
 #: app/routes/($lang).generation_.studio/components/studio-guide-mode.tsx
 msgid "ポーズだけ守る"
 msgstr "仅锁定姿势"
@@ -9394,6 +9426,10 @@ msgstr "细线圆环"
 #: app/routes/($lang)._main.users.$user._index/components/user-mute-button.tsx
 msgid "ユーザーをミュートしました"
 msgstr "已屏蔽该用户"
+
+#: app/routes/($lang).generation_.studio/utils/studio-pair-poses.ts
+msgid "された側"
+msgstr "被动的一方"
 
 #: app/routes/($lang)._main.new.image/components/post-text-cover-crop-button.tsx
 msgid "縦長 3:4"
@@ -10850,6 +10886,10 @@ msgstr "仅提取直线（建筑、房间等）"
 #: app/routes/($lang)._main.new.image/components/post-image-form-input.tsx
 msgid "お題がありません。"
 msgstr "暂无主题。"
+
+#: app/routes/($lang).generation_.studio/utils/studio-pair-poses.ts
+msgid "される側"
+msgstr "被背的一方"
 
 #: app/routes/($lang).generation._index/components/submission-view/in-painting-setting.tsx
 msgid "ほぼ変えない"
@@ -14941,6 +14981,10 @@ msgstr "镜头校正"
 msgid "今日の{memberDaily}枚を使い切りました"
 msgstr "今天可生成的{memberDaily}张已用完"
 
+#: app/routes/($lang).generation_.studio/utils/studio-pair-poses.ts
+msgid "上の側"
+msgstr "上方的一方"
+
 #: app/routes/($lang)._main.tags._index/components/tags-index-view.tsx
 msgid "R18 のタグ"
 msgstr "R18 标签"
@@ -16494,6 +16538,10 @@ msgstr "可以。支持手机、平板和电脑浏览器。如果感觉卡顿，
 msgid "うまくいきませんでした。時間をおいてもう一度押してください。続くときはお問い合わせからご連絡ください"
 msgstr "出了点问题。请稍候再试一次。如果问题持续，请通过联系我们反馈"
 
+#: app/routes/($lang).generation_.studio/utils/studio-pair-poses.ts
+msgid "奥の人"
+msgstr "后方人物"
+
 #: app/routes/($lang)._main.posts.$post._index/components/work-related-list.tsx
 msgid "ユーザーページですべて見る"
 msgstr "在用户页面查看全部"
@@ -17352,6 +17400,10 @@ msgstr "前往活动"
 #: app/routes/($lang)._main._index/components/home-quick-preview-bar.tsx
 msgid "お知らせ一覧へ"
 msgstr "前往公告"
+
+#: app/routes/($lang).generation_.studio/utils/studio-pair-poses.ts
+msgid "四つん這いの側"
+msgstr "四肢着地的一方"
 
 #: app/routes/($lang)._main.stickers._index/components/sticker-text-controls.tsx
 msgid "追加時は縦書き"
@@ -19617,6 +19669,10 @@ msgstr "发布在 AI 插画投稿网站 Aipictors 上的作品\n"
 "\n"
 "{1}"
 
+#: app/routes/($lang).generation_.studio/utils/studio-pair-poses.ts
+msgid "寝る側"
+msgstr "躺着的一方"
+
 #: app/routes/($lang).settings.creator-rewards/components/creator-rewards-page.tsx
 msgid "口座の登録は準備中です。報酬の記録は続いています"
 msgstr "银行账户绑定功能正在准备中。奖励记录将继续进行"
@@ -20352,6 +20408,10 @@ msgstr "切换是否在评论区显示评论和带贴纸的评论。如果选择
 msgid "いま人気の新着"
 msgstr "热门新作品"
 
+#: app/routes/($lang).generation_.studio/components/studio-person-panel.tsx
+msgid "⇄ 役を入れ替え"
+msgstr "⇄ 交换角色"
+
 #: app/components/paint-canvas.tsx
 msgid "色相: {hue}°"
 msgstr "色相：{hue}°"
@@ -20735,6 +20795,10 @@ msgstr "抽到了 {0}“{1}”✨"
 msgctxt "Free Coins"
 msgid "フリーコイン"
 msgstr "免费金币"
+
+#: app/routes/($lang).generation_.studio/utils/studio-pair-poses.ts
+msgid "膝を貸す側"
+msgstr "提供膝枕的一方"
 
 #: app/routes/($lang)._main.plus._index/components/plus-coin-uses.tsx
 msgid "全部ガチャなら"
@@ -21943,6 +22007,10 @@ msgstr "越靠上越显示在前面"
 #: app/components/genre-works/genre-new-works.tsx
 msgid "プロンプト公開"
 msgstr "公开提示词"
+
+#: app/routes/($lang).generation_.studio/utils/studio-pair-poses.ts
+msgid "仰向けの側"
+msgstr "仰卧的一方"
 
 #: app/routes/($lang)._main.help._index/components/help-sections.ts
 msgid "入賞すると王冠が付く"
@@ -23346,6 +23414,10 @@ msgstr "有 {0} 条来自 Aipictors 运营团队的通知"
 msgid "100件"
 msgstr "100件"
 
+#: app/routes/($lang).generation_.studio/utils/studio-pair-poses.ts
+msgid "ひざまずく側"
+msgstr "跪着的一方"
+
 #: app/routes/($lang).generation_.studio/utils/studio-catalog.ts
 msgid "小さな植物"
 msgstr "小植物"
@@ -23733,6 +23805,10 @@ msgstr "尺寸与数量"
 #: app/routes/($lang).r.users.$user._index/route.tsx
 msgid "まだ R18 の作品がありません"
 msgstr "暂无 R18 作品"
+
+#: app/routes/($lang).generation_.studio/utils/studio-pair-poses.ts
+msgid "上に座る側"
+msgstr "骑乘的一方"
 
 #: app/components/genre-works/genre-works-config.ts
 msgid "投稿するときに年齢区分 R18、テイスト「イラスト」が選ばれた作品を集めています。"
@@ -24705,6 +24781,10 @@ msgstr "已通过版主权限将作品设为非公开"
 #: app/routes/($lang).generation._index/components/generation-info-only-card.tsx
 msgid "プランに入ると画像を長く保存できます"
 msgstr "加入方案可以更长时间保存图片"
+
+#: app/routes/($lang).generation_.studio/utils/studio-pair-poses.ts
+msgid "なでられる側"
+msgstr "被抚摸的一方"
 
 #: app/routes/($lang).generation._index/components/config-view/generation-lora-section.tsx
 msgid "ウェイト"
@@ -28004,6 +28084,10 @@ msgstr "使用须知"
 msgid "くわしくは<0>プレミアムコイン規約</0>・<1>特定商取引法に基づく表記</1>・<2>利用規約</2>をご覧ください。"
 msgstr "详情请参阅<0>高级金币条款</0>、<1>基于特定商业交易法的标示</1>和<2>使用条款</2>。"
 
+#: app/routes/($lang).generation_.studio/utils/studio-pair-poses.ts
+msgid "右の人"
+msgstr "右侧人物"
+
 #: app/routes/($lang)._main.premium-coins.policy/route.tsx
 msgid "・購入したプレミアムコインは購入日から 3 か月で失効します。"
 msgstr "- 购买的高级金币将在购买之日起3个月后过期。"
@@ -30838,6 +30922,10 @@ msgstr "家具"
 msgid "追加"
 msgstr "添加"
 
+#: app/routes/($lang).generation_.studio/utils/studio-pair-poses.ts
+msgid "なでる側"
+msgstr "抚摸的一方"
+
 #. placeholder {0}: THANKS_COINS[passType].toLocaleString()
 #: app/components/member-thanks-banner.tsx
 msgid "いつもありがとうございます！感謝の気持ちとして{0}プレミアムコインをお贈りしました"
@@ -31027,6 +31115,10 @@ msgstr "模型名称不能包含 URL"
 msgid "キャラクター"
 msgstr "角色"
 
+#: app/routes/($lang).generation_.studio/utils/studio-pair-poses.ts
+msgid "肩を組む側"
+msgstr "搭肩的一方"
+
 #: app/utils/user-avatar-frame.ts
 msgid "炎・氷・宇宙"
 msgstr "火、冰、宇宙"
@@ -31174,6 +31266,10 @@ msgstr "显示方式"
 #: app/routes/($lang)._main.gacha.rates/route.tsx
 msgid "提供割合・料金・ラインナップを変えるときは、事前にこのページとお知らせでお伝えします。"
 msgstr "如需更改掉落率、价格或奖池阵容，我们将事先在本页面和通知中告知。"
+
+#: app/routes/($lang).generation_.studio/utils/studio-pair-poses.ts
+msgid "後ろの側"
+msgstr "后方的一方"
 
 #: app/routes/($lang).settings.discord/components/discord-link-page.tsx
 msgid "コインの失効前に DM で知らせる"
@@ -32230,6 +32326,10 @@ msgctxt "meta"
 msgid "過去の名作"
 msgstr "往日佳作"
 
+#: app/routes/($lang).generation_.studio/utils/studio-pair-poses.ts
+msgid "抱かれる側"
+msgstr "被抱的一方"
+
 #: app/routes/($lang)._main._index/components/home-newcomer-reactions-card.tsx
 msgid "初投稿を見る"
 msgstr "查看首个作品"
@@ -32380,6 +32480,10 @@ msgstr "将评论设为默认折叠，点击后可见"
 #: app/routes/($lang).generation_.studio/components/studio-share-dialog.tsx
 msgid "年齢区分"
 msgstr "年龄分级"
+
+#: app/routes/($lang).generation_.studio/utils/studio-pair-poses.ts
+msgid "立つ側"
+msgstr "站立的一方"
 
 #: app/routes/($lang).settings.account.withdrawal/components/account-leave-flow.tsx
 msgid "フォロー・いいね・コメントなど、ほかの人からの操作も受け付けません"
@@ -32927,6 +33031,10 @@ msgstr "手写风"
 #: app/routes/($lang).my._index/components/works-list.tsx
 msgid "選択"
 msgstr "选择"
+
+#: app/routes/($lang).generation_.studio/components/studio-pose-library.tsx
+msgid "あとの役（右側の名前）"
+msgstr "后续角色（右侧名称）"
 
 #: app/routes/($lang).events.aipictors-4th-anniversary/route.tsx
 msgid "ひみつの実績。ずっと前からAipictorsにいる人は…？"
@@ -33515,6 +33623,10 @@ msgstr "付费约稿"
 #: app/routes/($lang).settings.oshi-display/route.tsx
 msgid "推しを受け付けるかどうかは <0>応援コイン受け取り</0> で設定します"
 msgstr "可以在 <0>接收应援金币</0> 中设置是否接受应援"
+
+#: app/routes/($lang).generation_.studio/utils/studio-pair-poses.ts
+msgid "手前の人"
+msgstr "前方人物"
 
 #: app/routes/($lang)._main.new.image/components/text-editor-uploader-dialog.tsx
 msgid "画像をここにドラッグ＆ドロップ、または押して選ぶ"
@@ -35074,6 +35186,10 @@ msgstr "椅子"
 msgid "prompt"
 msgstr "提示词"
 
+#: app/routes/($lang).generation_.studio/utils/studio-pair-poses.ts
+msgid "前かがみの側"
+msgstr "前倾的一方"
+
 #: app/components/gacha/gacha-prize-messages.ts
 msgctxt "gacha-prize"
 msgid "天穹の白金星"
@@ -35182,6 +35298,10 @@ msgstr "主题"
 #: app/routes/($lang)._main.help._index/components/help-parts.tsx
 msgid "法人（ビジネス）のお問い合わせは、お問い合わせのページのメールアドレスへ。"
 msgstr "商务咨询请使用联系页面上的电子邮箱地址。"
+
+#: app/routes/($lang).generation_.studio/utils/studio-pair-poses.ts
+msgid "座られる側"
+msgstr "被骑乘的一方"
 
 #: app/routes/($lang).settings._index/components/settings-navigation.tsx
 #: app/routes/($lang).settings._index/utils/settings-pages.ts
@@ -35891,6 +36011,10 @@ msgstr "精选作品"
 msgid "まだメッセージはありません"
 msgstr "还没有消息"
 
+#: app/routes/($lang).generation_.studio/utils/studio-pair-poses.ts
+msgid "組まれる側"
+msgstr "被搭肩的一方"
+
 #: app/routes/($lang)._main.$user.albums.$album._index/components/album-article-editor-dialog.tsx
 msgid "作品の追加・削除と並び順の調整を行います。"
 msgstr "添加或移除作品，并调整它们在系列中的显示顺序。"
@@ -35947,6 +36071,12 @@ msgstr "不只有人物，还有美食、动物和城市风景"
 #: app/routes/($lang)._main._index/components/home-works-filter-panel.tsx
 msgid "ユーザー毎に1作品"
 msgstr "每位用户一件作品"
+
+#: app/routes/($lang).generation_.studio/components/studio-floating-toolbar.tsx
+#: app/routes/($lang).generation_.studio/components/studio-page.tsx
+#: app/routes/($lang).generation_.studio/components/studio-pose-library.tsx
+msgid "役を入れ替え"
+msgstr "交换角色"
 
 #. placeholder {0}: index + 1
 #: app/routes/($lang).settings.profile/components/setting-profile-form.tsx
@@ -39289,6 +39419,10 @@ msgstr "姿势类型"
 msgid "この切り替えをヘッダーに表示しない"
 msgstr "隐藏此开关"
 
+#: app/routes/($lang).generation_.studio/utils/studio-pair-poses.ts
+msgid "下の側"
+msgstr "下方的一方"
+
 #: app/components/model-library/model-library-upload-dialog.tsx
 #: app/components/user-models/user-model-metadata-fields.tsx
 #: app/routes/($lang)._main.models.$model/components/ai-model-detail-section.tsx
@@ -39347,6 +39481,10 @@ msgstr "手臂粗细"
 #: app/components/pictor-run/pictor-run-ranking.tsx
 msgid "よみこみ中…"
 msgstr "加载中…"
+
+#: app/routes/($lang).generation_.studio/utils/studio-pair-poses.ts
+msgid "抱きしめる側"
+msgstr "拥抱的一方"
 
 #: app/routes/($lang)._main.premium-coins.policy/route.tsx
 msgid "購入前に特に確認していただきたい項目です。"

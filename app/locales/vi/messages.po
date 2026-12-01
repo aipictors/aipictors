@@ -1423,6 +1423,10 @@ msgstr "tạo dễ dàng!"
 msgid "投稿・編集ができない"
 msgstr "Không thể đăng/chỉnh sửa tác phẩm"
 
+#: app/routes/($lang).generation_.studio/components/studio-page.tsx
+msgid "役を入れ替えられます（⇄ を押す）"
+msgstr "Bạn có thể hoán đổi vai trò (nhấn ⇄)"
+
 #: app/routes/($lang)._main.users.$user._index/components/user-profile-status.tsx
 msgid "プロフィールに表示する"
 msgstr "Hiển thị trên hồ sơ"
@@ -1589,6 +1593,10 @@ msgstr "Đã dùng"
 #: app/components/plus-member-notice.tsx
 msgid "解約を取り消します。{date} に、通常の料金で自動更新されます。"
 msgstr "Chúng tôi sẽ hoàn tác việc hủy. Gói của bạn sẽ tự động gia hạn với mức giá thông thường vào {date}."
+
+#: app/routes/($lang).generation_.studio/utils/studio-pair-poses.ts
+msgid "抱く側"
+msgstr "Người bế"
 
 #: app/components/pictor-run/pictor-run-sticker-panel.tsx
 msgid "よく使う順"
@@ -2441,6 +2449,10 @@ msgstr "Không thể theo dõi người dùng"
 msgid "推しランキング"
 msgstr "Bảng xếp hạng ủng hộ"
 
+#: app/routes/($lang).generation_.studio/utils/studio-pair-poses.ts
+msgid "する側"
+msgstr "Người thực hiện"
+
 #: app/components/genre-works/genre-works-config.ts
 msgid "生成して選ぶ"
 msgstr "Tạo và chọn"
@@ -2757,6 +2769,10 @@ msgstr "Bảng xếp hạng ủng hộ xu hàng tuần. Bạn có thể xem bả
 msgctxt "meta"
 msgid "Aipictorsの最新のアップデート、不具合対応、メンテナンスのお知らせをまとめています。"
 msgstr "Tổng hợp các bản cập nhật, sửa lỗi và thông báo bảo trì mới nhất của Aipictors."
+
+#: app/routes/($lang).generation_.studio/utils/studio-pair-poses.ts
+msgid "前の側"
+msgstr "Người phía trước"
 
 #: app/routes/($lang)._main.users.$user._index/components/user-profile-status.tsx
 #: app/routes/($lang).settings.sticker/components/my-sticker-dialog.tsx
@@ -4758,6 +4774,10 @@ msgstr "Mô hình của tôi"
 #: app/routes/($lang).generation._index/components/config-view/generation-config-reference-image.tsx
 msgid "元画像をベースに生成します（構図や雰囲気を引き継ぎたいとき）。"
 msgstr "Tạo dựa trên ảnh gốc (khi muốn giữ lại bố cục hoặc không khí)."
+
+#: app/routes/($lang).generation_.studio/components/studio-pose-library.tsx
+msgid "選んでいる人物は"
+msgstr "Nhân vật đã chọn là"
 
 #: app/routes/($lang).generation._index/utils/controlnet-methods.ts
 msgid "大まかな輪郭だけをなぞる"
@@ -7161,6 +7181,10 @@ msgstr "Thêm tác phẩm"
 msgid "サーバーに過度な負荷をかける行為"
 msgstr "Hành vi gây quá tải cho máy chủ"
 
+#: app/routes/($lang).generation_.studio/utils/studio-pair-poses.ts
+msgid "おんぶする側"
+msgstr "Người cõng"
+
 #: app/routes/($lang)._main.search/components/search-box.tsx
 msgid "「{chip}」を外す"
 msgstr "Gỡ bỏ \"{chip}\""
@@ -8262,6 +8286,10 @@ msgstr "Tổng số tác phẩm đã đăng"
 msgid "プレミアムコインの購入"
 msgstr "Mua xu premium"
 
+#: app/routes/($lang).generation_.studio/components/studio-pose-library.tsx
+msgid "はじめの役（左側の名前）"
+msgstr "Vai trò đầu (tên bên trái)"
+
 #: app/routes/($lang).requests.my-plans/route.tsx
 msgid "に参加していれば、有料コインの分は報酬（円）に）。"
 msgstr ", phần xu trả phí sẽ trở thành phần thưởng (Yên))."
@@ -8975,6 +9003,10 @@ msgstr "Vị trí R18"
 msgid "プランに入っていない方は、お試しの生成のあとに本人確認（Google か LINE のどちらか 1 つ）をすると、毎日無料で生成を続けられます。"
 msgstr "Nếu chưa đăng ký gói, bạn có thể tiếp tục tạo ảnh miễn phí mỗi ngày bằng cách xác minh danh tính (qua Google hoặc LINE) sau các lần tạo thử."
 
+#: app/routes/($lang).generation_.studio/utils/studio-pair-poses.ts
+msgid "左の人"
+msgstr "Người bên trái"
+
 #: app/routes/($lang).generation_.studio/components/studio-guide-mode.tsx
 msgid "ポーズだけ守る"
 msgstr "Chỉ giữ theo tư thế"
@@ -9395,6 +9427,10 @@ msgstr "Vòng kẻ mỏng"
 #: app/routes/($lang)._main.users.$user._index/components/user-mute-button.tsx
 msgid "ユーザーをミュートしました"
 msgstr "Đã tắt tiếng người dùng"
+
+#: app/routes/($lang).generation_.studio/utils/studio-pair-poses.ts
+msgid "された側"
+msgstr "Người tiếp nhận"
 
 #: app/routes/($lang)._main.new.image/components/post-text-cover-crop-button.tsx
 msgid "縦長 3:4"
@@ -10851,6 +10887,10 @@ msgstr "Chỉ lấy các đường thẳng (tòa nhà, căn phòng)"
 #: app/routes/($lang)._main.new.image/components/post-image-form-input.tsx
 msgid "お題がありません。"
 msgstr "Không có chủ đề hôm nay."
+
+#: app/routes/($lang).generation_.studio/utils/studio-pair-poses.ts
+msgid "される側"
+msgstr "Người được cõng"
 
 #: app/routes/($lang).generation._index/components/submission-view/in-painting-setting.tsx
 msgid "ほぼ変えない"
@@ -14943,6 +14983,10 @@ msgstr "Sửa lỗi ống kính"
 msgid "今日の{memberDaily}枚を使い切りました"
 msgstr "Bạn đã dùng hết {memberDaily} ảnh của hôm nay"
 
+#: app/routes/($lang).generation_.studio/utils/studio-pair-poses.ts
+msgid "上の側"
+msgstr "Người bên trên"
+
 #: app/routes/($lang)._main.tags._index/components/tags-index-view.tsx
 msgid "R18 のタグ"
 msgstr "Thẻ R18"
@@ -16496,6 +16540,10 @@ msgstr "Có thể chơi. Hỗ trợ trình duyệt trên điện thoại, máy t
 msgid "うまくいきませんでした。時間をおいてもう一度押してください。続くときはお問い合わせからご連絡ください"
 msgstr "Đã có lỗi xảy ra. Vui lòng thử lại sau một lúc. Nếu lỗi vẫn tiếp diễn, hãy liên hệ với chúng tôi qua mục Liên hệ"
 
+#: app/routes/($lang).generation_.studio/utils/studio-pair-poses.ts
+msgid "奥の人"
+msgstr "Người phía sau"
+
 #: app/routes/($lang)._main.posts.$post._index/components/work-related-list.tsx
 msgid "ユーザーページですべて見る"
 msgstr "Xem tất cả trên trang người dùng"
@@ -17354,6 +17402,10 @@ msgstr "Đến danh sách sự kiện"
 #: app/routes/($lang)._main._index/components/home-quick-preview-bar.tsx
 msgid "お知らせ一覧へ"
 msgstr "Đến danh sách thông báo"
+
+#: app/routes/($lang).generation_.studio/utils/studio-pair-poses.ts
+msgid "四つん這いの側"
+msgstr "Người quỳ bò"
 
 #: app/routes/($lang)._main.stickers._index/components/sticker-text-controls.tsx
 msgid "追加時は縦書き"
@@ -19619,6 +19671,10 @@ msgstr "Tác phẩm đăng trên trang đăng ảnh AI Aipictors\n"
 "\n"
 "{1}"
 
+#: app/routes/($lang).generation_.studio/utils/studio-pair-poses.ts
+msgid "寝る側"
+msgstr "Người nằm"
+
 #: app/routes/($lang).settings.creator-rewards/components/creator-rewards-page.tsx
 msgid "口座の登録は準備中です。報酬の記録は続いています"
 msgstr "Đang chuẩn bị đăng ký tài khoản ngân hàng. Phần thưởng nhà sáng tạo vẫn đang được ghi nhận"
@@ -20354,6 +20410,10 @@ msgstr "Chuyển đổi hiển thị bình luận và bình luận kèm sticker 
 msgid "いま人気の新着"
 msgstr "Thịnh hành mới nhất"
 
+#: app/routes/($lang).generation_.studio/components/studio-person-panel.tsx
+msgid "⇄ 役を入れ替え"
+msgstr "⇄ Hoán đổi vai trò"
+
 #: app/components/paint-canvas.tsx
 msgid "色相: {hue}°"
 msgstr "Sắc màu: {hue}°"
@@ -20737,6 +20797,10 @@ msgstr "Đã nhận {0} “{1}”✨"
 msgctxt "Free Coins"
 msgid "フリーコイン"
 msgstr "Xu miễn phí"
+
+#: app/routes/($lang).generation_.studio/utils/studio-pair-poses.ts
+msgid "膝を貸す側"
+msgstr "Người cho gối đầu"
 
 #: app/routes/($lang)._main.plus._index/components/plus-coin-uses.tsx
 msgid "全部ガチャなら"
@@ -21945,6 +22009,10 @@ msgstr "Lớp càng ở trên thì càng hiển thị ở phía trước."
 #: app/components/genre-works/genre-new-works.tsx
 msgid "プロンプト公開"
 msgstr "Công khai prompt"
+
+#: app/routes/($lang).generation_.studio/utils/studio-pair-poses.ts
+msgid "仰向けの側"
+msgstr "Người nằm ngửa"
 
 #: app/routes/($lang)._main.help._index/components/help-sections.ts
 msgid "入賞すると王冠が付く"
@@ -23348,6 +23416,10 @@ msgstr "Bạn có {0} thông báo từ đội ngũ Aipictors"
 msgid "100件"
 msgstr "100 mục"
 
+#: app/routes/($lang).generation_.studio/utils/studio-pair-poses.ts
+msgid "ひざまずく側"
+msgstr "Người quỳ"
+
 #: app/routes/($lang).generation_.studio/utils/studio-catalog.ts
 msgid "小さな植物"
 msgstr "Cây cảnh nhỏ"
@@ -23735,6 +23807,10 @@ msgstr "Kích thước & Số lượng"
 #: app/routes/($lang).r.users.$user._index/route.tsx
 msgid "まだ R18 の作品がありません"
 msgstr "Chưa có tác phẩm R18 nào"
+
+#: app/routes/($lang).generation_.studio/utils/studio-pair-poses.ts
+msgid "上に座る側"
+msgstr "Người ngồi trên"
 
 #: app/components/genre-works/genre-works-config.ts
 msgid "投稿するときに年齢区分 R18、テイスト「イラスト」が選ばれた作品を集めています。"
@@ -24707,6 +24783,10 @@ msgstr "Tác phẩm đã bị ẩn bởi quản trị viên"
 #: app/routes/($lang).generation._index/components/generation-info-only-card.tsx
 msgid "プランに入ると画像を長く保存できます"
 msgstr "Tham gia gói để lưu ảnh lâu hơn"
+
+#: app/routes/($lang).generation_.studio/utils/studio-pair-poses.ts
+msgid "なでられる側"
+msgstr "Người được xoa đầu"
 
 #: app/routes/($lang).generation._index/components/config-view/generation-lora-section.tsx
 msgid "ウェイト"
@@ -28006,6 +28086,10 @@ msgstr "Lưu ý khi sử dụng"
 msgid "くわしくは<0>プレミアムコイン規約</0>・<1>特定商取引法に基づく表記</1>・<2>利用規約</2>をご覧ください。"
 msgstr "Chi tiết vui lòng xem <0>Điều khoản xu premium</0>, <1>Ký hiệu dựa trên Luật Giao dịch Thương mại Cụ thể</1> và <2>Điều khoản sử dụng</2>."
 
+#: app/routes/($lang).generation_.studio/utils/studio-pair-poses.ts
+msgid "右の人"
+msgstr "Người bên phải"
+
 #: app/routes/($lang)._main.premium-coins.policy/route.tsx
 msgid "・購入したプレミアムコインは購入日から 3 か月で失効します。"
 msgstr "- Xu premium đã mua sẽ hết hạn sau 3 tháng kể từ ngày mua."
@@ -30840,6 +30924,10 @@ msgstr "Đồ nội thất"
 msgid "追加"
 msgstr "Thêm"
 
+#: app/routes/($lang).generation_.studio/utils/studio-pair-poses.ts
+msgid "なでる側"
+msgstr "Người xoa đầu"
+
 #. placeholder {0}: THANKS_COINS[passType].toLocaleString()
 #: app/components/member-thanks-banner.tsx
 msgid "いつもありがとうございます！感謝の気持ちとして{0}プレミアムコインをお贈りしました"
@@ -31029,6 +31117,10 @@ msgstr "Tên mô hình không được chứa URL"
 msgid "キャラクター"
 msgstr "Nhân vật"
 
+#: app/routes/($lang).generation_.studio/utils/studio-pair-poses.ts
+msgid "肩を組む側"
+msgstr "Người khoác vai"
+
 #: app/utils/user-avatar-frame.ts
 msgid "炎・氷・宇宙"
 msgstr "Lửa, Băng, Vũ trụ"
@@ -31176,6 +31268,10 @@ msgstr "Cách hiển thị"
 #: app/routes/($lang)._main.gacha.rates/route.tsx
 msgid "提供割合・料金・ラインナップを変えるときは、事前にこのページとお知らせでお伝えします。"
 msgstr "Bất kỳ thay đổi nào về tỷ lệ, giá cả hoặc danh sách sẽ được thông báo trước trên trang này và trong phần thông báo."
+
+#: app/routes/($lang).generation_.studio/utils/studio-pair-poses.ts
+msgid "後ろの側"
+msgstr "Người phía sau"
 
 #: app/routes/($lang).settings.discord/components/discord-link-page.tsx
 msgid "コインの失効前に DM で知らせる"
@@ -32232,6 +32328,10 @@ msgctxt "meta"
 msgid "過去の名作"
 msgstr "Tuyệt tác trong quá khứ"
 
+#: app/routes/($lang).generation_.studio/utils/studio-pair-poses.ts
+msgid "抱かれる側"
+msgstr "Người được bế"
+
 #: app/routes/($lang)._main._index/components/home-newcomer-reactions-card.tsx
 msgid "初投稿を見る"
 msgstr "Xem bài đăng đầu tiên"
@@ -32382,6 +32482,10 @@ msgstr "Ẩn bình luận này cho đến khi có người nhấn vào"
 #: app/routes/($lang).generation_.studio/components/studio-share-dialog.tsx
 msgid "年齢区分"
 msgstr "Giới hạn độ tuổi"
+
+#: app/routes/($lang).generation_.studio/utils/studio-pair-poses.ts
+msgid "立つ側"
+msgstr "Người đứng"
 
 #: app/routes/($lang).settings.account.withdrawal/components/account-leave-flow.tsx
 msgid "フォロー・いいね・コメントなど、ほかの人からの操作も受け付けません"
@@ -32929,6 +33033,10 @@ msgstr "Viết tay"
 #: app/routes/($lang).my._index/components/works-list.tsx
 msgid "選択"
 msgstr "Chọn"
+
+#: app/routes/($lang).generation_.studio/components/studio-pose-library.tsx
+msgid "あとの役（右側の名前）"
+msgstr "Vai trò sau (tên bên phải)"
 
 #: app/routes/($lang).events.aipictors-4th-anniversary/route.tsx
 msgid "ひみつの実績。ずっと前からAipictorsにいる人は…？"
@@ -33517,6 +33625,10 @@ msgstr "Đặt hàng trả phí"
 #: app/routes/($lang).settings.oshi-display/route.tsx
 msgid "推しを受け付けるかどうかは <0>応援コイン受け取り</0> で設定します"
 msgstr "Việc bạn có chấp nhận ủng hộ hay không được cài đặt trong <0>Nhận xu ủng hộ</0>"
+
+#: app/routes/($lang).generation_.studio/utils/studio-pair-poses.ts
+msgid "手前の人"
+msgstr "Người phía trước"
 
 #: app/routes/($lang)._main.new.image/components/text-editor-uploader-dialog.tsx
 msgid "画像をここにドラッグ＆ドロップ、または押して選ぶ"
@@ -35076,6 +35188,10 @@ msgstr "Ghế"
 msgid "prompt"
 msgstr "Prompt"
 
+#: app/routes/($lang).generation_.studio/utils/studio-pair-poses.ts
+msgid "前かがみの側"
+msgstr "Người cúi người"
+
 #: app/components/gacha/gacha-prize-messages.ts
 msgctxt "gacha-prize"
 msgid "天穹の白金星"
@@ -35184,6 +35300,10 @@ msgstr "Chủ đề"
 #: app/routes/($lang)._main.help._index/components/help-parts.tsx
 msgid "法人（ビジネス）のお問い合わせは、お問い合わせのページのメールアドレスへ。"
 msgstr "Đối với thắc mắc doanh nghiệp, vui lòng gửi đến địa chỉ email trên trang liên hệ."
+
+#: app/routes/($lang).generation_.studio/utils/studio-pair-poses.ts
+msgid "座られる側"
+msgstr "Người bị ngồi lên"
 
 #: app/routes/($lang).settings._index/components/settings-navigation.tsx
 #: app/routes/($lang).settings._index/utils/settings-pages.ts
@@ -35893,6 +36013,10 @@ msgstr "Tác phẩm nổi bật"
 msgid "まだメッセージはありません"
 msgstr "Chưa có tin nhắn nào"
 
+#: app/routes/($lang).generation_.studio/utils/studio-pair-poses.ts
+msgid "組まれる側"
+msgstr "Người được khoác vai"
+
 #: app/routes/($lang)._main.$user.albums.$album._index/components/album-article-editor-dialog.tsx
 msgid "作品の追加・削除と並び順の調整を行います。"
 msgstr "Thêm hoặc xóa tác phẩm và điều chỉnh thứ tự hiển thị trong series."
@@ -35949,6 +36073,12 @@ msgstr "Không chỉ có người, mà còn có tác phẩm về ẩm thực, đ
 #: app/routes/($lang)._main._index/components/home-works-filter-panel.tsx
 msgid "ユーザー毎に1作品"
 msgstr "1 tác phẩm mỗi người dùng"
+
+#: app/routes/($lang).generation_.studio/components/studio-floating-toolbar.tsx
+#: app/routes/($lang).generation_.studio/components/studio-page.tsx
+#: app/routes/($lang).generation_.studio/components/studio-pose-library.tsx
+msgid "役を入れ替え"
+msgstr "Hoán đổi vai trò"
 
 #. placeholder {0}: index + 1
 #: app/routes/($lang).settings.profile/components/setting-profile-form.tsx
@@ -39291,6 +39421,10 @@ msgstr "Loại tư thế"
 msgid "この切り替えをヘッダーに表示しない"
 msgstr "Ẩn nút chuyển này"
 
+#: app/routes/($lang).generation_.studio/utils/studio-pair-poses.ts
+msgid "下の側"
+msgstr "Người bên dưới"
+
 #: app/components/model-library/model-library-upload-dialog.tsx
 #: app/components/user-models/user-model-metadata-fields.tsx
 #: app/routes/($lang)._main.models.$model/components/ai-model-detail-section.tsx
@@ -39349,6 +39483,10 @@ msgstr "Độ dày cánh tay"
 #: app/components/pictor-run/pictor-run-ranking.tsx
 msgid "よみこみ中…"
 msgstr "Đang tải…"
+
+#: app/routes/($lang).generation_.studio/utils/studio-pair-poses.ts
+msgid "抱きしめる側"
+msgstr "Người ôm"
 
 #: app/routes/($lang)._main.premium-coins.policy/route.tsx
 msgid "購入前に特に確認していただきたい項目です。"

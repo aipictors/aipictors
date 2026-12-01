@@ -1423,6 +1423,10 @@ msgstr "facilement !"
 msgid "投稿・編集ができない"
 msgstr "Impossible de publier ou modifier des œuvres"
 
+#: app/routes/($lang).generation_.studio/components/studio-page.tsx
+msgid "役を入れ替えられます（⇄ を押す）"
+msgstr "Vous pouvez intervertir les rôles (appuyez sur ⇄)"
+
 #: app/routes/($lang)._main.users.$user._index/components/user-profile-status.tsx
 msgid "プロフィールに表示する"
 msgstr "Afficher sur mon profil"
@@ -1589,6 +1593,10 @@ msgstr "Utilisé"
 #: app/components/plus-member-notice.tsx
 msgid "解約を取り消します。{date} に、通常の料金で自動更新されます。"
 msgstr "Nous allons annuler la résiliation. Votre offre sera renouvelée au tarif normal le {date}."
+
+#: app/routes/($lang).generation_.studio/utils/studio-pair-poses.ts
+msgid "抱く側"
+msgstr "Celui qui porte"
 
 #: app/components/pictor-run/pictor-run-sticker-panel.tsx
 msgid "よく使う順"
@@ -2441,6 +2449,10 @@ msgstr "Impossible de suivre cet utilisateur"
 msgid "推しランキング"
 msgstr "Classement des soutiens"
 
+#: app/routes/($lang).generation_.studio/utils/studio-pair-poses.ts
+msgid "する側"
+msgstr "Celui qui agit"
+
 #: app/components/genre-works/genre-works-config.ts
 msgid "生成して選ぶ"
 msgstr "Générez et choisissez"
@@ -2757,6 +2769,10 @@ msgstr "Classement hebdomadaire de soutien en pièces. Découvrez qui a reçu et
 msgctxt "meta"
 msgid "Aipictorsの最新のアップデート、不具合対応、メンテナンスのお知らせをまとめています。"
 msgstr "Restez informé des dernières mises à jour, des corrections de bugs et des annonces de maintenance d'Aipictors."
+
+#: app/routes/($lang).generation_.studio/utils/studio-pair-poses.ts
+msgid "前の側"
+msgstr "Celui devant"
 
 #: app/routes/($lang)._main.users.$user._index/components/user-profile-status.tsx
 #: app/routes/($lang).settings.sticker/components/my-sticker-dialog.tsx
@@ -4758,6 +4774,10 @@ msgstr "Mes modèles"
 #: app/routes/($lang).generation._index/components/config-view/generation-config-reference-image.tsx
 msgid "元画像をベースに生成します（構図や雰囲気を引き継ぎたいとき）。"
 msgstr "Générer à partir d’une image de base (pour conserver la composition ou l’ambiance)."
+
+#: app/routes/($lang).generation_.studio/components/studio-pose-library.tsx
+msgid "選んでいる人物は"
+msgstr "La personne sélectionnée est"
 
 #: app/routes/($lang).generation._index/utils/controlnet-methods.ts
 msgid "大まかな輪郭だけをなぞる"
@@ -7161,6 +7181,10 @@ msgstr "Ajouter des œuvres"
 msgid "サーバーに過度な負荷をかける行為"
 msgstr "Actions provoquant une charge excessive sur le serveur"
 
+#: app/routes/($lang).generation_.studio/utils/studio-pair-poses.ts
+msgid "おんぶする側"
+msgstr "Celui qui porte sur le dos"
+
 #: app/routes/($lang)._main.search/components/search-box.tsx
 msgid "「{chip}」を外す"
 msgstr "Supprimer « {chip} »"
@@ -8262,6 +8286,10 @@ msgstr "Total des œuvres publiées"
 msgid "プレミアムコインの購入"
 msgstr "Achat de pièces premium"
 
+#: app/routes/($lang).generation_.studio/components/studio-pose-library.tsx
+msgid "はじめの役（左側の名前）"
+msgstr "Premier rôle (nom à gauche)"
+
 #: app/routes/($lang).requests.my-plans/route.tsx
 msgid "に参加していれば、有料コインの分は報酬（円）に）。"
 msgstr ", la partie en pièces payantes devient une récompense en yens)."
@@ -8975,6 +9003,10 @@ msgstr "Emplacement R18"
 msgid "プランに入っていない方は、お試しの生成のあとに本人確認（Google か LINE のどちらか 1 つ）をすると、毎日無料で生成を続けられます。"
 msgstr "Si vous n'avez pas souscrit d'offre, vérifiez votre identité avec Google ou LINE (au choix) après les générations d'essai pour continuer à générer gratuitement tous les jours."
 
+#: app/routes/($lang).generation_.studio/utils/studio-pair-poses.ts
+msgid "左の人"
+msgstr "Personne à gauche"
+
 #: app/routes/($lang).generation_.studio/components/studio-guide-mode.tsx
 msgid "ポーズだけ守る"
 msgstr "Suivre la pose uniquement"
@@ -9395,6 +9427,10 @@ msgstr "Anneau en ligne fine"
 #: app/routes/($lang)._main.users.$user._index/components/user-mute-button.tsx
 msgid "ユーザーをミュートしました"
 msgstr "Utilisateur mis en sourdine"
+
+#: app/routes/($lang).generation_.studio/utils/studio-pair-poses.ts
+msgid "された側"
+msgstr "Celui qui reçoit"
 
 #: app/routes/($lang)._main.new.image/components/post-text-cover-crop-button.tsx
 msgid "縦長 3:4"
@@ -10851,6 +10887,10 @@ msgstr "Ne capte que les lignes droites (bâtiments, pièces)"
 #: app/routes/($lang)._main.new.image/components/post-image-form-input.tsx
 msgid "お題がありません。"
 msgstr "Aucun thème du jour."
+
+#: app/routes/($lang).generation_.studio/utils/studio-pair-poses.ts
+msgid "される側"
+msgstr "Celui porté"
 
 #: app/routes/($lang).generation._index/components/submission-view/in-painting-setting.tsx
 msgid "ほぼ変えない"
@@ -14943,6 +14983,10 @@ msgstr "Correction de l'objectif"
 msgid "今日の{memberDaily}枚を使い切りました"
 msgstr "Vous avez utilisé vos {memberDaily} images du jour"
 
+#: app/routes/($lang).generation_.studio/utils/studio-pair-poses.ts
+msgid "上の側"
+msgstr "Celui au-dessus"
+
 #: app/routes/($lang)._main.tags._index/components/tags-index-view.tsx
 msgid "R18 のタグ"
 msgstr "Tags R18"
@@ -16496,6 +16540,10 @@ msgstr "Oui. Cela fonctionne sur les navigateurs de téléphone, tablette et PC.
 msgid "うまくいきませんでした。時間をおいてもう一度押してください。続くときはお問い合わせからご連絡ください"
 msgstr "Une erreur est survenue. Veuillez réessayer plus tard ou nous contacter si cela persiste."
 
+#: app/routes/($lang).generation_.studio/utils/studio-pair-poses.ts
+msgid "奥の人"
+msgstr "Personne derrière"
+
 #: app/routes/($lang)._main.posts.$post._index/components/work-related-list.tsx
 msgid "ユーザーページですべて見る"
 msgstr "Voir tout sur le profil"
@@ -17354,6 +17402,10 @@ msgstr "Aller aux événements"
 #: app/routes/($lang)._main._index/components/home-quick-preview-bar.tsx
 msgid "お知らせ一覧へ"
 msgstr "Aller aux annonces"
+
+#: app/routes/($lang).generation_.studio/utils/studio-pair-poses.ts
+msgid "四つん這いの側"
+msgstr "Celui à quatre pattes"
 
 #: app/routes/($lang)._main.stickers._index/components/sticker-text-controls.tsx
 msgid "追加時は縦書き"
@@ -19619,6 +19671,10 @@ msgstr "Œuvre publiée sur le site d'illustrations IA Aipictors\n"
 "\n"
 "{1}"
 
+#: app/routes/($lang).generation_.studio/utils/studio-pair-poses.ts
+msgid "寝る側"
+msgstr "Celui allongé"
+
 #: app/routes/($lang).settings.creator-rewards/components/creator-rewards-page.tsx
 msgid "口座の登録は準備中です。報酬の記録は続いています"
 msgstr "L'enregistrement des coordonnées bancaires est en préparation. L'enregistrement de vos récompenses continue"
@@ -20354,6 +20410,10 @@ msgstr "Affiche ou masque les commentaires et les stickers dans la section des c
 msgid "いま人気の新着"
 msgstr "Nouveautés populaires"
 
+#: app/routes/($lang).generation_.studio/components/studio-person-panel.tsx
+msgid "⇄ 役を入れ替え"
+msgstr "⇄ Intervertir les rôles"
+
 #: app/components/paint-canvas.tsx
 msgid "色相: {hue}°"
 msgstr "Teinte : {hue}°"
@@ -20737,6 +20797,10 @@ msgstr "Obtenu {0} « {1} »✨"
 msgctxt "Free Coins"
 msgid "フリーコイン"
 msgstr "Pièces gratuites"
+
+#: app/routes/($lang).generation_.studio/utils/studio-pair-poses.ts
+msgid "膝を貸す側"
+msgstr "Celui qui offre ses genoux"
 
 #: app/routes/($lang)._main.plus._index/components/plus-coin-uses.tsx
 msgid "全部ガチャなら"
@@ -21945,6 +22009,10 @@ msgstr "Plus c'est haut, plus c'est au premier plan."
 #: app/components/genre-works/genre-new-works.tsx
 msgid "プロンプト公開"
 msgstr "Prompt partagé"
+
+#: app/routes/($lang).generation_.studio/utils/studio-pair-poses.ts
+msgid "仰向けの側"
+msgstr "Celui sur le dos"
 
 #: app/routes/($lang)._main.help._index/components/help-sections.ts
 msgid "入賞すると王冠が付く"
@@ -23348,6 +23416,10 @@ msgstr "{0} annonces de l’équipe Aipictors"
 msgid "100件"
 msgstr "100 éléments"
 
+#: app/routes/($lang).generation_.studio/utils/studio-pair-poses.ts
+msgid "ひざまずく側"
+msgstr "Celui à genoux"
+
 #: app/routes/($lang).generation_.studio/utils/studio-catalog.ts
 msgid "小さな植物"
 msgstr "Petite plante"
@@ -23735,6 +23807,10 @@ msgstr "Taille et quantité"
 #: app/routes/($lang).r.users.$user._index/route.tsx
 msgid "まだ R18 の作品がありません"
 msgstr "Aucune œuvre R18 pour le moment"
+
+#: app/routes/($lang).generation_.studio/utils/studio-pair-poses.ts
+msgid "上に座る側"
+msgstr "Celui assis au-dessus"
 
 #: app/components/genre-works/genre-works-config.ts
 msgid "投稿するときに年齢区分 R18、テイスト「イラスト」が選ばれた作品を集めています。"
@@ -24707,6 +24783,10 @@ msgstr "L'œuvre a été masquée par un modérateur"
 #: app/routes/($lang).generation._index/components/generation-info-only-card.tsx
 msgid "プランに入ると画像を長く保存できます"
 msgstr "Une offre conserve vos images plus longtemps"
+
+#: app/routes/($lang).generation_.studio/utils/studio-pair-poses.ts
+msgid "なでられる側"
+msgstr "Celui qui se fait caresser"
 
 #: app/routes/($lang).generation._index/components/config-view/generation-lora-section.tsx
 msgid "ウェイト"
@@ -28006,6 +28086,10 @@ msgstr "Consignes d'utilisation"
 msgid "くわしくは<0>プレミアムコイン規約</0>・<1>特定商取引法に基づく表記</1>・<2>利用規約</2>をご覧ください。"
 msgstr "Pour plus de détails, veuillez consulter les <0>Conditions des pièces premium</0>, les <1>Mentions légales</1>, et les <2>Conditions d'utilisation</2>."
 
+#: app/routes/($lang).generation_.studio/utils/studio-pair-poses.ts
+msgid "右の人"
+msgstr "Personne à droite"
+
 #: app/routes/($lang)._main.premium-coins.policy/route.tsx
 msgid "・購入したプレミアムコインは購入日から 3 か月で失効します。"
 msgstr "- Les pièces premium achetées expirent trois mois après la date d'achat."
@@ -30840,6 +30924,10 @@ msgstr "Meubles"
 msgid "追加"
 msgstr "Ajouter"
 
+#: app/routes/($lang).generation_.studio/utils/studio-pair-poses.ts
+msgid "なでる側"
+msgstr "Celui qui caresse"
+
 #. placeholder {0}: THANKS_COINS[passType].toLocaleString()
 #: app/components/member-thanks-banner.tsx
 msgid "いつもありがとうございます！感謝の気持ちとして{0}プレミアムコインをお贈りしました"
@@ -31029,6 +31117,10 @@ msgstr "Le nom du modèle ne peut pas contenir d'URL"
 msgid "キャラクター"
 msgstr "Personnage"
 
+#: app/routes/($lang).generation_.studio/utils/studio-pair-poses.ts
+msgid "肩を組む側"
+msgstr "Celui qui entoure les épaules"
+
 #: app/utils/user-avatar-frame.ts
 msgid "炎・氷・宇宙"
 msgstr "Éléments"
@@ -31176,6 +31268,10 @@ msgstr "Affichage"
 #: app/routes/($lang)._main.gacha.rates/route.tsx
 msgid "提供割合・料金・ラインナップを変えるときは、事前にこのページとお知らせでお伝えします。"
 msgstr "Tout changement des taux d'obtention, des prix ou du catalogue sera annoncé à l'avance sur cette page et dans les actualités."
+
+#: app/routes/($lang).generation_.studio/utils/studio-pair-poses.ts
+msgid "後ろの側"
+msgstr "Celui derrière"
 
 #: app/routes/($lang).settings.discord/components/discord-link-page.tsx
 msgid "コインの失効前に DM で知らせる"
@@ -32232,6 +32328,10 @@ msgctxt "meta"
 msgid "過去の名作"
 msgstr "Chefs-d'œuvre passés"
 
+#: app/routes/($lang).generation_.studio/utils/studio-pair-poses.ts
+msgid "抱かれる側"
+msgstr "Celui qui se fait porter"
+
 #: app/routes/($lang)._main._index/components/home-newcomer-reactions-card.tsx
 msgid "初投稿を見る"
 msgstr "Voir la première publication"
@@ -32382,6 +32482,10 @@ msgstr "Masquer ce commentaire jusqu'à ce que quelqu'un clique dessus"
 #: app/routes/($lang).generation_.studio/components/studio-share-dialog.tsx
 msgid "年齢区分"
 msgstr "Classification par âge"
+
+#: app/routes/($lang).generation_.studio/utils/studio-pair-poses.ts
+msgid "立つ側"
+msgstr "Celui debout"
 
 #: app/routes/($lang).settings.account.withdrawal/components/account-leave-flow.tsx
 msgid "フォロー・いいね・コメントなど、ほかの人からの操作も受け付けません"
@@ -32929,6 +33033,10 @@ msgstr "Manuscrit"
 #: app/routes/($lang).my._index/components/works-list.tsx
 msgid "選択"
 msgstr "Sélectionner"
+
+#: app/routes/($lang).generation_.studio/components/studio-pose-library.tsx
+msgid "あとの役（右側の名前）"
+msgstr "Second rôle (nom à droite)"
 
 #: app/routes/($lang).events.aipictors-4th-anniversary/route.tsx
 msgid "ひみつの実績。ずっと前からAipictorsにいる人は…？"
@@ -33517,6 +33625,10 @@ msgstr "Commande payante"
 #: app/routes/($lang).settings.oshi-display/route.tsx
 msgid "推しを受け付けるかどうかは <0>応援コイン受け取り</0> で設定します"
 msgstr "L'acceptation des soutiens se configure dans <0>Réception de pièces de soutien</0>"
+
+#: app/routes/($lang).generation_.studio/utils/studio-pair-poses.ts
+msgid "手前の人"
+msgstr "Personne devant"
 
 #: app/routes/($lang)._main.new.image/components/text-editor-uploader-dialog.tsx
 msgid "画像をここにドラッグ＆ドロップ、または押して選ぶ"
@@ -35076,6 +35188,10 @@ msgstr "Chaise"
 msgid "prompt"
 msgstr "Prompt"
 
+#: app/routes/($lang).generation_.studio/utils/studio-pair-poses.ts
+msgid "前かがみの側"
+msgstr "Celui penché en avant"
+
 #: app/components/gacha/gacha-prize-messages.ts
 msgctxt "gacha-prize"
 msgid "天穹の白金星"
@@ -35184,6 +35300,10 @@ msgstr "Thème"
 #: app/routes/($lang)._main.help._index/components/help-parts.tsx
 msgid "法人（ビジネス）のお問い合わせは、お問い合わせのページのメールアドレスへ。"
 msgstr "Pour les demandes professionnelles (entreprises), veuillez utiliser l'adresse e-mail sur la page de contact."
+
+#: app/routes/($lang).generation_.studio/utils/studio-pair-poses.ts
+msgid "座られる側"
+msgstr "Celui sur qui l'on s'assoit"
 
 #: app/routes/($lang).settings._index/components/settings-navigation.tsx
 #: app/routes/($lang).settings._index/utils/settings-pages.ts
@@ -35893,6 +36013,10 @@ msgstr "Œuvres mises en avant"
 msgid "まだメッセージはありません"
 msgstr "Aucun message pour le moment"
 
+#: app/routes/($lang).generation_.studio/utils/studio-pair-poses.ts
+msgid "組まれる側"
+msgstr "Celui dont on entoure les épaules"
+
 #: app/routes/($lang)._main.$user.albums.$album._index/components/album-article-editor-dialog.tsx
 msgid "作品の追加・削除と並び順の調整を行います。"
 msgstr "Ajoutez ou supprimez des œuvres et ajustez leur ordre d'apparition dans la série."
@@ -35949,6 +36073,12 @@ msgstr "Pas seulement des personnes : aussi de la cuisine, des animaux et des sc
 #: app/routes/($lang)._main._index/components/home-works-filter-panel.tsx
 msgid "ユーザー毎に1作品"
 msgstr "Une œuvre par utilisateur"
+
+#: app/routes/($lang).generation_.studio/components/studio-floating-toolbar.tsx
+#: app/routes/($lang).generation_.studio/components/studio-page.tsx
+#: app/routes/($lang).generation_.studio/components/studio-pose-library.tsx
+msgid "役を入れ替え"
+msgstr "Intervertir les rôles"
 
 #. placeholder {0}: index + 1
 #: app/routes/($lang).settings.profile/components/setting-profile-form.tsx
@@ -39291,6 +39421,10 @@ msgstr "Type de pose"
 msgid "この切り替えをヘッダーに表示しない"
 msgstr "Masquer ce bouton dans l'en-tête"
 
+#: app/routes/($lang).generation_.studio/utils/studio-pair-poses.ts
+msgid "下の側"
+msgstr "Celui en dessous"
+
 #: app/components/model-library/model-library-upload-dialog.tsx
 #: app/components/user-models/user-model-metadata-fields.tsx
 #: app/routes/($lang)._main.models.$model/components/ai-model-detail-section.tsx
@@ -39349,6 +39483,10 @@ msgstr "Épaisseur des bras"
 #: app/components/pictor-run/pictor-run-ranking.tsx
 msgid "よみこみ中…"
 msgstr "Chargement..."
+
+#: app/routes/($lang).generation_.studio/utils/studio-pair-poses.ts
+msgid "抱きしめる側"
+msgstr "Celui qui serre dans ses bras"
 
 #: app/routes/($lang)._main.premium-coins.policy/route.tsx
 msgid "購入前に特に確認していただきたい項目です。"

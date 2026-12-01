@@ -1423,6 +1423,10 @@ msgstr "Dapat dibuat dengan mudah!"
 msgid "投稿・編集ができない"
 msgstr "Tidak bisa memposting atau mengedit"
 
+#: app/routes/($lang).generation_.studio/components/studio-page.tsx
+msgid "役を入れ替えられます（⇄ を押す）"
+msgstr "Anda dapat menukar peran (ketuk ⇄)"
+
 #: app/routes/($lang)._main.users.$user._index/components/user-profile-status.tsx
 msgid "プロフィールに表示する"
 msgstr "Tampilkan di profil"
@@ -1589,6 +1593,10 @@ msgstr "Digunakan"
 #: app/components/plus-member-notice.tsx
 msgid "解約を取り消します。{date} に、通常の料金で自動更新されます。"
 msgstr "Pembatalan ditarik. Paket Anda akan diperpanjang otomatis dengan harga normal pada {date}."
+
+#: app/routes/($lang).generation_.studio/utils/studio-pair-poses.ts
+msgid "抱く側"
+msgstr "Pihak yang menggendong"
 
 #: app/components/pictor-run/pictor-run-sticker-panel.tsx
 msgid "よく使う順"
@@ -2441,6 +2449,10 @@ msgstr "Gagal mengikuti"
 msgid "推しランキング"
 msgstr "Peringkat dukungan"
 
+#: app/routes/($lang).generation_.studio/utils/studio-pair-poses.ts
+msgid "する側"
+msgstr "Pihak yang melakukan"
+
 #: app/components/genre-works/genre-works-config.ts
 msgid "生成して選ぶ"
 msgstr "Buat lalu pilih"
@@ -2757,6 +2769,10 @@ msgstr "Peringkat dukungan koin mingguan. Anda bisa melihat siapa penerima dan p
 msgctxt "meta"
 msgid "Aipictorsの最新のアップデート、不具合対応、メンテナンスのお知らせをまとめています。"
 msgstr "Kumpulan info pembaruan terbaru, perbaikan masalah, dan pemberitahuan pemeliharaan Aipictors."
+
+#: app/routes/($lang).generation_.studio/utils/studio-pair-poses.ts
+msgid "前の側"
+msgstr "Pihak depan"
 
 #: app/routes/($lang)._main.users.$user._index/components/user-profile-status.tsx
 #: app/routes/($lang).settings.sticker/components/my-sticker-dialog.tsx
@@ -4758,6 +4774,10 @@ msgstr "Model Sendiri"
 #: app/routes/($lang).generation._index/components/config-view/generation-config-reference-image.tsx
 msgid "元画像をベースに生成します（構図や雰囲気を引き継ぎたいとき）。"
 msgstr "Buat berdasarkan gambar asli (saat ingin mempertahankan komposisi atau suasana)."
+
+#: app/routes/($lang).generation_.studio/components/studio-pose-library.tsx
+msgid "選んでいる人物は"
+msgstr "Orang yang dipilih adalah"
 
 #: app/routes/($lang).generation._index/utils/controlnet-methods.ts
 msgid "大まかな輪郭だけをなぞる"
@@ -7161,6 +7181,10 @@ msgstr "Tambahkan karya"
 msgid "サーバーに過度な負荷をかける行為"
 msgstr "Tindakan yang menyebabkan beban server berlebihan"
 
+#: app/routes/($lang).generation_.studio/utils/studio-pair-poses.ts
+msgid "おんぶする側"
+msgstr "Pihak yang menggendong"
+
 #: app/routes/($lang)._main.search/components/search-box.tsx
 msgid "「{chip}」を外す"
 msgstr "Hapus \"{chip}\""
@@ -8262,6 +8286,10 @@ msgstr "Total karya diposting"
 msgid "プレミアムコインの購入"
 msgstr "Beli koin premium"
 
+#: app/routes/($lang).generation_.studio/components/studio-pose-library.tsx
+msgid "はじめの役（左側の名前）"
+msgstr "Peran awal (nama di kiri)"
+
 #: app/routes/($lang).requests.my-plans/route.tsx
 msgid "に参加していれば、有料コインの分は報酬（円）に）。"
 msgstr ", bagian koin berbayar akan menjadi hadiah dalam yen)."
@@ -8975,6 +9003,10 @@ msgstr "Slot R18"
 msgid "プランに入っていない方は、お試しの生成のあとに本人確認（Google か LINE のどちらか 1 つ）をすると、毎日無料で生成を続けられます。"
 msgstr "Jika Anda tidak memiliki paket, verifikasi identitas (Google atau LINE) setelah uji coba pembuatan untuk melanjutkan pembuatan gratis setiap hari."
 
+#: app/routes/($lang).generation_.studio/utils/studio-pair-poses.ts
+msgid "左の人"
+msgstr "Orang kiri"
+
 #: app/routes/($lang).generation_.studio/components/studio-guide-mode.tsx
 msgid "ポーズだけ守る"
 msgstr "Ikuti pose saja"
@@ -9395,6 +9427,10 @@ msgstr "Cincin Garis Tipis"
 #: app/routes/($lang)._main.users.$user._index/components/user-mute-button.tsx
 msgid "ユーザーをミュートしました"
 msgstr "Pengguna disenyapkan"
+
+#: app/routes/($lang).generation_.studio/utils/studio-pair-poses.ts
+msgid "された側"
+msgstr "Pihak penerima"
 
 #: app/routes/($lang)._main.new.image/components/post-text-cover-crop-button.tsx
 msgid "縦長 3:4"
@@ -10851,6 +10887,10 @@ msgstr "Hanya mengambil garis lurus (bangunan, ruangan)"
 #: app/routes/($lang)._main.new.image/components/post-image-form-input.tsx
 msgid "お題がありません。"
 msgstr "Tidak ada tema."
+
+#: app/routes/($lang).generation_.studio/utils/studio-pair-poses.ts
+msgid "される側"
+msgstr "Pihak yang digendong"
 
 #: app/routes/($lang).generation._index/components/submission-view/in-painting-setting.tsx
 msgid "ほぼ変えない"
@@ -14943,6 +14983,10 @@ msgstr "Koreksi Lensa"
 msgid "今日の{memberDaily}枚を使い切りました"
 msgstr "Anda telah menggunakan {memberDaily} gambar untuk hari ini"
 
+#: app/routes/($lang).generation_.studio/utils/studio-pair-poses.ts
+msgid "上の側"
+msgstr "Pihak di atas"
+
 #: app/routes/($lang)._main.tags._index/components/tags-index-view.tsx
 msgid "R18 のタグ"
 msgstr "Tag R18"
@@ -16496,6 +16540,10 @@ msgstr "Bisa. Berfungsi di browser ponsel, tablet, dan PC. Jika terasa lambat, a
 msgid "うまくいきませんでした。時間をおいてもう一度押してください。続くときはお問い合わせからご連絡ください"
 msgstr "Terjadi kesalahan. Silakan coba lagi nanti, atau hubungi kami jika masalah berlanjut"
 
+#: app/routes/($lang).generation_.studio/utils/studio-pair-poses.ts
+msgid "奥の人"
+msgstr "Orang belakang"
+
 #: app/routes/($lang)._main.posts.$post._index/components/work-related-list.tsx
 msgid "ユーザーページですべて見る"
 msgstr "Lihat semua di halaman pengguna"
@@ -17354,6 +17402,10 @@ msgstr "Ke daftar event"
 #: app/routes/($lang)._main._index/components/home-quick-preview-bar.tsx
 msgid "お知らせ一覧へ"
 msgstr "Ke daftar pengumuman"
+
+#: app/routes/($lang).generation_.studio/utils/studio-pair-poses.ts
+msgid "四つん這いの側"
+msgstr "Pihak merangkak"
 
 #: app/routes/($lang)._main.stickers._index/components/sticker-text-controls.tsx
 msgid "追加時は縦書き"
@@ -19619,6 +19671,10 @@ msgstr "Karya yang diposting di Situs Posting Ilustrasi AI Aipictors\n"
 "\n"
 "{1}"
 
+#: app/routes/($lang).generation_.studio/utils/studio-pair-poses.ts
+msgid "寝る側"
+msgstr "Pihak yang tidur"
+
 #: app/routes/($lang).settings.creator-rewards/components/creator-rewards-page.tsx
 msgid "口座の登録は準備中です。報酬の記録は続いています"
 msgstr "Pendaftaran rekening sedang disiapkan. Pencatatan hadiah terus berlanjut"
@@ -20354,6 +20410,10 @@ msgstr "Alihkan untuk menampilkan komentar dan komentar stiker di bagian komenta
 msgid "いま人気の新着"
 msgstr "Karya baru yang sedang tren"
 
+#: app/routes/($lang).generation_.studio/components/studio-person-panel.tsx
+msgid "⇄ 役を入れ替え"
+msgstr "⇄ Tukar peran"
+
 #: app/components/paint-canvas.tsx
 msgid "色相: {hue}°"
 msgstr "Corak: {hue}°"
@@ -20737,6 +20797,10 @@ msgstr "Mendapat {0} “{1}”✨"
 msgctxt "Free Coins"
 msgid "フリーコイン"
 msgstr "Koin Gratis"
+
+#: app/routes/($lang).generation_.studio/utils/studio-pair-poses.ts
+msgid "膝を貸す側"
+msgstr "Pihak penyedia pangkuan"
 
 #: app/routes/($lang)._main.plus._index/components/plus-coin-uses.tsx
 msgid "全部ガチャなら"
@@ -21945,6 +22009,10 @@ msgstr "Semakin tinggi, semakin dekat ke depan."
 #: app/components/genre-works/genre-new-works.tsx
 msgid "プロンプト公開"
 msgstr "Prompt dibagikan"
+
+#: app/routes/($lang).generation_.studio/utils/studio-pair-poses.ts
+msgid "仰向けの側"
+msgstr "Pihak telentang"
 
 #: app/routes/($lang)._main.help._index/components/help-sections.ts
 msgid "入賞すると王冠が付く"
@@ -23348,6 +23416,10 @@ msgstr "Ada {0} pemberitahuan dari pengelola"
 msgid "100件"
 msgstr "100 item"
 
+#: app/routes/($lang).generation_.studio/utils/studio-pair-poses.ts
+msgid "ひざまずく側"
+msgstr "Pihak berlutut"
+
 #: app/routes/($lang).generation_.studio/utils/studio-catalog.ts
 msgid "小さな植物"
 msgstr "Tanaman kecil"
@@ -23735,6 +23807,10 @@ msgstr "Ukuran & jumlah"
 #: app/routes/($lang).r.users.$user._index/route.tsx
 msgid "まだ R18 の作品がありません"
 msgstr "Belum ada karya R18"
+
+#: app/routes/($lang).generation_.studio/utils/studio-pair-poses.ts
+msgid "上に座る側"
+msgstr "Pihak yang duduk di atas"
 
 #: app/components/genre-works/genre-works-config.ts
 msgid "投稿するときに年齢区分 R18、テイスト「イラスト」が選ばれた作品を集めています。"
@@ -24707,6 +24783,10 @@ msgstr "Karya telah disembunyikan oleh tindakan moderator"
 #: app/routes/($lang).generation._index/components/generation-info-only-card.tsx
 msgid "プランに入ると画像を長く保存できます"
 msgstr "Paket menyimpan gambar Anda lebih lama"
+
+#: app/routes/($lang).generation_.studio/utils/studio-pair-poses.ts
+msgid "なでられる側"
+msgstr "Pihak yang dielus"
 
 #: app/routes/($lang).generation._index/components/config-view/generation-lora-section.tsx
 msgid "ウェイト"
@@ -28006,6 +28086,10 @@ msgstr "Pedoman penggunaan"
 msgid "くわしくは<0>プレミアムコイン規約</0>・<1>特定商取引法に基づく表記</1>・<2>利用規約</2>をご覧ください。"
 msgstr "Untuk detail, silakan lihat <0>Ketentuan Koin Premium</0>, <1>Pernyataan berdasarkan UU Transaksi Komersial Spesifik</1>, dan <2>Ketentuan Penggunaan</2>."
 
+#: app/routes/($lang).generation_.studio/utils/studio-pair-poses.ts
+msgid "右の人"
+msgstr "Orang kanan"
+
 #: app/routes/($lang)._main.premium-coins.policy/route.tsx
 msgid "・購入したプレミアムコインは購入日から 3 か月で失効します。"
 msgstr "- Koin premium yang dibeli akan kedaluwarsa 3 bulan dari tanggal pembelian."
@@ -30840,6 +30924,10 @@ msgstr "Furnitur"
 msgid "追加"
 msgstr "Tambah"
 
+#: app/routes/($lang).generation_.studio/utils/studio-pair-poses.ts
+msgid "なでる側"
+msgstr "Pihak yang mengelus"
+
 #. placeholder {0}: THANKS_COINS[passType].toLocaleString()
 #: app/components/member-thanks-banner.tsx
 msgid "いつもありがとうございます！感謝の気持ちとして{0}プレミアムコインをお贈りしました"
@@ -31029,6 +31117,10 @@ msgstr "Nama model tidak boleh berisi URL"
 msgid "キャラクター"
 msgstr "Karakter"
 
+#: app/routes/($lang).generation_.studio/utils/studio-pair-poses.ts
+msgid "肩を組む側"
+msgstr "Pihak yang merangkul"
+
 #: app/utils/user-avatar-frame.ts
 msgid "炎・氷・宇宙"
 msgstr "Api, Es, Luar Angkasa"
@@ -31176,6 +31268,10 @@ msgstr "Tampilan"
 #: app/routes/($lang)._main.gacha.rates/route.tsx
 msgid "提供割合・料金・ラインナップを変えるときは、事前にこのページとお知らせでお伝えします。"
 msgstr "Perubahan persentase, harga, atau daftar akan diumumkan sebelumnya di halaman ini dan berita."
+
+#: app/routes/($lang).generation_.studio/utils/studio-pair-poses.ts
+msgid "後ろの側"
+msgstr "Pihak belakang"
 
 #: app/routes/($lang).settings.discord/components/discord-link-page.tsx
 msgid "コインの失効前に DM で知らせる"
@@ -32232,6 +32328,10 @@ msgctxt "meta"
 msgid "過去の名作"
 msgstr "Mahakarya Masa Lalu"
 
+#: app/routes/($lang).generation_.studio/utils/studio-pair-poses.ts
+msgid "抱かれる側"
+msgstr "Pihak yang dipeluk"
+
 #: app/routes/($lang)._main._index/components/home-newcomer-reactions-card.tsx
 msgid "初投稿を見る"
 msgstr "Lihat postingan pertama"
@@ -32382,6 +32482,10 @@ msgstr "Sembunyikan komentar ini pada awalnya dan tampilkan saat diketuk"
 #: app/routes/($lang).generation_.studio/components/studio-share-dialog.tsx
 msgid "年齢区分"
 msgstr "Kategori umur"
+
+#: app/routes/($lang).generation_.studio/utils/studio-pair-poses.ts
+msgid "立つ側"
+msgstr "Pihak berdiri"
 
 #: app/routes/($lang).settings.account.withdrawal/components/account-leave-flow.tsx
 msgid "フォロー・いいね・コメントなど、ほかの人からの操作も受け付けません"
@@ -32929,6 +33033,10 @@ msgstr "Tulisan Tangan"
 #: app/routes/($lang).my._index/components/works-list.tsx
 msgid "選択"
 msgstr "Pilih"
+
+#: app/routes/($lang).generation_.studio/components/studio-pose-library.tsx
+msgid "あとの役（右側の名前）"
+msgstr "Peran selanjutnya (nama di kanan)"
 
 #: app/routes/($lang).events.aipictors-4th-anniversary/route.tsx
 msgid "ひみつの実績。ずっと前からAipictorsにいる人は…？"
@@ -33517,6 +33625,10 @@ msgstr "Komisi berbayar"
 #: app/routes/($lang).settings.oshi-display/route.tsx
 msgid "推しを受け付けるかどうかは <0>応援コイン受け取り</0> で設定します"
 msgstr "Penerimaan dukungan diatur di <0>Terima Koin Dukungan</0>"
+
+#: app/routes/($lang).generation_.studio/utils/studio-pair-poses.ts
+msgid "手前の人"
+msgstr "Orang depan"
 
 #: app/routes/($lang)._main.new.image/components/text-editor-uploader-dialog.tsx
 msgid "画像をここにドラッグ＆ドロップ、または押して選ぶ"
@@ -35076,6 +35188,10 @@ msgstr "Kursi"
 msgid "prompt"
 msgstr "Prompt"
 
+#: app/routes/($lang).generation_.studio/utils/studio-pair-poses.ts
+msgid "前かがみの側"
+msgstr "Pihak membungkuk"
+
 #: app/components/gacha/gacha-prize-messages.ts
 msgctxt "gacha-prize"
 msgid "天穹の白金星"
@@ -35184,6 +35300,10 @@ msgstr "Tema"
 #: app/routes/($lang)._main.help._index/components/help-parts.tsx
 msgid "法人（ビジネス）のお問い合わせは、お問い合わせのページのメールアドレスへ。"
 msgstr "Untuk pertanyaan bisnis, gunakan alamat email di halaman kontak."
+
+#: app/routes/($lang).generation_.studio/utils/studio-pair-poses.ts
+msgid "座られる側"
+msgstr "Pihak yang diduduki"
 
 #: app/routes/($lang).settings._index/components/settings-navigation.tsx
 #: app/routes/($lang).settings._index/utils/settings-pages.ts
@@ -35893,6 +36013,10 @@ msgstr "Karya pilihan"
 msgid "まだメッセージはありません"
 msgstr "Belum ada pesan"
 
+#: app/routes/($lang).generation_.studio/utils/studio-pair-poses.ts
+msgid "組まれる側"
+msgstr "Pihak yang dirangkul"
+
 #: app/routes/($lang)._main.$user.albums.$album._index/components/album-article-editor-dialog.tsx
 msgid "作品の追加・削除と並び順の調整を行います。"
 msgstr "Tambahkan atau hapus karya dan sesuaikan urutannya dalam seri."
@@ -35949,6 +36073,12 @@ msgstr "Bukan hanya orang: makanan, hewan, dan suasana kota juga"
 #: app/routes/($lang)._main._index/components/home-works-filter-panel.tsx
 msgid "ユーザー毎に1作品"
 msgstr "Satu karya per pengguna"
+
+#: app/routes/($lang).generation_.studio/components/studio-floating-toolbar.tsx
+#: app/routes/($lang).generation_.studio/components/studio-page.tsx
+#: app/routes/($lang).generation_.studio/components/studio-pose-library.tsx
+msgid "役を入れ替え"
+msgstr "Tukar peran"
 
 #. placeholder {0}: index + 1
 #: app/routes/($lang).settings.profile/components/setting-profile-form.tsx
@@ -39291,6 +39421,10 @@ msgstr "Jenis pose"
 msgid "この切り替えをヘッダーに表示しない"
 msgstr "Sembunyikan tombol ini dari header"
 
+#: app/routes/($lang).generation_.studio/utils/studio-pair-poses.ts
+msgid "下の側"
+msgstr "Pihak di bawah"
+
 #: app/components/model-library/model-library-upload-dialog.tsx
 #: app/components/user-models/user-model-metadata-fields.tsx
 #: app/routes/($lang)._main.models.$model/components/ai-model-detail-section.tsx
@@ -39349,6 +39483,10 @@ msgstr "Ketebalan lengan"
 #: app/components/pictor-run/pictor-run-ranking.tsx
 msgid "よみこみ中…"
 msgstr "Memuat..."
+
+#: app/routes/($lang).generation_.studio/utils/studio-pair-poses.ts
+msgid "抱きしめる側"
+msgstr "Pihak yang memeluk"
 
 #: app/routes/($lang)._main.premium-coins.policy/route.tsx
 msgid "購入前に特に確認していただきたい項目です。"
