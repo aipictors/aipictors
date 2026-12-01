@@ -1841,6 +1841,18 @@ export const createStudioEngine = (
         }
       }
     }
+    // 選んでいる人物があれば、その人物を中心に回る
+    const selected =
+      current?.selectedId == null ? undefined : entries.get(current.selectedId)
+    if (selected !== undefined && selected.layer.kind === "person") {
+      const box = new Box3().setFromObject(selected.root)
+      if (!box.isEmpty()) {
+        const center = box.getCenter(new Vector3())
+        cameraState.target = { x: center.x, y: center.y, z: center.z }
+        emitCamera()
+        requestRender()
+      }
+    }
     drag = {
       kind: "orbit",
       x: event.clientX,
