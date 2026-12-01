@@ -26,7 +26,7 @@ const make = (n: number, g: "girl" | "boy") =>
     height: g === "boy" ? studioDollHeights["doll-male"] : studioDollHeights.doll,
   })
 test("write scenes", () => {
-const out: { key: string; scene: unknown }[] = []
+const out: { key: string; scene: unknown; roles: Record<string, string> | undefined; code: string }[] = []
 for (const preset of studioPairPresets) {
   for (const [combo, [ga, gb]] of Object.entries(combos)) {
     for (const swap of [false, true]) {
@@ -35,7 +35,12 @@ for (const preset of studioPairPresets) {
       const b = make(2, gb)
       scene = addLayer(addLayer(scene, a), b)
       const r = applyPairPreset(scene, preset.id, {}, { swap, firstId: a.id })
-      out.push({ key: `${preset.id}|${combo}|${swap ? "swap" : "norm"}`, scene: r.scene })
+      // 役 A・役 B の体型の組（表のキー。R18 で人形が直った後の人物で決まる）
+      const layers = r.scene.layers.filter((l) => l.kind === "person") as unknown as { id: string; characterId?: string; gender?: string }[]
+      const isMale = (l?: { characterId?: string; gender?: string }) => l?.characterId === "doll-male" || l?.gender === "boy"
+      const idOf = (role: string) => Object.entries(r.roles ?? {}).find(([, v]) => v === role)?.[0]
+      const code = (isMale(layers.find((l) => l.id === idOf("a"))) ? "b" : "g") + (isMale(layers.find((l) => l.id === idOf("b"))) ? "b" : "g")
+      out.push({ key: `${preset.id}|${combo}|${swap ? "swap" : "norm"}`, scene: r.scene, roles: r.roles, code })
     }
   }
 }
