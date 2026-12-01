@@ -653,6 +653,30 @@ edges = edges.reshape(-1, 2)
 is_tongue = tongue_along >= 0
 print("BUILD tongue verts", n_t, "mouth_y", round(mouth_y, 4))
 
+# ---- 胴の重みを背骨に沿ってなめらかに作り直す ----
+# Tripo の重みは腰・背骨・胸の境目がまだらで、前屈・座るで胸や腹がくしゃっと潰れる。
+# 胴（hips〜neck）の分の合計はそのままに、高さだけで決まる区分線形（隣の骨の真ん中どうしを結ぶ）に配り直し、
+# 腕・脚・頭との境目は少しならす。torsoRemap: false で前のまま
+if CONFIG.get("torsoRemap", True):
+    t_chain = [k for k in ("hips", "spine", "chest", "upperChest", "neck") if k in NAMES]
+    t_cols = [NAMES.index(k) for k in t_chain]
+    zj = [heads[k][2] for k in t_chain] + [heads["head"][2]]
+    mids = [(zj[i] + zj[i + 1]) / 2 for i in range(len(t_chain))]
+    # 腰は脚の付け根の少し上まで、首は頭の付け根まで
+    T = W[:, t_cols].sum(1)
+    Wt = np.stack([np.interp(P[:, 2], mids, np.eye(len(t_chain))[i]) for i in range(len(t_chain))], 1)
+    W[:, t_cols] = T[:, None] * Wt
+    limb = [NAMES.index(k) for k in NAMES if k.startswith(("left", "right")) and any(
+        k.endswith(s) for s in ("Shoulder", "UpperArm", "UpperLeg"))]
+    keep_cols = t_cols + limb + [NAMES.index("head")]
+    mask = (T > 0.02).astype(np.float64)
+    sub = W[:, keep_cols]
+    other = W.sum(1) - sub.sum(1)
+    sub = smooth_field(sub, int(CONFIG.get("torsoSmooth", 12)), keep=0.5, mask=mask * (other < 0.02))
+    W[:, keep_cols] = sub
+    W /= W.sum(1, keepdims=True)
+    print("BUILD torso remap", int((T > 0.02).sum()), [round(float(z), 3) for z in mids])
+
 # ---- 重み（4 つまで） ----
 order = np.argsort(-W, axis=1)
 top = order[:, :4]
