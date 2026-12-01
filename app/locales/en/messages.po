@@ -84,6 +84,7 @@ msgid "R18コンテンツ利用規約"
 msgstr "R18 Content Terms"
 
 #: app/routes/($lang).generation_.studio/components/studio-page.tsx
+#: app/routes/($lang).generation_.studio/components/studio-side-nav.tsx
 msgid "キャラを追加"
 msgstr "Add character"
 
@@ -788,7 +789,6 @@ msgid "パステルのふんわり"
 msgstr "Soft pastels"
 
 #: app/components/achievements/achievement-settings-card.tsx
-#: app/routes/($lang).generation_.studio/components/studio-bottom-bar.tsx
 msgid "おまかせ"
 msgstr "Auto"
 
@@ -1636,8 +1636,8 @@ msgid "サーバーに参加"
 msgstr "Join server"
 
 #: app/routes/($lang).generation_.studio/components/studio-page.tsx
-msgid "シーンのテンプレート"
-msgstr "Scene templates"
+#~ msgid "シーンのテンプレート"
+#~ msgstr "Scene templates"
 
 #: app/config.ts
 msgctxt "meta"
@@ -1895,6 +1895,10 @@ msgstr "AI photo"
 msgctxt "Japanese"
 msgid "日本語で生成"
 msgstr "Japanese"
+
+#: app/routes/($lang).generation_.studio/components/studio-side-nav.tsx
+msgid "選んだものの設定（ポーズ・手・表情）"
+msgstr "Settings for selected item (pose, hands, expression)"
 
 #: app/components/genre-works/genre-works-page.tsx
 #: app/routes/($lang)._main.users.$user._index/components/user-profile-name-icon.tsx
@@ -2232,9 +2236,9 @@ msgstr "the Creator Rewards Terms"
 #: app/components/button/follow-button.tsx
 #: app/components/hide-coin-support-button.tsx
 #: app/routes/($lang)._main.new.image/components/text-editor.tsx
+#: app/routes/($lang).generation_.studio/components/studio-bottom-bar.tsx
 #: app/routes/($lang).generation_.studio/components/studio-page.tsx
 #: app/routes/($lang).generation_.studio/components/studio-toolbar.tsx
-#: app/routes/($lang).generation_.studio/components/studio-top-bar.tsx
 #: app/routes/($lang).generation._index/components/config-view/generation-config-model-recommendation.tsx
 #: app/routes/($lang).generation._index/components/generation-user-model-from-url.tsx
 #: app/routes/($lang).settings.followed.tags/components/followed-tag-list.tsx
@@ -2451,7 +2455,9 @@ msgstr "Generate and choose"
 msgid "好みに合わせたおすすめ"
 msgstr "Picks tailored to you"
 
+#: app/routes/($lang).generation_.studio/components/studio-page.tsx
 #: app/routes/($lang).generation_.studio/components/studio-scene-text.tsx
+#: app/routes/($lang).generation_.studio/components/studio-side-nav.tsx
 msgid "シーン・背景"
 msgstr "Scene/Background"
 
@@ -5890,8 +5896,8 @@ msgid "実在の人物を再現するモデルはアップロードできませ�
 msgstr "Models reproducing real people cannot be uploaded."
 
 #: app/routes/($lang).generation_.studio/components/studio-onboarding.tsx
-msgid "置いた人をタップすると、ポーズ・手・表情のプリセットが出ます。頭の上の吹き出しに見た目を書けます"
-msgstr "Tap a placed item to show presets for poses, hands, and expressions. You can describe the appearance in the bubble above their head."
+#~ msgid "置いた人をタップすると、ポーズ・手・表情のプリセットが出ます。頭の上の吹き出しに見た目を書けます"
+#~ msgstr "Tap a placed item to show presets for poses, hands, and expressions. You can describe the appearance in the bubble above their head."
 
 #: app/routes/($lang)._main._index/components/home-works-filter-panel.tsx
 #: app/routes/($lang)._main.new.image/components/post-form-item-generation-params.tsx
@@ -5985,8 +5991,8 @@ msgid "ぴくたーちゃんのだいすき"
 msgstr "Pictor-chan's Love"
 
 #: app/routes/($lang).generation_.studio/components/studio-mobile-sheet.tsx
-msgid "物"
-msgstr "Object"
+#~ msgid "物"
+#~ msgstr "Object"
 
 #: app/routes/($lang)._main.posts.$post.image.edit._index/components/ai-evaluation-section.tsx
 msgid "AI評価をランキングに使用する"
@@ -6742,8 +6748,8 @@ msgid "ユーザブロック設定"
 msgstr "Block Users Settings"
 
 #: app/routes/($lang).generation_.studio/components/studio-page.tsx
-msgid "一覧"
-msgstr "List"
+#~ msgid "一覧"
+#~ msgstr "List"
 
 #: app/components/model-library/model-library-upload-dialog.tsx
 msgid "自分が権利を持っている（再配布できる）モデルだけをアップロードしてください。実在の人物を再現するモデルは使えません。<0>利用規約</0>"
@@ -6876,6 +6882,10 @@ msgstr "All recorded (since Jul 2025)"
 #: app/routes/($lang).generation._index/components/prompt-view/generation-mobile-prompt-composer.tsx
 msgid "クリア"
 msgstr "Clear"
+
+#: app/routes/($lang).generation_.studio/components/studio-side-nav.tsx
+msgid "設定（サイズ・守り方・おまかせ）"
+msgstr "Settings (size, framing, auto)"
 
 #: app/components/model-library/model-library-import-dialog.tsx
 #: app/components/model-library/model-library-upload-dialog.tsx
@@ -7119,8 +7129,8 @@ msgstr "Sit"
 #. placeholder {0}: cost.coins
 #. placeholder {1}: (balance ?? 0).toLocaleString()
 #: app/routes/($lang).generation_.studio/components/studio-bottom-bar.tsx
-msgid "コインが足りません（{0}コイン必要・残り{1}）"
-msgstr "Not enough coins ({0} required, {1} remaining)"
+#~ msgid "コインが足りません（{0}コイン必要・残り{1}）"
+#~ msgstr "Not enough coins ({0} required, {1} remaining)"
 
 #: app/routes/($lang)._main._index/components/home-header-not-logged-in-menu.tsx
 msgid "カラーの設定"
@@ -8502,6 +8512,10 @@ msgstr "Generate AI illustrations"
 msgid "ごはん中"
 msgstr "Eating"
 
+#: app/routes/($lang).generation_.studio/components/studio-top-bar.tsx
+msgid "生成画面に戻る"
+msgstr "Back to generation screen"
+
 #: app/routes/($lang).settings/utils/support-receive-status.ts
 msgid "推しを受け付けていません（だれもあなたを推せません）"
 msgstr "Not accepting support (nobody can support you)"
@@ -9066,8 +9080,8 @@ msgid "レイヤーの順番を変える"
 msgstr "Change layer order"
 
 #: app/routes/($lang).generation_.studio/components/studio-onboarding.tsx
-msgid "左の「キャラ」からデッサン人形を選ぶと、その場に置かれます"
-msgstr "Select a drawing doll from \"Character\" on the left to place it on the scene."
+#~ msgid "左の「キャラ」からデッサン人形を選ぶと、その場に置かれます"
+#~ msgstr "Select a drawing doll from \"Character\" on the left to place it on the scene."
 
 #: app/routes/($lang).settings.account.withdrawal/components/account-leave-flow.tsx
 msgctxt "Pause my account"
@@ -9239,6 +9253,10 @@ msgstr "Move"
 msgid "削除しました。"
 msgstr "Deleted."
 
+#: app/routes/($lang).generation_.studio/components/studio-onboarding.tsx
+msgid "置いた人をタップして「詳細」を開くと、ポーズ・手・表情が選べます"
+msgstr "Tap a placed person and open \"Details\" to select pose, hands, or expression"
+
 #: app/components/genre-works/genre-works-config.ts
 msgid "テイスト「リアル」で投稿する"
 msgstr "Post it as “Real”"
@@ -9345,6 +9363,10 @@ msgstr "Continue generating from image"
 msgid "最低コインより少ない金額です"
 msgstr "The amount is below the minimum coins"
 
+#: app/routes/($lang).generation_.studio/components/studio-onboarding.tsx
+msgid "下の「生成」を押すと、このポーズと構図で絵ができます。迷ったら設定の「おまかせ」も"
+msgstr "Press \"Generate\" below to create an image with this pose and composition. Use \"Auto\" in settings if you are unsure"
+
 #: app/routes/($lang)._main.models.upload/components/user-model-upload-form.tsx
 msgid "{uploadSpeed}/s ・ 残り {remainingTime}"
 msgstr "{uploadSpeed}/s · {remainingTime} left"
@@ -9358,6 +9380,7 @@ msgid "保存に失敗しました"
 msgstr "Failed to save event"
 
 #: app/routes/($lang).generation_.studio/components/studio-page.tsx
+#: app/routes/($lang).generation_.studio/components/studio-side-nav.tsx
 msgid "オブジェクトを追加"
 msgstr "Add object"
 
@@ -9501,8 +9524,6 @@ msgid "商用の作品・依頼には使わないでください"
 msgstr "Do not use for commercial works or requests."
 
 #: app/routes/($lang).generation_.studio/components/studio-layer-detail.tsx
-#: app/routes/($lang).generation_.studio/components/studio-mobile-sheet.tsx
-#: app/routes/($lang).generation_.studio/components/studio-side-nav.tsx
 #: app/routes/($lang).generation._index/components/scene-3d/scene-3d-character-panel.tsx
 msgid "キャラ"
 msgstr "Character"
@@ -11057,8 +11078,8 @@ msgid "作者・出典が登録されていません。「編集」から作者�
 msgstr "No author or source is registered. Add the author from \"Edit\""
 
 #: app/routes/($lang).generation_.studio/components/studio-page.tsx
-msgid "重なって選べないときは、レイヤー一覧から選べます"
-msgstr "If items are overlapping and cannot be selected, you can select them from the layer list"
+#~ msgid "重なって選べないときは、レイヤー一覧から選べます"
+#~ msgstr "If items are overlapping and cannot be selected, you can select them from the layer list"
 
 #: app/lib/generation-sampler.ts
 msgid "ていねいだが時間がかかる"
@@ -13050,8 +13071,8 @@ msgstr "Drop an image on empty space for the background, or on a figure for its 
 #. placeholder {1}: cost.coins
 #. placeholder {2}: balance.toLocaleString()
 #: app/routes/($lang).generation_.studio/components/studio-bottom-bar.tsx
-msgid "{0}枚・{1}コイン（残り{2}）"
-msgstr "{0} images / {1} coins (remaining: {2})"
+#~ msgid "{0}枚・{1}コイン（残り{2}）"
+#~ msgstr "{0} images / {1} coins (remaining: {2})"
 
 #: app/routes/($lang)._main.posts.$post._index/hooks/use-premium-checkout-confirmation.ts
 #: app/routes/($lang).settings.points/components/points-settings-form.tsx
@@ -15653,6 +15674,7 @@ msgstr "Ranking"
 msgid "ライト：無料の方より先に生成します"
 msgstr "Lite: you go ahead of free users"
 
+#: app/routes/($lang).generation_.studio/components/studio-page.tsx
 #: app/routes/($lang).generation_.studio/components/studio-side-nav.tsx
 #: app/routes/($lang).generation._index/components/scene-3d/scene-3d-editor.tsx
 msgid "カメラ"
@@ -19009,8 +19031,8 @@ msgid "AI生成のコツ"
 msgstr "AI generation tips"
 
 #: app/routes/($lang).generation_.studio/components/studio-onboarding.tsx
-msgid "「この構図で生成」を押すと、このポーズと構図で絵ができます。迷ったら「おまかせ」も"
-msgstr "Press \"Generate with this composition\" to create an image with this pose and composition. If you're unsure, try \"Auto\"."
+#~ msgid "「この構図で生成」を押すと、このポーズと構図で絵ができます。迷ったら「おまかせ」も"
+#~ msgstr "Press \"Generate with this composition\" to create an image with this pose and composition. If you're unsure, try \"Auto\"."
 
 #: app/config.ts
 msgctxt "meta"
@@ -19212,7 +19234,6 @@ msgid "「{modelName}」を選択しました"
 msgstr "Selected \"{modelName}\""
 
 #: app/routes/($lang).generation_.studio/components/studio-asset-panel.tsx
-#: app/routes/($lang).generation_.studio/components/studio-side-nav.tsx
 msgid "オブジェクト"
 msgstr "Object"
 
@@ -19525,9 +19546,8 @@ msgstr "Can I generate for free?"
 #: app/components/model-library/model-library-upload-panel.tsx
 #: app/components/mosaic-editor.tsx
 #: app/routes/($lang)._main.new.image/components/text-editor.tsx
-#: app/routes/($lang).generation_.studio/components/studio-page.tsx
+#: app/routes/($lang).generation_.studio/components/studio-bottom-bar.tsx
 #: app/routes/($lang).generation_.studio/components/studio-toolbar.tsx
-#: app/routes/($lang).generation_.studio/components/studio-top-bar.tsx
 msgid "やり直す"
 msgstr "Redo"
 
@@ -19705,8 +19725,8 @@ msgid "投稿された作品は審査させていただき、各VTuber賞を授�
 msgstr "Submitted works will be judged, and each VTuber will be awarded a prize! The best work judged by the management will receive a 10,000 yen Amazon gift card!"
 
 #: app/routes/($lang).generation_.studio/components/studio-top-bar.tsx
-msgid "3Dスタジオ"
-msgstr "3D Studio"
+#~ msgid "3Dスタジオ"
+#~ msgstr "3D Studio"
 
 #: app/components/work/work-promotion.tsx
 msgid "ここにあなたの作品を宣伝"
@@ -21959,6 +21979,10 @@ msgstr "Reply"
 msgid "異議申し立て"
 msgstr "Appeal"
 
+#: app/routes/($lang).generation_.studio/components/studio-side-nav.tsx
+msgid "ツール"
+msgstr "Tools"
+
 #: app/utils/leave-survey.ts
 msgid "生成した絵の品質が合わなかった"
 msgstr "The generated images weren't good enough"
@@ -23175,7 +23199,6 @@ msgstr "Something else"
 
 #: app/routes/($lang)._main.stickers._index/components/sticker-layer-list.tsx
 #: app/routes/($lang)._main.stickers._index/components/sticker-mobile-panel.tsx
-#: app/routes/($lang).generation_.studio/components/studio-mobile-sheet.tsx
 #: app/routes/($lang).generation_.studio/components/studio-page.tsx
 #: app/routes/($lang).generation_.studio/components/studio-side-nav.tsx
 msgid "レイヤー"
@@ -23298,7 +23321,9 @@ msgstr "Show with works"
 #: app/routes/($lang).generation_.studio/components/studio-camera-controls.tsx
 #: app/routes/($lang).generation_.studio/components/studio-doll-panel.tsx
 #: app/routes/($lang).generation_.studio/components/studio-generation-status.tsx
+#: app/routes/($lang).generation_.studio/components/studio-mobile-sheet.tsx
 #: app/routes/($lang).generation_.studio/components/studio-onboarding.tsx
+#: app/routes/($lang).generation_.studio/components/studio-page.tsx
 #: app/routes/($lang).generation_.studio/components/studio-person-panel.tsx
 #: app/routes/($lang).generation_.studio/utils/studio-expression.ts
 #: app/routes/($lang).generation_.studio/utils/studio-hand-pose.ts
@@ -24635,7 +24660,7 @@ msgid "ログアウトします、数秒後にトップページへ遷移しま�
 msgstr "Logging out. Going to the top page in a few seconds"
 
 #: app/components/mosaic-editor.tsx
-#: app/routes/($lang).generation_.studio/components/studio-top-bar.tsx
+#: app/routes/($lang).generation_.studio/components/studio-bottom-bar.tsx
 msgid "やり直す（Ctrl+Shift+Z）"
 msgstr "Redo (Ctrl+Shift+Z)"
 
@@ -25254,10 +25279,8 @@ msgid "読み直す"
 msgstr "Try again"
 
 #: app/routes/($lang).generation_.studio/components/studio-asset-panel.tsx
-#: app/routes/($lang).generation_.studio/components/studio-mobile-sheet.tsx
 #: app/routes/($lang).generation_.studio/components/studio-scene-card.tsx
 #: app/routes/($lang).generation_.studio/components/studio-scene-menu.tsx
-#: app/routes/($lang).generation_.studio/components/studio-side-nav.tsx
 msgid "シーン"
 msgstr "Scene"
 
@@ -26906,7 +26929,7 @@ msgstr "Auto"
 msgid "無料で生成してみる"
 msgstr "Start for free"
 
-#: app/routes/($lang).generation_.studio/components/studio-top-bar.tsx
+#: app/routes/($lang).generation_.studio/components/studio-bottom-bar.tsx
 msgid "元に戻す（Ctrl+Z）"
 msgstr "Undo (Ctrl+Z)"
 
@@ -27840,8 +27863,8 @@ msgid "別の作品を見る"
 msgstr "Show others"
 
 #: app/routes/($lang).generation_.studio/components/studio-bottom-bar.tsx
-msgid "この構図で生成"
-msgstr "Generate with this composition"
+#~ msgid "この構図で生成"
+#~ msgstr "Generate with this composition"
 
 #: app/routes/($lang)._main.themes.new/route.tsx
 msgctxt "meta"
@@ -28433,8 +28456,8 @@ msgid "secondary"
 msgstr "Secondary"
 
 #: app/routes/($lang).generation_.studio/components/studio-onboarding.tsx
-msgid "下の「キャラ」からデッサン人形を選ぶと、その場に置かれます"
-msgstr "Select a drawing doll from \"Character\" below to place it in the scene"
+#~ msgid "下の「キャラ」からデッサン人形を選ぶと、その場に置かれます"
+#~ msgstr "Select a drawing doll from \"Character\" below to place it in the scene"
 
 #: app/components/plus-entry-notice.tsx
 #: app/components/plus-upsell-card.tsx
@@ -29683,7 +29706,6 @@ msgid "ひまわり"
 msgstr "Sunflower"
 
 #: app/routes/($lang).generation_.studio/components/studio-page.tsx
-#: app/routes/($lang).generation_.studio/components/studio-side-nav.tsx
 msgid "画像サイズ"
 msgstr "Image size"
 
@@ -31369,7 +31391,6 @@ msgid "表示名、アイコン画像、ヘッダー画像、自己紹介、SNS�
 msgstr "Display name, icon image, header image, bio, and links such as social accounts"
 
 #: app/routes/($lang)._main._index/components/home-header.tsx
-#: app/routes/($lang).generation_.studio/components/studio-side-nav.tsx
 msgid "メニュー"
 msgstr "Menu"
 
@@ -32130,6 +32151,11 @@ msgstr "Promotions"
 #: app/components/support-button.tsx
 msgid "フリーコインがありません"
 msgstr "You have no free coins"
+
+#. placeholder {0}: balance.toLocaleString()
+#: app/routes/($lang).generation_.studio/components/studio-bottom-bar.tsx
+msgid "残り{0}コイン"
+msgstr "{0} coins remaining"
 
 #: app/components/gacha/gacha-prize-messages.ts
 msgctxt "gacha-prize"
@@ -35419,6 +35445,12 @@ msgstr "Links"
 msgid "2.5D（セミリアル）とは"
 msgstr "What is 2.5D (semi-real)?"
 
+#. placeholder {0}: cost.coins
+#. placeholder {1}: (balance ?? 0).toLocaleString()
+#: app/routes/($lang).generation_.studio/components/studio-bottom-bar.tsx
+msgid "コイン不足（{0}必要・残り{1}）"
+msgstr "Insufficient coins ({0} required, {1} remaining)"
+
 #: app/routes/($lang).generation._index/components/scene-3d/scene-3d-background-panel.tsx
 msgid "この絵をそのまま背景にする（合成）"
 msgstr "Use this picture as is"
@@ -35496,6 +35528,10 @@ msgstr "About Privacy"
 #: app/components/user-models/user-model-edit-dialog.tsx
 msgid "モデル情報を編集"
 msgstr "Edit model information"
+
+#: app/routes/($lang).generation_.studio/components/studio-onboarding.tsx
+msgid "左の縦のバーの「キャラ」からデッサン人形を選ぶと、その場に置かれます"
+msgstr "Select a drawing doll from \"Characters\" in the left vertical bar to place it on the stage"
 
 #: app/routes/($lang)._main.models.u.$id/components/user-model-detail.tsx
 msgid "「{word}」"
@@ -36288,9 +36324,7 @@ msgstr "Weight"
 #: app/routes/($lang)._main.new.image/components/post-form-item-tags.tsx
 #: app/routes/($lang)._main.new.image/components/post-form-item-title-caption.tsx
 #: app/routes/($lang)._main.settings.completed._index/components/new-settings-completed.tsx
-#: app/routes/($lang).generation_.studio/components/studio-mobile-sheet.tsx
 #: app/routes/($lang).generation_.studio/components/studio-page.tsx
-#: app/routes/($lang).generation_.studio/components/studio-side-nav.tsx
 #: app/routes/($lang).generation._index/components/config-view/generation-config-memo-saving-contents.tsx
 #: app/routes/($lang).generation._index/components/generation-view/generation-settings-panel.tsx
 #: app/routes/($lang).my._index/components/my-home-contents.tsx
@@ -37180,11 +37214,12 @@ msgstr "Please select an image"
 msgid "タグを外す"
 msgstr "Remove tag"
 
+#. placeholder {0}: cost.coins
 #. placeholder {0}: freeCoinAmount.toLocaleString()
 #. placeholder {0}: item.cost
-#. placeholder {0}: premiumCoinAmount.toLocaleString()
 #: app/routes/($lang)._main.plus._index/components/plus-coin-guide.tsx
 #: app/routes/($lang)._main.users.$user.supports/route.tsx
+#: app/routes/($lang).generation_.studio/components/studio-bottom-bar.tsx
 msgid "{0}コイン"
 msgstr "{0} coins"
 
@@ -38216,8 +38251,8 @@ msgstr "Coins earned"
 #. placeholder {0}: cost.count
 #. placeholder {1}: cost.coins
 #: app/routes/($lang).generation_.studio/components/studio-bottom-bar.tsx
-msgid "{0}枚・{1}コイン"
-msgstr "{0} images / {1} coins"
+#~ msgid "{0}枚・{1}コイン"
+#~ msgstr "{0} images / {1} coins"
 
 #: app/routes/($lang)._main.help._index/components/help-sections.ts
 msgid "閲覧・投稿・いいね・コメントは無料です。画像生成も毎日のフリーコインで無料で使えます。たくさん生成したい方向けに有料プランもあります。"
@@ -38828,8 +38863,6 @@ msgid "招待特典"
 msgstr "Invite program"
 
 #: app/routes/($lang)._main.themes.proposals.new/route.tsx
-#: app/routes/($lang).generation_.studio/components/studio-mobile-sheet.tsx
-#: app/routes/($lang).generation_.studio/components/studio-page.tsx
 #: app/routes/($lang).my._index/components/select-created-sensitive-works-dialog.tsx
 #: app/routes/($lang).my._index/components/select-created-works-dialog.tsx
 msgid "選択中"
@@ -39558,6 +39591,10 @@ msgstr "Pause cancelled. Your plan continues as before."
 #: app/routes/($lang)._main.posts.$post._index/components/work-comment-form.tsx
 msgid "隠し付きにする"
 msgstr "Mark as hidden"
+
+#: app/routes/($lang).generation_.studio/components/studio-bottom-bar.tsx
+msgid "おまかせで構図を作る"
+msgstr "Create composition with auto"
 
 #: app/components/genre-works/genre-works-config.ts
 msgid "絵柄はモデルで大きく変わります。まずはプロンプトを1つ試してみましょう。"
