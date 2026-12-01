@@ -76,7 +76,9 @@ describe("toHandKeypoints", () => {
 
 describe("足指", () => {
   test("前のシーン（足指なし）はまっすぐ、範囲の外は直す", () => {
-    const hands = normalizeHands({ leftToes: { curl: [3, -3, "a"], spread: 2 } })
+    const hands = normalizeHands({
+      leftToes: { curl: [3, -3, "a"], spread: 2 },
+    })
     expect(hands.leftToes.curl).toEqual([1, -1, 0, 0, 0])
     expect(hands.leftToes.spread).toBe(1)
     expect(hands.rightToes).toEqual({ curl: [0, 0, 0, 0, 0], spread: 0 })

@@ -49,6 +49,7 @@ import {
 } from "~/routes/($lang).generation_.studio/utils/studio-hand-pose"
 import {
   createStudioId,
+  isDollCharacter,
   type StudioPersonLayer,
 } from "~/routes/($lang).generation_.studio/utils/studio-state"
 
@@ -588,7 +589,7 @@ export function StudioHandsPanel(props: {
       {handSection("left")}
       {ankleSection("right")}
       {ankleSection("left")}
-      {props.layer.characterId === "doll" && (
+      {isDollCharacter(props.layer.characterId) && (
         <>
           {toeSection("right")}
           {toeSection("left")}

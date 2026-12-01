@@ -5,7 +5,7 @@ import {
   type Pose,
   posePresets,
 } from "~/routes/($lang).generation._index/utils/scene-3d"
-import { studioDollUrl } from "~/routes/($lang).generation_.studio/utils/studio-doll-shape"
+import { studioDollUrls } from "~/routes/($lang).generation_.studio/utils/studio-doll-shape"
 import {
   addLayer,
   createBackgroundLayer,
@@ -48,11 +48,19 @@ export const studioCharacterModels: StudioCharacterModel[] = [
     // 自前で Blender のスクリプト（scripts/studio/doll-*.py）で作るなめらかな人形
     //（体型・髪・指を変えられる）。前の球体関節人形も同じ ID なので、保存したシーンはこれになる
     id: "doll",
-    label: msg`デッサン人形`,
-    url: studioDollUrl,
-    credit: "Aipictors（自作）",
+    label: msg`デッサン人形（女性）`,
+    url: studioDollUrls.doll,
+    credit: "Aipictors（Tripo で作って Blender で整えた人形）",
     licenseUrl: "",
     gender: "girl",
+  },
+  {
+    id: "doll-male",
+    label: msg`デッサン人形（男性）`,
+    url: studioDollUrls["doll-male"],
+    credit: "Aipictors（Tripo で作って Blender で整えた人形）",
+    licenseUrl: "",
+    gender: "boy",
   },
   {
     id: "vroid-sample-girl",

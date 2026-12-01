@@ -50,6 +50,7 @@ import type {
   StudioLayer,
   StudioPersonLayer,
 } from "~/routes/($lang).generation_.studio/utils/studio-state"
+import { isDollCharacter } from "~/routes/($lang).generation_.studio/utils/studio-state"
 
 type Props = {
   layer: StudioLayer
@@ -343,10 +344,10 @@ export function StudioLayerDetail(props: Props) {
                     changePerson({
                       characterId: model.id,
                       // デッサン人形に替えたとき、体型・髪が無ければ標準・ボブにする
-                      ...(model.id === "doll" && layer.body === undefined
+                      ...(isDollCharacter(model.id) && layer.body === undefined
                         ? { body: createStandardBody() }
                         : {}),
-                      ...(model.id === "doll" && layer.hair === undefined
+                      ...(isDollCharacter(model.id) && layer.hair === undefined
                         ? {
                             hair: {
                               ...createDefaultHair(),
@@ -396,7 +397,7 @@ export function StudioLayerDetail(props: Props) {
               onChange={(character) => changePerson({ character })}
             />
           </Field>
-          {layer.characterId === "doll" ? (
+          {isDollCharacter(layer.characterId) ? (
             <>
               <StudioBodyPanel layer={layer} onChange={changePerson} />
               <StudioHairPanel
@@ -420,7 +421,7 @@ export function StudioLayerDetail(props: Props) {
             />
           )}
           <StudioHandsPanel layer={layer} onChange={changePerson} />
-          {layer.characterId === "doll" && (
+          {isDollCharacter(layer.characterId) && (
             <>
               <StudioExpressionPanel layer={layer} onChange={changePerson} />
               <StudioGuidesPanel layer={layer} onChange={changePerson} />

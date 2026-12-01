@@ -51,7 +51,16 @@ type StudioLayerBase = {
 }
 
 /** 人物のモデル（doll は自前のデッサン人形。ほかは VRM） */
-export type StudioCharacterId = "vroid-sample-girl" | "seed-san" | "doll"
+export type StudioCharacterId =
+  | "vroid-sample-girl"
+  | "seed-san"
+  | "doll"
+  | "doll-male"
+
+/** デッサン人形（自前の GLB。体型・髪・表情・足指を変えられる）か */
+export const isDollCharacter = (
+  id: StudioCharacterId,
+): id is "doll" | "doll-male" => id === "doll" || id === "doll-male"
 
 export type StudioPersonLayer = StudioLayerBase & {
   kind: "person"

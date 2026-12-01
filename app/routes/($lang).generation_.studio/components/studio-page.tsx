@@ -117,6 +117,7 @@ import {
   createPersonLayer,
   duplicateLayer,
   findLayer,
+  isDollCharacter,
   maxStudioPeople,
   moveLayer,
   removeLayer,
@@ -681,9 +682,9 @@ function StudioWorkspace() {
             z: people.length === 0 ? current.camera.target.z : 0,
           },
           gender: model.gender,
-          ...(characterId === "doll"
+          ...(isDollCharacter(characterId)
             ? {
-                height: 1.6,
+                height: characterId === "doll-male" ? 1.72 : 1.6,
                 body: createStandardBody(),
                 hair: { ...createDefaultHair(), style: "bob" as const },
               }

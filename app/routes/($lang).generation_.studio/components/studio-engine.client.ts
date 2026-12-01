@@ -62,7 +62,7 @@ import {
 import {
   normalizeGuides,
   type StudioPoint,
-  studioDollUrl,
+  studioDollUrls,
   toHairExtentPoints,
   toTuftPoints,
 } from "~/routes/($lang).generation_.studio/utils/studio-doll-shape"
@@ -80,6 +80,7 @@ import {
 } from "~/routes/($lang).generation_.studio/utils/studio-hand-pose"
 import {
   is3dLayer,
+  isDollCharacter,
   type Studio3dLayer,
   type StudioCamera,
   type StudioPersonLayer,
@@ -316,8 +317,8 @@ const createProceduralMesh = (object: StudioObject): Object3D => {
 /** 作り直しが要る素材の ID（人物のモデル・物の素材） */
 const toSourceKey = (layer: Studio3dLayer) =>
   layer.kind === "person"
-    ? layer.characterId === "doll"
-      ? "doll"
+    ? isDollCharacter(layer.characterId)
+      ? layer.characterId
       : `vrm:${layer.characterId}`
     : layer.objectId
 
@@ -468,8 +469,9 @@ export const createStudioEngine = (
   const objectCache = new Map<string, Promise<GLTF>>()
   let isHandKeypoints = true
   /** デッサン人形の元の形（読みこんだら全員で使う） */
-  let dollTemplate: StudioDollTemplate | null = null
-  let dollTemplatePromise: Promise<StudioDollTemplate> | null = null
+  // デッサン人形の GLB ごとの元の形（女性・男性）
+  const dollTemplates = new Map<string, StudioDollTemplate>()
+  const dollTemplatePromises = new Map<string, Promise<StudioDollTemplate>>()
   const vrmBufferCache = new Map<string, Promise<ArrayBuffer>>()
 
   const changeLoading = (delta: number) => {
@@ -677,33 +679,36 @@ export const createStudioEngine = (
         })
       return
     }
-    if (layer.characterId === "doll") {
+    if (isDollCharacter(layer.characterId)) {
+      const url = studioDollUrls[layer.characterId]
       const finish = () => {
         applyPose(entry)
         applyOpacity(entry)
         updateGizmo()
         requestRender()
       }
-      if (dollTemplate !== null) {
+      if (dollTemplates.has(url)) {
         finish()
         return
       }
       entry.isLoading = true
       changeLoading(1)
-      if (dollTemplatePromise === null) {
-        dollTemplatePromise = gltfLoader
-          .loadAsync(studioDollUrl)
+      let promise = dollTemplatePromises.get(url)
+      if (promise === undefined) {
+        promise = gltfLoader
+          .loadAsync(url)
           .then((gltf) => toStudioDollTemplate(gltf))
+        dollTemplatePromises.set(url, promise)
       }
-      dollTemplatePromise
+      promise
         .then((template) => {
-          dollTemplate = template
+          dollTemplates.set(url, template)
           if (isDisposed || entries.get(layer.id) !== entry) return
           finish()
         })
         .catch(() => {
-          dollTemplatePromise = null
-          callbacks.onError(studioDollUrl)
+          dollTemplatePromises.delete(url)
+          callbacks.onError(url)
         })
         .finally(() => {
           entry.isLoading = false
@@ -936,8 +941,11 @@ export const createStudioEngine = (
 
   /** デッサン人形を今の体型・髪で作り直す（変わっていなければそのまま） */
   const syncDoll = (entry: LayerEntry, layer: StudioPersonLayer) => {
-    if (dollTemplate === null) return null
+    if (!isDollCharacter(layer.characterId)) return null
+    const dollTemplate = dollTemplates.get(studioDollUrls[layer.characterId])
+    if (dollTemplate === undefined) return null
     const key = JSON.stringify([
+      layer.characterId,
       layer.body ?? null,
       layer.hair ?? null,
       layer.height,
@@ -1034,7 +1042,7 @@ export const createStudioEngine = (
 
   const applyPose = (entry: LayerEntry) => {
     const layer = entry.layer
-    if (layer.kind === "person" && layer.characterId === "doll") {
+    if (layer.kind === "person" && isDollCharacter(layer.characterId)) {
       applyDollPose(entry, layer)
       rebuildHairHandles()
       return

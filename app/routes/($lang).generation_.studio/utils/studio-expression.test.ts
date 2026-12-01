@@ -41,7 +41,11 @@ describe("toExpressionWeights", () => {
     expect(weights.get("tongueOut")).toBe(1)
     expect(weights.get("mouthOpenSmall")).toBeCloseTo(0.4)
     expect(weights.get("tongueUp")).toBeCloseTo(0.5)
-    const wide = toExpressionWeights({ ...createExpression(), mouth: "wide", tongue: 1 })
+    const wide = toExpressionWeights({
+      ...createExpression(),
+      mouth: "wide",
+      tongue: 1,
+    })
     expect(wide.get("mouthOpenWide")).toBe(1)
     expect(wide.has("mouthOpenSmall")).toBe(false)
   })

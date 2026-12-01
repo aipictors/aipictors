@@ -71,16 +71,29 @@ bm.free()
 print("BUILD islands", len(islands), "removed", len(small), sum(len(i) for i in small))
 
 # ---- 目・口のまわりを細かく割る（表情のモーフで線・口の開きがぎざぎざにならないように） ----
-EYE = {"x": 0.036, "z": 1.468, "a": 0.021, "b": 0.015}
-MOUTH = {"z": 1.395, "a": 0.012}
+# 人形ごとの値（顔の目・口の位置、手首・足首の段の位置、胸の補正、出力名）は <dir>/doll-config.json で上書きする
+CONFIG = {
+    "eye": {"x": 0.036, "z": 1.468, "a": 0.021, "b": 0.015},
+    "mouth": {"z": 1.395, "a": 0.012},
+    "wristRing": 0.015,
+    "ankleRing": -0.045,
+    "bustOffset": 0.1,
+    # 頭の上（目より上、耳を除く）を強くならす回数（入力画像の生え際の段が形に残る人形用）
+    "scalpSmooth": 0,
+    "name": "studio-doll-v2",
+}
+if (DIR / "doll-config.json").exists():
+    CONFIG.update(json.loads((DIR / "doll-config.json").read_text()))
+EYE = CONFIG["eye"]
+MOUTH = CONFIG["mouth"]
 
 
 def in_face_box(co):
     x, y, z = co
     if y > -0.06:
         return False
-    mouth = abs(x) < 0.032 and 1.372 < z < 1.412
-    eye = 0.004 < abs(x) < 0.068 and 1.44 < z < 1.497
+    mouth = abs(x) < MOUTH["a"] * 2.7 and MOUTH["z"] - 0.023 < z < MOUTH["z"] + 0.017
+    eye = abs(abs(x) - EYE["x"]) < EYE["a"] * 1.5 and abs(z - EYE["z"]) < EYE["b"] * 1.9
     return mouth or eye
 
 
@@ -317,13 +330,42 @@ for side in ("left", "right"):
         r = np.linalg.norm((P - a_) - np.outer(d, ax), axis=1)
         limb = (W[:, NAMES.index(joint)] + W[:, NAMES.index(parent)] > 0.5) & (r < 0.07)
         # 縁の段の位置（この人形で測った値: 手首は手の骨の 1.5cm 先、足首は足の骨の 4.5cm 上）
-        ring = 0.015 if joint.endswith("Hand") else -0.045
+        ring = CONFIG["wristRing"] if joint.endswith("Hand") else CONFIG["ankleRing"]
         band += np.exp(-(((d - ring) / 0.014) ** 2)) * limb
 band = np.clip(band, 0, 1)
 P = smooth_field(P, 8, keep=0.4, mask=band**2)
 for _ in range(60):
     P = smooth_field(P, 1, keep=0.5, mask=band)
     P = P + (smooth_field(P, 1, keep=0.5, mask=band) - P) * (-1.04)
+
+
+if CONFIG["scalpSmooth"] > 0:
+    hv = np.nonzero(weight_of(["head"]) > 0.5)[0]
+    head_mid = 0.5 * (P[hv].min(0) + P[hv].max(0))
+    scalp = weight_of(["head"]) * smoothstep((P[:, 2] - (EYE["z"] + EYE["b"] * 0.6)) / 0.01)
+    # 耳（横に出ている所）は除く
+    ear = smoothstep((np.abs(P[:, 0]) - 0.07) / 0.006) * smoothstep((EYE["z"] + 0.05 - P[:, 2]) / 0.01) * smoothstep((P[:, 1] - head_mid[1] + 0.03) / 0.01)
+    scalp *= 1 - ear
+    # 生え際の段は面が重なっていて、ならしでは消えない。頭の中心からの半径を向きでならした滑らかな頭へ寄せる
+    center = np.array([0.0, float(head_mid[1]), EYE["z"] + 0.02])
+    sel = np.nonzero(scalp > 0.01)[0]
+    v = P[sel] - center
+    r = np.linalg.norm(v, axis=1)
+    d = v / r[:, None]
+    ref = np.nonzero(scalp > 0.01)[0]
+    dr = (P[ref] - center) / np.linalg.norm(P[ref] - center, axis=1)[:, None]
+    rr = np.linalg.norm(P[ref] - center, axis=1)
+    smooth_r = np.empty(len(sel))
+    for i0 in range(0, len(sel), 800):
+        cosang = np.clip(d[i0 : i0 + 800] @ dr.T, -1, 1)
+        w = np.exp(-((1 - cosang) / 0.02))
+        smooth_r[i0 : i0 + 800] = (w @ rr) / w.sum(1)
+    m = scalp[sel]
+    P[sel] = center + d * (r + (smooth_r - r) * m)[:, None]
+    print("BUILD scalp", len(sel), "moved max", round(float(np.abs(smooth_r - r).max()) * 1000, 2), "mm", "center", np.round(center, 3).tolist())
+    for _ in range(CONFIG["scalpSmooth"]):
+        P = smooth_field(P, 1, keep=0.5, mask=scalp)
+        P = P + (smooth_field(P, 1, keep=0.5, mask=scalp) - P) * (-1.04)
 
 
 def vertex_normals(points):
@@ -449,7 +491,7 @@ for side, s_ in (("left", 1.0), ("right", -1.0)):
                 merged.append(i)
         return [float(xs_[i]) for i in merged]
 
-    rows = [(dy, ridge_row(front + dy)) for dy in np.arange(0.006, 0.05, 0.002)]
+    rows = [(dy, ridge_row(front + dy)) for dy in np.arange(0.006, 0.066, 0.002)]
     if DEBUG_TOES:
         print("BUILD toe-rows", side, [(round(float(dy), 3), [round(x * 1000) for x in r]) for dy, r in rows if 0.012 <= dy <= 0.04])
     # 列ごとの山をまとめる（小指は背が低く短いので、後ろの列にしか出ない）
@@ -460,8 +502,15 @@ for side, s_ in (("left", 1.0), ("right", -1.0)):
             clusters[-1].append((x, dy))
         else:
             clusters.append([(x, dy)])
-    clusters = [c for c in clusters if len(c) >= 2]
+    clusters = [c for c in clusters if len(c) >= 2] if sum(len(c) >= 2 for c in clusters) >= 5 else clusters
     clusters = sorted(sorted(clusters, key=len, reverse=True)[:5], key=lambda c: abs(c[0][0]))
+    if len(clusters) == 4:
+        # 小指の背が低くて山が出ないときは、隣の指の間隔から外側に置く
+        x3 = np.mean([h[0] for h in clusters[2]])
+        x4 = np.mean([h[0] for h in clusters[3]])
+        dy4 = max(h[1] for h in clusters[3])
+        clusters.append([(x4 + (x4 - x3) * 0.9, dy4), (x4 + (x4 - x3) * 0.9, dy4 + 0.004)])
+        print("BUILD toes little guessed", side)
     if len(clusters) < 5:
         print("BUILD toes not found", side, len(clusters))
         continue
@@ -533,6 +582,37 @@ for idx, pn, dn, a, wp, wd in toe_weights:
     W[idx] *= (1 - a)[:, None]
     W[idx, NAMES.index(pn)] += a * wp
     W[idx, NAMES.index(dn)] += a * wd
+
+# ---- 指の重みを指の軸に沿って作り直す（Tripo の重みは付け根に寄っていて、中・先の関節が曲がらない） ----
+for side in ("left", "right"):
+    for f in FINGERS:
+        parts = ["Metacarpal", "Proximal", "Distal"] if f == "Thumb" else ["Proximal", "Intermediate", "Distal"]
+        chain = [f"{side}{f}{q}" for q in parts]
+        cols = [NAMES.index(c) for c in chain]
+        joints = [heads[c] for c in chain] + [heads[f"{side}{f}Tip"]]
+        F = W[:, cols].sum(1)
+        sel = np.nonzero(F > 0.02)[0]
+        seg_len = [np.linalg.norm(joints[i + 1] - joints[i]) for i in range(3)]
+        J = np.concatenate([[0.0], np.cumsum(seg_len)])
+        # 折れ線への射影（弧長）
+        best_d = np.full(len(sel), np.inf)
+        arc = np.zeros(len(sel))
+        for i in range(3):
+            a0, a1 = joints[i], joints[i + 1]
+            sv = a1 - a0
+            t = np.clip((P[sel] - a0) @ sv / (sv @ sv), 0 if i else -0.6, 1 if i < 2 else 1.3)
+            dd = np.linalg.norm(P[sel] - (a0 + t[:, None] * sv), axis=1)
+            better = dd < best_d
+            best_d[better] = dd[better]
+            arc[better] = J[i] + t[better] * seg_len[i]
+        delta = 0.22 * min(seg_len)
+        w = np.zeros((len(sel), 3))
+        for k in range(3):
+            lo = smoothstep((arc - (J[k] - delta)) / (2 * delta)) if k else np.ones(len(sel))
+            hi = smoothstep((arc - (J[k + 1] - delta)) / (2 * delta)) if k < 2 else np.zeros(len(sel))
+            w[:, k] = lo - hi
+        w /= np.maximum(w.sum(1, keepdims=True), 1e-9)
+        W[np.ix_(sel, cols)] = F[sel, None] * w
 
 # ---- 舌（口の中の別の島。頭の重み。舌出しはモーフ） ----
 near_mouth = (np.abs(P[:, 0]) < 0.004) & (np.abs(P[:, 2] - MOUTH["z"]) < 0.003) & (P[:, 1] < -0.05)
@@ -760,7 +840,7 @@ jaw_region = (
 
 def mouth(drop, width=1.0, depth=0.0, protrude=0.0, smile=0.0):
     d = np.zeros((n_v, 3))
-    t = smoothstep((MOUTH["z"] + 0.0012 - Z_) / 0.0034)
+    t = smoothstep((MOUTH["z"] + 0.0015 - Z_) / 0.0045)
     lat = np.exp(-((X_ / 0.05) ** 2))
     chin = smoothstep((Z_ - 1.335) / 0.03)
     jaw = t * lat * chin * jaw_region
@@ -768,7 +848,7 @@ def mouth(drop, width=1.0, depth=0.0, protrude=0.0, smile=0.0):
     d[:, 1] += drop * 0.3 * jaw
     gm = np.exp(-((X_ / 0.024) ** 2) - ((Z_ - MOUTH["z"]) / 0.012) ** 2) * mouth_face
     d[:, 0] += X_ * (width - 1) * gm
-    gap = 4 * t * (1 - t)
+    gap = smoothstep(t / 0.18) * smoothstep((1 - t) / 0.18)
     wmask = 1 - smoothstep((np.abs(X_) / MOUTH["a"] - 0.75 * width) / (0.4 * width))
     d -= NB * (depth * gap * wmask * mouth_face)[:, None]
     lips = np.exp(-((X_ / (0.016 * width)) ** 2) - ((Z_ - MOUTH["z"]) / 0.007) ** 2) * mouth_face
@@ -854,8 +934,8 @@ for name, parent in parents.items():
         edit[name].parent = edit[parent]
 bpy.ops.object.mode_set(mode="OBJECT")
 body.name = "StudioDoll"
-# 胸はもう形に入っている（標準の体型の胸 0.35 と同じとみなす）。three.js が glTF の extras で読む
-body["studioBustOffset"] = 0.35
+# 胸はもう形に入っている（体型の胸 bustOffset と同じとみなす）。three.js が glTF の extras で読む
+body["studioBustOffset"] = CONFIG["bustOffset"]
 body.parent = arm_obj
 mod = body.modifiers.new("Armature", "ARMATURE")
 mod.object = arm_obj
@@ -873,7 +953,7 @@ for p in mesh.polygons:
 
 print("BUILD tris", sum(len(p.vertices) - 2 for p in mesh.polygons), "bones", len(heads))
 print("BUILD heights", {k: round(float(heads[k][2]), 3) for k in ("hips", "neck", "head", "headTop", "leftUpperArm", "leftHand")})
-out = DIR / "studio-doll-v2.glb"
+out = DIR / f"{CONFIG['name']}.glb"
 bpy.ops.object.select_all(action="SELECT")
 bpy.ops.export_scene.gltf(
     filepath=str(out),
@@ -891,4 +971,4 @@ bpy.ops.export_scene.gltf(
     export_try_sparse_sk=True,
 )
 print("BUILD glb", out.stat().st_size)
-bpy.ops.wm.save_as_mainfile(filepath=str(DIR / "studio-doll-v2.blend"))
+bpy.ops.wm.save_as_mainfile(filepath=str(DIR / f"{CONFIG['name']}.blend"))
