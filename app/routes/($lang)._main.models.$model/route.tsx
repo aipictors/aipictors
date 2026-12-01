@@ -153,21 +153,24 @@ export const meta: MetaFunction<typeof loader> = (props) => {
 
   if (props.data.data === null) {
     return props.data.generation
-      ? [
-          ...toGeneratorModelMeta(
+      ? isR18Only
+        ? [
+            ...toGeneratorModelMeta(
+              { generation: props.data.generation, detail: props.data.detail },
+              props.params.lang,
+            ).filter((tag) => !("name" in tag && tag.name === "robots")),
+            { name: "robots", content: "noindex, follow" },
+          ]
+        : toGeneratorModelMeta(
             { generation: props.data.generation, detail: props.data.detail },
             props.params.lang,
-          ),
-          ...(isR18Only
-            ? [{ name: "robots", content: "noindex, follow" }]
-            : []),
+          )
+      : []),
         ]
       : [
-          {
             title: getLinguiI18nForLang(props.params.lang)._(
               msg({ message: "モデル作品一覧", context: "meta" }),
-            ),
-          },
+            ),,
         ]
   }
 
