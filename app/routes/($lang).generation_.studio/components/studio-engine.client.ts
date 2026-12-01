@@ -1337,9 +1337,13 @@ export const createStudioEngine = (
       }
       const editRadius = 0.05 * entry.skeleton.scale
       for (const handle of editHandles(entry.skeleton)) {
-        const mesh = new Mesh(jointGeometry, editHandleMaterial)
+        const isHandleSelected = handle.joint === selectedJoint
+        const mesh = new Mesh(
+          jointGeometry,
+          isHandleSelected ? jointSelectedMaterial : editHandleMaterial,
+        )
         mesh.position.copy(handle.point)
-        mesh.scale.setScalar(editRadius)
+        mesh.scale.setScalar(isHandleSelected ? editRadius * 1.5 : editRadius)
         mesh.renderOrder = 10
         jointGroup.add(mesh)
       }

@@ -5,7 +5,7 @@ import {
   Hand,
   RotateCcwIcon,
 } from "lucide-react"
-import { useState } from "react"
+import { useEffect, useState } from "react"
 import { toast } from "sonner"
 import { Slider } from "~/components/ui/slider"
 import { Textarea } from "~/components/ui/textarea"
@@ -15,6 +15,7 @@ import { Scene3dCharacterPanel } from "~/routes/($lang).generation._index/compon
 import {
   createStandingPose,
   mirrorPose,
+  type PoseJoint,
 } from "~/routes/($lang).generation._index/utils/scene-3d"
 import {
   StudioBodyPanel,
@@ -42,6 +43,7 @@ import {
   type StudioToePose,
   type StudioWristRotation,
 } from "~/routes/($lang).generation_.studio/utils/studio-hand-pose"
+import { StudioBodyMap } from "~/routes/($lang).generation_.studio/components/studio-body-map"
 import { StudioPoseLibrary } from "~/routes/($lang).generation_.studio/components/studio-pose-library"
 import {
   isAdultDoll,
@@ -63,6 +65,9 @@ type Props = {
   onTogglePoseTool: () => void
   /** ペアポーズ（人物 2 人の姿勢・位置・向き）を当てる */
   onApplyPair: (presetId: string) => void
+  /** 選んでいる関節（部位マップ・3D のハンドルと共通） */
+  selectedJoint: PoseJoint | null
+  onSelectJoint: (joint: PoseJoint) => void
   /** 関節・向き・生成への反映方法など（StudioLayerDetail）。「詳しく」に畳む */
   jointDetail?: React.ReactNode
 }
@@ -130,10 +135,19 @@ export function StudioPanelSection(props: {
 export function StudioMore(props: {
   label?: string
   children: React.ReactNode
+  /** 外から開く（手の編集など）。無ければ畳んだまま */
+  open?: boolean
+  onToggle?: (open: boolean) => void
+  id?: string
 }) {
   const { t } = useLingui()
   return (
-    <details className="group rounded-lg border">
+    <details
+      id={props.id}
+      className="group rounded-lg border"
+      open={props.open}
+      onToggle={(event) => props.onToggle?.(event.currentTarget.open)}
+    >
       <summary className="flex cursor-pointer list-none items-center justify-between px-3 py-2 text-muted-foreground text-xs">
         {props.label ?? t`詳しく`}
         <ChevronDownIcon className="size-4 transition-transform group-open:rotate-180" />
@@ -154,6 +168,22 @@ export function StudioPersonPanel(props: Props) {
   const [poseId, setPoseId] = useState<string | null>(null)
   const [pairId, setPairId] = useState<string | null>(null)
   const isDoll = isDollCharacter(layer.characterId)
+  const [isHandsOpen, setIsHandsOpen] = useState(false)
+  // H キーや手のハンドルから、手の編集を開く
+  useEffect(() => {
+    const open = () => {
+      setIsHandsOpen(true)
+      window.setTimeout(
+        () =>
+          document
+            .getElementById("studio-hands-editor")
+            ?.scrollIntoView({ behavior: "smooth", block: "center" }),
+        80,
+      )
+    }
+    window.addEventListener("studio:open-hands", open)
+    return () => window.removeEventListener("studio:open-hands", open)
+  }, [])
 
   const changePerson = (patch: Partial<StudioPersonLayer>, mergeKey?: string) =>
     props.onChange((current) => ({ ...current, ...patch }), mergeKey)
@@ -221,6 +251,17 @@ export function StudioPersonPanel(props: Props) {
           </div>
         }
       >
+        <StudioMore label={t`部位を選んで曲げる（腕・ひじ・ひざ・足）`}>
+          <StudioBodyMap
+            layer={layer}
+            onChange={props.onChange}
+            selectedJoint={props.selectedJoint}
+            onSelectJoint={props.onSelectJoint}
+            onOpenHands={() =>
+              window.dispatchEvent(new Event("studio:open-hands"))
+            }
+          />
+        </StudioMore>
         <StudioPoseLibrary
           poseId={poseId ?? ""}
           pairId={pairId}
@@ -313,7 +354,12 @@ export function StudioPersonPanel(props: Props) {
             ))}
           </div>
         )}
-        <StudioMore label={t`指・手首・足首を細かく`}>
+        <StudioMore
+          label={t`指・手首・足首を細かく`}
+          id="studio-hands-editor"
+          open={isHandsOpen}
+          onToggle={setIsHandsOpen}
+        >
           <StudioHandsPanel layer={layer} onChange={changePerson} />
         </StudioMore>
       </StudioPanelSection>

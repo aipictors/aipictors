@@ -90,6 +90,7 @@ import {
   findChangeKind,
   type StudioChangeKind,
 } from "~/routes/($lang).generation_.studio/utils/studio-history-label"
+import { clampJointRotation } from "~/routes/($lang).generation_.studio/utils/studio-joint-limits"
 import { StudioCameraControls } from "~/routes/($lang).generation_.studio/components/studio-camera-controls"
 import { StudioGuideMode } from "~/routes/($lang).generation_.studio/components/studio-guide-mode"
 import { StudioOnboarding } from "~/routes/($lang).generation_.studio/components/studio-onboarding"
@@ -496,7 +497,19 @@ function StudioWorkspace() {
             }),
           onSelectJoint: (_id, nextJoint) => setJoint(nextJoint),
           // 手首・足首などのハンドルをタップしたら、その人物の手・足・ポーズの設定を開く
-          onTapHandle: () => {
+          onTapHandle: (_id, tapped) => {
+            // 手首のハンドルは手の編集へ
+            if (tapped.endsWith("LowerArm")) {
+              if (!isDesktopRef.current) {
+                setSheetTab("detail")
+                setSheetHeight("full")
+              }
+              window.setTimeout(
+                () => window.dispatchEvent(new Event("studio:open-hands")),
+                120,
+              )
+              return
+            }
             if (isDesktopRef.current) return
             setSheetTab("detail")
             setSheetHeight("full")
@@ -533,11 +546,12 @@ function StudioWorkspace() {
                     ...layer,
                     pose: {
                       ...layer.pose,
-                      [rotatedJoint]: {
+                      // 関節の動く範囲に収める
+                      [rotatedJoint]: clampJointRotation(rotatedJoint, {
                         ...rotation,
                         pitch: clampDegrees(rotation.pitch + delta.pitch),
                         roll: clampDegrees(rotation.roll + delta.roll),
-                      },
+                      }),
                     },
                   }
                 }),
@@ -953,6 +967,18 @@ function StudioWorkspace() {
         else undo()
         return
       }
+      if (!isMod && event.key.toLowerCase() === "h" && selected?.kind === "person") {
+        event.preventDefault()
+        if (!isDesktop) {
+          setSheetTab("detail")
+          setSheetHeight("full")
+        }
+        window.setTimeout(
+          () => window.dispatchEvent(new Event("studio:open-hands")),
+          120,
+        )
+        return
+      }
       if (isMod && event.key.toLowerCase() === "y") {
         event.preventDefault()
         redo()
@@ -1250,6 +1276,8 @@ function StudioWorkspace() {
           changeTool(tool === "pose" ? "translate" : "pose")
         }
         onApplyPair={applyPair}
+        selectedJoint={joint}
+        onSelectJoint={setJoint}
         jointDetail={jointDetail(selected)}
       />
     ) : (
