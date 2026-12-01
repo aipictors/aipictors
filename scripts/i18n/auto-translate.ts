@@ -112,7 +112,7 @@ const getProvider = (): Provider | null => {
   }
   const geminiKey = process.env.GEMINI_API_KEY
   if (geminiKey) {
-    const name = model ?? "gemini-pro-latest"
+    const name = model ?? "gemini-flash-latest"
     return {
       name: `Gemini ${name}`,
       complete: async (prompt) => {
