@@ -28,6 +28,10 @@ import {
 /** 素材を置く場所（本番に出すときは R2 の assets.aipictors.com に移す） */
 export const studioAssetBaseUrl = "/generation/studio"
 
+/** 人物モデル（VRM、1 体 6〜9MB）は大きいので git に入れず assets.aipictors.com（R2）に置く */
+export const studioCharacterBaseUrl =
+  "https://assets.aipictors.com/generation/studio/characters"
+
 export type StudioCharacterModel = {
   id: StudioCharacterId
   label: MessageDescriptor
@@ -42,7 +46,7 @@ export const studioCharacterModels: StudioCharacterModel[] = [
   {
     id: "vroid-sample-girl",
     label: msg`女の子（VRoid）`,
-    url: `${studioAssetBaseUrl}/characters/vroid-sample-girl.vrm`,
+    url: `${studioCharacterBaseUrl}/vroid-sample-girl.vrm`,
     credit: "VRM1_Constraint_Twist_Sample (c) 2022 pixiv Inc.",
     licenseUrl: "https://vrm.dev/licenses/1.0/",
     gender: "girl",
@@ -50,7 +54,7 @@ export const studioCharacterModels: StudioCharacterModel[] = [
   {
     id: "seed-san",
     label: msg`シードさん`,
-    url: `${studioAssetBaseUrl}/characters/seed-san.vrm`,
+    url: `${studioCharacterBaseUrl}/seed-san.vrm`,
     credit: "Seed-san model by VirtualCast, Inc.",
     licenseUrl: "https://vrm.dev/licenses/1.0/",
     gender: "girl",
