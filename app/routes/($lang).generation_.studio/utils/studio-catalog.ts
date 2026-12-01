@@ -5,7 +5,11 @@ import {
   type Pose,
   posePresets,
 } from "~/routes/($lang).generation._index/utils/scene-3d"
-import { studioDollUrls } from "~/routes/($lang).generation_.studio/utils/studio-doll-shape"
+import {
+  createStandardBody,
+  studioDollHeights,
+  studioDollUrls,
+} from "~/routes/($lang).generation_.studio/utils/studio-doll-shape"
 import {
   addLayer,
   createBackgroundLayer,
@@ -664,6 +668,11 @@ export const createSceneFromPreset = (
         position: { x: item.x, y: item.y ?? 0, z: item.z },
         yaw: item.yaw ?? 0,
         pose: findPose(item.poseId ?? "stand"),
+        // 目・髪の無いデッサン人形（見た目は言葉で指定する）
+        characterId: "doll",
+        height: studioDollHeights.doll,
+        body: createStandardBody(),
+        gender: "girl",
       }),
     )
   })

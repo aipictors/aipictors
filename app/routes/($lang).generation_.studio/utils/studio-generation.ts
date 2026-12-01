@@ -38,7 +38,7 @@ export const isDepthLayer = (layer: StudioLayer) =>
  */
 export const splitPromptTags = (text: string): string[] =>
   text
-    .split(/[,\n]/)
+    .split(/[,，、\n]/)
     .map((part) => part.trim())
     .filter((part) => part !== "")
 
@@ -138,14 +138,28 @@ export const toStudioPrompt = (props: {
 export type StudioControlNetOutput = "pose" | "depth" | "none"
 
 /**
+ * 構図の守り方: ポーズだけ（骨格）／ポーズと立体感（骨格＋奥行き。既定）／シルエット（奥行きだけ）
+ */
+export type StudioGuidance = "pose" | "pose-depth" | "depth"
+
+export const studioGuidances: StudioGuidance[] = ["pose", "pose-depth", "depth"]
+
+export const isStudioGuidance = (value: unknown): value is StudioGuidance =>
+  value === "pose" || value === "pose-depth" || value === "depth"
+
+/**
  * 使う ControlNet（人物がいれば骨格＋奥行き、物だけなら奥行き、ControlNet を使えないモデルは無し）
  */
 export const findStudioControlNetOutput = (props: {
   scene: StudioScene
   isControlNetAvailable: boolean
+  /** 構図の守り方（無ければ「ポーズと立体感」） */
+  guidance?: StudioGuidance
 }): StudioControlNetOutput => {
   if (!props.isControlNetAvailable) return "none"
-  if (findGenerationPeople(props.scene).length > 0) return "pose"
+  if (findGenerationPeople(props.scene).length > 0) {
+    return props.guidance === "depth" ? "depth" : "pose"
+  }
   if (props.scene.layers.some(isDepthLayer)) return "depth"
   return "none"
 }
