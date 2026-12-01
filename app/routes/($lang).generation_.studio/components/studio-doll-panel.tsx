@@ -463,6 +463,19 @@ export function StudioHandsPanel(props: {
             )
           }
         />
+        <ValueSlider
+          label={t`親指を向き合わせる`}
+          value={hand.thumbOpposition}
+          min={0}
+          max={1}
+          step={0.01}
+          onChange={(value) =>
+            setHand(
+              { ...hand, preset: "custom", thumbOpposition: value },
+              `hand:${id}:${side}:thumbOpposition`,
+            )
+          }
+        />
         {(Object.keys(studioWristRanges) as (keyof StudioWristRotation)[]).map(
           (key) => (
             <ValueSlider
@@ -533,12 +546,24 @@ export function StudioHandsPanel(props: {
             <button
               key={preset.id}
               type="button"
-              onClick={() =>
-                setToes({
-                  curl: [...preset.toes.curl],
+              onClick={() => {
+                const next = {
+                  curl: [...preset.toes.curl] as StudioToePose["curl"],
                   spread: preset.toes.spread,
-                })
-              }
+                  ball: preset.toes.ball ?? 0,
+                }
+                // つま先を伸ばすは足首も下げる。ほかは足首を戻す
+                const ankle = preset.ankle ?? {
+                  pitch: 0,
+                  yaw: 0,
+                  roll: 0,
+                }
+                change(
+                  side === "left"
+                    ? { leftToes: next, leftAnkle: ankle }
+                    : { rightToes: next, rightAnkle: ankle },
+                )
+              }}
               className="h-8 rounded-md border bg-background px-0.5 text-[10px] hover:bg-muted"
             >
               {t(preset.label)}
@@ -561,13 +586,23 @@ export function StudioHandsPanel(props: {
           />
         ))}
         <ValueSlider
-          label={t`足指の開き`}
+          label={`${t`足指の開き`}（${t`閉じる`} − ${t`開く`}）`}
           value={toes.spread}
-          min={0}
+          min={-1}
           max={1}
           step={0.01}
           onChange={(next) =>
             setToes({ ...toes, spread: next }, `toes:${id}:${side}:spread`)
+          }
+        />
+        <ValueSlider
+          label={`${t`つま先全体`}（${t`反らす`} − ${t`曲げる`}）`}
+          value={toes.ball ?? 0}
+          min={-1}
+          max={1}
+          step={0.01}
+          onChange={(next) =>
+            setToes({ ...toes, ball: next }, `toes:${id}:${side}:ball`)
           }
         />
       </div>

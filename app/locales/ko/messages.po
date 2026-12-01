@@ -1502,6 +1502,10 @@ msgstr "창작 AI 포토"
 msgid "前後"
 msgstr "앞뒤"
 
+#: app/routes/($lang).generation_.studio/components/studio-doll-panel.tsx
+msgid "つま先全体"
+msgstr "발가락 전체"
+
 #. placeholder {0}: sizeMultiplier * 2
 #: app/routes/($lang).generation._index/components/config-view/generation-config-output.tsx
 msgid "・1枚 {0}倍"
@@ -14357,6 +14361,10 @@ msgstr "첫 달 ¥{0}로 시작하기"
 msgid "今週の Gemini の枠を使い切りました。設定でプレミアムコインを生成に使わないようにしているため、毎週月曜 0 時に枠が戻るまで Gemini では作れません（ほかのモデルは今まで通り使えます）。"
 msgstr "이번 주 Gemini 한도를 다 사용했어요. 설정에서 프리미엄 코인을 생성에 사용하지 않도록 해 두었기 때문에, 매주 월요일 0시(JST)에 한도가 초기화될 때까지 Gemini로는 생성할 수 없어요(다른 모델은 지금처럼 사용할 수 있어요)."
 
+#: app/routes/($lang).generation_.studio/components/studio-doll-panel.tsx
+msgid "親指を向き合わせる"
+msgstr "엄지 마주 보게 하기"
+
 #. placeholder {0}: (price - payableBalance).toLocaleString()
 #. placeholder {1}: payableBalance.toLocaleString()
 #: app/routes/($lang).settings.profile/components/avatar-frame-studio.tsx
@@ -19858,8 +19866,8 @@ msgid "小説やコラムを投稿できます。"
 msgstr "소설이나 칼럼을 게시할 수 있어요."
 
 #: app/routes/($lang).generation_.studio/utils/studio-hand-pose.ts
-msgid "まっすぐ"
-msgstr "곧게 펴기"
+#~ msgid "まっすぐ"
+#~ msgstr "곧게 펴기"
 
 #: app/routes/($lang)._main.new.image/components/post-form-item-title-caption.tsx
 msgid "タイトル（必須）・キャプション"
@@ -22418,6 +22426,7 @@ msgstr "작품과 함께 보기"
 #: app/routes/($lang)._main.posts.$post._index/components/work-markdown-view.tsx
 #: app/routes/($lang)._main.stickers._index/components/sticker-creator.tsx
 #: app/routes/($lang)._main.users.$user._index/components/user-profile-mode-switch.tsx
+#: app/routes/($lang).generation_.studio/components/studio-doll-panel.tsx
 #: app/routes/($lang).generation_.studio/utils/studio-expression.ts
 #: app/routes/($lang).generation_.studio/utils/studio-hand-pose.ts
 #: app/routes/($lang).generation._index/components/advertisement-view/generation-advertisement-view.tsx
@@ -23433,6 +23442,7 @@ msgstr "로그인하지 못했어요. 다른 방법도 시도해 보세요. ({co
 #: app/components/model-library/model-library-upload-panel.tsx
 #: app/components/pictor-run/pictor-run-ranking.tsx
 #: app/routes/($lang)._main.tags._index/components/tags-index-view.tsx
+#: app/routes/($lang).generation_.studio/components/studio-doll-panel.tsx
 #: app/routes/($lang).generation_.studio/utils/studio-expression.ts
 #: app/routes/($lang).generation_.studio/utils/studio-hand-pose.ts
 #: app/routes/($lang).my._index/components/my-collection-card.tsx
@@ -25640,6 +25650,10 @@ msgstr "제작자"
 #: app/components/logout-dialog-legacy.tsx
 msgid "やめとく"
 msgstr "그만두기"
+
+#: app/routes/($lang).generation_.studio/utils/studio-hand-pose.ts
+msgid "つま先を伸ばす"
+msgstr "발가락 펴기"
 
 #: app/components/grid-layout-toggle.tsx
 #: app/routes/($lang)._main.new.image/components/post-form-item-draggable-images.tsx
@@ -36001,6 +36015,10 @@ msgstr "스티커 광장"
 #: app/routes/($lang)._main.posts.$post._index/components/sticker-dialog.tsx
 msgid "保存日"
 msgstr "저장일"
+
+#: app/routes/($lang).generation_.studio/utils/studio-hand-pose.ts
+msgid "伸ばす"
+msgstr "펴기"
 
 #: app/config.ts
 msgctxt "meta"

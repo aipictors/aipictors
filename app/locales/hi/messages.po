@@ -1502,6 +1502,10 @@ msgstr "रचनात्मक AI फ़ोटो"
 msgid "前後"
 msgstr "आगे-पीछे"
 
+#: app/routes/($lang).generation_.studio/components/studio-doll-panel.tsx
+msgid "つま先全体"
+msgstr "पूरे पैर के पंजे"
+
 #. placeholder {0}: sizeMultiplier * 2
 #: app/routes/($lang).generation._index/components/config-view/generation-config-output.tsx
 msgid "・1枚 {0}倍"
@@ -14357,6 +14361,10 @@ msgstr "¥{0} में शुरू करें"
 msgid "今週の Gemini の枠を使い切りました。設定でプレミアムコインを生成に使わないようにしているため、毎週月曜 0 時に枠が戻るまで Gemini では作れません（ほかのモデルは今まで通り使えます）。"
 msgstr "आपने इस हफ़्ते के Gemini कोटे का इस्तेमाल कर लिया है। आपकी सेटिंग्स में जनरेशन के लिए प्रीमियम कॉइन का उपयोग बंद है, इसलिए हर सोमवार 0 बजे कोटा वापस मिलने तक Gemini में इमेज जनरेट नहीं की जा सकती (अन्य मॉडल हमेशा की तरह काम करेंगे)।"
 
+#: app/routes/($lang).generation_.studio/components/studio-doll-panel.tsx
+msgid "親指を向き合わせる"
+msgstr "अंगूठों को एक-दूसरे की ओर करें"
+
 #. placeholder {0}: (price - payableBalance).toLocaleString()
 #. placeholder {1}: payableBalance.toLocaleString()
 #: app/routes/($lang).settings.profile/components/avatar-frame-studio.tsx
@@ -19858,8 +19866,8 @@ msgid "小説やコラムを投稿できます。"
 msgstr "आप कहानियाँ और कॉलम पोस्ट कर सकते हैं।"
 
 #: app/routes/($lang).generation_.studio/utils/studio-hand-pose.ts
-msgid "まっすぐ"
-msgstr "सीधा"
+#~ msgid "まっすぐ"
+#~ msgstr "सीधा"
 
 #: app/routes/($lang)._main.new.image/components/post-form-item-title-caption.tsx
 msgid "タイトル（必須）・キャプション"
@@ -22418,6 +22426,7 @@ msgstr "कृतियों के साथ दिखाएँ"
 #: app/routes/($lang)._main.posts.$post._index/components/work-markdown-view.tsx
 #: app/routes/($lang)._main.stickers._index/components/sticker-creator.tsx
 #: app/routes/($lang)._main.users.$user._index/components/user-profile-mode-switch.tsx
+#: app/routes/($lang).generation_.studio/components/studio-doll-panel.tsx
 #: app/routes/($lang).generation_.studio/utils/studio-expression.ts
 #: app/routes/($lang).generation_.studio/utils/studio-hand-pose.ts
 #: app/routes/($lang).generation._index/components/advertisement-view/generation-advertisement-view.tsx
@@ -23433,6 +23442,7 @@ msgstr "लॉग इन नहीं हो सका। कृपया को
 #: app/components/model-library/model-library-upload-panel.tsx
 #: app/components/pictor-run/pictor-run-ranking.tsx
 #: app/routes/($lang)._main.tags._index/components/tags-index-view.tsx
+#: app/routes/($lang).generation_.studio/components/studio-doll-panel.tsx
 #: app/routes/($lang).generation_.studio/utils/studio-expression.ts
 #: app/routes/($lang).generation_.studio/utils/studio-hand-pose.ts
 #: app/routes/($lang).my._index/components/my-collection-card.tsx
@@ -25640,6 +25650,10 @@ msgstr "क्रिएटर"
 #: app/components/logout-dialog-legacy.tsx
 msgid "やめとく"
 msgstr "रहने दें"
+
+#: app/routes/($lang).generation_.studio/utils/studio-hand-pose.ts
+msgid "つま先を伸ばす"
+msgstr "पैर की उंगलियां फैलाएं"
 
 #: app/components/grid-layout-toggle.tsx
 #: app/routes/($lang)._main.new.image/components/post-form-item-draggable-images.tsx
@@ -36001,6 +36015,10 @@ msgstr "स्टिकर स्क्वायर"
 #: app/routes/($lang)._main.posts.$post._index/components/sticker-dialog.tsx
 msgid "保存日"
 msgstr "सेव की गई तारीख"
+
+#: app/routes/($lang).generation_.studio/utils/studio-hand-pose.ts
+msgid "伸ばす"
+msgstr "फैलाएं"
 
 #: app/config.ts
 msgctxt "meta"

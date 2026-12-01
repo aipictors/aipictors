@@ -81,18 +81,23 @@ describe("足指", () => {
     })
     expect(hands.leftToes.curl).toEqual([1, -1, 0, 0, 0])
     expect(hands.leftToes.spread).toBe(1)
-    expect(hands.rightToes).toEqual({ curl: [0, 0, 0, 0, 0], spread: 0 })
+    expect(hands.rightToes).toEqual({
+      curl: [0, 0, 0, 0, 0],
+      spread: 0,
+      ball: 0,
+    })
   })
 
   test("曲げると指先が下へ（+Z を向いた指が -Y 側へ）", () => {
     const hands = createDefaultHands()
-    hands.leftToes = { curl: [1, 0, 0, 0, 0], spread: 0 }
+    hands.leftToes = { curl: [1, 0, 0, 0, 0], spread: 0, ball: 0 }
     const rotations = toToeRotations(hands)
     const tip = new Vector3(0, 0, 1).applyQuaternion(
       rotations.get("leftToe1Proximal") as never,
     )
     expect(tip.y).toBeLessThan(-0.5)
-    expect(rotations.size).toBe(20)
+    // 親指 2 + ほか 3 × 4 + つま先全体 1 = 15 本ずつ
+    expect(rotations.size).toBe(30)
   })
 
   test("OK・ハートのプリセットがある", () => {

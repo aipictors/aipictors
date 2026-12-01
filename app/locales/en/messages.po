@@ -1508,6 +1508,10 @@ msgstr "Creative AI photos"
 msgid "前後"
 msgstr "Z"
 
+#: app/routes/($lang).generation_.studio/components/studio-doll-panel.tsx
+msgid "つま先全体"
+msgstr "All toes (at the base)"
+
 #. placeholder {0}: sizeMultiplier * 2
 #: app/routes/($lang).generation._index/components/config-view/generation-config-output.tsx
 msgid "・1枚 {0}倍"
@@ -14363,6 +14367,10 @@ msgstr "Start for ¥{0}"
 msgid "今週の Gemini の枠を使い切りました。設定でプレミアムコインを生成に使わないようにしているため、毎週月曜 0 時に枠が戻るまで Gemini では作れません（ほかのモデルは今まで通り使えます）。"
 msgstr "You have used this week's Gemini allowance. Premium coins are turned off for generation in your settings, so Gemini is unavailable until the allowance resets on Monday 0:00 (JST). Other models work as usual."
 
+#: app/routes/($lang).generation_.studio/components/studio-doll-panel.tsx
+msgid "親指を向き合わせる"
+msgstr "Thumb opposition"
+
 #. placeholder {0}: (price - payableBalance).toLocaleString()
 #. placeholder {1}: payableBalance.toLocaleString()
 #: app/routes/($lang).settings.profile/components/avatar-frame-studio.tsx
@@ -19864,8 +19872,8 @@ msgid "小説やコラムを投稿できます。"
 msgstr "Post new novels and columns on Aipictors"
 
 #: app/routes/($lang).generation_.studio/utils/studio-hand-pose.ts
-msgid "まっすぐ"
-msgstr "Straight"
+#~ msgid "まっすぐ"
+#~ msgstr "Straight"
 
 #: app/routes/($lang)._main.new.image/components/post-form-item-title-caption.tsx
 msgid "タイトル（必須）・キャプション"
@@ -22424,6 +22432,7 @@ msgstr "Show with works"
 #: app/routes/($lang)._main.posts.$post._index/components/work-markdown-view.tsx
 #: app/routes/($lang)._main.stickers._index/components/sticker-creator.tsx
 #: app/routes/($lang)._main.users.$user._index/components/user-profile-mode-switch.tsx
+#: app/routes/($lang).generation_.studio/components/studio-doll-panel.tsx
 #: app/routes/($lang).generation_.studio/utils/studio-expression.ts
 #: app/routes/($lang).generation_.studio/utils/studio-hand-pose.ts
 #: app/routes/($lang).generation._index/components/advertisement-view/generation-advertisement-view.tsx
@@ -23439,6 +23448,7 @@ msgstr "Could not log in. Please try another method. ({code})"
 #: app/components/model-library/model-library-upload-panel.tsx
 #: app/components/pictor-run/pictor-run-ranking.tsx
 #: app/routes/($lang)._main.tags._index/components/tags-index-view.tsx
+#: app/routes/($lang).generation_.studio/components/studio-doll-panel.tsx
 #: app/routes/($lang).generation_.studio/utils/studio-expression.ts
 #: app/routes/($lang).generation_.studio/utils/studio-hand-pose.ts
 #: app/routes/($lang).my._index/components/my-collection-card.tsx
@@ -25646,6 +25656,10 @@ msgstr "Creator"
 #: app/components/logout-dialog-legacy.tsx
 msgid "やめとく"
 msgstr "Never mind"
+
+#: app/routes/($lang).generation_.studio/utils/studio-hand-pose.ts
+msgid "つま先を伸ばす"
+msgstr "Extend toes"
 
 #: app/components/grid-layout-toggle.tsx
 #: app/routes/($lang)._main.new.image/components/post-form-item-draggable-images.tsx
@@ -36007,6 +36021,10 @@ msgstr "Sticker Square"
 #: app/routes/($lang)._main.posts.$post._index/components/sticker-dialog.tsx
 msgid "保存日"
 msgstr "Date saved"
+
+#: app/routes/($lang).generation_.studio/utils/studio-hand-pose.ts
+msgid "伸ばす"
+msgstr "Extend"
 
 #: app/config.ts
 msgctxt "meta"
