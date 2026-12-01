@@ -106,12 +106,14 @@ export function SensitiveWorkContainer(props: Props) {
   const { showDesktop } = useLayoutVariant()
 
   // コメントはブラウザで取る（全年齢の作品ページと同じ。ページの描画では取らない）。
-  // ログイン状態が分かる前に取ると未ログインとして返り、ミュート・ブロックした人のコメントがそのまま出る
+  // ログイン状態が分かる前に取ると未ログインとして返り、ミュート・ブロックした人のコメントがそのまま出る。
+  // 一度見た作品は前のコメントを先に出して取り直す（戻ったとき読み込み中の枠に縮んで、元の位置に戻した
+  // 下の一覧がコメントが届いてから画面ごと押し下げられていた。スマホの CLS）
   const { data: workCommentsRet, loading: isFetchingComments } = useQuery(
     workCommentsQuery,
     {
       skip: authContext.isLoading,
-      fetchPolicy: "network-only",
+      fetchPolicy: "cache-and-network",
       ssr: false,
       variables: {
         workId: props.post,
