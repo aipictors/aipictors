@@ -24,12 +24,24 @@ import {
   tuftControlCount,
 } from "~/routes/($lang).generation_.studio/utils/studio-doll-shape"
 import {
+  applyHandPreset,
+  createDefaultHands,
+  normalizeHands,
+  type StudioHandPose,
+  type StudioHands,
+  type StudioWristRotation,
+  studioFingerLabels,
+  studioFingerNames,
+  studioHandPresets,
+  studioWristRanges,
+} from "~/routes/($lang).generation_.studio/utils/studio-hand-pose"
+import {
   createStudioId,
   type StudioPersonLayer,
 } from "~/routes/($lang).generation_.studio/utils/studio-state"
 
 /**
- * デッサン人形の体型・髪の欄（人物レイヤーの詳細の中。まとめて開閉できる）
+ * デッサン人形の体型・髪、人物の手の欄（人物レイヤーの詳細の中。まとめて開閉できる）
  */
 
 type ChangePerson = (
@@ -351,6 +363,169 @@ export function StudioHairPanel(props: {
           </div>
         )}
       </div>
+    </Section>
+  )
+}
+
+/**
+ * 手（指の形・指ごとの曲げ・開き・手首）と足首。デッサン人形と VRM のどちらにも効く
+ */
+export function StudioHandsPanel(props: {
+  layer: StudioPersonLayer
+  onChange: ChangePerson
+}) {
+  const { t } = useLingui()
+  const hands = normalizeHands(props.layer.hands)
+  const id = props.layer.id
+  const change = (patch: Partial<StudioHands>, mergeKey?: string) =>
+    props.onChange({ hands: { ...hands, ...patch } }, mergeKey)
+  const wristLabels: Record<keyof StudioWristRotation, string> = {
+    pitch: t`曲げ`,
+    yaw: t`横`,
+    roll: t`ひねり`,
+  }
+  const handSection = (side: "left" | "right") => {
+    const hand = side === "left" ? hands.left : hands.right
+    const setHand = (next: StudioHandPose, mergeKey?: string) =>
+      change(side === "left" ? { left: next } : { right: next }, mergeKey)
+    return (
+      <div className="space-y-2">
+        <div className="text-xs font-medium">
+          {side === "left" ? t`左手` : t`右手`}
+        </div>
+        <div className="grid grid-cols-5 gap-1">
+          {studioHandPresets.map((preset) => (
+            <button
+              key={preset.id}
+              type="button"
+              onClick={() => setHand(applyHandPreset(hand, preset.id))}
+              className={cn(
+                "h-8 rounded-md border bg-background px-0.5 text-[10px] hover:bg-muted",
+                hand.preset === preset.id && "border-primary bg-primary/10",
+              )}
+            >
+              {t(preset.label)}
+            </button>
+          ))}
+        </div>
+        {studioFingerNames.map((finger) => (
+          <ValueSlider
+            key={finger}
+            label={t(studioFingerLabels[finger])}
+            value={hand.curl[finger]}
+            min={0}
+            max={1}
+            step={0.01}
+            onChange={(value) =>
+              setHand(
+                {
+                  ...hand,
+                  preset: "custom",
+                  curl: { ...hand.curl, [finger]: value },
+                },
+                `hand:${id}:${side}:${finger}`,
+              )
+            }
+          />
+        ))}
+        <ValueSlider
+          label={t`指の開き`}
+          value={hand.spread}
+          min={0}
+          max={1}
+          step={0.01}
+          onChange={(value) =>
+            setHand(
+              { ...hand, preset: "custom", spread: value },
+              `hand:${id}:${side}:spread`,
+            )
+          }
+        />
+        {(Object.keys(studioWristRanges) as (keyof StudioWristRotation)[]).map(
+          (key) => (
+            <ValueSlider
+              key={key}
+              label={`${t`手首`}: ${wristLabels[key]}`}
+              value={hand.wrist[key]}
+              min={studioWristRanges[key].min}
+              max={studioWristRanges[key].max}
+              step={1}
+              unit="°"
+              onChange={(value) =>
+                setHand(
+                  { ...hand, wrist: { ...hand.wrist, [key]: value } },
+                  `hand:${id}:${side}:wrist:${key}`,
+                )
+              }
+            />
+          ),
+        )}
+      </div>
+    )
+  }
+  const ankleSection = (side: "left" | "right") => {
+    const ankle = side === "left" ? hands.leftAnkle : hands.rightAnkle
+    return (
+      <div className="space-y-2">
+        <div className="text-xs font-medium">
+          {side === "left" ? t`左の足首` : t`右の足首`}
+        </div>
+        {(Object.keys(studioWristRanges) as (keyof StudioWristRotation)[]).map(
+          (key) => (
+            <ValueSlider
+              key={key}
+              label={wristLabels[key]}
+              value={ankle[key]}
+              min={studioWristRanges[key].min}
+              max={studioWristRanges[key].max}
+              step={1}
+              unit="°"
+              onChange={(value) => {
+                const next = { ...ankle, [key]: value }
+                change(
+                  side === "left" ? { leftAnkle: next } : { rightAnkle: next },
+                  `ankle:${id}:${side}:${key}`,
+                )
+              }}
+            />
+          ),
+        )}
+      </div>
+    )
+  }
+  return (
+    <Section title={t`手・足首`}>
+      <div className="grid grid-cols-5 gap-1">
+        {studioHandPresets.map((preset) => (
+          <button
+            key={preset.id}
+            type="button"
+            onClick={() =>
+              change({
+                left: applyHandPreset(hands.left, preset.id),
+                right: applyHandPreset(hands.right, preset.id),
+              })
+            }
+            className="h-8 rounded-md border bg-background px-0.5 text-[10px] hover:bg-muted"
+          >
+            {t`両手`}
+            <br />
+            {t(preset.label)}
+          </button>
+        ))}
+      </div>
+      {handSection("right")}
+      {handSection("left")}
+      {ankleSection("right")}
+      {ankleSection("left")}
+      <button
+        type="button"
+        onClick={() => props.onChange({ hands: createDefaultHands() })}
+        className="flex h-8 w-full items-center justify-center gap-1 rounded-md border bg-background text-xs hover:bg-muted"
+      >
+        <RotateCcwIcon className="size-3.5" />
+        {t`手・足首を戻す`}
+      </button>
     </Section>
   )
 }

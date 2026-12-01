@@ -1,3 +1,4 @@
+import type { StudioHands } from "~/routes/($lang).generation_.studio/utils/studio-hand-pose"
 import type { SceneCharacter } from "~/routes/($lang).generation._index/utils/scene-3d-character"
 import {
   createStandingPose,
@@ -63,6 +64,8 @@ export type StudioPersonLayer = StudioLayerBase & {
   body?: StudioBodyShape
   /** デッサン人形の髪（無ければ髪なし） */
   hair?: StudioHair
+  /** 指・手首・足首（無ければリラックスした手。VRM にも効く） */
+  hands?: StudioHands
   /** その人物のキャラ（生成履歴の画像・画像ファイル・言葉から取ったタグ） */
   character?: SceneCharacter | null
 }

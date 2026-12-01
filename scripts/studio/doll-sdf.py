@@ -55,10 +55,10 @@ def v(*a):
 # ---- 指（手の大きさ 0.16m。手首から指の付け根まで 0.085） ----
 # 指ごとに: 付け根の (x 方向の手首からの距離, z), 広がりの角度（度）, 3 節の長さ, 太さ
 FINGERS = {
-    "Index": dict(base=(0.083, 0.024), angle=7, lengths=(0.036, 0.022, 0.018), radius=0.0079),
+    "Index": dict(base=(0.083, 0.025), angle=8, lengths=(0.036, 0.022, 0.018), radius=0.0079),
     "Middle": dict(base=(0.086, 0.0075), angle=1, lengths=(0.040, 0.025, 0.019), radius=0.0081),
-    "Ring": dict(base=(0.083, -0.009), angle=-6, lengths=(0.036, 0.023, 0.018), radius=0.0076),
-    "Little": dict(base=(0.076, -0.0245), angle=-13, lengths=(0.028, 0.018, 0.016), radius=0.0066),
+    "Ring": dict(base=(0.083, -0.0095), angle=-7, lengths=(0.036, 0.023, 0.018), radius=0.0076),
+    "Little": dict(base=(0.076, -0.0255), angle=-15, lengths=(0.028, 0.018, 0.016), radius=0.0066),
 }
 # 親指は手首の前（+Z 側）から、前・外・少し下へ伸びる
 THUMB = dict(
@@ -300,11 +300,15 @@ def evaluate(points, groups):
         if group[0] == "fingers":
             _, fingers, palm = group
             hand = union(palm, 0.012)
+            # 指どうしは普通に重ねる（なめらかにつなぐと、指の間に膜ができて指ごとに曲げられない）
+            all_fingers = None
             for segs in fingers:
                 finger = union(segs, 0.004)
                 if finger is None:
                     continue
-                hand = finger if hand is None else smin(hand, finger, 0.007)
+                all_fingers = finger if all_fingers is None else np.minimum(all_fingers, finger)
+            if all_fingers is not None:
+                hand = all_fingers if hand is None else smin(hand, all_fingers, 0.006)
             d = hand
             k = 0.012
         else:

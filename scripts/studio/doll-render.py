@@ -17,12 +17,13 @@ args = sys.argv[sys.argv.index("--") + 1 :]
 out = args[0]
 pose = args[1] if len(args) > 1 else "tpose"
 morphs = dict(a.split("=") for a in args[2:] if "=" in a)
+shape_values = {k: v for k, v in morphs.items() if k != "hands"}
 
 scene = bpy.context.scene
 doll = bpy.data.objects["StudioDoll"]
 arm = bpy.data.objects["StudioDollArmature"]
 for key in doll.data.shape_keys.key_blocks[1:]:
-    key.value = float(morphs.get(key.name, 0))
+    key.value = float(shape_values.get(key.name, 0))
 
 
 def rot(name, axis, degrees):
@@ -62,6 +63,36 @@ if pose == "test":
     rot("rightIndexProximal", (0, 1, 0), 8)
     rot("rightMiddleProximal", (0, 1, 0), -8)
 
+if pose == "hands":
+    # studio-hand-pose.ts の toFingerRotations と同じ計算（左: ピース、右: 指さし。腕は前へ）
+    curl_angles = dict(Thumb=(35, 45, 55), Index=(72, 92, 58), Middle=(74, 92, 58), Ring=(76, 92, 58), Little=(78, 92, 58))
+    spread_angles = dict(Thumb=18, Index=9, Middle=1, Ring=-7, Little=-15)
+    presets = dict(
+        peace=(dict(Thumb=0.9, Index=0, Middle=0, Ring=1, Little=1), 1.0),
+        point=(dict(Thumb=0.85, Index=0, Middle=1, Ring=1, Little=1), 0.3),
+        fist=(dict(Thumb=0.85, Index=1, Middle=1, Ring=1, Little=1), 0.15),
+        relax=(dict(Thumb=0.25, Index=0.25, Middle=0.32, Ring=0.4, Little=0.48), 0.35),
+        open=(dict(Thumb=0, Index=0, Middle=0, Ring=0, Little=0), 0.85),
+    )
+    left_p, right_p = morphs.get("hands", "peace,point").split(",")
+    for side, preset in (("left", left_p), ("right", right_p)):
+        s = 1 if side == "left" else -1
+        curls, spread = presets[preset]
+        for finger, c in curls.items():
+            parts = ["Metacarpal", "Proximal", "Distal"] if finger == "Thumb" else ["Proximal", "Intermediate", "Distal"]
+            for i, part in enumerate(parts):
+                name = f"{side}{finger}{part}"
+                bone = arm.pose.bones[name].bone
+                child = [c2 for c2 in bone.children][0]
+                d = (child.head_local - bone.head_local).normalized()
+                d3 = Vector((d.x, d.z, -d.y))
+                axis = d3.cross(Vector((0, -1, 0))).normalized()
+                rot(name, axis, curl_angles[finger][i] * c)
+                if i == 0:
+                    sp = spread_angles["Thumb"] * (spread - 0.4) - 20 * c if finger == "Thumb" else spread_angles[finger] * (spread * 1.6 - 0.3)
+                    rot(name, (0, 1, 0), -s * sp)
+    # 腕は横のまま（手を上から見る）
+
 # ---- 光・カメラ ----
 scene.render.engine = "BLENDER_WORKBENCH"
 scene.display.shading.light = "STUDIO"
@@ -86,10 +117,13 @@ import tempfile
 views = [("front", 0), ("three", 35), ("side", 90)]
 if "hands" in args:
     cam_data.ortho_scale = 0.3
-    views = [("hand-top", None), ("hand-front", 0), ("hand-side", 90)]
+    views = [("hand-top", None), ("hand-front", 0), ("hand-side", 90), ("hand-top-left", "L")]
 paths = []
 for label, az in views:
-    if az is None:
+    if az == "L":
+        cam.location = (0.78, 0, 3)
+        cam.rotation_euler = Euler((0, 0, 0), "XYZ")
+    elif az is None:
         # 手を上から（右手）
         cam.location = (-0.78, 0, 3)
         cam.rotation_euler = Euler((0, 0, 0), "XYZ")

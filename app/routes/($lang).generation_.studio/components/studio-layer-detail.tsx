@@ -28,6 +28,7 @@ import {
 } from "~/routes/($lang).generation._index/utils/scene-3d"
 import {
   StudioBodyPanel,
+  StudioHandsPanel,
   StudioHairPanel,
 } from "~/routes/($lang).generation_.studio/components/studio-doll-panel"
 import {
@@ -395,6 +396,7 @@ export function StudioLayerDetail(props: Props) {
               onChange={(value) => changePerson({ height: value }, `height:${layer.id}`)}
             />
           )}
+          <StudioHandsPanel layer={layer} onChange={changePerson} />
           <Field label={t`ポーズ`}>
             <div className="grid grid-cols-3 gap-1">
               {posePresets.map((preset) => (

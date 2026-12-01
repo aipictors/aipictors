@@ -5,6 +5,7 @@ import {
   type Pose,
   posePresets,
 } from "~/routes/($lang).generation._index/utils/scene-3d"
+import { studioDollUrl } from "~/routes/($lang).generation_.studio/utils/studio-doll-shape"
 import {
   addLayer,
   createBackgroundLayer,
@@ -44,17 +45,18 @@ export type StudioCharacterModel = {
 
 export const studioCharacterModels: StudioCharacterModel[] = [
   {
-    // 自前で three.js で作る球体関節人形（体型・髪を変えられる。読み込むファイルは無い）
+    // 自前で Blender のスクリプト（scripts/studio/doll-*.py）で作るなめらかな人形
+    //（体型・髪・指を変えられる）。前の球体関節人形も同じ ID なので、保存したシーンはこれになる
     id: "doll",
     label: msg`デッサン人形`,
-    url: "",
-    credit: "Aipictors",
+    url: studioDollUrl,
+    credit: "Aipictors（自作）",
     licenseUrl: "",
     gender: "girl",
   },
   {
     id: "vroid-sample-girl",
-    label: msg`女の子（VRoid）`,
+    label: msg`女の子（VRoid / pixiv）`,
     url: `${studioCharacterBaseUrl}/vroid-sample-girl.vrm`,
     credit: "VRM1_Constraint_Twist_Sample (c) 2022 pixiv Inc.",
     licenseUrl: "https://vrm.dev/licenses/1.0/",
@@ -62,7 +64,7 @@ export const studioCharacterModels: StudioCharacterModel[] = [
   },
   {
     id: "seed-san",
-    label: msg`シードさん`,
+    label: msg`シードさん（VirtualCast）`,
     url: `${studioCharacterBaseUrl}/seed-san.vrm`,
     credit: "Seed-san model by VirtualCast, Inc.",
     licenseUrl: "https://vrm.dev/licenses/1.0/",

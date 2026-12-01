@@ -9,6 +9,13 @@ import { msg } from "@lingui/core/macro"
  * 長さはメートル。髪の点は頭の半径を 1 とした頭の座標（頭が大きくなれば髪も大きくなる）
  */
 
+/**
+ * デッサン人形の GLB（scripts/studio/doll-sdf.py → doll-build.py で作り、R2 に置く）。
+ * 作り直したら番号を上げる（長くキャッシュするので、同じ名前で上書きしない）
+ */
+export const studioDollUrl =
+  "https://assets.aipictors.com/generation/studio/characters/studio-doll-v3.glb"
+
 /** 体型（1 が標準。胸だけは 0〜1 の大きさ） */
 export type StudioBodyShape = {
   /** 頭の大きさ（大きいほど頭身が低い） */
@@ -23,6 +30,14 @@ export type StudioBodyShape = {
   armThickness: number
   legLength: number
   legThickness: number
+  /** 体つき（-1 女性寄り 〜 1 男性寄り。前に保存したシーンには無い） */
+  masculine: number
+  /** 筋肉（0〜1） */
+  muscle: number
+  /** 肉づき・ぽっちゃり（0〜1） */
+  fat: number
+  /** 幼さ（子どもの体つき。丸いおなか・ほお。0〜1） */
+  youth: number
 }
 
 export type StudioBodyKey = keyof StudioBodyShape
@@ -42,6 +57,10 @@ export const studioBodyRanges: Record<
   armThickness: { min: 0.6, max: 1.8, label: msg`腕の太さ` },
   legLength: { min: 0.8, max: 1.25, label: msg`脚の長さ` },
   legThickness: { min: 0.6, max: 1.8, label: msg`脚の太さ` },
+  masculine: { min: -1, max: 1, label: msg`体つき（女性 ↔ 男性）` },
+  muscle: { min: 0, max: 1, label: msg`筋肉` },
+  fat: { min: 0, max: 1, label: msg`肉づき` },
+  youth: { min: 0, max: 1, label: msg`幼さ` },
 }
 
 export const studioBodyKeys = Object.keys(studioBodyRanges) as StudioBodyKey[]
@@ -57,6 +76,10 @@ export const createStandardBody = (): StudioBodyShape => ({
   armThickness: 1,
   legLength: 1,
   legThickness: 1,
+  masculine: 0,
+  muscle: 0,
+  fat: 0,
+  youth: 0,
 })
 
 export type StudioBodyPreset = {
@@ -96,6 +119,8 @@ export const studioBodyPresets: StudioBodyPreset[] = [
       armLength: 0.9,
       legLength: 0.85,
       legThickness: 1.05,
+      youth: 0.9,
+      fat: 0.15,
     }),
   },
   {
@@ -113,6 +138,8 @@ export const studioBodyPresets: StudioBodyPreset[] = [
       armThickness: 0.85,
       legLength: 1.05,
       legThickness: 0.9,
+      masculine: -0.5,
+      youth: 0.3,
     }),
   },
   {
@@ -129,6 +156,7 @@ export const studioBodyPresets: StudioBodyPreset[] = [
       hipWidth: 1.12,
       armThickness: 0.9,
       legLength: 1.08,
+      masculine: -0.8,
     }),
   },
   {
@@ -145,6 +173,8 @@ export const studioBodyPresets: StudioBodyPreset[] = [
       hipWidth: 0.92,
       armThickness: 1.2,
       legThickness: 1.15,
+      masculine: 0.8,
+      muscle: 0.3,
     }),
   },
   {
@@ -162,6 +192,7 @@ export const studioBodyPresets: StudioBodyPreset[] = [
       armThickness: 1.6,
       legThickness: 1.6,
       legLength: 0.92,
+      fat: 0.9,
     }),
   },
   {
@@ -178,6 +209,8 @@ export const studioBodyPresets: StudioBodyPreset[] = [
       hipWidth: 0.95,
       armThickness: 1.45,
       legThickness: 1.35,
+      masculine: 0.9,
+      muscle: 1,
     }),
   },
 ]

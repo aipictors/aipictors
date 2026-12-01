@@ -56,7 +56,19 @@ import { isDepthLayer } from "~/routes/($lang).generation_.studio/utils/studio-g
 import {
   createStudioDoll,
   type StudioDoll,
+  type StudioDollTemplate,
+  toStudioDollTemplate,
 } from "~/routes/($lang).generation_.studio/components/studio-doll.client"
+import { studioDollUrl } from "~/routes/($lang).generation_.studio/utils/studio-doll-shape"
+import {
+  drawOpenposeHands,
+  normalizeHands,
+  studioFingerBoneNames,
+  toAnkleRotation,
+  toFingerRotations,
+  toHandKeypoints,
+  toWristRotation,
+} from "~/routes/($lang).generation_.studio/utils/studio-hand-pose"
 import {
   type StudioPoint,
   toHairExtentPoints,
@@ -316,6 +328,8 @@ type LayerEntry = {
   dollKey: string
   /** 骨格の外にはみ出す点（髪の先）。範囲・奥行きの幅に入れる */
   extraPoints: Vector3[]
+  /** OpenPose の手の 21 点（左・右。指のボーンが無いモデルは null） */
+  handPoints: [Vector3[] | null, Vector3[] | null]
   /** VRM の T ポーズの高さ */
   modelHeight: number
   skeleton: PersonSkeleton | null
@@ -446,6 +460,9 @@ export const createStudioEngine = (
   const gltfLoader = new GLTFLoader()
   gltfLoader.register((parser) => new VRMLoaderPlugin(parser))
   const objectCache = new Map<string, Promise<GLTF>>()
+  /** デッサン人形の元の形（読みこんだら全員で使う） */
+  let dollTemplate: StudioDollTemplate | null = null
+  let dollTemplatePromise: Promise<StudioDollTemplate> | null = null
   const vrmBufferCache = new Map<string, Promise<ArrayBuffer>>()
 
   const changeLoading = (delta: number) => {
@@ -614,6 +631,7 @@ export const createStudioEngine = (
       doll: null,
       dollKey: "",
       extraPoints: [],
+      handPoints: [null, null],
       modelHeight: 1.55,
       skeleton: null,
       materials: [],
@@ -654,10 +672,38 @@ export const createStudioEngine = (
       return
     }
     if (layer.characterId === "doll") {
-      applyPose(entry)
-      applyOpacity(entry)
-      updateGizmo()
-      requestRender()
+      const finish = () => {
+        applyPose(entry)
+        applyOpacity(entry)
+        updateGizmo()
+        requestRender()
+      }
+      if (dollTemplate !== null) {
+        finish()
+        return
+      }
+      entry.isLoading = true
+      changeLoading(1)
+      if (dollTemplatePromise === null) {
+        dollTemplatePromise = gltfLoader
+          .loadAsync(studioDollUrl)
+          .then((gltf) => toStudioDollTemplate(gltf))
+      }
+      dollTemplatePromise
+        .then((template) => {
+          dollTemplate = template
+          if (isDisposed || entries.get(layer.id) !== entry) return
+          finish()
+        })
+        .catch(() => {
+          dollTemplatePromise = null
+          callbacks.onError(studioDollUrl)
+        })
+        .finally(() => {
+          entry.isLoading = false
+          changeLoading(-1)
+          requestRender()
+        })
       return
     }
     const model = findCharacterModel(layer.characterId)
@@ -794,8 +840,86 @@ export const createStudioEngine = (
     return Number.isFinite(lowest) ? lowest : 0
   }
 
+  /** 指・手首・足首を回す（デッサン人形と VRM で同じ。ボーンが無ければ飛ばす） */
+  const applyHandRotations = (
+    layer: StudioPersonLayer,
+    node: (name: string) => Object3D | null,
+    directions: Map<string, Vector3>,
+  ) => {
+    const hands = normalizeHands(layer.hands)
+    for (const [name, q] of toFingerRotations(hands, directions)) {
+      node(name)?.quaternion.copy(q)
+    }
+    node("leftHand")?.quaternion.copy(toWristRotation("left", hands.left.wrist))
+    node("rightHand")?.quaternion.copy(toWristRotation("right", hands.right.wrist))
+    node("leftFoot")?.quaternion.copy(toAnkleRotation("left", hands.leftAnkle))
+    node("rightFoot")?.quaternion.copy(toAnkleRotation("right", hands.rightAnkle))
+  }
+
+  /** VRM の指の T ポーズの向き（正規化したボーンの位置から。一度だけ調べる） */
+  const vrmDirectionCache = new WeakMap<VRM, Map<string, Vector3>>()
+  const vrmFingerDirections = (vrm: VRM) => {
+    const cached = vrmDirectionCache.get(vrm)
+    if (cached !== undefined) return cached
+    const directions = new Map<string, Vector3>()
+    const humanoid = vrm.humanoid
+    const rest = humanoid.normalizedRestPose
+    type BoneName = Parameters<typeof humanoid.getNormalizedBoneNode>[0]
+    const worldRest = (name: string): Vector3 | null => {
+      // 親をたどって T ポーズの世界の位置を足す（正規化したボーンは回転 0）
+      let current: string | null = name
+      const sum = new Vector3()
+      let found = false
+      while (current !== null) {
+        const position = rest[current as BoneName]?.position
+        if (position === undefined) break
+        sum.add(new Vector3(...position))
+        found = true
+        const node = humanoid.getNormalizedBoneNode(current as BoneName)
+        const parent = node?.parent
+        const parentName = parent
+          ? (Object.keys(rest).find(
+              (key) => humanoid.getNormalizedBoneNode(key as BoneName) === parent,
+            ) ?? null)
+          : null
+        current = parentName
+      }
+      return found ? sum : null
+    }
+    for (const name of studioFingerBoneNames) {
+      const next = name.endsWith("Metacarpal")
+        ? name.replace("Metacarpal", "Proximal")
+        : name.endsWith("Proximal")
+          ? name.includes("Thumb")
+            ? name.replace("Proximal", "Distal")
+            : name.replace("Proximal", "Intermediate")
+          : name.endsWith("Intermediate")
+            ? name.replace("Intermediate", "Distal")
+            : null
+      const a = worldRest(name)
+      if (a === null) continue
+      const b = next ? worldRest(next) : null
+      const parentName = name.endsWith("Distal")
+        ? name.includes("Thumb")
+          ? name.replace("Distal", "Proximal")
+          : name.replace("Distal", "Intermediate")
+        : null
+      const direction = b
+        ? b.clone().sub(a)
+        : parentName && worldRest(parentName)
+          ? a.clone().sub(worldRest(parentName) as Vector3)
+          : null
+      if (direction !== null && direction.lengthSq() > 0) {
+        directions.set(name, direction.normalize())
+      }
+    }
+    vrmDirectionCache.set(vrm, directions)
+    return directions
+  }
+
   /** デッサン人形を今の体型・髪で作り直す（変わっていなければそのまま） */
   const syncDoll = (entry: LayerEntry, layer: StudioPersonLayer) => {
+    if (dollTemplate === null) return null
     const key = JSON.stringify([layer.body ?? null, layer.hair ?? null, layer.height])
     if (entry.doll !== null && entry.dollKey === key) return entry.doll
     if (entry.doll !== null) {
@@ -803,7 +927,12 @@ export const createStudioEngine = (
       entry.doll.dispose()
       entry.materials = []
     }
-    const doll = createStudioDoll({ body: layer.body, hair: layer.hair, height: layer.height })
+    const doll = createStudioDoll({
+      template: dollTemplate,
+      body: layer.body,
+      hair: layer.hair,
+      height: layer.height,
+    })
     entry.doll = doll
     entry.dollKey = key
     entry.fit.add(doll.root)
@@ -813,10 +942,12 @@ export const createStudioEngine = (
 
   const applyDollPose = (entry: LayerEntry, layer: StudioPersonLayer) => {
     const doll = syncDoll(entry, layer)
+    if (doll === null) return
     entry.fit.scale.setScalar(1)
     entry.fit.position.set(0, 0, 0)
     const rotations = toVrmBoneRotations(layer.pose)
     for (const name of boneNames) doll.bones[name].quaternion.copy(rotations[name])
+    applyHandRotations(layer, (name) => doll.allBones.get(name) ?? null, doll.fingerDirections)
     entry.root.updateMatrixWorld(true)
     // 床に着ける（髪は入れない。体のいちばん低い所）
     const box = new Box3()
@@ -853,6 +984,14 @@ export const createStudioEngine = (
       (layer.height * scale) / 1.6,
       (doll.headRadius * scale) / 0.11,
     )
+    const dollPosition = (name: string) => {
+      const bone = doll.allBones.get(name)
+      return bone ? bone.getWorldPosition(new Vector3()) : null
+    }
+    entry.handPoints = [
+      toHandKeypoints("left", dollPosition),
+      toHandKeypoints("right", dollPosition),
+    ]
     entry.extraPoints = layer.hair
       ? toHairExtentPoints(layer.hair).map((point) =>
           doll.hairOrigin.localToWorld(
@@ -877,6 +1016,9 @@ export const createStudioEngine = (
     for (const name of boneNames) {
       vrm.humanoid.getNormalizedBoneNode(name)?.quaternion.copy(rotations[name])
     }
+    const vrmNode = (name: string) =>
+      vrm.humanoid.getNormalizedBoneNode(name as Parameters<typeof vrm.humanoid.getNormalizedBoneNode>[0])
+    applyHandRotations(layer, vrmNode, vrmFingerDirections(vrm))
     vrm.humanoid.update()
     entry.root.updateMatrixWorld(true)
     // 袖など、ボーンに追いかけて動く部分（node constraint）を合わせる。髪の揺れは始めの形に戻す
@@ -888,6 +1030,16 @@ export const createStudioEngine = (
     entry.fit.position.y = -lowest / entry.root.scale.y
     entry.root.updateMatrixWorld(true)
     entry.skeleton = readVrmSkeleton(entry)
+    const vrmPosition = (name: string) => {
+      const node = vrm.humanoid.getRawBoneNode(
+        name as Parameters<typeof vrm.humanoid.getRawBoneNode>[0],
+      )
+      return node ? node.getWorldPosition(new Vector3()) : null
+    }
+    entry.handPoints = [
+      toHandKeypoints("left", vrmPosition),
+      toHandKeypoints("right", vrmPosition),
+    ]
   }
 
   const syncLayers = (next: StudioScene) => {
@@ -927,6 +1079,7 @@ export const createStudioEngine = (
             previous.transform !== layer.transform ||
             previous.body !== layer.body ||
             previous.hair !== layer.hair ||
+            previous.hands !== layer.hands ||
             entry.skeleton === null)
         ) {
           applyPose(entry)
@@ -1064,6 +1217,26 @@ export const createStudioEngine = (
     return result
   }
 
+  /** 手の 21 点を画面へ（人物ごとに左・右） */
+  const projectHands = (
+    target: PerspectiveCamera,
+    width: number,
+    height: number,
+    offsetX = 0,
+    offsetY = 0,
+  ) => {
+    const result: ({ x: number; y: number }[] | null)[] = []
+    for (const entry of generationPeople()) {
+      for (const points of entry.handPoints) {
+        if (points === null) continue
+        const projected = points.map((point) => project(point, target, width, height))
+        if (projected.some((p) => p.isBehind)) continue
+        result.push(projected.map((p) => ({ x: p.x + offsetX, y: p.y + offsetY })))
+      }
+    }
+    return result
+  }
+
   const screenBoxes = () => {
     const boxes = new Map<string, SceneBox>()
     for (const entry of generationPeople()) {
@@ -1111,6 +1284,12 @@ export const createStudioEngine = (
         rect.height,
         projectPeople(outputCamera, rect.width, rect.height, rect.left, rect.top),
         { background: false },
+      )
+      drawOpenposeHands(
+        ctx,
+        rect.width,
+        rect.height,
+        projectHands(outputCamera, rect.width, rect.height, rect.left, rect.top),
       )
       ctx.restore()
       return
@@ -1781,6 +1960,7 @@ export const createStudioEngine = (
       outputCamera.aspect = width / height
       outputCamera.updateProjectionMatrix()
       drawOpenpose(ctx, width, height, projectPeople(outputCamera, width, height))
+      drawOpenposeHands(ctx, width, height, projectHands(outputCamera, width, height))
       outputCamera.aspect = previousAspect
       outputCamera.updateProjectionMatrix()
       return canvas.toDataURL("image/png")

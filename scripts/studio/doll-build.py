@@ -72,7 +72,7 @@ sm.iterations = 3
 bpy.ops.object.modifier_apply(modifier="sm")
 # 一度に間引くと細い三角形が残るので、2 回に分ける（間で三角形を整える）
 dec = obj.modifiers.new("dec", "DECIMATE")
-dec.ratio = 0.08
+dec.ratio = 0.03
 dec.use_symmetry = True
 dec.symmetry_axis = "X"
 bpy.ops.object.modifier_apply(modifier="dec")
@@ -80,21 +80,61 @@ bpy.ops.object.mode_set(mode="EDIT")
 bpy.ops.mesh.select_all(action="SELECT")
 bpy.ops.mesh.beautify_fill()
 bpy.ops.object.mode_set(mode="OBJECT")
+# 2 回目は体だけ間引く（手は指の曲げで伸びるので細かく残す）
+nv1 = len(mesh.vertices)
+co1 = np.empty(nv1 * 3, dtype=np.float32)
+mesh.vertices.foreach_get("co", co1)
+body_group = obj.vertex_groups.new(name="decimate")
+body_idx = np.nonzero(np.abs(co1.reshape(-1, 3)[:, 0]) < 0.7152 + 0.005)[0]
+body_group.add(body_idx.tolist(), 1.0, "REPLACE")
+hand_faces = 0
 dec = obj.modifiers.new("dec", "DECIMATE")
 dec.ratio = TARGET_FACES / len(mesh.polygons)
 dec.use_symmetry = True
 dec.symmetry_axis = "X"
+dec.vertex_group = "decimate"
+# 群れ（体）の点だけ間引く（重み 0 の手はそのまま）
 bpy.ops.object.modifier_apply(modifier="dec")
+obj.vertex_groups.remove(obj.vertex_groups["decimate"])
+nv2 = np.empty(len(mesh.vertices) * 3, dtype=np.float32)
+mesh.vertices.foreach_get("co", nv2)
+print("HAND VERTS", int((np.abs(nv2.reshape(-1, 3)[:, 0]) > 0.72).sum()), "OF", len(mesh.vertices))
+if len(mesh.polygons) > TARGET_FACES * 1.3:
+    # 手が多すぎたら、全体をもう少し
+    dec = obj.modifiers.new("dec", "DECIMATE")
+    dec.ratio = TARGET_FACES / len(mesh.polygons)
+    dec.use_symmetry = True
+    dec.symmetry_axis = "X"
+    bpy.ops.object.modifier_apply(modifier="dec")
 bpy.ops.object.mode_set(mode="EDIT")
 bpy.ops.mesh.select_all(action="SELECT")
 bpy.ops.mesh.beautify_fill()
+bpy.ops.mesh.dissolve_degenerate(threshold=0.0004)
+bpy.ops.mesh.delete_loose()
 bpy.ops.mesh.normals_make_consistent(inside=False)
 bpy.ops.object.mode_set(mode="OBJECT")
+# 体のでこぼこ（間引きの跡）をならす。手・顔は形が細かいので弱く
+n0 = len(mesh.vertices)
+co0 = np.empty(n0 * 3, dtype=np.float32)
+mesh.vertices.foreach_get("co", co0)
+co0 = co0.reshape(-1, 3)
+wrist0 = 0.7152
+smooth_group = obj.vertex_groups.new(name="smooth")
+ax0 = np.abs(co0[:, 0])
+weight0 = np.clip((wrist0 - 0.01 - ax0) / 0.04, 0, 1)
+# 顔（頭の前の下半分）と足の先
+face0 = (co0[:, 2] > 1.38) & (co0[:, 2] < 1.53) & (co0[:, 1] < -0.04)
+weight0[face0] *= 0.3
+for i, w in enumerate(weight0):
+    if w > 0:
+        smooth_group.add([i], float(w), "REPLACE")
 sm = obj.modifiers.new("sm", "LAPLACIANSMOOTH")
-sm.lambda_factor = 0.2
-sm.iterations = 2
+sm.lambda_factor = 0.6
+sm.iterations = 8
 sm.use_volume_preserve = True
+sm.vertex_group = "smooth"
 bpy.ops.object.modifier_apply(modifier="sm")
+obj.vertex_groups.remove(obj.vertex_groups["smooth"])
 for poly in mesh.polygons:
     poly.use_smooth = True
 print("FACES", len(mesh.polygons), "VERTS", len(mesh.vertices))
@@ -224,6 +264,77 @@ W[~np.isfinite(scores)] = 0
 # 指どうし・手と指は重みを混ぜにくく（指の間で隣の指が付いて来ないように）
 W /= W.sum(axis=1, keepdims=True)
 W = smooth_field(W, 10, keep=0.5)
+# 手は指ごとに、指に沿った位置で重みを決める（関節の前後 数 mm でなめらかに移す）。
+# 距離だけで決めて広くならすと、指の曲げが手のひらに漏れたり、付け根が膜のように伸びる
+def smoothstep(e0, e1, x):
+    t = np.clip((x - e0) / (e1 - e0), 0, 1)
+    return t * t * (3 - 2 * t)
+
+
+finger_list = ["Thumb", "Index", "Middle", "Ring", "Little"]
+for side, sgn in (("left", 1), ("right", -1)):
+    rows = np.nonzero((S * sgn > 0) & (np.abs(X) > wrist_x - 0.005))[0]
+    if len(rows) == 0:
+        continue
+    p = P[rows]
+    best = np.full(len(rows), np.inf)
+    choice = np.zeros(len(rows), dtype=int)
+    params = np.zeros(len(rows))
+    seg_info = {}
+    for fi, finger in enumerate(finger_list):
+        parts = ["Metacarpal", "Proximal", "Distal"] if finger == "Thumb" else ["Proximal", "Intermediate", "Distal"]
+        names = [f"{side}{finger}{part}" for part in parts]
+        joints = [BONES[n] for n in names] + [BONES[f"{side}{finger}Tip"]]
+        r = radius_of(names[0])
+        dmin = np.full(len(rows), np.inf)
+        smin_ = np.zeros(len(rows))
+        cum = 0.0
+        cums = [0.0]
+        for k in range(3):
+            a, b = joints[k], joints[k + 1]
+            ab = b - a
+            L = np.linalg.norm(ab)
+            t = ((p - a) @ ab) / (L * L)
+            tc = np.clip(t, 0, 1) if k > 0 else np.clip(t, -10, 1)
+            d = np.linalg.norm(p - (a + np.clip(t, 0, 1)[:, None] * ab), axis=1)
+            sp = cum + tc * L
+            better = d < dmin
+            dmin = np.where(better, d, dmin)
+            smin_ = np.where(better, sp, smin_)
+            cum += L
+            cums.append(cum)
+        score = dmin - r
+        better = score < best
+        best = np.where(better, score, best)
+        choice = np.where(better, fi, choice)
+        params = np.where(better, smin_, params)
+        seg_info[fi] = (names, cums)
+    rw = np.zeros((len(rows), len(DEFORM)))
+    for fi in range(len(finger_list)):
+        sel = choice == fi
+        if not np.any(sel):
+            continue
+        names, cums = seg_info[fi]
+        sp = params[sel]
+        # 付け根: 手 → 1 節目（親指は付け根が手首の近くで、ふくらみごと動くので広く）
+        w0 = 0.014 if fi == 0 else 0.010
+        wf = smoothstep(-w0, w0 * 0.8, sp)
+        w1 = smoothstep(cums[1] - 0.004, cums[1] + 0.004, sp)
+        w2 = smoothstep(cums[2] - 0.0035, cums[2] + 0.0035, sp)
+        idx = [DEFORM.index(n) for n in names]
+        sub = np.zeros((sel.sum(), len(DEFORM)))
+        sub[:, idx[0]] = wf * (1 - w1)
+        sub[:, idx[1]] = wf * w1 * (1 - w2)
+        sub[:, idx[2]] = wf * w1 * w2
+        # 残り（手の側）は、今までの重みの手・前腕の分
+        base = W[rows][sel].copy()
+        finger_cols = [DEFORM.index(n) for n in DEFORM if n.startswith(side) and any(f in n for f in finger_list)]
+        base[:, finger_cols] = 0
+        base /= np.maximum(base.sum(axis=1, keepdims=True), 1e-9)
+        sub += base * (1 - wf)[:, None]
+        rw[sel] = sub
+    W[rows] = rw
+W /= W.sum(axis=1, keepdims=True)
 # 4 つまで
 order = np.argsort(-W, axis=1)
 top = order[:, :4]
@@ -271,11 +382,12 @@ def inflate(amount):
 
 morphs = {}
 # 胸（前へ、少し下へ）
-bust = gs((0.058, 1.168, 0.07), (0.052, 0.048, 0.06)) * front
+bust = gs((0.056, 1.165, 0.07), (0.058, 0.052, 0.07)) * front**0.5
+bust = smooth_field(bust[:, None], 4, keep=0.5)[:, 0]
 morphs["bust"] = (
-    np.array([0, -0.22, 1.0])[None, :] * (0.058 * bust)[:, None]
-    + np.stack([S * 0.012 * bust, np.zeros(n_v), np.zeros(n_v)], 1)
-    + inflate(0.006 * bust)
+    np.array([0, -0.2, 1.0])[None, :] * (0.085 * bust)[:, None]
+    + np.stack([S * 0.006 * bust, np.zeros(n_v), np.zeros(n_v)], 1)
+    + inflate(0.008 * bust)
 )
 
 # 女性寄り: 腰・お尻・太もも、細いウエスト・肩・腕
@@ -340,6 +452,10 @@ yo += inflate(0.008 * gs((0.042, 1.45, 0.055), (0.035, 0.03, 0.03)))
 yo += inflate(-0.005 * gs((0.06, 1.2, 0.07), (0.07, 0.05, 0.04)))
 yo += inflate(0.003 * limb_soft * (np.abs(X) > 0.2))
 morphs["youth"] = yo
+
+# モーフの動きもならす（でこぼこが出ないように）
+for name in morphs:
+    morphs[name] = smooth_field(morphs[name], 3, keep=0.5)
 
 obj.shape_key_add(name="Basis", from_mix=False)
 for name, delta in morphs.items():
