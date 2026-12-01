@@ -21,6 +21,19 @@ type Props = {
 }
 
 /**
+ * ControlNet の画像があるのに、モジュールか重みが未設定（途中の状態）
+ */
+export const isControlNetIncomplete = (
+  config: Pick<
+    GenerationConfigState,
+    "controlNetImageBase64" | "controlNetWeight" | "controlNetModule"
+  >,
+) =>
+  config.controlNetImageBase64 !== null &&
+  config.controlNetImageBase64 !== "" &&
+  (config.controlNetWeight === null || config.controlNetModule === null)
+
+/**
  * 生成を送れない理由
  */
 export type GenerationSubmitBlock = {
@@ -235,10 +248,7 @@ export const findGenerationSubmitBlock = (
     }
   }
 
-  if (
-    config.controlNetImageBase64 !== null &&
-    (config.controlNetWeight === null || config.controlNetModule === null)
-  ) {
+  if (isControlNetIncomplete(config)) {
     return {
       log: { message: "Blocked: ControlNet settings incomplete" },
       toast: msg`ControlNetの画像が設定されていますが、詳細設定が完了していません。画像を消すか、設定を完了して下さい。`,

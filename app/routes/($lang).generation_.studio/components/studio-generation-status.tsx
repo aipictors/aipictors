@@ -36,6 +36,8 @@ export type StudioGenerationStatus = {
   percent: number | null
   /** 生成中の文言 */
   label: string
+  /** 生成中・順番待ちのタスクの数 */
+  activeCount: number
   /** 途中経過の画像 */
   preview: string | null
   /** 生成が終わった時刻（終わったら 1 回だけ値が入る） */
@@ -82,14 +84,14 @@ export function useStudioGenerationStatus(
     pollInterval: isWatching || hasActive ? 3000 : 0,
   })
 
-  const activeTask =
-    (data?.viewer?.imageGenerationTasks ?? []).find(
-      (task) =>
-        !task.imageUrl &&
-        (task.status === "PENDING" ||
-          task.status === "IN_PROGRESS" ||
-          task.status === "RESERVED"),
-    ) ?? null
+  const activeTasks = (data?.viewer?.imageGenerationTasks ?? []).filter(
+    (task) =>
+      !task.imageUrl &&
+      (task.status === "PENDING" ||
+        task.status === "IN_PROGRESS" ||
+        task.status === "RESERVED"),
+  )
+  const activeTask = activeTasks[0] ?? null
   useEffect(() => {
     setHasActive(activeTask !== null)
   }, [activeTask])
@@ -141,6 +143,7 @@ export function useStudioGenerationStatus(
 
   return {
     isGenerating,
+    activeCount: Math.max(activeTasks.length, isGenerating ? 1 : 0),
     percent,
     label,
     preview: progress?.preview ?? null,
@@ -151,11 +154,18 @@ export function useStudioGenerationStatus(
 /**
  * 3D の画面の上に出す、生成中の表示（進み具合・途中経過の絵）
  */
-export function StudioProgressBadge(props: { status: StudioGenerationStatus }) {
+export function StudioProgressBadge(props: {
+  status: StudioGenerationStatus
+  onOpen?: () => void
+}) {
+  const { t } = useLingui()
   if (!props.status.isGenerating) return null
   return (
-    <div
-      className="pointer-events-none absolute top-12 left-1/2 z-20 flex w-60 max-w-[88%] -translate-x-1/2 items-center gap-2 rounded-xl bg-black/75 p-2 text-white shadow-lg"
+    <button
+      type="button"
+      onClick={props.onOpen}
+      title={t`生成履歴を開く`}
+      className="absolute top-16 left-1/2 z-20 flex w-60 max-w-[88%] -translate-x-1/2 items-center gap-2 rounded-xl bg-black/75 p-2 text-left text-white shadow-lg"
       role="status"
       aria-live="polite"
       data-testid="studio-progress-badge"
@@ -173,7 +183,7 @@ export function StudioProgressBadge(props: { status: StudioGenerationStatus }) {
       )}
       <span className="flex min-w-0 flex-1 flex-col gap-1">
         <span className="truncate font-semibold text-xs">
-          {props.status.label}
+          {t`生成中 ${props.status.activeCount}件`}・{props.status.label}
         </span>
         <span className="h-1.5 overflow-hidden rounded-full bg-white/20">
           <span
@@ -190,7 +200,7 @@ export function StudioProgressBadge(props: { status: StudioGenerationStatus }) {
           />
         </span>
       </span>
-    </div>
+    </button>
   )
 }
 
@@ -227,7 +237,7 @@ export function StudioResultCard(props: {
   const url = normalizeGenerativeFileUrl(latest.imageUrl ?? "")
   return (
     <div
-      className="absolute right-2 bottom-2 z-20 flex w-56 flex-col gap-1.5 rounded-xl bg-background p-2 shadow-xl ring-1 ring-border"
+      className="absolute right-2 bottom-20 z-20 flex w-56 flex-col gap-1.5 rounded-xl bg-background p-2 shadow-xl ring-1 ring-border"
       data-testid="studio-result-card"
     >
       <div className="flex items-center justify-between">

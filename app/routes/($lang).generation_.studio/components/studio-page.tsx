@@ -1,6 +1,6 @@
 import type { MessageDescriptor } from "@lingui/core"
 import { useLingui } from "@lingui/react/macro"
-import { Loader2Icon, Redo2Icon, Undo2Icon } from "lucide-react"
+import { Loader2Icon, XIcon } from "lucide-react"
 import {
   useCallback,
   useContext,
@@ -15,6 +15,11 @@ import text from "~/assets/terms.md?raw"
 import { AppLoadingPage } from "~/components/app/app-loading-page"
 import { AuthContext } from "~/contexts/auth-context"
 import { cn } from "~/lib/utils"
+import {
+  findStudioRestoreTarget,
+  takeStudioConfigBackup,
+  type StudioConfigBackup,
+} from "~/routes/($lang).generation_.studio/utils/studio-config-restore"
 import { GenerationSubmissionView } from "~/routes/($lang).generation._index/components/submission-view/generation-submit-view"
 import { useGenerationContext } from "~/routes/($lang).generation._index/hooks/use-generation-context"
 import { useUserModelSelection } from "~/routes/($lang).generation._index/hooks/use-user-model-selection"
@@ -40,7 +45,6 @@ import { setScene3dRegions } from "~/routes/($lang).generation._index/utils/scen
 import { StudioAssetPanel } from "~/routes/($lang).generation_.studio/components/studio-asset-panel"
 import {
   StudioCameraPanel,
-  StudioViewCube,
 } from "~/routes/($lang).generation_.studio/components/studio-camera-panel"
 import {
   StudioDrawingCanvas,
@@ -67,7 +71,12 @@ import {
   SheetHeader,
   SheetTitle,
 } from "~/components/ui/sheet"
-import { StudioBottomBar } from "~/routes/($lang).generation_.studio/components/studio-bottom-bar"
+import {
+  StudioBottomBar,
+  StudioPromptField,
+  StudioRandomButton,
+} from "~/routes/($lang).generation_.studio/components/studio-bottom-bar"
+import { StudioSceneText } from "~/routes/($lang).generation_.studio/components/studio-scene-text"
 import {
   type StudioGizmoTool,
   StudioFloatingToolbar,
@@ -111,7 +120,10 @@ import {
   StudioSideNav,
   StudioSizePanel,
 } from "~/routes/($lang).generation_.studio/components/studio-side-nav"
-import { StudioTopBar } from "~/routes/($lang).generation_.studio/components/studio-top-bar"
+import {
+  StudioModelButton,
+  StudioTopBar,
+} from "~/routes/($lang).generation_.studio/components/studio-top-bar"
 import { StudioLayerDetail } from "~/routes/($lang).generation_.studio/components/studio-layer-detail"
 import { StudioLayerPanel } from "~/routes/($lang).generation_.studio/components/studio-layer-panel"
 import {
@@ -155,6 +167,7 @@ import {
   findStudioControlNetOutput,
   findStudioGuideOutput,
   isDepthLayer,
+  splitPromptTags,
   type StudioGuideMode as StudioGuideModeValue,
   toStudioPrompt,
 } from "~/routes/($lang).generation_.studio/utils/studio-generation"
@@ -285,6 +298,10 @@ const clampDegrees = (value: number) => Math.max(-180, Math.min(180, value))
 function StudioWorkspace() {
   const { t, i18n } = useLingui()
   const context = useGenerationContext()
+  // スタジオが生成のたびに書き換える生成設定の控え（離れるときにテキスト版の状態へ戻す）
+  const contextRef = useRef(context)
+  contextRef.current = context
+  const configBackupRef = useRef<StudioConfigBackup | null>(null)
   const authContext = useContext(AuthContext)
   const userModelSelection = useUserModelSelection()
   const isDesktop = useMediaQuery("(min-width: 768px)")
@@ -331,8 +348,9 @@ function StudioWorkspace() {
   const [previews, setPreviews] = useState<StudioPreviews>(emptyPreviews)
   const [sheetTab, setSheetTab] = useState<StudioSheetTab>("character")
   const [sheetHeight, setSheetHeight] = useState<StudioSheetHeight>("collapsed")
+  const lastHandleTapRef = useRef(0)
   /** PC の左のメニューで開いている項目（null で閉じる） */
-  const [section, setSection] = useState<StudioSection | null>("character")
+  const [section, setSection] = useState<StudioSection | null>(null)
   const [weight, setWeight] = useLocalStorage("generation-studio-weight", 1)
   const [guideMode, setGuideMode] = useLocalStorage<StudioGuideModeValue>(
     "generation-studio-guide-mode",
@@ -518,23 +536,24 @@ function StudioWorkspace() {
               isTransient: true,
             }),
           onSelectJoint: (_id, nextJoint) => setJoint(nextJoint),
-          // 手首・足首などのハンドルをタップしたら、その人物の手・足・ポーズの設定を開く
+          // 手首のハンドルをダブルタップしたときだけ手の編集を開く（1 回のタップでは何も開かない）
           onTapHandle: (_id, tapped) => {
-            // 手首のハンドルは手の編集へ
-            if (tapped.endsWith("LowerArm")) {
-              if (!isDesktopRef.current) {
-                setSheetTab("detail")
-                setSheetHeight("full")
-              }
-              window.setTimeout(
-                () => window.dispatchEvent(new Event("studio:open-hands")),
-                120,
-              )
+            if (!tapped.endsWith("LowerArm")) return
+            const now = Date.now()
+            if (now - lastHandleTapRef.current > 450) {
+              lastHandleTapRef.current = now
               return
             }
-            if (isDesktopRef.current) return
-            setSheetTab("detail")
-            setSheetHeight("full")
+            lastHandleTapRef.current = 0
+            if (isDesktopRef.current) setSection("detail")
+            else {
+              setSheetTab("detail")
+              setSheetHeight("half")
+            }
+            window.setTimeout(
+              () => window.dispatchEvent(new Event("studio:open-hands")),
+              120,
+            )
           },
           onMoveHairPoint: (id, tuftId, index, point, isEnd) => {
             update(
@@ -834,10 +853,7 @@ function StudioWorkspace() {
       ),
     )
     setTool("translate")
-    if (!isDesktop) {
-      setSheetTab("detail")
-      setSheetHeight("half")
-    }
+    if (!isDesktop) setSheetHeight("collapsed")
   }
 
   const addObject = (objectId: string) => {
@@ -1005,9 +1021,10 @@ function StudioWorkspace() {
       }
       if (!isMod && event.key.toLowerCase() === "h" && selected?.kind === "person") {
         event.preventDefault()
-        if (!isDesktop) {
+        if (isDesktop) setSection("detail")
+        else {
           setSheetTab("detail")
-          setSheetHeight("full")
+          setSheetHeight("half")
         }
         window.setTimeout(
           () => window.dispatchEvent(new Event("studio:open-hands")),
@@ -1051,6 +1068,12 @@ function StudioWorkspace() {
   useEffect(() => {
     const onSent = (event: Event) => {
       const detail = (event as CustomEvent<{ nanoids?: string[] }>).detail
+      if (detail?.nanoids?.length) {
+        setRequestedAt(Date.now())
+        toast(t`生成を始めます`, {
+          action: { label: t`履歴を見る`, onClick: () => setIsHistoryOpen(true) },
+        })
+      }
       const capture = captureRef.current
       if (!capture || !detail?.nanoids?.length) return
       if (Date.now() - capture.at > 5 * 60_000) return
@@ -1124,7 +1147,11 @@ function StudioWorkspace() {
     const promptResult = toStudioPrompt({
       people: orderedPeople,
       boxes: orderedPeople.map((person) => boxes.get(person.id) ?? null),
-      sceneTags: findSceneTags(scene),
+      sceneTags: [
+        ...splitPromptTags(scene.sceneText ?? ""),
+        ...findSceneTags(scene),
+        ...splitPromptTags(scene.noteText ?? ""),
+      ],
       isBreakSupported,
     })
     const angle = engine.findCameraAngle(
@@ -1137,6 +1164,9 @@ function StudioWorkspace() {
       mode: guideMode,
       hasDepthLayer: scene.layers.some(isDepthLayer),
     })
+    if (configBackupRef.current === null) {
+      configBackupRef.current = takeStudioConfigBackup(context.config)
+    }
     let image: string | null = null
     if (guide.main === "pose") {
       image = engine.renderPoseImage(size.width, size.height)
@@ -1197,6 +1227,13 @@ function StudioWorkspace() {
     if (promptResult.addition === "") localStorage.removeItem(addedPromptKey)
     else localStorage.setItem(addedPromptKey, promptResult.addition)
     context.updatePrompt(prompt)
+    // 日本語の文章（シーン・補足）があるときは、生成画面の「日本語で生成」と同じ仕組み（サーバー側で英語タグに変換）を使う
+    if (
+      /[^\u0000-\u007f]/.test(`${scene.sceneText ?? ""}${scene.noteText ?? ""}`) &&
+      context.config.languageUsedForPrompt !== "jp"
+    ) {
+      context.changeLanguageUsedForPrompt("jp")
+    }
     // 履歴から「シーンを開く」ために、シーンと小さいサムネを控えておく（失敗しても生成は続ける）
     try {
       const thumbWidth = 320
@@ -1218,6 +1255,29 @@ function StudioWorkspace() {
     setPendingSubmit({ prompt, image })
   }
 
+  // スタジオを離れるときは、スタジオが入れた ControlNet・プロンプトをテキスト版の状態に戻す
+  useEffect(() => {
+    return () => {
+      const backup = configBackupRef.current
+      if (backup === null) return
+      configBackupRef.current = null
+      const target = findStudioRestoreTarget(backup)
+      const current = contextRef.current
+      current.changeControlNetModuleAndModelAndImage(
+        target.controlNetModel,
+        target.controlNetModule,
+        target.controlNetImageBase64,
+        target.controlNetMaskImageBase64,
+        target.controlNetWeight,
+        target.controlNetGuidanceEnd,
+      )
+      current.changeControlNetEnabled(target.controlNetEnabled === true)
+      current.changeI2iImageBase64(target.i2iImageBase64)
+      current.updatePrompt(target.promptText)
+      localStorage.removeItem(addedPromptKey)
+    }
+  }, [])
+
   // 設定が画面に反映されてから、生成ボタン（生成画面と同じ仕組み）を押す
   useEffect(() => {
     if (pendingSubmit === null) return
@@ -1229,7 +1289,8 @@ function StudioWorkspace() {
       return
     }
     setPendingSubmit(null)
-    const timer = window.setTimeout(() => {
+    // setPendingSubmit(null) で再描画されても、このタイマーは止めない（止めると生成が始まらず、ボタンが押せないままになる）
+    window.setTimeout(() => {
       setIsGenerating(false)
       const button = submitTarget?.querySelector<HTMLButtonElement>("button")
       if (!button) {
@@ -1241,15 +1302,25 @@ function StudioWorkspace() {
         return
       }
       button.click()
-      if (authContext.isLoggedIn) setRequestedAt(Date.now())
+      // 実際にタスクが作られたときの知らせ・進み具合は generation:task-sent / task-requested で出す（コイン不足などで止まったときは出さない）
     }, 50)
-    return () => window.clearTimeout(timer)
   }, [
     pendingSubmit,
     context.config.promptText,
     context.config.controlNetImageBase64,
     submitTarget,
   ])
+
+  // 設定が反映されないまま 5 秒たったら、押せない状態に戻して知らせる
+  useEffect(() => {
+    if (pendingSubmit === null) return
+    const timer = window.setTimeout(() => {
+      setPendingSubmit(null)
+      setIsGenerating(false)
+      toast(t`生成の準備ができませんでした。もう一度お試しください。`)
+    }, 5000)
+    return () => window.clearTimeout(timer)
+  }, [pendingSubmit])
 
   // ---------- おまかせ ----------
 
@@ -1313,28 +1384,36 @@ function StudioWorkspace() {
     anchorUpdateRef.current()
   })
 
-  // スマホ: 人物・物を選んだら設定のシートを開く。選択を外したら閉じる
-  const previousSelectedRef = useRef<string | null>(scene.selectedId)
+  // スマホ: 選んでもシートは開かない（浮かぶバーの「詳細」を押したときだけ開く）。選択を外したら「選択中」タブを戻す
   useEffect(() => {
-    if (isDesktop) return
-    const previous = previousSelectedRef.current
-    previousSelectedRef.current = scene.selectedId
-    if (previous === scene.selectedId) return
-    if (scene.selectedId !== null && selected?.kind === "person") {
-      setSheetTab("detail")
-      if (sheetHeight === "collapsed") setSheetHeight("half")
-    } else if (scene.selectedId === null && sheetTab === "detail") {
+    if (scene.selectedId !== null) return
+    if (isDesktop) {
+      if (section === "detail") setSection(null)
+      return
+    }
+    if (sheetTab === "detail") {
       setSheetTab("character")
       setSheetHeight("collapsed")
     }
-  }, [isDesktop, scene.selectedId, selected?.kind, sheetHeight, sheetTab])
+  }, [isDesktop, scene.selectedId, sheetTab, section])
 
   // ---------- 画面 ----------
 
   const openDetail = () => {
-    if (isDesktop) return
+    if (isDesktop) {
+      setSection("detail")
+      return
+    }
     setSheetTab("detail")
-    setSheetHeight("full")
+    setSheetHeight((current) => (current === "collapsed" ? "half" : current))
+  }
+
+  const openHandsFromBar = () => {
+    openDetail()
+    window.setTimeout(
+      () => window.dispatchEvent(new Event("studio:open-hands")),
+      120,
+    )
   }
 
   const jointDetail = (layer: StudioLayer) => (
@@ -1413,7 +1492,7 @@ function StudioWorkspace() {
       selectedId={scene.selectedId}
       onSelect={(id) => {
         select(id)
-        if (!isDesktop) setSheetTab("detail")
+        if (!isDesktop) openDetail()
       }}
       onToggleVisible={(id) =>
         changeLayer(id, (layer) => ({ ...layer, isVisible: !layer.isVisible }))
@@ -1546,7 +1625,7 @@ function StudioWorkspace() {
   }
 
   const viewport = (
-    <div className="relative min-h-0 flex-1 overflow-hidden bg-[#1f2430]">
+    <div className="absolute inset-0 overflow-hidden bg-[#1b1d24]">
       {/* 背景（色・画像）は 3D の画面の後ろ */}
       {background?.kind === "background" &&
         background.isVisible &&
@@ -1605,13 +1684,13 @@ function StudioWorkspace() {
       )}
       {/* 生成する画像の枠（外を暗くする） */}
       <div
-        className="pointer-events-none absolute rounded-sm border border-white/70"
+        className="pointer-events-none absolute rounded-sm border border-white/25"
         style={{
           left: frame.left,
           top: frame.top,
           width: frame.width,
           height: frame.height,
-          boxShadow: "0 0 0 9999px rgba(10, 12, 18, 0.45)",
+          boxShadow: "0 0 0 9999px rgba(10, 12, 18, 0.3)",
         }}
       />
       {isDrawingTool && (
@@ -1624,52 +1703,34 @@ function StudioWorkspace() {
           onStroke={addStroke}
         />
       )}
-      {/* 見た目・ポーズ・奥行きの切り替え（生成に渡す画像を確かめる） */}
-      <div className="absolute top-2 left-2 flex rounded-full bg-black/55 p-0.5 text-[11px] text-white">
-        {(["model", "pose", "depth"] as const).map((mode) => (
+      {selected !== null && isDesktop && (
+        <div
+          className="absolute top-2 left-1/2 z-10 flex max-w-[60%] -translate-x-1/2 items-center gap-1.5 rounded-full bg-fuchsia-600/90 py-0.5 pr-0.5 pl-3 text-white text-xs shadow"
+          data-testid="studio-selection-label"
+        >
+          <span className="truncate font-semibold">
+            {t`選択中`}: {selected.name}
+          </span>
           <button
-            key={mode}
             type="button"
-            onClick={() => setViewMode(mode)}
-            className={cn(
-              "h-7 rounded-full px-2.5",
-              viewMode === mode
-                ? "bg-white text-neutral-900"
-                : "hover:bg-white/15",
-            )}
+            onClick={() => select(null)}
+            className="flex h-11 shrink-0 items-center gap-1 rounded-full bg-white/20 px-3 hover:bg-white/30"
+            data-testid="studio-deselect-desktop"
           >
-            {viewModeLabels[mode]}
+            <XIcon className="size-4" />
+            {t`選択を外す`}
           </button>
-        ))}
-      </div>
-      <div className="pointer-events-none absolute top-2 right-2 flex flex-col items-end gap-2">
-        <div className="pointer-events-auto">
-          <StudioViewCube
-            camera={scene.camera}
-            onChange={(camera) => changeCamera(camera)}
-          />
         </div>
-        <span className="rounded-md bg-black/50 px-2 py-0.5 text-[11px] text-white tabular-nums">
-          {Math.round(24 / (2 * Math.tan((scene.camera.fov * Math.PI) / 360)))}
-          mm ・ {size.width}×{size.height}
-        </span>
-      </div>
-      <StudioCameraControls
-        camera={scene.camera}
-        onChange={(camera) => changeCamera(camera)}
-        onFit={fitCamera}
-        isCompact={!isDesktop}
-        focus={(() => {
-          if (selected?.kind !== "person") return null
-          const p = selected.transform.position
-          return { x: p.x, y: p.y + selected.height * 0.55, z: p.z }
-        })()}
-      />
+      )}
       {isFloatingVisible && anchor !== null && selected !== null && (
         <StudioFloatingToolbar
           anchor={anchor}
           bounds={anchor}
           isCompact={!isDesktop}
+          name={selected.name}
+          onOpenHands={selected.kind === "person" ? openHandsFromBar : undefined}
+          onOpenDetail={openDetail}
+          onDeselect={() => select(null)}
           tool={floatingTool}
           onChangeTool={changeTool}
           onDuplicate={() =>
@@ -1685,9 +1746,36 @@ function StudioWorkspace() {
               isVisible: !layer.isVisible,
             }))
           }
+          isBubbleHidden={
+            scene.isBubbleHidden === true ||
+            (selected.kind === "person" && selected.isBubbleClosed === true)
+          }
+          onToggleBubble={() =>
+            update((current) => {
+              const isHidden =
+                current.isBubbleHidden === true ||
+                (selected.kind === "person" && selected.isBubbleClosed === true)
+              return {
+                ...updateLayer(current, selected.id, (layer) =>
+                  layer.kind === "person"
+                    ? { ...layer, isBubbleClosed: false }
+                    : layer,
+                ),
+                isBubbleHidden: !isHidden,
+              }
+            })
+          }
           bubble={
-            selected.kind === "person"
+            selected.kind === "person" &&
+            !isDesktop &&
+            selected.isBubbleClosed !== true
               ? {
+                  onClose: () =>
+                    changeLayer(selected.id, (layer) =>
+                      layer.kind === "person"
+                        ? { ...layer, isBubbleClosed: true }
+                        : layer,
+                    ),
                   prompt: selected.prompt,
                   onChangePrompt: (prompt, mergeKey) =>
                     changeLayer(
@@ -1702,7 +1790,7 @@ function StudioWorkspace() {
         />
       )}
       {(loadingCount > 0 || !isEngineReady) && !loadError && (
-        <div className="pointer-events-none absolute bottom-3 left-1/2 flex -translate-x-1/2 items-center gap-1.5 rounded-full bg-black/60 px-3 py-1 text-white text-xs">
+        <div className="pointer-events-none absolute bottom-20 left-1/2 flex -translate-x-1/2 items-center gap-1.5 rounded-full bg-black/60 px-3 py-1 text-white text-xs">
           <Loader2Icon className="size-3.5 animate-spin" />
           {t`3D の素材を読み込んでいます`}
         </div>
@@ -1713,7 +1801,7 @@ function StudioWorkspace() {
         </div>
       )}
       {tool === "pose" && (
-        <div className="absolute bottom-3 left-1/2 flex -translate-x-1/2 items-center gap-2 rounded-full bg-black/70 py-1 pr-1 pl-3 text-white text-xs">
+        <div className="absolute bottom-20 left-1/2 flex -translate-x-1/2 items-center gap-2 rounded-full bg-black/70 py-1 pr-1 pl-3 text-white text-xs">
           {t`手足（白い点）をドラッグして曲げます`}
           <button
             type="button"
@@ -1724,55 +1812,10 @@ function StudioWorkspace() {
           </button>
         </div>
       )}
-      {!isDesktop && (
-        <div className="absolute top-12 left-2 z-10 flex gap-1">
-          <button
-            type="button"
-            onClick={undo}
-            disabled={history.past.length === 0}
-            aria-label={t`元に戻す`}
-            data-testid="studio-float-undo"
-            className="flex size-10 items-center justify-center rounded-full bg-black/60 text-white disabled:opacity-30"
-          >
-            <Undo2Icon className="size-5" />
-          </button>
-          <button
-            type="button"
-            onClick={redo}
-            disabled={history.future.length === 0}
-            aria-label={t`やり直す`}
-            data-testid="studio-float-redo"
-            className="flex size-10 items-center justify-center rounded-full bg-black/60 text-white disabled:opacity-30"
-          >
-            <Redo2Icon className="size-5" />
-          </button>
-        </div>
-      )}
-      {selected !== null && (
-        <div
-          className="absolute top-2 left-1/2 z-10 flex max-w-[60%] -translate-x-1/2 items-center gap-1.5 rounded-full bg-fuchsia-600/90 px-3 py-1 text-white text-xs shadow"
-          data-testid="studio-selection-label"
-        >
-          <span className="truncate font-semibold">
-            {t`選択中`}: {selected.name}
-          </span>
-          <button
-            type="button"
-            onClick={() => {
-              if (isDesktop) setSection("layers")
-              else {
-                setSheetTab("layers")
-                setSheetHeight("half")
-              }
-            }}
-            className="shrink-0 rounded-full bg-white/20 px-2 py-0.5 hover:bg-white/30"
-            title={t`重なって選べないときは、レイヤー一覧から選べます`}
-          >
-            {t`一覧`}
-          </button>
-        </div>
-      )}
-      <StudioProgressBadge status={generationStatus} />
+      <StudioProgressBadge
+        status={generationStatus}
+        onOpen={() => setIsHistoryOpen(true)}
+      />
       <StudioResultCard
         finishedAt={generationStatus.finishedAt}
         onOpenHistory={() => setIsHistoryOpen(true)}
@@ -2017,33 +2060,104 @@ function StudioWorkspace() {
   )
 
   const sectionTitles: Record<StudioSection, string> = {
-    scene: t`シーンのテンプレート`,
     character: t`キャラを追加`,
     object: t`オブジェクトを追加`,
+    scene: t`シーン・背景`,
+    camera: t`カメラ`,
     draw: t`描く`,
     layers: t`レイヤー`,
-    size: t`画像サイズ`,
+    detail: selected ? selected.name : t`選んだものの設定`,
     settings: t`設定`,
   }
 
+  const viewModeSwitch = (
+    <div className="flex rounded-full bg-muted p-0.5 text-xs">
+      {(["model", "pose", "depth"] as const).map((mode) => (
+        <button
+          key={mode}
+          type="button"
+          onClick={() => setViewMode(mode)}
+          className={cn(
+            "h-9 flex-1 rounded-full px-3",
+            viewMode === mode
+              ? "bg-violet-500 text-white"
+              : "text-muted-foreground hover:bg-background/60",
+          )}
+        >
+          {viewModeLabels[mode]}
+        </button>
+      ))}
+    </div>
+  )
+
   const sectionContent = (item: StudioSection) => {
     switch (item) {
-      case "scene":
-        return assetPanel("scene")
       case "character":
         return assetPanel("person")
       case "object":
         return assetPanel("object")
+      case "scene":
+        return (
+          <div className="space-y-3">
+            {sceneTextBox}
+            <StudioPromptField />
+            {assetPanel("scene")}
+          </div>
+        )
+      case "camera":
+        return (
+          <StudioCameraControls
+            asPanel
+            camera={scene.camera}
+            onChange={(camera) => changeCamera(camera)}
+            onFit={fitCamera}
+            isCompact={!isDesktop}
+            focus={(() => {
+              if (selected?.kind !== "person") return null
+              const p = selected.transform.position
+              return { x: p.x, y: p.y + selected.height * 0.55, z: p.z }
+            })()}
+          />
+        )
       case "draw":
         return drawPanel
       case "layers":
         return layerPanel
-      case "size":
-        return <StudioSizePanel />
+      case "detail":
+        return detail
       case "settings":
-        return settingsPanel
+        return (
+          <div className="space-y-6">
+            {viewModeSwitch}
+            <StudioRandomButton onRandom={() => setIsRandomOpen(true)} />
+            <StudioModelButton className="w-full max-w-none" />
+            <section className="space-y-2">
+              <h3 className="font-semibold text-sm">{t`構図の守り方`}</h3>
+              {guidePanel}
+            </section>
+            <section className="space-y-2">
+              <h3 className="font-semibold text-sm">{t`画像サイズ`}</h3>
+              <StudioSizePanel />
+            </section>
+            {settingsPanel}
+          </div>
+        )
     }
   }
+
+  const sceneTextBox = (
+    <StudioSceneText
+      isFlat
+      isCompact={!isDesktop}
+      sceneText={scene.sceneText ?? ""}
+      noteText={scene.noteText ?? ""}
+      onChange={(patch) =>
+        update((current) => ({ ...current, ...patch }), {
+          mergeKey: "scene-text",
+        })
+      }
+    />
+  )
 
   const bottomBar = (
     <StudioBottomBar
@@ -2054,107 +2168,94 @@ function StudioWorkspace() {
       requestedAt={requestedAt}
       status={generationStatus}
       isLoggedOut={authContext.isNotLoggedIn}
+      canUndo={history.past.length > 0}
+      canRedo={history.future.length > 0}
+      onUndo={undo}
+      onRedo={redo}
     />
   )
 
-  if (isDesktop) {
-    return (
-      <div className="flex h-dvh flex-col bg-background">
-        {topBar}
-        <div className="flex min-h-0 flex-1">
-          <StudioSideNav
-            section={section}
-            onChange={setSection}
-            layerCount={scene.layers.length}
-          />
-          {section !== null && (
-            <aside
-              className="flex w-72 shrink-0 flex-col border-r"
-              data-testid="studio-side-panel"
-            >
-              <h2 className="shrink-0 px-3 pt-3 pb-2 font-semibold text-sm">
-                {sectionTitles[section]}
-              </h2>
-              <div className="min-h-0 flex-1 overflow-y-auto px-3 pb-3">
-                {sectionContent(section)}
-              </div>
-            </aside>
-          )}
-          <main className="flex min-w-0 flex-1 flex-col">
-            <div className="relative flex min-h-0 flex-1">{viewport}</div>
-            {bottomBar}
-          </main>
-          <aside
-            className="flex w-80 shrink-0 flex-col border-l xl:w-96"
-            data-testid="studio-property-panel"
-          >
-            <div className="min-h-0 flex-1 overflow-y-auto p-3">
-              <h2 className="mb-3 flex items-center justify-between gap-2 font-semibold text-sm">
-                <span className="truncate">
-                  {selected ? selected.name : t`選んだものの設定`}
-                </span>
-              </h2>
-              {detail}
-              <div className="mt-6 border-t pt-4">
-                <h2 className="mb-3 font-semibold text-sm">{t`構図の守り方`}</h2>
-                {guidePanel}
-              </div>
-            </div>
-          </aside>
-        </div>
-        {hiddenSubmission}
-        {dialogs}
-      </div>
-    )
-  }
+  const isSheetOpen = sheetHeight !== "collapsed"
+  const railSection = isDesktop ? section : isSheetOpen ? sheetTab : null
+  const rail = (
+    <StudioSideNav
+      section={railSection}
+      onChange={(next) => {
+        if (isDesktop) {
+          setSection(next)
+          return
+        }
+        if (next === null || (next === sheetTab && isSheetOpen)) {
+          setSheetHeight("collapsed")
+          return
+        }
+        setSheetTab(next)
+        if (!isSheetOpen) setSheetHeight("half")
+      }}
+      layerCount={scene.layers.length}
+      hasSelection={selected !== null}
+      isCompact={!isDesktop}
+    />
+  )
 
   const sheetOffset =
-    sheetHeight === "collapsed"
-      ? "calc(4.25rem + env(safe-area-inset-bottom) + 0.5rem)"
+    isDesktop || sheetHeight === "collapsed"
+      ? "calc(0.75rem + env(safe-area-inset-bottom))"
       : sheetHeight === "half"
-        ? "calc(46dvh + env(safe-area-inset-bottom) + 0.5rem)"
-        : null
+        ? "calc(40dvh + env(safe-area-inset-bottom) + 0.75rem)"
+        : "calc(86dvh + env(safe-area-inset-bottom) + 0.75rem)"
+
+  const stage = (
+    <div className="relative min-h-0 flex-1 overflow-hidden">
+      {viewport}
+      {topBar}
+      {rail}
+      {isDesktop && section !== null && (
+        <aside
+          className="absolute top-16 bottom-20 left-[3.75rem] z-10 flex w-80 flex-col rounded-2xl bg-background/90 shadow-xl ring-1 ring-white/10 backdrop-blur-md xl:w-96"
+          data-testid="studio-side-panel"
+        >
+          <div className="flex shrink-0 items-center justify-between px-4 pt-3 pb-2">
+            <h2 className="truncate font-semibold text-sm">
+              {sectionTitles[section]}
+            </h2>
+            <button
+              type="button"
+              onClick={() => setSection(null)}
+              aria-label={t`閉じる`}
+              className="-mr-1 flex size-8 items-center justify-center rounded-full text-muted-foreground hover:bg-muted"
+            >
+              <XIcon className="size-4" />
+            </button>
+          </div>
+          <div className="min-h-0 flex-1 overflow-y-auto px-4 pb-4">
+            {sectionContent(section)}
+          </div>
+        </aside>
+      )}
+      <div
+        className="pointer-events-none absolute inset-x-2 z-30"
+        style={{ bottom: sheetOffset }}
+      >
+        {bottomBar}
+      </div>
+    </div>
+  )
 
   return (
     <div className="fixed inset-0 flex flex-col bg-background">
-      {topBar}
-      <div className="relative flex min-h-0 flex-1 flex-col">{viewport}</div>
-      {/* 浮かせた生成のバー（シートの上） */}
-      {sheetOffset !== null && (
-        <div className="fixed inset-x-2 z-50" style={{ bottom: sheetOffset }}>
-          {bottomBar}
-        </div>
+      {stage}
+      {!isDesktop && (
+        <StudioMobileSheet
+          tab={sheetTab}
+          height={sheetHeight}
+          onChangeTab={setSheetTab}
+          onChangeHeight={setSheetHeight}
+          title={sectionTitles[sheetTab]}
+        >
+          {sectionContent(sheetTab)}
+        </StudioMobileSheet>
       )}
-      <StudioMobileSheet
-        tab={sheetTab}
-        height={sheetHeight}
-        onChangeTab={setSheetTab}
-        onChangeHeight={setSheetHeight}
-        hasSelection={selected !== null}
-      >
-        {sheetTab === "detail" && detail}
-        {sheetTab === "scene" && assetPanel("scene")}
-        {sheetTab === "character" && assetPanel("person")}
-        {sheetTab === "object" && assetPanel("object")}
-        {sheetTab === "layers" && layerPanel}
-        {sheetTab === "settings" && (
-          <div className="space-y-6">
-            <section className="space-y-2">
-              <h3 className="font-semibold text-sm">{t`構図の守り方`}</h3>
-              {guidePanel}
-            </section>
-            <section className="space-y-2">
-              <h3 className="font-semibold text-sm">{t`画像サイズ`}</h3>
-              <StudioSizePanel />
-            </section>
-            <section className="space-y-2">
-              <h3 className="font-semibold text-sm">{t`描く`}</h3>
-              {drawPanel}
-            </section>
-            {settingsPanel}
-          </div>
-        )}
-      </StudioMobileSheet>
       {hiddenSubmission}
       {dialogs}
     </div>

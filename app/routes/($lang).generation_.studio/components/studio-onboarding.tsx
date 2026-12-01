@@ -20,19 +20,17 @@ export function StudioOnboarding(props: { isCompact?: boolean }) {
     {
       icon: <UserRoundPlusIcon className="size-7" />,
       title: t`1. キャラを置く`,
-      text: props.isCompact
-        ? t`下の「キャラ」からデッサン人形を選ぶと、その場に置かれます`
-        : t`左の「キャラ」からデッサン人形を選ぶと、その場に置かれます`,
+      text: t`左の縦のバーの「キャラ」からデッサン人形を選ぶと、その場に置かれます`,
     },
     {
       icon: <span className="text-2xl">🧍</span>,
       title: t`2. ポーズを選ぶ`,
-      text: t`置いた人をタップすると、ポーズ・手・表情のプリセットが出ます。頭の上の吹き出しに見た目を書けます`,
+      text: t`置いた人をタップして「詳細」を開くと、ポーズ・手・表情が選べます`,
     },
     {
       icon: <SparklesIcon className="size-7" />,
       title: t`3. 生成する`,
-      text: t`「この構図で生成」を押すと、このポーズと構図で絵ができます。迷ったら「おまかせ」も`,
+      text: t`下の「生成」を押すと、このポーズと構図で絵ができます。迷ったら設定の「おまかせ」も`,
     },
   ]
   const current = steps[step]

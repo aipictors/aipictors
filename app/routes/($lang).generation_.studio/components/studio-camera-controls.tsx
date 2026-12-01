@@ -8,9 +8,10 @@ import {
   PlusIcon,
   RotateCcwIcon,
   ScanIcon,
+  VideoIcon,
   XIcon,
 } from "lucide-react"
-import { useRef } from "react"
+import { useRef, useState } from "react"
 import { useLocalStorage } from "usehooks-ts"
 import { cn } from "~/lib/utils"
 import {
@@ -23,6 +24,8 @@ type Props = {
   onChange: (camera: Partial<StudioCamera>) => void
   onFit: () => void
   isCompact?: boolean
+  /** パネルの中に置く（開閉ボタン・ヒントなし、位置は固定しない） */
+  asPanel?: boolean
   /** 回る中心（選択中の人物。なければ今の注視点のまま） */
   focus?: { x: number; y: number; z: number } | null
 }
@@ -175,6 +178,7 @@ const quickPresets: { id: string; camera: Partial<StudioCamera> }[] = [
  */
 export function StudioCameraControls(props: Props) {
   const { t } = useLingui()
+  const [isOpen, setIsOpen] = useState(false)
   const [isHintClosed, setIsHintClosed] = useLocalStorage(
     "generation-studio-camera-hint",
     false,
@@ -182,7 +186,7 @@ export function StudioCameraControls(props: Props) {
   const { camera } = props
   const button =
     "flex items-center justify-center rounded-full bg-black/55 text-white backdrop-blur hover:bg-black/75 active:bg-black/85"
-  const size = props.isCompact ? "size-10" : "size-9"
+  const size = props.isCompact ? "size-11" : "size-9"
   const rotate = (delta: number) =>
     props.onChange({
       azimuth: normalize(camera.azimuth + delta),
@@ -205,15 +209,32 @@ export function StudioCameraControls(props: Props) {
     high: t`俯瞰`,
   }
 
+  if (!props.asPanel && props.isCompact && !isOpen) {
+    return (
+      <button
+        type="button"
+        onClick={() => setIsOpen(true)}
+        aria-label={t`カメラの操作を開く`}
+        title={t`カメラの操作を開く`}
+        data-testid="studio-camera-toggle"
+        className="absolute bottom-36 left-2 z-10 flex size-11 items-center justify-center rounded-full bg-black/60 text-white backdrop-blur active:bg-black/80"
+      >
+        <VideoIcon className="size-5" />
+      </button>
+    )
+  }
+
   return (
     <div
       className={cn(
-        "pointer-events-none absolute left-2 z-10 flex flex-col items-start gap-1.5",
-        props.isCompact ? "bottom-16" : "bottom-2",
+        "flex flex-col items-start gap-2",
+        !props.asPanel &&
+          "pointer-events-none absolute left-2 z-10 gap-1.5",
+        !props.asPanel && (props.isCompact ? "bottom-36" : "bottom-2"),
       )}
       data-testid="studio-camera-controls"
     >
-      {!isHintClosed && (
+      {!props.asPanel && !isHintClosed && !props.isCompact && (
         <div className="pointer-events-auto flex max-w-64 items-start gap-1.5 rounded-lg bg-black/70 px-2.5 py-1.5 text-[11px] text-white leading-snug">
           <span>
             {props.isCompact
@@ -229,6 +250,16 @@ export function StudioCameraControls(props: Props) {
             <XIcon className="size-3" />
           </button>
         </div>
+      )}
+      {!props.asPanel && props.isCompact && (
+        <button
+          type="button"
+          onClick={() => setIsOpen(false)}
+          aria-label={t`カメラの操作をたたむ`}
+          className="pointer-events-auto flex size-11 items-center justify-center rounded-full bg-black/60 text-white backdrop-blur"
+        >
+          <XIcon className="size-5" />
+        </button>
       )}
       <div className="pointer-events-auto flex flex-wrap items-center gap-2">
         <StudioAzimuthDial
@@ -273,7 +304,10 @@ export function StudioCameraControls(props: Props) {
             key={preset.id}
             type="button"
             onClick={() => props.onChange(preset.camera)}
-            className="h-7 rounded-full bg-black/55 px-2.5 text-[11px] text-white backdrop-blur hover:bg-black/75"
+            className={cn(
+              "rounded-full bg-black/55 px-3 text-[11px] text-white backdrop-blur hover:bg-black/75",
+              props.isCompact ? "h-11" : "h-7",
+            )}
             data-testid={`studio-camera-${preset.id}`}
           >
             {presetLabels[preset.id]}

@@ -1,5 +1,6 @@
 import { useLingui } from "@lingui/react/macro"
 import {
+  ArrowLeftIcon,
   ChevronDownIcon,
   CoinsIcon,
   HistoryIcon,
@@ -49,15 +50,14 @@ export function StudioCoinChip(props: { isCompact?: boolean }) {
       <LoginDialogButton
         label={t`ログイン`}
         variant="outline"
-        className={props.isCompact ? "h-9 px-3 text-xs" : "h-10 px-3 text-sm"}
+        className="h-10 max-[400px]:h-9 rounded-full border-white/10 bg-neutral-900/70 px-4 max-[400px]:px-2.5 text-white text-xs backdrop-blur hover:bg-neutral-800/80 hover:text-white"
       />
     )
   }
   return (
     <span
       className={cn(
-        "flex shrink-0 items-center gap-1 rounded-full border bg-background px-2.5 font-semibold tabular-nums",
-        props.isCompact ? "h-9 text-xs" : "h-10 text-sm",
+        "flex h-10 max-[400px]:h-9 shrink-0 items-center gap-1 rounded-full bg-neutral-900/70 px-3 max-[400px]:px-2 font-semibold text-white text-xs tabular-nums ring-1 ring-white/10 backdrop-blur",
       )}
       title={t`残りのコイン`}
       data-testid="studio-coin-balance"
@@ -125,89 +125,42 @@ export function StudioModelButton(props: { className?: string }) {
 }
 
 /**
- * 3Dスタジオの上のバー（左にロゴ、中央に切り替え、右に元に戻す・モデル・履歴・メニュー）
+ * 3Dスタジオの上の最小の 1 行（戻る・テキスト⇄構図の切り替え・コイン・履歴・メニュー）。3D の画面の上に重ねる
  */
 export function StudioTopBar(props: Props) {
   const { t } = useLingui()
-
-  if (props.isCompact) {
-    return (
-      <header className="flex h-12 shrink-0 items-center gap-1 border-b px-2 pt-[env(safe-area-inset-top)]">
-        <StudioModeSwitch isCompact />
-        <div className="flex-1" />
-        <StudioCoinChip isCompact />
-        <button
-          type="button"
-          onClick={props.onUndo}
-          disabled={!props.canUndo}
-          aria-label={t`元に戻す`}
-          className="flex size-9 items-center justify-center rounded-md disabled:opacity-30"
-        >
-          <Undo2Icon className="size-5" />
-        </button>
-        <button
-          type="button"
-          onClick={props.onOpenHistory}
-          aria-label={t`生成履歴`}
-          className="flex h-9 items-center gap-1 rounded-md px-1.5 text-xs"
-          data-testid="studio-history-button"
-        >
-          <HistoryIcon className="size-5" />
-          {t`履歴`}
-        </button>
-        {props.sceneMenu}
-      </header>
-    )
-  }
-
-  const iconButton =
-    "flex size-9 items-center justify-center rounded-md hover:bg-muted disabled:opacity-30 disabled:hover:bg-transparent"
-
+  const round =
+    "flex size-10 max-[400px]:size-9 shrink-0 items-center justify-center rounded-full bg-neutral-900/70 text-white ring-1 ring-white/10 backdrop-blur hover:bg-neutral-800/80"
   return (
-    <header className="grid h-16 shrink-0 grid-cols-[1fr_auto_1fr] items-center gap-3 border-b px-3">
-      <Link to="/generation" className="flex items-center gap-2">
-        <img src="/icon.svg" alt="" className="size-7" />
-        <span className="font-bold text-lg">Aipictors</span>
-        <span className="rounded-md border border-fuchsia-400/60 bg-fuchsia-500/10 px-2 py-0.5 font-semibold text-fuchsia-600 text-xs dark:text-fuchsia-300">
-          {t`3Dスタジオ`}
-        </span>
+    <header
+      className="pointer-events-none absolute inset-x-0 top-0 z-20 flex items-center gap-1 p-2 pt-[max(0.5rem,env(safe-area-inset-top))]"
+      data-testid="studio-top-bar"
+    >
+      <Link
+        to="/generation"
+        aria-label={t`生成画面に戻る`}
+        className={cn(round, "pointer-events-auto")}
+      >
+        <ArrowLeftIcon className="size-5" />
       </Link>
-      <StudioModeSwitch />
-      <div className="flex items-center justify-end gap-1">
-        <button
-          type="button"
-          onClick={props.onUndo}
-          disabled={!props.canUndo}
-          aria-label={t`元に戻す`}
-          title={t`元に戻す（Ctrl+Z）`}
-          className={iconButton}
-        >
-          <Undo2Icon className="size-5" />
-        </button>
-        <button
-          type="button"
-          onClick={props.onRedo}
-          disabled={!props.canRedo}
-          aria-label={t`やり直す`}
-          title={t`やり直す（Ctrl+Shift+Z）`}
-          className={iconButton}
-        >
-          <Redo2Icon className="size-5" />
-        </button>
-        <span className="mx-1 h-6 w-px bg-border" />
-        <StudioCoinChip />
-        <StudioModelButton />
-        <button
-          type="button"
-          onClick={props.onOpenHistory}
-          className="flex h-10 items-center gap-1.5 rounded-lg border px-3 text-sm hover:bg-muted"
-          data-testid="studio-history-button"
-        >
-          <HistoryIcon className="size-4" />
-          {t`生成履歴`}
-        </button>
-        {props.sceneMenu}
+      <div className="pointer-events-auto">
+        <StudioModeSwitch isCompact />
       </div>
+      <div className="flex-1" />
+      <div className="pointer-events-auto">
+        <StudioCoinChip isCompact />
+      </div>
+      <button
+        type="button"
+        onClick={props.onOpenHistory}
+        aria-label={t`生成履歴`}
+        title={t`生成履歴`}
+        className={cn(round, "pointer-events-auto")}
+        data-testid="studio-history-button"
+      >
+        <HistoryIcon className="size-5" />
+      </button>
+      <div className="pointer-events-auto">{props.sceneMenu}</div>
     </header>
   )
 }

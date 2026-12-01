@@ -33,7 +33,7 @@ const DISMISSED_KEY = "aip-locale-suggestion-dismissed"
 
 /** アプリから開くページ（審査に影響するので出さない） */
 const isAppPage = (pathname: string) =>
-  /^\/(?:app|flutter)(?:\/|$)/.test(parseLocalePath(pathname).remainder)
+  /^\/(?:app|flutter|generation\/studio)(?:\/|$)/.test(parseLocalePath(pathname).remainder)
 
 /**
  * ブラウザの言語と今のページの言語が違うとき（日本語のブラウザで共有された /en のページを開いたなど）、
