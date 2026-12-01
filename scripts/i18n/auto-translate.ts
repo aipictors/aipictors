@@ -6,6 +6,9 @@
  *
  * キーは環境変数から読む（値は出力しない）。ANTHROPIC_API_KEY があれば Claude、なければ GEMINI_API_KEY で Gemini。
  * モデルは I18N_TRANSLATE_MODEL で変えられる。どちらのキーもなければ何もせずに終わる（exit 0）。
+ * 既定はいちばん安いモデル（Claude は Haiku、Gemini は Flash-Lite）。全言語の訳し直しのように量が多いと、
+ * Pro / Opus / Sonnet では 1 回で数万円になる（2026-11-30 に gemini-pro-latest で 1 日約 2 万円）。
+ * 高いモデルは I18N_ALLOW_EXPENSIVE_MODEL=1 を付けたときだけ使える（オーナーの了承を取ってから）。
  *
  * 英語を先に訳し（日本語から）、ほかの言語は日本語と英語を見て訳す（言語の一覧は app/lib/i18n/locales.ts）。用語集（glossary.json）を渡し、
  * 訳は translate-po.ts と同じ確認（変数・plural の形・タグ・かなの残り）を通ったものだけ入れる。通らなければ 1 回だけ訳し直させる。
@@ -76,11 +79,24 @@ const completeWithRetry = async (provider: Provider, prompt: string) => {
   }
 }
 
+/** 1 回で費用が大きくなりやすいモデル（Pro・Opus・Sonnet・Ultra など） */
+const isExpensiveModel = (name: string) =>
+  /(^|[-/])(pro|opus|sonnet|ultra)([-.]|$)|pro-latest/i.test(name)
+
 const getProvider = (): Provider | null => {
-  const model = process.env.I18N_TRANSLATE_MODEL
+  const model = process.env.I18N_TRANSLATE_MODEL || undefined
+  if (
+    model &&
+    isExpensiveModel(model) &&
+    process.env.I18N_ALLOW_EXPENSIVE_MODEL !== "1"
+  ) {
+    throw new Error(
+      `${model} は高いモデルなので使わない（使うときは I18N_ALLOW_EXPENSIVE_MODEL=1）`,
+    )
+  }
   const anthropicKey = process.env.ANTHROPIC_API_KEY
   if (anthropicKey) {
-    const name = model ?? "claude-sonnet-5-5"
+    const name = model ?? "claude-haiku-5-5"
     return {
       name: `Anthropic ${name}`,
       complete: async (prompt) => {
@@ -112,7 +128,7 @@ const getProvider = (): Provider | null => {
   }
   const geminiKey = process.env.GEMINI_API_KEY
   if (geminiKey) {
-    const name = model ?? "gemini-flash-latest"
+    const name = model ?? "gemini-3.1-flash-lite"
     return {
       name: `Gemini ${name}`,
       complete: async (prompt) => {

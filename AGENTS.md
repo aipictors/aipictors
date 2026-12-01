@@ -54,3 +54,10 @@ push の前に `bun run verify` を通す（最低限 `bun run check` と `bun t
 - ビルドの環境変数はリポジトリの `.env` と CI の `VITE_MICRO_CMS_API_KEY`。Worker の実行時の変数は `wrangler.toml` と Cloudflare の設定。
 - デプロイの確認は HTTP 200 で判定しない。ページの中身（変更した箇所の HTML やデータ）で確かめる。
 - 詳細と戻し方は `docs/deploy.md`。
+
+## AI モデルの費用（必ず守る）
+
+- LLM・画像 AI を呼ぶコード・スクリプト・一時的な作業では、用が足りるいちばん安いモデルを使う。既定値もいちばん安いものにする（Gemini は `gemini-3.1-flash-lite`、Claude は Haiku、Grok は `grok-4.20-0309-non-reasoning`、OpenAI は mini / nano）。
+- Pro・Opus・Sonnet・Ultra・reasoning 系、`*-pro-latest` のような「最新の上位モデル」のエイリアスを既定にしない・勝手に選ばない。必要なときは、使う前に見込み額を出してオーナーの了承を取る。
+- 全言語の訳し直し・全作品の判定のような量の多い一括処理は、先に 20 件ほどで単価を測り、合計の見込みが 1,000 円を超えるならオーナーに聞いてから走らせる。
+- 理由: 2026-11-30、画面の全文翻訳を `gemini-pro-latest` で走らせて 1 日で約 2 万円かかった（Flash-Lite なら数百円）。
