@@ -1695,6 +1695,25 @@ function StudioWorkspace() {
           onStroke={addStroke}
         />
       )}
+      {selected !== null && isDesktop && (
+        <div
+          className="absolute top-2 left-1/2 z-10 flex max-w-[60%] -translate-x-1/2 items-center gap-1.5 rounded-full bg-fuchsia-600/90 py-0.5 pr-0.5 pl-3 text-white text-xs shadow"
+          data-testid="studio-selection-label"
+        >
+          <span className="truncate font-semibold">
+            {t`選択中`}: {selected.name}
+          </span>
+          <button
+            type="button"
+            onClick={() => select(null)}
+            className="flex h-11 shrink-0 items-center gap-1 rounded-full bg-white/20 px-3 hover:bg-white/30"
+            data-testid="studio-deselect-desktop"
+          >
+            <XIcon className="size-4" />
+            {t`選択を外す`}
+          </button>
+        </div>
+      )}
       {isFloatingVisible && anchor !== null && selected !== null && (
         <StudioFloatingToolbar
           anchor={anchor}
