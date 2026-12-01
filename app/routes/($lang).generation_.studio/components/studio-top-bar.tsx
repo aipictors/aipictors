@@ -138,22 +138,12 @@ export function StudioTopBar(props: Props) {
         <StudioCoinChip isCompact />
         <button
           type="button"
-          onClick={props.onUndo}
-          disabled={!props.canUndo}
-          aria-label={t`元に戻す`}
-          className="flex size-9 items-center justify-center rounded-md disabled:opacity-30"
-        >
-          <Undo2Icon className="size-5" />
-        </button>
-        <button
-          type="button"
           onClick={props.onOpenHistory}
           aria-label={t`生成履歴`}
-          className="flex h-9 items-center gap-1 rounded-md px-1.5 text-xs"
+          className="flex size-11 shrink-0 items-center justify-center rounded-md"
           data-testid="studio-history-button"
         >
           <HistoryIcon className="size-5" />
-          {t`履歴`}
         </button>
         {props.sceneMenu}
       </header>

@@ -1,6 +1,9 @@
 import { useLingui } from "@lingui/react/macro"
 import {
   CopyIcon,
+  HandIcon,
+  PersonStandingIcon,
+  Settings2Icon,
   EyeIcon,
   EyeOffIcon,
   Maximize2Icon,
@@ -36,6 +39,10 @@ type Props = {
     onOpenDetail: () => void
   }
   isCompact?: boolean
+  /** スマホ: 選択中の名前と、詳細・手を開くボタン */
+  name?: string
+  onOpenDetail?: () => void
+  onOpenHands?: () => void
 }
 
 /**
@@ -43,6 +50,7 @@ type Props = {
  */
 export function StudioFloatingToolbar(props: Props) {
   const { t } = useLingui()
+  if (props.isCompact) return <StudioMobileSelectionBar {...props} />
   const width = props.bubble ? (props.isCompact ? 240 : 280) : 252
   const left = Math.min(
     Math.max(props.anchor.x - width / 2, 8),
@@ -171,6 +179,77 @@ export function StudioFloatingToolbar(props: Props) {
           <span className="absolute -bottom-1.5 left-1/2 size-3 -translate-x-1/2 rotate-45 bg-white" />
         </div>
       )}
+    </div>
+  )
+}
+
+/**
+ * スマホ: 選んだ物の名前と主な操作だけの細いバー。シートは開かず、「詳細」を押したときだけ開く
+ */
+function StudioMobileSelectionBar(props: Props) {
+  const { t } = useLingui()
+  const button =
+    "flex size-11 shrink-0 items-center justify-center rounded-full text-white/90 active:bg-white/20"
+  return (
+    <div
+      className="pointer-events-none absolute inset-x-2 top-16 z-10 flex justify-center"
+      data-testid="studio-floating-toolbar"
+    >
+      <div className="pointer-events-auto flex max-w-full items-center gap-0.5 rounded-full bg-neutral-900/90 py-0.5 pr-1 pl-3 shadow-lg ring-1 ring-white/10 backdrop-blur">
+        <span className="max-w-[5.5rem] truncate text-white text-xs">
+          {props.name}
+        </span>
+        {props.bubble && (
+          <button
+            type="button"
+            onClick={props.onOpenDetail}
+            title={t`ポーズ`}
+            aria-label={t`ポーズ`}
+            className={button}
+          >
+            <PersonStandingIcon className="size-5" />
+          </button>
+        )}
+        {props.onOpenHands && (
+          <button
+            type="button"
+            onClick={props.onOpenHands}
+            title={t`手`}
+            aria-label={t`手`}
+            className={button}
+          >
+            <HandIcon className="size-5" />
+          </button>
+        )}
+        <button
+          type="button"
+          onClick={props.onOpenDetail}
+          title={t`詳細`}
+          aria-label={t`詳細`}
+          data-testid="studio-open-detail"
+          className={button}
+        >
+          <Settings2Icon className="size-5" />
+        </button>
+        <button
+          type="button"
+          onClick={props.onDuplicate}
+          title={t`複製`}
+          aria-label={t`複製`}
+          className={button}
+        >
+          <CopyIcon className="size-5" />
+        </button>
+        <button
+          type="button"
+          onClick={props.onDelete}
+          title={t`削除`}
+          aria-label={t`削除`}
+          className={cn(button, "active:bg-red-500/80")}
+        >
+          <Trash2Icon className="size-5" />
+        </button>
+      </div>
     </div>
   )
 }

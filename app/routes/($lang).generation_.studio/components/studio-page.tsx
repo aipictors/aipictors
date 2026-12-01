@@ -331,6 +331,7 @@ function StudioWorkspace() {
   const [previews, setPreviews] = useState<StudioPreviews>(emptyPreviews)
   const [sheetTab, setSheetTab] = useState<StudioSheetTab>("character")
   const [sheetHeight, setSheetHeight] = useState<StudioSheetHeight>("collapsed")
+  const lastHandleTapRef = useRef(0)
   /** PC の左のメニューで開いている項目（null で閉じる） */
   const [section, setSection] = useState<StudioSection | null>("character")
   const [weight, setWeight] = useLocalStorage("generation-studio-weight", 1)
@@ -518,23 +519,23 @@ function StudioWorkspace() {
               isTransient: true,
             }),
           onSelectJoint: (_id, nextJoint) => setJoint(nextJoint),
-          // 手首・足首などのハンドルをタップしたら、その人物の手・足・ポーズの設定を開く
+          // 手首のハンドルをダブルタップしたときだけ手の編集を開く（1 回のタップでは何も開かない）
           onTapHandle: (_id, tapped) => {
-            // 手首のハンドルは手の編集へ
-            if (tapped.endsWith("LowerArm")) {
-              if (!isDesktopRef.current) {
-                setSheetTab("detail")
-                setSheetHeight("full")
-              }
-              window.setTimeout(
-                () => window.dispatchEvent(new Event("studio:open-hands")),
-                120,
-              )
+            if (!tapped.endsWith("LowerArm")) return
+            const now = Date.now()
+            if (now - lastHandleTapRef.current > 450) {
+              lastHandleTapRef.current = now
               return
             }
-            if (isDesktopRef.current) return
-            setSheetTab("detail")
-            setSheetHeight("full")
+            lastHandleTapRef.current = 0
+            if (!isDesktopRef.current) {
+              setSheetTab("detail")
+              setSheetHeight("half")
+            }
+            window.setTimeout(
+              () => window.dispatchEvent(new Event("studio:open-hands")),
+              120,
+            )
           },
           onMoveHairPoint: (id, tuftId, index, point, isEnd) => {
             update(
@@ -834,10 +835,7 @@ function StudioWorkspace() {
       ),
     )
     setTool("translate")
-    if (!isDesktop) {
-      setSheetTab("detail")
-      setSheetHeight("half")
-    }
+    if (!isDesktop) setSheetHeight("collapsed")
   }
 
   const addObject = (objectId: string) => {
@@ -999,7 +997,7 @@ function StudioWorkspace() {
         event.preventDefault()
         if (!isDesktop) {
           setSheetTab("detail")
-          setSheetHeight("full")
+          setSheetHeight("half")
         }
         window.setTimeout(
           () => window.dispatchEvent(new Event("studio:open-hands")),
@@ -1322,28 +1320,28 @@ function StudioWorkspace() {
     anchorUpdateRef.current()
   })
 
-  // スマホ: 人物・物を選んだら設定のシートを開く。選択を外したら閉じる
-  const previousSelectedRef = useRef<string | null>(scene.selectedId)
+  // スマホ: 選んでもシートは開かない（浮かぶバーの「詳細」を押したときだけ開く）。選択を外したら「選択中」タブを戻す
   useEffect(() => {
     if (isDesktop) return
-    const previous = previousSelectedRef.current
-    previousSelectedRef.current = scene.selectedId
-    if (previous === scene.selectedId) return
-    if (scene.selectedId !== null && selected?.kind === "person") {
-      setSheetTab("detail")
-      if (sheetHeight === "collapsed") setSheetHeight("half")
-    } else if (scene.selectedId === null && sheetTab === "detail") {
+    if (scene.selectedId === null && sheetTab === "detail") {
       setSheetTab("character")
-      setSheetHeight("collapsed")
     }
-  }, [isDesktop, scene.selectedId, selected?.kind, sheetHeight, sheetTab])
+  }, [isDesktop, scene.selectedId, sheetTab])
 
   // ---------- 画面 ----------
 
   const openDetail = () => {
     if (isDesktop) return
     setSheetTab("detail")
-    setSheetHeight("full")
+    setSheetHeight((current) => (current === "collapsed" ? "half" : current))
+  }
+
+  const openHandsFromBar = () => {
+    openDetail()
+    window.setTimeout(
+      () => window.dispatchEvent(new Event("studio:open-hands")),
+      120,
+    )
   }
 
   const jointDetail = (layer: StudioLayer) => (
@@ -1422,7 +1420,7 @@ function StudioWorkspace() {
       selectedId={scene.selectedId}
       onSelect={(id) => {
         select(id)
-        if (!isDesktop) setSheetTab("detail")
+        if (!isDesktop) openDetail()
       }}
       onToggleVisible={(id) =>
         changeLayer(id, (layer) => ({ ...layer, isVisible: !layer.isVisible }))
@@ -1641,7 +1639,7 @@ function StudioWorkspace() {
             type="button"
             onClick={() => setViewMode(mode)}
             className={cn(
-              "h-7 rounded-full px-2.5",
+              isDesktop ? "h-7 rounded-full px-2.5" : "h-11 rounded-full px-3",
               viewMode === mode
                 ? "bg-white text-neutral-900"
                 : "hover:bg-white/15",
@@ -1651,7 +1649,7 @@ function StudioWorkspace() {
           </button>
         ))}
       </div>
-      <div className="pointer-events-none absolute top-2 right-2 flex flex-col items-end gap-2">
+      <div className="pointer-events-none absolute top-2 right-2 hidden flex-col items-end gap-2 md:flex">
         <div className="pointer-events-auto">
           <StudioViewCube
             camera={scene.camera}
@@ -1679,6 +1677,9 @@ function StudioWorkspace() {
           anchor={anchor}
           bounds={anchor}
           isCompact={!isDesktop}
+          name={selected.name}
+          onOpenHands={selected.kind === "person" ? openHandsFromBar : undefined}
+          onOpenDetail={openDetail}
           tool={floatingTool}
           onChangeTool={changeTool}
           onDuplicate={() =>
@@ -1734,14 +1735,14 @@ function StudioWorkspace() {
         </div>
       )}
       {!isDesktop && (
-        <div className="absolute top-12 left-2 z-10 flex gap-1">
+        <div className="absolute top-2 right-2 z-10 flex gap-1">
           <button
             type="button"
             onClick={undo}
             disabled={history.past.length === 0}
             aria-label={t`元に戻す`}
             data-testid="studio-float-undo"
-            className="flex size-10 items-center justify-center rounded-full bg-black/60 text-white disabled:opacity-30"
+            className="flex size-11 items-center justify-center rounded-full bg-black/60 text-white disabled:opacity-30"
           >
             <Undo2Icon className="size-5" />
           </button>
@@ -1751,13 +1752,13 @@ function StudioWorkspace() {
             disabled={history.future.length === 0}
             aria-label={t`やり直す`}
             data-testid="studio-float-redo"
-            className="flex size-10 items-center justify-center rounded-full bg-black/60 text-white disabled:opacity-30"
+            className="flex size-11 items-center justify-center rounded-full bg-black/60 text-white disabled:opacity-30"
           >
             <Redo2Icon className="size-5" />
           </button>
         </div>
       )}
-      {selected !== null && (
+      {selected !== null && isDesktop && (
         <div
           className="absolute top-2 left-1/2 z-10 flex max-w-[60%] -translate-x-1/2 items-center gap-1.5 rounded-full bg-fuchsia-600/90 px-3 py-1 text-white text-xs shadow"
           data-testid="studio-selection-label"

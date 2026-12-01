@@ -6775,6 +6775,7 @@ msgstr "点数"
 msgid "見た作品のタグをこの端末の中だけに覚えて、ホームに「あなたへのおすすめ」を並べますか？サーバーには送りません。いつでもオフにして消せます。"
 msgstr "是否要在本地设备上记忆你浏览过的作品标签，以便在首页显示“为你推荐”？数据不会发送至我们的服务器。你随时可以关闭并清除记录。"
 
+#: app/routes/($lang).generation_.studio/components/studio-floating-toolbar.tsx
 #: app/routes/($lang).generation_.studio/components/studio-layer-detail.tsx
 #: app/routes/($lang).generation_.studio/components/studio-page.tsx
 #: app/routes/($lang).generation_.studio/components/studio-person-panel.tsx
@@ -21372,6 +21373,10 @@ msgstr "只能上传你自己拥有权利（允许二次发布）的模型"
 msgid "生成画面でこのモデルを選ぶと、プロンプトに自動で追加されます"
 msgstr "在生成页面选择此模型时，会自动添加到提示词中"
 
+#: app/routes/($lang).generation_.studio/components/studio-camera-controls.tsx
+msgid "カメラの操作を開く"
+msgstr "打开相机控制"
+
 #: app/routes/($lang).settings.points/components/purchase-premium-coins-dialog.tsx
 msgid "いまの保有"
 msgstr "当前持有"
@@ -24117,6 +24122,10 @@ msgstr "{remainingCount, plural, other {、此外还有 {remainingCount} 件}}"
 msgid "表情を戻す"
 msgstr "恢复表情"
 
+#: app/routes/($lang).generation_.studio/components/studio-floating-toolbar.tsx
+msgid "手"
+msgstr "手"
+
 #: app/components/pictor-run/pictor-run-ranking.tsx
 msgid "別のタブで開きます"
 msgstr "在新标签页中打开"
@@ -25212,7 +25221,6 @@ msgstr "重试"
 msgid "シーン"
 msgstr "场景"
 
-#: app/routes/($lang).generation_.studio/components/studio-top-bar.tsx
 #: app/routes/($lang).generation._index/components/generation-side-tabs-view/generation-side-tabs-view.tsx
 #: app/routes/($lang).generation._index/components/generation-view/generation-mobile-view.tsx
 #: app/routes/($lang).generation._index/components/generation-view/generation-side-nav.tsx
@@ -37147,6 +37155,7 @@ msgstr "退出全屏"
 
 #: app/routes/($lang)._main.new.image/components/post-form-item-generation-params.tsx
 #: app/routes/($lang)._main.new.image/components/post-form-item-rating.tsx
+#: app/routes/($lang).generation_.studio/components/studio-floating-toolbar.tsx
 #: app/routes/($lang).generation_.studio/components/studio-hand-editor.tsx
 #: app/routes/($lang).generation._index/components/generation-view/generation-canvas-actions.tsx
 #: app/routes/($lang).generation._index/components/submission-view/generation-submit-operation-parts.tsx
@@ -39282,6 +39291,10 @@ msgstr "单页"
 #: app/routes/($lang)._main.new.text/hooks/use-post-text-submit.ts
 msgid "作品の投稿に失敗しました"
 msgstr "作品发布失败"
+
+#: app/routes/($lang).generation_.studio/components/studio-camera-controls.tsx
+msgid "カメラの操作をたたむ"
+msgstr "关闭相机控制"
 
 #: app/routes/($lang).generation._index/components/config-view/generation-config-reference-image.tsx
 msgid "輪郭・ポーズなどを参考に、より厳密に誘導して生成します。"

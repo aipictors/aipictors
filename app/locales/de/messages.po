@@ -6775,6 +6775,7 @@ msgstr "Erfolgspunkte"
 msgid "見た作品のタグをこの端末の中だけに覚えて、ホームに「あなたへのおすすめ」を並べますか？サーバーには送りません。いつでもオフにして消せます。"
 msgstr "Möchtest du die Tags der von dir angesehenen Werke nur auf diesem Gerät speichern, um „Empfohlen für dich“ auf deiner Startseite anzuzeigen? Diese werden nicht an unseren Server gesendet. Du kannst dies jederzeit deaktivieren und löschen."
 
+#: app/routes/($lang).generation_.studio/components/studio-floating-toolbar.tsx
 #: app/routes/($lang).generation_.studio/components/studio-layer-detail.tsx
 #: app/routes/($lang).generation_.studio/components/studio-page.tsx
 #: app/routes/($lang).generation_.studio/components/studio-person-panel.tsx
@@ -21372,6 +21373,10 @@ msgstr "Du kannst nur Modelle hochladen, für die du die Rechte besitzt (und die
 msgid "生成画面でこのモデルを選ぶと、プロンプトに自動で追加されます"
 msgstr "Wenn dieses Modell auf der Generierungsseite ausgewählt wird, wird es automatisch zum Prompt hinzugefügt."
 
+#: app/routes/($lang).generation_.studio/components/studio-camera-controls.tsx
+msgid "カメラの操作を開く"
+msgstr "Kamerasteuerung öffnen"
+
 #: app/routes/($lang).settings.points/components/purchase-premium-coins-dialog.tsx
 msgid "いまの保有"
 msgstr "Du hast"
@@ -24117,6 +24122,10 @@ msgstr "{remainingCount, plural, one { · {remainingCount} weitere Datei} other 
 msgid "表情を戻す"
 msgstr "Ausdruck zurücksetzen"
 
+#: app/routes/($lang).generation_.studio/components/studio-floating-toolbar.tsx
+msgid "手"
+msgstr "Hand"
+
 #: app/components/pictor-run/pictor-run-ranking.tsx
 msgid "別のタブで開きます"
 msgstr "Wird in neuem Tab geöffnet"
@@ -25212,7 +25221,6 @@ msgstr "Erneut versuchen"
 msgid "シーン"
 msgstr "Szene"
 
-#: app/routes/($lang).generation_.studio/components/studio-top-bar.tsx
 #: app/routes/($lang).generation._index/components/generation-side-tabs-view/generation-side-tabs-view.tsx
 #: app/routes/($lang).generation._index/components/generation-view/generation-mobile-view.tsx
 #: app/routes/($lang).generation._index/components/generation-view/generation-side-nav.tsx
@@ -37147,6 +37155,7 @@ msgstr "Vollbild beenden"
 
 #: app/routes/($lang)._main.new.image/components/post-form-item-generation-params.tsx
 #: app/routes/($lang)._main.new.image/components/post-form-item-rating.tsx
+#: app/routes/($lang).generation_.studio/components/studio-floating-toolbar.tsx
 #: app/routes/($lang).generation_.studio/components/studio-hand-editor.tsx
 #: app/routes/($lang).generation._index/components/generation-view/generation-canvas-actions.tsx
 #: app/routes/($lang).generation._index/components/submission-view/generation-submit-operation-parts.tsx
@@ -39282,6 +39291,10 @@ msgstr "Einzelseite"
 #: app/routes/($lang)._main.new.text/hooks/use-post-text-submit.ts
 msgid "作品の投稿に失敗しました"
 msgstr "Das Werk konnte nicht veröffentlicht werden"
+
+#: app/routes/($lang).generation_.studio/components/studio-camera-controls.tsx
+msgid "カメラの操作をたたむ"
+msgstr "Kamerasteuerung schließen"
 
 #: app/routes/($lang).generation._index/components/config-view/generation-config-reference-image.tsx
 msgid "輪郭・ポーズなどを参考に、より厳密に誘導して生成します。"

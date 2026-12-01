@@ -79,7 +79,7 @@ export function StudioMobileSheet(props: Props) {
       }}
     >
       <div
-        className="flex h-5 shrink-0 touch-none items-center justify-center"
+        className="flex h-7 shrink-0 touch-none items-center justify-center"
         onPointerDown={(event) => {
           event.currentTarget.setPointerCapture(event.pointerId)
           dragRef.current = { y: event.clientY, pointerId: event.pointerId }
@@ -89,13 +89,8 @@ export function StudioMobileSheet(props: Props) {
           dragRef.current = null
           if (drag === null) return
           const dy = event.clientY - drag.y
-          if (Math.abs(dy) < 8) {
-            // 押しただけなら、たたむ・広げるを切り替える
-            props.onChangeHeight(
-              props.height === "collapsed" ? "half" : "collapsed",
-            )
-            return
-          }
+          // 押しただけでは動かさない（誤タップで開閉しない）
+          if (Math.abs(dy) < 24) return
           step(dy < 0 ? 1 : -1)
         }}
         role="button"

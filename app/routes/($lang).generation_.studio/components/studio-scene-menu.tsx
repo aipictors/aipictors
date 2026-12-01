@@ -68,7 +68,12 @@ export function StudioSceneMenu(props: Props) {
       }}
     >
       <PopoverTrigger asChild>
-        <Button variant="outline" size="sm" className="h-9 gap-1.5">
+        <Button
+          variant="outline"
+          size="sm"
+          className={props.isCompact ? "size-11 shrink-0 p-0" : "h-9 gap-1.5"}
+          aria-label={t`シーン`}
+        >
           <FolderOpenIcon className="size-4" />
           {!props.isCompact && t`シーン`}
         </Button>

@@ -6776,6 +6776,7 @@ msgstr "Points"
 msgid "見た作品のタグをこの端末の中だけに覚えて、ホームに「あなたへのおすすめ」を並べますか？サーバーには送りません。いつでもオフにして消せます。"
 msgstr "Souhaitez-vous enregistrer les tags des œuvres que vous avez vues uniquement sur cet appareil pour afficher des « Recommandations pour vous » sur votre accueil ? Ces informations ne sont pas envoyées à notre serveur. Vous pouvez désactiver cette option et les supprimer à tout moment."
 
+#: app/routes/($lang).generation_.studio/components/studio-floating-toolbar.tsx
 #: app/routes/($lang).generation_.studio/components/studio-layer-detail.tsx
 #: app/routes/($lang).generation_.studio/components/studio-page.tsx
 #: app/routes/($lang).generation_.studio/components/studio-person-panel.tsx
@@ -21374,6 +21375,10 @@ msgstr "Vous ne pouvez téléverser que des modèles dont vous possédez les dro
 msgid "生成画面でこのモデルを選ぶと、プロンプトに自動で追加されます"
 msgstr "Lorsque ce modèle est sélectionné sur l'écran de génération, il est automatiquement ajouté au prompt."
 
+#: app/routes/($lang).generation_.studio/components/studio-camera-controls.tsx
+msgid "カメラの操作を開く"
+msgstr "Ouvrir les commandes de la caméra"
+
 #: app/routes/($lang).settings.points/components/purchase-premium-coins-dialog.tsx
 msgid "いまの保有"
 msgstr "Vous possédez"
@@ -24119,6 +24124,10 @@ msgstr "{remainingCount, plural, one { · {remainingCount} fichier supplémentai
 msgid "表情を戻す"
 msgstr "Réinitialiser l'expression"
 
+#: app/routes/($lang).generation_.studio/components/studio-floating-toolbar.tsx
+msgid "手"
+msgstr "Main"
+
 #: app/components/pictor-run/pictor-run-ranking.tsx
 msgid "別のタブで開きます"
 msgstr "S'ouvre dans un nouvel onglet"
@@ -25214,7 +25223,6 @@ msgstr "Réessayer"
 msgid "シーン"
 msgstr "Scène"
 
-#: app/routes/($lang).generation_.studio/components/studio-top-bar.tsx
 #: app/routes/($lang).generation._index/components/generation-side-tabs-view/generation-side-tabs-view.tsx
 #: app/routes/($lang).generation._index/components/generation-view/generation-mobile-view.tsx
 #: app/routes/($lang).generation._index/components/generation-view/generation-side-nav.tsx
@@ -37149,6 +37157,7 @@ msgstr "Quitter le plein écran"
 
 #: app/routes/($lang)._main.new.image/components/post-form-item-generation-params.tsx
 #: app/routes/($lang)._main.new.image/components/post-form-item-rating.tsx
+#: app/routes/($lang).generation_.studio/components/studio-floating-toolbar.tsx
 #: app/routes/($lang).generation_.studio/components/studio-hand-editor.tsx
 #: app/routes/($lang).generation._index/components/generation-view/generation-canvas-actions.tsx
 #: app/routes/($lang).generation._index/components/submission-view/generation-submit-operation-parts.tsx
@@ -39284,6 +39293,10 @@ msgstr "Simple"
 #: app/routes/($lang)._main.new.text/hooks/use-post-text-submit.ts
 msgid "作品の投稿に失敗しました"
 msgstr "Échec de la publication de l'œuvre"
+
+#: app/routes/($lang).generation_.studio/components/studio-camera-controls.tsx
+msgid "カメラの操作をたたむ"
+msgstr "Fermer les commandes de la caméra"
 
 #: app/routes/($lang).generation._index/components/config-view/generation-config-reference-image.tsx
 msgid "輪郭・ポーズなどを参考に、より厳密に誘導して生成します。"
