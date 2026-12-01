@@ -18,7 +18,10 @@ import {
 const sceneWith = () => {
   let scene = createEmptyScene()
   scene = addLayer(scene, createBackgroundLayer({ name: "背景" }))
-  scene = addLayer(scene, createObjectLayer({ name: "椅子", objectId: "chair" }))
+  scene = addLayer(
+    scene,
+    createObjectLayer({ name: "椅子", objectId: "chair" }),
+  )
   scene = addLayer(scene, createPersonLayer({ name: "人物" }))
   return scene
 }
@@ -37,7 +40,9 @@ describe("レイヤー", () => {
   test("背景はいつもいちばん下に 1 枚だけ", () => {
     let scene = sceneWith()
     scene = addLayer(scene, createBackgroundLayer({ name: "背景2" }))
-    const backgrounds = scene.layers.filter((layer) => layer.kind === "background")
+    const backgrounds = scene.layers.filter(
+      (layer) => layer.kind === "background",
+    )
     expect(backgrounds.length).toBe(1)
     expect(scene.layers[scene.layers.length - 1].name).toBe("背景2")
   })
@@ -78,7 +83,9 @@ describe("レイヤー", () => {
     const copy = next.layers.find((layer) => layer.name === "椅子 2")
     expect(copy?.kind).toBe("object")
     if (copy?.kind === "object" && object.kind === "object") {
-      expect(copy.transform.position.x).toBeCloseTo(object.transform.position.x + 0.6)
+      expect(copy.transform.position.x).toBeCloseTo(
+        object.transform.position.x + 0.6,
+      )
       expect(copy.id).not.toBe(object.id)
     }
   })
@@ -97,7 +104,12 @@ describe("スナップ", () => {
       rotation: { x: 0, y: 22, z: 0 },
       scale: { x: 1, y: 1, z: 1 },
     }
-    const grid = { isVisible: true, isSnap: true, moveStep: 0.25, angleStep: 15 }
+    const grid = {
+      isVisible: true,
+      isSnap: true,
+      moveStep: 0.25,
+      angleStep: 15,
+    }
     expect(snapTransform(transform, grid)).toEqual({
       position: { x: 0.25, y: 0.5, z: -0 },
       rotation: { x: 0, y: 15, z: 0 },

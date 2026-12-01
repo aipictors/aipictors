@@ -30,10 +30,10 @@ import {
   findSceneDataImages,
   normalizeStudioShareTags,
   replaceSceneDataImages,
-  splitStudioShareTags,
   type StudioShareKind,
   type StudioShareLicense,
   type StudioShareRating,
+  splitStudioShareTags,
   studioShareLicenses,
   studioShareMaxJsonBytes,
   studioShareMaxTags,
@@ -81,7 +81,9 @@ export function StudioShareDialog(props: Props) {
   const [createdNanoid, setCreatedNanoid] = useState<string | null>(null)
 
   const [loadTags, tagResult] = useLazyQuery(studioSceneTagsQuery)
-  const [loadToken] = useLazyQuery(studioShareViewerTokenQuery, { fetchPolicy: "network-only" })
+  const [loadToken] = useLazyQuery(studioShareViewerTokenQuery, {
+    fetchPolicy: "network-only",
+  })
   const [createScene] = useMutation(createStudioSceneMutation)
 
   const kindsKey = props.kinds.join(",")
@@ -90,7 +92,10 @@ export function StudioShareDialog(props: Props) {
     if (!props.isOpen) return
     setKind(props.kinds[0] ?? "SCENE")
     setCreatedNanoid(null)
-    props.captureThumbnail().then(setThumbnail).catch(() => setThumbnail(null))
+    props
+      .captureThumbnail()
+      .then(setThumbnail)
+      .catch(() => setThumbnail(null))
   }, [props.isOpen, kindsKey, props.layerId])
 
   // タグの入力補完（入力が止まってから）
@@ -104,7 +109,9 @@ export function StudioShareDialog(props: Props) {
   }, [tagText])
 
   const addTags = (text: string) => {
-    setTags((current) => normalizeStudioShareTags([...current, ...splitStudioShareTags(text)]))
+    setTags((current) =>
+      normalizeStudioShareTags([...current, ...splitStudioShareTags(text)]),
+    )
     setTagText("")
   }
 
@@ -141,7 +148,9 @@ export function StudioShareDialog(props: Props) {
         toast(t`シーンが大きすぎます（描画の線を減らしてください）`)
         return
       }
-      const thumbnailUrl = thumbnail ? await uploadPublicImage(thumbnail, token) : null
+      const thumbnailUrl = thumbnail
+        ? await uploadPublicImage(thumbnail, token)
+        : null
       const result = await createScene({
         variables: {
           input: {
@@ -153,7 +162,10 @@ export function StudioShareDialog(props: Props) {
             rating,
             license,
             isPublic,
-            tags: normalizeStudioShareTags([...tags, ...splitStudioShareTags(tagText)]),
+            tags: normalizeStudioShareTags([
+              ...tags,
+              ...splitStudioShareTags(tagText),
+            ]),
           },
         },
       })
@@ -175,7 +187,11 @@ export function StudioShareDialog(props: Props) {
     <Dialog open={props.isOpen} onOpenChange={props.onOpenChange}>
       <DialogContent className="max-h-[92dvh] max-w-lg overflow-y-auto">
         <DialogHeader>
-          <DialogTitle>{props.layerId === null ? t`シーンを公開する` : t`この素材を公開する`}</DialogTitle>
+          <DialogTitle>
+            {props.layerId === null
+              ? t`シーンを公開する`
+              : t`この素材を公開する`}
+          </DialogTitle>
           <DialogDescription>
             {t`公開したものは「みんなのシーン」に並び、ほかの人がスタジオに読み込んで使えます`}
           </DialogDescription>
@@ -184,14 +200,20 @@ export function StudioShareDialog(props: Props) {
           <div className="space-y-3 py-2 text-sm">
             <p>{t`公開しました。ページを見るとタグやライセンスを確かめられます`}</p>
             <Button asChild className="w-full">
-              <Link to={`/generation/studio/scenes/${createdNanoid}`}>{t`公開したページを見る`}</Link>
+              <Link
+                to={`/generation/studio/scenes/${createdNanoid}`}
+              >{t`公開したページを見る`}</Link>
             </Button>
           </div>
         ) : (
           <div className="space-y-4">
             <div className="relative overflow-hidden rounded-lg border bg-muted">
               {thumbnail ? (
-                <img src={thumbnail} alt="" className="aspect-[4/3] w-full object-cover" />
+                <img
+                  src={thumbnail}
+                  alt=""
+                  className="aspect-[4/3] w-full object-cover"
+                />
               ) : (
                 <div className="flex aspect-[4/3] items-center justify-center text-muted-foreground text-xs">
                   {t`サムネイルなし`}
@@ -219,7 +241,11 @@ export function StudioShareDialog(props: Props) {
                       variant={kind === item ? "default" : "outline"}
                       onClick={() => setKind(item)}
                     >
-                      {item === "POSE" ? t`ポーズだけ` : item === "PERSON" ? t`体型・髪も含める` : labels.kind[item]}
+                      {item === "POSE"
+                        ? t`ポーズだけ`
+                        : item === "PERSON"
+                          ? t`体型・髪も含める`
+                          : labels.kind[item]}
                     </Button>
                   ))}
                 </div>
@@ -258,13 +284,20 @@ export function StudioShareDialog(props: Props) {
               {tags.length > 0 && (
                 <div className="flex flex-wrap gap-1">
                   {tags.map((tag) => (
-                    <span key={tag} className="flex items-center gap-0.5 rounded-full bg-muted py-0.5 pr-1 pl-2 text-xs">
+                    <span
+                      key={tag}
+                      className="flex items-center gap-0.5 rounded-full bg-muted py-0.5 pr-1 pl-2 text-xs"
+                    >
                       #{tag}
                       <button
                         type="button"
                         aria-label={t`タグを外す`}
                         className="rounded-full p-0.5 hover:bg-background"
-                        onClick={() => setTags((current) => current.filter((item) => item !== tag))}
+                        onClick={() =>
+                          setTags((current) =>
+                            current.filter((item) => item !== tag),
+                          )
+                        }
                       >
                         <XIcon className="size-3" />
                       </button>
@@ -308,7 +341,12 @@ export function StudioShareDialog(props: Props) {
             <div className="grid grid-cols-2 gap-3">
               <div className="space-y-1.5">
                 <Label>{t`年齢区分`}</Label>
-                <Select value={rating} onValueChange={(value) => setRating(value as StudioShareRating)}>
+                <Select
+                  value={rating}
+                  onValueChange={(value) =>
+                    setRating(value as StudioShareRating)
+                  }
+                >
                   <SelectTrigger>
                     <SelectValue />
                   </SelectTrigger>
@@ -323,7 +361,12 @@ export function StudioShareDialog(props: Props) {
               </div>
               <div className="space-y-1.5">
                 <Label>{t`ライセンス`}</Label>
-                <Select value={license} onValueChange={(value) => setLicense(value as StudioShareLicense)}>
+                <Select
+                  value={license}
+                  onValueChange={(value) =>
+                    setLicense(value as StudioShareLicense)
+                  }
+                >
                   <SelectTrigger>
                     <SelectValue />
                   </SelectTrigger>
@@ -337,7 +380,9 @@ export function StudioShareDialog(props: Props) {
                 </Select>
               </div>
             </div>
-            <p className="text-muted-foreground text-xs">{labels.licenseDescription[license]}</p>
+            <p className="text-muted-foreground text-xs">
+              {labels.licenseDescription[license]}
+            </p>
 
             <div className="flex items-center justify-between rounded-lg border p-3">
               <div>
@@ -350,7 +395,11 @@ export function StudioShareDialog(props: Props) {
         )}
         <DialogFooter>
           {createdNanoid === null && (
-            <Button onClick={submit} disabled={isSubmitting} className="w-full gap-1.5 sm:w-auto">
+            <Button
+              onClick={submit}
+              disabled={isSubmitting}
+              className="w-full gap-1.5 sm:w-auto"
+            >
               {isSubmitting && <Loader2Icon className="size-4 animate-spin" />}
               {t`公開する`}
             </Button>

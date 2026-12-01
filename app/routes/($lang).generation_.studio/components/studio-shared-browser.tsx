@@ -65,14 +65,19 @@ export function StudioSharedBrowser(props: Props) {
     variables: {
       offset: 0,
       limit: pageSize,
-      where: { search: query || null, kinds: kind ? [kind] : null, sort: "POPULAR" },
+      where: {
+        search: query || null,
+        kinds: kind ? [kind] : null,
+        sort: "POPULAR",
+      },
     },
   })
   const [loadDetail, detail] = useLazyQuery(studioSceneQuery)
   const [recordUse] = useMutation(recordStudioSceneUseMutation)
 
   useEffect(() => {
-    if (selected) loadDetail({ variables: { nanoid: selected } }).catch(() => {})
+    if (selected)
+      loadDetail({ variables: { nanoid: selected } }).catch(() => {})
   }, [selected])
 
   const item = detail.data?.studioScene ?? null
@@ -82,7 +87,9 @@ export function StudioSharedBrowser(props: Props) {
     if (item === null) return
     const scene = parseSharedStudioScene(item.sceneJson)
     if (scene === null || scene.layers.length === 0) {
-      toast(t`このシーンは読み込めませんでした（このスタジオに無い素材だけでできています）`)
+      toast(
+        t`このシーンは読み込めませんでした（このスタジオに無い素材だけでできています）`,
+      )
       return
     }
     props.onApply(scene, mode)
@@ -99,7 +106,11 @@ export function StudioSharedBrowser(props: Props) {
           <DialogTitle>{t`みんなのシーンから読み込む`}</DialogTitle>
           <DialogDescription>
             {t`ほかの人が公開したシーン・ポーズ・素材をスタジオに読み込めます`}{" "}
-            <Link to="/generation/studio/scenes" className="inline-flex items-center gap-0.5 underline" target="_blank">
+            <Link
+              to="/generation/studio/scenes"
+              className="inline-flex items-center gap-0.5 underline"
+              target="_blank"
+            >
               {t`検索ページで探す`}
               <ExternalLinkIcon className="size-3" />
             </Link>
@@ -112,17 +123,35 @@ export function StudioSharedBrowser(props: Props) {
             setQuery(search.trim())
           }}
         >
-          <Input value={search} onChange={(event) => setSearch(event.target.value)} placeholder={t`キーワード・タグで探す`} />
-          <Button type="submit" size="icon" variant="outline" aria-label={t`検索`}>
+          <Input
+            value={search}
+            onChange={(event) => setSearch(event.target.value)}
+            placeholder={t`キーワード・タグで探す`}
+          />
+          <Button
+            type="submit"
+            size="icon"
+            variant="outline"
+            aria-label={t`検索`}
+          >
             <SearchIcon className="size-4" />
           </Button>
         </form>
         <div className="flex gap-1 overflow-x-auto pb-1">
-          <Button size="sm" variant={kind === null ? "default" : "outline"} onClick={() => setKind(null)}>
+          <Button
+            size="sm"
+            variant={kind === null ? "default" : "outline"}
+            onClick={() => setKind(null)}
+          >
             {t`すべて`}
           </Button>
           {studioShareKinds.map((item) => (
-            <Button key={item} size="sm" variant={kind === item ? "default" : "outline"} onClick={() => setKind(item)}>
+            <Button
+              key={item}
+              size="sm"
+              variant={kind === item ? "default" : "outline"}
+              onClick={() => setKind(item)}
+            >
               {labels.kind[item]}
             </Button>
           ))}
@@ -134,13 +163,23 @@ export function StudioSharedBrowser(props: Props) {
             </div>
           ) : (list.data?.studioScenes ?? []).length === 0 ? (
             <p className="py-10 text-center text-muted-foreground text-sm">
-              {list.error ? t`読み込めませんでした` : t`まだ公開されたものがありません`}
+              {list.error
+                ? t`読み込めませんでした`
+                : t`まだ公開されたものがありません`}
             </p>
           ) : (
             <div className="grid grid-cols-2 gap-2 sm:grid-cols-3 md:grid-cols-4">
               {(list.data?.studioScenes ?? []).map((scene) => (
-                <button key={scene.id} type="button" className="text-left" onClick={() => setSelected(scene.nanoid)}>
-                  <StudioSceneCard scene={scene} isSelected={selected === scene.nanoid} />
+                <button
+                  key={scene.id}
+                  type="button"
+                  className="text-left"
+                  onClick={() => setSelected(scene.nanoid)}
+                >
+                  <StudioSceneCard
+                    scene={scene}
+                    isSelected={selected === scene.nanoid}
+                  />
                 </button>
               ))}
             </div>
@@ -155,23 +194,45 @@ export function StudioSharedBrowser(props: Props) {
                 <>
                   <div className="truncate font-medium">{item.title}</div>
                   <div className="text-muted-foreground text-xs">
-                    {labels.kind[item.kind as StudioShareKind]}・{labels.license[item.license]}
+                    {labels.kind[item.kind as StudioShareKind]}・
+                    {labels.license[item.license]}
                   </div>
                 </>
               ) : (
                 <span className="text-muted-foreground">{t`見つかりませんでした`}</span>
               )}
             </div>
-            <div className={cn("grid gap-2", isPose && props.isPersonSelected ? "grid-cols-3" : "grid-cols-2")}>
+            <div
+              className={cn(
+                "grid gap-2",
+                isPose && props.isPersonSelected
+                  ? "grid-cols-3"
+                  : "grid-cols-2",
+              )}
+            >
               {isPose && props.isPersonSelected && (
-                <Button size="sm" disabled={item === null} onClick={() => apply("pose")}>
+                <Button
+                  size="sm"
+                  disabled={item === null}
+                  onClick={() => apply("pose")}
+                >
                   {t`選んだ人物にポーズだけ`}
                 </Button>
               )}
-              <Button size="sm" variant="outline" disabled={item === null} onClick={() => apply("append")}>
+              <Button
+                size="sm"
+                variant="outline"
+                disabled={item === null}
+                onClick={() => apply("append")}
+              >
                 {t`今のシーンに追加`}
               </Button>
-              <Button size="sm" variant={isPose ? "outline" : "default"} disabled={item === null} onClick={() => apply("replace")}>
+              <Button
+                size="sm"
+                variant={isPose ? "outline" : "default"}
+                disabled={item === null}
+                onClick={() => apply("replace")}
+              >
                 {t`置き換える`}
               </Button>
             </div>

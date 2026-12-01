@@ -38,14 +38,19 @@ export function StudioMobileSheet(props: Props) {
     { id: "assets", label: t`素材`, icon: BoxIcon },
     { id: "layers", label: t`レイヤー`, icon: LayersIcon },
     { id: "detail", label: t`詳細`, icon: SlidersHorizontalIcon },
-    { id: "generate", label: t({ message: `生成`, context: "Generate mode" }), icon: SparklesIcon },
+    {
+      id: "generate",
+      label: t({ message: "生成", context: "Generate mode" }),
+      icon: SparklesIcon,
+    },
   ]
 
   const order: StudioSheetHeight[] = ["collapsed", "half", "full"]
 
   const step = (direction: 1 | -1) => {
     const index = order.indexOf(props.height)
-    const next = order[Math.max(0, Math.min(order.length - 1, index + direction))]
+    const next =
+      order[Math.max(0, Math.min(order.length - 1, index + direction))]
     props.onChangeHeight(next)
   }
 
@@ -70,7 +75,9 @@ export function StudioMobileSheet(props: Props) {
           const dy = event.clientY - drag.y
           if (Math.abs(dy) < 8) {
             // 押しただけなら、たたむ・広げるを切り替える
-            props.onChangeHeight(props.height === "collapsed" ? "half" : "collapsed")
+            props.onChangeHeight(
+              props.height === "collapsed" ? "half" : "collapsed",
+            )
             return
           }
           step(dy < 0 ? 1 : -1)
@@ -105,7 +112,9 @@ export function StudioMobileSheet(props: Props) {
               }}
               className={cn(
                 "flex h-11 flex-col items-center justify-center gap-0.5 rounded-lg text-[11px]",
-                isActive ? "bg-fuchsia-500/10 font-semibold text-fuchsia-700 dark:text-fuchsia-200" : "text-muted-foreground",
+                isActive
+                  ? "bg-fuchsia-500/10 font-semibold text-fuchsia-700 dark:text-fuchsia-200"
+                  : "text-muted-foreground",
               )}
             >
               <Icon className="size-4" />

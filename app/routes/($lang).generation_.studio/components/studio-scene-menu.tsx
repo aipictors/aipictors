@@ -1,17 +1,28 @@
 import { useLingui } from "@lingui/react/macro"
-import { FilePlusIcon, FolderOpenIcon, GlobeIcon, SaveIcon, Share2Icon, Trash2Icon } from "lucide-react"
+import {
+  FilePlusIcon,
+  FolderOpenIcon,
+  GlobeIcon,
+  SaveIcon,
+  Share2Icon,
+  Trash2Icon,
+} from "lucide-react"
 import { useState } from "react"
 import { toast } from "sonner"
 import { Button } from "~/components/ui/button"
 import { Input } from "~/components/ui/input"
-import { Popover, PopoverContent, PopoverTrigger } from "~/components/ui/popover"
+import {
+  Popover,
+  PopoverContent,
+  PopoverTrigger,
+} from "~/components/ui/popover"
+import type { StudioScene } from "~/routes/($lang).generation_.studio/utils/studio-state"
 import {
   deleteSavedStudioScene,
   listSavedStudioScenes,
-  saveNamedStudioScene,
   type StudioSavedScene,
+  saveNamedStudioScene,
 } from "~/routes/($lang).generation_.studio/utils/studio-storage"
-import type { StudioScene } from "~/routes/($lang).generation_.studio/utils/studio-state"
 
 type Props = {
   scene: StudioScene
@@ -42,7 +53,9 @@ export function StudioSceneMenu(props: Props) {
       setName("")
       refresh()
     } else {
-      toast(t`保存できませんでした。ブラウザの保存容量が足りません（背景の画像を外すと保存できることがあります）`)
+      toast(
+        t`保存できませんでした。ブラウザの保存容量が足りません（背景の画像を外すと保存できることがあります）`,
+      )
     }
   }
 

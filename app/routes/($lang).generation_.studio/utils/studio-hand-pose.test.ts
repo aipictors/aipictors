@@ -7,6 +7,7 @@ import {
   studioFingerBoneNames,
   toFingerRotations,
   toHandKeypoints,
+  toToeRotations,
 } from "~/routes/($lang).generation_.studio/utils/studio-hand-pose"
 
 describe("normalizeHands", () => {
@@ -70,5 +71,31 @@ describe("toHandKeypoints", () => {
     expect(toHandKeypoints("left", at)).toBeNull()
     const all = toHandKeypoints("left", () => new Vector3(1, 2, 3))
     expect(all).toHaveLength(21)
+  })
+})
+
+describe("足指", () => {
+  test("前のシーン（足指なし）はまっすぐ、範囲の外は直す", () => {
+    const hands = normalizeHands({ leftToes: { curl: [3, -3, "a"], spread: 2 } })
+    expect(hands.leftToes.curl).toEqual([1, -1, 0, 0, 0])
+    expect(hands.leftToes.spread).toBe(1)
+    expect(hands.rightToes).toEqual({ curl: [0, 0, 0, 0, 0], spread: 0 })
+  })
+
+  test("曲げると指先が下へ（+Z を向いた指が -Y 側へ）", () => {
+    const hands = createDefaultHands()
+    hands.leftToes = { curl: [1, 0, 0, 0, 0], spread: 0 }
+    const rotations = toToeRotations(hands)
+    const tip = new Vector3(0, 0, 1).applyQuaternion(
+      rotations.get("leftToe1Proximal") as never,
+    )
+    expect(tip.y).toBeLessThan(-0.5)
+    expect(rotations.size).toBe(20)
+  })
+
+  test("OK・ハートのプリセットがある", () => {
+    const hand = createDefaultHands().left
+    expect(applyHandPreset(hand, "ok").preset).toBe("ok")
+    expect(applyHandPreset(hand, "heart").curl.index).toBeGreaterThan(0.3)
   })
 })

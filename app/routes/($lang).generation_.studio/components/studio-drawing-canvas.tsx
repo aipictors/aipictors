@@ -31,7 +31,9 @@ export function StudioDrawingCanvas(props: CanvasProps) {
     const ctx = canvas.getContext("2d")
     if (ctx === null) return
     ctx.clearRect(0, 0, canvas.width, canvas.height)
-    const strokes = props.draft ? [...props.layer.strokes, props.draft] : props.layer.strokes
+    const strokes = props.draft
+      ? [...props.layer.strokes, props.draft]
+      : props.layer.strokes
     drawStrokes(ctx, canvas.width, canvas.height, strokes)
   }, [props.layer.strokes, props.draft, props.frame.width, props.frame.height])
 
@@ -45,7 +47,8 @@ export function StudioDrawingCanvas(props: CanvasProps) {
         width: props.frame.width,
         height: props.frame.height,
         opacity: props.layer.opacity,
-        mixBlendMode: props.layer.blend === "normal" ? undefined : props.layer.blend,
+        mixBlendMode:
+          props.layer.blend === "normal" ? undefined : props.layer.blend,
       }}
     />
   )

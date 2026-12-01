@@ -11,6 +11,7 @@ import {
   Group,
   HemisphereLight,
   LatheGeometry,
+  type LineBasicMaterial,
   type Material,
   Mesh,
   MeshBasicMaterial,
@@ -48,18 +49,25 @@ import {
 } from "~/routes/($lang).generation._index/utils/scene-3d-character"
 import type { CameraAngle } from "~/routes/($lang).generation._index/utils/scene-3d-prompt"
 import {
-  findCharacterModel,
-  findStudioObject,
-  type StudioObject,
-} from "~/routes/($lang).generation_.studio/utils/studio-catalog"
-import { isDepthLayer } from "~/routes/($lang).generation_.studio/utils/studio-generation"
-import {
   createStudioDoll,
   type StudioDoll,
   type StudioDollTemplate,
   toStudioDollTemplate,
 } from "~/routes/($lang).generation_.studio/components/studio-doll.client"
-import { studioDollUrl } from "~/routes/($lang).generation_.studio/utils/studio-doll-shape"
+import {
+  findCharacterModel,
+  findStudioObject,
+  type StudioObject,
+} from "~/routes/($lang).generation_.studio/utils/studio-catalog"
+import {
+  normalizeGuides,
+  type StudioPoint,
+  studioDollUrl,
+  toHairExtentPoints,
+  toTuftPoints,
+} from "~/routes/($lang).generation_.studio/utils/studio-doll-shape"
+import { toExpressionWeights } from "~/routes/($lang).generation_.studio/utils/studio-expression"
+import { isDepthLayer } from "~/routes/($lang).generation_.studio/utils/studio-generation"
 import {
   drawOpenposeHands,
   normalizeHands,
@@ -67,20 +75,16 @@ import {
   toAnkleRotation,
   toFingerRotations,
   toHandKeypoints,
+  toToeRotations,
   toWristRotation,
 } from "~/routes/($lang).generation_.studio/utils/studio-hand-pose"
 import {
-  type StudioPoint,
-  toHairExtentPoints,
-  toTuftPoints,
-} from "~/routes/($lang).generation_.studio/utils/studio-doll-shape"
-import {
+  is3dLayer,
   type Studio3dLayer,
   type StudioCamera,
   type StudioPersonLayer,
   type StudioScene,
   type StudioTransform,
-  is3dLayer,
 } from "~/routes/($lang).generation_.studio/utils/studio-state"
 import {
   type StudioVrmBoneName,
@@ -628,8 +632,7 @@ export const createStudioEngine = (
       layer,
       root,
       fit,
-      sourceKey:
-        toSourceKey(layer),
+      sourceKey: toSourceKey(layer),
       vrm: null,
       doll: null,
       dollKey: "",
@@ -746,7 +749,11 @@ export const createStudioEngine = (
   const applyTransform = (entry: LayerEntry) => {
     const { position, rotation, scale } = entry.layer.transform
     entry.root.position.set(position.x, position.y, position.z)
-    entry.root.rotation.set(rotation.x * deg, rotation.y * deg, rotation.z * deg)
+    entry.root.rotation.set(
+      rotation.x * deg,
+      rotation.y * deg,
+      rotation.z * deg,
+    )
     if (entry.layer.kind === "person") {
       // 人物はいつも同じ比率で大きくする
       entry.root.scale.setScalar(scale.y)
@@ -854,9 +861,15 @@ export const createStudioEngine = (
       node(name)?.quaternion.copy(q)
     }
     node("leftHand")?.quaternion.copy(toWristRotation("left", hands.left.wrist))
-    node("rightHand")?.quaternion.copy(toWristRotation("right", hands.right.wrist))
+    node("rightHand")?.quaternion.copy(
+      toWristRotation("right", hands.right.wrist),
+    )
     node("leftFoot")?.quaternion.copy(toAnkleRotation("left", hands.leftAnkle))
-    node("rightFoot")?.quaternion.copy(toAnkleRotation("right", hands.rightAnkle))
+    node("rightFoot")?.quaternion.copy(
+      toAnkleRotation("right", hands.rightAnkle),
+    )
+    for (const [name, q] of toToeRotations(hands))
+      node(name)?.quaternion.copy(q)
   }
 
   /** VRM の指の T ポーズの向き（正規化したボーンの位置から。一度だけ調べる） */
@@ -882,7 +895,8 @@ export const createStudioEngine = (
         const parent = node?.parent
         const parentName = parent
           ? (Object.keys(rest).find(
-              (key) => humanoid.getNormalizedBoneNode(key as BoneName) === parent,
+              (key) =>
+                humanoid.getNormalizedBoneNode(key as BoneName) === parent,
             ) ?? null)
           : null
         current = parentName
@@ -923,7 +937,11 @@ export const createStudioEngine = (
   /** デッサン人形を今の体型・髪で作り直す（変わっていなければそのまま） */
   const syncDoll = (entry: LayerEntry, layer: StudioPersonLayer) => {
     if (dollTemplate === null) return null
-    const key = JSON.stringify([layer.body ?? null, layer.hair ?? null, layer.height])
+    const key = JSON.stringify([
+      layer.body ?? null,
+      layer.hair ?? null,
+      layer.height,
+    ])
     if (entry.doll !== null && entry.dollKey === key) return entry.doll
     if (entry.doll !== null) {
       entry.doll.root.removeFromParent()
@@ -949,8 +967,13 @@ export const createStudioEngine = (
     entry.fit.scale.setScalar(1)
     entry.fit.position.set(0, 0, 0)
     const rotations = toVrmBoneRotations(layer.pose)
-    for (const name of boneNames) doll.bones[name].quaternion.copy(rotations[name])
-    applyHandRotations(layer, (name) => doll.allBones.get(name) ?? null, doll.fingerDirections)
+    for (const name of boneNames)
+      doll.bones[name].quaternion.copy(rotations[name])
+    applyHandRotations(
+      layer,
+      (name) => doll.allBones.get(name) ?? null,
+      doll.fingerDirections,
+    )
     entry.root.updateMatrixWorld(true)
     // 床に着ける（髪は入れない。体のいちばん低い所）
     const box = new Box3()
@@ -958,6 +981,11 @@ export const createStudioEngine = (
     const lowest = (box.min.y - entry.root.position.y) / entry.root.scale.y
     entry.fit.position.y = -lowest
     entry.root.updateMatrixWorld(true)
+    doll.setExpression(toExpressionWeights(layer.expression))
+    const guides = normalizeGuides(layer.guides)
+    doll.guides.visible = guides.visible
+    ;(doll.guides.material as LineBasicMaterial).opacity = guides.opacity
+    if (guides.visible) doll.updateGuides()
     const world = (node: Object3D) => node.getWorldPosition(new Vector3())
     const b = doll.bones
     const scale = entry.root.scale.y
@@ -1020,7 +1048,9 @@ export const createStudioEngine = (
       vrm.humanoid.getNormalizedBoneNode(name)?.quaternion.copy(rotations[name])
     }
     const vrmNode = (name: string) =>
-      vrm.humanoid.getNormalizedBoneNode(name as Parameters<typeof vrm.humanoid.getNormalizedBoneNode>[0])
+      vrm.humanoid.getNormalizedBoneNode(
+        name as Parameters<typeof vrm.humanoid.getNormalizedBoneNode>[0],
+      )
     applyHandRotations(layer, vrmNode, vrmFingerDirections(vrm))
     vrm.humanoid.update()
     entry.root.updateMatrixWorld(true)
@@ -1055,8 +1085,7 @@ export const createStudioEngine = (
       }
     }
     for (const layer of layers) {
-      const sourceKey =
-        toSourceKey(layer)
+      const sourceKey = toSourceKey(layer)
       let entry = entries.get(layer.id)
       if (entry !== undefined && entry.sourceKey !== sourceKey) {
         disposeEntry(entry)
@@ -1164,7 +1193,9 @@ export const createStudioEngine = (
         handle.joint === selectedJoint ? jointSelectedMaterial : jointMaterial,
       )
       mesh.position.copy(handle.point)
-      mesh.scale.setScalar(handle.joint === selectedJoint ? radius * 1.4 : radius)
+      mesh.scale.setScalar(
+        handle.joint === selectedJoint ? radius * 1.4 : radius,
+      )
       mesh.renderOrder = 10
       jointGroup.add(mesh)
     }
@@ -1233,9 +1264,13 @@ export const createStudioEngine = (
     for (const entry of generationPeople()) {
       for (const points of entry.handPoints) {
         if (points === null) continue
-        const projected = points.map((point) => project(point, target, width, height))
+        const projected = points.map((point) =>
+          project(point, target, width, height),
+        )
         if (projected.some((p) => p.isBehind)) continue
-        result.push(projected.map((p) => ({ x: p.x + offsetX, y: p.y + offsetY })))
+        result.push(
+          projected.map((p) => ({ x: p.x + offsetX, y: p.y + offsetY })),
+        )
       }
     }
     return result
@@ -1246,7 +1281,11 @@ export const createStudioEngine = (
     for (const entry of generationPeople()) {
       const skeleton = entry.skeleton
       if (skeleton === null) continue
-      const points = [...skeleton.keypoints, skeleton.headCenter, ...entry.extraPoints]
+      const points = [
+        ...skeleton.keypoints,
+        skeleton.headCenter,
+        ...entry.extraPoints,
+      ]
         .map((point) => project(point, outputCamera, 1, 1))
         .filter((p) => !p.isBehind)
       const box = toSceneBox(points)
@@ -1286,14 +1325,26 @@ export const createStudioEngine = (
         ctx,
         rect.width,
         rect.height,
-        projectPeople(outputCamera, rect.width, rect.height, rect.left, rect.top),
+        projectPeople(
+          outputCamera,
+          rect.width,
+          rect.height,
+          rect.left,
+          rect.top,
+        ),
         { background: false },
       )
       drawOpenposeHands(
         ctx,
         rect.width,
         rect.height,
-        projectHands(outputCamera, rect.width, rect.height, rect.left, rect.top),
+        projectHands(
+          outputCamera,
+          rect.width,
+          rect.height,
+          rect.left,
+          rect.top,
+        ),
       )
       ctx.restore()
       return
@@ -1377,6 +1428,10 @@ export const createStudioEngine = (
       hide(transformHelper)
       hide(jointGroup)
       hide(hairGroup)
+      // ガイドラインは編集の目安だけ。生成の画像（奥行き・領域など）には入れない
+      for (const entry of entries.values()) {
+        if (entry.doll !== null) hide(entry.doll.guides)
+      }
     }
     if (kind === "depth") {
       fitDepthRange(target)
@@ -1512,10 +1567,16 @@ export const createStudioEngine = (
     for (const entry of entries.values()) {
       if (!entry.layer.isVisible || entry.layer.isLocked) continue
       if (entry.skeleton === null) continue
-      for (const point of [...entry.skeleton.keypoints, entry.skeleton.headCenter]) {
+      for (const point of [
+        ...entry.skeleton.keypoints,
+        entry.skeleton.headCenter,
+      ]) {
         const p = project(point, camera, rect.width, rect.height)
         if (p.isBehind) continue
-        const d = Math.hypot(p.x - (clientX - rect.left), p.y - (clientY - rect.top))
+        const d = Math.hypot(
+          p.x - (clientX - rect.left),
+          p.y - (clientY - rect.top),
+        )
         if (d < 32 && (best === null || d < best.d)) {
           best = { id: entry.layer.id, d }
         }
@@ -1534,7 +1595,10 @@ export const createStudioEngine = (
       for (const item of jointHandles(entry.skeleton)) {
         const p = project(item.point, camera, rect.width, rect.height)
         if (p.isBehind) continue
-        const d = Math.hypot(p.x - (clientX - rect.left), p.y - (clientY - rect.top))
+        const d = Math.hypot(
+          p.x - (clientX - rect.left),
+          p.y - (clientY - rect.top),
+        )
         if (d < 36 && (best === null || d < best.d)) {
           best = { id: entry.layer.id, joint: item.joint, d }
         }
@@ -1556,7 +1620,12 @@ export const createStudioEngine = (
     const rect = renderer.domElement.getBoundingClientRect()
     const person = toScenePerson(layer)
     const tipOf = (target: ScenePerson) =>
-      project(jointTip(computeSkeleton(target), joint), camera, rect.width, rect.height)
+      project(
+        jointTip(computeSkeleton(target), joint),
+        camera,
+        rect.width,
+        rect.height,
+      )
     const step = 4
     const base = tipOf(person)
     const moved = (axis: "pitch" | "roll") => {
@@ -1588,7 +1657,10 @@ export const createStudioEngine = (
   }
 
   const emitCamera = () => {
-    callbacks.onChangeCamera({ ...cameraState, target: { ...cameraState.target } })
+    callbacks.onChangeCamera({
+      ...cameraState,
+      target: { ...cameraState.target },
+    })
   }
 
   const pan = (dx: number, dy: number) => {
@@ -1608,7 +1680,10 @@ export const createStudioEngine = (
   }
 
   const zoom = (factor: number) => {
-    cameraState.distance = Math.min(30, Math.max(0.3, cameraState.distance * factor))
+    cameraState.distance = Math.min(
+      30,
+      Math.max(0.3, cameraState.distance * factor),
+    )
   }
 
   const readTransform = (entry: LayerEntry): StudioTransform => {
@@ -1690,7 +1765,10 @@ export const createStudioEngine = (
       let best: { index: number; point: Vector3; d: number } | null = null
       for (const handle of hairHandles()) {
         const p = project(handle.point, camera, rect.width, rect.height)
-        const d = Math.hypot(p.x - (event.clientX - rect.left), p.y - (event.clientY - rect.top))
+        const d = Math.hypot(
+          p.x - (event.clientX - rect.left),
+          p.y - (event.clientY - rect.top),
+        )
         if (!p.isBehind && d < 32 && (best === null || d < best.d)) {
           best = { ...handle, d }
         }
@@ -1773,7 +1851,10 @@ export const createStudioEngine = (
       const dx = event.clientX - drag.x
       const dy = event.clientY - drag.y
       cameraState.azimuth = normalizeDegrees(cameraState.azimuth - dx * 0.4)
-      cameraState.elevation = Math.min(89, Math.max(-60, cameraState.elevation + dy * 0.3))
+      cameraState.elevation = Math.min(
+        89,
+        Math.max(-60, cameraState.elevation + dy * 0.3),
+      )
       drag = { ...drag, x: event.clientX, y: event.clientY }
       emitCamera()
       requestRender()
@@ -1819,8 +1900,12 @@ export const createStudioEngine = (
       const grid = current?.grid
       const snap = (value: number) =>
         grid?.isSnap ? Math.round(value / grid.moveStep) * grid.moveStep : value
-      entry.root.position.x = snap(Math.min(15, Math.max(-15, point.x + drag.offsetX)))
-      entry.root.position.z = snap(Math.min(15, Math.max(-15, point.z + drag.offsetZ)))
+      entry.root.position.x = snap(
+        Math.min(15, Math.max(-15, point.x + drag.offsetX)),
+      )
+      entry.root.position.z = snap(
+        Math.min(15, Math.max(-15, point.z + drag.offsetZ)),
+      )
       callbacks.onTransform(entry.layer.id, readTransform(entry), false)
     }
   }
@@ -1834,7 +1919,9 @@ export const createStudioEngine = (
     const doll = entries.get(target.id)?.doll ?? null
     const point = planePoint(event.clientX, event.clientY, target.plane)
     if (doll === null || point === null) return
-    const local = doll.hairOrigin.worldToLocal(point).divideScalar(doll.headRadius)
+    const local = doll.hairOrigin
+      .worldToLocal(point)
+      .divideScalar(doll.headRadius)
     const round = (value: number) => Math.round(value * 1000) / 1000
     callbacks.onMoveHairPoint?.(
       target.id,
@@ -1905,7 +1992,10 @@ export const createStudioEngine = (
         const visible = grid.visible
         grid.removeFromParent()
         grid.dispose()
-        const divisions = Math.max(4, Math.min(120, Math.round(12 / next.grid.moveStep)))
+        const divisions = Math.max(
+          4,
+          Math.min(120, Math.round(12 / next.grid.moveStep)),
+        )
         grid = new GridHelper(12, divisions, 0x7a8499, 0x4a5163)
         grid.visible = visible
         scene.add(grid)
@@ -1967,8 +2057,18 @@ export const createStudioEngine = (
       const previousAspect = outputCamera.aspect
       outputCamera.aspect = width / height
       outputCamera.updateProjectionMatrix()
-      drawOpenpose(ctx, width, height, projectPeople(outputCamera, width, height))
-      drawOpenposeHands(ctx, width, height, projectHands(outputCamera, width, height))
+      drawOpenpose(
+        ctx,
+        width,
+        height,
+        projectPeople(outputCamera, width, height),
+      )
+      drawOpenposeHands(
+        ctx,
+        width,
+        height,
+        projectHands(outputCamera, width, height),
+      )
       outputCamera.aspect = previousAspect
       outputCamera.updateProjectionMatrix()
       return canvas.toDataURL("image/png")
@@ -2013,7 +2113,10 @@ export const createStudioEngine = (
         people.find((item) => item.layer.id === layerId) ?? people[0] ?? null
       const skeleton = entry?.skeleton ?? null
       if (skeleton === null) return null
-      const facing = Math.atan2(skeleton.torsoForward.x, skeleton.torsoForward.z)
+      const facing = Math.atan2(
+        skeleton.torsoForward.x,
+        skeleton.torsoForward.z,
+      )
       const toCamera = Math.atan2(
         outputCamera.position.x - skeleton.pelvis.x,
         outputCamera.position.z - skeleton.pelvis.z,
@@ -2026,7 +2129,9 @@ export const createStudioEngine = (
       ].map((point) => point.clone().project(outputCamera))
       const ys = points.map((point) => point.y)
       return {
-        relativeAzimuth: normalizeDegrees(((toCamera - facing) * 180) / Math.PI),
+        relativeAzimuth: normalizeDegrees(
+          ((toCamera - facing) * 180) / Math.PI,
+        ),
         elevation: cameraState.elevation,
         roll: cameraState.roll,
         framing: (Math.max(...ys) - Math.min(...ys)) / 2,
@@ -2043,8 +2148,16 @@ export const createStudioEngine = (
       const pick = (axis: "x" | "y" | "z", f: (...v: number[]) => number) =>
         f(...points.map((p) => p[axis]))
       return {
-        min: { x: pick("x", Math.min), y: pick("y", Math.min), z: pick("z", Math.min) },
-        max: { x: pick("x", Math.max), y: pick("y", Math.max), z: pick("z", Math.max) },
+        min: {
+          x: pick("x", Math.min),
+          y: pick("y", Math.min),
+          z: pick("z", Math.min),
+        },
+        max: {
+          x: pick("x", Math.max),
+          y: pick("y", Math.max),
+          z: pick("z", Math.max),
+        },
       }
     },
     getFrameRect: () => frameRect,

@@ -1,3 +1,4 @@
+import type { MessageDescriptor } from "@lingui/core"
 import { useLingui } from "@lingui/react/macro"
 import {
   ChevronDownIcon,
@@ -14,6 +15,7 @@ import {
   createHairTuft,
   maxHairTufts,
   normalizeBody,
+  normalizeGuides,
   normalizeHair,
   type StudioHair,
   type StudioHairTuft,
@@ -24,15 +26,25 @@ import {
   tuftControlCount,
 } from "~/routes/($lang).generation_.studio/utils/studio-doll-shape"
 import {
+  createExpression,
+  normalizeExpression,
+  type StudioEyeId,
+  studioExpressionPresets,
+  studioEyeOptions,
+  studioMouthOptions,
+} from "~/routes/($lang).generation_.studio/utils/studio-expression"
+import {
   applyHandPreset,
   createDefaultHands,
   normalizeHands,
   type StudioHandPose,
   type StudioHands,
+  type StudioToePose,
   type StudioWristRotation,
   studioFingerLabels,
   studioFingerNames,
   studioHandPresets,
+  studioToePresets,
   studioWristRanges,
 } from "~/routes/($lang).generation_.studio/utils/studio-hand-pose"
 import {
@@ -393,7 +405,7 @@ export function StudioHandsPanel(props: {
         <div className="text-xs font-medium">
           {side === "left" ? t`左手` : t`右手`}
         </div>
-        <div className="grid grid-cols-5 gap-1">
+        <div className="grid grid-cols-4 gap-1">
           {studioHandPresets.map((preset) => (
             <button
               key={preset.id}
@@ -493,9 +505,67 @@ export function StudioHandsPanel(props: {
       </div>
     )
   }
+  const toeLabels = [t`親指`, t`第2指`, t`第3指`, t`第4指`, t`小指`]
+  const toeSection = (side: "left" | "right") => {
+    const toes = side === "left" ? hands.leftToes : hands.rightToes
+    const setToes = (next: StudioToePose, mergeKey?: string) =>
+      change(
+        side === "left" ? { leftToes: next } : { rightToes: next },
+        mergeKey,
+      )
+    return (
+      <div className="space-y-2">
+        <div className="text-xs font-medium">
+          {side === "left" ? t`左の足指` : t`右の足指`}
+        </div>
+        <div className="grid grid-cols-4 gap-1">
+          {studioToePresets.map((preset) => (
+            <button
+              key={preset.id}
+              type="button"
+              onClick={() =>
+                setToes({
+                  curl: [...preset.toes.curl],
+                  spread: preset.toes.spread,
+                })
+              }
+              className="h-8 rounded-md border bg-background px-0.5 text-[10px] hover:bg-muted"
+            >
+              {t(preset.label)}
+            </button>
+          ))}
+        </div>
+        {toes.curl.map((value, i) => (
+          <ValueSlider
+            key={toeLabels[i]}
+            label={`${toeLabels[i]}（${t`反らす`} − ${t`曲げる`}）`}
+            value={value}
+            min={-1}
+            max={1}
+            step={0.01}
+            onChange={(next) => {
+              const curl = [...toes.curl] as StudioToePose["curl"]
+              curl[i] = next
+              setToes({ ...toes, curl }, `toes:${id}:${side}:${i}`)
+            }}
+          />
+        ))}
+        <ValueSlider
+          label={t`足指の開き`}
+          value={toes.spread}
+          min={0}
+          max={1}
+          step={0.01}
+          onChange={(next) =>
+            setToes({ ...toes, spread: next }, `toes:${id}:${side}:spread`)
+          }
+        />
+      </div>
+    )
+  }
   return (
-    <Section title={t`手・足首`}>
-      <div className="grid grid-cols-5 gap-1">
+    <Section title={t`手・足`}>
+      <div className="grid grid-cols-4 gap-1">
         {studioHandPresets.map((preset) => (
           <button
             key={preset.id}
@@ -518,14 +588,163 @@ export function StudioHandsPanel(props: {
       {handSection("left")}
       {ankleSection("right")}
       {ankleSection("left")}
+      {props.layer.characterId === "doll" && (
+        <>
+          {toeSection("right")}
+          {toeSection("left")}
+        </>
+      )}
       <button
         type="button"
         onClick={() => props.onChange({ hands: createDefaultHands() })}
         className="flex h-8 w-full items-center justify-center gap-1 rounded-md border bg-background text-xs hover:bg-muted"
       >
         <RotateCcwIcon className="size-3.5" />
-        {t`手・足首を戻す`}
+        {t`手・足を戻す`}
       </button>
     </Section>
+  )
+}
+
+/**
+ * デッサン人形の表情（目は左右別・口・舌）
+ */
+export function StudioExpressionPanel(props: {
+  layer: StudioPersonLayer
+  onChange: ChangePerson
+}) {
+  const { t } = useLingui()
+  const expression = normalizeExpression(props.layer.expression)
+  const id = props.layer.id
+  const change = (patch: Partial<typeof expression>, mergeKey?: string) =>
+    props.onChange({ expression: { ...expression, ...patch } }, mergeKey)
+  const choice = <T extends string>(
+    options: { id: T; label: MessageDescriptor }[],
+    value: T,
+    onSelect: (next: T) => void,
+  ) => (
+    <div className="grid grid-cols-4 gap-1">
+      {options.map((option) => (
+        <button
+          key={option.id}
+          type="button"
+          onClick={() => onSelect(option.id)}
+          className={cn(
+            "h-8 rounded-md border bg-background px-0.5 text-[10px] hover:bg-muted",
+            value === option.id && "border-primary bg-primary/10",
+          )}
+        >
+          {t(option.label)}
+        </button>
+      ))}
+    </div>
+  )
+  return (
+    <Section title={t`表情`}>
+      <div className="grid grid-cols-3 gap-1">
+        {studioExpressionPresets.map((preset) => (
+          <button
+            key={preset.id}
+            type="button"
+            onClick={() =>
+              props.onChange({ expression: { ...preset.expression } })
+            }
+            className="h-8 rounded-md border bg-background px-0.5 text-[11px] hover:bg-muted"
+          >
+            {t(preset.label)}
+          </button>
+        ))}
+      </div>
+      <div className="text-xs font-medium">{t`右目`}</div>
+      {choice(studioEyeOptions, expression.rightEye, (next: StudioEyeId) =>
+        change({ rightEye: next }),
+      )}
+      <div className="text-xs font-medium">{t`左目`}</div>
+      {choice(studioEyeOptions, expression.leftEye, (next: StudioEyeId) =>
+        change({ leftEye: next }),
+      )}
+      <div className="text-xs font-medium">{t`口`}</div>
+      {choice(studioMouthOptions, expression.mouth, (next) =>
+        change({ mouth: next }),
+      )}
+      <ValueSlider
+        label={t`舌を出す`}
+        value={expression.tongue}
+        min={0}
+        max={1}
+        step={0.01}
+        onChange={(value) => change({ tongue: value }, `tongue:${id}`)}
+      />
+      <ValueSlider
+        label={t`舌の長さ`}
+        value={expression.tongueLength}
+        min={0}
+        max={1}
+        step={0.01}
+        onChange={(value) =>
+          change({ tongueLength: value }, `tongueLength:${id}`)
+        }
+      />
+      <ValueSlider
+        label={t`舌の向き（下 − 上）`}
+        value={expression.tongueAngle}
+        min={-1}
+        max={1}
+        step={0.01}
+        onChange={(value) =>
+          change({ tongueAngle: value }, `tongueAngle:${id}`)
+        }
+      />
+      <button
+        type="button"
+        onClick={() => props.onChange({ expression: createExpression() })}
+        className="flex h-8 w-full items-center justify-center gap-1 rounded-md border bg-background text-xs hover:bg-muted"
+      >
+        <RotateCcwIcon className="size-3.5" />
+        {t`表情を戻す`}
+      </button>
+    </Section>
+  )
+}
+
+/**
+ * ガイドライン（体の表面の薄い紫の線）。表示だけで、生成の画像には入らない
+ */
+export function StudioGuidesPanel(props: {
+  layer: StudioPersonLayer
+  onChange: ChangePerson
+}) {
+  const { t } = useLingui()
+  const guides = normalizeGuides(props.layer.guides)
+  return (
+    <div className="space-y-2 rounded-md border p-2">
+      <label className="flex items-center justify-between text-xs">
+        <span>{t`ガイドライン`}</span>
+        <Switch
+          checked={guides.visible}
+          onCheckedChange={(checked) =>
+            props.onChange({ guides: { ...guides, visible: checked } })
+          }
+        />
+      </label>
+      {guides.visible && (
+        <ValueSlider
+          label={t`ガイドラインの濃さ`}
+          value={guides.opacity}
+          min={0.1}
+          max={1}
+          step={0.05}
+          onChange={(value) =>
+            props.onChange(
+              { guides: { ...guides, opacity: value } },
+              `guides:${props.layer.id}`,
+            )
+          }
+        />
+      )}
+      <p className="text-[10px] text-muted-foreground">
+        {t`ガイドラインは編集の目安です。生成に使う画像（骨格・奥行き・領域）には入りません`}
+      </p>
+    </div>
   )
 }

@@ -6,6 +6,8 @@ import {
   DoubleSide,
   Float32BufferAttribute,
   Group,
+  LineBasicMaterial,
+  LineSegments,
   type Material,
   Matrix4,
   Mesh,
@@ -32,6 +34,7 @@ import {
   toShellPoint,
   toTuftPoints,
 } from "~/routes/($lang).generation_.studio/utils/studio-doll-shape"
+import { isExpressionMorph } from "~/routes/($lang).generation_.studio/utils/studio-expression"
 import type { StudioVrmBoneName } from "~/routes/($lang).generation_.studio/utils/studio-vrm-pose"
 
 /**
@@ -67,6 +70,15 @@ export type StudioDoll = {
   /** 体の形（床に着けるときに使う。髪は入れない） */
   bodyMeshes: Mesh[]
   materials: Material[]
+  /**
+   * ガイドライン（体の表面に沿った薄い紫の線。編集の目安で、生成の画像には描かない）。
+   * モデルとは別の物なので、エンジンが生成用に描くときは隠す
+   */
+  guides: LineSegments
+  /** ガイドラインを今のポーズに合わせる（見えているときだけ呼ぶ） */
+  updateGuides: () => void
+  /** 表情のモーフの重み（名前 → 0〜1。無い名前は 0） */
+  setExpression: (weights: Map<string, number>) => void
   dispose: () => void
 }
 
@@ -88,6 +100,169 @@ export type StudioDollTemplate = {
   /** 点のつながり（法線をならすのに使う）。neighbors[offsets[i]..offsets[i+1]] */
   offsets: Uint32Array
   neighbors: Uint32Array
+  /** ガイドラインの線分の端（2 点の間の位置: a・b の点の番号と割合 t）。2 つで 1 本 */
+  guide: { a: Uint32Array; b: Uint32Array; t: Float32Array }
+}
+
+/**
+ * ガイドラインを作る: 体の面を平面で切った線（頭と体の中心線・目の高さ・首・胸・腰・骨盤・
+ * 肩・肘・手首・脚の付け根・膝・足首）。端を「三角形の辺の 2 点の間」で持つので、ポーズ・体型を
+ * 変えても面に乗ったまま動く
+ */
+const toGuideSegments = (
+  positions: Float32Array,
+  index: ArrayLike<number>,
+  names: string[],
+  rest: Vector3[],
+) => {
+  const at = (name: string) => {
+    const i = names.indexOf(name)
+    return i < 0 ? null : rest[i]
+  }
+  type Cut = {
+    origin: Vector3
+    normal: Vector3
+    /** 線を残す範囲（三角形の真ん中で判定） */
+    keep: (p: Vector3) => boolean
+  }
+  const cuts: Cut[] = []
+  const nearSegment = (
+    a: Vector3,
+    b: Vector3,
+    radius: number,
+    extend = 0.3,
+  ) => {
+    const ab = b.clone().sub(a)
+    const length2 = ab.lengthSq()
+    return (p: Vector3) => {
+      const t = p.clone().sub(a).dot(ab) / length2
+      if (t < -extend || t > 1 + extend) return false
+      return (
+        p.distanceTo(
+          a.clone().addScaledVector(ab, Math.min(1, Math.max(0, t))),
+        ) < radius
+      )
+    }
+  }
+  const head = at("head")
+  const headTop = at("headTop")
+  const neck = at("neck")
+  const hips = at("hips")
+  const spine = at("spine")
+  const upperChest = at("upperChest") ?? at("chest")
+  if (head && headTop && neck) {
+    const height = headTop.y - head.y
+    // 頭・顔の中心線、目の高さ
+    cuts.push({
+      origin: head,
+      normal: new Vector3(1, 0, 0),
+      keep: (p) => p.y > head.y - height * 0.25,
+    })
+    const eye = head.clone().setY(head.y + height * 0.37)
+    cuts.push({
+      origin: eye,
+      normal: new Vector3(0, 1, 0),
+      keep: (p) => p.distanceTo(eye) < height * 0.75,
+    })
+    // 首の付け根
+    const base = neck.clone().lerp(head, 0.15)
+    cuts.push({
+      origin: base,
+      normal: head.clone().sub(neck).normalize(),
+      keep: (p) => p.distanceTo(base) < height * 0.45,
+    })
+  }
+  if (hips && neck && spine && upperChest) {
+    const torsoX = Math.abs((at("leftUpperArm") ?? new Vector3(0.15)).x) * 0.95
+    // 体の中心線（前と後ろ）
+    cuts.push({
+      origin: hips,
+      normal: new Vector3(1, 0, 0),
+      keep: (p) => p.y > hips.y - 0.08 && p.y < neck.y,
+    })
+    // 胸・腰・骨盤の横線
+    for (const [point, y] of [
+      [upperChest, upperChest.y],
+      [spine, spine.y + (upperChest.y - spine.y) * 0.1],
+      [hips, hips.y],
+    ] as const) {
+      cuts.push({
+        origin: point.clone().setY(y),
+        normal: new Vector3(0, 1, 0),
+        keep: (p) => Math.abs(p.x) < torsoX && Math.abs(p.z) < 0.25,
+      })
+    }
+  }
+  // 手足の関節（肩・肘・手首・脚の付け根・膝・足首）
+  for (const side of ["left", "right"]) {
+    for (const [joint, parent, child, radius] of [
+      ["UpperArm", "Shoulder", "LowerArm", 0.075],
+      ["LowerArm", "UpperArm", "Hand", 0.06],
+      ["Hand", "LowerArm", "MiddleProximal", 0.045],
+      ["UpperLeg", "hips", "LowerLeg", 0.13],
+      ["LowerLeg", "UpperLeg", "Foot", 0.08],
+      ["Foot", "LowerLeg", "Toes", 0.07],
+    ] as const) {
+      const j = at(`${side}${joint}`)
+      const c = at(`${side}${child}`)
+      const pa = parent === "hips" ? hips : at(`${side}${parent}`)
+      if (!j || !c || !pa) continue
+      const normal =
+        joint === "Foot"
+          ? j
+              .clone()
+              .sub(at(`${side}LowerLeg`) ?? pa)
+              .normalize()
+          : c.clone().sub(j).normalize()
+      const keepLimb = nearSegment(
+        j.clone().lerp(pa, 0.5),
+        j.clone().lerp(c, 0.5),
+        radius,
+        0,
+      )
+      cuts.push({
+        origin: j,
+        normal,
+        keep: (p) =>
+          keepLimb(p) && (joint !== "UpperLeg" || Math.abs(p.x) > 0.01),
+      })
+    }
+  }
+  const a: number[] = []
+  const b: number[] = []
+  const t: number[] = []
+  const p = [new Vector3(), new Vector3(), new Vector3()]
+  const center = new Vector3()
+  const d = [0, 0, 0]
+  for (const cut of cuts) {
+    for (let k = 0; k < index.length; k += 3) {
+      const ids = [index[k], index[k + 1], index[k + 2]]
+      for (let m = 0; m < 3; m += 1) {
+        p[m].fromArray(positions, ids[m] * 3)
+        d[m] = p[m].clone().sub(cut.origin).dot(cut.normal)
+      }
+      const above = d.filter((v) => v > 0).length
+      if (above === 0 || above === 3) continue
+      center
+        .copy(p[0])
+        .add(p[1])
+        .add(p[2])
+        .multiplyScalar(1 / 3)
+      if (!cut.keep(center)) continue
+      for (let m = 0; m < 3; m += 1) {
+        const n = (m + 1) % 3
+        if (d[m] > 0 === d[n] > 0) continue
+        a.push(ids[m])
+        b.push(ids[n])
+        t.push(d[m] / (d[m] - d[n]))
+      }
+    }
+  }
+  return {
+    a: Uint32Array.from(a),
+    b: Uint32Array.from(b),
+    t: Float32Array.from(t),
+  }
 }
 
 /** 三角形から点のつながりを作る */
@@ -110,6 +285,7 @@ const toNeighbors = (count: number, index: ArrayLike<number>) => {
 
 const bodyColor = "#d6cfe0"
 const hairColor = "#5a4636"
+const guideColor = "#a78bfa"
 
 /** GLB を読んで、形・重み・モーフ・ボーンを取り出す */
 export const toStudioDollTemplate = (gltf: GLTF): StudioDollTemplate => {
@@ -169,11 +345,10 @@ export const toStudioDollTemplate = (gltf: GLTF): StudioDollTemplate => {
   }
   const bustOffset = Number(skinned.userData.studioBustOffset ?? 0)
   const index = geometry.index ? geometry.index.array : null
-  const { offsets, neighbors } = toNeighbors(
-    position.count,
-    index ?? Array.from({ length: position.count }, (_, i) => i),
-  )
+  const triangles = index ?? Array.from({ length: position.count }, (_, i) => i)
+  const { offsets, neighbors } = toNeighbors(position.count, triangles)
   return {
+    guide: toGuideSegments(positions, triangles, names, rest),
     offsets,
     neighbors,
     positions,
@@ -470,8 +645,7 @@ export const createStudioDoll = (props: {
   const moves = owners.map((owner) => {
     const standard = baseTargets.heads.get(owner) ?? new Vector3()
     const restIndex = template.names.indexOf(owner)
-    const baseHead =
-      restIndex < 0 ? standard : template.rest[restIndex].clone()
+    const baseHead = restIndex < 0 ? standard : template.rest[restIndex].clone()
     const head = baseHead
       .clone()
       .add((targets.heads.get(owner) ?? standard).clone().sub(standard))
@@ -532,6 +706,19 @@ export const createStudioDoll = (props: {
   )
   geometry.computeVertexNormals()
   smoothNormals(geometry, template, 2)
+  // 表情のモーフは焼きこまず、毎回の重みで動かす
+  const expressionNames = [...template.morphs.keys()].filter(isExpressionMorph)
+  if (expressionNames.length > 0) {
+    geometry.morphAttributes.position = expressionNames.map((name) => {
+      const attribute = new Float32BufferAttribute(
+        template.morphs.get(name) as Float32Array,
+        3,
+      )
+      attribute.name = name
+      return attribute
+    })
+    geometry.morphTargetsRelative = true
+  }
 
   // ボーン（T ポーズで回転 0。位置は親から見た位置）
   const root = new Group()
@@ -557,18 +744,64 @@ export const createStudioDoll = (props: {
   const bodyMaterial = new MeshStandardMaterial({
     color: bodyColor,
     roughness: 0.62,
+    // ガイドラインを面の上に見せる（体の奥行きを少しだけ奥へ。生成の奥行きは別の材質で描く）
+    polygonOffset: true,
+    polygonOffsetFactor: 1,
+    polygonOffsetUnits: 1,
   })
   const hairMaterial = new MeshStandardMaterial({
     color: hairColor,
     roughness: 0.75,
     side: DoubleSide,
   })
-  const materials = [bodyMaterial, hairMaterial]
+  const guideMaterial = new LineBasicMaterial({
+    color: guideColor,
+    transparent: true,
+    opacity: 0.6,
+    depthWrite: false,
+  })
+  const materials = [bodyMaterial, hairMaterial, guideMaterial]
   const mesh = new SkinnedMesh(geometry, bodyMaterial)
   mesh.name = "StudioDoll"
   root.add(mesh)
   root.updateMatrixWorld(true)
   mesh.bind(skeleton, new Matrix4())
+
+  // ガイドライン（端は面の 2 点の間。updateGuides でポーズ後の位置へ）
+  const guide = template.guide
+  const guidePositions = new Float32Array(guide.t.length * 3)
+  const guideGeometry = new BufferGeometry()
+  guideGeometry.setAttribute("position", new BufferAttribute(guidePositions, 3))
+  const guides = new LineSegments(guideGeometry, guideMaterial)
+  guides.name = "StudioDollGuides"
+  guides.renderOrder = 2
+  root.add(guides)
+  const guideVertices = [...new Set([...guide.a, ...guide.b])]
+  const posed = new Map<number, Vector3>()
+  const updateGuides = () => {
+    root.updateMatrixWorld(true)
+    for (const i of guideVertices) {
+      const target = posed.get(i) ?? new Vector3()
+      mesh.getVertexPosition(i, target)
+      posed.set(i, target)
+    }
+    const pa = new Vector3()
+    for (let k = 0; k < guide.t.length; k += 1) {
+      pa.copy(posed.get(guide.a[k]) as Vector3)
+        .lerp(posed.get(guide.b[k]) as Vector3, guide.t[k])
+        .toArray(guidePositions, k * 3)
+    }
+    guideGeometry.attributes.position.needsUpdate = true
+    guideGeometry.computeBoundingSphere()
+  }
+  const setExpression = (weights: Map<string, number>) => {
+    const dictionary = mesh.morphTargetDictionary
+    const influences = mesh.morphTargetInfluences
+    if (!dictionary || !influences) return
+    for (const [name, i] of Object.entries(dictionary)) {
+      influences[i] = weights.get(name) ?? 0
+    }
+  }
 
   const allBones = new Map(bones.map((bone) => [bone.name, bone]))
   const find = (name: string) => {
@@ -632,10 +865,14 @@ export const createStudioDoll = (props: {
     hairOrigin,
     bodyMeshes: [mesh],
     materials,
+    guides,
+    updateGuides,
+    setExpression,
     dispose: () => {
       root.traverse((child) => {
         if (child instanceof Mesh) child.geometry.dispose()
       })
+      guideGeometry.dispose()
       skeleton.dispose()
       for (const material of materials) material.dispose()
     },

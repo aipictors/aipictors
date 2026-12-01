@@ -1,6 +1,10 @@
 import { useLingui } from "@lingui/react/macro"
 import { ChevronDownIcon, Loader2Icon, SparklesIcon } from "lucide-react"
-import { Collapsible, CollapsibleContent, CollapsibleTrigger } from "~/components/ui/collapsible"
+import {
+  Collapsible,
+  CollapsibleContent,
+  CollapsibleTrigger,
+} from "~/components/ui/collapsible"
 import { Slider } from "~/components/ui/slider"
 import { Textarea } from "~/components/ui/textarea"
 import { cn } from "~/lib/utils"
@@ -49,7 +53,9 @@ export function StudioGeneratePanel(props: Props) {
           <div className="space-y-1">
             <div className="flex justify-between text-xs">
               <span>{t`構図の強さ`}</span>
-              <span className="text-muted-foreground tabular-nums">{props.weight.toFixed(2)}</span>
+              <span className="text-muted-foreground tabular-nums">
+                {props.weight.toFixed(2)}
+              </span>
             </div>
             <Slider
               aria-label={t`構図の強さ`}

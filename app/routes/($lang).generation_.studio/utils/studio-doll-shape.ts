@@ -10,11 +10,31 @@ import { msg } from "@lingui/core/macro"
  */
 
 /**
- * デッサン人形の GLB（Tripo の人形を scripts/studio/tripo-doll-prep.py → tripo-doll-build.py で整え、R2 に置く）。
+ * デッサン人形の GLB（Tripo の人形を scripts/studio/tripo-doll2-prep.py → tripo-doll2-build.py で整え、R2 に置く。
+ * 指・足指が分かれ、足指のボーン・表情のモーフ・舌がある）。
  * 作り直したら番号を上げる（長くキャッシュするので、同じ名前で上書きしない）
  */
 export const studioDollUrl =
-  "https://assets.aipictors.com/generation/studio/characters/studio-doll-tripo-v1.glb"
+  "https://assets.aipictors.com/generation/studio/characters/studio-doll-v2.glb"
+
+/** ガイドライン（体の表面の薄い紫の線。表示だけで生成の画像には入らない） */
+export type StudioGuides = {
+  visible: boolean
+  /** 濃さ（0.1〜1） */
+  opacity: number
+}
+
+export const normalizeGuides = (value: unknown): StudioGuides => {
+  const record =
+    typeof value === "object" && value !== null
+      ? (value as Record<string, unknown>)
+      : {}
+  const opacity =
+    typeof record.opacity === "number" && Number.isFinite(record.opacity)
+      ? Math.min(1, Math.max(0.1, record.opacity))
+      : 0.55
+  return { visible: record.visible !== false, opacity }
+}
 
 /** 体型（1 が標準。胸だけは 0〜1 の大きさ） */
 export type StudioBodyShape = {

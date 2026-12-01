@@ -66,7 +66,10 @@ export function StudioRecentResults(props: Props) {
           <HistoryIcon className="size-3.5" />
           {t`最近の生成`}
         </h2>
-        <Link to="/generation" className="text-muted-foreground text-xs underline">
+        <Link
+          to="/generation"
+          className="text-muted-foreground text-xs underline"
+        >
           {t`生成画面で履歴を見る`}
         </Link>
       </div>
@@ -78,13 +81,17 @@ export function StudioRecentResults(props: Props) {
             <button
               key={result.id}
               type="button"
-              onClick={() => setOpenUrl(normalizeGenerativeFileUrl(result.imageUrl ?? ""))}
+              onClick={() =>
+                setOpenUrl(normalizeGenerativeFileUrl(result.imageUrl ?? ""))
+              }
               className="aspect-square overflow-hidden rounded-md bg-muted hover:opacity-80"
               aria-label={t`この生成結果を表示`}
             >
               <img
                 src={toResizedImageUrl(
-                  normalizeGenerativeFileUrl(result.thumbnailUrl || result.imageUrl || ""),
+                  normalizeGenerativeFileUrl(
+                    result.thumbnailUrl || result.imageUrl || "",
+                  ),
                   480,
                 )}
                 alt=""
@@ -95,10 +102,19 @@ export function StudioRecentResults(props: Props) {
           ))}
         </div>
       )}
-      <Dialog open={openUrl !== null} onOpenChange={(open) => !open && setOpenUrl(null)}>
+      <Dialog
+        open={openUrl !== null}
+        onOpenChange={(open) => !open && setOpenUrl(null)}
+      >
         <DialogContent className="max-w-3xl p-2">
           <DialogTitle className="sr-only">{t`生成結果`}</DialogTitle>
-          {openUrl && <img src={openUrl} alt="" className="max-h-[85vh] w-full object-contain" />}
+          {openUrl && (
+            <img
+              src={openUrl}
+              alt=""
+              className="max-h-[85vh] w-full object-contain"
+            />
+          )}
         </DialogContent>
       </Dialog>
     </section>

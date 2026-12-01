@@ -23,7 +23,11 @@ import { parseStudioScene } from "~/routes/($lang).generation_.studio/utils/stud
  */
 
 export type StudioShareKind = "SCENE" | "POSE" | "PERSON" | "OBJECT" | "DRAWING"
-export type StudioShareLicense = "FREE" | "CREDIT" | "NO_MODIFY" | "NON_COMMERCIAL"
+export type StudioShareLicense =
+  | "FREE"
+  | "CREDIT"
+  | "NO_MODIFY"
+  | "NON_COMMERCIAL"
 export type StudioShareRating = "G" | "R15" | "R18" | "R18G"
 export type StudioLoadMode = "replace" | "append" | "pose"
 
@@ -40,7 +44,12 @@ export const studioShareLicenses: StudioShareLicense[] = [
   "NO_MODIFY",
   "NON_COMMERCIAL",
 ]
-export const studioShareRatings: StudioShareRating[] = ["G", "R15", "R18", "R18G"]
+export const studioShareRatings: StudioShareRating[] = [
+  "G",
+  "R15",
+  "R18",
+  "R18G",
+]
 
 export const studioShareMaxTags = 10
 export const studioShareMaxTagLength = 30
@@ -110,7 +119,9 @@ export const normalizeStudioShareTags = (tags: readonly string[]) => {
 export const splitStudioShareTags = (text: string) =>
   text.split(/[,、，\s]+/).filter((tag) => tag.length > 0)
 
-const knownCharacterIds = new Set<string>(studioCharacterModels.map((item) => item.id))
+const knownCharacterIds = new Set<string>(
+  studioCharacterModels.map((item) => item.id),
+)
 const knownObjectIds = new Set(studioObjects.map((item) => item.id))
 const knownPresetIds = new Set(studioScenePresets.map((item) => item.id))
 
@@ -182,7 +193,9 @@ export const applySharedStudioScene = (
   }
   let scene = current
   let skipped = 0
-  const hasBackground = current.layers.some((layer) => layer.kind === "background")
+  const hasBackground = current.layers.some(
+    (layer) => layer.kind === "background",
+  )
   // 上から順に入れると逆さになるので、下から足す（addLayer は選んでいるものの上に入れる）
   for (const layer of [...shared.layers].reverse()) {
     if (layer.kind === "background" && hasBackground) {
@@ -220,7 +233,10 @@ export const replaceSceneDataImages = (
   ...scene,
   layers: scene.layers.map((layer) =>
     layer.kind === "background" && layer.imageDataUrl !== null
-      ? { ...layer, imageDataUrl: urls.get(layer.imageDataUrl) ?? layer.imageDataUrl }
+      ? {
+          ...layer,
+          imageDataUrl: urls.get(layer.imageDataUrl) ?? layer.imageDataUrl,
+        }
       : layer,
   ),
 })

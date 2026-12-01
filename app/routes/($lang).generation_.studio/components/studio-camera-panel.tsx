@@ -15,14 +15,26 @@ export const studioCameraPresets: {
   label: MessageDescriptor
   camera: Partial<StudioCamera>
 }[] = [
-  { id: "front", label: msg`正面`, camera: { azimuth: 0, elevation: 5, roll: 0 } },
-  { id: "diagonal", label: msg`斜め`, camera: { azimuth: 35, elevation: 10, roll: 0 } },
+  {
+    id: "front",
+    label: msg`正面`,
+    camera: { azimuth: 0, elevation: 5, roll: 0 },
+  },
+  {
+    id: "diagonal",
+    label: msg`斜め`,
+    camera: { azimuth: 35, elevation: 10, roll: 0 },
+  },
   {
     id: "side",
-    label: msg({ message: `横`, context: "Side" }),
+    label: msg({ message: "横", context: "Side" }),
     camera: { azimuth: 90, elevation: 5, roll: 0 },
   },
-  { id: "back", label: msg`後ろ`, camera: { azimuth: 180, elevation: 8, roll: 0 } },
+  {
+    id: "back",
+    label: msg`後ろ`,
+    camera: { azimuth: 180, elevation: 8, roll: 0 },
+  },
   { id: "above", label: msg`見下ろし`, camera: { elevation: 45 } },
   { id: "below", label: msg`あおり`, camera: { elevation: -20 } },
 ]
@@ -59,7 +71,9 @@ export function StudioCameraPanel(props: Props) {
           max={135}
           step={1}
           value={[focalLength]}
-          onValueChange={(value) => props.onChange({ fov: toFov(value[0]) }, "camera-fov")}
+          onValueChange={(value) =>
+            props.onChange({ fov: toFov(value[0]) }, "camera-fov")
+          }
         />
         <div className="flex gap-1">
           {focalLengths.map((value) => (
@@ -69,7 +83,9 @@ export function StudioCameraPanel(props: Props) {
               onClick={() => props.onChange({ fov: toFov(value) })}
               className={cn(
                 "h-7 flex-1 rounded-md border text-[11px]",
-                focalLength === value ? "bg-muted font-semibold" : "bg-background hover:bg-muted",
+                focalLength === value
+                  ? "bg-muted font-semibold"
+                  : "bg-background hover:bg-muted",
               )}
             >
               {value}
@@ -80,7 +96,9 @@ export function StudioCameraPanel(props: Props) {
       <div className="space-y-1">
         <div className="flex justify-between text-xs">
           <span>{t`傾き`}</span>
-          <span className="text-muted-foreground tabular-nums">{Math.round(props.camera.roll)}°</span>
+          <span className="text-muted-foreground tabular-nums">
+            {Math.round(props.camera.roll)}°
+          </span>
         </div>
         <Slider
           aria-label={t`傾き`}
@@ -88,7 +106,9 @@ export function StudioCameraPanel(props: Props) {
           max={45}
           step={1}
           value={[props.camera.roll]}
-          onValueChange={(value) => props.onChange({ roll: value[0] }, "camera-roll")}
+          onValueChange={(value) =>
+            props.onChange({ roll: value[0] }, "camera-roll")
+          }
         />
       </div>
       <div className="grid grid-cols-3 gap-1">
@@ -133,12 +153,36 @@ export function StudioViewCube(props: CubeProps) {
     transform: string
     camera: Partial<StudioCamera>
   }[] = [
-    { label: t`前`, transform: `translateZ(${half}px)`, camera: { azimuth: 0, elevation: 0 } },
-    { label: t`後`, transform: `rotateY(180deg) translateZ(${half}px)`, camera: { azimuth: 180, elevation: 0 } },
-    { label: t`右`, transform: `rotateY(-90deg) translateZ(${half}px)`, camera: { azimuth: -90, elevation: 0 } },
-    { label: t`左`, transform: `rotateY(90deg) translateZ(${half}px)`, camera: { azimuth: 90, elevation: 0 } },
-    { label: t`上`, transform: `rotateX(90deg) translateZ(${half}px)`, camera: { elevation: 89 } },
-    { label: t`下`, transform: `rotateX(-90deg) translateZ(${half}px)`, camera: { elevation: -45 } },
+    {
+      label: t`前`,
+      transform: `translateZ(${half}px)`,
+      camera: { azimuth: 0, elevation: 0 },
+    },
+    {
+      label: t`後`,
+      transform: `rotateY(180deg) translateZ(${half}px)`,
+      camera: { azimuth: 180, elevation: 0 },
+    },
+    {
+      label: t`右`,
+      transform: `rotateY(-90deg) translateZ(${half}px)`,
+      camera: { azimuth: -90, elevation: 0 },
+    },
+    {
+      label: t`左`,
+      transform: `rotateY(90deg) translateZ(${half}px)`,
+      camera: { azimuth: 90, elevation: 0 },
+    },
+    {
+      label: t`上`,
+      transform: `rotateX(90deg) translateZ(${half}px)`,
+      camera: { elevation: 89 },
+    },
+    {
+      label: t`下`,
+      transform: `rotateX(-90deg) translateZ(${half}px)`,
+      camera: { elevation: -45 },
+    },
   ]
 
   return (

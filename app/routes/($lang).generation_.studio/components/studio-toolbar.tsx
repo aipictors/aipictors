@@ -26,7 +26,14 @@ export type StudioTool =
   | "pen"
   | "eraser"
 
-export const studioPenColors = ["#111111", "#ffffff", "#ff4f79", "#3b82f6", "#22c55e", "#facc15"]
+export const studioPenColors = [
+  "#111111",
+  "#ffffff",
+  "#ff4f79",
+  "#3b82f6",
+  "#22c55e",
+  "#facc15",
+]
 
 export const studioPenWidths = [0.004, 0.01, 0.02, 0.04]
 
@@ -58,7 +65,12 @@ export function StudioToolbar(props: Props) {
 
   const isVertical = props.orientation !== "horizontal"
 
-  const tools: { id: StudioTool; label: string; icon: LucideIcon; shortcut: string }[] = [
+  const tools: {
+    id: StudioTool
+    label: string
+    icon: LucideIcon
+    shortcut: string
+  }[] = [
     { id: "select", label: t`選択`, icon: MousePointer2Icon, shortcut: "V" },
     { id: "translate", label: t`移動`, icon: Move3dIcon, shortcut: "W" },
     { id: "rotate", label: t`回転`, icon: Rotate3dIcon, shortcut: "E" },
@@ -103,7 +115,12 @@ export function StudioToolbar(props: Props) {
         )
       })}
       {isDrawing && (
-        <div className={cn("flex gap-1", isVertical ? "flex-col items-center py-1" : "items-center px-1")}>
+        <div
+          className={cn(
+            "flex gap-1",
+            isVertical ? "flex-col items-center py-1" : "items-center px-1",
+          )}
+        >
           {props.tool === "pen" &&
             studioPenColors.map((color) => (
               <button
@@ -113,7 +130,9 @@ export function StudioToolbar(props: Props) {
                 aria-label={color}
                 className={cn(
                   "size-6 shrink-0 rounded-full border-2",
-                  props.penColor === color ? "border-fuchsia-500" : "border-border",
+                  props.penColor === color
+                    ? "border-fuchsia-500"
+                    : "border-border",
                 )}
                 style={{ backgroundColor: color }}
               />
@@ -137,7 +156,12 @@ export function StudioToolbar(props: Props) {
           ))}
         </div>
       )}
-      <div className={cn("bg-border", isVertical ? "my-1 h-px w-full" : "mx-1 h-full w-px")} />
+      <div
+        className={cn(
+          "bg-border",
+          isVertical ? "my-1 h-px w-full" : "mx-1 h-full w-px",
+        )}
+      />
       <button
         type="button"
         onClick={props.onUndo}

@@ -33,7 +33,7 @@ export function StudioModeTabs(props: Props) {
     >
       <Link to="/generation" className={tabClass(false)}>
         <SparklesIcon className="size-4" />
-        {t({ message: `生成`, context: "Generate mode" })}
+        {t({ message: "生成", context: "Generate mode" })}
       </Link>
       <span aria-current="page" className={tabClass(true)}>
         <Box className="size-4" />

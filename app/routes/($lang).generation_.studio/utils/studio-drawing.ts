@@ -17,8 +17,7 @@ import type {
 /** CSS / canvas の重ね方 */
 export const toCompositeOperation = (
   blend: StudioBlendMode,
-): GlobalCompositeOperation =>
-  blend === "normal" ? "source-over" : blend
+): GlobalCompositeOperation => (blend === "normal" ? "source-over" : blend)
 
 /**
  * 線を描く（消しゴムは描いた線を消す）
@@ -45,7 +44,13 @@ export const drawStrokes = (
     const points = stroke.points
     if (points.length === 2) {
       ctx.beginPath()
-      ctx.arc(points[0] * width, points[1] * height, ctx.lineWidth / 2, 0, Math.PI * 2)
+      ctx.arc(
+        points[0] * width,
+        points[1] * height,
+        ctx.lineWidth / 2,
+        0,
+        Math.PI * 2,
+      )
       ctx.fill()
       continue
     }

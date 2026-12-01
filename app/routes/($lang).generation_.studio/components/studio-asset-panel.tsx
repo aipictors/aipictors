@@ -167,7 +167,11 @@ export function StudioAssetPanel(props: Props) {
 
       {tab === "custom" && (
         <div className="grid grid-cols-2 gap-1.5">
-          <button type="button" className={tileClass} onClick={props.onAddDrawing}>
+          <button
+            type="button"
+            className={tileClass}
+            onClick={props.onAddDrawing}
+          >
             <PencilIcon className="size-5" />
             {t`描画レイヤー`}
           </button>
@@ -180,7 +184,10 @@ export function StudioAssetPanel(props: Props) {
             {t`背景の画像`}
           </button>
           {studioObjects
-            .filter((item) => item.procedural === "box" || item.procedural === "cylinder")
+            .filter(
+              (item) =>
+                item.procedural === "box" || item.procedural === "cylinder",
+            )
             .map((item) => (
               <button
                 key={item.id}

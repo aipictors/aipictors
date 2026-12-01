@@ -1,13 +1,21 @@
 import { useLingui } from "@lingui/react/macro"
 import type { ResultOf } from "gql.tada"
-import { BoxIcon, HeartIcon, ImageIcon, PencilIcon, UserRoundIcon, UsersIcon, WandSparklesIcon } from "lucide-react"
+import {
+  BoxIcon,
+  HeartIcon,
+  ImageIcon,
+  PencilIcon,
+  UserRoundIcon,
+  UsersIcon,
+  WandSparklesIcon,
+} from "lucide-react"
 import { cn } from "~/lib/utils"
-import type { studioSceneCardFields } from "~/routes/($lang).generation_.studio/utils/studio-share-queries"
 import type {
   StudioShareKind,
   StudioShareLicense,
   StudioShareRating,
 } from "~/routes/($lang).generation_.studio/utils/studio-share"
+import type { studioSceneCardFields } from "~/routes/($lang).generation_.studio/utils/studio-share-queries"
 
 export type StudioSceneCardData = ResultOf<typeof studioSceneCardFields>
 
@@ -63,7 +71,8 @@ export function StudioSceneCard(props: Props) {
   const labels = useStudioShareLabels()
   const kind = props.scene.kind as StudioShareKind
   const Icon = studioShareKindIcons[kind] ?? ImageIcon
-  const isSensitive = props.scene.rating === "R18" || props.scene.rating === "R18G"
+  const isSensitive =
+    props.scene.rating === "R18" || props.scene.rating === "R18G"
 
   return (
     <div
@@ -79,7 +88,10 @@ export function StudioSceneCard(props: Props) {
             src={props.scene.thumbnailUrl}
             alt={props.scene.title}
             loading="lazy"
-            className={cn("size-full object-cover transition group-hover:scale-[1.02]", isSensitive && "blur-md")}
+            className={cn(
+              "size-full object-cover transition group-hover:scale-[1.02]",
+              isSensitive && "blur-md",
+            )}
           />
         ) : (
           <div className="flex size-full items-center justify-center text-muted-foreground">
@@ -97,7 +109,9 @@ export function StudioSceneCard(props: Props) {
         )}
       </div>
       <div className="flex min-w-0 flex-1 flex-col gap-1 p-2.5">
-        <div className="line-clamp-1 font-medium text-sm">{props.scene.title}</div>
+        <div className="line-clamp-1 font-medium text-sm">
+          {props.scene.title}
+        </div>
         {props.scene.tags.length > 0 && (
           <div className="line-clamp-1 text-[11px] text-muted-foreground">
             {props.scene.tags.map((tag) => `#${tag}`).join(" ")}
@@ -105,13 +119,24 @@ export function StudioSceneCard(props: Props) {
         )}
         <div className="mt-auto flex items-center gap-2 pt-1 text-[11px] text-muted-foreground">
           {props.scene.user?.iconUrl ? (
-            <img src={props.scene.user.iconUrl} alt="" className="size-4 rounded-full object-cover" />
+            <img
+              src={props.scene.user.iconUrl}
+              alt=""
+              className="size-4 rounded-full object-cover"
+            />
           ) : (
             <UserRoundIcon className="size-4" />
           )}
-          <span className="min-w-0 flex-1 truncate">{props.scene.user?.name}</span>
+          <span className="min-w-0 flex-1 truncate">
+            {props.scene.user?.name}
+          </span>
           <span className="flex items-center gap-0.5">
-            <HeartIcon className={cn("size-3", props.scene.isLiked && "fill-rose-500 text-rose-500")} />
+            <HeartIcon
+              className={cn(
+                "size-3",
+                props.scene.isLiked && "fill-rose-500 text-rose-500",
+              )}
+            />
             {props.scene.likesCount}
           </span>
           <span className="flex items-center gap-0.5">

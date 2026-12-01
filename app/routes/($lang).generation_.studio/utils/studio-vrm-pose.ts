@@ -1,8 +1,8 @@
 import { Quaternion, Vector3 } from "three"
-import {
-  type JointRotation,
-  type PersonSkeleton,
-  type Pose,
+import type {
+  JointRotation,
+  PersonSkeleton,
+  Pose,
 } from "~/routes/($lang).generation._index/utils/scene-3d"
 
 /**
@@ -179,11 +179,16 @@ export const toVrmSkeleton = (
   const neck = bones.rightUpperArm.clone().lerp(bones.leftUpperArm, 0.5)
 
   const toeOf = (foot: Vector3, toes: Vector3 | null) =>
-    toes?.clone() ?? foot.clone().add(new Vector3(0, -0.04 * scale, 0.12 * scale))
+    toes?.clone() ??
+    foot.clone().add(new Vector3(0, -0.04 * scale, 0.12 * scale))
   const handTipOf = (elbow: Vector3, wrist: Vector3) =>
-    wrist
-      .clone()
-      .add(wrist.clone().sub(elbow).normalize().multiplyScalar(0.08 * scale))
+    wrist.clone().add(
+      wrist
+        .clone()
+        .sub(elbow)
+        .normalize()
+        .multiplyScalar(0.08 * scale),
+    )
 
   const keypoints = [
     nose,

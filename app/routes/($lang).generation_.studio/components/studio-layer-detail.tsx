@@ -28,8 +28,10 @@ import {
 } from "~/routes/($lang).generation._index/utils/scene-3d"
 import {
   StudioBodyPanel,
-  StudioHandsPanel,
+  StudioExpressionPanel,
+  StudioGuidesPanel,
   StudioHairPanel,
+  StudioHandsPanel,
 } from "~/routes/($lang).generation_.studio/components/studio-doll-panel"
 import {
   findStudioObject,
@@ -52,7 +54,10 @@ import type {
 type Props = {
   layer: StudioLayer
   /** mergeKey が同じ変更は、元に戻すとき 1 回にまとめる（スライダー） */
-  onChange: (update: (layer: StudioLayer) => StudioLayer, mergeKey?: string) => void
+  onChange: (
+    update: (layer: StudioLayer) => StudioLayer,
+    mergeKey?: string,
+  ) => void
   isPoseTool: boolean
   onTogglePoseTool: () => void
   selectedJoint: PoseJoint | null
@@ -68,12 +73,7 @@ type Props = {
 /** どの種類のレイヤーにもある項目 */
 type StudioCommonFields = Pick<
   StudioLayer,
-  | "name"
-  | "opacity"
-  | "blend"
-  | "isUsedForGeneration"
-  | "prompt"
-  | "influences"
+  "name" | "opacity" | "blend" | "isUsedForGeneration" | "prompt" | "influences"
 >
 
 const kindLabels: Record<StudioLayer["kind"], MessageDescriptor> = {
@@ -90,12 +90,20 @@ const blendLabels: { value: StudioBlendMode; label: MessageDescriptor }[] = [
   { value: "overlay", label: msg`オーバーレイ` },
 ]
 
-function Field(props: { label: string; children: React.ReactNode; hint?: string }) {
+function Field(props: {
+  label: string
+  children: React.ReactNode
+  hint?: string
+}) {
   return (
     <div className="space-y-1.5">
-      <div className="font-medium text-muted-foreground text-xs">{props.label}</div>
+      <div className="font-medium text-muted-foreground text-xs">
+        {props.label}
+      </div>
       {props.children}
-      {props.hint && <p className="text-[11px] text-muted-foreground">{props.hint}</p>}
+      {props.hint && (
+        <p className="text-[11px] text-muted-foreground">{props.hint}</p>
+      )}
     </div>
   )
 }
@@ -145,7 +153,8 @@ export function StudioLayerDetail(props: Props) {
 
   const changePerson = (patch: Partial<StudioPersonLayer>, mergeKey?: string) =>
     props.onChange(
-      (current) => (current.kind === "person" ? { ...current, ...patch } : current),
+      (current) =>
+        current.kind === "person" ? { ...current, ...patch } : current,
       mergeKey,
     )
 
@@ -221,7 +230,9 @@ export function StudioLayerDetail(props: Props) {
           <Input
             value={layer.name}
             maxLength={40}
-            onChange={(event) => change({ name: event.target.value }, `name:${layer.id}`)}
+            onChange={(event) =>
+              change({ name: event.target.value }, `name:${layer.id}`)
+            }
             className="h-9"
           />
         </Field>
@@ -270,7 +281,9 @@ export function StudioLayerDetail(props: Props) {
           <span>{t`生成に使用（領域として渡す）`}</span>
           <Switch
             checked={layer.isUsedForGeneration}
-            onCheckedChange={(checked) => change({ isUsedForGeneration: checked })}
+            onCheckedChange={(checked) =>
+              change({ isUsedForGeneration: checked })
+            }
           />
         </label>
         <Field
@@ -286,7 +299,9 @@ export function StudioLayerDetail(props: Props) {
             placeholder={promptPlaceholder}
             rows={2}
             maxLength={400}
-            onChange={(event) => change({ prompt: event.target.value }, `prompt:${layer.id}`)}
+            onChange={(event) =>
+              change({ prompt: event.target.value }, `prompt:${layer.id}`)
+            }
             className="min-h-14 text-sm"
           />
         </Field>
@@ -302,7 +317,8 @@ export function StudioLayerDetail(props: Props) {
                   title={option.isAvailable ? undefined : t`準備中`}
                   className={configChipClass({
                     isSelected:
-                      option.isAvailable && layer.influences.includes(option.value),
+                      option.isAvailable &&
+                      layer.influences.includes(option.value),
                     isDisabled: !option.isAvailable,
                     className: "h-9 px-1 text-[11px]",
                   })}
@@ -331,7 +347,12 @@ export function StudioLayerDetail(props: Props) {
                         ? { body: createStandardBody() }
                         : {}),
                       ...(model.id === "doll" && layer.hair === undefined
-                        ? { hair: { ...createDefaultHair(), style: "bob" as const } }
+                        ? {
+                            hair: {
+                              ...createDefaultHair(),
+                              style: "bob" as const,
+                            },
+                          }
                         : {}),
                     })
                   }
@@ -393,17 +414,27 @@ export function StudioLayerDetail(props: Props) {
               max={2.0}
               step={0.01}
               unit="m"
-              onChange={(value) => changePerson({ height: value }, `height:${layer.id}`)}
+              onChange={(value) =>
+                changePerson({ height: value }, `height:${layer.id}`)
+              }
             />
           )}
           <StudioHandsPanel layer={layer} onChange={changePerson} />
+          {layer.characterId === "doll" && (
+            <>
+              <StudioExpressionPanel layer={layer} onChange={changePerson} />
+              <StudioGuidesPanel layer={layer} onChange={changePerson} />
+            </>
+          )}
           <Field label={t`ポーズ`}>
             <div className="grid grid-cols-3 gap-1">
               {posePresets.map((preset) => (
                 <button
                   key={preset.id}
                   type="button"
-                  onClick={() => changePerson({ pose: structuredClone(preset.pose) })}
+                  onClick={() =>
+                    changePerson({ pose: structuredClone(preset.pose) })
+                  }
                   className="h-9 rounded-md border bg-background px-1 text-xs hover:bg-muted"
                 >
                   {t(preset.label)}
@@ -434,7 +465,8 @@ export function StudioLayerDetail(props: Props) {
             onClick={props.onTogglePoseTool}
             className={configChipClass({
               isSelected: props.isPoseTool,
-              className: "flex h-10 w-full items-center justify-center gap-1.5 text-sm",
+              className:
+                "flex h-10 w-full items-center justify-center gap-1.5 text-sm",
             })}
           >
             <Hand className="size-4" />
@@ -469,7 +501,8 @@ export function StudioLayerDetail(props: Props) {
                 step={1}
                 unit="°"
                 onChange={(value) =>
-                  props.selectedJoint && setJointRotation(props.selectedJoint, "pitch", value)
+                  props.selectedJoint &&
+                  setJointRotation(props.selectedJoint, "pitch", value)
                 }
               />
               <NumberSlider
@@ -480,7 +513,8 @@ export function StudioLayerDetail(props: Props) {
                 step={1}
                 unit="°"
                 onChange={(value) =>
-                  props.selectedJoint && setJointRotation(props.selectedJoint, "roll", value)
+                  props.selectedJoint &&
+                  setJointRotation(props.selectedJoint, "roll", value)
                 }
               />
               <NumberSlider
@@ -491,7 +525,8 @@ export function StudioLayerDetail(props: Props) {
                 step={1}
                 unit="°"
                 onChange={(value) =>
-                  props.selectedJoint && setJointRotation(props.selectedJoint, "yaw", value)
+                  props.selectedJoint &&
+                  setJointRotation(props.selectedJoint, "yaw", value)
                 }
               />
             </div>
@@ -572,9 +607,10 @@ export function StudioLayerDetail(props: Props) {
               )
             }
           />
-          {layer.kind === "object" && findStudioObject(layer.objectId) === null && (
-            <p className="text-destructive text-xs">{t`この素材は見つかりませんでした`}</p>
-          )}
+          {layer.kind === "object" &&
+            findStudioObject(layer.objectId) === null && (
+              <p className="text-destructive text-xs">{t`この素材は見つかりませんでした`}</p>
+            )}
         </div>
       )}
 
@@ -594,7 +630,9 @@ export function StudioLayerDetail(props: Props) {
             <button
               type="button"
               disabled={layer.camera === null}
-              onClick={() => layer.camera && props.onRestoreCamera(layer.camera)}
+              onClick={() =>
+                layer.camera && props.onRestoreCamera(layer.camera)
+              }
               className="flex h-9 items-center justify-center gap-1 rounded-md border bg-background text-xs hover:bg-muted disabled:opacity-40"
             >
               <Camera className="size-3.5" />
@@ -656,7 +694,10 @@ export function StudioLayerDetail(props: Props) {
               type="color"
               value={layer.color}
               onChange={(event) =>
-                changeBackground({ color: event.target.value }, `color:${layer.id}`)
+                changeBackground(
+                  { color: event.target.value },
+                  `color:${layer.id}`,
+                )
               }
               className="h-9 w-full cursor-pointer rounded-md border bg-background"
               aria-label={t`背景の色`}

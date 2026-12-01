@@ -14,13 +14,6 @@ import {
 } from "@dnd-kit/sortable"
 import { CSS } from "@dnd-kit/utilities"
 import { useLingui } from "@lingui/react/macro"
-import { useRef, useState } from "react"
-import {
-  DropdownMenu,
-  DropdownMenuContent,
-  DropdownMenuItem,
-  DropdownMenuTrigger,
-} from "~/components/ui/dropdown-menu"
 import {
   ArrowDownIcon,
   ArrowUpIcon,
@@ -39,6 +32,13 @@ import {
   UnlockIcon,
   UserRoundIcon,
 } from "lucide-react"
+import { useRef, useState } from "react"
+import {
+  DropdownMenu,
+  DropdownMenuContent,
+  DropdownMenuItem,
+  DropdownMenuTrigger,
+} from "~/components/ui/dropdown-menu"
 import { cn } from "~/lib/utils"
 import { configAccentSelected } from "~/routes/($lang).generation._index/components/config-view/generation-config-parts"
 import type {
@@ -91,7 +91,8 @@ function LayerRow(props: RowProps) {
   const [isMenuOpen, setIsMenuOpen] = useState(false)
   const pressTimerRef = useRef<number | null>(null)
   const cancelPress = () => {
-    if (pressTimerRef.current !== null) window.clearTimeout(pressTimerRef.current)
+    if (pressTimerRef.current !== null)
+      window.clearTimeout(pressTimerRef.current)
     pressTimerRef.current = null
   }
 
@@ -105,13 +106,17 @@ function LayerRow(props: RowProps) {
       onPointerDown={(event) => {
         if (!props.onShare || event.pointerType !== "touch") return
         cancelPress()
-        pressTimerRef.current = window.setTimeout(() => setIsMenuOpen(true), 550)
+        pressTimerRef.current = window.setTimeout(
+          () => setIsMenuOpen(true),
+          550,
+        )
       }}
       onPointerUp={cancelPress}
       onPointerLeave={cancelPress}
       onPointerCancel={cancelPress}
       onPointerMove={(event) => {
-        if (Math.abs(event.movementX) + Math.abs(event.movementY) > 4) cancelPress()
+        if (Math.abs(event.movementX) + Math.abs(event.movementY) > 4)
+          cancelPress()
       }}
       ref={sortable.setNodeRef}
       style={{
@@ -180,7 +185,10 @@ function LayerRow(props: RowProps) {
       {props.onShare && (
         <DropdownMenu open={isMenuOpen} onOpenChange={setIsMenuOpen}>
           <DropdownMenuTrigger asChild>
-            <span aria-hidden className="pointer-events-none absolute right-10 bottom-0 size-0" />
+            <span
+              aria-hidden
+              className="pointer-events-none absolute right-10 bottom-0 size-0"
+            />
           </DropdownMenuTrigger>
           <DropdownMenuContent align="end">
             <DropdownMenuItem onSelect={() => props.onShare?.()}>
@@ -252,7 +260,9 @@ export function StudioLayerPanel(props: Props) {
                   onSelect={() => props.onSelect(layer.id)}
                   onToggleVisible={() => props.onToggleVisible(layer.id)}
                   onToggleLock={() => props.onToggleLock(layer.id)}
-                  onShare={props.onShare ? () => props.onShare?.(layer.id) : undefined}
+                  onShare={
+                    props.onShare ? () => props.onShare?.(layer.id) : undefined
+                  }
                 />
               ))}
             </ul>
@@ -263,7 +273,11 @@ export function StudioLayerPanel(props: Props) {
         <button
           type="button"
           className={actionButtonClass}
-          disabled={selected === null || selected.kind === "background" || selectedIndex <= 0}
+          disabled={
+            selected === null ||
+            selected.kind === "background" ||
+            selectedIndex <= 0
+          }
           onClick={() =>
             selected && props.onMove(selected.id, selectedIndex - 1)
           }

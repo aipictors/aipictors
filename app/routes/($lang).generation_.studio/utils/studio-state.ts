@@ -1,13 +1,15 @@
-import type { StudioHands } from "~/routes/($lang).generation_.studio/utils/studio-hand-pose"
-import type { SceneCharacter } from "~/routes/($lang).generation._index/utils/scene-3d-character"
 import {
   createStandingPose,
   type Pose,
 } from "~/routes/($lang).generation._index/utils/scene-3d"
+import type { SceneCharacter } from "~/routes/($lang).generation._index/utils/scene-3d-character"
 import type {
   StudioBodyShape,
+  StudioGuides,
   StudioHair,
 } from "~/routes/($lang).generation_.studio/utils/studio-doll-shape"
+import type { StudioExpression } from "~/routes/($lang).generation_.studio/utils/studio-expression"
+import type { StudioHands } from "~/routes/($lang).generation_.studio/utils/studio-hand-pose"
 
 /**
  * 3Dスタジオ（構図エディタ）のシーンの形と、レイヤーの作り方・並べ替え（描画はしない）
@@ -64,8 +66,12 @@ export type StudioPersonLayer = StudioLayerBase & {
   body?: StudioBodyShape
   /** デッサン人形の髪（無ければ髪なし） */
   hair?: StudioHair
-  /** 指・手首・足首（無ければリラックスした手。VRM にも効く） */
+  /** 指・手首・足首・足指（無ければリラックスした手。VRM にも効く。足指はデッサン人形だけ） */
   hands?: StudioHands
+  /** デッサン人形の表情（無ければ標準の顔） */
+  expression?: StudioExpression
+  /** デッサン人形のガイドライン（無ければ表示） */
+  guides?: StudioGuides
   /** その人物のキャラ（生成履歴の画像・画像ファイル・言葉から取ったタグ） */
   character?: SceneCharacter | null
 }
@@ -330,10 +336,7 @@ export const removeLayer = (scene: StudioScene, id: string): StudioScene => {
 /**
  * レイヤーを複製する（3D は少し横にずらす）
  */
-export const duplicateLayer = (
-  scene: StudioScene,
-  id: string,
-): StudioScene => {
+export const duplicateLayer = (scene: StudioScene, id: string): StudioScene => {
   const layer = findLayer(scene, id)
   if (layer === null || layer.kind === "background") return scene
   const copy: StudioLayer = structuredClone(layer)

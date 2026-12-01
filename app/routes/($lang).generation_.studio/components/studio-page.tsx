@@ -1,12 +1,14 @@
 import type { MessageDescriptor } from "@lingui/core"
-import {
-  createDefaultHair,
-  createStandardBody,
-  moveTuftPoint,
-} from "~/routes/($lang).generation_.studio/utils/studio-doll-shape"
 import { useLingui } from "@lingui/react/macro"
 import { ArrowLeftIcon, Loader2Icon, SparklesIcon } from "lucide-react"
-import { useCallback, useContext, useEffect, useMemo, useRef, useState } from "react"
+import {
+  useCallback,
+  useContext,
+  useEffect,
+  useMemo,
+  useRef,
+  useState,
+} from "react"
 import { toast } from "sonner"
 import { useLocalStorage, useMediaQuery } from "usehooks-ts"
 import text from "~/assets/terms.md?raw"
@@ -54,16 +56,18 @@ import { StudioGeneratePanel } from "~/routes/($lang).generation_.studio/compone
 import { StudioLayerDetail } from "~/routes/($lang).generation_.studio/components/studio-layer-detail"
 import { StudioLayerPanel } from "~/routes/($lang).generation_.studio/components/studio-layer-panel"
 import {
+  StudioMobileSheet,
   type StudioSheetHeight,
   type StudioSheetTab,
-  StudioMobileSheet,
 } from "~/routes/($lang).generation_.studio/components/studio-mobile-sheet"
 import { StudioModeTabs } from "~/routes/($lang).generation_.studio/components/studio-mode-tabs"
 import {
-  type StudioPreviews,
   StudioPreviewStrip,
+  type StudioPreviews,
 } from "~/routes/($lang).generation_.studio/components/studio-preview-strip"
 import { StudioSceneMenu } from "~/routes/($lang).generation_.studio/components/studio-scene-menu"
+import { StudioShareDialog } from "~/routes/($lang).generation_.studio/components/studio-share-dialog"
+import { StudioSharedBrowser } from "~/routes/($lang).generation_.studio/components/studio-shared-browser"
 import {
   type StudioTool,
   StudioToolbar,
@@ -76,6 +80,11 @@ import {
   findStudioObject,
   studioScenePresets,
 } from "~/routes/($lang).generation_.studio/utils/studio-catalog"
+import {
+  createDefaultHair,
+  createStandardBody,
+  moveTuftPoint,
+} from "~/routes/($lang).generation_.studio/utils/studio-doll-shape"
 import {
   drawStrokes,
   splitDrawingLayers,
@@ -94,6 +103,11 @@ import {
   sealHistory,
   undoHistory,
 } from "~/routes/($lang).generation_.studio/utils/studio-history"
+import {
+  applySharedStudioScene,
+  type StudioShareKind,
+  toShareKindsForLayer,
+} from "~/routes/($lang).generation_.studio/utils/studio-share"
 import {
   addLayer,
   countPeople,
@@ -117,13 +131,6 @@ import {
   loadCurrentStudioScene,
   saveCurrentStudioScene,
 } from "~/routes/($lang).generation_.studio/utils/studio-storage"
-import { StudioShareDialog } from "~/routes/($lang).generation_.studio/components/studio-share-dialog"
-import { StudioSharedBrowser } from "~/routes/($lang).generation_.studio/components/studio-shared-browser"
-import {
-  applySharedStudioScene,
-  type StudioShareKind,
-  toShareKindsForLayer,
-} from "~/routes/($lang).generation_.studio/utils/studio-share"
 
 /** プロンプトを BREAK で区切れるモデル（今の「3Dで構図」と同じ） */
 const breakSupportedModelTypes = ["SD1", "SD2", "SDXL"]
@@ -236,7 +243,12 @@ function StudioWorkspace() {
   const [penColor, setPenColor] = useState(studioPenColors[0])
   const [penWidth, setPenWidth] = useState(studioPenWidths[1])
   const [draft, setDraft] = useState<StudioStroke | null>(null)
-  const [frame, setFrame] = useState<StudioFrameRect>({ left: 0, top: 0, width: 1, height: 1 })
+  const [frame, setFrame] = useState<StudioFrameRect>({
+    left: 0,
+    top: 0,
+    width: 1,
+    height: 1,
+  })
   const [loadingCount, setLoadingCount] = useState(0)
   const [isEngineReady, setIsEngineReady] = useState(false)
   const [loadError, setLoadError] = useState(false)
@@ -248,7 +260,10 @@ function StudioWorkspace() {
   const [isGenerating, setIsGenerating] = useState(false)
   const [requestedAt, setRequestedAt] = useState<number | null>(null)
   /** 生成の設定を入れたあと、画面に反映されたら生成ボタンを押す */
-  const [pendingSubmit, setPendingSubmit] = useState<{ prompt: string; image: string | null } | null>(null)
+  const [pendingSubmit, setPendingSubmit] = useState<{
+    prompt: string
+    image: string | null
+  } | null>(null)
   const [submitTarget, setSubmitTarget] = useState<HTMLDivElement | null>(null)
 
   const containerRef = useRef<HTMLDivElement>(null)
@@ -283,7 +298,9 @@ function StudioWorkspace() {
       updater: (current: StudioScene) => StudioScene,
       options?: { mergeKey?: string; isTransient?: boolean },
     ) => {
-      setHistory((current) => pushHistory(current, updater(current.present), options))
+      setHistory((current) =>
+        pushHistory(current, updater(current.present), options),
+      )
     },
     [],
   )
@@ -294,7 +311,10 @@ function StudioWorkspace() {
       const next = undoHistory(current)
       return next === current
         ? current
-        : { ...next, present: { ...next.present, camera: current.present.camera } }
+        : {
+            ...next,
+            present: { ...next.present, camera: current.present.camera },
+          }
     })
   }, [])
 
@@ -303,12 +323,19 @@ function StudioWorkspace() {
       const next = redoHistory(current)
       return next === current
         ? current
-        : { ...next, present: { ...next.present, camera: current.present.camera } }
+        : {
+            ...next,
+            present: { ...next.present, camera: current.present.camera },
+          }
     })
   }, [])
 
   const changeLayer = useCallback(
-    (id: string, updater: (layer: StudioLayer) => StudioLayer, mergeKey?: string) => {
+    (
+      id: string,
+      updater: (layer: StudioLayer) => StudioLayer,
+      mergeKey?: string,
+    ) => {
       update((current) => updateLayer(current, id, updater), { mergeKey })
     },
     [update],
@@ -319,7 +346,11 @@ function StudioWorkspace() {
       update(
         (current) => ({
           ...current,
-          camera: { ...current.camera, ...camera, target: { ...current.camera.target, ...camera.target } },
+          camera: {
+            ...current.camera,
+            ...camera,
+            target: { ...current.camera.target, ...camera.target },
+          },
         }),
         { isTransient: true, mergeKey },
       )
@@ -329,9 +360,13 @@ function StudioWorkspace() {
 
   const select = useCallback(
     (id: string | null) => {
-      update((current) => (current.selectedId === id ? current : { ...current, selectedId: id }), {
-        isTransient: true,
-      })
+      update(
+        (current) =>
+          current.selectedId === id ? current : { ...current, selectedId: id },
+        {
+          isTransient: true,
+        },
+      )
     },
     [update],
   )
@@ -340,7 +375,9 @@ function StudioWorkspace() {
 
   useEffect(() => {
     let isCancelled = false
-    import("~/routes/($lang).generation_.studio/components/studio-engine.client")
+    import(
+      "~/routes/($lang).generation_.studio/components/studio-engine.client"
+    )
       .then((module) => {
         if (isCancelled || containerRef.current === null) return
         engineRef.current = module.createStudioEngine(containerRef.current, {
@@ -357,19 +394,25 @@ function StudioWorkspace() {
             )
             if (isEnd) setHistory((current) => sealHistory(current))
           },
-          onChangeCamera: (camera) => update((current) => ({ ...current, camera }), { isTransient: true }),
+          onChangeCamera: (camera) =>
+            update((current) => ({ ...current, camera }), {
+              isTransient: true,
+            }),
           onSelectJoint: (_id, nextJoint) => setJoint(nextJoint),
           onMoveHairPoint: (id, tuftId, index, point, isEnd) => {
             update(
               (current) =>
                 updateLayer(current, id, (layer) => {
-                  if (layer.kind !== "person" || layer.hair === undefined) return layer
+                  if (layer.kind !== "person" || layer.hair === undefined)
+                    return layer
                   return {
                     ...layer,
                     hair: {
                       ...layer.hair,
                       tufts: layer.hair.tufts.map((tuft) =>
-                        tuft.id === tuftId ? moveTuftPoint(tuft, index, point) : tuft,
+                        tuft.id === tuftId
+                          ? moveTuftPoint(tuft, index, point)
+                          : tuft,
                       ),
                     },
                   }
@@ -404,13 +447,16 @@ function StudioWorkspace() {
           onError: () => {
             if (errorShownRef.current) return
             errorShownRef.current = true
-            toast(t`3D の素材を読み込めませんでした。通信を確かめて、画面を開き直してください`)
+            toast(
+              t`3D の素材を読み込めませんでした。通信を確かめて、画面を開き直してください`,
+            )
           },
         })
         setIsEngineReady(true)
         // 開発中だけ: 確かめるスクリプトから骨格・奥行きの画像を作れるように
         if (import.meta.env.DEV) {
-          ;(window as unknown as { studioEngine?: unknown }).studioEngine = engineRef.current
+          ;(window as unknown as { studioEngine?: unknown }).studioEngine =
+            engineRef.current
         }
       })
       .catch(() => setLoadError(true))
@@ -430,7 +476,9 @@ function StudioWorkspace() {
     const engine = engineRef.current
     if (!isEngineReady || engine === null) return
     engine.setGizmoMode(
-      tool === "translate" || tool === "rotate" || tool === "scale" ? tool : "select",
+      tool === "translate" || tool === "rotate" || tool === "scale"
+        ? tool
+        : "select",
     )
     engine.setJointMode(tool === "pose", joint)
     engine.setInteractive(tool !== "pen" && tool !== "eraser")
@@ -461,7 +509,9 @@ function StudioWorkspace() {
 
   useEffect(() => {
     if (isEngineReady) {
-      engineRef.current?.setDepthOptions(findScene3dDepthStyle(context.config.modelType))
+      engineRef.current?.setDepthOptions(
+        findScene3dDepthStyle(context.config.modelType),
+      )
     }
   }, [isEngineReady, context.config.modelType])
 
@@ -469,9 +519,14 @@ function StudioWorkspace() {
   const saveWarnedRef = useRef(false)
   useEffect(() => {
     const timer = window.setTimeout(() => {
-      if (!saveCurrentStudioScene(localStorage, scene) && !saveWarnedRef.current) {
+      if (
+        !saveCurrentStudioScene(localStorage, scene) &&
+        !saveWarnedRef.current
+      ) {
         saveWarnedRef.current = true
-        toast(t`シーンをブラウザに保存できませんでした（容量が足りません）。背景の画像を外すと保存できることがあります`)
+        toast(
+          t`シーンをブラウザに保存できませんでした（容量が足りません）。背景の画像を外すと保存できることがあります`,
+        )
       }
     }, 800)
     return () => window.clearTimeout(timer)
@@ -479,8 +534,12 @@ function StudioWorkspace() {
 
   // ---------- 見本（プレビュー） ----------
 
-  const background = scene.layers.find((layer) => layer.kind === "background") ?? null
-  const drawings = useMemo(() => splitDrawingLayers(scene.layers), [scene.layers])
+  const background =
+    scene.layers.find((layer) => layer.kind === "background") ?? null
+  const drawings = useMemo(
+    () => splitDrawingLayers(scene.layers),
+    [scene.layers],
+  )
 
   useEffect(() => {
     if (!isEngineReady || loadingCount > 0) return
@@ -506,14 +565,25 @@ function StudioWorkspace() {
       }
       // 表示（合成）: 背景 → 3D の下の描画 → 3D → 3D の上の描画
       const composite = canvas(
-        background?.kind === "background" && background.isVisible ? background.color : "#1f2430",
+        background?.kind === "background" && background.isVisible
+          ? background.color
+          : "#1f2430",
       )
       try {
         if (composite.ctx) {
           const ctx = composite.ctx
-          if (background?.kind === "background" && background.isVisible && background.imageDataUrl) {
+          if (
+            background?.kind === "background" &&
+            background.isVisible &&
+            background.imageDataUrl
+          ) {
             ctx.globalAlpha = background.opacity
-            drawCover(ctx, await loadImage(background.imageDataUrl), width, height)
+            drawCover(
+              ctx,
+              await loadImage(background.imageDataUrl),
+              width,
+              height,
+            )
             ctx.globalAlpha = 1
           }
           const drawLayer = (layer: (typeof drawings.above)[number]) => {
@@ -556,7 +626,9 @@ function StudioWorkspace() {
         const allDrawings = [...drawings.below, ...drawings.above]
         const rough = allDrawings.filter((layer) => layer.isRough)
         for (const layer of rough.length > 0 ? rough : allDrawings) {
-          drawStrokes(lineart.ctx, width, height, layer.strokes, { color: "#111111" })
+          drawStrokes(lineart.ctx, width, height, layer.strokes, {
+            color: "#111111",
+          })
         }
       }
       if (isCancelled) return
@@ -572,7 +644,15 @@ function StudioWorkspace() {
       isCancelled = true
       window.clearTimeout(timer)
     }
-  }, [isEngineReady, loadingCount, scene.layers, scene.camera, aspect, background, drawings])
+  }, [
+    isEngineReady,
+    loadingCount,
+    scene.layers,
+    scene.camera,
+    aspect,
+    background,
+    drawings,
+  ])
 
   // ---------- 素材を置く ----------
 
@@ -583,7 +663,10 @@ function StudioWorkspace() {
     }
     const people = scene.layers.filter((layer) => layer.kind === "person")
     const rightmost = people.reduce(
-      (max, layer) => (layer.kind === "person" ? Math.max(max, layer.transform.position.x) : max),
+      (max, layer) =>
+        layer.kind === "person"
+          ? Math.max(max, layer.transform.position.x)
+          : max,
       Number.NEGATIVE_INFINITY,
     )
     const model = findCharacterModel(characterId)
@@ -652,13 +735,18 @@ function StudioWorkspace() {
     try {
       const imageDataUrl = await readImageFile(file)
       update((current) => {
-        const existing = current.layers.find((layer) => layer.kind === "background")
+        const existing = current.layers.find(
+          (layer) => layer.kind === "background",
+        )
         if (existing) {
           return updateLayer(current, existing.id, (layer) =>
             layer.kind === "background" ? { ...layer, imageDataUrl } : layer,
           )
         }
-        const layer = { ...createBackgroundLayer({ name: t`背景` }), imageDataUrl }
+        const layer = {
+          ...createBackgroundLayer({ name: t`背景` }),
+          imageDataUrl,
+        }
         return addLayer(current, layer)
       })
     } catch {
@@ -671,7 +759,9 @@ function StudioWorkspace() {
     if (preset === undefined) return
     if (
       scene.layers.length > 0 &&
-      !window.confirm(t`今のシーンを「${translate(preset.label)}」に置き換えます。よろしいですか？（元に戻すで戻せます）`)
+      !window.confirm(
+        t`今のシーンを「${translate(preset.label)}」に置き換えます。よろしいですか？（元に戻すで戻せます）`,
+      )
     ) {
       return
     }
@@ -684,7 +774,9 @@ function StudioWorkspace() {
       const target = findLayer(current, current.selectedId)
       if (target?.kind === "drawing" && !target.isLocked) {
         return updateLayer(current, target.id, (layer) =>
-          layer.kind === "drawing" ? { ...layer, strokes: [...layer.strokes, stroke] } : layer,
+          layer.kind === "drawing"
+            ? { ...layer, strokes: [...layer.strokes, stroke] }
+            : layer,
         )
       }
       // 描画レイヤーを選んでいなければ、新しく作って描く
@@ -715,7 +807,9 @@ function StudioWorkspace() {
     if (bounds === null) return
     const fitting = findFittingCameraForBounds(bounds)
     // 35° の画角で合わせた距離なので、今の画角に直す
-    const ratio = Math.tan((35 * Math.PI) / 360) / Math.tan((scene.camera.fov * Math.PI) / 360)
+    const ratio =
+      Math.tan((35 * Math.PI) / 360) /
+      Math.tan((scene.camera.fov * Math.PI) / 360)
     changeCamera({ target: fitting.target, distance: fitting.distance * ratio })
   }
 
@@ -776,13 +870,19 @@ function StudioWorkspace() {
     const engine = engineRef.current
     if (engine === null || isGenerating) return
     if (loadingCount > 0) {
-      toast(t`3D の素材を読み込んでいます。少し待ってからもう一度押してください`)
+      toast(
+        t`3D の素材を読み込んでいます。少し待ってからもう一度押してください`,
+      )
       return
     }
-    const isBreakSupported = breakSupportedModelTypes.includes(context.config.modelType)
+    const isBreakSupported = breakSupportedModelTypes.includes(
+      context.config.modelType,
+    )
     const order = engine.findScreenOrder()
     const people = findGenerationPeople(scene)
-    const orderedPeople = order.flatMap((id) => people.filter((person) => person.id === id))
+    const orderedPeople = order.flatMap((id) =>
+      people.filter((person) => person.id === id),
+    )
     const boxes = engine.findScreenBoxes()
     const promptResult = toStudioPrompt({
       people: orderedPeople,
@@ -790,7 +890,9 @@ function StudioWorkspace() {
       sceneTags: findSceneTags(scene),
       isBreakSupported,
     })
-    const angle = engine.findCameraAngle(selected?.kind === "person" ? selected.id : null)
+    const angle = engine.findCameraAngle(
+      selected?.kind === "person" ? selected.id : null,
+    )
     const angleTags = angle !== null ? findCameraAngleTags(angle) : []
 
     let image: string | null = null
@@ -806,7 +908,10 @@ function StudioWorkspace() {
         findControlNet3dGuidanceEnd("pose", context.config.modelType),
       )
       // 骨格に奥行きを弱く添える（2 つ目の ControlNet）
-      setScene3dDepthGuide({ poseImageDataUrl: image, depthImageDataUrl: depthImage })
+      setScene3dDepthGuide({
+        poseImageDataUrl: image,
+        depthImageDataUrl: depthImage,
+      })
     } else if (output === "depth") {
       image = engine.renderDepthImage(size.width, size.height)
       context.changeControlNetModuleAndModelAndImage(
@@ -819,7 +924,13 @@ function StudioWorkspace() {
       )
       setScene3dDepthGuide(null)
     } else {
-      context.changeControlNetModuleAndModelAndImage(null, null, null, null, null)
+      context.changeControlNetModuleAndModelAndImage(
+        null,
+        null,
+        null,
+        null,
+        null,
+      )
       context.changeControlNetEnabled(false)
       setScene3dDepthGuide(null)
     }
@@ -851,7 +962,10 @@ function StudioWorkspace() {
   useEffect(() => {
     if (pendingSubmit === null) return
     if (context.config.promptText !== pendingSubmit.prompt) return
-    if (context.config.controlNetImageBase64 !== pendingSubmit.image && pendingSubmit.image !== null) {
+    if (
+      context.config.controlNetImageBase64 !== pendingSubmit.image &&
+      pendingSubmit.image !== null
+    ) {
       return
     }
     setPendingSubmit(null)
@@ -870,7 +984,12 @@ function StudioWorkspace() {
       if (authContext.isLoggedIn) setRequestedAt(Date.now())
     }, 50)
     return () => window.clearTimeout(timer)
-  }, [pendingSubmit, context.config.promptText, context.config.controlNetImageBase64, submitTarget])
+  }, [
+    pendingSubmit,
+    context.config.promptText,
+    context.config.controlNetImageBase64,
+    submitTarget,
+  ])
 
   // ---------- 画面 ----------
 
@@ -878,9 +997,13 @@ function StudioWorkspace() {
     <StudioLayerDetail
       key={selected.id}
       layer={selected}
-      onChange={(updater, mergeKey) => changeLayer(selected.id, updater, mergeKey)}
+      onChange={(updater, mergeKey) =>
+        changeLayer(selected.id, updater, mergeKey)
+      }
       isPoseTool={tool === "pose"}
-      onTogglePoseTool={() => changeTool(tool === "pose" ? "translate" : "pose")}
+      onTogglePoseTool={() =>
+        changeTool(tool === "pose" ? "translate" : "pose")
+      }
       selectedJoint={joint}
       onSelectJoint={setJoint}
       selectedTuftId={hairTuftId}
@@ -905,8 +1028,12 @@ function StudioWorkspace() {
       onToggleVisible={(id) =>
         changeLayer(id, (layer) => ({ ...layer, isVisible: !layer.isVisible }))
       }
-      onToggleLock={(id) => changeLayer(id, (layer) => ({ ...layer, isLocked: !layer.isLocked }))}
-      onMove={(id, toIndex) => update((current) => moveLayer(current, id, toIndex))}
+      onToggleLock={(id) =>
+        changeLayer(id, (layer) => ({ ...layer, isLocked: !layer.isLocked }))
+      }
+      onMove={(id, toIndex) =>
+        update((current) => moveLayer(current, id, toIndex))
+      }
       onDuplicate={(id) => update((current) => duplicateLayer(current, id))}
       onDelete={(id) => update((current) => removeLayer(current, id))}
       onShare={openLayerShare}
@@ -925,7 +1052,11 @@ function StudioWorkspace() {
   )
 
   const cameraPanel = (
-    <StudioCameraPanel camera={scene.camera} onChange={changeCamera} onFit={fitCamera} />
+    <StudioCameraPanel
+      camera={scene.camera}
+      onChange={changeCamera}
+      onFit={fitCamera}
+    />
   )
 
   const previewStrip = (
@@ -965,11 +1096,17 @@ function StudioWorkspace() {
       onRedo={redo}
       isGridVisible={scene.grid.isVisible}
       onToggleGrid={() =>
-        update((current) => ({ ...current, grid: { ...current.grid, isVisible: !current.grid.isVisible } }))
+        update((current) => ({
+          ...current,
+          grid: { ...current.grid, isVisible: !current.grid.isVisible },
+        }))
       }
       isSnap={scene.grid.isSnap}
       onToggleSnap={() =>
-        update((current) => ({ ...current, grid: { ...current.grid, isSnap: !current.grid.isSnap } }))
+        update((current) => ({
+          ...current,
+          grid: { ...current.grid, isSnap: !current.grid.isSnap },
+        }))
       }
     />
   )
@@ -985,26 +1122,34 @@ function StudioWorkspace() {
   const viewport = (
     <div className="relative min-h-0 flex-1 overflow-hidden bg-[#1f2430]">
       {/* 背景（色・画像）は 3D の画面の後ろ */}
-      {background?.kind === "background" && background.isVisible && viewMode === "model" && (
-        <>
-          <div className="absolute inset-0" style={{ backgroundColor: background.color }} />
-          {background.imageDataUrl && (
-            <img
-              src={background.imageDataUrl}
-              alt=""
-              className="pointer-events-none absolute object-cover"
-              style={{
-                left: frame.left,
-                top: frame.top,
-                width: frame.width,
-                height: frame.height,
-                opacity: background.opacity,
-                mixBlendMode: background.blend === "normal" ? undefined : background.blend,
-              }}
+      {background?.kind === "background" &&
+        background.isVisible &&
+        viewMode === "model" && (
+          <>
+            <div
+              className="absolute inset-0"
+              style={{ backgroundColor: background.color }}
             />
-          )}
-        </>
-      )}
+            {background.imageDataUrl && (
+              <img
+                src={background.imageDataUrl}
+                alt=""
+                className="pointer-events-none absolute object-cover"
+                style={{
+                  left: frame.left,
+                  top: frame.top,
+                  width: frame.width,
+                  height: frame.height,
+                  opacity: background.opacity,
+                  mixBlendMode:
+                    background.blend === "normal"
+                      ? undefined
+                      : background.blend,
+                }}
+              />
+            )}
+          </>
+        )}
       {viewMode === "model" &&
         drawings.below.map((layer) => (
           <StudioDrawingCanvas
@@ -1055,10 +1200,14 @@ function StudioWorkspace() {
       )}
       <div className="pointer-events-none absolute top-2 right-2 flex flex-col items-end gap-2">
         <div className="pointer-events-auto">
-          <StudioViewCube camera={scene.camera} onChange={(camera) => changeCamera(camera)} />
+          <StudioViewCube
+            camera={scene.camera}
+            onChange={(camera) => changeCamera(camera)}
+          />
         </div>
         <span className="rounded-md bg-black/50 px-2 py-0.5 text-[11px] text-white tabular-nums">
-          {Math.round(24 / (2 * Math.tan((scene.camera.fov * Math.PI) / 360)))}mm ・ {viewModeLabels[viewMode]}
+          {Math.round(24 / (2 * Math.tan((scene.camera.fov * Math.PI) / 360)))}
+          mm ・ {viewModeLabels[viewMode]}
         </span>
       </div>
       {(loadingCount > 0 || !isEngineReady) && !loadError && (
@@ -1087,7 +1236,9 @@ function StudioWorkspace() {
     kinds: StudioShareKind[]
   } | null>(null)
   const [isBrowserOpen, setIsBrowserOpen] = useState(false)
-  const [initialSharedNanoid, setInitialSharedNanoid] = useState<string | null>(null)
+  const [initialSharedNanoid, setInitialSharedNanoid] = useState<string | null>(
+    null,
+  )
 
   // 検索ページの「スタジオで開く」（/generation/studio?scene=xxx）
   useEffect(() => {
@@ -1100,7 +1251,8 @@ function StudioWorkspace() {
   // レイヤーの一覧（上で作る）から呼ぶので関数宣言にする
   function openLayerShare(id: string) {
     const layer = scene.layers.find((item) => item.id === id)
-    if (layer) setShareTarget({ layerId: id, kinds: toShareKindsForLayer(layer) })
+    if (layer)
+      setShareTarget({ layerId: id, kinds: toShareKindsForLayer(layer) })
   }
 
   /** サムネイル（今の画面: 背景 → 3D の下の描画 → 3D → 3D の上の描画。長い辺 640px） */
@@ -1114,7 +1266,10 @@ function StudioWorkspace() {
     element.height = height
     const ctx = element.getContext("2d")
     if (ctx === null) return null
-    const bg = background?.kind === "background" && background.isVisible ? background : null
+    const bg =
+      background?.kind === "background" && background.isVisible
+        ? background
+        : null
     ctx.fillStyle = bg ? bg.color : "#1f2430"
     ctx.fillRect(0, 0, width, height)
     if (bg?.imageDataUrl) {
@@ -1141,7 +1296,8 @@ function StudioWorkspace() {
     return element.toDataURL("image/webp", 0.85)
   }
 
-  const selectedLayer = scene.layers.find((layer) => layer.id === scene.selectedId) ?? null
+  const selectedLayer =
+    scene.layers.find((layer) => layer.id === scene.selectedId) ?? null
   const shareDialogs = (
     <>
       <StudioShareDialog
@@ -1163,7 +1319,9 @@ function StudioWorkspace() {
           const result = applySharedStudioScene(scene, shared, mode)
           update(() => result.scene)
           if (result.skipped > 0) {
-            toast(t`上限などで ${result.skipped} 個のレイヤーを入れられませんでした`)
+            toast(
+              t`上限などで ${result.skipped} 個のレイヤーを入れられませんでした`,
+            )
           }
         }}
       />
@@ -1174,7 +1332,11 @@ function StudioWorkspace() {
   const hiddenSubmission = (
     <div className="hidden" aria-hidden="true">
       <div ref={setSubmitTarget} />
-      <GenerationSubmissionView termsText={text} isComposerSubmit submitButtonTarget={submitTarget} />
+      <GenerationSubmissionView
+        termsText={text}
+        isComposerSubmit
+        submitButtonTarget={submitTarget}
+      />
     </div>
   )
 
@@ -1194,7 +1356,9 @@ function StudioWorkspace() {
             scene={scene}
             onLoad={(next) => update(() => next)}
             onNew={() => applyPreset("empty")}
-            onPublish={() => setShareTarget({ layerId: null, kinds: ["SCENE"] })}
+            onPublish={() =>
+              setShareTarget({ layerId: null, kinds: ["SCENE"] })
+            }
             onBrowse={() => setIsBrowserOpen(true)}
           />
         </header>
@@ -1208,7 +1372,9 @@ function StudioWorkspace() {
                   onClick={() => setPcLeftTab(item)}
                   className={cn(
                     "h-8 rounded-md text-sm",
-                    pcLeftTab === item ? "bg-muted font-semibold" : "text-muted-foreground hover:bg-muted/60",
+                    pcLeftTab === item
+                      ? "bg-muted font-semibold"
+                      : "text-muted-foreground hover:bg-muted/60",
                   )}
                 >
                   {item === "assets" ? t`素材` : t`カメラ`}
@@ -1235,7 +1401,9 @@ function StudioWorkspace() {
               <h2 className="mb-2 font-semibold text-sm">{t`レイヤーの詳細`}</h2>
               {detail}
               <div className="mt-6 border-t pt-4">
-                <h2 className="mb-2 font-semibold text-sm">{t({ message: `生成`, context: "Generate mode" })}</h2>
+                <h2 className="mb-2 font-semibold text-sm">
+                  {t({ message: "生成", context: "Generate mode" })}
+                </h2>
                 {generatePanel}
               </div>
             </div>
@@ -1269,7 +1437,9 @@ function StudioWorkspace() {
       </header>
       <div className="relative flex min-h-0 flex-1 flex-col">
         {viewport}
-        <div className="absolute top-2 left-2 max-h-[calc(100%-6rem)] overflow-y-auto">{toolbar}</div>
+        <div className="absolute top-2 left-2 max-h-[calc(100%-6rem)] overflow-y-auto">
+          {toolbar}
+        </div>
       </div>
       {/* 浮かせた生成ボタン（シートの上） */}
       <button
@@ -1288,7 +1458,11 @@ function StudioWorkspace() {
                 : "calc(env(safe-area-inset-bottom) + 0.75rem)",
         }}
       >
-        {isGenerating ? <Loader2Icon className="size-5 animate-spin" /> : <SparklesIcon className="size-5" />}
+        {isGenerating ? (
+          <Loader2Icon className="size-5 animate-spin" />
+        ) : (
+          <SparklesIcon className="size-5" />
+        )}
         {t`この構図で生成`}
       </button>
       <StudioMobileSheet
@@ -1311,7 +1485,7 @@ function StudioWorkspace() {
         {sheetTab === "generate" && generatePanel}
       </StudioMobileSheet>
       {hiddenSubmission}
-        {shareDialogs}
+      {shareDialogs}
     </div>
   )
 }

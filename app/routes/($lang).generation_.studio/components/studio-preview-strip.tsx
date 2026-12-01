@@ -27,7 +27,12 @@ type Props = {
 export function StudioPreviewStrip(props: Props) {
   const { t } = useLingui()
 
-  const items: { key: PreviewKey; label: string; mode: StudioViewMode | null; note?: string }[] = [
+  const items: {
+    key: PreviewKey
+    label: string
+    mode: StudioViewMode | null
+    note?: string
+  }[] = [
     { key: "composite", label: t`表示（合成）`, mode: "model" },
     { key: "pose", label: t`ポーズ（人物）`, mode: "pose" },
     { key: "depth", label: t`奥行き（深度）`, mode: "depth" },
@@ -48,7 +53,9 @@ export function StudioPreviewStrip(props: Props) {
             onClick={() => item.mode && props.onChangeViewMode(item.mode)}
             className={cn(
               "flex w-24 shrink-0 flex-col gap-1 rounded-lg border p-1 text-left md:w-28",
-              isActive ? configAccentSelected : "border-border bg-background hover:bg-muted",
+              isActive
+                ? configAccentSelected
+                : "border-border bg-background hover:bg-muted",
               item.mode === null && "cursor-default",
             )}
             aria-pressed={isActive}
@@ -57,11 +64,17 @@ export function StudioPreviewStrip(props: Props) {
               className="block w-full overflow-hidden rounded bg-[#1f2430]"
               style={{ aspectRatio: String(props.aspect) }}
             >
-              {url && <img src={url} alt="" className="size-full object-contain" />}
+              {url && (
+                <img src={url} alt="" className="size-full object-contain" />
+              )}
             </span>
             <span className="truncate text-[11px]">
               {item.label}
-              {item.note && <span className="ml-1 text-muted-foreground">({item.note})</span>}
+              {item.note && (
+                <span className="ml-1 text-muted-foreground">
+                  ({item.note})
+                </span>
+              )}
             </span>
           </button>
         )
