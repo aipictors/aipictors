@@ -1,6 +1,6 @@
 import type { MessageDescriptor } from "@lingui/core"
 import { useLingui } from "@lingui/react/macro"
-import { Loader2Icon } from "lucide-react"
+import { Loader2Icon, Redo2Icon, Undo2Icon } from "lucide-react"
 import {
   useCallback,
   useContext,
@@ -86,6 +86,10 @@ import {
   DialogHeader,
   DialogTitle,
 } from "~/components/ui/dialog"
+import {
+  findChangeKind,
+  type StudioChangeKind,
+} from "~/routes/($lang).generation_.studio/utils/studio-history-label"
 import { StudioCameraControls } from "~/routes/($lang).generation_.studio/components/studio-camera-controls"
 import { StudioGuideMode } from "~/routes/($lang).generation_.studio/components/studio-guide-mode"
 import { StudioOnboarding } from "~/routes/($lang).generation_.studio/components/studio-onboarding"
@@ -381,29 +385,38 @@ function StudioWorkspace() {
   )
 
   /** 元に戻す・やり直すときも、カメラは今のままにする（カメラの動きは履歴に入れていない） */
-  const undo = useCallback(() => {
-    setHistory((current) => {
-      const next = undoHistory(current)
-      return next === current
-        ? current
-        : {
-            ...next,
-            present: { ...next.present, camera: current.present.camera },
-          }
-    })
-  }, [])
-
-  const redo = useCallback(() => {
-    setHistory((current) => {
-      const next = redoHistory(current)
-      return next === current
-        ? current
-        : {
-            ...next,
-            present: { ...next.present, camera: current.present.camera },
-          }
-    })
-  }, [])
+  const historyRef = useRef(history)
+  historyRef.current = history
+  const stepHistory = useCallback(
+    (direction: "undo" | "redo") => {
+      const current = historyRef.current
+      const next =
+        direction === "undo" ? undoHistory(current) : redoHistory(current)
+      if (next === current) return
+      setHistory({
+        ...next,
+        present: { ...next.present, camera: current.present.camera },
+      })
+      const kind = findChangeKind(current.present, next.present)
+      const names: Record<StudioChangeKind, string> = {
+        add: t`追加`,
+        remove: t`削除`,
+        move: t`移動・回転`,
+        pose: t`ポーズ`,
+        property: t`設定の変更`,
+        none: t`変更`,
+      }
+      toast(
+        direction === "undo"
+          ? t`元に戻しました: ${names[kind]}`
+          : t`やり直しました: ${names[kind]}`,
+        { duration: 1500 },
+      )
+    },
+    [t],
+  )
+  const undo = useCallback(() => stepHistory("undo"), [stepHistory])
+  const redo = useCallback(() => stepHistory("redo"), [stepHistory])
 
   const changeLayer = useCallback(
     (
@@ -1567,6 +1580,30 @@ function StudioWorkspace() {
             className="rounded-full bg-white px-2.5 py-1 text-neutral-900"
           >
             {t`終わる`}
+          </button>
+        </div>
+      )}
+      {!isDesktop && (
+        <div className="absolute top-12 left-2 z-10 flex gap-1">
+          <button
+            type="button"
+            onClick={undo}
+            disabled={history.past.length === 0}
+            aria-label={t`元に戻す`}
+            data-testid="studio-float-undo"
+            className="flex size-10 items-center justify-center rounded-full bg-black/60 text-white disabled:opacity-30"
+          >
+            <Undo2Icon className="size-5" />
+          </button>
+          <button
+            type="button"
+            onClick={redo}
+            disabled={history.future.length === 0}
+            aria-label={t`やり直す`}
+            data-testid="studio-float-redo"
+            className="flex size-10 items-center justify-center rounded-full bg-black/60 text-white disabled:opacity-30"
+          >
+            <Redo2Icon className="size-5" />
           </button>
         </div>
       )}
