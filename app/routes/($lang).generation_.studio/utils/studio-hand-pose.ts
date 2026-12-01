@@ -273,7 +273,7 @@ export const studioToePresets: {
   {
     id: "lift",
     label: msg`反らす`,
-    toes: { curl: [-1, -0.8, -0.7, -0.6, -0.5], spread: 0.3, ball: -0.5 },
+    toes: { curl: [-0.85, -0.7, -0.6, -0.5, -0.45], spread: 0.25, ball: -0.2 },
   },
   // バレエのようにつま先まで伸ばす（足首を下げ、足指は少し曲げる）
   {

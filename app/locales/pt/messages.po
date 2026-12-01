@@ -1502,6 +1502,10 @@ msgstr "Fotos de IA criativas"
 msgid "前後"
 msgstr "Z"
 
+#: app/routes/($lang).generation_.studio/components/studio-doll-panel.tsx
+msgid "つま先全体"
+msgstr "Dedo inteiro"
+
 #. placeholder {0}: sizeMultiplier * 2
 #: app/routes/($lang).generation._index/components/config-view/generation-config-output.tsx
 msgid "・1枚 {0}倍"
@@ -14357,6 +14361,10 @@ msgstr "Comece por ¥{0}"
 msgid "今週の Gemini の枠を使い切りました。設定でプレミアムコインを生成に使わないようにしているため、毎週月曜 0 時に枠が戻るまで Gemini では作れません（ほかのモデルは今まで通り使えます）。"
 msgstr "Você usou seu limite do Gemini desta semana. Como o uso de moedas premium para geração está desativado nas suas configurações, não será possível gerar com o Gemini até o limite resetar na segunda-feira à 0h (JST). Outros modelos podem ser usados normalmente."
 
+#: app/routes/($lang).generation_.studio/components/studio-doll-panel.tsx
+msgid "親指を向き合わせる"
+msgstr "Apontar polegares um para o outro"
+
 #. placeholder {0}: (price - payableBalance).toLocaleString()
 #. placeholder {1}: payableBalance.toLocaleString()
 #: app/routes/($lang).settings.profile/components/avatar-frame-studio.tsx
@@ -19858,8 +19866,8 @@ msgid "小説やコラムを投稿できます。"
 msgstr "Você pode publicar histórias e colunas."
 
 #: app/routes/($lang).generation_.studio/utils/studio-hand-pose.ts
-msgid "まっすぐ"
-msgstr "Reto"
+#~ msgid "まっすぐ"
+#~ msgstr "Reto"
 
 #: app/routes/($lang)._main.new.image/components/post-form-item-title-caption.tsx
 msgid "タイトル（必須）・キャプション"
@@ -22414,6 +22422,7 @@ msgstr "Mostrar com as obras"
 #: app/routes/($lang)._main.posts.$post._index/components/work-markdown-view.tsx
 #: app/routes/($lang)._main.stickers._index/components/sticker-creator.tsx
 #: app/routes/($lang)._main.users.$user._index/components/user-profile-mode-switch.tsx
+#: app/routes/($lang).generation_.studio/components/studio-doll-panel.tsx
 #: app/routes/($lang).generation_.studio/utils/studio-expression.ts
 #: app/routes/($lang).generation_.studio/utils/studio-hand-pose.ts
 #: app/routes/($lang).generation._index/components/advertisement-view/generation-advertisement-view.tsx
@@ -23429,6 +23438,7 @@ msgstr "Não foi possível entrar. Tente outro método. ({code})"
 #: app/components/model-library/model-library-upload-panel.tsx
 #: app/components/pictor-run/pictor-run-ranking.tsx
 #: app/routes/($lang)._main.tags._index/components/tags-index-view.tsx
+#: app/routes/($lang).generation_.studio/components/studio-doll-panel.tsx
 #: app/routes/($lang).generation_.studio/utils/studio-expression.ts
 #: app/routes/($lang).generation_.studio/utils/studio-hand-pose.ts
 #: app/routes/($lang).my._index/components/my-collection-card.tsx
@@ -25636,6 +25646,10 @@ msgstr "Criador"
 #: app/components/logout-dialog-legacy.tsx
 msgid "やめとく"
 msgstr "Cancelar"
+
+#: app/routes/($lang).generation_.studio/utils/studio-hand-pose.ts
+msgid "つま先を伸ばす"
+msgstr "Estender dedos"
 
 #: app/components/grid-layout-toggle.tsx
 #: app/routes/($lang)._main.new.image/components/post-form-item-draggable-images.tsx
@@ -35993,6 +36007,10 @@ msgstr "Praça de figurinhas"
 #: app/routes/($lang)._main.posts.$post._index/components/sticker-dialog.tsx
 msgid "保存日"
 msgstr "Data em que foi salva"
+
+#: app/routes/($lang).generation_.studio/utils/studio-hand-pose.ts
+msgid "伸ばす"
+msgstr "Estender"
 
 #: app/config.ts
 msgctxt "meta"

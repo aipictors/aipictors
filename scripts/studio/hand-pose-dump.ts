@@ -7,9 +7,9 @@
 import { readFileSync, writeFileSync } from "node:fs"
 import { Vector3 } from "three"
 import {
-  type StudioHandPresetId,
   createHandPose,
   normalizeHands,
+  type StudioHandPresetId,
   toAnkleRotation,
   toFingerRotations,
   toToeRotations,
@@ -41,7 +41,9 @@ rest.names.forEach((name, i) => {
   if (child < 0) return
   directions.set(
     name,
-    new Vector3(...rest.rest[child]).sub(new Vector3(...rest.rest[i])).normalize(),
+    new Vector3(...rest.rest[child])
+      .sub(new Vector3(...rest.rest[i]))
+      .normalize(),
   )
 })
 

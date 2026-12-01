@@ -480,7 +480,7 @@ def hand_sdf_builder(design, ring):
         hollow = ellipsoid(X, np.array([0.050 * s, -0.0255 * s, -0.001 * sw]), np.eye(3), [0.026 * s, 0.0145 * s, 0.016 * sw])
         d = smax(d, -hollow, 0.008 * s)
         # 手の甲は少し平らに（上を切る）
-        d = smax(d, v - (0.0115 * s + 0.002 * s * np.clip(1 - np.abs(w) / (0.03 * sw), 0, 1)), 0.006 * s)
+        d = smax(d, v - (0.0115 * s + 0.002 * s * np.clip(1 - np.abs(w) / (0.03 * sw), 0, 1) + 0.005 * s * smoothstep(0.06 * s, 0.01 * s, u)), 0.006 * s)
         return d
 
     def wrist(X):
@@ -492,7 +492,7 @@ def hand_sdf_builder(design, ring):
         qv, qw = v - cv, w - cw
         theta = np.arctan2(qw, qv)
         rho = np.hypot(qv, qw)
-        a_w, b_v = 0.0272 * sw, 0.0188 * s
+        a_w, b_v = 0.0272 * sw, 0.0172 * s
         r_ell = 1.0 / np.sqrt((np.cos(theta) / b_v) ** 2 + (np.sin(theta) / a_w) ** 2)
         R = star_r(theta, ring_r) * (1 - t) + r_ell * t
         # 手首の先は手根の大きさへ細らせて手のひらに埋める
@@ -609,7 +609,7 @@ def foot_sdf_builder(design, ring, ankle_y):
         d = smax(d, z - zf, 0.014 * s)
         # 土踏まず（内側の足裏を持ち上げる）
         arch = ellipsoid(X, np.array([-0.033 * sw, -0.008 * s, 0.046 * s]), np.eye(3), [0.022 * sw, 0.025 * s, 0.050 * s])
-        d = smax(d, -arch, 0.012 * s)
+        d = smax(d, -arch, 0.02 * s)
         # 足の甲の骨（中足骨）の筋をうっすら
         for k in range(5):
             b = mtp[k]
@@ -721,7 +721,7 @@ def build_hand(side):
     sgn = 1 if side == "left" else -1
     origin = rest[f"{side}Hand"].copy()
     ex, ey, ez = np.array([sgn, 0, 0.0]), np.array([0, 1.0, 0]), np.array([0, 0, 1.0])
-    u_cut = -0.035 * HS
+    u_cut = -0.055 * HS
     sec = plane_section(P0, F0, origin, ex, ey, ez, u_cut)
     near = np.linalg.norm(sec, axis=1) < 0.06
     ring_c, ring_r = ring_profile(sec[near])
@@ -961,7 +961,8 @@ def cut_sd(P, p, u):
     lat = lat - np.outer(lat @ p["ex"], p["ex"])
     if p["kind"] == "hand":
         return np.where(np.linalg.norm(lat, axis=1) < 0.14, U - u, -1.0)
-    near = (np.linalg.norm(lat - np.outer(lat @ np.array([0, 0, 1.0]), [0, 0, 1.0]), axis=1) < 0.062) & (np.abs(lat[:, 2]) < 0.2)
+    # その側の脚（体の真ん中より外）で、足首から 25cm 以内
+    near = (P[:, 0] * np.sign(p["origin"][0]) > 0.002) & (np.linalg.norm(lat, axis=1) < 0.25)
     return np.where(near, u - U, -1.0)
 
 

@@ -1502,6 +1502,10 @@ msgstr "ภาพถ่าย AI เชิงสร้างสรรค์"
 msgid "前後"
 msgstr "Z"
 
+#: app/routes/($lang).generation_.studio/components/studio-doll-panel.tsx
+msgid "つま先全体"
+msgstr "ปลายเท้าทั้งหมด"
+
 #. placeholder {0}: sizeMultiplier * 2
 #: app/routes/($lang).generation._index/components/config-view/generation-config-output.tsx
 msgid "・1枚 {0}倍"
@@ -14359,6 +14363,10 @@ msgstr "เริ่มต้นด้วย ¥{0} ในเดือนแร�
 msgid "今週の Gemini の枠を使い切りました。設定でプレミアムコインを生成に使わないようにしているため、毎週月曜 0 時に枠が戻るまで Gemini では作れません（ほかのモデルは今まで通り使えます）。"
 msgstr "ใช้โควตา Gemini ของสัปดาห์นี้หมดแล้ว เนื่องจากคุณตั้งค่าไม่ใช้เหรียญพรีเมียมในการสร้าง จึงไม่สามารถใช้ Gemini ได้จนกว่าโควตาจะรีเซ็ตในวันจันทร์เวลา 0:00 น. (โมเดลอื่นๆ ยังใช้งานได้ตามปกติ)"
 
+#: app/routes/($lang).generation_.studio/components/studio-doll-panel.tsx
+msgid "親指を向き合わせる"
+msgstr "หันนิ้วโป้งเข้าหากัน"
+
 #. placeholder {0}: (price - payableBalance).toLocaleString()
 #. placeholder {1}: payableBalance.toLocaleString()
 #: app/routes/($lang).settings.profile/components/avatar-frame-studio.tsx
@@ -19860,8 +19868,8 @@ msgid "小説やコラムを投稿できます。"
 msgstr "สามารถโพสต์นิยายและคอลัมน์ได้"
 
 #: app/routes/($lang).generation_.studio/utils/studio-hand-pose.ts
-msgid "まっすぐ"
-msgstr "ตรง"
+#~ msgid "まっすぐ"
+#~ msgstr "ตรง"
 
 #: app/routes/($lang)._main.new.image/components/post-form-item-title-caption.tsx
 msgid "タイトル（必須）・キャプション"
@@ -22416,6 +22424,7 @@ msgstr "แสดงพร้อมผลงาน"
 #: app/routes/($lang)._main.posts.$post._index/components/work-markdown-view.tsx
 #: app/routes/($lang)._main.stickers._index/components/sticker-creator.tsx
 #: app/routes/($lang)._main.users.$user._index/components/user-profile-mode-switch.tsx
+#: app/routes/($lang).generation_.studio/components/studio-doll-panel.tsx
 #: app/routes/($lang).generation_.studio/utils/studio-expression.ts
 #: app/routes/($lang).generation_.studio/utils/studio-hand-pose.ts
 #: app/routes/($lang).generation._index/components/advertisement-view/generation-advertisement-view.tsx
@@ -23431,6 +23440,7 @@ msgstr "เข้าสู่ระบบไม่สำเร็จ ลอง�
 #: app/components/model-library/model-library-upload-panel.tsx
 #: app/components/pictor-run/pictor-run-ranking.tsx
 #: app/routes/($lang)._main.tags._index/components/tags-index-view.tsx
+#: app/routes/($lang).generation_.studio/components/studio-doll-panel.tsx
 #: app/routes/($lang).generation_.studio/utils/studio-expression.ts
 #: app/routes/($lang).generation_.studio/utils/studio-hand-pose.ts
 #: app/routes/($lang).my._index/components/my-collection-card.tsx
@@ -25638,6 +25648,10 @@ msgstr "ผู้สร้าง"
 #: app/components/logout-dialog-legacy.tsx
 msgid "やめとく"
 msgstr "ยกเลิก"
+
+#: app/routes/($lang).generation_.studio/utils/studio-hand-pose.ts
+msgid "つま先を伸ばす"
+msgstr "เหยียดปลายเท้า"
 
 #: app/components/grid-layout-toggle.tsx
 #: app/routes/($lang)._main.new.image/components/post-form-item-draggable-images.tsx
@@ -35995,6 +36009,10 @@ msgstr "ลานสติกเกอร์"
 #: app/routes/($lang)._main.posts.$post._index/components/sticker-dialog.tsx
 msgid "保存日"
 msgstr "วันที่บันทึก"
+
+#: app/routes/($lang).generation_.studio/utils/studio-hand-pose.ts
+msgid "伸ばす"
+msgstr "เหยียด"
 
 #: app/config.ts
 msgctxt "meta"

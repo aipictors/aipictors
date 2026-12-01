@@ -81,7 +81,11 @@ describe("足指", () => {
     })
     expect(hands.leftToes.curl).toEqual([1, -1, 0, 0, 0])
     expect(hands.leftToes.spread).toBe(1)
-    expect(hands.rightToes).toEqual({ curl: [0, 0, 0, 0, 0], spread: 0, ball: 0 })
+    expect(hands.rightToes).toEqual({
+      curl: [0, 0, 0, 0, 0],
+      spread: 0,
+      ball: 0,
+    })
   })
 
   test("曲げると指先が下へ（+Z を向いた指が -Y 側へ）", () => {
