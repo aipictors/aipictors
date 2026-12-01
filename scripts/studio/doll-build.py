@@ -145,6 +145,40 @@ sm.vertex_group = "smooth"
 bpy.ops.object.modifier_apply(modifier="sm")
 obj.vertex_groups.remove(obj.vertex_groups["smooth"])
 report("laplacian")
+
+
+def unfold(rounds=4):
+    """間引きでできた折れ（隣と逆を向く三角形）の周りをならしてほどく"""
+    import bmesh
+
+    for _ in range(rounds):
+        bm = bmesh.new()
+        bm.from_mesh(mesh)
+        bad = set()
+        for f in bm.faces:
+            ns = [g.normal for e in f.edges for g in e.link_faces if g is not f]
+            if ns and f.normal.dot(sum(ns, f.normal * 0).normalized()) < 0.0:
+                for v in f.verts:
+                    bad.add(v.index)
+                    for e in v.link_edges:
+                        bad.add(e.other_vert(v).index)
+        bm.free()
+        print("FOLDS", len(bad))
+        if not bad:
+            return
+        for v in mesh.vertices:
+            v.select = v.index in bad
+        bpy.ops.object.mode_set(mode="EDIT")
+        bpy.ops.mesh.select_mode(type="VERT")
+        bpy.ops.mesh.vertices_smooth(factor=0.8, repeat=6)
+        bpy.ops.mesh.select_all(action="DESELECT")
+        bpy.ops.object.mode_set(mode="OBJECT")
+
+
+bpy.ops.object.mode_set(mode="EDIT")
+bpy.ops.mesh.select_all(action="DESELECT")
+bpy.ops.object.mode_set(mode="OBJECT")
+unfold()
 for poly in mesh.polygons:
     poly.use_smooth = True
 print("FACES", len(mesh.polygons), "VERTS", len(mesh.vertices))
