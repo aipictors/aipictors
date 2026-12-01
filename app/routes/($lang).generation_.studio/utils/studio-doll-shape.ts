@@ -10,18 +10,19 @@ import { msg } from "@lingui/core/macro"
  */
 
 /**
- * デッサン人形の GLB（Tripo の人形を scripts/studio/tripo-doll2-prep.py → tripo-doll2-build.py で整え、R2 に置く。
- * 指・足指が分かれ、足指のボーン・表情のモーフ・舌がある）。
+ * デッサン人形の GLB（Tripo の人形を scripts/studio/tripo-doll2-prep.py → tripo-doll2-build.py で整え、
+ * 顔を scripts/studio/doll-face-v3.py で作り直して R2 に置く。指・足指が分かれ、足指のボーン、
+ * 眼球・まぶた・眉・口の中・舌（目・舌の骨と表情のモーフ）がある）。
  * 作り直したら番号を上げる（長くキャッシュするので、同じ名前で上書きしない）
  */
 export const studioDollUrl =
-  "https://assets.aipictors.com/generation/studio/characters/studio-doll-v2-female.glb"
+  "https://assets.aipictors.com/generation/studio/characters/studio-doll-v3f-female.glb"
 
 /** デッサン人形の GLB（女性・男性。どちらも同じボーン・モーフ） */
 export const studioDollUrls = {
   doll: studioDollUrl,
   "doll-male":
-    "https://assets.aipictors.com/generation/studio/characters/studio-doll-v2-male.glb",
+    "https://assets.aipictors.com/generation/studio/characters/studio-doll-v3f-male.glb",
 } as const
 
 /** ガイドライン（体の表面の薄い紫の線。表示だけで生成の画像には入らない） */

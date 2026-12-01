@@ -103,9 +103,9 @@ def pose_face(state):
         length = (tip - h1).length
         fwd = Vector((0, -1, 0))
         # tongue1: 前へ出して少し下へ。tongue2: 伸ばす・曲げる・横。tongue3: 先を曲げる
-        D1 = Matrix.Translation(fwd * length * 0.62 * o) @ about(h1, rot("X", 8 * o))
-        D2_local = about(h2, rot("Z", 22 * y) @ rot("X", 24 * o - 30 * p) @ Matrix.Diagonal((1, 1 + 0.55 * ln, 1, 1)))
-        D3_local = about(h3, rot("Z", 18 * y) @ rot("X", 16 * o - 26 * p))
+        D1 = Matrix.Translation(fwd * length * 0.85 * o) @ about(h1, rot("X", 10 * o))
+        D2_local = about(h2, rot("Z", 22 * y) @ rot("X", 30 * o - 32 * p) @ Matrix.Diagonal((1, 1 + 0.55 * ln, 1, 1)))
+        D3_local = about(h3, rot("Z", 18 * y) @ rot("X", 22 * o - 26 * p))
         set_deform("tongue1", D1)
         set_deform("tongue2", D1 @ D2_local)
         set_deform("tongue3", D1 @ D2_local @ D3_local)

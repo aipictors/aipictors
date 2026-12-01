@@ -405,7 +405,7 @@ MOUTH = {
     "mouthFrown": dict(w=0.94, cv=-0.32, up=lambda c: -0.32 * c * c + 0.04, lo=lambda c: -0.32 * c * c + 0.04, drop=0.0, pro=0.0004, cheek=-0.3),
     "mouthOpenSmall": dict(w=0.95, cv=0.0, up=lambda c: 0.12 * (1 - c * c) ** 0.7, lo=lambda c: -0.25 * (1 - c * c) ** 0.7, drop=0.003, pro=0.0, cheek=0.0),
     "mouthOpenWide": dict(w=1.1, cv=0.05, up=lambda c: 0.3 * (1 - c * c) ** 0.5, lo=lambda c: -0.35 * (1 - c * c) ** 0.5, drop=0.0135, pro=0.0, cheek=0.3),
-    "mouthA": dict(w=1.02, cv=0.0, up=lambda c: 0.3 * (1 - c * c) ** 0.45, lo=lambda c: -0.3 * (1 - c * c) ** 0.45, drop=0.0095, pro=0.0, cheek=0.0),
+    "mouthA": dict(w=1.08, cv=0.0, up=lambda c: 0.32 * (1 - c * c) ** 0.45, lo=lambda c: -0.3 * (1 - c * c) ** 0.45, drop=0.0125, pro=0.0, cheek=0.0),
     "mouthO": dict(w=0.62, cv=0.0, up=lambda c: 0.5 * (1 - c * c) ** 0.5, lo=lambda c: -0.45 * (1 - c * c) ** 0.5, drop=0.0065, pro=0.0016, cheek=-0.2),
     "mouthPucker": dict(w=0.42, cv=0.0, up=lambda c: 0.16 * (1 - c * c) ** 0.5, lo=lambda c: -0.16 * (1 - c * c) ** 0.5, drop=0.0012, pro=0.0038, cheek=-0.4),
 }
@@ -857,28 +857,29 @@ TRI = np.concatenate(bld.tris)
 NV = len(P)
 
 
-def unflip(P, iterations=12):
-    """顔の前の肌で裏返った三角（穴の縁のぎざぎざ・元の形の小さな折れ）の点を、隣の点の平均へ寄せる。
+def unflip(P, iterations=40):
+    """穴の縁を動かして裏返った元の肌の三角（元の形と向きが逆になったもの）の点を、隣の点の平均へ寄せる。
     動かすのは元の肌の点だけ（まぶた・唇の格子はそのまま）"""
     movable = np.zeros(NV, bool)
     movable[: len(skin_P)] = True
-    sk = TRI[(part[TRI] == 0).all(axis=1)]
+    sk = new_of_old[kept_tris]
+    n0 = np.cross(P0[kept_tris[:, 1]] - P0[kept_tris[:, 0]], P0[kept_tris[:, 2]] - P0[kept_tris[:, 0]])
     nbrs = {}
     for t in sk:
         for a in t:
             nbrs.setdefault(int(a), set()).update(int(x) for x in t if x != a)
+    bad = np.zeros(len(sk), bool)
+    it = 0
     for it in range(iterations):
         a, b, c = P[sk[:, 0]], P[sk[:, 1]], P[sk[:, 2]]
         n = np.cross(b - a, c - a)
-        cen = (a + b + c) / 3
-        reg = (cen[:, 1] < -0.05) & (np.abs(cen[:, 2] - (E["z"] + MO["z"]) / 2) < 0.07)
-        bad = reg & (n[:, 1] > 0)
+        bad = np.sum(n * n0, axis=1) <= 0
         if not bad.any():
             break
-        vs = {int(v) for v in sk[bad].ravel() if movable[v]}
+        vs = {int(v) for v in sk[bad].ravel()}
         for t in sk[bad]:
             for v in t:
-                vs.update(x for x in nbrs[int(v)] if movable[x])
+                vs.update(nbrs[int(v)])
         for v in vs:
             P[v] = 0.5 * P[v] + 0.5 * P[list(nbrs[v])].mean(axis=0)
     print("FACE unflip", it, int(bad.sum()))
