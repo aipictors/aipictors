@@ -126,7 +126,7 @@ describe("ペアポーズ", () => {
     expect(s1.characterId).toBe(first.characterId)
     expect(s2.characterId).toBe(second.characterId)
     expect(s1.height).toBe(first.height)
-    expect(s1.body).toEqual(first.body)
+    expect(s1.body ?? null).toEqual(first.body ?? null)
     expect(s1.prompt).toContain("carrying")
     expect(s1.prompt).not.toContain("being carried")
     expect(s2.prompt).toContain("being carried")
