@@ -2,6 +2,8 @@ import { type VRM, VRMLoaderPlugin, VRMUtils } from "@pixiv/three-vrm"
 import {
   AmbientLight,
   Box3,
+  Box3Helper,
+  RingGeometry,
   BoxGeometry,
   CylinderGeometry,
   DirectionalLight,
@@ -123,6 +125,8 @@ export type StudioEngineCallbacks = {
   ) => void
   onChangeCamera: (camera: StudioCamera) => void
   onSelectJoint: (layerId: string, joint: PoseJoint) => void
+  /** 関節の丸いハンドルを、動かさずにタップした */
+  onTapHandle?: (layerId: string, joint: PoseJoint) => void
   onRotateJoint: (
     layerId: string,
     joint: PoseJoint,
@@ -179,6 +183,8 @@ export type StudioEngine = {
   getFrameRect: () => StudioFrameRect
   /** 人物・物の頭の上（3D の画面の左上からの px）。浮かぶツールバー・吹き出しを置く。見えなければ null */
   findScreenAnchor: (layerId: string) => { x: number; y: number } | null
+  /** 選んだ人物の丸いハンドルの位置（3D の画面の左上からの px。確認用） */
+  findScreenHandles: () => { joint: PoseJoint; x: number; y: number }[]
   dispose: () => void
 }
 
@@ -269,6 +275,81 @@ const jointHandles = (skeleton: PersonSkeleton) => {
     { joint: "rightLowerLeg" as const, point: mid(k[9], k[10]) },
     { joint: "leftUpperLeg" as const, point: mid(k[11], k[12]) },
     { joint: "leftLowerLeg" as const, point: mid(k[12], k[13]) },
+  ]
+}
+
+/**
+ * 人物を選んだときに出す丸いハンドル（手首・足首・肘・膝・頭・腰）。
+ * 手首・足首は肩（もも）から 2 本の骨で付いてくる（2 ボーン IK のように、先をつかんで引っ張れる）
+ */
+type EditHandle = {
+  point: Vector3
+  /** 曲げる関節（先に動かす順）。tip はその関節を曲げたときに指に付いてくる点の関節 */
+  chain: { joint: PoseJoint; tip: PoseJoint; weight: number }[]
+  /** タップで開く関節 */
+  joint: PoseJoint
+}
+
+const editHandles = (skeleton: PersonSkeleton): EditHandle[] => {
+  const k = skeleton.keypoints
+  const arm = (side: "right" | "left"): EditHandle[] => {
+    const upper = `${side}UpperArm` as PoseJoint
+    const lower = `${side}LowerArm` as PoseJoint
+    const elbow = side === "right" ? k[3] : k[6]
+    const hand =
+      side === "right" ? skeleton.rightHandTip : skeleton.leftHandTip
+    return [
+      {
+        point: elbow,
+        chain: [{ joint: upper, tip: upper, weight: 1 }],
+        joint: upper,
+      },
+      {
+        point: hand,
+        chain: [
+          { joint: upper, tip: lower, weight: 0.5 },
+          { joint: lower, tip: lower, weight: 1 },
+        ],
+        joint: lower,
+      },
+    ]
+  }
+  const leg = (side: "right" | "left"): EditHandle[] => {
+    const upper = `${side}UpperLeg` as PoseJoint
+    const lower = `${side}LowerLeg` as PoseJoint
+    const knee = side === "right" ? k[9] : k[12]
+    const ankle = side === "right" ? k[10] : k[13]
+    return [
+      {
+        point: knee,
+        chain: [{ joint: upper, tip: upper, weight: 1 }],
+        joint: upper,
+      },
+      {
+        point: ankle,
+        chain: [
+          { joint: upper, tip: lower, weight: 0.5 },
+          { joint: lower, tip: lower, weight: 1 },
+        ],
+        joint: lower,
+      },
+    ]
+  }
+  return [
+    {
+      point: skeleton.headCenter,
+      chain: [{ joint: "head", tip: "head", weight: 1 }],
+      joint: "head",
+    },
+    {
+      point: skeleton.pelvis,
+      chain: [{ joint: "torso", tip: "torso", weight: 1 }],
+      joint: "torso",
+    },
+    ...arm("right"),
+    ...arm("left"),
+    ...leg("right"),
+    ...leg("left"),
   ]
 }
 
@@ -413,10 +494,49 @@ export const createStudioEngine = (
   const layersGroup = new Group()
   scene.add(layersGroup)
 
+  // 選んでいる物の縁取り（箱）・足元のリング・ホバーの薄い縁取り
+  const selectionGroup = new Group()
+  scene.add(selectionGroup)
+  const selectionBox = new Box3()
+  const selectionHelper = new Box3Helper(selectionBox, 0xe879f9)
+  ;(selectionHelper.material as LineBasicMaterial).depthTest = false
+  selectionHelper.renderOrder = 9
+  selectionHelper.visible = false
+  selectionGroup.add(selectionHelper)
+  const hoverBox = new Box3()
+  const hoverHelper = new Box3Helper(hoverBox, 0xffffff)
+  ;(hoverHelper.material as LineBasicMaterial).depthTest = false
+  ;(hoverHelper.material as LineBasicMaterial).transparent = true
+  ;(hoverHelper.material as LineBasicMaterial).opacity = 0.45
+  hoverHelper.renderOrder = 9
+  hoverHelper.visible = false
+  selectionGroup.add(hoverHelper)
+  const selectionRing = new Mesh(
+    new RingGeometry(0.9, 1, 48),
+    new MeshBasicMaterial({
+      color: 0xe879f9,
+      transparent: true,
+      opacity: 0.9,
+      side: DoubleSide,
+      depthTest: false,
+    }),
+  )
+  selectionRing.rotation.x = -Math.PI / 2
+  selectionRing.renderOrder = 9
+  selectionRing.visible = false
+  selectionGroup.add(selectionRing)
+  let hoveredId: string | null = null
+
   // ポーズを付けるときの関節の印
   const jointGroup = new Group()
   scene.add(jointGroup)
   const jointGeometry = new SphereGeometry(1, 16, 12)
+  const editHandleMaterial = new MeshBasicMaterial({
+    color: 0xe879f9,
+    transparent: true,
+    opacity: 0.85,
+    depthTest: false,
+  })
   const jointMaterial = new MeshBasicMaterial({
     color: 0xffffff,
     depthTest: false,
@@ -1200,10 +1320,31 @@ export const createStudioEngine = (
 
   const rebuildJointHandles = () => {
     jointGroup.clear()
-    if (!isJointMode || current === null) return
+    if (current === null) return
     const entry =
       current.selectedId === null ? undefined : entries.get(current.selectedId)
     if (entry === undefined || entry.skeleton === null) return
+    if (!isJointMode) {
+      // 人物を選んだら、手足の丸いハンドルを出す（指でつかめる大きさ）
+      if (
+        entry.layer.kind !== "person" ||
+        entry.layer.isLocked ||
+        !entry.layer.isVisible ||
+        viewMode !== "model" ||
+        gizmoMode === "select"
+      ) {
+        return
+      }
+      const editRadius = 0.05 * entry.skeleton.scale
+      for (const handle of editHandles(entry.skeleton)) {
+        const mesh = new Mesh(jointGeometry, editHandleMaterial)
+        mesh.position.copy(handle.point)
+        mesh.scale.setScalar(editRadius)
+        mesh.renderOrder = 10
+        jointGroup.add(mesh)
+      }
+      return
+    }
     const radius = 0.028 * entry.skeleton.scale
     for (const handle of jointHandles(entry.skeleton)) {
       const mesh = new Mesh(
@@ -1445,6 +1586,7 @@ export const createStudioEngine = (
       hide(grid)
       hide(transformHelper)
       hide(jointGroup)
+      hide(selectionGroup)
       hide(hairGroup)
       // ガイドラインは編集の目安だけ。生成の画像（奥行き・領域など）には入れない
       for (const entry of entries.values()) {
@@ -1471,7 +1613,54 @@ export const createStudioEngine = (
     renderer.setClearColor(0x000000, 0)
   }
 
+  /** 物のまわりの箱（人物は骨格、物はメッシュから測る） */
+  const boundsOf = (entry: LayerEntry, target: Box3) => {
+    target.makeEmpty()
+    if (entry.skeleton !== null) {
+      for (const point of [
+        ...entry.skeleton.keypoints,
+        entry.skeleton.headCenter,
+      ]) {
+        target.expandByPoint(point)
+      }
+      target.expandByScalar(0.08 * entry.skeleton.scale)
+      target.min.y = Math.min(target.min.y, entry.root.position.y)
+    } else {
+      target.setFromObject(entry.root)
+    }
+    return !target.isEmpty()
+  }
+
+  const updateSelectionVisuals = () => {
+    // 骨格ができたあとにハンドルが無ければ作る
+    if (jointGroup.children.length === 0) rebuildJointHandles()
+    const entry =
+      current?.selectedId == null ? undefined : entries.get(current.selectedId)
+    const hasSelection =
+      entry !== undefined && entry.layer.isVisible && viewMode === "model"
+    selectionHelper.visible = false
+    selectionRing.visible = false
+    if (hasSelection && boundsOf(entry, selectionBox)) {
+      selectionHelper.visible = true
+      const center = selectionBox.getCenter(new Vector3())
+      const size = selectionBox.getSize(new Vector3())
+      selectionRing.position.set(center.x, selectionBox.min.y + 0.005, center.z)
+      selectionRing.scale.setScalar(Math.max(0.35, Math.hypot(size.x, size.z) / 2))
+      selectionRing.visible = true
+    }
+    const hovered =
+      hoveredId === null || hoveredId === current?.selectedId
+        ? undefined
+        : entries.get(hoveredId)
+    hoverHelper.visible =
+      hovered !== undefined &&
+      hovered.layer.isVisible &&
+      viewMode === "model" &&
+      boundsOf(hovered, hoverBox)
+  }
+
   const renderScene = () => {
+    updateSelectionVisuals()
     applyCamera()
     if (viewMode === "depth") {
       // 画面の奥行きの見え方も生成と同じカメラで描き、枠の外は暗くする
@@ -1546,8 +1735,22 @@ export const createStudioEngine = (
         hasMoved: boolean
         startX: number
         startY: number
+        /** 押す前から選んでいた物を、動かさずに押したとき、重なっている奥の物に切り替える */
+        cycle: string[]
+        wasSelected: boolean
       }
-    | { kind: "bend"; id: string; joint: PoseJoint; x: number; y: number }
+    | {
+        kind: "bend"
+        id: string
+        joint: PoseJoint
+        x: number
+        y: number
+        /** 手首・足首をつかんだとき: 肩（もも）と肘（ひざ）を順に曲げる */
+        chain?: EditHandle["chain"]
+        startX: number
+        startY: number
+        moved: boolean
+      }
     | { kind: "hair"; id: string; tuftId: string; index: number; plane: Plane }
     | { kind: "pinch"; distance: number; midX: number; midY: number }
     | { kind: "gizmo" }
@@ -1568,40 +1771,108 @@ export const createStudioEngine = (
   }
 
   /** 指の下のレイヤー（ロックしたもの・隠したものは選ばない） */
-  const pickLayer = (clientX: number, clientY: number) => {
+  /**
+   * 指の下の物を、手前から順に並べる。
+   * 1) 3D の形に当たったもの（手前から）
+   * 2) 当たらなかったとき（細い手足の間・ポーズで形がずれたとき・小さい物）は、
+   *    骨格・箱を画面に映した範囲（まわりに余白を足した）に入ったもの
+   */
+  const pickLayers = (clientX: number, clientY: number) => {
+    const ids: string[] = []
     raycaster.setFromCamera(toNdc(clientX, clientY), camera)
-    const roots = [...entries.values()]
-      .filter((entry) => entry.layer.isVisible && !entry.layer.isLocked)
-      .map((entry) => entry.root)
-    const hit = raycaster.intersectObjects(roots, true)[0]
-    let object: Object3D | null = hit?.object ?? null
-    while (object !== null) {
-      const id = object.userData.layerId
-      if (typeof id === "string") return id
-      object = object.parent
-    }
-    // 細い手足の間を押したときも、近く（画面で 32px 以内）の人物にする
-    const rect = renderer.domElement.getBoundingClientRect()
-    let best: { id: string; d: number } | null = null
-    for (const entry of entries.values()) {
-      if (!entry.layer.isVisible || entry.layer.isLocked) continue
-      if (entry.skeleton === null) continue
-      for (const point of [
-        ...entry.skeleton.keypoints,
-        entry.skeleton.headCenter,
-      ]) {
-        const p = project(point, camera, rect.width, rect.height)
-        if (p.isBehind) continue
-        const d = Math.hypot(
-          p.x - (clientX - rect.left),
-          p.y - (clientY - rect.top),
-        )
-        if (d < 32 && (best === null || d < best.d)) {
-          best = { id: entry.layer.id, d }
+    const selectable = [...entries.values()].filter(
+      (entry) => entry.layer.isVisible && !entry.layer.isLocked,
+    )
+    const roots = selectable.map((entry) => entry.root)
+    for (const hit of raycaster.intersectObjects(roots, true)) {
+      let object: Object3D | null = hit.object
+      while (object !== null) {
+        const id = object.userData.layerId
+        if (typeof id === "string") {
+          if (!ids.includes(id)) ids.push(id)
+          break
         }
+        object = object.parent
       }
     }
-    return best?.id ?? null
+    const rect = renderer.domElement.getBoundingClientRect()
+    const px = clientX - rect.left
+    const py = clientY - rect.top
+    const pad = 20
+    const box = new Box3()
+    const near: { id: string; area: number }[] = []
+    for (const entry of selectable) {
+      if (ids.includes(entry.layer.id)) continue
+      if (!boundsOf(entry, box)) continue
+      let minX = Number.POSITIVE_INFINITY
+      let minY = Number.POSITIVE_INFINITY
+      let maxX = Number.NEGATIVE_INFINITY
+      let maxY = Number.NEGATIVE_INFINITY
+      let isBehind = false
+      for (const x of [box.min.x, box.max.x]) {
+        for (const y of [box.min.y, box.max.y]) {
+          for (const z of [box.min.z, box.max.z]) {
+            const p = project(new Vector3(x, y, z), camera, rect.width, rect.height)
+            if (p.isBehind) isBehind = true
+            minX = Math.min(minX, p.x)
+            minY = Math.min(minY, p.y)
+            maxX = Math.max(maxX, p.x)
+            maxY = Math.max(maxY, p.y)
+          }
+        }
+      }
+      if (isBehind) continue
+      // 人物は体全体の箱、物も小さければ当たりを大きめにする
+      const extra = entry.skeleton !== null ? pad : Math.max(pad, 28)
+      if (
+        px >= minX - extra &&
+        px <= maxX + extra &&
+        py >= minY - extra &&
+        py <= maxY + extra
+      ) {
+        near.push({ id: entry.layer.id, area: (maxX - minX) * (maxY - minY) })
+      }
+    }
+    // 小さい箱（細かい物）を先にする
+    near.sort((a, b) => a.area - b.area)
+    for (const item of near) ids.push(item.id)
+    return ids
+  }
+
+  const pickLayer = (clientX: number, clientY: number) =>
+    pickLayers(clientX, clientY)[0] ?? null
+
+  /** 選んでいる人物の丸いハンドル（指なら大きめに 44px、マウスは 26px 以内） */
+  const pickEditHandle = (
+    clientX: number,
+    clientY: number,
+    pointerType: string,
+  ) => {
+    const selectedEntry =
+      current?.selectedId == null ? undefined : entries.get(current.selectedId)
+    if (
+      selectedEntry === undefined ||
+      selectedEntry.layer.kind !== "person" ||
+      selectedEntry.skeleton === null ||
+      selectedEntry.layer.isLocked ||
+      !selectedEntry.layer.isVisible ||
+      viewMode !== "model" ||
+      gizmoMode === "select"
+    ) {
+      return null
+    }
+    const rect = renderer.domElement.getBoundingClientRect()
+    const limit = pointerType === "touch" ? 44 : 26
+    let best: { id: string; handle: EditHandle; d: number } | null = null
+    for (const handle of editHandles(selectedEntry.skeleton)) {
+      const p = project(handle.point, camera, rect.width, rect.height)
+      if (p.isBehind) continue
+      const d = Math.hypot(p.x - (clientX - rect.left), p.y - (clientY - rect.top))
+      if (d < limit && (best === null || d < best.d)) {
+        best = { id: selectedEntry.layer.id, handle, d }
+      }
+    }
+    return best
   }
 
   /** 指の下の手足（画面で 36px 以内の関節の印） */
@@ -1635,12 +1906,13 @@ export const createStudioEngine = (
     joint: PoseJoint,
     dx: number,
     dy: number,
+    tipJoint: PoseJoint = joint,
   ) => {
     const rect = renderer.domElement.getBoundingClientRect()
     const person = toScenePerson(layer)
     const tipOf = (target: ScenePerson) =>
       project(
-        jointTip(computeSkeleton(target), joint),
+        jointTip(computeSkeleton(target), tipJoint),
         camera,
         rect.width,
         rect.height,
@@ -1816,13 +2088,34 @@ export const createStudioEngine = (
           joint: picked.joint,
           x: event.clientX,
           y: event.clientY,
+          startX: event.clientX,
+          startY: event.clientY,
+          moved: true,
         }
         return
       }
     } else {
-      const id = pickLayer(event.clientX, event.clientY)
+      // 選んでいる人物の丸いハンドル（手首・足首・肘・膝・頭・腰）は、物より先につかむ
+      const handle = pickEditHandle(event.clientX, event.clientY, event.pointerType)
+      if (handle !== null) {
+        drag = {
+          kind: "bend",
+          id: handle.id,
+          joint: handle.handle.joint,
+          chain: handle.handle.chain,
+          x: event.clientX,
+          y: event.clientY,
+          startX: event.clientX,
+          startY: event.clientY,
+          moved: false,
+        }
+        return
+      }
+      const candidates = pickLayers(event.clientX, event.clientY)
+      const id = candidates[0] ?? null
       const entry = id === null ? undefined : entries.get(id)
       if (id !== null && entry !== undefined) {
+        const wasSelected = current?.selectedId === id
         callbacks.onSelect(id)
         const plane = new Plane(new Vector3(0, 1, 0), -entry.root.position.y)
         const point = planePoint(event.clientX, event.clientY, plane)
@@ -1836,6 +2129,8 @@ export const createStudioEngine = (
             hasMoved: false,
             startX: event.clientX,
             startY: event.clientY,
+            cycle: candidates,
+            wasSelected,
           }
           return
         }
@@ -1863,7 +2158,17 @@ export const createStudioEngine = (
   }
 
   const onPointerMove = (event: PointerEvent) => {
-    if (!pointers.has(event.pointerId)) return
+    if (!pointers.has(event.pointerId)) {
+      if (event.pointerType === "mouse") {
+        const id = pickLayer(event.clientX, event.clientY)
+        if (id !== hoveredId) {
+          hoveredId = id
+          renderer.domElement.style.cursor = id === null ? "" : "pointer"
+          requestRender()
+        }
+      }
+      return
+    }
     pointers.set(event.pointerId, { x: event.clientX, y: event.clientY })
     if (drag === null || drag.kind === "gizmo") return
     if (drag.kind === "pinch" && pointers.size >= 2) {
@@ -1905,16 +2210,30 @@ export const createStudioEngine = (
     if (drag.kind === "bend") {
       const entry = entries.get(drag.id)
       if (entry === undefined || entry.layer.kind !== "person") return
-      const delta = findBendDelta(
-        entry.layer,
-        drag.joint,
-        event.clientX - drag.x,
-        event.clientY - drag.y,
-      )
-      drag = { ...drag, x: event.clientX, y: event.clientY }
-      if (delta.pitch !== 0 || delta.roll !== 0) {
-        callbacks.onRotateJoint(entry.layer.id, drag.joint, delta)
+      if (
+        !drag.moved &&
+        Math.hypot(event.clientX - drag.startX, event.clientY - drag.startY) < 6
+      ) {
+        return
       }
+      const dx = event.clientX - drag.x
+      const dy = event.clientY - drag.y
+      const steps = drag.chain ?? [
+        { joint: drag.joint, tip: drag.joint, weight: 1 },
+      ]
+      for (const step of steps) {
+        const delta = findBendDelta(
+          entry.layer,
+          step.joint,
+          dx * step.weight,
+          dy * step.weight,
+          step.tip,
+        )
+        if (delta.pitch !== 0 || delta.roll !== 0) {
+          callbacks.onRotateJoint(entry.layer.id, step.joint, delta)
+        }
+      }
+      drag = { ...drag, x: event.clientX, y: event.clientY, moved: true }
       return
     }
     if (drag.kind === "move") {
@@ -1972,6 +2291,20 @@ export const createStudioEngine = (
       if (entry !== undefined) {
         callbacks.onTransform(entry.layer.id, readTransform(entry), true)
       }
+    }
+    // 選んでいる物を動かさずに押し直したら、重なっている奥の物に切り替える
+    if (
+      ended?.kind === "move" &&
+      !ended.hasMoved &&
+      ended.wasSelected &&
+      ended.cycle.length > 1
+    ) {
+      const index = ended.cycle.indexOf(ended.id)
+      callbacks.onSelect(ended.cycle[(index + 1) % ended.cycle.length])
+    }
+    if (ended?.kind === "bend" && !ended.moved) {
+      callbacks.onSelectJoint(ended.id, ended.joint)
+      callbacks.onTapHandle?.(ended.id, ended.joint)
     }
     // 何もない所を軽く押しただけなら、選択を外す
     if (
@@ -2121,6 +2454,17 @@ export const createStudioEngine = (
     findScreenBoxes: () => {
       applyCamera()
       return screenBoxes()
+    },
+    findScreenHandles: () => {
+      applyCamera()
+      const entry =
+        current?.selectedId == null ? undefined : entries.get(current.selectedId)
+      if (entry === undefined || entry.skeleton === null) return []
+      const rect = renderer.domElement.getBoundingClientRect()
+      return editHandles(entry.skeleton).map((handle) => {
+        const p = project(handle.point, camera, rect.width, rect.height)
+        return { joint: handle.joint, x: p.x, y: p.y }
+      })
     },
     findScreenKeypoints: () => {
       applyCamera()

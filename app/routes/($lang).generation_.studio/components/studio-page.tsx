@@ -279,6 +279,8 @@ function StudioWorkspace() {
   const authContext = useContext(AuthContext)
   const userModelSelection = useUserModelSelection()
   const isDesktop = useMediaQuery("(min-width: 768px)")
+  const isDesktopRef = useRef(isDesktop)
+  isDesktopRef.current = isDesktop
 
   const translate = useCallback(
     (descriptor: MessageDescriptor) => i18n._(descriptor),
@@ -493,6 +495,12 @@ function StudioWorkspace() {
               isTransient: true,
             }),
           onSelectJoint: (_id, nextJoint) => setJoint(nextJoint),
+          // 手首・足首などのハンドルをタップしたら、その人物の手・足・ポーズの設定を開く
+          onTapHandle: () => {
+            if (isDesktopRef.current) return
+            setSheetTab("detail")
+            setSheetHeight("full")
+          },
           onMoveHairPoint: (id, tuftId, index, point, isEnd) => {
             update(
               (current) =>
@@ -1610,6 +1618,30 @@ function StudioWorkspace() {
             className="flex size-10 items-center justify-center rounded-full bg-black/60 text-white disabled:opacity-30"
           >
             <Redo2Icon className="size-5" />
+          </button>
+        </div>
+      )}
+      {selected !== null && (
+        <div
+          className="absolute top-2 left-1/2 z-10 flex max-w-[60%] -translate-x-1/2 items-center gap-1.5 rounded-full bg-fuchsia-600/90 px-3 py-1 text-white text-xs shadow"
+          data-testid="studio-selection-label"
+        >
+          <span className="truncate font-semibold">
+            {t`選択中`}: {selected.name}
+          </span>
+          <button
+            type="button"
+            onClick={() => {
+              if (isDesktop) setSection("layers")
+              else {
+                setSheetTab("layers")
+                setSheetHeight("half")
+              }
+            }}
+            className="shrink-0 rounded-full bg-white/20 px-2 py-0.5 hover:bg-white/30"
+            title={t`重なって選べないときは、レイヤー一覧から選べます`}
+          >
+            {t`一覧`}
           </button>
         </div>
       )}
