@@ -356,7 +356,7 @@ function TagSearchForm(props: { basePath: string; filters: StylesFilters }) {
         aria-label={t`タグで絞る`}
         enterKeyHint="search"
         maxLength={50}
-        className="h-8 w-60 rounded-full border bg-background pr-3 pl-8 text-sm outline-none focus-visible:ring-2 focus-visible:ring-ring"
+        className="h-8 w-72 max-w-full rounded-full border bg-background pr-3 pl-8 text-sm outline-none focus-visible:ring-2 focus-visible:ring-ring"
       />
     </form>
   )
