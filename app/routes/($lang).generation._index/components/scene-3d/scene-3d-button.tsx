@@ -105,10 +105,10 @@ export function Scene3dButton(props: Props) {
           </button>
           <Link
             to="/generation/studio"
-            className="flex items-center justify-end gap-1 px-1 text-violet-600 text-xs hover:underline dark:text-violet-300"
+            className="flex items-center justify-end gap-1 px-1 font-medium text-violet-600 text-xs underline-offset-2 hover:underline dark:text-violet-300"
           >
             <BoxIcon className="size-3.5" />
-            {t`家具や人物を自由に置ける「3Dスタジオ」で開く（試験中）`}
+            {t`家具や人物を自由に置ける「3Dスタジオ（構図から生成）」で開く`}
           </Link>
         </div>
       ) : (

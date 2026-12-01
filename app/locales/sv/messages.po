@@ -698,8 +698,8 @@ msgstr "Länkar och kontakt"
 #~ msgstr "Kan<0>ji</0>"
 
 #: app/routes/($lang).generation._index/components/scene-3d/scene-3d-button.tsx
-msgid "家具や人物を自由に置ける「3Dスタジオ」で開く（試験中）"
-msgstr "Öppna i ”3D Studio” för att fritt placera möbler och karaktärer (Beta)"
+#~ msgid "家具や人物を自由に置ける「3Dスタジオ」で開く（試験中）"
+#~ msgstr "Öppna i ”3D Studio” för att fritt placera möbler och karaktärer (Beta)"
 
 #: app/routes/($lang).events.vtuber-valentain-2025/route.tsx
 msgid "今年のバレンタインは、AI VTuberと一緒に盛り上がりましょう！Aipictorsでは、AI技術を活用したVTuberたちが、皆さんに“甘い”時間をお届けします。"
@@ -866,6 +866,7 @@ msgstr "Verket hittades inte"
 msgid "現在の状態"
 msgstr "Aktuell status"
 
+#: app/routes/($lang).generation_.studio/components/studio-page.tsx
 #: app/routes/($lang).generation_.studio/components/studio-recent-results.tsx
 #: app/routes/($lang).generation._index/utils/controlnet-methods.ts
 msgid "生成結果"
@@ -947,11 +948,16 @@ msgstr "Du kan publicera när det börjar."
 msgid "報酬を決めて募集"
 msgstr "Publicera med en belöning"
 
+#: app/routes/($lang).generation_.studio/utils/studio-pose-presets.ts
+msgid "片脚を上げて寝る"
+msgstr "Sova med ett ben uppåt"
+
 #: app/routes/($lang)._main.themes._index/components/theme-hero.tsx
 #: app/routes/($lang)._main.themes.proposals.new/route.tsx
 msgid "{month}月{day}日（{weekDayText}）"
 msgstr "{weekDayText} {day}/{month}"
 
+#: app/routes/($lang).generation_.studio/components/studio-camera-controls.tsx
 #: app/routes/($lang).generation_.studio/components/studio-camera-panel.tsx
 #: app/routes/($lang).generation._index/components/scene-3d/scene-3d-editor.tsx
 msgid "あおり"
@@ -995,6 +1001,10 @@ msgstr "Du följer inte längre"
 #: app/routes/($lang)._main.achievements._index/components/achievements-page.tsx
 msgid "伝説級"
 msgstr "Legendarisk"
+
+#: app/routes/($lang).generation_.studio/components/studio-generation-status.tsx
+msgid "生成履歴を見る"
+msgstr "Visa genereringshistorik"
 
 #: app/utils/theme-meta.ts
 msgctxt "meta"
@@ -1179,7 +1189,7 @@ msgstr "Omforma"
 
 #: app/routes/($lang)._main.stickers._index/components/sticker-creator.tsx
 #: app/routes/($lang)._main.stickers._index/components/sticker-mobile-panel.tsx
-#: app/routes/($lang).generation_.studio/components/studio-top-bar.tsx
+#: app/routes/($lang).generation._index/components/generation-mode-switch.tsx
 msgid "テキスト"
 msgstr "Text"
 
@@ -2064,6 +2074,10 @@ msgstr "Läsarna ser det först, som ett förord eller en innehållsvarning. Nä
 msgid "ヘルプ"
 msgstr "Hjälp"
 
+#: app/routes/($lang).generation._index/components/scene-3d/scene-3d-button.tsx
+msgid "家具や人物を自由に置ける「3Dスタジオ（構図から生成）」で開く"
+msgstr "Öppna i \"3D-studio (generera från komposition)\" där du fritt kan placera möbler och karaktärer"
+
 #: app/routes/($lang)._main.new.image/route.tsx
 #: app/routes/($lang)._main.posts.$post.animation.edit._index/route.tsx
 #: app/routes/($lang)._main.posts.$post.image.edit._index/route.tsx
@@ -2787,6 +2801,7 @@ msgstr "Duplicera"
 msgid "必要なコイン"
 msgstr "Nödvändiga mynt"
 
+#: app/routes/($lang).generation_.studio/components/studio-camera-controls.tsx
 #: app/routes/($lang).generation_.studio/components/studio-camera-panel.tsx
 msgid "上"
 msgstr "Topp"
@@ -2811,6 +2826,10 @@ msgstr "Generering kostar mynt. Gratismynt används först."
 #: app/routes/($lang)._main.help._index/components/help-sections.ts
 msgid "Nano Banana（Gemini）はどのプランで使えますか？"
 msgstr "Vilka abonnemang kan använda Nano Banana (Gemini)?"
+
+#: app/routes/($lang).generation_.studio/utils/studio-pair-poses.ts
+msgid "後ろから抱きしめる"
+msgstr "Kram bakifrån"
 
 #: app/components/gacha/gacha-prize-messages.ts
 msgctxt "gacha-prize"
@@ -3114,6 +3133,10 @@ msgstr "💬 Öppna chatten"
 msgid "選んだ {tagCount} 個のタグの新しい作品"
 msgstr "Nya verk från dina {tagCount} taggar"
 
+#: app/routes/($lang).generation_.studio/components/studio-camera-controls.tsx
+msgid "右に回る"
+msgstr "Rotera höger"
+
 #: app/routes/($lang).generation._index/components/generation-seo-section.tsx
 msgid "ブラウザだけで使える無料のAI画像生成。日本語のプロンプトからAIイラスト・アニメ絵・リアル系の画像を作れます。"
 msgstr "En gratis AI-bildgenerator i din webbläsare. Skapa AI-illustrationer, anime-bilder och realistiska bilder från japanska prompter."
@@ -3288,6 +3311,10 @@ msgstr "Kommande"
 #: app/components/verification-dialog.tsx
 msgid "認証が完了いたしました。"
 msgstr "Verifieringen är klar."
+
+#: app/routes/($lang).generation_.studio/components/studio-pose-library.tsx
+msgid "選んでいる人物にポーズを付けます"
+msgstr "Poseera den valda karaktären"
 
 #: app/utils/leave-survey.ts
 msgid "ランキング・推しの雰囲気"
@@ -4291,6 +4318,10 @@ msgstr "Dessa användarvillkor är ursprungligen skrivna på japanska. Även om 
 msgid "生成しないのですが、コインの使い道はありますか？"
 msgstr "Jag genererar inte. Vad kan jag annars använda mynt till?"
 
+#: app/routes/($lang).generation_.studio/components/studio-pose-library.tsx
+msgid "人数"
+msgstr "Antal personer"
+
 #: app/utils/leave-survey.ts
 msgid "コインが足りなかった"
 msgstr "Mina mynt tog slut"
@@ -4315,6 +4346,7 @@ msgstr "Mörkare"
 #: app/components/login-dialog-button.tsx
 #: app/lib/achievements/achievement-ui.ts
 #: app/routes/($lang)._main._index/components/home-header-auth-placeholder.tsx
+#: app/routes/($lang).generation_.studio/components/studio-page.tsx
 #: app/routes/($lang).generation.home/components/generation-home-view.tsx
 msgctxt "Login"
 msgid "ログイン"
@@ -4438,6 +4470,10 @@ msgstr "Ange nyckelord (t.ex. 1girl, smile, cherry blossoms)"
 #: app/routes/($lang).generation._index/components/generation-announcement-banner.tsx
 msgid "お知らせを閉じる"
 msgstr "Stäng meddelande"
+
+#: app/routes/($lang).generation_.studio/utils/studio-pair-poses.ts
+msgid "おんぶ"
+msgstr "Ryggskjuts"
 
 #: app/components/login-dialog-content.tsx
 msgid "続けると"
@@ -4788,6 +4824,11 @@ msgstr "Det gick inte att exportera bilden"
 #: app/utils/leave-survey.ts
 msgid "どんな絵を作りたかったですか？"
 msgstr "Vilken typ av bilder ville du skapa?"
+
+#. placeholder {0}: percent ?? 0
+#: app/routes/($lang).generation_.studio/components/studio-generation-status.tsx
+msgid "生成中… {0}%"
+msgstr "Genererar... {0}%"
 
 #: app/routes/($lang)._main.gacha.rates/route.tsx
 msgid "購入したプレミアムコインは購入日から 3 か月で失効します。未成年の方は、保護者の方の同意を得てからプレミアムコインを購入してください。"
@@ -5298,6 +5339,10 @@ msgstr "Utforska klistermärkestorget"
 msgid "ユーザーページに戻る"
 msgstr "Tillbaka till profilen"
 
+#: app/routes/($lang).generation_.studio/utils/studio-pair-poses.ts
+msgid "立ちバック"
+msgstr "Stående bakifrån"
+
 #: app/routes/($lang).settings.color/route.tsx
 msgid "ピンク"
 msgstr "Rosa"
@@ -5345,6 +5390,10 @@ msgstr "Kunde inte lägga till"
 #: app/routes/($lang)._main.posts.$post._index/components/work-action-container.tsx
 msgid "匿名いいね"
 msgstr "Anonym gilla-markering"
+
+#: app/routes/($lang).generation_.studio/components/studio-camera-controls.tsx
+msgid "1 本指のドラッグで回転、2 本指でズーム。右のボタンでも動かせます"
+msgstr "Dra med ett finger för att rotera, två fingrar för att zooma. Du kan även använda knapparna till höger."
 
 #: app/routes/($lang)._main.help._index/components/help-sections.ts
 #: app/routes/($lang)._main.search/components/search-explore.tsx
@@ -6530,6 +6579,10 @@ msgstr "Med ett abonnemang kan du generera direkt från den valda bilden. För a
 msgid "認証に失敗いたしました、時間をおいて再度お試しください。"
 msgstr "Verifieringen misslyckades, försök igen senare."
 
+#: app/routes/($lang).generation_.studio/components/studio-page.tsx
+msgid "絵を作るにはログインが必要です。今の構図はこのブラウザに保存してあるので、ログインしたあとも同じ構図で続けられます。"
+msgstr "Du måste logga in för att skapa bilder. Din nuvarande komposition är sparad i webbläsaren, så du kan fortsätta med samma komposition efter att du loggat in."
+
 #: app/config.ts
 msgctxt "meta"
 msgid "ユーザブロック設定"
@@ -6698,6 +6751,10 @@ msgstr "Ställ in antal bilder per klick till {0} för att generera {1} på en g
 #: app/routes/($lang)._main.fan-works-policy/route.tsx
 msgid "要点"
 msgstr "Kortfattat"
+
+#: app/routes/($lang).generation_.studio/utils/studio-pair-poses.ts
+msgid "後背位"
+msgstr "Bakifrån"
 
 #: app/routes/($lang)._main.new.image/components/post-image-form-uploader.tsx
 msgid "確認できませんでした"
@@ -7672,6 +7729,11 @@ msgstr "Magiska världar"
 msgid "App Storeからダウンロード"
 msgstr "Ladda ner från App Store"
 
+#: app/routes/($lang).generation_.studio/components/studio-page.tsx
+#: app/routes/($lang).generation_.studio/components/studio-person-panel.tsx
+msgid "成人体型の人形に切り替えました"
+msgstr "Bytte till vuxenfigur"
+
 #: app/components/popular-works/popular-works-page.tsx
 #: app/lib/user-models/constants.ts
 #: app/routes/($lang)._main._index/components/home-header-content-toggle.tsx
@@ -7680,6 +7742,7 @@ msgstr "Ladda ner från App Store"
 #: app/routes/($lang)._main.tags.$tag._index/components/tag-page-view.tsx
 #: app/routes/($lang)._main.themes._index/components/theme-container.tsx
 #: app/routes/($lang)._main.users.$user._index/components/user-profile-mode-switch.tsx
+#: app/routes/($lang).generation_.studio/components/studio-pose-library.tsx
 #: app/routes/($lang).generation_.studio/components/studio-scene-card.tsx
 #: app/routes/($lang).my._index/components/albums-settings.tsx
 #: app/routes/($lang).my._index/components/my-collected-works.tsx
@@ -7970,6 +8033,10 @@ msgstr "Låser kroppsform och djupplacering (Positur förmedlar ansiktsriktning 
 msgid "推しを受け取りたくないときは「推された累計」の設定で受け取りを断れます。推しや推しランキングを画面に出したくないときは「推しの表示」の設定で隠せます。"
 msgstr "Vill du inte ha stöd? Stäng av det i inställningarna för mottaget stöd. Använd inställningarna för stödvisning för att dölja stöd och topplistor för stöd från dina skärmar."
 
+#: app/routes/($lang).generation_.studio/utils/studio-pair-poses.ts
+msgid "ハグ"
+msgstr "Kram"
+
 #: app/routes/($lang).generation._index/components/prompt-view/generation-prompt-composer.tsx
 msgid "大きく編集"
 msgstr "Expandera"
@@ -8077,6 +8144,10 @@ msgstr "Skapa din profil på Aipictors"
 msgctxt "meta"
 msgid "18歳以上の方向けの、2Dの成人向けAIイラスト一覧です。新着と人気の作品をプロンプトと一緒に探せます。"
 msgstr "2D AI-illustrationer för vuxna för personer 18 år och äldre. Hitta nya och populära verk tillsammans med deras promptar."
+
+#: app/routes/($lang).generation_.studio/components/studio-pose-library.tsx
+msgid "18 歳以上です"
+msgstr "Jag är 18 år eller äldre"
 
 #: app/routes/($lang)._main._index/components/user-navigation-menu-content.tsx
 msgctxt "Premium Coins"
@@ -8375,7 +8446,7 @@ msgstr "Cirka 500 ¥"
 msgid "ポイント"
 msgstr "Viktiga punkter"
 
-#: app/routes/($lang).generation_.studio/components/studio-top-bar.tsx
+#: app/routes/($lang).generation._index/components/generation-mode-switch.tsx
 msgid "テキストから生成"
 msgstr "Generera från text"
 
@@ -8558,6 +8629,10 @@ msgstr "X (tidigare Twitter)"
 #: app/routes/($lang).settings.followed.tags/components/followed-tag-editor.tsx
 msgid "タグを探す"
 msgstr "Hitta en tagg"
+
+#: app/routes/($lang).generation_.studio/utils/studio-pair-poses.ts
+msgid "見つめ合う"
+msgstr "Titta på varandra"
 
 #: app/routes/($lang).settings.sticker/components/my-sticker-dialog.tsx
 msgid "タイトルを変更"
@@ -8985,7 +9060,7 @@ msgstr "Ta bort abonnemanget ”{0}”? (Pågående beställningar fortsätter)"
 
 #: app/routes/($lang)._main.posts.$post._index/components/ai-evaluation-display.tsx
 #: app/routes/($lang)._main.posts.$post._index/components/ai-evaluation-radar-chart.tsx
-#: app/routes/($lang).generation_.studio/components/studio-top-bar.tsx
+#: app/routes/($lang).generation._index/components/generation-mode-switch.tsx
 msgid "構図"
 msgstr "Komposition"
 
@@ -10014,6 +10089,10 @@ msgctxt "meta"
 msgid "Aipictors に投稿された新着のAIイラスト・AIフォト・AI動画の一覧です。プロンプトつきの作品をいちばん新しい順に見られます。"
 msgstr "De senaste AI-illustrationerna, AI-fotona och AI-videorna som publicerats på Aipictors. Se verk med promptar i kronologisk ordning."
 
+#: app/routes/($lang).generation_.studio/utils/studio-pair-poses.ts
+msgid "騎乗位"
+msgstr "Ridande position"
+
 #: app/routes/($lang).generation._index/utils/controlnet-methods.ts
 msgid "手描きのラフを清書したいとき"
 msgstr "Gör din grova skiss till ett färdigt verk"
@@ -10137,6 +10216,10 @@ msgstr "Flytta bakåt"
 #: app/lib/achievements/achievement-ui.ts
 msgid "シリーズを作る"
 msgstr "Skapa serie"
+
+#: app/routes/($lang).generation_.studio/components/studio-camera-controls.tsx
+msgid "左に回る"
+msgstr "Rotera vänster"
 
 #: app/routes/($lang).generation._index/components/generation-task-sheet-view-content.tsx
 msgid "Size"
@@ -12681,6 +12764,13 @@ msgstr "Kom igång gratis"
 msgid "画像を 3D の画面の何もない所に落とすと背景、人形の上に落とすとその人のキャラになります"
 msgstr "Släpp en bild på en tom yta för bakgrunden, eller på en figur för dess karaktär"
 
+#. placeholder {0}: cost.count
+#. placeholder {1}: cost.coins
+#. placeholder {2}: balance.toLocaleString()
+#: app/routes/($lang).generation_.studio/components/studio-bottom-bar.tsx
+msgid "{0}枚・{1}コイン（残り{2}）"
+msgstr "{0} bilder・{1} mynt (kvar: {2})"
+
 #: app/routes/($lang)._main.posts.$post._index/hooks/use-premium-checkout-confirmation.ts
 #: app/routes/($lang).settings.points/components/points-settings-form.tsx
 msgid "ログイン状態の確認中に購入完了処理を開始できませんでした。再読み込み後にもう一度ご確認ください。"
@@ -13152,7 +13242,9 @@ msgstr "Väntar på din betalning"
 msgid "このモデルには全年齢の作例がありません。サムネイルにする画像を選んでください。"
 msgstr "Den här modellen har inga exempel för alla åldrar. Välj en bild för miniatyren."
 
+#. placeholder {0}: progress.queuePosition
 #. placeholder {0}: props.imageGenerationWaitCount
+#: app/routes/($lang).generation_.studio/components/studio-generation-status.tsx
 #: app/routes/($lang).generation._index/components/in-progress-generation-card.tsx
 msgid "順番待ち（あと{0}件）"
 msgstr "I kö ({0} före)"
@@ -13717,6 +13809,10 @@ msgstr "Årsdag"
 #: app/lib/moderation/moderation-report-guide.ts
 msgid "年齢区分（全年齢・R-15・R-18・R-18G）を運営が変更しました"
 msgstr "Administratören ändrade åldersgränsen (alla åldrar, R15, R18, R18G)"
+
+#: app/routes/($lang).generation_.studio/utils/studio-pair-poses.ts
+msgid "手をつなぐ"
+msgstr "Hålla händer"
 
 #: app/routes/($lang).settings.support-received/components/support-received-summary-page.tsx
 msgid "推し・pt とは"
@@ -14719,6 +14815,10 @@ msgstr "Skapandedatum"
 msgid "身長"
 msgstr "Längd"
 
+#: app/routes/($lang).generation_.studio/utils/studio-pair-poses.ts
+msgid "膝枕"
+msgstr "Knäkudde"
+
 #: app/routes/($lang)._main.posts.$post.image.edit._index/components/ai-evaluation-section.tsx
 msgid "AIによる作品の評価とコメントを受け取れます"
 msgstr "Få AI-bedömning och kommentarer för ditt verk"
@@ -15342,6 +15442,7 @@ msgstr "Om oss"
 msgid "Aipictors にログインして遊ぶと、記録が今週のランキングと累計のランキングにのります。ログインしなくても遊べます。"
 msgstr "Logga in på Aipictors för att dina poäng ska läggas till i veckans topplista och topplistan genom tiderna. Du kan också spela utan att logga in."
 
+#: app/routes/($lang).generation_.studio/components/studio-camera-controls.tsx
 #: app/routes/($lang).generation_.studio/components/studio-camera-panel.tsx
 msgid "人物が収まるように合わせる"
 msgstr "Anpassa till karaktärer"
@@ -15511,6 +15612,10 @@ msgstr "Logotillgångar"
 msgid "納期"
 msgstr "Leverans"
 
+#: app/routes/($lang).generation_.studio/components/studio-generation-status.tsx
+msgid "生成中…"
+msgstr "Genererar..."
+
 #: app/routes/($lang).generation_.studio/utils/studio-catalog.ts
 msgid "ダブルベッド"
 msgstr "Dubbelsäng"
@@ -15636,6 +15741,10 @@ msgctxt "meta"
 msgid "チャットでAipictorsのサポートにお問い合わせいただけます。"
 msgstr "Kontakta supporten via chattfunktionen med Aipictors-teamet."
 
+#: app/routes/($lang).generation_.studio/components/studio-pose-library.tsx
+msgid "ふたり"
+msgstr "Två personer"
+
 #: app/routes/($lang).generation._index/components/submission-view/generation-coin-shortage-dialog.tsx
 #: app/routes/($lang).generation._index/components/submission-view/lite-day-trial-card.tsx
 #: app/routes/($lang).generation._index/components/submission-view/lite-day-trial-followup-dialog.tsx
@@ -15687,7 +15796,7 @@ msgstr "Kunde inte läsa in bakgrundsbilden. Spara den och välj filen i ställe
 msgid "光と影のコントラスト"
 msgstr "Ljus och skugga"
 
-#: app/routes/($lang).generation_.studio/components/studio-top-bar.tsx
+#: app/routes/($lang).generation._index/components/generation-mode-switch.tsx
 msgid "構図から生成（3Dスタジオ）"
 msgstr "Generera från komposition (3D Studio)"
 
@@ -16440,6 +16549,10 @@ msgstr "Relaterade verk"
 msgid "タグを追加してください"
 msgstr "Lägg till taggar"
 
+#: app/routes/($lang).generation_.studio/utils/studio-pose-presets.ts
+msgid "四つん這い"
+msgstr "På alla fyra"
+
 #: app/components/plan-upsell/member-limit-upsell.tsx
 msgid "/年"
 msgstr "/år"
@@ -16770,6 +16883,10 @@ msgstr "Grundregler"
 msgid "いますぐ遊ぶ"
 msgstr "Spela nu"
 
+#: app/routes/($lang).generation_.studio/components/studio-pose-library.tsx
+msgid "ひとり"
+msgstr "En person"
+
 #: app/routes/($lang).generation_.studio/utils/studio-catalog.ts
 msgid "寝室"
 msgstr "Sovrum"
@@ -16841,6 +16958,7 @@ msgstr "”3D” betyder här verk som publicerats med stilen ”Realistisk”: 
 #: app/components/popular-works/popular-works-page.tsx
 #: app/components/user/follow-relation-view.tsx
 #: app/routes/($lang)._main.models.upload/components/user-model-upload-form.tsx
+#: app/routes/($lang).generation_.studio/components/studio-top-bar.tsx
 #: app/routes/($lang).requests.new/route.tsx
 #: app/routes/($lang).requests.open.new/route.tsx
 #: app/routes/($lang).settings/components/settings-login-prompt.tsx
@@ -17114,6 +17232,10 @@ msgstr "Välj en karaktär från historiken"
 #: app/routes/($lang)._main.plus.success/route.tsx
 msgid "反映まで少しお待ちください"
 msgstr "Vänta lite medan vi uppdaterar"
+
+#: app/routes/($lang).generation_.studio/components/studio-generation-status.tsx
+msgid "できました"
+msgstr "Klart"
 
 #: app/components/line-logged-in-with-url-button.tsx
 msgid "LINEログインのURLが取得できませんでした。"
@@ -17641,6 +17763,10 @@ msgstr "Nästa betalning"
 msgid "ヘッダーに「全年齢／R18」の切り替えを表示する"
 msgstr "Visa ”Alla åldrar / R18”-reglaget i sidhuvudet"
 
+#: app/routes/($lang).generation_.studio/utils/studio-pose-presets.ts
+msgid "膝立ち開脚"
+msgstr "Knästående med isärade ben"
+
 #: app/routes/($lang).requests.new/route.tsx
 #: app/routes/($lang).requests.open.new/route.tsx
 msgid "コインの購入をキャンセルしました。入力はそのまま残っています"
@@ -17718,6 +17844,10 @@ msgstr "integritetspolicyn"
 #: app/routes/($lang)._main.new.image/components/text-editor-uploader-dialog.tsx
 msgid "画像のリサイズに失敗しました（{0}）"
 msgstr "Det gick inte att ändra storlek på bilden ({0})"
+
+#: app/routes/($lang).generation_.studio/components/studio-camera-controls.tsx
+msgid "下から見る"
+msgstr "Visa underifrån"
 
 #: app/components/achievements/achievement-settings-card.tsx
 msgid "達成したときのお知らせを出さない"
@@ -18864,6 +18994,10 @@ msgstr "Sidvisning"
 #~ msgid "構図の強さ"
 #~ msgstr "Kompositionsstyrka"
 
+#: app/routes/($lang).generation._index/components/generation-mode-switch.tsx
+msgid "構図（3D）"
+msgstr "Komposition (3D)"
+
 #: app/routes/($lang).settings.advertisements/_components/setting-advertisements-form.tsx
 msgid "広告画像"
 msgstr "Reklambild"
@@ -19764,6 +19898,10 @@ msgstr "Visa poäng"
 #: app/routes/($lang).generation._index/components/submission-view/generation-coin-shortage-dialog.tsx
 msgid "初月半額"
 msgstr "50 % rabatt första månaden"
+
+#: app/routes/($lang).generation_.studio/components/studio-pose-library.tsx
+msgid "R18 のポーズを表示しますか？"
+msgstr "Visa R18-poser?"
 
 #: app/routes/($lang)._main.posts.$post._index/components/work-comment-form.tsx
 msgctxt "Hidden"
@@ -22281,6 +22419,10 @@ msgstr "Ramar för din avatar på din profil och i kommentarer för mynt. Specia
 msgid "R18 専用のプロフィール（紹介・リンク）があります"
 msgstr "Har en profil endast för R18 (bio och länkar)"
 
+#: app/routes/($lang).generation_.studio/components/studio-camera-controls.tsx
+msgid "俯瞰"
+msgstr "Fågelperspektiv"
+
 #: app/components/gacha/gacha-prize-messages.ts
 msgctxt "gacha-prize"
 msgid "紙飛行機"
@@ -22488,6 +22630,10 @@ msgstr "Inga verk hittades."
 #: app/routes/($lang)._main.plus._index/components/plus-coin-uses.tsx
 msgid "ガチャを引く"
 msgstr "Dra i gachan"
+
+#: app/routes/($lang).generation_.studio/components/studio-pose-library.tsx
+msgid "成人体型の人形のポーズです。生成するときは R18 の設定・利用規約に従ってください"
+msgstr "Detta är en vuxenfigur-pose. Följ R18-inställningarna och användarvillkoren vid generering."
 
 #: app/routes/($lang)._main._index/components/home-daily-theme-card.tsx
 msgid "参加してみよう"
@@ -22710,7 +22856,9 @@ msgstr "Visa med verk"
 #: app/routes/($lang)._main.posts.$post._index/components/work-markdown-view.tsx
 #: app/routes/($lang)._main.stickers._index/components/sticker-creator.tsx
 #: app/routes/($lang)._main.users.$user._index/components/user-profile-mode-switch.tsx
+#: app/routes/($lang).generation_.studio/components/studio-camera-controls.tsx
 #: app/routes/($lang).generation_.studio/components/studio-doll-panel.tsx
+#: app/routes/($lang).generation_.studio/components/studio-generation-status.tsx
 #: app/routes/($lang).generation_.studio/components/studio-onboarding.tsx
 #: app/routes/($lang).generation_.studio/components/studio-person-panel.tsx
 #: app/routes/($lang).generation_.studio/utils/studio-expression.ts
@@ -23528,6 +23676,10 @@ msgstr "Lutning"
 msgid "色はそのまま、陰影と細かさをプラス"
 msgstr "Behåll färger, lägg till skuggning och detaljer"
 
+#: app/routes/($lang).generation_.studio/utils/studio-pose-presets.ts
+msgid "うつ伏せ尻上げ"
+msgstr "Liggande på mage med rumpan uppåt"
+
 #: app/routes/($lang).settings.account.withdrawal/components/withdraw-account-form.tsx
 msgid "アカウントIDが6文字未満の場合は、その全文字を入力してください。"
 msgstr "Om ditt konto-ID är kortare än 6 tecken, ange hela ID:t."
@@ -24012,6 +24164,10 @@ msgstr "Miniatyrbildskvalitet"
 msgid "はじめての購入は 2 倍！買った枚数と同じだけおまけ"
 msgstr "Första köpet ger dubbelt! Du får lika många bonusmynt som du köper"
 
+#: app/routes/($lang).generation_.studio/components/studio-camera-controls.tsx
+msgid "ズームイン"
+msgstr "Zooma in"
+
 #: app/components/ads/ad-slot.tsx
 msgid "広告"
 msgstr "Annons"
@@ -24295,6 +24451,10 @@ msgstr "Kopierar var människor, golv och väggar finns"
 msgid "報酬の残高と振込先の登録・振込の申請"
 msgstr "Belöningssaldo, utbetalningskonto och utbetalningsbegäran"
 
+#: app/routes/($lang).generation_.studio/components/studio-page.tsx
+msgid "ログインしました。もう一度「生成」を押してください"
+msgstr "Inloggad. Vänligen tryck på \"Generera\" igen."
+
 #: app/components/requests/request-ui.tsx
 msgid "受付停止中"
 msgstr "Accepterar ej"
@@ -24498,6 +24658,10 @@ msgstr "Du kan inte föreslå för din egen begäran"
 msgid "18歳以上の方だけがご覧いただけます。18歳未満の方はご利用いただけません。"
 msgstr "Endast för personer som är 18 år eller äldre. Om du är under 18, använd inte den här delen."
 
+#: app/routes/($lang).generation_.studio/components/studio-pose-library.tsx
+msgid "R18 のポーズは成人体型の人形だけに使えます。選ぶと、成人体型の人形に切り替わります"
+msgstr "R18-poser kan endast användas med vuxenfigurer. Om du väljer detta byts figuren till en vuxentyp."
+
 #: app/routes/($lang)._main.support.chat/components/sender-message.tsx
 msgid "既読"
 msgstr "Läst"
@@ -24601,6 +24765,10 @@ msgstr "Obehörigt utlämnande av personuppgifter"
 msgid "{unit} 枚増やす"
 msgstr "Öka med {unit}"
 
+#: app/routes/($lang).generation_.studio/utils/studio-pose-presets.ts
+msgid "脚を抱える"
+msgstr "Krama benen"
+
 #: app/routes/($lang).settings.discord/components/discord-link-page.tsx
 msgid "レベルが上がると、バッジと名前の色が自動で変わります"
 msgstr "När du går upp i nivå uppdateras din färg för märke och namn automatiskt"
@@ -24622,6 +24790,7 @@ msgstr "Försök igen"
 msgid "シーン"
 msgstr "Scen"
 
+#: app/routes/($lang).generation_.studio/components/studio-top-bar.tsx
 #: app/routes/($lang).generation._index/components/generation-side-tabs-view/generation-side-tabs-view.tsx
 #: app/routes/($lang).generation._index/components/generation-view/generation-mobile-view.tsx
 #: app/routes/($lang).generation._index/components/generation-view/generation-side-nav.tsx
@@ -24734,6 +24903,10 @@ msgstr "Inga klistermärken matchar ”{search}”"
 #: app/routes/($lang)._main._index/components/home-header.tsx
 msgid "検索を閉じる"
 msgstr "Stäng sökning"
+
+#: app/routes/($lang).generation_.studio/components/studio-camera-controls.tsx
+msgid "ズームアウト"
+msgstr "Zooma ut"
 
 #: app/routes/($lang)._main.models._index/components/image-model-list.tsx
 msgid "1枚 {coinCost}コイン・約{generationSeconds}秒"
@@ -25061,6 +25234,10 @@ msgstr "Publicerad"
 msgid "{priceText}円{usd}"
 msgstr "{priceText} ¥ ({usd})"
 
+#: app/routes/($lang).generation_.studio/utils/studio-pair-poses.ts
+msgid "側位"
+msgstr "Sidoposition"
+
 #: app/routes/($lang).requests.$request/route.tsx
 msgid "承諾を待っています"
 msgstr "Väntar på godkännande"
@@ -25237,6 +25414,10 @@ msgstr "Dagens populära verk"
 #: app/routes/($lang).my._index/components/my-home-contents.tsx
 msgid "フリー"
 msgstr "Gratis"
+
+#: app/routes/($lang).generation_.studio/components/studio-top-bar.tsx
+msgid "残りのコイン"
+msgstr "Återstående mynt"
 
 #: app/routes/($lang).requests.open.new/route.tsx
 msgid "描いてほしいもの"
@@ -26159,6 +26340,10 @@ msgstr "Ikonerna visar vem som föreslog temat. Teman är synliga upp till 7 dag
 msgid "このアカウントはスタンダードプランで認証されたユーザです"
 msgstr "Detta konto är en verifierad användare med Standard-abonnemang"
 
+#: app/routes/($lang).generation_.studio/utils/studio-pair-poses.ts
+msgid "フェラ"
+msgstr "Oralsex"
+
 #: app/routes/($lang)._main.gacha.rates/route.tsx
 msgid "スペシャル枠ガチャの提供割合・ご注意"
 msgstr "Sannolikheter & viktig information för specialramsgachan"
@@ -26273,6 +26458,10 @@ msgstr "Textfärg"
 #: app/routes/($lang).settings._index/utils/settings-pages.ts
 msgid "ライト・ダークとテーマの色"
 msgstr "Ljust eller mörkt läge och accentfärg"
+
+#: app/routes/($lang).generation_.studio/components/studio-page.tsx
+msgid "2 人にできませんでした。人物の数が上限です"
+msgstr "Kunde inte lägga till en till person. Maxantalet karaktärer är nått."
 
 #. placeholder {0}: providerConfig.name
 #: app/routes/($lang).settings.account._index/components/sns-connect-section.tsx
@@ -27207,6 +27396,10 @@ msgstr "Bildändring (reserverad)"
 msgid "次の日"
 msgstr "Nästa dag"
 
+#: app/routes/($lang).generation_.studio/components/studio-pose-library.tsx
+msgid "成人向けのポーズです。18 歳以上の方だけ表示できます。このタブを閉じるまで有効です。"
+msgstr "Detta är en vuxenorienterad pose. Endast de som är 18 år eller äldre kan se den. Denna inställning gäller tills du stänger fliken."
+
 #: app/routes/($lang)._main.help._index/components/help-sections.ts
 msgctxt "Promotion slots"
 msgid "宣伝枠"
@@ -27955,6 +28148,10 @@ msgstr "supersnabb generering"
 #: app/routes/($lang)._main.help._index/components/help-sections.ts
 msgid "トップの「おすすめ作品」の先頭に PR 付きで出せる"
 msgstr "Visa ditt verk först bland rekommenderade verk, med en PR-markering"
+
+#: app/routes/($lang).generation_.studio/components/studio-camera-controls.tsx
+msgid "カメラを最初の向きに戻す"
+msgstr "Återställ kameravinkel"
 
 #: app/routes/($lang)._main.rankings._index/components/featured-rankings-showcase.tsx
 msgid "上位作品"
@@ -29792,6 +29989,10 @@ msgstr "Inställningar för aviseringar och gilla-markeringar"
 msgid "重厚な異世界"
 msgstr "Mäktiga andra världar"
 
+#: app/routes/($lang).generation_.studio/components/studio-page.tsx
+msgid "ログインの状態を確認しています。少し待ってからもう一度押してください"
+msgstr "Kontrollerar inloggningsstatus. Vänta en stund och försök igen."
+
 #: app/components/work/work-auto-moderation.tsx
 msgid "このお知らせは画像の自動判定によるものです。"
 msgstr "Detta meddelande kommer från en automatisk bildbedömning."
@@ -30096,6 +30297,10 @@ msgstr "Öppna topplistan"
 msgid "商号"
 msgstr "Företagsnamn"
 
+#: app/routes/($lang).generation_.studio/utils/studio-pose-presets.ts
+msgid "仰向け膝立て"
+msgstr "Liggande på rygg med knäna böjda"
+
 #: app/routes/($lang).generation._index/components/submission-view/generation-coin-shortage-dialog.tsx
 msgid "上のプランにすると、毎日のコインが増えます。コインを買って続けることもできます。"
 msgstr "Med ett högre abonnemang får du fler mynt varje dag. Du kan också köpa mynt för att fortsätta."
@@ -30177,6 +30382,10 @@ msgstr "Kreatören har valt att inte visa detta i sina prestationer"
 msgctxt "Rating"
 msgid "年齢区分"
 msgstr "Åldersgräns"
+
+#: app/routes/($lang).generation_.studio/components/studio-pose-library.tsx
+msgid "選ぶと 2 人の人物を置いて、姿勢・位置・向きを合わせます（足りなければ人物を足します）"
+msgstr "Om du väljer detta placeras två karaktärer och deras hållning, position och orientering justeras (lägger till karaktärer vid behov)."
 
 #: app/routes/($lang).settings.creator-rewards/components/creator-rewards-page.tsx
 msgid "スマホ（電話番号に確認のメッセージが届きます）"
@@ -32289,7 +32498,7 @@ msgctxt "{0} works"
 msgid "{0}件"
 msgstr "{0} verk"
 
-#: app/routes/($lang).generation_.studio/components/studio-top-bar.tsx
+#: app/routes/($lang).generation._index/components/generation-mode-switch.tsx
 msgid "生成のしかた"
 msgstr "Hur man genererar"
 
@@ -32383,6 +32592,10 @@ msgstr "Ljus"
 #: app/routes/($lang).settings.profile/components/avatar-frame-studio.tsx
 msgid "枠をはずす"
 msgstr "Ta bort ram"
+
+#: app/routes/($lang).generation_.studio/utils/studio-pose-presets.ts
+msgid "M字開脚"
+msgstr "M-formade ben"
 
 #: app/routes/($lang).r._index/components/sensitive-display-settings.tsx
 msgid "暴力的な表現を含む作品が一覧に出ます"
@@ -32659,6 +32872,10 @@ msgstr "Flytta framåt"
 msgid "コラムの題名でさがす"
 msgstr "Sök kolumner"
 
+#: app/routes/($lang).generation_.studio/components/studio-generation-status.tsx
+msgid "順番待ち…"
+msgstr "Väntar i kö..."
+
 #: app/routes/($lang).settings.creator-rewards/components/creator-rewards-page.tsx
 msgid "有料リクエスト"
 msgstr "Betald beställning"
@@ -32862,6 +33079,7 @@ msgstr "Det är förbjudet enligt användarvillkoren att ha flera konton (du kan
 #: app/components/work/work-auto-moderation.tsx
 #: app/routes/($lang)._main.search/components/search-query-summary.tsx
 #: app/routes/($lang).generation_.studio/components/studio-page.tsx
+#: app/routes/($lang).generation_.studio/components/studio-pose-library.tsx
 #: app/routes/($lang).generation._index/components/submission-view/generation-notice.tsx
 #: app/routes/($lang).generation._index/components/submission-view/generation-premium-coin-confirm-dialog.tsx
 #: app/routes/($lang).my._index/components/works-list.tsx
@@ -33362,6 +33580,10 @@ msgstr "Inbäddningskod kopierad. Klistra in den i HTML-koden för din blogg ell
 #: app/routes/($lang)._main.themes.proposals.new/route.tsx
 msgid "金"
 msgstr "Fr"
+
+#: app/routes/($lang).generation_.studio/components/studio-camera-controls.tsx
+msgid "ドラッグで回転、ホイールでズーム、右ドラッグで移動。ボタンでも動かせます"
+msgstr "Dra för att rotera, mushjul för att zooma, högerklicka och dra för att flytta. Du kan även använda knapparna."
 
 #: app/routes/($lang)._main.stickers._index/components/sticker-image-controls.tsx
 msgid "歪み（Y）"
@@ -34431,6 +34653,10 @@ msgstr "Mottagna pt (vecka)"
 msgid "画像を選んでください"
 msgstr "Välj en bild"
 
+#: app/routes/($lang).generation_.studio/utils/studio-pose-presets.ts
+msgid "前かがみで見返る"
+msgstr "Luta dig framåt och se bakåt"
+
 #: app/routes/($lang)._main.pictor-chan.run._index/components/pictor-run-landing.tsx
 msgid "全 15 ステージ"
 msgstr "Alla 15 banor"
@@ -34446,6 +34672,10 @@ msgstr "Daglig inläggssvit"
 #: app/routes/($lang).events.$event._index/route.tsx
 msgid "あなたの参加作品"
 msgstr "Dina bidrag"
+
+#: app/routes/($lang).generation_.studio/utils/studio-pose-presets.ts
+msgid "手をついて脚を開く"
+msgstr "Händerna i marken med isärade ben"
 
 #: app/routes/($lang).settings.color/route.tsx
 #: app/utils/image-filter-utils.ts
@@ -34723,6 +34953,10 @@ msgstr "Registrerade modeller kan inte raderas. Om du vill avpublicera den, vän
 #: app/routes/($lang).settings.account.withdrawal/components/withdraw-account-form.tsx
 msgid "退会前に、アカウントIDの先頭6文字の入力と確認項目への同意が必要です。"
 msgstr "Innan du raderar ditt konto måste du ange de första 6 tecknen i ditt konto-ID och bekräfta stegen."
+
+#: app/routes/($lang).generation_.studio/utils/studio-pose-presets.ts
+msgid "女の子座り開脚"
+msgstr "Sittande med isärade ben"
 
 #: app/routes/($lang).settings.discord/components/discord-link-page.tsx
 msgid "名前の横の表示はサーバーの中で付きます。参加すると自動で反映されます。"
@@ -35451,6 +35685,10 @@ msgctxt "meta"
 msgid "R18 AIイラスト・AIエロ画像｜新着・ランキング・人気タグ"
 msgstr "R18 AI-illustrationer och Hentai AI-konst: Nya, topplista, taggar"
 
+#: app/routes/($lang).generation_.studio/components/studio-generation-status.tsx
+msgid "この生成結果を拡大して表示"
+msgstr "Visa detta genereringsresultat förstorat"
+
 #: app/components/model-library/model-library-upload-dialog.tsx
 msgid "「{jobName}」をアップロードしました"
 msgstr "Laddade upp ”{jobName}”"
@@ -36152,6 +36390,7 @@ msgctxt "Albums"
 msgid "シリーズ"
 msgstr "Serier"
 
+#: app/routes/($lang).generation_.studio/components/studio-camera-controls.tsx
 #: app/routes/($lang).generation_.studio/components/studio-doll-panel.tsx
 #: app/routes/($lang).generation._index/components/config-view/generation-config-size.tsx
 msgid "横"
@@ -36910,6 +37149,7 @@ msgstr "Gratisanvändare upp till 60 sekunder totalt/dag, abonnenter upp till 18
 
 #: app/components/model-library/model-library-upload-panel.tsx
 #: app/routes/($lang)._main.models.upload/components/user-model-upload-form.tsx
+#: app/routes/($lang).generation_.studio/components/studio-generation-status.tsx
 #: app/routes/($lang).generation._index/components/in-progress-generation-card.tsx
 msgid "仕上げ中…"
 msgstr "Slutför…"
@@ -37818,6 +38058,7 @@ msgstr "Du har tillräckligt. Du kommer att ha {remainingText} gratismynt kvar e
 msgid "タブ3"
 msgstr "Flik 3"
 
+#: app/routes/($lang).generation_.studio/components/studio-camera-controls.tsx
 #: app/routes/($lang).generation_.studio/components/studio-camera-panel.tsx
 #: app/routes/($lang).generation._index/components/scene-3d/scene-3d-editor.tsx
 msgid "正面"
@@ -37963,6 +38204,10 @@ msgstr "Beställningar: nya beställningar, meddelanden, acceptans, leverans med
 #: app/components/pictor-run/pictor-run-sticker-panel.tsx
 msgid "まだスタンプを持っていません。「スタンプをさがす」から手に入れられます。"
 msgstr "Du har inga klistermärken ännu. Skaffa några via ”Hitta klistermärken”."
+
+#: app/routes/($lang).generation_.studio/utils/studio-pair-poses.ts
+msgid "お姫様抱っこ"
+msgstr "Brudlyft"
 
 #: app/routes/($lang).settings.points/components/purchase-premium-coins-dialog.tsx
 msgid "処理中..."
@@ -38283,6 +38528,10 @@ msgstr "Avbröts av personalen."
 msgid "お支払いは行われていません"
 msgstr "Ingen betalning genomfördes"
 
+#: app/routes/($lang).generation_.studio/components/studio-pose-library.tsx
+msgid "ポーズの種類"
+msgstr "Postyp"
+
 #: app/routes/($lang)._main._index/components/home-header-content-toggle.tsx
 msgid "この切り替えをヘッダーに表示しない"
 msgstr "Dölj denna växel"
@@ -38466,6 +38715,10 @@ msgstr "Utvalt"
 #: app/routes/($lang)._main.guideline/components/guideline-article.tsx
 msgid "専門チームが詳細確認"
 msgstr "Detaljerad granskning av specialistteam"
+
+#: app/routes/($lang).generation_.studio/utils/studio-pair-poses.ts
+msgid "正常位"
+msgstr "Missionärsställning"
 
 #: app/routes/($lang).generation._index/components/generation-task-sheet-view-content.tsx
 msgid "手や指など、気になるところだけ描き直せます"
@@ -39282,6 +39535,10 @@ msgstr "Logga in för att se dina förslag"
 #: app/routes/($lang).settings.advertisements/_components/setting-advertisements-form.tsx
 msgid "広告一覧"
 msgstr "Annonslista"
+
+#: app/routes/($lang).generation_.studio/components/studio-camera-controls.tsx
+msgid "上から見る"
+msgstr "Visa uppifrån"
 
 #: app/routes/($lang)._main.specified-commercial-transaction-act/route.tsx
 msgid "会社情報"

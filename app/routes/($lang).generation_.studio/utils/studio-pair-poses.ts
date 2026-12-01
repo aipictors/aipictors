@@ -212,7 +212,7 @@ export const studioPairPresets: StudioPairPreset[] = [
       x: -0.3,
       z: 0.15,
       y: 0.2,
-      yaw: 90,
+      yaw: -90,
       gender: "boy",
       tags: "lap pillow, lying on lap",
       pose: preset({
@@ -376,7 +376,6 @@ export const studioPairPresets: StudioPairPreset[] = [
     a: {
       x: -0.1,
       z: 0,
-      y: 0.32,
       yaw: 0,
       tags: "cowgirl position, girl on top, straddling, sex",
       pose: preset({
@@ -385,16 +384,17 @@ export const studioPairPresets: StudioPairPreset[] = [
         rightLowerArm: rot(30),
         leftUpperArm: rot(60, 14),
         leftLowerArm: rot(30),
-        rightUpperLeg: rot(78, 38),
-        rightLowerLeg: rot(-125),
-        leftUpperLeg: rot(78, 38),
-        leftLowerLeg: rot(-125),
+        rightUpperLeg: rot(18, 30),
+        rightLowerLeg: rot(-100),
+        leftUpperLeg: rot(18, 30),
+        leftLowerLeg: rot(-100),
       }),
     },
     b: {
       x: -0.1,
-      z: 0.12,
-      yaw: 0,
+      z: 0,
+      y: 0.02,
+      yaw: 90,
       gender: "boy",
       tags: "cowgirl position, lying on back, sex",
       pose: preset({
