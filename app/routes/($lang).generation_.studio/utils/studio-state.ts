@@ -1,7 +1,12 @@
+import type { SceneCharacter } from "~/routes/($lang).generation._index/utils/scene-3d-character"
 import {
   createStandingPose,
   type Pose,
 } from "~/routes/($lang).generation._index/utils/scene-3d"
+import type {
+  StudioBodyShape,
+  StudioHair,
+} from "~/routes/($lang).generation_.studio/utils/studio-doll-shape"
 
 /**
  * 3Dスタジオ（構図エディタ）のシーンの形と、レイヤーの作り方・並べ替え（描画はしない）
@@ -42,7 +47,8 @@ type StudioLayerBase = {
   influences: StudioInfluence[]
 }
 
-export type StudioCharacterId = "vroid-sample-girl" | "seed-san"
+/** 人物のモデル（doll は自前のデッサン人形。ほかは VRM） */
+export type StudioCharacterId = "vroid-sample-girl" | "seed-san" | "doll"
 
 export type StudioPersonLayer = StudioLayerBase & {
   kind: "person"
@@ -53,6 +59,12 @@ export type StudioPersonLayer = StudioLayerBase & {
   pose: Pose
   /** 人数のタグに使う（分からなければ null） */
   gender: "girl" | "boy" | null
+  /** デッサン人形の体型（無ければ標準。前に保存したシーンには無い） */
+  body?: StudioBodyShape
+  /** デッサン人形の髪（無ければ髪なし） */
+  hair?: StudioHair
+  /** その人物のキャラ（生成履歴の画像・画像ファイル・言葉から取ったタグ） */
+  character?: SceneCharacter | null
 }
 
 export type StudioObjectLayer = StudioLayerBase & {
@@ -177,14 +189,20 @@ export const createPersonLayer = (props: {
   yaw?: number
   pose?: Pose
   gender?: "girl" | "boy" | null
+  height?: number
+  body?: StudioBodyShape
+  hair?: StudioHair
 }): StudioPersonLayer => ({
   ...baseLayer(props.name, { influences: ["region", "depth"] }),
   kind: "person",
   characterId: props.characterId ?? "vroid-sample-girl",
   transform: createTransform(props.position, props.yaw ?? 0),
-  height: 1.55,
+  height: props.height ?? 1.55,
   pose: props.pose ?? createStandingPose(),
   gender: props.gender === undefined ? "girl" : props.gender,
+  ...(props.body ? { body: props.body } : {}),
+  ...(props.hair ? { hair: props.hair } : {}),
+  character: null,
 })
 
 export const createObjectLayer = (props: {

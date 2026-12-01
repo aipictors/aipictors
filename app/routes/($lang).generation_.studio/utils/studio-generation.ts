@@ -72,6 +72,15 @@ export const findSceneTags = (scene: StudioScene): string[] =>
       .flatMap((layer) => splitPromptTags(layer.prompt)),
   ).slice(0, 24)
 
+/**
+ * 人物のタグ（キャラ欄で取ったタグを先に、割り当てるプロンプトを後ろに。同じタグは 1 つに）
+ */
+export const toPersonTags = (person: StudioPersonLayer): string =>
+  uniqueTags([
+    ...splitPromptTags(person.character?.tags ?? ""),
+    ...splitPromptTags(person.prompt),
+  ]).join(", ")
+
 export type StudioPromptResult = {
   /** プロンプトの最後に足す部分（人物は BREAK で区切る） */
   addition: string
@@ -91,8 +100,8 @@ export const toStudioPrompt = (props: {
   isBreakSupported: boolean
 }): StudioPromptResult => {
   const characters: SceneCharacter[] = props.people.map((person) => ({
-    tags: person.influences.includes("region") ? person.prompt : "",
-    gender: person.gender,
+    tags: person.influences.includes("region") ? toPersonTags(person) : "",
+    gender: person.gender ?? person.character?.gender ?? null,
     imageUrl: null,
   }))
   const background = props.sceneTags.join(", ")

@@ -54,6 +54,15 @@ import {
 } from "~/routes/($lang).generation_.studio/utils/studio-catalog"
 import { isDepthLayer } from "~/routes/($lang).generation_.studio/utils/studio-generation"
 import {
+  createStudioDoll,
+  type StudioDoll,
+} from "~/routes/($lang).generation_.studio/components/studio-doll.client"
+import {
+  type StudioPoint,
+  toHairExtentPoints,
+  toTuftPoints,
+} from "~/routes/($lang).generation_.studio/utils/studio-doll-shape"
+import {
   type Studio3dLayer,
   type StudioCamera,
   type StudioPersonLayer,
@@ -104,6 +113,14 @@ export type StudioEngineCallbacks = {
   onFrameChange: (rect: StudioFrameRect) => void
   /** 読み込みに失敗した */
   onError: (message: string) => void
+  /** 髪の房の制御点を動かした（頭の座標。isEnd は指を離したとき） */
+  onMoveHairPoint?: (
+    layerId: string,
+    tuftId: string,
+    index: number,
+    point: StudioPoint,
+    isEnd: boolean,
+  ) => void
 }
 
 export type StudioEngine = {
@@ -113,6 +130,8 @@ export type StudioEngine = {
   /** 生成のサイズの縦横比（幅 / 高さ） */
   setAspect: (aspect: number) => void
   setJointMode: (isJointMode: boolean, joint: PoseJoint | null) => void
+  /** デッサン人形の髪の房の制御点を出す（null で消す） */
+  setHairEdit: (target: { layerId: string; tuftId: string } | null) => void
   /** 奥行きの画像の描き方（findScene3dDepthStyle） */
   setDepthOptions: (options: { farMargin: number; floorScale: number }) => void
   /** ドラッグを人物・物の移動に使わない（描画中） */
@@ -276,6 +295,14 @@ const createProceduralMesh = (object: StudioObject): Object3D => {
   return mesh
 }
 
+/** 作り直しが要る素材の ID（人物のモデル・物の素材） */
+const toSourceKey = (layer: Studio3dLayer) =>
+  layer.kind === "person"
+    ? layer.characterId === "doll"
+      ? "doll"
+      : `vrm:${layer.characterId}`
+    : layer.objectId
+
 type LayerEntry = {
   layer: Studio3dLayer
   root: Group
@@ -284,6 +311,11 @@ type LayerEntry = {
   /** 物の素材の ID・人物のモデルの ID（変わったら作り直す） */
   sourceKey: string
   vrm: VRM | null
+  /** デッサン人形（体型・髪・身長が変わったら作り直す。dollKey で見分ける） */
+  doll: StudioDoll | null
+  dollKey: string
+  /** 骨格の外にはみ出す点（髪の先）。範囲・奥行きの幅に入れる */
+  extraPoints: Vector3[]
   /** VRM の T ポーズの高さ */
   modelHeight: number
   skeleton: PersonSkeleton | null
@@ -390,6 +422,16 @@ export const createStudioEngine = (
   let gizmoMode: StudioGizmoMode = "translate"
   let viewMode: StudioViewMode = "model"
   let isJointMode = false
+  /** 髪の房の制御点を出している房 */
+  let hairEdit: { layerId: string; tuftId: string } | null = null
+  const hairGroup = new Group()
+  scene.add(hairGroup)
+  const hairHandleMaterial = new MeshBasicMaterial({
+    color: 0x38bdf8,
+    depthTest: false,
+    transparent: true,
+    opacity: 0.9,
+  })
   let selectedJoint: PoseJoint | null = null
   let aspect = 1
   let isInteractive = true
@@ -469,6 +511,7 @@ export const createStudioEngine = (
     if (transform.object === entry.root) transform.detach()
     for (const material of entry.materials) material.dispose()
     if (entry.vrm !== null) VRMUtils.deepDispose(entry.vrm.scene)
+    entry.doll?.dispose()
     entry.root.removeFromParent()
   }
 
@@ -566,8 +609,11 @@ export const createStudioEngine = (
       root,
       fit,
       sourceKey:
-        layer.kind === "person" ? `vrm:${layer.characterId}` : layer.objectId,
+        toSourceKey(layer),
       vrm: null,
+      doll: null,
+      dollKey: "",
+      extraPoints: [],
       modelHeight: 1.55,
       skeleton: null,
       materials: [],
@@ -605,6 +651,13 @@ export const createStudioEngine = (
           changeLoading(-1)
           requestRender()
         })
+      return
+    }
+    if (layer.characterId === "doll") {
+      applyPose(entry)
+      applyOpacity(entry)
+      updateGizmo()
+      requestRender()
       return
     }
     const model = findCharacterModel(layer.characterId)
@@ -741,8 +794,81 @@ export const createStudioEngine = (
     return Number.isFinite(lowest) ? lowest : 0
   }
 
+  /** デッサン人形を今の体型・髪で作り直す（変わっていなければそのまま） */
+  const syncDoll = (entry: LayerEntry, layer: StudioPersonLayer) => {
+    const key = JSON.stringify([layer.body ?? null, layer.hair ?? null, layer.height])
+    if (entry.doll !== null && entry.dollKey === key) return entry.doll
+    if (entry.doll !== null) {
+      entry.doll.root.removeFromParent()
+      entry.doll.dispose()
+      entry.materials = []
+    }
+    const doll = createStudioDoll({ body: layer.body, hair: layer.hair, height: layer.height })
+    entry.doll = doll
+    entry.dollKey = key
+    entry.fit.add(doll.root)
+    ownMaterials(entry, doll.root)
+    return doll
+  }
+
+  const applyDollPose = (entry: LayerEntry, layer: StudioPersonLayer) => {
+    const doll = syncDoll(entry, layer)
+    entry.fit.scale.setScalar(1)
+    entry.fit.position.set(0, 0, 0)
+    const rotations = toVrmBoneRotations(layer.pose)
+    for (const name of boneNames) doll.bones[name].quaternion.copy(rotations[name])
+    entry.root.updateMatrixWorld(true)
+    // 床に着ける（髪は入れない。体のいちばん低い所）
+    const box = new Box3()
+    for (const mesh of doll.bodyMeshes) box.expandByObject(mesh, true)
+    const lowest = (box.min.y - entry.root.position.y) / entry.root.scale.y
+    entry.fit.position.y = -lowest
+    entry.root.updateMatrixWorld(true)
+    const world = (node: Object3D) => node.getWorldPosition(new Vector3())
+    const b = doll.bones
+    const scale = entry.root.scale.y
+    entry.skeleton = toVrmSkeleton(
+      {
+        hips: world(b.hips),
+        neck: world(b.neck),
+        head: world(b.head),
+        leftUpperArm: world(b.leftUpperArm),
+        leftLowerArm: world(b.leftLowerArm),
+        leftHand: world(b.leftHand),
+        rightUpperArm: world(b.rightUpperArm),
+        rightLowerArm: world(b.rightLowerArm),
+        rightHand: world(b.rightHand),
+        leftUpperLeg: world(b.leftUpperLeg),
+        leftLowerLeg: world(b.leftLowerLeg),
+        leftFoot: world(b.leftFoot),
+        rightUpperLeg: world(b.rightUpperLeg),
+        rightLowerLeg: world(b.rightLowerLeg),
+        rightFoot: world(b.rightFoot),
+        leftEye: null,
+        rightEye: null,
+        leftToes: world(doll.leftToes),
+        rightToes: world(doll.rightToes),
+      },
+      b.head.getWorldQuaternion(new Quaternion()),
+      (layer.height * scale) / 1.6,
+      (doll.headRadius * scale) / 0.11,
+    )
+    entry.extraPoints = layer.hair
+      ? toHairExtentPoints(layer.hair).map((point) =>
+          doll.hairOrigin.localToWorld(
+            new Vector3(...point).multiplyScalar(doll.headRadius),
+          ),
+        )
+      : []
+  }
+
   const applyPose = (entry: LayerEntry) => {
     const layer = entry.layer
+    if (layer.kind === "person" && layer.characterId === "doll") {
+      applyDollPose(entry, layer)
+      rebuildHairHandles()
+      return
+    }
     const vrm = entry.vrm
     if (layer.kind !== "person" || vrm === null) return
     entry.fit.scale.setScalar(layer.height / entry.modelHeight)
@@ -775,7 +901,7 @@ export const createStudioEngine = (
     }
     for (const layer of layers) {
       const sourceKey =
-        layer.kind === "person" ? `vrm:${layer.characterId}` : layer.objectId
+        toSourceKey(layer)
       let entry = entries.get(layer.id)
       if (entry !== undefined && entry.sourceKey !== sourceKey) {
         disposeEntry(entry)
@@ -799,6 +925,8 @@ export const createStudioEngine = (
             previous.pose !== layer.pose ||
             previous.height !== layer.height ||
             previous.transform !== layer.transform ||
+            previous.body !== layer.body ||
+            previous.hair !== layer.hair ||
             entry.skeleton === null)
         ) {
           applyPose(entry)
@@ -832,6 +960,38 @@ export const createStudioEngine = (
       transform.showY = true
     } else if (transform.object !== undefined) {
       transform.detach()
+    }
+  }
+
+  /** 髪の房の制御点（根元は動かさないので 1 つ目から） */
+  const hairHandles = () => {
+    if (hairEdit === null) return []
+    const entry = entries.get(hairEdit.layerId)
+    const layer = entry?.layer
+    const doll = entry?.doll ?? null
+    if (layer?.kind !== "person" || doll === null || !layer.isVisible) return []
+    const tuft = layer.hair?.tufts.find((item) => item.id === hairEdit?.tuftId)
+    if (tuft === undefined) return []
+    return toTuftPoints(tuft)
+      .map((point, index) => ({
+        index,
+        point: doll.hairOrigin.localToWorld(
+          new Vector3(...point).multiplyScalar(doll.headRadius),
+        ),
+      }))
+      .filter((item) => item.index > 0)
+  }
+
+  function rebuildHairHandles() {
+    hairGroup.clear()
+    const entry = hairEdit === null ? undefined : entries.get(hairEdit.layerId)
+    const radius = 0.022 * (entry?.root.scale.y ?? 1)
+    for (const handle of hairHandles()) {
+      const mesh = new Mesh(jointGeometry, hairHandleMaterial)
+      mesh.position.copy(handle.point)
+      mesh.scale.setScalar(handle.index === 4 ? radius * 1.3 : radius)
+      mesh.renderOrder = 11
+      hairGroup.add(mesh)
     }
   }
 
@@ -909,7 +1069,7 @@ export const createStudioEngine = (
     for (const entry of generationPeople()) {
       const skeleton = entry.skeleton
       if (skeleton === null) continue
-      const points = [...skeleton.keypoints, skeleton.headCenter]
+      const points = [...skeleton.keypoints, skeleton.headCenter, ...entry.extraPoints]
         .map((point) => project(point, outputCamera, 1, 1))
         .filter((p) => !p.isBehind)
       const box = toSceneBox(points)
@@ -990,7 +1150,11 @@ export const createStudioEngine = (
     for (const entry of entries.values()) {
       if (!isDepthLayer(entry.layer)) continue
       if (entry.skeleton !== null) {
-        for (const point of [...entry.skeleton.keypoints, entry.skeleton.headCenter]) {
+        for (const point of [
+          ...entry.skeleton.keypoints,
+          entry.skeleton.headCenter,
+          ...entry.extraPoints,
+        ]) {
           add(point)
         }
         continue
@@ -1029,6 +1193,7 @@ export const createStudioEngine = (
       hide(grid)
       hide(transformHelper)
       hide(jointGroup)
+      hide(hairGroup)
     }
     if (kind === "depth") {
       fitDepthRange(target)
@@ -1126,6 +1291,7 @@ export const createStudioEngine = (
         startY: number
       }
     | { kind: "bend"; id: string; joint: PoseJoint; x: number; y: number }
+    | { kind: "hair"; id: string; tuftId: string; index: number; plane: Plane }
     | { kind: "pinch"; distance: number; midX: number; midY: number }
     | { kind: "gizmo" }
     | null = null
@@ -1336,6 +1502,29 @@ export const createStudioEngine = (
       drag = null
       return
     }
+    if (hairEdit !== null) {
+      const rect = renderer.domElement.getBoundingClientRect()
+      let best: { index: number; point: Vector3; d: number } | null = null
+      for (const handle of hairHandles()) {
+        const p = project(handle.point, camera, rect.width, rect.height)
+        const d = Math.hypot(p.x - (event.clientX - rect.left), p.y - (event.clientY - rect.top))
+        if (!p.isBehind && d < 32 && (best === null || d < best.d)) {
+          best = { ...handle, d }
+        }
+      }
+      if (best !== null) {
+        const normal = new Vector3()
+        camera.getWorldDirection(normal)
+        drag = {
+          kind: "hair",
+          id: hairEdit.layerId,
+          tuftId: hairEdit.tuftId,
+          index: best.index,
+          plane: new Plane().setFromNormalAndCoplanarPoint(normal, best.point),
+        }
+        return
+      }
+    }
     if (isJointMode) {
       const picked = pickJoint(event.clientX, event.clientY)
       if (picked !== null) {
@@ -1414,6 +1603,10 @@ export const createStudioEngine = (
       requestRender()
       return
     }
+    if (drag.kind === "hair") {
+      emitHairPoint(drag, event, false)
+      return
+    }
     if (drag.kind === "bend") {
       const entry = entries.get(drag.id)
       if (entry === undefined || entry.layer.kind !== "person") return
@@ -1449,9 +1642,30 @@ export const createStudioEngine = (
     }
   }
 
+  /** 髪の制御点を指の位置（カメラに向いた面の上）へ動かす */
+  const emitHairPoint = (
+    target: { id: string; tuftId: string; index: number; plane: Plane },
+    event: PointerEvent,
+    isEnd: boolean,
+  ) => {
+    const doll = entries.get(target.id)?.doll ?? null
+    const point = planePoint(event.clientX, event.clientY, target.plane)
+    if (doll === null || point === null) return
+    const local = doll.hairOrigin.worldToLocal(point).divideScalar(doll.headRadius)
+    const round = (value: number) => Math.round(value * 1000) / 1000
+    callbacks.onMoveHairPoint?.(
+      target.id,
+      target.tuftId,
+      target.index,
+      [round(local.x), round(local.y), round(local.z)],
+      isEnd,
+    )
+  }
+
   const onPointerUp = (event: PointerEvent) => {
     pointers.delete(event.pointerId)
     const ended = drag
+    if (ended?.kind === "hair") emitHairPoint(ended, event, true)
     if (ended?.kind === "move" && ended.hasMoved) {
       const entry = entries.get(ended.id)
       if (entry !== undefined) {
@@ -1516,6 +1730,7 @@ export const createStudioEngine = (
       syncLayers(next)
       updateGizmo()
       rebuildJointHandles()
+      rebuildHairHandles()
       requestRender()
     },
     setGizmoMode: (mode) => {
@@ -1540,6 +1755,11 @@ export const createStudioEngine = (
       selectedJoint = joint
       updateGizmo()
       rebuildJointHandles()
+      requestRender()
+    },
+    setHairEdit: (target) => {
+      hairEdit = target
+      rebuildHairHandles()
       requestRender()
     },
     setDepthOptions: (options) => {

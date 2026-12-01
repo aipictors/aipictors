@@ -145,11 +145,13 @@ export type StudioVrmBonePositions = {
  * 鼻・耳のボーンは無いので、頭の向きから出す
  * @param headQuaternion 頭のボーンの世界の回転（正規化したボーン。T ポーズで 0）
  * @param scale 身長 1.6m に対する大きさ
+ * @param headScale 頭の大きさ（目・鼻・耳の位置に使う。デッサン人形は頭の大きさを変えられる。無ければ scale）
  */
 export const toVrmSkeleton = (
   bones: StudioVrmBonePositions,
   headQuaternion: Quaternion,
   scale: number,
+  headScale = scale,
 ): PersonSkeleton => {
   const forward = new Vector3(0, 0, 1).applyQuaternion(headQuaternion)
   const up = new Vector3(0, 1, 0).applyQuaternion(headQuaternion)
@@ -158,9 +160,9 @@ export const toVrmSkeleton = (
   const at = (origin: Vector3, f: number, u: number, r: number) =>
     origin
       .clone()
-      .addScaledVector(forward, f * scale)
-      .addScaledVector(up, u * scale)
-      .addScaledVector(right, r * scale)
+      .addScaledVector(forward, f * headScale)
+      .addScaledVector(up, u * headScale)
+      .addScaledVector(right, r * headScale)
 
   // 頭のボーンは首の付け根あたりにあるので、頭の真ん中は少し上
   const headCenter = at(bones.head, 0.01, 0.09, 0)
@@ -216,7 +218,7 @@ export const toVrmSkeleton = (
     keypoints,
     pelvis: bones.hips.clone(),
     headCenter,
-    headRadius: 0.11 * scale,
+    headRadius: 0.11 * headScale,
     headForward: forward,
     headRight: right,
     rightHandTip: handTipOf(bones.rightLowerArm, bones.rightHand),

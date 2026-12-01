@@ -44,6 +44,15 @@ export type StudioCharacterModel = {
 
 export const studioCharacterModels: StudioCharacterModel[] = [
   {
+    // 自前で three.js で作る球体関節人形（体型・髪を変えられる。読み込むファイルは無い）
+    id: "doll",
+    label: msg`デッサン人形`,
+    url: "",
+    credit: "Aipictors",
+    licenseUrl: "",
+    gender: "girl",
+  },
+  {
     id: "vroid-sample-girl",
     label: msg`女の子（VRoid）`,
     url: `${studioCharacterBaseUrl}/vroid-sample-girl.vrm`,

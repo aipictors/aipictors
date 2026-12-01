@@ -1,4 +1,9 @@
 import type { MessageDescriptor } from "@lingui/core"
+import {
+  createDefaultHair,
+  createStandardBody,
+  moveTuftPoint,
+} from "~/routes/($lang).generation_.studio/utils/studio-doll-shape"
 import { useLingui } from "@lingui/react/macro"
 import { ArrowLeftIcon, Loader2Icon, SparklesIcon } from "lucide-react"
 import { useCallback, useContext, useEffect, useMemo, useRef, useState } from "react"
@@ -219,6 +224,8 @@ function StudioWorkspace() {
   const [tool, setTool] = useState<StudioTool>("translate")
   const [viewMode, setViewMode] = useState<StudioViewMode>("model")
   const [joint, setJoint] = useState<PoseJoint | null>(null)
+  /** 制御点を出している髪の房（デッサン人形） */
+  const [hairTuftId, setHairTuftId] = useState<string | null>(null)
   const [penColor, setPenColor] = useState(studioPenColors[0])
   const [penWidth, setPenWidth] = useState(studioPenWidths[1])
   const [draft, setDraft] = useState<StudioStroke | null>(null)
@@ -345,6 +352,25 @@ function StudioWorkspace() {
           },
           onChangeCamera: (camera) => update((current) => ({ ...current, camera }), { isTransient: true }),
           onSelectJoint: (_id, nextJoint) => setJoint(nextJoint),
+          onMoveHairPoint: (id, tuftId, index, point, isEnd) => {
+            update(
+              (current) =>
+                updateLayer(current, id, (layer) => {
+                  if (layer.kind !== "person" || layer.hair === undefined) return layer
+                  return {
+                    ...layer,
+                    hair: {
+                      ...layer.hair,
+                      tufts: layer.hair.tufts.map((tuft) =>
+                        tuft.id === tuftId ? moveTuftPoint(tuft, index, point) : tuft,
+                      ),
+                    },
+                  }
+                }),
+              { mergeKey: `hair:${id}:${tuftId}` },
+            )
+            if (isEnd) setHistory((current) => sealHistory(current))
+          },
           onRotateJoint: (id, rotatedJoint, delta) => {
             update(
               (current) =>
@@ -402,6 +428,21 @@ function StudioWorkspace() {
     engine.setJointMode(tool === "pose", joint)
     engine.setInteractive(tool !== "pen" && tool !== "eraser")
   }, [isEngineReady, tool, joint])
+
+  // 髪の房の制御点は、その人物を選んでいる間だけ出す
+  const selectedLayerId = scene.selectedId
+  useEffect(() => {
+    if (!isEngineReady) return
+    engineRef.current?.setHairEdit(
+      hairTuftId !== null && selectedLayerId !== null
+        ? { layerId: selectedLayerId, tuftId: hairTuftId }
+        : null,
+    )
+  }, [isEngineReady, hairTuftId, selectedLayerId])
+
+  useEffect(() => {
+    setHairTuftId(null)
+  }, [selectedLayerId])
 
   useEffect(() => {
     if (isEngineReady) engineRef.current?.setViewMode(viewMode)
@@ -550,6 +591,13 @@ function StudioWorkspace() {
             z: people.length === 0 ? current.camera.target.z : 0,
           },
           gender: model.gender,
+          ...(characterId === "doll"
+            ? {
+                height: 1.6,
+                body: createStandardBody(),
+                hair: { ...createDefaultHair(), style: "bob" as const },
+              }
+            : {}),
         }),
       ),
     )
@@ -828,6 +876,8 @@ function StudioWorkspace() {
       onTogglePoseTool={() => changeTool(tool === "pose" ? "translate" : "pose")}
       selectedJoint={joint}
       onSelectJoint={setJoint}
+      selectedTuftId={hairTuftId}
+      onSelectTuft={setHairTuftId}
       onPickBackground={pickBackground}
       onRestoreCamera={(camera) => changeCamera(camera)}
     />
