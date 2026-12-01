@@ -1635,6 +1635,7 @@ msgstr "โพสต์ {0} · รางวัล {1}"
 msgid "使用回数"
 msgstr "จำนวนครั้งที่ใช้งาน"
 
+#: app/routes/($lang)._main.plus.success/route.tsx
 #: app/routes/($lang).generation._index/components/generation-perk-from-url.tsx
 msgid "選んでいたモデルのまま生成できます。"
 msgstr "ตอนนี้สร้างด้วยโมเดลที่เลือกไว้ได้แล้ว"
@@ -1833,8 +1834,8 @@ msgid "開発予定"
 msgstr "แผนการพัฒนา"
 
 #: app/routes/($lang)._main.plus.success/route.tsx
-msgid "広告なし・画像から生成も使えます"
-msgstr "ไม่มีโฆษณา และสามารถสร้างจากรูปภาพได้"
+#~ msgid "広告なし・画像から生成も使えます"
+#~ msgstr "ไม่มีโฆษณา และสามารถสร้างจากรูปภาพได้"
 
 #: app/utils/image-filter-utils.ts
 msgid "セピア"
@@ -2366,6 +2367,10 @@ msgstr "ได้รับการสนับสนุนแล้ว!"
 #: app/routes/($lang).settings.profile/components/avatar-frame-studio.tsx
 msgid "プレミアムコイン限定（無料コインは使えません）"
 msgstr "เฉพาะเหรียญพรีเมียม (ใช้เหรียญฟรีไม่ได้)"
+
+#: app/routes/($lang)._main.plus.success/route.tsx
+msgid "同じ設定で何回も。生成中に次の生成も始められます。"
+msgstr "สร้างซ้ำด้วยการตั้งค่าเดิม และเริ่มครั้งถัดไประหว่างที่กำลังสร้างได้"
 
 #: app/routes/($lang)._main.pictor-chan._index/components/pictor-chan-profile.tsx
 msgctxt "November 21"
@@ -5338,6 +5343,10 @@ msgctxt "meta"
 msgid "Aipictors（AIピクターズ）は、AIイラスト・AIフォト・AI動画を投稿・閲覧できるAI画像投稿サイトです。60万件以上の作品とプロンプト、タグ・ランキング・お題から好きな作品を見つけられ、ブラウザで無料のAI画像生成もできます。"
 msgstr "Aipictors คือชุมชนศิลปะ AI ของญี่ปุ่นสำหรับโพสต์และเรียกดูภาพวาด ภาพถ่าย และวิดีโอ AI พร้อมพรอมต์ คุณสามารถค้นหาผลงานที่ชอบจากผลงานกว่า 6 แสนรายการ แท็ก อันดับ และหัวข้อประจำวัน และสร้างรูปภาพ AI ฟรีบนเบราว์เซอร์ได้"
 
+#: app/routes/($lang).generation._index/components/generation-member-first-use-hint.tsx
+msgid "プランの機能を試してみませんか"
+msgstr "ลองใช้ฟีเจอร์ของแพ็กเกจดูไหม"
+
 #: app/routes/($lang)._main._index/components/home-guest-hero.tsx
 msgid "毎日10枚"
 msgstr "10 รูปต่อวัน"
@@ -7473,6 +7482,10 @@ msgstr "โปรไฟล์ R18"
 msgid "取り込み中"
 msgstr "กำลังนำเข้า"
 
+#: app/routes/($lang).generation._index/components/generation-member-first-use-hint.tsx
+msgid "1回で4枚まとめて作れます。画像から生成も使えます。"
+msgstr "สร้างทีเดียว 4 รูป และใช้การสร้างจากรูปภาพได้ด้วย"
+
 #: app/routes/($lang).settings._index/components/settings-navigation.tsx
 msgid "表示・通知"
 msgstr "การแสดงผลและการแจ้งเตือน"
@@ -9415,6 +9428,10 @@ msgstr "บอกเหตุผลที่อยากสร้างบัญ
 msgid "伸びしろあり"
 msgstr "ยังมีโอกาสพัฒนาได้อีก"
 
+#: app/routes/($lang)._main.plus.success/route.tsx
+msgid "プランで使えるようになったこと"
+msgstr "สิ่งที่ใช้ได้ด้วยแพ็กเกจ"
+
 #: app/routes/($lang)._main.posts.$post._index/components/report-dialog.tsx
 msgid "サイトで禁止されているコンテンツへの誘導が含まれている"
 msgstr "มีลิงก์ชักนำไปสู่เนื้อหาที่ถูกแบนบนเว็บไซต์"
@@ -10597,6 +10614,10 @@ msgstr "เพิ่มรายละเอียดและเงา แล�
 #: app/utils/leave-survey.ts
 msgid "どんなときに足りませんでしたか？"
 msgstr "ไม่พอใช้ตอนไหน?"
+
+#: app/routes/($lang)._main.plus.success/route.tsx
+msgid "試す"
+msgstr "ลองเลย"
 
 #: app/routes/($lang).my._index/components/reported-list-container.tsx
 msgid "あなたの報告"
@@ -12025,8 +12046,8 @@ msgid "連携しました！フリーコイン {bonus} 枚をプレゼントし�
 msgstr "เชื่อมต่อสำเร็จ! คุณได้รับเหรียญฟรี {bonus} เหรียญ"
 
 #: app/routes/($lang)._main.plus.success/route.tsx
-msgid "生成画面で「同時生成枚数」を4枚に"
-msgstr "ตั้งค่า “จำนวนที่สร้างพร้อมกัน” เป็น 4 ภาพในหน้าสร้างผลงาน"
+#~ msgid "生成画面で「同時生成枚数」を4枚に"
+#~ msgstr "ตั้งค่า “จำนวนที่สร้างพร้อมกัน” เป็น 4 ภาพในหน้าสร้างผลงาน"
 
 #: app/routes/($lang)._main.login/components/login-form.tsx
 msgid "メール認証に失敗しました。"
@@ -15308,6 +15329,10 @@ msgstr "ส่งแล้ว"
 #: app/components/gacha/gacha-performance.tsx
 msgid "世界でひとりだけの UUR<0/><1>{names}</1>があなたのものになりました"
 msgstr "UUR<0/><1>{names}</1> ที่มีเพียงหนึ่งเดียวในโลกกลายเป็นของคุณแล้ว"
+
+#: app/routes/($lang)._main.plus.success/route.tsx
+msgid "手持ちの画像をもとに生成できます。"
+msgstr "สร้างจากรูปภาพที่คุณมีได้"
 
 #: app/config.ts
 msgctxt "meta"
@@ -21162,6 +21187,10 @@ msgstr "เผยแพร่คะแนน AI"
 msgid "差し支えない範囲で、状況を教えてください（運営で確認して対応します）"
 msgstr "บอกเล่าสิ่งที่เกิดขึ้นเท่าที่คุณสะดวก (ทีมงานจะตรวจสอบและดำเนินการให้)"
 
+#: app/routes/($lang)._main.plus.success/route.tsx
+msgid "2048×2048 より大きいサイズで作れます。"
+msgstr "สร้างรูปที่ใหญ่กว่า 2048×2048 ได้"
+
 #: app/config.ts
 msgctxt "meta"
 msgid "ブラウザだけで使える無料のAI画像生成。日本語のプロンプトからAIイラスト・アニメ絵・リアル系の画像を作れます。毎日10枚まで無料、SDXL・Illustrious・Pony などのモデルやLoRA、みんながアップロードしたモデルにも対応。できた画像はそのまま投稿できます。"
@@ -24428,6 +24457,10 @@ msgstr "ผลงานใหม่ที่มีแท็กของคุณ
 #: app/routes/($lang)._main.new.image/components/post-form-item-model.tsx
 msgid "モデル名に改行や使えない文字が入っています"
 msgstr "ชื่อโมเดลมีการขึ้นบรรทัดใหม่หรืออักขระที่ไม่รองรับ"
+
+#: app/routes/($lang).generation._index/components/generation-member-first-use-hint.tsx
+msgid "4枚まとめて試す"
+msgstr "ลองสร้างทีเดียว 4 รูป"
 
 #: app/routes/($lang)._main.search/components/search-users-panel.tsx
 msgid "2年以上"
@@ -29805,6 +29838,7 @@ msgid "組み方"
 msgstr "รูปแบบการจัดเรียง"
 
 #: app/routes/($lang)._main.plus._index/components/plus-coin-guide.tsx
+#: app/routes/($lang)._main.plus.success/route.tsx
 #: app/routes/($lang).generation._index/components/submission-view/generation-coin-shortage-dialog.tsx
 msgid "画像から生成"
 msgstr "สร้างจากรูปภาพ"
@@ -31131,6 +31165,10 @@ msgstr "1 รูปต่อครั้ง"
 msgid "このページの内容"
 msgstr "เนื้อหาในหน้านี้"
 
+#: app/routes/($lang)._main.plus.success/route.tsx
+msgid "大きいサイズで生成"
+msgstr "สร้างขนาดใหญ่"
+
 #: app/routes/($lang)._main.themes.proposals.new/route.tsx
 msgid "この内容で提案する"
 msgstr "เสนอเนื้อหานี้"
@@ -32162,6 +32200,10 @@ msgstr "เข้าสู่ระบบเพื่อเพิ่มโมเ
 msgid "住所を調べに行ったのですが、道に迷ってしまいました…！もう一度試してみてください。"
 msgstr "ฉันไปค้นหาที่อยู่แต่หลงทางซะแล้ว...! ลองอีกครั้งนะ"
 
+#: app/routes/($lang)._main.plus.success/route.tsx
+msgid "4枚まとめて生成"
+msgstr "สร้างทีเดียว 4 รูป"
+
 #: app/routes/($lang).settings.followed.tags/components/followed-tag-list.tsx
 msgid "#{tagName} を解除しました"
 msgstr "ยกเลิก #{tagName} แล้ว"
@@ -32445,8 +32487,8 @@ msgid "その他のメニュー"
 msgstr "เมนูอื่น ๆ"
 
 #: app/routes/($lang)._main.plus.success/route.tsx
-msgid "作品のページの広告が消え、手持ちの画像をもとに生成できます。"
-msgstr "โฆษณาในหน้าผลงานจะหายไป และสามารถสร้างจากภาพของคุณเองได้"
+#~ msgid "作品のページの広告が消え、手持ちの画像をもとに生成できます。"
+#~ msgstr "โฆษณาในหน้าผลงานจะหายไป และสามารถสร้างจากภาพของคุณเองได้"
 
 #: app/components/pictor-run/pictor-run-chat.tsx
 #: app/components/work/work-comment-section-final.tsx
@@ -32654,6 +32696,10 @@ msgstr "โมเดลที่ใช้ในเครื่องสร้า
 #: app/utils/leave-survey.ts
 msgid "絵の品質"
 msgstr "คุณภาพรูปภาพ"
+
+#: app/routes/($lang)._main.plus.success/route.tsx
+msgid "続けて生成（予約生成）"
+msgstr "สร้างต่อเนื่อง (จองคิว)"
 
 #: app/lib/achievements/achievement-ui.ts
 msgid "ランキングで1位になる"

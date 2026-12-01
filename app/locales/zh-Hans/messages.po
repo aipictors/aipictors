@@ -1635,6 +1635,7 @@ msgstr "发布 {0}、获奖 {1}"
 msgid "使用回数"
 msgstr "使用次数"
 
+#: app/routes/($lang)._main.plus.success/route.tsx
 #: app/routes/($lang).generation._index/components/generation-perk-from-url.tsx
 msgid "選んでいたモデルのまま生成できます。"
 msgstr "可以直接用刚才选的模型生成。"
@@ -1833,8 +1834,8 @@ msgid "開発予定"
 msgstr "开发里程碑"
 
 #: app/routes/($lang)._main.plus.success/route.tsx
-msgid "広告なし・画像から生成も使えます"
-msgstr "无广告，还能使用图生图功能"
+#~ msgid "広告なし・画像から生成も使えます"
+#~ msgstr "无广告，还能使用图生图功能"
 
 #: app/utils/image-filter-utils.ts
 msgid "セピア"
@@ -2366,6 +2367,10 @@ msgstr "收到应援啦！"
 #: app/routes/($lang).settings.profile/components/avatar-frame-studio.tsx
 msgid "プレミアムコイン限定（無料コインは使えません）"
 msgstr "仅限高级金币（不可使用免费金币）"
+
+#: app/routes/($lang)._main.plus.success/route.tsx
+msgid "同じ設定で何回も。生成中に次の生成も始められます。"
+msgstr "用相同设置重复生成，生成中也能开始下一次。"
 
 #: app/routes/($lang)._main.pictor-chan._index/components/pictor-chan-profile.tsx
 msgctxt "November 21"
@@ -5337,6 +5342,10 @@ msgctxt "meta"
 msgid "Aipictors（AIピクターズ）は、AIイラスト・AIフォト・AI動画を投稿・閲覧できるAI画像投稿サイトです。60万件以上の作品とプロンプト、タグ・ランキング・お題から好きな作品を見つけられ、ブラウザで無料のAI画像生成もできます。"
 msgstr "Aipictors 是一个可以发布和浏览 AI 插画、AI 照片和 AI 视频的 AI 图片投稿网站。你可以通过 60 万件以上的作品和提示词，以及标签、排行榜和每日主题找到喜欢的作品，还能在浏览器中免费使用 AI 图片生成。"
 
+#: app/routes/($lang).generation._index/components/generation-member-first-use-hint.tsx
+msgid "プランの機能を試してみませんか"
+msgstr "要试试套餐的功能吗？"
+
 #: app/routes/($lang)._main._index/components/home-guest-hero.tsx
 msgid "毎日10枚"
 msgstr "每天 10 张"
@@ -7472,6 +7481,10 @@ msgstr "R18个人资料"
 msgid "取り込み中"
 msgstr "正在导入"
 
+#: app/routes/($lang).generation._index/components/generation-member-first-use-hint.tsx
+msgid "1回で4枚まとめて作れます。画像から生成も使えます。"
+msgstr "一次可生成 4 张，也能使用以图生成。"
+
 #: app/routes/($lang).settings._index/components/settings-navigation.tsx
 msgid "表示・通知"
 msgstr "显示与通知"
@@ -9414,6 +9427,10 @@ msgstr "请详细说明想重新创建账号的原因"
 msgid "伸びしろあり"
 msgstr "有待提升"
 
+#: app/routes/($lang)._main.plus.success/route.tsx
+msgid "プランで使えるようになったこと"
+msgstr "套餐解锁的功能"
+
 #: app/routes/($lang)._main.posts.$post._index/components/report-dialog.tsx
 msgid "サイトで禁止されているコンテンツへの誘導が含まれている"
 msgstr "包含导向本站禁止内容的链接"
@@ -10596,6 +10613,10 @@ msgstr "增加细节、阴影，还可以选择氛围"
 #: app/utils/leave-survey.ts
 msgid "どんなときに足りませんでしたか？"
 msgstr "什么时候觉得不够用？"
+
+#: app/routes/($lang)._main.plus.success/route.tsx
+msgid "試す"
+msgstr "试试"
 
 #: app/routes/($lang).my._index/components/reported-list-container.tsx
 msgid "あなたの報告"
@@ -12024,8 +12045,8 @@ msgid "連携しました！フリーコイン {bonus} 枚をプレゼントし�
 msgstr "已绑定！赠送你 {bonus} 枚免费金币"
 
 #: app/routes/($lang)._main.plus.success/route.tsx
-msgid "生成画面で「同時生成枚数」を4枚に"
-msgstr "在生成页面将“每次生成张数”设为 4"
+#~ msgid "生成画面で「同時生成枚数」を4枚に"
+#~ msgstr "在生成页面将“每次生成张数”设为 4"
 
 #: app/routes/($lang)._main.login/components/login-form.tsx
 msgid "メール認証に失敗しました。"
@@ -15306,6 +15327,10 @@ msgstr "已发送"
 #: app/components/gacha/gacha-performance.tsx
 msgid "世界でひとりだけの UUR<0/><1>{names}</1>があなたのものになりました"
 msgstr "世界上独一无二的 UUR<0/><1>{names}</1> 现在是你的了"
+
+#: app/routes/($lang)._main.plus.success/route.tsx
+msgid "手持ちの画像をもとに生成できます。"
+msgstr "可以根据手头的图片生成。"
 
 #: app/config.ts
 msgctxt "meta"
@@ -21160,6 +21185,10 @@ msgstr "公开 AI 评分"
 msgid "差し支えない範囲で、状況を教えてください（運営で確認して対応します）"
 msgstr "请在方便的范围内告诉我们具体情况（运营确认后将进行处理）"
 
+#: app/routes/($lang)._main.plus.success/route.tsx
+msgid "2048×2048 より大きいサイズで作れます。"
+msgstr "可以生成大于 2048×2048 的尺寸。"
+
 #: app/config.ts
 msgctxt "meta"
 msgid "ブラウザだけで使える無料のAI画像生成。日本語のプロンプトからAIイラスト・アニメ絵・リアル系の画像を作れます。毎日10枚まで無料、SDXL・Illustrious・Pony などのモデルやLoRA、みんながアップロードしたモデルにも対応。できた画像はそのまま投稿できます。"
@@ -24426,6 +24455,10 @@ msgstr "带有你的标签的新作品会显示在这里。"
 #: app/routes/($lang)._main.new.image/components/post-form-item-model.tsx
 msgid "モデル名に改行や使えない文字が入っています"
 msgstr "模型名称包含换行或不支持的字符"
+
+#: app/routes/($lang).generation._index/components/generation-member-first-use-hint.tsx
+msgid "4枚まとめて試す"
+msgstr "试试一次 4 张"
 
 #: app/routes/($lang)._main.search/components/search-users-panel.tsx
 msgid "2年以上"
@@ -29803,6 +29836,7 @@ msgid "組み方"
 msgstr "排版方向"
 
 #: app/routes/($lang)._main.plus._index/components/plus-coin-guide.tsx
+#: app/routes/($lang)._main.plus.success/route.tsx
 #: app/routes/($lang).generation._index/components/submission-view/generation-coin-shortage-dialog.tsx
 msgid "画像から生成"
 msgstr "图生图"
@@ -31129,6 +31163,10 @@ msgstr "每次 1 张"
 msgid "このページの内容"
 msgstr "本页内容"
 
+#: app/routes/($lang)._main.plus.success/route.tsx
+msgid "大きいサイズで生成"
+msgstr "大尺寸生成"
+
 #: app/routes/($lang)._main.themes.proposals.new/route.tsx
 msgid "この内容で提案する"
 msgstr "提交该提案"
@@ -32160,6 +32198,10 @@ msgstr "请登录以通过 URL 添加模型"
 msgid "住所を調べに行ったのですが、道に迷ってしまいました…！もう一度試してみてください。"
 msgstr "我去查地址了，但是迷路了……！请再试一次。"
 
+#: app/routes/($lang)._main.plus.success/route.tsx
+msgid "4枚まとめて生成"
+msgstr "一次生成 4 张"
+
 #: app/routes/($lang).settings.followed.tags/components/followed-tag-list.tsx
 msgid "#{tagName} を解除しました"
 msgstr "已取消 #{tagName}"
@@ -32443,8 +32485,8 @@ msgid "その他のメニュー"
 msgstr "更多"
 
 #: app/routes/($lang)._main.plus.success/route.tsx
-msgid "作品のページの広告が消え、手持ちの画像をもとに生成できます。"
-msgstr "作品页面的广告消失了，还可以用自己的图片生成。"
+#~ msgid "作品のページの広告が消え、手持ちの画像をもとに生成できます。"
+#~ msgstr "作品页面的广告消失了，还可以用自己的图片生成。"
 
 #: app/components/pictor-run/pictor-run-chat.tsx
 #: app/components/work/work-comment-section-final.tsx
@@ -32652,6 +32694,10 @@ msgstr "生成器中使用的模型（2025年7月起）"
 #: app/utils/leave-survey.ts
 msgid "絵の品質"
 msgstr "图片质量"
+
+#: app/routes/($lang)._main.plus.success/route.tsx
+msgid "続けて生成（予約生成）"
+msgstr "连续生成（预约生成）"
 
 #: app/lib/achievements/achievement-ui.ts
 msgid "ランキングで1位になる"

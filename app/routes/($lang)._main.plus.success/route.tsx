@@ -1,32 +1,44 @@
-import { msg } from "@lingui/core/macro"
+import { useQuery } from "@apollo/client/index"
 import type { MessageDescriptor } from "@lingui/core"
+import { msg } from "@lingui/core/macro"
 import { useLingui } from "@lingui/react/macro"
-import { Button } from "~/components/ui/button"
-import { Link } from "~/lib/app/locale-router"
 import { useNavigate, useSearchParams } from "@remix-run/react"
-import { CheckIcon, InfoIcon, Loader2 } from "lucide-react"
+import {
+  CheckIcon,
+  ChevronRight,
+  ImageIcon,
+  InfoIcon,
+  LayoutGrid,
+  Loader2,
+  Maximize2,
+  Repeat,
+} from "lucide-react"
 import { useContext, useEffect, useState } from "react"
-import { AuthContext } from "~/contexts/auth-context"
-import { getViewerRequestHeaders } from "~/lib/viewer-request-headers"
-import { useLocale } from "~/hooks/use-locale"
-import { DEFAULT_LOCALE, getLocaleConfig } from "~/lib/i18n/locales"
 import { InviteLinkRow } from "~/components/invite-link-row"
+import { Button } from "~/components/ui/button"
+import { AuthContext } from "~/contexts/auth-context"
 import { clearTrialStatusCache } from "~/hooks/use-lite-offer"
+import { useLocale } from "~/hooks/use-locale"
+import { viewerPlusStatusQuery } from "~/hooks/use-plus-status"
+import { Link } from "~/lib/app/locale-router"
+import { DEFAULT_LOCALE, getLocaleConfig } from "~/lib/i18n/locales"
 import { fetchTrialStatus } from "~/lib/trial-api"
+import { getViewerRequestHeaders } from "~/lib/viewer-request-headers"
 import { takeEnglishReturnPath } from "~/utils/checkout-locale"
 import {
   type CheckoutResume,
   type GenerationPerk,
   takeCheckoutResume,
   toGenerationPerkPath,
+  toPlanPerks,
 } from "~/utils/generation-perk"
 import { toApproxUsdText } from "~/utils/to-approx-usd-text"
+import { toDateText } from "~/utils/to-date-text"
 import { toTrialDateText } from "~/utils/to-trial-date-text"
 import {
   trackGrowthEvent,
   trackGrowthEventOnce,
 } from "~/utils/track-growth-event"
-import { toDateText } from "~/utils/to-date-text"
 
 /**
  * サブスクの決済を完了した場合のページ
@@ -291,6 +303,12 @@ export default function PlusSuccess() {
             )}
           </div>
         )}
+        {trialState.kind === "trialing" && (
+          <PlanPerkLaunchers
+            fallbackPassType="LITE"
+            excludedPerk={resume?.perk ?? null}
+          />
+        )}
         {trialState.kind === "trialing" && <InviteLinkRow source="success" />}
       </div>
     )
@@ -353,7 +371,9 @@ export default function PlusSuccess() {
               </p>
             )}
           </div>
-          {!(isPrepaid && prepaidState.kind === "unpaid") && <FirstSteps />}
+          {!(isPrepaid && prepaidState.kind === "unpaid") && (
+            <PlanPerkLaunchers excludedPerk={resume?.perk ?? null} />
+          )}
           <div className="flex flex-col items-center gap-2">
             {resumeButton ?? (
               <Button asChild className="h-11 w-full rounded-xl">
@@ -390,45 +410,124 @@ const RESUME_LABELS: Record<GenerationPerk, MessageDescriptor> = {
   model: msg`選んでいたモデルで生成する`,
 }
 
+const PERK_ICONS = {
+  count4: LayoutGrid,
+  i2i: ImageIcon,
+  size: Maximize2,
+  repeat: Repeat,
+  model: LayoutGrid,
+} satisfies Record<GenerationPerk, unknown>
+
+const PERK_TEXTS: Record<
+  GenerationPerk,
+  { title: MessageDescriptor; text: MessageDescriptor }
+> = {
+  count4: {
+    title: msg`4枚まとめて生成`,
+    text: msg`同じ1回で4枚まとめて作れます。気に入った1枚を選ぶだけ。`,
+  },
+  i2i: {
+    title: msg`画像から生成`,
+    text: msg`手持ちの画像をもとに生成できます。`,
+  },
+  size: {
+    title: msg`大きいサイズで生成`,
+    text: msg`2048×2048 より大きいサイズで作れます。`,
+  },
+  repeat: {
+    title: msg`続けて生成（予約生成）`,
+    text: msg`同じ設定で何回も。生成中に次の生成も始められます。`,
+  },
+  model: {
+    title: msg`選んでいたモデルで生成する`,
+    text: msg`選んでいたモデルのまま生成できます。`,
+  },
+}
+
 /**
- * 入った直後に、最初にやること（決済のあとは「ありがとうございます」だけで、何が変わったかを伝えていなかった。
- * 1 か月で解約する人の多くは、入った直後にほとんど生成していない）
+ * 入った直後に、プランで使えるようになった機能を 1 タップで試せるようにする（押すとその機能を選んだ状態の生成画面へ）
+ * 決済のあとは「ありがとうございます」だけで、何が変わったかを伝えていなかった。
+ * 1 か月で解約する人の多くは、入った直後にほとんど生成していない
  */
-function FirstSteps() {
-  const { t } = useLingui()
+function PlanPerkLaunchers(props: {
+  /** プランの反映（Stripe からの通知）が届く前に出す機能（お試しはライト） */
+  fallbackPassType?: string
+  /** 上の「続ける」ボタンと同じ機能は並べない */
+  excludedPerk: GenerationPerk | null
+}) {
+  const { t, i18n } = useLingui()
+  const authContext = useContext(AuthContext)
+
+  // 反映は数秒かかることがあるので、届くまで少しのあいだ取り直す
+  const { data, startPolling, stopPolling } = useQuery(viewerPlusStatusQuery, {
+    skip: authContext.isLoading || authContext.isNotLoggedIn,
+    fetchPolicy: "network-only",
+  })
+  const passType =
+    data?.viewer?.currentPass?.type ?? props.fallbackPassType ?? "LITE"
+  const isReflected = Boolean(data?.viewer?.currentPass)
+
+  useEffect(() => {
+    if (isReflected) {
+      stopPolling()
+      return
+    }
+    startPolling(3000)
+    const timer = setTimeout(stopPolling, 15000)
+    return () => {
+      clearTimeout(timer)
+      stopPolling()
+    }
+  }, [isReflected])
+
+  const perks = toPlanPerks(passType).filter(
+    (perk) => perk !== props.excludedPerk,
+  )
 
   useEffect(() => {
     trackGrowthEventOnce("success_view", "first_steps")
-  }, [])
-
-  const steps = [
-    [
-      t`生成画面で「同時生成枚数」を4枚に`,
-      t`同じ1回で4枚まとめて作れます。気に入った1枚を選ぶだけ。`,
-    ],
-    [
-      t`コインは毎日0時に届きます`,
-      t`その日のうちに使わなかった分は翌日に持ち越せません。毎日少しずつ作るのがお得です。`,
-    ],
-    [
-      t`広告なし・画像から生成も使えます`,
-      t`作品のページの広告が消え、手持ちの画像をもとに生成できます。`,
-    ],
-  ]
+    trackGrowthEventOnce("success_perk_view", passType)
+  }, [passType])
 
   return (
-    <ol className="space-y-2 rounded-2xl border bg-card p-4 text-left text-sm">
-      {steps.map(([title, text], index) => (
-        <li key={title} className="flex items-start gap-2.5">
-          <span className="mt-0.5 flex size-5 shrink-0 items-center justify-center rounded-full bg-violet-600 font-bold text-[11px] text-white">
-            {index + 1}
-          </span>
-          <span>
-            <span className="block font-bold">{title}</span>
-            <span className="block text-muted-foreground text-xs">{text}</span>
-          </span>
-        </li>
-      ))}
-    </ol>
+    <div className="space-y-2 text-left">
+      <p className="font-bold text-sm">{t`プランで使えるようになったこと`}</p>
+      <ul className="divide-y overflow-hidden rounded-2xl border bg-card">
+        {perks.map((perk) => {
+          const Icon = PERK_ICONS[perk]
+          return (
+            <li key={perk}>
+              <Link
+                to={toGenerationPerkPath(perk, "success")}
+                onClick={() =>
+                  trackGrowthEvent("success_perk_click", `${perk}:${passType}`)
+                }
+                className="flex min-h-14 items-center gap-3 px-4 py-3 text-sm transition-colors hover:bg-muted"
+              >
+                <span className="flex size-8 shrink-0 items-center justify-center rounded-full bg-violet-600/10 text-violet-600 dark:text-violet-300">
+                  <Icon className="size-4" />
+                </span>
+                <span className="min-w-0 flex-1">
+                  <span className="block font-bold">
+                    {i18n._(PERK_TEXTS[perk].title)}
+                  </span>
+                  <span className="block text-muted-foreground text-xs">
+                    {i18n._(PERK_TEXTS[perk].text)}
+                  </span>
+                </span>
+                <span className="shrink-0 font-bold text-violet-600 text-xs dark:text-violet-300">
+                  {t`試す`}
+                </span>
+                <ChevronRight className="size-4 shrink-0 text-muted-foreground" />
+              </Link>
+            </li>
+          )
+        })}
+      </ul>
+      <p className="text-muted-foreground text-xs">
+        {t`コインは毎日0時に届きます`}{" "}
+        {t`その日のうちに使わなかった分は翌日に持ち越せません。毎日少しずつ作るのがお得です。`}
+      </p>
+    </div>
   )
 }

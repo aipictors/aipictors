@@ -2,6 +2,7 @@ import { describe, expect, test } from "bun:test"
 import {
   CHECKOUT_RESUME_TTL_MS,
   parseCheckoutResume,
+  shouldShowMemberFirstUseHint,
   toGenerationPerkFromPlanGate,
   toGenerationPerkPath,
   toPlanPerks,
@@ -82,6 +83,42 @@ describe("toGenerationPerkPath", () => {
     )
     expect(toGenerationPerkPath("i2i", "resume", "/generation?x=1")).toBe(
       "/generation?x=1&perk=i2i&from=resume",
+    )
+  })
+})
+
+describe("shouldShowMemberFirstUseHint", () => {
+  const day = 24 * 60 * 60
+  const now = 1_800_000_000
+  const base = {
+    passType: "LITE",
+    passCreatedAt: now - 4 * day,
+    latestTaskAt: null,
+    now,
+  }
+
+  test("契約から 3 日以上 14 日未満で、契約後に生成していない人だけ", () => {
+    expect(shouldShowMemberFirstUseHint(base)).toBe(true)
+    expect(
+      shouldShowMemberFirstUseHint({ ...base, latestTaskAt: now - 10 * day }),
+    ).toBe(true)
+    expect(
+      shouldShowMemberFirstUseHint({ ...base, latestTaskAt: now - day }),
+    ).toBe(false)
+    expect(
+      shouldShowMemberFirstUseHint({ ...base, passCreatedAt: now - 2 * day }),
+    ).toBe(false)
+    expect(
+      shouldShowMemberFirstUseHint({ ...base, passCreatedAt: now - 14 * day }),
+    ).toBe(false)
+    expect(
+      shouldShowMemberFirstUseHint({ ...base, passCreatedAt: now - 40 * day }),
+    ).toBe(false)
+    expect(shouldShowMemberFirstUseHint({ ...base, passType: null })).toBe(
+      false,
+    )
+    expect(shouldShowMemberFirstUseHint({ ...base, passCreatedAt: null })).toBe(
+      false,
     )
   })
 })

@@ -1635,6 +1635,7 @@ msgstr "{0} Beiträge · {1} Auszeichnungen"
 msgid "使用回数"
 msgstr "Nutzungen"
 
+#: app/routes/($lang)._main.plus.success/route.tsx
 #: app/routes/($lang).generation._index/components/generation-perk-from-url.tsx
 msgid "選んでいたモデルのまま生成できます。"
 msgstr "Du kannst jetzt mit dem gewählten Modell generieren."
@@ -1833,8 +1834,8 @@ msgid "開発予定"
 msgstr "Entwicklungs-Meilensteine"
 
 #: app/routes/($lang)._main.plus.success/route.tsx
-msgid "広告なし・画像から生成も使えます"
-msgstr "Keine Werbung, plus Bild-zu-Bild-Generierung"
+#~ msgid "広告なし・画像から生成も使えます"
+#~ msgstr "Keine Werbung, plus Bild-zu-Bild-Generierung"
 
 #: app/utils/image-filter-utils.ts
 msgid "セピア"
@@ -2366,6 +2367,10 @@ msgstr "Ich habe Unterstützung erhalten!"
 #: app/routes/($lang).settings.profile/components/avatar-frame-studio.tsx
 msgid "プレミアムコイン限定（無料コインは使えません）"
 msgstr "Nur für Premium-Münzen (Gratis-Münzen können nicht verwendet werden)"
+
+#: app/routes/($lang)._main.plus.success/route.tsx
+msgid "同じ設定で何回も。生成中に次の生成も始められます。"
+msgstr "Mehrmals mit denselben Einstellungen – die nächste Generierung schon während der aktuellen starten."
 
 #: app/routes/($lang)._main.pictor-chan._index/components/pictor-chan-profile.tsx
 msgctxt "November 21"
@@ -5337,6 +5342,10 @@ msgctxt "meta"
 msgid "Aipictors（AIピクターズ）は、AIイラスト・AIフォト・AI動画を投稿・閲覧できるAI画像投稿サイトです。60万件以上の作品とプロンプト、タグ・ランキング・お題から好きな作品を見つけられ、ブラウザで無料のAI画像生成もできます。"
 msgstr "Aipictors ist eine Community für KI-Bilder, auf der du KI-Illustrationen, KI-Fotos und KI-Videos veröffentlichen und ansehen kannst. Finde deine Favoriten unter über 600.000 Werken und Prompts über Tags, Rankings und Tagesthemen und generiere kostenlos KI-Bilder im Browser."
 
+#: app/routes/($lang).generation._index/components/generation-member-first-use-hint.tsx
+msgid "プランの機能を試してみませんか"
+msgstr "Möchtest du die Funktionen deines Plans ausprobieren?"
+
 #: app/routes/($lang)._main._index/components/home-guest-hero.tsx
 msgid "毎日10枚"
 msgstr "10 pro Tag"
@@ -7472,6 +7481,10 @@ msgstr "R18-Profil"
 msgid "取り込み中"
 msgstr "Wird importiert"
 
+#: app/routes/($lang).generation._index/components/generation-member-first-use-hint.tsx
+msgid "1回で4枚まとめて作れます。画像から生成も使えます。"
+msgstr "4 Bilder auf einmal erstellen – und auch aus Bildern generieren."
+
 #: app/routes/($lang).settings._index/components/settings-navigation.tsx
 msgid "表示・通知"
 msgstr "Anzeige & Benachrichtigungen"
@@ -9414,6 +9427,10 @@ msgstr "Sag uns genauer, warum du ein neues Konto erstellen möchtest"
 msgid "伸びしろあり"
 msgstr "Ausbaufähig"
 
+#: app/routes/($lang)._main.plus.success/route.tsx
+msgid "プランで使えるようになったこと"
+msgstr "Das schaltet dein Plan frei"
+
 #: app/routes/($lang)._main.posts.$post._index/components/report-dialog.tsx
 msgid "サイトで禁止されているコンテンツへの誘導が含まれている"
 msgstr "Enthält Links zu verbotenen Inhalten"
@@ -10596,6 +10613,10 @@ msgstr "Fügt mehr Details und Schattierungen hinzu und lässt dich die Atmosph�
 #: app/utils/leave-survey.ts
 msgid "どんなときに足りませんでしたか？"
 msgstr "Wann sind sie dir ausgegangen?"
+
+#: app/routes/($lang)._main.plus.success/route.tsx
+msgid "試す"
+msgstr "Ausprobieren"
 
 #: app/routes/($lang).my._index/components/reported-list-container.tsx
 msgid "あなたの報告"
@@ -12024,8 +12045,8 @@ msgid "連携しました！フリーコイン {bonus} 枚をプレゼントし�
 msgstr "Verknüpft! Du hast {bonus} Gratis-Münzen erhalten"
 
 #: app/routes/($lang)._main.plus.success/route.tsx
-msgid "生成画面で「同時生成枚数」を4枚に"
-msgstr "Bilder pro Klick auf 4 stellen"
+#~ msgid "生成画面で「同時生成枚数」を4枚に"
+#~ msgstr "Bilder pro Klick auf 4 stellen"
 
 #: app/routes/($lang)._main.login/components/login-form.tsx
 msgid "メール認証に失敗しました。"
@@ -15306,6 +15327,10 @@ msgstr "Eingereicht"
 #: app/components/gacha/gacha-performance.tsx
 msgid "世界でひとりだけの UUR<0/><1>{names}</1>があなたのものになりました"
 msgstr "Das weltweit einzigartige UUR<0/><1>{names}</1> gehört jetzt dir"
+
+#: app/routes/($lang)._main.plus.success/route.tsx
+msgid "手持ちの画像をもとに生成できます。"
+msgstr "Generiere auf Basis deiner eigenen Bilder."
 
 #: app/config.ts
 msgctxt "meta"
@@ -21160,6 +21185,10 @@ msgstr "KI-Bewertung veröffentlichen"
 msgid "差し支えない範囲で、状況を教えてください（運営で確認して対応します）"
 msgstr "Erzähl uns, was passiert ist, soweit du möchtest (wir kümmern uns darum)"
 
+#: app/routes/($lang)._main.plus.success/route.tsx
+msgid "2048×2048 より大きいサイズで作れます。"
+msgstr "Bilder größer als 2048×2048 erstellen."
+
 #: app/config.ts
 msgctxt "meta"
 msgid "ブラウザだけで使える無料のAI画像生成。日本語のプロンプトからAIイラスト・アニメ絵・リアル系の画像を作れます。毎日10枚まで無料、SDXL・Illustrious・Pony などのモデルやLoRA、みんながアップロードしたモデルにも対応。できた画像はそのまま投稿できます。"
@@ -24426,6 +24455,10 @@ msgstr "Neue Werke mit deinen Tags erscheinen hier."
 #: app/routes/($lang)._main.new.image/components/post-form-item-model.tsx
 msgid "モデル名に改行や使えない文字が入っています"
 msgstr "Der Modellname enthält Zeilenumbrüche oder nicht unterstützte Zeichen"
+
+#: app/routes/($lang).generation._index/components/generation-member-first-use-hint.tsx
+msgid "4枚まとめて試す"
+msgstr "4 auf einmal testen"
 
 #: app/routes/($lang)._main.search/components/search-users-panel.tsx
 msgid "2年以上"
@@ -29803,6 +29836,7 @@ msgid "組み方"
 msgstr "Schreibrichtung"
 
 #: app/routes/($lang)._main.plus._index/components/plus-coin-guide.tsx
+#: app/routes/($lang)._main.plus.success/route.tsx
 #: app/routes/($lang).generation._index/components/submission-view/generation-coin-shortage-dialog.tsx
 msgid "画像から生成"
 msgstr "Bild-zu-Bild"
@@ -31129,6 +31163,10 @@ msgstr "1 Bild pro Klick"
 msgid "このページの内容"
 msgstr "Auf dieser Seite"
 
+#: app/routes/($lang)._main.plus.success/route.tsx
+msgid "大きいサイズで生成"
+msgstr "Große Formate"
+
 #: app/routes/($lang)._main.themes.proposals.new/route.tsx
 msgid "この内容で提案する"
 msgstr "Vorschlag einreichen"
@@ -32160,6 +32198,10 @@ msgstr "Melde dich an, um ein Modell von einer URL hinzuzufügen"
 msgid "住所を調べに行ったのですが、道に迷ってしまいました…！もう一度試してみてください。"
 msgstr "Ich bin losgegangen, um die Adresse zu suchen, habe mich aber verlaufen! Bitte versuche es noch einmal."
 
+#: app/routes/($lang)._main.plus.success/route.tsx
+msgid "4枚まとめて生成"
+msgstr "4 Bilder auf einmal"
+
 #: app/routes/($lang).settings.followed.tags/components/followed-tag-list.tsx
 msgid "#{tagName} を解除しました"
 msgstr "#{tagName} entfernt"
@@ -32443,8 +32485,8 @@ msgid "その他のメニュー"
 msgstr "Mehr"
 
 #: app/routes/($lang)._main.plus.success/route.tsx
-msgid "作品のページの広告が消え、手持ちの画像をもとに生成できます。"
-msgstr "Auf Werkseiten gibt es keine Werbung mehr, und du kannst aus deinen eigenen Bildern generieren."
+#~ msgid "作品のページの広告が消え、手持ちの画像をもとに生成できます。"
+#~ msgstr "Auf Werkseiten gibt es keine Werbung mehr, und du kannst aus deinen eigenen Bildern generieren."
 
 #: app/components/pictor-run/pictor-run-chat.tsx
 #: app/components/work/work-comment-section-final.tsx
@@ -32652,6 +32694,10 @@ msgstr "Im Generator verwendete Modelle (seit Juli 2025)"
 #: app/utils/leave-survey.ts
 msgid "絵の品質"
 msgstr "Bildqualität"
+
+#: app/routes/($lang)._main.plus.success/route.tsx
+msgid "続けて生成（予約生成）"
+msgstr "Hintereinander generieren (Warteschlange)"
 
 #: app/lib/achievements/achievement-ui.ts
 msgid "ランキングで1位になる"

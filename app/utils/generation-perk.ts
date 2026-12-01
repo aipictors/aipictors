@@ -134,3 +134,38 @@ export const toGenerationPerkPath = (
   params.set("from", from)
   return `${pathname}?${params.toString()}`
 }
+
+const DAY_SECONDS = 24 * 60 * 60
+
+/** 契約から何日たったら案内するか */
+export const MEMBER_FIRST_USE_HINT_FROM_DAYS = 3
+
+/**
+ * 契約から何日までなら案内するか（それより後の「使っていない」系の案内は解約を早めるので出さない。35 日より十分前で止める）
+ */
+export const MEMBER_FIRST_USE_HINT_UNTIL_DAYS = 14
+
+/**
+ * 契約してから一度も生成していない人に、生成画面の中で一度だけ案内するか
+ * @param passCreatedAt 契約した時刻（UNIX 秒。Stripe の subscription.created）
+ * @param latestTaskAt いちばん新しい生成の時刻（UNIX 秒。生成中は now、生成したことがなければ null）
+ */
+export const shouldShowMemberFirstUseHint = (props: {
+  passType: string | null
+  passCreatedAt: number | null
+  latestTaskAt: number | null
+  now: number
+}) => {
+  if (toPlanPerks(props.passType).length === 0) return false
+  if (props.passCreatedAt === null || props.passCreatedAt <= 0) return false
+  const age = props.now - props.passCreatedAt
+  if (age < MEMBER_FIRST_USE_HINT_FROM_DAYS * DAY_SECONDS) return false
+  if (age >= MEMBER_FIRST_USE_HINT_UNTIL_DAYS * DAY_SECONDS) return false
+  if (
+    props.latestTaskAt !== null &&
+    props.latestTaskAt >= props.passCreatedAt
+  ) {
+    return false
+  }
+  return true
+}

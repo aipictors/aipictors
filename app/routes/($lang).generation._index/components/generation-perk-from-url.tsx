@@ -50,9 +50,14 @@ export function GenerationPerkFromUrl() {
   useEffect(() => () => cleanupRef.current?.(), [])
 
   useEffect(() => {
+    // 外したあとにまた付いたとき（生成画面の中の案内から）はもう一度選ぶ
+    if (!isGenerationPerk(perkParam)) {
+      appliedRef.current = false
+      return
+    }
     if (appliedRef.current) return
-    if (!isGenerationPerk(perkParam)) return
     appliedRef.current = true
+    cleanupRef.current?.()
     const perk = perkParam
 
     const hasI2iImage = context.config.i2iImageBase64 !== ""
