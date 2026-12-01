@@ -21201,6 +21201,10 @@ msgstr "Mensagem (opcional)"
 msgid "{minYenText} 以上たまったら振り込みます（それまでは次回に持ち越し）。1か月 {maxYenText} までです。"
 msgstr "O pagamento será feito quando acumular {minYenText} ou mais (caso contrário, acumulará para a próxima). Até {maxYenText} por mês."
 
+#: app/routes/($lang)._main.help._index/components/help-sections.ts
+msgid "シリーズには無料 200・ライト 500・スタンダード以上 1000 作品まで入れられます（「作品の最大数を超えています」はこの上限です）。シリーズのタイトルは 32 文字、説明は 160 文字までです。"
+msgstr "Uma série comporta até 200 obras (Grátis), 500 (Lite) ou 1000 (Standard e superior) — esse é o limite para a mensagem de “número máximo de obras”. Os títulos da série podem ter até 32 caracteres e as descrições até 160."
+
 #: app/components/achievements/achievement-watcher.tsx
 msgid "Aipictors に実績が登場しました。これまでの創作や応援が、バッジになっています。"
 msgstr "As conquistas chegaram ao Aipictors. Suas criações e apoios anteriores viraram emblemas."
@@ -25415,10 +25419,6 @@ msgstr "Você também pode gostar"
 #: app/routes/($lang)._main.gacha.rates/route.tsx
 msgid "{0} 枚"
 msgstr "{0} moedas"
-
-#: app/routes/($lang)._main.help._index/components/help-sections.ts
-msgid "シリーズには無料 48・ライト 96・スタンダード以上 120 作品まで入れられます（「作品の最大数を超えています」はこの上限です）。シリーズのタイトルは 32 文字、説明は 160 文字までです。"
-msgstr "Uma série comporta até 48 obras (Grátis), 96 (Lite) ou 120 (Standard e superior) — esse é o limite para a mensagem de “número máximo de obras”. Os títulos da série podem ter até 32 caracteres e as descrições até 160."
 
 #: app/components/app/app-not-found-page.tsx
 #: app/components/genre-works/genre-works-page.tsx

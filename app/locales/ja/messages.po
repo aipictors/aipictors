@@ -21203,6 +21203,10 @@ msgstr "メッセージ（任意）"
 msgid "{minYenText} 以上たまったら振り込みます（それまでは次回に持ち越し）。1か月 {maxYenText} までです。"
 msgstr "{minYenText} 以上たまったら振り込みます（それまでは次回に持ち越し）。1か月 {maxYenText} までです。"
 
+#: app/routes/($lang)._main.help._index/components/help-sections.ts
+msgid "シリーズには無料 200・ライト 500・スタンダード以上 1000 作品まで入れられます（「作品の最大数を超えています」はこの上限です）。シリーズのタイトルは 32 文字、説明は 160 文字までです。"
+msgstr "シリーズには無料 200・ライト 500・スタンダード以上 1000 作品まで入れられます（「作品の最大数を超えています」はこの上限です）。シリーズのタイトルは 32 文字、説明は 160 文字までです。"
+
 #: app/components/achievements/achievement-watcher.tsx
 msgid "Aipictors に実績が登場しました。これまでの創作や応援が、バッジになっています。"
 msgstr "Aipictors に実績が登場しました。これまでの創作や応援が、バッジになっています。"
@@ -25417,10 +25421,6 @@ msgstr "こちらもおすすめ"
 #: app/routes/($lang)._main.gacha.rates/route.tsx
 msgid "{0} 枚"
 msgstr "{0} 枚"
-
-#: app/routes/($lang)._main.help._index/components/help-sections.ts
-msgid "シリーズには無料 48・ライト 96・スタンダード以上 120 作品まで入れられます（「作品の最大数を超えています」はこの上限です）。シリーズのタイトルは 32 文字、説明は 160 文字までです。"
-msgstr "シリーズには無料 48・ライト 96・スタンダード以上 120 作品まで入れられます（「作品の最大数を超えています」はこの上限です）。シリーズのタイトルは 32 文字、説明は 160 文字までです。"
 
 #: app/components/app/app-not-found-page.tsx
 #: app/components/genre-works/genre-works-page.tsx

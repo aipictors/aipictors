@@ -21201,6 +21201,10 @@ msgstr "訊息（選填）"
 msgid "{minYenText} 以上たまったら振り込みます（それまでは次回に持ち越し）。1か月 {maxYenText} までです。"
 msgstr "累積達 {minYenText} 以上時匯款（未達則延至下次）。每月上限為 {maxYenText}。"
 
+#: app/routes/($lang)._main.help._index/components/help-sections.ts
+msgid "シリーズには無料 200・ライト 500・スタンダード以上 1000 作品まで入れられます（「作品の最大数を超えています」はこの上限です）。シリーズのタイトルは 32 文字、説明は 160 文字までです。"
+msgstr "一個系列最多可放入 200 件（免費）、500 件（Lite）或 1000 件（Standard 以上）作品（「超過作品最大數量」就是指此上限）。系列標題最多 32 字，說明最多 160 字。"
+
 #: app/components/achievements/achievement-watcher.tsx
 msgid "Aipictors に実績が登場しました。これまでの創作や応援が、バッジになっています。"
 msgstr "Aipictors 推出成就功能！你過去的創作與應援都變成了徽章。"
@@ -25415,10 +25419,6 @@ msgstr "你可能也會喜歡"
 #: app/routes/($lang)._main.gacha.rates/route.tsx
 msgid "{0} 枚"
 msgstr "{0} 枚"
-
-#: app/routes/($lang)._main.help._index/components/help-sections.ts
-msgid "シリーズには無料 48・ライト 96・スタンダード以上 120 作品まで入れられます（「作品の最大数を超えています」はこの上限です）。シリーズのタイトルは 32 文字、説明は 160 文字までです。"
-msgstr "一個系列最多可放入 48 件（免費）、96 件（Lite）或 120 件（Standard 以上）作品（「超過作品最大數量」就是指此上限）。系列標題最多 32 字，說明最多 160 字。"
 
 #: app/components/app/app-not-found-page.tsx
 #: app/components/genre-works/genre-works-page.tsx

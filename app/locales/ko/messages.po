@@ -21201,6 +21201,10 @@ msgstr "메시지(선택)"
 msgid "{minYenText} 以上たまったら振り込みます（それまでは次回に持ち越し）。1か月 {maxYenText} までです。"
 msgstr "{minYenText} 이상 모이면 입금해요(그 전까지는 다음으로 이월). 한 달에 {maxYenText}까지예요."
 
+#: app/routes/($lang)._main.help._index/components/help-sections.ts
+msgid "シリーズには無料 200・ライト 500・スタンダード以上 1000 作品まで入れられます（「作品の最大数を超えています」はこの上限です）。シリーズのタイトルは 32 文字、説明は 160 文字までです。"
+msgstr "시리즈에는 최대 200개(무료), 500개(Lite), 1000개(Standard 이상)의 작품을 넣을 수 있어요 (‘작품 최대 수를 초과했어요’ 오류는 이 한도 때문이에요). 시리즈 제목은 최대 32자, 설명은 최대 160자예요."
+
 #: app/components/achievements/achievement-watcher.tsx
 msgid "Aipictors に実績が登場しました。これまでの創作や応援が、バッジになっています。"
 msgstr "Aipictors에 업적 기능이 생겼어요. 지금까지의 창작과 응원이 배지가 되었어요."
@@ -25415,10 +25419,6 @@ msgstr "이런 크리에이터는 어때요?"
 #: app/routes/($lang)._main.gacha.rates/route.tsx
 msgid "{0} 枚"
 msgstr "{0}개"
-
-#: app/routes/($lang)._main.help._index/components/help-sections.ts
-msgid "シリーズには無料 48・ライト 96・スタンダード以上 120 作品まで入れられます（「作品の最大数を超えています」はこの上限です）。シリーズのタイトルは 32 文字、説明は 160 文字までです。"
-msgstr "시리즈에는 최대 48개(무료), 96개(Lite), 120개(Standard 이상)의 작품을 넣을 수 있어요 (‘작품 최대 수를 초과했어요’ 오류는 이 한도 때문이에요). 시리즈 제목은 최대 32자, 설명은 최대 160자예요."
 
 #: app/components/app/app-not-found-page.tsx
 #: app/components/genre-works/genre-works-page.tsx

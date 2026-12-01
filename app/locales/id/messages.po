@@ -21203,6 +21203,10 @@ msgstr "Pesan (opsional)"
 msgid "{minYenText} 以上たまったら振り込みます（それまでは次回に持ち越し）。1か月 {maxYenText} までです。"
 msgstr "Dibayar setelah mencapai {minYenText} atau lebih (jika kurang dibawa ke bulan berikutnya). Maksimum {maxYenText} per bulan."
 
+#: app/routes/($lang)._main.help._index/components/help-sections.ts
+msgid "シリーズには無料 200・ライト 500・スタンダード以上 1000 作品まで入れられます（「作品の最大数を超えています」はこの上限です）。シリーズのタイトルは 32 文字、説明は 160 文字までです。"
+msgstr "Satu seri dapat memuat hingga 200 karya (Gratis), 500 (Lite), dan 1000 (Standard ke atas) (\"Jumlah maksimum karya terlampaui\" merujuk pada batas ini). Judul seri maksimal 32 karakter, dan deskripsinya maksimal 160 karakter."
+
 #: app/components/achievements/achievement-watcher.tsx
 msgid "Aipictors に実績が登場しました。これまでの創作や応援が、バッジになっています。"
 msgstr "Pencapaian kini hadir di Aipictors. Karya dan dukungan Anda selama ini kini menjadi lencana."
@@ -25417,10 +25421,6 @@ msgstr "Mungkin Anda juga suka"
 #: app/routes/($lang)._main.gacha.rates/route.tsx
 msgid "{0} 枚"
 msgstr "{0} koin"
-
-#: app/routes/($lang)._main.help._index/components/help-sections.ts
-msgid "シリーズには無料 48・ライト 96・スタンダード以上 120 作品まで入れられます（「作品の最大数を超えています」はこの上限です）。シリーズのタイトルは 32 文字、説明は 160 文字までです。"
-msgstr "Satu seri dapat memuat hingga 48 karya (Gratis), 96 (Lite), dan 120 (Standard ke atas) (\"Jumlah maksimum karya terlampaui\" merujuk pada batas ini). Judul seri maksimal 32 karakter, dan deskripsinya maksimal 160 karakter."
 
 #: app/components/app/app-not-found-page.tsx
 #: app/components/genre-works/genre-works-page.tsx

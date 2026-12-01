@@ -21201,6 +21201,10 @@ msgstr "मैसेज (वैकल्पिक)"
 msgid "{minYenText} 以上たまったら振り込みます（それまでは次回に持ち越し）。1か月 {maxYenText} までです。"
 msgstr "{minYenText} या अधिक होने पर भुगतान किया जाएगा (अन्यथा आगे बढ़ा दिया जाएगा)। प्रति माह {maxYenText} तक।"
 
+#: app/routes/($lang)._main.help._index/components/help-sections.ts
+msgid "シリーズには無料 200・ライト 500・スタンダード以上 1000 作品まで入れられます（「作品の最大数を超えています」はこの上限です）。シリーズのタイトルは 32 文字、説明は 160 文字までです。"
+msgstr "एक सीरीज़ में 200 (फ़्री), 500 (Lite) या 1000 (Standard और ऊपर) कृतियाँ तक हो सकती हैं — यही \"कृतियों की अधिकतम संख्या\" वाली गलती है। सीरीज़ के शीर्षक 32 अक्षर तक और विवरण 160 अक्षर तक हो सकते हैं।"
+
 #: app/components/achievements/achievement-watcher.tsx
 msgid "Aipictors に実績が登場しました。これまでの創作や応援が、バッジになっています。"
 msgstr "Aipictors पर उपलब्धियाँ आ गई हैं। आपकी पिछली रचनाएँ और सपोर्ट अब बैज बन गए हैं।"
@@ -25415,10 +25419,6 @@ msgstr "आपको ये भी पसंद आ सकते हैं"
 #: app/routes/($lang)._main.gacha.rates/route.tsx
 msgid "{0} 枚"
 msgstr "{0} कॉइन"
-
-#: app/routes/($lang)._main.help._index/components/help-sections.ts
-msgid "シリーズには無料 48・ライト 96・スタンダード以上 120 作品まで入れられます（「作品の最大数を超えています」はこの上限です）。シリーズのタイトルは 32 文字、説明は 160 文字までです。"
-msgstr "एक सीरीज़ में 48 (फ़्री), 96 (Lite) या 120 (Standard और ऊपर) कृतियाँ तक हो सकती हैं — यही \"कृतियों की अधिकतम संख्या\" वाली गलती है। सीरीज़ के शीर्षक 32 अक्षर तक और विवरण 160 अक्षर तक हो सकते हैं।"
 
 #: app/components/app/app-not-found-page.tsx
 #: app/components/genre-works/genre-works-page.tsx

@@ -21203,6 +21203,10 @@ msgstr "Tin nhắn (tùy chọn)"
 msgid "{minYenText} 以上たまったら振り込みます（それまでは次回に持ち越し）。1か月 {maxYenText} までです。"
 msgstr "Sẽ chuyển khoản khi đạt {minYenText} trở lên (nếu không sẽ chuyển sang lần sau). Tối đa {maxYenText} một tháng."
 
+#: app/routes/($lang)._main.help._index/components/help-sections.ts
+msgid "シリーズには無料 200・ライト 500・スタンダード以上 1000 作品まで入れられます（「作品の最大数を超えています」はこの上限です）。シリーズのタイトルは 32 文字、説明は 160 文字までです。"
+msgstr "Một series có thể chứa tối đa 200 tác phẩm (Miễn phí), 500 (Lite) hoặc 1000 (Standard trở lên) (lỗi “vượt quá số lượng tác phẩm tối đa” là do giới hạn này). Tiêu đề series tối đa 32 ký tự, mô tả tối đa 160 ký tự."
+
 #: app/components/achievements/achievement-watcher.tsx
 msgid "Aipictors に実績が登場しました。これまでの創作や応援が、バッジになっています。"
 msgstr "Thành tích đã có mặt trên Aipictors. Quá trình sáng tạo và ủng hộ của bạn đã trở thành huy hiệu."
@@ -25417,10 +25421,6 @@ msgstr "Gợi ý cho bạn"
 #: app/routes/($lang)._main.gacha.rates/route.tsx
 msgid "{0} 枚"
 msgstr "{0} xu"
-
-#: app/routes/($lang)._main.help._index/components/help-sections.ts
-msgid "シリーズには無料 48・ライト 96・スタンダード以上 120 作品まで入れられます（「作品の最大数を超えています」はこの上限です）。シリーズのタイトルは 32 文字、説明は 160 文字までです。"
-msgstr "Một series có thể chứa tối đa 48 tác phẩm (Miễn phí), 96 (Lite) hoặc 120 (Standard trở lên) (lỗi “vượt quá số lượng tác phẩm tối đa” là do giới hạn này). Tiêu đề series tối đa 32 ký tự, mô tả tối đa 160 ký tự."
 
 #: app/components/app/app-not-found-page.tsx
 #: app/components/genre-works/genre-works-page.tsx
