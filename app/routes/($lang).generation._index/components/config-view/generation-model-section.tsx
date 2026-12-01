@@ -31,7 +31,7 @@ import {
 } from "~/components/user-models/user-model-pickup-banner"
 import { useR18Allowed } from "~/hooks/use-r18-allowed"
 import { Link } from "~/lib/app/locale-router"
-import { isR18Genre } from "~/lib/model-genre"
+import { isR18Genre, isR18OnlyModelName } from "~/lib/model-genre"
 import { MODEL_GENRE_LABELS } from "~/lib/model-genre-label"
 import { baseModelLabel } from "~/lib/user-models/constants"
 import { addQualityPrompt } from "~/lib/user-models/recommended-prompts"
@@ -264,6 +264,7 @@ export function GenerationModelSection(props: Props) {
   const context = useGenerationContext()
   const userModelSelection = useUserModelSelection()
   const library = useModelLibraryLauncher()
+  const isR18Allowed = useR18Allowed()
   const { data: pickupData } = useUserModelPickup()
 
   const userCheckpoint = userModelSelection.checkpoint
@@ -308,7 +309,8 @@ export function GenerationModelSection(props: Props) {
     .filter(
       (model): model is (typeof context.imageModels)[number] =>
         model !== undefined &&
-        (userCheckpoint !== null || model.id !== context.config.modelId),
+        (userCheckpoint !== null || model.id !== context.config.modelId) &&
+        (isR18Allowed || !isR18OnlyModelName(model.name)),
     )
     .slice(0, 4)
 

@@ -2,6 +2,7 @@ import { describe, expect, it } from "bun:test"
 import {
   classifyModelGenre,
   isR18Genre,
+  isR18OnlyModelName,
   matchesModelGenre,
 } from "~/lib/model-genre"
 
@@ -53,5 +54,31 @@ describe("matchesModelGenre / R18", () => {
     ).toBe(false)
     expect(isR18Genre("r18-real")).toBe(true)
     expect(isR18Genre("real")).toBe(false)
+  })
+})
+
+describe("isR18OnlyModelName / 新モデルのジャンル", () => {
+  it("R18 専用のモデルだけ true", () => {
+    expect(
+      isR18OnlyModelName("unholyDesireMix_v9.safetensors [799831ee75]"),
+    ).toBe(true)
+    expect(
+      isR18OnlyModelName("cyberIllustrious_v12.safetensors [1b0c37e09f]"),
+    ).toBe(true)
+    expect(isR18OnlyModelName("beretMixReal_v120VAE.safetensors")).toBe(false)
+  })
+  it("CyberRealistic XL はリアル、Semi-Real MM はセミリアル", () => {
+    expect(
+      classifyModelGenre({
+        name: "cyberRealisticXL_v10.safetensors [x]",
+        category: "ILLUSTRATION_GIRL",
+      }),
+    ).toBe("real")
+    expect(
+      classifyModelGenre({
+        name: "semiRealMM_v5.safetensors [x]",
+        category: "ILLUSTRATION_GIRL",
+      }),
+    ).toBe("semi-real")
   })
 })

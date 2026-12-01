@@ -96,3 +96,14 @@ export const classifyModelGenre = (model: GenreSource): ModelGenre => {
   if (model.type === "FLUX" || model.type === "GEMINI") return "other"
   return GENRE_BY_CATEGORY[model.category ?? ""] ?? "illustration"
 }
+
+/**
+ * R18 向けにだけ出すモデルか（R18 表示でない人の一覧・検索・おすすめから隠す）
+ */
+export const isR18OnlyModelName = (name: string) =>
+  [...R18_MODEL_ONLY_NAMES].some((part) => name.startsWith(part))
+
+/**
+ * R18 表示の人にだけ出すモデル（R18 のジャンルに共通で使う既存モデルは含めない）
+ */
+const R18_MODEL_ONLY_NAMES = ["unholyDesireMix_v9", "cyberIllustrious_v12"]

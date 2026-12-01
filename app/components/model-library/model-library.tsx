@@ -77,7 +77,7 @@ import { UserModelLimitUpgradeDialog } from "~/components/user-models/user-model
 import { AuthContext } from "~/contexts/auth-context"
 import { useR18Allowed } from "~/hooks/use-r18-allowed"
 import { useNavigate } from "~/lib/app/locale-router"
-import { isR18Genre, MODEL_GENRES } from "~/lib/model-genre"
+import { isR18Genre, isR18OnlyModelName, MODEL_GENRES } from "~/lib/model-genre"
 import { MODEL_GENRE_LABELS } from "~/lib/model-genre-label"
 import {
   USER_MODEL_BASE_MODELS,
@@ -351,14 +351,26 @@ export function ModelLibrary(props: ModelLibraryProps) {
 
   const officialItems = useMemo(
     () => [
-      ...props.officialCheckpoints.map((model) =>
-        fromOfficialCheckpoint(model, favoriteIds),
-      ),
+      ...props.officialCheckpoints
+        .filter(
+          (model) =>
+            isR18Allowed ||
+            !isR18OnlyModelName(model.name) ||
+            // 選択済みのモデルは消さない
+            props.selectedKeys?.includes(`official-checkpoint:${model.id}`),
+        )
+        .map((model) => fromOfficialCheckpoint(model, favoriteIds)),
       ...props.officialLoras.map((model) =>
         fromOfficialLora(model, favoriteIds),
       ),
     ],
-    [props.officialCheckpoints, props.officialLoras, favoriteIds],
+    [
+      props.officialCheckpoints,
+      props.officialLoras,
+      favoriteIds,
+      isR18Allowed,
+      props.selectedKeys,
+    ],
   )
 
   const officialByKey = useMemo(
