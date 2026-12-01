@@ -3,7 +3,11 @@ import {
   BoxIcon,
   EraserIcon,
   Grid3x3Icon,
+  ArrowDownToLineIcon,
+  ArrowUpToLineIcon,
+  CopyIcon,
   ImagePlusIcon,
+  Trash2Icon,
   LayersIcon,
   type LucideIcon,
   MagnetIcon,
@@ -20,6 +24,8 @@ import { useRef, useState } from "react"
 import { Slider } from "~/components/ui/slider"
 import { Switch } from "~/components/ui/switch"
 import { cn } from "~/lib/utils"
+import { normalizeAngle } from "~/routes/($lang).generation_.studio/utils/studio-drawing"
+import type { StudioDrawingImage } from "~/routes/($lang).generation_.studio/utils/studio-state"
 import { configChipClass } from "~/routes/($lang).generation._index/components/config-view/generation-config-parts"
 import { GenerationConfigOutput } from "~/routes/($lang).generation._index/components/config-view/generation-config-output"
 import { useGenerationContext } from "~/routes/($lang).generation._index/hooks/use-generation-context"
@@ -47,8 +53,16 @@ export const useStudioSectionItems = () => {
     { id: "camera", label: t`カメラ`, icon: VideoIcon },
     { id: "draw", label: t`描く`, icon: PencilIcon },
     { id: "layers", label: t`レイヤー`, icon: LayersIcon },
-    { id: "detail", label: t`選んだものの設定（ポーズ・手・表情）`, icon: SlidersHorizontalIcon },
-    { id: "settings", label: t`設定（サイズ・守り方・おまかせ）`, icon: Settings2Icon },
+    {
+      id: "detail",
+      label: t`選んだものの設定（ポーズ・手・表情）`,
+      icon: SlidersHorizontalIcon,
+    },
+    {
+      id: "settings",
+      label: t`設定（サイズ・守り方・おまかせ）`,
+      icon: Settings2Icon,
+    },
   ]
   return items
 }
@@ -124,9 +138,7 @@ export function StudioSideNav(props: {
             <span
               className={cn(
                 "pointer-events-none absolute top-1/2 left-full ml-2 -translate-y-1/2 whitespace-nowrap rounded-md bg-neutral-900/90 px-2 py-1 text-[11px] text-white shadow",
-                peek === item.id
-                  ? "block"
-                  : "hidden md:group-hover:block",
+                peek === item.id ? "block" : "hidden md:group-hover:block",
               )}
               role="tooltip"
             >
@@ -189,9 +201,52 @@ export function StudioDrawPanel(props: {
   onChangePenWidth: (width: number) => void
   onAddDrawing: () => void
   onPickBackground: (file: File) => void
+  onInsertImage: (file: File) => void
+  images: StudioDrawingImage[]
+  frameAspect: number
+  selectedImage: StudioDrawingImage | null
+  onSelectImage: (id: string | null) => void
+  onChangeImage: (image: StudioDrawingImage) => void
+  onDeleteImage: (id: string) => void
+  onDuplicateImage: (id: string) => void
+  onReorderImage: (id: string, to: "front" | "back") => void
 }) {
   const { t } = useLingui()
   const fileInputRef = useRef<HTMLInputElement>(null)
+  const photoInputRef = useRef<HTMLInputElement>(null)
+  const image = props.selectedImage
+  const numberField = (
+    label: string,
+    value: number,
+    onChange: (value: number) => void,
+    options: { min: number; max: number; step?: number },
+  ) => (
+    <label className="space-y-0.5 text-xs">
+      <span className="text-muted-foreground">{label}</span>
+      <input
+        type="number"
+        key={`${label}-${value}`}
+        defaultValue={value}
+        min={options.min}
+        max={options.max}
+        step={options.step ?? 1}
+        className="h-8 w-full rounded-md border bg-background px-2 text-sm"
+        onBlur={(event) => {
+          const next = Number(event.target.value)
+          if (Number.isFinite(next)) {
+            onChange(Math.min(options.max, Math.max(options.min, next)))
+          }
+        }}
+        onKeyDown={(event) => {
+          if (event.key === "Enter") event.currentTarget.blur()
+        }}
+      />
+    </label>
+  )
+  const widthPercent = image ? Math.round(image.width * 1000) / 10 : 0
+  const heightPercent = image
+    ? Math.round(image.width * image.ratio * props.frameAspect * 1000) / 10
+    : 0
   return (
     <div className="space-y-4">
       <p className="text-muted-foreground text-xs">
@@ -295,7 +350,141 @@ export function StudioDrawPanel(props: {
             event.target.value = ""
           }}
         />
+        <button
+          type="button"
+          data-testid="studio-insert-photo"
+          onClick={() => photoInputRef.current?.click()}
+          className="col-span-2 flex h-10 items-center justify-center gap-1.5 rounded-lg border border-fuchsia-500/60 text-xs hover:bg-muted"
+        >
+          <ImagePlusIcon className="size-4" />
+          {t`写真を入れる`}
+        </button>
+        <input
+          ref={photoInputRef}
+          data-testid="studio-photo-input"
+          type="file"
+          accept="image/*"
+          className="hidden"
+          onChange={(event) => {
+            const file = event.target.files?.[0]
+            if (file) props.onInsertImage(file)
+            event.target.value = ""
+          }}
+        />
       </div>
+      <p className="text-[11px] text-muted-foreground">
+        {t`写真は画面にドラッグしたり、貼り付け（Ctrl/Cmd+V）でも入れられます。入れた写真は 3D の画面の見本・サムネイルに重なります（生成には線・骨格・奥行きと同じく、今は写真そのものは送りません）。他の人が撮った写真・実在の人物の写真は、権利や肖像に気をつけてください`}
+      </p>
+      {props.images.length > 1 && (
+        <div className="flex flex-wrap gap-1">
+          {props.images.map((item, index) => (
+            <button
+              key={item.id}
+              type="button"
+              onClick={() => props.onSelectImage(item.id)}
+              className={configChipClass({
+                isSelected: item.id === image?.id,
+                className: "flex size-10 items-center justify-center p-0.5",
+              })}
+              aria-label={`${t`写真`} ${index + 1}`}
+            >
+              <img
+                src={item.src}
+                alt=""
+                className="size-full rounded object-cover"
+              />
+            </button>
+          ))}
+        </div>
+      )}
+      {image && (
+        <div
+          className="space-y-3 rounded-lg border p-3"
+          data-testid="studio-image-panel"
+        >
+          <div className="text-xs">{t`選んでいる写真`}</div>
+          <div className="grid grid-cols-3 gap-1.5">
+            {numberField(
+              `${t`幅`} %`,
+              widthPercent,
+              (value) => props.onChangeImage({ ...image, width: value / 100 }),
+              { min: 2, max: 400, step: 0.1 },
+            )}
+            {numberField(
+              `${t`高さ`} %`,
+              heightPercent,
+              (value) =>
+                props.onChangeImage({
+                  ...image,
+                  ratio: value / 100 / (image.width * props.frameAspect),
+                }),
+              { min: 2, max: 400, step: 0.1 },
+            )}
+            {numberField(
+              `${t`角度`} °`,
+              image.rotation,
+              (value) =>
+                props.onChangeImage({
+                  ...image,
+                  rotation: normalizeAngle(value),
+                }),
+              { min: -180, max: 180, step: 1 },
+            )}
+          </div>
+          <div className="space-y-1">
+            <div className="text-muted-foreground text-xs">{t`不透明度`}</div>
+            <Slider
+              aria-label={t`不透明度`}
+              min={0.05}
+              max={1}
+              step={0.05}
+              value={[image.opacity]}
+              onValueChange={(value) =>
+                props.onChangeImage({ ...image, opacity: value[0] })
+              }
+            />
+          </div>
+          <div className="grid grid-cols-4 gap-1">
+            <button
+              type="button"
+              aria-label={t`前面へ`}
+              title={t`前面へ`}
+              onClick={() => props.onReorderImage(image.id, "front")}
+              className="flex h-9 items-center justify-center rounded-md border hover:bg-muted"
+            >
+              <ArrowUpToLineIcon className="size-4" />
+            </button>
+            <button
+              type="button"
+              aria-label={t`背面へ`}
+              title={t`背面へ`}
+              onClick={() => props.onReorderImage(image.id, "back")}
+              className="flex h-9 items-center justify-center rounded-md border hover:bg-muted"
+            >
+              <ArrowDownToLineIcon className="size-4" />
+            </button>
+            <button
+              type="button"
+              aria-label={t`複製`}
+              title={t`複製`}
+              onClick={() => props.onDuplicateImage(image.id)}
+              className="flex h-9 items-center justify-center rounded-md border hover:bg-muted"
+            >
+              <CopyIcon className="size-4" />
+            </button>
+            <button
+              type="button"
+              aria-label={t`削除`}
+              title={t`削除`}
+              data-testid="studio-image-delete"
+              onClick={() => props.onDeleteImage(image.id)}
+              className="flex h-9 items-center justify-center rounded-md border text-destructive hover:bg-muted"
+            >
+              <Trash2Icon className="size-4" />
+            </button>
+          </div>
+        </div>
+      )}
     </div>
   )
 }

@@ -2,7 +2,8 @@ import { useEffect, useRef, useState } from "react"
 import type { StudioFrameRect } from "~/routes/($lang).generation_.studio/components/studio-engine.client"
 import {
   appendStrokePoint,
-  drawStrokes,
+  drawDrawingLayer,
+  preloadDrawingImages,
 } from "~/routes/($lang).generation_.studio/utils/studio-drawing"
 import type {
   StudioDrawingLayer,
@@ -23,19 +24,36 @@ export function StudioDrawingCanvas(props: CanvasProps) {
   const canvasRef = useRef<HTMLCanvasElement>(null)
 
   useEffect(() => {
-    const canvas = canvasRef.current
-    if (canvas === null) return
-    const ratio = Math.min(window.devicePixelRatio, 2)
-    canvas.width = Math.max(1, Math.round(props.frame.width * ratio))
-    canvas.height = Math.max(1, Math.round(props.frame.height * ratio))
-    const ctx = canvas.getContext("2d")
-    if (ctx === null) return
-    ctx.clearRect(0, 0, canvas.width, canvas.height)
-    const strokes = props.draft
-      ? [...props.layer.strokes, props.draft]
-      : props.layer.strokes
-    drawStrokes(ctx, canvas.width, canvas.height, strokes)
-  }, [props.layer.strokes, props.draft, props.frame.width, props.frame.height])
+    let isCancelled = false
+    const run = async () => {
+      await preloadDrawingImages([props.layer])
+      const canvas = canvasRef.current
+      if (isCancelled || canvas === null) return
+      const ratio = Math.min(window.devicePixelRatio, 2)
+      canvas.width = Math.max(1, Math.round(props.frame.width * ratio))
+      canvas.height = Math.max(1, Math.round(props.frame.height * ratio))
+      const ctx = canvas.getContext("2d")
+      if (ctx === null) return
+      ctx.clearRect(0, 0, canvas.width, canvas.height)
+      drawDrawingLayer(
+        ctx,
+        canvas.width,
+        canvas.height,
+        props.layer,
+        props.draft ? [props.draft] : [],
+      )
+    }
+    void run()
+    return () => {
+      isCancelled = true
+    }
+  }, [
+    props.layer.strokes,
+    props.layer.images,
+    props.draft,
+    props.frame.width,
+    props.frame.height,
+  ])
 
   return (
     <canvas

@@ -49,7 +49,23 @@ const isLayer = (value: unknown) => {
   if (value.kind === "object") {
     return isTransform(value.transform) && typeof value.objectId === "string"
   }
-  if (value.kind === "drawing") return Array.isArray(value.strokes)
+  if (value.kind === "drawing") {
+    return (
+      Array.isArray(value.strokes) &&
+      (value.images === undefined ||
+        (Array.isArray(value.images) &&
+          value.images.every(
+            (image) =>
+              isRecord(image) &&
+              typeof image.id === "string" &&
+              typeof image.src === "string" &&
+              typeof image.x === "number" &&
+              typeof image.y === "number" &&
+              typeof image.width === "number" &&
+              typeof image.ratio === "number",
+          )))
+    )
+  }
   return value.kind === "background"
 }
 

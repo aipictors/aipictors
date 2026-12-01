@@ -2890,6 +2890,7 @@ msgstr "¿Qué parte exactamente?"
 #: app/routes/($lang)._main.stickers._index/components/sticker-toolbar.tsx
 #: app/routes/($lang).generation_.studio/components/studio-floating-toolbar.tsx
 #: app/routes/($lang).generation_.studio/components/studio-layer-panel.tsx
+#: app/routes/($lang).generation_.studio/components/studio-side-nav.tsx
 msgid "複製"
 msgstr "Duplicar"
 
@@ -7772,6 +7773,10 @@ msgstr "Saluda con me gusta y comentarios"
 msgid "ぴくたーちゃんのプロフィール・3D モデル・イラスト用の素材はこちら"
 msgstr "Perfil, modelo 3D y recursos creativos de Pictor-chan"
 
+#: app/routes/($lang).generation_.studio/components/studio-side-nav.tsx
+msgid "写真は画面にドラッグしたり、貼り付け（Ctrl/Cmd+V）でも入れられます。入れた写真は 3D の画面の見本・サムネイルに重なります（生成には線・骨格・奥行きと同じく、今は写真そのものは送りません）。他の人が撮った写真・実在の人物の写真は、権利や肖像に気をつけてください"
+msgstr "Puedes añadir fotos arrastrándolas a la pantalla o pegándolas (Ctrl/Cmd+V). Las fotos añadidas se superpondrán a la vista previa o miniatura de la pantalla 3D (al igual que con las líneas, los esqueletos y la profundidad, la foto en sí no se envía actualmente para la generación). Por favor, ten en cuenta los derechos de autor y el derecho a la propia imagen al usar fotos tomadas por otros o de personas reales."
+
 #: app/routes/($lang).requests.$request/route.tsx
 msgid "手数料（10%）"
 msgstr "Comisión (10 %)"
@@ -8013,6 +8018,10 @@ msgstr "Inicia sesión para ver las series seguidas o favoritas."
 #: app/routes/($lang)._main.plus._index/components/plus-faq.tsx
 msgid "生成の順番はプランで変わりますか？"
 msgstr "¿Mi plan cambia mi lugar en la cola?"
+
+#: app/routes/($lang).generation_.studio/components/studio-side-nav.tsx
+msgid "背面へ"
+msgstr "Mover atrás"
 
 #: app/routes/($lang).generation._index/components/config-view/generation-styles-section.tsx
 msgid "テイスト・構図"
@@ -8491,6 +8500,7 @@ msgstr "Compactar líneas en blanco"
 #: app/routes/($lang).generation_.studio/components/studio-layer-panel.tsx
 #: app/routes/($lang).generation_.studio/components/studio-page.tsx
 #: app/routes/($lang).generation_.studio/components/studio-scene-menu.tsx
+#: app/routes/($lang).generation_.studio/components/studio-side-nav.tsx
 #: app/routes/($lang).generation._index/components/config-view/generation-config-delete-memo-confirm-dialog.tsx
 #: app/routes/($lang).generation._index/components/generation-task-delete-confirm-dialog.tsx
 #: app/routes/($lang).generation._index/components/generation-task-delete-memo-confirm-dialog.tsx
@@ -13665,6 +13675,10 @@ msgstr "1. Colocar personaje"
 msgid "Aipictors は、AIイラストを投稿したり、ブラウザだけで生成したりできるサイトです。登録は無料で、コインは画像の生成に使えます。"
 msgstr "Aipictors es una comunidad para publicar arte IA y generar imágenes directamente en tu navegador. Registrarse es gratis, y las monedas se usan para generar imágenes."
 
+#: app/routes/($lang).generation_.studio/components/studio-side-nav.tsx
+msgid "選んでいる写真"
+msgstr "Foto seleccionada"
+
 #: app/routes/($lang)._main._index/components/home-navigation-sections.tsx
 #: app/routes/($lang).generation._index/components/generation-view/generation-side-nav.tsx
 msgctxt "Generate"
@@ -18722,6 +18736,10 @@ msgstr "Menos marcadores"
 msgid "フリーコイン減少"
 msgstr "Monedas gratis reducidas"
 
+#: app/routes/($lang).generation_.studio/components/studio-side-nav.tsx
+msgid "前面へ"
+msgstr "Mover adelante"
+
 #: app/routes/($lang)._main.new.image/components/post-form-item-caption-position.tsx
 msgid "キャプションを本文の前に表示する"
 msgstr "Mostrar la descripción antes del texto"
@@ -19838,6 +19856,10 @@ msgstr "Evento de ilustraciones de IA"
 #: app/routes/($lang).settings.profile/components/setting-profile-form.tsx
 msgid "プロフィールを更新しました。"
 msgstr "Perfil actualizado."
+
+#: app/routes/($lang).generation_.studio/components/studio-page.tsx
+msgid "1 つの描画レイヤーに入れられる写真は {maxDrawingImages} 枚までです"
+msgstr "Puedes añadir hasta {maxDrawingImages} fotos por capa de dibujo."
 
 #: app/components/requests/requests-hub-nav.tsx
 #: app/components/requests/user-request-plans-section.tsx
@@ -23661,6 +23683,7 @@ msgstr "El bono de invitación no está disponible ahora. Aun así puedes regist
 msgid "お断りの理由（任意・依頼者に表示されます）"
 msgstr "Motivo del rechazo (opcional, visible para el solicitante)"
 
+#: app/routes/($lang).generation_.studio/components/studio-side-nav.tsx
 #: app/routes/($lang).generation._index/components/config-view/generation-config-custom-size.tsx
 msgid "幅"
 msgstr "Anchura"
@@ -26255,6 +26278,10 @@ msgstr "Cuatro años en cifras"
 msgid "関連タグの正確な付与"
 msgstr "Etiquetas relevantes y precisas"
 
+#: app/routes/($lang).generation_.studio/components/studio-side-nav.tsx
+msgid "写真"
+msgstr "Foto"
+
 #: app/components/gacha/gacha-performance.tsx
 msgid "ガチャのページに獲得者として名前が載ります"
 msgstr "Tu nombre aparecerá como ganador en la página del gacha"
@@ -27469,6 +27496,10 @@ msgstr "Boceto"
 msgid "年払いなら月あたり "
 msgstr "Anual: "
 
+#: app/routes/($lang).generation_.studio/components/studio-side-nav.tsx
+msgid "角度"
+msgstr "Ángulo"
+
 #: app/components/gacha/gacha-achievements.ts
 msgid "ガチャの景品を半分そろえる"
 msgstr "Consigue la mitad de los premios del gacha"
@@ -28659,6 +28690,10 @@ msgctxt "gacha-prize"
 msgid "青と紫のあじさいと、きらめく雨つぶ"
 msgstr "Hortensias azules y moradas con gotas de lluvia brillantes"
 
+#: app/routes/($lang).generation_.studio/components/studio-side-nav.tsx
+msgid "写真を入れる"
+msgstr "Añadir foto"
+
 #: app/components/gacha/gacha-achievements.ts
 msgid "金色の輝き"
 msgstr "Brillo dorado"
@@ -29374,6 +29409,7 @@ msgstr "Doble anillo de platino engastado con diamantes y una estrella de platin
 msgid "Aipictors のマスコット「ぴくたーちゃん」が走る、3D のランゲームです。ジャンプで障害物をよけてコインを集め、全 15 ステージを走りぬけよう。"
 msgstr "Un juego de carreras infinitas en 3D protagonizado por Pictor-chan, la mascota de Aipictors. Salta obstáculos, junta monedas y recorre los 15 niveles."
 
+#: app/routes/($lang).generation_.studio/components/studio-side-nav.tsx
 #: app/routes/($lang).generation._index/components/config-view/generation-config-custom-size.tsx
 msgid "高さ"
 msgstr "Altura"
@@ -31818,6 +31854,7 @@ msgid "ポーズ（人物）"
 msgstr "Pose (persona)"
 
 #: app/routes/($lang).generation_.studio/components/studio-layer-detail.tsx
+#: app/routes/($lang).generation_.studio/components/studio-side-nav.tsx
 msgid "不透明度"
 msgstr "Opacidad"
 

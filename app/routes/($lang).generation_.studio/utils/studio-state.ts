@@ -117,9 +117,28 @@ export type StudioStroke = {
   points: number[]
 }
 
+/** 描画レイヤーに差し込んだ写真。位置・大きさは枠（生成する画像）に対する割合 */
+export type StudioDrawingImage = {
+  id: string
+  /** 縮小した画像（WebP の data URL） */
+  src: string
+  /** 中心の位置（枠の幅・高さに対する 0〜1） */
+  x: number
+  y: number
+  /** 幅（枠の幅に対する割合） */
+  width: number
+  /** 高さ / 幅（画像の縦横比。変えると比率が崩れる） */
+  ratio: number
+  /** 角度（度。時計回り） */
+  rotation: number
+  opacity: number
+}
+
 export type StudioDrawingLayer = StudioLayerBase & {
   kind: "drawing"
   strokes: StudioStroke[]
+  /** 差し込んだ写真（線より下、下から順）。古いシーンには無い */
+  images?: StudioDrawingImage[]
   /** ラフ（線画）として使う（線画の ControlNet は段階2。今はプレビューだけ） */
   isRough: boolean
   /** 描いたときのカメラ（画面に重ねる描画なので、カメラを動かしたら戻せるように） */

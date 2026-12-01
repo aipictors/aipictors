@@ -44,9 +44,8 @@ import {
 } from "~/routes/($lang).generation._index/utils/scene-3d-prompt"
 import { setScene3dRegions } from "~/routes/($lang).generation._index/utils/scene-3d-regions"
 import { StudioAssetPanel } from "~/routes/($lang).generation_.studio/components/studio-asset-panel"
-import {
-  StudioCameraPanel,
-} from "~/routes/($lang).generation_.studio/components/studio-camera-panel"
+import { StudioCameraPanel } from "~/routes/($lang).generation_.studio/components/studio-camera-panel"
+import { StudioDrawingImages } from "~/routes/($lang).generation_.studio/components/studio-drawing-images"
 import {
   StudioDrawingCanvas,
   StudioDrawingInput,
@@ -158,7 +157,13 @@ import {
   studioDollHeights,
 } from "~/routes/($lang).generation_.studio/utils/studio-doll-shape"
 import {
+  createDrawingImage,
+  drawDrawingLayer,
+  drawingImageMaxEdge,
+  reorderImage,
   drawStrokes,
+  maxDrawingImages,
+  preloadDrawingImages,
   splitDrawingLayers,
   toCompositeOperation,
 } from "~/routes/($lang).generation_.studio/utils/studio-drawing"
@@ -204,6 +209,8 @@ import {
   type StudioLayer,
   type StudioPersonLayer,
   type StudioScene,
+  createStudioId,
+  type StudioDrawingImage,
   type StudioStroke,
   updateLayer,
 } from "~/routes/($lang).generation_.studio/utils/studio-state"
@@ -270,6 +277,41 @@ const readImageFile = (file: File): Promise<string> =>
       }
       ctx.drawImage(image, 0, 0, canvas.width, canvas.height)
       resolve(canvas.toDataURL("image/jpeg", 0.85))
+    }
+    image.onerror = () => {
+      URL.revokeObjectURL(url)
+      reject(new Error("image"))
+    }
+    image.src = url
+  })
+
+/** 描画に差し込む写真を縮小する（長辺 1024px の WebP。大きさも返す） */
+const readDrawingImage = (
+  file: File,
+): Promise<{ src: string; width: number; height: number }> =>
+  new Promise((resolve, reject) => {
+    const url = URL.createObjectURL(file)
+    const image = new Image()
+    image.onload = () => {
+      URL.revokeObjectURL(url)
+      const scale = Math.min(
+        1,
+        drawingImageMaxEdge / Math.max(image.width, image.height),
+      )
+      const canvas = document.createElement("canvas")
+      canvas.width = Math.max(1, Math.round(image.width * scale))
+      canvas.height = Math.max(1, Math.round(image.height * scale))
+      const ctx = canvas.getContext("2d")
+      if (ctx === null) {
+        reject(new Error("canvas"))
+        return
+      }
+      ctx.drawImage(image, 0, 0, canvas.width, canvas.height)
+      resolve({
+        src: canvas.toDataURL("image/webp", 0.82),
+        width: canvas.width,
+        height: canvas.height,
+      })
     }
     image.onerror = () => {
       URL.revokeObjectURL(url)
@@ -347,6 +389,7 @@ function StudioWorkspace() {
   const [penColor, setPenColor] = useState(studioPenColors[0])
   const [penWidth, setPenWidth] = useState(studioPenWidths[1])
   const [draft, setDraft] = useState<StudioStroke | null>(null)
+  const [selectedImageId, setSelectedImageId] = useState<string | null>(null)
   const [frame, setFrame] = useState<StudioFrameRect>({
     left: 0,
     top: 0,
@@ -770,11 +813,12 @@ function StudioWorkspace() {
             )
             ctx.globalAlpha = 1
           }
+          await preloadDrawingImages([...drawings.below, ...drawings.above])
           const drawLayer = (layer: (typeof drawings.above)[number]) => {
             const layerCanvas = canvas("transparent")
             if (layerCanvas.ctx === null) return
             layerCanvas.ctx.clearRect(0, 0, width, height)
-            drawStrokes(layerCanvas.ctx, width, height, layer.strokes)
+            drawDrawingLayer(layerCanvas.ctx, width, height, layer)
             ctx.globalAlpha = layer.opacity
             ctx.globalCompositeOperation = toCompositeOperation(layer.blend)
             ctx.drawImage(layerCanvas.element, 0, 0)
@@ -973,6 +1017,122 @@ function StudioWorkspace() {
     })
   }
 
+  /** 選んでいる描画レイヤーの写真 */
+  const drawingImages =
+    selected?.kind === "drawing" ? (selected.images ?? []) : []
+  const selectedImage =
+    drawingImages.find((image) => image.id === selectedImageId) ?? null
+
+  /** 選んでいる描画レイヤーの写真を変える（無ければ何もしない） */
+  const changeDrawingImages = (
+    change: (images: StudioDrawingImage[]) => StudioDrawingImage[],
+    options?: { mergeKey?: string },
+  ) => {
+    update((current) => {
+      const target = findLayer(current, current.selectedId)
+      if (target?.kind !== "drawing") return current
+      return updateLayer(current, target.id, (layer) =>
+        layer.kind === "drawing"
+          ? { ...layer, images: change(layer.images ?? []) }
+          : layer,
+      )
+    }, options)
+  }
+
+  const patchImage = (image: StudioDrawingImage, isDrag = false) =>
+    changeDrawingImages(
+      (images) => images.map((item) => (item.id === image.id ? image : item)),
+      isDrag ? { mergeKey: `drawing-image-${image.id}` } : undefined,
+    )
+
+  const insertDrawingImage = async (file: File) => {
+    if (!file.type.startsWith("image/")) return
+    const target = findLayer(scene, scene.selectedId)
+    if (
+      target?.kind === "drawing" &&
+      (target.images?.length ?? 0) >= maxDrawingImages
+    ) {
+      toast(
+        t`1 つの描画レイヤーに入れられる写真は ${maxDrawingImages} 枚までです`,
+      )
+      return
+    }
+    try {
+      const read = await readDrawingImage(file)
+      const image = createDrawingImage({
+        src: read.src,
+        naturalWidth: read.width,
+        naturalHeight: read.height,
+        frameWidth: frame.width,
+        frameHeight: frame.height,
+        index: target?.kind === "drawing" ? (target.images?.length ?? 0) : 0,
+      })
+      update((current) => {
+        const layer = findLayer(current, current.selectedId)
+        if (layer?.kind === "drawing" && !layer.isLocked) {
+          return updateLayer(current, layer.id, (item) =>
+            item.kind === "drawing"
+              ? { ...item, images: [...(item.images ?? []), image] }
+              : item,
+          )
+        }
+        const created = createDrawingLayer({
+          name: `${t`描画`} ${current.layers.filter((item) => item.kind === "drawing").length + 1}`,
+          camera: current.camera,
+        })
+        return addLayer(current, { ...created, images: [image] })
+      })
+      setSelectedImageId(image.id)
+      setTool("select")
+    } catch {
+      toast(t`画像を読み込めませんでした`)
+    }
+  }
+
+  const deleteDrawingImage = (id: string) => {
+    changeDrawingImages((images) => images.filter((item) => item.id !== id))
+    setSelectedImageId(null)
+  }
+
+  const duplicateDrawingImage = (id: string) => {
+    const source = drawingImages.find((item) => item.id === id)
+    if (source === undefined || drawingImages.length >= maxDrawingImages) return
+    const copy = {
+      ...source,
+      id: createStudioId("image"),
+      x: Math.min(1, source.x + 0.04),
+      y: Math.min(1, source.y + 0.04),
+    }
+    changeDrawingImages((images) => [...images, copy])
+    setSelectedImageId(copy.id)
+  }
+
+  const reorderDrawingImage = (id: string, to: "front" | "back") =>
+    changeDrawingImages((images) => reorderImage(images, id, to))
+
+  // 貼り付け（Ctrl/Cmd+V）と、画面へのドラッグ&ドロップで写真を入れる
+  const insertDrawingImageRef = useRef(insertDrawingImage)
+  insertDrawingImageRef.current = insertDrawingImage
+  useEffect(() => {
+    const onPaste = (event: ClipboardEvent) => {
+      const target = event.target
+      if (
+        target instanceof HTMLElement &&
+        (target.isContentEditable || /^(INPUT|TEXTAREA)$/.test(target.tagName))
+      ) {
+        return
+      }
+      const file = [...(event.clipboardData?.files ?? [])].find((item) =>
+        item.type.startsWith("image/"),
+      )
+      if (file === undefined) return
+      event.preventDefault()
+      void insertDrawingImageRef.current(file)
+    }
+    window.addEventListener("paste", onPaste)
+    return () => window.removeEventListener("paste", onPaste)
+  }, [])
+
   const changeTool = (next: StudioTool) => {
     setTool(next)
     if (next === "pose") {
@@ -1058,8 +1218,7 @@ function StudioWorkspace() {
   useEffect(() => {
     if (pairState === null) return
     const ids = new Set(scene.layers.map((layer) => layer.id))
-    if (!ids.has(pairState.firstId) || !ids.has(pairState.secondId))
-      clearPair()
+    if (!ids.has(pairState.firstId) || !ids.has(pairState.secondId)) clearPair()
   }, [scene.layers, pairState])
 
   const fitCamera = () => {
@@ -1096,7 +1255,11 @@ function StudioWorkspace() {
         else undo()
         return
       }
-      if (!isMod && event.key.toLowerCase() === "h" && selected?.kind === "person") {
+      if (
+        !isMod &&
+        event.key.toLowerCase() === "h" &&
+        selected?.kind === "person"
+      ) {
         event.preventDefault()
         if (isDesktop) setSection("detail")
         else {
@@ -1148,7 +1311,10 @@ function StudioWorkspace() {
       if (detail?.nanoids?.length) {
         setRequestedAt(Date.now())
         toast(t`生成を始めます`, {
-          action: { label: t`履歴を見る`, onClick: () => setIsHistoryOpen(true) },
+          action: {
+            label: t`履歴を見る`,
+            onClick: () => setIsHistoryOpen(true),
+          },
         })
       }
       const capture = captureRef.current
@@ -1175,7 +1341,9 @@ function StudioWorkspace() {
       const record = await getStudioTaskScene(nanoid)
       let restored: StudioScene | null = null
       try {
-        restored = record ? parseStudioScene(JSON.parse(record.sceneJson)) : null
+        restored = record
+          ? parseStudioScene(JSON.parse(record.sceneJson))
+          : null
       } catch {
         restored = null
       }
@@ -1203,7 +1371,9 @@ function StudioWorkspace() {
       return
     }
     if (authContext.isLoading) {
-      toast(t`ログインの状態を確認しています。少し待ってからもう一度押してください`)
+      toast(
+        t`ログインの状態を確認しています。少し待ってからもう一度押してください`,
+      )
       return
     }
     if (loadingCount > 0) {
@@ -1321,7 +1491,9 @@ function StudioWorkspace() {
     context.updatePrompt(prompt)
     // 日本語の文章（シーン・補足）があるときは、生成画面の「日本語で生成」と同じ仕組み（サーバー側で英語タグに変換）を使う
     if (
-      /[^\u0000-\u007f]/.test(`${scene.sceneText ?? ""}${scene.noteText ?? ""}`) &&
+      /[^\u0000-\u007f]/.test(
+        `${scene.sceneText ?? ""}${scene.noteText ?? ""}`,
+      ) &&
       context.config.languageUsedForPrompt !== "jp"
     ) {
       context.changeLanguageUsedForPrompt("jp")
@@ -1466,7 +1638,9 @@ function StudioWorkspace() {
         const nextPair =
           one && two
             ? {
-                x: Math.round((Math.min(one.x0, two.x0) + Math.max(one.x1, two.x1)) / 2),
+                x: Math.round(
+                  (Math.min(one.x0, two.x0) + Math.max(one.x1, two.x1)) / 2,
+                ),
                 y: Math.round(Math.min(one.y0, two.y0)),
               }
             : null
@@ -1688,6 +1862,15 @@ function StudioWorkspace() {
       onChangePenWidth={setPenWidth}
       onAddDrawing={addDrawing}
       onPickBackground={pickBackground}
+      onInsertImage={insertDrawingImage}
+      images={drawingImages}
+      frameAspect={frame.width / Math.max(1, frame.height)}
+      selectedImage={selectedImage}
+      onSelectImage={setSelectedImageId}
+      onChangeImage={(image) => patchImage(image, true)}
+      onDeleteImage={deleteDrawingImage}
+      onDuplicateImage={duplicateDrawingImage}
+      onReorderImage={reorderDrawingImage}
     />
   )
 
@@ -1751,7 +1934,22 @@ function StudioWorkspace() {
   }
 
   const viewport = (
-    <div className="absolute inset-0 overflow-hidden bg-[#1b1d24]">
+    <div
+      className="absolute inset-0 overflow-hidden bg-[#1b1d24]"
+      onDragOver={(event) => {
+        if ([...event.dataTransfer.types].includes("Files")) {
+          event.preventDefault()
+        }
+      }}
+      onDrop={(event) => {
+        const file = [...event.dataTransfer.files].find((item) =>
+          item.type.startsWith("image/"),
+        )
+        if (file === undefined) return
+        event.preventDefault()
+        void insertDrawingImage(file)
+      }}
+    >
       {/* 背景（色・画像）は 3D の画面の後ろ */}
       {background?.kind === "background" &&
         background.isVisible &&
@@ -1819,6 +2017,15 @@ function StudioWorkspace() {
           boxShadow: "0 0 0 9999px rgba(10, 12, 18, 0.3)",
         }}
       />
+      {!isDrawingTool && selected?.kind === "drawing" && !selected.isLocked && (
+        <StudioDrawingImages
+          frame={frame}
+          images={drawingImages}
+          selectedId={selectedImageId}
+          onSelect={setSelectedImageId}
+          onChange={(image) => patchImage(image, true)}
+        />
+      )}
       {isDrawingTool && (
         <StudioDrawingInput
           frame={frame}
@@ -1857,7 +2064,10 @@ function StudioWorkspace() {
           style={
             isDesktop && pairAnchor !== null
               ? {
-                  left: Math.min(Math.max(pairAnchor.x, 90), (anchor?.width ?? 9999) - 90),
+                  left: Math.min(
+                    Math.max(pairAnchor.x, 90),
+                    (anchor?.width ?? 9999) - 90,
+                  ),
                   top: Math.max(52, pairAnchor.y - 48),
                 }
               : { left: "50%", top: "7.5rem" }
@@ -1891,7 +2101,9 @@ function StudioWorkspace() {
           bounds={anchor}
           isCompact={!isDesktop}
           name={selected.name}
-          onOpenHands={selected.kind === "person" ? openHandsFromBar : undefined}
+          onOpenHands={
+            selected.kind === "person" ? openHandsFromBar : undefined
+          }
           onOpenDetail={openDetail}
           onDeselect={() => select(null)}
           onSwapPair={
@@ -2040,13 +2252,14 @@ function StudioWorkspace() {
       drawCover(ctx, await loadImage(bg.imageDataUrl), width, height)
       ctx.globalAlpha = 1
     }
+    await preloadDrawingImages([...drawings.below, ...drawings.above])
     const drawLayer = (layer: (typeof drawings.above)[number]) => {
       const layerCanvas = document.createElement("canvas")
       layerCanvas.width = width
       layerCanvas.height = height
       const layerCtx = layerCanvas.getContext("2d")
       if (layerCtx === null) return
-      drawStrokes(layerCtx, width, height, layer.strokes)
+      drawDrawingLayer(layerCtx, width, height, layer)
       ctx.globalAlpha = layer.opacity
       ctx.globalCompositeOperation = toCompositeOperation(layer.blend)
       ctx.drawImage(layerCanvas, 0, 0)
@@ -2091,7 +2304,9 @@ function StudioWorkspace() {
       <Dialog open={isLoginOpen} onOpenChange={setIsLoginOpen}>
         <DialogContent data-testid="studio-login-dialog">
           <DialogHeader>
-            <DialogTitle>{t({ message: `ログイン`, context: "Login" })}</DialogTitle>
+            <DialogTitle>
+              {t({ message: `ログイン`, context: "Login" })}
+            </DialogTitle>
             <DialogDescription>
               {t`絵を作るにはログインが必要です。今の構図はこのブラウザに保存してあるので、ログインしたあとも同じ構図で続けられます。`}
             </DialogDescription>
@@ -2409,7 +2624,8 @@ function StudioWorkspace() {
         <div
           className={cn(
             "flex w-full justify-center transition-all duration-150 max-md:pl-14",
-            selected !== null && "pointer-events-none h-0 overflow-hidden opacity-0",
+            selected !== null &&
+              "pointer-events-none h-0 overflow-hidden opacity-0",
           )}
         >
           <StudioProgressBadge

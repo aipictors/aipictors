@@ -2890,6 +2890,7 @@ msgstr "어떤 점인가요?"
 #: app/routes/($lang)._main.stickers._index/components/sticker-toolbar.tsx
 #: app/routes/($lang).generation_.studio/components/studio-floating-toolbar.tsx
 #: app/routes/($lang).generation_.studio/components/studio-layer-panel.tsx
+#: app/routes/($lang).generation_.studio/components/studio-side-nav.tsx
 msgid "複製"
 msgstr "복제"
 
@@ -7772,6 +7773,10 @@ msgstr "좋아요와 댓글로 교류해 보세요"
 msgid "ぴくたーちゃんのプロフィール・3D モデル・イラスト用の素材はこちら"
 msgstr "Pictor-chan의 프로필, 3D 모델, 창작 소재"
 
+#: app/routes/($lang).generation_.studio/components/studio-side-nav.tsx
+msgid "写真は画面にドラッグしたり、貼り付け（Ctrl/Cmd+V）でも入れられます。入れた写真は 3D の画面の見本・サムネイルに重なります（生成には線・骨格・奥行きと同じく、今は写真そのものは送りません）。他の人が撮った写真・実在の人物の写真は、権利や肖像に気をつけてください"
+msgstr "사진은 화면으로 드래그하거나 붙여넣기(Ctrl/Cmd+V)하여 추가할 수 있습니다. 추가된 사진은 3D 화면의 견본이나 썸네일 위에 겹쳐 표시됩니다(생성 시에는 선, 골격, 깊이와 마찬가지로 현재 사진 자체는 전송되지 않습니다). 다른 사람이 찍은 사진이나 실존 인물의 사진은 저작권 및 초상권을 주의해 주시기 바랍니다."
+
 #: app/routes/($lang).requests.$request/route.tsx
 msgid "手数料（10%）"
 msgstr "수수료(10%)"
@@ -8013,6 +8018,10 @@ msgstr "팔로우 중·즐겨찾기한 시리즈를 보려면 로그인이 필�
 #: app/routes/($lang)._main.plus._index/components/plus-faq.tsx
 msgid "生成の順番はプランで変わりますか？"
 msgstr "플랜에 따라 생성 대기 순서가 달라지나요?"
+
+#: app/routes/($lang).generation_.studio/components/studio-side-nav.tsx
+msgid "背面へ"
+msgstr "뒤로 보내기"
 
 #: app/routes/($lang).generation._index/components/config-view/generation-styles-section.tsx
 msgid "テイスト・構図"
@@ -8491,6 +8500,7 @@ msgstr "빈 줄 좁히기"
 #: app/routes/($lang).generation_.studio/components/studio-layer-panel.tsx
 #: app/routes/($lang).generation_.studio/components/studio-page.tsx
 #: app/routes/($lang).generation_.studio/components/studio-scene-menu.tsx
+#: app/routes/($lang).generation_.studio/components/studio-side-nav.tsx
 #: app/routes/($lang).generation._index/components/config-view/generation-config-delete-memo-confirm-dialog.tsx
 #: app/routes/($lang).generation._index/components/generation-task-delete-confirm-dialog.tsx
 #: app/routes/($lang).generation._index/components/generation-task-delete-memo-confirm-dialog.tsx
@@ -13665,6 +13675,10 @@ msgstr "1. 캐릭터 배치"
 msgid "Aipictors は、AIイラストを投稿したり、ブラウザだけで生成したりできるサイトです。登録は無料で、コインは画像の生成に使えます。"
 msgstr "Aipictors는 AI 일러스트를 게시하고 브라우저에서 바로 이미지를 생성할 수 있는 사이트예요. 가입은 무료이며, 코인은 이미지 생성에 사용돼요."
 
+#: app/routes/($lang).generation_.studio/components/studio-side-nav.tsx
+msgid "選んでいる写真"
+msgstr "선택한 사진"
+
 #: app/routes/($lang)._main._index/components/home-navigation-sections.tsx
 #: app/routes/($lang).generation._index/components/generation-view/generation-side-nav.tsx
 msgctxt "Generate"
@@ -18722,6 +18736,10 @@ msgstr "북마크 적은 순"
 msgid "フリーコイン減少"
 msgstr "무료 코인 차감"
 
+#: app/routes/($lang).generation_.studio/components/studio-side-nav.tsx
+msgid "前面へ"
+msgstr "앞으로 가져오기"
+
 #: app/routes/($lang)._main.new.image/components/post-form-item-caption-position.tsx
 msgid "キャプションを本文の前に表示する"
 msgstr "캡션을 본문 앞에 표시"
@@ -19838,6 +19856,10 @@ msgstr "AI 일러스트 이벤트"
 #: app/routes/($lang).settings.profile/components/setting-profile-form.tsx
 msgid "プロフィールを更新しました。"
 msgstr "프로필을 업데이트했어요."
+
+#: app/routes/($lang).generation_.studio/components/studio-page.tsx
+msgid "1 つの描画レイヤーに入れられる写真は {maxDrawingImages} 枚までです"
+msgstr "하나의 그리기 레이어에 넣을 수 있는 사진은 최대 {maxDrawingImages}장까지입니다."
 
 #: app/components/requests/requests-hub-nav.tsx
 #: app/components/requests/user-request-plans-section.tsx
@@ -23661,6 +23683,7 @@ msgstr "현재 초대 보너스는 받을 수 없어요. 가입은 지금처럼 
 msgid "お断りの理由（任意・依頼者に表示されます）"
 msgstr "거절 사유(선택·의뢰자에게 표시돼요)"
 
+#: app/routes/($lang).generation_.studio/components/studio-side-nav.tsx
 #: app/routes/($lang).generation._index/components/config-view/generation-config-custom-size.tsx
 msgid "幅"
 msgstr "너비"
@@ -26255,6 +26278,10 @@ msgstr "4년간 만든 것들"
 msgid "関連タグの正確な付与"
 msgstr "관련 태그를 정확하게 달기"
 
+#: app/routes/($lang).generation_.studio/components/studio-side-nav.tsx
+msgid "写真"
+msgstr "사진"
+
 #: app/components/gacha/gacha-performance.tsx
 msgid "ガチャのページに獲得者として名前が載ります"
 msgstr "가챠 페이지에 획득자로 이름이 등록돼요."
@@ -27469,6 +27496,10 @@ msgstr "러프 그림"
 msgid "年払いなら月あたり "
 msgstr "연간 결제 시 월 "
 
+#: app/routes/($lang).generation_.studio/components/studio-side-nav.tsx
+msgid "角度"
+msgstr "각도"
+
 #: app/components/gacha/gacha-achievements.ts
 msgid "ガチャの景品を半分そろえる"
 msgstr "가챠 경품을 절반 모으기"
@@ -28659,6 +28690,10 @@ msgctxt "gacha-prize"
 msgid "青と紫のあじさいと、きらめく雨つぶ"
 msgstr "파란색과 보라색 수국, 그리고 반짝이는 빗방울"
 
+#: app/routes/($lang).generation_.studio/components/studio-side-nav.tsx
+msgid "写真を入れる"
+msgstr "사진 추가"
+
 #: app/components/gacha/gacha-achievements.ts
 msgid "金色の輝き"
 msgstr "황금빛 광채"
@@ -29374,6 +29409,7 @@ msgstr "다이아몬드를 깔아놓은 백금 이중 고리와, 꼭대기에서
 msgid "Aipictors のマスコット「ぴくたーちゃん」が走る、3D のランゲームです。ジャンプで障害物をよけてコインを集め、全 15 ステージを走りぬけよう。"
 msgstr "Aipictors 마스코트 Pictor-chan이 달리는 3D 런 게임. 점프로 장애물을 피하고 코인을 모으며 총 15개 스테이지를 달려 보세요."
 
+#: app/routes/($lang).generation_.studio/components/studio-side-nav.tsx
 #: app/routes/($lang).generation._index/components/config-view/generation-config-custom-size.tsx
 msgid "高さ"
 msgstr "높이"
@@ -31818,6 +31854,7 @@ msgid "ポーズ（人物）"
 msgstr "포즈(인물)"
 
 #: app/routes/($lang).generation_.studio/components/studio-layer-detail.tsx
+#: app/routes/($lang).generation_.studio/components/studio-side-nav.tsx
 msgid "不透明度"
 msgstr "불투명도"
 

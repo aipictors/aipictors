@@ -2896,6 +2896,7 @@ msgstr "What exactly?"
 #: app/routes/($lang)._main.stickers._index/components/sticker-toolbar.tsx
 #: app/routes/($lang).generation_.studio/components/studio-floating-toolbar.tsx
 #: app/routes/($lang).generation_.studio/components/studio-layer-panel.tsx
+#: app/routes/($lang).generation_.studio/components/studio-side-nav.tsx
 msgid "複製"
 msgstr "Duplicate"
 
@@ -7778,6 +7779,10 @@ msgstr "Say hi with likes and comments"
 msgid "ぴくたーちゃんのプロフィール・3D モデル・イラスト用の素材はこちら"
 msgstr "Pictor-chan's profile, 3D model and creative assets"
 
+#: app/routes/($lang).generation_.studio/components/studio-side-nav.tsx
+msgid "写真は画面にドラッグしたり、貼り付け（Ctrl/Cmd+V）でも入れられます。入れた写真は 3D の画面の見本・サムネイルに重なります（生成には線・骨格・奥行きと同じく、今は写真そのものは送りません）。他の人が撮った写真・実在の人物の写真は、権利や肖像に気をつけてください"
+msgstr "You can add photos by dragging them onto the screen or pasting them (Ctrl/Cmd+V). Added photos will overlay the 3D screen preview/thumbnail (like lines, skeletons, and depth, the photo itself is not currently sent for generation). Please be mindful of rights and portrait rights when using photos taken by others or of real people."
+
 #: app/routes/($lang).requests.$request/route.tsx
 msgid "手数料（10%）"
 msgstr "Fee (10%)"
@@ -8019,6 +8024,10 @@ msgstr "Log in to view followed or favorited series."
 #: app/routes/($lang)._main.plus._index/components/plus-faq.tsx
 msgid "生成の順番はプランで変わりますか？"
 msgstr "Does my plan change my place in the queue?"
+
+#: app/routes/($lang).generation_.studio/components/studio-side-nav.tsx
+msgid "背面へ"
+msgstr "Move to back"
 
 #: app/routes/($lang).generation._index/components/config-view/generation-styles-section.tsx
 msgid "テイスト・構図"
@@ -8497,6 +8506,7 @@ msgstr "Compact blank lines"
 #: app/routes/($lang).generation_.studio/components/studio-layer-panel.tsx
 #: app/routes/($lang).generation_.studio/components/studio-page.tsx
 #: app/routes/($lang).generation_.studio/components/studio-scene-menu.tsx
+#: app/routes/($lang).generation_.studio/components/studio-side-nav.tsx
 #: app/routes/($lang).generation._index/components/config-view/generation-config-delete-memo-confirm-dialog.tsx
 #: app/routes/($lang).generation._index/components/generation-task-delete-confirm-dialog.tsx
 #: app/routes/($lang).generation._index/components/generation-task-delete-memo-confirm-dialog.tsx
@@ -13671,6 +13681,10 @@ msgstr "1. Place character"
 msgid "Aipictors は、AIイラストを投稿したり、ブラウザだけで生成したりできるサイトです。登録は無料で、コインは画像の生成に使えます。"
 msgstr "Aipictors is a community for posting AI art and generating images right in your browser. Signing up is free, and coins are used for image generation."
 
+#: app/routes/($lang).generation_.studio/components/studio-side-nav.tsx
+msgid "選んでいる写真"
+msgstr "Selected photo"
+
 #: app/routes/($lang)._main._index/components/home-navigation-sections.tsx
 #: app/routes/($lang).generation._index/components/generation-view/generation-side-nav.tsx
 msgctxt "Generate"
@@ -18728,6 +18742,10 @@ msgstr "Fewest bookmarks"
 msgid "フリーコイン減少"
 msgstr "Free coins reduced"
 
+#: app/routes/($lang).generation_.studio/components/studio-side-nav.tsx
+msgid "前面へ"
+msgstr "Move to front"
+
 #: app/routes/($lang)._main.new.image/components/post-form-item-caption-position.tsx
 msgid "キャプションを本文の前に表示する"
 msgstr "Show the caption before the text"
@@ -19844,6 +19862,10 @@ msgstr "AI art event"
 #: app/routes/($lang).settings.profile/components/setting-profile-form.tsx
 msgid "プロフィールを更新しました。"
 msgstr "Profile updated."
+
+#: app/routes/($lang).generation_.studio/components/studio-page.tsx
+msgid "1 つの描画レイヤーに入れられる写真は {maxDrawingImages} 枚までです"
+msgstr "You can add up to {maxDrawingImages} photos per drawing layer."
 
 #: app/components/requests/requests-hub-nav.tsx
 #: app/components/requests/user-request-plans-section.tsx
@@ -23667,6 +23689,7 @@ msgstr "The invite bonus isn't available right now. You can still sign up for fr
 msgid "お断りの理由（任意・依頼者に表示されます）"
 msgstr "Reason for declining (optional, shown to the requester)"
 
+#: app/routes/($lang).generation_.studio/components/studio-side-nav.tsx
 #: app/routes/($lang).generation._index/components/config-view/generation-config-custom-size.tsx
 msgid "幅"
 msgstr "Width"
@@ -26261,6 +26284,10 @@ msgstr "Four years in numbers"
 msgid "関連タグの正確な付与"
 msgstr "Accurate relevant tags"
 
+#: app/routes/($lang).generation_.studio/components/studio-side-nav.tsx
+msgid "写真"
+msgstr "Photo"
+
 #: app/components/gacha/gacha-performance.tsx
 msgid "ガチャのページに獲得者として名前が載ります"
 msgstr "Your name will appear as a winner on the gacha page"
@@ -27475,6 +27502,10 @@ msgstr "Scribble"
 msgid "年払いなら月あたり "
 msgstr "Yearly: "
 
+#: app/routes/($lang).generation_.studio/components/studio-side-nav.tsx
+msgid "角度"
+msgstr "Angle"
+
 #: app/components/gacha/gacha-achievements.ts
 msgid "ガチャの景品を半分そろえる"
 msgstr "Collect half of the gacha prizes"
@@ -28665,6 +28696,10 @@ msgctxt "gacha-prize"
 msgid "青と紫のあじさいと、きらめく雨つぶ"
 msgstr "Blue and purple hydrangeas with sparkling raindrops"
 
+#: app/routes/($lang).generation_.studio/components/studio-side-nav.tsx
+msgid "写真を入れる"
+msgstr "Add photo"
+
 #: app/components/gacha/gacha-achievements.ts
 msgid "金色の輝き"
 msgstr "Golden Glow"
@@ -29380,6 +29415,7 @@ msgstr "Double platinum ring paved with diamonds and a spinning platinum eight-p
 msgid "Aipictors のマスコット「ぴくたーちゃん」が走る、3D のランゲームです。ジャンプで障害物をよけてコインを集め、全 15 ステージを走りぬけよう。"
 msgstr "A 3D endless runner starring Pictor-chan, the Aipictors mascot. Jump over obstacles, collect coins and run through all 15 stages."
 
+#: app/routes/($lang).generation_.studio/components/studio-side-nav.tsx
 #: app/routes/($lang).generation._index/components/config-view/generation-config-custom-size.tsx
 msgid "高さ"
 msgstr "Height"
@@ -31824,6 +31860,7 @@ msgid "ポーズ（人物）"
 msgstr "Pose (person)"
 
 #: app/routes/($lang).generation_.studio/components/studio-layer-detail.tsx
+#: app/routes/($lang).generation_.studio/components/studio-side-nav.tsx
 msgid "不透明度"
 msgstr "Opacity"
 

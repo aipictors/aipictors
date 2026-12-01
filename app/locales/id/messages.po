@@ -2890,6 +2890,7 @@ msgstr "Bagian mana tepatnya?"
 #: app/routes/($lang)._main.stickers._index/components/sticker-toolbar.tsx
 #: app/routes/($lang).generation_.studio/components/studio-floating-toolbar.tsx
 #: app/routes/($lang).generation_.studio/components/studio-layer-panel.tsx
+#: app/routes/($lang).generation_.studio/components/studio-side-nav.tsx
 msgid "複製"
 msgstr "Duplikat"
 
@@ -7773,6 +7774,10 @@ msgstr "Mari berinteraksi lewat suka dan komentar"
 msgid "ぴくたーちゃんのプロフィール・3D モデル・イラスト用の素材はこちら"
 msgstr "Profil Pictor-chan, model 3D, dan materi ilustrasi ada di sini"
 
+#: app/routes/($lang).generation_.studio/components/studio-side-nav.tsx
+msgid "写真は画面にドラッグしたり、貼り付け（Ctrl/Cmd+V）でも入れられます。入れた写真は 3D の画面の見本・サムネイルに重なります（生成には線・骨格・奥行きと同じく、今は写真そのものは送りません）。他の人が撮った写真・実在の人物の写真は、権利や肖像に気をつけてください"
+msgstr "Anda bisa menambahkan foto dengan menyeretnya ke layar atau menempelnya (Ctrl/Cmd+V). Foto yang ditambahkan akan menutupi pratinjau/thumbnail layar 3D (seperti halnya garis, kerangka, dan kedalaman, foto itu sendiri saat ini tidak dikirim untuk proses pembuatan). Harap perhatikan hak cipta dan hak potret saat menggunakan foto orang lain atau foto orang nyata."
+
 #: app/routes/($lang).requests.$request/route.tsx
 msgid "手数料（10%）"
 msgstr "Biaya (10%)"
@@ -8014,6 +8019,10 @@ msgstr "Anda perlu masuk untuk melihat seri yang diikuti atau difavoritkan."
 #: app/routes/($lang)._main.plus._index/components/plus-faq.tsx
 msgid "生成の順番はプランで変わりますか？"
 msgstr "Apakah paket mengubah antrean pembuatan?"
+
+#: app/routes/($lang).generation_.studio/components/studio-side-nav.tsx
+msgid "背面へ"
+msgstr "Pindahkan ke belakang"
 
 #: app/routes/($lang).generation._index/components/config-view/generation-styles-section.tsx
 msgid "テイスト・構図"
@@ -8492,6 +8501,7 @@ msgstr "Rapatkan baris kosong"
 #: app/routes/($lang).generation_.studio/components/studio-layer-panel.tsx
 #: app/routes/($lang).generation_.studio/components/studio-page.tsx
 #: app/routes/($lang).generation_.studio/components/studio-scene-menu.tsx
+#: app/routes/($lang).generation_.studio/components/studio-side-nav.tsx
 #: app/routes/($lang).generation._index/components/config-view/generation-config-delete-memo-confirm-dialog.tsx
 #: app/routes/($lang).generation._index/components/generation-task-delete-confirm-dialog.tsx
 #: app/routes/($lang).generation._index/components/generation-task-delete-memo-confirm-dialog.tsx
@@ -13666,6 +13676,10 @@ msgstr "1. Letakkan karakter"
 msgid "Aipictors は、AIイラストを投稿したり、ブラウザだけで生成したりできるサイトです。登録は無料で、コインは画像の生成に使えます。"
 msgstr "Aipictors adalah situs tempat Anda dapat memposting ilustrasi AI dan membuatnya langsung di peramban. Pendaftaran gratis, dan koin dapat digunakan untuk pembuatan gambar."
 
+#: app/routes/($lang).generation_.studio/components/studio-side-nav.tsx
+msgid "選んでいる写真"
+msgstr "Foto terpilih"
+
 #: app/routes/($lang)._main._index/components/home-navigation-sections.tsx
 #: app/routes/($lang).generation._index/components/generation-view/generation-side-nav.tsx
 msgctxt "Generate"
@@ -18724,6 +18738,10 @@ msgstr "Markah paling sedikit"
 msgid "フリーコイン減少"
 msgstr "Koin gratis berkurang"
 
+#: app/routes/($lang).generation_.studio/components/studio-side-nav.tsx
+msgid "前面へ"
+msgstr "Pindahkan ke depan"
+
 #: app/routes/($lang)._main.new.image/components/post-form-item-caption-position.tsx
 msgid "キャプションを本文の前に表示する"
 msgstr "Tampilkan keterangan sebelum teks"
@@ -19840,6 +19858,10 @@ msgstr "Event ilustrasi AI"
 #: app/routes/($lang).settings.profile/components/setting-profile-form.tsx
 msgid "プロフィールを更新しました。"
 msgstr "Profil diperbarui."
+
+#: app/routes/($lang).generation_.studio/components/studio-page.tsx
+msgid "1 つの描画レイヤーに入れられる写真は {maxDrawingImages} 枚までです"
+msgstr "Anda bisa menambahkan hingga {maxDrawingImages} foto per lapisan gambar"
 
 #: app/components/requests/requests-hub-nav.tsx
 #: app/components/requests/user-request-plans-section.tsx
@@ -23663,6 +23685,7 @@ msgstr "Bonus undangan saat ini tidak tersedia. Anda tetap dapat mendaftar secar
 msgid "お断りの理由（任意・依頼者に表示されます）"
 msgstr "Alasan penolakan (opsional, ditampilkan kepada pemesan)"
 
+#: app/routes/($lang).generation_.studio/components/studio-side-nav.tsx
 #: app/routes/($lang).generation._index/components/config-view/generation-config-custom-size.tsx
 msgid "幅"
 msgstr "Lebar"
@@ -26257,6 +26280,10 @@ msgstr "Empat tahun dalam angka"
 msgid "関連タグの正確な付与"
 msgstr "Pemberian tag relevan yang akurat"
 
+#: app/routes/($lang).generation_.studio/components/studio-side-nav.tsx
+msgid "写真"
+msgstr "Foto"
+
 #: app/components/gacha/gacha-performance.tsx
 msgid "ガチャのページに獲得者として名前が載ります"
 msgstr "Nama Anda akan tampil sebagai pemenang di halaman gacha"
@@ -27471,6 +27498,10 @@ msgstr "Sketsa kasar"
 msgid "年払いなら月あたり "
 msgstr "Jika tahunan, per bulan "
 
+#: app/routes/($lang).generation_.studio/components/studio-side-nav.tsx
+msgid "角度"
+msgstr "Sudut"
+
 #: app/components/gacha/gacha-achievements.ts
 msgid "ガチャの景品を半分そろえる"
 msgstr "Kumpulkan setengah hadiah gacha"
@@ -28661,6 +28692,10 @@ msgctxt "gacha-prize"
 msgid "青と紫のあじさいと、きらめく雨つぶ"
 msgstr "Hortensia biru dan ungu, dengan rintik hujan yang berkilau"
 
+#: app/routes/($lang).generation_.studio/components/studio-side-nav.tsx
+msgid "写真を入れる"
+msgstr "Tambahkan foto"
+
 #: app/components/gacha/gacha-achievements.ts
 msgid "金色の輝き"
 msgstr "Kilau Emas"
@@ -29376,6 +29411,7 @@ msgstr "Cincin platinum ganda bertahtakan berlian dan bintang platinum delapan s
 msgid "Aipictors のマスコット「ぴくたーちゃん」が走る、3D のランゲームです。ジャンプで障害物をよけてコインを集め、全 15 ステージを走りぬけよう。"
 msgstr "Gim lari 3D yang dibintangi Pictor-chan, maskot Aipictors. Lompat rintangan, kumpulkan koin, dan lari melewati 15 tahap."
 
+#: app/routes/($lang).generation_.studio/components/studio-side-nav.tsx
 #: app/routes/($lang).generation._index/components/config-view/generation-config-custom-size.tsx
 msgid "高さ"
 msgstr "Tinggi"
@@ -31820,6 +31856,7 @@ msgid "ポーズ（人物）"
 msgstr "Pose (orang)"
 
 #: app/routes/($lang).generation_.studio/components/studio-layer-detail.tsx
+#: app/routes/($lang).generation_.studio/components/studio-side-nav.tsx
 msgid "不透明度"
 msgstr "Opasitas"
 
