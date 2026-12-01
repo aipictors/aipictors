@@ -1,67 +1,144 @@
 import type { MessageDescriptor } from "@lingui/core"
 import { msg } from "@lingui/core/macro"
-import { splitPromptTags } from "~/routes/($lang).generation_.studio/utils/studio-generation"
 
 /**
- * 人物の「キャラ・表情（ワードで指定）」のおすすめ。
- * デッサン人形は目・髪が無いので、見た目は言葉でその人の範囲に入れる（押すとタグが入る）
+ * 人物の見た目・表情は言葉で指定する（人形に目・髪が無いので）。
+ * 言葉はその人の「割り当てるプロンプト」（layer.prompt → regionalPromptsJson）に入る
  */
-export type StudioWordChip = {
+
+/** 表情のアイコンの描き方（studio-expression-icon.tsx） */
+export type StudioFaceIcon = {
+  eyes: "open" | "smile" | "wink" | "half" | "closed" | "wide" | "angry" | "sad"
+  mouth: "smile" | "open" | "flat" | "frown" | "tongue" | "small" | "wave"
+  blush?: boolean
+  tears?: boolean
+  sweat?: boolean
+}
+
+export type StudioExpressionWord = {
   id: string
   label: MessageDescriptor
-  /** アイコン（絵文字） */
-  icon: string
-  tag: string
+  /** プロンプトに入れる言葉 */
+  tags: string
+  icon: StudioFaceIcon
 }
 
-export const studioExpressionChips: StudioWordChip[] = [
-  { id: "smile", label: msg`笑顔`, icon: "😊", tag: "smile" },
-  { id: "wink", label: msg`ウィンク`, icon: "😉", tag: "one eye closed" },
-  { id: "blush", label: msg`照れ`, icon: "😳", tag: "blush, embarrassed" },
-  { id: "surprised", label: msg`驚き`, icon: "😲", tag: "surprised, open mouth" },
-  { id: "jitome", label: msg`ジト目`, icon: "😑", tag: "jitome, half-closed eyes" },
-  { id: "troubled", label: msg`困り`, icon: "😟", tag: "troubled eyebrows, frown" },
-  { id: "angry", label: msg`怒り`, icon: "😠", tag: "angry, v-shaped eyebrows" },
-  { id: "tongue", label: msg`舌出し`, icon: "😛", tag: "tongue out" },
-  { id: "crying", label: msg`泣き`, icon: "😢", tag: "crying, tears" },
-  { id: "expressionless", label: msg`無表情`, icon: "😐", tag: "expressionless" },
+export const studioExpressionWords: StudioExpressionWord[] = [
+  {
+    id: "smile",
+    label: msg`笑顔`,
+    tags: "smile",
+    icon: { eyes: "smile", mouth: "smile" },
+  },
+  {
+    id: "wink",
+    label: msg`ウィンク`,
+    tags: "one eye closed, smile",
+    icon: { eyes: "wink", mouth: "smile" },
+  },
+  {
+    id: "blush",
+    label: msg`照れ`,
+    tags: "blush, embarrassed",
+    icon: { eyes: "open", mouth: "wave", blush: true },
+  },
+  {
+    id: "surprised",
+    label: msg`驚き`,
+    tags: "surprised, open mouth",
+    icon: { eyes: "wide", mouth: "open" },
+  },
+  {
+    id: "jitome",
+    label: msg`ジト目`,
+    tags: "half-closed eyes, jitome",
+    icon: { eyes: "half", mouth: "flat" },
+  },
+  {
+    id: "troubled",
+    label: msg`困り`,
+    tags: "troubled eyebrows, nervous smile",
+    icon: { eyes: "sad", mouth: "wave", sweat: true },
+  },
+  {
+    id: "angry",
+    label: msg`怒り`,
+    tags: "angry, frown",
+    icon: { eyes: "angry", mouth: "frown" },
+  },
+  {
+    id: "tongue",
+    label: msg`舌出し`,
+    tags: "tongue out, smile",
+    icon: { eyes: "wink", mouth: "tongue" },
+  },
+  {
+    id: "crying",
+    label: msg`泣き`,
+    tags: "crying, tears",
+    icon: { eyes: "closed", mouth: "frown", tears: true },
+  },
+  {
+    id: "expressionless",
+    label: msg`無表情`,
+    tags: "expressionless",
+    icon: { eyes: "open", mouth: "small" },
+  },
 ]
 
-export const studioLookChips: StudioWordChip[] = [
-  { id: "black-long", label: msg`黒髪ロング`, icon: "👩", tag: "black hair, long hair" },
-  { id: "silver-long", label: msg`銀髪ロング`, icon: "👱‍♀️", tag: "silver hair, long hair" },
-  { id: "blonde-twin", label: msg`金髪ツインテール`, icon: "👧", tag: "blonde hair, twintails" },
-  { id: "brown-bob", label: msg`茶髪ボブ`, icon: "🙂", tag: "brown hair, bob cut" },
-  { id: "pink-short", label: msg`ピンク髪ショート`, icon: "🌸", tag: "pink hair, short hair" },
-  { id: "black-short-boy", label: msg`黒髪短髪（男子）`, icon: "👦", tag: "black hair, short hair" },
-  { id: "uniform", label: msg`制服`, icon: "🎒", tag: "school uniform" },
-  { id: "casual", label: msg`私服`, icon: "👕", tag: "casual clothes" },
+/** 見た目の例（吹き出しのチップ・おまかせ。前の 5 つが髪、後ろが服） */
+export const studioLookWords: { label: MessageDescriptor; tags: string }[] = [
+  { label: msg`銀髪ロング`, tags: "silver hair, long hair" },
+  { label: msg`黒髪ボブ`, tags: "black hair, bob cut" },
+  { label: msg`金髪ツインテール`, tags: "blonde hair, twintails" },
+  { label: msg`茶髪ポニーテール`, tags: "brown hair, ponytail" },
+  { label: msg`ピンク髪ショート`, tags: "pink hair, short hair" },
+  { label: msg`制服`, tags: "school uniform" },
+  { label: msg`パーカー`, tags: "hoodie" },
+  { label: msg`ワンピース`, tags: "white dress" },
+  { label: msg`メイド服`, tags: "maid outfit" },
+  { label: msg`スーツ`, tags: "suit" },
 ]
 
-const toKeys = (text: string) =>
-  splitPromptTags(text).map((tag) => tag.toLowerCase())
+const splitWords = (text: string) =>
+  text
+    .split(/[,，、]/)
+    .map((item) => item.trim())
+    .filter((item) => item !== "")
 
-/** 言葉の中に、そのチップのタグが全部入っているか */
-export const hasWordChip = (prompt: string, chip: StudioWordChip) => {
-  const keys = new Set(toKeys(prompt))
-  return toKeys(chip.tag).every((tag) => keys.has(tag))
+/** 言葉がみんな入っているか */
+export const hasWords = (prompt: string, tags: string) => {
+  const items = splitWords(prompt)
+  return splitWords(tags).every((word) => items.includes(word))
 }
 
-/**
- * チップを入れる・外す。表情は 1 つだけにする（ほかの表情のタグは外す）
- */
-export const toggleWordChip = (
+/** プロンプト（「, 」区切り）に言葉を足す・外す */
+export const toggleWords = (prompt: string, tags: string): string => {
+  const items = splitWords(prompt)
+  const words = splitWords(tags)
+  const next = hasWords(prompt, tags)
+    ? items.filter((item) => !words.includes(item))
+    : [...items, ...words.filter((word) => !items.includes(word))]
+  return next.join(", ")
+}
+
+/** 表情の言葉を 1 つだけにする（ほかの表情の言葉を外してから足す） */
+export const setExpressionWords = (
   prompt: string,
-  chip: StudioWordChip,
-  group: StudioWordChip[],
+  expressionId: string | null,
 ): string => {
-  const isOn = hasWordChip(prompt, chip)
-  const isExclusive = !isOn && group === studioExpressionChips
-  const removing = new Set(
-    (isExclusive ? group : [chip]).flatMap((item) => toKeys(item.tag)),
+  const expressionTags = new Set(
+    studioExpressionWords.flatMap((item) => splitWords(item.tags)),
   )
-  const rest = splitPromptTags(prompt).filter(
-    (tag) => !removing.has(tag.toLowerCase()),
+  const items = splitWords(prompt).filter((item) => !expressionTags.has(item))
+  const next = studioExpressionWords.find((item) => item.id === expressionId)
+  return [...items, ...(next ? splitWords(next.tags) : [])].join(", ")
+}
+
+/** 今のプロンプトに入っている表情（言葉が多いものを先に見る: ウィンク = one eye closed, smile） */
+export const findExpressionWord = (prompt: string) => {
+  const sorted = [...studioExpressionWords].sort(
+    (a, b) => splitWords(b.tags).length - splitWords(a.tags).length,
   )
-  return (isOn ? rest : [...rest, ...splitPromptTags(chip.tag)]).join(", ")
+  return sorted.find((item) => hasWords(prompt, item.tags)) ?? null
 }

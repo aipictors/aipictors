@@ -1,6 +1,6 @@
 import type { MessageDescriptor } from "@lingui/core"
 import { useLingui } from "@lingui/react/macro"
-import { ArrowLeftIcon, Loader2Icon, SparklesIcon } from "lucide-react"
+import { Loader2Icon } from "lucide-react"
 import {
   useCallback,
   useContext,
@@ -52,7 +52,39 @@ import type {
   StudioFrameRect,
   StudioViewMode,
 } from "~/routes/($lang).generation_.studio/components/studio-engine.client"
-import { StudioGeneratePanel } from "~/routes/($lang).generation_.studio/components/studio-generate-panel"
+import {
+  AlertDialog,
+  AlertDialogAction,
+  AlertDialogCancel,
+  AlertDialogContent,
+  AlertDialogDescription,
+  AlertDialogFooter,
+  AlertDialogHeader,
+  AlertDialogTitle,
+} from "~/components/ui/alert-dialog"
+import {
+  Sheet,
+  SheetContent,
+  SheetHeader,
+  SheetTitle,
+} from "~/components/ui/sheet"
+import { StudioBottomBar } from "~/routes/($lang).generation_.studio/components/studio-bottom-bar"
+import {
+  type StudioGizmoTool,
+  StudioFloatingToolbar,
+} from "~/routes/($lang).generation_.studio/components/studio-floating-toolbar"
+import { StudioGuideMode } from "~/routes/($lang).generation_.studio/components/studio-guide-mode"
+import { StudioOnboarding } from "~/routes/($lang).generation_.studio/components/studio-onboarding"
+import { StudioPersonPanel } from "~/routes/($lang).generation_.studio/components/studio-person-panel"
+import { StudioRecentResults } from "~/routes/($lang).generation_.studio/components/studio-recent-results"
+import {
+  StudioDrawPanel,
+  type StudioSection,
+  StudioSettingsPanel,
+  StudioSideNav,
+  StudioSizePanel,
+} from "~/routes/($lang).generation_.studio/components/studio-side-nav"
+import { StudioTopBar } from "~/routes/($lang).generation_.studio/components/studio-top-bar"
 import { StudioLayerDetail } from "~/routes/($lang).generation_.studio/components/studio-layer-detail"
 import { StudioLayerPanel } from "~/routes/($lang).generation_.studio/components/studio-layer-panel"
 import {
@@ -60,7 +92,6 @@ import {
   type StudioSheetHeight,
   type StudioSheetTab,
 } from "~/routes/($lang).generation_.studio/components/studio-mobile-sheet"
-import { StudioModeTabs } from "~/routes/($lang).generation_.studio/components/studio-mode-tabs"
 import {
   StudioPreviewStrip,
   type StudioPreviews,
@@ -70,7 +101,6 @@ import { StudioShareDialog } from "~/routes/($lang).generation_.studio/component
 import { StudioSharedBrowser } from "~/routes/($lang).generation_.studio/components/studio-shared-browser"
 import {
   type StudioTool,
-  StudioToolbar,
   studioPenColors,
   studioPenWidths,
 } from "~/routes/($lang).generation_.studio/components/studio-toolbar"
@@ -84,6 +114,7 @@ import {
   createDefaultHair,
   createStandardBody,
   moveTuftPoint,
+  normalizeGuides,
   studioDollHeights,
 } from "~/routes/($lang).generation_.studio/utils/studio-doll-shape"
 import {
@@ -95,6 +126,9 @@ import {
   findGenerationPeople,
   findSceneTags,
   findStudioControlNetOutput,
+  findStudioGuideOutput,
+  isDepthLayer,
+  type StudioGuideMode as StudioGuideModeValue,
   toStudioPrompt,
 } from "~/routes/($lang).generation_.studio/utils/studio-generation"
 import {
@@ -125,10 +159,12 @@ import {
   type StudioCamera,
   type StudioCharacterId,
   type StudioLayer,
+  type StudioPersonLayer,
   type StudioScene,
   type StudioStroke,
   updateLayer,
 } from "~/routes/($lang).generation_.studio/utils/studio-state"
+import { createRandomScene } from "~/routes/($lang).generation_.studio/utils/studio-random"
 import {
   loadCurrentStudioScene,
   saveCurrentStudioScene,
@@ -255,10 +291,25 @@ function StudioWorkspace() {
   const [isEngineReady, setIsEngineReady] = useState(false)
   const [loadError, setLoadError] = useState(false)
   const [previews, setPreviews] = useState<StudioPreviews>(emptyPreviews)
-  const [sheetTab, setSheetTab] = useState<StudioSheetTab>("assets")
+  const [sheetTab, setSheetTab] = useState<StudioSheetTab>("character")
   const [sheetHeight, setSheetHeight] = useState<StudioSheetHeight>("collapsed")
-  const [pcLeftTab, setPcLeftTab] = useState<"assets" | "camera">("assets")
+  /** PC の左のメニューで開いている項目（null で閉じる） */
+  const [section, setSection] = useState<StudioSection | null>("character")
   const [weight, setWeight] = useLocalStorage("generation-studio-weight", 1)
+  const [guideMode, setGuideMode] = useLocalStorage<StudioGuideModeValue>(
+    "generation-studio-guide-mode",
+    "pose-depth",
+  )
+  const [isHistoryOpen, setIsHistoryOpen] = useState(false)
+  const [isRandomOpen, setIsRandomOpen] = useState(false)
+  /** 選んだ物の頭の上（浮かぶツールバー・吹き出しの位置） */
+  const [anchor, setAnchor] = useState<{
+    x: number
+    y: number
+    width: number
+    height: number
+  } | null>(null)
+  const anchorUpdateRef = useRef<() => void>(() => {})
   const [isGenerating, setIsGenerating] = useState(false)
   const [requestedAt, setRequestedAt] = useState<number | null>(null)
   /** 生成の設定を入れたあと、画面に反映されたら生成ボタンを押す */
@@ -446,6 +497,7 @@ function StudioWorkspace() {
           },
           onLoadingChange: setLoadingCount,
           onFrameChange: setFrame,
+          onRender: () => anchorUpdateRef.current(),
           onError: () => {
             if (errorShownRef.current) return
             errorShownRef.current = true
@@ -687,14 +739,18 @@ function StudioWorkspace() {
             ? {
                 height: studioDollHeights[characterId],
                 body: createStandardBody(),
-                hair: { ...createDefaultHair(), style: "bob" as const },
+                // 目・髪の無い人形（見た目は吹き出しの言葉で指定する）
+                hair: createDefaultHair(),
               }
             : {}),
         }),
       ),
     )
     setTool("translate")
-    if (!isDesktop) setSheetHeight("collapsed")
+    if (!isDesktop) {
+      setSheetTab("detail")
+      setSheetHeight("half")
+    }
   }
 
   const addObject = (objectId: string) => {
@@ -897,8 +953,13 @@ function StudioWorkspace() {
     )
     const angleTags = angle !== null ? findCameraAngleTags(angle) : []
 
+    const guide = findStudioGuideOutput({
+      output,
+      mode: guideMode,
+      hasDepthLayer: scene.layers.some(isDepthLayer),
+    })
     let image: string | null = null
-    if (output === "pose") {
+    if (guide.main === "pose") {
       image = engine.renderPoseImage(size.width, size.height)
       const depthImage = engine.renderDepthImage(size.width, size.height)
       context.changeControlNetModuleAndModelAndImage(
@@ -909,12 +970,13 @@ function StudioWorkspace() {
         findControlNet3dWeight("pose", context.config.modelType, weight),
         findControlNet3dGuidanceEnd("pose", context.config.modelType),
       )
-      // 骨格に奥行きを弱く添える（2 つ目の ControlNet）
-      setScene3dDepthGuide({
-        poseImageDataUrl: image,
-        depthImageDataUrl: depthImage,
-      })
-    } else if (output === "depth") {
+      // 骨格に奥行きを弱く添える（2 つ目の ControlNet。「ポーズだけ守る」では添えない）
+      setScene3dDepthGuide(
+        guide.withDepth
+          ? { poseImageDataUrl: image, depthImageDataUrl: depthImage }
+          : null,
+      )
+    } else if (guide.main === "depth") {
       image = engine.renderDepthImage(size.width, size.height)
       context.changeControlNetModuleAndModelAndImage(
         findControlNet3dModelName("depth", context.config.modelType),
@@ -993,30 +1055,155 @@ function StudioWorkspace() {
     submitTarget,
   ])
 
+  // ---------- おまかせ ----------
+
+  const applyRandom = () => {
+    const previousPrompt = context.config.promptText
+    const result = createRandomScene({ translate })
+    update(() => result.scene)
+    context.updatePrompt(result.prompt)
+    setIsRandomOpen(false)
+    setTool("translate")
+    toast(t`おまかせで構図を作りました`, {
+      action: {
+        label: t`元に戻す`,
+        onClick: () => {
+          undo()
+          context.updatePrompt(previousPrompt)
+        },
+      },
+    })
+  }
+
+  // ---------- 浮かぶツールバー ----------
+
+  const isFloatingVisible =
+    selected !== null &&
+    (selected.kind === "person" || selected.kind === "object") &&
+    !selected.isLocked &&
+    tool !== "pose" &&
+    tool !== "pen" &&
+    tool !== "eraser"
+
+  useEffect(() => {
+    anchorUpdateRef.current = () => {
+      const engine = engineRef.current
+      const container = containerRef.current
+      if (!isFloatingVisible || engine === null || container === null) {
+        setAnchor((current) => (current === null ? current : null))
+        return
+      }
+      const point = engine.findScreenAnchor(scene.selectedId ?? "")
+      if (point === null) {
+        setAnchor((current) => (current === null ? current : null))
+        return
+      }
+      const next = {
+        x: Math.round(point.x),
+        y: Math.round(point.y),
+        width: container.clientWidth,
+        height: container.clientHeight,
+      }
+      setAnchor((current) =>
+        current !== null &&
+        current.x === next.x &&
+        current.y === next.y &&
+        current.width === next.width &&
+        current.height === next.height
+          ? current
+          : next,
+      )
+    }
+    anchorUpdateRef.current()
+  })
+
+  // スマホ: 人物・物を選んだら設定のシートを開く。選択を外したら閉じる
+  const previousSelectedRef = useRef<string | null>(scene.selectedId)
+  useEffect(() => {
+    if (isDesktop) return
+    const previous = previousSelectedRef.current
+    previousSelectedRef.current = scene.selectedId
+    if (previous === scene.selectedId) return
+    if (scene.selectedId !== null && selected?.kind === "person") {
+      setSheetTab("detail")
+      if (sheetHeight === "collapsed") setSheetHeight("half")
+    } else if (scene.selectedId === null && sheetTab === "detail") {
+      setSheetTab("character")
+      setSheetHeight("collapsed")
+    }
+  }, [isDesktop, scene.selectedId, selected?.kind, sheetHeight, sheetTab])
+
   // ---------- 画面 ----------
 
-  const detail = selected ? (
+  const openDetail = () => {
+    if (isDesktop) return
+    setSheetTab("detail")
+    setSheetHeight("full")
+  }
+
+  const jointDetail = (layer: StudioLayer) => (
     <StudioLayerDetail
-      key={selected.id}
-      layer={selected}
-      onChange={(updater, mergeKey) =>
-        changeLayer(selected.id, updater, mergeKey)
-      }
+      key={`detail-${layer.id}`}
+      layer={layer}
+      onChange={(updater, mergeKey) => changeLayer(layer.id, updater, mergeKey)}
       isPoseTool={tool === "pose"}
-      onTogglePoseTool={() =>
-        changeTool(tool === "pose" ? "translate" : "pose")
-      }
+      onTogglePoseTool={() => changeTool(tool === "pose" ? "translate" : "pose")}
       selectedJoint={joint}
       onSelectJoint={setJoint}
       selectedTuftId={hairTuftId}
       onSelectTuft={setHairTuftId}
       onPickBackground={pickBackground}
       onRestoreCamera={(camera) => changeCamera(camera)}
+      isPersonLookHidden
     />
+  )
+
+  const detail = selected ? (
+    selected.kind === "person" ? (
+      <StudioPersonPanel
+        key={selected.id}
+        layer={selected}
+        onChange={(updater, mergeKey) =>
+          changeLayer(
+            selected.id,
+            (layer) => (layer.kind === "person" ? updater(layer) : layer),
+            mergeKey,
+          )
+        }
+        isPoseTool={tool === "pose"}
+        onTogglePoseTool={() =>
+          changeTool(tool === "pose" ? "translate" : "pose")
+        }
+        jointDetail={jointDetail(selected)}
+      />
+    ) : (
+      (
+        <StudioLayerDetail
+          key={selected.id}
+          layer={selected}
+          onChange={(updater, mergeKey) =>
+            changeLayer(selected.id, updater, mergeKey)
+          }
+          isPoseTool={tool === "pose"}
+          onTogglePoseTool={() =>
+            changeTool(tool === "pose" ? "translate" : "pose")
+          }
+          selectedJoint={joint}
+          onSelectJoint={setJoint}
+          selectedTuftId={hairTuftId}
+          onSelectTuft={setHairTuftId}
+          onPickBackground={pickBackground}
+          onRestoreCamera={(camera) => changeCamera(camera)}
+        />
+      )
+    )
   ) : (
-    <p className="py-6 text-center text-muted-foreground text-sm">
-      {t`レイヤーを選ぶと、ここで詳細を変えられます`}
-    </p>
+    <div className="space-y-2 rounded-xl border border-dashed p-4 text-center text-muted-foreground text-sm">
+      <p>{t`3D の画面で人物や物を押すと、ここで設定を変えられます`}</p>
+      <p className="text-xs">
+        {t`人物を選ぶと、ポーズ・手・表情のプリセットが出ます`}
+      </p>
+    </div>
   )
 
   const layerPanel = (
@@ -1042,8 +1229,9 @@ function StudioWorkspace() {
     />
   )
 
-  const assetPanel = (
+  const assetPanel = (assetSection: "scene" | "person" | "object") => (
     <StudioAssetPanel
+      section={assetSection}
       peopleCount={peopleCount}
       onApplyPreset={applyPreset}
       onAddPerson={addPerson}
@@ -1070,32 +1258,35 @@ function StudioWorkspace() {
     />
   )
 
-  const generatePanel = (
-    <StudioGeneratePanel
-      output={output}
-      controlNetUnsupportedLabel={controlNetUnsupportedLabel}
-      weight={weight}
-      onChangeWeight={setWeight}
-      peopleCount={peopleCount}
-      isGenerating={isGenerating}
-      requestedAt={requestedAt}
-      onGenerate={generate}
-      previews={isDesktop ? undefined : previewStrip}
-    />
+  const people = scene.layers.filter(
+    (layer): layer is StudioPersonLayer => layer.kind === "person",
   )
+  const guides = normalizeGuides(people[0]?.guides)
+  const changeAllGuides = (patch: Partial<typeof guides>) =>
+    update((current) => ({
+      ...current,
+      layers: current.layers.map((layer) =>
+        layer.kind === "person"
+          ? { ...layer, guides: { ...normalizeGuides(layer.guides), ...patch } }
+          : layer,
+      ),
+    }))
 
-  const toolbar = (
-    <StudioToolbar
-      tool={tool}
-      onChangeTool={changeTool}
+  const drawPanel = (
+    <StudioDrawPanel
+      tool={tool === "pen" || tool === "eraser" ? tool : null}
+      onChangeTool={(next) => changeTool(next ?? "translate")}
       penColor={penColor}
       onChangePenColor={setPenColor}
       penWidth={penWidth}
       onChangePenWidth={setPenWidth}
-      canUndo={history.past.length > 0}
-      canRedo={history.future.length > 0}
-      onUndo={undo}
-      onRedo={redo}
+      onAddDrawing={addDrawing}
+      onPickBackground={pickBackground}
+    />
+  )
+
+  const settingsPanel = (
+    <StudioSettingsPanel
       isGridVisible={scene.grid.isVisible}
       onToggleGrid={() =>
         update((current) => ({
@@ -1110,12 +1301,44 @@ function StudioWorkspace() {
           grid: { ...current.grid, isSnap: !current.grid.isSnap },
         }))
       }
+      isGuideVisible={guides.visible}
+      onToggleGuide={() => changeAllGuides({ visible: !guides.visible })}
+      guideOpacity={guides.opacity}
+      onChangeGuideOpacity={(value) => changeAllGuides({ opacity: value })}
+      camera={cameraPanel}
     />
   )
 
+  const guidePanel = (
+    <StudioGuideMode
+      mode={guideMode}
+      onChangeMode={setGuideMode}
+      weight={weight}
+      onChangeWeight={setWeight}
+      output={output}
+      controlNetUnsupportedLabel={controlNetUnsupportedLabel}
+      more={
+        <details className="group rounded-lg border">
+          <summary className="cursor-pointer list-none px-3 py-2 text-muted-foreground text-xs">
+            {t`詳しく（生成に渡す画像・レイヤーごとの設定）`}
+          </summary>
+          <div className="space-y-2 border-t p-2">
+            {previewStrip}
+            <p className="text-[11px] text-muted-foreground leading-relaxed">
+              {t`レイヤーごとの「領域・奥行き・参照画像」は、そのレイヤーを選んで「詳しく」の中で変えられます`}
+            </p>
+          </div>
+        </details>
+      }
+    />
+  )
+
+  const floatingTool: StudioGizmoTool | null =
+    tool === "translate" || tool === "rotate" || tool === "scale" ? tool : null
+
   const isDrawingTool = tool === "pen" || tool === "eraser"
   const viewModeLabels: Record<StudioViewMode, string> = {
-    model: t`表示`,
+    model: t`見た目`,
     pose: t`ポーズ`,
     depth: t`奥行き`,
     region: t`領域`,
@@ -1200,6 +1423,22 @@ function StudioWorkspace() {
           onStroke={addStroke}
         />
       )}
+      {/* 見た目・ポーズ・奥行きの切り替え（生成に渡す画像を確かめる） */}
+      <div className="absolute top-2 left-2 flex rounded-full bg-black/55 p-0.5 text-[11px] text-white">
+        {(["model", "pose", "depth"] as const).map((mode) => (
+          <button
+            key={mode}
+            type="button"
+            onClick={() => setViewMode(mode)}
+            className={cn(
+              "h-7 rounded-full px-2.5",
+              viewMode === mode ? "bg-white text-neutral-900" : "hover:bg-white/15",
+            )}
+          >
+            {viewModeLabels[mode]}
+          </button>
+        ))}
+      </div>
       <div className="pointer-events-none absolute top-2 right-2 flex flex-col items-end gap-2">
         <div className="pointer-events-auto">
           <StudioViewCube
@@ -1209,11 +1448,45 @@ function StudioWorkspace() {
         </div>
         <span className="rounded-md bg-black/50 px-2 py-0.5 text-[11px] text-white tabular-nums">
           {Math.round(24 / (2 * Math.tan((scene.camera.fov * Math.PI) / 360)))}
-          mm ・ {viewModeLabels[viewMode]}
+          mm ・ {size.width}×{size.height}
         </span>
       </div>
+      {isFloatingVisible && anchor !== null && selected !== null && (
+        <StudioFloatingToolbar
+          anchor={anchor}
+          bounds={anchor}
+          isCompact={!isDesktop}
+          tool={floatingTool}
+          onChangeTool={changeTool}
+          onDuplicate={() =>
+            update((current) => duplicateLayer(current, selected.id))
+          }
+          onDelete={() => update((current) => removeLayer(current, selected.id))}
+          isVisible={selected.isVisible}
+          onToggleVisible={() =>
+            changeLayer(selected.id, (layer) => ({
+              ...layer,
+              isVisible: !layer.isVisible,
+            }))
+          }
+          bubble={
+            selected.kind === "person"
+              ? {
+                  prompt: selected.prompt,
+                  onChangePrompt: (prompt, mergeKey) =>
+                    changeLayer(
+                      selected.id,
+                      (layer) => ({ ...layer, prompt }),
+                      mergeKey ? `prompt:${selected.id}` : undefined,
+                    ),
+                  onOpenDetail: openDetail,
+                }
+              : undefined
+          }
+        />
+      )}
       {(loadingCount > 0 || !isEngineReady) && !loadError && (
-        <div className="pointer-events-none absolute top-2 left-1/2 flex -translate-x-1/2 items-center gap-1.5 rounded-full bg-black/60 px-3 py-1 text-white text-xs">
+        <div className="pointer-events-none absolute bottom-3 left-1/2 flex -translate-x-1/2 items-center gap-1.5 rounded-full bg-black/60 px-3 py-1 text-white text-xs">
           <Loader2Icon className="size-3.5 animate-spin" />
           {t`3D の素材を読み込んでいます`}
         </div>
@@ -1224,10 +1497,18 @@ function StudioWorkspace() {
         </div>
       )}
       {tool === "pose" && (
-        <div className="pointer-events-none absolute bottom-3 left-1/2 -translate-x-1/2 rounded-full bg-black/60 px-3 py-1 text-white text-xs max-md:bottom-24">
+        <div className="absolute bottom-3 left-1/2 flex -translate-x-1/2 items-center gap-2 rounded-full bg-black/70 py-1 pr-1 pl-3 text-white text-xs">
           {t`手足（白い点）をドラッグして曲げます`}
+          <button
+            type="button"
+            onClick={() => changeTool("translate")}
+            className="rounded-full bg-white px-2.5 py-1 text-neutral-900"
+          >
+            {t`終わる`}
+          </button>
         </div>
       )}
+      <StudioOnboarding isCompact={!isDesktop} />
     </div>
   )
 
@@ -1300,7 +1581,7 @@ function StudioWorkspace() {
 
   const selectedLayer =
     scene.layers.find((layer) => layer.id === scene.selectedId) ?? null
-  const shareDialogs = (
+  const dialogs = (
     <>
       <StudioShareDialog
         isOpen={shareTarget !== null}
@@ -1327,10 +1608,42 @@ function StudioWorkspace() {
           }
         }}
       />
+      <Sheet open={isHistoryOpen} onOpenChange={setIsHistoryOpen}>
+        <SheetContent
+          side="right"
+          className="w-full overflow-y-auto sm:max-w-md"
+          data-testid="studio-history-panel"
+        >
+          <SheetHeader>
+            <SheetTitle>{t`生成履歴`}</SheetTitle>
+          </SheetHeader>
+          <StudioRecentResults
+            variant="panel"
+            requestedAt={requestedAt}
+            className="mt-4"
+          />
+        </SheetContent>
+      </Sheet>
+      <AlertDialog open={isRandomOpen} onOpenChange={setIsRandomOpen}>
+        <AlertDialogContent data-testid="studio-random-dialog">
+          <AlertDialogHeader>
+            <AlertDialogTitle>{t`おまかせで構図を作りますか？`}</AlertDialogTitle>
+            <AlertDialogDescription>
+              {t`シーン・人物・ポーズ・カメラ・表情・プロンプトをランダムに組みます。今の構図は置き換わります（「元に戻す」で戻せます）`}
+            </AlertDialogDescription>
+          </AlertDialogHeader>
+          <AlertDialogFooter>
+            <AlertDialogCancel>{t`やめる`}</AlertDialogCancel>
+            <AlertDialogAction onClick={applyRandom}>
+              {t`おまかせで作る`}
+            </AlertDialogAction>
+          </AlertDialogFooter>
+        </AlertDialogContent>
+      </AlertDialog>
     </>
   )
 
-  // 生成ボタン（生成画面と同じ仕組み）は隠しておき、「この構図でイラストを生成」で押す
+  // 生成ボタン（生成画面と同じ仕組み）は隠しておき、「この構図で生成」で押す
   const hiddenSubmission = (
     <div className="hidden" aria-hidden="true">
       <div ref={setSubmitTarget} />
@@ -1342,152 +1655,168 @@ function StudioWorkspace() {
     </div>
   )
 
+  const sceneMenu = (
+    <StudioSceneMenu
+      isCompact={!isDesktop}
+      scene={scene}
+      onLoad={(next) => update(() => next)}
+      onNew={() => applyPreset("empty")}
+      onPublish={() => setShareTarget({ layerId: null, kinds: ["SCENE"] })}
+      onBrowse={() => setIsBrowserOpen(true)}
+    />
+  )
+
+  const topBar = (
+    <StudioTopBar
+      isCompact={!isDesktop}
+      canUndo={history.past.length > 0}
+      canRedo={history.future.length > 0}
+      onUndo={undo}
+      onRedo={redo}
+      onOpenHistory={() => setIsHistoryOpen(true)}
+      sceneMenu={sceneMenu}
+    />
+  )
+
+  const sectionTitles: Record<StudioSection, string> = {
+    scene: t`シーンのテンプレート`,
+    character: t`キャラを追加`,
+    object: t`オブジェクトを追加`,
+    draw: t`描く`,
+    layers: t`レイヤー`,
+    size: t`画像サイズ`,
+    settings: t`設定`,
+  }
+
+  const sectionContent = (item: StudioSection) => {
+    switch (item) {
+      case "scene":
+        return assetPanel("scene")
+      case "character":
+        return assetPanel("person")
+      case "object":
+        return assetPanel("object")
+      case "draw":
+        return drawPanel
+      case "layers":
+        return layerPanel
+      case "size":
+        return <StudioSizePanel />
+      case "settings":
+        return settingsPanel
+    }
+  }
+
+  const bottomBar = (
+    <StudioBottomBar
+      isCompact={!isDesktop}
+      onGenerate={generate}
+      isGenerating={isGenerating}
+      onRandom={() => setIsRandomOpen(true)}
+      requestedAt={requestedAt}
+    />
+  )
+
   if (isDesktop) {
     return (
       <div className="flex h-dvh flex-col bg-background">
-        <header className="flex h-14 shrink-0 items-center gap-3 border-b px-3">
-          <Link
-            to="/generation"
-            className="flex items-center gap-1 rounded-md px-2 py-1 text-muted-foreground text-sm hover:bg-muted"
-          >
-            <ArrowLeftIcon className="size-4" />
-            {t`生成画面`}
-          </Link>
-          <StudioModeTabs className="min-w-0 flex-1" />
-          <StudioSceneMenu
-            scene={scene}
-            onLoad={(next) => update(() => next)}
-            onNew={() => applyPreset("empty")}
-            onPublish={() =>
-              setShareTarget({ layerId: null, kinds: ["SCENE"] })
-            }
-            onBrowse={() => setIsBrowserOpen(true)}
-          />
-        </header>
+        {topBar}
         <div className="flex min-h-0 flex-1">
-          <aside className="flex w-72 shrink-0 flex-col border-r">
-            <div className="grid shrink-0 grid-cols-2 gap-1 border-b p-2">
-              {(["assets", "camera"] as const).map((item) => (
-                <button
-                  key={item}
-                  type="button"
-                  onClick={() => setPcLeftTab(item)}
-                  className={cn(
-                    "h-8 rounded-md text-sm",
-                    pcLeftTab === item
-                      ? "bg-muted font-semibold"
-                      : "text-muted-foreground hover:bg-muted/60",
-                  )}
-                >
-                  {item === "assets" ? t`素材` : t`カメラ`}
-                </button>
-              ))}
-            </div>
-            <div className="min-h-0 flex-1 overflow-y-auto p-3">
-              {pcLeftTab === "assets" ? assetPanel : cameraPanel}
-            </div>
-          </aside>
+          <StudioSideNav
+            section={section}
+            onChange={setSection}
+            layerCount={scene.layers.length}
+          />
+          {section !== null && (
+            <aside
+              className="flex w-72 shrink-0 flex-col border-r"
+              data-testid="studio-side-panel"
+            >
+              <h2 className="shrink-0 px-3 pt-3 pb-2 font-semibold text-sm">
+                {sectionTitles[section]}
+              </h2>
+              <div className="min-h-0 flex-1 overflow-y-auto px-3 pb-3">
+                {sectionContent(section)}
+              </div>
+            </aside>
+          )}
           <main className="flex min-w-0 flex-1 flex-col">
-            <div className="relative flex min-h-0 flex-1">
-              {viewport}
-              <div className="absolute top-2 left-2">{toolbar}</div>
-            </div>
-            <div className="shrink-0 border-t p-2">{previewStrip}</div>
+            <div className="relative flex min-h-0 flex-1">{viewport}</div>
+            {bottomBar}
           </main>
-          <aside className="flex w-80 shrink-0 flex-col border-l lg:w-96">
-            <div className="max-h-[38%] shrink-0 overflow-y-auto border-b p-3">
-              <h2 className="mb-2 font-semibold text-sm">{t`レイヤー`}</h2>
-              {layerPanel}
-            </div>
+          <aside
+            className="flex w-80 shrink-0 flex-col border-l xl:w-96"
+            data-testid="studio-property-panel"
+          >
             <div className="min-h-0 flex-1 overflow-y-auto p-3">
-              <h2 className="mb-2 font-semibold text-sm">{t`レイヤーの詳細`}</h2>
+              <h2 className="mb-3 flex items-center justify-between gap-2 font-semibold text-sm">
+                <span className="truncate">
+                  {selected ? selected.name : t`選んだものの設定`}
+                </span>
+              </h2>
               {detail}
               <div className="mt-6 border-t pt-4">
-                <h2 className="mb-2 font-semibold text-sm">
-                  {t({ message: "生成", context: "Generate mode" })}
-                </h2>
-                {generatePanel}
+                <h2 className="mb-3 font-semibold text-sm">{t`構図の守り方`}</h2>
+                {guidePanel}
               </div>
             </div>
           </aside>
         </div>
         {hiddenSubmission}
-        {shareDialogs}
+        {dialogs}
       </div>
     )
   }
 
+  const sheetOffset =
+    sheetHeight === "collapsed"
+      ? "calc(4.25rem + env(safe-area-inset-bottom) + 0.5rem)"
+      : sheetHeight === "half"
+        ? "calc(46dvh + env(safe-area-inset-bottom) + 0.5rem)"
+        : null
+
   return (
     <div className="fixed inset-0 flex flex-col bg-background">
-      <header className="flex h-12 shrink-0 items-center gap-1 border-b px-2 pt-[env(safe-area-inset-top)]">
-        <Link
-          to="/generation"
-          className="flex size-9 items-center justify-center rounded-md text-muted-foreground"
-          aria-label={t`生成画面に戻る`}
-        >
-          <ArrowLeftIcon className="size-5" />
-        </Link>
-        <StudioModeTabs isCompact className="min-w-0 flex-1" />
-        <StudioSceneMenu
-          isCompact
-          scene={scene}
-          onLoad={(next) => update(() => next)}
-          onNew={() => applyPreset("empty")}
-          onPublish={() => setShareTarget({ layerId: null, kinds: ["SCENE"] })}
-          onBrowse={() => setIsBrowserOpen(true)}
-        />
-      </header>
-      <div className="relative flex min-h-0 flex-1 flex-col">
-        {viewport}
-        <div className="absolute top-2 left-2 max-h-[calc(100%-6rem)] overflow-y-auto">
-          {toolbar}
+      {topBar}
+      <div className="relative flex min-h-0 flex-1 flex-col">{viewport}</div>
+      {/* 浮かせた生成のバー（シートの上） */}
+      {sheetOffset !== null && (
+        <div className="fixed inset-x-2 z-50" style={{ bottom: sheetOffset }}>
+          {bottomBar}
         </div>
-      </div>
-      {/* 浮かせた生成ボタン（シートの上） */}
-      <button
-        type="button"
-        onClick={generate}
-        disabled={isGenerating}
-        className={cn(
-          "fixed right-3 z-50 flex h-12 items-center gap-1.5 rounded-full bg-gradient-to-r from-fuchsia-500 to-violet-500 px-5 font-bold text-sm text-white shadow-lg disabled:opacity-60",
-        )}
-        style={{
-          bottom:
-            sheetHeight === "collapsed"
-              ? "calc(4.25rem + env(safe-area-inset-bottom) + 0.75rem)"
-              : sheetHeight === "half"
-                ? "calc(46dvh + env(safe-area-inset-bottom) + 0.75rem)"
-                : "calc(env(safe-area-inset-bottom) + 0.75rem)",
-        }}
-      >
-        {isGenerating ? (
-          <Loader2Icon className="size-5 animate-spin" />
-        ) : (
-          <SparklesIcon className="size-5" />
-        )}
-        {t`この構図で生成`}
-      </button>
+      )}
       <StudioMobileSheet
         tab={sheetTab}
         height={sheetHeight}
         onChangeTab={setSheetTab}
         onChangeHeight={setSheetHeight}
+        hasSelection={selected !== null}
       >
-        {sheetTab === "assets" && (
-          <div className="space-y-4">
-            {assetPanel}
-            <details className="rounded-lg border p-2">
-              <summary className="cursor-pointer font-medium text-sm">{t`カメラ`}</summary>
-              <div className="pt-3">{cameraPanel}</div>
-            </details>
+        {sheetTab === "detail" && detail}
+        {sheetTab === "scene" && assetPanel("scene")}
+        {sheetTab === "character" && assetPanel("person")}
+        {sheetTab === "object" && assetPanel("object")}
+        {sheetTab === "layers" && layerPanel}
+        {sheetTab === "settings" && (
+          <div className="space-y-6">
+            <section className="space-y-2">
+              <h3 className="font-semibold text-sm">{t`構図の守り方`}</h3>
+              {guidePanel}
+            </section>
+            <section className="space-y-2">
+              <h3 className="font-semibold text-sm">{t`画像サイズ`}</h3>
+              <StudioSizePanel />
+            </section>
+            <section className="space-y-2">
+              <h3 className="font-semibold text-sm">{t`描く`}</h3>
+              {drawPanel}
+            </section>
+            {settingsPanel}
           </div>
         )}
-        {sheetTab === "layers" && layerPanel}
-        {sheetTab === "detail" && detail}
-        {sheetTab === "generate" && generatePanel}
       </StudioMobileSheet>
       {hiddenSubmission}
-      {shareDialogs}
+      {dialogs}
     </div>
   )
 }

@@ -3,13 +3,21 @@ import {
   BoxIcon,
   LayersIcon,
   type LucideIcon,
+  MountainIcon,
+  Settings2Icon,
   SlidersHorizontalIcon,
-  SparklesIcon,
+  UserRoundIcon,
 } from "lucide-react"
 import { useRef } from "react"
 import { cn } from "~/lib/utils"
 
-export type StudioSheetTab = "assets" | "layers" | "detail" | "generate"
+export type StudioSheetTab =
+  | "scene"
+  | "character"
+  | "object"
+  | "settings"
+  | "layers"
+  | "detail"
 
 export type StudioSheetHeight = "collapsed" | "half" | "full"
 
@@ -18,6 +26,8 @@ type Props = {
   height: StudioSheetHeight
   onChangeTab: (tab: StudioSheetTab) => void
   onChangeHeight: (height: StudioSheetHeight) => void
+  /** 何か選んでいるとき、先頭に「選択中」（設定）のタブを出す */
+  hasSelection: boolean
   children: React.ReactNode
 }
 
@@ -35,14 +45,14 @@ export function StudioMobileSheet(props: Props) {
   const dragRef = useRef<{ y: number; pointerId: number } | null>(null)
 
   const tabs: { id: StudioSheetTab; label: string; icon: LucideIcon }[] = [
-    { id: "assets", label: t`素材`, icon: BoxIcon },
+    ...(props.hasSelection
+      ? [{ id: "detail" as const, label: t`選択中`, icon: SlidersHorizontalIcon }]
+      : []),
+    { id: "scene", label: t`シーン`, icon: MountainIcon },
+    { id: "character", label: t`キャラ`, icon: UserRoundIcon },
+    { id: "object", label: t`物`, icon: BoxIcon },
+    { id: "settings", label: t`設定`, icon: Settings2Icon },
     { id: "layers", label: t`レイヤー`, icon: LayersIcon },
-    { id: "detail", label: t`詳細`, icon: SlidersHorizontalIcon },
-    {
-      id: "generate",
-      label: t({ message: "生成", context: "Generate mode" }),
-      icon: SparklesIcon,
-    },
   ]
 
   const order: StudioSheetHeight[] = ["collapsed", "half", "full"]
@@ -92,7 +102,11 @@ export function StudioMobileSheet(props: Props) {
       >
         <span className="h-1.5 w-10 rounded-full bg-muted-foreground/40" />
       </div>
-      <div className="grid shrink-0 grid-cols-4 gap-1 px-2 pb-1" role="tablist">
+      <div
+        className="grid shrink-0 auto-cols-fr grid-flow-col gap-0.5 px-1 pb-1"
+        role="tablist"
+        data-testid="studio-mobile-tabs"
+      >
         {tabs.map((item) => {
           const Icon = item.icon
           const isActive = props.tab === item.id && props.height !== "collapsed"
@@ -124,7 +138,7 @@ export function StudioMobileSheet(props: Props) {
         })}
       </div>
       {props.height !== "collapsed" && (
-        <div className="min-h-0 flex-1 overflow-y-auto overscroll-contain border-t px-3 pt-3 pb-24">
+        <div className="min-h-0 flex-1 overflow-y-auto overscroll-contain border-t px-3 pt-3 pb-6">
           {props.children}
         </div>
       )}

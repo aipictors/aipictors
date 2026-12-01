@@ -153,3 +153,7 @@ export const studioPosePresets: StudioPosePreset[] = [
 
 export const findStudioPosePreset = (id: string) =>
   studioPosePresets.find((item) => item.id === id) ?? null
+
+/** ポーズのサムネ（scripts/studio/pose-thumbnails.mjs で人形を 3D で撮って置く） */
+export const studioPoseThumbnailUrl = (id: string) =>
+  `/generation/studio/poses/${id}.webp`
