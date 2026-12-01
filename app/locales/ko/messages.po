@@ -922,6 +922,10 @@ msgstr "Standard로 최대 {upgradeLimit}개 작품까지 확장"
 msgid "リクエストを見る"
 msgstr "의뢰 둘러보기"
 
+#: app/routes/($lang).generation_.studio/components/studio-doll-panel.tsx
+msgid "視線（右 − 左）"
+msgstr "시선(우 - 좌)"
+
 #: app/routes/($lang)._main.new.image/components/post-form-item-event.tsx
 msgid "開始後に投稿可能になります。"
 msgstr "시작 후에 게시할 수 있어요."
@@ -1501,6 +1505,10 @@ msgstr "창작 AI 포토"
 #: app/routes/($lang).generation._index/components/scene-3d/scene-3d-editor.tsx
 msgid "前後"
 msgstr "앞뒤"
+
+#: app/routes/($lang).generation_.studio/utils/studio-expression.ts
+msgid "への字"
+msgstr "찌푸린 입"
 
 #: app/routes/($lang).generation_.studio/components/studio-doll-panel.tsx
 msgid "つま先全体"
@@ -3658,6 +3666,10 @@ msgstr "1개 = 10pt"
 #: app/routes/($lang)._main.posts.$post._index/components/recommend-button.tsx
 msgid "推薦"
 msgstr "추천"
+
+#: app/routes/($lang).generation_.studio/components/studio-doll-panel.tsx
+msgid "左眉の角度（怒り − 困り）"
+msgstr "왼쪽 눈썹 각도(화남 - 곤란)"
 
 #: app/routes/($lang)._main.generation.about/components/generation-about-page.tsx
 msgid "無料生成してみる！"
@@ -6903,6 +6915,10 @@ msgctxt "meta"
 msgid "You can configure your password settings"
 msgstr "비밀번호 설정을 관리할 수 있어요."
 
+#: app/routes/($lang).generation_.studio/utils/studio-expression.ts
+msgid "照れ"
+msgstr "부끄러움"
+
 #: app/lib/generation-sampler.ts
 msgid "turbo・lightning 系のモデル向け"
 msgstr "turbo / lightning 계열 모델용"
@@ -9201,6 +9217,10 @@ msgstr "팔로워 목록"
 msgid "報告内容を選択してください"
 msgstr "신고 내용을 선택해 주세요"
 
+#: app/routes/($lang).generation_.studio/components/studio-doll-panel.tsx
+msgid "右眉の高さ"
+msgstr "오른쪽 눈썹 높이"
+
 #: app/components/mosaic-editor.tsx
 #: app/routes/($lang)._main.new.image/components/post-form-auto-mosaic-bar.tsx
 #: app/utils/image-filter-utils.ts
@@ -10064,6 +10084,10 @@ msgstr "X에 참여 알리기"
 #: app/routes/($lang)._main.plus._index/components/pass-plan-description.tsx
 msgid "2か月目から ¥{price}/月（税込）{usd}"
 msgstr "2개월째부터 월 ¥{price}(세금 포함){usd}"
+
+#: app/routes/($lang).generation_.studio/utils/studio-expression.ts
+msgid "怒り"
+msgstr "화남"
 
 #: app/routes/($lang).my/components/my-contents.tsx
 msgid "操作履歴"
@@ -14030,6 +14054,10 @@ msgstr "번역 보기"
 msgid "料金が安い"
 msgstr "요금이 저렴하다"
 
+#: app/routes/($lang).generation_.studio/components/studio-doll-panel.tsx
+msgid "右眉の角度（怒り − 困り）"
+msgstr "오른쪽 눈썹 각도(화남 - 곤란)"
+
 #: app/routes/($lang)._main.plus._index/components/plus-faq.tsx
 msgid "Stripe によるクレジットカード決済です。加入日から1か月ごとに自動で更新されます。"
 msgstr "Stripe를 통한 신용카드 결제예요. 가입일부터 매월 자동으로 갱신돼요."
@@ -16332,6 +16360,10 @@ msgstr "뮤트한 사용자 표시"
 #: app/utils/image-filter-utils.ts
 msgid "ノイズ"
 msgstr "노이즈"
+
+#: app/routes/($lang).generation_.studio/components/studio-doll-panel.tsx
+msgid "左眉の高さ"
+msgstr "왼쪽 눈썹 높이"
 
 #: app/config.ts
 msgctxt "meta"
@@ -20852,6 +20884,10 @@ msgstr "업데이트 중..."
 #: app/routes/($lang)._main.plus._index/components/plus-note-list.tsx
 msgid "解約を申し出る場合は、解約手続きの完了日以降に到来する加入期間満了日をもって、本プランは終了します。"
 msgstr "해지를 신청하면 해지 절차가 완료된 후 도래하는 가입 기간 만료일에 플랜이 종료돼요."
+
+#: app/routes/($lang).generation_.studio/components/studio-doll-panel.tsx
+msgid "舌の横の向き（右 − 左）"
+msgstr "혀 방향(우 - 좌)"
 
 #: app/routes/($lang)._main.$user.albums.$album._index/components/album-article-header.tsx
 msgid "最新の作品"
@@ -31600,6 +31636,10 @@ msgstr "현재 한도는 동영상 1개당 {0}초, 하루 합계 {1}초예요. �
 msgid "章へ移動"
 msgstr "장으로 이동"
 
+#: app/routes/($lang).generation_.studio/utils/studio-expression.ts
+msgid "困り"
+msgstr "곤란함"
+
 #: app/components/crop-image-field.tsx
 msgid "アニメーション画像は動きを残すため、中央を自動で切り抜いて登録します"
 msgstr "애니메이션 이미지는 움직임을 유지하기 위해 가운데가 자동으로 잘려요"
@@ -35237,6 +35277,10 @@ msgstr "일러스트부터 실사풍까지 무엇이든 생성!"
 #: app/routes/($lang)._main.posts.$post._index/components/work-promotion-button.tsx
 msgid "プレミアムコイン {0} 枚で、今から{days}日間この作品を宣伝枠に出せます。プランに入っていなくても使えます。"
 msgstr "프리미엄 코인 {0}개로 지금부터 {days}일간 이 작품을 홍보 슬롯에 올릴 수 있어요. 플랜에 가입하지 않아도 이용할 수 있어요."
+
+#: app/routes/($lang).generation_.studio/components/studio-doll-panel.tsx
+msgid "視線（下 − 上）"
+msgstr "시선(하 - 상)"
 
 #: app/routes/($lang)._main.models.u.$id/components/user-model-detail.tsx
 msgid "元のモデルは{sourceSite}で公開されています（作者: {sourceCreator}）。"

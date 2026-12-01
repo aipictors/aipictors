@@ -922,6 +922,10 @@ msgstr "{upgradeLimit} कृतियों तक के लिए Standard �
 msgid "リクエストを見る"
 msgstr "कमीशन देखें"
 
+#: app/routes/($lang).generation_.studio/components/studio-doll-panel.tsx
+msgid "視線（右 − 左）"
+msgstr "दृष्टि (दाएँ − बाएँ)"
+
 #: app/routes/($lang)._main.new.image/components/post-form-item-event.tsx
 msgid "開始後に投稿可能になります。"
 msgstr "इसके शुरू होने के बाद आप पोस्ट कर सकते हैं।"
@@ -1501,6 +1505,10 @@ msgstr "रचनात्मक AI फ़ोटो"
 #: app/routes/($lang).generation._index/components/scene-3d/scene-3d-editor.tsx
 msgid "前後"
 msgstr "आगे-पीछे"
+
+#: app/routes/($lang).generation_.studio/utils/studio-expression.ts
+msgid "への字"
+msgstr "उदास"
 
 #: app/routes/($lang).generation_.studio/components/studio-doll-panel.tsx
 msgid "つま先全体"
@@ -3658,6 +3666,10 @@ msgstr "1 = 10pt"
 #: app/routes/($lang)._main.posts.$post._index/components/recommend-button.tsx
 msgid "推薦"
 msgstr "सिफारिश करें"
+
+#: app/routes/($lang).generation_.studio/components/studio-doll-panel.tsx
+msgid "左眉の角度（怒り − 困り）"
+msgstr "बाएँ भौं का कोण (गुस्सा − परेशान)"
 
 #: app/routes/($lang)._main.generation.about/components/generation-about-page.tsx
 msgid "無料生成してみる！"
@@ -6903,6 +6915,10 @@ msgctxt "meta"
 msgid "You can configure your password settings"
 msgstr "आप अपनी पासवर्ड सेटिंग्स मैनेज कर सकते हैं"
 
+#: app/routes/($lang).generation_.studio/utils/studio-expression.ts
+msgid "照れ"
+msgstr "शर्म"
+
 #: app/lib/generation-sampler.ts
 msgid "turbo・lightning 系のモデル向け"
 msgstr "turbo/lightning सीरीज़ के मॉडल्स के लिए"
@@ -9201,6 +9217,10 @@ msgstr "अपने फ़ॉलोअर्स देखें और मै�
 msgid "報告内容を選択してください"
 msgstr "कृपया कोई कारण चुनें"
 
+#: app/routes/($lang).generation_.studio/components/studio-doll-panel.tsx
+msgid "右眉の高さ"
+msgstr "दाएँ भौं की ऊँचाई"
+
 #: app/components/mosaic-editor.tsx
 #: app/routes/($lang)._main.new.image/components/post-form-auto-mosaic-bar.tsx
 #: app/utils/image-filter-utils.ts
@@ -10064,6 +10084,10 @@ msgstr "X पर शेयर करें"
 #: app/routes/($lang)._main.plus._index/components/pass-plan-description.tsx
 msgid "2か月目から ¥{price}/月（税込）{usd}"
 msgstr "फिर ¥{price}/महीना ({usd})"
+
+#: app/routes/($lang).generation_.studio/utils/studio-expression.ts
+msgid "怒り"
+msgstr "गुस्सा"
 
 #: app/routes/($lang).my/components/my-contents.tsx
 msgid "操作履歴"
@@ -14030,6 +14054,10 @@ msgstr "अनुवाद दिखाएँ"
 msgid "料金が安い"
 msgstr "सस्ता"
 
+#: app/routes/($lang).generation_.studio/components/studio-doll-panel.tsx
+msgid "右眉の角度（怒り − 困り）"
+msgstr "दाएँ भौं का कोण (गुस्सा − परेशान)"
+
 #: app/routes/($lang)._main.plus._index/components/plus-faq.tsx
 msgid "Stripe によるクレジットカード決済です。加入日から1か月ごとに自動で更新されます。"
 msgstr "Stripe के ज़रिए क्रेडिट कार्ड। प्लान सब्सक्राइब करने के दिन से हर महीने रिन्यू होता है।"
@@ -16332,6 +16360,10 @@ msgstr "म्यूट किए गए यूज़र दिखाएँ"
 #: app/utils/image-filter-utils.ts
 msgid "ノイズ"
 msgstr "नॉइज़"
+
+#: app/routes/($lang).generation_.studio/components/studio-doll-panel.tsx
+msgid "左眉の高さ"
+msgstr "बाएँ भौं की ऊँचाई"
 
 #: app/config.ts
 msgctxt "meta"
@@ -20852,6 +20884,10 @@ msgstr "रिफ़्रेश हो रहा है..."
 #: app/routes/($lang)._main.plus._index/components/plus-note-list.tsx
 msgid "解約を申し出る場合は、解約手続きの完了日以降に到来する加入期間満了日をもって、本プランは終了します。"
 msgstr "रद्द करने का अनुरोध करने पर, रद्द करने की प्रक्रिया पूरी होने के बाद आने वाली सब्सक्रिप्शन अवधि की समाप्ति पर प्लान खत्म हो जाएगा।"
+
+#: app/routes/($lang).generation_.studio/components/studio-doll-panel.tsx
+msgid "舌の横の向き（右 − 左）"
+msgstr "जीभ की दिशा (दाएँ − बाएँ)"
 
 #: app/routes/($lang)._main.$user.albums.$album._index/components/album-article-header.tsx
 msgid "最新の作品"
@@ -31600,6 +31636,10 @@ msgstr "आपकी मौजूदा सीमा प्रति वीड�
 msgid "章へ移動"
 msgstr "सेक्शन पर जाएँ"
 
+#: app/routes/($lang).generation_.studio/utils/studio-expression.ts
+msgid "困り"
+msgstr "परेशान"
+
 #: app/components/crop-image-field.tsx
 msgid "アニメーション画像は動きを残すため、中央を自動で切り抜いて登録します"
 msgstr "एनिमेटेड इमेज का एनिमेशन बना रहता है; बीच का हिस्सा अपने-आप क्रॉप होता है"
@@ -35237,6 +35277,10 @@ msgstr "इलस्ट्रेशन से लेकर रियलिस्
 #: app/routes/($lang)._main.posts.$post._index/components/work-promotion-button.tsx
 msgid "プレミアムコイン {0} 枚で、今から{days}日間この作品を宣伝枠に出せます。プランに入っていなくても使えます。"
 msgstr "{0} प्रीमियम कॉइन देकर आप इस कृति को {days} दिनों तक प्रमोशन स्लॉट में दिखा सकते हैं। इसके लिए किसी प्लान की ज़रूरत नहीं है।"
+
+#: app/routes/($lang).generation_.studio/components/studio-doll-panel.tsx
+msgid "視線（下 − 上）"
+msgstr "दृष्टि (नीचे − ऊपर)"
 
 #: app/routes/($lang)._main.models.u.$id/components/user-model-detail.tsx
 msgid "元のモデルは{sourceSite}で公開されています（作者: {sourceCreator}）。"

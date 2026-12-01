@@ -922,6 +922,10 @@ msgstr "อัปเกรดเป็น Standard เพื่อขยาย�
 msgid "リクエストを見る"
 msgstr "ดูคอมมิชชัน"
 
+#: app/routes/($lang).generation_.studio/components/studio-doll-panel.tsx
+msgid "視線（右 − 左）"
+msgstr "ทิศทางสายตา (ขวา - ซ้าย)"
+
 #: app/routes/($lang)._main.new.image/components/post-form-item-event.tsx
 msgid "開始後に投稿可能になります。"
 msgstr "จะสามารถโพสต์ได้เมื่อเริ่มต้นแล้ว"
@@ -1501,6 +1505,10 @@ msgstr "ภาพถ่าย AI เชิงสร้างสรรค์"
 #: app/routes/($lang).generation._index/components/scene-3d/scene-3d-editor.tsx
 msgid "前後"
 msgstr "Z"
+
+#: app/routes/($lang).generation_.studio/utils/studio-expression.ts
+msgid "への字"
+msgstr "ทำปากคว่ำ"
 
 #: app/routes/($lang).generation_.studio/components/studio-doll-panel.tsx
 msgid "つま先全体"
@@ -3658,6 +3666,10 @@ msgstr "1 ภาพ = 10pt"
 #: app/routes/($lang)._main.posts.$post._index/components/recommend-button.tsx
 msgid "推薦"
 msgstr "แนะนำ"
+
+#: app/routes/($lang).generation_.studio/components/studio-doll-panel.tsx
+msgid "左眉の角度（怒り − 困り）"
+msgstr "มุมคิ้วซ้าย (โกรธ - ลำบากใจ)"
 
 #: app/routes/($lang)._main.generation.about/components/generation-about-page.tsx
 msgid "無料生成してみる！"
@@ -6904,6 +6916,10 @@ msgctxt "meta"
 msgid "You can configure your password settings"
 msgstr "จัดการการตั้งค่ารหัสผ่าน"
 
+#: app/routes/($lang).generation_.studio/utils/studio-expression.ts
+msgid "照れ"
+msgstr "เขินอาย"
+
 #: app/lib/generation-sampler.ts
 msgid "turbo・lightning 系のモデル向け"
 msgstr "สำหรับโมเดลกลุ่ม turbo / lightning"
@@ -9202,6 +9218,10 @@ msgstr "รายชื่อผู้ติดตาม"
 msgid "報告内容を選択してください"
 msgstr "โปรดเลือกเหตุผลที่รายงาน"
 
+#: app/routes/($lang).generation_.studio/components/studio-doll-panel.tsx
+msgid "右眉の高さ"
+msgstr "ความสูงคิ้วขวา"
+
 #: app/components/mosaic-editor.tsx
 #: app/routes/($lang)._main.new.image/components/post-form-auto-mosaic-bar.tsx
 #: app/utils/image-filter-utils.ts
@@ -10065,6 +10085,10 @@ msgstr "แชร์การเข้าร่วมบน X"
 #: app/routes/($lang)._main.plus._index/components/pass-plan-description.tsx
 msgid "2か月目から ¥{price}/月（税込）{usd}"
 msgstr "ตั้งแต่เดือนที่ 2 เป็นต้นไป ¥{price}/เดือน (รวมภาษี) {usd}"
+
+#: app/routes/($lang).generation_.studio/utils/studio-expression.ts
+msgid "怒り"
+msgstr "โกรธ"
 
 #: app/routes/($lang).my/components/my-contents.tsx
 msgid "操作履歴"
@@ -14032,6 +14056,10 @@ msgstr "แสดงคำแปล"
 msgid "料金が安い"
 msgstr "ราคาถูกกว่า"
 
+#: app/routes/($lang).generation_.studio/components/studio-doll-panel.tsx
+msgid "右眉の角度（怒り − 困り）"
+msgstr "มุมคิ้วขวา (โกรธ - ลำบากใจ)"
+
 #: app/routes/($lang)._main.plus._index/components/plus-faq.tsx
 msgid "Stripe によるクレジットカード決済です。加入日から1か月ごとに自動で更新されます。"
 msgstr "ชำระเงินผ่านบัตรเครดิตด้วย Stripe แพ็กเกจจะต่ออายุอัตโนมัติทุกเดือนนับจากวันที่สมัคร"
@@ -16334,6 +16362,10 @@ msgstr "แสดงผู้ใช้ที่ถูกปิดเสียง
 #: app/utils/image-filter-utils.ts
 msgid "ノイズ"
 msgstr "นอยส์"
+
+#: app/routes/($lang).generation_.studio/components/studio-doll-panel.tsx
+msgid "左眉の高さ"
+msgstr "ความสูงคิ้วซ้าย"
 
 #: app/config.ts
 msgctxt "meta"
@@ -20854,6 +20886,10 @@ msgstr "กำลังอัปเดต..."
 #: app/routes/($lang)._main.plus._index/components/plus-note-list.tsx
 msgid "解約を申し出る場合は、解約手続きの完了日以降に到来する加入期間満了日をもって、本プランは終了します。"
 msgstr "เมื่อขอยกเลิก แพ็กเกจจะสิ้นสุดลงเมื่อครบกำหนดระยะเวลาการสมัครสมาชิกหลังจากเสร็จสิ้นขั้นตอนการยกเลิก"
+
+#: app/routes/($lang).generation_.studio/components/studio-doll-panel.tsx
+msgid "舌の横の向き（右 − 左）"
+msgstr "ทิศทางลิ้น (ขวา - ซ้าย)"
 
 #: app/routes/($lang)._main.$user.albums.$album._index/components/album-article-header.tsx
 msgid "最新の作品"
@@ -31602,6 +31638,10 @@ msgstr "ขีดจำกัดปัจจุบันของคุณคื
 msgid "章へ移動"
 msgstr "ข้ามไปที่ส่วน"
 
+#: app/routes/($lang).generation_.studio/utils/studio-expression.ts
+msgid "困り"
+msgstr "ลำบากใจ"
+
 #: app/components/crop-image-field.tsx
 msgid "アニメーション画像は動きを残すため、中央を自動で切り抜いて登録します"
 msgstr "รูปภาพแอนิเมชันจะคงการเคลื่อนไหวไว้ โดยจะครอปตรงกลางอัตโนมัติ"
@@ -35239,6 +35279,10 @@ msgstr "สร้างผลงานได้ไม่จำกัดแนว
 #: app/routes/($lang)._main.posts.$post._index/components/work-promotion-button.tsx
 msgid "プレミアムコイン {0} 枚で、今から{days}日間この作品を宣伝枠に出せます。プランに入っていなくても使えます。"
 msgstr "โปรโมตผลงานนี้ในพื้นที่โปรโมต {days} วัน ด้วยเหรียญพรีเมียม {0} เหรียญ ใช้งานได้โดยไม่ต้องสมัครแพ็กเกจ"
+
+#: app/routes/($lang).generation_.studio/components/studio-doll-panel.tsx
+msgid "視線（下 − 上）"
+msgstr "ทิศทางสายตา (ลง - ขึ้น)"
 
 #: app/routes/($lang)._main.models.u.$id/components/user-model-detail.tsx
 msgid "元のモデルは{sourceSite}で公開されています（作者: {sourceCreator}）。"

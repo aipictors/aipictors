@@ -922,6 +922,10 @@ msgstr "Nâng cấp Standard để mở rộng lên đến {upgradeLimit} tác p
 msgid "リクエストを見る"
 msgstr "Xem đặt hàng"
 
+#: app/routes/($lang).generation_.studio/components/studio-doll-panel.tsx
+msgid "視線（右 − 左）"
+msgstr "Ánh nhìn (phải - trái)"
+
 #: app/routes/($lang)._main.new.image/components/post-form-item-event.tsx
 msgid "開始後に投稿可能になります。"
 msgstr "Bạn có thể đăng bài sau khi bắt đầu."
@@ -1501,6 +1505,10 @@ msgstr "Ảnh AI sáng tạo"
 #: app/routes/($lang).generation._index/components/scene-3d/scene-3d-editor.tsx
 msgid "前後"
 msgstr "Z"
+
+#: app/routes/($lang).generation_.studio/utils/studio-expression.ts
+msgid "への字"
+msgstr "Nhíu mày"
 
 #: app/routes/($lang).generation_.studio/components/studio-doll-panel.tsx
 msgid "つま先全体"
@@ -3658,6 +3666,10 @@ msgstr "1 ảnh = 10pt"
 #: app/routes/($lang)._main.posts.$post._index/components/recommend-button.tsx
 msgid "推薦"
 msgstr "Đề xuất"
+
+#: app/routes/($lang).generation_.studio/components/studio-doll-panel.tsx
+msgid "左眉の角度（怒り − 困り）"
+msgstr "Góc lông mày trái (giận dữ - bối rối)"
 
 #: app/routes/($lang)._main.generation.about/components/generation-about-page.tsx
 msgid "無料生成してみる！"
@@ -6904,6 +6916,10 @@ msgctxt "meta"
 msgid "You can configure your password settings"
 msgstr "Bạn có thể cài đặt mật khẩu"
 
+#: app/routes/($lang).generation_.studio/utils/studio-expression.ts
+msgid "照れ"
+msgstr "Đỏ mặt"
+
 #: app/lib/generation-sampler.ts
 msgid "turbo・lightning 系のモデル向け"
 msgstr "Dành cho mô hình turbo/lightning"
@@ -9202,6 +9218,10 @@ msgstr "Danh sách người theo dõi"
 msgid "報告内容を選択してください"
 msgstr "Vui lòng chọn lý do báo cáo"
 
+#: app/routes/($lang).generation_.studio/components/studio-doll-panel.tsx
+msgid "右眉の高さ"
+msgstr "Độ cao lông mày phải"
+
 #: app/components/mosaic-editor.tsx
 #: app/routes/($lang)._main.new.image/components/post-form-auto-mosaic-bar.tsx
 #: app/utils/image-filter-utils.ts
@@ -10065,6 +10085,10 @@ msgstr "Chia sẻ việc tham gia lên X"
 #: app/routes/($lang)._main.plus._index/components/pass-plan-description.tsx
 msgid "2か月目から ¥{price}/月（税込）{usd}"
 msgstr "từ tháng thứ 2 là ¥{price}/tháng (đã gồm thuế) {usd}"
+
+#: app/routes/($lang).generation_.studio/utils/studio-expression.ts
+msgid "怒り"
+msgstr "Giận dữ"
 
 #: app/routes/($lang).my/components/my-contents.tsx
 msgid "操作履歴"
@@ -14032,6 +14056,10 @@ msgstr "Xem bản dịch"
 msgid "料金が安い"
 msgstr "Giá rẻ hơn"
 
+#: app/routes/($lang).generation_.studio/components/studio-doll-panel.tsx
+msgid "右眉の角度（怒り − 困り）"
+msgstr "Góc lông mày phải (giận dữ - bối rối)"
+
 #: app/routes/($lang)._main.plus._index/components/plus-faq.tsx
 msgid "Stripe によるクレジットカード決済です。加入日から1か月ごとに自動で更新されます。"
 msgstr "Thanh toán bằng thẻ tín dụng qua Stripe. Sẽ tự động gia hạn mỗi tháng kể từ ngày đăng ký."
@@ -16334,6 +16362,10 @@ msgstr "Hiển thị người dùng đã tắt tiếng"
 #: app/utils/image-filter-utils.ts
 msgid "ノイズ"
 msgstr "Nhiễu"
+
+#: app/routes/($lang).generation_.studio/components/studio-doll-panel.tsx
+msgid "左眉の高さ"
+msgstr "Độ cao lông mày trái"
 
 #: app/config.ts
 msgctxt "meta"
@@ -20854,6 +20886,10 @@ msgstr "Đang làm mới..."
 #: app/routes/($lang)._main.plus._index/components/plus-note-list.tsx
 msgid "解約を申し出る場合は、解約手続きの完了日以降に到来する加入期間満了日をもって、本プランは終了します。"
 msgstr "Khi yêu cầu hủy, gói sẽ chấm dứt khi hết thời hạn đăng ký sau khi hoàn tất thủ tục hủy."
+
+#: app/routes/($lang).generation_.studio/components/studio-doll-panel.tsx
+msgid "舌の横の向き（右 − 左）"
+msgstr "Hướng lưỡi (phải - trái)"
 
 #: app/routes/($lang)._main.$user.albums.$album._index/components/album-article-header.tsx
 msgid "最新の作品"
@@ -31602,6 +31638,10 @@ msgstr "Giới hạn hiện tại của bạn là {0} giây/video và tối đa 
 msgid "章へ移動"
 msgstr "Đi đến phần"
 
+#: app/routes/($lang).generation_.studio/utils/studio-expression.ts
+msgid "困り"
+msgstr "Bối rối"
+
 #: app/components/crop-image-field.tsx
 msgid "アニメーション画像は動きを残すため、中央を自動で切り抜いて登録します"
 msgstr "Hình ảnh động sẽ tự động được cắt ở giữa để giữ lại chuyển động"
@@ -35239,6 +35279,10 @@ msgstr "Thỏa sức tạo ảnh vô hạn từ minh họa đến chân thực!"
 #: app/routes/($lang)._main.posts.$post._index/components/work-promotion-button.tsx
 msgid "プレミアムコイン {0} 枚で、今から{days}日間この作品を宣伝枠に出せます。プランに入っていなくても使えます。"
 msgstr "Chỉ với {0} xu premium, bạn có thể đưa tác phẩm này lên vị trí quảng bá trong {days} ngày. Có thể dùng ngay cả khi chưa đăng ký gói."
+
+#: app/routes/($lang).generation_.studio/components/studio-doll-panel.tsx
+msgid "視線（下 − 上）"
+msgstr "Ánh nhìn (xuống - lên)"
 
 #: app/routes/($lang)._main.models.u.$id/components/user-model-detail.tsx
 msgid "元のモデルは{sourceSite}で公開されています（作者: {sourceCreator}）。"

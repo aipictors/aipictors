@@ -922,6 +922,10 @@ msgstr "Faça upgrade para Standard para até {upgradeLimit} obras"
 msgid "リクエストを見る"
 msgstr "Ver encomendas"
 
+#: app/routes/($lang).generation_.studio/components/studio-doll-panel.tsx
+msgid "視線（右 − 左）"
+msgstr "Olhar (Direita - Esquerda)"
+
 #: app/routes/($lang)._main.new.image/components/post-form-item-event.tsx
 msgid "開始後に投稿可能になります。"
 msgstr "Você pode publicar quando iniciar."
@@ -1501,6 +1505,10 @@ msgstr "Fotos de IA criativas"
 #: app/routes/($lang).generation._index/components/scene-3d/scene-3d-editor.tsx
 msgid "前後"
 msgstr "Z"
+
+#: app/routes/($lang).generation_.studio/utils/studio-expression.ts
+msgid "への字"
+msgstr "Carrancudo"
 
 #: app/routes/($lang).generation_.studio/components/studio-doll-panel.tsx
 msgid "つま先全体"
@@ -3658,6 +3666,10 @@ msgstr "1 imagem = 10pt"
 #: app/routes/($lang)._main.posts.$post._index/components/recommend-button.tsx
 msgid "推薦"
 msgstr "Recomendar"
+
+#: app/routes/($lang).generation_.studio/components/studio-doll-panel.tsx
+msgid "左眉の角度（怒り − 困り）"
+msgstr "Ângulo da sobrancelha esquerda (Bravo - Preocupado)"
 
 #: app/routes/($lang)._main.generation.about/components/generation-about-page.tsx
 msgid "無料生成してみる！"
@@ -6903,6 +6915,10 @@ msgctxt "meta"
 msgid "You can configure your password settings"
 msgstr "Configure as opções da sua senha"
 
+#: app/routes/($lang).generation_.studio/utils/studio-expression.ts
+msgid "照れ"
+msgstr "Rubor"
+
 #: app/lib/generation-sampler.ts
 msgid "turbo・lightning 系のモデル向け"
 msgstr "Para modelos turbo / lightning"
@@ -9201,6 +9217,10 @@ msgstr "Veja e gerencie seus seguidores"
 msgid "報告内容を選択してください"
 msgstr "Selecione um motivo"
 
+#: app/routes/($lang).generation_.studio/components/studio-doll-panel.tsx
+msgid "右眉の高さ"
+msgstr "Altura da sobrancelha direita"
+
 #: app/components/mosaic-editor.tsx
 #: app/routes/($lang)._main.new.image/components/post-form-auto-mosaic-bar.tsx
 #: app/utils/image-filter-utils.ts
@@ -10064,6 +10084,10 @@ msgstr "Compartilhar no X"
 #: app/routes/($lang)._main.plus._index/components/pass-plan-description.tsx
 msgid "2か月目から ¥{price}/月（税込）{usd}"
 msgstr "depois ¥{price}/mês (com impostos) {usd}"
+
+#: app/routes/($lang).generation_.studio/utils/studio-expression.ts
+msgid "怒り"
+msgstr "Bravo"
 
 #: app/routes/($lang).my/components/my-contents.tsx
 msgid "操作履歴"
@@ -14030,6 +14054,10 @@ msgstr "Ver tradução"
 msgid "料金が安い"
 msgstr "Mais barato"
 
+#: app/routes/($lang).generation_.studio/components/studio-doll-panel.tsx
+msgid "右眉の角度（怒り − 困り）"
+msgstr "Ângulo da sobrancelha direita (Bravo - Preocupado)"
+
 #: app/routes/($lang)._main.plus._index/components/plus-faq.tsx
 msgid "Stripe によるクレジットカード決済です。加入日から1か月ごとに自動で更新されます。"
 msgstr "Cartão de crédito via Stripe. O plano renova mensalmente a partir do dia da assinatura."
@@ -16332,6 +16360,10 @@ msgstr "Mostrar usuários silenciados"
 #: app/utils/image-filter-utils.ts
 msgid "ノイズ"
 msgstr "Ruído"
+
+#: app/routes/($lang).generation_.studio/components/studio-doll-panel.tsx
+msgid "左眉の高さ"
+msgstr "Altura da sobrancelha esquerda"
 
 #: app/config.ts
 msgctxt "meta"
@@ -20852,6 +20884,10 @@ msgstr "Atualizando..."
 #: app/routes/($lang)._main.plus._index/components/plus-note-list.tsx
 msgid "解約を申し出る場合は、解約手続きの完了日以降に到来する加入期間満了日をもって、本プランは終了します。"
 msgstr "Se você solicitar o cancelamento, o plano termina na data de vencimento do período de assinatura que vier depois da conclusão do cancelamento."
+
+#: app/routes/($lang).generation_.studio/components/studio-doll-panel.tsx
+msgid "舌の横の向き（右 − 左）"
+msgstr "Direção da língua (Direita - Esquerda)"
 
 #: app/routes/($lang)._main.$user.albums.$album._index/components/album-article-header.tsx
 msgid "最新の作品"
@@ -31600,6 +31636,10 @@ msgstr "Seu limite atual é de {0} segundos por vídeo e {1} segundos no total p
 msgid "章へ移動"
 msgstr "Ir para a seção"
 
+#: app/routes/($lang).generation_.studio/utils/studio-expression.ts
+msgid "困り"
+msgstr "Preocupado"
+
 #: app/components/crop-image-field.tsx
 msgid "アニメーション画像は動きを残すため、中央を自動で切り抜いて登録します"
 msgstr "Imagens animadas mantêm a animação; o centro é recortado automaticamente"
@@ -35237,6 +35277,10 @@ msgstr "Gere de tudo, desde ilustrações até estilos realistas!"
 #: app/routes/($lang)._main.posts.$post._index/components/work-promotion-button.tsx
 msgid "プレミアムコイン {0} 枚で、今から{days}日間この作品を宣伝枠に出せます。プランに入っていなくても使えます。"
 msgstr "Divulgue esta obra por {days} dias por {0} moedas premium. Não precisa de plano."
+
+#: app/routes/($lang).generation_.studio/components/studio-doll-panel.tsx
+msgid "視線（下 − 上）"
+msgstr "Olhar (Baixo - Cima)"
 
 #: app/routes/($lang)._main.models.u.$id/components/user-model-detail.tsx
 msgid "元のモデルは{sourceSite}で公開されています（作者: {sourceCreator}）。"
