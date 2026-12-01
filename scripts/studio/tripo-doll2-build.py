@@ -338,11 +338,48 @@ for _ in range(60):
     P = smooth_field(P, 1, keep=0.5, mask=band)
     P = P + (smooth_field(P, 1, keep=0.5, mask=band) - P) * (-1.04)
 
+# 細い溝（入力のタイツの縫い目・縁が形になった線）だけをならす。筋肉のような広い凹凸は残る
+if CONFIG.get("creaseSmooth", 0) > 0:
+    lap = smooth_field(P, 2, keep=0.0) - P
+    crease = smoothstep((np.linalg.norm(lap, axis=1) - CONFIG.get("creaseThresh", 0.0012)) / 0.0008)
+    crease = np.clip(smooth_field(crease[:, None], 2, keep=0.5)[:, 0] * 1.5, 0, 1) * (1 - fine)
+    for _ in range(CONFIG["creaseSmooth"]):
+        P = smooth_field(P, 1, keep=0.5, mask=crease)
+        P = P + (smooth_field(P, 1, keep=0.5, mask=crease) - P) * (-1.04)
+    print("BUILD crease", int((crease > 0.5).sum()))
+
+# 人形の継ぎ目のような細く深い溝（Tripo が作ることがある。面が重なっていてならしでは消えない）を埋める。
+# ボクセルで作り直した面（溝は埋まる）から離れている点だけをその面へ寄せる。手・足・頭はそのまま
+if CONFIG.get("grooveVoxel", 0) > 0:
+    from mathutils import Vector
+    from mathutils.bvhtree import BVHTree
+
+    tmp = bpy.data.meshes.new("groove")
+    tmp.from_pydata(P.tolist(), [], [tuple(f.vertices) for f in mesh.polygons])
+    tobj = bpy.data.objects.new("groove", tmp)
+    bpy.context.scene.collection.objects.link(tobj)
+    rm = tobj.modifiers.new("r", "REMESH")
+    rm.mode = "VOXEL"
+    rm.voxel_size = CONFIG["grooveVoxel"]
+    dg = bpy.context.evaluated_depsgraph_get()
+    bvh = BVHTree.FromObject(tobj, dg)
+    near = np.array([bvh.find_nearest(Vector(p))[0] for p in P])
+    dist = np.linalg.norm(near - P, axis=1)
+    g = smoothstep((dist - CONFIG.get("grooveMin", 0.0006)) / 0.0008) * (1 - fine)
+    g = np.clip(smooth_field(g[:, None], 4, keep=0.5)[:, 0] * 1.6, 0, 1) * (1 - fine)
+    P = P + (near - P) * g[:, None]
+    for _ in range(int(CONFIG.get("grooveSmooth", 20))):
+        P = smooth_field(P, 1, keep=0.5, mask=g)
+        P = P + (smooth_field(P, 1, keep=0.5, mask=g) - P) * (-1.04)
+    bpy.data.objects.remove(tobj, do_unlink=True)
+    bpy.data.meshes.remove(tmp)
+    print("BUILD groove", int((g > 0.5).sum()), "max", round(float(dist[fine < 0.5].max()) * 1000, 1), "mm")
+
 
 if CONFIG["scalpSmooth"] > 0:
     hv = np.nonzero(weight_of(["head"]) > 0.5)[0]
     head_mid = 0.5 * (P[hv].min(0) + P[hv].max(0))
-    scalp = weight_of(["head"]) * smoothstep((P[:, 2] - (EYE["z"] + EYE["b"] * 0.6)) / 0.01)
+    scalp = weight_of(["head"]) * smoothstep((P[:, 2] - (EYE["z"] + EYE["b"] * 0.6)) / CONFIG.get("scalpBlend", 0.01))
     # 耳（横に出ている所）は除く
     ear = smoothstep((np.abs(P[:, 0]) - CONFIG.get("earX", 0.07)) / 0.006) * smoothstep((EYE["z"] + 0.05 - P[:, 2]) / 0.01) * smoothstep((P[:, 1] - head_mid[1] + 0.03) / 0.01)
     scalp *= 1 - ear
@@ -358,7 +395,7 @@ if CONFIG["scalpSmooth"] > 0:
     smooth_r = np.empty(len(sel))
     for i0 in range(0, len(sel), 800):
         cosang = np.clip(d[i0 : i0 + 800] @ dr.T, -1, 1)
-        w = np.exp(-((1 - cosang) / 0.02))
+        w = np.exp(-((1 - cosang) / CONFIG.get("scalpKernel", 0.02)))
         smooth_r[i0 : i0 + 800] = (w @ rr) / w.sum(1)
     m = scalp[sel]
     P[sel] = center + d * (r + (smooth_r - r) * m)[:, None]
@@ -675,6 +712,16 @@ if CONFIG.get("torsoRemap", True):
     zj = [heads[k][2] for k in t_chain] + [heads["head"][2]]
     mids = [(zj[i] + zj[i + 1]) / 2 for i in range(len(t_chain))]
     # 腰は脚の付け根の少し上まで、首は頭の付け根まで
+    # 太ももの重みは脚の付け根より上（腹・腰）へ広げない（座ると腹に斜めの線が出る）。上の分は腰へ
+    if CONFIG.get("upLegCut", 0.0) > 0:
+        for side in ("left", "right"):
+            cu = NAMES.index(side + "UpperLeg")
+            j0, j1 = heads[side + "UpperLeg"], heads[side + "LowerLeg"]
+            L = np.linalg.norm(j1 - j0)
+            f = smoothstep((j0[2] + CONFIG["upLegCut"] * L - P[:, 2]) / (0.12 * L) + 0.5)
+            moved = W[:, cu] * (1 - f)
+            W[:, cu] -= moved
+            W[:, NAMES.index("hips")] += moved
     T = W[:, t_cols].sum(1)
     Wt = np.stack([np.interp(P[:, 2], mids, np.eye(len(t_chain))[i]) for i in range(len(t_chain))], 1)
     W[:, t_cols] = T[:, None] * Wt
