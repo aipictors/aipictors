@@ -5399,7 +5399,7 @@ msgstr "Опубликовать заказ | Открытые заказы | Ai
 
 #: app/components/style-creators/style-creator-card.tsx
 msgid "{years}年前に投稿"
-msgstr ""
+msgstr "Опубликовано {years} г. назад"
 
 #: app/routes/($lang).generation_.studio/components/studio-layer-detail.tsx
 #: app/routes/($lang).generation_.studio/components/studio-toolbar.tsx
@@ -11941,7 +11941,7 @@ msgstr "Не удалось загрузить стили"
 
 #: app/components/style-creators/style-creator-card.tsx
 msgid "{days}日前に投稿"
-msgstr ""
+msgstr "Опубликовано {days} дн. назад"
 
 #: app/routes/($lang).events.aipictors-4th-anniversary/anniversary-4th-labels.ts
 msgctxt "4th anniversary stats"
@@ -22153,7 +22153,7 @@ msgstr "Причина жалобы (видна только администр�
 
 #: app/components/style-creators/style-creator-card.tsx
 msgid "{months}か月前に投稿"
-msgstr ""
+msgstr "Опубликовано {months} мес. назад"
 
 #: app/components/genre-works/genre-works-page.tsx
 msgid "作り方"
@@ -26070,7 +26070,7 @@ msgstr "Читайте колонки для взрослых (для лиц с�
 
 #: app/routes/($lang)._main.generation.studio.scenes._index/components/studio-scenes-page.tsx
 msgid "{count} 件"
-msgstr ""
+msgstr "{count} шт."
 
 #: app/routes/($lang)._main.help._index/components/help-sections.ts
 msgid "さっそく始めよう♪"

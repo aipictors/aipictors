@@ -26070,7 +26070,7 @@ msgstr "Lee columnas para adultos, para mayores de 18 años."
 
 #: app/routes/($lang)._main.generation.studio.scenes._index/components/studio-scenes-page.tsx
 msgid "{count} 件"
-msgstr ""
+msgstr "{count} elementos"
 
 #: app/routes/($lang)._main.help._index/components/help-sections.ts
 msgid "さっそく始めよう♪"

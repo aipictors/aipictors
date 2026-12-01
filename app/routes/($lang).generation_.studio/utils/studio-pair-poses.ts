@@ -312,9 +312,9 @@ export const studioPairPresets: StudioPairPreset[] = [
       tags: "arm around shoulder, side by side",
       pose: preset({
         head: rot(0, 0, 8),
-        rightUpperArm: rot(-25, 38),
-        rightLowerArm: rot(15),
-        leftUpperArm: rot(0, 8),
+        leftUpperArm: rot(-20, 62),
+        leftLowerArm: rot(25),
+        rightUpperArm: rot(0, 8),
       }),
     },
     b: {
@@ -325,9 +325,9 @@ export const studioPairPresets: StudioPairPreset[] = [
       tags: "arm around shoulder, side by side",
       pose: preset({
         head: rot(0, 0, -8),
-        leftUpperArm: rot(-25, 38),
-        leftLowerArm: rot(15),
-        rightUpperArm: rot(0, 8),
+        rightUpperArm: rot(-20, 62),
+        rightLowerArm: rot(25),
+        leftUpperArm: rot(0, 8),
       }),
     },
   },
