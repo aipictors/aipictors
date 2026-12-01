@@ -165,7 +165,7 @@ export function StudioProgressBadge(props: {
       type="button"
       onClick={props.onOpen}
       title={t`生成履歴を開く`}
-      className="absolute top-12 left-1/2 z-20 flex w-60 max-w-[88%] -translate-x-1/2 items-center gap-2 rounded-xl bg-black/75 p-2 text-left text-white shadow-lg"
+      className="absolute top-16 left-1/2 z-20 flex w-60 max-w-[88%] -translate-x-1/2 items-center gap-2 rounded-xl bg-black/75 p-2 text-left text-white shadow-lg"
       role="status"
       aria-live="polite"
       data-testid="studio-progress-badge"
@@ -237,7 +237,7 @@ export function StudioResultCard(props: {
   const url = normalizeGenerativeFileUrl(latest.imageUrl ?? "")
   return (
     <div
-      className="absolute right-2 bottom-2 z-20 flex w-56 flex-col gap-1.5 rounded-xl bg-background p-2 shadow-xl ring-1 ring-border"
+      className="absolute right-2 bottom-20 z-20 flex w-56 flex-col gap-1.5 rounded-xl bg-background p-2 shadow-xl ring-1 ring-border"
       data-testid="studio-result-card"
     >
       <div className="flex items-center justify-between">

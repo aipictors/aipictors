@@ -11,9 +11,11 @@ import {
   PencilIcon,
   RatioIcon,
   Settings2Icon,
+  SlidersHorizontalIcon,
   UserRoundIcon,
+  VideoIcon,
 } from "lucide-react"
-import { useRef } from "react"
+import { useRef, useState } from "react"
 import { Slider } from "~/components/ui/slider"
 import { Switch } from "~/components/ui/switch"
 import { cn } from "~/lib/utils"
@@ -26,68 +28,109 @@ import {
 } from "~/routes/($lang).generation_.studio/components/studio-toolbar"
 
 export type StudioSection =
-  | "scene"
   | "character"
   | "object"
+  | "scene"
+  | "camera"
   | "draw"
   | "layers"
-  | "size"
+  | "detail"
   | "settings"
 
 export const useStudioSectionItems = () => {
   const { t } = useLingui()
   const items: { id: StudioSection; label: string; icon: LucideIcon }[] = [
-    { id: "scene", label: t`シーン`, icon: MountainIcon },
-    { id: "character", label: t`キャラ`, icon: UserRoundIcon },
-    { id: "object", label: t`オブジェクト`, icon: BoxIcon },
+    { id: "character", label: t`キャラを追加`, icon: UserRoundIcon },
+    { id: "object", label: t`オブジェクトを追加`, icon: BoxIcon },
+    { id: "scene", label: t`シーン・背景`, icon: MountainIcon },
+    { id: "camera", label: t`カメラ`, icon: VideoIcon },
     { id: "draw", label: t`描く`, icon: PencilIcon },
     { id: "layers", label: t`レイヤー`, icon: LayersIcon },
-    { id: "size", label: t`画像サイズ`, icon: RatioIcon },
-    { id: "settings", label: t`設定`, icon: Settings2Icon },
+    { id: "detail", label: t`選んだものの設定（ポーズ・手・表情）`, icon: SlidersHorizontalIcon },
+    { id: "settings", label: t`設定（サイズ・守り方・おまかせ）`, icon: Settings2Icon },
   ]
   return items
 }
 
 /**
- * 左の縦のアイコンメニュー（アイコンの下に文字）
+ * 左端に浮かぶ縦長の丸いツールバー（アイコンだけ。PC はツールチップ、スマホは長押しでラベル）。
+ * 押したツールのパネルだけが 1 つ開く
  */
 export function StudioSideNav(props: {
   section: StudioSection | null
   onChange: (section: StudioSection | null) => void
   layerCount: number
+  hasSelection: boolean
+  isCompact?: boolean
 }) {
   const { t } = useLingui()
-  const items = useStudioSectionItems()
+  const items = useStudioSectionItems().filter(
+    (item) => item.id !== "detail" || props.hasSelection,
+  )
+  const [peek, setPeek] = useState<StudioSection | null>(null)
+  const pressTimer = useRef<number | null>(null)
+  const clearPress = () => {
+    if (pressTimer.current !== null) window.clearTimeout(pressTimer.current)
+    pressTimer.current = null
+  }
   return (
     <nav
-      aria-label={t`メニュー`}
-      className="flex w-[72px] shrink-0 flex-col items-stretch gap-1 border-r bg-muted/30 p-1.5"
+      aria-label={t`ツール`}
+      className={cn(
+        "absolute left-2 z-20 flex flex-col items-center gap-0.5 rounded-full bg-neutral-900/70 p-1 shadow-lg ring-1 ring-white/10 backdrop-blur",
+        props.isCompact ? "top-14" : "top-1/2 -translate-y-1/2",
+      )}
       data-testid="studio-side-nav"
     >
       {items.map((item) => {
         const Icon = item.icon
         const isActive = props.section === item.id
         return (
-          <button
-            key={item.id}
-            type="button"
-            onClick={() => props.onChange(isActive ? null : item.id)}
-            aria-pressed={isActive}
-            className={cn(
-              "relative flex flex-col items-center gap-1 rounded-xl px-1 py-2 text-[10px] leading-tight transition-colors",
-              isActive
-                ? "bg-fuchsia-500/15 font-semibold text-fuchsia-600 dark:text-fuchsia-300"
-                : "text-muted-foreground hover:bg-muted hover:text-foreground",
-            )}
-          >
-            <Icon className="size-5" />
-            {item.label}
-            {item.id === "layers" && props.layerCount > 0 && (
-              <span className="absolute top-1 right-1.5 rounded-full bg-muted-foreground/20 px-1 text-[9px] tabular-nums">
-                {props.layerCount}
-              </span>
-            )}
-          </button>
+          <div key={item.id} className="group relative">
+            <button
+              type="button"
+              onClick={() => props.onChange(isActive ? null : item.id)}
+              onPointerDown={(event) => {
+                if (event.pointerType !== "touch") return
+                clearPress()
+                pressTimer.current = window.setTimeout(() => {
+                  setPeek(item.id)
+                  window.setTimeout(() => setPeek(null), 1400)
+                }, 450)
+              }}
+              onPointerUp={clearPress}
+              onPointerLeave={clearPress}
+              onPointerCancel={clearPress}
+              aria-label={item.label}
+              aria-pressed={isActive}
+              data-testid={`studio-tool-${item.id}`}
+              className={cn(
+                "relative flex items-center justify-center rounded-full transition-colors",
+                props.isCompact ? "size-11" : "size-10",
+                isActive
+                  ? "bg-violet-500 text-white"
+                  : "text-white/80 hover:bg-white/15 hover:text-white",
+              )}
+            >
+              <Icon className="size-5" />
+              {item.id === "layers" && props.layerCount > 0 && (
+                <span className="absolute top-0.5 right-0.5 min-w-4 rounded-full bg-white/90 px-1 text-center text-[9px] text-neutral-900 tabular-nums leading-4">
+                  {props.layerCount}
+                </span>
+              )}
+            </button>
+            <span
+              className={cn(
+                "pointer-events-none absolute top-1/2 left-full ml-2 -translate-y-1/2 whitespace-nowrap rounded-md bg-neutral-900/90 px-2 py-1 text-[11px] text-white shadow",
+                peek === item.id
+                  ? "block"
+                  : "hidden md:group-hover:block",
+              )}
+              role="tooltip"
+            >
+              {item.label}
+            </span>
+          </div>
         )
       })}
     </nav>

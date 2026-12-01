@@ -1,6 +1,6 @@
 import type { MessageDescriptor } from "@lingui/core"
 import { useLingui } from "@lingui/react/macro"
-import { Loader2Icon, Redo2Icon, Undo2Icon } from "lucide-react"
+import { Loader2Icon, XIcon } from "lucide-react"
 import {
   useCallback,
   useContext,
@@ -40,7 +40,6 @@ import { setScene3dRegions } from "~/routes/($lang).generation._index/utils/scen
 import { StudioAssetPanel } from "~/routes/($lang).generation_.studio/components/studio-asset-panel"
 import {
   StudioCameraPanel,
-  StudioViewCube,
 } from "~/routes/($lang).generation_.studio/components/studio-camera-panel"
 import {
   StudioDrawingCanvas,
@@ -67,7 +66,11 @@ import {
   SheetHeader,
   SheetTitle,
 } from "~/components/ui/sheet"
-import { StudioBottomBar } from "~/routes/($lang).generation_.studio/components/studio-bottom-bar"
+import {
+  StudioBottomBar,
+  StudioPromptField,
+  StudioRandomButton,
+} from "~/routes/($lang).generation_.studio/components/studio-bottom-bar"
 import {
   type StudioGizmoTool,
   StudioFloatingToolbar,
@@ -111,7 +114,10 @@ import {
   StudioSideNav,
   StudioSizePanel,
 } from "~/routes/($lang).generation_.studio/components/studio-side-nav"
-import { StudioTopBar } from "~/routes/($lang).generation_.studio/components/studio-top-bar"
+import {
+  StudioModelButton,
+  StudioTopBar,
+} from "~/routes/($lang).generation_.studio/components/studio-top-bar"
 import { StudioLayerDetail } from "~/routes/($lang).generation_.studio/components/studio-layer-detail"
 import { StudioLayerPanel } from "~/routes/($lang).generation_.studio/components/studio-layer-panel"
 import {
@@ -333,7 +339,7 @@ function StudioWorkspace() {
   const [sheetHeight, setSheetHeight] = useState<StudioSheetHeight>("collapsed")
   const lastHandleTapRef = useRef(0)
   /** PC の左のメニューで開いている項目（null で閉じる） */
-  const [section, setSection] = useState<StudioSection | null>("character")
+  const [section, setSection] = useState<StudioSection | null>(null)
   const [weight, setWeight] = useLocalStorage("generation-studio-weight", 1)
   const [guideMode, setGuideMode] = useLocalStorage<StudioGuideModeValue>(
     "generation-studio-guide-mode",
@@ -528,7 +534,8 @@ function StudioWorkspace() {
               return
             }
             lastHandleTapRef.current = 0
-            if (!isDesktopRef.current) {
+            if (isDesktopRef.current) setSection("detail")
+            else {
               setSheetTab("detail")
               setSheetHeight("half")
             }
@@ -995,7 +1002,8 @@ function StudioWorkspace() {
       }
       if (!isMod && event.key.toLowerCase() === "h" && selected?.kind === "person") {
         event.preventDefault()
-        if (!isDesktop) {
+        if (isDesktop) setSection("detail")
+        else {
           setSheetTab("detail")
           setSheetHeight("half")
         }
@@ -1322,16 +1330,24 @@ function StudioWorkspace() {
 
   // スマホ: 選んでもシートは開かない（浮かぶバーの「詳細」を押したときだけ開く）。選択を外したら「選択中」タブを戻す
   useEffect(() => {
-    if (isDesktop) return
-    if (scene.selectedId === null && sheetTab === "detail") {
-      setSheetTab("character")
+    if (scene.selectedId !== null) return
+    if (isDesktop) {
+      if (section === "detail") setSection(null)
+      return
     }
-  }, [isDesktop, scene.selectedId, sheetTab])
+    if (sheetTab === "detail") {
+      setSheetTab("character")
+      setSheetHeight("collapsed")
+    }
+  }, [isDesktop, scene.selectedId, sheetTab, section])
 
   // ---------- 画面 ----------
 
   const openDetail = () => {
-    if (isDesktop) return
+    if (isDesktop) {
+      setSection("detail")
+      return
+    }
     setSheetTab("detail")
     setSheetHeight((current) => (current === "collapsed" ? "half" : current))
   }
@@ -1553,7 +1569,7 @@ function StudioWorkspace() {
   }
 
   const viewport = (
-    <div className="relative min-h-0 flex-1 overflow-hidden bg-[#1f2430]">
+    <div className="absolute inset-0 overflow-hidden bg-[#1b1d24]">
       {/* 背景（色・画像）は 3D の画面の後ろ */}
       {background?.kind === "background" &&
         background.isVisible &&
@@ -1612,13 +1628,13 @@ function StudioWorkspace() {
       )}
       {/* 生成する画像の枠（外を暗くする） */}
       <div
-        className="pointer-events-none absolute rounded-sm border border-white/70"
+        className="pointer-events-none absolute rounded-sm border border-white/25"
         style={{
           left: frame.left,
           top: frame.top,
           width: frame.width,
           height: frame.height,
-          boxShadow: "0 0 0 9999px rgba(10, 12, 18, 0.45)",
+          boxShadow: "0 0 0 9999px rgba(10, 12, 18, 0.3)",
         }}
       />
       {isDrawingTool && (
@@ -1631,47 +1647,6 @@ function StudioWorkspace() {
           onStroke={addStroke}
         />
       )}
-      {/* 見た目・ポーズ・奥行きの切り替え（生成に渡す画像を確かめる） */}
-      <div className="absolute top-2 left-2 flex rounded-full bg-black/55 p-0.5 text-[11px] text-white">
-        {(["model", "pose", "depth"] as const).map((mode) => (
-          <button
-            key={mode}
-            type="button"
-            onClick={() => setViewMode(mode)}
-            className={cn(
-              isDesktop ? "h-7 rounded-full px-2.5" : "h-11 rounded-full px-3",
-              viewMode === mode
-                ? "bg-white text-neutral-900"
-                : "hover:bg-white/15",
-            )}
-          >
-            {viewModeLabels[mode]}
-          </button>
-        ))}
-      </div>
-      <div className="pointer-events-none absolute top-2 right-2 hidden flex-col items-end gap-2 md:flex">
-        <div className="pointer-events-auto">
-          <StudioViewCube
-            camera={scene.camera}
-            onChange={(camera) => changeCamera(camera)}
-          />
-        </div>
-        <span className="rounded-md bg-black/50 px-2 py-0.5 text-[11px] text-white tabular-nums">
-          {Math.round(24 / (2 * Math.tan((scene.camera.fov * Math.PI) / 360)))}
-          mm ・ {size.width}×{size.height}
-        </span>
-      </div>
-      <StudioCameraControls
-        camera={scene.camera}
-        onChange={(camera) => changeCamera(camera)}
-        onFit={fitCamera}
-        isCompact={!isDesktop}
-        focus={(() => {
-          if (selected?.kind !== "person") return null
-          const p = selected.transform.position
-          return { x: p.x, y: p.y + selected.height * 0.55, z: p.z }
-        })()}
-      />
       {isFloatingVisible && anchor !== null && selected !== null && (
         <StudioFloatingToolbar
           anchor={anchor}
@@ -1696,7 +1671,7 @@ function StudioWorkspace() {
             }))
           }
           bubble={
-            selected.kind === "person"
+            selected.kind === "person" && !isDesktop
               ? {
                   prompt: selected.prompt,
                   onChangePrompt: (prompt, mergeKey) =>
@@ -1712,7 +1687,7 @@ function StudioWorkspace() {
         />
       )}
       {(loadingCount > 0 || !isEngineReady) && !loadError && (
-        <div className="pointer-events-none absolute bottom-3 left-1/2 flex -translate-x-1/2 items-center gap-1.5 rounded-full bg-black/60 px-3 py-1 text-white text-xs">
+        <div className="pointer-events-none absolute bottom-20 left-1/2 flex -translate-x-1/2 items-center gap-1.5 rounded-full bg-black/60 px-3 py-1 text-white text-xs">
           <Loader2Icon className="size-3.5 animate-spin" />
           {t`3D の素材を読み込んでいます`}
         </div>
@@ -1723,7 +1698,7 @@ function StudioWorkspace() {
         </div>
       )}
       {tool === "pose" && (
-        <div className="absolute bottom-3 left-1/2 flex -translate-x-1/2 items-center gap-2 rounded-full bg-black/70 py-1 pr-1 pl-3 text-white text-xs">
+        <div className="absolute bottom-20 left-1/2 flex -translate-x-1/2 items-center gap-2 rounded-full bg-black/70 py-1 pr-1 pl-3 text-white text-xs">
           {t`手足（白い点）をドラッグして曲げます`}
           <button
             type="button"
@@ -1731,54 +1706,6 @@ function StudioWorkspace() {
             className="rounded-full bg-white px-2.5 py-1 text-neutral-900"
           >
             {t`終わる`}
-          </button>
-        </div>
-      )}
-      {!isDesktop && (
-        <div className="absolute top-2 right-2 z-10 flex gap-1">
-          <button
-            type="button"
-            onClick={undo}
-            disabled={history.past.length === 0}
-            aria-label={t`元に戻す`}
-            data-testid="studio-float-undo"
-            className="flex size-11 items-center justify-center rounded-full bg-black/60 text-white disabled:opacity-30"
-          >
-            <Undo2Icon className="size-5" />
-          </button>
-          <button
-            type="button"
-            onClick={redo}
-            disabled={history.future.length === 0}
-            aria-label={t`やり直す`}
-            data-testid="studio-float-redo"
-            className="flex size-11 items-center justify-center rounded-full bg-black/60 text-white disabled:opacity-30"
-          >
-            <Redo2Icon className="size-5" />
-          </button>
-        </div>
-      )}
-      {selected !== null && isDesktop && (
-        <div
-          className="absolute top-2 left-1/2 z-10 flex max-w-[60%] -translate-x-1/2 items-center gap-1.5 rounded-full bg-fuchsia-600/90 px-3 py-1 text-white text-xs shadow"
-          data-testid="studio-selection-label"
-        >
-          <span className="truncate font-semibold">
-            {t`選択中`}: {selected.name}
-          </span>
-          <button
-            type="button"
-            onClick={() => {
-              if (isDesktop) setSection("layers")
-              else {
-                setSheetTab("layers")
-                setSheetHeight("half")
-              }
-            }}
-            className="shrink-0 rounded-full bg-white/20 px-2 py-0.5 hover:bg-white/30"
-            title={t`重なって選べないときは、レイヤー一覧から選べます`}
-          >
-            {t`一覧`}
           </button>
         </div>
       )}
@@ -2030,31 +1957,87 @@ function StudioWorkspace() {
   )
 
   const sectionTitles: Record<StudioSection, string> = {
-    scene: t`シーンのテンプレート`,
     character: t`キャラを追加`,
     object: t`オブジェクトを追加`,
+    scene: t`シーン・背景`,
+    camera: t`カメラ`,
     draw: t`描く`,
     layers: t`レイヤー`,
-    size: t`画像サイズ`,
+    detail: selected ? selected.name : t`選んだものの設定`,
     settings: t`設定`,
   }
 
+  const viewModeSwitch = (
+    <div className="flex rounded-full bg-muted p-0.5 text-xs">
+      {(["model", "pose", "depth"] as const).map((mode) => (
+        <button
+          key={mode}
+          type="button"
+          onClick={() => setViewMode(mode)}
+          className={cn(
+            "h-9 flex-1 rounded-full px-3",
+            viewMode === mode
+              ? "bg-violet-500 text-white"
+              : "text-muted-foreground hover:bg-background/60",
+          )}
+        >
+          {viewModeLabels[mode]}
+        </button>
+      ))}
+    </div>
+  )
+
   const sectionContent = (item: StudioSection) => {
     switch (item) {
-      case "scene":
-        return assetPanel("scene")
       case "character":
         return assetPanel("person")
       case "object":
         return assetPanel("object")
+      case "scene":
+        return (
+          <div className="space-y-3">
+            <StudioPromptField />
+            {assetPanel("scene")}
+          </div>
+        )
+      case "camera":
+        return (
+          <StudioCameraControls
+            asPanel
+            camera={scene.camera}
+            onChange={(camera) => changeCamera(camera)}
+            onFit={fitCamera}
+            isCompact={!isDesktop}
+            focus={(() => {
+              if (selected?.kind !== "person") return null
+              const p = selected.transform.position
+              return { x: p.x, y: p.y + selected.height * 0.55, z: p.z }
+            })()}
+          />
+        )
       case "draw":
         return drawPanel
       case "layers":
         return layerPanel
-      case "size":
-        return <StudioSizePanel />
+      case "detail":
+        return detail
       case "settings":
-        return settingsPanel
+        return (
+          <div className="space-y-6">
+            {viewModeSwitch}
+            <StudioRandomButton onRandom={() => setIsRandomOpen(true)} />
+            <StudioModelButton className="w-full max-w-none" />
+            <section className="space-y-2">
+              <h3 className="font-semibold text-sm">{t`構図の守り方`}</h3>
+              {guidePanel}
+            </section>
+            <section className="space-y-2">
+              <h3 className="font-semibold text-sm">{t`画像サイズ`}</h3>
+              <StudioSizePanel />
+            </section>
+            {settingsPanel}
+          </div>
+        )
     }
   }
 
@@ -2067,107 +2050,94 @@ function StudioWorkspace() {
       requestedAt={requestedAt}
       status={generationStatus}
       isLoggedOut={authContext.isNotLoggedIn}
+      canUndo={history.past.length > 0}
+      canRedo={history.future.length > 0}
+      onUndo={undo}
+      onRedo={redo}
     />
   )
 
-  if (isDesktop) {
-    return (
-      <div className="flex h-dvh flex-col bg-background">
-        {topBar}
-        <div className="flex min-h-0 flex-1">
-          <StudioSideNav
-            section={section}
-            onChange={setSection}
-            layerCount={scene.layers.length}
-          />
-          {section !== null && (
-            <aside
-              className="flex w-72 shrink-0 flex-col border-r"
-              data-testid="studio-side-panel"
-            >
-              <h2 className="shrink-0 px-3 pt-3 pb-2 font-semibold text-sm">
-                {sectionTitles[section]}
-              </h2>
-              <div className="min-h-0 flex-1 overflow-y-auto px-3 pb-3">
-                {sectionContent(section)}
-              </div>
-            </aside>
-          )}
-          <main className="flex min-w-0 flex-1 flex-col">
-            <div className="relative flex min-h-0 flex-1">{viewport}</div>
-            {bottomBar}
-          </main>
-          <aside
-            className="flex w-80 shrink-0 flex-col border-l xl:w-96"
-            data-testid="studio-property-panel"
-          >
-            <div className="min-h-0 flex-1 overflow-y-auto p-3">
-              <h2 className="mb-3 flex items-center justify-between gap-2 font-semibold text-sm">
-                <span className="truncate">
-                  {selected ? selected.name : t`選んだものの設定`}
-                </span>
-              </h2>
-              {detail}
-              <div className="mt-6 border-t pt-4">
-                <h2 className="mb-3 font-semibold text-sm">{t`構図の守り方`}</h2>
-                {guidePanel}
-              </div>
-            </div>
-          </aside>
-        </div>
-        {hiddenSubmission}
-        {dialogs}
-      </div>
-    )
-  }
+  const isSheetOpen = sheetHeight !== "collapsed"
+  const railSection = isDesktop ? section : isSheetOpen ? sheetTab : null
+  const rail = (
+    <StudioSideNav
+      section={railSection}
+      onChange={(next) => {
+        if (isDesktop) {
+          setSection(next)
+          return
+        }
+        if (next === null || (next === sheetTab && isSheetOpen)) {
+          setSheetHeight("collapsed")
+          return
+        }
+        setSheetTab(next)
+        if (!isSheetOpen) setSheetHeight("half")
+      }}
+      layerCount={scene.layers.length}
+      hasSelection={selected !== null}
+      isCompact={!isDesktop}
+    />
+  )
 
   const sheetOffset =
-    sheetHeight === "collapsed"
-      ? "calc(4.25rem + env(safe-area-inset-bottom) + 0.5rem)"
+    isDesktop || sheetHeight === "collapsed"
+      ? "calc(0.75rem + env(safe-area-inset-bottom))"
       : sheetHeight === "half"
-        ? "calc(46dvh + env(safe-area-inset-bottom) + 0.5rem)"
-        : null
+        ? "calc(40dvh + env(safe-area-inset-bottom) + 0.75rem)"
+        : "calc(86dvh + env(safe-area-inset-bottom) + 0.75rem)"
+
+  const stage = (
+    <div className="relative min-h-0 flex-1 overflow-hidden">
+      {viewport}
+      {topBar}
+      {rail}
+      {isDesktop && section !== null && (
+        <aside
+          className="absolute top-16 bottom-20 left-[3.75rem] z-10 flex w-80 flex-col rounded-2xl bg-background/90 shadow-xl ring-1 ring-white/10 backdrop-blur-md xl:w-96"
+          data-testid="studio-side-panel"
+        >
+          <div className="flex shrink-0 items-center justify-between px-4 pt-3 pb-2">
+            <h2 className="truncate font-semibold text-sm">
+              {sectionTitles[section]}
+            </h2>
+            <button
+              type="button"
+              onClick={() => setSection(null)}
+              aria-label={t`閉じる`}
+              className="-mr-1 flex size-8 items-center justify-center rounded-full text-muted-foreground hover:bg-muted"
+            >
+              <XIcon className="size-4" />
+            </button>
+          </div>
+          <div className="min-h-0 flex-1 overflow-y-auto px-4 pb-4">
+            {sectionContent(section)}
+          </div>
+        </aside>
+      )}
+      <div
+        className="pointer-events-none absolute inset-x-2 z-30"
+        style={{ bottom: sheetOffset }}
+      >
+        {bottomBar}
+      </div>
+    </div>
+  )
 
   return (
     <div className="fixed inset-0 flex flex-col bg-background">
-      {topBar}
-      <div className="relative flex min-h-0 flex-1 flex-col">{viewport}</div>
-      {/* 浮かせた生成のバー（シートの上） */}
-      {sheetOffset !== null && (
-        <div className="fixed inset-x-2 z-50" style={{ bottom: sheetOffset }}>
-          {bottomBar}
-        </div>
+      {stage}
+      {!isDesktop && (
+        <StudioMobileSheet
+          tab={sheetTab}
+          height={sheetHeight}
+          onChangeTab={setSheetTab}
+          onChangeHeight={setSheetHeight}
+          title={sectionTitles[sheetTab]}
+        >
+          {sectionContent(sheetTab)}
+        </StudioMobileSheet>
       )}
-      <StudioMobileSheet
-        tab={sheetTab}
-        height={sheetHeight}
-        onChangeTab={setSheetTab}
-        onChangeHeight={setSheetHeight}
-        hasSelection={selected !== null}
-      >
-        {sheetTab === "detail" && detail}
-        {sheetTab === "scene" && assetPanel("scene")}
-        {sheetTab === "character" && assetPanel("person")}
-        {sheetTab === "object" && assetPanel("object")}
-        {sheetTab === "layers" && layerPanel}
-        {sheetTab === "settings" && (
-          <div className="space-y-6">
-            <section className="space-y-2">
-              <h3 className="font-semibold text-sm">{t`構図の守り方`}</h3>
-              {guidePanel}
-            </section>
-            <section className="space-y-2">
-              <h3 className="font-semibold text-sm">{t`画像サイズ`}</h3>
-              <StudioSizePanel />
-            </section>
-            <section className="space-y-2">
-              <h3 className="font-semibold text-sm">{t`描く`}</h3>
-              {drawPanel}
-            </section>
-            {settingsPanel}
-          </div>
-        )}
-      </StudioMobileSheet>
       {hiddenSubmission}
       {dialogs}
     </div>

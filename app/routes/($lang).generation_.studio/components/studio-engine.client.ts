@@ -498,7 +498,7 @@ export const createStudioEngine = (
   const selectionGroup = new Group()
   scene.add(selectionGroup)
   const selectionBox = new Box3()
-  const selectionHelper = new Box3Helper(selectionBox, 0xe879f9)
+  const selectionHelper = new Box3Helper(selectionBox, 0xa78bfa)
   ;(selectionHelper.material as LineBasicMaterial).depthTest = false
   selectionHelper.renderOrder = 9
   selectionHelper.visible = false
@@ -514,9 +514,9 @@ export const createStudioEngine = (
   const selectionRing = new Mesh(
     new RingGeometry(0.9, 1, 48),
     new MeshBasicMaterial({
-      color: 0xe879f9,
+      color: 0xa78bfa,
       transparent: true,
-      opacity: 0.9,
+      opacity: 0.5,
       side: DoubleSide,
       depthTest: false,
     }),
@@ -532,9 +532,9 @@ export const createStudioEngine = (
   scene.add(jointGroup)
   const jointGeometry = new SphereGeometry(1, 16, 12)
   const editHandleMaterial = new MeshBasicMaterial({
-    color: 0xe879f9,
+    color: 0xa78bfa,
     transparent: true,
-    opacity: 0.85,
+    opacity: 0.5,
     depthTest: false,
   })
   const jointMaterial = new MeshBasicMaterial({

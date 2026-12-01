@@ -24,6 +24,8 @@ type Props = {
   onChange: (camera: Partial<StudioCamera>) => void
   onFit: () => void
   isCompact?: boolean
+  /** パネルの中に置く（開閉ボタン・ヒントなし、位置は固定しない） */
+  asPanel?: boolean
   /** 回る中心（選択中の人物。なければ今の注視点のまま） */
   focus?: { x: number; y: number; z: number } | null
 }
@@ -207,7 +209,7 @@ export function StudioCameraControls(props: Props) {
     high: t`俯瞰`,
   }
 
-  if (props.isCompact && !isOpen) {
+  if (!props.asPanel && props.isCompact && !isOpen) {
     return (
       <button
         type="button"
@@ -225,12 +227,14 @@ export function StudioCameraControls(props: Props) {
   return (
     <div
       className={cn(
-        "pointer-events-none absolute left-2 z-10 flex flex-col items-start gap-1.5",
-        props.isCompact ? "bottom-36" : "bottom-2",
+        "flex flex-col items-start gap-2",
+        !props.asPanel &&
+          "pointer-events-none absolute left-2 z-10 gap-1.5",
+        !props.asPanel && (props.isCompact ? "bottom-36" : "bottom-2"),
       )}
       data-testid="studio-camera-controls"
     >
-      {!isHintClosed && !props.isCompact && (
+      {!props.asPanel && !isHintClosed && !props.isCompact && (
         <div className="pointer-events-auto flex max-w-64 items-start gap-1.5 rounded-lg bg-black/70 px-2.5 py-1.5 text-[11px] text-white leading-snug">
           <span>
             {props.isCompact
@@ -247,7 +251,7 @@ export function StudioCameraControls(props: Props) {
           </button>
         </div>
       )}
-      {props.isCompact && (
+      {!props.asPanel && props.isCompact && (
         <button
           type="button"
           onClick={() => setIsOpen(false)}

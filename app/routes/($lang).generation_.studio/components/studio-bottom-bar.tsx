@@ -1,5 +1,11 @@
 import { useLingui } from "@lingui/react/macro"
-import { DicesIcon, Loader2Icon, SparklesIcon } from "lucide-react"
+import {
+  DicesIcon,
+  Loader2Icon,
+  Redo2Icon,
+  SparklesIcon,
+  Undo2Icon,
+} from "lucide-react"
 import { cn } from "~/lib/utils"
 import { useGenerationContext } from "~/routes/($lang).generation._index/hooks/use-generation-context"
 import { useImagesPerRequest } from "~/routes/($lang).generation._index/hooks/use-max-images-per-request"
@@ -11,7 +17,6 @@ import {
 import { useGenerationCoinSummaryValue } from "~/routes/($lang).generation._index/utils/generation-coin-store"
 import { usePremiumCoinGenerationSetting } from "~/routes/($lang).settings/components/premium-coin-generation-setting"
 import type { StudioGenerationStatus } from "~/routes/($lang).generation_.studio/components/studio-generation-status"
-import { StudioRecentResults } from "~/routes/($lang).generation_.studio/components/studio-recent-results"
 
 type Props = {
   onGenerate: () => void
@@ -23,6 +28,10 @@ type Props = {
   status?: StudioGenerationStatus
   /** ログインしていない（生成を押すとログインの案内が出る） */
   isLoggedOut?: boolean
+  canUndo?: boolean
+  canRedo?: boolean
+  onUndo?: () => void
+  onRedo?: () => void
 }
 
 /** 残りのコイン（生成画面のプロンプト欄と同じ。無ければ null） */
@@ -63,101 +72,102 @@ export const useStudioGenerationCost = () => {
   return { coins, count }
 }
 
-/**
- * 下のバー: おまかせ・全体のプロンプト（1 行）・「この構図で生成」、生成した結果のサムネ
- */
-export function StudioBottomBar(props: Props) {
+/** 「おまかせ」ボタン（設定のパネルの中） */
+export function StudioRandomButton(props: { onRandom: () => void }) {
   const { t } = useLingui()
-  const context = useGenerationContext()
-  const cost = useStudioGenerationCost()
-  const balance = useStudioCoinBalance()
-  const isBusy = props.isGenerating || props.status?.isGenerating === true
-
-  const generateButton = (
-    <button
-      type="button"
-      onClick={props.onGenerate}
-      disabled={props.isGenerating}
-      aria-busy={isBusy}
-      data-testid="studio-generate-button"
-      className={cn(
-        "flex shrink-0 items-center justify-center gap-2 rounded-full bg-gradient-to-r from-fuchsia-500 to-violet-500 font-bold text-white shadow-lg transition-opacity hover:opacity-90 disabled:opacity-60",
-        props.isCompact ? "h-11 px-4 text-sm" : "h-12 px-6",
-      )}
-    >
-      {isBusy ? (
-        <Loader2Icon className="size-5 animate-spin" />
-      ) : (
-        <SparklesIcon className="size-5" />
-      )}
-      <span className="flex flex-col items-start leading-tight">
-        <span>
-          {props.status?.isGenerating
-            ? props.status.label
-            : props.isCompact
-              ? t`生成`
-              : t`この構図で生成`}
-        </span>
-        <span className="font-normal text-[10px] opacity-90">
-          {balance === null
-            ? t`${cost.count}枚・${cost.coins}コイン`
-            : t`${cost.count}枚・${cost.coins}コイン（残り${balance.toLocaleString()}）`}
-        </span>
-      </span>
-    </button>
-  )
-
-  const diceButton = (
+  return (
     <button
       type="button"
       onClick={props.onRandom}
       title={t`おまかせ（ランダムにいい感じの構図を作る）`}
       data-testid="studio-random-button"
-      className={cn(
-        "flex shrink-0 items-center justify-center gap-1.5 rounded-full border bg-background font-medium hover:bg-muted",
-        props.isCompact ? "size-11" : "h-12 px-4 text-sm",
-      )}
+      className="flex h-10 w-full items-center justify-center gap-1.5 rounded-full border bg-background font-medium text-sm hover:bg-muted"
     >
-      <DicesIcon className="size-5 text-fuchsia-500" />
-      {!props.isCompact && t`おまかせ`}
+      <DicesIcon className="size-5 text-violet-500" />
+      {t`おまかせで構図を作る`}
     </button>
   )
+}
 
-  const promptInput = (
+/** 全体の雰囲気・背景のプロンプト（シーンのパネルの中） */
+export function StudioPromptField() {
+  const { t } = useLingui()
+  const context = useGenerationContext()
+  return (
     <input
       value={context.config.promptText}
       onChange={(event) => context.updatePrompt(event.target.value)}
       placeholder={t`全体の雰囲気・背景（例: 夕焼けの教室、やわらかい光）`}
-      className={cn(
-        "min-w-0 flex-1 rounded-full border bg-background px-4 text-sm outline-none focus:ring-2 focus:ring-fuchsia-400",
-        props.isCompact ? "h-11" : "h-12",
-      )}
+      className="h-10 w-full min-w-0 rounded-full border bg-background px-4 text-sm outline-none focus:ring-2 focus:ring-violet-400"
       data-testid="studio-prompt-input"
     />
   )
+}
 
-  if (props.isCompact) {
-    return (
-      <div className="flex items-center gap-1.5">
-        {diceButton}
-        {promptInput}
-        {generateButton}
-      </div>
-    )
-  }
+/**
+ * 下の 1 本の丸いバー: 元に戻す・やり直す・生成（コイン）。生成中は進みの表示に変わる
+ */
+export function StudioBottomBar(props: Props) {
+  const { t } = useLingui()
+  const cost = useStudioGenerationCost()
+  const balance = useStudioCoinBalance()
+  const isBusy = props.isGenerating || props.status?.isGenerating === true
+
+  const roundButton =
+    "flex size-10 shrink-0 items-center justify-center rounded-full text-white/85 hover:bg-white/15 disabled:opacity-30 disabled:hover:bg-transparent"
 
   return (
-    <div className="flex shrink-0 items-center gap-2 border-t bg-background px-3 py-2">
-      <StudioRecentResults
-        variant="strip"
-        requestedAt={props.requestedAt}
-        className="max-w-[32%] shrink"
-      />
-      <div className="flex min-w-0 flex-1 items-center gap-2">
-        {diceButton}
-        {promptInput}
-        {generateButton}
-      </div>
+    <div
+      className="pointer-events-auto mx-auto flex w-fit max-w-full items-center gap-1 rounded-full bg-neutral-900/80 p-1 shadow-lg ring-1 ring-white/10 backdrop-blur"
+      data-testid="studio-bottom-bar"
+    >
+      <button
+        type="button"
+        onClick={props.onUndo}
+        disabled={!props.canUndo}
+        aria-label={t`元に戻す`}
+        title={t`元に戻す（Ctrl+Z）`}
+        data-testid="studio-float-undo"
+        className={roundButton}
+      >
+        <Undo2Icon className="size-5" />
+      </button>
+      <button
+        type="button"
+        onClick={props.onRedo}
+        disabled={!props.canRedo}
+        aria-label={t`やり直す`}
+        title={t`やり直す（Ctrl+Shift+Z）`}
+        data-testid="studio-float-redo"
+        className={roundButton}
+      >
+        <Redo2Icon className="size-5" />
+      </button>
+      <button
+        type="button"
+        onClick={props.onGenerate}
+        disabled={props.isGenerating}
+        aria-busy={isBusy}
+        data-testid="studio-generate-button"
+        title={
+          balance === null
+            ? undefined
+            : t`残り${balance.toLocaleString()}コイン`
+        }
+        className="flex h-10 shrink-0 items-center justify-center gap-2 rounded-full bg-gradient-to-r from-fuchsia-500 to-violet-500 px-5 font-bold text-sm text-white transition-opacity hover:opacity-90 disabled:opacity-60"
+      >
+        {isBusy ? (
+          <Loader2Icon className="size-4 animate-spin" />
+        ) : (
+          <SparklesIcon className="size-4" />
+        )}
+        <span>
+          {props.status?.isGenerating ? props.status.label : t`生成`}
+        </span>
+        <span className="font-normal text-xs opacity-90">
+          {t`${cost.coins}コイン`}
+        </span>
+      </button>
     </div>
   )
 }
