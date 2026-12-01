@@ -1,5 +1,5 @@
 import { useLingui } from "@lingui/react/macro"
-import { FilePlusIcon, FolderOpenIcon, SaveIcon, Trash2Icon } from "lucide-react"
+import { FilePlusIcon, FolderOpenIcon, GlobeIcon, SaveIcon, Share2Icon, Trash2Icon } from "lucide-react"
 import { useState } from "react"
 import { toast } from "sonner"
 import { Button } from "~/components/ui/button"
@@ -17,6 +17,10 @@ type Props = {
   scene: StudioScene
   onLoad: (scene: StudioScene) => void
   onNew: () => void
+  /** シーンを公開する */
+  onPublish?: () => void
+  /** みんなのシーンから読み込む */
+  onBrowse?: () => void
   isCompact?: boolean
 }
 
@@ -116,6 +120,38 @@ export function StudioSceneMenu(props: Props) {
             </ul>
           )}
         </div>
+        {(props.onPublish || props.onBrowse) && (
+          <div className="grid grid-cols-1 gap-1 border-t pt-3">
+            {props.onPublish && (
+              <Button
+                variant="outline"
+                size="sm"
+                className="gap-1.5"
+                onClick={() => {
+                  props.onPublish?.()
+                  setIsOpen(false)
+                }}
+              >
+                <Share2Icon className="size-4" />
+                {t`このシーンを公開する`}
+              </Button>
+            )}
+            {props.onBrowse && (
+              <Button
+                variant="outline"
+                size="sm"
+                className="gap-1.5"
+                onClick={() => {
+                  props.onBrowse?.()
+                  setIsOpen(false)
+                }}
+              >
+                <GlobeIcon className="size-4" />
+                {t`みんなのシーンから読み込む`}
+              </Button>
+            )}
+          </div>
+        )}
         <Button
           variant="ghost"
           size="sm"

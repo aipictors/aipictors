@@ -117,6 +117,13 @@ import {
   loadCurrentStudioScene,
   saveCurrentStudioScene,
 } from "~/routes/($lang).generation_.studio/utils/studio-storage"
+import { StudioShareDialog } from "~/routes/($lang).generation_.studio/components/studio-share-dialog"
+import { StudioSharedBrowser } from "~/routes/($lang).generation_.studio/components/studio-shared-browser"
+import {
+  applySharedStudioScene,
+  type StudioShareKind,
+  toShareKindsForLayer,
+} from "~/routes/($lang).generation_.studio/utils/studio-share"
 
 /** プロンプトを BREAK で区切れるモデル（今の「3Dで構図」と同じ） */
 const breakSupportedModelTypes = ["SD1", "SD2", "SDXL"]
@@ -902,6 +909,7 @@ function StudioWorkspace() {
       onMove={(id, toIndex) => update((current) => moveLayer(current, id, toIndex))}
       onDuplicate={(id) => update((current) => duplicateLayer(current, id))}
       onDelete={(id) => update((current) => removeLayer(current, id))}
+      onShare={openLayerShare}
     />
   )
 
@@ -1072,6 +1080,96 @@ function StudioWorkspace() {
     </div>
   )
 
+  // ---------- 公開・みんなのシーン（utils/studio-share.ts） ----------
+
+  const [shareTarget, setShareTarget] = useState<{
+    layerId: string | null
+    kinds: StudioShareKind[]
+  } | null>(null)
+  const [isBrowserOpen, setIsBrowserOpen] = useState(false)
+  const [initialSharedNanoid, setInitialSharedNanoid] = useState<string | null>(null)
+
+  // 検索ページの「スタジオで開く」（/generation/studio?scene=xxx）
+  useEffect(() => {
+    const nanoid = new URLSearchParams(window.location.search).get("scene")
+    if (nanoid === null || !/^[0-9A-Za-z_-]{1,32}$/.test(nanoid)) return
+    setInitialSharedNanoid(nanoid)
+    setIsBrowserOpen(true)
+  }, [])
+
+  // レイヤーの一覧（上で作る）から呼ぶので関数宣言にする
+  function openLayerShare(id: string) {
+    const layer = scene.layers.find((item) => item.id === id)
+    if (layer) setShareTarget({ layerId: id, kinds: toShareKindsForLayer(layer) })
+  }
+
+  /** サムネイル（今の画面: 背景 → 3D の下の描画 → 3D → 3D の上の描画。長い辺 640px） */
+  const captureThumbnail = async () => {
+    const engine = engineRef.current
+    if (engine === null) return null
+    const width = aspect >= 1 ? 640 : Math.round(640 * aspect)
+    const height = aspect >= 1 ? Math.round(640 / aspect) : 640
+    const element = document.createElement("canvas")
+    element.width = width
+    element.height = height
+    const ctx = element.getContext("2d")
+    if (ctx === null) return null
+    const bg = background?.kind === "background" && background.isVisible ? background : null
+    ctx.fillStyle = bg ? bg.color : "#1f2430"
+    ctx.fillRect(0, 0, width, height)
+    if (bg?.imageDataUrl) {
+      ctx.globalAlpha = bg.opacity
+      drawCover(ctx, await loadImage(bg.imageDataUrl), width, height)
+      ctx.globalAlpha = 1
+    }
+    const drawLayer = (layer: (typeof drawings.above)[number]) => {
+      const layerCanvas = document.createElement("canvas")
+      layerCanvas.width = width
+      layerCanvas.height = height
+      const layerCtx = layerCanvas.getContext("2d")
+      if (layerCtx === null) return
+      drawStrokes(layerCtx, width, height, layer.strokes)
+      ctx.globalAlpha = layer.opacity
+      ctx.globalCompositeOperation = toCompositeOperation(layer.blend)
+      ctx.drawImage(layerCanvas, 0, 0)
+      ctx.globalAlpha = 1
+      ctx.globalCompositeOperation = "source-over"
+    }
+    drawings.below.forEach(drawLayer)
+    ctx.drawImage(await loadImage(engine.renderModelImage(width, height)), 0, 0)
+    drawings.above.forEach(drawLayer)
+    return element.toDataURL("image/webp", 0.85)
+  }
+
+  const selectedLayer = scene.layers.find((layer) => layer.id === scene.selectedId) ?? null
+  const shareDialogs = (
+    <>
+      <StudioShareDialog
+        isOpen={shareTarget !== null}
+        onOpenChange={(open) => {
+          if (!open) setShareTarget(null)
+        }}
+        scene={scene}
+        kinds={shareTarget?.kinds ?? ["SCENE"]}
+        layerId={shareTarget?.layerId ?? null}
+        captureThumbnail={captureThumbnail}
+      />
+      <StudioSharedBrowser
+        isOpen={isBrowserOpen}
+        onOpenChange={setIsBrowserOpen}
+        initialNanoid={initialSharedNanoid}
+        isPersonSelected={selectedLayer?.kind === "person"}
+        onApply={(shared, mode) => {
+          const result = applySharedStudioScene(scene, shared, mode)
+          update(() => result.scene)
+          if (result.skipped > 0) {
+            toast(t`上限などで ${result.skipped} 個のレイヤーを入れられませんでした`)
+          }
+        }}
+      />
+    </>
+  )
+
   // 生成ボタン（生成画面と同じ仕組み）は隠しておき、「この構図でイラストを生成」で押す
   const hiddenSubmission = (
     <div className="hidden" aria-hidden="true">
@@ -1096,6 +1194,8 @@ function StudioWorkspace() {
             scene={scene}
             onLoad={(next) => update(() => next)}
             onNew={() => applyPreset("empty")}
+            onPublish={() => setShareTarget({ layerId: null, kinds: ["SCENE"] })}
+            onBrowse={() => setIsBrowserOpen(true)}
           />
         </header>
         <div className="flex min-h-0 flex-1">
@@ -1142,6 +1242,7 @@ function StudioWorkspace() {
           </aside>
         </div>
         {hiddenSubmission}
+        {shareDialogs}
       </div>
     )
   }
@@ -1162,6 +1263,8 @@ function StudioWorkspace() {
           scene={scene}
           onLoad={(next) => update(() => next)}
           onNew={() => applyPreset("empty")}
+          onPublish={() => setShareTarget({ layerId: null, kinds: ["SCENE"] })}
+          onBrowse={() => setIsBrowserOpen(true)}
         />
       </header>
       <div className="relative flex min-h-0 flex-1 flex-col">
@@ -1208,6 +1311,7 @@ function StudioWorkspace() {
         {sheetTab === "generate" && generatePanel}
       </StudioMobileSheet>
       {hiddenSubmission}
+        {shareDialogs}
     </div>
   )
 }

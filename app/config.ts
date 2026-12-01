@@ -1179,6 +1179,23 @@ export const META: { [key: string]: MetaData } = {
     }),
     isIndex: true,
   },
+  STUDIO_SCENES: {
+    title: msg({ message: "みんなの3Dシーン・ポーズ素材", context: "meta" }),
+    description: msg({
+      message:
+        "Aipictorsの3Dスタジオで作られたシーン・ポーズ・人物・家具の配置を探せます。タグやキーワードで探して、そのままスタジオに読み込んでAIイラストの構図に使えます。",
+      context: "meta",
+    }),
+    image: "{{url}}",
+    // 3Dスタジオが確認中のあいだは検索に出さない（公開するときに true にする）
+    isIndex: false,
+  },
+  STUDIO_SCENE: {
+    title: "{{title}}",
+    description: "{{description}}",
+    image: "{{url}}",
+    isIndex: false,
+  },
   GENERATION_ABOUT: {
     title: msg({ message: "生成機能について", context: "meta" }),
     description: msg({

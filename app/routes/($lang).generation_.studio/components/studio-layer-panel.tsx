@@ -14,6 +14,13 @@ import {
 } from "@dnd-kit/sortable"
 import { CSS } from "@dnd-kit/utilities"
 import { useLingui } from "@lingui/react/macro"
+import { useRef, useState } from "react"
+import {
+  DropdownMenu,
+  DropdownMenuContent,
+  DropdownMenuItem,
+  DropdownMenuTrigger,
+} from "~/components/ui/dropdown-menu"
 import {
   ArrowDownIcon,
   ArrowUpIcon,
@@ -26,6 +33,7 @@ import {
   LockIcon,
   type LucideIcon,
   PencilIcon,
+  Share2Icon,
   SparklesIcon,
   Trash2Icon,
   UnlockIcon,
@@ -48,6 +56,8 @@ type Props = {
   onMove: (id: string, toIndex: number) => void
   onDuplicate: (id: string) => void
   onDelete: (id: string) => void
+  /** このレイヤーを素材として公開する（右クリック・長押しのメニュー） */
+  onShare?: (id: string) => void
   className?: string
 }
 
@@ -65,6 +75,7 @@ type RowProps = {
   onSelect: () => void
   onToggleVisible: () => void
   onToggleLock: () => void
+  onShare?: () => void
 }
 
 function LayerRow(props: RowProps) {
@@ -76,16 +87,39 @@ function LayerRow(props: RowProps) {
   const Icon = studioLayerIcons[props.layer.kind]
   const iconButtonClass =
     "flex size-8 shrink-0 items-center justify-center rounded-md text-muted-foreground hover:bg-muted hover:text-foreground"
+  // 右クリック・長押しで開くメニュー（素材として公開）
+  const [isMenuOpen, setIsMenuOpen] = useState(false)
+  const pressTimerRef = useRef<number | null>(null)
+  const cancelPress = () => {
+    if (pressTimerRef.current !== null) window.clearTimeout(pressTimerRef.current)
+    pressTimerRef.current = null
+  }
 
   return (
     <li
+      onContextMenu={(event) => {
+        if (!props.onShare) return
+        event.preventDefault()
+        setIsMenuOpen(true)
+      }}
+      onPointerDown={(event) => {
+        if (!props.onShare || event.pointerType !== "touch") return
+        cancelPress()
+        pressTimerRef.current = window.setTimeout(() => setIsMenuOpen(true), 550)
+      }}
+      onPointerUp={cancelPress}
+      onPointerLeave={cancelPress}
+      onPointerCancel={cancelPress}
+      onPointerMove={(event) => {
+        if (Math.abs(event.movementX) + Math.abs(event.movementY) > 4) cancelPress()
+      }}
       ref={sortable.setNodeRef}
       style={{
         transform: CSS.Transform.toString(sortable.transform),
         transition: sortable.transition,
       }}
       className={cn(
-        "flex items-center gap-1 rounded-lg border bg-background py-0.5 pr-0.5 pl-1",
+        "relative flex select-none items-center gap-1 rounded-lg border bg-background py-0.5 pr-0.5 pl-1",
         props.isSelected ? configAccentSelected : "border-transparent",
         !props.layer.isVisible && "opacity-60",
       )}
@@ -143,6 +177,19 @@ function LayerRow(props: RowProps) {
           <UnlockIcon className="size-4" />
         )}
       </button>
+      {props.onShare && (
+        <DropdownMenu open={isMenuOpen} onOpenChange={setIsMenuOpen}>
+          <DropdownMenuTrigger asChild>
+            <span aria-hidden className="pointer-events-none absolute right-10 bottom-0 size-0" />
+          </DropdownMenuTrigger>
+          <DropdownMenuContent align="end">
+            <DropdownMenuItem onSelect={() => props.onShare?.()}>
+              <Share2Icon className="mr-2 size-4" />
+              {t`この素材を公開`}
+            </DropdownMenuItem>
+          </DropdownMenuContent>
+        </DropdownMenu>
+      )}
     </li>
   )
 }
@@ -205,6 +252,7 @@ export function StudioLayerPanel(props: Props) {
                   onSelect={() => props.onSelect(layer.id)}
                   onToggleVisible={() => props.onToggleVisible(layer.id)}
                   onToggleLock={() => props.onToggleLock(layer.id)}
+                  onShare={props.onShare ? () => props.onShare?.(layer.id) : undefined}
                 />
               ))}
             </ul>
@@ -246,6 +294,18 @@ export function StudioLayerPanel(props: Props) {
         >
           <CopyIcon className="size-4" />
         </button>
+        {props.onShare && (
+          <button
+            type="button"
+            className={actionButtonClass}
+            disabled={selected === null}
+            onClick={() => selected && props.onShare?.(selected.id)}
+            aria-label={t`この素材を公開`}
+            title={t`この素材を公開`}
+          >
+            <Share2Icon className="size-4" />
+          </button>
+        )}
         <button
           type="button"
           className={actionButtonClass}
