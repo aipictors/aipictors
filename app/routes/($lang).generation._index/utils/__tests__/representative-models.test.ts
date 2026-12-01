@@ -2,6 +2,7 @@ import { describe, expect, it } from "bun:test"
 import {
   findRepresentativeModel,
   REPRESENTATIVE_GENRES,
+  settingsForRepresentative,
 } from "~/routes/($lang).generation._index/utils/representative-models"
 
 const models = [
@@ -40,6 +41,21 @@ describe("findRepresentativeModel", () => {
     ]
     expect(findRepresentativeModel("illustration", withNew)?.id).toBe("9")
     expect(findRepresentativeModel("semi-real", withNew)?.id).toBe("10")
+  })
+  it("リアルの先頭は beret mix Real、設定はモデルごと", () => {
+    const withBeret = [
+      ...models,
+      { id: "11", name: "cyberRealisticXL_v10.safetensors [x]", type: "SDXL" },
+    ]
+    expect(findRepresentativeModel("real", withBeret)?.id).toBe("3")
+    expect(
+      settingsForRepresentative("real", "beretMixReal_v120VAE.safetensors [x]")
+        .sampler,
+    ).toBe("Euler a")
+    expect(
+      settingsForRepresentative("real", "cyberRealisticXL_v10.safetensors [x]")
+        .sampler,
+    ).toBe("DPM++ 2M")
   })
   it("なければ null", () => {
     expect(findRepresentativeModel("real", [])).toBeNull()

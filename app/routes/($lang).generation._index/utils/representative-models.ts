@@ -42,6 +42,8 @@ export type RepresentativeSettings = {
 }
 
 export type RepresentativeModel = {
+  /** モデルごとの設定（ファイル名の先頭が合うもの）。なければ settings */
+  settingsByName?: Record<string, RepresentativeSettings>
   /** 公式モデルのファイル名の先頭（拡張子・ハッシュは除く）。上から順に、登録されている最初のものを使う */
   modelNames: string[]
   settings: RepresentativeSettings
@@ -85,6 +87,15 @@ const sd1SemiRealSettings: RepresentativeSettings = {
   qualityPrompt: "masterpiece, best quality, extremely detailed",
   negativePrompt:
     "nsfw, worst quality, low quality, bad anatomy, bad hands, watermark",
+}
+
+/** beret mix Real: Illustrious 系なのでイラスト系の品質タグ + photorealistic で試験済み */
+const beretMixRealSettings: RepresentativeSettings = {
+  ...sdxlIllustriousSettings,
+  qualityPrompt:
+    "masterpiece, best quality, amazing quality, very aesthetic, photorealistic",
+  negativePrompt:
+    "nsfw, worst quality, low quality, bad anatomy, bad hands, watermark, cartoon, anime, illustration",
 }
 
 const sdxlSemiRealSettings: RepresentativeSettings = {
@@ -134,11 +145,13 @@ export const REPRESENTATIVE_MODELS: Record<
     settings: sdxlIllustriousSettings,
   },
   real: {
+    // アジア系のかわいい感じ・2026-11 公開の Illustrious 系リアル（Civitai で評価・DL とも上位）
     modelNames: [
-      "cyberRealisticXL_v10",
       "beretMixReal_v120VAE",
+      "cyberRealisticXL_v10",
       "fudukiMix_v20",
     ],
+    settingsByName: { beretMixReal_v120VAE: beretMixRealSettings },
     settings: sdxlRealSettings,
   },
   "semi-real": {
@@ -185,4 +198,20 @@ export const findRepresentativeModel = <
     if (found) return found
   }
   return null
+}
+
+/**
+ * 選んだ代表モデルに合うおすすめ設定
+ */
+export const settingsForRepresentative = (
+  genre: RepresentativeGenre,
+  modelName: string,
+): RepresentativeSettings => {
+  const entry = REPRESENTATIVE_MODELS[genre]
+  const key = Object.keys(entry.settingsByName ?? {}).find((name) =>
+    modelName.startsWith(name),
+  )
+  return key && entry.settingsByName
+    ? entry.settingsByName[key]
+    : entry.settings
 }

@@ -32,8 +32,8 @@ import {
 import { useUserModelSelection } from "~/routes/($lang).generation._index/hooks/use-user-model-selection"
 import {
   findRepresentativeModel,
-  REPRESENTATIVE_MODELS,
   type RepresentativeGenre,
+  settingsForRepresentative,
 } from "~/routes/($lang).generation._index/utils/representative-models"
 
 const ModelLibraryDialog = lazy(
@@ -172,7 +172,7 @@ export function GenerationModelLibraryProvider(props: Props) {
   const selectGenre = (genre: RepresentativeGenre) => {
     const model = findRepresentativeModel(genre, context.imageModels)
     if (!model) return
-    const { settings } = REPRESENTATIVE_MODELS[genre]
+    const settings = settingsForRepresentative(genre, model.name)
     const genreLabel = i18n._(MODEL_GENRE_LABELS[genre])
     switchWithLoraCheck({
       modelName: model.displayName ?? model.name,

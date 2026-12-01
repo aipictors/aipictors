@@ -59,8 +59,8 @@ import { getGenerationModelSeconds } from "~/routes/($lang).generation._index/ut
 import {
   findRepresentativeModel,
   REPRESENTATIVE_GENRES,
-  REPRESENTATIVE_MODELS,
   type RepresentativeGenre,
+  settingsForRepresentative,
 } from "~/routes/($lang).generation._index/utils/representative-models"
 import { toResizedImageUrl } from "~/utils/resized-image-url"
 
@@ -142,13 +142,14 @@ function GenreButtons() {
   const genres = REPRESENTATIVE_GENRES.filter(
     (genre) => isR18Allowed || !isR18Genre(genre),
   )
-  const recommended = lastGenre
-    ? REPRESENTATIVE_MODELS[lastGenre].settings
-    : null
   // 押したあとに別のモデルへ変えたら案内は閉じる
   const lastModel = lastGenre
     ? findRepresentativeModel(lastGenre, context.imageModels)
     : null
+  const recommended =
+    lastGenre && lastModel
+      ? settingsForRepresentative(lastGenre, lastModel.name)
+      : null
   const isPanelVisible =
     recommended !== null && lastModel !== null && currentId === lastModel.id
 
