@@ -72,6 +72,7 @@ import {
   type StudioGizmoTool,
   StudioFloatingToolbar,
 } from "~/routes/($lang).generation_.studio/components/studio-floating-toolbar"
+import { StudioCameraControls } from "~/routes/($lang).generation_.studio/components/studio-camera-controls"
 import { StudioGuideMode } from "~/routes/($lang).generation_.studio/components/studio-guide-mode"
 import { StudioOnboarding } from "~/routes/($lang).generation_.studio/components/studio-onboarding"
 import { StudioPersonPanel } from "~/routes/($lang).generation_.studio/components/studio-person-panel"
@@ -1452,6 +1453,12 @@ function StudioWorkspace() {
           mm ・ {size.width}×{size.height}
         </span>
       </div>
+      <StudioCameraControls
+        camera={scene.camera}
+        onChange={(camera) => changeCamera(camera)}
+        onFit={fitCamera}
+        isCompact={!isDesktop}
+      />
       {isFloatingVisible && anchor !== null && selected !== null && (
         <StudioFloatingToolbar
           anchor={anchor}
