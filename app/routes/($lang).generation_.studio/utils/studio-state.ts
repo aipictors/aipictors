@@ -93,6 +93,8 @@ export type StudioPersonLayer = StudioLayerBase & {
   expression?: StudioExpression
   /** デッサン人形のガイドライン（無ければ表示） */
   guides?: StudioGuides
+  /** ポーズ編集のオプション（無ければ肩の連動なし・足は床に着ける） */
+  poseOptions?: { shoulderLink?: boolean; groundFeet?: boolean }
   /** その人物のキャラ（生成履歴の画像・画像ファイル・言葉から取ったタグ） */
   character?: SceneCharacter | null
 }

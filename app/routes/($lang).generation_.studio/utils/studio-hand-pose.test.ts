@@ -3,6 +3,11 @@ import { Vector3 } from "three"
 import {
   applyHandPreset,
   createDefaultHands,
+  createHandPose,
+  findFingerJointAngle,
+  findHandGrip,
+  setFingerJointAngle,
+  setHandGrip,
   normalizeHands,
   studioFingerBoneNames,
   toFingerRotations,
@@ -104,5 +109,25 @@ describe("足指", () => {
     const hand = createDefaultHands().left
     expect(applyHandPreset(hand, "ok").preset).toBe("ok")
     expect(applyHandPreset(hand, "heart").curl.index).toBeGreaterThan(0.3)
+  })
+})
+
+describe("手の簡易・詳細の編集", () => {
+  test("握り具合は 5 本の曲げを同じにする", () => {
+    const hand = createHandPose("open")
+    const gripped = setHandGrip(hand, 0.6)
+    expect(findHandGrip(gripped)).toBeCloseTo(0.6)
+    expect(gripped.curl.index).toBe(0.6)
+    expect(gripped.preset).toBe("custom")
+  })
+  test("指の 1 つの関節だけを変える", () => {
+    const hand = createHandPose("fist")
+    const before = findFingerJointAngle(hand, "index", 0)
+    const next = setFingerJointAngle(hand, "index", 1, 30)
+    expect(findFingerJointAngle(next, "index", 1)).toBeCloseTo(30)
+    expect(findFingerJointAngle(next, "index", 0)).toBeCloseTo(before)
+    expect(findFingerJointAngle(next, "middle", 1)).toBeCloseTo(
+      findFingerJointAngle(hand, "middle", 1),
+    )
   })
 })

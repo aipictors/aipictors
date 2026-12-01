@@ -740,3 +740,47 @@ export const toHandKeypoints = (
   }
   return points
 }
+
+/** 手全体の握り具合（0 開く 〜 1 握る。5 本の曲げの平均） */
+export const findHandGrip = (hand: StudioHandPose): number =>
+  studioFingerNames.reduce((sum, finger) => sum + hand.curl[finger], 0) /
+  studioFingerNames.length
+
+/** 手全体の握り具合を変える（指ごとの曲がり方の形はそのまま、量だけ同じにする） */
+export const setHandGrip = (
+  hand: StudioHandPose,
+  grip: number,
+): StudioHandPose => ({
+  ...hand,
+  preset: "custom",
+  curl: { thumb: grip, index: grip, middle: grip, ring: grip, little: grip },
+})
+
+/** 指の 1 つの関節の今の角度（度） */
+export const findFingerJointAngle = (
+  hand: StudioHandPose,
+  finger: StudioFingerName,
+  joint: 0 | 1 | 2,
+): number => hand.bend[finger][joint] * hand.curl[finger]
+
+/**
+ * 指の 1 つの関節の角度だけを変える。ほかの関節の角度は今のまま
+ * （曲げ 1・関節ごとの角度に置き直して持つ）
+ */
+export const setFingerJointAngle = (
+  hand: StudioHandPose,
+  finger: StudioFingerName,
+  joint: 0 | 1 | 2,
+  angle: number,
+): StudioHandPose => {
+  const current = hand.bend[finger].map(
+    (value) => value * hand.curl[finger],
+  ) as StudioFingerBend
+  current[joint] = Math.max(0, Math.min(120, angle))
+  return {
+    ...hand,
+    preset: "custom",
+    curl: { ...hand.curl, [finger]: 1 },
+    bend: { ...hand.bend, [finger]: current },
+  }
+}

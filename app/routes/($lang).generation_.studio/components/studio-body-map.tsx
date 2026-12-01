@@ -9,6 +9,11 @@ import {
 import { useRef, useState } from "react"
 import { Slider } from "~/components/ui/slider"
 import {
+  normalizeHands,
+  type StudioWristRotation,
+  studioWristRanges,
+} from "~/routes/($lang).generation_.studio/utils/studio-hand-pose"
+import {
   type JointRotation,
   poseJointLabels,
   type PoseJoint,
@@ -30,6 +35,8 @@ type Props = {
   ) => void
   selectedJoint: PoseJoint | null
   onSelectJoint: (joint: PoseJoint) => void
+  isSymmetric: boolean
+  onChangeSymmetric: (value: boolean) => void
   /** 手の編集（手の形・指）を開く */
   onOpenHands: () => void
 }
@@ -66,7 +73,8 @@ const holdInterval = 90
 export function StudioBodyMap(props: Props) {
   const { t } = useLingui()
   const { layer, selectedJoint } = props
-  const [isSymmetric, setIsSymmetric] = useState(false)
+  const { isSymmetric } = props
+  const [foot, setFoot] = useState<"left" | "right" | null>(null)
   const timer = useRef<number | null>(null)
 
   const labels = poseJointLabels
@@ -202,19 +210,22 @@ export function StudioBodyMap(props: Props) {
     <div className="space-y-3" data-testid="studio-body-map">
       <div className="flex gap-3">
         <svg
-          viewBox="0 0 120 204"
+          viewBox="0 0 120 208"
           className="h-52 w-28 shrink-0 select-none"
           role="group"
           aria-label={t`体の部位`}
         >
           {parts.map((part) => {
-            const isSelected = selectedJoint === part.joint
+            const isSelected = foot === null && selectedJoint === part.joint
             const common = {
               fill: isSelected ? "#d946ef" : "#cbd5e1",
               stroke: isSelected ? "#a21caf" : "#64748b",
               strokeWidth: 1.2,
               className: "cursor-pointer transition-colors hover:fill-fuchsia-300",
-              onClick: () => props.onSelectJoint(part.joint),
+              onClick: () => {
+                setFoot(null)
+                props.onSelectJoint(part.joint)
+              },
             }
             return part.shape === "circle" ? (
               <circle
@@ -240,6 +251,30 @@ export function StudioBodyMap(props: Props) {
               </rect>
             )
           })}
+          {/* 足（足首。左右別の部位） */}
+          {(
+            [
+              { side: "right", x: 38, label: t`右の足首` },
+              { side: "left", x: 64, label: t`左の足首` },
+            ] as const
+          ).map((item) => (
+            <rect
+              key={item.side}
+              x={item.x}
+              y={193}
+              width={18}
+              height={10}
+              rx={4}
+              fill={foot === item.side ? "#d946ef" : "#cbd5e1"}
+              stroke={foot === item.side ? "#a21caf" : "#64748b"}
+              strokeWidth={1.2}
+              className="cursor-pointer hover:fill-fuchsia-300"
+              onClick={() => setFoot(item.side)}
+              data-testid={`studio-body-map-foot-${item.side}`}
+            >
+              <title>{item.label}</title>
+            </rect>
+          ))}
           {/* 手（押すと手の編集へ） */}
           {(
             [
@@ -265,15 +300,19 @@ export function StudioBodyMap(props: Props) {
         </svg>
         <div className="min-w-0 flex-1 space-y-2">
           <div className="font-medium text-sm">
-            {selectedJoint === null
-              ? t`部位を選んでください`
-              : t(labels[selectedJoint])}
+            {foot !== null
+              ? foot === "right"
+                ? t`右の足首`
+                : t`左の足首`
+              : selectedJoint === null
+                ? t`部位を選んでください`
+                : t(labels[selectedJoint])}
           </div>
           <label className="flex items-center gap-2 text-xs">
             <input
               type="checkbox"
               checked={isSymmetric}
-              onChange={(event) => setIsSymmetric(event.target.checked)}
+              onChange={(event) => props.onChangeSymmetric(event.target.checked)}
               data-testid="studio-symmetry"
             />
             {t`対称（左右同時に曲げる）`}
@@ -309,7 +348,108 @@ export function StudioBodyMap(props: Props) {
           </div>
         </div>
       </div>
-      {selectedJoint !== null && limits !== null && rotation !== null && (
+      {foot !== null && (
+        <div
+          className="space-y-2 rounded-lg bg-muted/50 p-2"
+          data-testid="studio-ankle-controls"
+        >
+          {(Object.keys(studioWristRanges) as (keyof StudioWristRotation)[]).map(
+            (key) => {
+              const hands = normalizeHands(layer.hands)
+              const ankle = foot === "left" ? hands.leftAnkle : hands.rightAnkle
+              const range = studioWristRanges[key]
+              const label =
+                key === "pitch" ? t`つま先の上げ下げ` : key === "yaw" ? t`内・外向き` : t`ひねり`
+              return (
+                <div className="space-y-1" key={key}>
+                  <div className="flex justify-between text-xs">
+                    <span>{label}</span>
+                    <span className="text-muted-foreground tabular-nums">
+                      {Math.round(ankle[key])}°
+                    </span>
+                  </div>
+                  <Slider
+                    aria-label={label}
+                    min={range.min}
+                    max={range.max}
+                    step={1}
+                    value={[ankle[key]]}
+                    onValueChange={(value) =>
+                      props.onChange(
+                        (current) => {
+                          const h = normalizeHands(current.hands)
+                          const next = {
+                            ...(foot === "left" ? h.leftAnkle : h.rightAnkle),
+                            [key]: value[0],
+                          }
+                          return {
+                            ...current,
+                            hands: {
+                              ...h,
+                              ...(foot === "left"
+                                ? { leftAnkle: next }
+                                : { rightAnkle: next }),
+                              ...(isSymmetric
+                                ? foot === "left"
+                                  ? { rightAnkle: { ...next, yaw: -next.yaw, roll: -next.roll } }
+                                  : { leftAnkle: { ...next, yaw: -next.yaw, roll: -next.roll } }
+                                : {}),
+                            },
+                          }
+                        },
+                        `ankle:${layer.id}:${foot}:${key}`,
+                      )
+                    }
+                  />
+                </div>
+              )
+            },
+          )}
+        </div>
+      )}
+      <div className="space-y-1 rounded-lg border p-2">
+        <label className="flex items-center gap-2 text-xs">
+          <input
+            type="checkbox"
+            checked={layer.poseOptions?.shoulderLink === true}
+            onChange={(event) =>
+              props.onChange(
+                (current) => ({
+                  ...current,
+                  poseOptions: {
+                    ...current.poseOptions,
+                    shoulderLink: event.target.checked,
+                  },
+                }),
+                `option:${layer.id}:shoulder`,
+              )
+            }
+            data-testid="studio-option-shoulder"
+          />
+          {t`肩の連動（腕を上げると肩も少し上がる）`}
+        </label>
+        <label className="flex items-center gap-2 text-xs">
+          <input
+            type="checkbox"
+            checked={layer.poseOptions?.groundFeet !== false}
+            onChange={(event) =>
+              props.onChange(
+                (current) => ({
+                  ...current,
+                  poseOptions: {
+                    ...current.poseOptions,
+                    groundFeet: event.target.checked,
+                  },
+                }),
+                `option:${layer.id}:ground`,
+              )
+            }
+            data-testid="studio-option-ground"
+          />
+          {t`足の接地補正（いちばん低い所を床に着ける）`}
+        </label>
+      </div>
+      {foot === null && selectedJoint !== null && limits !== null && rotation !== null && (
         <div
           className="space-y-2 rounded-lg bg-muted/50 p-2"
           data-testid="studio-bend-controls"

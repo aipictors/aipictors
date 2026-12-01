@@ -90,7 +90,7 @@ import {
   findChangeKind,
   type StudioChangeKind,
 } from "~/routes/($lang).generation_.studio/utils/studio-history-label"
-import { clampJointRotation } from "~/routes/($lang).generation_.studio/utils/studio-joint-limits"
+import { setJointRotationOn } from "~/routes/($lang).generation_.studio/utils/studio-joint-limits"
 import { StudioCameraControls } from "~/routes/($lang).generation_.studio/components/studio-camera-controls"
 import { StudioGuideMode } from "~/routes/($lang).generation_.studio/components/studio-guide-mode"
 import { StudioOnboarding } from "~/routes/($lang).generation_.studio/components/studio-onboarding"
@@ -280,6 +280,9 @@ function StudioWorkspace() {
   const authContext = useContext(AuthContext)
   const userModelSelection = useUserModelSelection()
   const isDesktop = useMediaQuery("(min-width: 768px)")
+  const [isSymmetric, setIsSymmetric] = useState(false)
+  const isSymmetricRef = useRef(false)
+  isSymmetricRef.current = isSymmetric
   const isDesktopRef = useRef(isDesktop)
   isDesktopRef.current = isDesktop
 
@@ -544,15 +547,17 @@ function StudioWorkspace() {
                   const rotation = layer.pose[rotatedJoint]
                   return {
                     ...layer,
-                    pose: {
-                      ...layer.pose,
-                      // 関節の動く範囲に収める
-                      [rotatedJoint]: clampJointRotation(rotatedJoint, {
+                    // 関節の動く範囲に収める（対称なら反対側も左右反転して同じだけ）
+                    pose: setJointRotationOn(
+                      layer.pose,
+                      rotatedJoint,
+                      {
                         ...rotation,
                         pitch: clampDegrees(rotation.pitch + delta.pitch),
                         roll: clampDegrees(rotation.roll + delta.roll),
-                      }),
-                    },
+                      },
+                      isSymmetricRef.current,
+                    ),
                   }
                 }),
               { mergeKey: `bend:${id}:${rotatedJoint}` },
@@ -1278,6 +1283,8 @@ function StudioWorkspace() {
         onApplyPair={applyPair}
         selectedJoint={joint}
         onSelectJoint={setJoint}
+        isSymmetric={isSymmetric}
+        onChangeSymmetric={setIsSymmetric}
         jointDetail={jointDetail(selected)}
       />
     ) : (

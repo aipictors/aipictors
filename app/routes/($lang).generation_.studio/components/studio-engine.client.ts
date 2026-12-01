@@ -1104,17 +1104,36 @@ export const createStudioEngine = (
     const rotations = toVrmBoneRotations(layer.pose)
     for (const name of boneNames)
       doll.bones[name].quaternion.copy(rotations[name])
+    // 肩の連動: 腕を横や上へ上げるほど、肩（鎖骨）も少し上げる
+    if (layer.poseOptions?.shoulderLink === true) {
+      for (const side of ["right", "left"] as const) {
+        const shoulder = doll.allBones.get(`${side}Shoulder`)
+        if (shoulder === undefined) continue
+        const raise = Math.max(
+          0,
+          Math.min(1, (layer.pose[`${side}UpperArm`].roll - 20) / 140),
+        )
+        shoulder.quaternion.setFromAxisAngle(
+          new Vector3(0, 0, 1),
+          (side === "right" ? 1 : -1) * raise * 14 * deg,
+        )
+      }
+    }
     applyHandRotations(
       layer,
       (name) => doll.allBones.get(name) ?? null,
       doll.fingerDirections,
     )
     entry.root.updateMatrixWorld(true)
-    // 床に着ける（髪は入れない。体のいちばん低い所）
-    const box = new Box3()
-    for (const mesh of doll.bodyMeshes) box.expandByObject(mesh, true)
-    const lowest = (box.min.y - entry.root.position.y) / entry.root.scale.y
-    entry.fit.position.y = -lowest
+    // 床に着ける（髪は入れない。体のいちばん低い所）。足の接地補正を切ったときは着けない
+    if (layer.poseOptions?.groundFeet === false) {
+      entry.fit.position.y = 0
+    } else {
+      const box = new Box3()
+      for (const mesh of doll.bodyMeshes) box.expandByObject(mesh, true)
+      const lowest = (box.min.y - entry.root.position.y) / entry.root.scale.y
+      entry.fit.position.y = -lowest
+    }
     entry.root.updateMatrixWorld(true)
     doll.setExpression(
       toExpressionWeights(layer.expression),
@@ -2337,6 +2356,14 @@ export const createStudioEngine = (
   const onContextMenu = (event: Event) => event.preventDefault()
 
   const element = renderer.domElement
+  // 手のハンドルのダブルクリックで、手の編集を開く
+  const onDoubleClick = (event: MouseEvent) => {
+    const handle = pickEditHandle(event.clientX, event.clientY, "mouse")
+    if (handle !== null && handle.handle.joint.endsWith("LowerArm")) {
+      callbacks.onTapHandle?.(handle.id, handle.handle.joint)
+    }
+  }
+  element.addEventListener("dblclick", onDoubleClick)
   element.addEventListener("pointerdown", onPointerDown)
   element.addEventListener("pointermove", onPointerMove)
   element.addEventListener("pointerup", onPointerUp)
@@ -2570,6 +2597,7 @@ export const createStudioEngine = (
       isDisposed = true
       if (frame !== 0) cancelAnimationFrame(frame)
       observer.disconnect()
+      element.removeEventListener("dblclick", onDoubleClick)
       element.removeEventListener("pointerdown", onPointerDown)
       element.removeEventListener("pointermove", onPointerMove)
       element.removeEventListener("pointerup", onPointerUp)

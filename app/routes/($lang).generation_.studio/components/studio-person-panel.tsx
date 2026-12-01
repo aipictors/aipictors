@@ -43,6 +43,7 @@ import {
   type StudioToePose,
   type StudioWristRotation,
 } from "~/routes/($lang).generation_.studio/utils/studio-hand-pose"
+import { StudioHandEditor } from "~/routes/($lang).generation_.studio/components/studio-hand-editor"
 import { StudioBodyMap } from "~/routes/($lang).generation_.studio/components/studio-body-map"
 import { StudioPoseLibrary } from "~/routes/($lang).generation_.studio/components/studio-pose-library"
 import {
@@ -68,6 +69,9 @@ type Props = {
   /** 選んでいる関節（部位マップ・3D のハンドルと共通） */
   selectedJoint: PoseJoint | null
   onSelectJoint: (joint: PoseJoint) => void
+  /** 左右同時に曲げる（3D のハンドルにも効く） */
+  isSymmetric: boolean
+  onChangeSymmetric: (value: boolean) => void
   /** 関節・向き・生成への反映方法など（StudioLayerDetail）。「詳しく」に畳む */
   jointDetail?: React.ReactNode
 }
@@ -257,6 +261,8 @@ export function StudioPersonPanel(props: Props) {
             onChange={props.onChange}
             selectedJoint={props.selectedJoint}
             onSelectJoint={props.onSelectJoint}
+            isSymmetric={props.isSymmetric}
+            onChangeSymmetric={props.onChangeSymmetric}
             onOpenHands={() =>
               window.dispatchEvent(new Event("studio:open-hands"))
             }
@@ -360,7 +366,10 @@ export function StudioPersonPanel(props: Props) {
           open={isHandsOpen}
           onToggle={setIsHandsOpen}
         >
-          <StudioHandsPanel layer={layer} onChange={changePerson} />
+          <StudioHandEditor layer={layer} onChange={changePerson} />
+          <StudioMore label={t`手首・足首・親指の向きなど（数値）`}>
+            <StudioHandsPanel layer={layer} onChange={changePerson} />
+          </StudioMore>
         </StudioMore>
       </StudioPanelSection>
 
