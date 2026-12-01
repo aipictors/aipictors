@@ -2168,6 +2168,10 @@ msgctxt "4th anniversary stats"
 msgid "ブックマーク"
 msgstr "Marcadores"
 
+#: app/routes/($lang).generation_.studio/components/studio-scene-text.tsx
+msgid "シーン・背景（例: 夕方の教室、窓から光）"
+msgstr "Escena/fondo (ej: aula al atardecer, luz entrando por la ventana)"
+
 #: app/components/verification-dialog.tsx
 msgid "認証が失敗いたしました。"
 msgstr "La verificación falló."
@@ -2440,6 +2444,10 @@ msgstr "Genera y elige"
 #: app/routes/($lang)._main._index/components/home-guest-join-card.tsx
 msgid "好みに合わせたおすすめ"
 msgstr "Selecciones hechas para ti"
+
+#: app/routes/($lang).generation_.studio/components/studio-scene-text.tsx
+msgid "シーン・背景"
+msgstr "Escena/fondo"
 
 #: app/components/model-library/model-library-import-dialog.tsx
 msgid "取り込む"
@@ -5313,6 +5321,10 @@ msgstr "Obras recientes"
 #: app/routes/($lang)._main._index/components/home-guest-hero.tsx
 msgid "人気の作品を見る"
 msgstr "Ver obras populares"
+
+#: app/routes/($lang).generation_.studio/components/studio-scene-text.tsx
+msgid "補足（例: やわらかい色、アニメ塗り、映画のワンシーン風）"
+msgstr "Detalles adicionales (ej: colores suaves, estilo anime, estilo escena de película)"
 
 #: app/routes/($lang)._main.new.text/hooks/use-post-text-submit.ts
 msgctxt "Please enter the scheduled post time"
@@ -21957,6 +21969,10 @@ msgstr "Tu plan está en pausa"
 msgid "ライト以上のプランで4枚まで"
 msgstr "Hasta 4 con Lite o superior"
 
+#: app/routes/($lang).generation_.studio/components/studio-floating-toolbar.tsx
+msgid "吹き出しを消す"
+msgstr "Eliminar bocadillo"
+
 #: app/routes/($lang)._main.rankings._index/components/rookie-ranking.tsx
 msgid "まだ集計がありません"
 msgstr "Aún no hay ranking"
@@ -23012,6 +23028,10 @@ msgstr "Sin ranking"
 msgid "男の子"
 msgstr "Chico"
 
+#: app/routes/($lang).generation_.studio/components/studio-scene-text.tsx
+msgid "補足情報"
+msgstr "Detalles adicionales"
+
 #: app/routes/($lang)._main.gacha.rates/route.tsx
 msgid "UUR は交換 pt・かけらでは交換できません（ガチャで当てた人だけのものです）。かぶることもありません。"
 msgstr "Los UUR no se pueden canjear con pt de intercambio ni con fragmentos (solo son para quien los gana en el gacha). Tampoco salen duplicados."
@@ -24013,6 +24033,10 @@ msgstr "Sonido"
 #: app/routes/($lang)._main._index/components/home-guest-hero.tsx
 msgid "AIイラストを、"
 msgstr "Mira, crea y "
+
+#: app/routes/($lang).generation_.studio/components/studio-floating-toolbar.tsx
+msgid "吹き出しを隠す"
+msgstr "Ocultar bocadillo"
 
 #: app/routes/($lang).generation._index/components/config-view/generation-config-count.tsx
 #: app/routes/($lang).generation._index/utils/find-generation-submit-block.ts
@@ -26126,6 +26150,10 @@ msgstr "Imagen"
 #: app/routes/($lang)._main._index/components/follow-tags-feed-contents.tsx
 msgid "登録したタグの新しい作品が、ここに届きます。"
 msgstr "Aquí aparecerán las obras nuevas con tus etiquetas."
+
+#: app/routes/($lang).generation_.studio/components/studio-floating-toolbar.tsx
+msgid "吹き出しを表示"
+msgstr "Mostrar bocadillo"
 
 #: app/routes/($lang)._main.new.image/components/post-form-item-model.tsx
 msgid "モデル名に改行や使えない文字が入っています"
@@ -33710,6 +33738,10 @@ msgstr "Elige al menos una opción en cada pregunta obligatoria"
 #: app/routes/($lang)._main.generation.about/components/generation-about-page.tsx
 msgid "高クオリティな画像を手軽に生成できる！"
 msgstr "¡Genera imágenes de alta calidad fácilmente!"
+
+#: app/routes/($lang).generation_.studio/components/studio-scene-text.tsx
+msgid "シーン・背景 / 補足"
+msgstr "Escena/fondo / Detalles adicionales"
 
 #: app/routes/($lang).r._index/components/sensitive-home-about.tsx
 msgid "このコーナーについて"

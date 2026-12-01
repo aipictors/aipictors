@@ -2168,6 +2168,10 @@ msgctxt "4th anniversary stats"
 msgid "ブックマーク"
 msgstr "บุ๊กมาร์ก"
 
+#: app/routes/($lang).generation_.studio/components/studio-scene-text.tsx
+msgid "シーン・背景（例: 夕方の教室、窓から光）"
+msgstr "ฉาก/พื้นหลัง (เช่น ห้องเรียนตอนเย็น, แสงจากหน้าต่าง)"
+
 #: app/components/verification-dialog.tsx
 msgid "認証が失敗いたしました。"
 msgstr "การยืนยันตัวตนล้มเหลว"
@@ -2440,6 +2444,10 @@ msgstr "สร้างแล้วเลือก"
 #: app/routes/($lang)._main._index/components/home-guest-join-card.tsx
 msgid "好みに合わせたおすすめ"
 msgstr "แนะนำสำหรับคุณ"
+
+#: app/routes/($lang).generation_.studio/components/studio-scene-text.tsx
+msgid "シーン・背景"
+msgstr "ฉาก/พื้นหลัง"
 
 #: app/components/model-library/model-library-import-dialog.tsx
 msgid "取り込む"
@@ -5314,6 +5322,10 @@ msgstr "ผลงานล่าสุด"
 #: app/routes/($lang)._main._index/components/home-guest-hero.tsx
 msgid "人気の作品を見る"
 msgstr "ดูผลงานยอดนิยม"
+
+#: app/routes/($lang).generation_.studio/components/studio-scene-text.tsx
+msgid "補足（例: やわらかい色、アニメ塗り、映画のワンシーン風）"
+msgstr "รายละเอียดเพิ่มเติม (เช่น สีโทนนุ่มนวล, สไตล์อนิเมะ, สไตล์ฉากในภาพยนตร์)"
 
 #: app/routes/($lang)._main.new.text/hooks/use-post-text-submit.ts
 msgctxt "Please enter the scheduled post time"
@@ -21959,6 +21971,10 @@ msgstr "แพ็กเกจของคุณหยุดชั่วครา
 msgid "ライト以上のプランで4枚まで"
 msgstr "สร้างได้สูงสุด 4 รูปในแพ็กเกจ Lite ขึ้นไป"
 
+#: app/routes/($lang).generation_.studio/components/studio-floating-toolbar.tsx
+msgid "吹き出しを消す"
+msgstr "ลบกรอบคำพูด"
+
 #: app/routes/($lang)._main.rankings._index/components/rookie-ranking.tsx
 msgid "まだ集計がありません"
 msgstr "ยังไม่มีอันดับ"
@@ -23014,6 +23030,10 @@ msgstr "ไม่มีอันดับ"
 msgid "男の子"
 msgstr "เด็กผู้ชาย"
 
+#: app/routes/($lang).generation_.studio/components/studio-scene-text.tsx
+msgid "補足情報"
+msgstr "รายละเอียดเพิ่มเติม"
+
 #: app/routes/($lang)._main.gacha.rates/route.tsx
 msgid "UUR は交換 pt・かけらでは交換できません（ガチャで当てた人だけのものです）。かぶることもありません。"
 msgstr "ไม่สามารถแลก UUR ด้วยแต้มแลกเปลี่ยนหรือชิ้นส่วนได้ (เป็นของผู้ที่สุ่มได้จากกาชาเท่านั้น) และจะไม่ได้ซ้ำ"
@@ -24015,6 +24035,10 @@ msgstr "เสียง"
 #: app/routes/($lang)._main._index/components/home-guest-hero.tsx
 msgid "AIイラストを、"
 msgstr "ภาพประกอบ AI,"
+
+#: app/routes/($lang).generation_.studio/components/studio-floating-toolbar.tsx
+msgid "吹き出しを隠す"
+msgstr "ซ่อนกรอบคำพูด"
 
 #: app/routes/($lang).generation._index/components/config-view/generation-config-count.tsx
 #: app/routes/($lang).generation._index/utils/find-generation-submit-block.ts
@@ -26128,6 +26152,10 @@ msgstr "รูปภาพ"
 #: app/routes/($lang)._main._index/components/follow-tags-feed-contents.tsx
 msgid "登録したタグの新しい作品が、ここに届きます。"
 msgstr "ผลงานใหม่ที่มีแท็กของคุณจะปรากฏที่นี่"
+
+#: app/routes/($lang).generation_.studio/components/studio-floating-toolbar.tsx
+msgid "吹き出しを表示"
+msgstr "แสดงกรอบคำพูด"
 
 #: app/routes/($lang)._main.new.image/components/post-form-item-model.tsx
 msgid "モデル名に改行や使えない文字が入っています"
@@ -33712,6 +33740,10 @@ msgstr "เลือกอย่างน้อย 1 ตัวเลือกใ
 #: app/routes/($lang)._main.generation.about/components/generation-about-page.tsx
 msgid "高クオリティな画像を手軽に生成できる！"
 msgstr "สร้างรูปภาพคุณภาพสูงได้อย่างง่ายดาย!"
+
+#: app/routes/($lang).generation_.studio/components/studio-scene-text.tsx
+msgid "シーン・背景 / 補足"
+msgstr "ฉาก/พื้นหลัง / รายละเอียดเพิ่มเติม"
 
 #: app/routes/($lang).r._index/components/sensitive-home-about.tsx
 msgid "このコーナーについて"

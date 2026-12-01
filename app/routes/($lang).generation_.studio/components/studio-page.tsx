@@ -67,6 +67,7 @@ import {
   SheetHeader,
   SheetTitle,
 } from "~/components/ui/sheet"
+import { StudioSceneText } from "~/routes/($lang).generation_.studio/components/studio-scene-text"
 import { StudioBottomBar } from "~/routes/($lang).generation_.studio/components/studio-bottom-bar"
 import {
   type StudioGizmoTool,
@@ -155,6 +156,7 @@ import {
   findStudioControlNetOutput,
   findStudioGuideOutput,
   isDepthLayer,
+  splitPromptTags,
   type StudioGuideMode as StudioGuideModeValue,
   toStudioPrompt,
 } from "~/routes/($lang).generation_.studio/utils/studio-generation"
@@ -1120,7 +1122,11 @@ function StudioWorkspace() {
     const promptResult = toStudioPrompt({
       people: orderedPeople,
       boxes: orderedPeople.map((person) => boxes.get(person.id) ?? null),
-      sceneTags: findSceneTags(scene),
+      sceneTags: [
+        ...splitPromptTags(scene.sceneText ?? ""),
+        ...findSceneTags(scene),
+        ...splitPromptTags(scene.noteText ?? ""),
+      ],
       isBreakSupported,
     })
     const angle = engine.findCameraAngle(
@@ -1193,6 +1199,13 @@ function StudioWorkspace() {
     if (promptResult.addition === "") localStorage.removeItem(addedPromptKey)
     else localStorage.setItem(addedPromptKey, promptResult.addition)
     context.updatePrompt(prompt)
+    // 日本語の文章（シーン・補足）があるときは、生成画面の「日本語で生成」と同じ仕組み（サーバー側で英語タグに変換）を使う
+    if (
+      /[^\u0000-\u007f]/.test(`${scene.sceneText ?? ""}${scene.noteText ?? ""}`) &&
+      context.config.languageUsedForPrompt !== "jp"
+    ) {
+      context.changeLanguageUsedForPrompt("jp")
+    }
     // 履歴から「シーンを開く」ために、シーンと小さいサムネを控えておく（失敗しても生成は続ける）
     try {
       const thumbWidth = 320
@@ -1695,9 +1708,34 @@ function StudioWorkspace() {
               isVisible: !layer.isVisible,
             }))
           }
+          isBubbleHidden={
+            scene.isBubbleHidden === true ||
+            (selected.kind === "person" && selected.isBubbleClosed === true)
+          }
+          onToggleBubble={() =>
+            update((current) => {
+              const isHidden =
+                current.isBubbleHidden === true ||
+                (selected.kind === "person" && selected.isBubbleClosed === true)
+              return {
+                ...updateLayer(current, selected.id, (layer) =>
+                  layer.kind === "person"
+                    ? { ...layer, isBubbleClosed: false }
+                    : layer,
+                ),
+                isBubbleHidden: !isHidden,
+              }
+            })
+          }
           bubble={
-            selected.kind === "person"
+            selected.kind === "person" && selected.isBubbleClosed !== true
               ? {
+                  onClose: () =>
+                    changeLayer(selected.id, (layer) =>
+                      layer.kind === "person"
+                        ? { ...layer, isBubbleClosed: true }
+                        : layer,
+                    ),
                   prompt: selected.prompt,
                   onChangePrompt: (prompt, mergeKey) =>
                     changeLayer(
@@ -2058,6 +2096,19 @@ function StudioWorkspace() {
     }
   }
 
+  const sceneTextBox = (
+    <StudioSceneText
+      isCompact={!isDesktop}
+      sceneText={scene.sceneText ?? ""}
+      noteText={scene.noteText ?? ""}
+      onChange={(patch) =>
+        update((current) => ({ ...current, ...patch }), {
+          mergeKey: "scene-text",
+        })
+      }
+    />
+  )
+
   const bottomBar = (
     <StudioBottomBar
       isCompact={!isDesktop}
@@ -2095,6 +2146,7 @@ function StudioWorkspace() {
           )}
           <main className="flex min-w-0 flex-1 flex-col">
             <div className="relative flex min-h-0 flex-1">{viewport}</div>
+            {sceneTextBox}
             {bottomBar}
           </main>
           <aside
@@ -2135,6 +2187,7 @@ function StudioWorkspace() {
       {/* 浮かせた生成のバー（シートの上） */}
       {sheetOffset !== null && (
         <div className="fixed inset-x-2 z-50" style={{ bottom: sheetOffset }}>
+          {sceneTextBox}
           {bottomBar}
         </div>
       )}

@@ -2168,6 +2168,10 @@ msgctxt "4th anniversary stats"
 msgid "ブックマーク"
 msgstr "Markah"
 
+#: app/routes/($lang).generation_.studio/components/studio-scene-text.tsx
+msgid "シーン・背景（例: 夕方の教室、窓から光）"
+msgstr "Adegan/Latar belakang (contoh: ruang kelas sore, cahaya dari jendela)"
+
 #: app/components/verification-dialog.tsx
 msgid "認証が失敗いたしました。"
 msgstr "Autentikasi gagal."
@@ -2440,6 +2444,10 @@ msgstr "Buat lalu pilih"
 #: app/routes/($lang)._main._index/components/home-guest-join-card.tsx
 msgid "好みに合わせたおすすめ"
 msgstr "Rekomendasi sesuai selera Anda"
+
+#: app/routes/($lang).generation_.studio/components/studio-scene-text.tsx
+msgid "シーン・背景"
+msgstr "Adegan/Latar belakang"
 
 #: app/components/model-library/model-library-import-dialog.tsx
 msgid "取り込む"
@@ -5314,6 +5322,10 @@ msgstr "Karya terbaru"
 #: app/routes/($lang)._main._index/components/home-guest-hero.tsx
 msgid "人気の作品を見る"
 msgstr "Lihat karya populer"
+
+#: app/routes/($lang).generation_.studio/components/studio-scene-text.tsx
+msgid "補足（例: やわらかい色、アニメ塗り、映画のワンシーン風）"
+msgstr "Detail tambahan (contoh: warna lembut, gaya anime, gaya adegan film)"
 
 #: app/routes/($lang)._main.new.text/hooks/use-post-text-submit.ts
 msgctxt "Please enter the scheduled post time"
@@ -21959,6 +21971,10 @@ msgstr "Paket Anda dijeda"
 msgid "ライト以上のプランで4枚まで"
 msgstr "Hingga 4 gambar dengan paket Lite ke atas"
 
+#: app/routes/($lang).generation_.studio/components/studio-floating-toolbar.tsx
+msgid "吹き出しを消す"
+msgstr "Hapus balon ucapan"
+
 #: app/routes/($lang)._main.rankings._index/components/rookie-ranking.tsx
 msgid "まだ集計がありません"
 msgstr "Belum ada peringkat"
@@ -23014,6 +23030,10 @@ msgstr "Tanpa peringkat"
 msgid "男の子"
 msgstr "Anak laki-laki"
 
+#: app/routes/($lang).generation_.studio/components/studio-scene-text.tsx
+msgid "補足情報"
+msgstr "Detail tambahan"
+
 #: app/routes/($lang)._main.gacha.rates/route.tsx
 msgid "UUR は交換 pt・かけらでは交換できません（ガチャで当てた人だけのものです）。かぶることもありません。"
 msgstr "UUR tidak dapat ditukar dengan poin tukar atau pecahan (hanya bagi yang menang dari gacha). Tidak akan ada duplikat."
@@ -24015,6 +24035,10 @@ msgstr "Suara"
 #: app/routes/($lang)._main._index/components/home-guest-hero.tsx
 msgid "AIイラストを、"
 msgstr "Ilustrasi AI,"
+
+#: app/routes/($lang).generation_.studio/components/studio-floating-toolbar.tsx
+msgid "吹き出しを隠す"
+msgstr "Sembunyikan balon ucapan"
 
 #: app/routes/($lang).generation._index/components/config-view/generation-config-count.tsx
 #: app/routes/($lang).generation._index/utils/find-generation-submit-block.ts
@@ -26128,6 +26152,10 @@ msgstr "Gambar"
 #: app/routes/($lang)._main._index/components/follow-tags-feed-contents.tsx
 msgid "登録したタグの新しい作品が、ここに届きます。"
 msgstr "Karya baru dengan tag Anda akan muncul di sini."
+
+#: app/routes/($lang).generation_.studio/components/studio-floating-toolbar.tsx
+msgid "吹き出しを表示"
+msgstr "Tampilkan balon ucapan"
 
 #: app/routes/($lang)._main.new.image/components/post-form-item-model.tsx
 msgid "モデル名に改行や使えない文字が入っています"
@@ -33712,6 +33740,10 @@ msgstr "Pilih minimal satu opsi untuk setiap pertanyaan wajib"
 #: app/routes/($lang)._main.generation.about/components/generation-about-page.tsx
 msgid "高クオリティな画像を手軽に生成できる！"
 msgstr "Buat gambar berkualitas tinggi dengan mudah!"
+
+#: app/routes/($lang).generation_.studio/components/studio-scene-text.tsx
+msgid "シーン・背景 / 補足"
+msgstr "Adegan/Latar belakang / Detail tambahan"
 
 #: app/routes/($lang).r._index/components/sensitive-home-about.tsx
 msgid "このコーナーについて"

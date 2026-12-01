@@ -2168,6 +2168,10 @@ msgctxt "4th anniversary stats"
 msgid "ブックマーク"
 msgstr "Dấu trang"
 
+#: app/routes/($lang).generation_.studio/components/studio-scene-text.tsx
+msgid "シーン・背景（例: 夕方の教室、窓から光）"
+msgstr "Bối cảnh/Nền (ví dụ: lớp học buổi chiều, ánh sáng từ cửa sổ)"
+
 #: app/components/verification-dialog.tsx
 msgid "認証が失敗いたしました。"
 msgstr "Xác thực thất bại."
@@ -2440,6 +2444,10 @@ msgstr "Tạo và chọn"
 #: app/routes/($lang)._main._index/components/home-guest-join-card.tsx
 msgid "好みに合わせたおすすめ"
 msgstr "Đề xuất dành riêng cho bạn"
+
+#: app/routes/($lang).generation_.studio/components/studio-scene-text.tsx
+msgid "シーン・背景"
+msgstr "Bối cảnh/Nền"
 
 #: app/components/model-library/model-library-import-dialog.tsx
 msgid "取り込む"
@@ -5314,6 +5322,10 @@ msgstr "Tác phẩm mới nhất"
 #: app/routes/($lang)._main._index/components/home-guest-hero.tsx
 msgid "人気の作品を見る"
 msgstr "Xem tác phẩm phổ biến"
+
+#: app/routes/($lang).generation_.studio/components/studio-scene-text.tsx
+msgid "補足（例: やわらかい色、アニメ塗り、映画のワンシーン風）"
+msgstr "Chi tiết bổ sung (ví dụ: màu sắc nhẹ nhàng, phong cách anime, phong cách cảnh phim)"
 
 #: app/routes/($lang)._main.new.text/hooks/use-post-text-submit.ts
 msgctxt "Please enter the scheduled post time"
@@ -21959,6 +21971,10 @@ msgstr "Gói của bạn đang tạm ngưng"
 msgid "ライト以上のプランで4枚まで"
 msgstr "Tối đa 4 ảnh với gói Lite trở lên"
 
+#: app/routes/($lang).generation_.studio/components/studio-floating-toolbar.tsx
+msgid "吹き出しを消す"
+msgstr "Xóa khung thoại"
+
 #: app/routes/($lang)._main.rankings._index/components/rookie-ranking.tsx
 msgid "まだ集計がありません"
 msgstr "Chưa có bảng xếp hạng"
@@ -23014,6 +23030,10 @@ msgstr "Không có hạng"
 msgid "男の子"
 msgstr "Bé trai"
 
+#: app/routes/($lang).generation_.studio/components/studio-scene-text.tsx
+msgid "補足情報"
+msgstr "Chi tiết bổ sung"
+
 #: app/routes/($lang)._main.gacha.rates/route.tsx
 msgid "UUR は交換 pt・かけらでは交換できません（ガチャで当てた人だけのものです）。かぶることもありません。"
 msgstr "UUR không thể đổi bằng điểm đổi hoặc mảnh (chỉ dành cho người trúng gacha). Cũng không có trùng lặp."
@@ -24015,6 +24035,10 @@ msgstr "Âm thanh"
 #: app/routes/($lang)._main._index/components/home-guest-hero.tsx
 msgid "AIイラストを、"
 msgstr "Cùng ảnh AI,"
+
+#: app/routes/($lang).generation_.studio/components/studio-floating-toolbar.tsx
+msgid "吹き出しを隠す"
+msgstr "Ẩn khung thoại"
 
 #: app/routes/($lang).generation._index/components/config-view/generation-config-count.tsx
 #: app/routes/($lang).generation._index/utils/find-generation-submit-block.ts
@@ -26128,6 +26152,10 @@ msgstr "Hình ảnh"
 #: app/routes/($lang)._main._index/components/follow-tags-feed-contents.tsx
 msgid "登録したタグの新しい作品が、ここに届きます。"
 msgstr "Tác phẩm mới có thẻ bạn đã đăng ký sẽ xuất hiện ở đây."
+
+#: app/routes/($lang).generation_.studio/components/studio-floating-toolbar.tsx
+msgid "吹き出しを表示"
+msgstr "Hiện khung thoại"
 
 #: app/routes/($lang)._main.new.image/components/post-form-item-model.tsx
 msgid "モデル名に改行や使えない文字が入っています"
@@ -33712,6 +33740,10 @@ msgstr "Vui lòng chọn ít nhất một lựa chọn cho mỗi câu hỏi bắ
 #: app/routes/($lang)._main.generation.about/components/generation-about-page.tsx
 msgid "高クオリティな画像を手軽に生成できる！"
 msgstr "Dễ dàng tạo hình ảnh chất lượng cao!"
+
+#: app/routes/($lang).generation_.studio/components/studio-scene-text.tsx
+msgid "シーン・背景 / 補足"
+msgstr "Bối cảnh/Nền / Chi tiết bổ sung"
 
 #: app/routes/($lang).r._index/components/sensitive-home-about.tsx
 msgid "このコーナーについて"

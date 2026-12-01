@@ -48,6 +48,8 @@ type StudioLayerBase = {
   /** 割り当てるプロンプト（人物はその人の範囲だけに効かせる。ほかは今はプロンプトに足すだけ） */
   prompt: string
   influences: StudioInfluence[]
+  /** 人物の上の吹き出しを個別に閉じた */
+  isBubbleClosed?: boolean
 }
 
 /** 人物のモデル（doll は自前のデッサン人形。ほかは VRM） */
@@ -173,6 +175,12 @@ export type StudioScene = {
   floorColor: string
   /** 始めたシーンのプリセット */
   presetId: string | null
+  /** 文章で書いた「シーン・背景」（日本語 OK。生成のプロンプトに足す） */
+  sceneText?: string
+  /** 文章で書いた補足（どんな感じで生成したいか。プロンプトの末尾に足す） */
+  noteText?: string
+  /** 人物の上の吹き出しを隠す（言葉の設定は残り、生成には効く） */
+  isBubbleHidden?: boolean
 }
 
 /** 置ける人物の数（生成サーバーの範囲指定・骨格が崩れない数。今の「3Dで構図」と同じ） */
