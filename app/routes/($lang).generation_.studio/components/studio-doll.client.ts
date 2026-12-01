@@ -68,7 +68,12 @@ const capsule = (
   const direction = to.clone().sub(from)
   const length = direction.length()
   const radius = (radiusFrom + radiusTo) / 2
-  const geometry = new CapsuleGeometry(radius, Math.max(0.001, length - radius), 6, 16)
+  const geometry = new CapsuleGeometry(
+    radius,
+    Math.max(0.001, length - radius),
+    6,
+    16,
+  )
   // 先へ行くほど細くする（カプセルの上下で太さを変える）
   const position = geometry.attributes.position
   const half = Math.max(0.001, length / 2)
@@ -82,7 +87,10 @@ const capsule = (
   geometry.computeVertexNormals()
   const mesh = new Mesh(geometry, material)
   mesh.position.copy(from).lerp(to, 0.5)
-  mesh.quaternion.setFromUnitVectors(new Vector3(0, 1, 0), direction.normalize())
+  mesh.quaternion.setFromUnitVectors(
+    new Vector3(0, 1, 0),
+    direction.normalize(),
+  )
   parent.add(mesh)
   meshes.push(mesh)
   return mesh
@@ -154,7 +162,11 @@ export const createTuftGeometry = (
   curve.getPointAt(1, center)
   vertices.push(center.x, center.y, center.z)
   for (let j = 0; j < sides; j += 1) {
-    indices.push(segments * sides + j, tip, segments * sides + ((j + 1) % sides))
+    indices.push(
+      segments * sides + j,
+      tip,
+      segments * sides + ((j + 1) % sides),
+    )
   }
   const geometry = new BufferGeometry()
   geometry.setAttribute("position", new Float32BufferAttribute(vertices, 3))
@@ -181,7 +193,11 @@ const buildHair = (
       const azimuth = (360 * i) / columns - 180
       for (let j = 0; j <= rows; j += 1) {
         const point = toShellPoint(shell, azimuth, j / rows)
-        vertices.push(point[0] * headRadius, point[1] * headRadius, point[2] * headRadius)
+        vertices.push(
+          point[0] * headRadius,
+          point[1] * headRadius,
+          point[2] * headRadius,
+        )
       }
     }
     for (let i = 0; i < columns; i += 1) {
@@ -200,7 +216,10 @@ const buildHair = (
     origin.add(mesh)
   }
   for (const bun of shape.buns) {
-    const mesh = new Mesh(new SphereGeometry(bun.radius * headRadius, 16, 12), material)
+    const mesh = new Mesh(
+      new SphereGeometry(bun.radius * headRadius, 16, 12),
+      material,
+    )
     mesh.position.set(...bun.center).multiplyScalar(headRadius)
     mesh.userData.isHair = true
     origin.add(mesh)
@@ -228,8 +247,14 @@ export const createStudioDoll = (props: {
 }): StudioDoll => {
   const d = toDollDimensions(normalizeBody(props.body), props.height)
   const hair = normalizeHair(props.hair)
-  const bodyMaterial = new MeshStandardMaterial({ color: bodyColor, roughness: 0.55 })
-  const jointMaterial = new MeshStandardMaterial({ color: jointColor, roughness: 0.6 })
+  const bodyMaterial = new MeshStandardMaterial({
+    color: bodyColor,
+    roughness: 0.55,
+  })
+  const jointMaterial = new MeshStandardMaterial({
+    color: jointColor,
+    roughness: 0.6,
+  })
   const hairMaterial = new MeshStandardMaterial({
     color: hairColor,
     roughness: 0.75,
@@ -242,7 +267,8 @@ export const createStudioDoll = (props: {
     const node = new Object3D()
     node.name = name
     // 親のボーンの世界の位置を引いて、親の座標にする（T ポーズで回転は 0）
-    const parentWorld = (parent.userData.world as Vector3 | undefined) ?? new Vector3()
+    const parentWorld =
+      (parent.userData.world as Vector3 | undefined) ?? new Vector3()
     node.position.copy(worldY).sub(parentWorld)
     node.userData.world = worldY.clone()
     parent.add(node)
@@ -258,13 +284,29 @@ export const createStudioDoll = (props: {
   const side = (s: 1 | -1) => {
     const x0 = s * d.shoulderHalfWidth
     const upperArm = bone(`${s}UpperArm`, chest, v(x0, armY, 0))
-    const lowerArm = bone(`${s}LowerArm`, upperArm, v(x0 + s * d.upperArm, armY, 0))
-    const hand = bone(`${s}Hand`, lowerArm, v(x0 + s * (d.upperArm + d.lowerArm), armY, 0))
+    const lowerArm = bone(
+      `${s}LowerArm`,
+      upperArm,
+      v(x0 + s * d.upperArm, armY, 0),
+    )
+    const hand = bone(
+      `${s}Hand`,
+      lowerArm,
+      v(x0 + s * (d.upperArm + d.lowerArm), armY, 0),
+    )
     const lx = s * d.legHalfSpacing
     const upperLeg = bone(`${s}UpperLeg`, hips, v(lx, d.legY, 0))
-    const lowerLeg = bone(`${s}LowerLeg`, upperLeg, v(lx, d.legY - d.upperLeg, 0))
+    const lowerLeg = bone(
+      `${s}LowerLeg`,
+      upperLeg,
+      v(lx, d.legY - d.upperLeg, 0),
+    )
     const foot = bone(`${s}Foot`, lowerLeg, v(lx, d.ankleHeight, 0))
-    const toes = bone(`${s}Toes`, foot, v(lx, d.ankleHeight * 0.35, d.footLength * 0.72))
+    const toes = bone(
+      `${s}Toes`,
+      foot,
+      v(lx, d.ankleHeight * 0.35, d.footLength * 0.72),
+    )
     return { upperArm, lowerArm, hand, upperLeg, lowerLeg, foot, toes }
   }
   const left = side(1)
@@ -291,7 +333,14 @@ export const createStudioDoll = (props: {
     meshes,
     0.78,
   )
-  ball(spine, v(0, 0, 0), d.waistHalfWidth * 0.95, jointMaterial, meshes, v(1, 0.8, 0.78))
+  ball(
+    spine,
+    v(0, 0, 0),
+    d.waistHalfWidth * 0.95,
+    jointMaterial,
+    meshes,
+    v(1, 0.8, 0.78),
+  )
   // 胸（肋骨）: 上が広い卵形
   const ribs = new Mesh(new SphereGeometry(1, 24, 16), bodyMaterial)
   ribs.scale.set(d.chestHalfWidth, d.chestHeight * 0.58, d.chestHalfDepth)
@@ -311,7 +360,11 @@ export const createStudioDoll = (props: {
     for (const s of [1, -1]) {
       ball(
         chest,
-        v(s * d.chestHalfWidth * 0.42, d.chestHeight * 0.52, d.chestHalfDepth * 0.72),
+        v(
+          s * d.chestHalfWidth * 0.42,
+          d.chestHeight * 0.52,
+          d.chestHalfDepth * 0.72,
+        ),
         d.bustRadius,
         bodyMaterial,
         meshes,
@@ -325,7 +378,11 @@ export const createStudioDoll = (props: {
     // 首の付け根から肩へ下がる（僧帽筋）。水平だとハンガーのような肩になる
     capsule(
       chest,
-      v(s * d.neckRadius * 0.8, armY - d.chestY + d.chestHeight * 0.12, -d.chestHalfDepth * 0.15),
+      v(
+        s * d.neckRadius * 0.8,
+        armY - d.chestY + d.chestHeight * 0.12,
+        -d.chestHalfDepth * 0.15,
+      ),
       v(x * 0.82, armY - d.chestY, 0),
       d.neckRadius * 0.95,
       d.upperArmRadius * 0.95,
@@ -335,11 +392,26 @@ export const createStudioDoll = (props: {
     )
   }
   // 首・頭
-  capsule(neck, v(0, -d.neckRadius * 0.5, 0), v(0, d.headY - d.neckY, 0), d.neckRadius, d.neckRadius * 0.9, bodyMaterial, meshes)
+  capsule(
+    neck,
+    v(0, -d.neckRadius * 0.5, 0),
+    v(0, d.headY - d.neckY, 0),
+    d.neckRadius,
+    d.neckRadius * 0.9,
+    bodyMaterial,
+    meshes,
+  )
   ball(neck, v(0, 0, 0), d.neckRadius * 1.15, jointMaterial, meshes)
   const headCenter = v(0, d.headRadius * 0.82, 0)
   // 頭: 下が細い卵（顎へ向かって細く、少し前へ）
-  const skull = ball(head, headCenter, d.headRadius, bodyMaterial, meshes, v(0.86, 1, 0.95))
+  const skull = ball(
+    head,
+    headCenter,
+    d.headRadius,
+    bodyMaterial,
+    meshes,
+    v(0.86, 1, 0.95),
+  )
   skull.name = "skull"
   skull.geometry = skull.geometry.clone()
   const skullPosition = skull.geometry.attributes.position
@@ -352,7 +424,13 @@ export const createStudioDoll = (props: {
   }
   skull.geometry.computeVertexNormals()
   // 鼻（顔の向きが分かるように、小さなふくらみ）
-  ball(head, v(0, d.headRadius * 0.72, d.headRadius * 0.93), d.headRadius * 0.11, bodyMaterial, meshes)
+  ball(
+    head,
+    v(0, d.headRadius * 0.72, d.headRadius * 0.93),
+    d.headRadius * 0.11,
+    bodyMaterial,
+    meshes,
+  )
   const hairOrigin = new Object3D()
   hairOrigin.position.copy(headCenter)
   head.add(hairOrigin)
@@ -363,10 +441,38 @@ export const createStudioDoll = (props: {
     [1, left],
     [-1, right],
   ] as const) {
-    ball(limb.upperArm, v(0, 0, 0), d.upperArmRadius * 1.08, jointMaterial, meshes)
-    capsule(limb.upperArm, v(0, 0, 0), v(s * d.upperArm, 0, 0), d.upperArmRadius, d.lowerArmRadius * 1.05, bodyMaterial, meshes)
-    ball(limb.lowerArm, v(0, 0, 0), d.lowerArmRadius * 1.15, jointMaterial, meshes)
-    capsule(limb.lowerArm, v(0, 0, 0), v(s * d.lowerArm, 0, 0), d.lowerArmRadius, d.lowerArmRadius * 0.75, bodyMaterial, meshes)
+    ball(
+      limb.upperArm,
+      v(0, 0, 0),
+      d.upperArmRadius * 1.08,
+      jointMaterial,
+      meshes,
+    )
+    capsule(
+      limb.upperArm,
+      v(0, 0, 0),
+      v(s * d.upperArm, 0, 0),
+      d.upperArmRadius,
+      d.lowerArmRadius * 1.05,
+      bodyMaterial,
+      meshes,
+    )
+    ball(
+      limb.lowerArm,
+      v(0, 0, 0),
+      d.lowerArmRadius * 1.15,
+      jointMaterial,
+      meshes,
+    )
+    capsule(
+      limb.lowerArm,
+      v(0, 0, 0),
+      v(s * d.lowerArm, 0, 0),
+      d.lowerArmRadius,
+      d.lowerArmRadius * 0.75,
+      bodyMaterial,
+      meshes,
+    )
     ball(limb.hand, v(0, 0, 0), d.lowerArmRadius * 0.8, jointMaterial, meshes)
     // 手: 平たいミトン
     ball(
@@ -377,9 +483,29 @@ export const createStudioDoll = (props: {
       meshes,
       v(d.hand * 0.5, d.lowerArmRadius * 0.55, d.lowerArmRadius * 1.25),
     )
-    ball(limb.upperLeg, v(0, 0, 0), d.upperLegRadius * 1.02, jointMaterial, meshes)
-    capsule(limb.upperLeg, v(0, 0, 0), v(0, -d.upperLeg, 0), d.upperLegRadius, d.lowerLegRadius * 1.1, bodyMaterial, meshes)
-    ball(limb.lowerLeg, v(0, 0, 0), d.lowerLegRadius * 1.15, jointMaterial, meshes)
+    ball(
+      limb.upperLeg,
+      v(0, 0, 0),
+      d.upperLegRadius * 1.02,
+      jointMaterial,
+      meshes,
+    )
+    capsule(
+      limb.upperLeg,
+      v(0, 0, 0),
+      v(0, -d.upperLeg, 0),
+      d.upperLegRadius,
+      d.lowerLegRadius * 1.1,
+      bodyMaterial,
+      meshes,
+    )
+    ball(
+      limb.lowerLeg,
+      v(0, 0, 0),
+      d.lowerLegRadius * 1.15,
+      jointMaterial,
+      meshes,
+    )
     capsule(
       limb.lowerLeg,
       v(0, 0, 0),

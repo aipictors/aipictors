@@ -74,7 +74,13 @@ const body = (patch: Partial<StudioBodyShape>): StudioBodyShape => ({
 })
 
 export const studioBodyPresets: StudioBodyPreset[] = [
-  { id: "standard", label: msg`標準`, height: 1.6, body: body({}), gender: null },
+  {
+    id: "standard",
+    label: msg`標準`,
+    height: 1.6,
+    body: body({}),
+    gender: null,
+  },
   {
     id: "child",
     label: msg`子ども`,
@@ -250,7 +256,8 @@ export const toDollDimensions = (
   const upperLeg = 0.24 * s.legLength
   const lowerLeg = 0.23 * s.legLength
   const ankle = 0.04
-  const total = head + neck + chest + waist + pelvis + upperLeg + lowerLeg + ankle
+  const total =
+    head + neck + chest + waist + pelvis + upperLeg + lowerLeg + ankle
   const k = height / total
   // 太さ・幅は身長に比例させる（頭身を変えても体の太さは変わらない）
   const w = height
@@ -309,16 +316,18 @@ export type StudioHairStyle =
   | "twintails"
   | "bun"
 
-export const studioHairStyles: { id: StudioHairStyle; label: MessageDescriptor }[] =
-  [
-    { id: "none", label: msg`なし` },
-    { id: "short", label: msg`ショート` },
-    { id: "bob", label: msg`ボブ` },
-    { id: "long", label: msg`ロング` },
-    { id: "ponytail", label: msg`ポニーテール` },
-    { id: "twintails", label: msg`ツインテール` },
-    { id: "bun", label: msg`お団子` },
-  ]
+export const studioHairStyles: {
+  id: StudioHairStyle
+  label: MessageDescriptor
+}[] = [
+  { id: "none", label: msg`なし` },
+  { id: "short", label: msg`ショート` },
+  { id: "bob", label: msg`ボブ` },
+  { id: "long", label: msg`ロング` },
+  { id: "ponytail", label: msg`ポニーテール` },
+  { id: "twintails", label: msg`ツインテール` },
+  { id: "bun", label: msg`お団子` },
+]
 
 export type StudioPoint = [number, number, number]
 
@@ -404,7 +413,9 @@ export const normalizeHair = (value: unknown): StudioHair => {
     tufts: tufts
       .filter(
         (tuft): tuft is Record<string, unknown> =>
-          typeof tuft === "object" && tuft !== null && typeof tuft.id === "string",
+          typeof tuft === "object" &&
+          tuft !== null &&
+          typeof tuft.id === "string",
       )
       .slice(0, maxHairTufts)
       .map((tuft) => {
@@ -472,7 +483,10 @@ const normalize = (a: StudioPoint): StudioPoint => {
 export const toTuftRoot = (tuft: StudioHairTuft): StudioPoint => {
   const a = tuft.azimuth * deg
   const e = tuft.elevation * deg
-  return scale([Math.sin(a) * Math.cos(e), Math.sin(e), Math.cos(a) * Math.cos(e)], 1.04)
+  return scale(
+    [Math.sin(a) * Math.cos(e), Math.sin(e), Math.cos(a) * Math.cos(e)],
+    1.04,
+  )
 }
 
 /**
@@ -499,7 +513,8 @@ export const toTuftBasePoints = (tuft: StudioHairTuft): StudioPoint[] => {
   // 頭にめり込まないように、頭の外へ押し出す（髪が頭に沿って垂れる）
   for (let i = 1; i < points.length; i += 1) {
     const distance = Math.hypot(...points[i])
-    if (distance < 1.08) points[i] = scale(points[i], 1.08 / Math.max(0.001, distance))
+    if (distance < 1.08)
+      points[i] = scale(points[i], 1.08 / Math.max(0.001, distance))
   }
   if (tuft.twist !== 0) {
     // ねじり: 根元から先への線のまわりに、先へ行くほど回す
@@ -507,7 +522,10 @@ export const toTuftBasePoints = (tuft: StudioHairTuft): StudioPoint[] => {
     for (let i = 1; i < points.length; i += 1) {
       const t = i / (points.length - 1)
       const relative = add(points[i], scale(root, -1))
-      points[i] = add(root, rotateAround(relative, axis, tuft.twist * deg * t * 0.5))
+      points[i] = add(
+        root,
+        rotateAround(relative, axis, tuft.twist * deg * t * 0.5),
+      )
     }
   }
   return points
@@ -630,7 +648,10 @@ export const toHairStyleShape = (
   const tufts: StudioHairTuft[] = []
   const buns: { center: StudioPoint; radius: number }[] = []
   if (hair.style === "none") return { shell: null, tufts, buns }
-  const make = (id: string, patch: Partial<StudioHairTuft>): StudioHairTuft => ({
+  const make = (
+    id: string,
+    patch: Partial<StudioHairTuft>,
+  ): StudioHairTuft => ({
     ...createHairTuft(id),
     ...patch,
   })
@@ -639,9 +660,23 @@ export const toHairStyleShape = (
   const front = 0.55
   let shell: StudioHairShell
   if (hair.style === "short") {
-    shell = { radius, front, side: -0.35 * len, back: -0.75 * len, flare: -0.05, backShift: 0 }
+    shell = {
+      radius,
+      front,
+      side: -0.35 * len,
+      back: -0.75 * len,
+      flare: -0.05,
+      backShift: 0,
+    }
   } else if (hair.style === "bob") {
-    shell = { radius, front, side: -1.05 * len, back: -1.15 * len, flare: 0.1 * v - 0.12, backShift: 0 }
+    shell = {
+      radius,
+      front,
+      side: -1.05 * len,
+      back: -1.15 * len,
+      flare: 0.1 * v - 0.12,
+      backShift: 0,
+    }
   } else if (hair.style === "long") {
     shell = {
       radius,
@@ -653,11 +688,24 @@ export const toHairStyleShape = (
     }
   } else {
     // まとめ髪（ポニーテール・ツインテール・お団子）: 頭にぴったり
-    shell = { radius: 1.05, front, side: -0.2, back: -0.55, flare: -0.05, backShift: 0 }
+    shell = {
+      radius: 1.05,
+      front,
+      side: -0.2,
+      back: -0.55,
+      flare: -0.05,
+      backShift: 0,
+    }
   }
   if (hair.style === "ponytail") {
     tufts.push(
-      make("tail", { azimuth: 180, elevation: 35, length: 4.5 * len, width: 0.8 * v, bend: -25 }),
+      make("tail", {
+        azimuth: 180,
+        elevation: 35,
+        length: 4.5 * len,
+        width: 0.8 * v,
+        bend: -25,
+      }),
     )
   }
   if (hair.style === "twintails") {
@@ -702,9 +750,14 @@ export const toHairExtentPoints = (hair: StudioHair): StudioPoint[] => {
   const shellPoints =
     shell === null
       ? []
-      : [90, 135, 180, -135, -90].map((azimuth) => toShellPoint(shell, azimuth, 1))
-  return [...shellPoints, ...[...shape.tufts, ...hair.tufts].flatMap((tuft) => {
-    const points = toTuftPoints(tuft)
-    return [points[Math.floor(points.length / 2)], points[points.length - 1]]
-  })]
+      : [90, 135, 180, -135, -90].map((azimuth) =>
+          toShellPoint(shell, azimuth, 1),
+        )
+  return [
+    ...shellPoints,
+    ...[...shape.tufts, ...hair.tufts].flatMap((tuft) => {
+      const points = toTuftPoints(tuft)
+      return [points[Math.floor(points.length / 2)], points[points.length - 1]]
+    }),
+  ]
 }

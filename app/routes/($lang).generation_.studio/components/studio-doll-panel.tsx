@@ -1,5 +1,10 @@
 import { useLingui } from "@lingui/react/macro"
-import { ChevronDownIcon, PlusIcon, RotateCcwIcon, Trash2Icon } from "lucide-react"
+import {
+  ChevronDownIcon,
+  PlusIcon,
+  RotateCcwIcon,
+  Trash2Icon,
+} from "lucide-react"
 import { Slider } from "~/components/ui/slider"
 import { Switch } from "~/components/ui/switch"
 import { cn } from "~/lib/utils"
@@ -27,9 +32,16 @@ import {
  * デッサン人形の体型・髪の欄（人物レイヤーの詳細の中。まとめて開閉できる）
  */
 
-type ChangePerson = (patch: Partial<StudioPersonLayer>, mergeKey?: string) => void
+type ChangePerson = (
+  patch: Partial<StudioPersonLayer>,
+  mergeKey?: string,
+) => void
 
-function Section(props: { title: string; children: React.ReactNode; defaultOpen?: boolean }) {
+function Section(props: {
+  title: string
+  children: React.ReactNode
+  defaultOpen?: boolean
+}) {
   return (
     <details className="group rounded-md border" open={props.defaultOpen}>
       <summary className="flex cursor-pointer list-none items-center justify-between px-2 py-2 font-medium text-xs">
@@ -71,7 +83,10 @@ function ValueSlider(props: {
   )
 }
 
-export function StudioBodyPanel(props: { layer: StudioPersonLayer; onChange: ChangePerson }) {
+export function StudioBodyPanel(props: {
+  layer: StudioPersonLayer
+  onChange: ChangePerson
+}) {
   const { t } = useLingui()
   const body = normalizeBody(props.layer.body)
   return (
@@ -101,7 +116,9 @@ export function StudioBodyPanel(props: { layer: StudioPersonLayer; onChange: Cha
         max={2.0}
         step={0.01}
         unit="m"
-        onChange={(value) => props.onChange({ height: value }, `height:${props.layer.id}`)}
+        onChange={(value) =>
+          props.onChange({ height: value }, `height:${props.layer.id}`)
+        }
       />
       {studioBodyKeys.map((key) => {
         const range = studioBodyRanges[key]
@@ -114,7 +131,10 @@ export function StudioBodyPanel(props: { layer: StudioPersonLayer; onChange: Cha
             max={range.max}
             step={0.01}
             onChange={(value) =>
-              props.onChange({ body: { ...body, [key]: value } }, `body:${props.layer.id}:${key}`)
+              props.onChange(
+                { body: { ...body, [key]: value } },
+                `body:${props.layer.id}:${key}`,
+              )
             }
           />
         )
@@ -134,12 +154,15 @@ export function StudioHairPanel(props: {
   const id = props.layer.id
   const changeHair = (patch: Partial<StudioHair>, mergeKey?: string) =>
     props.onChange({ hair: { ...hair, ...patch } }, mergeKey)
-  const selected = hair.tufts.find((tuft) => tuft.id === props.selectedTuftId) ?? null
+  const selected =
+    hair.tufts.find((tuft) => tuft.id === props.selectedTuftId) ?? null
   const changeTuft = (patch: Partial<StudioHairTuft>, key?: string) => {
     if (selected === null) return
     changeHair(
       {
-        tufts: hair.tufts.map((tuft) => (tuft.id === selected.id ? { ...tuft, ...patch } : tuft)),
+        tufts: hair.tufts.map((tuft) =>
+          tuft.id === selected.id ? { ...tuft, ...patch } : tuft,
+        ),
       },
       key === undefined ? undefined : `tuft:${id}:${selected.id}:${key}`,
     )
@@ -187,13 +210,14 @@ export function StudioHairPanel(props: {
         step={0.05}
         onChange={(value) => changeHair({ volume: value }, `hair:${id}:volume`)}
       />
-      <label className="flex items-center justify-between text-xs">
+      <div className="flex items-center justify-between text-xs">
         {t`前髪`}
         <Switch
+          aria-label={t`前髪`}
           checked={hair.hasBangs}
           onCheckedChange={(checked) => changeHair({ hasBangs: checked })}
         />
-      </label>
+      </div>
 
       <div className="space-y-1.5">
         <div className="flex items-center justify-between">
@@ -217,7 +241,9 @@ export function StudioHairPanel(props: {
               <button
                 key={tuft.id}
                 type="button"
-                onClick={() => props.onSelectTuft(selected?.id === tuft.id ? null : tuft.id)}
+                onClick={() =>
+                  props.onSelectTuft(selected?.id === tuft.id ? null : tuft.id)
+                }
                 className={configChipClass({
                   isSelected: selected?.id === tuft.id,
                   className: "h-8 min-w-10 px-2 text-xs",
@@ -246,7 +272,9 @@ export function StudioHairPanel(props: {
               max={90}
               step={1}
               unit="°"
-              onChange={(value) => changeTuft({ elevation: value }, "elevation")}
+              onChange={(value) =>
+                changeTuft({ elevation: value }, "elevation")
+              }
             />
             <ValueSlider
               label={t`房の長さ`}
@@ -296,7 +324,9 @@ export function StudioHairPanel(props: {
                 type="button"
                 onClick={() =>
                   changeTuft({
-                    offsets: Array.from({ length: tuftControlCount }, () => [0, 0, 0]),
+                    offsets: Array.from({ length: tuftControlCount }, () => [
+                      0, 0, 0,
+                    ]),
                   })
                 }
                 className="flex h-8 items-center justify-center gap-1 rounded-md border bg-background text-xs hover:bg-muted"
@@ -307,7 +337,9 @@ export function StudioHairPanel(props: {
               <button
                 type="button"
                 onClick={() => {
-                  changeHair({ tufts: hair.tufts.filter((tuft) => tuft.id !== selected.id) })
+                  changeHair({
+                    tufts: hair.tufts.filter((tuft) => tuft.id !== selected.id),
+                  })
                   props.onSelectTuft(null)
                 }}
                 className="flex h-8 items-center justify-center gap-1 rounded-md border bg-background text-destructive text-xs hover:bg-muted"

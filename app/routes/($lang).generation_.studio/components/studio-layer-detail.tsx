@@ -16,6 +16,7 @@ import { Switch } from "~/components/ui/switch"
 import { Textarea } from "~/components/ui/textarea"
 import { cn } from "~/lib/utils"
 import { configChipClass } from "~/routes/($lang).generation._index/components/config-view/generation-config-parts"
+import { Scene3dCharacterPanel } from "~/routes/($lang).generation._index/components/scene-3d/scene-3d-character-panel"
 import {
   createStandingPose,
   type JointRotation,
@@ -25,19 +26,18 @@ import {
   poseJoints,
   posePresets,
 } from "~/routes/($lang).generation._index/utils/scene-3d"
-import { Scene3dCharacterPanel } from "~/routes/($lang).generation._index/components/scene-3d/scene-3d-character-panel"
 import {
   StudioBodyPanel,
   StudioHairPanel,
 } from "~/routes/($lang).generation_.studio/components/studio-doll-panel"
 import {
-  createDefaultHair,
-  createStandardBody,
-} from "~/routes/($lang).generation_.studio/utils/studio-doll-shape"
-import {
   findStudioObject,
   studioCharacterModels,
 } from "~/routes/($lang).generation_.studio/utils/studio-catalog"
+import {
+  createDefaultHair,
+  createStandardBody,
+} from "~/routes/($lang).generation_.studio/utils/studio-doll-shape"
 import type {
   StudioBackgroundLayer,
   StudioBlendMode,

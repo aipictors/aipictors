@@ -1703,6 +1703,10 @@ msgstr "เน้นรูปภาพต้นฉบับ (คงโครง�
 msgid "推された累計"
 msgstr "ยอดรวมการสนับสนุนที่ได้รับ"
 
+#: app/routes/($lang).generation_.studio/components/studio-doll-panel.tsx
+msgid "房を選ぶと、3D の画面に青い点が出ます。点をドラッグすると髪をなびかせる・手で持つ・顔にかけるなどの形にできます"
+msgstr "เมื่อเลือกปอยผม จะมีจุดสีน้ำเงินปรากฏบนหน้าจอ 3D ลากจุดเพื่อทำให้ผมปลิว ถือด้วยมือ หรือปรกหน้าได้"
+
 #: app/routes/($lang)._main.invite/components/invite-reward-steps.tsx
 msgid "友だちがリンクから登録"
 msgstr "เพื่อนสมัครผ่านลิงก์"
@@ -1778,6 +1782,10 @@ msgstr "การจัดระดับอายุ"
 msgid "購入から3か月有効"
 msgstr "มีอายุ 3 เดือนนับจากวันที่ซื้อ"
 
+#: app/routes/($lang).generation_.studio/components/studio-doll-panel.tsx
+msgid "ボリューム"
+msgstr "วอลลุ่ม"
+
 #: app/routes/($lang).requests.open.new/route.tsx
 msgid "コインを購入しました。続けて募集できます"
 msgstr "ซื้อเหรียญแล้ว คุณสามารถโพสต์ต่อได้"
@@ -1800,6 +1808,10 @@ msgstr "โพสต์ผลงาน"
 #: app/routes/($lang)._main.guideline/components/guideline-article.tsx
 msgid "AI小説・コラム"
 msgstr "นิยายและคอลัมน์ AI"
+
+#: app/routes/($lang).generation_.studio/components/studio-doll-panel.tsx
+msgid "根元の向き（左右）"
+msgstr "ทิศทางของโคน (ซ้าย/ขวา)"
 
 #: app/routes/($lang)._main.tags._index/components/tags-index-view.tsx
 msgid "タグ名"
@@ -3542,6 +3554,10 @@ msgstr "แพ็กเกจ Standard ขึ้นไป สามารถแ�
 msgid "クレジットカードを変更・更新するには？"
 msgstr "วิธีเปลี่ยนหรืออัปเดตบัตรเครดิต"
 
+#: app/routes/($lang).generation_.studio/components/studio-doll-panel.tsx
+msgid "髪"
+msgstr "ผม"
+
 #: app/config.ts
 msgctxt "meta"
 msgid "AI illustration daily ranking information"
@@ -4818,6 +4834,10 @@ msgctxt "meta"
 msgid "18歳以上の方向けのAIイラストの週間ランキングです。その週に人気だった作品を順位で見られます。"
 msgstr "อันดับรายสัปดาห์ของภาพวาด AI สำหรับผู้ที่มีอายุ 18 ปีขึ้นไป ดูผลงานยอดนิยมประจำสัปดาห์ตามอันดับได้ที่นี่"
 
+#: app/routes/($lang).generation_.studio/utils/studio-doll-shape.ts
+msgid "成人女性"
+msgstr "หญิงวัยผู้ใหญ่"
+
 #: app/routes/($lang).generation._index/components/config-view/generation-config-memo-setting-dialog.tsx
 msgid "履歴メモ設定"
 msgstr "การตั้งค่าบันทึกประวัติ"
@@ -4964,6 +4984,7 @@ msgstr "ฉันสร้างรูปภาพด้วย Aipictors #Aipict
 
 #: app/routes/($lang)._main._index/components/home-works-filter-panel.tsx
 #: app/routes/($lang)._main.plus._index/components/plus-comparison-table.tsx
+#: app/routes/($lang).generation_.studio/utils/studio-doll-shape.ts
 #: app/routes/($lang).generation._index/components/config-view/generation-config-noise.tsx
 msgid "なし"
 msgstr "ไม่มี"
@@ -5431,6 +5452,10 @@ msgstr "โฆษณา ชักชวน หรือสแปม"
 msgid "場所・背景（例: classroom, sunset）"
 msgstr "สถานที่/พื้นหลัง (เช่น classroom, sunset)"
 
+#: app/routes/($lang).generation_.studio/utils/studio-doll-shape.ts
+msgid "肩幅"
+msgstr "ความกว้างไหล่"
+
 #. placeholder {0}: props.userName
 #: app/components/user/follow-suggestions.tsx
 msgid "{0}さんが好きな人はこちらもフォローしています"
@@ -5866,6 +5891,10 @@ msgstr "ฟรี: สร้างได้วันละ 10 ภาพ (คร�
 #: app/components/app/app-error-page.tsx
 msgid "エラーコード {0}。何度も続くときは少し時間をおいてください。"
 msgstr "รหัสข้อผิดพลาด {0} หากยังเป็นแบบนี้อยู่ กรุณาลองใหม่ในภายหลัง"
+
+#: app/routes/($lang).generation_.studio/utils/studio-doll-shape.ts
+msgid "筋肉質"
+msgstr "มีกล้ามเนื้อ"
 
 #: app/components/responsive-pagination.tsx
 msgid "移動するページ番号"
@@ -7633,6 +7662,10 @@ msgstr "จนถึง {date}"
 msgid "作者:"
 msgstr "ผู้สร้าง:"
 
+#: app/routes/($lang).generation_.studio/components/studio-doll-panel.tsx
+msgid "房の太さ"
+msgstr "ความหนาของปอยผม"
+
 #: app/routes/($lang)._main.rankings._index/components/ranking-sensitive-user-list-modern.tsx
 #: app/routes/($lang)._main.rankings._index/components/ranking-sensitive-user-list.tsx
 msgid "ユーザーランキングデータがありません"
@@ -8624,6 +8657,10 @@ msgctxt "meta"
 msgid "Aipictorsのロゴ素材をダウンロードできます。メディア掲載や紹介記事などでご活用ください。"
 msgstr "ดาวน์โหลดสื่อโลโก้ของ Aipictors ได้ที่นี่ สามารถนำไปใช้ในการเผยแพร่บนสื่อหรือบทความแนะนำต่างๆ"
 
+#: app/routes/($lang).generation_.studio/utils/studio-doll-shape.ts
+msgid "お団子"
+msgstr "มวยผม"
+
 #: app/routes/($lang).settings.creator-rewards/components/creator-rewards-page.tsx
 msgid "送金済み"
 msgstr "โอนเงินแล้ว"
@@ -8707,6 +8744,10 @@ msgstr "ต้องการลบแพ็กเกจ “{0}” หรือ�
 #: app/routes/($lang)._main.posts.$post._index/components/ai-evaluation-radar-chart.tsx
 msgid "構図"
 msgstr "องค์ประกอบภาพ"
+
+#: app/routes/($lang).generation_.studio/components/studio-doll-panel.tsx
+msgid "髪の長さ"
+msgstr "ความยาวผม"
 
 #: app/routes/($lang).my._index/components/my-home-contents.tsx
 msgid "イベントを作成"
@@ -8863,6 +8904,10 @@ msgstr "เปิดรับ"
 msgid "見てほしい作品は「宣伝枠」でトップの「おすすめ作品」の先頭に出せます（下の「宣伝枠」を見てください）。"
 msgstr "หากต้องการให้คนเห็นผลงานมากขึ้น สามารถใช้ “พื้นที่โปรโมต” เพื่อแสดงบนหน้าแรกใน “ผลงานแนะนำ” ได้ (ดู “พื้นที่โปรโมต” ด้านล่าง)"
 
+#: app/routes/($lang).generation_.studio/utils/studio-doll-shape.ts
+msgid "腰・お尻の幅"
+msgstr "ความกว้างช่วงเอว/สะโพก"
+
 #: app/routes/($lang)._main.plus._index/components/plus-form.tsx
 msgid "解約完了メールが届かない場合でも、この画面に『解約予定日』と解約予約中の案内が表示されていれば手続きは完了しています。キャンセルボタンが一時的に見える場合でも、表示キャッシュの可能性があるためご安心ください。"
 msgstr "แม้จะไม่ได้รับอีเมลยืนยันการยกเลิก แต่ตราบใดที่หน้านี้แสดง “กำหนดการยกเลิก” และข้อความแจ้งเตือน ถือว่าดำเนินการเสร็จสิ้นแล้ว หากยังมีปุ่มยกเลิกปรากฏอยู่ชั่วคราว อาจเป็นเพียงแคชของหน้าเว็บเท่านั้น"
@@ -8914,6 +8959,7 @@ msgstr "วาดล้อมรอบพื้นที่ที่ต้อง
 msgid "これまでに人気の 2.5D 作品"
 msgstr "ผลงาน 2.5D ยอดนิยมตลอดกาล"
 
+#: app/routes/($lang).generation_.studio/components/studio-layer-detail.tsx
 #: app/routes/($lang).generation._index/components/scene-3d/scene-3d-character-panel.tsx
 msgid "キャラ"
 msgstr "ตัวละคร"
@@ -9787,6 +9833,10 @@ msgstr "ลองอีกครั้ง"
 msgid "作品を選ぶ"
 msgstr "เลือกผลงาน"
 
+#: app/routes/($lang).generation_.studio/components/studio-doll-panel.tsx
+msgid "房の長さ"
+msgstr "ความยาวของปอยผม"
+
 #: app/components/hide-coin-support-button.tsx
 msgid "推し・推しランキングをあなたの画面に表示しないようにします"
 msgstr "ซ่อนการสนับสนุนและอันดับการสนับสนุนบนหน้าจอของคุณ"
@@ -9897,6 +9947,7 @@ msgid "クリエイター報酬（換金）"
 msgstr "รางวัลครีเอเตอร์ (ถอนเงิน)"
 
 #: app/lib/generation-sampler.ts
+#: app/routes/($lang).generation_.studio/utils/studio-doll-shape.ts
 #: app/routes/($lang).generation._index/components/config-view/generation-config-output.tsx
 msgid "標準"
 msgstr "มาตรฐาน"
@@ -11543,6 +11594,10 @@ msgstr "ไม่สามารถโหลดได้ในขณะนี้
 msgid "ビデオ"
 msgstr "วิดีโอ"
 
+#: app/routes/($lang).generation_.studio/utils/studio-doll-shape.ts
+msgid "ポニーテール"
+msgstr "หางม้า"
+
 #: app/utils/leave-survey.ts
 msgid "PixAI"
 msgstr "PixAI"
@@ -13156,6 +13211,10 @@ msgstr "Seed แบบสุ่ม"
 msgid "途中でプランを変えると日割りになりますか？"
 msgstr "หากเปลี่ยนแพ็กเกจกลางคันจะคิดราคาเฉลี่ยตามวันไหม?"
 
+#: app/routes/($lang).generation_.studio/utils/studio-catalog.ts
+msgid "デッサン人形"
+msgstr "หุ่นวาดรูป"
+
 #: app/routes/($lang).generation.realtime/route.tsx
 msgid "リアルタイム生成"
 msgstr "สร้างแบบเรียลไทม์"
@@ -14257,6 +14316,7 @@ msgstr "ใช่ เมื่อระบบไม่ว่าง การส�
 msgid "日付順"
 msgstr "วันที่สร้าง"
 
+#: app/routes/($lang).generation_.studio/components/studio-doll-panel.tsx
 #: app/routes/($lang).generation_.studio/components/studio-layer-detail.tsx
 #: app/routes/($lang).generation._index/components/scene-3d/scene-3d-editor.tsx
 msgid "身長"
@@ -14359,6 +14419,10 @@ msgstr "การสร้างภาพด้วย ChatGPT, Gemini ฯลฯ"
 #: app/routes/($lang)._main.plus._index/components/plus-persona-benefits.tsx
 msgid "生成しない人にも、うれしい特典があります。"
 msgstr "มีสิทธิประโยชน์มากมายแม้จะไม่ได้สร้างภาพ"
+
+#: app/routes/($lang).generation_.studio/components/studio-doll-panel.tsx
+msgid "前後の曲げ"
+msgstr "งอหน้า/หลัง"
 
 #: app/utils/leave-survey.ts
 msgid "1,000円くらい"
@@ -15797,6 +15861,10 @@ msgstr "ยืนยันตัวตนด้วย Google"
 msgid "フォローされています"
 msgstr "ติดตามคุณอยู่"
 
+#: app/routes/($lang).generation_.studio/utils/studio-doll-shape.ts
+msgid "成人男性"
+msgstr "ชายวัยผู้ใหญ่"
+
 #: app/components/gacha/gacha-prize-messages.ts
 msgctxt "gacha-prize"
 msgid "えんぴつで描いた手描きの輪と、小さなえんぴつ"
@@ -16870,6 +16938,10 @@ msgctxt "meta"
 msgid "ユーザのマイページ"
 msgstr "หน้าของผู้ใช้"
 
+#: app/routes/($lang).generation_.studio/components/studio-doll-panel.tsx
+msgid "ドラッグを戻す"
+msgstr "ยกเลิกการลาก"
+
 #: app/routes/($lang)._main.new.image/components/post-text-preview-dialog.tsx
 msgid "編集に戻る"
 msgstr "กลับไปแก้ไข"
@@ -17640,6 +17712,10 @@ msgstr "ตัวอย่างผลลัพธ์"
 msgid "順番待ち（優先）"
 msgstr "รอคิว (คิวแรก)"
 
+#: app/routes/($lang).generation_.studio/utils/studio-doll-shape.ts
+msgid "ボブ"
+msgstr "บ็อบ"
+
 #: app/routes/($lang)._main.help._index/components/help-sections.ts
 msgid "毎日のフリーコインはその日の 24 時（日本時間）に失効し、翌日には持ち越せません。推しで受け取ったフリーコインは 30 日、購入したプレミアムコインは購入日から 3 か月です。生成ではフリーコインが先に使われ、足りない分だけプレミアムコインが使われます。同じ種類の中では期限の近いものから使われます。残高・失効予定・利用履歴は 設定 → コイン で確かめられます。"
 msgstr "เหรียญฟรีรายวันจะหมดอายุในเวลาเที่ยงคืน (เวลาญี่ปุ่น) ของทุกวันและไม่สามารถทบยอดไปวันถัดไปได้ เหรียญฟรีที่ได้รับจากการสนับสนุนจะอยู่ได้ 30 วัน ส่วนเหรียญพรีเมียมที่ซื้อจะอยู่ได้ 3 เดือนนับจากวันที่ซื้อ การสร้างจะใช้เหรียญฟรีก่อน หากไม่พอจึงจะใช้เหรียญพรีเมียม โดยในแต่ละประเภทจะใช้เหรียญที่ใกล้หมดอายุก่อน คุณสามารถตรวจสอบยอดคงเหลือ วันหมดอายุที่กำลังจะมาถึง และประวัติการใช้งานได้ที่ การตั้งค่า → เหรียญ"
@@ -17999,6 +18075,10 @@ msgstr "ไม่อยากให้ใครรู้ว่าใช้ AI"
 msgctxt "meta"
 msgid "ユーザミュート設定"
 msgstr "ตั้งค่าซ่อนผู้ใช้"
+
+#: app/routes/($lang).generation_.studio/utils/studio-doll-shape.ts
+msgid "首の長さ"
+msgstr "ความยาวคอ"
 
 #: app/components/achievements/achievement-settings-card.tsx
 msgid "おまかせは、達成した中でいちばん上のランクのバッジが出ます"
@@ -19194,6 +19274,10 @@ msgstr "โปรดเลือกไฟล์วิดีโอ"
 #: app/routes/($lang).generation._index/components/config-view/generation-config-control-net.tsx
 msgid "ControlNetの手法を選ぶ"
 msgstr "เลือกวิธี ControlNet"
+
+#: app/routes/($lang).generation_.studio/utils/studio-doll-shape.ts
+msgid "頭の大きさ"
+msgstr "ขนาดศีรษะ"
 
 #: app/routes/($lang).settings.muted.users/components/mute-setting.tsx
 msgid "コメント欄のコメントやスタンプ付きコメントを表示するか切り替えます。表示する場合は、最初は隠した状態で出ます。非表示にするとミュートしたユーザの反応は一覧に出ません。"
@@ -21848,6 +21932,10 @@ msgstr "โลโก้สี่เหลี่ยมจัตุรัส (ร�
 #: app/routes/($lang).settings.sticker/components/my-stickers-list.tsx
 msgid "広場から追加したスタンプです。標準の5種類は追加しなくても使えます。"
 msgstr "สติกเกอร์ที่เพิ่มมาจากลานกว้าง สติกเกอร์มาตรฐาน 5 แบบสามารถใช้งานได้โดยไม่ต้องเพิ่ม"
+
+#: app/routes/($lang).generation_.studio/components/studio-doll-panel.tsx
+msgid "左右の曲げ"
+msgstr "งอซ้าย/ขวา"
 
 #: app/routes/($lang).my._index/components/works-settings.tsx
 msgctxt "Title A-Z"
@@ -25730,6 +25818,10 @@ msgstr "ส่งสติกเกอร์"
 msgid "この情報は外部のIPアドレス情報提供サービスから取得されています。個人を特定する情報は含まれておらず、この画面以外に保存されることはありません。"
 msgstr "ข้อมูลนี้ได้มาจากผู้ให้บริการข้อมูลที่อยู่ IP ภายนอก โดยไม่มีข้อมูลที่สามารถระบุตัวตนและจะไม่ถูกเก็บไว้นอกหน้าจอนี้"
 
+#: app/routes/($lang).generation_.studio/components/studio-doll-panel.tsx
+msgid "房を足す"
+msgstr "เพิ่มปอยผม"
+
 #: app/routes/($lang)._main.models.$model/components/ai-model-works-toolbar.tsx
 #: app/routes/($lang)._main.tags.$tag._index/components/tag-page-view.tsx
 #: app/routes/($lang)._main.themes.proposals._index/route.tsx
@@ -26526,6 +26618,10 @@ msgstr "ตั้งเวลาโพสต์"
 #: app/routes/($lang)._main.gacha._index/components/special-gacha-collection.tsx
 msgid "着ける"
 msgstr "สวมใส่"
+
+#: app/routes/($lang).generation_.studio/utils/studio-doll-shape.ts
+msgid "ぽっちゃり"
+msgstr "อวบ"
 
 #: app/components/pictor-run/pictor-run-overlay.tsx
 msgid "音: オン"
@@ -27843,6 +27939,10 @@ msgstr "จัดการคอมมิชชันที่ได้รับ
 msgid "新しいユーザー ID"
 msgstr "ID ผู้ใช้ใหม่"
 
+#: app/routes/($lang).generation_.studio/utils/studio-doll-shape.ts
+msgid "脚の太さ"
+msgstr "ขนาดขา"
+
 #: app/components/user-models/user-model-generate-flow.tsx
 msgid "気に入った画像の「投稿」を押すと、生成情報つきでそのまま投稿できます"
 msgstr "กด “โพสต์” บนรูปภาพที่ชอบเพื่อโพสต์พร้อมข้อมูลการสร้างได้ทันที"
@@ -27950,6 +28050,10 @@ msgstr "ช็อกโกแลตชิปและช็อกโกแลต
 #: app/routes/($lang)._main.premium-coins.policy/route.tsx
 msgid "重要なポイント"
 msgstr "ประเด็นสำคัญ"
+
+#: app/routes/($lang).generation_.studio/components/studio-doll-panel.tsx
+msgid "前髪"
+msgstr "หน้าม้า"
 
 #: app/routes/($lang).generation._index/utils/scene-3d.ts
 msgid "右の上腕"
@@ -28120,6 +28224,10 @@ msgstr "ความสำเร็จและป้ายสัญลักษ
 #: app/routes/($lang).generation._index/components/submission-view/generation-coin-shortage-dialog.tsx
 msgid "/月（税込）{usd}"
 msgstr "/เดือน (รวมภาษี) {usd}"
+
+#: app/routes/($lang).generation_.studio/utils/studio-doll-shape.ts
+msgid "脚の長さ"
+msgstr "ความยาวขา"
 
 #: app/routes/($lang).requests.my-plans/route.tsx
 msgid "最初のプランを作る"
@@ -30098,6 +30206,10 @@ msgstr "ซ่อน"
 #: app/routes/($lang)._main.milestones/route.tsx
 msgid "いま開発中のものが {plannedCount} 件あります。できあがるのが楽しみですね！"
 msgstr "มี {plannedCount} รายการกำลังพัฒนาอยู่ตอนนี้ อดใจรอไม่ไหวเลยล่ะ!"
+
+#: app/routes/($lang).generation_.studio/components/studio-doll-panel.tsx
+msgid "房"
+msgstr "ปอยผม"
 
 #: app/routes/($lang)._main.contributors/assets/contributors.ts
 msgid "広報、ぴくたーちゃんLoRAの開発などにコントリビュート頂いております。"
@@ -32243,6 +32355,10 @@ msgstr "ทั่วไป"
 msgid "{0}さんのシリーズ「{1}」"
 msgstr "ซีรีส์ “{1}” ของ {0}"
 
+#: app/routes/($lang).generation_.studio/components/studio-doll-panel.tsx
+msgid "髪の房"
+msgstr "ปอยผม"
+
 #: app/routes/($lang)._main.posts.$post._index/components/report-dialog.tsx
 msgid "問題の詳細を入力してください"
 msgstr "โปรดระบุรายละเอียดของปัญหา"
@@ -32297,6 +32413,10 @@ msgstr "โมเดลที่ใช้สร้างได้"
 #: app/routes/($lang).settings.support-received/components/support-received-summary-page.tsx
 msgid "スタンプコメント"
 msgstr "ความคิดเห็นสติกเกอร์"
+
+#: app/routes/($lang).generation_.studio/components/studio-doll-panel.tsx
+msgid "房を消す"
+msgstr "ลบปอยผม"
 
 #: app/routes/($lang)._main.help._index/components/help-sections.ts
 msgid "推しが、報酬になる！"
@@ -33309,6 +33429,10 @@ msgstr "สร้างรูปภาพ AI ฟรีทุกวัน"
 msgid "無料で試す"
 msgstr "ทดลองฟรี"
 
+#: app/routes/($lang).generation_.studio/components/studio-doll-panel.tsx
+msgid "ねじり"
+msgstr "บิด"
+
 #: app/routes/($lang).settings.points/components/coin-balance-card.tsx
 msgid "毎日もらえます"
 msgstr "รับได้ทุกวัน"
@@ -34219,6 +34343,10 @@ msgstr "โหลดไฟล์ข้อมูลการสร้างที
 msgid "ControlNetを使用する場合は1枚ずつ生成下さい。"
 msgstr "กรุณาสร้างทีละภาพเมื่อใช้ ControlNet"
 
+#: app/routes/($lang).generation_.studio/utils/studio-doll-shape.ts
+msgid "胸の大きさ"
+msgstr "ขนาดหน้าอก"
+
 #: app/components/user-models/user-model-pickup-banner.tsx
 msgid "ほかのモデル"
 msgstr "โมเดลอื่นๆ"
@@ -34260,6 +34388,10 @@ msgstr "เพิ่มลงในพรอมต์ตามลำดับจ
 #: app/routes/($lang)._main.tags.$tag._index/components/tag-page-view.tsx
 msgid "いま人気の作品は「{topWorkTitle}」（{topWorkUserName}）などです。"
 msgstr "ผลงานยอดนิยมในตอนนี้คือ “{topWorkTitle}” โดย {topWorkUserName}"
+
+#: app/routes/($lang).generation_.studio/utils/studio-doll-shape.ts
+msgid "ロング"
+msgstr "ผมยาว"
 
 #: app/routes/($lang).settings.profile/components/header-frame-setting.tsx
 msgid "ガチャでもっと集める"
@@ -34977,6 +35109,10 @@ msgstr "- ใช้กับโมเดล SDXL ได้ (เช่น Illustr
 msgid "プロフィールのメールアドレス、通知用のトークン"
 msgstr "อีเมลโปรไฟล์และโทเค็นการแจ้งเตือน"
 
+#: app/routes/($lang).generation_.studio/components/studio-doll-panel.tsx
+msgid "根元の高さ"
+msgstr "ความสูงของโคน"
+
 #: app/routes/($lang).generation.home/components/generation-home-view.tsx
 msgid "Aipictors で作られた作品です。押すとそのプロンプトが入力欄に入ります"
 msgstr "ผลงานที่สร้างบน Aipictors แตะเพื่อใช้พรอมต์ของผลงานนี้"
@@ -35574,6 +35710,10 @@ msgstr "ผลงานที่เปิดเผยพรอมต์จะแ
 msgid "色反転"
 msgstr "สลับสี"
 
+#: app/routes/($lang).generation_.studio/utils/studio-doll-shape.ts
+msgid "ツインテール"
+msgstr "ทวินเทล"
+
 #: app/routes/($lang).generation._index/components/submission-view/lite-day-trial-followup-dialog.tsx
 msgid "初月 ¥240"
 msgstr "เดือนแรก ¥240"
@@ -35587,6 +35727,10 @@ msgstr "การยืนยันอายุ"
 #: app/routes/($lang)._main.posts.$post._index/components/work-comment.tsx
 msgid "異議申し立てを受け付けています。確認をお待ちください。"
 msgstr "ได้รับคำร้องของคุณแล้ว โปรดรอการตรวจสอบ"
+
+#: app/routes/($lang).generation_.studio/utils/studio-doll-shape.ts
+msgid "子ども"
+msgstr "เด็ก"
 
 #: app/components/paint-canvas.tsx
 msgid "明度: {brightness}%"
@@ -35662,6 +35806,10 @@ msgstr "เส้นประรูปหัวใจ"
 #: app/routes/($lang)._main.fan-works-policy/route.tsx
 msgid "二次創作の投稿や、推し・クリエイター報酬との関係について、運営の立場をまとめています。"
 msgstr "จุดยืนของทีมงานเกี่ยวกับการโพสต์ผลงานแฟนอาร์ต และความเกี่ยวข้องกับการสนับสนุนและรางวัลครีเอเตอร์"
+
+#: app/routes/($lang).generation_.studio/utils/studio-doll-shape.ts
+msgid "ショート"
+msgstr "ผมสั้น"
 
 #: app/routes/($lang)._main.plus._index/components/plus-coin-guide.tsx
 msgid "1回1枚・ライト以上"
@@ -36022,6 +36170,10 @@ msgstr "เวอร์ชันแอป"
 #: app/routes/($lang)._main.help._index/components/help-sections.ts
 msgid "生成画面でプロンプト（呪文）を書く"
 msgstr "เขียนพรอมต์ในหน้าการสร้าง"
+
+#: app/routes/($lang).generation_.studio/utils/studio-doll-shape.ts
+msgid "少女"
+msgstr "เด็กผู้หญิง"
 
 #: app/routes/($lang)._main.guideline/components/guideline-article.tsx
 msgid "使用したAIモデルの記載"
@@ -36458,6 +36610,10 @@ msgstr "ไม่สามารถบันทึกฉากลงในเบ
 msgid "入賞しても通常の入賞数には含まれません"
 msgstr "หากได้รับรางวัลจะไม่ถูกนับรวมในจำนวนรางวัลปกติ"
 
+#: app/routes/($lang).generation_.studio/components/studio-doll-panel.tsx
+msgid "体型"
+msgstr "รูปร่าง"
+
 #: app/routes/events.wakiaiai/route.tsx
 msgid "9月30日（土） 10時〜16時"
 msgstr "30 กันยายน (เสาร์) 10:00-16:00 น."
@@ -36657,6 +36813,10 @@ msgstr "ผู้ใช้ที่ถูกบล็อก"
 #: app/components/works-index/reading-works-config.ts
 msgid "うーん、見つかりませんでした…。短い言葉でさがしてみませんか？"
 msgstr "อืม ไม่พบข้อมูล... ลองค้นหาด้วยคำที่สั้นลงไหม?"
+
+#: app/routes/($lang).generation_.studio/utils/studio-doll-shape.ts
+msgid "ウエスト"
+msgstr "เอว"
 
 #: app/routes/($lang)._main.generation.about/components/generation-about-plan-section.tsx
 msgid "まずは無料で生成"
@@ -37140,6 +37300,10 @@ msgstr "เขียนสิ่งที่คุณต้องการสร
 #: app/components/plus-member-notice.tsx
 msgid "1か月休む・プランを変える"
 msgstr "หยุดพัก 1 เดือนหรือเปลี่ยนแพ็กเกจ"
+
+#: app/routes/($lang).generation_.studio/utils/studio-doll-shape.ts
+msgid "腕の太さ"
+msgstr "ขนาดแขน"
 
 #: app/components/pictor-run/pictor-run-chat.tsx
 #: app/components/pictor-run/pictor-run-overlay.tsx
@@ -38162,6 +38326,10 @@ msgstr "ไม่สามารถติดตามได้ กรุณา�
 #: app/routes/($lang)._main.gacha._index/components/special-gacha-hero.tsx
 msgid "200 回で好きな枠と交換"
 msgstr "แลกกรอบที่ชอบเมื่อสุ่มครบ 200 ครั้ง"
+
+#: app/routes/($lang).generation_.studio/utils/studio-doll-shape.ts
+msgid "腕の長さ"
+msgstr "ความยาวแขน"
 
 #: app/routes/($lang)._main.gacha._index/components/special-gacha-page.tsx
 msgid "プレミアム 1 回"

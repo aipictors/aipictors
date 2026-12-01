@@ -10,7 +10,11 @@ describe("人物のキャラ", () => {
     const person = {
       ...createPersonLayer({ name: "a", characterId: "doll" }),
       prompt: "smile, blue eyes",
-      character: { tags: "hatsune miku, blue eyes", gender: "girl" as const, imageUrl: null },
+      character: {
+        tags: "hatsune miku, blue eyes",
+        gender: "girl" as const,
+        imageUrl: null,
+      },
     }
     expect(toPersonTags(person)).toBe("hatsune miku, blue eyes, smile")
   })
@@ -19,11 +23,19 @@ describe("人物のキャラ", () => {
     const box = { x0: 0, y0: 0, x1: 0.5, y1: 1 }
     const a = {
       ...createPersonLayer({ name: "a", characterId: "doll" }),
-      character: { tags: "hatsune miku", gender: "girl" as const, imageUrl: null },
+      character: {
+        tags: "hatsune miku",
+        gender: "girl" as const,
+        imageUrl: null,
+      },
     }
     const b = {
       ...createPersonLayer({ name: "b", gender: "boy" }),
-      character: { tags: "kagamine len", gender: "boy" as const, imageUrl: null },
+      character: {
+        tags: "kagamine len",
+        gender: "boy" as const,
+        imageUrl: null,
+      },
     }
     const result = toStudioPrompt({
       people: [a, b],

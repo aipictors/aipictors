@@ -47,7 +47,10 @@ describe("normalizeBody / normalizeHair", () => {
     expect(body.headSize).toBe(1.6)
     expect(body.bust).toBe(0)
     expect(body.waist).toBe(1)
-    const hair = normalizeHair({ style: "mohawk", tufts: [{ id: "a", length: 100 }, 1] })
+    const hair = normalizeHair({
+      style: "mohawk",
+      tufts: [{ id: "a", length: 100 }, 1],
+    })
     expect(hair.style).toBe("none")
     expect(hair.tufts).toHaveLength(1)
     expect(hair.tufts[0].length).toBe(8)
@@ -64,7 +67,11 @@ describe("髪の房", () => {
 
   test("前へ曲げると毛先が前へ出る", () => {
     const tip = (bend: number) => {
-      const points = toTuftPoints({ ...createHairTuft("a"), azimuth: 180, bend })
+      const points = toTuftPoints({
+        ...createHairTuft("a"),
+        azimuth: 180,
+        bend,
+      })
       return points[points.length - 1][2]
     }
     expect(tip(90)).toBeGreaterThan(tip(0))
@@ -82,7 +89,9 @@ describe("髪の房", () => {
   })
 
   test("髪型から房を作る（なしは空）", () => {
-    expect(toHairStyleShape({ ...normalizeHair({}), style: "none" }).shell).toBeNull()
+    expect(
+      toHairStyleShape({ ...normalizeHair({}), style: "none" }).shell,
+    ).toBeNull()
     const long = toHairStyleShape({ ...normalizeHair({}), style: "long" }).shell
     const bob = toHairStyleShape({ ...normalizeHair({}), style: "bob" }).shell
     // 後ろの髪の先は、ロングのほうが下
@@ -93,7 +102,11 @@ describe("髪の房", () => {
     expect(bob && toShellPoint(bob, 0, 1)[1]).toBeGreaterThan(0)
     const pony = toHairStyleShape({ ...normalizeHair({}), style: "ponytail" })
     expect(pony.tufts.some((tuft) => tuft.id === "tail")).toBe(true)
-    const bun = toHairStyleShape({ ...normalizeHair({}), style: "bun", hasBangs: false })
+    const bun = toHairStyleShape({
+      ...normalizeHair({}),
+      style: "bun",
+      hasBangs: false,
+    })
     expect(bun.buns).toHaveLength(1)
     expect(bun.tufts.some((tuft) => tuft.id.startsWith("bang"))).toBe(false)
   })
