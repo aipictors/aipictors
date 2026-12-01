@@ -2525,6 +2525,10 @@ msgstr "Recebi apoio!"
 msgid "プレミアムコイン限定（無料コインは使えません）"
 msgstr "Apenas moedas premium (moedas grátis não podem ser usadas)"
 
+#: app/routes/($lang).generation_.studio/components/studio-generation-status.tsx
+msgid "生成履歴を開く"
+msgstr "Abrir histórico de geração"
+
 #: app/routes/($lang)._main.plus.success/route.tsx
 msgid "同じ設定で何回も。生成中に次の生成も始められます。"
 msgstr "Repita com as mesmas configurações e inicie a próxima enquanto gera."
@@ -4002,6 +4006,10 @@ msgstr "Este item do histórico não pode ser selecionado"
 #: app/lib/open-requests-api.ts
 msgid "このユーザーには操作できません"
 msgstr "Não é possível interagir com este usuário"
+
+#: app/routes/($lang).generation_.studio/components/studio-page.tsx
+msgid "履歴を見る"
+msgstr "Ver histórico"
 
 #: app/routes/($lang)._main.invite/components/invite-page.tsx
 msgid "紹介リンクからの新しい登録と、特典のコインの付与を止めています。これまでに受け取ったコインはそのまま使えます。"
@@ -10375,6 +10383,10 @@ msgstr "Artigos mais antigos podem não corresponder às funcionalidades de hoje
 #: app/utils/request-notification-text.ts
 msgid "リクエスト{title}は納期を過ぎたため自動でキャンセルされました"
 msgstr "A encomenda {title} foi cancelada automaticamente porque passou do prazo"
+
+#: app/routes/($lang).generation_.studio/components/studio-page.tsx
+msgid "生成の準備ができませんでした。もう一度お試しください。"
+msgstr "Não foi possível preparar a geração. Tente novamente."
 
 #: app/routes/($lang).settings.discord/components/discord-link-page.tsx
 msgid "もう一度試す"
@@ -32682,6 +32694,11 @@ msgstr "Gerenciar plano (cancele aqui)"
 msgid "宣伝枠"
 msgstr "Divulgações"
 
+#. placeholder {0}: props.status.activeCount
+#: app/routes/($lang).generation_.studio/components/studio-generation-status.tsx
+msgid "生成中 {0}件"
+msgstr "{0} gerando"
+
 #: app/routes/($lang).my._index/components/my-home-contents.tsx
 msgid "推しの応援を、円で受け取れます"
 msgstr "Receba apoio em dinheiro"
@@ -36235,6 +36252,10 @@ msgstr "Painel"
 msgctxt "gacha-prize"
 msgid "漆黒の輪に金の桜、満月と舞う花びら"
 msgstr "Anel preto azeviche com flores de cerejeira douradas, lua cheia e pétalas esvoaçantes"
+
+#: app/routes/($lang).generation_.studio/components/studio-page.tsx
+msgid "生成を始めます"
+msgstr "Iniciar geração"
 
 #: app/routes/($lang).requests.open._index/route.tsx
 msgid "最初の募集をする"

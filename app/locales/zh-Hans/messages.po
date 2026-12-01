@@ -2525,6 +2525,10 @@ msgstr "收到应援啦！"
 msgid "プレミアムコイン限定（無料コインは使えません）"
 msgstr "仅限高级金币（不可使用免费金币）"
 
+#: app/routes/($lang).generation_.studio/components/studio-generation-status.tsx
+msgid "生成履歴を開く"
+msgstr "打开生成历史记录"
+
 #: app/routes/($lang)._main.plus.success/route.tsx
 msgid "同じ設定で何回も。生成中に次の生成も始められます。"
 msgstr "用相同设置重复生成，生成中也能开始下一次。"
@@ -4002,6 +4006,10 @@ msgstr "该历史记录无法选择"
 #: app/lib/open-requests-api.ts
 msgid "このユーザーには操作できません"
 msgstr "无法对该用户执行此操作"
+
+#: app/routes/($lang).generation_.studio/components/studio-page.tsx
+msgid "履歴を見る"
+msgstr "查看历史记录"
 
 #: app/routes/($lang)._main.invite/components/invite-page.tsx
 msgid "紹介リンクからの新しい登録と、特典のコインの付与を止めています。これまでに受け取ったコインはそのまま使えます。"
@@ -10375,6 +10383,10 @@ msgstr "较早的文章可能与现在的功能不一致，请留意哦！"
 #: app/utils/request-notification-text.ts
 msgid "リクエスト{title}は納期を過ぎたため自動でキャンセルされました"
 msgstr "约稿{title}因逾期已被自动取消"
+
+#: app/routes/($lang).generation_.studio/components/studio-page.tsx
+msgid "生成の準備ができませんでした。もう一度お試しください。"
+msgstr "无法准备生成。请再试一次。"
 
 #: app/routes/($lang).settings.discord/components/discord-link-page.tsx
 msgid "もう一度試す"
@@ -32682,6 +32694,11 @@ msgstr "管理方案（点此取消）"
 msgid "宣伝枠"
 msgstr "推广位"
 
+#. placeholder {0}: props.status.activeCount
+#: app/routes/($lang).generation_.studio/components/studio-generation-status.tsx
+msgid "生成中 {0}件"
+msgstr "正在生成 {0} 个"
+
 #: app/routes/($lang).my._index/components/my-home-contents.tsx
 msgid "推しの応援を、円で受け取れます"
 msgstr "可以将收到的应援以日元提现"
@@ -36235,6 +36252,10 @@ msgstr "仪表盘"
 msgctxt "gacha-prize"
 msgid "漆黒の輪に金の桜、満月と舞う花びら"
 msgstr "漆黑之环上的金色樱花，满月与飞舞的花瓣"
+
+#: app/routes/($lang).generation_.studio/components/studio-page.tsx
+msgid "生成を始めます"
+msgstr "开始生成"
 
 #: app/routes/($lang).requests.open._index/route.tsx
 msgid "最初の募集をする"

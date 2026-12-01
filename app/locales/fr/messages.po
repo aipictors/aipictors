@@ -2525,6 +2525,10 @@ msgstr "J'ai reçu un soutien !"
 msgid "プレミアムコイン限定（無料コインは使えません）"
 msgstr "Pièces premium uniquement (les pièces gratuites ne sont pas acceptées)"
 
+#: app/routes/($lang).generation_.studio/components/studio-generation-status.tsx
+msgid "生成履歴を開く"
+msgstr "Ouvrir l'historique de génération"
+
 #: app/routes/($lang)._main.plus.success/route.tsx
 msgid "同じ設定で何回も。生成中に次の生成も始められます。"
 msgstr "Répétez avec les mêmes réglages et lancez la suivante pendant une génération."
@@ -4002,6 +4006,10 @@ msgstr "Cet historique ne peut pas être sélectionné"
 #: app/lib/open-requests-api.ts
 msgid "このユーザーには操作できません"
 msgstr "Vous ne pouvez pas interagir avec cet utilisateur"
+
+#: app/routes/($lang).generation_.studio/components/studio-page.tsx
+msgid "履歴を見る"
+msgstr "Voir l'historique"
 
 #: app/routes/($lang)._main.invite/components/invite-page.tsx
 msgid "紹介リンクからの新しい登録と、特典のコインの付与を止めています。これまでに受け取ったコインはそのまま使えます。"
@@ -10376,6 +10384,10 @@ msgstr "Les articles plus anciens peuvent ne pas correspondre aux fonctionnalit�
 #: app/utils/request-notification-text.ts
 msgid "リクエスト{title}は納期を過ぎたため自動でキャンセルされました"
 msgstr "La commande {title} a été annulée automatiquement car le délai est dépassé"
+
+#: app/routes/($lang).generation_.studio/components/studio-page.tsx
+msgid "生成の準備ができませんでした。もう一度お試しください。"
+msgstr "La génération n'a pas pu être préparée. Veuillez réessayer."
 
 #: app/routes/($lang).settings.discord/components/discord-link-page.tsx
 msgid "もう一度試す"
@@ -32684,6 +32696,11 @@ msgstr "Gérer l’offre (annuler ici)"
 msgid "宣伝枠"
 msgstr "Emplacement promotionnel"
 
+#. placeholder {0}: props.status.activeCount
+#: app/routes/($lang).generation_.studio/components/studio-generation-status.tsx
+msgid "生成中 {0}件"
+msgstr "{0} en cours de génération"
+
 #: app/routes/($lang).my._index/components/my-home-contents.tsx
 msgid "推しの応援を、円で受け取れます"
 msgstr "Recevez le soutien de vos fans en yens"
@@ -36237,6 +36254,10 @@ msgstr "Tableau de bord"
 msgctxt "gacha-prize"
 msgid "漆黒の輪に金の桜、満月と舞う花びら"
 msgstr "Anneau noir de jais avec fleurs de cerisier dorées, pleine lune et pétales dansants"
+
+#: app/routes/($lang).generation_.studio/components/studio-page.tsx
+msgid "生成を始めます"
+msgstr "Démarrer la génération"
 
 #: app/routes/($lang).requests.open._index/route.tsx
 msgid "最初の募集をする"

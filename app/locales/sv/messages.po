@@ -2525,6 +2525,10 @@ msgstr "Jag fick stöd!"
 msgid "プレミアムコイン限定（無料コインは使えません）"
 msgstr "Endast premiummynt (gratismynt kan inte användas)"
 
+#: app/routes/($lang).generation_.studio/components/studio-generation-status.tsx
+msgid "生成履歴を開く"
+msgstr "Öppna genereringshistorik"
+
 #: app/routes/($lang)._main.plus.success/route.tsx
 msgid "同じ設定で何回も。生成中に次の生成も始められます。"
 msgstr "Upprepa med samma inställningar och starta nästa medan en pågår."
@@ -4002,6 +4006,10 @@ msgstr "Detta historikobjekt kan inte väljas"
 #: app/lib/open-requests-api.ts
 msgid "このユーザーには操作できません"
 msgstr "Du kan inte interagera med den här användaren"
+
+#: app/routes/($lang).generation_.studio/components/studio-page.tsx
+msgid "履歴を見る"
+msgstr "Visa historik"
 
 #: app/routes/($lang)._main.invite/components/invite-page.tsx
 msgid "紹介リンクからの新しい登録と、特典のコインの付与を止めています。これまでに受け取ったコインはそのまま使えます。"
@@ -10376,6 +10384,10 @@ msgstr "Äldre inlägg kanske inte stämmer överens med dagens funktioner. Tän
 #: app/utils/request-notification-text.ts
 msgid "リクエスト{title}は納期を過ぎたため自動でキャンセルされました"
 msgstr "Beställningen {title} avbröts automatiskt eftersom den var försenad"
+
+#: app/routes/($lang).generation_.studio/components/studio-page.tsx
+msgid "生成の準備ができませんでした。もう一度お試しください。"
+msgstr "Genereringen kunde inte förberedas. Försök igen."
 
 #: app/routes/($lang).settings.discord/components/discord-link-page.tsx
 msgid "もう一度試す"
@@ -32684,6 +32696,11 @@ msgstr "Hantera abonnemang (avbryt här)"
 msgid "宣伝枠"
 msgstr "Kampanjplats"
 
+#. placeholder {0}: props.status.activeCount
+#: app/routes/($lang).generation_.studio/components/studio-generation-status.tsx
+msgid "生成中 {0}件"
+msgstr "{0} genereras"
+
 #: app/routes/($lang).my._index/components/my-home-contents.tsx
 msgid "推しの応援を、円で受け取れます"
 msgstr "Ta emot stöd som kontanter"
@@ -36237,6 +36254,10 @@ msgstr "Dashboard"
 msgctxt "gacha-prize"
 msgid "漆黒の輪に金の桜、満月と舞う花びら"
 msgstr "Kolsvart ring med guldkörsbärsblommor, en fullmåne och dansande kronblad"
+
+#: app/routes/($lang).generation_.studio/components/studio-page.tsx
+msgid "生成を始めます"
+msgstr "Starta generering"
 
 #: app/routes/($lang).requests.open._index/route.tsx
 msgid "最初の募集をする"

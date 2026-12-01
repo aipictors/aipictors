@@ -2531,6 +2531,10 @@ msgstr "I got support!"
 msgid "プレミアムコイン限定（無料コインは使えません）"
 msgstr "Premium coins only (free coins can't be used)"
 
+#: app/routes/($lang).generation_.studio/components/studio-generation-status.tsx
+msgid "生成履歴を開く"
+msgstr "Open generation history"
+
 #: app/routes/($lang)._main.plus.success/route.tsx
 msgid "同じ設定で何回も。生成中に次の生成も始められます。"
 msgstr "Repeat with the same settings, and start the next one while generating."
@@ -4008,6 +4012,10 @@ msgstr "This history item can't be selected"
 #: app/lib/open-requests-api.ts
 msgid "このユーザーには操作できません"
 msgstr "You cannot interact with this user"
+
+#: app/routes/($lang).generation_.studio/components/studio-page.tsx
+msgid "履歴を見る"
+msgstr "View history"
 
 #: app/routes/($lang)._main.invite/components/invite-page.tsx
 msgid "紹介リンクからの新しい登録と、特典のコインの付与を止めています。これまでに受け取ったコインはそのまま使えます。"
@@ -10381,6 +10389,10 @@ msgstr "Older articles may not match today's features. Keep that in mind!"
 #: app/utils/request-notification-text.ts
 msgid "リクエスト{title}は納期を過ぎたため自動でキャンセルされました"
 msgstr "Request {title} was canceled automatically because it was overdue"
+
+#: app/routes/($lang).generation_.studio/components/studio-page.tsx
+msgid "生成の準備ができませんでした。もう一度お試しください。"
+msgstr "Generation could not be prepared. Please try again."
 
 #: app/routes/($lang).settings.discord/components/discord-link-page.tsx
 msgid "もう一度試す"
@@ -32688,6 +32700,11 @@ msgstr "Manage plan (cancel here)"
 msgid "宣伝枠"
 msgstr "Promotions"
 
+#. placeholder {0}: props.status.activeCount
+#: app/routes/($lang).generation_.studio/components/studio-generation-status.tsx
+msgid "生成中 {0}件"
+msgstr "{0} generating"
+
 #: app/routes/($lang).my._index/components/my-home-contents.tsx
 msgid "推しの応援を、円で受け取れます"
 msgstr "Receive support as cash"
@@ -36241,6 +36258,10 @@ msgstr "Dashboard"
 msgctxt "gacha-prize"
 msgid "漆黒の輪に金の桜、満月と舞う花びら"
 msgstr "Jet-black ring with gold cherry blossoms, a full moon, and dancing petals"
+
+#: app/routes/($lang).generation_.studio/components/studio-page.tsx
+msgid "生成を始めます"
+msgstr "Start generation"
 
 #: app/routes/($lang).requests.open._index/route.tsx
 msgid "最初の募集をする"

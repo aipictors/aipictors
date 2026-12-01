@@ -2525,6 +2525,10 @@ msgstr "Ich habe Unterstützung erhalten!"
 msgid "プレミアムコイン限定（無料コインは使えません）"
 msgstr "Nur für Premium-Münzen (Gratis-Münzen können nicht verwendet werden)"
 
+#: app/routes/($lang).generation_.studio/components/studio-generation-status.tsx
+msgid "生成履歴を開く"
+msgstr "Generierungsverlauf öffnen"
+
 #: app/routes/($lang)._main.plus.success/route.tsx
 msgid "同じ設定で何回も。生成中に次の生成も始められます。"
 msgstr "Mehrmals mit denselben Einstellungen – die nächste Generierung schon während der aktuellen starten."
@@ -4002,6 +4006,10 @@ msgstr "Dieser Verlauf kann nicht ausgewählt werden"
 #: app/lib/open-requests-api.ts
 msgid "このユーザーには操作できません"
 msgstr "Du kannst nicht mit diesem Nutzer interagieren"
+
+#: app/routes/($lang).generation_.studio/components/studio-page.tsx
+msgid "履歴を見る"
+msgstr "Verlauf ansehen"
 
 #: app/routes/($lang)._main.invite/components/invite-page.tsx
 msgid "紹介リンクからの新しい登録と、特典のコインの付与を止めています。これまでに受け取ったコインはそのまま使えます。"
@@ -10375,6 +10383,10 @@ msgstr "Ältere Artikel entsprechen möglicherweise nicht den aktuellen Funktion
 #: app/utils/request-notification-text.ts
 msgid "リクエスト{title}は納期を過ぎたため自動でキャンセルされました"
 msgstr "Der Auftrag {title} wurde automatisch storniert, da die Frist abgelaufen ist"
+
+#: app/routes/($lang).generation_.studio/components/studio-page.tsx
+msgid "生成の準備ができませんでした。もう一度お試しください。"
+msgstr "Die Generierung konnte nicht vorbereitet werden. Bitte versuche es erneut."
 
 #: app/routes/($lang).settings.discord/components/discord-link-page.tsx
 msgid "もう一度試す"
@@ -32682,6 +32694,11 @@ msgstr "Tarif verwalten (hier kündigen)"
 msgid "宣伝枠"
 msgstr "Werbeplätze"
 
+#. placeholder {0}: props.status.activeCount
+#: app/routes/($lang).generation_.studio/components/studio-generation-status.tsx
+msgid "生成中 {0}件"
+msgstr "{0} Generierung läuft"
+
 #: app/routes/($lang).my._index/components/my-home-contents.tsx
 msgid "推しの応援を、円で受け取れます"
 msgstr "Erhalte Unterstützung in bar"
@@ -36235,6 +36252,10 @@ msgstr "Dashboard"
 msgctxt "gacha-prize"
 msgid "漆黒の輪に金の桜、満月と舞う花びら"
 msgstr "Tiefschwarzer Ring mit goldenen Kirschblüten, einem Vollmond und tanzenden Blütenblättern"
+
+#: app/routes/($lang).generation_.studio/components/studio-page.tsx
+msgid "生成を始めます"
+msgstr "Generierung starten"
 
 #: app/routes/($lang).requests.open._index/route.tsx
 msgid "最初の募集をする"

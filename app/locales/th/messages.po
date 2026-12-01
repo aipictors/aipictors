@@ -2525,6 +2525,10 @@ msgstr "ได้รับการสนับสนุนแล้ว!"
 msgid "プレミアムコイン限定（無料コインは使えません）"
 msgstr "เฉพาะเหรียญพรีเมียม (ใช้เหรียญฟรีไม่ได้)"
 
+#: app/routes/($lang).generation_.studio/components/studio-generation-status.tsx
+msgid "生成履歴を開く"
+msgstr "เปิดประวัติการสร้าง"
+
 #: app/routes/($lang)._main.plus.success/route.tsx
 msgid "同じ設定で何回も。生成中に次の生成も始められます。"
 msgstr "สร้างซ้ำด้วยการตั้งค่าเดิม และเริ่มครั้งถัดไประหว่างที่กำลังสร้างได้"
@@ -4002,6 +4006,10 @@ msgstr "ประวัตินี้ไม่สามารถเลือก
 #: app/lib/open-requests-api.ts
 msgid "このユーザーには操作できません"
 msgstr "คุณไม่สามารถโต้ตอบกับผู้ใช้นี้ได้"
+
+#: app/routes/($lang).generation_.studio/components/studio-page.tsx
+msgid "履歴を見る"
+msgstr "ดูประวัติ"
 
 #: app/routes/($lang)._main.invite/components/invite-page.tsx
 msgid "紹介リンクからの新しい登録と、特典のコインの付与を止めています。これまでに受け取ったコインはそのまま使えます。"
@@ -10376,6 +10384,10 @@ msgstr "บทความที่โพสต์มานานแล้วอ
 #: app/utils/request-notification-text.ts
 msgid "リクエスト{title}は納期を過ぎたため自動でキャンセルされました"
 msgstr "คอมมิชชัน {title} ถูกยกเลิกอัตโนมัติเนื่องจากเกินกำหนด"
+
+#: app/routes/($lang).generation_.studio/components/studio-page.tsx
+msgid "生成の準備ができませんでした。もう一度お試しください。"
+msgstr "ไม่สามารถเตรียมการสร้างได้ โปรดลองอีกครั้ง"
 
 #: app/routes/($lang).settings.discord/components/discord-link-page.tsx
 msgid "もう一度試す"
@@ -32684,6 +32696,11 @@ msgstr "จัดการแพ็กเกจ (ยกเลิกที่น�
 msgid "宣伝枠"
 msgstr "พื้นที่โปรโมต"
 
+#. placeholder {0}: props.status.activeCount
+#: app/routes/($lang).generation_.studio/components/studio-generation-status.tsx
+msgid "生成中 {0}件"
+msgstr "กำลังสร้าง {0} รายการ"
+
 #: app/routes/($lang).my._index/components/my-home-contents.tsx
 msgid "推しの応援を、円で受け取れます"
 msgstr "รับการสนับสนุนเป็นเงินสด"
@@ -36237,6 +36254,10 @@ msgstr "แดชบอร์ด"
 msgctxt "gacha-prize"
 msgid "漆黒の輪に金の桜、満月と舞う花びら"
 msgstr "วงแหวนสีดำสนิทพร้อมซากุระสีทอง พระจันทร์เต็มดวง และกลีบดอกไม้ที่ร่ายรำ"
+
+#: app/routes/($lang).generation_.studio/components/studio-page.tsx
+msgid "生成を始めます"
+msgstr "เริ่มสร้าง"
 
 #: app/routes/($lang).requests.open._index/route.tsx
 msgid "最初の募集をする"

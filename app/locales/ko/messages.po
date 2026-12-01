@@ -2525,6 +2525,10 @@ msgstr "응원이 도착했어!"
 msgid "プレミアムコイン限定（無料コインは使えません）"
 msgstr "프리미엄 코인 전용(무료 코인은 사용할 수 없어요)"
 
+#: app/routes/($lang).generation_.studio/components/studio-generation-status.tsx
+msgid "生成履歴を開く"
+msgstr "생성 이력 열기"
+
 #: app/routes/($lang)._main.plus.success/route.tsx
 msgid "同じ設定で何回も。生成中に次の生成も始められます。"
 msgstr "같은 설정으로 여러 번. 생성 중에도 다음 생성을 시작할 수 있습니다."
@@ -4002,6 +4006,10 @@ msgstr "선택할 수 없는 내역이에요"
 #: app/lib/open-requests-api.ts
 msgid "このユーザーには操作できません"
 msgstr "이 사용자와는 상호작용할 수 없어요"
+
+#: app/routes/($lang).generation_.studio/components/studio-page.tsx
+msgid "履歴を見る"
+msgstr "이력 보기"
 
 #: app/routes/($lang)._main.invite/components/invite-page.tsx
 msgid "紹介リンクからの新しい登録と、特典のコインの付与を止めています。これまでに受け取ったコインはそのまま使えます。"
@@ -10375,6 +10383,10 @@ msgstr "오래된 글은 현재 기능과 다를 수 있어요. 참고해 주세
 #: app/utils/request-notification-text.ts
 msgid "リクエスト{title}は納期を過ぎたため自動でキャンセルされました"
 msgstr "의뢰 {title}이(가) 납기를 넘겨 자동으로 취소되었어요"
+
+#: app/routes/($lang).generation_.studio/components/studio-page.tsx
+msgid "生成の準備ができませんでした。もう一度お試しください。"
+msgstr "생성을 준비하지 못했습니다. 다시 시도해 주세요."
 
 #: app/routes/($lang).settings.discord/components/discord-link-page.tsx
 msgid "もう一度試す"
@@ -32682,6 +32694,11 @@ msgstr "플랜 관리(해지는 여기서)"
 msgid "宣伝枠"
 msgstr "홍보 슬롯"
 
+#. placeholder {0}: props.status.activeCount
+#: app/routes/($lang).generation_.studio/components/studio-generation-status.tsx
+msgid "生成中 {0}件"
+msgstr "생성 중 {0}건"
+
 #: app/routes/($lang).my._index/components/my-home-contents.tsx
 msgid "推しの応援を、円で受け取れます"
 msgstr "응원을 엔화로 받을 수 있어요"
@@ -36235,6 +36252,10 @@ msgstr "대시보드"
 msgctxt "gacha-prize"
 msgid "漆黒の輪に金の桜、満月と舞う花びら"
 msgstr "칠흑의 고리에 핀 금빛 벚꽃, 보름달과 흩날리는 꽃잎"
+
+#: app/routes/($lang).generation_.studio/components/studio-page.tsx
+msgid "生成を始めます"
+msgstr "생성 시작"
 
 #: app/routes/($lang).requests.open._index/route.tsx
 msgid "最初の募集をする"

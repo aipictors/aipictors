@@ -2525,6 +2525,10 @@ msgstr "मुझे सपोर्ट मिला!"
 msgid "プレミアムコイン限定（無料コインは使えません）"
 msgstr "केवल प्रीमियम कॉइन (फ़्री कॉइन का उपयोग नहीं किया जा सकता)"
 
+#: app/routes/($lang).generation_.studio/components/studio-generation-status.tsx
+msgid "生成履歴を開く"
+msgstr "जनरेशन हिस्ट्री खोलें"
+
 #: app/routes/($lang)._main.plus.success/route.tsx
 msgid "同じ設定で何回も。生成中に次の生成も始められます。"
 msgstr "एक ही सेटिंग से कई बार, और जनरेट होते हुए अगला भी शुरू करें।"
@@ -4002,6 +4006,10 @@ msgstr "यह हिस्ट्री आइटम नहीं चुना �
 #: app/lib/open-requests-api.ts
 msgid "このユーザーには操作できません"
 msgstr "आप इस यूज़र से इंटरैक्ट नहीं कर सकते"
+
+#: app/routes/($lang).generation_.studio/components/studio-page.tsx
+msgid "履歴を見る"
+msgstr "हिस्ट्री देखें"
 
 #: app/routes/($lang)._main.invite/components/invite-page.tsx
 msgid "紹介リンクからの新しい登録と、特典のコインの付与を止めています。これまでに受け取ったコインはそのまま使えます。"
@@ -10375,6 +10383,10 @@ msgstr "पुराने लेख आज के फ़ीचर्स से 
 #: app/utils/request-notification-text.ts
 msgid "リクエスト{title}は納期を過ぎたため自動でキャンセルされました"
 msgstr "कमीशन {title} की समय सीमा समाप्त होने के कारण इसे अपने आप रद्द कर दिया गया"
+
+#: app/routes/($lang).generation_.studio/components/studio-page.tsx
+msgid "生成の準備ができませんでした。もう一度お試しください。"
+msgstr "जनरेशन तैयार नहीं हो सका। कृपया फिर से प्रयास करें।"
 
 #: app/routes/($lang).settings.discord/components/discord-link-page.tsx
 msgid "もう一度試す"
@@ -32682,6 +32694,11 @@ msgstr "प्लान मैनेज करें (यहाँ रद्द 
 msgid "宣伝枠"
 msgstr "प्रमोशन स्लॉट"
 
+#. placeholder {0}: props.status.activeCount
+#: app/routes/($lang).generation_.studio/components/studio-generation-status.tsx
+msgid "生成中 {0}件"
+msgstr "जनरेट हो रहा है {0}"
+
 #: app/routes/($lang).my._index/components/my-home-contents.tsx
 msgid "推しの応援を、円で受け取れます"
 msgstr "सपोर्ट कैश में पाएँ"
@@ -36235,6 +36252,10 @@ msgstr "डैशबोर्ड"
 msgctxt "gacha-prize"
 msgid "漆黒の輪に金の桜、満月と舞う花びら"
 msgstr "सुनहरे चेरी ब्लॉसम, पूर्णिमा और नाचती पंखुड़ियों के साथ जेट-ब्लैक रिंग"
+
+#: app/routes/($lang).generation_.studio/components/studio-page.tsx
+msgid "生成を始めます"
+msgstr "जनरेशन शुरू करें"
 
 #: app/routes/($lang).requests.open._index/route.tsx
 msgid "最初の募集をする"
