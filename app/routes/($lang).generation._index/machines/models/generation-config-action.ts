@@ -8,8 +8,8 @@ type Props = {
   availableLoraModelsCount: number
 }
 
-/** 「最近」に残すモデルの数（選択中の 1 つ + 表示する 4 つ） */
-const RECENT_MODEL_IDS_MAX = 5
+/** 「最近」に残すモデルの数（選択中の 1 つ + 表示する最大 7 つ。4 列 × 2 段が埋まる数） */
+const RECENT_MODEL_IDS_MAX = 8
 
 /**
  * 選んだモデルを先頭にする（以前は選択中のモデルの枠だけを置き換えていて、他の枠が入れ替わらなかった）

@@ -190,15 +190,18 @@ describe("ImageGenerationAction", () => {
 
     test("「最近」は増え続けない", () => {
       const action = new GenerationConfigAction(
-        { ...config, modelId: "1", modelIds: ["1", "2", "3", "4", "5"] },
+        { ...config, modelId: "1", modelIds: ["1", "2", "3", "4", "5", "6", "7", "8"] },
         { maxTasksCount: 0, availableLoraModelsCount: 0 },
       )
-      expect(action.updateModelId("6", "SD1").getState().modelIds).toEqual([
-        "6",
+      expect(action.updateModelId("9", "SD1").getState().modelIds).toEqual([
+        "9",
         "1",
         "2",
         "3",
         "4",
+        "5",
+        "6",
+        "7",
       ])
     })
 

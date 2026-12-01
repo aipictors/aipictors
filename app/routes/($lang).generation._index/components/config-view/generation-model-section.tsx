@@ -304,17 +304,6 @@ export function GenerationModelSection(props: Props) {
     !userCheckpoint && isNoQueueModel(officialModel?.name, officialModel?.type)
   const isLiteOnly = !userCheckpoint && isLiteOnlyModel(officialModel?.name)
 
-  // 最近使った公式モデル（選択中以外を少しだけ）
-  const recentModels = context.config.modelIds
-    .map((id) => context.imageModels.find((model) => model.id === String(id)))
-    .filter(
-      (model): model is (typeof context.imageModels)[number] =>
-        model !== undefined &&
-        (userCheckpoint !== null || model.id !== context.config.modelId) &&
-        (isR18Allowed || !isR18OnlyModelName(model.name)),
-    )
-    .slice(0, 4)
-
   const openLibrary = () => {
     library.open({ kind: "CHECKPOINT" })
   }
@@ -328,6 +317,17 @@ export function GenerationModelSection(props: Props) {
   const pickupTitle = pickup
     ? t`今週のピックアップモデル ${pickupWeek}: ${pickupModelName}`
     : undefined
+
+  // 最近使った公式モデル（選択中・ピックアップと合わせて 4 列 × 2 段の 8 マスが埋まる数まで）
+  const recentModels = context.config.modelIds
+    .map((id) => context.imageModels.find((model) => model.id === String(id)))
+    .filter(
+      (model): model is (typeof context.imageModels)[number] =>
+        model !== undefined &&
+        (userCheckpoint !== null || model.id !== context.config.modelId) &&
+        (isR18Allowed || !isR18OnlyModelName(model.name)),
+    )
+    .slice(0, pickup && !isPickupSelected ? 6 : 7)
 
   return (
     <section className="space-y-2.5">
