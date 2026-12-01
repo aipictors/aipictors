@@ -184,6 +184,7 @@ used[kept_tris.ravel()] = True
 old_index = np.flatnonzero(used)  # 残す点（元の番号）
 new_of_old = np.full(N0, -1)
 new_of_old[old_index] = np.arange(len(old_index))
+print("FACE kept", len(old_index))
 skin_P = P0[old_index]
 
 
@@ -379,7 +380,7 @@ def eye_xyz(s, u, v, t, fB, uB, vB, upper_side, tuck=False):
     f = f_ref + (fB - f_refB) * smoothstep(t)
     off = np.where(upper_side, 0.0014, 0.0011)
     fs = sphere_front(s, x, z)
-    wrap = 1 - smoothstep(t / 0.34)
+    wrap = 1 - smoothstep(t / 0.2)
     lid = np.where(np.isfinite(fs), fs + off, f)
     f = wrap * lid + (1 - wrap) * f
     f = np.where(np.isfinite(fs), np.maximum(f, fs + off), f)
@@ -873,13 +874,15 @@ def unflip(P, iterations=40):
     for it in range(iterations):
         a, b, c = P[sk[:, 0]], P[sk[:, 1]], P[sk[:, 2]]
         n = np.cross(b - a, c - a)
-        bad = np.sum(n * n0, axis=1) <= 0
+        # 元の向きから 70 度より大きく傾いた三角も直す（縁の点を動かして立った細い三角）
+        cosang = np.sum(n * n0, axis=1) / (np.linalg.norm(n, axis=1) * np.linalg.norm(n0, axis=1) + 1e-15)
+        bad = cosang < 0.35
         if not bad.any():
             break
-        vs = {int(v) for v in sk[bad].ravel()}
+        vs = {int(v) for v in sk[bad].ravel() if movable[v]}
         for t in sk[bad]:
             for v in t:
-                vs.update(nbrs[int(v)])
+                vs.update(x for x in nbrs[int(v)] if movable[x])
         for v in vs:
             P[v] = 0.5 * P[v] + 0.5 * P[list(nbrs[v])].mean(axis=0)
     print("FACE unflip", it, int(bad.sum()))

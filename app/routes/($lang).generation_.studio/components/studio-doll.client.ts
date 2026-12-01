@@ -881,7 +881,7 @@ export const createStudioDoll = (props: {
         parent === null ? t1.rest.clone() : t1.rest.clone().sub(rest[parent])
       t1.bone.position
         .copy(base)
-        .add(new Vector3(0, 0, tongueLength * 0.85 * out))
+        .add(new Vector3(0, 0, tongueLength * out))
       t1.bone.rotation.set(10 * out * deg, 0, 0, "YXZ")
       t2.bone.rotation.set(
         (30 * out - 32 * pitch) * deg,

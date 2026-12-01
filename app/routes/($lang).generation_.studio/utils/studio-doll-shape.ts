@@ -16,13 +16,13 @@ import { msg } from "@lingui/core/macro"
  * 作り直したら番号を上げる（長くキャッシュするので、同じ名前で上書きしない）
  */
 export const studioDollUrl =
-  "https://assets.aipictors.com/generation/studio/characters/studio-doll-v3f-female.glb"
+  "https://assets.aipictors.com/generation/studio/characters/studio-doll-v3f2-female.glb"
 
 /** デッサン人形の GLB（女性・男性。どちらも同じボーン・モーフ） */
 export const studioDollUrls = {
   doll: studioDollUrl,
   "doll-male":
-    "https://assets.aipictors.com/generation/studio/characters/studio-doll-v3f-male.glb",
+    "https://assets.aipictors.com/generation/studio/characters/studio-doll-v3f2-male.glb",
 } as const
 
 /** ガイドライン（体の表面の薄い紫の線。表示だけで生成の画像には入らない） */
