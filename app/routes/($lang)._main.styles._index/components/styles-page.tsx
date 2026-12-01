@@ -99,6 +99,7 @@ export function StylesPage(props: { data: StylesPageData }) {
     ? data.tags.filter((tag) => isSuggestableSensitiveTag(tag.name))
     : data.tags
   const [isTagsOpen, setIsTagsOpen] = useState(false)
+  const [isDescriptionOpen, setIsDescriptionOpen] = useState(false)
   const shownTags = isTagsOpen
     ? tagChoices
     : tagChoices.slice(0, TAG_CHOICES_SHOWN)
@@ -118,18 +119,25 @@ export function StylesPage(props: { data: StylesPageData }) {
         : t`絵柄・テイストでさがす`
 
   return (
-    <div className="space-y-6 pb-10">
-      <header className="space-y-2">
-        <h1 className="font-bold text-2xl">{title}</h1>
-        <p className="text-muted-foreground text-sm">
+    <div className="space-y-3 pb-10 sm:space-y-6">
+      <header className="space-y-1 sm:space-y-2">
+        <h1 className="font-bold text-lg sm:text-2xl">{title}</h1>
+        <p
+          className={cn(
+            "text-muted-foreground text-xs sm:text-sm",
+            // スマホでは 2 行に畳んで、作品を最初の画面に出す
+            !isDescriptionOpen && "line-clamp-2 sm:line-clamp-none",
+          )}
+          onClick={() => setIsDescriptionOpen(true)}
+        >
           {t`自分の絵柄やこだわりを持って投稿している作家を集めています。絵柄のまとまり・よく付けるタグ・作品へのいいねから選び、最近アクティブな作家ほど上に出ます。前に投稿していた作家もさかのぼって見られます。`}
         </p>
       </header>
 
-      <div className="space-y-3">
-        <nav aria-label={t`テイスト`}>
-          <ul className="flex flex-wrap gap-2">
-            <li>
+      <div className="space-y-2 sm:space-y-3">
+        <nav aria-label={t`テイスト`} className="-mx-4 px-4 sm:mx-0 sm:px-0">
+          <ul className="[scrollbar-width:none] [&::-webkit-scrollbar]:hidden flex gap-2 overflow-x-auto sm:flex-wrap sm:overflow-visible">
+            <li className="shrink-0">
               <FilterChip
                 to={toLink({ style: null })}
                 isActive={filters.style === null}
@@ -138,7 +146,7 @@ export function StylesPage(props: { data: StylesPageData }) {
               </FilterChip>
             </li>
             {styleChoices.map((s) => (
-              <li key={s.id}>
+              <li key={s.id} className="shrink-0">
                 <FilterChip
                   to={toLink({ style: s.id })}
                   isActive={filters.style === s.id}
@@ -154,7 +162,7 @@ export function StylesPage(props: { data: StylesPageData }) {
         </nav>
 
         <nav aria-label={t`タグ`} className="space-y-2">
-          <div className="flex flex-wrap items-center gap-2">
+          <div className="flex items-center gap-2 sm:flex-wrap">
             <TagSearchForm
               key={filters.tag ?? ""}
               basePath={basePath}
@@ -171,9 +179,9 @@ export function StylesPage(props: { data: StylesPageData }) {
             )}
           </div>
           {tagChoices.length > 0 && (
-            <ul className="flex flex-wrap gap-1.5">
+            <ul className="[scrollbar-width:none] [&::-webkit-scrollbar]:hidden -mx-4 flex gap-1.5 overflow-x-auto px-4 sm:mx-0 sm:flex-wrap sm:overflow-visible sm:px-0">
               {shownTags.map((tag) => (
-                <li key={tag.name}>
+                <li key={tag.name} className="shrink-0">
                   <Link
                     to={toLink({
                       tag: filters.tag === tag.name ? null : tag.name,
@@ -196,7 +204,7 @@ export function StylesPage(props: { data: StylesPageData }) {
                 </li>
               ))}
               {tagChoices.length > TAG_CHOICES_SHOWN && (
-                <li>
+                <li className="shrink-0">
                   <button
                     type="button"
                     onClick={() => setIsTagsOpen((open) => !open)}
@@ -210,7 +218,7 @@ export function StylesPage(props: { data: StylesPageData }) {
           )}
         </nav>
 
-        <div className="flex flex-wrap items-center gap-x-4 gap-y-2">
+        <div className="[scrollbar-width:none] [&::-webkit-scrollbar]:hidden -mx-4 flex items-center gap-x-4 gap-y-2 overflow-x-auto px-4 sm:mx-0 sm:flex-wrap sm:overflow-visible sm:px-0">
           <Segment label={t`活動`}>
             <SegmentItem
               to={toLink({ activeOnly: false })}
@@ -340,7 +348,7 @@ function TagSearchForm(props: { basePath: string; filters: StylesFilters }) {
   return (
     <form
       role="search"
-      className="relative"
+      className="relative min-w-0 flex-1 sm:flex-none"
       onSubmit={(event) => {
         event.preventDefault()
         const tag = value.trim().replace(/^#/, "").slice(0, 50)
@@ -361,7 +369,7 @@ function TagSearchForm(props: { basePath: string; filters: StylesFilters }) {
         aria-label={t`タグで絞る`}
         enterKeyHint="search"
         maxLength={50}
-        className="h-8 w-72 max-w-full rounded-full border bg-background pr-3 pl-8 text-sm outline-none focus-visible:ring-2 focus-visible:ring-ring"
+        className="h-8 w-full sm:w-72 max-w-full rounded-full border bg-background pr-3 pl-8 text-sm outline-none focus-visible:ring-2 focus-visible:ring-ring"
       />
     </form>
   )
@@ -390,7 +398,7 @@ function FilterChip(props: {
 
 function Segment(props: { label: string; children: React.ReactNode }) {
   return (
-    <div className="flex items-center gap-2">
+    <div className="flex shrink-0 items-center gap-2">
       <span className="text-muted-foreground text-xs">{props.label}</span>
       <div
         role="group"

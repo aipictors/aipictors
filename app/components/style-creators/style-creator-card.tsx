@@ -116,27 +116,30 @@ export function StyleCreatorCard(props: Props) {
         props.className,
       )}
     >
-      <Link
-        to={userPath}
-        className="grid grid-cols-2 gap-0.5 overflow-hidden rounded-lg"
-        tabIndex={-1}
-        aria-hidden
-      >
+      <div className="grid grid-cols-2 gap-0.5 overflow-hidden rounded-lg">
         {creator.works.slice(0, shownWorkCount).map((work) => (
-          <img
+          <Link
             key={work.id}
-            src={toResizedImageUrl(work.smallThumbnailImageURL, 320)}
-            alt={text.workTitle(work.title, work.enTitle, work)}
-            loading="lazy"
-            decoding="async"
+            to={`${prefix}/posts/${work.id}`}
             className={cn(
-              "aspect-square w-full bg-muted object-cover",
+              "block bg-muted",
               // 1 枚だけのときは大きく
-              shownWorkCount === 1 && "col-span-2 aspect-[2/1]",
+              shownWorkCount === 1 && "col-span-2",
             )}
-          />
+          >
+            <img
+              src={toResizedImageUrl(work.smallThumbnailImageURL, 320)}
+              alt={text.workTitle(work.title, work.enTitle, work)}
+              loading="lazy"
+              decoding="async"
+              className={cn(
+                "aspect-square w-full object-cover",
+                shownWorkCount === 1 && "aspect-[2/1]",
+              )}
+            />
+          </Link>
         ))}
-      </Link>
+      </div>
       <div className="flex items-center gap-2">
         <Link to={userPath} className="flex min-w-0 flex-1 items-center gap-2">
           <UserAvatarWithFrame
