@@ -6,7 +6,15 @@ type Props = {
   /** 中身が出るまで取っておく高さ（出たときにページが動かないように） */
   minHeightClassName?: string
   rootMargin?: string
+  /**
+   * 一度出したら覚えておく名前。同じ名前の枠を作り直したとき（戻る・進むで作品のページに戻ったときなど）は最初から出す。
+   * 画面に近づくのを待つと、元の位置に戻したスクロールのあとに差し込まれて下が押し下げられるため
+   */
+  rememberKey?: string
 }
+
+/** このタブで一度出した枠（rememberKey） */
+const shownKeys = new Set<string>()
 
 /**
  * 要素が画面に近づいたら true（一度 true になったら戻さない）
@@ -14,10 +22,17 @@ type Props = {
 export function useIsNearViewport(
   ref: RefObject<Element | null>,
   rootMargin = "600px",
+  rememberKey?: string,
 ) {
-  const [isNear, setIsNear] = useState(false)
+  const [isNear, setIsNear] = useState(
+    () => rememberKey !== undefined && shownKeys.has(rememberKey),
+  )
 
   useEffect(() => {
+    if (isNear) {
+      if (rememberKey !== undefined) shownKeys.add(rememberKey)
+      return
+    }
     const element = ref.current
     if (!element || !("IntersectionObserver" in window)) {
       setIsNear(true)
@@ -34,7 +49,7 @@ export function useIsNearViewport(
     )
     observer.observe(element)
     return () => observer.disconnect()
-  }, [ref, rootMargin])
+  }, [ref, rootMargin, rememberKey, isNear])
 
   return isNear
 }
@@ -44,7 +59,7 @@ export function useIsNearViewport(
  */
 export function WorkLazySection(props: Props) {
   const ref = useRef<HTMLDivElement>(null)
-  const isVisible = useIsNearViewport(ref, props.rootMargin)
+  const isVisible = useIsNearViewport(ref, props.rootMargin, props.rememberKey)
 
   return (
     <div ref={ref} className={cn(!isVisible && props.minHeightClassName)}>

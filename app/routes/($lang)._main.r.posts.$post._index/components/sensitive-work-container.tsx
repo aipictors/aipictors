@@ -308,7 +308,9 @@ export function SensitiveWorkContainer(props: Props) {
               </div>
             )}
             {workForArticle.user && authContext.isLoggedIn && (
-              <WorkLazySection>
+              <WorkLazySection
+                rememberKey={`follow-suggestions:${workForArticle.user.id}`}
+              >
                 <FollowSuggestions
                   userId={workForArticle.user.id}
                   userName={workForArticle.user.name}
