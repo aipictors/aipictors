@@ -4710,6 +4710,10 @@ msgstr "Kostenlos registrieren und Münzen für die KI-Bildgenerierung erhalten"
 msgid "公開しているモデル・LoRA"
 msgstr "Modelle & LoRAs"
 
+#: app/routes/($lang).generation_.studio/components/studio-bottom-bar.tsx
+msgid "プランを見る・コインを買う"
+msgstr "Tarife ansehen / Münzen kaufen"
+
 #: app/routes/($lang).requests.open.$id/route.tsx
 msgid "18歳以上ですか？"
 msgstr "Bist du 18 oder älter?"
@@ -7105,6 +7109,12 @@ msgstr "Von Nutzern veranstaltete Events"
 #: app/components/pictor-run/pictor-run-lobby.ts
 msgid "すわる"
 msgstr "Sitzen"
+
+#. placeholder {0}: cost.coins
+#. placeholder {1}: (balance ?? 0).toLocaleString()
+#: app/routes/($lang).generation_.studio/components/studio-bottom-bar.tsx
+msgid "コインが足りません（{0}コイン必要・残り{1}）"
+msgstr "Nicht genügend Münzen ({0} erforderlich, {1} verbleibend)"
 
 #: app/routes/($lang)._main._index/components/home-header-not-logged-in-menu.tsx
 msgid "カラーの設定"

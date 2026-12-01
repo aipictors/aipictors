@@ -4710,6 +4710,10 @@ msgstr "Registrera dig gratis och få mynt för AI-bildgenerering"
 msgid "公開しているモデル・LoRA"
 msgstr "Modeller och LoRA"
 
+#: app/routes/($lang).generation_.studio/components/studio-bottom-bar.tsx
+msgid "プランを見る・コインを買う"
+msgstr "Visa abonnemang / Köp mynt"
+
 #: app/routes/($lang).requests.open.$id/route.tsx
 msgid "18歳以上ですか？"
 msgstr "Är du 18 år eller äldre?"
@@ -7106,6 +7110,12 @@ msgstr "Evenemang från användare"
 #: app/components/pictor-run/pictor-run-lobby.ts
 msgid "すわる"
 msgstr "Sitt"
+
+#. placeholder {0}: cost.coins
+#. placeholder {1}: (balance ?? 0).toLocaleString()
+#: app/routes/($lang).generation_.studio/components/studio-bottom-bar.tsx
+msgid "コインが足りません（{0}コイン必要・残り{1}）"
+msgstr "Inte tillräckligt med mynt ({0} krävs, {1} återstår)"
 
 #: app/routes/($lang)._main._index/components/home-header-not-logged-in-menu.tsx
 msgid "カラーの設定"

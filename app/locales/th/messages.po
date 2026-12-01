@@ -4710,6 +4710,10 @@ msgstr "ลงทะเบียนฟรีเพื่อรับเหรี
 msgid "公開しているモデル・LoRA"
 msgstr "โมเดลและ LoRA ที่เผยแพร่"
 
+#: app/routes/($lang).generation_.studio/components/studio-bottom-bar.tsx
+msgid "プランを見る・コインを買う"
+msgstr "ดูแพ็กเกจ / ซื้อเหรียญ"
+
 #: app/routes/($lang).requests.open.$id/route.tsx
 msgid "18歳以上ですか？"
 msgstr "อายุ 18 ปีขึ้นไปหรือไม่?"
@@ -7106,6 +7110,12 @@ msgstr "อีเวนต์ที่จัดโดยผู้ใช้"
 #: app/components/pictor-run/pictor-run-lobby.ts
 msgid "すわる"
 msgstr "นั่ง"
+
+#. placeholder {0}: cost.coins
+#. placeholder {1}: (balance ?? 0).toLocaleString()
+#: app/routes/($lang).generation_.studio/components/studio-bottom-bar.tsx
+msgid "コインが足りません（{0}コイン必要・残り{1}）"
+msgstr "เหรียญไม่เพียงพอ (ต้องการ {0} เหรียญ เหลืออยู่ {1})"
 
 #: app/routes/($lang)._main._index/components/home-header-not-logged-in-menu.tsx
 msgid "カラーの設定"

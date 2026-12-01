@@ -4710,6 +4710,10 @@ msgstr "Inscrivez-vous gratuitement et recevez des pièces pour générer des im
 msgid "公開しているモデル・LoRA"
 msgstr "Modèles et LoRAs"
 
+#: app/routes/($lang).generation_.studio/components/studio-bottom-bar.tsx
+msgid "プランを見る・コインを買う"
+msgstr "Voir les offres / Acheter des pièces"
+
 #: app/routes/($lang).requests.open.$id/route.tsx
 msgid "18歳以上ですか？"
 msgstr "Avez-vous 18 ans ou plus ?"
@@ -7106,6 +7110,12 @@ msgstr "Événements organisés par les utilisateurs"
 #: app/components/pictor-run/pictor-run-lobby.ts
 msgid "すわる"
 msgstr "S'asseoir"
+
+#. placeholder {0}: cost.coins
+#. placeholder {1}: (balance ?? 0).toLocaleString()
+#: app/routes/($lang).generation_.studio/components/studio-bottom-bar.tsx
+msgid "コインが足りません（{0}コイン必要・残り{1}）"
+msgstr "Pièces insuffisantes ({0} nécessaires, {1} restantes)"
 
 #: app/routes/($lang)._main._index/components/home-header-not-logged-in-menu.tsx
 msgid "カラーの設定"

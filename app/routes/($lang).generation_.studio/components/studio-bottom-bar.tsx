@@ -1,3 +1,4 @@
+import { Link } from "~/lib/app/locale-router"
 import { useLingui } from "@lingui/react/macro"
 import { DicesIcon, Loader2Icon, SparklesIcon } from "lucide-react"
 import { cn } from "~/lib/utils"
@@ -72,8 +73,11 @@ export function StudioBottomBar(props: Props) {
   const cost = useStudioGenerationCost()
   const balance = useStudioCoinBalance()
   const isBusy = props.isGenerating || props.status?.isGenerating === true
+  // コインが足りないときは、押す前から赤く知らせて、プラン・コイン購入の入口を出す
+  const isCoinShort =
+    !props.isLoggedOut && balance !== null && cost.coins > balance
 
-  const generateButton = (
+  const generateButtonBase = (
     <button
       type="button"
       onClick={props.onGenerate}
@@ -98,13 +102,35 @@ export function StudioBottomBar(props: Props) {
               ? t`生成`
               : t`この構図で生成`}
         </span>
-        <span className="font-normal text-[10px] opacity-90">
-          {balance === null
+        <span
+          className={cn(
+            "font-normal text-[10px] opacity-90",
+            isCoinShort && "rounded bg-red-600 px-1 font-bold opacity-100",
+          )}
+        >
+          {isCoinShort
+            ? t`コインが足りません（${cost.coins}コイン必要・残り${(balance ?? 0).toLocaleString()}）`
+            : balance === null
             ? t`${cost.count}枚・${cost.coins}コイン`
             : t`${cost.count}枚・${cost.coins}コイン（残り${balance.toLocaleString()}）`}
         </span>
       </span>
     </button>
+  )
+
+  const generateButton = isCoinShort ? (
+    <div className="flex shrink-0 flex-col items-stretch gap-1">
+      {generateButtonBase}
+      <Link
+        to="/plus#plans"
+        data-testid="studio-coin-short-link"
+        className="text-center font-medium text-red-500 text-xs underline"
+      >
+        {t`プランを見る・コインを買う`}
+      </Link>
+    </div>
+  ) : (
+    generateButtonBase
   )
 
   const diceButton = (

@@ -4710,6 +4710,10 @@ msgstr "Cadastre-se grátis e receba moedas para geração de imagens por IA"
 msgid "公開しているモデル・LoRA"
 msgstr "Modelos e LoRAs"
 
+#: app/routes/($lang).generation_.studio/components/studio-bottom-bar.tsx
+msgid "プランを見る・コインを買う"
+msgstr "Ver planos / Comprar moedas"
+
 #: app/routes/($lang).requests.open.$id/route.tsx
 msgid "18歳以上ですか？"
 msgstr "Você tem 18 anos ou mais?"
@@ -7105,6 +7109,12 @@ msgstr "Eventos organizados por usuários"
 #: app/components/pictor-run/pictor-run-lobby.ts
 msgid "すわる"
 msgstr "Sentar"
+
+#. placeholder {0}: cost.coins
+#. placeholder {1}: (balance ?? 0).toLocaleString()
+#: app/routes/($lang).generation_.studio/components/studio-bottom-bar.tsx
+msgid "コインが足りません（{0}コイン必要・残り{1}）"
+msgstr "Moedas insuficientes ({0} necessárias, você tem {1})"
 
 #: app/routes/($lang)._main._index/components/home-header-not-logged-in-menu.tsx
 msgid "カラーの設定"

@@ -4710,6 +4710,10 @@ msgstr "Đăng ký miễn phí và nhận xu để tạo ảnh"
 msgid "公開しているモデル・LoRA"
 msgstr "Mô hình và LoRA đã công khai"
 
+#: app/routes/($lang).generation_.studio/components/studio-bottom-bar.tsx
+msgid "プランを見る・コインを買う"
+msgstr "Xem gói / Mua xu"
+
 #: app/routes/($lang).requests.open.$id/route.tsx
 msgid "18歳以上ですか？"
 msgstr "Bạn đã đủ 18 tuổi chưa?"
@@ -7106,6 +7110,12 @@ msgstr "Danh sách sự kiện người dùng tổ chức"
 #: app/components/pictor-run/pictor-run-lobby.ts
 msgid "すわる"
 msgstr "Ngồi"
+
+#. placeholder {0}: cost.coins
+#. placeholder {1}: (balance ?? 0).toLocaleString()
+#: app/routes/($lang).generation_.studio/components/studio-bottom-bar.tsx
+msgid "コインが足りません（{0}コイン必要・残り{1}）"
+msgstr "Không đủ xu (cần {0} xu, còn lại {1})"
 
 #: app/routes/($lang)._main._index/components/home-header-not-logged-in-menu.tsx
 msgid "カラーの設定"
