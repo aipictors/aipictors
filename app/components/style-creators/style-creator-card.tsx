@@ -17,8 +17,9 @@ export const StyleCreatorFragment = graphql(
   `fragment StyleCreator on StyleCreatorNode @_unmask {
     styles
     topTags
-    freeWorkCount
-    themeRatio
+    workCount
+    lastPostedAt
+    isActive
     user {
       id
       login
@@ -63,6 +64,23 @@ export const toDisplayStyleCreators = (
   })
 }
 
+/** 最後に投稿した日 → 「3日前に投稿」など（分からなければ null） */
+const toLastPostedLabel = (
+  lastPostedAt: number | null,
+  t: ReturnType<typeof useLingui>["t"],
+) => {
+  if (lastPostedAt === null) return null
+  const days = Math.floor((Date.now() / 1000 - lastPostedAt) / 86_400)
+  if (days <= 0) return t`今日投稿`
+  if (days < 30) return t`${days}日前に投稿`
+  if (days < 365) {
+    const months = Math.floor(days / 30)
+    return t`${months}か月前に投稿`
+  }
+  const years = Math.floor(days / 365)
+  return t`${years}年前に投稿`
+}
+
 type Props = {
   creator: StyleCreatorItem
   /** R18 の一覧（作家・タグ・テイストのリンクを /r に） */
@@ -82,7 +100,7 @@ export function StyleCreatorCard(props: Props) {
   const user = creator.user
   const prefix = props.isSensitive ? "/r" : ""
   const userPath = `${prefix}/users/${encodeURIComponent(user.login)}`
-  const themePercent = Math.round(creator.themeRatio * 100)
+  const postedLabel = toLastPostedLabel(creator.lastPostedAt, t)
   // 2 列で並べるので、4 枚・2 枚・1 枚のどれかにそろえる
   const shownWorkCount =
     creator.works.length >= 4 ? 4 : creator.works.length >= 2 ? 2 : 1
@@ -128,10 +146,18 @@ export function StyleCreatorCard(props: Props) {
             <span className="block truncate font-bold text-sm">
               {user.name}
             </span>
-            <span className="block truncate text-[11px] text-muted-foreground">
-              {themePercent <= 10
-                ? t`お題以外 ${creator.freeWorkCount} 作品`
-                : t`お題以外 ${creator.freeWorkCount} 作品・お題参加 ${themePercent}%`}
+            <span className="flex items-center gap-1 truncate text-[11px] text-muted-foreground">
+              {creator.isActive && (
+                <span
+                  className="size-1.5 shrink-0 rounded-full bg-emerald-500"
+                  title={t`最近アクティブ`}
+                />
+              )}
+              <span className="truncate">
+                {postedLabel
+                  ? t`${creator.workCount} 作品・${postedLabel}`
+                  : t`${creator.workCount} 作品`}
+              </span>
             </span>
           </span>
         </Link>

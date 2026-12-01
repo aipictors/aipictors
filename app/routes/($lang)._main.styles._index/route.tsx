@@ -13,7 +13,7 @@ export const meta: MetaFunction = (props) => {
   return createMeta(META.STYLES, undefined, props.params.lang)
 }
 
-// 並びは日替わり・集計は 3 時間ごとなので、拠点で 2 分使い回す
+// 集計は 3 時間ごとなので、拠点で使い回す
 export const headers: HeadersFunction = () => ({
   "Cache-Control": config.cacheControl.oneHour,
 })

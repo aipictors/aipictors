@@ -534,7 +534,7 @@ export const META: { [key: string]: MetaData } = {
     title: msg({ message: "絵柄・テイストでさがす", context: "meta" }),
     description: msg({
       message:
-        "お題に頼らず自分の絵柄を続けているAIイラストの作家を、水彩・厚塗り・リアル・ちびキャラ・白黒・漫画・風景・ケモノ・メカなどのテイスト別に日替わりで紹介します。好みの絵柄の作家が見つかります。",
+        "自分の絵柄やこだわりを持って投稿しているAIイラストの作家を、水彩・厚塗り・リアル・ちびキャラ・白黒・漫画・風景・ケモノ・メカなどのテイストや、二次創作・ホラーなどのタグで探せます。最近アクティブな作家から、前に投稿していた作家まで見られます。",
       context: "meta",
     }),
     isIndex: true,
@@ -552,7 +552,7 @@ export const META: { [key: string]: MetaData } = {
     title: msg({ message: "絵柄・テイストでさがす（R18）", context: "meta" }),
     description: msg({
       message:
-        "18歳以上の方向けに、お題に頼らず自分の絵柄を続けているR18のAIイラストの作家を、テイスト別に日替わりで紹介します。",
+        "18歳以上の方向けに、自分の絵柄やこだわりを持って投稿しているR18のAIイラストの作家を、テイストやタグで探せます。",
       context: "meta",
     }),
     isIndex: false,

@@ -1,6 +1,7 @@
 import { useQuery } from "@apollo/client/index"
 import { useLingui } from "@lingui/react/macro"
-import { useContext } from "react"
+import { SearchIcon, XIcon } from "lucide-react"
+import { useContext, useState } from "react"
 import {
   StyleCreatorCard,
   toDisplayStyleCreators,
@@ -15,31 +16,50 @@ import {
   STYLE_NAMES,
 } from "~/components/style-creators/style-names"
 import { AuthContext } from "~/contexts/auth-context"
-import { Link } from "~/lib/app/locale-router"
+import { Link, useNavigate } from "~/lib/app/locale-router"
 import { cn } from "~/lib/utils"
 import type { StylesPageData } from "~/routes/($lang)._main.styles._index/utils/load-styles.server"
-import { STYLES_PER_PAGE } from "~/routes/($lang)._main.styles._index/utils/styles-page-config"
+import {
+  STYLES_MAX_PAGE,
+  STYLES_PER_PAGE,
+  type StylesFilters,
+  toStylesPath,
+} from "~/routes/($lang)._main.styles._index/utils/styles-page-config"
+import { isSuggestableSensitiveTag } from "~/utils/sensitive-tag-filter"
 
 /** テイストの選択肢に出す最低の作家数 */
 const MIN_STYLE_CREATORS = 2
 
+/** タグの候補を最初に出す数（残りは「もっと」で開く） */
+const TAG_CHOICES_SHOWN = 12
+
 /**
- * 絵柄・テイストでさがす: お題に頼らず自分の絵柄を続けている作家を、テイスト別に日替わりで紹介する。
+ * 絵柄・テイストでさがす: 自分の絵柄やこだわりを持って投稿している作家の一覧。
+ * 前に集計した作家も残っていくので、最近は投稿していない作家もさかのぼって見られる。
+ * 既定の並びは最近アクティブな作家が先（フォローやいいねに反応してもらいやすい）。
+ * テイスト・タグ（二次創作・作品名も）・最近アクティブ・フォロー中かどうかで絞れる。
  * ログインしていれば、いいねの傾向に近い・まだフォローしていない作家を先頭に出す。
  * R18（/r/styles）は R18 の作品で集計した作家で、見本とタグは R18 トップと同じ基準で絞る
  */
 export function StylesPage(props: { data: StylesPageData }) {
   const { t, i18n } = useLingui()
   const data = props.data
+  const filters = data.filters
   const isSensitive = data.isSensitive
   const basePath = isSensitive ? "/r/styles" : "/styles"
   const authContext = useContext(AuthContext)
+  const isLoggedIn = authContext.isLoggedIn
+  const follow = isLoggedIn ? filters.follow : null
 
-  // サーバーの描画は未ログイン扱いなので、ログインしている人はフォロー中かどうかを取り直す
+  // サーバーの描画は未ログイン扱いなので、ログインしている人はフォロー中かどうかを取り直す（フォローの絞り込みもここで）
   const viewerList = useQuery(styleCreatorsQuery, {
-    skip: !authContext.isLoggedIn,
+    skip: !isLoggedIn,
     variables: {
-      style: data.style,
+      style: filters.style,
+      tag: filters.tag,
+      activeOnly: filters.activeOnly,
+      follow,
+      sort: filters.sort,
       offset: (data.page - 1) * STYLES_PER_PAGE,
       limit: STYLES_PER_PAGE + 1,
       isSensitive,
@@ -47,71 +67,201 @@ export function StylesPage(props: { data: StylesPageData }) {
     fetchPolicy: "cache-and-network",
     ssr: false,
   })
+  const isFiltered =
+    filters.style !== null ||
+    filters.tag !== null ||
+    filters.activeOnly ||
+    filters.follow !== null ||
+    filters.sort !== "recommended"
   const matched = useQuery(matchedStyleCreatorsQuery, {
-    skip: !authContext.isLoggedIn || data.page !== 1 || data.style !== null,
+    skip: !isLoggedIn || data.page !== 1 || isFiltered,
     variables: { limit: 12, isSensitive },
     fetchPolicy: "cache-first",
     ssr: false,
   })
 
   const allCreators = viewerList.data?.styleCreators ?? data.creators
-  const hasNextPage = allCreators.length > STYLES_PER_PAGE
+  const isListLoading =
+    follow !== null && viewerList.data === undefined && viewerList.loading
+  const hasNextPage =
+    allCreators.length > STYLES_PER_PAGE && data.page < STYLES_MAX_PAGE
   const creators = toDisplayStyleCreators(
     allCreators.slice(0, STYLES_PER_PAGE),
     isSensitive,
   )
-  const styleName = data.style ? findStyleName(data.style) : null
+  const styleName = filters.style ? findStyleName(filters.style) : null
   const counts = new Map(data.styles.map((s) => [s.id, s.creatorCount]))
   const styleChoices = STYLE_NAMES.filter(
     (s) => (counts.get(s.id) ?? 0) >= MIN_STYLE_CREATORS,
   )
-  const toPageLink = (page: number) => {
-    const params = new URLSearchParams()
-    if (data.style) params.set("style", data.style)
-    if (page > 1) params.set("page", String(page))
-    const query = params.toString()
-    return query ? `${basePath}?${query}` : basePath
-  }
+  const tagChoices = isSensitive
+    ? data.tags.filter((tag) => isSuggestableSensitiveTag(tag.name))
+    : data.tags
+  const [isTagsOpen, setIsTagsOpen] = useState(false)
+  const shownTags = isTagsOpen
+    ? tagChoices
+    : tagChoices.slice(0, TAG_CHOICES_SHOWN)
+  const toLink = (change: Partial<StylesFilters>, page = 1) =>
+    toStylesPath(basePath, { ...filters, ...change }, page)
+
+  const title = filters.tag
+    ? isSensitive
+      ? t`#${filters.tag} の作家（R18）`
+      : t`#${filters.tag} の作家`
+    : styleName
+      ? isSensitive
+        ? t`${i18n._(styleName)}の作家（R18）`
+        : t`${i18n._(styleName)}の作家`
+      : isSensitive
+        ? t`絵柄・テイストでさがす（R18）`
+        : t`絵柄・テイストでさがす`
 
   return (
     <div className="space-y-6 pb-10">
       <header className="space-y-2">
-        <h1 className="font-bold text-2xl">
-          {styleName
-            ? isSensitive
-              ? t`${i18n._(styleName)}の作家（R18）`
-              : t`${i18n._(styleName)}の作家`
-            : isSensitive
-              ? t`絵柄・テイストでさがす（R18）`
-              : t`絵柄・テイストでさがす`}
-        </h1>
+        <h1 className="font-bold text-2xl">{title}</h1>
         <p className="text-muted-foreground text-sm">
-          {t`お題に頼らず、自分の絵柄やこだわりを続けている作家を日替わりで紹介しています。お題以外の作品の割合・絵柄の一貫性・よく付けるタグから選び、まだ知られていない作家ほど上に出やすくしています。`}
+          {t`自分の絵柄やこだわりを持って投稿している作家を集めています。絵柄のまとまり・よく付けるタグ・作品へのいいねから選び、最近アクティブな作家ほど上に出ます。前に投稿していた作家もさかのぼって見られます。`}
         </p>
       </header>
 
-      <nav aria-label={t`テイスト`}>
-        <ul className="flex flex-wrap gap-2">
-          <li>
-            <StyleChip to={basePath} isActive={data.style === null}>
-              {t`すべて`}
-            </StyleChip>
-          </li>
-          {styleChoices.map((s) => (
-            <li key={s.id}>
-              <StyleChip
-                to={`${basePath}?style=${encodeURIComponent(s.id)}`}
-                isActive={data.style === s.id}
+      <div className="space-y-3">
+        <nav aria-label={t`テイスト`}>
+          <ul className="flex flex-wrap gap-2">
+            <li>
+              <FilterChip
+                to={toLink({ style: null })}
+                isActive={filters.style === null}
               >
-                {i18n._(s.name)}
-                <span className="ml-1 text-muted-foreground text-xs tabular-nums">
-                  {counts.get(s.id)}
-                </span>
-              </StyleChip>
+                {t`すべてのテイスト`}
+              </FilterChip>
             </li>
-          ))}
-        </ul>
-      </nav>
+            {styleChoices.map((s) => (
+              <li key={s.id}>
+                <FilterChip
+                  to={toLink({ style: s.id })}
+                  isActive={filters.style === s.id}
+                >
+                  {i18n._(s.name)}
+                  <span className="ml-1 text-muted-foreground text-xs tabular-nums">
+                    {counts.get(s.id)}
+                  </span>
+                </FilterChip>
+              </li>
+            ))}
+          </ul>
+        </nav>
+
+        <nav aria-label={t`タグ`} className="space-y-2">
+          <div className="flex flex-wrap items-center gap-2">
+            <TagSearchForm
+              key={filters.tag ?? ""}
+              basePath={basePath}
+              filters={filters}
+            />
+            {filters.tag && (
+              <Link
+                to={toLink({ tag: null })}
+                className="flex items-center gap-1 rounded-full border border-primary bg-primary px-3 py-1 font-medium text-primary-foreground text-sm"
+              >
+                #{filters.tag}
+                <XIcon className="size-3.5" aria-label={t`タグの絞り込みを外す`} />
+              </Link>
+            )}
+          </div>
+          {tagChoices.length > 0 && (
+            <ul className="flex flex-wrap gap-1.5">
+              {shownTags.map((tag) => (
+                <li key={tag.name}>
+                  <Link
+                    to={toLink({
+                      tag: filters.tag === tag.name ? null : tag.name,
+                    })}
+                    aria-current={filters.tag === tag.name ? "page" : undefined}
+                    className={cn(
+                      "block rounded-full px-2.5 py-1 text-xs transition-colors",
+                      filters.tag === tag.name
+                        ? "bg-primary text-primary-foreground"
+                        : tag.isFanWork
+                          ? "bg-primary/10 text-primary hover:bg-primary/20"
+                          : "bg-muted text-muted-foreground hover:text-foreground",
+                    )}
+                  >
+                    #{tag.name}
+                    <span className="ml-1 tabular-nums opacity-70">
+                      {tag.creatorCount}
+                    </span>
+                  </Link>
+                </li>
+              ))}
+              {tagChoices.length > TAG_CHOICES_SHOWN && (
+                <li>
+                  <button
+                    type="button"
+                    onClick={() => setIsTagsOpen((open) => !open)}
+                    className="rounded-full px-2.5 py-1 text-muted-foreground text-xs underline-offset-2 hover:underline"
+                  >
+                    {isTagsOpen ? t`閉じる` : t`もっと見る`}
+                  </button>
+                </li>
+              )}
+            </ul>
+          )}
+        </nav>
+
+        <div className="flex flex-wrap items-center gap-x-4 gap-y-2">
+          <Segment label={t`活動`}>
+            <SegmentItem
+              to={toLink({ activeOnly: false })}
+              isActive={!filters.activeOnly}
+            >
+              {t`すべての作家`}
+            </SegmentItem>
+            <SegmentItem
+              to={toLink({ activeOnly: true })}
+              isActive={filters.activeOnly}
+            >
+              {t`最近アクティブ`}
+            </SegmentItem>
+          </Segment>
+          {isLoggedIn && (
+            <Segment label={t`フォロー`}>
+              <SegmentItem
+                to={toLink({ follow: null })}
+                isActive={follow === null}
+              >
+                {t`すべて`}
+              </SegmentItem>
+              <SegmentItem
+                to={toLink({ follow: "following" })}
+                isActive={follow === "following"}
+              >
+                {t`フォロー中`}
+              </SegmentItem>
+              <SegmentItem
+                to={toLink({ follow: "notFollowing" })}
+                isActive={follow === "notFollowing"}
+              >
+                {t`未フォロー`}
+              </SegmentItem>
+            </Segment>
+          )}
+          <Segment label={t`並び`}>
+            <SegmentItem
+              to={toLink({ sort: "recommended" })}
+              isActive={filters.sort === "recommended"}
+            >
+              {t`おすすめ`}
+            </SegmentItem>
+            <SegmentItem
+              to={toLink({ sort: "recent" })}
+              isActive={filters.sort === "recent"}
+            >
+              {t`最近投稿した順`}
+            </SegmentItem>
+          </Segment>
+        </div>
+      </div>
 
       <StyleCreatorsShelf
         title={t`あなたの好みに近い作家`}
@@ -122,11 +272,23 @@ export function StylesPage(props: { data: StylesPageData }) {
 
       <section className="space-y-3">
         {matched.data?.matchedStyleCreators.length ? (
-          <h2 className="font-bold text-lg">{t`今日の作家`}</h2>
+          <h2 className="font-bold text-lg">{t`作家`}</h2>
         ) : null}
-        {creators.length === 0 ? (
+        {isListLoading ? (
+          <div className="grid grid-cols-1 gap-3 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4">
+            {Array.from({ length: 8 }, (_, i) => (
+              <div
+                // biome-ignore lint/suspicious/noArrayIndexKey: 中身のない仮の枠
+                key={i}
+                className="h-[358px] animate-pulse rounded-xl border bg-muted/50"
+              />
+            ))}
+          </div>
+        ) : creators.length === 0 ? (
           <p className="py-12 text-center text-muted-foreground text-sm">
-            {t`このテイストの作家はまだいません`}
+            {isFiltered
+              ? t`この条件に合う作家はまだいません`
+              : t`このテイストの作家はまだいません`}
           </p>
         ) : (
           <div className="grid grid-cols-1 gap-3 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4">
@@ -145,7 +307,7 @@ export function StylesPage(props: { data: StylesPageData }) {
         <nav className="flex justify-center gap-3" aria-label={t`ページ`}>
           {data.page > 1 && (
             <Link
-              to={toPageLink(data.page - 1)}
+              to={toLink({}, data.page - 1)}
               className="rounded-full border px-4 py-2 text-sm hover:bg-muted"
             >
               {t`前へ`}
@@ -153,7 +315,7 @@ export function StylesPage(props: { data: StylesPageData }) {
           )}
           {hasNextPage && (
             <Link
-              to={toPageLink(data.page + 1)}
+              to={toLink({}, data.page + 1)}
               className="rounded-full border px-4 py-2 text-sm hover:bg-muted"
             >
               {t`もっと見る`}
@@ -165,7 +327,42 @@ export function StylesPage(props: { data: StylesPageData }) {
   )
 }
 
-function StyleChip(props: {
+/** タグを入れて絞る（Enter で移る） */
+function TagSearchForm(props: { basePath: string; filters: StylesFilters }) {
+  const { t } = useLingui()
+  const navigate = useNavigate()
+  const [value, setValue] = useState(props.filters.tag ?? "")
+  return (
+    <form
+      role="search"
+      className="relative"
+      onSubmit={(event) => {
+        event.preventDefault()
+        const tag = value.trim().replace(/^#/, "").slice(0, 50)
+        navigate(
+          toStylesPath(props.basePath, {
+            ...props.filters,
+            tag: tag.length > 0 ? tag : null,
+          }),
+        )
+      }}
+    >
+      <SearchIcon className="-translate-y-1/2 pointer-events-none absolute top-1/2 left-2.5 size-3.5 text-muted-foreground" />
+      <input
+        type="search"
+        value={value}
+        onChange={(event) => setValue(event.target.value)}
+        placeholder={t`タグで絞る（例: ホラー・作品名）`}
+        aria-label={t`タグで絞る`}
+        enterKeyHint="search"
+        maxLength={50}
+        className="h-8 w-60 rounded-full border bg-background pr-3 pl-8 text-sm outline-none focus-visible:ring-2 focus-visible:ring-ring"
+      />
+    </form>
+  )
+}
+
+function FilterChip(props: {
   to: string
   isActive: boolean
   children: React.ReactNode
@@ -179,6 +376,43 @@ function StyleChip(props: {
         props.isActive
           ? "border-primary bg-primary text-primary-foreground"
           : "hover:bg-muted",
+      )}
+    >
+      {props.children}
+    </Link>
+  )
+}
+
+function Segment(props: { label: string; children: React.ReactNode }) {
+  return (
+    <div className="flex items-center gap-2">
+      <span className="text-muted-foreground text-xs">{props.label}</span>
+      <div
+        role="group"
+        aria-label={props.label}
+        className="flex rounded-full border p-0.5"
+      >
+        {props.children}
+      </div>
+    </div>
+  )
+}
+
+function SegmentItem(props: {
+  to: string
+  isActive: boolean
+  children: React.ReactNode
+}) {
+  return (
+    <Link
+      to={props.to}
+      aria-current={props.isActive ? "page" : undefined}
+      preventScrollReset
+      className={cn(
+        "rounded-full px-3 py-1 text-xs transition-colors",
+        props.isActive
+          ? "bg-primary font-medium text-primary-foreground"
+          : "text-muted-foreground hover:text-foreground",
       )}
     >
       {props.children}

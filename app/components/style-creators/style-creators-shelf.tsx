@@ -118,7 +118,7 @@ export function SimilarStyleCreatorsSection(props: {
 
 /**
  * トップの「絵柄で出会う」: ログインしていていいねの傾向が分かれば、近い・まだフォローしていない作家。
- * そうでなければ、お題に頼らず自分の絵柄を続けている作家の日替わり。isSensitive なら R18 の作品で集計した作家
+ * そうでなければ、絵柄やこだわりで選んだ作家（最近アクティブな作家が先）。isSensitive なら R18 の作品で集計した作家
  */
 export function HomeStyleCreatorsSection(props: {
   isSensitive?: boolean
@@ -141,7 +141,7 @@ export function HomeStyleCreatorsSection(props: {
   const useMatched = authContext.isLoggedIn && matchedCreators.length >= 4
   const spotlight = useQuery(styleCreatorsQuery, {
     skip: useMatched || (authContext.isLoggedIn && matched.loading),
-    variables: { style: null, offset: 0, limit: 12, isSensitive },
+    variables: { style: null, offset: 0, limit: 12, isSensitive, activeOnly: true },
     fetchPolicy: "cache-first",
     ssr: false,
   })
@@ -162,7 +162,7 @@ export function HomeStyleCreatorsSection(props: {
     <StyleCreatorsShelf
       className={props.className}
       title={t`絵柄で出会う作家`}
-      description={t`お題に頼らず、自分の絵柄を続けている作家を日替わりで紹介`}
+      description={t`絵柄やこだわりで選んだ、最近アクティブな作家`}
       creators={spotlight.data?.styleCreators ?? []}
       link={link}
       isSensitive={isSensitive}
@@ -173,8 +173,8 @@ export function HomeStyleCreatorsSection(props: {
 }
 
 export const styleCreatorsQuery = graphql(
-  `query StyleCreators($style: String, $offset: Int!, $limit: Int!, $isSensitive: Boolean) {
-    styleCreators(style: $style, offset: $offset, limit: $limit, isSensitive: $isSensitive) {
+  `query StyleCreators($style: String, $tag: String, $activeOnly: Boolean, $follow: String, $sort: String, $offset: Int!, $limit: Int!, $isSensitive: Boolean) {
+    styleCreators(style: $style, tag: $tag, activeOnly: $activeOnly, follow: $follow, sort: $sort, offset: $offset, limit: $limit, isSensitive: $isSensitive) {
       ...StyleCreator
     }
   }`,
