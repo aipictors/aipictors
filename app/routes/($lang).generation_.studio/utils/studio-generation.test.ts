@@ -1,5 +1,6 @@
 import { describe, expect, test } from "bun:test"
 import {
+  findStudioGuideOutput,
   toPersonTags,
   toStudioPrompt,
 } from "~/routes/($lang).generation_.studio/utils/studio-generation"
@@ -47,5 +48,28 @@ describe("人物のキャラ", () => {
     expect(result.addition).toContain("kagamine len")
     expect(result.regions).toHaveLength(2)
     expect(result.regions[0].prompt).toContain("hatsune miku")
+  })
+})
+
+describe("findStudioGuideOutput", () => {
+  test("ポーズと立体感は骨格＋奥行き", () => {
+    expect(
+      findStudioGuideOutput({ output: "pose", mode: "pose-depth", hasDepthLayer: true }),
+    ).toEqual({ main: "pose", withDepth: true })
+  })
+  test("ポーズだけは奥行きを添えない", () => {
+    expect(
+      findStudioGuideOutput({ output: "pose", mode: "pose", hasDepthLayer: true }),
+    ).toEqual({ main: "pose", withDepth: false })
+  })
+  test("シルエットは奥行きだけ", () => {
+    expect(
+      findStudioGuideOutput({ output: "pose", mode: "depth", hasDepthLayer: true }),
+    ).toEqual({ main: "depth", withDepth: false })
+  })
+  test("物だけなら守り方によらず奥行き", () => {
+    expect(
+      findStudioGuideOutput({ output: "depth", mode: "pose", hasDepthLayer: true }),
+    ).toEqual({ main: "depth", withDepth: false })
   })
 })

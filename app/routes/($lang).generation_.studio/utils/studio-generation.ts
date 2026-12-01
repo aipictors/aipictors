@@ -163,3 +163,27 @@ export const findStudioControlNetOutput = (props: {
   if (props.scene.layers.some(isDepthLayer)) return "depth"
   return "none"
 }
+
+/** 構図の守り方（ポーズだけ・ポーズと立体感・シルエット） */
+export type StudioGuideMode = "pose" | "pose-depth" | "depth"
+
+export const studioGuideModes: StudioGuideMode[] = ["pose", "pose-depth", "depth"]
+
+/**
+ * 守り方に合わせて使う ControlNet を決める（main: 1 つ目、withDepth: 骨格に奥行きを添えるか）。
+ * 人物がいないときは骨格を使えないので奥行きにする
+ */
+export const findStudioGuideOutput = (props: {
+  output: StudioControlNetOutput
+  mode: StudioGuideMode
+  hasDepthLayer: boolean
+}): { main: StudioControlNetOutput; withDepth: boolean } => {
+  if (props.output === "none") return { main: "none", withDepth: false }
+  if (props.output === "depth") return { main: "depth", withDepth: false }
+  if (props.mode === "depth") {
+    return props.hasDepthLayer
+      ? { main: "depth", withDepth: false }
+      : { main: "pose", withDepth: false }
+  }
+  return { main: "pose", withDepth: props.mode === "pose-depth" }
+}

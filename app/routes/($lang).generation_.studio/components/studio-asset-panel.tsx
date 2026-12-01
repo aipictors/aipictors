@@ -23,7 +23,8 @@ import {
   type StudioCharacterId,
 } from "~/routes/($lang).generation_.studio/utils/studio-state"
 
-type AssetTab = "scene" | "person" | "object" | "custom"
+export type StudioAssetTab = "scene" | "person" | "object" | "custom"
+type AssetTab = StudioAssetTab
 
 type Props = {
   peopleCount: number
@@ -32,6 +33,8 @@ type Props = {
   onAddObject: (objectId: string) => void
   onAddDrawing: () => void
   onPickBackground: (file: File) => void
+  /** 左のメニューで選んだ種類だけ出す（無ければ上にタブを出す） */
+  section?: StudioAssetTab
   className?: string
 }
 
@@ -41,7 +44,8 @@ type Props = {
 export function StudioAssetPanel(props: Props) {
   const { t } = useLingui()
 
-  const [tab, setTab] = useState<AssetTab>("scene")
+  const [ownTab, setTab] = useState<AssetTab>("scene")
+  const tab = props.section ?? ownTab
   const [category, setCategory] = useState<StudioObjectCategory>("furniture")
   const fileInputRef = useRef<HTMLInputElement>(null)
 
@@ -59,7 +63,10 @@ export function StudioAssetPanel(props: Props) {
 
   return (
     <section className={cn("flex min-h-0 flex-col gap-2", props.className)}>
-      <div className="grid grid-cols-4 gap-1" role="tablist">
+      <div
+        className={cn("grid grid-cols-4 gap-1", props.section && "hidden")}
+        role="tablist"
+      >
         {tabs.map((item) => {
           const Icon = item.icon
           return (
@@ -109,7 +116,7 @@ export function StudioAssetPanel(props: Props) {
           <p className="text-muted-foreground text-xs">
             {isPeopleFull
               ? t`人物は ${maxStudioPeople} 人まで置けます`
-              : t`人物を置いて、レイヤーの詳細でポーズを付けます`}
+              : t`押すとその場に置きます。右のパネルでポーズ・表情を付けます`}
           </p>
           <div className="grid grid-cols-2 gap-1.5">
             {studioCharacterModels.map((model) => (
