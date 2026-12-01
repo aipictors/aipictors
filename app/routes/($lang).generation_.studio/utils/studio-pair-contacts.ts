@@ -130,7 +130,7 @@ export const pairContactSpecs: Record<string, PairContactSpec> = {
   },
   "r18-cowgirl": {
     contacts: [c("A", "hips", "B", "hips"), c("A", "hand", "B", "chest")],
-    grounded: ["B"],
+    grounded: ["A", "B"],
   },
   "r18-doggy": {
     contacts: [c("B", "hips", "A", "hips"), c("B", "hand", "A", "hips")],
@@ -146,7 +146,7 @@ export const pairContactSpecs: Record<string, PairContactSpec> = {
   },
   "r18-reverse-cowgirl": {
     contacts: [c("A", "hips", "B", "hips")],
-    grounded: ["B"],
+    grounded: ["A", "B"],
   },
   "r18-seated-face": {
     contacts: [
