@@ -2497,7 +2497,7 @@ msgstr "Pass ends"
 #: app/routes/($lang)._main.notifications/components/notification-list-contents.tsx
 #: app/routes/($lang)._main.releases._index/route.tsx
 #: app/routes/($lang)._main.search/components/search-filter-bar.tsx
-#: app/routes/($lang)._main.styles._index/route.tsx
+#: app/routes/($lang)._main.styles._index/components/styles-page.tsx
 #: app/routes/($lang)._main.tags.$tag._index/components/tag-page-view.tsx
 #: app/routes/($lang)._main.themes.proposals._index/route.tsx
 #: app/routes/($lang).albums._index/route.tsx
@@ -9158,7 +9158,7 @@ msgid "コイン設定"
 msgstr "Coin settings"
 
 #: app/components/style-creators/style-creators-shelf.tsx
-#: app/routes/($lang)._main.styles._index/route.tsx
+#: app/routes/($lang)._main.styles._index/components/styles-page.tsx
 msgid "あなたの好みに近い作家"
 msgstr "Creators matching your taste"
 
@@ -9897,7 +9897,7 @@ msgstr "Failed to copy."
 msgid "生成例{0}"
 msgstr "Sample {0}"
 
-#: app/routes/($lang)._main.styles._index/route.tsx
+#: app/routes/($lang)._main.styles._index/components/styles-page.tsx
 msgid "今日の作家"
 msgstr "Today's creators"
 
@@ -10835,7 +10835,7 @@ msgstr " perk."
 #: app/components/genre-works/genre-new-works.tsx
 #: app/routes/($lang)._main.posts.$post._index/components/ai-evaluation-display.tsx
 #: app/routes/($lang)._main.posts.$post._index/components/work-related-list.tsx
-#: app/routes/($lang)._main.styles._index/route.tsx
+#: app/routes/($lang)._main.styles._index/components/styles-page.tsx
 #: app/routes/($lang)._main.tags.$tag._index/components/tag-page-view.tsx
 #: app/routes/($lang)._main.users.$user._index/components/user-pickup-edit-dialog.tsx
 #: app/routes/($lang)._main.users.$user._index/components/user-profile-name-icon.tsx
@@ -13558,7 +13558,7 @@ msgstr "About you"
 msgid "昨日"
 msgstr "Yesterday"
 
-#: app/routes/($lang)._main.styles._index/route.tsx
+#: app/routes/($lang)._main.styles._index/components/styles-page.tsx
 msgid "このテイストの作家はまだいません"
 msgstr "No creators in this style yet"
 
@@ -14850,7 +14850,7 @@ msgstr "Their new works will no longer appear in your following feed."
 #: app/components/responsive-pagination.tsx
 #: app/components/user-works/user-works-tab-layout.tsx
 #: app/routes/($lang)._main.models.$model/components/ai-model-works-pagination.tsx
-#: app/routes/($lang)._main.styles._index/route.tsx
+#: app/routes/($lang)._main.styles._index/components/styles-page.tsx
 #: app/routes/($lang)._main.tags.$tag._index/components/tag-page-view.tsx
 #: app/routes/($lang).events._index/route.tsx
 #: app/routes/($lang).events.user-events._index/route.tsx
@@ -16541,7 +16541,7 @@ msgid "建設的なフィードバック"
 msgstr "Constructive Feedback"
 
 #. placeholder {0}: i18n._(styleName)
-#: app/routes/($lang)._main.styles._index/route.tsx
+#: app/routes/($lang)._main.styles._index/components/styles-page.tsx
 msgid "{0}の作家"
 msgstr "{0} creators"
 
@@ -17337,6 +17337,11 @@ msgstr "Aipictors Generator"
 msgid "支払い方法は？"
 msgstr "How do I pay?"
 
+#: app/config.ts
+msgctxt "meta"
+msgid "絵柄・テイストでさがす（R18）"
+msgstr "Browse by art style (R18)"
+
 #: app/components/user-models/user-model-recommended-settings-fields.tsx
 msgid "今の内容は Civitai の作例から自動で作りました。"
 msgstr "These values were filled in automatically from Civitai examples."
@@ -17618,6 +17623,11 @@ msgstr "This is a partnered advertisement. We are accepting new advertisers. Ple
 #: app/routes/($lang)._main.posts.$post._index/components/work-tag-input.tsx
 msgid "タグを保存しました"
 msgstr "Tags saved successfully"
+
+#. placeholder {0}: i18n._(styleName)
+#: app/routes/($lang)._main.styles._index/components/styles-page.tsx
+msgid "{0}の作家（R18）"
+msgstr "{0} creators (R18)"
 
 #: app/routes/($lang)._main.models.u.$id/components/user-model-detail.tsx
 msgid "その他（{sourceBaseModel}）"
@@ -23514,7 +23524,7 @@ msgid "受け取り予定・振込済み {0}円"
 msgstr "Pending · paid {0} JPY"
 
 #: app/routes/($lang)._main._index/components/home-view-mode-toggles.tsx
-#: app/routes/($lang)._main.styles._index/route.tsx
+#: app/routes/($lang)._main.styles._index/components/styles-page.tsx
 #: app/routes/($lang)._main.users._index/components/user-search-list.tsx
 #: app/routes/($lang).generation._index/components/task-view/generation-task-list.tsx
 msgid "ページ"
@@ -23575,6 +23585,10 @@ msgstr "R18 daily themes and AI art for {date}"
 #: app/routes/($lang).generation._index/components/in-progress-generation-card.tsx
 msgid "準備中…"
 msgstr "Getting ready…"
+
+#: app/routes/($lang)._main.styles._index/components/styles-page.tsx
+msgid "絵柄・テイストでさがす（R18）"
+msgstr "Browse by art style (R18)"
 
 #: app/routes/($lang).settings.muted.users/components/mute-setting.tsx
 msgid "ミュートしたユーザのコメントを表示する"
@@ -24616,7 +24630,7 @@ msgid "自分で書く（16 文字まで）"
 msgstr "Write your own (16 chars)"
 
 #: app/routes/($lang)._main.new.image/components/post-form-item-taste.tsx
-#: app/routes/($lang)._main.styles._index/route.tsx
+#: app/routes/($lang)._main.styles._index/components/styles-page.tsx
 msgid "テイスト"
 msgstr "Taste"
 
@@ -26214,6 +26228,11 @@ msgstr "No models yet"
 msgid "条件に合う作品がありません"
 msgstr "No works match these filters"
 
+#: app/config.ts
+msgctxt "meta"
+msgid "18歳以上の方向けに、お題に頼らず自分の絵柄を続けているR18のAIイラストの作家を、テイスト別に日替わりで紹介します。"
+msgstr "For adults 18+: daily picks of R18 AI illustration creators who keep to their own style rather than daily themes, by style."
+
 #. placeholder {0}: proposal.inputTheme
 #: app/routes/($lang)._main.themes.proposals._index/components/theme-proposal-card.tsx
 msgid "今回は「{0}」は見送りになったよ。また素敵なお題を待ってるね。"
@@ -26638,7 +26657,7 @@ msgstr "Please wait a moment."
 msgid "{days} 日"
 msgstr "{days} days"
 
-#: app/routes/($lang)._main.styles._index/route.tsx
+#: app/routes/($lang)._main.styles._index/components/styles-page.tsx
 msgid "お題に頼らず、自分の絵柄やこだわりを続けている作家を日替わりで紹介しています。お題以外の作品の割合・絵柄の一貫性・よく付けるタグから選び、まだ知られていない作家ほど上に出やすくしています。"
 msgstr "Daily picks of creators who keep to their own style and interests rather than daily themes. We choose them by their share of non-theme works, consistency of style and the tags they use, and lesser-known creators are more likely to appear first."
 
@@ -29500,7 +29519,7 @@ msgid "生成トップ"
 msgstr "Top"
 
 #: app/components/style-creators/style-creators-shelf.tsx
-#: app/routes/($lang)._main.styles._index/route.tsx
+#: app/routes/($lang)._main.styles._index/components/styles-page.tsx
 msgid "いいねした作品の絵柄・よく描くものから、まだフォローしていない作家を選びました"
 msgstr "Picked from the styles and subjects of works you liked, among creators you don't follow yet"
 
@@ -32420,7 +32439,7 @@ msgstr "This request has ended"
 msgid "通常生成"
 msgstr "Standard"
 
-#: app/routes/($lang)._main.styles._index/route.tsx
+#: app/routes/($lang)._main.styles._index/components/styles-page.tsx
 msgid "絵柄・テイストでさがす"
 msgstr "Browse by art style"
 

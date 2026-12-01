@@ -7,6 +7,7 @@ import {
   StyleCreatorCard,
   StyleCreatorFragment,
   type StyleCreatorItem,
+  toDisplayStyleCreators,
 } from "~/components/style-creators/style-creator-card"
 import { AuthContext } from "~/contexts/auth-context"
 import { Link } from "~/lib/app/locale-router"
@@ -20,13 +21,16 @@ export function StyleCreatorsShelf(props: {
   creators: StyleCreatorItem[]
   link?: string
   className?: string
+  /** R18 の一覧（見本・タグを R18 トップと同じ基準で絞り、リンクを /r に） */
+  isSensitive?: boolean
   /** トップの見出しの形（左の色の線つき）にする */
   isHomeHeading?: boolean
   /** 読み込み中は同じ高さの枠を出す（トップの中段で、出たときに下の一覧がずれないように） */
   isLoading?: boolean
 }) {
   const { t } = useLingui()
-  if (props.creators.length === 0 && !props.isLoading) return null
+  const creators = toDisplayStyleCreators(props.creators, props.isSensitive)
+  if (creators.length === 0 && !props.isLoading) return null
   return (
     <section className={cn("space-y-2.5", props.className)}>
       {props.isHomeHeading ? (
@@ -58,7 +62,7 @@ export function StyleCreatorsShelf(props: {
         </div>
       )}
       <div className="-mx-1 flex snap-x gap-3 overflow-x-auto px-1 pb-2">
-        {props.creators.length === 0
+        {creators.length === 0
           ? Array.from({ length: 4 }, (_, i) => (
               <div
                 // biome-ignore lint/suspicious/noArrayIndexKey: 中身のない仮の枠
@@ -66,10 +70,11 @@ export function StyleCreatorsShelf(props: {
                 className="h-[330px] w-60 shrink-0 animate-pulse rounded-xl border bg-muted/50 sm:h-[358px] sm:w-64"
               />
             ))
-          : props.creators.map((creator) => (
+          : creators.map((creator) => (
               <StyleCreatorCard
                 key={creator.user.id}
                 creator={creator}
+                isSensitive={props.isSensitive}
                 isCompact
               />
             ))}
@@ -84,11 +89,13 @@ export function StyleCreatorsShelf(props: {
 export function SimilarStyleCreatorsSection(props: {
   userId: string
   userName?: string | null
+  isSensitive?: boolean
   className?: string
 }) {
   const { t } = useLingui()
+  const isSensitive = props.isSensitive === true
   const { data } = useQuery(similarStyleCreatorsQuery, {
-    variables: { userId: props.userId, limit: 8 },
+    variables: { userId: props.userId, limit: 8, isSensitive },
     fetchPolicy: "cache-first",
     ssr: false,
   })
@@ -103,29 +110,38 @@ export function SimilarStyleCreatorsSection(props: {
       }
       description={t`絵柄やよく描くものが近い作家`}
       creators={creators}
-      link="/styles"
+      link={isSensitive ? "/r/styles" : "/styles"}
+      isSensitive={isSensitive}
     />
   )
 }
 
 /**
  * トップの「絵柄で出会う」: ログインしていていいねの傾向が分かれば、近い・まだフォローしていない作家。
- * そうでなければ、お題に頼らず自分の絵柄を続けている作家の日替わり
+ * そうでなければ、お題に頼らず自分の絵柄を続けている作家の日替わり。isSensitive なら R18 の作品で集計した作家
  */
-export function HomeStyleCreatorsSection(props: { className?: string }) {
+export function HomeStyleCreatorsSection(props: {
+  isSensitive?: boolean
+  className?: string
+}) {
   const { t } = useLingui()
   const authContext = useContext(AuthContext)
+  const isSensitive = props.isSensitive === true
+  const link = isSensitive ? "/r/styles" : "/styles"
   const matched = useQuery(matchedStyleCreatorsQuery, {
     skip: !authContext.isLoggedIn,
-    variables: { limit: 12 },
+    variables: { limit: 12, isSensitive },
     fetchPolicy: "cache-first",
     ssr: false,
   })
-  const matchedCreators = matched.data?.matchedStyleCreators ?? []
+  const matchedCreators = toDisplayStyleCreators(
+    matched.data?.matchedStyleCreators ?? [],
+    isSensitive,
+  )
   const useMatched = authContext.isLoggedIn && matchedCreators.length >= 4
   const spotlight = useQuery(styleCreatorsQuery, {
     skip: useMatched || (authContext.isLoggedIn && matched.loading),
-    variables: { style: null, offset: 0, limit: 12 },
+    variables: { style: null, offset: 0, limit: 12, isSensitive },
     fetchPolicy: "cache-first",
     ssr: false,
   })
@@ -136,7 +152,8 @@ export function HomeStyleCreatorsSection(props: { className?: string }) {
         title={t`あなたの好みに近い作家`}
         description={t`いいねした作品の絵柄・よく描くものから、まだフォローしていない作家を選びました`}
         creators={matchedCreators}
-        link="/styles"
+        link={link}
+        isSensitive={isSensitive}
         isHomeHeading
       />
     )
@@ -147,7 +164,8 @@ export function HomeStyleCreatorsSection(props: { className?: string }) {
       title={t`絵柄で出会う作家`}
       description={t`お題に頼らず、自分の絵柄を続けている作家を日替わりで紹介`}
       creators={spotlight.data?.styleCreators ?? []}
-      link="/styles"
+      link={link}
+      isSensitive={isSensitive}
       isHomeHeading
       isLoading={spotlight.loading || matched.loading}
     />
@@ -155,8 +173,8 @@ export function HomeStyleCreatorsSection(props: { className?: string }) {
 }
 
 export const styleCreatorsQuery = graphql(
-  `query StyleCreators($style: String, $offset: Int!, $limit: Int!) {
-    styleCreators(style: $style, offset: $offset, limit: $limit) {
+  `query StyleCreators($style: String, $offset: Int!, $limit: Int!, $isSensitive: Boolean) {
+    styleCreators(style: $style, offset: $offset, limit: $limit, isSensitive: $isSensitive) {
       ...StyleCreator
     }
   }`,
@@ -164,8 +182,8 @@ export const styleCreatorsQuery = graphql(
 )
 
 export const matchedStyleCreatorsQuery = graphql(
-  `query MatchedStyleCreators($limit: Int!) {
-    matchedStyleCreators(limit: $limit) {
+  `query MatchedStyleCreators($limit: Int!, $isSensitive: Boolean) {
+    matchedStyleCreators(limit: $limit, isSensitive: $isSensitive) {
       ...StyleCreator
     }
   }`,
@@ -173,8 +191,8 @@ export const matchedStyleCreatorsQuery = graphql(
 )
 
 const similarStyleCreatorsQuery = graphql(
-  `query SimilarStyleCreators($userId: ID!, $limit: Int!) {
-    similarStyleCreators(userId: $userId, limit: $limit) {
+  `query SimilarStyleCreators($userId: ID!, $limit: Int!, $isSensitive: Boolean) {
+    similarStyleCreators(userId: $userId, limit: $limit, isSensitive: $isSensitive) {
       ...StyleCreator
     }
   }`,

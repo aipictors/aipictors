@@ -548,6 +548,15 @@ export const META: { [key: string]: MetaData } = {
     }),
     isIndex: true,
   },
+  STYLES_SENSITIVE: {
+    title: msg({ message: "絵柄・テイストでさがす（R18）", context: "meta" }),
+    description: msg({
+      message:
+        "18歳以上の方向けに、お題に頼らず自分の絵柄を続けているR18のAIイラストの作家を、テイスト別に日替わりで紹介します。",
+      context: "meta",
+    }),
+    isIndex: false,
+  },
   ARCHIVE_SENSITIVE: {
     title: msg({ message: "過去の名作（R18）", context: "meta" }),
     description: msg({

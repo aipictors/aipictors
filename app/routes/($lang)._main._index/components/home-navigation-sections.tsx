@@ -133,10 +133,10 @@ export function getHomeNavigationSections(
       key: "discover",
       title: msg`見つける`,
       items: [
-        // お題に参加しない・絵柄にこだわる作家への入口（R18 版のページは無いので全年齢のページへ）
+        // お題に参加しない・絵柄にこだわる作家への入口
         {
           key: "styles",
-          href: "/styles",
+          href: link("/styles"),
           label: msg`絵柄でさがす`,
           icon: PaletteIcon,
         },

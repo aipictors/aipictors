@@ -2491,7 +2491,7 @@ msgstr "पास खत्म होने की तारीख"
 #: app/routes/($lang)._main.notifications/components/notification-list-contents.tsx
 #: app/routes/($lang)._main.releases._index/route.tsx
 #: app/routes/($lang)._main.search/components/search-filter-bar.tsx
-#: app/routes/($lang)._main.styles._index/route.tsx
+#: app/routes/($lang)._main.styles._index/components/styles-page.tsx
 #: app/routes/($lang)._main.tags.$tag._index/components/tag-page-view.tsx
 #: app/routes/($lang)._main.themes.proposals._index/route.tsx
 #: app/routes/($lang).albums._index/route.tsx
@@ -9152,7 +9152,7 @@ msgid "コイン設定"
 msgstr "कॉइन सेटिंग्स"
 
 #: app/components/style-creators/style-creators-shelf.tsx
-#: app/routes/($lang)._main.styles._index/route.tsx
+#: app/routes/($lang)._main.styles._index/components/styles-page.tsx
 msgid "あなたの好みに近い作家"
 msgstr ""
 
@@ -9891,7 +9891,7 @@ msgstr "कॉपी करने में विफल।"
 msgid "生成例{0}"
 msgstr "उदाहरण {0}"
 
-#: app/routes/($lang)._main.styles._index/route.tsx
+#: app/routes/($lang)._main.styles._index/components/styles-page.tsx
 msgid "今日の作家"
 msgstr ""
 
@@ -10829,7 +10829,7 @@ msgstr " का लाभ है।"
 #: app/components/genre-works/genre-new-works.tsx
 #: app/routes/($lang)._main.posts.$post._index/components/ai-evaluation-display.tsx
 #: app/routes/($lang)._main.posts.$post._index/components/work-related-list.tsx
-#: app/routes/($lang)._main.styles._index/route.tsx
+#: app/routes/($lang)._main.styles._index/components/styles-page.tsx
 #: app/routes/($lang)._main.tags.$tag._index/components/tag-page-view.tsx
 #: app/routes/($lang)._main.users.$user._index/components/user-pickup-edit-dialog.tsx
 #: app/routes/($lang)._main.users.$user._index/components/user-profile-name-icon.tsx
@@ -13552,7 +13552,7 @@ msgstr "आपके बारे में"
 msgid "昨日"
 msgstr "कल"
 
-#: app/routes/($lang)._main.styles._index/route.tsx
+#: app/routes/($lang)._main.styles._index/components/styles-page.tsx
 msgid "このテイストの作家はまだいません"
 msgstr ""
 
@@ -14844,7 +14844,7 @@ msgstr "उनकी नई कृतियाँ अब आपकी फ़ॉ�
 #: app/components/responsive-pagination.tsx
 #: app/components/user-works/user-works-tab-layout.tsx
 #: app/routes/($lang)._main.models.$model/components/ai-model-works-pagination.tsx
-#: app/routes/($lang)._main.styles._index/route.tsx
+#: app/routes/($lang)._main.styles._index/components/styles-page.tsx
 #: app/routes/($lang)._main.tags.$tag._index/components/tag-page-view.tsx
 #: app/routes/($lang).events._index/route.tsx
 #: app/routes/($lang).events.user-events._index/route.tsx
@@ -16535,7 +16535,7 @@ msgid "建設的なフィードバック"
 msgstr "रचनात्मक फ़ीडबैक"
 
 #. placeholder {0}: i18n._(styleName)
-#: app/routes/($lang)._main.styles._index/route.tsx
+#: app/routes/($lang)._main.styles._index/components/styles-page.tsx
 msgid "{0}の作家"
 msgstr ""
 
@@ -17331,6 +17331,11 @@ msgstr "Aipictors इमेज जनरेशन"
 msgid "支払い方法は？"
 msgstr "भुगतान के तरीके क्या हैं?"
 
+#: app/config.ts
+msgctxt "meta"
+msgid "絵柄・テイストでさがす（R18）"
+msgstr ""
+
 #: app/components/user-models/user-model-recommended-settings-fields.tsx
 msgid "今の内容は Civitai の作例から自動で作りました。"
 msgstr "ये वैल्यू Civitai के उदाहरणों से अपने आप भर दी गई हैं।"
@@ -17612,6 +17617,11 @@ msgstr "यह एक पार्टनर विज्ञापन है। �
 #: app/routes/($lang)._main.posts.$post._index/components/work-tag-input.tsx
 msgid "タグを保存しました"
 msgstr "टैग सफलतापूर्वक सेव किए गए"
+
+#. placeholder {0}: i18n._(styleName)
+#: app/routes/($lang)._main.styles._index/components/styles-page.tsx
+msgid "{0}の作家（R18）"
+msgstr ""
 
 #: app/routes/($lang)._main.models.u.$id/components/user-model-detail.tsx
 msgid "その他（{sourceBaseModel}）"
@@ -23508,7 +23518,7 @@ msgid "受け取り予定・振込済み {0}円"
 msgstr "पेंडिंग · भुगतान किया गया {0} JPY"
 
 #: app/routes/($lang)._main._index/components/home-view-mode-toggles.tsx
-#: app/routes/($lang)._main.styles._index/route.tsx
+#: app/routes/($lang)._main.styles._index/components/styles-page.tsx
 #: app/routes/($lang)._main.users._index/components/user-search-list.tsx
 #: app/routes/($lang).generation._index/components/task-view/generation-task-list.tsx
 msgid "ページ"
@@ -23569,6 +23579,10 @@ msgstr "{date} की R18 दैनिक थीम और AI आर्ट"
 #: app/routes/($lang).generation._index/components/in-progress-generation-card.tsx
 msgid "準備中…"
 msgstr "तैयारी हो रही है…"
+
+#: app/routes/($lang)._main.styles._index/components/styles-page.tsx
+msgid "絵柄・テイストでさがす（R18）"
+msgstr ""
 
 #: app/routes/($lang).settings.muted.users/components/mute-setting.tsx
 msgid "ミュートしたユーザのコメントを表示する"
@@ -24610,7 +24624,7 @@ msgid "自分で書く（16 文字まで）"
 msgstr "खुद लिखें (16 अक्षर)"
 
 #: app/routes/($lang)._main.new.image/components/post-form-item-taste.tsx
-#: app/routes/($lang)._main.styles._index/route.tsx
+#: app/routes/($lang)._main.styles._index/components/styles-page.tsx
 msgid "テイスト"
 msgstr "टेस्ट"
 
@@ -26208,6 +26222,11 @@ msgstr "अभी कोई मॉडल नहीं है"
 msgid "条件に合う作品がありません"
 msgstr "इन फ़िल्टर से कोई कृति मेल नहीं खाती"
 
+#: app/config.ts
+msgctxt "meta"
+msgid "18歳以上の方向けに、お題に頼らず自分の絵柄を続けているR18のAIイラストの作家を、テイスト別に日替わりで紹介します。"
+msgstr ""
+
 #. placeholder {0}: proposal.inputTheme
 #: app/routes/($lang)._main.themes.proposals._index/components/theme-proposal-card.tsx
 msgid "今回は「{0}」は見送りになったよ。また素敵なお題を待ってるね。"
@@ -26632,7 +26651,7 @@ msgstr "कृपया थोड़ा रुकें।"
 msgid "{days} 日"
 msgstr "{days} दिन"
 
-#: app/routes/($lang)._main.styles._index/route.tsx
+#: app/routes/($lang)._main.styles._index/components/styles-page.tsx
 msgid "お題に頼らず、自分の絵柄やこだわりを続けている作家を日替わりで紹介しています。お題以外の作品の割合・絵柄の一貫性・よく付けるタグから選び、まだ知られていない作家ほど上に出やすくしています。"
 msgstr ""
 
@@ -29494,7 +29513,7 @@ msgid "生成トップ"
 msgstr "टॉप"
 
 #: app/components/style-creators/style-creators-shelf.tsx
-#: app/routes/($lang)._main.styles._index/route.tsx
+#: app/routes/($lang)._main.styles._index/components/styles-page.tsx
 msgid "いいねした作品の絵柄・よく描くものから、まだフォローしていない作家を選びました"
 msgstr ""
 
@@ -32414,7 +32433,7 @@ msgstr "यह कमीशन समाप्त हो गया है"
 msgid "通常生成"
 msgstr "सामान्य"
 
-#: app/routes/($lang)._main.styles._index/route.tsx
+#: app/routes/($lang)._main.styles._index/components/styles-page.tsx
 msgid "絵柄・テイストでさがす"
 msgstr ""
 

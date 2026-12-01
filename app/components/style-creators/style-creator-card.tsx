@@ -7,6 +7,10 @@ import { useContentText } from "~/hooks/use-content-text"
 import { Link } from "~/lib/app/locale-router"
 import { cn } from "~/lib/utils"
 import { toResizedImageUrl } from "~/utils/resized-image-url"
+import {
+  isFeaturableSensitiveWork,
+  isSuggestableSensitiveTag,
+} from "~/utils/sensitive-tag-filter"
 import { toIconImageUrl } from "~/utils/with-icon-url-fallback"
 
 export const StyleCreatorFragment = graphql(
@@ -30,14 +34,39 @@ export const StyleCreatorFragment = graphql(
       titleTranslations { locale text }
       sourceLocale
       smallThumbnailImageURL
+      tagNames
     }
   }`,
 )
 
 export type StyleCreatorItem = FragmentOf<typeof StyleCreatorFragment>
 
+/**
+ * R18 の一覧に出す形にする: 見本からガイドラインに触れそうなタグの作品を外し（R18 トップと同じ基準）、
+ * タグもおすすめできるものだけにする。見本が残らない作家は出さない
+ */
+export const toDisplayStyleCreators = (
+  creators: StyleCreatorItem[],
+  isSensitive: boolean | undefined,
+): StyleCreatorItem[] => {
+  if (!isSensitive) return creators
+  return creators.flatMap((creator) => {
+    const works = creator.works.filter(isFeaturableSensitiveWork)
+    if (works.length === 0) return []
+    return [
+      {
+        ...creator,
+        works,
+        topTags: creator.topTags.filter(isSuggestableSensitiveTag),
+      },
+    ]
+  })
+}
+
 type Props = {
   creator: StyleCreatorItem
+  /** R18 の一覧（作家・タグ・テイストのリンクを /r に） */
+  isSensitive?: boolean
   /** 横に流す一覧の中で使う（幅を固定する） */
   isCompact?: boolean
   className?: string
@@ -51,8 +80,12 @@ export function StyleCreatorCard(props: Props) {
   const text = useContentText()
   const creator = readFragment(StyleCreatorFragment, props.creator)
   const user = creator.user
-  const userPath = `/users/${encodeURIComponent(user.login)}`
+  const prefix = props.isSensitive ? "/r" : ""
+  const userPath = `${prefix}/users/${encodeURIComponent(user.login)}`
   const themePercent = Math.round(creator.themeRatio * 100)
+  // 2 列で並べるので、4 枚・2 枚・1 枚のどれかにそろえる
+  const shownWorkCount =
+    creator.works.length >= 4 ? 4 : creator.works.length >= 2 ? 2 : 1
 
   return (
     <article
@@ -68,7 +101,7 @@ export function StyleCreatorCard(props: Props) {
         tabIndex={-1}
         aria-hidden
       >
-        {creator.works.slice(0, 4).map((work) => (
+        {creator.works.slice(0, shownWorkCount).map((work) => (
           <img
             key={work.id}
             src={toResizedImageUrl(work.smallThumbnailImageURL, 320)}
@@ -78,7 +111,7 @@ export function StyleCreatorCard(props: Props) {
             className={cn(
               "aspect-square w-full bg-muted object-cover",
               // 1 枚だけのときは大きく
-              creator.works.length === 1 && "col-span-2 aspect-[2/1]",
+              shownWorkCount === 1 && "col-span-2 aspect-[2/1]",
             )}
           />
         ))}
@@ -118,7 +151,7 @@ export function StyleCreatorCard(props: Props) {
             return (
               <li key={id}>
                 <Link
-                  to={`/styles?style=${encodeURIComponent(id)}`}
+                  to={`${prefix}/styles?style=${encodeURIComponent(id)}`}
                   className="block rounded-full bg-primary/10 px-2 py-0.5 font-medium text-[11px] text-primary hover:bg-primary/20"
                 >
                   {i18n._(name)}
@@ -129,7 +162,7 @@ export function StyleCreatorCard(props: Props) {
           {creator.topTags.slice(0, 3).map((tag) => (
             <li key={tag} className="min-w-0">
               <Link
-                to={`/tags/${encodeURIComponent(tag)}`}
+                to={`${prefix}/tags/${encodeURIComponent(tag)}`}
                 className="block max-w-32 truncate rounded-full bg-muted px-2 py-0.5 text-[11px] text-muted-foreground hover:text-foreground"
               >
                 #{tag}

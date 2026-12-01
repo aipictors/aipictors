@@ -33,6 +33,7 @@ describe("toR18Path", () => {
     expect(toR18Path("/")).toBe("/r?tab=new")
     expect(toR18Path("/home")).toBe("/r/home")
     expect(toR18Path("/archive", "?year=2024")).toBe("/r/archive?year=2024")
+    expect(toR18Path("/styles", "?style=real")).toBe("/r/styles?style=real")
     expect(toR18Path("/follow-user-works")).toBe("/r?tab=follow-user")
     expect(toR18Path("/en")).toBe("/en/r?tab=new")
   })
@@ -93,6 +94,7 @@ describe("toR18FallbackPath", () => {
       "/r",
       "/r/home",
       "/r/archive",
+      "/r/styles",
       "/r/search",
       "/r/tags",
       "/r/tags/猫",
