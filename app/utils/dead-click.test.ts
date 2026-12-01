@@ -3,6 +3,7 @@ import {
   buildDeadClickExtra,
   deadClickSelector,
   isDeadClickSampledSession,
+  isEffectMutation,
 } from "~/utils/dead-click"
 
 type FakeElement = {
@@ -74,5 +75,102 @@ describe("isDeadClickSampledSession", () => {
     }
     expect(count).toBeGreaterThan(120)
     expect(count).toBeLessThan(280)
+  })
+})
+
+describe("isEffectMutation", () => {
+  type FakeNode = {
+    nodeType: number
+    nodeName: string
+    textContent?: string
+    parentElement: FakeNode | null
+    inThirdParty?: boolean
+    contains: (other: FakeNode) => boolean
+    closest: (selector: string) => FakeNode | null
+  }
+  const node = (
+    nodeName: string,
+    parent: FakeNode | null,
+    options: { text?: string; inThirdParty?: boolean } = {},
+  ): FakeNode => {
+    const self: FakeNode = {
+      nodeType: nodeName === "#text" ? 3 : 1,
+      nodeName,
+      textContent: options.text,
+      parentElement: parent,
+      inThirdParty: options.inThirdParty,
+      contains: (other) => {
+        for (let n: FakeNode | null = other; n; n = n.parentElement) {
+          if (n === self) return true
+        }
+        return false
+      },
+      closest: () =>
+        options.inThirdParty || parent?.inThirdParty ? self : null,
+    }
+    return self
+  }
+  const html = node("HTML", null)
+  const head = node("HEAD", html)
+  const body = node("BODY", html)
+  const main = node("DIV", body)
+  const clicked = node("P", main)
+  const carousel = node("DIV", body)
+  const ad = node("INS", body, { inThirdParty: true })
+  const asNode = (n: FakeNode) => n as unknown as Node
+  const check = (record: Record<string, unknown>) =>
+    isEffectMutation(
+      record as unknown as Parameters<typeof isEffectMutation>[0],
+      asNode(clicked),
+      asNode(body),
+    )
+
+  test("head・html 直下・広告の中の変化は数えない", () => {
+    expect(
+      check({
+        type: "childList",
+        target: head,
+        addedNodes: [node("SCRIPT", null)],
+      }),
+    ).toBe(false)
+    expect(
+      check({
+        type: "childList",
+        target: html,
+        addedNodes: [node("DIV", null)],
+      }),
+    ).toBe(false)
+    expect(
+      check({ type: "attributes", target: ad, attributeName: "class" }),
+    ).toBe(false)
+  })
+
+  test("body の中に script・iframe を足しただけ・空白の文字だけなら数えない", () => {
+    expect(
+      check({
+        type: "childList",
+        target: body,
+        addedNodes: [node("SCRIPT", null), node("#text", null, { text: " " })],
+      }),
+    ).toBe(false)
+    expect(
+      check({
+        type: "childList",
+        target: body,
+        addedNodes: [node("DIV", null)],
+      }),
+    ).toBe(true)
+  })
+
+  test("style だけの変化は押した所と関係のある要素のときだけ数える", () => {
+    expect(
+      check({ type: "attributes", target: carousel, attributeName: "style" }),
+    ).toBe(false)
+    expect(
+      check({ type: "attributes", target: main, attributeName: "style" }),
+    ).toBe(true)
+    expect(
+      check({ type: "attributes", target: carousel, attributeName: "class" }),
+    ).toBe(true)
   })
 })
