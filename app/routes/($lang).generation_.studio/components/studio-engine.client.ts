@@ -1747,7 +1747,15 @@ export const createStudioEngine = (
   const raycaster = new Raycaster()
   const pointers = new Map<number, { x: number; y: number }>()
   let drag:
-    | { kind: "orbit"; x: number; y: number; startX: number; startY: number }
+    | {
+        kind: "orbit"
+        x: number
+        y: number
+        startX: number
+        startY: number
+        /** 未選択のとき、動かさずに離したらこの物を選ぶ */
+        pendingSelectId?: string
+      }
     | { kind: "pan"; x: number; y: number }
     | {
         kind: "move"
@@ -1800,7 +1808,7 @@ export const createStudioEngine = (
    * 2) 当たらなかったとき（細い手足の間・ポーズで形がずれたとき・小さい物）は、
    *    骨格・箱を画面に映した範囲（まわりに余白を足した）に入ったもの
    */
-  const pickLayers = (clientX: number, clientY: number) => {
+  const pickLayers = (clientX: number, clientY: number, isTap = false) => {
     const ids: string[] = []
     raycaster.setFromCamera(toNdc(clientX, clientY), camera)
     const selectable = [...entries.values()].filter(
@@ -1821,7 +1829,8 @@ export const createStudioEngine = (
     const rect = renderer.domElement.getBoundingClientRect()
     const px = clientX - rect.left
     const py = clientY - rect.top
-    const pad = 20
+    // クリック時は余白を狭めて、何もない所のクリックを奪わない
+    const pad = isTap ? 6 : 20
     const box = new Box3()
     const near: { id: string; area: number }[] = []
     for (const entry of selectable) {
@@ -1846,7 +1855,7 @@ export const createStudioEngine = (
       }
       if (isBehind) continue
       // 人物は体全体の箱、物も小さければ当たりを大きめにする
-      const extra = entry.skeleton !== null ? pad : Math.max(pad, 28)
+      const extra = entry.skeleton !== null ? pad : Math.max(pad, isTap ? 8 : 28)
       if (
         px >= minX - extra &&
         px <= maxX + extra &&
@@ -2134,9 +2143,25 @@ export const createStudioEngine = (
         }
         return
       }
-      const candidates = pickLayers(event.clientX, event.clientY)
+      const candidates = pickLayers(event.clientX, event.clientY, true)
       const id = candidates[0] ?? null
       const entry = id === null ? undefined : entries.get(id)
+      if (
+        id !== null &&
+        entry !== undefined &&
+        (current?.selectedId ?? null) === null
+      ) {
+        // 未選択のときは、ドラッグならカメラ回転、動かさずに離したら選択
+        drag = {
+          kind: "orbit",
+          x: event.clientX,
+          y: event.clientY,
+          startX: event.clientX,
+          startY: event.clientY,
+          pendingSelectId: id,
+        }
+        return
+      }
       if (id !== null && entry !== undefined) {
         const wasSelected = current?.selectedId === id
         callbacks.onSelect(id)
@@ -2329,13 +2354,14 @@ export const createStudioEngine = (
       callbacks.onSelectJoint(ended.id, ended.joint)
       callbacks.onTapHandle?.(ended.id, ended.joint)
     }
-    // 何もない所を軽く押しただけなら、選択を外す
+    // 何もない所を軽く押しただけなら選択を外す（未選択で物を軽く押したなら選ぶ）
     if (
       ended?.kind === "orbit" &&
       pointers.size === 0 &&
+      event.type === "pointerup" &&
       Math.hypot(event.clientX - ended.startX, event.clientY - ended.startY) < 6
     ) {
-      callbacks.onSelect(null)
+      callbacks.onSelect(ended.pendingSelectId ?? null)
     }
     if (pointers.size === 0) {
       drag = null

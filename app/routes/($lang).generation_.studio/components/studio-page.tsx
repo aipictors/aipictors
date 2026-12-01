@@ -984,6 +984,10 @@ function StudioWorkspace() {
       ) {
         return
       }
+      if (event.key === "Escape" && selected) {
+        select(null)
+        return
+      }
       const isMod = event.metaKey || event.ctrlKey
       if (isMod && event.key.toLowerCase() === "z") {
         event.preventDefault()
