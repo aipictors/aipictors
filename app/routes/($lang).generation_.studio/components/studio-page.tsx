@@ -1221,7 +1221,8 @@ function StudioWorkspace() {
       return
     }
     setPendingSubmit(null)
-    const timer = window.setTimeout(() => {
+    // setPendingSubmit(null) で再描画されても、このタイマーは止めない（止めると生成が始まらず、ボタンが押せないままになる）
+    window.setTimeout(() => {
       setIsGenerating(false)
       const button = submitTarget?.querySelector<HTMLButtonElement>("button")
       if (!button) {
@@ -1233,15 +1234,30 @@ function StudioWorkspace() {
         return
       }
       button.click()
-      if (authContext.isLoggedIn) setRequestedAt(Date.now())
+      if (authContext.isLoggedIn) {
+        setRequestedAt(Date.now())
+        toast(t`生成を始めます`, {
+          action: { label: t`履歴を見る`, onClick: () => setIsHistoryOpen(true) },
+        })
+      }
     }, 50)
-    return () => window.clearTimeout(timer)
   }, [
     pendingSubmit,
     context.config.promptText,
     context.config.controlNetImageBase64,
     submitTarget,
   ])
+
+  // 設定が反映されないまま 5 秒たったら、押せない状態に戻して知らせる
+  useEffect(() => {
+    if (pendingSubmit === null) return
+    const timer = window.setTimeout(() => {
+      setPendingSubmit(null)
+      setIsGenerating(false)
+      toast(t`生成の準備ができませんでした。もう一度お試しください。`)
+    }, 5000)
+    return () => window.clearTimeout(timer)
+  }, [pendingSubmit])
 
   // ---------- おまかせ ----------
 
@@ -1764,7 +1780,10 @@ function StudioWorkspace() {
           </button>
         </div>
       )}
-      <StudioProgressBadge status={generationStatus} />
+      <StudioProgressBadge
+        status={generationStatus}
+        onOpen={() => setIsHistoryOpen(true)}
+      />
       <StudioResultCard
         finishedAt={generationStatus.finishedAt}
         onOpenHistory={() => setIsHistoryOpen(true)}
