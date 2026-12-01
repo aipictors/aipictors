@@ -165,12 +165,12 @@ export const meta: MetaFunction<typeof loader> = (props) => {
             { generation: props.data.generation, detail: props.data.detail },
             props.params.lang,
           )
-      : []),
-        ]
       : [
+          {
             title: getLinguiI18nForLang(props.params.lang)._(
               msg({ message: "モデル作品一覧", context: "meta" }),
-            ),,
+            ),
+          },
         ]
   }
 
