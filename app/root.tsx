@@ -55,6 +55,10 @@ import styles from "~/tailwind.css?url"
 import { checkLocaleRedirect } from "~/utils/check-locale-redirect"
 import { CHUNK_RELOAD_SCRIPT } from "~/utils/chunk-reload-script"
 import { isSampledSession, noteClsRoute } from "~/utils/cls-attribution"
+import {
+  isDeadClickSampledSession,
+  startDeadClickObserver,
+} from "~/utils/dead-click"
 import { stashDroppedImageFiles } from "~/utils/dropped-image-files"
 import { currentSessionId, logPageView, startEventLog } from "~/utils/event-log"
 import { isInsideFileDropZone } from "~/utils/file-drop-zone"
@@ -979,6 +983,13 @@ function PageViewTracker(): null {
           .then((mod) => mod.startClsObserver())
           .catch(() => {})
       })
+    }
+    // 押しても何も起きなかったクリック（dead_click）の記録。間引きで選ばれたセッションだけ
+    if (
+      navigator.webdriver !== true &&
+      isDeadClickSampledSession(currentSessionId())
+    ) {
+      runAfterLoadIdle(startDeadClickObserver)
     }
   }, [])
 

@@ -51,3 +51,30 @@ test("古いものと、もう画面にないものは押し直さない", () =>
   expect(replayPendingClick(2000)).toBe(false)
   expect(removed.count).toBe(0)
 })
+
+test("data-replay-click の要素は mousedown・mouseup・click の順に起こす", () => {
+  const events: string[] = []
+  const OriginalMouseEvent = globalThis.MouseEvent
+  ;(globalThis as unknown as { MouseEvent: unknown }).MouseEvent = class {
+    type: string
+    constructor(type: string) {
+      this.type = type
+    }
+  }
+  const image = {
+    isConnected: true,
+    dataset: { replayClick: "" },
+    dispatchEvent(event: { type: string }) {
+      events.push(event.type)
+      return true
+    },
+    click() {
+      events.push("click")
+    },
+  }
+  testWindow.__aipictorsPendingClick = { el: image, at: 1000 }
+  expect(replayPendingClick(2000)).toBe(true)
+  expect(events).toEqual(["mousedown", "mouseup", "click"])
+  ;(globalThis as unknown as { MouseEvent: unknown }).MouseEvent =
+    OriginalMouseEvent
+})

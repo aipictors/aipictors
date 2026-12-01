@@ -1,6 +1,5 @@
 import { plural } from "@lingui/core/macro"
 import { useLingui } from "@lingui/react/macro"
-import { toLocalizedErrorMessage } from "~/utils/localized-error-message"
 import {
   ImageIcon,
   Loader2Icon,
@@ -50,6 +49,7 @@ import {
   type PNGInfo,
 } from "~/utils/get-extract-info-from-png"
 import { getImageItemsSizeText } from "~/utils/image-items-size-text"
+import { toLocalizedErrorMessage } from "~/utils/localized-error-message"
 import { notifyRejectedFiles } from "~/utils/notify-rejected-files"
 import { toPostImageDataUrl } from "~/utils/to-post-image-data-url"
 import {
@@ -486,9 +486,21 @@ export function PostImageFormUploader(props: Props) {
     <div className="space-y-4">
       {!hasActiveSelection && (
         <div
-          {...getRootProps()}
+          {...getRootProps({
+            // 枠のボタン以外の所を押しても画像を選べるようにする（「ここにドロップ」の枠を押しても
+            // 何も起きず、Clarity の「反応しないクリック」がこのページで最も多かった）
+            onClick: (event) => {
+              if (
+                event.target instanceof Element &&
+                event.target.closest("button")
+              ) {
+                return
+              }
+              openImagePicker()
+            },
+          })}
           className={cn(
-            "rounded-2xl border-2 border-dashed bg-muted/40 p-5 text-center transition-colors md:p-8",
+            "cursor-pointer rounded-2xl border-2 border-dashed bg-muted/40 p-5 text-center transition-colors md:p-8",
             isDragActive && "border-primary bg-primary/5",
           )}
         >
