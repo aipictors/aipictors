@@ -371,6 +371,23 @@ if CONFIG.get("grooveVoxel", 0) > 0:
     for _ in range(int(CONFIG.get("grooveSmooth", 20))):
         P = smooth_field(P, 1, keep=0.5, mask=g)
         P = P + (smooth_field(P, 1, keep=0.5, mask=g) - P) * (-1.04)
+    # 溝の底の折り返った三角形（周りと法線が逆）の点は、周りの点の平均へ（形を残すならしでは折り返しが残る）
+    tri = np.array([tuple(f.vertices) for f in mesh.polygons if len(f.vertices) == 3])
+    for _ in range(3):
+        fn = np.cross(P[tri[:, 1]] - P[tri[:, 0]], P[tri[:, 2]] - P[tri[:, 0]])
+        vn = np.zeros_like(P)
+        for k in range(3):
+            np.add.at(vn, tri[:, k], fn)
+        vn /= np.maximum(np.linalg.norm(vn, axis=1, keepdims=True), 1e-12)
+        fu = fn / np.maximum(np.linalg.norm(fn, axis=1, keepdims=True), 1e-12)
+        bad_f = np.zeros(len(tri), bool)
+        for k in range(3):
+            bad_f |= (fu * vn[tri[:, k]]).sum(1) < 0.5
+        bad = np.zeros(n_v)
+        bad[tri[bad_f].ravel()] = 1
+        bad = np.clip(smooth_field(bad[:, None], 2, keep=0.0)[:, 0] * 3, 0, 1) * (g > 0.05)
+        P = smooth_field(P, 6, keep=0.0, mask=bad)
+    print("BUILD groove folds", int(bad_f.sum()))
     bpy.data.objects.remove(tobj, do_unlink=True)
     bpy.data.meshes.remove(tmp)
     print("BUILD groove", int((g > 0.5).sum()), "max", round(float(dist[fine < 0.5].max()) * 1000, 1), "mm")

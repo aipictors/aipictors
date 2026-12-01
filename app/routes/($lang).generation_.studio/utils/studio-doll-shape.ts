@@ -26,7 +26,7 @@ export const studioDollUrls = {
   "doll-male":
     "https://assets.aipictors.com/generation/studio/characters/studio-doll-v3-male.glb",
   "doll-semi":
-    "https://assets.aipictors.com/generation/studio/characters/studio-doll-v3-semi.glb",
+    "https://assets.aipictors.com/generation/studio/characters/studio-doll-v3b-semi.glb",
   "doll-chibi":
     "https://assets.aipictors.com/generation/studio/characters/studio-doll-v3-chibi.glb",
 } as const
