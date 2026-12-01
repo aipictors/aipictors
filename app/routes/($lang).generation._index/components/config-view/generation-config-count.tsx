@@ -36,7 +36,7 @@ export function GenerationConfigCount(props: Props) {
   const { t } = useLingui()
 
   return (
-    <section className="space-y-2">
+    <section className="space-y-2" data-generation-perk="repeat">
       <ConfigSectionHeader
         title={t`続けて生成する回数（予約生成）`}
         tooltip={

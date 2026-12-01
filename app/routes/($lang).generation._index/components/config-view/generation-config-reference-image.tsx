@@ -11,6 +11,7 @@ import {
 import { Scene3dButton } from "~/routes/($lang).generation._index/components/scene-3d/scene-3d-button"
 import { useGenerationContext } from "~/routes/($lang).generation._index/hooks/use-generation-context"
 import { useUserModelSelection } from "~/routes/($lang).generation._index/hooks/use-user-model-selection"
+import { useGenerationPerkFocus } from "~/routes/($lang).generation._index/utils/generation-perk-focus"
 import { findControlNetUnsupportedLabel } from "~/routes/($lang).generation._index/utils/controlnet-support"
 import { toDitCheckModelName } from "~/routes/($lang).generation._index/utils/dit-models"
 
@@ -57,6 +58,13 @@ export function GenerationConfigReferenceImage() {
       setMode("i2i")
     }
   }, [hasControlNetImage, hasI2iImage, mode, controlNetUnsupportedLabel])
+
+  // 決済のあとの「画像から生成を試す」から来たときは、画像を選ぶ欄を開いておく（generation-perk-from-url.tsx）
+  const focusedPerk = useGenerationPerkFocus()
+  useEffect(() => {
+    if (focusedPerk !== "i2i") return
+    if (mode === "none") setMode("i2i")
+  }, [focusedPerk])
 
   const clearI2i = () => {
     context.changeI2iImageBase64("")
@@ -146,7 +154,7 @@ export function GenerationConfigReferenceImage() {
   const selectedOption = options.find((option) => option.value === shownMode)
 
   return (
-    <section className="flex flex-col gap-y-2">
+    <section className="flex flex-col gap-y-2" data-generation-perk="i2i">
       <ConfigSectionHeader
         title={t`参照画像`}
         tooltip={t`『画像から生成』と『ControlNet』はどちらか一方のみ選べます。切り替えると反対側の設定は解除されます。「3Dで構図」では人形とカメラでポーズやアングルを決められ、背景の絵との合成では両方を一緒に使います。`}

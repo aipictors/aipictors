@@ -1635,6 +1635,10 @@ msgstr "Đăng {0} · Giải thưởng {1}"
 msgid "使用回数"
 msgstr "Số lần sử dụng"
 
+#: app/routes/($lang).generation._index/components/generation-perk-from-url.tsx
+msgid "選んでいたモデルのまま生成できます。"
+msgstr "Giờ bạn có thể tạo bằng mô hình đã chọn."
+
 #: app/routes/($lang).generation._index/utils/controlnet-methods.ts
 msgid "線画（くっきり）"
 msgstr "Nét vẽ (rõ ràng)"
@@ -5913,6 +5917,10 @@ msgstr "{count} tranh minh họa AI dành cho người từ 18 tuổi được �
 msgid "{customGenerationSizeMin}〜{customGenerationSizeMax} の範囲で指定してください（8 の倍数にそろえます）。今のサイズは約 {0} メガピクセルです。"
 msgstr "Vui lòng chỉ định trong khoảng {customGenerationSizeMin} đến {customGenerationSizeMax} (làm tròn đến bội số của 8). Kích thước hiện tại khoảng {0} megapixel."
 
+#: app/routes/($lang).generation._index/components/generation-perk-from-url.tsx
+msgid "1回の生成で4枚まとめて作る設定にしました。"
+msgstr "Đã đặt tạo 4 ảnh mỗi lần."
+
 #: app/config.ts
 msgctxt "meta"
 msgid "AI評価週間ランキング"
@@ -8265,6 +8273,10 @@ msgstr "Lọc lịch sử"
 msgid "Seed {0}〜{1} で{2}枚作ります（1枚目は今のSeedと同じ絵）"
 msgstr "Tạo {2} ảnh bằng Seed {0}-{1} (ảnh đầu tiên dùng Seed hiện tại)"
 
+#: app/components/trial-terms.tsx
+msgid "はじめての方が対象・"
+msgstr "Chỉ dành cho thành viên mới · "
+
 #: app/components/seo-hubs/seo-hub-view.tsx
 msgid "この呪文で生成"
 msgstr "Tạo bằng prompt này"
@@ -8659,6 +8671,10 @@ msgstr "Tác phẩm đã đăng"
 #: app/routes/($lang).my._index/components/works-list-container.tsx
 msgid "作品を読み込めませんでした"
 msgstr "Không thể tải tác phẩm"
+
+#: app/routes/($lang)._main.plus.success/route.tsx
+msgid "画像から生成を続ける"
+msgstr "Tiếp tục tạo từ ảnh"
 
 #: app/lib/requests-api.ts
 msgid "最低コインより少ない金額です"
@@ -10357,8 +10373,8 @@ msgid "{prepaidPlan}の1年パスを先払いで買う（{prepaidPrice}・自動
 msgstr "Mua trước gói {prepaidPlan} 1 năm ({prepaidPrice}, không tự động gia hạn)"
 
 #: app/components/trial-terms.tsx
-msgid "7日間無料、その後 ¥480/月（税込）{usd}で自動更新。お試し中に解約すれば料金はかかりません。カードの登録が必要です。"
-msgstr "Miễn phí 7 ngày, sau đó tự động gia hạn với giá ¥480/tháng (đã bao gồm thuế) {usd}. Hủy trong thời gian dùng thử sẽ không bị tính phí. Cần thêm thẻ thanh toán."
+#~ msgid "7日間無料、その後 ¥480/月（税込）{usd}で自動更新。お試し中に解約すれば料金はかかりません。カードの登録が必要です。"
+#~ msgstr "Miễn phí 7 ngày, sau đó tự động gia hạn với giá ¥480/tháng (đã bao gồm thuế) {usd}. Hủy trong thời gian dùng thử sẽ không bị tính phí. Cần thêm thẻ thanh toán."
 
 #: app/utils/theme-meta.ts
 msgctxt "meta"
@@ -10853,6 +10869,10 @@ msgstr "Điều kiện bảng xếp hạng"
 msgid "まぶしい海辺"
 msgstr "Bãi biển rực nắng"
 
+#: app/components/trial-terms.tsx
+msgid "お試し中に解約すれば請求なし"
+msgstr "Không bị tính phí nếu hủy trong thời gian dùng thử"
+
 #: app/routes/($lang)._main.new.image/components/content-type-selector.tsx
 msgid "標準的な説明文"
 msgstr "Mô tả tiêu chuẩn"
@@ -10998,6 +11018,10 @@ msgstr "Nếu hết hạn mà không có đề xuất nào, toàn bộ phần th
 #: app/routes/($lang).app.support/route.tsx
 msgid "お問い合わせはこちらまで"
 msgstr "Liên hệ với chúng tôi tại đây"
+
+#: app/routes/($lang).generation._index/components/generation-perk-from-url.tsx
+msgid "選んでいた画像のまま「画像から生成」できます。"
+msgstr "Giờ bạn có thể tạo từ ảnh đã chọn."
 
 #: app/routes/($lang)._main.stickers._index/components/sticker-text-controls.tsx
 msgid "追加時太さ（{newTextFontWeight}）"
@@ -12760,6 +12784,10 @@ msgstr "Không khung"
 #: app/components/pictor-run/pictor-run-chat.tsx
 msgid "背景を変える: {0}"
 msgstr "Đổi nền: {0}"
+
+#: app/routes/($lang).generation._index/components/generation-perk-from-url.tsx
+msgid "2048×2048 より大きいサイズも選べます。「比率」の指定から変えられます。"
+msgstr "Giờ có thể chọn kích thước lớn hơn 2048×2048. Đổi trong mục Tùy chỉnh ở “Tỷ lệ”."
 
 #: app/components/genre-works/genre-works-config.ts
 msgid "画像生成ページでアニメ系のモデルを選び、作りたい内容をプロンプトに書いて生成します。公開されている作品のプロンプトを参考にすると近い絵柄を狙いやすくなります。"
@@ -17021,6 +17049,10 @@ msgstr "Tùy chọn hiển thị khác"
 msgid "続きから書く"
 msgstr "Viết tiếp"
 
+#: app/components/trial-terms.tsx
+msgid "カードの登録が必要です（今日は請求されません）。{days}日後から ¥{price}/月（税込）{usd}で自動更新。解約はプランのページからいつでもできます。"
+msgstr "Cần đăng ký thẻ (hôm nay không bị tính phí). Sau {days} ngày ¥{price}/tháng (đã gồm thuế) {usd}, tự động gia hạn. Có thể hủy bất cứ lúc nào ở trang gói."
+
 #: app/components/login-dialog-content.tsx
 msgid "メールアドレスを正しく入力してください。"
 msgstr "Vui lòng nhập địa chỉ email hợp lệ."
@@ -17780,6 +17812,10 @@ msgstr "Bạn có thể đặt hàng bằng xu từ gói của nhà sáng tạo 
 msgid "ガチャ好き"
 msgstr "Fan gacha"
 
+#: app/routes/($lang).generation._index/components/generation-perk-from-url.tsx
+msgid "プランが使えるようになりました"
+msgstr "Gói của bạn đã có thể sử dụng"
+
 #: app/routes/($lang)._main.plus.success/route.tsx
 msgid "Aipictors+ へのご登録ありがとうございます。プランはもう使えます。"
 msgstr "Cảm ơn bạn đã đăng ký Aipictors+. Gói hiện đã có thể sử dụng."
@@ -18268,6 +18304,10 @@ msgstr "{0} xu - ¥{1}"
 #: app/routes/($lang).generation.demonstration/components/prompt-view/generation-demo-prompt-view.tsx
 msgid "生成したいイラストの要素をキーワードから選んでください。"
 msgstr "Vui lòng chọn từ khóa làm các thành phần cho hình ảnh bạn muốn tạo."
+
+#: app/components/trial-terms.tsx
+msgid "カードの登録が必要（今日は請求なし）・{days}日後から ¥{price}/月（税込）{usd}で自動更新"
+msgstr "Cần thêm thẻ, hôm nay không bị tính phí · sau {days} ngày ¥{price}/tháng (đã gồm thuế) {usd}, tự động gia hạn"
 
 #: app/components/drag/sortable-item.tsx
 msgid "この画像を差し替える"
@@ -19011,6 +19051,10 @@ msgstr "Quan điểm của ban quản trị về sáng tác phái sinh và kiế
 msgid "「{keyword}」はセンシティブなキーワードとして検出されました。"
 msgstr "\"{keyword}\" đã bị phát hiện là từ khóa nội dung nhạy cảm."
 
+#: app/routes/($lang)._main.plus.success/route.tsx
+msgid "4枚まとめて生成する"
+msgstr "Tạo 4 ảnh cùng lúc"
+
 #: app/components/user-models/user-model-metadata-fields.tsx
 msgid "サムネイル・サンプル画像"
 msgstr "Hình thu nhỏ / hình ảnh mẫu"
@@ -19054,6 +19098,10 @@ msgstr "Thông báo Push"
 #: app/routes/($lang).settings.account.withdrawal/components/account-leave-flow.tsx
 msgid "アカウント情報を削除し、作品は非公開になります。元には戻せません。"
 msgstr "Thông tin tài khoản của bạn sẽ bị xóa và tác phẩm trở thành riêng tư. Không thể hoàn tác."
+
+#: app/components/trial-terms.tsx
+msgid "今日のお支払いは ¥0"
+msgstr "Hôm nay thanh toán ¥0"
 
 #: app/routes/($lang)._main.stickers._index/components/sticker-mobile-panel.tsx
 msgid "文字"
@@ -23341,6 +23389,10 @@ msgstr "Xóa đặt lịch"
 msgid "生成情報は非公開状態です、ご自身のみ閲覧可能です"
 msgstr "Thông tin tạo ở trạng thái riêng tư, chỉ bạn mới có thể xem."
 
+#: app/routes/($lang).generation._index/components/generation-perk-from-url.tsx
+msgid "続けて生成する回数を選べます。生成中に次の生成も始められます。"
+msgstr "Bạn có thể chọn số lần tạo liên tiếp và bắt đầu lần tiếp theo khi đang tạo."
+
 #: app/lib/achievements/achievement-ui.ts
 msgid "ブックマークする"
 msgstr "Đánh dấu trang"
@@ -23484,6 +23536,10 @@ msgstr "Phần thưởng là đồ trang trí (khung ảnh đại diện, khung 
 #: app/routes/($lang).settings.discord/components/discord-link-page.tsx
 msgid "ニックネームは変更しません。バッジは Aipictors のサーバーの中で表示されます。"
 msgstr "Biệt danh của bạn giữ nguyên. Huy hiệu sẽ hiển thị trong máy chủ Aipictors."
+
+#: app/routes/($lang)._main.plus.success/route.tsx
+msgid "選んでいたモデルで生成する"
+msgstr "Tạo bằng mô hình đã chọn"
 
 #: app/routes/($lang).requests.open.$id/route.tsx
 msgctxt "Why are you reporting this?"
@@ -32743,6 +32799,10 @@ msgctxt "meta"
 msgid "You can configure your color settings"
 msgstr "Bạn có thể tùy chỉnh cài đặt màu sắc"
 
+#: app/routes/($lang)._main.plus.success/route.tsx
+msgid "大きいサイズで生成する"
+msgstr "Tạo ở kích thước lớn"
+
 #: app/components/login-dialog-content.tsx
 msgid "もう一度送る"
 msgstr "Gửi lại"
@@ -33098,6 +33158,10 @@ msgstr "Chọn lý do"
 msgctxt "Are you sure you want to delete this post?"
 msgid "本当にこの作品を削除しますか？"
 msgstr "Bạn có chắc chắn muốn xóa tác phẩm này không?"
+
+#: app/routes/($lang)._main.plus.success/route.tsx
+msgid "続けて生成する"
+msgstr "Tạo liên tiếp"
 
 #: app/routes/($lang)._main.pictor-chan.license/route.tsx
 msgid "Aipictorsの公式マスコット「ぴくたーちゃん」の3Dモデルを、個人・法人、商用・非商用を問わず無償で使える「ぴくたーちゃんライセンス」の全文です。"
@@ -33668,6 +33732,10 @@ msgstr "• Bạn có thể tự do sử dụng cho cả mục đích thương m
 #: app/routes/($lang).settings.points/utils/coin-ledger.ts
 msgid "推してもらった"
 msgstr "Nhận ủng hộ"
+
+#: app/routes/($lang).generation._index/components/generation-perk-from-url.tsx
+msgid "「画像から生成」を開きました。もとにする画像を選んで生成できます。"
+msgstr "Đã mở “Tạo từ ảnh”. Hãy chọn ảnh gốc để tạo."
 
 #: app/routes/($lang)._main.new.image/components/post-form-item-draggable-images.tsx
 msgid "ファイル名順に並べる"

@@ -16,6 +16,7 @@ import { GenerationFormFooter } from "~/routes/($lang).generation._index/compone
 import { GenerationCoinHistoryTab } from "~/routes/($lang).generation._index/components/generation-side-tabs-view/generation-coin-history-tab"
 import { GenerationLogsTab } from "~/routes/($lang).generation._index/components/generation-side-tabs-view/generation-logs-tab"
 import { GenerationSideTabsView } from "~/routes/($lang).generation._index/components/generation-side-tabs-view/generation-side-tabs-view"
+import { GenerationPerkFromUrl } from "~/routes/($lang).generation._index/components/generation-perk-from-url"
 import { GenerationUserModelFromUrl } from "~/routes/($lang).generation._index/components/generation-user-model-from-url"
 import { GenerationAsideView } from "~/routes/($lang).generation._index/components/generation-view/generation-aside-view"
 import { GenerationHeaderView } from "~/routes/($lang).generation._index/components/generation-view/generation-header-view"
@@ -170,6 +171,8 @@ export function GenerationPage(props: Props) {
       ) : (
         <>
           <GenerationUserModelFromUrl />
+          {/* 決済のあと: プランで使えるようになった機能を選んだ状態にする（?perk=） */}
+          <GenerationPerkFromUrl />
           {/* 決済を途中でやめた人への「お手続きの続き」（ダイアログなので配置は変えない） */}
           <CheckoutRecoveryDialog source="generation" />
           <GenerationView

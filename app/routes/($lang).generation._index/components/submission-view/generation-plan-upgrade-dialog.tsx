@@ -22,6 +22,7 @@ import {
   registerGenerationPlanUpgradeHost,
   useGenerationPlanUpgradeRequest,
 } from "~/routes/($lang).generation._index/utils/generation-plan-upgrade-store"
+import { toGenerationPerkFromPlanGate } from "~/utils/generation-perk"
 import { trackGrowthEvent } from "~/utils/track-growth-event"
 
 type Props = {
@@ -95,6 +96,10 @@ export function GenerationPlanUpgradeDialog(props: Props) {
   const source = request?.source ?? "unknown"
   const userKind = isFree ? "free" : `pass_${props.passType}`
 
+  // 決済が終わったら、止められた操作（画像から生成など）を選んだ状態の生成画面へ戻す（/plus/success）
+  const perk = toGenerationPerkFromPlanGate(source)
+  const resume = perk === null ? null : { perk, path: "/generation" }
+
   useEffect(() => {
     if (!isOpen) {
       change.reset()
@@ -152,14 +157,16 @@ export function GenerationPlanUpgradeDialog(props: Props) {
                     )
                     if (isTrialPlan) {
                       trackGrowthEvent("trial_checkout", "plan_gate")
-                      void checkout.startTrialCheckout()
+                      void checkout.startTrialCheckout({ resume })
                       return
                     }
                     if (memberPassType !== null) {
                       void change.loadPreview(plan.type, `plan_gate_${source}`)
                       return
                     }
-                    void checkout.startCheckout(plan.type)
+                    void checkout.startCheckout(plan.type, "month", {
+                      resume,
+                    })
                   }}
                   className={cn(
                     "flex w-full items-center justify-between gap-2 rounded-xl border p-3 text-left transition-colors hover:bg-muted disabled:opacity-60",

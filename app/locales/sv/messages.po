@@ -1635,6 +1635,10 @@ msgstr "{0} inlägg · {1} priser"
 msgid "使用回数"
 msgstr "Användningsantal"
 
+#: app/routes/($lang).generation._index/components/generation-perk-from-url.tsx
+msgid "選んでいたモデルのまま生成できます。"
+msgstr "Nu kan du generera med modellen du valde."
+
 #: app/routes/($lang).generation._index/utils/controlnet-methods.ts
 msgid "線画（くっきり）"
 msgstr "Linjekonst (skarp)"
@@ -5913,6 +5917,10 @@ msgstr "{count} AI-illustrationer för vuxna (18+) publicerade för dagens tema 
 msgid "{customGenerationSizeMin}〜{customGenerationSizeMax} の範囲で指定してください（8 の倍数にそろえます）。今のサイズは約 {0} メガピクセルです。"
 msgstr "Ange ett värde mellan {customGenerationSizeMin} och {customGenerationSizeMax} (avrundas till multiplar av 8). Nuvarande storlek är cirka {0} megapixel."
 
+#: app/routes/($lang).generation._index/components/generation-perk-from-url.tsx
+msgid "1回の生成で4枚まとめて作る設定にしました。"
+msgstr "Inställt på 4 bilder per generering."
+
 #: app/config.ts
 msgctxt "meta"
 msgid "AI評価週間ランキング"
@@ -8265,6 +8273,10 @@ msgstr "Filtrera historik"
 msgid "Seed {0}〜{1} で{2}枚作ります（1枚目は今のSeedと同じ絵）"
 msgstr "Genererar {2} bilder med seed {0}–{1} (första bilden är samma som nuvarande seed)"
 
+#: app/components/trial-terms.tsx
+msgid "はじめての方が対象・"
+msgstr "Endast för nya medlemmar · "
+
 #: app/components/seo-hubs/seo-hub-view.tsx
 msgid "この呪文で生成"
 msgstr "Generera med denna prompt"
@@ -8659,6 +8671,10 @@ msgstr "Publicerade verk"
 #: app/routes/($lang).my._index/components/works-list-container.tsx
 msgid "作品を読み込めませんでした"
 msgstr "Kunde inte läsa in verken"
+
+#: app/routes/($lang)._main.plus.success/route.tsx
+msgid "画像から生成を続ける"
+msgstr "Fortsätt generera från bild"
 
 #: app/lib/requests-api.ts
 msgid "最低コインより少ない金額です"
@@ -10357,8 +10373,8 @@ msgid "{prepaidPlan}の1年パスを先払いで買う（{prepaidPrice}・自動
 msgstr "Köp ett {prepaidPlan} 1-årspass i förväg ({prepaidPrice}, ingen automatisk förnyelse)"
 
 #: app/components/trial-terms.tsx
-msgid "7日間無料、その後 ¥480/月（税込）{usd}で自動更新。お試し中に解約すれば料金はかかりません。カードの登録が必要です。"
-msgstr "Gratis i 7 dagar, därefter ¥480/mån (inkl. moms) {usd} med automatisk förnyelse. Säg upp under provperioden så debiteras du inte. Ett betalkort krävs."
+#~ msgid "7日間無料、その後 ¥480/月（税込）{usd}で自動更新。お試し中に解約すれば料金はかかりません。カードの登録が必要です。"
+#~ msgstr "Gratis i 7 dagar, därefter ¥480/mån (inkl. moms) {usd} med automatisk förnyelse. Säg upp under provperioden så debiteras du inte. Ett betalkort krävs."
 
 #: app/utils/theme-meta.ts
 msgctxt "meta"
@@ -10853,6 +10869,10 @@ msgstr "Topplistetyp"
 msgid "まぶしい海辺"
 msgstr "Solig strand"
 
+#: app/components/trial-terms.tsx
+msgid "お試し中に解約すれば請求なし"
+msgstr "Ingen debitering om du avslutar under provperioden"
+
 #: app/routes/($lang)._main.new.image/components/content-type-selector.tsx
 msgid "標準的な説明文"
 msgstr "Standard"
@@ -10998,6 +11018,10 @@ msgstr "Om tidsfristen går ut utan några bidrag återbetalas hela belöningen.
 #: app/routes/($lang).app.support/route.tsx
 msgid "お問い合わせはこちらまで"
 msgstr "Kontakta oss på"
+
+#: app/routes/($lang).generation._index/components/generation-perk-from-url.tsx
+msgid "選んでいた画像のまま「画像から生成」できます。"
+msgstr "Nu kan du generera från bilden du valde."
 
 #: app/routes/($lang)._main.stickers._index/components/sticker-text-controls.tsx
 msgid "追加時太さ（{newTextFontWeight}）"
@@ -12760,6 +12784,10 @@ msgstr "Ingen ram"
 #: app/components/pictor-run/pictor-run-chat.tsx
 msgid "背景を変える: {0}"
 msgstr "Bakgrund: {0}"
+
+#: app/routes/($lang).generation._index/components/generation-perk-from-url.tsx
+msgid "2048×2048 より大きいサイズも選べます。「比率」の指定から変えられます。"
+msgstr "Nu kan du välja storlekar större än 2048×2048. Ändra via Anpassad under Bildformat."
 
 #: app/components/genre-works/genre-works-config.ts
 msgid "画像生成ページでアニメ系のモデルを選び、作りたい内容をプロンプトに書いて生成します。公開されている作品のプロンプトを参考にすると近い絵柄を狙いやすくなります。"
@@ -17021,6 +17049,10 @@ msgstr "Fler alternativ"
 msgid "続きから書く"
 msgstr "Återställ"
 
+#: app/components/trial-terms.tsx
+msgid "カードの登録が必要です（今日は請求されません）。{days}日後から ¥{price}/月（税込）{usd}で自動更新。解約はプランのページからいつでもできます。"
+msgstr "Ett kort krävs (ingen debitering idag). Efter {days} dagar ¥{price}/mån (inkl. moms) {usd}, förnyas automatiskt. Du kan avsluta när som helst på plansidan."
+
 #: app/components/login-dialog-content.tsx
 msgid "メールアドレスを正しく入力してください。"
 msgstr "Ange en giltig e-postadress."
@@ -17780,6 +17812,10 @@ msgstr "Du kan göra beställningar med mynt från dina favoritkreatörers abonn
 msgid "ガチャ好き"
 msgstr "Gacha-fan"
 
+#: app/routes/($lang).generation._index/components/generation-perk-from-url.tsx
+msgid "プランが使えるようになりました"
+msgstr "Din plan är nu aktiv"
+
 #: app/routes/($lang)._main.plus.success/route.tsx
 msgid "Aipictors+ へのご登録ありがとうございます。プランはもう使えます。"
 msgstr "Tack för att du skaffat Aipictors+. Ditt abonnemang är nu aktivt."
@@ -18268,6 +18304,10 @@ msgstr "{0} mynt ・¥{1}"
 #: app/routes/($lang).generation.demonstration/components/prompt-view/generation-demo-prompt-view.tsx
 msgid "生成したいイラストの要素をキーワードから選んでください。"
 msgstr "Välj de element du vill generera för illustrationen från nyckelorden."
+
+#: app/components/trial-terms.tsx
+msgid "カードの登録が必要（今日は請求なし）・{days}日後から ¥{price}/月（税込）{usd}で自動更新"
+msgstr "Kort krävs, ingen debitering idag · efter {days} dagar ¥{price}/mån (inkl. moms) {usd}, förnyas automatiskt"
 
 #: app/components/drag/sortable-item.tsx
 msgid "この画像を差し替える"
@@ -19011,6 +19051,10 @@ msgstr "Vår ståndpunkt om fanverk och intäkter"
 msgid "「{keyword}」はセンシティブなキーワードとして検出されました。"
 msgstr "”{keyword}” har upptäckts som ett känsligt sökord."
 
+#: app/routes/($lang)._main.plus.success/route.tsx
+msgid "4枚まとめて生成する"
+msgstr "Generera 4 bilder på en gång"
+
 #: app/components/user-models/user-model-metadata-fields.tsx
 msgid "サムネイル・サンプル画像"
 msgstr "Miniatyrbild / provbilder"
@@ -19054,6 +19098,10 @@ msgstr "Push-aviseringar"
 #: app/routes/($lang).settings.account.withdrawal/components/account-leave-flow.tsx
 msgid "アカウント情報を削除し、作品は非公開になります。元には戻せません。"
 msgstr "Din kontoinformation tas bort och dina verk blir privata. Detta kan inte ångras."
+
+#: app/components/trial-terms.tsx
+msgid "今日のお支払いは ¥0"
+msgstr "¥0 idag"
 
 #: app/routes/($lang)._main.stickers._index/components/sticker-mobile-panel.tsx
 msgid "文字"
@@ -23341,6 +23389,10 @@ msgstr "Rensa schemaläggning"
 msgid "生成情報は非公開状態です、ご自身のみ閲覧可能です"
 msgstr "Information om generering är privat och kan endast ses av dig."
 
+#: app/routes/($lang).generation._index/components/generation-perk-from-url.tsx
+msgid "続けて生成する回数を選べます。生成中に次の生成も始められます。"
+msgstr "Du kan välja hur många gånger i rad du vill generera och starta nästa medan en pågår."
+
 #: app/lib/achievements/achievement-ui.ts
 msgid "ブックマークする"
 msgstr "Bokmärk verk"
@@ -23484,6 +23536,10 @@ msgstr "Priserna är visuella dekorationer (avatarramar, headerramar) för ditt 
 #: app/routes/($lang).settings.discord/components/discord-link-page.tsx
 msgid "ニックネームは変更しません。バッジは Aipictors のサーバーの中で表示されます。"
 msgstr "Ditt smeknamn ändras inte. Märken visas inuti Aipictors-servern."
+
+#: app/routes/($lang)._main.plus.success/route.tsx
+msgid "選んでいたモデルで生成する"
+msgstr "Generera med valda modellen"
 
 #: app/routes/($lang).requests.open.$id/route.tsx
 msgctxt "Why are you reporting this?"
@@ -32743,6 +32799,10 @@ msgctxt "meta"
 msgid "You can configure your color settings"
 msgstr "Du kan konfigurera dina färginställningar"
 
+#: app/routes/($lang)._main.plus.success/route.tsx
+msgid "大きいサイズで生成する"
+msgstr "Generera i större storlek"
+
 #: app/components/login-dialog-content.tsx
 msgid "もう一度送る"
 msgstr "Skicka igen"
@@ -33098,6 +33158,10 @@ msgstr "Välj en anledning"
 msgctxt "Are you sure you want to delete this post?"
 msgid "本当にこの作品を削除しますか？"
 msgstr "Är du säker på att du vill radera detta verk?"
+
+#: app/routes/($lang)._main.plus.success/route.tsx
+msgid "続けて生成する"
+msgstr "Generera i följd"
 
 #: app/routes/($lang)._main.pictor-chan.license/route.tsx
 msgid "Aipictorsの公式マスコット「ぴくたーちゃん」の3Dモデルを、個人・法人、商用・非商用を問わず無償で使える「ぴくたーちゃんライセンス」の全文です。"
@@ -33668,6 +33732,10 @@ msgstr "Fritt att använda för både kommersiella och icke-kommersiella syften"
 #: app/routes/($lang).settings.points/utils/coin-ledger.ts
 msgid "推してもらった"
 msgstr "Fick stöd"
+
+#: app/routes/($lang).generation._index/components/generation-perk-from-url.tsx
+msgid "「画像から生成」を開きました。もとにする画像を選んで生成できます。"
+msgstr "”Generera från bild” är öppnat. Välj en utgångsbild."
 
 #: app/routes/($lang)._main.new.image/components/post-form-item-draggable-images.tsx
 msgid "ファイル名順に並べる"

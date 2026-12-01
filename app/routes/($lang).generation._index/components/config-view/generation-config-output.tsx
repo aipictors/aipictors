@@ -172,7 +172,7 @@ export function GenerationConfigOutput(props: Props) {
     <div className="flex flex-col gap-5">
       {/* 同時生成枚数 */}
       {props.part !== "size" && (
-        <section className="space-y-2">
+        <section className="space-y-2" data-generation-perk="count4">
           <ConfigSectionHeader
             title={t`同時生成枚数`}
             tooltip={t`1回の生成で作る枚数です。コインは枚数分かかります。プロンプトを試すときは1枚、本番はまとめて作ると便利です。`}
@@ -267,7 +267,7 @@ export function GenerationConfigOutput(props: Props) {
 
       {/* 比率 */}
       {props.part !== "count" && sizeOptions.length > 1 && (
-        <section className="space-y-2">
+        <section className="space-y-2" data-generation-perk="size">
           <ConfigSectionHeader title={t`比率`} />
           <div
             className="grid gap-1.5"

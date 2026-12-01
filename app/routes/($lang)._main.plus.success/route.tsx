@@ -1,3 +1,5 @@
+import { msg } from "@lingui/core/macro"
+import type { MessageDescriptor } from "@lingui/core"
 import { useLingui } from "@lingui/react/macro"
 import { Button } from "~/components/ui/button"
 import { Link } from "~/lib/app/locale-router"
@@ -12,6 +14,12 @@ import { InviteLinkRow } from "~/components/invite-link-row"
 import { clearTrialStatusCache } from "~/hooks/use-lite-offer"
 import { fetchTrialStatus } from "~/lib/trial-api"
 import { takeEnglishReturnPath } from "~/utils/checkout-locale"
+import {
+  type CheckoutResume,
+  type GenerationPerk,
+  takeCheckoutResume,
+  toGenerationPerkPath,
+} from "~/utils/generation-perk"
 import { toApproxUsdText } from "~/utils/to-approx-usd-text"
 import { toTrialDateText } from "~/utils/to-trial-date-text"
 import {
@@ -39,6 +47,27 @@ export default function PlusSuccess() {
     const path = takeEnglishReturnPath()
     if (path !== null) navigate(path, { replace: true })
   }, [])
+
+  // 止められた操作（画像から生成など）から決済へ進んだ人は、その操作を選んだ状態の生成画面へ戻す
+  const [resume, setResume] = useState<CheckoutResume | null>(null)
+  useEffect(() => {
+    const value = takeCheckoutResume()
+    if (value === null) return
+    setResume(value)
+    trackGrowthEvent("success_resume_view", value.perk)
+  }, [])
+
+  const resumeButton =
+    resume === null ? null : (
+      <Button asChild className="h-11 w-full rounded-xl">
+        <Link
+          to={toGenerationPerkPath(resume.perk, "resume", resume.path)}
+          onClick={() => trackGrowthEvent("success_resume_click", resume.perk)}
+        >
+          {i18n._(RESUME_LABELS[resume.perk])}
+        </Link>
+      </Button>
+    )
 
   const authContext = useContext(AuthContext)
 
@@ -244,9 +273,11 @@ export default function PlusSuccess() {
               </Button>
             ) : (
               <>
-                <Button asChild className="h-11 w-full rounded-xl">
-                  <Link to="/generation">{tl`さっそく生成する`}</Link>
-                </Button>
+                {resumeButton ?? (
+                  <Button asChild className="h-11 w-full rounded-xl">
+                    <Link to="/generation">{tl`さっそく生成する`}</Link>
+                  </Button>
+                )}
                 <Button
                   asChild
                   variant="ghost"
@@ -324,14 +355,18 @@ export default function PlusSuccess() {
           </div>
           {!(isPrepaid && prepaidState.kind === "unpaid") && <FirstSteps />}
           <div className="flex flex-col items-center gap-2">
-            <Button asChild className="h-11 w-full rounded-xl">
-              <Link
-                to="/generation"
-                onClick={() => trackGrowthEvent("success_click", "generation")}
-              >
-                {tl`さっそく生成する`}
-              </Link>
-            </Button>
+            {resumeButton ?? (
+              <Button asChild className="h-11 w-full rounded-xl">
+                <Link
+                  to="/generation"
+                  onClick={() =>
+                    trackGrowthEvent("success_click", "generation")
+                  }
+                >
+                  {tl`さっそく生成する`}
+                </Link>
+              </Button>
+            )}
             <Button asChild variant="ghost" className="h-11 w-full rounded-xl">
               <Link to="/plus" replace>
                 {tl`プランのページに戻る`}
@@ -342,6 +377,17 @@ export default function PlusSuccess() {
       </div>
     </>
   )
+}
+
+/**
+ * 決済の前に止められた操作へ戻るボタンの文言
+ */
+const RESUME_LABELS: Record<GenerationPerk, MessageDescriptor> = {
+  i2i: msg`画像から生成を続ける`,
+  count4: msg`4枚まとめて生成する`,
+  size: msg`大きいサイズで生成する`,
+  repeat: msg`続けて生成する`,
+  model: msg`選んでいたモデルで生成する`,
 }
 
 /**

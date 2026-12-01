@@ -1635,6 +1635,10 @@ msgstr "โพสต์ {0} · รางวัล {1}"
 msgid "使用回数"
 msgstr "จำนวนครั้งที่ใช้งาน"
 
+#: app/routes/($lang).generation._index/components/generation-perk-from-url.tsx
+msgid "選んでいたモデルのまま生成できます。"
+msgstr "ตอนนี้สร้างด้วยโมเดลที่เลือกไว้ได้แล้ว"
+
 #: app/routes/($lang).generation._index/utils/controlnet-methods.ts
 msgid "線画（くっきり）"
 msgstr "ลายเส้น (คมชัด)"
@@ -5913,6 +5917,10 @@ msgstr "ภาพประกอบ AI สำหรับผู้ที่ม�
 msgid "{customGenerationSizeMin}〜{customGenerationSizeMax} の範囲で指定してください（8 の倍数にそろえます）。今のサイズは約 {0} メガピクセルです。"
 msgstr "กรุณาระบุในช่วง {customGenerationSizeMin}-{customGenerationSizeMax} (จะปัดเป็นพหุคูณของ 8) ขนาดตอนนี้ประมาณ {0} เมกะพิกเซล"
 
+#: app/routes/($lang).generation._index/components/generation-perk-from-url.tsx
+msgid "1回の生成で4枚まとめて作る設定にしました。"
+msgstr "ตั้งค่าให้สร้างครั้งละ 4 รูปแล้ว"
+
 #: app/config.ts
 msgctxt "meta"
 msgid "AI評価週間ランキング"
@@ -8265,6 +8273,10 @@ msgstr "กรองประวัติ"
 msgid "Seed {0}〜{1} で{2}枚作ります（1枚目は今のSeedと同じ絵）"
 msgstr "สร้าง {2} ภาพด้วย Seed {0}-{1} (ภาพแรกเป็นภาพเดียวกับ Seed ปัจจุบัน)"
 
+#: app/components/trial-terms.tsx
+msgid "はじめての方が対象・"
+msgstr "เฉพาะสมาชิกใหม่ · "
+
 #: app/components/seo-hubs/seo-hub-view.tsx
 msgid "この呪文で生成"
 msgstr "สร้างด้วยพรอมต์นี้"
@@ -8659,6 +8671,10 @@ msgstr "ผลงานที่โพสต์"
 #: app/routes/($lang).my._index/components/works-list-container.tsx
 msgid "作品を読み込めませんでした"
 msgstr "ไม่สามารถโหลดผลงานได้"
+
+#: app/routes/($lang)._main.plus.success/route.tsx
+msgid "画像から生成を続ける"
+msgstr "สร้างจากรูปภาพต่อ"
 
 #: app/lib/requests-api.ts
 msgid "最低コインより少ない金額です"
@@ -10357,8 +10373,8 @@ msgid "{prepaidPlan}の1年パスを先払いで買う（{prepaidPrice}・自動
 msgstr "ซื้อพาส {prepaidPlan} 1 ปีแบบจ่ายล่วงหน้า ({prepaidPrice} ไม่ต่ออายุอัตโนมัติ)"
 
 #: app/components/trial-terms.tsx
-msgid "7日間無料、その後 ¥480/月（税込）{usd}で自動更新。お試し中に解約すれば料金はかかりません。カードの登録が必要です。"
-msgstr "ทดลองใช้ฟรี 7 วัน จากนั้นต่ออายุอัตโนมัติ ¥480/เดือน (รวมภาษี) {usd} หากยกเลิกระหว่างทดลองใช้จะไม่เสียค่าใช้จ่าย จำเป็นต้องเพิ่มบัตร"
+#~ msgid "7日間無料、その後 ¥480/月（税込）{usd}で自動更新。お試し中に解約すれば料金はかかりません。カードの登録が必要です。"
+#~ msgstr "ทดลองใช้ฟรี 7 วัน จากนั้นต่ออายุอัตโนมัติ ¥480/เดือน (รวมภาษี) {usd} หากยกเลิกระหว่างทดลองใช้จะไม่เสียค่าใช้จ่าย จำเป็นต้องเพิ่มบัตร"
 
 #: app/utils/theme-meta.ts
 msgctxt "meta"
@@ -10853,6 +10869,10 @@ msgstr "เงื่อนไขอันดับ"
 msgid "まぶしい海辺"
 msgstr "ชายหาดสดใส"
 
+#: app/components/trial-terms.tsx
+msgid "お試し中に解約すれば請求なし"
+msgstr "ยกเลิกระหว่างทดลองใช้ ไม่มีค่าใช้จ่าย"
+
 #: app/routes/($lang)._main.new.image/components/content-type-selector.tsx
 msgid "標準的な説明文"
 msgstr "คำอธิบายมาตรฐาน"
@@ -10998,6 +11018,10 @@ msgstr "หากหมดเขตโดยไม่มีข้อเสนอ
 #: app/routes/($lang).app.support/route.tsx
 msgid "お問い合わせはこちらまで"
 msgstr "ติดต่อเราได้ที่"
+
+#: app/routes/($lang).generation._index/components/generation-perk-from-url.tsx
+msgid "選んでいた画像のまま「画像から生成」できます。"
+msgstr "ตอนนี้สร้างจากรูปที่เลือกไว้ได้แล้ว"
 
 #: app/routes/($lang)._main.stickers._index/components/sticker-text-controls.tsx
 msgid "追加時太さ（{newTextFontWeight}）"
@@ -12760,6 +12784,10 @@ msgstr "ไม่มีกรอบ"
 #: app/components/pictor-run/pictor-run-chat.tsx
 msgid "背景を変える: {0}"
 msgstr "เปลี่ยนพื้นหลัง: {0}"
+
+#: app/routes/($lang).generation._index/components/generation-perk-from-url.tsx
+msgid "2048×2048 より大きいサイズも選べます。「比率」の指定から変えられます。"
+msgstr "เลือกขนาดใหญ่กว่า 2048×2048 ได้แล้ว เปลี่ยนได้จากการกำหนดเองใน “อัตราส่วน”"
 
 #: app/components/genre-works/genre-works-config.ts
 msgid "画像生成ページでアニメ系のモデルを選び、作りたい内容をプロンプトに書いて生成します。公開されている作品のプロンプトを参考にすると近い絵柄を狙いやすくなります。"
@@ -17021,6 +17049,10 @@ msgstr "ตัวเลือกการแสดงผลอื่นๆ"
 msgid "続きから書く"
 msgstr "เขียนต่อ"
 
+#: app/components/trial-terms.tsx
+msgid "カードの登録が必要です（今日は請求されません）。{days}日後から ¥{price}/月（税込）{usd}で自動更新。解約はプランのページからいつでもできます。"
+msgstr "ต้องเพิ่มบัตร (วันนี้ไม่เรียกเก็บเงิน) หลัง {days} วัน ¥{price}/เดือน (รวมภาษี) {usd} ต่ออายุอัตโนมัติ ยกเลิกได้ทุกเมื่อที่หน้าแพ็กเกจ"
+
 #: app/components/login-dialog-content.tsx
 msgid "メールアドレスを正しく入力してください。"
 msgstr "ระบุที่อยู่อีเมลที่ถูกต้อง"
@@ -17780,6 +17812,10 @@ msgstr "คุณสามารถส่งคอมมิชชันด้ว
 msgid "ガチャ好き"
 msgstr "สายกาชา"
 
+#: app/routes/($lang).generation._index/components/generation-perk-from-url.tsx
+msgid "プランが使えるようになりました"
+msgstr "ใช้งานแพ็กเกจได้แล้ว"
+
 #: app/routes/($lang)._main.plus.success/route.tsx
 msgid "Aipictors+ へのご登録ありがとうございます。プランはもう使えます。"
 msgstr "ขอบคุณที่สมัคร Aipictors+ คุณสามารถเริ่มใช้แพ็กเกจได้ทันที"
@@ -18268,6 +18304,10 @@ msgstr "{0} เหรียญ ¥{1}"
 #: app/routes/($lang).generation.demonstration/components/prompt-view/generation-demo-prompt-view.tsx
 msgid "生成したいイラストの要素をキーワードから選んでください。"
 msgstr "เลือกองค์ประกอบของภาพประกอบที่ต้องการสร้างจากคีย์เวิร์ด"
+
+#: app/components/trial-terms.tsx
+msgid "カードの登録が必要（今日は請求なし）・{days}日後から ¥{price}/月（税込）{usd}で自動更新"
+msgstr "ต้องเพิ่มบัตร (วันนี้ไม่เรียกเก็บ) · หลัง {days} วัน ¥{price}/เดือน (รวมภาษี) {usd} ต่ออายุอัตโนมัติ"
 
 #: app/components/drag/sortable-item.tsx
 msgid "この画像を差し替える"
@@ -19011,6 +19051,10 @@ msgstr "ผลงานแฟนอาร์ตและการสร้าง
 msgid "「{keyword}」はセンシティブなキーワードとして検出されました。"
 msgstr "ตรวจพบว่า “{keyword}” เป็นคีย์เวิร์ดสำหรับเนื้อหาละเอียดอ่อน"
 
+#: app/routes/($lang)._main.plus.success/route.tsx
+msgid "4枚まとめて生成する"
+msgstr "สร้างทีเดียว 4 รูป"
+
 #: app/components/user-models/user-model-metadata-fields.tsx
 msgid "サムネイル・サンプル画像"
 msgstr "ภาพขนาดย่อ / รูปภาพตัวอย่าง"
@@ -19054,6 +19098,10 @@ msgstr "การแจ้งเตือนแบบพุช"
 #: app/routes/($lang).settings.account.withdrawal/components/account-leave-flow.tsx
 msgid "アカウント情報を削除し、作品は非公開になります。元には戻せません。"
 msgstr "ข้อมูลบัญชีจะถูกลบและผลงานจะเป็นส่วนตัว การดำเนินการนี้ไม่สามารถยกเลิกได้"
+
+#: app/components/trial-terms.tsx
+msgid "今日のお支払いは ¥0"
+msgstr "วันนี้ชำระ ¥0"
 
 #: app/routes/($lang)._main.stickers._index/components/sticker-mobile-panel.tsx
 msgid "文字"
@@ -23341,6 +23389,10 @@ msgstr "ล้างการจอง"
 msgid "生成情報は非公開状態です、ご自身のみ閲覧可能です"
 msgstr "ข้อมูลการสร้างเป็นแบบส่วนตัว มีเพียงคุณเท่านั้นที่ดูได้"
 
+#: app/routes/($lang).generation._index/components/generation-perk-from-url.tsx
+msgid "続けて生成する回数を選べます。生成中に次の生成も始められます。"
+msgstr "เลือกจำนวนครั้งที่สร้างต่อเนื่องได้ และเริ่มสร้างครั้งถัดไประหว่างที่กำลังสร้างอยู่ได้"
+
 #: app/lib/achievements/achievement-ui.ts
 msgid "ブックマークする"
 msgstr "เพิ่มบุ๊กมาร์ก"
@@ -23484,6 +23536,10 @@ msgstr "ของรางวัลคือของตกแต่งบัญ
 #: app/routes/($lang).settings.discord/components/discord-link-page.tsx
 msgid "ニックネームは変更しません。バッジは Aipictors のサーバーの中で表示されます。"
 msgstr "ชื่อเล่นจะไม่ถูกเปลี่ยน ป้ายสถานะจะแสดงในเซิร์ฟเวอร์ของ Aipictors"
+
+#: app/routes/($lang)._main.plus.success/route.tsx
+msgid "選んでいたモデルで生成する"
+msgstr "สร้างด้วยโมเดลที่เลือกไว้"
 
 #: app/routes/($lang).requests.open.$id/route.tsx
 msgctxt "Why are you reporting this?"
@@ -32743,6 +32799,10 @@ msgctxt "meta"
 msgid "You can configure your color settings"
 msgstr "จัดการการตั้งค่าสีของคุณ"
 
+#: app/routes/($lang)._main.plus.success/route.tsx
+msgid "大きいサイズで生成する"
+msgstr "สร้างขนาดใหญ่"
+
 #: app/components/login-dialog-content.tsx
 msgid "もう一度送る"
 msgstr "ส่งอีกครั้ง"
@@ -33098,6 +33158,10 @@ msgstr "เลือกเหตุผล"
 msgctxt "Are you sure you want to delete this post?"
 msgid "本当にこの作品を削除しますか？"
 msgstr "แน่ใจหรือไม่ว่าต้องการลบผลงานนี้?"
+
+#: app/routes/($lang)._main.plus.success/route.tsx
+msgid "続けて生成する"
+msgstr "สร้างต่อเนื่อง"
 
 #: app/routes/($lang)._main.pictor-chan.license/route.tsx
 msgid "Aipictorsの公式マスコット「ぴくたーちゃん」の3Dモデルを、個人・法人、商用・非商用を問わず無償で使える「ぴくたーちゃんライセンス」の全文です。"
@@ -33668,6 +33732,10 @@ msgstr "ใช้ได้ฟรีทั้งในเชิงพาณิช
 #: app/routes/($lang).settings.points/utils/coin-ledger.ts
 msgid "推してもらった"
 msgstr "ได้รับการสนับสนุน"
+
+#: app/routes/($lang).generation._index/components/generation-perk-from-url.tsx
+msgid "「画像から生成」を開きました。もとにする画像を選んで生成できます。"
+msgstr "เปิด “สร้างจากรูปภาพ” แล้ว เลือกรูปต้นฉบับเพื่อสร้างได้เลย"
 
 #: app/routes/($lang)._main.new.image/components/post-form-item-draggable-images.tsx
 msgid "ファイル名順に並べる"

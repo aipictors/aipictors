@@ -1635,6 +1635,10 @@ msgstr "发布 {0}、获奖 {1}"
 msgid "使用回数"
 msgstr "使用次数"
 
+#: app/routes/($lang).generation._index/components/generation-perk-from-url.tsx
+msgid "選んでいたモデルのまま生成できます。"
+msgstr "可以直接用刚才选的模型生成。"
+
 #: app/routes/($lang).generation._index/utils/controlnet-methods.ts
 msgid "線画（くっきり）"
 msgstr "线稿（清晰）"
@@ -5912,6 +5916,10 @@ msgstr "{date}的主题“{theme}”共有 {count} 件仅限 18 岁以上的 AI 
 msgid "{customGenerationSizeMin}〜{customGenerationSizeMax} の範囲で指定してください（8 の倍数にそろえます）。今のサイズは約 {0} メガピクセルです。"
 msgstr "请指定在 {customGenerationSizeMin}〜{customGenerationSizeMax} 之间（将自动对齐为8的倍数）。当前大小约为 {0} 兆像素。"
 
+#: app/routes/($lang).generation._index/components/generation-perk-from-url.tsx
+msgid "1回の生成で4枚まとめて作る設定にしました。"
+msgstr "已设置为每次生成 4 张。"
+
 #: app/config.ts
 msgctxt "meta"
 msgid "AI評価週間ランキング"
@@ -8264,6 +8272,10 @@ msgstr "筛选历史记录"
 msgid "Seed {0}〜{1} で{2}枚作ります（1枚目は今のSeedと同じ絵）"
 msgstr "使用 Seed {0}〜{1} 生成 {2} 张图片（第 1 张图片与当前的 Seed 相同）"
 
+#: app/components/trial-terms.tsx
+msgid "はじめての方が対象・"
+msgstr "限首次加入者・"
+
 #: app/components/seo-hubs/seo-hub-view.tsx
 msgid "この呪文で生成"
 msgstr "用这个生成"
@@ -8658,6 +8670,10 @@ msgstr "已发布作品"
 #: app/routes/($lang).my._index/components/works-list-container.tsx
 msgid "作品を読み込めませんでした"
 msgstr "无法读取作品"
+
+#: app/routes/($lang)._main.plus.success/route.tsx
+msgid "画像から生成を続ける"
+msgstr "继续以图生成"
 
 #: app/lib/requests-api.ts
 msgid "最低コインより少ない金額です"
@@ -10356,8 +10372,8 @@ msgid "{prepaidPlan}の1年パスを先払いで買う（{prepaidPrice}・自動
 msgstr "预付购买{prepaidPlan} 1年通行证（{prepaidPrice}・不自动续费）"
 
 #: app/components/trial-terms.tsx
-msgid "7日間無料、その後 ¥480/月（税込）{usd}で自動更新。お試し中に解約すれば料金はかかりません。カードの登録が必要です。"
-msgstr "免费试用7天，之后以 ¥480/月（含税）{usd} 自动续费。试用期内取消不收取任何费用。需要绑定银行卡。"
+#~ msgid "7日間無料、その後 ¥480/月（税込）{usd}で自動更新。お試し中に解約すれば料金はかかりません。カードの登録が必要です。"
+#~ msgstr "免费试用7天，之后以 ¥480/月（含税）{usd} 自动续费。试用期内取消不收取任何费用。需要绑定银行卡。"
 
 #: app/utils/theme-meta.ts
 msgctxt "meta"
@@ -10852,6 +10868,10 @@ msgstr "排行榜条件"
 msgid "まぶしい海辺"
 msgstr "阳光海滩"
 
+#: app/components/trial-terms.tsx
+msgid "お試し中に解約すれば請求なし"
+msgstr "试用期内取消不收费"
+
 #: app/routes/($lang)._main.new.image/components/content-type-selector.tsx
 msgid "標準的な説明文"
 msgstr "标准"
@@ -10997,6 +11017,10 @@ msgstr "如果到截止日期仍未收到任何提案，奖励将全额退还。
 #: app/routes/($lang).app.support/route.tsx
 msgid "お問い合わせはこちらまで"
 msgstr "联系我们请点击此处"
+
+#: app/routes/($lang).generation._index/components/generation-perk-from-url.tsx
+msgid "選んでいた画像のまま「画像から生成」できます。"
+msgstr "可以直接用刚才选的图片「以图生成」。"
 
 #: app/routes/($lang)._main.stickers._index/components/sticker-text-controls.tsx
 msgid "追加時太さ（{newTextFontWeight}）"
@@ -12758,6 +12782,10 @@ msgstr "无框"
 #: app/components/pictor-run/pictor-run-chat.tsx
 msgid "背景を変える: {0}"
 msgstr "背景：{0}"
+
+#: app/routes/($lang).generation._index/components/generation-perk-from-url.tsx
+msgid "2048×2048 より大きいサイズも選べます。「比率」の指定から変えられます。"
+msgstr "现在可以选择大于 2048×2048 的尺寸。可在「比例」的自定义中更改。"
 
 #: app/components/genre-works/genre-works-config.ts
 msgid "画像生成ページでアニメ系のモデルを選び、作りたい内容をプロンプトに書いて生成します。公開されている作品のプロンプトを参考にすると近い絵柄を狙いやすくなります。"
@@ -17019,6 +17047,10 @@ msgstr "更多选项"
 msgid "続きから書く"
 msgstr "继续写"
 
+#: app/components/trial-terms.tsx
+msgid "カードの登録が必要です（今日は請求されません）。{days}日後から ¥{price}/月（税込）{usd}で自動更新。解約はプランのページからいつでもできます。"
+msgstr "需要绑定银行卡（今天不会扣费）。{days} 天后以 ¥{price}/月（含税）{usd} 自动续订。可随时在套餐页面取消。"
+
 #: app/components/login-dialog-content.tsx
 msgid "メールアドレスを正しく入力してください。"
 msgstr "请输入有效的邮箱地址。"
@@ -17778,6 +17810,10 @@ msgstr "可以使用金币向喜欢的创作者方案发起约稿。"
 msgid "ガチャ好き"
 msgstr "扭蛋爱好者"
 
+#: app/routes/($lang).generation._index/components/generation-perk-from-url.tsx
+msgid "プランが使えるようになりました"
+msgstr "套餐已可使用"
+
 #: app/routes/($lang)._main.plus.success/route.tsx
 msgid "Aipictors+ へのご登録ありがとうございます。プランはもう使えます。"
 msgstr "感谢你订阅 Aipictors+。方案已生效，现在每次点击可生成 4 张。"
@@ -18266,6 +18302,10 @@ msgstr "{0} 金币、¥{1}"
 #: app/routes/($lang).generation.demonstration/components/prompt-view/generation-demo-prompt-view.tsx
 msgid "生成したいイラストの要素をキーワードから選んでください。"
 msgstr "请从关键词中选择想要生成的插画元素。"
+
+#: app/components/trial-terms.tsx
+msgid "カードの登録が必要（今日は請求なし）・{days}日後から ¥{price}/月（税込）{usd}で自動更新"
+msgstr "需绑定银行卡（今天不扣费）・{days} 天后以 ¥{price}/月（含税）{usd} 自动续订"
 
 #: app/components/drag/sortable-item.tsx
 msgid "この画像を差し替える"
@@ -19009,6 +19049,10 @@ msgstr "同人创作与收益：我们的立场"
 msgid "「{keyword}」はセンシティブなキーワードとして検出されました。"
 msgstr "“{keyword}”被检测为敏感关键词。"
 
+#: app/routes/($lang)._main.plus.success/route.tsx
+msgid "4枚まとめて生成する"
+msgstr "一次生成 4 张"
+
 #: app/components/user-models/user-model-metadata-fields.tsx
 msgid "サムネイル・サンプル画像"
 msgstr "缩略图、示例图片"
@@ -19052,6 +19096,10 @@ msgstr "推送通知"
 #: app/routes/($lang).settings.account.withdrawal/components/account-leave-flow.tsx
 msgid "アカウント情報を削除し、作品は非公開になります。元には戻せません。"
 msgstr "将删除账号信息，作品将变为私密。此操作无法撤销。"
+
+#: app/components/trial-terms.tsx
+msgid "今日のお支払いは ¥0"
+msgstr "今天支付 ¥0"
 
 #: app/routes/($lang)._main.stickers._index/components/sticker-mobile-panel.tsx
 msgid "文字"
@@ -23339,6 +23387,10 @@ msgstr "清除预约"
 msgid "生成情報は非公開状態です、ご自身のみ閲覧可能です"
 msgstr "生成信息处于私密状态，仅你自己可见"
 
+#: app/routes/($lang).generation._index/components/generation-perk-from-url.tsx
+msgid "続けて生成する回数を選べます。生成中に次の生成も始められます。"
+msgstr "可以选择连续生成的次数，生成中也能开始下一次生成。"
+
 #: app/lib/achievements/achievement-ui.ts
 msgid "ブックマークする"
 msgstr "添加书签"
@@ -23482,6 +23534,10 @@ msgstr "奖品为可用于 Aipictors 账号的外观装饰（头像框、背景�
 #: app/routes/($lang).settings.discord/components/discord-link-page.tsx
 msgid "ニックネームは変更しません。バッジは Aipictors のサーバーの中で表示されます。"
 msgstr "昵称不会更改。徽章将显示在 Aipictors 服务器中。"
+
+#: app/routes/($lang)._main.plus.success/route.tsx
+msgid "選んでいたモデルで生成する"
+msgstr "用刚才选的模型生成"
 
 #: app/routes/($lang).requests.open.$id/route.tsx
 msgctxt "Why are you reporting this?"
@@ -32741,6 +32797,10 @@ msgctxt "meta"
 msgid "You can configure your color settings"
 msgstr "你可以配置你的颜色设置"
 
+#: app/routes/($lang)._main.plus.success/route.tsx
+msgid "大きいサイズで生成する"
+msgstr "以大尺寸生成"
+
 #: app/components/login-dialog-content.tsx
 msgid "もう一度送る"
 msgstr "重新发送"
@@ -33096,6 +33156,10 @@ msgstr "选择理由"
 msgctxt "Are you sure you want to delete this post?"
 msgid "本当にこの作品を削除しますか？"
 msgstr "确定要删除此作品吗？"
+
+#: app/routes/($lang)._main.plus.success/route.tsx
+msgid "続けて生成する"
+msgstr "连续生成"
 
 #: app/routes/($lang)._main.pictor-chan.license/route.tsx
 msgid "Aipictorsの公式マスコット「ぴくたーちゃん」の3Dモデルを、個人・法人、商用・非商用を問わず無償で使える「ぴくたーちゃんライセンス」の全文です。"
@@ -33666,6 +33730,10 @@ msgstr "商用、非商用皆可自由使用"
 #: app/routes/($lang).settings.points/utils/coin-ledger.ts
 msgid "推してもらった"
 msgstr "收到的应援"
+
+#: app/routes/($lang).generation._index/components/generation-perk-from-url.tsx
+msgid "「画像から生成」を開きました。もとにする画像を選んで生成できます。"
+msgstr "已打开「以图生成」。选择作为基础的图片即可生成。"
 
 #: app/routes/($lang)._main.new.image/components/post-form-item-draggable-images.tsx
 msgid "ファイル名順に並べる"
