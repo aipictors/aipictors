@@ -15,6 +15,11 @@ import text from "~/assets/terms.md?raw"
 import { AppLoadingPage } from "~/components/app/app-loading-page"
 import { AuthContext } from "~/contexts/auth-context"
 import { cn } from "~/lib/utils"
+import {
+  findStudioRestoreTarget,
+  takeStudioConfigBackup,
+  type StudioConfigBackup,
+} from "~/routes/($lang).generation_.studio/utils/studio-config-restore"
 import { GenerationSubmissionView } from "~/routes/($lang).generation._index/components/submission-view/generation-submit-view"
 import { useGenerationContext } from "~/routes/($lang).generation._index/hooks/use-generation-context"
 import { useUserModelSelection } from "~/routes/($lang).generation._index/hooks/use-user-model-selection"
@@ -287,6 +292,10 @@ const clampDegrees = (value: number) => Math.max(-180, Math.min(180, value))
 function StudioWorkspace() {
   const { t, i18n } = useLingui()
   const context = useGenerationContext()
+  // スタジオが生成のたびに書き換える生成設定の控え（離れるときにテキスト版の状態へ戻す）
+  const contextRef = useRef(context)
+  contextRef.current = context
+  const configBackupRef = useRef<StudioConfigBackup | null>(null)
   const authContext = useContext(AuthContext)
   const userModelSelection = useUserModelSelection()
   const isDesktop = useMediaQuery("(min-width: 768px)")
@@ -1139,6 +1148,9 @@ function StudioWorkspace() {
       mode: guideMode,
       hasDepthLayer: scene.layers.some(isDepthLayer),
     })
+    if (configBackupRef.current === null) {
+      configBackupRef.current = takeStudioConfigBackup(context.config)
+    }
     let image: string | null = null
     if (guide.main === "pose") {
       image = engine.renderPoseImage(size.width, size.height)
@@ -1226,6 +1238,29 @@ function StudioWorkspace() {
     setIsGenerating(true)
     setPendingSubmit({ prompt, image })
   }
+
+  // スタジオを離れるときは、スタジオが入れた ControlNet・プロンプトをテキスト版の状態に戻す
+  useEffect(() => {
+    return () => {
+      const backup = configBackupRef.current
+      if (backup === null) return
+      configBackupRef.current = null
+      const target = findStudioRestoreTarget(backup)
+      const current = contextRef.current
+      current.changeControlNetModuleAndModelAndImage(
+        target.controlNetModel,
+        target.controlNetModule,
+        target.controlNetImageBase64,
+        target.controlNetMaskImageBase64,
+        target.controlNetWeight,
+        target.controlNetGuidanceEnd,
+      )
+      current.changeControlNetEnabled(target.controlNetEnabled === true)
+      current.changeI2iImageBase64(target.i2iImageBase64)
+      current.updatePrompt(target.promptText)
+      localStorage.removeItem(addedPromptKey)
+    }
+  }, [])
 
   // 設定が画面に反映されてから、生成ボタン（生成画面と同じ仕組み）を押す
   useEffect(() => {

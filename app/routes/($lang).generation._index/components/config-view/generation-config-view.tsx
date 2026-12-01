@@ -1,7 +1,8 @@
 import { useLingui } from "@lingui/react/macro"
 import { useQuery } from "@apollo/client/index"
 import { graphql } from "gql.tada"
-import { useContext, useEffect, useState } from "react"
+import { useContext, useEffect, useRef, useState } from "react"
+import { isControlNetIncomplete } from "~/routes/($lang).generation._index/utils/find-generation-submit-block"
 import {
   Accordion,
   AccordionContent,
@@ -145,6 +146,20 @@ export function GenerationConfigView(props: Props) {
     // 初期化
     context.resetForInit()
   }, [])
+
+  // 開いた直後に、画像だけ戻ってきた半端な ControlNet（スタジオの残りなど）は外す。
+  // 開いてからユーザーが自分で設定する途中の状態は残す
+  const openedAtRef = useRef(Date.now())
+  useEffect(() => {
+    if (Date.now() - openedAtRef.current > 5000) return
+    if (!isControlNetIncomplete(context.config)) return
+    context.changeControlNetModuleAndModelAndImage(null, null, null, null, null)
+    context.changeControlNetEnabled(false)
+  }, [
+    context.config.controlNetImageBase64,
+    context.config.controlNetModule,
+    context.config.controlNetWeight,
+  ])
 
   const { t } = useLingui()
 
