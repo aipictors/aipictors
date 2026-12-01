@@ -20285,6 +20285,10 @@ msgstr "Failed to retrieve PNG information"
 msgid "に同意したものとします。"
 msgstr "."
 
+#: app/routes/($lang).generation_.studio/utils/studio-catalog.ts
+msgid "デッサン人形（デフォルメ）"
+msgstr "Drawing Doll (Chibi)"
+
 #: app/routes/($lang)._main.invite/components/invite-note-list.tsx
 msgid "自分自身の紹介、同じ端末や同じ回線からの複数アカウントの登録など、不正と判断した紹介は対象外になり、特典を取り消すことがあります。"
 msgstr "Self-invites and multiple accounts from the same device or network are not eligible, and rewards may be revoked."
@@ -26797,6 +26801,10 @@ msgstr "I browse & support"
 msgctxt "New followers"
 msgid "フォロー"
 msgstr "New followers"
+
+#: app/routes/($lang).generation_.studio/utils/studio-catalog.ts
+msgid "デッサン人形（ややデフォルメ）"
+msgstr "Drawing Doll (Slightly Chibi)"
 
 #: app/routes/($lang).settings.profile/components/setting-profile-form.tsx
 msgid "R18"

@@ -20279,6 +20279,10 @@ msgstr "PNG जानकारी नहीं मिल सकी"
 msgid "に同意したものとします。"
 msgstr "से सहमत होते हैं।"
 
+#: app/routes/($lang).generation_.studio/utils/studio-catalog.ts
+msgid "デッサン人形（デフォルメ）"
+msgstr "ड्राइंग डॉल (चिबी)"
+
 #: app/routes/($lang)._main.invite/components/invite-note-list.tsx
 msgid "自分自身の紹介、同じ端末や同じ回線からの複数アカウントの登録など、不正と判断した紹介は対象外になり、特典を取り消すことがあります。"
 msgstr "खुद को इनवाइट करना और एक ही डिवाइस या नेटवर्क से कई अकाउंट पात्र नहीं हैं, और रिवॉर्ड वापस लिए जा सकते हैं।"
@@ -26791,6 +26795,10 @@ msgstr "देखना और सपोर्ट करना"
 msgctxt "New followers"
 msgid "フォロー"
 msgstr "नए फ़ॉलोअर्स"
+
+#: app/routes/($lang).generation_.studio/utils/studio-catalog.ts
+msgid "デッサン人形（ややデフォルメ）"
+msgstr "ड्राइंग डॉल (हल्की चिबी)"
 
 #: app/routes/($lang).settings.profile/components/setting-profile-form.tsx
 msgid "R18"

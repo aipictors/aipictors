@@ -20281,6 +20281,10 @@ msgstr "PNG情報を取得できませんでした"
 msgid "に同意したものとします。"
 msgstr "に同意したものとします。"
 
+#: app/routes/($lang).generation_.studio/utils/studio-catalog.ts
+msgid "デッサン人形（デフォルメ）"
+msgstr "デッサン人形（デフォルメ）"
+
 #: app/routes/($lang)._main.invite/components/invite-note-list.tsx
 msgid "自分自身の紹介、同じ端末や同じ回線からの複数アカウントの登録など、不正と判断した紹介は対象外になり、特典を取り消すことがあります。"
 msgstr "自分自身の紹介、同じ端末や同じ回線からの複数アカウントの登録など、不正と判断した紹介は対象外になり、特典を取り消すことがあります。"
@@ -26793,6 +26797,10 @@ msgstr "見る・推す"
 msgctxt "New followers"
 msgid "フォロー"
 msgstr "フォロー"
+
+#: app/routes/($lang).generation_.studio/utils/studio-catalog.ts
+msgid "デッサン人形（ややデフォルメ）"
+msgstr "デッサン人形（ややデフォルメ）"
 
 #: app/routes/($lang).settings.profile/components/setting-profile-form.tsx
 msgid "R18"

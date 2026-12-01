@@ -20279,6 +20279,10 @@ msgstr "Não foi possível obter as informações do PNG"
 msgid "に同意したものとします。"
 msgstr "."
 
+#: app/routes/($lang).generation_.studio/utils/studio-catalog.ts
+msgid "デッサン人形（デフォルメ）"
+msgstr "Boneco de desenho (chibi)"
+
 #: app/routes/($lang)._main.invite/components/invite-note-list.tsx
 msgid "自分自身の紹介、同じ端末や同じ回線からの複数アカウントの登録など、不正と判断した紹介は対象外になり、特典を取り消すことがあります。"
 msgstr "Auto-convites e várias contas do mesmo dispositivo ou rede não são elegíveis, e as recompensas podem ser revogadas."
@@ -26791,6 +26795,10 @@ msgstr "Eu navego e apoio"
 msgctxt "New followers"
 msgid "フォロー"
 msgstr "Novos seguidores"
+
+#: app/routes/($lang).generation_.studio/utils/studio-catalog.ts
+msgid "デッサン人形（ややデフォルメ）"
+msgstr "Boneco de desenho (levemente chibi)"
 
 #: app/routes/($lang).settings.profile/components/setting-profile-form.tsx
 msgid "R18"
