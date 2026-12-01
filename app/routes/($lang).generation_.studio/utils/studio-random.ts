@@ -63,6 +63,14 @@ export const applyPosePreset = (
   const hands = person.hands ?? createDefaultHands()
   return {
     ...person,
+    ...(preset.liftY !== undefined
+      ? {
+          transform: {
+            ...person.transform,
+            position: { ...person.transform.position, y: preset.liftY },
+          },
+        }
+      : {}),
     pose: structuredClone(preset.pose),
     hands: {
       ...hands,

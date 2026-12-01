@@ -20,6 +20,10 @@ export type StudioPosePreset = {
   hands?: { left?: StudioHandPresetId; right?: StudioHandPresetId }
   /** 床から浮かせる高さ（m。ジャンプ） */
   liftY?: number
+  /** 全年齢（既定）か R18。R18 は成人体型の人形だけに当てられる */
+  rating?: "all" | "r18"
+  /** 生成のプロンプトに足す言葉（その人物の割り当てプロンプトへ） */
+  tags?: string
 }
 
 const rot = (pitch = 0, roll = 0, yaw = 0): JointRotation => ({
@@ -171,5 +175,191 @@ export const studioPosePresets: StudioPosePreset[] = [
   { id: "kneel", label: msg`ひざ立ち`, pose: base("kneel") },
 ]
 
+/**
+ * R18 のポーズ（成人向けイラストの定番。成人体型の人形だけに当てる）。
+ * ここでは「全年齢」の一覧には出さず、R18 の切り替えのときだけ出す
+ */
+export const studioR18PosePresets: StudioPosePreset[] = [
+  {
+    id: "r18-m-spread",
+    rating: "r18",
+    label: msg`M字開脚`,
+    tags: "m legs, spread legs, lying on back",
+    pose: preset({
+      body: rot(-90),
+      head: rot(-12),
+      rightUpperArm: rot(15, 22),
+      rightLowerArm: rot(20),
+      leftUpperArm: rot(15, 22),
+      leftLowerArm: rot(20),
+      rightUpperLeg: rot(115, 52),
+      rightLowerLeg: rot(-125),
+      leftUpperLeg: rot(115, 52),
+      leftLowerLeg: rot(-125),
+    }),
+  },
+  {
+    id: "r18-all-fours",
+    rating: "r18",
+    label: msg`四つん這い`,
+    tags: "all fours, on all fours, looking at viewer",
+    pose: preset({
+      body: rot(90),
+      head: rot(-70),
+      rightUpperArm: rot(90, 6),
+      rightLowerArm: rot(0),
+      leftUpperArm: rot(90, 6),
+      leftLowerArm: rot(0),
+      rightUpperLeg: rot(90, 6),
+      rightLowerLeg: rot(-90),
+      leftUpperLeg: rot(90, 6),
+      leftLowerLeg: rot(-90),
+    }),
+  },
+  {
+    id: "r18-girl-sit-spread",
+    rating: "r18",
+    label: msg`女の子座り開脚`,
+    tags: "wariza, sitting, spread legs",
+    pose: preset({
+      torso: rot(-6),
+      rightUpperArm: rot(30, 10),
+      rightLowerArm: rot(35),
+      leftUpperArm: rot(30, 10),
+      leftLowerArm: rot(35),
+      rightUpperLeg: rot(85, 14, 40),
+      rightLowerLeg: rot(-160),
+      leftUpperLeg: rot(85, 14, -40),
+      leftLowerLeg: rot(-160),
+    }),
+  },
+  {
+    id: "r18-lie-knees-up",
+    rating: "r18",
+    label: msg`仰向け膝立て`,
+    tags: "lying on back, knees up, spread legs",
+    pose: preset({
+      body: rot(-90),
+      head: rot(0, 0, 10),
+      rightUpperArm: rot(10, 35),
+      leftUpperArm: rot(10, 35),
+      rightUpperLeg: rot(70, 22),
+      rightLowerLeg: rot(-115),
+      leftUpperLeg: rot(70, 22),
+      leftLowerLeg: rot(-115),
+    }),
+  },
+  {
+    id: "r18-prone-hips-up",
+    rating: "r18",
+    label: msg`うつ伏せ尻上げ`,
+    tags: "top-down bottom-up, prone, ass up, face down",
+    pose: preset({
+      body: rot(90),
+      torso: rot(-25),
+      head: rot(-55),
+      rightUpperArm: rot(160, 18),
+      rightLowerArm: rot(25),
+      leftUpperArm: rot(160, 18),
+      leftLowerArm: rot(25),
+      rightUpperLeg: rot(95, 10),
+      rightLowerLeg: rot(-100),
+      leftUpperLeg: rot(95, 10),
+      leftLowerLeg: rot(-100),
+    }),
+  },
+  {
+    id: "r18-hug-knees",
+    rating: "r18",
+    label: msg`脚を抱える`,
+    tags: "legs up, holding own legs, lying on back",
+    pose: preset({
+      body: rot(-90),
+      head: rot(-25),
+      rightUpperArm: rot(95, 8),
+      rightLowerArm: rot(60),
+      leftUpperArm: rot(95, 8),
+      leftLowerArm: rot(60),
+      rightUpperLeg: rot(125, 22),
+      rightLowerLeg: rot(-135),
+      leftUpperLeg: rot(125, 22),
+      leftLowerLeg: rot(-135),
+    }),
+  },
+  {
+    id: "r18-lean-back-open",
+    rating: "r18",
+    label: msg`手をついて脚を開く`,
+    tags: "sitting, spread legs, leaning back, hands on floor",
+    pose: preset({
+      torso: rot(-28),
+      head: rot(10),
+      rightUpperArm: rot(-55, 18),
+      rightLowerArm: rot(8),
+      leftUpperArm: rot(-55, 18),
+      leftLowerArm: rot(8),
+      rightUpperLeg: rot(80, 38),
+      rightLowerLeg: rot(-45),
+      leftUpperLeg: rot(80, 38),
+      leftLowerLeg: rot(-45),
+    }),
+  },
+  {
+    id: "r18-kneel-spread",
+    rating: "r18",
+    label: msg`膝立ち開脚`,
+    tags: "kneeling, spread legs, hands on thighs",
+    pose: preset({
+      torso: rot(8),
+      head: rot(-6),
+      rightUpperArm: rot(25, 10),
+      rightLowerArm: rot(55),
+      leftUpperArm: rot(25, 10),
+      leftLowerArm: rot(55),
+      rightUpperLeg: rot(0, 28),
+      rightLowerLeg: rot(-90),
+      leftUpperLeg: rot(0, 28),
+      leftLowerLeg: rot(-90),
+    }),
+  },
+  {
+    id: "r18-bend-over",
+    rating: "r18",
+    label: msg`前かがみで見返る`,
+    tags: "bent over, from behind, looking back",
+    pose: preset({
+      torso: rot(70),
+      head: rot(-55, 0, 70),
+      rightUpperArm: rot(60, 8),
+      rightLowerArm: rot(6),
+      leftUpperArm: rot(60, 8),
+      leftLowerArm: rot(6),
+      rightUpperLeg: rot(8, 5),
+      rightLowerLeg: rot(-10),
+      leftUpperLeg: rot(8, 5),
+      leftLowerLeg: rot(-10),
+    }),
+  },
+  {
+    id: "r18-leg-up",
+    rating: "r18",
+    label: msg`片脚を上げて寝る`,
+    tags: "lying on back, leg up, spread legs",
+    pose: preset({
+      body: rot(-90),
+      head: rot(0, 0, 18),
+      rightUpperArm: rot(10, 40),
+      leftUpperArm: rot(60, 10),
+      leftLowerArm: rot(60),
+      rightUpperLeg: rot(150, 10),
+      rightLowerLeg: rot(-10),
+      leftUpperLeg: rot(25, 35),
+      leftLowerLeg: rot(-70),
+    }),
+  },
+]
+
 export const findStudioPosePreset = (id: string) =>
-  studioPosePresets.find((item) => item.id === id) ?? null
+  studioPosePresets.find((item) => item.id === id) ??
+  studioR18PosePresets.find((item) => item.id === id) ??
+  null
