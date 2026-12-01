@@ -2168,6 +2168,10 @@ msgctxt "4th anniversary stats"
 msgid "ブックマーク"
 msgstr "ブックマーク"
 
+#: app/routes/($lang).generation_.studio/components/studio-scene-text.tsx
+msgid "シーン・背景（例: 夕方の教室、窓から光）"
+msgstr "シーン・背景（例: 夕方の教室、窓から光）"
+
 #: app/components/verification-dialog.tsx
 msgid "認証が失敗いたしました。"
 msgstr "認証が失敗いたしました。"
@@ -2440,6 +2444,10 @@ msgstr "生成して選ぶ"
 #: app/routes/($lang)._main._index/components/home-guest-join-card.tsx
 msgid "好みに合わせたおすすめ"
 msgstr "好みに合わせたおすすめ"
+
+#: app/routes/($lang).generation_.studio/components/studio-scene-text.tsx
+msgid "シーン・背景"
+msgstr "シーン・背景"
 
 #: app/components/model-library/model-library-import-dialog.tsx
 msgid "取り込む"
@@ -4702,6 +4710,10 @@ msgstr "無料で登録すると、画像生成に使えるコインを受け取
 msgid "公開しているモデル・LoRA"
 msgstr "公開しているモデル・LoRA"
 
+#: app/routes/($lang).generation_.studio/components/studio-bottom-bar.tsx
+msgid "プランを見る・コインを買う"
+msgstr "プランを見る・コインを買う"
+
 #: app/routes/($lang).requests.open.$id/route.tsx
 msgid "18歳以上ですか？"
 msgstr "18歳以上ですか？"
@@ -5314,6 +5326,10 @@ msgstr "新着の作品"
 #: app/routes/($lang)._main._index/components/home-guest-hero.tsx
 msgid "人気の作品を見る"
 msgstr "人気の作品を見る"
+
+#: app/routes/($lang).generation_.studio/components/studio-scene-text.tsx
+msgid "補足（例: やわらかい色、アニメ塗り、映画のワンシーン風）"
+msgstr "補足（例: やわらかい色、アニメ塗り、映画のワンシーン風）"
 
 #: app/routes/($lang)._main.new.text/hooks/use-post-text-submit.ts
 msgctxt "Please enter the scheduled post time"
@@ -7094,6 +7110,12 @@ msgstr "ユーザー主催投稿企画一覧"
 #: app/components/pictor-run/pictor-run-lobby.ts
 msgid "すわる"
 msgstr "すわる"
+
+#. placeholder {0}: cost.coins
+#. placeholder {1}: (balance ?? 0).toLocaleString()
+#: app/routes/($lang).generation_.studio/components/studio-bottom-bar.tsx
+msgid "コインが足りません（{0}コイン必要・残り{1}）"
+msgstr "コインが足りません（{0}コイン必要・残り{1}）"
 
 #: app/routes/($lang)._main._index/components/home-header-not-logged-in-menu.tsx
 msgid "カラーの設定"
@@ -21959,6 +21981,10 @@ msgstr "プランを休止中です"
 msgid "ライト以上のプランで4枚まで"
 msgstr "ライト以上のプランで4枚まで"
 
+#: app/routes/($lang).generation_.studio/components/studio-floating-toolbar.tsx
+msgid "吹き出しを消す"
+msgstr "吹き出しを消す"
+
 #: app/routes/($lang)._main.rankings._index/components/rookie-ranking.tsx
 msgid "まだ集計がありません"
 msgstr "まだ集計がありません"
@@ -23014,6 +23040,10 @@ msgstr "順位なし"
 msgid "男の子"
 msgstr "男の子"
 
+#: app/routes/($lang).generation_.studio/components/studio-scene-text.tsx
+msgid "補足情報"
+msgstr "補足情報"
+
 #: app/routes/($lang)._main.gacha.rates/route.tsx
 msgid "UUR は交換 pt・かけらでは交換できません（ガチャで当てた人だけのものです）。かぶることもありません。"
 msgstr "UUR は交換 pt・かけらでは交換できません（ガチャで当てた人だけのものです）。かぶることもありません。"
@@ -24015,6 +24045,10 @@ msgstr "サウンド"
 #: app/routes/($lang)._main._index/components/home-guest-hero.tsx
 msgid "AIイラストを、"
 msgstr "AIイラストを、"
+
+#: app/routes/($lang).generation_.studio/components/studio-floating-toolbar.tsx
+msgid "吹き出しを隠す"
+msgstr "吹き出しを隠す"
 
 #: app/routes/($lang).generation._index/components/config-view/generation-config-count.tsx
 #: app/routes/($lang).generation._index/utils/find-generation-submit-block.ts
@@ -26128,6 +26162,10 @@ msgstr "挿絵"
 #: app/routes/($lang)._main._index/components/follow-tags-feed-contents.tsx
 msgid "登録したタグの新しい作品が、ここに届きます。"
 msgstr "登録したタグの新しい作品が、ここに届きます。"
+
+#: app/routes/($lang).generation_.studio/components/studio-floating-toolbar.tsx
+msgid "吹き出しを表示"
+msgstr "吹き出しを表示"
 
 #: app/routes/($lang)._main.new.image/components/post-form-item-model.tsx
 msgid "モデル名に改行や使えない文字が入っています"
@@ -33712,6 +33750,10 @@ msgstr "必須の質問それぞれで 1 つ以上選んでください"
 #: app/routes/($lang)._main.generation.about/components/generation-about-page.tsx
 msgid "高クオリティな画像を手軽に生成できる！"
 msgstr "高クオリティな画像を手軽に生成できる！"
+
+#: app/routes/($lang).generation_.studio/components/studio-scene-text.tsx
+msgid "シーン・背景 / 補足"
+msgstr "シーン・背景 / 補足"
 
 #: app/routes/($lang).r._index/components/sensitive-home-about.tsx
 msgid "このコーナーについて"

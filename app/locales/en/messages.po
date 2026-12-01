@@ -2174,6 +2174,10 @@ msgctxt "4th anniversary stats"
 msgid "ブックマーク"
 msgstr "Bookmarks"
 
+#: app/routes/($lang).generation_.studio/components/studio-scene-text.tsx
+msgid "シーン・背景（例: 夕方の教室、窓から光）"
+msgstr "Scene/Background (e.g., evening classroom, light from window)"
+
 #: app/components/verification-dialog.tsx
 msgid "認証が失敗いたしました。"
 msgstr "Verification failed."
@@ -2446,6 +2450,10 @@ msgstr "Generate and choose"
 #: app/routes/($lang)._main._index/components/home-guest-join-card.tsx
 msgid "好みに合わせたおすすめ"
 msgstr "Picks tailored to you"
+
+#: app/routes/($lang).generation_.studio/components/studio-scene-text.tsx
+msgid "シーン・背景"
+msgstr "Scene/Background"
 
 #: app/components/model-library/model-library-import-dialog.tsx
 msgid "取り込む"
@@ -4708,6 +4716,10 @@ msgstr "Sign up free and get coins for AI image generation"
 msgid "公開しているモデル・LoRA"
 msgstr "Models & LoRAs"
 
+#: app/routes/($lang).generation_.studio/components/studio-bottom-bar.tsx
+msgid "プランを見る・コインを買う"
+msgstr "View plans / Buy coins"
+
 #: app/routes/($lang).requests.open.$id/route.tsx
 msgid "18歳以上ですか？"
 msgstr "Are you 18 or older?"
@@ -5319,6 +5331,10 @@ msgstr "Latest works"
 #: app/routes/($lang)._main._index/components/home-guest-hero.tsx
 msgid "人気の作品を見る"
 msgstr "See popular works"
+
+#: app/routes/($lang).generation_.studio/components/studio-scene-text.tsx
+msgid "補足（例: やわらかい色、アニメ塗り、映画のワンシーン風）"
+msgstr "Additional details (e.g., soft colors, anime style, movie scene style)"
 
 #: app/routes/($lang)._main.new.text/hooks/use-post-text-submit.ts
 msgctxt "Please enter the scheduled post time"
@@ -7099,6 +7115,12 @@ msgstr "User-hosted events"
 #: app/components/pictor-run/pictor-run-lobby.ts
 msgid "すわる"
 msgstr "Sit"
+
+#. placeholder {0}: cost.coins
+#. placeholder {1}: (balance ?? 0).toLocaleString()
+#: app/routes/($lang).generation_.studio/components/studio-bottom-bar.tsx
+msgid "コインが足りません（{0}コイン必要・残り{1}）"
+msgstr "Not enough coins ({0} required, {1} remaining)"
 
 #: app/routes/($lang)._main._index/components/home-header-not-logged-in-menu.tsx
 msgid "カラーの設定"
@@ -21963,6 +21985,10 @@ msgstr "Your plan is paused"
 msgid "ライト以上のプランで4枚まで"
 msgstr "Up to 4 with LITE+"
 
+#: app/routes/($lang).generation_.studio/components/studio-floating-toolbar.tsx
+msgid "吹き出しを消す"
+msgstr "Remove speech bubble"
+
 #: app/routes/($lang)._main.rankings._index/components/rookie-ranking.tsx
 msgid "まだ集計がありません"
 msgstr "No ranking yet"
@@ -23018,6 +23044,10 @@ msgstr "Not ranked"
 msgid "男の子"
 msgstr "Boy"
 
+#: app/routes/($lang).generation_.studio/components/studio-scene-text.tsx
+msgid "補足情報"
+msgstr "Additional details"
+
 #: app/routes/($lang)._main.gacha.rates/route.tsx
 msgid "UUR は交換 pt・かけらでは交換できません（ガチャで当てた人だけのものです）。かぶることもありません。"
 msgstr "UUR cannot be obtained with exchange pt or shards (it belongs only to the person who wins it from the gacha). There are no duplicates."
@@ -24019,6 +24049,10 @@ msgstr "Sound"
 #: app/routes/($lang)._main._index/components/home-guest-hero.tsx
 msgid "AIイラストを、"
 msgstr "See, make and "
+
+#: app/routes/($lang).generation_.studio/components/studio-floating-toolbar.tsx
+msgid "吹き出しを隠す"
+msgstr "Hide speech bubble"
 
 #: app/routes/($lang).generation._index/components/config-view/generation-config-count.tsx
 #: app/routes/($lang).generation._index/utils/find-generation-submit-block.ts
@@ -26132,6 +26166,10 @@ msgstr "Image"
 #: app/routes/($lang)._main._index/components/follow-tags-feed-contents.tsx
 msgid "登録したタグの新しい作品が、ここに届きます。"
 msgstr "New works with your tags will appear here."
+
+#: app/routes/($lang).generation_.studio/components/studio-floating-toolbar.tsx
+msgid "吹き出しを表示"
+msgstr "Show speech bubble"
 
 #: app/routes/($lang)._main.new.image/components/post-form-item-model.tsx
 msgid "モデル名に改行や使えない文字が入っています"
@@ -33716,6 +33754,10 @@ msgstr "Please choose at least one option for each required question"
 #: app/routes/($lang)._main.generation.about/components/generation-about-page.tsx
 msgid "高クオリティな画像を手軽に生成できる！"
 msgstr "Generate High-Quality Images Easily!"
+
+#: app/routes/($lang).generation_.studio/components/studio-scene-text.tsx
+msgid "シーン・背景 / 補足"
+msgstr "Scene/Background / Additional details"
 
 #: app/routes/($lang).r._index/components/sensitive-home-about.tsx
 msgid "このコーナーについて"

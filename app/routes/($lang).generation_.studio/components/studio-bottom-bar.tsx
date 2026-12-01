@@ -1,4 +1,5 @@
 import { useLingui } from "@lingui/react/macro"
+import { Link } from "~/lib/app/locale-router"
 import {
   DicesIcon,
   Loader2Icon,
@@ -112,11 +113,24 @@ export function StudioBottomBar(props: Props) {
   const cost = useStudioGenerationCost()
   const balance = useStudioCoinBalance()
   const isBusy = props.isGenerating || props.status?.isGenerating === true
+  // コインが足りないときは、押す前から赤く知らせて、プラン・コイン購入の入口を出す
+  const isCoinShort =
+    !props.isLoggedOut && balance !== null && cost.coins > balance
 
   const roundButton =
     "flex size-10 shrink-0 items-center justify-center rounded-full text-white/85 hover:bg-white/15 disabled:opacity-30 disabled:hover:bg-transparent"
 
   return (
+    <div className="flex flex-col items-center gap-1.5">
+      {isCoinShort && (
+        <Link
+          to="/plus#plans"
+          data-testid="studio-coin-short-link"
+          className="pointer-events-auto rounded-full bg-neutral-900/80 px-3 py-1 font-medium text-red-400 text-xs underline backdrop-blur"
+        >
+          {t`プランを見る・コインを買う`}
+        </Link>
+      )}
     <div
       className="pointer-events-auto mx-auto flex w-fit max-w-full items-center gap-1 rounded-full bg-neutral-900/80 p-1 shadow-lg ring-1 ring-white/10 backdrop-blur"
       data-testid="studio-bottom-bar"
@@ -154,7 +168,12 @@ export function StudioBottomBar(props: Props) {
             ? undefined
             : t`残り${balance.toLocaleString()}コイン`
         }
-        className="flex h-10 shrink-0 items-center justify-center gap-2 rounded-full bg-gradient-to-r from-fuchsia-500 to-violet-500 px-5 font-bold text-sm text-white transition-opacity hover:opacity-90 disabled:opacity-60"
+        className={cn(
+          "flex h-10 shrink-0 items-center justify-center gap-2 rounded-full px-5 font-bold text-sm text-white transition-opacity hover:opacity-90 disabled:opacity-60",
+          isCoinShort
+            ? "bg-red-600"
+            : "bg-gradient-to-r from-fuchsia-500 to-violet-500",
+        )}
       >
         {isBusy ? (
           <Loader2Icon className="size-4 animate-spin" />
@@ -165,9 +184,12 @@ export function StudioBottomBar(props: Props) {
           {props.status?.isGenerating ? props.status.label : t`生成`}
         </span>
         <span className="font-normal text-xs opacity-90">
-          {t`${cost.coins}コイン`}
+          {isCoinShort
+            ? t`コイン不足（${cost.coins}必要・残り${(balance ?? 0).toLocaleString()}）`
+            : t`${cost.coins}コイン`}
         </span>
       </button>
+    </div>
     </div>
   )
 }

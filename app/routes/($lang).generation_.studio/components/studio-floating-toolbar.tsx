@@ -1,6 +1,8 @@
 import { useLingui } from "@lingui/react/macro"
 import {
   CopyIcon,
+  MessageSquareIcon,
+  XIcon,
   HandIcon,
   PersonStandingIcon,
   Settings2Icon,
@@ -37,8 +39,11 @@ type Props = {
     prompt: string
     onChangePrompt: (prompt: string, mergeKey?: string) => void
     onOpenDetail: () => void
+    onClose?: () => void
   }
   isCompact?: boolean
+  isBubbleHidden?: boolean
+  onToggleBubble?: () => void
   /** スマホ: 選択中の名前と、詳細・手を開くボタン */
   name?: string
   onOpenDetail?: () => void
@@ -51,12 +56,12 @@ type Props = {
 export function StudioFloatingToolbar(props: Props) {
   const { t } = useLingui()
   if (props.isCompact) return <StudioMobileSelectionBar {...props} />
-  const width = props.bubble ? (props.isCompact ? 240 : 280) : 252
+  const width = props.bubble && !props.isBubbleHidden ? 200 : 252
   const left = Math.min(
     Math.max(props.anchor.x - width / 2, 8),
     props.bounds.width - width - 8,
   )
-  const estimatedHeight = props.bubble ? 150 : 44
+  const estimatedHeight = props.bubble && !props.isBubbleHidden ? 96 : 44
   // 上の「見た目・ポーズ・奥行き」の切り替えに重ならないように
   const top = Math.max(44, props.anchor.y - estimatedHeight - 10)
   const tools: { id: StudioGizmoTool; label: string; icon: typeof MoveIcon }[] =
@@ -130,10 +135,22 @@ export function StudioFloatingToolbar(props: Props) {
         >
           <Trash2Icon className="size-4" />
         </button>
+        {props.onToggleBubble && (
+          <button
+            type="button"
+            onClick={props.onToggleBubble}
+            title={props.isBubbleHidden ? t`吹き出しを表示` : t`吹き出しを隠す`}
+            aria-label={props.isBubbleHidden ? t`吹き出しを表示` : t`吹き出しを隠す`}
+            aria-pressed={!props.isBubbleHidden}
+            className={cn(button, !props.isBubbleHidden && "text-fuchsia-300")}
+          >
+            <MessageSquareIcon className="size-4" />
+          </button>
+        )}
       </div>
-      {props.bubble && (
+      {props.bubble && !props.isBubbleHidden && (
         <div
-          className="pointer-events-auto relative w-full rounded-2xl bg-white p-2 text-neutral-900 shadow-xl"
+          className="pointer-events-auto relative w-full rounded-xl bg-white/80 p-1.5 text-neutral-900 shadow-md backdrop-blur"
           data-testid="studio-character-bubble"
         >
           <input
@@ -143,9 +160,20 @@ export function StudioFloatingToolbar(props: Props) {
             }
             placeholder={t`見た目・表情（例: 銀髪ロング、笑顔）`}
             maxLength={400}
-            className="h-8 w-full rounded-lg bg-neutral-100 px-2 text-xs outline-none placeholder:text-neutral-400 focus:ring-2 focus:ring-fuchsia-400"
+            className="h-6 w-full rounded-md bg-neutral-100/80 px-1.5 pr-5 text-[11px] outline-none placeholder:text-neutral-400 focus:ring-2 focus:ring-fuchsia-400"
           />
-          <div className="mt-1.5 flex items-center justify-between gap-0.5">
+          {props.bubble.onClose && (
+            <button
+              type="button"
+              onClick={props.bubble.onClose}
+              aria-label={t`吹き出しを消す`}
+              title={t`吹き出しを消す`}
+              className="absolute top-1.5 right-1.5 flex size-5 items-center justify-center rounded-full text-neutral-500 hover:bg-neutral-200"
+            >
+              <XIcon className="size-3" />
+            </button>
+          )}
+          <div className="mt-1 flex items-center justify-between gap-0.5">
             {studioExpressionWords.slice(0, 6).map((item) => (
               <button
                 key={item.id}
@@ -165,7 +193,7 @@ export function StudioFloatingToolbar(props: Props) {
                   expression?.id === item.id && "bg-fuchsia-200",
                 )}
               >
-                <StudioExpressionIcon icon={item.icon} className="size-7" />
+                <StudioExpressionIcon icon={item.icon} className="size-5" />
               </button>
             ))}
             <button
@@ -199,7 +227,7 @@ function StudioMobileSelectionBar(props: Props) {
         <span className="max-w-[5.5rem] truncate text-white text-xs">
           {props.name}
         </span>
-        {props.bubble && (
+        {props.onOpenHands && (
           <button
             type="button"
             onClick={props.onOpenDetail}

@@ -15,6 +15,11 @@ import text from "~/assets/terms.md?raw"
 import { AppLoadingPage } from "~/components/app/app-loading-page"
 import { AuthContext } from "~/contexts/auth-context"
 import { cn } from "~/lib/utils"
+import {
+  findStudioRestoreTarget,
+  takeStudioConfigBackup,
+  type StudioConfigBackup,
+} from "~/routes/($lang).generation_.studio/utils/studio-config-restore"
 import { GenerationSubmissionView } from "~/routes/($lang).generation._index/components/submission-view/generation-submit-view"
 import { useGenerationContext } from "~/routes/($lang).generation._index/hooks/use-generation-context"
 import { useUserModelSelection } from "~/routes/($lang).generation._index/hooks/use-user-model-selection"
@@ -71,6 +76,7 @@ import {
   StudioPromptField,
   StudioRandomButton,
 } from "~/routes/($lang).generation_.studio/components/studio-bottom-bar"
+import { StudioSceneText } from "~/routes/($lang).generation_.studio/components/studio-scene-text"
 import {
   type StudioGizmoTool,
   StudioFloatingToolbar,
@@ -161,6 +167,7 @@ import {
   findStudioControlNetOutput,
   findStudioGuideOutput,
   isDepthLayer,
+  splitPromptTags,
   type StudioGuideMode as StudioGuideModeValue,
   toStudioPrompt,
 } from "~/routes/($lang).generation_.studio/utils/studio-generation"
@@ -291,6 +298,10 @@ const clampDegrees = (value: number) => Math.max(-180, Math.min(180, value))
 function StudioWorkspace() {
   const { t, i18n } = useLingui()
   const context = useGenerationContext()
+  // スタジオが生成のたびに書き換える生成設定の控え（離れるときにテキスト版の状態へ戻す）
+  const contextRef = useRef(context)
+  contextRef.current = context
+  const configBackupRef = useRef<StudioConfigBackup | null>(null)
   const authContext = useContext(AuthContext)
   const userModelSelection = useUserModelSelection()
   const isDesktop = useMediaQuery("(min-width: 768px)")
@@ -1128,7 +1139,11 @@ function StudioWorkspace() {
     const promptResult = toStudioPrompt({
       people: orderedPeople,
       boxes: orderedPeople.map((person) => boxes.get(person.id) ?? null),
-      sceneTags: findSceneTags(scene),
+      sceneTags: [
+        ...splitPromptTags(scene.sceneText ?? ""),
+        ...findSceneTags(scene),
+        ...splitPromptTags(scene.noteText ?? ""),
+      ],
       isBreakSupported,
     })
     const angle = engine.findCameraAngle(
@@ -1141,6 +1156,9 @@ function StudioWorkspace() {
       mode: guideMode,
       hasDepthLayer: scene.layers.some(isDepthLayer),
     })
+    if (configBackupRef.current === null) {
+      configBackupRef.current = takeStudioConfigBackup(context.config)
+    }
     let image: string | null = null
     if (guide.main === "pose") {
       image = engine.renderPoseImage(size.width, size.height)
@@ -1201,6 +1219,13 @@ function StudioWorkspace() {
     if (promptResult.addition === "") localStorage.removeItem(addedPromptKey)
     else localStorage.setItem(addedPromptKey, promptResult.addition)
     context.updatePrompt(prompt)
+    // 日本語の文章（シーン・補足）があるときは、生成画面の「日本語で生成」と同じ仕組み（サーバー側で英語タグに変換）を使う
+    if (
+      /[^\u0000-\u007f]/.test(`${scene.sceneText ?? ""}${scene.noteText ?? ""}`) &&
+      context.config.languageUsedForPrompt !== "jp"
+    ) {
+      context.changeLanguageUsedForPrompt("jp")
+    }
     // 履歴から「シーンを開く」ために、シーンと小さいサムネを控えておく（失敗しても生成は続ける）
     try {
       const thumbWidth = 320
@@ -1221,6 +1246,29 @@ function StudioWorkspace() {
     setIsGenerating(true)
     setPendingSubmit({ prompt, image })
   }
+
+  // スタジオを離れるときは、スタジオが入れた ControlNet・プロンプトをテキスト版の状態に戻す
+  useEffect(() => {
+    return () => {
+      const backup = configBackupRef.current
+      if (backup === null) return
+      configBackupRef.current = null
+      const target = findStudioRestoreTarget(backup)
+      const current = contextRef.current
+      current.changeControlNetModuleAndModelAndImage(
+        target.controlNetModel,
+        target.controlNetModule,
+        target.controlNetImageBase64,
+        target.controlNetMaskImageBase64,
+        target.controlNetWeight,
+        target.controlNetGuidanceEnd,
+      )
+      current.changeControlNetEnabled(target.controlNetEnabled === true)
+      current.changeI2iImageBase64(target.i2iImageBase64)
+      current.updatePrompt(target.promptText)
+      localStorage.removeItem(addedPromptKey)
+    }
+  }, [])
 
   // 設定が画面に反映されてから、生成ボタン（生成画面と同じ仕組み）を押す
   useEffect(() => {
@@ -1670,9 +1718,36 @@ function StudioWorkspace() {
               isVisible: !layer.isVisible,
             }))
           }
+          isBubbleHidden={
+            scene.isBubbleHidden === true ||
+            (selected.kind === "person" && selected.isBubbleClosed === true)
+          }
+          onToggleBubble={() =>
+            update((current) => {
+              const isHidden =
+                current.isBubbleHidden === true ||
+                (selected.kind === "person" && selected.isBubbleClosed === true)
+              return {
+                ...updateLayer(current, selected.id, (layer) =>
+                  layer.kind === "person"
+                    ? { ...layer, isBubbleClosed: false }
+                    : layer,
+                ),
+                isBubbleHidden: !isHidden,
+              }
+            })
+          }
           bubble={
-            selected.kind === "person" && !isDesktop
+            selected.kind === "person" &&
+            !isDesktop &&
+            selected.isBubbleClosed !== true
               ? {
+                  onClose: () =>
+                    changeLayer(selected.id, (layer) =>
+                      layer.kind === "person"
+                        ? { ...layer, isBubbleClosed: true }
+                        : layer,
+                    ),
                   prompt: selected.prompt,
                   onChangePrompt: (prompt, mergeKey) =>
                     changeLayer(
@@ -1996,6 +2071,7 @@ function StudioWorkspace() {
       case "scene":
         return (
           <div className="space-y-3">
+            {sceneTextBox}
             <StudioPromptField />
             {assetPanel("scene")}
           </div>
@@ -2040,6 +2116,20 @@ function StudioWorkspace() {
         )
     }
   }
+
+  const sceneTextBox = (
+    <StudioSceneText
+      isFlat
+      isCompact={!isDesktop}
+      sceneText={scene.sceneText ?? ""}
+      noteText={scene.noteText ?? ""}
+      onChange={(patch) =>
+        update((current) => ({ ...current, ...patch }), {
+          mergeKey: "scene-text",
+        })
+      }
+    />
+  )
 
   const bottomBar = (
     <StudioBottomBar
