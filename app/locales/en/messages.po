@@ -9253,6 +9253,11 @@ msgstr "Crop"
 msgid "現在の設定をメモする"
 msgstr "Save current settings"
 
+#: app/config.ts
+msgctxt "meta"
+msgid "{style}の絵柄で投稿しているAIイラストの作家の一覧です。代表作・よく付けるタグ・最後に投稿した日を見比べて、好みの作家を見つけられます。最近アクティブな作家から、前に投稿していた作家まで探せます。"
+msgstr "This is a list of creators posting AI illustrations in the {style} style. Compare representative works, common tags, and last post dates to find your favorite creators. You can search for everyone from recently active creators to those who have posted in the past."
+
 #: app/routes/($lang)._main.new.image/components/post-form-item-draggable-images.tsx
 msgid "クリップボードから貼り付けも可能"
 msgstr "You can also paste from the clipboard"
@@ -24175,6 +24180,10 @@ msgstr "Plan changed. You're now on {nextPassName} and were charged ¥{chargedNo
 msgid "やわらかく明るい、パステル寄り"
 msgstr "Soft and bright, leaning towards pastel"
 
+#: app/routes/($lang)._main.posts.$post._index/components/work-discovery-sections.tsx
+msgid "作者と絵柄やよく描くものが近い作家"
+msgstr "Creators with similar styles or subjects"
+
 #: app/components/pictor-run/pictor-run-overlay.tsx
 msgid "ころんじゃった…！"
 msgstr "Oops, I tripped!"
@@ -32023,6 +32032,11 @@ msgstr "Members (total)"
 msgid "実績のバッジを集めてフリーコインをもらう"
 msgstr "Collect achievement badges and earn free coins"
 
+#: app/config.ts
+msgctxt "meta"
+msgid "{style}のAIイラスト作家（R18）"
+msgstr "{style} AI illustration creators (R18)"
+
 #: app/routes/($lang)._main.posts.$post.image.edit._index/components/ai-evaluation-section.tsx
 msgid "コメントのみ"
 msgstr "Comment Only"
@@ -32864,6 +32878,10 @@ msgstr "{0} premium coins"
 #: app/lib/achievements/achievement-ui.ts
 msgid "Aipictors と過ごす"
 msgstr "Time with Aipictors"
+
+#: app/routes/($lang)._main.posts.$post._index/components/work-discovery-sections.tsx
+msgid "この絵柄が好きなら"
+msgstr "If you like this style"
 
 #: app/utils/image-filter-utils.ts
 msgid "描画"
@@ -36378,6 +36396,11 @@ msgctxt "All models"
 msgid "モデル一覧"
 msgstr "All models"
 
+#: app/config.ts
+msgctxt "meta"
+msgid "{style}のAIイラスト作家"
+msgstr "{style} AI illustration creators"
+
 #: app/utils/leave-survey.ts
 msgid "ときどき"
 msgstr "Sometimes"
@@ -37287,6 +37310,11 @@ msgstr "Muted users"
 #: app/routes/($lang).generation._index/components/submission-view/lite-day-trial-followup-dialog.tsx
 msgid "今日は無料で作る"
 msgstr "Stay on free today"
+
+#: app/config.ts
+msgctxt "meta"
+msgid "18歳以上の方向けに、{style}の絵柄で投稿しているR18のAIイラストの作家を一覧で紹介します。"
+msgstr "A list of R18 AI illustration creators posting in the {style} style for users aged 18 and older."
 
 #: app/routes/($lang)._main.new.image/components/post-image-form-uploader.tsx
 msgid "おすすめあり"

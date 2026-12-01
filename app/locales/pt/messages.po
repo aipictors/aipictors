@@ -5086,7 +5086,7 @@ msgstr "Publicar uma encomenda | Encomendas abertas | Aipictors"
 
 #: app/components/style-creators/style-creator-card.tsx
 msgid "{years}年前に投稿"
-msgstr ""
+msgstr "Postado há {years} anos"
 
 #: app/components/user/follow-relation-view.tsx
 msgid "ログインするとフォロー中のユーザーとフォロワーを確認できます"
@@ -9247,6 +9247,11 @@ msgstr "Recortar"
 msgid "現在の設定をメモする"
 msgstr "Salvar configurações atuais"
 
+#: app/config.ts
+msgctxt "meta"
+msgid "{style}の絵柄で投稿しているAIイラストの作家の一覧です。代表作・よく付けるタグ・最後に投稿した日を見比べて、好みの作家を見つけられます。最近アクティブな作家から、前に投稿していた作家まで探せます。"
+msgstr "Esta é uma lista de criadores que publicam ilustrações de IA com o estilo {style}. Compare obras representativas, tags comuns e a data da última publicação para encontrar seus criadores favoritos. Você pode pesquisar desde criadores ativos recentemente até aqueles que publicaram no passado."
+
 #: app/routes/($lang)._main.new.image/components/post-form-item-draggable-images.tsx
 msgid "クリップボードから貼り付けも可能"
 msgstr "Você também pode colar da área de transferência"
@@ -11274,7 +11279,7 @@ msgstr "Não foi possível carregar os estilos"
 
 #: app/components/style-creators/style-creator-card.tsx
 msgid "{days}日前に投稿"
-msgstr ""
+msgstr "Postado há {days} dias"
 
 #: app/routes/($lang).events.aipictors-4th-anniversary/anniversary-4th-labels.ts
 msgctxt "4th anniversary stats"
@@ -20941,7 +20946,7 @@ msgstr "Motivo da denúncia (visível apenas para a moderação)"
 
 #: app/components/style-creators/style-creator-card.tsx
 msgid "{months}か月前に投稿"
-msgstr ""
+msgstr "Postado há {months} meses"
 
 #: app/components/genre-works/genre-works-page.tsx
 msgid "作り方"
@@ -24168,6 +24173,10 @@ msgstr "Plano alterado. Agora você está no {nextPassName} e foi cobrado em ¥{
 #: app/routes/($lang).generation._index/components/config-view/generation-config-noise.tsx
 msgid "やわらかく明るい、パステル寄り"
 msgstr "Suave e claro, puxado para o tom pastel"
+
+#: app/routes/($lang)._main.posts.$post._index/components/work-discovery-sections.tsx
+msgid "作者と絵柄やよく描くものが近い作家"
+msgstr "Criadores com estilos ou temas semelhantes"
 
 #: app/components/pictor-run/pictor-run-overlay.tsx
 msgid "ころんじゃった…！"
@@ -32017,6 +32026,11 @@ msgstr "Pessoas cadastradas (total)"
 msgid "実績のバッジを集めてフリーコインをもらう"
 msgstr "Colete selos de conquistas e ganhe moedas grátis"
 
+#: app/config.ts
+msgctxt "meta"
+msgid "{style}のAIイラスト作家（R18）"
+msgstr "Criadores de ilustrações de IA com estilo {style} (R18)"
+
 #: app/routes/($lang)._main.posts.$post.image.edit._index/components/ai-evaluation-section.tsx
 msgid "コメントのみ"
 msgstr "Só comentário"
@@ -32858,6 +32872,10 @@ msgstr "{0} moedas premium"
 #: app/lib/achievements/achievement-ui.ts
 msgid "Aipictors と過ごす"
 msgstr "Tempo com Aipictors"
+
+#: app/routes/($lang)._main.posts.$post._index/components/work-discovery-sections.tsx
+msgid "この絵柄が好きなら"
+msgstr "Se você gosta deste estilo"
 
 #: app/utils/image-filter-utils.ts
 msgid "描画"
@@ -36372,6 +36390,11 @@ msgctxt "All models"
 msgid "モデル一覧"
 msgstr "Todos os modelos"
 
+#: app/config.ts
+msgctxt "meta"
+msgid "{style}のAIイラスト作家"
+msgstr "Criadores de ilustrações de IA com estilo {style}"
+
 #: app/utils/leave-survey.ts
 msgid "ときどき"
 msgstr "Às vezes"
@@ -37281,6 +37304,11 @@ msgstr "Usuários silenciados"
 #: app/routes/($lang).generation._index/components/submission-view/lite-day-trial-followup-dialog.tsx
 msgid "今日は無料で作る"
 msgstr "Fazer de graça hoje"
+
+#: app/config.ts
+msgctxt "meta"
+msgid "18歳以上の方向けに、{style}の絵柄で投稿しているR18のAIイラストの作家を一覧で紹介します。"
+msgstr "Para usuários com mais de 18 anos, apresentamos uma lista de criadores de ilustrações de IA R18 que publicam com o estilo {style}."
 
 #: app/routes/($lang)._main.new.image/components/post-image-form-uploader.tsx
 msgid "おすすめあり"

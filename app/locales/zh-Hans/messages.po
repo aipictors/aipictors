@@ -9247,6 +9247,11 @@ msgstr "裁剪"
 msgid "現在の設定をメモする"
 msgstr "保存当前设置"
 
+#: app/config.ts
+msgctxt "meta"
+msgid "{style}の絵柄で投稿しているAIイラストの作家の一覧です。代表作・よく付けるタグ・最後に投稿した日を見比べて、好みの作家を見つけられます。最近アクティブな作家から、前に投稿していた作家まで探せます。"
+msgstr "这是以 {style} 风格发布 AI 插画的创作者列表。通过比较代表作、常用标签以及最近发布日期，你可以找到喜欢的创作者。从近期活跃的创作者到曾经发布过的创作者，你都可以搜索到。"
+
 #: app/routes/($lang)._main.new.image/components/post-form-item-draggable-images.tsx
 msgid "クリップボードから貼り付けも可能"
 msgstr "也可以从剪贴板粘贴"
@@ -24169,6 +24174,10 @@ msgstr "方案已更改。你现在使用的是 {nextPassName}，本次已扣款
 msgid "やわらかく明るい、パステル寄り"
 msgstr "柔和明亮，偏向粉彩"
 
+#: app/routes/($lang)._main.posts.$post._index/components/work-discovery-sections.tsx
+msgid "作者と絵柄やよく描くものが近い作家"
+msgstr "画风或创作内容相似的创作者"
+
 #: app/components/pictor-run/pictor-run-overlay.tsx
 msgid "ころんじゃった…！"
 msgstr "哎呀，摔倒了！"
@@ -32017,6 +32026,11 @@ msgstr "注册人数（累计）"
 msgid "実績のバッジを集めてフリーコインをもらう"
 msgstr "收集成就徽章，赚取免费金币"
 
+#: app/config.ts
+msgctxt "meta"
+msgid "{style}のAIイラスト作家（R18）"
+msgstr "{style} AI 插画创作者（R18）"
+
 #: app/routes/($lang)._main.posts.$post.image.edit._index/components/ai-evaluation-section.tsx
 msgid "コメントのみ"
 msgstr "仅评论"
@@ -32858,6 +32872,10 @@ msgstr "{0} 高级金币"
 #: app/lib/achievements/achievement-ui.ts
 msgid "Aipictors と過ごす"
 msgstr "与 Aipictors 共度的时光"
+
+#: app/routes/($lang)._main.posts.$post._index/components/work-discovery-sections.tsx
+msgid "この絵柄が好きなら"
+msgstr "如果你喜欢这种画风"
 
 #: app/utils/image-filter-utils.ts
 msgid "描画"
@@ -36372,6 +36390,11 @@ msgctxt "All models"
 msgid "モデル一覧"
 msgstr "模型列表"
 
+#: app/config.ts
+msgctxt "meta"
+msgid "{style}のAIイラスト作家"
+msgstr "{style} AI 插画创作者"
+
 #: app/utils/leave-survey.ts
 msgid "ときどき"
 msgstr "偶尔"
@@ -37281,6 +37304,11 @@ msgstr "已屏蔽用户"
 #: app/routes/($lang).generation._index/components/submission-view/lite-day-trial-followup-dialog.tsx
 msgid "今日は無料で作る"
 msgstr "今天免费制作"
+
+#: app/config.ts
+msgctxt "meta"
+msgid "18歳以上の方向けに、{style}の絵柄で投稿しているR18のAIイラストの作家を一覧で紹介します。"
+msgstr "为 18 岁以上的用户介绍以 {style} 风格发布 R18 AI 插画的创作者列表。"
 
 #: app/routes/($lang)._main.new.image/components/post-image-form-uploader.tsx
 msgid "おすすめあり"

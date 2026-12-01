@@ -9248,6 +9248,11 @@ msgstr "ครอบตัด"
 msgid "現在の設定をメモする"
 msgstr "บันทึกการตั้งค่าปัจจุบัน"
 
+#: app/config.ts
+msgctxt "meta"
+msgid "{style}の絵柄で投稿しているAIイラストの作家の一覧です。代表作・よく付けるタグ・最後に投稿した日を見比べて、好みの作家を見つけられます。最近アクティブな作家から、前に投稿していた作家まで探せます。"
+msgstr "นี่คือรายชื่อครีเอเตอร์ที่โพสต์ภาพประกอบ AI ในสไตล์ {style} คุณสามารถค้นหาครีเอเตอร์ที่ถูกใจได้โดยการเปรียบเทียบผลงานเด่น แท็กที่ใช้บ่อย และวันที่โพสต์ล่าสุด ซึ่งมีตั้งแต่ครีเอเตอร์ที่ยังแอคทีฟอยู่จนถึงครีเอเตอร์ที่เคยโพสต์ไว้ในอดีต"
+
 #: app/routes/($lang)._main.new.image/components/post-form-item-draggable-images.tsx
 msgid "クリップボードから貼り付けも可能"
 msgstr "สามารถวางจากคลิปบอร์ดได้"
@@ -24171,6 +24176,10 @@ msgstr "เปลี่ยนแพ็กเกจเรียบร้อยแ
 msgid "やわらかく明るい、パステル寄り"
 msgstr "นุ่มนวลและสว่าง ออกแนวพาสเทล"
 
+#: app/routes/($lang)._main.posts.$post._index/components/work-discovery-sections.tsx
+msgid "作者と絵柄やよく描くものが近い作家"
+msgstr "ครีเอเตอร์ที่มีสไตล์หรือผลงานใกล้เคียงกัน"
+
 #: app/components/pictor-run/pictor-run-overlay.tsx
 msgid "ころんじゃった…！"
 msgstr "อุ๊ย สะดุดล้มซะแล้ว!"
@@ -32019,6 +32028,11 @@ msgstr "ผู้ลงทะเบียน (รวม)"
 msgid "実績のバッジを集めてフリーコインをもらう"
 msgstr "สะสมป้ายความสำเร็จเพื่อรับเหรียญฟรี"
 
+#: app/config.ts
+msgctxt "meta"
+msgid "{style}のAIイラスト作家（R18）"
+msgstr "ครีเอเตอร์ภาพประกอบ AI สไตล์ {style} (R18)"
+
 #: app/routes/($lang)._main.posts.$post.image.edit._index/components/ai-evaluation-section.tsx
 msgid "コメントのみ"
 msgstr "ความคิดเห็นเท่านั้น"
@@ -32860,6 +32874,10 @@ msgstr "เหรียญพรีเมียม {0} เหรียญ"
 #: app/lib/achievements/achievement-ui.ts
 msgid "Aipictors と過ごす"
 msgstr "เวลาที่อยู่กับ Aipictors"
+
+#: app/routes/($lang)._main.posts.$post._index/components/work-discovery-sections.tsx
+msgid "この絵柄が好きなら"
+msgstr "ถ้าคุณชอบสไตล์นี้"
 
 #: app/utils/image-filter-utils.ts
 msgid "描画"
@@ -36374,6 +36392,11 @@ msgctxt "All models"
 msgid "モデル一覧"
 msgstr "โมเดลทั้งหมด"
 
+#: app/config.ts
+msgctxt "meta"
+msgid "{style}のAIイラスト作家"
+msgstr "ครีเอเตอร์ภาพประกอบ AI สไตล์ {style}"
+
 #: app/utils/leave-survey.ts
 msgid "ときどき"
 msgstr "บางครั้ง"
@@ -37283,6 +37306,11 @@ msgstr "ผู้ใช้ที่ถูกปิดเสียง"
 #: app/routes/($lang).generation._index/components/submission-view/lite-day-trial-followup-dialog.tsx
 msgid "今日は無料で作る"
 msgstr "สร้างฟรีวันนี้"
+
+#: app/config.ts
+msgctxt "meta"
+msgid "18歳以上の方向けに、{style}の絵柄で投稿しているR18のAIイラストの作家を一覧で紹介します。"
+msgstr "รายชื่อครีเอเตอร์ภาพประกอบ AI แบบ R18 ที่โพสต์ในสไตล์ {style} สำหรับผู้ที่มีอายุ 18 ปีขึ้นไป"
 
 #: app/routes/($lang)._main.new.image/components/post-image-form-uploader.tsx
 msgid "おすすめあり"

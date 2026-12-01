@@ -15,6 +15,7 @@ import {
   findStyleName,
   STYLE_NAMES,
 } from "~/components/style-creators/style-names"
+import { ShelfTracker } from "~/components/shelf-tracker"
 import { AuthContext } from "~/contexts/auth-context"
 import { Link, useNavigate } from "~/lib/app/locale-router"
 import { cn } from "~/lib/utils"
@@ -263,13 +264,16 @@ export function StylesPage(props: { data: StylesPageData }) {
         </div>
       </div>
 
+      <ShelfTracker name={isSensitive ? "r18_styles_matched" : "styles_matched"}>
       <StyleCreatorsShelf
         title={t`あなたの好みに近い作家`}
         description={t`いいねした作品の絵柄・よく描くものから、まだフォローしていない作家を選びました`}
         creators={matched.data?.matchedStyleCreators ?? []}
         isSensitive={isSensitive}
       />
+      </ShelfTracker>
 
+      <ShelfTracker name={isSensitive ? "r18_styles_list" : "styles_list"}>
       <section className="space-y-3">
         {matched.data?.matchedStyleCreators.length ? (
           <h2 className="font-bold text-lg">{t`作家`}</h2>
@@ -302,6 +306,7 @@ export function StylesPage(props: { data: StylesPageData }) {
           </div>
         )}
       </section>
+      </ShelfTracker>
 
       {(data.page > 1 || hasNextPage) && (
         <nav className="flex justify-center gap-3" aria-label={t`ページ`}>

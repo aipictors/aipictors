@@ -9248,6 +9248,11 @@ msgstr "Pangkas"
 msgid "現在の設定をメモする"
 msgstr "Simpan pengaturan saat ini"
 
+#: app/config.ts
+msgctxt "meta"
+msgid "{style}の絵柄で投稿しているAIイラストの作家の一覧です。代表作・よく付けるタグ・最後に投稿した日を見比べて、好みの作家を見つけられます。最近アクティブな作家から、前に投稿していた作家まで探せます。"
+msgstr "Ini adalah daftar kreator yang memposting ilustrasi AI dengan gaya {style}. Anda dapat menemukan kreator favorit dengan membandingkan karya representatif, tag yang sering digunakan, dan tanggal posting terakhir. Anda dapat mencari mulai dari kreator yang aktif baru-baru ini hingga kreator yang sudah lama tidak memposting."
+
 #: app/routes/($lang)._main.new.image/components/post-form-item-draggable-images.tsx
 msgid "クリップボードから貼り付けも可能"
 msgstr "Anda juga dapat menempelkan dari papan klip"
@@ -24171,6 +24176,10 @@ msgstr "Perubahan paket selesai. Anda telah beralih ke {nextPassName} dan ditagi
 msgid "やわらかく明るい、パステル寄り"
 msgstr "Lembut dan terang, cenderung ke arah pastel"
 
+#: app/routes/($lang)._main.posts.$post._index/components/work-discovery-sections.tsx
+msgid "作者と絵柄やよく描くものが近い作家"
+msgstr "Kreator dengan gaya atau subjek serupa"
+
 #: app/components/pictor-run/pictor-run-overlay.tsx
 msgid "ころんじゃった…！"
 msgstr "Ups, aku tersandung!"
@@ -32019,6 +32028,11 @@ msgstr "Pengguna terdaftar (total)"
 msgid "実績のバッジを集めてフリーコインをもらう"
 msgstr "Kumpulkan lencana pencapaian dan dapatkan koin gratis"
 
+#: app/config.ts
+msgctxt "meta"
+msgid "{style}のAIイラスト作家（R18）"
+msgstr "Kreator ilustrasi AI {style} (R18)"
+
 #: app/routes/($lang)._main.posts.$post.image.edit._index/components/ai-evaluation-section.tsx
 msgid "コメントのみ"
 msgstr "Hanya Komentar"
@@ -32860,6 +32874,10 @@ msgstr "{0} koin premium"
 #: app/lib/achievements/achievement-ui.ts
 msgid "Aipictors と過ごす"
 msgstr "Waktu bersama Aipictors"
+
+#: app/routes/($lang)._main.posts.$post._index/components/work-discovery-sections.tsx
+msgid "この絵柄が好きなら"
+msgstr "Jika Anda menyukai gaya ini"
 
 #: app/utils/image-filter-utils.ts
 msgid "描画"
@@ -36374,6 +36392,11 @@ msgctxt "All models"
 msgid "モデル一覧"
 msgstr "Semua model"
 
+#: app/config.ts
+msgctxt "meta"
+msgid "{style}のAIイラスト作家"
+msgstr "Kreator ilustrasi AI {style}"
+
 #: app/utils/leave-survey.ts
 msgid "ときどき"
 msgstr "Terkadang"
@@ -37283,6 +37306,11 @@ msgstr "Pengguna yang dibisukan"
 #: app/routes/($lang).generation._index/components/submission-view/lite-day-trial-followup-dialog.tsx
 msgid "今日は無料で作る"
 msgstr "Tetap gratis hari ini"
+
+#: app/config.ts
+msgctxt "meta"
+msgid "18歳以上の方向けに、{style}の絵柄で投稿しているR18のAIイラストの作家を一覧で紹介します。"
+msgstr "Daftar kreator ilustrasi AI R18 yang memposting dengan gaya {style} untuk pengguna berusia 18 tahun ke atas."
 
 #: app/routes/($lang)._main.new.image/components/post-image-form-uploader.tsx
 msgid "おすすめあり"

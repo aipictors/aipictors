@@ -9248,6 +9248,11 @@ msgstr "Cắt"
 msgid "現在の設定をメモする"
 msgstr "Lưu cài đặt hiện tại"
 
+#: app/config.ts
+msgctxt "meta"
+msgid "{style}の絵柄で投稿しているAIイラストの作家の一覧です。代表作・よく付けるタグ・最後に投稿した日を見比べて、好みの作家を見つけられます。最近アクティブな作家から、前に投稿していた作家まで探せます。"
+msgstr "Đây là danh sách các tác giả đăng tải hình ảnh AI theo phong cách {style}. Bạn có thể tìm thấy tác giả yêu thích của mình bằng cách so sánh các tác phẩm tiêu biểu, các thẻ thường dùng và ngày đăng gần nhất. Bạn có thể tìm kiếm từ các tác giả đang hoạt động gần đây cho đến những tác giả đã từng đăng bài trước đó."
+
 #: app/routes/($lang)._main.new.image/components/post-form-item-draggable-images.tsx
 msgid "クリップボードから貼り付けも可能"
 msgstr "Bạn cũng có thể dán từ khay nhớ tạm"
@@ -24171,6 +24176,10 @@ msgstr "Đổi gói hoàn tất. Đã chuyển ngay sang {nextPassName} và than
 msgid "やわらかく明るい、パステル寄り"
 msgstr "Mềm mại và tươi sáng, thiên hướng pastel"
 
+#: app/routes/($lang)._main.posts.$post._index/components/work-discovery-sections.tsx
+msgid "作者と絵柄やよく描くものが近い作家"
+msgstr "Các tác giả có phong cách hoặc nội dung tương tự"
+
 #: app/components/pictor-run/pictor-run-overlay.tsx
 msgid "ころんじゃった…！"
 msgstr "Ui, té rồi...!"
@@ -32019,6 +32028,11 @@ msgstr "Người đăng ký (tổng cộng)"
 msgid "実績のバッジを集めてフリーコインをもらう"
 msgstr "Thu thập huy hiệu thành tích và nhận xu miễn phí"
 
+#: app/config.ts
+msgctxt "meta"
+msgid "{style}のAIイラスト作家（R18）"
+msgstr "Tác giả hình ảnh AI phong cách {style} (R18)"
+
 #: app/routes/($lang)._main.posts.$post.image.edit._index/components/ai-evaluation-section.tsx
 msgid "コメントのみ"
 msgstr "Chỉ bình luận"
@@ -32860,6 +32874,10 @@ msgstr "{0} xu premium"
 #: app/lib/achievements/achievement-ui.ts
 msgid "Aipictors と過ごす"
 msgstr "Thời gian cùng Aipictors"
+
+#: app/routes/($lang)._main.posts.$post._index/components/work-discovery-sections.tsx
+msgid "この絵柄が好きなら"
+msgstr "Nếu bạn thích phong cách này"
 
 #: app/utils/image-filter-utils.ts
 msgid "描画"
@@ -36374,6 +36392,11 @@ msgctxt "All models"
 msgid "モデル一覧"
 msgstr "Tất cả mô hình"
 
+#: app/config.ts
+msgctxt "meta"
+msgid "{style}のAIイラスト作家"
+msgstr "Tác giả hình ảnh AI phong cách {style}"
+
 #: app/utils/leave-survey.ts
 msgid "ときどき"
 msgstr "Thỉnh thoảng"
@@ -37283,6 +37306,11 @@ msgstr "Người dùng đã tắt tiếng"
 #: app/routes/($lang).generation._index/components/submission-view/lite-day-trial-followup-dialog.tsx
 msgid "今日は無料で作る"
 msgstr "Hôm nay tạo miễn phí"
+
+#: app/config.ts
+msgctxt "meta"
+msgid "18歳以上の方向けに、{style}の絵柄で投稿しているR18のAIイラストの作家を一覧で紹介します。"
+msgstr "Danh sách các tác giả hình ảnh AI R18 theo phong cách {style} dành cho người dùng từ 18 tuổi trở lên."
 
 #: app/routes/($lang)._main.new.image/components/post-image-form-uploader.tsx
 msgid "おすすめあり"

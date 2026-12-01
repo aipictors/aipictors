@@ -1,6 +1,8 @@
 import { useLingui } from "@lingui/react/macro"
 import { ChevronRightIcon } from "lucide-react"
 import { ResponsivePhotoWorksAlbum } from "~/components/responsive-photo-works-album"
+import { ShelfTracker } from "~/components/shelf-tracker"
+import { StyleCreatorsShelf } from "~/components/style-creators/style-creators-shelf"
 import { useContentText } from "~/hooks/use-content-text"
 import { Link } from "~/lib/app/locale-router"
 import type { WorkDiscovery } from "~/routes/($lang)._main.posts.$post._index/utils/work-discovery"
@@ -30,7 +32,7 @@ function SectionHeader(props: { title: string; to?: string }) {
 }
 
 /**
- * おすすめ → 前日ランキング → 同じお題の作品 → 同じモデルの作品 → 新着 → 人気のタグ
+ * おすすめ → この絵柄が好きなら → 前日ランキング → 同じお題の作品 → 同じモデルの作品 → 新着 → 人気のタグ
  * （ちちぷいの作品ページの下と同じく、作品を一覧で何段も並べ、最後にタグへの入口を置く）
  */
 export function WorkDiscoverySections(props: {
@@ -45,6 +47,10 @@ export function WorkDiscoverySections(props: {
   const modelWorks = discovery.modelWorks ?? []
   const newWorks = discovery.newWorks ?? []
   const hotTags = discovery.hotTags ?? []
+  const styleCreators = discovery.styleCreators ?? []
+  // 棚の名前（クリック計測）。R18 は r18_ を付ける
+  const shelf = (name: string) =>
+    props.isSensitive ? `r18_work_${name}` : `work_${name}`
   const tagLabel = discovery.tagName
     ? t.tag(
         discovery.tagName,
@@ -63,6 +69,7 @@ export function WorkDiscoverySections(props: {
   return (
     <>
       {discovery.tagWorks.length > 0 && (
+        <ShelfTracker name={shelf("tag")}>
         <section className="space-y-3 border-t pt-6">
           <SectionHeader
             title={
@@ -86,8 +93,24 @@ export function WorkDiscoverySections(props: {
             fillRows
           />
         </section>
+        </ShelfTracker>
+      )}
+      {styleCreators.length > 0 && (
+        <ShelfTracker name={shelf("style")}>
+          <div className="border-t pt-6">
+            <StyleCreatorsShelf
+              title={tl`この絵柄が好きなら`}
+              description={tl`作者と絵柄やよく描くものが近い作家`}
+              creators={styleCreators}
+              link={props.isSensitive ? "/r/styles" : "/styles"}
+              isSensitive={props.isSensitive}
+              hideFollow
+            />
+          </div>
+        </ShelfTracker>
       )}
       {discovery.awardWorks.length > 0 && discovery.awardDate && (
+        <ShelfTracker name={shelf("award")}>
         <section className="space-y-3 border-t pt-6">
           <SectionHeader
             title={tl`デイリーランキング（${discovery.awardDate.month}/${discovery.awardDate.day}）`}
@@ -113,8 +136,10 @@ export function WorkDiscoverySections(props: {
             }}
           />
         </section>
+        </ShelfTracker>
       )}
       {discovery.theme && discovery.themeWorks.length > 0 && (
+        <ShelfTracker name={shelf("theme")}>
         <section className="space-y-3 border-t pt-6">
           <SectionHeader
             title={
@@ -131,8 +156,10 @@ export function WorkDiscoverySections(props: {
             fillRows
           />
         </section>
+        </ShelfTracker>
       )}
       {discovery.modelName && modelWorks.length > 0 && (
+        <ShelfTracker name={shelf("model")}>
         <section className="space-y-3 border-t pt-6">
           <SectionHeader
             title={tl`${discovery.modelName}のイラスト`}
@@ -145,8 +172,10 @@ export function WorkDiscoverySections(props: {
             fillRows
           />
         </section>
+        </ShelfTracker>
       )}
       {newWorks.length > 0 && (
+        <ShelfTracker name={shelf("new")}>
         <section className="space-y-3 border-t pt-6">
           <SectionHeader
             title={tl`新着イラスト`}
@@ -160,8 +189,10 @@ export function WorkDiscoverySections(props: {
             fillRows
           />
         </section>
+        </ShelfTracker>
       )}
       {hotTags.length > 0 && (
+        <ShelfTracker name={shelf("hot_tags")}>
         <section className="space-y-3 border-t pt-6">
           <SectionHeader title={tl`人気のタグ`} to={`${pathPrefix}/tags`} />
           <ul className="flex flex-wrap gap-2">
@@ -185,6 +216,7 @@ export function WorkDiscoverySections(props: {
             })}
           </ul>
         </section>
+        </ShelfTracker>
       )}
     </>
   )

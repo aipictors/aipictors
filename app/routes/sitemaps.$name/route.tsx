@@ -1,6 +1,7 @@
 import type { LoaderFunctionArgs } from "@remix-run/cloudflare"
 import { findGuideArticle } from "~/lib/guides/guide-articles"
 import { GUIDE_SUMMARIES } from "~/lib/guides/guide-summaries"
+import { STYLE_NAMES } from "~/components/style-creators/style-names"
 import { LEGAL_PAGES } from "~/lib/legal-pages"
 import {
   HUB_MIN_INDEX_WORKS,
@@ -64,6 +65,12 @@ const STATIC_PAGES: {
   { path: "/about", changefreq: "monthly", priority: 0.5 },
   { path: "/pictor-chan", changefreq: "weekly", priority: 0.5 },
   { path: "/pictor-chan/run", changefreq: "weekly", priority: 0.6 },
+  { path: "/styles", changefreq: "daily", priority: 0.6 },
+  ...STYLE_NAMES.map((style) => ({
+    path: `/styles/${style.id}`,
+    changefreq: "daily" as const,
+    priority: 0.5,
+  })),
   { path: "/r", changefreq: "hourly", priority: 0.7 },
   { path: "/r/rankings", changefreq: "daily", priority: 0.6 },
   { path: "/r/popular", changefreq: "daily", priority: 0.5 },

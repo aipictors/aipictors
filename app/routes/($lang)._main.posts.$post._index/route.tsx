@@ -169,6 +169,7 @@ export async function loader(props: LoaderFunctionArgs) {
       localizedTagNames: workResp.data.work.localizedTagNames,
       dailyTheme: workResp.data.work.dailyTheme,
       model: workResp.data.work.model ?? null,
+      authorUserId: workResp.data.work.user?.id ?? null,
     }),
   ])
   const { indexTitleTranslations, ...fetchedWork } = workResp.data.work

@@ -76,6 +76,8 @@ type Props = {
   isSensitive?: boolean
   /** 横に流す一覧の中で使う（幅を固定する） */
   isCompact?: boolean
+  /** フォローのボタンを出さない（ページのキャッシュに載せる一覧では、見る人のフォロー状態が分からないので出さない） */
+  hideFollow?: boolean
   className?: string
 }
 
@@ -162,13 +164,15 @@ export function StyleCreatorCard(props: Props) {
             </span>
           </span>
         </Link>
-        <FollowButton
-          targetUserId={user.id}
-          targetUserName={user.name}
-          isFollow={user.isFollowee}
-          isFollower={user.isFollower}
-          className="h-7 w-auto shrink-0 px-3 text-xs"
-        />
+        {!props.hideFollow && (
+          <FollowButton
+            targetUserId={user.id}
+            targetUserName={user.name}
+            isFollow={user.isFollowee}
+            isFollower={user.isFollower}
+            className="h-7 w-auto shrink-0 px-3 text-xs"
+          />
+        )}
       </div>
       {(creator.styles.length > 0 || creator.topTags.length > 0) && (
         <ul className="flex flex-wrap gap-1">
@@ -178,7 +182,7 @@ export function StyleCreatorCard(props: Props) {
             return (
               <li key={id}>
                 <Link
-                  to={`${prefix}/styles?style=${encodeURIComponent(id)}`}
+                  to={`${prefix}/styles/${encodeURIComponent(id)}`}
                   className="block rounded-full bg-primary/10 px-2 py-0.5 font-medium text-[11px] text-primary hover:bg-primary/20"
                 >
                   {i18n._(name)}

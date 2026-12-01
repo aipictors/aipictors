@@ -9,6 +9,7 @@ import {
   type StyleCreatorItem,
   toDisplayStyleCreators,
 } from "~/components/style-creators/style-creator-card"
+import { ShelfTracker } from "~/components/shelf-tracker"
 import { AuthContext } from "~/contexts/auth-context"
 import { Link } from "~/lib/app/locale-router"
 import { cn } from "~/lib/utils"
@@ -27,6 +28,8 @@ export function StyleCreatorsShelf(props: {
   isHomeHeading?: boolean
   /** 読み込み中は同じ高さの枠を出す（トップの中段で、出たときに下の一覧がずれないように） */
   isLoading?: boolean
+  /** フォローのボタンを出さない（キャッシュに載せるページ用） */
+  hideFollow?: boolean
 }) {
   const { t } = useLingui()
   const creators = toDisplayStyleCreators(props.creators, props.isSensitive)
@@ -76,6 +79,7 @@ export function StyleCreatorsShelf(props: {
                 creator={creator}
                 isSensitive={props.isSensitive}
                 isCompact
+                hideFollow={props.hideFollow}
               />
             ))}
       </div>
@@ -101,6 +105,9 @@ export function SimilarStyleCreatorsSection(props: {
   })
   const creators = data?.similarStyleCreators ?? []
   return (
+    <ShelfTracker
+      name={isSensitive ? "r18_user_style_similar" : "user_style_similar"}
+    >
     <StyleCreatorsShelf
       className={props.className}
       title={
@@ -113,6 +120,7 @@ export function SimilarStyleCreatorsSection(props: {
       link={isSensitive ? "/r/styles" : "/styles"}
       isSensitive={isSensitive}
     />
+    </ShelfTracker>
   )
 }
 

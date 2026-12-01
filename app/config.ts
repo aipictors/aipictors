@@ -539,6 +539,15 @@ export const META: { [key: string]: MetaData } = {
     }),
     isIndex: true,
   },
+  STYLE_DETAIL: {
+    title: msg({ message: "{style}のAIイラスト作家", context: "meta" }),
+    description: msg({
+      message:
+        "{style}の絵柄で投稿しているAIイラストの作家の一覧です。代表作・よく付けるタグ・最後に投稿した日を見比べて、好みの作家を見つけられます。最近アクティブな作家から、前に投稿していた作家まで探せます。",
+      context: "meta",
+    }),
+    isIndex: true,
+  },
   ARCHIVE: {
     title: msg({ message: "過去の名作", context: "meta" }),
     description: msg({
@@ -553,6 +562,15 @@ export const META: { [key: string]: MetaData } = {
     description: msg({
       message:
         "18歳以上の方向けに、自分の絵柄やこだわりを持って投稿しているR18のAIイラストの作家を、テイストやタグで探せます。",
+      context: "meta",
+    }),
+    isIndex: false,
+  },
+  STYLE_DETAIL_SENSITIVE: {
+    title: msg({ message: "{style}のAIイラスト作家（R18）", context: "meta" }),
+    description: msg({
+      message:
+        "18歳以上の方向けに、{style}の絵柄で投稿しているR18のAIイラストの作家を一覧で紹介します。",
       context: "meta",
     }),
     isIndex: false,

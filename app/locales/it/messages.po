@@ -9248,6 +9248,11 @@ msgstr "Ritaglia"
 msgid "現在の設定をメモする"
 msgstr "Salva le impostazioni attuali"
 
+#: app/config.ts
+msgctxt "meta"
+msgid "{style}の絵柄で投稿しているAIイラストの作家の一覧です。代表作・よく付けるタグ・最後に投稿した日を見比べて、好みの作家を見つけられます。最近アクティブな作家から、前に投稿していた作家まで探せます。"
+msgstr "Questo è un elenco di creator che pubblicano illustrazioni IA nello stile {style}. Confronta le opere rappresentative, i tag più utilizzati e la data dell'ultima pubblicazione per trovare i tuoi creator preferiti. Puoi cercare da chi è attivo di recente a chi ha pubblicato in passato."
+
 #: app/routes/($lang)._main.new.image/components/post-form-item-draggable-images.tsx
 msgid "クリップボードから貼り付けも可能"
 msgstr "Puoi incollare anche dagli appunti"
@@ -24171,6 +24176,10 @@ msgstr "Cambio piano completato. Sei passato subito a {nextPassName} e hai pagat
 msgid "やわらかく明るい、パステル寄り"
 msgstr "Morbido e luminoso, tendente al pastello"
 
+#: app/routes/($lang)._main.posts.$post._index/components/work-discovery-sections.tsx
+msgid "作者と絵柄やよく描くものが近い作家"
+msgstr "Creator con uno stile o soggetti simili"
+
 #: app/components/pictor-run/pictor-run-overlay.tsx
 msgid "ころんじゃった…！"
 msgstr "Ops, sono inciampata!"
@@ -32019,6 +32028,11 @@ msgstr "Utenti iscritti (totale)"
 msgid "実績のバッジを集めてフリーコインをもらう"
 msgstr "Colleziona badge degli obiettivi e ottieni monete gratuite"
 
+#: app/config.ts
+msgctxt "meta"
+msgid "{style}のAIイラスト作家（R18）"
+msgstr "Creator di illustrazioni IA nello stile {style} (R18)"
+
 #: app/routes/($lang)._main.posts.$post.image.edit._index/components/ai-evaluation-section.tsx
 msgid "コメントのみ"
 msgstr "Solo commento"
@@ -32860,6 +32874,10 @@ msgstr "{0} monete premium"
 #: app/lib/achievements/achievement-ui.ts
 msgid "Aipictors と過ごす"
 msgstr "Tempo trascorso su Aipictors"
+
+#: app/routes/($lang)._main.posts.$post._index/components/work-discovery-sections.tsx
+msgid "この絵柄が好きなら"
+msgstr "Se ti piace questo stile"
 
 #: app/utils/image-filter-utils.ts
 msgid "描画"
@@ -36374,6 +36392,11 @@ msgctxt "All models"
 msgid "モデル一覧"
 msgstr "Tutti i modelli"
 
+#: app/config.ts
+msgctxt "meta"
+msgid "{style}のAIイラスト作家"
+msgstr "Creator di illustrazioni IA nello stile {style}"
+
 #: app/utils/leave-survey.ts
 msgid "ときどき"
 msgstr "A volte"
@@ -37283,6 +37306,11 @@ msgstr "Utenti silenziati"
 #: app/routes/($lang).generation._index/components/submission-view/lite-day-trial-followup-dialog.tsx
 msgid "今日は無料で作る"
 msgstr "Genera gratis oggi"
+
+#: app/config.ts
+msgctxt "meta"
+msgid "18歳以上の方向けに、{style}の絵柄で投稿しているR18のAIイラストの作家を一覧で紹介します。"
+msgstr "Un elenco di creator di illustrazioni IA R18 che pubblicano nello stile {style}, riservato agli utenti di età pari o superiore ai 18 anni."
 
 #: app/routes/($lang)._main.new.image/components/post-image-form-uploader.tsx
 msgid "おすすめあり"

@@ -17,22 +17,32 @@ export type StylesFilters = {
   sort: StylesSort
 }
 
-/** 絞り込みと並び → URL（既定の値は付けない） */
+/** 絞り込みと並び → URL（テイストはパス /styles/real、ほかは query。既定の値は付けない） */
 export const toStylesPath = (
   basePath: string,
   filters: StylesFilters,
   page = 1,
 ) => {
   const params = new URLSearchParams()
-  if (filters.style) params.set("style", filters.style)
+  const path = filters.style
+    ? `${basePath}/${encodeURIComponent(filters.style)}`
+    : basePath
   if (filters.tag) params.set("tag", filters.tag)
   if (filters.activeOnly) params.set("active", "1")
   if (filters.follow) params.set("follow", filters.follow)
   if (filters.sort !== "recommended") params.set("sort", filters.sort)
   if (page > 1) params.set("page", String(page))
   const query = params.toString()
-  return query ? `${basePath}?${query}` : basePath
+  return query ? `${path}?${query}` : path
 }
+
+/** テイスト・1 ページ目以外の絞り込みがあるか（あれば検索に載せない） */
+export const hasStylesQueryFilters = (filters: StylesFilters, page: number) =>
+  filters.tag !== null ||
+  filters.activeOnly ||
+  filters.follow !== null ||
+  filters.sort !== "recommended" ||
+  page > 1
 
 /** URL の query → 絞り込み（style が分からないものは null） */
 export const parseStylesFilters = (

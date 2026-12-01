@@ -9247,6 +9247,11 @@ msgstr "Zuschneiden"
 msgid "現在の設定をメモする"
 msgstr "Aktuelle Einstellungen speichern"
 
+#: app/config.ts
+msgctxt "meta"
+msgid "{style}の絵柄で投稿しているAIイラストの作家の一覧です。代表作・よく付けるタグ・最後に投稿した日を見比べて、好みの作家を見つけられます。最近アクティブな作家から、前に投稿していた作家まで探せます。"
+msgstr "Dies ist eine Liste von Autoren, die KI-Bilder im Stil von {style} veröffentlichen. Vergleiche ihre Hauptwerke, häufig genutzte Tags und das Datum ihrer letzten Beiträge, um deine Lieblingsautoren zu finden. Du kannst von kürzlich aktiven bis hin zu früheren Autoren suchen."
+
 #: app/routes/($lang)._main.new.image/components/post-form-item-draggable-images.tsx
 msgid "クリップボードから貼り付けも可能"
 msgstr "Du kannst auch aus der Zwischenablage einfügen"
@@ -24169,6 +24174,10 @@ msgstr "Tarif geändert. Du nutzt jetzt {nextPassName}, und es wurden ¥{charged
 msgid "やわらかく明るい、パステル寄り"
 msgstr "Weich und hell, eher pastellfarben"
 
+#: app/routes/($lang)._main.posts.$post._index/components/work-discovery-sections.tsx
+msgid "作者と絵柄やよく描くものが近い作家"
+msgstr "Autoren mit ähnlichem Stil oder Themen"
+
 #: app/components/pictor-run/pictor-run-overlay.tsx
 msgid "ころんじゃった…！"
 msgstr "Huch, ich bin gestolpert!"
@@ -32017,6 +32026,11 @@ msgstr "Registrierte Nutzer (gesamt)"
 msgid "実績のバッジを集めてフリーコインをもらう"
 msgstr "Sammle Erfolge-Abzeichen und erhalte Gratis-Münzen"
 
+#: app/config.ts
+msgctxt "meta"
+msgid "{style}のAIイラスト作家（R18）"
+msgstr "KI-Künstler für {style} (R18)"
+
 #: app/routes/($lang)._main.posts.$post.image.edit._index/components/ai-evaluation-section.tsx
 msgid "コメントのみ"
 msgstr "Nur Kommentar"
@@ -32858,6 +32872,10 @@ msgstr "{0} Premium-Münzen"
 #: app/lib/achievements/achievement-ui.ts
 msgid "Aipictors と過ごす"
 msgstr "Zeit mit Aipictors"
+
+#: app/routes/($lang)._main.posts.$post._index/components/work-discovery-sections.tsx
+msgid "この絵柄が好きなら"
+msgstr "Wenn dir dieser Stil gefällt"
 
 #: app/utils/image-filter-utils.ts
 msgid "描画"
@@ -36372,6 +36390,11 @@ msgctxt "All models"
 msgid "モデル一覧"
 msgstr "Alle Modelle"
 
+#: app/config.ts
+msgctxt "meta"
+msgid "{style}のAIイラスト作家"
+msgstr "KI-Künstler für {style}"
+
 #: app/utils/leave-survey.ts
 msgid "ときどき"
 msgstr "Manchmal"
@@ -37281,6 +37304,11 @@ msgstr "Stummgeschaltete Nutzer"
 #: app/routes/($lang).generation._index/components/submission-view/lite-day-trial-followup-dialog.tsx
 msgid "今日は無料で作る"
 msgstr "Heute kostenlos bleiben"
+
+#: app/config.ts
+msgctxt "meta"
+msgid "18歳以上の方向けに、{style}の絵柄で投稿しているR18のAIイラストの作家を一覧で紹介します。"
+msgstr "Eine Liste von R18-KI-Künstlern, die Bilder im Stil von {style} für Nutzer ab 18 Jahren veröffentlichen."
 
 #: app/routes/($lang)._main.new.image/components/post-image-form-uploader.tsx
 msgid "おすすめあり"

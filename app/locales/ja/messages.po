@@ -9248,6 +9248,11 @@ msgstr "切り抜く"
 msgid "現在の設定をメモする"
 msgstr "現在の設定をメモする"
 
+#: app/config.ts
+msgctxt "meta"
+msgid "{style}の絵柄で投稿しているAIイラストの作家の一覧です。代表作・よく付けるタグ・最後に投稿した日を見比べて、好みの作家を見つけられます。最近アクティブな作家から、前に投稿していた作家まで探せます。"
+msgstr "{style}の絵柄で投稿しているAIイラストの作家の一覧です。代表作・よく付けるタグ・最後に投稿した日を見比べて、好みの作家を見つけられます。最近アクティブな作家から、前に投稿していた作家まで探せます。"
+
 #: app/routes/($lang)._main.new.image/components/post-form-item-draggable-images.tsx
 msgid "クリップボードから貼り付けも可能"
 msgstr "クリップボードから貼り付けも可能"
@@ -24171,6 +24176,10 @@ msgstr "プラン変更が完了しました。{nextPassName}に即時変更し�
 msgid "やわらかく明るい、パステル寄り"
 msgstr "やわらかく明るい、パステル寄り"
 
+#: app/routes/($lang)._main.posts.$post._index/components/work-discovery-sections.tsx
+msgid "作者と絵柄やよく描くものが近い作家"
+msgstr "作者と絵柄やよく描くものが近い作家"
+
 #: app/components/pictor-run/pictor-run-overlay.tsx
 msgid "ころんじゃった…！"
 msgstr "ころんじゃった…！"
@@ -32019,6 +32028,11 @@ msgstr "登録した人（累計）"
 msgid "実績のバッジを集めてフリーコインをもらう"
 msgstr "実績のバッジを集めてフリーコインをもらう"
 
+#: app/config.ts
+msgctxt "meta"
+msgid "{style}のAIイラスト作家（R18）"
+msgstr "{style}のAIイラスト作家（R18）"
+
 #: app/routes/($lang)._main.posts.$post.image.edit._index/components/ai-evaluation-section.tsx
 msgid "コメントのみ"
 msgstr "コメントのみ"
@@ -32860,6 +32874,10 @@ msgstr "プレミアムコイン {0}枚"
 #: app/lib/achievements/achievement-ui.ts
 msgid "Aipictors と過ごす"
 msgstr "Aipictors と過ごす"
+
+#: app/routes/($lang)._main.posts.$post._index/components/work-discovery-sections.tsx
+msgid "この絵柄が好きなら"
+msgstr "この絵柄が好きなら"
 
 #: app/utils/image-filter-utils.ts
 msgid "描画"
@@ -36374,6 +36392,11 @@ msgctxt "All models"
 msgid "モデル一覧"
 msgstr "モデル一覧"
 
+#: app/config.ts
+msgctxt "meta"
+msgid "{style}のAIイラスト作家"
+msgstr "{style}のAIイラスト作家"
+
 #: app/utils/leave-survey.ts
 msgid "ときどき"
 msgstr "ときどき"
@@ -37283,6 +37306,11 @@ msgstr "ユーザーのミュート"
 #: app/routes/($lang).generation._index/components/submission-view/lite-day-trial-followup-dialog.tsx
 msgid "今日は無料で作る"
 msgstr "今日は無料で作る"
+
+#: app/config.ts
+msgctxt "meta"
+msgid "18歳以上の方向けに、{style}の絵柄で投稿しているR18のAIイラストの作家を一覧で紹介します。"
+msgstr "18歳以上の方向けに、{style}の絵柄で投稿しているR18のAIイラストの作家を一覧で紹介します。"
 
 #: app/routes/($lang)._main.new.image/components/post-image-form-uploader.tsx
 msgid "おすすめあり"
