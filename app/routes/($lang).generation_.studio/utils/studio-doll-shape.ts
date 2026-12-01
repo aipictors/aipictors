@@ -483,7 +483,7 @@ export const toTuftBasePoints = (tuft: StudioHairTuft): StudioPoint[] => {
   const outward = normalize(root)
   const segment = tuft.length / (tuftControlCount - 1)
   // 根元のすぐ外の向き（外向きと下向きの間）。頭頂の房は外へ寄せる
-  let direction = normalize(add(scale(outward, 0.8), [0, -1, 0]))
+  let direction = normalize(add(scale(outward, 0.45), [0, -1, 0]))
   const points: StudioPoint[] = [root]
   // 曲げの軸: 前後の曲げは横（X）まわり、左右の曲げは前後（Z）まわり
   for (let i = 1; i < tuftControlCount; i += 1) {
@@ -494,6 +494,11 @@ export const toTuftBasePoints = (tuft: StudioHairTuft): StudioPoint[] => {
     d = rotateAround(d, [0, 0, 1], (tuft.sway * deg * t) / 1.5)
     const previous = points[i - 1]
     points.push(add(previous, scale(d, segment)))
+  }
+  // 頭にめり込まないように、頭の外へ押し出す（髪が頭に沿って垂れる）
+  for (let i = 1; i < points.length; i += 1) {
+    const distance = Math.hypot(...points[i])
+    if (distance < 1.08) points[i] = scale(points[i], 1.08 / Math.max(0.001, distance))
   }
   if (tuft.twist !== 0) {
     // ねじり: 根元から先への線のまわりに、先へ行くほど回す

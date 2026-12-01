@@ -25,6 +25,15 @@ import {
   poseJoints,
   posePresets,
 } from "~/routes/($lang).generation._index/utils/scene-3d"
+import { Scene3dCharacterPanel } from "~/routes/($lang).generation._index/components/scene-3d/scene-3d-character-panel"
+import {
+  StudioBodyPanel,
+  StudioHairPanel,
+} from "~/routes/($lang).generation_.studio/components/studio-doll-panel"
+import {
+  createDefaultHair,
+  createStandardBody,
+} from "~/routes/($lang).generation_.studio/utils/studio-doll-shape"
 import {
   findStudioObject,
   studioCharacterModels,
@@ -47,6 +56,9 @@ type Props = {
   onTogglePoseTool: () => void
   selectedJoint: PoseJoint | null
   onSelectJoint: (joint: PoseJoint) => void
+  /** 制御点を出している髪の房（デッサン人形） */
+  selectedTuftId?: string | null
+  onSelectTuft?: (id: string | null) => void
   onPickBackground: (file: File) => void
   onRestoreCamera: (camera: StudioCamera) => void
   className?: string
@@ -311,7 +323,16 @@ export function StudioLayerDetail(props: Props) {
                   key={model.id}
                   type="button"
                   onClick={() =>
-                    changePerson({ characterId: model.id })
+                    changePerson({
+                      characterId: model.id,
+                      // デッサン人形に替えたとき、体型・髪が無ければ標準・ボブにする
+                      ...(model.id === "doll" && layer.body === undefined
+                        ? { body: createStandardBody() }
+                        : {}),
+                      ...(model.id === "doll" && layer.hair === undefined
+                        ? { hair: { ...createDefaultHair(), style: "bob" as const } }
+                        : {}),
+                    })
                   }
                   className={configChipClass({
                     isSelected: layer.characterId === model.id,
@@ -346,15 +367,34 @@ export function StudioLayerDetail(props: Props) {
               ))}
             </div>
           </Field>
-          <NumberSlider
-            label={t`身長`}
-            value={layer.height}
-            min={1.0}
-            max={2.0}
-            step={0.01}
-            unit="m"
-            onChange={(value) => changePerson({ height: value }, `height:${layer.id}`)}
-          />
+          <Field label={t`キャラ`}>
+            <Scene3dCharacterPanel
+              character={layer.character ?? null}
+              color="#d946ef"
+              onChange={(character) => changePerson({ character })}
+            />
+          </Field>
+          {layer.characterId === "doll" ? (
+            <>
+              <StudioBodyPanel layer={layer} onChange={changePerson} />
+              <StudioHairPanel
+                layer={layer}
+                onChange={changePerson}
+                selectedTuftId={props.selectedTuftId ?? null}
+                onSelectTuft={(id) => props.onSelectTuft?.(id)}
+              />
+            </>
+          ) : (
+            <NumberSlider
+              label={t`身長`}
+              value={layer.height}
+              min={1.0}
+              max={2.0}
+              step={0.01}
+              unit="m"
+              onChange={(value) => changePerson({ height: value }, `height:${layer.id}`)}
+            />
+          )}
           <Field label={t`ポーズ`}>
             <div className="grid grid-cols-3 gap-1">
               {posePresets.map((preset) => (

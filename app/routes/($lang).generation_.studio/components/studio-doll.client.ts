@@ -323,13 +323,14 @@ export const createStudioDoll = (props: {
   // 頭: 少し縦長の卵、顎を前に
   const skull = ball(head, headCenter, d.headRadius, bodyMaterial, meshes, v(0.86, 1, 0.95))
   skull.name = "skull"
+  // 顎（頭の下を少し細く前へ）
   ball(
     head,
-    v(0, d.headRadius * 0.32, d.headRadius * 0.32),
-    d.headRadius * 0.55,
+    v(0, d.headRadius * 0.38, d.headRadius * 0.2),
+    d.headRadius * 0.62,
     bodyMaterial,
     meshes,
-    v(1, 0.95, 0.9),
+    v(1, 0.9, 1),
   )
   // 鼻（顔の向きが分かるように、小さなふくらみ）
   ball(head, v(0, d.headRadius * 0.72, d.headRadius * 0.93), d.headRadius * 0.11, bodyMaterial, meshes)
