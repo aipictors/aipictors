@@ -36801,6 +36801,11 @@ msgstr "Leia histórias de IA para adultos, destinado a maiores de 18 anos."
 msgid "本人確認は Google または LINE でできます。うまくいかない場合は、お手数ですが、サポートまでお問い合わせください。"
 msgstr "Você pode verificar com Google ou LINE. Se tiver problemas, entre em contato com o suporte."
 
+#: app/routes/($lang).generation_.studio/components/studio-floating-toolbar.tsx
+#: app/routes/($lang).generation_.studio/components/studio-page.tsx
+msgid "選択を外す"
+msgstr "Desmarcar"
+
 #: app/routes/($lang)._main.themes.proposals.new/route.tsx
 #: app/routes/($lang).generation_.studio/utils/studio-catalog.ts
 msgid "木"

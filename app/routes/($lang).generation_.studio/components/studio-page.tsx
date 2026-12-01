@@ -1703,6 +1703,7 @@ function StudioWorkspace() {
           name={selected.name}
           onOpenHands={selected.kind === "person" ? openHandsFromBar : undefined}
           onOpenDetail={openDetail}
+          onDeselect={() => select(null)}
           tool={floatingTool}
           onChangeTool={changeTool}
           onDuplicate={() =>

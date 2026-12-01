@@ -36801,6 +36801,11 @@ msgstr "阅读面向 18 岁以上用户的成人 AI 小说。"
 msgid "本人確認は Google または LINE でできます。うまくいかない場合は、お手数ですが、サポートまでお問い合わせください。"
 msgstr "你可以使用 Google 或 LINE 进行验证。如遇问题，请联系客服。"
 
+#: app/routes/($lang).generation_.studio/components/studio-floating-toolbar.tsx
+#: app/routes/($lang).generation_.studio/components/studio-page.tsx
+msgid "選択を外す"
+msgstr "取消选择"
+
 #: app/routes/($lang)._main.themes.proposals.new/route.tsx
 #: app/routes/($lang).generation_.studio/utils/studio-catalog.ts
 msgid "木"

@@ -36803,6 +36803,11 @@ msgstr "Baca novel AI dewasa untuk usia 18 tahun ke atas."
 msgid "本人確認は Google または LINE でできます。うまくいかない場合は、お手数ですが、サポートまでお問い合わせください。"
 msgstr "Anda dapat memverifikasi dengan Google atau LINE. Jika Anda mengalami kesulitan, silakan hubungi dukungan."
 
+#: app/routes/($lang).generation_.studio/components/studio-floating-toolbar.tsx
+#: app/routes/($lang).generation_.studio/components/studio-page.tsx
+msgid "選択を外す"
+msgstr "Batalkan pilihan"
+
 #: app/routes/($lang)._main.themes.proposals.new/route.tsx
 #: app/routes/($lang).generation_.studio/utils/studio-catalog.ts
 msgid "木"

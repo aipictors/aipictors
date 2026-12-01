@@ -48,6 +48,7 @@ type Props = {
   name?: string
   onOpenDetail?: () => void
   onOpenHands?: () => void
+  onDeselect?: () => void
 }
 
 /**
@@ -276,6 +277,16 @@ function StudioMobileSelectionBar(props: Props) {
           className={cn(button, "active:bg-red-500/80")}
         >
           <Trash2Icon className="size-5" />
+        </button>
+        <button
+          type="button"
+          onClick={props.onDeselect}
+          title={t`選択を外す`}
+          aria-label={t`選択を外す`}
+          data-testid="studio-deselect"
+          className={cn(button, "bg-white/15")}
+        >
+          <XIcon className="size-5" />
         </button>
       </div>
     </div>

@@ -36801,6 +36801,11 @@ msgstr "18 साल और उससे ज़्यादा उम्र क�
 msgid "本人確認は Google または LINE でできます。うまくいかない場合は、お手数ですが、サポートまでお問い合わせください。"
 msgstr "आप Google या LINE से वेरिफ़ाई कर सकते हैं। अगर कोई दिक्कत हो, तो कृपया सपोर्ट से संपर्क करें।"
 
+#: app/routes/($lang).generation_.studio/components/studio-floating-toolbar.tsx
+#: app/routes/($lang).generation_.studio/components/studio-page.tsx
+msgid "選択を外す"
+msgstr "चयन हटाएं"
+
 #: app/routes/($lang)._main.themes.proposals.new/route.tsx
 #: app/routes/($lang).generation_.studio/utils/studio-catalog.ts
 msgid "木"

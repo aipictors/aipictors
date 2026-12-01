@@ -36801,6 +36801,11 @@ msgstr "Lies KI-Geschichten für Erwachsene ab 18 Jahren."
 msgid "本人確認は Google または LINE でできます。うまくいかない場合は、お手数ですが、サポートまでお問い合わせください。"
 msgstr "Du kannst dich mit Google oder LINE verifizieren. Falls es Probleme gibt, kontaktiere bitte den Support."
 
+#: app/routes/($lang).generation_.studio/components/studio-floating-toolbar.tsx
+#: app/routes/($lang).generation_.studio/components/studio-page.tsx
+msgid "選択を外す"
+msgstr "Auswahl aufheben"
+
 #: app/routes/($lang)._main.themes.proposals.new/route.tsx
 #: app/routes/($lang).generation_.studio/utils/studio-catalog.ts
 msgid "木"
