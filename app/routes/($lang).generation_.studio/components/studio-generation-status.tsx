@@ -47,12 +47,21 @@ export type StudioGenerationStatus = {
  * requestedAt は「生成」を押した時刻
  */
 export function useStudioGenerationStatus(
-  requestedAt: number | null,
+  requestedAtProp: number | null,
 ): StudioGenerationStatus {
   const { t } = useLingui()
   const authContext = useContext(AuthContext)
   const [now, setNow] = useState(() => Date.now())
   const [finishedAt, setFinishedAt] = useState<number | null>(null)
+  // 生成画面と同じ「生成を頼んだ」イベントでも見始める（ボタンを押した時刻だけに頼らない）
+  const [eventRequestedAt, setEventRequestedAt] = useState<number | null>(null)
+  useEffect(() => {
+    const onRequested = () => setEventRequestedAt(Date.now())
+    window.addEventListener("generation:task-requested", onRequested)
+    return () =>
+      window.removeEventListener("generation:task-requested", onRequested)
+  }, [])
+  const requestedAt = Math.max(requestedAtProp ?? 0, eventRequestedAt ?? 0) || null
 
   const isWatching =
     authContext.isLoggedIn &&
@@ -65,21 +74,25 @@ export function useStudioGenerationStatus(
     return () => window.clearInterval(timer)
   }, [isWatching])
 
+  // 開いた直後にも 1 回取る（生成画面で頼んだ生成中のタスクも拾う）。生成中の間は取り続ける
+  const [hasActive, setHasActive] = useState(false)
   const { data } = useQuery(StudioActiveTasksQuery, {
-    skip: !isWatching,
+    skip: !authContext.isLoggedIn,
     fetchPolicy: "network-only",
-    pollInterval: isWatching ? 3000 : 0,
+    pollInterval: isWatching || hasActive ? 3000 : 0,
   })
 
-  const activeTask = isWatching
-    ? ((data?.viewer?.imageGenerationTasks ?? []).find(
-        (task) =>
-          !task.imageUrl &&
-          (task.status === "PENDING" ||
-            task.status === "IN_PROGRESS" ||
-            task.status === "RESERVED"),
-      ) ?? null)
-    : null
+  const activeTask =
+    (data?.viewer?.imageGenerationTasks ?? []).find(
+      (task) =>
+        !task.imageUrl &&
+        (task.status === "PENDING" ||
+          task.status === "IN_PROGRESS" ||
+          task.status === "RESERVED"),
+    ) ?? null
+  useEffect(() => {
+    setHasActive(activeTask !== null)
+  }, [activeTask])
 
   const isWaitingForTask =
     isWatching &&

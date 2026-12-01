@@ -1056,6 +1056,10 @@ msgstr "Новые R18 ИИ-фото и 3D-работы"
 #~ msgid "<0>今月 {0} / {1}</0>（{2}・{3}にリセット）"
 #~ msgstr "<0>В этом месяце {0} / {1}</0> ({2} / сброс {3})"
 
+#: app/routes/($lang).generation_.studio/components/studio-task-scene-badge.tsx
+msgid "3Dシーンを確認"
+msgstr "Проверить 3D-сцену"
+
 #: app/routes/($lang).generation._index/components/generation-seo-section.tsx
 msgid "アニメ系・リアル系など、作りたい絵柄に合うモデルを選びます。LoRA を足して画風やキャラクターを寄せることもできます。"
 msgstr "Выберите модель, которая подходит для вашего стиля — аниме, реализм и др. Вы также можете добавить LoRA, чтобы задать стиль или внешность персонажа."
@@ -1283,6 +1287,10 @@ msgstr "Смотреть в профиле"
 #: app/routes/($lang).generation._index/components/config-view/generation-model-section.tsx
 msgid "このモデルの作品"
 msgstr "Работы с этой моделью"
+
+#: app/routes/($lang).generation_.studio/components/studio-task-scene-badge.tsx
+msgid "このシーンを開く"
+msgstr "Открыть эту сцену"
 
 #: app/config.ts
 msgctxt "meta"
@@ -6041,6 +6049,10 @@ msgstr "Детские черты"
 msgid "銀の鎧の騎士"
 msgstr "Рыцарь в серебряных доспехах"
 
+#: app/routes/($lang).generation_.studio/components/studio-task-scene-badge.tsx
+msgid "3Dシーンのサムネイル"
+msgstr "Миниатюра 3D-сцены"
+
 #: app/routes/($lang)._main.plus._index/components/plus-faq.tsx
 msgid "R18 の作品は年齢確認のある R18 の場所に分けてあり、ヘッダーの切り替えで全年齢と R18 を行き来できます。プランはどちらでも同じで、R18 用のプランや追加の料金はありません。"
 msgstr "Работы R18 находятся в отдельном разделе R18 с подтверждением возраста. Вы можете переключаться между режимами «Для всех возрастов» и «R18» с помощью переключателя в шапке. Тарифы работают одинаково для обоих разделов — отдельного тарифа для R18 или дополнительной платы нет."
@@ -9688,6 +9700,10 @@ msgstr "Standard и выше: первые в очереди, быстрый р�
 #: app/utils/leave-survey.ts
 msgid "品質・不具合（分ける前の回答）"
 msgstr "Проблемы с качеством или ошибки (старые ответы)"
+
+#: app/routes/($lang).generation_.studio/components/studio-page.tsx
+msgid "シーンを開きました"
+msgstr "Сцена открыта"
 
 #: app/routes/($lang)._main.themes.proposals.new/route.tsx
 msgid "送信中"
@@ -19024,6 +19040,10 @@ msgstr "В режиме «Авто» показывается значок са�
 msgid "作品を探す"
 msgstr "Искать работы"
 
+#: app/routes/($lang).generation_.studio/components/studio-page.tsx
+msgid "今のシーンは置き換わります（「元に戻す」で戻せます）"
+msgstr "Текущая сцена будет заменена (вы можете вернуть её с помощью функции «Отменить»)"
+
 #: app/routes/($lang).generation._index/components/config-view/generation-config-noise.tsx
 msgid "ノイズ画像を下地にして描くと、描き込みや陰影が増えます。ノイズの色や形で、雰囲気や構図も変わります。下の見本はすべて同じプロンプト・同じ Seed で作りました。"
 msgstr "Рисование с использованием шумового изображения в качестве основы увеличивает количество деталей и теней. Цвет и форма шума также меняют атмосферу и композицию. Все примеры ниже созданы с одинаковым промптом и Seed."
@@ -24262,6 +24282,7 @@ msgstr "Не удалось войти. Пожалуйста, попробуйт
 #: app/routes/($lang)._main.tags._index/components/tags-index-view.tsx
 #: app/routes/($lang).generation_.studio/components/studio-doll-panel.tsx
 #: app/routes/($lang).generation_.studio/components/studio-hand-editor.tsx
+#: app/routes/($lang).generation_.studio/components/studio-page.tsx
 #: app/routes/($lang).generation_.studio/components/studio-person-panel.tsx
 #: app/routes/($lang).generation_.studio/utils/studio-expression.ts
 #: app/routes/($lang).generation_.studio/utils/studio-hand-pose.ts
@@ -29809,6 +29830,10 @@ msgstr "Изображение вставлено из буфера обмена
 msgctxt "Support rankings"
 msgid "推し・貢献度ランキング"
 msgstr "Рейтинг поддержки"
+
+#: app/routes/($lang).generation_.studio/components/studio-page.tsx
+msgid "このシーンは、このブラウザに残っていません"
+msgstr "Эта сцена больше не сохранена в данном браузере"
 
 #: app/lib/requests-api.ts
 msgid "プランは 20 個までです"
@@ -37206,6 +37231,10 @@ msgstr "Сцена не найдена (возможно, она была уда
 #: app/lib/moderation/moderation-report-guide.ts
 msgid "問題のある画像の右上の × で削除するか、別の画像に差し替えます（画像を追加して並べ替えできます）"
 msgstr "Удалите проблемные изображения с помощью × в правом верхнем углу или замените их другими (вы можете добавлять и сортировать изображения)"
+
+#: app/routes/($lang).generation_.studio/components/studio-page.tsx
+msgid "このシーンを開きますか？"
+msgstr "Открыть эту сцену?"
 
 #: app/routes/($lang).my._index/components/albums-settings.tsx
 #: app/routes/($lang).my._index/components/works-settings.tsx

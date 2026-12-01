@@ -55,6 +55,7 @@ export const createImageGenerationTaskMutation = graphql(
   `mutation CreateImageGenerationTask($input: CreateImageGenerationTaskInput!) {
     createImageGenerationTask(input: $input) {
       id
+      nanoid
     }
   }`,
 )

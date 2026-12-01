@@ -96,6 +96,14 @@ import { StudioGuideMode } from "~/routes/($lang).generation_.studio/components/
 import { StudioOnboarding } from "~/routes/($lang).generation_.studio/components/studio-onboarding"
 import { StudioPersonPanel } from "~/routes/($lang).generation_.studio/components/studio-person-panel"
 import { StudioRecentResults } from "~/routes/($lang).generation_.studio/components/studio-recent-results"
+import { GenerationTaskListView } from "~/routes/($lang).generation._index/components/task-view/generation-task-list-view"
+import {
+  saveStudioTaskScenes,
+  getStudioTaskScene,
+  studioRestoreRequestKey,
+  toSceneThumbnail,
+} from "~/routes/($lang).generation_.studio/utils/studio-scene-store"
+import { parseStudioScene } from "~/routes/($lang).generation_.studio/utils/studio-storage"
 import {
   StudioDrawPanel,
   type StudioSection,
@@ -331,6 +339,17 @@ function StudioWorkspace() {
     "pose-depth",
   )
   const [isHistoryOpen, setIsHistoryOpen] = useState(false)
+  const [historyRating, setHistoryRating] = useState(-1)
+  const [historyProtect, setHistoryProtect] = useState(-1)
+  const [isHistoryEditMode, setIsHistoryEditMode] = useState(false)
+  /** 生成を頼んだときのシーンとサムネ（タスクの nanoid が返ったら結び付けて保存する） */
+  const captureRef = useRef<{
+    sceneJson: string
+    thumbnail: Promise<string | null>
+    at: number
+  } | null>(null)
+  /** 履歴から開こうとしているシーン（確認ダイアログの間だけ） */
+  const [restoreTarget, setRestoreTarget] = useState<StudioScene | null>(null)
   const [isRandomOpen, setIsRandomOpen] = useState(false)
   /** 選んだ物の頭の上（浮かぶツールバー・吹き出しの位置） */
   const [anchor, setAnchor] = useState<{
@@ -1016,6 +1035,50 @@ function StudioWorkspace() {
     return () => window.removeEventListener("keydown", onKeyDown)
   })
 
+  // 生成のタスクが作られたら、控えたシーンを nanoid に結び付けて保存する
+  useEffect(() => {
+    const onSent = (event: Event) => {
+      const detail = (event as CustomEvent<{ nanoids?: string[] }>).detail
+      const capture = captureRef.current
+      if (!capture || !detail?.nanoids?.length) return
+      if (Date.now() - capture.at > 5 * 60_000) return
+      captureRef.current = null
+      void capture.thumbnail.then((thumbnail) =>
+        saveStudioTaskScenes(detail.nanoids ?? [], {
+          sceneJson: capture.sceneJson,
+          thumbnail,
+        }),
+      )
+    }
+    window.addEventListener("generation:task-sent", onSent)
+    return () => window.removeEventListener("generation:task-sent", onSent)
+  }, [])
+
+  // 履歴（スタジオ・生成画面）から「このシーンを開く」が頼まれたら、確認してから復元する
+  useEffect(() => {
+    const request = async () => {
+      const nanoid = sessionStorage.getItem(studioRestoreRequestKey)
+      if (!nanoid) return
+      sessionStorage.removeItem(studioRestoreRequestKey)
+      const record = await getStudioTaskScene(nanoid)
+      let restored: StudioScene | null = null
+      try {
+        restored = record ? parseStudioScene(JSON.parse(record.sceneJson)) : null
+      } catch {
+        restored = null
+      }
+      if (restored === null) {
+        toast(t`このシーンは、このブラウザに残っていません`)
+        return
+      }
+      setIsHistoryOpen(false)
+      setRestoreTarget(restored)
+    }
+    void request()
+    window.addEventListener("studio:restore-requested", request)
+    return () => window.removeEventListener("studio:restore-requested", request)
+  }, [t])
+
   // ---------- 生成 ----------
 
   const generate = () => {
@@ -1122,6 +1185,23 @@ function StudioWorkspace() {
     if (promptResult.addition === "") localStorage.removeItem(addedPromptKey)
     else localStorage.setItem(addedPromptKey, promptResult.addition)
     context.updatePrompt(prompt)
+    // 履歴から「シーンを開く」ために、シーンと小さいサムネを控えておく（失敗しても生成は続ける）
+    try {
+      const thumbWidth = 320
+      const thumbHeight = Math.max(
+        1,
+        Math.round((thumbWidth * size.height) / Math.max(1, size.width)),
+      )
+      captureRef.current = {
+        sceneJson: JSON.stringify(scene),
+        thumbnail: toSceneThumbnail(
+          engine.renderModelImage(thumbWidth, thumbHeight),
+        ),
+        at: Date.now(),
+      }
+    } catch {
+      captureRef.current = null
+    }
     setIsGenerating(true)
     setPendingSubmit({ prompt, image })
   }
@@ -1816,19 +1896,56 @@ function StudioWorkspace() {
       <Sheet open={isHistoryOpen} onOpenChange={setIsHistoryOpen}>
         <SheetContent
           side="right"
-          className="w-full overflow-y-auto sm:max-w-md"
+          className="w-full overflow-y-auto sm:max-w-2xl"
           data-testid="studio-history-panel"
         >
           <SheetHeader>
             <SheetTitle>{t`生成履歴`}</SheetTitle>
           </SheetHeader>
-          <StudioRecentResults
-            variant="panel"
-            requestedAt={requestedAt}
-            className="mt-4"
-          />
+          {/* 生成画面と同じ履歴（生成中カード・結果・操作）をそのまま使う */}
+          <div className="mt-4" data-testid="studio-history-list">
+            <GenerationTaskListView
+              rating={historyRating}
+              protect={historyProtect}
+              isEditMode={isHistoryEditMode}
+              setRating={setHistoryRating}
+              setProtect={setHistoryProtect}
+              toggleEditMode={setIsHistoryEditMode}
+              currentUserToken={context.config.currentUserToken ?? ""}
+            />
+          </div>
         </SheetContent>
       </Sheet>
+      <AlertDialog
+        open={restoreTarget !== null}
+        onOpenChange={(open) => !open && setRestoreTarget(null)}
+      >
+        <AlertDialogContent data-testid="studio-restore-dialog">
+          <AlertDialogHeader>
+            <AlertDialogTitle>{t`このシーンを開きますか？`}</AlertDialogTitle>
+            <AlertDialogDescription>
+              {t`今のシーンは置き換わります（「元に戻す」で戻せます）`}
+            </AlertDialogDescription>
+          </AlertDialogHeader>
+          <AlertDialogFooter>
+            <AlertDialogCancel>{t`やめる`}</AlertDialogCancel>
+            <AlertDialogAction
+              onClick={() => {
+                const next = restoreTarget
+                setRestoreTarget(null)
+                if (next) {
+                  update(() => next)
+                  toast(t`シーンを開きました`, {
+                    action: { label: t`元に戻す`, onClick: () => undo() },
+                  })
+                }
+              }}
+            >
+              {t`開く`}
+            </AlertDialogAction>
+          </AlertDialogFooter>
+        </AlertDialogContent>
+      </AlertDialog>
       <AlertDialog open={isRandomOpen} onOpenChange={setIsRandomOpen}>
         <AlertDialogContent data-testid="studio-random-dialog">
           <AlertDialogHeader>

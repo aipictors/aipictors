@@ -1062,6 +1062,10 @@ msgstr "New R18 AI photos and 3D works"
 #~ msgid "<0>今月 {0} / {1}</0>（{2}・{3}にリセット）"
 #~ msgstr "<0>This month {0} / {1}</0> ({2} · resets on {3})"
 
+#: app/routes/($lang).generation_.studio/components/studio-task-scene-badge.tsx
+msgid "3Dシーンを確認"
+msgstr "Check 3D scene"
+
 #: app/routes/($lang).generation._index/components/generation-seo-section.tsx
 msgid "アニメ系・リアル系など、作りたい絵柄に合うモデルを選びます。LoRA を足して画風やキャラクターを寄せることもできます。"
 msgstr "Choose a model for the style you want, and add LoRA for a specific look or character."
@@ -1289,6 +1293,10 @@ msgstr "View on my profile"
 #: app/routes/($lang).generation._index/components/config-view/generation-model-section.tsx
 msgid "このモデルの作品"
 msgstr "Works with this model"
+
+#: app/routes/($lang).generation_.studio/components/studio-task-scene-badge.tsx
+msgid "このシーンを開く"
+msgstr "Open this scene"
 
 #: app/config.ts
 msgctxt "meta"
@@ -6047,6 +6055,10 @@ msgstr "Youthfulness"
 msgid "銀の鎧の騎士"
 msgstr "Knight in silver armor"
 
+#: app/routes/($lang).generation_.studio/components/studio-task-scene-badge.tsx
+msgid "3Dシーンのサムネイル"
+msgstr "3D scene thumbnail"
+
 #: app/routes/($lang)._main.plus._index/components/plus-faq.tsx
 msgid "R18 の作品は年齢確認のある R18 の場所に分けてあり、ヘッダーの切り替えで全年齢と R18 を行き来できます。プランはどちらでも同じで、R18 用のプランや追加の料金はありません。"
 msgstr "R18 works are kept in a separate R18 section behind an age confirmation, and you switch between All ages and R18 with the toggle in the header. Plans work the same in both — there is no separate R18 plan or extra charge."
@@ -9694,6 +9706,10 @@ msgstr "Standard and up: first in the queue, fast mode and scheduled generation"
 #: app/utils/leave-survey.ts
 msgid "品質・不具合（分ける前の回答）"
 msgstr "Quality problems or bugs (old answers)"
+
+#: app/routes/($lang).generation_.studio/components/studio-page.tsx
+msgid "シーンを開きました"
+msgstr "Scene opened"
 
 #: app/routes/($lang)._main.themes.proposals.new/route.tsx
 msgid "送信中"
@@ -19030,6 +19046,10 @@ msgstr "Auto shows your highest-rank badge"
 msgid "作品を探す"
 msgstr "Explore works"
 
+#: app/routes/($lang).generation_.studio/components/studio-page.tsx
+msgid "今のシーンは置き換わります（「元に戻す」で戻せます）"
+msgstr "The current scene will be replaced (you can restore it using Undo)"
+
 #: app/routes/($lang).generation._index/components/config-view/generation-config-noise.tsx
 msgid "ノイズ画像を下地にして描くと、描き込みや陰影が増えます。ノイズの色や形で、雰囲気や構図も変わります。下の見本はすべて同じプロンプト・同じ Seed で作りました。"
 msgstr "Drawing with a noise image as a base increases details and shading. The color and shape of the noise also change the atmosphere and composition. The examples below were all created with the same prompt and Seed."
@@ -24268,6 +24288,7 @@ msgstr "Could not log in. Please try another method. ({code})"
 #: app/routes/($lang)._main.tags._index/components/tags-index-view.tsx
 #: app/routes/($lang).generation_.studio/components/studio-doll-panel.tsx
 #: app/routes/($lang).generation_.studio/components/studio-hand-editor.tsx
+#: app/routes/($lang).generation_.studio/components/studio-page.tsx
 #: app/routes/($lang).generation_.studio/components/studio-person-panel.tsx
 #: app/routes/($lang).generation_.studio/utils/studio-expression.ts
 #: app/routes/($lang).generation_.studio/utils/studio-hand-pose.ts
@@ -29815,6 +29836,10 @@ msgstr "Pasted image from clipboard"
 msgctxt "Support rankings"
 msgid "推し・貢献度ランキング"
 msgstr "Support rankings"
+
+#: app/routes/($lang).generation_.studio/components/studio-page.tsx
+msgid "このシーンは、このブラウザに残っていません"
+msgstr "This scene is no longer saved in this browser"
 
 #: app/lib/requests-api.ts
 msgid "プランは 20 個までです"
@@ -37212,6 +37237,10 @@ msgstr "This scene was not found (it may have been deleted or set to private)"
 #: app/lib/moderation/moderation-report-guide.ts
 msgid "問題のある画像の右上の × で削除するか、別の画像に差し替えます（画像を追加して並べ替えできます）"
 msgstr "Delete the problematic images with the × at the top right, or replace them with other images (you can add images and reorder them)"
+
+#: app/routes/($lang).generation_.studio/components/studio-page.tsx
+msgid "このシーンを開きますか？"
+msgstr "Open this scene?"
 
 #: app/routes/($lang).my._index/components/albums-settings.tsx
 #: app/routes/($lang).my._index/components/works-settings.tsx

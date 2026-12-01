@@ -1056,6 +1056,10 @@ msgstr "Foto AI dan karya 3D R18 baru"
 #~ msgid "<0>今月 {0} / {1}</0>（{2}・{3}にリセット）"
 #~ msgstr "<0>Bulan ini {0} / {1}</0> ({2} / Disetel ulang pada {3})"
 
+#: app/routes/($lang).generation_.studio/components/studio-task-scene-badge.tsx
+msgid "3Dシーンを確認"
+msgstr "Periksa scene 3D"
+
 #: app/routes/($lang).generation._index/components/generation-seo-section.tsx
 msgid "アニメ系・リアル系など、作りたい絵柄に合うモデルを選びます。LoRA を足して画風やキャラクターを寄せることもできます。"
 msgstr "Pilih model yang sesuai dengan gaya yang ingin dibuat, seperti anime atau realistis. Anda juga bisa menambahkan LoRA untuk menyesuaikan gaya seni atau karakter."
@@ -1283,6 +1287,10 @@ msgstr "Lihat di halaman saya"
 #: app/routes/($lang).generation._index/components/config-view/generation-model-section.tsx
 msgid "このモデルの作品"
 msgstr "Karya dengan model ini"
+
+#: app/routes/($lang).generation_.studio/components/studio-task-scene-badge.tsx
+msgid "このシーンを開く"
+msgstr "Buka scene ini"
 
 #: app/config.ts
 msgctxt "meta"
@@ -6042,6 +6050,10 @@ msgstr "Awet muda"
 msgid "銀の鎧の騎士"
 msgstr "Ksatria berzirah perak"
 
+#: app/routes/($lang).generation_.studio/components/studio-task-scene-badge.tsx
+msgid "3Dシーンのサムネイル"
+msgstr "Thumbnail scene 3D"
+
 #: app/routes/($lang)._main.plus._index/components/plus-faq.tsx
 msgid "R18 の作品は年齢確認のある R18 の場所に分けてあり、ヘッダーの切り替えで全年齢と R18 を行き来できます。プランはどちらでも同じで、R18 用のプランや追加の料金はありません。"
 msgstr "Karya R18 dipisahkan di bagian R18 khusus dengan konfirmasi umur. Anda dapat beralih antara Semua umur dan R18 menggunakan sakelar di header. Paket berlaku sama di keduanya, tidak ada paket khusus R18 atau biaya tambahan."
@@ -9689,6 +9701,10 @@ msgstr "Standard ke atas: prioritas utama, mode cepat, dan buat terjadwal"
 #: app/utils/leave-survey.ts
 msgid "品質・不具合（分ける前の回答）"
 msgstr "Kualitas atau bug (jawaban sebelumnya)"
+
+#: app/routes/($lang).generation_.studio/components/studio-page.tsx
+msgid "シーンを開きました"
+msgstr "Scene telah dibuka"
 
 #: app/routes/($lang)._main.themes.proposals.new/route.tsx
 msgid "送信中"
@@ -19026,6 +19042,10 @@ msgstr "Otomatis menampilkan lencana dengan peringkat tertinggi yang Anda raih"
 msgid "作品を探す"
 msgstr "Jelajahi karya"
 
+#: app/routes/($lang).generation_.studio/components/studio-page.tsx
+msgid "今のシーンは置き換わります（「元に戻す」で戻せます）"
+msgstr "Scene saat ini akan diganti (Anda dapat memulihkannya menggunakan “Urungkan”)"
+
 #: app/routes/($lang).generation._index/components/config-view/generation-config-noise.tsx
 msgid "ノイズ画像を下地にして描くと、描き込みや陰影が増えます。ノイズの色や形で、雰囲気や構図も変わります。下の見本はすべて同じプロンプト・同じ Seed で作りました。"
 msgstr "Menggambar dengan gambar noise sebagai dasar akan menambah detail dan bayangan. Warna dan bentuk noise juga mengubah suasana dan komposisi. Contoh di bawah semuanya dibuat dengan prompt dan Seed yang sama."
@@ -24264,6 +24284,7 @@ msgstr "Gagal masuk. Silakan coba metode lain. ({code})"
 #: app/routes/($lang)._main.tags._index/components/tags-index-view.tsx
 #: app/routes/($lang).generation_.studio/components/studio-doll-panel.tsx
 #: app/routes/($lang).generation_.studio/components/studio-hand-editor.tsx
+#: app/routes/($lang).generation_.studio/components/studio-page.tsx
 #: app/routes/($lang).generation_.studio/components/studio-person-panel.tsx
 #: app/routes/($lang).generation_.studio/utils/studio-expression.ts
 #: app/routes/($lang).generation_.studio/utils/studio-hand-pose.ts
@@ -29811,6 +29832,10 @@ msgstr "Gambar ditempel dari papan klip"
 msgctxt "Support rankings"
 msgid "推し・貢献度ランキング"
 msgstr "Peringkat dukungan"
+
+#: app/routes/($lang).generation_.studio/components/studio-page.tsx
+msgid "このシーンは、このブラウザに残っていません"
+msgstr "Scene ini tidak lagi tersimpan di browser ini"
 
 #: app/lib/requests-api.ts
 msgid "プランは 20 個までです"
@@ -37208,6 +37233,10 @@ msgstr "Adegan tidak ditemukan (mungkin telah dihapus atau disetel ke pribadi)"
 #: app/lib/moderation/moderation-report-guide.ts
 msgid "問題のある画像の右上の × で削除するか、別の画像に差し替えます（画像を追加して並べ替えできます）"
 msgstr "Hapus gambar bermasalah dengan × di kanan atas, atau ganti dengan gambar lain (Anda dapat menambah dan menyusun ulang gambar)"
+
+#: app/routes/($lang).generation_.studio/components/studio-page.tsx
+msgid "このシーンを開きますか？"
+msgstr "Buka scene ini?"
 
 #: app/routes/($lang).my._index/components/albums-settings.tsx
 #: app/routes/($lang).my._index/components/works-settings.tsx

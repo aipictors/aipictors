@@ -1056,6 +1056,10 @@ msgstr "नई R18 AI फ़ोटो और 3D कृतियाँ"
 #~ msgid "<0>今月 {0} / {1}</0>（{2}・{3}にリセット）"
 #~ msgstr "<0>इस महीने {0} / {1}</0> ({2} / {3} पर रीसेट होगा)"
 
+#: app/routes/($lang).generation_.studio/components/studio-task-scene-badge.tsx
+msgid "3Dシーンを確認"
+msgstr "3D सीन देखें"
+
 #: app/routes/($lang).generation._index/components/generation-seo-section.tsx
 msgid "アニメ系・リアル系など、作りたい絵柄に合うモデルを選びます。LoRA を足して画風やキャラクターを寄せることもできます。"
 msgstr "एनीमे, रियलिस्टिक जैसी, जो स्टाइल आप चाहते हैं उसके हिसाब से मॉडल चुनें। LoRA जोड़कर स्टाइल या कैरेक्टर को और करीब ला सकते हैं।"
@@ -1283,6 +1287,10 @@ msgstr "मेरी प्रोफ़ाइल पर देखें"
 #: app/routes/($lang).generation._index/components/config-view/generation-model-section.tsx
 msgid "このモデルの作品"
 msgstr "इस मॉडल की कृतियाँ"
+
+#: app/routes/($lang).generation_.studio/components/studio-task-scene-badge.tsx
+msgid "このシーンを開く"
+msgstr "यह सीन खोलें"
 
 #: app/config.ts
 msgctxt "meta"
@@ -6041,6 +6049,10 @@ msgstr "युवापन"
 msgid "銀の鎧の騎士"
 msgstr "चाँदी के कवच वाला योद्धा"
 
+#: app/routes/($lang).generation_.studio/components/studio-task-scene-badge.tsx
+msgid "3Dシーンのサムネイル"
+msgstr "3D सीन का थंबनेल"
+
 #: app/routes/($lang)._main.plus._index/components/plus-faq.tsx
 msgid "R18 の作品は年齢確認のある R18 の場所に分けてあり、ヘッダーの切り替えで全年齢と R18 を行き来できます。プランはどちらでも同じで、R18 用のプランや追加の料金はありません。"
 msgstr "R18 कृतियों को उम्र की पुष्टि के बाद एक अलग R18 सेक्शन में रखा जाता है, और आप हेडर में टॉगल से सभी उम्र और R18 के बीच स्विच कर सकते हैं। प्लान दोनों में एक जैसे ही काम करते हैं — अलग से कोई R18 प्लान या अतिरिक्त शुल्क नहीं है।"
@@ -9688,6 +9700,10 @@ msgstr "Standard और ऊपर: कतार में सबसे पहल
 #: app/utils/leave-survey.ts
 msgid "品質・不具合（分ける前の回答）"
 msgstr "गुणवत्ता संबंधी समस्याएँ या बग (पुराने जवाब)"
+
+#: app/routes/($lang).generation_.studio/components/studio-page.tsx
+msgid "シーンを開きました"
+msgstr "सीन खुल गया"
 
 #: app/routes/($lang)._main.themes.proposals.new/route.tsx
 msgid "送信中"
@@ -19024,6 +19040,10 @@ msgstr "ऑटो में आपका सबसे ऊँची रैंक 
 msgid "作品を探す"
 msgstr "कृतियाँ एक्सप्लोर करें"
 
+#: app/routes/($lang).generation_.studio/components/studio-page.tsx
+msgid "今のシーンは置き換わります（「元に戻す」で戻せます）"
+msgstr "मौजूदा सीन बदल जाएगा (आप इसे 'अंडू' से वापस ला सकते हैं)"
+
 #: app/routes/($lang).generation._index/components/config-view/generation-config-noise.tsx
 msgid "ノイズ画像を下地にして描くと、描き込みや陰影が増えます。ノイズの色や形で、雰囲気や構図も変わります。下の見本はすべて同じプロンプト・同じ Seed で作りました。"
 msgstr "बेस के रूप में नॉइज़ इमेज के साथ ड्रॉ करने पर डिटेल्स और शेडिंग बढ़ती है। नॉइज़ के रंग और आकार से माहौल और बनावट भी बदलती है। नीचे दिए गए सभी उदाहरण समान प्रॉम्प्ट और Seed के साथ बनाए गए हैं।"
@@ -24262,6 +24282,7 @@ msgstr "लॉग इन नहीं हो सका। कृपया को
 #: app/routes/($lang)._main.tags._index/components/tags-index-view.tsx
 #: app/routes/($lang).generation_.studio/components/studio-doll-panel.tsx
 #: app/routes/($lang).generation_.studio/components/studio-hand-editor.tsx
+#: app/routes/($lang).generation_.studio/components/studio-page.tsx
 #: app/routes/($lang).generation_.studio/components/studio-person-panel.tsx
 #: app/routes/($lang).generation_.studio/utils/studio-expression.ts
 #: app/routes/($lang).generation_.studio/utils/studio-hand-pose.ts
@@ -29809,6 +29830,10 @@ msgstr "क्लिपबोर्ड से इमेज पेस्ट क�
 msgctxt "Support rankings"
 msgid "推し・貢献度ランキング"
 msgstr "सपोर्ट रैंकिंग"
+
+#: app/routes/($lang).generation_.studio/components/studio-page.tsx
+msgid "このシーンは、このブラウザに残っていません"
+msgstr "यह सीन इस ब्राउज़र में सेव नहीं है"
 
 #: app/lib/requests-api.ts
 msgid "プランは 20 個までです"
@@ -37206,6 +37231,10 @@ msgstr "यह सीन नहीं मिला (हो सकता है �
 #: app/lib/moderation/moderation-report-guide.ts
 msgid "問題のある画像の右上の × で削除するか、別の画像に差し替えます（画像を追加して並べ替えできます）"
 msgstr "समस्या वाली इमेज को ऊपर दाईं ओर × से डिलीट करें, या उन्हें दूसरी इमेज से बदलें (आप इमेज जोड़ सकते हैं और उनका क्रम बदल सकते हैं)"
+
+#: app/routes/($lang).generation_.studio/components/studio-page.tsx
+msgid "このシーンを開きますか？"
+msgstr "क्या आप यह सीन खोलना चाहते हैं?"
 
 #: app/routes/($lang).my._index/components/albums-settings.tsx
 #: app/routes/($lang).my._index/components/works-settings.tsx

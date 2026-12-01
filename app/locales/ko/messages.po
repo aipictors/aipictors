@@ -1056,6 +1056,10 @@ msgstr "새 R18 AI 포토·3D 작품"
 #~ msgid "<0>今月 {0} / {1}</0>（{2}・{3}にリセット）"
 #~ msgstr "<0>이번 달 {0} / {1}</0> ({2}, {3}에 초기화)"
 
+#: app/routes/($lang).generation_.studio/components/studio-task-scene-badge.tsx
+msgid "3Dシーンを確認"
+msgstr "3D 장면 확인"
+
 #: app/routes/($lang).generation._index/components/generation-seo-section.tsx
 msgid "アニメ系・リアル系など、作りたい絵柄に合うモデルを選びます。LoRA を足して画風やキャラクターを寄せることもできます。"
 msgstr "애니메이션풍·실사풍 등 만들고 싶은 그림체에 맞는 모델을 선택해요. LoRA를 추가해 그림체나 캐릭터를 맞출 수도 있어요."
@@ -1283,6 +1287,10 @@ msgstr "마이페이지에서 보기"
 #: app/routes/($lang).generation._index/components/config-view/generation-model-section.tsx
 msgid "このモデルの作品"
 msgstr "이 모델의 작품"
+
+#: app/routes/($lang).generation_.studio/components/studio-task-scene-badge.tsx
+msgid "このシーンを開く"
+msgstr "이 장면 열기"
 
 #: app/config.ts
 msgctxt "meta"
@@ -6041,6 +6049,10 @@ msgstr "어림"
 msgid "銀の鎧の騎士"
 msgstr "은빛 갑옷의 기사"
 
+#: app/routes/($lang).generation_.studio/components/studio-task-scene-badge.tsx
+msgid "3Dシーンのサムネイル"
+msgstr "3D 장면 썸네일"
+
 #: app/routes/($lang)._main.plus._index/components/plus-faq.tsx
 msgid "R18 の作品は年齢確認のある R18 の場所に分けてあり、ヘッダーの切り替えで全年齢と R18 を行き来できます。プランはどちらでも同じで、R18 用のプランや追加の料金はありません。"
 msgstr "R18 작품은 연령 확인이 있는 R18 공간에 따로 나뉘어 있고, 헤더의 전환 버튼으로 전체 이용가와 R18을 오갈 수 있어요. 플랜은 어느 쪽이든 동일하며 R18 전용 플랜이나 추가 요금은 없어요."
@@ -9688,6 +9700,10 @@ msgstr "Standard 이상: 대기열 최우선, 고속 모드, 예약 생성"
 #: app/utils/leave-survey.ts
 msgid "品質・不具合（分ける前の回答）"
 msgstr "품질·오류(구분 전 응답)"
+
+#: app/routes/($lang).generation_.studio/components/studio-page.tsx
+msgid "シーンを開きました"
+msgstr "장면을 열었습니다"
 
 #: app/routes/($lang)._main.themes.proposals.new/route.tsx
 msgid "送信中"
@@ -19024,6 +19040,10 @@ msgstr "자동은 달성한 배지 중 가장 높은 등급의 배지를 표시�
 msgid "作品を探す"
 msgstr "작품 찾기"
 
+#: app/routes/($lang).generation_.studio/components/studio-page.tsx
+msgid "今のシーンは置き換わります（「元に戻す」で戻せます）"
+msgstr "현재 장면이 교체됩니다('실행 취소'로 되돌릴 수 있습니다)"
+
 #: app/routes/($lang).generation._index/components/config-view/generation-config-noise.tsx
 msgid "ノイズ画像を下地にして描くと、描き込みや陰影が増えます。ノイズの色や形で、雰囲気や構図も変わります。下の見本はすべて同じプロンプト・同じ Seed で作りました。"
 msgstr "노이즈 이미지를 바탕으로 그리면 디테일과 음영이 늘어나요. 노이즈의 색상이나 형태에 따라 분위기와 구도도 달라져요. 아래의 샘플은 모두 같은 프롬프트, 같은 Seed로 만들었어요."
@@ -24262,6 +24282,7 @@ msgstr "로그인하지 못했어요. 다른 방법도 시도해 보세요. ({co
 #: app/routes/($lang)._main.tags._index/components/tags-index-view.tsx
 #: app/routes/($lang).generation_.studio/components/studio-doll-panel.tsx
 #: app/routes/($lang).generation_.studio/components/studio-hand-editor.tsx
+#: app/routes/($lang).generation_.studio/components/studio-page.tsx
 #: app/routes/($lang).generation_.studio/components/studio-person-panel.tsx
 #: app/routes/($lang).generation_.studio/utils/studio-expression.ts
 #: app/routes/($lang).generation_.studio/utils/studio-hand-pose.ts
@@ -29809,6 +29830,10 @@ msgstr "클립보드에서 이미지를 붙여넣었어요"
 msgctxt "Support rankings"
 msgid "推し・貢献度ランキング"
 msgstr "응원·기여도 랭킹"
+
+#: app/routes/($lang).generation_.studio/components/studio-page.tsx
+msgid "このシーンは、このブラウザに残っていません"
+msgstr "이 장면은 이 브라우저에 저장되어 있지 않습니다"
 
 #: app/lib/requests-api.ts
 msgid "プランは 20 個までです"
@@ -37206,6 +37231,10 @@ msgstr "이 장면을 찾을 수 없습니다(삭제되었거나 비공개로 �
 #: app/lib/moderation/moderation-report-guide.ts
 msgid "問題のある画像の右上の × で削除するか、別の画像に差し替えます（画像を追加して並べ替えできます）"
 msgstr "문제가 있는 이미지 우측 상단의 ×로 삭제하거나, 다른 이미지로 교체해요(이미지를 추가하여 정렬할 수 있어요)"
+
+#: app/routes/($lang).generation_.studio/components/studio-page.tsx
+msgid "このシーンを開きますか？"
+msgstr "이 장면을 여시겠습니까?"
 
 #: app/routes/($lang).my._index/components/albums-settings.tsx
 #: app/routes/($lang).my._index/components/works-settings.tsx

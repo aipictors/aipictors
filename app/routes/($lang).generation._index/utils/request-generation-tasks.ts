@@ -276,9 +276,21 @@ export const requestGenerationTasks = async (props: Props) => {
   const createdCount = results.filter((result) => {
     return result !== undefined && !result.errors && result.data
   }).length
+  // 作られたタスクの nanoid（3D スタジオが、シーンとタスクを結び付けるのに使う）
+  const nanoids = results.flatMap((result) => {
+    const data = result?.data as
+      | Record<string, { nanoid?: string | null } | undefined>
+      | null
+      | undefined
+    const nanoid =
+      data?.createImageGenerationTask?.nanoid ??
+      data?.createGeminiImageGenerationTask?.nanoid
+    return nanoid ? [nanoid] : []
+  })
   dispatchGenerationEvent("generation:task-sent", {
     key: requestKey,
     count: createdCount,
+    nanoids,
   })
   if (createdCount > 0) {
     // 作成が終わった時点でもう一度一覧と残り枚数を取り直す

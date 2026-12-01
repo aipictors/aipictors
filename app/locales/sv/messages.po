@@ -1056,6 +1056,10 @@ msgstr "Nya R18 AI-foton och 3D-verk"
 #~ msgid "<0>今月 {0} / {1}</0>（{2}・{3}にリセット）"
 #~ msgstr "<0>Denna månad {0} / {1}</0> ({2} / återställs {3})"
 
+#: app/routes/($lang).generation_.studio/components/studio-task-scene-badge.tsx
+msgid "3Dシーンを確認"
+msgstr "Kontrollera 3D-scen"
+
 #: app/routes/($lang).generation._index/components/generation-seo-section.tsx
 msgid "アニメ系・リアル系など、作りたい絵柄に合うモデルを選びます。LoRA を足して画風やキャラクターを寄せることもできます。"
 msgstr "Välj en modell för den stil du vill ha, och lägg till LoRA för en specifik stil eller karaktär."
@@ -1283,6 +1287,10 @@ msgstr "Visa på min profil"
 #: app/routes/($lang).generation._index/components/config-view/generation-model-section.tsx
 msgid "このモデルの作品"
 msgstr "Verk med den här modellen"
+
+#: app/routes/($lang).generation_.studio/components/studio-task-scene-badge.tsx
+msgid "このシーンを開く"
+msgstr "Öppna den här scenen"
 
 #: app/config.ts
 msgctxt "meta"
@@ -6042,6 +6050,10 @@ msgstr "Ungdomlighet"
 msgid "銀の鎧の騎士"
 msgstr "Riddare i silverrustning"
 
+#: app/routes/($lang).generation_.studio/components/studio-task-scene-badge.tsx
+msgid "3Dシーンのサムネイル"
+msgstr "Miniatyrbild av 3D-scen"
+
 #: app/routes/($lang)._main.plus._index/components/plus-faq.tsx
 msgid "R18 の作品は年齢確認のある R18 の場所に分けてあり、ヘッダーの切り替えで全年齢と R18 を行き来できます。プランはどちらでも同じで、R18 用のプランや追加の料金はありません。"
 msgstr "R18-verk hålls i en separat R18-sektion bakom en åldersbekräftelse, och du växlar mellan alla åldrar och R18 i sidhuvudet. Abonnemangen fungerar på samma sätt för båda – det finns inget separat R18-abonnemang eller extra avgift."
@@ -9689,6 +9701,10 @@ msgstr "Standard och uppåt: först i kön, snabbläge och schemalagd generering
 #: app/utils/leave-survey.ts
 msgid "品質・不具合（分ける前の回答）"
 msgstr "Kvalitetsproblem eller buggar (gamla svar)"
+
+#: app/routes/($lang).generation_.studio/components/studio-page.tsx
+msgid "シーンを開きました"
+msgstr "Scenen har öppnats"
 
 #: app/routes/($lang)._main.themes.proposals.new/route.tsx
 msgid "送信中"
@@ -19026,6 +19042,10 @@ msgstr "Auto visar ditt märke med högst rang"
 msgid "作品を探す"
 msgstr "Utforska verk"
 
+#: app/routes/($lang).generation_.studio/components/studio-page.tsx
+msgid "今のシーンは置き換わります（「元に戻す」で戻せます）"
+msgstr "Den aktuella scenen kommer att ersättas (du kan återställa den med Ångra)"
+
 #: app/routes/($lang).generation._index/components/config-view/generation-config-noise.tsx
 msgid "ノイズ画像を下地にして描くと、描き込みや陰影が増えます。ノイズの色や形で、雰囲気や構図も変わります。下の見本はすべて同じプロンプト・同じ Seed で作りました。"
 msgstr "Om du ritar med en brusbild som bas ökar detaljerna och skuggningen. Brusets färg och form ändrar också stämningen och kompositionen. Exemplen nedan skapades alla med samma prompt och Seed."
@@ -24264,6 +24284,7 @@ msgstr "Det gick inte att logga in. Prova en annan metod. ({code})"
 #: app/routes/($lang)._main.tags._index/components/tags-index-view.tsx
 #: app/routes/($lang).generation_.studio/components/studio-doll-panel.tsx
 #: app/routes/($lang).generation_.studio/components/studio-hand-editor.tsx
+#: app/routes/($lang).generation_.studio/components/studio-page.tsx
 #: app/routes/($lang).generation_.studio/components/studio-person-panel.tsx
 #: app/routes/($lang).generation_.studio/utils/studio-expression.ts
 #: app/routes/($lang).generation_.studio/utils/studio-hand-pose.ts
@@ -29811,6 +29832,10 @@ msgstr "Klistrade in bild från urklipp"
 msgctxt "Support rankings"
 msgid "推し・貢献度ランキング"
 msgstr "Topplista för stöd"
+
+#: app/routes/($lang).generation_.studio/components/studio-page.tsx
+msgid "このシーンは、このブラウザに残っていません"
+msgstr "Den här scenen finns inte längre sparad i den här webbläsaren"
 
 #: app/lib/requests-api.ts
 msgid "プランは 20 個までです"
@@ -37208,6 +37233,10 @@ msgstr "Denna scen hittades inte (kan ha tagits bort eller gjorts privat)"
 #: app/lib/moderation/moderation-report-guide.ts
 msgid "問題のある画像の右上の × で削除するか、別の画像に差し替えます（画像を追加して並べ替えできます）"
 msgstr "Ta bort problematiska bilder med × uppe till höger eller byt ut dem mot andra bilder (du kan lägga till och sortera om bilder)"
+
+#: app/routes/($lang).generation_.studio/components/studio-page.tsx
+msgid "このシーンを開きますか？"
+msgstr "Vill du öppna den här scenen?"
 
 #: app/routes/($lang).my._index/components/albums-settings.tsx
 #: app/routes/($lang).my._index/components/works-settings.tsx

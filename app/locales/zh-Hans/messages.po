@@ -1056,6 +1056,10 @@ msgstr "最新 R18 AI 照片与 3D 作品"
 #~ msgid "<0>今月 {0} / {1}</0>（{2}・{3}にリセット）"
 #~ msgstr "<0>本月 {0} / {1}</0>（{2}、于{3}重置）"
 
+#: app/routes/($lang).generation_.studio/components/studio-task-scene-badge.tsx
+msgid "3Dシーンを確認"
+msgstr "查看 3D 场景"
+
 #: app/routes/($lang).generation._index/components/generation-seo-section.tsx
 msgid "アニメ系・リアル系など、作りたい絵柄に合うモデルを選びます。LoRA を足して画風やキャラクターを寄せることもできます。"
 msgstr "选择适合你想创作画风的模型，如动漫系、写实系等。也可以加入LoRA来贴近特定的画风或角色。"
@@ -1283,6 +1287,10 @@ msgstr "在个人主页查看"
 #: app/routes/($lang).generation._index/components/config-view/generation-model-section.tsx
 msgid "このモデルの作品"
 msgstr "该模型的作品"
+
+#: app/routes/($lang).generation_.studio/components/studio-task-scene-badge.tsx
+msgid "このシーンを開く"
+msgstr "打开此场景"
 
 #: app/config.ts
 msgctxt "meta"
@@ -6041,6 +6049,10 @@ msgstr "幼态"
 msgid "銀の鎧の騎士"
 msgstr "银甲骑士"
 
+#: app/routes/($lang).generation_.studio/components/studio-task-scene-badge.tsx
+msgid "3Dシーンのサムネイル"
+msgstr "3D 场景缩略图"
+
 #: app/routes/($lang)._main.plus._index/components/plus-faq.tsx
 msgid "R18 の作品は年齢確認のある R18 の場所に分けてあり、ヘッダーの切り替えで全年齢と R18 を行き来できます。プランはどちらでも同じで、R18 用のプランや追加の料金はありません。"
 msgstr "R18 的作品被隔离在需要确认年龄的 R18 专区中，你可以通过顶部的切换按钮在全年龄和 R18 之间切换。方案在两者中都通用，没有专属的 R18 方案或额外费用。"
@@ -9688,6 +9700,10 @@ msgstr "Standard 及以上：繁忙时也最优先生成、高速模式、预约
 #: app/utils/leave-survey.ts
 msgid "品質・不具合（分ける前の回答）"
 msgstr "质量或缺陷（拆分前的回答）"
+
+#: app/routes/($lang).generation_.studio/components/studio-page.tsx
+msgid "シーンを開きました"
+msgstr "场景已打开"
 
 #: app/routes/($lang)._main.themes.proposals.new/route.tsx
 msgid "送信中"
@@ -19024,6 +19040,10 @@ msgstr "自动会显示你已获得的最高等级徽章"
 msgid "作品を探す"
 msgstr "查找作品"
 
+#: app/routes/($lang).generation_.studio/components/studio-page.tsx
+msgid "今のシーンは置き換わります（「元に戻す」で戻せます）"
+msgstr "当前的场景将被替换（可以通过“撤销”恢复）"
+
 #: app/routes/($lang).generation._index/components/config-view/generation-config-noise.tsx
 msgid "ノイズ画像を下地にして描くと、描き込みや陰影が増えます。ノイズの色や形で、雰囲気や構図も変わります。下の見本はすべて同じプロンプト・同じ Seed で作りました。"
 msgstr "以噪点图片为底图进行绘制，可以增加细节和阴影。噪点的颜色和形状也会改变氛围和构图。下面的示例均使用相同的提示词、相同的 Seed 制作。"
@@ -24262,6 +24282,7 @@ msgstr "登录失败。请尝试其他方法。（{code}）"
 #: app/routes/($lang)._main.tags._index/components/tags-index-view.tsx
 #: app/routes/($lang).generation_.studio/components/studio-doll-panel.tsx
 #: app/routes/($lang).generation_.studio/components/studio-hand-editor.tsx
+#: app/routes/($lang).generation_.studio/components/studio-page.tsx
 #: app/routes/($lang).generation_.studio/components/studio-person-panel.tsx
 #: app/routes/($lang).generation_.studio/utils/studio-expression.ts
 #: app/routes/($lang).generation_.studio/utils/studio-hand-pose.ts
@@ -29809,6 +29830,10 @@ msgstr "已从剪贴板粘贴图片"
 msgctxt "Support rankings"
 msgid "推し・貢献度ランキング"
 msgstr "应援、贡献度排行榜"
+
+#: app/routes/($lang).generation_.studio/components/studio-page.tsx
+msgid "このシーンは、このブラウザに残っていません"
+msgstr "此场景未保存在该浏览器中"
 
 #: app/lib/requests-api.ts
 msgid "プランは 20 個までです"
@@ -37206,6 +37231,10 @@ msgstr "找不到该场景（可能已被删除或设为私密）"
 #: app/lib/moderation/moderation-report-guide.ts
 msgid "問題のある画像の右上の × で削除するか、別の画像に差し替えます（画像を追加して並べ替えできます）"
 msgstr "点击问题图片右上角的 × 进行删除，或替换为其他图片（可添加图片并重新排序）"
+
+#: app/routes/($lang).generation_.studio/components/studio-page.tsx
+msgid "このシーンを開きますか？"
+msgstr "是否打开此场景？"
 
 #: app/routes/($lang).my._index/components/albums-settings.tsx
 #: app/routes/($lang).my._index/components/works-settings.tsx

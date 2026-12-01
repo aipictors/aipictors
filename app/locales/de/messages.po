@@ -1056,6 +1056,10 @@ msgstr "Neue R18-KI-Fotos und 3D-Werke"
 #~ msgid "<0>今月 {0} / {1}</0>（{2}・{3}にリセット）"
 #~ msgstr "<0>Diesen Monat {0} / {1}</0> ({2} · Zurücksetzung am {3})"
 
+#: app/routes/($lang).generation_.studio/components/studio-task-scene-badge.tsx
+msgid "3Dシーンを確認"
+msgstr "3D-Szene prüfen"
+
 #: app/routes/($lang).generation._index/components/generation-seo-section.tsx
 msgid "アニメ系・リアル系など、作りたい絵柄に合うモデルを選びます。LoRA を足して画風やキャラクターを寄せることもできます。"
 msgstr "Wähle ein Modell, das zu deinem gewünschten Stil passt (Anime, realistisch usw.). Du kannst auch LoRA hinzufügen, um den Stil oder Charakter anzupassen."
@@ -1283,6 +1287,10 @@ msgstr "Auf meinem Profil ansehen"
 #: app/routes/($lang).generation._index/components/config-view/generation-model-section.tsx
 msgid "このモデルの作品"
 msgstr "Werke mit diesem Modell"
+
+#: app/routes/($lang).generation_.studio/components/studio-task-scene-badge.tsx
+msgid "このシーンを開く"
+msgstr "Diese Szene öffnen"
 
 #: app/config.ts
 msgctxt "meta"
@@ -6041,6 +6049,10 @@ msgstr "Jugendlichkeit"
 msgid "銀の鎧の騎士"
 msgstr "Ritter in silberner Rüstung"
 
+#: app/routes/($lang).generation_.studio/components/studio-task-scene-badge.tsx
+msgid "3Dシーンのサムネイル"
+msgstr "Miniaturansicht der 3D-Szene"
+
 #: app/routes/($lang)._main.plus._index/components/plus-faq.tsx
 msgid "R18 の作品は年齢確認のある R18 の場所に分けてあり、ヘッダーの切り替えで全年齢と R18 を行き来できます。プランはどちらでも同じで、R18 用のプランや追加の料金はありません。"
 msgstr "R18-Werke sind in einem separaten R18-Bereich mit Altersbestätigung untergebracht. Über den Schalter im Header kannst du zwischen „Für alle Altersgruppen“ und „R18“ wechseln. Die Tarife funktionieren in beiden Bereichen gleich — es gibt keinen separaten R18-Tarif oder zusätzliche Kosten."
@@ -9688,6 +9700,10 @@ msgstr "Ab Standard: zuerst in der Warteschlange, Schnellmodus und geplante Gene
 #: app/utils/leave-survey.ts
 msgid "品質・不具合（分ける前の回答）"
 msgstr "Qualitätsprobleme oder Fehler (alte Antworten)"
+
+#: app/routes/($lang).generation_.studio/components/studio-page.tsx
+msgid "シーンを開きました"
+msgstr "Szene wurde geöffnet"
 
 #: app/routes/($lang)._main.themes.proposals.new/route.tsx
 msgid "送信中"
@@ -19024,6 +19040,10 @@ msgstr "Bei „Automatisch“ wird dein Abzeichen mit dem höchsten Rang angezei
 msgid "作品を探す"
 msgstr "Werke entdecken"
 
+#: app/routes/($lang).generation_.studio/components/studio-page.tsx
+msgid "今のシーンは置き換わります（「元に戻す」で戻せます）"
+msgstr "Die aktuelle Szene wird ersetzt (du kannst sie über „Rückgängig“ wiederherstellen)"
+
 #: app/routes/($lang).generation._index/components/config-view/generation-config-noise.tsx
 msgid "ノイズ画像を下地にして描くと、描き込みや陰影が増えます。ノイズの色や形で、雰囲気や構図も変わります。下の見本はすべて同じプロンプト・同じ Seed で作りました。"
 msgstr "Das Generieren mit einem Noise-Bild als Basis erhöht Details und Schattierungen. Farbe und Form des Noises verändern auch Atmosphäre und Komposition. Die Beispiele unten wurden alle mit demselben Prompt und demselben Seed erstellt."
@@ -24262,6 +24282,7 @@ msgstr "Anmeldung fehlgeschlagen. Bitte versuche eine andere Methode. ({code})"
 #: app/routes/($lang)._main.tags._index/components/tags-index-view.tsx
 #: app/routes/($lang).generation_.studio/components/studio-doll-panel.tsx
 #: app/routes/($lang).generation_.studio/components/studio-hand-editor.tsx
+#: app/routes/($lang).generation_.studio/components/studio-page.tsx
 #: app/routes/($lang).generation_.studio/components/studio-person-panel.tsx
 #: app/routes/($lang).generation_.studio/utils/studio-expression.ts
 #: app/routes/($lang).generation_.studio/utils/studio-hand-pose.ts
@@ -29809,6 +29830,10 @@ msgstr "Bild aus der Zwischenablage eingefügt"
 msgctxt "Support rankings"
 msgid "推し・貢献度ランキング"
 msgstr "Unterstützungs-Ranking"
+
+#: app/routes/($lang).generation_.studio/components/studio-page.tsx
+msgid "このシーンは、このブラウザに残っていません"
+msgstr "Diese Szene ist in diesem Browser nicht mehr gespeichert"
 
 #: app/lib/requests-api.ts
 msgid "プランは 20 個までです"
@@ -37206,6 +37231,10 @@ msgstr "Diese Szene wurde nicht gefunden (sie wurde möglicherweise gelöscht od
 #: app/lib/moderation/moderation-report-guide.ts
 msgid "問題のある画像の右上の × で削除するか、別の画像に差し替えます（画像を追加して並べ替えできます）"
 msgstr "Lösche problematische Bilder mit dem × oben rechts oder ersetze sie durch andere Bilder (du kannst Bilder hinzufügen und neu anordnen)"
+
+#: app/routes/($lang).generation_.studio/components/studio-page.tsx
+msgid "このシーンを開きますか？"
+msgstr "Möchtest du diese Szene öffnen?"
 
 #: app/routes/($lang).my._index/components/albums-settings.tsx
 #: app/routes/($lang).my._index/components/works-settings.tsx

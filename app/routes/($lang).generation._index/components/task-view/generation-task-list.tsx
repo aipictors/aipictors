@@ -1,6 +1,7 @@
 import { useLingui } from "@lingui/react/macro"
 import { useQuery } from "@apollo/client/index"
 import { type FragmentOf, graphql } from "gql.tada"
+import { StudioTaskSceneBadge } from "~/routes/($lang).generation_.studio/components/studio-task-scene-badge"
 import { Suspense, useEffect, useMemo, useState } from "react"
 import { ErrorBoundary } from "react-error-boundary"
 import { toast } from "sonner"
@@ -309,7 +310,9 @@ export function GenerationTaskList(props: Props) {
         <PendingGenerationCard key={card.key} isSent={card.isSent} />
       ))}
       {combinedTasks.map((task) => (
-        <ErrorBoundary key={task.id} fallback={<ErrorResultCard />}>
+        <div key={task.id} className="relative">
+        <StudioTaskSceneBadge nanoid={task.nanoid} />
+        <ErrorBoundary fallback={<ErrorResultCard />}>
           <Suspense fallback={<FallbackTaskCard />}>
             <GenerationTaskCard
               task={task}
@@ -331,6 +334,7 @@ export function GenerationTaskList(props: Props) {
             />
           </Suspense>
         </ErrorBoundary>
+        </div>
       ))}
     </div>
   )

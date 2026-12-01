@@ -1056,6 +1056,10 @@ msgstr "Ảnh AI và tác phẩm 3D R18 mới"
 #~ msgid "<0>今月 {0} / {1}</0>（{2}・{3}にリセット）"
 #~ msgstr "<0>Tháng này {0} / {1}</0> ({2} / Đặt lại vào {3})"
 
+#: app/routes/($lang).generation_.studio/components/studio-task-scene-badge.tsx
+msgid "3Dシーンを確認"
+msgstr "Kiểm tra cảnh 3D"
+
 #: app/routes/($lang).generation._index/components/generation-seo-section.tsx
 msgid "アニメ系・リアル系など、作りたい絵柄に合うモデルを選びます。LoRA を足して画風やキャラクターを寄せることもできます。"
 msgstr "Chọn mô hình phù hợp với phong cách bạn muốn (anime, đời thực, v.v.). Bạn cũng có thể thêm LoRA để có phong cách nghệ thuật hoặc nhân vật cụ thể."
@@ -1283,6 +1287,10 @@ msgstr "Xem trên hồ sơ của tôi"
 #: app/routes/($lang).generation._index/components/config-view/generation-model-section.tsx
 msgid "このモデルの作品"
 msgstr "Tác phẩm từ mô hình này"
+
+#: app/routes/($lang).generation_.studio/components/studio-task-scene-badge.tsx
+msgid "このシーンを開く"
+msgstr "Mở cảnh này"
 
 #: app/config.ts
 msgctxt "meta"
@@ -6042,6 +6050,10 @@ msgstr "Sự trẻ trung"
 msgid "銀の鎧の騎士"
 msgstr "Kỵ sĩ mặc giáp bạc"
 
+#: app/routes/($lang).generation_.studio/components/studio-task-scene-badge.tsx
+msgid "3Dシーンのサムネイル"
+msgstr "Hình thu nhỏ cảnh 3D"
+
 #: app/routes/($lang)._main.plus._index/components/plus-faq.tsx
 msgid "R18 の作品は年齢確認のある R18 の場所に分けてあり、ヘッダーの切り替えで全年齢と R18 を行き来できます。プランはどちらでも同じで、R18 用のプランや追加の料金はありません。"
 msgstr "Các tác phẩm R18 được tách riêng vào khu vực R18 có xác nhận độ tuổi, bạn có thể chuyển đổi giữa Mọi lứa tuổi và R18 bằng nút trên header. Các gói hoạt động như nhau cho cả hai — không có gói riêng cho R18 hay phí bổ sung nào."
@@ -9689,6 +9701,10 @@ msgstr "Từ gói Standard trở lên: ưu tiên tạo ảnh cao nhất kể c�
 #: app/utils/leave-survey.ts
 msgid "品質・不具合（分ける前の回答）"
 msgstr "Chất lượng, lỗi (câu trả lời cũ)"
+
+#: app/routes/($lang).generation_.studio/components/studio-page.tsx
+msgid "シーンを開きました"
+msgstr "Đã mở cảnh"
 
 #: app/routes/($lang)._main.themes.proposals.new/route.tsx
 msgid "送信中"
@@ -19026,6 +19042,10 @@ msgstr "Tự động sẽ hiển thị huy hiệu cấp cao nhất bạn đạt 
 msgid "作品を探す"
 msgstr "Tìm tác phẩm"
 
+#: app/routes/($lang).generation_.studio/components/studio-page.tsx
+msgid "今のシーンは置き換わります（「元に戻す」で戻せます）"
+msgstr "Cảnh hiện tại sẽ bị thay thế (bạn có thể khôi phục bằng “Hoàn tác”)"
+
 #: app/routes/($lang).generation._index/components/config-view/generation-config-noise.tsx
 msgid "ノイズ画像を下地にして描くと、描き込みや陰影が増えます。ノイズの色や形で、雰囲気や構図も変わります。下の見本はすべて同じプロンプト・同じ Seed で作りました。"
 msgstr "Vẽ dựa trên ảnh nhiễu sẽ làm tăng chi tiết và độ bóng. Màu sắc và hình dạng của nhiễu cũng thay đổi không gian và bố cục. Các mẫu bên dưới đều được tạo từ cùng một prompt và Seed."
@@ -24264,6 +24284,7 @@ msgstr "Không thể đăng nhập. Vui lòng thử cách khác. ({code})"
 #: app/routes/($lang)._main.tags._index/components/tags-index-view.tsx
 #: app/routes/($lang).generation_.studio/components/studio-doll-panel.tsx
 #: app/routes/($lang).generation_.studio/components/studio-hand-editor.tsx
+#: app/routes/($lang).generation_.studio/components/studio-page.tsx
 #: app/routes/($lang).generation_.studio/components/studio-person-panel.tsx
 #: app/routes/($lang).generation_.studio/utils/studio-expression.ts
 #: app/routes/($lang).generation_.studio/utils/studio-hand-pose.ts
@@ -29811,6 +29832,10 @@ msgstr "Đã dán hình ảnh từ khay nhớ tạm"
 msgctxt "Support rankings"
 msgid "推し・貢献度ランキング"
 msgstr "Bảng xếp hạng ủng hộ và đóng góp"
+
+#: app/routes/($lang).generation_.studio/components/studio-page.tsx
+msgid "このシーンは、このブラウザに残っていません"
+msgstr "Cảnh này không còn được lưu trong trình duyệt này"
 
 #: app/lib/requests-api.ts
 msgid "プランは 20 個までです"
@@ -37208,6 +37233,10 @@ msgstr "Không tìm thấy cảnh này (có thể đã bị xóa hoặc đặt �
 #: app/lib/moderation/moderation-report-guide.ts
 msgid "問題のある画像の右上の × で削除するか、別の画像に差し替えます（画像を追加して並べ替えできます）"
 msgstr "Xóa các hình ảnh có vấn đề bằng dấu × ở góc trên bên phải hoặc thay thế bằng hình ảnh khác (bạn có thể thêm hình ảnh và sắp xếp lại)"
+
+#: app/routes/($lang).generation_.studio/components/studio-page.tsx
+msgid "このシーンを開きますか？"
+msgstr "Bạn có muốn mở cảnh này không?"
 
 #: app/routes/($lang).my._index/components/albums-settings.tsx
 #: app/routes/($lang).my._index/components/works-settings.tsx
