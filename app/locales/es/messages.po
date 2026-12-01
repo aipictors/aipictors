@@ -807,8 +807,8 @@ msgid "縦書き・見開き・しおり・文字の大きさ。折りたたみ�
 msgstr "Texto vertical, doble página, marcapáginas y tamaño de texto"
 
 #: app/components/model-library/model-library.tsx
-msgid "Aipictors で用意しているモデルです"
-msgstr "Modelos proporcionados por Aipictors"
+#~ msgid "Aipictors で用意しているモデルです"
+#~ msgstr "Modelos proporcionados por Aipictors"
 
 #: app/routes/($lang)._main.styles._index/components/styles-page.tsx
 msgid "自分の絵柄やこだわりを持って投稿している作家を集めています。絵柄のまとまり・よく付けるタグ・作品へのいいねから選び、最近アクティブな作家ほど上に出ます。前に投稿していた作家もさかのぼって見られます。"
@@ -3475,6 +3475,7 @@ msgstr "Acerca de"
 msgid "🎉 はじめての投稿おめでとうございます！"
 msgstr "🎉 ¡Felicidades por tu primera publicación!"
 
+#: app/components/model-library/model-library-items.tsx
 #: app/routes/($lang).events._index/components/app-event-card.tsx
 #: app/routes/($lang).events._index/route.tsx
 #: app/routes/($lang).events.$event._index/route.tsx
@@ -7299,7 +7300,6 @@ msgstr "(Escape)"
 msgid "DLsite で人気の AI 生成作品"
 msgstr "Obras de IA populares en DLsite"
 
-#: app/components/model-library/model-library.tsx
 #: app/routes/($lang)._main.models._index/route.tsx
 #: app/routes/($lang).generation._index/components/generation-view/generation-canvas-intro.tsx
 msgid "公式モデル"
@@ -9029,6 +9029,10 @@ msgstr "Sin límite diario"
 #: app/routes/($lang)._main.stickers._index/components/sticker-creator.tsx
 msgid "素材を追加してドラッグ・回転・拡大縮小ができます。"
 msgstr "Añade materiales para arrastrar, rotar y cambiar su tamaño."
+
+#: app/components/model-library/model-library.tsx
+msgid "すべてのモデル"
+msgstr "Todos los modelos"
 
 #: app/routes/($lang)._main._index/components/home-view-mode-toggles.tsx
 msgid "ダイアログ"
@@ -17928,6 +17932,10 @@ msgstr "Estás usando un pase único (sin renovación automática)"
 #: app/components/referral/referral-watcher.tsx
 msgid "無料で登録"
 msgstr "Registrarse"
+
+#: app/components/model-library/model-library.tsx
+msgid "公式モデルとみんなのモデルをまとめて探せます"
+msgstr "Puedes buscar modelos oficiales y modelos de la comunidad en un solo lugar"
 
 #: app/routes/($lang)._main.posts.$post._index/components/add-sticker-dialog.tsx
 msgid "非公開で作成しました。公開は「設定 > スタンプ」からできます"

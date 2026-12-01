@@ -116,3 +116,83 @@ export const isR18OnlyModelName = (name: string | null | undefined) => {
     normalized.startsWith(normalizeModelName(part)),
   )
 }
+
+type CommunityGenreSource = {
+  name: string
+  baseModel?: string | null
+  tags?: string[] | null
+  rating?: string | null
+}
+
+const COMMUNITY_REAL_WORDS = [
+  "realistic",
+  "photoreal",
+  "photo",
+  "real",
+  "リアル",
+  "実写",
+]
+const COMMUNITY_SEMI_REAL_WORDS = [
+  "semi-real",
+  "semireal",
+  "semi real",
+  "セミリアル",
+  "2.5d",
+  "2.5次元",
+]
+const COMMUNITY_BACKGROUND_WORDS = [
+  "background",
+  "scenery",
+  "landscape",
+  "背景",
+  "風景",
+]
+const COMMUNITY_ILLUSTRATION_WORDS = [
+  "anime",
+  "illustration",
+  "manga",
+  "アニメ",
+  "イラスト",
+  "2d",
+]
+
+/**
+ * みんなのモデルのジャンルを baseModel・タグ・名前から推定する（分からなければ「その他」）
+ * R18 のモデルは、タグがリアル系なら r18-real、それ以外は r18-illustration
+ */
+export const classifyCommunityModelGenre = (
+  model: CommunityGenreSource,
+): ModelGenre => {
+  const text = [model.name, ...(model.tags ?? [])].join(" ").toLowerCase()
+  const has = (words: string[]) => words.some((word) => text.includes(word))
+  let genre: ModelGenre
+  if (has(COMMUNITY_SEMI_REAL_WORDS)) genre = "semi-real"
+  else if (has(COMMUNITY_BACKGROUND_WORDS)) genre = "background"
+  else if (has(COMMUNITY_REAL_WORDS)) genre = "real"
+  else if (has(COMMUNITY_ILLUSTRATION_WORDS)) genre = "illustration"
+  else if (
+    model.baseModel === "ILLUSTRIOUS" ||
+    model.baseModel === "NOOBAI" ||
+    model.baseModel === "PONY"
+  )
+    genre = "illustration"
+  else genre = "other"
+  if (model.rating === "R18" || model.rating === "R18G") {
+    return genre === "real" ? "r18-real" : "r18-illustration"
+  }
+  return genre
+}
+
+/**
+ * 絞り込みに合うか（R18 は R18 のモデルだけ。R18 でないモデルは R18 の絞り込みに出さない）
+ */
+export const matchesCommunityModelGenre = (
+  model: CommunityGenreSource,
+  genre: ModelGenre,
+) => {
+  const classified = classifyCommunityModelGenre(model)
+  if (genre === "r18-illustration" || genre === "r18-real") {
+    return classified === genre
+  }
+  return classified === genre
+}

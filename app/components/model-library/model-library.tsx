@@ -48,6 +48,7 @@ import {
   fromOfficialCheckpoint,
   fromOfficialLora,
   fromUserModel,
+  mergeOfficialAndCommunity,
   pushRecentEntry,
   readRecentEntries,
   useModelLibraryViewMode,
@@ -144,8 +145,8 @@ const sections: {
 }[] = [
   {
     value: "official",
-    label: msg`公式モデル`,
-    description: msg`Aipictors で用意しているモデルです`,
+    label: msg`すべてのモデル`,
+    description: msg`公式モデルとみんなのモデルをまとめて探せます`,
     icon: ShieldCheckIcon,
   },
   {
@@ -332,15 +333,18 @@ export function ModelLibrary(props: ModelLibraryProps) {
     setIsLimitDialogOpen(true)
   }, [uploadJobs])
 
+  // 「公式」一覧にはみんなのチェックポイントも混ぜる（LoRA は混ぜない）
+  const isMerged = section === "official" && filters.kind !== "LORA"
+  const communityIncludeR18 = isMerged ? isR18Allowed : filters.includeR18
   const community = useUserModelsInfinite(
     {
-      kind: filters.kind,
+      kind: isMerged ? "CHECKPOINT" : filters.kind,
       q: filters.q,
       baseModel: filters.baseModel,
       sort: filters.sort === "new" ? "new" : "popular",
-      ratings: filters.includeR18 ? ["G", "R15", "R18", "R18G"] : ["G", "R15"],
+      ratings: communityIncludeR18 ? ["G", "R15", "R18", "R18G"] : ["G", "R15"],
     },
-    { enabled: section === "community" },
+    { enabled: section === "community" || isMerged },
   )
   const communityCount = useUserModelsCount({
     ratings: filters.includeR18 ? ["G", "R15", "R18", "R18G"] : ["G", "R15"],
@@ -410,7 +414,19 @@ export function ModelLibrary(props: ModelLibraryProps) {
 
   const items: ModelLibraryItem[] = (() => {
     if (section === "official") {
-      return filterLibraryItems(officialItems, filters)
+      const official = filterLibraryItems(officialItems, filters)
+      if (!isMerged) return official
+      const communityItems = filterLibraryItems(
+        (community.data?.pages ?? [])
+          .flatMap((page) => page.models)
+          .map((model) => fromUserModel(model, viewerUserId)),
+        filters,
+        { keepOrder: true },
+      )
+      if (filters.sort === "popular") {
+        return mergeOfficialAndCommunity(official, communityItems)
+      }
+      return filterLibraryItems([...official, ...communityItems], filters)
     }
     if (section === "favorites") {
       return filterLibraryItems(
@@ -445,7 +461,7 @@ export function ModelLibrary(props: ModelLibraryProps) {
 
   // 無限スクロール（みんなのモデル）
   useEffect(() => {
-    if (section !== "community") return
+    if (section !== "community" && !isMerged) return
     const target = sentinelRef.current
     if (!target) return
     const observer = new IntersectionObserver(
@@ -464,6 +480,7 @@ export function ModelLibrary(props: ModelLibraryProps) {
     return () => observer.disconnect()
   }, [
     section,
+    isMerged,
     community.hasNextPage,
     community.isFetchingNextPage,
     items.length,
@@ -811,7 +828,7 @@ export function ModelLibrary(props: ModelLibraryProps) {
             ))}
           </div>
         )}
-        {section === "community" && (
+        {(section === "community" || isMerged) && (
           <div ref={sentinelRef} className="flex justify-center py-6">
             {community.isFetchingNextPage && (
               <Loader2Icon className="size-5 animate-spin text-muted-foreground" />

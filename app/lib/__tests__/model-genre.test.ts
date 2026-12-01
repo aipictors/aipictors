@@ -92,3 +92,15 @@ describe("isR18OnlyModelName の表示名", () => {
     expect(isR18OnlyModelName(null)).toBe(false)
   })
 })
+
+describe("classifyCommunityModelGenre", () => {
+  it("タグ・baseModel・R18 から推定する", async () => {
+    const { classifyCommunityModelGenre: c } = await import("~/lib/model-genre")
+    expect(c({ name: "x", tags: ["realistic"], baseModel: "SDXL" })).toBe("real")
+    expect(c({ name: "x", tags: [], baseModel: "ILLUSTRIOUS" })).toBe("illustration")
+    expect(c({ name: "x", tags: [], baseModel: "OTHER" })).toBe("other")
+    expect(c({ name: "x", tags: ["背景"], baseModel: "SDXL" })).toBe("background")
+    expect(c({ name: "x", tags: [], rating: "R18", baseModel: "PONY" })).toBe("r18-illustration")
+    expect(c({ name: "x", tags: ["photo"], rating: "R18" })).toBe("r18-real")
+  })
+})

@@ -30,7 +30,7 @@ import {
 import { Link } from "~/lib/app/locale-router"
 import { formatBytes, formatCount } from "~/lib/user-models/generation"
 import { cn } from "~/lib/utils"
-import { useLingui } from "@lingui/react/macro"
+import { Trans, useLingui } from "@lingui/react/macro"
 import { getGenerationModelSeconds } from "~/routes/($lang).generation._index/utils/generation-model-seconds"
 import { getGenerationModelCoinMultiplier } from "~/routes/($lang).generation._index/utils/generation-submit-coin"
 
@@ -356,6 +356,9 @@ export function ModelLibraryGridItem(props: ItemProps) {
             New
           </span>
         )}
+        {item.source === "official" && item.kind === "CHECKPOINT" && (
+          <OfficialTag />
+        )}
         {item.userModel && (
           <UserModelRatingBadge rating={item.userModel.rating} />
         )}
@@ -456,6 +459,9 @@ export function ModelLibraryListItem(props: ItemProps) {
                 New
               </span>
             )}
+            {item.source === "official" && item.kind === "CHECKPOINT" && (
+              <OfficialTag />
+            )}
             {item.userModel && (
               <UserModelRatingBadge rating={item.userModel.rating} />
             )}
@@ -547,5 +553,16 @@ export function ModelLibrarySkeleton(props: { viewMode: "grid" | "list" }) {
         </div>
       ))}
     </div>
+  )
+}
+
+/**
+ * 公式モデルの小さな印（みんなのモデルと同じ一覧に混ざるので）
+ */
+function OfficialTag() {
+  return (
+    <span className="shrink-0 rounded bg-background/80 px-1 py-0.5 text-[10px] text-muted-foreground leading-none ring-1 ring-border">
+      <Trans>公式</Trans>
+    </span>
   )
 }

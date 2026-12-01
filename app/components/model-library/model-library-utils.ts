@@ -7,7 +7,10 @@ import type {
   OfficialCheckpoint,
   OfficialLora,
 } from "~/components/model-library/model-library-types"
-import { matchesModelGenre } from "~/lib/model-genre"
+import {
+  matchesCommunityModelGenre,
+  matchesModelGenre,
+} from "~/lib/model-genre"
 import { baseModelLabel } from "~/lib/user-models/constants"
 import { officialLoraFamily } from "~/lib/user-models/lora-compat"
 import type { UserModel, UserModelBaseModel } from "~/lib/user-models/types"
@@ -139,6 +142,14 @@ export const filterLibraryItems = (
     ) {
       return false
     }
+    if (
+      filters.genre &&
+      item.userModel &&
+      item.kind === "CHECKPOINT" &&
+      !matchesCommunityModelGenre(item.userModel, filters.genre)
+    ) {
+      return false
+    }
     if (q === "") return true
     const haystack = [
       item.name,
@@ -233,4 +244,29 @@ export const formatLibraryDate = (unixSeconds: number | null): string => {
     unixSeconds > 10_000_000_000 ? unixSeconds : unixSeconds * 1000,
   )
   return `${date.getFullYear()}/${String(date.getMonth() + 1).padStart(2, "0")}/${String(date.getDate()).padStart(2, "0")}`
+}
+
+/**
+ * 公式とみんなのモデルを 1 つの並びにまとめる。
+ * 公式には利用数がないので、どちらも「それぞれの人気順の順位」で混ぜる
+ * （公式 1 件につきみんなのモデル 3 件。同じ順位なら公式が先）。
+ * みんなのモデルは無限スクロールで増えるので、順位は固定の比率で決め、先頭の並びが動かないようにしている
+ */
+export const COMMUNITY_PER_OFFICIAL = 3
+
+export const mergeOfficialAndCommunity = (
+  official: ModelLibraryItem[],
+  community: ModelLibraryItem[],
+): ModelLibraryItem[] => {
+  const scored = [
+    ...official.map((item, index) => ({ item, score: index, tie: 0 })),
+    ...community.map((item, index) => ({
+      item,
+      score: index / COMMUNITY_PER_OFFICIAL,
+      tie: 1,
+    })),
+  ]
+  return scored
+    .sort((a, b) => a.score - b.score || a.tie - b.tie)
+    .map((entry) => entry.item)
 }

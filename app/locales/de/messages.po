@@ -807,8 +807,8 @@ msgid "縦書き・見開き・しおり・文字の大きさ。折りたたみ�
 msgstr "Vertikaler Text, zweiseitige Ansicht, Lesezeichen und Textgröße. Zweiseitige Ansicht für faltbare Smartphones und Tablets."
 
 #: app/components/model-library/model-library.tsx
-msgid "Aipictors で用意しているモデルです"
-msgstr "Von Aipictors bereitgestellte Modelle"
+#~ msgid "Aipictors で用意しているモデルです"
+#~ msgstr "Von Aipictors bereitgestellte Modelle"
 
 #: app/routes/($lang)._main.styles._index/components/styles-page.tsx
 msgid "自分の絵柄やこだわりを持って投稿している作家を集めています。絵柄のまとまり・よく付けるタグ・作品へのいいねから選び、最近アクティブな作家ほど上に出ます。前に投稿していた作家もさかのぼって見られます。"
@@ -3475,6 +3475,7 @@ msgstr "Über die Generierung"
 msgid "🎉 はじめての投稿おめでとうございます！"
 msgstr "🎉 Glückwunsch zu deinem ersten Beitrag!"
 
+#: app/components/model-library/model-library-items.tsx
 #: app/routes/($lang).events._index/components/app-event-card.tsx
 #: app/routes/($lang).events._index/route.tsx
 #: app/routes/($lang).events.$event._index/route.tsx
@@ -7299,7 +7300,6 @@ msgstr "(Escape)"
 msgid "DLsite で人気の AI 生成作品"
 msgstr "Beliebte KI-Werke auf DLsite"
 
-#: app/components/model-library/model-library.tsx
 #: app/routes/($lang)._main.models._index/route.tsx
 #: app/routes/($lang).generation._index/components/generation-view/generation-canvas-intro.tsx
 msgid "公式モデル"
@@ -9029,6 +9029,10 @@ msgstr "Beliebig oft ziehen"
 #: app/routes/($lang)._main.stickers._index/components/sticker-creator.tsx
 msgid "素材を追加してドラッグ・回転・拡大縮小ができます。"
 msgstr "Füge Materialien hinzu, um sie zu ziehen, zu drehen und zu skalieren."
+
+#: app/components/model-library/model-library.tsx
+msgid "すべてのモデル"
+msgstr "Alle Modelle"
 
 #: app/routes/($lang)._main._index/components/home-view-mode-toggles.tsx
 msgid "ダイアログ"
@@ -17928,6 +17932,10 @@ msgstr "Du nutzt einen einmaligen Pass (keine automatische Verlängerung)"
 #: app/components/referral/referral-watcher.tsx
 msgid "無料で登録"
 msgstr "Kostenlos registrieren"
+
+#: app/components/model-library/model-library.tsx
+msgid "公式モデルとみんなのモデルをまとめて探せます"
+msgstr "Finde offizielle Modelle und Community-Modelle an einem Ort"
 
 #: app/routes/($lang)._main.posts.$post._index/components/add-sticker-dialog.tsx
 msgid "非公開で作成しました。公開は「設定 > スタンプ」からできます"

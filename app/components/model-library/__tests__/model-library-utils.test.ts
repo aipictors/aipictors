@@ -169,3 +169,17 @@ test("公式の LoRA もお気に入りの id に入っていればお気に入�
   expect(fromOfficialLora(lora, [1]).isFavorite).toBe(false)
   expect(fromOfficialLora(lora).isFavorite).toBe(false)
 })
+
+describe("mergeOfficialAndCommunity", () => {
+  const mk = (key: string) => ({ key }) as never
+  test("公式 1 件につきみんなのモデル 3 件で混ざる", async () => {
+    const { mergeOfficialAndCommunity } = await import(
+      "~/components/model-library/model-library-utils"
+    )
+    const merged = mergeOfficialAndCommunity(
+      [mk("o0"), mk("o1")],
+      [mk("c0"), mk("c1"), mk("c2"), mk("c3"), mk("c4"), mk("c5")],
+    ).map((item: { key: string }) => item.key)
+    expect(merged).toEqual(["o0", "c0", "c1", "c2", "o1", "c3", "c4", "c5"])
+  })
+})
