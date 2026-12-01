@@ -133,6 +133,8 @@ export type StudioEngineCallbacks = {
   onFrameChange: (rect: StudioFrameRect) => void
   /** 読み込みに失敗した */
   onError: (message: string) => void
+  /** 描き直した（浮かぶツールバーの位置を合わせる） */
+  onRender?: () => void
   /** 髪の房の制御点を動かした（頭の座標。isEnd は指を離したとき） */
   onMoveHairPoint?: (
     layerId: string,
@@ -175,6 +177,8 @@ export type StudioEngine = {
     max: { x: number; y: number; z: number }
   } | null
   getFrameRect: () => StudioFrameRect
+  /** 人物・物の頭の上（3D の画面の左上からの px）。浮かぶツールバー・吹き出しを置く。見えなければ null */
+  findScreenAnchor: (layerId: string) => { x: number; y: number } | null
   dispose: () => void
 }
 
@@ -1476,6 +1480,7 @@ export const createStudioEngine = (
       renderWith("view", camera)
     }
     drawOverlay()
+    callbacks.onRender?.()
   }
 
   const requestRender = () => {
@@ -2175,6 +2180,27 @@ export const createStudioEngine = (
       }
     },
     getFrameRect: () => frameRect,
+    findScreenAnchor: (layerId) => {
+      const entry = entries.get(layerId)
+      if (entry === undefined || !entry.root.visible) return null
+      let top: Vector3
+      if (entry.skeleton !== null) {
+        top = entry.skeleton.headCenter.clone()
+        top.y += 0.16 * (entry.layer.kind === "person" ? entry.layer.height / 1.6 : 1)
+      } else {
+        const box = new Box3().setFromObject(entry.root)
+        if (box.isEmpty()) return null
+        top = new Vector3((box.min.x + box.max.x) / 2, box.max.y, (box.min.z + box.max.z) / 2)
+      }
+      const projected = top.project(camera)
+      if (projected.z > 1) return null
+      const width = renderer.domElement.clientWidth
+      const height = renderer.domElement.clientHeight
+      return {
+        x: ((projected.x + 1) / 2) * width,
+        y: ((1 - projected.y) / 2) * height,
+      }
+    },
     dispose: () => {
       isDisposed = true
       if (frame !== 0) cancelAnimationFrame(frame)

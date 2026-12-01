@@ -16,7 +16,7 @@ import { msg } from "@lingui/core/macro"
  * 作り直したら番号を上げる（長くキャッシュするので、同じ名前で上書きしない）
  */
 export const studioDollUrl =
-  "https://assets.aipictors.com/generation/studio/characters/studio-doll-v4-female.glb"
+  "https://assets.aipictors.com/generation/studio/characters/studio-doll-v5-female.glb"
 
 /**
  * デッサン人形の GLB（女性・男性・ややデフォルメ 6 頭身・デフォルメ 3.5 頭身。どれも同じボーン・モーフ。
@@ -25,9 +25,9 @@ export const studioDollUrl =
 export const studioDollUrls = {
   doll: studioDollUrl,
   "doll-male":
-    "https://assets.aipictors.com/generation/studio/characters/studio-doll-v4-male.glb",
+    "https://assets.aipictors.com/generation/studio/characters/studio-doll-v5-male.glb",
   "doll-semi":
-    "https://assets.aipictors.com/generation/studio/characters/studio-doll-v4-semi.glb",
+    "https://assets.aipictors.com/generation/studio/characters/studio-doll-v5-semi.glb",
   "doll-chibi":
     "https://assets.aipictors.com/generation/studio/characters/studio-doll-v3-chibi.glb",
 } as const
