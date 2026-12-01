@@ -1,11 +1,15 @@
 import { useLingui } from "@lingui/react/macro"
 import {
   ChevronDownIcon,
+  CoinsIcon,
   HistoryIcon,
   Redo2Icon,
   Undo2Icon,
 } from "lucide-react"
-import { useState } from "react"
+import { useContext, useState } from "react"
+import { AuthContext } from "~/contexts/auth-context"
+import { LoginDialogButton } from "~/components/login-dialog-button"
+import { useStudioCoinBalance } from "~/routes/($lang).generation_.studio/components/studio-bottom-bar"
 import { Dialog, DialogContent, DialogTitle } from "~/components/ui/dialog"
 import { Link } from "~/lib/app/locale-router"
 import { cn } from "~/lib/utils"
@@ -31,6 +35,37 @@ type Props = {
  */
 export function StudioModeSwitch(props: { isCompact?: boolean }) {
   return <GenerationModeSwitch current="studio" isCompact={props.isCompact} />
+}
+
+/**
+ * 残りのコイン（ログインしていなければ「ログイン」。押すとログインのダイアログ）
+ */
+export function StudioCoinChip(props: { isCompact?: boolean }) {
+  const { t } = useLingui()
+  const authContext = useContext(AuthContext)
+  const balance = useStudioCoinBalance()
+  if (authContext.isNotLoggedIn) {
+    return (
+      <LoginDialogButton
+        label={t`ログイン`}
+        variant="outline"
+        className={props.isCompact ? "h-9 px-3 text-xs" : "h-10 px-3 text-sm"}
+      />
+    )
+  }
+  return (
+    <span
+      className={cn(
+        "flex shrink-0 items-center gap-1 rounded-full border bg-background px-2.5 font-semibold tabular-nums",
+        props.isCompact ? "h-9 text-xs" : "h-10 text-sm",
+      )}
+      title={t`残りのコイン`}
+      data-testid="studio-coin-balance"
+    >
+      <CoinsIcon className="size-4 text-amber-500" />
+      {balance === null ? "…" : balance.toLocaleString()}
+    </span>
+  )
 }
 
 /**
@@ -100,6 +135,7 @@ export function StudioTopBar(props: Props) {
       <header className="flex h-12 shrink-0 items-center gap-1 border-b px-2 pt-[env(safe-area-inset-top)]">
         <StudioModeSwitch isCompact />
         <div className="flex-1" />
+        <StudioCoinChip isCompact />
         <button
           type="button"
           onClick={props.onUndo}
@@ -113,9 +149,11 @@ export function StudioTopBar(props: Props) {
           type="button"
           onClick={props.onOpenHistory}
           aria-label={t`生成履歴`}
-          className="flex size-9 items-center justify-center rounded-md"
+          className="flex h-9 items-center gap-1 rounded-md px-1.5 text-xs"
+          data-testid="studio-history-button"
         >
           <HistoryIcon className="size-5" />
+          {t`履歴`}
         </button>
         {props.sceneMenu}
       </header>
@@ -157,6 +195,7 @@ export function StudioTopBar(props: Props) {
           <Redo2Icon className="size-5" />
         </button>
         <span className="mx-1 h-6 w-px bg-border" />
+        <StudioCoinChip />
         <StudioModelButton />
         <button
           type="button"

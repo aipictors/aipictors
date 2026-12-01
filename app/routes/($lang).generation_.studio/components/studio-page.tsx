@@ -73,6 +73,19 @@ import {
   StudioFloatingToolbar,
 } from "~/routes/($lang).generation_.studio/components/studio-floating-toolbar"
 import { applyPairPreset } from "~/routes/($lang).generation_.studio/utils/studio-pair-poses"
+import {
+  StudioProgressBadge,
+  StudioResultCard,
+  useStudioGenerationStatus,
+} from "~/routes/($lang).generation_.studio/components/studio-generation-status"
+import { LazyLoginDialogContent } from "~/components/lazy-login-dialog-content"
+import {
+  Dialog,
+  DialogContent,
+  DialogDescription,
+  DialogHeader,
+  DialogTitle,
+} from "~/components/ui/dialog"
 import { StudioCameraControls } from "~/routes/($lang).generation_.studio/components/studio-camera-controls"
 import { StudioGuideMode } from "~/routes/($lang).generation_.studio/components/studio-guide-mode"
 import { StudioOnboarding } from "~/routes/($lang).generation_.studio/components/studio-onboarding"
@@ -312,7 +325,15 @@ function StudioWorkspace() {
   } | null>(null)
   const anchorUpdateRef = useRef<() => void>(() => {})
   const [isGenerating, setIsGenerating] = useState(false)
+  const [zoomUrl, setZoomUrl] = useState<string | null>(null)
   const [requestedAt, setRequestedAt] = useState<number | null>(null)
+  const generationStatus = useStudioGenerationStatus(requestedAt)
+  const [isLoginOpen, setIsLoginOpen] = useState(false)
+  useEffect(() => {
+    if (!authContext.isLoggedIn || !isLoginOpen) return
+    setIsLoginOpen(false)
+    toast(t`ログインしました。もう一度「生成」を押してください`)
+  }, [authContext.isLoggedIn, isLoginOpen])
   /** 生成の設定を入れたあと、画面に反映されたら生成ボタンを押す */
   const [pendingSubmit, setPendingSubmit] = useState<{
     prompt: string
@@ -942,6 +963,16 @@ function StudioWorkspace() {
   const generate = () => {
     const engine = engineRef.current
     if (engine === null || isGenerating) return
+    // ログインしていないときは、構図をそのままにログインの案内を出す
+    // （構図はこのブラウザに保存してあるので、ログインのあとも同じ構図で続けられる）
+    if (authContext.isNotLoggedIn) {
+      setIsLoginOpen(true)
+      return
+    }
+    if (authContext.isLoading) {
+      toast(t`ログインの状態を確認しています。少し待ってからもう一度押してください`)
+      return
+    }
     if (loadingCount > 0) {
       toast(
         t`3D の素材を読み込んでいます。少し待ってからもう一度押してください`,
@@ -1534,6 +1565,12 @@ function StudioWorkspace() {
           </button>
         </div>
       )}
+      <StudioProgressBadge status={generationStatus} />
+      <StudioResultCard
+        finishedAt={generationStatus.finishedAt}
+        onOpenHistory={() => setIsHistoryOpen(true)}
+        onZoom={setZoomUrl}
+      />
       <StudioOnboarding isCompact={!isDesktop} />
     </div>
   )
@@ -1634,6 +1671,32 @@ function StudioWorkspace() {
           }
         }}
       />
+      <Dialog open={isLoginOpen} onOpenChange={setIsLoginOpen}>
+        <DialogContent data-testid="studio-login-dialog">
+          <DialogHeader>
+            <DialogTitle>{t({ message: `ログイン`, context: "Login" })}</DialogTitle>
+            <DialogDescription>
+              {t`絵を作るにはログインが必要です。今の構図はこのブラウザに保存してあるので、ログインしたあとも同じ構図で続けられます。`}
+            </DialogDescription>
+          </DialogHeader>
+          <LazyLoginDialogContent />
+        </DialogContent>
+      </Dialog>
+      <Dialog
+        open={zoomUrl !== null}
+        onOpenChange={(open) => !open && setZoomUrl(null)}
+      >
+        <DialogContent className="max-w-3xl p-2">
+          <DialogTitle className="sr-only">{t`生成結果`}</DialogTitle>
+          {zoomUrl && (
+            <img
+              src={zoomUrl}
+              alt=""
+              className="max-h-[85vh] w-full object-contain"
+            />
+          )}
+        </DialogContent>
+      </Dialog>
       <Sheet open={isHistoryOpen} onOpenChange={setIsHistoryOpen}>
         <SheetContent
           side="right"
@@ -1740,6 +1803,8 @@ function StudioWorkspace() {
       isGenerating={isGenerating}
       onRandom={() => setIsRandomOpen(true)}
       requestedAt={requestedAt}
+      status={generationStatus}
+      isLoggedOut={authContext.isNotLoggedIn}
     />
   )
 

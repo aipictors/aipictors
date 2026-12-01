@@ -4,7 +4,13 @@ import { cn } from "~/lib/utils"
 import { useGenerationContext } from "~/routes/($lang).generation._index/hooks/use-generation-context"
 import { useImagesPerRequest } from "~/routes/($lang).generation._index/hooks/use-max-images-per-request"
 import { useUserModelSelection } from "~/routes/($lang).generation._index/hooks/use-user-model-selection"
-import { calcGenerationModelCoinCost } from "~/routes/($lang).generation._index/utils/generation-submit-coin"
+import {
+  calcGenerationModelCoinCost,
+  toGenerationCoinBalance,
+} from "~/routes/($lang).generation._index/utils/generation-submit-coin"
+import { useGenerationCoinSummaryValue } from "~/routes/($lang).generation._index/utils/generation-coin-store"
+import { usePremiumCoinGenerationSetting } from "~/routes/($lang).settings/components/premium-coin-generation-setting"
+import type { StudioGenerationStatus } from "~/routes/($lang).generation_.studio/components/studio-generation-status"
 import { StudioRecentResults } from "~/routes/($lang).generation_.studio/components/studio-recent-results"
 
 type Props = {
@@ -13,6 +19,22 @@ type Props = {
   onRandom: () => void
   requestedAt: number | null
   isCompact?: boolean
+  /** 生成中の表示（進み具合） */
+  status?: StudioGenerationStatus
+  /** ログインしていない（生成を押すとログインの案内が出る） */
+  isLoggedOut?: boolean
+}
+
+/** 残りのコイン（生成画面のプロンプト欄と同じ。無ければ null） */
+export const useStudioCoinBalance = () => {
+  const coinSummary = useGenerationCoinSummaryValue()
+  const isPremiumCoinGenerationDisabled =
+    usePremiumCoinGenerationSetting().isDisabled
+  if (coinSummary === null) return null
+  return toGenerationCoinBalance(
+    coinSummary,
+    isPremiumCoinGenerationDisabled,
+  )
 }
 
 /** 1 回の生成のコインと枚数（生成画面のプロンプト欄と同じ数え方） */
@@ -48,27 +70,38 @@ export function StudioBottomBar(props: Props) {
   const { t } = useLingui()
   const context = useGenerationContext()
   const cost = useStudioGenerationCost()
+  const balance = useStudioCoinBalance()
+  const isBusy = props.isGenerating || props.status?.isGenerating === true
 
   const generateButton = (
     <button
       type="button"
       onClick={props.onGenerate}
       disabled={props.isGenerating}
+      aria-busy={isBusy}
       data-testid="studio-generate-button"
       className={cn(
         "flex shrink-0 items-center justify-center gap-2 rounded-full bg-gradient-to-r from-fuchsia-500 to-violet-500 font-bold text-white shadow-lg transition-opacity hover:opacity-90 disabled:opacity-60",
         props.isCompact ? "h-11 px-4 text-sm" : "h-12 px-6",
       )}
     >
-      {props.isGenerating ? (
+      {isBusy ? (
         <Loader2Icon className="size-5 animate-spin" />
       ) : (
         <SparklesIcon className="size-5" />
       )}
       <span className="flex flex-col items-start leading-tight">
-        <span>{props.isCompact ? t`生成` : t`この構図で生成`}</span>
+        <span>
+          {props.status?.isGenerating
+            ? props.status.label
+            : props.isCompact
+              ? t`生成`
+              : t`この構図で生成`}
+        </span>
         <span className="font-normal text-[10px] opacity-90">
-          {t`${cost.count}枚・${cost.coins}コイン`}
+          {balance === null
+            ? t`${cost.count}枚・${cost.coins}コイン`
+            : t`${cost.count}枚・${cost.coins}コイン（残り${balance.toLocaleString()}）`}
         </span>
       </span>
     </button>

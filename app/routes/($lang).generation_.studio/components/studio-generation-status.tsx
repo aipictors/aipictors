@@ -1,0 +1,258 @@
+import { useQuery } from "@apollo/client/index"
+import { useLingui } from "@lingui/react/macro"
+import { graphql } from "gql.tada"
+import { HistoryIcon, Loader2Icon, XIcon } from "lucide-react"
+import { useContext, useEffect, useRef, useState } from "react"
+import { AuthContext } from "~/contexts/auth-context"
+import { useGenerationProgress } from "~/routes/($lang).generation._index/hooks/use-generation-progress"
+import { StudioRecentResultsQuery } from "~/routes/($lang).generation_.studio/components/studio-recent-results"
+import { normalizeGenerativeFileUrl } from "~/utils/normalize-generative-file-url"
+import { toResizedImageUrl } from "~/utils/resized-image-url"
+
+const StudioActiveTasksQuery = graphql(
+  `query StudioActiveTasks {
+    viewer {
+      id
+      imageGenerationTasks(offset: 0, limit: 6) {
+        id
+        nanoid
+        status
+        count
+        imageUrl
+      }
+    }
+  }`,
+)
+
+/** 生成を頼んでから、タスクが一覧に出るまで待つ時間 */
+const TASK_GRACE_MS = 20_000
+/** 生成を頼んでから、この時間を過ぎたら見るのをやめる */
+const WATCH_MS = 10 * 60_000
+
+export type StudioGenerationStatus = {
+  /** 生成中（順番待ち・準備中も含む） */
+  isGenerating: boolean
+  /** 0〜100（分からなければ null） */
+  percent: number | null
+  /** 生成中の文言 */
+  label: string
+  /** 途中経過の画像 */
+  preview: string | null
+  /** 生成が終わった時刻（終わったら 1 回だけ値が入る） */
+  finishedAt: number | null
+}
+
+/**
+ * 生成中かどうか・進み具合（生成画面の「生成中」カードと同じ /api/generation/progress を使う）
+ * requestedAt は「生成」を押した時刻
+ */
+export function useStudioGenerationStatus(
+  requestedAt: number | null,
+): StudioGenerationStatus {
+  const { t } = useLingui()
+  const authContext = useContext(AuthContext)
+  const [now, setNow] = useState(() => Date.now())
+  const [finishedAt, setFinishedAt] = useState<number | null>(null)
+
+  const isWatching =
+    authContext.isLoggedIn &&
+    requestedAt !== null &&
+    now - requestedAt < WATCH_MS
+
+  useEffect(() => {
+    if (!isWatching) return
+    const timer = window.setInterval(() => setNow(Date.now()), 2000)
+    return () => window.clearInterval(timer)
+  }, [isWatching])
+
+  const { data } = useQuery(StudioActiveTasksQuery, {
+    skip: !isWatching,
+    fetchPolicy: "network-only",
+    pollInterval: isWatching ? 3000 : 0,
+  })
+
+  const activeTask = isWatching
+    ? ((data?.viewer?.imageGenerationTasks ?? []).find(
+        (task) =>
+          !task.imageUrl &&
+          (task.status === "PENDING" ||
+            task.status === "IN_PROGRESS" ||
+            task.status === "RESERVED"),
+      ) ?? null)
+    : null
+
+  const isWaitingForTask =
+    isWatching &&
+    activeTask === null &&
+    requestedAt !== null &&
+    now - requestedAt < TASK_GRACE_MS &&
+    finishedAt === null
+
+  const progress = useGenerationProgress(
+    activeTask?.nanoid ?? null,
+    activeTask !== null,
+  )
+  const isGenerating = activeTask !== null || isWaitingForTask
+
+  // 生成中から、終わった状態になったら 1 回だけ知らせる
+  const wasGeneratingRef = useRef(false)
+  useEffect(() => {
+    if (isGenerating) {
+      wasGeneratingRef.current = true
+      return
+    }
+    if (wasGeneratingRef.current) {
+      wasGeneratingRef.current = false
+      setFinishedAt(Date.now())
+    }
+  }, [isGenerating])
+
+  // 次の生成を頼んだら、終わった印を消す
+  useEffect(() => {
+    if (requestedAt !== null) setFinishedAt(null)
+  }, [requestedAt])
+
+  const percent =
+    progress?.state === "active" ? Math.round(progress.progress * 100) : null
+  const label = (() => {
+    if (!isGenerating) return ""
+    if (progress?.state === "completed") return t`仕上げ中…`
+    if (progress?.state === "active") return t`生成中… ${percent ?? 0}%`
+    if (progress?.state === "queued" || progress?.state === "waiting") {
+      return progress.queuePosition
+        ? t`順番待ち（あと${progress.queuePosition}件）`
+        : t`順番待ち…`
+    }
+    return t`生成中…`
+  })()
+
+  return {
+    isGenerating,
+    percent,
+    label,
+    preview: progress?.preview ?? null,
+    finishedAt,
+  }
+}
+
+/**
+ * 3D の画面の上に出す、生成中の表示（進み具合・途中経過の絵）
+ */
+export function StudioProgressBadge(props: { status: StudioGenerationStatus }) {
+  if (!props.status.isGenerating) return null
+  return (
+    <div
+      className="pointer-events-none absolute top-12 left-1/2 z-20 flex w-60 max-w-[88%] -translate-x-1/2 items-center gap-2 rounded-xl bg-black/75 p-2 text-white shadow-lg"
+      role="status"
+      aria-live="polite"
+      data-testid="studio-progress-badge"
+    >
+      {props.status.preview ? (
+        <img
+          src={props.status.preview}
+          alt=""
+          className="size-12 shrink-0 rounded-lg object-cover"
+        />
+      ) : (
+        <span className="flex size-12 shrink-0 items-center justify-center rounded-lg bg-white/10">
+          <Loader2Icon className="size-5 animate-spin" />
+        </span>
+      )}
+      <span className="flex min-w-0 flex-1 flex-col gap-1">
+        <span className="truncate font-semibold text-xs">
+          {props.status.label}
+        </span>
+        <span className="h-1.5 overflow-hidden rounded-full bg-white/20">
+          <span
+            className={
+              props.status.percent === null
+                ? "block h-full w-1/3 animate-pulse rounded-full bg-fuchsia-400"
+                : "block h-full rounded-full bg-fuchsia-400 transition-[width]"
+            }
+            style={
+              props.status.percent === null
+                ? undefined
+                : { width: `${Math.max(4, props.status.percent)}%` }
+            }
+          />
+        </span>
+      </span>
+    </div>
+  )
+}
+
+/**
+ * 生成が終わったときに、結果を目立つところに出す（サムネ・拡大・履歴へ）
+ */
+export function StudioResultCard(props: {
+  finishedAt: number | null
+  onOpenHistory: () => void
+  onZoom: (url: string) => void
+}) {
+  const { t } = useLingui()
+  const authContext = useContext(AuthContext)
+  const [closedAt, setClosedAt] = useState<number | null>(null)
+  const { data, refetch } = useQuery(StudioRecentResultsQuery, {
+    skip: !authContext.isLoggedIn || props.finishedAt === null,
+    variables: { limit: 12 },
+    fetchPolicy: "cache-and-network",
+  })
+  useEffect(() => {
+    if (props.finishedAt !== null) void refetch()
+  }, [props.finishedAt, refetch])
+
+  const latest = (data?.viewer?.imageGenerationResults ?? []).find(
+    (result) => result.imageUrl !== null,
+  )
+  if (
+    props.finishedAt === null ||
+    closedAt === props.finishedAt ||
+    latest === undefined
+  ) {
+    return null
+  }
+  const url = normalizeGenerativeFileUrl(latest.imageUrl ?? "")
+  return (
+    <div
+      className="absolute right-2 bottom-2 z-20 flex w-56 flex-col gap-1.5 rounded-xl bg-background p-2 shadow-xl ring-1 ring-border"
+      data-testid="studio-result-card"
+    >
+      <div className="flex items-center justify-between">
+        <span className="font-semibold text-xs">{t`できました`}</span>
+        <button
+          type="button"
+          onClick={() => setClosedAt(props.finishedAt)}
+          aria-label={t`閉じる`}
+          className="rounded-full p-0.5 hover:bg-muted"
+        >
+          <XIcon className="size-3.5" />
+        </button>
+      </div>
+      <button
+        type="button"
+        onClick={() => props.onZoom(url)}
+        className="overflow-hidden rounded-lg bg-muted"
+        aria-label={t`この生成結果を拡大して表示`}
+      >
+        <img
+          src={toResizedImageUrl(
+            normalizeGenerativeFileUrl(
+              latest.thumbnailUrl || latest.imageUrl || "",
+            ),
+            480,
+          )}
+          alt=""
+          className="aspect-square w-full object-cover"
+        />
+      </button>
+      <button
+        type="button"
+        onClick={props.onOpenHistory}
+        className="flex h-8 items-center justify-center gap-1.5 rounded-md border text-xs hover:bg-muted"
+      >
+        <HistoryIcon className="size-3.5" />
+        {t`生成履歴を見る`}
+      </button>
+    </div>
+  )
+}

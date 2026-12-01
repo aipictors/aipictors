@@ -11,7 +11,7 @@ import { GenerationTaskListItemFragment } from "~/routes/($lang).generation._ind
 import { normalizeGenerativeFileUrl } from "~/utils/normalize-generative-file-url"
 import { toResizedImageUrl } from "~/utils/resized-image-url"
 
-const StudioRecentResultsQuery = graphql(
+export const StudioRecentResultsQuery = graphql(
   `query StudioRecentResults($limit: Int!) {
     viewer {
       id
