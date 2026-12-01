@@ -3307,6 +3307,10 @@ msgstr "Partager des œuvres"
 msgid "イベントの参加作品"
 msgstr "Participations à l'événement"
 
+#: app/routes/($lang).generation_.studio/components/studio-hand-editor.tsx
+msgid "握り具合"
+msgstr "Force de serrage"
+
 #: app/routes/($lang)._main.new.image/components/post-form-item-model.tsx
 msgid "AIモデルを選択"
 msgstr "Sélectionner un modèle IA"
@@ -6004,6 +6008,10 @@ msgstr "Réaliste / Photo-réaliste"
 msgid "呪文付きの作品だけ見る"
 msgstr "Uniquement les œuvres avec prompt"
 
+#: app/routes/($lang).generation_.studio/components/studio-body-map.tsx
+msgid "肩の連動（腕を上げると肩も少し上がる）"
+msgstr "Liaison des épaules (les épaules se lèvent légèrement quand les bras sont levés)"
+
 #: app/routes/($lang).settings._index/utils/settings-search.ts
 msgctxt "Show the All ages / R18 switch in the header"
 msgid "ヘッダーに「全年齢／R18」の切り替えを表示する"
@@ -8008,6 +8016,10 @@ msgstr "Taille du texte"
 msgid "本日の注目ランキング"
 msgstr "Classements à la une du jour"
 
+#: app/routes/($lang).generation_.studio/components/studio-hand-editor.tsx
+msgid "指の線の丸い点を左右にドラッグすると、その関節が曲がります"
+msgstr "Faites glisser les points ronds sur les lignes des doigts vers la gauche ou la droite pour plier les articulations"
+
 #: app/config.ts
 msgctxt "meta"
 msgid "You can manage your recommended works"
@@ -8301,6 +8313,10 @@ msgstr "Plus proche de l'original"
 #: app/routes/($lang)._main.specified-commercial-transaction-act/route.tsx
 msgid "大阪駅前第2ビルの外観"
 msgstr "Osaka Ekimae Daini Building"
+
+#: app/routes/($lang).generation_.studio/components/studio-hand-editor.tsx
+msgid "握る ⇔ 開く"
+msgstr "Serrer ⇔ Ouvrir"
 
 #: app/routes/($lang)._main._index/components/home-discovery-links.tsx
 msgid "はじめて作品を投稿した人たち"
@@ -8741,6 +8757,10 @@ msgstr "sépia"
 #: app/routes/($lang)._main.posts.$post._index/components/work-image-analysis-request-card.tsx
 msgid "この作品はすでにAI判定済みです。"
 msgstr "Cette œuvre a déjà subi l'évaluation IA."
+
+#: app/routes/($lang).generation_.studio/components/studio-hand-editor.tsx
+msgid "関節の曲げ"
+msgstr "Flexion des articulations"
 
 #: app/routes/($lang)._main.pictor-chan._index/components/pictor-chan-profile.tsx
 msgid "11月21日"
@@ -10526,6 +10546,10 @@ msgstr "Faites glisser un fichier .safetensors ou l'URL d'une page de modèle Ci
 msgid "「{tagLabel}」のR18 AIイラストについて"
 msgstr "À propos des illustrations IA R18 de « {tagLabel} »"
 
+#: app/routes/($lang).generation_.studio/components/studio-person-panel.tsx
+msgid "手首・足首・親指の向きなど（数値）"
+msgstr "Orientation du poignet/de la cheville/du pouce, etc. (numérique)"
+
 #: app/routes/($lang)._main.posts.$post._index/components/comment-report-dialog.tsx
 msgid "コメントを報告しました。あなたの画面では非表示にしました。ご協力ありがとうございます。"
 msgstr "Le commentaire a été signalé et masqué sur votre écran. Merci."
@@ -11397,6 +11421,10 @@ msgstr "indique les œuvres promues par leurs créateurs"
 #: app/routes/($lang)._main.achievements._index/components/achievements-page.tsx
 msgid "連続ログイン"
 msgstr "Connexions consécutives"
+
+#: app/routes/($lang).generation_.studio/components/studio-hand-editor.tsx
+msgid "指を閉じる"
+msgstr "Fermer les doigts"
 
 #: app/routes/($lang)._main.guideline/components/guideline-article.tsx
 msgid "問題のある投稿やコメントの「報告」ボタンをクリック"
@@ -16423,6 +16451,7 @@ msgstr "Ce créateur participe aux récompenses des créateurs"
 msgid "プレミアムコインをここで購入できます。書いた内容は保存されるので、購入から戻ったらそのまま依頼できます。"
 msgstr "Vous pouvez acheter des pièces premium ici. Votre saisie est sauvegardée, vous pourrez donc envoyer la commande à votre retour."
 
+#: app/routes/($lang).generation_.studio/components/studio-body-map.tsx
 #: app/routes/($lang).generation_.studio/components/studio-doll-panel.tsx
 msgid "左の足首"
 msgstr "Cheville gauche"
@@ -23317,6 +23346,10 @@ msgstr "Nouvelle vidéo"
 msgid "ボタンを押してブラウザの確認で「許可」を選ぶと、すぐにテスト通知が届きます。"
 msgstr "Appuyez sur le bouton et choisissez « Autoriser » dans la fenêtre du navigateur. Une notification de test arrivera immédiatement."
 
+#: app/routes/($lang).generation_.studio/components/studio-hand-editor.tsx
+msgid "中"
+msgstr "Milieu"
+
 #: app/components/seo-hubs/seo-hub-index-view.tsx
 #: app/routes/($lang)._main._index/components/home-navigation-sections.tsx
 #: app/routes/($lang)._main.search/components/search-explore.tsx
@@ -24230,6 +24263,7 @@ msgstr "Impossible de se connecter. Veuillez essayer une autre méthode. ({code}
 #: app/components/pictor-run/pictor-run-ranking.tsx
 #: app/routes/($lang)._main.tags._index/components/tags-index-view.tsx
 #: app/routes/($lang).generation_.studio/components/studio-doll-panel.tsx
+#: app/routes/($lang).generation_.studio/components/studio-hand-editor.tsx
 #: app/routes/($lang).generation_.studio/components/studio-person-panel.tsx
 #: app/routes/($lang).generation_.studio/utils/studio-expression.ts
 #: app/routes/($lang).generation_.studio/utils/studio-hand-pose.ts
@@ -26261,6 +26295,10 @@ msgctxt "Could not load notifications"
 msgid "読み込めませんでした"
 msgstr "Impossible de charger les notifications"
 
+#: app/routes/($lang).generation_.studio/components/studio-body-map.tsx
+msgid "足の接地補正（いちばん低い所を床に着ける）"
+msgstr "Correction du contact au sol (place le point le plus bas sur le sol)"
+
 #: app/routes/($lang)._main.posts.$post._index/components/ai-evaluation-display.tsx
 msgid "AIが画像から判断した目安で、作品の価値を決めるものではありません。"
 msgstr "C'est une estimation de l'IA basée sur l'image. Cela ne détermine pas la valeur de l'œuvre."
@@ -26680,6 +26718,10 @@ msgstr "Lisez des astuces sur la création d'art IA, des histoires en coulisses 
 msgctxt "meta"
 msgid "Aipictorsでいま開発している機能と、これまでにリリースした機能の一覧です。"
 msgstr "Découvrez les fonctionnalités en cours de développement et celles déjà publiées sur Aipictors."
+
+#: app/routes/($lang).generation_.studio/components/studio-hand-editor.tsx
+msgid "指を開く"
+msgstr "Ouvrir les doigts"
 
 #: app/routes/($lang)._main.support.chat/components/support-desk.tsx
 msgid "すべて見る（{letterCount}件）"
@@ -30536,6 +30578,7 @@ msgstr "Impossible de lire les caractéristiques de l'arrière-plan de l'image. 
 msgid "マイスタンプに追加"
 msgstr "Ajouter à Mes stickers"
 
+#: app/routes/($lang).generation_.studio/components/studio-body-map.tsx
 #: app/routes/($lang).generation_.studio/components/studio-doll-panel.tsx
 msgid "右の足首"
 msgstr "Cheville droite"
@@ -30935,6 +30978,7 @@ msgstr "(« Non correct »)."
 
 #: app/routes/($lang).generation_.studio/components/studio-body-map.tsx
 #: app/routes/($lang).generation_.studio/components/studio-doll-panel.tsx
+#: app/routes/($lang).generation_.studio/components/studio-hand-editor.tsx
 #: app/routes/($lang).generation_.studio/components/studio-person-panel.tsx
 msgid "右手"
 msgstr "Main droite"
@@ -31253,6 +31297,10 @@ msgstr "Ce que vous ne voulez pas dans l'image. Les valeurs par défaut amélior
 #: app/routes/($lang).requests.my-plans/route.tsx
 msgid "受付を始めました"
 msgstr "Les commandes sont ouvertes"
+
+#: app/routes/($lang).generation_.studio/components/studio-hand-editor.tsx
+msgid "付け根"
+msgstr "Base"
 
 #: app/routes/($lang)._main.posts.$post._index/components/comment-report-dialog.tsx
 msgid "コメントを報告する"
@@ -31646,6 +31694,7 @@ msgstr "Hortensias bleus et roses fleurissant dans le coin et gouttes de pluie"
 msgid "すごい"
 msgstr "Incroyable"
 
+#: app/routes/($lang).generation_.studio/components/studio-hand-editor.tsx
 #: app/routes/($lang).generation_.studio/components/studio-person-panel.tsx
 #: app/routes/($lang).generation_.studio/utils/studio-hand-pose.ts
 msgid "握る"
@@ -33133,6 +33182,10 @@ msgstr "Téléverser une image"
 msgid "Google Driveで素材を見る"
 msgstr "Voir les ressources sur Google Drive"
 
+#: app/routes/($lang).generation_.studio/components/studio-hand-editor.tsx
+msgid "簡易"
+msgstr "Simple"
+
 #: app/routes/($lang).generation._index/components/prompt-view/generation-mobile-prompt-card.tsx
 msgid "描きたいイラストの要素を英語のキーワードでカンマ区切りで書いてください。「キーワードから選ぶ」からも追加できます。"
 msgstr "Écrivez les éléments de l'illustration que vous souhaitez dessiner sous forme de mots-clés en anglais séparés par des virgules. Vous pouvez aussi en ajouter depuis « Sélectionner par mot-clé »."
@@ -34115,6 +34168,10 @@ msgstr "Jours d'activité"
 msgid "ロビー"
 msgstr "Salon"
 
+#: app/routes/($lang).generation_.studio/components/studio-body-map.tsx
+msgid "つま先の上げ下げ"
+msgstr "Lever/baisser les orteils"
+
 #: app/routes/($lang).settings.color/route.tsx
 msgid "destructive"
 msgstr "Destructif"
@@ -34360,6 +34417,7 @@ msgstr "Nouveaux messages ↓"
 
 #: app/routes/($lang).generation_.studio/components/studio-body-map.tsx
 #: app/routes/($lang).generation_.studio/components/studio-doll-panel.tsx
+#: app/routes/($lang).generation_.studio/components/studio-hand-editor.tsx
 #: app/routes/($lang).generation_.studio/components/studio-person-panel.tsx
 msgid "左手"
 msgstr "Main gauche"
@@ -34807,6 +34865,10 @@ msgstr "Recevoir des notifications pour les commentaires"
 msgid "いいねが多い順"
 msgstr "Le plus de j'aime"
 
+#: app/routes/($lang).generation_.studio/components/studio-hand-editor.tsx
+msgid "先"
+msgstr "Extrémité"
+
 #: app/utils/leave-survey.ts
 msgid "あまり使わなくなった"
 msgstr "Je ne l'utilise plus beaucoup"
@@ -35015,6 +35077,10 @@ msgstr "Contenu d'affichage"
 msgctxt "meta"
 msgid "You can configure your color settings"
 msgstr "Gérer vos préférences de couleurs"
+
+#: app/routes/($lang).generation_.studio/components/studio-body-map.tsx
+msgid "内・外向き"
+msgstr "Vers l'intérieur/l'extérieur"
 
 #: app/routes/($lang)._main.plus.success/route.tsx
 msgid "大きいサイズで生成する"
@@ -37037,6 +37103,7 @@ msgstr "Quitter le plein écran"
 
 #: app/routes/($lang)._main.new.image/components/post-form-item-generation-params.tsx
 #: app/routes/($lang)._main.new.image/components/post-form-item-rating.tsx
+#: app/routes/($lang).generation_.studio/components/studio-hand-editor.tsx
 #: app/routes/($lang).generation._index/components/generation-view/generation-canvas-actions.tsx
 #: app/routes/($lang).generation._index/components/submission-view/generation-submit-operation-parts.tsx
 #: app/routes/($lang).my.histories/route.tsx
@@ -40159,6 +40226,7 @@ msgid "新しいAIコンテンツ創作、交流SNSへのご参加をお待ち�
 msgstr "Nous attendons avec impatience votre participation à la création de nouveaux contenus IA et à notre réseau social !"
 
 #: app/routes/($lang).generation_.studio/components/studio-doll-panel.tsx
+#: app/routes/($lang).generation_.studio/components/studio-hand-editor.tsx
 msgid "指の開き"
 msgstr "Écartement des doigts"
 

@@ -3307,6 +3307,10 @@ msgstr "分享作品"
 msgid "イベントの参加作品"
 msgstr "活动参与作品"
 
+#: app/routes/($lang).generation_.studio/components/studio-hand-editor.tsx
+msgid "握り具合"
+msgstr "抓握力度"
+
 #: app/routes/($lang)._main.new.image/components/post-form-item-model.tsx
 msgid "AIモデルを選択"
 msgstr "选择 AI 模型"
@@ -6003,6 +6007,10 @@ msgstr "写实、实拍感"
 msgid "呪文付きの作品だけ見る"
 msgstr "只看带提示词的作品"
 
+#: app/routes/($lang).generation_.studio/components/studio-body-map.tsx
+msgid "肩の連動（腕を上げると肩も少し上がる）"
+msgstr "肩部联动（抬起手臂时肩部会轻微上提）"
+
 #: app/routes/($lang).settings._index/utils/settings-search.ts
 msgctxt "Show the All ages / R18 switch in the header"
 msgid "ヘッダーに「全年齢／R18」の切り替えを表示する"
@@ -8007,6 +8015,10 @@ msgstr "文字大小"
 msgid "本日の注目ランキング"
 msgstr "今日精选排行榜"
 
+#: app/routes/($lang).generation_.studio/components/studio-hand-editor.tsx
+msgid "指の線の丸い点を左右にドラッグすると、その関節が曲がります"
+msgstr "左右拖动手指线条上的圆点，即可弯曲对应的关节"
+
 #: app/config.ts
 msgctxt "meta"
 msgid "You can manage your recommended works"
@@ -8300,6 +8312,10 @@ msgstr "贴近原图"
 #: app/routes/($lang)._main.specified-commercial-transaction-act/route.tsx
 msgid "大阪駅前第2ビルの外観"
 msgstr "大阪站前第2大楼外观"
+
+#: app/routes/($lang).generation_.studio/components/studio-hand-editor.tsx
+msgid "握る ⇔ 開く"
+msgstr "抓握 ⇔张开"
 
 #: app/routes/($lang)._main._index/components/home-discovery-links.tsx
 msgid "はじめて作品を投稿した人たち"
@@ -8740,6 +8756,10 @@ msgstr "泛黄"
 #: app/routes/($lang)._main.posts.$post._index/components/work-image-analysis-request-card.tsx
 msgid "この作品はすでにAI判定済みです。"
 msgstr "该作品已完成 AI 判定。"
+
+#: app/routes/($lang).generation_.studio/components/studio-hand-editor.tsx
+msgid "関節の曲げ"
+msgstr "关节弯曲"
 
 #: app/routes/($lang)._main.pictor-chan._index/components/pictor-chan-profile.tsx
 msgid "11月21日"
@@ -10525,6 +10545,10 @@ msgstr "请将 .safetensors 文件或 Civitai 的模型页面 URL 拖放到此�
 msgid "「{tagLabel}」のR18 AIイラストについて"
 msgstr "关于“{tagLabel}”的R18 AI图片"
 
+#: app/routes/($lang).generation_.studio/components/studio-person-panel.tsx
+msgid "手首・足首・親指の向きなど（数値）"
+msgstr "手腕、脚踝、拇指朝向等（数值）"
+
 #: app/routes/($lang)._main.posts.$post._index/components/comment-report-dialog.tsx
 msgid "コメントを報告しました。あなたの画面では非表示にしました。ご協力ありがとうございます。"
 msgstr "已举报该评论。已在你的屏幕上隐藏。感谢你的协助。"
@@ -11396,6 +11420,10 @@ msgstr "标记表示由创作者推广的作品"
 #: app/routes/($lang)._main.achievements._index/components/achievements-page.tsx
 msgid "連続ログイン"
 msgstr "连续登录"
+
+#: app/routes/($lang).generation_.studio/components/studio-hand-editor.tsx
+msgid "指を閉じる"
+msgstr "合拢手指"
 
 #: app/routes/($lang)._main.guideline/components/guideline-article.tsx
 msgid "問題のある投稿やコメントの「報告」ボタンをクリック"
@@ -16421,6 +16449,7 @@ msgstr "这位创作者已参加创作者奖励"
 msgid "プレミアムコインをここで購入できます。書いた内容は保存されるので、購入から戻ったらそのまま依頼できます。"
 msgstr "可以在这里购买高级金币。已填写的内容会被保存，购买完成后返回即可直接约稿。"
 
+#: app/routes/($lang).generation_.studio/components/studio-body-map.tsx
 #: app/routes/($lang).generation_.studio/components/studio-doll-panel.tsx
 msgid "左の足首"
 msgstr "左脚踝"
@@ -23315,6 +23344,10 @@ msgstr "发布视频"
 msgid "ボタンを押してブラウザの確認で「許可」を選ぶと、すぐにテスト通知が届きます。"
 msgstr "点击按钮并在浏览器的确认提示中选择“允许”，即可立即收到测试通知。"
 
+#: app/routes/($lang).generation_.studio/components/studio-hand-editor.tsx
+msgid "中"
+msgstr "中"
+
 #: app/components/seo-hubs/seo-hub-index-view.tsx
 #: app/routes/($lang)._main._index/components/home-navigation-sections.tsx
 #: app/routes/($lang)._main.search/components/search-explore.tsx
@@ -24228,6 +24261,7 @@ msgstr "登录失败。请尝试其他方法。（{code}）"
 #: app/components/pictor-run/pictor-run-ranking.tsx
 #: app/routes/($lang)._main.tags._index/components/tags-index-view.tsx
 #: app/routes/($lang).generation_.studio/components/studio-doll-panel.tsx
+#: app/routes/($lang).generation_.studio/components/studio-hand-editor.tsx
 #: app/routes/($lang).generation_.studio/components/studio-person-panel.tsx
 #: app/routes/($lang).generation_.studio/utils/studio-expression.ts
 #: app/routes/($lang).generation_.studio/utils/studio-hand-pose.ts
@@ -26259,6 +26293,10 @@ msgctxt "Could not load notifications"
 msgid "読み込めませんでした"
 msgstr "通知加载失败"
 
+#: app/routes/($lang).generation_.studio/components/studio-body-map.tsx
+msgid "足の接地補正（いちばん低い所を床に着ける）"
+msgstr "足部触地校正（将最低点置于地面）"
+
 #: app/routes/($lang)._main.posts.$post._index/components/ai-evaluation-display.tsx
 msgid "AIが画像から判断した目安で、作品の価値を決めるものではありません。"
 msgstr "这是 AI 根据图片判断的参考值，并不能决定作品的价值。"
@@ -26678,6 +26716,10 @@ msgstr "阅读 AI 插画制作技巧、幕后故事和上手体验。"
 msgctxt "meta"
 msgid "Aipictorsでいま開発している機能と、これまでにリリースした機能の一覧です。"
 msgstr "了解 Aipictors 最新的开发计划"
+
+#: app/routes/($lang).generation_.studio/components/studio-hand-editor.tsx
+msgid "指を開く"
+msgstr "张开手指"
 
 #: app/routes/($lang)._main.support.chat/components/support-desk.tsx
 msgid "すべて見る（{letterCount}件）"
@@ -30534,6 +30576,7 @@ msgstr "无法从图片中读取背景特征。请用文字输入"
 msgid "マイスタンプに追加"
 msgstr "添加到我的贴纸"
 
+#: app/routes/($lang).generation_.studio/components/studio-body-map.tsx
 #: app/routes/($lang).generation_.studio/components/studio-doll-panel.tsx
 msgid "右の足首"
 msgstr "右脚踝"
@@ -30933,6 +30976,7 @@ msgstr "的“判定有误”告知我们。"
 
 #: app/routes/($lang).generation_.studio/components/studio-body-map.tsx
 #: app/routes/($lang).generation_.studio/components/studio-doll-panel.tsx
+#: app/routes/($lang).generation_.studio/components/studio-hand-editor.tsx
 #: app/routes/($lang).generation_.studio/components/studio-person-panel.tsx
 msgid "右手"
 msgstr "右手"
@@ -31251,6 +31295,10 @@ msgstr "用英文填写你不希望画出的内容。默认值是为了提高生
 #: app/routes/($lang).requests.my-plans/route.tsx
 msgid "受付を始めました"
 msgstr "已开始接单"
+
+#: app/routes/($lang).generation_.studio/components/studio-hand-editor.tsx
+msgid "付け根"
+msgstr "根部"
 
 #: app/routes/($lang)._main.posts.$post._index/components/comment-report-dialog.tsx
 msgid "コメントを報告する"
@@ -31644,6 +31692,7 @@ msgstr "角落绽放的蓝色与粉色紫阳花，以及落下的雨滴"
 msgid "すごい"
 msgstr "太棒了"
 
+#: app/routes/($lang).generation_.studio/components/studio-hand-editor.tsx
 #: app/routes/($lang).generation_.studio/components/studio-person-panel.tsx
 #: app/routes/($lang).generation_.studio/utils/studio-hand-pose.ts
 msgid "握る"
@@ -33131,6 +33180,10 @@ msgstr "上传图片"
 msgid "Google Driveで素材を見る"
 msgstr "在Google Drive查看素材"
 
+#: app/routes/($lang).generation_.studio/components/studio-hand-editor.tsx
+msgid "簡易"
+msgstr "简易"
+
 #: app/routes/($lang).generation._index/components/prompt-view/generation-mobile-prompt-card.tsx
 msgid "描きたいイラストの要素を英語のキーワードでカンマ区切りで書いてください。「キーワードから選ぶ」からも追加できます。"
 msgstr "请使用英文关键词，以逗号分隔输入你想绘制的插图元素。也可以通过“从关键词中选择”添加。"
@@ -34113,6 +34166,10 @@ msgstr "活跃天数"
 msgid "ロビー"
 msgstr "大厅"
 
+#: app/routes/($lang).generation_.studio/components/studio-body-map.tsx
+msgid "つま先の上げ下げ"
+msgstr "抬起/放下脚尖"
+
 #: app/routes/($lang).settings.color/route.tsx
 msgid "destructive"
 msgstr "破坏性"
@@ -34358,6 +34415,7 @@ msgstr "新消息 ↓"
 
 #: app/routes/($lang).generation_.studio/components/studio-body-map.tsx
 #: app/routes/($lang).generation_.studio/components/studio-doll-panel.tsx
+#: app/routes/($lang).generation_.studio/components/studio-hand-editor.tsx
 #: app/routes/($lang).generation_.studio/components/studio-person-panel.tsx
 msgid "左手"
 msgstr "左手"
@@ -34805,6 +34863,10 @@ msgstr "接收评论通知"
 msgid "いいねが多い順"
 msgstr "获赞数最多"
 
+#: app/routes/($lang).generation_.studio/components/studio-hand-editor.tsx
+msgid "先"
+msgstr "尖端"
+
 #: app/utils/leave-survey.ts
 msgid "あまり使わなくなった"
 msgstr "不怎么用了"
@@ -35013,6 +35075,10 @@ msgstr "显示内容"
 msgctxt "meta"
 msgid "You can configure your color settings"
 msgstr "你可以配置你的颜色设置"
+
+#: app/routes/($lang).generation_.studio/components/studio-body-map.tsx
+msgid "内・外向き"
+msgstr "内/外旋"
 
 #: app/routes/($lang)._main.plus.success/route.tsx
 msgid "大きいサイズで生成する"
@@ -37035,6 +37101,7 @@ msgstr "退出全屏"
 
 #: app/routes/($lang)._main.new.image/components/post-form-item-generation-params.tsx
 #: app/routes/($lang)._main.new.image/components/post-form-item-rating.tsx
+#: app/routes/($lang).generation_.studio/components/studio-hand-editor.tsx
 #: app/routes/($lang).generation._index/components/generation-view/generation-canvas-actions.tsx
 #: app/routes/($lang).generation._index/components/submission-view/generation-submit-operation-parts.tsx
 #: app/routes/($lang).my.histories/route.tsx
@@ -40157,6 +40224,7 @@ msgid "新しいAIコンテンツ創作、交流SNSへのご参加をお待ち�
 msgstr "期待你参与新的 AI 内容创作，并加入我们的社交网络！"
 
 #: app/routes/($lang).generation_.studio/components/studio-doll-panel.tsx
+#: app/routes/($lang).generation_.studio/components/studio-hand-editor.tsx
 msgid "指の開き"
 msgstr "手指张开"
 

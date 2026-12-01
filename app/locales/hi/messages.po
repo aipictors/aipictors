@@ -3307,6 +3307,10 @@ msgstr "कृति शेयर करना"
 msgid "イベントの参加作品"
 msgstr "इवेंट के लिए प्रविष्टियाँ"
 
+#: app/routes/($lang).generation_.studio/components/studio-hand-editor.tsx
+msgid "握り具合"
+msgstr "ग्रिप स्ट्रेंथ"
+
 #: app/routes/($lang)._main.new.image/components/post-form-item-model.tsx
 msgid "AIモデルを選択"
 msgstr "AI मॉडल चुनें"
@@ -6003,6 +6007,10 @@ msgstr "यथार्थवादी / फ़ोटो जैसा"
 msgid "呪文付きの作品だけ見る"
 msgstr "सिर्फ़ प्रॉम्प्ट वाली कृतियाँ देखें"
 
+#: app/routes/($lang).generation_.studio/components/studio-body-map.tsx
+msgid "肩の連動（腕を上げると肩も少し上がる）"
+msgstr "कंधों का लिंकेज (बाजू उठाने पर कंधे भी थोड़े उठते हैं)"
+
 #: app/routes/($lang).settings._index/utils/settings-search.ts
 msgctxt "Show the All ages / R18 switch in the header"
 msgid "ヘッダーに「全年齢／R18」の切り替えを表示する"
@@ -8007,6 +8015,10 @@ msgstr "टेक्स्ट का साइज़"
 msgid "本日の注目ランキング"
 msgstr "आज की फ़ीचर्ड रैंकिंग"
 
+#: app/routes/($lang).generation_.studio/components/studio-hand-editor.tsx
+msgid "指の線の丸い点を左右にドラッグすると、その関節が曲がります"
+msgstr "उंगलियों की रेखाओं पर मौजूद गोल बिंदुओं को बाएं या दाएं ड्रैग करें, इससे जोड़ मुड़ जाएंगे"
+
 #: app/config.ts
 msgctxt "meta"
 msgid "You can manage your recommended works"
@@ -8300,6 +8312,10 @@ msgstr "मूल इमेज के करीब"
 #: app/routes/($lang)._main.specified-commercial-transaction-act/route.tsx
 msgid "大阪駅前第2ビルの外観"
 msgstr "ओसाका एकिमाए दाइनी बिल्डिंग"
+
+#: app/routes/($lang).generation_.studio/components/studio-hand-editor.tsx
+msgid "握る ⇔ 開く"
+msgstr "पकड़ें ⇔ खोलें"
 
 #: app/routes/($lang)._main._index/components/home-discovery-links.tsx
 msgid "はじめて作品を投稿した人たち"
@@ -8740,6 +8756,10 @@ msgstr "सेपिया"
 #: app/routes/($lang)._main.posts.$post._index/components/work-image-analysis-request-card.tsx
 msgid "この作品はすでにAI判定済みです。"
 msgstr "इस कृति का पहले ही AI विश्लेषण किया जा चुका है।"
+
+#: app/routes/($lang).generation_.studio/components/studio-hand-editor.tsx
+msgid "関節の曲げ"
+msgstr "जोड़ का झुकना"
 
 #: app/routes/($lang)._main.pictor-chan._index/components/pictor-chan-profile.tsx
 msgid "11月21日"
@@ -10525,6 +10545,10 @@ msgstr "यहाँ .safetensors फ़ाइल या Civitai मॉडल �
 msgid "「{tagLabel}」のR18 AIイラストについて"
 msgstr "\"{tagLabel}\" R18 AI कला के बारे में"
 
+#: app/routes/($lang).generation_.studio/components/studio-person-panel.tsx
+msgid "手首・足首・親指の向きなど（数値）"
+msgstr "कलाई, टखने, अंगूठे की दिशा आदि (संख्यात्मक)"
+
 #: app/routes/($lang)._main.posts.$post._index/components/comment-report-dialog.tsx
 msgid "コメントを報告しました。あなたの画面では非表示にしました。ご協力ありがとうございます。"
 msgstr "कमेंट की रिपोर्ट कर दी गई है और इसे आपकी स्क्रीन पर छिपा दिया गया है। धन्यवाद।"
@@ -11396,6 +11420,10 @@ msgstr "का निशान क्रिएटर्स द्वारा �
 #: app/routes/($lang)._main.achievements._index/components/achievements-page.tsx
 msgid "連続ログイン"
 msgstr "स्ट्रीक"
+
+#: app/routes/($lang).generation_.studio/components/studio-hand-editor.tsx
+msgid "指を閉じる"
+msgstr "उंगलियां बंद करें"
 
 #: app/routes/($lang)._main.guideline/components/guideline-article.tsx
 msgid "問題のある投稿やコメントの「報告」ボタンをクリック"
@@ -16421,6 +16449,7 @@ msgstr "यह क्रिएटर क्रिएटर रिवॉर्ड
 msgid "プレミアムコインをここで購入できます。書いた内容は保存されるので、購入から戻ったらそのまま依頼できます。"
 msgstr "आप यहाँ से प्रीमियम कॉइन खरीद सकते हैं। आपका लिखा हुआ कंटेंट सेव है, इसलिए वापस आने पर आप सीधे कमीशन भेज सकते हैं।"
 
+#: app/routes/($lang).generation_.studio/components/studio-body-map.tsx
 #: app/routes/($lang).generation_.studio/components/studio-doll-panel.tsx
 msgid "左の足首"
 msgstr "बायाँ टखना"
@@ -23315,6 +23344,10 @@ msgstr "नया वीडियो"
 msgid "ボタンを押してブラウザの確認で「許可」を選ぶと、すぐにテスト通知が届きます。"
 msgstr "बटन दबाएं और ब्राउज़र में \"अनुमति दें\" चुनें। तुरंत एक टेस्ट सूचना आ जाएगी।"
 
+#: app/routes/($lang).generation_.studio/components/studio-hand-editor.tsx
+msgid "中"
+msgstr "मध्य"
+
 #: app/components/seo-hubs/seo-hub-index-view.tsx
 #: app/routes/($lang)._main._index/components/home-navigation-sections.tsx
 #: app/routes/($lang)._main.search/components/search-explore.tsx
@@ -24228,6 +24261,7 @@ msgstr "लॉग इन नहीं हो सका। कृपया को
 #: app/components/pictor-run/pictor-run-ranking.tsx
 #: app/routes/($lang)._main.tags._index/components/tags-index-view.tsx
 #: app/routes/($lang).generation_.studio/components/studio-doll-panel.tsx
+#: app/routes/($lang).generation_.studio/components/studio-hand-editor.tsx
 #: app/routes/($lang).generation_.studio/components/studio-person-panel.tsx
 #: app/routes/($lang).generation_.studio/utils/studio-expression.ts
 #: app/routes/($lang).generation_.studio/utils/studio-hand-pose.ts
@@ -26259,6 +26293,10 @@ msgctxt "Could not load notifications"
 msgid "読み込めませんでした"
 msgstr "सूचनाएँ लोड नहीं हो सकीं"
 
+#: app/routes/($lang).generation_.studio/components/studio-body-map.tsx
+msgid "足の接地補正（いちばん低い所を床に着ける）"
+msgstr "पैर के तलवों का समायोजन (सबसे निचले हिस्से को ज़मीन पर रखें)"
+
 #: app/routes/($lang)._main.posts.$post._index/components/ai-evaluation-display.tsx
 msgid "AIが画像から判断した目安で、作品の価値を決めるものではありません。"
 msgstr "यह इमेज के आधार पर AI का एक अनुमान है। यह कृति का मूल्य तय नहीं करता है।"
@@ -26678,6 +26716,10 @@ msgstr "AI आर्ट बनाने के टिप्स, पर्दे 
 msgctxt "meta"
 msgid "Aipictorsでいま開発している機能と、これまでにリリースした機能の一覧です。"
 msgstr "Aipictors के नए डेवलपमेंट प्लान देखें"
+
+#: app/routes/($lang).generation_.studio/components/studio-hand-editor.tsx
+msgid "指を開く"
+msgstr "उंगलियां खोलें"
 
 #: app/routes/($lang)._main.support.chat/components/support-desk.tsx
 msgid "すべて見る（{letterCount}件）"
@@ -30534,6 +30576,7 @@ msgstr "इमेज से बैकग्राउंड की विशे�
 msgid "マイスタンプに追加"
 msgstr "मेरे स्टिकर में जोड़ें"
 
+#: app/routes/($lang).generation_.studio/components/studio-body-map.tsx
 #: app/routes/($lang).generation_.studio/components/studio-doll-panel.tsx
 msgid "右の足首"
 msgstr "दाहिना टखना"
@@ -30933,6 +30976,7 @@ msgstr "में (\"सही नहीं\") दबाकर हमें ब�
 
 #: app/routes/($lang).generation_.studio/components/studio-body-map.tsx
 #: app/routes/($lang).generation_.studio/components/studio-doll-panel.tsx
+#: app/routes/($lang).generation_.studio/components/studio-hand-editor.tsx
 #: app/routes/($lang).generation_.studio/components/studio-person-panel.tsx
 msgid "右手"
 msgstr "दाहिना हाथ"
@@ -31251,6 +31295,10 @@ msgstr "वे चीज़ें जो आप इमेज में नही
 #: app/routes/($lang).requests.my-plans/route.tsx
 msgid "受付を始めました"
 msgstr "अब कमीशन स्वीकार किए जा रहे हैं"
+
+#: app/routes/($lang).generation_.studio/components/studio-hand-editor.tsx
+msgid "付け根"
+msgstr "आधार"
 
 #: app/routes/($lang)._main.posts.$post._index/components/comment-report-dialog.tsx
 msgid "コメントを報告する"
@@ -31644,6 +31692,7 @@ msgstr "कोने पर खिले नीले और गुलाबी 
 msgid "すごい"
 msgstr "अद्भुत"
 
+#: app/routes/($lang).generation_.studio/components/studio-hand-editor.tsx
 #: app/routes/($lang).generation_.studio/components/studio-person-panel.tsx
 #: app/routes/($lang).generation_.studio/utils/studio-hand-pose.ts
 msgid "握る"
@@ -33131,6 +33180,10 @@ msgstr "इमेज अपलोड करें"
 msgid "Google Driveで素材を見る"
 msgstr "Google Drive पर एसेट देखें"
 
+#: app/routes/($lang).generation_.studio/components/studio-hand-editor.tsx
+msgid "簡易"
+msgstr "सामान्य"
+
 #: app/routes/($lang).generation._index/components/prompt-view/generation-mobile-prompt-card.tsx
 msgid "描きたいイラストの要素を英語のキーワードでカンマ区切りで書いてください。「キーワードから選ぶ」からも追加できます。"
 msgstr "उन तत्वों को कॉमा (,) से अलग किए गए कीवर्ड के रूप में दर्ज करें जिन्हें आप चाहते हैं।"
@@ -34113,6 +34166,10 @@ msgstr "सक्रिय दिन"
 msgid "ロビー"
 msgstr "लॉबी"
 
+#: app/routes/($lang).generation_.studio/components/studio-body-map.tsx
+msgid "つま先の上げ下げ"
+msgstr "पंजों को ऊपर-नीचे करना"
+
 #: app/routes/($lang).settings.color/route.tsx
 msgid "destructive"
 msgstr "विनाशकारी"
@@ -34358,6 +34415,7 @@ msgstr "नए मैसेज ↓"
 
 #: app/routes/($lang).generation_.studio/components/studio-body-map.tsx
 #: app/routes/($lang).generation_.studio/components/studio-doll-panel.tsx
+#: app/routes/($lang).generation_.studio/components/studio-hand-editor.tsx
 #: app/routes/($lang).generation_.studio/components/studio-person-panel.tsx
 msgid "左手"
 msgstr "बायां हाथ"
@@ -34805,6 +34863,10 @@ msgstr "कमेंट के लिए सूचनाएँ प्राप�
 msgid "いいねが多い順"
 msgstr "सबसे ज़्यादा लाइक"
 
+#: app/routes/($lang).generation_.studio/components/studio-hand-editor.tsx
+msgid "先"
+msgstr "सिरा"
+
 #: app/utils/leave-survey.ts
 msgid "あまり使わなくなった"
 msgstr "अब इसका ज़्यादा इस्तेमाल नहीं होता"
@@ -35013,6 +35075,10 @@ msgstr "डिस्प्ले कंटेंट"
 msgctxt "meta"
 msgid "You can configure your color settings"
 msgstr "आप अपनी कलर सेटिंग्स कॉन्फ़िगर कर सकते हैं"
+
+#: app/routes/($lang).generation_.studio/components/studio-body-map.tsx
+msgid "内・外向き"
+msgstr "अंदरूनी/बाहरी दिशा"
 
 #: app/routes/($lang)._main.plus.success/route.tsx
 msgid "大きいサイズで生成する"
@@ -37035,6 +37101,7 @@ msgstr "फ़ुल स्क्रीन से बाहर निकले�
 
 #: app/routes/($lang)._main.new.image/components/post-form-item-generation-params.tsx
 #: app/routes/($lang)._main.new.image/components/post-form-item-rating.tsx
+#: app/routes/($lang).generation_.studio/components/studio-hand-editor.tsx
 #: app/routes/($lang).generation._index/components/generation-view/generation-canvas-actions.tsx
 #: app/routes/($lang).generation._index/components/submission-view/generation-submit-operation-parts.tsx
 #: app/routes/($lang).my.histories/route.tsx
@@ -40157,6 +40224,7 @@ msgid "新しいAIコンテンツ創作、交流SNSへのご参加をお待ち�
 msgstr "नई AI सामग्री बनाने और हमारे सोशल नेटवर्क से जुड़ने के लिए आपका इंतज़ार है!"
 
 #: app/routes/($lang).generation_.studio/components/studio-doll-panel.tsx
+#: app/routes/($lang).generation_.studio/components/studio-hand-editor.tsx
 msgid "指の開き"
 msgstr "उंगलियों का फैलाव"
 

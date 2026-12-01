@@ -3307,6 +3307,10 @@ msgstr "การแชร์ผลงาน"
 msgid "イベントの参加作品"
 msgstr "ผลงานที่เข้าร่วมอีเวนต์"
 
+#: app/routes/($lang).generation_.studio/components/studio-hand-editor.tsx
+msgid "握り具合"
+msgstr "ระดับการกำมือ"
+
 #: app/routes/($lang)._main.new.image/components/post-form-item-model.tsx
 msgid "AIモデルを選択"
 msgstr "เลือกโมเดล AI"
@@ -6004,6 +6008,10 @@ msgstr "สมจริง / ภาพถ่าย"
 msgid "呪文付きの作品だけ見る"
 msgstr "ดูเฉพาะผลงานที่มีพรอมต์"
 
+#: app/routes/($lang).generation_.studio/components/studio-body-map.tsx
+msgid "肩の連動（腕を上げると肩も少し上がる）"
+msgstr "การเชื่อมโยงไหล่ (ไหล่จะยกขึ้นเล็กน้อยเมื่อยกแขน)"
+
 #: app/routes/($lang).settings._index/utils/settings-search.ts
 msgctxt "Show the All ages / R18 switch in the header"
 msgid "ヘッダーに「全年齢／R18」の切り替えを表示する"
@@ -8008,6 +8016,10 @@ msgstr "ขนาดข้อความ"
 msgid "本日の注目ランキング"
 msgstr "อันดับแนะนำของวันนี้"
 
+#: app/routes/($lang).generation_.studio/components/studio-hand-editor.tsx
+msgid "指の線の丸い点を左右にドラッグすると、その関節が曲がります"
+msgstr "ลากจุดกลมบนเส้นนิ้วไปทางซ้ายหรือขวาเพื่อดัดข้อต่อ"
+
 #: app/config.ts
 msgctxt "meta"
 msgid "You can manage your recommended works"
@@ -8301,6 +8313,10 @@ msgstr "ใกล้เคียงรูปภาพต้นฉบับ"
 #: app/routes/($lang)._main.specified-commercial-transaction-act/route.tsx
 msgid "大阪駅前第2ビルの外観"
 msgstr "ภายนอกอาคาร Osaka Ekimae Daini Building"
+
+#: app/routes/($lang).generation_.studio/components/studio-hand-editor.tsx
+msgid "握る ⇔ 開く"
+msgstr "กำ ⇔ แบ"
 
 #: app/routes/($lang)._main._index/components/home-discovery-links.tsx
 msgid "はじめて作品を投稿した人たち"
@@ -8741,6 +8757,10 @@ msgstr "ซีเปีย"
 #: app/routes/($lang)._main.posts.$post._index/components/work-image-analysis-request-card.tsx
 msgid "この作品はすでにAI判定済みです。"
 msgstr "ผลงานนี้ผ่านการประเมินโดย AI แล้ว"
+
+#: app/routes/($lang).generation_.studio/components/studio-hand-editor.tsx
+msgid "関節の曲げ"
+msgstr "การดัดข้อต่อ"
 
 #: app/routes/($lang)._main.pictor-chan._index/components/pictor-chan-profile.tsx
 msgid "11月21日"
@@ -10526,6 +10546,10 @@ msgstr "ลากไฟล์ .safetensors หรือ URL หน้าโม�
 msgid "「{tagLabel}」のR18 AIイラストについて"
 msgstr "เกี่ยวกับภาพวาด AI R18 ของ “{tagLabel}”"
 
+#: app/routes/($lang).generation_.studio/components/studio-person-panel.tsx
+msgid "手首・足首・親指の向きなど（数値）"
+msgstr "ทิศทางข้อมือ ข้อเท้า นิ้วโป้ง ฯลฯ (ตัวเลข)"
+
 #: app/routes/($lang)._main.posts.$post._index/components/comment-report-dialog.tsx
 msgid "コメントを報告しました。あなたの画面では非表示にしました。ご協力ありがとうございます。"
 msgstr "รายงานความคิดเห็นแล้ว และถูกซ่อนจากหน้าจอของคุณ ขอบคุณสำหรับความร่วมมือ"
@@ -11397,6 +11421,10 @@ msgstr "คือผลงานที่โปรโมตโดยครีเ
 #: app/routes/($lang)._main.achievements._index/components/achievements-page.tsx
 msgid "連続ログイン"
 msgstr "เข้าสู่ระบบต่อเนื่อง"
+
+#: app/routes/($lang).generation_.studio/components/studio-hand-editor.tsx
+msgid "指を閉じる"
+msgstr "หุบนิ้ว"
 
 #: app/routes/($lang)._main.guideline/components/guideline-article.tsx
 msgid "問題のある投稿やコメントの「報告」ボタンをクリック"
@@ -16423,6 +16451,7 @@ msgstr "ครีเอเตอร์รายนี้เข้าร่วม
 msgid "プレミアムコインをここで購入できます。書いた内容は保存されるので、購入から戻ったらそのまま依頼できます。"
 msgstr "คุณสามารถซื้อเหรียญพรีเมียมได้ที่นี่ ข้อมูลที่คุณพิมพ์ไว้จะถูกบันทึกไว้ ดังนั้นเมื่อคุณกลับมาจากการซื้อก็สามารถส่งคอมมิชชันต่อได้เลย"
 
+#: app/routes/($lang).generation_.studio/components/studio-body-map.tsx
 #: app/routes/($lang).generation_.studio/components/studio-doll-panel.tsx
 msgid "左の足首"
 msgstr "ข้อเท้าซ้าย"
@@ -23317,6 +23346,10 @@ msgstr "โพสต์วิดีโอ"
 msgid "ボタンを押してブラウザの確認で「許可」を選ぶと、すぐにテスト通知が届きます。"
 msgstr "เมื่อกดปุ่มและเลือก “อนุญาต” ในหน้าต่างยืนยันของเบราว์เซอร์ การแจ้งเตือนทดสอบจะส่งมาทันที"
 
+#: app/routes/($lang).generation_.studio/components/studio-hand-editor.tsx
+msgid "中"
+msgstr "กลาง"
+
 #: app/components/seo-hubs/seo-hub-index-view.tsx
 #: app/routes/($lang)._main._index/components/home-navigation-sections.tsx
 #: app/routes/($lang)._main.search/components/search-explore.tsx
@@ -24230,6 +24263,7 @@ msgstr "เข้าสู่ระบบไม่สำเร็จ ลอง�
 #: app/components/pictor-run/pictor-run-ranking.tsx
 #: app/routes/($lang)._main.tags._index/components/tags-index-view.tsx
 #: app/routes/($lang).generation_.studio/components/studio-doll-panel.tsx
+#: app/routes/($lang).generation_.studio/components/studio-hand-editor.tsx
 #: app/routes/($lang).generation_.studio/components/studio-person-panel.tsx
 #: app/routes/($lang).generation_.studio/utils/studio-expression.ts
 #: app/routes/($lang).generation_.studio/utils/studio-hand-pose.ts
@@ -26261,6 +26295,10 @@ msgctxt "Could not load notifications"
 msgid "読み込めませんでした"
 msgstr "ไม่สามารถโหลดได้"
 
+#: app/routes/($lang).generation_.studio/components/studio-body-map.tsx
+msgid "足の接地補正（いちばん低い所を床に着ける）"
+msgstr "ปรับเท้าให้แตะพื้น (วางจุดที่ต่ำที่สุดไว้บนพื้น)"
+
 #: app/routes/($lang)._main.posts.$post._index/components/ai-evaluation-display.tsx
 msgid "AIが画像から判断した目安で、作品の価値を決めるものではありません。"
 msgstr "เป็นเกณฑ์คร่าวๆ จาก AI ที่ประเมินจากรูปภาพ ไม่ได้เป็นตัวตัดสินคุณค่าของผลงาน"
@@ -26680,6 +26718,10 @@ msgstr "อ่านเคล็ดลับการสร้างภาพว
 msgctxt "meta"
 msgid "Aipictorsでいま開発している機能と、これまでにリリースした機能の一覧です。"
 msgstr "รายการฟีเจอร์ที่กำลังพัฒนาและฟีเจอร์ที่ปล่อยออกมาแล้วใน Aipictors"
+
+#: app/routes/($lang).generation_.studio/components/studio-hand-editor.tsx
+msgid "指を開く"
+msgstr "กางนิ้ว"
 
 #: app/routes/($lang)._main.support.chat/components/support-desk.tsx
 msgid "すべて見る（{letterCount}件）"
@@ -30536,6 +30578,7 @@ msgstr "ไม่สามารถอ่านลักษณะพื้นห
 msgid "マイスタンプに追加"
 msgstr "เพิ่มลงในสติกเกอร์ของฉัน"
 
+#: app/routes/($lang).generation_.studio/components/studio-body-map.tsx
 #: app/routes/($lang).generation_.studio/components/studio-doll-panel.tsx
 msgid "右の足首"
 msgstr "ข้อเท้าขวา"
@@ -30935,6 +30978,7 @@ msgstr "แจ้งทีมงานผ่าน “การประเม�
 
 #: app/routes/($lang).generation_.studio/components/studio-body-map.tsx
 #: app/routes/($lang).generation_.studio/components/studio-doll-panel.tsx
+#: app/routes/($lang).generation_.studio/components/studio-hand-editor.tsx
 #: app/routes/($lang).generation_.studio/components/studio-person-panel.tsx
 msgid "右手"
 msgstr "มือขวา"
@@ -31253,6 +31297,10 @@ msgstr "เขียนสิ่งที่คุณไม่ต้องกา
 #: app/routes/($lang).requests.my-plans/route.tsx
 msgid "受付を始めました"
 msgstr "เริ่มเปิดรับแล้ว"
+
+#: app/routes/($lang).generation_.studio/components/studio-hand-editor.tsx
+msgid "付け根"
+msgstr "โคน"
 
 #: app/routes/($lang)._main.posts.$post._index/components/comment-report-dialog.tsx
 msgid "コメントを報告する"
@@ -31646,6 +31694,7 @@ msgstr "ดอกไฮเดรนเยียสีฟ้าและสีช
 msgid "すごい"
 msgstr "สุดยอด"
 
+#: app/routes/($lang).generation_.studio/components/studio-hand-editor.tsx
 #: app/routes/($lang).generation_.studio/components/studio-person-panel.tsx
 #: app/routes/($lang).generation_.studio/utils/studio-hand-pose.ts
 msgid "握る"
@@ -33133,6 +33182,10 @@ msgstr "อัปโหลดรูปภาพ"
 msgid "Google Driveで素材を見る"
 msgstr "ดูเนื้อหาบน Google Drive"
 
+#: app/routes/($lang).generation_.studio/components/studio-hand-editor.tsx
+msgid "簡易"
+msgstr "แบบง่าย"
+
 #: app/routes/($lang).generation._index/components/prompt-view/generation-mobile-prompt-card.tsx
 msgid "描きたいイラストの要素を英語のキーワードでカンマ区切りで書いてください。「キーワードから選ぶ」からも追加できます。"
 msgstr "พิมพ์องค์ประกอบที่ต้องการเป็นคำภาษาอังกฤษคั่นด้วยลูกน้ำ (,) หรือเพิ่มจาก “เลือกจากคีย์เวิร์ด”"
@@ -34115,6 +34168,10 @@ msgstr "จำนวนวันที่ใช้งาน"
 msgid "ロビー"
 msgstr "ล็อบบี้"
 
+#: app/routes/($lang).generation_.studio/components/studio-body-map.tsx
+msgid "つま先の上げ下げ"
+msgstr "ยก/กดปลายเท้า"
+
 #: app/routes/($lang).settings.color/route.tsx
 msgid "destructive"
 msgstr "อันตราย"
@@ -34360,6 +34417,7 @@ msgstr "ข้อความใหม่ ↓"
 
 #: app/routes/($lang).generation_.studio/components/studio-body-map.tsx
 #: app/routes/($lang).generation_.studio/components/studio-doll-panel.tsx
+#: app/routes/($lang).generation_.studio/components/studio-hand-editor.tsx
 #: app/routes/($lang).generation_.studio/components/studio-person-panel.tsx
 msgid "左手"
 msgstr "มือซ้าย"
@@ -34807,6 +34865,10 @@ msgstr "รับการแจ้งเตือนสำหรับควา
 msgid "いいねが多い順"
 msgstr "ถูกใจมากที่สุด"
 
+#: app/routes/($lang).generation_.studio/components/studio-hand-editor.tsx
+msgid "先"
+msgstr "ปลายนิ้ว"
+
 #: app/utils/leave-survey.ts
 msgid "あまり使わなくなった"
 msgstr "ไม่ค่อยได้ใช้งานแล้ว"
@@ -35015,6 +35077,10 @@ msgstr "เนื้อหาที่แสดง"
 msgctxt "meta"
 msgid "You can configure your color settings"
 msgstr "จัดการการตั้งค่าสีของคุณ"
+
+#: app/routes/($lang).generation_.studio/components/studio-body-map.tsx
+msgid "内・外向き"
+msgstr "หันเข้า/ออก"
 
 #: app/routes/($lang)._main.plus.success/route.tsx
 msgid "大きいサイズで生成する"
@@ -37037,6 +37103,7 @@ msgstr "ออกจากโหมดเต็มหน้าจอ"
 
 #: app/routes/($lang)._main.new.image/components/post-form-item-generation-params.tsx
 #: app/routes/($lang)._main.new.image/components/post-form-item-rating.tsx
+#: app/routes/($lang).generation_.studio/components/studio-hand-editor.tsx
 #: app/routes/($lang).generation._index/components/generation-view/generation-canvas-actions.tsx
 #: app/routes/($lang).generation._index/components/submission-view/generation-submit-operation-parts.tsx
 #: app/routes/($lang).my.histories/route.tsx
@@ -40159,6 +40226,7 @@ msgid "新しいAIコンテンツ創作、交流SNSへのご参加をお待ち�
 msgstr "เรารอคอยให้คุณมาร่วมสร้างเนื้อหา AI ใหม่ๆ และเข้าร่วมเครือข่ายโซเชียลของเรา!"
 
 #: app/routes/($lang).generation_.studio/components/studio-doll-panel.tsx
+#: app/routes/($lang).generation_.studio/components/studio-hand-editor.tsx
 msgid "指の開き"
 msgstr "การกางนิ้ว"
 

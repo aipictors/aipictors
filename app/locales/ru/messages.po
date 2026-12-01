@@ -3307,6 +3307,10 @@ msgstr "Поделиться работой"
 msgid "イベントの参加作品"
 msgstr "Работы участников события"
 
+#: app/routes/($lang).generation_.studio/components/studio-hand-editor.tsx
+msgid "握り具合"
+msgstr "Сила сжатия"
+
 #: app/routes/($lang)._main.new.image/components/post-form-item-model.tsx
 msgid "AIモデルを選択"
 msgstr "Выбрать ИИ-модель"
@@ -6003,6 +6007,10 @@ msgstr "Реализм / Фотореализм"
 msgid "呪文付きの作品だけ見る"
 msgstr "Только работы с промптами"
 
+#: app/routes/($lang).generation_.studio/components/studio-body-map.tsx
+msgid "肩の連動（腕を上げると肩も少し上がる）"
+msgstr "Синхронизация плеч (плечи слегка поднимаются при поднятии рук)"
+
 #: app/routes/($lang).settings._index/utils/settings-search.ts
 msgctxt "Show the All ages / R18 switch in the header"
 msgid "ヘッダーに「全年齢／R18」の切り替えを表示する"
@@ -8007,6 +8015,10 @@ msgstr "Размер текста"
 msgid "本日の注目ランキング"
 msgstr "Избранные рейтинги за сегодня"
 
+#: app/routes/($lang).generation_.studio/components/studio-hand-editor.tsx
+msgid "指の線の丸い点を左右にドラッグすると、その関節が曲がります"
+msgstr "Перетаскивайте круглые точки на линиях пальцев влево или вправо, чтобы согнуть суставы"
+
 #: app/config.ts
 msgctxt "meta"
 msgid "You can manage your recommended works"
@@ -8300,6 +8312,10 @@ msgstr "Ближе к исходному"
 #: app/routes/($lang)._main.specified-commercial-transaction-act/route.tsx
 msgid "大阪駅前第2ビルの外観"
 msgstr "Здание Осака Экимаэ Дайни"
+
+#: app/routes/($lang).generation_.studio/components/studio-hand-editor.tsx
+msgid "握る ⇔ 開く"
+msgstr "Сжать ⇔ Раскрыть"
 
 #: app/routes/($lang)._main._index/components/home-discovery-links.tsx
 msgid "はじめて作品を投稿した人たち"
@@ -8740,6 +8756,10 @@ msgstr "Сепия"
 #: app/routes/($lang)._main.posts.$post._index/components/work-image-analysis-request-card.tsx
 msgid "この作品はすでにAI判定済みです。"
 msgstr "Эта работа уже прошла оценку ИИ."
+
+#: app/routes/($lang).generation_.studio/components/studio-hand-editor.tsx
+msgid "関節の曲げ"
+msgstr "Сгибание суставов"
 
 #: app/routes/($lang)._main.pictor-chan._index/components/pictor-chan-profile.tsx
 msgid "11月21日"
@@ -10525,6 +10545,10 @@ msgstr "Перетащите сюда файл .safetensors или URL-адре�
 msgid "「{tagLabel}」のR18 AIイラストについて"
 msgstr "Об ИИ-иллюстрациях R18 «{tagLabel}»"
 
+#: app/routes/($lang).generation_.studio/components/studio-person-panel.tsx
+msgid "手首・足首・親指の向きなど（数値）"
+msgstr "Ориентация запястий, лодыжек, больших пальцев и т. д. (числовые значения)"
+
 #: app/routes/($lang)._main.posts.$post._index/components/comment-report-dialog.tsx
 msgid "コメントを報告しました。あなたの画面では非表示にしました。ご協力ありがとうございます。"
 msgstr "Жалоба на комментарий отправлена. Он скрыт с вашего экрана. Спасибо за помощь."
@@ -11396,6 +11420,10 @@ msgstr "отмечает работы, рекламируемые автором
 #: app/routes/($lang)._main.achievements._index/components/achievements-page.tsx
 msgid "連続ログイン"
 msgstr "Серия входов"
+
+#: app/routes/($lang).generation_.studio/components/studio-hand-editor.tsx
+msgid "指を閉じる"
+msgstr "Сомкнуть пальцы"
 
 #: app/routes/($lang)._main.guideline/components/guideline-article.tsx
 msgid "問題のある投稿やコメントの「報告」ボタンをクリック"
@@ -16421,6 +16449,7 @@ msgstr "Этот автор участвует в программе возна�
 msgid "プレミアムコインをここで購入できます。書いた内容は保存されるので、購入から戻ったらそのまま依頼できます。"
 msgstr "Здесь вы можете купить премиум-монеты. Ваши данные сохранены, поэтому вы сможете отправить заказ сразу после возвращения."
 
+#: app/routes/($lang).generation_.studio/components/studio-body-map.tsx
 #: app/routes/($lang).generation_.studio/components/studio-doll-panel.tsx
 msgid "左の足首"
 msgstr "Левая лодыжка"
@@ -23315,6 +23344,10 @@ msgstr "Публикация видео"
 msgid "ボタンを押してブラウザの確認で「許可」を選ぶと、すぐにテスト通知が届きます。"
 msgstr "Нажмите кнопку и выберите «Разрешить» в запросе браузера. Тестовое уведомление придет сразу же."
 
+#: app/routes/($lang).generation_.studio/components/studio-hand-editor.tsx
+msgid "中"
+msgstr "Средний"
+
 #: app/components/seo-hubs/seo-hub-index-view.tsx
 #: app/routes/($lang)._main._index/components/home-navigation-sections.tsx
 #: app/routes/($lang)._main.search/components/search-explore.tsx
@@ -24228,6 +24261,7 @@ msgstr "Не удалось войти. Пожалуйста, попробуйт
 #: app/components/pictor-run/pictor-run-ranking.tsx
 #: app/routes/($lang)._main.tags._index/components/tags-index-view.tsx
 #: app/routes/($lang).generation_.studio/components/studio-doll-panel.tsx
+#: app/routes/($lang).generation_.studio/components/studio-hand-editor.tsx
 #: app/routes/($lang).generation_.studio/components/studio-person-panel.tsx
 #: app/routes/($lang).generation_.studio/utils/studio-expression.ts
 #: app/routes/($lang).generation_.studio/utils/studio-hand-pose.ts
@@ -26259,6 +26293,10 @@ msgctxt "Could not load notifications"
 msgid "読み込めませんでした"
 msgstr "Не удалось загрузить уведомления"
 
+#: app/routes/($lang).generation_.studio/components/studio-body-map.tsx
+msgid "足の接地補正（いちばん低い所を床に着ける）"
+msgstr "Коррекция положения стоп (размещение самой низкой точки на поверхности)"
+
 #: app/routes/($lang)._main.posts.$post._index/components/ai-evaluation-display.tsx
 msgid "AIが画像から判断した目安で、作品の価値を決めるものではありません。"
 msgstr "Примерная оценка ИИ на основе изображения. Она не определяет ценность работы."
@@ -26678,6 +26716,10 @@ msgstr "Читайте советы по созданию ИИ-иллюстра�
 msgctxt "meta"
 msgid "Aipictorsでいま開発している機能と、これまでにリリースした機能の一覧です。"
 msgstr "Список функций, которые сейчас разрабатываются в Aipictors, и тех, что уже выпущены."
+
+#: app/routes/($lang).generation_.studio/components/studio-hand-editor.tsx
+msgid "指を開く"
+msgstr "Разомкнуть пальцы"
 
 #: app/routes/($lang)._main.support.chat/components/support-desk.tsx
 msgid "すべて見る（{letterCount}件）"
@@ -30534,6 +30576,7 @@ msgstr "Не удалось распознать фон на изображен�
 msgid "マイスタンプに追加"
 msgstr "Добавить в мои стикеры"
 
+#: app/routes/($lang).generation_.studio/components/studio-body-map.tsx
 #: app/routes/($lang).generation_.studio/components/studio-doll-panel.tsx
 msgid "右の足首"
 msgstr "Правая лодыжка"
@@ -30933,6 +30976,7 @@ msgstr "выберите «Неверная оценка», чтобы сооб�
 
 #: app/routes/($lang).generation_.studio/components/studio-body-map.tsx
 #: app/routes/($lang).generation_.studio/components/studio-doll-panel.tsx
+#: app/routes/($lang).generation_.studio/components/studio-hand-editor.tsx
 #: app/routes/($lang).generation_.studio/components/studio-person-panel.tsx
 msgid "右手"
 msgstr "Правая рука"
@@ -31251,6 +31295,10 @@ msgstr "Напишите на английском, чего не должно �
 #: app/routes/($lang).requests.my-plans/route.tsx
 msgid "受付を始めました"
 msgstr "Прием заказов начат"
+
+#: app/routes/($lang).generation_.studio/components/studio-hand-editor.tsx
+msgid "付け根"
+msgstr "Основание"
 
 #: app/routes/($lang)._main.posts.$post._index/components/comment-report-dialog.tsx
 msgid "コメントを報告する"
@@ -31644,6 +31692,7 @@ msgstr "Цветущие в углу синие и розовые гортенз
 msgid "すごい"
 msgstr "Потрясающе"
 
+#: app/routes/($lang).generation_.studio/components/studio-hand-editor.tsx
 #: app/routes/($lang).generation_.studio/components/studio-person-panel.tsx
 #: app/routes/($lang).generation_.studio/utils/studio-hand-pose.ts
 msgid "握る"
@@ -33131,6 +33180,10 @@ msgstr "Загрузить изображение"
 msgid "Google Driveで素材を見る"
 msgstr "Посмотреть материалы на Google Drive"
 
+#: app/routes/($lang).generation_.studio/components/studio-hand-editor.tsx
+msgid "簡易"
+msgstr "Упрощенно"
+
 #: app/routes/($lang).generation._index/components/prompt-view/generation-mobile-prompt-card.tsx
 msgid "描きたいイラストの要素を英語のキーワードでカンマ区切りで書いてください。「キーワードから選ぶ」からも追加できます。"
 msgstr "Введите элементы, которые хотите видеть на иллюстрации, в виде ключевых слов на английском через запятую. Их также можно добавить через «Выбрать из ключевых слов»."
@@ -34113,6 +34166,10 @@ msgstr "Дней активности"
 msgid "ロビー"
 msgstr "Лобби"
 
+#: app/routes/($lang).generation_.studio/components/studio-body-map.tsx
+msgid "つま先の上げ下げ"
+msgstr "Подъем и опускание носков"
+
 #: app/routes/($lang).settings.color/route.tsx
 msgid "destructive"
 msgstr "Деструктивный"
@@ -34358,6 +34415,7 @@ msgstr "Новые сообщения ↓"
 
 #: app/routes/($lang).generation_.studio/components/studio-body-map.tsx
 #: app/routes/($lang).generation_.studio/components/studio-doll-panel.tsx
+#: app/routes/($lang).generation_.studio/components/studio-hand-editor.tsx
 #: app/routes/($lang).generation_.studio/components/studio-person-panel.tsx
 msgid "左手"
 msgstr "Левая рука"
@@ -34805,6 +34863,10 @@ msgstr "Получать уведомления о комментариях"
 msgid "いいねが多い順"
 msgstr "Больше всего лайков"
 
+#: app/routes/($lang).generation_.studio/components/studio-hand-editor.tsx
+msgid "先"
+msgstr "Кончик"
+
 #: app/utils/leave-survey.ts
 msgid "あまり使わなくなった"
 msgstr "Я стал(а) реже этим пользоваться"
@@ -35013,6 +35075,10 @@ msgstr "Отображаемый контент"
 msgctxt "meta"
 msgid "You can configure your color settings"
 msgstr "Управляйте настройками цвета"
+
+#: app/routes/($lang).generation_.studio/components/studio-body-map.tsx
+msgid "内・外向き"
+msgstr "Направление внутрь/наружу"
 
 #: app/routes/($lang)._main.plus.success/route.tsx
 msgid "大きいサイズで生成する"
@@ -37035,6 +37101,7 @@ msgstr "Выйти из полноэкранного режима"
 
 #: app/routes/($lang)._main.new.image/components/post-form-item-generation-params.tsx
 #: app/routes/($lang)._main.new.image/components/post-form-item-rating.tsx
+#: app/routes/($lang).generation_.studio/components/studio-hand-editor.tsx
 #: app/routes/($lang).generation._index/components/generation-view/generation-canvas-actions.tsx
 #: app/routes/($lang).generation._index/components/submission-view/generation-submit-operation-parts.tsx
 #: app/routes/($lang).my.histories/route.tsx
@@ -40157,6 +40224,7 @@ msgid "新しいAIコンテンツ創作、交流SNSへのご参加をお待ち�
 msgstr "Будем рады видеть вас среди авторов нового ИИ-контента и участников нашей соцсети!"
 
 #: app/routes/($lang).generation_.studio/components/studio-doll-panel.tsx
+#: app/routes/($lang).generation_.studio/components/studio-hand-editor.tsx
 msgid "指の開き"
 msgstr "Расстановка пальцев"
 
