@@ -1,16 +1,15 @@
 import { useLingui } from "@lingui/react/macro"
 import {
-  BoxIcon,
   ChevronDownIcon,
   HistoryIcon,
   Redo2Icon,
-  TypeIcon,
   Undo2Icon,
 } from "lucide-react"
 import { useState } from "react"
 import { Dialog, DialogContent, DialogTitle } from "~/components/ui/dialog"
 import { Link } from "~/lib/app/locale-router"
 import { cn } from "~/lib/utils"
+import { GenerationModeSwitch } from "~/routes/($lang).generation._index/components/generation-mode-switch"
 import { GenerationConfigView } from "~/routes/($lang).generation._index/components/config-view/generation-config-view"
 import { useGenerationContext } from "~/routes/($lang).generation._index/hooks/use-generation-context"
 import { useUserModelSelection } from "~/routes/($lang).generation._index/hooks/use-user-model-selection"
@@ -28,47 +27,10 @@ type Props = {
 }
 
 /**
- * 「テキストから生成 ／ 構図から生成」の切り替え（テキストは今の生成画面に戻る）
+ * 「テキストから生成 ／ 構図から生成」の切り替え（生成画面と共通）
  */
 export function StudioModeSwitch(props: { isCompact?: boolean }) {
-  const { t } = useLingui()
-  const itemClass =
-    "flex h-full min-w-0 items-center justify-center gap-1.5 rounded-full px-3 font-semibold transition-colors"
-  return (
-    <nav
-      aria-label={t`生成のしかた`}
-      className={cn(
-        "flex shrink-0 items-center rounded-full border bg-muted/60 p-1",
-        props.isCompact ? "h-9 text-xs" : "h-11 text-sm",
-      )}
-    >
-      <Link
-        to="/generation"
-        className={cn(
-          itemClass,
-          "text-muted-foreground hover:bg-background hover:text-foreground",
-        )}
-        data-testid="studio-to-text"
-      >
-        <TypeIcon className="size-4 shrink-0" />
-        <span className="truncate">
-          {props.isCompact ? t`テキスト` : t`テキストから生成`}
-        </span>
-      </Link>
-      <span
-        aria-current="page"
-        className={cn(
-          itemClass,
-          "bg-gradient-to-r from-fuchsia-500 to-violet-500 text-white shadow",
-        )}
-      >
-        <BoxIcon className="size-4 shrink-0" />
-        <span className="truncate">
-          {props.isCompact ? t`構図` : t`構図から生成（3Dスタジオ）`}
-        </span>
-      </span>
-    </nav>
-  )
+  return <GenerationModeSwitch current="studio" isCompact={props.isCompact} />
 }
 
 /**

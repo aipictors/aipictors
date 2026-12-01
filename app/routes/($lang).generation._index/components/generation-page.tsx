@@ -1,3 +1,4 @@
+import { GenerationModeSwitch } from "~/routes/($lang).generation._index/components/generation-mode-switch"
 import { useQuery } from "@apollo/client/index"
 import { graphql } from "gql.tada"
 import { jwtDecode } from "jwt-decode"
@@ -169,6 +170,11 @@ export function GenerationPage(props: Props) {
       ) : (
         <>
           <GenerationUserModelFromUrl />
+          {props.withEntry ? (
+            <div className="flex justify-center pt-1 pb-1">
+              <GenerationModeSwitch current="text" isCompact />
+            </div>
+          ) : null}
           <GenerationView
             threeColumn={
               props.layout === "threeColumn" ? (
