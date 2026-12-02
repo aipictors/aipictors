@@ -51,6 +51,10 @@ type Props = {
    * ノイズ法（toGenerationNoiseInput の結果。使わないときは空）
    */
   noiseInput?: { noisePreset?: string; noiseStrength?: number }
+  /**
+   * 写真への合成（INPAINTING）の描く範囲
+   */
+  inpaintInput?: { maskUrl: string; fill: string } | null
   imagesPerRequest: number
   inProgressImageGenerationTasksCount: number
   maxTasksCount: number
@@ -77,6 +81,7 @@ export const requestGenerationTasks = async (props: Props) => {
     scheduler,
     faceFix,
     noiseInput,
+    inpaintInput,
     imagesPerRequest,
     inProgressImageGenerationTasksCount,
     maxTasksCount,
@@ -263,6 +268,7 @@ export const requestGenerationTasks = async (props: Props) => {
           noiseInput:
             generationType === "TEXT_TO_IMAGE" ? noiseInput : undefined,
           regionalPromptsJson: findScene3dRegionsJson(promptsTexts[i] ?? ""),
+          inpaintInput,
         }),
       },
     })

@@ -11,7 +11,7 @@ import { findDitModelLabel } from "~/routes/($lang).generation._index/utils/dit-
 type Props = {
   config: GenerationConfigState
   passType: string | null | undefined
-  generationType: "IMAGE_TO_IMAGE" | "TEXT_TO_IMAGE"
+  generationType: "IMAGE_TO_IMAGE" | "INPAINTING" | "TEXT_TO_IMAGE"
   inProgressImageGenerationTasksCount: number
   maxTasksCount: number
   /**
@@ -155,7 +155,7 @@ export const findGenerationSubmitBlock = (
 
   // i2iの場合は連続生成数を超過していたらエラーにする
   if (
-    generationType === "IMAGE_TO_IMAGE" &&
+    (generationType === "IMAGE_TO_IMAGE" || generationType === "INPAINTING") &&
     inProgressImageGenerationTasksCount + config.generationCount > maxTasksCount
   ) {
     return {

@@ -113,7 +113,7 @@ export const getGenerationSizeMultiplier = (sizeType?: string) => {
 export const calcGenerationModelCoinCost = (props: {
   modelKey: string
   modelType: string | null
-  generationType: "IMAGE_TO_IMAGE" | "TEXT_TO_IMAGE"
+  generationType: "IMAGE_TO_IMAGE" | "INPAINTING" | "TEXT_TO_IMAGE"
   upscaleSize: number | null
   sizeType?: string
   userCheckpointBaseModel?: string | null
@@ -141,7 +141,10 @@ export const calcGenerationModelCoinCost = (props: {
     return isGemini31 ? geminiNanoBanana2CoinCost : geminiNanoBananaCoinCost
   }
 
-  if (props.generationType === "IMAGE_TO_IMAGE") {
+  if (
+    props.generationType === "IMAGE_TO_IMAGE" ||
+    props.generationType === "INPAINTING"
+  ) {
     return imageEditGenerationCoinCost * sizeMultiplier
   }
 

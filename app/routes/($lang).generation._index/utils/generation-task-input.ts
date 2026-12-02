@@ -181,10 +181,19 @@ export const toImageGenerationTaskInput = (props: {
   noiseInput?: { noisePreset?: string; noiseStrength?: number }
   /** 3D の人形ごとのキャラを描く範囲（JSON）。無ければ null */
   regionalPromptsJson?: string | null
+  /** 写真に合成するときの描く範囲（マスク画像の URL）と塗りの種類 */
+  inpaintInput?: { maskUrl: string; fill: string } | null
 }) => {
   const { config } = props
 
   return {
+    // 写真への合成（INPAINTING）のときだけ送る
+    ...(props.inpaintInput
+      ? {
+          t2tMaskImageUrl: props.inpaintInput.maskUrl,
+          t2tInpaintingFillSize: props.inpaintInput.fill,
+        }
+      : {}),
     // 古いサーバーが知らない項目で失敗しないよう、あるときだけ送る
     ...(props.regionalPromptsJson
       ? { regionalPromptsJson: props.regionalPromptsJson }

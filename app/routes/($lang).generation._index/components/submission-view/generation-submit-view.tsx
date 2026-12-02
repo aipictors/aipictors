@@ -80,6 +80,13 @@ import {
 } from "~/routes/($lang).generation._index/utils/premium-coin-confirm"
 import { requestGenerationTasks } from "~/routes/($lang).generation._index/utils/request-generation-tasks"
 import { usePremiumCoinGenerationSetting } from "~/routes/($lang).settings/components/premium-coin-generation-setting"
+import {
+  getPhotoComposite,
+  isPhotoCompositeActive,
+  photoCompositeFill,
+  photoCompositeSizeOf,
+  renderPhotoCompositeMask,
+} from "~/routes/($lang).generation._index/utils/photo-composite"
 import { uploadPublicImage } from "~/utils/upload-public-image"
 
 type Props = {
@@ -369,10 +376,17 @@ export function GenerationSubmissionView(props: Props) {
     /**
      * 生成種別
      */
+    // 写真への合成（Gemini・FLUX は部分的な描き直しができないので、ふつうの「画像から生成」になる）
+    const isPhotoComposite =
+      isPhotoCompositeActive(getPhotoComposite(), context.config.i2iImageBase64) &&
+      context.config.modelType !== "GEMINI" &&
+      context.config.modelType !== "FLUX"
     const generationType =
       context.config.i2iImageBase64 &&
       (isLiteOrStandardOrPremium || context.config.modelType === "GEMINI")
-        ? "IMAGE_TO_IMAGE"
+        ? isPhotoComposite
+          ? "INPAINTING"
+          : "IMAGE_TO_IMAGE"
         : "TEXT_TO_IMAGE"
 
     logInfo({
@@ -560,7 +574,7 @@ export function GenerationSubmissionView(props: Props) {
         return
       }
 
-      if (generationType === "IMAGE_TO_IMAGE") {
+      if (generationType === "IMAGE_TO_IMAGE" || generationType === "INPAINTING") {
         const i2iFileUrl = await (async () => {
           const viewerToken = tokenData?.viewer?.token
           if (!viewerToken) {
@@ -600,11 +614,36 @@ export function GenerationSubmissionView(props: Props) {
             })(),
           },
         })
+        // 写真への合成: キャラを置く範囲（マスク）も送る
+        const inpaintInput =
+          generationType === "INPAINTING"
+            ? await (async () => {
+                const viewerToken = tokenData?.viewer?.token
+                const composite = getPhotoComposite()
+                if (!viewerToken) return null
+                const size = photoCompositeSizeOf(composite.sizeType)
+                const maskUrl = await uploadPublicImage(
+                  composite.maskDataUrl ??
+                    renderPhotoCompositeMask(
+                      size.width,
+                      size.height,
+                      composite.placement,
+                    ),
+                  viewerToken,
+                )
+                return maskUrl === "" ? null : { maskUrl, fill: photoCompositeFill }
+              })()
+            : null
+        if (generationType === "INPAINTING" && inpaintInput === null) {
+          toast(tl`写真の範囲の送信に失敗しました。もう一度お試しください。`)
+          return
+        }
         await createTaskCore(
           context.config.generationCount,
           requestModelName,
           generationType,
           i2iFileUrl,
+          inpaintInput,
         )
       } else {
         await createTaskCore(
@@ -742,12 +781,14 @@ export function GenerationSubmissionView(props: Props) {
     modelName: string,
     generationType: string,
     i2iFileUrl: string,
+    inpaintInput: { maskUrl: string; fill: string } | null = null,
   ) => {
     const createdCount = await requestGenerationTasks({
       taskCount,
       modelName,
       generationType,
       i2iFileUrl,
+      inpaintInput,
       config: context.config,
       scheduler,
       faceFix: faceFix && context.config.modelType !== "GEMINI",
