@@ -6939,7 +6939,7 @@ msgstr "Màu sắc"
 
 #: app/routes/($lang).generation._index/components/generation-recipe-button.tsx
 msgid "この構成のURL"
-msgstr ""
+msgstr "URL cấu hình"
 
 #: app/routes/($lang)._main.themes.proposals.new/route.tsx
 msgid "土"
@@ -10924,7 +10924,7 @@ msgstr "Sao chép thất bại."
 
 #: app/routes/($lang).generation._index/components/generation-recipe-button.tsx
 msgid "URLを発行できませんでした。少し待ってからお試しください"
-msgstr ""
+msgstr "Không thể tạo URL. Vui lòng đợi một lát rồi thử lại."
 
 #. placeholder {0}: index + 1
 #: app/routes/($lang)._main.plus._index/components/plus-hero.tsx
@@ -12279,7 +12279,7 @@ msgstr "Đọc điều khoản sử dụng cho tính năng tạo của Aipictors
 #: app/routes/($lang).generation_.studio/components/studio-page.tsx
 #: app/routes/($lang).generation._index/components/generation-config-restoration.tsx
 msgid "構成のURLから、生成設定を読み込みました"
-msgstr ""
+msgstr "Đã tải cài đặt tạo ảnh từ URL cấu hình."
 
 #: app/routes/($lang)._main.posts.$post._index/components/recommend-button.tsx
 msgid "作品を推薦して、注目度をアップできます！Aipictors＋ユーザのみ対応しています"
@@ -12900,7 +12900,7 @@ msgstr "Xóa nhập"
 
 #: app/routes/($lang).generation._index/components/generation-recipe-button.tsx
 msgid "構成のURL"
-msgstr ""
+msgstr "URL cấu hình"
 
 #: app/components/works-index/reading-works-config.ts
 msgid "小説の題名でさがす"
@@ -18314,7 +18314,7 @@ msgstr "Đã thêm nhân vật và bối cảnh của hình nhân vào prompt"
 
 #: app/routes/($lang).generation._index/components/generation-recipe-button.tsx
 msgid "開くと、生成画面に同じ生成設定（モデル・プロンプト・サイズ・Seedなど）が入ります。ログインしていない人も開けます"
-msgstr ""
+msgstr "Khi mở, các cài đặt tạo ảnh tương tự (mô hình, prompt, kích thước, Seed, v.v.) sẽ được áp dụng vào màn hình tạo ảnh. Những người chưa đăng nhập cũng có thể mở được."
 
 #: app/routes/($lang).generation._index/components/config-view/generation-config-noise.tsx
 msgid "SDXL 系のモデル（Illustrious・NoobAI など）で使えます"
@@ -19152,7 +19152,7 @@ msgstr "Đặc quyền vị trí quảng bá"
 
 #: app/routes/($lang).generation._index/components/generation-recipe-button.tsx
 msgid "プロンプトや使ったモデル・LoRAの名前も、URLを開いた人に見えます"
-msgstr ""
+msgstr "Prompt và tên của các mô hình hoặc LoRA đã sử dụng sẽ hiển thị cho những người mở URL này."
 
 #: app/routes/($lang).my._index/components/works-settings.tsx
 msgid "ブックマークが少ない順"
@@ -27111,7 +27111,7 @@ msgstr "{0} hình ảnh AI R18"
 
 #: app/routes/($lang).generation._index/components/generation-recipe-button.tsx
 msgid "この生成と同じ構成で開けるURLを発行します"
-msgstr ""
+msgstr "Tạo một URL cho phép mở với cấu hình tương tự như lần tạo này."
 
 #: app/routes/($lang).generation._index/utils/controlnet-methods.ts
 msgid "人の骨格（体・手・顔の向き）だけをまねる"
@@ -32808,7 +32808,7 @@ msgstr "Bạn có thể chọn tối đa {PICKUP_LIMIT} tác phẩm để hiển
 
 #: app/routes/($lang).generation_.studio/components/studio-page.tsx
 msgid "構成のURLから、シーンと生成設定を読み込みました"
-msgstr ""
+msgstr "Đã tải khung cảnh và cài đặt tạo ảnh từ URL cấu hình."
 
 #: app/components/home-footer.tsx
 msgctxt "Themes"
@@ -36525,7 +36525,7 @@ msgstr "Thông tin theo Luật Giao dịch Thương mại Đặc định"
 #: app/routes/($lang).generation_.studio/components/studio-page.tsx
 #: app/routes/($lang).generation._index/components/generation-config-restoration.tsx
 msgid "構成のURLを読み込めませんでした"
-msgstr ""
+msgstr "Không thể tải URL cấu hình."
 
 #: app/routes/($lang).ip._index/route.tsx
 msgid "プライバシーについて"
@@ -41044,7 +41044,7 @@ msgstr "Ba ngôi sao băng kéo đuôi bay quanh vòng"
 
 #: app/routes/($lang).generation._index/components/generation-recipe-button.tsx
 msgid "開くと、3Dスタジオに同じシーン（人形・ポーズ・光源・カメラ）と生成設定（モデル・サイズ・Seedなど）が入ります。ログインしていない人も開けます"
-msgstr ""
+msgstr "Khi mở, khung cảnh (búp bê, tư thế, ánh sáng, máy ảnh) và cài đặt tạo ảnh tương tự (mô hình, kích thước, Seed, v.v.) sẽ được áp dụng vào 3D studio. Những người chưa đăng nhập cũng có thể mở được."
 
 #: app/routes/($lang)._main.new.image/components/post-form-item-bot-grading.tsx
 msgid "評価の内容"

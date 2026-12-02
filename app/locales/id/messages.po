@@ -6939,7 +6939,7 @@ msgstr "Warna"
 
 #: app/routes/($lang).generation._index/components/generation-recipe-button.tsx
 msgid "この構成のURL"
-msgstr ""
+msgstr "URL resep"
 
 #: app/routes/($lang)._main.themes.proposals.new/route.tsx
 msgid "土"
@@ -10924,7 +10924,7 @@ msgstr "Gagal menyalin."
 
 #: app/routes/($lang).generation._index/components/generation-recipe-button.tsx
 msgid "URLを発行できませんでした。少し待ってからお試しください"
-msgstr ""
+msgstr "Gagal menerbitkan URL. Silakan tunggu sebentar lalu coba lagi."
 
 #. placeholder {0}: index + 1
 #: app/routes/($lang)._main.plus._index/components/plus-hero.tsx
@@ -12279,7 +12279,7 @@ msgstr "Penjelasan ketentuan penggunaan untuk fitur pembuatan"
 #: app/routes/($lang).generation_.studio/components/studio-page.tsx
 #: app/routes/($lang).generation._index/components/generation-config-restoration.tsx
 msgid "構成のURLから、生成設定を読み込みました"
-msgstr ""
+msgstr "Pengaturan pembuatan dimuat dari URL resep."
 
 #: app/routes/($lang)._main.posts.$post._index/components/recommend-button.tsx
 msgid "作品を推薦して、注目度をアップできます！Aipictors＋ユーザのみ対応しています"
@@ -12900,7 +12900,7 @@ msgstr "Bersihkan"
 
 #: app/routes/($lang).generation._index/components/generation-recipe-button.tsx
 msgid "構成のURL"
-msgstr ""
+msgstr "URL resep"
 
 #: app/components/works-index/reading-works-config.ts
 msgid "小説の題名でさがす"
@@ -18314,7 +18314,7 @@ msgstr "Karakter figur dan latar belakang juga ditambahkan ke prompt"
 
 #: app/routes/($lang).generation._index/components/generation-recipe-button.tsx
 msgid "開くと、生成画面に同じ生成設定（モデル・プロンプト・サイズ・Seedなど）が入ります。ログインしていない人も開けます"
-msgstr ""
+msgstr "Jika dibuka, layar pembuatan akan memuat pengaturan yang sama (model, prompt, ukuran, Seed, dll). Pengguna yang belum masuk juga dapat membukanya."
 
 #: app/routes/($lang).generation._index/components/config-view/generation-config-noise.tsx
 msgid "SDXL 系のモデル（Illustrious・NoobAI など）で使えます"
@@ -19152,7 +19152,7 @@ msgstr "Keuntungan slot promosi"
 
 #: app/routes/($lang).generation._index/components/generation-recipe-button.tsx
 msgid "プロンプトや使ったモデル・LoRAの名前も、URLを開いた人に見えます"
-msgstr ""
+msgstr "Prompt serta nama model atau LoRA yang digunakan juga akan terlihat oleh siapa pun yang membuka URL tersebut."
 
 #: app/routes/($lang).my._index/components/works-settings.tsx
 msgid "ブックマークが少ない順"
@@ -27111,7 +27111,7 @@ msgstr "{0} ilustrasi AI R18"
 
 #: app/routes/($lang).generation._index/components/generation-recipe-button.tsx
 msgid "この生成と同じ構成で開けるURLを発行します"
-msgstr ""
+msgstr "Menerbitkan URL yang memungkinkan pembukaan dengan konfigurasi yang sama seperti pembuatan ini."
 
 #: app/routes/($lang).generation._index/utils/controlnet-methods.ts
 msgid "人の骨格（体・手・顔の向き）だけをまねる"
@@ -32808,7 +32808,7 @@ msgstr "Pilih hingga {PICKUP_LIMIT} karya untuk ditampilkan di bagian atas profi
 
 #: app/routes/($lang).generation_.studio/components/studio-page.tsx
 msgid "構成のURLから、シーンと生成設定を読み込みました"
-msgstr ""
+msgstr "Adegan dan pengaturan pembuatan dimuat dari URL resep."
 
 #: app/components/home-footer.tsx
 msgctxt "Themes"
@@ -36525,7 +36525,7 @@ msgstr "Undang-Undang Transaksi Komersial Tertentu"
 #: app/routes/($lang).generation_.studio/components/studio-page.tsx
 #: app/routes/($lang).generation._index/components/generation-config-restoration.tsx
 msgid "構成のURLを読み込めませんでした"
-msgstr ""
+msgstr "Gagal memuat URL resep."
 
 #: app/routes/($lang).ip._index/route.tsx
 msgid "プライバシーについて"
@@ -41044,7 +41044,7 @@ msgstr "Tiga bintang jatuh yang melingkari cincin"
 
 #: app/routes/($lang).generation._index/components/generation-recipe-button.tsx
 msgid "開くと、3Dスタジオに同じシーン（人形・ポーズ・光源・カメラ）と生成設定（モデル・サイズ・Seedなど）が入ります。ログインしていない人も開けます"
-msgstr ""
+msgstr "Jika dibuka, studio 3D akan memuat adegan yang sama (boneka, pose, pencahayaan, kamera) dan pengaturan pembuatan (model, ukuran, Seed, dll). Pengguna yang belum masuk juga dapat membukanya."
 
 #: app/routes/($lang)._main.new.image/components/post-form-item-bot-grading.tsx
 msgid "評価の内容"

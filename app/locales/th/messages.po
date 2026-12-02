@@ -6939,7 +6939,7 @@ msgstr "สี"
 
 #: app/routes/($lang).generation._index/components/generation-recipe-button.tsx
 msgid "この構成のURL"
-msgstr ""
+msgstr "URL ของการตั้งค่า"
 
 #: app/routes/($lang)._main.themes.proposals.new/route.tsx
 msgid "土"
@@ -10924,7 +10924,7 @@ msgstr "คัดลอกไม่สำเร็จ"
 
 #: app/routes/($lang).generation._index/components/generation-recipe-button.tsx
 msgid "URLを発行できませんでした。少し待ってからお試しください"
-msgstr ""
+msgstr "ไม่สามารถสร้าง URL ได้ โปรดรอสักครู่แล้วลองใหม่อีกครั้ง"
 
 #. placeholder {0}: index + 1
 #: app/routes/($lang)._main.plus._index/components/plus-hero.tsx
@@ -12279,7 +12279,7 @@ msgstr "อ่านข้อกำหนดการใช้งานสำห
 #: app/routes/($lang).generation_.studio/components/studio-page.tsx
 #: app/routes/($lang).generation._index/components/generation-config-restoration.tsx
 msgid "構成のURLから、生成設定を読み込みました"
-msgstr ""
+msgstr "โหลดการตั้งค่าการสร้างจาก URL ของการตั้งค่าเรียบร้อยแล้ว"
 
 #: app/routes/($lang)._main.posts.$post._index/components/recommend-button.tsx
 msgid "作品を推薦して、注目度をアップできます！Aipictors＋ユーザのみ対応しています"
@@ -12900,7 +12900,7 @@ msgstr "ล้าง"
 
 #: app/routes/($lang).generation._index/components/generation-recipe-button.tsx
 msgid "構成のURL"
-msgstr ""
+msgstr "URL ของการตั้งค่า"
 
 #: app/components/works-index/reading-works-config.ts
 msgid "小説の題名でさがす"
@@ -18314,7 +18314,7 @@ msgstr "เพิ่มตัวละครและพื้นหลังข
 
 #: app/routes/($lang).generation._index/components/generation-recipe-button.tsx
 msgid "開くと、生成画面に同じ生成設定（モデル・プロンプト・サイズ・Seedなど）が入ります。ログインしていない人も開けます"
-msgstr ""
+msgstr "เมื่อเปิดแล้ว ระบบจะใส่การตั้งค่าการสร้างเดิม (โมเดล, พรอมต์, ขนาด, Seed ฯลฯ) ลงในหน้าสร้าง ผู้ที่ไม่ได้เข้าสู่ระบบก็สามารถเปิดได้เช่นกัน"
 
 #: app/routes/($lang).generation._index/components/config-view/generation-config-noise.tsx
 msgid "SDXL 系のモデル（Illustrious・NoobAI など）で使えます"
@@ -19152,7 +19152,7 @@ msgstr "สิทธิพิเศษพื้นที่โปรโมต"
 
 #: app/routes/($lang).generation._index/components/generation-recipe-button.tsx
 msgid "プロンプトや使ったモデル・LoRAの名前も、URLを開いた人に見えます"
-msgstr ""
+msgstr "พรอมต์และชื่อโมเดลหรือ LoRA ที่ใช้จะแสดงให้ผู้ที่เปิด URL เห็นด้วย"
 
 #: app/routes/($lang).my._index/components/works-settings.tsx
 msgid "ブックマークが少ない順"
@@ -27111,7 +27111,7 @@ msgstr "ภาพวาด AI R18 จำนวน {0} ชิ้น"
 
 #: app/routes/($lang).generation._index/components/generation-recipe-button.tsx
 msgid "この生成と同じ構成で開けるURLを発行します"
-msgstr ""
+msgstr "สร้าง URL ที่สามารถเปิดด้วยการตั้งค่าเดียวกันกับการสร้างนี้"
 
 #: app/routes/($lang).generation._index/utils/controlnet-methods.ts
 msgid "人の骨格（体・手・顔の向き）だけをまねる"
@@ -32808,7 +32808,7 @@ msgstr "เลือกผลงานเพื่อแสดงด้านบ
 
 #: app/routes/($lang).generation_.studio/components/studio-page.tsx
 msgid "構成のURLから、シーンと生成設定を読み込みました"
-msgstr ""
+msgstr "โหลดฉากและการตั้งค่าการสร้างจาก URL ของการตั้งค่าเรียบร้อยแล้ว"
 
 #: app/components/home-footer.tsx
 msgctxt "Themes"
@@ -36525,7 +36525,7 @@ msgstr "ข้อมูลตามกฎหมายธุรกรรมเช
 #: app/routes/($lang).generation_.studio/components/studio-page.tsx
 #: app/routes/($lang).generation._index/components/generation-config-restoration.tsx
 msgid "構成のURLを読み込めませんでした"
-msgstr ""
+msgstr "ไม่สามารถโหลด URL ของการตั้งค่าได้"
 
 #: app/routes/($lang).ip._index/route.tsx
 msgid "プライバシーについて"
@@ -41044,7 +41044,7 @@ msgstr "ดาวตกสามดวงทิ้งหางยาวหมุ
 
 #: app/routes/($lang).generation._index/components/generation-recipe-button.tsx
 msgid "開くと、3Dスタジオに同じシーン（人形・ポーズ・光源・カメラ）と生成設定（モデル・サイズ・Seedなど）が入ります。ログインしていない人も開けます"
-msgstr ""
+msgstr "เมื่อเปิดแล้ว ระบบจะใส่ฉากเดิม (ตุ๊กตา, ท่าทาง, แสง, กล้อง) และการตั้งค่าการสร้าง (โมเดล, ขนาด, Seed ฯลฯ) ลงในสตูดิโอ 3D ผู้ที่ไม่ได้เข้าสู่ระบบก็สามารถเปิดได้เช่นกัน"
 
 #: app/routes/($lang)._main.new.image/components/post-form-item-bot-grading.tsx
 msgid "評価の内容"

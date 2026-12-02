@@ -6938,7 +6938,7 @@ msgstr "रंग"
 
 #: app/routes/($lang).generation._index/components/generation-recipe-button.tsx
 msgid "この構成のURL"
-msgstr ""
+msgstr "रेसिपी URL"
 
 #: app/routes/($lang)._main.themes.proposals.new/route.tsx
 msgid "土"
@@ -10923,7 +10923,7 @@ msgstr "कॉपी करने में विफल।"
 
 #: app/routes/($lang).generation._index/components/generation-recipe-button.tsx
 msgid "URLを発行できませんでした。少し待ってからお試しください"
-msgstr ""
+msgstr "URL जेनरेट नहीं हो सका। कृपया थोड़ा इंतज़ार करें और फिर से कोशिश करें"
 
 #. placeholder {0}: index + 1
 #: app/routes/($lang)._main.plus._index/components/plus-hero.tsx
@@ -12278,7 +12278,7 @@ msgstr "Aipictors के जनरेशन फ़ीचर की उपयो�
 #: app/routes/($lang).generation_.studio/components/studio-page.tsx
 #: app/routes/($lang).generation._index/components/generation-config-restoration.tsx
 msgid "構成のURLから、生成設定を読み込みました"
-msgstr ""
+msgstr "रेसिपी URL से जनरेशन सेटिंग्स लोड हो गईं।"
 
 #: app/routes/($lang)._main.posts.$post._index/components/recommend-button.tsx
 msgid "作品を推薦して、注目度をアップできます！Aipictors＋ユーザのみ対応しています"
@@ -12899,7 +12899,7 @@ msgstr "क्लियर करें"
 
 #: app/routes/($lang).generation._index/components/generation-recipe-button.tsx
 msgid "構成のURL"
-msgstr ""
+msgstr "रेसिपी URL"
 
 #: app/components/works-index/reading-works-config.ts
 msgid "小説の題名でさがす"
@@ -18312,7 +18312,7 @@ msgstr "प्रॉम्प्ट में कैरेक्टर और �
 
 #: app/routes/($lang).generation._index/components/generation-recipe-button.tsx
 msgid "開くと、生成画面に同じ生成設定（モデル・プロンプト・サイズ・Seedなど）が入ります。ログインしていない人も開けます"
-msgstr ""
+msgstr "इसे खोलने पर जनरेशन स्क्रीन में वही जनरेशन सेटिंग्स (मॉडल, प्रॉम्प्ट, साइज़, सीड आदि) लोड हो जाएंगी। इसे वे यूज़र भी खोल सकते हैं जिन्होंने लॉग इन नहीं किया है।"
 
 #: app/routes/($lang).generation._index/components/config-view/generation-config-noise.tsx
 msgid "SDXL 系のモデル（Illustrious・NoobAI など）で使えます"
@@ -19150,7 +19150,7 @@ msgstr "प्रमोशन स्लॉट का फ़ायदा"
 
 #: app/routes/($lang).generation._index/components/generation-recipe-button.tsx
 msgid "プロンプトや使ったモデル・LoRAの名前も、URLを開いた人に見えます"
-msgstr ""
+msgstr "URL खोलने वाले लोगों को प्रॉम्प्ट और इस्तेमाल किए गए मॉडल या LoRA के नाम दिखाई देंगे।"
 
 #: app/routes/($lang).my._index/components/works-settings.tsx
 msgid "ブックマークが少ない順"
@@ -27109,7 +27109,7 @@ msgstr "{0} R18 AI इलस्ट्रेशन"
 
 #: app/routes/($lang).generation._index/components/generation-recipe-button.tsx
 msgid "この生成と同じ構成で開けるURLを発行します"
-msgstr ""
+msgstr "एक URL जेनरेट करें जिससे इसी जनरेशन की कॉन्फ़िगरेशन के साथ इसे खोला जा सके।"
 
 #: app/routes/($lang).generation._index/utils/controlnet-methods.ts
 msgid "人の骨格（体・手・顔の向き）だけをまねる"
@@ -32806,7 +32806,7 @@ msgstr "अपनी प्रोफ़ाइल के शीर्ष पर �
 
 #: app/routes/($lang).generation_.studio/components/studio-page.tsx
 msgid "構成のURLから、シーンと生成設定を読み込みました"
-msgstr ""
+msgstr "रेसिपी URL से सीन और जनरेशन सेटिंग्स लोड हो गईं।"
 
 #: app/components/home-footer.tsx
 msgctxt "Themes"
@@ -36523,7 +36523,7 @@ msgstr "विशिष्ट वाणिज्यिक लेनदेन अ
 #: app/routes/($lang).generation_.studio/components/studio-page.tsx
 #: app/routes/($lang).generation._index/components/generation-config-restoration.tsx
 msgid "構成のURLを読み込めませんでした"
-msgstr ""
+msgstr "रेसिपी URL लोड नहीं किया जा सका।"
 
 #: app/routes/($lang).ip._index/route.tsx
 msgid "プライバシーについて"
@@ -41042,7 +41042,7 @@ msgstr "रिंग के चक्कर लगाते हुए तीन 
 
 #: app/routes/($lang).generation._index/components/generation-recipe-button.tsx
 msgid "開くと、3Dスタジオに同じシーン（人形・ポーズ・光源・カメラ）と生成設定（モデル・サイズ・Seedなど）が入ります。ログインしていない人も開けます"
-msgstr ""
+msgstr "इसे खोलने पर 3D स्टूडियो में वही सीन (डॉल, पोज़, लाइटिंग, कैमरा) और जनरेशन सेटिंग्स (मॉडल, साइज़, सीड आदि) लोड हो जाएंगी। इसे वे यूज़र भी खोल सकते हैं जिन्होंने लॉग इन नहीं किया है।"
 
 #: app/routes/($lang)._main.new.image/components/post-form-item-bot-grading.tsx
 msgid "評価の内容"

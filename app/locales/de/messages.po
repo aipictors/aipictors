@@ -6938,7 +6938,7 @@ msgstr "Farbe"
 
 #: app/routes/($lang).generation._index/components/generation-recipe-button.tsx
 msgid "この構成のURL"
-msgstr ""
+msgstr "Rezept-URL"
 
 #: app/routes/($lang)._main.themes.proposals.new/route.tsx
 msgid "土"
@@ -10923,7 +10923,7 @@ msgstr "Kopieren fehlgeschlagen."
 
 #: app/routes/($lang).generation._index/components/generation-recipe-button.tsx
 msgid "URLを発行できませんでした。少し待ってからお試しください"
-msgstr ""
+msgstr "URL konnte nicht erstellt werden. Bitte warte einen Moment und versuche es erneut."
 
 #. placeholder {0}: index + 1
 #: app/routes/($lang)._main.plus._index/components/plus-hero.tsx
@@ -12278,7 +12278,7 @@ msgstr "Lies die Nutzungsbedingungen für die Generierungsfunktion von Aipictors
 #: app/routes/($lang).generation_.studio/components/studio-page.tsx
 #: app/routes/($lang).generation._index/components/generation-config-restoration.tsx
 msgid "構成のURLから、生成設定を読み込みました"
-msgstr ""
+msgstr "Generierungseinstellungen wurden aus der Rezept-URL geladen."
 
 #: app/routes/($lang)._main.posts.$post._index/components/recommend-button.tsx
 msgid "作品を推薦して、注目度をアップできます！Aipictors＋ユーザのみ対応しています"
@@ -12899,7 +12899,7 @@ msgstr "Leeren"
 
 #: app/routes/($lang).generation._index/components/generation-recipe-button.tsx
 msgid "構成のURL"
-msgstr ""
+msgstr "Rezept-URL"
 
 #: app/components/works-index/reading-works-config.ts
 msgid "小説の題名でさがす"
@@ -18312,7 +18312,7 @@ msgstr "Charaktere der Figuren und Hintergrund wurden ebenfalls zum Prompt hinzu
 
 #: app/routes/($lang).generation._index/components/generation-recipe-button.tsx
 msgid "開くと、生成画面に同じ生成設定（モデル・プロンプト・サイズ・Seedなど）が入ります。ログインしていない人も開けます"
-msgstr ""
+msgstr "Beim Öffnen werden dieselben Generierungseinstellungen (Modell, Prompt, Größe, Seed usw.) in den Generierungsbildschirm übernommen. Sie kann auch von Nutzern geöffnet werden, die nicht angemeldet sind."
 
 #: app/routes/($lang).generation._index/components/config-view/generation-config-noise.tsx
 msgid "SDXL 系のモデル（Illustrious・NoobAI など）で使えます"
@@ -19150,7 +19150,7 @@ msgstr "Vorteil des Werbeplatzes"
 
 #: app/routes/($lang).generation._index/components/generation-recipe-button.tsx
 msgid "プロンプトや使ったモデル・LoRAの名前も、URLを開いた人に見えます"
-msgstr ""
+msgstr "Der Prompt sowie die Namen der verwendeten Modelle oder LoRAs sind für jeden sichtbar, der die URL öffnet."
 
 #: app/routes/($lang).my._index/components/works-settings.tsx
 msgid "ブックマークが少ない順"
@@ -27109,7 +27109,7 @@ msgstr "{0} R18 KI-Illustrationen"
 
 #: app/routes/($lang).generation._index/components/generation-recipe-button.tsx
 msgid "この生成と同じ構成で開けるURLを発行します"
-msgstr ""
+msgstr "Erstelle eine URL, die es ermöglicht, mit derselben Konfiguration wie bei dieser Generierung zu starten."
 
 #: app/routes/($lang).generation._index/utils/controlnet-methods.ts
 msgid "人の骨格（体・手・顔の向き）だけをまねる"
@@ -32806,7 +32806,7 @@ msgstr "Wähle bis zu {PICKUP_LIMIT} Werke aus, die oben auf deinem Profil in de
 
 #: app/routes/($lang).generation_.studio/components/studio-page.tsx
 msgid "構成のURLから、シーンと生成設定を読み込みました"
-msgstr ""
+msgstr "Szene und Generierungseinstellungen wurden aus der Rezept-URL geladen."
 
 #: app/components/home-footer.tsx
 msgctxt "Themes"
@@ -36523,7 +36523,7 @@ msgstr "Angaben nach dem Gesetz über spezifizierte Handelsgeschäfte"
 #: app/routes/($lang).generation_.studio/components/studio-page.tsx
 #: app/routes/($lang).generation._index/components/generation-config-restoration.tsx
 msgid "構成のURLを読み込めませんでした"
-msgstr ""
+msgstr "Die Rezept-URL konnte nicht geladen werden."
 
 #: app/routes/($lang).ip._index/route.tsx
 msgid "プライバシーについて"
@@ -41042,7 +41042,7 @@ msgstr "Drei Sternschnuppen mit Schweif, die den Ring umkreisen"
 
 #: app/routes/($lang).generation._index/components/generation-recipe-button.tsx
 msgid "開くと、3Dスタジオに同じシーン（人形・ポーズ・光源・カメラ）と生成設定（モデル・サイズ・Seedなど）が入ります。ログインしていない人も開けます"
-msgstr ""
+msgstr "Beim Öffnen werden dieselbe Szene (Figuren, Pose, Beleuchtung, Kamera) und die Generierungseinstellungen (Modell, Größe, Seed usw.) in das 3D-Studio übernommen. Sie kann auch von Nutzern geöffnet werden, die nicht angemeldet sind."
 
 #: app/routes/($lang)._main.new.image/components/post-form-item-bot-grading.tsx
 msgid "評価の内容"

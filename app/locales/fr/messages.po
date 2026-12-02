@@ -6939,7 +6939,7 @@ msgstr "Couleur"
 
 #: app/routes/($lang).generation._index/components/generation-recipe-button.tsx
 msgid "この構成のURL"
-msgstr ""
+msgstr "URL de la configuration"
 
 #: app/routes/($lang)._main.themes.proposals.new/route.tsx
 msgid "土"
@@ -10924,7 +10924,7 @@ msgstr "Échec de la copie."
 
 #: app/routes/($lang).generation._index/components/generation-recipe-button.tsx
 msgid "URLを発行できませんでした。少し待ってからお試しください"
-msgstr ""
+msgstr "Échec de la génération de l'URL. Veuillez patienter un instant et réessayer."
 
 #. placeholder {0}: index + 1
 #: app/routes/($lang)._main.plus._index/components/plus-hero.tsx
@@ -12279,7 +12279,7 @@ msgstr "Explication des conditions d'utilisation de la fonctionnalité de géné
 #: app/routes/($lang).generation_.studio/components/studio-page.tsx
 #: app/routes/($lang).generation._index/components/generation-config-restoration.tsx
 msgid "構成のURLから、生成設定を読み込みました"
-msgstr ""
+msgstr "Paramètres de génération chargés depuis l'URL de configuration."
 
 #: app/routes/($lang)._main.posts.$post._index/components/recommend-button.tsx
 msgid "作品を推薦して、注目度をアップできます！Aipictors＋ユーザのみ対応しています"
@@ -12900,7 +12900,7 @@ msgstr "Effacer"
 
 #: app/routes/($lang).generation._index/components/generation-recipe-button.tsx
 msgid "構成のURL"
-msgstr ""
+msgstr "URL de la configuration"
 
 #: app/components/works-index/reading-works-config.ts
 msgid "小説の題名でさがす"
@@ -18314,7 +18314,7 @@ msgstr "Les personnages et l'arrière-plan ont aussi été ajoutés au prompt"
 
 #: app/routes/($lang).generation._index/components/generation-recipe-button.tsx
 msgid "開くと、生成画面に同じ生成設定（モデル・プロンプト・サイズ・Seedなど）が入ります。ログインしていない人も開けます"
-msgstr ""
+msgstr "En ouvrant ce lien, les mêmes paramètres de génération (modèle, prompt, taille, Seed, etc.) seront chargés dans l'écran de génération. Il est accessible aux utilisateurs non connectés."
 
 #: app/routes/($lang).generation._index/components/config-view/generation-config-noise.tsx
 msgid "SDXL 系のモデル（Illustrious・NoobAI など）で使えます"
@@ -19152,7 +19152,7 @@ msgstr "Avantage de l'emplacement promotionnel"
 
 #: app/routes/($lang).generation._index/components/generation-recipe-button.tsx
 msgid "プロンプトや使ったモデル・LoRAの名前も、URLを開いた人に見えます"
-msgstr ""
+msgstr "Le prompt ainsi que les noms des modèles ou LoRA utilisés seront visibles par toute personne ouvrant l'URL."
 
 #: app/routes/($lang).my._index/components/works-settings.tsx
 msgid "ブックマークが少ない順"
@@ -27111,7 +27111,7 @@ msgstr "{0} illustrations IA R18"
 
 #: app/routes/($lang).generation._index/components/generation-recipe-button.tsx
 msgid "この生成と同じ構成で開けるURLを発行します"
-msgstr ""
+msgstr "Générer une URL permettant d'ouvrir la configuration identique à cette génération."
 
 #: app/routes/($lang).generation._index/utils/controlnet-methods.ts
 msgid "人の骨格（体・手・顔の向き）だけをまねる"
@@ -32808,7 +32808,7 @@ msgstr "Sélectionnez jusqu'à {PICKUP_LIMIT} œuvres à afficher en haut de vot
 
 #: app/routes/($lang).generation_.studio/components/studio-page.tsx
 msgid "構成のURLから、シーンと生成設定を読み込みました"
-msgstr ""
+msgstr "Scène et paramètres de génération chargés depuis l'URL de configuration."
 
 #: app/components/home-footer.tsx
 msgctxt "Themes"
@@ -36525,7 +36525,7 @@ msgstr "Mentions légales"
 #: app/routes/($lang).generation_.studio/components/studio-page.tsx
 #: app/routes/($lang).generation._index/components/generation-config-restoration.tsx
 msgid "構成のURLを読み込めませんでした"
-msgstr ""
+msgstr "Impossible de charger l'URL de configuration."
 
 #: app/routes/($lang).ip._index/route.tsx
 msgid "プライバシーについて"
@@ -41044,7 +41044,7 @@ msgstr "Trois étoiles filantes avec une traînée tournant autour de l'anneau"
 
 #: app/routes/($lang).generation._index/components/generation-recipe-button.tsx
 msgid "開くと、3Dスタジオに同じシーン（人形・ポーズ・光源・カメラ）と生成設定（モデル・サイズ・Seedなど）が入ります。ログインしていない人も開けます"
-msgstr ""
+msgstr "En ouvrant ce lien, la même scène (poupées, pose, éclairage, caméra) et les mêmes paramètres de génération (modèle, taille, Seed, etc.) seront chargés dans le studio 3D. Il est accessible aux utilisateurs non connectés."
 
 #: app/routes/($lang)._main.new.image/components/post-form-item-bot-grading.tsx
 msgid "評価の内容"

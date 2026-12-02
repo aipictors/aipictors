@@ -6938,7 +6938,7 @@ msgstr "Цвет"
 
 #: app/routes/($lang).generation._index/components/generation-recipe-button.tsx
 msgid "この構成のURL"
-msgstr ""
+msgstr "URL рецепта"
 
 #: app/routes/($lang)._main.themes.proposals.new/route.tsx
 msgid "土"
@@ -10923,7 +10923,7 @@ msgstr "Не удалось скопировать."
 
 #: app/routes/($lang).generation._index/components/generation-recipe-button.tsx
 msgid "URLを発行できませんでした。少し待ってからお試しください"
-msgstr ""
+msgstr "Не удалось создать URL. Пожалуйста, подождите немного и повторите попытку."
 
 #. placeholder {0}: index + 1
 #: app/routes/($lang)._main.plus._index/components/plus-hero.tsx
@@ -12278,7 +12278,7 @@ msgstr "Пользовательское соглашение функции г�
 #: app/routes/($lang).generation_.studio/components/studio-page.tsx
 #: app/routes/($lang).generation._index/components/generation-config-restoration.tsx
 msgid "構成のURLから、生成設定を読み込みました"
-msgstr ""
+msgstr "Настройки генерации загружены из URL рецепта."
 
 #: app/routes/($lang)._main.posts.$post._index/components/recommend-button.tsx
 msgid "作品を推薦して、注目度をアップできます！Aipictors＋ユーザのみ対応しています"
@@ -12899,7 +12899,7 @@ msgstr "Очистить"
 
 #: app/routes/($lang).generation._index/components/generation-recipe-button.tsx
 msgid "構成のURL"
-msgstr ""
+msgstr "URL рецепта"
 
 #: app/components/works-index/reading-works-config.ts
 msgid "小説の題名でさがす"
@@ -18312,7 +18312,7 @@ msgstr "Персонажи и фон также добавлены в промп
 
 #: app/routes/($lang).generation._index/components/generation-recipe-button.tsx
 msgid "開くと、生成画面に同じ生成設定（モデル・プロンプト・サイズ・Seedなど）が入ります。ログインしていない人も開けます"
-msgstr ""
+msgstr "При открытии в экран генерации будут загружены те же настройки (модель, промпт, размер, Seed и т.д.). Ссылку могут открыть даже незарегистрированные пользователи."
 
 #: app/routes/($lang).generation._index/components/config-view/generation-config-noise.tsx
 msgid "SDXL 系のモデル（Illustrious・NoobAI など）で使えます"
@@ -19150,7 +19150,7 @@ msgstr "Привилегия рекламного места"
 
 #: app/routes/($lang).generation._index/components/generation-recipe-button.tsx
 msgid "プロンプトや使ったモデル・LoRAの名前も、URLを開いた人に見えます"
-msgstr ""
+msgstr "Промпт, а также названия использованных моделей и LoRA будут видны тем, кто откроет этот URL."
 
 #: app/routes/($lang).my._index/components/works-settings.tsx
 msgid "ブックマークが少ない順"
@@ -27109,7 +27109,7 @@ msgstr "ИИ-иллюстрации R18: {0}"
 
 #: app/routes/($lang).generation._index/components/generation-recipe-button.tsx
 msgid "この生成と同じ構成で開けるURLを発行します"
-msgstr ""
+msgstr "Создать URL для открытия генерации с теми же параметрами."
 
 #: app/routes/($lang).generation._index/utils/controlnet-methods.ts
 msgid "人の骨格（体・手・顔の向き）だけをまねる"
@@ -32806,7 +32806,7 @@ msgstr "Выберите до {PICKUP_LIMIT} работ, которые буду
 
 #: app/routes/($lang).generation_.studio/components/studio-page.tsx
 msgid "構成のURLから、シーンと生成設定を読み込みました"
-msgstr ""
+msgstr "Сцена и настройки генерации загружены из URL рецепта."
 
 #: app/components/home-footer.tsx
 msgctxt "Themes"
@@ -36523,7 +36523,7 @@ msgstr "Закон о коммерческих сделках"
 #: app/routes/($lang).generation_.studio/components/studio-page.tsx
 #: app/routes/($lang).generation._index/components/generation-config-restoration.tsx
 msgid "構成のURLを読み込めませんでした"
-msgstr ""
+msgstr "Не удалось загрузить URL рецепта."
 
 #: app/routes/($lang).ip._index/route.tsx
 msgid "プライバシーについて"
@@ -41042,7 +41042,7 @@ msgstr "Три падающие звезды, кружащие по кольцу
 
 #: app/routes/($lang).generation._index/components/generation-recipe-button.tsx
 msgid "開くと、3Dスタジオに同じシーン（人形・ポーズ・光源・カメラ）と生成設定（モデル・サイズ・Seedなど）が入ります。ログインしていない人も開けます"
-msgstr ""
+msgstr "При открытии в 3D-студию будут загружены та же сцена (куклы, поза, освещение, камера) и настройки генерации (модель, размер, Seed и т.д.). Ссылку могут открыть даже незарегистрированные пользователи."
 
 #: app/routes/($lang)._main.new.image/components/post-form-item-bot-grading.tsx
 msgid "評価の内容"
