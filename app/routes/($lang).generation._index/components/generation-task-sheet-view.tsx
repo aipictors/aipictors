@@ -178,6 +178,7 @@ export function GenerationTaskSheetView(props: Props) {
         sizeType: toTaskSizeType(task),
         width: task.width ?? null,
         height: task.height ?? null,
+        userCheckpointModelId: task.userCheckpointModelId ?? null,
       },
       sceneJson: scene?.sceneJson ?? null,
       imageUrl: task.thumbnailUrl ?? null,

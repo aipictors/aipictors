@@ -37,6 +37,7 @@ export function useCachedImageGenerationTask(id: string) {
         status
         completedAt
         isProtected
+        userCheckpointModelId
         completedAt
         rating
         model {

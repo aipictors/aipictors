@@ -155,6 +155,7 @@ import {
   fetchGenerationRecipe,
   isGenerationRecipeId,
 } from "~/routes/($lang).generation._index/utils/generation-recipe"
+import { fetchUserModel } from "~/lib/user-models/client"
 import {
   StudioDrawPanel,
   type StudioSection,
@@ -1613,6 +1614,26 @@ function StudioWorkspace() {
         null,
       )
       setRecipeScheduler(c.scheduler ?? null)
+      // みんなのモデル（チェックポイント）で作った構成はそのモデルを選ぶ。公式モデルの構成なら今の選択を外す
+      const checkpointId = c.userCheckpointModelId ?? null
+      if (checkpointId === null) {
+        if (userModelSelection.checkpoint) {
+          userModelSelection.clearCheckpoint({ restore: false })
+        }
+      } else {
+        try {
+          const model = await fetchUserModel(checkpointId)
+          if (model.kind === "CHECKPOINT" && model.status === "READY") {
+            userModelSelection.selectCheckpoint(model)
+          } else {
+            toast(t`構成で使われたモデルは、いまは生成に使えません`)
+          }
+        } catch {
+          toast(
+            t`構成で使われたモデルを読み込めませんでした。削除された可能性があります`,
+          )
+        }
+      }
       if (restored !== null) {
         const scene = restored
         update(() => scene)

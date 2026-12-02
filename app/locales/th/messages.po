@@ -11959,6 +11959,10 @@ msgstr "กำลังถือเครื่องราง"
 msgid " の特典です。"
 msgstr " เป็นสิทธิพิเศษ"
 
+#: app/routes/($lang).generation_.studio/components/studio-page.tsx
+msgid "構成で使われたモデルは、いまは生成に使えません"
+msgstr "โมเดลที่ใช้ในส่วนประกอบนี้ไม่สามารถใช้งานได้ในขณะนี้"
+
 #: app/components/genre-works/genre-new-works.tsx
 #: app/routes/($lang)._main.posts.$post._index/components/ai-evaluation-display.tsx
 #: app/routes/($lang)._main.posts.$post._index/components/work-related-list.tsx
@@ -35106,6 +35110,11 @@ msgstr "เปลี่ยนรูปภาพส่วนหัวสำหร
 #: app/routes/($lang).settings.discord/components/discord-link-page.tsx
 msgid "レベルを自動で反映"
 msgstr "อัปเดตเลเวลอัตโนมัติ"
+
+#: app/routes/($lang).generation_.studio/components/studio-page.tsx
+#: app/routes/($lang).generation._index/components/generation-config-restoration.tsx
+msgid "構成で使われたモデルを読み込めませんでした。削除された可能性があります"
+msgstr "ไม่สามารถโหลดโมเดลที่ใช้ในส่วนประกอบนี้ได้ อาจเป็นไปได้ว่าโมเดลถูกลบไปแล้ว"
 
 #: app/routes/($lang).generation._index/components/generation-seo-section.tsx
 msgid "生成に使えるモデル"

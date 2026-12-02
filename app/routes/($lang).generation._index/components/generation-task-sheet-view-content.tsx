@@ -668,6 +668,7 @@ export const GenerationImageResultSheetContentFragment = graphql(
     completedAt
     rating
     isProtected
+    userCheckpointModelId
     model {
       id
       name
@@ -705,6 +706,7 @@ export const GenerationImageResultSheetContentTaskFragment = graphql(
     completedAt
     rating
     isProtected
+    userCheckpointModelId
     model {
       id
       name

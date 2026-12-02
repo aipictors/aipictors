@@ -11,6 +11,8 @@ import { useGenerationContext } from "~/routes/($lang).generation._index/hooks/u
 import { useGenerationScheduler } from "~/routes/($lang).generation._index/hooks/use-generation-scheduler"
 import { toTaskSizeType } from "~/routes/($lang).generation._index/types/generation-size"
 import { workTagsToPrompt } from "~/routes/($lang).generation._index/utils/work-tags-to-prompt"
+import { fetchUserModel } from "~/lib/user-models/client"
+import { useUserModelSelection } from "~/routes/($lang).generation._index/hooks/use-user-model-selection"
 import {
   fetchGenerationRecipe,
   isGenerationRecipeId,
@@ -31,6 +33,8 @@ export function GenerationConfigRestoration(props: Props) {
   const context = useGenerationContext()
 
   const [, setScheduler] = useGenerationScheduler()
+
+  const userModelSelection = useUserModelSelection()
 
   const [searchParams, setSearchParams] = useSearchParams()
 
@@ -202,6 +206,26 @@ export function GenerationConfigRestoration(props: Props) {
     removeParams(["prompts", "negativeprompts"])
   }, [promptText])
 
+  /** 構成の URL のみんなのモデル（チェックポイント）を選ぶ。無ければ今の選択を外す（公式モデルで生成した構成のため） */
+  const applyRecipeCheckpoint = async (id: string | null) => {
+    if (id === null) {
+      if (userModelSelection.checkpoint) {
+        userModelSelection.clearCheckpoint({ restore: false })
+      }
+      return
+    }
+    try {
+      const model = await fetchUserModel(id)
+      if (model.kind === "CHECKPOINT" && model.status === "READY") {
+        userModelSelection.selectCheckpoint(model)
+        return
+      }
+    } catch {
+      // 読めないときは下で知らせる
+    }
+    toast(t`構成で使われたモデルを読み込めませんでした。削除された可能性があります`)
+  }
+
   /**
    * 構成の URL（/generation/recipe/:id → ?recipe=）から生成設定を読み込む（ログイン不要）
    */
@@ -235,6 +259,7 @@ export function GenerationConfigRestoration(props: Props) {
         null,
       )
       setScheduler(c.scheduler ?? null)
+      await applyRecipeCheckpoint(c.userCheckpointModelId ?? null)
       toast(t`構成のURLから、生成設定を読み込みました`, {
         position: "top-center",
       })

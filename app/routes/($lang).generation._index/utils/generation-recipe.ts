@@ -29,6 +29,8 @@ export const generationRecipeConfigSchema = object({
   sizeType: string(),
   width: optional(nullable(number())),
   height: optional(nullable(number())),
+  /** みんなのモデル（チェックポイント）で生成したとき、そのモデルの ID */
+  userCheckpointModelId: optional(nullable(string())),
 })
 
 export const generationRecipeSchema = object({

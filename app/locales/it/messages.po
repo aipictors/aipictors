@@ -11959,6 +11959,10 @@ msgstr "Tiene un amuleto"
 msgid " の特典です。"
 msgstr " Vantaggio."
 
+#: app/routes/($lang).generation_.studio/components/studio-page.tsx
+msgid "構成で使われたモデルは、いまは生成に使えません"
+msgstr "Il modello utilizzato nella configurazione non è attualmente disponibile per la generazione."
+
 #: app/components/genre-works/genre-new-works.tsx
 #: app/routes/($lang)._main.posts.$post._index/components/ai-evaluation-display.tsx
 #: app/routes/($lang)._main.posts.$post._index/components/work-related-list.tsx
@@ -35106,6 +35110,11 @@ msgstr "Cambia l'immagine di copertina R18"
 #: app/routes/($lang).settings.discord/components/discord-link-page.tsx
 msgid "レベルを自動で反映"
 msgstr "Aggiorna il livello automaticamente"
+
+#: app/routes/($lang).generation_.studio/components/studio-page.tsx
+#: app/routes/($lang).generation._index/components/generation-config-restoration.tsx
+msgid "構成で使われたモデルを読み込めませんでした。削除された可能性があります"
+msgstr "Impossibile caricare il modello utilizzato nella configurazione. Potrebbe essere stato eliminato."
 
 #: app/routes/($lang).generation._index/components/generation-seo-section.tsx
 msgid "生成に使えるモデル"

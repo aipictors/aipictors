@@ -2761,6 +2761,9 @@ type ImageGenerationResultNode implements Node {
   thumbnailUrl: String
   token: String
 
+  """みんなのモデル（チェックポイント）で生成したとき、そのモデルの ID（user/<id>.safetensors の <id>。構成の URL で同じモデルを選ぶのに使う）"""
+  userCheckpointModelId: String
+
   """アップスケールサイズ(x2, x4, x8)"""
   upscaleSize: Float
   vae: String
@@ -2977,6 +2980,9 @@ type ImageGenerationTaskNode implements Node {
   thumbnailToken: String
   thumbnailUrl: String
   token: String
+
+  """みんなのモデル（チェックポイント）で生成したとき、そのモデルの ID（user/<id>.safetensors の <id>。構成の URL で同じモデルを選ぶのに使う）"""
+  userCheckpointModelId: String
 
   """アップスケールサイズ(x2, x4, x8)"""
   upscaleSize: Float

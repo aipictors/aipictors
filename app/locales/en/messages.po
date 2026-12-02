@@ -11964,6 +11964,10 @@ msgstr "Holding an amulet"
 msgid " の特典です。"
 msgstr " perk."
 
+#: app/routes/($lang).generation_.studio/components/studio-page.tsx
+msgid "構成で使われたモデルは、いまは生成に使えません"
+msgstr "The model used in the configuration is currently unavailable for generation."
+
 #: app/components/genre-works/genre-new-works.tsx
 #: app/routes/($lang)._main.posts.$post._index/components/ai-evaluation-display.tsx
 #: app/routes/($lang)._main.posts.$post._index/components/work-related-list.tsx
@@ -35110,6 +35114,11 @@ msgstr "Change R18 header image"
 #: app/routes/($lang).settings.discord/components/discord-link-page.tsx
 msgid "レベルを自動で反映"
 msgstr "Level updates automatically"
+
+#: app/routes/($lang).generation_.studio/components/studio-page.tsx
+#: app/routes/($lang).generation._index/components/generation-config-restoration.tsx
+msgid "構成で使われたモデルを読み込めませんでした。削除された可能性があります"
+msgstr "Could not load the model used in the configuration. It may have been deleted."
 
 #: app/routes/($lang).generation._index/components/generation-seo-section.tsx
 msgid "生成に使えるモデル"
