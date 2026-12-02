@@ -21,6 +21,7 @@ import {
   XIcon,
 } from "lucide-react"
 import { useRef, useState } from "react"
+import { StudioPoseIcon } from "~/routes/($lang).generation_.studio/components/studio-pose-icon"
 import { Slider } from "~/components/ui/slider"
 import { Switch } from "~/components/ui/switch"
 import { cn } from "~/lib/utils"
@@ -37,6 +38,7 @@ import {
 
 export type StudioSection =
   | "character"
+  | "pose"
   | "object"
   | "scene"
   | "camera"
@@ -49,6 +51,7 @@ export const useStudioSectionItems = () => {
   const { t } = useLingui()
   const items: { id: StudioSection; label: string; icon: LucideIcon }[] = [
     { id: "character", label: t`キャラを追加`, icon: UserRoundIcon },
+    { id: "pose", label: t`ポーズ`, icon: StudioPoseIcon as LucideIcon },
     { id: "object", label: t`オブジェクトを追加`, icon: BoxIcon },
     { id: "scene", label: t`シーン・背景`, icon: MountainIcon },
     { id: "camera", label: t`カメラ`, icon: VideoIcon },

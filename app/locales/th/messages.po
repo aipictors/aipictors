@@ -6863,6 +6863,7 @@ msgstr "ต้องการจดจำแท็กของผลงานท
 #: app/routes/($lang).generation_.studio/components/studio-page.tsx
 #: app/routes/($lang).generation_.studio/components/studio-person-panel.tsx
 #: app/routes/($lang).generation_.studio/components/studio-scene-card.tsx
+#: app/routes/($lang).generation_.studio/components/studio-side-nav.tsx
 #: app/routes/($lang).generation._index/components/scene-3d/scene-3d-editor.tsx
 #: app/routes/($lang).generation._index/utils/controlnet-methods.ts
 msgid "ポーズ"
@@ -7995,6 +7996,7 @@ msgstr "ดาวน์โหลดบน App Store"
 
 #: app/routes/($lang).generation_.studio/components/studio-page.tsx
 #: app/routes/($lang).generation_.studio/components/studio-person-panel.tsx
+#: app/routes/($lang).generation_.studio/components/studio-pose-panel.tsx
 msgid "成人体型の人形に切り替えました"
 msgstr "เปลี่ยนเป็นหุ่นขนาดผู้ใหญ่แล้ว"
 
@@ -15556,6 +15558,10 @@ msgstr "{years, plural, other {{years} ปี}}"
 msgid "お知らせ"
 msgstr "ประกาศ"
 
+#: app/routes/($lang).generation_.studio/components/studio-page.tsx
+msgid "人物を用意しています…"
+msgstr "กำลังเตรียมตัวละคร..."
+
 #: app/routes/($lang).app.privacy/route.tsx
 msgid "プライバシー・ポリシー"
 msgstr "นโยบายความเป็นส่วนตัว"
@@ -20590,6 +20596,7 @@ msgid "いま人気の新着"
 msgstr "ผลงานมาใหม่ที่กำลังฮิต"
 
 #: app/routes/($lang).generation_.studio/components/studio-person-panel.tsx
+#: app/routes/($lang).generation_.studio/components/studio-pose-panel.tsx
 msgid "⇄ 役を入れ替え"
 msgstr "⇄ สลับบทบาท"
 
@@ -21753,6 +21760,10 @@ msgstr "จำนวนครั้งที่เล่น"
 msgctxt "Edited"
 msgid "編集"
 msgstr "แก้ไขแล้ว"
+
+#: app/routes/($lang).generation_.studio/components/studio-pose-panel.tsx
+msgid "誰のポーズ"
+msgstr "ท่าทางของใคร"
 
 #: app/components/works-index/reading-works-page.tsx
 msgid "R18 の作品を見る"
@@ -25931,6 +25942,10 @@ msgstr "ลงทะเบียนบัญชีธนาคารเรีย
 msgid "推しでフリーコインを受け取らない"
 msgstr "ไม่รับเหรียญฟรีจากการสนับสนุน"
 
+#: app/routes/($lang).generation_.studio/components/studio-pose-panel.tsx
+msgid "部位を選んで曲げる"
+msgstr "เลือกส่วนที่ต้องการและปรับมุม"
+
 #: app/routes/($lang)._main.help._index/components/help-sections.ts
 msgid "お断り・期限切れならコインは全額戻る"
 msgstr "ถูกปฏิเสธหรือเลยกำหนด? ได้รับเหรียญคืนเต็มจำนวน"
@@ -28542,6 +28557,10 @@ msgstr "ส่งคอมมิชชันเพื่อให้วาดร
 #: app/routes/($lang).requests.my-plans/route.tsx
 msgid "プランを保存しました"
 msgstr "บันทึกแพ็กเกจแล้ว"
+
+#: app/routes/($lang).generation_.studio/components/studio-pose-panel.tsx
+msgid "手の編集"
+msgstr "แก้ไขมือ"
 
 #: app/routes/($lang)._main.new.image/components/post-form-item-rating.tsx
 msgid "年齢制限（必須）"

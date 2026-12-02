@@ -6863,6 +6863,7 @@ msgstr "Bạn có muốn lưu các thẻ của tác phẩm đã xem chỉ trên 
 #: app/routes/($lang).generation_.studio/components/studio-page.tsx
 #: app/routes/($lang).generation_.studio/components/studio-person-panel.tsx
 #: app/routes/($lang).generation_.studio/components/studio-scene-card.tsx
+#: app/routes/($lang).generation_.studio/components/studio-side-nav.tsx
 #: app/routes/($lang).generation._index/components/scene-3d/scene-3d-editor.tsx
 #: app/routes/($lang).generation._index/utils/controlnet-methods.ts
 msgid "ポーズ"
@@ -7995,6 +7996,7 @@ msgstr "Tải về trên App Store"
 
 #: app/routes/($lang).generation_.studio/components/studio-page.tsx
 #: app/routes/($lang).generation_.studio/components/studio-person-panel.tsx
+#: app/routes/($lang).generation_.studio/components/studio-pose-panel.tsx
 msgid "成人体型の人形に切り替えました"
 msgstr "Đã chuyển sang búp bê kích thước người lớn"
 
@@ -15556,6 +15558,10 @@ msgstr "{years, plural, other {{years} năm}}"
 msgid "お知らせ"
 msgstr "Thông báo"
 
+#: app/routes/($lang).generation_.studio/components/studio-page.tsx
+msgid "人物を用意しています…"
+msgstr "Đang chuẩn bị nhân vật…"
+
 #: app/routes/($lang).app.privacy/route.tsx
 msgid "プライバシー・ポリシー"
 msgstr "Chính sách bảo mật"
@@ -20590,6 +20596,7 @@ msgid "いま人気の新着"
 msgstr "Thịnh hành mới nhất"
 
 #: app/routes/($lang).generation_.studio/components/studio-person-panel.tsx
+#: app/routes/($lang).generation_.studio/components/studio-pose-panel.tsx
 msgid "⇄ 役を入れ替え"
 msgstr "⇄ Hoán đổi vai trò"
 
@@ -21753,6 +21760,10 @@ msgstr "Số lượt chơi"
 msgctxt "Edited"
 msgid "編集"
 msgstr "Đã chỉnh sửa"
+
+#: app/routes/($lang).generation_.studio/components/studio-pose-panel.tsx
+msgid "誰のポーズ"
+msgstr "Tư thế của ai"
 
 #: app/components/works-index/reading-works-page.tsx
 msgid "R18 の作品を見る"
@@ -25931,6 +25942,10 @@ msgstr "Đăng ký tài khoản đã hoàn tất"
 msgid "推しでフリーコインを受け取らない"
 msgstr "Không nhận xu miễn phí từ ủng hộ"
 
+#: app/routes/($lang).generation_.studio/components/studio-pose-panel.tsx
+msgid "部位を選んで曲げる"
+msgstr "Chọn bộ phận để uốn cong"
+
 #: app/routes/($lang)._main.help._index/components/help-sections.ts
 msgid "お断り・期限切れならコインは全額戻る"
 msgstr "Hoàn toàn bộ xu nếu từ chối hoặc hết hạn"
@@ -28542,6 +28557,10 @@ msgstr "Yêu cầu vẽ"
 #: app/routes/($lang).requests.my-plans/route.tsx
 msgid "プランを保存しました"
 msgstr "Đã lưu gói"
+
+#: app/routes/($lang).generation_.studio/components/studio-pose-panel.tsx
+msgid "手の編集"
+msgstr "Chỉnh sửa bàn tay"
 
 #: app/routes/($lang)._main.new.image/components/post-form-item-rating.tsx
 msgid "年齢制限（必須）"

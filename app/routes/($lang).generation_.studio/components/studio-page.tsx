@@ -129,6 +129,7 @@ import { setJointRotationOn } from "~/routes/($lang).generation_.studio/utils/st
 import { StudioCameraControls } from "~/routes/($lang).generation_.studio/components/studio-camera-controls"
 import { StudioGuideMode } from "~/routes/($lang).generation_.studio/components/studio-guide-mode"
 import { StudioOnboarding } from "~/routes/($lang).generation_.studio/components/studio-onboarding"
+import { StudioPosePanel } from "~/routes/($lang).generation_.studio/components/studio-pose-panel"
 import { StudioPersonPanel } from "~/routes/($lang).generation_.studio/components/studio-person-panel"
 import { StudioRecentResults } from "~/routes/($lang).generation_.studio/components/studio-recent-results"
 import { GenerationTaskListView } from "~/routes/($lang).generation._index/components/task-view/generation-task-list-view"
@@ -174,6 +175,7 @@ import {
 import {
   createSceneFromPreset,
   findCharacterModel,
+  studioCharacterModels,
   findStudioObject,
   studioScenePresets,
 } from "~/routes/($lang).generation_.studio/utils/studio-catalog"
@@ -980,7 +982,10 @@ function StudioWorkspace() {
 
   // ---------- 素材を置く ----------
 
-  const addPerson = (characterId: StudioCharacterId) => {
+  const addPerson = (
+    characterId: StudioCharacterId,
+    options: { keepSheet?: boolean } = {},
+  ) => {
     if (peopleCount >= maxStudioPeople) {
       toast(t`人物は ${maxStudioPeople} 人まで置けます`)
       return
@@ -1017,7 +1022,7 @@ function StudioWorkspace() {
       ),
     )
     setTool("translate")
-    if (!isDesktop) setSheetHeight("collapsed")
+    if (!isDesktop && !options.keepSheet) setSheetHeight("collapsed")
   }
 
   const addObject = (objectId: string) => {
@@ -1595,7 +1600,11 @@ function StudioWorkspace() {
         controlNetModuleWithoutPreprocess,
         image,
         null,
-        findControlNet3dWeight("pose", context.config.modelType, fidelityValues.poseWeight),
+        findControlNet3dWeight(
+          "pose",
+          context.config.modelType,
+          fidelityValues.poseWeight,
+        ),
         fidelityValues.poseEnd,
       )
       // 骨格に奥行きを弱く添える（2 つ目の ControlNet。「ポーズだけ守る」では添えない）
@@ -1896,6 +1905,22 @@ function StudioWorkspace() {
   }, [isDesktop, scene.selectedId, sheetTab, section])
 
   // ---------- 画面 ----------
+
+  // 「ポーズ」を開いたとき、人物を選んでいなければ最初の人物を選ぶ（人物がいなければ 1 人追加する）
+  const isPoseOpen = isDesktop
+    ? section === "pose"
+    : sheetHeight !== "collapsed" && sheetTab === "pose"
+  const hasPoseTarget = selected?.kind === "person"
+  useEffect(() => {
+    if (!isPoseOpen || hasPoseTarget) return
+    const first = scene.layers.find((layer) => layer.kind === "person")
+    if (first) {
+      select(first.id)
+      return
+    }
+    addPerson(studioCharacterModels[0].id, { keepSheet: true })
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, [isPoseOpen, hasPoseTarget])
 
   const openDetail = () => {
     if (isDesktop) {
@@ -2676,6 +2701,7 @@ function StudioWorkspace() {
 
   const sectionTitles: Record<StudioSection, string> = {
     character: t`キャラを追加`,
+    pose: t`ポーズ`,
     object: t`オブジェクトを追加`,
     scene: t`シーン・背景`,
     camera: t`カメラ`,
@@ -2705,10 +2731,45 @@ function StudioWorkspace() {
     </div>
   )
 
+  const poseSectionPanel =
+    selected?.kind === "person" ? (
+      <StudioPosePanel
+        key={selected.id}
+        layer={selected}
+        people={scene.layers.filter(
+          (layer): layer is StudioPersonLayer => layer.kind === "person",
+        )}
+        objects={scene.layers.filter(
+          (layer): layer is StudioObjectLayer => layer.kind === "object",
+        )}
+        onSelectPerson={(id) => select(id)}
+        onChange={(updater, mergeKey) =>
+          changeLayer(
+            selected.id,
+            (layer) => (layer.kind === "person" ? updater(layer) : layer),
+            mergeKey,
+          )
+        }
+        onApplyPair={applyPair}
+        pair={
+          pairState === null
+            ? null
+            : { id: pairState.id, isSwapped: pairState.isSwapped }
+        }
+        onClearPair={clearPair}
+        onOpenBodyMap={openDetail}
+        onOpenHands={openHandsFromBar}
+      />
+    ) : (
+      <p className="text-muted-foreground text-xs">{t`人物を用意しています…`}</p>
+    )
+
   const sectionContent = (item: StudioSection) => {
     switch (item) {
       case "character":
         return assetPanel("person")
+      case "pose":
+        return poseSectionPanel
       case "object":
         return assetPanel("object")
       case "scene":

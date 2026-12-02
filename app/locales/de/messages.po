@@ -6862,6 +6862,7 @@ msgstr "Möchtest du die Tags der von dir angesehenen Werke nur auf diesem Gerä
 #: app/routes/($lang).generation_.studio/components/studio-page.tsx
 #: app/routes/($lang).generation_.studio/components/studio-person-panel.tsx
 #: app/routes/($lang).generation_.studio/components/studio-scene-card.tsx
+#: app/routes/($lang).generation_.studio/components/studio-side-nav.tsx
 #: app/routes/($lang).generation._index/components/scene-3d/scene-3d-editor.tsx
 #: app/routes/($lang).generation._index/utils/controlnet-methods.ts
 msgid "ポーズ"
@@ -7994,6 +7995,7 @@ msgstr "Im App Store herunterladen"
 
 #: app/routes/($lang).generation_.studio/components/studio-page.tsx
 #: app/routes/($lang).generation_.studio/components/studio-person-panel.tsx
+#: app/routes/($lang).generation_.studio/components/studio-pose-panel.tsx
 msgid "成人体型の人形に切り替えました"
 msgstr "Zu einer Puppe mit Erwachsenenmaßen gewechselt"
 
@@ -15554,6 +15556,10 @@ msgstr "{years, plural, one {{years} Jahr} other {{years} Jahre}}"
 msgid "お知らせ"
 msgstr "Ankündigungen"
 
+#: app/routes/($lang).generation_.studio/components/studio-page.tsx
+msgid "人物を用意しています…"
+msgstr "Person wird vorbereitet..."
+
 #: app/routes/($lang).app.privacy/route.tsx
 msgid "プライバシー・ポリシー"
 msgstr "Datenschutzerklärung"
@@ -20588,6 +20594,7 @@ msgid "いま人気の新着"
 msgstr "Beliebte neue Werke"
 
 #: app/routes/($lang).generation_.studio/components/studio-person-panel.tsx
+#: app/routes/($lang).generation_.studio/components/studio-pose-panel.tsx
 msgid "⇄ 役を入れ替え"
 msgstr "⇄ Rollen tauschen"
 
@@ -21751,6 +21758,10 @@ msgstr "Gespielt"
 msgctxt "Edited"
 msgid "編集"
 msgstr "Bearbeitet"
+
+#: app/routes/($lang).generation_.studio/components/studio-pose-panel.tsx
+msgid "誰のポーズ"
+msgstr "Wessen Pose"
 
 #: app/components/works-index/reading-works-page.tsx
 msgid "R18 の作品を見る"
@@ -25929,6 +25940,10 @@ msgstr "Dein Bankkonto ist eingerichtet"
 msgid "推しでフリーコインを受け取らない"
 msgstr "Keine Gratis-Münzen für Unterstützung erhalten"
 
+#: app/routes/($lang).generation_.studio/components/studio-pose-panel.tsx
+msgid "部位を選んで曲げる"
+msgstr "Teil auswählen und biegen"
+
 #: app/routes/($lang)._main.help._index/components/help-sections.ts
 msgid "お断り・期限切れならコインは全額戻る"
 msgstr "Abgelehnt oder abgelaufen? Münzen werden vollständig erstattet"
@@ -28540,6 +28555,10 @@ msgstr "Gib ein Werk in Auftrag"
 #: app/routes/($lang).requests.my-plans/route.tsx
 msgid "プランを保存しました"
 msgstr "Angebot gespeichert"
+
+#: app/routes/($lang).generation_.studio/components/studio-pose-panel.tsx
+msgid "手の編集"
+msgstr "Hand bearbeiten"
 
 #: app/routes/($lang)._main.new.image/components/post-form-item-rating.tsx
 msgid "年齢制限（必須）"

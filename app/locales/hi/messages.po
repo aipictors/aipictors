@@ -6862,6 +6862,7 @@ msgstr "क्या आप होम स्क्रीन पर \"आपक�
 #: app/routes/($lang).generation_.studio/components/studio-page.tsx
 #: app/routes/($lang).generation_.studio/components/studio-person-panel.tsx
 #: app/routes/($lang).generation_.studio/components/studio-scene-card.tsx
+#: app/routes/($lang).generation_.studio/components/studio-side-nav.tsx
 #: app/routes/($lang).generation._index/components/scene-3d/scene-3d-editor.tsx
 #: app/routes/($lang).generation._index/utils/controlnet-methods.ts
 msgid "ポーズ"
@@ -7994,6 +7995,7 @@ msgstr "App Store से डाउनलोड करें"
 
 #: app/routes/($lang).generation_.studio/components/studio-page.tsx
 #: app/routes/($lang).generation_.studio/components/studio-person-panel.tsx
+#: app/routes/($lang).generation_.studio/components/studio-pose-panel.tsx
 msgid "成人体型の人形に切り替えました"
 msgstr "वयस्क आकार की गुड़िया में स्विच किया गया"
 
@@ -15554,6 +15556,10 @@ msgstr "{years, plural, one {{years} साल} other {{years} साल}}"
 msgid "お知らせ"
 msgstr "घोषणाएँ"
 
+#: app/routes/($lang).generation_.studio/components/studio-page.tsx
+msgid "人物を用意しています…"
+msgstr "कैरेक्टर तैयार किया जा रहा है…"
+
 #: app/routes/($lang).app.privacy/route.tsx
 msgid "プライバシー・ポリシー"
 msgstr "प्राइवेसी पॉलिसी"
@@ -20588,6 +20594,7 @@ msgid "いま人気の新着"
 msgstr "ट्रेंडिंग नई कृतियाँ"
 
 #: app/routes/($lang).generation_.studio/components/studio-person-panel.tsx
+#: app/routes/($lang).generation_.studio/components/studio-pose-panel.tsx
 msgid "⇄ 役を入れ替え"
 msgstr "⇄ भूमिका बदलें"
 
@@ -21751,6 +21758,10 @@ msgstr "खेले गए"
 msgctxt "Edited"
 msgid "編集"
 msgstr "एडिट"
+
+#: app/routes/($lang).generation_.studio/components/studio-pose-panel.tsx
+msgid "誰のポーズ"
+msgstr "किसका पोज़"
 
 #: app/components/works-index/reading-works-page.tsx
 msgid "R18 の作品を見る"
@@ -25929,6 +25940,10 @@ msgstr "आपका बैंक अकाउंट तैयार है"
 msgid "推しでフリーコインを受け取らない"
 msgstr "सपोर्ट से फ़्री कॉइन प्राप्त न करें"
 
+#: app/routes/($lang).generation_.studio/components/studio-pose-panel.tsx
+msgid "部位を選んで曲げる"
+msgstr "पार्ट्स चुनें और मोड़ें"
+
 #: app/routes/($lang)._main.help._index/components/help-sections.ts
 msgid "お断り・期限切れならコインは全額戻る"
 msgstr "अस्वीकार या देरी? कॉइन पूरे रिफ़ंड होते हैं"
@@ -28540,6 +28555,10 @@ msgstr "जो बनवाना चाहते हैं, उसका कम
 #: app/routes/($lang).requests.my-plans/route.tsx
 msgid "プランを保存しました"
 msgstr "प्लान सेव किया गया"
+
+#: app/routes/($lang).generation_.studio/components/studio-pose-panel.tsx
+msgid "手の編集"
+msgstr "हाथ की एडिटिंग"
 
 #: app/routes/($lang)._main.new.image/components/post-form-item-rating.tsx
 msgid "年齢制限（必須）"

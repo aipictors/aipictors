@@ -4,7 +4,6 @@ import {
   MessageSquareIcon,
   XIcon,
   HandIcon,
-  PersonStandingIcon,
   Settings2Icon,
   EyeIcon,
   EyeOffIcon,
@@ -14,6 +13,7 @@ import {
   Trash2Icon,
 } from "lucide-react"
 import { cn } from "~/lib/utils"
+import { StudioPoseIcon } from "~/routes/($lang).generation_.studio/components/studio-pose-icon"
 import { StudioExpressionIcon } from "~/routes/($lang).generation_.studio/components/studio-expression-icon"
 import {
   findExpressionWord,
@@ -155,7 +155,9 @@ export function StudioFloatingToolbar(props: Props) {
             type="button"
             onClick={props.onToggleBubble}
             title={props.isBubbleHidden ? t`吹き出しを表示` : t`吹き出しを隠す`}
-            aria-label={props.isBubbleHidden ? t`吹き出しを表示` : t`吹き出しを隠す`}
+            aria-label={
+              props.isBubbleHidden ? t`吹き出しを表示` : t`吹き出しを隠す`
+            }
             aria-pressed={!props.isBubbleHidden}
             className={cn(button, !props.isBubbleHidden && "text-fuchsia-300")}
           >
@@ -251,7 +253,7 @@ function StudioMobileSelectionBar(props: Props) {
             aria-label={t`ポーズ`}
             className={button}
           >
-            <PersonStandingIcon className="size-5" />
+            <StudioPoseIcon className="size-5" />
           </button>
         )}
         {props.onOpenHands && (

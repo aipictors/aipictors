@@ -6863,6 +6863,7 @@ msgstr "見た作品のタグをこの端末の中だけに覚えて、ホーム
 #: app/routes/($lang).generation_.studio/components/studio-page.tsx
 #: app/routes/($lang).generation_.studio/components/studio-person-panel.tsx
 #: app/routes/($lang).generation_.studio/components/studio-scene-card.tsx
+#: app/routes/($lang).generation_.studio/components/studio-side-nav.tsx
 #: app/routes/($lang).generation._index/components/scene-3d/scene-3d-editor.tsx
 #: app/routes/($lang).generation._index/utils/controlnet-methods.ts
 msgid "ポーズ"
@@ -7995,6 +7996,7 @@ msgstr "App Storeからダウンロード"
 
 #: app/routes/($lang).generation_.studio/components/studio-page.tsx
 #: app/routes/($lang).generation_.studio/components/studio-person-panel.tsx
+#: app/routes/($lang).generation_.studio/components/studio-pose-panel.tsx
 msgid "成人体型の人形に切り替えました"
 msgstr "成人体型の人形に切り替えました"
 
@@ -15556,6 +15558,10 @@ msgstr "{years, plural, other {{years}年}}"
 msgid "お知らせ"
 msgstr "お知らせ"
 
+#: app/routes/($lang).generation_.studio/components/studio-page.tsx
+msgid "人物を用意しています…"
+msgstr "人物を用意しています…"
+
 #: app/routes/($lang).app.privacy/route.tsx
 msgid "プライバシー・ポリシー"
 msgstr "プライバシー・ポリシー"
@@ -20590,6 +20596,7 @@ msgid "いま人気の新着"
 msgstr "いま人気の新着"
 
 #: app/routes/($lang).generation_.studio/components/studio-person-panel.tsx
+#: app/routes/($lang).generation_.studio/components/studio-pose-panel.tsx
 msgid "⇄ 役を入れ替え"
 msgstr "⇄ 役を入れ替え"
 
@@ -21753,6 +21760,10 @@ msgstr "遊んだ回数"
 msgctxt "Edited"
 msgid "編集"
 msgstr "編集"
+
+#: app/routes/($lang).generation_.studio/components/studio-pose-panel.tsx
+msgid "誰のポーズ"
+msgstr "誰のポーズ"
 
 #: app/components/works-index/reading-works-page.tsx
 msgid "R18 の作品を見る"
@@ -25931,6 +25942,10 @@ msgstr "口座の登録は完了しています"
 msgid "推しでフリーコインを受け取らない"
 msgstr "推しでフリーコインを受け取らない"
 
+#: app/routes/($lang).generation_.studio/components/studio-pose-panel.tsx
+msgid "部位を選んで曲げる"
+msgstr "部位を選んで曲げる"
+
 #: app/routes/($lang)._main.help._index/components/help-sections.ts
 msgid "お断り・期限切れならコインは全額戻る"
 msgstr "お断り・期限切れならコインは全額戻る"
@@ -28542,6 +28557,10 @@ msgstr "描いてほしいを頼もう"
 #: app/routes/($lang).requests.my-plans/route.tsx
 msgid "プランを保存しました"
 msgstr "プランを保存しました"
+
+#: app/routes/($lang).generation_.studio/components/studio-pose-panel.tsx
+msgid "手の編集"
+msgstr "手の編集"
 
 #: app/routes/($lang)._main.new.image/components/post-form-item-rating.tsx
 msgid "年齢制限（必須）"

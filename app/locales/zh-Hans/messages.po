@@ -6862,6 +6862,7 @@ msgstr "是否要在本地设备上记忆你浏览过的作品标签，以便在
 #: app/routes/($lang).generation_.studio/components/studio-page.tsx
 #: app/routes/($lang).generation_.studio/components/studio-person-panel.tsx
 #: app/routes/($lang).generation_.studio/components/studio-scene-card.tsx
+#: app/routes/($lang).generation_.studio/components/studio-side-nav.tsx
 #: app/routes/($lang).generation._index/components/scene-3d/scene-3d-editor.tsx
 #: app/routes/($lang).generation._index/utils/controlnet-methods.ts
 msgid "ポーズ"
@@ -7994,6 +7995,7 @@ msgstr "前往App Store下载"
 
 #: app/routes/($lang).generation_.studio/components/studio-page.tsx
 #: app/routes/($lang).generation_.studio/components/studio-person-panel.tsx
+#: app/routes/($lang).generation_.studio/components/studio-pose-panel.tsx
 msgid "成人体型の人形に切り替えました"
 msgstr "已切换至成年体型人偶"
 
@@ -15554,6 +15556,10 @@ msgstr "{years, plural, other {{years} 年}}"
 msgid "お知らせ"
 msgstr "公告"
 
+#: app/routes/($lang).generation_.studio/components/studio-page.tsx
+msgid "人物を用意しています…"
+msgstr "正在准备角色……"
+
 #: app/routes/($lang).app.privacy/route.tsx
 msgid "プライバシー・ポリシー"
 msgstr "隐私政策"
@@ -20588,6 +20594,7 @@ msgid "いま人気の新着"
 msgstr "热门新作品"
 
 #: app/routes/($lang).generation_.studio/components/studio-person-panel.tsx
+#: app/routes/($lang).generation_.studio/components/studio-pose-panel.tsx
 msgid "⇄ 役を入れ替え"
 msgstr "⇄ 交换角色"
 
@@ -21751,6 +21758,10 @@ msgstr "游玩次数"
 msgctxt "Edited"
 msgid "編集"
 msgstr "编辑"
+
+#: app/routes/($lang).generation_.studio/components/studio-pose-panel.tsx
+msgid "誰のポーズ"
+msgstr "使用谁的姿势"
 
 #: app/components/works-index/reading-works-page.tsx
 msgid "R18 の作品を見る"
@@ -25929,6 +25940,10 @@ msgstr "银行账户已绑定"
 msgid "推しでフリーコインを受け取らない"
 msgstr "不接受来自应援的免费金币"
 
+#: app/routes/($lang).generation_.studio/components/studio-pose-panel.tsx
+msgid "部位を選んで曲げる"
+msgstr "选择部位进行弯曲"
+
 #: app/routes/($lang)._main.help._index/components/help-sections.ts
 msgid "お断り・期限切れならコインは全額戻る"
 msgstr "被拒绝或逾期？金币全额退还"
@@ -28540,6 +28555,10 @@ msgstr "约稿"
 #: app/routes/($lang).requests.my-plans/route.tsx
 msgid "プランを保存しました"
 msgstr "已保存方案"
+
+#: app/routes/($lang).generation_.studio/components/studio-pose-panel.tsx
+msgid "手の編集"
+msgstr "手部编辑"
 
 #: app/routes/($lang)._main.new.image/components/post-form-item-rating.tsx
 msgid "年齢制限（必須）"
