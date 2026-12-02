@@ -75,6 +75,7 @@ import {
 } from "~/routes/($lang)._main.new.image/utils/post-image-draft"
 import { createPostImageFormSchema } from "~/routes/($lang)._main.new.image/validations/post-image-form"
 import { preloadAutoMosaic } from "~/utils/auto-mosaic"
+import { useAttachGenerationRecipe } from "~/routes/($lang)._main.new.image/hooks/use-attach-generation-recipe"
 import { createMeta } from "~/utils/create-meta"
 import type { PNGInfo } from "~/utils/get-extract-info-from-png"
 import { getJstDate } from "~/utils/jst-date"
@@ -263,6 +264,19 @@ export default function NewImage() {
   })
 
   const isPostingRef = useRef(false)
+
+  // 生成履歴から投稿したら、その構成を作品に付ける（作品ページの「この構成で生成」）
+  useAttachGenerationRecipe({
+    uploadedWorkId: state.uploadedWorkId,
+    isGenerationParamsPublic: inputState.generationParamAccessType === "PUBLIC",
+    generationNanoids: [
+      ...state.items.flatMap((item) =>
+        item.generationNanoid ? [item.generationNanoid] : [],
+      ),
+      ...generationNanoids,
+    ],
+    generationResults: viewerData?.viewer?.imageGenerationResults,
+  })
 
   const { data: pickup } = useUserModelPickup()
 

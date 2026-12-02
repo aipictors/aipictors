@@ -1,6 +1,9 @@
 import type { I18n } from "@lingui/core"
 import { getStudioTaskScene } from "~/routes/($lang).generation_.studio/utils/studio-scene-store"
-import type { GenerationRecipe } from "~/routes/($lang).generation._index/utils/generation-recipe"
+import {
+  buildGenerationRecipe,
+  type GenerationRecipe,
+} from "~/routes/($lang).generation._index/utils/generation-recipe"
 import { msg } from "@lingui/core/macro"
 import { toLocalizedErrorMessage } from "~/utils/localized-error-message"
 import { useLingui } from "@lingui/react/macro"
@@ -160,29 +163,7 @@ export function GenerationTaskSheetView(props: Props) {
   const buildRecipe = async (): Promise<GenerationRecipe> => {
     const task = props.task
     const scene = task.nanoid ? await getStudioTaskScene(task.nanoid) : null
-    return {
-      v: 1,
-      kind: scene ? "studio" : "generation",
-      config: {
-        modelId: task.model.id,
-        modelType: task.model.type,
-        steps: task.steps,
-        sampler: task.sampler,
-        scheduler: task.scheduler ?? null,
-        scale: task.scale,
-        vae: task.vae?.replace(".ckpt", "").replace(".safetensors", "") ?? "",
-        clipSkip: task.clipSkip,
-        prompt: task.prompt,
-        negativePrompt: task.negativePrompt,
-        seed: task.seed,
-        sizeType: toTaskSizeType(task),
-        width: task.width ?? null,
-        height: task.height ?? null,
-        userCheckpointModelId: task.userCheckpointModelId ?? null,
-      },
-      sceneJson: scene?.sceneJson ?? null,
-      imageUrl: task.thumbnailUrl ?? null,
-    }
+    return buildGenerationRecipe(task, scene)
   }
 
   const onReroll = () => {

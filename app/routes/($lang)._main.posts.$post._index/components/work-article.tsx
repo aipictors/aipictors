@@ -1,4 +1,5 @@
 import { useLingui } from "@lingui/react/macro"
+import { WorkGenerationRecipeButton } from "~/routes/($lang)._main.posts.$post._index/components/work-generation-recipe-button"
 import { useQuery } from "@apollo/client/index"
 import { type FragmentOf, graphql } from "gql.tada"
 import { Heart, ShieldAlert, ShoppingCartIcon } from "lucide-react"
@@ -266,6 +267,10 @@ export function WorkArticle(props: Props) {
             {tl`参照生成する`}
           </Button>
         </Link>
+        {/* 生成履歴から投稿した作品は、その構成（3D スタジオのシーンを含む）で開ける。生成情報を公開している作品だけ */}
+        {props.work.promptAccessType !== "PRIVATE" && (
+          <WorkGenerationRecipeButton workId={props.work.id} />
+        )}
         <h1 className="break-words font-bold text-xl leading-snug tracking-tight md:text-2xl">
           {displayTitle}
         </h1>

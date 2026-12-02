@@ -13,13 +13,25 @@ import {
 /**
  * 生成の構成の URL
  * GET  /api/generation-recipes?id=xxx → 中身（ログイン不要）
- * POST /api/generation-recipes { recipe, sourceNanoid } → { id }（ログインが必要）
+ * GET  /api/generation-recipes?workId=123 → 作品に付いている構成の { id, kind }（ログイン不要）
+ * POST /api/generation-recipes { recipe, sourceNanoid, workId? } → { id }（ログインが必要。workId は自分の作品だけ）
  */
 const apiBase = (context: LoaderFunctionArgs["context"]) =>
   getServerEnvValue(context, "AIPICTORS_API_BASE_URL") ??
   "https://backend.aipictors.com"
 
 export async function loader({ request, context }: LoaderFunctionArgs) {
+  const workId = new URL(request.url).searchParams.get("workId")
+  if (workId !== null) {
+    if (!isWorkId(workId)) {
+      return toJsonResponse({ error: null, data: null }, 200)
+    }
+    const response = await fetch(
+      `${apiBase(context)}/api/generation-recipes/by-work/${workId}`,
+    )
+    const json = await response.json()
+    return toJsonResponse(json as Record<string, unknown>, response.status)
+  }
   const id = new URL(request.url).searchParams.get("id")
   if (!isGenerationRecipeId(id)) {
     return toJsonResponse({ error: "Not found", data: null }, 404)
@@ -55,10 +67,26 @@ export async function action({ request, context }: ActionFunctionArgs) {
   const body = (await request.json().catch(() => null)) as {
     recipe?: unknown
     sourceNanoid?: unknown
+    workId?: unknown
   } | null
   const recipe = parseGenerationRecipe(body?.recipe ?? null)
   if (recipe === null) {
     return toJsonResponse({ error: "Invalid recipe", data: null }, 400)
+  }
+  // 作品に付けるのは、その作品の持ち主だけ
+  const workId = typeof body?.workId === "string" ? body.workId : null
+  if (workId !== null) {
+    const ownerId = isWorkId(workId)
+      ? await fetchWorkOwnerId({
+          graphqlEndpoint,
+          authorization,
+          wpUserId: request.headers.get("wp-user-id"),
+          workId,
+        })
+      : null
+    if (ownerId === null || ownerId !== viewer.userId) {
+      return toJsonResponse({ error: "Forbidden", data: null }, 403)
+    }
   }
   const internalToken =
     getServerEnvValue(context, "AIPICTORS_API_INTERNAL_TOKEN") ??
@@ -77,9 +105,42 @@ export async function action({ request, context }: ActionFunctionArgs) {
       kind: recipe.kind,
       sourceNanoid:
         typeof body?.sourceNanoid === "string" ? body.sourceNanoid : null,
+      workId,
       data: JSON.stringify(recipe),
     }),
   })
   const json = await response.json()
   return toJsonResponse(json as Record<string, unknown>, response.status)
+}
+
+const isWorkId = (value: string) => /^[0-9]{1,12}$/.test(value)
+
+const fetchWorkOwnerId = async (props: {
+  graphqlEndpoint: string
+  authorization: string
+  wpUserId: string | null
+  workId: string
+}) => {
+  try {
+    const response = await fetch(props.graphqlEndpoint, {
+      method: "POST",
+      headers: {
+        "content-type": "application/json",
+        authorization: props.authorization,
+        platform: "web",
+        ...(props.wpUserId ? { "wp-user-id": props.wpUserId } : {}),
+      },
+      body: JSON.stringify({
+        query: "query GenerationRecipeWorkOwner($id: ID!) { work(id: $id) { id user { id } } }",
+        variables: { id: props.workId },
+      }),
+    })
+    if (!response.ok) return null
+    const json = (await response.json()) as {
+      data?: { work?: { user?: { id?: string | null } | null } | null }
+    }
+    return json.data?.work?.user?.id ?? null
+  } catch {
+    return null
+  }
 }

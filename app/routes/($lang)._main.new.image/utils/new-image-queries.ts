@@ -77,6 +77,10 @@ export const ViewerQuery = graphql(
         upscaleSize
         imageUrl
         thumbnailUrl
+        width
+        height
+        scheduler
+        userCheckpointModelId
       }
     }
     aiModels(offset: 0, limit: 300, where: {}) {

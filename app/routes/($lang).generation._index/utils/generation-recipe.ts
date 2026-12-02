@@ -1,4 +1,5 @@
 import { parse as parseValibot, safeParse } from "valibot"
+import { toTaskSizeType } from "~/routes/($lang).generation._index/types/generation-size"
 import {
   literal,
   nullable,
@@ -69,4 +70,73 @@ export const fetchGenerationRecipe = async (id: string) => {
     data?: { kind: string; data: unknown } | null
   }
   return parseGenerationRecipe(json.data?.data ?? null)
+}
+
+/** 構成を作るのに使う生成履歴の値（生成画面の履歴と投稿画面の生成結果のどちらからでも作れる形） */
+export type GenerationRecipeSource = {
+  model: { id: string; type: string }
+  steps: number
+  sampler: string
+  scheduler?: string | null
+  scale: number
+  vae?: string | null
+  clipSkip: number
+  prompt: string
+  negativePrompt: string
+  seed: number
+  sizeType: string
+  width?: number | null
+  height?: number | null
+  userCheckpointModelId?: string | null
+  thumbnailUrl?: string | null
+}
+
+/**
+ * 生成履歴の値から構成の中身を作る。3D スタジオで作ったときはそのシーン（このブラウザに残っていれば）も入れる
+ */
+export const buildGenerationRecipe = (
+  task: GenerationRecipeSource,
+  scene: { sceneJson: string } | null,
+): GenerationRecipe => ({
+  v: 1,
+  kind: scene ? "studio" : "generation",
+  config: {
+    modelId: task.model.id,
+    modelType: task.model.type,
+    steps: task.steps,
+    sampler: task.sampler,
+    scheduler: task.scheduler ?? null,
+    scale: task.scale,
+    vae: task.vae?.replace(".ckpt", "").replace(".safetensors", "") ?? "",
+    clipSkip: task.clipSkip,
+    prompt: task.prompt,
+    negativePrompt: task.negativePrompt,
+    seed: task.seed,
+    sizeType: toTaskSizeType(task),
+    width: task.width ?? null,
+    height: task.height ?? null,
+    userCheckpointModelId: task.userCheckpointModelId ?? null,
+  },
+  sceneJson: scene?.sceneJson ?? null,
+  imageUrl: task.thumbnailUrl ?? null,
+})
+
+/** 作品に付いている構成（作品ページの「この構成で生成」）。無ければ null */
+export const fetchWorkGenerationRecipe = async (
+  workId: string,
+): Promise<{ id: string; kind: GenerationRecipe["kind"] } | null> => {
+  try {
+    const response = await fetch(
+      `/api/generation-recipes?workId=${encodeURIComponent(workId)}`,
+    )
+    if (!response.ok) return null
+    const json = (await response.json()) as {
+      data?: { id?: unknown; kind?: unknown } | null
+    }
+    const id = typeof json.data?.id === "string" ? json.data.id : null
+    if (!isGenerationRecipeId(id)) return null
+    return { id, kind: json.data?.kind === "studio" ? "studio" : "generation" }
+  } catch {
+    return null
+  }
 }
