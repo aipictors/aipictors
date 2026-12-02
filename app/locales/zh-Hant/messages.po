@@ -517,6 +517,10 @@ msgstr "進階金幣條款與政策"
 msgid "AI評価を作成中です"
 msgstr "正在建立 AI 評分"
 
+#: app/routes/($lang).settings.profile/components/frame-rarity-filter.tsx
+msgid "レアリティ"
+msgstr "稀有度"
+
 #: app/routes/($lang).events/components/user-event-editor-page.tsx
 msgid "イベントが見つかりません"
 msgstr "找不到活動"
@@ -2770,6 +2774,7 @@ msgstr "通行證到期日"
 #: app/routes/($lang).settings.advertisements/_components/setting-advertisements-form.tsx
 #: app/routes/($lang).settings.points/components/coin-history-tab.tsx
 #: app/routes/($lang).settings.profile/components/avatar-frame-studio.tsx
+#: app/routes/($lang).settings.profile/components/frame-rarity-filter.tsx
 #: app/routes/($lang).settings.sticker/components/my-stickers-list.tsx
 #: app/utils/user-avatar-frame.ts
 msgid "すべて"
@@ -41246,6 +41251,10 @@ msgstr "帥氣度"
 msgctxt "Sort order"
 msgid "並び順"
 msgstr "排序方式"
+
+#: app/routes/($lang).settings.profile/components/frame-rarity-filter.tsx
+msgid "レアリティで絞り込む"
+msgstr "以稀有度篩選"
 
 #: app/routes/($lang).settings.push-notification/route.tsx
 msgid "AndroidはChromeで使えます。iPhone・iPadのブラウザには対応していません。"

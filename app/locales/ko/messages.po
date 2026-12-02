@@ -517,6 +517,10 @@ msgstr "프리미엄 코인 약관 · 정책"
 msgid "AI評価を作成中です"
 msgstr "AI 평가를 작성 중이에요"
 
+#: app/routes/($lang).settings.profile/components/frame-rarity-filter.tsx
+msgid "レアリティ"
+msgstr "희귀도"
+
 #: app/routes/($lang).events/components/user-event-editor-page.tsx
 msgid "イベントが見つかりません"
 msgstr "이벤트를 찾을 수 없어요"
@@ -2770,6 +2774,7 @@ msgstr "패스 종료일"
 #: app/routes/($lang).settings.advertisements/_components/setting-advertisements-form.tsx
 #: app/routes/($lang).settings.points/components/coin-history-tab.tsx
 #: app/routes/($lang).settings.profile/components/avatar-frame-studio.tsx
+#: app/routes/($lang).settings.profile/components/frame-rarity-filter.tsx
 #: app/routes/($lang).settings.sticker/components/my-stickers-list.tsx
 #: app/utils/user-avatar-frame.ts
 msgid "すべて"
@@ -41246,6 +41251,10 @@ msgstr "멋짐"
 msgctxt "Sort order"
 msgid "並び順"
 msgstr "정렬 순서"
+
+#: app/routes/($lang).settings.profile/components/frame-rarity-filter.tsx
+msgid "レアリティで絞り込む"
+msgstr "희귀도로 필터링"
 
 #: app/routes/($lang).settings.push-notification/route.tsx
 msgid "AndroidはChromeで使えます。iPhone・iPadのブラウザには対応していません。"

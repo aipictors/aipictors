@@ -523,6 +523,10 @@ msgstr "Premium Coin Policy"
 msgid "AI評価を作成中です"
 msgstr "Creating AI review"
 
+#: app/routes/($lang).settings.profile/components/frame-rarity-filter.tsx
+msgid "レアリティ"
+msgstr "Rarity"
+
 #: app/routes/($lang).events/components/user-event-editor-page.tsx
 msgid "イベントが見つかりません"
 msgstr "Event not found"
@@ -2776,6 +2780,7 @@ msgstr "Pass ends"
 #: app/routes/($lang).settings.advertisements/_components/setting-advertisements-form.tsx
 #: app/routes/($lang).settings.points/components/coin-history-tab.tsx
 #: app/routes/($lang).settings.profile/components/avatar-frame-studio.tsx
+#: app/routes/($lang).settings.profile/components/frame-rarity-filter.tsx
 #: app/routes/($lang).settings.sticker/components/my-stickers-list.tsx
 #: app/utils/user-avatar-frame.ts
 msgid "すべて"
@@ -41252,6 +41257,10 @@ msgstr "Coolness"
 msgctxt "Sort order"
 msgid "並び順"
 msgstr "Sort order"
+
+#: app/routes/($lang).settings.profile/components/frame-rarity-filter.tsx
+msgid "レアリティで絞り込む"
+msgstr "Filter by rarity"
 
 #: app/routes/($lang).settings.push-notification/route.tsx
 msgid "AndroidはChromeで使えます。iPhone・iPadのブラウザには対応していません。"

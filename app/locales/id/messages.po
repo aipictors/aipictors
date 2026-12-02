@@ -517,6 +517,10 @@ msgstr "Kebijakan Koin Premium"
 msgid "AI評価を作成中です"
 msgstr "Sedang membuat penilaian AI"
 
+#: app/routes/($lang).settings.profile/components/frame-rarity-filter.tsx
+msgid "レアリティ"
+msgstr "Kelangkaan"
+
 #: app/routes/($lang).events/components/user-event-editor-page.tsx
 msgid "イベントが見つかりません"
 msgstr "Event tidak ditemukan"
@@ -2770,6 +2774,7 @@ msgstr "Batas waktu pas"
 #: app/routes/($lang).settings.advertisements/_components/setting-advertisements-form.tsx
 #: app/routes/($lang).settings.points/components/coin-history-tab.tsx
 #: app/routes/($lang).settings.profile/components/avatar-frame-studio.tsx
+#: app/routes/($lang).settings.profile/components/frame-rarity-filter.tsx
 #: app/routes/($lang).settings.sticker/components/my-stickers-list.tsx
 #: app/utils/user-avatar-frame.ts
 msgid "すべて"
@@ -41248,6 +41253,10 @@ msgstr "Keren"
 msgctxt "Sort order"
 msgid "並び順"
 msgstr "Urutan"
+
+#: app/routes/($lang).settings.profile/components/frame-rarity-filter.tsx
+msgid "レアリティで絞り込む"
+msgstr "Filter berdasarkan kelangkaan"
 
 #: app/routes/($lang).settings.push-notification/route.tsx
 msgid "AndroidはChromeで使えます。iPhone・iPadのブラウザには対応していません。"

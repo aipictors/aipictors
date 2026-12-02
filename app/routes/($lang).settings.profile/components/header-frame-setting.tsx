@@ -1,19 +1,23 @@
-import { useLingui } from "@lingui/react/macro"
 import { useMutation, useQuery } from "@apollo/client/index"
+import { useLingui } from "@lingui/react/macro"
 import { CheckIcon, Loader2Icon, LockIcon, SparklesIcon } from "lucide-react"
 import { useEffect, useMemo, useState } from "react"
 import { toast } from "sonner"
 import { RarityBadge } from "~/components/gacha/admin-gacha-parts"
-import { gachaRarityRank } from "~/components/gacha/gacha-direction"
+import {
+  type GachaRarity,
+  gachaRarityRank,
+} from "~/components/gacha/gacha-direction"
+import { toGachaPrizeName } from "~/components/gacha/gacha-prize-text"
 import { GACHA_PRIZES, type GachaPrize } from "~/components/gacha/gacha-prizes"
 import { Button } from "~/components/ui/button"
 import { Link } from "~/lib/app/locale-router"
-import { toGachaPrizeName } from "~/components/gacha/gacha-prize-text"
 import { cn } from "~/lib/utils"
 import {
   selectGachaHeaderFrameMutation,
   viewerGachaQuery,
 } from "~/routes/($lang)._main.gacha._index/components/special-gacha-queries"
+import { FrameRarityFilter } from "~/routes/($lang).settings.profile/components/frame-rarity-filter"
 
 const HEADER_FRAMES = GACHA_PRIZES.filter(
   (prize) => prize.kind === "HEADER_FRAME",
@@ -43,6 +47,8 @@ export function HeaderFrameSetting(props: Props) {
     undefined,
   )
 
+  const [rarity, setRarity] = useState<GachaRarity | null>(null)
+
   const state = data?.viewerGacha ?? null
   const selectedSlug = state?.selectedHeaderFrameSlug ?? null
 
@@ -54,6 +60,8 @@ export function HeaderFrameSetting(props: Props) {
     const ids = new Set(state?.ownedPrizes.map((item) => item.prizeId) ?? [])
     return HEADER_FRAMES.filter((prize) => ids.has(prize.id))
   }, [state])
+  const visibleOwned =
+    rarity === null ? owned : owned.filter((prize) => prize.rarity === rarity)
 
   const apply = async (slug: string | null) => {
     if (slug === selectedSlug || isSelecting) return
@@ -79,7 +87,7 @@ export function HeaderFrameSetting(props: Props) {
         error instanceof Error && error.message
           ? error.message
           : t({
-              message: `変更できませんでした`,
+              message: "変更できませんでした",
               context: "Couldn't change the frame",
             }),
       )
@@ -139,25 +147,34 @@ export function HeaderFrameSetting(props: Props) {
 
   return (
     <div className="space-y-3">
+      {owned.length >= 2 && (
+        <FrameRarityFilter
+          rarities={owned.map((prize) => prize.rarity)}
+          value={rarity}
+          onChange={setRarity}
+        />
+      )}
       <div className="grid grid-cols-2 gap-3 sm:grid-cols-3">
-        <FrameOption
-          isSelected={selectedSlug === null}
-          isPending={pendingSlug === null}
-          disabled={isSelecting}
-          label={t`枠なし`}
-          onSelect={() => void apply(null)}
-        >
-          <div className="relative aspect-[3/1] overflow-hidden rounded-lg bg-muted">
-            {props.headerImageSrc && (
-              <img
-                src={props.headerImageSrc}
-                alt=""
-                className="absolute inset-0 size-full object-cover"
-              />
-            )}
-          </div>
-        </FrameOption>
-        {owned.map((prize) => (
+        {rarity === null && (
+          <FrameOption
+            isSelected={selectedSlug === null}
+            isPending={pendingSlug === null}
+            disabled={isSelecting}
+            label={t`枠なし`}
+            onSelect={() => void apply(null)}
+          >
+            <div className="relative aspect-[3/1] overflow-hidden rounded-lg bg-muted">
+              {props.headerImageSrc && (
+                <img
+                  src={props.headerImageSrc}
+                  alt=""
+                  className="absolute inset-0 size-full object-cover"
+                />
+              )}
+            </div>
+          </FrameOption>
+        )}
+        {visibleOwned.map((prize) => (
           <FrameOption
             key={prize.id}
             isSelected={selectedSlug === prize.slug}

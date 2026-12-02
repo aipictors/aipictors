@@ -1,6 +1,5 @@
-import { useLingui } from "@lingui/react/macro"
 import { useMutation } from "@apollo/client/index"
-import { Link } from "~/lib/app/locale-router"
+import { useLingui } from "@lingui/react/macro"
 import { graphql } from "gql.tada"
 import {
   Check,
@@ -13,6 +12,8 @@ import {
 } from "lucide-react"
 import { useMemo, useState } from "react"
 import { toast } from "sonner"
+import type { GachaRarity } from "~/components/gacha/gacha-direction"
+import { GACHA_PRIZES } from "~/components/gacha/gacha-prizes"
 import { PremiumCoinIcon } from "~/components/premium-coin-icon"
 import { Button } from "~/components/ui/button"
 import {
@@ -24,7 +25,9 @@ import {
 } from "~/components/ui/dialog"
 import { UserAvatarWithFrame } from "~/components/user/user-avatar-with-frame"
 import { useCoinBalance } from "~/hooks/use-coin-balance"
+import { Link } from "~/lib/app/locale-router"
 import { cn } from "~/lib/utils"
+import { FrameRarityFilter } from "~/routes/($lang).settings.profile/components/frame-rarity-filter"
 import { trackGrowthEvent } from "~/utils/track-growth-event"
 import {
   filterUserAvatarFrames,
@@ -39,6 +42,14 @@ import {
   type UserAvatarFramePassType,
   type UserAvatarFramePresentation,
 } from "~/utils/user-avatar-frame"
+
+/** ガチャのアイコン枠の slug → レアリティ（ガチャ以外の枠にはレアリティがない） */
+const GACHA_ICON_FRAME_RARITY = new Map<string, GachaRarity>(
+  GACHA_PRIZES.filter((prize) => prize.kind === "ICON_FRAME").map((prize) => [
+    prize.slug,
+    prize.rarity,
+  ]),
+)
 
 type AvatarFrameItem = UserAvatarFramePresentation & {
   id: string
@@ -121,6 +132,8 @@ function StudioBody(props: Props & { onClose: () => void }) {
   )
   const [kind, setKind] = useState<UserAvatarFrameKindFilter>("ALL")
   const [category, setCategory] = useState<UserAvatarFrameCategory>("all")
+  // ガチャの枠だけをレアリティで絞る（null: 絞らない）
+  const [rarity, setRarity] = useState<GachaRarity | null>(null)
   const [isDarkPreview, setIsDarkPreview] = useState(false)
   const [isConfirming, setIsConfirming] = useState(false)
   const [localOwnedIds, setLocalOwnedIds] = useState<string[]>([])
@@ -160,31 +173,37 @@ function StudioBody(props: Props & { onClose: () => void }) {
       }),
     [props.frames, kind, props.currentPassType, ownedFrameIds],
   )
+  const gachaRarities = kindFiltered.flatMap((frame) => {
+    const value = GACHA_ICON_FRAME_RARITY.get(frame.slug)
+    return value ? [value] : []
+  })
   const visibleFrames =
-    category === "all"
-      ? kindFiltered
-      : kindFiltered.filter(
-          (frame) => toUserAvatarFrameCategory(frame.slug) === category,
+    rarity !== null
+      ? kindFiltered.filter(
+          (frame) => GACHA_ICON_FRAME_RARITY.get(frame.slug) === rarity,
         )
+      : category === "all"
+        ? kindFiltered
+        : kindFiltered.filter(
+            (frame) => toUserAvatarFrameCategory(frame.slug) === category,
+          )
   // 「すべて」では、スペシャル・プラン限定の枠を先頭にまとめて見出しを付ける
-  const specialFrames =
-    category === "all"
-      ? visibleFrames.filter((frame) => isSpecialUserAvatarFrame(frame.slug))
-      : []
-  const planFrames =
-    category === "all"
-      ? visibleFrames.filter((frame) =>
-          isPlanExclusiveUserAvatarFrame(frame.slug),
-        )
-      : []
-  const otherFrames =
-    category === "all"
-      ? visibleFrames.filter(
-          (frame) =>
-            !isPlanExclusiveUserAvatarFrame(frame.slug) &&
-            !isSpecialUserAvatarFrame(frame.slug),
-        )
-      : visibleFrames
+  const isGrouped = category === "all" && rarity === null
+  const specialFrames = isGrouped
+    ? visibleFrames.filter((frame) => isSpecialUserAvatarFrame(frame.slug))
+    : []
+  const planFrames = isGrouped
+    ? visibleFrames.filter((frame) =>
+        isPlanExclusiveUserAvatarFrame(frame.slug),
+      )
+    : []
+  const otherFrames = isGrouped
+    ? visibleFrames.filter(
+        (frame) =>
+          !isPlanExclusiveUserAvatarFrame(frame.slug) &&
+          !isSpecialUserAvatarFrame(frame.slug),
+      )
+    : visibleFrames
   const requiredPlanLabel = toUserAvatarFramePassLabel(
     previewFrame?.requiredPassType as UserAvatarFramePassType,
   )
@@ -343,6 +362,7 @@ function StudioBody(props: Props & { onClose: () => void }) {
                 onClick={() => {
                   setKind(item.key)
                   setCategory("all")
+                  setRarity(null)
                 }}
                 className={cn(
                   "h-9 rounded-md text-sm transition-colors",
@@ -356,7 +376,7 @@ function StudioBody(props: Props & { onClose: () => void }) {
             ))}
           </div>
           <div
-            className="-mx-1 flex gap-1 overflow-x-auto px-1"
+            className="-mx-1 flex gap-1 overflow-x-auto px-1 sm:flex-wrap sm:overflow-visible"
             role="group"
             aria-label={tl`枠の分類`}
           >
@@ -364,11 +384,14 @@ function StudioBody(props: Props & { onClose: () => void }) {
               <button
                 key={item.key}
                 type="button"
-                aria-pressed={category === item.key}
-                onClick={() => setCategory(item.key)}
+                aria-pressed={category === item.key && rarity === null}
+                onClick={() => {
+                  setCategory(item.key)
+                  setRarity(null)
+                }}
                 className={cn(
                   "h-8 shrink-0 rounded-full px-3 text-xs transition-colors",
-                  category === item.key
+                  category === item.key && rarity === null
                     ? "bg-foreground font-medium text-background"
                     : "text-muted-foreground hover:bg-muted",
                 )}
@@ -377,6 +400,17 @@ function StudioBody(props: Props & { onClose: () => void }) {
               </button>
             ))}
           </div>
+          {/* ガチャの枠を持っているときだけ。ガチャ以外の枠にはレアリティがない */}
+          {gachaRarities.length > 0 && (
+            <FrameRarityFilter
+              rarities={gachaRarities}
+              value={rarity}
+              onChange={(value) => {
+                setRarity(value)
+                setCategory("all")
+              }}
+            />
+          )}
         </div>
 
         <div className="min-h-0 flex-1 overflow-y-auto overscroll-contain p-3">
@@ -451,22 +485,20 @@ function StudioBody(props: Props & { onClose: () => void }) {
             </section>
           )}
           <div className="grid grid-cols-3 gap-2 sm:grid-cols-4 lg:grid-cols-5">
-            {kind !== "COIN" &&
-              kind !== "SUBSCRIPTION" &&
-              category === "all" && (
-                <FrameTile
-                  isApplied={props.appliedFrameId === null}
-                  isPreview={previewId === null}
-                  label={tl`枠なし`}
-                  onSelect={() => selectPreview(null)}
-                >
-                  <UserAvatarWithFrame
-                    alt=""
-                    sizeClassName="size-14"
-                    src={props.iconUrl}
-                  />
-                </FrameTile>
-              )}
+            {kind !== "COIN" && kind !== "SUBSCRIPTION" && isGrouped && (
+              <FrameTile
+                isApplied={props.appliedFrameId === null}
+                isPreview={previewId === null}
+                label={tl`枠なし`}
+                onSelect={() => selectPreview(null)}
+              >
+                <UserAvatarWithFrame
+                  alt=""
+                  sizeClassName="size-14"
+                  src={props.iconUrl}
+                />
+              </FrameTile>
+            )}
             {otherFrames.map((frame) => (
               <FrameTile
                 key={frame.id}
@@ -486,13 +518,14 @@ function StudioBody(props: Props & { onClose: () => void }) {
               </FrameTile>
             ))}
           </div>
-          {visibleFrames.length === 0 && kind !== "ALL" && (
-            <p className="py-12 text-center text-muted-foreground text-sm">
-              {kind === "OWNED"
-                ? tl`使える枠はまだありません。気になる枠を押すと試着できます`
-                : tl`該当する枠はありません`}
-            </p>
-          )}
+          {visibleFrames.length === 0 &&
+            (kind !== "ALL" || rarity !== null) && (
+              <p className="py-12 text-center text-muted-foreground text-sm">
+                {kind === "OWNED"
+                  ? tl`使える枠はまだありません。気になる枠を押すと試着できます`
+                  : tl`該当する枠はありません`}
+              </p>
+            )}
           {/* ガチャ限定の枠への入口（一覧の最後に 1 行だけ） */}
           {kind === "ALL" && (
             <Link
@@ -614,6 +647,11 @@ function FrameBadge(props: {
 }) {
   const { t } = useLingui()
   const access = toUserAvatarFrameAccess(props.frame, props)
+  const gachaRarity = GACHA_ICON_FRAME_RARITY.get(props.frame.slug)
+
+  if (gachaRarity) {
+    return <span className="font-bold text-foreground">{gachaRarity}</span>
+  }
 
   if (typeof props.frame.priceCoins === "number") {
     return access === "AVAILABLE" ? (
