@@ -198,7 +198,9 @@ import {
   toCompositeOperation,
 } from "~/routes/($lang).generation_.studio/utils/studio-drawing"
 import {
+  findGenerationLights,
   findGenerationPeople,
+  findLightSubject,
   findSceneTags,
   canUseStudioFaceFix,
   findStudioControlNetOutput,
@@ -225,7 +227,9 @@ import {
   addLayer,
   countPeople,
   createBackgroundLayer,
+  countLights,
   createDrawingLayer,
+  createLightLayer,
   createObjectLayer,
   createPersonLayer,
   duplicateLayer,
@@ -245,6 +249,13 @@ import {
   type StudioStroke,
   updateLayer,
 } from "~/routes/($lang).generation_.studio/utils/studio-state"
+import { useLightingNote } from "~/routes/($lang).generation._index/components/scene-3d/scene-light-editor"
+import {
+  createDefaultLight,
+  maxSceneLights,
+  replaceLightingTags,
+  toLightingPrompt,
+} from "~/routes/($lang).generation._index/utils/scene-light"
 import { createRandomScene } from "~/routes/($lang).generation_.studio/utils/studio-random"
 import {
   loadCurrentStudioScene,
@@ -262,6 +273,9 @@ const breakSupportedModelTypes = ["SD1", "SD2", "SDXL"]
 
 /** 「役を入れ替えられます」の案内を出し済みか */
 const pairSwapHintKey = "generation-studio-pair-swap-hint"
+
+/** 前に足した照明のタグ（JSON の配列。次に生成するとき入れ替える） */
+const addedLightingKey = "studio-added-lighting-tags"
 
 /** 前に足したプロンプト（次に生成するとき入れ替える） */
 const addedPromptKey = "generation-studio-added-prompt"
@@ -615,6 +629,11 @@ function StudioWorkspace() {
 
   const selected = findLayer(scene, scene.selectedId)
   const peopleCount = countPeople(scene)
+  const lightingNote = useLightingNote(
+    findGenerationLights(scene),
+    scene.camera.azimuth,
+    findLightSubject(scene),
+  )
 
   // ---------- 変更と履歴 ----------
 
@@ -728,6 +747,16 @@ function StudioWorkspace() {
                     : layer,
                 ),
               { mergeKey: `transform:${id}` },
+            )
+            if (isEnd) setHistory((current) => sealHistory(current))
+          },
+          onLightChange: (id, light, isEnd) => {
+            update(
+              (current) =>
+                updateLayer(current, id, (layer) =>
+                  layer.kind === "light" ? { ...layer, light } : layer,
+                ),
+              { mergeKey: `light-move:${id}` },
             )
             if (isEnd) setHistory((current) => sealHistory(current))
           },
@@ -1043,6 +1072,28 @@ function StudioWorkspace() {
         }),
       ),
     )
+    setTool("translate")
+    if (!isDesktop) setSheetHeight("collapsed")
+  }
+
+  const addLight = () => {
+    update((current) => {
+      const index = countLights(current)
+      const kind = index === 0 ? "sun" : "spot"
+      const light = createDefaultLight(kind)
+      // 人物の中心に当てる。2 本目以降は別の側から（左右交互）
+      const target = findLightSubject(current)
+      light.target = target
+      light.position = {
+        x: target.x + (index % 2 === 0 ? -2.2 : 2.2),
+        y: target.y + 2.2,
+        z: target.z + 2.4,
+      }
+      return addLayer(
+        current,
+        createLightLayer(kind, `${t`光源`} ${index + 1}`, light),
+      )
+    })
     setTool("translate")
     if (!isDesktop) setSheetHeight("collapsed")
   }
@@ -1687,8 +1738,31 @@ function StudioWorkspace() {
       next: "",
     })
     const withAngle = replaceCameraAngleTags(withoutPrevious, angleTags)
+    // 光源から照明のタグを足す（前に足した分だけ入れ替える。書いた本文は変えない）
+    const lightingTags = toLightingPrompt(
+      findGenerationLights(scene),
+      scene.camera.azimuth,
+      findLightSubject(scene),
+    ).tags
+    let previousLighting: string[] = []
+    try {
+      const raw = JSON.parse(localStorage.getItem(addedLightingKey) ?? "[]")
+      if (Array.isArray(raw)) previousLighting = raw.map(String)
+    } catch {
+      previousLighting = []
+    }
+    const withLighting = replaceLightingTags(
+      withAngle,
+      previousLighting,
+      lightingTags,
+    )
+    if (withLighting.added.length === 0) {
+      localStorage.removeItem(addedLightingKey)
+    } else {
+      localStorage.setItem(addedLightingKey, JSON.stringify(withLighting.added))
+    }
     const prompt = replaceCharacterPrompt({
-      prompt: withAngle,
+      prompt: withLighting.prompt,
       previous: null,
       next: promptResult.addition,
     })
@@ -1758,6 +1832,7 @@ function StudioWorkspace() {
       setStudioPersistMask(null)
       sharpSizeTypeRef.current = null
       localStorage.removeItem(addedPromptKey)
+      localStorage.removeItem(addedLightingKey)
     }
   }, [])
 
@@ -1943,6 +2018,8 @@ function StudioWorkspace() {
     <StudioLayerDetail
       key={`detail-${layer.id}`}
       layer={layer}
+      cameraAzimuth={scene.camera.azimuth}
+      lightSubject={findLightSubject(scene)}
       onChange={(updater, mergeKey) => changeLayer(layer.id, updater, mergeKey)}
       isPoseTool={tool === "pose"}
       onTogglePoseTool={() =>
@@ -1997,6 +2074,8 @@ function StudioWorkspace() {
       <StudioLayerDetail
         key={selected.id}
         layer={selected}
+        cameraAzimuth={scene.camera.azimuth}
+        lightSubject={findLightSubject(scene)}
         onChange={(updater, mergeKey) =>
           changeLayer(selected.id, updater, mergeKey)
         }
@@ -2044,6 +2123,8 @@ function StudioWorkspace() {
       onDuplicate={(id) => update((current) => duplicateLayer(current, id))}
       onDelete={(id) => update((current) => removeLayer(current, id))}
       onShare={isStudioShareEnabled ? openLayerShare : undefined}
+      onAddLight={addLight}
+      isLightFull={countLights(scene) >= maxSceneLights}
     />
   )
 
@@ -2055,6 +2136,8 @@ function StudioWorkspace() {
       onAddPerson={addPerson}
       onAddObject={addObject}
       onAddDrawing={addDrawing}
+      onAddLight={addLight}
+      isLightFull={countLights(scene) >= maxSceneLights}
       onPickBackground={pickBackground}
     />
   )
@@ -2840,6 +2923,7 @@ function StudioWorkspace() {
       isCompact={!isDesktop}
       onGenerate={generate}
       drawNote={drawNote}
+      lightingNote={lightingNote}
       isGenerating={isGenerating}
       onRandom={() => setIsRandomOpen(true)}
       requestedAt={requestedAt}

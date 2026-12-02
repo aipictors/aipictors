@@ -3,7 +3,14 @@ import {
   createStandingPose,
   type ScenePerson,
 } from "~/routes/($lang).generation._index/utils/scene-3d"
+import type { SceneLight } from "~/routes/($lang).generation._index/utils/scene-light"
 import type { SceneBackground } from "~/routes/($lang).generation._index/utils/scene-3d-background"
+
+/** 光源（スタジオと同じ形に ID を足したもの） */
+export type Scene3dLight = SceneLight & {
+  id: string
+  isVisible: boolean
+}
 
 /** 3D で作ったものを生成にどう使うか */
 export type Scene3dOutput = "pose" | "depth" | "angle"
@@ -22,6 +29,9 @@ export type Scene3dState = {
   background?: SceneBackground | null
   /** 3D の画面の後ろに出す背景の濃さ（0〜1） */
   backgroundOpacity?: number
+  /** 光源（無ければ光源なし。元の照明のまま） */
+  lights?: Scene3dLight[]
+  selectedLightId?: string | null
   /** 背景の絵をそのまま使い、人形を重ねた絵から「画像から生成」する（合成） */
   isCompositeBackground?: boolean
   /** 合成するときの描き直す強さ（画像から生成の変化の度合い） */

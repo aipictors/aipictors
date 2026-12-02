@@ -21,6 +21,7 @@ import { Switch } from "~/components/ui/switch"
 import { Textarea } from "~/components/ui/textarea"
 import { cn } from "~/lib/utils"
 import { configChipClass } from "~/routes/($lang).generation._index/components/config-view/generation-config-parts"
+import { SceneLightEditor } from "~/routes/($lang).generation._index/components/scene-3d/scene-light-editor"
 import { Scene3dCharacterPanel } from "~/routes/($lang).generation._index/components/scene-3d/scene-3d-character-panel"
 import {
   createStandingPose,
@@ -58,6 +59,10 @@ import type {
 import { isDollCharacter } from "~/routes/($lang).generation_.studio/utils/studio-state"
 
 type Props = {
+  /** 光源の向き（左・右・逆光）の基準になるカメラの水平の角度（度） */
+  cameraAzimuth?: number
+  /** 光を当てる中心（人物のあたり） */
+  lightSubject?: { x: number; y: number; z: number }
   layer: StudioLayer
   /** mergeKey が同じ変更は、元に戻すとき 1 回にまとめる（スライダー） */
   onChange: (
@@ -94,6 +99,7 @@ const kindLabels: Record<StudioLayer["kind"], MessageDescriptor> = {
   object: msg`3Dオブジェクト`,
   drawing: msg`描画（2D）`,
   background: msg`背景`,
+  light: msg`光源`,
 }
 
 const blendLabels: { value: StudioBlendMode; label: MessageDescriptor }[] = [
@@ -235,6 +241,49 @@ export function StudioLayerDetail(props: Props) {
       : layer.kind === "background"
         ? t`場所・背景（例: classroom, sunset）`
         : t`プロンプトに足す言葉（例: red sofa）`
+
+  if (layer.kind === "light") {
+    return (
+      <section className={cn("flex flex-col gap-4", props.className)}>
+        <div className="flex items-end gap-2">
+          <Field label={t`名前`}>
+            <Input
+              value={layer.name}
+              maxLength={40}
+              onChange={(event) =>
+                change({ name: event.target.value }, `name:${layer.id}`)
+              }
+              className="h-9"
+            />
+          </Field>
+          <span className="mb-2 shrink-0 rounded-md bg-muted px-2 py-1 text-xs">
+            {t(kindLabels[layer.kind])}
+          </span>
+        </div>
+        <label className="flex items-center justify-between gap-2 text-sm">
+          <span>{t`生成に使用（照明のプロンプトを足す）`}</span>
+          <Switch
+            checked={layer.isUsedForGeneration}
+            onCheckedChange={(checked) =>
+              change({ isUsedForGeneration: checked })
+            }
+          />
+        </label>
+        <SceneLightEditor
+          light={layer.light}
+          cameraAzimuth={props.cameraAzimuth ?? 0}
+          subject={props.lightSubject ?? { x: 0, y: 0.9, z: 0 }}
+          onChange={(light, mergeKey) =>
+            props.onChange(
+              (current) =>
+                current.kind === "light" ? { ...current, light } : current,
+              mergeKey === undefined ? undefined : `${mergeKey}:${layer.id}`,
+            )
+          }
+        />
+      </section>
+    )
+  }
 
   return (
     <section className={cn("flex flex-col gap-4", props.className)}>

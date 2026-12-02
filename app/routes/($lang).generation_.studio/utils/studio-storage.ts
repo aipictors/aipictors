@@ -65,6 +65,9 @@ const isLayer = (value: unknown) => {
           )))
     )
   }
+  if (value.kind === "light") {
+    return isRecord(value.light) && typeof value.light.kind === "string"
+  }
   return value.kind === "background"
 }
 

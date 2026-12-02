@@ -40,6 +40,11 @@ import {
   type DepthOverlapMode,
   softenDepthPixels,
 } from "~/routes/($lang).generation_.studio/utils/studio-depth-overlap"
+import {
+  createLightRig,
+  type RigLight,
+} from "~/routes/($lang).generation._index/utils/scene-light-rig.client"
+import type { SceneLight } from "~/routes/($lang).generation._index/utils/scene-light"
 import { TransformControls } from "three/examples/jsm/controls/TransformControls.js"
 import { type GLTF, GLTFLoader } from "three/examples/jsm/loaders/GLTFLoader.js"
 import {
@@ -131,6 +136,8 @@ export type StudioEngineCallbacks = {
     isEnd: boolean,
   ) => void
   onChangeCamera: (camera: StudioCamera) => void
+  /** 光源をドラッグで動かした（位置・向く先。isEnd は指を離したとき） */
+  onLightChange?: (layerId: string, light: SceneLight, isEnd: boolean) => void
   onSelectJoint: (layerId: string, joint: PoseJoint) => void
   /** 関節の丸いハンドルを、動かさずにタップした */
   onTapHandle?: (layerId: string, joint: PoseJoint) => void
@@ -524,8 +531,10 @@ export const createStudioEngine = (
   const scene = new Scene()
   renderer.setClearColor(0x000000, 0)
 
-  scene.add(new HemisphereLight(0xffffff, 0x556070, 1.5))
-  scene.add(new AmbientLight(0xffffff, 0.45))
+  const hemisphere = new HemisphereLight(0xffffff, 0x556070, 1.5)
+  scene.add(hemisphere)
+  const ambientBase = new AmbientLight(0xffffff, 0.45)
+  scene.add(ambientBase)
   const sun = new DirectionalLight(0xffffff, 1.5)
   sun.position.set(3, 6, 4)
   scene.add(sun)
@@ -540,6 +549,7 @@ export const createStudioEngine = (
   const floor = new Mesh(new PlaneGeometry(60, 60), floorMaterial)
   floor.rotation.x = -Math.PI / 2
   floor.position.y = -0.001
+  floor.receiveShadow = true
   scene.add(floor)
 
   // 奥行きの画像にだけ出す床（生成の奥行きは床の明るさを模型の種類で変える）
@@ -617,6 +627,22 @@ export const createStudioEngine = (
   transform.setSize(window.matchMedia("(pointer: coarse)").matches ? 1.4 : 1)
   const transformHelper = transform.getHelper()
   scene.add(transformHelper)
+
+  const lightRig = createLightRig({
+    scene,
+    camera,
+    renderer,
+    // 光源があるときは元の照明を弱める（光源の陰影を見せる）。太陽は消す
+    base: {
+      items: [
+        [hemisphere, 1.5, 0.6],
+        [ambientBase, 0.45, 0.2],
+        [sun, 1.5, 0],
+      ],
+    },
+    onChange: (id, light, isEnd) => callbacks.onLightChange?.(id, light, isEnd),
+    requestRender: () => requestRender(),
+  })
 
   let current: StudioScene | null = null
   let cameraState: StudioCamera = {
@@ -1336,6 +1362,28 @@ export const createStudioEngine = (
         if (previous.opacity !== layer.opacity) applyOpacity(entry)
       }
     }
+    syncLights(next)
+  }
+
+  const syncLights = (next: StudioScene | null = current) => {
+    if (next === null) return
+    const lights: RigLight[] = next.layers.flatMap((layer) =>
+      layer.kind === "light"
+        ? [
+            {
+              id: layer.id,
+              light: layer.light,
+              isVisible: layer.isVisible,
+              isLocked: layer.isLocked,
+            },
+          ]
+        : [],
+    )
+    lightRig.sync({
+      lights,
+      selectedId: next.selectedId,
+      canEdit: gizmoMode !== "select" && viewMode === "model" && !isJointMode,
+    })
   }
 
   const updateGizmo = () => {
@@ -1761,6 +1809,14 @@ export const createStudioEngine = (
       object.visible = false
       hidden.push(object)
     }
+    if (kind !== "view" || viewMode !== "model") hide(lightRig.group)
+    if (lightRig.hasLights()) {
+      // 影: 読み込みが終わった物にも付ける
+      lightRig.markShadowCasters(
+        [...entries.values()].map((entry) => entry.root),
+        [],
+      )
+    }
     if (kind !== "view") {
       hide(grid)
       hide(transformHelper)
@@ -1977,6 +2033,8 @@ export const createStudioEngine = (
   const pickLayers = (clientX: number, clientY: number, isTap = false) => {
     const ids: string[] = []
     raycaster.setFromCamera(toNdc(clientX, clientY), camera)
+    const lightId = viewMode === "model" ? lightRig.pick(raycaster) : null
+    if (lightId !== null) return [lightId]
     const selectable = [...entries.values()].filter(
       (entry) => entry.layer.isVisible && !entry.layer.isLocked,
     )
@@ -2235,7 +2293,7 @@ export const createStudioEngine = (
   const onPointerDown = (event: PointerEvent) => {
     pointers.set(event.pointerId, { x: event.clientX, y: event.clientY })
     // ギズモをつかんだ（TransformControls が先に受け取っている）
-    if (transform.dragging) {
+    if (transform.dragging || lightRig.isDragging()) {
       drag = { kind: "gizmo" }
       return
     }
@@ -2325,6 +2383,12 @@ export const createStudioEngine = (
       const candidates = pickLayers(event.clientX, event.clientY, true)
       const id = candidates[0] ?? null
       const entry = id === null ? undefined : entries.get(id)
+      if (id !== null && entry === undefined) {
+        // 光源の目印をタップした
+        callbacks.onSelect(id)
+        drag = null
+        return
+      }
       if (
         id !== null &&
         entry !== undefined &&
@@ -2609,11 +2673,13 @@ export const createStudioEngine = (
     setGizmoMode: (mode) => {
       gizmoMode = mode
       updateGizmo()
+      syncLights()
       requestRender()
     },
     setViewMode: (mode) => {
       viewMode = mode
       updateGizmo()
+      syncLights()
       requestRender()
     },
     setAspect: (next) => {
@@ -2875,6 +2941,7 @@ export const createStudioEngine = (
       depthFloor.geometry.dispose()
       jointGeometry.dispose()
       grid.dispose()
+      lightRig.dispose()
       renderer.dispose()
       element.remove()
       overlay.remove()

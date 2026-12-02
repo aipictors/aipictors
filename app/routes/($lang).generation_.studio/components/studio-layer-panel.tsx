@@ -28,6 +28,7 @@ import {
   PencilIcon,
   Share2Icon,
   SparklesIcon,
+  SunIcon,
   Trash2Icon,
   UnlockIcon,
   UserRoundIcon,
@@ -58,6 +59,9 @@ type Props = {
   onDelete: (id: string) => void
   /** このレイヤーを素材として公開する（右クリック・長押しのメニュー） */
   onShare?: (id: string) => void
+  /** 光源を足す（上限のときは押せない） */
+  onAddLight?: () => void
+  isLightFull?: boolean
   className?: string
 }
 
@@ -66,6 +70,7 @@ export const studioLayerIcons: Record<StudioLayerKind, LucideIcon> = {
   object: BoxIcon,
   drawing: PencilIcon,
   background: ImageIcon,
+  light: SunIcon,
 }
 
 type RowProps = {
@@ -329,6 +334,18 @@ export function StudioLayerPanel(props: Props) {
             title={t`この素材を公開`}
           >
             <Share2Icon className="size-4" />
+          </button>
+        )}
+        {props.onAddLight && (
+          <button
+            type="button"
+            className={actionButtonClass}
+            disabled={props.isLightFull}
+            onClick={props.onAddLight}
+            aria-label={t`光源を追加`}
+            title={t`光源を追加`}
+          >
+            <SunIcon className="size-4" />
           </button>
         )}
         <button

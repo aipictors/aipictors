@@ -3,8 +3,10 @@ import {
   studioObjects,
   studioScenePresets,
 } from "~/routes/($lang).generation_.studio/utils/studio-catalog"
+import { maxSceneLights } from "~/routes/($lang).generation._index/utils/scene-light"
 import {
   addLayer,
+  countLights,
   countPeople,
   createStudioId,
   maxStudioLayers,
@@ -214,7 +216,8 @@ export const applySharedStudioScene = (
     }
     if (
       scene.layers.length >= maxStudioLayers ||
-      (layer.kind === "person" && countPeople(scene) >= maxStudioPeople)
+      (layer.kind === "person" && countPeople(scene) >= maxStudioPeople) ||
+      (layer.kind === "light" && countLights(scene) >= maxSceneLights)
     ) {
       skipped += 1
       continue

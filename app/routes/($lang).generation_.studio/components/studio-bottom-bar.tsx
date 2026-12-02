@@ -42,6 +42,8 @@ type Props = {
   isFocused?: boolean
   /** 描いた線・写真をどの方式で生成に反映するか（無ければ出さない） */
   drawNote?: string | null
+  /** 光源から足す照明（例: 照明: 左から夕日・強め）。無ければ出さない */
+  lightingNote?: string | null
   /** ポーズの忠実さ（構図を守れるときだけ出す。人物・物を選んでいる間は隠す） */
   fidelity?: StudioFidelity
   onChangeFidelity?: (fidelity: StudioFidelity) => void
@@ -143,6 +145,14 @@ export function StudioBottomBar(props: Props) {
             onChange={props.onChangeFidelity}
           />
         )}
+      {props.lightingNote && !props.isFocused && (
+        <span
+          data-testid="studio-lighting-note"
+          className="pointer-events-none rounded-full bg-neutral-900/70 px-2.5 py-0.5 text-[10px] text-white/90 backdrop-blur"
+        >
+          {props.lightingNote}
+        </span>
+      )}
       {props.drawNote && !props.isFocused && (
         <span
           data-testid="studio-draw-note"

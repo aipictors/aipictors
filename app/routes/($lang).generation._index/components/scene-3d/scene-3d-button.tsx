@@ -23,6 +23,7 @@ import {
 import { setScene3dDepthGuide } from "~/routes/($lang).generation._index/utils/scene-3d-depth-guide"
 import { replaceCharacterPrompt } from "~/routes/($lang).generation._index/utils/scene-3d-character"
 import { setScene3dRegions } from "~/routes/($lang).generation._index/utils/scene-3d-regions"
+import { replaceLightingTags } from "~/routes/($lang).generation._index/utils/scene-light"
 import { replaceCameraAngleTags } from "~/routes/($lang).generation._index/utils/scene-3d-prompt"
 import { importWithoutReload } from "~/utils/import-without-reload"
 import type { Scene3dState } from "~/routes/($lang).generation._index/utils/scene-3d-state"
@@ -76,6 +77,8 @@ let savedState: Scene3dState | null = null
 
 /** 前にプロンプトへ足した人形のキャラ（次に決定したとき入れ替える） */
 let savedCharacterPrompt: string | null = null
+/** 前に足した照明のタグ（次に決定するとき入れ替える） */
+let savedLightingTags: string[] = []
 
 /** プロンプトを BREAK で区切れるモデル（ComfyUI の smZ のパーサーを通るもの） */
 const breakSupportedModelTypes = ["SD1", "SD2", "SDXL"]
@@ -256,7 +259,9 @@ export function Scene3dButton(props: Props) {
                     if (
                       result.angleTags !== null ||
                       result.characterPrompt !== "" ||
-                      savedCharacterPrompt !== null
+                      savedCharacterPrompt !== null ||
+                      result.lightingTags.length > 0 ||
+                      savedLightingTags.length > 0
                     ) {
                       // 前に足したキャラを外してからアングルを入れ替え、キャラを最後に足す
                       // （BREAK の後ろにアングルが入ると、最後の人形だけのものになるため）
@@ -272,9 +277,16 @@ export function Scene3dButton(props: Props) {
                               result.angleTags,
                             )
                           : withoutCharacter
+                      // 光源の照明のタグ（前に足した分だけ入れ替える）
+                      const withLighting = replaceLightingTags(
+                        withAngle,
+                        savedLightingTags,
+                        result.lightingTags,
+                      )
+                      savedLightingTags = withLighting.added
                       context.updatePrompt(
                         replaceCharacterPrompt({
-                          prompt: withAngle,
+                          prompt: withLighting.prompt,
                           previous: null,
                           next: result.characterPrompt,
                         }),

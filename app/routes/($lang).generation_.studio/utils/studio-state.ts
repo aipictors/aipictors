@@ -2,6 +2,12 @@ import {
   createStandingPose,
   type Pose,
 } from "~/routes/($lang).generation._index/utils/scene-3d"
+import {
+  createDefaultLight,
+  maxSceneLights,
+  type SceneLight,
+  type SceneLightKind,
+} from "~/routes/($lang).generation._index/utils/scene-light"
 import type { SceneCharacter } from "~/routes/($lang).generation._index/utils/scene-3d-character"
 import type {
   StudioBodyShape,
@@ -27,7 +33,12 @@ export type StudioTransform = {
   scale: StudioVector
 }
 
-export type StudioLayerKind = "person" | "object" | "drawing" | "background"
+export type StudioLayerKind =
+  | "person"
+  | "object"
+  | "drawing"
+  | "background"
+  | "light"
 
 /** レイヤーの重ね方（描画・背景の画面の上の重ね方） */
 export type StudioBlendMode = "normal" | "multiply" | "screen" | "overlay"
@@ -151,7 +162,14 @@ export type StudioBackgroundLayer = StudioLayerBase & {
   color: string
 }
 
+/** 光源（見本の陰影・影と、生成の照明のプロンプトに効く） */
+export type StudioLightLayer = StudioLayerBase & {
+  kind: "light"
+  light: SceneLight
+}
+
 export type StudioLayer =
+  | StudioLightLayer
   | StudioPersonLayer
   | StudioObjectLayer
   | StudioDrawingLayer
@@ -302,6 +320,19 @@ export const createBackgroundLayer = (props: {
   color: props.color ?? "#1f2430",
 })
 
+export const createLightLayer = (
+  kind: SceneLightKind,
+  name: string,
+  light?: SceneLight,
+): StudioLightLayer => ({
+  ...baseLayer(name, { isUsedForGeneration: true }),
+  kind: "light",
+  light: light ?? createDefaultLight(kind),
+})
+
+export const countLights = (scene: StudioScene) =>
+  scene.layers.filter((layer) => layer.kind === "light").length
+
 export const createDefaultCamera = (): StudioCamera => ({
   azimuth: 20,
   elevation: 8,
@@ -351,6 +382,9 @@ export const addLayer = (
   if (layer.kind === "person" && countPeople(scene) >= maxStudioPeople) {
     return scene
   }
+  if (layer.kind === "light" && countLights(scene) >= maxSceneLights) {
+    return scene
+  }
   if (layer.kind === "background") {
     return {
       ...scene,
@@ -393,6 +427,9 @@ export const duplicateLayer = (scene: StudioScene, id: string): StudioScene => {
   copy.name = `${layer.name} 2`
   if (copy.kind === "person" || copy.kind === "object") {
     copy.transform.position.x += 0.6
+  }
+  if (copy.kind === "light") {
+    copy.light.position.x += 0.6
   }
   return addLayer(scene, copy)
 }

@@ -12,6 +12,7 @@ import {
   toCharacterPrompt,
   toCharacterRegions,
 } from "~/routes/($lang).generation._index/utils/scene-3d-character"
+import type { SceneLight } from "~/routes/($lang).generation._index/utils/scene-light"
 import type {
   StudioLayer,
   StudioPersonLayer,
@@ -218,3 +219,31 @@ export const findStudioSharpSizeType = (props: {
 /** スタジオから生成するとき「顔を自動で修正」を入れてよいモデルか（コインは変わらない。自前の生成サーバーのモデルだけ） */
 export const canUseStudioFaceFix = (modelType: string | null | undefined) =>
   modelType !== "GEMINI" && modelType !== "FLUX" && modelType !== "SD5"
+
+/** 生成に使う光源（見えていて「生成に使用」が付いているもの） */
+export const findGenerationLights = (scene: StudioScene): SceneLight[] =>
+  scene.layers.flatMap((layer) =>
+    layer.kind === "light" && isGenerationLayer(layer) ? [layer.light] : [],
+  )
+
+/** 光を当てる中心（人物の平均の位置。いなければカメラの注視点） */
+export const findLightSubject = (scene: StudioScene) => {
+  const people = scene.layers.filter(
+    (layer): layer is StudioPersonLayer =>
+      layer.kind === "person" && layer.isVisible,
+  )
+  if (people.length === 0) return { ...scene.camera.target }
+  const sum = people.reduce(
+    (acc, person) => ({
+      x: acc.x + person.transform.position.x,
+      y: acc.y + person.transform.position.y + person.height * 0.55,
+      z: acc.z + person.transform.position.z,
+    }),
+    { x: 0, y: 0, z: 0 },
+  )
+  return {
+    x: sum.x / people.length,
+    y: sum.y / people.length,
+    z: sum.z / people.length,
+  }
+}

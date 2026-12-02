@@ -13,6 +13,7 @@ import {
   Plane,
   PlaneGeometry,
   Quaternion,
+  ShadowMaterial,
   Raycaster,
   Scene,
   ShaderMaterial,
@@ -37,6 +38,11 @@ import {
   type SceneBox,
   toSceneBox,
 } from "~/routes/($lang).generation._index/utils/scene-3d-character"
+import {
+  createLightRig,
+  type RigLight,
+} from "~/routes/($lang).generation._index/utils/scene-light-rig.client"
+import type { SceneLight } from "~/routes/($lang).generation._index/utils/scene-light"
 import type { CameraAngle } from "~/routes/($lang).generation._index/utils/scene-3d-prompt"
 
 /**
@@ -62,6 +68,9 @@ export type SceneViewMode = "model" | "pose" | "depth"
 
 export type SceneEngineCallbacks = {
   onSelectPerson: (id: string | null) => void
+  /** 光源をタップした・ドラッグで動かした */
+  onSelectLight?: (id: string) => void
+  onLightChange?: (id: string, light: SceneLight, isEnd: boolean) => void
   onMovePerson: (id: string, x: number, z: number) => void
   onChangeCamera: (camera: SceneCamera) => void
   /** ポーズを付けるとき: 手足をタップして選んだ */
@@ -76,6 +85,8 @@ export type SceneEngineCallbacks = {
 
 export type SceneEngine = {
   setPeople: (people: ScenePerson[], selectedId: string | null) => void
+  /** 光源（見た目の陰影・影。骨格・奥行きの画像には入らない） */
+  setLights: (lights: RigLight[], selectedId: string | null) => void
   setCamera: (camera: SceneCamera) => void
   setViewMode: (mode: SceneViewMode) => void
   /** 生成のサイズの縦横比（幅 / 高さ） */
@@ -238,8 +249,10 @@ export const createSceneEngine = (
   const backgroundColor = 0x1f2430
   renderer.setClearColor(backgroundColor, 1)
 
-  scene.add(new HemisphereLight(0xffffff, 0x445066, 1.6))
-  scene.add(new AmbientLight(0xffffff, 0.35))
+  const hemisphere = new HemisphereLight(0xffffff, 0x445066, 1.6)
+  scene.add(hemisphere)
+  const ambientBase = new AmbientLight(0xffffff, 0.35)
+  scene.add(ambientBase)
   const sun = new DirectionalLight(0xffffff, 1.6)
   sun.position.set(3, 6, 4)
   scene.add(sun)
@@ -259,7 +272,34 @@ export const createSceneEngine = (
   const peopleGroup = new Group()
   scene.add(peopleGroup)
 
+  // 影だけを受ける床（光源があるときだけ、見た目の画面に出す）
+  const shadowFloor = new Mesh(
+    new PlaneGeometry(60, 60),
+    new ShadowMaterial({ opacity: 0.4 }),
+  )
+  shadowFloor.rotation.x = -Math.PI / 2
+  shadowFloor.position.y = 0.001
+  shadowFloor.receiveShadow = true
+  shadowFloor.visible = false
+  scene.add(shadowFloor)
+
   const camera = new PerspectiveCamera(35, 1, 0.05, 200)
+  const lightRig = createLightRig({
+    scene,
+    camera,
+    renderer,
+    base: {
+      items: [
+        [hemisphere, 1.6, 0.7],
+        [ambientBase, 0.35, 0.2],
+        [sun, 1.6, 0],
+      ],
+    },
+    onChange: (id, light, isEnd) => callbacks.onLightChange?.(id, light, isEnd),
+    requestRender: () => requestRender(),
+  })
+  // 光源の目印は見た目の画面だけ（画像を描くときは隠す）
+  lightRig.group.visible = false
 
   let cameraState: SceneCamera = {
     azimuth: 0,
@@ -525,7 +565,16 @@ export const createSceneEngine = (
           : 1,
       )
     }
+    const isView =
+      !isFigureRender && viewMode === "model" && lightRig.hasLights()
+    if (lightRig.hasLights()) {
+      lightRig.markShadowCasters([peopleGroup], [])
+    }
+    shadowFloor.visible = isView
+    lightRig.group.visible = !isFigureRender && viewMode === "model"
     renderer.render(scene, camera)
+    shadowFloor.visible = false
+    lightRig.group.visible = false
     drawOverlay()
   }
 
@@ -691,6 +740,11 @@ export const createSceneEngine = (
   }
 
   const onPointerDown = (event: PointerEvent) => {
+    // 光源のギズモをつかんだ（TransformControls が先に受け取っている）
+    if (lightRig.isDragging()) {
+      drag = null
+      return
+    }
     renderer.domElement.setPointerCapture(event.pointerId)
     pointers.set(event.pointerId, { x: event.clientX, y: event.clientY })
     if (pointers.size === 2) {
@@ -723,6 +777,15 @@ export const createSceneEngine = (
       }
       drag = { kind: "orbit", x: event.clientX, y: event.clientY }
       return
+    }
+    if (viewMode === "model") {
+      raycaster.setFromCamera(toNdc(event.clientX, event.clientY), camera)
+      const lightId = lightRig.pick(raycaster)
+      if (lightId !== null) {
+        callbacks.onSelectLight?.(lightId)
+        drag = null
+        return
+      }
     }
     const id = pickPerson(event.clientX, event.clientY)
     if (id !== null) {
@@ -854,6 +917,14 @@ export const createSceneEngine = (
       people = next
       selectedId = nextSelectedId
       rebuildPeople()
+      requestRender()
+    },
+    setLights: (lights, lightSelectedId) => {
+      lightRig.sync({
+        lights,
+        selectedId: lightSelectedId,
+        canEdit: viewMode === "model" && !isJointMode,
+      })
       requestRender()
     },
     setCamera: (next) => {
@@ -1068,6 +1139,7 @@ export const createSceneEngine = (
     },
     dispose: () => {
       isDisposed = true
+      lightRig.dispose()
       if (frame !== 0) cancelAnimationFrame(frame)
       observer.disconnect()
       element.removeEventListener("pointerdown", onPointerDown)

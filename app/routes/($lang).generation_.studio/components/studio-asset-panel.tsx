@@ -5,6 +5,7 @@ import {
   type LucideIcon,
   MountainIcon,
   PencilIcon,
+  SunIcon,
   UserRoundIcon,
   WandSparklesIcon,
 } from "lucide-react"
@@ -32,6 +33,8 @@ type Props = {
   onAddPerson: (characterId: StudioCharacterId) => void
   onAddObject: (objectId: string) => void
   onAddDrawing: () => void
+  onAddLight?: () => void
+  isLightFull?: boolean
   onPickBackground: (file: File) => void
   /** 左のメニューで選んだ種類だけ出す（無ければ上にタブを出す） */
   section?: StudioAssetTab
@@ -182,6 +185,17 @@ export function StudioAssetPanel(props: Props) {
             <PencilIcon className="size-5" />
             {t`描画レイヤー`}
           </button>
+          {props.onAddLight && (
+            <button
+              type="button"
+              className={tileClass}
+              disabled={props.isLightFull}
+              onClick={props.onAddLight}
+            >
+              <SunIcon className="size-5" />
+              {t`光源`}
+            </button>
+          )}
           <button
             type="button"
             className={tileClass}

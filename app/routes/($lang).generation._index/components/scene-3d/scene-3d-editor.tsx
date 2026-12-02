@@ -52,6 +52,8 @@ import {
   toCharacterPrompt,
   toCharacterRegions,
 } from "~/routes/($lang).generation._index/utils/scene-3d-character"
+import { Scene3dLightPanel } from "~/routes/($lang).generation._index/components/scene-3d/scene-3d-light-panel"
+import { toLightingPrompt } from "~/routes/($lang).generation._index/utils/scene-light"
 import { findCameraAngleTags } from "~/routes/($lang).generation._index/utils/scene-3d-prompt"
 import {
   createInitialScene3dState,
@@ -90,6 +92,8 @@ type Props = {
     depthGuideImageDataUrl: string | null
     weight: number
     angleTags: string[] | null
+    /** 光源から作った照明のタグ（光源が無ければ空） */
+    lightingTags: string[]
     /** 人形のキャラ・背景をプロンプトに足す部分（どちらも無ければ空） */
     characterPrompt: string
     /** 人形ごとのキャラを描く範囲（生成サーバーがその範囲だけにその人のタグを効かせる） */
@@ -237,9 +241,9 @@ export default function Scene3dEditor(props: Props) {
   const [framingIssue, setFramingIssue] = useState<SceneFramingIssue>(null)
   const [loadError, setLoadError] = useState(false)
   const [viewMode, setViewMode] = useState<SceneViewMode>("model")
-  const [tab, setTab] = useState<"camera" | "person" | "pose" | "background">(
-    "person",
-  )
+  const [tab, setTab] = useState<
+    "camera" | "person" | "pose" | "background" | "light"
+  >("person")
   const [isReadingBackground, setIsReadingBackground] = useState(false)
   /** 画像を読み取っている人形（3D の画面の人形に落としたとき） */
   const [readingPersonId, setReadingPersonId] = useState<string | null>(null)
@@ -294,6 +298,18 @@ export default function Scene3dEditor(props: Props) {
           onChangeCamera: (camera) => {
             setState((prev) => ({ ...prev, camera }))
           },
+          onSelectLight: (id) => {
+            setState((prev) => ({ ...prev, selectedLightId: id }))
+            setTab("light")
+          },
+          onLightChange: (id, light) => {
+            setState((prev) => ({
+              ...prev,
+              lights: (prev.lights ?? []).map((item) =>
+                item.id === id ? { ...item, ...light } : item,
+              ),
+            }))
+          },
           onSelectJoint: (_personId, selected) => {
             setJoint(selected)
           },
@@ -346,6 +362,15 @@ export default function Scene3dEditor(props: Props) {
     if (engine === null) return
     engine.setPeople(state.people, state.selectedId)
     engine.setCamera(state.camera)
+    engine.setLights(
+      (state.lights ?? []).map((item) => ({
+        id: item.id,
+        light: item,
+        isVisible: item.isVisible,
+        isLocked: false,
+      })),
+      state.selectedLightId ?? null,
+    )
     const angle = engine.findCameraAngle(state.selectedId)
     setAngleTags(angle ? findCameraAngleTags(angle) : [])
     setHeadPositions(engine.findHeadPositions())
@@ -354,6 +379,8 @@ export default function Scene3dEditor(props: Props) {
     state.people,
     state.selectedId,
     state.camera,
+    state.lights,
+    state.selectedLightId,
     isLoading,
     props.width,
     props.height,
@@ -548,8 +575,18 @@ export default function Scene3dEditor(props: Props) {
         setIsApplying(false)
       }
     }
+    const lightingTags = toLightingPrompt(
+      (state.lights ?? []).filter((item) => item.isVisible),
+      state.camera.azimuth,
+      {
+        x: state.people[0]?.x ?? 0,
+        y: (state.people[0]?.height ?? 1.6) * 0.55,
+        z: state.people[0]?.z ?? 0,
+      },
+    ).tags
     props.onApply({
       state,
+      lightingTags,
       output,
       imageDataUrl,
       depthGuideImageDataUrl,
@@ -842,13 +879,14 @@ export default function Scene3dEditor(props: Props) {
 
       {/* 操作。スマホでは残りの高さでスクロールし、決定ボタンはいつも下に見えている */}
       <div className="flex min-h-0 w-full flex-1 flex-col gap-2 md:w-64 md:flex-none md:shrink-0 md:gap-3">
-        <div className="grid shrink-0 grid-cols-4 gap-1">
+        <div className="grid shrink-0 grid-cols-5 gap-1">
           {(
             [
               ["person", tl`人形`],
               ["pose", tl`ポーズ`],
               ["camera", tl`カメラ`],
               ["background", tl`背景`],
+              ["light", tl`光源`],
             ] as const
           ).map(([value, label]) => (
             <button
@@ -953,6 +991,22 @@ export default function Scene3dEditor(props: Props) {
                 {tl`人形に合わせる`}
               </Button>
             </>
+          )}
+
+          {tab === "light" && (
+            <Scene3dLightPanel
+              lights={state.lights ?? []}
+              selectedId={state.selectedLightId ?? null}
+              cameraAzimuth={state.camera.azimuth}
+              subject={{
+                x: selectedPerson?.x ?? 0,
+                y: (selectedPerson?.height ?? 1.6) * 0.55,
+                z: selectedPerson?.z ?? 0,
+              }}
+              onChange={(lights, selectedLightId) =>
+                setState((prev) => ({ ...prev, lights, selectedLightId }))
+              }
+            />
           )}
 
           {tab === "background" && (
