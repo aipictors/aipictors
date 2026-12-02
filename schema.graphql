@@ -1056,6 +1056,9 @@ type CommentNode implements Node {
   """作品"""
   work: WorkNode
   workId: ID
+
+  """返信先のコメント（返信のときだけ。作品へのコメントは null）。消えたコメントは本文とスタンプを空にして返す"""
+  parentComment: CommentNode
 }
 
 """コメントに添付された推し情報"""
@@ -5311,6 +5314,9 @@ type Query {
 
   """ログインユーザーの作品が受け取ったコメント"""
   receivedWorkComments(limit: Int!, offset: Int!, onlySupportAttached: Boolean): [CommentNode!]!
+
+  """ログインユーザーが付けたコメント（作品へのコメントと返信、新しい順）。返信は parentComment で返信先が分かる"""
+  viewerCreatedComments(isResponse: Boolean, limit: Int!, offset: Int!): [CommentNode!]!
 
   """ホームの「おすすめ」。直近 3 日の作品を、ログイン中ならフォロー・いいねの傾向に合わせて並べる（ログインしていなければ反応の勢いと新しさ）"""
   recommendedFeedWorks(

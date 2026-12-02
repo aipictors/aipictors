@@ -2129,6 +2129,10 @@ msgstr "{0} को अनफ़ॉलो कर दिया"
 msgid "チャットサポート"
 msgstr "चैट सपोर्ट"
 
+#: app/routes/($lang).my.comments/components/my-comment-history.tsx
+msgid "未返信 {unrepliedCount}"
+msgstr "अनरिप्लाइड {unrepliedCount}"
+
 #: app/routes/($lang)._main.themes._index/components/theme-container.tsx
 #: app/routes/($lang)._main.themes._index/components/theme-hero.tsx
 #: app/routes/($lang).events.$event._index/components/event-award-work-list.tsx
@@ -2374,6 +2378,10 @@ msgstr "पिछले दिन की थीम"
 #: app/components/home-footer.tsx
 msgid "コインの利用に関するガイドライン"
 msgstr "कॉइन गाइडलाइंस"
+
+#: app/routes/($lang).my.comments/components/my-comment-history.tsx
+msgid "付けたコメントと、もらった返信。自分の作品に付いたコメントもここで見返せます。"
+msgstr "आपके द्वारा पोस्ट किए गए और प्राप्त हुए कमेंट। आप यहाँ अपनी कृतियों पर आए कमेंट्स भी देख सकते हैं।"
 
 #: app/routes/($lang)._main.models.upload/components/user-model-upload-form.tsx
 msgid "アップロードして公開"
@@ -2767,6 +2775,7 @@ msgstr "पास खत्म होने की तारीख"
 #: app/routes/($lang).my._index/components/my-collected-works.tsx
 #: app/routes/($lang).my._index/components/my-home-contents.tsx
 #: app/routes/($lang).my._index/components/works-settings.tsx
+#: app/routes/($lang).my.comments/components/my-comment-history.tsx
 #: app/routes/($lang).my.events/route.tsx
 #: app/routes/($lang).my.histories/route.tsx
 #: app/routes/($lang).r.albums._index/route.tsx
@@ -3236,6 +3245,7 @@ msgstr "Pictor-chan का 3D मॉडल भी उपलब्ध है, न
 
 #: app/components/model-library/model-library.tsx
 #: app/routes/($lang).generation_.studio/components/studio-shared-browser.tsx
+#: app/routes/($lang).my.comments/components/my-comment-history.tsx
 #: app/routes/($lang).settings.discord/components/discord-link-page.tsx
 #: app/routes/($lang).settings.points/components/coin-support-tab.tsx
 msgid "読み込めませんでした"
@@ -3510,6 +3520,10 @@ msgstr "ज़रूरी चेतावनी"
 #: app/routes/($lang)._main.models.upload/components/user-model-upload-form.tsx
 msgid "確認中 {hashPercent}%"
 msgstr "वेरिफ़ाई किया जा रहा है {hashPercent}%"
+
+#: app/routes/($lang).my.comments/components/my-comment-history.tsx
+msgid "作品にコメントが付くと、ここに届きます"
+msgstr "जब आपकी कृतियों पर कमेंट आते हैं, तो वे यहाँ दिखाई देंगे"
 
 #: app/components/requests/request-ui.tsx
 #: app/routes/($lang).requests.plans.$plan/route.tsx
@@ -4340,6 +4354,7 @@ msgid "迷ったら、今週の人気作品から見てみましょう！"
 msgstr "समझ नहीं आ रहा कि कहाँ से शुरू करें? इस हफ़्ते की पसंदीदा कृतियाँ देखें!"
 
 #: app/routes/($lang)._main.notifications/components/notification-list-contents.tsx
+#: app/routes/($lang).my.comments/components/my-comment-history.tsx
 msgid "返信済み"
 msgstr "जवाब दिया"
 
@@ -5544,6 +5559,10 @@ msgstr "एक साधारण वर्गाकार लोगो डि�
 msgid "このモデルのおすすめ設定"
 msgstr "इस मॉडल के लिए अनुशंसित सेटिंग्स"
 
+#: app/routes/($lang).my/components/my-contents.tsx
+msgid "次の項目"
+msgstr "अगला आइटम"
+
 #: app/routes/($lang).generation._index/components/scene-3d/scene-3d-background-panel.tsx
 msgid "描き直す強さ"
 msgstr "रीड्रॉ स्ट्रेंथ"
@@ -6438,6 +6457,10 @@ msgstr "एरर कोड {0}। अगर ऐसा बार-बार ह�
 #: app/routes/($lang).generation_.studio/utils/studio-doll-shape.ts
 msgid "筋肉質"
 msgstr "मांसपेशियों वाला"
+
+#: app/routes/($lang).my.comments/components/my-comment-history.tsx
+msgid "気になった作品にコメントすると、ここに残ります"
+msgstr "जब आप अपनी पसंद की कृतियों पर कमेंट करते हैं, तो वे यहाँ दिखाई देंगे"
 
 #: app/components/responsive-pagination.tsx
 msgid "移動するページ番号"
@@ -8664,6 +8687,10 @@ msgstr "हाई रिज़ॉल्यूशन या विशिष्ट
 msgid "Aipictorsの使い方について詳しく"
 msgstr "Aipictors इस्तेमाल करने की विस्तृत जानकारी"
 
+#: app/routes/($lang).my.comments/components/my-comment-history.tsx
+msgid "押すと開きます"
+msgstr "खोलने के लिए दबाएं"
+
 #: app/routes/($lang).my._index/components/my-home-contents.tsx
 msgctxt "Disabled"
 msgid "停止中"
@@ -9128,6 +9155,10 @@ msgstr "सपोर्ट और योगदान रैंकिंग क�
 msgid "生成履歴から選ぶ"
 msgstr "जनरेट की गई इमेज में से चुनें"
 
+#: app/routes/($lang).my/components/my-contents.tsx
+msgid "前の項目"
+msgstr "पिछला आइटम"
+
 #: app/routes/($lang)._main.specified-commercial-transaction-act/route.tsx
 msgid "「Aipictors」 AIコンテンツに出会えるプラットフォームを提供しています。新しいクリエイター、ユーザとのコミュニケーションを支えます。"
 msgstr "हम एक ऐसा प्लेटफ़ॉर्म प्रदान करते हैं जहाँ आप Aipictors के साथ AI जनरेटेड कंटेंट खोज सकते हैं, जो नए क्रिएटर्स और यूज़र्स के बीच संचार का समर्थन करता है।"
@@ -9535,6 +9566,7 @@ msgid "テイスト「リアル」で投稿する"
 msgstr "इसे “रियल” के रूप में पोस्ट करें"
 
 #: app/routes/($lang)._main._index/components/home-notification-lists.tsx
+#: app/routes/($lang).my.comments/components/my-comment-history.tsx
 msgid "作品へのコメント"
 msgstr "आपकी कृति पर कमेंट"
 
@@ -11573,6 +11605,11 @@ msgstr "पिछली कृति"
 msgid "通報の理由を書いてください"
 msgstr "कृपया रिपोर्ट करने का कारण दर्ज करें"
 
+#: app/routes/($lang).my.comments/components/my-comment-history.tsx
+#: app/routes/($lang).my/components/my-contents.tsx
+msgid "コメント履歴"
+msgstr "कमेंट हिस्ट्री"
+
 #: app/routes/($lang)._main.invite/route.tsx
 msgctxt "meta"
 msgid "Aipictors の紹介特典。あなたの紹介リンクから登録した友だちにフリーコイン300枚、友だちがはじめて生成・投稿するとあなたに300枚、プランに加入すると2,000枚。"
@@ -11993,6 +12030,7 @@ msgstr "कॉन्फ़िगरेशन में उपयोग किय
 #: app/routes/($lang).generation._index/components/config-view/generation-style-gallery-dialog.tsx
 #: app/routes/($lang).generation._index/components/generation-side-tabs-view/generation-coin-history-tab.tsx
 #: app/routes/($lang).generation.home/components/generation-home-view.tsx
+#: app/routes/($lang).my.comments/components/my-comment-history.tsx
 #: app/routes/($lang).posts.gallery.$workId/route.tsx
 #: app/routes/($lang).settings.points/components/coin-history-tab.tsx
 msgid "もっと見る"
@@ -12351,6 +12389,11 @@ msgctxt "meta"
 msgid "通知・いいね設定"
 msgstr "सूचना और लाइक सेटिंग्स"
 
+#. placeholder {0}: parent.user?.name ?? t`匿名`
+#: app/routes/($lang).my.comments/components/my-comment-history.tsx
+msgid "{0} さんへの返信"
+msgstr "{0} को रिप्लाई"
+
 #: app/components/model-library/model-library.tsx
 msgid "リストで表示"
 msgstr "लिस्ट व्यू"
@@ -12481,6 +12524,7 @@ msgid "報酬（7 日後から振込の対象）"
 msgstr "रिवॉर्ड (7 दिनों के बाद पेआउट के योग्य)"
 
 #: app/routes/($lang)._main.comments.new._index/components/new-comment-card.tsx
+#: app/routes/($lang).my.comments/components/my-comment-history.tsx
 msgctxt "the work"
 msgid "作品"
 msgstr "कृति"
@@ -14402,6 +14446,7 @@ msgstr "एक बार सेट करने के बाद इसे क�
 #: app/routes/($lang)._main.comments.new._index/components/new-comment-card.tsx
 #: app/routes/($lang)._main.users.$user._index/components/user-support-ranking-section.tsx
 #: app/routes/($lang)._main.users.$user.supports/route.tsx
+#: app/routes/($lang).my.comments/components/my-comment-history.tsx
 msgid "匿名"
 msgstr "गुमनाम"
 
@@ -14457,6 +14502,10 @@ msgstr "अभी तक कोई कमीशन नहीं"
 msgctxt "Promotional work"
 msgid "宣伝作品"
 msgstr "प्रमोशनल कृति"
+
+#: app/routes/($lang).my.comments/components/my-comment-history.tsx
+msgid "作品で見る"
+msgstr "कृति पर देखें"
 
 #: app/routes/($lang).settings.account._index/components/sns-connect-section.tsx
 msgid "確認メールのリンクを開くと、そのメールアドレスでログインできるようになります。ログイン用のアドレスはプロフィールには公開されません。"
@@ -14754,6 +14803,10 @@ msgstr "इमेज जनरेशन प्लान"
 msgid "作者さんが FANZA で販売している作品です"
 msgstr "क्रिएटर द्वारा FANZA पर बेची जाने वाली कृतियाँ"
 
+#: app/routes/($lang).my.comments/components/my-comment-history.tsx
+msgid "届いたコメントにはすべて返信しています"
+msgstr "आपने सभी प्राप्त कमेंट्स का रिप्लाई कर दिया है"
+
 #. placeholder {0}: results.length
 #. placeholder {1}: fulfilled.length
 #: app/routes/($lang)._main.new.image/hooks/use-post-image-generation-results.ts
@@ -14901,6 +14954,7 @@ msgstr "आपके बारे में"
 #: app/components/genre-works/genre-new-works.tsx
 #: app/routes/($lang)._main._index/components/home-notification-lists.tsx
 #: app/routes/($lang)._main._index/components/home-works-filter-panel.tsx
+#: app/routes/($lang).my.comments/components/my-comment-history.tsx
 #: app/routes/($lang).r._index/components/sensitive-works-filter-bar.tsx
 #: app/routes/($lang).settings.points/utils/coin-ledger.ts
 msgid "昨日"
@@ -15046,6 +15100,10 @@ msgstr "Stripe के ज़रिए क्रेडिट कार्ड। �
 #: app/routes/($lang)._main.plus._index/components/plus-form.tsx
 msgid "追加のカード認証が必要ですが、決済画面を開けませんでした。時間をおいて再度お試しください。"
 msgstr "आपके कार्ड को अतिरिक्त वेरिफ़िकेशन की ज़रूरत है, लेकिन हम भुगतान पेज नहीं खोल सके। कृपया थोड़ी देर बाद फिर से कोशिश करें।"
+
+#: app/routes/($lang).my.comments/components/my-comment-history.tsx
+msgid "読み込んだ分の中から絞り込んでいます。古いコメントは「もっと見る」で読み込めます。"
+msgstr "लोड किए गए आइटम्स में से फ़िल्टर किया गया। पुराने कमेंट्स 'और देखें' का उपयोग करके लोड किए जा सकते हैं।"
 
 #: app/routes/($lang).events.$event._index/route.tsx
 msgid "{endAtText} まで"
@@ -17113,6 +17171,7 @@ msgid "もっと見る({0})"
 msgstr "और दिखाएँ ({0})"
 
 #: app/routes/($lang)._main.notifications/components/notification-list-contents.tsx
+#: app/routes/($lang).my.comments/components/my-comment-history.tsx
 msgid "未返信のコメントはありません"
 msgstr "जवाब के इंतज़ार में कोई कमेंट नहीं"
 
@@ -17366,6 +17425,10 @@ msgstr "दूसरे ऐप्स पर शेयर करें"
 msgctxt "Post"
 msgid "作品を投稿"
 msgstr "पोस्ट करें"
+
+#: app/routes/($lang).my.comments/components/my-comment-history.tsx
+msgid "作者がいいね"
+msgstr "ऑथर द्वारा लाइक किया गया"
 
 #: app/routes/($lang)._main.plus._index/components/plus-sticky-cta.tsx
 msgid "初月¥{firstMonthPrice}・2か月目から¥{price}/月{usd}・いつでも解約OK"
@@ -17867,6 +17930,11 @@ msgstr "जोड़े जाने पर वर्टिकल टेक्�
 msgctxt "gacha-prize"
 msgid "日輪と月輪"
 msgstr "सूर्य और चंद्रमा की रिंग्स"
+
+#. placeholder {0}: responses.length
+#: app/routes/($lang).my.comments/components/my-comment-history.tsx
+msgid "返信 {0} 件"
+msgstr "{0} रिप्लाई"
 
 #: app/components/home-footer.tsx
 msgid "コンテンツ"
@@ -21205,6 +21273,7 @@ msgstr "नए"
 #: app/routes/($lang)._main._index/components/home-notification-lists.tsx
 #: app/routes/($lang)._main.themes._index/components/theme-list.tsx
 #: app/routes/($lang)._main.themes._index/components/theme-week-strip.tsx
+#: app/routes/($lang).my.comments/components/my-comment-history.tsx
 #: app/routes/($lang).settings.points/utils/coin-ledger.ts
 msgid "今日"
 msgstr "आज"
@@ -21730,6 +21799,11 @@ msgstr "लो क्वालिटी (हल्का)"
 #: app/components/user-models/user-model-limit-card.tsx
 msgid "1か月に登録できる容量：無料 {freeLimit}GB・ライト {liteLimit}GB・スタンダード {standardLimit}GB・プレミアム {premiumLimit}GB"
 msgstr "प्रति माह स्टोरेज: मुफ़्त {freeLimit}GB - Lite {liteLimit}GB - Standard {standardLimit}GB - Premium {premiumLimit}GB"
+
+#. placeholder {0}: responses.length
+#: app/routes/($lang).my.comments/components/my-comment-history.tsx
+msgid "もらった返信 {0} 件"
+msgstr "{0} प्राप्त रिप्लाई"
 
 #: app/routes/($lang)._main.new.image/components/post-image-form-uploader.tsx
 #: app/routes/($lang)._main.new.image/components/post-text-form-uploader.tsx
@@ -22636,6 +22710,7 @@ msgstr "क्रिएटर का नाम<0>*</0>"
 #~ msgstr "इस प्रीसेट के साथ सब कुछ सेट करें"
 
 #: app/routes/($lang)._main.notifications/components/notification-list-contents.tsx
+#: app/routes/($lang).my.comments/components/my-comment-history.tsx
 msgid "返信する"
 msgstr "जवाब दें"
 
@@ -23426,6 +23501,10 @@ msgstr "3D व्यू में किसी अंग पर टैप कर
 #: app/routes/($lang).generation._index/components/config-view/generation-config-memo-button.tsx
 msgid "生成情報にメモをつけて保存、復元することができます。"
 msgstr "आप मेमो के साथ जनरेशन की जानकारी को सेव और रीस्टोर कर सकते हैं।"
+
+#: app/routes/($lang).my.comments/components/my-comment-history.tsx
+msgid "このコメントは削除されました"
+msgstr "यह कमेंट डिलीट कर दिया गया है"
 
 #: app/routes/($lang).events.aipictors-4th-anniversary/route.tsx
 msgid "投稿された作品に書かれていたモデル"
@@ -24409,6 +24488,10 @@ msgstr "सपोर्ट कॉइन मिले"
 #: app/routes/($lang).generation_.studio/components/studio-layer-detail.tsx
 msgid "生成に使用（領域として渡す）"
 msgstr "जनरेशन के लिए उपयोग करें (क्षेत्र के रूप में पास करें)"
+
+#: app/routes/($lang).my.comments/components/my-comment-history.tsx
+msgid "コメントの種類"
+msgstr "कमेंट का प्रकार"
 
 #: app/components/gallery-header.tsx
 msgid "ギャラリー"
@@ -27810,6 +27893,10 @@ msgstr "प्राप्त किया"
 msgid "入賞・ランキング"
 msgstr "पुरस्कार और रैंकिंग"
 
+#: app/routes/($lang).my.comments/components/my-comment-history.tsx
+msgid "まだ返信したことはありません"
+msgstr "आपने अभी तक कोई रिप्लाई नहीं किया है"
+
 #: app/components/user/follow-suggestions.tsx
 #: app/routes/($lang)._main.posts.$post._index/components/work-container.tsx
 #: app/routes/($lang)._main.r.posts.$post._index/components/sensitive-work-container.tsx
@@ -29227,6 +29314,10 @@ msgstr "“rim lighting” या “silver armor” जैसे शब्द�
 msgid "枠"
 msgstr "फ़्रेम"
 
+#: app/routes/($lang).my.comments/components/my-comment-history.tsx
+msgid "付けたコメント"
+msgstr "पोस्ट किए गए कमेंट"
+
 #: app/routes/($lang)._main.new.image/components/post-form-item-generation-params.tsx
 msgid "Prompts"
 msgstr "प्रॉम्प्ट"
@@ -30250,6 +30341,11 @@ msgstr "प्रीमियम कॉइन कभी एक्सपायर
 msgid "（挿絵など）"
 msgstr "(इमेज)"
 
+#: app/config.ts
+msgctxt "meta"
+msgid "Comments you posted and comments on your works"
+msgstr "आपके द्वारा पोस्ट किए गए कमेंट और आपकी कृतियों पर आए कमेंट"
+
 #: app/routes/($lang).settings.profile/components/avatar-frame-studio.tsx
 #: app/utils/user-avatar-frame.ts
 msgid "プラン限定"
@@ -31258,6 +31354,7 @@ msgstr "यह प्लान नहीं मिला"
 
 #: app/routes/($lang)._main._index/components/home-notification-row.tsx
 #: app/routes/($lang)._main.notifications/components/notification-list-contents.tsx
+#: app/routes/($lang).my.comments/components/my-comment-history.tsx
 msgid "未返信"
 msgstr "जवाब नहीं दिया"
 
@@ -32677,6 +32774,10 @@ msgstr "ईमेल लॉग इन अभी सेट अप नहीं �
 msgid "その日のうちに使わなかった分は翌日に持ち越せません。毎日少しずつ作るのがお得です。"
 msgstr "बचे हुए दैनिक कॉइन अगले दिन नहीं जुड़ते, इसलिए हर दिन थोड़ा जनरेट करना सबसे अच्छा है।"
 
+#: app/routes/($lang).my.comments/components/my-comment-history.tsx
+msgid "もらったコメント"
+msgstr "प्राप्त हुए कमेंट"
+
 #: app/components/support-super-chat.tsx
 msgid "作品への推しは終了しました。推しはユーザー（プロフィール）への推しだけになりました"
 msgstr "कृतियों पर सपोर्ट बंद हो गया है। अब आप सिर्फ़ यूज़र्स को (उनकी प्रोफ़ाइल से) सपोर्ट कर सकते हैं"
@@ -32976,6 +33077,10 @@ msgstr "कृपया पहले यहाँ भुगतान करे�
 msgctxt "Plans"
 msgid "プラン"
 msgstr "प्लान"
+
+#: app/routes/($lang).my.comments/components/my-comment-history.tsx
+msgid "時間をおいて開き直してください"
+msgstr "कृपया थोड़ी देर बाद फिर से लोड करने का प्रयास करें"
 
 #: app/routes/($lang)._main.search/components/search-users-panel.tsx
 msgid "活動期間: 指定なし"
@@ -34021,6 +34126,10 @@ msgstr "{freeAmount} pt (फ़्री)"
 #: app/routes/($lang)._main.plus._index/components/prepaid-pass-panel.tsx
 msgid "1年"
 msgstr "1 साल"
+
+#: app/routes/($lang).my.comments/components/my-comment-history.tsx
+msgid "削除された作品"
+msgstr "डिलीट की गई कृति"
 
 #: app/routes/($lang)._main.help._index/components/help-sections.ts
 msgid "動画は無料で 1 本 30 秒・1 日合計 60 秒、有料プランで 1 本 60 秒・1 日合計 180 秒まで投稿できます。"
@@ -35846,6 +35955,7 @@ msgstr "और मेनू"
 #: app/routes/($lang)._main._index/components/home-notification-row.tsx
 #: app/routes/($lang)._main.posts.$post._index/components/work-comment-response.tsx
 #: app/routes/($lang)._main.posts.$post._index/components/work-comment.tsx
+#: app/routes/($lang).my.comments/components/my-comment-history.tsx
 msgid "返信"
 msgstr "जवाब दें"
 
@@ -36412,6 +36522,11 @@ msgstr "आपकी एंट्री"
 msgid "手をついて脚を開く"
 msgstr "ज़मीन पर हाथ, पैर खुले हुए"
 
+#: app/config.ts
+msgctxt "meta"
+msgid "コメント履歴"
+msgstr "कमेंट हिस्ट्री"
+
 #: app/routes/($lang).settings.color/route.tsx
 #: app/utils/image-filter-utils.ts
 msgid "イエロー"
@@ -36549,6 +36664,10 @@ msgstr "कोई इमेज फ़ाइल चुनें"
 msgid "今日に戻る"
 msgstr "आज पर वापस जाएँ"
 
+#: app/routes/($lang).my.comments/components/my-comment-history.tsx
+msgid "まだコメントは届いていません"
+msgstr "अभी तक कोई कमेंट प्राप्त नहीं हुआ है"
+
 #: app/routes/($lang).settings.creator-rewards/components/creator-rewards-page.tsx
 msgid "もらった推しの明細"
 msgstr "प्राप्त सपोर्ट का इतिहास"
@@ -36570,6 +36689,10 @@ msgstr "विशिष्ट वाणिज्यिक लेनदेन अ
 #: app/routes/($lang).generation._index/components/generation-config-restoration.tsx
 msgid "構成のURLを読み込めませんでした"
 msgstr "रेसिपी URL लोड नहीं किया जा सका।"
+
+#: app/routes/($lang).my.comments/components/my-comment-history.tsx
+msgid "まだコメントしたことはありません"
+msgstr "आपने अभी तक कोई कमेंट नहीं किया है"
 
 #: app/routes/($lang).ip._index/route.tsx
 msgid "プライバシーについて"
@@ -39733,6 +39856,10 @@ msgstr "फ़ील्ड ऑफ़ व्यू"
 #: app/routes/($lang)._main.tags._index/components/tags-index-view.tsx
 msgid "最近の投稿で多く使われているタグ"
 msgstr "हाल ही में बहुत ज़्यादा इस्तेमाल किया गया"
+
+#: app/routes/($lang).my.comments/components/my-comment-history.tsx
+msgid "あなたの作品へのコメント"
+msgstr "आपकी कृतियों पर कमेंट"
 
 #: app/routes/($lang).app._index/components/app-about-header.tsx
 msgid "Aipictorsのアプリが登場"

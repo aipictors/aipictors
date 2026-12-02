@@ -2129,6 +2129,10 @@ msgstr "เลิกติดตาม {0} แล้ว"
 msgid "チャットサポート"
 msgstr "แชตซัพพอร์ต"
 
+#: app/routes/($lang).my.comments/components/my-comment-history.tsx
+msgid "未返信 {unrepliedCount}"
+msgstr "ยังไม่ได้ตอบกลับ {unrepliedCount}"
+
 #: app/routes/($lang)._main.themes._index/components/theme-container.tsx
 #: app/routes/($lang)._main.themes._index/components/theme-hero.tsx
 #: app/routes/($lang).events.$event._index/components/event-award-work-list.tsx
@@ -2374,6 +2378,10 @@ msgstr "หัวข้อก่อนหน้า"
 #: app/components/home-footer.tsx
 msgid "コインの利用に関するガイドライン"
 msgstr "แนวทางการใช้งานเหรียญ"
+
+#: app/routes/($lang).my.comments/components/my-comment-history.tsx
+msgid "付けたコメントと、もらった返信。自分の作品に付いたコメントもここで見返せます。"
+msgstr "ความคิดเห็นที่คุณเคยโพสต์และได้รับ คุณสามารถดูความคิดเห็นที่อยู่ในผลงานของคุณได้ที่นี่"
 
 #: app/routes/($lang)._main.models.upload/components/user-model-upload-form.tsx
 msgid "アップロードして公開"
@@ -2767,6 +2775,7 @@ msgstr "วันหมดอายุของพาส"
 #: app/routes/($lang).my._index/components/my-collected-works.tsx
 #: app/routes/($lang).my._index/components/my-home-contents.tsx
 #: app/routes/($lang).my._index/components/works-settings.tsx
+#: app/routes/($lang).my.comments/components/my-comment-history.tsx
 #: app/routes/($lang).my.events/route.tsx
 #: app/routes/($lang).my.histories/route.tsx
 #: app/routes/($lang).r.albums._index/route.tsx
@@ -3236,6 +3245,7 @@ msgstr "มีโมเดล 3D ของ Pictor-chan ให้ใช้งา�
 
 #: app/components/model-library/model-library.tsx
 #: app/routes/($lang).generation_.studio/components/studio-shared-browser.tsx
+#: app/routes/($lang).my.comments/components/my-comment-history.tsx
 #: app/routes/($lang).settings.discord/components/discord-link-page.tsx
 #: app/routes/($lang).settings.points/components/coin-support-tab.tsx
 msgid "読み込めませんでした"
@@ -3510,6 +3520,10 @@ msgstr "คำเตือนสำคัญ"
 #: app/routes/($lang)._main.models.upload/components/user-model-upload-form.tsx
 msgid "確認中 {hashPercent}%"
 msgstr "กำลังตรวจสอบ {hashPercent}%"
+
+#: app/routes/($lang).my.comments/components/my-comment-history.tsx
+msgid "作品にコメントが付くと、ここに届きます"
+msgstr "เมื่อมีคนคอมเมนต์ผลงานของคุณ มันจะแสดงที่นี่"
 
 #: app/components/requests/request-ui.tsx
 #: app/routes/($lang).requests.plans.$plan/route.tsx
@@ -4340,6 +4354,7 @@ msgid "迷ったら、今週の人気作品から見てみましょう！"
 msgstr "ถ้าเลือกไม่ถูก ลองดูผลงานยอดนิยมของสัปดาห์นี้เลย!"
 
 #: app/routes/($lang)._main.notifications/components/notification-list-contents.tsx
+#: app/routes/($lang).my.comments/components/my-comment-history.tsx
 msgid "返信済み"
 msgstr "ตอบกลับแล้ว"
 
@@ -5545,6 +5560,10 @@ msgstr "โลโก้สี่เหลี่ยมดีไซน์เรี
 msgid "このモデルのおすすめ設定"
 msgstr "การตั้งค่าแนะนำสำหรับโมเดลนี้"
 
+#: app/routes/($lang).my/components/my-contents.tsx
+msgid "次の項目"
+msgstr "รายการถัดไป"
+
 #: app/routes/($lang).generation._index/components/scene-3d/scene-3d-background-panel.tsx
 msgid "描き直す強さ"
 msgstr "ระดับการวาดใหม่"
@@ -6439,6 +6458,10 @@ msgstr "รหัสข้อผิดพลาด {0} หากยังเป�
 #: app/routes/($lang).generation_.studio/utils/studio-doll-shape.ts
 msgid "筋肉質"
 msgstr "กล้ามเนื้อ"
+
+#: app/routes/($lang).my.comments/components/my-comment-history.tsx
+msgid "気になった作品にコメントすると、ここに残ります"
+msgstr "เมื่อคุณคอมเมนต์ผลงานที่สนใจ มันจะแสดงที่นี่"
 
 #: app/components/responsive-pagination.tsx
 msgid "移動するページ番号"
@@ -8665,6 +8688,10 @@ msgstr "ความละเอียดสูงหรือโมเดลเ
 msgid "Aipictorsの使い方について詳しく"
 msgstr "รายละเอียดวิธีใช้ Aipictors"
 
+#: app/routes/($lang).my.comments/components/my-comment-history.tsx
+msgid "押すと開きます"
+msgstr "กดเพื่อเปิด"
+
 #: app/routes/($lang).my._index/components/my-home-contents.tsx
 msgctxt "Disabled"
 msgid "停止中"
@@ -9129,6 +9156,10 @@ msgstr "อันดับการสนับสนุนและอันด
 msgid "生成履歴から選ぶ"
 msgstr "เลือกจากประวัติการสร้าง"
 
+#: app/routes/($lang).my/components/my-contents.tsx
+msgid "前の項目"
+msgstr "รายการก่อนหน้า"
+
 #: app/routes/($lang)._main.specified-commercial-transaction-act/route.tsx
 msgid "「Aipictors」 AIコンテンツに出会えるプラットフォームを提供しています。新しいクリエイター、ユーザとのコミュニケーションを支えます。"
 msgstr "Aipictors ให้บริการแพลตฟอร์มที่คุณจะได้ค้นพบเนื้อหา AI โดยเราสนับสนุนการสื่อสารระหว่างครีเอเตอร์หน้าใหม่และผู้ใช้"
@@ -9536,6 +9567,7 @@ msgid "テイスト「リアル」で投稿する"
 msgstr "โพสต์ในสไตล์ “Real”"
 
 #: app/routes/($lang)._main._index/components/home-notification-lists.tsx
+#: app/routes/($lang).my.comments/components/my-comment-history.tsx
 msgid "作品へのコメント"
 msgstr "ความคิดเห็นในผลงาน"
 
@@ -11574,6 +11606,11 @@ msgstr "ผลงานก่อนหน้า"
 msgid "通報の理由を書いてください"
 msgstr "ระบุเหตุผลที่รายงาน"
 
+#: app/routes/($lang).my.comments/components/my-comment-history.tsx
+#: app/routes/($lang).my/components/my-contents.tsx
+msgid "コメント履歴"
+msgstr "ประวัติความคิดเห็น"
+
 #: app/routes/($lang)._main.invite/route.tsx
 msgctxt "meta"
 msgid "Aipictors の紹介特典。あなたの紹介リンクから登録した友だちにフリーコイン300枚、友だちがはじめて生成・投稿するとあなたに300枚、プランに加入すると2,000枚。"
@@ -11994,6 +12031,7 @@ msgstr "โมเดลที่ใช้ในส่วนประกอบน
 #: app/routes/($lang).generation._index/components/config-view/generation-style-gallery-dialog.tsx
 #: app/routes/($lang).generation._index/components/generation-side-tabs-view/generation-coin-history-tab.tsx
 #: app/routes/($lang).generation.home/components/generation-home-view.tsx
+#: app/routes/($lang).my.comments/components/my-comment-history.tsx
 #: app/routes/($lang).posts.gallery.$workId/route.tsx
 #: app/routes/($lang).settings.points/components/coin-history-tab.tsx
 msgid "もっと見る"
@@ -12352,6 +12390,11 @@ msgctxt "meta"
 msgid "通知・いいね設定"
 msgstr "การตั้งค่าการแจ้งเตือนและการถูกใจ"
 
+#. placeholder {0}: parent.user?.name ?? t`匿名`
+#: app/routes/($lang).my.comments/components/my-comment-history.tsx
+msgid "{0} さんへの返信"
+msgstr "ตอบกลับหา {0}"
+
 #: app/components/model-library/model-library.tsx
 msgid "リストで表示"
 msgstr "มุมมองรายการ"
@@ -12482,6 +12525,7 @@ msgid "報酬（7 日後から振込の対象）"
 msgstr "เงินรางวัล (สามารถรับเงินได้หลังจากผ่านไป 7 วัน)"
 
 #: app/routes/($lang)._main.comments.new._index/components/new-comment-card.tsx
+#: app/routes/($lang).my.comments/components/my-comment-history.tsx
 msgctxt "the work"
 msgid "作品"
 msgstr "ผลงาน"
@@ -14404,6 +14448,7 @@ msgstr "ตั้งค่าแล้วไม่สามารถยกเล
 #: app/routes/($lang)._main.comments.new._index/components/new-comment-card.tsx
 #: app/routes/($lang)._main.users.$user._index/components/user-support-ranking-section.tsx
 #: app/routes/($lang)._main.users.$user.supports/route.tsx
+#: app/routes/($lang).my.comments/components/my-comment-history.tsx
 msgid "匿名"
 msgstr "ไม่ระบุตัวตน"
 
@@ -14459,6 +14504,10 @@ msgstr "ยังไม่มีคอมมิชชัน"
 msgctxt "Promotional work"
 msgid "宣伝作品"
 msgstr "ผลงานโปรโมต"
+
+#: app/routes/($lang).my.comments/components/my-comment-history.tsx
+msgid "作品で見る"
+msgstr "ดูที่ผลงาน"
 
 #: app/routes/($lang).settings.account._index/components/sns-connect-section.tsx
 msgid "確認メールのリンクを開くと、そのメールアドレスでログインできるようになります。ログイン用のアドレスはプロフィールには公開されません。"
@@ -14756,6 +14805,10 @@ msgstr "แพ็กเกจการสร้างรูปภาพ"
 msgid "作者さんが FANZA で販売している作品です"
 msgstr "ผลงานที่ผู้สร้างขายบน FANZA"
 
+#: app/routes/($lang).my.comments/components/my-comment-history.tsx
+msgid "届いたコメントにはすべて返信しています"
+msgstr "คุณได้ตอบกลับความคิดเห็นที่ได้รับทั้งหมดแล้ว"
+
 #. placeholder {0}: results.length
 #. placeholder {1}: fulfilled.length
 #: app/routes/($lang)._main.new.image/hooks/use-post-image-generation-results.ts
@@ -14903,6 +14956,7 @@ msgstr "เกี่ยวกับคุณ"
 #: app/components/genre-works/genre-new-works.tsx
 #: app/routes/($lang)._main._index/components/home-notification-lists.tsx
 #: app/routes/($lang)._main._index/components/home-works-filter-panel.tsx
+#: app/routes/($lang).my.comments/components/my-comment-history.tsx
 #: app/routes/($lang).r._index/components/sensitive-works-filter-bar.tsx
 #: app/routes/($lang).settings.points/utils/coin-ledger.ts
 msgid "昨日"
@@ -15048,6 +15102,10 @@ msgstr "ชำระเงินผ่านบัตรเครดิตด้
 #: app/routes/($lang)._main.plus._index/components/plus-form.tsx
 msgid "追加のカード認証が必要ですが、決済画面を開けませんでした。時間をおいて再度お試しください。"
 msgstr "บัตรของคุณต้องมีการยืนยันเพิ่มเติม แต่เราไม่สามารถเปิดหน้าชำระเงินได้ ลองอีกครั้งในภายหลัง"
+
+#: app/routes/($lang).my.comments/components/my-comment-history.tsx
+msgid "読み込んだ分の中から絞り込んでいます。古いコメントは「もっと見る」で読み込めます。"
+msgstr "จำกัดการแสดงผลจากรายการที่โหลดมาแล้ว สามารถโหลดความคิดเห็นเก่าเพิ่มเติมได้ที่ \"ดูเพิ่มเติม\""
 
 #: app/routes/($lang).events.$event._index/route.tsx
 msgid "{endAtText} まで"
@@ -17115,6 +17173,7 @@ msgid "もっと見る({0})"
 msgstr "ดูเพิ่มเติม ({0})"
 
 #: app/routes/($lang)._main.notifications/components/notification-list-contents.tsx
+#: app/routes/($lang).my.comments/components/my-comment-history.tsx
 msgid "未返信のコメントはありません"
 msgstr "ไม่มีความคิดเห็นที่ยังไม่ได้ตอบกลับ"
 
@@ -17368,6 +17427,10 @@ msgstr "แชร์ไปยังแอปอื่น"
 msgctxt "Post"
 msgid "作品を投稿"
 msgstr "โพสต์ผลงาน"
+
+#: app/routes/($lang).my.comments/components/my-comment-history.tsx
+msgid "作者がいいね"
+msgstr "ผู้สร้างถูกใจ"
 
 #: app/routes/($lang)._main.plus._index/components/plus-sticky-cta.tsx
 msgid "初月¥{firstMonthPrice}・2か月目から¥{price}/月{usd}・いつでも解約OK"
@@ -17869,6 +17932,11 @@ msgstr "ข้อความแนวตั้งเมื่อเพิ่ม
 msgctxt "gacha-prize"
 msgid "日輪と月輪"
 msgstr "วงแหวนพระอาทิตย์และพระจันทร์"
+
+#. placeholder {0}: responses.length
+#: app/routes/($lang).my.comments/components/my-comment-history.tsx
+msgid "返信 {0} 件"
+msgstr "ตอบกลับ {0} รายการ"
 
 #: app/components/home-footer.tsx
 msgid "コンテンツ"
@@ -21207,6 +21275,7 @@ msgstr "มาใหม่"
 #: app/routes/($lang)._main._index/components/home-notification-lists.tsx
 #: app/routes/($lang)._main.themes._index/components/theme-list.tsx
 #: app/routes/($lang)._main.themes._index/components/theme-week-strip.tsx
+#: app/routes/($lang).my.comments/components/my-comment-history.tsx
 #: app/routes/($lang).settings.points/utils/coin-ledger.ts
 msgid "今日"
 msgstr "วันนี้"
@@ -21732,6 +21801,11 @@ msgstr "คุณภาพต่ำ (รวดเร็ว)"
 #: app/components/user-models/user-model-limit-card.tsx
 msgid "1か月に登録できる容量：無料 {freeLimit}GB・ライト {liteLimit}GB・スタンダード {standardLimit}GB・プレミアム {premiumLimit}GB"
 msgstr "พื้นที่เก็บข้อมูลต่อเดือน: ฟรี {freeLimit}GB · Lite {liteLimit}GB · Standard {standardLimit}GB · Premium {premiumLimit}GB"
+
+#. placeholder {0}: responses.length
+#: app/routes/($lang).my.comments/components/my-comment-history.tsx
+msgid "もらった返信 {0} 件"
+msgstr "ได้รับคำตอบกลับ {0} รายการ"
 
 #: app/routes/($lang)._main.new.image/components/post-image-form-uploader.tsx
 #: app/routes/($lang)._main.new.image/components/post-text-form-uploader.tsx
@@ -22638,6 +22712,7 @@ msgstr "ชื่อผู้สร้าง<0>*</0>"
 #~ msgstr "ตั้งค่าทั้งหมดด้วยพรีเซ็ตนี้"
 
 #: app/routes/($lang)._main.notifications/components/notification-list-contents.tsx
+#: app/routes/($lang).my.comments/components/my-comment-history.tsx
 msgid "返信する"
 msgstr "ตอบกลับ"
 
@@ -23428,6 +23503,10 @@ msgstr "แตะแขนขาบนหน้าจอ 3D หรือเล�
 #: app/routes/($lang).generation._index/components/config-view/generation-config-memo-button.tsx
 msgid "生成情報にメモをつけて保存、復元することができます。"
 msgstr "สามารถบันทึกและกู้คืนข้อมูลการสร้างพร้อมบันทึกช่วยจำได้"
+
+#: app/routes/($lang).my.comments/components/my-comment-history.tsx
+msgid "このコメントは削除されました"
+msgstr "ความคิดเห็นนี้ถูกลบไปแล้ว"
 
 #: app/routes/($lang).events.aipictors-4th-anniversary/route.tsx
 msgid "投稿された作品に書かれていたモデル"
@@ -24411,6 +24490,10 @@ msgstr "รับเหรียญสนับสนุน"
 #: app/routes/($lang).generation_.studio/components/studio-layer-detail.tsx
 msgid "生成に使用（領域として渡す）"
 msgstr "ใช้สำหรับการสร้าง (ส่งเป็นพื้นที่)"
+
+#: app/routes/($lang).my.comments/components/my-comment-history.tsx
+msgid "コメントの種類"
+msgstr "ประเภทความคิดเห็น"
 
 #: app/components/gallery-header.tsx
 msgid "ギャラリー"
@@ -27812,6 +27895,10 @@ msgstr "ได้รับแล้ว"
 msgid "入賞・ランキング"
 msgstr "รางวัลและอันดับ"
 
+#: app/routes/($lang).my.comments/components/my-comment-history.tsx
+msgid "まだ返信したことはありません"
+msgstr "ยังไม่มีการตอบกลับ"
+
 #: app/components/user/follow-suggestions.tsx
 #: app/routes/($lang)._main.posts.$post._index/components/work-container.tsx
 #: app/routes/($lang)._main.r.posts.$post._index/components/sensitive-work-container.tsx
@@ -29229,6 +29316,10 @@ msgstr "การใส่คำอธิบายทิศทางแสงห
 msgid "枠"
 msgstr "กรอบ"
 
+#: app/routes/($lang).my.comments/components/my-comment-history.tsx
+msgid "付けたコメント"
+msgstr "ความคิดเห็นที่โพสต์"
+
 #: app/routes/($lang)._main.new.image/components/post-form-item-generation-params.tsx
 msgid "Prompts"
 msgstr "พรอมต์"
@@ -30252,6 +30343,11 @@ msgstr "เหรียญพรีเมียมไม่มีวันหม
 msgid "（挿絵など）"
 msgstr "(รูปภาพ)"
 
+#: app/config.ts
+msgctxt "meta"
+msgid "Comments you posted and comments on your works"
+msgstr "ความคิดเห็นที่คุณโพสต์และความคิดเห็นในผลงานของคุณ"
+
 #: app/routes/($lang).settings.profile/components/avatar-frame-studio.tsx
 #: app/utils/user-avatar-frame.ts
 msgid "プラン限定"
@@ -31260,6 +31356,7 @@ msgstr "ไม่พบแพ็กเกจนี้"
 
 #: app/routes/($lang)._main._index/components/home-notification-row.tsx
 #: app/routes/($lang)._main.notifications/components/notification-list-contents.tsx
+#: app/routes/($lang).my.comments/components/my-comment-history.tsx
 msgid "未返信"
 msgstr "ยังไม่ตอบกลับ"
 
@@ -32679,6 +32776,10 @@ msgstr "ยังไม่ได้ตั้งค่าการเข้าส
 msgid "その日のうちに使わなかった分は翌日に持ち越せません。毎日少しずつ作るのがお得です。"
 msgstr "เหรียญที่ไม่ได้ใช้ในวันนั้นจะไม่สามารถยกยอดไปวันถัดไปได้ การทยอยสร้างทีละนิดทุกวันจะคุ้มค่าที่สุด"
 
+#: app/routes/($lang).my.comments/components/my-comment-history.tsx
+msgid "もらったコメント"
+msgstr "ความคิดเห็นที่ได้รับ"
+
 #: app/components/support-super-chat.tsx
 msgid "作品への推しは終了しました。推しはユーザー（プロフィール）への推しだけになりました"
 msgstr "ยกเลิกการสนับสนุนผลงานแล้ว ตอนนี้คุณสามารถสนับสนุนผู้ใช้ได้ผ่านโปรไฟล์เท่านั้น"
@@ -32978,6 +33079,10 @@ msgstr "โปรดชำระเงินที่นี่ก่อน เ�
 msgctxt "Plans"
 msgid "プラン"
 msgstr "แพ็กเกจ"
+
+#: app/routes/($lang).my.comments/components/my-comment-history.tsx
+msgid "時間をおいて開き直してください"
+msgstr "โปรดลองโหลดใหม่อีกครั้งในภายหลัง"
 
 #: app/routes/($lang)._main.search/components/search-users-panel.tsx
 msgid "活動期間: 指定なし"
@@ -34023,6 +34128,10 @@ msgstr "{freeAmount} pt (ฟรี)"
 #: app/routes/($lang)._main.plus._index/components/prepaid-pass-panel.tsx
 msgid "1年"
 msgstr "1 ปี"
+
+#: app/routes/($lang).my.comments/components/my-comment-history.tsx
+msgid "削除された作品"
+msgstr "ผลงานที่ถูกลบ"
 
 #: app/routes/($lang)._main.help._index/components/help-sections.ts
 msgid "動画は無料で 1 本 30 秒・1 日合計 60 秒、有料プランで 1 本 60 秒・1 日合計 180 秒まで投稿できます。"
@@ -35848,6 +35957,7 @@ msgstr "เมนูอื่น ๆ"
 #: app/routes/($lang)._main._index/components/home-notification-row.tsx
 #: app/routes/($lang)._main.posts.$post._index/components/work-comment-response.tsx
 #: app/routes/($lang)._main.posts.$post._index/components/work-comment.tsx
+#: app/routes/($lang).my.comments/components/my-comment-history.tsx
 msgid "返信"
 msgstr "ตอบกลับ"
 
@@ -36414,6 +36524,11 @@ msgstr "ผลงานที่เข้าร่วมของคุณ"
 msgid "手をついて脚を開く"
 msgstr "มือแตะพื้นและแยกขา"
 
+#: app/config.ts
+msgctxt "meta"
+msgid "コメント履歴"
+msgstr "ประวัติความคิดเห็น"
+
 #: app/routes/($lang).settings.color/route.tsx
 #: app/utils/image-filter-utils.ts
 msgid "イエロー"
@@ -36551,6 +36666,10 @@ msgstr "เลือกไฟล์รูปภาพ"
 msgid "今日に戻る"
 msgstr "กลับไปวันนี้"
 
+#: app/routes/($lang).my.comments/components/my-comment-history.tsx
+msgid "まだコメントは届いていません"
+msgstr "ยังไม่มีความคิดเห็นเข้ามา"
+
 #: app/routes/($lang).settings.creator-rewards/components/creator-rewards-page.tsx
 msgid "もらった推しの明細"
 msgstr "ประวัติการได้รับการสนับสนุน"
@@ -36572,6 +36691,10 @@ msgstr "ข้อมูลตามกฎหมายธุรกรรมเช
 #: app/routes/($lang).generation._index/components/generation-config-restoration.tsx
 msgid "構成のURLを読み込めませんでした"
 msgstr "ไม่สามารถโหลด URL ของการตั้งค่าได้"
+
+#: app/routes/($lang).my.comments/components/my-comment-history.tsx
+msgid "まだコメントしたことはありません"
+msgstr "คุณยังไม่ได้แสดงความคิดเห็นใดๆ"
 
 #: app/routes/($lang).ip._index/route.tsx
 msgid "プライバシーについて"
@@ -39735,6 +39858,10 @@ msgstr "มุมมองภาพ (ยิ่งน้อยยิ่งเท�
 #: app/routes/($lang)._main.tags._index/components/tags-index-view.tsx
 msgid "最近の投稿で多く使われているタグ"
 msgstr "แท็กที่ใช้บ่อยในโพสต์ล่าสุด"
+
+#: app/routes/($lang).my.comments/components/my-comment-history.tsx
+msgid "あなたの作品へのコメント"
+msgstr "ความคิดเห็นในผลงานของคุณ"
 
 #: app/routes/($lang).app._index/components/app-about-header.tsx
 msgid "Aipictorsのアプリが登場"

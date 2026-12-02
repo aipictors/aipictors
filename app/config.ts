@@ -1714,6 +1714,14 @@ export const META: { [key: string]: MetaData } = {
     }),
     isIndex: false,
   },
+  MY_COMMENTS: {
+    title: msg({ message: "コメント履歴", context: "meta" }),
+    description: msg({
+      message: "Comments you posted and comments on your works",
+      context: "meta",
+    }),
+    isIndex: false,
+  },
   MY_VIEWS: {
     title: msg({ message: "閲覧履歴", context: "meta" }),
     description: msg({

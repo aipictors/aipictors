@@ -2129,6 +2129,10 @@ msgstr "Berhenti mengikuti {0}"
 msgid "チャットサポート"
 msgstr "Dukungan Chat"
 
+#: app/routes/($lang).my.comments/components/my-comment-history.tsx
+msgid "未返信 {unrepliedCount}"
+msgstr "Belum dibalas {unrepliedCount}"
+
 #: app/routes/($lang)._main.themes._index/components/theme-container.tsx
 #: app/routes/($lang)._main.themes._index/components/theme-hero.tsx
 #: app/routes/($lang).events.$event._index/components/event-award-work-list.tsx
@@ -2374,6 +2378,10 @@ msgstr "Tema hari sebelumnya"
 #: app/components/home-footer.tsx
 msgid "コインの利用に関するガイドライン"
 msgstr "Pedoman Koin"
+
+#: app/routes/($lang).my.comments/components/my-comment-history.tsx
+msgid "付けたコメントと、もらった返信。自分の作品に付いたコメントもここで見返せます。"
+msgstr "Komentar yang Anda kirim dan terima. Anda juga bisa meninjau komentar pada karya Anda di sini."
 
 #: app/routes/($lang)._main.models.upload/components/user-model-upload-form.tsx
 msgid "アップロードして公開"
@@ -2767,6 +2775,7 @@ msgstr "Batas waktu pas"
 #: app/routes/($lang).my._index/components/my-collected-works.tsx
 #: app/routes/($lang).my._index/components/my-home-contents.tsx
 #: app/routes/($lang).my._index/components/works-settings.tsx
+#: app/routes/($lang).my.comments/components/my-comment-history.tsx
 #: app/routes/($lang).my.events/route.tsx
 #: app/routes/($lang).my.histories/route.tsx
 #: app/routes/($lang).r.albums._index/route.tsx
@@ -3236,6 +3245,7 @@ msgstr "Model 3D Pictor-chan juga tersedia. Dapat digunakan bebas untuk pribadi,
 
 #: app/components/model-library/model-library.tsx
 #: app/routes/($lang).generation_.studio/components/studio-shared-browser.tsx
+#: app/routes/($lang).my.comments/components/my-comment-history.tsx
 #: app/routes/($lang).settings.discord/components/discord-link-page.tsx
 #: app/routes/($lang).settings.points/components/coin-support-tab.tsx
 msgid "読み込めませんでした"
@@ -3510,6 +3520,10 @@ msgstr "Peringatan Penting"
 #: app/routes/($lang)._main.models.upload/components/user-model-upload-form.tsx
 msgid "確認中 {hashPercent}%"
 msgstr "Memverifikasi {hashPercent}%"
+
+#: app/routes/($lang).my.comments/components/my-comment-history.tsx
+msgid "作品にコメントが付くと、ここに届きます"
+msgstr "Saat karya Anda mendapat komentar, akan muncul di sini"
 
 #: app/components/requests/request-ui.tsx
 #: app/routes/($lang).requests.plans.$plan/route.tsx
@@ -4340,6 +4354,7 @@ msgid "迷ったら、今週の人気作品から見てみましょう！"
 msgstr "Jika ragu, mari lihat dari karya populer minggu ini!"
 
 #: app/routes/($lang)._main.notifications/components/notification-list-contents.tsx
+#: app/routes/($lang).my.comments/components/my-comment-history.tsx
 msgid "返信済み"
 msgstr "Dibalas"
 
@@ -5545,6 +5560,10 @@ msgstr "Desain logo persegi sederhana. Cocok untuk ikon medsos."
 msgid "このモデルのおすすめ設定"
 msgstr "Pengaturan yang disarankan untuk model ini"
 
+#: app/routes/($lang).my/components/my-contents.tsx
+msgid "次の項目"
+msgstr "Item berikutnya"
+
 #: app/routes/($lang).generation._index/components/scene-3d/scene-3d-background-panel.tsx
 msgid "描き直す強さ"
 msgstr "Kekuatan gambar ulang"
@@ -6439,6 +6458,10 @@ msgstr "Kode kesalahan {0}. Jika terus terjadi, silakan coba lagi nanti."
 #: app/routes/($lang).generation_.studio/utils/studio-doll-shape.ts
 msgid "筋肉質"
 msgstr "Berotot"
+
+#: app/routes/($lang).my.comments/components/my-comment-history.tsx
+msgid "気になった作品にコメントすると、ここに残ります"
+msgstr "Saat Anda mengomentari karya yang menarik, akan muncul di sini"
 
 #: app/components/responsive-pagination.tsx
 msgid "移動するページ番号"
@@ -8665,6 +8688,10 @@ msgstr "Resolusi tinggi atau model tertentu"
 msgid "Aipictorsの使い方について詳しく"
 msgstr "Detail cara menggunakan Aipictors"
 
+#: app/routes/($lang).my.comments/components/my-comment-history.tsx
+msgid "押すと開きます"
+msgstr "Tekan untuk membuka"
+
 #: app/routes/($lang).my._index/components/my-home-contents.tsx
 msgctxt "Disabled"
 msgid "停止中"
@@ -9129,6 +9156,10 @@ msgstr "Apa itu peringkat dukungan dan peringkat kontribusi?"
 msgid "生成履歴から選ぶ"
 msgstr "Pilih dari riwayat pembuatan"
 
+#: app/routes/($lang).my/components/my-contents.tsx
+msgid "前の項目"
+msgstr "Item sebelumnya"
+
 #: app/routes/($lang)._main.specified-commercial-transaction-act/route.tsx
 msgid "「Aipictors」 AIコンテンツに出会えるプラットフォームを提供しています。新しいクリエイター、ユーザとのコミュニケーションを支えます。"
 msgstr "Kami menyediakan Aipictors, platform untuk menemukan konten AI dan mendukung komunikasi dengan kreator serta pengguna baru."
@@ -9536,6 +9567,7 @@ msgid "テイスト「リアル」で投稿する"
 msgstr "Unggah sebagai “Real”"
 
 #: app/routes/($lang)._main._index/components/home-notification-lists.tsx
+#: app/routes/($lang).my.comments/components/my-comment-history.tsx
 msgid "作品へのコメント"
 msgstr "Pada karya Anda"
 
@@ -11574,6 +11606,11 @@ msgstr "Karya sebelumnya"
 msgid "通報の理由を書いてください"
 msgstr "Harap tuliskan alasan pelaporan"
 
+#: app/routes/($lang).my.comments/components/my-comment-history.tsx
+#: app/routes/($lang).my/components/my-contents.tsx
+msgid "コメント履歴"
+msgstr "Riwayat komentar"
+
 #: app/routes/($lang)._main.invite/route.tsx
 msgctxt "meta"
 msgid "Aipictors の紹介特典。あなたの紹介リンクから登録した友だちにフリーコイン300枚、友だちがはじめて生成・投稿するとあなたに300枚、プランに加入すると2,000枚。"
@@ -11994,6 +12031,7 @@ msgstr "Model yang digunakan dalam konfigurasi saat ini tidak dapat digunakan un
 #: app/routes/($lang).generation._index/components/config-view/generation-style-gallery-dialog.tsx
 #: app/routes/($lang).generation._index/components/generation-side-tabs-view/generation-coin-history-tab.tsx
 #: app/routes/($lang).generation.home/components/generation-home-view.tsx
+#: app/routes/($lang).my.comments/components/my-comment-history.tsx
 #: app/routes/($lang).posts.gallery.$workId/route.tsx
 #: app/routes/($lang).settings.points/components/coin-history-tab.tsx
 msgid "もっと見る"
@@ -12352,6 +12390,11 @@ msgctxt "meta"
 msgid "通知・いいね設定"
 msgstr "Pengaturan Notifikasi & Suka"
 
+#. placeholder {0}: parent.user?.name ?? t`匿名`
+#: app/routes/($lang).my.comments/components/my-comment-history.tsx
+msgid "{0} さんへの返信"
+msgstr "Balasan ke {0}"
+
 #: app/components/model-library/model-library.tsx
 msgid "リストで表示"
 msgstr "Tampilan daftar"
@@ -12482,6 +12525,7 @@ msgid "報酬（7 日後から振込の対象）"
 msgstr "Hadiah (dapat dicairkan setelah 7 hari)"
 
 #: app/routes/($lang)._main.comments.new._index/components/new-comment-card.tsx
+#: app/routes/($lang).my.comments/components/my-comment-history.tsx
 msgctxt "the work"
 msgid "作品"
 msgstr "karya"
@@ -14404,6 +14448,7 @@ msgstr "Setelah diatur, tidak bisa dibatalkan. Promosi di luar slot promosi mela
 #: app/routes/($lang)._main.comments.new._index/components/new-comment-card.tsx
 #: app/routes/($lang)._main.users.$user._index/components/user-support-ranking-section.tsx
 #: app/routes/($lang)._main.users.$user.supports/route.tsx
+#: app/routes/($lang).my.comments/components/my-comment-history.tsx
 msgid "匿名"
 msgstr "Anonim"
 
@@ -14459,6 +14504,10 @@ msgstr "Belum ada komisi"
 msgctxt "Promotional work"
 msgid "宣伝作品"
 msgstr "Karya promosi"
+
+#: app/routes/($lang).my.comments/components/my-comment-history.tsx
+msgid "作品で見る"
+msgstr "Lihat pada karya"
 
 #: app/routes/($lang).settings.account._index/components/sns-connect-section.tsx
 msgid "確認メールのリンクを開くと、そのメールアドレスでログインできるようになります。ログイン用のアドレスはプロフィールには公開されません。"
@@ -14756,6 +14805,10 @@ msgstr "Paket pembuatan gambar"
 msgid "作者さんが FANZA で販売している作品です"
 msgstr "Karya yang dijual oleh kreator ini di FANZA"
 
+#: app/routes/($lang).my.comments/components/my-comment-history.tsx
+msgid "届いたコメントにはすべて返信しています"
+msgstr "Anda telah membalas semua komentar yang diterima"
+
 #. placeholder {0}: results.length
 #. placeholder {1}: fulfilled.length
 #: app/routes/($lang)._main.new.image/hooks/use-post-image-generation-results.ts
@@ -14903,6 +14956,7 @@ msgstr "Tentang Anda"
 #: app/components/genre-works/genre-new-works.tsx
 #: app/routes/($lang)._main._index/components/home-notification-lists.tsx
 #: app/routes/($lang)._main._index/components/home-works-filter-panel.tsx
+#: app/routes/($lang).my.comments/components/my-comment-history.tsx
 #: app/routes/($lang).r._index/components/sensitive-works-filter-bar.tsx
 #: app/routes/($lang).settings.points/utils/coin-ledger.ts
 msgid "昨日"
@@ -15048,6 +15102,10 @@ msgstr "Pembayaran kartu kredit via Stripe. Paket diperbarui otomatis setiap bul
 #: app/routes/($lang)._main.plus._index/components/plus-form.tsx
 msgid "追加のカード認証が必要ですが、決済画面を開けませんでした。時間をおいて再度お試しください。"
 msgstr "Kartu Anda butuh verifikasi tambahan, tetapi layar pembayaran tidak dapat dibuka. Silakan coba lagi nanti."
+
+#: app/routes/($lang).my.comments/components/my-comment-history.tsx
+msgid "読み込んだ分の中から絞り込んでいます。古いコメントは「もっと見る」で読み込めます。"
+msgstr "Difilter dari item yang dimuat. Komentar lama dapat dimuat dengan \"Tampilkan lebih banyak\"."
 
 #: app/routes/($lang).events.$event._index/route.tsx
 msgid "{endAtText} まで"
@@ -17115,6 +17173,7 @@ msgid "もっと見る({0})"
 msgstr "Lihat Lebih Banyak ({0})"
 
 #: app/routes/($lang)._main.notifications/components/notification-list-contents.tsx
+#: app/routes/($lang).my.comments/components/my-comment-history.tsx
 msgid "未返信のコメントはありません"
 msgstr "Tidak ada komentar yang menunggu balasan"
 
@@ -17368,6 +17427,10 @@ msgstr "Bagikan ke aplikasi lain"
 msgctxt "Post"
 msgid "作品を投稿"
 msgstr "Posting karya"
+
+#: app/routes/($lang).my.comments/components/my-comment-history.tsx
+msgid "作者がいいね"
+msgstr "Penulis menyukai"
 
 #: app/routes/($lang)._main.plus._index/components/plus-sticky-cta.tsx
 msgid "初月¥{firstMonthPrice}・2か月目から¥{price}/月{usd}・いつでも解約OK"
@@ -17869,6 +17932,11 @@ msgstr "Teks vertikal saat ditambahkan"
 msgctxt "gacha-prize"
 msgid "日輪と月輪"
 msgstr "Cincin Matahari dan Bulan"
+
+#. placeholder {0}: responses.length
+#: app/routes/($lang).my.comments/components/my-comment-history.tsx
+msgid "返信 {0} 件"
+msgstr "{0} balasan"
 
 #: app/components/home-footer.tsx
 msgid "コンテンツ"
@@ -21207,6 +21275,7 @@ msgstr "Baru"
 #: app/routes/($lang)._main._index/components/home-notification-lists.tsx
 #: app/routes/($lang)._main.themes._index/components/theme-list.tsx
 #: app/routes/($lang)._main.themes._index/components/theme-week-strip.tsx
+#: app/routes/($lang).my.comments/components/my-comment-history.tsx
 #: app/routes/($lang).settings.points/utils/coin-ledger.ts
 msgid "今日"
 msgstr "Hari ini"
@@ -21732,6 +21801,11 @@ msgstr "Kualitas rendah (cepat)"
 #: app/components/user-models/user-model-limit-card.tsx
 msgid "1か月に登録できる容量：無料 {freeLimit}GB・ライト {liteLimit}GB・スタンダード {standardLimit}GB・プレミアム {premiumLimit}GB"
 msgstr "Penyimpanan bulanan: Gratis {freeLimit}GB · Lite {liteLimit}GB · Standard {standardLimit}GB · Premium {premiumLimit}GB"
+
+#. placeholder {0}: responses.length
+#: app/routes/($lang).my.comments/components/my-comment-history.tsx
+msgid "もらった返信 {0} 件"
+msgstr "{0} balasan diterima"
 
 #: app/routes/($lang)._main.new.image/components/post-image-form-uploader.tsx
 #: app/routes/($lang)._main.new.image/components/post-text-form-uploader.tsx
@@ -22638,6 +22712,7 @@ msgstr "Nama pembuat<0>*</0>"
 #~ msgstr "Setel semua dengan preset ini"
 
 #: app/routes/($lang)._main.notifications/components/notification-list-contents.tsx
+#: app/routes/($lang).my.comments/components/my-comment-history.tsx
 msgid "返信する"
 msgstr "Balas"
 
@@ -23428,6 +23503,10 @@ msgstr "Ketuk anggota badan di tampilan 3D atau pilih salah satu di atas."
 #: app/routes/($lang).generation._index/components/config-view/generation-config-memo-button.tsx
 msgid "生成情報にメモをつけて保存、復元することができます。"
 msgstr "Anda dapat menyimpan dan memulihkan info pembuatan beserta memo."
+
+#: app/routes/($lang).my.comments/components/my-comment-history.tsx
+msgid "このコメントは削除されました"
+msgstr "Komentar ini telah dihapus"
 
 #: app/routes/($lang).events.aipictors-4th-anniversary/route.tsx
 msgid "投稿された作品に書かれていたモデル"
@@ -24411,6 +24490,10 @@ msgstr "Koin Dukungan Diterima"
 #: app/routes/($lang).generation_.studio/components/studio-layer-detail.tsx
 msgid "生成に使用（領域として渡す）"
 msgstr "Gunakan untuk pembuatan (lewati sebagai wilayah)"
+
+#: app/routes/($lang).my.comments/components/my-comment-history.tsx
+msgid "コメントの種類"
+msgstr "Jenis komentar"
 
 #: app/components/gallery-header.tsx
 msgid "ギャラリー"
@@ -27812,6 +27895,10 @@ msgstr "Telah diperoleh"
 msgid "入賞・ランキング"
 msgstr "Penghargaan & peringkat"
 
+#: app/routes/($lang).my.comments/components/my-comment-history.tsx
+msgid "まだ返信したことはありません"
+msgstr "Anda belum memberikan balasan"
+
 #: app/components/user/follow-suggestions.tsx
 #: app/routes/($lang)._main.posts.$post._index/components/work-container.tsx
 #: app/routes/($lang)._main.r.posts.$post._index/components/sensitive-work-container.tsx
@@ -29229,6 +29316,10 @@ msgstr "Kata seperti “rim lighting” atau “silver armor” memunculkan teks
 msgid "枠"
 msgstr "Bingkai"
 
+#: app/routes/($lang).my.comments/components/my-comment-history.tsx
+msgid "付けたコメント"
+msgstr "Komentar yang dikirim"
+
 #: app/routes/($lang)._main.new.image/components/post-form-item-generation-params.tsx
 msgid "Prompts"
 msgstr "Prompt"
@@ -30252,6 +30343,11 @@ msgstr "Koin premium tidak pernah kedaluwarsa. Mulai sekarang Anda juga akan men
 msgid "（挿絵など）"
 msgstr "(gambar)"
 
+#: app/config.ts
+msgctxt "meta"
+msgid "Comments you posted and comments on your works"
+msgstr "Komentar yang Anda kirim dan komentar pada karya Anda"
+
 #: app/routes/($lang).settings.profile/components/avatar-frame-studio.tsx
 #: app/utils/user-avatar-frame.ts
 msgid "プラン限定"
@@ -31260,6 +31356,7 @@ msgstr "Paket ini tidak ditemukan"
 
 #: app/routes/($lang)._main._index/components/home-notification-row.tsx
 #: app/routes/($lang)._main.notifications/components/notification-list-contents.tsx
+#: app/routes/($lang).my.comments/components/my-comment-history.tsx
 msgid "未返信"
 msgstr "Belum dibalas"
 
@@ -32679,6 +32776,10 @@ msgstr "Masuk dengan email belum disiapkan"
 msgid "その日のうちに使わなかった分は翌日に持ち越せません。毎日少しずつ作るのがお得です。"
 msgstr "Koin harian yang tidak digunakan tidak akan terbawa ke hari berikutnya. Buat sedikit setiap hari lebih menguntungkan."
 
+#: app/routes/($lang).my.comments/components/my-comment-history.tsx
+msgid "もらったコメント"
+msgstr "Komentar yang diterima"
+
 #: app/components/support-super-chat.tsx
 msgid "作品への推しは終了しました。推しはユーザー（プロフィール）への推しだけになりました"
 msgstr "Dukungan pada karya telah berakhir. Kini Anda hanya dapat memberi dukungan kepada pengguna (dari profil mereka)"
@@ -32978,6 +33079,10 @@ msgstr "Silakan bayar di sini terlebih dahulu, karena mendaftar Paket baru akan 
 msgctxt "Plans"
 msgid "プラン"
 msgstr "Paket"
+
+#: app/routes/($lang).my.comments/components/my-comment-history.tsx
+msgid "時間をおいて開き直してください"
+msgstr "Silakan coba muat ulang setelah beberapa saat"
 
 #: app/routes/($lang)._main.search/components/search-users-panel.tsx
 msgid "活動期間: 指定なし"
@@ -34023,6 +34128,10 @@ msgstr "{freeAmount} pt (gratis)"
 #: app/routes/($lang)._main.plus._index/components/prepaid-pass-panel.tsx
 msgid "1年"
 msgstr "1 tahun"
+
+#: app/routes/($lang).my.comments/components/my-comment-history.tsx
+msgid "削除された作品"
+msgstr "Karya yang dihapus"
 
 #: app/routes/($lang)._main.help._index/components/help-sections.ts
 msgid "動画は無料で 1 本 30 秒・1 日合計 60 秒、有料プランで 1 本 60 秒・1 日合計 180 秒まで投稿できます。"
@@ -35848,6 +35957,7 @@ msgstr "Lainnya"
 #: app/routes/($lang)._main._index/components/home-notification-row.tsx
 #: app/routes/($lang)._main.posts.$post._index/components/work-comment-response.tsx
 #: app/routes/($lang)._main.posts.$post._index/components/work-comment.tsx
+#: app/routes/($lang).my.comments/components/my-comment-history.tsx
 msgid "返信"
 msgstr "Balas"
 
@@ -36414,6 +36524,11 @@ msgstr "Karya Anda"
 msgid "手をついて脚を開く"
 msgstr "Tangan di tanah, kaki terbuka"
 
+#: app/config.ts
+msgctxt "meta"
+msgid "コメント履歴"
+msgstr "Riwayat komentar"
+
 #: app/routes/($lang).settings.color/route.tsx
 #: app/utils/image-filter-utils.ts
 msgid "イエロー"
@@ -36551,6 +36666,10 @@ msgstr "Pilih file gambar"
 msgid "今日に戻る"
 msgstr "Kembali ke hari ini"
 
+#: app/routes/($lang).my.comments/components/my-comment-history.tsx
+msgid "まだコメントは届いていません"
+msgstr "Belum ada komentar yang diterima"
+
 #: app/routes/($lang).settings.creator-rewards/components/creator-rewards-page.tsx
 msgid "もらった推しの明細"
 msgstr "Riwayat dukungan yang diterima"
@@ -36572,6 +36691,10 @@ msgstr "Undang-Undang Transaksi Komersial Tertentu"
 #: app/routes/($lang).generation._index/components/generation-config-restoration.tsx
 msgid "構成のURLを読み込めませんでした"
 msgstr "Gagal memuat URL resep."
+
+#: app/routes/($lang).my.comments/components/my-comment-history.tsx
+msgid "まだコメントしたことはありません"
+msgstr "Anda belum memberikan komentar"
 
 #: app/routes/($lang).ip._index/route.tsx
 msgid "プライバシーについて"
@@ -39735,6 +39858,10 @@ msgstr "Bidang pandang (Makin kecil makin telefoto)"
 #: app/routes/($lang)._main.tags._index/components/tags-index-view.tsx
 msgid "最近の投稿で多く使われているタグ"
 msgstr "Sering digunakan akhir-akhir ini"
+
+#: app/routes/($lang).my.comments/components/my-comment-history.tsx
+msgid "あなたの作品へのコメント"
+msgstr "Komentar pada karya Anda"
 
 #: app/routes/($lang).app._index/components/app-about-header.tsx
 msgid "Aipictorsのアプリが登場"
