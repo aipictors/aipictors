@@ -25,9 +25,11 @@ export function PhotoPlacementEditor(props: Props) {
   const { width, height } = photoCompositeSizeOf(props.sizeType)
   const shape = toHumanMaskShape(width, height, props.placement)
   const svgRef = useRef<SVGSVGElement>(null)
-  const dragRef = useRef<{ x: number; y: number; start: PhotoPlacement } | null>(
-    null,
-  )
+  const dragRef = useRef<{
+    x: number
+    y: number
+    start: PhotoPlacement
+  } | null>(null)
 
   const onPointerDown = (event: React.PointerEvent<SVGSVGElement>) => {
     const rect = svgRef.current?.getBoundingClientRect()

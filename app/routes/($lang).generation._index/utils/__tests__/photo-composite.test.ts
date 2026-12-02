@@ -52,8 +52,12 @@ describe("写真に合成", () => {
       maskDataUrl: null,
       fill: "1",
     }
-    expect(isPhotoCompositeActive(base, "data:image/jpeg;base64,AAA")).toBe(true)
-    expect(isPhotoCompositeActive(base, "data:image/jpeg;base64,BBB")).toBe(false)
+    expect(isPhotoCompositeActive(base, "data:image/jpeg;base64,AAA")).toBe(
+      true,
+    )
+    expect(isPhotoCompositeActive(base, "data:image/jpeg;base64,BBB")).toBe(
+      false,
+    )
     expect(isPhotoCompositeActive(base, "")).toBe(false)
     expect(
       isPhotoCompositeActive({ ...base, enabled: false }, base.photoDataUrl),

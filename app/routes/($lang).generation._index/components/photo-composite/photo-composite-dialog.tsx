@@ -170,7 +170,9 @@ export function PhotoCompositeDialog(props: Props) {
         fill: material?.inpaint?.fill ?? photoCompositeFill,
       })
       setIsOpen(false)
-      toast(t`写真に合成の設定を入れました。「生成」を押すと、枠の中にキャラが描かれます。`)
+      toast(
+        t`写真に合成の設定を入れました。「生成」を押すと、枠の中にキャラが描かれます。`,
+      )
     } catch {
       toast(t`写真の読み込みに失敗しました。もう一度お試しください。`)
     } finally {

@@ -377,7 +377,10 @@ export function GenerationSubmissionView(props: Props) {
      */
     // 写真への合成（Gemini・FLUX は部分的な描き直しができないので、ふつうの「画像から生成」になる）
     const isPhotoComposite =
-      isPhotoCompositeActive(getPhotoComposite(), context.config.i2iImageBase64) &&
+      isPhotoCompositeActive(
+        getPhotoComposite(),
+        context.config.i2iImageBase64,
+      ) &&
       context.config.modelType !== "GEMINI" &&
       context.config.modelType !== "FLUX"
     const generationType =
@@ -573,7 +576,10 @@ export function GenerationSubmissionView(props: Props) {
         return
       }
 
-      if (generationType === "IMAGE_TO_IMAGE" || generationType === "INPAINTING") {
+      if (
+        generationType === "IMAGE_TO_IMAGE" ||
+        generationType === "INPAINTING"
+      ) {
         const i2iFileUrl = await (async () => {
           const viewerToken = tokenData?.viewer?.token
           if (!viewerToken) {

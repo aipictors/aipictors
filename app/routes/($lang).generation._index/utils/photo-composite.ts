@@ -9,7 +9,11 @@ import { useSyncExternalStore } from "react"
 /** 立ち位置。cx: 足元の横位置、cy: 足元の縦位置、h: 身長（どれも画像に対する 0〜1） */
 export type PhotoPlacement = { cx: number; cy: number; h: number }
 
-export const defaultPhotoPlacement: PhotoPlacement = { cx: 0.5, cy: 0.97, h: 0.78 }
+export const defaultPhotoPlacement: PhotoPlacement = {
+  cx: 0.5,
+  cy: 0.97,
+  h: 0.78,
+}
 
 /** 写真の描き直しの強さ（0.9 前後でキャラがはっきり描かれ、写真の光に馴染む） */
 export const photoCompositeDenoise = 0.92
@@ -145,12 +149,20 @@ export const fitPhotoToGenerationSize = async (src: string) => {
   canvas.height = height
   const ctx = canvas.getContext("2d")
   if (!ctx) throw new Error("canvas unavailable")
-  const scale = Math.max(width / image.naturalWidth, height / image.naturalHeight)
+  const scale = Math.max(
+    width / image.naturalWidth,
+    height / image.naturalHeight,
+  )
   const dw = image.naturalWidth * scale
   const dh = image.naturalHeight * scale
   ctx.imageSmoothingQuality = "high"
   ctx.drawImage(image, (width - dw) / 2, (height - dh) / 2, dw, dh)
-  return { dataUrl: canvas.toDataURL("image/jpeg", 0.92), sizeType, width, height }
+  return {
+    dataUrl: canvas.toDataURL("image/jpeg", 0.92),
+    sizeType,
+    width,
+    height,
+  }
 }
 
 /** 合成の状態。写真は設定の「画像から生成」と同じ場所（i2iImageBase64）に入れ、ここは位置などを持つ */
@@ -275,7 +287,12 @@ export const renderSilhouetteMask = async (
   for (let i = 0; i < alpha.length; i++) {
     alpha[i] = pixels[i * 4 + 3] > 24 ? 255 : 0
   }
-  const grown = dilateMask(alpha, width, height, Math.round(Math.max(width, height) / 90))
+  const grown = dilateMask(
+    alpha,
+    width,
+    height,
+    Math.round(Math.max(width, height) / 90),
+  )
   const out = ctx.createImageData(width, height)
   for (let i = 0; i < grown.length; i++) {
     out.data[i * 4] = grown[i]
@@ -308,7 +325,10 @@ export const coverPhotoToSize = async (
   canvas.height = height
   const ctx = canvas.getContext("2d")
   if (!ctx) throw new Error("canvas unavailable")
-  const scale = Math.max(width / image.naturalWidth, height / image.naturalHeight)
+  const scale = Math.max(
+    width / image.naturalWidth,
+    height / image.naturalHeight,
+  )
   const dw = image.naturalWidth * scale
   const dh = image.naturalHeight * scale
   ctx.imageSmoothingQuality = "high"

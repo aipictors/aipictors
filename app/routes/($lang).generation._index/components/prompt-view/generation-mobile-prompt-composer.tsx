@@ -87,42 +87,42 @@ export function GenerationMobilePromptComposer() {
     <>
       {!isPromptCardVisible && (
         <div className="flex items-center gap-2">
-        <button
-          type="button"
-          aria-haspopup="dialog"
-          aria-expanded={isOpen}
-          data-generation-prompt-opener=""
-          className="flex h-11 min-w-0 flex-1 items-center gap-2 rounded-full border border-input bg-background px-4 text-left shadow-sm"
-          onClick={() => {
-            setTab("prompt")
-            setHasOpened(true)
-            setIsOpen(true)
-          }}
-        >
-          <PencilLineIcon className="size-4 shrink-0 text-muted-foreground" />
-          <span
-            className={cn(
-              "min-w-0 flex-1 truncate text-sm",
-              promptText.length === 0 && "text-muted-foreground",
-            )}
-          >
-            {promptText.length > 0 ? promptText : t`プロンプトを入力`}
-          </span>
-        </button>
-        <PhotoCompositeDialog>
           <button
             type="button"
-            title={t`写真に合成`}
-            aria-label={t`写真に合成`}
-            aria-pressed={isPhotoComposite}
-            className={cn(
-              "flex size-11 shrink-0 items-center justify-center rounded-full border border-input bg-background shadow-sm",
-              isPhotoComposite && "border-fuchsia-400 text-fuchsia-600",
-            )}
+            aria-haspopup="dialog"
+            aria-expanded={isOpen}
+            data-generation-prompt-opener=""
+            className="flex h-11 min-w-0 flex-1 items-center gap-2 rounded-full border border-input bg-background px-4 text-left shadow-sm"
+            onClick={() => {
+              setTab("prompt")
+              setHasOpened(true)
+              setIsOpen(true)
+            }}
           >
-            <CameraIcon className="size-4" />
+            <PencilLineIcon className="size-4 shrink-0 text-muted-foreground" />
+            <span
+              className={cn(
+                "min-w-0 flex-1 truncate text-sm",
+                promptText.length === 0 && "text-muted-foreground",
+              )}
+            >
+              {promptText.length > 0 ? promptText : t`プロンプトを入力`}
+            </span>
           </button>
-        </PhotoCompositeDialog>
+          <PhotoCompositeDialog>
+            <button
+              type="button"
+              title={t`写真に合成`}
+              aria-label={t`写真に合成`}
+              aria-pressed={isPhotoComposite}
+              className={cn(
+                "flex size-11 shrink-0 items-center justify-center rounded-full border border-input bg-background shadow-sm",
+                isPhotoComposite && "border-fuchsia-400 text-fuchsia-600",
+              )}
+            >
+              <CameraIcon className="size-4" />
+            </button>
+          </PhotoCompositeDialog>
         </div>
       )}
       {hasOpened && (

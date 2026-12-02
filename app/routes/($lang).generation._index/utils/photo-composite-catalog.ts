@@ -97,7 +97,8 @@ export const photoCompositeMaterials: PhotoCompositeMaterial[] = [
       {
         id: "ticket",
         label: msg`切符を持って立っている`,
-        prompt: "school uniform, holding a ticket, waiting, looking at viewer, slight smile",
+        prompt:
+          "school uniform, holding a ticket, waiting, looking at viewer, slight smile",
       },
       {
         id: "suitcase",
@@ -116,12 +117,14 @@ export const photoCompositeMaterials: PhotoCompositeMaterial[] = [
       {
         id: "umbrella",
         label: msg`透明な傘をさしている`,
-        prompt: "raincoat, holding a transparent umbrella, rain, looking at viewer",
+        prompt:
+          "raincoat, holding a transparent umbrella, rain, looking at viewer",
       },
       {
         id: "look-up",
         label: msg`傘をたたんで空を見上げている`,
-        prompt: "raincoat, holding a closed umbrella, looking up at the sky, rain",
+        prompt:
+          "raincoat, holding a closed umbrella, looking up at the sky, rain",
       },
     ],
   },
