@@ -20,6 +20,10 @@ import {
   savePostMediaDraft,
   shouldRestoreMediaDraft,
 } from "~/routes/($lang)._main.new.image/utils/post-image-draft"
+import { createLatestDraftWriter } from "~/routes/($lang)._main.new.image/utils/latest-draft-writer"
+
+/** 画像を続けて足している間は書かず、止まってから最新の一覧を 1 回だけ書く */
+const MEDIA_DRAFT_SAVE_DELAY_MS = 800
 
 type Props = {
   state: PostImageFormState
@@ -53,6 +57,18 @@ export function usePostImageDraft(props: Props) {
   itemCountRef.current = state.items.length
 
   const [isInitialized, setIsInitialized] = useState(false)
+  const mediaDraftWriterRef = useRef<ReturnType<
+    typeof createLatestDraftWriter<Record<string, unknown>>
+  > | null>(null)
+  if (!mediaDraftWriterRef.current) {
+    mediaDraftWriterRef.current = createLatestDraftWriter<
+      Record<string, unknown>
+    >(
+      (payload) =>
+        payload ? savePostMediaDraft(payload) : removePostMediaDraft(),
+      MEDIA_DRAFT_SAVE_DELAY_MS,
+    )
+  }
   const hasStartedDraftRestoreRef = useRef(false)
   const [mediaType, setMediaType] = useState<"image" | "video">(
     requestedMediaType,
@@ -190,35 +206,38 @@ export function usePostImageDraft(props: Props) {
       return
     }
 
+    const writer = mediaDraftWriterRef.current
+    if (!writer) {
+      return
+    }
+
     if (state.uploadedWorkId !== null) {
+      writer.cancel()
       void removePostMediaDraft()
       return
     }
 
     if (state.progress > 0) {
+      writer.cancel()
       return
     }
 
-    const hasPersistableMedia = hasPersistablePostMedia(state)
+    if (!hasPersistablePostMedia(state)) {
+      writer.schedule(null)
+      return
+    }
 
-    void (async () => {
-      if (!hasPersistableMedia) {
-        await removePostMediaDraft()
-        return
-      }
-
-      await savePostMediaDraft({
-        items: state.items,
-        indexList: state.indexList,
-        isThumbnailLandscape: state.isThumbnailLandscape,
-        thumbnailBase64: state.thumbnailBase64,
-        ogpBase64: state.ogpBase64,
-        pngInfo: state.pngInfo,
-        thumbnailPosX: state.thumbnailPosX,
-        thumbnailPosY: state.thumbnailPosY,
-        isSelectedGenerationImage: state.isSelectedGenerationImage,
-      })
-    })()
+    writer.schedule({
+      items: state.items,
+      indexList: state.indexList,
+      isThumbnailLandscape: state.isThumbnailLandscape,
+      thumbnailBase64: state.thumbnailBase64,
+      ogpBase64: state.ogpBase64,
+      pngInfo: state.pngInfo,
+      thumbnailPosX: state.thumbnailPosX,
+      thumbnailPosY: state.thumbnailPosY,
+      isSelectedGenerationImage: state.isSelectedGenerationImage,
+    })
   }, [
     isInitialized,
     state.items,
@@ -233,6 +252,18 @@ export function usePostImageDraft(props: Props) {
     state.thumbnailPosY,
     state.uploadedWorkId,
   ])
+
+  // ページを離れるときは待っている分をすぐ書く
+  useEffect(() => {
+    const flush = () => {
+      void mediaDraftWriterRef.current?.flush()
+    }
+    window.addEventListener("pagehide", flush)
+    return () => {
+      window.removeEventListener("pagehide", flush)
+      flush()
+    }
+  }, [])
 
   return { mediaType, setMediaType }
 }
