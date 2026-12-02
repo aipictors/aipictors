@@ -29586,8 +29586,8 @@ msgid "お題を立てられませんでした"
 msgstr "未能创建主题"
 
 #: app/routes/($lang).generation._index/utils/photo-composite-catalog.ts
-msgid "メニューを見ている"
-msgstr "正在看菜单"
+#~ msgid "メニューを見ている"
+#~ msgstr "正在看菜单"
 
 #: app/routes/($lang).requests.open._index/route.tsx
 msgid "提案した募集"

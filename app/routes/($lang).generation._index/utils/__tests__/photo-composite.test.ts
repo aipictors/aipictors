@@ -65,13 +65,13 @@ describe("写真に合成", () => {
     ).toBe(false)
   })
 
-  test("素材は 8〜12 枚で、どれも 2〜3 通りのプリセットがある", () => {
+  test("素材は 8〜12 枚で、どれも 1〜3 通りのプリセットがある", () => {
     expect(photoCompositeMaterials.length).toBeGreaterThanOrEqual(8)
     expect(photoCompositeMaterials.length).toBeLessThanOrEqual(12)
     const ids = new Set(photoCompositeMaterials.map((m) => m.id))
     expect(ids.size).toBe(photoCompositeMaterials.length)
     for (const material of photoCompositeMaterials) {
-      expect(material.presets.length).toBeGreaterThanOrEqual(2)
+      expect(material.presets.length).toBeGreaterThanOrEqual(1)
       expect(material.presets.length).toBeLessThanOrEqual(3)
       for (const preset of material.presets) {
         const prompt = toPhotoCompositePrompt(material, preset)

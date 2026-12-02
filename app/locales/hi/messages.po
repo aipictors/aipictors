@@ -29586,8 +29586,8 @@ msgid "お題を立てられませんでした"
 msgstr "थीम नहीं बन सकी"
 
 #: app/routes/($lang).generation._index/utils/photo-composite-catalog.ts
-msgid "メニューを見ている"
-msgstr "मेन्यू देख रहे हैं"
+#~ msgid "メニューを見ている"
+#~ msgstr "मेन्यू देख रहे हैं"
 
 #: app/routes/($lang).requests.open._index/route.tsx
 msgid "提案した募集"

@@ -29586,8 +29586,8 @@ msgid "お題を立てられませんでした"
 msgstr "No se pudo crear el tema"
 
 #: app/routes/($lang).generation._index/utils/photo-composite-catalog.ts
-msgid "メニューを見ている"
-msgstr "Mirando el menú"
+#~ msgid "メニューを見ている"
+#~ msgstr "Mirando el menú"
 
 #: app/routes/($lang).requests.open._index/route.tsx
 msgid "提案した募集"

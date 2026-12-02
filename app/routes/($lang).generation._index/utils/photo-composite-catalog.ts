@@ -153,11 +153,6 @@ export const photoCompositeMaterials: PhotoCompositeMaterial[] = [
         label: msg`コーヒーカップを持っている`,
         prompt: "sweater, holding a coffee cup with both hands, gentle smile",
       },
-      {
-        id: "menu",
-        label: msg`メニューを見ている`,
-        prompt: "white blouse, holding a menu, looking at the menu",
-      },
     ],
   },
   {
@@ -240,7 +235,7 @@ export const photoCompositeMaterials: PhotoCompositeMaterial[] = [
     id: "shrine",
     title: msg`神社`,
     sizeType: "SD3_832_1216",
-    placement: { cx: 0.55, cy: 0.95, h: 0.5 },
+    placement: { cx: 0.55, cy: 0.95, h: 0.62 },
     scene: "standing on stone steps of a shrine, dappled daylight",
     presets: [
       {
