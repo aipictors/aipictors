@@ -4,6 +4,7 @@ import {
   useQuery,
   useSuspenseQuery,
 } from "@apollo/client/index"
+import type { PhotoInpaintOptions } from "~/routes/($lang).generation._index/utils/photo-composite"
 import { useLingui } from "@lingui/react/macro"
 import { useSearchParams } from "@remix-run/react"
 import { useContext, useEffect, useState } from "react"
@@ -636,7 +637,13 @@ export function GenerationSubmissionView(props: Props) {
                     ),
                   viewerToken,
                 )
-                return maskUrl === "" ? null : { maskUrl, fill: composite.fill }
+                return maskUrl === ""
+                  ? null
+                  : {
+                      maskUrl,
+                      fill: composite.fill,
+                      options: composite.options,
+                    }
               })()
             : null
         if (generationType === "INPAINTING" && inpaintInput === null) {
@@ -786,7 +793,11 @@ export function GenerationSubmissionView(props: Props) {
     modelName: string,
     generationType: string,
     i2iFileUrl: string,
-    inpaintInput: { maskUrl: string; fill: string } | null = null,
+    inpaintInput: {
+      maskUrl: string
+      fill: string
+      options: PhotoInpaintOptions | null
+    } | null = null,
   ) => {
     const createdCount = await requestGenerationTasks({
       taskCount,

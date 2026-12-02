@@ -1,6 +1,7 @@
 import { msg } from "@lingui/core/macro"
 import type { MessageDescriptor } from "@lingui/core"
 import type {
+  PhotoInpaintOptions,
   PhotoCompositeSizeType,
   PhotoPlacement,
 } from "~/routes/($lang).generation._index/utils/photo-composite"
@@ -27,7 +28,12 @@ export type PhotoCompositeMaterial = {
   /** 素材の光・場所に合わせた指定（プロンプトの後ろに足す） */
   scene: string
   /** 描き直しの強さと塗りの種類。明るく平らな素材（砂浜・窓際）は、もとの画像に引きずられないよう強めにする */
-  inpaint?: { fill: string; denoise: number }
+  inpaint?: {
+    fill: string
+    denoise: number
+    /** マスクの縁のぼかし・余白（生成ワーカーへ渡す。無ければ既定値） */
+    options?: PhotoInpaintOptions
+  }
   presets: PhotoCompositePreset[]
 }
 
@@ -60,6 +66,9 @@ export const toPhotoCompositePrompt = (
   material: PhotoCompositeMaterial,
   preset: PhotoCompositePreset,
 ) => `${photoCompositeBasePrompt}, ${preset.prompt}, ${material.scene}`
+
+/** 縁の明るい枠が出やすい素材の指定: マスクの縁を広くぼかし、周りの景色を少し多く見せて馴染ませる */
+const tuned: PhotoInpaintOptions = { maskBlur: 16, padding: 32 }
 
 export const photoCompositeMaterials: PhotoCompositeMaterial[] = [
   {
@@ -113,6 +122,7 @@ export const photoCompositeMaterials: PhotoCompositeMaterial[] = [
     sizeType: "SD3_832_1216",
     placement: { cx: 0.5, cy: 0.93, h: 0.55 },
     scene: "standing on a wet street, rainy dusk, reflections on the ground",
+    inpaint: { fill: "1", denoise: 0.95, options: tuned },
     presets: [
       {
         id: "umbrella",
@@ -192,6 +202,7 @@ export const photoCompositeMaterials: PhotoCompositeMaterial[] = [
     sizeType: "SD3_832_1216",
     placement: { cx: 0.5, cy: 0.95, h: 0.5 },
     scene: "standing on a city street at night, glowing lights, rim light",
+    inpaint: { fill: "1", denoise: 0.95, options: tuned },
     presets: [
       {
         id: "walk",
@@ -211,7 +222,7 @@ export const photoCompositeMaterials: PhotoCompositeMaterial[] = [
     sizeType: "SD3_1216_832",
     placement: { cx: 0.4, cy: 0.96, h: 0.78 },
     scene: "standing on a sandy beach, sunset glow",
-    inpaint: { fill: "1", denoise: 0.97 },
+    inpaint: { fill: "1", denoise: 0.95, options: tuned },
     presets: [
       {
         id: "hat",
@@ -250,6 +261,7 @@ export const photoCompositeMaterials: PhotoCompositeMaterial[] = [
     sizeType: "SD3_832_1216",
     placement: { cx: 0.5, cy: 0.97, h: 0.55 },
     scene: "standing in a bookstore aisle, warm indoor light",
+    inpaint: { fill: "1", denoise: 0.95, options: tuned },
     presets: [
       {
         id: "read",

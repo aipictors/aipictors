@@ -1,4 +1,5 @@
 import { config as appConfig } from "~/config"
+import type { PhotoInpaintOptions } from "~/routes/($lang).generation._index/utils/photo-composite"
 import type { IntrospectionEnum } from "~/lib/introspection-enum"
 import type { GenerationConfigState } from "~/routes/($lang).generation._index/machines/models/generation-config-state"
 import { toGenerationSizeInput } from "~/routes/($lang).generation._index/types/generation-size"
@@ -182,7 +183,11 @@ export const toImageGenerationTaskInput = (props: {
   /** 3D の人形ごとのキャラを描く範囲（JSON）。無ければ null */
   regionalPromptsJson?: string | null
   /** 写真に合成するときの描く範囲（マスク画像の URL）と塗りの種類 */
-  inpaintInput?: { maskUrl: string; fill: string } | null
+  inpaintInput?: {
+    maskUrl: string
+    fill: string
+    options: PhotoInpaintOptions | null
+  } | null
 }) => {
   const { config } = props
 
@@ -192,6 +197,12 @@ export const toImageGenerationTaskInput = (props: {
       ? {
           t2tMaskImageUrl: props.inpaintInput.maskUrl,
           t2tInpaintingFillSize: props.inpaintInput.fill,
+          // 古いサーバーが知らない項目で失敗しないよう、指定があるときだけ送る
+          ...(props.inpaintInput.options
+            ? {
+                inpaintOptionsJson: JSON.stringify(props.inpaintInput.options),
+              }
+            : {}),
         }
       : {}),
     // 古いサーバーが知らない項目で失敗しないよう、あるときだけ送る
