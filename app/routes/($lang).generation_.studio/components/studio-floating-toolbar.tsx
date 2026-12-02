@@ -47,6 +47,7 @@ type Props = {
   /** スマホ: 選択中の名前と、詳細・手を開くボタン */
   name?: string
   onOpenDetail?: () => void
+  onOpenPose?: () => void
   onOpenHands?: () => void
   onDeselect?: () => void
   /** ペアポーズの人物のとき: 役を入れ替える */
@@ -248,7 +249,7 @@ function StudioMobileSelectionBar(props: Props) {
         {props.onOpenHands && (
           <button
             type="button"
-            onClick={props.onOpenDetail}
+            onClick={props.onOpenPose ?? props.onOpenDetail}
             title={t`ポーズ`}
             aria-label={t`ポーズ`}
             className={button}

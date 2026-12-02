@@ -2031,6 +2031,15 @@ function StudioWorkspace() {
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [isPoseOpen, hasPoseTarget])
 
+  const openPose = () => {
+    if (isDesktop) {
+      setSection("pose")
+      return
+    }
+    setSheetTab("pose")
+    setSheetHeight((current) => (current === "collapsed" ? "half" : current))
+  }
+
   const openDetail = () => {
     if (isDesktop) {
       setSection("detail")
@@ -2460,6 +2469,7 @@ function StudioWorkspace() {
             selected.kind === "person" ? openHandsFromBar : undefined
           }
           onOpenDetail={openDetail}
+          onOpenPose={openPose}
           onDeselect={() => select(null)}
           onSwapPair={
             pairState !== null &&
