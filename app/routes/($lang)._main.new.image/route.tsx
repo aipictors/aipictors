@@ -78,6 +78,7 @@ import { preloadAutoMosaic } from "~/utils/auto-mosaic"
 import { createMeta } from "~/utils/create-meta"
 import type { PNGInfo } from "~/utils/get-extract-info-from-png"
 import { getJstDate } from "~/utils/jst-date"
+import { toPostToken } from "~/routes/($lang)._main.new.image/utils/last-viewer-token"
 
 export default function NewImage() {
   const data = useLoaderData<typeof loader>()
@@ -141,6 +142,15 @@ export default function NewImage() {
 
   const viewer = data
   const currentViewer = viewerData?.viewer ?? viewer?.viewer ?? null
+
+  // ログイン状態の読み直し中は viewer の取得が止まって token が空になるので、直前の token を残す
+  const lastPostTokenRef = useRef<string | null>(null)
+  const postToken = toPostToken({
+    currentToken: currentViewer?.token,
+    lastToken: lastPostTokenRef.current,
+    isNotLoggedIn: authContext.isNotLoggedIn,
+  })
+  lastPostTokenRef.current = postToken
   const currentAiModels = viewerData?.aiModels ?? viewer?.aiModels ?? []
 
   const eventDataSource = viewerData ?? viewer
@@ -308,7 +318,7 @@ export default function NewImage() {
     mediaType,
     events,
     formResult,
-    token: currentViewer?.token,
+    token: postToken,
     userId: authContext.userId,
     isNotLoggedIn: authContext.isNotLoggedIn,
     isPostingRef,
@@ -547,7 +557,7 @@ export default function NewImage() {
             state={state}
             dispatch={dispatch}
             onInputFiles={onInputFiles}
-            token={currentViewer?.token}
+            token={postToken}
             onContentGenerated={onContentGenerated}
             isSensitiveHint={
               inputState.ratingRestriction === "R18" ||
@@ -581,7 +591,7 @@ export default function NewImage() {
           events={events}
           needFix={false}
           imageBase64={state.thumbnailBase64}
-          token={currentViewer?.token}
+          token={postToken}
           onContentGenerated={onContentGenerated}
           isAdvancedCollapsed
         />
