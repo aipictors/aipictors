@@ -201,6 +201,7 @@ export function WorkArticle(props: Props) {
               return subWork.imageUrl ?? ""
             })}
           onSelectedImage={setSelectedImageUrl}
+          alt={displayTitle || undefined}
           workImageAspectRatio={workImageAspectRatio}
           workImageWidth={props.work.imageWidth}
           placeholderUrl={getWorkThumbnailHint(

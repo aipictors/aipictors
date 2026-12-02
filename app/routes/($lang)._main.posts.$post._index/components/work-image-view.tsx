@@ -17,6 +17,8 @@ type Props = {
   caption?: ReactNode
   /** 複数枚の作品で、最後の画像の次に出すカード */
   endCard?: ReactNode
+  /** メイン画像の代替テキスト（作品のタイトル） */
+  alt?: string
 }
 
 export function WorkImageView(props: Props) {
@@ -56,6 +58,7 @@ export function WorkImageView(props: Props) {
           currentIndex={currentIndex}
           setCurrentIndex={setCurrentIndex}
           mode={props.mode}
+          alt={props.alt}
           placeholderUrl={currentIndex === 0 ? props.placeholderUrl : undefined}
           imageSizeHint={imageSizeHint}
           caption={props.caption}
@@ -85,6 +88,7 @@ export function WorkImageView(props: Props) {
           thumbnailUrl={props.workImageURL}
           imageURLs={[props.workImageURL]}
           mode={props.mode}
+          alt={props.alt}
           placeholderUrl={props.placeholderUrl}
           aspectRatio={props.workImageAspectRatio}
           imageSizeHint={imageSizeHint}

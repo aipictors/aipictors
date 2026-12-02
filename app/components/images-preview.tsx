@@ -39,6 +39,8 @@ type Props = {
   currentIndex: number
   setCurrentIndex: (index: number) => void
   mode?: "dialog" | "page" // ダイアログモードかページモードかを指定
+  /** メイン画像の代替テキスト（作品のタイトルなど）。検索エンジン・読み上げ向け */
+  alt?: string
   /** 表示中の画像の幅÷高さ。分かれば縮小版を表示する大きさに合わせて選ばせる */
   aspectRatio?: number
   /**
@@ -1006,7 +1008,13 @@ export function ImagesPreview(props: Props): React.ReactNode {
                 data-stage-url={url}
                 className={`absolute inset-0 size-full cursor-zoom-in object-contain ${isShown ? "" : "invisible"}`}
                 draggable={false}
-                alt={isShown && !isStagePreviewShown ? "thumbnail" : ""}
+                alt={
+                  url === props.thumbnailUrl && props.alt
+                    ? props.alt
+                    : isShown && !isStagePreviewShown
+                      ? "thumbnail"
+                      : ""
+                }
                 src={url}
                 srcSet={
                   isSrcSetDisabled(srcSetFailedUrls, url)
@@ -1114,7 +1122,7 @@ export function ImagesPreview(props: Props): React.ReactNode {
                 )}
                 draggable={false}
                 key={`${props.thumbnailUrl}-${isSrcSetDisabled(srcSetFailedUrls, props.thumbnailUrl) ? "original" : "resized"}`}
-                alt={isMainImageLoaded ? "thumbnail" : ""}
+                alt={props.alt ? props.alt : isMainImageLoaded ? "thumbnail" : ""}
                 src={props.thumbnailUrl}
                 // 原寸の画像（数 MB のこともある）ではなく、画面に合う縮小版を選ばせる。
                 // 拡大表示やダウンロードは原寸のまま
