@@ -8,6 +8,8 @@ import {
   BoxGeometry,
   CylinderGeometry,
   DirectionalLight,
+  BufferAttribute,
+  BufferGeometry,
   DoubleSide,
   Euler,
   GridHelper,
@@ -34,6 +36,10 @@ import {
   Vector3,
   WebGLRenderer,
 } from "three"
+import {
+  type DepthOverlapMode,
+  softenDepthPixels,
+} from "~/routes/($lang).generation_.studio/utils/studio-depth-overlap"
 import { TransformControls } from "three/examples/jsm/controls/TransformControls.js"
 import { type GLTF, GLTFLoader } from "three/examples/jsm/loaders/GLTFLoader.js"
 import {
@@ -161,6 +167,8 @@ export type StudioEngine = {
   setHairEdit: (target: { layerId: string; tuftId: string } | null) => void
   /** 奥行きの画像の描き方（findScene3dDepthStyle） */
   setDepthOptions: (options: { farMargin: number; floorScale: number }) => void
+  /** 重なり（貫通）の補正の切り替え（比較用） */
+  setOverlapOptions: (options: Partial<OverlapOptions>) => void
   /** ドラッグを人物・物の移動に使わない（描画中） */
   setInteractive: (isInteractive: boolean) => void
   renderPoseImage: (width: number, height: number) => string
@@ -184,7 +192,10 @@ export type StudioEngine = {
   /** 計測用（開発中のみ使う）: 人物ごとの骨のワールド座標と、体の頂点（間引き）・いちばん近い骨の名前 */
   findWorldMesh: (stride?: number) => {
     id: string
-    bones: Record<string, { parent: string | null; p: [number, number, number] }>
+    bones: Record<
+      string,
+      { parent: string | null; p: [number, number, number] }
+    >
     verts: number[]
     vertBone: string[]
   }[]
@@ -197,6 +208,48 @@ export type StudioEngine = {
 }
 
 const deg = Math.PI / 180
+
+const occluderMaterial = new MeshBasicMaterial({ side: DoubleSide })
+
+/** 描いた奥行きの canvas の、重なりの境目を直して PNG にする */
+const softenDepthOverlap = (
+  source: HTMLCanvasElement,
+  width: number,
+  height: number,
+  mode: DepthOverlapMode,
+): string => {
+  const canvas = document.createElement("canvas")
+  canvas.width = width
+  canvas.height = height
+  const ctx = canvas.getContext("2d", { willReadFrequently: true })
+  if (ctx === null) return source.toDataURL("image/png")
+  ctx.drawImage(source, 0, 0)
+  const image = ctx.getImageData(0, 0, width, height)
+  softenDepthPixels(image.data, width, height, mode)
+  ctx.putImageData(image, 0, 0)
+  return canvas.toDataURL("image/png")
+}
+
+/** 体どうし・体と物が重なっているときの制御画像の補正 */
+export type OverlapOptions = {
+  /** 骨格: 手前の人物・物に隠れた関節を描かない（off: 全部描く） */
+  pose: "off" | "drop"
+  /** 隠す相手（people: 人物だけ、all: 人物と物） */
+  occluders: "people" | "all"
+  /** 奥行き: 前後の差が大きい境目の奥側に隙間を入れる（gap）、境目をぼかす（blur） */
+  depth: "off" | DepthOverlapMode
+}
+
+/**
+ * 比較（人物 2〜3 人が深く重なるシーン・3 つの seed）で、骨格で決めた腕・手が描かれたのは
+ * 補正なし 1〜2/6、骨格だけ補正 4/6、骨格＋奥行きのぼかし 5/6。1 人のシーンは変わらなかった。
+ * gap（境目を黒くする）は効果が無く、物（椅子・机）まで隠す扱いは膝・腰が消えるので使わない
+ */
+export const defaultOverlapOptions: OverlapOptions = {
+  pose: "drop",
+  occluders: "people",
+  depth: "blur",
+}
 
 const depthMaterial = new ShaderMaterial({
   uniforms: {
@@ -304,8 +357,7 @@ const editHandles = (skeleton: PersonSkeleton): EditHandle[] => {
     const upper = `${side}UpperArm` as PoseJoint
     const lower = `${side}LowerArm` as PoseJoint
     const elbow = side === "right" ? k[3] : k[6]
-    const hand =
-      side === "right" ? skeleton.rightHandTip : skeleton.leftHandTip
+    const hand = side === "right" ? skeleton.rightHandTip : skeleton.leftHandTip
     return [
       {
         point: elbow,
@@ -1417,21 +1469,103 @@ export const createStudioEngine = (
         entry.skeleton !== null,
     )
 
+  let overlapOptions: OverlapOptions = { ...defaultOverlapOptions }
+  const occlusionRaycaster = new Raycaster()
+
+  /** 骨格を撮る間だけ、体の面を（骨で曲げた形のまま）作り置きする。骨のまま何度も交差判定すると数秒かかる */
+  let occluderCache: Map<string, Mesh[]> | null = null
+
+  /** 見えている体の面を、曲げたあとの形で動かない面にする（編集の目安の線・面は除く） */
+  const buildOccluders = (entry: LayerEntry): Mesh[] => {
+    const meshes: Mesh[] = []
+    entry.root.updateMatrixWorld(true)
+    const vertex = new Vector3()
+    const walk = (object: Object3D) => {
+      if (!object.visible || object === entry.doll?.guides) return
+      if (object instanceof Mesh && object.geometry.attributes.position) {
+        if (object instanceof SkinnedMesh) {
+          object.skeleton.update()
+          const count = object.geometry.attributes.position.count
+          const positions = new Float32Array(count * 3)
+          for (let i = 0; i < count; i++) {
+            object.getVertexPosition(i, vertex).applyMatrix4(object.matrixWorld)
+            positions.set([vertex.x, vertex.y, vertex.z], i * 3)
+          }
+          const geometry = new BufferGeometry()
+          geometry.setAttribute("position", new BufferAttribute(positions, 3))
+          const index = object.geometry.getIndex()
+          if (index) geometry.setIndex(index)
+          meshes.push(new Mesh(geometry, occluderMaterial))
+        } else {
+          meshes.push(object)
+        }
+      }
+      for (const child of object.children) walk(child)
+    }
+    walk(entry.root)
+    return meshes
+  }
+
+  /** 点ごとに、カメラとの間に別の人物（・物）の体があって隠れているか */
+  const findOccluded = (
+    points: Vector3[],
+    own: LayerEntry,
+    cameraPosition: Vector3,
+    margin: number,
+  ): boolean[] => {
+    const roots: Mesh[] = []
+    for (const entry of entries.values()) {
+      if (entry === own || !entry.layer.isVisible) continue
+      if (
+        entry.layer.kind === "person"
+          ? entry.skeleton === null
+          : overlapOptions.occluders !== "all" || entry.layer.kind !== "object"
+      ) {
+        continue
+      }
+      let meshes = occluderCache?.get(entry.layer.id)
+      if (meshes === undefined) {
+        meshes = buildOccluders(entry)
+        occluderCache?.set(entry.layer.id, meshes)
+      }
+      roots.push(...meshes)
+    }
+    if (roots.length === 0) return points.map(() => false)
+    return points.map((point) => {
+      const direction = point.clone().sub(cameraPosition)
+      const distance = direction.length()
+      occlusionRaycaster.set(cameraPosition, direction.normalize())
+      occlusionRaycaster.far = distance
+      const hits = occlusionRaycaster.intersectObjects(roots, false)
+      return hits.some((hit) => hit.distance < distance - margin)
+    })
+  }
+
   const projectPeople = (
     target: PerspectiveCamera,
     width: number,
     height: number,
     offsetX = 0,
     offsetY = 0,
+    isCulled = false,
   ) => {
     const result: ProjectedKeypoint[][] = []
     for (const entry of generationPeople()) {
       const skeleton = entry.skeleton
       if (skeleton === null) continue
       const visible = findVisibleKeypoints(skeleton, target.position)
+      const occluded =
+        isCulled && overlapOptions.pose === "drop"
+          ? findOccluded(
+              skeleton.keypoints,
+              entry,
+              target.position,
+              0.07 * skeleton.scale,
+            )
+          : null
       result.push(
         skeleton.keypoints.map((point, index) => {
-          if (!visible[index]) return null
+          if (!visible[index] || occluded?.[index]) return null
           const p = project(point, target, width, height)
           if (p.isBehind) return null
           return { x: p.x + offsetX, y: p.y + offsetY }
@@ -1448,12 +1582,26 @@ export const createStudioEngine = (
     height: number,
     offsetX = 0,
     offsetY = 0,
+    isCulled = false,
   ) => {
     const result: ({ x: number; y: number }[] | null)[] = []
     if (!isHandKeypoints) return result
     for (const entry of generationPeople()) {
       for (const points of entry.handPoints) {
         if (points === null) continue
+        if (
+          isCulled &&
+          overlapOptions.pose === "drop" &&
+          entry.skeleton !== null &&
+          findOccluded(
+            [points[0]],
+            entry,
+            target.position,
+            0.07 * entry.skeleton.scale,
+          )[0]
+        ) {
+          continue
+        }
         const projected = points.map((point) =>
           project(point, target, width, height),
         )
@@ -1676,7 +1824,9 @@ export const createStudioEngine = (
       const center = selectionBox.getCenter(new Vector3())
       const size = selectionBox.getSize(new Vector3())
       selectionRing.position.set(center.x, selectionBox.min.y + 0.005, center.z)
-      selectionRing.scale.setScalar(Math.max(0.35, Math.hypot(size.x, size.z) / 2))
+      selectionRing.scale.setScalar(
+        Math.max(0.35, Math.hypot(size.x, size.z) / 2),
+      )
       selectionRing.visible = true
     }
     const hovered =
@@ -1741,7 +1891,15 @@ export const createStudioEngine = (
     outputCamera.updateProjectionMatrix()
     renderWith(kind, outputCamera)
     // 描いた直後（同じタスクの中）なら preserveDrawingBuffer 無しで読める
-    const dataUrl = renderer.domElement.toDataURL("image/png")
+    const dataUrl =
+      kind === "depth" && overlapOptions.depth !== "off"
+        ? softenDepthOverlap(
+            renderer.domElement,
+            width,
+            height,
+            overlapOptions.depth,
+          )
+        : renderer.domElement.toDataURL("image/png")
     outputCamera.aspect = previousAspect
     outputCamera.updateProjectionMatrix()
     renderer.setPixelRatio(previousRatio)
@@ -1852,7 +2010,12 @@ export const createStudioEngine = (
       for (const x of [box.min.x, box.max.x]) {
         for (const y of [box.min.y, box.max.y]) {
           for (const z of [box.min.z, box.max.z]) {
-            const p = project(new Vector3(x, y, z), camera, rect.width, rect.height)
+            const p = project(
+              new Vector3(x, y, z),
+              camera,
+              rect.width,
+              rect.height,
+            )
             if (p.isBehind) isBehind = true
             minX = Math.min(minX, p.x)
             minY = Math.min(minY, p.y)
@@ -1863,7 +2026,8 @@ export const createStudioEngine = (
       }
       if (isBehind) continue
       // 人物は体全体の箱、物も小さければ当たりを大きめにする
-      const extra = entry.skeleton !== null ? pad : Math.max(pad, isTap ? 8 : 28)
+      const extra =
+        entry.skeleton !== null ? pad : Math.max(pad, isTap ? 8 : 28)
       if (
         px >= minX - extra &&
         px <= maxX + extra &&
@@ -1907,7 +2071,10 @@ export const createStudioEngine = (
     for (const handle of editHandles(selectedEntry.skeleton)) {
       const p = project(handle.point, camera, rect.width, rect.height)
       if (p.isBehind) continue
-      const d = Math.hypot(p.x - (clientX - rect.left), p.y - (clientY - rect.top))
+      const d = Math.hypot(
+        p.x - (clientX - rect.left),
+        p.y - (clientY - rect.top),
+      )
       if (d < limit && (best === null || d < best.d)) {
         best = { id: selectedEntry.layer.id, handle, d }
       }
@@ -2136,7 +2303,11 @@ export const createStudioEngine = (
       }
     } else {
       // 選んでいる人物の丸いハンドル（手首・足首・肘・膝・頭・腰）は、物より先につかむ
-      const handle = pickEditHandle(event.clientX, event.clientY, event.pointerType)
+      const handle = pickEditHandle(
+        event.clientX,
+        event.clientY,
+        event.pointerType,
+      )
       if (handle !== null) {
         drag = {
           kind: "bend",
@@ -2468,6 +2639,9 @@ export const createStudioEngine = (
       depthOptions = { ...depthOptions, ...options }
       requestRender()
     },
+    setOverlapOptions: (options) => {
+      overlapOptions = { ...overlapOptions, ...options }
+    },
     setInteractive: (next) => {
       isInteractive = next
       transform.enabled = next
@@ -2486,18 +2660,28 @@ export const createStudioEngine = (
       const previousAspect = outputCamera.aspect
       outputCamera.aspect = width / height
       outputCamera.updateProjectionMatrix()
-      drawOpenpose(
-        ctx,
-        width,
-        height,
-        projectPeople(outputCamera, width, height),
-      )
-      drawOpenposeHands(
-        ctx,
-        width,
-        height,
-        projectHands(outputCamera, width, height),
-      )
+      occluderCache = new Map()
+      try {
+        drawOpenpose(
+          ctx,
+          width,
+          height,
+          projectPeople(outputCamera, width, height, 0, 0, true),
+        )
+        drawOpenposeHands(
+          ctx,
+          width,
+          height,
+          projectHands(outputCamera, width, height, 0, 0, true),
+        )
+      } finally {
+        for (const meshes of occluderCache.values()) {
+          for (const mesh of meshes) {
+            if (mesh.material === occluderMaterial) mesh.geometry.dispose()
+          }
+        }
+        occluderCache = null
+      }
       outputCamera.aspect = previousAspect
       outputCamera.updateProjectionMatrix()
       return canvas.toDataURL("image/png")
@@ -2523,7 +2707,9 @@ export const createStudioEngine = (
     findScreenHandles: () => {
       applyCamera()
       const entry =
-        current?.selectedId == null ? undefined : entries.get(current.selectedId)
+        current?.selectedId == null
+          ? undefined
+          : entries.get(current.selectedId)
       if (entry === undefined || entry.skeleton === null) return []
       const rect = renderer.domElement.getBoundingClientRect()
       return editHandles(entry.skeleton).map((handle) => {
@@ -2623,14 +2809,21 @@ export const createStudioEngine = (
           const skinned = mesh as SkinnedMesh
           const index = skinned.geometry.getAttribute("skinIndex")
           const weight = skinned.geometry.getAttribute("skinWeight")
-          for (let i = 0; i < skinned.geometry.attributes.position.count; i += stride) {
+          for (
+            let i = 0;
+            i < skinned.geometry.attributes.position.count;
+            i += stride
+          ) {
             skinned.getVertexPosition(i, tmp)
             tmp.applyMatrix4(skinned.matrixWorld)
             verts.push(tmp.x, tmp.y, tmp.z)
             let best = 0
             for (let k = 1; k < 4; k += 1)
-              if (weight.getComponent(i, k) > weight.getComponent(i, best)) best = k
-            vertBone.push(skinned.skeleton.bones[index.getComponent(i, best)].name)
+              if (weight.getComponent(i, k) > weight.getComponent(i, best))
+                best = k
+            vertBone.push(
+              skinned.skeleton.bones[index.getComponent(i, best)].name,
+            )
           }
         }
         return [{ id: entry.layer.id, bones, verts, vertBone }]
