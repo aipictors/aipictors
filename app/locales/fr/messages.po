@@ -411,6 +411,10 @@ msgstr "Je comprends qu'après la suppression, je serai déconnecté et que me r
 msgid "参加お題"
 msgstr "Thème"
 
+#: app/routes/($lang).generation._index/components/photo-composite/photo-material-picker.tsx
+msgid "背景の写真を選ぶ"
+msgstr "Choisir une photo d'arrière-plan"
+
 #: app/routes/($lang).settings.advertisements/_components/setting-advertisements-form.tsx
 msgid "広告の配信期間（配信月）"
 msgstr "Période de diffusion de l'annonce (Mois de diffusion)"
@@ -2852,6 +2856,7 @@ msgid "{0}の呪文を、自分でも試してみませんか"
 msgstr "Essayez vous-même les prompts de {0}"
 
 #: app/routes/($lang).generation_.studio/utils/studio-catalog.ts
+#: app/routes/($lang).generation._index/utils/photo-composite-catalog.ts
 msgid "公園"
 msgstr "Parc"
 
@@ -2981,6 +2986,7 @@ msgid "本のように読む"
 msgstr "Liseuse"
 
 #: app/routes/($lang).generation_.studio/utils/studio-catalog.ts
+#: app/routes/($lang).generation._index/utils/photo-composite-catalog.ts
 msgid "カフェ"
 msgstr "Café"
 
@@ -4185,6 +4191,10 @@ msgstr "Toutes les offres"
 msgid "削除されずに残るデータ"
 msgstr "Données conservées"
 
+#: app/routes/($lang).generation._index/utils/photo-composite-catalog.ts
+msgid "麦わら帽子で海を見ている"
+msgstr "Regarder la mer avec un chapeau de paille"
+
 #: app/routes/($lang).requests.open.new/route.tsx
 msgid "採用された人のページの実績に載ります。あとから変えられます"
 msgstr "Ceci apparaîtra dans les succès du créateur. Vous pourrez le modifier plus tard"
@@ -4572,6 +4582,10 @@ msgstr "Ouvrir les œuvres depuis la liste pour passer rapidement aux suivantes 
 #: app/routes/($lang)._main.contact/route.tsx
 msgid "困ったことがあれば、まずチャットで聞いてくださいね。いつでもお待ちしています！"
 msgstr "En cas de problème, essayez d'abord de demander dans le chat. Nous sommes toujours à votre écoute !"
+
+#: app/routes/($lang).generation._index/components/photo-composite/photo-composite-dialog.tsx
+msgid "自分の写真"
+msgstr "Ma propre photo"
 
 #: app/routes/($lang)._main.help._index/components/help-sections.ts
 msgid "デイリー・ウィークリー・マンスリーのランキング"
@@ -5453,6 +5467,10 @@ msgctxt "meta"
 msgid "18歳以上の方向けのAIイラストのデイリーランキングです。その日に人気だった作品を順位で見られます。"
 msgstr "Classement quotidien des illustrations IA pour les personnes de 18 ans et plus. Vous pouvez y voir les œuvres les plus populaires du jour."
 
+#: app/routes/($lang).generation._index/components/photo-composite/photo-composite-dialog.tsx
+msgid "写真への合成をやめる"
+msgstr "Arrêter la composition photo"
+
 #: app/config.ts
 msgctxt "meta"
 msgid "Choose tags you like"
@@ -5921,6 +5939,10 @@ msgctxt "Already Added"
 msgid "追加済み"
 msgstr "Déjà ajouté"
 
+#: app/routes/($lang).generation._index/utils/photo-composite-catalog.ts
+msgid "本を抱えている"
+msgstr "Tenir un livre"
+
 #: app/routes/($lang).settings.account.withdrawal/components/account-leave-flow.tsx
 msgid "一時停止できませんでした。時間をおいてもう一度お試しください。"
 msgstr "Nous n'avons pas pu suspendre temporairement. Veuillez réessayer dans un moment."
@@ -5991,6 +6013,10 @@ msgstr "Prompt"
 #: app/utils/leave-survey.ts
 msgid "月いくらなら続けたいですか？"
 msgstr "À quel prix mensuel souhaiteriez-vous continuer ?"
+
+#: app/routes/($lang).generation._index/utils/photo-composite-catalog.ts
+msgid "海辺"
+msgstr "Bord de mer"
 
 #. placeholder {0}: props.daysLeft
 #: app/routes/($lang).generation._index/components/generation-retention-badges.tsx
@@ -6154,6 +6180,10 @@ msgstr "Révisions"
 msgid "Exponential"
 msgstr "Exponentiel"
 
+#: app/routes/($lang).generation._index/utils/photo-composite-catalog.ts
+msgid "コーヒーカップを持っている"
+msgstr "Tenir une tasse de café"
+
 #: app/routes/($lang).generation_.studio/utils/studio-doll-shape.ts
 msgid "幼さ"
 msgstr "Jeunesse"
@@ -6307,6 +6337,10 @@ msgstr "Mot de recherche"
 #: app/components/creator-reward-badge.tsx
 msgid "保留中"
 msgstr "en attente"
+
+#: app/routes/($lang).generation._index/utils/photo-composite-catalog.ts
+msgid "雨の街角"
+msgstr "Coin de rue sous la pluie"
 
 #: app/components/gallery-search-filters.tsx
 msgid "タイトル、タグ、説明文で検索"
@@ -6505,6 +6539,10 @@ msgstr "Classement hebdomadaire d'évaluation IA"
 #: app/routes/($lang)._main.help.withdrawal/route.tsx
 msgid "退会時のログインID、表示名、メールアドレス、URL、登録日時"
 msgstr "Votre ID de connexion, pseudo, adresse e-mail, URL et date d'inscription au moment de la suppression du compte"
+
+#: app/routes/($lang).generation._index/components/photo-composite/photo-composite-dialog.tsx
+msgid "写真の読み込みに失敗しました。もう一度お試しください。"
+msgstr "Échec du chargement de la photo. Veuillez réessayer."
 
 #: app/components/image-filter-panel.tsx
 msgid "強度: {intensity}%"
@@ -7012,6 +7050,10 @@ msgstr "Cette image large s'affiche en haut de la page des détails de l'événe
 #: app/routes/($lang).generation._index/utils/scene-3d.ts
 msgid "左のひざ"
 msgstr "Genou gauche"
+
+#: app/routes/($lang).generation._index/components/photo-composite/photo-composite-dialog.tsx
+msgid "自分の写真を使う"
+msgstr "Utiliser ma propre photo"
 
 #. placeholder {0}: spec.imagesPerRequest
 #. placeholder {1}: spec.imagesPerRequest
@@ -7956,6 +7998,10 @@ msgctxt "Users"
 msgid "ユーザー"
 msgstr "Utilisateurs"
 
+#: app/routes/($lang).generation._index/utils/photo-composite-catalog.ts
+msgid "駅のホーム"
+msgstr "Quai de gare"
+
 #: app/routes/($lang).generation._index/components/config-view/generation-styles-section.tsx
 msgid "LoRA は {max} 個まで使えます。どれかを外してから追加してください"
 msgstr "Vous pouvez utiliser jusqu'à {max} LoRA. Retirez-en un avant d'en ajouter."
@@ -8369,6 +8415,10 @@ msgstr "Gemini avec pièces gratuites (par semaine)"
 #: app/components/pictor-run/pictor-run-ranking.tsx
 msgid "するとランキングに参加できます"
 msgstr "pour participer au classement"
+
+#: app/routes/($lang).generation_.studio/components/studio-layer-detail.tsx
+msgid "素材の写真から選ぶ"
+msgstr "Choisir parmi les photos de stock"
 
 #: app/routes/($lang).requests.new/route.tsx
 msgid "クリエイターの実績として公開してOK"
@@ -9087,6 +9137,10 @@ msgstr "Expression"
 msgid "選べる作品がありません"
 msgstr "Aucune œuvre à choisir"
 
+#: app/routes/($lang).generation._index/components/photo-composite/photo-placement-editor.tsx
+msgid "枠をドラッグして、キャラを立たせたい場所に合わせます。遠くに置くときは小さく、近くは大きくすると自然です。"
+msgstr "Faites glisser le cadre pour placer le personnage là où vous le souhaitez. Pour un rendu naturel, réduisez la taille du cadre pour un placement éloigné et agrandissez-le pour un placement proche."
+
 #. placeholder {0}: props.summary.nextLevelPoints - props.summary.points
 #: app/routes/($lang)._main.achievements._index/components/achievements-page.tsx
 msgid "あと {0} pt"
@@ -9267,6 +9321,10 @@ msgstr "Conditions des commandes payantes"
 #: app/routes/($lang)._main.posts.$post._index/components/work-markdown-view.tsx
 msgid "画像を大きく表示"
 msgstr "Voir l’image en plus grand"
+
+#: app/routes/($lang).generation._index/utils/photo-composite-catalog.ts
+msgid "手を振っている"
+msgstr "Faire coucou"
 
 #: app/routes/($lang).events._index/route.tsx
 #: app/routes/($lang).events.user-events._index/route.tsx
@@ -9608,6 +9666,10 @@ msgstr "Ouvrir légèrement"
 msgctxt "Previous"
 msgid "前へ"
 msgstr "Précédent"
+
+#: app/routes/($lang).generation._index/components/photo-composite/photo-placement-editor.tsx
+msgid "キャラを置く位置"
+msgstr "Position du personnage"
 
 #: app/routes/($lang).requests.my-plans/route.tsx
 msgid "受付中にする"
@@ -9964,6 +10026,10 @@ msgstr "Images : jusqu'à {0} fichiers, {maxImageSizeLabel} chacun. Vidéo : MP4
 msgid "同時生成枚数"
 msgstr "Images par génération"
 
+#: app/routes/($lang).generation._index/components/photo-composite/photo-composite-dialog.tsx
+msgid "写真に合成の設定を入れました。「生成」を押すと、枠の中にキャラが描かれます。"
+msgstr "Paramètres de composition photo appliqués. Appuyez sur « Générer » pour dessiner le personnage dans le cadre."
+
 #: app/components/genre-works/genre-works-page.tsx
 #: app/routes/($lang)._main.about._index/route.tsx
 #: app/routes/($lang)._main.help._index/components/help-sections.ts
@@ -10012,6 +10078,10 @@ msgstr "Paramètres des pièces"
 #: app/routes/($lang)._main.styles._index/components/styles-page.tsx
 msgid "あなたの好みに近い作家"
 msgstr "Créateurs correspondant à vos goûts"
+
+#: app/routes/($lang).generation._index/components/photo-composite/photo-composite-dialog.tsx
+msgid "見本は、この素材とプリセットで実際に作った絵です（生成のたびに少しずつ変わります）。"
+msgstr "L'aperçu montre une image réelle créée avec cet élément et ce préréglage (le résultat varie légèrement à chaque génération)."
 
 #: app/routes/($lang)._main.help._index/components/help-faq-page.tsx
 msgid "🔢 数字の早見表"
@@ -10091,6 +10161,10 @@ msgstr "Vérification en cours"
 msgctxt "Deleted"
 msgid "削除"
 msgstr "Supprimé"
+
+#: app/routes/($lang).generation._index/utils/photo-composite-catalog.ts
+msgid "スマホを見ている"
+msgstr "Regarder un smartphone"
 
 #: app/routes/($lang)._main.models.lora.$name/components/official-lora-article.tsx
 msgid "作例は Aipictors の生成機でこの LoRA を使って生成した画像です。"
@@ -10750,6 +10824,10 @@ msgstr "Copier le texte de l'annonce"
 msgid "法的問題に関わる行為"
 msgstr "Actions légalement problématiques"
 
+#: app/routes/($lang).generation._index/utils/photo-composite-catalog.ts
+msgid "カバンを持って立っている"
+msgstr "Debout avec un sac"
+
 #: app/config.ts
 msgctxt "meta"
 msgid "List of your reported works"
@@ -11317,6 +11395,10 @@ msgstr "Dessin (2D)"
 msgid "キーワード・タグで探す"
 msgstr "Rechercher par mot-clé ou tag"
 
+#: app/routes/($lang).generation._index/components/photo-composite/photo-placement-editor.tsx
+msgid "キャラの大きさ"
+msgstr "Taille du personnage"
+
 #: app/routes/($lang)._main.$user.albums.$album._index/components/album-article-editor-dialog.tsx
 msgid "カバー画像は未設定です。"
 msgstr "Aucune image de couverture définie."
@@ -11805,6 +11887,10 @@ msgstr "Découvrir les offres tarifaires"
 msgid "タグを付けると見つけてもらいやすいよ"
 msgstr "Les tags aident les autres à vous trouver !"
 
+#: app/routes/($lang).generation._index/utils/photo-composite-catalog.ts
+msgid "お守りを持っている"
+msgstr "Tenir une amulette"
+
 #: app/routes/($lang).settings.profile/components/setting-profile-form.tsx
 msgid " の特典です。"
 msgstr " est un avantage."
@@ -12258,6 +12344,10 @@ msgstr "Tout public uniquement"
 msgid "残り枚数が不足しています"
 msgstr "Crédits restants insuffisants"
 
+#: app/routes/($lang).generation._index/utils/photo-composite-catalog.ts
+msgid "振り返っている"
+msgstr "Se retourner"
+
 #. placeholder {0}: plan.price
 #: app/components/user-models/user-model-limit-upgrade-dialog.tsx
 #: app/routes/($lang).generation._index/components/submission-view/generation-plan-upgrade-dialog.tsx
@@ -12419,6 +12509,10 @@ msgstr "Rechercher par nom d'utilisateur"
 #: app/routes/($lang).generation._index/components/config-view/generation-config-step.tsx
 msgid "多いほどていねいに描きますが、時間がかかります。ふつうは 20〜28、turbo・lightning 系のモデルは 4〜8 です。"
 msgstr "Plus d'étapes donne plus de détails mais prend plus de temps. Habituellement 20–28 ; 4–8 pour les modèles turbo / lightning."
+
+#: app/routes/($lang).generation._index/components/photo-composite/photo-composite-dialog.tsx
+msgid "素材の一覧にもどる"
+msgstr "Retourner à la liste des éléments"
 
 #: app/routes/($lang).generation_.studio/components/studio-page.tsx
 msgid "3D の画面を開けませんでした。お使いのブラウザが WebGL に対応しているか確かめてください"
@@ -12867,6 +12961,10 @@ msgstr "Fine bordure avec des rubans de quatre couleurs noués aux coins"
 #: app/routes/($lang)._main.models.u.$id/components/user-model-detail.tsx
 msgid "登録者本人（自作）"
 msgstr "La personne qui l'a enregistré (création originale)"
+
+#: app/routes/($lang).generation._index/components/photo-composite/photo-composite-dialog.tsx
+msgid "シチュエーションを選ぶ"
+msgstr "Choisir une situation"
 
 #: app/routes/($lang)._main.about._index/route.tsx
 msgid "当サービスについて"
@@ -15604,6 +15702,10 @@ msgstr "En cas d'utilisation non conforme aux conditions, l'accès à la fonctio
 msgid "自分にはリクエストできません"
 msgstr "Vous ne pouvez pas envoyer de commande à vous-même"
 
+#: app/routes/($lang).generation._index/utils/photo-composite-catalog.ts
+msgid "透明な傘をさしている"
+msgstr "Tenir un parapluie transparent"
+
 #: app/routes/($lang).generation.demonstration/components/negative-prompt-view/generation-demo-negative-prompt-view.tsx
 msgid "背景 など"
 msgstr "Fond, etc."
@@ -16162,6 +16264,10 @@ msgstr "Ratio d'aspect et taille de l'image générée. Le cadre blanc sur l'éc
 msgid "ロゴ素材"
 msgstr "Ressources du logo"
 
+#: app/routes/($lang).generation._index/utils/photo-composite-catalog.ts
+msgid "夕焼けの坂道"
+msgstr "Pente au coucher du soleil"
+
 #: app/routes/($lang).requests.$request/route.tsx
 #: app/routes/($lang).requests.manage/route.tsx
 msgid "納期"
@@ -16370,6 +16476,7 @@ msgid "即売会：太田川駅西広場 大屋根広場（愛知県東海市大
 msgstr "Vente : Place Ouest de la gare d'Otagawa, Grand toit (Ota-machi, ville de Tokai, préfecture d'Aichi)"
 
 #: app/routes/($lang).generation_.studio/utils/studio-catalog.ts
+#: app/routes/($lang).generation._index/utils/photo-composite-catalog.ts
 msgid "教室"
 msgstr "Salle de classe"
 
@@ -17101,9 +17208,17 @@ msgstr "Effacer"
 msgid "使い方（3ステップ）"
 msgstr "Comment utiliser (3 étapes)"
 
+#: app/routes/($lang).generation._index/utils/photo-composite-catalog.ts
+msgid "傘をたたんで空を見上げている"
+msgstr "Fermer le parapluie et regarder le ciel"
+
 #: app/routes/($lang)._main.support.chat/components/support-desk.tsx
 msgid "解決済みにしました。ご利用ありがとうございました"
 msgstr "Marqué comme résolu. Merci de nous avoir contactés"
+
+#: app/routes/($lang).generation._index/utils/photo-composite-catalog.ts
+msgid "本屋"
+msgstr "Librairie"
 
 #: app/routes/($lang).generation._index/components/generation-view/generation-canvas-actions.tsx
 msgid "ほかのアプリで共有"
@@ -17322,6 +17437,10 @@ msgstr "En un clic."
 msgid "例: アニメ調の全身絵で、指が6本になることが多い"
 msgstr "Ex : Les images d'anime en pied avaient souvent six doigts"
 
+#: app/routes/($lang).generation._index/utils/photo-composite-catalog.ts
+msgid "スーツケースを引いている"
+msgstr "Tirer une valise"
+
 #: app/routes/($lang).generation_.studio/components/studio-doll-panel.tsx
 msgid "舌の長さ"
 msgstr "Longueur de la langue"
@@ -17430,6 +17549,10 @@ msgstr "Thème du jour : {label}"
 #: app/routes/($lang).settings.support-received/components/support-received-summary-page.tsx
 msgid "スタンプ："
 msgstr "Sticker :"
+
+#: app/routes/($lang).generation._index/components/submission-view/generation-submit-view.tsx
+msgid "写真の範囲の送信に失敗しました。もう一度お試しください。"
+msgstr "Échec de l'envoi de la zone de la photo. Veuillez réessayer."
 
 #: app/routes/($lang).generation._index/components/scene-3d/scene-light-editor.tsx
 msgid "正面から"
@@ -17782,6 +17905,10 @@ msgstr "Photos IA R18 populaires cette semaine"
 msgctxt "Rewards"
 msgid "報酬"
 msgstr "Récompenses"
+
+#: app/routes/($lang).generation_.studio/components/studio-layer-detail.tsx
+msgid "オンにすると、背景の画像を実写の写真として残し、人物の部分だけをイラストで描きます"
+msgstr "Si activé, l'image d'arrière-plan reste une photo réelle et seul le personnage est illustré."
 
 #: app/routes/($lang).generation._index/components/generation-config-restoration.tsx
 msgid "タスクを復元しました。"
@@ -21452,6 +21579,13 @@ msgstr "Composition 3D"
 msgid "10 連"
 msgstr "Tirage x10"
 
+#: app/routes/($lang).generation_.studio/components/studio-layer-detail.tsx
+#: app/routes/($lang).generation._index/components/photo-composite/photo-composite-dialog.tsx
+#: app/routes/($lang).generation._index/components/prompt-view/generation-mobile-prompt-composer.tsx
+#: app/routes/($lang).generation._index/components/prompt-view/generation-prompt-composer.tsx
+msgid "写真に合成"
+msgstr "Composition photo"
+
 #: app/routes/($lang)._main.$user.albums.$album._index/components/album-article-header.tsx
 #: app/routes/($lang)._main.collections.$collection/components/collection-header.tsx
 #: app/routes/($lang)._main.models.$model/components/ai-model-header.tsx
@@ -22307,6 +22441,10 @@ msgstr "Générer avec ce style"
 #: app/components/user-models/user-model-authorship-fields.tsx
 msgid "作者名<0>*</0>"
 msgstr "Nom de l'auteur<0>*</0>"
+
+#: app/routes/($lang).generation._index/components/photo-composite/photo-composite-dialog.tsx
+msgid "このプリセットで全部セット"
+msgstr "Tout définir avec ce préréglage"
 
 #: app/routes/($lang)._main.notifications/components/notification-list-contents.tsx
 msgid "返信する"
@@ -23812,6 +23950,10 @@ msgstr "Modèles"
 msgid "追加できませんでした"
 msgstr "Impossible d’ajouter"
 
+#: app/routes/($lang).generation._index/components/photo-composite/photo-composite-dialog.tsx
+msgid "写真は生成サイズに合わせて自動で縮めます。人の顔・車のナンバー・看板が写っている写真は、ご自身の写真か、使ってよいものだけにしてください。プロンプトはあとから自由に変えられます。"
+msgstr "Les photos sont automatiquement redimensionnées pour correspondre aux dimensions de génération. Veuillez vous assurer que les photos contenant des visages, des plaques d'immatriculation ou des enseignes sont les vôtres ou que vous avez la permission de les utiliser. Vous pouvez modifier le prompt à tout moment."
+
 #: app/routes/($lang)._main.themes._index/components/theme-hero.tsx
 msgid "当日の0時から投稿できます。今のうちに作っておきましょう！"
 msgstr "La publication ouvre à minuit le jour même. Prenez de l’avance !"
@@ -24632,6 +24774,10 @@ msgstr "Taux de gacha des cadres spéciaux"
 #: app/routes/($lang)._main.tags.$tag._index/components/tag-page-view.tsx
 msgid "絞り込みを外すと見つかるかもしれません"
 msgstr "Essayez de supprimer les filtres"
+
+#: app/routes/($lang).generation_.studio/components/studio-layer-detail.tsx
+msgid "生成すると、写真の上の 3D の人物の部分だけがイラストになります（写真はそのまま。ライト以上）。人物の骨格と奥行きだけを使い、写真の奥行きは使いません"
+msgstr "Lors de la génération, seule la partie du personnage 3D sur la photo sera illustrée (la photo reste intacte ; nécessite l'offre Lite ou supérieure). Seuls le squelette et la profondeur du personnage sont utilisés, pas la profondeur de la photo."
 
 #: app/routes/($lang)._main.pictor-chan.license/route.tsx
 msgid "「{PICTOR_CHAN_CREDIT}」と表記してください。"
@@ -26112,6 +26258,10 @@ msgstr "Épaisseur du corps"
 msgid "やわらかく明るい、パステル寄り"
 msgstr "Doux et lumineux, style pastel"
 
+#: app/routes/($lang).generation._index/components/photo-composite/photo-material-picker.tsx
+msgid "写真を読み込めませんでした。もう一度お試しください。"
+msgstr "Impossible de charger la photo. Veuillez réessayer."
+
 #: app/routes/($lang)._main.posts.$post._index/components/work-discovery-sections.tsx
 msgid "作者と絵柄やよく描くものが近い作家"
 msgstr "Auteurs au style ou aux sujets similaires"
@@ -27335,6 +27485,10 @@ msgstr "Veuillez créditer l'auteur dans la description de l'œuvre lors de son 
 msgid "スタンプの詳細"
 msgstr "Détails du sticker"
 
+#: app/routes/($lang).generation._index/components/photo-composite/photo-composite-dialog.tsx
+msgid "通り"
+msgstr "Rue"
+
 #: app/lib/achievements/achievement-ui.ts
 msgid "いいねをもらう"
 msgstr "Recevoir des j'aime"
@@ -27689,6 +27843,10 @@ msgstr "Utilisez directement les LoRAs et checkpoints mis en ligne par la commun
 msgid "使われたモデル"
 msgstr "Modèles utilisés"
 
+#: app/routes/($lang).generation._index/utils/photo-composite-catalog.ts
+msgid "ポケットに手を入れて歩いている"
+msgstr "Marcher les mains dans les poches"
+
 #: app/routes/($lang)._main.admin.ai-models/route.tsx
 #: app/routes/($lang)._main.support.chat/components/support-desk.tsx
 msgid "失敗しました"
@@ -27871,6 +28029,10 @@ msgstr "Échec de la copie"
 msgid "第2指"
 msgstr "Index"
 
+#: app/routes/($lang).generation_.studio/components/studio-layer-detail.tsx
+msgid "背景の画像は 3D の画面の後ろに出します（写真に合成がオフのときは、場所はプロンプトで伝えます）"
+msgstr "L'image d'arrière-plan est placée derrière la scène 3D (lorsque la composition photo est désactivée, l'emplacement est déterminé par le prompt)."
+
 #: app/routes/($lang)._main.pictor-chan._index/components/pictor-chan-profile.tsx
 msgid "雑談"
 msgstr "Discussion"
@@ -27972,6 +28134,10 @@ msgstr "Impossible de trouver « {search} ». Essayez avec une partie du nom !"
 #: app/routes/($lang)._main.new.image/components/post-form-item-title-caption.tsx
 msgid "キャプションを入力してください"
 msgstr "Saisir une légende"
+
+#: app/routes/($lang).generation._index/utils/photo-composite-catalog.ts
+msgid "コンビニの店内"
+msgstr "Dans un magasin de proximité"
 
 #: app/components/gacha/gacha-prize-messages.ts
 msgctxt "gacha-prize"
@@ -28149,6 +28315,10 @@ msgctxt "Keywords"
 msgid "キーワード"
 msgstr "Mots-clés"
 
+#: app/routes/($lang).generation._index/utils/photo-composite-catalog.ts
+msgid "レジ袋を持っている"
+msgstr "Tenir un sac de courses"
+
 #: app/routes/($lang).app._index/components/app-about-header.tsx
 msgid "通知を受け取る"
 msgstr "Recevoir des notifications"
@@ -28270,9 +28440,17 @@ msgstr "Nouveaux abonnés"
 msgid "デッサン人形（ややデフォルメ）"
 msgstr "Mannequin de dessin (légèrement stylisé)"
 
+#: app/routes/($lang).generation._index/components/photo-composite/photo-composite-dialog.tsx
+msgid "この写真と位置でセット"
+msgstr "Définir avec cette photo et cette position"
+
 #: app/routes/($lang).settings.profile/components/setting-profile-form.tsx
 msgid "R18"
 msgstr "R18"
+
+#: app/routes/($lang).generation._index/utils/photo-composite-catalog.ts
+msgid "サンダルを持って歩いている"
+msgstr "Marcher avec des sandales à la main"
 
 #: app/components/book-reader/book-reader.tsx
 msgid "しおり済み"
@@ -28566,6 +28744,10 @@ msgstr "Tout public (contenu sexuel)"
 msgid "換金できる"
 msgstr "disponible"
 
+#: app/routes/($lang).generation._index/components/photo-composite/photo-material-picker.tsx
+msgid "選んだ写真の上に 3D の人物を置くと、人物の部分だけがイラストになり、写真はそのまま残ります。"
+msgstr "Lorsque vous placez un personnage 3D sur une photo sélectionnée, seule la partie du personnage devient une illustration, tandis que la photo reste intacte."
+
 #: app/routes/($lang)._main.help._index/components/help-sections.ts
 msgid "いい感じにできた〜！"
 msgstr "Le résultat est super !"
@@ -28692,6 +28874,10 @@ msgstr "Wakiaiai"
 #: app/routes/($lang).settings.notification/components/setting-notification-form.tsx
 msgid "いいねの通知を受け取る"
 msgstr "Recevoir des notifications pour les j'aime"
+
+#: app/routes/($lang).generation._index/utils/photo-composite-catalog.ts
+msgid "浴衣でお参りに来た"
+msgstr "Visite au sanctuaire en yukata"
 
 #: app/components/images-preview.tsx
 #: app/components/release/release-image-lightbox.tsx
@@ -29400,6 +29586,10 @@ msgstr "Choisir un modèle"
 #: app/routes/($lang)._main.themes.new/route.tsx
 msgid "お題を立てられませんでした"
 msgstr "Impossible de créer le thème"
+
+#: app/routes/($lang).generation._index/utils/photo-composite-catalog.ts
+msgid "メニューを見ている"
+msgstr "Regarder le menu"
 
 #: app/routes/($lang).requests.open._index/route.tsx
 msgid "提案した募集"
@@ -30571,6 +30761,10 @@ msgctxt "paper"
 msgid "白"
 msgstr "Papier"
 
+#: app/routes/($lang).generation._index/utils/photo-composite-catalog.ts
+msgid "飲み物を選んでいる"
+msgstr "Choisir une boisson"
+
 #: app/components/moderation/moderation-fix-banner.tsx
 msgid "運営からの修正依頼：{guideTitle}"
 msgstr "Demande de correction de l'administration : {guideTitle}"
@@ -31032,6 +31226,10 @@ msgstr "Vous pouvez aussi choisir depuis le calendrier."
 msgid "動画の準備中です"
 msgstr "Préparation de la vidéo en cours"
 
+#: app/routes/($lang).generation._index/components/photo-composite/photo-composite-dialog.tsx
+msgid "実写の写真に、イラストのキャラを立たせます。写真の枠の外はそのまま残り、枠の中だけがキャラになります。"
+msgstr "Placez un personnage illustré sur une photo réelle. Les zones en dehors du cadre restent inchangées, seule la zone intérieure devient le personnage."
+
 #: app/components/requests/user-open-request-awards-section.tsx
 msgid "募集リクエストで採用"
 msgstr "Sélectionné dans les commandes ouvertes"
@@ -31143,6 +31341,10 @@ msgctxt "meta"
 msgid "フォローしているタグ設定"
 msgstr "Paramètres des tags suivis"
 
+#: app/routes/($lang).generation._index/components/photo-composite/photo-composite-dialog.tsx
+msgid "写真を読み込めませんでした。別の写真をお試しください。"
+msgstr "Impossible de charger la photo. Veuillez essayer une autre photo."
+
 #: app/routes/($lang)._main.plus._index/components/pass-plan-description.tsx
 msgid "{TRIAL_DAYS}日間無料で試す"
 msgstr "Essayer gratuitement pendant {TRIAL_DAYS} jours"
@@ -31220,6 +31422,10 @@ msgstr "Générations standard par jour"
 #: app/routes/($lang)._main.posts.$post._index/components/work-comment-list.tsx
 msgid "コメントを読み込み中"
 msgstr "Chargement des commentaires"
+
+#: app/routes/($lang).generation._index/utils/photo-composite-catalog.ts
+msgid "本を選んで読んでいる"
+msgstr "Choisir et lire un livre"
 
 #: app/routes/($lang)._main.promotion._index/components/promotion-guide-page.tsx
 msgid "公開した時から7日間表示されます"
@@ -31744,6 +31950,10 @@ msgstr "Comment les œuvres 2D sont-elles sélectionnées ?"
 #: app/components/app/app-not-found-page.tsx
 msgid "猫"
 msgstr "Chat"
+
+#: app/routes/($lang).generation._index/utils/photo-composite-catalog.ts
+msgid "カバンを持って帰り道"
+msgstr "Rentrer à la maison avec un sac"
 
 #: app/utils/leave-survey.ts
 msgid "次のイベント"
@@ -33474,6 +33684,10 @@ msgstr "Voir cette offre"
 msgid "ランドセル"
 msgstr "Sac d'école"
 
+#: app/routes/($lang).generation._index/utils/photo-composite-catalog.ts
+msgid "商品を手に取って棚を見ている"
+msgstr "Prendre un produit et regarder l'étagère"
+
 #: app/routes/($lang).events/components/user-event-editor-page.tsx
 msgid "日本時間で入力してください。保存時も日本時間の時刻として扱われます。"
 msgstr "Veuillez saisir l'heure du Japon (JST). Elle sera également enregistrée en tant qu'heure JST."
@@ -34373,8 +34587,8 @@ msgid "お題「{0}」に参加する"
 msgstr "Participer au thème du jour « {0} »"
 
 #: app/routes/($lang).generation_.studio/components/studio-layer-detail.tsx
-msgid "背景の画像は 3D の画面の後ろに出すだけで、生成には今は使いません（場所はプロンプトで伝えます）"
-msgstr "L'image d'arrière-plan est simplement affichée derrière la scène 3D et n'est pas utilisée pour la génération (utilisez des prompts pour spécifier l'emplacement)."
+#~ msgid "背景の画像は 3D の画面の後ろに出すだけで、生成には今は使いません（場所はプロンプトで伝えます）"
+#~ msgstr "L'image d'arrière-plan est simplement affichée derrière la scène 3D et n'est pas utilisée pour la génération (utilisez des prompts pour spécifier l'emplacement)."
 
 #: app/routes/($lang).generation._index/components/scene-3d/scene-3d-editor.tsx
 msgid "曲げる所"
@@ -35242,6 +35456,10 @@ msgstr "Liste des VTubers"
 #: app/routes/($lang).my._index/components/my-work-items.tsx
 msgid "投稿日"
 msgstr "Date de publication"
+
+#: app/routes/($lang).generation._index/utils/photo-composite-catalog.ts
+msgid "ピクニックのバスケットを持っている"
+msgstr "Tenir un panier de pique-nique"
 
 #: app/routes/($lang).my._index/components/reported-list-container.tsx
 msgid "（削除された作品）"
@@ -36772,6 +36990,10 @@ msgstr "Soutiens reçus"
 msgid "「画像から生成」を開きました。もとにする画像を選んで生成できます。"
 msgstr "« Générer à partir d'une image » est ouvert. Choisissez une image de base."
 
+#: app/routes/($lang).generation._index/components/photo-composite/photo-composite-dialog.tsx
+msgid "素材から選ぶと、キャラの位置・プロンプト・モデルまで全部入ります。"
+msgstr "Choisir parmi les éléments inclut automatiquement la position du personnage, le prompt et le modèle."
+
 #: app/routes/($lang)._main.new.image/components/post-form-item-draggable-images.tsx
 msgid "ファイル名順に並べる"
 msgstr "Trier par nom de fichier"
@@ -37181,6 +37403,10 @@ msgstr "Filtres appliqués"
 #: app/routes/($lang)._main.help._index/components/help-sections.ts
 msgid "クリエイターが内容を見て承諾・制作"
 msgstr "Le créateur accepte et se met au travail"
+
+#: app/routes/($lang).generation._index/utils/photo-composite-catalog.ts
+msgid "切符を持って立っている"
+msgstr "Debout avec un ticket"
 
 #: app/components/user-models/user-model-limit-card.tsx
 msgid "自分のモデルを見る"
@@ -37688,6 +37914,7 @@ msgid "ぴくたーちゃんは Aipictors の公式キャラクター。ロビ�
 msgstr "Pictor-chan est la mascotte officielle d'Aipictors. Discutez avec tout le monde dans le salon ou jouez aux mini-jeux."
 
 #: app/routes/($lang).generation_.studio/components/studio-layer-detail.tsx
+#: app/routes/($lang).generation._index/components/photo-composite/photo-placement-editor.tsx
 msgid "大きさ"
 msgstr "Taille"
 
@@ -38551,6 +38778,10 @@ msgstr "Soutien reçu et échange"
 #: app/routes/($lang).r._index/route.tsx
 msgid "フォロー中"
 msgstr "Abonné"
+
+#: app/routes/($lang).generation._index/utils/photo-composite-catalog.ts
+msgid "夜の街"
+msgstr "Ville de nuit"
 
 #: app/routes/($lang).generation._index/components/config-view/generation-config-sampler.tsx
 msgid "ノイズから絵を描いていく方法です。迷ったら「DPM++ 2M」のままで大丈夫です。"
@@ -40094,6 +40325,10 @@ msgstr "Netteté"
 msgid "このガイドラインは必要に応じて更新される場合があります。最新版をご確認ください。"
 msgstr "Ces directives peuvent être mises à jour si nécessaire. Veuillez consulter la dernière version."
 
+#: app/routes/($lang).generation._index/utils/photo-composite-catalog.ts
+msgid "神社"
+msgstr "Sanctuaire"
+
 #. placeholder {0}: props.fontSize
 #: app/components/book-reader/book-reader.tsx
 msgid "文字の大きさ（{0}px）"
@@ -41063,6 +41298,10 @@ msgstr "Évaluation IA en cours de génération"
 #: app/routes/($lang).generation._index/components/generation-seo-section.tsx
 msgid "Aipictors の画像生成は、ブラウザだけで使えるAI画像生成ツールです。日本語のプロンプトから、アニメ・イラスト系やリアル系の画像を作れます。毎日10枚まで無料で、作った画像はそのまま Aipictors に投稿してみんなに見てもらえます。"
 msgstr "Le générateur d'images d'Aipictors est un outil de génération d'images par IA fonctionnant dans votre navigateur. Créez des illustrations d'anime et des images réalistes à partir de prompts, jusqu'à 10 images par jour gratuitement, et publiez-les directement sur Aipictors pour les partager avec la communauté."
+
+#: app/routes/($lang).generation._index/components/prompt-view/generation-prompt-composer.tsx
+msgid "実写の写真にイラストのキャラを置きます"
+msgstr "Placer un personnage illustré dans une photo réelle"
 
 #: app/routes/($lang).requests.new/route.tsx
 msgid "残高 {amountText}"
