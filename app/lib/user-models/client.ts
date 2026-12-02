@@ -194,10 +194,31 @@ export const fetchMyUserModels = async (): Promise<MyUserModelsResult> => {
     method: "GET",
     auth: "required",
   })
+  return normalizeMyUserModelsResult(data)
+}
+
+const optionalNumber = (value: unknown): number | undefined => {
+  if (value === null || value === undefined) return undefined
+  const n = Number(value)
+  return Number.isFinite(n) ? n : undefined
+}
+
+/**
+ * /mine の正規化。今月の枠（limitBytes など）も残す（捨てると枠の表示が 0GB / 0GB になる）
+ */
+export const normalizeMyUserModelsResult = (
+  data: Partial<MyUserModelsResult> | null | undefined,
+): MyUserModelsResult => {
   return {
     models: (data?.models ?? []).map(normalizeUserModel),
     limit: Number(data?.limit ?? 0),
+    limitBytes: optionalNumber(data?.limitBytes),
+    usedBytesThisMonth: optionalNumber(data?.usedBytesThisMonth),
+    remainingBytes: optionalNumber(data?.remainingBytes),
     used: Number(data?.used ?? 0),
+    usedThisMonth: optionalNumber(data?.usedThisMonth),
+    resetsAt: optionalNumber(data?.resetsAt),
+    canDelete: data?.canDelete,
     planType: data?.planType ?? null,
   }
 }
