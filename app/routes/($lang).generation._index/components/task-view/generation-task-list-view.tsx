@@ -424,7 +424,7 @@ export function GenerationTaskListView(props: Props) {
   )
 }
 
-const viewerImageGenerationResultsQuery = graphql(
+export const viewerImageGenerationResultsQuery = graphql(
   `query ViewerImageGenerationResults($offset: Int!, $limit: Int!, $where: ImageGenerationResultsWhereInput) {
     viewer {
       id
@@ -436,7 +436,7 @@ const viewerImageGenerationResultsQuery = graphql(
   [GenerationTaskListItemFragment],
 )
 
-const viewerImageGenerationTasksQuery = graphql(
+export const viewerImageGenerationTasksQuery = graphql(
   `query ViewerImageGenerationTasks($offset: Int!, $limit: Int!, $where: ImageGenerationTasksWhereInput) {
     viewer {
       id

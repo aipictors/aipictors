@@ -614,7 +614,6 @@ export const GenerationImageResultSheetContentFragment = graphql(
     promptsText
     negativePrompt
     upscaleSize
-    isTransparentBackground
     seed
     steps
     scale
@@ -650,6 +649,7 @@ export const GenerationImageResultSheetContentTaskFragment = graphql(
     promptsText
     negativePrompt
     upscaleSize
+    isTransparentBackground
     seed
     steps
     scale
