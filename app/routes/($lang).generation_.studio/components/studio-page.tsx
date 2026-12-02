@@ -1,3 +1,4 @@
+import { shouldOpenGenerationHistoryNow } from "~/hooks/use-generation-done"
 import type { MessageDescriptor } from "@lingui/core"
 import { useLingui } from "@lingui/react/macro"
 import { Loader2Icon, XIcon } from "lucide-react"
@@ -410,7 +411,11 @@ function StudioWorkspace() {
     "generation-studio-guide-mode",
     "pose-depth",
   )
+  // 生成ページ以外で終わった生成の赤丸から来たときは、履歴（最新が一番上）を最初から開く
   const [isHistoryOpen, setIsHistoryOpen] = useState(false)
+  useEffect(() => {
+    if (shouldOpenGenerationHistoryNow("studio")) setIsHistoryOpen(true)
+  }, [])
   const [historyRating, setHistoryRating] = useState(-1)
   const [historyProtect, setHistoryProtect] = useState(-1)
   const [isHistoryEditMode, setIsHistoryEditMode] = useState(false)

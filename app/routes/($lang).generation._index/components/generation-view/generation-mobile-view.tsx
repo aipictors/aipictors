@@ -9,6 +9,7 @@ import {
   ShoppingCartIcon,
   SparklesIcon,
 } from "lucide-react"
+import { shouldOpenGenerationHistoryNow } from "~/hooks/use-generation-done"
 import { Suspense, useEffect, useState } from "react"
 import { appPillTabClassName } from "~/components/app/app-pill-tab"
 import { CoinIcon } from "~/components/coin-icon"
@@ -102,6 +103,11 @@ export function GenerationMobileView(props: Props) {
   useEffect(() => {
     if (isSubState) changeTab("history")
   }, [isSubState])
+
+  // 生成ページ以外で終わった生成の赤丸から来たときは、履歴（最新が一番上）を開く
+  useEffect(() => {
+    if (shouldOpenGenerationHistoryNow("text")) changeTab("history")
+  }, [])
 
   // 生成を頼んだら履歴に移って、送信中・生成中のカードを見せる
   useEffect(() => {

@@ -1,3 +1,4 @@
+import { markGenerationRequested } from "~/hooks/use-generation-done"
 import { config as appConfig } from "~/config"
 import { findControlNet3dDepthGuide } from "~/routes/($lang).generation._index/utils/controlnet-methods"
 import { findScene3dDepthGuide } from "~/routes/($lang).generation._index/utils/scene-3d-depth-guide"
@@ -271,6 +272,8 @@ export const requestGenerationTasks = async (props: Props) => {
     count: sendingCount,
   })
   dispatchGenerationEvent("generation:task-requested")
+  // 生成ページを離れても終わりが分かるように、頼んだことを控える
+  markGenerationRequested()
   logInfo({ source: "GenerationSubmit", message: "Requested task creations" })
   const results = await Promise.all(promises)
   const createdCount = results.filter((result) => {

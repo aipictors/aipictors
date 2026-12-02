@@ -22,6 +22,10 @@ import { SensitiveKeywordWarning } from "~/components/search/sensitive-keyword-w
 import { Button } from "~/components/ui/button"
 import { ScrollArea } from "~/components/ui/scroll-area"
 import { Sheet, SheetContent, SheetTrigger } from "~/components/ui/sheet"
+import {
+  useGenerationDoneBadge,
+  useGenerationDoneWatcher,
+} from "~/hooks/use-generation-done"
 import { AuthContext } from "~/contexts/auth-context"
 import { useContentMode } from "~/hooks/use-content-mode"
 import { useSearchRateLimit } from "~/hooks/use-search-rate-limit"
@@ -86,6 +90,9 @@ type Props = {
 }
 
 function HomeHeader(props: Props) {
+  // 生成ページ以外で生成が終わったら、生成ボタンに赤丸（確認はこのフックが生成中だけ行う）
+  useGenerationDoneWatcher()
+  const generationDone = useGenerationDoneBadge()
   const navigation = useNavigation()
   const location = useLocation()
   const navigate = useNavigate()
@@ -566,11 +573,27 @@ function HomeHeader(props: Props) {
               <div className="flex items-center gap-1.5">
                 <Button
                   variant="ghost"
-                  className="h-9 gap-1.5 rounded-full px-3.5 text-muted-foreground hover:text-foreground"
-                  onClick={() => handleNavigate("/generation")}
+                  className="relative h-9 gap-1.5 rounded-full px-3.5 text-muted-foreground hover:text-foreground"
+                  data-testid="header-generation-button"
+                  onClick={() => {
+                    if (generationDone.count > 0) generationDone.open()
+                    handleNavigate(
+                      generationDone.count > 0
+                        ? generationDone.path
+                        : "/generation",
+                    )
+                  }}
                 >
                   <WandSparklesIcon className="size-4" />
                   {t`生成`}
+                  {generationDone.count > 0 ? (
+                    <span
+                      role="status"
+                      aria-label={t`生成が完了しました`}
+                      data-testid="generation-done-badge"
+                      className="absolute top-1 right-1 size-2.5 rounded-full bg-red-500 ring-2 ring-background"
+                    />
+                  ) : null}
                 </Button>
                 <Button
                   // 未ログインのときはログインボタンを主役にする

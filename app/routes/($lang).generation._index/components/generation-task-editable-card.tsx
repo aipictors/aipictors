@@ -1,3 +1,4 @@
+import { markGenerationRequested } from "~/hooks/use-generation-done"
 import { toLocalizedErrorMessage } from "~/utils/localized-error-message"
 import { useLingui } from "@lingui/react/macro"
 import { useMutation } from "@apollo/client/index"
@@ -121,7 +122,10 @@ export function GenerationTaskEditableCard(props: Props) {
         props.onCancel()
       }
       if (typeof window !== "undefined") {
-        window.dispatchEvent(new CustomEvent("generation:task-requested"))
+        {
+          window.dispatchEvent(new CustomEvent("generation:task-requested"))
+          markGenerationRequested()
+        }
       }
       toast(t`タスクをキャンセルしました`)
     } catch (error) {
@@ -170,7 +174,10 @@ export function GenerationTaskEditableCard(props: Props) {
         props.onCancel()
       }
       if (typeof window !== "undefined") {
-        window.dispatchEvent(new CustomEvent("generation:task-requested"))
+        {
+          window.dispatchEvent(new CustomEvent("generation:task-requested"))
+          markGenerationRequested()
+        }
       }
       toast(t`予約タスクをキャンセルしました`)
     } catch (error) {
@@ -284,7 +291,10 @@ export function GenerationTaskEditableCard(props: Props) {
       toast(t`リトライをリクエストしました`)
 
       if (typeof window !== "undefined") {
-        window.dispatchEvent(new CustomEvent("generation:task-requested"))
+        {
+          window.dispatchEvent(new CustomEvent("generation:task-requested"))
+          markGenerationRequested()
+        }
       }
     } catch (error) {
       if (error instanceof Error) {

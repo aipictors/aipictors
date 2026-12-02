@@ -8,6 +8,7 @@ import {
   WandSparklesIcon,
 } from "lucide-react"
 import { useContext } from "react"
+import { useGenerationDoneBadge } from "~/hooks/use-generation-done"
 import { AuthContext } from "~/contexts/auth-context"
 import { useLayoutVariant } from "~/hooks/use-layout-variant"
 import { Link } from "~/lib/app/locale-router"
@@ -53,6 +54,7 @@ export function AppMobileTabBar() {
   const { showMobile } = useLayoutVariant()
   // アプリと同じく、キーボードが出ている間は隠す（生成画面の送信欄もこのとき隠れる）
   const isEditingTextField = useIsEditingTextField()
+  const generationDone = useGenerationDoneBadge()
 
   const { remainder, isSensitive } = parseLocalePath(location.pathname)
 
@@ -90,7 +92,8 @@ export function AppMobileTabBar() {
     },
     {
       key: "generation",
-      to: "/generation",
+      // 完了した画像があるときは、頼んだ生成ページ（履歴を開く）へ
+      to: generationDone.count > 0 ? generationDone.path : "/generation",
       label: t({ message: `生成`, context: "Create" }),
       icon: WandSparklesIcon,
     },
@@ -125,6 +128,11 @@ export function AppMobileTabBar() {
             <li key={tab.key} className="min-w-0">
               <Link
                 to={tab.to}
+                onClick={
+                  tab.key === "generation" && generationDone.count > 0
+                    ? generationDone.open
+                    : undefined
+                }
                 aria-current={isActive ? "page" : undefined}
                 className={cn(
                   "flex h-full flex-col items-center justify-center gap-0.5 font-medium text-[10px] leading-none transition-colors active:scale-95 motion-reduce:transition-none",
@@ -133,8 +141,16 @@ export function AppMobileTabBar() {
               >
                 {tab.key === "generation" ? (
                   // アプリと同じ、真ん中だけ色の付いた丸いボタン
-                  <span className="flex h-7 w-11 items-center justify-center rounded-full bg-linear-to-br from-[#0170C8] via-[#6D5DF6] to-[#FF5C8A] text-white shadow-sm">
+                  <span className="relative flex h-7 w-11 items-center justify-center rounded-full bg-linear-to-br from-[#0170C8] via-[#6D5DF6] to-[#FF5C8A] text-white shadow-sm">
                     <Icon className="size-[18px]" />
+                    {generationDone.count > 0 ? (
+                      <span
+                        role="status"
+                        aria-label={t`生成が完了しました`}
+                        data-testid="generation-done-badge"
+                        className="absolute -top-0.5 -right-0.5 size-3 rounded-full bg-red-500 ring-2 ring-background"
+                      />
+                    ) : null}
                   </span>
                 ) : (
                   <span

@@ -15691,6 +15691,11 @@ msgctxt "meta"
 msgid "AI動画"
 msgstr "AI動画"
 
+#: app/components/app/app-mobile-tab-bar.tsx
+#: app/routes/($lang)._main._index/components/home-header.tsx
+msgid "生成が完了しました"
+msgstr "生成が完了しました"
+
 #: app/components/guides/guide-article-view.tsx
 #: app/components/seo-hubs/seo-hub-view.tsx
 msgid "無料で登録・ログイン"
