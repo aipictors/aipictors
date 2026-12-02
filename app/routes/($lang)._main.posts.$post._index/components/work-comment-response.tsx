@@ -289,7 +289,13 @@ export function WorkCommentResponse(props: Props) {
               decoding="async"
             />
           )}
-          <div className="-ml-2 flex flex-wrap items-center gap-x-1 text-muted-foreground">
+          {/* スマホではスタンプのすぐ下のボタンを押そうとしてスタンプ（押すとスタンプのページへ移る）を押しやすいので、間を空けてボタンを大きくする */}
+          <div
+            className={cn(
+              "-ml-2 flex flex-wrap items-center gap-x-1 text-muted-foreground",
+              props.stickerImageURL && "mt-2 md:mt-0",
+            )}
+          >
             {props.isWorkOwnerLiked && (
               <div className="relative">
                 <Avatar className="relative size-4">
@@ -370,7 +376,7 @@ export function WorkCommentResponse(props: Props) {
                   type="button"
                   size="sm"
                   variant={openReplyInput ? "secondary" : "ghost"}
-                  className="h-7 gap-1 px-2 text-xs"
+                  className="h-10 gap-1 px-4 text-xs md:h-7 md:px-2"
                   onClick={() => setOpenReplyInput(!openReplyInput)}
                 >
                   <Reply className="size-3" />

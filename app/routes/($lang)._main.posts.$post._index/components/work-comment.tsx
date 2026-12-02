@@ -304,7 +304,13 @@ export function WorkComment(props: Props) {
           {/* 作品への推しは終了した。過去の推し付きコメントも帯・金額を出さず、本文だけのコメントとして出す */}
           {textBlock}
           {stickerBlock}
-          <div className="-ml-2 flex flex-wrap items-center gap-x-1 text-muted-foreground">
+          {/* スマホではスタンプのすぐ下のボタンを押そうとしてスタンプ（押すとスタンプのページへ移る）を押しやすいので、間を空けてボタンを大きくする */}
+          <div
+            className={cn(
+              "-ml-2 flex flex-wrap items-center gap-x-1 text-muted-foreground",
+              props.stickerImageURL && "mt-2 md:mt-0",
+            )}
+          >
             {props.isWorkOwnerLiked && (
               <div className="relative">
                 <Avatar className="relative size-4">
@@ -388,7 +394,7 @@ export function WorkComment(props: Props) {
                   type="button"
                   size="sm"
                   variant={openReplyInput ? "secondary" : "ghost"}
-                  className="h-7 gap-1 px-2 text-xs"
+                  className="h-10 gap-1 px-4 text-xs md:h-7 md:px-2"
                   onClick={() => setOpenReplyInput(!openReplyInput)}
                 >
                   <Reply className="size-3" />
