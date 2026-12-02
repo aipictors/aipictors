@@ -235,6 +235,7 @@ import {
   type StudioCamera,
   type StudioCharacterId,
   type StudioLayer,
+  type StudioObjectLayer,
   type StudioPersonLayer,
   type StudioScene,
   createStudioId,
@@ -1940,6 +1941,9 @@ function StudioWorkspace() {
       <StudioPersonPanel
         key={selected.id}
         layer={selected}
+        objects={scene.layers.filter(
+          (layer): layer is StudioObjectLayer => layer.kind === "object",
+        )}
         onChange={(updater, mergeKey) =>
           changeLayer(
             selected.id,

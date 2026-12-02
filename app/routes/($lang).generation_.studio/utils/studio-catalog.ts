@@ -11,6 +11,10 @@ import {
   studioDollUrls,
 } from "~/routes/($lang).generation_.studio/utils/studio-doll-shape"
 import {
+  applySeatedFit,
+  fitSeatedPerson,
+} from "~/routes/($lang).generation_.studio/utils/studio-seat"
+import {
   addLayer,
   createBackgroundLayer,
   createDefaultCamera,
@@ -19,6 +23,7 @@ import {
   createPersonLayer,
   type StudioCamera,
   type StudioCharacterId,
+  type StudioObjectLayer,
   type StudioScene,
   toFov,
 } from "~/routes/($lang).generation_.studio/utils/studio-state"
@@ -486,6 +491,8 @@ type PresetPerson = {
   y?: number
   yaw?: number
   poseId?: string
+  /** 座る家具（このプリセットの objects の何番目か）。座面の高さ・位置・向き・脚の角度を自動で合わせる */
+  sitOn?: number
 }
 
 export type StudioScenePreset = {
@@ -530,18 +537,23 @@ export const studioScenePresets: StudioScenePreset[] = [
     backgroundColor: "#d9d4c7",
     objects: [
       ...roomWalls(true),
-      // 机はカメラに向け、椅子は机の奥に置く（人物がカメラの方を向いて座れるように）
-      { objectId: "desk", x: -1.2, z: -0.5 },
-      { objectId: "chair", x: -1.2, z: -1.0, rotationY: 180 },
-      { objectId: "desk", x: 1.2, z: -0.5 },
-      { objectId: "chair", x: 1.2, z: -1.0, rotationY: 180 },
-      { objectId: "desk", x: -1.2, z: -1.7 },
-      { objectId: "chair", x: -1.2, z: -2.0, rotationY: 180 },
-      { objectId: "desk", x: 1.2, z: -1.7 },
+      // 机はカメラに向け、椅子は机の奥（人物がカメラの方を向いて座る向き = 椅子の正面が +z）
+      { objectId: "desk", x: -1.2, z: -0.25 },
+      { objectId: "chair", x: -1.2, z: -1.0 },
+      { objectId: "desk", x: 1.2, z: -0.25 },
+      { objectId: "chair", x: 1.2, z: -1.0 },
+      { objectId: "desk", x: -1.2, z: -1.6 },
+      { objectId: "chair", x: -1.2, z: -2.0 },
+      { objectId: "desk", x: 1.2, z: -1.6 },
       { objectId: "bookcase", x: 2.0, z: -2.0 },
     ],
-    people: [{ x: 0, z: 0.3, yaw: 0 }],
-    camera: { azimuth: 15, elevation: 6 },
+    people: [{ x: 0, z: 0.3, sitOn: 5 }],
+    camera: {
+      azimuth: 12,
+      elevation: 6,
+      distance: 3.4,
+      target: { x: -1.0, y: 0.75, z: -0.8 },
+    },
   },
   {
     id: "bedroom",
@@ -559,8 +571,14 @@ export const studioScenePresets: StudioScenePreset[] = [
       { objectId: "potted-plant", x: 1.6, z: -1.8 },
       { objectId: "curtain", x: -1.75, z: -2.1 },
     ],
-    people: [{ x: 0.5, z: 0.1, yaw: -10 }],
-    camera: { azimuth: 20, elevation: 10 },
+    // ベッドの足側の縁に腰かける
+    people: [{ x: 0, z: 0, sitOn: 4 }],
+    camera: {
+      azimuth: 25,
+      elevation: 10,
+      distance: 3.6,
+      target: { x: -1.0, y: 0.7, z: -0.5 },
+    },
   },
   {
     id: "cafe",
@@ -572,15 +590,21 @@ export const studioScenePresets: StudioScenePreset[] = [
     objects: [
       ...roomWalls(true),
       { objectId: "table-round", x: 0.3, z: -0.3 },
-      { objectId: "chair", x: 0.3, z: -0.85, rotationY: 180 },
+      { objectId: "chair", x: 0.3, z: -1.1 },
       { objectId: "cup", x: 0.2, z: -0.2, y: 0.72 },
       { objectId: "table-round", x: -1.5, z: -1.4 },
-      { objectId: "chair", x: -1.5, z: -0.85 },
+      // こちらは奥のテーブルに向けて（正面が -z）
+      { objectId: "chair", x: -1.5, z: -0.75, rotationY: 180 },
       { objectId: "potted-plant", x: 1.9, z: -1.9 },
       { objectId: "lamp-floor", x: -2.2, z: -1.9 },
     ],
-    people: [{ x: 0.3, z: -0.8, yaw: 0, poseId: "chair" }],
-    camera: { azimuth: 10, elevation: 8, target: { x: 0.2, y: 0.7, z: -0.4 } },
+    people: [{ x: 0.3, z: -0.8, sitOn: 5 }],
+    camera: {
+      azimuth: 10,
+      elevation: 8,
+      distance: 3.4,
+      target: { x: 0.2, y: 0.7, z: -0.6 },
+    },
   },
   {
     id: "living",
@@ -593,13 +617,13 @@ export const studioScenePresets: StudioScenePreset[] = [
       ...roomWalls(false),
       { objectId: "sofa", x: 0, z: -1.6 },
       { objectId: "rug", x: 0, z: -0.4 },
-      { objectId: "table-round", x: 0, z: -0.5, y: 0 },
+      { objectId: "side-table", x: 0, z: -0.5 },
       { objectId: "lamp-floor", x: 1.4, z: -1.8 },
       { objectId: "potted-plant", x: -1.6, z: -1.8 },
       { objectId: "tv", x: -2.4, z: -0.4, y: 0.6, rotationY: 90 },
     ],
-    people: [{ x: 0, z: -1.45, yaw: 0, poseId: "chair" }],
-    camera: { azimuth: 0, elevation: 12, distance: 5 },
+    people: [{ x: 0, z: -1.45, sitOn: 4 }],
+    camera: { azimuth: 0, elevation: 12, distance: 4 },
   },
   {
     id: "park",
@@ -645,36 +669,42 @@ export const createSceneFromPreset = (
       prompt: preset.prompt,
     }),
   )
+  const objectLayers: (StudioObjectLayer | null)[] = []
   for (const item of preset.objects) {
     const object = findStudioObject(item.objectId)
-    if (object === null) continue
-    scene = addLayer(
-      scene,
-      createObjectLayer({
-        name: translate(object.label),
-        objectId: object.id,
-        position: { x: item.x, y: item.y ?? 0, z: item.z },
-        rotationY: item.rotationY ?? 0,
-        // シーンの言葉は背景のプロンプトに入れてあるので、家具ごとには足さない
-        prompt: "",
-      }),
-    )
+    if (object === null) {
+      objectLayers.push(null)
+      continue
+    }
+    const layer = createObjectLayer({
+      name: translate(object.label),
+      objectId: object.id,
+      position: { x: item.x, y: item.y ?? 0, z: item.z },
+      rotationY: item.rotationY ?? 0,
+      // シーンの言葉は背景のプロンプトに入れてあるので、家具ごとには足さない
+      prompt: "",
+    })
+    objectLayers.push(layer)
+    scene = addLayer(scene, layer)
   }
   preset.people.forEach((item, index) => {
-    scene = addLayer(
-      scene,
-      createPersonLayer({
-        name: `${translate(msg`人物`)} ${index + 1}`,
-        position: { x: item.x, y: item.y ?? 0, z: item.z },
-        yaw: item.yaw ?? 0,
-        pose: findPose(item.poseId ?? "stand"),
-        // 目・髪の無いデッサン人形（見た目は言葉で指定する）
-        characterId: "doll",
-        height: studioDollHeights.doll,
-        body: createStandardBody(),
-        gender: "girl",
-      }),
-    )
+    let person = createPersonLayer({
+      name: `${translate(msg`人物`)} ${index + 1}`,
+      position: { x: item.x, y: item.y ?? 0, z: item.z },
+      yaw: item.yaw ?? 0,
+      pose: findPose(
+        item.poseId ?? (item.sitOn !== undefined ? "chair" : "stand"),
+      ),
+      // 目・髪の無いデッサン人形（見た目は言葉で指定する）
+      characterId: "doll",
+      height: studioDollHeights.doll,
+      body: createStandardBody(),
+      gender: "girl",
+    })
+    const seat = item.sitOn !== undefined ? objectLayers[item.sitOn] : null
+    const fit = seat ? fitSeatedPerson(person, seat) : null
+    if (fit !== null) person = applySeatedFit(person, fit)
+    scene = addLayer(scene, person)
   })
   return scene
 }

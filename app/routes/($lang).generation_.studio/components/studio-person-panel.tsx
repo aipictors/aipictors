@@ -51,13 +51,17 @@ import {
   toAdultDoll,
 } from "~/routes/($lang).generation_.studio/utils/studio-pair-poses"
 import { applyPosePreset } from "~/routes/($lang).generation_.studio/utils/studio-random"
+import { snapSeatedPerson } from "~/routes/($lang).generation_.studio/utils/studio-seat"
 import {
   isDollCharacter,
+  type StudioObjectLayer,
   type StudioPersonLayer,
 } from "~/routes/($lang).generation_.studio/utils/studio-state"
 
 type Props = {
   layer: StudioPersonLayer
+  /** シーンの家具（「座る」ポーズを椅子・ソファ・ベッドの近くで選んだとき、座面に合わせる） */
+  objects: StudioObjectLayer[]
   onChange: (
     updater: (layer: StudioPersonLayer) => StudioPersonLayer,
     mergeKey?: string,
@@ -287,7 +291,10 @@ export function StudioPersonPanel(props: Props) {
             props.onClearPair()
             props.onChange((current) => {
               if (preset.rating !== "r18") {
-                return applyPosePreset(current, preset.id)
+                const posed = applyPosePreset(current, preset.id)
+                return preset.id === "chair"
+                  ? snapSeatedPerson(posed, props.objects)
+                  : posed
               }
               // R18 のポーズは大人の体型の人形だけ（そうでなければ切り替える）
               const adult = isAdultDoll(current) ? current : toAdultDoll(current)

@@ -16,8 +16,10 @@ import {
   createDefaultHands,
 } from "~/routes/($lang).generation_.studio/utils/studio-hand-pose"
 import { findStudioPosePreset } from "~/routes/($lang).generation_.studio/utils/studio-pose-presets"
+import { snapSeatedPerson } from "~/routes/($lang).generation_.studio/utils/studio-seat"
 import type {
   StudioDollCharacterId,
+  StudioObjectLayer,
   StudioPersonLayer,
   StudioScene,
 } from "~/routes/($lang).generation_.studio/utils/studio-state"
@@ -115,13 +117,16 @@ export const createRandomScene = (props: {
     "doll-male",
     "doll-semi",
   ]
+  const seats = scene.layers.filter(
+    (layer): layer is StudioObjectLayer => layer.kind === "object",
+  )
   const layers = scene.layers.map((layer) => {
     if (layer.kind !== "person") return layer
     const doll = toDollPerson(layer, pick(characters, random))
     // 座っている人（いす・ソファ）はそのまま、立っている人はポーズを選ぶ
     const isSitting = layer.pose.rightUpperLeg.pitch > 60
     const posed = isSitting
-      ? doll
+      ? snapSeatedPerson(doll, seats)
       : applyPosePreset(doll, pick(standingPoses, random))
     const look = pick(studioLookWords.slice(0, 5), random).tags
     const outfit = pick(studioLookWords.slice(5), random).tags
