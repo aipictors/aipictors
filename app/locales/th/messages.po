@@ -1851,6 +1851,7 @@ msgstr "ล้มเหลว"
 
 #: app/components/genre-works/genre-new-works.tsx
 #: app/components/model-library/model-library.tsx
+#: app/components/style-gallery/style-gallery-view.tsx
 #: app/components/works-index/reading-works-page.tsx
 #: app/routes/($lang)._main._index/components/home-works-filter-panel.tsx
 #: app/routes/($lang)._main.models.$model/components/ai-model-works-toolbar.tsx
@@ -2690,6 +2691,7 @@ msgstr "วันหมดอายุของพาส"
 
 #: app/components/gallery-search-filters.tsx
 #: app/components/model-library/model-library.tsx
+#: app/components/style-gallery/style-gallery-view.tsx
 #: app/components/user-models/user-model-browser.tsx
 #: app/components/work/sticker-dialog.tsx
 #: app/lib/achievements/achievement-ui.ts
@@ -5941,6 +5943,7 @@ msgstr "ไม่สามารถอัปโหลดโมเดลที่
 #: app/routes/($lang)._main._index/components/home-works-filter-panel.tsx
 #: app/routes/($lang)._main.new.image/components/post-form-item-generation-params.tsx
 #: app/routes/($lang)._main.search/components/search-filter-bar.tsx
+#: app/routes/($lang)._main.style-gallery.$slug/route.tsx
 #: app/routes/($lang).generation._index/components/config-view/generation-config-memo-update-contents.tsx
 #: app/routes/($lang).generation._index/components/prompt-view/generation-mobile-prompt-card.tsx
 #: app/routes/($lang).generation._index/components/prompt-view/generation-mobile-prompt-composer.tsx
@@ -6278,6 +6281,7 @@ msgstr "ค้นหาจากชื่อเรื่อง แท็ก แ�
 msgid "フォト・実写風"
 msgstr "ภาพถ่ายเสมือนจริง"
 
+#: app/components/style-gallery/style-gallery-view.tsx
 #: app/routes/($lang).events._index/route.tsx
 #: app/routes/($lang).events.user-events._index/route.tsx
 msgid "おすすめ順"
@@ -6430,6 +6434,10 @@ msgstr "เส้นคู่สีขาวบางๆ และอนุภ�
 #: app/components/user-models/user-model-recommended-settings-fields.tsx
 msgid "変更して保存すると、あなたのおすすめとして表示されます。"
 msgstr "เมื่อแก้ไขและบันทึก จะถูกแสดงเป็นคำแนะนำของคุณ"
+
+#: app/routes/($lang).generation._index/components/config-view/generation-style-gallery-dialog.tsx
+msgid "選んだスタイルのモデルとプロンプトを入れます。今のプロンプトは消えません。"
+msgstr "ระบบจะใส่โมเดลและพรอมต์ของสไตล์ที่คุณเลือกให้ โดยไม่ลบพรอมต์เดิมของคุณ"
 
 #: app/routes/($lang)._main.new.profile._index/components/new-profile-editor-form.tsx
 #: app/routes/($lang).settings.profile/components/setting-profile-form.tsx
@@ -6801,6 +6809,10 @@ msgstr "อัปโหลดเฉพาะโมเดลที่คุณม
 #: app/routes/($lang).settings._index/utils/settings-pages.ts
 msgid "あなたに関われないようにしたユーザー"
 msgstr "ผู้ใช้ที่ไม่สามารถโต้ตอบกับคุณได้"
+
+#: app/routes/($lang)._main.style-gallery._index/route.tsx
+msgid "AIイラストのスタイル見本ギャラリー"
+msgstr "แกลเลอรีตัวอย่างสไตล์ภาพ AI"
 
 #: app/components/image-filter-panel.tsx
 msgid "カラー"
@@ -7268,6 +7280,10 @@ msgstr "ประตู"
 #: app/routes/($lang)._main.users._index/components/user-search-list.tsx
 msgid "作品を投稿しているユーザーのみ"
 msgstr "เฉพาะผู้ใช้ที่โพสต์ผลงาน"
+
+#: app/components/style-gallery/style-gallery-view.tsx
+msgid "スタイルを検索"
+msgstr "ค้นหาสไตล์"
 
 #: app/routes/($lang)._main.posts.$post._index/components/add-sticker-dialog.tsx
 msgid "追加しています"
@@ -11582,6 +11598,10 @@ msgstr "เส้นคู่สีขาวเส้นบางพร้อม
 msgid "友だちがはじめてプランに加入"
 msgstr "เพื่อนสมัครแพ็กเกจเป็นครั้งแรก"
 
+#: app/routes/($lang)._main.styles._index/components/styles-page.tsx
+msgid "AIイラストのスタイル見本ギャラリー（同じ構図でスタイルを比べる）"
+msgstr "แกลเลอรีตัวอย่างสไตล์ภาพ AI (เปรียบเทียบสไตล์ด้วยองค์ประกอบเดียวกัน)"
+
 #: app/routes/($lang)._main.plus._index/components/plus-comparison-table.tsx
 msgid "LoRAモデル"
 msgstr "โมเดล LoRA"
@@ -12398,6 +12418,10 @@ msgstr "อีเวนต์ Wakiaiai ฮาโลวีน"
 #: app/routes/($lang)._main.plus._index/route.tsx
 msgid "Aipictors のAI画像生成・投稿サイトの有料プラン。1回のクリックで4枚生成、毎日のフリーコインで1日最大200枚、広告の非表示、画像から生成など。"
 msgstr "แพ็กเกจแบบชำระเงินของเว็บไซต์โพสต์และสร้างรูปภาพ AI Aipictors: สร้าง 4 รูปต่อ 1 คลิก สร้างได้สูงสุด 200 รูปต่อวันด้วยเหรียญฟรีรายวัน ไม่มีโฆษณา สร้างจากรูปภาพ และอื่นๆ"
+
+#: app/routes/($lang).generation._index/components/config-view/generation-style-gallery-dialog.tsx
+msgid "ギャラリーのページを開く"
+msgstr "เปิดหน้าแกลเลอรี"
 
 #: app/routes/($lang).generation.realtime/route.tsx
 msgid "プロンプト："
@@ -13458,6 +13482,10 @@ msgstr "วงแหวนสีเทียน"
 msgid "アップロードを中止しました"
 msgstr "ยกเลิกการอัปโหลดแล้ว"
 
+#: app/routes/($lang)._main.style-gallery._index/route.tsx
+msgid "準備中です"
+msgstr "กำลังเตรียมการ"
+
 #: app/components/image-filter-panel.tsx
 #: app/components/paint-canvas.tsx
 #: app/routes/($lang)._main.new.image/components/post-form-submit-bar.tsx
@@ -14061,6 +14089,10 @@ msgstr "เน้นใบหน้า"
 #: app/routes/($lang)._main.plus._index/components/pass-plan-description.tsx
 msgid "2か月分おトク →"
 msgstr "ประหยัด 2 เดือน →"
+
+#: app/routes/($lang)._main.style-gallery.$slug/route.tsx
+msgid "見本は、次のスタイルのタグと被写体で作っています。被写体の部分を、描きたいものに書き換えて使えます。"
+msgstr "ตัวอย่างนี้สร้างขึ้นโดยใช้แท็กสไตล์และวัตถุต่อไปนี้ คุณสามารถเปลี่ยนส่วนของวัตถุเป็นสิ่งที่คุณต้องการวาดได้"
 
 #: app/routes/($lang)._main._index/components/home-view-mode-toggles.tsx
 msgid "一覧の表示"
@@ -18331,6 +18363,10 @@ msgstr "เลือกผลงานเพื่อสร้างฟรี"
 msgid "AI で解決しないこと（返金・二重請求・ログインできない・運営の対応への異議など）や、不具合・要望はこちら。ぴくたーちゃん（bot）と運営が答えます。運営の返事には時間がかかることがあります。公開の場なので、カード番号・パスワード・メールアドレスは書かないでください。"
 msgstr "สำหรับเรื่องที่ AI ไม่สามารถแก้ไขได้ (การขอคืนเงิน เรียกเก็บเงินซ้ำซ้อน เข้าสู่ระบบไม่ได้ หรือร้องเรียน) รวมถึงการแจ้งปัญหาหรือเสนอแนะ Pictor-chan (บอต) และทีมงานจะตอบกลับคุณ โดยทีมงานอาจใช้เวลาในการตอบกลับ เนื่องจากเป็นพื้นที่สาธารณะ ห้ามโพสต์หมายเลขบัตร รหัสผ่าน หรืออีเมลโดยเด็ดขาด"
 
+#: app/routes/($lang)._main.style-gallery.$slug/route.tsx
+msgid "プロンプト例"
+msgstr "ตัวอย่างพรอมต์"
+
 #: app/routes/($lang).settings._index/utils/settings-pages.ts
 msgid "推し・推しランキングをあなたの画面に表示しないようにできます"
 msgstr "ซ่อนการสนับสนุนและอันดับผู้สนับสนุนจากหน้าจอของคุณ"
@@ -19178,6 +19214,10 @@ msgstr "เลือกส่วนที่ต้องการคัดลอ
 msgid "AI生成のコツ"
 msgstr "เคล็ดลับการสร้างด้วย AI"
 
+#: app/routes/($lang).generation._index/components/config-view/generation-style-gallery-dialog.tsx
+msgid "スタイル見本から選ぶ"
+msgstr "เลือกจากตัวอย่างสไตล์"
+
 #: app/routes/($lang).generation_.studio/components/studio-onboarding.tsx
 #~ msgid "「この構図で生成」を押すと、このポーズと構図で絵ができます。迷ったら「おまかせ」も"
 #~ msgstr "กด “สร้างด้วยองค์ประกอบนี้” เพื่อสร้างภาพด้วยท่าทางและองค์ประกอบนี้ หากไม่แน่ใจ ลองใช้ “อัตโนมัติ” ดู"
@@ -19398,6 +19438,11 @@ msgstr "โมเดล"
 msgid "有効期限なし（推してもらった分など）"
 msgstr "ไม่มีวันหมดอายุ (เช่น ได้รับจากการสนับสนุน)"
 
+#. placeholder {0}: text.isJa ? model.ja : model.en
+#: app/routes/($lang)._main.style-gallery.$slug/route.tsx
+msgid "{name}スタイルの見本（{0}モデル）"
+msgstr "ตัวอย่างสไตล์ {name} (โมเดล {0})"
+
 #: app/routes/($lang)._main.notifications/components/notification-list-contents.tsx
 msgid "返信を入力"
 msgstr "พิมพ์ตอบกลับ"
@@ -19616,6 +19661,7 @@ msgid "ぴくたーちゃんランのページを見る"
 msgstr "ดูหน้า Pictor-chan Run"
 
 #: app/components/model-library/model-library.tsx
+#: app/components/style-gallery/style-gallery-view.tsx
 msgid "名前順"
 msgstr "เรียงตามชื่อ"
 
@@ -20270,6 +20316,10 @@ msgstr "เข้ม"
 #: app/routes/($lang).generation_.studio/utils/studio-pose-presets.ts
 msgid "正座"
 msgstr "นั่งพับเพียบ"
+
+#: app/routes/($lang).generation._index/components/config-view/generation-style-gallery-dialog.tsx
+msgid "スタイル見本"
+msgstr "ตัวอย่างสไตล์"
 
 #: app/routes/($lang)._main.specified-commercial-transaction-act/route.tsx
 msgid "最終更新: 2026年11月"
@@ -22164,6 +22214,10 @@ msgstr "สูงสุด {0}GB ต่อเดือน"
 msgid "お支払い番号は決済画面とメールでお知らせしています。期限までにコンビニでお支払いください。お支払いが確認されると、プランが使えるようになります。"
 msgstr "แจ้งหมายเลขการชำระเงินที่หน้าชำระเงินและทางอีเมล โปรดชำระเงินที่ร้านสะดวกซื้อภายในเวลาที่กำหนด แพ็กเกจจะเริ่มใช้งานได้เมื่อการชำระเงินได้รับการยืนยัน"
 
+#: app/routes/($lang)._main.style-gallery.$slug/route.tsx
+msgid "このスタイルで生成"
+msgstr "สร้างด้วยสไตล์นี้"
+
 #: app/components/user-models/user-model-authorship-fields.tsx
 msgid "作者名<0>*</0>"
 msgstr "ชื่อผู้สร้าง<0>*</0>"
@@ -23277,6 +23331,10 @@ msgstr "รายละเอียดเพิ่มเติม"
 #: app/routes/($lang)._main.gacha.rates/route.tsx
 msgid "UUR は交換 pt・かけらでは交換できません（ガチャで当てた人だけのものです）。かぶることもありません。"
 msgstr "ไม่สามารถแลก UUR ด้วยแต้มแลกเปลี่ยนหรือชิ้นส่วนได้ (เป็นของผู้ที่สุ่มได้จากกาชาเท่านั้น) และจะไม่ได้ซ้ำ"
+
+#: app/routes/($lang)._main.style-gallery._index/route.tsx
+msgid "同じ人物・同じ構図・同じ seed で、スタイルだけを変えた見本です。モデルを切り替えると、同じスタイルでも絵柄が変わるのを比べられます。気に入ったスタイルを選ぶと、そのモデルとプロンプトを入れた状態で画像生成を始められます。"
+msgstr "นี่คือตัวอย่างที่ใช้ตัวละคร องค์ประกอบ และ Seed เดียวกัน โดยเปลี่ยนแค่สไตล์เท่านั้น คุณสามารถเปรียบเทียบความแตกต่างของลายเส้นเมื่อเปลี่ยนโมเดลได้ หากเลือกสไตล์ที่ชอบ ระบบจะเริ่มสร้างรูปภาพโดยใช้โมเดลและพรอมต์ของสไตล์นั้น"
 
 #: app/routes/($lang)._main.themes.new/route.tsx
 msgid "終了日は開始日より後にしてください"
@@ -24809,6 +24867,10 @@ msgstr "วิธีใช้ดูได้ที่ <0>วิธีใช้</
 #: app/routes/($lang)._main.new.image/components/post-image-form-uploader.tsx
 msgid "{maxImageSizeLabel}以内の画像を選択してください"
 msgstr "กรุณาเลือกรูปภาพขนาดไม่เกิน {maxImageSizeLabel}"
+
+#: app/routes/($lang)._main.style-gallery.$slug/route.tsx
+msgid "同じ系統のスタイル"
+msgstr "สไตล์ในกลุ่มเดียวกัน"
 
 #: app/utils/leave-survey.ts
 msgid "どんな作品を、どれくらい投稿していましたか"
@@ -26348,6 +26410,10 @@ msgstr "รายการนิยาย AI ที่โพสต์บน Aipi
 msgid "4年間でつくったもの"
 msgstr "สิ่งที่สร้างขึ้นใน 4 ปี"
 
+#: app/routes/($lang)._main.style-gallery._index/route.tsx
+msgid "画像生成へ"
+msgstr "ไปที่หน้าสร้างรูปภาพ"
+
 #: app/routes/($lang)._main.guideline/components/guideline-article.tsx
 msgid "関連タグの正確な付与"
 msgstr "การติดแท็กที่เกี่ยวข้องอย่างถูกต้อง"
@@ -26560,6 +26626,10 @@ msgstr "โปรดติดต่อเรา การลบบัญชี�
 #: app/utils/leave-survey.ts
 msgid "背景・風景"
 msgstr "พื้นหลัง / ทิวทัศน์"
+
+#: app/routes/($lang).generation._index/hooks/use-apply-style.ts
+msgid "スタイルを入れました。描きたいものを書いてください"
+msgstr "ใส่สไตล์เรียบร้อยแล้ว โปรดระบุสิ่งที่คุณต้องการวาด"
 
 #: app/components/requests/requests-hub-nav.tsx
 #: app/routes/($lang).requests.manage/route.tsx
@@ -32482,6 +32552,7 @@ msgstr "ตาปรือ"
 msgid "振込済み"
 msgstr "โอนเงินแล้ว"
 
+#: app/components/style-gallery/style-gallery-view.tsx
 #: app/routes/($lang)._main.generation.studio.scenes._index/components/studio-scenes-page.tsx
 #: app/routes/($lang).generation_.studio/components/studio-shared-browser.tsx
 msgid "見つかりませんでした"
@@ -33380,6 +33451,11 @@ msgstr "กำลังคิด"
 #: app/components/mosaic-editor.tsx
 msgid "戻す（Ctrl+Z）"
 msgstr "เลิกทำ (Ctrl+Z)"
+
+#. placeholder {0}: items.length
+#: app/components/style-gallery/style-gallery-view.tsx
+msgid "{0} 件"
+msgstr "{0} รายการ"
 
 #: app/utils/leave-survey.ts
 msgid "どんなときに遅いと感じましたか？"
@@ -34708,6 +34784,11 @@ msgstr "อันดับภาพวาด AI R18 ประจำสัปด�
 msgid "泣き"
 msgstr "ร้องไห้"
 
+#. placeholder {0}: text.name(style)
+#: app/components/style-gallery/style-gallery-view.tsx
+msgid "{0}スタイルの見本"
+msgstr "ตัวอย่างสไตล์ {0}"
+
 #: app/lib/achievements/achievement-level-tier.ts
 msgid "若葉"
 msgstr "ต้นอ่อน"
@@ -35650,6 +35731,7 @@ msgstr "ปลดล็อกการสร้างฟรี 10 รูปต�
 msgid "登録したタグの新しい作品が、ホームの「お気に入りタグ新着」に届きます。"
 msgstr "ผลงานใหม่จากแท็กที่บันทึกไว้จะแสดงใน “แท็กโปรดล่าสุด” บนหน้าแรก"
 
+#: app/routes/($lang)._main.style-gallery.$slug/route.tsx
 #: app/routes/($lang).generation._index/components/config-view/generation-config-model-recommendation.tsx
 #: app/routes/($lang).generation._index/components/generation-view/generation-three-column-view.tsx
 #: app/routes/($lang).generation._index/components/prompt-view/generation-mobile-prompt-card.tsx
@@ -38142,6 +38224,10 @@ msgstr "ไม่ต้องถามอีก (เปลี่ยนได้�
 msgid "今のシーンを「{0}」に置き換えます。よろしいですか？（元に戻すで戻せます）"
 msgstr "ฉากปัจจุบันจะถูกแทนที่ด้วย “{0}” ดำเนินการต่อหรือไม่? (สามารถกู้คืนได้ผ่านปุ่มย้อนกลับ)"
 
+#: app/routes/($lang)._main.style-gallery.$slug/route.tsx
+msgid "系統"
+msgstr "หมวดหมู่"
+
 #: app/components/achievements/achievement-watcher.tsx
 #: app/components/achievements/comment-achievement-chip.tsx
 #: app/components/achievements/user-achievement-showcase.tsx
@@ -39014,6 +39100,11 @@ msgstr "หากเดินทางด้วยรถยนต์ กรุ�
 #: app/routes/($lang).settings/utils/support-receive-status.ts
 msgid "プレミアムコインは受け取り、フリーコインは受け取りません（推しの pt は付きます）"
 msgstr "รับเฉพาะเหรียญพรีเมียม ไม่รับเหรียญฟรี (รับเฉพาะคะแนนสนับสนุน)"
+
+#: app/routes/($lang)._main.style-gallery._index/route.tsx
+#: app/routes/($lang)._main.style-gallery.$slug/route.tsx
+msgid "スタイル見本ギャラリー"
+msgstr "แกลเลอรีตัวอย่างสไตล์"
 
 #: app/routes/($lang).generation_.studio/utils/studio-character-words.ts
 msgid "パーカー"

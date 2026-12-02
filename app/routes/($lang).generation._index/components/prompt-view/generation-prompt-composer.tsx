@@ -131,6 +131,7 @@ export function GenerationPromptComposer({
   const textarea = (
     <PromptTagTextarea
       aria-label={t`プロンプト`}
+      data-generation-prompt=""
       value={context.config.promptText}
       onValueChange={context.updatePrompt}
       allowsKanaQuery={!isJapanesePrompt}

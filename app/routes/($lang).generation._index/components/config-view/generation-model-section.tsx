@@ -12,6 +12,7 @@ import {
 } from "lucide-react"
 import { useState } from "react"
 import { toast } from "sonner"
+import { GenerationStyleGalleryButton } from "~/routes/($lang).generation._index/components/config-view/generation-style-gallery-dialog"
 import { CoinIcon } from "~/components/coin-icon"
 import { officialBaseModel } from "~/components/model-library/model-library-utils"
 import {
@@ -353,6 +354,7 @@ export function GenerationModelSection(props: Props) {
       </ConfigSectionHeader>
 
       <GenreButtons />
+      <GenerationStyleGalleryButton />
 
       {/* 選択中のモデル */}
       <div className="flex items-center gap-3 rounded-lg border bg-background p-2">

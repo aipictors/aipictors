@@ -33,6 +33,7 @@ import {
 import { HELP_UPDATED_AT } from "~/routes/($lang)._main.help._index/components/help-guide-meta"
 import { HELP_SECTIONS } from "~/routes/($lang)._main.help._index/components/help-sections"
 import { getIndexedWorkLocales } from "~/utils/content-locale-index"
+import { STYLE_PRESETS } from "~/lib/style-presets/style-presets"
 import { isIndexableSensitiveWork } from "~/utils/sensitive-tag-filter"
 
 /** よく見られる固定ページ */
@@ -67,6 +68,12 @@ const STATIC_PAGES: {
   { path: "/pictor-chan", changefreq: "weekly", priority: 0.5 },
   { path: "/pictor-chan/run", changefreq: "weekly", priority: 0.6 },
   { path: "/styles", changefreq: "daily", priority: 0.6 },
+  { path: "/style-gallery", changefreq: "weekly", priority: 0.7 },
+  ...STYLE_PRESETS.map((style) => ({
+    path: `/style-gallery/${style.slug}`,
+    changefreq: "monthly" as const,
+    priority: 0.5,
+  })),
   ...STYLE_NAMES.map((style) => ({
     path: `/styles/${style.id}`,
     changefreq: "daily" as const,

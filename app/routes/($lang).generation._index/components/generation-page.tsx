@@ -18,6 +18,7 @@ import { GenerationPerkFromUrl } from "~/routes/($lang).generation._index/compon
 import { GenerationCoinHistoryTab } from "~/routes/($lang).generation._index/components/generation-side-tabs-view/generation-coin-history-tab"
 import { GenerationLogsTab } from "~/routes/($lang).generation._index/components/generation-side-tabs-view/generation-logs-tab"
 import { GenerationSideTabsView } from "~/routes/($lang).generation._index/components/generation-side-tabs-view/generation-side-tabs-view"
+import { GenerationStyleFromUrl } from "~/routes/($lang).generation._index/components/generation-style-from-url"
 import { GenerationUserModelFromUrl } from "~/routes/($lang).generation._index/components/generation-user-model-from-url"
 import { GenerationAsideView } from "~/routes/($lang).generation._index/components/generation-view/generation-aside-view"
 import { GenerationHeaderView } from "~/routes/($lang).generation._index/components/generation-view/generation-header-view"
@@ -173,6 +174,7 @@ export function GenerationPage(props: Props) {
       ) : (
         <>
           <GenerationUserModelFromUrl />
+          <GenerationStyleFromUrl />
           {props.withEntry ? (
             <div className="flex justify-center pt-1 pb-1">
               <GenerationModeSwitch current="text" isCompact />

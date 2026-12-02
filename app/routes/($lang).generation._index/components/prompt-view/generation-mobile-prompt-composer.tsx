@@ -75,6 +75,7 @@ export function GenerationMobilePromptComposer() {
           type="button"
           aria-haspopup="dialog"
           aria-expanded={isOpen}
+          data-generation-prompt-opener=""
           className="flex h-11 w-full items-center gap-2 rounded-full border border-input bg-background px-4 text-left shadow-sm"
           onClick={() => {
             setTab("prompt")
@@ -154,6 +155,7 @@ export function GenerationMobilePromptComposer() {
                     aria-label={
                       isNegative ? t`ネガティブプロンプト` : t`プロンプト`
                     }
+                    data-generation-prompt=""
                     className="min-h-32 flex-1 resize-none font-mono text-base leading-6"
                     placeholder={
                       isNegative
