@@ -3,6 +3,7 @@ import { ArrowLeftIcon, CheckIcon, UploadIcon } from "lucide-react"
 import { useRef, useState } from "react"
 import { toast } from "sonner"
 import { Button } from "~/components/ui/button"
+import { Textarea } from "~/components/ui/textarea"
 import { cn } from "~/lib/utils"
 import {
   Dialog,
@@ -12,11 +13,15 @@ import {
   DialogTitle,
   DialogTrigger,
 } from "~/components/ui/dialog"
+import { GenerationLoraSection } from "~/routes/($lang).generation._index/components/config-view/generation-lora-section"
 import { PhotoPlacementEditor } from "~/routes/($lang).generation._index/components/photo-composite/photo-placement-editor"
 import { useGenerationContext } from "~/routes/($lang).generation._index/hooks/use-generation-context"
 import { useGenerationFaceFix } from "~/routes/($lang).generation._index/hooks/use-generation-face-fix"
 import {
+  defaultPhotoCharacterPrompt,
+  defaultPhotoCharacterThumbnailUrl,
   findPhotoCompositeMaterial,
+  photoCompositeBasePrompt,
   photoCompositeInpaint,
   type PhotoCompositeMaterial,
   type PhotoCompositePreset,
@@ -29,6 +34,7 @@ import {
 } from "~/routes/($lang).generation._index/utils/photo-composite-catalog"
 import {
   clearPhotoComposite,
+  getPhotoComposite,
   defaultPhotoPlacement,
   fitPhotoToGenerationSize,
   type PhotoCompositeSizeType,
@@ -40,10 +46,6 @@ import {
 type Props = {
   children: React.ReactNode
 }
-
-/** 自分の写真を使うときの、キャラの下地のプロンプト */
-const ownPhotoPrompt =
-  "masterpiece, best quality, 1girl, solo, anime style, cel shading, full body, shadow on the floor, standing"
 
 /**
  * 写真に合成（実写の写真にイラストのキャラを置く）。
@@ -64,6 +66,10 @@ export function PhotoCompositeDialog(props: Props) {
     sizeType: PhotoCompositeSizeType
   } | null>(null)
   const [pickedPresetId, setPickedPresetId] = useState<string | null>(null)
+  // キャラ: 見た目の言葉（空なら既定のキャラ）。LoRA は生成画面の LoRA と同じ部品で選ぶ
+  const [characterPrompt, setCharacterPrompt] = useState("")
+  const [characterMode, setCharacterMode] = useState<"words" | "lora">("words")
+  const [isPlacementTouched, setIsPlacementTouched] = useState(false)
   const [placement, setPlacement] = useState<PhotoPlacement>(
     defaultPhotoPlacement,
   )
@@ -80,6 +86,7 @@ export function PhotoCompositeDialog(props: Props) {
   const selectMaterial = (item: PhotoCompositeMaterial) => {
     setOwnPhoto(null)
     setPickedPresetId(null)
+    setIsPlacementTouched(false)
     setMaterialId(item.id)
     setPlacement(item.placement)
   }
@@ -88,6 +95,7 @@ export function PhotoCompositeDialog(props: Props) {
     setMaterialId(null)
     setOwnPhoto(null)
     setPickedPresetId(null)
+    setIsPlacementTouched(false)
   }
 
   const onPickFile = async (file: File | undefined) => {
@@ -112,8 +120,57 @@ export function PhotoCompositeDialog(props: Props) {
   }
 
   /**
-   * 写真・立ち位置・プロンプト・モデルを全部セットする。
-   * preset が無いとき（自分の写真）は、いまのプロンプトに合成の下地だけ足す
+   * モデル・描き方・プロンプトを入れる。プロンプトは 背景（場所）＋キャラ（見た目）＋シチュエーション（動作）。
+   * ダイアログが前に書いた文のあとに足された LoRA のタグ・トリガーワードは残す
+   */
+  const prepare = (preset: PhotoCompositePreset | null) => {
+    const modelName = photoCompositeModelNames
+      .map((name) =>
+        context.imageModels.find((model) => model.name.startsWith(name)),
+      )
+      .find((model) => model !== undefined)
+    if (modelName) {
+      context.updateModelId(modelName.id, modelName.type)
+    }
+    context.updateSamplingSettings({
+      sampler: "DPM++ 2M",
+      scale: 6,
+      steps: 25,
+      clipSkip: 2,
+    })
+    const composed =
+      material && preset
+        ? toPhotoCompositePrompt(material, preset, characterPrompt)
+        : [
+            photoCompositeBasePrompt,
+            characterPrompt.trim() === ""
+              ? defaultPhotoCharacterPrompt
+              : characterPrompt.trim(),
+            "standing",
+          ].join(", ")
+    const existing = context.config.promptText
+    const last = getPhotoComposite().composedPrompt
+    const rest =
+      last !== "" && existing.startsWith(last)
+        ? existing.slice(last.length)
+        : (existing.match(/<lora:[^>]*>/g) ?? []).join(", ")
+    const text =
+      rest.trim() === ""
+        ? composed
+        : `${composed}${/^[\s,]/.test(rest) ? "" : ", "}${rest}`
+    context.updatePromptAndNegativePrompt(text, photoCompositeNegativePrompt)
+    setPhotoComposite({ composedPrompt: composed })
+    // 日本語で書いたキャラは、生成画面の「日本語で生成」と同じ仕組み（サーバー側で英語タグに変換）を使う
+    if (
+      /[^\u0000-\u007f]/.test(characterPrompt) &&
+      context.config.languageUsedForPrompt !== "jp"
+    ) {
+      context.changeLanguageUsedForPrompt("jp")
+    }
+  }
+
+  /**
+   * 写真・立ち位置・キャラ・シチュエーション・モデルを全部セットする
    */
   const apply = async (preset: PhotoCompositePreset | null) => {
     if (!photoUrl) return
@@ -126,37 +183,7 @@ export function PhotoCompositeDialog(props: Props) {
       context.changeI2iImageBase64(fitted.dataUrl)
       context.changeI2iDenoisingStrengthSize(photoCompositeInpaint.denoise)
       context.updateSizeType(fitted.sizeType)
-
-      const modelName = photoCompositeModelNames
-        .map((name) =>
-          context.imageModels.find((model) => model.name.startsWith(name)),
-        )
-        .find((model) => model !== undefined)
-      if (modelName) {
-        context.updateModelId(modelName.id, modelName.type)
-      }
-      context.updateSamplingSettings({
-        sampler: "DPM++ 2M",
-        scale: 6,
-        steps: 25,
-        clipSkip: 2,
-      })
-
-      if (material && preset) {
-        context.updatePromptAndNegativePrompt(
-          toPhotoCompositePrompt(material, preset),
-          photoCompositeNegativePrompt,
-        )
-      } else {
-        context.updatePromptAndNegativePrompt(
-          context.config.promptText.trim() === ""
-            ? ownPhotoPrompt
-            : context.config.promptText,
-          context.config.negativePromptText.trim() === ""
-            ? photoCompositeNegativePrompt
-            : context.config.negativePromptText,
-        )
-      }
+      prepare(preset)
       // 顔の自動修正は、小さく描くキャラの顔をきれいにするので入れておく
       setFaceFix(true)
 
@@ -191,12 +218,96 @@ export function PhotoCompositeDialog(props: Props) {
   const pickedPreset =
     material?.presets.find((preset) => preset.id === pickedPresetId) ?? null
   // 今どの段か: ① 写真を選ぶ → ② シチュエーションを選ぶ → ③ 位置と大きさ
-  const step = !isEditing ? 1 : material && !pickedPreset ? 2 : 3
+  const step = !isEditing
+    ? 1
+    : material && !pickedPreset
+      ? 2
+      : !isPlacementTouched
+        ? 3
+        : 4
   const steps = [
-    { title: t`写真を選ぶ`, hint: t`背景にする写真` },
-    { title: t`シチュエーション`, hint: t`キャラのポーズ・持ち物` },
+    { title: t`写真`, hint: t`背景にする写真` },
+    { title: t`場面`, hint: t`服・動作・持ち物` },
+    { title: t`キャラ`, hint: t`見た目（言葉か LoRA）` },
     { title: t`位置と大きさ`, hint: t`ドラッグで合わせる` },
   ]
+  const loraNames = context.promptLoraModels.map((text) => text.split(":")[0])
+  const characterSummary = [
+    characterPrompt.trim() === ""
+      ? t`サンプルの女の子`
+      : characterPrompt.trim().slice(0, 24),
+    characterMode === "lora" && loraNames.length > 0
+      ? `LoRA ${loraNames.join("・")}`
+      : t`LoRA なし`,
+  ].join(" / ")
+  const summary = `${t`背景`}: ${material ? i18n._(material.title) : t`自分の写真`}${
+    pickedPreset ? `・${i18n._(pickedPreset.label)}` : ""
+  } ／ ${t`キャラ`}: ${characterSummary}`
+
+  const characterSection = (
+    <section className="space-y-2">
+      <h3 className="font-medium text-sm">{t`③ キャラ`}</h3>
+      <div className="flex items-center gap-3 rounded-xl border p-2">
+        <img
+          src={defaultPhotoCharacterThumbnailUrl}
+          alt=""
+          className="size-12 shrink-0 rounded-full border object-cover"
+        />
+        <p className="min-w-0 text-muted-foreground text-xs leading-snug">
+          {t`見た目だけを決めます。服・動作・持ち物は②の場面で入ります。空欄ならこのサンプルの女の子です。`}
+        </p>
+      </div>
+      <div
+        className="grid grid-cols-2 gap-1 rounded-lg bg-muted p-1"
+        role="group"
+      >
+        {(
+          [
+            ["words", t`言葉で書く`],
+            ["lora", t`LoRA を選ぶ`],
+          ] as const
+        ).map(([mode, label]) => (
+          <button
+            key={mode}
+            type="button"
+            aria-pressed={characterMode === mode}
+            className={cn(
+              "h-8 whitespace-nowrap rounded-md font-medium text-xs transition-colors",
+              characterMode === mode
+                ? "bg-background shadow-sm"
+                : "text-muted-foreground",
+            )}
+            onClick={() => {
+              setCharacterMode(mode)
+              // LoRA の対応は選んだモデルで決まるので、先にモデルとプロンプトを入れる
+              if (mode === "lora" && (pickedPreset || !material)) {
+                prepare(pickedPreset)
+              }
+            }}
+          >
+            {label}
+          </button>
+        ))}
+      </div>
+      <Textarea
+        value={characterPrompt}
+        onChange={(event) => setCharacterPrompt(event.target.value)}
+        rows={2}
+        maxLength={300}
+        placeholder={t`例: 黒髪のロング、青い目、やさしい笑顔（日本語でOK）`}
+        aria-label={t`キャラの見た目`}
+        className="min-h-0 text-sm"
+      />
+      {characterMode === "lora" &&
+        (material && !pickedPreset ? (
+          <p className="text-muted-foreground text-xs">
+            {t`先に②の場面を選ぶと、LoRA を選べます。`}
+          </p>
+        ) : (
+          <GenerationLoraSection />
+        ))}
+    </section>
+  )
 
   return (
     <Dialog open={isOpen} onOpenChange={setIsOpen}>
@@ -209,7 +320,7 @@ export function PhotoCompositeDialog(props: Props) {
           </DialogDescription>
         </DialogHeader>
 
-        <ol className="grid grid-cols-3 gap-2" aria-label={t`手順`}>
+        <ol className="grid grid-cols-4 gap-2" aria-label={t`手順`}>
           {steps.map((item, index) => {
             const number = index + 1
             const isDone = number < step
@@ -332,11 +443,24 @@ export function PhotoCompositeDialog(props: Props) {
               {t`写真を選びなおす`}
             </Button>
             <div className="grid gap-4 md:grid-cols-2">
-              <section className="space-y-2">
+              <section className="space-y-2 max-md:order-2 md:sticky md:top-0 md:self-start">
+                <h3 className="font-medium text-sm">{t`④ 位置と大きさ`}</h3>
+                <PhotoPlacementEditor
+                  photoUrl={photoUrl}
+                  sizeType={sizeType}
+                  placement={placement}
+                  characterThumbUrl={defaultPhotoCharacterThumbnailUrl}
+                  onChange={(value) => {
+                    setPlacement(value)
+                    setIsPlacementTouched(true)
+                  }}
+                />
+              </section>
+              <div className="space-y-4 max-md:order-1">
                 {material ? (
-                  <>
+                  <section className="space-y-2">
                     <h3 className="font-medium text-sm">
-                      {t`② シチュエーション`}
+                      {t`② 場面`}
                       <span className="ml-2 font-normal text-muted-foreground">
                         {i18n._(material.title)}
                       </span>
@@ -377,49 +501,34 @@ export function PhotoCompositeDialog(props: Props) {
                         )
                       })}
                     </ul>
-                    <Button
-                      className="w-full whitespace-nowrap"
-                      disabled={isBusy || pickedPreset === null}
-                      onClick={() => void apply(pickedPreset)}
-                    >
-                      <CheckIcon className="mr-1.5 size-4" />
-                      {pickedPreset
-                        ? t`この内容で全部セット`
-                        : t`シチュエーションを選んでください`}
-                    </Button>
-                    <p className="text-muted-foreground text-xs">
-                      {t`セットしたら、あとは「生成」を押すだけです。見本は同じ素材・プリセットで作った絵です。`}
-                    </p>
-                  </>
+                  </section>
                 ) : (
-                  <>
-                    <h3 className="font-medium text-sm">{t`自分の写真`}</h3>
-                    <p className="text-muted-foreground text-xs">
-                      {t`写真は生成サイズに合わせて自動で縮めます。人の顔・車のナンバー・看板が写っている写真は、ご自身の写真か、使ってよいものだけにしてください。プロンプトはあとから自由に変えられます。`}
-                    </p>
-                    <Button
-                      className="w-full whitespace-nowrap"
-                      disabled={isBusy}
-                      onClick={() => void apply(null)}
-                    >
-                      <CheckIcon className="mr-1.5 size-4" />
-                      {t`この写真と位置でセット`}
-                    </Button>
-                    <p className="text-muted-foreground text-xs">
-                      {t`セットしたら、あとは「生成」を押すだけです。`}
-                    </p>
-                  </>
+                  <p className="text-muted-foreground text-xs">
+                    {t`写真は生成サイズに合わせて自動で縮めます。人の顔・車のナンバー・看板が写っている写真は、ご自身の写真か、使ってよいものだけにしてください。`}
+                  </p>
                 )}
-              </section>
-              <section className="space-y-2">
-                <h3 className="font-medium text-sm">{t`③ 位置と大きさ`}</h3>
-                <PhotoPlacementEditor
-                  photoUrl={photoUrl}
-                  sizeType={sizeType}
-                  placement={placement}
-                  onChange={setPlacement}
-                />
-              </section>
+                {characterSection}
+                <section className="space-y-2 rounded-xl bg-muted/50 p-3">
+                  <p className="text-xs leading-relaxed" aria-live="polite">
+                    {summary}
+                  </p>
+                  <Button
+                    className="w-full whitespace-nowrap"
+                    disabled={
+                      isBusy || (material !== null && pickedPreset === null)
+                    }
+                    onClick={() => void apply(pickedPreset)}
+                  >
+                    <CheckIcon className="mr-1.5 size-4" />
+                    {material !== null && pickedPreset === null
+                      ? t`②の場面を選んでください`
+                      : t`この内容で全部セット`}
+                  </Button>
+                  <p className="text-muted-foreground text-xs">
+                    {t`セットしたら、あとは「生成」を押すだけです。`}
+                  </p>
+                </section>
+              </div>
             </div>
           </div>
         )}

@@ -14,6 +14,8 @@ type Props = {
   sizeType: PhotoCompositeSizeType
   placement: PhotoPlacement
   onChange(placement: PhotoPlacement): void
+  /** 「ここにこのキャラが立つ」を示すサムネ（枠の頭の上に重ねる） */
+  characterThumbUrl?: string | null
 }
 
 /**
@@ -107,6 +109,18 @@ export function PhotoPlacementEditor(props: Props) {
             ))}
           </g>
         </svg>
+        {props.characterThumbUrl && (
+          <img
+            src={props.characterThumbUrl}
+            alt=""
+            draggable={false}
+            className="pointer-events-none absolute size-9 -translate-x-1/2 -translate-y-full rounded-full border-2 border-fuchsia-500 bg-background object-cover shadow"
+            style={{
+              left: `${props.placement.cx * 100}%`,
+              top: `${Math.max(12, (props.placement.cy - props.placement.h) * 100 - 1)}%`,
+            }}
+          />
+        )}
       </div>
       <label className="flex items-center gap-3 text-sm">
         <span className="shrink-0 text-muted-foreground">{t`大きさ`}</span>

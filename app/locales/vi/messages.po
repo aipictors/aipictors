@@ -765,6 +765,10 @@ msgstr "Người đề xuất"
 msgid "仕上がりの質感が少し変わります。ふつうは「自動」のままで大丈夫です。"
 msgstr "Cảm giác kết cấu của ảnh sẽ thay đổi một chút. Thông thường cứ để “Tự động” là ổn."
 
+#: app/routes/($lang).generation._index/components/photo-composite/photo-composite-dialog.tsx
+msgid "④ 位置と大きさ"
+msgstr "④ Vị trí và kích thước"
+
 #: app/lib/achievements/achievement-ui.ts
 msgid "スタンプを作る"
 msgstr "Tạo sticker"
@@ -1520,8 +1524,8 @@ msgid "動画を選択"
 msgstr "Chọn video"
 
 #: app/routes/($lang).generation._index/components/photo-composite/photo-composite-dialog.tsx
-msgid "シチュエーションを選んでください"
-msgstr "Vui lòng chọn tình huống"
+#~ msgid "シチュエーションを選んでください"
+#~ msgstr "Vui lòng chọn tình huống"
 
 #: app/routes/($lang)._main.admin.ai-models/route.tsx
 msgid "非表示にしました"
@@ -1609,6 +1613,10 @@ msgstr "Đã dùng"
 #: app/components/plus-member-notice.tsx
 msgid "解約を取り消します。{date} に、通常の料金で自動更新されます。"
 msgstr "Chúng tôi sẽ hoàn tác việc hủy. Gói của bạn sẽ tự động gia hạn với mức giá thông thường vào {date}."
+
+#: app/routes/($lang).generation._index/components/photo-composite/photo-composite-dialog.tsx
+msgid "キャラの見た目"
+msgstr "Ngoại hình nhân vật"
 
 #: app/routes/($lang).generation_.studio/utils/studio-pair-poses.ts
 msgid "抱く側"
@@ -1727,6 +1735,10 @@ msgstr "Thu thập hơn 400 huy hiệu bằng cách đăng bài, thích và đă
 #: app/routes/($lang)._main.new.image/components/post-form-auto-mosaic-bar.tsx
 msgid "白抜き"
 msgstr "Nền trắng"
+
+#: app/routes/($lang).generation._index/components/photo-composite/photo-composite-dialog.tsx
+msgid "写真は生成サイズに合わせて自動で縮めます。人の顔・車のナンバー・看板が写っている写真は、ご自身の写真か、使ってよいものだけにしてください。"
+msgstr "Ảnh được tự động thu nhỏ để khớp với kích thước tạo ảnh. Với ảnh có khuôn mặt người, biển số xe, biển hiệu, hãy đảm bảo đó là ảnh của bạn hoặc ảnh được phép sử dụng."
 
 #: app/routes/($lang).generation_.studio/components/studio-scene-menu.tsx
 msgid "保存したシーン"
@@ -4470,8 +4482,8 @@ msgid "マンスリー"
 msgstr "Tháng"
 
 #: app/routes/($lang).generation._index/components/photo-composite/photo-composite-dialog.tsx
-msgid "③ 位置と大きさ"
-msgstr "③ Vị trí và kích thước"
+#~ msgid "③ 位置と大きさ"
+#~ msgstr "③ Vị trí và kích thước"
 
 #: app/routes/($lang)._main.comments.new._index/components/new-comments-page-content.tsx
 msgid "いいねに失敗しました"
@@ -9755,6 +9767,7 @@ msgid "商用の作品・依頼には使わないでください"
 msgstr "Vui lòng không sử dụng cho mục đích thương mại hoặc yêu cầu đặt hàng."
 
 #: app/routes/($lang).generation_.studio/components/studio-layer-detail.tsx
+#: app/routes/($lang).generation._index/components/photo-composite/photo-composite-dialog.tsx
 #: app/routes/($lang).generation._index/components/scene-3d/scene-3d-character-panel.tsx
 msgid "キャラ"
 msgstr "Nhân vật"
@@ -11463,8 +11476,8 @@ msgid "夜のネオン街"
 msgstr "Phố neon về đêm"
 
 #: app/routes/($lang).generation._index/components/photo-composite/photo-composite-dialog.tsx
-msgid "キャラのポーズ・持ち物"
-msgstr "Tư thế/vật phẩm của nhân vật"
+#~ msgid "キャラのポーズ・持ち物"
+#~ msgstr "Tư thế/vật phẩm của nhân vật"
 
 #: app/routes/($lang).events._index/route.tsx
 #: app/routes/($lang).events.user-events._index/route.tsx
@@ -15506,6 +15519,10 @@ msgstr "Tạm dừng gói thất bại. Vui lòng thử lại sau một lát."
 msgid "アップロードが完了しました"
 msgstr "Tải lên hoàn tất"
 
+#: app/routes/($lang).generation._index/components/photo-composite/photo-composite-dialog.tsx
+msgid "先に②の場面を選ぶと、LoRA を選べます。"
+msgstr "Hãy chọn cảnh ở bước ② trước để có thể chọn LoRA."
+
 #: app/utils/work/to-rating-text.ts
 msgctxt "G"
 msgid "全年齢"
@@ -16520,6 +16537,10 @@ msgstr "Quảng bá bởi tác giả"
 #: app/hooks/use-member-plan-change.ts
 msgid "カードの追加認証が必要です。決済画面へ移動します。"
 msgstr "Thẻ của bạn cần xác thực bổ sung. Đang chuyển đến trang thanh toán."
+
+#: app/routes/($lang).generation._index/components/photo-composite/photo-composite-dialog.tsx
+msgid "例: 黒髪のロング、青い目、やさしい笑顔（日本語でOK）"
+msgstr "Ví dụ: tóc đen dài, mắt xanh, nụ cười dịu dàng (tiếng Nhật cũng được)"
 
 #: app/components/like-button.tsx
 #: app/components/work/dialog-like-button.tsx
@@ -18272,8 +18293,8 @@ msgid "3D のぴくたーちゃん。ドラッグで回せます"
 msgstr "Pictor-chan 3D. Kéo để xoay"
 
 #: app/routes/($lang).generation._index/components/photo-composite/photo-composite-dialog.tsx
-msgid "写真を選ぶ"
-msgstr "Chọn ảnh"
+#~ msgid "写真を選ぶ"
+#~ msgstr "Chọn ảnh"
 
 #: app/routes/($lang).generation_.studio/components/studio-page.tsx
 msgid "設定の変更"
@@ -18933,8 +18954,8 @@ msgid "支払い方法は？"
 msgstr "Phương thức thanh toán thế nào?"
 
 #: app/routes/($lang).generation._index/components/photo-composite/photo-composite-dialog.tsx
-msgid "セットしたら、あとは「生成」を押すだけです。見本は同じ素材・プリセットで作った絵です。"
-msgstr "Sau khi thiết lập, bạn chỉ cần nhấn \"Tạo\". Hình mẫu là tác phẩm được tạo bằng cùng nguyên liệu và thiết lập sẵn."
+#~ msgid "セットしたら、あとは「生成」を押すだけです。見本は同じ素材・プリセットで作った絵です。"
+#~ msgstr "Sau khi thiết lập, bạn chỉ cần nhấn \"Tạo\". Hình mẫu là tác phẩm được tạo bằng cùng nguyên liệu và thiết lập sẵn."
 
 #: app/config.ts
 msgctxt "meta"
@@ -19276,8 +19297,8 @@ msgid "作られたスタンプ"
 msgstr "Sticker đã tạo"
 
 #: app/routes/($lang).generation._index/components/photo-composite/photo-composite-dialog.tsx
-msgid "② シチュエーション"
-msgstr "② Tình huống"
+#~ msgid "② シチュエーション"
+#~ msgstr "② Tình huống"
 
 #: app/components/feed-load-error.tsx
 msgid "このページに作品はありません。"
@@ -19935,6 +19956,10 @@ msgstr "Đã xử lý"
 #: app/routes/($lang).generation._index/components/submission-view/generation-notice.tsx
 msgid "おかしな動きや、以前と違うところがあれば教えてください。確認して直します。"
 msgstr "Nếu thấy có điều bất thường hoặc khác trước, vui lòng báo cho chúng tôi để kiểm tra và sửa đổi."
+
+#: app/routes/($lang).generation._index/components/photo-composite/photo-composite-dialog.tsx
+msgid "LoRA を選ぶ"
+msgstr "Chọn LoRA"
 
 #: app/components/gacha/gacha-prize-messages.ts
 msgctxt "gacha-prize"
@@ -23995,8 +24020,8 @@ msgid "追加できませんでした"
 msgstr "Không thể thêm"
 
 #: app/routes/($lang).generation._index/components/photo-composite/photo-composite-dialog.tsx
-msgid "写真は生成サイズに合わせて自動で縮めます。人の顔・車のナンバー・看板が写っている写真は、ご自身の写真か、使ってよいものだけにしてください。プロンプトはあとから自由に変えられます。"
-msgstr "Ảnh sẽ được tự động thu nhỏ để khớp với kích thước tạo ảnh. Với các ảnh có khuôn mặt người, biển số xe, bảng hiệu, hãy đảm bảo đó là ảnh của bạn hoặc ảnh bạn được phép sử dụng. Bạn có thể thay đổi prompt tùy ý sau đó."
+#~ msgid "写真は生成サイズに合わせて自動で縮めます。人の顔・車のナンバー・看板が写っている写真は、ご自身の写真か、使ってよいものだけにしてください。プロンプトはあとから自由に変えられます。"
+#~ msgstr "Ảnh sẽ được tự động thu nhỏ để khớp với kích thước tạo ảnh. Với các ảnh có khuôn mặt người, biển số xe, bảng hiệu, hãy đảm bảo đó là ảnh của bạn hoặc ảnh bạn được phép sử dụng. Bạn có thể thay đổi prompt tùy ý sau đó."
 
 #: app/routes/($lang)._main.themes._index/components/theme-hero.tsx
 msgid "当日の0時から投稿できます。今のうちに作っておきましょう！"
@@ -25475,6 +25500,10 @@ msgstr "Quay quanh"
 msgid "説明・カバー・年齢制限"
 msgstr "Mô tả, ảnh bìa, giới hạn độ tuổi"
 
+#: app/routes/($lang).generation._index/components/photo-composite/photo-composite-dialog.tsx
+msgid "服・動作・持ち物"
+msgstr "Trang phục, hành động, vật phẩm"
+
 #: app/routes/($lang)._main.help._index/components/help-sections.ts
 msgctxt "About promotion"
 msgid "宣伝枠について"
@@ -26725,6 +26754,7 @@ msgid "関連タグの正確な付与"
 msgstr "Gắn thẻ liên quan chính xác"
 
 #: app/routes/($lang).generation_.studio/components/studio-side-nav.tsx
+#: app/routes/($lang).generation._index/components/photo-composite/photo-composite-dialog.tsx
 msgid "写真"
 msgstr "Ảnh"
 
@@ -27669,6 +27699,10 @@ msgstr "AI sẽ hát, nhảy và biểu diễn trực tiếp."
 msgid "AI評価のリクエストに失敗しました"
 msgstr "Yêu cầu đánh giá AI thất bại"
 
+#: app/routes/($lang).generation._index/components/photo-composite/photo-composite-dialog.tsx
+msgid "LoRA なし"
+msgstr "Không dùng LoRA"
+
 #: app/routes/($lang)._main.help._index/components/help-sections.ts
 msgid "プレミアムコインは 100 枚 80 円から{usd80}"
 msgstr "Từ 80 Yên cho 100 xu premium {usd80}"
@@ -28368,8 +28402,8 @@ msgid "通知を受け取る"
 msgstr "Nhận thông báo"
 
 #: app/routes/($lang).generation._index/components/photo-composite/photo-composite-dialog.tsx
-msgid "シチュエーション"
-msgstr "Tình huống"
+#~ msgid "シチュエーション"
+#~ msgstr "Tình huống"
 
 #. placeholder {0}: (payableBalance ?? 0).toLocaleString()
 #. placeholder {1}: ((payableBalance ?? 0) - price).toLocaleString()
@@ -28489,8 +28523,8 @@ msgid "デッサン人形（ややデフォルメ）"
 msgstr "Búp bê vẽ tranh (cách điệu nhẹ)"
 
 #: app/routes/($lang).generation._index/components/photo-composite/photo-composite-dialog.tsx
-msgid "この写真と位置でセット"
-msgstr "Đặt với ảnh và vị trí này"
+#~ msgid "この写真と位置でセット"
+#~ msgstr "Đặt với ảnh và vị trí này"
 
 #: app/routes/($lang).settings.profile/components/setting-profile-form.tsx
 msgid "R18"
@@ -29019,6 +29053,10 @@ msgstr "Độ mạnh ControlNet"
 #: app/routes/($lang)._main.users._index/components/user-search-list.tsx
 msgid "20件"
 msgstr "20 mục"
+
+#: app/routes/($lang).generation._index/components/photo-composite/photo-composite-dialog.tsx
+msgid "場面"
+msgstr "Cảnh"
 
 #: app/routes/($lang)._main.rankings._index/components/rookie-ranking.tsx
 msgid "登録から{ROOKIE_DAYS}日以内のクリエイターと、まだランキングに入ったことがないクリエイターの作品だけで競う、毎日のランキングです。前日のいいね数で、1人1作品まで選ばれます。"
@@ -31178,6 +31216,10 @@ msgstr "Nhận hàng"
 #: app/routes/($lang).settings.creator-rewards/components/creator-rewards-page.tsx
 msgid "取り消し"
 msgstr "Đã hủy"
+
+#: app/routes/($lang).generation._index/components/photo-composite/photo-composite-dialog.tsx
+msgid "言葉で書く"
+msgstr "Viết bằng từ ngữ"
 
 #: app/components/genre-works/genre-works-config.ts
 #: app/routes/($lang)._main.search/components/search-explore.tsx
@@ -35705,6 +35747,10 @@ msgctxt "meta"
 msgid "Contact us for inquiries and feedback"
 msgstr "Liên hệ chúng tôi cho các yêu cầu và phản hồi"
 
+#: app/routes/($lang).generation._index/components/photo-composite/photo-composite-dialog.tsx
+msgid "サンプルの女の子"
+msgstr "Cô gái mẫu"
+
 #: app/components/work/work-viewer-dialog.tsx
 #: app/routes/($lang).posts.gallery._index/components/gallery-view.tsx
 #: app/routes/($lang).posts.gallery.users.$user/components/user-gallery-view.tsx
@@ -37617,6 +37663,10 @@ msgstr "Hỏi trước khi dùng xu premium để tạo ảnh"
 msgid "続きを読む"
 msgstr "Đọc tiếp"
 
+#: app/routes/($lang).generation._index/components/photo-composite/photo-composite-dialog.tsx
+msgid "見た目だけを決めます。服・動作・持ち物は②の場面で入ります。空欄ならこのサンプルの女の子です。"
+msgstr "Chỉ quyết định ngoại hình. Trang phục, hành động và vật phẩm sẽ được thêm ở bước ②. Nếu để trống, cô gái mẫu này sẽ được sử dụng."
+
 #: app/routes/($lang).generation._index/components/generation-config-restoration.tsx
 msgid "この作品はプロンプトが非公開のため、読み込める情報がありませんでした。"
 msgstr "Tác phẩm này có prompt bị ẩn nên không có thông tin nào để tải."
@@ -38809,6 +38859,10 @@ msgstr "Viết mô tả, ảnh tham khảo, phần thưởng và hạn chót (3-
 msgid "体つき（女性 ↔ 男性）"
 msgstr "Dáng người (nữ ↔ nam)"
 
+#: app/routes/($lang).generation._index/components/photo-composite/photo-composite-dialog.tsx
+msgid "見た目（言葉か LoRA）"
+msgstr "Ngoại hình (từ ngữ hoặc LoRA)"
+
 #: app/components/genre-works/genre-works-config.ts
 msgid "木のテーブルのパスタ"
 msgstr "Mì ống trên bàn gỗ"
@@ -39026,6 +39080,10 @@ msgstr "Viền màu sữa với dâu tây và hoa trắng ở các góc, phía t
 #: app/routes/($lang)._main.new.image/components/auto-mosaic-zoom-viewer.tsx
 msgid "2本指で拡大・ダブルタップで拡大／戻す"
 msgstr "Chụm 2 ngón tay để phóng to, chạm đúp để phóng to/thu nhỏ"
+
+#: app/routes/($lang).generation._index/components/photo-composite/photo-composite-dialog.tsx
+msgid "②の場面を選んでください"
+msgstr "Vui lòng chọn cảnh ở bước ②"
 
 #: app/routes/($lang).generation._index/components/config-view/generation-config-output.tsx
 msgid "大きいサイズは1枚ずつ"
@@ -39955,6 +40013,7 @@ msgstr "Bỏ thích"
 #: app/routes/($lang).generation_.studio/components/studio-page.tsx
 #: app/routes/($lang).generation_.studio/utils/studio-catalog.ts
 #: app/routes/($lang).generation._index/components/config-view/generation-styles-section.tsx
+#: app/routes/($lang).generation._index/components/photo-composite/photo-composite-dialog.tsx
 #: app/routes/($lang).generation._index/components/scene-3d/scene-3d-editor.tsx
 msgid "背景"
 msgstr "Nền"
@@ -40313,6 +40372,10 @@ msgstr "Đóng điều khiển camera"
 #: app/routes/($lang).generation._index/components/config-view/generation-config-reference-image.tsx
 msgid "輪郭・ポーズなどを参考に、より厳密に誘導して生成します。"
 msgstr "Hướng dẫn tạo ảnh chặt chẽ hơn dựa trên đường nét, tư thế, v.v."
+
+#: app/routes/($lang).generation._index/components/photo-composite/photo-composite-dialog.tsx
+msgid "③ キャラ"
+msgstr "③ Nhân vật"
 
 #: app/routes/($lang).generation_.studio/utils/studio-catalog.ts
 msgid "サイドテーブル"
@@ -41801,6 +41864,10 @@ msgstr "Bạn sẽ chuyển đến đâu?"
 msgctxt "Official events"
 msgid "企画・コンテスト一覧"
 msgstr "Danh sách sự kiện và cuộc thi"
+
+#: app/routes/($lang).generation._index/components/photo-composite/photo-composite-dialog.tsx
+msgid "② 場面"
+msgstr "② Cảnh"
 
 #: app/components/model-library/model-library.tsx
 msgid "生成に使ったモデルがここに並びます。"

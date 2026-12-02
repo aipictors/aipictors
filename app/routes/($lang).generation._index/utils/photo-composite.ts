@@ -215,6 +215,8 @@ export type PhotoCompositeState = {
   fill: string
   /** 素材ごとの細かい指定。自分の写真は null（既定値） */
   options: PhotoInpaintOptions | null
+  /** ダイアログが最後にプロンプトへ書いた文（そのあとに足された LoRA のタグ・トリガーワードを残すため） */
+  composedPrompt: string
 }
 
 const initial: PhotoCompositeState = {
@@ -227,6 +229,7 @@ const initial: PhotoCompositeState = {
   maskDataUrl: null,
   fill: photoCompositeFill,
   options: null,
+  composedPrompt: "",
 }
 
 let state = initial

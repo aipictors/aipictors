@@ -10,6 +10,7 @@ import {
 } from "~/routes/($lang).generation._index/utils/photo-composite"
 import {
   photoCompositeMaterials,
+  defaultPhotoCharacterPrompt,
   toPhotoCompositePrompt,
 } from "~/routes/($lang).generation._index/utils/photo-composite-catalog"
 
@@ -52,6 +53,7 @@ describe("写真に合成", () => {
       maskDataUrl: null,
       fill: "1",
       options: null,
+      composedPrompt: "",
     }
     expect(isPhotoCompositeActive(base, "data:image/jpeg;base64,AAA")).toBe(
       true,
@@ -93,5 +95,16 @@ describe("写真に合成", () => {
     expect(grown[4 * width + 7]).toBe(0)
     expect(grown[0]).toBe(0)
     expect(dilateMask(source, width, height, 0)).toBe(source)
+  })
+
+  test("プロンプトは キャラ（見た目）とシチュエーション（動作）を分けて足す", () => {
+    const material = photoCompositeMaterials[0]
+    const preset = material.presets[0]
+    const own = toPhotoCompositePrompt(material, preset, "blonde hair, red eyes")
+    expect(own).toContain("blonde hair, red eyes")
+    expect(own).toContain(preset.prompt)
+    expect(own).not.toContain(defaultPhotoCharacterPrompt)
+    const fallback = toPhotoCompositePrompt(material, preset, "  ")
+    expect(fallback).toContain(defaultPhotoCharacterPrompt)
   })
 })

@@ -765,6 +765,10 @@ msgstr "제안자"
 msgid "仕上がりの質感が少し変わります。ふつうは「自動」のままで大丈夫です。"
 msgstr "완성된 질감이 조금 달라져요. 보통은 ‘자동’ 그대로 두셔도 괜찮아요."
 
+#: app/routes/($lang).generation._index/components/photo-composite/photo-composite-dialog.tsx
+msgid "④ 位置と大きさ"
+msgstr "④ 위치와 크기"
+
 #: app/lib/achievements/achievement-ui.ts
 msgid "スタンプを作る"
 msgstr "스티커 만들기"
@@ -1520,8 +1524,8 @@ msgid "動画を選択"
 msgstr "동영상 선택"
 
 #: app/routes/($lang).generation._index/components/photo-composite/photo-composite-dialog.tsx
-msgid "シチュエーションを選んでください"
-msgstr "시추에이션을 선택해 주세요"
+#~ msgid "シチュエーションを選んでください"
+#~ msgstr "시추에이션을 선택해 주세요"
 
 #: app/routes/($lang)._main.admin.ai-models/route.tsx
 msgid "非表示にしました"
@@ -1609,6 +1613,10 @@ msgstr "사용"
 #: app/components/plus-member-notice.tsx
 msgid "解約を取り消します。{date} に、通常の料金で自動更新されます。"
 msgstr "해지를 취소할게요. {date}에 정상 요금으로 자동 갱신돼요."
+
+#: app/routes/($lang).generation._index/components/photo-composite/photo-composite-dialog.tsx
+msgid "キャラの見た目"
+msgstr "캐릭터 외형"
 
 #: app/routes/($lang).generation_.studio/utils/studio-pair-poses.ts
 msgid "抱く側"
@@ -1727,6 +1735,10 @@ msgstr "게시, 좋아요, 방문으로 400개 이상의 배지를 모아 보세
 #: app/routes/($lang)._main.new.image/components/post-form-auto-mosaic-bar.tsx
 msgid "白抜き"
 msgstr "흰색"
+
+#: app/routes/($lang).generation._index/components/photo-composite/photo-composite-dialog.tsx
+msgid "写真は生成サイズに合わせて自動で縮めます。人の顔・車のナンバー・看板が写っている写真は、ご自身の写真か、使ってよいものだけにしてください。"
+msgstr "사진은 생성 사이즈에 맞춰 자동으로 축소됩니다. 사람의 얼굴, 자동차 번호판, 간판이 찍힌 사진은 본인의 사진이거나 사용해도 되는 것만 사용해주세요."
 
 #: app/routes/($lang).generation_.studio/components/studio-scene-menu.tsx
 msgid "保存したシーン"
@@ -4470,8 +4482,8 @@ msgid "マンスリー"
 msgstr "월간"
 
 #: app/routes/($lang).generation._index/components/photo-composite/photo-composite-dialog.tsx
-msgid "③ 位置と大きさ"
-msgstr "③ 위치 및 크기"
+#~ msgid "③ 位置と大きさ"
+#~ msgstr "③ 위치 및 크기"
 
 #: app/routes/($lang)._main.comments.new._index/components/new-comments-page-content.tsx
 msgid "いいねに失敗しました"
@@ -9754,6 +9766,7 @@ msgid "商用の作品・依頼には使わないでください"
 msgstr "상업적 작품이나 의뢰에는 사용하지 마세요."
 
 #: app/routes/($lang).generation_.studio/components/studio-layer-detail.tsx
+#: app/routes/($lang).generation._index/components/photo-composite/photo-composite-dialog.tsx
 #: app/routes/($lang).generation._index/components/scene-3d/scene-3d-character-panel.tsx
 msgid "キャラ"
 msgstr "캐릭터"
@@ -11462,8 +11475,8 @@ msgid "夜のネオン街"
 msgstr "밤의 네온 거리"
 
 #: app/routes/($lang).generation._index/components/photo-composite/photo-composite-dialog.tsx
-msgid "キャラのポーズ・持ち物"
-msgstr "캐릭터 포즈·소지품"
+#~ msgid "キャラのポーズ・持ち物"
+#~ msgstr "캐릭터 포즈·소지품"
 
 #: app/routes/($lang).events._index/route.tsx
 #: app/routes/($lang).events.user-events._index/route.tsx
@@ -15504,6 +15517,10 @@ msgstr "일시 중지 처리에 실패했어요. 잠시 후 다시 시도해 주
 msgid "アップロードが完了しました"
 msgstr "업로드가 완료되었어요"
 
+#: app/routes/($lang).generation._index/components/photo-composite/photo-composite-dialog.tsx
+msgid "先に②の場面を選ぶと、LoRA を選べます。"
+msgstr "먼저 ②번 ‘장면’을 선택하면 ‘LoRA’를 선택할 수 있습니다."
+
 #: app/utils/work/to-rating-text.ts
 msgctxt "G"
 msgid "全年齢"
@@ -16518,6 +16535,10 @@ msgstr "작가가 홍보 중인 작품이에요"
 #: app/hooks/use-member-plan-change.ts
 msgid "カードの追加認証が必要です。決済画面へ移動します。"
 msgstr "카드 추가 인증이 필요해요. 결제 페이지로 이동할게요."
+
+#: app/routes/($lang).generation._index/components/photo-composite/photo-composite-dialog.tsx
+msgid "例: 黒髪のロング、青い目、やさしい笑顔（日本語でOK）"
+msgstr "예: 긴 흑발, 파란 눈, 부드러운 미소(한국어 가능)"
 
 #: app/components/like-button.tsx
 #: app/components/work/dialog-like-button.tsx
@@ -18270,8 +18291,8 @@ msgid "3D のぴくたーちゃん。ドラッグで回せます"
 msgstr "3D Pictor-chan. 드래그해서 회전"
 
 #: app/routes/($lang).generation._index/components/photo-composite/photo-composite-dialog.tsx
-msgid "写真を選ぶ"
-msgstr "사진 선택"
+#~ msgid "写真を選ぶ"
+#~ msgstr "사진 선택"
 
 #: app/routes/($lang).generation_.studio/components/studio-page.tsx
 msgid "設定の変更"
@@ -18931,8 +18952,8 @@ msgid "支払い方法は？"
 msgstr "어떻게 결제하나요?"
 
 #: app/routes/($lang).generation._index/components/photo-composite/photo-composite-dialog.tsx
-msgid "セットしたら、あとは「生成」を押すだけです。見本は同じ素材・プリセットで作った絵です。"
-msgstr "설정이 완료되면 '생성'을 누르기만 하면 됩니다. 예시는 동일한 소재와 프리셋으로 제작한 그림입니다."
+#~ msgid "セットしたら、あとは「生成」を押すだけです。見本は同じ素材・プリセットで作った絵です。"
+#~ msgstr "설정이 완료되면 '생성'을 누르기만 하면 됩니다. 예시는 동일한 소재와 프리셋으로 제작한 그림입니다."
 
 #: app/config.ts
 msgctxt "meta"
@@ -19274,8 +19295,8 @@ msgid "作られたスタンプ"
 msgstr "제작된 스티커"
 
 #: app/routes/($lang).generation._index/components/photo-composite/photo-composite-dialog.tsx
-msgid "② シチュエーション"
-msgstr "② 시추에이션"
+#~ msgid "② シチュエーション"
+#~ msgstr "② 시추에이션"
 
 #: app/components/feed-load-error.tsx
 msgid "このページに作品はありません。"
@@ -19933,6 +19954,10 @@ msgstr "처리 완료"
 #: app/routes/($lang).generation._index/components/submission-view/generation-notice.tsx
 msgid "おかしな動きや、以前と違うところがあれば教えてください。確認して直します。"
 msgstr "이상한 동작이나 이전과 달라진 점이 있으면 알려 주세요. 확인해서 고칠게요."
+
+#: app/routes/($lang).generation._index/components/photo-composite/photo-composite-dialog.tsx
+msgid "LoRA を選ぶ"
+msgstr "LoRA 선택"
 
 #: app/components/gacha/gacha-prize-messages.ts
 msgctxt "gacha-prize"
@@ -23993,8 +24018,8 @@ msgid "追加できませんでした"
 msgstr "추가하지 못했어요"
 
 #: app/routes/($lang).generation._index/components/photo-composite/photo-composite-dialog.tsx
-msgid "写真は生成サイズに合わせて自動で縮めます。人の顔・車のナンバー・看板が写っている写真は、ご自身の写真か、使ってよいものだけにしてください。プロンプトはあとから自由に変えられます。"
-msgstr "사진은 생성 크기에 맞춰 자동으로 축소됩니다. 인물 얼굴, 자동차 번호판, 간판이 찍힌 사진은 본인의 사진이거나 사용 권한이 있는 사진만 사용해 주세요. 프롬프트는 나중에 자유롭게 변경할 수 있습니다."
+#~ msgid "写真は生成サイズに合わせて自動で縮めます。人の顔・車のナンバー・看板が写っている写真は、ご自身の写真か、使ってよいものだけにしてください。プロンプトはあとから自由に変えられます。"
+#~ msgstr "사진은 생성 크기에 맞춰 자동으로 축소됩니다. 인물 얼굴, 자동차 번호판, 간판이 찍힌 사진은 본인의 사진이거나 사용 권한이 있는 사진만 사용해 주세요. 프롬프트는 나중에 자유롭게 변경할 수 있습니다."
 
 #: app/routes/($lang)._main.themes._index/components/theme-hero.tsx
 msgid "当日の0時から投稿できます。今のうちに作っておきましょう！"
@@ -25473,6 +25498,10 @@ msgstr "회전"
 msgid "説明・カバー・年齢制限"
 msgstr "설명·커버·연령 제한"
 
+#: app/routes/($lang).generation._index/components/photo-composite/photo-composite-dialog.tsx
+msgid "服・動作・持ち物"
+msgstr "의상·동작·소품"
+
 #: app/routes/($lang)._main.help._index/components/help-sections.ts
 msgctxt "About promotion"
 msgid "宣伝枠について"
@@ -26723,6 +26752,7 @@ msgid "関連タグの正確な付与"
 msgstr "관련 태그를 정확하게 달기"
 
 #: app/routes/($lang).generation_.studio/components/studio-side-nav.tsx
+#: app/routes/($lang).generation._index/components/photo-composite/photo-composite-dialog.tsx
 msgid "写真"
 msgstr "사진"
 
@@ -27667,6 +27697,10 @@ msgstr "AI가 노래하고, 춤추고, 라이브 공연을 해요."
 msgid "AI評価のリクエストに失敗しました"
 msgstr "AI 평가 요청에 실패했어요"
 
+#: app/routes/($lang).generation._index/components/photo-composite/photo-composite-dialog.tsx
+msgid "LoRA なし"
+msgstr "LoRA 없음"
+
 #: app/routes/($lang)._main.help._index/components/help-sections.ts
 msgid "プレミアムコインは 100 枚 80 円から{usd80}"
 msgstr "프리미엄 코인은 100개 80엔부터{usd80}"
@@ -28366,8 +28400,8 @@ msgid "通知を受け取る"
 msgstr "알림 받기"
 
 #: app/routes/($lang).generation._index/components/photo-composite/photo-composite-dialog.tsx
-msgid "シチュエーション"
-msgstr "시추에이션"
+#~ msgid "シチュエーション"
+#~ msgstr "시추에이션"
 
 #. placeholder {0}: (payableBalance ?? 0).toLocaleString()
 #. placeholder {1}: ((payableBalance ?? 0) - price).toLocaleString()
@@ -28487,8 +28521,8 @@ msgid "デッサン人形（ややデフォルメ）"
 msgstr "데생 인형(약간 데포르메)"
 
 #: app/routes/($lang).generation._index/components/photo-composite/photo-composite-dialog.tsx
-msgid "この写真と位置でセット"
-msgstr "이 사진과 위치로 설정"
+#~ msgid "この写真と位置でセット"
+#~ msgstr "이 사진과 위치로 설정"
 
 #: app/routes/($lang).settings.profile/components/setting-profile-form.tsx
 msgid "R18"
@@ -29017,6 +29051,10 @@ msgstr "ControlNet 강도"
 #: app/routes/($lang)._main.users._index/components/user-search-list.tsx
 msgid "20件"
 msgstr "20개"
+
+#: app/routes/($lang).generation._index/components/photo-composite/photo-composite-dialog.tsx
+msgid "場面"
+msgstr "장면"
 
 #: app/routes/($lang)._main.rankings._index/components/rookie-ranking.tsx
 msgid "登録から{ROOKIE_DAYS}日以内のクリエイターと、まだランキングに入ったことがないクリエイターの作品だけで競う、毎日のランキングです。前日のいいね数で、1人1作品まで選ばれます。"
@@ -31176,6 +31214,10 @@ msgstr "납품 받기"
 #: app/routes/($lang).settings.creator-rewards/components/creator-rewards-page.tsx
 msgid "取り消し"
 msgstr "취소됨"
+
+#: app/routes/($lang).generation._index/components/photo-composite/photo-composite-dialog.tsx
+msgid "言葉で書く"
+msgstr "글로 입력"
 
 #: app/components/genre-works/genre-works-config.ts
 #: app/routes/($lang)._main.search/components/search-explore.tsx
@@ -35703,6 +35745,10 @@ msgctxt "meta"
 msgid "Contact us for inquiries and feedback"
 msgstr "문의 및 의견이 있으시면 연락해 주세요"
 
+#: app/routes/($lang).generation._index/components/photo-composite/photo-composite-dialog.tsx
+msgid "サンプルの女の子"
+msgstr "샘플 소녀"
+
 #: app/components/work/work-viewer-dialog.tsx
 #: app/routes/($lang).posts.gallery._index/components/gallery-view.tsx
 #: app/routes/($lang).posts.gallery.users.$user/components/user-gallery-view.tsx
@@ -37615,6 +37661,10 @@ msgstr "생성에 프리미엄 코인을 사용하기 전에 확인하기"
 msgid "続きを読む"
 msgstr "더 보기"
 
+#: app/routes/($lang).generation._index/components/photo-composite/photo-composite-dialog.tsx
+msgid "見た目だけを決めます。服・動作・持ち物は②の場面で入ります。空欄ならこのサンプルの女の子です。"
+msgstr "외형만 설정합니다. 의상, 동작, 소품은 ②번 ‘장면’에서 추가됩니다. 공란이면 이 샘플 소녀가 사용됩니다."
+
 #: app/routes/($lang).generation._index/components/generation-config-restoration.tsx
 msgid "この作品はプロンプトが非公開のため、読み込める情報がありませんでした。"
 msgstr "이 작품은 프롬프트가 비공개되어 있어 불러올 정보가 없었어요."
@@ -38807,6 +38857,10 @@ msgstr "내용·참고 이미지·보상·마감(3~14일)을 작성해 모집해
 msgid "体つき（女性 ↔ 男性）"
 msgstr "체형(여성 ↔ 남성)"
 
+#: app/routes/($lang).generation._index/components/photo-composite/photo-composite-dialog.tsx
+msgid "見た目（言葉か LoRA）"
+msgstr "외형(글 또는 LoRA)"
+
 #: app/components/genre-works/genre-works-config.ts
 msgid "木のテーブルのパスタ"
 msgstr "나무 테이블 위의 파스타"
@@ -39024,6 +39078,10 @@ msgstr "우윳빛 테두리에 모서리와 위아래의 딸기, 하얀 꽃"
 #: app/routes/($lang)._main.new.image/components/auto-mosaic-zoom-viewer.tsx
 msgid "2本指で拡大・ダブルタップで拡大／戻す"
 msgstr "두 손가락으로 확대 · 두 번 탭해서 확대/원래대로"
+
+#: app/routes/($lang).generation._index/components/photo-composite/photo-composite-dialog.tsx
+msgid "②の場面を選んでください"
+msgstr "②번 ‘장면’을 선택해주세요"
 
 #: app/routes/($lang).generation._index/components/config-view/generation-config-output.tsx
 msgid "大きいサイズは1枚ずつ"
@@ -39953,6 +40011,7 @@ msgstr "좋아요 취소"
 #: app/routes/($lang).generation_.studio/components/studio-page.tsx
 #: app/routes/($lang).generation_.studio/utils/studio-catalog.ts
 #: app/routes/($lang).generation._index/components/config-view/generation-styles-section.tsx
+#: app/routes/($lang).generation._index/components/photo-composite/photo-composite-dialog.tsx
 #: app/routes/($lang).generation._index/components/scene-3d/scene-3d-editor.tsx
 msgid "背景"
 msgstr "배경"
@@ -40311,6 +40370,10 @@ msgstr "카메라 조작 닫기"
 #: app/routes/($lang).generation._index/components/config-view/generation-config-reference-image.tsx
 msgid "輪郭・ポーズなどを参考に、より厳密に誘導して生成します。"
 msgstr "윤곽·포즈 등을 참고해 더 엄밀하게 유도해서 생성해요."
+
+#: app/routes/($lang).generation._index/components/photo-composite/photo-composite-dialog.tsx
+msgid "③ キャラ"
+msgstr "③ 캐릭터"
 
 #: app/routes/($lang).generation_.studio/utils/studio-catalog.ts
 msgid "サイドテーブル"
@@ -41799,6 +41862,10 @@ msgstr "어디로 옮기시나요?"
 msgctxt "Official events"
 msgid "企画・コンテスト一覧"
 msgstr "기획/콘테스트 목록"
+
+#: app/routes/($lang).generation._index/components/photo-composite/photo-composite-dialog.tsx
+msgid "② 場面"
+msgstr "② 장면"
 
 #: app/components/model-library/model-library.tsx
 msgid "生成に使ったモデルがここに並びます。"

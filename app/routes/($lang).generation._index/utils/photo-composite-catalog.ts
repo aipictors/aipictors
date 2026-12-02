@@ -62,10 +62,29 @@ export const photoCompositeModelNames = [
   "oneObsession_15Noobai",
 ]
 
+/** 既定のキャラ（見本と同じ女の子）。見た目だけを書き、服・ポーズ・持ち物はシチュエーション側が持つ */
+export const defaultPhotoCharacterPrompt =
+  "dark navy blue hair, short bob cut, blue eyes"
+
+export const defaultPhotoCharacterThumbnailUrl = `${ASSET_BASE_URL}/character/default.webp`
+
+/**
+ * 背景（素材の場所の指定）・キャラ（見た目）・シチュエーション（服・動作・持ち物）を足して 1 つのプロンプトにする。
+ * characterPrompt が空なら既定のキャラ
+ */
 export const toPhotoCompositePrompt = (
   material: PhotoCompositeMaterial,
   preset: PhotoCompositePreset,
-) => `${photoCompositeBasePrompt}, ${preset.prompt}, ${material.scene}`
+  characterPrompt: string = defaultPhotoCharacterPrompt,
+) =>
+  [
+    photoCompositeBasePrompt,
+    characterPrompt.trim() === ""
+      ? defaultPhotoCharacterPrompt
+      : characterPrompt.trim(),
+    preset.prompt,
+    material.scene,
+  ].join(", ")
 
 /** 全素材・自分の写真に共通の描き直しの指定（余白は 0 のまま。頭が切れるため）。マスクはスリムな人型を少し膨らませてぼかす */
 export const photoCompositeInpaint: {
