@@ -51,7 +51,6 @@ describe("写真に合成", () => {
       presetId: null,
       maskDataUrl: null,
       fill: "1",
-      options: null,
     }
     expect(isPhotoCompositeActive(base, "data:image/jpeg;base64,AAA")).toBe(
       true,

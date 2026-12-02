@@ -105,38 +105,6 @@ describe("toImageGenerationTaskInput", () => {
     expect(input.controlNetWeight).toBe(0.5)
     expect(input.scheduler).toBe("Automatic")
   })
-  test("写真への合成: マスクと細かい指定は、あるときだけ送る", () => {
-    const props = {
-      config,
-      scheduler: "Automatic",
-      modelName: "m",
-      prompt: "p",
-      seed: 3,
-      imagesPerRequest: 1,
-      generationType: "INPAINTING",
-      i2iFileUrl: "https://example.com/i.png",
-      controlNetImageUrl: null,
-    }
-    const withOptions = toImageGenerationTaskInput({
-      ...props,
-      inpaintInput: {
-        maskUrl: "https://example.com/m.png",
-        fill: "1",
-        options: { maskBlur: 16, padding: 32 },
-      },
-    })
-    expect(withOptions.t2tMaskImageUrl).toBe("https://example.com/m.png")
-    expect(withOptions.t2tInpaintingFillSize).toBe("1")
-    expect(JSON.parse(String(withOptions.inpaintOptionsJson))).toEqual({
-      maskBlur: 16,
-      padding: 32,
-    })
-    const plain = toImageGenerationTaskInput({
-      ...props,
-      inpaintInput: { maskUrl: "u", fill: "1", options: null },
-    })
-    expect("inpaintOptionsJson" in plain).toBe(false)
-  })
 })
 
 describe("toReservedTaskInput", () => {

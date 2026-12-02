@@ -168,7 +168,6 @@ export function PhotoCompositeDialog(props: Props) {
         presetId: preset?.id ?? null,
         maskDataUrl: null,
         fill: material?.inpaint?.fill ?? photoCompositeFill,
-        options: material?.inpaint?.options ?? null,
       })
       setIsOpen(false)
       toast(
