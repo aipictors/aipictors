@@ -267,6 +267,7 @@ export function AuthContextProvider(props: Props): React.ReactNode {
 
       // 表示中と同じユーザーが戻ってきたとき（控えの書き戻し）は、表示を変えずに裏で取り直す
       if (shownUid === user.uid) {
+        debugLog.auth("Same user restored - keep logged-in state")
         startTransition(() => {
           setCurrentUser(user)
         })
