@@ -1,5 +1,5 @@
-import { useLingui } from "@lingui/react/macro"
 import { useMutation } from "@apollo/client/index"
+import { useLingui } from "@lingui/react/macro"
 import { graphql } from "gql.tada"
 import {
   ArrowDownToLine,
@@ -19,6 +19,7 @@ import {
 } from "~/components/achievements/comment-achievement-chip"
 import { AutoTranslationToggle } from "~/components/auto-translated-text"
 import { CommentUserLink } from "~/components/comment-user-link"
+import { LinkifiedText } from "~/components/linkified-text"
 import { OfficialBadge } from "~/components/official-badge"
 import { Avatar, AvatarFallback, AvatarImage } from "~/components/ui/avatar"
 import { Button } from "~/components/ui/button"
@@ -242,7 +243,7 @@ export function WorkCommentResponse(props: Props) {
           </div>
           <div className="space-y-2">
             <p className="overflow-hidden whitespace-pre-wrap break-words text-[15px] leading-relaxed">
-              {translation.text}
+              <LinkifiedText text={translation.text ?? ""} onlyAipictors />
             </p>
             {props.moderationSummary?.moderationStatus === "REJECTED" && (
               <div className="rounded-md border border-amber-200 bg-amber-50 p-2 text-amber-900 text-xs">
