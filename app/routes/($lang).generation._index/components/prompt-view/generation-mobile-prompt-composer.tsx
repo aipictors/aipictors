@@ -1,5 +1,10 @@
 import { useLingui } from "@lingui/react/macro"
-import { BookTextIcon, PencilLineIcon, RotateCcwIcon } from "lucide-react"
+import {
+  BookTextIcon,
+  CameraIcon,
+  PencilLineIcon,
+  RotateCcwIcon,
+} from "lucide-react"
 import { Suspense, useRef, useState } from "react"
 import {
   LazyDrawer,
@@ -11,6 +16,11 @@ import {
 import { Button } from "~/components/ui/button"
 import { Tabs, TabsList, TabsTrigger } from "~/components/ui/tabs"
 import { cn } from "~/lib/utils"
+import { PhotoCompositeDialog } from "~/routes/($lang).generation._index/components/photo-composite/photo-composite-dialog"
+import {
+  isPhotoCompositeActive,
+  usePhotoComposite,
+} from "~/routes/($lang).generation._index/utils/photo-composite"
 import { PromptKeywordsDialogButton } from "~/routes/($lang).generation._index/components/prompt-view/prompt-keywords-dialog-button"
 import { PromptTagTextarea } from "~/routes/($lang).generation._index/components/prompt-view/prompt-tag-textarea"
 import { TagSuggestionsToggleButton } from "~/routes/($lang).generation._index/components/prompt-view/tag-suggestions-toggle-button"
@@ -24,6 +34,11 @@ import { getDefaultNegativePrompt } from "~/routes/($lang).generation._index/uti
  */
 export function GenerationMobilePromptComposer() {
   const context = useGenerationContext()
+  const photoComposite = usePhotoComposite()
+  const isPhotoComposite = isPhotoCompositeActive(
+    photoComposite,
+    context.config.i2iImageBase64,
+  )
 
   const { t } = useLingui()
 
@@ -71,12 +86,13 @@ export function GenerationMobilePromptComposer() {
   return (
     <>
       {!isPromptCardVisible && (
+        <div className="flex items-center gap-2">
         <button
           type="button"
           aria-haspopup="dialog"
           aria-expanded={isOpen}
           data-generation-prompt-opener=""
-          className="flex h-11 w-full items-center gap-2 rounded-full border border-input bg-background px-4 text-left shadow-sm"
+          className="flex h-11 min-w-0 flex-1 items-center gap-2 rounded-full border border-input bg-background px-4 text-left shadow-sm"
           onClick={() => {
             setTab("prompt")
             setHasOpened(true)
@@ -93,6 +109,21 @@ export function GenerationMobilePromptComposer() {
             {promptText.length > 0 ? promptText : t`プロンプトを入力`}
           </span>
         </button>
+        <PhotoCompositeDialog>
+          <button
+            type="button"
+            title={t`写真に合成`}
+            aria-label={t`写真に合成`}
+            aria-pressed={isPhotoComposite}
+            className={cn(
+              "flex size-11 shrink-0 items-center justify-center rounded-full border border-input bg-background shadow-sm",
+              isPhotoComposite && "border-fuchsia-400 text-fuchsia-600",
+            )}
+          >
+            <CameraIcon className="size-4" />
+          </button>
+        </PhotoCompositeDialog>
+        </div>
       )}
       {hasOpened && (
         <Suspense fallback={null}>
