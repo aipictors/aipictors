@@ -4520,6 +4520,7 @@ msgid "出さない"
 msgstr "不顯示"
 
 #: app/routes/($lang).generation._index/components/config-view/generation-config-i2i.tsx
+#: app/routes/($lang).generation._index/components/generation-source-images.tsx
 msgid "変更度"
 msgstr "變更強度"
 
@@ -6865,6 +6866,10 @@ msgstr "瀏覽數"
 #: app/lib/legal-pages.ts
 msgid "利用規約・R18 の追加規約とあわせて読んでください。"
 msgstr "請與使用條款及 R18 附加條款一併閱讀。"
+
+#: app/routes/($lang).generation._index/components/generation-source-images.tsx
+msgid "img2img の元画像"
+msgstr "img2img 的原始圖片"
 
 #: app/routes/($lang)._main.help._index/components/help-sections.ts
 msgid "ネガティブプロンプトには、出てほしくないもの（崩れた手など）を書きます。"
@@ -20288,6 +20293,10 @@ msgstr "新繪圖圖層"
 msgid "生成モデルを変える"
 msgstr "變更生成模型"
 
+#: app/routes/($lang).generation._index/components/generation-source-images.tsx
+msgid "元にした画像"
+msgstr "原始圖片"
+
 #: app/routes/($lang)._main.generation.about/components/generation-about-page.tsx
 msgid "よくあるご質問"
 msgstr "常見問題"
@@ -20622,6 +20631,7 @@ msgstr "輸入標籤後按 Enter"
 #: app/routes/($lang).generation_.studio/components/studio-guide-mode.tsx
 #: app/routes/($lang).generation._index/components/config-view/generation-config-control-net-dialog-contents.tsx
 #: app/routes/($lang).generation._index/components/config-view/generation-config-control-net.tsx
+#: app/routes/($lang).generation._index/components/generation-source-images.tsx
 #: app/routes/($lang).generation._index/components/scene-3d/scene-3d-editor.tsx
 msgid "強さ"
 msgstr "強度"
@@ -29868,6 +29878,7 @@ msgid "ずっと使うなら：ライトプラン"
 msgstr "長期使用的話：Lite 方案"
 
 #: app/routes/($lang).generation._index/components/config-view/generation-config-reference-image.tsx
+#: app/routes/($lang).generation._index/components/generation-source-images.tsx
 msgid "ControlNet"
 msgstr "ControlNet"
 
@@ -34632,6 +34643,10 @@ msgstr "所選日期沒有主題。"
 #: app/routes/($lang).generation._index/components/generation-view/generation-canvas-output.tsx
 msgid "生成した画像がここに表示されます"
 msgstr "生成的圖片會顯示在這裡"
+
+#: app/routes/($lang).generation._index/components/generation-source-images.tsx
+msgid "3D の構図"
+msgstr "3D 構圖"
 
 #: app/routes/($lang)._main.new.image/components/image-generation-selector-dialog.tsx
 msgid "追加済みの画像"
@@ -39740,6 +39755,7 @@ msgstr "英文介面可從選單的語言切換中選擇。"
 
 #: app/routes/($lang).generation_.studio/components/studio-layer-detail.tsx
 #: app/routes/($lang).generation_.studio/components/studio-page.tsx
+#: app/routes/($lang).generation._index/components/generation-source-images.tsx
 #: app/routes/($lang).generation._index/components/scene-3d/scene-3d-editor.tsx
 #: app/routes/($lang).generation._index/utils/controlnet-methods.ts
 msgid "奥行き"

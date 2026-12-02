@@ -22,6 +22,7 @@ import { Separator } from "~/components/ui/separator"
 import { Skeleton } from "~/components/ui/skeleton"
 import { cn } from "~/lib/utils"
 import { CopyButton } from "~/routes/($lang).generation._index/components/copy-button"
+import { GenerationSourceImages } from "~/routes/($lang).generation._index/components/generation-source-images"
 import { GenerationImageDialogButton } from "~/routes/($lang).generation._index/components/generation-image-dialog-button"
 import { GenerationMenuButton } from "~/routes/($lang).generation._index/components/generation-menu-button"
 import { GenerationReferenceDialog } from "~/routes/($lang).generation._index/components/generation-reference-dialog-button"
@@ -531,6 +532,18 @@ export function GenerationTaskSheetViewContent(props: Props) {
               <p>{props.task.seed}</p>
             </div>
           </div>
+          {props.task.nanoid && (
+            <>
+              <div className="py-2">
+                <Separator />
+              </div>
+              <GenerationSourceImages
+                nanoid={props.task.nanoid}
+                t2tImageUrl={props.task.t2tImageUrl}
+                t2tDenoisingStrengthSize={props.task.t2tDenoisingStrengthSize}
+              />
+            </>
+          )}
           {(props.task.controlNetModule || props.task.controlNetWeight) && (
             <>
               <div className="py-2">
@@ -600,6 +613,8 @@ export const GenerationImageResultSheetContentFragment = graphql(
     vae
     controlNetModule
     controlNetWeight
+    t2tImageUrl
+    t2tDenoisingStrengthSize
     thumbnailUrl
     status
     completedAt
@@ -633,6 +648,8 @@ export const GenerationImageResultSheetContentTaskFragment = graphql(
     vae
     controlNetModule
     controlNetWeight
+    t2tImageUrl
+    t2tDenoisingStrengthSize
     thumbnailUrl
     status
     completedAt

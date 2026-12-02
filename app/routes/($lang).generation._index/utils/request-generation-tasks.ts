@@ -1,4 +1,9 @@
 import { markGenerationRequested } from "~/hooks/use-generation-done"
+import {
+  type GenerationSourceItem,
+  saveGenerationSources,
+  toSourceThumbnail,
+} from "~/routes/($lang).generation._index/utils/generation-source-store"
 import { config as appConfig } from "~/config"
 import { findControlNet3dDepthGuide } from "~/routes/($lang).generation._index/utils/controlnet-methods"
 import { findScene3dDepthGuide } from "~/routes/($lang).generation._index/utils/scene-3d-depth-guide"
@@ -290,6 +295,16 @@ export const requestGenerationTasks = async (props: Props) => {
       data?.createGeminiImageGenerationTask?.nanoid
     return nanoid ? [nanoid] : []
   })
+  // 履歴の詳細で「元にした画像」を見せるため、端末内に小さく残す（失敗しても生成には影響させない）
+  if (nanoids.length > 0) {
+    void saveSourcesForTasks({
+      nanoids,
+      config,
+      i2iFileUrl,
+      depthGuide,
+      secondControlNet,
+    })
+  }
   dispatchGenerationEvent("generation:task-sent", {
     key: requestKey,
     count: createdCount,
@@ -301,4 +316,52 @@ export const requestGenerationTasks = async (props: Props) => {
   }
   await onFinished()
   return createdCount
+}
+
+const saveSourcesForTasks = async (props: {
+  nanoids: string[]
+  config: GenerationConfigState
+  i2iFileUrl: string
+  depthGuide: { depthImageDataUrl: string } | null
+  secondControlNet: { weight: number } | null
+}) => {
+  try {
+    const items: GenerationSourceItem[] = []
+    const controlNet = props.config.controlNetImageBase64
+    if (controlNet) {
+      items.push({
+        kind: "controlnet",
+        module: props.config.controlNetModule || null,
+        weight: props.config.controlNetWeight
+          ? Number(props.config.controlNetWeight)
+          : null,
+        strength: null,
+        thumbnail: await toSourceThumbnail(controlNet),
+        url: null,
+      })
+    }
+    if (controlNet && props.depthGuide !== null) {
+      items.push({
+        kind: "depth",
+        module: "depth",
+        weight: props.secondControlNet?.weight ?? null,
+        strength: null,
+        thumbnail: await toSourceThumbnail(props.depthGuide.depthImageDataUrl),
+        url: null,
+      })
+    }
+    if (props.i2iFileUrl) {
+      items.push({
+        kind: "i2i",
+        module: null,
+        weight: null,
+        strength: props.config.i2iDenoisingStrengthSize,
+        thumbnail: null,
+        url: props.i2iFileUrl,
+      })
+    }
+    await saveGenerationSources(props.nanoids, items)
+  } catch {
+    // noop
+  }
 }

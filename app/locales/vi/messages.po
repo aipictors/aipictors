@@ -4520,6 +4520,7 @@ msgid "出さない"
 msgstr "Không hiển thị"
 
 #: app/routes/($lang).generation._index/components/config-view/generation-config-i2i.tsx
+#: app/routes/($lang).generation._index/components/generation-source-images.tsx
 msgid "変更度"
 msgstr "Độ thay đổi"
 
@@ -6866,6 +6867,10 @@ msgstr "Lượt xem"
 #: app/lib/legal-pages.ts
 msgid "利用規約・R18 の追加規約とあわせて読んでください。"
 msgstr "Vui lòng đọc cùng điều khoản sử dụng và điều khoản R18."
+
+#: app/routes/($lang).generation._index/components/generation-source-images.tsx
+msgid "img2img の元画像"
+msgstr "Hình ảnh gốc cho img2img"
 
 #: app/routes/($lang)._main.help._index/components/help-sections.ts
 msgid "ネガティブプロンプトには、出てほしくないもの（崩れた手など）を書きます。"
@@ -20290,6 +20295,10 @@ msgstr "Layer vẽ mới"
 msgid "生成モデルを変える"
 msgstr "Thay đổi mô hình tạo ảnh"
 
+#: app/routes/($lang).generation._index/components/generation-source-images.tsx
+msgid "元にした画像"
+msgstr "Hình ảnh gốc"
+
 #: app/routes/($lang)._main.generation.about/components/generation-about-page.tsx
 msgid "よくあるご質問"
 msgstr "Câu hỏi thường gặp"
@@ -20624,6 +20633,7 @@ msgstr "Nhập thẻ và nhấn Enter"
 #: app/routes/($lang).generation_.studio/components/studio-guide-mode.tsx
 #: app/routes/($lang).generation._index/components/config-view/generation-config-control-net-dialog-contents.tsx
 #: app/routes/($lang).generation._index/components/config-view/generation-config-control-net.tsx
+#: app/routes/($lang).generation._index/components/generation-source-images.tsx
 #: app/routes/($lang).generation._index/components/scene-3d/scene-3d-editor.tsx
 msgid "強さ"
 msgstr "Mức độ"
@@ -29870,6 +29880,7 @@ msgid "ずっと使うなら：ライトプラン"
 msgstr "Sử dụng lâu dài: Gói Lite"
 
 #: app/routes/($lang).generation._index/components/config-view/generation-config-reference-image.tsx
+#: app/routes/($lang).generation._index/components/generation-source-images.tsx
 msgid "ControlNet"
 msgstr "ControlNet"
 
@@ -34634,6 +34645,10 @@ msgstr "Không tìm thấy chủ đề cho ngày đã chọn."
 #: app/routes/($lang).generation._index/components/generation-view/generation-canvas-output.tsx
 msgid "生成した画像がここに表示されます"
 msgstr "Hình ảnh đã tạo sẽ hiển thị ở đây"
+
+#: app/routes/($lang).generation._index/components/generation-source-images.tsx
+msgid "3D の構図"
+msgstr "Bố cục 3D"
 
 #: app/routes/($lang)._main.new.image/components/image-generation-selector-dialog.tsx
 msgid "追加済みの画像"
@@ -39742,6 +39757,7 @@ msgstr "Bạn có thể chọn hiển thị tiếng Anh bằng cách chuyển ng
 
 #: app/routes/($lang).generation_.studio/components/studio-layer-detail.tsx
 #: app/routes/($lang).generation_.studio/components/studio-page.tsx
+#: app/routes/($lang).generation._index/components/generation-source-images.tsx
 #: app/routes/($lang).generation._index/components/scene-3d/scene-3d-editor.tsx
 #: app/routes/($lang).generation._index/utils/controlnet-methods.ts
 msgid "奥行き"

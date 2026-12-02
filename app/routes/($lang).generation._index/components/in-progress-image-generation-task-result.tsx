@@ -223,6 +223,8 @@ export const InProgressGenerationImageResultFragment = graphql(
     seed
     controlNetModule
     controlNetWeight
+    t2tImageUrl
+    t2tDenoisingStrengthSize
     model {
       id
       name
@@ -250,6 +252,8 @@ export const InProgressGenerationImageResultTaskFragment = graphql(
     seed
     controlNetModule
     controlNetWeight
+    t2tImageUrl
+    t2tDenoisingStrengthSize
     model {
       id
       name

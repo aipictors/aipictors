@@ -353,6 +353,8 @@ const GenerationCanvasActionsResultQuery = graphql(
       vae
       controlNetModule
       controlNetWeight
+      t2tImageUrl
+      t2tDenoisingStrengthSize
       thumbnailUrl
       status
       completedAt

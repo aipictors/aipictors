@@ -4520,6 +4520,7 @@ msgid "出さない"
 msgstr "Nada"
 
 #: app/routes/($lang).generation._index/components/config-view/generation-config-i2i.tsx
+#: app/routes/($lang).generation._index/components/generation-source-images.tsx
 msgid "変更度"
 msgstr "Intensidad de cambio"
 
@@ -6865,6 +6866,10 @@ msgstr "Más vistas"
 #: app/lib/legal-pages.ts
 msgid "利用規約・R18 の追加規約とあわせて読んでください。"
 msgstr "Léelos junto con los Términos de servicio y los términos R18."
+
+#: app/routes/($lang).generation._index/components/generation-source-images.tsx
+msgid "img2img の元画像"
+msgstr "Imagen original para img2img"
 
 #: app/routes/($lang)._main.help._index/components/help-sections.ts
 msgid "ネガティブプロンプトには、出てほしくないもの（崩れた手など）を書きます。"
@@ -20288,6 +20293,10 @@ msgstr "Nueva capa de dibujo"
 msgid "生成モデルを変える"
 msgstr "Cambiar modelo de generación"
 
+#: app/routes/($lang).generation._index/components/generation-source-images.tsx
+msgid "元にした画像"
+msgstr "Imagen original"
+
 #: app/routes/($lang)._main.generation.about/components/generation-about-page.tsx
 msgid "よくあるご質問"
 msgstr "Preguntas frecuentes"
@@ -20622,6 +20631,7 @@ msgstr "Escribe una etiqueta y presiona Enter"
 #: app/routes/($lang).generation_.studio/components/studio-guide-mode.tsx
 #: app/routes/($lang).generation._index/components/config-view/generation-config-control-net-dialog-contents.tsx
 #: app/routes/($lang).generation._index/components/config-view/generation-config-control-net.tsx
+#: app/routes/($lang).generation._index/components/generation-source-images.tsx
 #: app/routes/($lang).generation._index/components/scene-3d/scene-3d-editor.tsx
 msgid "強さ"
 msgstr "Fuerza"
@@ -29868,6 +29878,7 @@ msgid "ずっと使うなら：ライトプラン"
 msgstr "Para uso continuo: plan Lite"
 
 #: app/routes/($lang).generation._index/components/config-view/generation-config-reference-image.tsx
+#: app/routes/($lang).generation._index/components/generation-source-images.tsx
 msgid "ControlNet"
 msgstr "ControlNet"
 
@@ -34632,6 +34643,10 @@ msgstr "No se encontró un tema para la fecha seleccionada."
 #: app/routes/($lang).generation._index/components/generation-view/generation-canvas-output.tsx
 msgid "生成した画像がここに表示されます"
 msgstr "Las imágenes generadas aparecerán aquí"
+
+#: app/routes/($lang).generation._index/components/generation-source-images.tsx
+msgid "3D の構図"
+msgstr "Composición 3D"
 
 #: app/routes/($lang)._main.new.image/components/image-generation-selector-dialog.tsx
 msgid "追加済みの画像"
@@ -39740,6 +39755,7 @@ msgstr "Cambia el idioma del sitio desde el menú."
 
 #: app/routes/($lang).generation_.studio/components/studio-layer-detail.tsx
 #: app/routes/($lang).generation_.studio/components/studio-page.tsx
+#: app/routes/($lang).generation._index/components/generation-source-images.tsx
 #: app/routes/($lang).generation._index/components/scene-3d/scene-3d-editor.tsx
 #: app/routes/($lang).generation._index/utils/controlnet-methods.ts
 msgid "奥行き"

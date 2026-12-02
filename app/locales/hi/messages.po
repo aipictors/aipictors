@@ -4520,6 +4520,7 @@ msgid "出さない"
 msgstr "कुछ नहीं"
 
 #: app/routes/($lang).generation._index/components/config-view/generation-config-i2i.tsx
+#: app/routes/($lang).generation._index/components/generation-source-images.tsx
 msgid "変更度"
 msgstr "बदलाव की स्ट्रेंथ"
 
@@ -6865,6 +6866,10 @@ msgstr "सबसे ज़्यादा देखे गए"
 #: app/lib/legal-pages.ts
 msgid "利用規約・R18 の追加規約とあわせて読んでください。"
 msgstr "इन्हें उपयोग की शर्तों और R18 शर्तों के साथ पढ़ें।"
+
+#: app/routes/($lang).generation._index/components/generation-source-images.tsx
+msgid "img2img の元画像"
+msgstr "img2img के लिए मूल इमेज"
 
 #: app/routes/($lang)._main.help._index/components/help-sections.ts
 msgid "ネガティブプロンプトには、出てほしくないもの（崩れた手など）を書きます。"
@@ -20288,6 +20293,10 @@ msgstr "नई ड्राइंग लेयर"
 msgid "生成モデルを変える"
 msgstr "जनरेशन मॉडल बदलें"
 
+#: app/routes/($lang).generation._index/components/generation-source-images.tsx
+msgid "元にした画像"
+msgstr "मूल इमेज"
+
 #: app/routes/($lang)._main.generation.about/components/generation-about-page.tsx
 msgid "よくあるご質問"
 msgstr "अक्सर पूछे जाने वाले सवाल"
@@ -20622,6 +20631,7 @@ msgstr "टैग टाइप करें और Enter दबाएँ"
 #: app/routes/($lang).generation_.studio/components/studio-guide-mode.tsx
 #: app/routes/($lang).generation._index/components/config-view/generation-config-control-net-dialog-contents.tsx
 #: app/routes/($lang).generation._index/components/config-view/generation-config-control-net.tsx
+#: app/routes/($lang).generation._index/components/generation-source-images.tsx
 #: app/routes/($lang).generation._index/components/scene-3d/scene-3d-editor.tsx
 msgid "強さ"
 msgstr "वेट"
@@ -29868,6 +29878,7 @@ msgid "ずっと使うなら：ライトプラン"
 msgstr "इसे चालू रखें: Lite प्लान"
 
 #: app/routes/($lang).generation._index/components/config-view/generation-config-reference-image.tsx
+#: app/routes/($lang).generation._index/components/generation-source-images.tsx
 msgid "ControlNet"
 msgstr "ControlNet"
 
@@ -34632,6 +34643,10 @@ msgstr "चुनी गई तारीख के लिए कोई थीम
 #: app/routes/($lang).generation._index/components/generation-view/generation-canvas-output.tsx
 msgid "生成した画像がここに表示されます"
 msgstr "आपकी जनरेट की गई इमेज यहाँ दिखाई देंगी"
+
+#: app/routes/($lang).generation._index/components/generation-source-images.tsx
+msgid "3D の構図"
+msgstr "3D कंपोज़िशन"
 
 #: app/routes/($lang)._main.new.image/components/image-generation-selector-dialog.tsx
 msgid "追加済みの画像"
@@ -39740,6 +39755,7 @@ msgstr "मेन्यू से साइट की भाषा बदले�
 
 #: app/routes/($lang).generation_.studio/components/studio-layer-detail.tsx
 #: app/routes/($lang).generation_.studio/components/studio-page.tsx
+#: app/routes/($lang).generation._index/components/generation-source-images.tsx
 #: app/routes/($lang).generation._index/components/scene-3d/scene-3d-editor.tsx
 #: app/routes/($lang).generation._index/utils/controlnet-methods.ts
 msgid "奥行き"

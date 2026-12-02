@@ -31,6 +31,8 @@ export function useCachedImageGenerationTask(id: string) {
         vae
         controlNetModule
         controlNetWeight
+        t2tImageUrl
+        t2tDenoisingStrengthSize
         thumbnailUrl
         status
         completedAt
