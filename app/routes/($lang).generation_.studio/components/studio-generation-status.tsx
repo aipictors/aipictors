@@ -59,9 +59,17 @@ export function useStudioGenerationStatus(
   const [eventRequestedAt, setEventRequestedAt] = useState<number | null>(null)
   useEffect(() => {
     const onRequested = () => setEventRequestedAt(Date.now())
+    // 頼んだのにタスクが 1 つも作られなかったとき（コイン不足・エラー）は、待ち表示をすぐ消す
+    const onSent = (event: Event) => {
+      const detail = (event as CustomEvent<{ count?: number }>).detail
+      if (detail?.count === 0) setEventRequestedAt(null)
+    }
     window.addEventListener("generation:task-requested", onRequested)
-    return () =>
+    window.addEventListener("generation:task-sent", onSent)
+    return () => {
       window.removeEventListener("generation:task-requested", onRequested)
+      window.removeEventListener("generation:task-sent", onSent)
+    }
   }, [])
   const requestedAt = Math.max(requestedAtProp ?? 0, eventRequestedAt ?? 0) || null
 

@@ -31,11 +31,13 @@ const run = async (
     inProgress?: number
     maxTasksCount?: number
     imagesPerRequest?: number
+    failWith?: string
   } = {},
 ) => {
   const calls: { name: string; input: Record<string, unknown> }[] = []
   const fake =
     (name: string) => async (options: { variables: { input: unknown } }) => {
+      if (props.failWith) throw new Error(props.failWith)
       calls.push({
         name,
         input: options.variables.input as Record<string, unknown>,
@@ -161,5 +163,16 @@ describe("requestGenerationTasks", () => {
       maxTasksCount: 3,
     })
     expect(createdCount).toBe(0)
+  })
+
+  test("作成が失敗したら、作成数 0 の task-sent を出してから投げ直す（スタジオの生成中表示を戻すため）", async () => {
+    const events: string[] = []
+    const onEvent = (event: Event) => {
+      events.push(`${event.type}:${(event as CustomEvent).detail?.count ?? ""}`)
+    }
+    window.addEventListener("generation:task-sent", onEvent)
+    await expect(run({ failWith: "boom" })).rejects.toThrow("boom")
+    window.removeEventListener("generation:task-sent", onEvent)
+    expect(events).toEqual(["generation:task-sent:0"])
   })
 })

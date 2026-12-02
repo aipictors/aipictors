@@ -280,7 +280,15 @@ export const requestGenerationTasks = async (props: Props) => {
   // 生成ページを離れても終わりが分かるように、頼んだことを控える
   markGenerationRequested()
   logInfo({ source: "GenerationSubmit", message: "Requested task creations" })
-  const results = await Promise.all(promises)
+  const results = await Promise.all(promises).catch((error: unknown) => {
+    // 失敗したことを伝える（3D スタジオなどの「生成中」表示を戻すため）
+    dispatchGenerationEvent("generation:task-sent", {
+      key: requestKey,
+      count: 0,
+      nanoids: [],
+    })
+    throw error
+  })
   const createdCount = results.filter((result) => {
     return result !== undefined && !result.errors && result.data
   }).length
