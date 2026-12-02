@@ -1,4 +1,8 @@
 import { useLayoutEffect } from "react"
+import {
+  applyStudioPersistMask,
+  clearStaleStudioFaceFix,
+} from "~/routes/($lang).generation._index/utils/studio-persist-mask"
 import { GenerationConfigContext } from "~/routes/($lang).generation._index/contexts/generation-config-context"
 import {
   getLatestGenerationConfig,
@@ -28,6 +32,9 @@ export function GenerationConfigPersistent(props: Props) {
   // 子の useEffect（URL で指定したモデルの選択など）より先に購読しておく。
   // useEffect だと子の変更を取りこぼし、読み込み直し（Suspense など）で古い保存内容に戻っていた
   useLayoutEffect(() => {
+    try {
+      clearStaleStudioFaceFix(localStorage)
+    } catch (_error) {}
     let store: GenerationImageStore | null = null
     try {
       store = createIndexedDbGenerationImageStore()
@@ -40,7 +47,7 @@ export function GenerationConfigPersistent(props: Props) {
     })
     const persist = () => {
       // 容量超え（QuotaExceededError）で例外を投げると生成画面が止まるため、保存できなくても続ける
-      persister.persist(actor.getPersistedSnapshot())
+      persister.persist(applyStudioPersistMask(actor.getPersistedSnapshot()))
     }
     const subscription = actor.subscribe(persist)
 

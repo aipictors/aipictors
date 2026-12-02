@@ -11807,6 +11807,10 @@ msgstr "Closed"
 msgid "ボタンを押すと入力の画面に進みます。5〜10分ほどで終わります。"
 msgstr "The button opens a form. It takes about 5–10 minutes."
 
+#: app/routes/($lang).generation._index/components/scene-3d/scene-3d-button.tsx
+msgid "読み込みに失敗しました。通信を確認して、もう一度お試しください。"
+msgstr "Failed to load. Please check your connection and try again."
+
 #: app/routes/($lang).events._index/route.tsx
 #: app/routes/($lang).events.user-events._index/route.tsx
 msgid "ランキング条件"
@@ -20134,6 +20138,7 @@ msgctxt "meta"
 msgid "貢献者一覧"
 msgstr "Contributors List"
 
+#: app/routes/($lang).generation._index/components/scene-3d/scene-3d-button.tsx
 #: app/routes/($lang).ip._index/route.tsx
 msgid "再試行"
 msgstr "Retry"

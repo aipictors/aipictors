@@ -167,3 +167,13 @@ test("移動できたあとや、普通に開いたときは移動先を開き�
   t.click(t.anchor("https://example.com/"), { defaultPrevented: true })
   expect(t.storage.has("aipictors-pending-nav")).toBe(false)
 })
+
+test("読み込み失敗を呼び出し側で扱っている間（__aipictorsSoftChunk）はページを読み込み直さず、エラーも止めない", () => {
+  const s = setup()
+  s.win.__aipictorsSoftChunk = 1
+  expect(s.fire("vite:preloadError")).toBe(false)
+  expect(s.reloads()).toBe(0)
+  s.win.__aipictorsSoftChunk = 0
+  s.fire("vite:preloadError")
+  expect(s.reloads()).toBe(1)
+})

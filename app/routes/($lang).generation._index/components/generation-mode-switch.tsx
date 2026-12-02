@@ -69,6 +69,7 @@ export function GenerationModeSwitch(props: Props) {
       ) : (
         <Link
           to="/generation/studio"
+          prefetch="intent"
           className={cn(itemClass, idle)}
           data-testid="text-to-studio"
         >

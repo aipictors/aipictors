@@ -11801,6 +11801,10 @@ msgstr "结束"
 msgid "ボタンを押すと入力の画面に進みます。5〜10分ほどで終わります。"
 msgstr "点击按钮前往输入页面。大约需要 5 到 10 分钟。"
 
+#: app/routes/($lang).generation._index/components/scene-3d/scene-3d-button.tsx
+msgid "読み込みに失敗しました。通信を確認して、もう一度お試しください。"
+msgstr "加载失败。请检查网络连接后重试。"
+
 #: app/routes/($lang).events._index/route.tsx
 #: app/routes/($lang).events.user-events._index/route.tsx
 msgid "ランキング条件"
@@ -20128,6 +20132,7 @@ msgctxt "meta"
 msgid "貢献者一覧"
 msgstr "贡献者列表"
 
+#: app/routes/($lang).generation._index/components/scene-3d/scene-3d-button.tsx
 #: app/routes/($lang).ip._index/route.tsx
 msgid "再試行"
 msgstr "重试"

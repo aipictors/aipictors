@@ -1,6 +1,6 @@
 import { useLingui } from "@lingui/react/macro"
 import { BoxIcon, ChevronRightIcon, Rotate3dIcon } from "lucide-react"
-import { lazy, Suspense, useState } from "react"
+import { Component, lazy, type ReactNode, Suspense, useState } from "react"
 import { toast } from "sonner"
 import {
   Dialog,
@@ -24,14 +24,52 @@ import { setScene3dDepthGuide } from "~/routes/($lang).generation._index/utils/s
 import { replaceCharacterPrompt } from "~/routes/($lang).generation._index/utils/scene-3d-character"
 import { setScene3dRegions } from "~/routes/($lang).generation._index/utils/scene-3d-regions"
 import { replaceCameraAngleTags } from "~/routes/($lang).generation._index/utils/scene-3d-prompt"
+import { importWithoutReload } from "~/utils/import-without-reload"
 import type { Scene3dState } from "~/routes/($lang).generation._index/utils/scene-3d-state"
 
-const Scene3dEditor = lazy(
-  () =>
-    import(
-      "~/routes/($lang).generation._index/components/scene-3d/scene-3d-editor"
+const makeScene3dEditor = () =>
+  lazy(() =>
+    importWithoutReload(
+      () =>
+        import(
+          "~/routes/($lang).generation._index/components/scene-3d/scene-3d-editor"
+        ),
     ),
-)
+  )
+
+/** 読み込みに失敗したあと「再試行」で作り直す（lazy は失敗を覚えてしまうため） */
+let Scene3dEditor = makeScene3dEditor()
+
+/**
+ * 編集画面の JS が読めなかったとき、ページ全体を読み込み直さず、ここで再試行を出す
+ */
+class Scene3dLoadBoundary extends Component<
+  { children: ReactNode; message: string; retryLabel: string },
+  { failed: boolean }
+> {
+  state = { failed: false }
+  static getDerivedStateFromError() {
+    return { failed: true }
+  }
+  render() {
+    if (!this.state.failed) return this.props.children
+    return (
+      <div className="flex flex-col items-center gap-3 rounded-lg bg-muted p-6 text-sm">
+        <p>{this.props.message}</p>
+        <button
+          type="button"
+          className="rounded-md border bg-background px-3 py-1.5 font-medium"
+          onClick={() => {
+            Scene3dEditor = makeScene3dEditor()
+            this.setState({ failed: false })
+          }}
+        >
+          {this.props.retryLabel}
+        </button>
+      </div>
+    )
+  }
+}
 
 /** 閉じても、同じページにいるあいだは続きから作れるように */
 let savedState: Scene3dState | null = null
@@ -105,6 +143,7 @@ export function Scene3dButton(props: Props) {
           </button>
           <Link
             to="/generation/studio"
+            prefetch="intent"
             className="flex items-center justify-end gap-1 px-1 font-medium text-violet-600 text-xs underline-offset-2 hover:underline dark:text-violet-300"
           >
             <BoxIcon className="size-3.5" />
@@ -136,125 +175,132 @@ export function Scene3dButton(props: Props) {
             </DialogDescription>
           </DialogHeader>
           {isOpen && (
-            <Suspense
-              fallback={
-                <div className="h-64 animate-pulse rounded-lg bg-muted" />
-              }
+            <Scene3dLoadBoundary
+              message={t`読み込みに失敗しました。通信を確認して、もう一度お試しください。`}
+              retryLabel={t`再試行`}
             >
-              <Scene3dEditor
-                initialState={savedState}
-                width={size.width}
-                height={size.height}
-                isControlNetAvailable={props.isControlNetAvailable}
-                isBreakSupported={breakSupportedModelTypes.includes(
-                  context.config.modelType,
-                )}
-                isCompositeAvailable={isCompositeAvailable}
-                depthStyle={findScene3dDepthStyle(context.config.modelType)}
-                onCancel={() => setIsOpen(false)}
-                onApply={(result) => {
-                  savedState = result.state
-                  setScene3dRegions(result.characterRegions)
-                  setScene3dDepthGuide(
-                    result.output === "pose" &&
+              <Suspense
+                fallback={
+                  <div className="h-64 animate-pulse rounded-lg bg-muted" />
+                }
+              >
+                <Scene3dEditor
+                  initialState={savedState}
+                  width={size.width}
+                  height={size.height}
+                  isControlNetAvailable={props.isControlNetAvailable}
+                  isBreakSupported={breakSupportedModelTypes.includes(
+                    context.config.modelType,
+                  )}
+                  isCompositeAvailable={isCompositeAvailable}
+                  depthStyle={findScene3dDepthStyle(context.config.modelType)}
+                  onCancel={() => setIsOpen(false)}
+                  onApply={(result) => {
+                    savedState = result.state
+                    setScene3dRegions(result.characterRegions)
+                    setScene3dDepthGuide(
+                      result.output === "pose" &&
+                        result.imageDataUrl !== null &&
+                        result.depthGuideImageDataUrl !== null
+                        ? {
+                            poseImageDataUrl: result.imageDataUrl,
+                            depthImageDataUrl: result.depthGuideImageDataUrl,
+                          }
+                        : null,
+                    )
+                    if (
                       result.imageDataUrl !== null &&
-                      result.depthGuideImageDataUrl !== null
-                      ? {
-                          poseImageDataUrl: result.imageDataUrl,
-                          depthImageDataUrl: result.depthGuideImageDataUrl,
-                        }
-                      : null,
-                  )
-                  if (
-                    result.imageDataUrl !== null &&
-                    result.output !== "angle"
-                  ) {
-                    if (result.composite === null) {
-                      props.onBeforeApplyControlNet()
+                      result.output !== "angle"
+                    ) {
+                      if (result.composite === null) {
+                        props.onBeforeApplyControlNet()
+                      }
+                      context.changeControlNetModuleAndModelAndImage(
+                        findControlNet3dModelName(
+                          result.output,
+                          context.config.modelType,
+                        ),
+                        controlNetModuleWithoutPreprocess,
+                        result.imageDataUrl,
+                        null,
+                        findControlNet3dWeight(
+                          result.output,
+                          context.config.modelType,
+                          result.weight,
+                        ),
+                        findControlNet3dGuidanceEnd(
+                          result.output,
+                          context.config.modelType,
+                        ),
+                      )
+                    } else if (result.composite !== null) {
+                      // アングルだけで合成するときは、前の 3D の骨格・奥行きを残さない
+                      context.changeControlNetModuleAndModelAndImage(
+                        null,
+                        null,
+                        null,
+                        null,
+                        null,
+                      )
+                      context.changeControlNetEnabled(false)
                     }
-                    context.changeControlNetModuleAndModelAndImage(
-                      findControlNet3dModelName(
-                        result.output,
-                        context.config.modelType,
-                      ),
-                      controlNetModuleWithoutPreprocess,
-                      result.imageDataUrl,
-                      null,
-                      findControlNet3dWeight(
-                        result.output,
-                        context.config.modelType,
-                        result.weight,
-                      ),
-                      findControlNet3dGuidanceEnd(
-                        result.output,
-                        context.config.modelType,
-                      ),
+                    if (result.composite !== null) {
+                      context.changeI2iImageBase64(
+                        result.composite.imageDataUrl,
+                      )
+                      context.changeI2iDenoisingStrengthSize(
+                        result.composite.strength,
+                      )
+                      props.onApplyComposite()
+                    }
+                    if (
+                      result.angleTags !== null ||
+                      result.characterPrompt !== "" ||
+                      savedCharacterPrompt !== null
+                    ) {
+                      // 前に足したキャラを外してからアングルを入れ替え、キャラを最後に足す
+                      // （BREAK の後ろにアングルが入ると、最後の人形だけのものになるため）
+                      const withoutCharacter = replaceCharacterPrompt({
+                        prompt: context.config.promptText,
+                        previous: savedCharacterPrompt,
+                        next: "",
+                      })
+                      const withAngle =
+                        result.angleTags !== null
+                          ? replaceCameraAngleTags(
+                              withoutCharacter,
+                              result.angleTags,
+                            )
+                          : withoutCharacter
+                      context.updatePrompt(
+                        replaceCharacterPrompt({
+                          prompt: withAngle,
+                          previous: null,
+                          next: result.characterPrompt,
+                        }),
+                      )
+                      savedCharacterPrompt =
+                        result.characterPrompt === ""
+                          ? null
+                          : result.characterPrompt
+                    }
+                    setIsOpen(false)
+                    toast(
+                      result.composite !== null
+                        ? t`背景の絵と人形を合成した画像を「画像から生成」に設定しました`
+                        : result.output === "angle"
+                          ? t`アングルの言葉をプロンプトに足しました`
+                          : t`3D の構図を ControlNet に設定しました`,
+                      result.characterPrompt !== ""
+                        ? {
+                            description: t`人形のキャラ・背景もプロンプトに足しました`,
+                          }
+                        : undefined,
                     )
-                  } else if (result.composite !== null) {
-                    // アングルだけで合成するときは、前の 3D の骨格・奥行きを残さない
-                    context.changeControlNetModuleAndModelAndImage(
-                      null,
-                      null,
-                      null,
-                      null,
-                      null,
-                    )
-                    context.changeControlNetEnabled(false)
-                  }
-                  if (result.composite !== null) {
-                    context.changeI2iImageBase64(result.composite.imageDataUrl)
-                    context.changeI2iDenoisingStrengthSize(
-                      result.composite.strength,
-                    )
-                    props.onApplyComposite()
-                  }
-                  if (
-                    result.angleTags !== null ||
-                    result.characterPrompt !== "" ||
-                    savedCharacterPrompt !== null
-                  ) {
-                    // 前に足したキャラを外してからアングルを入れ替え、キャラを最後に足す
-                    // （BREAK の後ろにアングルが入ると、最後の人形だけのものになるため）
-                    const withoutCharacter = replaceCharacterPrompt({
-                      prompt: context.config.promptText,
-                      previous: savedCharacterPrompt,
-                      next: "",
-                    })
-                    const withAngle =
-                      result.angleTags !== null
-                        ? replaceCameraAngleTags(
-                            withoutCharacter,
-                            result.angleTags,
-                          )
-                        : withoutCharacter
-                    context.updatePrompt(
-                      replaceCharacterPrompt({
-                        prompt: withAngle,
-                        previous: null,
-                        next: result.characterPrompt,
-                      }),
-                    )
-                    savedCharacterPrompt =
-                      result.characterPrompt === ""
-                        ? null
-                        : result.characterPrompt
-                  }
-                  setIsOpen(false)
-                  toast(
-                    result.composite !== null
-                      ? t`背景の絵と人形を合成した画像を「画像から生成」に設定しました`
-                      : result.output === "angle"
-                        ? t`アングルの言葉をプロンプトに足しました`
-                        : t`3D の構図を ControlNet に設定しました`,
-                    result.characterPrompt !== ""
-                      ? {
-                          description: t`人形のキャラ・背景もプロンプトに足しました`,
-                        }
-                      : undefined,
-                  )
-                }}
-              />
-            </Suspense>
+                  }}
+                />
+              </Suspense>
+            </Scene3dLoadBoundary>
           )}
         </DialogContent>
       </Dialog>

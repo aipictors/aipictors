@@ -19,12 +19,14 @@ export const CHUNK_RELOAD_SCRIPT =
   "addEventListener('click',function(e){if(e.button!==0||e.metaKey||e.ctrlKey||e.shiftKey||e.altKey)return;var a=e.target&&e.target.closest&&e.target.closest('a[href]');if(!a||a.hasAttribute('download')||(a.target&&a.target!=='_self'))return;try{var u=new URL(a.href,location.href),same=u.origin===location.origin&&u.pathname===location.pathname&&u.search===location.search;if(u.protocol!=='http:'&&u.protocol!=='https:')return;if(same&&u.hash)return}catch(_){return}" +
   "if(e.defaultPrevented){if(!same&&u.origin===location.origin)try{sessionStorage.setItem(N,JSON.stringify({to:u.href,from:location.href,at:Date.now()}))}catch(_){}return}leave(true)});" +
   "addEventListener('pageshow',function(){leave(false)});" +
-  "addEventListener('vite:preloadError',function(e){try{if(window.__aipictorsLeaving){e.preventDefault();return}if(sessionStorage.getItem(K))return;sessionStorage.setItem(K,'1');e.preventDefault();location.reload()}catch(_){}});" +
+  "addEventListener('vite:preloadError',function(e){try{if(window.__aipictorsSoftChunk>0)return;if(window.__aipictorsLeaving){e.preventDefault();return}if(sessionStorage.getItem(K))return;sessionStorage.setItem(K,'1');e.preventDefault();location.reload()}catch(_){}});" +
   "addEventListener('load',function(){setTimeout(function(){try{sessionStorage.removeItem(K)}catch(_){}},10000)})})()"
 
 declare global {
   interface Window {
     /** リンクで別のページへ移動を始めたところ（CHUNK_RELOAD_SCRIPT） */
     __aipictorsLeaving?: boolean
+    /** 読み込み失敗を呼び出し側で扱っている間（importWithoutReload）。このときはページを読み込み直さない */
+    __aipictorsSoftChunk?: number
   }
 }

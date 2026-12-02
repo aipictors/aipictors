@@ -1,4 +1,10 @@
 import { shouldOpenGenerationHistoryNow } from "~/hooks/use-generation-done"
+import { importWithoutReload } from "~/utils/import-without-reload"
+import {
+  pickStudioPersistMask,
+  setStudioPersistMask,
+  studioFaceFixMarkerKey,
+} from "~/routes/($lang).generation._index/utils/studio-persist-mask"
 import type { MessageDescriptor } from "@lingui/core"
 import { useLingui } from "@lingui/react/macro"
 import { Loader2Icon, XIcon } from "lucide-react"
@@ -682,8 +688,11 @@ function StudioWorkspace() {
 
   useEffect(() => {
     let isCancelled = false
-    import(
-      "~/routes/($lang).generation_.studio/components/studio-engine.client"
+    importWithoutReload(
+      () =>
+        import(
+          "~/routes/($lang).generation_.studio/components/studio-engine.client"
+        ),
     )
       .then((module) => {
         if (isCancelled || containerRef.current === null) return
@@ -1485,6 +1494,13 @@ function StudioWorkspace() {
     })
     if (configBackupRef.current === null) {
       configBackupRef.current = takeStudioConfigBackup(context.config)
+      // スタジオが書き換える ControlNet・画像から生成・サイズは、テキスト版の保存データに残さない
+      setStudioPersistMask({
+        ...pickStudioPersistMask(context.config),
+        ...pickStudioPersistMask(
+          findStudioRestoreTarget(configBackupRef.current),
+        ),
+      })
     }
     // 人物の顔が小さいので、コインが増えない範囲で大きく描かせ、顔の自動修正も入れる（離れるときに戻す）
     const sharpSizeType = findStudioSharpSizeType({
@@ -1498,7 +1514,11 @@ function StudioWorkspace() {
       context.updateSizeType(sharpSizeType)
     }
     if (canUseStudioFaceFix(context.config.modelType) && !faceFix) {
-      if (faceFixBackupRef.current === null) faceFixBackupRef.current = faceFix
+      if (faceFixBackupRef.current === null) {
+        faceFixBackupRef.current = faceFix
+        // 離れ方によっては戻せないので、次に生成画面を開いたときに戻せるよう印を置く
+        localStorage.setItem(studioFaceFixMarkerKey, "1")
+      }
       setFaceFix(true)
     }
     // 描画（線・写真）を生成に使う: 画像から生成（元画像）か、線の ControlNet か
@@ -1670,6 +1690,8 @@ function StudioWorkspace() {
       }
       if (faceFixBackupRef.current === false) setFaceFixRef.current(false)
       faceFixBackupRef.current = null
+      localStorage.removeItem(studioFaceFixMarkerKey)
+      setStudioPersistMask(null)
       sharpSizeTypeRef.current = null
       localStorage.removeItem(addedPromptKey)
     }

@@ -1,4 +1,5 @@
 import type { MessageDescriptor } from "@lingui/core"
+import { importWithoutReload } from "~/utils/import-without-reload"
 import { msg } from "@lingui/core/macro"
 import { useLingui } from "@lingui/react/macro"
 import {
@@ -266,8 +267,11 @@ export default function Scene3dEditor(props: Props) {
     let isCancelled = false
     const container = containerRef.current
     if (container === null) return
-    import(
-      "~/routes/($lang).generation._index/components/scene-3d/scene-3d-engine.client"
+    importWithoutReload(
+      () =>
+        import(
+          "~/routes/($lang).generation._index/components/scene-3d/scene-3d-engine.client"
+        ),
     )
       .then(({ createSceneEngine }) => {
         if (isCancelled) return
