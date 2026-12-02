@@ -12,7 +12,7 @@ import {
 } from "lucide-react"
 import { useState } from "react"
 import { toast } from "sonner"
-import { GenerationStyleGalleryButton } from "~/routes/($lang).generation._index/components/config-view/generation-style-gallery-dialog"
+import { GenerationStyleStrip } from "~/routes/($lang).generation._index/components/config-view/generation-style-gallery-dialog"
 import { CoinIcon } from "~/components/coin-icon"
 import { officialBaseModel } from "~/components/model-library/model-library-utils"
 import {
@@ -180,7 +180,7 @@ function GenreButtons() {
 
   return (
     <div className="space-y-2">
-      <div className="grid grid-cols-2 gap-2">
+      <div className="grid grid-cols-2 gap-1.5">
         {genres.map((genre) => {
           const model = findRepresentativeModel(genre, context.imageModels)
           if (!model) return null
@@ -197,27 +197,27 @@ function GenreButtons() {
               aria-pressed={isSelected}
               title={t`${label}: ${genreHints[genre]}`}
               className={cn(
-                "group relative overflow-hidden rounded-lg border text-left transition-colors",
+                "flex h-12 items-center gap-2 overflow-hidden rounded-lg border bg-background p-1 pr-2 text-left transition-colors",
                 isSelected
-                  ? "border-foreground ring-1 ring-foreground"
+                  ? "border-purple-500 ring-1 ring-purple-500"
                   : "hover:border-foreground/50",
               )}
             >
-              <span className="block aspect-[16/9] w-full bg-muted">
+              <span className="size-10 shrink-0 overflow-hidden rounded-md bg-muted">
                 {model.thumbnailImageURL && (
                   <img
-                    src={toResizedImageUrl(model.thumbnailImageURL, 240)}
+                    src={toResizedImageUrl(model.thumbnailImageURL, 96)}
                     alt=""
                     className="size-full object-cover"
                     draggable={false}
                   />
                 )}
               </span>
-              <span className="block bg-background px-2 py-1">
-                <span className="block font-semibold text-sm leading-5">
+              <span className="min-w-0">
+                <span className="block truncate font-semibold text-sm leading-4">
                   {label}
                 </span>
-                <span className="block truncate text-[11px] text-muted-foreground leading-4">
+                <span className="block truncate text-[10px] text-muted-foreground leading-3.5">
                   {genreHints[genre]}
                 </span>
               </span>
@@ -354,7 +354,7 @@ export function GenerationModelSection(props: Props) {
       </ConfigSectionHeader>
 
       <GenreButtons />
-      <GenerationStyleGalleryButton />
+      <GenerationStyleStrip />
 
       {/* 選択中のモデル */}
       <div className="flex items-center gap-3 rounded-lg border bg-background p-2">
