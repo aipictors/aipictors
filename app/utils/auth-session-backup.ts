@@ -150,6 +150,35 @@ export const restoreAuthBackup = async (backup: AuthBackup, apiKey: string) => {
 }
 
 /**
+ * 控えを書き戻している間（ユーザーが一時的に消えている間）に送る API のリクエストは、
+ * 戻るのを待ってからトークンを付ける（待たないと未ログインとして送られ、生成などが失敗する）
+ */
+let pendingRestore: { promise: Promise<void>; resolve: () => void } | null =
+  null
+
+export const beginAuthRestoreWait = () => {
+  if (pendingRestore !== null) return
+  let resolve = () => {}
+  const promise = new Promise<void>((r) => {
+    resolve = r
+  })
+  pendingRestore = { promise, resolve }
+}
+
+export const endAuthRestoreWait = () => {
+  pendingRestore?.resolve()
+  pendingRestore = null
+}
+
+export const waitForAuthRestore = (timeoutMs = 7000) => {
+  if (pendingRestore === null) return Promise.resolve()
+  return Promise.race([
+    pendingRestore.promise,
+    new Promise<void>((r) => setTimeout(r, timeoutMs)),
+  ])
+}
+
+/**
  * 自分でログアウトする。先に控えを消すので、ほかのタブも元に戻そうとしない
  */
 export const logoutFirebase = async () => {

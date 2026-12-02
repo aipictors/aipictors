@@ -10,8 +10,10 @@ import { startTransition, useEffect, useState } from "react"
 import { config } from "~/config"
 import { AuthContext } from "~/contexts/auth-context"
 import {
+  beginAuthRestoreWait,
   clearAuthBackup,
   clearAuthRestoreAttempt,
+  endAuthRestoreWait,
   markAuthRestoreAttempt,
   readAuthBackup,
   readAuthRestoreAttempt,
@@ -68,6 +70,10 @@ export function AuthContextProvider(props: Props): React.ReactNode {
 
     // 今トークンを取得している対象のユーザー（ログアウトや別ユーザーに切り替わったら古い結果は捨てる）
     let activeUser: User | null = null
+    // ログイン中として画面に出しているユーザーの uid。
+    // 同じユーザーが消えて戻るまで（控えの書き戻し中）は、読み込み中に戻さずこの表示を続ける。
+    // 読み込み中に戻すと生成の履歴が消え、生成ボタンがログイン時のように回って見えていた
+    let shownUid: string | null = null
     let hasClaims = false
     let isFetching = false
     let retryCount = 0
@@ -131,6 +137,7 @@ export function AuthContextProvider(props: Props): React.ReactNode {
         .then((tokenResult) => {
           if (activeUser !== user) return
           hasClaims = true
+          shownUid = user.uid
           retryCount = 0
           clearTimers()
           // トークンを取れた＝ログインは有効。次に消えたときもまた元に戻せるようにする
@@ -191,6 +198,7 @@ export function AuthContextProvider(props: Props): React.ReactNode {
       hasClaims = false
       isFetching = false
       retryCount = 0
+      if (user !== null) endAuthRestoreWait()
 
       debugLog.auth("AuthStateChanged:", {
         hasUser: !!user,
@@ -213,14 +221,21 @@ export function AuthContextProvider(props: Props): React.ReactNode {
             uid: backup.uid,
           })
           markAuthRestoreAttempt(backup.uid)
-          startTransition(() => {
-            setCurrentUser(null)
-            setClaims(null)
-            setLoadingState(true)
-          })
+          beginAuthRestoreWait()
+          // 表示中のユーザーを戻しているときは、ログイン中の表示のまま待つ
+          if (shownUid !== backup.uid) {
+            shownUid = null
+            startTransition(() => {
+              setCurrentUser(null)
+              setClaims(null)
+              setLoadingState(true)
+            })
+          }
           restoreTimer = setTimeout(() => {
             restoreTimer = null
+            endAuthRestoreWait()
             if (activeUser !== null) return
+            shownUid = null
             clearAuthBackup()
             clearHeaderUserSnapshot()
             startTransition(() => {
@@ -239,12 +254,23 @@ export function AuthContextProvider(props: Props): React.ReactNode {
 
       // 未ログイン表示にするのは、実際にログアウトしている（user が null）ときだけ
       if (user === null) {
+        endAuthRestoreWait()
+        shownUid = null
         startTransition(() => {
           setCurrentUser(null)
           setClaims(null)
           setLoadingState(false)
         })
         debugLog.auth("User logged out - state cleared")
+        return
+      }
+
+      // 表示中と同じユーザーが戻ってきたとき（控えの書き戻し）は、表示を変えずに裏で取り直す
+      if (shownUid === user.uid) {
+        startTransition(() => {
+          setCurrentUser(user)
+        })
+        fetchClaims(user)
         return
       }
 
@@ -270,6 +296,7 @@ export function AuthContextProvider(props: Props): React.ReactNode {
       // Firebase user だけでは API 認証に必要な ID token の有効性を保証できない。
       // logged-in 状態は getIdTokenResult が成功した後にだけ公開する。
       // 取得中は未ログインではなく読み込み中として扱う（ログインボタンを出さない）。
+      shownUid = null
       startTransition(() => {
         setCurrentUser(user)
         setClaims(null)
@@ -287,6 +314,7 @@ export function AuthContextProvider(props: Props): React.ReactNode {
           hasCachedClaims: cachedClaims !== null,
         })
         if (cachedClaims === null) return
+        shownUid = user.uid
         startTransition(() => {
           setClaims(cachedClaims)
           setLoadingState(false)
@@ -307,6 +335,7 @@ export function AuthContextProvider(props: Props): React.ReactNode {
     return () => {
       clearTimeout(initialAuthTimeout)
       clearTimers()
+      endAuthRestoreWait()
       activeUser = null
       window.removeEventListener("online", retryNow)
       document.removeEventListener("visibilitychange", retryNow)

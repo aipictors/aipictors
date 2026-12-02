@@ -37,6 +37,7 @@ import {
   evictViewerFilteredLists,
   isViewerFilterMutation,
 } from "~/lib/viewer-filter-cache"
+import { waitForAuthRestore } from "~/utils/auth-session-backup"
 
 const singleHttpLink = createHttpLink({
   // 計測用: 問い合わせ名を URL に付ける（API の Workers Logs で問い合わせごとの CPU を集計する。
@@ -80,6 +81,9 @@ const contextSetter: ContextSetter = async (operation, context) => {
       headers: { ...context.headers, platform: "web" },
     }
   }
+
+  // ログインの控えを書き戻している途中なら、戻るのを待ってからトークンを付ける
+  if (getAuth().currentUser === null) await waitForAuthRestore()
 
   const currentUser = getAuth().currentUser
   if (!currentUser) {
