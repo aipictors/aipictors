@@ -28471,6 +28471,10 @@ msgstr "No (back to all ages)"
 msgid "使用する"
 msgstr "Use"
 
+#: app/routes/($lang).generation._index/components/config-view/generation-config-transparent-background.tsx
+msgid "同じ Seed で作った背景の透過の見本"
+msgstr "Example of a transparent background generated with the same Seed"
+
 #: app/routes/($lang)._main.new.image/components/text-editor-uploader-dialog.tsx
 msgid "下に出た画像を押すと、カーソルの位置に入ります。「まとめて本文に入れる」で上げた順に全部入ります"
 msgstr "Click an uploaded image to insert it at the cursor, or insert all of them in order"

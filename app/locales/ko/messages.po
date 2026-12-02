@@ -28465,6 +28465,10 @@ msgstr "아니요(전체 이용가로 돌아가기)"
 msgid "使用する"
 msgstr "사용"
 
+#: app/routes/($lang).generation._index/components/config-view/generation-config-transparent-background.tsx
+msgid "同じ Seed で作った背景の透過の見本"
+msgstr "동일한 Seed로 생성한 투명 배경 샘플"
+
 #: app/routes/($lang)._main.new.image/components/text-editor-uploader-dialog.tsx
 msgid "下に出た画像を押すと、カーソルの位置に入ります。「まとめて本文に入れる」で上げた順に全部入ります"
 msgstr "아래에 표시된 이미지를 누르면 커서 위치에 삽입돼요. ‘모두 삽입’을 누르면 업로드한 순서대로 전부 들어가요"

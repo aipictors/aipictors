@@ -28467,6 +28467,10 @@ msgstr "Không (quay lại mọi lứa tuổi)"
 msgid "使用する"
 msgstr "Sử dụng"
 
+#: app/routes/($lang).generation._index/components/config-view/generation-config-transparent-background.tsx
+msgid "同じ Seed で作った背景の透過の見本"
+msgstr "Ví dụ về nền trong suốt được tạo với cùng Seed"
+
 #: app/routes/($lang)._main.new.image/components/text-editor-uploader-dialog.tsx
 msgid "下に出た画像を押すと、カーソルの位置に入ります。「まとめて本文に入れる」で上げた順に全部入ります"
 msgstr "Nhấn vào hình ảnh bên dưới để chèn vào vị trí con trỏ, hoặc chọn \"Chèn tất cả vào bài\" để chèn theo thứ tự tải lên"

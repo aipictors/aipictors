@@ -28465,6 +28465,10 @@ msgstr "नहीं (सभी उम्र पर वापस जाएँ)"
 msgid "使用する"
 msgstr "इस्तेमाल करें"
 
+#: app/routes/($lang).generation._index/components/config-view/generation-config-transparent-background.tsx
+msgid "同じ Seed で作った背景の透過の見本"
+msgstr "समान सीड (Seed) के साथ बनाई गई पारदर्शी पृष्ठभूमि का उदाहरण"
+
 #: app/routes/($lang)._main.new.image/components/text-editor-uploader-dialog.tsx
 msgid "下に出た画像を押すと、カーソルの位置に入ります。「まとめて本文に入れる」で上げた順に全部入ります"
 msgstr "अपलोड की गई इमेज पर क्लिक करके उसे कर्सर की जगह डालें, या सभी को क्रम से डालें"

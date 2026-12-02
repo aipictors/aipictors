@@ -65,6 +65,13 @@ export function GenerationConfigTransparentBackground(props: Props) {
       <GenerationOptionExplanation
         className="mt-3"
         text={t`生成した画像から人物や物だけを切り抜いて、背景が透明な PNG にします。背景が抜けやすいよう「simple background, white background」を自動で足します。履歴では市松模様の上に表示されます。`}
+        example={{
+          offImageUrl:
+            "https://assets.aipictors.com/generation-options/transparent-off.webp",
+          onImageUrl:
+            "https://assets.aipictors.com/generation-options/transparent-on.webp",
+          alt: t`同じ Seed で作った背景の透過の見本`,
+        }}
         coin={t`コインは変わりません`}
         time={t`少し時間がかかります`}
       />
