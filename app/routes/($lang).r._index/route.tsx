@@ -697,6 +697,19 @@ export default function SensitiveHomeIndexPage() {
                   />
                   {/* 絵柄で出会う作家（R18 の作品で集計。ログイン中は好みに近い・まだフォローしていない作家） */}
                   <HomeStyleCreatorsSection isSensitive />
+                  {/* 新規クリエイターとその初投稿作品。新規クリエイターは PC では右カラムの新規コメントの上に出すので、ここはスマホだけ */}
+                  <HomeNewCreators
+                    className="md:hidden"
+                    users={data.newPostedUsers}
+                    isSensitive
+                  />
+                  <HomeWorksShelf
+                    title={t`新規クリエイターの初投稿作品`}
+                    description={t`はじめて投稿した人の作品です。いいねで応援しよう`}
+                    link="/r?tab=new&view=new-user"
+                    works={data.newUserWorksShelf}
+                    isSensitive
+                  />
                   {data.rankingWorks.length > 0 && (
                     <HomeWorksShelf
                       title={t`デイリーランキング（${data.rankingDateText.slice(5)}）`}
@@ -729,19 +742,6 @@ export default function SensitiveHomeIndexPage() {
                   {/* 作品以外の入口（モデル・人気のクリエイター） */}
                   <HomeModelLinks isSensitive />
                   <HomeTopCreators creators={data.topCreators} isSensitive />
-                  {/* 新規クリエイターとその初投稿作品。新規クリエイターは PC では右カラムの新規コメントの上に出すので、ここはスマホだけ */}
-                  <HomeNewCreators
-                    className="md:hidden"
-                    users={data.newPostedUsers}
-                    isSensitive
-                  />
-                  <HomeWorksShelf
-                    title={t`新規クリエイターの初投稿作品`}
-                    description={t`はじめて投稿した人の作品です。いいねで応援しよう`}
-                    link="/r?tab=new&view=new-user"
-                    works={data.newUserWorksShelf}
-                    isSensitive
-                  />
                   <div className="space-y-3">
                     {data.dailyTheme && (
                       // 参加数と先頭の作品は全年齢を含むので出さない

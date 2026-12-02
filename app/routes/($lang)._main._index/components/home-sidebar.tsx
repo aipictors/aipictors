@@ -84,6 +84,12 @@ export function HomeSidebar(
             <Skeleton className="h-16 w-full" />
           </div>
         )}
+        <HomeNewCreators
+          className="hidden md:block"
+          users={sidebarNewPostedUsers}
+          isSensitive={props.isSensitive}
+          variant="sidebar"
+        />
         {(props.recommendedTags?.length ?? 0) > 0 && (
           <section className="hidden space-y-2 md:block">
             <h2 className="font-bold text-sm">{tl`人気タグ`}</h2>
@@ -107,12 +113,6 @@ export function HomeSidebar(
             </div>
           </section>
         )}
-        <HomeNewCreators
-          className="hidden md:block"
-          users={sidebarNewPostedUsers}
-          isSensitive={props.isSensitive}
-          variant="sidebar"
-        />
         {sidebarNewComments.length > 0 && (
           <div className="hidden md:block">
             <HomeNewCommentsSection

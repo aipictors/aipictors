@@ -149,6 +149,19 @@ export function HomeFeedTabContent(
           <ShelfTracker name="home_for_you">
             <HomeForYouShelf pool={forYouPool} />
           </ShelfTracker>
+          {/* 新規クリエイターとその初投稿作品。新規クリエイターは PC では右カラムの新規コメントの上に出すので、ここはスマホだけ */}
+          <HomeNewCreators
+            className="md:hidden"
+            users={sidebar.sidebarNewPostedUsers}
+          />
+          <ShelfTracker name="home_new_user">
+            <HomeWorksShelf
+              title={t`新規クリエイターの初投稿作品`}
+              description={t`はじめて投稿した人の作品です。いいねで応援しよう`}
+              link="/new-works?view=new-user"
+              works={data.newUserWorksShelf ?? []}
+            />
+          </ShelfTracker>
           {/* デイリーランキング（上位 12 件） */}
           {data.rankingWorks.length > 0 && (
             <ShelfTracker name="home_ranking">
@@ -184,19 +197,6 @@ export function HomeFeedTabContent(
           <HomeModelLinks />
           <ShelfTracker name="home_top_creators">
             <HomeTopCreators creators={data.topCreators ?? []} />
-          </ShelfTracker>
-          {/* 新規クリエイターとその初投稿作品。新規クリエイターは PC では右カラムの新規コメントの上に出すので、ここはスマホだけ */}
-          <HomeNewCreators
-            className="md:hidden"
-            users={sidebar.sidebarNewPostedUsers}
-          />
-          <ShelfTracker name="home_new_user">
-            <HomeWorksShelf
-              title={t`新規クリエイターの初投稿作品`}
-              description={t`はじめて投稿した人の作品です。いいねで応援しよう`}
-              link="/new-works?view=new-user"
-              works={data.newUserWorksShelf ?? []}
-            />
           </ShelfTracker>
           {/* 今日のお題への参加・ランキング・プランの案内 */}
           <div className="space-y-3">
