@@ -14,6 +14,7 @@ const base: StudioConfigBackup = {
   controlNetGuidanceEnd: null,
   controlNetEnabled: null,
   i2iImageBase64: "",
+  i2iDenoisingStrengthSize: 0.55,
   promptText: "1girl",
   sizeType: "SD3_832_1216",
 }

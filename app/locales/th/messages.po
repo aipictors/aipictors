@@ -4994,6 +4994,10 @@ msgctxt "meta"
 msgid "Discord の名前の横に実績やレベルを表示できます"
 msgstr "แสดงความสำเร็จและเลเวลข้างชื่อ Discord ของคุณได้"
 
+#: app/routes/($lang).generation_.studio/components/studio-layer-detail.tsx
+msgid "描画の影響の強さ"
+msgstr "ระดับอิทธิพลในการวาด"
+
 #: app/routes/($lang)._main.pictor-chan.license/route.tsx
 msgid "Aipictors株式会社"
 msgstr "Aipictors Inc."
@@ -7770,6 +7774,10 @@ msgstr "สร้างใหม่"
 msgid "いいねやコメントで交流しよう"
 msgstr "พูดคุยและทักทายผ่านการถูกใจและความคิดเห็น"
 
+#: app/routes/($lang).generation_.studio/components/studio-page.tsx
+msgid "描いた線・写真: 線の形だけ反映"
+msgstr "เส้นที่วาด/รูปภาพ: สะท้อนแค่รูปทรงของเส้น"
+
 #: app/routes/($lang)._main.pictor-chan.run._index/components/pictor-run-landing.tsx
 msgid "ぴくたーちゃんのプロフィール・3D モデル・イラスト用の素材はこちら"
 msgstr "ดูโปรไฟล์ โมเดล 3D และข้อมูลสำหรับวาดภาพ Pictor-chan ได้ที่นี่"
@@ -8420,6 +8428,10 @@ msgstr "ภายนอกอาคาร Osaka Ekimae Daini Building"
 msgid "握る ⇔ 開く"
 msgstr "กำ ⇔ แบ"
 
+#: app/routes/($lang).generation_.studio/components/studio-page.tsx
+msgid "このモデルでは、描いた線・写真を生成に反映できません（画像から生成か ControlNet を使えるモデルを選んでください）"
+msgstr "โมเดลนี้ไม่สามารถนำเส้นที่วาดหรือรูปภาพไปใช้ในการสร้างได้ (โปรดเลือกโมเดลที่รองรับการสร้างจากรูปภาพหรือ ControlNet)"
+
 #: app/routes/($lang)._main._index/components/home-discovery-links.tsx
 msgid "はじめて作品を投稿した人たち"
 msgstr "ผู้ที่โพสต์ผลงานครั้งแรก"
@@ -8763,6 +8775,10 @@ msgctxt "meta"
 msgid "いいね"
 msgstr "ถูกใจ"
 
+#: app/routes/($lang).generation_.studio/components/studio-layer-detail.tsx
+msgid "弱い"
+msgstr "อ่อน"
+
 #: app/routes/($lang).generation._index/components/prompt-view/generation-mobile-prompt-card.tsx
 #: app/routes/($lang).generation._index/components/prompt-view/generation-prompt-composer.tsx
 #: app/routes/($lang).generation._index/components/prompt-view/generation-prompt-view.tsx
@@ -8889,6 +8905,10 @@ msgstr "X (เดิมคือ Twitter)"
 #: app/routes/($lang).settings.followed.tags/components/followed-tag-editor.tsx
 msgid "タグを探す"
 msgstr "ค้นหาแท็ก"
+
+#: app/routes/($lang).generation_.studio/components/studio-layer-detail.tsx
+msgid "描画は生成する画像の枠に重ねて描きます。プランにより、写真・線を元にした生成（ライト以上）か、線の形だけの反映になります"
+msgstr "การวาดจะทับซ้อนอยู่บนกรอบของรูปภาพที่จะสร้าง ขึ้นอยู่กับแพ็กเกจของคุณ คุณจะสามารถใช้การสร้างจากรูปภาพหรือเส้น (Lite ขึ้นไป) หรือสะท้อนแค่รูปทรงของเส้นได้"
 
 #: app/routes/($lang).generation_.studio/utils/studio-pair-poses.ts
 msgid "見つめ合う"
@@ -20032,6 +20052,10 @@ msgstr "ภาพวาด AI R18 2D"
 msgid "送信を取り消す"
 msgstr "ยกเลิกการส่ง"
 
+#: app/routes/($lang).generation_.studio/components/studio-page.tsx
+msgid "描いた線・写真: 画像から生成で反映"
+msgstr "เส้นที่วาด/รูปภาพ: สะท้อนโดยใช้การสร้างจากรูปภาพ"
+
 #: app/routes/($lang)._main.posts.$post._index/components/comment-reactions.tsx
 #: app/routes/($lang).requests.$request/route.tsx
 msgid "リアクションする"
@@ -20215,6 +20239,10 @@ msgstr "สร้างอีเวนต์"
 #: app/components/pictor-run/pictor-run-chat.tsx
 msgid "コメントを書く"
 msgstr "เขียนความคิดเห็น"
+
+#: app/routes/($lang).generation_.studio/components/studio-layer-detail.tsx
+msgid "強い"
+msgstr "เข้ม"
 
 #: app/routes/($lang).generation_.studio/utils/studio-pose-presets.ts
 msgid "正座"
@@ -22780,8 +22808,8 @@ msgid "企画を探す・並べ替え"
 msgstr "ค้นหาและจัดเรียงโปรเจกต์"
 
 #: app/routes/($lang).generation_.studio/components/studio-layer-detail.tsx
-msgid "描画は生成する画像の枠に重ねて描きます。線画を生成の形に使うのは準備中で、今は「線画ガイド」で確かめるだけです"
-msgstr "ภาพวาดจะถูกซ้อนทับอยู่บนกรอบรูปภาพ ขณะนี้ฟีเจอร์การใช้เส้นวาดเป็นแนวทางในการสร้างยังอยู่ในระหว่างการพัฒนา เบื้องต้นคุณสามารถตรวจสอบได้ผ่าน “คู่มือเส้นวาด” เท่านั้น"
+#~ msgid "描画は生成する画像の枠に重ねて描きます。線画を生成の形に使うのは準備中で、今は「線画ガイド」で確かめるだけです"
+#~ msgstr "ภาพวาดจะถูกซ้อนทับอยู่บนกรอบรูปภาพ ขณะนี้ฟีเจอร์การใช้เส้นวาดเป็นแนวทางในการสร้างยังอยู่ในระหว่างการพัฒนา เบื้องต้นคุณสามารถตรวจสอบได้ผ่าน “คู่มือเส้นวาด” เท่านั้น"
 
 #: app/routes/($lang).requests.open._index/route.tsx
 msgid "描いてほしい絵を"
@@ -35500,6 +35528,10 @@ msgstr "สร้างรูปภาพ AI ฟรีทุกวัน"
 msgid "無料で試す"
 msgstr "ทดลองฟรี"
 
+#: app/routes/($lang).generation_.studio/components/studio-layer-detail.tsx
+msgid "普通"
+msgstr "ปกติ"
+
 #: app/routes/($lang).generation_.studio/components/studio-doll-panel.tsx
 msgid "ねじり"
 msgstr "บิดตัว"
@@ -36973,6 +37005,10 @@ msgstr "รองรับ Markdown (# หัวข้อ, **ตัวหนา*
 #: app/routes/($lang).generation._index/components/config-view/generation-lora-switch-dialog.tsx
 msgid "切り替えない"
 msgstr "ยกเลิก"
+
+#: app/routes/($lang).generation_.studio/components/studio-layer-detail.tsx
+msgid "ライト以上の「写真・線を元にした生成」で使います"
+msgstr "ใช้สำหรับ “การสร้างจากรูปภาพ” ในแพ็กเกจ Lite ขึ้นไป"
 
 #: app/routes/($lang).generation._index/components/config-view/generation-config-noise.tsx
 msgid "暖色"

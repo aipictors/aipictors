@@ -11,6 +11,8 @@ export type StudioConfigBackup = {
   controlNetGuidanceEnd: number | null
   controlNetEnabled: boolean | null
   i2iImageBase64: string
+  /** 画像から生成の変更度（描画を反映するとき、スタジオが書き換える） */
+  i2iDenoisingStrengthSize: number
   promptText: string
   /** 生成の大きさ（スタジオが人物をくっきり描くために大きくして送るので、離れるときに戻す） */
   sizeType: string
@@ -27,6 +29,7 @@ export const takeStudioConfigBackup = (
   controlNetGuidanceEnd: config.controlNetGuidanceEnd,
   controlNetEnabled: config.controlNetEnabled,
   i2iImageBase64: config.i2iImageBase64,
+  i2iDenoisingStrengthSize: config.i2iDenoisingStrengthSize,
   promptText: config.promptText,
   sizeType: config.sizeType,
 })

@@ -34,7 +34,10 @@ import {
   findScene3dDepthStyle,
 } from "~/routes/($lang).generation._index/utils/controlnet-methods"
 import { findControlNetUnsupportedLabel } from "~/routes/($lang).generation._index/utils/controlnet-support"
-import { toDitCheckModelName } from "~/routes/($lang).generation._index/utils/dit-models"
+import {
+  findDitModelLabel,
+  toDitCheckModelName,
+} from "~/routes/($lang).generation._index/utils/dit-models"
 import type { PoseJoint } from "~/routes/($lang).generation._index/utils/scene-3d"
 import { replaceCharacterPrompt } from "~/routes/($lang).generation._index/utils/scene-3d-character"
 import { setScene3dDepthGuide } from "~/routes/($lang).generation._index/utils/scene-3d-depth-guide"
@@ -46,6 +49,14 @@ import {
 import { setScene3dRegions } from "~/routes/($lang).generation._index/utils/scene-3d-regions"
 import { StudioAssetPanel } from "~/routes/($lang).generation_.studio/components/studio-asset-panel"
 import { StudioCameraPanel } from "~/routes/($lang).generation_.studio/components/studio-camera-panel"
+import {
+  findStudioDrawMode,
+  findStudioLineControlNet,
+  hasStudioDrawing,
+  renderStudioLineImage,
+  type StudioDrawStrength,
+  studioDrawDenoise,
+} from "~/routes/($lang).generation_.studio/utils/studio-draw-guide"
 import { StudioDrawingImages } from "~/routes/($lang).generation_.studio/components/studio-drawing-images"
 import {
   StudioDrawingCanvas,
@@ -343,6 +354,59 @@ const drawCover = (
   ctx.drawImage(image, (width - w) / 2, (height - h) / 2, w, h)
 }
 
+/** 見本（合成）: 背景 → 3D の下の描画 → 3D → 3D の上の描画 を 1 枚の絵にする（data URL） */
+const renderStudioComposite = async (props: {
+  engine: StudioEngine
+  width: number
+  height: number
+  background: StudioLayer | null
+  drawings: ReturnType<typeof splitDrawingLayers>
+}): Promise<string> => {
+  const { engine, width, height, background, drawings } = props
+  const model = engine.renderModelImage(width, height)
+  const element = document.createElement("canvas")
+  element.width = width
+  element.height = height
+  const ctx = element.getContext("2d")
+  if (ctx === null) return model
+  ctx.fillStyle =
+    background?.kind === "background" && background.isVisible
+      ? background.color
+      : "#1f2430"
+  ctx.fillRect(0, 0, width, height)
+  try {
+    if (
+      background?.kind === "background" &&
+      background.isVisible &&
+      background.imageDataUrl
+    ) {
+      ctx.globalAlpha = background.opacity
+      drawCover(ctx, await loadImage(background.imageDataUrl), width, height)
+      ctx.globalAlpha = 1
+    }
+    await preloadDrawingImages([...drawings.below, ...drawings.above])
+    const drawLayer = (layer: (typeof drawings.above)[number]) => {
+      const layerCanvas = document.createElement("canvas")
+      layerCanvas.width = width
+      layerCanvas.height = height
+      const layerCtx = layerCanvas.getContext("2d")
+      if (layerCtx === null) return
+      drawDrawingLayer(layerCtx, width, height, layer)
+      ctx.globalAlpha = layer.opacity
+      ctx.globalCompositeOperation = toCompositeOperation(layer.blend)
+      ctx.drawImage(layerCanvas, 0, 0)
+      ctx.globalAlpha = 1
+      ctx.globalCompositeOperation = "source-over"
+    }
+    drawings.below.forEach(drawLayer)
+    ctx.drawImage(await loadImage(model), 0, 0)
+    drawings.above.forEach(drawLayer)
+  } catch {
+    // 見本が作れなくても、編集は続けられる
+  }
+  return element.toDataURL("image/png")
+}
+
 const clampDegrees = (value: number) => Math.max(-180, Math.min(180, value))
 
 function StudioWorkspace() {
@@ -408,6 +472,10 @@ function StudioWorkspace() {
   /** PC の左のメニューで開いている項目（null で閉じる） */
   const [section, setSection] = useState<StudioSection | null>(null)
   const [weight, setWeight] = useLocalStorage("generation-studio-weight", 1)
+  const [drawStrength, setDrawStrength] = useLocalStorage<StudioDrawStrength>(
+    "generation-studio-draw-strength",
+    "normal",
+  )
   const [guideMode, setGuideMode] = useLocalStorage<StudioGuideModeValue>(
     "generation-studio-guide-mode",
     "pose-depth",
@@ -464,6 +532,8 @@ function StudioWorkspace() {
   const [pendingSubmit, setPendingSubmit] = useState<{
     prompt: string
     image: string | null
+    /** 画像から生成の元画像（無いときは空） */
+    i2i: string
   } | null>(null)
   const [submitTarget, setSubmitTarget] = useState<HTMLDivElement | null>(null)
 
@@ -488,6 +558,33 @@ function StudioWorkspace() {
     scene,
     isControlNetAvailable: controlNetUnsupportedLabel === null,
   })
+
+  // 「描く」の線・写真を生成に使う方式（ライト以上は画像から生成、無料は線の ControlNet）
+  const drawMode = findStudioDrawMode({
+    hasDrawing: hasStudioDrawing(scene.layers),
+    isPaid:
+      context.currentPass?.type === "LITE" ||
+      context.currentPass?.type === "STANDARD" ||
+      context.currentPass?.type === "PREMIUM",
+    modelType: context.config.modelType,
+    isDit:
+      findDitModelLabel(
+        toDitCheckModelName({
+          officialModelName: context.imageModels.find(
+            (model) => model.id === context.config.modelId,
+          )?.name,
+          userCheckpointBaseModel: userModelSelection.checkpoint?.baseModel,
+        }),
+      ) !== null,
+    isControlNetAvailable: controlNetUnsupportedLabel === null,
+  })
+
+  const drawNote =
+    drawMode === "img2img"
+      ? t`描いた線・写真: 画像から生成で反映`
+      : drawMode === "lineart"
+        ? t`描いた線・写真: 線の形だけ反映`
+        : null
 
   const selected = findLayer(scene, scene.selectedId)
   const peopleCount = countPeople(scene)
@@ -784,7 +881,6 @@ function StudioWorkspace() {
       const width = Math.round(height * aspect)
       const pose = engine.renderPoseImage(width, height)
       const depth = engine.renderDepthImage(width, height)
-      const model = engine.renderModelImage(width, height)
       const canvas = (fill: string) => {
         const element = document.createElement("canvas")
         element.width = width
@@ -797,47 +893,13 @@ function StudioWorkspace() {
         return { element, ctx }
       }
       // 表示（合成）: 背景 → 3D の下の描画 → 3D → 3D の上の描画
-      const composite = canvas(
-        background?.kind === "background" && background.isVisible
-          ? background.color
-          : "#1f2430",
-      )
-      try {
-        if (composite.ctx) {
-          const ctx = composite.ctx
-          if (
-            background?.kind === "background" &&
-            background.isVisible &&
-            background.imageDataUrl
-          ) {
-            ctx.globalAlpha = background.opacity
-            drawCover(
-              ctx,
-              await loadImage(background.imageDataUrl),
-              width,
-              height,
-            )
-            ctx.globalAlpha = 1
-          }
-          await preloadDrawingImages([...drawings.below, ...drawings.above])
-          const drawLayer = (layer: (typeof drawings.above)[number]) => {
-            const layerCanvas = canvas("transparent")
-            if (layerCanvas.ctx === null) return
-            layerCanvas.ctx.clearRect(0, 0, width, height)
-            drawDrawingLayer(layerCanvas.ctx, width, height, layer)
-            ctx.globalAlpha = layer.opacity
-            ctx.globalCompositeOperation = toCompositeOperation(layer.blend)
-            ctx.drawImage(layerCanvas.element, 0, 0)
-            ctx.globalAlpha = 1
-            ctx.globalCompositeOperation = "source-over"
-          }
-          drawings.below.forEach(drawLayer)
-          ctx.drawImage(await loadImage(model), 0, 0)
-          drawings.above.forEach(drawLayer)
-        }
-      } catch {
-        // 見本が作れなくても、編集は続けられる
-      }
+      const composite = await renderStudioComposite({
+        engine,
+        width,
+        height,
+        background,
+        drawings,
+      })
       // 領域: 人物ごとの範囲
       const region = canvas("#111318")
       if (region.ctx) {
@@ -867,7 +929,7 @@ function StudioWorkspace() {
       }
       if (isCancelled) return
       setPreviews({
-        composite: composite.element.toDataURL("image/png"),
+        composite,
         pose,
         depth,
         region: region.element.toDataURL("image/png"),
@@ -1371,7 +1433,7 @@ function StudioWorkspace() {
 
   // ---------- 生成 ----------
 
-  const generate = () => {
+  const generate = async () => {
     const engine = engineRef.current
     if (engine === null || isGenerating) return
     // ログインしていないときは、構図をそのままにログインの案内を出す
@@ -1439,6 +1501,27 @@ function StudioWorkspace() {
       if (faceFixBackupRef.current === null) faceFixBackupRef.current = faceFix
       setFaceFix(true)
     }
+    // 描画（線・写真）を生成に使う: 画像から生成（元画像）か、線の ControlNet か
+    const hasDrawing = hasStudioDrawing(scene.layers)
+    if (hasDrawing && drawMode === "none") {
+      toast(
+        t`このモデルでは、描いた線・写真を生成に反映できません（画像から生成か ControlNet を使えるモデルを選んでください）`,
+      )
+    }
+    const drawLayers = [...drawings.below, ...drawings.above]
+    const lineControl = findStudioLineControlNet(context.config.modelType)
+    const lineImage =
+      drawMode === "lineart"
+        ? await renderStudioLineImage({
+            layers: drawLayers,
+            width: outSize.width,
+            height: outSize.height,
+          })
+        : null
+    const lineGuide =
+      lineImage !== null
+        ? { depthImageDataUrl: lineImage, control: lineControl }
+        : null
     let image: string | null = null
     if (guide.main === "pose") {
       image = engine.renderPoseImage(outSize.width, outSize.height)
@@ -1453,9 +1536,11 @@ function StudioWorkspace() {
       )
       // 骨格に奥行きを弱く添える（2 つ目の ControlNet。「ポーズだけ守る」では添えない）
       setScene3dDepthGuide(
-        guide.withDepth
-          ? { poseImageDataUrl: image, depthImageDataUrl: depthImage }
-          : null,
+        lineGuide !== null
+          ? { poseImageDataUrl: image, ...lineGuide }
+          : guide.withDepth
+            ? { poseImageDataUrl: image, depthImageDataUrl: depthImage }
+            : null,
       )
     } else if (guide.main === "depth") {
       image = engine.renderDepthImage(outSize.width, outSize.height)
@@ -1466,6 +1551,20 @@ function StudioWorkspace() {
         null,
         findControlNet3dWeight("depth", context.config.modelType, weight),
         findControlNet3dGuidanceEnd("depth", context.config.modelType),
+      )
+      setScene3dDepthGuide(
+        lineGuide !== null ? { poseImageDataUrl: image, ...lineGuide } : null,
+      )
+    } else if (lineImage !== null) {
+      // 人物・奥行きの素材が無いときは、線の ControlNet だけ使う
+      image = lineImage
+      context.changeControlNetModuleAndModelAndImage(
+        lineControl.model,
+        controlNetModuleWithoutPreprocess,
+        lineImage,
+        null,
+        lineControl.weight,
+        lineControl.guidanceEnd,
       )
       setScene3dDepthGuide(null)
     } else {
@@ -1479,8 +1578,21 @@ function StudioWorkspace() {
       context.changeControlNetEnabled(false)
       setScene3dDepthGuide(null)
     }
-    // 3D の構図で作るときは「画像から生成」を使わない
-    if (context.config.i2iImageBase64) context.changeI2iImageBase64("")
+    // 画像から生成（ライト以上）: 見本（3D + 描画）を元画像にする。描画が無いときは使わない
+    let i2iImage = ""
+    if (drawMode === "img2img") {
+      i2iImage = await renderStudioComposite({
+        engine,
+        width: outSize.width,
+        height: outSize.height,
+        background,
+        drawings,
+      })
+      context.changeI2iImageBase64(i2iImage)
+      context.changeI2iDenoisingStrengthSize(studioDrawDenoise[drawStrength])
+    } else if (context.config.i2iImageBase64) {
+      context.changeI2iImageBase64("")
+    }
     setScene3dRegions(promptResult.regions)
 
     // 前に足した部分を外し、アングルを入れ替えてから、人物・物の言葉を最後に足す（BREAK の後ろにアングルが入らないように）
@@ -1526,7 +1638,7 @@ function StudioWorkspace() {
       captureRef.current = null
     }
     setIsGenerating(true)
-    setPendingSubmit({ prompt, image })
+    setPendingSubmit({ prompt, image, i2i: i2iImage })
   }
 
   // スタジオを離れるときは、スタジオが入れた ControlNet・プロンプトをテキスト版の状態に戻す
@@ -1547,6 +1659,7 @@ function StudioWorkspace() {
       )
       current.changeControlNetEnabled(target.controlNetEnabled === true)
       current.changeI2iImageBase64(target.i2iImageBase64)
+      current.changeI2iDenoisingStrengthSize(target.i2iDenoisingStrengthSize)
       current.updatePrompt(target.promptText)
       // スタジオが大きくした大きさのままのときだけ戻す（そのあと自分で選んだ大きさは残す）
       if (
@@ -1572,6 +1685,7 @@ function StudioWorkspace() {
     ) {
       return
     }
+    if (context.config.i2iImageBase64 !== pendingSubmit.i2i) return
     setPendingSubmit(null)
     // setPendingSubmit(null) で再描画されても、このタイマーは止めない（止めると生成が始まらず、ボタンが押せないままになる）
     window.setTimeout(() => {
@@ -1592,6 +1706,7 @@ function StudioWorkspace() {
     pendingSubmit,
     context.config.promptText,
     context.config.controlNetImageBase64,
+    context.config.i2iImageBase64,
     submitTarget,
   ])
 
@@ -1735,6 +1850,9 @@ function StudioWorkspace() {
       onSelectTuft={setHairTuftId}
       onPickBackground={pickBackground}
       onRestoreCamera={(camera) => changeCamera(camera)}
+      drawStrength={drawStrength}
+      onChangeDrawStrength={setDrawStrength}
+      isDrawImg2img={drawMode === "img2img"}
       isPersonLookHidden
     />
   )
@@ -1785,6 +1903,9 @@ function StudioWorkspace() {
         onSelectTuft={setHairTuftId}
         onPickBackground={pickBackground}
         onRestoreCamera={(camera) => changeCamera(camera)}
+        drawStrength={drawStrength}
+        onChangeDrawStrength={setDrawStrength}
+        isDrawImg2img={drawMode === "img2img"}
       />
     )
   ) : (
@@ -2554,6 +2675,7 @@ function StudioWorkspace() {
     <StudioBottomBar
       isCompact={!isDesktop}
       onGenerate={generate}
+      drawNote={drawNote}
       isGenerating={isGenerating}
       onRandom={() => setIsRandomOpen(true)}
       requestedAt={requestedAt}

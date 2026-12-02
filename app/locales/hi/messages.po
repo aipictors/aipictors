@@ -4994,6 +4994,10 @@ msgctxt "meta"
 msgid "Discord の名前の横に実績やレベルを表示できます"
 msgstr "अपने Discord नाम के आगे अपनी उपलब्धियाँ और लेवल दिखाएँ"
 
+#: app/routes/($lang).generation_.studio/components/studio-layer-detail.tsx
+msgid "描画の影響の強さ"
+msgstr "ड्राइंग प्रभाव की तीव्रता"
+
 #: app/routes/($lang)._main.pictor-chan.license/route.tsx
 msgid "Aipictors株式会社"
 msgstr "Aipictors Inc."
@@ -7769,6 +7773,10 @@ msgstr "नया जनरेशन"
 msgid "いいねやコメントで交流しよう"
 msgstr "लाइक और कमेंट्स के ज़रिए बात-चीत करें"
 
+#: app/routes/($lang).generation_.studio/components/studio-page.tsx
+msgid "描いた線・写真: 線の形だけ反映"
+msgstr "रेखाएं/फोटो: केवल आकार प्रतिबिंबित करें"
+
 #: app/routes/($lang)._main.pictor-chan.run._index/components/pictor-run-landing.tsx
 msgid "ぴくたーちゃんのプロフィール・3D モデル・イラスト用の素材はこちら"
 msgstr "Pictor-chan की प्रोफ़ाइल, 3D मॉडल और क्रिएटिव एसेट"
@@ -8419,6 +8427,10 @@ msgstr "ओसाका एकिमाए दाइनी बिल्डिं
 msgid "握る ⇔ 開く"
 msgstr "पकड़ें ⇔ खोलें"
 
+#: app/routes/($lang).generation_.studio/components/studio-page.tsx
+msgid "このモデルでは、描いた線・写真を生成に反映できません（画像から生成か ControlNet を使えるモデルを選んでください）"
+msgstr "यह मॉडल जनरेशन के लिए रेखाओं या फ़ोटो का उपयोग नहीं कर सकता (कृपया ऐसा मॉडल चुनें जो इमेज-टू-इमेज या कंट्रोलनेट का समर्थन करता हो)"
+
 #: app/routes/($lang)._main._index/components/home-discovery-links.tsx
 msgid "はじめて作品を投稿した人たち"
 msgstr "जिन्होंने अभी अपनी पहली कृति पोस्ट की है"
@@ -8762,6 +8774,10 @@ msgctxt "meta"
 msgid "いいね"
 msgstr "लाइक"
 
+#: app/routes/($lang).generation_.studio/components/studio-layer-detail.tsx
+msgid "弱い"
+msgstr "कमजोर"
+
 #: app/routes/($lang).generation._index/components/prompt-view/generation-mobile-prompt-card.tsx
 #: app/routes/($lang).generation._index/components/prompt-view/generation-prompt-composer.tsx
 #: app/routes/($lang).generation._index/components/prompt-view/generation-prompt-view.tsx
@@ -8888,6 +8904,10 @@ msgstr "X (पूर्व में Twitter)"
 #: app/routes/($lang).settings.followed.tags/components/followed-tag-editor.tsx
 msgid "タグを探す"
 msgstr "टैग खोजें"
+
+#: app/routes/($lang).generation_.studio/components/studio-layer-detail.tsx
+msgid "描画は生成する画像の枠に重ねて描きます。プランにより、写真・線を元にした生成（ライト以上）か、線の形だけの反映になります"
+msgstr "ड्राइंग को जनरेट की गई इमेज के फ्रेम पर ओवरले किया जाता है। आपके प्लान के आधार पर, आप इमेज-टू-इमेज (Lite या उससे ऊपर) का उपयोग कर सकते हैं या केवल रेखाओं के आकार को प्रतिबिंबित कर सकते हैं।"
 
 #: app/routes/($lang).generation_.studio/utils/studio-pair-poses.ts
 msgid "見つめ合う"
@@ -20030,6 +20050,10 @@ msgstr "R18 2D AI इलस्ट्रेशन"
 msgid "送信を取り消す"
 msgstr "अनसेंड करें"
 
+#: app/routes/($lang).generation_.studio/components/studio-page.tsx
+msgid "描いた線・写真: 画像から生成で反映"
+msgstr "रेखाएं/फोटो: इमेज-टू-इमेज का उपयोग करके प्रतिबिंबित करें"
+
 #: app/routes/($lang)._main.posts.$post._index/components/comment-reactions.tsx
 #: app/routes/($lang).requests.$request/route.tsx
 msgid "リアクションする"
@@ -20213,6 +20237,10 @@ msgstr "इवेंट बनाएँ"
 #: app/components/pictor-run/pictor-run-chat.tsx
 msgid "コメントを書く"
 msgstr "कमेंट लिखें"
+
+#: app/routes/($lang).generation_.studio/components/studio-layer-detail.tsx
+msgid "強い"
+msgstr "मजबूत"
 
 #: app/routes/($lang).generation_.studio/utils/studio-pose-presets.ts
 msgid "正座"
@@ -22778,8 +22806,8 @@ msgid "企画を探す・並べ替え"
 msgstr "खोजें और सॉर्ट करें"
 
 #: app/routes/($lang).generation_.studio/components/studio-layer-detail.tsx
-msgid "描画は生成する画像の枠に重ねて描きます。線画を生成の形に使うのは準備中で、今は「線画ガイド」で確かめるだけです"
-msgstr "ड्राइंग इमेज फ्रेम के ऊपर लेयर की जाती है। जनरेशन के लिए स्केच का उपयोग करना अभी विकसित किया जा रहा है; अभी के लिए, आप केवल 'स्केच गाइड' से उन्हें सत्यापित कर सकते हैं।"
+#~ msgid "描画は生成する画像の枠に重ねて描きます。線画を生成の形に使うのは準備中で、今は「線画ガイド」で確かめるだけです"
+#~ msgstr "ड्राइंग इमेज फ्रेम के ऊपर लेयर की जाती है। जनरेशन के लिए स्केच का उपयोग करना अभी विकसित किया जा रहा है; अभी के लिए, आप केवल 'स्केच गाइड' से उन्हें सत्यापित कर सकते हैं।"
 
 #: app/routes/($lang).requests.open._index/route.tsx
 msgid "描いてほしい絵を"
@@ -35498,6 +35526,10 @@ msgstr "हर दिन फ़्री में AI इमेज जनरे�
 msgid "無料で試す"
 msgstr "मुफ़्त आज़माएँ"
 
+#: app/routes/($lang).generation_.studio/components/studio-layer-detail.tsx
+msgid "普通"
+msgstr "मध्यम"
+
 #: app/routes/($lang).generation_.studio/components/studio-doll-panel.tsx
 msgid "ねじり"
 msgstr "ट्विस्ट"
@@ -36971,6 +37003,10 @@ msgstr "मार्कडाउन सपोर्टेड है (# हेड
 #: app/routes/($lang).generation._index/components/config-view/generation-lora-switch-dialog.tsx
 msgid "切り替えない"
 msgstr "स्विच न करें"
+
+#: app/routes/($lang).generation_.studio/components/studio-layer-detail.tsx
+msgid "ライト以上の「写真・線を元にした生成」で使います"
+msgstr "Lite प्लान और उससे ऊपर के 'इमेज-टू-इमेज' के लिए उपयोग किया जाता है"
 
 #: app/routes/($lang).generation._index/components/config-view/generation-config-noise.tsx
 msgid "暖色"

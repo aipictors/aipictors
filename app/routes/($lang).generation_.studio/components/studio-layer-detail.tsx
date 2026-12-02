@@ -13,6 +13,10 @@ import {
 import { useRef } from "react"
 import { Input } from "~/components/ui/input"
 import { Slider } from "~/components/ui/slider"
+import {
+  type StudioDrawStrength,
+  studioDrawStrengths,
+} from "~/routes/($lang).generation_.studio/utils/studio-draw-guide"
 import { Switch } from "~/components/ui/switch"
 import { Textarea } from "~/components/ui/textarea"
 import { cn } from "~/lib/utils"
@@ -69,6 +73,11 @@ type Props = {
   onSelectTuft?: (id: string | null) => void
   onPickBackground: (file: File) => void
   onRestoreCamera: (camera: StudioCamera) => void
+  /** 描画の影響の強さ（画像から生成の変更度に使う） */
+  drawStrength?: StudioDrawStrength
+  onChangeDrawStrength?: (value: StudioDrawStrength) => void
+  /** 今の設定では、描画を画像から生成（ライト以上）で反映する */
+  isDrawImg2img?: boolean
   /** 人物の見た目・ポーズのプリセット（StudioPersonPanel に出す）を出さない */
   isPersonLookHidden?: boolean
   className?: string
@@ -642,8 +651,38 @@ export function StudioLayerDetail(props: Props) {
             />
           </label>
           <p className="text-[11px] text-muted-foreground">
-            {t`描画は生成する画像の枠に重ねて描きます。線画を生成の形に使うのは準備中で、今は「線画ガイド」で確かめるだけです`}
+            {t`描画は生成する画像の枠に重ねて描きます。プランにより、写真・線を元にした生成（ライト以上）か、線の形だけの反映になります`}
           </p>
+          {props.drawStrength && props.onChangeDrawStrength && (
+            <Field
+              label={t`描画の影響の強さ`}
+              hint={
+                props.isDrawImg2img
+                  ? undefined
+                  : t`ライト以上の「写真・線を元にした生成」で使います`
+              }
+            >
+              <div className="grid grid-cols-3 gap-1">
+                {studioDrawStrengths.map((value) => (
+                  <button
+                    key={value}
+                    type="button"
+                    onClick={() => props.onChangeDrawStrength?.(value)}
+                    className={cn(
+                      "h-8 rounded-md border text-xs",
+                      props.drawStrength === value
+                        ? "border-violet-500 bg-violet-500/10 font-bold"
+                        : "bg-background hover:bg-muted",
+                    )}
+                  >
+                    {value === "weak" && t`弱い`}
+                    {value === "normal" && t`普通`}
+                    {value === "strong" && t`強い`}
+                  </button>
+                ))}
+              </div>
+            </Field>
+          )}
           <div className="grid grid-cols-2 gap-1">
             <button
               type="button"

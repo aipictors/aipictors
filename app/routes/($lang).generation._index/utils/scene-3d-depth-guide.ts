@@ -6,6 +6,8 @@ export type Scene3dDepthGuide = {
   /** 一緒に決定した骨格の画像（ControlNet の画像と同じか確かめる） */
   poseImageDataUrl: string
   depthImageDataUrl: string
+  /** 奥行き以外（スタジオの描画の線など）を 2 つ目に送るときの ControlNet の指定。無ければ奥行きの既定 */
+  control?: { model: string; weight: number; guidanceEnd: number }
 }
 
 let current: Scene3dDepthGuide | null = null

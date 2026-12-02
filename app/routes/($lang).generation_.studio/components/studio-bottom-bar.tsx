@@ -38,6 +38,8 @@ type Props = {
   onOpenHistory?: () => void
   /** 人物・物を選んでいる間は、補助の表示を畳んでピル 1 本の高さにする */
   isFocused?: boolean
+  /** 描いた線・写真をどの方式で生成に反映するか（無ければ出さない） */
+  drawNote?: string | null
 }
 
 /** 残りのコイン（生成画面のプロンプト欄と同じ。無ければ null） */
@@ -127,6 +129,14 @@ export function StudioBottomBar(props: Props) {
 
   return (
     <div className="flex flex-col items-center gap-1.5">
+      {props.drawNote && !props.isFocused && (
+        <span
+          data-testid="studio-draw-note"
+          className="pointer-events-none rounded-full bg-neutral-900/70 px-2.5 py-0.5 text-[10px] text-white/90 backdrop-blur"
+        >
+          {props.drawNote}
+        </span>
+      )}
       {isCoinShort && !props.isFocused && (
         <Link
           to="/plus#plans"

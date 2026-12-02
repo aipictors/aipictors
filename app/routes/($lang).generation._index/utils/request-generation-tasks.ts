@@ -141,7 +141,7 @@ export const requestGenerationTasks = async (props: Props) => {
     depthGuideImageUrl !== null
       ? {
           imageUrl: depthGuideImageUrl,
-          ...findControlNet3dDepthGuide(config.modelType),
+          ...(depthGuide?.control ?? findControlNet3dDepthGuide(config.modelType)),
         }
       : null
 

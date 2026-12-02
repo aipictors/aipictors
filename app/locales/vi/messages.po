@@ -4994,6 +4994,10 @@ msgctxt "meta"
 msgid "Discord の名前の横に実績やレベルを表示できます"
 msgstr "Bạn có thể hiển thị thành tích và cấp độ bên cạnh tên Discord của mình"
 
+#: app/routes/($lang).generation_.studio/components/studio-layer-detail.tsx
+msgid "描画の影響の強さ"
+msgstr "Độ mạnh của ảnh hưởng tạo ảnh"
+
 #: app/routes/($lang)._main.pictor-chan.license/route.tsx
 msgid "Aipictors株式会社"
 msgstr "Công ty Cổ phần Aipictors"
@@ -7770,6 +7774,10 @@ msgstr "Tạo mới"
 msgid "いいねやコメントで交流しよう"
 msgstr "Giao lưu qua lượt thích và bình luận"
 
+#: app/routes/($lang).generation_.studio/components/studio-page.tsx
+msgid "描いた線・写真: 線の形だけ反映"
+msgstr "Đường vẽ/ảnh: Chỉ phản ánh hình dạng đường kẻ"
+
 #: app/routes/($lang)._main.pictor-chan.run._index/components/pictor-run-landing.tsx
 msgid "ぴくたーちゃんのプロフィール・3D モデル・イラスト用の素材はこちら"
 msgstr "Hồ sơ, mô hình 3D và tài nguyên minh họa của Pictor-chan tại đây"
@@ -8420,6 +8428,10 @@ msgstr "Mặt ngoài tòa nhà Osaka Ekimae Daini"
 msgid "握る ⇔ 開く"
 msgstr "Nắm ⇔ Mở"
 
+#: app/routes/($lang).generation_.studio/components/studio-page.tsx
+msgid "このモデルでは、描いた線・写真を生成に反映できません（画像から生成か ControlNet を使えるモデルを選んでください）"
+msgstr "Mô hình này không thể sử dụng đường vẽ hoặc ảnh để tạo (vui lòng chọn mô hình hỗ trợ tạo từ ảnh hoặc ControlNet)"
+
 #: app/routes/($lang)._main._index/components/home-discovery-links.tsx
 msgid "はじめて作品を投稿した人たち"
 msgstr "Những người lần đầu đăng tác phẩm"
@@ -8763,6 +8775,10 @@ msgctxt "meta"
 msgid "いいね"
 msgstr "Lượt thích"
 
+#: app/routes/($lang).generation_.studio/components/studio-layer-detail.tsx
+msgid "弱い"
+msgstr "Yếu"
+
 #: app/routes/($lang).generation._index/components/prompt-view/generation-mobile-prompt-card.tsx
 #: app/routes/($lang).generation._index/components/prompt-view/generation-prompt-composer.tsx
 #: app/routes/($lang).generation._index/components/prompt-view/generation-prompt-view.tsx
@@ -8889,6 +8905,10 @@ msgstr "X (trước đây là Twitter)"
 #: app/routes/($lang).settings.followed.tags/components/followed-tag-editor.tsx
 msgid "タグを探す"
 msgstr "Tìm thẻ"
+
+#: app/routes/($lang).generation_.studio/components/studio-layer-detail.tsx
+msgid "描画は生成する画像の枠に重ねて描きます。プランにより、写真・線を元にした生成（ライト以上）か、線の形だけの反映になります"
+msgstr "Các hình vẽ sẽ được đặt chồng lên khung ảnh được tạo. Tùy vào gói của bạn, bạn có thể tạo ảnh dựa trên ảnh/đường kẻ (gói Lite trở lên) hoặc chỉ phản ánh hình dạng của đường kẻ."
 
 #: app/routes/($lang).generation_.studio/utils/studio-pair-poses.ts
 msgid "見つめ合う"
@@ -20032,6 +20052,10 @@ msgstr "Tranh AI 2D R18"
 msgid "送信を取り消す"
 msgstr "Hủy gửi"
 
+#: app/routes/($lang).generation_.studio/components/studio-page.tsx
+msgid "描いた線・写真: 画像から生成で反映"
+msgstr "Đường vẽ/ảnh: Phản ánh qua tạo từ ảnh"
+
 #: app/routes/($lang)._main.posts.$post._index/components/comment-reactions.tsx
 #: app/routes/($lang).requests.$request/route.tsx
 msgid "リアクションする"
@@ -20215,6 +20239,10 @@ msgstr "Tạo sự kiện"
 #: app/components/pictor-run/pictor-run-chat.tsx
 msgid "コメントを書く"
 msgstr "Viết bình luận"
+
+#: app/routes/($lang).generation_.studio/components/studio-layer-detail.tsx
+msgid "強い"
+msgstr "Mạnh"
 
 #: app/routes/($lang).generation_.studio/utils/studio-pose-presets.ts
 msgid "正座"
@@ -22780,8 +22808,8 @@ msgid "企画を探す・並べ替え"
 msgstr "Tìm và sắp xếp sự kiện"
 
 #: app/routes/($lang).generation_.studio/components/studio-layer-detail.tsx
-msgid "描画は生成する画像の枠に重ねて描きます。線画を生成の形に使うのは準備中で、今は「線画ガイド」で確かめるだけです"
-msgstr "Các bản vẽ được xếp lớp trên khung hình. Việc sử dụng bản vẽ phác thảo để tạo ảnh hiện đang được phát triển; hiện tại bạn chỉ có thể kiểm tra chúng bằng \"Hướng dẫn phác thảo\"."
+#~ msgid "描画は生成する画像の枠に重ねて描きます。線画を生成の形に使うのは準備中で、今は「線画ガイド」で確かめるだけです"
+#~ msgstr "Các bản vẽ được xếp lớp trên khung hình. Việc sử dụng bản vẽ phác thảo để tạo ảnh hiện đang được phát triển; hiện tại bạn chỉ có thể kiểm tra chúng bằng \"Hướng dẫn phác thảo\"."
 
 #: app/routes/($lang).requests.open._index/route.tsx
 msgid "描いてほしい絵を"
@@ -35500,6 +35528,10 @@ msgstr "Tạo ảnh AI miễn phí mỗi ngày"
 msgid "無料で試す"
 msgstr "Dùng thử miễn phí"
 
+#: app/routes/($lang).generation_.studio/components/studio-layer-detail.tsx
+msgid "普通"
+msgstr "Trung bình"
+
 #: app/routes/($lang).generation_.studio/components/studio-doll-panel.tsx
 msgid "ねじり"
 msgstr "Xoắn"
@@ -36973,6 +37005,10 @@ msgstr "Có thể sử dụng Markdown (# Tiêu đề, **In đậm**, - Danh sá
 #: app/routes/($lang).generation._index/components/config-view/generation-lora-switch-dialog.tsx
 msgid "切り替えない"
 msgstr "Hủy"
+
+#: app/routes/($lang).generation_.studio/components/studio-layer-detail.tsx
+msgid "ライト以上の「写真・線を元にした生成」で使います"
+msgstr "Được dùng cho \"tạo ảnh từ ảnh/đường kẻ\" của gói Lite trở lên"
 
 #: app/routes/($lang).generation._index/components/config-view/generation-config-noise.tsx
 msgid "暖色"
