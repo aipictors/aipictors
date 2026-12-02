@@ -39,6 +39,7 @@ import {
   studioShareMaxTags,
   studioShareRatings,
   toJsonBytes,
+  hasDrawingImages,
   toShareableScene,
 } from "~/routes/($lang).generation_.studio/utils/studio-share"
 import {
@@ -195,6 +196,14 @@ export function StudioShareDialog(props: Props) {
           <DialogDescription>
             {t`公開したものは「みんなのシーン」に並び、ほかの人がスタジオに読み込んで使えます`}
           </DialogDescription>
+          {hasDrawingImages(props.scene) && (
+            <p
+              className="text-amber-600 text-xs dark:text-amber-400"
+              data-testid="studio-share-no-photos"
+            >
+              {t`描画に入れた写真は共有されません`}
+            </p>
+          )}
         </DialogHeader>
         {createdNanoid !== null ? (
           <div className="space-y-3 py-2 text-sm">

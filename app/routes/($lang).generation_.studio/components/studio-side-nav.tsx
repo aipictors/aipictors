@@ -25,6 +25,7 @@ import { Slider } from "~/components/ui/slider"
 import { Switch } from "~/components/ui/switch"
 import { cn } from "~/lib/utils"
 import { normalizeAngle } from "~/routes/($lang).generation_.studio/utils/studio-drawing"
+import { useDrawingImageSrc } from "~/routes/($lang).generation_.studio/utils/studio-scene-store"
 import type { StudioDrawingImage } from "~/routes/($lang).generation_.studio/utils/studio-state"
 import { configChipClass } from "~/routes/($lang).generation._index/components/config-view/generation-config-parts"
 import { GenerationConfigOutput } from "~/routes/($lang).generation._index/components/config-view/generation-config-output"
@@ -187,6 +188,12 @@ export function StudioSizePanel() {
       </div>
     </div>
   )
+}
+
+function DrawingImageThumb(props: { id: string }) {
+  const src = useDrawingImageSrc(props.id)
+  if (src === null) return <span className="size-full rounded bg-muted" />
+  return <img src={src} alt="" className="size-full rounded object-cover" />
 }
 
 /**
@@ -373,7 +380,7 @@ export function StudioDrawPanel(props: {
         />
       </div>
       <p className="text-[11px] text-muted-foreground">
-        {t`写真は画面にドラッグしたり、貼り付け（Ctrl/Cmd+V）でも入れられます。入れた写真は 3D の画面の見本・サムネイルに重なります（生成には線・骨格・奥行きと同じく、今は写真そのものは送りません）。他の人が撮った写真・実在の人物の写真は、権利や肖像に気をつけてください`}
+        {t`写真は画面にドラッグしたり、貼り付け（Ctrl/Cmd+V）でも入れられます。入れた写真は 3D の画面の見本・サムネイルに重なりますが、生成にはまだ送られず、シーンの共有にも含まれません（このブラウザの中だけに保存されます）。他の人が撮った写真・実在の人物の写真は、権利や肖像に気をつけてください`}
       </p>
       {props.images.length > 1 && (
         <div className="flex flex-wrap gap-1">
@@ -388,11 +395,7 @@ export function StudioDrawPanel(props: {
               })}
               aria-label={`${t`写真`} ${index + 1}`}
             >
-              <img
-                src={item.src}
-                alt=""
-                className="size-full rounded object-cover"
-              />
+              <DrawingImageThumb id={item.id} />
             </button>
           ))}
         </div>

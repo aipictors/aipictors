@@ -58,7 +58,6 @@ const isLayer = (value: unknown) => {
             (image) =>
               isRecord(image) &&
               typeof image.id === "string" &&
-              typeof image.src === "string" &&
               typeof image.x === "number" &&
               typeof image.y === "number" &&
               typeof image.width === "number" &&

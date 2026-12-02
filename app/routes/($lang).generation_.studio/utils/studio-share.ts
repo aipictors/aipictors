@@ -62,7 +62,17 @@ export const toShareKindsForLayer = (layer: StudioLayer): StudioShareKind[] => {
   return ["DRAWING"]
 }
 
+/** 差し込んだ写真は共有しない（権利・肖像の問題と容量のため） */
+export const hasDrawingImages = (scene: StudioScene) =>
+  scene.layers.some(
+    (layer) => layer.kind === "drawing" && (layer.images?.length ?? 0) > 0,
+  )
+
 const stripPrivate = (layer: StudioLayer): StudioLayer => {
+  if (layer.kind === "drawing" && layer.images !== undefined) {
+    const { images: _images, ...rest } = layer
+    return rest
+  }
   if (layer.kind !== "person" || !layer.character) return layer
   return { ...layer, character: { ...layer.character, imageUrl: null } }
 }
@@ -147,7 +157,7 @@ export const parseSharedStudioScene = (json: string): StudioScene | null => {
   if (scene === null) return null
   return {
     ...scene,
-    layers: scene.layers.filter(isKnownLayer),
+    layers: scene.layers.filter(isKnownLayer).map(stripPrivate),
     selectedId: null,
     presetId:
       scene.presetId !== null && knownPresetIds.has(scene.presetId)

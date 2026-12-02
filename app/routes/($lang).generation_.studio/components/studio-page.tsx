@@ -112,6 +112,7 @@ import {
   getStudioTaskScene,
   studioRestoreRequestKey,
   toSceneThumbnail,
+  putDrawingImage,
 } from "~/routes/($lang).generation_.studio/utils/studio-scene-store"
 import { parseStudioScene } from "~/routes/($lang).generation_.studio/utils/studio-storage"
 import {
@@ -1065,13 +1066,17 @@ function StudioWorkspace() {
     try {
       const read = await readDrawingImage(file)
       const image = createDrawingImage({
-        src: read.src,
         naturalWidth: read.width,
         naturalHeight: read.height,
         frameWidth: frame.width,
         frameHeight: frame.height,
         index: target?.kind === "drawing" ? (target.images?.length ?? 0) : 0,
       })
+      // 写真の中身は IndexedDB に入れ、シーンには ID だけ持たせる
+      if (!(await putDrawingImage(image.id, read.src))) {
+        toast(t`写真を保存できませんでした（空き容量を確認してください）`)
+        return
+      }
       update((current) => {
         const layer = findLayer(current, current.selectedId)
         if (layer?.kind === "drawing" && !layer.isLocked) {

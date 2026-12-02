@@ -7774,8 +7774,8 @@ msgid "ぴくたーちゃんのプロフィール・3D モデル・イラスト�
 msgstr "Pictor-chans Profil, 3D-Modell und kreative Materialien"
 
 #: app/routes/($lang).generation_.studio/components/studio-side-nav.tsx
-msgid "写真は画面にドラッグしたり、貼り付け（Ctrl/Cmd+V）でも入れられます。入れた写真は 3D の画面の見本・サムネイルに重なります（生成には線・骨格・奥行きと同じく、今は写真そのものは送りません）。他の人が撮った写真・実在の人物の写真は、権利や肖像に気をつけてください"
-msgstr "Du kannst Fotos hinzufügen, indem du sie in das Fenster ziehst oder einfügst (Strg/Cmd+V). Hinzugefügte Fotos werden über der 3D-Vorschau/Miniaturansicht angezeigt (wie bei Linien, Skeletten und Tiefe wird das Foto selbst aktuell nicht für die Generierung gesendet). Bitte beachte bei Fotos, die von anderen aufgenommen wurden oder echte Personen zeigen, die Urheber- und Persönlichkeitsrechte."
+#~ msgid "写真は画面にドラッグしたり、貼り付け（Ctrl/Cmd+V）でも入れられます。入れた写真は 3D の画面の見本・サムネイルに重なります（生成には線・骨格・奥行きと同じく、今は写真そのものは送りません）。他の人が撮った写真・実在の人物の写真は、権利や肖像に気をつけてください"
+#~ msgstr "Du kannst Fotos hinzufügen, indem du sie in das Fenster ziehst oder einfügst (Strg/Cmd+V). Hinzugefügte Fotos werden über der 3D-Vorschau/Miniaturansicht angezeigt (wie bei Linien, Skeletten und Tiefe wird das Foto selbst aktuell nicht für die Generierung gesendet). Bitte beachte bei Fotos, die von anderen aufgenommen wurden oder echte Personen zeigen, die Urheber- und Persönlichkeitsrechte."
 
 #: app/routes/($lang).requests.$request/route.tsx
 msgid "手数料（10%）"
@@ -15424,6 +15424,10 @@ msgctxt "gacha-prize"
 msgid "虹色に移ろう翼と光の輪、七色の宝石"
 msgstr "Regenbogenfarben schimmernde Flügel, ein Lichtring und prismatische Juwelen"
 
+#: app/routes/($lang).generation_.studio/components/studio-page.tsx
+msgid "写真を保存できませんでした（空き容量を確認してください）"
+msgstr "Das Foto konnte nicht gespeichert werden (bitte prüfe den verfügbaren Speicherplatz)"
+
 #: app/routes/($lang)._main.posts._index/components/posts-index-view.tsx
 msgid "Aipictorsに投稿されたAIイラスト・AIフォト・AI動画・AI小説の一覧です。"
 msgstr "Auf Aipictors veröffentlichte KI-Illustrationen, KI-Fotos, KI-Videos und KI-Geschichten."
@@ -22821,6 +22825,10 @@ msgstr "Kaufe 1.000+ und erhalte 10 % extra!"
 #: app/routes/($lang).generation._index/components/config-view/generation-config-noise.tsx
 msgid "・同じ設定でも Seed やプロンプトで仕上がりは変わります。何回か試してみてください"
 msgstr "- Auch bei gleichen Einstellungen variiert das Ergebnis je nach Seed und Prompt. Bitte probiere es ein paar Mal aus"
+
+#: app/routes/($lang).generation_.studio/components/studio-side-nav.tsx
+msgid "写真は画面にドラッグしたり、貼り付け（Ctrl/Cmd+V）でも入れられます。入れた写真は 3D の画面の見本・サムネイルに重なりますが、生成にはまだ送られず、シーンの共有にも含まれません（このブラウザの中だけに保存されます）。他の人が撮った写真・実在の人物の写真は、権利や肖像に気をつけてください"
+msgstr "Du kannst Fotos auch hinzufügen, indem du sie auf den Bildschirm ziehst oder einfügst (Strg/Cmd+V). Die hinzugefügten Fotos erscheinen über den 3D-Bildschirm-Beispielen/Thumbnails, werden jedoch noch nicht zur Generierung gesendet und sind beim Teilen von Szenen nicht enthalten (sie werden nur in diesem Browser gespeichert). Bitte beachte bei Fotos von anderen oder echten Personen die Bildrechte und Persönlichkeitsrechte."
 
 #: app/config.ts
 msgctxt "meta"
@@ -31695,6 +31703,10 @@ msgstr "Klassischer Sampler"
 #: app/routes/($lang)._main.achievements._index/components/achievements-page.tsx
 msgid "実績"
 msgstr "Erfolge"
+
+#: app/routes/($lang).generation_.studio/components/studio-share-dialog.tsx
+msgid "描画に入れた写真は共有されません"
+msgstr "Fotos, die für die Zeichnung verwendet werden, werden nicht geteilt"
 
 #: app/routes/($lang)._main.themes.proposals.new/route.tsx
 msgctxt "Sign in to propose"

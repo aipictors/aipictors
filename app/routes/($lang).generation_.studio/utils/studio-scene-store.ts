@@ -16,6 +16,7 @@ export type StudioTaskScene = {
 
 const DB_NAME = "aipictors-studio"
 const STORE = "task-scenes"
+const IMAGE_STORE = "drawing-images"
 const MAX_RECORDS = 200
 const UPDATED_EVENT = "studio:task-scenes-updated"
 export const studioRestoreRequestKey = "aipictors:studio:restore-task-scene"
@@ -26,9 +27,15 @@ const openDb = () =>
       reject(new Error("indexedDB unavailable"))
       return
     }
-    const request = indexedDB.open(DB_NAME, 1)
+    const request = indexedDB.open(DB_NAME, 2)
     request.onupgradeneeded = () => {
-      request.result.createObjectStore(STORE, { keyPath: "nanoid" })
+      const db = request.result
+      if (!db.objectStoreNames.contains(STORE)) {
+        db.createObjectStore(STORE, { keyPath: "nanoid" })
+      }
+      if (!db.objectStoreNames.contains(IMAGE_STORE)) {
+        db.createObjectStore(IMAGE_STORE, { keyPath: "id" })
+      }
     }
     request.onsuccess = () => resolve(request.result)
     request.onerror = () => reject(request.error)
@@ -37,11 +44,14 @@ const openDb = () =>
 const run = async <T>(
   mode: IDBTransactionMode,
   action: (store: IDBObjectStore) => IDBRequest<T>,
+  storeName = STORE,
 ): Promise<T> => {
   const db = await openDb()
   try {
     return await new Promise<T>((resolve, reject) => {
-      const request = action(db.transaction(STORE, mode).objectStore(STORE))
+      const request = action(
+        db.transaction(storeName, mode).objectStore(storeName),
+      )
       request.onsuccess = () => resolve(request.result)
       request.onerror = () => reject(request.error)
     })
@@ -140,6 +150,65 @@ export function useStudioTaskScenes() {
   return scenes
 }
 
+/**
+ * 描画に差し込んだ写真の中身（縮小した WebP の data URL）。シーンには ID だけ入れる
+ */
+const drawingImageSources = new Map<string, string>()
+
+export const getCachedDrawingImage = (id: string) =>
+  drawingImageSources.get(id) ?? null
+
+/** 写真を保存する。容量が足りないなどで書けなければ false */
+export const putDrawingImage = async (
+  id: string,
+  src: string,
+): Promise<boolean> => {
+  try {
+    await run(
+      "readwrite",
+      (store) => store.put({ id, src, savedAt: Date.now() }),
+      IMAGE_STORE,
+    )
+    drawingImageSources.set(id, src)
+    return true
+  } catch {
+    return false
+  }
+}
+
+/** 写真の中身を取り出す（メモリに無ければ IndexedDB から。無ければ null） */
+export const loadDrawingImage = async (id: string): Promise<string | null> => {
+  const cached = drawingImageSources.get(id)
+  if (cached !== undefined) return cached
+  try {
+    const record = await run<{ src: string } | undefined>(
+      "readonly",
+      (store) => store.get(id),
+      IMAGE_STORE,
+    )
+    if (record === undefined) return null
+    drawingImageSources.set(id, record.src)
+    return record.src
+  } catch {
+    return null
+  }
+}
+
+/** 写真の中身（サムネ表示用） */
+export function useDrawingImageSrc(id: string) {
+  const [src, setSrc] = useState<string | null>(() => getCachedDrawingImage(id))
+  useEffect(() => {
+    let isActive = true
+    void loadDrawingImage(id).then((value) => {
+      if (isActive) setSrc(value)
+    })
+    return () => {
+      isActive = false
+    }
+  }, [id])
+  return src
+}
+
 /** 3D ビューの画像（PNG の data URL）を、小さい WebP の data URL にする */
 export const toSceneThumbnail = (
   dataUrl: string,
@@ -161,7 +230,11 @@ export const toSceneThumbnail = (
       }
       ctx.drawImage(image, 0, 0, canvas.width, canvas.height)
       const webp = canvas.toDataURL("image/webp", 0.7)
-      resolve(webp.startsWith("data:image/webp") ? webp : canvas.toDataURL("image/jpeg", 0.7))
+      resolve(
+        webp.startsWith("data:image/webp")
+          ? webp
+          : canvas.toDataURL("image/jpeg", 0.7),
+      )
     }
     image.onerror = () => resolve(null)
     image.src = dataUrl

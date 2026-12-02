@@ -7775,8 +7775,8 @@ msgid "ぴくたーちゃんのプロフィール・3D モデル・イラスト�
 msgstr "ぴくたーちゃんのプロフィール・3D モデル・イラスト用の素材はこちら"
 
 #: app/routes/($lang).generation_.studio/components/studio-side-nav.tsx
-msgid "写真は画面にドラッグしたり、貼り付け（Ctrl/Cmd+V）でも入れられます。入れた写真は 3D の画面の見本・サムネイルに重なります（生成には線・骨格・奥行きと同じく、今は写真そのものは送りません）。他の人が撮った写真・実在の人物の写真は、権利や肖像に気をつけてください"
-msgstr "写真は画面にドラッグしたり、貼り付け（Ctrl/Cmd+V）でも入れられます。入れた写真は 3D の画面の見本・サムネイルに重なります（生成には線・骨格・奥行きと同じく、今は写真そのものは送りません）。他の人が撮った写真・実在の人物の写真は、権利や肖像に気をつけてください"
+#~ msgid "写真は画面にドラッグしたり、貼り付け（Ctrl/Cmd+V）でも入れられます。入れた写真は 3D の画面の見本・サムネイルに重なります（生成には線・骨格・奥行きと同じく、今は写真そのものは送りません）。他の人が撮った写真・実在の人物の写真は、権利や肖像に気をつけてください"
+#~ msgstr "写真は画面にドラッグしたり、貼り付け（Ctrl/Cmd+V）でも入れられます。入れた写真は 3D の画面の見本・サムネイルに重なります（生成には線・骨格・奥行きと同じく、今は写真そのものは送りません）。他の人が撮った写真・実在の人物の写真は、権利や肖像に気をつけてください"
 
 #: app/routes/($lang).requests.$request/route.tsx
 msgid "手数料（10%）"
@@ -15426,6 +15426,10 @@ msgctxt "gacha-prize"
 msgid "虹色に移ろう翼と光の輪、七色の宝石"
 msgstr "虹色に移ろう翼と光の輪、七色の宝石"
 
+#: app/routes/($lang).generation_.studio/components/studio-page.tsx
+msgid "写真を保存できませんでした（空き容量を確認してください）"
+msgstr "写真を保存できませんでした（空き容量を確認してください）"
+
 #: app/routes/($lang)._main.posts._index/components/posts-index-view.tsx
 msgid "Aipictorsに投稿されたAIイラスト・AIフォト・AI動画・AI小説の一覧です。"
 msgstr "Aipictorsに投稿されたAIイラスト・AIフォト・AI動画・AI小説の一覧です。"
@@ -22823,6 +22827,10 @@ msgstr "1,000 枚以上なら 1 割おまけ！"
 #: app/routes/($lang).generation._index/components/config-view/generation-config-noise.tsx
 msgid "・同じ設定でも Seed やプロンプトで仕上がりは変わります。何回か試してみてください"
 msgstr "・同じ設定でも Seed やプロンプトで仕上がりは変わります。何回か試してみてください"
+
+#: app/routes/($lang).generation_.studio/components/studio-side-nav.tsx
+msgid "写真は画面にドラッグしたり、貼り付け（Ctrl/Cmd+V）でも入れられます。入れた写真は 3D の画面の見本・サムネイルに重なりますが、生成にはまだ送られず、シーンの共有にも含まれません（このブラウザの中だけに保存されます）。他の人が撮った写真・実在の人物の写真は、権利や肖像に気をつけてください"
+msgstr "写真は画面にドラッグしたり、貼り付け（Ctrl/Cmd+V）でも入れられます。入れた写真は 3D の画面の見本・サムネイルに重なりますが、生成にはまだ送られず、シーンの共有にも含まれません（このブラウザの中だけに保存されます）。他の人が撮った写真・実在の人物の写真は、権利や肖像に気をつけてください"
 
 #: app/config.ts
 msgctxt "meta"
@@ -31697,6 +31705,10 @@ msgstr "昔からある描き方"
 #: app/routes/($lang)._main.achievements._index/components/achievements-page.tsx
 msgid "実績"
 msgstr "実績"
+
+#: app/routes/($lang).generation_.studio/components/studio-share-dialog.tsx
+msgid "描画に入れた写真は共有されません"
+msgstr "描画に入れた写真は共有されません"
 
 #: app/routes/($lang)._main.themes.proposals.new/route.tsx
 msgctxt "Sign in to propose"

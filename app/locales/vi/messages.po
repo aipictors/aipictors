@@ -7775,8 +7775,8 @@ msgid "ぴくたーちゃんのプロフィール・3D モデル・イラスト�
 msgstr "Hồ sơ, mô hình 3D và tài nguyên minh họa của Pictor-chan tại đây"
 
 #: app/routes/($lang).generation_.studio/components/studio-side-nav.tsx
-msgid "写真は画面にドラッグしたり、貼り付け（Ctrl/Cmd+V）でも入れられます。入れた写真は 3D の画面の見本・サムネイルに重なります（生成には線・骨格・奥行きと同じく、今は写真そのものは送りません）。他の人が撮った写真・実在の人物の写真は、権利や肖像に気をつけてください"
-msgstr "Bạn có thể thêm ảnh bằng cách kéo thả vào màn hình hoặc dán ảnh (Ctrl/Cmd+V). Ảnh đã thêm sẽ đè lên bản xem trước/hình thu nhỏ của màn hình 3D (giống như các đường nét, khung xương và độ sâu, ảnh hiện tại chưa được gửi để tạo). Vui lòng chú ý đến quyền tác giả và quyền hình ảnh khi sử dụng ảnh do người khác chụp hoặc ảnh người thật."
+#~ msgid "写真は画面にドラッグしたり、貼り付け（Ctrl/Cmd+V）でも入れられます。入れた写真は 3D の画面の見本・サムネイルに重なります（生成には線・骨格・奥行きと同じく、今は写真そのものは送りません）。他の人が撮った写真・実在の人物の写真は、権利や肖像に気をつけてください"
+#~ msgstr "Bạn có thể thêm ảnh bằng cách kéo thả vào màn hình hoặc dán ảnh (Ctrl/Cmd+V). Ảnh đã thêm sẽ đè lên bản xem trước/hình thu nhỏ của màn hình 3D (giống như các đường nét, khung xương và độ sâu, ảnh hiện tại chưa được gửi để tạo). Vui lòng chú ý đến quyền tác giả và quyền hình ảnh khi sử dụng ảnh do người khác chụp hoặc ảnh người thật."
 
 #: app/routes/($lang).requests.$request/route.tsx
 msgid "手数料（10%）"
@@ -15426,6 +15426,10 @@ msgctxt "gacha-prize"
 msgid "虹色に移ろう翼と光の輪、七色の宝石"
 msgstr "Đôi cánh chuyển màu cầu vồng, vòng sáng và viên ngọc bảy màu"
 
+#: app/routes/($lang).generation_.studio/components/studio-page.tsx
+msgid "写真を保存できませんでした（空き容量を確認してください）"
+msgstr "Không thể lưu ảnh (vui lòng kiểm tra dung lượng trống)"
+
 #: app/routes/($lang)._main.posts._index/components/posts-index-view.tsx
 msgid "Aipictorsに投稿されたAIイラスト・AIフォト・AI動画・AI小説の一覧です。"
 msgstr "Danh sách các ảnh minh hoạ AI, ảnh AI, video AI, truyện AI đã đăng lên Aipictors."
@@ -22823,6 +22827,10 @@ msgstr "Tặng thêm 10% nếu mua từ 1,000 xu!"
 #: app/routes/($lang).generation._index/components/config-view/generation-config-noise.tsx
 msgid "・同じ設定でも Seed やプロンプトで仕上がりは変わります。何回か試してみてください"
 msgstr "- Dù cùng cài đặt, kết quả sẽ thay đổi theo Seed và prompt. Hãy thử vài lần nhé"
+
+#: app/routes/($lang).generation_.studio/components/studio-side-nav.tsx
+msgid "写真は画面にドラッグしたり、貼り付け（Ctrl/Cmd+V）でも入れられます。入れた写真は 3D の画面の見本・サムネイルに重なりますが、生成にはまだ送られず、シーンの共有にも含まれません（このブラウザの中だけに保存されます）。他の人が撮った写真・実在の人物の写真は、権利や肖像に気をつけてください"
+msgstr "Bạn cũng có thể thêm ảnh bằng cách kéo vào màn hình hoặc dán (Ctrl/Cmd+V). Ảnh đã thêm sẽ hiển thị đè lên các mẫu/ảnh thu nhỏ của màn hình 3D, nhưng chưa được gửi đi để tạo ảnh và cũng không bao gồm khi chia sẻ cảnh (ảnh chỉ được lưu trong trình duyệt này). Vui lòng lưu ý về quyền tác giả và quyền hình ảnh khi sử dụng ảnh của người khác hoặc ảnh người thật."
 
 #: app/config.ts
 msgctxt "meta"
@@ -31697,6 +31705,10 @@ msgstr "Sampler cổ điển"
 #: app/routes/($lang)._main.achievements._index/components/achievements-page.tsx
 msgid "実績"
 msgstr "Thành tích"
+
+#: app/routes/($lang).generation_.studio/components/studio-share-dialog.tsx
+msgid "描画に入れた写真は共有されません"
+msgstr "Ảnh dùng để vẽ sẽ không được chia sẻ"
 
 #: app/routes/($lang)._main.themes.proposals.new/route.tsx
 msgctxt "Sign in to propose"

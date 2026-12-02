@@ -7774,8 +7774,8 @@ msgid "ぴくたーちゃんのプロフィール・3D モデル・イラスト�
 msgstr "Pictor-chan의 프로필, 3D 모델, 창작 소재"
 
 #: app/routes/($lang).generation_.studio/components/studio-side-nav.tsx
-msgid "写真は画面にドラッグしたり、貼り付け（Ctrl/Cmd+V）でも入れられます。入れた写真は 3D の画面の見本・サムネイルに重なります（生成には線・骨格・奥行きと同じく、今は写真そのものは送りません）。他の人が撮った写真・実在の人物の写真は、権利や肖像に気をつけてください"
-msgstr "사진은 화면으로 드래그하거나 붙여넣기(Ctrl/Cmd+V)하여 추가할 수 있습니다. 추가된 사진은 3D 화면의 견본이나 썸네일 위에 겹쳐 표시됩니다(생성 시에는 선, 골격, 깊이와 마찬가지로 현재 사진 자체는 전송되지 않습니다). 다른 사람이 찍은 사진이나 실존 인물의 사진은 저작권 및 초상권을 주의해 주시기 바랍니다."
+#~ msgid "写真は画面にドラッグしたり、貼り付け（Ctrl/Cmd+V）でも入れられます。入れた写真は 3D の画面の見本・サムネイルに重なります（生成には線・骨格・奥行きと同じく、今は写真そのものは送りません）。他の人が撮った写真・実在の人物の写真は、権利や肖像に気をつけてください"
+#~ msgstr "사진은 화면으로 드래그하거나 붙여넣기(Ctrl/Cmd+V)하여 추가할 수 있습니다. 추가된 사진은 3D 화면의 견본이나 썸네일 위에 겹쳐 표시됩니다(생성 시에는 선, 골격, 깊이와 마찬가지로 현재 사진 자체는 전송되지 않습니다). 다른 사람이 찍은 사진이나 실존 인물의 사진은 저작권 및 초상권을 주의해 주시기 바랍니다."
 
 #: app/routes/($lang).requests.$request/route.tsx
 msgid "手数料（10%）"
@@ -15424,6 +15424,10 @@ msgctxt "gacha-prize"
 msgid "虹色に移ろう翼と光の輪、七色の宝石"
 msgstr "무지갯빛으로 변하는 날개와 빛의 고리, 일곱 빛깔 보석"
 
+#: app/routes/($lang).generation_.studio/components/studio-page.tsx
+msgid "写真を保存できませんでした（空き容量を確認してください）"
+msgstr "사진을 저장할 수 없었습니다(저장 공간을 확인해 주세요)"
+
 #: app/routes/($lang)._main.posts._index/components/posts-index-view.tsx
 msgid "Aipictorsに投稿されたAIイラスト・AIフォト・AI動画・AI小説の一覧です。"
 msgstr "Aipictors에 게시된 AI 일러스트, AI 포토, AI 동영상, AI 소설 목록이에요."
@@ -22821,6 +22825,10 @@ msgstr "1,000개 이상 사면 10% 추가!"
 #: app/routes/($lang).generation._index/components/config-view/generation-config-noise.tsx
 msgid "・同じ設定でも Seed やプロンプトで仕上がりは変わります。何回か試してみてください"
 msgstr "・같은 설정이라도 Seed나 프롬프트에 따라 결과물이 달라져요. 여러 번 시도해 보세요."
+
+#: app/routes/($lang).generation_.studio/components/studio-side-nav.tsx
+msgid "写真は画面にドラッグしたり、貼り付け（Ctrl/Cmd+V）でも入れられます。入れた写真は 3D の画面の見本・サムネイルに重なりますが、生成にはまだ送られず、シーンの共有にも含まれません（このブラウザの中だけに保存されます）。他の人が撮った写真・実在の人物の写真は、権利や肖像に気をつけてください"
+msgstr "사진은 화면으로 드래그하거나 붙여넣기(Ctrl/Cmd+V)해서 추가할 수 있습니다. 추가한 사진은 3D 화면의 견본이나 썸네일 위에 겹쳐 보이지만, 아직 생성에 반영되지 않으며 장면 공유 시에도 포함되지 않습니다(이 브라우저에만 저장됩니다). 다른 사람이 찍은 사진이나 실존 인물의 사진을 사용할 때는 권리 및 초상권에 주의해 주세요."
 
 #: app/config.ts
 msgctxt "meta"
@@ -31695,6 +31703,10 @@ msgstr "예전부터 쓰인 방식"
 #: app/routes/($lang)._main.achievements._index/components/achievements-page.tsx
 msgid "実績"
 msgstr "업적"
+
+#: app/routes/($lang).generation_.studio/components/studio-share-dialog.tsx
+msgid "描画に入れた写真は共有されません"
+msgstr "그리기 작업에 사용된 사진은 공유되지 않습니다"
 
 #: app/routes/($lang)._main.themes.proposals.new/route.tsx
 msgctxt "Sign in to propose"

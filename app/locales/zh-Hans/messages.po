@@ -7774,8 +7774,8 @@ msgid "ぴくたーちゃんのプロフィール・3D モデル・イラスト�
 msgstr "Pictor-chan 的个人资料、3D 模型和创作素材请看这里"
 
 #: app/routes/($lang).generation_.studio/components/studio-side-nav.tsx
-msgid "写真は画面にドラッグしたり、貼り付け（Ctrl/Cmd+V）でも入れられます。入れた写真は 3D の画面の見本・サムネイルに重なります（生成には線・骨格・奥行きと同じく、今は写真そのものは送りません）。他の人が撮った写真・実在の人物の写真は、権利や肖像に気をつけてください"
-msgstr "可以通过将照片拖动到屏幕上或粘贴（Ctrl/Cmd+V）来添加照片。添加的照片会覆盖 3D 屏幕预览/缩略图（与线条、骨架和深度一样，目前照片本身不会被发送用于生成）。请在使用他人拍摄的照片或真人照片时注意版权和肖像权。"
+#~ msgid "写真は画面にドラッグしたり、貼り付け（Ctrl/Cmd+V）でも入れられます。入れた写真は 3D の画面の見本・サムネイルに重なります（生成には線・骨格・奥行きと同じく、今は写真そのものは送りません）。他の人が撮った写真・実在の人物の写真は、権利や肖像に気をつけてください"
+#~ msgstr "可以通过将照片拖动到屏幕上或粘贴（Ctrl/Cmd+V）来添加照片。添加的照片会覆盖 3D 屏幕预览/缩略图（与线条、骨架和深度一样，目前照片本身不会被发送用于生成）。请在使用他人拍摄的照片或真人照片时注意版权和肖像权。"
 
 #: app/routes/($lang).requests.$request/route.tsx
 msgid "手数料（10%）"
@@ -15424,6 +15424,10 @@ msgctxt "gacha-prize"
 msgid "虹色に移ろう翼と光の輪、七色の宝石"
 msgstr "渐变虹彩的双翼与光环，七色宝石"
 
+#: app/routes/($lang).generation_.studio/components/studio-page.tsx
+msgid "写真を保存できませんでした（空き容量を確認してください）"
+msgstr "无法保存照片（请检查剩余空间）"
+
 #: app/routes/($lang)._main.posts._index/components/posts-index-view.tsx
 msgid "Aipictorsに投稿されたAIイラスト・AIフォト・AI動画・AI小説の一覧です。"
 msgstr "这是发布在 Aipictors 的 AI 插画、AI 照片、AI 视频和 AI 小说的列表。"
@@ -22821,6 +22825,10 @@ msgstr "购买 1,000 枚以上额外赠送 10%！"
 #: app/routes/($lang).generation._index/components/config-view/generation-config-noise.tsx
 msgid "・同じ設定でも Seed やプロンプトで仕上がりは変わります。何回か試してみてください"
 msgstr "- 即使设置相同，效果也会因 Seed 和提示词而异。请多尝试几次"
+
+#: app/routes/($lang).generation_.studio/components/studio-side-nav.tsx
+msgid "写真は画面にドラッグしたり、貼り付け（Ctrl/Cmd+V）でも入れられます。入れた写真は 3D の画面の見本・サムネイルに重なりますが、生成にはまだ送られず、シーンの共有にも含まれません（このブラウザの中だけに保存されます）。他の人が撮った写真・実在の人物の写真は、権利や肖像に気をつけてください"
+msgstr "你可以通过拖拽或粘贴（Ctrl/Cmd+V）将照片放入屏幕中。添加的照片会覆盖在3D屏幕的示例或缩略图上，但尚未发送至生成，也不会包含在分享的场景中（仅保存在当前浏览器中）。使用他人拍摄的照片或真实人物照片时，请注意版权及肖像权问题。"
 
 #: app/config.ts
 msgctxt "meta"
@@ -31695,6 +31703,10 @@ msgstr "经典的绘制方式"
 #: app/routes/($lang)._main.achievements._index/components/achievements-page.tsx
 msgid "実績"
 msgstr "成就"
+
+#: app/routes/($lang).generation_.studio/components/studio-share-dialog.tsx
+msgid "描画に入れた写真は共有されません"
+msgstr "用于绘图的照片不会被分享"
 
 #: app/routes/($lang)._main.themes.proposals.new/route.tsx
 msgctxt "Sign in to propose"

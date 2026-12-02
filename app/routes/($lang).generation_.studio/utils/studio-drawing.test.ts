@@ -9,7 +9,6 @@ import {
 
 const make = () =>
   createDrawingImage({
-    src: "data:x",
     naturalWidth: 400,
     naturalHeight: 200,
     frameWidth: 800,

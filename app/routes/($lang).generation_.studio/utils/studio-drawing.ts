@@ -1,3 +1,4 @@
+import { loadDrawingImage } from "~/routes/($lang).generation_.studio/utils/studio-scene-store"
 import {
   createStudioId,
   type StudioBlendMode,
@@ -125,7 +126,6 @@ export const drawingImageMaxEdge = 1024
 const insertFitRatio = 0.55
 
 export const createDrawingImage = (props: {
-  src: string
   /** 画像の幅 / 高さ（px） */
   naturalWidth: number
   naturalHeight: number
@@ -142,7 +142,6 @@ export const createDrawingImage = (props: {
   const shift = ((props.index ?? 0) % 5) * 0.02
   return {
     id: createStudioId("image"),
-    src: props.src,
     x: 0.5 + shift,
     y: 0.5 + shift,
     width: widthPx / props.frameWidth,
@@ -253,29 +252,29 @@ export const reorderImage = (
   return to === "front" ? [...rest, target] : [target, ...rest]
 }
 
-// 描き込むのは同期で行いたいので、読み込み済みの画像を覚えておく
+// 描き込むのは同期で行いたいので、読み込み済みの画像を ID ごとに覚えておく
 const imageCache = new Map<string, HTMLImageElement>()
 
-const loadCachedImage = (src: string) =>
-  new Promise<void>((resolve) => {
-    if (imageCache.has(src)) {
-      resolve()
-      return
-    }
+const loadCachedImage = async (id: string) => {
+  if (imageCache.has(id)) return
+  const src = await loadDrawingImage(id)
+  if (src === null) return
+  await new Promise<void>((resolve) => {
     const image = new Image()
     image.onload = () => {
-      imageCache.set(src, image)
+      imageCache.set(id, image)
       resolve()
     }
     image.onerror = () => resolve()
     image.src = src
   })
+}
 
-/** 描く前に、画像を読み込んでおく */
+/** 描く前に、写真を IndexedDB から取り出して読み込んでおく（見つからない写真は描かない） */
 export const preloadDrawingImages = async (layers: StudioDrawingLayer[]) => {
   await Promise.all(
     layers.flatMap((layer) =>
-      (layer.images ?? []).map((image) => loadCachedImage(image.src)),
+      (layer.images ?? []).map((image) => loadCachedImage(image.id)),
     ),
   )
 }
@@ -288,7 +287,7 @@ export const drawDrawingImages = (
   images: StudioDrawingImage[],
 ) => {
   for (const item of images) {
-    const element = imageCache.get(item.src)
+    const element = imageCache.get(item.id)
     if (element === undefined) continue
     const { cx, cy, w, h } = imageBox(item, width, height)
     ctx.save()

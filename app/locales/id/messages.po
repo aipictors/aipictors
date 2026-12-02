@@ -7775,8 +7775,8 @@ msgid "ぴくたーちゃんのプロフィール・3D モデル・イラスト�
 msgstr "Profil Pictor-chan, model 3D, dan materi ilustrasi ada di sini"
 
 #: app/routes/($lang).generation_.studio/components/studio-side-nav.tsx
-msgid "写真は画面にドラッグしたり、貼り付け（Ctrl/Cmd+V）でも入れられます。入れた写真は 3D の画面の見本・サムネイルに重なります（生成には線・骨格・奥行きと同じく、今は写真そのものは送りません）。他の人が撮った写真・実在の人物の写真は、権利や肖像に気をつけてください"
-msgstr "Anda bisa menambahkan foto dengan menyeretnya ke layar atau menempelnya (Ctrl/Cmd+V). Foto yang ditambahkan akan menutupi pratinjau/thumbnail layar 3D (seperti halnya garis, kerangka, dan kedalaman, foto itu sendiri saat ini tidak dikirim untuk proses pembuatan). Harap perhatikan hak cipta dan hak potret saat menggunakan foto orang lain atau foto orang nyata."
+#~ msgid "写真は画面にドラッグしたり、貼り付け（Ctrl/Cmd+V）でも入れられます。入れた写真は 3D の画面の見本・サムネイルに重なります（生成には線・骨格・奥行きと同じく、今は写真そのものは送りません）。他の人が撮った写真・実在の人物の写真は、権利や肖像に気をつけてください"
+#~ msgstr "Anda bisa menambahkan foto dengan menyeretnya ke layar atau menempelnya (Ctrl/Cmd+V). Foto yang ditambahkan akan menutupi pratinjau/thumbnail layar 3D (seperti halnya garis, kerangka, dan kedalaman, foto itu sendiri saat ini tidak dikirim untuk proses pembuatan). Harap perhatikan hak cipta dan hak potret saat menggunakan foto orang lain atau foto orang nyata."
 
 #: app/routes/($lang).requests.$request/route.tsx
 msgid "手数料（10%）"
@@ -15426,6 +15426,10 @@ msgctxt "gacha-prize"
 msgid "虹色に移ろう翼と光の輪、七色の宝石"
 msgstr "Sayap yang berganti warna pelangi, cincin cahaya, dan permata tujuh warna"
 
+#: app/routes/($lang).generation_.studio/components/studio-page.tsx
+msgid "写真を保存できませんでした（空き容量を確認してください）"
+msgstr "Gagal menyimpan foto (periksa ruang penyimpanan Anda)"
+
 #: app/routes/($lang)._main.posts._index/components/posts-index-view.tsx
 msgid "Aipictorsに投稿されたAIイラスト・AIフォト・AI動画・AI小説の一覧です。"
 msgstr "Daftar ilustrasi AI, foto AI, video AI, dan novel AI yang diposting di Aipictors."
@@ -22823,6 +22827,10 @@ msgstr "Beli 1.000+ dan dapatkan ekstra 10%!"
 #: app/routes/($lang).generation._index/components/config-view/generation-config-noise.tsx
 msgid "・同じ設定でも Seed やプロンプトで仕上がりは変わります。何回か試してみてください"
 msgstr "・Walaupun pengaturannya sama, hasilnya berubah tergantung pada Seed dan prompt. Silakan coba beberapa kali"
+
+#: app/routes/($lang).generation_.studio/components/studio-side-nav.tsx
+msgid "写真は画面にドラッグしたり、貼り付け（Ctrl/Cmd+V）でも入れられます。入れた写真は 3D の画面の見本・サムネイルに重なりますが、生成にはまだ送られず、シーンの共有にも含まれません（このブラウザの中だけに保存されます）。他の人が撮った写真・実在の人物の写真は、権利や肖像に気をつけてください"
+msgstr "Anda juga dapat menambahkan foto dengan menyeretnya ke layar atau menempelnya (Ctrl/Cmd+V). Foto yang ditambahkan akan muncul di atas contoh/thumbnail layar 3D, namun belum dikirim untuk pembuatan dan tidak akan disertakan saat berbagi scene (hanya disimpan di peramban ini saja). Harap perhatikan hak cipta dan hak potret saat menggunakan foto orang lain atau foto orang asli."
 
 #: app/config.ts
 msgctxt "meta"
@@ -31697,6 +31705,10 @@ msgstr "Sampler klasik"
 #: app/routes/($lang)._main.achievements._index/components/achievements-page.tsx
 msgid "実績"
 msgstr "Pencapaian"
+
+#: app/routes/($lang).generation_.studio/components/studio-share-dialog.tsx
+msgid "描画に入れた写真は共有されません"
+msgstr "Foto yang digunakan untuk menggambar tidak dibagikan"
 
 #: app/routes/($lang)._main.themes.proposals.new/route.tsx
 msgctxt "Sign in to propose"

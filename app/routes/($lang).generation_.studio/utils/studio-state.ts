@@ -119,9 +119,8 @@ export type StudioStroke = {
 
 /** 描画レイヤーに差し込んだ写真。位置・大きさは枠（生成する画像）に対する割合 */
 export type StudioDrawingImage = {
+  /** 画像の ID（中身は IndexedDB の studio-scene-store に入れる。シーンの JSON には入れない） */
   id: string
-  /** 縮小した画像（WebP の data URL） */
-  src: string
   /** 中心の位置（枠の幅・高さに対する 0〜1） */
   x: number
   y: number

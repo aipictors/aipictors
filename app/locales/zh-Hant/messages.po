@@ -7774,8 +7774,8 @@ msgid "ぴくたーちゃんのプロフィール・3D モデル・イラスト�
 msgstr "Pictor-chan 的個人檔案、3D 模型與創作素材"
 
 #: app/routes/($lang).generation_.studio/components/studio-side-nav.tsx
-msgid "写真は画面にドラッグしたり、貼り付け（Ctrl/Cmd+V）でも入れられます。入れた写真は 3D の画面の見本・サムネイルに重なります（生成には線・骨格・奥行きと同じく、今は写真そのものは送りません）。他の人が撮った写真・実在の人物の写真は、権利や肖像に気をつけてください"
-msgstr "可以透過將照片拖曳到畫面上，或使用貼上（Ctrl/Cmd+V）的方式來加入。放入的照片會重疊在 3D 畫面的範本與縮圖上（與線條、骨架、深度資訊相同，目前不會將照片本身送出生成）。使用他人拍攝的照片或真實人物的照片時，請務必留意著作權與肖像權相關問題。"
+#~ msgid "写真は画面にドラッグしたり、貼り付け（Ctrl/Cmd+V）でも入れられます。入れた写真は 3D の画面の見本・サムネイルに重なります（生成には線・骨格・奥行きと同じく、今は写真そのものは送りません）。他の人が撮った写真・実在の人物の写真は、権利や肖像に気をつけてください"
+#~ msgstr "可以透過將照片拖曳到畫面上，或使用貼上（Ctrl/Cmd+V）的方式來加入。放入的照片會重疊在 3D 畫面的範本與縮圖上（與線條、骨架、深度資訊相同，目前不會將照片本身送出生成）。使用他人拍攝的照片或真實人物的照片時，請務必留意著作權與肖像權相關問題。"
 
 #: app/routes/($lang).requests.$request/route.tsx
 msgid "手数料（10%）"
@@ -15424,6 +15424,10 @@ msgctxt "gacha-prize"
 msgid "虹色に移ろう翼と光の輪、七色の宝石"
 msgstr "變幻虹彩的羽翼與光環，七色寶石"
 
+#: app/routes/($lang).generation_.studio/components/studio-page.tsx
+msgid "写真を保存できませんでした（空き容量を確認してください）"
+msgstr "無法儲存圖片（請檢查儲存空間是否充足）"
+
 #: app/routes/($lang)._main.posts._index/components/posts-index-view.tsx
 msgid "Aipictorsに投稿されたAIイラスト・AIフォト・AI動画・AI小説の一覧です。"
 msgstr "在 Aipictors 發布的 AI 插畫、AI 照片、AI 影片、AI 小說一覽。"
@@ -22821,6 +22825,10 @@ msgstr "購買 1,000 枚以上加贈 10%！"
 #: app/routes/($lang).generation._index/components/config-view/generation-config-noise.tsx
 msgid "・同じ設定でも Seed やプロンプトで仕上がりは変わります。何回か試してみてください"
 msgstr "- 即使設定相同，結果也會因 Seed 或提示詞而異。請多嘗試幾次"
+
+#: app/routes/($lang).generation_.studio/components/studio-side-nav.tsx
+msgid "写真は画面にドラッグしたり、貼り付け（Ctrl/Cmd+V）でも入れられます。入れた写真は 3D の画面の見本・サムネイルに重なりますが、生成にはまだ送られず、シーンの共有にも含まれません（このブラウザの中だけに保存されます）。他の人が撮った写真・実在の人物の写真は、権利や肖像に気をつけてください"
+msgstr "您可以透過將圖片拖曳至螢幕或使用貼上功能（Ctrl/Cmd+V）來加入圖片。加入的圖片會覆蓋在 3D 畫面範例或縮圖上方，但目前尚未發送至生成程序，也不會包含在場景分享中（僅儲存於此瀏覽器中）。若使用他人拍攝的圖片或真實人物照片，請留意版權與肖像權相關規範。"
 
 #: app/config.ts
 msgctxt "meta"
@@ -31695,6 +31703,10 @@ msgstr "傳統取樣方式"
 #: app/routes/($lang)._main.achievements._index/components/achievements-page.tsx
 msgid "実績"
 msgstr "成就"
+
+#: app/routes/($lang).generation_.studio/components/studio-share-dialog.tsx
+msgid "描画に入れた写真は共有されません"
+msgstr "用於繪圖的圖片不會被分享"
 
 #: app/routes/($lang)._main.themes.proposals.new/route.tsx
 msgctxt "Sign in to propose"

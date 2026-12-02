@@ -2,6 +2,7 @@ import { describe, expect, test } from "bun:test"
 import {
   applySharedStudioScene,
   findSceneDataImages,
+  hasDrawingImages,
   normalizeStudioShareTags,
   parseSharedStudioScene,
   replaceSceneDataImages,
@@ -9,6 +10,7 @@ import {
   toShareableScene,
   toShareKindsForLayer,
 } from "~/routes/($lang).generation_.studio/utils/studio-share"
+import { createDrawingLayer } from "~/routes/($lang).generation_.studio/utils/studio-state"
 import {
   addLayer,
   createBackgroundLayer,
@@ -179,4 +181,27 @@ test("背景の data URL をアップロードした URL に置き換える", ()
     ]),
   )
   expect(findSceneDataImages(replaced)).toEqual([])
+})
+
+describe("drawing images are not shared", () => {
+  test("SCENE の共有から写真を外す", () => {
+    const layer = {
+      ...createDrawingLayer({ name: "d", camera: null }),
+      images: [
+        {
+          id: "i1",
+          x: 0.5,
+          y: 0.5,
+          width: 0.3,
+          ratio: 1,
+          rotation: 0,
+          opacity: 1,
+        },
+      ],
+    }
+    const scene = { ...makeScene(), layers: [layer] }
+    expect(hasDrawingImages(scene)).toBe(true)
+    const shared = toShareableScene(scene, "SCENE")
+    expect(shared && hasDrawingImages(shared)).toBe(false)
+  })
 })
