@@ -67,8 +67,12 @@ export const toPhotoCompositePrompt = (
   preset: PhotoCompositePreset,
 ) => `${photoCompositeBasePrompt}, ${preset.prompt}, ${material.scene}`
 
-/** 縁の明るい枠が出やすい素材の指定: マスクの縁を広くぼかし、周りの景色を少し多く見せて馴染ませる */
-const tuned: PhotoInpaintOptions = { maskBlur: 16, padding: 32 }
+/** 全素材・自分の写真に共通の描き直しの指定（余白は 0 のまま。頭が切れるため）。マスクはスリムな人型を少し膨らませてぼかす */
+export const photoCompositeInpaint: {
+  fill: string
+  denoise: number
+  options: PhotoInpaintOptions
+} = { fill: "1", denoise: 0.85, options: { maskBlur: 12 } }
 
 export const photoCompositeMaterials: PhotoCompositeMaterial[] = [
   {
@@ -122,7 +126,6 @@ export const photoCompositeMaterials: PhotoCompositeMaterial[] = [
     sizeType: "SD3_832_1216",
     placement: { cx: 0.5, cy: 0.93, h: 0.55 },
     scene: "standing on a wet street, rainy dusk, reflections on the ground",
-    inpaint: { fill: "1", denoise: 0.95, options: tuned },
     presets: [
       {
         id: "umbrella",
@@ -144,7 +147,6 @@ export const photoCompositeMaterials: PhotoCompositeMaterial[] = [
     sizeType: "SD3_1216_832",
     placement: { cx: 0.42, cy: 0.98, h: 0.8 },
     scene: "standing in a cozy cafe, warm indoor light",
-    inpaint: { fill: "1", denoise: 0.97 },
     presets: [
       {
         id: "coffee",
@@ -202,7 +204,6 @@ export const photoCompositeMaterials: PhotoCompositeMaterial[] = [
     sizeType: "SD3_832_1216",
     placement: { cx: 0.5, cy: 0.95, h: 0.5 },
     scene: "standing on a city street at night, glowing lights, rim light",
-    inpaint: { fill: "1", denoise: 0.95, options: tuned },
     presets: [
       {
         id: "walk",
@@ -222,7 +223,6 @@ export const photoCompositeMaterials: PhotoCompositeMaterial[] = [
     sizeType: "SD3_1216_832",
     placement: { cx: 0.4, cy: 0.96, h: 0.78 },
     scene: "standing on a sandy beach, sunset glow",
-    inpaint: { fill: "1", denoise: 0.95, options: tuned },
     presets: [
       {
         id: "hat",
@@ -261,7 +261,6 @@ export const photoCompositeMaterials: PhotoCompositeMaterial[] = [
     sizeType: "SD3_832_1216",
     placement: { cx: 0.5, cy: 0.97, h: 0.55 },
     scene: "standing in a bookstore aisle, warm indoor light",
-    inpaint: { fill: "1", denoise: 0.95, options: tuned },
     presets: [
       {
         id: "read",

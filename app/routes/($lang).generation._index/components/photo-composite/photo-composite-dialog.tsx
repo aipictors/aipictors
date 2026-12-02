@@ -16,6 +16,7 @@ import { useGenerationContext } from "~/routes/($lang).generation._index/hooks/u
 import { useGenerationFaceFix } from "~/routes/($lang).generation._index/hooks/use-generation-face-fix"
 import {
   findPhotoCompositeMaterial,
+  photoCompositeInpaint,
   type PhotoCompositeMaterial,
   type PhotoCompositePreset,
   photoCompositeMaterials,
@@ -31,8 +32,6 @@ import {
   fitPhotoToGenerationSize,
   type PhotoCompositeSizeType,
   type PhotoPlacement,
-  photoCompositeDenoise,
-  photoCompositeFill,
   setPhotoComposite,
   usePhotoComposite,
 } from "~/routes/($lang).generation._index/utils/photo-composite"
@@ -121,9 +120,7 @@ export function PhotoCompositeDialog(props: Props) {
         : await fitPhotoToGenerationSize(photoUrl)
 
       context.changeI2iImageBase64(fitted.dataUrl)
-      context.changeI2iDenoisingStrengthSize(
-        material?.inpaint?.denoise ?? photoCompositeDenoise,
-      )
+      context.changeI2iDenoisingStrengthSize(photoCompositeInpaint.denoise)
       context.updateSizeType(fitted.sizeType)
 
       const modelName = photoCompositeModelNames
@@ -167,8 +164,8 @@ export function PhotoCompositeDialog(props: Props) {
         materialId: material?.id ?? null,
         presetId: preset?.id ?? null,
         maskDataUrl: null,
-        fill: material?.inpaint?.fill ?? photoCompositeFill,
-        options: material?.inpaint?.options ?? null,
+        fill: photoCompositeInpaint.fill,
+        options: photoCompositeInpaint.options,
       })
       setIsOpen(false)
       toast(

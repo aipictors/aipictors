@@ -22,7 +22,7 @@ export type PhotoInpaintOptions = {
 }
 
 /** 写真の描き直しの強さ（0.9 前後でキャラがはっきり描かれ、写真の光に馴染む） */
-export const photoCompositeDenoise = 0.92
+export const photoCompositeDenoise = 0.85
 
 /** 塗りの初期値（"1" = もとの画像） */
 export const photoCompositeFill = "1"
@@ -73,28 +73,44 @@ export const toHumanMaskShape = (
 ): PhotoMaskShape => {
   const ph = placement.h * height
   const fx = placement.cx * width
-  const fy = placement.cy * height
-  const top = fy - ph
-  const hr = ph * 0.075
-  const bw = (ph * 0.34) / 2
+  const top = placement.cy * height - ph
+  const hr = ph * 0.064
+  // 身長 ph に対する比率（7 頭身・肩幅 0.23・脚 0.17）。太い枠だとキャラがずんぐり描かれる
+  const p = (dx: number, dy: number): [number, number] => [
+    fx + dx * ph,
+    top + dy * ph,
+  ]
   return {
     polygon: [
-      [fx - bw * 0.55, top + hr * 2],
-      [fx + bw * 0.55, top + hr * 2],
-      [fx + bw, top + ph * 0.5],
-      [fx + bw * 0.75, fy],
-      [fx - bw * 0.75, fy],
-      [fx - bw, top + ph * 0.5],
+      p(-0.04, 0.12),
+      p(0.04, 0.12),
+      p(0.115, 0.17),
+      p(0.095, 0.4),
+      p(0.14, 0.55),
+      p(0.145, 0.62),
+      p(0.09, 0.64),
+      p(0.085, 1),
+      p(-0.085, 1),
+      p(-0.09, 0.64),
+      p(-0.145, 0.62),
+      p(-0.14, 0.55),
+      p(-0.095, 0.4),
+      p(-0.115, 0.17),
     ],
     ellipses: [
       // 頭
       [fx, top + hr * 1.1, hr * 1.15, hr * 1.1],
-      // 腕のふくらみ
-      [fx - bw * 1.15, top + ph * 0.375, bw * 0.45, ph * 0.175],
-      [fx + bw * 1.15, top + ph * 0.375, bw * 0.45, ph * 0.175],
+      // 腕
+      [fx - 0.15 * ph, top + 0.33 * ph, 0.04 * ph, 0.15 * ph],
+      [fx + 0.15 * ph, top + 0.33 * ph, 0.04 * ph, 0.15 * ph],
     ],
   }
 }
+
+/** 人型を外へ広げる幅・上へ広げる幅（頭の上に余裕）・縁をぼかす幅（px。生成サイズは最大 1216px） */
+const MASK_GROW = 16
+const MASK_TOP_EXTRA = 28
+const MASK_FEATHER = 10
 
 /** マスク画像（白 = 描く範囲、黒 = 写真のまま）を PNG の data URL で返す */
 export const renderPhotoCompositeMask = (
@@ -110,24 +126,37 @@ export const renderPhotoCompositeMask = (
   ctx.fillStyle = "#000"
   ctx.fillRect(0, 0, width, height)
   ctx.fillStyle = "#fff"
-  // 縁をぼかして、写真との境目が見えないようにする（ぼかせないブラウザは、そのまま）
-  if ("filter" in ctx) {
-    ctx.filter = `blur(${Math.round(Math.max(width, height) / 100)}px)`
-  }
+  ctx.strokeStyle = "#fff"
+  // 輪郭の線で太らせて、人型より少し大きく塗る
+  ctx.lineWidth = MASK_GROW * 2
+  ctx.lineJoin = "round"
   const shape = toHumanMaskShape(width, height, placement)
-  ctx.beginPath()
-  shape.polygon.forEach(([x, y], i) => {
-    if (i === 0) ctx.moveTo(x, y)
-    else ctx.lineTo(x, y)
-  })
-  ctx.closePath()
-  ctx.fill()
-  for (const [x, y, rx, ry] of shape.ellipses) {
+  for (const dy of [0, -MASK_TOP_EXTRA]) {
     ctx.beginPath()
-    ctx.ellipse(x, y, rx, ry, 0, 0, Math.PI * 2)
+    shape.polygon.forEach(([x, y], i) => {
+      if (i === 0) ctx.moveTo(x, y + dy)
+      else ctx.lineTo(x, y + dy)
+    })
+    ctx.closePath()
     ctx.fill()
+    ctx.stroke()
+    for (const [x, y, rx, ry] of shape.ellipses) {
+      ctx.beginPath()
+      ctx.ellipse(x, y + dy, rx, ry, 0, 0, Math.PI * 2)
+      ctx.fill()
+      ctx.stroke()
+    }
   }
-  return canvas.toDataURL("image/png")
+  // 縁をぼかす（ぼかせないブラウザは、そのまま）
+  if (!("filter" in ctx)) return canvas.toDataURL("image/png")
+  const blurred = document.createElement("canvas")
+  blurred.width = width
+  blurred.height = height
+  const blurCtx = blurred.getContext("2d")
+  if (!blurCtx) return canvas.toDataURL("image/png")
+  blurCtx.filter = `blur(${MASK_FEATHER}px)`
+  blurCtx.drawImage(canvas, 0, 0)
+  return blurred.toDataURL("image/png")
 }
 
 const loadImage = (src: string) =>
