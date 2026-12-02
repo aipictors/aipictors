@@ -9,6 +9,7 @@ import {
 } from "lucide-react"
 import { useCallback, useState } from "react"
 import { Button } from "~/components/ui/button"
+import { GenerationCutoutButton } from "~/routes/($lang).generation._index/components/generation-cutout-button"
 import { GenerationTasksDeleteButton } from "~/routes/($lang).generation._index/components/generation-tasks-delete-button"
 import { GenerationImageDownloadButton } from "~/routes/($lang).generation._index/components/task-view/generation-image-download-button"
 import { GenerationImagePostButton } from "~/routes/($lang).generation._index/components/task-view/generation-image-upload-button"
@@ -159,6 +160,12 @@ export function GenerationTaskListActions(props: Props) {
             selectedTaskIds={usableTaskIds}
             title={t`選んだ画像をまとめて投稿`}
             isEnable={usableTaskIds.length === 0}
+          />
+          {/* 背景を透過（選んだ画像を最大 10 枚。元の画像は残る） */}
+          <GenerationCutoutButton
+            variant="toolbar"
+            nanoids={usableTaskIds}
+            onDone={() => props.setSelectedTaskIds([])}
           />
           {/* 削除 */}
           <GenerationTasksDeleteButton

@@ -1,3 +1,4 @@
+import { GenerationCutoutButton } from "~/routes/($lang).generation._index/components/generation-cutout-button"
 import { GenerationTransparencyFrame } from "~/routes/($lang).generation._index/components/generation-transparency-frame"
 import { markGenerationRequested } from "~/hooks/use-generation-done"
 import { toLocalizedErrorMessage } from "~/utils/localized-error-message"
@@ -516,6 +517,19 @@ export function GenerationTaskEditableCard(props: Props) {
           className="md:opacity-0 md:group-hover:opacity-100"
         />
       )}
+      {/* 背景を透過ボタン（元の画像は残り、透過版が新しい履歴になる） */}
+      {!props.isImageLocked &&
+        props.isSelectDisabled &&
+        props.taskNanoid &&
+        props.task.imageUrl &&
+        props.task.thumbnailUrl &&
+        !isTransparentBackground && (
+          <GenerationCutoutButton
+            variant="overlay"
+            nanoids={[props.taskNanoid]}
+            className="absolute bottom-2 left-2 md:opacity-0 md:group-hover:opacity-100"
+          />
+        )}
       {/* 拡大ボタン */}
       {isHovered &&
         !props.isImageLocked &&
@@ -529,6 +543,7 @@ export function GenerationTaskEditableCard(props: Props) {
             imageUrl={originalImageUrl}
             thumbnailUrl={originalThumbnailUrl}
             isTransparentBackground={isTransparentBackground}
+            cutoutNanoid={props.taskNanoid || undefined}
           />
         )}
       {/* お気に入りボタン */}
@@ -571,6 +586,7 @@ export const EditableGenerationResultCardFragment = graphql(
     status
     imageUrl
     thumbnailUrl
+    isTransparentBackground
     completedAt
     estimatedSeconds
     rating

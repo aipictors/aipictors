@@ -1966,6 +1966,10 @@ msgstr "Taggnamn"
 msgid "背中合わせ"
 msgstr "Rygg mot rygg"
 
+#: app/routes/($lang).generation._index/components/generation-cutout-button.tsx
+msgid "選んだ{count}枚の人物や物だけを切り抜いて、背景が透明な PNG にします。"
+msgstr "Klipp ut de {count} valda personerna eller objekten och skapa en PNG med transparent bakgrund."
+
 #: app/routes/($lang).generation._index/utils/scene-3d.ts
 msgid "体全体"
 msgstr "Hela kroppen"
@@ -4264,6 +4268,7 @@ msgid "期間・参加タグ・対象年齢を決めて、みんなが参加で�
 msgstr "Skapa ett tema som alla kan delta i genom att välja period, deltagartagg och åldersgräns."
 
 #: app/routes/($lang).generation._index/components/config-view/generation-config-transparent-background.tsx
+#: app/routes/($lang).generation._index/components/generation-cutout-button.tsx
 msgid "背景を透過"
 msgstr "Transparent bakgrund"
 
@@ -8513,6 +8518,10 @@ msgstr "Applicerar mosaik"
 msgid "対処プロセス"
 msgstr "Hanteringsprocess"
 
+#: app/routes/($lang).generation._index/components/generation-cutout-button.tsx
+msgid "人物や物だけを切り抜いて、背景が透明な PNG にします。"
+msgstr "Klipp ut personer eller objekt och skapa en PNG med transparent bakgrund."
+
 #: app/utils/leave-survey.ts
 msgid "今は出費を減らしたい"
 msgstr "Jag måste dra ner på utgifter för tillfället"
@@ -11815,6 +11824,10 @@ msgstr "Från din nästa förnyelse den {nextDateText} fortsätter det för {ren
 #: app/routes/($lang).generation.home/components/generation-home-view.tsx
 msgid "ログイン（無料の登録）をすると、入力したプロンプトでそのまま生成が始まります。"
 msgstr "Logga in (gratis registrering) så startar genereringen direkt med din prompt."
+
+#: app/routes/($lang).generation._index/components/generation-cutout-button.tsx
+msgid "コインはかかりません（1 日 30 枚まで）"
+msgstr "Inga mynt krävs (upp till 30 per dag)"
 
 #: app/routes/($lang).my._index/components/create-album-dialog.tsx
 msgid "リンク名（英数字のみ）"
@@ -15259,6 +15272,10 @@ msgstr "Använt"
 msgid "まだフォロワーはいません"
 msgstr "Inga följare ännu"
 
+#: app/routes/($lang).generation._index/components/generation-cutout-button.tsx
+msgid "{count}枚を透過する"
+msgstr "Gör {count} bilder transparenta"
+
 #: app/lib/requests-api.ts
 msgid "受付の上限に達しています。しばらくしてからお試しください"
 msgstr "Begränsningen för antalet förfrågningar har uppnåtts. Försök igen senare"
@@ -16704,6 +16721,10 @@ msgstr "Bläddra bland offentliga serier från alla användare."
 msgid "手順"
 msgstr "Steg"
 
+#: app/routes/($lang).generation._index/components/generation-cutout-button.tsx
+msgid "数秒でできます。できあがると履歴にお知らせします"
+msgstr "Det tar några sekunder. Vi meddelar dig i din historik när det är klart."
+
 #: app/components/ads/ad-slot.tsx
 msgid "広告を非表示にする"
 msgstr "Ta bort annonser"
@@ -17015,6 +17036,10 @@ msgstr "Tillämpar ditt köp och uppdaterar saldot."
 #: app/components/plan-upsell/member-limit-upsell.tsx
 msgid "{extraCoins}コイン・会員はおまけ付き。余った分も3か月使えます"
 msgstr "{extraCoins} mynt, medlemsbonus inkluderad. Kvarvarande mynt gäller i 3 månader"
+
+#: app/routes/($lang).generation._index/components/generation-cutout-button.tsx
+msgid "一度に頼めるのは{CUTOUT_MAX_BATCH}枚までなので、先頭の{CUTOUT_MAX_BATCH}枚を処理します"
+msgstr "Du kan begära upp till {CUTOUT_MAX_BATCH} bilder åt gången, så vi bearbetar de första {CUTOUT_MAX_BATCH} bilderna."
 
 #: app/routes/($lang).settings.creator-rewards/components/creator-rewards-page.tsx
 msgid "対象は、あなた（ユーザー）への推しのうち、ファンがお金を払って買ったプレミアムコインの分です（推しはユーザーへの推しだけで、作品への推しはありません）。R18・R18G の作品を公開している方は対象外で、今までどおりコインで受け取ります。すでに記録された報酬・保留中の報酬はそのままです。"
@@ -18293,6 +18318,10 @@ msgstr "(välj valfritt antal)"
 msgid "自動更新なしのパスをご利用中です"
 msgstr "Du använder ett engångskort (ingen automatisk förnyelse)"
 
+#: app/routes/($lang).generation._index/components/generation-cutout-compare.tsx
+msgid "元"
+msgstr "Original"
+
 #: app/components/referral/referral-watcher.tsx
 msgid "無料で登録"
 msgstr "Registrera dig gratis"
@@ -18332,6 +18361,10 @@ msgstr "Vill du använda rekommenderade prompter?"
 #: app/lib/requests-api.ts
 msgid "期限切れ"
 msgstr "Utgången"
+
+#: app/routes/($lang).generation._index/components/generation-cutout-button.tsx
+msgid "切り抜く前の見本"
+msgstr "Exempel före utklippning"
 
 #: app/routes/($lang).r.users.$user/route.tsx
 msgctxt "meta"
@@ -18775,6 +18808,10 @@ msgstr "Antal verk"
 #: app/routes/($lang).generation._index/components/generation-task-sheet-view.tsx
 msgid "クリップボードにコピーされました"
 msgstr "Kopierades till urklipp"
+
+#: app/routes/($lang).generation._index/components/generation-cutout-compare.tsx
+msgid "透過後"
+msgstr "Transparent"
 
 #: app/components/sensitive/sensitive-toggle.tsx
 #: app/routes/($lang).generation_.studio/components/studio-floating-toolbar.tsx
@@ -21589,6 +21626,10 @@ msgstr "Dold"
 msgid "動画のアップロードに失敗しました"
 msgstr "Det gick inte att ladda upp videon"
 
+#: app/routes/($lang).generation._index/components/generation-cutout-button.tsx
+msgid "切り抜いた後の見本"
+msgstr "Exempel efter utklippning"
+
 #: app/components/login-dialog-content.tsx
 msgid "または"
 msgstr "eller"
@@ -21856,6 +21897,10 @@ msgstr "Samling"
 #: app/routes/($lang).events.$event._index/components/user-event-report-dialog.tsx
 msgid "運営が確認します。複数の方から通報があったお題は、確認するまで非表示になります。"
 msgstr "Vårt team kommer att granska det. Teman som rapporteras av flera personer döljs tills de granskats."
+
+#: app/routes/($lang).generation._index/components/generation-cutout-button.tsx
+msgid "元の画像は残ります（透過版は新しい履歴になります）"
+msgstr "Originalbilden sparas (den transparenta versionen visas som ett nytt objekt i historiken)."
 
 #: app/config.ts
 msgctxt "meta"
@@ -22983,6 +23028,7 @@ msgstr "Klistermärken av {0}"
 #: app/routes/($lang).generation._index/components/config-view/generation-config-delete-memo-confirm-dialog.tsx
 #: app/routes/($lang).generation._index/components/config-view/generation-config-reset-confirm-dialog.tsx
 #: app/routes/($lang).generation._index/components/config-view/generation-model-section.tsx
+#: app/routes/($lang).generation._index/components/generation-cutout-button.tsx
 #: app/routes/($lang).generation._index/components/generation-task-delete-confirm-dialog.tsx
 #: app/routes/($lang).generation._index/components/generation-task-delete-memo-confirm-dialog.tsx
 #: app/routes/($lang).generation._index/components/generation-task-post-confirm-dialog.tsx
@@ -32222,6 +32268,10 @@ msgstr "Skickad beställning"
 msgid "最初のコメントを投稿してみましょう！"
 msgstr "Skriv den första kommentaren!"
 
+#: app/routes/($lang).generation._index/components/generation-cutout-compare.tsx
+msgid "背景を透過した画像"
+msgstr "Bild med transparent bakgrund"
+
 #: app/components/style-creators/style-names.ts
 msgid "水彩・厚塗り・絵画調"
 msgstr "Akvarell / Måleriskt"
@@ -34263,6 +34313,11 @@ msgstr "Jag deltog i ”{eventTitle}”! {joinedTagText}"
 #: app/routes/($lang)._main._index/components/home-view-mode-toggles.tsx
 msgid "続けて表示"
 msgstr "Skrolla"
+
+#. placeholder {0}: created.length
+#: app/routes/($lang).generation._index/hooks/use-generation-cutout.ts
+msgid "背景を透過しています（{0}枚）。できあがると履歴に出ます"
+msgstr "Tar bort bakgrunden ({0} bilder). Det visas i din historik när det är färdigt."
 
 #: app/routes/($lang)._main._index/components/home-navigation-sections.tsx
 msgid "Aipictors+"
@@ -36970,6 +37025,10 @@ msgstr "Uppgiften avbröts"
 msgid "並べ替え"
 msgstr "Sortera om"
 
+#: app/routes/($lang).generation._index/components/generation-cutout-compare.tsx
+msgid "元の画像"
+msgstr "Originalbild"
+
 #: app/routes/($lang)._main.plus._index/components/plus-comparison-table.tsx
 msgid "2年"
 msgstr "2 år"
@@ -37531,6 +37590,10 @@ msgstr "Det är svårt att använda"
 #: app/components/genre-works/genre-works-config.ts
 msgid "「natural light」「35mm photo」「shallow depth of field」など、撮影の言葉を足すと写真らしさが出ます。"
 msgstr "Fototermer som ”natural light”, ”35mm photo” och ”shallow depth of field” ger mer realism."
+
+#: app/routes/($lang).generation._index/components/generation-cutout-compare.tsx
+msgid "元の画像と比べる"
+msgstr "Jämför med originalet"
 
 #: app/components/image-filter-panel.tsx
 msgid "適用済みフィルター"
@@ -38954,6 +39017,10 @@ msgstr "Slumpmässig generering {seedLabel}"
 msgid "保護できる生成画像"
 msgstr "Skyddade bilder"
 
+#: app/routes/($lang).generation._index/components/generation-cutout-button.tsx
+msgid "透過する"
+msgstr "Ta bort bakgrund"
+
 #: app/routes/($lang).generation_.studio/components/studio-page.tsx
 msgid "人物を選ぶと、ポーズ・手・表情のプリセットが出ます"
 msgstr "Välj en person för att se förinställningar för poser, händer och uttryck"
@@ -38982,6 +39049,10 @@ msgstr "Visas först bland rekommenderade verk på startsidan i 7 dagar"
 #: app/utils/pictor-chan-lines.ts
 msgid "作品の閲覧が趣味のわたしでも、このページは見たことがありません！"
 msgstr "Att bläddra bland verk är min hobby, och inte ens jag har sett den här sidan!"
+
+#: app/routes/($lang).generation._index/components/generation-cutout-button.tsx
+msgid "元の画像は残したまま、背景が透明な PNG を作ります"
+msgstr "Skapa en PNG med transparent bakgrund och behåll originalbilden."
 
 #: app/routes/($lang).generation._index/components/config-view/generation-model-library-provider.tsx
 #: app/routes/($lang).generation._index/hooks/use-user-model-selection.ts
@@ -41296,6 +41367,10 @@ msgstr "Schemalagd generering"
 msgid "プランを選ぶ"
 msgstr "Välj ett abonnemang"
 
+#: app/routes/($lang).generation._index/components/generation-cutout-compare.tsx
+msgid "元の画像と透過後を比べるスライダー"
+msgstr "Reglage för att jämföra originalbilden med den transparenta versionen"
+
 #: app/lib/user-models/constants.ts
 msgid "実在の人物を再現している"
 msgstr "Återskapar en verklig person"
@@ -41906,6 +41981,10 @@ msgstr "Skydd"
 #: app/routes/($lang)._main.help._index/components/help-sections.ts
 msgid "入賞しちゃった…！"
 msgstr "Jag vann…!"
+
+#: app/routes/($lang).generation._index/hooks/use-generation-cutout.ts
+msgid "背景を透過できませんでした"
+msgstr "Det gick inte att ta bort bakgrunden."
 
 #: app/components/app/app-not-found-page.tsx
 msgid "ページが見つかりません"

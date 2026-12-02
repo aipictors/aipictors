@@ -1966,6 +1966,10 @@ msgstr "标签名"
 msgid "背中合わせ"
 msgstr "背靠背"
 
+#: app/routes/($lang).generation._index/components/generation-cutout-button.tsx
+msgid "選んだ{count}枚の人物や物だけを切り抜いて、背景が透明な PNG にします。"
+msgstr "提取选中的{count}个人或物体，将其制作为背景透明的 PNG。"
+
 #: app/routes/($lang).generation._index/utils/scene-3d.ts
 msgid "体全体"
 msgstr "全身"
@@ -4264,6 +4268,7 @@ msgid "期間・参加タグ・対象年齢を決めて、みんなが参加で�
 msgstr "设定期间、参与标签和对象年龄，创建一个大家都能参与的主题。"
 
 #: app/routes/($lang).generation._index/components/config-view/generation-config-transparent-background.tsx
+#: app/routes/($lang).generation._index/components/generation-cutout-button.tsx
 msgid "背景を透過"
 msgstr "背景透明化"
 
@@ -8512,6 +8517,10 @@ msgstr "正在添加马赛克"
 msgid "対処プロセス"
 msgstr "处理流程"
 
+#: app/routes/($lang).generation._index/components/generation-cutout-button.tsx
+msgid "人物や物だけを切り抜いて、背景が透明な PNG にします。"
+msgstr "提取人物或物体，将其制作为背景透明的 PNG。"
+
 #: app/utils/leave-survey.ts
 msgid "今は出費を減らしたい"
 msgstr "现在想减少开支"
@@ -11814,6 +11823,10 @@ msgstr "下次续订日期 {nextDateText} 之后，将以每月 {renewalAmount}�
 #: app/routes/($lang).generation.home/components/generation-home-view.tsx
 msgid "ログイン（無料の登録）をすると、入力したプロンプトでそのまま生成が始まります。"
 msgstr "登录（免费注册）后，将直接使用输入的提示词开始生成。"
+
+#: app/routes/($lang).generation._index/components/generation-cutout-button.tsx
+msgid "コインはかかりません（1 日 30 枚まで）"
+msgstr "无需金币（每天最多 30 张）"
 
 #: app/routes/($lang).my._index/components/create-album-dialog.tsx
 msgid "リンク名（英数字のみ）"
@@ -15257,6 +15270,10 @@ msgstr "已使用"
 msgid "まだフォロワーはいません"
 msgstr "还没有粉丝"
 
+#: app/routes/($lang).generation._index/components/generation-cutout-button.tsx
+msgid "{count}枚を透過する"
+msgstr "将{count}张图片去底"
+
 #: app/lib/requests-api.ts
 msgid "受付の上限に達しています。しばらくしてからお試しください"
 msgstr "约稿已达上限。请稍后再试"
@@ -16702,6 +16719,10 @@ msgstr "可以浏览所有用户的系列"
 msgid "手順"
 msgstr "步骤"
 
+#: app/routes/($lang).generation._index/components/generation-cutout-button.tsx
+msgid "数秒でできます。できあがると履歴にお知らせします"
+msgstr "几秒钟即可完成。完成后会在历史记录中通知你。"
+
 #: app/components/ads/ad-slot.tsx
 msgid "広告を非表示にする"
 msgstr "去除广告"
@@ -17013,6 +17034,10 @@ msgstr "正在应用购买内容。余额更新中。"
 #: app/components/plan-upsell/member-limit-upsell.tsx
 msgid "{extraCoins}コイン・会員はおまけ付き。余った分も3か月使えます"
 msgstr "{extraCoins} 金币，含会员赠送。剩余部分 3 个月内有效"
+
+#: app/routes/($lang).generation._index/components/generation-cutout-button.tsx
+msgid "一度に頼めるのは{CUTOUT_MAX_BATCH}枚までなので、先頭の{CUTOUT_MAX_BATCH}枚を処理します"
+msgstr "一次最多只能处理{CUTOUT_MAX_BATCH}张，因此我们将为你处理前{CUTOUT_MAX_BATCH}张。"
 
 #: app/routes/($lang).settings.creator-rewards/components/creator-rewards-page.tsx
 msgid "対象は、あなた（ユーザー）への推しのうち、ファンがお金を払って買ったプレミアムコインの分です（推しはユーザーへの推しだけで、作品への推しはありません）。R18・R18G の作品を公開している方は対象外で、今までどおりコインで受け取ります。すでに記録された報酬・保留中の報酬はそのままです。"
@@ -18291,6 +18316,10 @@ msgstr "（可多选）"
 msgid "自動更新なしのパスをご利用中です"
 msgstr "你正在使用一次性通行证（不自动续费）"
 
+#: app/routes/($lang).generation._index/components/generation-cutout-compare.tsx
+msgid "元"
+msgstr "原图"
+
 #: app/components/referral/referral-watcher.tsx
 msgid "無料で登録"
 msgstr "注册"
@@ -18330,6 +18359,10 @@ msgstr "要使用推荐提示词吗？"
 #: app/lib/requests-api.ts
 msgid "期限切れ"
 msgstr "已过期"
+
+#: app/routes/($lang).generation._index/components/generation-cutout-button.tsx
+msgid "切り抜く前の見本"
+msgstr "去底前示例"
 
 #: app/routes/($lang).r.users.$user/route.tsx
 msgctxt "meta"
@@ -18773,6 +18806,10 @@ msgstr "作品数"
 #: app/routes/($lang).generation._index/components/generation-task-sheet-view.tsx
 msgid "クリップボードにコピーされました"
 msgstr "已复制到剪贴板"
+
+#: app/routes/($lang).generation._index/components/generation-cutout-compare.tsx
+msgid "透過後"
+msgstr "去底后"
 
 #: app/components/sensitive/sensitive-toggle.tsx
 #: app/routes/($lang).generation_.studio/components/studio-floating-toolbar.tsx
@@ -21587,6 +21624,10 @@ msgstr "已设为不公开"
 msgid "動画のアップロードに失敗しました"
 msgstr "视频上传失败"
 
+#: app/routes/($lang).generation._index/components/generation-cutout-button.tsx
+msgid "切り抜いた後の見本"
+msgstr "去底后示例"
+
 #: app/components/login-dialog-content.tsx
 msgid "または"
 msgstr "或"
@@ -21854,6 +21895,10 @@ msgstr "收藏夹"
 #: app/routes/($lang).events.$event._index/components/user-event-report-dialog.tsx
 msgid "運営が確認します。複数の方から通報があったお題は、確認するまで非表示になります。"
 msgstr "运营团队将进行审核。被多人举报的主题在确认前将被隐藏。"
+
+#: app/routes/($lang).generation._index/components/generation-cutout-button.tsx
+msgid "元の画像は残ります（透過版は新しい履歴になります）"
+msgstr "原图将保留（去底版本将作为新的历史记录生成）"
 
 #: app/config.ts
 msgctxt "meta"
@@ -22981,6 +23026,7 @@ msgstr "{0} 的贴纸"
 #: app/routes/($lang).generation._index/components/config-view/generation-config-delete-memo-confirm-dialog.tsx
 #: app/routes/($lang).generation._index/components/config-view/generation-config-reset-confirm-dialog.tsx
 #: app/routes/($lang).generation._index/components/config-view/generation-model-section.tsx
+#: app/routes/($lang).generation._index/components/generation-cutout-button.tsx
 #: app/routes/($lang).generation._index/components/generation-task-delete-confirm-dialog.tsx
 #: app/routes/($lang).generation._index/components/generation-task-delete-memo-confirm-dialog.tsx
 #: app/routes/($lang).generation._index/components/generation-task-post-confirm-dialog.tsx
@@ -32220,6 +32266,10 @@ msgstr "发出的约稿"
 msgid "最初のコメントを投稿してみましょう！"
 msgstr "来发表第一条评论吧！"
 
+#: app/routes/($lang).generation._index/components/generation-cutout-compare.tsx
+msgid "背景を透過した画像"
+msgstr "背景透明后的图片"
+
 #: app/components/style-creators/style-names.ts
 msgid "水彩・厚塗り・絵画調"
 msgstr "水彩、厚涂、油画风"
@@ -34261,6 +34311,11 @@ msgstr "已参加“{eventTitle}”！{joinedTagText}"
 #: app/routes/($lang)._main._index/components/home-view-mode-toggles.tsx
 msgid "続けて表示"
 msgstr "滚动"
+
+#. placeholder {0}: created.length
+#: app/routes/($lang).generation._index/hooks/use-generation-cutout.ts
+msgid "背景を透過しています（{0}枚）。できあがると履歴に出ます"
+msgstr "正在进行去底处理（{0}张）。完成后将显示在历史记录中。"
 
 #: app/routes/($lang)._main._index/components/home-navigation-sections.tsx
 msgid "Aipictors+"
@@ -36968,6 +37023,10 @@ msgstr "已取消任务"
 msgid "並べ替え"
 msgstr "调整顺序"
 
+#: app/routes/($lang).generation._index/components/generation-cutout-compare.tsx
+msgid "元の画像"
+msgstr "原图"
+
 #: app/routes/($lang)._main.plus._index/components/plus-comparison-table.tsx
 msgid "2年"
 msgstr "2 年"
@@ -37529,6 +37588,10 @@ msgstr "使用方法难懂"
 #: app/components/genre-works/genre-works-config.ts
 msgid "「natural light」「35mm photo」「shallow depth of field」など、撮影の言葉を足すと写真らしさが出ます。"
 msgstr "加入“natural light”“35mm photo”“shallow depth of field”等摄影术语，可以增加真实感。"
+
+#: app/routes/($lang).generation._index/components/generation-cutout-compare.tsx
+msgid "元の画像と比べる"
+msgstr "与原图对比"
 
 #: app/components/image-filter-panel.tsx
 msgid "適用済みフィルター"
@@ -38952,6 +39015,10 @@ msgstr "随机生成{seedLabel}"
 msgid "保護できる生成画像"
 msgstr "受保护的图片"
 
+#: app/routes/($lang).generation._index/components/generation-cutout-button.tsx
+msgid "透過する"
+msgstr "去底"
+
 #: app/routes/($lang).generation_.studio/components/studio-page.tsx
 msgid "人物を選ぶと、ポーズ・手・表情のプリセットが出ます"
 msgstr "选中人物后，将显示姿势、手部及表情预设"
@@ -38980,6 +39047,10 @@ msgstr "在首页“推荐作品”的最前面显示 7 天"
 #: app/utils/pictor-chan-lines.ts
 msgid "作品の閲覧が趣味のわたしでも、このページは見たことがありません！"
 msgstr "就算是把看作品当爱好的我，也从没见过这个页面！"
+
+#: app/routes/($lang).generation._index/components/generation-cutout-button.tsx
+msgid "元の画像は残したまま、背景が透明な PNG を作ります"
+msgstr "保留原图的同时，制作背景透明的 PNG。"
 
 #: app/routes/($lang).generation._index/components/config-view/generation-model-library-provider.tsx
 #: app/routes/($lang).generation._index/hooks/use-user-model-selection.ts
@@ -41294,6 +41365,10 @@ msgstr "预约生成功能"
 msgid "プランを選ぶ"
 msgstr "选择方案"
 
+#: app/routes/($lang).generation._index/components/generation-cutout-compare.tsx
+msgid "元の画像と透過後を比べるスライダー"
+msgstr "用于对比原图和去底后图片的滑块"
+
 #: app/lib/user-models/constants.ts
 msgid "実在の人物を再現している"
 msgstr "再现了真实人物"
@@ -41904,6 +41979,10 @@ msgstr "防御"
 #: app/routes/($lang)._main.help._index/components/help-sections.ts
 msgid "入賞しちゃった…！"
 msgstr "我获奖了……！"
+
+#: app/routes/($lang).generation._index/hooks/use-generation-cutout.ts
+msgid "背景を透過できませんでした"
+msgstr "无法去除背景"
 
 #: app/components/app/app-not-found-page.tsx
 msgid "ページが見つかりません"

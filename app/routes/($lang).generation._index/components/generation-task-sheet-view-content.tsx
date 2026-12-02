@@ -1,3 +1,5 @@
+import { GenerationCutoutButton } from "~/routes/($lang).generation._index/components/generation-cutout-button"
+import { GenerationCutoutCompare } from "~/routes/($lang).generation._index/components/generation-cutout-compare"
 import { GenerationTransparencyFrame } from "~/routes/($lang).generation._index/components/generation-transparency-frame"
 import { useLingui } from "@lingui/react/macro"
 import { type FragmentOf, graphql } from "gql.tada"
@@ -80,6 +82,12 @@ export function GenerationTaskSheetViewContent(props: Props) {
   const { t } = useLingui()
 
   const originalImageUrl = props.task.imageUrl ?? ""
+  // 背景を透過した画像のとき、元の履歴（元の画像と比べる）
+  const cutoutSourceNanoid =
+    "cutoutSourceNanoid" in props.task &&
+    typeof props.task.cutoutSourceNanoid === "string"
+      ? props.task.cutoutSourceNanoid
+      : null
   // 背景を透過して生成した画像か（履歴で市松模様の上に出す）
   const isTransparentBackground =
     "isTransparentBackground" in props.task &&
@@ -207,9 +215,8 @@ export function GenerationTaskSheetViewContent(props: Props) {
                         userToken={userToken}
                         imageUrl={originalImageUrl}
                         thumbnailUrl={originalThumbnailUrl}
-                        isTransparentBackground={
-                          isTransparentBackground
-                        }
+                        isTransparentBackground={isTransparentBackground}
+                        cutoutNanoid={props.task.nanoid ?? undefined}
                       >
                         <GenerationTransparencyFrame
                           enabled={isTransparentBackground}
@@ -244,7 +251,8 @@ export function GenerationTaskSheetViewContent(props: Props) {
                                   `.generation-image-${props.task.id}`,
                                 )
                               if (downloadTarget) {
-                                downloadTarget.dataset.generativeFallback = "true"
+                                downloadTarget.dataset.generativeFallback =
+                                  "true"
                                 const downloadRaw =
                                   downloadTarget.dataset.originalRaw ??
                                   originalImageUrl
@@ -330,6 +338,14 @@ export function GenerationTaskSheetViewContent(props: Props) {
           </SwipeArea>
           {props.task.status !== "RESERVED" && (
             <>
+              {cutoutSourceNanoid && props.task.imageUrl && (
+                <div className="pt-3">
+                  <GenerationCutoutCompare
+                    sourceNanoid={cutoutSourceNanoid}
+                    cutoutUrl={props.task.imageUrl}
+                  />
+                </div>
+              )}
               <div className="flex flex-wrap gap-2 pt-3">
                 <GenerationMenuButton
                   title={
@@ -348,6 +364,14 @@ export function GenerationTaskSheetViewContent(props: Props) {
                   className={props.rating > 0 ? "text-yellow-500" : undefined}
                 />
                 <GenerationTaskPostConfirmDialog onPost={props.onPost} />
+                {props.task.nanoid &&
+                  props.task.imageUrl &&
+                  !isTransparentBackground && (
+                    <GenerationCutoutButton
+                      variant="menu"
+                      nanoids={[props.task.nanoid]}
+                    />
+                  )}
                 {props.onReroll && (
                   <GenerationMenuButton
                     title={t`同じ設定で Seed だけ変えて再生成します`}
@@ -650,6 +674,7 @@ export const GenerationImageResultSheetContentTaskFragment = graphql(
     negativePrompt
     upscaleSize
     isTransparentBackground
+    cutoutSourceNanoid
     seed
     steps
     scale

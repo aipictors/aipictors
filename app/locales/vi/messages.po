@@ -1966,6 +1966,10 @@ msgstr "Tên thẻ"
 msgid "背中合わせ"
 msgstr "Dựa lưng"
 
+#: app/routes/($lang).generation._index/components/generation-cutout-button.tsx
+msgid "選んだ{count}枚の人物や物だけを切り抜いて、背景が透明な PNG にします。"
+msgstr "Chỉ cắt {count} người hoặc vật thể đã chọn và tạo ảnh PNG có nền trong suốt."
+
 #: app/routes/($lang).generation._index/utils/scene-3d.ts
 msgid "体全体"
 msgstr "Toàn thân"
@@ -4264,6 +4268,7 @@ msgid "期間・参加タグ・対象年齢を決めて、みんなが参加で�
 msgstr "Bạn có thể tạo chủ đề cho mọi người tham gia bằng cách đặt thời gian, thẻ tham gia và độ tuổi phù hợp."
 
 #: app/routes/($lang).generation._index/components/config-view/generation-config-transparent-background.tsx
+#: app/routes/($lang).generation._index/components/generation-cutout-button.tsx
 msgid "背景を透過"
 msgstr "Nền trong suốt"
 
@@ -8513,6 +8518,10 @@ msgstr "Đang áp dụng mosaic"
 msgid "対処プロセス"
 msgstr "Quy trình xử lý"
 
+#: app/routes/($lang).generation._index/components/generation-cutout-button.tsx
+msgid "人物や物だけを切り抜いて、背景が透明な PNG にします。"
+msgstr "Chỉ cắt người hoặc vật thể và tạo ảnh PNG có nền trong suốt."
+
 #: app/utils/leave-survey.ts
 msgid "今は出費を減らしたい"
 msgstr "Hiện tại tôi muốn giảm chi tiêu"
@@ -11815,6 +11824,10 @@ msgstr "Từ ngày gia hạn tiếp theo {nextDateText}, gói sẽ được ti�
 #: app/routes/($lang).generation.home/components/generation-home-view.tsx
 msgid "ログイン（無料の登録）をすると、入力したプロンプトでそのまま生成が始まります。"
 msgstr "Đăng nhập (đăng ký miễn phí) và quá trình tạo bằng prompt bạn đã nhập sẽ bắt đầu ngay."
+
+#: app/routes/($lang).generation._index/components/generation-cutout-button.tsx
+msgid "コインはかかりません（1 日 30 枚まで）"
+msgstr "Không mất xu (tối đa 30 ảnh mỗi ngày)"
 
 #: app/routes/($lang).my._index/components/create-album-dialog.tsx
 msgid "リンク名（英数字のみ）"
@@ -15259,6 +15272,10 @@ msgstr "Đã dùng"
 msgid "まだフォロワーはいません"
 msgstr "Chưa có người theo dõi"
 
+#: app/routes/($lang).generation._index/components/generation-cutout-button.tsx
+msgid "{count}枚を透過する"
+msgstr "Tạo nền trong suốt cho {count} ảnh"
+
 #: app/lib/requests-api.ts
 msgid "受付の上限に達しています。しばらくしてからお試しください"
 msgstr "Đã đạt giới hạn tiếp nhận. Vui lòng thử lại sau"
@@ -16704,6 +16721,10 @@ msgstr "Xem series của tất cả người dùng"
 msgid "手順"
 msgstr "Các bước"
 
+#: app/routes/($lang).generation._index/components/generation-cutout-button.tsx
+msgid "数秒でできます。できあがると履歴にお知らせします"
+msgstr "Mất vài giây để hoàn thành. Bạn sẽ nhận được thông báo trong lịch sử khi hoàn tất."
+
 #: app/components/ads/ad-slot.tsx
 msgid "広告を非表示にする"
 msgstr "Ẩn quảng cáo"
@@ -17015,6 +17036,10 @@ msgstr "Đang áp dụng nội dung mua và cập nhật số dư."
 #: app/components/plan-upsell/member-limit-upsell.tsx
 msgid "{extraCoins}コイン・会員はおまけ付き。余った分も3か月使えます"
 msgstr "{extraCoins} xu, bao gồm phần thưởng dành cho hội viên. Số dư có thể dùng trong 3 tháng"
+
+#: app/routes/($lang).generation._index/components/generation-cutout-button.tsx
+msgid "一度に頼めるのは{CUTOUT_MAX_BATCH}枚までなので、先頭の{CUTOUT_MAX_BATCH}枚を処理します"
+msgstr "Bạn chỉ có thể yêu cầu tối đa {CUTOUT_MAX_BATCH} ảnh mỗi lần, nên chúng tôi sẽ xử lý {CUTOUT_MAX_BATCH} ảnh đầu tiên."
 
 #: app/routes/($lang).settings.creator-rewards/components/creator-rewards-page.tsx
 msgid "対象は、あなた（ユーザー）への推しのうち、ファンがお金を払って買ったプレミアムコインの分です（推しはユーザーへの推しだけで、作品への推しはありません）。R18・R18G の作品を公開している方は対象外で、今までどおりコインで受け取ります。すでに記録された報酬・保留中の報酬はそのままです。"
@@ -18293,6 +18318,10 @@ msgstr "(chọn bao nhiêu tùy thích)"
 msgid "自動更新なしのパスをご利用中です"
 msgstr "Bạn đang sử dụng vé không tự động gia hạn"
 
+#: app/routes/($lang).generation._index/components/generation-cutout-compare.tsx
+msgid "元"
+msgstr "Gốc"
+
 #: app/components/referral/referral-watcher.tsx
 msgid "無料で登録"
 msgstr "Đăng ký miễn phí"
@@ -18332,6 +18361,10 @@ msgstr "Bạn có muốn sử dụng các gợi ý prompt không?"
 #: app/lib/requests-api.ts
 msgid "期限切れ"
 msgstr "Đã hết hạn"
+
+#: app/routes/($lang).generation._index/components/generation-cutout-button.tsx
+msgid "切り抜く前の見本"
+msgstr "Ví dụ trước khi cắt"
 
 #: app/routes/($lang).r.users.$user/route.tsx
 msgctxt "meta"
@@ -18775,6 +18808,10 @@ msgstr "Số tác phẩm"
 #: app/routes/($lang).generation._index/components/generation-task-sheet-view.tsx
 msgid "クリップボードにコピーされました"
 msgstr "Đã sao chép vào khay nhớ tạm"
+
+#: app/routes/($lang).generation._index/components/generation-cutout-compare.tsx
+msgid "透過後"
+msgstr "Sau khi xóa nền"
 
 #: app/components/sensitive/sensitive-toggle.tsx
 #: app/routes/($lang).generation_.studio/components/studio-floating-toolbar.tsx
@@ -21589,6 +21626,10 @@ msgstr "Đã ẩn"
 msgid "動画のアップロードに失敗しました"
 msgstr "Tải video lên thất bại"
 
+#: app/routes/($lang).generation._index/components/generation-cutout-button.tsx
+msgid "切り抜いた後の見本"
+msgstr "Ví dụ sau khi cắt"
+
 #: app/components/login-dialog-content.tsx
 msgid "または"
 msgstr "hoặc"
@@ -21856,6 +21897,10 @@ msgstr "Bộ sưu tập"
 #: app/routes/($lang).events.$event._index/components/user-event-report-dialog.tsx
 msgid "運営が確認します。複数の方から通報があったお題は、確認するまで非表示になります。"
 msgstr "Ban quản trị sẽ kiểm tra. Chủ đề bị nhiều người báo cáo sẽ bị ẩn cho đến khi được xác nhận."
+
+#: app/routes/($lang).generation._index/components/generation-cutout-button.tsx
+msgid "元の画像は残ります（透過版は新しい履歴になります）"
+msgstr "Ảnh gốc sẽ được giữ lại (bản trong suốt sẽ xuất hiện trong lịch sử mới)"
 
 #: app/config.ts
 msgctxt "meta"
@@ -22983,6 +23028,7 @@ msgstr "Sticker của {0}"
 #: app/routes/($lang).generation._index/components/config-view/generation-config-delete-memo-confirm-dialog.tsx
 #: app/routes/($lang).generation._index/components/config-view/generation-config-reset-confirm-dialog.tsx
 #: app/routes/($lang).generation._index/components/config-view/generation-model-section.tsx
+#: app/routes/($lang).generation._index/components/generation-cutout-button.tsx
 #: app/routes/($lang).generation._index/components/generation-task-delete-confirm-dialog.tsx
 #: app/routes/($lang).generation._index/components/generation-task-delete-memo-confirm-dialog.tsx
 #: app/routes/($lang).generation._index/components/generation-task-post-confirm-dialog.tsx
@@ -32222,6 +32268,10 @@ msgstr "Đặt hàng đã gửi"
 msgid "最初のコメントを投稿してみましょう！"
 msgstr "Hãy là người đầu tiên bình luận!"
 
+#: app/routes/($lang).generation._index/components/generation-cutout-compare.tsx
+msgid "背景を透過した画像"
+msgstr "Ảnh đã xóa nền"
+
 #: app/components/style-creators/style-names.ts
 msgid "水彩・厚塗り・絵画調"
 msgstr "Màu nước / Tranh vẽ / Sơn dầu"
@@ -34263,6 +34313,11 @@ msgstr "Đã tham gia \"{eventTitle}\"! {joinedTagText}"
 #: app/routes/($lang)._main._index/components/home-view-mode-toggles.tsx
 msgid "続けて表示"
 msgstr "Cuộn"
+
+#. placeholder {0}: created.length
+#: app/routes/($lang).generation._index/hooks/use-generation-cutout.ts
+msgid "背景を透過しています（{0}枚）。できあがると履歴に出ます"
+msgstr "Đang xóa nền ({0} ảnh). Ảnh sẽ xuất hiện trong lịch sử khi hoàn tất"
 
 #: app/routes/($lang)._main._index/components/home-navigation-sections.tsx
 msgid "Aipictors+"
@@ -36970,6 +37025,10 @@ msgstr "Đã hủy tác vụ"
 msgid "並べ替え"
 msgstr "Sắp xếp lại"
 
+#: app/routes/($lang).generation._index/components/generation-cutout-compare.tsx
+msgid "元の画像"
+msgstr "Ảnh gốc"
+
 #: app/routes/($lang)._main.plus._index/components/plus-comparison-table.tsx
 msgid "2年"
 msgstr "2 năm"
@@ -37531,6 +37590,10 @@ msgstr "Cách sử dụng khó hiểu"
 #: app/components/genre-works/genre-works-config.ts
 msgid "「natural light」「35mm photo」「shallow depth of field」など、撮影の言葉を足すと写真らしさが出ます。"
 msgstr "Thêm các thuật ngữ nhiếp ảnh như “natural light”, “35mm photo” và “shallow depth of field” để tăng độ chân thực như ảnh chụp."
+
+#: app/routes/($lang).generation._index/components/generation-cutout-compare.tsx
+msgid "元の画像と比べる"
+msgstr "So sánh với ảnh gốc"
 
 #: app/components/image-filter-panel.tsx
 msgid "適用済みフィルター"
@@ -38954,6 +39017,10 @@ msgstr "Tạo ngẫu nhiên {seedLabel}"
 msgid "保護できる生成画像"
 msgstr "Hình ảnh tạo được bảo vệ"
 
+#: app/routes/($lang).generation._index/components/generation-cutout-button.tsx
+msgid "透過する"
+msgstr "Xóa nền"
+
 #: app/routes/($lang).generation_.studio/components/studio-page.tsx
 msgid "人物を選ぶと、ポーズ・手・表情のプリセットが出ます"
 msgstr "Chọn một nhân vật để xem các thiết lập sẵn về tư thế, bàn tay và biểu cảm"
@@ -38982,6 +39049,10 @@ msgstr "Sẽ hiển thị đầu tiên trong phần “Tác phẩm đề xuất�
 #: app/utils/pictor-chan-lines.ts
 msgid "作品の閲覧が趣味のわたしでも、このページは見たことがありません！"
 msgstr "Dù sở thích của tôi là xem tác phẩm, nhưng tôi cũng chưa từng thấy trang này!"
+
+#: app/routes/($lang).generation._index/components/generation-cutout-button.tsx
+msgid "元の画像は残したまま、背景が透明な PNG を作ります"
+msgstr "Tạo ảnh PNG có nền trong suốt mà vẫn giữ lại ảnh gốc"
 
 #: app/routes/($lang).generation._index/components/config-view/generation-model-library-provider.tsx
 #: app/routes/($lang).generation._index/hooks/use-user-model-selection.ts
@@ -41296,6 +41367,10 @@ msgstr "Tính năng tạo theo lịch"
 msgid "プランを選ぶ"
 msgstr "Chọn gói"
 
+#: app/routes/($lang).generation._index/components/generation-cutout-compare.tsx
+msgid "元の画像と透過後を比べるスライダー"
+msgstr "Thanh trượt so sánh giữa ảnh gốc và ảnh sau khi xóa nền"
+
 #: app/lib/user-models/constants.ts
 msgid "実在の人物を再現している"
 msgstr "Tái tạo người có thật"
@@ -41906,6 +41981,10 @@ msgstr "Bảo vệ"
 #: app/routes/($lang)._main.help._index/components/help-sections.ts
 msgid "入賞しちゃった…！"
 msgstr "Mình đoạt giải rồi…!"
+
+#: app/routes/($lang).generation._index/hooks/use-generation-cutout.ts
+msgid "背景を透過できませんでした"
+msgstr "Không thể xóa nền"
 
 #: app/components/app/app-not-found-page.tsx
 msgid "ページが見つかりません"

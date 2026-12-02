@@ -1966,6 +1966,10 @@ msgstr "태그명"
 msgid "背中合わせ"
 msgstr "등 맞대기"
 
+#: app/routes/($lang).generation._index/components/generation-cutout-button.tsx
+msgid "選んだ{count}枚の人物や物だけを切り抜いて、背景が透明な PNG にします。"
+msgstr "선택한 {count}장의 인물이나 사물만 잘라내어 배경이 투명한 PNG로 만듭니다."
+
 #: app/routes/($lang).generation._index/utils/scene-3d.ts
 msgid "体全体"
 msgstr "몸 전체"
@@ -4264,6 +4268,7 @@ msgid "期間・参加タグ・対象年齢を決めて、みんなが参加で�
 msgstr "기간·참가 태그·대상 연령을 정해서, 모두가 참가할 수 있는 주제를 만들 수 있어요."
 
 #: app/routes/($lang).generation._index/components/config-view/generation-config-transparent-background.tsx
+#: app/routes/($lang).generation._index/components/generation-cutout-button.tsx
 msgid "背景を透過"
 msgstr "배경 투명화"
 
@@ -8512,6 +8517,10 @@ msgstr "모자이크 적용 중"
 msgid "対処プロセス"
 msgstr "대응 절차"
 
+#: app/routes/($lang).generation._index/components/generation-cutout-button.tsx
+msgid "人物や物だけを切り抜いて、背景が透明な PNG にします。"
+msgstr "인물이나 사물만 잘라내어 배경이 투명한 PNG로 만듭니다."
+
 #: app/utils/leave-survey.ts
 msgid "今は出費を減らしたい"
 msgstr "지금은 지출을 줄이고 싶다"
@@ -11814,6 +11823,10 @@ msgstr "다음 갱신일 {nextDateText} 이후에는 월 {renewalAmount}엔으�
 #: app/routes/($lang).generation.home/components/generation-home-view.tsx
 msgid "ログイン（無料の登録）をすると、入力したプロンプトでそのまま生成が始まります。"
 msgstr "로그인(무료 가입)하면 입력한 프롬프트로 바로 생성이 시작돼요."
+
+#: app/routes/($lang).generation._index/components/generation-cutout-button.tsx
+msgid "コインはかかりません（1 日 30 枚まで）"
+msgstr "코인이 들지 않습니다 (1일 30장까지)"
 
 #: app/routes/($lang).my._index/components/create-album-dialog.tsx
 msgid "リンク名（英数字のみ）"
@@ -15257,6 +15270,10 @@ msgstr "사용"
 msgid "まだフォロワーはいません"
 msgstr "아직 팔로워가 없어요"
 
+#: app/routes/($lang).generation._index/components/generation-cutout-button.tsx
+msgid "{count}枚を透過する"
+msgstr "{count}장 투명화하기"
+
 #: app/lib/requests-api.ts
 msgid "受付の上限に達しています。しばらくしてからお試しください"
 msgstr "접수 한도에 도달했어요. 잠시 후 다시 시도해 주세요"
@@ -16702,6 +16719,10 @@ msgstr "모든 사용자의 시리즈를 열람할 수 있어요"
 msgid "手順"
 msgstr "단계"
 
+#: app/routes/($lang).generation._index/components/generation-cutout-button.tsx
+msgid "数秒でできます。できあがると履歴にお知らせします"
+msgstr "몇 초 안에 완료됩니다. 완료되면 기록에서 알려드립니다."
+
 #: app/components/ads/ad-slot.tsx
 msgid "広告を非表示にする"
 msgstr "광고 제거"
@@ -17013,6 +17034,10 @@ msgstr "구매 내용을 반영하고 있어요. 잔액을 업데이트하는 �
 #: app/components/plan-upsell/member-limit-upsell.tsx
 msgid "{extraCoins}コイン・会員はおまけ付き。余った分も3か月使えます"
 msgstr "{extraCoins}코인 (회원 보너스 포함). 남은 코인은 3개월간 사용할 수 있어요"
+
+#: app/routes/($lang).generation._index/components/generation-cutout-button.tsx
+msgid "一度に頼めるのは{CUTOUT_MAX_BATCH}枚までなので、先頭の{CUTOUT_MAX_BATCH}枚を処理します"
+msgstr "한 번에 처리할 수 있는 최대 수량은 {CUTOUT_MAX_BATCH}장이므로, 앞쪽 {CUTOUT_MAX_BATCH}장만 처리합니다."
 
 #: app/routes/($lang).settings.creator-rewards/components/creator-rewards-page.tsx
 msgid "対象は、あなた（ユーザー）への推しのうち、ファンがお金を払って買ったプレミアムコインの分です（推しはユーザーへの推しだけで、作品への推しはありません）。R18・R18G の作品を公開している方は対象外で、今までどおりコインで受け取ります。すでに記録された報酬・保留中の報酬はそのままです。"
@@ -18291,6 +18316,10 @@ msgstr "(복수 선택 가능)"
 msgid "自動更新なしのパスをご利用中です"
 msgstr "1회성 패스(자동 갱신 없음)를 이용 중이에요"
 
+#: app/routes/($lang).generation._index/components/generation-cutout-compare.tsx
+msgid "元"
+msgstr "원본"
+
 #: app/components/referral/referral-watcher.tsx
 msgid "無料で登録"
 msgstr "무료로 가입하기"
@@ -18330,6 +18359,10 @@ msgstr "추천 프롬프트를 사용하시겠습니까?"
 #: app/lib/requests-api.ts
 msgid "期限切れ"
 msgstr "기한 만료"
+
+#: app/routes/($lang).generation._index/components/generation-cutout-button.tsx
+msgid "切り抜く前の見本"
+msgstr "잘라내기 전 예시"
 
 #: app/routes/($lang).r.users.$user/route.tsx
 msgctxt "meta"
@@ -18773,6 +18806,10 @@ msgstr "작품 수"
 #: app/routes/($lang).generation._index/components/generation-task-sheet-view.tsx
 msgid "クリップボードにコピーされました"
 msgstr "클립보드에 복사했어요"
+
+#: app/routes/($lang).generation._index/components/generation-cutout-compare.tsx
+msgid "透過後"
+msgstr "투명화 후"
 
 #: app/components/sensitive/sensitive-toggle.tsx
 #: app/routes/($lang).generation_.studio/components/studio-floating-toolbar.tsx
@@ -21587,6 +21624,10 @@ msgstr "비공개로 전환했어요"
 msgid "動画のアップロードに失敗しました"
 msgstr "동영상을 업로드하지 못했어요"
 
+#: app/routes/($lang).generation._index/components/generation-cutout-button.tsx
+msgid "切り抜いた後の見本"
+msgstr "잘라낸 후 예시"
+
 #: app/components/login-dialog-content.tsx
 msgid "または"
 msgstr "또는"
@@ -21854,6 +21895,10 @@ msgstr "컬렉션"
 #: app/routes/($lang).events.$event._index/components/user-event-report-dialog.tsx
 msgid "運営が確認します。複数の方から通報があったお題は、確認するまで非表示になります。"
 msgstr "운영팀이 확인할게요. 여러 명에게 신고된 기획은 확인이 끝날 때까지 숨겨져요."
+
+#: app/routes/($lang).generation._index/components/generation-cutout-button.tsx
+msgid "元の画像は残ります（透過版は新しい履歴になります）"
+msgstr "원본 이미지는 유지됩니다 (투명화 버전은 새로운 기록으로 생성됩니다)."
 
 #: app/config.ts
 msgctxt "meta"
@@ -22981,6 +23026,7 @@ msgstr "{0} 님의 스티커"
 #: app/routes/($lang).generation._index/components/config-view/generation-config-delete-memo-confirm-dialog.tsx
 #: app/routes/($lang).generation._index/components/config-view/generation-config-reset-confirm-dialog.tsx
 #: app/routes/($lang).generation._index/components/config-view/generation-model-section.tsx
+#: app/routes/($lang).generation._index/components/generation-cutout-button.tsx
 #: app/routes/($lang).generation._index/components/generation-task-delete-confirm-dialog.tsx
 #: app/routes/($lang).generation._index/components/generation-task-delete-memo-confirm-dialog.tsx
 #: app/routes/($lang).generation._index/components/generation-task-post-confirm-dialog.tsx
@@ -32220,6 +32266,10 @@ msgstr "보낸 의뢰"
 msgid "最初のコメントを投稿してみましょう！"
 msgstr "첫 댓글을 남겨 보세요!"
 
+#: app/routes/($lang).generation._index/components/generation-cutout-compare.tsx
+msgid "背景を透過した画像"
+msgstr "배경이 투명해진 이미지"
+
 #: app/components/style-creators/style-names.ts
 msgid "水彩・厚塗り・絵画調"
 msgstr "수채화·두껍게 칠하기·회화풍"
@@ -34261,6 +34311,11 @@ msgstr "“{eventTitle}”에 참여했어요! {joinedTagText}"
 #: app/routes/($lang)._main._index/components/home-view-mode-toggles.tsx
 msgid "続けて表示"
 msgstr "이어서 표시"
+
+#. placeholder {0}: created.length
+#: app/routes/($lang).generation._index/hooks/use-generation-cutout.ts
+msgid "背景を透過しています（{0}枚）。できあがると履歴に出ます"
+msgstr "배경을 투명하게 만드는 중입니다 ({0}장). 완료되면 기록에 표시됩니다."
 
 #: app/routes/($lang)._main._index/components/home-navigation-sections.tsx
 msgid "Aipictors+"
@@ -36968,6 +37023,10 @@ msgstr "작업을 취소했어요"
 msgid "並べ替え"
 msgstr "순서 변경"
 
+#: app/routes/($lang).generation._index/components/generation-cutout-compare.tsx
+msgid "元の画像"
+msgstr "원본 이미지"
+
 #: app/routes/($lang)._main.plus._index/components/plus-comparison-table.tsx
 msgid "2年"
 msgstr "2년"
@@ -37529,6 +37588,10 @@ msgstr "사용 방법이 어렵다"
 #: app/components/genre-works/genre-works-config.ts
 msgid "「natural light」「35mm photo」「shallow depth of field」など、撮影の言葉を足すと写真らしさが出ます。"
 msgstr "“natural light”, “35mm photo”, “shallow depth of field” 같은 사진 용어를 더하면 사실감이 살아나요."
+
+#: app/routes/($lang).generation._index/components/generation-cutout-compare.tsx
+msgid "元の画像と比べる"
+msgstr "원본 이미지와 비교"
 
 #: app/components/image-filter-panel.tsx
 msgid "適用済みフィルター"
@@ -38952,6 +39015,10 @@ msgstr "랜덤 생성{seedLabel}"
 msgid "保護できる生成画像"
 msgstr "보호 가능한 생성 이미지"
 
+#: app/routes/($lang).generation._index/components/generation-cutout-button.tsx
+msgid "透過する"
+msgstr "투명화하기"
+
 #: app/routes/($lang).generation_.studio/components/studio-page.tsx
 msgid "人物を選ぶと、ポーズ・手・表情のプリセットが出ます"
 msgstr "인물을 선택하면 포즈, 손, 표정 프리셋이 나타납니다"
@@ -38980,6 +39047,10 @@ msgstr "메인 페이지 추천 작품 맨 앞에 7일간 표시돼요"
 #: app/utils/pictor-chan-lines.ts
 msgid "作品の閲覧が趣味のわたしでも、このページは見たことがありません！"
 msgstr "작품 감상이 취미인 저도 이 페이지는 본 적이 없어요!"
+
+#: app/routes/($lang).generation._index/components/generation-cutout-button.tsx
+msgid "元の画像は残したまま、背景が透明な PNG を作ります"
+msgstr "원본 이미지는 남겨둔 채 배경이 투명한 PNG를 만듭니다."
 
 #: app/routes/($lang).generation._index/components/config-view/generation-model-library-provider.tsx
 #: app/routes/($lang).generation._index/hooks/use-user-model-selection.ts
@@ -41294,6 +41365,10 @@ msgstr "예약 생성"
 msgid "プランを選ぶ"
 msgstr "플랜 선택"
 
+#: app/routes/($lang).generation._index/components/generation-cutout-compare.tsx
+msgid "元の画像と透過後を比べるスライダー"
+msgstr "원본 이미지와 투명화 후를 비교하는 슬라이더"
+
 #: app/lib/user-models/constants.ts
 msgid "実在の人物を再現している"
 msgstr "실존 인물을 재현하고 있음"
@@ -41904,6 +41979,10 @@ msgstr "가드"
 #: app/routes/($lang)._main.help._index/components/help-sections.ts
 msgid "入賞しちゃった…！"
 msgstr "입상했다…!"
+
+#: app/routes/($lang).generation._index/hooks/use-generation-cutout.ts
+msgid "背景を透過できませんでした"
+msgstr "배경을 투명화할 수 없었습니다."
 
 #: app/components/app/app-not-found-page.tsx
 msgid "ページが見つかりません"

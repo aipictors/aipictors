@@ -1966,6 +1966,10 @@ msgstr "टैग का नाम"
 msgid "背中合わせ"
 msgstr "पीठ से पीठ"
 
+#: app/routes/($lang).generation._index/components/generation-cutout-button.tsx
+msgid "選んだ{count}枚の人物や物だけを切り抜いて、背景が透明な PNG にします。"
+msgstr "चुने गए {count} लोगों या वस्तुओं को काटें और पारदर्शी बैकग्राउंड वाली PNG बनाएं।"
+
 #: app/routes/($lang).generation._index/utils/scene-3d.ts
 msgid "体全体"
 msgstr "पूरा शरीर"
@@ -4264,6 +4268,7 @@ msgid "期間・参加タグ・対象年齢を決めて、みんなが参加で�
 msgstr "अवधि, एंट्री टैग और रेटिंग सेट करके एक ऐसी थीम होस्ट करें जिसमें हर कोई हिस्सा ले सके।"
 
 #: app/routes/($lang).generation._index/components/config-view/generation-config-transparent-background.tsx
+#: app/routes/($lang).generation._index/components/generation-cutout-button.tsx
 msgid "背景を透過"
 msgstr "बैकग्राउंड पारदर्शी करें"
 
@@ -8512,6 +8517,10 @@ msgstr "मोज़ेक लगाया जा रहा है"
 msgid "対処プロセス"
 msgstr "कार्रवाई की प्रक्रिया"
 
+#: app/routes/($lang).generation._index/components/generation-cutout-button.tsx
+msgid "人物や物だけを切り抜いて、背景が透明な PNG にします。"
+msgstr "लोगों या वस्तुओं को काटें और पारदर्शी बैकग्राउंड वाली PNG बनाएं।"
+
 #: app/utils/leave-survey.ts
 msgid "今は出費を減らしたい"
 msgstr "मुझे अभी अपने खर्च कम करने की ज़रूरत है"
@@ -11814,6 +11823,10 @@ msgstr "आपके अगले रिन्यूअल की तारी�
 #: app/routes/($lang).generation.home/components/generation-home-view.tsx
 msgid "ログイン（無料の登録）をすると、入力したプロンプトでそのまま生成が始まります。"
 msgstr "लॉग इन (मुफ़्त साइन-अप) करें और आपके प्रॉम्प्ट के साथ तुरंत जनरेट होना शुरू हो जाएगा।"
+
+#: app/routes/($lang).generation._index/components/generation-cutout-button.tsx
+msgid "コインはかかりません（1 日 30 枚まで）"
+msgstr "कोई कॉइन नहीं लगेगा (प्रति दिन 30 तक)"
 
 #: app/routes/($lang).my._index/components/create-album-dialog.tsx
 msgid "リンク名（英数字のみ）"
@@ -15257,6 +15270,10 @@ msgstr "इस्तेमाल किए गए"
 msgid "まだフォロワーはいません"
 msgstr "अभी कोई फ़ॉलोअर नहीं है"
 
+#: app/routes/($lang).generation._index/components/generation-cutout-button.tsx
+msgid "{count}枚を透過する"
+msgstr "{count} इमेज को पारदर्शी बनाएं"
+
 #: app/lib/requests-api.ts
 msgid "受付の上限に達しています。しばらくしてからお試しください"
 msgstr "कमीशन स्वीकार करने की सीमा पूरी हो गई है। कृपया थोड़ी देर बाद फिर कोशिश करें"
@@ -16702,6 +16719,10 @@ msgstr "सभी यूज़र्स की सार्वजनिक स�
 msgid "手順"
 msgstr "स्टेप्स"
 
+#: app/routes/($lang).generation._index/components/generation-cutout-button.tsx
+msgid "数秒でできます。できあがると履歴にお知らせします"
+msgstr "इसमें कुछ सेकंड लगेंगे। पूरा होने पर हम आपको हिस्ट्री में सूचित कर देंगे।"
+
 #: app/components/ads/ad-slot.tsx
 msgid "広告を非表示にする"
 msgstr "विज्ञापन हटाएँ"
@@ -17013,6 +17034,10 @@ msgstr "आपकी खरीदारी लागू की जा रही 
 #: app/components/plan-upsell/member-limit-upsell.tsx
 msgid "{extraCoins}コイン・会員はおまけ付き。余った分も3か月使えます"
 msgstr "{extraCoins} कॉइन, सदस्य बोनस सहित। बचे हुए कॉइन 3 महीने तक चलते हैं"
+
+#: app/routes/($lang).generation._index/components/generation-cutout-button.tsx
+msgid "一度に頼めるのは{CUTOUT_MAX_BATCH}枚までなので、先頭の{CUTOUT_MAX_BATCH}枚を処理します"
+msgstr "आप एक बार में केवल {CUTOUT_MAX_BATCH} इमेज के लिए रिक्वेस्ट कर सकते हैं, इसलिए हम पहले {CUTOUT_MAX_BATCH} इमेज प्रोसेस करेंगे।"
 
 #: app/routes/($lang).settings.creator-rewards/components/creator-rewards-page.tsx
 msgid "対象は、あなた（ユーザー）への推しのうち、ファンがお金を払って買ったプレミアムコインの分です（推しはユーザーへの推しだけで、作品への推しはありません）。R18・R18G の作品を公開している方は対象外で、今までどおりコインで受け取ります。すでに記録された報酬・保留中の報酬はそのままです。"
@@ -18291,6 +18316,10 @@ msgstr "(जितने चाहें चुनें)"
 msgid "自動更新なしのパスをご利用中です"
 msgstr "आप वन-टाइम पास इस्तेमाल कर रहे हैं (कोई ऑटो-रिन्यूअल नहीं)"
 
+#: app/routes/($lang).generation._index/components/generation-cutout-compare.tsx
+msgid "元"
+msgstr "मूल"
+
 #: app/components/referral/referral-watcher.tsx
 msgid "無料で登録"
 msgstr "साइन अप करें"
@@ -18330,6 +18359,10 @@ msgstr "क्या आप अनुशंसित प्रॉम्प्ट
 #: app/lib/requests-api.ts
 msgid "期限切れ"
 msgstr "समय-सीमा खत्म"
+
+#: app/routes/($lang).generation._index/components/generation-cutout-button.tsx
+msgid "切り抜く前の見本"
+msgstr "कटआउट से पहले का उदाहरण"
 
 #: app/routes/($lang).r.users.$user/route.tsx
 msgctxt "meta"
@@ -18773,6 +18806,10 @@ msgstr "कृतियाँ"
 #: app/routes/($lang).generation._index/components/generation-task-sheet-view.tsx
 msgid "クリップボードにコピーされました"
 msgstr "क्लिपबोर्ड पर कॉपी किया गया"
+
+#: app/routes/($lang).generation._index/components/generation-cutout-compare.tsx
+msgid "透過後"
+msgstr "पारदर्शी"
 
 #: app/components/sensitive/sensitive-toggle.tsx
 #: app/routes/($lang).generation_.studio/components/studio-floating-toolbar.tsx
@@ -21587,6 +21624,10 @@ msgstr "छिपा दिया गया"
 msgid "動画のアップロードに失敗しました"
 msgstr "वीडियो अपलोड नहीं हो सका"
 
+#: app/routes/($lang).generation._index/components/generation-cutout-button.tsx
+msgid "切り抜いた後の見本"
+msgstr "कटआउट के बाद का उदाहरण"
+
 #: app/components/login-dialog-content.tsx
 msgid "または"
 msgstr "या"
@@ -21854,6 +21895,10 @@ msgstr "कलेक्शन"
 #: app/routes/($lang).events.$event._index/components/user-event-report-dialog.tsx
 msgid "運営が確認します。複数の方から通報があったお題は、確認するまで非表示になります。"
 msgstr "हमारी टीम इसकी जाँच करेगी। कई लोगों द्वारा रिपोर्ट की गई थीम को जाँच होने तक छिपा दिया जाता है।"
+
+#: app/routes/($lang).generation._index/components/generation-cutout-button.tsx
+msgid "元の画像は残ります（透過版は新しい履歴になります）"
+msgstr "मूल इमेज सुरक्षित रहेगी (पारदर्शी वर्ज़न एक नई हिस्ट्री के रूप में दिखाई देगा)"
 
 #: app/config.ts
 msgctxt "meta"
@@ -22981,6 +23026,7 @@ msgstr "{0} के स्टिकर"
 #: app/routes/($lang).generation._index/components/config-view/generation-config-delete-memo-confirm-dialog.tsx
 #: app/routes/($lang).generation._index/components/config-view/generation-config-reset-confirm-dialog.tsx
 #: app/routes/($lang).generation._index/components/config-view/generation-model-section.tsx
+#: app/routes/($lang).generation._index/components/generation-cutout-button.tsx
 #: app/routes/($lang).generation._index/components/generation-task-delete-confirm-dialog.tsx
 #: app/routes/($lang).generation._index/components/generation-task-delete-memo-confirm-dialog.tsx
 #: app/routes/($lang).generation._index/components/generation-task-post-confirm-dialog.tsx
@@ -32220,6 +32266,10 @@ msgstr "भेजा गया कमीशन"
 msgid "最初のコメントを投稿してみましょう！"
 msgstr "पहला कमेंट आप करें!"
 
+#: app/routes/($lang).generation._index/components/generation-cutout-compare.tsx
+msgid "背景を透過した画像"
+msgstr "पारदर्शी बैकग्राउंड वाली इमेज"
+
 #: app/components/style-creators/style-names.ts
 msgid "水彩・厚塗り・絵画調"
 msgstr "वॉटरकलर / पेंटरली"
@@ -34261,6 +34311,11 @@ msgstr "मैंने \"{eventTitle}\" में भाग लिया! {join
 #: app/routes/($lang)._main._index/components/home-view-mode-toggles.tsx
 msgid "続けて表示"
 msgstr "स्क्रॉल"
+
+#. placeholder {0}: created.length
+#: app/routes/($lang).generation._index/hooks/use-generation-cutout.ts
+msgid "背景を透過しています（{0}枚）。できあがると履歴に出ます"
+msgstr "बैकग्राउंड हटाया जा रहा है ({0} इमेज)। पूरा होने पर यह आपकी हिस्ट्री में दिखाई देगी।"
 
 #: app/routes/($lang)._main._index/components/home-navigation-sections.tsx
 msgid "Aipictors+"
@@ -36968,6 +37023,10 @@ msgstr "टास्क कैंसिल कर दिया गया"
 msgid "並べ替え"
 msgstr "क्रम बदलें"
 
+#: app/routes/($lang).generation._index/components/generation-cutout-compare.tsx
+msgid "元の画像"
+msgstr "मूल इमेज"
+
 #: app/routes/($lang)._main.plus._index/components/plus-comparison-table.tsx
 msgid "2年"
 msgstr "2 साल"
@@ -37529,6 +37588,10 @@ msgstr "इसे इस्तेमाल करना मुश्किल �
 #: app/components/genre-works/genre-works-config.ts
 msgid "「natural light」「35mm photo」「shallow depth of field」など、撮影の言葉を足すと写真らしさが出ます。"
 msgstr "“natural light”, “35mm photo” और “shallow depth of field” जैसे फ़ोटोग्राफ़ी शब्द यथार्थता बढ़ाते हैं।"
+
+#: app/routes/($lang).generation._index/components/generation-cutout-compare.tsx
+msgid "元の画像と比べる"
+msgstr "मूल के साथ तुलना करें"
 
 #: app/components/image-filter-panel.tsx
 msgid "適用済みフィルター"
@@ -38952,6 +39015,10 @@ msgstr "रैंडम जनरेशन {seedLabel}"
 msgid "保護できる生成画像"
 msgstr "सुरक्षित इमेज"
 
+#: app/routes/($lang).generation._index/components/generation-cutout-button.tsx
+msgid "透過する"
+msgstr "पारदर्शी बनाएं"
+
 #: app/routes/($lang).generation_.studio/components/studio-page.tsx
 msgid "人物を選ぶと、ポーズ・手・表情のプリセットが出ます"
 msgstr "पोज, हाथ और एक्सप्रेशन प्रीसेट देखने के लिए एक व्यक्ति को चुनें"
@@ -38980,6 +39047,10 @@ msgstr "टॉप पेज पर “सुझाई गई कृतिया�
 #: app/utils/pictor-chan-lines.ts
 msgid "作品の閲覧が趣味のわたしでも、このページは見たことがありません！"
 msgstr "कृतियाँ ब्राउज़ करना मेरा शौक है, और मैंने भी यह पेज कभी नहीं देखा!"
+
+#: app/routes/($lang).generation._index/components/generation-cutout-button.tsx
+msgid "元の画像は残したまま、背景が透明な PNG を作ります"
+msgstr "मूल इमेज को सुरक्षित रखते हुए पारदर्शी बैकग्राउंड वाली PNG बनाएं"
 
 #: app/routes/($lang).generation._index/components/config-view/generation-model-library-provider.tsx
 #: app/routes/($lang).generation._index/hooks/use-user-model-selection.ts
@@ -41294,6 +41365,10 @@ msgstr "शेड्यूल्ड जनरेशन"
 msgid "プランを選ぶ"
 msgstr "प्लान चुनें"
 
+#: app/routes/($lang).generation._index/components/generation-cutout-compare.tsx
+msgid "元の画像と透過後を比べるスライダー"
+msgstr "मूल इमेज और पारदर्शी वर्ज़न की तुलना करने के लिए स्लाइडर"
+
 #: app/lib/user-models/constants.ts
 msgid "実在の人物を再現している"
 msgstr "असली व्यक्ति को रीक्रिएट करता है"
@@ -41904,6 +41979,10 @@ msgstr "गार्ड"
 #: app/routes/($lang)._main.help._index/components/help-sections.ts
 msgid "入賞しちゃった…！"
 msgstr "मैं जीत गई…!"
+
+#: app/routes/($lang).generation._index/hooks/use-generation-cutout.ts
+msgid "背景を透過できませんでした"
+msgstr "बैकग्राउंड नहीं हटाया जा सका"
 
 #: app/components/app/app-not-found-page.tsx
 msgid "ページが見つかりません"

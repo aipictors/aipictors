@@ -2720,6 +2720,12 @@ type ImageGenerationResultNode implements Node {
   imageFileName: String
   imageUrl: String
 
+  """背景を透過した画像のとき、元の履歴の nanoid（元の画像と並べて比べる）"""
+  cutoutSourceNanoid: String
+
+  """背景を透過して生成した画像（履歴で市松模様の背景に重ねて見せる）"""
+  isTransparentBackground: Boolean!
+
   """保護済みかどうか"""
   isProtected: Boolean
   model: ImageGeneratorNode!
@@ -2941,6 +2947,9 @@ type ImageGenerationTaskNode implements Node {
   nanoid: String
   """背景を透過して生成した画像（履歴で市松模様の背景に重ねて見せる）"""
   isTransparentBackground: Boolean!
+
+  """背景を透過した画像のとき、元の履歴の nanoid（元の画像と並べて比べる）"""
+  cutoutSourceNanoid: String
 
   negativePrompt: String!
   prompt: String!
@@ -3798,6 +3807,14 @@ type Mutation {
 
   """画像生成のメモを作成する"""
   createImageGenerationMemo(input: CreateImageGenerationMemoInput!): ImageGenerationMemoNode!
+
+  """
+  生成履歴の画像の背景を切り抜く（BEN3。新しい生成はしない。コインは取らない。1 日 30 枚・同時 10 枚まで）。元の履歴は残り、背景が透明な PNG の新しい履歴ができる
+  """
+  createImageGenerationCutout(
+    """元の履歴（生成結果）の nanoid"""
+    sourceNanoid: String!
+  ): ImageGenerationTaskNode!
 
   """画像生成のタスクを作成する"""
   createImageGenerationTask(input: CreateImageGenerationTaskInput!): ImageGenerationTaskNode!

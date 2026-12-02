@@ -1966,6 +1966,10 @@ msgstr "Nama tag"
 msgid "背中合わせ"
 msgstr "Punggung bertemu punggung"
 
+#: app/routes/($lang).generation._index/components/generation-cutout-button.tsx
+msgid "選んだ{count}枚の人物や物だけを切り抜いて、背景が透明な PNG にします。"
+msgstr "Memotong {count} orang atau objek yang dipilih dan menjadikannya PNG dengan latar belakang transparan."
+
 #: app/routes/($lang).generation._index/utils/scene-3d.ts
 msgid "体全体"
 msgstr "Seluruh tubuh"
@@ -4264,6 +4268,7 @@ msgid "期間・参加タグ・対象年齢を決めて、みんなが参加で�
 msgstr "Buat tema yang bisa diikuti semua orang dengan menentukan periode, tag partisipasi, dan rating umur."
 
 #: app/routes/($lang).generation._index/components/config-view/generation-config-transparent-background.tsx
+#: app/routes/($lang).generation._index/components/generation-cutout-button.tsx
 msgid "背景を透過"
 msgstr "Latar belakang transparan"
 
@@ -8513,6 +8518,10 @@ msgstr "Menerapkan mosaik"
 msgid "対処プロセス"
 msgstr "Proses Penanganan"
 
+#: app/routes/($lang).generation._index/components/generation-cutout-button.tsx
+msgid "人物や物だけを切り抜いて、背景が透明な PNG にします。"
+msgstr "Memotong orang atau objek dan menjadikannya PNG dengan latar belakang transparan."
+
 #: app/utils/leave-survey.ts
 msgid "今は出費を減らしたい"
 msgstr "Saya ingin mengurangi pengeluaran saat ini"
@@ -11815,6 +11824,10 @@ msgstr "Setelah pembaruan berikutnya pada {nextDateText}, akan diperpanjang deng
 #: app/routes/($lang).generation.home/components/generation-home-view.tsx
 msgid "ログイン（無料の登録）をすると、入力したプロンプトでそのまま生成が始まります。"
 msgstr "Masuk (pendaftaran gratis) dan pembuatan akan langsung dimulai dengan prompt Anda."
+
+#: app/routes/($lang).generation._index/components/generation-cutout-button.tsx
+msgid "コインはかかりません（1 日 30 枚まで）"
+msgstr "Tidak memerlukan koin (maksimal 30 per hari)"
 
 #: app/routes/($lang).my._index/components/create-album-dialog.tsx
 msgid "リンク名（英数字のみ）"
@@ -15259,6 +15272,10 @@ msgstr "Digunakan"
 msgid "まだフォロワーはいません"
 msgstr "Belum ada pengikut"
 
+#: app/routes/($lang).generation._index/components/generation-cutout-button.tsx
+msgid "{count}枚を透過する"
+msgstr "Jadikan {count} gambar transparan"
+
 #: app/lib/requests-api.ts
 msgid "受付の上限に達しています。しばらくしてからお試しください"
 msgstr "Batas permintaan telah tercapai. Silakan coba lagi nanti"
@@ -16704,6 +16721,10 @@ msgstr "Jelajahi seri dari semua pengguna."
 msgid "手順"
 msgstr "Langkah-langkah"
 
+#: app/routes/($lang).generation._index/components/generation-cutout-button.tsx
+msgid "数秒でできます。できあがると履歴にお知らせします"
+msgstr "Proses ini hanya butuh beberapa detik. Kami akan memberitahu Anda di riwayat saat selesai."
+
 #: app/components/ads/ad-slot.tsx
 msgid "広告を非表示にする"
 msgstr "Hapus iklan"
@@ -17015,6 +17036,10 @@ msgstr "Menerapkan pembelian Anda dan memperbarui saldo."
 #: app/components/plan-upsell/member-limit-upsell.tsx
 msgid "{extraCoins}コイン・会員はおまけ付き。余った分も3か月使えます"
 msgstr "{extraCoins} koin, sudah termasuk bonus anggota. Sisa koin berlaku selama 3 bulan"
+
+#: app/routes/($lang).generation._index/components/generation-cutout-button.tsx
+msgid "一度に頼めるのは{CUTOUT_MAX_BATCH}枚までなので、先頭の{CUTOUT_MAX_BATCH}枚を処理します"
+msgstr "Anda dapat meminta maksimal {CUTOUT_MAX_BATCH} gambar sekaligus, jadi kami akan memproses {CUTOUT_MAX_BATCH} gambar pertama."
 
 #: app/routes/($lang).settings.creator-rewards/components/creator-rewards-page.tsx
 msgid "対象は、あなた（ユーザー）への推しのうち、ファンがお金を払って買ったプレミアムコインの分です（推しはユーザーへの推しだけで、作品への推しはありません）。R18・R18G の作品を公開している方は対象外で、今までどおりコインで受け取ります。すでに記録された報酬・保留中の報酬はそのままです。"
@@ -18293,6 +18318,10 @@ msgstr "(boleh pilih lebih dari satu)"
 msgid "自動更新なしのパスをご利用中です"
 msgstr "Anda sedang menggunakan tiket sekali pakai (tanpa perpanjangan otomatis)"
 
+#: app/routes/($lang).generation._index/components/generation-cutout-compare.tsx
+msgid "元"
+msgstr "Asli"
+
 #: app/components/referral/referral-watcher.tsx
 msgid "無料で登録"
 msgstr "Daftar gratis"
@@ -18332,6 +18361,10 @@ msgstr "Gunakan prompt yang disarankan?"
 #: app/lib/requests-api.ts
 msgid "期限切れ"
 msgstr "Kedaluwarsa"
+
+#: app/routes/($lang).generation._index/components/generation-cutout-button.tsx
+msgid "切り抜く前の見本"
+msgstr "Contoh sebelum dipotong"
 
 #: app/routes/($lang).r.users.$user/route.tsx
 msgctxt "meta"
@@ -18775,6 +18808,10 @@ msgstr "Jumlah karya"
 #: app/routes/($lang).generation._index/components/generation-task-sheet-view.tsx
 msgid "クリップボードにコピーされました"
 msgstr "Disalin ke papan klip"
+
+#: app/routes/($lang).generation._index/components/generation-cutout-compare.tsx
+msgid "透過後"
+msgstr "Transparan"
 
 #: app/components/sensitive/sensitive-toggle.tsx
 #: app/routes/($lang).generation_.studio/components/studio-floating-toolbar.tsx
@@ -21589,6 +21626,10 @@ msgstr "Disembunyikan"
 msgid "動画のアップロードに失敗しました"
 msgstr "Gagal mengunggah video"
 
+#: app/routes/($lang).generation._index/components/generation-cutout-button.tsx
+msgid "切り抜いた後の見本"
+msgstr "Contoh setelah dipotong"
+
 #: app/components/login-dialog-content.tsx
 msgid "または"
 msgstr "atau"
@@ -21856,6 +21897,10 @@ msgstr "Koleksi"
 #: app/routes/($lang).events.$event._index/components/user-event-report-dialog.tsx
 msgid "運営が確認します。複数の方から通報があったお題は、確認するまで非表示になります。"
 msgstr "Tim kami akan memeriksanya. Tema harian yang dilaporkan oleh beberapa orang akan disembunyikan sampai diperiksa."
+
+#: app/routes/($lang).generation._index/components/generation-cutout-button.tsx
+msgid "元の画像は残ります（透過版は新しい履歴になります）"
+msgstr "Gambar asli akan tetap ada (versi transparan akan muncul sebagai item riwayat baru)"
 
 #: app/config.ts
 msgctxt "meta"
@@ -22983,6 +23028,7 @@ msgstr "Stiker oleh {0}"
 #: app/routes/($lang).generation._index/components/config-view/generation-config-delete-memo-confirm-dialog.tsx
 #: app/routes/($lang).generation._index/components/config-view/generation-config-reset-confirm-dialog.tsx
 #: app/routes/($lang).generation._index/components/config-view/generation-model-section.tsx
+#: app/routes/($lang).generation._index/components/generation-cutout-button.tsx
 #: app/routes/($lang).generation._index/components/generation-task-delete-confirm-dialog.tsx
 #: app/routes/($lang).generation._index/components/generation-task-delete-memo-confirm-dialog.tsx
 #: app/routes/($lang).generation._index/components/generation-task-post-confirm-dialog.tsx
@@ -32222,6 +32268,10 @@ msgstr "Komisi yang dikirim"
 msgid "最初のコメントを投稿してみましょう！"
 msgstr "Ayo posting komentar pertama!"
 
+#: app/routes/($lang).generation._index/components/generation-cutout-compare.tsx
+msgid "背景を透過した画像"
+msgstr "Gambar dengan latar belakang transparan"
+
 #: app/components/style-creators/style-names.ts
 msgid "水彩・厚塗り・絵画調"
 msgstr "Cat air / Lukisan tebal"
@@ -34263,6 +34313,11 @@ msgstr "Saya bergabung dengan “{eventTitle}”! {joinedTagText}"
 #: app/routes/($lang)._main._index/components/home-view-mode-toggles.tsx
 msgid "続けて表示"
 msgstr "Gulir"
+
+#. placeholder {0}: created.length
+#: app/routes/($lang).generation._index/hooks/use-generation-cutout.ts
+msgid "背景を透過しています（{0}枚）。できあがると履歴に出ます"
+msgstr "Sedang menghapus latar belakang ({0} gambar). Akan muncul di riwayat Anda setelah selesai."
 
 #: app/routes/($lang)._main._index/components/home-navigation-sections.tsx
 msgid "Aipictors+"
@@ -36970,6 +37025,10 @@ msgstr "Tugas dibatalkan"
 msgid "並べ替え"
 msgstr "Urutkan ulang"
 
+#: app/routes/($lang).generation._index/components/generation-cutout-compare.tsx
+msgid "元の画像"
+msgstr "Gambar asli"
+
 #: app/routes/($lang)._main.plus._index/components/plus-comparison-table.tsx
 msgid "2年"
 msgstr "2 tahun"
@@ -37531,6 +37590,10 @@ msgstr "Sulit digunakan"
 #: app/components/genre-works/genre-works-config.ts
 msgid "「natural light」「35mm photo」「shallow depth of field」など、撮影の言葉を足すと写真らしさが出ます。"
 msgstr "Istilah fotografi seperti “natural light”, “35mm photo”, dan “shallow depth of field” menambah kesan nyata."
+
+#: app/routes/($lang).generation._index/components/generation-cutout-compare.tsx
+msgid "元の画像と比べる"
+msgstr "Bandingkan dengan aslinya"
 
 #: app/components/image-filter-panel.tsx
 msgid "適用済みフィルター"
@@ -38954,6 +39017,10 @@ msgstr "Pembuatan acak {seedLabel}"
 msgid "保護できる生成画像"
 msgstr "Gambar terlindungi"
 
+#: app/routes/($lang).generation._index/components/generation-cutout-button.tsx
+msgid "透過する"
+msgstr "Jadikan transparan"
+
 #: app/routes/($lang).generation_.studio/components/studio-page.tsx
 msgid "人物を選ぶと、ポーズ・手・表情のプリセットが出ます"
 msgstr "Pilih orang untuk melihat preset pose, tangan, dan ekspresi"
@@ -38982,6 +39049,10 @@ msgstr "Ditampilkan pertama di Rekomendasi Karya pada halaman utama selama 7 har
 #: app/utils/pictor-chan-lines.ts
 msgid "作品の閲覧が趣味のわたしでも、このページは見たことがありません！"
 msgstr "Melihat karya adalah hobi saya, tapi saya belum pernah melihat halaman ini!"
+
+#: app/routes/($lang).generation._index/components/generation-cutout-button.tsx
+msgid "元の画像は残したまま、背景が透明な PNG を作ります"
+msgstr "Membuat PNG dengan latar belakang transparan tanpa menghapus gambar asli"
 
 #: app/routes/($lang).generation._index/components/config-view/generation-model-library-provider.tsx
 #: app/routes/($lang).generation._index/hooks/use-user-model-selection.ts
@@ -41296,6 +41367,10 @@ msgstr "Pembuatan terjadwal"
 msgid "プランを選ぶ"
 msgstr "Pilih paket"
 
+#: app/routes/($lang).generation._index/components/generation-cutout-compare.tsx
+msgid "元の画像と透過後を比べるスライダー"
+msgstr "Slider untuk membandingkan gambar asli dengan versi transparan"
+
 #: app/lib/user-models/constants.ts
 msgid "実在の人物を再現している"
 msgstr "Mereka ulang orang nyata"
@@ -41906,6 +41981,10 @@ msgstr "Pelindung"
 #: app/routes/($lang)._main.help._index/components/help-sections.ts
 msgid "入賞しちゃった…！"
 msgstr "Saya menang…!"
+
+#: app/routes/($lang).generation._index/hooks/use-generation-cutout.ts
+msgid "背景を透過できませんでした"
+msgstr "Gagal menghapus latar belakang"
 
 #: app/components/app/app-not-found-page.tsx
 msgid "ページが見つかりません"

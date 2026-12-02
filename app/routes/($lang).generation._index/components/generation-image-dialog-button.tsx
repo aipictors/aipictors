@@ -7,6 +7,7 @@ import {
 } from "~/components/ui/dialog"
 import { GenerationTaskContentImagePlaceHolder } from "~/routes/($lang).generation._index/components/generation-task-content-image-place-holder"
 import { cn } from "~/lib/utils"
+import { GenerationCutoutButton } from "~/routes/($lang).generation._index/components/generation-cutout-button"
 import { normalizeGenerativeFileUrl } from "~/utils/normalize-generative-file-url"
 
 type Props = {
@@ -18,6 +19,8 @@ type Props = {
   userToken: string
   /** 背景を透過した画像（市松模様の上に出す） */
   isTransparentBackground?: boolean
+  /** あれば、拡大表示の下に「背景を透過」を出す（結果の nanoid） */
+  cutoutNanoid?: string
 }
 
 /**
@@ -67,6 +70,14 @@ export function GenerationImageDialogButton(props: Props) {
               }}
             />
           </DialogClose>
+          {props.cutoutNanoid && !props.isTransparentBackground && (
+            <div className="flex justify-center pt-2">
+              <GenerationCutoutButton
+                variant="zoom"
+                nanoids={[props.cutoutNanoid]}
+              />
+            </div>
+          )}
         </Suspense>
       </DialogContent>
     </Dialog>
