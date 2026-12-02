@@ -769,6 +769,10 @@ msgstr "Crea stickers"
 msgid "{imageCount, plural, other {{imageCount}枚}}"
 msgstr "{imageCount, plural, one {{imageCount} imagen} other {{imageCount} imágenes}}"
 
+#: app/routes/($lang).generation_.studio/components/studio-bottom-bar.tsx
+msgid "光をしっかり反映"
+msgstr "Reflejar la luz con precisión"
+
 #. placeholder {0}: props.exchangePoints
 #: app/routes/($lang)._main.gacha._index/components/special-gacha-collection.tsx
 msgid "交換 pt {GACHA_EXCHANGE_POINTS} で交換（いま {0}）"
