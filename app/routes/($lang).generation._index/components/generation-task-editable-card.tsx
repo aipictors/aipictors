@@ -441,7 +441,7 @@ export function GenerationTaskEditableCard(props: Props) {
 
   return (
     <div
-      className="group relative size-full overflow-hidden rounded bg-muted/40 p-0"
+      className="group @container/card relative size-full overflow-hidden rounded bg-muted/40 p-0"
       onMouseEnter={() => {
         setIsHovered(true)
       }}
@@ -517,7 +517,7 @@ export function GenerationTaskEditableCard(props: Props) {
           className="md:opacity-0 md:group-hover:opacity-100"
         />
       )}
-      {/* 背景を透過ボタン（元の画像は残り、透過版が新しい履歴になる） */}
+      {/* 背景を透過ボタン（元の画像は残り、透過版が新しい履歴になる）。左下は星なので、ダウンロードの右に並べる。カードが狭いと右上の削除と重なるので出さない（詳細・拡大表示・複数選択から使える） */}
       {!props.isImageLocked &&
         props.isSelectDisabled &&
         props.taskNanoid &&
@@ -527,7 +527,7 @@ export function GenerationTaskEditableCard(props: Props) {
           <GenerationCutoutButton
             variant="overlay"
             nanoids={[props.taskNanoid]}
-            className="absolute bottom-2 left-2 md:opacity-0 md:group-hover:opacity-100"
+            className="absolute top-2 left-11 @max-[9rem]/card:hidden md:opacity-0 md:group-hover:opacity-100"
           />
         )}
       {/* 拡大ボタン */}
