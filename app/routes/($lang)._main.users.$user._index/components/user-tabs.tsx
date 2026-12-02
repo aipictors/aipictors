@@ -63,7 +63,7 @@ export function UserTabs(props: Props) {
     },
     {
       path: "/novels",
-      label: t({ message: `小説`, context: "Novels" }),
+      label: t({ message: "小説", context: "Novels" }),
       show: hasWorks.novel || (props.worksCounts?.novel ?? 0) > 0,
     },
     {
@@ -78,7 +78,7 @@ export function UserTabs(props: Props) {
     },
     {
       path: "/models",
-      label: t({ message: `モデル`, context: "Models" }),
+      label: t({ message: "モデル", context: "Models" }),
       show: !isSensitive && (props.modelsCount ?? 0) > 0,
     },
     {
@@ -101,7 +101,7 @@ export function UserTabs(props: Props) {
     },
     {
       path: "/stickers",
-      label: t({ message: `スタンプ`, context: "Stickers" }),
+      label: t({ message: "スタンプ", context: "Stickers" }),
       show: user.hasPublicStickers,
     },
   ]
@@ -115,32 +115,34 @@ export function UserTabs(props: Props) {
       .filter((item) => item.path !== "")
       .find((item) => current.endsWith(item.path))?.path ?? ""
 
+  const visible = items.filter((item) => item.show)
+  // ポートフォリオしかない（作品もシリーズも何もない）ユーザーは、タブを出さず「まだ作品がありません」だけにする
+  if (visible.length <= 1) return null
+
   return (
     <nav aria-label={t`ユーザーページの項目`}>
       <ul className={appPillRowClassName}>
-        {items
-          .filter((item) => item.show)
-          .map((item) => {
-            const isActive = item.path === active
-            return (
-              <li key={item.path || "portfolio"} className="shrink-0">
-                <Link
-                  to={`${base}${item.path}`}
-                  prefetch="intent"
-                  preventScrollReset
-                  aria-current={isActive ? "page" : undefined}
-                  className={appPillTabClassName(isActive)}
-                >
-                  {item.label}
-                  {(counts[item.path] ?? 0) > 0 && (
-                    <span className="ml-1 font-medium text-xs tabular-nums opacity-70">
-                      {counts[item.path]?.toLocaleString()}
-                    </span>
-                  )}
-                </Link>
-              </li>
-            )
-          })}
+        {visible.map((item) => {
+          const isActive = item.path === active
+          return (
+            <li key={item.path || "portfolio"} className="shrink-0">
+              <Link
+                to={`${base}${item.path}`}
+                prefetch="intent"
+                preventScrollReset
+                aria-current={isActive ? "page" : undefined}
+                className={appPillTabClassName(isActive)}
+              >
+                {item.label}
+                {(counts[item.path] ?? 0) > 0 && (
+                  <span className="ml-1 font-medium text-xs tabular-nums opacity-70">
+                    {counts[item.path]?.toLocaleString()}
+                  </span>
+                )}
+              </Link>
+            </li>
+          )
+        })}
       </ul>
     </nav>
   )
