@@ -1780,6 +1780,7 @@ function StudioWorkspace() {
         photoDataUrl: i2iImage,
         maskDataUrl,
         fill: photoCompositeFill,
+        options: null,
       })
     } else if (drawMode === "img2img" || isLightI2i) {
       clearPhotoComposite()

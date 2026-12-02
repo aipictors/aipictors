@@ -15,6 +15,12 @@ export const defaultPhotoPlacement: PhotoPlacement = {
   h: 0.78,
 }
 
+/** 生成ワーカーへ渡す inpaint の細かい指定（無ければ今の固定値: ぼかし 4・余白 0・範囲だけ描く） */
+export type PhotoInpaintOptions = {
+  maskBlur?: number
+  padding?: number
+}
+
 /** 写真の描き直しの強さ（0.9 前後でキャラがはっきり描かれ、写真の光に馴染む） */
 export const photoCompositeDenoise = 0.92
 
@@ -178,6 +184,8 @@ export type PhotoCompositeState = {
   maskDataUrl: string | null
   /** 塗りの種類（"1" = もとの画像、"2" = ノイズ） */
   fill: string
+  /** 素材ごとの細かい指定。自分の写真は null（既定値） */
+  options: PhotoInpaintOptions | null
 }
 
 const initial: PhotoCompositeState = {
@@ -189,6 +197,7 @@ const initial: PhotoCompositeState = {
   presetId: null,
   maskDataUrl: null,
   fill: photoCompositeFill,
+  options: null,
 }
 
 let state = initial

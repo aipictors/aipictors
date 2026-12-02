@@ -1,4 +1,5 @@
 import { markGenerationRequested } from "~/hooks/use-generation-done"
+import type { PhotoInpaintOptions } from "~/routes/($lang).generation._index/utils/photo-composite"
 import {
   type GenerationSourceItem,
   saveGenerationSources,
@@ -54,7 +55,11 @@ type Props = {
   /**
    * 写真への合成（INPAINTING）の描く範囲
    */
-  inpaintInput?: { maskUrl: string; fill: string } | null
+  inpaintInput?: {
+    maskUrl: string
+    fill: string
+    options: PhotoInpaintOptions | null
+  } | null
   imagesPerRequest: number
   inProgressImageGenerationTasksCount: number
   maxTasksCount: number
