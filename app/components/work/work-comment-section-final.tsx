@@ -98,6 +98,8 @@ type Props = {
   workOwnerIconImageURL?: string | null
   isWorkOwnerBlocked?: boolean
   isFixedInput?: boolean
+  /** 作品ダイアログ用: 枠と余白を詰めて、コメントの幅を広く使う */
+  isCompact?: boolean
 }
 
 /**
@@ -429,8 +431,10 @@ export function WorkCommentSectionEnhanced(props: Props): React.ReactNode {
       <div
         key={comment.id}
         className={cn(
-          "group rounded-lg border bg-background p-4 transition-all hover:shadow-md",
-          isReply && "ml-8 border-l-4 border-l-blue-200",
+          "group rounded-lg border bg-background transition-all hover:shadow-md",
+          props.isCompact ? "p-3" : "p-4",
+          isReply && "border-l-4 border-l-blue-200",
+          isReply && (props.isCompact ? "ml-4" : "ml-8"),
         )}
       >
         <div className="flex items-start space-x-3">
@@ -595,8 +599,13 @@ export function WorkCommentSectionEnhanced(props: Props): React.ReactNode {
   }
 
   return (
-    <Card className="w-full">
-      <CardHeader className="pb-3">
+    <Card
+      className={cn(
+        "w-full",
+        props.isCompact && "border-0 bg-transparent shadow-none",
+      )}
+    >
+      <CardHeader className={cn("pb-3", props.isCompact && "px-0 pt-0")}>
         <div className="flex items-center justify-between">
           <div className="flex items-center space-x-2">
             <MessageCircle className="size-5" />
@@ -607,7 +616,7 @@ export function WorkCommentSectionEnhanced(props: Props): React.ReactNode {
         </div>
       </CardHeader>
 
-      <CardContent className="space-y-4">
+      <CardContent className={cn("space-y-4", props.isCompact && "px-0 pb-0")}>
         {props.isWorkOwnerBlocked && (
           <div className="rounded-md bg-gray-100 p-3 text-gray-600 text-sm dark:bg-gray-800 dark:text-gray-400">
             {t`ブロック中のユーザーにはコメントできません`}
@@ -633,6 +642,7 @@ export function WorkCommentSectionEnhanced(props: Props): React.ReactNode {
                 className="flex-1"
               />
               <Button
+                type="button"
                 disabled={!authContext.isLoggedIn}
                 variant="secondary"
                 size="icon"
@@ -671,7 +681,10 @@ export function WorkCommentSectionEnhanced(props: Props): React.ReactNode {
         )}
 
         {/* コメント一覧 */}
-        <ScrollArea className="max-h-96 overflow-auto" ref={scrollAreaRef}>
+        <ScrollArea
+          className={cn("overflow-auto", !props.isCompact && "max-h-96")}
+          ref={scrollAreaRef}
+        >
           <div className="space-y-4">
             {allComments.length === 0 ? (
               <div className="py-8 text-center text-muted-foreground">

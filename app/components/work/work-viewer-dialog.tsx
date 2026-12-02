@@ -622,7 +622,7 @@ export function WorkViewerDialog({
                 />
                 {/* コメント（入力欄も一覧の下に置き、画像の表示を狭めない） */}
                 {currentWork.isCommentsEditable && (
-                  <div className="mt-6">
+                  <div className="mt-6 md:-mx-10">
                     <WorkCommentSectionEnhanced
                       key={currentWork.id}
                       workId={currentWork.id}
@@ -634,6 +634,7 @@ export function WorkViewerDialog({
                           ?.isBlocked ?? false
                       }
                       isFixedInput={false}
+                      isCompact
                       comments={commentsOf(currentWork)}
                     />
                   </div>
