@@ -2,7 +2,6 @@ import { useLingui } from "@lingui/react/macro"
 import {
   ArrowUpIcon,
   BookTextIcon,
-  CameraIcon,
   CheckIcon,
   ImagePlusIcon,
   LanguagesIcon,
@@ -31,6 +30,7 @@ import {
   DropdownMenuTrigger,
 } from "~/components/ui/dropdown-menu"
 import { cn } from "~/lib/utils"
+import { PhotoCompositeEntry } from "~/routes/($lang).generation._index/components/photo-composite/photo-composite-entry"
 import { PhotoCompositeDialog } from "~/routes/($lang).generation._index/components/photo-composite/photo-composite-dialog"
 import {
   isPhotoCompositeActive,
@@ -215,93 +215,83 @@ export function GenerationPromptComposer({
         </div>
       </div>
 
-      <div className="flex items-center gap-1 px-2 pb-2">
-        <DropdownMenu>
-          <DropdownMenuTrigger asChild>
-            <Button
-              variant={"outline"}
-              size={"icon"}
-              className="size-9 rounded-full"
-              aria-label={t({ message: `その他の操作`, context: "More" })}
-            >
-              <PlusIcon className="size-4" />
-            </Button>
-          </DropdownMenuTrigger>
-          <DropdownMenuContent align="start" className="w-56">
-            <DropdownMenuItem
-              onSelect={() =>
-                setIsTagSuggestionsEnabled(!isTagSuggestionsEnabled)
-              }
-            >
-              <TagsIcon className="mr-2 size-4" />
-              {t`タグ候補を出す`}
-              {isTagSuggestionsEnabled && (
-                <CheckIcon className="ml-auto size-4" />
-              )}
-            </DropdownMenuItem>
-            <DropdownMenuSeparator />
-            <DropdownMenuItem
-              onSelect={() => {
-                context.updatePrompt("")
-              }}
-            >
-              <RotateCcwIcon className="mr-2 size-4" />
-              {t`プロンプトをクリア`}
-            </DropdownMenuItem>
-          </DropdownMenuContent>
-        </DropdownMenu>
+      <div className="flex items-center gap-2 px-2 pb-2">
+        <div className="flex min-w-0 flex-1 items-center gap-1 overflow-x-auto whitespace-nowrap [&>*]:shrink-0">
+          <DropdownMenu>
+            <DropdownMenuTrigger asChild>
+              <Button
+                variant={"outline"}
+                size={"icon"}
+                className="size-9 rounded-full"
+                aria-label={t({ message: `その他の操作`, context: "More" })}
+              >
+                <PlusIcon className="size-4" />
+              </Button>
+            </DropdownMenuTrigger>
+            <DropdownMenuContent align="start" className="w-56">
+              <DropdownMenuItem
+                onSelect={() =>
+                  setIsTagSuggestionsEnabled(!isTagSuggestionsEnabled)
+                }
+              >
+                <TagsIcon className="mr-2 size-4" />
+                {t`タグ候補を出す`}
+                {isTagSuggestionsEnabled && (
+                  <CheckIcon className="ml-auto size-4" />
+                )}
+              </DropdownMenuItem>
+              <DropdownMenuSeparator />
+              <DropdownMenuItem
+                onSelect={() => {
+                  context.updatePrompt("")
+                }}
+              >
+                <RotateCcwIcon className="mr-2 size-4" />
+                {t`プロンプトをクリア`}
+              </DropdownMenuItem>
+            </DropdownMenuContent>
+          </DropdownMenu>
 
-        <Button
-          variant={"ghost"}
-          size={"sm"}
-          aria-pressed={isJapanesePrompt}
-          title={t`日本語の文章からAIがプロンプトを作ります`}
-          className={cn(
-            "h-9 gap-1.5 rounded-full",
-            isJapanesePrompt
-              ? "bg-fuchsia-500/10 text-fuchsia-600 hover:bg-fuchsia-500/15 dark:text-fuchsia-300"
-              : "text-muted-foreground",
-          )}
-          onClick={() => {
-            context.changeLanguageUsedForPrompt(isJapanesePrompt ? null : "jp")
-          }}
-        >
-          <LanguagesIcon className="size-4" />
-          {t({ message: `日本語で生成`, context: "Japanese" })}
-        </Button>
-
-        <PhotoCompositeDialog>
           <Button
             variant={"ghost"}
             size={"sm"}
-            aria-pressed={isPhotoComposite}
-            title={t`実写の写真にイラストのキャラを置きます`}
+            aria-pressed={isJapanesePrompt}
+            title={t`日本語の文章からAIがプロンプトを作ります`}
             className={cn(
               "h-9 gap-1.5 rounded-full",
-              isPhotoComposite
+              isJapanesePrompt
                 ? "bg-fuchsia-500/10 text-fuchsia-600 hover:bg-fuchsia-500/15 dark:text-fuchsia-300"
                 : "text-muted-foreground",
             )}
+            onClick={() => {
+              context.changeLanguageUsedForPrompt(
+                isJapanesePrompt ? null : "jp",
+              )
+            }}
           >
-            <CameraIcon className="size-4" />
-            {t`写真に合成`}
+            <LanguagesIcon className="size-4" />
+            {t({ message: `日本語で生成`, context: "Japanese" })}
           </Button>
-        </PhotoCompositeDialog>
 
-        {!isJapanesePrompt && (
-          <PromptKeywordsDialogButton type="prompt">
-            <Button
-              variant={"ghost"}
-              size={"sm"}
-              className="h-9 gap-1.5 rounded-full text-muted-foreground"
-            >
-              <BookTextIcon className="size-4" />
-              {t({ message: `キーワード`, context: "Keywords" })}
-            </Button>
-          </PromptKeywordsDialogButton>
-        )}
+          <PhotoCompositeDialog>
+            <PhotoCompositeEntry isActive={isPhotoComposite} className="h-10" />
+          </PhotoCompositeDialog>
 
-        <div className="ml-auto flex items-center gap-2">
+          {!isJapanesePrompt && (
+            <PromptKeywordsDialogButton type="prompt">
+              <Button
+                variant={"ghost"}
+                size={"sm"}
+                className="h-9 gap-1.5 rounded-full text-muted-foreground"
+              >
+                <BookTextIcon className="size-4" />
+                {t({ message: `キーワード`, context: "Keywords" })}
+              </Button>
+            </PromptKeywordsDialogButton>
+          )}
+        </div>
+
+        <div className="flex shrink-0 items-center gap-2 whitespace-nowrap">
           <span
             className="flex items-center gap-1 text-muted-foreground text-xs tabular-nums"
             title={t`今回使うコイン / 残り`}
@@ -314,7 +304,7 @@ export function GenerationPromptComposer({
               </span>
             )}
           </span>
-          <span className="hidden text-muted-foreground text-xs xl:inline">
+          <span className="hidden whitespace-nowrap text-muted-foreground text-xs 2xl:inline">
             {shortcutLabel}
           </span>
           <span className="text-muted-foreground text-xs tabular-nums">

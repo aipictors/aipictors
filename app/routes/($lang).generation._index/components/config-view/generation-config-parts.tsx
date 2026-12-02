@@ -60,7 +60,7 @@ export function ConfigHeaderAction(props: React.ComponentProps<typeof Button>) {
       variant="ghost"
       {...props}
       className={cn(
-        "-my-1 h-7 gap-1 px-1.5 font-normal text-muted-foreground text-xs hover:text-foreground [&_svg]:size-3.5",
+        "-my-1 h-7 shrink-0 gap-1 whitespace-nowrap px-1.5 font-normal text-muted-foreground text-xs hover:text-foreground [&_svg]:size-3.5",
         props.className,
       )}
     />

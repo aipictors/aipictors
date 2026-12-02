@@ -32,7 +32,7 @@ export function GenerationStyleGalleryButton() {
         type="button"
         variant="outline"
         size="sm"
-        className="w-full gap-1.5"
+        className="w-full gap-1.5 whitespace-nowrap"
         onClick={() => setIsOpen(true)}
       >
         <PaletteIcon className="size-4" />

@@ -1519,6 +1519,10 @@ msgstr "Veckovis"
 msgid "動画を選択"
 msgstr "Välj video"
 
+#: app/routes/($lang).generation._index/components/photo-composite/photo-composite-dialog.tsx
+msgid "シチュエーションを選んでください"
+msgstr "Välj en situation"
+
 #: app/routes/($lang)._main.admin.ai-models/route.tsx
 msgid "非表示にしました"
 msgstr "Dold"
@@ -2283,6 +2287,10 @@ msgstr "Skriv kommentarer"
 msgctxt "gacha-prize"
 msgid "パステルの輪にめぐる白い水玉"
 msgstr "Vita prickar som cirkulerar runt en pastellring"
+
+#: app/routes/($lang).generation._index/components/photo-composite/photo-composite-dialog.tsx
+msgid "この内容で全部セット"
+msgstr "Ställ in allt med detta"
 
 #: app/components/checkout-recovery-dialog.tsx
 msgid "カードが使えなかった方・カードを登録したくない方向けです。1回払いで、カード以外の支払い方法も選べます。"
@@ -3096,6 +3104,10 @@ msgstr "Övrigt"
 #: app/routes/($lang)._main.models.u.$id/components/user-model-detail.tsx
 msgid "アップロードが完了していません。<0>同じファイルを選び直すと続きから再開できます</0>"
 msgstr "Uppladdningen är inte klar. <0>Välj samma fil igen för att återuppta</0>"
+
+#: app/routes/($lang).generation._index/components/photo-composite/photo-composite-dialog.tsx
+msgid "合成をやめる"
+msgstr "Avbryt sammansättning"
 
 #: app/routes/($lang).settings.color/route.tsx
 msgid "入力済み"
@@ -4457,6 +4469,10 @@ msgstr "Båda händerna upp"
 msgid "マンスリー"
 msgstr "Månad"
 
+#: app/routes/($lang).generation._index/components/photo-composite/photo-composite-dialog.tsx
+msgid "③ 位置と大きさ"
+msgstr "③ Position och storlek"
+
 #: app/routes/($lang)._main.comments.new._index/components/new-comments-page-content.tsx
 msgid "いいねに失敗しました"
 msgstr "Det gick inte att gilla"
@@ -5468,8 +5484,8 @@ msgid "18歳以上の方向けのAIイラストのデイリーランキングで
 msgstr "Daglig topplista över AI-illustrationer för vuxna (18+). Se vilka verk som var mest populära under dagen."
 
 #: app/routes/($lang).generation._index/components/photo-composite/photo-composite-dialog.tsx
-msgid "写真への合成をやめる"
-msgstr "Sluta använda fotokomposition"
+#~ msgid "写真への合成をやめる"
+#~ msgstr "Sluta använda fotokomposition"
 
 #: app/config.ts
 msgctxt "meta"
@@ -10080,8 +10096,8 @@ msgid "あなたの好みに近い作家"
 msgstr "Skapare som matchar din smak"
 
 #: app/routes/($lang).generation._index/components/photo-composite/photo-composite-dialog.tsx
-msgid "見本は、この素材とプリセットで実際に作った絵です（生成のたびに少しずつ変わります）。"
-msgstr "Förhandsgranskningen visar en bild skapad med detta material och förinställning (resultatet varierar något vid varje generering)."
+#~ msgid "見本は、この素材とプリセットで実際に作った絵です（生成のたびに少しずつ変わります）。"
+#~ msgstr "Förhandsgranskningen visar en bild skapad med detta material och förinställning (resultatet varierar något vid varje generering)."
 
 #: app/routes/($lang)._main.help._index/components/help-faq-page.tsx
 msgid "🔢 数字の早見表"
@@ -11446,6 +11462,10 @@ msgstr "Viktig information (abonnemangsperiod, uppsägning, återbetalning)"
 msgid "夜のネオン街"
 msgstr "Neonstad på natten"
 
+#: app/routes/($lang).generation._index/components/photo-composite/photo-composite-dialog.tsx
+msgid "キャラのポーズ・持ち物"
+msgstr "Karaktärspose/föremål"
+
 #: app/routes/($lang).events._index/route.tsx
 #: app/routes/($lang).events.user-events._index/route.tsx
 msgid "ランキング条件すべて"
@@ -12511,8 +12531,8 @@ msgid "多いほどていねいに描きますが、時間がかかります。�
 msgstr "Fler steg ger noggrannare resultat men tar längre tid. Vanligtvis 20–28; 4–8 för turbo- och lightning-modeller."
 
 #: app/routes/($lang).generation._index/components/photo-composite/photo-composite-dialog.tsx
-msgid "素材の一覧にもどる"
-msgstr "Gå tillbaka till materiallistan"
+#~ msgid "素材の一覧にもどる"
+#~ msgstr "Gå tillbaka till materiallistan"
 
 #: app/routes/($lang).generation_.studio/components/studio-page.tsx
 msgid "3D の画面を開けませんでした。お使いのブラウザが WebGL に対応しているか確かめてください"
@@ -12963,8 +12983,8 @@ msgid "登録者本人（自作）"
 msgstr "Uppladdaren själv (eget verk)"
 
 #: app/routes/($lang).generation._index/components/photo-composite/photo-composite-dialog.tsx
-msgid "シチュエーションを選ぶ"
-msgstr "Välj situation"
+#~ msgid "シチュエーションを選ぶ"
+#~ msgstr "Välj situation"
 
 #: app/routes/($lang)._main.about._index/route.tsx
 msgid "当サービスについて"
@@ -12984,6 +13004,10 @@ msgstr "Kunde inte lägga till modellen"
 #: app/routes/($lang).my._index/components/my-home-contents.tsx
 msgid "プラン"
 msgstr "Abonnemang"
+
+#: app/routes/($lang).generation._index/components/photo-composite/photo-composite-dialog.tsx
+msgid "ドラッグで合わせる"
+msgstr "Dra för att justera"
 
 #: app/routes/($lang)._main.posts.$post._index/components/work-article-tags.tsx
 msgid "タグを編集"
@@ -16086,6 +16110,10 @@ msgstr "Hantera beställningar"
 msgid "未登録"
 msgstr "Oregistrerad"
 
+#: app/routes/($lang).generation._index/components/photo-composite/photo-composite-dialog.tsx
+msgid "写真を選びなおす"
+msgstr "Välj foto igen"
+
 #: app/components/home-footer.tsx
 msgid "サイトについて"
 msgstr "Om oss"
@@ -16640,6 +16668,10 @@ msgstr "Endast upplåsta"
 msgctxt "meta"
 msgid "すべてのユーザのシリーズを閲覧できます"
 msgstr "Bläddra bland offentliga serier från alla användare."
+
+#: app/routes/($lang).generation._index/components/photo-composite/photo-composite-dialog.tsx
+msgid "手順"
+msgstr "Steg"
 
 #: app/components/ads/ad-slot.tsx
 msgid "広告を非表示にする"
@@ -18238,6 +18270,10 @@ msgstr "Skapad som privat. Du kan publicera den från Inställningar > Klisterm�
 msgid "3D のぴくたーちゃん。ドラッグで回せます"
 msgstr "3D Pictor-chan. Dra för att rotera"
 
+#: app/routes/($lang).generation._index/components/photo-composite/photo-composite-dialog.tsx
+msgid "写真を選ぶ"
+msgstr "Välj foto"
+
 #: app/routes/($lang).generation_.studio/components/studio-page.tsx
 msgid "設定の変更"
 msgstr "Ändra inställningar"
@@ -18895,6 +18931,10 @@ msgstr "Aipictors-generator"
 msgid "支払い方法は？"
 msgstr "Hur betalar jag?"
 
+#: app/routes/($lang).generation._index/components/photo-composite/photo-composite-dialog.tsx
+msgid "セットしたら、あとは「生成」を押すだけです。見本は同じ素材・プリセットで作った絵です。"
+msgstr "När du har ställt in det, tryck bara på \"Generera\". Exemplet visar en bild skapad med samma material och förinställning."
+
 #: app/config.ts
 msgctxt "meta"
 msgid "絵柄・テイストでさがす（R18）"
@@ -19233,6 +19273,10 @@ msgstr "Logga in och anslut till Discord för att visa din nivå och dina presta
 msgctxt "4th anniversary stats"
 msgid "作られたスタンプ"
 msgstr "Skapade klistermärken"
+
+#: app/routes/($lang).generation._index/components/photo-composite/photo-composite-dialog.tsx
+msgid "② シチュエーション"
+msgstr "② Situation"
 
 #: app/components/feed-load-error.tsx
 msgid "このページに作品はありません。"
@@ -21581,8 +21625,7 @@ msgstr "10-drag"
 
 #: app/routes/($lang).generation_.studio/components/studio-layer-detail.tsx
 #: app/routes/($lang).generation._index/components/photo-composite/photo-composite-dialog.tsx
-#: app/routes/($lang).generation._index/components/prompt-view/generation-mobile-prompt-composer.tsx
-#: app/routes/($lang).generation._index/components/prompt-view/generation-prompt-composer.tsx
+#: app/routes/($lang).generation._index/components/photo-composite/photo-composite-entry.tsx
 msgid "写真に合成"
 msgstr "Fotokomposition"
 
@@ -22443,8 +22486,8 @@ msgid "作者名<0>*</0>"
 msgstr "Skaparens namn<0>*</0>"
 
 #: app/routes/($lang).generation._index/components/photo-composite/photo-composite-dialog.tsx
-msgid "このプリセットで全部セット"
-msgstr "Ställ in allt med denna förinställning"
+#~ msgid "このプリセットで全部セット"
+#~ msgstr "Ställ in allt med denna förinställning"
 
 #: app/routes/($lang)._main.notifications/components/notification-list-contents.tsx
 msgid "返信する"
@@ -28323,6 +28366,10 @@ msgstr "Håller i en shoppingpåse"
 msgid "通知を受け取る"
 msgstr "Få aviseringar"
 
+#: app/routes/($lang).generation._index/components/photo-composite/photo-composite-dialog.tsx
+msgid "シチュエーション"
+msgstr "Situation"
+
 #. placeholder {0}: (payableBalance ?? 0).toLocaleString()
 #. placeholder {1}: ((payableBalance ?? 0) - price).toLocaleString()
 #: app/routes/($lang).settings.profile/components/avatar-frame-studio.tsx
@@ -31227,8 +31274,8 @@ msgid "動画の準備中です"
 msgstr "Förbereder videon"
 
 #: app/routes/($lang).generation._index/components/photo-composite/photo-composite-dialog.tsx
-msgid "実写の写真に、イラストのキャラを立たせます。写真の枠の外はそのまま残り、枠の中だけがキャラになります。"
-msgstr "Placera en illustrerad karaktär på ett fotografi. Områden utanför ramen förblir som de är, och endast insidan av ramen blir karaktären."
+#~ msgid "実写の写真に、イラストのキャラを立たせます。写真の枠の外はそのまま残り、枠の中だけがキャラになります。"
+#~ msgstr "Placera en illustrerad karaktär på ett fotografi. Områden utanför ramen förblir som de är, och endast insidan av ramen blir karaktären."
 
 #: app/components/requests/user-open-request-awards-section.tsx
 msgid "募集リクエストで採用"
@@ -31894,6 +31941,10 @@ msgstr "Dela resultat"
 #: app/components/style-creators/style-creator-card.tsx
 #~ msgid "お題以外 {0} 作品"
 #~ msgstr ""
+
+#: app/routes/($lang).generation._index/components/photo-composite/photo-composite-dialog.tsx
+msgid "① 背景にする写真を選びます。素材なら、位置・プロンプト・モデルまで全部入ります。"
+msgstr "① Välj ett bakgrundsfoto. Om det är ett material inkluderas position, prompt och modell."
 
 #: app/routes/($lang)._main._index/components/follow-user-feed-contents.tsx
 msgid "いま伸びているクリエイター"
@@ -32756,6 +32807,10 @@ msgstr "Återuppta uppladdning"
 msgid "この履歴は参照画像付きリトライに未対応です。"
 msgstr "Detta historikobjekt kan inte försökas igen med sin referensbild."
 
+#: app/routes/($lang).generation._index/components/photo-composite/photo-composite-dialog.tsx
+msgid "背景にする写真"
+msgstr "Bakgrundsfoto"
+
 #: app/routes/($lang)._main.support.chat/components/support-desk.tsx
 msgid "AI サポート"
 msgstr "AI-support"
@@ -32885,6 +32940,10 @@ msgstr "Promptlista"
 #: app/routes/($lang).generation._index/components/config-view/generation-config-view.tsx
 msgid "詳細設定（描き方・仕上がり）"
 msgstr "Detaljerade inställningar"
+
+#: app/routes/($lang).generation._index/components/photo-composite/photo-composite-dialog.tsx
+msgid "セットしたら、あとは「生成」を押すだけです。"
+msgstr "När du har ställt in det, tryck bara på \"Generera\"."
 
 #: app/routes/($lang).generation_.studio/utils/studio-expression.ts
 msgid "半目"
@@ -35545,6 +35604,10 @@ msgctxt "Themes"
 msgid "お題"
 msgstr "Teman"
 
+#: app/routes/($lang).generation._index/components/photo-composite/photo-composite-dialog.tsx
+msgid "実写の写真に、キャラを立たせます。"
+msgstr "Placera en karaktär i ett fotografi."
+
 #: app/routes/($lang).settings.account._index/components/sns-connect-section.tsx
 msgid "未連携"
 msgstr "Ej länkad"
@@ -36991,8 +37054,8 @@ msgid "「画像から生成」を開きました。もとにする画像を選�
 msgstr "”Generera från bild” är öppnat. Välj en utgångsbild."
 
 #: app/routes/($lang).generation._index/components/photo-composite/photo-composite-dialog.tsx
-msgid "素材から選ぶと、キャラの位置・プロンプト・モデルまで全部入ります。"
-msgstr "Att välja från material inkluderar automatiskt karaktärsposition, prompt och modell."
+#~ msgid "素材から選ぶと、キャラの位置・プロンプト・モデルまで全部入ります。"
+#~ msgstr "Att välja från material inkluderar automatiskt karaktärsposition, prompt och modell."
 
 #: app/routes/($lang)._main.new.image/components/post-form-item-draggable-images.tsx
 msgid "ファイル名順に並べる"
@@ -37722,6 +37785,10 @@ msgstr "Börja härifrån"
 #: app/routes/($lang)._main.themes.new/route.tsx
 msgid "お題を立てる"
 msgstr "Skapa ett tema"
+
+#: app/routes/($lang).generation._index/components/photo-composite/photo-composite-dialog.tsx
+msgid "位置と大きさ"
+msgstr "Position och storlek"
 
 #: app/components/button/follow-button.tsx
 msgid "解除する"
@@ -41299,7 +41366,7 @@ msgstr "AI-bedömning genereras"
 msgid "Aipictors の画像生成は、ブラウザだけで使えるAI画像生成ツールです。日本語のプロンプトから、アニメ・イラスト系やリアル系の画像を作れます。毎日10枚まで無料で、作った画像はそのまま Aipictors に投稿してみんなに見てもらえます。"
 msgstr "Aipictors bildgenerering är ett AI-verktyg för bildgenerering som körs i din webbläsare. Skapa animeillustrationer och realistiska bilder från prompter, 10 bilder om dagen gratis, och dela dem med Aipictors-communityn."
 
-#: app/routes/($lang).generation._index/components/prompt-view/generation-prompt-composer.tsx
+#: app/routes/($lang).generation._index/components/photo-composite/photo-composite-entry.tsx
 msgid "実写の写真にイラストのキャラを置きます"
 msgstr "Placera en illustrerad karaktär på ett fotografi"
 

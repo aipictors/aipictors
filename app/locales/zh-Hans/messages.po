@@ -1519,6 +1519,10 @@ msgstr "每周"
 msgid "動画を選択"
 msgstr "选择视频"
 
+#: app/routes/($lang).generation._index/components/photo-composite/photo-composite-dialog.tsx
+msgid "シチュエーションを選んでください"
+msgstr "请选择场景"
+
 #: app/routes/($lang)._main.admin.ai-models/route.tsx
 msgid "非表示にしました"
 msgstr "已隐藏"
@@ -2283,6 +2287,10 @@ msgstr "发表评论"
 msgctxt "gacha-prize"
 msgid "パステルの輪にめぐる白い水玉"
 msgstr "环绕在柔和色调圆环上的白色波点"
+
+#: app/routes/($lang).generation._index/components/photo-composite/photo-composite-dialog.tsx
+msgid "この内容で全部セット"
+msgstr "应用此内容为全套设置"
 
 #: app/components/checkout-recovery-dialog.tsx
 msgid "カードが使えなかった方・カードを登録したくない方向けです。1回払いで、カード以外の支払い方法も選べます。"
@@ -3096,6 +3104,10 @@ msgstr "其他"
 #: app/routes/($lang)._main.models.u.$id/components/user-model-detail.tsx
 msgid "アップロードが完了していません。<0>同じファイルを選び直すと続きから再開できます</0>"
 msgstr "上传未完成。<0>重新选择相同文件即可恢复上传</0>"
+
+#: app/routes/($lang).generation._index/components/photo-composite/photo-composite-dialog.tsx
+msgid "合成をやめる"
+msgstr "取消合成"
 
 #: app/routes/($lang).settings.color/route.tsx
 msgid "入力済み"
@@ -4457,6 +4469,10 @@ msgstr "举起双手"
 msgid "マンスリー"
 msgstr "月榜"
 
+#: app/routes/($lang).generation._index/components/photo-composite/photo-composite-dialog.tsx
+msgid "③ 位置と大きさ"
+msgstr "③ 位置与大小"
+
 #: app/routes/($lang)._main.comments.new._index/components/new-comments-page-content.tsx
 msgid "いいねに失敗しました"
 msgstr "点赞失败"
@@ -5467,8 +5483,8 @@ msgid "18歳以上の方向けのAIイラストのデイリーランキングで
 msgstr "面向 18 岁以上用户的成人 AI 插画每日排行榜。"
 
 #: app/routes/($lang).generation._index/components/photo-composite/photo-composite-dialog.tsx
-msgid "写真への合成をやめる"
-msgstr "停止合成到照片"
+#~ msgid "写真への合成をやめる"
+#~ msgstr "停止合成到照片"
 
 #: app/config.ts
 msgctxt "meta"
@@ -10079,8 +10095,8 @@ msgid "あなたの好みに近い作家"
 msgstr "你可能喜欢的创作者"
 
 #: app/routes/($lang).generation._index/components/photo-composite/photo-composite-dialog.tsx
-msgid "見本は、この素材とプリセットで実際に作った絵です（生成のたびに少しずつ変わります）。"
-msgstr "示例是使用该素材和预设实际生成的图片（每次生成结果都会略有不同）。"
+#~ msgid "見本は、この素材とプリセットで実際に作った絵です（生成のたびに少しずつ変わります）。"
+#~ msgstr "示例是使用该素材和预设实际生成的图片（每次生成结果都会略有不同）。"
 
 #: app/routes/($lang)._main.help._index/components/help-faq-page.tsx
 msgid "🔢 数字の早見表"
@@ -11445,6 +11461,10 @@ msgstr "注意事项（订阅期、取消、退款）"
 msgid "夜のネオン街"
 msgstr "霓虹之城"
 
+#: app/routes/($lang).generation._index/components/photo-composite/photo-composite-dialog.tsx
+msgid "キャラのポーズ・持ち物"
+msgstr "角色姿势与物品"
+
 #: app/routes/($lang).events._index/route.tsx
 #: app/routes/($lang).events.user-events._index/route.tsx
 msgid "ランキング条件すべて"
@@ -12510,8 +12530,8 @@ msgid "多いほどていねいに描きますが、時間がかかります。�
 msgstr "步数越多画得越细致，但耗时更长。通常为20〜28，turbo、lightning类模型为4〜8。"
 
 #: app/routes/($lang).generation._index/components/photo-composite/photo-composite-dialog.tsx
-msgid "素材の一覧にもどる"
-msgstr "返回素材列表"
+#~ msgid "素材の一覧にもどる"
+#~ msgstr "返回素材列表"
 
 #: app/routes/($lang).generation_.studio/components/studio-page.tsx
 msgid "3D の画面を開けませんでした。お使いのブラウザが WebGL に対応しているか確かめてください"
@@ -12962,8 +12982,8 @@ msgid "登録者本人（自作）"
 msgstr "注册者本人（原创）"
 
 #: app/routes/($lang).generation._index/components/photo-composite/photo-composite-dialog.tsx
-msgid "シチュエーションを選ぶ"
-msgstr "选择场景"
+#~ msgid "シチュエーションを選ぶ"
+#~ msgstr "选择场景"
 
 #: app/routes/($lang)._main.about._index/route.tsx
 msgid "当サービスについて"
@@ -12983,6 +13003,10 @@ msgstr "无法添加模型"
 #: app/routes/($lang).my._index/components/my-home-contents.tsx
 msgid "プラン"
 msgstr "方案"
+
+#: app/routes/($lang).generation._index/components/photo-composite/photo-composite-dialog.tsx
+msgid "ドラッグで合わせる"
+msgstr "拖动以调整"
 
 #: app/routes/($lang)._main.posts.$post._index/components/work-article-tags.tsx
 msgid "タグを編集"
@@ -16084,6 +16108,10 @@ msgstr "约稿管理"
 msgid "未登録"
 msgstr "未注册"
 
+#: app/routes/($lang).generation._index/components/photo-composite/photo-composite-dialog.tsx
+msgid "写真を選びなおす"
+msgstr "重新选择照片"
+
 #: app/components/home-footer.tsx
 msgid "サイトについて"
 msgstr "关于"
@@ -16638,6 +16666,10 @@ msgstr "仅显示已解锁"
 msgctxt "meta"
 msgid "すべてのユーザのシリーズを閲覧できます"
 msgstr "可以浏览所有用户的系列"
+
+#: app/routes/($lang).generation._index/components/photo-composite/photo-composite-dialog.tsx
+msgid "手順"
+msgstr "步骤"
 
 #: app/components/ads/ad-slot.tsx
 msgid "広告を非表示にする"
@@ -18236,6 +18268,10 @@ msgstr "已创建为不公开。你可以在“设置 > 贴纸”中将其公开
 msgid "3D のぴくたーちゃん。ドラッグで回せます"
 msgstr "3D Pictor-chan，拖动即可旋转"
 
+#: app/routes/($lang).generation._index/components/photo-composite/photo-composite-dialog.tsx
+msgid "写真を選ぶ"
+msgstr "选择照片"
+
 #: app/routes/($lang).generation_.studio/components/studio-page.tsx
 msgid "設定の変更"
 msgstr "更改设置"
@@ -18893,6 +18929,10 @@ msgstr "Aipictors图片生成"
 msgid "支払い方法は？"
 msgstr "如何付款？"
 
+#: app/routes/($lang).generation._index/components/photo-composite/photo-composite-dialog.tsx
+msgid "セットしたら、あとは「生成」を押すだけです。見本は同じ素材・プリセットで作った絵です。"
+msgstr "设置完成后，点击“生成”即可。示例图片展示了使用相同素材和预设创作的作品。"
+
 #: app/config.ts
 msgctxt "meta"
 msgid "絵柄・テイストでさがす（R18）"
@@ -19231,6 +19271,10 @@ msgstr "登录并绑定 Discord 后，服务器中的名字旁边会显示等级
 msgctxt "4th anniversary stats"
 msgid "作られたスタンプ"
 msgstr "已创建贴纸"
+
+#: app/routes/($lang).generation._index/components/photo-composite/photo-composite-dialog.tsx
+msgid "② シチュエーション"
+msgstr "② 场景"
 
 #: app/components/feed-load-error.tsx
 msgid "このページに作品はありません。"
@@ -21579,8 +21623,7 @@ msgstr "10 连"
 
 #: app/routes/($lang).generation_.studio/components/studio-layer-detail.tsx
 #: app/routes/($lang).generation._index/components/photo-composite/photo-composite-dialog.tsx
-#: app/routes/($lang).generation._index/components/prompt-view/generation-mobile-prompt-composer.tsx
-#: app/routes/($lang).generation._index/components/prompt-view/generation-prompt-composer.tsx
+#: app/routes/($lang).generation._index/components/photo-composite/photo-composite-entry.tsx
 msgid "写真に合成"
 msgstr "合成到照片"
 
@@ -22441,8 +22484,8 @@ msgid "作者名<0>*</0>"
 msgstr "作者名<0>*</0>"
 
 #: app/routes/($lang).generation._index/components/photo-composite/photo-composite-dialog.tsx
-msgid "このプリセットで全部セット"
-msgstr "使用该预设全部设置"
+#~ msgid "このプリセットで全部セット"
+#~ msgstr "使用该预设全部设置"
 
 #: app/routes/($lang)._main.notifications/components/notification-list-contents.tsx
 msgid "返信する"
@@ -28321,6 +28364,10 @@ msgstr "拿着购物袋"
 msgid "通知を受け取る"
 msgstr "接收通知"
 
+#: app/routes/($lang).generation._index/components/photo-composite/photo-composite-dialog.tsx
+msgid "シチュエーション"
+msgstr "场景"
+
 #. placeholder {0}: (payableBalance ?? 0).toLocaleString()
 #. placeholder {1}: ((payableBalance ?? 0) - price).toLocaleString()
 #: app/routes/($lang).settings.profile/components/avatar-frame-studio.tsx
@@ -31225,8 +31272,8 @@ msgid "動画の準備中です"
 msgstr "视频准备中"
 
 #: app/routes/($lang).generation._index/components/photo-composite/photo-composite-dialog.tsx
-msgid "実写の写真に、イラストのキャラを立たせます。写真の枠の外はそのまま残り、枠の中だけがキャラになります。"
-msgstr "将插画角色置于真实照片中。照片框外区域保留原样，仅框内部分变为角色。"
+#~ msgid "実写の写真に、イラストのキャラを立たせます。写真の枠の外はそのまま残り、枠の中だけがキャラになります。"
+#~ msgstr "将插画角色置于真实照片中。照片框外区域保留原样，仅框内部分变为角色。"
 
 #: app/components/requests/user-open-request-awards-section.tsx
 msgid "募集リクエストで採用"
@@ -31892,6 +31939,10 @@ msgstr "分享结果"
 #: app/components/style-creators/style-creator-card.tsx
 #~ msgid "お題以外 {0} 作品"
 #~ msgstr ""
+
+#: app/routes/($lang).generation._index/components/photo-composite/photo-composite-dialog.tsx
+msgid "① 背景にする写真を選びます。素材なら、位置・プロンプト・モデルまで全部入ります。"
+msgstr "① 选择作为背景的照片。如果选择的是素材，位置、提示词和模型都将自动填入。"
 
 #: app/routes/($lang)._main._index/components/follow-user-feed-contents.tsx
 msgid "いま伸びているクリエイター"
@@ -32754,6 +32805,10 @@ msgstr "恢复上传"
 msgid "この履歴は参照画像付きリトライに未対応です。"
 msgstr "此记录不支持带参考图重试。"
 
+#: app/routes/($lang).generation._index/components/photo-composite/photo-composite-dialog.tsx
+msgid "背景にする写真"
+msgstr "背景照片"
+
 #: app/routes/($lang)._main.support.chat/components/support-desk.tsx
 msgid "AI サポート"
 msgstr "AI 客服"
@@ -32883,6 +32938,10 @@ msgstr "提示词列表"
 #: app/routes/($lang).generation._index/components/config-view/generation-config-view.tsx
 msgid "詳細設定（描き方・仕上がり）"
 msgstr "详细设置（画法、效果）"
+
+#: app/routes/($lang).generation._index/components/photo-composite/photo-composite-dialog.tsx
+msgid "セットしたら、あとは「生成」を押すだけです。"
+msgstr "设置完成后，点击“生成”即可。"
 
 #: app/routes/($lang).generation_.studio/utils/studio-expression.ts
 msgid "半目"
@@ -35543,6 +35602,10 @@ msgctxt "Themes"
 msgid "お題"
 msgstr "主题"
 
+#: app/routes/($lang).generation._index/components/photo-composite/photo-composite-dialog.tsx
+msgid "実写の写真に、キャラを立たせます。"
+msgstr "将角色放置在实拍照片中。"
+
 #: app/routes/($lang).settings.account._index/components/sns-connect-section.tsx
 msgid "未連携"
 msgstr "未绑定"
@@ -36989,8 +37052,8 @@ msgid "「画像から生成」を開きました。もとにする画像を選�
 msgstr "已打开「以图生成」。选择作为基础的图片即可生成。"
 
 #: app/routes/($lang).generation._index/components/photo-composite/photo-composite-dialog.tsx
-msgid "素材から選ぶと、キャラの位置・プロンプト・モデルまで全部入ります。"
-msgstr "选择素材后，角色位置、提示词和模型都将自动填入。"
+#~ msgid "素材から選ぶと、キャラの位置・プロンプト・モデルまで全部入ります。"
+#~ msgstr "选择素材后，角色位置、提示词和模型都将自动填入。"
 
 #: app/routes/($lang)._main.new.image/components/post-form-item-draggable-images.tsx
 msgid "ファイル名順に並べる"
@@ -37720,6 +37783,10 @@ msgstr "从这里开始"
 #: app/routes/($lang)._main.themes.new/route.tsx
 msgid "お題を立てる"
 msgstr "发起主题"
+
+#: app/routes/($lang).generation._index/components/photo-composite/photo-composite-dialog.tsx
+msgid "位置と大きさ"
+msgstr "位置与大小"
 
 #: app/components/button/follow-button.tsx
 msgid "解除する"
@@ -41297,7 +41364,7 @@ msgstr "正在生成 AI 评分"
 msgid "Aipictors の画像生成は、ブラウザだけで使えるAI画像生成ツールです。日本語のプロンプトから、アニメ・イラスト系やリアル系の画像を作れます。毎日10枚まで無料で、作った画像はそのまま Aipictors に投稿してみんなに見てもらえます。"
 msgstr "Aipictors 图片生成是一个仅需浏览器即可使用的 AI 图片生成工具。你可以使用日语提示词生成动漫插画或写实风格的图片。每天最多免费生成10张，生成的图片可以直接发布到 Aipictors 与大家分享。"
 
-#: app/routes/($lang).generation._index/components/prompt-view/generation-prompt-composer.tsx
+#: app/routes/($lang).generation._index/components/photo-composite/photo-composite-entry.tsx
 msgid "実写の写真にイラストのキャラを置きます"
 msgstr "将插画角色放置在真实照片中"
 

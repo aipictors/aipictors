@@ -1,8 +1,9 @@
 import { useLingui } from "@lingui/react/macro"
-import { ArrowLeftIcon, CameraIcon, CheckIcon, UploadIcon } from "lucide-react"
+import { ArrowLeftIcon, CheckIcon, UploadIcon } from "lucide-react"
 import { useRef, useState } from "react"
 import { toast } from "sonner"
 import { Button } from "~/components/ui/button"
+import { cn } from "~/lib/utils"
 import {
   Dialog,
   DialogContent,
@@ -62,6 +63,7 @@ export function PhotoCompositeDialog(props: Props) {
     dataUrl: string
     sizeType: PhotoCompositeSizeType
   } | null>(null)
+  const [pickedPresetId, setPickedPresetId] = useState<string | null>(null)
   const [placement, setPlacement] = useState<PhotoPlacement>(
     defaultPhotoPlacement,
   )
@@ -77,6 +79,7 @@ export function PhotoCompositeDialog(props: Props) {
 
   const selectMaterial = (item: PhotoCompositeMaterial) => {
     setOwnPhoto(null)
+    setPickedPresetId(null)
     setMaterialId(item.id)
     setPlacement(item.placement)
   }
@@ -84,6 +87,7 @@ export function PhotoCompositeDialog(props: Props) {
   const backToList = () => {
     setMaterialId(null)
     setOwnPhoto(null)
+    setPickedPresetId(null)
   }
 
   const onPickFile = async (file: File | undefined) => {
@@ -184,16 +188,67 @@ export function PhotoCompositeDialog(props: Props) {
     setIsOpen(false)
   }
 
+  const pickedPreset =
+    material?.presets.find((preset) => preset.id === pickedPresetId) ?? null
+  // 今どの段か: ① 写真を選ぶ → ② シチュエーションを選ぶ → ③ 位置と大きさ
+  const step = !isEditing ? 1 : material && !pickedPreset ? 2 : 3
+  const steps = [
+    { title: t`写真を選ぶ`, hint: t`背景にする写真` },
+    { title: t`シチュエーション`, hint: t`キャラのポーズ・持ち物` },
+    { title: t`位置と大きさ`, hint: t`ドラッグで合わせる` },
+  ]
+
   return (
     <Dialog open={isOpen} onOpenChange={setIsOpen}>
       <DialogTrigger asChild>{props.children}</DialogTrigger>
-      <DialogContent className="max-h-[calc(100dvh-2rem)] max-w-3xl overflow-y-auto">
-        <DialogHeader>
+      <DialogContent className="max-h-[calc(100dvh-2rem)] max-w-3xl gap-4 overflow-y-auto p-4 sm:p-6">
+        <DialogHeader className="space-y-1">
           <DialogTitle>{t`写真に合成`}</DialogTitle>
           <DialogDescription>
-            {t`実写の写真に、イラストのキャラを立たせます。写真の枠の外はそのまま残り、枠の中だけがキャラになります。`}
+            {t`実写の写真に、キャラを立たせます。`}
           </DialogDescription>
         </DialogHeader>
+
+        <ol className="grid grid-cols-3 gap-2" aria-label={t`手順`}>
+          {steps.map((item, index) => {
+            const number = index + 1
+            const isDone = number < step
+            const isCurrent = number === step
+            return (
+              <li
+                key={item.title}
+                aria-current={isCurrent ? "step" : undefined}
+                className={cn(
+                  "flex min-w-0 flex-col items-center gap-1 rounded-lg border px-1 py-2 text-center sm:flex-row sm:gap-2 sm:px-2 sm:text-left",
+                  isCurrent
+                    ? "border-fuchsia-400 bg-fuchsia-500/10"
+                    : "bg-muted/40 text-muted-foreground",
+                )}
+              >
+                <span
+                  className={cn(
+                    "flex size-6 shrink-0 items-center justify-center rounded-full font-medium text-xs",
+                    isCurrent
+                      ? "bg-fuchsia-500 text-white"
+                      : isDone
+                        ? "bg-foreground text-background"
+                        : "bg-muted",
+                  )}
+                >
+                  {isDone ? <CheckIcon className="size-3.5" /> : number}
+                </span>
+                <span className="min-w-0 leading-tight">
+                  <span className="block whitespace-nowrap font-medium text-[10px] sm:truncate sm:text-xs">
+                    {item.title}
+                  </span>
+                  <span className="hidden truncate text-[11px] sm:block">
+                    {item.hint}
+                  </span>
+                </span>
+              </li>
+            )
+          })}
+        </ol>
 
         <input
           ref={fileRef}
@@ -207,57 +262,57 @@ export function PhotoCompositeDialog(props: Props) {
         />
 
         {!isEditing && (
-          <div className="space-y-3">
-            <div className="flex flex-wrap items-center gap-2">
-              <Button
-                variant="outline"
-                size="sm"
-                disabled={isBusy}
-                onClick={() => fileRef.current?.click()}
-              >
-                <UploadIcon className="mr-2 size-4" />
-                {t`自分の写真を使う`}
-              </Button>
-              {composite.enabled && (
-                <Button variant="ghost" size="sm" onClick={stop}>
-                  {t`写真への合成をやめる`}
+          <div className="space-y-4">
+            <div className="flex flex-wrap items-center justify-between gap-2">
+              <p className="text-sm">
+                {t`① 背景にする写真を選びます。素材なら、位置・プロンプト・モデルまで全部入ります。`}
+              </p>
+              <div className="flex items-center gap-2">
+                <Button
+                  variant="outline"
+                  size="sm"
+                  className="whitespace-nowrap"
+                  disabled={isBusy}
+                  onClick={() => fileRef.current?.click()}
+                >
+                  <UploadIcon className="mr-2 size-4" />
+                  {t`自分の写真を使う`}
                 </Button>
-              )}
+                {composite.enabled && (
+                  <Button
+                    variant="ghost"
+                    size="sm"
+                    className="whitespace-nowrap"
+                    onClick={stop}
+                  >
+                    {t`合成をやめる`}
+                  </Button>
+                )}
+              </div>
             </div>
-            <p className="text-muted-foreground text-xs">
-              {t`素材から選ぶと、キャラの位置・プロンプト・モデルまで全部入ります。`}
-            </p>
-            <ul className="grid grid-cols-2 gap-3 sm:grid-cols-3">
+            <ul className="grid grid-cols-2 gap-4 sm:grid-cols-3">
               {photoCompositeMaterials.map((item) => (
                 <li key={item.id}>
                   <button
                     type="button"
-                    className="group w-full overflow-hidden rounded-xl border text-left transition-colors hover:border-fuchsia-400"
+                    className="block w-full overflow-hidden rounded-xl border bg-background text-left transition-colors hover:border-fuchsia-400"
                     onClick={() => selectMaterial(item)}
                   >
-                    <div
-                      className="bg-muted"
-                      style={{
-                        aspectRatio:
-                          item.sizeType === "SD3_832_1216" ? "3 / 4" : "3 / 2",
-                      }}
-                    >
+                    <div className="relative aspect-[4/3] bg-muted">
                       <img
                         src={toPhotoCompositeSampleUrl(item.id, 0)}
                         alt=""
                         loading="lazy"
-                        className="size-full object-cover"
+                        className="size-full object-cover object-[50%_75%]"
                       />
-                    </div>
-                    <div className="flex items-center justify-between gap-2 px-2 py-1.5">
-                      <span className="font-medium text-sm">
-                        {i18n._(item.title)}
-                      </span>
-                      <span className="text-muted-foreground text-xs">
+                      <span className="absolute right-2 bottom-2 whitespace-nowrap rounded-full bg-black/60 px-2 py-0.5 text-[11px] text-white">
                         {item.presets.length}
                         {t`通り`}
                       </span>
                     </div>
+                    <p className="truncate px-3 py-2 font-medium text-sm">
+                      {i18n._(item.title)}
+                    </p>
                   </button>
                 </li>
               ))}
@@ -267,74 +322,104 @@ export function PhotoCompositeDialog(props: Props) {
 
         {isEditing && photoUrl && (
           <div className="space-y-4">
-            <Button variant="ghost" size="sm" onClick={backToList}>
+            <Button
+              variant="ghost"
+              size="sm"
+              className="-ml-2 whitespace-nowrap"
+              onClick={backToList}
+            >
               <ArrowLeftIcon className="mr-2 size-4" />
-              {t`素材の一覧にもどる`}
+              {t`写真を選びなおす`}
             </Button>
             <div className="grid gap-4 md:grid-cols-2">
-              <PhotoPlacementEditor
-                photoUrl={photoUrl}
-                sizeType={sizeType}
-                placement={placement}
-                onChange={setPlacement}
-              />
-              <div className="space-y-3">
+              <section className="space-y-2">
                 {material ? (
                   <>
                     <h3 className="font-medium text-sm">
-                      {i18n._(material.title)}
+                      {t`② シチュエーション`}
                       <span className="ml-2 font-normal text-muted-foreground">
-                        {t`シチュエーションを選ぶ`}
+                        {i18n._(material.title)}
                       </span>
                     </h3>
                     <ul className="space-y-2">
-                      {material.presets.map((preset, index) => (
-                        <li
-                          key={preset.id}
-                          className="flex items-center gap-3 rounded-xl border p-2"
-                        >
-                          <img
-                            src={toPhotoCompositeSampleUrl(material.id, index)}
-                            alt=""
-                            loading="lazy"
-                            className="size-16 shrink-0 rounded-lg object-cover"
-                          />
-                          <div className="min-w-0 flex-1 space-y-1.5">
-                            <p className="text-sm leading-snug">
-                              {i18n._(preset.label)}
-                            </p>
-                            <Button
-                              size="sm"
-                              disabled={isBusy}
-                              onClick={() => void apply(preset)}
+                      {material.presets.map((preset, index) => {
+                        const isPicked = preset.id === pickedPresetId
+                        return (
+                          <li key={preset.id}>
+                            <button
+                              type="button"
+                              aria-pressed={isPicked}
+                              onClick={() => setPickedPresetId(preset.id)}
+                              className={cn(
+                                "flex w-full items-center gap-3 rounded-xl border p-2 text-left transition-colors",
+                                isPicked
+                                  ? "border-fuchsia-400 bg-fuchsia-500/10"
+                                  : "hover:border-fuchsia-300",
+                              )}
                             >
-                              <CheckIcon className="mr-1.5 size-4" />
-                              {t`このプリセットで全部セット`}
-                            </Button>
-                          </div>
-                        </li>
-                      ))}
+                              <img
+                                src={toPhotoCompositeSampleUrl(
+                                  material.id,
+                                  index,
+                                )}
+                                alt=""
+                                loading="lazy"
+                                className="size-16 shrink-0 rounded-lg object-cover object-[50%_75%]"
+                              />
+                              <span className="min-w-0 flex-1 text-sm leading-snug">
+                                {i18n._(preset.label)}
+                              </span>
+                              {isPicked && (
+                                <CheckIcon className="size-4 shrink-0 text-fuchsia-600" />
+                              )}
+                            </button>
+                          </li>
+                        )
+                      })}
                     </ul>
+                    <Button
+                      className="w-full whitespace-nowrap"
+                      disabled={isBusy || pickedPreset === null}
+                      onClick={() => void apply(pickedPreset)}
+                    >
+                      <CheckIcon className="mr-1.5 size-4" />
+                      {pickedPreset
+                        ? t`この内容で全部セット`
+                        : t`シチュエーションを選んでください`}
+                    </Button>
                     <p className="text-muted-foreground text-xs">
-                      {t`見本は、この素材とプリセットで実際に作った絵です（生成のたびに少しずつ変わります）。`}
+                      {t`セットしたら、あとは「生成」を押すだけです。見本は同じ素材・プリセットで作った絵です。`}
                     </p>
                   </>
                 ) : (
                   <>
-                    <h3 className="flex items-center gap-2 font-medium text-sm">
-                      <CameraIcon className="size-4" />
-                      {t`自分の写真`}
-                    </h3>
+                    <h3 className="font-medium text-sm">{t`自分の写真`}</h3>
                     <p className="text-muted-foreground text-xs">
                       {t`写真は生成サイズに合わせて自動で縮めます。人の顔・車のナンバー・看板が写っている写真は、ご自身の写真か、使ってよいものだけにしてください。プロンプトはあとから自由に変えられます。`}
                     </p>
-                    <Button disabled={isBusy} onClick={() => void apply(null)}>
+                    <Button
+                      className="w-full whitespace-nowrap"
+                      disabled={isBusy}
+                      onClick={() => void apply(null)}
+                    >
                       <CheckIcon className="mr-1.5 size-4" />
                       {t`この写真と位置でセット`}
                     </Button>
+                    <p className="text-muted-foreground text-xs">
+                      {t`セットしたら、あとは「生成」を押すだけです。`}
+                    </p>
                   </>
                 )}
-              </div>
+              </section>
+              <section className="space-y-2">
+                <h3 className="font-medium text-sm">{t`③ 位置と大きさ`}</h3>
+                <PhotoPlacementEditor
+                  photoUrl={photoUrl}
+                  sizeType={sizeType}
+                  placement={placement}
+                  onChange={setPlacement}
+                />
+              </section>
             </div>
           </div>
         )}

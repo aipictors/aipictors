@@ -1,10 +1,5 @@
 import { useLingui } from "@lingui/react/macro"
-import {
-  BookTextIcon,
-  CameraIcon,
-  PencilLineIcon,
-  RotateCcwIcon,
-} from "lucide-react"
+import { BookTextIcon, PencilLineIcon, RotateCcwIcon } from "lucide-react"
 import { Suspense, useRef, useState } from "react"
 import {
   LazyDrawer,
@@ -16,6 +11,7 @@ import {
 import { Button } from "~/components/ui/button"
 import { Tabs, TabsList, TabsTrigger } from "~/components/ui/tabs"
 import { cn } from "~/lib/utils"
+import { PhotoCompositeEntry } from "~/routes/($lang).generation._index/components/photo-composite/photo-composite-entry"
 import { PhotoCompositeDialog } from "~/routes/($lang).generation._index/components/photo-composite/photo-composite-dialog"
 import {
   isPhotoCompositeActive,
@@ -110,18 +106,7 @@ export function GenerationMobilePromptComposer() {
             </span>
           </button>
           <PhotoCompositeDialog>
-            <button
-              type="button"
-              title={t`写真に合成`}
-              aria-label={t`写真に合成`}
-              aria-pressed={isPhotoComposite}
-              className={cn(
-                "flex size-11 shrink-0 items-center justify-center rounded-full border border-input bg-background shadow-sm",
-                isPhotoComposite && "border-fuchsia-400 text-fuchsia-600",
-              )}
-            >
-              <CameraIcon className="size-4" />
-            </button>
+            <PhotoCompositeEntry isActive={isPhotoComposite} thumbCount={2} />
           </PhotoCompositeDialog>
         </div>
       )}
