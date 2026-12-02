@@ -2615,6 +2615,11 @@ msgstr "「はい」を選ぶと、アカウントの表示設定でR18作品が
 msgid "読み込んでいます"
 msgstr "読み込んでいます"
 
+#. placeholder {0}: studioCost.coins
+#: app/routes/($lang).generation_.studio/components/studio-page.tsx
+msgid "このシーンを開いて、ポーズの忠実さを 1 段上げて生成します。{0}コインかかります"
+msgstr "このシーンを開いて、ポーズの忠実さを 1 段上げて生成します。{0}コインかかります"
+
 #: app/routes/($lang).generation_.studio/components/studio-layer-detail.tsx
 msgid "プロンプトに足す言葉（例: red sofa）"
 msgstr "プロンプトに足す言葉（例: red sofa）"
@@ -6351,6 +6356,10 @@ msgstr "ライトを{TRIAL_DAYS}日間無料でお試し"
 #: app/routes/($lang).requests.open._index/route.tsx
 msgid "誰でも画像で提案"
 msgstr "誰でも画像で提案"
+
+#: app/routes/($lang).generation_.studio/components/studio-fidelity-chips.tsx
+msgid "とても忠実"
+msgstr "とても忠実"
 
 #: app/routes/($lang)._main.pictor-chan._index/route.tsx
 msgid "ぴくたーちゃん - Aipictorsマスコットキャラクター"
@@ -12192,7 +12201,7 @@ msgstr "名前の横にバッジ"
 msgid "登録が済んでいます"
 msgstr "登録が済んでいます"
 
-#: app/routes/($lang).generation_.studio/components/studio-guide-mode.tsx
+#: app/routes/($lang).generation_.studio/components/studio-fidelity-chips.tsx
 #: app/routes/($lang).generation._index/components/config-view/generation-config-noise.tsx
 msgid "ふつう"
 msgstr "ふつう"
@@ -13551,8 +13560,8 @@ msgid "ごめんなさい。詳しい状況（作品の URL・日時・画面の
 msgstr "ごめんなさい。詳しい状況（作品の URL・日時・画面のメッセージ）を書いて送るか、下の「運営に確認してもらう」を押してください"
 
 #: app/routes/($lang).generation_.studio/components/studio-guide-mode.tsx
-msgid "しっかり"
-msgstr "しっかり"
+#~ msgid "しっかり"
+#~ msgstr "しっかり"
 
 #: app/routes/($lang)._main.support.chat/components/support-desk.tsx
 msgid "クレジットカードを変更したい"
@@ -19368,6 +19377,10 @@ msgstr "あなたの実績"
 msgid "衣装とキャラクター"
 msgstr "衣装とキャラクター"
 
+#: app/routes/($lang).generation_.studio/components/studio-fidelity-chips.tsx
+msgid "忠実"
+msgstr "忠実"
+
 #: app/routes/($lang).generation._index/components/generation-user-model-from-url.tsx
 msgid "「{modelName}」を選択しました"
 msgstr "「{modelName}」を選択しました"
@@ -20630,7 +20643,6 @@ msgstr "サムネイル・サンプル画像"
 msgid "タグを入力して Enter"
 msgstr "タグを入力して Enter"
 
-#: app/routes/($lang).generation_.studio/components/studio-guide-mode.tsx
 #: app/routes/($lang).generation._index/components/config-view/generation-config-control-net-dialog-contents.tsx
 #: app/routes/($lang).generation._index/components/config-view/generation-config-control-net.tsx
 #: app/routes/($lang).generation._index/components/generation-source-images.tsx
@@ -24747,6 +24759,10 @@ msgstr "画像を読み込めませんでした。通信の良い所でもう一
 #: app/utils/leave-survey.ts
 msgid "理由を教えてください"
 msgstr "理由を教えてください"
+
+#: app/routes/($lang).generation_.studio/components/studio-fidelity-chips.tsx
+msgid "ポーズの忠実さ"
+msgstr "ポーズの忠実さ"
 
 #: app/components/gacha/gacha-pity-meter.tsx
 msgid "次の 1 回で好きな景品（UUR 以外）と交換！"
@@ -31705,8 +31721,8 @@ msgid "停止しています…"
 msgstr "停止しています…"
 
 #: app/routes/($lang).generation_.studio/components/studio-guide-mode.tsx
-msgid "ゆるく"
-msgstr "ゆるく"
+#~ msgid "ゆるく"
+#~ msgstr "ゆるく"
 
 #: app/routes/($lang)._main.generation.about/components/generation-about-page.tsx
 #: app/routes/($lang)._main.generation.plans/components/plans-page.tsx
@@ -31753,6 +31769,10 @@ msgstr "実績"
 #: app/routes/($lang).generation_.studio/components/studio-share-dialog.tsx
 msgid "描画に入れた写真は共有されません"
 msgstr "描画に入れた写真は共有されません"
+
+#: app/routes/($lang).generation_.studio/components/studio-fidelity-chips.tsx
+msgid "ゆるめ"
+msgstr "ゆるめ"
 
 #: app/routes/($lang)._main.themes.proposals.new/route.tsx
 msgctxt "Sign in to propose"
@@ -31969,6 +31989,11 @@ msgstr "スタイル"
 #: app/routes/($lang).generation_.studio/utils/studio-catalog.ts
 msgid "人物"
 msgstr "人物"
+
+#. placeholder {0}: studioCost.coins
+#: app/routes/($lang).generation_.studio/components/studio-page.tsx
+msgid "このシーンを開いて、ポーズの忠実さは「とても忠実」のまま、絵の出方（Seed）を変えて生成します。{0}コインかかります"
+msgstr "このシーンを開いて、ポーズの忠実さは「とても忠実」のまま、絵の出方（Seed）を変えて生成します。{0}コインかかります"
 
 #. placeholder {0}: summary.suggested
 #: app/routes/($lang)._main.new.image/components/post-form-auto-mosaic-bar.tsx
@@ -34973,6 +34998,10 @@ msgstr "スペース / ↑ / クリック: ジャンプ ・ P: 一時停止 ・ 
 msgid "生成キャンセルの返却"
 msgstr "生成キャンセルの返却"
 
+#: app/routes/($lang).generation_.studio/components/studio-task-scene-badge.tsx
+msgid "もっとポーズ通りに"
+msgstr "もっとポーズ通りに"
+
 #: app/routes/($lang)._main.guideline/components/guideline-article.tsx
 msgid "禁止される行為"
 msgstr "禁止される行為"
@@ -35084,6 +35113,10 @@ msgstr "未連携"
 #: app/components/pictor-run/pictor-run-chat.tsx
 msgid "まだ書き込みがありません。スコアを自慢したり、あいさつしてみましょう！"
 msgstr "まだ書き込みがありません。スコアを自慢したり、あいさつしてみましょう！"
+
+#: app/routes/($lang).generation_.studio/components/studio-page.tsx
+msgid "もっとポーズ通りに生成しますか？"
+msgstr "もっとポーズ通りに生成しますか？"
 
 #: app/routes/($lang)._main.generation.studio.scenes._index/components/studio-scenes-page.tsx
 msgid "3Dスタジオで公開されたシーン・ポーズ・人物・家具の配置。スタジオに読み込んで構図に使えます"
@@ -39998,6 +40031,11 @@ msgstr "参加しています"
 #: app/components/pictor-run/pictor-run-overlay.tsx
 msgid "ステータスを付ける"
 msgstr "ステータスを付ける"
+
+#. placeholder {0}: studioCost.coins
+#: app/routes/($lang).generation_.studio/components/studio-page.tsx
+msgid "生成する（{0}コイン）"
+msgstr "生成する（{0}コイン）"
 
 #. placeholder {0}: formatClaimedAt(item.claimedAt)
 #: app/routes/($lang)._main.gacha._index/components/special-gacha-unique-prizes.tsx

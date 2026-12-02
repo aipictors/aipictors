@@ -1,5 +1,5 @@
 import { useLingui } from "@lingui/react/macro"
-import { BoxIcon } from "lucide-react"
+import { BoxIcon, ScanLineIcon } from "lucide-react"
 import { Button } from "~/components/ui/button"
 import {
   Popover,
@@ -9,6 +9,7 @@ import {
 import { useNavigate } from "~/lib/app/locale-router"
 import {
   studioRestoreRequestKey,
+  studioRetryFaithfulKey,
   useStudioTaskScenes,
 } from "~/routes/($lang).generation_.studio/utils/studio-scene-store"
 
@@ -26,8 +27,10 @@ export function StudioTaskSceneBadge(props: {
   if (!record || !props.nanoid) return null
   const nanoid = props.nanoid
 
-  const open = () => {
+  const open = (isRetryFaithful = false) => {
     sessionStorage.setItem(studioRestoreRequestKey, nanoid)
+    if (isRetryFaithful) sessionStorage.setItem(studioRetryFaithfulKey, "1")
+    else sessionStorage.removeItem(studioRetryFaithfulKey)
     if (window.location.pathname.includes("/generation/studio")) {
       // スタジオの中なら、そのまま復元を頼む
       window.dispatchEvent(new Event("studio:restore-requested"))
@@ -57,8 +60,18 @@ export function StudioTaskSceneBadge(props: {
             className="w-full rounded-md bg-muted"
           />
         )}
-        <Button size="sm" className="w-full" onClick={open}>
+        <Button size="sm" className="w-full" onClick={() => open()}>
           {t`このシーンを開く`}
+        </Button>
+        <Button
+          size="sm"
+          variant="secondary"
+          className="w-full"
+          onClick={() => open(true)}
+          data-testid="studio-retry-faithful-button"
+        >
+          <ScanLineIcon className="mr-1 size-4" />
+          {t`もっとポーズ通りに`}
         </Button>
       </PopoverContent>
     </Popover>

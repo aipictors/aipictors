@@ -2615,6 +2615,11 @@ msgstr "Nếu chọn “Có”, bạn sẽ thấy được tác phẩm R18 trong
 msgid "読み込んでいます"
 msgstr "Đang tải"
 
+#. placeholder {0}: studioCost.coins
+#: app/routes/($lang).generation_.studio/components/studio-page.tsx
+msgid "このシーンを開いて、ポーズの忠実さを 1 段上げて生成します。{0}コインかかります"
+msgstr "Mở cảnh này để tạo với độ trung thực của tư thế tăng thêm 1 cấp. Tốn {0} xu"
+
 #: app/routes/($lang).generation_.studio/components/studio-layer-detail.tsx
 msgid "プロンプトに足す言葉（例: red sofa）"
 msgstr "Từ ngữ thêm vào prompt (ví dụ: red sofa)"
@@ -6351,6 +6356,10 @@ msgstr "Dùng thử miễn phí Lite trong {TRIAL_DAYS} ngày"
 #: app/routes/($lang).requests.open._index/route.tsx
 msgid "誰でも画像で提案"
 msgstr "Ai cũng có thể đề xuất bằng hình ảnh"
+
+#: app/routes/($lang).generation_.studio/components/studio-fidelity-chips.tsx
+msgid "とても忠実"
+msgstr "Rất trung thực"
 
 #: app/routes/($lang)._main.pictor-chan._index/route.tsx
 msgid "ぴくたーちゃん - Aipictorsマスコットキャラクター"
@@ -12192,7 +12201,7 @@ msgstr "Huy hiệu bên cạnh tên"
 msgid "登録が済んでいます"
 msgstr "Đã hoàn tất đăng ký"
 
-#: app/routes/($lang).generation_.studio/components/studio-guide-mode.tsx
+#: app/routes/($lang).generation_.studio/components/studio-fidelity-chips.tsx
 #: app/routes/($lang).generation._index/components/config-view/generation-config-noise.tsx
 msgid "ふつう"
 msgstr "Bình thường"
@@ -13551,8 +13560,8 @@ msgid "ごめんなさい。詳しい状況（作品の URL・日時・画面の
 msgstr "Xin lỗi. Vui lòng gửi chi tiết (URL tác phẩm, ngày giờ, thông báo trên màn hình) hoặc bấm vào “Nhờ ban quản trị kiểm tra” bên dưới."
 
 #: app/routes/($lang).generation_.studio/components/studio-guide-mode.tsx
-msgid "しっかり"
-msgstr "Mạnh"
+#~ msgid "しっかり"
+#~ msgstr "Mạnh"
 
 #: app/routes/($lang)._main.support.chat/components/support-desk.tsx
 msgid "クレジットカードを変更したい"
@@ -19368,6 +19377,10 @@ msgstr "Thành tích của bạn"
 msgid "衣装とキャラクター"
 msgstr "Trang phục và nhân vật"
 
+#: app/routes/($lang).generation_.studio/components/studio-fidelity-chips.tsx
+msgid "忠実"
+msgstr "Trung thực"
+
 #: app/routes/($lang).generation._index/components/generation-user-model-from-url.tsx
 msgid "「{modelName}」を選択しました"
 msgstr "Đã chọn “{modelName}”"
@@ -20630,7 +20643,6 @@ msgstr "Hình thu nhỏ / hình ảnh mẫu"
 msgid "タグを入力して Enter"
 msgstr "Nhập thẻ và nhấn Enter"
 
-#: app/routes/($lang).generation_.studio/components/studio-guide-mode.tsx
 #: app/routes/($lang).generation._index/components/config-view/generation-config-control-net-dialog-contents.tsx
 #: app/routes/($lang).generation._index/components/config-view/generation-config-control-net.tsx
 #: app/routes/($lang).generation._index/components/generation-source-images.tsx
@@ -24747,6 +24759,10 @@ msgstr "Không thể tải hình ảnh. Vui lòng thử lại ở nơi có kết
 #: app/utils/leave-survey.ts
 msgid "理由を教えてください"
 msgstr "Vui lòng cho biết lý do"
+
+#: app/routes/($lang).generation_.studio/components/studio-fidelity-chips.tsx
+msgid "ポーズの忠実さ"
+msgstr "Độ trung thực của tư thế"
 
 #: app/components/gacha/gacha-pity-meter.tsx
 msgid "次の 1 回で好きな景品（UUR 以外）と交換！"
@@ -31705,8 +31721,8 @@ msgid "停止しています…"
 msgstr "Đang tạm dừng…"
 
 #: app/routes/($lang).generation_.studio/components/studio-guide-mode.tsx
-msgid "ゆるく"
-msgstr "Lỏng"
+#~ msgid "ゆるく"
+#~ msgstr "Lỏng"
 
 #: app/routes/($lang)._main.generation.about/components/generation-about-page.tsx
 #: app/routes/($lang)._main.generation.plans/components/plans-page.tsx
@@ -31753,6 +31769,10 @@ msgstr "Thành tích"
 #: app/routes/($lang).generation_.studio/components/studio-share-dialog.tsx
 msgid "描画に入れた写真は共有されません"
 msgstr "Ảnh dùng để vẽ sẽ không được chia sẻ"
+
+#: app/routes/($lang).generation_.studio/components/studio-fidelity-chips.tsx
+msgid "ゆるめ"
+msgstr "Lỏng lẻo"
 
 #: app/routes/($lang)._main.themes.proposals.new/route.tsx
 msgctxt "Sign in to propose"
@@ -31969,6 +31989,11 @@ msgstr "Phong cách"
 #: app/routes/($lang).generation_.studio/utils/studio-catalog.ts
 msgid "人物"
 msgstr "Nhân vật"
+
+#. placeholder {0}: studioCost.coins
+#: app/routes/($lang).generation_.studio/components/studio-page.tsx
+msgid "このシーンを開いて、ポーズの忠実さは「とても忠実」のまま、絵の出方（Seed）を変えて生成します。{0}コインかかります"
+msgstr "Mở cảnh này để tạo với độ trung thực của tư thế là \"Rất trung thực\" nhưng thay đổi Seed. Tốn {0} xu"
 
 #. placeholder {0}: summary.suggested
 #: app/routes/($lang)._main.new.image/components/post-form-auto-mosaic-bar.tsx
@@ -34973,6 +34998,10 @@ msgstr "Phím cách / ↑ / Click: nhảy - P: tạm dừng - M: tắt tiếng -
 msgid "生成キャンセルの返却"
 msgstr "Hoàn xu do hủy tạo"
 
+#: app/routes/($lang).generation_.studio/components/studio-task-scene-badge.tsx
+msgid "もっとポーズ通りに"
+msgstr "Trung thực với tư thế hơn"
+
 #: app/routes/($lang)._main.guideline/components/guideline-article.tsx
 msgid "禁止される行為"
 msgstr "Các hành vi bị cấm"
@@ -35084,6 +35113,10 @@ msgstr "Chưa liên kết"
 #: app/components/pictor-run/pictor-run-chat.tsx
 msgid "まだ書き込みがありません。スコアを自慢したり、あいさつしてみましょう！"
 msgstr "Chưa có bình luận nào. Hãy gửi lời chào hoặc khoe điểm của bạn nhé!"
+
+#: app/routes/($lang).generation_.studio/components/studio-page.tsx
+msgid "もっとポーズ通りに生成しますか？"
+msgstr "Tạo với độ trung thực tư thế cao hơn?"
 
 #: app/routes/($lang)._main.generation.studio.scenes._index/components/studio-scenes-page.tsx
 msgid "3Dスタジオで公開されたシーン・ポーズ・人物・家具の配置。スタジオに読み込んで構図に使えます"
@@ -39998,6 +40031,11 @@ msgstr "Bạn đã tham gia"
 #: app/components/pictor-run/pictor-run-overlay.tsx
 msgid "ステータスを付ける"
 msgstr "Đặt trạng thái"
+
+#. placeholder {0}: studioCost.coins
+#: app/routes/($lang).generation_.studio/components/studio-page.tsx
+msgid "生成する（{0}コイン）"
+msgstr "Tạo ({0} xu)"
 
 #. placeholder {0}: formatClaimedAt(item.claimedAt)
 #: app/routes/($lang)._main.gacha._index/components/special-gacha-unique-prizes.tsx

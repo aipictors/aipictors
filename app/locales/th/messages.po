@@ -2615,6 +2615,11 @@ msgstr "หากเลือก “ใช่” ระบบจะเปิด�
 msgid "読み込んでいます"
 msgstr "กำลังโหลด"
 
+#. placeholder {0}: studioCost.coins
+#: app/routes/($lang).generation_.studio/components/studio-page.tsx
+msgid "このシーンを開いて、ポーズの忠実さを 1 段上げて生成します。{0}コインかかります"
+msgstr "เปิดฉากนี้เพื่อสร้างโดยเพิ่มความแม่นยำของท่าทางขึ้น 1 ระดับ ใช้ {0} เหรียญ"
+
 #: app/routes/($lang).generation_.studio/components/studio-layer-detail.tsx
 msgid "プロンプトに足す言葉（例: red sofa）"
 msgstr "คำที่ต้องการเพิ่มในพรอมต์ (เช่น red sofa)"
@@ -6351,6 +6356,10 @@ msgstr "ทดลองใช้ Lite ฟรี {TRIAL_DAYS} วัน"
 #: app/routes/($lang).requests.open._index/route.tsx
 msgid "誰でも画像で提案"
 msgstr "ใครก็สามารถส่งรูปภาพได้"
+
+#: app/routes/($lang).generation_.studio/components/studio-fidelity-chips.tsx
+msgid "とても忠実"
+msgstr "แม่นยำมาก"
 
 #: app/routes/($lang)._main.pictor-chan._index/route.tsx
 msgid "ぴくたーちゃん - Aipictorsマスコットキャラクター"
@@ -12192,7 +12201,7 @@ msgstr "ป้ายสถานะข้างชื่อของคุณ"
 msgid "登録が済んでいます"
 msgstr "ลงทะเบียนบัญชีธนาคารแล้ว"
 
-#: app/routes/($lang).generation_.studio/components/studio-guide-mode.tsx
+#: app/routes/($lang).generation_.studio/components/studio-fidelity-chips.tsx
 #: app/routes/($lang).generation._index/components/config-view/generation-config-noise.tsx
 msgid "ふつう"
 msgstr "ปกติ"
@@ -13551,8 +13560,8 @@ msgid "ごめんなさい。詳しい状況（作品の URL・日時・画面の
 msgstr "ขออภัย ส่งรายละเอียด (URL ของผลงาน, วัน/เวลา, ข้อความบนหน้าจอ) หรือกด “ให้ทีมงานตรวจสอบ” ด้านล่าง"
 
 #: app/routes/($lang).generation_.studio/components/studio-guide-mode.tsx
-msgid "しっかり"
-msgstr "แน่น"
+#~ msgid "しっかり"
+#~ msgstr "แน่น"
 
 #: app/routes/($lang)._main.support.chat/components/support-desk.tsx
 msgid "クレジットカードを変更したい"
@@ -19368,6 +19377,10 @@ msgstr "ความสำเร็จของคุณ"
 msgid "衣装とキャラクター"
 msgstr "เครื่องแต่งกายและตัวละคร"
 
+#: app/routes/($lang).generation_.studio/components/studio-fidelity-chips.tsx
+msgid "忠実"
+msgstr "แม่นยำ"
+
 #: app/routes/($lang).generation._index/components/generation-user-model-from-url.tsx
 msgid "「{modelName}」を選択しました"
 msgstr "เลือก “{modelName}” แล้ว"
@@ -20630,7 +20643,6 @@ msgstr "ภาพขนาดย่อ / รูปภาพตัวอย่า
 msgid "タグを入力して Enter"
 msgstr "พิมพ์แท็กแล้วกด Enter"
 
-#: app/routes/($lang).generation_.studio/components/studio-guide-mode.tsx
 #: app/routes/($lang).generation._index/components/config-view/generation-config-control-net-dialog-contents.tsx
 #: app/routes/($lang).generation._index/components/config-view/generation-config-control-net.tsx
 #: app/routes/($lang).generation._index/components/generation-source-images.tsx
@@ -24747,6 +24759,10 @@ msgstr "ไม่สามารถโหลดรูปภาพได้ ก�
 #: app/utils/leave-survey.ts
 msgid "理由を教えてください"
 msgstr "ระบุเหตุผล"
+
+#: app/routes/($lang).generation_.studio/components/studio-fidelity-chips.tsx
+msgid "ポーズの忠実さ"
+msgstr "ความแม่นยำของท่าทาง"
 
 #: app/components/gacha/gacha-pity-meter.tsx
 msgid "次の 1 回で好きな景品（UUR 以外）と交換！"
@@ -31705,8 +31721,8 @@ msgid "停止しています…"
 msgstr "กำลังหยุดชั่วคราว…"
 
 #: app/routes/($lang).generation_.studio/components/studio-guide-mode.tsx
-msgid "ゆるく"
-msgstr "หลวมๆ"
+#~ msgid "ゆるく"
+#~ msgstr "หลวมๆ"
 
 #: app/routes/($lang)._main.generation.about/components/generation-about-page.tsx
 #: app/routes/($lang)._main.generation.plans/components/plans-page.tsx
@@ -31753,6 +31769,10 @@ msgstr "ความสำเร็จ"
 #: app/routes/($lang).generation_.studio/components/studio-share-dialog.tsx
 msgid "描画に入れた写真は共有されません"
 msgstr "รูปภาพที่ใช้ในการวาดจะไม่ถูกแชร์"
+
+#: app/routes/($lang).generation_.studio/components/studio-fidelity-chips.tsx
+msgid "ゆるめ"
+msgstr "หลวม"
 
 #: app/routes/($lang)._main.themes.proposals.new/route.tsx
 msgctxt "Sign in to propose"
@@ -31969,6 +31989,11 @@ msgstr "สไตล์"
 #: app/routes/($lang).generation_.studio/utils/studio-catalog.ts
 msgid "人物"
 msgstr "ตัวละคร"
+
+#. placeholder {0}: studioCost.coins
+#: app/routes/($lang).generation_.studio/components/studio-page.tsx
+msgid "このシーンを開いて、ポーズの忠実さは「とても忠実」のまま、絵の出方（Seed）を変えて生成します。{0}コインかかります"
+msgstr "เปิดฉากนี้เพื่อสร้างโดยคงความแม่นยำของท่าทางระดับ “แม่นยำมาก” แต่เปลี่ยน Seed ของภาพ ใช้ {0} เหรียญ"
 
 #. placeholder {0}: summary.suggested
 #: app/routes/($lang)._main.new.image/components/post-form-auto-mosaic-bar.tsx
@@ -34973,6 +34998,10 @@ msgstr "Space / ↑ / คลิก: กระโดด · P: หยุดชั�
 msgid "生成キャンセルの返却"
 msgstr "คืนเหรียญจากการยกเลิกการสร้าง"
 
+#: app/routes/($lang).generation_.studio/components/studio-task-scene-badge.tsx
+msgid "もっとポーズ通りに"
+msgstr "ตามท่าทางมากขึ้น"
+
 #: app/routes/($lang)._main.guideline/components/guideline-article.tsx
 msgid "禁止される行為"
 msgstr "พฤติกรรมที่ต้องห้าม"
@@ -35084,6 +35113,10 @@ msgstr "ยังไม่เชื่อมต่อ"
 #: app/components/pictor-run/pictor-run-chat.tsx
 msgid "まだ書き込みがありません。スコアを自慢したり、あいさつしてみましょう！"
 msgstr "ยังไม่มีข้อความ ลองทักทายหรืออวดคะแนนของคุณสิ!"
+
+#: app/routes/($lang).generation_.studio/components/studio-page.tsx
+msgid "もっとポーズ通りに生成しますか？"
+msgstr "ต้องการสร้างโดยให้ท่าทางแม่นยำขึ้นไหม"
 
 #: app/routes/($lang)._main.generation.studio.scenes._index/components/studio-scenes-page.tsx
 msgid "3Dスタジオで公開されたシーン・ポーズ・人物・家具の配置。スタジオに読み込んで構図に使えます"
@@ -39998,6 +40031,11 @@ msgstr "เข้าร่วมแล้ว"
 #: app/components/pictor-run/pictor-run-overlay.tsx
 msgid "ステータスを付ける"
 msgstr "ตั้งสถานะ"
+
+#. placeholder {0}: studioCost.coins
+#: app/routes/($lang).generation_.studio/components/studio-page.tsx
+msgid "生成する（{0}コイン）"
+msgstr "สร้าง ({0} เหรียญ)"
 
 #. placeholder {0}: formatClaimedAt(item.claimedAt)
 #: app/routes/($lang)._main.gacha._index/components/special-gacha-unique-prizes.tsx

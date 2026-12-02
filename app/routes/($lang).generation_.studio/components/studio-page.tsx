@@ -27,6 +27,13 @@ import {
   takeStudioConfigBackup,
   type StudioConfigBackup,
 } from "~/routes/($lang).generation_.studio/utils/studio-config-restore"
+import {
+  defaultStudioFidelity,
+  findStudioDepthGuideControl,
+  findStudioFidelityValues,
+  findMoreFaithfulRetry,
+  toStudioFidelity,
+} from "~/routes/($lang).generation_.studio/utils/studio-fidelity"
 import { GenerationSubmissionView } from "~/routes/($lang).generation._index/components/submission-view/generation-submit-view"
 import { useGenerationContext } from "~/routes/($lang).generation._index/hooks/use-generation-context"
 import { useUserModelSelection } from "~/routes/($lang).generation._index/hooks/use-user-model-selection"
@@ -91,6 +98,7 @@ import {
 } from "~/components/ui/sheet"
 import {
   StudioBottomBar,
+  useStudioGenerationCost,
   StudioPromptField,
   StudioRandomButton,
 } from "~/routes/($lang).generation_.studio/components/studio-bottom-bar"
@@ -128,6 +136,7 @@ import {
   saveStudioTaskScenes,
   getStudioTaskScene,
   studioRestoreRequestKey,
+  studioRetryFaithfulKey,
   toSceneThumbnail,
   putDrawingImage,
 } from "~/routes/($lang).generation_.studio/utils/studio-scene-store"
@@ -477,7 +486,11 @@ function StudioWorkspace() {
   const lastHandleTapRef = useRef(0)
   /** PC の左のメニューで開いている項目（null で閉じる） */
   const [section, setSection] = useState<StudioSection | null>(null)
-  const [weight, setWeight] = useLocalStorage("generation-studio-weight", 1)
+  const [storedFidelity, setFidelity] = useLocalStorage<number>(
+    "generation-studio-fidelity",
+    defaultStudioFidelity,
+  )
+  const fidelity = toStudioFidelity(storedFidelity)
   const [drawStrength, setDrawStrength] = useLocalStorage<StudioDrawStrength>(
     "generation-studio-draw-strength",
     "normal",
@@ -502,6 +515,11 @@ function StudioWorkspace() {
   } | null>(null)
   /** 履歴から開こうとしているシーン（確認ダイアログの間だけ） */
   const [restoreTarget, setRestoreTarget] = useState<StudioScene | null>(null)
+  /** 履歴の「もっとポーズ通りに」で復元したシーン（確認のあと、忠実さを上げて生成する） */
+  const [retryTarget, setRetryTarget] = useState<StudioScene | null>(null)
+  const generateRef = useRef<() => Promise<void>>(async () => {})
+  const studioCost = useStudioGenerationCost()
+  const retryPlan = findMoreFaithfulRetry(fidelity)
   const [isRandomOpen, setIsRandomOpen] = useState(false)
   /** 選んだ物の頭の上（浮かぶツールバー・吹き出しの位置） */
   const [anchor, setAnchor] = useState<{
@@ -1433,6 +1451,11 @@ function StudioWorkspace() {
         return
       }
       setIsHistoryOpen(false)
+      if (sessionStorage.getItem(studioRetryFaithfulKey) === "1") {
+        sessionStorage.removeItem(studioRetryFaithfulKey)
+        setRetryTarget(restored)
+        return
+      }
       setRestoreTarget(restored)
     }
     void request()
@@ -1441,6 +1464,22 @@ function StudioWorkspace() {
   }, [t])
 
   // ---------- 生成 ----------
+
+  /** 「もっとポーズ通りに」: シーンを復元し、忠実さを 1 段上げて（最大なら seed を変えて）生成する */
+  const runFaithfulRetry = () => {
+    const next = retryTarget
+    setRetryTarget(null)
+    if (next === null) return
+    update(() => next)
+    setFidelity(retryPlan.level)
+    if (retryPlan.shouldChangeSeed && context.config.seed !== -1) {
+      context.updateSeed(Math.floor(Math.random() * 2_000_000_000))
+    }
+    // シーンと設定が画面・エンジンに反映されてから生成する
+    window.setTimeout(() => {
+      void generateRef.current()
+    }, 700)
+  }
 
   const generate = async () => {
     const engine = engineRef.current
@@ -1542,6 +1581,10 @@ function StudioWorkspace() {
       lineImage !== null
         ? { depthImageDataUrl: lineImage, control: lineControl }
         : null
+    const fidelityValues = findStudioFidelityValues(
+      fidelity,
+      context.config.modelType,
+    )
     let image: string | null = null
     if (guide.main === "pose") {
       image = engine.renderPoseImage(outSize.width, outSize.height)
@@ -1551,15 +1594,22 @@ function StudioWorkspace() {
         controlNetModuleWithoutPreprocess,
         image,
         null,
-        findControlNet3dWeight("pose", context.config.modelType, weight),
-        findControlNet3dGuidanceEnd("pose", context.config.modelType),
+        findControlNet3dWeight("pose", context.config.modelType, fidelityValues.poseWeight),
+        fidelityValues.poseEnd,
       )
       // 骨格に奥行きを弱く添える（2 つ目の ControlNet。「ポーズだけ守る」では添えない）
       setScene3dDepthGuide(
         lineGuide !== null
           ? { poseImageDataUrl: image, ...lineGuide }
           : guide.withDepth
-            ? { poseImageDataUrl: image, depthImageDataUrl: depthImage }
+            ? {
+                poseImageDataUrl: image,
+                depthImageDataUrl: depthImage,
+                control: findStudioDepthGuideControl(
+                  fidelity,
+                  context.config.modelType,
+                ),
+              }
             : null,
       )
     } else if (guide.main === "depth") {
@@ -1569,7 +1619,11 @@ function StudioWorkspace() {
         controlNetModuleWithoutPreprocess,
         image,
         null,
-        findControlNet3dWeight("depth", context.config.modelType, weight),
+        findControlNet3dWeight(
+          "depth",
+          context.config.modelType,
+          fidelityValues.depthOnlyScale,
+        ),
         findControlNet3dGuidanceEnd("depth", context.config.modelType),
       )
       setScene3dDepthGuide(
@@ -1696,6 +1750,8 @@ function StudioWorkspace() {
       localStorage.removeItem(addedPromptKey)
     }
   }, [])
+
+  generateRef.current = generate
 
   // 設定が画面に反映されてから、生成ボタン（生成画面と同じ仕組み）を押す
   useEffect(() => {
@@ -2055,8 +2111,8 @@ function StudioWorkspace() {
     <StudioGuideMode
       mode={guideMode}
       onChangeMode={setGuideMode}
-      weight={weight}
-      onChangeWeight={setWeight}
+      fidelity={fidelity}
+      onChangeFidelity={setFidelity}
       output={output}
       controlNetUnsupportedLabel={controlNetUnsupportedLabel}
       more={
@@ -2535,6 +2591,27 @@ function StudioWorkspace() {
           </AlertDialogFooter>
         </AlertDialogContent>
       </AlertDialog>
+      <AlertDialog
+        open={retryTarget !== null}
+        onOpenChange={(open) => !open && setRetryTarget(null)}
+      >
+        <AlertDialogContent data-testid="studio-retry-faithful-dialog">
+          <AlertDialogHeader>
+            <AlertDialogTitle>{t`もっとポーズ通りに生成しますか？`}</AlertDialogTitle>
+            <AlertDialogDescription>
+              {retryPlan.shouldChangeSeed
+                ? t`このシーンを開いて、ポーズの忠実さは「とても忠実」のまま、絵の出方（Seed）を変えて生成します。${studioCost.coins}コインかかります`
+                : t`このシーンを開いて、ポーズの忠実さを 1 段上げて生成します。${studioCost.coins}コインかかります`}
+            </AlertDialogDescription>
+          </AlertDialogHeader>
+          <AlertDialogFooter>
+            <AlertDialogCancel>{t`やめる`}</AlertDialogCancel>
+            <AlertDialogAction onClick={runFaithfulRetry}>
+              {t`生成する（${studioCost.coins}コイン）`}
+            </AlertDialogAction>
+          </AlertDialogFooter>
+        </AlertDialogContent>
+      </AlertDialog>
       <AlertDialog open={isRandomOpen} onOpenChange={setIsRandomOpen}>
         <AlertDialogContent data-testid="studio-random-dialog">
           <AlertDialogHeader>
@@ -2709,6 +2786,8 @@ function StudioWorkspace() {
       onRedo={redo}
       onOpenHistory={() => setIsHistoryOpen(true)}
       isFocused={selected !== null}
+      fidelity={output === "none" ? undefined : fidelity}
+      onChangeFidelity={setFidelity}
     />
   )
 

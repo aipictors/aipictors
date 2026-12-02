@@ -1,5 +1,6 @@
 import { useLingui } from "@lingui/react/macro"
-import { Slider } from "~/components/ui/slider"
+import { StudioFidelityChips } from "~/routes/($lang).generation_.studio/components/studio-fidelity-chips"
+import type { StudioFidelity } from "~/routes/($lang).generation_.studio/utils/studio-fidelity"
 import { cn } from "~/lib/utils"
 import type {
   StudioControlNetOutput,
@@ -9,8 +10,8 @@ import type {
 type Props = {
   mode: StudioGuideMode
   onChangeMode: (mode: StudioGuideMode) => void
-  weight: number
-  onChangeWeight: (weight: number) => void
+  fidelity: StudioFidelity
+  onChangeFidelity: (fidelity: StudioFidelity) => void
   output: StudioControlNetOutput
   controlNetUnsupportedLabel: string | null
   /** レイヤーごとの細かい設定（「詳しく」に畳む） */
@@ -153,27 +154,10 @@ export function StudioGuideMode(props: Props) {
       {props.output === "none" ? (
         <p className="text-muted-foreground text-xs">{t`人物か物を置くと、構図を守れます`}</p>
       ) : (
-        <div className="space-y-1">
-          <div className="flex justify-between text-xs">
-            <span>{t`強さ`}</span>
-            <span className="text-muted-foreground tabular-nums">
-              {props.weight < 0.7
-                ? t`ゆるく`
-                : props.weight > 1.15
-                  ? t`しっかり`
-                  : t`ふつう`}{" "}
-              {props.weight.toFixed(2)}
-            </span>
-          </div>
-          <Slider
-            aria-label={t`強さ`}
-            min={0.3}
-            max={1.5}
-            step={0.05}
-            value={[props.weight]}
-            onValueChange={(value) => props.onChangeWeight(value[0])}
-          />
-        </div>
+        <StudioFidelityChips
+          value={props.fidelity}
+          onChange={props.onChangeFidelity}
+        />
       )}
       {props.more}
     </div>

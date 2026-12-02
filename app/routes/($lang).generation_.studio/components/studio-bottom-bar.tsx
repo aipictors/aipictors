@@ -18,6 +18,8 @@ import {
 } from "~/routes/($lang).generation._index/utils/generation-submit-coin"
 import { useGenerationCoinSummaryValue } from "~/routes/($lang).generation._index/utils/generation-coin-store"
 import { usePremiumCoinGenerationSetting } from "~/routes/($lang).settings/components/premium-coin-generation-setting"
+import { StudioFidelityChips } from "~/routes/($lang).generation_.studio/components/studio-fidelity-chips"
+import type { StudioFidelity } from "~/routes/($lang).generation_.studio/utils/studio-fidelity"
 import type { StudioGenerationStatus } from "~/routes/($lang).generation_.studio/components/studio-generation-status"
 
 type Props = {
@@ -40,6 +42,9 @@ type Props = {
   isFocused?: boolean
   /** 描いた線・写真をどの方式で生成に反映するか（無ければ出さない） */
   drawNote?: string | null
+  /** ポーズの忠実さ（構図を守れるときだけ出す。人物・物を選んでいる間は隠す） */
+  fidelity?: StudioFidelity
+  onChangeFidelity?: (fidelity: StudioFidelity) => void
 }
 
 /** 残りのコイン（生成画面のプロンプト欄と同じ。無ければ null） */
@@ -129,6 +134,15 @@ export function StudioBottomBar(props: Props) {
 
   return (
     <div className="flex flex-col items-center gap-1.5">
+      {props.fidelity !== undefined &&
+        props.onChangeFidelity &&
+        !props.isFocused && (
+          <StudioFidelityChips
+            isOnDark
+            value={props.fidelity}
+            onChange={props.onChangeFidelity}
+          />
+        )}
       {props.drawNote && !props.isFocused && (
         <span
           data-testid="studio-draw-note"

@@ -20,6 +20,8 @@ const IMAGE_STORE = "drawing-images"
 const MAX_RECORDS = 200
 const UPDATED_EVENT = "studio:task-scenes-updated"
 export const studioRestoreRequestKey = "aipictors:studio:restore-task-scene"
+/** 履歴の「もっとポーズ通りに」: 復元するシーンの nanoid と一緒に置く印（復元のあと、忠実さを上げて再生成する） */
+export const studioRetryFaithfulKey = "aipictors:studio:retry-faithful"
 
 const openDb = () =>
   new Promise<IDBDatabase>((resolve, reject) => {
