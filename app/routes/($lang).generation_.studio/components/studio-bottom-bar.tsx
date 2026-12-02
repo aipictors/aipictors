@@ -44,6 +44,8 @@ type Props = {
   drawNote?: string | null
   /** 光源から足す照明（例: 照明: 左から夕日・強め）。無ければ出さない */
   lightingNote?: string | null
+  /** 「光をしっかり反映」（光と影の付いた見本を元画像にして生成。ライト以上）。使えないときは無し */
+  lightStrong?: { checked: boolean; onChange: (checked: boolean) => void }
   /** ポーズの忠実さ（構図を守れるときだけ出す。人物・物を選んでいる間は隠す） */
   fidelity?: StudioFidelity
   onChangeFidelity?: (fidelity: StudioFidelity) => void
@@ -152,6 +154,22 @@ export function StudioBottomBar(props: Props) {
         >
           {props.lightingNote}
         </span>
+      )}
+      {props.lightStrong && !props.isFocused && (
+        <label
+          data-testid="studio-light-strong"
+          className="pointer-events-auto flex cursor-pointer items-center gap-1.5 rounded-full bg-neutral-900/70 px-2.5 py-0.5 text-[10px] text-white/90 backdrop-blur"
+        >
+          <input
+            type="checkbox"
+            checked={props.lightStrong.checked}
+            onChange={(event) =>
+              props.lightStrong?.onChange(event.target.checked)
+            }
+            className="size-3"
+          />
+          {t`光をしっかり反映`}
+        </label>
       )}
       {props.drawNote && !props.isFocused && (
         <span

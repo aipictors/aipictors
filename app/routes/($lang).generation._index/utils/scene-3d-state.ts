@@ -3,8 +3,8 @@ import {
   createStandingPose,
   type ScenePerson,
 } from "~/routes/($lang).generation._index/utils/scene-3d"
-import type { SceneLight } from "~/routes/($lang).generation._index/utils/scene-light"
 import type { SceneBackground } from "~/routes/($lang).generation._index/utils/scene-3d-background"
+import type { SceneLight } from "~/routes/($lang).generation._index/utils/scene-light"
 
 /** 光源（スタジオと同じ形に ID を足したもの） */
 export type Scene3dLight = SceneLight & {

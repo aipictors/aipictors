@@ -1,9 +1,9 @@
+import { maxSceneLights } from "~/routes/($lang).generation._index/utils/scene-light"
 import {
   studioCharacterModels,
   studioObjects,
   studioScenePresets,
 } from "~/routes/($lang).generation_.studio/utils/studio-catalog"
-import { maxSceneLights } from "~/routes/($lang).generation._index/utils/scene-light"
 import {
   addLayer,
   countLights,

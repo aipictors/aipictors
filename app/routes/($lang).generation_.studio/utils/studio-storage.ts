@@ -1,3 +1,4 @@
+import { normalizeLight } from "~/routes/($lang).generation._index/utils/scene-light"
 import type { StudioScene } from "~/routes/($lang).generation_.studio/utils/studio-state"
 
 /**
@@ -66,7 +67,7 @@ const isLayer = (value: unknown) => {
     )
   }
   if (value.kind === "light") {
-    return isRecord(value.light) && typeof value.light.kind === "string"
+    return normalizeLight(value.light) !== null
   }
   return value.kind === "background"
 }
@@ -83,8 +84,19 @@ export const isStudioScene = (value: unknown): value is StudioScene =>
   isVector(value.camera.target) &&
   isRecord(value.grid)
 
-export const parseStudioScene = (value: unknown): StudioScene | null =>
-  isStudioScene(value) ? value : null
+export const parseStudioScene = (value: unknown): StudioScene | null => {
+  if (!isStudioScene(value)) return null
+  // 光源は欠けた値を補う（古い・手で直した保存データでもエンジンが壊れないように）
+  if (!value.layers.some((layer) => layer.kind === "light")) return value
+  return {
+    ...value,
+    layers: value.layers.map((layer) =>
+      layer.kind === "light"
+        ? { ...layer, light: normalizeLight(layer.light) ?? layer.light }
+        : layer,
+    ),
+  }
+}
 
 const readJson = (storage: StorageLike, key: string): unknown => {
   try {

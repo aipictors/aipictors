@@ -2,8 +2,8 @@ import type { MessageDescriptor } from "@lingui/core"
 import { msg } from "@lingui/core/macro"
 import { useLingui } from "@lingui/react/macro"
 import {
-  ChevronDownIcon,
   Camera,
+  ChevronDownIcon,
   FlipHorizontal2Icon,
   Hand,
   ImagePlusIcon,
@@ -13,16 +13,12 @@ import {
 import { useRef } from "react"
 import { Input } from "~/components/ui/input"
 import { Slider } from "~/components/ui/slider"
-import {
-  type StudioDrawStrength,
-  studioDrawStrengths,
-} from "~/routes/($lang).generation_.studio/utils/studio-draw-guide"
 import { Switch } from "~/components/ui/switch"
 import { Textarea } from "~/components/ui/textarea"
 import { cn } from "~/lib/utils"
 import { configChipClass } from "~/routes/($lang).generation._index/components/config-view/generation-config-parts"
-import { SceneLightEditor } from "~/routes/($lang).generation._index/components/scene-3d/scene-light-editor"
 import { Scene3dCharacterPanel } from "~/routes/($lang).generation._index/components/scene-3d/scene-3d-character-panel"
+import { SceneLightEditor } from "~/routes/($lang).generation._index/components/scene-3d/scene-light-editor"
 import {
   createStandingPose,
   type JointRotation,
@@ -47,6 +43,10 @@ import {
   createDefaultHair,
   createStandardBody,
 } from "~/routes/($lang).generation_.studio/utils/studio-doll-shape"
+import {
+  type StudioDrawStrength,
+  studioDrawStrengths,
+} from "~/routes/($lang).generation_.studio/utils/studio-draw-guide"
 import type {
   StudioBackgroundLayer,
   StudioBlendMode,

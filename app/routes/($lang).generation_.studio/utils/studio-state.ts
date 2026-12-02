@@ -2,13 +2,13 @@ import {
   createStandingPose,
   type Pose,
 } from "~/routes/($lang).generation._index/utils/scene-3d"
+import type { SceneCharacter } from "~/routes/($lang).generation._index/utils/scene-3d-character"
 import {
   createDefaultLight,
   maxSceneLights,
   type SceneLight,
   type SceneLightKind,
 } from "~/routes/($lang).generation._index/utils/scene-light"
-import type { SceneCharacter } from "~/routes/($lang).generation._index/utils/scene-3d-character"
 import type {
   StudioBodyShape,
   StudioGuides,

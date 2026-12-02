@@ -40,9 +40,17 @@ export type SceneLightColorPreset = {
 export const sceneLightColorPresets: SceneLightColorPreset[] = [
   { id: "white", color: "#ffffff", tag: "" },
   { id: "sunset", color: "#ff9a4d", tag: "warm sunset lighting, orange light" },
-  { id: "moon", color: "#9db8ff", tag: "cold moonlight, blue tinted light" },
+  {
+    id: "moon",
+    color: "#9db8ff",
+    tag: "cold moonlight, blue lighting, cool color tone, blue shadows",
+  },
   { id: "pink", color: "#ff3fa4", tag: "neon pink light" },
-  { id: "blue", color: "#2fa8ff", tag: "neon blue light" },
+  {
+    id: "blue",
+    color: "#2fa8ff",
+    tag: "neon blue light, blue glow, cool color tone",
+  },
   { id: "candle", color: "#ffc766", tag: "candlelight, warm yellow light" },
   { id: "green", color: "#59ff9c", tag: "green light" },
   { id: "purple", color: "#a974ff", tag: "purple light" },
@@ -99,9 +107,9 @@ export const findLightTone = (hex: string): SceneLightTone => {
 const toneTags: Record<SceneLightTone, string> = {
   white: "",
   sunset: "warm sunset lighting, orange light",
-  moon: "cold moonlight, blue tinted light",
+  moon: "cold moonlight, blue lighting, cool color tone, blue shadows",
   pink: "neon pink light",
-  blue: "neon blue light",
+  blue: "neon blue light, blue glow, cool color tone",
   candle: "candlelight, warm yellow light",
   red: "red light",
   green: "green light",
@@ -180,9 +188,8 @@ const isDirectional = (light: SceneLight) => light.kind !== "ambient"
 
 /** 主光源（環境光でない中でいちばん強い光） */
 const findMainLight = (lights: SceneLight[]) =>
-  lights
-    .filter(isDirectional)
-    .sort((a, b) => b.intensity - a.intensity)[0] ?? null
+  lights.filter(isDirectional).sort((a, b) => b.intensity - a.intensity)[0] ??
+  null
 
 export type SceneLightingPrompt = {
   /** 生成のプロンプトに足すタグ（無ければ空） */
@@ -273,7 +280,7 @@ export const createDefaultLight = (kind: SceneLightKind): SceneLight => {
         kind,
         color: defaultLightColor,
         intensity: 1.2,
-        position: { x: 1.8, y: 2.8, z: 2.2 },
+        position: { x: 1.5, y: 2.4, z: 1.8 },
         target,
       }
     case "point":
@@ -297,7 +304,7 @@ export const createDefaultLight = (kind: SceneLightKind): SceneLight => {
         kind: "sun",
         color: defaultLightColor,
         intensity: 1,
-        position: { x: -2.5, y: 3.5, z: 3 },
+        position: { x: -1.8, y: 2.6, z: 2.2 },
         target,
       }
   }
@@ -319,7 +326,9 @@ export const normalizeLight = (value: unknown): SceneLight | null => {
   const base = createDefaultLight(v.kind as SceneLightKind)
   return {
     kind: v.kind as SceneLightKind,
-    color: /^#[0-9a-f]{6}$/i.test(v.color ?? "") ? (v.color as string) : base.color,
+    color: /^#[0-9a-f]{6}$/i.test(v.color ?? "")
+      ? (v.color as string)
+      : base.color,
     intensity: Number.isFinite(v.intensity)
       ? clamp(v.intensity as number, 0, 2)
       : base.intensity,

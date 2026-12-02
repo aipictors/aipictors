@@ -4,12 +4,11 @@ import {
   Bone,
   Box3,
   Box3Helper,
-  RingGeometry,
   BoxGeometry,
-  CylinderGeometry,
-  DirectionalLight,
   BufferAttribute,
   BufferGeometry,
+  CylinderGeometry,
+  DirectionalLight,
   DoubleSide,
   Euler,
   GridHelper,
@@ -27,6 +26,7 @@ import {
   PlaneGeometry,
   Quaternion,
   Raycaster,
+  RingGeometry,
   Scene,
   ShaderMaterial,
   SkinnedMesh,
@@ -36,15 +36,6 @@ import {
   Vector3,
   WebGLRenderer,
 } from "three"
-import {
-  type DepthOverlapMode,
-  softenDepthPixels,
-} from "~/routes/($lang).generation_.studio/utils/studio-depth-overlap"
-import {
-  createLightRig,
-  type RigLight,
-} from "~/routes/($lang).generation._index/utils/scene-light-rig.client"
-import type { SceneLight } from "~/routes/($lang).generation._index/utils/scene-light"
 import { TransformControls } from "three/examples/jsm/controls/TransformControls.js"
 import { type GLTF, GLTFLoader } from "three/examples/jsm/loaders/GLTFLoader.js"
 import {
@@ -62,6 +53,11 @@ import {
   toSceneBox,
 } from "~/routes/($lang).generation._index/utils/scene-3d-character"
 import type { CameraAngle } from "~/routes/($lang).generation._index/utils/scene-3d-prompt"
+import type { SceneLight } from "~/routes/($lang).generation._index/utils/scene-light"
+import {
+  createLightRig,
+  type RigLight,
+} from "~/routes/($lang).generation._index/utils/scene-light-rig.client"
 import {
   createStudioDoll,
   type StudioDoll,
@@ -73,6 +69,10 @@ import {
   findStudioObject,
   type StudioObject,
 } from "~/routes/($lang).generation_.studio/utils/studio-catalog"
+import {
+  type DepthOverlapMode,
+  softenDepthPixels,
+} from "~/routes/($lang).generation_.studio/utils/studio-depth-overlap"
 import {
   normalizeGuides,
   type StudioPoint,

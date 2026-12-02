@@ -6,13 +6,14 @@ import {
   SceneLightEditor,
   useLightingNote,
 } from "~/routes/($lang).generation._index/components/scene-3d/scene-light-editor"
+import type { Scene3dLight } from "~/routes/($lang).generation._index/utils/scene-3d-state"
 import {
   createDefaultLight,
   maxSceneLights,
   type SceneLightKind,
   type SceneLightVector,
+  toDirectionPosition,
 } from "~/routes/($lang).generation._index/utils/scene-light"
-import type { Scene3dLight } from "~/routes/($lang).generation._index/utils/scene-3d-state"
 
 type Props = {
   lights: Scene3dLight[]
@@ -48,17 +49,27 @@ export function Scene3dLightPanel(props: Props) {
     const light = createDefaultLight(kind)
     light.target = { ...props.subject }
     const index = props.lights.length
-    light.position = {
-      x: props.subject.x + (index % 2 === 0 ? -2.2 : 2.2),
-      y: props.subject.y + 2,
-      z: props.subject.z + 2.4,
-    }
+    light.position = toDirectionPosition(
+      index % 2 === 0 ? "left" : "right",
+      {
+        ...light,
+        position: {
+          x: props.subject.x + 2.1,
+          y: props.subject.y + 0.8,
+          z: props.subject.z,
+        },
+      },
+      props.cameraAzimuth,
+      props.subject,
+    )
     const id = `light-${Date.now().toString(36)}-${counter}`
     props.onChange([...props.lights, { ...light, id, isVisible: true }], id)
   }
   const update = (id: string, patch: Partial<Scene3dLight>) =>
     props.onChange(
-      props.lights.map((item) => (item.id === id ? { ...item, ...patch } : item)),
+      props.lights.map((item) =>
+        item.id === id ? { ...item, ...patch } : item,
+      ),
       props.selectedId,
     )
   const remove = (id: string) => {

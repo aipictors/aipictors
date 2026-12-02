@@ -1,5 +1,4 @@
 import type { MessageDescriptor } from "@lingui/core"
-import { importWithoutReload } from "~/utils/import-without-reload"
 import { msg } from "@lingui/core/macro"
 import { useLingui } from "@lingui/react/macro"
 import {
@@ -38,6 +37,7 @@ import {
   type DropPoint,
   useImageDrop,
 } from "~/routes/($lang).generation._index/components/scene-3d/scene-3d-image-reader"
+import { Scene3dLightPanel } from "~/routes/($lang).generation._index/components/scene-3d/scene-3d-light-panel"
 import {
   mirrorPose,
   type PoseJoint,
@@ -52,8 +52,11 @@ import {
   toCharacterPrompt,
   toCharacterRegions,
 } from "~/routes/($lang).generation._index/utils/scene-3d-character"
-import { Scene3dLightPanel } from "~/routes/($lang).generation._index/components/scene-3d/scene-3d-light-panel"
-import { toLightingPrompt } from "~/routes/($lang).generation._index/utils/scene-light"
+import {
+  findFittingCameraForBounds,
+  findSceneFramingIssue,
+  type SceneFramingIssue,
+} from "~/routes/($lang).generation._index/utils/scene-3d-framing"
 import { findCameraAngleTags } from "~/routes/($lang).generation._index/utils/scene-3d-prompt"
 import {
   createInitialScene3dState,
@@ -63,12 +66,9 @@ import {
   type Scene3dOutput,
   type Scene3dState,
 } from "~/routes/($lang).generation._index/utils/scene-3d-state"
-import {
-  findFittingCameraForBounds,
-  findSceneFramingIssue,
-  type SceneFramingIssue,
-} from "~/routes/($lang).generation._index/utils/scene-3d-framing"
+import { toLightingPrompt } from "~/routes/($lang).generation._index/utils/scene-light"
 import { FILE_DROP_ZONE_ATTRIBUTE } from "~/utils/file-drop-zone"
+import { importWithoutReload } from "~/utils/import-without-reload"
 
 type Props = {
   /** 前回の続き */
@@ -120,7 +120,7 @@ const cameraPresets: {
   },
   {
     id: "side",
-    label: msg({ message: `横`, context: "Side" }),
+    label: msg({ message: "横", context: "Side" }),
     camera: { azimuth: 90, elevation: 5, roll: 0 },
   },
   {
@@ -1147,7 +1147,7 @@ export default function Scene3dEditor(props: Props) {
                       (
                         [
                           ["pitch", tl`前・後ろ`],
-                          ["roll", tl({ message: `横`, context: "Sideways" })],
+                          ["roll", tl({ message: "横", context: "Sideways" })],
                           ["yaw", tl`ひねり`],
                         ] as const
                       ).map(([axis, label]) => (

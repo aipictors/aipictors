@@ -35,7 +35,14 @@ describe("光源の向き", () => {
   it("向きの位置は、判定すると同じ向きになる", () => {
     const sun = createDefaultLight("sun")
     for (const az of [0, 40, -120]) {
-      for (const dir of ["front", "left", "right", "back", "top", "bottom"] as const) {
+      for (const dir of [
+        "front",
+        "left",
+        "right",
+        "back",
+        "top",
+        "bottom",
+      ] as const) {
         const position = toDirectionPosition(dir, sun, az, subject)
         expect(findLightDirection({ ...sun, position }, az, subject)).toBe(dir)
       }
@@ -89,10 +96,11 @@ describe("照明のプロンプト", () => {
 
 describe("プロンプトの入れ替え", () => {
   it("前に足した分だけ消し、書いた同じタグは重ねない", () => {
-    const first = replaceLightingTags("1girl, backlighting", [], [
-      "backlighting",
-      "rim light",
-    ])
+    const first = replaceLightingTags(
+      "1girl, backlighting",
+      [],
+      ["backlighting", "rim light"],
+    )
     expect(first.prompt).toBe("1girl, backlighting, rim light")
     expect(first.added).toEqual(["rim light"])
     const second = replaceLightingTags(first.prompt, first.added, [

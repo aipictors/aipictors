@@ -20,13 +20,13 @@ import {
   findControlNet3dWeight,
   findScene3dDepthStyle,
 } from "~/routes/($lang).generation._index/utils/controlnet-methods"
-import { setScene3dDepthGuide } from "~/routes/($lang).generation._index/utils/scene-3d-depth-guide"
 import { replaceCharacterPrompt } from "~/routes/($lang).generation._index/utils/scene-3d-character"
-import { setScene3dRegions } from "~/routes/($lang).generation._index/utils/scene-3d-regions"
-import { replaceLightingTags } from "~/routes/($lang).generation._index/utils/scene-light"
+import { setScene3dDepthGuide } from "~/routes/($lang).generation._index/utils/scene-3d-depth-guide"
 import { replaceCameraAngleTags } from "~/routes/($lang).generation._index/utils/scene-3d-prompt"
-import { importWithoutReload } from "~/utils/import-without-reload"
+import { setScene3dRegions } from "~/routes/($lang).generation._index/utils/scene-3d-regions"
 import type { Scene3dState } from "~/routes/($lang).generation._index/utils/scene-3d-state"
+import { replaceLightingTags } from "~/routes/($lang).generation._index/utils/scene-light"
+import { importWithoutReload } from "~/utils/import-without-reload"
 
 const makeScene3dEditor = () =>
   lazy(() =>

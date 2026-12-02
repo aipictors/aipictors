@@ -13,10 +13,10 @@ import {
   Plane,
   PlaneGeometry,
   Quaternion,
-  ShadowMaterial,
   Raycaster,
   Scene,
   ShaderMaterial,
+  ShadowMaterial,
   SphereGeometry,
   SRGBColorSpace,
   Vector2,
@@ -38,12 +38,12 @@ import {
   type SceneBox,
   toSceneBox,
 } from "~/routes/($lang).generation._index/utils/scene-3d-character"
+import type { CameraAngle } from "~/routes/($lang).generation._index/utils/scene-3d-prompt"
+import type { SceneLight } from "~/routes/($lang).generation._index/utils/scene-light"
 import {
   createLightRig,
   type RigLight,
 } from "~/routes/($lang).generation._index/utils/scene-light-rig.client"
-import type { SceneLight } from "~/routes/($lang).generation._index/utils/scene-light"
-import type { CameraAngle } from "~/routes/($lang).generation._index/utils/scene-3d-prompt"
 
 /**
  * 3D で構図を作る画面の three.js 部分。人形を並べ、カメラを回し、

@@ -3,25 +3,25 @@ import {
   BufferGeometry,
   Color,
   DirectionalLight,
+  DoubleSide,
   Float32BufferAttribute,
   Group,
+  type Light,
   Line,
   LineBasicMaterial,
-  type Light,
   Mesh,
   MeshBasicMaterial,
   type Object3D,
   PCFSoftShadowMap,
-  PointLight,
   type PerspectiveCamera,
+  PointLight,
   type Raycaster,
+  RingGeometry,
+  type Scene,
   SphereGeometry,
   SpotLight,
-  type WebGLRenderer,
-  type Scene,
   Vector3,
-  RingGeometry,
-  DoubleSide,
+  type WebGLRenderer,
 } from "three"
 import { TransformControls } from "three/examples/jsm/controls/TransformControls.js"
 import {
@@ -250,7 +250,10 @@ export const createLightRig = (props: {
   const disposeEntry = (entry: Entry) => {
     if (entry.three !== null) {
       lightsGroup.remove(entry.three)
-      if (entry.three instanceof DirectionalLight || entry.three instanceof SpotLight) {
+      if (
+        entry.three instanceof DirectionalLight ||
+        entry.three instanceof SpotLight
+      ) {
         lightsGroup.remove(entry.three.target)
       }
       entry.three.dispose?.()
@@ -343,10 +346,9 @@ export const createLightRig = (props: {
       entry.targetHandle.visible = showMarker && isSelected && hasAim
       entry.line.visible = showMarker && hasAim && isSelected
       entry.lineMaterial.color.copy(color)
-      ;(entry.targetHandle.children[0] as Mesh<
-        RingGeometry,
-        MeshBasicMaterial
-      >).material.color.copy(color)
+      ;(
+        entry.targetHandle.children[0] as Mesh<RingGeometry, MeshBasicMaterial>
+      ).material.color.copy(color)
       updateLine(entry)
     }
     hasLightsFlag = visible.length > 0
@@ -357,7 +359,8 @@ export const createLightRig = (props: {
     const picked = selectedId === null ? undefined : entries.get(selectedId)
     selected = picked ?? null
     const item = lights.find((entry) => entry.id === selectedId)
-    const attach = selected !== null && item?.isVisible && canEdit && !item.isLocked
+    const attach =
+      selected !== null && item?.isVisible && canEdit && !item.isLocked
     if (attach && selected !== null) {
       if (positionTransform.object !== selected.marker) {
         positionTransform.attach(selected.marker)
@@ -386,7 +389,10 @@ export const createLightRig = (props: {
     return typeof id === "string" ? id : null
   }
 
-  const markShadowCasters: LightRig["markShadowCasters"] = (roots, receivers) => {
+  const markShadowCasters: LightRig["markShadowCasters"] = (
+    roots,
+    receivers,
+  ) => {
     if (!hasLightsFlag) return
     for (const root of roots) {
       root.traverse((child) => {

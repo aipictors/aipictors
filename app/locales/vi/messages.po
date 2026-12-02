@@ -357,6 +357,10 @@ msgstr "Chuỗi đăng nhập dài nhất"
 msgid "募集"
 msgstr "Đang nhận"
 
+#: app/routes/($lang).generation._index/components/scene-3d/scene-light-editor.tsx
+msgid "夕日"
+msgstr "Hoàng hôn"
+
 #. placeholder {0}: unusableCount.toLocaleString()
 #: app/routes/($lang).settings.sticker/components/my-stickers-list.tsx
 msgid "作者が非公開にして使えなくなったスタンプが {0} 個あります"
@@ -1602,6 +1606,10 @@ msgstr "Người bế"
 msgid "よく使う順"
 msgstr "Dùng gần đây"
 
+#: app/routes/($lang).generation_.studio/components/studio-layer-panel.tsx
+msgid "光源を追加"
+msgstr "Thêm nguồn sáng"
+
 #: app/config.ts
 msgctxt "meta"
 msgid "閲覧履歴"
@@ -1916,6 +1924,11 @@ msgstr "Đăng tác phẩm"
 #: app/routes/($lang)._main.guideline/components/guideline-article.tsx
 msgid "AI小説・コラム"
 msgstr "Truyện AI và chuyên mục"
+
+#: app/routes/($lang).generation._index/components/scene-3d/scene-3d-light-panel.tsx
+#: app/routes/($lang).generation._index/components/scene-3d/scene-light-editor.tsx
+msgid "スポット"
+msgstr "Spot"
 
 #: app/routes/($lang).generation_.studio/components/studio-doll-panel.tsx
 msgid "根元の向き（左右）"
@@ -2387,6 +2400,11 @@ msgstr "{count} lần"
 #: app/routes/($lang)._main.styles._index/components/styles-page.tsx
 msgid "タグの絞り込みを外す"
 msgstr "Bỏ lọc theo thẻ"
+
+#: app/routes/($lang).generation._index/components/scene-3d/scene-3d-light-panel.tsx
+#: app/routes/($lang).generation._index/components/scene-3d/scene-light-editor.tsx
+msgid "環境光"
+msgstr "Ánh sáng môi trường"
 
 #: app/routes/($lang).generation._index/utils/controlnet-methods.ts
 msgid "3D のポーズ"
@@ -2898,6 +2916,7 @@ msgstr "Cụ thể là gì?"
 #: app/routes/($lang).generation_.studio/components/studio-floating-toolbar.tsx
 #: app/routes/($lang).generation_.studio/components/studio-layer-panel.tsx
 #: app/routes/($lang).generation_.studio/components/studio-side-nav.tsx
+#: app/routes/($lang).generation._index/components/scene-3d/scene-3d-light-panel.tsx
 msgid "複製"
 msgstr "Nhân bản"
 
@@ -2907,6 +2926,7 @@ msgstr "Số xu cần thiết"
 
 #: app/routes/($lang).generation_.studio/components/studio-camera-controls.tsx
 #: app/routes/($lang).generation_.studio/components/studio-camera-panel.tsx
+#: app/routes/($lang).generation._index/components/scene-3d/scene-light-editor.tsx
 msgid "上"
 msgstr "Lên"
 
@@ -3331,6 +3351,10 @@ msgstr "Đúng vậy. Dù dùng miễn phí, bạn vẫn nhận được {0} xu 
 msgid "選んだタグで最近人気の人たち"
 msgstr "Những người phổ biến gần đây trong thẻ bạn đã chọn"
 
+#: app/routes/($lang).generation._index/components/scene-3d/scene-light-editor.tsx
+msgid "色を変える"
+msgstr "Đổi màu"
+
 #: app/components/pictor-run/pictor-run-overlay.tsx
 msgid "ステータスを消す"
 msgstr "Xóa trạng thái"
@@ -3671,6 +3695,7 @@ msgid "カーテン"
 msgstr "Rèm cửa"
 
 #: app/routes/($lang).generation_.studio/components/studio-side-nav.tsx
+#: app/routes/($lang).generation._index/components/scene-3d/scene-light-editor.tsx
 msgid "色"
 msgstr "Màu sắc"
 
@@ -3691,6 +3716,7 @@ msgstr "Ngay cả khi bạn đóng trang, bạn vẫn có thể tiếp tục t�
 #: app/components/work/work-comment-section-final.tsx
 #: app/routes/($lang)._main.posts.$post._index/components/work-comment-response.tsx
 #: app/routes/($lang)._main.posts.$post._index/components/work-comment.tsx
+#: app/routes/($lang).generation._index/components/scene-3d/scene-3d-light-panel.tsx
 msgid "表示"
 msgstr "Hiển thị"
 
@@ -4735,6 +4761,10 @@ msgstr "Số ngày đã đăng"
 msgid "4時間"
 msgstr "4 giờ"
 
+#: app/routes/($lang).generation._index/components/scene-3d/scene-light-editor.tsx
+msgid "右から"
+msgstr "Từ bên phải"
+
 #: app/routes/($lang)._main._index/components/home-notifications-panel.tsx
 #: app/routes/($lang)._main.help._index/components/help-sections.ts
 #: app/routes/($lang)._main.notifications/components/notification-list-contents.tsx
@@ -5346,6 +5376,7 @@ msgstr "Không"
 
 #: app/routes/($lang).generation_.studio/components/studio-camera-controls.tsx
 #: app/routes/($lang).generation_.studio/components/studio-camera-panel.tsx
+#: app/routes/($lang).generation._index/components/scene-3d/scene-light-editor.tsx
 msgid "右"
 msgstr "Phải"
 
@@ -6457,6 +6488,10 @@ msgstr "Vui lòng chỉ định trong khoảng {customGenerationSizeMin} đến 
 #: app/routes/($lang).generation._index/components/generation-perk-from-url.tsx
 msgid "1回の生成で4枚まとめて作る設定にしました。"
 msgstr "Đã đặt tạo 4 ảnh mỗi lần."
+
+#: app/routes/($lang).generation._index/components/scene-3d/scene-light-editor.tsx
+msgid "逆光"
+msgstr "Đèn ngược"
 
 #: app/config.ts
 msgctxt "meta"
@@ -8551,6 +8586,7 @@ msgstr "Thu gọn dòng trống"
 #: app/routes/($lang).generation._index/components/generation-task-delete-memo-confirm-dialog.tsx
 #: app/routes/($lang).generation._index/components/generation-task-editable-card.tsx
 #: app/routes/($lang).generation._index/components/generation-tasks-trash-confirm-dialog.tsx
+#: app/routes/($lang).generation._index/components/scene-3d/scene-3d-light-panel.tsx
 #: app/routes/($lang).my._index/components/album-delete-confirm-dialog.tsx
 #: app/routes/($lang).my._index/components/works-list.tsx
 #: app/routes/($lang).requests.my-plans/route.tsx
@@ -8886,6 +8922,10 @@ msgstr "Đã tạo series"
 #: app/routes/($lang)._main.new.image/components/post-image-form-input.tsx
 msgid "動画投稿の上限"
 msgstr "Giới hạn đăng video"
+
+#: app/routes/($lang).generation._index/components/scene-3d/scene-light-editor.tsx
+msgid "向き（カメラから見て）"
+msgstr "Hướng (nhìn từ camera)"
 
 #: app/routes/($lang)._main.gacha.rates/route.tsx
 msgid "交換 pt とかけらに有効期限はありません。ガチャを終える・ラインナップを入れ替えるときは、扱いを 30 日以上前にお知らせします。"
@@ -9906,6 +9946,10 @@ msgstr "Chủ đề ảnh AI R18"
 msgid "はじめての投稿"
 msgstr "Bài đăng đầu tiên"
 
+#: app/routes/($lang).generation._index/components/scene-3d/scene-light-editor.tsx
+msgid "やわらかい"
+msgstr "Mềm"
+
 #. placeholder {0}: config.post.maxImageCount
 #. placeholder {1}: videoUploadLimits.maxDurationSeconds
 #: app/routes/($lang)._main.new.image/components/post-image-form-uploader.tsx
@@ -10753,6 +10797,10 @@ msgstr "Ảnh ví dụ {0}"
 #~ msgid "今日の作家"
 #~ msgstr ""
 
+#: app/routes/($lang).generation_.studio/components/studio-layer-detail.tsx
+msgid "生成に使用（照明のプロンプトを足す）"
+msgstr "Sử dụng để tạo (thêm prompt ánh sáng)"
+
 #: app/routes/($lang)._main.new.settings._index/components/new-user-settings-form.tsx
 msgid "表示する作品を選びましょう"
 msgstr "Chọn tác phẩm muốn hiển thị"
@@ -10792,6 +10840,10 @@ msgstr "Phổ biến"
 msgctxt "Styles"
 msgid "画風"
 msgstr "Phong cách"
+
+#: app/routes/($lang).generation._index/components/scene-3d/scene-light-editor.tsx
+msgid "色を選ぶ"
+msgstr "Chọn màu"
 
 #: app/components/mosaic-editor.tsx
 msgid "消すで範囲を減らせます"
@@ -11923,6 +11975,10 @@ msgstr "STANDARD trở lên"
 #: app/routes/($lang).generation._index/components/submission-view/generation-submit-operation-parts.tsx
 msgid "使うコイン {0}・残り"
 msgstr "Sử dụng {0} xu · còn lại"
+
+#: app/routes/($lang).generation._index/components/scene-3d/scene-light-editor.tsx
+msgid "太陽（平行光）"
+msgstr "Mặt trời (ánh sáng song song)"
 
 #: app/routes/($lang)._main.comments.new._index/components/new-comment-card.tsx
 msgid "{workTitle}のコメントを見る"
@@ -15732,6 +15788,7 @@ msgstr "Seeds"
 #: app/components/hide-coin-support-button.tsx
 #: app/routes/($lang)._main.posts.$post._index/components/work-comment-response.tsx
 #: app/routes/($lang)._main.posts.$post._index/components/work-comment.tsx
+#: app/routes/($lang).generation._index/components/scene-3d/scene-3d-light-panel.tsx
 msgid "非表示"
 msgstr "Ẩn"
 
@@ -17369,6 +17426,10 @@ msgstr "Chủ đề hôm nay “{label}”"
 #: app/routes/($lang).settings.support-received/components/support-received-summary-page.tsx
 msgid "スタンプ："
 msgstr "Sticker:"
+
+#: app/routes/($lang).generation._index/components/scene-3d/scene-light-editor.tsx
+msgid "正面から"
+msgstr "Từ phía trước"
 
 #: app/routes/($lang).requests.my-plans/route.tsx
 msgctxt "days"
@@ -19796,6 +19857,7 @@ msgid "上の表は、いまの UUR の残り数（{remaining} / {total}）で�
 msgstr "Bảng trên hiển thị tỷ lệ thực tế với số UUR còn lại hiện tại ({remaining} / {total})."
 
 #: app/routes/($lang).generation._index/components/config-view/generation-config-noise.tsx
+#: app/routes/($lang).generation._index/components/scene-3d/scene-light-editor.tsx
 msgid "強め"
 msgstr "Mạnh"
 
@@ -19848,6 +19910,10 @@ msgstr "🤫 Giữ bí mật về điều kiện nhé"
 #: app/components/gacha/gacha-coin-shortage-dialog.tsx
 msgid "{0} コイン ・¥{1}"
 msgstr "{0} xu - ¥{1}"
+
+#: app/routes/($lang).generation._index/components/scene-3d/scene-light-editor.tsx
+msgid "紫"
+msgstr "Tím"
 
 #: app/routes/($lang).generation._index/components/prompt-view/generation-prompt-view.tsx
 #: app/routes/($lang).generation.demonstration/components/prompt-view/generation-demo-prompt-view.tsx
@@ -20704,6 +20770,7 @@ msgstr "Nhập thẻ và nhấn Enter"
 #: app/routes/($lang).generation._index/components/config-view/generation-config-control-net.tsx
 #: app/routes/($lang).generation._index/components/generation-source-images.tsx
 #: app/routes/($lang).generation._index/components/scene-3d/scene-3d-editor.tsx
+#: app/routes/($lang).generation._index/components/scene-3d/scene-light-editor.tsx
 msgid "強さ"
 msgstr "Mức độ"
 
@@ -21179,6 +21246,10 @@ msgstr "*Tiêu đề"
 #: app/routes/($lang)._main.help._index/components/help-faq-page.tsx
 msgid "見つかりませんでした。言葉を短くするか、下の「困ったときは」から聞いてください。"
 msgstr "Không tìm thấy. Hãy thử rút ngắn từ khóa, hoặc hỏi chúng tôi qua mục “Khi gặp khó khăn” bên dưới."
+
+#: app/routes/($lang).generation._index/components/scene-3d/scene-3d-light-panel.tsx
+msgid "光源を足すと、見た目に陰影と影が出て、生成に照明の言葉が足されます（最大4つ）"
+msgstr "Thêm nguồn sáng sẽ tạo ra độ đổ bóng và tương phản, đồng thời thêm thuật ngữ chiếu sáng vào quá trình tạo ảnh của bạn (tối đa 4)"
 
 #: app/routes/($lang).requests.$request/route.tsx
 msgid "無料コイン"
@@ -22435,6 +22506,10 @@ msgstr "Thêm hình ảnh"
 #: app/routes/($lang).requests.$request/route.tsx
 msgid "修正 残り {0} 回"
 msgstr "Số lần sửa đổi còn lại: {0}"
+
+#: app/routes/($lang).generation._index/components/scene-3d/scene-light-editor.tsx
+msgid "向きを変える"
+msgstr "Đổi hướng"
 
 #: app/components/user-models/user-model-delete-dialog.tsx
 msgid "削除すると一覧に表示されなくなり、生成にも使えなくなります。登録数の枠は空きます。この操作は取り消せません。"
@@ -23753,6 +23828,10 @@ msgstr "Khoai tây"
 #: app/routes/($lang).generation_.studio/components/studio-layer-detail.tsx
 msgid "領域（マスク）"
 msgstr "Vùng (Mặt nạ)"
+
+#: app/routes/($lang).generation._index/components/scene-3d/scene-light-editor.tsx
+msgid "光の見本"
+msgstr "Mẫu ánh sáng"
 
 #: app/routes/($lang).generation._index/components/submission-view/generation-gemini-limit-dialog.tsx
 msgid "ほかのモデルは今まで通りフリーコインで作れます"
@@ -25190,6 +25269,10 @@ msgstr "Làng lá phong"
 msgid "ランキングにのるには？"
 msgstr "Làm sao để lên bảng xếp hạng?"
 
+#: app/routes/($lang).generation._index/components/scene-3d/scene-light-editor.tsx
+msgid "ネオンピンク"
+msgstr "Hồng neon"
+
 #: app/routes/($lang).generation._index/components/scene-3d/scene-3d-editor.tsx
 msgid "回り込み"
 msgstr "Quay quanh"
@@ -25291,6 +25374,7 @@ msgstr "Chưa đọc"
 #: app/routes/($lang)._main._index/components/home-works-filter-panel.tsx
 #: app/routes/($lang)._main.gacha.rates/route.tsx
 #: app/routes/($lang)._main.new.image/components/post-form-item-text-type.tsx
+#: app/routes/($lang).generation._index/components/scene-3d/scene-light-editor.tsx
 #: app/routes/($lang).my._index/components/works-settings.tsx
 #: app/routes/($lang).r._index/components/sensitive-works-filter-bar.tsx
 msgid "種類"
@@ -25728,11 +25812,20 @@ msgstr "Thanh toán một lần ¥{yearlyPrice}/năm (đã gồm thuế){yearlyU
 msgid "ランキング一覧"
 msgstr "Tất cả bảng xếp hạng"
 
+#: app/routes/($lang).generation._index/components/scene-3d/scene-3d-light-panel.tsx
+msgid "太陽"
+msgstr "Mặt trời"
+
 #: app/routes/($lang).generation_.studio/components/studio-camera-panel.tsx
 #: app/routes/($lang).generation._index/components/scene-3d/scene-3d-editor.tsx
 msgctxt "Side"
 msgid "横"
 msgstr "Bên hông"
+
+#: app/routes/($lang).generation._index/components/scene-3d/scene-3d-light-panel.tsx
+#: app/routes/($lang).generation._index/components/scene-3d/scene-light-editor.tsx
+msgid "点光源"
+msgstr "Nguồn sáng điểm"
 
 #: app/routes/($lang)._main.plus._index/components/plus-faq.tsx
 msgid "自動更新なしの1か月・1年のパスとプレミアムコインは、コンビニ払いで購入できるようにしています（現在、決済会社の審査中で、審査が終わりしだい決済画面にコンビニ払いが出ます）。決済画面とメールでお知らせするお支払い番号で、3日以内にコンビニでお支払いください。お支払いが確認されると、プランやコインが使えるようになります。"
@@ -29574,6 +29667,7 @@ msgstr "Tựa game chạy 3D với linh vật Pictor-chan của Aipictors. Hãy 
 
 #: app/routes/($lang).generation_.studio/components/studio-side-nav.tsx
 #: app/routes/($lang).generation._index/components/config-view/generation-config-custom-size.tsx
+#: app/routes/($lang).generation._index/components/scene-3d/scene-light-editor.tsx
 msgid "高さ"
 msgstr "Chiều cao"
 
@@ -30119,6 +30213,10 @@ msgstr "{0} ảnh mỗi lần, tối đa {1} ảnh/ngày"
 msgid "10 連が半額 {0}<0>{1}</0>"
 msgstr "Quay 10 lần nửa giá {0}<0>{1}</0>"
 
+#: app/routes/($lang).generation._index/components/scene-3d/scene-light-editor.tsx
+msgid "色を決めないときは普通の白い光です"
+msgstr "Sử dụng ánh sáng trắng thông thường nếu không chọn màu"
+
 #: app/routes/($lang).requests.open.$id/route.tsx
 msgid "募集を取り下げる"
 msgstr "Hủy đặt hàng"
@@ -30460,6 +30558,7 @@ msgstr "Trò chuyện cùng Pictor-chan"
 
 #: app/routes/($lang).generation_.studio/components/studio-camera-controls.tsx
 #: app/routes/($lang).generation_.studio/components/studio-camera-panel.tsx
+#: app/routes/($lang).generation._index/components/scene-3d/scene-light-editor.tsx
 msgid "左"
 msgstr "Trái"
 
@@ -31304,6 +31403,7 @@ msgid "スマホ（電話番号に確認のメッセージが届きます）"
 msgstr "Điện thoại (mã xác nhận sẽ được gửi đến số điện thoại)"
 
 #: app/routes/($lang).generation._index/components/scene-3d/scene-3d-editor.tsx
+#: app/routes/($lang).generation._index/components/scene-3d/scene-light-editor.tsx
 msgid "距離"
 msgstr "Khoảng cách"
 
@@ -31547,6 +31647,10 @@ msgstr "Về việc hủy tài khoản (xóa tài khoản)"
 #: app/routes/($lang)._main.posts.$post._index/components/work-article-badges.tsx
 msgid "AIデイリー入賞"
 msgstr "Top ngày AI"
+
+#: app/routes/($lang).generation._index/components/scene-3d/scene-light-editor.tsx
+msgid "上から"
+msgstr "Từ phía trên"
 
 #: app/components/model-library/model-library-items.tsx
 msgid "生成時間は1枚の目安です（待ち人数による待ち時間は含みません）"
@@ -32369,6 +32473,11 @@ msgstr "Yêu cầu R18 chỉ hiển thị cho người dùng đã xác minh đ�
 #: app/routes/($lang).generation_.studio/components/studio-preview-strip.tsx
 msgid "線画ガイド"
 msgstr "Hướng dẫn vẽ nét"
+
+#. placeholder {0}: strength === "" ? "" : `・${strength}`
+#: app/routes/($lang).generation._index/components/scene-3d/scene-light-editor.tsx
+msgid "照明: {parts}{0}{extra}"
+msgstr "Ánh sáng: {parts}{0}{extra}"
 
 #: app/routes/($lang)._main.posts.$post._index/hooks/use-premium-checkout-confirmation.ts
 msgid "購入内容の反映に失敗しました。再読み込み後も反映されない場合はお問い合わせください。"
@@ -33525,6 +33634,10 @@ msgctxt "{0} works"
 msgid "{0}件"
 msgstr "{0} tác phẩm"
 
+#: app/routes/($lang).generation._index/components/scene-3d/scene-light-editor.tsx
+msgid "好きな色"
+msgstr "Màu tùy chọn"
+
 #: app/routes/($lang).generation._index/components/generation-mode-switch.tsx
 msgid "生成のしかた"
 msgstr "Cách tạo"
@@ -34521,6 +34634,10 @@ msgstr "Cánh thiên thần"
 #: app/components/works-index/reading-works-config.ts
 msgid "小説を読む"
 msgstr "Đọc truyện"
+
+#: app/routes/($lang).generation._index/components/scene-3d/scene-light-editor.tsx
+msgid "普通の白"
+msgstr "Trắng thông thường"
 
 #: app/routes/($lang).events.aipictors-4th-anniversary/route.tsx
 msgid "作品の種類"
@@ -36603,6 +36720,7 @@ msgstr "Trò chuyện với mọi người trong sảnh"
 
 #: app/routes/($lang).generation_.studio/components/studio-camera-controls.tsx
 #: app/routes/($lang).generation_.studio/components/studio-camera-panel.tsx
+#: app/routes/($lang).generation._index/components/scene-3d/scene-light-editor.tsx
 msgid "下"
 msgstr "Dưới"
 
@@ -36829,6 +36947,10 @@ msgstr "Mùa thu"
 msgid "3D のぴくたーちゃんが走るミニゲーム。ジャンプで障害物をよけて、コインを集めながら 15 のステージを走りぬけよう。"
 msgstr "Một minigame trong đó Pictor-chan 3D chạy bộ. Hãy nhảy qua các chướng ngại vật, thu thập xu và vượt qua 15 màn chơi."
 
+#: app/routes/($lang).generation._index/components/scene-3d/scene-light-editor.tsx
+msgid "ネオン青"
+msgstr "Xanh dương neon"
+
 #: app/routes/($lang).requests.open.new/route.tsx
 msgid "報酬（プレミアムコイン）"
 msgstr "Phần thưởng (xu premium)"
@@ -36979,6 +37101,10 @@ msgstr "Đã sao chép liên kết giới thiệu"
 msgid "今週の Gemini の枠を超えるため、この生成でプレミアムコインを{0}枚使います。よろしいですか？（枠は毎週月曜0時に戻ります）"
 msgstr "Vì vượt quá giới hạn Gemini tuần này, lần tạo này sẽ sử dụng {0} xu premium. Bạn có muốn tiếp tục không? (Giới hạn sẽ được làm mới vào nửa đêm thứ Hai hàng tuần giờ JST.)"
 
+#: app/routes/($lang).generation._index/components/scene-3d/scene-light-editor.tsx
+msgid "緑"
+msgstr "Xanh lá"
+
 #: app/routes/($lang)._main.themes.proposals._index/route.tsx
 msgid "思いついたお題を気軽に送ってみましょう。"
 msgstr "Hãy gửi bất kỳ ý tưởng chủ đề nào bạn nghĩ ra."
@@ -37096,6 +37222,10 @@ msgstr "Mua xu"
 #: app/routes/($lang)._main.guideline/components/guideline-article.tsx
 msgid "作品への具体的な感想"
 msgstr "Cảm nhận cụ thể về tác phẩm"
+
+#: app/routes/($lang).generation._index/components/scene-3d/scene-light-editor.tsx
+msgid "同じ人物・同じ構図で、光だけ変えた生成の見本です。押すとその光に合わせます"
+msgstr "Đây là mẫu tạo ảnh với cùng một nhân vật và bố cục nhưng thay đổi ánh sáng. Nhấn vào để áp dụng ánh sáng đó"
 
 #: app/routes/($lang).generation_.studio/components/studio-body-map.tsx
 msgid "反対側へコピー"
@@ -38114,6 +38244,10 @@ msgstr "Các tác phẩm công khai prompt cũng hiển thị mô hình và cài
 #: app/routes/($lang)._main.stickers._index/components/sticker-effects-controls.tsx
 msgid "色反転"
 msgstr "Đảo màu"
+
+#: app/routes/($lang).generation._index/components/scene-3d/scene-light-editor.tsx
+msgid "下から"
+msgstr "Từ phía dưới"
 
 #: app/routes/($lang).generation_.studio/utils/studio-doll-shape.ts
 msgid "ツインテール"
@@ -39288,6 +39422,7 @@ msgstr "Tab 3"
 #: app/routes/($lang).generation_.studio/components/studio-camera-controls.tsx
 #: app/routes/($lang).generation_.studio/components/studio-camera-panel.tsx
 #: app/routes/($lang).generation._index/components/scene-3d/scene-3d-editor.tsx
+#: app/routes/($lang).generation._index/components/scene-3d/scene-light-editor.tsx
 msgid "正面"
 msgstr "Chính diện"
 
@@ -39345,6 +39480,14 @@ msgstr "Đặc quyền mời"
 #: app/routes/($lang).my._index/components/select-created-works-dialog.tsx
 msgid "選択中"
 msgstr "Đang chọn"
+
+#: app/routes/($lang).generation._index/components/scene-3d/scene-light-editor.tsx
+msgid "3D の画面の丸い印をドラッグして場所を、輪の印で当てる先を動かせます"
+msgstr "Kéo dấu tròn trên màn hình 3D để di chuyển vị trí, dùng dấu vòng tròn để di chuyển điểm chiếu"
+
+#: app/routes/($lang).generation._index/components/scene-3d/scene-light-editor.tsx
+msgid "赤"
+msgstr "Đỏ"
 
 #: app/routes/($lang)._main.help._index/components/help-sections.ts
 msgid "生成の利用規約"
@@ -40637,6 +40780,10 @@ msgstr "Vui lòng nhập theo giờ Nhật Bản. Hãy chọn thời gian kết 
 msgid "全モデルで画像から生成を利用できるのは"
 msgstr "Tính năng tạo từ hình ảnh cho mọi mô hình hiện có trong"
 
+#: app/routes/($lang).generation._index/components/scene-3d/scene-light-editor.tsx
+msgid "左から"
+msgstr "Từ bên trái"
+
 #: app/components/moderation/moderation-fix-banner.tsx
 msgid "運営への完了報告は自動で届きます（何を直したかも自動で書きます。ひとこと添えたいときは下の欄へ）"
 msgstr "Báo cáo hoàn thành sẽ được tự động gửi đến ban quản trị (nội dung sửa cũng được viết tự động. Nếu muốn thêm lời nhắn, hãy dùng ô bên dưới)"
@@ -40881,6 +41028,10 @@ msgstr "Nguyên tắc đăng bài"
 msgid "作品を読み込めませんでした。時間をおいてもう一度お試しください。"
 msgstr "Không thể tải tác phẩm. Vui lòng thử lại sau một lát."
 
+#: app/routes/($lang).generation._index/components/scene-3d/scene-light-editor.tsx
+msgid "ろうそく"
+msgstr "Nến"
+
 #: app/routes/($lang)._main.promotion._index/components/promotion-guide-page.tsx
 msgid "プランの特典で（週1作品）"
 msgstr "Bằng đặc quyền của gói (1 tác phẩm/tuần)"
@@ -41111,6 +41262,14 @@ msgstr "Xem tất cả tác phẩm"
 #: app/components/pictor-run/pictor-run-wardrobe.ts
 msgid "レモンのシャツ"
 msgstr "Áo hình quả chanh"
+
+#: app/routes/($lang).generation_.studio/components/studio-asset-panel.tsx
+#: app/routes/($lang).generation_.studio/components/studio-layer-detail.tsx
+#: app/routes/($lang).generation_.studio/components/studio-page.tsx
+#: app/routes/($lang).generation._index/components/scene-3d/scene-3d-editor.tsx
+#: app/routes/($lang).generation._index/components/scene-3d/scene-3d-light-panel.tsx
+msgid "光源"
+msgstr "Nguồn sáng"
 
 #: app/components/achievements/achievement-share-dialog.tsx
 msgid "達成した実績をシェア"
@@ -41369,6 +41528,10 @@ msgstr "Tạm dừng không làm ngừng đăng ký trên App Store. Vui lòng h
 #: app/routes/($lang)._main.plus._index/components/plus-coin-uses.tsx
 msgid "毎日届くコイン。生成しない日はどうする？"
 msgstr "Xu nhận mỗi ngày. Sẽ thế nào nếu bạn không tạo ảnh?"
+
+#: app/routes/($lang).generation._index/components/scene-3d/scene-light-editor.tsx
+msgid "月光"
+msgstr "Ánh trăng"
 
 #: app/routes/($lang).events.$event._index/route.tsx
 msgid "もう1作品投稿する"

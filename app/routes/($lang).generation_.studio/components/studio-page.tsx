@@ -254,6 +254,7 @@ import {
   createDefaultLight,
   maxSceneLights,
   replaceLightingTags,
+  toDirectionPosition,
   toLightingPrompt,
 } from "~/routes/($lang).generation._index/utils/scene-light"
 import { createRandomScene } from "~/routes/($lang).generation_.studio/utils/studio-random"
@@ -619,6 +620,34 @@ function StudioWorkspace() {
       ) !== null,
     isControlNetAvailable: controlNetUnsupportedLabel === null,
   })
+
+  // 「光をしっかり反映」: 光と影の付いた見本を元画像にして、光の向き・色を強く出す（ライト以上。既定オフ）
+  const hasGenerationLights = findGenerationLights(scene).length > 0
+  const isLightStrongAvailable =
+    hasGenerationLights &&
+    findStudioDrawMode({
+      hasDrawing: true,
+      isPaid:
+        context.currentPass?.type === "LITE" ||
+        context.currentPass?.type === "STANDARD" ||
+        context.currentPass?.type === "PREMIUM",
+      modelType: context.config.modelType,
+      isDit:
+        findDitModelLabel(
+          toDitCheckModelName({
+            officialModelName: context.imageModels.find(
+              (model) => model.id === context.config.modelId,
+            )?.name,
+            userCheckpointBaseModel: userModelSelection.checkpoint?.baseModel,
+          }),
+        ) !== null,
+      isControlNetAvailable: controlNetUnsupportedLabel === null,
+    }) === "img2img"
+  const [isLightStrong, setIsLightStrong] = useLocalStorage(
+    "generation-studio-light-strong",
+    false,
+  )
+  const isLightI2i = isLightStrongAvailable && isLightStrong
 
   const drawNote =
     drawMode === "img2img"
@@ -1084,11 +1113,16 @@ function StudioWorkspace() {
       // 人物の中心に当てる。2 本目以降は別の側から（左右交互）
       const target = findLightSubject(current)
       light.target = target
-      light.position = {
-        x: target.x + (index % 2 === 0 ? -2.2 : 2.2),
-        y: target.y + 2.2,
-        z: target.z + 2.4,
-      }
+      // 画面に見える位置（カメラから見て左・右の斜め上）
+      light.position = toDirectionPosition(
+        index % 2 === 0 ? "left" : "right",
+        {
+          ...light,
+          position: { x: target.x + 2.1, y: target.y + 0.8, z: target.z },
+        },
+        current.camera.azimuth,
+        target,
+      )
       return addLayer(
         current,
         createLightLayer(kind, `${t`光源`} ${index + 1}`, light),
@@ -1715,7 +1749,7 @@ function StudioWorkspace() {
     }
     // 画像から生成（ライト以上）: 見本（3D + 描画）を元画像にする。描画が無いときは使わない
     let i2iImage = ""
-    if (drawMode === "img2img") {
+    if (drawMode === "img2img" || isLightI2i) {
       i2iImage = await renderStudioComposite({
         engine,
         width: outSize.width,
@@ -2924,6 +2958,11 @@ function StudioWorkspace() {
       onGenerate={generate}
       drawNote={drawNote}
       lightingNote={lightingNote}
+      lightStrong={
+        isLightStrongAvailable
+          ? { checked: isLightStrong, onChange: setIsLightStrong }
+          : undefined
+      }
       isGenerating={isGenerating}
       onRandom={() => setIsRandomOpen(true)}
       requestedAt={requestedAt}

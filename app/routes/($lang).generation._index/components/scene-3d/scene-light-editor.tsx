@@ -4,7 +4,6 @@ import { Slider } from "~/components/ui/slider"
 import { cn } from "~/lib/utils"
 import {
   findLightDirection,
-  toLightingPrompt,
   findLightTone,
   lightDirections,
   lightSampleTones,
@@ -17,6 +16,7 @@ import {
   sceneLightColorPresets,
   sceneLightKinds,
   toDirectionPosition,
+  toLightingPrompt,
   toLightSampleUrl,
   toSampleTone,
 } from "~/routes/($lang).generation._index/utils/scene-light"
@@ -75,7 +75,7 @@ function Sample(props: {
       onClick={props.onClick}
       aria-pressed={props.isSelected}
       className={cn(
-        "relative aspect-square overflow-hidden rounded-md border bg-muted text-[10px]",
+        "relative aspect-[3/4] overflow-hidden rounded-md border bg-muted text-[10px]",
         props.isSelected ? "ring-2 ring-primary" : "hover:ring-1",
       )}
     >
@@ -173,10 +173,60 @@ export function SceneLightEditor(props: Props) {
         </div>
       </div>
 
-      <div className="space-y-1.5">
-        <div className="font-medium text-muted-foreground text-xs">
-          {t`色`}
+      {hasPosition && (
+        <div className="space-y-2 rounded-lg border p-2">
+          <div className="font-medium text-xs">{t`光の見本`}</div>
+          <p className="text-[11px] text-muted-foreground">
+            {t`同じ人物・同じ構図で、光だけ変えた生成の見本です。押すとその光に合わせます`}
+          </p>
+          <div className="mx-auto w-2/5 min-w-28 max-w-44">
+            <Sample
+              direction={direction}
+              tone={sampleTone}
+              label={`${directionLabels[direction]}・${toneLabels[sampleTone]}`}
+              isSelected={false}
+              onClick={() => {}}
+            />
+          </div>
+          <div className="space-y-1">
+            <div className="text-[11px] text-muted-foreground">
+              {t`向きを変える`}
+            </div>
+            <div className="grid grid-cols-6 gap-1">
+              {lightDirections.map((item) => (
+                <Sample
+                  key={item}
+                  direction={item}
+                  tone={sampleTone}
+                  label={directionLabels[item]}
+                  isSelected={direction === item}
+                  onClick={() => setDirection(item)}
+                />
+              ))}
+            </div>
+          </div>
+          <div className="space-y-1">
+            <div className="text-[11px] text-muted-foreground">
+              {t`色を変える`}
+            </div>
+            <div className="grid grid-cols-5 gap-1">
+              {lightSampleTones.map((item) => (
+                <Sample
+                  key={item}
+                  direction={direction}
+                  tone={item}
+                  label={toneLabels[item]}
+                  isSelected={sampleTone === item}
+                  onClick={() => setSampleTone(item)}
+                />
+              ))}
+            </div>
+          </div>
         </div>
+      )}
+
+      <div className="space-y-1.5">
+        <div className="font-medium text-muted-foreground text-xs">{t`色`}</div>
         <div className="flex flex-wrap items-center gap-1.5">
           {sceneLightColorPresets.map((preset) => (
             <button
@@ -289,58 +339,6 @@ export function SceneLightEditor(props: Props) {
               value={[Math.min(8, Math.max(0.5, horizontal))]}
               onValueChange={(value) => moveBy({ reach: value[0] })}
             />
-          </div>
-        </div>
-      )}
-
-      {hasPosition && (
-        <div className="space-y-2 rounded-lg border p-2">
-          <div className="font-medium text-xs">{t`光の見本`}</div>
-          <p className="text-[11px] text-muted-foreground">
-            {t`同じ人物・同じ構図で、光だけ変えた生成の見本です。押すとその光に合わせます`}
-          </p>
-          <div className="mx-auto w-3/5 min-w-32 max-w-56">
-            <Sample
-              direction={direction}
-              tone={sampleTone}
-              label={`${directionLabels[direction]}・${toneLabels[sampleTone]}`}
-              isSelected={false}
-              onClick={() => {}}
-            />
-          </div>
-          <div className="space-y-1">
-            <div className="text-[11px] text-muted-foreground">
-              {t`向きを変える`}
-            </div>
-            <div className="grid grid-cols-6 gap-1">
-              {lightDirections.map((item) => (
-                <Sample
-                  key={item}
-                  direction={item}
-                  tone={sampleTone}
-                  label={directionLabels[item]}
-                  isSelected={direction === item}
-                  onClick={() => setDirection(item)}
-                />
-              ))}
-            </div>
-          </div>
-          <div className="space-y-1">
-            <div className="text-[11px] text-muted-foreground">
-              {t`色を変える`}
-            </div>
-            <div className="grid grid-cols-5 gap-1">
-              {lightSampleTones.map((item) => (
-                <Sample
-                  key={item}
-                  direction={direction}
-                  tone={item}
-                  label={toneLabels[item]}
-                  isSelected={sampleTone === item}
-                  onClick={() => setSampleTone(item)}
-                />
-              ))}
-            </div>
           </div>
         </div>
       )}

@@ -357,6 +357,10 @@ msgstr "最长连续登录"
 msgid "募集"
 msgstr "公开征稿"
 
+#: app/routes/($lang).generation._index/components/scene-3d/scene-light-editor.tsx
+msgid "夕日"
+msgstr "夕阳"
+
 #. placeholder {0}: unusableCount.toLocaleString()
 #: app/routes/($lang).settings.sticker/components/my-stickers-list.tsx
 msgid "作者が非公開にして使えなくなったスタンプが {0} 個あります"
@@ -1602,6 +1606,10 @@ msgstr "抱人的一方"
 msgid "よく使う順"
 msgstr "最近使用"
 
+#: app/routes/($lang).generation_.studio/components/studio-layer-panel.tsx
+msgid "光源を追加"
+msgstr "添加光源"
+
 #: app/config.ts
 msgctxt "meta"
 msgid "閲覧履歴"
@@ -1916,6 +1924,11 @@ msgstr "发布作品"
 #: app/routes/($lang)._main.guideline/components/guideline-article.tsx
 msgid "AI小説・コラム"
 msgstr "AI 小说与专栏"
+
+#: app/routes/($lang).generation._index/components/scene-3d/scene-3d-light-panel.tsx
+#: app/routes/($lang).generation._index/components/scene-3d/scene-light-editor.tsx
+msgid "スポット"
+msgstr "聚光灯"
 
 #: app/routes/($lang).generation_.studio/components/studio-doll-panel.tsx
 msgid "根元の向き（左右）"
@@ -2387,6 +2400,11 @@ msgstr "{count} 次"
 #: app/routes/($lang)._main.styles._index/components/styles-page.tsx
 msgid "タグの絞り込みを外す"
 msgstr "清除标签筛选"
+
+#: app/routes/($lang).generation._index/components/scene-3d/scene-3d-light-panel.tsx
+#: app/routes/($lang).generation._index/components/scene-3d/scene-light-editor.tsx
+msgid "環境光"
+msgstr "环境光"
 
 #: app/routes/($lang).generation._index/utils/controlnet-methods.ts
 msgid "3D のポーズ"
@@ -2898,6 +2916,7 @@ msgstr "具体指什么？"
 #: app/routes/($lang).generation_.studio/components/studio-floating-toolbar.tsx
 #: app/routes/($lang).generation_.studio/components/studio-layer-panel.tsx
 #: app/routes/($lang).generation_.studio/components/studio-side-nav.tsx
+#: app/routes/($lang).generation._index/components/scene-3d/scene-3d-light-panel.tsx
 msgid "複製"
 msgstr "复制"
 
@@ -2907,6 +2926,7 @@ msgstr "所需金币"
 
 #: app/routes/($lang).generation_.studio/components/studio-camera-controls.tsx
 #: app/routes/($lang).generation_.studio/components/studio-camera-panel.tsx
+#: app/routes/($lang).generation._index/components/scene-3d/scene-light-editor.tsx
 msgid "上"
 msgstr "上"
 
@@ -3331,6 +3351,10 @@ msgstr "可以。即使免费，每天也会发放 {0} 免费金币（可普通�
 msgid "選んだタグで最近人気の人たち"
 msgstr "你所选标签中近期的人气创作者"
 
+#: app/routes/($lang).generation._index/components/scene-3d/scene-light-editor.tsx
+msgid "色を変える"
+msgstr "更改颜色"
+
 #: app/components/pictor-run/pictor-run-overlay.tsx
 msgid "ステータスを消す"
 msgstr "清除状态"
@@ -3671,6 +3695,7 @@ msgid "カーテン"
 msgstr "窗帘"
 
 #: app/routes/($lang).generation_.studio/components/studio-side-nav.tsx
+#: app/routes/($lang).generation._index/components/scene-3d/scene-light-editor.tsx
 msgid "色"
 msgstr "颜色"
 
@@ -3691,6 +3716,7 @@ msgstr "即使关闭页面，重新选择相同文件即可恢复上传"
 #: app/components/work/work-comment-section-final.tsx
 #: app/routes/($lang)._main.posts.$post._index/components/work-comment-response.tsx
 #: app/routes/($lang)._main.posts.$post._index/components/work-comment.tsx
+#: app/routes/($lang).generation._index/components/scene-3d/scene-3d-light-panel.tsx
 msgid "表示"
 msgstr "显示"
 
@@ -4735,6 +4761,10 @@ msgstr "发布天数"
 msgid "4時間"
 msgstr "4小时"
 
+#: app/routes/($lang).generation._index/components/scene-3d/scene-light-editor.tsx
+msgid "右から"
+msgstr "从右侧"
+
 #: app/routes/($lang)._main._index/components/home-notifications-panel.tsx
 #: app/routes/($lang)._main.help._index/components/help-sections.ts
 #: app/routes/($lang)._main.notifications/components/notification-list-contents.tsx
@@ -5345,6 +5375,7 @@ msgstr "无"
 
 #: app/routes/($lang).generation_.studio/components/studio-camera-controls.tsx
 #: app/routes/($lang).generation_.studio/components/studio-camera-panel.tsx
+#: app/routes/($lang).generation._index/components/scene-3d/scene-light-editor.tsx
 msgid "右"
 msgstr "右"
 
@@ -6456,6 +6487,10 @@ msgstr "请指定在 {customGenerationSizeMin}〜{customGenerationSizeMax} 之�
 #: app/routes/($lang).generation._index/components/generation-perk-from-url.tsx
 msgid "1回の生成で4枚まとめて作る設定にしました。"
 msgstr "已设置为每次生成 4 张。"
+
+#: app/routes/($lang).generation._index/components/scene-3d/scene-light-editor.tsx
+msgid "逆光"
+msgstr "逆光"
 
 #: app/config.ts
 msgctxt "meta"
@@ -8550,6 +8585,7 @@ msgstr "压缩空行"
 #: app/routes/($lang).generation._index/components/generation-task-delete-memo-confirm-dialog.tsx
 #: app/routes/($lang).generation._index/components/generation-task-editable-card.tsx
 #: app/routes/($lang).generation._index/components/generation-tasks-trash-confirm-dialog.tsx
+#: app/routes/($lang).generation._index/components/scene-3d/scene-3d-light-panel.tsx
 #: app/routes/($lang).my._index/components/album-delete-confirm-dialog.tsx
 #: app/routes/($lang).my._index/components/works-list.tsx
 #: app/routes/($lang).requests.my-plans/route.tsx
@@ -8885,6 +8921,10 @@ msgstr "已创建系列"
 #: app/routes/($lang)._main.new.image/components/post-image-form-input.tsx
 msgid "動画投稿の上限"
 msgstr "视频发布上限"
+
+#: app/routes/($lang).generation._index/components/scene-3d/scene-light-editor.tsx
+msgid "向き（カメラから見て）"
+msgstr "方向（以摄像机为准）"
 
 #: app/routes/($lang)._main.gacha.rates/route.tsx
 msgid "交換 pt とかけらに有効期限はありません。ガチャを終える・ラインナップを入れ替えるときは、扱いを 30 日以上前にお知らせします。"
@@ -9905,6 +9945,10 @@ msgstr "R18 AI 插画主题"
 msgid "はじめての投稿"
 msgstr "你的第一次发布"
 
+#: app/routes/($lang).generation._index/components/scene-3d/scene-light-editor.tsx
+msgid "やわらかい"
+msgstr "柔和"
+
 #. placeholder {0}: config.post.maxImageCount
 #. placeholder {1}: videoUploadLimits.maxDurationSeconds
 #: app/routes/($lang)._main.new.image/components/post-image-form-uploader.tsx
@@ -10752,6 +10796,10 @@ msgstr "生成示例 {0}"
 #~ msgid "今日の作家"
 #~ msgstr ""
 
+#: app/routes/($lang).generation_.studio/components/studio-layer-detail.tsx
+msgid "生成に使用（照明のプロンプトを足す）"
+msgstr "用于生成（添加照明提示词）"
+
 #: app/routes/($lang)._main.new.settings._index/components/new-user-settings-form.tsx
 msgid "表示する作品を選びましょう"
 msgstr "选择要显示的作品"
@@ -10791,6 +10839,10 @@ msgstr "人气"
 msgctxt "Styles"
 msgid "画風"
 msgstr "画风"
+
+#: app/routes/($lang).generation._index/components/scene-3d/scene-light-editor.tsx
+msgid "色を選ぶ"
+msgstr "选择颜色"
 
 #: app/components/mosaic-editor.tsx
 msgid "消すで範囲を減らせます"
@@ -11922,6 +11974,10 @@ msgstr "STANDARD 或以上"
 #: app/routes/($lang).generation._index/components/submission-view/generation-submit-operation-parts.tsx
 msgid "使うコイン {0}・残り"
 msgstr "消耗金币 {0}、剩余"
+
+#: app/routes/($lang).generation._index/components/scene-3d/scene-light-editor.tsx
+msgid "太陽（平行光）"
+msgstr "太阳（平行光）"
 
 #: app/routes/($lang)._main.comments.new._index/components/new-comment-card.tsx
 msgid "{workTitle}のコメントを見る"
@@ -15730,6 +15786,7 @@ msgstr "Seeds"
 #: app/components/hide-coin-support-button.tsx
 #: app/routes/($lang)._main.posts.$post._index/components/work-comment-response.tsx
 #: app/routes/($lang)._main.posts.$post._index/components/work-comment.tsx
+#: app/routes/($lang).generation._index/components/scene-3d/scene-3d-light-panel.tsx
 msgid "非表示"
 msgstr "隐藏"
 
@@ -17367,6 +17424,10 @@ msgstr "今日主题：{label}"
 #: app/routes/($lang).settings.support-received/components/support-received-summary-page.tsx
 msgid "スタンプ："
 msgstr "贴纸："
+
+#: app/routes/($lang).generation._index/components/scene-3d/scene-light-editor.tsx
+msgid "正面から"
+msgstr "从正面"
 
 #: app/routes/($lang).requests.my-plans/route.tsx
 msgctxt "days"
@@ -19794,6 +19855,7 @@ msgid "上の表は、いまの UUR の残り数（{remaining} / {total}）で�
 msgstr "上表为当前 UUR 剩余数量（{remaining} / {total}）下的实际概率。"
 
 #: app/routes/($lang).generation._index/components/config-view/generation-config-noise.tsx
+#: app/routes/($lang).generation._index/components/scene-3d/scene-light-editor.tsx
 msgid "強め"
 msgstr "较强"
 
@@ -19846,6 +19908,10 @@ msgstr "🤫 请对达成条件保密哦"
 #: app/components/gacha/gacha-coin-shortage-dialog.tsx
 msgid "{0} コイン ・¥{1}"
 msgstr "{0} 金币、¥{1}"
+
+#: app/routes/($lang).generation._index/components/scene-3d/scene-light-editor.tsx
+msgid "紫"
+msgstr "紫色"
 
 #: app/routes/($lang).generation._index/components/prompt-view/generation-prompt-view.tsx
 #: app/routes/($lang).generation.demonstration/components/prompt-view/generation-demo-prompt-view.tsx
@@ -20702,6 +20768,7 @@ msgstr "输入标签后按 Enter"
 #: app/routes/($lang).generation._index/components/config-view/generation-config-control-net.tsx
 #: app/routes/($lang).generation._index/components/generation-source-images.tsx
 #: app/routes/($lang).generation._index/components/scene-3d/scene-3d-editor.tsx
+#: app/routes/($lang).generation._index/components/scene-3d/scene-light-editor.tsx
 msgid "強さ"
 msgstr "权重"
 
@@ -21177,6 +21244,10 @@ msgstr "*标题"
 #: app/routes/($lang)._main.help._index/components/help-faq-page.tsx
 msgid "見つかりませんでした。言葉を短くするか、下の「困ったときは」から聞いてください。"
 msgstr "没有找到结果。试试减少关键词，或通过下方的“需要帮助？”联系我们。"
+
+#: app/routes/($lang).generation._index/components/scene-3d/scene-3d-light-panel.tsx
+msgid "光源を足すと、見た目に陰影と影が出て、生成に照明の言葉が足されます（最大4つ）"
+msgstr "添加光源可以产生阴影和高光效果，并为生成添加照明相关的提示词（最多4个）"
 
 #: app/routes/($lang).requests.$request/route.tsx
 msgid "無料コイン"
@@ -22433,6 +22504,10 @@ msgstr "添加图片"
 #: app/routes/($lang).requests.$request/route.tsx
 msgid "修正 残り {0} 回"
 msgstr "剩余修改 {0} 次"
+
+#: app/routes/($lang).generation._index/components/scene-3d/scene-light-editor.tsx
+msgid "向きを変える"
+msgstr "更改方向"
 
 #: app/components/user-models/user-model-delete-dialog.tsx
 msgid "削除すると一覧に表示されなくなり、生成にも使えなくなります。登録数の枠は空きます。この操作は取り消せません。"
@@ -23751,6 +23826,10 @@ msgstr "土豆"
 #: app/routes/($lang).generation_.studio/components/studio-layer-detail.tsx
 msgid "領域（マスク）"
 msgstr "区域（遮罩）"
+
+#: app/routes/($lang).generation._index/components/scene-3d/scene-light-editor.tsx
+msgid "光の見本"
+msgstr "照明示例"
 
 #: app/routes/($lang).generation._index/components/submission-view/generation-gemini-limit-dialog.tsx
 msgid "ほかのモデルは今まで通りフリーコインで作れます"
@@ -25188,6 +25267,10 @@ msgstr "红叶之乡"
 msgid "ランキングにのるには？"
 msgstr "怎样才能登上排行榜？"
 
+#: app/routes/($lang).generation._index/components/scene-3d/scene-light-editor.tsx
+msgid "ネオンピンク"
+msgstr "霓虹粉"
+
 #: app/routes/($lang).generation._index/components/scene-3d/scene-3d-editor.tsx
 msgid "回り込み"
 msgstr "环绕"
@@ -25289,6 +25372,7 @@ msgstr "未读"
 #: app/routes/($lang)._main._index/components/home-works-filter-panel.tsx
 #: app/routes/($lang)._main.gacha.rates/route.tsx
 #: app/routes/($lang)._main.new.image/components/post-form-item-text-type.tsx
+#: app/routes/($lang).generation._index/components/scene-3d/scene-light-editor.tsx
 #: app/routes/($lang).my._index/components/works-settings.tsx
 #: app/routes/($lang).r._index/components/sensitive-works-filter-bar.tsx
 msgid "種類"
@@ -25726,11 +25810,20 @@ msgstr "每年一次性支付 ¥{yearlyPrice}（含税）{yearlyUsd}"
 msgid "ランキング一覧"
 msgstr "全部排行榜"
 
+#: app/routes/($lang).generation._index/components/scene-3d/scene-3d-light-panel.tsx
+msgid "太陽"
+msgstr "太阳"
+
 #: app/routes/($lang).generation_.studio/components/studio-camera-panel.tsx
 #: app/routes/($lang).generation._index/components/scene-3d/scene-3d-editor.tsx
 msgctxt "Side"
 msgid "横"
 msgstr "侧面"
+
+#: app/routes/($lang).generation._index/components/scene-3d/scene-3d-light-panel.tsx
+#: app/routes/($lang).generation._index/components/scene-3d/scene-light-editor.tsx
+msgid "点光源"
+msgstr "点光源"
 
 #: app/routes/($lang)._main.plus._index/components/plus-faq.tsx
 msgid "自動更新なしの1か月・1年のパスとプレミアムコインは、コンビニ払いで購入できるようにしています（現在、決済会社の審査中で、審査が終わりしだい決済画面にコンビニ払いが出ます）。決済画面とメールでお知らせするお支払い番号で、3日以内にコンビニでお支払いください。お支払いが確認されると、プランやコインが使えるようになります。"
@@ -29572,6 +29665,7 @@ msgstr "由 Aipictors 吉祥物 Pictor-chan 主演的 3D 跑酷游戏。跳跃�
 
 #: app/routes/($lang).generation_.studio/components/studio-side-nav.tsx
 #: app/routes/($lang).generation._index/components/config-view/generation-config-custom-size.tsx
+#: app/routes/($lang).generation._index/components/scene-3d/scene-light-editor.tsx
 msgid "高さ"
 msgstr "高度"
 
@@ -30117,6 +30211,10 @@ msgstr "每次 {0} 张，每天 {1} 张"
 msgid "10 連が半額 {0}<0>{1}</0>"
 msgstr "10 连半价 {0}<0>{1}</0>"
 
+#: app/routes/($lang).generation._index/components/scene-3d/scene-light-editor.tsx
+msgid "色を決めないときは普通の白い光です"
+msgstr "如果不选择颜色，则使用普通的白光"
+
 #: app/routes/($lang).requests.open.$id/route.tsx
 msgid "募集を取り下げる"
 msgstr "撤回征稿"
@@ -30458,6 +30556,7 @@ msgstr "和 Pictor-chan 聊天吧"
 
 #: app/routes/($lang).generation_.studio/components/studio-camera-controls.tsx
 #: app/routes/($lang).generation_.studio/components/studio-camera-panel.tsx
+#: app/routes/($lang).generation._index/components/scene-3d/scene-light-editor.tsx
 msgid "左"
 msgstr "左"
 
@@ -31302,6 +31401,7 @@ msgid "スマホ（電話番号に確認のメッセージが届きます）"
 msgstr "手机（手机号将收到验证消息）"
 
 #: app/routes/($lang).generation._index/components/scene-3d/scene-3d-editor.tsx
+#: app/routes/($lang).generation._index/components/scene-3d/scene-light-editor.tsx
 msgid "距離"
 msgstr "距离"
 
@@ -31545,6 +31645,10 @@ msgstr "删除账号"
 #: app/routes/($lang)._main.posts.$post._index/components/work-article-badges.tsx
 msgid "AIデイリー入賞"
 msgstr "AI 日榜获奖"
+
+#: app/routes/($lang).generation._index/components/scene-3d/scene-light-editor.tsx
+msgid "上から"
+msgstr "从上方"
 
 #: app/components/model-library/model-library-items.tsx
 msgid "生成時間は1枚の目安です（待ち人数による待ち時間は含みません）"
@@ -32367,6 +32471,11 @@ msgstr "R18 的征稿仅对确认年龄的用户可见，并且不支持现金�
 #: app/routes/($lang).generation_.studio/components/studio-preview-strip.tsx
 msgid "線画ガイド"
 msgstr "线稿参考"
+
+#. placeholder {0}: strength === "" ? "" : `・${strength}`
+#: app/routes/($lang).generation._index/components/scene-3d/scene-light-editor.tsx
+msgid "照明: {parts}{0}{extra}"
+msgstr "照明: {parts}{0}{extra}"
 
 #: app/routes/($lang)._main.posts.$post._index/hooks/use-premium-checkout-confirmation.ts
 msgid "購入内容の反映に失敗しました。再読み込み後も反映されない場合はお問い合わせください。"
@@ -33523,6 +33632,10 @@ msgctxt "{0} works"
 msgid "{0}件"
 msgstr "{0} 件作品"
 
+#: app/routes/($lang).generation._index/components/scene-3d/scene-light-editor.tsx
+msgid "好きな色"
+msgstr "自定义颜色"
+
 #: app/routes/($lang).generation._index/components/generation-mode-switch.tsx
 msgid "生成のしかた"
 msgstr "生成方式"
@@ -34519,6 +34632,10 @@ msgstr "天使翅膀"
 #: app/components/works-index/reading-works-config.ts
 msgid "小説を読む"
 msgstr "阅读小说"
+
+#: app/routes/($lang).generation._index/components/scene-3d/scene-light-editor.tsx
+msgid "普通の白"
+msgstr "普通白"
 
 #: app/routes/($lang).events.aipictors-4th-anniversary/route.tsx
 msgid "作品の種類"
@@ -36601,6 +36718,7 @@ msgstr "在大厅和大家聊天"
 
 #: app/routes/($lang).generation_.studio/components/studio-camera-controls.tsx
 #: app/routes/($lang).generation_.studio/components/studio-camera-panel.tsx
+#: app/routes/($lang).generation._index/components/scene-3d/scene-light-editor.tsx
 msgid "下"
 msgstr "下"
 
@@ -36827,6 +36945,10 @@ msgstr "秋"
 msgid "3D のぴくたーちゃんが走るミニゲーム。ジャンプで障害物をよけて、コインを集めながら 15 のステージを走りぬけよう。"
 msgstr "3D Pictor-chan 奔跑的小游戏。跳跃躲避障碍、收集金币，跑完全部 15 个关卡吧。"
 
+#: app/routes/($lang).generation._index/components/scene-3d/scene-light-editor.tsx
+msgid "ネオン青"
+msgstr "霓虹蓝"
+
 #: app/routes/($lang).requests.open.new/route.tsx
 msgid "報酬（プレミアムコイン）"
 msgstr "奖励（高级金币）"
@@ -36977,6 +37099,10 @@ msgstr "已复制邀请链接"
 msgid "今週の Gemini の枠を超えるため、この生成でプレミアムコインを{0}枚使います。よろしいですか？（枠は毎週月曜0時に戻ります）"
 msgstr "由于超出本周的 Gemini 额度，本次生成将消耗{0}枚高级金币。是否继续？（额度将于每周一0点重置）"
 
+#: app/routes/($lang).generation._index/components/scene-3d/scene-light-editor.tsx
+msgid "緑"
+msgstr "绿色"
+
 #: app/routes/($lang)._main.themes.proposals._index/route.tsx
 msgid "思いついたお題を気軽に送ってみましょう。"
 msgstr "把想到的主题轻松发送过来吧。"
@@ -37094,6 +37220,10 @@ msgstr "购买金币"
 #: app/routes/($lang)._main.guideline/components/guideline-article.tsx
 msgid "作品への具体的な感想"
 msgstr "对作品的具体感想"
+
+#: app/routes/($lang).generation._index/components/scene-3d/scene-light-editor.tsx
+msgid "同じ人物・同じ構図で、光だけ変えた生成の見本です。押すとその光に合わせます"
+msgstr "这是在相同人物和构图下，仅改变照明的生成示例。点击即可应用该照明"
 
 #: app/routes/($lang).generation_.studio/components/studio-body-map.tsx
 msgid "反対側へコピー"
@@ -38112,6 +38242,10 @@ msgstr "在公开提示词的作品中，可以查看使用的模型和生成设
 #: app/routes/($lang)._main.stickers._index/components/sticker-effects-controls.tsx
 msgid "色反転"
 msgstr "反相"
+
+#: app/routes/($lang).generation._index/components/scene-3d/scene-light-editor.tsx
+msgid "下から"
+msgstr "从下方"
 
 #: app/routes/($lang).generation_.studio/utils/studio-doll-shape.ts
 msgid "ツインテール"
@@ -39286,6 +39420,7 @@ msgstr "标签页3"
 #: app/routes/($lang).generation_.studio/components/studio-camera-controls.tsx
 #: app/routes/($lang).generation_.studio/components/studio-camera-panel.tsx
 #: app/routes/($lang).generation._index/components/scene-3d/scene-3d-editor.tsx
+#: app/routes/($lang).generation._index/components/scene-3d/scene-light-editor.tsx
 msgid "正面"
 msgstr "正面"
 
@@ -39343,6 +39478,14 @@ msgstr "邀请计划"
 #: app/routes/($lang).my._index/components/select-created-works-dialog.tsx
 msgid "選択中"
 msgstr "已选择"
+
+#: app/routes/($lang).generation._index/components/scene-3d/scene-light-editor.tsx
+msgid "3D の画面の丸い印をドラッグして場所を、輪の印で当てる先を動かせます"
+msgstr "拖动3D屏幕上的圆形标记可移动位置，拖动环形标记可移动照射目标"
+
+#: app/routes/($lang).generation._index/components/scene-3d/scene-light-editor.tsx
+msgid "赤"
+msgstr "红色"
 
 #: app/routes/($lang)._main.help._index/components/help-sections.ts
 msgid "生成の利用規約"
@@ -40635,6 +40778,10 @@ msgstr "请输入日本时间。指定的时间需在开始时间之后，且举
 msgid "全モデルで画像から生成を利用できるのは"
 msgstr "能在所有模型上使用图生图功能的是"
 
+#: app/routes/($lang).generation._index/components/scene-3d/scene-light-editor.tsx
+msgid "左から"
+msgstr "从左侧"
+
 #: app/components/moderation/moderation-fix-banner.tsx
 msgid "運営への完了報告は自動で届きます（何を直したかも自動で書きます。ひとこと添えたいときは下の欄へ）"
 msgstr "向官方的完成报告将自动发送（修复了什么也会自动填写。如果想补充说明，请填入下方栏中）"
@@ -40879,6 +41026,10 @@ msgstr "发布指南"
 msgid "作品を読み込めませんでした。時間をおいてもう一度お試しください。"
 msgstr "无法加载作品。请稍后再试。"
 
+#: app/routes/($lang).generation._index/components/scene-3d/scene-light-editor.tsx
+msgid "ろうそく"
+msgstr "烛光"
+
 #: app/routes/($lang)._main.promotion._index/components/promotion-guide-page.tsx
 msgid "プランの特典で（週1作品）"
 msgstr "方案专属特权（每周1部作品）"
@@ -41109,6 +41260,14 @@ msgstr "查看全部作品"
 #: app/components/pictor-run/pictor-run-wardrobe.ts
 msgid "レモンのシャツ"
 msgstr "柠檬色衬衫"
+
+#: app/routes/($lang).generation_.studio/components/studio-asset-panel.tsx
+#: app/routes/($lang).generation_.studio/components/studio-layer-detail.tsx
+#: app/routes/($lang).generation_.studio/components/studio-page.tsx
+#: app/routes/($lang).generation._index/components/scene-3d/scene-3d-editor.tsx
+#: app/routes/($lang).generation._index/components/scene-3d/scene-3d-light-panel.tsx
+msgid "光源"
+msgstr "光源"
 
 #: app/components/achievements/achievement-share-dialog.tsx
 msgid "達成した実績をシェア"
@@ -41367,6 +41526,10 @@ msgstr "即使暂停，App Store的定期订阅也不会停止。请在iPhone的
 #: app/routes/($lang)._main.plus._index/components/plus-coin-uses.tsx
 msgid "毎日届くコイン。生成しない日はどうする？"
 msgstr "金币每天都会到账。今天不生成怎么办？"
+
+#: app/routes/($lang).generation._index/components/scene-3d/scene-light-editor.tsx
+msgid "月光"
+msgstr "月光"
 
 #: app/routes/($lang).events.$event._index/route.tsx
 msgid "もう1作品投稿する"
