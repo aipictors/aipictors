@@ -150,6 +150,11 @@ import {
   putDrawingImage,
 } from "~/routes/($lang).generation_.studio/utils/studio-scene-store"
 import { parseStudioScene } from "~/routes/($lang).generation_.studio/utils/studio-storage"
+import { useGenerationScheduler } from "~/routes/($lang).generation._index/hooks/use-generation-scheduler"
+import {
+  fetchGenerationRecipe,
+  isGenerationRecipeId,
+} from "~/routes/($lang).generation._index/utils/generation-recipe"
 import {
   StudioDrawPanel,
   type StudioSection,
@@ -453,6 +458,7 @@ const clampDegrees = (value: number) => Math.max(-180, Math.min(180, value))
 function StudioWorkspace() {
   const { t, i18n } = useLingui()
   const context = useGenerationContext()
+  const [, setRecipeScheduler] = useGenerationScheduler()
   // スタジオが生成のたびに書き換える生成設定の控え（離れるときにテキスト版の状態へ戻す）
   const contextRef = useRef(context)
   contextRef.current = context
@@ -1561,6 +1567,66 @@ function StudioWorkspace() {
     window.addEventListener("studio:restore-requested", request)
     return () => window.removeEventListener("studio:restore-requested", request)
   }, [t])
+
+  // 構成の URL（/generation/recipe/:id → ?recipe=）から開いたときは、シーンと生成設定をそのまま入れる
+  useEffect(() => {
+    const id = new URLSearchParams(window.location.search).get("recipe")
+    if (!isGenerationRecipeId(id)) return
+    let isCancelled = false
+    void (async () => {
+      const recipe = await fetchGenerationRecipe(id)
+      if (isCancelled) return
+      const nextUrl = new URL(window.location.href)
+      nextUrl.searchParams.delete("recipe")
+      window.history.replaceState(window.history.state, "", nextUrl)
+      if (recipe === null) {
+        toast(t`構成のURLを読み込めませんでした`)
+        return
+      }
+      let restored: StudioScene | null = null
+      try {
+        restored = recipe.sceneJson
+          ? parseStudioScene(JSON.parse(recipe.sceneJson))
+          : null
+      } catch {
+        restored = null
+      }
+      const c = recipe.config
+      // スタジオではプロンプトをシーン（人物の見た目・シーンの文章・光源）から作り直すので、保存した完成形のプロンプトは入れない
+      localStorage.removeItem(addedPromptKey)
+      localStorage.removeItem(addedLightingKey)
+      context.updateSettings(
+        c.modelId,
+        c.steps,
+        c.modelType,
+        c.sampler,
+        c.scale,
+        c.vae ?? "",
+        restored !== null ? "" : c.prompt,
+        c.negativePrompt,
+        c.seed,
+        c.sizeType,
+        c.clipSkip,
+        null,
+        null,
+        null,
+        null,
+      )
+      setRecipeScheduler(c.scheduler ?? null)
+      if (restored !== null) {
+        const scene = restored
+        update(() => scene)
+      }
+      toast(
+        restored !== null
+          ? t`構成のURLから、シーンと生成設定を読み込みました`
+          : t`構成のURLから、生成設定を読み込みました`,
+      )
+    })()
+    return () => {
+      isCancelled = true
+    }
+  }, [])
 
   // ---------- 生成 ----------
 

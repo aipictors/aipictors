@@ -1,4 +1,6 @@
 import type { I18n } from "@lingui/core"
+import { getStudioTaskScene } from "~/routes/($lang).generation_.studio/utils/studio-scene-store"
+import type { GenerationRecipe } from "~/routes/($lang).generation._index/utils/generation-recipe"
 import { msg } from "@lingui/core/macro"
 import { toLocalizedErrorMessage } from "~/utils/localized-error-message"
 import { useLingui } from "@lingui/react/macro"
@@ -152,6 +154,34 @@ export function GenerationTaskSheetView(props: Props) {
     )
     setScheduler(props.task.scheduler ?? null)
     toast(t`設定を復元しました`)
+  }
+
+  /** 「構成のURL」の中身: この履歴の設定と、3D スタジオで作ったときはそのシーン（このブラウザに残っていれば） */
+  const buildRecipe = async (): Promise<GenerationRecipe> => {
+    const task = props.task
+    const scene = task.nanoid ? await getStudioTaskScene(task.nanoid) : null
+    return {
+      v: 1,
+      kind: scene ? "studio" : "generation",
+      config: {
+        modelId: task.model.id,
+        modelType: task.model.type,
+        steps: task.steps,
+        sampler: task.sampler,
+        scheduler: task.scheduler ?? null,
+        scale: task.scale,
+        vae: task.vae?.replace(".ckpt", "").replace(".safetensors", "") ?? "",
+        clipSkip: task.clipSkip,
+        prompt: task.prompt,
+        negativePrompt: task.negativePrompt,
+        seed: task.seed,
+        sizeType: toTaskSizeType(task),
+        width: task.width ?? null,
+        height: task.height ?? null,
+      },
+      sceneJson: scene?.sceneJson ?? null,
+      imageUrl: task.thumbnailUrl ?? null,
+    }
   }
 
   const onReroll = () => {
@@ -431,6 +461,7 @@ export function GenerationTaskSheetView(props: Props) {
       isRatingLoading={isRatingLoading}
       isDeletedLoading={isDeletedLoading}
       onReference={onReference}
+      buildRecipe={props.isReferenceLink ? undefined : buildRecipe}
       onReroll={props.onReroll ? onReroll : undefined}
       onPost={onPost}
       onDelete={onDelete}

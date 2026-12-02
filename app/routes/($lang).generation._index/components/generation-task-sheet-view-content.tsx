@@ -1,3 +1,5 @@
+import { GenerationRecipeButton } from "~/routes/($lang).generation._index/components/generation-recipe-button"
+import type { GenerationRecipe } from "~/routes/($lang).generation._index/utils/generation-recipe"
 import { GenerationCutoutButton } from "~/routes/($lang).generation._index/components/generation-cutout-button"
 import { GenerationCutoutCompare } from "~/routes/($lang).generation._index/components/generation-cutout-compare"
 import { GenerationTransparencyFrame } from "~/routes/($lang).generation._index/components/generation-transparency-frame"
@@ -59,6 +61,8 @@ type Props = {
   isRatingLoading: boolean
   isDeletedLoading: boolean
   onReference(isSeedWith: boolean): void
+  /** 「構成のURL」（自分の履歴のときだけ） */
+  buildRecipe?: () => Promise<GenerationRecipe>
   onReroll?: () => void
   onPost(): void
   onDelete(): void
@@ -399,6 +403,12 @@ export function GenerationTaskSheetViewContent(props: Props) {
                     icon={ArrowUpRightSquare}
                   />
                 </GenerationReferenceDialog>
+                {props.buildRecipe && (
+                  <GenerationRecipeButton
+                    sourceNanoid={props.task.nanoid ?? ""}
+                    buildRecipe={props.buildRecipe}
+                  />
+                )}
               </div>
               {/* 削除は 2 行目の先頭に置く（スマホで 1 行目からあふれ、削除だけが改行されて横が空く） */}
               <div className="flex flex-wrap gap-2 pt-2">

@@ -11,6 +11,10 @@ import { useGenerationContext } from "~/routes/($lang).generation._index/hooks/u
 import { useGenerationScheduler } from "~/routes/($lang).generation._index/hooks/use-generation-scheduler"
 import { toTaskSizeType } from "~/routes/($lang).generation._index/types/generation-size"
 import { workTagsToPrompt } from "~/routes/($lang).generation._index/utils/work-tags-to-prompt"
+import {
+  fetchGenerationRecipe,
+  isGenerationRecipeId,
+} from "~/routes/($lang).generation._index/utils/generation-recipe"
 
 type Props = {
   children: React.ReactNode
@@ -37,6 +41,8 @@ export function GenerationConfigRestoration(props: Props) {
   const promptText = searchParams.get("prompts")
 
   const negativePromptText = searchParams.get("negativeprompts")
+
+  const recipeId = searchParams.get("recipe")
 
   const { send } = GenerationConfigContext.useActorRef()
 
@@ -195,6 +201,48 @@ export function GenerationConfigRestoration(props: Props) {
     }
     removeParams(["prompts", "negativeprompts"])
   }, [promptText])
+
+  /**
+   * 構成の URL（/generation/recipe/:id → ?recipe=）から生成設定を読み込む（ログイン不要）
+   */
+  useEffect(() => {
+    if (!isGenerationRecipeId(recipeId)) return
+    let isCancelled = false
+    void (async () => {
+      const recipe = await fetchGenerationRecipe(recipeId)
+      if (isCancelled) return
+      removeParams(["recipe"])
+      if (recipe === null) {
+        toast(t`構成のURLを読み込めませんでした`)
+        return
+      }
+      const c = recipe.config
+      context.updateSettings(
+        c.modelId,
+        c.steps,
+        c.modelType,
+        c.sampler,
+        c.scale,
+        c.vae ?? "",
+        c.prompt,
+        c.negativePrompt,
+        c.seed,
+        c.sizeType,
+        c.clipSkip,
+        null,
+        null,
+        null,
+        null,
+      )
+      setScheduler(c.scheduler ?? null)
+      toast(t`構成のURLから、生成設定を読み込みました`, {
+        position: "top-center",
+      })
+    })()
+    return () => {
+      isCancelled = true
+    }
+  }, [recipeId])
 
   useEffect(() => {
     send({ type: "CLOSE_PREVIEW" })

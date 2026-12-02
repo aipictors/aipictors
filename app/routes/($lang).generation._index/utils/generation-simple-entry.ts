@@ -37,6 +37,8 @@ const ADVANCED_SEARCH_PARAM_NAMES = [
   "style",
   // 決済のあとの「〇〇を試す」（設定の欄は詳細画面にしかない）
   "perk",
+  // 構成の URL（/generation/recipe/:id）
+  "recipe",
 ]
 
 export type GenerationPendingPrompt = {
