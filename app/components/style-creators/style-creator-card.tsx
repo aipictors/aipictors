@@ -9,6 +9,7 @@ import { cn } from "~/lib/utils"
 import { toResizedImageUrl } from "~/utils/resized-image-url"
 import {
   isFeaturableSensitiveWork,
+  isMinorLeaningTag,
   isSuggestableSensitiveTag,
 } from "~/utils/sensitive-tag-filter"
 import { toIconImageUrl } from "~/utils/with-icon-url-fallback"
@@ -62,6 +63,28 @@ export const toDisplayStyleCreators = (
       },
     ]
   })
+}
+
+/** 最初の 1 画面に出さない作家を後ろへ回すときの、先頭に固める件数 */
+const TOP_SLOTS = 6
+
+/** 未成年を連想させるタグを作品・タグに多く含む作家か */
+const hasManyMinorTags = (creator: StyleCreatorItem) =>
+  creator.topTags.some(isMinorLeaningTag) ||
+  creator.works.filter((work) => (work.tagNames ?? []).some(isMinorLeaningTag))
+    .length >= 2
+
+/**
+ * 全年齢の一覧で、未成年を連想させるタグの多い作家を最初の 1 画面（上位 6 件）に出さず後ろへ回す。一覧からは消さない
+ */
+export const demoteMinorStyleCreators = (
+  creators: StyleCreatorItem[],
+  isSensitive: boolean | undefined,
+): StyleCreatorItem[] => {
+  if (isSensitive) return creators
+  const top = creators.filter((c) => !hasManyMinorTags(c)).slice(0, TOP_SLOTS)
+  const topSet = new Set(top)
+  return [...top, ...creators.filter((c) => !topSet.has(c))]
 }
 
 /** 最後に投稿してからの日数（分からなければ null） */

@@ -9,8 +9,7 @@ import { Skeleton } from "~/components/ui/skeleton"
 import { Link } from "~/lib/app/locale-router"
 import { toResizedImageUrl } from "~/utils/resized-image-url"
 import {
-  isFeaturableSensitiveTag,
-  isSuggestableSensitiveTag,
+  isListableSearchTag,
 } from "~/utils/sensitive-tag-filter"
 
 export const SEARCH_TAGS_PAGE_SIZE = 40
@@ -55,10 +54,8 @@ export function SearchTagsPanel(props: {
   const tags = (data?.tags ?? []).filter(
     (tag) =>
       isListableTagName(tag.name) &&
-      // タグ名だけが並ぶので、未成年・実在の人物などを連想させるタグは出さない
-      (props.isSensitiveMode
-        ? isFeaturableSensitiveTag(tag.name)
-        : isSuggestableSensitiveTag(tag.name)),
+      // タグ一覧は全部出す。R18 側だけ未成年を連想させるタグは出さない
+      isListableSearchTag(tag.name, props.isSensitiveMode),
   )
 
   const loadMore = async () => {

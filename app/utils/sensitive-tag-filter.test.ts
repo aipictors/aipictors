@@ -4,6 +4,8 @@ import {
   hasNonIndexableSensitiveTag,
   isIndexableSensitiveTag,
   isIndexableSensitiveWork,
+  isListableSearchTag,
+  isMinorLeaningTag,
   isMinorRelatedTag,
   isR18gRelatedTag,
   isRealPersonRelatedTag,
@@ -125,5 +127,27 @@ describe("isIndexableSensitiveWork", () => {
     expect(
       isIndexableSensitiveWork({ rating: "R18", title: "JK", tagNames: [] }),
     ).toBe(false)
+  })
+})
+
+describe("検索のタグ一覧タブ", () => {
+  test("全年齢は全部出す", () => {
+    expect(isListableSearchTag("レイプ", false)).toBe(true)
+    expect(isListableSearchTag("ショタ", false)).toBe(true)
+  })
+  test("R18 は未成年を連想させるタグだけ出さない", () => {
+    expect(isListableSearchTag("レイプ", true)).toBe(true)
+    expect(isListableSearchTag("睡眠姦", true)).toBe(true)
+    expect(isListableSearchTag("ショタ", true)).toBe(false)
+    expect(isListableSearchTag("ロリ", true)).toBe(false)
+  })
+})
+
+describe("isMinorLeaningTag", () => {
+  test("少年・少女・子供・幼女を含む", () => {
+    for (const tag of ["少年", "少女", "子供", "幼女", "ショタ", "ロリ"]) {
+      expect(isMinorLeaningTag(tag)).toBe(true)
+    }
+    expect(isMinorLeaningTag("風景")).toBe(false)
   })
 })

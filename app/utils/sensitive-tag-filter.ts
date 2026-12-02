@@ -193,6 +193,21 @@ export function isIndexableSensitiveTag(tag: string): boolean {
 }
 
 /**
+ * 検索の「タグ一覧」タブに出してよいか。
+ * 同意のない行為などの区分は外し、未成年を連想させるタグだけは R18 側で出さない
+ */
+export function isListableSearchTag(tag: string, isSensitiveMode: boolean) {
+  return !isSensitiveMode || !isMinorRelatedTag(tag)
+}
+
+/**
+ * 作家の並びで上位に出さない「未成年を連想させる」タグ（isMinorRelatedTag に「少年」を足したもの）
+ */
+export function isMinorLeaningTag(tag: string): boolean {
+  return isMinorRelatedTag(tag) || normalizeTag(tag).includes("少年")
+}
+
+/**
  * R18 のタグをおすすめ・人気順で出してよいか
  */
 export function isSuggestableSensitiveTag(tag: string): boolean {

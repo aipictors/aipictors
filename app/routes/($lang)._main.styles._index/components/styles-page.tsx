@@ -4,6 +4,7 @@ import { SearchIcon, XIcon } from "lucide-react"
 import { useContext, useState } from "react"
 import {
   StyleCreatorCard,
+  demoteMinorStyleCreators,
   toDisplayStyleCreators,
 } from "~/components/style-creators/style-creator-card"
 import {
@@ -86,8 +87,8 @@ export function StylesPage(props: { data: StylesPageData }) {
     follow !== null && viewerList.data === undefined && viewerList.loading
   const hasNextPage =
     allCreators.length > STYLES_PER_PAGE && data.page < STYLES_MAX_PAGE
-  const creators = toDisplayStyleCreators(
-    allCreators.slice(0, STYLES_PER_PAGE),
+  const creators = demoteMinorStyleCreators(
+    toDisplayStyleCreators(allCreators.slice(0, STYLES_PER_PAGE), isSensitive),
     isSensitive,
   )
   const styleName = filters.style ? findStyleName(filters.style) : null
