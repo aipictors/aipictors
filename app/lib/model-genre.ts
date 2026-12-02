@@ -41,6 +41,8 @@ export const R18_MODEL_NAMES: Record<
     "visionaryIllustrious_v3",
     "flanimeIllustriousXL",
     "mhillustrious_v10",
+    "HikariXXX_V3",
+    "PerfectRSBmixILast",
   ],
   "r18-real": ["cyberIllustrious_v12", "beretMixReal_v120VAE", "fudukiMix_v20"],
 }
@@ -73,6 +75,7 @@ const GENRE_BY_NAME: [string, ModelGenre][] = [
   ["cyberrealisticxl", "real"],
   ["cyberillustrious", "real"],
   ["semirealmm", "semi-real"],
+  ["celestreal", "semi-real"],
   ["moss_jibmix", "real"],
   ["moss_image", "other"],
   ["z_image", "other"],
@@ -100,7 +103,11 @@ export const classifyModelGenre = (model: GenreSource): ModelGenre => {
 /**
  * R18 表示の人にだけ出すモデル（ファイル名・表示名の先頭。記号・大文字小文字は無視して比べる）
  */
-const R18_MODEL_ONLY_NAMES = ["unholyDesireMix_v9", "cyberIllustrious_v12"]
+const R18_MODEL_ONLY_NAMES = [
+  "unholyDesireMix_v9",
+  "cyberIllustrious_v12",
+  "HikariXXX_V3",
+]
 
 const normalizeModelName = (name: string) =>
   name.toLowerCase().replace(/[^a-z0-9]/g, "")
