@@ -5185,6 +5185,10 @@ msgstr "我的活动"
 msgid "解約を取り消しました。引き続きご利用いただけます。"
 msgstr "已撤销取消，你可以继续使用方案。"
 
+#: app/routes/($lang)._main.posts.$post._index/components/work-generation-recipe-button.tsx
+msgid "画像が複数ある作品は、1枚目の画像の構成です。開いたあとは自由に変更してから生成できます。"
+msgstr "对于包含多张图片的作品，将使用第一张图片的构图。打开后可以自由修改再进行生成。"
+
 #: app/routes/($lang)._main.plus._index/components/plus-comparison-table.tsx
 msgid "1回の生成枚数"
 msgstr "每次生成张数"
@@ -8361,6 +8365,10 @@ msgstr "微调"
 msgid "状態が変わりました。画面を更新してください"
 msgstr "状态已变更。请刷新页面"
 
+#: app/routes/($lang)._main.posts.$post._index/components/work-generation-recipe-button.tsx
+msgid "3Dスタジオで作った作品は、ポーズやカメラなどのシーンごとスタジオで開きます。"
+msgstr "对于使用 3D Studio 制作的作品，将以包含姿势和相机等场景的形式在工作室中打开。"
+
 #: app/routes/($lang).generation._index/components/config-view/generation-config-noise.tsx
 msgid "明るめ"
 msgstr "较亮"
@@ -8815,6 +8823,10 @@ msgstr "发布图片"
 #: app/routes/($lang)._main.help._index/components/help-sections.ts
 msgid "たくさんの人に届きますように！"
 msgstr "希望能被很多人看到！"
+
+#: app/routes/($lang)._main.posts.$post._index/components/work-generation-recipe-button.tsx
+msgid "プロンプトだけ読み込む（これまでの参照生成）"
+msgstr "仅读取提示词（即以往的参考生成）"
 
 #: app/routes/($lang)._main.posts.$post._index/components/work-article-badges.tsx
 msgid "オリジナル（運営確認）"
@@ -10616,6 +10628,10 @@ msgstr "购买的高级金币在购买日起3个月后失效。购买从100枚80
 #: app/routes/($lang).generation._index/components/generation-tasks-delete-button.tsx
 msgid "削除対象の履歴を選択してください。"
 msgstr "请选择要删除的历史记录。"
+
+#: app/routes/($lang)._main.posts.$post._index/components/work-generation-recipe-button.tsx
+msgid "この構成で生成"
+msgstr "使用此构图生成"
 
 #: app/config.ts
 msgctxt "meta"
@@ -13547,6 +13563,10 @@ msgstr "详情"
 msgid "購入したプレミアムコインでの推しは、クリエイターの報酬（次の章）につながります。"
 msgstr "使用已购高级金币进行的应援会转化为创作者奖励（见下一章）。"
 
+#: app/routes/($lang)._main.posts.$post._index/components/work-generation-recipe-button.tsx
+msgid "この構成で生成（3Dスタジオのシーンごと）"
+msgstr "使用此构图生成（包含 3D Studio 场景）"
+
 #: app/components/model-library/model-library-usage-meter.tsx
 msgid "今月の上限に達しています。{resetText} に枠が戻るか、プランを変えると追加できます。登録したモデルは削除できません。"
 msgstr "已达到本月上限。等待 {resetText} 额度恢复或更改方案即可继续添加。已注册的模型无法删除。"
@@ -14301,6 +14321,10 @@ msgstr "请尝试更改筛选条件"
 #: app/routes/($lang)._main.guideline/components/guideline-article.tsx
 msgid "創作のヒント共有"
 msgstr "分享创作技巧"
+
+#: app/routes/($lang)._main.posts.$post._index/components/work-generation-recipe-button.tsx
+msgid "構成が付いていない作品（生成情報が非公開の作品や、他のサービスで生成した作品）では、これまでどおりプロンプトやタグを読み込む「参照生成」になります。"
+msgstr "对于未附带构图的作品（生成信息非公开的作品或在其他服务中生成的作品），将按照以往方式，通过读取提示词和标签进行“参考生成”。"
 
 #: app/components/pictor-run/pictor-run-overlay.tsx
 msgid "ここでやめてロビーへ"
@@ -19361,7 +19385,7 @@ msgstr "到账啦！谢谢大家！"
 msgid "今日はどんなお話を読みましょうか？"
 msgstr "今天想读什么样的故事呢？"
 
-#: app/routes/($lang)._main.posts.$post._index/components/work-article.tsx
+#: app/routes/($lang)._main.posts.$post._index/components/work-generation-recipe-button.tsx
 #: app/routes/($lang)._main.posts.$post.draft/components/draft-work-article.tsx
 msgid "参照生成する"
 msgstr "参考此作品生成"
@@ -27664,6 +27688,10 @@ msgstr "街道"
 msgid "いいねをもらう"
 msgstr "获得点赞"
 
+#: app/routes/($lang)._main.posts.$post._index/components/work-generation-recipe-button.tsx
+msgid "「この構成で生成」について"
+msgstr "关于“使用此构图生成”"
+
 #: app/components/book-reader/book-reader.tsx
 #: app/routes/($lang).generation._index/components/config-view/generation-config-view.tsx
 #: app/routes/($lang).settings.discord/components/discord-link-page.tsx
@@ -32154,6 +32182,10 @@ msgstr "拎着包在回家路上"
 #: app/utils/leave-survey.ts
 msgid "次のイベント"
 msgstr "下个活动"
+
+#: app/routes/($lang)._main.posts.$post._index/components/work-generation-recipe-button.tsx
+msgid "この作品は、投稿者が Aipictors の生成履歴から投稿した作品です。そのとき生成した構成（モデル・プロンプト・ネガティブプロンプト・サイズ・Seed・サンプラーなどの設定）が保存されていて、同じ構成のまま生成画面を開けます。"
+msgstr "该作品由作者通过 Aipictors 的生成记录发布。发布时已保存了当时的构图（模型、提示词、负面提示词、尺寸、种子值、采样器等设置），因此你可以使用相同的设置打开生成界面。"
 
 #: app/utils/leave-survey.ts
 msgid "具体的に教えてください（足りない機能や、払える金額など）"

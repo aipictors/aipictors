@@ -5185,6 +5185,10 @@ msgstr "मेरे इवेंट"
 msgid "解約を取り消しました。引き続きご利用いただけます。"
 msgstr "रद्द करना वापस लिया गया। आपका प्लान जारी है।"
 
+#: app/routes/($lang)._main.posts.$post._index/components/work-generation-recipe-button.tsx
+msgid "画像が複数ある作品は、1枚目の画像の構成です。開いたあとは自由に変更してから生成できます。"
+msgstr "यदि किसी कृति में कई इमेज हैं, तो यह पहली इमेज के कंपोज़िशन का उपयोग करता है। जनरेशन स्क्रीन खोलने के बाद आप इसे अपनी इच्छा अनुसार बदल सकते हैं।"
+
 #: app/routes/($lang)._main.plus._index/components/plus-comparison-table.tsx
 msgid "1回の生成枚数"
 msgstr "हर क्लिक पर इमेज"
@@ -8361,6 +8365,10 @@ msgstr "हल्का बदलाव"
 msgid "状態が変わりました。画面を更新してください"
 msgstr "स्थिति बदल गई है। कृपया पेज रीलोड करें"
 
+#: app/routes/($lang)._main.posts.$post._index/components/work-generation-recipe-button.tsx
+msgid "3Dスタジオで作った作品は、ポーズやカメラなどのシーンごとスタジオで開きます。"
+msgstr "3D स्टूडियो में बनाई गई कृतियों के लिए, पोज़ और कैमरा सहित सीन को स्टूडियो में खोला जाएगा।"
+
 #: app/routes/($lang).generation._index/components/config-view/generation-config-noise.tsx
 msgid "明るめ"
 msgstr "हल्का"
@@ -8815,6 +8823,10 @@ msgstr "नई इमेज"
 #: app/routes/($lang)._main.help._index/components/help-sections.ts
 msgid "たくさんの人に届きますように！"
 msgstr "उम्मीद है यह बहुत लोगों तक पहुँचे!"
+
+#: app/routes/($lang)._main.posts.$post._index/components/work-generation-recipe-button.tsx
+msgid "プロンプトだけ読み込む（これまでの参照生成）"
+msgstr "केवल प्रॉम्प्ट लोड करें (पहले की तरह रेफरेंशियल जनरेशन)"
 
 #: app/routes/($lang)._main.posts.$post._index/components/work-article-badges.tsx
 msgid "オリジナル（運営確認）"
@@ -10616,6 +10628,10 @@ msgstr "खरीदे गए प्रीमियम कॉइन खरी�
 #: app/routes/($lang).generation._index/components/generation-tasks-delete-button.tsx
 msgid "削除対象の履歴を選択してください。"
 msgstr "कृपया डिलीट करने के लिए इतिहास चुनें।"
+
+#: app/routes/($lang)._main.posts.$post._index/components/work-generation-recipe-button.tsx
+msgid "この構成で生成"
+msgstr "इस कंपोज़िशन के साथ जनरेट करें"
 
 #: app/config.ts
 msgctxt "meta"
@@ -13547,6 +13563,10 @@ msgstr "और देखें"
 msgid "購入したプレミアムコインでの推しは、クリエイターの報酬（次の章）につながります。"
 msgstr "खरीदे गए प्रीमियम कॉइन से सपोर्ट क्रिएटर रिवॉर्ड बन जाता है (अगला सेक्शन देखें)।"
 
+#: app/routes/($lang)._main.posts.$post._index/components/work-generation-recipe-button.tsx
+msgid "この構成で生成（3Dスタジオのシーンごと）"
+msgstr "इस कंपोज़िशन के साथ जनरेट करें (3D स्टूडियो सीन सहित)"
+
 #: app/components/model-library/model-library-usage-meter.tsx
 msgid "今月の上限に達しています。{resetText} に枠が戻るか、プランを変えると追加できます。登録したモデルは削除できません。"
 msgstr "आप इस महीने की लिमिट तक पहुँच गए हैं। आप {resetText} को कोटा रीसेट होने पर या अपना प्लान बदलकर और जोड़ सकते हैं। रजिस्टर किए गए मॉडल को डिलीट नहीं किया जा सकता।"
@@ -14301,6 +14321,10 @@ msgstr "फ़िल्टर की शर्तें बदलकर दे�
 #: app/routes/($lang)._main.guideline/components/guideline-article.tsx
 msgid "創作のヒント共有"
 msgstr "रचनात्मक टिप्स शेयर करना"
+
+#: app/routes/($lang)._main.posts.$post._index/components/work-generation-recipe-button.tsx
+msgid "構成が付いていない作品（生成情報が非公開の作品や、他のサービスで生成した作品）では、これまでどおりプロンプトやタグを読み込む「参照生成」になります。"
+msgstr "बिना कंपोज़िशन वाली कृतियों (ऐसी कृतियाँ जिनकी जनरेशन जानकारी निजी है या अन्य सेवाओं पर बनाई गई हैं) के लिए, पहले की तरह प्रॉम्प्ट और टैग लोड करने के लिए 'रेफरेंशियल जनरेशन' का उपयोग किया जाएगा।"
 
 #: app/components/pictor-run/pictor-run-overlay.tsx
 msgid "ここでやめてロビーへ"
@@ -19361,7 +19385,7 @@ msgstr "भुगतान आ गया! सबका शुक्रिया!
 msgid "今日はどんなお話を読みましょうか？"
 msgstr "आज हम कौन-सी कहानी पढ़ें?"
 
-#: app/routes/($lang)._main.posts.$post._index/components/work-article.tsx
+#: app/routes/($lang)._main.posts.$post._index/components/work-generation-recipe-button.tsx
 #: app/routes/($lang)._main.posts.$post.draft/components/draft-work-article.tsx
 msgid "参照生成する"
 msgstr "इस कृति के आधार पर जनरेट करें"
@@ -27664,6 +27688,10 @@ msgstr "सड़क"
 msgid "いいねをもらう"
 msgstr "लाइक पाएँ"
 
+#: app/routes/($lang)._main.posts.$post._index/components/work-generation-recipe-button.tsx
+msgid "「この構成で生成」について"
+msgstr "'इस कंपोज़िशन के साथ जनरेट करें' के बारे में"
+
 #: app/components/book-reader/book-reader.tsx
 #: app/routes/($lang).generation._index/components/config-view/generation-config-view.tsx
 #: app/routes/($lang).settings.discord/components/discord-link-page.tsx
@@ -32154,6 +32182,10 @@ msgstr "बैग लेकर घर जा रहे हैं"
 #: app/utils/leave-survey.ts
 msgid "次のイベント"
 msgstr "अगला इवेंट"
+
+#: app/routes/($lang)._main.posts.$post._index/components/work-generation-recipe-button.tsx
+msgid "この作品は、投稿者が Aipictors の生成履歴から投稿した作品です。そのとき生成した構成（モデル・プロンプト・ネガティブプロンプト・サイズ・Seed・サンプラーなどの設定）が保存されていて、同じ構成のまま生成画面を開けます。"
+msgstr "यह कृति क्रिएटर द्वारा उनके Aipictors जनरेशन इतिहास से पोस्ट की गई है। उस समय इस्तेमाल किया गया कंपोज़िशन (मॉडल, प्रॉम्प्ट, नेगेटिव प्रॉम्प्ट, साइज़, सीड, सैम्पलर सेटिंग्स आदि) सेव रहता है, जिससे आप उन्हीं सेटिंग्स के साथ जनरेशन स्क्रीन खोल सकते हैं।"
 
 #: app/utils/leave-survey.ts
 msgid "具体的に教えてください（足りない機能や、払える金額など）"

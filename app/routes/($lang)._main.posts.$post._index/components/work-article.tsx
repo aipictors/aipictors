@@ -261,16 +261,11 @@ export function WorkArticle(props: Props) {
             userName={props.work.user?.name}
           />
         )}
-        {/* どの作品でも参照生成できる（Aipictors 以外で生成した作品はプロンプトかタグを読み込む） */}
-        <Link to={`/generation?work=${props.work.id}`}>
-          <Button variant={"secondary"} className="w-full">
-            {tl`参照生成する`}
-          </Button>
-        </Link>
-        {/* 生成履歴から投稿した作品は、その構成（3D スタジオのシーンを含む）で開ける。生成情報を公開している作品だけ */}
-        {props.work.promptAccessType !== "PRIVATE" && (
-          <WorkGenerationRecipeButton workId={props.work.id} />
-        )}
+        {/* 参照生成。生成履歴から投稿した作品（生成情報が公開）は「この構成で生成」に置き換わる */}
+        <WorkGenerationRecipeButton
+          workId={props.work.id}
+          canUseRecipe={props.work.promptAccessType !== "PRIVATE"}
+        />
         <h1 className="break-words font-bold text-xl leading-snug tracking-tight md:text-2xl">
           {displayTitle}
         </h1>

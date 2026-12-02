@@ -5185,6 +5185,10 @@ msgstr "I miei eventi"
 msgid "解約を取り消しました。引き続きご利用いただけます。"
 msgstr "Annullamento revocato. Il tuo piano continua."
 
+#: app/routes/($lang)._main.posts.$post._index/components/work-generation-recipe-button.tsx
+msgid "画像が複数ある作品は、1枚目の画像の構成です。開いたあとは自由に変更してから生成できます。"
+msgstr "Per le opere con più immagini, viene utilizzata la composizione della prima. Dopo averla aperta, puoi modificarla liberamente prima della generazione."
+
 #: app/routes/($lang)._main.plus._index/components/plus-comparison-table.tsx
 msgid "1回の生成枚数"
 msgstr "Immagini per clic"
@@ -8362,6 +8366,10 @@ msgstr "Lieve"
 msgid "状態が変わりました。画面を更新してください"
 msgstr "Lo stato è cambiato. Ricarica la pagina"
 
+#: app/routes/($lang)._main.posts.$post._index/components/work-generation-recipe-button.tsx
+msgid "3Dスタジオで作った作品は、ポーズやカメラなどのシーンごとスタジオで開きます。"
+msgstr "Per le opere create nello studio 3D, verrà aperta la scena completa di pose e inquadratura."
+
 #: app/routes/($lang).generation._index/components/config-view/generation-config-noise.tsx
 msgid "明るめ"
 msgstr "Più chiaro"
@@ -8816,6 +8824,10 @@ msgstr "Nuova immagine"
 #: app/routes/($lang)._main.help._index/components/help-sections.ts
 msgid "たくさんの人に届きますように！"
 msgstr "Spero che raggiunga tante persone!"
+
+#: app/routes/($lang)._main.posts.$post._index/components/work-generation-recipe-button.tsx
+msgid "プロンプトだけ読み込む（これまでの参照生成）"
+msgstr "Carica solo il prompt (generazione referenziale come prima)"
 
 #: app/routes/($lang)._main.posts.$post._index/components/work-article-badges.tsx
 msgid "オリジナル（運営確認）"
@@ -10617,6 +10629,10 @@ msgstr "Le monete premium acquistate scadono 3 mesi dopo l'acquisto. Partono da 
 #: app/routes/($lang).generation._index/components/generation-tasks-delete-button.tsx
 msgid "削除対象の履歴を選択してください。"
 msgstr "Seleziona la cronologia da eliminare."
+
+#: app/routes/($lang)._main.posts.$post._index/components/work-generation-recipe-button.tsx
+msgid "この構成で生成"
+msgstr "Genera con questa composizione"
 
 #: app/config.ts
 msgctxt "meta"
@@ -13548,6 +13564,10 @@ msgstr "Altro"
 msgid "購入したプレミアムコインでの推しは、クリエイターの報酬（次の章）につながります。"
 msgstr "Il supporto con monete premium acquistate diventa ricompense per i creator (vedi la sezione successiva)."
 
+#: app/routes/($lang)._main.posts.$post._index/components/work-generation-recipe-button.tsx
+msgid "この構成で生成（3Dスタジオのシーンごと）"
+msgstr "Genera con questa composizione (inclusa la scena dello studio 3D)"
+
 #: app/components/model-library/model-library-usage-meter.tsx
 msgid "今月の上限に達しています。{resetText} に枠が戻るか、プランを変えると追加できます。登録したモデルは削除できません。"
 msgstr "Hai raggiunto il limite di questo mese. Potrai aggiungerne altri quando la quota si ripristinerà il {resetText}, oppure cambiando piano. I modelli registrati non possono essere eliminati."
@@ -14303,6 +14323,10 @@ msgstr "Prova a cambiare i filtri"
 #: app/routes/($lang)._main.guideline/components/guideline-article.tsx
 msgid "創作のヒント共有"
 msgstr "Condivisione di consigli creativi"
+
+#: app/routes/($lang)._main.posts.$post._index/components/work-generation-recipe-button.tsx
+msgid "構成が付いていない作品（生成情報が非公開の作品や、他のサービスで生成した作品）では、これまでどおりプロンプトやタグを読み込む「参照生成」になります。"
+msgstr "Per le opere prive di composizione (opere con informazioni di generazione private o create su altri servizi), verrà utilizzata la \"generazione referenziale\" per caricare prompt e tag, come in precedenza."
 
 #: app/components/pictor-run/pictor-run-overlay.tsx
 msgid "ここでやめてロビーへ"
@@ -19363,7 +19387,7 @@ msgstr "Pagamento ricevuto! Grazie a tutti!"
 msgid "今日はどんなお話を読みましょうか？"
 msgstr "Che tipo di storia leggiamo oggi?"
 
-#: app/routes/($lang)._main.posts.$post._index/components/work-article.tsx
+#: app/routes/($lang)._main.posts.$post._index/components/work-generation-recipe-button.tsx
 #: app/routes/($lang)._main.posts.$post.draft/components/draft-work-article.tsx
 msgid "参照生成する"
 msgstr "Genera da quest'opera"
@@ -27666,6 +27690,10 @@ msgstr "Strada"
 msgid "いいねをもらう"
 msgstr "Ricevi mi piace"
 
+#: app/routes/($lang)._main.posts.$post._index/components/work-generation-recipe-button.tsx
+msgid "「この構成で生成」について"
+msgstr "Informazioni su \"Genera con questa composizione\""
+
 #: app/components/book-reader/book-reader.tsx
 #: app/routes/($lang).generation._index/components/config-view/generation-config-view.tsx
 #: app/routes/($lang).settings.discord/components/discord-link-page.tsx
@@ -32156,6 +32184,10 @@ msgstr "Torna a casa con una borsa"
 #: app/utils/leave-survey.ts
 msgid "次のイベント"
 msgstr "Il prossimo evento"
+
+#: app/routes/($lang)._main.posts.$post._index/components/work-generation-recipe-button.tsx
+msgid "この作品は、投稿者が Aipictors の生成履歴から投稿した作品です。そのとき生成した構成（モデル・プロンプト・ネガティブプロンプト・サイズ・Seed・サンプラーなどの設定）が保存されていて、同じ構成のまま生成画面を開けます。"
+msgstr "Quest'opera è stata pubblicata dall'autore partendo dalla sua cronologia di generazione su Aipictors. La composizione utilizzata in quel momento (modello, prompt, prompt negativo, dimensioni, seed, impostazioni del campionatore, ecc.) è salvata, permettendoti di aprire la schermata di generazione con le stesse identiche impostazioni."
 
 #: app/utils/leave-survey.ts
 msgid "具体的に教えてください（足りない機能や、払える金額など）"

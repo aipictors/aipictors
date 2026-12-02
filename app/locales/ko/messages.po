@@ -5185,6 +5185,10 @@ msgstr "내 이벤트"
 msgid "解約を取り消しました。引き続きご利用いただけます。"
 msgstr "해지를 취소했어요. 플랜이 계속 유지돼요."
 
+#: app/routes/($lang)._main.posts.$post._index/components/work-generation-recipe-button.tsx
+msgid "画像が複数ある作品は、1枚目の画像の構成です。開いたあとは自由に変更してから生成できます。"
+msgstr "이미지가 여러 장인 작품은 첫 번째 이미지의 구성을 사용합니다. 화면을 연 후 자유롭게 변경하여 생성할 수 있습니다."
+
 #: app/routes/($lang)._main.plus._index/components/plus-comparison-table.tsx
 msgid "1回の生成枚数"
 msgstr "1회 생성 장수"
@@ -8361,6 +8365,10 @@ msgstr "미세 변경"
 msgid "状態が変わりました。画面を更新してください"
 msgstr "상태가 변경되었어요. 페이지를 새로고침해 주세요"
 
+#: app/routes/($lang)._main.posts.$post._index/components/work-generation-recipe-button.tsx
+msgid "3Dスタジオで作った作品は、ポーズやカメラなどのシーンごとスタジオで開きます。"
+msgstr "3D 스튜디오에서 만든 작품은 포즈나 카메라 등의 장면별로 스튜디오에서 엽니다."
+
 #: app/routes/($lang).generation._index/components/config-view/generation-config-noise.tsx
 msgid "明るめ"
 msgstr "밝게"
@@ -8815,6 +8823,10 @@ msgstr "이미지 게시"
 #: app/routes/($lang)._main.help._index/components/help-sections.ts
 msgid "たくさんの人に届きますように！"
 msgstr "많은 사람에게 닿기를!"
+
+#: app/routes/($lang)._main.posts.$post._index/components/work-generation-recipe-button.tsx
+msgid "プロンプトだけ読み込む（これまでの参照生成）"
+msgstr "프롬프트만 불러오기(기존 참조 생성)"
 
 #: app/routes/($lang)._main.posts.$post._index/components/work-article-badges.tsx
 msgid "オリジナル（運営確認）"
@@ -10616,6 +10628,10 @@ msgstr "구매한 프리미엄 코인은 구매일로부터 3개월 후 소멸�
 #: app/routes/($lang).generation._index/components/generation-tasks-delete-button.tsx
 msgid "削除対象の履歴を選択してください。"
 msgstr "삭제할 기록을 선택하세요."
+
+#: app/routes/($lang)._main.posts.$post._index/components/work-generation-recipe-button.tsx
+msgid "この構成で生成"
+msgstr "이 구성으로 생성"
 
 #: app/config.ts
 msgctxt "meta"
@@ -13547,6 +13563,10 @@ msgstr "상세"
 msgid "購入したプレミアムコインでの推しは、クリエイターの報酬（次の章）につながります。"
 msgstr "구매한 프리미엄 코인으로 받은 응원은 크리에이터 보상이 돼요 (다음 장 참고)."
 
+#: app/routes/($lang)._main.posts.$post._index/components/work-generation-recipe-button.tsx
+msgid "この構成で生成（3Dスタジオのシーンごと）"
+msgstr "이 구성으로 생성(3D 스튜디오 장면 포함)"
+
 #: app/components/model-library/model-library-usage-meter.tsx
 msgid "今月の上限に達しています。{resetText} に枠が戻るか、プランを変えると追加できます。登録したモデルは削除できません。"
 msgstr "이번 달 한도에 도달했어요. {resetText}에 한도가 다시 채워지거나 플랜을 변경하면 추가할 수 있어요. 등록한 모델은 삭제할 수 없어요."
@@ -14301,6 +14321,10 @@ msgstr "필터 조건을 바꿔 보세요"
 #: app/routes/($lang)._main.guideline/components/guideline-article.tsx
 msgid "創作のヒント共有"
 msgstr "창작 팁 공유"
+
+#: app/routes/($lang)._main.posts.$post._index/components/work-generation-recipe-button.tsx
+msgid "構成が付いていない作品（生成情報が非公開の作品や、他のサービスで生成した作品）では、これまでどおりプロンプトやタグを読み込む「参照生成」になります。"
+msgstr "구성이 포함되지 않은 작품(생성 정보가 비공개인 작품이나 다른 서비스에서 생성한 작품)은 기존과 같이 프롬프트와 태그를 불러오는 ‘참조 생성’이 됩니다."
 
 #: app/components/pictor-run/pictor-run-overlay.tsx
 msgid "ここでやめてロビーへ"
@@ -19361,7 +19385,7 @@ msgstr "입금됐다! 모두 고마워!"
 msgid "今日はどんなお話を読みましょうか？"
 msgstr "오늘은 어떤 이야기를 읽어 볼까요?"
 
-#: app/routes/($lang)._main.posts.$post._index/components/work-article.tsx
+#: app/routes/($lang)._main.posts.$post._index/components/work-generation-recipe-button.tsx
 #: app/routes/($lang)._main.posts.$post.draft/components/draft-work-article.tsx
 msgid "参照生成する"
 msgstr "이 작품을 참고해 생성"
@@ -27664,6 +27688,10 @@ msgstr "거리"
 msgid "いいねをもらう"
 msgstr "좋아요 받기"
 
+#: app/routes/($lang)._main.posts.$post._index/components/work-generation-recipe-button.tsx
+msgid "「この構成で生成」について"
+msgstr "‘이 구성으로 생성’에 대하여"
+
 #: app/components/book-reader/book-reader.tsx
 #: app/routes/($lang).generation._index/components/config-view/generation-config-view.tsx
 #: app/routes/($lang).settings.discord/components/discord-link-page.tsx
@@ -32154,6 +32182,10 @@ msgstr "가방을 들고 귀가하는"
 #: app/utils/leave-survey.ts
 msgid "次のイベント"
 msgstr "다음 이벤트"
+
+#: app/routes/($lang)._main.posts.$post._index/components/work-generation-recipe-button.tsx
+msgid "この作品は、投稿者が Aipictors の生成履歴から投稿した作品です。そのとき生成した構成（モデル・プロンプト・ネガティブプロンプト・サイズ・Seed・サンプラーなどの設定）が保存されていて、同じ構成のまま生成画面を開けます。"
+msgstr "이 작품은 게시자가 Aipictors의 생성 기록에서 게시한 작품입니다. 당시 생성한 구성(모델, 프롬프트, 네거티브 프롬프트, 크기, Seed, 샘플러 등의 설정)이 저장되어 있어, 같은 구성 그대로 생성 화면을 열 수 있습니다."
 
 #: app/utils/leave-survey.ts
 msgid "具体的に教えてください（足りない機能や、払える金額など）"

@@ -5185,6 +5185,10 @@ msgstr "Event saya"
 msgid "解約を取り消しました。引き続きご利用いただけます。"
 msgstr "Pembatalan ditarik. Paket Anda tetap berlanjut."
 
+#: app/routes/($lang)._main.posts.$post._index/components/work-generation-recipe-button.tsx
+msgid "画像が複数ある作品は、1枚目の画像の構成です。開いたあとは自由に変更してから生成できます。"
+msgstr "Untuk karya dengan beberapa gambar, ini menggunakan komposisi gambar pertama. Anda dapat mengubahnya secara bebas setelah membuka layar pembuatan."
+
 #: app/routes/($lang)._main.plus._index/components/plus-comparison-table.tsx
 msgid "1回の生成枚数"
 msgstr "Gambar per pembuatan"
@@ -8362,6 +8366,10 @@ msgstr "Ubah sedikit"
 msgid "状態が変わりました。画面を更新してください"
 msgstr "Status telah berubah. Harap muat ulang halaman"
 
+#: app/routes/($lang)._main.posts.$post._index/components/work-generation-recipe-button.tsx
+msgid "3Dスタジオで作った作品は、ポーズやカメラなどのシーンごとスタジオで開きます。"
+msgstr "Untuk karya yang dibuat di 3D Studio, adegan termasuk pose dan kamera akan dibuka di studio."
+
 #: app/routes/($lang).generation._index/components/config-view/generation-config-noise.tsx
 msgid "明るめ"
 msgstr "Lebih terang"
@@ -8816,6 +8824,10 @@ msgstr "Posting Gambar"
 #: app/routes/($lang)._main.help._index/components/help-sections.ts
 msgid "たくさんの人に届きますように！"
 msgstr "Semoga bisa dilihat oleh banyak orang!"
+
+#: app/routes/($lang)._main.posts.$post._index/components/work-generation-recipe-button.tsx
+msgid "プロンプトだけ読み込む（これまでの参照生成）"
+msgstr "Muat prompt saja (pembuatan referensial seperti sebelumnya)"
 
 #: app/routes/($lang)._main.posts.$post._index/components/work-article-badges.tsx
 msgid "オリジナル（運営確認）"
@@ -10617,6 +10629,10 @@ msgstr "Koin premium yang dibeli akan kedaluwarsa 3 bulan setelah tanggal pembel
 #: app/routes/($lang).generation._index/components/generation-tasks-delete-button.tsx
 msgid "削除対象の履歴を選択してください。"
 msgstr "Pilih riwayat yang ingin dihapus."
+
+#: app/routes/($lang)._main.posts.$post._index/components/work-generation-recipe-button.tsx
+msgid "この構成で生成"
+msgstr "Buat dengan komposisi ini"
 
 #: app/config.ts
 msgctxt "meta"
@@ -13548,6 +13564,10 @@ msgstr "Selengkapnya"
 msgid "購入したプレミアムコインでの推しは、クリエイターの報酬（次の章）につながります。"
 msgstr "Dukungan dengan koin premium yang dibeli akan menjadi hadiah kreator (lihat bab berikutnya)."
 
+#: app/routes/($lang)._main.posts.$post._index/components/work-generation-recipe-button.tsx
+msgid "この構成で生成（3Dスタジオのシーンごと）"
+msgstr "Buat dengan komposisi ini (termasuk adegan 3D Studio)"
+
 #: app/components/model-library/model-library-usage-meter.tsx
 msgid "今月の上限に達しています。{resetText} に枠が戻るか、プランを変えると追加できます。登録したモデルは削除できません。"
 msgstr "Batas bulan ini telah tercapai. Anda dapat menambahkannya saat kuota direset pada {resetText}, atau dengan mengubah paket Anda. Model yang terdaftar tidak dapat dihapus."
@@ -14303,6 +14323,10 @@ msgstr "Coba ubah ketentuan filter"
 #: app/routes/($lang)._main.guideline/components/guideline-article.tsx
 msgid "創作のヒント共有"
 msgstr "Berbagi tips kreatif"
+
+#: app/routes/($lang)._main.posts.$post._index/components/work-generation-recipe-button.tsx
+msgid "構成が付いていない作品（生成情報が非公開の作品や、他のサービスで生成した作品）では、これまでどおりプロンプトやタグを読み込む「参照生成」になります。"
+msgstr "Untuk karya tanpa komposisi (karya dengan info pembuatan tersembunyi atau karya dari layanan lain), ini akan menggunakan \"pembuatan referensial\" untuk memuat prompt dan tag seperti sebelumnya."
 
 #: app/components/pictor-run/pictor-run-overlay.tsx
 msgid "ここでやめてロビーへ"
@@ -19363,7 +19387,7 @@ msgstr "Telah dicairkan! Terima kasih, semuanya!"
 msgid "今日はどんなお話を読みましょうか？"
 msgstr "Cerita seperti apa yang akan kita baca hari ini?"
 
-#: app/routes/($lang)._main.posts.$post._index/components/work-article.tsx
+#: app/routes/($lang)._main.posts.$post._index/components/work-generation-recipe-button.tsx
 #: app/routes/($lang)._main.posts.$post.draft/components/draft-work-article.tsx
 msgid "参照生成する"
 msgstr "Buat dari karya ini"
@@ -27666,6 +27690,10 @@ msgstr "Jalan"
 msgid "いいねをもらう"
 msgstr "Mendapat suka"
 
+#: app/routes/($lang)._main.posts.$post._index/components/work-generation-recipe-button.tsx
+msgid "「この構成で生成」について"
+msgstr "Tentang \"Buat dengan komposisi ini\""
+
 #: app/components/book-reader/book-reader.tsx
 #: app/routes/($lang).generation._index/components/config-view/generation-config-view.tsx
 #: app/routes/($lang).settings.discord/components/discord-link-page.tsx
@@ -32156,6 +32184,10 @@ msgstr "Perjalanan pulang membawa tas"
 #: app/utils/leave-survey.ts
 msgid "次のイベント"
 msgstr "Event berikutnya"
+
+#: app/routes/($lang)._main.posts.$post._index/components/work-generation-recipe-button.tsx
+msgid "この作品は、投稿者が Aipictors の生成履歴から投稿した作品です。そのとき生成した構成（モデル・プロンプト・ネガティブプロンプト・サイズ・Seed・サンプラーなどの設定）が保存されていて、同じ構成のまま生成画面を開けます。"
+msgstr "Karya ini diposting oleh kreator dari riwayat pembuatan Aipictors mereka. Komposisi yang digunakan saat itu (pengaturan model, prompt, prompt negatif, ukuran, seed, sampler, dll.) telah disimpan, sehingga Anda dapat membuka layar pembuatan dengan pengaturan yang sama."
 
 #: app/utils/leave-survey.ts
 msgid "具体的に教えてください（足りない機能や、払える金額など）"
