@@ -36,6 +36,14 @@ import {
 } from "~/routes/($lang).generation_.studio/utils/studio-fidelity"
 import { GenerationSubmissionView } from "~/routes/($lang).generation._index/components/submission-view/generation-submit-view"
 import { useGenerationContext } from "~/routes/($lang).generation._index/hooks/use-generation-context"
+import {
+  clearPhotoComposite,
+  coverPhotoToSize,
+  photoCompositeDenoise,
+  photoCompositeFill,
+  renderSilhouetteMask,
+  setPhotoComposite,
+} from "~/routes/($lang).generation._index/utils/photo-composite"
 import { useUserModelSelection } from "~/routes/($lang).generation._index/hooks/use-user-model-selection"
 import { useGenerationFaceFix } from "~/routes/($lang).generation._index/hooks/use-generation-face-fix"
 import { parseGenerationSize } from "~/routes/($lang).generation._index/types/generation-size"
@@ -1749,7 +1757,32 @@ function StudioWorkspace() {
     }
     // 画像から生成（ライト以上）: 見本（3D + 描画）を元画像にする。描画が無いときは使わない
     let i2iImage = ""
-    if (drawMode === "img2img" || isLightI2i) {
+    if (
+      background?.kind === "background" &&
+      background.photoComposite === true &&
+      background.imageDataUrl
+    ) {
+      // 写真に合成: 背景の写真はそのまま残し、3D の人物の部分だけを描き直す（骨格・奥行きは人物だけ）
+      i2iImage = await coverPhotoToSize(
+        background.imageDataUrl,
+        outSize.width,
+        outSize.height,
+      )
+      const maskDataUrl = await renderSilhouetteMask(
+        engine.renderModelImage(outSize.width, outSize.height),
+        outSize.width,
+        outSize.height,
+      )
+      context.changeI2iImageBase64(i2iImage)
+      context.changeI2iDenoisingStrengthSize(photoCompositeDenoise)
+      setPhotoComposite({
+        enabled: true,
+        photoDataUrl: i2iImage,
+        maskDataUrl,
+        fill: photoCompositeFill,
+      })
+    } else if (drawMode === "img2img" || isLightI2i) {
+      clearPhotoComposite()
       i2iImage = await renderStudioComposite({
         engine,
         width: outSize.width,
@@ -1760,6 +1793,7 @@ function StudioWorkspace() {
       context.changeI2iImageBase64(i2iImage)
       context.changeI2iDenoisingStrengthSize(studioDrawDenoise[drawStrength])
     } else if (context.config.i2iImageBase64) {
+      clearPhotoComposite()
       context.changeI2iImageBase64("")
     }
     setScene3dRegions(promptResult.regions)

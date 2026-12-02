@@ -2,6 +2,7 @@ import { useLingui } from "@lingui/react/macro"
 import {
   ArrowUpIcon,
   BookTextIcon,
+  CameraIcon,
   CheckIcon,
   ImagePlusIcon,
   LanguagesIcon,
@@ -30,6 +31,11 @@ import {
   DropdownMenuTrigger,
 } from "~/components/ui/dropdown-menu"
 import { cn } from "~/lib/utils"
+import { PhotoCompositeDialog } from "~/routes/($lang).generation._index/components/photo-composite/photo-composite-dialog"
+import {
+  isPhotoCompositeActive,
+  usePhotoComposite,
+} from "~/routes/($lang).generation._index/utils/photo-composite"
 import { PromptKeywordsDialogButton } from "~/routes/($lang).generation._index/components/prompt-view/prompt-keywords-dialog-button"
 import {
   PromptTagTextarea,
@@ -117,6 +123,8 @@ export function GenerationPromptComposer({
         : coinSummary.totalBalance
 
   const i2iImage = context.config.i2iImageBase64
+  const photoComposite = usePhotoComposite()
+  const isPhotoComposite = isPhotoCompositeActive(photoComposite, i2iImage)
 
   const placeholder = isJapanesePrompt
     ? t`作りたいイラストを日本語で書いてください（例: 桜の下で笑う女の子、やわらかい光）`
@@ -261,6 +269,24 @@ export function GenerationPromptComposer({
           <LanguagesIcon className="size-4" />
           {t({ message: `日本語で生成`, context: "Japanese" })}
         </Button>
+
+        <PhotoCompositeDialog>
+          <Button
+            variant={"ghost"}
+            size={"sm"}
+            aria-pressed={isPhotoComposite}
+            title={t`実写の写真にイラストのキャラを置きます`}
+            className={cn(
+              "h-9 gap-1.5 rounded-full",
+              isPhotoComposite
+                ? "bg-fuchsia-500/10 text-fuchsia-600 hover:bg-fuchsia-500/15 dark:text-fuchsia-300"
+                : "text-muted-foreground",
+            )}
+          >
+            <CameraIcon className="size-4" />
+            {t`写真に合成`}
+          </Button>
+        </PhotoCompositeDialog>
 
         {!isJapanesePrompt && (
           <PromptKeywordsDialogButton type="prompt">

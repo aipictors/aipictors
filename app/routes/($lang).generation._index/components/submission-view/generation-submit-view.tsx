@@ -83,7 +83,6 @@ import { usePremiumCoinGenerationSetting } from "~/routes/($lang).settings/compo
 import {
   getPhotoComposite,
   isPhotoCompositeActive,
-  photoCompositeFill,
   photoCompositeSizeOf,
   renderPhotoCompositeMask,
 } from "~/routes/($lang).generation._index/utils/photo-composite"
@@ -631,7 +630,7 @@ export function GenerationSubmissionView(props: Props) {
                     ),
                   viewerToken,
                 )
-                return maskUrl === "" ? null : { maskUrl, fill: photoCompositeFill }
+                return maskUrl === "" ? null : { maskUrl, fill: composite.fill }
               })()
             : null
         if (generationType === "INPAINTING" && inpaintInput === null) {

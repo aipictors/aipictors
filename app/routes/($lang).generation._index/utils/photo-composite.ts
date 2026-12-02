@@ -100,6 +100,10 @@ export const renderPhotoCompositeMask = (
   ctx.fillStyle = "#000"
   ctx.fillRect(0, 0, width, height)
   ctx.fillStyle = "#fff"
+  // 縁をぼかして、写真との境目が見えないようにする（ぼかせないブラウザは、そのまま）
+  if ("filter" in ctx) {
+    ctx.filter = `blur(${Math.round(Math.max(width, height) / 100)}px)`
+  }
   const shape = toHumanMaskShape(width, height, placement)
   ctx.beginPath()
   shape.polygon.forEach(([x, y], i) => {
@@ -160,6 +164,8 @@ export type PhotoCompositeState = {
   presetId: string | null
   /** 3D の人物の輪郭など、人型の代わりに使うマスク（PNG の data URL）。無ければ null */
   maskDataUrl: string | null
+  /** 塗りの種類（"1" = もとの画像、"2" = ノイズ） */
+  fill: string
 }
 
 const initial: PhotoCompositeState = {
@@ -170,6 +176,7 @@ const initial: PhotoCompositeState = {
   materialId: null,
   presetId: null,
   maskDataUrl: null,
+  fill: photoCompositeFill,
 }
 
 let state = initial
@@ -200,3 +207,111 @@ export const isPhotoCompositeActive = (
   composite.enabled &&
   composite.photoDataUrl !== "" &&
   composite.photoDataUrl === i2iImageBase64
+
+/**
+ * 白黒（0 / 255）のマスクを radius ピクセルぶん広げる（縦横それぞれの最大値）。
+ * 3D の人物の輪郭より少し大きく描き直して、縁に元の写真が残らないようにする
+ */
+export const dilateMask = (
+  source: Uint8Array,
+  width: number,
+  height: number,
+  radius: number,
+) => {
+  if (radius <= 0) return source
+  const horizontal = new Uint8Array(source.length)
+  for (let y = 0; y < height; y++) {
+    const row = y * width
+    let last = -Infinity
+    // 右に向かって、直近の白い点からの距離を見る
+    const nearest = new Float64Array(width)
+    for (let x = 0; x < width; x++) {
+      if (source[row + x] > 127) last = x
+      nearest[x] = last
+    }
+    let next = Infinity
+    for (let x = width - 1; x >= 0; x--) {
+      if (source[row + x] > 127) next = x
+      const near = Math.min(x - nearest[x], next - x)
+      horizontal[row + x] = near <= radius ? 255 : 0
+    }
+  }
+  const result = new Uint8Array(source.length)
+  for (let x = 0; x < width; x++) {
+    const nearest = new Float64Array(height)
+    let last = -Infinity
+    for (let y = 0; y < height; y++) {
+      if (horizontal[y * width + x] > 127) last = y
+      nearest[y] = last
+    }
+    let next = Infinity
+    for (let y = height - 1; y >= 0; y--) {
+      if (horizontal[y * width + x] > 127) next = y
+      const near = Math.min(y - nearest[y], next - y)
+      result[y * width + x] = near <= radius ? 255 : 0
+    }
+  }
+  return result
+}
+
+/**
+ * 3D の人物だけの絵（地は透明の PNG）から、描き直す範囲のマスク（PNG の data URL）を作る。
+ * 輪郭を少し広げて、縁をぼかす
+ */
+export const renderSilhouetteMask = async (
+  modelDataUrl: string,
+  width: number,
+  height: number,
+) => {
+  const image = await loadImage(modelDataUrl)
+  const canvas = document.createElement("canvas")
+  canvas.width = width
+  canvas.height = height
+  const ctx = canvas.getContext("2d", { willReadFrequently: true })
+  if (!ctx) throw new Error("canvas unavailable")
+  ctx.drawImage(image, 0, 0, width, height)
+  const pixels = ctx.getImageData(0, 0, width, height).data
+  const alpha = new Uint8Array(width * height)
+  for (let i = 0; i < alpha.length; i++) {
+    alpha[i] = pixels[i * 4 + 3] > 24 ? 255 : 0
+  }
+  const grown = dilateMask(alpha, width, height, Math.round(Math.max(width, height) / 90))
+  const out = ctx.createImageData(width, height)
+  for (let i = 0; i < grown.length; i++) {
+    out.data[i * 4] = grown[i]
+    out.data[i * 4 + 1] = grown[i]
+    out.data[i * 4 + 2] = grown[i]
+    out.data[i * 4 + 3] = 255
+  }
+  ctx.putImageData(out, 0, 0)
+  // 縁をぼかす（ぼかせないブラウザは、そのまま）
+  if (!("filter" in ctx)) return canvas.toDataURL("image/png")
+  const blurred = document.createElement("canvas")
+  blurred.width = width
+  blurred.height = height
+  const blurCtx = blurred.getContext("2d")
+  if (!blurCtx) return canvas.toDataURL("image/png")
+  blurCtx.filter = `blur(${Math.round(Math.max(width, height) / 100)}px)`
+  blurCtx.drawImage(canvas, 0, 0)
+  return blurred.toDataURL("image/png")
+}
+
+/** 写真（URL か data URL）を、3D の枠の大きさにそろえる（はみ出しは中央で切る） */
+export const coverPhotoToSize = async (
+  src: string,
+  width: number,
+  height: number,
+) => {
+  const image = await loadImage(src)
+  const canvas = document.createElement("canvas")
+  canvas.width = width
+  canvas.height = height
+  const ctx = canvas.getContext("2d")
+  if (!ctx) throw new Error("canvas unavailable")
+  const scale = Math.max(width / image.naturalWidth, height / image.naturalHeight)
+  const dw = image.naturalWidth * scale
+  const dh = image.naturalHeight * scale
+  ctx.imageSmoothingQuality = "high"
+  ctx.drawImage(image, (width - dw) / 2, (height - dh) / 2, dw, dh)
+  return canvas.toDataURL("image/jpeg", 0.92)
+}

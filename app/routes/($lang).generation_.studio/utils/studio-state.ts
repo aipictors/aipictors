@@ -160,6 +160,8 @@ export type StudioBackgroundLayer = StudioLayerBase & {
   /** 背景の画像（小さくした data URL）。無ければ色だけ */
   imageDataUrl: string | null
   color: string
+  /** 背景の画像を実写の写真として、人物の部分だけを描き直して合成する（ライト以上の画像から生成） */
+  photoComposite?: boolean
 }
 
 /** 光源（見本の陰影・影と、生成の照明のプロンプトに効く） */

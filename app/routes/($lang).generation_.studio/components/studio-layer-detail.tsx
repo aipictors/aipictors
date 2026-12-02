@@ -11,6 +11,7 @@ import {
   Trash2Icon,
 } from "lucide-react"
 import { useRef } from "react"
+import { PhotoMaterialPicker } from "~/routes/($lang).generation._index/components/photo-composite/photo-material-picker"
 import { Input } from "~/components/ui/input"
 import { Slider } from "~/components/ui/slider"
 import { Switch } from "~/components/ui/switch"
@@ -793,8 +794,40 @@ export function StudioLayerDetail(props: Props) {
             />
           </Field>
           <Field
+            label={t`写真に合成`}
+            hint={
+              layer.photoComposite
+                ? t`生成すると、写真の上の 3D の人物の部分だけがイラストになります（写真はそのまま。ライト以上）。人物の骨格と奥行きだけを使い、写真の奥行きは使いません`
+                : t`オンにすると、背景の画像を実写の写真として残し、人物の部分だけをイラストで描きます`
+            }
+          >
+            <div className="flex items-center gap-2">
+              <Switch
+                checked={layer.photoComposite === true}
+                disabled={!layer.imageDataUrl}
+                onCheckedChange={(checked) =>
+                  changeBackground({ photoComposite: checked })
+                }
+                aria-label={t`写真に合成`}
+              />
+              <PhotoMaterialPicker
+                onPick={(imageDataUrl) =>
+                  changeBackground({ imageDataUrl, photoComposite: true })
+                }
+              >
+                <button
+                  type="button"
+                  className="flex h-9 flex-1 items-center justify-center gap-1 rounded-md border bg-background text-xs hover:bg-muted"
+                >
+                  <Camera className="size-3.5" />
+                  {t`素材の写真から選ぶ`}
+                </button>
+              </PhotoMaterialPicker>
+            </div>
+          </Field>
+          <Field
             label={t`背景の色`}
-            hint={t`背景の画像は 3D の画面の後ろに出すだけで、生成には今は使いません（場所はプロンプトで伝えます）`}
+            hint={t`背景の画像は 3D の画面の後ろに出します（写真に合成がオフのときは、場所はプロンプトで伝えます）`}
           >
             <input
               type="color"
