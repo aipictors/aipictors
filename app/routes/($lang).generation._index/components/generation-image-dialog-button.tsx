@@ -6,6 +6,7 @@ import {
   DialogTrigger,
 } from "~/components/ui/dialog"
 import { GenerationTaskContentImagePlaceHolder } from "~/routes/($lang).generation._index/components/generation-task-content-image-place-holder"
+import { cn } from "~/lib/utils"
 import { normalizeGenerativeFileUrl } from "~/utils/normalize-generative-file-url"
 
 type Props = {
@@ -15,6 +16,8 @@ type Props = {
   imageUrl: string
   thumbnailUrl: string
   userToken: string
+  /** 背景を透過した画像（市松模様の上に出す） */
+  isTransparentBackground?: boolean
 }
 
 /**
@@ -45,9 +48,10 @@ export function GenerationImageDialogButton(props: Props) {
           {/* 大きく出した画像を押したら閉じる（押しても何も起きず、生成ページのスマホで「反応しないクリック」が最も多かった） */}
           <DialogClose asChild>
             <img
-              className={
-                "m-auto h-[auto] max-h-[88vh] max-w-[88vw] cursor-zoom-out"
-              }
+              className={cn(
+                "m-auto h-[auto] max-h-[88vh] max-w-[88vw] cursor-zoom-out",
+                props.isTransparentBackground && "generation-checker",
+              )}
               alt={"-"}
               src={normalizedImageUrl}
               data-generative-raw={props.imageUrl}

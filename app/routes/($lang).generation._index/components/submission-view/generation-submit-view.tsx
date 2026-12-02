@@ -38,6 +38,7 @@ import {
 } from "~/routes/($lang).generation._index/hooks/use-generation-coin-summary"
 import { useGenerationContext } from "~/routes/($lang).generation._index/hooks/use-generation-context"
 import { useGenerationFaceFix } from "~/routes/($lang).generation._index/hooks/use-generation-face-fix"
+import { useGenerationTransparentBackground } from "~/routes/($lang).generation._index/hooks/use-generation-transparent-background"
 import { useGenerationNoise } from "~/routes/($lang).generation._index/hooks/use-generation-noise"
 import { toGenerationNoiseInput } from "~/routes/($lang).generation._index/utils/generation-noise"
 import { useGenerationNoticeConfirm } from "~/routes/($lang).generation._index/hooks/use-generation-notice-confirm"
@@ -107,6 +108,7 @@ export function GenerationSubmissionView(props: Props) {
   const [scheduler] = useGenerationScheduler()
 
   const [faceFix] = useGenerationFaceFix()
+  const [transparentBackground] = useGenerationTransparentBackground()
 
   const [noise] = useGenerationNoise()
 
@@ -808,6 +810,13 @@ export function GenerationSubmissionView(props: Props) {
       config: context.config,
       scheduler,
       faceFix: faceFix && context.config.modelType !== "GEMINI",
+      // 外のサービスのモデル（Gemini・FLUX）と、写真への合成（INPAINTING）では使わない
+      transparentBackground:
+        transparentBackground &&
+        inpaintInput === null &&
+        context.config.modelType !== "GEMINI" &&
+        context.config.modelType !== "FLUX" &&
+        context.config.modelType !== "SD5",
       noiseInput: toGenerationNoiseInput({
         preset: noise.preset,
         strength: noise.strength,

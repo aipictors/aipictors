@@ -1,3 +1,4 @@
+import { GenerationTransparencyFrame } from "~/routes/($lang).generation._index/components/generation-transparency-frame"
 import { markGenerationRequested } from "~/hooks/use-generation-done"
 import { toLocalizedErrorMessage } from "~/utils/localized-error-message"
 import { useLingui } from "@lingui/react/macro"
@@ -426,6 +427,10 @@ export function GenerationTaskEditableCard(props: Props) {
   }
 
   const originalImageUrl = props.task.imageUrl ?? ""
+  // 背景を透過して生成した画像か（履歴で市松模様の上に出す）
+  const isTransparentBackground =
+    "isTransparentBackground" in props.task &&
+    props.task.isTransparentBackground === true
   const originalThumbnailUrl = props.task.thumbnailUrl ?? ""
 
   const normalizedImageUrl = normalizeGenerativeFileUrl(originalImageUrl)
@@ -453,46 +458,52 @@ export function GenerationTaskEditableCard(props: Props) {
         {props.task.imageUrl !== "" &&
         props.task.thumbnailUrl !== "" &&
         props.task.thumbnailUrl !== null ? (
-          <img
-            // 縦長・横長でも切り取らず、正方形の枠の中に全体を収める
-            className={cn(
-              `generation-image-${props.taskNanoid}`,
-              "size-full object-contain",
-            )}
-            loading="lazy"
-            decoding="async"
-            src={
-              context.config.taskListThumbnailType === "light"
-                ? toResizedImageUrl(normalizedThumbnailUrl, 480)
-                : toResizedImageUrl(normalizedImageUrl, 640)
-            }
-            data-original={normalizedImageUrl}
-            data-original-raw={originalImageUrl}
-            data-completed-at={props.task.completedAt ?? undefined}
-            data-generation-parameters={toPngParametersText(props.task)}
-            data-generative-raw={
-              context.config.taskListThumbnailType === "light"
-                ? originalThumbnailUrl
-                : originalImageUrl
-            }
-            onError={(event) => {
-              const img = event.currentTarget
-              const raw = img.dataset.generativeRaw
-              if (!raw) return
-              if (img.dataset.generativeFallback === "true") {
-                return
+          <GenerationTransparencyFrame
+            enabled={isTransparentBackground}
+            width={props.task.width ?? 0}
+            height={props.task.height ?? 0}
+          >
+            <img
+              // 縦長・横長でも切り取らず、正方形の枠の中に全体を収める
+              className={cn(
+                `generation-image-${props.taskNanoid}`,
+                "size-full object-contain",
+              )}
+              loading="lazy"
+              decoding="async"
+              src={
+                context.config.taskListThumbnailType === "light"
+                  ? toResizedImageUrl(normalizedThumbnailUrl, 480)
+                  : toResizedImageUrl(normalizedImageUrl, 640)
               }
-              img.dataset.generativeFallback = "true"
-              img.src = raw
+              data-original={normalizedImageUrl}
+              data-original-raw={originalImageUrl}
+              data-completed-at={props.task.completedAt ?? undefined}
+              data-generation-parameters={toPngParametersText(props.task)}
+              data-generative-raw={
+                context.config.taskListThumbnailType === "light"
+                  ? originalThumbnailUrl
+                  : originalImageUrl
+              }
+              onError={(event) => {
+                const img = event.currentTarget
+                const raw = img.dataset.generativeRaw
+                if (!raw) return
+                if (img.dataset.generativeFallback === "true") {
+                  return
+                }
+                img.dataset.generativeFallback = "true"
+                img.src = raw
 
-              // If we fell back for display, also prefer raw for download.
-              const downloadRaw = img.dataset.originalRaw
-              if (downloadRaw) {
-                img.dataset.original = downloadRaw
-              }
-            }}
-            alt={"-"}
-          />
+                // If we fell back for display, also prefer raw for download.
+                const downloadRaw = img.dataset.originalRaw
+                if (downloadRaw) {
+                  img.dataset.original = downloadRaw
+                }
+              }}
+              alt={"-"}
+            />
+          </GenerationTransparencyFrame>
         ) : (
           <Skeleton className="size-full rounded-none" />
         )}
@@ -517,6 +528,7 @@ export function GenerationTaskEditableCard(props: Props) {
             setIsHovered={setIsHovered}
             imageUrl={originalImageUrl}
             thumbnailUrl={originalThumbnailUrl}
+            isTransparentBackground={isTransparentBackground}
           />
         )}
       {/* お気に入りボタン */}
@@ -601,6 +613,7 @@ export const EditableGenerationResultCardTaskFragment = graphql(
     status
     imageUrl
     thumbnailUrl
+    isTransparentBackground
     completedAt
     estimatedSeconds
     rating

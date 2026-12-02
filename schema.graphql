@@ -1403,6 +1403,9 @@ input CreateImageGenerationTaskInput {
   """プロンプト生成を有効にする"""
   isPromptGenerationEnabled: Boolean
 
+  """背景を透過する（生成したあとに前景を切り抜いて、背景が透明な PNG にする。BEN3）"""
+  isTransparentBackgroundEnabled: Boolean
+
   """モデル"""
   model: String!
 
@@ -1536,6 +1539,9 @@ input CreateReservedImageGenerationTaskInput {
   """顔の自動修正（生成した画像の顔を見つけて描き直す。ADetailer 相当）"""
   isFaceFixEnabled: Boolean
   isPromptGenerationEnabled: Boolean
+
+  """背景を透過する（生成したあとに前景を切り抜いて、背景が透明な PNG にする。BEN3）"""
+  isTransparentBackgroundEnabled: Boolean
   model: String!
   negativePrompt: String!
 
@@ -2933,6 +2939,9 @@ type ImageGenerationTaskNode implements Node {
   isProtected: Boolean
   model: ImageGeneratorNode!
   nanoid: String
+  """背景を透過して生成した画像（履歴で市松模様の背景に重ねて見せる）"""
+  isTransparentBackground: Boolean!
+
   negativePrompt: String!
   prompt: String!
   promptsText: String

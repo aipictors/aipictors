@@ -4263,6 +4263,10 @@ msgctxt "meta"
 msgid "期間・参加タグ・対象年齢を決めて、みんなが参加できるお題を立てられます。"
 msgstr "Bạn có thể tạo chủ đề cho mọi người tham gia bằng cách đặt thời gian, thẻ tham gia và độ tuổi phù hợp."
 
+#: app/routes/($lang).generation._index/components/config-view/generation-config-transparent-background.tsx
+msgid "背景を透過"
+msgstr "Nền trong suốt"
+
 #: app/components/album/public-album-list.tsx
 msgid "シリーズをお気に入り登録するにはログインが必要です。"
 msgstr "Bạn cần đăng nhập để thêm series vào danh sách yêu thích."
@@ -5967,6 +5971,10 @@ msgctxt "Already Added"
 msgid "追加済み"
 msgstr "Đã thêm"
 
+#: app/routes/($lang).generation._index/components/config-view/generation-config-transparent-background.tsx
+msgid "生成した画像から人物や物だけを切り抜いて、背景が透明な PNG にします。背景が抜けやすいよう「simple background, white background」を自動で足します。履歴では市松模様の上に表示されます。"
+msgstr "Cắt bỏ người hoặc vật thể khỏi hình ảnh đã tạo để tạo tệp PNG với nền trong suốt. Để hỗ trợ xóa nền, \"simple background, white background\" sẽ được tự động thêm vào prompt. Trong lịch sử của bạn, ảnh sẽ được hiển thị trên nền bàn cờ."
+
 #: app/routes/($lang).generation._index/utils/photo-composite-catalog.ts
 msgid "本を抱えている"
 msgstr "Đang ôm sách"
@@ -6088,6 +6096,7 @@ msgid "初月半額になるのはどんな人ですか？"
 msgstr "Ai được giảm nửa giá tháng đầu?"
 
 #: app/routes/($lang).generation._index/components/config-view/generation-config-face-fix.tsx
+#: app/routes/($lang).generation._index/components/config-view/generation-config-transparent-background.tsx
 msgid "コインは変わりません"
 msgstr "Số xu không đổi"
 
@@ -17596,6 +17605,10 @@ msgctxt "Latest"
 msgid "新着順"
 msgstr "Mới nhất"
 
+#: app/routes/($lang).generation._index/components/config-view/generation-config-transparent-background.tsx
+msgid "素材・スタンプ・立ち絵づくりに"
+msgstr "Dùng để tạo tài nguyên, sticker và ảnh nhân vật"
+
 #: app/routes/($lang)._main._index/components/home-tag-works-section.tsx
 msgid "今日のお題「{label}」"
 msgstr "Chủ đề hôm nay “{label}”"
@@ -18069,6 +18082,10 @@ msgstr "Loại độ tuổi đối tượng"
 #: app/routes/($lang).settings.points/utils/coin-ledger.ts
 msgid "推しの取り消しで返却"
 msgstr "Hoàn lại do hủy ủng hộ"
+
+#: app/routes/($lang).generation._index/components/config-view/generation-config-transparent-background.tsx
+msgid "オン: 背景が透明な PNG で保存します"
+msgstr "Bật: Lưu dưới dạng PNG nền trong suốt"
 
 #: app/routes/($lang)._main.new.settings._index/components/new-user-settings-form.tsx
 msgid "ばっちり！"
@@ -28120,6 +28137,7 @@ msgid "に同意したことになります。サイトの外でのやり取り�
 msgstr "Đồng nghĩa với việc bạn đã đồng ý. Không thể trao đổi hoặc thanh toán ngoài trang web."
 
 #: app/routes/($lang).generation._index/components/config-view/generation-config-face-fix.tsx
+#: app/routes/($lang).generation._index/components/config-view/generation-config-transparent-background.tsx
 msgid "少し時間がかかります"
 msgstr "Sẽ mất một chút thời gian"
 
@@ -35318,6 +35336,10 @@ msgstr "Không thể gửi bình luận và sticker vì bạn đang chặn ngư�
 msgctxt "Model List"
 msgid "モデル一覧"
 msgstr "Danh sách mô hình"
+
+#: app/routes/($lang).generation._index/components/config-view/generation-config-transparent-background.tsx
+msgid "切り抜きに BEN3（MIT）と DINOv3 を使っています"
+msgstr "Sử dụng BEN3 (MIT) và DINOv3 để xử lý cắt ảnh"
 
 #: app/utils/image-filter-utils.ts
 msgid "ディープエメラルド"

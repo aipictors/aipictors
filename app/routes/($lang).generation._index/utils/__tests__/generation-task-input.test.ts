@@ -183,3 +183,44 @@ describe("toFluxTaskInput", () => {
     })
   })
 })
+
+describe("背景の透過", () => {
+  const base = {
+    config,
+    scheduler: null,
+    modelName: "model.safetensors",
+    seed: 1,
+    controlNetImageUrl: null,
+  }
+
+  test("オンのときだけ送り、背景の補助をプロンプトに足す", () => {
+    const on = toImageGenerationTaskInput({
+      ...base,
+      prompt: "1girl",
+      imagesPerRequest: 1,
+      generationType: "TEXT_TO_IMAGE",
+      i2iFileUrl: "",
+      transparentBackground: true,
+    })
+    expect(on.isTransparentBackgroundEnabled).toBe(true)
+    expect(on.prompt).toBe("1girl, simple background, white background")
+
+    const off = toImageGenerationTaskInput({
+      ...base,
+      prompt: "1girl",
+      imagesPerRequest: 1,
+      generationType: "TEXT_TO_IMAGE",
+      i2iFileUrl: "",
+    })
+    expect("isTransparentBackgroundEnabled" in off).toBe(false)
+    expect(off.prompt).toBe("1girl")
+  })
+
+  test("予約生成でも同じ", () => {
+    const on = toReservedTaskInput({ ...base, transparentBackground: true })
+    expect(on.isTransparentBackgroundEnabled).toBe(true)
+    expect(on.prompt).toBe("prompt, simple background, white background")
+    const off = toReservedTaskInput(base)
+    expect("isTransparentBackgroundEnabled" in off).toBe(false)
+  })
+})

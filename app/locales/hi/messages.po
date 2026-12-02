@@ -4263,6 +4263,10 @@ msgctxt "meta"
 msgid "期間・参加タグ・対象年齢を決めて、みんなが参加できるお題を立てられます。"
 msgstr "अवधि, एंट्री टैग और रेटिंग सेट करके एक ऐसी थीम होस्ट करें जिसमें हर कोई हिस्सा ले सके।"
 
+#: app/routes/($lang).generation._index/components/config-view/generation-config-transparent-background.tsx
+msgid "背景を透過"
+msgstr "बैकग्राउंड पारदर्शी करें"
+
 #: app/components/album/public-album-list.tsx
 msgid "シリーズをお気に入り登録するにはログインが必要です。"
 msgstr "सीरीज़ को पसंदीदा में जोड़ने के लिए लॉग इन करना ज़रूरी है।"
@@ -5966,6 +5970,10 @@ msgctxt "Already Added"
 msgid "追加済み"
 msgstr "पहले से जोड़ा गया"
 
+#: app/routes/($lang).generation._index/components/config-view/generation-config-transparent-background.tsx
+msgid "生成した画像から人物や物だけを切り抜いて、背景が透明な PNG にします。背景が抜けやすいよう「simple background, white background」を自動で足します。履歴では市松模様の上に表示されます。"
+msgstr "जनरेट की गई इमेज से लोगों या चीज़ों को काटकर पारदर्शी बैकग्राउंड वाली PNG बनाएँ। बैकग्राउंड हटाने में मदद के लिए प्रॉम्प्ट में \"simple background, white background\" अपने आप जोड़ दिया जाएगा। हिस्ट्री में, यह चेकर्ड पैटर्न पर दिखाई देगा।"
+
 #: app/routes/($lang).generation._index/utils/photo-composite-catalog.ts
 msgid "本を抱えている"
 msgstr "किताब पकड़े हुए हैं"
@@ -6087,6 +6095,7 @@ msgid "初月半額になるのはどんな人ですか？"
 msgstr "पहले महीने आधी कीमत किसे मिलती है?"
 
 #: app/routes/($lang).generation._index/components/config-view/generation-config-face-fix.tsx
+#: app/routes/($lang).generation._index/components/config-view/generation-config-transparent-background.tsx
 msgid "コインは変わりません"
 msgstr "समान कॉइन लागत"
 
@@ -17594,6 +17603,10 @@ msgctxt "Latest"
 msgid "新着順"
 msgstr "सबसे नए"
 
+#: app/routes/($lang).generation._index/components/config-view/generation-config-transparent-background.tsx
+msgid "素材・スタンプ・立ち絵づくりに"
+msgstr "एसेट, स्टिकर और कैरेक्टर स्प्राइट्स बनाने के लिए"
+
 #: app/routes/($lang)._main._index/components/home-tag-works-section.tsx
 msgid "今日のお題「{label}」"
 msgstr "आज की थीम: {label}"
@@ -18067,6 +18080,10 @@ msgstr "लक्षित आयु श्रेणी"
 #: app/routes/($lang).settings.points/utils/coin-ledger.ts
 msgid "推しの取り消しで返却"
 msgstr "कैंसिल किए गए सपोर्ट का रिफ़ंड"
+
+#: app/routes/($lang).generation._index/components/config-view/generation-config-transparent-background.tsx
+msgid "オン: 背景が透明な PNG で保存します"
+msgstr "ऑन: पारदर्शी बैकग्राउंड वाली PNG के रूप में सेव करें"
 
 #: app/routes/($lang)._main.new.settings._index/components/new-user-settings-form.tsx
 msgid "ばっちり！"
@@ -28118,6 +28135,7 @@ msgid "に同意したことになります。サイトの外でのやり取り�
 msgstr ". साइट के बाहर संचार और भुगतान की अनुमति नहीं है।"
 
 #: app/routes/($lang).generation._index/components/config-view/generation-config-face-fix.tsx
+#: app/routes/($lang).generation._index/components/config-view/generation-config-transparent-background.tsx
 msgid "少し時間がかかります"
 msgstr "थोड़ा अधिक समय लगता है"
 
@@ -35316,6 +35334,10 @@ msgstr "यह यूज़र ब्लॉक है, इसलिए आप �
 msgctxt "Model List"
 msgid "モデル一覧"
 msgstr "मॉडल लिस्ट"
+
+#: app/routes/($lang).generation._index/components/config-view/generation-config-transparent-background.tsx
+msgid "切り抜きに BEN3（MIT）と DINOv3 を使っています"
+msgstr "कटआउट प्रोसेसिंग के लिए BEN3 (MIT) और DINOv3 का उपयोग करता है"
 
 #: app/utils/image-filter-utils.ts
 msgid "ディープエメラルド"

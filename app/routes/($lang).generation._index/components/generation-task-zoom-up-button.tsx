@@ -8,6 +8,7 @@ type Props = {
   imageUrl: string
   thumbnailUrl: string
   setIsHovered: (isHovered: boolean) => void
+  isTransparentBackground?: boolean
 }
 
 /**
@@ -21,6 +22,7 @@ export function GenerationTaskZoomUpButton(props: Props) {
       userToken={props.token}
       imageUrl={props.imageUrl}
       thumbnailUrl={props.thumbnailUrl}
+      isTransparentBackground={props.isTransparentBackground}
     >
       <div className="flex rounded-lg bg-white px-1 py-1 opacity-80">
         <div

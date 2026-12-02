@@ -49,6 +49,10 @@ type Props = {
    */
   faceFix?: boolean
   /**
+   * 背景の透過
+   */
+  transparentBackground?: boolean
+  /**
    * ノイズ法（toGenerationNoiseInput の結果。使わないときは空）
    */
   noiseInput?: { noisePreset?: string; noiseStrength?: number }
@@ -85,6 +89,7 @@ export const requestGenerationTasks = async (props: Props) => {
     config,
     scheduler,
     faceFix,
+    transparentBackground,
     noiseInput,
     inpaintInput,
     imagesPerRequest,
@@ -197,6 +202,7 @@ export const requestGenerationTasks = async (props: Props) => {
             controlNetImageUrl,
             secondControlNet,
             faceFix,
+            transparentBackground,
             noiseInput,
           }),
         },
@@ -271,6 +277,7 @@ export const requestGenerationTasks = async (props: Props) => {
           controlNetImageUrl,
           secondControlNet,
           faceFix,
+          transparentBackground,
           noiseInput:
             generationType === "TEXT_TO_IMAGE" ? noiseInput : undefined,
           regionalPromptsJson: findScene3dRegionsJson(promptsTexts[i] ?? ""),

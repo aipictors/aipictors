@@ -17,6 +17,7 @@ import { toGenerationModelType } from "~/lib/user-models/generation"
 import { GenerationConfigClipSkip } from "~/routes/($lang).generation._index/components/config-view/generation-config-clip-skip"
 import { GenerationConfigCount } from "~/routes/($lang).generation._index/components/config-view/generation-config-count"
 import { GenerationConfigFaceFix } from "~/routes/($lang).generation._index/components/config-view/generation-config-face-fix"
+import { GenerationConfigTransparentBackground } from "~/routes/($lang).generation._index/components/config-view/generation-config-transparent-background"
 import { GenerationConfigNoise } from "~/routes/($lang).generation._index/components/config-view/generation-config-noise"
 import { GenerationConfigMemoButton } from "~/routes/($lang).generation._index/components/config-view/generation-config-memo-button"
 import { GenerationConfigMemoSettingDialog } from "~/routes/($lang).generation._index/components/config-view/generation-config-memo-setting-dialog"
@@ -38,6 +39,7 @@ import { GenerationViewCard } from "~/routes/($lang).generation._index/component
 import { GenerationConfigContext } from "~/routes/($lang).generation._index/contexts/generation-config-context"
 import { useGenerationContext } from "~/routes/($lang).generation._index/hooks/use-generation-context"
 import { useGenerationFaceFix } from "~/routes/($lang).generation._index/hooks/use-generation-face-fix"
+import { useGenerationTransparentBackground } from "~/routes/($lang).generation._index/hooks/use-generation-transparent-background"
 import { useGenerationNoise } from "~/routes/($lang).generation._index/hooks/use-generation-noise"
 import { toDitCheckModelName } from "~/routes/($lang).generation._index/utils/dit-models"
 import { isGenerationNoiseSupportedModel } from "~/routes/($lang).generation._index/utils/generation-noise"
@@ -85,6 +87,8 @@ export function GenerationConfigView(props: Props) {
   const [scheduler, setScheduler] = useGenerationScheduler()
 
   const [faceFix, setFaceFix] = useGenerationFaceFix()
+  const [transparentBackground, setTransparentBackground] =
+    useGenerationTransparentBackground()
 
   const [noise, setNoise] = useGenerationNoise()
 
@@ -274,6 +278,10 @@ export function GenerationConfigView(props: Props) {
     <>
       {renderNoiseCard()}
       <GenerationConfigFaceFix value={faceFix} onChange={setFaceFix} />
+      <GenerationConfigTransparentBackground
+        value={transparentBackground}
+        onChange={setTransparentBackground}
+      />
     </>
   ) : null
 
@@ -401,6 +409,13 @@ export function GenerationConfigView(props: Props) {
             <GenerationConfigFaceFix
               value={faceFix}
               onChange={setFaceFix}
+              isMobileCard
+            />
+          )}
+          {canUseFaceFix && (
+            <GenerationConfigTransparentBackground
+              value={transparentBackground}
+              onChange={setTransparentBackground}
               isMobileCard
             />
           )}

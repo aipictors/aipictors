@@ -98,6 +98,26 @@
 }
 
 @layer components {
+  /* 背景を透過した生成画像の下に敷く市松模様（透明な所が分かるように） */
+  .generation-checker {
+    background-color: #fff;
+    background-image: conic-gradient(
+      #d4d4da 25%,
+      transparent 0 50%,
+      #d4d4da 0 75%,
+      transparent 0
+    );
+    background-size: 16px 16px;
+  }
+  .dark .generation-checker {
+    background-color: #2b2b30;
+    background-image: conic-gradient(
+      #3d3d44 25%,
+      transparent 0 50%,
+      #3d3d44 0 75%,
+      transparent 0
+    );
+  }
   .safari-work-grid {
     /* 作品グリッド専用のSafari修正 */
     -webkit-transform: translate3d(0, 0, 0);

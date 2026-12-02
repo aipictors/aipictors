@@ -1,3 +1,4 @@
+import { GenerationTransparencyFrame } from "~/routes/($lang).generation._index/components/generation-transparency-frame"
 import { useLingui } from "@lingui/react/macro"
 import { type FragmentOf, graphql } from "gql.tada"
 import {
@@ -79,6 +80,10 @@ export function GenerationTaskSheetViewContent(props: Props) {
   const { t } = useLingui()
 
   const originalImageUrl = props.task.imageUrl ?? ""
+  // 背景を透過して生成した画像か（履歴で市松模様の上に出す）
+  const isTransparentBackground =
+    "isTransparentBackground" in props.task &&
+    props.task.isTransparentBackground === true
   const originalThumbnailUrl = props.task.thumbnailUrl ?? ""
 
   const normalizedImageUrl = originalImageUrl
@@ -202,47 +207,56 @@ export function GenerationTaskSheetViewContent(props: Props) {
                         userToken={userToken}
                         imageUrl={originalImageUrl}
                         thumbnailUrl={originalThumbnailUrl}
+                        isTransparentBackground={
+                          isTransparentBackground
+                        }
                       >
-                        <img
-                          className={"h-full w-full object-contain"}
-                          src={
-                            context.config.taskListThumbnailType === "light"
-                              ? normalizedThumbnailUrl
-                              : normalizedImageUrl
-                          }
-                          data-generative-raw={
-                            context.config.taskListThumbnailType === "light"
-                              ? originalThumbnailUrl
-                              : originalImageUrl
-                          }
-                          onError={(event) => {
-                            const img = event.currentTarget
-                            const raw = img.dataset.generativeRaw
-                            if (!raw) return
-                            if (img.dataset.generativeFallback === "true") {
-                              return
+                        <GenerationTransparencyFrame
+                          enabled={isTransparentBackground}
+                          width={props.task.width ?? 0}
+                          height={props.task.height ?? 0}
+                        >
+                          <img
+                            className={"h-full w-full object-contain"}
+                            src={
+                              context.config.taskListThumbnailType === "light"
+                                ? normalizedThumbnailUrl
+                                : normalizedImageUrl
                             }
-                            img.dataset.generativeFallback = "true"
-                            img.src = raw
-
-                            // Download should also use the fallback URL.
-                            const downloadTarget =
-                              document.querySelector<HTMLImageElement>(
-                                `.generation-image-${props.task.id}`,
-                              )
-                            if (downloadTarget) {
-                              downloadTarget.dataset.generativeFallback = "true"
-                              const downloadRaw =
-                                downloadTarget.dataset.originalRaw ??
-                                originalImageUrl
-                              if (downloadRaw) {
-                                downloadTarget.dataset.original = downloadRaw
-                                downloadTarget.src = downloadRaw
+                            data-generative-raw={
+                              context.config.taskListThumbnailType === "light"
+                                ? originalThumbnailUrl
+                                : originalImageUrl
+                            }
+                            onError={(event) => {
+                              const img = event.currentTarget
+                              const raw = img.dataset.generativeRaw
+                              if (!raw) return
+                              if (img.dataset.generativeFallback === "true") {
+                                return
                               }
-                            }
-                          }}
-                          alt={"-"}
-                        />
+                              img.dataset.generativeFallback = "true"
+                              img.src = raw
+
+                              // Download should also use the fallback URL.
+                              const downloadTarget =
+                                document.querySelector<HTMLImageElement>(
+                                  `.generation-image-${props.task.id}`,
+                                )
+                              if (downloadTarget) {
+                                downloadTarget.dataset.generativeFallback = "true"
+                                const downloadRaw =
+                                  downloadTarget.dataset.originalRaw ??
+                                  originalImageUrl
+                                if (downloadRaw) {
+                                  downloadTarget.dataset.original = downloadRaw
+                                  downloadTarget.src = downloadRaw
+                                }
+                              }
+                            }}
+                            alt={"-"}
+                          />
+                        </GenerationTransparencyFrame>
                       </GenerationImageDialogButton>
                     ) : null}
                   </Suspense>
@@ -600,6 +614,7 @@ export const GenerationImageResultSheetContentFragment = graphql(
     promptsText
     negativePrompt
     upscaleSize
+    isTransparentBackground
     seed
     steps
     scale

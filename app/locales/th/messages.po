@@ -4263,6 +4263,10 @@ msgctxt "meta"
 msgid "期間・参加タグ・対象年齢を決めて、みんなが参加できるお題を立てられます。"
 msgstr "สามารถตั้งหัวข้อให้ทุกคนเข้าร่วมได้ โดยกำหนดระยะเวลา แท็กที่ใช้ และการจัดเรตอายุ"
 
+#: app/routes/($lang).generation._index/components/config-view/generation-config-transparent-background.tsx
+msgid "背景を透過"
+msgstr "พื้นหลังโปร่งใส"
+
 #: app/components/album/public-album-list.tsx
 msgid "シリーズをお気に入り登録するにはログインが必要です。"
 msgstr "ต้องเข้าสู่ระบบเพื่อเพิ่มซีรีส์ในรายการโปรด"
@@ -5967,6 +5971,10 @@ msgctxt "Already Added"
 msgid "追加済み"
 msgstr "เพิ่มแล้ว"
 
+#: app/routes/($lang).generation._index/components/config-view/generation-config-transparent-background.tsx
+msgid "生成した画像から人物や物だけを切り抜いて、背景が透明な PNG にします。背景が抜けやすいよう「simple background, white background」を自動で足します。履歴では市松模様の上に表示されます。"
+msgstr "ตัดแยกบุคคลหรือวัตถุออกจากรูปภาพที่สร้าง เพื่อทำเป็นไฟล์ PNG พื้นหลังโปร่งใส ระบบจะเพิ่ม \"simple background, white background\" เข้าไปในพรอมต์โดยอัตโนมัติเพื่อให้ตัดพื้นหลังได้ง่ายขึ้น ในประวัติจะแสดงผลบนพื้นหลังลายตารางหมากรุก"
+
 #: app/routes/($lang).generation._index/utils/photo-composite-catalog.ts
 msgid "本を抱えている"
 msgstr "ถือตะกร้าปิกนิก"
@@ -6088,6 +6096,7 @@ msgid "初月半額になるのはどんな人ですか？"
 msgstr "ใครบ้างที่ได้ลดราคาครึ่งหนึ่งในเดือนแรก?"
 
 #: app/routes/($lang).generation._index/components/config-view/generation-config-face-fix.tsx
+#: app/routes/($lang).generation._index/components/config-view/generation-config-transparent-background.tsx
 msgid "コインは変わりません"
 msgstr "ใช้เหรียญเท่าเดิม"
 
@@ -17596,6 +17605,10 @@ msgctxt "Latest"
 msgid "新着順"
 msgstr "ล่าสุด"
 
+#: app/routes/($lang).generation._index/components/config-view/generation-config-transparent-background.tsx
+msgid "素材・スタンプ・立ち絵づくりに"
+msgstr "สำหรับสร้างสื่อ สติกเกอร์ และภาพตัวละคร"
+
 #: app/routes/($lang)._main._index/components/home-tag-works-section.tsx
 msgid "今日のお題「{label}」"
 msgstr "หัวข้อประจำวัน “{label}”"
@@ -18069,6 +18082,10 @@ msgstr "หมวดหมู่อายุที่เหมาะสม"
 #: app/routes/($lang).settings.points/utils/coin-ledger.ts
 msgid "推しの取り消しで返却"
 msgstr "คืนเงินจากการยกเลิกการสนับสนุน"
+
+#: app/routes/($lang).generation._index/components/config-view/generation-config-transparent-background.tsx
+msgid "オン: 背景が透明な PNG で保存します"
+msgstr "เปิด: บันทึกเป็นไฟล์ PNG แบบพื้นหลังโปร่งใส"
 
 #: app/routes/($lang)._main.new.settings._index/components/new-user-settings-form.tsx
 msgid "ばっちり！"
@@ -28120,6 +28137,7 @@ msgid "に同意したことになります。サイトの外でのやり取り�
 msgstr "เป็นการยอมรับข้อตกลงแล้ว ไม่สามารถสื่อสารและชำระเงินนอกเว็บไซต์ได้"
 
 #: app/routes/($lang).generation._index/components/config-view/generation-config-face-fix.tsx
+#: app/routes/($lang).generation._index/components/config-view/generation-config-transparent-background.tsx
 msgid "少し時間がかかります"
 msgstr "ใช้เวลาสักครู่"
 
@@ -35318,6 +35336,10 @@ msgstr "ไม่สามารถส่งความคิดเห็นแ
 msgctxt "Model List"
 msgid "モデル一覧"
 msgstr "รายการโมเดล"
+
+#: app/routes/($lang).generation._index/components/config-view/generation-config-transparent-background.tsx
+msgid "切り抜きに BEN3（MIT）と DINOv3 を使っています"
+msgstr "ใช้ BEN3 (MIT) และ DINOv3 ในการตัดแยกภาพ"
 
 #: app/utils/image-filter-utils.ts
 msgid "ディープエメラルド"

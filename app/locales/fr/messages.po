@@ -4263,6 +4263,10 @@ msgctxt "meta"
 msgid "期間・参加タグ・対象年齢を決めて、みんなが参加できるお題を立てられます。"
 msgstr "Définissez une période, un tag de participation et une catégorie d'âge pour lancer un thème auquel tout le monde peut participer."
 
+#: app/routes/($lang).generation._index/components/config-view/generation-config-transparent-background.tsx
+msgid "背景を透過"
+msgstr "Arrière-plan transparent"
+
 #: app/components/album/public-album-list.tsx
 msgid "シリーズをお気に入り登録するにはログインが必要です。"
 msgstr "Vous devez vous connecter pour ajouter une série aux favoris."
@@ -5967,6 +5971,10 @@ msgctxt "Already Added"
 msgid "追加済み"
 msgstr "Déjà ajouté"
 
+#: app/routes/($lang).generation._index/components/config-view/generation-config-transparent-background.tsx
+msgid "生成した画像から人物や物だけを切り抜いて、背景が透明な PNG にします。背景が抜けやすいよう「simple background, white background」を自動で足します。履歴では市松模様の上に表示されます。"
+msgstr "Détoure les personnages ou les objets de l'image générée pour créer un PNG avec un arrière-plan transparent. Pour faciliter le détourage, les termes « simple background, white background » seront automatiquement ajoutés au prompt. Dans l'historique, le résultat s'affiche sur un motif en damier."
+
 #: app/routes/($lang).generation._index/utils/photo-composite-catalog.ts
 msgid "本を抱えている"
 msgstr "Tenir un livre"
@@ -6088,6 +6096,7 @@ msgid "初月半額になるのはどんな人ですか？"
 msgstr "Qui bénéficie du premier mois à moitié prix ?"
 
 #: app/routes/($lang).generation._index/components/config-view/generation-config-face-fix.tsx
+#: app/routes/($lang).generation._index/components/config-view/generation-config-transparent-background.tsx
 msgid "コインは変わりません"
 msgstr "Même coût en pièces"
 
@@ -17596,6 +17605,10 @@ msgctxt "Latest"
 msgid "新着順"
 msgstr "Plus récents"
 
+#: app/routes/($lang).generation._index/components/config-view/generation-config-transparent-background.tsx
+msgid "素材・スタンプ・立ち絵づくりに"
+msgstr "Pour créer des ressources, des stickers et des sprites de personnages"
+
 #: app/routes/($lang)._main._index/components/home-tag-works-section.tsx
 msgid "今日のお題「{label}」"
 msgstr "Thème du jour : {label}"
@@ -18069,6 +18082,10 @@ msgstr "Catégorie d'âge cible"
 #: app/routes/($lang).settings.points/utils/coin-ledger.ts
 msgid "推しの取り消しで返却"
 msgstr "Remboursement pour annulation de soutien"
+
+#: app/routes/($lang).generation._index/components/config-view/generation-config-transparent-background.tsx
+msgid "オン: 背景が透明な PNG で保存します"
+msgstr "Activé : enregistrer en tant que PNG avec un arrière-plan transparent"
 
 #: app/routes/($lang)._main.new.settings._index/components/new-user-settings-form.tsx
 msgid "ばっちり！"
@@ -28120,6 +28137,7 @@ msgid "に同意したことになります。サイトの外でのやり取り�
 msgstr "vaut acceptation. Les échanges et paiements hors du site sont interdits."
 
 #: app/routes/($lang).generation._index/components/config-view/generation-config-face-fix.tsx
+#: app/routes/($lang).generation._index/components/config-view/generation-config-transparent-background.tsx
 msgid "少し時間がかかります"
 msgstr "Prend un peu plus de temps"
 
@@ -35318,6 +35336,10 @@ msgstr "Vous ne pouvez pas envoyer de commentaires ni de stickers car cet utilis
 msgctxt "Model List"
 msgid "モデル一覧"
 msgstr "Liste des modèles"
+
+#: app/routes/($lang).generation._index/components/config-view/generation-config-transparent-background.tsx
+msgid "切り抜きに BEN3（MIT）と DINOv3 を使っています"
+msgstr "Utilise BEN3 (MIT) et DINOv3 pour le détourage"
 
 #: app/utils/image-filter-utils.ts
 msgid "ディープエメラルド"

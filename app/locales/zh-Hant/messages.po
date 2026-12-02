@@ -4263,6 +4263,10 @@ msgctxt "meta"
 msgid "期間・参加タグ・対象年齢を決めて、みんなが参加できるお題を立てられます。"
 msgstr "設定期間、參加標籤與對象年齡，建立讓大家都能參與的主題。"
 
+#: app/routes/($lang).generation._index/components/config-view/generation-config-transparent-background.tsx
+msgid "背景を透過"
+msgstr "背景去背"
+
 #: app/components/album/public-album-list.tsx
 msgid "シリーズをお気に入り登録するにはログインが必要です。"
 msgstr "需要登入才能將系列加入最愛。"
@@ -5966,6 +5970,10 @@ msgctxt "Already Added"
 msgid "追加済み"
 msgstr "已新增"
 
+#: app/routes/($lang).generation._index/components/config-view/generation-config-transparent-background.tsx
+msgid "生成した画像から人物や物だけを切り抜いて、背景が透明な PNG にします。背景が抜けやすいよう「simple background, white background」を自動で足します。履歴では市松模様の上に表示されます。"
+msgstr "從生成的圖片中將人物或物品單獨裁切出來，製作成背景透明的 PNG 檔。為了讓背景更容易去除，系統會自動加入「simple background, white background」提示詞。在歷史紀錄中，會以棋盤格樣式顯示。"
+
 #: app/routes/($lang).generation._index/utils/photo-composite-catalog.ts
 msgid "本を抱えている"
 msgstr "抱著書"
@@ -6087,6 +6095,7 @@ msgid "初月半額になるのはどんな人ですか？"
 msgstr "哪些人可以享有首月半價？"
 
 #: app/routes/($lang).generation._index/components/config-view/generation-config-face-fix.tsx
+#: app/routes/($lang).generation._index/components/config-view/generation-config-transparent-background.tsx
 msgid "コインは変わりません"
 msgstr "金幣數不變"
 
@@ -17594,6 +17603,10 @@ msgctxt "Latest"
 msgid "新着順"
 msgstr "最新"
 
+#: app/routes/($lang).generation._index/components/config-view/generation-config-transparent-background.tsx
+msgid "素材・スタンプ・立ち絵づくりに"
+msgstr "適合製作素材、貼圖及立繪"
+
 #: app/routes/($lang)._main._index/components/home-tag-works-section.tsx
 msgid "今日のお題「{label}」"
 msgstr "今日主題：{label}"
@@ -18067,6 +18080,10 @@ msgstr "適用年齡分級"
 #: app/routes/($lang).settings.points/utils/coin-ledger.ts
 msgid "推しの取り消しで返却"
 msgstr "取消應援退還"
+
+#: app/routes/($lang).generation._index/components/config-view/generation-config-transparent-background.tsx
+msgid "オン: 背景が透明な PNG で保存します"
+msgstr "開啟：以背景透明的 PNG 格式儲存"
 
 #: app/routes/($lang)._main.new.settings._index/components/new-user-settings-form.tsx
 msgid "ばっちり！"
@@ -28118,6 +28135,7 @@ msgid "に同意したことになります。サイトの外でのやり取り�
 msgstr "。不得在網站外進行聯絡或付款。"
 
 #: app/routes/($lang).generation._index/components/config-view/generation-config-face-fix.tsx
+#: app/routes/($lang).generation._index/components/config-view/generation-config-transparent-background.tsx
 msgid "少し時間がかかります"
 msgstr "需要多花一點時間"
 
@@ -35316,6 +35334,10 @@ msgstr "你已封鎖此使用者，因此無法傳送留言和貼圖。"
 msgctxt "Model List"
 msgid "モデル一覧"
 msgstr "模型列表"
+
+#: app/routes/($lang).generation._index/components/config-view/generation-config-transparent-background.tsx
+msgid "切り抜きに BEN3（MIT）と DINOv3 を使っています"
+msgstr "裁切使用 BEN3 (MIT) 及 DINOv3 技術"
 
 #: app/utils/image-filter-utils.ts
 msgid "ディープエメラルド"

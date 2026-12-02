@@ -1,3 +1,4 @@
+import { withTransparentBackgroundPrompt } from "~/routes/($lang).generation._index/utils/transparent-background-prompt"
 import { config as appConfig } from "~/config"
 import type { PhotoInpaintOptions } from "~/routes/($lang).generation._index/utils/photo-composite"
 import type { IntrospectionEnum } from "~/lib/introspection-enum"
@@ -75,6 +76,8 @@ export const toReservedTaskInput = (props: {
   controlNetImageUrl: string | null
   secondControlNet?: SecondControlNetInput | null
   faceFix?: boolean
+  /** 背景の透過（オンのとき、背景が抜けやすいプロンプトを足して transparent を送る） */
+  transparentBackground?: boolean
   /** ノイズ法（使わないときは空） */
   noiseInput?: { noisePreset?: string; noiseStrength?: number }
 }) => {
@@ -84,11 +87,17 @@ export const toReservedTaskInput = (props: {
     count: 1,
     // 古いサーバーが知らない項目で失敗しないよう、オンのときだけ送る
     ...(props.faceFix ? { isFaceFixEnabled: true } : {}),
+    ...(props.transparentBackground
+      ? { isTransparentBackgroundEnabled: true }
+      : {}),
     ...props.noiseInput,
     ...toSecondControlNetFields(props.secondControlNet),
     model: props.modelName,
     vae: config.vae ?? "",
-    prompt: config.promptText,
+    prompt: withTransparentBackgroundPrompt(
+      config.promptText,
+      props.transparentBackground,
+    ),
     isPromptGenerationEnabled: config.languageUsedForPrompt === "jp",
     negativePrompt: config.negativePromptText,
     seed: props.seed,
@@ -178,6 +187,8 @@ export const toImageGenerationTaskInput = (props: {
   controlNetImageUrl: string | null
   secondControlNet?: SecondControlNetInput | null
   faceFix?: boolean
+  /** 背景の透過（オンのとき、背景が抜けやすいプロンプトを足して transparent を送る） */
+  transparentBackground?: boolean
   /** ノイズ法（使わないときは空。TEXT_TO_IMAGE のときだけ） */
   noiseInput?: { noisePreset?: string; noiseStrength?: number }
   /** 3D の人形ごとのキャラを描く範囲（JSON）。無ければ null */
@@ -212,11 +223,17 @@ export const toImageGenerationTaskInput = (props: {
     // 1 回で作る枚数（サーバー側で上限に収める）
     count: props.imagesPerRequest,
     ...(props.faceFix ? { isFaceFixEnabled: true } : {}),
+    ...(props.transparentBackground
+      ? { isTransparentBackgroundEnabled: true }
+      : {}),
     ...props.noiseInput,
     ...toSecondControlNetFields(props.secondControlNet),
     model: props.modelName,
     vae: config.vae ?? "",
-    prompt: props.prompt,
+    prompt: withTransparentBackgroundPrompt(
+      props.prompt,
+      props.transparentBackground,
+    ),
     isPromptGenerationEnabled: config.languageUsedForPrompt === "jp",
     negativePrompt: config.negativePromptText,
     seed: props.seed,
