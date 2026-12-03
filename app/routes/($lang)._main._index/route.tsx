@@ -19,6 +19,7 @@ import {
 import { HomeGuestHero } from "~/routes/($lang)._main._index/components/home-guest-hero"
 import { HomeImportantReleaseBanner } from "~/routes/($lang)._main._index/components/home-important-release-banner"
 import { HomeNewTabContent } from "~/routes/($lang)._main._index/components/home-new-tab-content"
+import { DailyPostBonusCard } from "~/components/daily-post-bonus/daily-post-bonus-card"
 import { HomeNewcomerReactionsCard } from "~/routes/($lang)._main._index/components/home-newcomer-reactions-card"
 import { HomeRankingTabContent } from "~/routes/($lang)._main._index/components/home-ranking-tab-content"
 import { HomeRecommendedTabContent } from "~/routes/($lang)._main._index/components/home-recommended-tab-content"
@@ -95,6 +96,7 @@ export function HomeIndexPage(props: HomeIndexPageProps = {}) {
       {data.importantRelease && (
         <HomeImportantReleaseBanner release={data.importantRelease} />
       )}
+      {isLoggedIn && <DailyPostBonusCard />}
       {isLoggedIn && <HomeNewcomerReactionsCard />}
 
       <Tabs

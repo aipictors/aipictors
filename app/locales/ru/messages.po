@@ -795,6 +795,10 @@ msgstr "Точная передача света"
 msgid "交換 pt {GACHA_EXCHANGE_POINTS} で交換（いま {0}）"
 msgstr "Обменять за {GACHA_EXCHANGE_POINTS} очков обмена (сейчас {0})"
 
+#: app/components/daily-post-bonus/daily-post-bonus-card.tsx
+msgid "今日の投稿ボーナス: 確認中"
+msgstr "Бонус за публикацию сегодня: проверяется"
+
 #: app/routes/($lang)._main.tags._index/components/tags-index-view.tsx
 msgid "作品に付けられたタグから、好きなジャンル・キャラクター・雰囲気のAIイラストを探せます。タグ名を入れるとそのタグの作品一覧を開きます。"
 msgstr "Вы можете искать ИИ-иллюстрации по жанру, персонажу или атмосфере с помощью тегов, добавленных к работам. Введите название тега, чтобы открыть список работ с ним."
@@ -8109,6 +8113,10 @@ msgstr "Все работы загружены"
 msgid "キャンセルしてコインを戻す"
 msgstr "Отменить и вернуть монеты"
 
+#: app/components/daily-post-bonus/daily-post-bonus-card.tsx
+msgid "今日の投稿ボーナス: 未達成"
+msgstr "Бонус за публикацию сегодня: не получен"
+
 #. placeholder {0}: tag.name
 #: app/routes/($lang)._main.search/components/search-box.tsx
 msgid "「{0}」を入力欄に入れる"
@@ -9434,6 +9442,10 @@ msgstr "Выберите подходящее"
 #: app/routes/($lang)._main._index/components/home-works-users-recommended-section.tsx
 msgid "おすすめをもっと見る"
 msgstr "Больше рекомендаций"
+
+#: app/components/daily-post-bonus/daily-post-bonus-card.tsx
+msgid "今日の投稿ボーナス: 達成"
+msgstr "Бонус за публикацию сегодня: получен"
 
 #: app/routes/($lang).events/components/user-event-editor-page.tsx
 msgctxt "Enable ranking"
@@ -11992,6 +12004,10 @@ msgstr "Монеты не требуются (до 30 в день)"
 #: app/routes/($lang).my._index/components/create-album-dialog.tsx
 msgid "リンク名（英数字のみ）"
 msgstr "Имя ссылки (только латиница и цифры)"
+
+#: app/components/daily-post-bonus/daily-post-bonus-card.tsx
+msgid "今日はじめての公開投稿で、フリーコイン{coins}枚がもらえます。"
+msgstr "За первую открытую публикацию сегодня вы получите {coins} бесплатных монет."
 
 #: app/routes/($lang)._main.invite/components/invite-reward-steps.tsx
 msgid "登録したら、あなたも友だちを招待できます"
@@ -16972,6 +16988,10 @@ msgstr "Это займет несколько секунд. Мы уведоми
 #: app/components/ads/ad-slot.tsx
 msgid "広告を非表示にする"
 msgstr "Убрать рекламу"
+
+#: app/components/daily-post-bonus/daily-post-bonus-card.tsx
+msgid "連続{streak}日"
+msgstr "Серия: {streak} дн."
 
 #: app/routes/($lang)._main.milestones/route.tsx
 #: app/routes/($lang).generation._index/components/submission-view/generation-notice.tsx
@@ -23374,6 +23394,10 @@ msgstr "Рекомендуемые настройки генерации (нео
 #: app/routes/($lang).settings.advertisements/_components/setting-advertisements-form.tsx
 msgid "クリック回数"
 msgstr "Клики"
+
+#: app/components/daily-post-bonus/daily-post-bonus-card.tsx
+msgid "フリーコイン{coins}枚を受け取りました。"
+msgstr "Вы получили {coins} бесплатных монет."
 
 #: app/routes/($lang).events.$event._index/route.tsx
 msgid "{worksCountText}件"
@@ -33547,6 +33571,7 @@ msgstr "Посмотреть работы"
 msgid "スパム・宣伝"
 msgstr "Спам / реклама"
 
+#: app/components/daily-post-bonus/daily-post-bonus-card.tsx
 #: app/components/seo-hubs/seo-hub-view.tsx
 msgid "作品を投稿する"
 msgstr "Опубликовать работу"
@@ -34902,6 +34927,10 @@ msgstr "Поднять руку"
 #: app/routes/($lang).generation_.studio/components/studio-scene-menu.tsx
 msgid "このシーンを公開する"
 msgstr "Опубликовать сцену"
+
+#: app/components/daily-post-bonus/daily-post-bonus-card.tsx
+msgid "{streakDays}日続けると、さらに{streakBonusCoins}枚（あと{daysLeft}日）。"
+msgstr "Публикуйте {streakDays} дней подряд и получите ещё {streakBonusCoins} (осталось дней: {daysLeft})."
 
 #: app/routes/($lang).settings.support-received/components/support-received-summary-page.tsx
 msgid "受け取り履歴"
@@ -40373,6 +40402,10 @@ msgstr "Талия"
 #: app/routes/($lang)._main.generation.about/components/generation-about-plan-section.tsx
 msgid "まずは無料で生成"
 msgstr "Сгенерировать бесплатно"
+
+#: app/components/daily-post-bonus/daily-post-bonus-card.tsx
+msgid "投稿から{holdMinutes}分たっても公開のままなら、フリーコイン{coins}枚が届きます。"
+msgstr "Если публикация остаётся открытой через {holdMinutes} мин. после размещения, вы получите {coins} бесплатных монет."
 
 #: app/routes/($lang).generation_.studio/utils/studio-expression.ts
 msgid "お"

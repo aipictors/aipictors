@@ -795,6 +795,10 @@ msgstr "Phản chiếu ánh sáng chính xác"
 msgid "交換 pt {GACHA_EXCHANGE_POINTS} で交換（いま {0}）"
 msgstr "Đổi bằng {GACHA_EXCHANGE_POINTS} pt (hiện có {0})"
 
+#: app/components/daily-post-bonus/daily-post-bonus-card.tsx
+msgid "今日の投稿ボーナス: 確認中"
+msgstr "Thưởng đăng bài hôm nay: Đang kiểm tra"
+
 #: app/routes/($lang)._main.tags._index/components/tags-index-view.tsx
 msgid "作品に付けられたタグから、好きなジャンル・キャラクター・雰囲気のAIイラストを探せます。タグ名を入れるとそのタグの作品一覧を開きます。"
 msgstr "Bạn có thể tìm kiếm hình minh họa AI theo thể loại, nhân vật hay bầu không khí yêu thích từ các thẻ được gắn trên tác phẩm. Nhập tên thẻ để mở danh sách tác phẩm của thẻ đó."
@@ -8110,6 +8114,10 @@ msgstr "Đã hiển thị tất cả tác phẩm"
 msgid "キャンセルしてコインを戻す"
 msgstr "Hủy và lấy lại xu"
 
+#: app/components/daily-post-bonus/daily-post-bonus-card.tsx
+msgid "今日の投稿ボーナス: 未達成"
+msgstr "Thưởng đăng bài hôm nay: Chưa nhận"
+
 #. placeholder {0}: tag.name
 #: app/routes/($lang)._main.search/components/search-box.tsx
 msgid "「{0}」を入力欄に入れる"
@@ -9435,6 +9443,10 @@ msgstr "Vui lòng chọn mục phù hợp"
 #: app/routes/($lang)._main._index/components/home-works-users-recommended-section.tsx
 msgid "おすすめをもっと見る"
 msgstr "Xem thêm đề xuất"
+
+#: app/components/daily-post-bonus/daily-post-bonus-card.tsx
+msgid "今日の投稿ボーナス: 達成"
+msgstr "Thưởng đăng bài hôm nay: Đã nhận"
 
 #: app/routes/($lang).events/components/user-event-editor-page.tsx
 msgctxt "Enable ranking"
@@ -11993,6 +12005,10 @@ msgstr "Không mất xu (tối đa 30 ảnh mỗi ngày)"
 #: app/routes/($lang).my._index/components/create-album-dialog.tsx
 msgid "リンク名（英数字のみ）"
 msgstr "Tên liên kết (chỉ chữ và số)"
+
+#: app/components/daily-post-bonus/daily-post-bonus-card.tsx
+msgid "今日はじめての公開投稿で、フリーコイン{coins}枚がもらえます。"
+msgstr "Bài đăng công khai đầu tiên hôm nay sẽ nhận {coins} xu miễn phí."
 
 #: app/routes/($lang)._main.invite/components/invite-reward-steps.tsx
 msgid "登録したら、あなたも友だちを招待できます"
@@ -16974,6 +16990,10 @@ msgstr "Mất vài giây để hoàn thành. Bạn sẽ nhận được thông b
 #: app/components/ads/ad-slot.tsx
 msgid "広告を非表示にする"
 msgstr "Ẩn quảng cáo"
+
+#: app/components/daily-post-bonus/daily-post-bonus-card.tsx
+msgid "連続{streak}日"
+msgstr "Chuỗi {streak} ngày"
 
 #: app/routes/($lang)._main.milestones/route.tsx
 #: app/routes/($lang).generation._index/components/submission-view/generation-notice.tsx
@@ -23376,6 +23396,10 @@ msgstr "Cài đặt tạo ảnh được đề xuất (tùy chọn)"
 #: app/routes/($lang).settings.advertisements/_components/setting-advertisements-form.tsx
 msgid "クリック回数"
 msgstr "Lượt nhấp"
+
+#: app/components/daily-post-bonus/daily-post-bonus-card.tsx
+msgid "フリーコイン{coins}枚を受け取りました。"
+msgstr "Bạn đã nhận {coins} xu miễn phí."
 
 #: app/routes/($lang).events.$event._index/route.tsx
 msgid "{worksCountText}件"
@@ -33549,6 +33573,7 @@ msgstr "Khám phá tác phẩm"
 msgid "スパム・宣伝"
 msgstr "Spam / Quảng cáo"
 
+#: app/components/daily-post-bonus/daily-post-bonus-card.tsx
 #: app/components/seo-hubs/seo-hub-view.tsx
 msgid "作品を投稿する"
 msgstr "Đăng tác phẩm"
@@ -34904,6 +34929,10 @@ msgstr "Giơ tay"
 #: app/routes/($lang).generation_.studio/components/studio-scene-menu.tsx
 msgid "このシーンを公開する"
 msgstr "Đăng cảnh này"
+
+#: app/components/daily-post-bonus/daily-post-bonus-card.tsx
+msgid "{streakDays}日続けると、さらに{streakBonusCoins}枚（あと{daysLeft}日）。"
+msgstr "Duy trì {streakDays} ngày liên tiếp để nhận thêm {streakBonusCoins} xu (còn {daysLeft} ngày)."
 
 #: app/routes/($lang).settings.support-received/components/support-received-summary-page.tsx
 msgid "受け取り履歴"
@@ -40375,6 +40404,10 @@ msgstr "Eo"
 #: app/routes/($lang)._main.generation.about/components/generation-about-plan-section.tsx
 msgid "まずは無料で生成"
 msgstr "Bắt đầu tạo miễn phí"
+
+#: app/components/daily-post-bonus/daily-post-bonus-card.tsx
+msgid "投稿から{holdMinutes}分たっても公開のままなら、フリーコイン{coins}枚が届きます。"
+msgstr "Nếu bài đăng vẫn công khai sau {holdMinutes} phút kể từ khi đăng, bạn sẽ nhận {coins} xu miễn phí."
 
 #: app/routes/($lang).generation_.studio/utils/studio-expression.ts
 msgid "お"

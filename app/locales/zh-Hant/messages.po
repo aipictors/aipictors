@@ -795,6 +795,10 @@ msgstr "準確反映光影"
 msgid "交換 pt {GACHA_EXCHANGE_POINTS} で交換（いま {0}）"
 msgstr "使用兌換 pt {GACHA_EXCHANGE_POINTS} 進行兌換（目前 {0}）"
 
+#: app/components/daily-post-bonus/daily-post-bonus-card.tsx
+msgid "今日の投稿ボーナス: 確認中"
+msgstr "今日投稿獎勵：確認中"
+
 #: app/routes/($lang)._main.tags._index/components/tags-index-view.tsx
 msgid "作品に付けられたタグから、好きなジャンル・キャラクター・雰囲気のAIイラストを探せます。タグ名を入れるとそのタグの作品一覧を開きます。"
 msgstr "可從作品的標籤中，尋找喜歡的類型、角色或氛圍的 AI 插畫。輸入標籤名稱即可開啟該標籤的作品列表。"
@@ -8109,6 +8113,10 @@ msgstr "已顯示所有作品"
 msgid "キャンセルしてコインを戻す"
 msgstr "取消並退還金幣"
 
+#: app/components/daily-post-bonus/daily-post-bonus-card.tsx
+msgid "今日の投稿ボーナス: 未達成"
+msgstr "今日投稿獎勵：未達成"
+
 #. placeholder {0}: tag.name
 #: app/routes/($lang)._main.search/components/search-box.tsx
 msgid "「{0}」を入力欄に入れる"
@@ -9434,6 +9442,10 @@ msgstr "請選擇符合的項目"
 #: app/routes/($lang)._main._index/components/home-works-users-recommended-section.tsx
 msgid "おすすめをもっと見る"
 msgstr "查看更多推薦"
+
+#: app/components/daily-post-bonus/daily-post-bonus-card.tsx
+msgid "今日の投稿ボーナス: 達成"
+msgstr "今日投稿獎勵：已領取"
 
 #: app/routes/($lang).events/components/user-event-editor-page.tsx
 msgctxt "Enable ranking"
@@ -11992,6 +12004,10 @@ msgstr "無需金幣（每日最多 30 張）"
 #: app/routes/($lang).my._index/components/create-album-dialog.tsx
 msgid "リンク名（英数字のみ）"
 msgstr "連結名稱（僅限英數字）"
+
+#: app/components/daily-post-bonus/daily-post-bonus-card.tsx
+msgid "今日はじめての公開投稿で、フリーコイン{coins}枚がもらえます。"
+msgstr "今天首次公開投稿可獲得 {coins} 枚免費代幣。"
 
 #: app/routes/($lang)._main.invite/components/invite-reward-steps.tsx
 msgid "登録したら、あなたも友だちを招待できます"
@@ -16972,6 +16988,10 @@ msgstr "幾秒鐘即可完成。完成後會通知您的歷史紀錄"
 #: app/components/ads/ad-slot.tsx
 msgid "広告を非表示にする"
 msgstr "移除廣告"
+
+#: app/components/daily-post-bonus/daily-post-bonus-card.tsx
+msgid "連続{streak}日"
+msgstr "連續 {streak} 天"
 
 #: app/routes/($lang)._main.milestones/route.tsx
 #: app/routes/($lang).generation._index/components/submission-view/generation-notice.tsx
@@ -23374,6 +23394,10 @@ msgstr "推薦的生成設定（選填）"
 #: app/routes/($lang).settings.advertisements/_components/setting-advertisements-form.tsx
 msgid "クリック回数"
 msgstr "點擊次數"
+
+#: app/components/daily-post-bonus/daily-post-bonus-card.tsx
+msgid "フリーコイン{coins}枚を受け取りました。"
+msgstr "你已獲得 {coins} 枚免費代幣。"
 
 #: app/routes/($lang).events.$event._index/route.tsx
 msgid "{worksCountText}件"
@@ -33547,6 +33571,7 @@ msgstr "去看作品"
 msgid "スパム・宣伝"
 msgstr "垃圾訊息／廣告"
 
+#: app/components/daily-post-bonus/daily-post-bonus-card.tsx
 #: app/components/seo-hubs/seo-hub-view.tsx
 msgid "作品を投稿する"
 msgstr "發布作品"
@@ -34902,6 +34927,10 @@ msgstr "舉手"
 #: app/routes/($lang).generation_.studio/components/studio-scene-menu.tsx
 msgid "このシーンを公開する"
 msgstr "公開此場景"
+
+#: app/components/daily-post-bonus/daily-post-bonus-card.tsx
+msgid "{streakDays}日続けると、さらに{streakBonusCoins}枚（あと{daysLeft}日）。"
+msgstr "連續 {streakDays} 天投稿可再獲得 {streakBonusCoins} 枚（還差 {daysLeft} 天）。"
 
 #: app/routes/($lang).settings.support-received/components/support-received-summary-page.tsx
 msgid "受け取り履歴"
@@ -40373,6 +40402,10 @@ msgstr "腰圍"
 #: app/routes/($lang)._main.generation.about/components/generation-about-plan-section.tsx
 msgid "まずは無料で生成"
 msgstr "先免費生成看看"
+
+#: app/components/daily-post-bonus/daily-post-bonus-card.tsx
+msgid "投稿から{holdMinutes}分たっても公開のままなら、フリーコイン{coins}枚が届きます。"
+msgstr "投稿 {holdMinutes} 分鐘後仍保持公開，即可獲得 {coins} 枚免費代幣。"
 
 #: app/routes/($lang).generation_.studio/utils/studio-expression.ts
 msgid "お"

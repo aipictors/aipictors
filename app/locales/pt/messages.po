@@ -795,6 +795,10 @@ msgstr "Refletir luz com precisão"
 msgid "交換 pt {GACHA_EXCHANGE_POINTS} で交換（いま {0}）"
 msgstr "Trocar por {GACHA_EXCHANGE_POINTS} pts de troca (atualmente {0})"
 
+#: app/components/daily-post-bonus/daily-post-bonus-card.tsx
+msgid "今日の投稿ボーナス: 確認中"
+msgstr "Bônus de postagem de hoje: em verificação"
+
 #: app/routes/($lang)._main.tags._index/components/tags-index-view.tsx
 msgid "作品に付けられたタグから、好きなジャンル・キャラクター・雰囲気のAIイラストを探せます。タグ名を入れるとそのタグの作品一覧を開きます。"
 msgstr "Encontre ilustrações com IA por gênero, personagem ou clima. Digite o nome de uma tag para abrir suas obras."
@@ -8109,6 +8113,10 @@ msgstr "Todas as obras foram carregadas"
 msgid "キャンセルしてコインを戻す"
 msgstr "Cancelar e receber moedas de volta"
 
+#: app/components/daily-post-bonus/daily-post-bonus-card.tsx
+msgid "今日の投稿ボーナス: 未達成"
+msgstr "Bônus de postagem de hoje: ainda não recebido"
+
 #. placeholder {0}: tag.name
 #: app/routes/($lang)._main.search/components/search-box.tsx
 msgid "「{0}」を入力欄に入れる"
@@ -9434,6 +9442,10 @@ msgstr "Quais destas opções se aplicam?"
 #: app/routes/($lang)._main._index/components/home-works-users-recommended-section.tsx
 msgid "おすすめをもっと見る"
 msgstr "Ver mais recomendações"
+
+#: app/components/daily-post-bonus/daily-post-bonus-card.tsx
+msgid "今日の投稿ボーナス: 達成"
+msgstr "Bônus de postagem de hoje: recebido"
 
 #: app/routes/($lang).events/components/user-event-editor-page.tsx
 msgctxt "Enable ranking"
@@ -11992,6 +12004,10 @@ msgstr "Não custa moedas (até 30 por dia)"
 #: app/routes/($lang).my._index/components/create-album-dialog.tsx
 msgid "リンク名（英数字のみ）"
 msgstr "Nome do link (apenas alfanumérico)"
+
+#: app/components/daily-post-bonus/daily-post-bonus-card.tsx
+msgid "今日はじめての公開投稿で、フリーコイン{coins}枚がもらえます。"
+msgstr "Com sua primeira postagem pública de hoje, você ganha {coins} moedas grátis."
 
 #: app/routes/($lang)._main.invite/components/invite-reward-steps.tsx
 msgid "登録したら、あなたも友だちを招待できます"
@@ -16972,6 +16988,10 @@ msgstr "Fica pronto em poucos segundos. Avisaremos no seu histórico quando term
 #: app/components/ads/ad-slot.tsx
 msgid "広告を非表示にする"
 msgstr "Remover anúncios"
+
+#: app/components/daily-post-bonus/daily-post-bonus-card.tsx
+msgid "連続{streak}日"
+msgstr "{streak} dias seguidos"
 
 #: app/routes/($lang)._main.milestones/route.tsx
 #: app/routes/($lang).generation._index/components/submission-view/generation-notice.tsx
@@ -23374,6 +23394,10 @@ msgstr "Configurações de geração recomendadas (opcional)"
 #: app/routes/($lang).settings.advertisements/_components/setting-advertisements-form.tsx
 msgid "クリック回数"
 msgstr "Cliques"
+
+#: app/components/daily-post-bonus/daily-post-bonus-card.tsx
+msgid "フリーコイン{coins}枚を受け取りました。"
+msgstr "Você recebeu {coins} moedas grátis."
 
 #: app/routes/($lang).events.$event._index/route.tsx
 msgid "{worksCountText}件"
@@ -33547,6 +33571,7 @@ msgstr "Explorar obras"
 msgid "スパム・宣伝"
 msgstr "Spam / publicidade"
 
+#: app/components/daily-post-bonus/daily-post-bonus-card.tsx
 #: app/components/seo-hubs/seo-hub-view.tsx
 msgid "作品を投稿する"
 msgstr "Publicar uma obra"
@@ -34902,6 +34927,10 @@ msgstr "Levantar a mão"
 #: app/routes/($lang).generation_.studio/components/studio-scene-menu.tsx
 msgid "このシーンを公開する"
 msgstr "Publicar esta cena"
+
+#: app/components/daily-post-bonus/daily-post-bonus-card.tsx
+msgid "{streakDays}日続けると、さらに{streakBonusCoins}枚（あと{daysLeft}日）。"
+msgstr "Continue por {streakDays} dias seguidos para ganhar mais {streakBonusCoins} (faltam {daysLeft} dias)."
 
 #: app/routes/($lang).settings.support-received/components/support-received-summary-page.tsx
 msgid "受け取り履歴"
@@ -40373,6 +40402,10 @@ msgstr "Cintura"
 #: app/routes/($lang)._main.generation.about/components/generation-about-plan-section.tsx
 msgid "まずは無料で生成"
 msgstr "Tentar de graça"
+
+#: app/components/daily-post-bonus/daily-post-bonus-card.tsx
+msgid "投稿から{holdMinutes}分たっても公開のままなら、フリーコイン{coins}枚が届きます。"
+msgstr "Se sua postagem continuar pública {holdMinutes} minutos depois de publicada, você receberá {coins} moedas grátis."
 
 #: app/routes/($lang).generation_.studio/utils/studio-expression.ts
 msgid "お"

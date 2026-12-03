@@ -3,6 +3,7 @@ import { useQuery } from "@apollo/client/index"
 import { graphql } from "gql.tada"
 import { Heart, Sparkles, Trophy } from "lucide-react"
 import { useEffect } from "react"
+import { DailyPostBonusCard } from "~/components/daily-post-bonus/daily-post-bonus-card"
 import { Link } from "~/lib/app/locale-router"
 import { logEvent } from "~/utils/event-log"
 import { trackGrowthEvent } from "~/utils/track-growth-event"
@@ -51,6 +52,7 @@ export function PostNextSteps(props: Props) {
 
   return (
     <div className="space-y-3">
+      <DailyPostBonusCard hideLink justPosted />
       {isFirstPost && (
         <div className="rounded-md border border-pink-300 bg-pink-50 p-3 text-sm dark:border-pink-900 dark:bg-pink-950/40">
           <p className="font-bold">

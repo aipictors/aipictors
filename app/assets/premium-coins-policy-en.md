@@ -1,6 +1,6 @@
 # Premium Coin Policy and Prepaid Payment Instrument Notice
 
-Last updated: November 27, 2026 (revised section 4, Supports and Creator Rewards; effective December 15, 2026)
+Last updated: December 3, 2026 (added section 4-3, Daily post bonus free coins; section 4, Supports and Creator Rewards, was revised on November 27, 2026 and takes effect December 15, 2026)
 
 This page summarizes the usage rules, expiration, refund handling, the relationship to Creator Rewards, and prepaid payment instrument disclosures related to Premium Coins on Aipictors.
 
@@ -29,6 +29,12 @@ This page summarizes the usage rules, expiration, refund handling, the relations
 - When a user who has joined Creator Rewards is supported with purchased Premium Coins, Aipictors pays that user a reward (Creator Rewards) from its own revenue (users who publish R18 / R18G works are not eligible). Rewards are not an exchange or refund of coins. See the [Creator Rewards Terms](/creator-rewards/terms).
 - Creators who join Creator Rewards receive eligible supports as rewards instead of coins. Other supports (free coins, bonus coins, coins given by Aipictors, supports to users who publish R18 / R18G works, etc.) are received as coins or support points as before.
 - Premium Coins (purchased or received) cannot be exchanged for cash, Amazon gift cards or other property. Amazon gift card exchange ended on November 16, 2026.
+
+## 4-3. Free coins given as the daily post bonus
+
+- We give 50 free coins for your first public post of each day (Japan time), and another 150 free coins each time you post 7 days in a row. A post counts only if it is still public one hour after posting (not deleted, hidden, or made limited). Reusing the same image, or collecting the bonus with many accounts from the same IP address, does not count.
+- These are free coins, not Premium Coins. They expire 7 days after they are granted and are not eligible for Creator Rewards.
+- If we judge that a bonus was collected improperly, we may cancel the grant or expire the coins. We may change or end this bonus without notice.
 
 ## 5. Pricing and Contract Formation
 

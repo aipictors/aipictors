@@ -795,6 +795,10 @@ msgstr "Refleksikan cahaya dengan akurat"
 msgid "交換 pt {GACHA_EXCHANGE_POINTS} で交換（いま {0}）"
 msgstr "Tukar dengan {GACHA_EXCHANGE_POINTS} pt pertukaran (Saat ini {0})"
 
+#: app/components/daily-post-bonus/daily-post-bonus-card.tsx
+msgid "今日の投稿ボーナス: 確認中"
+msgstr "Bonus posting hari ini: Sedang diperiksa"
+
 #: app/routes/($lang)._main.tags._index/components/tags-index-view.tsx
 msgid "作品に付けられたタグから、好きなジャンル・キャラクター・雰囲気のAIイラストを探せます。タグ名を入れるとそのタグの作品一覧を開きます。"
 msgstr "Temukan ilustrasi AI berdasarkan genre, karakter, atau nuansa yang disuka dari tag pada karya. Masukkan nama tag untuk membuka daftar karya dari tag tersebut."
@@ -8110,6 +8114,10 @@ msgstr "Semua karya telah ditampilkan"
 msgid "キャンセルしてコインを戻す"
 msgstr "Batalkan dan kembalikan koin"
 
+#: app/components/daily-post-bonus/daily-post-bonus-card.tsx
+msgid "今日の投稿ボーナス: 未達成"
+msgstr "Bonus posting hari ini: Belum diterima"
+
 #. placeholder {0}: tag.name
 #: app/routes/($lang)._main.search/components/search-box.tsx
 msgid "「{0}」を入力欄に入れる"
@@ -9435,6 +9443,10 @@ msgstr "Pilih yang sesuai"
 #: app/routes/($lang)._main._index/components/home-works-users-recommended-section.tsx
 msgid "おすすめをもっと見る"
 msgstr "Rekomendasi lainnya"
+
+#: app/components/daily-post-bonus/daily-post-bonus-card.tsx
+msgid "今日の投稿ボーナス: 達成"
+msgstr "Bonus posting hari ini: Diterima"
 
 #: app/routes/($lang).events/components/user-event-editor-page.tsx
 msgctxt "Enable ranking"
@@ -11993,6 +12005,10 @@ msgstr "Tidak memerlukan koin (maksimal 30 per hari)"
 #: app/routes/($lang).my._index/components/create-album-dialog.tsx
 msgid "リンク名（英数字のみ）"
 msgstr "Nama tautan (hanya alfanumerik)"
+
+#: app/components/daily-post-bonus/daily-post-bonus-card.tsx
+msgid "今日はじめての公開投稿で、フリーコイン{coins}枚がもらえます。"
+msgstr "Posting publik pertamamu hari ini mendapat {coins} koin gratis."
 
 #: app/routes/($lang)._main.invite/components/invite-reward-steps.tsx
 msgid "登録したら、あなたも友だちを招待できます"
@@ -16974,6 +16990,10 @@ msgstr "Proses ini hanya butuh beberapa detik. Kami akan memberitahu Anda di riw
 #: app/components/ads/ad-slot.tsx
 msgid "広告を非表示にする"
 msgstr "Hapus iklan"
+
+#: app/components/daily-post-bonus/daily-post-bonus-card.tsx
+msgid "連続{streak}日"
+msgstr "Beruntun {streak} hari"
 
 #: app/routes/($lang)._main.milestones/route.tsx
 #: app/routes/($lang).generation._index/components/submission-view/generation-notice.tsx
@@ -23376,6 +23396,10 @@ msgstr "Pengaturan pembuatan yang disarankan (opsional)"
 #: app/routes/($lang).settings.advertisements/_components/setting-advertisements-form.tsx
 msgid "クリック回数"
 msgstr "Diklik"
+
+#: app/components/daily-post-bonus/daily-post-bonus-card.tsx
+msgid "フリーコイン{coins}枚を受け取りました。"
+msgstr "Kamu menerima {coins} koin gratis."
 
 #: app/routes/($lang).events.$event._index/route.tsx
 msgid "{worksCountText}件"
@@ -33549,6 +33573,7 @@ msgstr "Jelajahi karya"
 msgid "スパム・宣伝"
 msgstr "Spam / promosi"
 
+#: app/components/daily-post-bonus/daily-post-bonus-card.tsx
 #: app/components/seo-hubs/seo-hub-view.tsx
 msgid "作品を投稿する"
 msgstr "Posting karya"
@@ -34904,6 +34929,10 @@ msgstr "Angkat tangan"
 #: app/routes/($lang).generation_.studio/components/studio-scene-menu.tsx
 msgid "このシーンを公開する"
 msgstr "Publikasikan adegan ini"
+
+#: app/components/daily-post-bonus/daily-post-bonus-card.tsx
+msgid "{streakDays}日続けると、さらに{streakBonusCoins}枚（あと{daysLeft}日）。"
+msgstr "Lanjutkan {streakDays} hari berturut-turut untuk mendapat {streakBonusCoins} koin lagi (tinggal {daysLeft} hari)."
 
 #: app/routes/($lang).settings.support-received/components/support-received-summary-page.tsx
 msgid "受け取り履歴"
@@ -40375,6 +40404,10 @@ msgstr "Pinggang"
 #: app/routes/($lang)._main.generation.about/components/generation-about-plan-section.tsx
 msgid "まずは無料で生成"
 msgstr "Coba gratis"
+
+#: app/components/daily-post-bonus/daily-post-bonus-card.tsx
+msgid "投稿から{holdMinutes}分たっても公開のままなら、フリーコイン{coins}枚が届きます。"
+msgstr "Jika postinganmu masih publik {holdMinutes} menit setelah diposting, kamu akan menerima {coins} koin gratis."
 
 #: app/routes/($lang).generation_.studio/utils/studio-expression.ts
 msgid "お"

@@ -24,6 +24,7 @@ import {
   UsersIcon,
 } from "lucide-react"
 import { useContext, useEffect, useState } from "react"
+import { DailyPostBonusCard } from "~/components/daily-post-bonus/daily-post-bonus-card"
 import { Skeleton } from "~/components/ui/skeleton"
 import { AuthContext } from "~/contexts/auth-context"
 import { useCoinBalance } from "~/hooks/use-coin-balance"
@@ -204,6 +205,9 @@ export function DashboardHomeContents() {
           </div>
         </div>
       </section>
+
+      {/* 今日の投稿ボーナス */}
+      <DailyPostBonusCard />
 
       {/* いまの状態 */}
       <section className="grid grid-cols-2 gap-3 lg:grid-cols-4">
