@@ -1,6 +1,11 @@
 import { useMutation, useQuery } from "@apollo/client/index"
 import { useLingui } from "@lingui/react/macro"
-import { Loader2Icon, ShieldCheckIcon, WandSparklesIcon } from "lucide-react"
+import {
+  HourglassIcon,
+  Loader2Icon,
+  ShieldCheckIcon,
+  WandSparklesIcon,
+} from "lucide-react"
 import { useContext, useEffect, useRef, useState } from "react"
 import { toast } from "sonner"
 import { Button } from "~/components/ui/button"
@@ -518,6 +523,16 @@ export function VideoGenerationPage() {
             />
           )}
 
+          {queueLength > 0 && (
+            <div
+              className="flex items-center justify-center gap-2 rounded-xl border border-fuchsia-300 bg-fuchsia-50 px-3 py-2 font-bold text-fuchsia-700 text-sm dark:border-fuchsia-800 dark:bg-fuchsia-950/40 dark:text-fuchsia-200"
+              data-testid="video-queue"
+            >
+              <HourglassIcon className="size-4" />
+              {t`順番待ち ${queueLength}本`}
+            </div>
+          )}
+
           <Button
             size="lg"
             disabled={!canSubmit}
@@ -552,9 +567,8 @@ export function VideoGenerationPage() {
               <ShieldCheckIcon className="size-4 shrink-0" />
               {t`全年齢向けの画像・内容だけ動画にできます`}
             </p>
-            <p>{t`ふつう3〜5分で完成します`}</p>
+            <p>{t`ふつう3〜5分、高画質は10〜15分で完成します（混雑時はさらに待ちます）`}</p>
             <p>{t`完成したらこの画面でお知らせします`}</p>
-            {queueLength > 0 && <p>{t`いまの順番待ち ${queueLength}件`}</p>}
             {config !== null && config.perDay > 0 && (
               <p>{t`今日 ${config.usedToday} / ${config.perDay} 本`}</p>
             )}

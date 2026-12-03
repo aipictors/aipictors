@@ -13151,6 +13151,10 @@ msgstr "Deine Antwort konnte nicht gesendet werden"
 msgid "おどる"
 msgstr "Tanzen"
 
+#: app/routes/($lang).video-generation._index/components/video-generation-page.tsx
+msgid "順番待ち {queueLength}本"
+msgstr "Warteschlange: {queueLength}"
+
 #: app/routes/($lang).my._index/components/select-created-sensitive-works-dialog.tsx
 #: app/routes/($lang).my._index/components/select-created-works-dialog.tsx
 msgid "作品がありません。"
@@ -15556,7 +15560,6 @@ msgstr "Endet am"
 msgid "生成 約{seconds}秒"
 msgstr "Generierung ca. {seconds} Sek."
 
-#: app/routes/($lang).video-generation._index/components/video-generation-page.tsx
 #: app/routes/($lang).video-generation._index/components/video-task-card.tsx
 msgid "ふつう3〜5分で完成します"
 msgstr "Dauert meist 3–5 Minuten"
@@ -16066,8 +16069,8 @@ msgid "スタンプ広場"
 msgstr "Sticker"
 
 #: app/routes/($lang).video-generation._index/components/video-generation-page.tsx
-msgid "いまの順番待ち {queueLength}件"
-msgstr "Aktuell in der Warteschlange: {queueLength}"
+#~ msgid "いまの順番待ち {queueLength}件"
+#~ msgstr "Aktuell in der Warteschlange: {queueLength}"
 
 #: app/routes/($lang).generation._index/components/config-view/generation-model-section.tsx
 msgid "公式モデルに戻す"
@@ -35906,6 +35909,10 @@ msgstr "Abbrechen"
 msgid "{pageNumber}ページ"
 msgstr "Seite {pageNumber}"
 
+#: app/routes/($lang).video-generation._index/components/video-task-card.tsx
+msgid "高画質はふつう10〜15分で完成します"
+msgstr "Hohe Qualität dauert meist 10–15 Minuten"
+
 #. placeholder {0}: REFERRAL_REWARDS.signup
 #: app/components/referral/referral-watcher.tsx
 msgid "登録でフリーコイン{0}枚"
@@ -42222,6 +42229,10 @@ msgstr "· 1 Bild: {sizeMultiplier}×"
 #: app/components/genre-works/genre-works-config.ts
 msgid "実在の人物に似せた画像は投稿できますか？"
 msgstr "Darf ich Bilder realer Personen posten?"
+
+#: app/routes/($lang).video-generation._index/components/video-generation-page.tsx
+msgid "ふつう3〜5分、高画質は10〜15分で完成します（混雑時はさらに待ちます）"
+msgstr "Meist 3–5 Minuten, in hoher Qualität 10–15 Minuten (bei Andrang länger)"
 
 #: app/routes/($lang)._main.help._index/components/help-sections.ts
 msgid "プランの特典（スタンダード・プレミアム）は投稿画面の「宣伝作品」から、コインの場合は自分の公開中の作品ページの「宣伝する」から使えます。ライトプランには宣伝枠の特典はありませんが、プレミアムコイン 500 枚で使えます。"

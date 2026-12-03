@@ -177,7 +177,9 @@ export function VideoTaskCard(props: Props) {
                 {task.status === "WAIT" ? t`順番待ち` : t`生成中`}
               </span>
               <span className="text-xs opacity-90">
-                {t`ふつう3〜5分で完成します`}
+                {task.quality === "PRO"
+                  ? t`高画質はふつう10〜15分で完成します`
+                  : t`ふつう3〜5分で完成します`}
               </span>
             </div>
           </div>
