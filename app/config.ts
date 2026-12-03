@@ -209,10 +209,10 @@ export const config: AppConfig = {
      * LoRAモデル数
      */
     imageGenerationLoraModelsCount: {
-      free: 2,
-      lite: 2,
-      standard: 5,
-      premium: 5,
+      free: 4,
+      lite: 6,
+      standard: 11,
+      premium: 16,
     },
     /**
      * 画像生成履歴数

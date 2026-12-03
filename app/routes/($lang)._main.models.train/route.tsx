@@ -9,7 +9,7 @@ import { LoraTrainingPage } from "~/routes/($lang)._main.models.train/components
 import { createMeta } from "~/utils/create-meta"
 
 /**
- * サイトで LoRA を学習する（有料プラン・1 回 500 コイン）。1 日 4 回のまとめ学習で順に学習し、
+ * サイトで LoRA を学習する（有料プラン・1 回 450 コイン（定価 500 コインの 10% 引き））。1 日 4 回のまとめ学習で順に学習し、
  * できた LoRA はみんなのモデルに本人のモデルとして登録する（aipictors-api の lib/lora-training）。
  * 公開前は aipictors-api の LORA_TRAINING_USER_IDS の利用者だけが申し込める。どこからもリンクしない
  */
