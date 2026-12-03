@@ -706,7 +706,7 @@ function UserModerationDetail(props: {
         <Input
           value={reason}
           onChange={(event) => setReason(event.target.value)}
-          placeholder="理由（本人に表示されます）"
+          placeholder="理由（本人に表示され、運営からのメッセージでも届きます）"
         />
         <Button
           size="sm"
@@ -741,11 +741,113 @@ function UserModerationDetail(props: {
         </Button>
       </section>
 
+      <ThemePostBanSection
+        userId={props.userId}
+        ban={status.themePostBan ?? null}
+        onChanged={changed}
+      />
+
       <section className="space-y-2">
         <h3 className="font-semibold text-slate-200 text-sm">対応の記録</h3>
         <ActionsTab userId={props.userId} />
       </section>
     </div>
+  )
+}
+
+/** お題の提案・ユーザー主催のお題の作成の停止。止めたとき・外したときは本人に運営からのメッセージが届く */
+function ThemePostBanSection(props: {
+  userId: string
+  ban: { reason: string; createdAt: string } | null
+  onChanged: () => void
+}) {
+  const [ban, { loading: banning }] = useMutation(banThemePostMutation)
+  const [lift, { loading: lifting }] = useMutation(liftThemePostBanMutation)
+  const [reason, setReason] = useState("")
+
+  return (
+    <section className="space-y-2 rounded-2xl border border-white/10 bg-white/5 p-4">
+      <h3 className="font-semibold text-slate-200 text-sm">
+        お題の提案・作成の停止
+      </h3>
+      {props.ban ? (
+        <div className="flex flex-wrap items-center gap-2 text-sm">
+          <Badge variant="destructive">停止中</Badge>
+          <span className="text-slate-500">
+            {toDateTimeText(props.ban.createdAt)}
+          </span>
+          <span className="min-w-0 flex-1 text-slate-400">
+            {props.ban.reason}
+          </span>
+          <Button
+            size="sm"
+            variant="outline"
+            disabled={lifting}
+            onClick={async () => {
+              if (
+                !window.confirm(
+                  "お題の提案・作成の停止を解除しますか？（本人に運営からメッセージが届きます）",
+                )
+              )
+                return
+              try {
+                await lift({ variables: { userId: props.userId } })
+                toast("解除しました")
+                props.onChanged()
+              } catch (error) {
+                toast(
+                  error instanceof Error
+                    ? error.message
+                    : "解除できませんでした",
+                )
+              }
+            }}
+          >
+            解除する
+          </Button>
+        </div>
+      ) : (
+        <>
+          <Input
+            value={reason}
+            onChange={(event) => setReason(event.target.value)}
+            placeholder="理由（そのまま本人へのメッセージに入ります）"
+          />
+          <Button
+            size="sm"
+            variant="destructive"
+            disabled={banning || reason.trim() === ""}
+            onClick={async () => {
+              if (
+                !window.confirm(
+                  "お題の提案・作成を停止しますか？（本人に運営からメッセージが届きます）",
+                )
+              )
+                return
+              try {
+                await ban({
+                  variables: { userId: props.userId, reason: reason.trim() },
+                })
+                toast("停止しました")
+                setReason("")
+                props.onChanged()
+              } catch (error) {
+                toast(
+                  error instanceof Error
+                    ? error.message
+                    : "停止できませんでした",
+                )
+              }
+            }}
+          >
+            お題の提案・作成を停止する
+          </Button>
+        </>
+      )}
+      <p className="text-slate-500 text-xs">
+        コメント・投稿の停止と同じく、停止・解除すると本人に運営アカウントからメッセージが届きます。
+      </p>
+    </section>
   )
 }
 
@@ -965,6 +1067,10 @@ const userModerationQuery = gql`
         id
         endsAt
       }
+      themePostBan {
+        reason
+        createdAt
+      }
       restrictions {
         ${restrictionFields}
       }
@@ -1012,5 +1118,17 @@ const revokeMutation = gql`
 const restrictMutation = gql`
   mutation RestrictUserByModerator($userId: ID!, $kind: String!, $days: Int, $reason: String!) {
     restrictUserByModerator(userId: $userId, kind: $kind, days: $days, reason: $reason)
+  }
+`
+
+const banThemePostMutation = gql`
+  mutation BanThemePostByModerator($userId: ID!, $reason: String!) {
+    banThemePostByModerator(userId: $userId, reason: $reason)
+  }
+`
+
+const liftThemePostBanMutation = gql`
+  mutation LiftThemePostBanByModerator($userId: ID!) {
+    liftThemePostBanByModerator(userId: $userId)
   }
 `

@@ -53,7 +53,7 @@ If you find such content, do not save it and report it.
 
 ## 7. R18 sub-account
 
-You may create one sub-account for R18. Image generation cannot be used on it, and do not like the same work from both accounts.
+You may create one sub-account for R18. Image generation cannot be used on it, and do not like the same work from both accounts. A sub-account may not propose themes or create user-hosted themes (events).
 
 ## 8. Image generation
 

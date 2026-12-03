@@ -14,6 +14,7 @@ Sub-accounts must abide by the following rules.
 
 - The use of the generation function with a sub-account is prohibited.
 - Do not like the same work on both main and sub-accounts.
+- Proposing themes and creating user-hosted themes (events) with a sub-account is prohibited. Please propose and create themes with your main account.
 
 # Viewing
 
@@ -112,6 +113,8 @@ Posting of copyrighted material by others without permission or altering it thro
 - Details, prohibited acts and dispute handling are set out in the [Paid Request Terms](/requests/terms) (Japanese).
 
 # Last updated
+
+December 3, 2026 (clarified that sub-accounts may not propose themes or create user-hosted themes)
 
 November 27, 2026 (supports are limited to supports to users, and Creator Rewards eligibility is revised; effective December 15, 2026)
 
