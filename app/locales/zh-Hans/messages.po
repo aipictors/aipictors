@@ -1696,9 +1696,9 @@ msgid "R18およびR18Gコンテンツ投稿時の追加ルール"
 msgstr "在 Aipictors 发布 R18 和 R18G 内容的附加规则"
 
 #: app/components/work/work-comment-section-final.tsx
-msgctxt "Initially hidden from view. Click to display."
-msgid "初期表示は非表示になります。クリックで表示されます。"
-msgstr "默认隐藏，点击即可显示。"
+#~ msgctxt "Initially hidden from view. Click to display."
+#~ msgid "初期表示は非表示になります。クリックで表示されます。"
+#~ msgstr "默认隐藏，点击即可显示。"
 
 #: app/components/pictor-run/pictor-run-stages.ts
 msgid "溶岩の火山"
@@ -2135,7 +2135,7 @@ msgstr "{0}的插画"
 msgid "お支払い（コイン）"
 msgstr "付款（金币）"
 
-#: app/routes/($lang)._main.posts.$post._index/components/work-comment-form.tsx
+#: app/components/comment-field-with-stamp.tsx
 msgid "スタンプを選ぶ"
 msgstr "选择贴纸"
 
@@ -6391,11 +6391,11 @@ msgstr "{worksCount} 件作品"
 msgid "モデルを変更"
 msgstr "更改模型"
 
+#: app/components/comment-field-with-stamp.tsx
 #: app/components/pictor-run/pictor-run-chat.tsx
 #: app/routes/($lang)._main._index/components/home-notification-row.tsx
 #: app/routes/($lang)._main.comments.new._index/components/new-comment-card.tsx
 #: app/routes/($lang)._main.pictor-chan._index/components/pictor-chan-lobby-section.tsx
-#: app/routes/($lang)._main.posts.$post._index/components/work-comment-form.tsx
 #: app/routes/($lang)._main.posts.$post._index/components/work-comment-response.tsx
 #: app/routes/($lang)._main.posts.$post._index/components/work-comment.tsx
 msgid "スタンプ"
@@ -9550,8 +9550,8 @@ msgstr "Scale"
 
 #: app/components/work/work-comment-input.tsx
 #: app/routes/($lang)._main.posts.$post._index/components/work-comment-input.tsx
-msgid "初期表示は非表示になります。クリックで表示されます。"
-msgstr "默认隐藏，点击即可显示。"
+#~ msgid "初期表示は非表示になります。クリックで表示されます。"
+#~ msgstr "默认隐藏，点击即可显示。"
 
 #: app/components/pictor-run/pictor-run-sticker-panel.tsx
 #: app/components/user-works/user-works-tab-layout.tsx
@@ -13826,8 +13826,8 @@ msgid "指定しない"
 msgstr "不指定"
 
 #: app/routes/($lang)._main.posts.$post._index/components/work-comment-form.tsx
-msgid "隠し付き：最初は伏せて表示され、押すと見えます"
-msgstr "隐藏折叠：最初会被隐藏，点击后即可查看"
+#~ msgid "隠し付き：最初は伏せて表示され、押すと見えます"
+#~ msgstr "隐藏折叠：最初会被隐藏，点击后即可查看"
 
 #: app/routes/($lang)._main.tags._index/components/tag-action-other.tsx
 #: app/routes/($lang).my._index/components/my-collected-works.tsx
@@ -21159,9 +21159,9 @@ msgid "R18 のポーズを表示しますか？"
 msgstr "是否显示 R18 姿势？"
 
 #: app/routes/($lang)._main.posts.$post._index/components/work-comment-form.tsx
-msgctxt "Hidden"
-msgid "隠し付き"
-msgstr "隐藏内容"
+#~ msgctxt "Hidden"
+#~ msgid "隠し付き"
+#~ msgstr "隐藏内容"
 
 #: app/routes/($lang).events.aipictors-4th-anniversary/anniversary-4th-labels.ts
 msgctxt "4th anniversary stats"
@@ -33687,8 +33687,8 @@ msgid "動画投稿（1本 / 1日合計）"
 msgstr "视频发布（每个 / 每天合计）"
 
 #: app/routes/($lang)._main.posts.$post._index/components/work-comment-form.tsx
-msgid "最初は伏せて表示され、押すと見えるコメントにします"
-msgstr "将评论设为默认折叠，点击后可见"
+#~ msgid "最初は伏せて表示され、押すと見えるコメントにします"
+#~ msgstr "将评论设为默认折叠，点击后可见"
 
 #: app/components/model-library/model-library-import-dialog.tsx
 #: app/components/model-library/model-library-upload-dialog.tsx
@@ -39056,8 +39056,8 @@ msgstr "更改为 Premium"
 #: app/components/work/work-comment-input.tsx
 #: app/components/work/work-comment-section-final.tsx
 #: app/routes/($lang)._main.posts.$post._index/components/work-comment-input.tsx
-msgid "隠し付き"
-msgstr "敏感评论"
+#~ msgid "隠し付き"
+#~ msgstr "敏感评论"
 
 #: app/routes/($lang)._main.support.chat/components/support-desk.tsx
 msgid "解決した"
@@ -41204,8 +41204,8 @@ msgid "休止を取り消しました。これまでどおり続きます。"
 msgstr "已撤销暂停，方案将照常继续。"
 
 #: app/routes/($lang)._main.posts.$post._index/components/work-comment-form.tsx
-msgid "隠し付きにする"
-msgstr "设为隐藏"
+#~ msgid "隠し付きにする"
+#~ msgstr "设为隐藏"
 
 #: app/routes/($lang).generation_.studio/components/studio-bottom-bar.tsx
 msgid "おまかせで構図を作る"

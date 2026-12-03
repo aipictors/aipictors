@@ -1696,9 +1696,9 @@ msgid "R18およびR18Gコンテンツ投稿時の追加ルール"
 msgstr "Aipictors पर R18 और R18G सामग्री पोस्ट करने के अतिरिक्त नियम"
 
 #: app/components/work/work-comment-section-final.tsx
-msgctxt "Initially hidden from view. Click to display."
-msgid "初期表示は非表示になります。クリックで表示されます。"
-msgstr "शुरुआत में छिपा रहता है। दिखाने के लिए क्लिक करें।"
+#~ msgctxt "Initially hidden from view. Click to display."
+#~ msgid "初期表示は非表示になります。クリックで表示されます。"
+#~ msgstr "शुरुआत में छिपा रहता है। दिखाने के लिए क्लिक करें।"
 
 #: app/components/pictor-run/pictor-run-stages.ts
 msgid "溶岩の火山"
@@ -2135,7 +2135,7 @@ msgstr "{0} का इलस्ट्रेशन"
 msgid "お支払い（コイン）"
 msgstr "पेमेंट (कॉइन)"
 
-#: app/routes/($lang)._main.posts.$post._index/components/work-comment-form.tsx
+#: app/components/comment-field-with-stamp.tsx
 msgid "スタンプを選ぶ"
 msgstr "स्टिकर चुनें"
 
@@ -6391,11 +6391,11 @@ msgstr "{worksCount} कृतियाँ"
 msgid "モデルを変更"
 msgstr "मॉडल बदलें"
 
+#: app/components/comment-field-with-stamp.tsx
 #: app/components/pictor-run/pictor-run-chat.tsx
 #: app/routes/($lang)._main._index/components/home-notification-row.tsx
 #: app/routes/($lang)._main.comments.new._index/components/new-comment-card.tsx
 #: app/routes/($lang)._main.pictor-chan._index/components/pictor-chan-lobby-section.tsx
-#: app/routes/($lang)._main.posts.$post._index/components/work-comment-form.tsx
 #: app/routes/($lang)._main.posts.$post._index/components/work-comment-response.tsx
 #: app/routes/($lang)._main.posts.$post._index/components/work-comment.tsx
 msgid "スタンプ"
@@ -9550,8 +9550,8 @@ msgstr "स्केल"
 
 #: app/components/work/work-comment-input.tsx
 #: app/routes/($lang)._main.posts.$post._index/components/work-comment-input.tsx
-msgid "初期表示は非表示になります。クリックで表示されます。"
-msgstr "शुरुआत में छिपा रहेगा। दिखाने के लिए क्लिक करें।"
+#~ msgid "初期表示は非表示になります。クリックで表示されます。"
+#~ msgstr "शुरुआत में छिपा रहेगा। दिखाने के लिए क्लिक करें।"
 
 #: app/components/pictor-run/pictor-run-sticker-panel.tsx
 #: app/components/user-works/user-works-tab-layout.tsx
@@ -13826,8 +13826,8 @@ msgid "指定しない"
 msgstr "सेट नहीं है"
 
 #: app/routes/($lang)._main.posts.$post._index/components/work-comment-form.tsx
-msgid "隠し付き：最初は伏せて表示され、押すと見えます"
-msgstr "छिपा हुआ: जब तक कोई इस पर टैप नहीं करता, यह छिपा रहता है"
+#~ msgid "隠し付き：最初は伏せて表示され、押すと見えます"
+#~ msgstr "छिपा हुआ: जब तक कोई इस पर टैप नहीं करता, यह छिपा रहता है"
 
 #: app/routes/($lang)._main.tags._index/components/tag-action-other.tsx
 #: app/routes/($lang).my._index/components/my-collected-works.tsx
@@ -21159,9 +21159,9 @@ msgid "R18 のポーズを表示しますか？"
 msgstr "क्या R18 पोज़ दिखाएँ?"
 
 #: app/routes/($lang)._main.posts.$post._index/components/work-comment-form.tsx
-msgctxt "Hidden"
-msgid "隠し付き"
-msgstr "हिडन"
+#~ msgctxt "Hidden"
+#~ msgid "隠し付き"
+#~ msgstr "हिडन"
 
 #: app/routes/($lang).events.aipictors-4th-anniversary/anniversary-4th-labels.ts
 msgctxt "4th anniversary stats"
@@ -33687,8 +33687,8 @@ msgid "動画投稿（1本 / 1日合計）"
 msgstr "वीडियो अपलोड (प्रति वीडियो / प्रति दिन)"
 
 #: app/routes/($lang)._main.posts.$post._index/components/work-comment-form.tsx
-msgid "最初は伏せて表示され、押すと見えるコメントにします"
-msgstr "इस कमेंट को तब तक छिपाएं जब तक कोई इस पर टैप न करे"
+#~ msgid "最初は伏せて表示され、押すと見えるコメントにします"
+#~ msgstr "इस कमेंट को तब तक छिपाएं जब तक कोई इस पर टैप न करे"
 
 #: app/components/model-library/model-library-import-dialog.tsx
 #: app/components/model-library/model-library-upload-dialog.tsx
@@ -39056,8 +39056,8 @@ msgstr "Premium पर स्विच करें"
 #: app/components/work/work-comment-input.tsx
 #: app/components/work/work-comment-section-final.tsx
 #: app/routes/($lang)._main.posts.$post._index/components/work-comment-input.tsx
-msgid "隠し付き"
-msgstr "संवेदनशील कमेंट"
+#~ msgid "隠し付き"
+#~ msgstr "संवेदनशील कमेंट"
 
 #: app/routes/($lang)._main.support.chat/components/support-desk.tsx
 msgid "解決した"
@@ -41204,8 +41204,8 @@ msgid "休止を取り消しました。これまでどおり続きます。"
 msgstr "रोक हटा दी गई। आपका प्लान पहले की तरह जारी है।"
 
 #: app/routes/($lang)._main.posts.$post._index/components/work-comment-form.tsx
-msgid "隠し付きにする"
-msgstr "छिपा हुआ मार्क करें"
+#~ msgid "隠し付きにする"
+#~ msgstr "छिपा हुआ मार्क करें"
 
 #: app/routes/($lang).generation_.studio/components/studio-bottom-bar.tsx
 msgid "おまかせで構図を作る"

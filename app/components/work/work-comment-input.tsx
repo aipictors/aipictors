@@ -1,14 +1,17 @@
 import { useLingui } from "@lingui/react/macro"
 import { useMutation, useQuery } from "@apollo/client/index"
 import { graphql } from "gql.tada"
-import { Loader2Icon, StampIcon } from "lucide-react"
+import { Loader2Icon, SendHorizontalIcon } from "lucide-react"
 import { useContext, useState } from "react"
 import { toast } from "sonner"
 import { useBoolean } from "usehooks-ts"
 import { AutoResizeTextarea } from "~/components/auto-resize-textarea"
-import { CrossPlatformTooltip } from "~/components/cross-platform-tooltip"
+import {
+  CommentFieldWithStamp,
+  commentFieldTextareaClassName,
+  commentFieldTextareaMinHeight,
+} from "~/components/comment-field-with-stamp"
 import { Button } from "~/components/ui/button"
-import { Checkbox } from "~/components/ui/checkbox"
 import { UserAvatarWithFrame } from "~/components/user/user-avatar-with-frame"
 import { StickerDialog } from "~/components/work/sticker-dialog"
 import { AuthContext } from "~/contexts/auth-context"
@@ -35,7 +38,6 @@ export function WorkCommentInput(props: Props): React.ReactNode {
   const { t } = useLingui()
 
   const [comment, setComment] = useState("")
-  const [isSensitive, setIsSensitive] = useState(false)
 
   const [createResponseComment, { loading: isCreatingReplyComment }] =
     useMutation(createResponseCommentMutation)
@@ -58,7 +60,6 @@ export function WorkCommentInput(props: Props): React.ReactNode {
       })
 
       setComment("")
-      setIsSensitive(false)
 
       if (props.onReplyCompleted && commentRes.data?.createResponseComment) {
         props.onReplyCompleted(
@@ -97,66 +98,50 @@ export function WorkCommentInput(props: Props): React.ReactNode {
 
   const iconUrl = data?.viewer?.user?.iconUrl ?? ""
   const avatarFrame = data?.viewer?.user?.avatarFrame ?? null
+  const isDisabled = !authContext.isLoggedIn || props.isWorkOwnerBlocked
 
   return (
     <>
       <div className="space-y-2 pl-16">
-        <div className="flex w-full items-center space-x-4">
-          <UserAvatarWithFrame
-            alt={authContext.displayName ?? ""}
-            frame={avatarFrame}
-            isAnimated={false}
-            sizeClassName="size-10"
-            src={toIconImageUrl(iconUrl)}
-          />
-          <AutoResizeTextarea
-            onChange={(event) => {
-              setComment(event.target.value)
-            }}
-            placeholder={t`コメントする`}
-            disabled={!authContext.isLoggedIn || props.isWorkOwnerBlocked}
-          />
-          <div>
-            <Button
-              disabled={!authContext.isLoggedIn || props.isWorkOwnerBlocked}
-              variant={"secondary"}
-              size={"icon"}
-              onClick={onOpen}
-            >
-              <StampIcon className="w-16" />
-            </Button>
-          </div>
-          {isCreatingReplyComment ? (
-            <Button onClick={() => {}}>
-              <Loader2Icon className={"w-16 animate-spin"} />
-            </Button>
-          ) : (
-            <Button
-              disabled={!authContext.isLoggedIn || props.isWorkOwnerBlocked}
-              variant={"secondary"}
-              onClick={onComment}
-            >
-              {t`送信`}
-            </Button>
-          )}
-        </div>
-        <div className="flex items-center space-x-2 pl-14 opacity-80">
-          <Checkbox
-            id="reply-sensitive-checkbox"
-            checked={isSensitive}
-            onCheckedChange={(checked: boolean) =>
-              setIsSensitive(checked === true)
-            }
-            disabled={!authContext.isLoggedIn || props.isWorkOwnerBlocked}
-          />
-          <div className="flex items-center space-x-2">
-            <label htmlFor="reply-sensitive-checkbox" className="text-xs">
-              {t`隠し付き`}
-            </label>
-            <CrossPlatformTooltip
-              text={t`初期表示は非表示になります。クリックで表示されます。`}
+        <div className="flex w-full items-end gap-2">
+          <div className="mr-1 mb-0.5 shrink-0">
+            <UserAvatarWithFrame
+              alt={authContext.displayName ?? ""}
+              frame={avatarFrame}
+              isAnimated={false}
+              sizeClassName="size-10"
+              src={toIconImageUrl(iconUrl)}
             />
           </div>
+          <CommentFieldWithStamp disabled={isDisabled} onStampClick={onOpen}>
+            <AutoResizeTextarea
+              onChange={(event) => {
+                setComment(event.target.value)
+              }}
+              rows={1}
+              minHeight={commentFieldTextareaMinHeight}
+              className={commentFieldTextareaClassName}
+              value={comment}
+              placeholder={t`コメントする`}
+              disabled={isDisabled}
+            />
+          </CommentFieldWithStamp>
+          <Button
+            disabled={isDisabled || isCreatingReplyComment}
+            variant={"secondary"}
+            onClick={onComment}
+            aria-label={t`送信`}
+            className="h-11 shrink-0 gap-1.5 whitespace-nowrap rounded-full px-4 text-sm"
+          >
+            {isCreatingReplyComment ? (
+              <Loader2Icon className="size-4 animate-spin" />
+            ) : (
+              <>
+                <SendHorizontalIcon className="size-4" />
+                {t`送信`}
+              </>
+            )}
+          </Button>
         </div>
         {props.isWorkOwnerBlocked && (
           <p className="pl-14 text-amber-600 text-xs">

@@ -1696,9 +1696,9 @@ msgid "R18およびR18Gコンテンツ投稿時の追加ルール"
 msgstr "Reglas adicionales para publicar contenido R18 y R18G en Aipictors"
 
 #: app/components/work/work-comment-section-final.tsx
-msgctxt "Initially hidden from view. Click to display."
-msgid "初期表示は非表示になります。クリックで表示されます。"
-msgstr "Oculto al principio. Haz clic para mostrarlo."
+#~ msgctxt "Initially hidden from view. Click to display."
+#~ msgid "初期表示は非表示になります。クリックで表示されます。"
+#~ msgstr "Oculto al principio. Haz clic para mostrarlo."
 
 #: app/components/pictor-run/pictor-run-stages.ts
 msgid "溶岩の火山"
@@ -2135,7 +2135,7 @@ msgstr "Hecho con {0}"
 msgid "お支払い（コイン）"
 msgstr "Pago (monedas)"
 
-#: app/routes/($lang)._main.posts.$post._index/components/work-comment-form.tsx
+#: app/components/comment-field-with-stamp.tsx
 msgid "スタンプを選ぶ"
 msgstr "Elegir un sticker"
 
@@ -6391,11 +6391,11 @@ msgstr "{worksCount} obras"
 msgid "モデルを変更"
 msgstr "Cambiar modelo"
 
+#: app/components/comment-field-with-stamp.tsx
 #: app/components/pictor-run/pictor-run-chat.tsx
 #: app/routes/($lang)._main._index/components/home-notification-row.tsx
 #: app/routes/($lang)._main.comments.new._index/components/new-comment-card.tsx
 #: app/routes/($lang)._main.pictor-chan._index/components/pictor-chan-lobby-section.tsx
-#: app/routes/($lang)._main.posts.$post._index/components/work-comment-form.tsx
 #: app/routes/($lang)._main.posts.$post._index/components/work-comment-response.tsx
 #: app/routes/($lang)._main.posts.$post._index/components/work-comment.tsx
 msgid "スタンプ"
@@ -9550,8 +9550,8 @@ msgstr "Escala"
 
 #: app/components/work/work-comment-input.tsx
 #: app/routes/($lang)._main.posts.$post._index/components/work-comment-input.tsx
-msgid "初期表示は非表示になります。クリックで表示されます。"
-msgstr "Se oculta al principio. Haz clic para mostrarlo."
+#~ msgid "初期表示は非表示になります。クリックで表示されます。"
+#~ msgstr "Se oculta al principio. Haz clic para mostrarlo."
 
 #: app/components/pictor-run/pictor-run-sticker-panel.tsx
 #: app/components/user-works/user-works-tab-layout.tsx
@@ -13826,8 +13826,8 @@ msgid "指定しない"
 msgstr "Sin especificar"
 
 #: app/routes/($lang)._main.posts.$post._index/components/work-comment-form.tsx
-msgid "隠し付き：最初は伏せて表示され、押すと見えます"
-msgstr "Oculto: se muestra contraído hasta que alguien lo toque"
+#~ msgid "隠し付き：最初は伏せて表示され、押すと見えます"
+#~ msgstr "Oculto: se muestra contraído hasta que alguien lo toque"
 
 #: app/routes/($lang)._main.tags._index/components/tag-action-other.tsx
 #: app/routes/($lang).my._index/components/my-collected-works.tsx
@@ -21159,9 +21159,9 @@ msgid "R18 のポーズを表示しますか？"
 msgstr "¿Mostrar poses R18?"
 
 #: app/routes/($lang)._main.posts.$post._index/components/work-comment-form.tsx
-msgctxt "Hidden"
-msgid "隠し付き"
-msgstr "Oculto"
+#~ msgctxt "Hidden"
+#~ msgid "隠し付き"
+#~ msgstr "Oculto"
 
 #: app/routes/($lang).events.aipictors-4th-anniversary/anniversary-4th-labels.ts
 msgctxt "4th anniversary stats"
@@ -33687,8 +33687,8 @@ msgid "動画投稿（1本 / 1日合計）"
 msgstr "Subida de videos (por video / por día)"
 
 #: app/routes/($lang)._main.posts.$post._index/components/work-comment-form.tsx
-msgid "最初は伏せて表示され、押すと見えるコメントにします"
-msgstr "Mostrar este comentario contraído hasta que alguien lo toque"
+#~ msgid "最初は伏せて表示され、押すと見えるコメントにします"
+#~ msgstr "Mostrar este comentario contraído hasta que alguien lo toque"
 
 #: app/components/model-library/model-library-import-dialog.tsx
 #: app/components/model-library/model-library-upload-dialog.tsx
@@ -39056,8 +39056,8 @@ msgstr "Cambiar a Premium"
 #: app/components/work/work-comment-input.tsx
 #: app/components/work/work-comment-section-final.tsx
 #: app/routes/($lang)._main.posts.$post._index/components/work-comment-input.tsx
-msgid "隠し付き"
-msgstr "Comentario sensible"
+#~ msgid "隠し付き"
+#~ msgstr "Comentario sensible"
 
 #: app/routes/($lang)._main.support.chat/components/support-desk.tsx
 msgid "解決した"
@@ -41204,8 +41204,8 @@ msgid "休止を取り消しました。これまでどおり続きます。"
 msgstr "Pausa cancelada. Tu plan continúa como antes."
 
 #: app/routes/($lang)._main.posts.$post._index/components/work-comment-form.tsx
-msgid "隠し付きにする"
-msgstr "Marcar como oculto"
+#~ msgid "隠し付きにする"
+#~ msgstr "Marcar como oculto"
 
 #: app/routes/($lang).generation_.studio/components/studio-bottom-bar.tsx
 msgid "おまかせで構図を作る"

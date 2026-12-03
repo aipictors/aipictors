@@ -9,18 +9,21 @@ import {
   Loader2Icon,
   MessageCircle,
   Reply,
-  StampIcon,
+  SendHorizontalIcon,
   ThumbsUp,
 } from "lucide-react"
 import { useContext, useEffect, useRef, useState } from "react"
 import { toast } from "sonner"
 import { useBoolean } from "usehooks-ts"
 import { AutoResizeTextarea } from "~/components/auto-resize-textarea"
-import { CrossPlatformTooltip } from "~/components/cross-platform-tooltip"
+import {
+  CommentFieldWithStamp,
+  commentFieldTextareaClassName,
+  commentFieldTextareaMinHeight,
+} from "~/components/comment-field-with-stamp"
 import { Avatar, AvatarFallback, AvatarImage } from "~/components/ui/avatar"
 import { Button } from "~/components/ui/button"
 import { Card, CardContent, CardHeader } from "~/components/ui/card"
-import { Checkbox } from "~/components/ui/checkbox"
 import { ScrollArea } from "~/components/ui/scroll-area"
 import { UserAvatarWithFrame } from "~/components/user/user-avatar-with-frame"
 import { StickerDialog } from "~/components/work/sticker-dialog"
@@ -111,7 +114,6 @@ export function WorkCommentSectionEnhanced(props: Props): React.ReactNode {
   const { t } = useLingui()
 
   const [comment, setComment] = useState("")
-  const [isSensitive, setIsSensitive] = useState(false)
   const [likedCommentIds, setLikedCommentIds] = useState<string[]>([])
   const [canceledCommentIds, setCanceledCommentIds] = useState<string[]>([])
   const [showSensitiveIds, setShowSensitiveIds] = useState<string[]>([])
@@ -177,7 +179,6 @@ export function WorkCommentSectionEnhanced(props: Props): React.ReactNode {
 
       logEvent("comment", { source: stickerId ? "sticker" : "text" })
       setComment("")
-      setIsSensitive(false)
 
       const newComment: Comment = {
         id: res.data.createWorkComment.id,
@@ -625,8 +626,8 @@ export function WorkCommentSectionEnhanced(props: Props): React.ReactNode {
 
         {/* コメント入力欄 */}
         {!props.isWorkOwnerBlocked && !props.isFixedInput && (
-          <div className="space-y-2">
-            <div className="flex w-full items-center space-x-3">
+          <div className="flex w-full items-end gap-2">
+            <div className="mr-1 mb-0.5 shrink-0">
               <UserAvatarWithFrame
                 alt={authContext.displayName ?? ""}
                 frame={userAvatarFrame}
@@ -634,49 +635,36 @@ export function WorkCommentSectionEnhanced(props: Props): React.ReactNode {
                 sizeClassName="size-10"
                 src={toIconImageUrl(userIcon)}
               />
+            </div>
+            <CommentFieldWithStamp
+              disabled={!authContext.isLoggedIn}
+              onStampClick={onOpen}
+            >
               <AutoResizeTextarea
                 onChange={(event) => setComment(event.target.value)}
                 value={comment}
+                rows={1}
+                minHeight={commentFieldTextareaMinHeight}
+                className={commentFieldTextareaClassName}
                 placeholder={t`コメントする`}
                 disabled={!authContext.isLoggedIn}
-                className="flex-1"
               />
-              <Button
-                type="button"
-                disabled={!authContext.isLoggedIn}
-                variant="secondary"
-                size="icon"
-                onClick={onOpen}
-              >
-                <StampIcon className="size-4" />
-              </Button>
+            </CommentFieldWithStamp>
+            <Button
+              disabled={!authContext.isLoggedIn || isCreatingWorkComment}
+              onClick={onComment}
+              aria-label={t`送信`}
+              className="h-11 shrink-0 gap-1.5 whitespace-nowrap rounded-full px-4 text-sm"
+            >
               {isCreatingWorkComment ? (
-                <Button disabled>
-                  <Loader2Icon className="size-4 animate-spin" />
-                </Button>
+                <Loader2Icon className="size-4 animate-spin" />
               ) : (
-                <Button disabled={!authContext.isLoggedIn} onClick={onComment}>
+                <>
+                  <SendHorizontalIcon className="size-4" />
                   {t`送信`}
-                </Button>
+                </>
               )}
-            </div>
-            <div className="flex items-center space-x-2 pl-14 text-muted-foreground text-xs">
-              <Checkbox
-                id="sensitive-checkbox"
-                checked={isSensitive}
-                onCheckedChange={(checked: boolean) =>
-                  setIsSensitive(checked === true)
-                }
-                disabled={!authContext.isLoggedIn}
-              />
-              <label htmlFor="sensitive-checkbox">{t`隠し付き`}</label>
-              <CrossPlatformTooltip
-                text={t({
-                  message: `初期表示は非表示になります。クリックで表示されます。`,
-                  context: "Initially hidden from view. Click to display.",
-                })}
-              />
-            </div>
+            </Button>
           </div>
         )}
 

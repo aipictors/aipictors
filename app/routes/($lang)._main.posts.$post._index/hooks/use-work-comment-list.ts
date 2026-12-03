@@ -99,7 +99,6 @@ export function useWorkCommentList(props: WorkCommentListProps) {
   >(null)
   const handledPremiumCheckoutSessionRef = useRef<string | null>(null)
 
-  const [isSensitive, setIsSensitive] = useState(false)
 
   const [newComments, setNewComments] = useState<Comment[]>([])
 
@@ -285,8 +284,6 @@ export function useWorkCommentList(props: WorkCommentListProps) {
               workId: targetWorkId,
               text: text,
               stickerId: stickerId,
-              // TODO: Add isSensitive to GraphQL schema
-              // isSensitive: isSensitive ?? false,
             },
           },
         })
@@ -304,10 +301,9 @@ export function useWorkCommentList(props: WorkCommentListProps) {
         })
         clearCommentDraft()
         setComment("")
-        setIsSensitive(false)
 
         setNewComments([
-          { ...res.data.createWorkComment, isSensitive },
+          { ...res.data.createWorkComment, isSensitive: false },
           ...newComments,
         ])
       }
@@ -415,7 +411,6 @@ export function useWorkCommentList(props: WorkCommentListProps) {
     isOwnWork,
     isPremiumPurchaseDialogOpen,
     isPremiumPurchaseResultDialogOpen,
-    isSensitive,
     likedCommentIds,
     location,
     moderationSummaryMap,
@@ -433,7 +428,6 @@ export function useWorkCommentList(props: WorkCommentListProps) {
     setComment,
     setIsPremiumPurchaseDialogOpen,
     setIsPremiumPurchaseResultDialogOpen,
-    setIsSensitive,
     setNewComments,
     setNewReplyComments,
     setRecentStickerIds,
