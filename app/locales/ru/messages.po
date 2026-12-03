@@ -42668,3 +42668,163 @@ msgstr "Ведьма в ночном лесу"
 #: app/routes/($lang).generation._index/components/config-view/generation-config-output.tsx
 msgid "解像度"
 msgstr "Разрешение"
+
+#: app/routes/($lang).video-generation._index/components/video-generation-page.tsx
+msgid "画像ファイルを選んでください"
+msgstr "Выберите файл изображения"
+
+#: app/routes/($lang).video-generation._index/components/video-generation-page.tsx
+msgid "スタンダード以上"
+msgstr "Standard и выше"
+
+#: app/routes/($lang).video-generation._index/components/video-generation-page.tsx
+#: app/routes/($lang).video-generation._index/components/video-task-card.tsx
+msgid "{cost}コイン"
+msgstr "{cost} монет"
+
+#: app/routes/($lang).video-generation._index/components/video-generation-page.tsx
+msgid "例: 髪が風でゆれる、カメラがゆっくり近づく"
+msgstr "Например: волосы колышутся на ветру, камера медленно приближается"
+
+#: app/routes/($lang).video-generation._index/components/video-generation-page.tsx
+msgid "動きの指示（任意）"
+msgstr "Описание движения (необязательно)"
+
+#: app/routes/($lang).video-generation._index/components/video-generation-page.tsx
+msgid "コイン: -"
+msgstr "Монеты: -"
+
+#: app/routes/($lang).video-generation._index/components/video-task-card.tsx
+msgid "キャンセルしました"
+msgstr "Отменено"
+
+#: app/routes/($lang).video-generation._index/components/video-generation-page.tsx
+msgid "画像や文章から、最大10秒の動画を作れます（有料プラン限定）。"
+msgstr "Создавайте видео до 10 секунд по изображению или тексту (только на платных тарифах)."
+
+#: app/routes/($lang)._main.new.image/route.tsx
+msgid "生成した動画を読み込めませんでした。動画を選び直してください"
+msgstr "Не удалось загрузить созданное видео. Выберите видео ещё раз."
+
+#: app/routes/($lang).video-generation._index/components/video-generation-page.tsx
+msgid "動画の生成を受け付けました"
+msgstr "Запрос на создание видео принят"
+
+#: app/routes/($lang).video-generation._index/components/video-generation-page.tsx
+msgid "動画生成は準備中です"
+msgstr "Создание видео скоро появится"
+
+#: app/routes/($lang).video-generation._index/components/video-generation-page.tsx
+msgid "長さ"
+msgstr "Длительность"
+
+#: app/config.ts
+msgctxt "meta"
+msgid "AI動画生成（画像から・文章から）"
+msgstr "Генерация видео с ИИ (по изображению или тексту)"
+
+#: app/routes/($lang).video-generation._index/components/video-generation-page.tsx
+msgid "画像は10MB以下にしてください"
+msgstr "Размер изображения не должен превышать 10 МБ"
+
+#: app/routes/($lang).video-generation._index/components/video-generation-page.tsx
+#: app/routes/($lang).video-generation._index/route.tsx
+msgid "Aipictors動画生成"
+msgstr "Генерация видео Aipictors"
+
+#: app/routes/($lang).video-generation._index/components/video-generation-page.tsx
+msgid "{sec}秒"
+msgstr "{sec} с"
+
+#: app/routes/($lang).video-generation._index/components/video-generation-page.tsx
+msgid "最初の画像"
+msgstr "Начальное изображение"
+
+#: app/routes/($lang).video-generation._index/components/video-generation-page.tsx
+msgid "動画生成を使うにはログインしてください。"
+msgstr "Войдите, чтобы пользоваться созданием видео."
+
+#: app/routes/($lang).video-generation._index/components/video-task-card.tsx
+msgid "順番待ち"
+msgstr "В очереди"
+
+#: app/routes/($lang).video-generation._index/components/video-generation-page.tsx
+msgid "順番待ちの動画が多すぎます。完成してからもう一度お試しください"
+msgstr "Слишком много видео в очереди. Попробуйте снова после завершения."
+
+#: app/routes/($lang).video-generation._index/components/video-generation-page.tsx
+msgid "動画生成"
+msgstr "Генерация видео"
+
+#: app/routes/($lang).video-generation._index/components/video-generation-page.tsx
+msgid "実験的"
+msgstr "Экспериментально"
+
+#: app/routes/($lang).video-generation._index/components/video-generation-page.tsx
+msgid "文章から"
+msgstr "По тексту"
+
+#: app/routes/($lang).video-generation._index/components/video-generation-page.tsx
+msgid "今日の動画生成の上限に達しました"
+msgstr "Вы достигли сегодняшнего лимита создания видео"
+
+#: app/routes/($lang).video-generation._index/components/video-task-card.tsx
+msgid "{durationSec}秒"
+msgstr "{durationSec} с"
+
+#: app/routes/($lang).video-generation._index/components/video-generation-page.tsx
+msgid "今日 {usedToday} / {perDay} 本"
+msgstr "Сегодня: {usedToday} / {perDay}"
+
+#: app/routes/($lang).video-generation._index/components/video-generation-page.tsx
+msgid "動画生成はライト・スタンダード・プレミアムの有料プランで使えます。"
+msgstr "Создание видео доступно на платных тарифах Lite, Standard и Премиум."
+
+#: app/routes/($lang).video-generation._index/components/video-task-card.tsx
+msgid "生成に失敗しました。コインは返却されます。"
+msgstr "Не удалось создать видео. Монеты будут возвращены."
+
+#: app/routes/($lang).video-generation._index/components/video-generation-page.tsx
+msgid "例: 夕焼けの海辺を歩く猫、アニメ調"
+msgstr "Например: кот идёт по берегу моря на закате, в стиле аниме"
+
+#: app/routes/($lang).video-generation._index/components/video-generation-page.tsx
+msgid "動画生成は準備中です。もうしばらくお待ちください。"
+msgstr "Создание видео скоро появится. Пожалуйста, подождите ещё немного."
+
+#: app/routes/($lang).video-generation._index/components/video-generation-page.tsx
+msgid "選んだ画像"
+msgstr "Выбранное изображение"
+
+#: app/routes/($lang).video-generation._index/components/video-generation-page.tsx
+msgid "画質"
+msgstr "Качество"
+
+#: app/routes/($lang).video-generation._index/components/video-generation-page.tsx
+msgid "動画を生成"
+msgstr "Создать видео"
+
+#: app/routes/($lang).video-generation._index/components/video-generation-page.tsx
+msgid "動画の生成を始められませんでした"
+msgstr "Не удалось начать создание видео"
+
+#: app/config.ts
+msgctxt "meta"
+msgid "画像や文章から最大10秒のAI動画を作れます。有料プラン限定。できた動画はそのまま作品として投稿できます。"
+msgstr "Создавайте ИИ-видео до 10 секунд по изображению или тексту. Только на платных тарифах. Готовое видео можно сразу опубликовать как работу."
+
+#: app/routes/($lang).video-generation._index/components/video-generation-page.tsx
+msgid "動画生成はライト以上の有料プランで使えます"
+msgstr "Создание видео доступно на платных тарифах Lite и выше"
+
+#: app/routes/($lang).video-generation._index/components/video-generation-page.tsx
+msgid "まだ動画はありません。"
+msgstr "Видео пока нет."
+
+#: app/routes/($lang).video-generation._index/components/video-generation-page.tsx
+msgid "キャンセルできませんでした"
+msgstr "Не удалось отменить"
+
+#: app/routes/($lang).video-generation._index/components/video-task-card.tsx
+msgid "作品として投稿"
+msgstr "Опубликовать как работу"

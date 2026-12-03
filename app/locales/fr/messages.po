@@ -42670,3 +42670,163 @@ msgstr "Sorcière dans une forêt nocturne"
 #: app/routes/($lang).generation._index/components/config-view/generation-config-output.tsx
 msgid "解像度"
 msgstr "Résolution"
+
+#: app/routes/($lang).video-generation._index/components/video-generation-page.tsx
+msgid "画像ファイルを選んでください"
+msgstr "Veuillez choisir un fichier image"
+
+#: app/routes/($lang).video-generation._index/components/video-generation-page.tsx
+msgid "スタンダード以上"
+msgstr "Standard ou supérieur"
+
+#: app/routes/($lang).video-generation._index/components/video-generation-page.tsx
+#: app/routes/($lang).video-generation._index/components/video-task-card.tsx
+msgid "{cost}コイン"
+msgstr "{cost} pièces"
+
+#: app/routes/($lang).video-generation._index/components/video-generation-page.tsx
+msgid "例: 髪が風でゆれる、カメラがゆっくり近づく"
+msgstr "Ex. : les cheveux ondulent dans le vent, la caméra s'approche lentement"
+
+#: app/routes/($lang).video-generation._index/components/video-generation-page.tsx
+msgid "動きの指示（任意）"
+msgstr "Instructions de mouvement (facultatif)"
+
+#: app/routes/($lang).video-generation._index/components/video-generation-page.tsx
+msgid "コイン: -"
+msgstr "Pièces : -"
+
+#: app/routes/($lang).video-generation._index/components/video-task-card.tsx
+msgid "キャンセルしました"
+msgstr "Annulé"
+
+#: app/routes/($lang).video-generation._index/components/video-generation-page.tsx
+msgid "画像や文章から、最大10秒の動画を作れます（有料プラン限定）。"
+msgstr "Créez des vidéos de 10 secondes maximum à partir d'une image ou d'un texte (formules payantes uniquement)."
+
+#: app/routes/($lang)._main.new.image/route.tsx
+msgid "生成した動画を読み込めませんでした。動画を選び直してください"
+msgstr "Impossible de charger la vidéo générée. Veuillez la sélectionner à nouveau."
+
+#: app/routes/($lang).video-generation._index/components/video-generation-page.tsx
+msgid "動画の生成を受け付けました"
+msgstr "Votre demande de génération de vidéo a été prise en compte"
+
+#: app/routes/($lang).video-generation._index/components/video-generation-page.tsx
+msgid "動画生成は準備中です"
+msgstr "La génération de vidéo arrive bientôt"
+
+#: app/routes/($lang).video-generation._index/components/video-generation-page.tsx
+msgid "長さ"
+msgstr "Durée"
+
+#: app/config.ts
+msgctxt "meta"
+msgid "AI動画生成（画像から・文章から）"
+msgstr "Génération de vidéo par IA (à partir d'images ou de texte)"
+
+#: app/routes/($lang).video-generation._index/components/video-generation-page.tsx
+msgid "画像は10MB以下にしてください"
+msgstr "L'image doit faire 10 Mo maximum"
+
+#: app/routes/($lang).video-generation._index/components/video-generation-page.tsx
+#: app/routes/($lang).video-generation._index/route.tsx
+msgid "Aipictors動画生成"
+msgstr "Génération de vidéo Aipictors"
+
+#: app/routes/($lang).video-generation._index/components/video-generation-page.tsx
+msgid "{sec}秒"
+msgstr "{sec} s"
+
+#: app/routes/($lang).video-generation._index/components/video-generation-page.tsx
+msgid "最初の画像"
+msgstr "Image de départ"
+
+#: app/routes/($lang).video-generation._index/components/video-generation-page.tsx
+msgid "動画生成を使うにはログインしてください。"
+msgstr "Connectez-vous pour utiliser la génération de vidéo."
+
+#: app/routes/($lang).video-generation._index/components/video-task-card.tsx
+msgid "順番待ち"
+msgstr "En file d'attente"
+
+#: app/routes/($lang).video-generation._index/components/video-generation-page.tsx
+msgid "順番待ちの動画が多すぎます。完成してからもう一度お試しください"
+msgstr "Trop de vidéos sont en attente. Réessayez lorsque certaines seront terminées."
+
+#: app/routes/($lang).video-generation._index/components/video-generation-page.tsx
+msgid "動画生成"
+msgstr "Génération de vidéo"
+
+#: app/routes/($lang).video-generation._index/components/video-generation-page.tsx
+msgid "実験的"
+msgstr "Expérimental"
+
+#: app/routes/($lang).video-generation._index/components/video-generation-page.tsx
+msgid "文章から"
+msgstr "À partir d'un texte"
+
+#: app/routes/($lang).video-generation._index/components/video-generation-page.tsx
+msgid "今日の動画生成の上限に達しました"
+msgstr "Vous avez atteint la limite de génération de vidéo du jour"
+
+#: app/routes/($lang).video-generation._index/components/video-task-card.tsx
+msgid "{durationSec}秒"
+msgstr "{durationSec} s"
+
+#: app/routes/($lang).video-generation._index/components/video-generation-page.tsx
+msgid "今日 {usedToday} / {perDay} 本"
+msgstr "Aujourd'hui : {usedToday} / {perDay}"
+
+#: app/routes/($lang).video-generation._index/components/video-generation-page.tsx
+msgid "動画生成はライト・スタンダード・プレミアムの有料プランで使えます。"
+msgstr "La génération de vidéo est disponible avec les formules payantes Lite, Standard et Premium."
+
+#: app/routes/($lang).video-generation._index/components/video-task-card.tsx
+msgid "生成に失敗しました。コインは返却されます。"
+msgstr "La génération a échoué. Vos pièces seront remboursées."
+
+#: app/routes/($lang).video-generation._index/components/video-generation-page.tsx
+msgid "例: 夕焼けの海辺を歩く猫、アニメ調"
+msgstr "Ex. : un chat marchant sur une plage au coucher du soleil, style anime"
+
+#: app/routes/($lang).video-generation._index/components/video-generation-page.tsx
+msgid "動画生成は準備中です。もうしばらくお待ちください。"
+msgstr "La génération de vidéo arrive bientôt. Merci de patienter encore un peu."
+
+#: app/routes/($lang).video-generation._index/components/video-generation-page.tsx
+msgid "選んだ画像"
+msgstr "Image sélectionnée"
+
+#: app/routes/($lang).video-generation._index/components/video-generation-page.tsx
+msgid "画質"
+msgstr "Qualité"
+
+#: app/routes/($lang).video-generation._index/components/video-generation-page.tsx
+msgid "動画を生成"
+msgstr "Générer la vidéo"
+
+#: app/routes/($lang).video-generation._index/components/video-generation-page.tsx
+msgid "動画の生成を始められませんでした"
+msgstr "Impossible de lancer la génération de la vidéo"
+
+#: app/config.ts
+msgctxt "meta"
+msgid "画像や文章から最大10秒のAI動画を作れます。有料プラン限定。できた動画はそのまま作品として投稿できます。"
+msgstr "Créez des vidéos IA de 10 secondes maximum à partir d'une image ou d'un texte. Formules payantes uniquement. La vidéo obtenue peut être publiée directement comme œuvre."
+
+#: app/routes/($lang).video-generation._index/components/video-generation-page.tsx
+msgid "動画生成はライト以上の有料プランで使えます"
+msgstr "La génération de vidéo est disponible à partir de la formule payante Lite"
+
+#: app/routes/($lang).video-generation._index/components/video-generation-page.tsx
+msgid "まだ動画はありません。"
+msgstr "Aucune vidéo pour le moment."
+
+#: app/routes/($lang).video-generation._index/components/video-generation-page.tsx
+msgid "キャンセルできませんでした"
+msgstr "Impossible d'annuler"
+
+#: app/routes/($lang).video-generation._index/components/video-task-card.tsx
+msgid "作品として投稿"
+msgstr "Publier comme œuvre"

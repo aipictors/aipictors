@@ -42668,3 +42668,163 @@ msgstr "밤의 숲속 마녀"
 #: app/routes/($lang).generation._index/components/config-view/generation-config-output.tsx
 msgid "解像度"
 msgstr "해상도"
+
+#: app/routes/($lang).video-generation._index/components/video-generation-page.tsx
+msgid "画像ファイルを選んでください"
+msgstr "이미지 파일을 선택해 주세요"
+
+#: app/routes/($lang).video-generation._index/components/video-generation-page.tsx
+msgid "スタンダード以上"
+msgstr "Standard 이상"
+
+#: app/routes/($lang).video-generation._index/components/video-generation-page.tsx
+#: app/routes/($lang).video-generation._index/components/video-task-card.tsx
+msgid "{cost}コイン"
+msgstr "{cost}코인"
+
+#: app/routes/($lang).video-generation._index/components/video-generation-page.tsx
+msgid "例: 髪が風でゆれる、カメラがゆっくり近づく"
+msgstr "예: 머리카락이 바람에 흔들린다, 카메라가 천천히 다가간다"
+
+#: app/routes/($lang).video-generation._index/components/video-generation-page.tsx
+msgid "動きの指示（任意）"
+msgstr "움직임 지시 (선택)"
+
+#: app/routes/($lang).video-generation._index/components/video-generation-page.tsx
+msgid "コイン: -"
+msgstr "코인: -"
+
+#: app/routes/($lang).video-generation._index/components/video-task-card.tsx
+msgid "キャンセルしました"
+msgstr "취소했습니다"
+
+#: app/routes/($lang).video-generation._index/components/video-generation-page.tsx
+msgid "画像や文章から、最大10秒の動画を作れます（有料プラン限定）。"
+msgstr "이미지나 문장으로 최대 10초 길이의 동영상을 만들 수 있어요 (유료 플랜 한정)."
+
+#: app/routes/($lang)._main.new.image/route.tsx
+msgid "生成した動画を読み込めませんでした。動画を選び直してください"
+msgstr "생성한 동영상을 불러오지 못했습니다. 동영상을 다시 선택해 주세요."
+
+#: app/routes/($lang).video-generation._index/components/video-generation-page.tsx
+msgid "動画の生成を受け付けました"
+msgstr "동영상 생성을 접수했습니다"
+
+#: app/routes/($lang).video-generation._index/components/video-generation-page.tsx
+msgid "動画生成は準備中です"
+msgstr "동영상 생성은 준비 중입니다"
+
+#: app/routes/($lang).video-generation._index/components/video-generation-page.tsx
+msgid "長さ"
+msgstr "길이"
+
+#: app/config.ts
+msgctxt "meta"
+msgid "AI動画生成（画像から・文章から）"
+msgstr "AI 동영상 생성 (이미지로・문장으로)"
+
+#: app/routes/($lang).video-generation._index/components/video-generation-page.tsx
+msgid "画像は10MB以下にしてください"
+msgstr "이미지는 10MB 이하로 해 주세요"
+
+#: app/routes/($lang).video-generation._index/components/video-generation-page.tsx
+#: app/routes/($lang).video-generation._index/route.tsx
+msgid "Aipictors動画生成"
+msgstr "Aipictors 동영상 생성"
+
+#: app/routes/($lang).video-generation._index/components/video-generation-page.tsx
+msgid "{sec}秒"
+msgstr "{sec}초"
+
+#: app/routes/($lang).video-generation._index/components/video-generation-page.tsx
+msgid "最初の画像"
+msgstr "시작 이미지"
+
+#: app/routes/($lang).video-generation._index/components/video-generation-page.tsx
+msgid "動画生成を使うにはログインしてください。"
+msgstr "동영상 생성을 사용하려면 로그인해 주세요."
+
+#: app/routes/($lang).video-generation._index/components/video-task-card.tsx
+msgid "順番待ち"
+msgstr "순서 대기 중"
+
+#: app/routes/($lang).video-generation._index/components/video-generation-page.tsx
+msgid "順番待ちの動画が多すぎます。完成してからもう一度お試しください"
+msgstr "대기 중인 동영상이 너무 많습니다. 완성된 후에 다시 시도해 주세요."
+
+#: app/routes/($lang).video-generation._index/components/video-generation-page.tsx
+msgid "動画生成"
+msgstr "동영상 생성"
+
+#: app/routes/($lang).video-generation._index/components/video-generation-page.tsx
+msgid "実験的"
+msgstr "실험적"
+
+#: app/routes/($lang).video-generation._index/components/video-generation-page.tsx
+msgid "文章から"
+msgstr "문장으로"
+
+#: app/routes/($lang).video-generation._index/components/video-generation-page.tsx
+msgid "今日の動画生成の上限に達しました"
+msgstr "오늘의 동영상 생성 한도에 도달했습니다"
+
+#: app/routes/($lang).video-generation._index/components/video-task-card.tsx
+msgid "{durationSec}秒"
+msgstr "{durationSec}초"
+
+#: app/routes/($lang).video-generation._index/components/video-generation-page.tsx
+msgid "今日 {usedToday} / {perDay} 本"
+msgstr "오늘 {usedToday} / {perDay}편"
+
+#: app/routes/($lang).video-generation._index/components/video-generation-page.tsx
+msgid "動画生成はライト・スタンダード・プレミアムの有料プランで使えます。"
+msgstr "동영상 생성은 Lite・Standard・프리미엄 유료 플랜에서 사용할 수 있어요."
+
+#: app/routes/($lang).video-generation._index/components/video-task-card.tsx
+msgid "生成に失敗しました。コインは返却されます。"
+msgstr "생성에 실패했습니다. 코인은 반환됩니다."
+
+#: app/routes/($lang).video-generation._index/components/video-generation-page.tsx
+msgid "例: 夕焼けの海辺を歩く猫、アニメ調"
+msgstr "예: 노을 진 해변을 걷는 고양이, 애니메이션풍"
+
+#: app/routes/($lang).video-generation._index/components/video-generation-page.tsx
+msgid "動画生成は準備中です。もうしばらくお待ちください。"
+msgstr "동영상 생성은 준비 중입니다. 조금만 기다려 주세요."
+
+#: app/routes/($lang).video-generation._index/components/video-generation-page.tsx
+msgid "選んだ画像"
+msgstr "선택한 이미지"
+
+#: app/routes/($lang).video-generation._index/components/video-generation-page.tsx
+msgid "画質"
+msgstr "화질"
+
+#: app/routes/($lang).video-generation._index/components/video-generation-page.tsx
+msgid "動画を生成"
+msgstr "동영상 생성하기"
+
+#: app/routes/($lang).video-generation._index/components/video-generation-page.tsx
+msgid "動画の生成を始められませんでした"
+msgstr "동영상 생성을 시작하지 못했습니다"
+
+#: app/config.ts
+msgctxt "meta"
+msgid "画像や文章から最大10秒のAI動画を作れます。有料プラン限定。できた動画はそのまま作品として投稿できます。"
+msgstr "이미지나 문장으로 최대 10초의 AI 동영상을 만들 수 있어요. 유료 플랜 한정. 완성된 동영상은 그대로 작품으로 투고할 수 있어요."
+
+#: app/routes/($lang).video-generation._index/components/video-generation-page.tsx
+msgid "動画生成はライト以上の有料プランで使えます"
+msgstr "동영상 생성은 Lite 이상의 유료 플랜에서 사용할 수 있어요"
+
+#: app/routes/($lang).video-generation._index/components/video-generation-page.tsx
+msgid "まだ動画はありません。"
+msgstr "아직 동영상이 없습니다."
+
+#: app/routes/($lang).video-generation._index/components/video-generation-page.tsx
+msgid "キャンセルできませんでした"
+msgstr "취소하지 못했습니다"
+
+#: app/routes/($lang).video-generation._index/components/video-task-card.tsx
+msgid "作品として投稿"
+msgstr "작품으로 투고"

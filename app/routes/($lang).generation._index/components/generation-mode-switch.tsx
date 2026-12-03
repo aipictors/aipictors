@@ -1,5 +1,6 @@
 import { useLingui } from "@lingui/react/macro"
-import { BoxIcon, TypeIcon } from "lucide-react"
+import { BoxIcon, ClapperboardIcon, TypeIcon } from "lucide-react"
+import { useVideoGenerationEnabled } from "~/hooks/use-video-generation-enabled"
 import { Link } from "~/lib/app/locale-router"
 import { cn } from "~/lib/utils"
 
@@ -16,10 +17,10 @@ type Props = {
  */
 export function GenerationModeSwitch(props: Props) {
   const { t } = useLingui()
+  const videoEnabled = useVideoGenerationEnabled()
   const itemClass =
     "flex h-full min-w-0 items-center justify-center gap-1.5 rounded-full px-3 font-semibold transition-colors"
-  const idle =
-    "text-muted-foreground hover:bg-background hover:text-foreground"
+  const idle = "text-muted-foreground hover:bg-background hover:text-foreground"
   const active =
     "bg-gradient-to-r from-fuchsia-500 to-violet-500 text-white shadow"
   return (
@@ -77,6 +78,17 @@ export function GenerationModeSwitch(props: Props) {
           <span className="truncate">
             {props.isCompact ? t`構図（3D）` : t`構図から生成（3Dスタジオ）`}
           </span>
+        </Link>
+      )}
+      {videoEnabled && (
+        <Link
+          to="/video-generation"
+          prefetch="intent"
+          className={cn(itemClass, idle)}
+          data-testid="mode-to-video"
+        >
+          <ClapperboardIcon className="size-4 shrink-0" />
+          <span className="truncate">{t`動画`}</span>
         </Link>
       )}
     </nav>

@@ -27,7 +27,8 @@ const toActiveTab = (remainder: string, myPaths: string[]): TabKey | null => {
     return "home"
   }
   if (/^\/(?:search|tags)(?:\/|$)/.test(remainder)) return "search"
-  if (/^\/generation(?:\/|$)/.test(remainder)) return "generation"
+  if (/^\/(?:generation|video-generation)(?:\/|$)/.test(remainder))
+    return "generation"
   if (/^\/new(?:\/|$)/.test(remainder)) return "post"
   if (/^\/my(?:\/|$)/.test(remainder)) return "my"
   if (

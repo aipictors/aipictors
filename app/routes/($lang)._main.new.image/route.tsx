@@ -18,6 +18,9 @@ import {
 } from "react"
 import type { LoaderFunctionArgs } from "react-router-dom"
 import { toast } from "sonner"
+import { captureVideoThumbnail } from "~/utils/capture-video-thumbnail"
+import { toVideoDurationSeconds } from "~/utils/video-upload-limit"
+import { isSafeVideoUrl } from "~/routes/($lang).video-generation._index/utils/video-generation-utils"
 import { safeParse } from "valibot"
 import {
   AlertDialog,
@@ -370,6 +373,47 @@ export default function NewImage() {
     })
     setMediaType(videoFile ? "video" : requestedMediaType)
   }
+
+  // 動画生成の「作品として投稿」: videoUrl の mp4 を取り込んで動画として選ぶ
+  const importedVideoUrlRef = useRef<string | null>(null)
+  const videoUrlParam = searchParams.get("videoUrl")
+  // biome-ignore lint/correctness/useExhaustiveDependencies: URL ごとに 1 回だけ取り込む
+  useEffect(() => {
+    if (requestedMediaType !== "video") return
+    if (!isSafeVideoUrl(videoUrlParam) || videoUrlParam === null) return
+    if (importedVideoUrlRef.current === videoUrlParam) return
+    importedVideoUrlRef.current = videoUrlParam
+    let objectUrl: string | null = null
+    void (async () => {
+      try {
+        const response = await fetch(videoUrlParam)
+        if (!response.ok) throw new Error("fetch")
+        const blob = await response.blob()
+        const file = new File([blob], "generated-video.mp4", {
+          type: "video/mp4",
+        })
+        const video = document.createElement("video")
+        objectUrl = URL.createObjectURL(file)
+        video.src = objectUrl
+        await new Promise<void>((resolve, reject) => {
+          video.onloadedmetadata = () => resolve()
+          video.onerror = () => reject(new Error("metadata"))
+        })
+        onVideoChange(file, toVideoDurationSeconds(video.duration))
+        const thumbnailUrl = await captureVideoThumbnail(video).catch(
+          () => null,
+        )
+        if (thumbnailUrl) {
+          dispatch({ type: "SET_THUMBNAIL_BASE64", payload: thumbnailUrl })
+        }
+      } catch {
+        importedVideoUrlRef.current = null
+        toast(tl`生成した動画を読み込めませんでした。動画を選び直してください`)
+      } finally {
+        if (objectUrl) URL.revokeObjectURL(objectUrl)
+      }
+    })()
+  }, [videoUrlParam, requestedMediaType])
 
   const onImageSelectionChange = (itemsCount: number) => {
     if (itemsCount > 0 && state.videoFile) {
