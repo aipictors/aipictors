@@ -2,7 +2,7 @@ import { useLingui } from "@lingui/react/macro"
 import { useQuery } from "@apollo/client/index"
 import { graphql } from "gql.tada"
 import { CheckIcon, DownloadIcon, LinkIcon, Share2Icon } from "lucide-react"
-import { useState } from "react"
+import { useEffect, useState } from "react"
 import { toast } from "sonner"
 import {
   Dialog,
@@ -11,12 +11,17 @@ import {
   DialogHeader,
   DialogTitle,
 } from "~/components/ui/dialog"
+import { useLocale } from "~/hooks/use-locale"
 import {
+  ACHIEVEMENT_CARD_LANGS,
+  type AchievementCardLang,
+  toAchievementCardLang,
   toAchievementShareCardUrl,
   toAchievementSharePageUrl,
   toAchievementShareText,
   toShareIntentUrls,
 } from "~/lib/achievements/achievement-share"
+import { getLinguiI18n, loadLinguiCatalog } from "~/lib/i18n/lingui"
 import { cn } from "~/lib/utils"
 
 export type AchievementShareTarget = {
@@ -78,9 +83,29 @@ const ThreadsLogo = () => (
  * 実績カードのシェア（カードの見本・X / LINE / Bluesky / Threads・リンクのコピー・画像の保存・端末の共有）
  */
 export function AchievementShareDialog(props: Props) {
-  const { t, i18n } = useLingui()
+  const { t } = useLingui()
+  const locale = useLocale()
   const [isImageLoaded, setIsImageLoaded] = useState(false)
   const [isCopied, setIsCopied] = useState(false)
+  // カードとシェアの文の言語（初期は今の画面の言語。日本語以外は英語）
+  const [cardLang, setCardLang] = useState<AchievementCardLang>(() =>
+    toAchievementCardLang(locale),
+  )
+  // 英語の文の訳を読み終えたら true（読むまでは元の日本語の文が出てしまうので待つ）
+  const [catalogLang, setCatalogLang] = useState<AchievementCardLang | null>(
+    null,
+  )
+  useEffect(() => {
+    let isActive = true
+    loadLinguiCatalog(cardLang === "en" ? "en" : "ja")
+      .catch(() => undefined)
+      .then(() => {
+        if (isActive) setCatalogLang(cardLang)
+      })
+    return () => {
+      isActive = false
+    }
+  }, [cardLang])
 
   const target = props.target
 
@@ -89,6 +114,13 @@ export function AchievementShareDialog(props: Props) {
     skip: target === null,
     variables: { userId: target?.userId ?? "" },
     fetchPolicy: "network-only",
+  })
+
+  // 実績の名前は日本語と英語がある（カードの言語に合わせる）
+  const { data: highlightData } = useQuery(achievementShareHighlightQuery, {
+    skip: target === null || !target.highlight,
+    variables: { userId: target?.userId ?? "" },
+    fetchPolicy: "cache-first",
   })
 
   if (target === null) {
@@ -119,17 +151,30 @@ export function AchievementShareDialog(props: Props) {
     userId: target.userId,
     unlockedCount: summary.unlockedCount,
     highlight: target.highlight?.key,
+    lang: cardLang,
   })
   const pageUrl = toAchievementSharePageUrl({
     userId: target.userId,
     highlight: target.highlight?.key,
+    lang: cardLang,
   })
-  const text = toAchievementShareText(i18n, {
+  const highlightItem = target.highlight
+    ? highlightData?.achievements.find(
+        (item) => item.key === target.highlight?.key,
+      )
+    : undefined
+  const highlightName = highlightItem
+    ? cardLang === "en"
+      ? highlightItem.enName
+      : highlightItem.name
+    : target.highlight?.name
+  const text = toAchievementShareText(getLinguiI18n(cardLang), {
     level: summary.level,
     unlockedCount: summary.unlockedCount,
     totalCount: summary.totalCount,
-    highlightName: target.highlight?.name,
+    highlightName,
   })
+  const isTextReady = catalogLang === cardLang
   const intents = toShareIntentUrls({ text, url: pageUrl })
 
   const copyLink = async () => {
@@ -224,11 +269,41 @@ export function AchievementShareDialog(props: Props) {
           </DialogDescription>
         </DialogHeader>
 
+        <div
+          role="radiogroup"
+          aria-label={t`カードの言語`}
+          className="flex items-center gap-2"
+        >
+          <span className="text-muted-foreground text-sm">{t`カードの言語`}</span>
+          {ACHIEVEMENT_CARD_LANGS.map((lang) => (
+            <button
+              key={lang}
+              type="button"
+              role="radio"
+              aria-checked={cardLang === lang}
+              onClick={() => {
+                if (lang === cardLang) return
+                setIsImageLoaded(false)
+                setCardLang(lang)
+              }}
+              className={cn(
+                "h-8 rounded-full border px-4 font-bold text-sm transition active:scale-95",
+                cardLang === lang
+                  ? "border-transparent bg-gradient-to-r from-pink-500 to-violet-600 text-white"
+                  : "bg-card hover:bg-muted",
+              )}
+            >
+              {lang === "ja" ? "日本語" : "English"}
+            </button>
+          ))}
+        </div>
+
         <div className="relative aspect-[1200/630] w-full overflow-hidden rounded-xl border bg-gradient-to-br from-indigo-950 via-violet-900 to-pink-800">
           {!isImageLoaded && (
             <div className="absolute inset-0 animate-pulse bg-white/10" />
           )}
           <img
+            key={cardUrl}
             ref={(element) => {
               // キャッシュから読めたときは onLoad より先に読み終わっていることがある
               if (element?.complete && element.naturalWidth > 0) {
@@ -249,7 +324,8 @@ export function AchievementShareDialog(props: Props) {
           {services.map((service) => (
             <a
               key={service.label}
-              href={service.href}
+              href={isTextReady ? service.href : undefined}
+              aria-disabled={!isTextReady}
               target="_blank"
               rel="noopener noreferrer"
               className={cn(
@@ -299,6 +375,16 @@ export function AchievementShareDialog(props: Props) {
     </Dialog>
   )
 }
+
+const achievementShareHighlightQuery = graphql(
+  `query AchievementShareHighlight($userId: ID) {
+    achievements(userId: $userId) {
+      key
+      name
+      enName
+    }
+  }`,
+)
 
 const achievementShareSummaryQuery = graphql(
   `query AchievementShareSummary($userId: ID) {

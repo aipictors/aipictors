@@ -1,5 +1,6 @@
 import { expect, test } from "bun:test"
 import {
+  toAchievementCardLang,
   toAchievementShareCardUrl,
   toAchievementSharePageUrl,
   toAchievementShareText,
@@ -38,4 +39,28 @@ test("シェアの文と各サービスの URL", () => {
   const intents = toShareIntentUrls({ text, url })
   expect(intents.x).toStartWith("https://x.com/intent/post?text=")
   expect(decodeURIComponent(intents.bluesky)).toContain(url)
+})
+
+test("英語のカードはバージョンに -en を付けて別の画像にし、シェアのページも英語にする", () => {
+  const now = new Date("2026-11-01T14:30:00Z")
+  expect(
+    toAchievementShareCardUrl({
+      userId: "1",
+      unlockedCount: 115,
+      highlight: "works-300",
+      lang: "en",
+      now,
+    }),
+  ).toBe(
+    "https://card.aipictors.com/achievements/1/115-20261101-en/works-300.png",
+  )
+  expect(
+    toAchievementShareCardUrl({ userId: "1", unlockedCount: 115, lang: "ja", now }),
+  ).toBe("https://card.aipictors.com/achievements/1/115-20261101.png")
+  expect(toAchievementSharePageUrl({ userId: "1", lang: "en" })).toBe(
+    "https://www.aipictors.com/en/achievements?user=1",
+  )
+  expect(toAchievementCardLang(undefined)).toBe("ja")
+  expect(toAchievementCardLang("en")).toBe("en")
+  expect(toAchievementCardLang("de")).toBe("en")
 })

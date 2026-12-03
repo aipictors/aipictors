@@ -8,7 +8,10 @@ import { graphql } from "gql.tada"
 import { Suspense } from "react"
 import { AppLoadingPage } from "~/components/app/app-loading-page"
 import { config, META } from "~/config"
-import { toAchievementShareCardUrl } from "~/lib/achievements/achievement-share"
+import {
+  toAchievementCardLang,
+  toAchievementShareCardUrl,
+} from "~/lib/achievements/achievement-share"
 import { getLinguiI18nForLang } from "~/lib/i18n/lingui"
 import { loaderClient } from "~/lib/loader-client"
 import { AchievementsPage } from "~/routes/($lang)._main.achievements._index/components/achievements-page"
@@ -34,11 +37,18 @@ export async function loader(props: LoaderFunctionArgs) {
     if (!user || !summary) {
       return { share: null }
     }
-    const highlightName =
+    // ページの言語（/en/… など）に合わせて、カードの文言と実績名を英語にする
+    const lang = toAchievementCardLang(props.params.lang)
+    const highlightItem =
       highlight === null
         ? null
-        : (summary.featured.find((item) => item.key === highlight)?.name ??
-          null)
+        : (summary.featured.find((item) => item.key === highlight) ?? null)
+    const highlightName =
+      highlightItem === null
+        ? null
+        : lang === "en"
+          ? highlightItem.enName
+          : highlightItem.name
     return {
       share: {
         name: user.name,
@@ -50,6 +60,7 @@ export async function loader(props: LoaderFunctionArgs) {
           userId,
           unlockedCount: summary.unlockedCount,
           highlight,
+          lang,
         }),
       },
     }
@@ -118,6 +129,7 @@ const achievementShareQuery = graphql(
       featured {
         key
         name
+        enName
       }
     }
   }`,

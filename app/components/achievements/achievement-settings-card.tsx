@@ -1,7 +1,7 @@
 import { useLingui } from "@lingui/react/macro"
 import { useMutation, useQuery } from "@apollo/client/index"
 import { graphql } from "gql.tada"
-import { SettingsIcon } from "lucide-react"
+import { ArrowLeftIcon, ArrowRightIcon, SettingsIcon, XIcon } from "lucide-react"
 import { toast } from "sonner"
 import { AchievementBadge } from "~/components/achievements/achievement-badge"
 import { Switch } from "~/components/ui/switch"
@@ -16,7 +16,12 @@ type Settings = {
   isUnlockNoticeOff: boolean
   commentBadgeMode: CommentBadgeMode
   commentBadgeKey: string | null
+  /** プロフィールのショーケースに出す実績（並べた順。空はおまかせ） */
+  showcaseKeys: string[]
 }
+
+/** ショーケースに並べられる最大数（API と同じ） */
+const SHOWCASE_LIMIT = 6
 
 type Props = {
   /** コメントに出すバッジとして選べる実績（達成済みで、隠し実績でないもの） */
@@ -55,8 +60,11 @@ export function AchievementSettingsCard(props: Props) {
             commentBadgeMode: next.commentBadgeMode,
             // 空文字は「おまかせ（いちばん上のランクのもの）」
             commentBadgeKey: next.commentBadgeKey ?? "",
+            showcaseKeys: next.showcaseKeys,
           },
         },
+        // プロフィールに出ているショーケースも、選び直した並びに入れ替える
+        refetchQueries: ["UserAchievementShowcase"],
         optimisticResponse: {
           updateAchievementSettings: {
             __typename: "AchievementSettingsNode",
@@ -106,6 +114,36 @@ export function AchievementSettingsCard(props: Props) {
         ? selectedBadge.name
         : selectedBadge.enName
 
+  const limit = SHOWCASE_LIMIT
+  const showcaseItems = settings.showcaseKeys.flatMap((key) => {
+    const badge = badges.find((item) => item.key === key)
+    return badge === undefined ? [] : [badge]
+  })
+  const showcaseKeySet = new Set(showcaseItems.map((item) => item.key))
+  const moveShowcase = (index: number, offset: -1 | 1) => {
+    const keys = showcaseItems.map((item) => item.key)
+    const target = index + offset
+    if (target < 0 || target >= keys.length) return
+    const moved = keys[index]
+    const other = keys[target]
+    if (moved === undefined || other === undefined) return
+    keys[index] = other
+    keys[target] = moved
+    void save({ showcaseKeys: keys })
+  }
+  const toggleShowcase = (key: string) => {
+    const keys = showcaseItems.map((item) => item.key)
+    if (showcaseKeySet.has(key)) {
+      void save({ showcaseKeys: keys.filter((item) => item !== key) })
+      return
+    }
+    if (keys.length >= SHOWCASE_LIMIT) {
+      toast.error(tl`プロフィールに出せる実績は ${limit} 個までです`)
+      return
+    }
+    void save({ showcaseKeys: [...keys, key] })
+  }
+
   const commentBadgeModes: { value: CommentBadgeMode; label: string }[] = [
     { value: "LEVEL", label: tl`レベル` },
     { value: "BADGE", label: tl`バッジ` },
@@ -139,6 +177,97 @@ export function AchievementSettingsCard(props: Props) {
           />
         </div>
       ))}
+      <div className="space-y-2 border-t pt-3">
+        <p className="font-medium text-sm">{tl`プロフィールに出す実績`}</p>
+        <p className="text-muted-foreground text-xs">
+          {showcaseItems.length === 0
+            ? tl`おまかせ（ランクの高いものから自動で出ます）。下から選ぶと、選んだ実績を選んだ順に出します`
+            : tl`選んだ実績を、この順にプロフィールへ出します（${limit} 個まで）`}
+        </p>
+        {showcaseItems.length > 0 && (
+          <div className="flex flex-wrap gap-2">
+            {showcaseItems.map((badge, index) => (
+              <div
+                key={badge.key}
+                className="flex items-center gap-0.5 rounded-full border bg-background/60 py-1 pr-1 pl-2"
+              >
+                <AchievementBadge
+                  achievementKey={badge.key}
+                  name={t.value(badge.name, badge.enName)}
+                  tier={badge.tier}
+                  isHidden={badge.isHidden}
+                  isUnlocked={true}
+                  size={30}
+                />
+                <button
+                  type="button"
+                  aria-label={tl`前へ`}
+                  disabled={loading || index === 0}
+                  onClick={() => moveShowcase(index, -1)}
+                  className="rounded-full p-1.5 text-muted-foreground hover:text-foreground disabled:opacity-30"
+                >
+                  <ArrowLeftIcon className="size-4" />
+                </button>
+                <button
+                  type="button"
+                  aria-label={tl`後ろへ`}
+                  disabled={loading || index === showcaseItems.length - 1}
+                  onClick={() => moveShowcase(index, 1)}
+                  className="rounded-full p-1.5 text-muted-foreground hover:text-foreground disabled:opacity-30"
+                >
+                  <ArrowRightIcon className="size-4" />
+                </button>
+                <button
+                  type="button"
+                  aria-label={tl`外す`}
+                  disabled={loading}
+                  onClick={() => toggleShowcase(badge.key)}
+                  className="rounded-full p-1.5 text-muted-foreground hover:text-foreground"
+                >
+                  <XIcon className="size-4" />
+                </button>
+              </div>
+            ))}
+          </div>
+        )}
+        <div className="flex max-h-44 flex-wrap gap-1.5 overflow-y-auto rounded-xl border bg-background/60 p-2">
+          {badges.map((badge) => (
+            <button
+              key={badge.key}
+              type="button"
+              aria-pressed={showcaseKeySet.has(badge.key)}
+              aria-label={t.value(badge.name, badge.enName)}
+              title={t.value(badge.name, badge.enName)}
+              disabled={loading}
+              onClick={() => toggleShowcase(badge.key)}
+              className={cn(
+                "flex size-11 items-center justify-center rounded-full transition hover:scale-105",
+                showcaseKeySet.has(badge.key) &&
+                  "bg-primary/10 ring-2 ring-primary",
+              )}
+            >
+              <AchievementBadge
+                achievementKey={badge.key}
+                name={t.value(badge.name, badge.enName)}
+                tier={badge.tier}
+                isHidden={badge.isHidden}
+                isUnlocked={true}
+                size={36}
+              />
+            </button>
+          ))}
+        </div>
+        {showcaseItems.length > 0 && (
+          <button
+            type="button"
+            disabled={loading}
+            onClick={() => void save({ showcaseKeys: [] })}
+            className="font-medium text-muted-foreground text-xs underline hover:text-foreground"
+          >
+            {tl`おまかせに戻す`}
+          </button>
+        )}
+      </div>
       <div className="space-y-2 border-t pt-3">
         <p className="font-medium text-sm">
           {tl`コメントの名前の横に出すもの`}
@@ -231,6 +360,7 @@ export const achievementSettingsQuery = graphql(
       isUnlockNoticeOff
       commentBadgeMode
       commentBadgeKey
+      showcaseKeys
     }
   }`,
 )
@@ -243,6 +373,7 @@ const updateAchievementSettingsMutation = graphql(
       isUnlockNoticeOff
       commentBadgeMode
       commentBadgeKey
+      showcaseKeys
     }
   }`,
 )

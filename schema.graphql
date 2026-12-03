@@ -110,6 +110,9 @@ type AchievementSettingsNode {
 
   """達成したときのお知らせ（画面のカード）を出さない"""
   isUnlockNoticeOff: Boolean!
+
+  """プロフィールのショーケースに出す実績のキー（並べた順。空は自動で選ぶ）"""
+  showcaseKeys: [String!]!
 }
 
 """実績のまとめ"""
@@ -6349,6 +6352,7 @@ input UpdateAchievementSettingsInput {
   commentBadgeMode: CommentBadgeMode
   isHiddenOnProfile: Boolean!
   isUnlockNoticeOff: Boolean!
+  showcaseKeys: [String!]
 }
 
 input UpdateAlbumInput {
