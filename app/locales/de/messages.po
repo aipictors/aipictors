@@ -1581,8 +1581,8 @@ msgid "通知の種類"
 msgstr "Benachrichtigungsart"
 
 #: app/utils/to-omission-number-text.ts
-msgid "万"
-msgstr "k"
+#~ msgid "万"
+#~ msgstr "k"
 
 #: app/routes/($lang).events.aipictors-4th-anniversary/route.tsx
 msgid "R18・R18Gも表示する"
@@ -16953,8 +16953,8 @@ msgid "ボタンを隠す（画像を押すと戻ります）"
 msgstr "Schaltflächen ausblenden (tippe auf das Bild, um sie wieder anzuzeigen)"
 
 #: app/utils/to-omission-number-text.ts
-msgid "億"
-msgstr "Mio."
+#~ msgid "億"
+#~ msgstr "Mio."
 
 #: app/routes/($lang)._main.new.image/components/post-image-form-input.tsx
 msgid "生成情報を公開する"
