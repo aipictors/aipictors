@@ -11314,6 +11314,10 @@ msgstr "Beställ med detta abonnemang"
 msgid "イラスト・動画"
 msgstr "Illustration / Video"
 
+#: app/routes/($lang)._main.users.$user._index/components/user-profile-status.tsx
+msgid "日本語以外の画面で見る人には、英語表記が先に出ます。"
+msgstr "Den som använder sidan på ett annat språk än japanska ser den engelska texten först."
+
 #: app/routes/($lang)._main.help._index/components/help-sections.ts
 msgid "プロフィールを書いたら準備 OK"
 msgstr "Fyll i din profil så är du redo"
@@ -18851,6 +18855,10 @@ msgctxt "meta"
 msgid "推し・推しランキングを自分の画面に表示しない設定"
 msgstr "Inställningar för att dölja stöd och topplistor för stöd på din skärm"
 
+#: app/routes/($lang)._main.users.$user._index/components/user-profile-status.tsx
+msgid "英語表記（任意）例: I'm taking a break from posting this week"
+msgstr "Engelsk text (valfritt), t.ex. I'm taking a break from posting this week"
+
 #: app/components/work/work-comment-section-final.tsx
 #: app/routes/($lang)._main.posts.$post._index/components/work-comment.tsx
 msgid "ミュートしているユーザのコメントです"
@@ -22150,6 +22158,10 @@ msgstr "Radera omslagsbild"
 msgid "{0}秒まで"
 msgstr "Upp till {0} sekunder"
 
+#: app/routes/($lang).settings.sticker/components/my-sticker-dialog.tsx
+msgid "英語の名前（任意）"
+msgstr "Engelskt namn (valfritt)"
+
 #: app/routes/($lang)._main.presskit._index/route.tsx
 msgid "お問い合わせページへ"
 msgstr "Gå till kontaktsidan"
@@ -24695,6 +24707,10 @@ msgstr "AI-foton"
 msgctxt "meta"
 msgid "LoRA を学習する"
 msgstr "Träna en LoRA"
+
+#: app/routes/($lang)._main.users.$user._index/components/user-profile-status.tsx
+msgid "英語表記（任意）"
+msgstr "Engelsk text (valfritt)"
 
 #: app/routes/($lang).settings.profile/components/setting-profile-form.tsx
 msgid "ログイン用のメールアドレスはこちら"
@@ -28067,6 +28083,10 @@ msgstr "Hålla om benen"
 #: app/routes/($lang).settings.discord/components/discord-link-page.tsx
 msgid "レベルが上がると、バッジと名前の色が自動で変わります"
 msgstr "När du går upp i nivå uppdateras din färg för märke och namn automatiskt"
+
+#: app/routes/($lang).settings.profile/components/setting-profile-form.tsx
+msgid "英語表記の名前（任意）"
+msgstr "Namn med latinska bokstäver (valfritt)"
 
 #: app/lib/legal-pages.ts
 msgctxt "Paid request terms"
@@ -34334,6 +34354,10 @@ msgstr "Se alla frågor"
 #: app/routes/($lang).generation_.studio/utils/studio-character-words.ts
 msgid "銀髪ロング"
 msgstr "Långt silverhår"
+
+#: app/routes/($lang).settings.profile/components/setting-profile-form.tsx
+msgid "ローマ字などの読み。日本語以外の画面で見る人に、ニックネームの横や下に出ます。ひらがな・カタカナだけのニックネームは、未設定でもローマ字を自動で出します。"
+msgstr "En läsning i romaji eller på engelska. Den visas bredvid eller under ditt smeknamn för den som använder sidan på ett annat språk än japanska. Om ditt smeknamn bara består av hiragana eller katakana visas romaji automatiskt även när fältet är tomt."
 
 #: app/routes/($lang).requests.open.new/route.tsx
 msgid "締切までに採用しないと、いいねが一番多い提案が自動で採用されます。提案がなければ報酬は全額戻ります。"

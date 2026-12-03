@@ -899,6 +899,7 @@ const WorkCommentFragment =
   user {
     id
     name
+    enName
     login
     isOfficial
     isModerator
@@ -927,6 +928,7 @@ const WorkCommentFragment =
     id
     imageUrl
     title
+    enTitle
     isDownloaded
     likesCount
     usesCount

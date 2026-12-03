@@ -39,6 +39,7 @@ export const workArticleFragment = graphql(
       login
       nanoid
       name
+      enName
       isOfficial
       isModerator
       receivedLikesCount
@@ -257,6 +258,7 @@ export const sensitiveWorkArticleFragment = graphql(
       login
       nanoid
       name
+      enName
       isOfficial
       isModerator
       receivedLikesCount

@@ -11313,6 +11313,10 @@ msgstr "按此方案约稿"
 msgid "イラスト・動画"
 msgstr "插画 / 视频"
 
+#: app/routes/($lang)._main.users.$user._index/components/user-profile-status.tsx
+msgid "日本語以外の画面で見る人には、英語表記が先に出ます。"
+msgstr "使用日语以外语言浏览网站的人会先看到英文表记。"
+
 #: app/routes/($lang)._main.help._index/components/help-sections.ts
 msgid "プロフィールを書いたら準備 OK"
 msgstr "填好个人资料就准备完毕了"
@@ -18850,6 +18854,10 @@ msgctxt "meta"
 msgid "推し・推しランキングを自分の画面に表示しない設定"
 msgstr "在你的界面上隐藏应援和应援排行榜"
 
+#: app/routes/($lang)._main.users.$user._index/components/user-profile-status.tsx
+msgid "英語表記（任意）例: I'm taking a break from posting this week"
+msgstr "英文表记（选填）例如：I'm taking a break from posting this week"
+
 #: app/components/work/work-comment-section-final.tsx
 #: app/routes/($lang)._main.posts.$post._index/components/work-comment.tsx
 msgid "ミュートしているユーザのコメントです"
@@ -22149,6 +22157,10 @@ msgstr "删除封面图片"
 msgid "{0}秒まで"
 msgstr "最长 {0} 秒"
 
+#: app/routes/($lang).settings.sticker/components/my-sticker-dialog.tsx
+msgid "英語の名前（任意）"
+msgstr "英文名字（选填）"
+
 #: app/routes/($lang)._main.presskit._index/route.tsx
 msgid "お問い合わせページへ"
 msgstr "前往联系我们页面"
@@ -24694,6 +24706,10 @@ msgstr "AI 照片"
 msgctxt "meta"
 msgid "LoRA を学習する"
 msgstr "训练 LoRA"
+
+#: app/routes/($lang)._main.users.$user._index/components/user-profile-status.tsx
+msgid "英語表記（任意）"
+msgstr "英文表记（选填）"
 
 #: app/routes/($lang).settings.profile/components/setting-profile-form.tsx
 msgid "ログイン用のメールアドレスはこちら"
@@ -28066,6 +28082,10 @@ msgstr "抱腿"
 #: app/routes/($lang).settings.discord/components/discord-link-page.tsx
 msgid "レベルが上がると、バッジと名前の色が自動で変わります"
 msgstr "等级提升后，徽章和名字的颜色会自动改变"
+
+#: app/routes/($lang).settings.profile/components/setting-profile-form.tsx
+msgid "英語表記の名前（任意）"
+msgstr "英文表记的名字（选填）"
 
 #: app/lib/legal-pages.ts
 msgctxt "Paid request terms"
@@ -34333,6 +34353,10 @@ msgstr "查看全部问题"
 #: app/routes/($lang).generation_.studio/utils/studio-character-words.ts
 msgid "銀髪ロング"
 msgstr "长银发"
+
+#: app/routes/($lang).settings.profile/components/setting-profile-form.tsx
+msgid "ローマ字などの読み。日本語以外の画面で見る人に、ニックネームの横や下に出ます。ひらがな・カタカナだけのニックネームは、未設定でもローマ字を自動で出します。"
+msgstr "罗马字或英文的读音。使用日语以外语言浏览网站的人会在昵称旁边或下方看到它。如果昵称只由平假名或片假名组成，即使不填写也会自动显示罗马字。"
 
 #: app/routes/($lang).requests.open.new/route.tsx
 msgid "締切までに採用しないと、いいねが一番多い提案が自動で採用されます。提案がなければ報酬は全額戻ります。"

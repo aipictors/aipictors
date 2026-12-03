@@ -11314,6 +11314,10 @@ msgstr "ส่งคอมมิชชันด้วยแพ็กเกจน
 msgid "イラスト・動画"
 msgstr "ภาพประกอบ / วิดีโอ"
 
+#: app/routes/($lang)._main.users.$user._index/components/user-profile-status.tsx
+msgid "日本語以外の画面で見る人には、英語表記が先に出ます。"
+msgstr "ผู้ที่ใช้เว็บไซต์เป็นภาษาอื่นที่ไม่ใช่ภาษาญี่ปุ่นจะเห็นข้อความภาษาอังกฤษก่อน"
+
 #: app/routes/($lang)._main.help._index/components/help-sections.ts
 msgid "プロフィールを書いたら準備 OK"
 msgstr "เขียนโปรไฟล์ให้เสร็จก็พร้อมใช้งาน"
@@ -18852,6 +18856,10 @@ msgctxt "meta"
 msgid "推し・推しランキングを自分の画面に表示しない設定"
 msgstr "การตั้งค่าไม่ให้แสดงการสนับสนุนและอันดับการสนับสนุนบนหน้าจอของคุณ"
 
+#: app/routes/($lang)._main.users.$user._index/components/user-profile-status.tsx
+msgid "英語表記（任意）例: I'm taking a break from posting this week"
+msgstr "ข้อความภาษาอังกฤษ (ไม่บังคับ) เช่น I'm taking a break from posting this week"
+
 #: app/components/work/work-comment-section-final.tsx
 #: app/routes/($lang)._main.posts.$post._index/components/work-comment.tsx
 msgid "ミュートしているユーザのコメントです"
@@ -22151,6 +22159,10 @@ msgstr "ลบรูปหน้าปก"
 msgid "{0}秒まで"
 msgstr "สูงสุด {0} วินาที"
 
+#: app/routes/($lang).settings.sticker/components/my-sticker-dialog.tsx
+msgid "英語の名前（任意）"
+msgstr "ชื่อภาษาอังกฤษ (ไม่บังคับ)"
+
 #: app/routes/($lang)._main.presskit._index/route.tsx
 msgid "お問い合わせページへ"
 msgstr "ไปที่หน้าติดต่อสอบถาม"
@@ -24696,6 +24708,10 @@ msgstr "ภาพถ่าย AI"
 msgctxt "meta"
 msgid "LoRA を学習する"
 msgstr "เรียนรู้ LoRA"
+
+#: app/routes/($lang)._main.users.$user._index/components/user-profile-status.tsx
+msgid "英語表記（任意）"
+msgstr "ข้อความภาษาอังกฤษ (ไม่บังคับ)"
 
 #: app/routes/($lang).settings.profile/components/setting-profile-form.tsx
 msgid "ログイン用のメールアドレスはこちら"
@@ -28068,6 +28084,10 @@ msgstr "กอดเข่า"
 #: app/routes/($lang).settings.discord/components/discord-link-page.tsx
 msgid "レベルが上がると、バッジと名前の色が自動で変わります"
 msgstr "เมื่อเลเวลอัป ป้ายสถานะและสีชื่อจะเปลี่ยนไปโดยอัตโนมัติ"
+
+#: app/routes/($lang).settings.profile/components/setting-profile-form.tsx
+msgid "英語表記の名前（任意）"
+msgstr "ชื่อแบบอักษรโรมัน (ไม่บังคับ)"
 
 #: app/lib/legal-pages.ts
 msgctxt "Paid request terms"
@@ -34335,6 +34355,10 @@ msgstr "ดูคำถามอื่น"
 #: app/routes/($lang).generation_.studio/utils/studio-character-words.ts
 msgid "銀髪ロング"
 msgstr "ผมยาวสีเงิน"
+
+#: app/routes/($lang).settings.profile/components/setting-profile-form.tsx
+msgid "ローマ字などの読み。日本語以外の画面で見る人に、ニックネームの横や下に出ます。ひらがな・カタカナだけのニックネームは、未設定でもローマ字を自動で出します。"
+msgstr "คำอ่านเป็นโรมาจิหรือภาษาอังกฤษ จะแสดงข้างหรือใต้ชื่อเล่นของคุณสำหรับผู้ที่ใช้เว็บไซต์เป็นภาษาอื่นที่ไม่ใช่ภาษาญี่ปุ่น หากชื่อเล่นเป็นฮิระงะนะหรือคาตะกะนะล้วน ระบบจะแสดงโรมาจิให้อัตโนมัติแม้ไม่ได้กรอก"
 
 #: app/routes/($lang).requests.open.new/route.tsx
 msgid "締切までに採用しないと、いいねが一番多い提案が自動で採用されます。提案がなければ報酬は全額戻ります。"

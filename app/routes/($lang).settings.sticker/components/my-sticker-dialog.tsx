@@ -60,6 +60,7 @@ export function MyStickerDialog(props: Props) {
   const currentTitle = toStickerTitle(props.sticker.title)
 
   const [title, setTitle] = useState(currentTitle)
+  const [enTitle, setEnTitle] = useState(props.sticker.enTitle ?? "")
   const [tags, setTags] = useState<string[]>(props.sticker.categories)
 
   const [updateSticker, { loading: isUpdating }] = useMutation(
@@ -77,6 +78,7 @@ export function MyStickerDialog(props: Props) {
     input: {
       accessType: IntrospectionEnum<"StickerAccessType">
       title?: string
+      titleEn?: string
       categories?: string[]
     },
     message: string,
@@ -104,6 +106,7 @@ export function MyStickerDialog(props: Props) {
       {
         accessType: "PUBLIC",
         title: title.trim(),
+        titleEn: enTitle.trim(),
         categories: tags,
       },
       t`公開しました`,
@@ -119,6 +122,7 @@ export function MyStickerDialog(props: Props) {
       {
         accessType: isPrivate ? "PRIVATE" : "PUBLIC",
         title: title.trim(),
+        titleEn: enTitle.trim(),
         // タグは公開するときに使うので、公開中のものだけ編集する
         ...(!isPrivate && { categories: tags }),
       },
@@ -221,6 +225,14 @@ export function MyStickerDialog(props: Props) {
               onChange={(event) => setTitle(event.target.value)}
               placeholder={t`タイトル`}
               aria-label={t`タイトル`}
+            />
+            {/* 日本語以外の画面で見る人には、ホバー・詳細にこちらが出る */}
+            <Input
+              value={enTitle}
+              maxLength={40}
+              onChange={(event) => setEnTitle(event.target.value)}
+              placeholder={t`英語の名前（任意）`}
+              aria-label={t`英語の名前（任意）`}
             />
             {!isPrivate && (
               <StickerPublishFields
@@ -355,6 +367,7 @@ export const MyStickerFragment = graphql(
   `fragment MySticker on StickerNode @_unmask {
     id
     title
+    enTitle
     imageUrl
     downloadsCount
     usesCount

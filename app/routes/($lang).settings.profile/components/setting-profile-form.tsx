@@ -112,6 +112,7 @@ export function SettingProfileForm(props: Props) {
 
   // すべてのフックを条件なしで呼び出す
   const [userName, setUserName] = useState("")
+  const [enName, setEnName] = useState("")
   const [profile, setProfile] = useState("")
   const [enProfile, setEnProfile] = useState("")
   const [website, setWebsite] = useState("")
@@ -173,6 +174,7 @@ export function SettingProfileForm(props: Props) {
   useEffect(() => {
     if (userInfo) {
       setUserName(userInfo.name || authContext.displayName || "")
+      setEnName(userInfo.enName ?? "")
       setProfile(userInfo.biography ?? "")
       setEnProfile(userInfo.enBiography ?? "")
       setWebsite(userInfo.siteURL ?? "")
@@ -291,6 +293,7 @@ export function SettingProfileForm(props: Props) {
           input: {
             ...sensitiveInput,
             displayName: userName,
+            enName,
             biography: profile,
             enBiography: enProfile,
             homeUrl: website,
@@ -572,6 +575,22 @@ export function SettingProfileForm(props: Props) {
               maxLength={32}
               value={userName}
               onChange={(e) => setUserName(e.target.value)}
+            />
+          </SettingsField>
+          <SettingsField
+            htmlFor="nickname-en"
+            label={tl`英語表記の名前（任意）`}
+            count={{ value: enName.length, max: 32 }}
+            hint={tl`ローマ字などの読み。日本語以外の画面で見る人に、ニックネームの横や下に出ます。ひらがな・カタカナだけのニックネームは、未設定でもローマ字を自動で出します。`}
+          >
+            <input
+              type="text"
+              id="nickname-en"
+              className={inputClassName}
+              maxLength={32}
+              value={enName}
+              placeholder="Yuki Tanaka"
+              onChange={(e) => setEnName(e.target.value)}
             />
           </SettingsField>
           <SettingsField
@@ -974,6 +993,7 @@ const userQuery = graphql(
         ...DialogWork
       }
       enBiography
+      enName
       instagramAccountId
       twitterAccountId
       githubAccountId

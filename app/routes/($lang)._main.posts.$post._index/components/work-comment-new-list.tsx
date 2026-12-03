@@ -52,6 +52,7 @@ export function WorkCommentNewList(
             createdAt={comment.createdAt}
             stickerImageURL={comment.sticker?.imageUrl ?? ""}
             stickerTitle={comment.sticker?.title}
+            stickerEnTitle={comment.sticker?.enTitle}
             stickerId={comment.sticker?.id}
             stickerAccessType={comment.sticker?.accessType}
             isStickerDownloadable={comment.sticker?.isDownloaded}
@@ -62,6 +63,7 @@ export function WorkCommentNewList(
             userIconImageURL={withIconUrlFallback(comment.user?.iconUrl)}
             userAvatarFrame={comment.user?.avatarFrame}
             userName={comment.user?.name}
+            userEnName={comment.user?.enName}
             userIsOfficial={comment.user?.isOfficial}
             userIsModerator={comment.user?.isModerator}
             userCommentBadge={comment.user?.commentBadge}

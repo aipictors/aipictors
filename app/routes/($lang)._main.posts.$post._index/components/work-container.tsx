@@ -291,6 +291,7 @@ export function WorkContainer(props: Props) {
                       userFollowersCount={work.user.followersCount}
                       userBiography={work.user.biography ?? ""}
                       userEnBiography={work.user.enBiography ?? null}
+                      userEnName={work.user.enName ?? null}
                       userWorksCount={work.user.worksCount}
                     />
                   </div>
@@ -357,6 +358,7 @@ export function WorkContainer(props: Props) {
                 userFollowersCount={work.user.followersCount}
                 userBiography={work.user.biography ?? ""}
                 userEnBiography={work.user.enBiography ?? null}
+                userEnName={work.user.enName ?? null}
                 userWorksCount={work.user.worksCount}
               />
             </div>

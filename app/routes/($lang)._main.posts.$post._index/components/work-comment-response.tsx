@@ -26,7 +26,9 @@ import { Button } from "~/components/ui/button"
 import { UserAvatarWithFrame } from "~/components/user/user-avatar-with-frame"
 import { useAutoTranslation } from "~/hooks/use-auto-translation"
 import { Link } from "~/lib/app/locale-router"
+import { DEFAULT_LOCALE } from "~/lib/i18n/locales"
 import { cn } from "~/lib/utils"
+import { UserNameReading } from "~/components/user-name-reading"
 import { CommentAppealDialog } from "~/routes/($lang)._main.posts.$post._index/components/comment-appeal-dialog"
 import type { CommentModerationSummaryState } from "~/routes/($lang)._main.posts.$post._index/components/comment-moderation-types"
 import { CommentReactions } from "~/routes/($lang)._main.posts.$post._index/components/comment-reactions"
@@ -48,6 +50,8 @@ type Props = {
   userIconImageURL?: string
   userAvatarFrame?: UserAvatarFramePresentation | null
   userName?: string
+  /** ニックネームの英語表記（ローマ字など） */
+  userEnName?: string | null
   userIsOfficial?: boolean
   userIsModerator?: boolean
   userCommentBadge?: CommentAchievementBadge | null
@@ -71,6 +75,8 @@ type Props = {
   /* コメントで使われてるスタンプ情報 */
   stickerImageURL?: string
   stickerTitle?: string
+  /** スタンプの名前の英語表記（日本語以外の画面で出す） */
+  stickerEnTitle?: string | null
   stickerId?: string
   stickerAccessType?: string
   isStickerDownloadable?: boolean
@@ -86,7 +92,10 @@ type Props = {
  * 作品のコメントへの返信
  */
 export function WorkCommentResponse(props: Props) {
-  const { t } = useLingui()
+  const { t, i18n } = useLingui()
+  // 日本語以外の画面では、スタンプの英語の名前をホバー・詳細に出す（付いていなければ今まで通り）
+  const stickerEnName =
+    i18n.locale !== DEFAULT_LOCALE ? props.stickerEnTitle?.trim() || null : null
 
   const [deleteMutation, { loading: isDeleteLoading }] = useMutation(
     deleteCommentMutation,
@@ -221,6 +230,7 @@ export function WorkCommentResponse(props: Props) {
                 {props.userName}
               </p>
             </CommentUserLink>
+            <UserNameReading name={props.userName} enName={props.userEnName} />
             <OfficialBadge
               isOfficial={props.userIsOfficial}
               isModerator={props.userIsModerator}
@@ -264,7 +274,8 @@ export function WorkCommentResponse(props: Props) {
             <Link
               className="group block w-32 overflow-hidden rounded-md"
               to={`/stickers/${props.stickerId}`}
-              aria-label={t`スタンプ`}
+              aria-label={stickerEnName ?? t`スタンプ`}
+              title={stickerEnName ?? undefined}
             >
               <img
                 className="aspect-square w-32 overflow-hidden rounded-md object-contain transition-transform duration-300 group-hover:scale-105"
@@ -355,7 +366,7 @@ export function WorkCommentResponse(props: Props) {
                     <StickerInfoDialog
                       isDownloaded={props.isStickerDownloadable ?? false}
                       stickerId={props.stickerId ?? ""}
-                      title={props.stickerTitle ?? ""}
+                      title={stickerEnName ?? props.stickerTitle ?? ""}
                       imageUrl={props.stickerImageURL}
                     >
                       <button

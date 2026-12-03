@@ -3,6 +3,7 @@ import { useQuery } from "@apollo/client/index"
 import { graphql } from "gql.tada"
 import { useContext, useRef, useState } from "react"
 import { AutoTranslatedText } from "~/components/auto-translated-text"
+import { UserNameReading } from "~/components/user-name-reading"
 import { FollowButton } from "~/components/button/follow-button"
 import { OfficialBadge } from "~/components/official-badge"
 import { SupportButton } from "~/components/support-button"
@@ -20,6 +21,7 @@ type Props = {
   userId: string
   userLogin: string
   userName: string
+  userEnName?: string | null
   userIsOfficial?: boolean
   userIsModerator?: boolean
   userIconImageURL?: string
@@ -93,6 +95,11 @@ export function WorkUser(props: Props) {
               isModerator={props.userIsModerator}
             />
           </h2>
+          <UserNameReading
+            name={props.userName}
+            enName={props.userEnName}
+            className="block"
+          />
           <p className="mt-1 text-muted-foreground text-xs">
             <span className="font-bold text-foreground tabular-nums">
               {Math.max(0, props.userFollowersCount + followersCountDelta)}

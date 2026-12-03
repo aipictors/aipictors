@@ -12,6 +12,7 @@ import { UserAchievementShowcase } from "~/components/achievements/user-achievem
 import { AutoTranslationToggle } from "~/components/auto-translated-text"
 import { FollowButton } from "~/components/button/follow-button"
 import { OfficialBadge } from "~/components/official-badge"
+import { UserNameReading } from "~/components/user-name-reading"
 import { OmissionNumber } from "~/components/omission-number"
 import { SnsIconLink } from "~/components/sns-icon"
 import { SupportButton } from "~/components/support-button"
@@ -161,13 +162,18 @@ export function UserProfileNameIcon(props: Props) {
             isIconAnimated={Boolean(user.pass)}
             size="auto"
           />
-          <UserProfileStatus statusText={user.statusText} isOwn={isMyPage} />
+          <UserProfileStatus
+            statusText={user.statusText}
+            statusTextEn={user.statusTextEn}
+            isOwn={isMyPage}
+          />
         </div>
         <div className="order-2 min-w-0 md:order-3 md:col-span-2">
           <div className="flex flex-wrap items-center gap-x-2 gap-y-1">
             <h1 className="break-words font-bold text-2xl leading-tight tracking-tight md:text-3xl">
               {user.name.length > 0 ? user.name : tl`名無し`}
             </h1>
+            <UserNameReading name={user.name} enName={user.enName} />
             <OfficialBadge
               isOfficial={user.isOfficial}
               isModerator={user.isModerator}
@@ -406,6 +412,8 @@ export const UserProfileIconFragment = graphql(
     biography
     enBiography
     statusText
+    statusTextEn
+    enName
     createdAt
     worksCount
     receivedLikesCount

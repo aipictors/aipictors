@@ -15,6 +15,7 @@ import {
 } from "~/components/ui/dialog"
 import { Input } from "~/components/ui/input"
 import { Switch } from "~/components/ui/switch"
+import { DEFAULT_LOCALE } from "~/lib/i18n/locales"
 import { cn } from "~/lib/utils"
 
 const STATUS_MAX_LENGTH = 60
@@ -40,6 +41,8 @@ type ExpiryChoice = typeof KEEP_EXPIRY | number | null
 type Props = {
   /** 他の人に見えているステータス */
   statusText: string | null
+  /** ステータスの英語表記（日本語以外の画面ではこちらを先に出す） */
+  statusTextEn?: string | null
   isOwn: boolean
 }
 
@@ -53,28 +56,49 @@ const BUBBLE_CLASS_NAME =
  */
 export function UserProfileStatus(props: Props) {
   if (props.isOwn) {
-    return <OwnUserProfileStatus statusText={props.statusText} />
+    return (
+      <OwnUserProfileStatus
+        statusText={props.statusText}
+        statusTextEn={props.statusTextEn ?? null}
+      />
+    )
   }
   if (props.statusText === null) {
     return null
   }
-  return <PublicUserProfileStatus statusText={props.statusText} />
+  return (
+    <PublicUserProfileStatus
+      statusText={props.statusText}
+      statusTextEn={props.statusTextEn ?? null}
+    />
+  )
 }
 
-function PublicUserProfileStatus(props: { statusText: string }) {
+function PublicUserProfileStatus(props: {
+  statusText: string
+  statusTextEn: string | null
+}) {
+  const { i18n } = useLingui()
   const [isExpanded, setIsExpanded] = useState(false)
+  // 日本語以外の画面では英語表記を出し、ホバーで日本語の原文を見られる
+  const enText = props.statusTextEn?.trim() || null
+  const isShowingEn = i18n.locale !== DEFAULT_LOCALE && enText !== null
+  const shownText = isShowingEn ? enText : props.statusText
+  const hoverText = isShowingEn
+    ? `${enText}\n${props.statusText}`
+    : props.statusText
 
   return (
     <BubblePosition>
       <button
         type="button"
-        title={props.statusText}
+        title={hoverText}
         aria-expanded={isExpanded}
         className={BUBBLE_CLASS_NAME}
         onClick={() => setIsExpanded((value) => !value)}
       >
         <span className={cn("break-words", !isExpanded && "line-clamp-2")}>
-          {props.statusText}
+          {shownText}
         </span>
       </button>
     </BubblePosition>
@@ -92,7 +116,10 @@ function BubblePosition(props: { children: React.ReactNode }) {
   )
 }
 
-function OwnUserProfileStatus(props: { statusText: string | null }) {
+function OwnUserProfileStatus(props: {
+  statusText: string | null
+  statusTextEn: string | null
+}) {
   const { t } = useLingui()
   const { data } = useQuery(viewerUserStatusQuery)
   const [isOpen, setIsOpen] = useState(false)
@@ -100,6 +127,7 @@ function OwnUserProfileStatus(props: { statusText: string | null }) {
   const status = data?.viewerUserStatus
   const text = status?.text ?? props.statusText ?? ""
   const isVisible = status?.isVisible ?? true
+  const textEn = status?.textEn ?? props.statusTextEn ?? ""
 
   return (
     <>
@@ -136,6 +164,7 @@ function OwnUserProfileStatus(props: { statusText: string | null }) {
       {isOpen && (
         <UserStatusDialog
           text={text}
+          textEn={textEn}
           isVisible={isVisible}
           expiresAt={status?.expiresAt ?? null}
           onClose={() => setIsOpen(false)}
@@ -162,12 +191,14 @@ const formatExpiresAt = (expiresAt: number) => {
 
 function UserStatusDialog(props: {
   text: string
+  textEn: string
   isVisible: boolean
   expiresAt: number | null
   onClose: () => void
 }) {
   const { t: tl, i18n } = useLingui()
   const [text, setText] = useState(props.text)
+  const [textEn, setTextEn] = useState(props.textEn)
   const [isVisible, setIsVisible] = useState(props.isVisible)
   const [expiryChoice, setExpiryChoice] = useState<ExpiryChoice>(
     props.expiresAt !== null ? KEEP_EXPIRY : null,
@@ -178,7 +209,8 @@ function UserStatusDialog(props: {
   })
 
   const length = Array.from(text.trim()).length
-  const isTooLong = length > STATUS_MAX_LENGTH
+  const lengthEn = Array.from(textEn.trim()).length
+  const isTooLong = length > STATUS_MAX_LENGTH || lengthEn > STATUS_MAX_LENGTH
 
   const save = async (nextText: string) => {
     try {
@@ -186,6 +218,7 @@ function UserStatusDialog(props: {
         variables: {
           input: {
             text: nextText,
+            textEn: nextText.length === 0 ? "" : textEn,
             isVisible,
             expiresAt: toExpiresAt(expiryChoice, props.expiresAt),
           },
@@ -236,6 +269,16 @@ function UserStatusDialog(props: {
               )}
             >
               {length} / {STATUS_MAX_LENGTH}
+            </p>
+            {/* 日本語以外の画面で見る人には、こちらが先に出る */}
+            <Input
+              aria-label={tl`英語表記（任意）`}
+              value={textEn}
+              onChange={(event) => setTextEn(event.target.value)}
+              placeholder={tl`英語表記（任意）例: I'm taking a break from posting this week`}
+            />
+            <p className="text-muted-foreground text-xs">
+              {tl`日本語以外の画面で見る人には、英語表記が先に出ます。`}
             </p>
           </div>
           <fieldset className="space-y-2">
@@ -293,6 +336,7 @@ const viewerUserStatusQuery = graphql(
   `query ViewerUserStatus {
     viewerUserStatus {
       text
+      textEn
       isVisible
       expiresAt
     }
@@ -303,6 +347,7 @@ const updateUserStatusMutation = graphql(
   `mutation UpdateUserStatus($input: UpdateUserStatusInput!) {
     updateUserStatus(input: $input) {
       text
+      textEn
       isVisible
       expiresAt
     }

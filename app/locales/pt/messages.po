@@ -11313,6 +11313,10 @@ msgstr "Encomendar com este plano"
 msgid "イラスト・動画"
 msgstr "Ilustração / Vídeo"
 
+#: app/routes/($lang)._main.users.$user._index/components/user-profile-status.tsx
+msgid "日本語以外の画面で見る人には、英語表記が先に出ます。"
+msgstr "Quem usa o site em um idioma diferente do japonês verá primeiro o texto em inglês."
+
 #: app/routes/($lang)._main.help._index/components/help-sections.ts
 msgid "プロフィールを書いたら準備 OK"
 msgstr "Preencha seu perfil e você está pronto"
@@ -18850,6 +18854,10 @@ msgctxt "meta"
 msgid "推し・推しランキングを自分の画面に表示しない設定"
 msgstr "Configuração para ocultar apoios e rankings de apoios da sua tela"
 
+#: app/routes/($lang)._main.users.$user._index/components/user-profile-status.tsx
+msgid "英語表記（任意）例: I'm taking a break from posting this week"
+msgstr "Texto em inglês (opcional), p. ex. I'm taking a break from posting this week"
+
 #: app/components/work/work-comment-section-final.tsx
 #: app/routes/($lang)._main.posts.$post._index/components/work-comment.tsx
 msgid "ミュートしているユーザのコメントです"
@@ -22149,6 +22157,10 @@ msgstr "Excluir imagem de capa"
 msgid "{0}秒まで"
 msgstr "Até {0} segundos"
 
+#: app/routes/($lang).settings.sticker/components/my-sticker-dialog.tsx
+msgid "英語の名前（任意）"
+msgstr "Nome em inglês (opcional)"
+
 #: app/routes/($lang)._main.presskit._index/route.tsx
 msgid "お問い合わせページへ"
 msgstr "Ir para a página de contato"
@@ -24694,6 +24706,10 @@ msgstr "Fotos de IA"
 msgctxt "meta"
 msgid "LoRA を学習する"
 msgstr "Treinar um LoRA"
+
+#: app/routes/($lang)._main.users.$user._index/components/user-profile-status.tsx
+msgid "英語表記（任意）"
+msgstr "Texto em inglês (opcional)"
 
 #: app/routes/($lang).settings.profile/components/setting-profile-form.tsx
 msgid "ログイン用のメールアドレスはこちら"
@@ -28066,6 +28082,10 @@ msgstr "Abraçando as pernas"
 #: app/routes/($lang).settings.discord/components/discord-link-page.tsx
 msgid "レベルが上がると、バッジと名前の色が自動で変わります"
 msgstr "Ao subir de nível, o selo e a cor do nome mudam automaticamente"
+
+#: app/routes/($lang).settings.profile/components/setting-profile-form.tsx
+msgid "英語表記の名前（任意）"
+msgstr "Nome em escrita latina (opcional)"
 
 #: app/lib/legal-pages.ts
 msgctxt "Paid request terms"
@@ -34333,6 +34353,10 @@ msgstr "Ver todas as dúvidas"
 #: app/routes/($lang).generation_.studio/utils/studio-character-words.ts
 msgid "銀髪ロング"
 msgstr "Cabelo longo prateado"
+
+#: app/routes/($lang).settings.profile/components/setting-profile-form.tsx
+msgid "ローマ字などの読み。日本語以外の画面で見る人に、ニックネームの横や下に出ます。ひらがな・カタカナだけのニックネームは、未設定でもローマ字を自動で出します。"
+msgstr "Uma leitura em romaji ou em inglês. Aparece ao lado ou abaixo do seu apelido para quem usa o site em um idioma diferente do japonês. Se o seu apelido tiver apenas hiragana ou katakana, o romaji é exibido automaticamente mesmo que isto esteja vazio."
 
 #: app/routes/($lang).requests.open.new/route.tsx
 msgid "締切までに採用しないと、いいねが一番多い提案が自動で採用されます。提案がなければ報酬は全額戻ります。"

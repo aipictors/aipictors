@@ -1614,6 +1614,9 @@ input CreateStickerInput {
 
   """タイトル"""
   title: String
+
+  """タイトル（英語表記）。空文字で消す"""
+  titleEn: String
 }
 
 input CreateStudioSceneInput {
@@ -5824,6 +5827,9 @@ type StickerNode implements Node {
   """ダウンロード数"""
   downloadsCount: Int!
 
+  """タイトル（英語表記。付けていなければ null）"""
+  enTitle: String
+
   """ジャンル"""
   genre: StickerGenre!
   id: ID!
@@ -6473,6 +6479,9 @@ input UpdateStickerInput {
 
   """タイトル"""
   title: String
+
+  """タイトル（英語表記）。空文字で消す"""
+  titleEn: String
 }
 
 input UpdateStudioSceneInput {
@@ -6519,6 +6528,9 @@ input UpdateUserProfileInput {
 
   """紹介（英語）"""
   enBiography: String
+
+  """ニックネーム（英語表記・ローマ字など）。空文字で消す"""
+  enName: String
 
   """センシティブなピックアップ作品ID"""
   featuredSensitiveWorkIds: [ID!]
@@ -6637,6 +6649,9 @@ input UpdateUserStatusInput {
 
   """空文字で消す"""
   text: String!
+
+  """英語表記（ローマ字など）。空文字で消す。省略すると変えない"""
+  textEn: String
 }
 
 input UpdateWorkInput {
@@ -6981,6 +6996,9 @@ type UserNode implements Node {
   """紹介（英語）"""
   enBiography: String
 
+  """ニックネームの英語表記（ローマ字など。本人が付けていなければ null）"""
+  enName: String
+
   """FCMトークン"""
   fcmToken: String
 
@@ -7168,6 +7186,9 @@ type UserNode implements Node {
 
   """プロフィールに出すステータス（なし・非表示なら null）"""
   statusText: String
+
+  """プロフィールに出すステータスの英語表記（なし・非表示なら null）"""
+  statusTextEn: String
 
   """スタンプ"""
   stickers(limit: Int!, offset: Int!): [StickerNode!]!
@@ -7405,6 +7426,9 @@ type UserStatusNode {
   expiresAt: Int
   isVisible: Boolean!
   text: String!
+
+  """英語表記（付けていなければ null）"""
+  textEn: String
 }
 
 input UserStickersWhereInput {

@@ -1,4 +1,5 @@
 import { useLingui } from "@lingui/react/macro"
+import { UserNameReading } from "~/components/user-name-reading"
 import { WorkGenerationRecipeButton } from "~/routes/($lang)._main.posts.$post._index/components/work-generation-recipe-button"
 import { useQuery } from "@apollo/client/index"
 import { type FragmentOf, graphql } from "gql.tada"
@@ -130,8 +131,7 @@ export function WorkArticle(props: Props) {
     props.work.imageURL,
   )
 
-  useEffect(() => {
-  }, [props.work.id])
+  useEffect(() => {}, [props.work.id])
 
   // 用意した訳（API）があれば最初から訳を出し、なければ「〇〇語に翻訳」で訳す。どちらも原文に戻せる
   // （訳がなくて出せない文は、Untitled や空にせず原文のまま出して訳せるようにする）
@@ -448,7 +448,13 @@ export function WorkArticle(props: Props) {
                   sizeClassName="size-10"
                   src={toIconImageUrl(props.work.user.iconUrl)}
                 />
-                <span>{props.work.user.name}</span>
+                <span className="flex flex-col leading-tight">
+                  <span>{props.work.user.name}</span>
+                  <UserNameReading
+                    name={props.work.user.name}
+                    enName={props.work.user.enName}
+                  />
+                </span>
               </Link>
               <OfficialBadge
                 isOfficial={props.work.user.isOfficial}

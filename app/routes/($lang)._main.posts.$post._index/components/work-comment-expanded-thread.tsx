@@ -63,6 +63,7 @@ export function WorkCommentExpandedThread(
         createdAt={comment.createdAt}
         stickerImageURL={comment.sticker?.imageUrl ?? ""}
         stickerTitle={comment.sticker?.title}
+        stickerEnTitle={comment.sticker?.enTitle}
         stickerId={comment.sticker?.id}
         stickerAccessType={comment.sticker?.accessType}
         isStickerDownloadable={comment.sticker?.isDownloaded}
@@ -84,6 +85,7 @@ export function WorkCommentExpandedThread(
         isLoadingCommentLike={isCreatingCommentLike || isDeletingCommentLike}
         text={comment.text}
         userName={comment.user?.name}
+        userEnName={comment.user?.enName}
         userIsOfficial={comment.user?.isOfficial}
         userIsModerator={comment.user?.isModerator}
         userCommentBadge={comment.user?.commentBadge}
@@ -108,6 +110,7 @@ export function WorkCommentExpandedThread(
             createdAt={newReply.createdAt}
             stickerImageURL={newReply.sticker?.imageUrl ?? ""}
             stickerTitle={newReply.sticker?.title}
+            stickerEnTitle={newReply.sticker?.enTitle}
             stickerId={newReply.sticker?.id}
             stickerAccessType={newReply.sticker?.accessType}
             isStickerDownloadable={newReply.sticker?.isDownloaded}
@@ -133,6 +136,7 @@ export function WorkCommentExpandedThread(
             onCreateCommentLike={() => onCreateCommentLike(newReply.id)}
             onDeleteCommentLike={() => onDeleteCommentLike(newReply.id)}
             userName={newReply.user?.name}
+            userEnName={newReply.user?.enName}
             userIsOfficial={newReply.user?.isOfficial}
             userIsModerator={newReply.user?.isModerator}
             userCommentBadge={newReply.user?.commentBadge}
@@ -161,6 +165,7 @@ export function WorkCommentExpandedThread(
               createdAt={reply.createdAt}
               stickerImageURL={reply.sticker?.imageUrl ?? ""}
               stickerTitle={reply.sticker?.title}
+              stickerEnTitle={reply.sticker?.enTitle}
               stickerId={reply.sticker?.id}
               stickerAccessType={reply.sticker?.accessType}
               isStickerDownloadable={reply.sticker?.isDownloaded}
@@ -184,6 +189,7 @@ export function WorkCommentExpandedThread(
               userIconImageURL={withIconUrlFallback(reply.user?.iconUrl)}
               userAvatarFrame={reply.user?.avatarFrame}
               userName={reply.user?.name}
+              userEnName={reply.user?.enName}
               userIsOfficial={reply.user?.isOfficial}
               userIsModerator={reply.user?.isModerator}
               userCommentBadge={reply.user?.commentBadge}

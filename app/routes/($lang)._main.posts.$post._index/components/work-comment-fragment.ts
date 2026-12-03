@@ -12,6 +12,7 @@ export const WorkCommentFragment = graphql(
     user {
       id
       name
+      enName
       login
       isOfficial
       isModerator
@@ -40,6 +41,7 @@ export const WorkCommentFragment = graphql(
       id
       imageUrl
       title
+      enTitle
       isDownloaded
       likesCount
       usesCount

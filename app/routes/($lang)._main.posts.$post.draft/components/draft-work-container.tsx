@@ -186,6 +186,7 @@ export function DraftWorkContainer(props: Props) {
                   userFollowersCount={workForArticle.user.followersCount}
                   userBiography={workForArticle.user.biography ?? ""}
                   userEnBiography={workForArticle.user.enBiography ?? null}
+                  userEnName={workForArticle.user.enName ?? null}
                   userWorksCount={workForArticle.user.worksCount}
                 />
               </div>
@@ -205,6 +206,7 @@ export function DraftWorkContainer(props: Props) {
                 userFollowersCount={workForArticle.user.followersCount}
                 userBiography={workForArticle.user.biography ?? ""}
                 userEnBiography={workForArticle.user.enBiography ?? null}
+                userEnName={workForArticle.user.enName ?? null}
                 userWorksCount={workForArticle.user.worksCount}
               />
             </div>

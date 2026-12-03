@@ -1,4 +1,5 @@
 import { useLingui } from "@lingui/react/macro"
+import { DEFAULT_LOCALE } from "~/lib/i18n/locales"
 import { Link } from "~/lib/app/locale-router"
 import { type FragmentOf, graphql } from "gql.tada"
 import {
@@ -31,7 +32,12 @@ type Props = {
 export function StickerArticle(props: Props) {
   const authContext = useContext(AuthContext)
 
-  const { t } = useLingui()
+  const { t, i18n } = useLingui()
+  // 日本語以外の画面では、スタンプの英語の名前も出す（付いていなければ今まで通り）
+  const stickerEnName =
+    i18n.locale !== DEFAULT_LOCALE
+      ? props.sticker.enTitle?.trim() || null
+      : null
 
   const { data: viewerStickerResp } = useQuery(stickerQuery, {
     skip: authContext.isLoading || authContext.isNotLoggedIn,
@@ -95,7 +101,8 @@ export function StickerArticle(props: Props) {
             width={480}
             height={480}
             fetchPriority="high"
-            alt={props.sticker.title}
+            alt={stickerEnName ?? props.sticker.title}
+            title={stickerEnName ?? undefined}
             className="aspect-square w-full object-contain"
           />
         </div>
@@ -104,6 +111,11 @@ export function StickerArticle(props: Props) {
             <h1 className="break-words font-bold text-2xl">
               {props.sticker.title}
             </h1>
+            {stickerEnName !== null && (
+              <p className="break-words text-muted-foreground text-sm">
+                {stickerEnName}
+              </p>
+            )}
             <Link
               to={`/users/${props.sticker.user.login}`}
               className="flex w-fit items-center gap-2 text-sm hover:underline"
@@ -199,6 +211,7 @@ export const StickerArticleFragment = graphql(
   `fragment StickerArticle on StickerNode @_unmask {
     id
     title
+    enTitle
     imageUrl
     userId
     downloadsCount
