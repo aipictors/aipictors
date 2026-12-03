@@ -147,6 +147,7 @@ export const normalizeUserModel = (model: UserModel): UserModel => {
         : 0.8,
     tags,
     sampleImageUrls,
+    isPrivate: model.isPrivate === true,
     useCount: Number(model.useCount ?? 0),
     sizeBytes: Number(model.sizeBytes ?? 0),
   }
@@ -230,6 +231,17 @@ export const updateUserModel = async (
   const data = await request<UserModel>(
     `/api/user-models/${encodeURIComponent(id)}`,
     { method: "PATCH", auth: "required", body: JSON.stringify(fields) },
+  )
+  return normalizeUserModel(data)
+}
+
+/**
+ * 非公開のモデルを公開にする（作者のみ。公開したあとは非公開に戻せない）
+ */
+export const publishUserModel = async (id: string): Promise<UserModel> => {
+  const data = await request<UserModel>(
+    `/api/user-models/${encodeURIComponent(id)}/publish`,
+    { method: "POST", auth: "required", body: "{}" },
   )
   return normalizeUserModel(data)
 }

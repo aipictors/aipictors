@@ -3971,6 +3971,11 @@ msgstr "1 枚 = 10pt"
 msgid "推薦"
 msgstr "推荐"
 
+#. placeholder {0}: props.model.name
+#: app/components/user-models/user-model-publish-dialog.tsx
+msgid "「{0}」を公開しますか？"
+msgstr "要发布“{0}”吗？"
+
 #: app/routes/($lang).generation_.studio/components/studio-doll-panel.tsx
 msgid "左眉の角度（怒り − 困り）"
 msgstr "左眉角度（愤怒 − 困扰）"
@@ -5079,6 +5084,8 @@ msgstr "登录用邮箱地址"
 msgid "予約タスクを削除しました"
 msgstr "已删除预约任务"
 
+#: app/components/user-models/user-model-publish-dialog.tsx
+#: app/routes/($lang)._main.models.u.$id/components/user-model-detail.tsx
 #: app/routes/($lang).generation_.studio/components/studio-share-dialog.tsx
 #: app/routes/($lang).my.events/route.tsx
 #: app/routes/($lang).requests.my-plans/route.tsx
@@ -5809,6 +5816,10 @@ msgstr "本周的记录会以路牌形式立在每位玩家跑到的地方"
 msgid "いまはリクエストを受け付けていません"
 msgstr "目前不接受约稿"
 
+#: app/routes/($lang)._main.models.train/components/lora-training-page.tsx
+msgid "公開を選んだ LoRA は「みんなのモデル」にあなたのモデルとして公開されます。非公開を選んだ LoRA は自分だけが使えます。一度公開した LoRA は非公開に戻せません。ルールに違反したモデルは非公開・削除することがあります"
+msgstr "选择公开的 LoRA 将作为你的模型发布在“社区模型”中。选择私有的 LoRA 仅供你自己使用。一旦公开，LoRA 将无法恢复为私有。违反规则的模型可能会被设为私有或删除。"
+
 #: app/routes/($lang).settings.support-received/components/support-received-summary-page.tsx
 msgid "コメントは削除されました（推しは届いています）"
 msgstr "评论已删除（应援已送达）"
@@ -6205,6 +6216,10 @@ msgstr "开启后，上述贴纸将不会显示在贴纸列表中。"
 #: app/routes/($lang).generation._index/utils/scene-3d.ts
 msgid "歩く"
 msgstr "行走"
+
+#: app/components/user-models/user-model-publish-dialog.tsx
+msgid "モデルを公開しました"
+msgstr "模型已发布"
 
 #: app/routes/($lang)._main.new.image/components/post-form-item-md.tsx
 msgid "改ページ：「［改ページ］」だけの行から、本のように読む画面で次のページになります（作品ページには表示されません）"
@@ -7244,8 +7259,10 @@ msgstr "阅读章节"
 msgid "公開しているスタンプはありません"
 msgstr "没有公开的贴纸"
 
+#: app/components/user-models/user-model-badges.tsx
 #: app/routes/($lang)._main.collections.$collection/components/collection-header.tsx
 #: app/routes/($lang)._main.generation.studio.scenes.$nanoid/components/studio-scene-detail-page.tsx
+#: app/routes/($lang)._main.models.train/components/lora-training-page.tsx
 #: app/routes/($lang)._main.new.image/components/post-form-item-view.tsx
 #: app/routes/($lang).events/components/user-event-editor-page.tsx
 #: app/routes/($lang).my._index/components/works-settings.tsx
@@ -7912,6 +7929,10 @@ msgstr "是否撤销提案？"
 #: app/routes/($lang)._main.models.u.$id/components/user-model-detail.tsx
 msgid "LoRA タグ"
 msgstr "LoRA标签"
+
+#: app/components/user-models/user-model-publish-dialog.tsx
+msgid "公開に失敗しました"
+msgstr "发布失败"
 
 #: app/routes/($lang)._main.achievements._index/components/achievements-page.tsx
 msgid "連携すると自動で反映されます。はじめての連携でフリーコインのプレゼントも"
@@ -9974,6 +9995,10 @@ msgstr "继续"
 msgid "キャプション"
 msgstr "说明文字"
 
+#: app/components/user-models/user-model-publish-dialog.tsx
+msgid "公開中…"
+msgstr "发布中……"
+
 #: app/routes/($lang)._main.posts.$post._index/components/delete-sticker-confirm-dialog.tsx
 msgctxt "Confirmation"
 msgid "確認"
@@ -11240,6 +11265,7 @@ msgstr "在搜索页面查找"
 msgid "はい、無料です。ブラウザですぐ遊べて、アプリのインストールや会員登録はいりません。"
 msgstr "是的，完全免费。在浏览器中即可直接游玩，无需安装应用或注册会员。"
 
+#: app/routes/($lang)._main.models.train/components/lora-training-page.tsx
 #: app/routes/($lang).my._index/components/works-settings.tsx
 msgid "公開範囲"
 msgstr "公开范围"
@@ -20477,6 +20503,10 @@ msgstr "查看最新公告"
 msgid "投稿・交流の場がある"
 msgstr "有发布和交流的地方"
 
+#: app/routes/($lang)._main.models.u.$id/components/user-model-detail.tsx
+msgid "このモデルは非公開です。あなただけが生成に使えます。"
+msgstr "此模型为私有。仅你可以使用它进行生成。"
+
 #: app/routes/($lang).events.vtuber-valentain-2025/route.tsx
 msgid "投稿された作品は審査させていただき、各VTuber賞を授与させていただきます！運営で審査させていただき最優秀賞の作品には、1万円分のAmazonギフト券をプレゼントさせていただきます！"
 msgstr "我们将对发布的作品进行评审，并颁发各项VTuber奖！经运营评审获得最优秀奖的作品，将获赠价值1万日元的Amazon礼品卡！"
@@ -23253,6 +23283,7 @@ msgstr "{0} 的贴纸"
 #: app/components/search/sensitive-keyword-warning.tsx
 #: app/components/user-models/user-model-delete-dialog.tsx
 #: app/components/user-models/user-model-edit-dialog.tsx
+#: app/components/user-models/user-model-publish-dialog.tsx
 #: app/components/user-models/user-model-report-dialog.tsx
 #: app/components/work/sticker-dialog.tsx
 #: app/routes/($lang)._main.new.image/components/image-generation-selector-dialog.tsx
@@ -24159,6 +24190,10 @@ msgstr "传统的生成方式（偏随机）"
 #: app/utils/leave-survey.ts
 msgid "コインがすぐなくなる"
 msgstr "金币很快用完"
+
+#: app/routes/($lang)._main.models.train/components/lora-training-page.tsx
+msgid "公開すると「みんなのモデル」に表示され、全員が生成に使えます。あとから非公開には戻せません"
+msgstr "发布后，它将显示在“社区模型”中，所有人均可使用它进行生成。此后无法恢复为私有。"
 
 #: app/components/user/follow-relation-view.tsx
 msgid "作品つきで表示"
@@ -25975,6 +26010,7 @@ msgctxt "Made private"
 msgid "非公開にしました"
 msgstr "已设为私密"
 
+#: app/routes/($lang)._main.models.train/components/lora-training-page.tsx
 #: app/routes/($lang)._main.new.image/components/post-form-item-view.tsx
 #: app/routes/($lang).events/components/user-event-editor-page.tsx
 #: app/routes/($lang).my._index/components/works-settings.tsx
@@ -28113,6 +28149,10 @@ msgstr "生成一直未完成、中途停止"
 msgid "こちらもおすすめ"
 msgstr "你可能也喜欢"
 
+#: app/components/user-models/user-model-publish-dialog.tsx
+msgid "公開すると「みんなのモデル」に表示され、全員が生成に使えるようになります。公開したあとは非公開に戻せません。"
+msgstr "发布后，它将显示在“社区模型”中，所有人均可使用它进行生成。一旦公开，将无法恢复为私有。"
+
 #. placeholder {0}: GACHA_PRICES.premiumSingle.toLocaleString()
 #: app/routes/($lang)._main.gacha.rates/route.tsx
 msgid "{0} 枚"
@@ -28787,6 +28827,10 @@ msgstr "发布方案，使用金币接受约稿吧"
 #: app/utils/leave-survey.ts
 msgid "iPhone アプリ"
 msgstr "iPhone 应用"
+
+#: app/routes/($lang)._main.models.u.$id/components/user-model-detail.tsx
+msgid "公開すると「みんなのモデル」に表示され、全員が使えるようになります。公開したあとは非公開に戻せません。"
+msgstr "发布后，它将显示在“社区模型”中，所有人均可使用。一旦公开，将无法恢复为私有。"
 
 #: app/routes/($lang)._main.plus._index/components/plus-faq.tsx
 msgctxt "Contact us"
@@ -30748,6 +30792,10 @@ msgstr "{revisionCount, plural, other {修改{revisionCount}次}}"
 msgid "載せられる画像がありませんでした"
 msgstr "没有可显示的图片"
 
+#: app/routes/($lang)._main.models.train/components/lora-training-page.tsx
+msgid "非公開にすると自分だけが生成に使えます。あとから公開にできますが、公開したら非公開には戻せません"
+msgstr "设为私有后，仅你可以使用它进行生成。之后可以将其设为公开，但一旦公开，就无法再恢复为私有。"
+
 #: app/routes/($lang)._main.stickers._index/utils/sticker-text-layout.ts
 msgctxt "Font"
 msgid "丸み"
@@ -31003,8 +31051,8 @@ msgid "高さ（床から）"
 msgstr "高度（离地距离）"
 
 #: app/routes/($lang)._main.models.train/components/lora-training-page.tsx
-msgid "できた LoRA はみんなのモデルにあなたのモデルとして登録され、公開されます。ルールに違反したモデルは非公開・削除することがあります"
-msgstr "制作完成的 LoRA 将以你的名义注册并发布在社区模型中。违规的模型可能会被隐藏或删除。"
+#~ msgid "できた LoRA はみんなのモデルにあなたのモデルとして登録され、公開されます。ルールに違反したモデルは非公開・削除することがあります"
+#~ msgstr "制作完成的 LoRA 将以你的名义注册并发布在社区模型中。违规的模型可能会被隐藏或删除。"
 
 #: app/utils/leave-survey.ts
 msgid "移る先のサービス名と、そちらを選んだ理由を教えてください"

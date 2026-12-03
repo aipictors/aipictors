@@ -47,8 +47,10 @@ export async function loader({ request, context, params }: LoaderFunctionArgs) {
         method: "GET",
         fallbackError: "",
       })
+      // 非公開のモデルはログインした作者にしか返らない（この取得は未ログイン）。
+      // 404 でもここでは返さず、画面がログインして再取得して、見つからなければ「見つかりません」を出す
       if (response.status === 404) {
-        throw new Response(null, { status: 404 })
+        return { model: null, relatedModels: [] }
       }
       const json = (await response.json()) as { data: UserModel | null }
       model = json.data ? normalizeUserModel(json.data) : null

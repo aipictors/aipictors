@@ -3971,6 +3971,11 @@ msgstr "1 = 10pt"
 msgid "推薦"
 msgstr "सिफारिश करें"
 
+#. placeholder {0}: props.model.name
+#: app/components/user-models/user-model-publish-dialog.tsx
+msgid "「{0}」を公開しますか？"
+msgstr "क्या आप \"{0}\" को पब्लिक करना चाहते हैं?"
+
 #: app/routes/($lang).generation_.studio/components/studio-doll-panel.tsx
 msgid "左眉の角度（怒り − 困り）"
 msgstr "बाईं भौंह का कोण (गुस्सा - परेशान)"
@@ -5079,6 +5084,8 @@ msgstr "लॉग इन ईमेल"
 msgid "予約タスクを削除しました"
 msgstr "रिज़र्व किए गए टास्क डिलीट कर दिए गए"
 
+#: app/components/user-models/user-model-publish-dialog.tsx
+#: app/routes/($lang)._main.models.u.$id/components/user-model-detail.tsx
 #: app/routes/($lang).generation_.studio/components/studio-share-dialog.tsx
 #: app/routes/($lang).my.events/route.tsx
 #: app/routes/($lang).requests.my-plans/route.tsx
@@ -5809,6 +5816,10 @@ msgstr "इस हफ़्ते के रिकॉर्ड साइनब�
 msgid "いまはリクエストを受け付けていません"
 msgstr "अभी कमीशन स्वीकार नहीं किए जा रहे"
 
+#: app/routes/($lang)._main.models.train/components/lora-training-page.tsx
+msgid "公開を選んだ LoRA は「みんなのモデル」にあなたのモデルとして公開されます。非公開を選んだ LoRA は自分だけが使えます。一度公開した LoRA は非公開に戻せません。ルールに違反したモデルは非公開・削除することがあります"
+msgstr "पब्लिक के रूप में चुना गया LoRA \"कम्युनिटी मॉडल\" में आपके मॉडल के रूप में पब्लिश किया जाएगा। प्राइवेट के रूप में चुना गया LoRA केवल आप इस्तेमाल कर पाएंगे। एक बार पब्लिश किए गए LoRA को दोबारा प्राइवेट नहीं किया जा सकता। नियमों का उल्लंघन करने वाले मॉडल को प्राइवेट या डिलीट किया जा सकता है।"
+
 #: app/routes/($lang).settings.support-received/components/support-received-summary-page.tsx
 msgid "コメントは削除されました（推しは届いています）"
 msgstr "कमेंट डिलीट कर दिया गया है (सपोर्ट प्राप्त हो गया है)"
@@ -6205,6 +6216,10 @@ msgstr "चालू होने पर, ऊपर दिए गए स्ट�
 #: app/routes/($lang).generation._index/utils/scene-3d.ts
 msgid "歩く"
 msgstr "चलना"
+
+#: app/components/user-models/user-model-publish-dialog.tsx
+msgid "モデルを公開しました"
+msgstr "मॉडल पब्लिश हो गया"
 
 #: app/routes/($lang)._main.new.image/components/post-form-item-md.tsx
 msgid "改ページ：「［改ページ］」だけの行から、本のように読む画面で次のページになります（作品ページには表示されません）"
@@ -7244,8 +7259,10 @@ msgstr "सेक्शन पढ़ें"
 msgid "公開しているスタンプはありません"
 msgstr "कोई पब्लिक स्टिकर नहीं है"
 
+#: app/components/user-models/user-model-badges.tsx
 #: app/routes/($lang)._main.collections.$collection/components/collection-header.tsx
 #: app/routes/($lang)._main.generation.studio.scenes.$nanoid/components/studio-scene-detail-page.tsx
+#: app/routes/($lang)._main.models.train/components/lora-training-page.tsx
 #: app/routes/($lang)._main.new.image/components/post-form-item-view.tsx
 #: app/routes/($lang).events/components/user-event-editor-page.tsx
 #: app/routes/($lang).my._index/components/works-settings.tsx
@@ -7912,6 +7929,10 @@ msgstr "क्या आप इस प्रपोज़ल को वापस 
 #: app/routes/($lang)._main.models.u.$id/components/user-model-detail.tsx
 msgid "LoRA タグ"
 msgstr "LoRA टैग"
+
+#: app/components/user-models/user-model-publish-dialog.tsx
+msgid "公開に失敗しました"
+msgstr "पब्लिश करने में विफल"
 
 #: app/routes/($lang)._main.achievements._index/components/achievements-page.tsx
 msgid "連携すると自動で反映されます。はじめての連携でフリーコインのプレゼントも"
@@ -9974,6 +9995,10 @@ msgstr "फिर शुरू करें"
 msgid "キャプション"
 msgstr "कैप्शन"
 
+#: app/components/user-models/user-model-publish-dialog.tsx
+msgid "公開中…"
+msgstr "पब्लिश हो रहा है..."
+
 #: app/routes/($lang)._main.posts.$post._index/components/delete-sticker-confirm-dialog.tsx
 msgctxt "Confirmation"
 msgid "確認"
@@ -11240,6 +11265,7 @@ msgstr "सर्च पेज में खोजें"
 msgid "はい、無料です。ブラウザですぐ遊べて、アプリのインストールや会員登録はいりません。"
 msgstr "हाँ। यह आपके ब्राउज़र में चलता है, बिना इंस्टॉल और बिना साइन-अप के।"
 
+#: app/routes/($lang)._main.models.train/components/lora-training-page.tsx
 #: app/routes/($lang).my._index/components/works-settings.tsx
 msgid "公開範囲"
 msgstr "विज़िबिलिटी"
@@ -20477,6 +20503,10 @@ msgstr "नवीनतम अपडेट देखें"
 msgid "投稿・交流の場がある"
 msgstr "बेहतर कम्युनिटी / पोस्ट करना"
 
+#: app/routes/($lang)._main.models.u.$id/components/user-model-detail.tsx
+msgid "このモデルは非公開です。あなただけが生成に使えます。"
+msgstr "यह मॉडल प्राइवेट है। केवल आप इसे जनरेशन के लिए इस्तेमाल कर सकते हैं।"
+
 #: app/routes/($lang).events.vtuber-valentain-2025/route.tsx
 msgid "投稿された作品は審査させていただき、各VTuber賞を授与させていただきます！運営で審査させていただき最優秀賞の作品には、1万円分のAmazonギフト券をプレゼントさせていただきます！"
 msgstr "सबमिट की गई कृतियों का मूल्यांकन किया जाएगा, और प्रत्येक VTuber को पुरस्कार दिया जाएगा! मैनेजमेंट द्वारा चुनी गई सर्वश्रेष्ठ कृति को 10,000 येन का Amazon गिफ़्ट कार्ड मिलेगा!"
@@ -23253,6 +23283,7 @@ msgstr "{0} के स्टिकर"
 #: app/components/search/sensitive-keyword-warning.tsx
 #: app/components/user-models/user-model-delete-dialog.tsx
 #: app/components/user-models/user-model-edit-dialog.tsx
+#: app/components/user-models/user-model-publish-dialog.tsx
 #: app/components/user-models/user-model-report-dialog.tsx
 #: app/components/work/sticker-dialog.tsx
 #: app/routes/($lang)._main.new.image/components/image-generation-selector-dialog.tsx
@@ -24159,6 +24190,10 @@ msgstr "क्लासिक सैंपलर (अधिक रैंडम)"
 #: app/utils/leave-survey.ts
 msgid "コインがすぐなくなる"
 msgstr "कॉइन जल्दी खत्म हो जाते हैं"
+
+#: app/routes/($lang)._main.models.train/components/lora-training-page.tsx
+msgid "公開すると「みんなのモデル」に表示され、全員が生成に使えます。あとから非公開には戻せません"
+msgstr "पब्लिश करने पर यह \"कम्युनिटी मॉडल\" में दिखाई देगा और हर कोई इसे जनरेशन के लिए इस्तेमाल कर पाएगा। आप इसे बाद में प्राइवेट नहीं कर पाएंगे।"
 
 #: app/components/user/follow-relation-view.tsx
 msgid "作品つきで表示"
@@ -25975,6 +26010,7 @@ msgctxt "Made private"
 msgid "非公開にしました"
 msgstr "प्राइवेट कर दिया गया"
 
+#: app/routes/($lang)._main.models.train/components/lora-training-page.tsx
 #: app/routes/($lang)._main.new.image/components/post-form-item-view.tsx
 #: app/routes/($lang).events/components/user-event-editor-page.tsx
 #: app/routes/($lang).my._index/components/works-settings.tsx
@@ -28113,6 +28149,10 @@ msgstr "जनरेशन कभी खत्म नहीं होती य�
 msgid "こちらもおすすめ"
 msgstr "आपको ये भी पसंद आ सकते हैं"
 
+#: app/components/user-models/user-model-publish-dialog.tsx
+msgid "公開すると「みんなのモデル」に表示され、全員が生成に使えるようになります。公開したあとは非公開に戻せません。"
+msgstr "पब्लिश करने पर यह \"कम्युनिटी मॉडल\" में दिखाई देगा और हर कोई इसे जनरेशन के लिए इस्तेमाल कर पाएगा। एक बार पब्लिश करने के बाद इसे प्राइवेट नहीं किया जा सकता।"
+
 #. placeholder {0}: GACHA_PRICES.premiumSingle.toLocaleString()
 #: app/routes/($lang)._main.gacha.rates/route.tsx
 msgid "{0} 枚"
@@ -28787,6 +28827,10 @@ msgstr "प्लान लिस्ट करें और कॉइन के 
 #: app/utils/leave-survey.ts
 msgid "iPhone アプリ"
 msgstr "iPhone ऐप"
+
+#: app/routes/($lang)._main.models.u.$id/components/user-model-detail.tsx
+msgid "公開すると「みんなのモデル」に表示され、全員が使えるようになります。公開したあとは非公開に戻せません。"
+msgstr "पब्लिश करने पर यह \"कम्युनिटी मॉडल\" में दिखाई देगा और हर कोई इसे इस्तेमाल कर पाएगा। एक बार पब्लिश करने के बाद इसे प्राइवेट नहीं किया जा सकता।"
 
 #: app/routes/($lang)._main.plus._index/components/plus-faq.tsx
 msgctxt "Contact us"
@@ -30748,6 +30792,10 @@ msgstr "{revisionCount, plural, one {{revisionCount} संशोधन} other {
 msgid "載せられる画像がありませんでした"
 msgstr "दिखाने के लिए कोई इमेज नहीं थी"
 
+#: app/routes/($lang)._main.models.train/components/lora-training-page.tsx
+msgid "非公開にすると自分だけが生成に使えます。あとから公開にできますが、公開したら非公開には戻せません"
+msgstr "प्राइवेट करने पर केवल आप ही इसे जनरेशन के लिए इस्तेमाल कर पाएंगे। आप इसे बाद में पब्लिक कर सकते हैं, लेकिन एक बार पब्लिक करने के बाद इसे दोबारा प्राइवेट नहीं किया जा सकेगा।"
+
 #: app/routes/($lang)._main.stickers._index/utils/sticker-text-layout.ts
 msgctxt "Font"
 msgid "丸み"
@@ -31003,8 +31051,8 @@ msgid "高さ（床から）"
 msgstr "ऊंचाई (फर्श से)"
 
 #: app/routes/($lang)._main.models.train/components/lora-training-page.tsx
-msgid "できた LoRA はみんなのモデルにあなたのモデルとして登録され、公開されます。ルールに違反したモデルは非公開・削除することがあります"
-msgstr "तैयार LoRA आपके मॉडल के रूप में कम्युनिटी मॉडल में रजिस्टर और पब्लिश किया जाएगा। नियमों का उल्लंघन करने वाले मॉडल को छिपाया या हटाया जा सकता है"
+#~ msgid "できた LoRA はみんなのモデルにあなたのモデルとして登録され、公開されます。ルールに違反したモデルは非公開・削除することがあります"
+#~ msgstr "तैयार LoRA आपके मॉडल के रूप में कम्युनिटी मॉडल में रजिस्टर और पब्लिश किया जाएगा। नियमों का उल्लंघन करने वाले मॉडल को छिपाया या हटाया जा सकता है"
 
 #: app/utils/leave-survey.ts
 msgid "移る先のサービス名と、そちらを選んだ理由を教えてください"

@@ -165,6 +165,8 @@ function LoraTrainingForm(props: {
   const [imageUrls, setImageUrls] = useState<string[]>([])
   const [uploading, setUploading] = useState(0)
   const [consent, setConsent] = useState(false)
+  // 公開範囲。既定は公開（非公開にすると自分だけが生成に使える。公開にしたあとは非公開に戻せない）
+  const [isPrivate, setIsPrivate] = useState(false)
   const [submitting, setSubmitting] = useState(false)
 
   const addFiles = async (files: File[]) => {
@@ -211,6 +213,7 @@ function LoraTrainingForm(props: {
         description: description.trim(),
         imageUrls,
         consent,
+        isPrivate,
       })
       toast(t`申し込みました。画像の確認のあと、次の学習の時刻に順番に学習します`)
       setModelName("")
@@ -218,6 +221,7 @@ function LoraTrainingForm(props: {
       setDescription("")
       setImageUrls([])
       setConsent(false)
+      setIsPrivate(false)
       await props.onCreated()
     } catch (error) {
       toast(error instanceof Error ? error.message : String(error))
@@ -360,6 +364,29 @@ function LoraTrainingForm(props: {
         />
       </div>
 
+      <div className="space-y-2">
+        <Label>{t`公開範囲`}</Label>
+        <RadioGroup
+          value={isPrivate ? "private" : "public"}
+          onValueChange={(value) => setIsPrivate(value === "private")}
+          className="flex flex-wrap gap-4"
+        >
+          <Label className="flex cursor-pointer items-center gap-2 font-normal">
+            <RadioGroupItem value="public" />
+            {t`公開`}
+          </Label>
+          <Label className="flex cursor-pointer items-center gap-2 font-normal">
+            <RadioGroupItem value="private" />
+            {t`非公開`}
+          </Label>
+        </RadioGroup>
+        <p className="text-muted-foreground text-xs">
+          {isPrivate
+            ? t`非公開にすると自分だけが生成に使えます。あとから公開にできますが、公開したら非公開には戻せません`
+            : t`公開すると「みんなのモデル」に表示され、全員が生成に使えます。あとから非公開には戻せません`}
+        </p>
+      </div>
+
       <section className="rounded-xl border bg-muted/40 p-4 text-sm">
         <h2 className="mb-2 flex items-center gap-1.5 font-semibold">
           <ShieldCheckIcon className="size-4" />
@@ -376,7 +403,7 @@ function LoraTrainingForm(props: {
             {t`画像は自動で確認します。子どもに見える人物の性的な画像・実写の画像などは受け付けず、コインを返却します`}
           </li>
           <li>
-            {t`できた LoRA はみんなのモデルにあなたのモデルとして登録され、公開されます。ルールに違反したモデルは非公開・削除することがあります`}
+            {t`公開を選んだ LoRA は「みんなのモデル」にあなたのモデルとして公開されます。非公開を選んだ LoRA は自分だけが使えます。一度公開した LoRA は非公開に戻せません。ルールに違反したモデルは非公開・削除することがあります`}
           </li>
           <li>
             {t`学習に失敗したとき・始まる前に取り消したときは、コインを返却します`}
@@ -479,6 +506,7 @@ function LoraTrainingJobs(props: {
                 <div className="flex flex-wrap items-center gap-2">
                   <span className="font-medium">{job.modelName}</span>
                   <Badge variant="secondary">{statusLabel(job)}</Badge>
+                  {job.isPrivate && <Badge variant="outline">{t`非公開`}</Badge>}
                 </div>
                 <p className="text-muted-foreground text-xs">
                   {t`トリガーワード: ${trigger}`}

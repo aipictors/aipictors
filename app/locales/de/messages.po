@@ -3971,6 +3971,11 @@ msgstr "1 = 10pt"
 msgid "推薦"
 msgstr "Empfehlen"
 
+#. placeholder {0}: props.model.name
+#: app/components/user-models/user-model-publish-dialog.tsx
+msgid "「{0}」を公開しますか？"
+msgstr "„{0}“ veröffentlichen?"
+
 #: app/routes/($lang).generation_.studio/components/studio-doll-panel.tsx
 msgid "左眉の角度（怒り − 困り）"
 msgstr "Winkel der linken Augenbraue (Wütend – Besorgt)"
@@ -5079,6 +5084,8 @@ msgstr "Anmelde-E-Mail"
 msgid "予約タスクを削除しました"
 msgstr "Reservierte Aufgaben gelöscht"
 
+#: app/components/user-models/user-model-publish-dialog.tsx
+#: app/routes/($lang)._main.models.u.$id/components/user-model-detail.tsx
 #: app/routes/($lang).generation_.studio/components/studio-share-dialog.tsx
 #: app/routes/($lang).my.events/route.tsx
 #: app/routes/($lang).requests.my-plans/route.tsx
@@ -5809,6 +5816,10 @@ msgstr "Die Rekorde dieser Woche stehen als Schilder dort, wo die Spieler angeko
 msgid "いまはリクエストを受け付けていません"
 msgstr "Nimmt momentan keine Aufträge an"
 
+#: app/routes/($lang)._main.models.train/components/lora-training-page.tsx
+msgid "公開を選んだ LoRA は「みんなのモデル」にあなたのモデルとして公開されます。非公開を選んだ LoRA は自分だけが使えます。一度公開した LoRA は非公開に戻せません。ルールに違反したモデルは非公開・削除することがあります"
+msgstr "Ein auf öffentlich gesetztes LoRA wird in den „Community-Modellen“ als dein Modell veröffentlicht. Ein auf privat gesetztes LoRA kann nur von dir verwendet werden. Sobald ein LoRA veröffentlicht wurde, kann es nicht mehr auf privat zurückgesetzt werden. Modelle, die gegen unsere Regeln verstoßen, können auf privat gesetzt oder gelöscht werden."
+
 #: app/routes/($lang).settings.support-received/components/support-received-summary-page.tsx
 msgid "コメントは削除されました（推しは届いています）"
 msgstr "Der Kommentar wurde gelöscht (die Unterstützung ist angekommen)"
@@ -6205,6 +6216,10 @@ msgstr "Wenn aktiviert, werden die obigen Sticker nicht in der Sticker-Liste ang
 #: app/routes/($lang).generation._index/utils/scene-3d.ts
 msgid "歩く"
 msgstr "Gehen"
+
+#: app/components/user-models/user-model-publish-dialog.tsx
+msgid "モデルを公開しました"
+msgstr "Modell veröffentlicht"
 
 #: app/routes/($lang)._main.new.image/components/post-form-item-md.tsx
 msgid "改ページ：「［改ページ］」だけの行から、本のように読む画面で次のページになります（作品ページには表示されません）"
@@ -7244,8 +7259,10 @@ msgstr "Kapitel lesen"
 msgid "公開しているスタンプはありません"
 msgstr "Keine öffentlichen Sticker"
 
+#: app/components/user-models/user-model-badges.tsx
 #: app/routes/($lang)._main.collections.$collection/components/collection-header.tsx
 #: app/routes/($lang)._main.generation.studio.scenes.$nanoid/components/studio-scene-detail-page.tsx
+#: app/routes/($lang)._main.models.train/components/lora-training-page.tsx
 #: app/routes/($lang)._main.new.image/components/post-form-item-view.tsx
 #: app/routes/($lang).events/components/user-event-editor-page.tsx
 #: app/routes/($lang).my._index/components/works-settings.tsx
@@ -7912,6 +7929,10 @@ msgstr "Diesen Vorschlag zurückziehen?"
 #: app/routes/($lang)._main.models.u.$id/components/user-model-detail.tsx
 msgid "LoRA タグ"
 msgstr "LoRA-Tag"
+
+#: app/components/user-models/user-model-publish-dialog.tsx
+msgid "公開に失敗しました"
+msgstr "Veröffentlichung fehlgeschlagen"
 
 #: app/routes/($lang)._main.achievements._index/components/achievements-page.tsx
 msgid "連携すると自動で反映されます。はじめての連携でフリーコインのプレゼントも"
@@ -9974,6 +9995,10 @@ msgstr "Fortsetzen"
 msgid "キャプション"
 msgstr "Bildunterschrift"
 
+#: app/components/user-models/user-model-publish-dialog.tsx
+msgid "公開中…"
+msgstr "Wird veröffentlicht..."
+
 #: app/routes/($lang)._main.posts.$post._index/components/delete-sticker-confirm-dialog.tsx
 msgctxt "Confirmation"
 msgid "確認"
@@ -11240,6 +11265,7 @@ msgstr "Auf der Suchseite suchen"
 msgid "はい、無料です。ブラウザですぐ遊べて、アプリのインストールや会員登録はいりません。"
 msgstr "Ja. Es läuft in deinem Browser, ohne Installation und ohne Registrierung."
 
+#: app/routes/($lang)._main.models.train/components/lora-training-page.tsx
 #: app/routes/($lang).my._index/components/works-settings.tsx
 msgid "公開範囲"
 msgstr "Sichtbarkeit"
@@ -20477,6 +20503,10 @@ msgstr "Aktuelle News ansehen"
 msgid "投稿・交流の場がある"
 msgstr "Es gibt einen Ort zum Veröffentlichen und Austauschen"
 
+#: app/routes/($lang)._main.models.u.$id/components/user-model-detail.tsx
+msgid "このモデルは非公開です。あなただけが生成に使えます。"
+msgstr "Dieses Modell ist privat. Nur du kannst es zur Generierung verwenden."
+
 #: app/routes/($lang).events.vtuber-valentain-2025/route.tsx
 msgid "投稿された作品は審査させていただき、各VTuber賞を授与させていただきます！運営で審査させていただき最優秀賞の作品には、1万円分のAmazonギフト券をプレゼントさせていただきます！"
 msgstr "Eingereichte Werke werden bewertet und jeder VTuber vergibt einen Preis! Das von der Leitung als bestes bewertete Werk erhält einen Amazon-Gutschein im Wert von 10.000 Yen!"
@@ -23253,6 +23283,7 @@ msgstr "Sticker von {0}"
 #: app/components/search/sensitive-keyword-warning.tsx
 #: app/components/user-models/user-model-delete-dialog.tsx
 #: app/components/user-models/user-model-edit-dialog.tsx
+#: app/components/user-models/user-model-publish-dialog.tsx
 #: app/components/user-models/user-model-report-dialog.tsx
 #: app/components/work/sticker-dialog.tsx
 #: app/routes/($lang)._main.new.image/components/image-generation-selector-dialog.tsx
@@ -24159,6 +24190,10 @@ msgstr "Klassische Zeichenart (eher zufällig)"
 #: app/utils/leave-survey.ts
 msgid "コインがすぐなくなる"
 msgstr "Münzen gehen schnell leer"
+
+#: app/routes/($lang)._main.models.train/components/lora-training-page.tsx
+msgid "公開すると「みんなのモデル」に表示され、全員が生成に使えます。あとから非公開には戻せません"
+msgstr "Wenn du es veröffentlichst, erscheint es in den „Community-Modellen“ und jeder kann es zur Generierung verwenden. Du kannst es später nicht mehr auf privat zurücksetzen."
 
 #: app/components/user/follow-relation-view.tsx
 msgid "作品つきで表示"
@@ -25975,6 +26010,7 @@ msgctxt "Made private"
 msgid "非公開にしました"
 msgstr "Privat gemacht"
 
+#: app/routes/($lang)._main.models.train/components/lora-training-page.tsx
 #: app/routes/($lang)._main.new.image/components/post-form-item-view.tsx
 #: app/routes/($lang).events/components/user-event-editor-page.tsx
 #: app/routes/($lang).my._index/components/works-settings.tsx
@@ -28113,6 +28149,10 @@ msgstr "Generierungen enden nicht oder bleiben hängen"
 msgid "こちらもおすすめ"
 msgstr "Das könnte dir auch gefallen"
 
+#: app/components/user-models/user-model-publish-dialog.tsx
+msgid "公開すると「みんなのモデル」に表示され、全員が生成に使えるようになります。公開したあとは非公開に戻せません。"
+msgstr "Wenn du es veröffentlichst, erscheint es in den „Community-Modellen“ und jeder kann es zur Generierung verwenden. Sobald es veröffentlicht ist, kann es nicht mehr auf privat zurückgesetzt werden."
+
 #. placeholder {0}: GACHA_PRICES.premiumSingle.toLocaleString()
 #: app/routes/($lang)._main.gacha.rates/route.tsx
 msgid "{0} 枚"
@@ -28787,6 +28827,10 @@ msgstr "Stell Angebote ein und nimm Aufträge gegen Münzen an"
 #: app/utils/leave-survey.ts
 msgid "iPhone アプリ"
 msgstr "iPhone-App"
+
+#: app/routes/($lang)._main.models.u.$id/components/user-model-detail.tsx
+msgid "公開すると「みんなのモデル」に表示され、全員が使えるようになります。公開したあとは非公開に戻せません。"
+msgstr "Wenn du es veröffentlichst, erscheint es in den „Community-Modellen“ und jeder kann es verwenden. Sobald es veröffentlicht ist, kann es nicht mehr auf privat zurückgesetzt werden."
 
 #: app/routes/($lang)._main.plus._index/components/plus-faq.tsx
 msgctxt "Contact us"
@@ -30748,6 +30792,10 @@ msgstr "{revisionCount, plural, one {{revisionCount} Korrektur} other {{revision
 msgid "載せられる画像がありませんでした"
 msgstr "Es gab keine Bilder, die angezeigt werden konnten"
 
+#: app/routes/($lang)._main.models.train/components/lora-training-page.tsx
+msgid "非公開にすると自分だけが生成に使えます。あとから公開にできますが、公開したら非公開には戻せません"
+msgstr "Wenn du es auf privat setzt, kannst nur du es zur Generierung verwenden. Du kannst es später veröffentlichen, aber sobald es öffentlich ist, kann es nicht mehr auf privat zurückgesetzt werden."
+
 #: app/routes/($lang)._main.stickers._index/utils/sticker-text-layout.ts
 msgctxt "Font"
 msgid "丸み"
@@ -31003,8 +31051,8 @@ msgid "高さ（床から）"
 msgstr "Höhe (vom Boden)"
 
 #: app/routes/($lang)._main.models.train/components/lora-training-page.tsx
-msgid "できた LoRA はみんなのモデルにあなたのモデルとして登録され、公開されます。ルールに違反したモデルは非公開・削除することがあります"
-msgstr "Das fertige LoRA wird in den Community-Modellen als dein Modell veröffentlicht. Modelle, die gegen die Regeln verstoßen, können ausgeblendet oder gelöscht werden."
+#~ msgid "できた LoRA はみんなのモデルにあなたのモデルとして登録され、公開されます。ルールに違反したモデルは非公開・削除することがあります"
+#~ msgstr "Das fertige LoRA wird in den Community-Modellen als dein Modell veröffentlicht. Modelle, die gegen die Regeln verstoßen, können ausgeblendet oder gelöscht werden."
 
 #: app/utils/leave-survey.ts
 msgid "移る先のサービス名と、そちらを選んだ理由を教えてください"

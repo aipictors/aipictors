@@ -44,6 +44,10 @@ export type UserModel = {
   addnetHash?: string | null
   sizeBytes: number
   status: UserModelStatus
+  /**
+   * 非公開（作者だけが生成に使える）。公開にしたあとは非公開に戻せない
+   */
+  isPrivate?: boolean
   useCount: number
   lastUsedAt: number | null
   createdAt: number

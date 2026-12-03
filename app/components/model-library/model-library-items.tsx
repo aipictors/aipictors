@@ -25,6 +25,7 @@ import {
 import { Skeleton } from "~/components/ui/skeleton"
 import {
   UserModelRatingBadge,
+  UserModelPrivateBadge,
   UserModelStatusBadge,
 } from "~/components/user-models/user-model-badges"
 import { Link } from "~/lib/app/locale-router"
@@ -407,6 +408,9 @@ export function ModelLibraryGridItem(props: ItemProps) {
                 className="mt-1.5"
               />
             )}
+          {item.isOwn && item.userModel?.isPrivate && (
+            <UserModelPrivateBadge className="mt-1.5" />
+          )}
         </button>
         <ItemMenu item={item} actions={actions} className="-mt-0.5" />
       </div>
@@ -485,6 +489,9 @@ export function ModelLibraryListItem(props: ItemProps) {
                 className="mt-1"
               />
             )}
+          {item.isOwn && item.userModel?.isPrivate && (
+            <UserModelPrivateBadge className="mt-1" />
+          )}
         </span>
       </button>
       <ModelKindLabel kind={item.kind} className="@2xl:inline-flex hidden" />

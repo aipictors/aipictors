@@ -26,6 +26,8 @@ export type LoraTrainingJob = {
   refunded: boolean
   phase: "PREPARING" | "TRAINING" | "UPLOADING" | null
   modelId: string | null
+  /** 非公開（本人だけが使える）で申し込んだ */
+  isPrivate?: boolean
   error: string | null
   rejectReason: string | null
   trainSeconds: number | null
@@ -66,6 +68,8 @@ export type CreateLoraTrainingInput = {
   description: string
   imageUrls: string[]
   consent: boolean
+  /** 非公開にする（本人だけが生成に使える）。既定は公開 */
+  isPrivate?: boolean
 }
 
 export class LoraTrainingApiError extends Error {

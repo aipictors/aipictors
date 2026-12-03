@@ -3971,6 +3971,11 @@ msgstr "1 = 10pt"
 msgid "推薦"
 msgstr "Rekomendasi"
 
+#. placeholder {0}: props.model.name
+#: app/components/user-models/user-model-publish-dialog.tsx
+msgid "「{0}」を公開しますか？"
+msgstr "Apakah Anda ingin mempublikasikan \"{0}\"?"
+
 #: app/routes/($lang).generation_.studio/components/studio-doll-panel.tsx
 msgid "左眉の角度（怒り − 困り）"
 msgstr "Sudut alis kiri (Marah - Bingung)"
@@ -5079,6 +5084,8 @@ msgstr "Email untuk masuk"
 msgid "予約タスクを削除しました"
 msgstr "Tugas terjadwal dihapus"
 
+#: app/components/user-models/user-model-publish-dialog.tsx
+#: app/routes/($lang)._main.models.u.$id/components/user-model-detail.tsx
 #: app/routes/($lang).generation_.studio/components/studio-share-dialog.tsx
 #: app/routes/($lang).my.events/route.tsx
 #: app/routes/($lang).requests.my-plans/route.tsx
@@ -5810,6 +5817,10 @@ msgstr "Rekor minggu ini menjadi tanda di titik capaian tiap pemain"
 msgid "いまはリクエストを受け付けていません"
 msgstr "Saat ini tidak menerima komisi"
 
+#: app/routes/($lang)._main.models.train/components/lora-training-page.tsx
+msgid "公開を選んだ LoRA は「みんなのモデル」にあなたのモデルとして公開されます。非公開を選んだ LoRA は自分だけが使えます。一度公開した LoRA は非公開に戻せません。ルールに違反したモデルは非公開・削除することがあります"
+msgstr "LoRA yang diatur ke publik akan ditampilkan di \"model komunitas\" sebagai model Anda. LoRA yang diatur ke privat hanya dapat digunakan oleh Anda. LoRA yang sudah dipublikasikan tidak dapat diubah kembali menjadi privat. Model yang melanggar aturan kami dapat diubah ke privat atau dihapus."
+
 #: app/routes/($lang).settings.support-received/components/support-received-summary-page.tsx
 msgid "コメントは削除されました（推しは届いています）"
 msgstr "Komentar telah dihapus (dukungan telah diterima)"
@@ -6206,6 +6217,10 @@ msgstr "Jika diaktifkan, stiker di atas tidak ditampilkan di daftar stiker."
 #: app/routes/($lang).generation._index/utils/scene-3d.ts
 msgid "歩く"
 msgstr "Jalan"
+
+#: app/components/user-models/user-model-publish-dialog.tsx
+msgid "モデルを公開しました"
+msgstr "Model telah dipublikasikan"
 
 #: app/routes/($lang)._main.new.image/components/post-form-item-md.tsx
 msgid "改ページ：「［改ページ］」だけの行から、本のように読む画面で次のページになります（作品ページには表示されません）"
@@ -7245,8 +7260,10 @@ msgstr "Baca bagian"
 msgid "公開しているスタンプはありません"
 msgstr "Tidak ada stiker publik"
 
+#: app/components/user-models/user-model-badges.tsx
 #: app/routes/($lang)._main.collections.$collection/components/collection-header.tsx
 #: app/routes/($lang)._main.generation.studio.scenes.$nanoid/components/studio-scene-detail-page.tsx
+#: app/routes/($lang)._main.models.train/components/lora-training-page.tsx
 #: app/routes/($lang)._main.new.image/components/post-form-item-view.tsx
 #: app/routes/($lang).events/components/user-event-editor-page.tsx
 #: app/routes/($lang).my._index/components/works-settings.tsx
@@ -7913,6 +7930,10 @@ msgstr "Tarik kembali proposal ini?"
 #: app/routes/($lang)._main.models.u.$id/components/user-model-detail.tsx
 msgid "LoRA タグ"
 msgstr "Tag LoRA"
+
+#: app/components/user-models/user-model-publish-dialog.tsx
+msgid "公開に失敗しました"
+msgstr "Gagal mempublikasikan"
 
 #: app/routes/($lang)._main.achievements._index/components/achievements-page.tsx
 msgid "連携すると自動で反映されます。はじめての連携でフリーコインのプレゼントも"
@@ -9975,6 +9996,10 @@ msgstr "Lanjutkan"
 msgid "キャプション"
 msgstr "Keterangan"
 
+#: app/components/user-models/user-model-publish-dialog.tsx
+msgid "公開中…"
+msgstr "Sedang mempublikasikan..."
+
 #: app/routes/($lang)._main.posts.$post._index/components/delete-sticker-confirm-dialog.tsx
 msgctxt "Confirmation"
 msgid "確認"
@@ -11241,6 +11266,7 @@ msgstr "Cari di halaman pencarian"
 msgid "はい、無料です。ブラウザですぐ遊べて、アプリのインストールや会員登録はいりません。"
 msgstr "Ya, gratis. Langsung main di browser tanpa perlu instal aplikasi atau mendaftar."
 
+#: app/routes/($lang)._main.models.train/components/lora-training-page.tsx
 #: app/routes/($lang).my._index/components/works-settings.tsx
 msgid "公開範囲"
 msgstr "Akses"
@@ -20479,6 +20505,10 @@ msgstr "Lihat info terbaru"
 msgid "投稿・交流の場がある"
 msgstr "Tempat posting dan komunitas"
 
+#: app/routes/($lang)._main.models.u.$id/components/user-model-detail.tsx
+msgid "このモデルは非公開です。あなただけが生成に使えます。"
+msgstr "Model ini bersifat privat. Hanya Anda yang dapat menggunakannya untuk pembuatan."
+
 #: app/routes/($lang).events.vtuber-valentain-2025/route.tsx
 msgid "投稿された作品は審査させていただき、各VTuber賞を授与させていただきます！運営で審査させていただき最優秀賞の作品には、1万円分のAmazonギフト券をプレゼントさせていただきます！"
 msgstr "Karya yang diposting akan dinilai, dan setiap VTuber akan diberikan hadiah! Karya terbaik yang dinilai oleh manajemen akan menerima kartu hadiah Amazon senilai 10.000 yen!"
@@ -23255,6 +23285,7 @@ msgstr "Stiker oleh {0}"
 #: app/components/search/sensitive-keyword-warning.tsx
 #: app/components/user-models/user-model-delete-dialog.tsx
 #: app/components/user-models/user-model-edit-dialog.tsx
+#: app/components/user-models/user-model-publish-dialog.tsx
 #: app/components/user-models/user-model-report-dialog.tsx
 #: app/components/work/sticker-dialog.tsx
 #: app/routes/($lang)._main.new.image/components/image-generation-selector-dialog.tsx
@@ -24161,6 +24192,10 @@ msgstr "Gaya gambar klasik (lebih acak)"
 #: app/utils/leave-survey.ts
 msgid "コインがすぐなくなる"
 msgstr "Koin cepat habis"
+
+#: app/routes/($lang)._main.models.train/components/lora-training-page.tsx
+msgid "公開すると「みんなのモデル」に表示され、全員が生成に使えます。あとから非公開には戻せません"
+msgstr "Jika dipublikasikan, model akan muncul di \"model komunitas\" dan semua orang dapat menggunakannya untuk pembuatan. Anda tidak dapat mengubahnya kembali menjadi privat nanti."
 
 #: app/components/user/follow-relation-view.tsx
 msgid "作品つきで表示"
@@ -25977,6 +26012,7 @@ msgctxt "Made private"
 msgid "非公開にしました"
 msgstr "Diubah menjadi privat"
 
+#: app/routes/($lang)._main.models.train/components/lora-training-page.tsx
 #: app/routes/($lang)._main.new.image/components/post-form-item-view.tsx
 #: app/routes/($lang).events/components/user-event-editor-page.tsx
 #: app/routes/($lang).my._index/components/works-settings.tsx
@@ -28115,6 +28151,10 @@ msgstr "Pembuatan tidak selesai / berhenti di tengah"
 msgid "こちらもおすすめ"
 msgstr "Mungkin Anda juga suka"
 
+#: app/components/user-models/user-model-publish-dialog.tsx
+msgid "公開すると「みんなのモデル」に表示され、全員が生成に使えるようになります。公開したあとは非公開に戻せません。"
+msgstr "Jika dipublikasikan, model akan muncul di \"model komunitas\" dan semua orang akan dapat menggunakannya untuk pembuatan. Setelah dipublikasikan, model tidak dapat diubah kembali menjadi privat."
+
 #. placeholder {0}: GACHA_PRICES.premiumSingle.toLocaleString()
 #: app/routes/($lang)._main.gacha.rates/route.tsx
 msgid "{0} 枚"
@@ -28789,6 +28829,10 @@ msgstr "Buat daftar paket dan terima komisi dengan koin"
 #: app/utils/leave-survey.ts
 msgid "iPhone アプリ"
 msgstr "Aplikasi iPhone"
+
+#: app/routes/($lang)._main.models.u.$id/components/user-model-detail.tsx
+msgid "公開すると「みんなのモデル」に表示され、全員が使えるようになります。公開したあとは非公開に戻せません。"
+msgstr "Jika dipublikasikan, model akan muncul di \"model komunitas\" dan semua orang akan dapat menggunakannya. Setelah dipublikasikan, model tidak dapat diubah kembali menjadi privat."
 
 #: app/routes/($lang)._main.plus._index/components/plus-faq.tsx
 msgctxt "Contact us"
@@ -30750,6 +30794,10 @@ msgstr "{revisionCount, plural, other {{revisionCount} revisi}}"
 msgid "載せられる画像がありませんでした"
 msgstr "Tidak ada gambar yang bisa ditampilkan"
 
+#: app/routes/($lang)._main.models.train/components/lora-training-page.tsx
+msgid "非公開にすると自分だけが生成に使えます。あとから公開にできますが、公開したら非公開には戻せません"
+msgstr "Jika diatur ke privat, hanya Anda yang dapat menggunakannya untuk pembuatan. Anda dapat mempublikasikannya nanti, namun setelah dipublikasikan, model tidak dapat diubah kembali menjadi privat."
+
 #: app/routes/($lang)._main.stickers._index/utils/sticker-text-layout.ts
 msgctxt "Font"
 msgid "丸み"
@@ -31005,8 +31053,8 @@ msgid "高さ（床から）"
 msgstr "Tinggi (dari lantai)"
 
 #: app/routes/($lang)._main.models.train/components/lora-training-page.tsx
-msgid "できた LoRA はみんなのモデルにあなたのモデルとして登録され、公開されます。ルールに違反したモデルは非公開・削除することがあります"
-msgstr "LoRA yang sudah jadi akan dipublikasikan di model komunitas sebagai model Anda. Model yang melanggar aturan dapat disembunyikan atau dihapus."
+#~ msgid "できた LoRA はみんなのモデルにあなたのモデルとして登録され、公開されます。ルールに違反したモデルは非公開・削除することがあります"
+#~ msgstr "LoRA yang sudah jadi akan dipublikasikan di model komunitas sebagai model Anda. Model yang melanggar aturan dapat disembunyikan atau dihapus."
 
 #: app/utils/leave-survey.ts
 msgid "移る先のサービス名と、そちらを選んだ理由を教えてください"

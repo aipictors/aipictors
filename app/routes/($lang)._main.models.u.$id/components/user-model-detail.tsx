@@ -32,9 +32,11 @@ import { UserModelAuthor } from "~/components/user-models/user-model-author"
 import {
   UserModelBaseBadge,
   UserModelKindBadge,
+  UserModelPrivateBadge,
   UserModelRatingBadge,
 } from "~/components/user-models/user-model-badges"
 import { UserModelCard } from "~/components/user-models/user-model-card"
+import { UserModelPublishDialog } from "~/components/user-models/user-model-publish-dialog"
 import { UserModelDeleteDialog } from "~/components/user-models/user-model-delete-dialog"
 import { UserModelEditDialog } from "~/components/user-models/user-model-edit-dialog"
 import { UserModelGenerateFlow } from "~/components/user-models/user-model-generate-flow"
@@ -292,6 +294,7 @@ export function UserModelDetail(props: Props) {
   }, [activeImageIndex])
   const [isEditOpen, setIsEditOpen] = useState(false)
   const [isDeleteOpen, setIsDeleteOpen] = useState(false)
+  const [isPublishOpen, setIsPublishOpen] = useState(false)
   const [isReportOpen, setIsReportOpen] = useState(false)
 
   if (!model) {
@@ -476,6 +479,7 @@ export function UserModelDetail(props: Props) {
                 className="bg-secondary text-secondary-foreground"
               />
               <UserModelRatingBadge rating={model.rating} />
+              {model.isPrivate && <UserModelPrivateBadge />}
               {pickup?.modelId === model.id && (
                 <span className="inline-flex items-center gap-1 rounded-full bg-amber-500 px-2 py-0.5 font-semibold text-[11px] text-white">
                   <CrownIcon className="size-3" />
@@ -655,6 +659,23 @@ export function UserModelDetail(props: Props) {
             </section>
           )}
 
+          {isOwner && model.isPrivate && (
+            <div className="space-y-2 rounded-2xl border border-dashed p-3">
+              <p className="text-sm">
+                {t`このモデルは非公開です。あなただけが生成に使えます。`}
+              </p>
+              <p className="text-muted-foreground text-xs">
+                {t`公開すると「みんなのモデル」に表示され、全員が使えるようになります。公開したあとは非公開に戻せません。`}
+              </p>
+              <Button
+                className="w-full rounded-xl"
+                onClick={() => setIsPublishOpen(true)}
+              >
+                {t`公開する`}
+              </Button>
+            </div>
+          )}
+
           {isOwner && (
             <div className="space-y-2">
               <div className="flex gap-2">
@@ -789,6 +810,11 @@ export function UserModelDetail(props: Props) {
                 updated,
               )
             }}
+          />
+          <UserModelPublishDialog
+            model={model}
+            isOpen={isPublishOpen}
+            onOpenChange={setIsPublishOpen}
           />
           <UserModelDeleteDialog
             model={model}

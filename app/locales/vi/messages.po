@@ -3971,6 +3971,11 @@ msgstr "1 ảnh = 10pt"
 msgid "推薦"
 msgstr "Đề xuất"
 
+#. placeholder {0}: props.model.name
+#: app/components/user-models/user-model-publish-dialog.tsx
+msgid "「{0}」を公開しますか？"
+msgstr "Bạn có muốn công khai “{0}” không?"
+
 #: app/routes/($lang).generation_.studio/components/studio-doll-panel.tsx
 msgid "左眉の角度（怒り − 困り）"
 msgstr "Góc lông mày trái (Giận dữ - Lo lắng)"
@@ -5079,6 +5084,8 @@ msgstr "Email đăng nhập"
 msgid "予約タスクを削除しました"
 msgstr "Đã xóa tác vụ đã đặt trước"
 
+#: app/components/user-models/user-model-publish-dialog.tsx
+#: app/routes/($lang)._main.models.u.$id/components/user-model-detail.tsx
 #: app/routes/($lang).generation_.studio/components/studio-share-dialog.tsx
 #: app/routes/($lang).my.events/route.tsx
 #: app/routes/($lang).requests.my-plans/route.tsx
@@ -5810,6 +5817,10 @@ msgstr "Kỷ lục tuần này được đặt thành bảng hiệu tại điể
 msgid "いまはリクエストを受け付けていません"
 msgstr "Hiện không nhận đặt hàng"
 
+#: app/routes/($lang)._main.models.train/components/lora-training-page.tsx
+msgid "公開を選んだ LoRA は「みんなのモデル」にあなたのモデルとして公開されます。非公開を選んだ LoRA は自分だけが使えます。一度公開した LoRA は非公開に戻せません。ルールに違反したモデルは非公開・削除することがあります"
+msgstr "LoRA được chọn công khai sẽ được đăng trong “Mô hình cộng đồng” dưới tên bạn. LoRA ở chế độ riêng tư chỉ bạn mới có thể sử dụng. Sau khi đã công khai, LoRA sẽ không thể chuyển về chế độ riêng tư. Các mô hình vi phạm quy định có thể bị chuyển về riêng tư hoặc xóa bỏ."
+
 #: app/routes/($lang).settings.support-received/components/support-received-summary-page.tsx
 msgid "コメントは削除されました（推しは届いています）"
 msgstr "Bình luận đã bị xóa (đã nhận được ủng hộ)"
@@ -6206,6 +6217,10 @@ msgstr "Khi bật, các sticker ở trên sẽ không hiển thị trong danh s�
 #: app/routes/($lang).generation._index/utils/scene-3d.ts
 msgid "歩く"
 msgstr "Đi bộ"
+
+#: app/components/user-models/user-model-publish-dialog.tsx
+msgid "モデルを公開しました"
+msgstr "Đã công khai mô hình"
 
 #: app/routes/($lang)._main.new.image/components/post-form-item-md.tsx
 msgid "改ページ：「［改ページ］」だけの行から、本のように読む画面で次のページになります（作品ページには表示されません）"
@@ -7245,8 +7260,10 @@ msgstr "Đọc chương"
 msgid "公開しているスタンプはありません"
 msgstr "Không có sticker công khai"
 
+#: app/components/user-models/user-model-badges.tsx
 #: app/routes/($lang)._main.collections.$collection/components/collection-header.tsx
 #: app/routes/($lang)._main.generation.studio.scenes.$nanoid/components/studio-scene-detail-page.tsx
+#: app/routes/($lang)._main.models.train/components/lora-training-page.tsx
 #: app/routes/($lang)._main.new.image/components/post-form-item-view.tsx
 #: app/routes/($lang).events/components/user-event-editor-page.tsx
 #: app/routes/($lang).my._index/components/works-settings.tsx
@@ -7913,6 +7930,10 @@ msgstr "Rút lại đề xuất này?"
 #: app/routes/($lang)._main.models.u.$id/components/user-model-detail.tsx
 msgid "LoRA タグ"
 msgstr "Thẻ LoRA"
+
+#: app/components/user-models/user-model-publish-dialog.tsx
+msgid "公開に失敗しました"
+msgstr "Công khai thất bại"
 
 #: app/routes/($lang)._main.achievements._index/components/achievements-page.tsx
 msgid "連携すると自動で反映されます。はじめての連携でフリーコインのプレゼントも"
@@ -9975,6 +9996,10 @@ msgstr "Tiếp tục"
 msgid "キャプション"
 msgstr "Chú thích"
 
+#: app/components/user-models/user-model-publish-dialog.tsx
+msgid "公開中…"
+msgstr "Đang công khai…"
+
 #: app/routes/($lang)._main.posts.$post._index/components/delete-sticker-confirm-dialog.tsx
 msgctxt "Confirmation"
 msgid "確認"
@@ -11241,6 +11266,7 @@ msgstr "Tìm kiếm trên trang tìm kiếm"
 msgid "はい、無料です。ブラウザですぐ遊べて、アプリのインストールや会員登録はいりません。"
 msgstr "Vâng, hoàn toàn miễn phí. Bạn có thể chơi ngay trên trình duyệt mà không cần cài đặt ứng dụng hay đăng ký tài khoản."
 
+#: app/routes/($lang)._main.models.train/components/lora-training-page.tsx
 #: app/routes/($lang).my._index/components/works-settings.tsx
 msgid "公開範囲"
 msgstr "Phạm vi công khai"
@@ -20479,6 +20505,10 @@ msgstr "Xem thông báo mới nhất"
 msgid "投稿・交流の場がある"
 msgstr "Có nơi đăng bài và giao lưu"
 
+#: app/routes/($lang)._main.models.u.$id/components/user-model-detail.tsx
+msgid "このモデルは非公開です。あなただけが生成に使えます。"
+msgstr "Mô hình này đang ở chế độ riêng tư. Chỉ mình bạn có thể sử dụng nó để tạo ảnh."
+
 #: app/routes/($lang).events.vtuber-valentain-2025/route.tsx
 msgid "投稿された作品は審査させていただき、各VTuber賞を授与させていただきます！運営で審査させていただき最優秀賞の作品には、1万円分のAmazonギフト券をプレゼントさせていただきます！"
 msgstr "Các tác phẩm đã đăng sẽ được chấm điểm, và trao giải VTuber! Ban quản trị sẽ đánh giá và tác phẩm xuất sắc nhất sẽ được nhận thẻ quà tặng Amazon trị giá 10.000 yên!"
@@ -23255,6 +23285,7 @@ msgstr "Sticker của {0}"
 #: app/components/search/sensitive-keyword-warning.tsx
 #: app/components/user-models/user-model-delete-dialog.tsx
 #: app/components/user-models/user-model-edit-dialog.tsx
+#: app/components/user-models/user-model-publish-dialog.tsx
 #: app/components/user-models/user-model-report-dialog.tsx
 #: app/components/work/sticker-dialog.tsx
 #: app/routes/($lang)._main.new.image/components/image-generation-selector-dialog.tsx
@@ -24161,6 +24192,10 @@ msgstr "Bộ lấy mẫu cổ điển (ngẫu nhiên hơn)"
 #: app/utils/leave-survey.ts
 msgid "コインがすぐなくなる"
 msgstr "Xu hết quá nhanh"
+
+#: app/routes/($lang)._main.models.train/components/lora-training-page.tsx
+msgid "公開すると「みんなのモデル」に表示され、全員が生成に使えます。あとから非公開には戻せません"
+msgstr "Khi công khai, mô hình sẽ hiển thị trong “Mô hình cộng đồng” và mọi người đều có thể sử dụng để tạo ảnh. Bạn không thể chuyển lại về riêng tư sau đó."
 
 #: app/components/user/follow-relation-view.tsx
 msgid "作品つきで表示"
@@ -25977,6 +26012,7 @@ msgctxt "Made private"
 msgid "非公開にしました"
 msgstr "Đã chuyển sang riêng tư"
 
+#: app/routes/($lang)._main.models.train/components/lora-training-page.tsx
 #: app/routes/($lang)._main.new.image/components/post-form-item-view.tsx
 #: app/routes/($lang).events/components/user-event-editor-page.tsx
 #: app/routes/($lang).my._index/components/works-settings.tsx
@@ -28115,6 +28151,10 @@ msgstr "Quá trình tạo không hoàn tất hoặc bị kẹt"
 msgid "こちらもおすすめ"
 msgstr "Gợi ý cho bạn"
 
+#: app/components/user-models/user-model-publish-dialog.tsx
+msgid "公開すると「みんなのモデル」に表示され、全員が生成に使えるようになります。公開したあとは非公開に戻せません。"
+msgstr "Khi công khai, mô hình sẽ hiển thị trong “Mô hình cộng đồng” và mọi người có thể sử dụng để tạo ảnh. Sau khi công khai, bạn không thể chuyển lại về riêng tư."
+
 #. placeholder {0}: GACHA_PRICES.premiumSingle.toLocaleString()
 #: app/routes/($lang)._main.gacha.rates/route.tsx
 msgid "{0} 枚"
@@ -28789,6 +28829,10 @@ msgstr "Hãy đăng bán gói và nhận đặt hàng bằng xu"
 #: app/utils/leave-survey.ts
 msgid "iPhone アプリ"
 msgstr "Ứng dụng iPhone"
+
+#: app/routes/($lang)._main.models.u.$id/components/user-model-detail.tsx
+msgid "公開すると「みんなのモデル」に表示され、全員が使えるようになります。公開したあとは非公開に戻せません。"
+msgstr "Khi công khai, mô hình sẽ hiển thị trong “Mô hình cộng đồng” và mọi người có thể sử dụng. Sau khi công khai, bạn không thể chuyển lại về riêng tư."
 
 #: app/routes/($lang)._main.plus._index/components/plus-faq.tsx
 msgctxt "Contact us"
@@ -30750,6 +30794,10 @@ msgstr "{revisionCount, plural, other {{revisionCount} lần sửa đổi}}"
 msgid "載せられる画像がありませんでした"
 msgstr "Không có hình ảnh nào có thể hiển thị"
 
+#: app/routes/($lang)._main.models.train/components/lora-training-page.tsx
+msgid "非公開にすると自分だけが生成に使えます。あとから公開にできますが、公開したら非公開には戻せません"
+msgstr "Nếu để ở chế độ riêng tư, chỉ bạn mới có thể sử dụng để tạo ảnh. Bạn có thể công khai sau này, nhưng một khi đã công khai thì không thể chuyển lại về riêng tư."
+
 #: app/routes/($lang)._main.stickers._index/utils/sticker-text-layout.ts
 msgctxt "Font"
 msgid "丸み"
@@ -31005,8 +31053,8 @@ msgid "高さ（床から）"
 msgstr "Chiều cao (từ sàn)"
 
 #: app/routes/($lang)._main.models.train/components/lora-training-page.tsx
-msgid "できた LoRA はみんなのモデルにあなたのモデルとして登録され、公開されます。ルールに違反したモデルは非公開・削除することがあります"
-msgstr "LoRA hoàn thiện sẽ được đăng ký vào mô hình cộng đồng dưới tên của bạn và được công khai. Các mô hình vi phạm quy tắc có thể bị ẩn hoặc xóa"
+#~ msgid "できた LoRA はみんなのモデルにあなたのモデルとして登録され、公開されます。ルールに違反したモデルは非公開・削除することがあります"
+#~ msgstr "LoRA hoàn thiện sẽ được đăng ký vào mô hình cộng đồng dưới tên của bạn và được công khai. Các mô hình vi phạm quy tắc có thể bị ẩn hoặc xóa"
 
 #: app/utils/leave-survey.ts
 msgid "移る先のサービス名と、そちらを選んだ理由を教えてください"
