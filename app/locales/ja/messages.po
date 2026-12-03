@@ -8421,6 +8421,10 @@ msgstr "画像生成・投稿"
 msgid "外す"
 msgstr "外す"
 
+#: app/routes/($lang).my._index/components/my-stats-timeline.tsx
+msgid "直近 12 か月"
+msgstr "直近 12 か月"
+
 #: app/routes/($lang)._main.new.image/components/post-form-item-generation-params.tsx
 #: app/routes/($lang).generation._index/components/config-view/generation-config-memo-update-contents.tsx
 #: app/routes/($lang).generation._index/components/generation-task-sheet-view-content.tsx
@@ -9718,6 +9722,7 @@ msgstr " 作品を選択中"
 
 #: app/components/pictor-run/pictor-run-ranking.tsx
 #: app/routes/($lang).my._index/components/my-home-contents.tsx
+#: app/routes/($lang).my._index/components/my-stats-timeline.tsx
 msgid "もらったいいね"
 msgstr "もらったいいね"
 
@@ -11164,6 +11169,10 @@ msgstr "フリーコインでの推しだけ受け付けています"
 msgid "レベル {0}"
 msgstr "レベル {0}"
 
+#: app/routes/($lang).my._index/components/my-stats-timeline.tsx
+msgid "閲覧数は 2026 年 12 月 4 日から記録しています。それより前の日は 0 と表示されます。コメントには返信も含みます。"
+msgstr "閲覧数は 2026 年 12 月 4 日から記録しています。それより前の日は 0 と表示されます。コメントには返信も含みます。"
+
 #: app/components/user/follow-relation-view.tsx
 msgid "最近フォローした順"
 msgstr "最近フォローした順"
@@ -11535,6 +11544,7 @@ msgstr "ロゴやテキストを取り除く"
 #: app/routes/($lang).events.$event._index/components/event-work-list.tsx
 #: app/routes/($lang).my._index/components/my-collected-works.tsx
 #: app/routes/($lang).my._index/components/my-home-contents.tsx
+#: app/routes/($lang).my._index/components/my-stats-timeline.tsx
 #: app/routes/($lang).my._index/components/my-work-items.tsx
 #: app/routes/($lang).settings.account._index/components/account-moderation-status.tsx
 #: app/utils/leave-survey.ts
@@ -13810,6 +13820,10 @@ msgstr "画像や動画を選ぶ"
 msgid "あなたのリンクから登録した友だちに{0}コイン。友だちが使いはじめると、あなたにも1人あたり最大{1}コインが届きます。"
 msgstr "あなたのリンクから登録した友だちに{0}コイン。友だちが使いはじめると、あなたにも1人あたり最大{1}コインが届きます。"
 
+#: app/routes/($lang).my._index/components/my-stats-timeline.tsx
+msgid "合計 {supportPtTotal} コイン"
+msgstr "合計 {supportPtTotal} コイン"
+
 #: app/routes/($lang).video-generation._index/components/video-price-panel.tsx
 msgid "{freeSlotMaxSec}秒をこえる長さは無料枠の対象外です"
 msgstr "{freeSlotMaxSec}秒をこえる長さは無料枠の対象外です"
@@ -15264,6 +15278,10 @@ msgstr "所在地の地図"
 msgid "かんたん設定"
 msgstr "かんたん設定"
 
+#: app/routes/($lang).my._index/components/my-stats-timeline.tsx
+msgid "日別"
+msgstr "日別"
+
 #: app/routes/($lang).settings.account.withdrawal/components/account-leave-flow.tsx
 msgid "一時停止する（おすすめ）"
 msgstr "一時停止する（おすすめ）"
@@ -16254,6 +16272,7 @@ msgid "サブスクの枠はプランの間使えます。コインの枠は一�
 msgstr "サブスクの枠はプランの間使えます。コインの枠は一度買えばずっと使えます。選ぶとすぐ反映されます。"
 
 #: app/routes/($lang).my._index/components/my-home-contents.tsx
+#: app/routes/($lang).my._index/components/my-stats-timeline.tsx
 msgid "見られた数"
 msgstr "見られた数"
 
@@ -16281,6 +16300,10 @@ msgstr "料金が安い"
 #: app/routes/($lang).generation_.studio/components/studio-doll-panel.tsx
 msgid "右眉の角度（怒り − 困り）"
 msgstr "右眉の角度（怒り − 困り）"
+
+#: app/routes/($lang).my._index/components/my-stats-timeline.tsx
+msgid "月別"
+msgstr "月別"
 
 #: app/routes/($lang)._main.plus._index/components/plus-faq.tsx
 msgid "Stripe によるクレジットカード決済です。加入日から1か月ごとに自動で更新されます。"
@@ -21593,6 +21616,10 @@ msgctxt "Purchased premium coins"
 msgid "プレミアムコインを購入"
 msgstr "プレミアムコインを購入"
 
+#: app/routes/($lang).my._index/components/my-stats-timeline.tsx
+msgid "推移を読み込めませんでした"
+msgstr "推移を読み込めませんでした"
+
 #: app/routes/($lang)._main.posts.$post._index/components/sticker-dialog-options.tsx
 msgid "ページ表示"
 msgstr "ページ表示"
@@ -24870,6 +24897,10 @@ msgstr "加入していたのを忘れていた"
 #: app/routes/($lang)._main.stickers._index/components/sticker-effects-controls.tsx
 msgid "キラキラ"
 msgstr "キラキラ"
+
+#: app/routes/($lang).my._index/components/my-stats-timeline.tsx
+msgid "この期間のデータはまだありません"
+msgstr "この期間のデータはまだありません"
 
 #: app/components/achievements/achievement-settings-card.tsx
 msgid "「{selectedBadgeName}」のバッジが出ます"
@@ -31453,6 +31484,10 @@ msgctxt "meta"
 msgid "友だちを招待してフリーコインをもらおう"
 msgstr "友だちを招待してフリーコインをもらおう"
 
+#: app/routes/($lang).my._index/components/my-stats-timeline.tsx
+msgid "もらった支援"
+msgstr "もらった支援"
+
 #: app/routes/($lang).settings.sticker/components/my-sticker-dialog.tsx
 msgid "タイトルを変更しました"
 msgstr "タイトルを変更しました"
@@ -34693,6 +34728,10 @@ msgstr "展示：東海市芸術劇場 4階ギャラリー（愛知県東海市�
 msgid "リアル"
 msgstr "リアル"
 
+#: app/routes/($lang).my._index/components/my-stats-timeline.tsx
+msgid "直近 30 日"
+msgstr "直近 30 日"
+
 #: app/routes/($lang)._main.models.upload/components/user-model-upload-form.tsx
 msgid "みんなのモデルに公開されました。生成画面からすぐに使えます。"
 msgstr "みんなのモデルに公開されました。生成画面からすぐに使えます。"
@@ -36940,6 +36979,11 @@ msgstr "画像をアップロード"
 #: app/routes/($lang)._main.presskit._index/route.tsx
 msgid "Google Driveで素材を見る"
 msgstr "Google Driveで素材を見る"
+
+#: app/routes/($lang).my._index/components/my-home-contents.tsx
+#: app/routes/($lang).my._index/components/my-stats-timeline.tsx
+msgid "推移"
+msgstr "推移"
 
 #: app/routes/($lang).generation_.studio/components/studio-hand-editor.tsx
 msgid "簡易"

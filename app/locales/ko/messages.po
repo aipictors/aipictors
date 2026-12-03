@@ -8421,6 +8421,10 @@ msgstr "생성 & 게시"
 msgid "外す"
 msgstr "제거"
 
+#: app/routes/($lang).my._index/components/my-stats-timeline.tsx
+msgid "直近 12 か月"
+msgstr "최근 12개월"
+
 #: app/routes/($lang)._main.new.image/components/post-form-item-generation-params.tsx
 #: app/routes/($lang).generation._index/components/config-view/generation-config-memo-update-contents.tsx
 #: app/routes/($lang).generation._index/components/generation-task-sheet-view-content.tsx
@@ -9718,6 +9722,7 @@ msgstr " 개 작품 선택 중"
 
 #: app/components/pictor-run/pictor-run-ranking.tsx
 #: app/routes/($lang).my._index/components/my-home-contents.tsx
+#: app/routes/($lang).my._index/components/my-stats-timeline.tsx
 msgid "もらったいいね"
 msgstr "받은 좋아요"
 
@@ -11164,6 +11169,10 @@ msgstr "무료 코인 응원만 받고 있어요"
 msgid "レベル {0}"
 msgstr "레벨 {0}"
 
+#: app/routes/($lang).my._index/components/my-stats-timeline.tsx
+msgid "閲覧数は 2026 年 12 月 4 日から記録しています。それより前の日は 0 と表示されます。コメントには返信も含みます。"
+msgstr "조회수는 2026년 12월 4일부터 기록하고 있으며, 그 이전 날짜는 0으로 표시됩니다. 댓글에는 답글도 포함됩니다."
+
 #: app/components/user/follow-relation-view.tsx
 msgid "最近フォローした順"
 msgstr "최근 팔로우한 순"
@@ -11535,6 +11544,7 @@ msgstr "로고나 텍스트 제거"
 #: app/routes/($lang).events.$event._index/components/event-work-list.tsx
 #: app/routes/($lang).my._index/components/my-collected-works.tsx
 #: app/routes/($lang).my._index/components/my-home-contents.tsx
+#: app/routes/($lang).my._index/components/my-stats-timeline.tsx
 #: app/routes/($lang).my._index/components/my-work-items.tsx
 #: app/routes/($lang).settings.account._index/components/account-moderation-status.tsx
 #: app/utils/leave-survey.ts
@@ -13810,6 +13820,10 @@ msgstr "이미지나 동영상 선택"
 msgid "あなたのリンクから登録した友だちに{0}コイン。友だちが使いはじめると、あなたにも1人あたり最大{1}コインが届きます。"
 msgstr "내 링크로 가입한 친구는 {0}코인을 받아요. 친구가 활동을 시작하면 나도 친구 1명당 최대 {1}코인을 받아요."
 
+#: app/routes/($lang).my._index/components/my-stats-timeline.tsx
+msgid "合計 {supportPtTotal} コイン"
+msgstr "합계 {supportPtTotal} 코인"
+
 #: app/routes/($lang).video-generation._index/components/video-price-panel.tsx
 msgid "{freeSlotMaxSec}秒をこえる長さは無料枠の対象外です"
 msgstr "{freeSlotMaxSec}초를 넘는 길이는 무료 이용권 대상이 아니에요"
@@ -15263,6 +15277,10 @@ msgstr "소재지 지도"
 msgid "かんたん設定"
 msgstr "간편 설정"
 
+#: app/routes/($lang).my._index/components/my-stats-timeline.tsx
+msgid "日別"
+msgstr "일별"
+
 #: app/routes/($lang).settings.account.withdrawal/components/account-leave-flow.tsx
 msgid "一時停止する（おすすめ）"
 msgstr "일시 정지하기 (추천)"
@@ -16253,6 +16271,7 @@ msgid "サブスクの枠はプランの間使えます。コインの枠は一�
 msgstr "구독 프레임은 플랜 가입 기간 동안 사용할 수 있어요. 코인 프레임은 한 번 구매하면 계속 사용할 수 있어요. 선택하면 바로 반영돼요."
 
 #: app/routes/($lang).my._index/components/my-home-contents.tsx
+#: app/routes/($lang).my._index/components/my-stats-timeline.tsx
 msgid "見られた数"
 msgstr "조회수"
 
@@ -16280,6 +16299,10 @@ msgstr "요금이 저렴하다"
 #: app/routes/($lang).generation_.studio/components/studio-doll-panel.tsx
 msgid "右眉の角度（怒り − 困り）"
 msgstr "오른쪽 눈썹 각도(화남 - 곤란)"
+
+#: app/routes/($lang).my._index/components/my-stats-timeline.tsx
+msgid "月別"
+msgstr "월별"
 
 #: app/routes/($lang)._main.plus._index/components/plus-faq.tsx
 msgid "Stripe によるクレジットカード決済です。加入日から1か月ごとに自動で更新されます。"
@@ -21592,6 +21615,10 @@ msgctxt "Purchased premium coins"
 msgid "プレミアムコインを購入"
 msgstr "프리미엄 코인 구매"
 
+#: app/routes/($lang).my._index/components/my-stats-timeline.tsx
+msgid "推移を読み込めませんでした"
+msgstr "추이를 불러오지 못했어요"
+
 #: app/routes/($lang)._main.posts.$post._index/components/sticker-dialog-options.tsx
 msgid "ページ表示"
 msgstr "페이지 보기"
@@ -24869,6 +24896,10 @@ msgstr "가입한 걸 잊고 있었다"
 #: app/routes/($lang)._main.stickers._index/components/sticker-effects-controls.tsx
 msgid "キラキラ"
 msgstr "반짝반짝"
+
+#: app/routes/($lang).my._index/components/my-stats-timeline.tsx
+msgid "この期間のデータはまだありません"
+msgstr "이 기간의 데이터가 아직 없어요"
 
 #: app/components/achievements/achievement-settings-card.tsx
 msgid "「{selectedBadgeName}」のバッジが出ます"
@@ -31452,6 +31483,10 @@ msgctxt "meta"
 msgid "友だちを招待してフリーコインをもらおう"
 msgstr "친구를 초대하고 무료 코인을 받아보세요"
 
+#: app/routes/($lang).my._index/components/my-stats-timeline.tsx
+msgid "もらった支援"
+msgstr "받은 후원"
+
 #: app/routes/($lang).settings.sticker/components/my-sticker-dialog.tsx
 msgid "タイトルを変更しました"
 msgstr "제목을 변경했어요"
@@ -34692,6 +34727,10 @@ msgstr "전시: 도카이시 예술극장 4층 갤러리(아이치현 도카이�
 msgid "リアル"
 msgstr "실사"
 
+#: app/routes/($lang).my._index/components/my-stats-timeline.tsx
+msgid "直近 30 日"
+msgstr "최근 30일"
+
 #: app/routes/($lang)._main.models.upload/components/user-model-upload-form.tsx
 msgid "みんなのモデルに公開されました。生成画面からすぐに使えます。"
 msgstr "커뮤니티 모델에 공개되었어요. 생성 화면에서 바로 사용할 수 있어요."
@@ -36939,6 +36978,11 @@ msgstr "이미지 업로드"
 #: app/routes/($lang)._main.presskit._index/route.tsx
 msgid "Google Driveで素材を見る"
 msgstr "Google Drive에서 소재 보기"
+
+#: app/routes/($lang).my._index/components/my-home-contents.tsx
+#: app/routes/($lang).my._index/components/my-stats-timeline.tsx
+msgid "推移"
+msgstr "추이"
 
 #: app/routes/($lang).generation_.studio/components/studio-hand-editor.tsx
 msgid "簡易"

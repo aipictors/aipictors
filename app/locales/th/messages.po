@@ -8422,6 +8422,10 @@ msgstr "สร้างและโพสต์"
 msgid "外す"
 msgstr "ลบออก"
 
+#: app/routes/($lang).my._index/components/my-stats-timeline.tsx
+msgid "直近 12 か月"
+msgstr "12 เดือนล่าสุด"
+
 #: app/routes/($lang)._main.new.image/components/post-form-item-generation-params.tsx
 #: app/routes/($lang).generation._index/components/config-view/generation-config-memo-update-contents.tsx
 #: app/routes/($lang).generation._index/components/generation-task-sheet-view-content.tsx
@@ -9719,6 +9723,7 @@ msgstr " ผลงานที่เลือก"
 
 #: app/components/pictor-run/pictor-run-ranking.tsx
 #: app/routes/($lang).my._index/components/my-home-contents.tsx
+#: app/routes/($lang).my._index/components/my-stats-timeline.tsx
 msgid "もらったいいね"
 msgstr "ถูกใจที่ได้รับ"
 
@@ -11165,6 +11170,10 @@ msgstr "รับการสนับสนุนด้วยเหรียญ
 msgid "レベル {0}"
 msgstr "เลเวล {0}"
 
+#: app/routes/($lang).my._index/components/my-stats-timeline.tsx
+msgid "閲覧数は 2026 年 12 月 4 日から記録しています。それより前の日は 0 と表示されます。コメントには返信も含みます。"
+msgstr "ยอดเข้าชมบันทึกตั้งแต่วันที่ 4 ธันวาคม 2026 วันก่อนหน้านั้นจะแสดงเป็น 0 ความคิดเห็นรวมการตอบกลับด้วย"
+
 #: app/components/user/follow-relation-view.tsx
 msgid "最近フォローした順"
 msgstr "เรียงตามที่ติดตามล่าสุด"
@@ -11536,6 +11545,7 @@ msgstr "ลบโลโก้หรือข้อความ"
 #: app/routes/($lang).events.$event._index/components/event-work-list.tsx
 #: app/routes/($lang).my._index/components/my-collected-works.tsx
 #: app/routes/($lang).my._index/components/my-home-contents.tsx
+#: app/routes/($lang).my._index/components/my-stats-timeline.tsx
 #: app/routes/($lang).my._index/components/my-work-items.tsx
 #: app/routes/($lang).settings.account._index/components/account-moderation-status.tsx
 #: app/utils/leave-survey.ts
@@ -13811,6 +13821,10 @@ msgstr "เลือกรูปภาพหรือวิดีโอ"
 msgid "あなたのリンクから登録した友だちに{0}コイン。友だちが使いはじめると、あなたにも1人あたり最大{1}コインが届きます。"
 msgstr "เพื่อนที่สมัครผ่านลิงก์ของคุณจะได้รับ {0} เหรียญ เมื่อเพื่อนเริ่มใช้งาน คุณจะได้รับสูงสุด {1} เหรียญต่อเพื่อน 1 คน"
 
+#: app/routes/($lang).my._index/components/my-stats-timeline.tsx
+msgid "合計 {supportPtTotal} コイン"
+msgstr "รวม {supportPtTotal} เหรียญ"
+
 #: app/routes/($lang).video-generation._index/components/video-price-panel.tsx
 msgid "{freeSlotMaxSec}秒をこえる長さは無料枠の対象外です"
 msgstr "ความยาวเกิน {freeSlotMaxSec} วินาทีไม่อยู่ในโควตาฟรี"
@@ -15265,6 +15279,10 @@ msgstr "แผนที่"
 msgid "かんたん設定"
 msgstr "การตั้งค่าด่วน"
 
+#: app/routes/($lang).my._index/components/my-stats-timeline.tsx
+msgid "日別"
+msgstr "รายวัน"
+
 #: app/routes/($lang).settings.account.withdrawal/components/account-leave-flow.tsx
 msgid "一時停止する（おすすめ）"
 msgstr "พักการใช้งานชั่วคราว (แนะนำ)"
@@ -16255,6 +16273,7 @@ msgid "サブスクの枠はプランの間使えます。コインの枠は一�
 msgstr "กรอบรูปจากแพ็กเกจจะใช้ได้ระหว่างการสมัครสมาชิก ส่วนกรอบรูปจากเหรียญจะใช้ได้ตลอดไปหลังซื้อ เปลี่ยนแล้วจะแสดงผลทันที"
 
 #: app/routes/($lang).my._index/components/my-home-contents.tsx
+#: app/routes/($lang).my._index/components/my-stats-timeline.tsx
 msgid "見られた数"
 msgstr "จำนวนผู้เข้าชม"
 
@@ -16282,6 +16301,10 @@ msgstr "ราคาถูกกว่า"
 #: app/routes/($lang).generation_.studio/components/studio-doll-panel.tsx
 msgid "右眉の角度（怒り − 困り）"
 msgstr "มุมคิ้วขวา (โกรธ - ลำบากใจ)"
+
+#: app/routes/($lang).my._index/components/my-stats-timeline.tsx
+msgid "月別"
+msgstr "รายเดือน"
 
 #: app/routes/($lang)._main.plus._index/components/plus-faq.tsx
 msgid "Stripe によるクレジットカード決済です。加入日から1か月ごとに自動で更新されます。"
@@ -21595,6 +21618,10 @@ msgctxt "Purchased premium coins"
 msgid "プレミアムコインを購入"
 msgstr "ซื้อเหรียญพรีเมียม"
 
+#: app/routes/($lang).my._index/components/my-stats-timeline.tsx
+msgid "推移を読み込めませんでした"
+msgstr "โหลดแนวโน้มไม่สำเร็จ"
+
 #: app/routes/($lang)._main.posts.$post._index/components/sticker-dialog-options.tsx
 msgid "ページ表示"
 msgstr "แสดงเป็นหน้า"
@@ -24872,6 +24899,10 @@ msgstr "ลืมไปว่าสมัครแพ็กเกจไว้"
 #: app/routes/($lang)._main.stickers._index/components/sticker-effects-controls.tsx
 msgid "キラキラ"
 msgstr "วิบวับ"
+
+#: app/routes/($lang).my._index/components/my-stats-timeline.tsx
+msgid "この期間のデータはまだありません"
+msgstr "ยังไม่มีข้อมูลในช่วงนี้"
 
 #: app/components/achievements/achievement-settings-card.tsx
 msgid "「{selectedBadgeName}」のバッジが出ます"
@@ -31455,6 +31486,10 @@ msgctxt "meta"
 msgid "友だちを招待してフリーコインをもらおう"
 msgstr "เชิญเพื่อนมารับเหรียญฟรี"
 
+#: app/routes/($lang).my._index/components/my-stats-timeline.tsx
+msgid "もらった支援"
+msgstr "การสนับสนุนที่ได้รับ"
+
 #: app/routes/($lang).settings.sticker/components/my-sticker-dialog.tsx
 msgid "タイトルを変更しました"
 msgstr "เปลี่ยนชื่อเรื่องแล้ว"
@@ -34695,6 +34730,10 @@ msgstr "นิทรรศการ: แกลเลอรีชั้น 4 โ�
 msgid "リアル"
 msgstr "สมจริง"
 
+#: app/routes/($lang).my._index/components/my-stats-timeline.tsx
+msgid "直近 30 日"
+msgstr "30 วันล่าสุด"
+
 #: app/routes/($lang)._main.models.upload/components/user-model-upload-form.tsx
 msgid "みんなのモデルに公開されました。生成画面からすぐに使えます。"
 msgstr "เผยแพร่ในโมเดลของชุมชนแล้ว สามารถใช้งานในหน้าสร้างได้ทันที"
@@ -36942,6 +36981,11 @@ msgstr "อัปโหลดรูปภาพ"
 #: app/routes/($lang)._main.presskit._index/route.tsx
 msgid "Google Driveで素材を見る"
 msgstr "ดูเนื้อหาบน Google Drive"
+
+#: app/routes/($lang).my._index/components/my-home-contents.tsx
+#: app/routes/($lang).my._index/components/my-stats-timeline.tsx
+msgid "推移"
+msgstr "แนวโน้ม"
 
 #: app/routes/($lang).generation_.studio/components/studio-hand-editor.tsx
 msgid "簡易"

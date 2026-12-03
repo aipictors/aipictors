@@ -42,6 +42,7 @@ import {
   type UserModel,
 } from "~/lib/user-models/types"
 import { cn } from "~/lib/utils"
+import { MyStatsTimeline } from "~/routes/($lang).my._index/components/my-stats-timeline"
 import { SupportRankingSection } from "~/routes/($lang).settings.points/components/support-ranking-section"
 import { toResizedImageUrl } from "~/utils/resized-image-url"
 import { withIconUrlFallback } from "~/utils/with-icon-url-fallback"
@@ -303,6 +304,11 @@ export function DashboardHomeContents() {
             isLoading={viewer.loading}
           />
         </div>
+      </Section>
+
+      {/* 推移（閲覧・いいね・コメント・支援を日別/月別で） */}
+      <Section title={tl`推移`}>
+        <MyStatsTimeline skip={skip} />
       </Section>
 
       {/* 作品 */}

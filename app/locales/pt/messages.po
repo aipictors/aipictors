@@ -8421,6 +8421,10 @@ msgstr "Gerar e publicar"
 msgid "外す"
 msgstr "Remover"
 
+#: app/routes/($lang).my._index/components/my-stats-timeline.tsx
+msgid "直近 12 か月"
+msgstr "Últimos 12 meses"
+
 #: app/routes/($lang)._main.new.image/components/post-form-item-generation-params.tsx
 #: app/routes/($lang).generation._index/components/config-view/generation-config-memo-update-contents.tsx
 #: app/routes/($lang).generation._index/components/generation-task-sheet-view-content.tsx
@@ -9718,6 +9722,7 @@ msgstr " selecionadas"
 
 #: app/components/pictor-run/pictor-run-ranking.tsx
 #: app/routes/($lang).my._index/components/my-home-contents.tsx
+#: app/routes/($lang).my._index/components/my-stats-timeline.tsx
 msgid "もらったいいね"
 msgstr "Curtidas recebidas"
 
@@ -11164,6 +11169,10 @@ msgstr "Aceitando apenas apoio com moedas grátis"
 msgid "レベル {0}"
 msgstr "Nível {0}"
 
+#: app/routes/($lang).my._index/components/my-stats-timeline.tsx
+msgid "閲覧数は 2026 年 12 月 4 日から記録しています。それより前の日は 0 と表示されます。コメントには返信も含みます。"
+msgstr "As visualizações são registradas desde 4 de dezembro de 2026; os dias anteriores mostram 0. Os comentários incluem respostas."
+
 #: app/components/user/follow-relation-view.tsx
 msgid "最近フォローした順"
 msgstr "Seguidos recentemente"
@@ -11535,6 +11544,7 @@ msgstr "remover logotipos ou texto"
 #: app/routes/($lang).events.$event._index/components/event-work-list.tsx
 #: app/routes/($lang).my._index/components/my-collected-works.tsx
 #: app/routes/($lang).my._index/components/my-home-contents.tsx
+#: app/routes/($lang).my._index/components/my-stats-timeline.tsx
 #: app/routes/($lang).my._index/components/my-work-items.tsx
 #: app/routes/($lang).settings.account._index/components/account-moderation-status.tsx
 #: app/utils/leave-survey.ts
@@ -13810,6 +13820,10 @@ msgstr "Escolher imagens ou um vídeo"
 msgid "あなたのリンクから登録した友だちに{0}コイン。友だちが使いはじめると、あなたにも1人あたり最大{1}コインが届きます。"
 msgstr "Amigos que se cadastrarem pelo seu link ganham {0} moedas. Quando começarem a criar, você também ganha até {1} moedas por amigo."
 
+#: app/routes/($lang).my._index/components/my-stats-timeline.tsx
+msgid "合計 {supportPtTotal} コイン"
+msgstr "Total de {supportPtTotal} moedas"
+
 #: app/routes/($lang).video-generation._index/components/video-price-panel.tsx
 msgid "{freeSlotMaxSec}秒をこえる長さは無料枠の対象外です"
 msgstr "Vídeos com mais de {freeSlotMaxSec} segundos não entram na cota gratuita"
@@ -15263,6 +15277,10 @@ msgstr "Mapa"
 msgid "かんたん設定"
 msgstr "Configurações rápidas"
 
+#: app/routes/($lang).my._index/components/my-stats-timeline.tsx
+msgid "日別"
+msgstr "Diário"
+
 #: app/routes/($lang).settings.account.withdrawal/components/account-leave-flow.tsx
 msgid "一時停止する（おすすめ）"
 msgstr "Pausar conta (recomendado)"
@@ -16253,6 +16271,7 @@ msgid "サブスクの枠はプランの間使えます。コインの枠は一�
 msgstr "Molduras de assinatura ficam disponíveis durante o plano. Molduras de moedas são suas para sempre após a compra. As mudanças são aplicadas imediatamente."
 
 #: app/routes/($lang).my._index/components/my-home-contents.tsx
+#: app/routes/($lang).my._index/components/my-stats-timeline.tsx
 msgid "見られた数"
 msgstr "Visualizações"
 
@@ -16280,6 +16299,10 @@ msgstr "Mais barato"
 #: app/routes/($lang).generation_.studio/components/studio-doll-panel.tsx
 msgid "右眉の角度（怒り − 困り）"
 msgstr "Ângulo da sobrancelha direita (brava - preocupada)"
+
+#: app/routes/($lang).my._index/components/my-stats-timeline.tsx
+msgid "月別"
+msgstr "Mensal"
 
 #: app/routes/($lang)._main.plus._index/components/plus-faq.tsx
 msgid "Stripe によるクレジットカード決済です。加入日から1か月ごとに自動で更新されます。"
@@ -21593,6 +21616,10 @@ msgctxt "Purchased premium coins"
 msgid "プレミアムコインを購入"
 msgstr "Moedas premium compradas"
 
+#: app/routes/($lang).my._index/components/my-stats-timeline.tsx
+msgid "推移を読み込めませんでした"
+msgstr "Não foi possível carregar a evolução"
+
 #: app/routes/($lang)._main.posts.$post._index/components/sticker-dialog-options.tsx
 msgid "ページ表示"
 msgstr "Paginado"
@@ -24870,6 +24897,10 @@ msgstr "Esqueci que tinha assinado"
 #: app/routes/($lang)._main.stickers._index/components/sticker-effects-controls.tsx
 msgid "キラキラ"
 msgstr "Brilho"
+
+#: app/routes/($lang).my._index/components/my-stats-timeline.tsx
+msgid "この期間のデータはまだありません"
+msgstr "Ainda não há dados para este período"
 
 #: app/components/achievements/achievement-settings-card.tsx
 msgid "「{selectedBadgeName}」のバッジが出ます"
@@ -31453,6 +31484,10 @@ msgctxt "meta"
 msgid "友だちを招待してフリーコインをもらおう"
 msgstr "Convide amigos e ganhe moedas grátis"
 
+#: app/routes/($lang).my._index/components/my-stats-timeline.tsx
+msgid "もらった支援"
+msgstr "Apoio recebido"
+
 #: app/routes/($lang).settings.sticker/components/my-sticker-dialog.tsx
 msgid "タイトルを変更しました"
 msgstr "Título alterado"
@@ -34693,6 +34728,10 @@ msgstr "Exposição: Galeria do 4º Andar, Tokai City Arts Theatre (137 Ota Town
 msgid "リアル"
 msgstr "Realista"
 
+#: app/routes/($lang).my._index/components/my-stats-timeline.tsx
+msgid "直近 30 日"
+msgstr "Últimos 30 dias"
+
 #: app/routes/($lang)._main.models.upload/components/user-model-upload-form.tsx
 msgid "みんなのモデルに公開されました。生成画面からすぐに使えます。"
 msgstr "Publicado nos modelos da comunidade. Você pode usá-lo agora mesmo na página de geração."
@@ -36940,6 +36979,11 @@ msgstr "Fazer upload de imagem"
 #: app/routes/($lang)._main.presskit._index/route.tsx
 msgid "Google Driveで素材を見る"
 msgstr "Ver materiais no Google Drive"
+
+#: app/routes/($lang).my._index/components/my-home-contents.tsx
+#: app/routes/($lang).my._index/components/my-stats-timeline.tsx
+msgid "推移"
+msgstr "Evolução"
 
 #: app/routes/($lang).generation_.studio/components/studio-hand-editor.tsx
 msgid "簡易"

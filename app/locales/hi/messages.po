@@ -8421,6 +8421,10 @@ msgstr "जनरेट करें और पोस्ट करें"
 msgid "外す"
 msgstr "हटाएँ"
 
+#: app/routes/($lang).my._index/components/my-stats-timeline.tsx
+msgid "直近 12 か月"
+msgstr "पिछले 12 महीने"
+
 #: app/routes/($lang)._main.new.image/components/post-form-item-generation-params.tsx
 #: app/routes/($lang).generation._index/components/config-view/generation-config-memo-update-contents.tsx
 #: app/routes/($lang).generation._index/components/generation-task-sheet-view-content.tsx
@@ -9718,6 +9722,7 @@ msgstr " कृतियाँ चयनित"
 
 #: app/components/pictor-run/pictor-run-ranking.tsx
 #: app/routes/($lang).my._index/components/my-home-contents.tsx
+#: app/routes/($lang).my._index/components/my-stats-timeline.tsx
 msgid "もらったいいね"
 msgstr "मिले लाइक"
 
@@ -11164,6 +11169,10 @@ msgstr "केवल फ़्री कॉइन के साथ सपोर�
 msgid "レベル {0}"
 msgstr "लेवल {0}"
 
+#: app/routes/($lang).my._index/components/my-stats-timeline.tsx
+msgid "閲覧数は 2026 年 12 月 4 日から記録しています。それより前の日は 0 と表示されます。コメントには返信も含みます。"
+msgstr "व्यू 4 दिसंबर 2026 से दर्ज किए जा रहे हैं; उससे पहले के दिनों में 0 दिखेगा। टिप्पणियों में जवाब भी शामिल हैं।"
+
 #: app/components/user/follow-relation-view.tsx
 msgid "最近フォローした順"
 msgstr "हाल ही में फ़ॉलो किए गए"
@@ -11535,6 +11544,7 @@ msgstr "लोगो या टेक्स्ट हटाएँ"
 #: app/routes/($lang).events.$event._index/components/event-work-list.tsx
 #: app/routes/($lang).my._index/components/my-collected-works.tsx
 #: app/routes/($lang).my._index/components/my-home-contents.tsx
+#: app/routes/($lang).my._index/components/my-stats-timeline.tsx
 #: app/routes/($lang).my._index/components/my-work-items.tsx
 #: app/routes/($lang).settings.account._index/components/account-moderation-status.tsx
 #: app/utils/leave-survey.ts
@@ -13810,6 +13820,10 @@ msgstr "इमेज या वीडियो चुनें"
 msgid "あなたのリンクから登録した友だちに{0}コイン。友だちが使いはじめると、あなたにも1人あたり最大{1}コインが届きます。"
 msgstr "आपके लिंक से साइन अप करने वाले दोस्तों को {0} कॉइन मिलते हैं। जब वे बनाना शुरू करते हैं, तो आप हर दोस्त पर {1} कॉइन तक कमाते हैं।"
 
+#: app/routes/($lang).my._index/components/my-stats-timeline.tsx
+msgid "合計 {supportPtTotal} コイン"
+msgstr "कुल {supportPtTotal} कॉइन"
+
 #: app/routes/($lang).video-generation._index/components/video-price-panel.tsx
 msgid "{freeSlotMaxSec}秒をこえる長さは無料枠の対象外です"
 msgstr "{freeSlotMaxSec} सेकंड से लंबे वीडियो मुफ़्त कोटे में शामिल नहीं हैं"
@@ -15263,6 +15277,10 @@ msgstr "नक्शा"
 msgid "かんたん設定"
 msgstr "क्विक सेटिंग्स"
 
+#: app/routes/($lang).my._index/components/my-stats-timeline.tsx
+msgid "日別"
+msgstr "दैनिक"
+
 #: app/routes/($lang).settings.account.withdrawal/components/account-leave-flow.tsx
 msgid "一時停止する（おすすめ）"
 msgstr "मेरा अकाउंट रोकें (अनुशंसित)"
@@ -16253,6 +16271,7 @@ msgid "サブスクの枠はプランの間使えます。コインの枠は一�
 msgstr "प्लान फ़्रेम तब तक उपलब्ध हैं जब तक आपका सब्सक्रिप्शन चालू है। कॉइन फ़्रेम एक बार खरीदने के बाद हमेशा आपके रहते हैं। बदलाव तुरंत लागू होते हैं।"
 
 #: app/routes/($lang).my._index/components/my-home-contents.tsx
+#: app/routes/($lang).my._index/components/my-stats-timeline.tsx
 msgid "見られた数"
 msgstr "व्यूज़"
 
@@ -16280,6 +16299,10 @@ msgstr "सस्ता"
 #: app/routes/($lang).generation_.studio/components/studio-doll-panel.tsx
 msgid "右眉の角度（怒り − 困り）"
 msgstr "दाहिनी भौंह का कोण (गुस्सा - परेशान)"
+
+#: app/routes/($lang).my._index/components/my-stats-timeline.tsx
+msgid "月別"
+msgstr "मासिक"
 
 #: app/routes/($lang)._main.plus._index/components/plus-faq.tsx
 msgid "Stripe によるクレジットカード決済です。加入日から1か月ごとに自動で更新されます。"
@@ -21592,6 +21615,10 @@ msgctxt "Purchased premium coins"
 msgid "プレミアムコインを購入"
 msgstr "प्रीमियम कॉइन खरीदे गए"
 
+#: app/routes/($lang).my._index/components/my-stats-timeline.tsx
+msgid "推移を読み込めませんでした"
+msgstr "रुझान लोड नहीं हो सका"
+
 #: app/routes/($lang)._main.posts.$post._index/components/sticker-dialog-options.tsx
 msgid "ページ表示"
 msgstr "पेज्ड"
@@ -24869,6 +24896,10 @@ msgstr "मैं भूल गया/गई थी कि मैंने स�
 #: app/routes/($lang)._main.stickers._index/components/sticker-effects-controls.tsx
 msgid "キラキラ"
 msgstr "स्पार्कल"
+
+#: app/routes/($lang).my._index/components/my-stats-timeline.tsx
+msgid "この期間のデータはまだありません"
+msgstr "इस अवधि का डेटा अभी उपलब्ध नहीं है"
 
 #: app/components/achievements/achievement-settings-card.tsx
 msgid "「{selectedBadgeName}」のバッジが出ます"
@@ -31452,6 +31483,10 @@ msgctxt "meta"
 msgid "友だちを招待してフリーコインをもらおう"
 msgstr "दोस्तों को इनवाइट करें और फ़्री कॉइन कमाएँ"
 
+#: app/routes/($lang).my._index/components/my-stats-timeline.tsx
+msgid "もらった支援"
+msgstr "मिला सहयोग"
+
 #: app/routes/($lang).settings.sticker/components/my-sticker-dialog.tsx
 msgid "タイトルを変更しました"
 msgstr "टाइटल अपडेट किया गया"
@@ -34692,6 +34727,10 @@ msgstr "प्रदर्शनी: चौथी मंज़िल गैल�
 msgid "リアル"
 msgstr "रियल"
 
+#: app/routes/($lang).my._index/components/my-stats-timeline.tsx
+msgid "直近 30 日"
+msgstr "पिछले 30 दिन"
+
 #: app/routes/($lang)._main.models.upload/components/user-model-upload-form.tsx
 msgid "みんなのモデルに公開されました。生成画面からすぐに使えます。"
 msgstr "कम्युनिटी मॉडल में पब्लिश कर दिया गया है। आप जनरेशन पेज पर तुरंत इसका इस्तेमाल कर सकते हैं।"
@@ -36939,6 +36978,11 @@ msgstr "इमेज अपलोड करें"
 #: app/routes/($lang)._main.presskit._index/route.tsx
 msgid "Google Driveで素材を見る"
 msgstr "Google Drive पर एसेट देखें"
+
+#: app/routes/($lang).my._index/components/my-home-contents.tsx
+#: app/routes/($lang).my._index/components/my-stats-timeline.tsx
+msgid "推移"
+msgstr "रुझान"
 
 #: app/routes/($lang).generation_.studio/components/studio-hand-editor.tsx
 msgid "簡易"

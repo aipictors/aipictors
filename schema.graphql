@@ -5815,6 +5815,25 @@ enum StickerGenre {
   OBJECT
 }
 
+"""推移グラフの 1 点（日別は YYYY-MM-DD、月別は YYYY-MM。日付は日本時間）"""
+type StatsTimelinePointNode {
+  """受け取ったコメントと返信"""
+  comments: Int!
+  date: String!
+
+  """受け取ったいいね"""
+  likes: Int!
+
+  """受け取った支援の回数"""
+  supportCount: Int!
+
+  """受け取った支援のコイン"""
+  supportPt: Int!
+
+  """作品が見られた数（記録を始めた日より前は 0）"""
+  views: Int!
+}
+
 """スタンプ"""
 type StickerNode implements Node {
   """閲覧の種類"""
@@ -7691,6 +7710,9 @@ type Viewer {
 
   """現在の有効な画像生成の累計タスクの数"""
   remainingImageGenerationTasksTotalCount: Int!
+
+  """閲覧・いいね・コメント・支援の推移（本人の分。unit は day か month、span は日数（最大 90）か月数（最大 12））"""
+  statsTimeline(span: Int, unit: String!): [StatsTimelinePointNode!]!
 
   """作成したスタンプ"""
   stickers(limit: Int!, offset: Int!): [StickerNode!]!

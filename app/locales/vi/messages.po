@@ -8422,6 +8422,10 @@ msgstr "Tạo & đăng"
 msgid "外す"
 msgstr "Gỡ"
 
+#: app/routes/($lang).my._index/components/my-stats-timeline.tsx
+msgid "直近 12 か月"
+msgstr "12 tháng gần nhất"
+
 #: app/routes/($lang)._main.new.image/components/post-form-item-generation-params.tsx
 #: app/routes/($lang).generation._index/components/config-view/generation-config-memo-update-contents.tsx
 #: app/routes/($lang).generation._index/components/generation-task-sheet-view-content.tsx
@@ -9719,6 +9723,7 @@ msgstr " tác phẩm được chọn"
 
 #: app/components/pictor-run/pictor-run-ranking.tsx
 #: app/routes/($lang).my._index/components/my-home-contents.tsx
+#: app/routes/($lang).my._index/components/my-stats-timeline.tsx
 msgid "もらったいいね"
 msgstr "Lượt thích đã nhận"
 
@@ -11165,6 +11170,10 @@ msgstr "Chỉ nhận ủng hộ bằng xu miễn phí"
 msgid "レベル {0}"
 msgstr "Cấp độ {0}"
 
+#: app/routes/($lang).my._index/components/my-stats-timeline.tsx
+msgid "閲覧数は 2026 年 12 月 4 日から記録しています。それより前の日は 0 と表示されます。コメントには返信も含みます。"
+msgstr "Lượt xem được ghi từ ngày 4 tháng 12 năm 2026; các ngày trước đó hiển thị 0. Bình luận bao gồm cả phản hồi."
+
 #: app/components/user/follow-relation-view.tsx
 msgid "最近フォローした順"
 msgstr "Theo dõi gần đây"
@@ -11536,6 +11545,7 @@ msgstr "Xóa logo hoặc văn bản"
 #: app/routes/($lang).events.$event._index/components/event-work-list.tsx
 #: app/routes/($lang).my._index/components/my-collected-works.tsx
 #: app/routes/($lang).my._index/components/my-home-contents.tsx
+#: app/routes/($lang).my._index/components/my-stats-timeline.tsx
 #: app/routes/($lang).my._index/components/my-work-items.tsx
 #: app/routes/($lang).settings.account._index/components/account-moderation-status.tsx
 #: app/utils/leave-survey.ts
@@ -13811,6 +13821,10 @@ msgstr "Chọn hình ảnh hoặc video"
 msgid "あなたのリンクから登録した友だちに{0}コイン。友だちが使いはじめると、あなたにも1人あたり最大{1}コインが届きます。"
 msgstr "Bạn bè đăng ký qua liên kết của bạn sẽ nhận được {0} xu. Khi họ bắt đầu tạo ảnh, bạn sẽ nhận được tối đa {1} xu cho mỗi người."
 
+#: app/routes/($lang).my._index/components/my-stats-timeline.tsx
+msgid "合計 {supportPtTotal} コイン"
+msgstr "Tổng {supportPtTotal} xu"
+
 #: app/routes/($lang).video-generation._index/components/video-price-panel.tsx
 msgid "{freeSlotMaxSec}秒をこえる長さは無料枠の対象外です"
 msgstr "Độ dài trên {freeSlotMaxSec} giây không thuộc hạn mức miễn phí"
@@ -15265,6 +15279,10 @@ msgstr "Bản đồ"
 msgid "かんたん設定"
 msgstr "Cài đặt nhanh"
 
+#: app/routes/($lang).my._index/components/my-stats-timeline.tsx
+msgid "日別"
+msgstr "Theo ngày"
+
 #: app/routes/($lang).settings.account.withdrawal/components/account-leave-flow.tsx
 msgid "一時停止する（おすすめ）"
 msgstr "Tạm dừng tài khoản (khuyên dùng)"
@@ -16255,6 +16273,7 @@ msgid "サブスクの枠はプランの間使えます。コインの枠は一�
 msgstr "Khung của gói đăng ký có thể dùng trong thời gian gói có hiệu lực. Khung mua bằng xu có thể dùng vĩnh viễn sau khi mua. Lựa chọn sẽ có hiệu lực ngay lập tức."
 
 #: app/routes/($lang).my._index/components/my-home-contents.tsx
+#: app/routes/($lang).my._index/components/my-stats-timeline.tsx
 msgid "見られた数"
 msgstr "Số lượt xem"
 
@@ -16282,6 +16301,10 @@ msgstr "Giá rẻ hơn"
 #: app/routes/($lang).generation_.studio/components/studio-doll-panel.tsx
 msgid "右眉の角度（怒り − 困り）"
 msgstr "Góc lông mày phải (giận dữ - lo lắng)"
+
+#: app/routes/($lang).my._index/components/my-stats-timeline.tsx
+msgid "月別"
+msgstr "Theo tháng"
 
 #: app/routes/($lang)._main.plus._index/components/plus-faq.tsx
 msgid "Stripe によるクレジットカード決済です。加入日から1か月ごとに自動で更新されます。"
@@ -21594,6 +21617,10 @@ msgctxt "Purchased premium coins"
 msgid "プレミアムコインを購入"
 msgstr "Đã mua xu premium"
 
+#: app/routes/($lang).my._index/components/my-stats-timeline.tsx
+msgid "推移を読み込めませんでした"
+msgstr "Không tải được xu hướng"
+
 #: app/routes/($lang)._main.posts.$post._index/components/sticker-dialog-options.tsx
 msgid "ページ表示"
 msgstr "Hiển thị theo trang"
@@ -24871,6 +24898,10 @@ msgstr "Tôi quên mất mình đã đăng ký gói"
 #: app/routes/($lang)._main.stickers._index/components/sticker-effects-controls.tsx
 msgid "キラキラ"
 msgstr "Lấp lánh"
+
+#: app/routes/($lang).my._index/components/my-stats-timeline.tsx
+msgid "この期間のデータはまだありません"
+msgstr "Chưa có dữ liệu cho khoảng thời gian này"
 
 #: app/components/achievements/achievement-settings-card.tsx
 msgid "「{selectedBadgeName}」のバッジが出ます"
@@ -31454,6 +31485,10 @@ msgctxt "meta"
 msgid "友だちを招待してフリーコインをもらおう"
 msgstr "Mời bạn bè và nhận xu miễn phí"
 
+#: app/routes/($lang).my._index/components/my-stats-timeline.tsx
+msgid "もらった支援"
+msgstr "Hỗ trợ đã nhận"
+
 #: app/routes/($lang).settings.sticker/components/my-sticker-dialog.tsx
 msgid "タイトルを変更しました"
 msgstr "Đã đổi tiêu đề"
@@ -34694,6 +34729,10 @@ msgstr "Triển lãm: Phòng trưng bày tầng 4, Nhà hát nghệ thuật Toka
 msgid "リアル"
 msgstr "Đời thực"
 
+#: app/routes/($lang).my._index/components/my-stats-timeline.tsx
+msgid "直近 30 日"
+msgstr "30 ngày gần nhất"
+
 #: app/routes/($lang)._main.models.upload/components/user-model-upload-form.tsx
 msgid "みんなのモデルに公開されました。生成画面からすぐに使えます。"
 msgstr "Đã công bố trên mô hình cộng đồng. Bạn có thể sử dụng ngay trên màn hình tạo."
@@ -36941,6 +36980,11 @@ msgstr "Tải hình ảnh lên"
 #: app/routes/($lang)._main.presskit._index/route.tsx
 msgid "Google Driveで素材を見る"
 msgstr "Xem tài nguyên trên Google Drive"
+
+#: app/routes/($lang).my._index/components/my-home-contents.tsx
+#: app/routes/($lang).my._index/components/my-stats-timeline.tsx
+msgid "推移"
+msgstr "Xu hướng"
 
 #: app/routes/($lang).generation_.studio/components/studio-hand-editor.tsx
 msgid "簡易"
