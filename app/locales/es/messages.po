@@ -461,6 +461,10 @@ msgstr "Sitios relacionados con AiPro"
 msgid "保存中"
 msgstr "Guardando"
 
+#: app/routes/($lang).video-generation._index/components/video-generation-page.tsx
+msgid "画像ファイルを選んでください"
+msgstr "Elige un archivo de imagen"
+
 #: app/components/genre-works/genre-works-page.tsx
 #: app/routes/($lang)._main.models.$model/components/ai-model-header.tsx
 #: app/routes/($lang)._main.models.$model/route.tsx
@@ -806,6 +810,10 @@ msgstr "Bonificación de publicación de hoy: En revisión"
 #: app/routes/($lang)._main.tags._index/components/tags-index-view.tsx
 msgid "作品に付けられたタグから、好きなジャンル・キャラクター・雰囲気のAIイラストを探せます。タグ名を入れるとそのタグの作品一覧を開きます。"
 msgstr "Encuentra ilustraciones con IA por género, personaje o ambiente. Ingresa un nombre de etiqueta para abrir sus obras."
+
+#: app/routes/($lang).video-generation._index/components/video-generation-page.tsx
+msgid "スタンダード以上"
+msgstr "Standard o superior"
 
 #: app/routes/($lang)._main.generation.about/components/generation-about-count-section.tsx
 msgid "枚 / 回"
@@ -1329,6 +1337,11 @@ msgstr "Obras con este modelo"
 msgid "このシーンを開く"
 msgstr "Abrir esta escena"
 
+#: app/routes/($lang).video-generation._index/components/video-generation-page.tsx
+#: app/routes/($lang).video-generation._index/components/video-task-card.tsx
+msgid "{cost}コイン"
+msgstr "{cost} monedas"
+
 #: app/config.ts
 msgctxt "meta"
 msgid "You can configure your notification and like settings"
@@ -1736,6 +1749,7 @@ msgstr "Desde {minCoinsText} monedas"
 #: app/routes/($lang)._main.models.train/components/lora-training-page.tsx
 #: app/routes/($lang)._main.posts.$post._index/components/add-sticker-dialog.tsx
 #: app/routes/($lang).generation._index/components/prompt-view/generation-prompt-composer.tsx
+#: app/routes/($lang).video-generation._index/components/video-generation-page.tsx
 msgid "画像を外す"
 msgstr "Quitar imagen"
 
@@ -1902,6 +1916,10 @@ msgstr "Eliminar {tag}"
 #: app/components/gacha/gacha-coin-shortage-dialog.tsx
 msgid "{0}は {1} コイン。いまの残高は {2} コインです。買ったらそのまま引けます。"
 msgstr "{0} cuesta {1} monedas. Tu saldo actual es de {2} monedas. Puedes tirar inmediatamente tras comprar."
+
+#: app/routes/($lang).video-generation._index/components/video-generation-page.tsx
+msgid "例: 髪が風でゆれる、カメラがゆっくり近づく"
+msgstr "Ej.: el pelo se mueve con el viento, la cámara se acerca despacio"
 
 #: app/routes/($lang)._main.models.train/components/lora-training-page.tsx
 #: app/routes/($lang).settings.creator-rewards/components/creator-rewards-page.tsx
@@ -3661,6 +3679,7 @@ msgstr "Tipo de evaluación"
 #: app/routes/($lang)._main.users.$user._index/components/user-tabs.tsx
 #: app/routes/($lang)._main.users.$user._index/route.tsx
 #: app/routes/($lang)._main.users.$user.videos/components/user-videos-list.tsx
+#: app/routes/($lang).generation._index/components/generation-mode-switch.tsx
 #: app/routes/($lang).r._index/components/sensitive-works-filter-bar.tsx
 #: app/routes/($lang).r.users.$user._index/route.tsx
 msgid "動画"
@@ -5165,6 +5184,10 @@ msgstr "Aipictors Inc."
 msgid "AIでぴくたーちゃんを描く"
 msgstr "Generar a Pictor-chan con IA"
 
+#: app/routes/($lang).video-generation._index/components/video-generation-page.tsx
+msgid "動きの指示（任意）"
+msgstr "Indicaciones de movimiento (opcional)"
+
 #. placeholder {0}: data.searchQuery
 #: app/routes/($lang)._main.search/components/search-mode-tabs.tsx
 msgid "タグ「{0}」"
@@ -5286,6 +5309,10 @@ msgstr "Desactivar método de ruido"
 #: app/routes/($lang).settings/components/premium-coin-support-setting.tsx
 msgid "推し（コイン）を受け取らないようにできます。パロディ作品などで、お金に相当するものを受け取りたくないときに使えます。"
 msgstr "Puedes dejar de recibir apoyo (monedas). Úsalo si no quieres recibir nada equivalente a dinero, por ejemplo, para obras de parodia."
+
+#: app/routes/($lang).video-generation._index/components/video-generation-page.tsx
+msgid "コイン: -"
+msgstr "Monedas: -"
 
 #: app/lib/generation-sampler.ts
 msgid "メリハリのある仕上がり"
@@ -6125,6 +6152,7 @@ msgstr "No se pueden subir modelos que reproduzcan a personas reales."
 #: app/routes/($lang).generation._index/components/prompt-view/generation-prompt-composer.tsx
 #: app/routes/($lang).posts.gallery.$workId/route.tsx
 #: app/routes/($lang).r._index/components/sensitive-works-filter-bar.tsx
+#: app/routes/($lang).video-generation._index/components/video-generation-page.tsx
 msgid "プロンプト"
 msgstr "Prompt"
 
@@ -6581,6 +6609,10 @@ msgstr "Entrega deseada (tras aceptación)"
 #: app/routes/($lang).generation.demonstration/components/prompt-view/generation-demo-prompt-view.tsx
 msgid "生成したいイラストを言葉で入力してください。文章からAIでプロンプトを自動生成します。"
 msgstr "Introduce con palabras la ilustración que quieres generar. La IA generará automáticamente el prompt a partir de tu texto."
+
+#: app/routes/($lang).video-generation._index/components/video-task-card.tsx
+msgid "キャンセルしました"
+msgstr "Cancelado"
 
 #: app/components/model-library/model-library-dialog.tsx
 msgid "公式モデル・みんなのモデル・自分のモデルから選んで生成に使えます"
@@ -7762,6 +7794,10 @@ msgstr "Aviones de papel y nubes volando en un anillo celeste"
 msgid "また使うとしたら、何があればいいですか？"
 msgstr "¿Qué te haría volver a utilizarlo?"
 
+#: app/routes/($lang).video-generation._index/components/video-generation-page.tsx
+msgid "画像や文章から、最大10秒の動画を作れます（有料プラン限定）。"
+msgstr "Crea vídeos de hasta 10 segundos a partir de una imagen o un texto (solo planes de pago)."
+
 #: app/routes/($lang)._main.guideline/components/guideline-article.tsx
 msgid "著作権侵害コンテンツ"
 msgstr "Contenido que infringe derechos de autor"
@@ -8821,6 +8857,7 @@ msgstr "Compactar líneas en blanco"
 #: app/routes/($lang).requests.open.$id/route.tsx
 #: app/routes/($lang).settings.advertisements/_components/settings-advertisements-delete-confirm-dialog.tsx
 #: app/routes/($lang).settings.sticker/components/my-sticker-dialog.tsx
+#: app/routes/($lang).video-generation._index/components/video-task-card.tsx
 msgid "削除"
 msgstr "Eliminar"
 
@@ -9996,6 +10033,10 @@ msgstr "Mirada de desprecio"
 msgid "作品をホームで宣伝！"
 msgstr "¡Destaca tu obra!"
 
+#: app/routes/($lang)._main.new.image/route.tsx
+msgid "生成した動画を読み込めませんでした。動画を選び直してください"
+msgstr "No se pudo cargar el vídeo generado. Vuelve a elegir un vídeo."
+
 #: app/routes/($lang)._main.plus._index/components/pass-plan-description.tsx
 msgid "/月（税込）"
 msgstr "/mes"
@@ -10185,6 +10226,10 @@ msgstr "Cuéntanos qué te encanta"
 #: app/routes/($lang).settings.color/route.tsx
 msgid "デバイスのモードを使用する"
 msgstr "Usar modo del dispositivo"
+
+#: app/routes/($lang).video-generation._index/components/video-generation-page.tsx
+msgid "動画の生成を受け付けました"
+msgstr "Se ha recibido tu solicitud de generación de vídeo"
 
 #: app/components/app/app-development-page.tsx
 msgid "ホームに戻る"
@@ -10908,6 +10953,10 @@ msgctxt "Move earlier"
 msgid "前へ"
 msgstr "Mover antes"
 
+#: app/routes/($lang).video-generation._index/components/video-generation-page.tsx
+msgid "動画生成は準備中です"
+msgstr "La generación de vídeo estará disponible próximamente"
+
 #: app/lib/achievements/achievement-ui.ts
 msgid "シリーズを作る"
 msgstr "Crea series"
@@ -11009,6 +11058,7 @@ msgstr "Recompensas para creadores (retiro de dinero)"
 #: app/routes/($lang).generation_.studio/utils/studio-doll-shape.ts
 #: app/routes/($lang).generation_.studio/utils/studio-expression.ts
 #: app/routes/($lang).generation._index/components/config-view/generation-config-output.tsx
+#: app/routes/($lang).video-generation._index/components/video-generation-page.tsx
 msgid "標準"
 msgstr "Estándar"
 
@@ -11237,6 +11287,7 @@ msgid "そのまま使ってください（改変したものを公開しない�
 msgstr "Úsala tal cual (no compartas modificaciones)"
 
 #: app/routes/($lang).generation._index/components/task-view/generation-task-action-dropdown-menu.tsx
+#: app/routes/($lang).video-generation._index/components/video-generation-page.tsx
 msgid "高画質"
 msgstr "Alta"
 
@@ -11433,6 +11484,10 @@ msgstr "Tu perfil R18 y las direcciones IP vinculadas a tu cuenta"
 #: app/routes/($lang).generation_.studio/components/studio-onboarding.tsx
 msgid "2. ポーズを選ぶ"
 msgstr "2. Seleccionar pose"
+
+#: app/routes/($lang).video-generation._index/components/video-generation-page.tsx
+msgid "長さ"
+msgstr "Duración"
 
 #: app/routes/($lang)._main.posts.$post._index/components/work-action-menu.tsx
 msgid "通知内容を入力してください"
@@ -13332,6 +13387,7 @@ msgstr " elementos"
 
 #: app/routes/($lang).generation._index/components/scene-3d/scene-3d-background-panel.tsx
 #: app/routes/($lang).generation._index/components/scene-3d/scene-3d-character-panel.tsx
+#: app/routes/($lang).video-generation._index/components/video-generation-page.tsx
 msgid "画像から"
 msgstr "Desde imagen"
 
@@ -13391,6 +13447,7 @@ msgstr "Información de dirección IP"
 
 #: app/routes/($lang).generation._index/components/generation-info-only-card.tsx
 #: app/routes/($lang).generation._index/components/task-view/generation-info-file-buttons.tsx
+#: app/routes/($lang).video-generation._index/components/video-task-card.tsx
 msgid "（プロンプトなし）"
 msgstr "(sin prompt)"
 
@@ -13971,6 +14028,11 @@ msgstr "No se pudo cargar la imagen. Prueba con otra."
 msgid "賢人"
 msgstr "Sabio"
 
+#: app/config.ts
+msgctxt "meta"
+msgid "AI動画生成（画像から・文章から）"
+msgstr "Generación de vídeo con IA (a partir de imágenes o texto)"
+
 #: app/components/plan-upsell/member-limit-upsell.tsx
 #: app/components/user-models/user-model-limit-upgrade-dialog.tsx
 #: app/routes/($lang)._main.generation.about/components/generation-about-plan-section.tsx
@@ -14383,6 +14445,10 @@ msgctxt "Open"
 msgid "受付中"
 msgstr "Abiertas"
 
+#: app/routes/($lang).video-generation._index/components/video-generation-page.tsx
+msgid "画像は10MB以下にしてください"
+msgstr "La imagen debe pesar 10 MB o menos"
+
 #: app/routes/($lang)._main.themes.proposals.new/route.tsx
 msgid "どんなお題にする？上で入力してね"
 msgstr "¿Qué tema te gustaría? Escríbelo arriba"
@@ -14602,6 +14668,11 @@ msgstr "Selecciona una capa para usar efectos"
 #: app/routes/($lang).settings.points/components/support-ranking-section.tsx
 msgid "集計の読み込みに失敗しました"
 msgstr "Error al cargar el resumen"
+
+#: app/routes/($lang).video-generation._index/components/video-generation-page.tsx
+#: app/routes/($lang).video-generation._index/route.tsx
+msgid "Aipictors動画生成"
+msgstr "Generación de vídeo de Aipictors"
 
 #: app/routes/($lang)._main.new.image/components/image-generation-selector-dialog.tsx
 #: app/routes/($lang)._main.new.image/components/post-form-item-draggable-images.tsx
@@ -15074,6 +15145,7 @@ msgstr "Imagen de referencia 1"
 #: app/components/mosaic-editor.tsx
 #: app/components/user-models/use-image-uploader.ts
 #: app/routes/($lang).generation_.studio/components/studio-page.tsx
+#: app/routes/($lang).video-generation._index/components/video-generation-page.tsx
 msgid "画像を読み込めませんでした"
 msgstr "No se pudo cargar la imagen"
 
@@ -16128,6 +16200,10 @@ msgstr "Dulces"
 msgid "{0} 回"
 msgstr "{0}"
 
+#: app/routes/($lang).video-generation._index/components/video-generation-page.tsx
+msgid "{sec}秒"
+msgstr "{sec} s"
+
 #: app/routes/($lang)._main.new.image/components/post-next-steps.tsx
 msgid "反応すると、あなたの作品を見に来てもらえるきっかけになります"
 msgstr "Interactuar con otras personas es una gran forma de que visiten tus obras"
@@ -16568,6 +16644,10 @@ msgstr "Esta convocatoria está cerrada"
 #: app/routes/($lang).settings.account.withdrawal/components/account-leave-flow.tsx
 msgid "← 一時停止にする"
 msgstr "← Pausar en su lugar"
+
+#: app/routes/($lang).video-generation._index/components/video-generation-page.tsx
+msgid "最初の画像"
+msgstr "Imagen inicial"
 
 #: app/routes/($lang)._main.collections.$collection/components/collection-header.tsx
 msgid "コレクションを共有する"
@@ -17911,6 +17991,10 @@ msgctxt "Latest"
 msgid "新着順"
 msgstr "Más recientes"
 
+#: app/routes/($lang).video-generation._index/components/video-generation-page.tsx
+msgid "動画生成を使うにはログインしてください。"
+msgstr "Inicia sesión para usar la generación de vídeo."
+
 #: app/routes/($lang).generation._index/components/config-view/generation-config-transparent-background.tsx
 msgid "素材・スタンプ・立ち絵づくりに"
 msgstr "Para crear recursos, stickers y sprites de personajes"
@@ -18051,6 +18135,7 @@ msgstr "Aquí, “3D” significa obras publicadas con el estilo “Realista”:
 #: app/routes/($lang).requests.new/route.tsx
 #: app/routes/($lang).requests.open.new/route.tsx
 #: app/routes/($lang).settings/components/settings-login-prompt.tsx
+#: app/routes/($lang).video-generation._index/components/video-generation-page.tsx
 msgid "ログイン"
 msgstr "Iniciar sesión"
 
@@ -20085,6 +20170,10 @@ msgstr "Recomendado"
 msgid "アカウントは一時停止中です"
 msgstr "Tu cuenta está pausada"
 
+#: app/routes/($lang).video-generation._index/components/video-task-card.tsx
+msgid "順番待ち"
+msgstr "En cola"
+
 #: app/routes/($lang)._main.stickers.download/route.tsx
 msgid "DL済みスタンプ"
 msgstr "Stickers descargados"
@@ -20293,6 +20382,10 @@ msgstr "Una obra para todas las edades y una R18 a la vez"
 msgid "Aipictors は無料で使えますか？"
 msgstr "¿Aipictors es gratis?"
 
+#: app/routes/($lang).video-generation._index/components/video-generation-page.tsx
+msgid "順番待ちの動画が多すぎます。完成してからもう一度お試しください"
+msgstr "Hay demasiados vídeos en cola. Inténtalo de nuevo cuando termine alguno."
+
 #: app/routes/($lang).settings.discord/components/discord-link-page.tsx
 msgid "ゴールド以上の実績を達成すると、お祝いのチャンネルに投稿します"
 msgstr "Publica en el canal de celebraciones cuando consigues un logro Oro o superior"
@@ -20418,6 +20511,10 @@ msgstr "Fuerte"
 msgctxt "gacha-prize"
 msgid "蒼氷の結晶陣"
 msgstr "Matriz de cristales de hielo azul"
+
+#: app/routes/($lang).video-generation._index/components/video-generation-page.tsx
+msgid "動画生成"
+msgstr "Generación de vídeo"
 
 #: app/components/home-international-hero.tsx
 msgid "クレジットカードは不要です。プランは月 480 円（{price}）から、最初の月は半額です。"
@@ -21606,6 +21703,10 @@ msgstr "La tirada de hoy con monedas gratis ({0} monedas)"
 msgid "学習中"
 msgstr "Entrenando"
 
+#: app/routes/($lang).video-generation._index/components/video-generation-page.tsx
+msgid "実験的"
+msgstr "Experimental"
+
 #: app/routes/($lang)._main.posts.$post._index/components/work-comment-response.tsx
 msgid "隠し付き（もしくはセンシティブ）な返信です"
 msgstr "Esta es una respuesta sensible"
@@ -21930,6 +22031,7 @@ msgid "タイムゾーン"
 msgstr "Zona horaria"
 
 #: app/routes/($lang).generation._index/components/in-progress-image-generation-task-result.tsx
+#: app/routes/($lang).video-generation._index/components/video-task-card.tsx
 msgid "生成中"
 msgstr "Generando"
 
@@ -22162,6 +22264,7 @@ msgstr "Generaciones simultáneas"
 #: app/routes/($lang).my._index/components/albums-list.tsx
 #: app/routes/($lang).my._index/components/folders-list.tsx
 #: app/routes/($lang).settings.sticker/components/my-sticker-dialog.tsx
+#: app/routes/($lang).video-generation._index/components/video-generation-page.tsx
 msgid "削除できませんでした"
 msgstr "No se pudo eliminar"
 
@@ -23218,6 +23321,7 @@ msgid "{months}か月前に投稿"
 msgstr "Publicado hace {months} meses"
 
 #: app/components/genre-works/genre-works-page.tsx
+#: app/routes/($lang).video-generation._index/components/video-generation-page.tsx
 msgid "作り方"
 msgstr "Cómo hacerlo"
 
@@ -23379,6 +23483,7 @@ msgstr "Stickers de {0}"
 #: app/routes/($lang).my.events/route.tsx
 #: app/routes/($lang).settings.advertisements/_components/settings-advertisements-delete-confirm-dialog.tsx
 #: app/routes/($lang).settings.sticker/components/my-sticker-dialog.tsx
+#: app/routes/($lang).video-generation._index/components/video-task-card.tsx
 msgid "キャンセル"
 msgstr "Cancelar"
 
@@ -24926,6 +25031,10 @@ msgstr "Mostrar original"
 msgid "天井まで"
 msgstr "Hasta el techo"
 
+#: app/routes/($lang).video-generation._index/components/video-generation-page.tsx
+msgid "文章から"
+msgstr "Desde texto"
+
 #: app/components/gacha/gacha-performance.tsx
 msgid "音を出す"
 msgstr "Activar sonido"
@@ -25285,6 +25394,10 @@ msgstr "Cuando no puedas generar bien, escribe las palabras de las cosas que no 
 #: app/routes/($lang)._main.models.train/components/lora-training-page.tsx
 msgid "今日の受付は上限に達しました。明日またお試しください"
 msgstr "Se ha alcanzado el límite diario. Por favor, inténtalo de nuevo mañana"
+
+#: app/routes/($lang).video-generation._index/components/video-generation-page.tsx
+msgid "今日の動画生成の上限に達しました"
+msgstr "Has alcanzado el límite de generación de vídeo de hoy"
 
 #: app/routes/($lang).events.$event._index/route.tsx
 msgctxt "meta"
@@ -25989,6 +26102,10 @@ msgstr "Cambia tu icono, encabezado y biografía en los ajustes del perfil. Un c
 msgctxt "Enter a title"
 msgid "タイトルを入力してください"
 msgstr "Ingresa un título"
+
+#: app/routes/($lang).video-generation._index/components/video-task-card.tsx
+msgid "{durationSec}秒"
+msgstr "{durationSec} s"
 
 #: app/routes/($lang)._main.plus._index/utils/to-pass-features.ts
 msgid "画像から生成（img2img・部分修正）"
@@ -26893,6 +27010,10 @@ msgstr "Plan STANDARD"
 #: app/routes/($lang).generation._index/utils/scene-3d.ts
 msgid "浮遊・手を伸ばす"
 msgstr "Flotando: extendiendo la mano"
+
+#: app/routes/($lang).video-generation._index/components/video-generation-page.tsx
+msgid "今日 {usedToday} / {perDay} 本"
+msgstr "Hoy: {usedToday} / {perDay}"
 
 #: app/routes/($lang)._main.new.image/components/image-generation-selector-dialog.tsx
 msgctxt "Previous"
@@ -28345,6 +28466,10 @@ msgstr "Mi propio PC (WebUI, ComfyUI, etc.)"
 msgid "今のシーンに追加"
 msgstr "Añadir a la escena actual"
 
+#: app/routes/($lang).video-generation._index/components/video-generation-page.tsx
+msgid "動画生成はライト・スタンダード・プレミアムの有料プランで使えます。"
+msgstr "La generación de vídeo está disponible en los planes de pago Lite, Standard y Premium."
+
 #: app/components/pictor-run/pictor-run-overlay.tsx
 msgid "スタンプを送る"
 msgstr "Enviar un sticker"
@@ -29098,6 +29223,10 @@ msgstr "Diferencias entre planes, vencimiento y orden de uso de las monedas, cos
 msgid "Geminiタスクが作成されました。完了後に結果が表示されます。"
 msgstr "Tarea de Gemini creada. El resultado aparecerá al completarse."
 
+#: app/routes/($lang).video-generation._index/components/video-task-card.tsx
+msgid "生成に失敗しました。コインは返却されます。"
+msgstr "La generación ha fallado. Se te devolverán las monedas."
+
 #: app/routes/($lang).settings.creator-rewards/components/creator-rewards-page.tsx
 msgid "本人確認の書類（運転免許証・マイナンバーカードなど）"
 msgstr "Documento de identidad (DNI, licencia de conducir, etc.)"
@@ -29339,6 +29468,10 @@ msgstr "Elige el estilo “Ilustración” al publicar y tu obra aparecerá en e
 msgid "タイトル・説明から {textCount}件"
 msgstr "En títulos {textCount}"
 
+#: app/routes/($lang).video-generation._index/components/video-generation-page.tsx
+msgid "例: 夕焼けの海辺を歩く猫、アニメ調"
+msgstr "Ej.: un gato paseando por una playa al atardecer, estilo anime"
+
 #: app/routes/($lang).requests.new/route.tsx
 #: app/routes/($lang).requests.open.new/route.tsx
 msgid "<0>有料リクエスト規約</0>に同意します"
@@ -29455,6 +29588,10 @@ msgstr "Título actualizado"
 #: app/components/creator-reward-badge.tsx
 msgid "報酬 {amount}（{status}）"
 msgstr "Recompensa {amount} ({status})"
+
+#: app/routes/($lang).video-generation._index/components/video-generation-page.tsx
+msgid "動画生成は準備中です。もうしばらくお待ちください。"
+msgstr "La generación de vídeo estará disponible próximamente. Gracias por tu paciencia."
 
 #. placeholder {0}: user.name
 #: app/hooks/use-follow-nudge.ts
@@ -29809,6 +29946,10 @@ msgstr "Tu búsqueda contiene caracteres que no se pueden usar."
 #: app/routes/($lang).generation._index/components/scene-3d/scene-3d-background-panel.tsx
 msgid "背景の特徴（例: classroom, window, sunset）"
 msgstr "Características del fondo (ej. classroom, window, sunset)"
+
+#: app/routes/($lang).video-generation._index/components/video-generation-page.tsx
+msgid "選んだ画像"
+msgstr "Imagen seleccionada"
 
 #: app/routes/($lang)._main.gacha._index/components/special-gacha-page.tsx
 msgid "今日 {freePullsToday} / {GACHA_FREE_DAILY_LIMIT} 回"
@@ -31535,6 +31676,10 @@ msgstr "Un ranking diario para adultos solo para creadores nuevos y creadores qu
 msgid "Aipictors+ でコインを増やす"
 msgstr "Conseguir más monedas con Aipictors+"
 
+#: app/routes/($lang).video-generation._index/components/video-generation-page.tsx
+msgid "画質"
+msgstr "Calidad"
+
 #: app/routes/($lang).requests.open.$id/route.tsx
 msgid "提案しました"
 msgstr "Propuesta enviada"
@@ -31638,6 +31783,10 @@ msgstr " · vertical"
 #: app/routes/($lang).generation.demonstration/components/submission-view/generation-demo-submit-button.tsx
 msgid "少々お待ちください..."
 msgstr "Por favor, espera..."
+
+#: app/routes/($lang).video-generation._index/components/video-generation-page.tsx
+msgid "動画を生成"
+msgstr "Generar vídeo"
 
 #: app/lib/generation-sampler.ts
 msgid "サンプラーに合うものを自動で選びます"
@@ -34072,6 +34221,10 @@ msgstr "Los datos que se conservan tras la baja no incluyen información que te 
 msgid "直近の受け取り履歴"
 msgstr "Apoyo recibido recientemente"
 
+#: app/routes/($lang).video-generation._index/components/video-generation-page.tsx
+msgid "動画の生成を始められませんでした"
+msgstr "No se pudo iniciar la generación de vídeo"
+
 #. placeholder {0}: balance.premiumCoinsBalance.toLocaleString()
 #: app/routes/($lang)._main.posts.$post._index/components/work-promotion-button.tsx
 msgid "プレミアムコインの残り {0} 枚"
@@ -34548,6 +34701,7 @@ msgstr "Relatos"
 #: app/routes/($lang).generation_.studio/components/studio-page.tsx
 #: app/routes/($lang).generation_.studio/components/studio-top-bar.tsx
 #: app/routes/($lang).generation._index/components/generation-view/generation-sidebar-recent-history.tsx
+#: app/routes/($lang).video-generation._index/components/video-generation-page.tsx
 msgid "生成履歴"
 msgstr "Generaciones recientes"
 
@@ -35749,6 +35903,11 @@ msgstr "Evaluación de IA"
 #~ msgid "参加作品とランキング"
 #~ msgstr "Obras participantes y ranking"
 
+#: app/config.ts
+msgctxt "meta"
+msgid "画像や文章から最大10秒のAI動画を作れます。有料プラン限定。できた動画はそのまま作品として投稿できます。"
+msgstr "Crea vídeos con IA de hasta 10 segundos a partir de una imagen o un texto. Solo planes de pago. Puedes publicar el vídeo como obra directamente."
+
 #: app/routes/($lang)._main.new.image/components/post-image-form-input.tsx
 msgid "選択された日付にお題が見つかりませんでした。"
 msgstr "No se encontró un tema para la fecha seleccionada."
@@ -35925,6 +36084,10 @@ msgstr "Se eliminó #{tagName}"
 #: app/routes/($lang)._main.models.upload/components/user-model-upload-form.tsx
 msgid "アップロードを開始できませんでした"
 msgstr "Error al iniciar la subida"
+
+#: app/routes/($lang).video-generation._index/components/video-generation-page.tsx
+msgid "動画生成はライト以上の有料プランで使えます"
+msgstr "La generación de vídeo está disponible en los planes de pago Lite o superiores"
 
 #: app/routes/($lang)._main.help._index/components/help-sections.ts
 msgid "推しランキングは「どれだけ応援されたか」、貢献度ランキングは「どれだけ応援したか」の週ごとの順位です。"
@@ -37469,6 +37632,7 @@ msgstr "Se desbloquean imagen a imagen y Nano Banana, y vas antes que los usuari
 
 #: app/lib/requests-api.ts
 #: app/routes/($lang).generation._index/components/submission-view/generation-coin-shortage-dialog.tsx
+#: app/routes/($lang).video-generation._index/components/video-generation-page.tsx
 msgid "コインが足りません"
 msgstr "No tienes suficientes monedas"
 
@@ -38013,6 +38177,10 @@ msgstr "Apariencia de esta persona (ej. cabello plateado, uniforme escolar)"
 msgid "二重に請求された・カードを変えたい・更新の支払いに失敗した"
 msgstr "Cobro doble, cambio de tarjeta o pago de renovación fallido"
 
+#: app/routes/($lang).video-generation._index/components/video-generation-page.tsx
+msgid "まだ動画はありません。"
+msgstr "Todavía no hay vídeos."
+
 #: app/utils/leave-survey.ts
 msgid "例: 投稿のたびに同じ人から嫌なコメントが来る"
 msgstr "Ej.: La misma persona deja comentarios desagradables en cada publicación"
@@ -38197,6 +38365,7 @@ msgstr "¡Hola de nuevo! Y si es tu primera vez, ¡te damos la bienvenida a Aipi
 #: app/routes/($lang).my._index/components/my-home-contents.tsx
 #: app/routes/($lang).settings.points/components/purchase-premium-coins-dialog.tsx
 #: app/routes/($lang).settings.profile/components/setting-profile-form.tsx
+#: app/routes/($lang).video-generation._index/components/video-generation-page.tsx
 msgid "プランを見る"
 msgstr "Ver planes"
 
@@ -40061,6 +40230,10 @@ msgstr "Contribuye a la traducción de la aplicación, entre otros."
 msgid "みんなのシーンから読み込む"
 msgstr "Cargar desde escenas de la comunidad"
 
+#: app/routes/($lang).video-generation._index/components/video-generation-page.tsx
+msgid "キャンセルできませんでした"
+msgstr "No se pudo cancelar"
+
 #: app/components/model-library/model-library-import-dialog.tsx
 msgid "モデルの情報を取得できませんでした"
 msgstr "No se pudo obtener la información del modelo"
@@ -40918,6 +41091,7 @@ msgstr "Todos los anuncios"
 
 #: app/routes/($lang).generation._index/components/submission-view/generation-submit-view.tsx
 #: app/routes/($lang).generation.demonstration/components/submission-view/generation-demo-submit-view.tsx
+#: app/routes/($lang).video-generation._index/components/video-generation-page.tsx
 msgid "認証エラーが発生しました。ログインし直してください。"
 msgstr "Error de autenticación. Vuelve a iniciar sesión."
 
@@ -41740,6 +41914,10 @@ msgstr "Nivel de logros {level} ({tierName})"
 msgid "差別的発言やヘイトスピーチ"
 msgstr "Comentarios discriminatorios o discurso de odio"
 
+#: app/routes/($lang).video-generation._index/components/video-task-card.tsx
+msgid "作品として投稿"
+msgstr "Publicar como obra"
+
 #: app/routes/($lang)._main.contributors/assets/contributors.ts
 msgid "作品画面の開発などにコントリビュート頂いております。"
 msgstr "Contribuye al desarrollo de la pantalla de la obra, entre otros."
@@ -42454,6 +42632,7 @@ msgstr "Trayectoria y visión de Aipictors: hitos pasados y planes de desarrollo
 #: app/routes/($lang)._main.posts.$post._index/components/add-sticker-dialog.tsx
 #: app/routes/($lang).generation_.studio/components/studio-layer-detail.tsx
 #: app/routes/($lang).my._index/components/create-album-dialog.tsx
+#: app/routes/($lang).video-generation._index/components/video-generation-page.tsx
 msgid "画像を選ぶ"
 msgstr "Elegir una imagen"
 
@@ -42668,163 +42847,3 @@ msgstr "Bruja en un bosque nocturno"
 #: app/routes/($lang).generation._index/components/config-view/generation-config-output.tsx
 msgid "解像度"
 msgstr "Resolución"
-
-#: app/routes/($lang).video-generation._index/components/video-generation-page.tsx
-msgid "画像ファイルを選んでください"
-msgstr "Elige un archivo de imagen"
-
-#: app/routes/($lang).video-generation._index/components/video-generation-page.tsx
-msgid "スタンダード以上"
-msgstr "Standard o superior"
-
-#: app/routes/($lang).video-generation._index/components/video-generation-page.tsx
-#: app/routes/($lang).video-generation._index/components/video-task-card.tsx
-msgid "{cost}コイン"
-msgstr "{cost} monedas"
-
-#: app/routes/($lang).video-generation._index/components/video-generation-page.tsx
-msgid "例: 髪が風でゆれる、カメラがゆっくり近づく"
-msgstr "Ej.: el pelo se mueve con el viento, la cámara se acerca despacio"
-
-#: app/routes/($lang).video-generation._index/components/video-generation-page.tsx
-msgid "動きの指示（任意）"
-msgstr "Indicaciones de movimiento (opcional)"
-
-#: app/routes/($lang).video-generation._index/components/video-generation-page.tsx
-msgid "コイン: -"
-msgstr "Monedas: -"
-
-#: app/routes/($lang).video-generation._index/components/video-task-card.tsx
-msgid "キャンセルしました"
-msgstr "Cancelado"
-
-#: app/routes/($lang).video-generation._index/components/video-generation-page.tsx
-msgid "画像や文章から、最大10秒の動画を作れます（有料プラン限定）。"
-msgstr "Crea vídeos de hasta 10 segundos a partir de una imagen o un texto (solo planes de pago)."
-
-#: app/routes/($lang)._main.new.image/route.tsx
-msgid "生成した動画を読み込めませんでした。動画を選び直してください"
-msgstr "No se pudo cargar el vídeo generado. Vuelve a elegir un vídeo."
-
-#: app/routes/($lang).video-generation._index/components/video-generation-page.tsx
-msgid "動画の生成を受け付けました"
-msgstr "Se ha recibido tu solicitud de generación de vídeo"
-
-#: app/routes/($lang).video-generation._index/components/video-generation-page.tsx
-msgid "動画生成は準備中です"
-msgstr "La generación de vídeo estará disponible próximamente"
-
-#: app/routes/($lang).video-generation._index/components/video-generation-page.tsx
-msgid "長さ"
-msgstr "Duración"
-
-#: app/config.ts
-msgctxt "meta"
-msgid "AI動画生成（画像から・文章から）"
-msgstr "Generación de vídeo con IA (a partir de imágenes o texto)"
-
-#: app/routes/($lang).video-generation._index/components/video-generation-page.tsx
-msgid "画像は10MB以下にしてください"
-msgstr "La imagen debe pesar 10 MB o menos"
-
-#: app/routes/($lang).video-generation._index/components/video-generation-page.tsx
-#: app/routes/($lang).video-generation._index/route.tsx
-msgid "Aipictors動画生成"
-msgstr "Generación de vídeo de Aipictors"
-
-#: app/routes/($lang).video-generation._index/components/video-generation-page.tsx
-msgid "{sec}秒"
-msgstr "{sec} s"
-
-#: app/routes/($lang).video-generation._index/components/video-generation-page.tsx
-msgid "最初の画像"
-msgstr "Imagen inicial"
-
-#: app/routes/($lang).video-generation._index/components/video-generation-page.tsx
-msgid "動画生成を使うにはログインしてください。"
-msgstr "Inicia sesión para usar la generación de vídeo."
-
-#: app/routes/($lang).video-generation._index/components/video-task-card.tsx
-msgid "順番待ち"
-msgstr "En cola"
-
-#: app/routes/($lang).video-generation._index/components/video-generation-page.tsx
-msgid "順番待ちの動画が多すぎます。完成してからもう一度お試しください"
-msgstr "Hay demasiados vídeos en cola. Inténtalo de nuevo cuando termine alguno."
-
-#: app/routes/($lang).video-generation._index/components/video-generation-page.tsx
-msgid "動画生成"
-msgstr "Generación de vídeo"
-
-#: app/routes/($lang).video-generation._index/components/video-generation-page.tsx
-msgid "実験的"
-msgstr "Experimental"
-
-#: app/routes/($lang).video-generation._index/components/video-generation-page.tsx
-msgid "文章から"
-msgstr "Desde texto"
-
-#: app/routes/($lang).video-generation._index/components/video-generation-page.tsx
-msgid "今日の動画生成の上限に達しました"
-msgstr "Has alcanzado el límite de generación de vídeo de hoy"
-
-#: app/routes/($lang).video-generation._index/components/video-task-card.tsx
-msgid "{durationSec}秒"
-msgstr "{durationSec} s"
-
-#: app/routes/($lang).video-generation._index/components/video-generation-page.tsx
-msgid "今日 {usedToday} / {perDay} 本"
-msgstr "Hoy: {usedToday} / {perDay}"
-
-#: app/routes/($lang).video-generation._index/components/video-generation-page.tsx
-msgid "動画生成はライト・スタンダード・プレミアムの有料プランで使えます。"
-msgstr "La generación de vídeo está disponible en los planes de pago Lite, Standard y Premium."
-
-#: app/routes/($lang).video-generation._index/components/video-task-card.tsx
-msgid "生成に失敗しました。コインは返却されます。"
-msgstr "La generación ha fallado. Se te devolverán las monedas."
-
-#: app/routes/($lang).video-generation._index/components/video-generation-page.tsx
-msgid "例: 夕焼けの海辺を歩く猫、アニメ調"
-msgstr "Ej.: un gato paseando por una playa al atardecer, estilo anime"
-
-#: app/routes/($lang).video-generation._index/components/video-generation-page.tsx
-msgid "動画生成は準備中です。もうしばらくお待ちください。"
-msgstr "La generación de vídeo estará disponible próximamente. Gracias por tu paciencia."
-
-#: app/routes/($lang).video-generation._index/components/video-generation-page.tsx
-msgid "選んだ画像"
-msgstr "Imagen seleccionada"
-
-#: app/routes/($lang).video-generation._index/components/video-generation-page.tsx
-msgid "画質"
-msgstr "Calidad"
-
-#: app/routes/($lang).video-generation._index/components/video-generation-page.tsx
-msgid "動画を生成"
-msgstr "Generar vídeo"
-
-#: app/routes/($lang).video-generation._index/components/video-generation-page.tsx
-msgid "動画の生成を始められませんでした"
-msgstr "No se pudo iniciar la generación de vídeo"
-
-#: app/config.ts
-msgctxt "meta"
-msgid "画像や文章から最大10秒のAI動画を作れます。有料プラン限定。できた動画はそのまま作品として投稿できます。"
-msgstr "Crea vídeos con IA de hasta 10 segundos a partir de una imagen o un texto. Solo planes de pago. Puedes publicar el vídeo como obra directamente."
-
-#: app/routes/($lang).video-generation._index/components/video-generation-page.tsx
-msgid "動画生成はライト以上の有料プランで使えます"
-msgstr "La generación de vídeo está disponible en los planes de pago Lite o superiores"
-
-#: app/routes/($lang).video-generation._index/components/video-generation-page.tsx
-msgid "まだ動画はありません。"
-msgstr "Todavía no hay vídeos."
-
-#: app/routes/($lang).video-generation._index/components/video-generation-page.tsx
-msgid "キャンセルできませんでした"
-msgstr "No se pudo cancelar"
-
-#: app/routes/($lang).video-generation._index/components/video-task-card.tsx
-msgid "作品として投稿"
-msgstr "Publicar como obra"
