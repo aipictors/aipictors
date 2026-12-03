@@ -28146,6 +28146,7 @@ msgstr "बॉडी"
 msgid "自分のプランを出品する"
 msgstr "अपना खुद का प्लान लिस्ट करें"
 
+#: app/routes/($lang)._main.models._index/route.tsx
 #: app/routes/($lang)._main.models.train/route.tsx
 msgid "LoRA を学習する"
 msgstr "LoRA ट्रेन करें"

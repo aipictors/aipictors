@@ -28148,6 +28148,7 @@ msgstr "Text"
 msgid "自分のプランを出品する"
 msgstr "Lägg upp ditt eget abonnemang"
 
+#: app/routes/($lang)._main.models._index/route.tsx
 #: app/routes/($lang)._main.models.train/route.tsx
 msgid "LoRA を学習する"
 msgstr "Träna en LoRA"

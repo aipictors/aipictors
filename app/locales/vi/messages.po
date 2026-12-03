@@ -28148,6 +28148,7 @@ msgstr "Nội dung chính"
 msgid "自分のプランを出品する"
 msgstr "Đăng bán gói của riêng bạn"
 
+#: app/routes/($lang)._main.models._index/route.tsx
 #: app/routes/($lang)._main.models.train/route.tsx
 msgid "LoRA を学習する"
 msgstr "Huấn luyện LoRA"

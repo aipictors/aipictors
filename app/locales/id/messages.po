@@ -28148,6 +28148,7 @@ msgstr "Isi"
 msgid "自分のプランを出品する"
 msgstr "Daftarkan paket Anda"
 
+#: app/routes/($lang)._main.models._index/route.tsx
 #: app/routes/($lang)._main.models.train/route.tsx
 msgid "LoRA を学習する"
 msgstr "Latih LoRA"

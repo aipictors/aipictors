@@ -28146,6 +28146,7 @@ msgstr "正文"
 msgid "自分のプランを出品する"
 msgstr "上架自己的方案"
 
+#: app/routes/($lang)._main.models._index/route.tsx
 #: app/routes/($lang)._main.models.train/route.tsx
 msgid "LoRA を学習する"
 msgstr "训练 LoRA"
