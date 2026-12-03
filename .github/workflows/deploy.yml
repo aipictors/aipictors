@@ -33,19 +33,18 @@ jobs:
     steps:
       - uses: actions/checkout@v6
       - uses: oven-sh/setup-bun@v2
+        with:
+          bun-version: 1.4.3
       # キャッシュは使わない（復元に 10 秒かかり、そのまま入れる方が速い）
       - name: install deps
         run: bun install --ignore-scripts --frozen-lockfile
       - name: 💪 build + 🧪 lint / test (parallel)
         run: |
           set -euo pipefail
-          # Bun 1.2.2 はビルドと並べて走らせるとテストの後に落ちることがある（Segmentation fault）。落ちたときだけ 1 度やり直す
+          # Bun がクラッシュしたとき（終了コード 132/134/135/139）だけテストをやり直す。テストの失敗はやり直さない
           ( bun x oxlint@1.53.0 --config .oxlintrc.json --jsx-a11y-plugin --react-perf-plugin . > /tmp/lint.log 2>&1 \
             && bun run i18n:check > /tmp/i18n.log 2>&1 \
-            && { bun test > /tmp/test.log 2>&1 \
-              || { grep -q "Bun has crashed" /tmp/test.log \
-                && echo "Bun が落ちたのでテストをもう 1 度走らせる" \
-                && bun test > /tmp/test.log 2>&1; }; } ) &
+            && scripts/ci/run-tests.sh > /tmp/test.log 2>&1 ) &
           checks=$!
           bun remix vite:build
           bun scripts/write-build-version.mjs

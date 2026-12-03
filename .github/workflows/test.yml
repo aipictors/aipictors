@@ -29,6 +29,8 @@ jobs:
     steps:
       - uses: actions/checkout@v6
       - uses: oven-sh/setup-bun@v2
+        with:
+          bun-version: 1.4.3
       - name: Install deps
         run: bun install --ignore-scripts --frozen-lockfile
       - name: Lint
@@ -36,7 +38,7 @@ jobs:
       - name: Translations are extracted and complete
         run: bun run i18n:check
       - name: Run Test
-        run: bun test
+        run: scripts/ci/run-tests.sh
 
   typecheck:
     runs-on: ubuntu-latest
@@ -44,6 +46,8 @@ jobs:
     steps:
       - uses: actions/checkout@v6
       - uses: oven-sh/setup-bun@v2
+        with:
+          bun-version: 1.4.3
       - name: Install deps
         run: bun install --ignore-scripts --frozen-lockfile
       # graphql-env.d.ts は schema.graphql から生成するファイル。手で書き換えていたら落とす

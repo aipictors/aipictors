@@ -35,6 +35,8 @@ jobs:
         with:
           ref: main
       - uses: oven-sh/setup-bun@v2
+        with:
+          bun-version: 1.4.3
         if: env.ANTHROPIC_API_KEY != '' || env.GEMINI_API_KEY != ''
       - name: Install deps
         if: env.ANTHROPIC_API_KEY != '' || env.GEMINI_API_KEY != ''
