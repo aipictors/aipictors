@@ -34,6 +34,7 @@ import type { IntrospectionEnum } from "~/lib/introspection-enum"
 import { AlbumArticleEditorDialogFragment } from "~/routes/($lang)._main.$user.albums.$album._index/components/album-article-editor-dialog-fragment"
 import { AlbumWorkLimitUpgradeDialog } from "~/routes/($lang).my._index/components/album-work-limit-upgrade-dialog"
 import { SelectCreatedWorksDialogWithIds } from "~/routes/($lang).my._index/components/select-created-works-dialog-with-ids"
+import { isAlbumFormChanged } from "~/utils/album-form-changed"
 import {
   FREE_ALBUM_WORKS_LIMIT,
   getAlbumWorksLimit,
@@ -83,6 +84,23 @@ export function AlbumArticleEditorDialog(props: Props) {
   const upgradeLimit = nextUpgrade?.limit
   const selectedWorksCount = selectedWorks.length
   const hasCoverImage = Boolean(thumbnailImageBase64 || props.thumbnail)
+  const isChanged = isAlbumFormChanged(
+    {
+      title,
+      description,
+      rating,
+      workIds: selectedWorks,
+      thumbnail: thumbnailImageBase64,
+      isThumbnailCleared,
+    },
+    {
+      title: props.album.title,
+      description: props.album.description,
+      rating: props.album.rating,
+      workIds: props.album.workIds.map((work) => work.toString()),
+      thumbnail: "",
+    },
+  )
 
   useEffect(() => {
     if (!isOpen) {
@@ -149,7 +167,13 @@ export function AlbumArticleEditorDialog(props: Props) {
   return (
     <Dialog open={isOpen} onOpenChange={setIsOpen}>
       <DialogTrigger asChild>{props.children}</DialogTrigger>
-      <DialogContent className="flex max-h-[90svh] w-[calc(100vw-1rem)] max-w-5xl flex-col overflow-hidden p-0">
+      <DialogContent
+        className="flex max-h-[90svh] w-[calc(100vw-1rem)] max-w-5xl flex-col overflow-hidden p-0"
+        // 書きかけがあるときは、枠の外を押しても閉じない（押し間違いで内容が消えていた）
+        onInteractOutside={(event) => {
+          if (isChanged || isUpdating) event.preventDefault()
+        }}
+      >
         <DialogHeader className="shrink-0 px-4 pt-4 pr-12 sm:px-6 sm:pt-6">
           <DialogTitle>{tl`シリーズ更新`}</DialogTitle>
         </DialogHeader>

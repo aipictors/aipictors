@@ -25,6 +25,7 @@ import { cn } from "~/lib/utils"
 import { createRandomString } from "~/routes/($lang).generation._index/utils/create-random-string"
 import { AlbumWorkLimitUpgradeDialog } from "~/routes/($lang).my._index/components/album-work-limit-upgrade-dialog"
 import { SelectCreatedWorksDialogWithIds } from "~/routes/($lang).my._index/components/select-created-works-dialog-with-ids"
+import { isAlbumFormChanged } from "~/utils/album-form-changed"
 import {
   getAlbumWorksLimit,
   getAlbumWorksLimitUpgradeTarget,
@@ -218,6 +219,20 @@ export function CreateAlbumDialog(props: Props) {
     }
   }
 
+  // スラッグは開くたびに自動で入るので、自分で編集を開いたときだけ書きかけとみなす
+  const isChanged =
+    isSlugEditing ||
+    isAlbumFormChanged(
+      {
+        title,
+        description,
+        rating,
+        workIds: selectedWorkIds,
+        thumbnail: thumbnailPreviewUrl,
+      },
+      { title: "", description: "", rating: "G", workIds: [], thumbnail: "" },
+    )
+
   const albumUrlPrefix = `aipictors.com/${appContext.login ?? appContext.userId ?? ""}/albums/`
 
   return (
@@ -230,7 +245,13 @@ export function CreateAlbumDialog(props: Props) {
         }}
       >
         <DialogTrigger asChild>{props.children}</DialogTrigger>
-        <DialogContent className="flex max-h-[92svh] w-[calc(100vw-1rem)] max-w-2xl flex-col gap-0 overflow-hidden p-0 sm:w-full">
+        <DialogContent
+          className="flex max-h-[92svh] w-[calc(100vw-1rem)] max-w-2xl flex-col gap-0 overflow-hidden p-0 sm:w-full"
+          // 書きかけがあるときは、枠の外を押しても閉じない（押し間違いで内容が消えていた）
+          onInteractOutside={(event) => {
+            if (isChanged || isCreating) event.preventDefault()
+          }}
+        >
           <DialogHeader className="shrink-0 border-b px-4 py-4 pr-12 text-left sm:px-6">
             <DialogTitle>{t`シリーズを作成`}</DialogTitle>
             <DialogDescription>
