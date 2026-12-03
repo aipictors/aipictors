@@ -426,7 +426,7 @@ export function VideoGenerationPage() {
       <header>
         <h1 className="font-bold text-xl">{t`動画生成`}</h1>
         <p className="text-muted-foreground text-sm">
-          {t`画像や文章から、音つきの動画を作れます。`}
+          {t`画像や文章から、短い動画を作れます。`}
         </p>
       </header>
 

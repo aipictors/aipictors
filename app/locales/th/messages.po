@@ -20472,8 +20472,8 @@ msgid "1 枚目から見る"
 msgstr "ดูตั้งแต่รูปแรก"
 
 #: app/routes/($lang).video-generation._index/components/video-settings.tsx
-msgid "音も入ります"
-msgstr "มีเสียงด้วย"
+#~ msgid "音も入ります"
+#~ msgstr "มีเสียงด้วย"
 
 #: app/routes/($lang)._main.pictor-chan._index/components/pictor-chan-game-section.tsx
 msgid "ぴくたーちゃんランのページを見る"
@@ -30238,6 +30238,11 @@ msgstr "ใช้โหมดอุปกรณ์"
 msgid "風景・背景"
 msgstr "ทิวทัศน์ / พื้นหลัง"
 
+#: app/config.ts
+msgctxt "meta"
+msgid "画像や文章から、短いAI動画を作れます。毎月の無料枠あり。できた動画はそのまま作品として投稿できます。"
+msgstr "สร้างวิดีโอ AI สั้นๆ จากรูปภาพหรือข้อความ มีโควตาฟรีทุกเดือน โพสต์วิดีโอเป็นผลงานได้ทันที"
+
 #: app/components/mosaic-editor.tsx
 msgid "ブラシ"
 msgstr "แปรง"
@@ -35391,6 +35396,10 @@ msgstr "R-18G"
 msgid "スタンプのプレビュー"
 msgstr "พรีวิวสติกเกอร์"
 
+#: app/routes/($lang).video-generation._index/components/video-generation-page.tsx
+msgid "画像や文章から、短い動画を作れます。"
+msgstr "สร้างวิดีโอสั้นๆ จากรูปภาพหรือข้อความ"
+
 #: app/routes/($lang).settings._index/utils/settings-pages.ts
 msgid "ユーザー ID・パスワード・SNS の紐付け・退会"
 msgstr "ID ผู้ใช้, รหัสผ่าน, การเชื่อมต่อ SNS และการลบบัญชี"
@@ -37031,8 +37040,8 @@ msgid "毎日もらえます"
 msgstr "รับได้ทุกวัน"
 
 #: app/routes/($lang).video-generation._index/components/video-generation-page.tsx
-msgid "画像や文章から、音つきの動画を作れます。"
-msgstr "สร้างวิดีโอที่มีเสียงจากรูปภาพหรือข้อความ"
+#~ msgid "画像や文章から、音つきの動画を作れます。"
+#~ msgstr "สร้างวิดีโอที่มีเสียงจากรูปภาพหรือข้อความ"
 
 #: app/routes/($lang)._main.plus.success/route.tsx
 msgid "ご購入ありがとうございます。プランをご利用いただけます（自動更新はありません）。"
@@ -41626,9 +41635,9 @@ msgid "モザイクのおすすめ"
 msgstr "แนะนำเซนเซอร์โมเสก"
 
 #: app/config.ts
-msgctxt "meta"
-msgid "画像や文章から、音つきのAI動画を作れます。毎月の無料枠あり。できた動画はそのまま作品として投稿できます。"
-msgstr "สร้างวิดีโอ AI ที่มีเสียงจากรูปภาพหรือข้อความ มีโควตาฟรีทุกเดือน วิดีโอที่ได้โพสต์เป็นผลงานได้ทันที"
+#~ msgctxt "meta"
+#~ msgid "画像や文章から、音つきのAI動画を作れます。毎月の無料枠あり。できた動画はそのまま作品として投稿できます。"
+#~ msgstr "สร้างวิดีโอ AI ที่มีเสียงจากรูปภาพหรือข้อความ มีโควตาฟรีทุกเดือน วิดีโอที่ได้โพสต์เป็นผลงานได้ทันที"
 
 #: app/routes/($lang).requests.$request/route.tsx
 msgid "納品する"

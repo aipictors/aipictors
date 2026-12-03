@@ -20472,8 +20472,8 @@ msgid "1 枚目から見る"
 msgstr "Revenir à la première image"
 
 #: app/routes/($lang).video-generation._index/components/video-settings.tsx
-msgid "音も入ります"
-msgstr "Avec son"
+#~ msgid "音も入ります"
+#~ msgstr "Avec son"
 
 #: app/routes/($lang)._main.pictor-chan._index/components/pictor-chan-game-section.tsx
 msgid "ぴくたーちゃんランのページを見る"
@@ -30238,6 +30238,11 @@ msgstr "Utiliser le mode de l'appareil"
 msgid "風景・背景"
 msgstr "Paysages / Arrière-plans"
 
+#: app/config.ts
+msgctxt "meta"
+msgid "画像や文章から、短いAI動画を作れます。毎月の無料枠あり。できた動画はそのまま作品として投稿できます。"
+msgstr "Créez de courtes vidéos IA à partir d'une image ou d'un texte. Des vidéos gratuites chaque mois. Publiez votre vidéo comme œuvre en un clic."
+
 #: app/components/mosaic-editor.tsx
 msgid "ブラシ"
 msgstr "Pinceau"
@@ -35391,6 +35396,10 @@ msgstr "R18G"
 msgid "スタンプのプレビュー"
 msgstr "Aperçu du sticker"
 
+#: app/routes/($lang).video-generation._index/components/video-generation-page.tsx
+msgid "画像や文章から、短い動画を作れます。"
+msgstr "Créez de courtes vidéos à partir d'une image ou d'un texte."
+
 #: app/routes/($lang).settings._index/utils/settings-pages.ts
 msgid "ユーザー ID・パスワード・SNS の紐付け・退会"
 msgstr "ID utilisateur, mot de passe, association de réseaux sociaux et suppression de compte"
@@ -37031,8 +37040,8 @@ msgid "毎日もらえます"
 msgstr "Accordé tous les jours"
 
 #: app/routes/($lang).video-generation._index/components/video-generation-page.tsx
-msgid "画像や文章から、音つきの動画を作れます。"
-msgstr "Créez des vidéos avec son à partir d'images ou de texte."
+#~ msgid "画像や文章から、音つきの動画を作れます。"
+#~ msgstr "Créez des vidéos avec son à partir d'images ou de texte."
 
 #: app/routes/($lang)._main.plus.success/route.tsx
 msgid "ご購入ありがとうございます。プランをご利用いただけます（自動更新はありません）。"
@@ -41626,9 +41635,9 @@ msgid "モザイクのおすすめ"
 msgstr "Suggestions de mosaïque"
 
 #: app/config.ts
-msgctxt "meta"
-msgid "画像や文章から、音つきのAI動画を作れます。毎月の無料枠あり。できた動画はそのまま作品として投稿できます。"
-msgstr "Créez des vidéos IA avec son à partir d'images ou de texte. Quota gratuit chaque mois. La vidéo terminée peut être publiée directement comme œuvre."
+#~ msgctxt "meta"
+#~ msgid "画像や文章から、音つきのAI動画を作れます。毎月の無料枠あり。できた動画はそのまま作品として投稿できます。"
+#~ msgstr "Créez des vidéos IA avec son à partir d'images ou de texte. Quota gratuit chaque mois. La vidéo terminée peut être publiée directement comme œuvre."
 
 #: app/routes/($lang).requests.$request/route.tsx
 msgid "納品する"

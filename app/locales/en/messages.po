@@ -20418,8 +20418,8 @@ msgid "1 枚目から見る"
 msgstr "Back to the first image"
 
 #: app/routes/($lang).video-generation._index/components/video-settings.tsx
-msgid "音も入ります"
-msgstr "Sound is included"
+#~ msgid "音も入ります"
+#~ msgstr "Sound is included"
 
 #: app/routes/($lang)._main.pictor-chan._index/components/pictor-chan-game-section.tsx
 msgid "ぴくたーちゃんランのページを見る"
@@ -30159,6 +30159,11 @@ msgstr "Use device mode"
 msgid "風景・背景"
 msgstr "Scenery / Backgrounds"
 
+#: app/config.ts
+msgctxt "meta"
+msgid "画像や文章から、短いAI動画を作れます。毎月の無料枠あり。できた動画はそのまま作品として投稿できます。"
+msgstr "Create short AI videos from an image or text. Free videos every month. Post your video as a work right away."
+
 #: app/components/mosaic-editor.tsx
 msgid "ブラシ"
 msgstr "Brush"
@@ -35302,6 +35307,10 @@ msgstr "R-18G"
 msgid "スタンプのプレビュー"
 msgstr "Sticker preview"
 
+#: app/routes/($lang).video-generation._index/components/video-generation-page.tsx
+msgid "画像や文章から、短い動画を作れます。"
+msgstr "Create short videos from an image or text."
+
 #: app/routes/($lang).settings._index/utils/settings-pages.ts
 msgid "ユーザー ID・パスワード・SNS の紐付け・退会"
 msgstr "User ID, password, linked accounts and account removal"
@@ -36938,8 +36947,8 @@ msgid "毎日もらえます"
 msgstr "Granted daily"
 
 #: app/routes/($lang).video-generation._index/components/video-generation-page.tsx
-msgid "画像や文章から、音つきの動画を作れます。"
-msgstr "Create videos with sound from images or text."
+#~ msgid "画像や文章から、音つきの動画を作れます。"
+#~ msgstr "Create videos with sound from images or text."
 
 #: app/routes/($lang)._main.plus.success/route.tsx
 msgid "ご購入ありがとうございます。プランをご利用いただけます（自動更新はありません）。"
@@ -41526,9 +41535,9 @@ msgid "モザイクのおすすめ"
 msgstr "Mosaic suggestions"
 
 #: app/config.ts
-msgctxt "meta"
-msgid "画像や文章から、音つきのAI動画を作れます。毎月の無料枠あり。できた動画はそのまま作品として投稿できます。"
-msgstr "Create AI videos with sound from images or text. Free monthly allowance included. Post finished videos directly as works."
+#~ msgctxt "meta"
+#~ msgid "画像や文章から、音つきのAI動画を作れます。毎月の無料枠あり。できた動画はそのまま作品として投稿できます。"
+#~ msgstr "Create AI videos with sound from images or text. Free monthly allowance included. Post finished videos directly as works."
 
 #: app/routes/($lang).requests.$request/route.tsx
 msgid "納品する"

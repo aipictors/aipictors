@@ -20470,8 +20470,8 @@ msgid "1 枚目から見る"
 msgstr "К первому изображению"
 
 #: app/routes/($lang).video-generation._index/components/video-settings.tsx
-msgid "音も入ります"
-msgstr "Со звуком"
+#~ msgid "音も入ります"
+#~ msgstr "Со звуком"
 
 #: app/routes/($lang)._main.pictor-chan._index/components/pictor-chan-game-section.tsx
 msgid "ぴくたーちゃんランのページを見る"
@@ -30236,6 +30236,11 @@ msgstr "Использовать режим устройства"
 msgid "風景・背景"
 msgstr "Пейзажи / Фоны"
 
+#: app/config.ts
+msgctxt "meta"
+msgid "画像や文章から、短いAI動画を作れます。毎月の無料枠あり。できた動画はそのまま作品として投稿できます。"
+msgstr "Создавайте короткие ИИ-видео из изображения или текста. Бесплатные видео каждый месяц. Сразу публикуйте видео как работу."
+
 #: app/components/mosaic-editor.tsx
 msgid "ブラシ"
 msgstr "Кисть"
@@ -35389,6 +35394,10 @@ msgstr "R18G"
 msgid "スタンプのプレビュー"
 msgstr "Предпросмотр стикера"
 
+#: app/routes/($lang).video-generation._index/components/video-generation-page.tsx
+msgid "画像や文章から、短い動画を作れます。"
+msgstr "Создавайте короткие видео из изображения или текста."
+
 #: app/routes/($lang).settings._index/utils/settings-pages.ts
 msgid "ユーザー ID・パスワード・SNS の紐付け・退会"
 msgstr "ID пользователя, пароль, привязка соцсетей и удаление аккаунта"
@@ -37029,8 +37038,8 @@ msgid "毎日もらえます"
 msgstr "Начисляется ежедневно"
 
 #: app/routes/($lang).video-generation._index/components/video-generation-page.tsx
-msgid "画像や文章から、音つきの動画を作れます。"
-msgstr "Создавайте видео со звуком по изображению или тексту."
+#~ msgid "画像や文章から、音つきの動画を作れます。"
+#~ msgstr "Создавайте видео со звуком по изображению или тексту."
 
 #: app/routes/($lang)._main.plus.success/route.tsx
 msgid "ご購入ありがとうございます。プランをご利用いただけます（自動更新はありません）。"
@@ -41624,9 +41633,9 @@ msgid "モザイクのおすすめ"
 msgstr "Рекомендации мозаики"
 
 #: app/config.ts
-msgctxt "meta"
-msgid "画像や文章から、音つきのAI動画を作れます。毎月の無料枠あり。できた動画はそのまま作品として投稿できます。"
-msgstr "Создавайте ИИ-видео со звуком по изображению или тексту. Каждый месяц есть бесплатный лимит. Готовое видео можно сразу опубликовать как работу."
+#~ msgctxt "meta"
+#~ msgid "画像や文章から、音つきのAI動画を作れます。毎月の無料枠あり。できた動画はそのまま作品として投稿できます。"
+#~ msgstr "Создавайте ИИ-видео со звуком по изображению или тексту. Каждый месяц есть бесплатный лимит. Готовое видео можно сразу опубликовать как работу."
 
 #: app/routes/($lang).requests.$request/route.tsx
 msgid "納品する"

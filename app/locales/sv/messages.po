@@ -20472,8 +20472,8 @@ msgid "1 枚目から見る"
 msgstr "Tillbaka till första bilden"
 
 #: app/routes/($lang).video-generation._index/components/video-settings.tsx
-msgid "音も入ります"
-msgstr "Med ljud"
+#~ msgid "音も入ります"
+#~ msgstr "Med ljud"
 
 #: app/routes/($lang)._main.pictor-chan._index/components/pictor-chan-game-section.tsx
 msgid "ぴくたーちゃんランのページを見る"
@@ -30238,6 +30238,11 @@ msgstr "Använd enhetsläge"
 msgid "風景・背景"
 msgstr "Landskap / Bakgrunder"
 
+#: app/config.ts
+msgctxt "meta"
+msgid "画像や文章から、短いAI動画を作れます。毎月の無料枠あり。できた動画はそのまま作品として投稿できます。"
+msgstr "Skapa korta AI-videor från en bild eller text. Gratis videor varje månad. Publicera videon som ett verk direkt."
+
 #: app/components/mosaic-editor.tsx
 msgid "ブラシ"
 msgstr "Pensel"
@@ -35391,6 +35396,10 @@ msgstr "R-18G"
 msgid "スタンプのプレビュー"
 msgstr "Förhandsgranskning av klistermärke"
 
+#: app/routes/($lang).video-generation._index/components/video-generation-page.tsx
+msgid "画像や文章から、短い動画を作れます。"
+msgstr "Skapa korta videor från en bild eller text."
+
 #: app/routes/($lang).settings._index/utils/settings-pages.ts
 msgid "ユーザー ID・パスワード・SNS の紐付け・退会"
 msgstr "Användar-ID, lösenord, anslutna sociala medier och kontoborttagning"
@@ -37031,8 +37040,8 @@ msgid "毎日もらえます"
 msgstr "Ges dagligen"
 
 #: app/routes/($lang).video-generation._index/components/video-generation-page.tsx
-msgid "画像や文章から、音つきの動画を作れます。"
-msgstr "Skapa videor med ljud från bilder eller text."
+#~ msgid "画像や文章から、音つきの動画を作れます。"
+#~ msgstr "Skapa videor med ljud från bilder eller text."
 
 #: app/routes/($lang)._main.plus.success/route.tsx
 msgid "ご購入ありがとうございます。プランをご利用いただけます（自動更新はありません）。"
@@ -41626,9 +41635,9 @@ msgid "モザイクのおすすめ"
 msgstr "Mosaikförslag"
 
 #: app/config.ts
-msgctxt "meta"
-msgid "画像や文章から、音つきのAI動画を作れます。毎月の無料枠あり。できた動画はそのまま作品として投稿できます。"
-msgstr "Skapa AI-videor med ljud från bilder eller text. Gratis kvot varje månad. Färdiga videor kan publiceras direkt som verk."
+#~ msgctxt "meta"
+#~ msgid "画像や文章から、音つきのAI動画を作れます。毎月の無料枠あり。できた動画はそのまま作品として投稿できます。"
+#~ msgstr "Skapa AI-videor med ljud från bilder eller text. Gratis kvot varje månad. Färdiga videor kan publiceras direkt som verk."
 
 #: app/routes/($lang).requests.$request/route.tsx
 msgid "納品する"

@@ -20472,8 +20472,8 @@ msgid "1 枚目から見る"
 msgstr "Xem từ ảnh đầu tiên"
 
 #: app/routes/($lang).video-generation._index/components/video-settings.tsx
-msgid "音も入ります"
-msgstr "Có cả âm thanh"
+#~ msgid "音も入ります"
+#~ msgstr "Có cả âm thanh"
 
 #: app/routes/($lang)._main.pictor-chan._index/components/pictor-chan-game-section.tsx
 msgid "ぴくたーちゃんランのページを見る"
@@ -30238,6 +30238,11 @@ msgstr "Sử dụng chế độ thiết bị"
 msgid "風景・背景"
 msgstr "Phong cảnh / Ảnh nền"
 
+#: app/config.ts
+msgctxt "meta"
+msgid "画像や文章から、短いAI動画を作れます。毎月の無料枠あり。できた動画はそのまま作品として投稿できます。"
+msgstr "Tạo video AI ngắn từ hình ảnh hoặc văn bản. Có video miễn phí mỗi tháng. Đăng video thành tác phẩm ngay."
+
 #: app/components/mosaic-editor.tsx
 msgid "ブラシ"
 msgstr "Cọ"
@@ -35391,6 +35396,10 @@ msgstr "R-18G"
 msgid "スタンプのプレビュー"
 msgstr "Xem trước sticker"
 
+#: app/routes/($lang).video-generation._index/components/video-generation-page.tsx
+msgid "画像や文章から、短い動画を作れます。"
+msgstr "Tạo video ngắn từ hình ảnh hoặc văn bản."
+
 #: app/routes/($lang).settings._index/utils/settings-pages.ts
 msgid "ユーザー ID・パスワード・SNS の紐付け・退会"
 msgstr "ID người dùng, mật khẩu, liên kết SNS và xóa tài khoản"
@@ -37031,8 +37040,8 @@ msgid "毎日もらえます"
 msgstr "Được nhận mỗi ngày"
 
 #: app/routes/($lang).video-generation._index/components/video-generation-page.tsx
-msgid "画像や文章から、音つきの動画を作れます。"
-msgstr "Tạo video có âm thanh từ ảnh hoặc văn bản."
+#~ msgid "画像や文章から、音つきの動画を作れます。"
+#~ msgstr "Tạo video có âm thanh từ ảnh hoặc văn bản."
 
 #: app/routes/($lang)._main.plus.success/route.tsx
 msgid "ご購入ありがとうございます。プランをご利用いただけます（自動更新はありません）。"
@@ -41626,9 +41635,9 @@ msgid "モザイクのおすすめ"
 msgstr "Gợi ý làm mờ"
 
 #: app/config.ts
-msgctxt "meta"
-msgid "画像や文章から、音つきのAI動画を作れます。毎月の無料枠あり。できた動画はそのまま作品として投稿できます。"
-msgstr "Tạo video AI có âm thanh từ ảnh hoặc văn bản. Có hạn mức miễn phí mỗi tháng. Video tạo xong có thể đăng ngay thành tác phẩm."
+#~ msgctxt "meta"
+#~ msgid "画像や文章から、音つきのAI動画を作れます。毎月の無料枠あり。できた動画はそのまま作品として投稿できます。"
+#~ msgstr "Tạo video AI có âm thanh từ ảnh hoặc văn bản. Có hạn mức miễn phí mỗi tháng. Video tạo xong có thể đăng ngay thành tác phẩm."
 
 #: app/routes/($lang).requests.$request/route.tsx
 msgid "納品する"

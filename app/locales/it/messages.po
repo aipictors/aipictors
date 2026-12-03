@@ -20472,8 +20472,8 @@ msgid "1 枚目から見る"
 msgstr "Torna alla prima immagine"
 
 #: app/routes/($lang).video-generation._index/components/video-settings.tsx
-msgid "音も入ります"
-msgstr "Con audio"
+#~ msgid "音も入ります"
+#~ msgstr "Con audio"
 
 #: app/routes/($lang)._main.pictor-chan._index/components/pictor-chan-game-section.tsx
 msgid "ぴくたーちゃんランのページを見る"
@@ -30238,6 +30238,11 @@ msgstr "Usa modalità dispositivo"
 msgid "風景・背景"
 msgstr "Paesaggi / Sfondi"
 
+#: app/config.ts
+msgctxt "meta"
+msgid "画像や文章から、短いAI動画を作れます。毎月の無料枠あり。できた動画はそのまま作品として投稿できます。"
+msgstr "Crea brevi video IA da un'immagine o da un testo. Video gratuiti ogni mese. Pubblica subito il video come opera."
+
 #: app/components/mosaic-editor.tsx
 msgid "ブラシ"
 msgstr "Pennello"
@@ -35391,6 +35396,10 @@ msgstr "R18G"
 msgid "スタンプのプレビュー"
 msgstr "Anteprima sticker"
 
+#: app/routes/($lang).video-generation._index/components/video-generation-page.tsx
+msgid "画像や文章から、短い動画を作れます。"
+msgstr "Crea brevi video da un'immagine o da un testo."
+
 #: app/routes/($lang).settings._index/utils/settings-pages.ts
 msgid "ユーザー ID・パスワード・SNS の紐付け・退会"
 msgstr "ID utente, password, account collegati ed eliminazione account"
@@ -37031,8 +37040,8 @@ msgid "毎日もらえます"
 msgstr "Assegnato ogni giorno"
 
 #: app/routes/($lang).video-generation._index/components/video-generation-page.tsx
-msgid "画像や文章から、音つきの動画を作れます。"
-msgstr "Crea video con audio da immagini o testo."
+#~ msgid "画像や文章から、音つきの動画を作れます。"
+#~ msgstr "Crea video con audio da immagini o testo."
 
 #: app/routes/($lang)._main.plus.success/route.tsx
 msgid "ご購入ありがとうございます。プランをご利用いただけます（自動更新はありません）。"
@@ -41626,9 +41635,9 @@ msgid "モザイクのおすすめ"
 msgstr "Suggerimenti per il mosaico"
 
 #: app/config.ts
-msgctxt "meta"
-msgid "画像や文章から、音つきのAI動画を作れます。毎月の無料枠あり。できた動画はそのまま作品として投稿できます。"
-msgstr "Crea video IA con audio da immagini o testo. Con quota gratuita mensile. Il video finito si può pubblicare subito come opera."
+#~ msgctxt "meta"
+#~ msgid "画像や文章から、音つきのAI動画を作れます。毎月の無料枠あり。できた動画はそのまま作品として投稿できます。"
+#~ msgstr "Crea video IA con audio da immagini o testo. Con quota gratuita mensile. Il video finito si può pubblicare subito come opera."
 
 #: app/routes/($lang).requests.$request/route.tsx
 msgid "納品する"

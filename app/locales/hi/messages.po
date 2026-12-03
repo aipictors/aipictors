@@ -20470,8 +20470,8 @@ msgid "1 枚目から見る"
 msgstr "पहली इमेज पर वापस जाएँ"
 
 #: app/routes/($lang).video-generation._index/components/video-settings.tsx
-msgid "音も入ります"
-msgstr "आवाज़ भी शामिल है"
+#~ msgid "音も入ります"
+#~ msgstr "आवाज़ भी शामिल है"
 
 #: app/routes/($lang)._main.pictor-chan._index/components/pictor-chan-game-section.tsx
 msgid "ぴくたーちゃんランのページを見る"
@@ -30236,6 +30236,11 @@ msgstr "डिवाइस मोड इस्तेमाल करें"
 msgid "風景・背景"
 msgstr "दृश्य / बैकग्राउंड"
 
+#: app/config.ts
+msgctxt "meta"
+msgid "画像や文章から、短いAI動画を作れます。毎月の無料枠あり。できた動画はそのまま作品として投稿できます。"
+msgstr "किसी इमेज या टेक्स्ट से छोटे AI वीडियो बनाएं। हर महीने मुफ़्त वीडियो। बना वीडियो सीधे कृति के रूप में पोस्ट करें।"
+
 #: app/components/mosaic-editor.tsx
 msgid "ブラシ"
 msgstr "ब्रश"
@@ -35389,6 +35394,10 @@ msgstr "R-18G"
 msgid "スタンプのプレビュー"
 msgstr "स्टिकर प्रीव्यू"
 
+#: app/routes/($lang).video-generation._index/components/video-generation-page.tsx
+msgid "画像や文章から、短い動画を作れます。"
+msgstr "किसी इमेज या टेक्स्ट से छोटे वीडियो बनाएं।"
+
 #: app/routes/($lang).settings._index/utils/settings-pages.ts
 msgid "ユーザー ID・パスワード・SNS の紐付け・退会"
 msgstr "यूज़र ID, पासवर्ड, लिंक किए गए अकाउंट और अकाउंट हटाना"
@@ -37029,8 +37038,8 @@ msgid "毎日もらえます"
 msgstr "हर रोज़ मिलता है"
 
 #: app/routes/($lang).video-generation._index/components/video-generation-page.tsx
-msgid "画像や文章から、音つきの動画を作れます。"
-msgstr "इमेज या टेक्स्ट से आवाज़ वाले वीडियो बनाएँ।"
+#~ msgid "画像や文章から、音つきの動画を作れます。"
+#~ msgstr "इमेज या टेक्स्ट से आवाज़ वाले वीडियो बनाएँ।"
 
 #: app/routes/($lang)._main.plus.success/route.tsx
 msgid "ご購入ありがとうございます。プランをご利用いただけます（自動更新はありません）。"
@@ -41624,9 +41633,9 @@ msgid "モザイクのおすすめ"
 msgstr "मोज़ेक के सुझाव"
 
 #: app/config.ts
-msgctxt "meta"
-msgid "画像や文章から、音つきのAI動画を作れます。毎月の無料枠あり。できた動画はそのまま作品として投稿できます。"
-msgstr "इमेज या टेक्स्ट से आवाज़ वाले AI वीडियो बनाएँ। हर महीने मुफ़्त कोटा मिलता है। बना हुआ वीडियो सीधे कृति के रूप में पोस्ट किया जा सकता है।"
+#~ msgctxt "meta"
+#~ msgid "画像や文章から、音つきのAI動画を作れます。毎月の無料枠あり。できた動画はそのまま作品として投稿できます。"
+#~ msgstr "इमेज या टेक्स्ट से आवाज़ वाले AI वीडियो बनाएँ। हर महीने मुफ़्त कोटा मिलता है। बना हुआ वीडियो सीधे कृति के रूप में पोस्ट किया जा सकता है।"
 
 #: app/routes/($lang).requests.$request/route.tsx
 msgid "納品する"

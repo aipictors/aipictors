@@ -20472,8 +20472,8 @@ msgid "1 枚目から見る"
 msgstr "1 枚目から見る"
 
 #: app/routes/($lang).video-generation._index/components/video-settings.tsx
-msgid "音も入ります"
-msgstr "音も入ります"
+#~ msgid "音も入ります"
+#~ msgstr "音も入ります"
 
 #: app/routes/($lang)._main.pictor-chan._index/components/pictor-chan-game-section.tsx
 msgid "ぴくたーちゃんランのページを見る"
@@ -30238,6 +30238,11 @@ msgstr "デバイスモード使用"
 msgid "風景・背景"
 msgstr "風景・背景"
 
+#: app/config.ts
+msgctxt "meta"
+msgid "画像や文章から、短いAI動画を作れます。毎月の無料枠あり。できた動画はそのまま作品として投稿できます。"
+msgstr "画像や文章から、短いAI動画を作れます。毎月の無料枠あり。できた動画はそのまま作品として投稿できます。"
+
 #: app/components/mosaic-editor.tsx
 msgid "ブラシ"
 msgstr "ブラシ"
@@ -35391,6 +35396,10 @@ msgstr "R-18G"
 msgid "スタンプのプレビュー"
 msgstr "スタンプのプレビュー"
 
+#: app/routes/($lang).video-generation._index/components/video-generation-page.tsx
+msgid "画像や文章から、短い動画を作れます。"
+msgstr "画像や文章から、短い動画を作れます。"
+
 #: app/routes/($lang).settings._index/utils/settings-pages.ts
 msgid "ユーザー ID・パスワード・SNS の紐付け・退会"
 msgstr "ユーザー ID・パスワード・SNS の紐付け・退会"
@@ -37031,8 +37040,8 @@ msgid "毎日もらえます"
 msgstr "毎日もらえます"
 
 #: app/routes/($lang).video-generation._index/components/video-generation-page.tsx
-msgid "画像や文章から、音つきの動画を作れます。"
-msgstr "画像や文章から、音つきの動画を作れます。"
+#~ msgid "画像や文章から、音つきの動画を作れます。"
+#~ msgstr "画像や文章から、音つきの動画を作れます。"
 
 #: app/routes/($lang)._main.plus.success/route.tsx
 msgid "ご購入ありがとうございます。プランをご利用いただけます（自動更新はありません）。"
@@ -41626,9 +41635,9 @@ msgid "モザイクのおすすめ"
 msgstr "モザイクのおすすめ"
 
 #: app/config.ts
-msgctxt "meta"
-msgid "画像や文章から、音つきのAI動画を作れます。毎月の無料枠あり。できた動画はそのまま作品として投稿できます。"
-msgstr "画像や文章から、音つきのAI動画を作れます。毎月の無料枠あり。できた動画はそのまま作品として投稿できます。"
+#~ msgctxt "meta"
+#~ msgid "画像や文章から、音つきのAI動画を作れます。毎月の無料枠あり。できた動画はそのまま作品として投稿できます。"
+#~ msgstr "画像や文章から、音つきのAI動画を作れます。毎月の無料枠あり。できた動画はそのまま作品として投稿できます。"
 
 #: app/routes/($lang).requests.$request/route.tsx
 msgid "納品する"

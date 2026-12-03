@@ -20472,8 +20472,8 @@ msgid "1 枚目から見る"
 msgstr "Kembali ke gambar pertama"
 
 #: app/routes/($lang).video-generation._index/components/video-settings.tsx
-msgid "音も入ります"
-msgstr "Dengan suara"
+#~ msgid "音も入ります"
+#~ msgstr "Dengan suara"
 
 #: app/routes/($lang)._main.pictor-chan._index/components/pictor-chan-game-section.tsx
 msgid "ぴくたーちゃんランのページを見る"
@@ -30238,6 +30238,11 @@ msgstr "Gunakan mode perangkat"
 msgid "風景・背景"
 msgstr "Pemandangan / Latar belakang"
 
+#: app/config.ts
+msgctxt "meta"
+msgid "画像や文章から、短いAI動画を作れます。毎月の無料枠あり。できた動画はそのまま作品として投稿できます。"
+msgstr "Buat video AI pendek dari gambar atau teks. Video gratis setiap bulan. Langsung unggah videomu sebagai karya."
+
 #: app/components/mosaic-editor.tsx
 msgid "ブラシ"
 msgstr "Kuas"
@@ -35391,6 +35396,10 @@ msgstr "R-18G"
 msgid "スタンプのプレビュー"
 msgstr "Pratinjau stiker"
 
+#: app/routes/($lang).video-generation._index/components/video-generation-page.tsx
+msgid "画像や文章から、短い動画を作れます。"
+msgstr "Buat video pendek dari gambar atau teks."
+
 #: app/routes/($lang).settings._index/utils/settings-pages.ts
 msgid "ユーザー ID・パスワード・SNS の紐付け・退会"
 msgstr "ID Pengguna, kata sandi, tautan SNS, dan hapus akun"
@@ -37031,8 +37040,8 @@ msgid "毎日もらえます"
 msgstr "Didapatkan setiap hari"
 
 #: app/routes/($lang).video-generation._index/components/video-generation-page.tsx
-msgid "画像や文章から、音つきの動画を作れます。"
-msgstr "Buat video bersuara dari gambar atau teks."
+#~ msgid "画像や文章から、音つきの動画を作れます。"
+#~ msgstr "Buat video bersuara dari gambar atau teks."
 
 #: app/routes/($lang)._main.plus.success/route.tsx
 msgid "ご購入ありがとうございます。プランをご利用いただけます（自動更新はありません）。"
@@ -41626,9 +41635,9 @@ msgid "モザイクのおすすめ"
 msgstr "Saran mosaik"
 
 #: app/config.ts
-msgctxt "meta"
-msgid "画像や文章から、音つきのAI動画を作れます。毎月の無料枠あり。できた動画はそのまま作品として投稿できます。"
-msgstr "Buat video AI bersuara dari gambar atau teks. Ada jatah gratis setiap bulan. Video yang jadi bisa langsung diposting sebagai karya."
+#~ msgctxt "meta"
+#~ msgid "画像や文章から、音つきのAI動画を作れます。毎月の無料枠あり。できた動画はそのまま作品として投稿できます。"
+#~ msgstr "Buat video AI bersuara dari gambar atau teks. Ada jatah gratis setiap bulan. Video yang jadi bisa langsung diposting sebagai karya."
 
 #: app/routes/($lang).requests.$request/route.tsx
 msgid "納品する"
