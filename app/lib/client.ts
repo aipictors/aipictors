@@ -25,6 +25,14 @@ import { getMainDefinition } from "@apollo/client/utilities"
 import { getApps } from "firebase/app"
 import { getAuth, getIdToken } from "firebase/auth"
 import { config } from "~/config"
+import { getLinguiI18n } from "~/lib/i18n/lingui"
+import { DEFAULT_LOCALE } from "~/lib/i18n/locales"
+import {
+  ORIGINAL_MESSAGE_KEY,
+  serverErrorFallbackMessage,
+  translateServerErrorMessage,
+} from "~/lib/server-error-messages"
+import { getPathLocale } from "~/utils/locale-path"
 import { contentLocalesTransform } from "~/lib/content-locales"
 import {
   DEVICE_SIGNAL_HEADER,
@@ -144,6 +152,39 @@ const errorLink = onError(({ graphQLErrors, networkError, operation }) => {
   }
 })
 
+/**
+ * サーバーが日本語で返すエラー文を、画面の言語にする（toast などに error.message がそのまま出る）。
+ * 元の文は extensions.originalMessage に残す（コインの不足などを文で見分けるコードが使う）
+ */
+const serverErrorTranslationLink = new ApolloLink((operation, forward) =>
+  forward(operation).map((result) => {
+    if (!result.errors || result.errors.length === 0) return result
+    if (typeof window === "undefined") return result
+    const locale = getPathLocale(window.location.pathname)
+    if (locale === DEFAULT_LOCALE) return result
+    const i18n = getLinguiI18n(locale)
+    return {
+      ...result,
+      errors: result.errors.map((error) => {
+        const message = translateServerErrorMessage(
+          i18n,
+          error.message,
+          serverErrorFallbackMessage,
+        )
+        if (message === error.message) return error
+        return {
+          ...error,
+          message,
+          extensions: {
+            ...error.extensions,
+            [ORIGINAL_MESSAGE_KEY]: error.message,
+          },
+        }
+      }),
+    }
+  }),
+)
+
 const cache = new InMemoryCache({ typePolicies })
 
 /**
@@ -166,6 +207,7 @@ export const apolloClient: ApolloClient<NormalizedCacheObject> =
   new ApolloClient({
     ssrMode: false,
     link: errorLink
+      .concat(serverErrorTranslationLink)
       .concat(viewerFilterLink)
       .concat(retryQueryLink)
       .concat(authLink)

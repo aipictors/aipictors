@@ -35,6 +35,11 @@ msgstr "今週の人気"
 msgid "報酬は 100〜100,000 コインで指定してください"
 msgstr "報酬は 100〜100,000 コインで指定してください"
 
+#: app/lib/prompt-keyword-labels.ts
+msgctxt "prompt-keyword"
+msgid "学校"
+msgstr "学校"
+
 #: app/routes/($lang)._main.users.$user._index/components/user-mute-button.tsx
 #: app/routes/($lang).settings.muted.users/components/muted-user.tsx
 msgid "ミュート解除"
@@ -177,6 +182,16 @@ msgstr "AIイラストのコラム一覧"
 msgid "AIイラストのコラム一覧"
 msgstr "AIイラストのコラム一覧"
 
+#: app/lib/prompt-keyword-labels.ts
+msgctxt "prompt-keyword"
+msgid "デルタもん(SDXL)"
+msgstr "デルタもん(SDXL)"
+
+#: app/lib/prompt-keyword-labels.ts
+msgctxt "prompt-keyword"
+msgid "デート"
+msgstr "デート"
+
 #: app/routes/($lang)._main.help._index/components/help-sections.ts
 msgid "新しいデフォルトのスタンプ（Thanks! など）"
 msgstr "新しいデフォルトのスタンプ（Thanks! など）"
@@ -196,6 +211,11 @@ msgstr "すべての種類"
 #: app/routes/($lang)._main.posts._index/components/posts-index-view.tsx
 msgid "いまは作品が見つかりませんでした…。少し待ってからまた来てくださいね！"
 msgstr "いまは作品が見つかりませんでした…。少し待ってからまた来てくださいね！"
+
+#: app/lib/server-error-messages.ts
+msgctxt "server-error"
+msgid "通報に失敗しました。時間をおいてもう一度お試しください。"
+msgstr "通報に失敗しました。時間をおいてもう一度お試しください。"
 
 #: app/routes/($lang)._main.invite/components/invite-note-list.tsx
 msgid "紹介した人が特典を受け取れるのは、1か月に{monthlyLimit}人分までです（登録した友だちへの特典は、それを超えても届きます）。"
@@ -308,6 +328,11 @@ msgstr "・権利者さんと作者さんへの配慮として、作品にお金
 msgid "準備ができました！"
 msgstr "準備ができました！"
 
+#: app/lib/server-error-messages.ts
+msgctxt "server-error"
+msgid "対象プランが不正です。"
+msgstr "対象プランが不正です。"
+
 #: app/routes/($lang)._main._index/components/home-discovery-links.tsx
 msgid "新規クリエイター"
 msgstr "新規クリエイター"
@@ -374,6 +399,11 @@ msgstr "作者が非公開にして使えなくなったスタンプが {0} 個�
 msgid "Aipictors 4周年記念祭"
 msgstr "Aipictors 4周年記念祭"
 
+#: app/lib/server-error-messages.ts
+msgctxt "server-error"
+msgid "画像修正は Free / Lite プランでは1日3回までです。Standard / Premium プランは回数制限なしで利用できます。"
+msgstr "画像修正は Free / Lite プランでは1日3回までです。Standard / Premium プランは回数制限なしで利用できます。"
+
 #: app/routes/($lang)._main.models.train/components/lora-training-page.tsx
 msgid "自分の絵柄を覚えさせます。いろいろな題材の自作の絵をそろえてください"
 msgstr "自分の絵柄を覚えさせます。いろいろな題材の自作の絵をそろえてください"
@@ -385,6 +415,11 @@ msgstr "よく使われるネガティブプロンプト"
 #: app/components/genre-works/genre-works-config.ts
 msgid "雨の夜の街"
 msgstr "雨の夜の街"
+
+#: app/lib/prompt-keyword-labels.ts
+msgctxt "prompt-keyword"
+msgid "宇宙"
+msgstr "宇宙"
 
 #: app/routes/($lang)._main.models.$model/components/ai-model-works-layout.tsx
 msgid "このページには作品がありません"
@@ -407,6 +442,11 @@ msgstr "お知らせ"
 msgid "生成がいちばん先"
 msgstr "生成がいちばん先"
 
+#: app/lib/server-error-messages.ts
+msgctxt "server-error"
+msgid "イベントが見つかりません"
+msgstr "イベントが見つかりません"
+
 #: app/routes/($lang)._main.models.upload/components/user-model-import-callout.tsx
 msgid "ファイルをダウンロードしなくても、モデルページの URL を貼るだけで取り込めます。ページを閉じても取り込みは続きます"
 msgstr "ファイルをダウンロードしなくても、モデルページの URL を貼るだけで取り込めます。ページを閉じても取り込みは続きます"
@@ -422,6 +462,11 @@ msgstr "参加お題"
 #: app/routes/($lang).generation._index/components/photo-composite/photo-material-picker.tsx
 msgid "背景の写真を選ぶ"
 msgstr "背景の写真を選ぶ"
+
+#: app/lib/server-error-messages.ts
+msgctxt "server-error"
+msgid "この作品のAI評価は作成中です"
+msgstr "この作品のAI評価は作成中です"
 
 #: app/routes/($lang).settings.advertisements/_components/setting-advertisements-form.tsx
 msgid "広告の配信期間（配信月）"
@@ -523,6 +568,11 @@ msgstr "1日{0}枚・優先生成"
 msgid "今日 {0} / {1} 本"
 msgstr "今日 {0} / {1} 本"
 
+#: app/lib/server-error-messages.ts
+msgctxt "server-error"
+msgid "コインを反映できませんでした。時間をおいてもう一度お試しください"
+msgstr "コインを反映できませんでした。時間をおいてもう一度お試しください"
+
 #: app/routes/($lang).settings.advertisements/_components/setting-advertisements-form.tsx
 msgid "広告を更新しました"
 msgstr "広告を更新しました"
@@ -578,6 +628,11 @@ msgstr "使わなくなった理由を具体的に教えてください"
 #: app/routes/($lang).settings.discord/components/discord-link-page.tsx
 msgid "失効前のお知らせ（希望者）"
 msgstr "失効前のお知らせ（希望者）"
+
+#: app/lib/prompt-keyword-labels.ts
+msgctxt "prompt-keyword"
+msgid "魔女"
+msgstr "魔女"
 
 #: app/routes/($lang).albums._index/route.tsx
 msgid "「{searchWord}」に一致するシリーズは見つかりませんでした。別の言葉でお試しください。"
@@ -668,6 +723,11 @@ msgstr "ダウンロード対象の履歴を選択してください。"
 #: app/routes/($lang).settings.push-notification/components/setting-fcm-form.tsx
 msgid "このブラウザで通知を受け取る"
 msgstr "このブラウザで通知を受け取る"
+
+#: app/lib/prompt-keyword-labels.ts
+msgctxt "prompt-keyword"
+msgid "擬人化"
+msgstr "擬人化"
 
 #: app/routes/($lang)._main.guideline/components/guideline-article.tsx
 msgid "年齢制限の適切な設定"
@@ -907,6 +967,11 @@ msgstr "口"
 msgid "報酬: クリエイター報酬に参加すると、あなたへの推しのうち有料のプレミアムコインの分が報酬として銀行口座へ振り込まれます（1,000 コインにつき 500 円。R18・R18G の作品を公開している人は対象外）。Amazon ギフト券への交換は終了しました。"
 msgstr "報酬: クリエイター報酬に参加すると、あなたへの推しのうち有料のプレミアムコインの分が報酬として銀行口座へ振り込まれます（1,000 コインにつき 500 円。R18・R18G の作品を公開している人は対象外）。Amazon ギフト券への交換は終了しました。"
 
+#: app/lib/prompt-keyword-labels.ts
+msgctxt "prompt-keyword"
+msgid "夕焼け"
+msgstr "夕焼け"
+
 #: app/routes/($lang)._main.models.u.$id/components/user-model-detail.tsx
 msgid "元のモデル"
 msgstr "元のモデル"
@@ -968,6 +1033,11 @@ msgstr "提案あり"
 #: app/utils/leave-survey.ts
 msgid "見つけてもらう方法が分からない"
 msgstr "見つけてもらう方法が分からない"
+
+#: app/lib/server-error-messages.ts
+msgctxt "server-error"
+msgid "画像コンテンツの生成に失敗しました"
+msgstr "画像コンテンツの生成に失敗しました"
 
 #: app/routes/($lang)._main.help._index/components/help-sections.ts
 msgid "いいねで気持ちが届く！"
@@ -1040,6 +1110,11 @@ msgstr "更新"
 msgid "チェックすると、公開から7日間、トップの「おすすめ作品」の一覧の先頭に、PR の印付きで表示されます。作品ページには宣伝の帯と関連リンクへのボタン、一覧のサムネイルには PR のしるしが付きます。"
 msgstr "チェックすると、公開から7日間、トップの「おすすめ作品」の一覧の先頭に、PR の印付きで表示されます。作品ページには宣伝の帯と関連リンクへのボタン、一覧のサムネイルには PR のしるしが付きます。"
 
+#: app/lib/prompt-keyword-labels.ts
+msgctxt "prompt-keyword"
+msgid "ファンタジー"
+msgstr "ファンタジー"
+
 #. placeholder {0}: props.fanWorkGroups.length - FAN_WORK_VISIBLE
 #: app/routes/($lang)._main.tags._index/components/tags-index-view.tsx
 msgid "ほかの作品も見る（{0}）"
@@ -1077,6 +1152,11 @@ msgstr "お題「{theme}」のAIイラスト（{date}）"
 #: app/utils/leave-survey.ts
 msgid "Midjourney"
 msgstr "Midjourney"
+
+#: app/lib/server-error-messages.ts
+msgctxt "server-error"
+msgid "すでに同じスラッグのシリーズが存在します。"
+msgstr "すでに同じスラッグのシリーズが存在します。"
 
 #: app/config.ts
 msgctxt "meta"
@@ -1327,6 +1407,11 @@ msgstr "3Dスタジオでシーンを作って公開する"
 msgid "画面を閉じずにそのままお待ちください"
 msgstr "画面を閉じずにそのままお待ちください"
 
+#: app/lib/server-error-messages.ts
+msgctxt "server-error"
+msgid "フォローできるタグは20個までです"
+msgstr "フォローできるタグは20個までです"
+
 #: app/routes/($lang)._main.achievements._index/components/achievements-page.tsx
 msgid "もうすぐ達成"
 msgstr "もうすぐ達成"
@@ -1441,6 +1526,11 @@ msgstr "R-18 作品が目に入る"
 msgid "購入内容の反映に失敗しました。履歴を更新しても反映されない場合はお問い合わせください"
 msgstr "購入内容の反映に失敗しました。履歴を更新しても反映されない場合はお問い合わせください"
 
+#: app/lib/prompt-keyword-labels.ts
+msgctxt "prompt-keyword"
+msgid "ぴくたーちゃん（SD1モデル専用）"
+msgstr "ぴくたーちゃん（SD1モデル専用）"
+
 #: app/routes/($lang)._main.guideline/components/guideline-article.tsx
 msgid "虚偽の報告は避けてください"
 msgstr "虚偽の報告は避けてください"
@@ -1506,6 +1596,11 @@ msgstr "推しコインを受け取る"
 #: app/routes/($lang).settings.account.withdrawal/components/account-leave-flow.tsx
 msgid "作品・コイン・パスなどのデータは消えません。もう一度ログインすれば、いつでも元に戻せます（停止する前に非公開だった作品は非公開のまま）"
 msgstr "作品・コイン・パスなどのデータは消えません。もう一度ログインすれば、いつでも元に戻せます（停止する前に非公開だった作品は非公開のまま）"
+
+#: app/lib/server-error-messages.ts
+msgctxt "server-error"
+msgid "シリーズの作品の削除に失敗しました。"
+msgstr "シリーズの作品の削除に失敗しました。"
 
 #: app/components/home-international-hero.tsx
 msgid "アニメ風の AI アートを無料で生成して、好きな人たちと共有しよう"
@@ -1657,6 +1752,11 @@ msgstr "使用"
 msgid "解約を取り消します。{date} に、通常の料金で自動更新されます。"
 msgstr "解約を取り消します。{date} に、通常の料金で自動更新されます。"
 
+#: app/lib/prompt-keyword-labels.ts
+msgctxt "prompt-keyword"
+msgid "冬"
+msgstr "冬"
+
 #: app/routes/($lang).generation._index/components/photo-composite/photo-composite-dialog.tsx
 msgid "キャラの見た目"
 msgstr "キャラの見た目"
@@ -1750,6 +1850,16 @@ msgstr "硝子の蝶"
 #: app/routes/($lang).requests.new/route.tsx
 msgid "{minCoinsText} コインから"
 msgstr "{minCoinsText} コインから"
+
+#: app/lib/server-error-messages.ts
+msgctxt "server-error"
+msgid "現在のパスワードが間違っている"
+msgstr "現在のパスワードが間違っている"
+
+#: app/lib/server-error-messages.ts
+msgctxt "server-error"
+msgid "公式イベントと重複するリンク名またはタグは使用できません"
+msgstr "公式イベントと重複するリンク名またはタグは使用できません"
 
 #: app/routes/($lang)._main.models.train/components/lora-training-page.tsx
 #: app/routes/($lang)._main.posts.$post._index/components/add-sticker-dialog.tsx
@@ -1879,6 +1989,11 @@ msgstr "Aipictors のクリエイター報酬（推しに応じた報酬の銀�
 msgid "元画像重視（輪郭・構図が残りやすい）"
 msgstr "元画像重視（輪郭・構図が残りやすい）"
 
+#: app/lib/server-error-messages.ts
+msgctxt "server-error"
+msgid "スタンプが非公開です。"
+msgstr "スタンプが非公開です。"
+
 #: app/routes/($lang).settings.support-received/components/support-received-summary-page.tsx
 msgid "推された累計"
 msgstr "推された累計"
@@ -1988,6 +2103,11 @@ msgstr "日本語で生成"
 #: app/routes/($lang).generation_.studio/components/studio-side-nav.tsx
 msgid "選んだものの設定（ポーズ・手・表情）"
 msgstr "選んだものの設定（ポーズ・手・表情）"
+
+#: app/lib/server-error-messages.ts
+msgctxt "server-error"
+msgid "この日付はすでに採用済みのお題があるため提案できません"
+msgstr "この日付はすでに採用済みのお題があるため提案できません"
 
 #: app/components/genre-works/genre-works-page.tsx
 #: app/routes/($lang)._main.users.$user._index/components/user-profile-name-icon.tsx
@@ -2195,6 +2315,11 @@ msgstr "センシティブ"
 msgid "今月の無料枠は使い切りました"
 msgstr "今月の無料枠は使い切りました"
 
+#: app/lib/prompt-keyword-labels.ts
+msgctxt "prompt-keyword"
+msgid "オッドアイ"
+msgstr "オッドアイ"
+
 #: app/components/user-models/user-model-recommended-settings-fields.tsx
 msgid "このモデルに合う設定を入れておくと、生成画面で「おすすめ設定を使う」を押すだけで使えます。分からない項目は空欄のままで大丈夫です。"
 msgstr "このモデルに合う設定を入れておくと、生成画面で「おすすめ設定を使う」を押すだけで使えます。分からない項目は空欄のままで大丈夫です。"
@@ -2283,10 +2408,20 @@ msgctxt "Paused"
 msgid "一時停止中"
 msgstr "一時停止中"
 
+#: app/lib/server-error-messages.ts
+msgctxt "server-error"
+msgid "フォルダのウォッチに失敗しました。"
+msgstr "フォルダのウォッチに失敗しました。"
+
 #: app/routes/($lang).events.aipictors-4th-anniversary/anniversary-4th-labels.ts
 msgctxt "4th anniversary stats"
 msgid "ブックマーク"
 msgstr "ブックマーク"
+
+#: app/lib/server-error-messages.ts
+msgctxt "server-error"
+msgid "タグのミュートの解除に失敗しました。"
+msgstr "タグのミュートの解除に失敗しました。"
 
 #: app/routes/($lang).generation_.studio/components/studio-scene-text.tsx
 msgid "シーン・背景（例: 夕方の教室、窓から光）"
@@ -2315,6 +2450,11 @@ msgstr "投稿者が投稿時に選んだテイスト（イラスト・セミリ
 #: app/routes/($lang).generation_.studio/utils/studio-catalog.ts
 msgid "リビング"
 msgstr "リビング"
+
+#: app/lib/server-error-messages.ts
+msgctxt "server-error"
+msgid "いいねに失敗しました。"
+msgstr "いいねに失敗しました。"
 
 #: app/components/leave-survey-fields.tsx
 msgid "詳しい内容を書いてください"
@@ -2391,6 +2531,11 @@ msgstr "2022年からの仲間に贈る実績です"
 msgid "最初の作品を見る"
 msgstr "最初の作品を見る"
 
+#: app/lib/prompt-keyword-labels.ts
+msgctxt "prompt-keyword"
+msgid "サキュバス"
+msgstr "サキュバス"
+
 #: app/components/sensitive/sensitive-toggle.tsx
 msgid "R18コンテンツは非表示です"
 msgstr "R18コンテンツは非表示です"
@@ -2408,9 +2553,19 @@ msgstr "赤十字マークは法律で使えません。色を変えるか、モ
 msgid "ミュート・ブロック中のユーザーの作品"
 msgstr "ミュート・ブロック中のユーザーの作品"
 
+#: app/lib/server-error-messages.ts
+msgctxt "server-error"
+msgid "キャラクター表情差分生成中にエラーが発生しました"
+msgstr "キャラクター表情差分生成中にエラーが発生しました"
+
 #: app/routes/($lang).settings.points/components/coin-history-tab.tsx
 msgid "まだ履歴はありません"
 msgstr "まだ履歴はありません"
+
+#: app/lib/server-error-messages.ts
+msgctxt "server-error"
+msgid "アカウントを一時停止した日時（UNIX 秒）。停止していなければ null"
+msgstr "アカウントを一時停止した日時（UNIX 秒）。停止していなければ null"
 
 #: app/components/gacha/gacha-prize-messages.ts
 msgctxt "gacha-prize"
@@ -2508,6 +2663,11 @@ msgstr "環境光"
 msgid "3D のポーズ"
 msgstr "3D のポーズ"
 
+#: app/lib/prompt-keyword-labels.ts
+msgctxt "prompt-keyword"
+msgid "青空"
+msgstr "青空"
+
 #: app/components/paint-canvas.tsx
 #: app/routes/($lang)._main.new.image/components/thumbnail-position-adjust-dialog.tsx
 #: app/routes/($lang).generation._index/components/config-view/generation-config-control-net.tsx
@@ -2579,6 +2739,11 @@ msgstr "推しランキング"
 #: app/routes/($lang).generation_.studio/utils/studio-pair-poses.ts
 msgid "する側"
 msgstr "する側"
+
+#: app/lib/server-error-messages.ts
+msgctxt "server-error"
+msgid "購入が多すぎます"
+msgstr "購入が多すぎます"
 
 #: app/components/genre-works/genre-works-config.ts
 msgid "生成して選ぶ"
@@ -2805,6 +2970,11 @@ msgstr "四つ葉のクローバー"
 msgid "この日に選ばれなくても、空いている別の日の候補にします"
 msgstr "この日に選ばれなくても、空いている別の日の候補にします"
 
+#: app/lib/server-error-messages.ts
+msgctxt "server-error"
+msgid "推薦作品が見つかりませんでした。"
+msgstr "推薦作品が見つかりませんでした。"
+
 #: app/routes/($lang).generation._index/components/submission-view/gemini-image-modification-dialog.tsx
 msgid "権限がありません"
 msgstr "権限がありません"
@@ -2854,6 +3024,11 @@ msgstr "すべて"
 #: app/components/works-index/reading-works-config.ts
 msgid "18歳以上の方向けの、成人向けのAI小説の一覧です。新着順・人気順で読めます。"
 msgstr "18歳以上の方向けの、成人向けのAI小説の一覧です。新着順・人気順で読めます。"
+
+#: app/lib/server-error-messages.ts
+msgctxt "server-error"
+msgid "サイトで禁止されているコンテンツへの誘導は禁止とさせていただいています。詳細は規約をご確認ください。"
+msgstr "サイトで禁止されているコンテンツへの誘導は禁止とさせていただいています。詳細は規約をご確認ください。"
 
 #: app/components/coin-help-dialog.tsx
 msgid "コイン・pt・推しとは"
@@ -2919,6 +3094,11 @@ msgstr "前の側"
 #: app/routes/($lang).settings.sticker/components/my-sticker-dialog.tsx
 msgid "更新できませんでした"
 msgstr "更新できませんでした"
+
+#: app/lib/prompt-keyword-labels.ts
+msgctxt "prompt-keyword"
+msgid "黄色目"
+msgstr "黄色目"
 
 #: app/config.ts
 msgctxt "meta"
@@ -3226,6 +3406,11 @@ msgstr "依頼の管理"
 msgid "終了後は 1回{0}枚・1日{1}枚の生成と広告なしが使えなくなります。続ける場合は、解約を取り消せます。"
 msgstr "終了後は 1回{0}枚・1日{1}枚の生成と広告なしが使えなくなります。続ける場合は、解約を取り消せます。"
 
+#: app/lib/prompt-keyword-labels.ts
+msgctxt "prompt-keyword"
+msgid "ちびキャラ"
+msgstr "ちびキャラ"
+
 #: app/routes/($lang)._main.new.image/components/post-form-item-rating.tsx
 msgid "18歳以上対象の成人向け内容"
 msgstr "18歳以上対象の成人向け内容"
@@ -3239,6 +3424,11 @@ msgctxt "Search Works"
 msgid "作品検索"
 msgstr "作品検索"
 
+#: app/lib/prompt-keyword-labels.ts
+msgctxt "prompt-keyword"
+msgid "夜"
+msgstr "夜"
+
 #: app/components/pictor-run/pictor-run-stages.ts
 msgid "夕やけの砂漠"
 msgstr "夕やけの砂漠"
@@ -3246,6 +3436,11 @@ msgstr "夕やけの砂漠"
 #: app/routes/($lang).generation._index/components/config-view/generation-config-noise.tsx
 msgid "選ぶ"
 msgstr "選ぶ"
+
+#: app/lib/server-error-messages.ts
+msgctxt "server-error"
+msgid "AI応答の生成に失敗しました"
+msgstr "AI応答の生成に失敗しました"
 
 #: app/routes/($lang).generation_.studio/utils/studio-character-words.ts
 #: app/routes/($lang).generation_.studio/utils/studio-expression.ts
@@ -3301,6 +3496,11 @@ msgstr "自動判定について運営が確認しました（区分: {0}）"
 msgid "この日にする"
 msgstr "この日にする"
 
+#: app/lib/server-error-messages.ts
+msgctxt "server-error"
+msgid "この提案はすでに取り消しできない状態です"
+msgstr "この提案はすでに取り消しできない状態です"
+
 #: app/routes/($lang)._main.pictor-chan._index/components/pictor-chan-3d-section.tsx
 msgid "ぴくたーちゃんの 3D モデルも用意しています。個人・法人、商用を問わず使えます。"
 msgstr "ぴくたーちゃんの 3D モデルも用意しています。個人・法人、商用を問わず使えます。"
@@ -3351,6 +3551,11 @@ msgstr "最初から見る"
 msgid "プロンプトとネガティブプロンプトを編集できます"
 msgstr "プロンプトとネガティブプロンプトを編集できます"
 
+#: app/lib/server-error-messages.ts
+msgctxt "server-error"
+msgid "予期しないエラーが発生しました"
+msgstr "予期しないエラーが発生しました"
+
 #: app/components/pictor-run/pictor-run-overlay.tsx
 msgid "走って集めたコインがたまります。コインと買ったものは、この端末に保存されます。"
 msgstr "走って集めたコインがたまります。コインと買ったものは、この端末に保存されます。"
@@ -3364,6 +3569,11 @@ msgstr "口座を登録する"
 msgid "🏃 走行中"
 msgstr "🏃 走行中"
 
+#: app/lib/prompt-keyword-labels.ts
+msgctxt "prompt-keyword"
+msgid "ガーターベルト"
+msgstr "ガーターベルト"
+
 #: app/routes/($lang).settings.account.password/components/setting-password-form.tsx
 msgid "新しいログインパスワード"
 msgstr "新しいログインパスワード"
@@ -3372,6 +3582,11 @@ msgstr "新しいログインパスワード"
 #: app/routes/($lang).video-generation._index/components/video-price-panel.tsx
 msgid "プレミアムコインが足りません"
 msgstr "プレミアムコインが足りません"
+
+#: app/lib/server-error-messages.ts
+msgctxt "server-error"
+msgid "運営へのお知らせに失敗しました"
+msgstr "運営へのお知らせに失敗しました"
 
 #: app/components/pictor-run/pictor-run-overlay.tsx
 msgid "💬 チャットをひらく"
@@ -3385,6 +3600,11 @@ msgstr "選んだ {tagCount} 個のタグの新しい作品"
 msgid "右に回る"
 msgstr "右に回る"
 
+#: app/lib/server-error-messages.ts
+msgctxt "server-error"
+msgid "パスの保存に失敗しました"
+msgstr "パスの保存に失敗しました"
+
 #: app/routes/($lang).generation._index/components/generation-seo-section.tsx
 msgid "ブラウザだけで使える無料のAI画像生成。日本語のプロンプトからAIイラスト・アニメ絵・リアル系の画像を作れます。"
 msgstr "ブラウザだけで使える無料のAI画像生成。日本語のプロンプトからAIイラスト・アニメ絵・リアル系の画像を作れます。"
@@ -3396,6 +3616,11 @@ msgstr "背景にしたい画像をここにドロップ、またはタップし
 #: app/components/paint-canvas.tsx
 msgid "フィルターモードに切り替え"
 msgstr "フィルターモードに切り替え"
+
+#: app/lib/server-error-messages.ts
+msgctxt "server-error"
+msgid "生成の予約キャンセルに失敗しました。"
+msgstr "生成の予約キャンセルに失敗しました。"
 
 #: app/routes/($lang).generation._index/components/generation-seo-section.tsx
 msgid "プロンプトを書く"
@@ -3434,6 +3659,11 @@ msgstr "やめる場合は"
 #: app/components/work/work-auto-moderation.tsx
 msgid "年齢区分を「{0}」から「{1}」に変更しました。"
 msgstr "年齢区分を「{0}」から「{1}」に変更しました。"
+
+#: app/lib/server-error-messages.ts
+msgctxt "server-error"
+msgid "このアカウントはすでに一時停止中です。"
+msgstr "このアカウントはすでに一時停止中です。"
 
 #: app/config.ts
 msgctxt "meta"
@@ -3509,6 +3739,11 @@ msgstr "作品のシェア"
 msgid "イベントの参加作品"
 msgstr "イベントの参加作品"
 
+#: app/lib/server-error-messages.ts
+msgctxt "server-error"
+msgid "内容についてのご質問やご意見は、お問い合わせ（hello@aipictors.com）からお送りください。"
+msgstr "内容についてのご質問やご意見は、お問い合わせ（hello@aipictors.com）からお送りください。"
+
 #: app/routes/($lang).generation_.studio/components/studio-hand-editor.tsx
 msgid "握り具合"
 msgstr "握り具合"
@@ -3579,6 +3814,16 @@ msgstr "ランキング・推しの雰囲気"
 #: app/routes/($lang).generation_.studio/components/studio-doll-panel.tsx
 msgid "左目"
 msgstr "左目"
+
+#: app/lib/server-error-messages.ts
+msgctxt "server-error"
+msgid "フォルダの作成に失敗しました。"
+msgstr "フォルダの作成に失敗しました。"
+
+#: app/lib/server-error-messages.ts
+msgctxt "server-error"
+msgid "すでに同じ画像、同じURLの広告が存在します"
+msgstr "すでに同じ画像、同じURLの広告が存在します"
 
 #: app/components/sensitive/sensitive-toggle.tsx
 msgid "重要な警告"
@@ -3732,6 +3977,11 @@ msgstr "ぴくたーちゃんに話しかける"
 msgid "モデルが見つかりませんでした"
 msgstr "モデルが見つかりませんでした"
 
+#: app/lib/prompt-keyword-labels.ts
+msgctxt "prompt-keyword"
+msgid "シスター"
+msgstr "シスター"
+
 #: app/routes/($lang).albums._index/route.tsx
 msgid "シリーズ名・説明・タグで検索（空白で複数語）"
 msgstr "シリーズ名・説明・タグで検索（空白で複数語）"
@@ -3753,6 +4003,11 @@ msgstr "円"
 #: app/routes/($lang)._main.collections.$collection/components/collection-works-list.tsx
 msgid "このページに作品はありません"
 msgstr "このページに作品はありません"
+
+#: app/lib/prompt-keyword-labels.ts
+msgctxt "prompt-keyword"
+msgid "【東方】チルノ"
+msgstr "【東方】チルノ"
 
 #: app/routes/($lang).generation._index/components/submission-view/generation-gemini-limit-dialog.tsx
 msgid "毎週月曜0時に枠が戻ります"
@@ -3886,6 +4141,11 @@ msgstr "こっそり応援♪"
 #: app/components/support-button.tsx
 msgid "推す"
 msgstr "推す"
+
+#: app/lib/prompt-keyword-labels.ts
+msgctxt "prompt-keyword"
+msgid "夜空"
+msgstr "夜空"
 
 #: app/routes/($lang).requests.showcase/route.tsx
 msgid "有料リクエストのプランで作られ、依頼者が公開を許可した作品です（透かし入り）。"
@@ -4032,6 +4292,16 @@ msgstr "AipictorsのContributors一覧ページです！"
 msgid "1枚 = 10pt"
 msgstr "1枚 = 10pt"
 
+#: app/lib/prompt-keyword-labels.ts
+msgctxt "prompt-keyword"
+msgid "うさぎ"
+msgstr "うさぎ"
+
+#: app/lib/server-error-messages.ts
+msgctxt "server-error"
+msgid "FANZA のサークルは、サークルのページの URL か ID（数字）で入力してください。"
+msgstr "FANZA のサークルは、サークルのページの URL か ID（数字）で入力してください。"
+
 #: app/routes/($lang)._main.posts.$post._index/components/recommend-button.tsx
 msgid "推薦"
 msgstr "推薦"
@@ -4100,6 +4370,11 @@ msgstr "銀の輪から下がる、光るクリスタルの雫"
 msgid "このページにスタンプはありません"
 msgstr "このページにスタンプはありません"
 
+#: app/lib/prompt-keyword-labels.ts
+msgctxt "prompt-keyword"
+msgid "青目"
+msgstr "青目"
+
 #. placeholder {0}: formatExpiry(lot.expiresAt, nowSeconds, i18n)
 #: app/routes/($lang).settings.points/components/coin-expiry-tab.tsx
 msgid "{0}<0> まで</0>"
@@ -4123,6 +4398,11 @@ msgstr "全年齢の作品は通常のホームに、R18 の作品は R18 のホ
 msgid "ダークモード"
 msgstr "ダークモード"
 
+#: app/lib/server-error-messages.ts
+msgctxt "server-error"
+msgid "最新メッセージがユーザからのものではありません"
+msgstr "最新メッセージがユーザからのものではありません"
+
 #: app/components/gacha/gacha-prize-messages.ts
 msgctxt "gacha-prize"
 msgid "宝石の首飾り"
@@ -4144,6 +4424,11 @@ msgstr "ユーザ設定作成"
 #: app/components/login-dialog-content.tsx
 msgid "Xで続ける"
 msgstr "Xで続ける"
+
+#: app/lib/prompt-keyword-labels.ts
+msgctxt "prompt-keyword"
+msgid "背景・天気"
+msgstr "背景・天気"
 
 #: app/routes/($lang)._main.models.u.$id/route.tsx
 msgid "{name}は{baseModel}向けの{kind}です。"
@@ -4191,6 +4476,11 @@ msgstr "/初月"
 msgid "人気のクリエイター"
 msgstr "人気のクリエイター"
 
+#: app/lib/server-error-messages.ts
+msgctxt "server-error"
+msgid "モデル名に URL は入れられません"
+msgstr "モデル名に URL は入れられません"
+
 #: app/routes/($lang)._main.rankings._index/components/ranking-header.tsx
 msgid "第{weekNumber}週"
 msgstr "第{weekNumber}週"
@@ -4222,13 +4512,28 @@ msgstr "選択できない履歴です"
 msgid "このユーザーには操作できません"
 msgstr "このユーザーには操作できません"
 
+#: app/lib/prompt-keyword-labels.ts
+msgctxt "prompt-keyword"
+msgid "夕日"
+msgstr "夕日"
+
 #: app/routes/($lang).generation_.studio/components/studio-page.tsx
 msgid "履歴を見る"
 msgstr "履歴を見る"
 
+#: app/lib/server-error-messages.ts
+msgctxt "server-error"
+msgid "このコメントに対して異議申し立てはできません。"
+msgstr "このコメントに対して異議申し立てはできません。"
+
 #: app/routes/($lang)._main.invite/components/invite-page.tsx
 msgid "紹介リンクからの新しい登録と、特典のコインの付与を止めています。これまでに受け取ったコインはそのまま使えます。"
 msgstr "紹介リンクからの新しい登録と、特典のコインの付与を止めています。これまでに受け取ったコインはそのまま使えます。"
+
+#: app/lib/server-error-messages.ts
+msgctxt "server-error"
+msgid "設定が存在しませんでした"
+msgstr "設定が存在しませんでした"
 
 #. placeholder {0}: props.searchText
 #: app/routes/($lang).posts.gallery._index/components/gallery-view.tsx
@@ -4304,6 +4609,11 @@ msgstr "ログインできない・アカウントが別になった"
 #: app/routes/($lang).settings.profile/components/setting-profile-form.tsx
 msgid "FANZA の販売作品"
 msgstr "FANZA の販売作品"
+
+#: app/lib/prompt-keyword-labels.ts
+msgctxt "prompt-keyword"
+msgid "髪色"
+msgstr "髪色"
 
 #: app/routes/($lang)._main.help._index/components/help-sections.ts
 msgid "フリーコインとプレミアムコインの違いは？"
@@ -4405,6 +4715,11 @@ msgstr "夜景"
 msgid "{0}枚に自動でモザイクをかけて投稿しました。"
 msgstr "{0}枚に自動でモザイクをかけて投稿しました。"
 
+#: app/lib/server-error-messages.ts
+msgctxt "server-error"
+msgid "特定の人やユーザーへの誹謗中傷・からかい・決めつけを含む内容は提案できません"
+msgstr "特定の人やユーザーへの誹謗中傷・からかい・決めつけを含む内容は提案できません"
+
 #: app/components/pictor-run/pictor-run-overlay.tsx
 msgid "BGM"
 msgstr "BGM"
@@ -4421,6 +4736,11 @@ msgstr "ルールに違反したモデルは、運営の判断で非公開・削
 #: app/components/user-models/user-model-report-dialog.tsx
 msgid "「{0}」について、気になる点を運営に知らせます。通報したことは作者には伝わりません。"
 msgstr "「{0}」について、気になる点を運営に知らせます。通報したことは作者には伝わりません。"
+
+#: app/lib/server-error-messages.ts
+msgctxt "server-error"
+msgid "前回の結果を確認しています。しばらくしても反映されないときはお問い合わせください"
+msgstr "前回の結果を確認しています。しばらくしても反映されないときはお問い合わせください"
 
 #: app/routes/($lang)._main.plus._index/components/plus-hero.tsx
 msgid "4枚まとめて生成。"
@@ -4480,9 +4800,24 @@ msgctxt "Select images"
 msgid "画像を選んでください"
 msgstr "画像を選んでください"
 
+#: app/lib/server-error-messages.ts
+msgctxt "server-error"
+msgid "タグのフォロー解除に失敗しました。"
+msgstr "タグのフォロー解除に失敗しました。"
+
+#: app/lib/server-error-messages.ts
+msgctxt "server-error"
+msgid "画像修正はFreeプランでは1日3回まで、Liteプランでは1日5回までです。Standard / Premiumプランは回数制限なしで利用できます。"
+msgstr "画像修正はFreeプランでは1日3回まで、Liteプランでは1日5回までです。Standard / Premiumプランは回数制限なしで利用できます。"
+
 #: app/routes/($lang)._main.help._index/components/help-sections.ts
 msgid "登録すると、いいねも投稿も生成もできる！"
 msgstr "登録すると、いいねも投稿も生成もできる！"
+
+#: app/lib/server-error-messages.ts
+msgctxt "server-error"
+msgid "生成結果が見つかりませんでした"
+msgstr "生成結果が見つかりませんでした"
 
 #: app/routes/($lang).settings.advertisements/_components/setting-advertisements-form.tsx
 msgid "※ 外部の画像URLを直接指定することも可能"
@@ -4580,6 +4915,11 @@ msgstr "報告する際のお願い"
 msgid "頬杖"
 msgstr "頬杖"
 
+#: app/lib/prompt-keyword-labels.ts
+msgctxt "prompt-keyword"
+msgid "姫カット"
+msgstr "姫カット"
+
 #: app/routes/($lang)._main.new.text/hooks/use-post-text-submit.ts
 msgctxt "Failed to upload images"
 msgid "画像のアップロードに失敗しました"
@@ -4630,6 +4970,11 @@ msgstr "トップの「おすすめ作品」では一覧の先頭に PR の印�
 msgid "フォローの管理"
 msgstr "フォローの管理"
 
+#: app/lib/server-error-messages.ts
+msgctxt "server-error"
+msgid "App Store の購入情報を確認できませんでした"
+msgstr "App Store の購入情報を確認できませんでした"
+
 #: app/routes/($lang)._main.terms/route.tsx
 msgid "本規約は日本語を正文とします。参考のために他の言語への翻訳文が作成されることがあっても、日本語の正文のみが効力を有します。"
 msgstr "本規約は日本語を正文とします。参考のために他の言語への翻訳文が作成されることがあっても、日本語の正文のみが効力を有します。"
@@ -4662,6 +5007,11 @@ msgstr "Aipictorsの使い方をぴくたーちゃんの4コマ漫画で解説�
 #: app/routes/($lang).generation._index/components/config-view/generation-config-noise.tsx
 msgid "暗め"
 msgstr "暗め"
+
+#: app/lib/prompt-keyword-labels.ts
+msgctxt "prompt-keyword"
+msgid "半袖"
+msgstr "半袖"
 
 #: app/components/login-dialog-button.tsx
 #: app/lib/achievements/achievement-ui.ts
@@ -4717,6 +5067,11 @@ msgstr "出さない"
 msgid "変更度"
 msgstr "変更度"
 
+#: app/lib/prompt-keyword-labels.ts
+msgctxt "prompt-keyword"
+msgid "銀髪"
+msgstr "銀髪"
+
 #: app/routes/($lang)._main.help._index/components/help-sections.ts
 msgid "絵柄はモデルで変わるよ！"
 msgstr "絵柄はモデルで変わるよ！"
@@ -4760,6 +5115,16 @@ msgstr "あとで選ぶ"
 #: app/routes/($lang).generation._index/components/config-view/image-model-card.tsx
 msgid "Nano Banana はLite以上、Nano Banana 2 はStandard以上限定です"
 msgstr "Nano Banana はLite以上、Nano Banana 2 はStandard以上限定です"
+
+#: app/lib/server-error-messages.ts
+msgctxt "server-error"
+msgid "コイン残高が不足しています。"
+msgstr "コイン残高が不足しています。"
+
+#: app/lib/prompt-keyword-labels.ts
+msgctxt "prompt-keyword"
+msgid "満月"
+msgstr "満月"
 
 #: app/routes/($lang)._main.admin.ai-models/route.tsx
 msgid "利用者が追加したモデル"
@@ -4904,9 +5269,19 @@ msgstr "コインを使用"
 msgid "値段の問題ではない"
 msgstr "値段の問題ではない"
 
+#: app/lib/server-error-messages.ts
+msgctxt "server-error"
+msgid "このユーザーにはコメントやメッセージを送れません。"
+msgstr "このユーザーにはコメントやメッセージを送れません。"
+
 #: app/routes/($lang).my._index/components/my-home-contents.tsx
 msgid "お金を受け取る銀行口座を登録すると、毎月決まった日に自動で振り込まれます。"
 msgstr "お金を受け取る銀行口座を登録すると、毎月決まった日に自動で振り込まれます。"
+
+#: app/lib/server-error-messages.ts
+msgctxt "server-error"
+msgid "指定されたキャラクターが見つかりません"
+msgstr "指定されたキャラクターが見つかりません"
 
 #: app/routes/($lang)._main.plus._index/components/plus-faq.tsx
 msgid "自動更新なしの1か月・1年のパスとプレミアムコインは、PayPayで購入できるようにしています（現在、決済会社の審査中で、審査が終わりしだい決済画面にPayPayが出ます）。自動更新の月払い・年払いはクレジットカードのみです。パスは期限が来ると自動で終わり、期限の前にもう一度買うと期限が延びます。"
@@ -4924,6 +5299,11 @@ msgstr "ユーザーIDとパスワードでログイン"
 #: app/lib/achievements/achievement-ui.ts
 msgid "投稿した日を増やす"
 msgstr "投稿した日を増やす"
+
+#: app/lib/server-error-messages.ts
+msgctxt "server-error"
+msgid "このプロバイダーは紐付けられていません"
+msgstr "このプロバイダーは紐付けられていません"
 
 #: app/routes/($lang)._main.users.$user._index/components/user-profile-status.tsx
 msgid "4時間"
@@ -4986,6 +5366,11 @@ msgstr "ありがとうございます！"
 #: app/routes/($lang).settings._index/utils/settings-search.ts
 msgid "自分のモデル"
 msgstr "自分のモデル"
+
+#: app/lib/prompt-keyword-labels.ts
+msgctxt "prompt-keyword"
+msgid "巫女"
+msgstr "巫女"
 
 #: app/routes/($lang).generation._index/components/config-view/generation-config-reference-image.tsx
 msgid "元画像をベースに生成します（構図や雰囲気を引き継ぎたいとき）。"
@@ -5090,6 +5475,11 @@ msgstr "投稿された作品を見る"
 msgid "開催中優先"
 msgstr "開催中優先"
 
+#: app/lib/prompt-keyword-labels.ts
+msgctxt "prompt-keyword"
+msgid "教会"
+msgstr "教会"
+
 #: app/components/onboarding-steps.tsx
 msgid "好きなもの"
 msgstr "好きなもの"
@@ -5101,6 +5491,11 @@ msgstr "学習する画像（{minImages}〜{maxImages} 枚、いま {count} 枚�
 #: app/routes/($lang).settings.sticker/components/my-stickers-list.tsx
 msgid "使えなくなったスタンプだけを表示しています。開いて「マイスタンプから外す」で整理できます"
 msgstr "使えなくなったスタンプだけを表示しています。開いて「マイスタンプから外す」で整理できます"
+
+#: app/lib/prompt-keyword-labels.ts
+msgctxt "prompt-keyword"
+msgid "サイバーパンク"
+msgstr "サイバーパンク"
 
 #: app/routes/($lang)._main.new.image/components/post-form-item-advertising.tsx
 msgid "プランがなくても、公開した作品のページの「宣伝する」からプレミアムコイン500枚で7日間出せます"
@@ -5179,6 +5574,11 @@ msgstr "生成"
 #: app/components/mosaic-editor.tsx
 msgid "画像を書き出せませんでした"
 msgstr "画像を書き出せませんでした"
+
+#: app/lib/prompt-keyword-labels.ts
+msgctxt "prompt-keyword"
+msgid "庭"
+msgstr "庭"
 
 #: app/utils/leave-survey.ts
 msgid "どんな絵を作りたかったですか？"
@@ -5464,6 +5864,11 @@ msgstr "なりすまし"
 msgid "人形の骨格（棒人間）で、ポーズと配置を固定します。"
 msgstr "人形の骨格（棒人間）で、ポーズと配置を固定します。"
 
+#: app/lib/prompt-keyword-labels.ts
+msgctxt "prompt-keyword"
+msgid "メイド"
+msgstr "メイド"
+
 #: app/routes/($lang).requests.my-plans/route.tsx
 msgid "書きかけのプランは保存されません。閉じますか？"
 msgstr "書きかけのプランは保存されません。閉じますか？"
@@ -5498,6 +5903,11 @@ msgstr "プレミアムコインのみ"
 #: app/routes/($lang).generation._index/components/generation-view/generation-canvas-actions.tsx
 msgid "共有できませんでした"
 msgstr "共有できませんでした"
+
+#: app/lib/prompt-keyword-labels.ts
+msgctxt "prompt-keyword"
+msgid "大人な女性"
+msgstr "大人な女性"
 
 #: app/routes/($lang).requests.manage/route.tsx
 msgid "受けた依頼"
@@ -5735,6 +6145,11 @@ msgstr "画像をアップロードできませんでした"
 #: app/routes/($lang)._main.stickers.$sticker/route.tsx
 msgid "人気のスタンプ"
 msgstr "人気のスタンプ"
+
+#: app/lib/server-error-messages.ts
+msgctxt "server-error"
+msgid "ユーザのプロフィールの更新に失敗しました。"
+msgstr "ユーザのプロフィールの更新に失敗しました。"
 
 #: app/routes/($lang).settings.sticker/components/my-stickers-list.tsx
 msgid "スタンプ広場を見る"
@@ -5985,6 +6400,11 @@ msgstr "今週の Gemini の枠"
 msgid "作品やコメントを見えなくしたユーザー"
 msgstr "作品やコメントを見えなくしたユーザー"
 
+#: app/lib/server-error-messages.ts
+msgctxt "server-error"
+msgid "ユーザー情報の取得に失敗しました。"
+msgstr "ユーザー情報の取得に失敗しました。"
+
 #: app/components/login-dialog-content.tsx
 msgid "Googleで続ける"
 msgstr "Googleで続ける"
@@ -6024,6 +6444,11 @@ msgstr "達成をお祝い（希望者）"
 #: app/routes/($lang)._main._index/components/home-notification-row.tsx
 msgid "さんが作品にコメントしました"
 msgstr "さんが作品にコメントしました"
+
+#: app/lib/server-error-messages.ts
+msgctxt "server-error"
+msgid "主タグを入力してください"
+msgstr "主タグを入力してください"
 
 #: app/components/app/app-error-page.tsx
 msgctxt "Reload"
@@ -6089,6 +6514,11 @@ msgstr "コメントを読み込み中..."
 #: app/routes/($lang).requests.$request/route.tsx
 msgid "アニメーション画像（GIF / APNG / WebP）・動画（mp4 / webm / mov、32MBまで）も、そのままの形式で納品できます。"
 msgstr "アニメーション画像（GIF / APNG / WebP）・動画（mp4 / webm / mov、32MBまで）も、そのままの形式で納品できます。"
+
+#: app/lib/server-error-messages.ts
+msgctxt "server-error"
+msgid "1日の使用制限に達しました"
+msgstr "1日の使用制限に達しました"
 
 #: app/routes/($lang).generation.realtime/components/update-realtime-canvas-confirm-dialog.tsx
 msgid "上書きする"
@@ -6199,6 +6629,11 @@ msgstr "プロンプト"
 msgid "月いくらなら続けたいですか？"
 msgstr "月いくらなら続けたいですか？"
 
+#: app/lib/server-error-messages.ts
+msgctxt "server-error"
+msgid "モデルの指定が不正です"
+msgstr "モデルの指定が不正です"
+
 #: app/routes/($lang).generation._index/utils/photo-composite-catalog.ts
 msgid "海辺"
 msgstr "海辺"
@@ -6231,6 +6666,11 @@ msgstr "残高を読み込めませんでした"
 #: app/routes/($lang).requests._index/route.tsx
 msgid "依頼の流れ"
 msgstr "依頼の流れ"
+
+#: app/lib/server-error-messages.ts
+msgctxt "server-error"
+msgid "この作品はすでに評価済みです"
+msgstr "この作品はすでに評価済みです"
 
 #: app/routes/($lang).settings.sticker/components/my-stickers-list.tsx
 msgid "このタブのスタンプはまだありません"
@@ -6278,6 +6718,11 @@ msgstr "3D の奥行き"
 msgctxt "gacha-prize"
 msgid "ぴくたーちゃんのだいすき"
 msgstr "ぴくたーちゃんのだいすき"
+
+#: app/lib/prompt-keyword-labels.ts
+msgctxt "prompt-keyword"
+msgid "レストラン"
+msgstr "レストラン"
 
 #: app/routes/($lang).generation_.studio/components/studio-mobile-sheet.tsx
 #~ msgid "物"
@@ -6335,6 +6780,11 @@ msgstr "プロフィールを設定"
 #: app/components/model-library/model-library-import-dialog.tsx
 msgid "Civitai のモデルページの URL を貼り付けると、ファイルを自分で用意しなくても取り込めます"
 msgstr "Civitai のモデルページの URL を貼り付けると、ファイルを自分で用意しなくても取り込めます"
+
+#: app/lib/prompt-keyword-labels.ts
+msgctxt "prompt-keyword"
+msgid "ビーチ"
+msgstr "ビーチ"
 
 #: app/components/style-creators/style-names.ts
 msgid "リアル・実写調"
@@ -6444,6 +6894,11 @@ msgstr "かんたんに言うと"
 msgid "投稿数"
 msgstr "投稿数"
 
+#: app/lib/server-error-messages.ts
+msgctxt "server-error"
+msgid "プレミアムコインが足りません"
+msgstr "プレミアムコインが足りません"
+
 #: app/routes/($lang)._main._index/route.tsx
 #: app/routes/($lang).r._index/route.tsx
 msgctxt "For you"
@@ -6520,9 +6975,19 @@ msgstr "今週の順位"
 msgid "まだ提案がない日"
 msgstr "まだ提案がない日"
 
+#: app/lib/server-error-messages.ts
+msgctxt "server-error"
+msgid "採用・不採用が決まった提案の備考は編集できません"
+msgstr "採用・不採用が決まった提案の備考は編集できません"
+
 #: app/routes/($lang).generation._index/components/task-view/generation-work-list-actions.tsx
 msgid "検索ワード"
 msgstr "検索ワード"
+
+#: app/lib/prompt-keyword-labels.ts
+msgctxt "prompt-keyword"
+msgid "ボブカット"
+msgstr "ボブカット"
 
 #: app/components/creator-reward-badge.tsx
 msgid "保留中"
@@ -6536,9 +7001,19 @@ msgstr "雨の街角"
 msgid "タイトル、タグ、説明文で検索"
 msgstr "タイトル、タグ、説明文で検索"
 
+#: app/lib/prompt-keyword-labels.ts
+msgctxt "prompt-keyword"
+msgid "猫"
+msgstr "猫"
+
 #: app/routes/($lang)._main.posts._index/components/posts-index-view.tsx
 msgid "フォト・実写風"
 msgstr "フォト・実写風"
+
+#: app/lib/server-error-messages.ts
+msgctxt "server-error"
+msgid "画像生成の種類は0~5の整数で指定してください"
+msgstr "画像生成の種類は0~5の整数で指定してください"
 
 #: app/components/style-gallery/style-gallery-view.tsx
 #: app/routes/($lang).events._index/route.tsx
@@ -6586,6 +7061,11 @@ msgstr "気になった作品にコメントすると、ここに残ります"
 #: app/components/responsive-pagination.tsx
 msgid "移動するページ番号"
 msgstr "移動するページ番号"
+
+#: app/lib/prompt-keyword-labels.ts
+msgctxt "prompt-keyword"
+msgid "デルタもん(SDXL以外)"
+msgstr "デルタもん(SDXL以外)"
 
 #: app/routes/($lang)._main.themes.proposals.new/route.tsx
 msgid "いつのお題？"
@@ -6733,6 +7213,11 @@ msgstr "1回の生成で4枚まとめて作る設定にしました。"
 msgid "逆光"
 msgstr "逆光"
 
+#: app/lib/server-error-messages.ts
+msgctxt "server-error"
+msgid "契約に同意する必要があります、画面更新して再度生成を行ってください。"
+msgstr "契約に同意する必要があります、画面更新して再度生成を行ってください。"
+
 #: app/config.ts
 msgctxt "meta"
 msgid "AI評価週間ランキング"
@@ -6783,6 +7268,11 @@ msgstr "モデル名を入力してください"
 msgid "画像生成を開く"
 msgstr "画像生成を開く"
 
+#: app/lib/server-error-messages.ts
+msgctxt "server-error"
+msgid "予約公開日時がイベント開催期間外です。\\n開催期間内の日付を指定してください。"
+msgstr "予約公開日時がイベント開催期間外です。\\n開催期間内の日付を指定してください。"
+
 #: app/components/pictor-run/pictor-run-overlay.tsx
 #: app/routes/($lang)._main.posts.$post._index/components/work-comment-response.tsx
 #: app/routes/($lang)._main.posts.$post._index/components/work-comment.tsx
@@ -6830,6 +7320,11 @@ msgstr "無料で生成を始める"
 #: app/routes/($lang).generation_.studio/utils/studio-catalog.ts
 msgid "建築"
 msgstr "建築"
+
+#: app/lib/prompt-keyword-labels.ts
+msgctxt "prompt-keyword"
+msgid "姫"
+msgstr "姫"
 
 #: app/routes/($lang).settings.discord/components/discord-link-page.tsx
 msgid "Discord に反映しました"
@@ -6885,6 +7380,11 @@ msgstr "一覧で見る"
 msgid "人物をなじませる"
 msgstr "人物をなじませる"
 
+#: app/lib/server-error-messages.ts
+msgctxt "server-error"
+msgid "他ユーザの作品は編集できません"
+msgstr "他ユーザの作品は編集できません"
+
 #: app/components/gacha/gacha-prize-messages.ts
 msgctxt "gacha-prize"
 msgid "夜空の輪に灯る提灯と蛍"
@@ -6913,6 +7413,11 @@ msgstr "作品ページが開かれた回数です。一覧にサムネイルが
 #: app/routes/($lang)._main.plus._index/components/plus-form.tsx
 msgid "プランの更新のお支払いが完了していません"
 msgstr "プランの更新のお支払いが完了していません"
+
+#: app/lib/prompt-keyword-labels.ts
+msgctxt "prompt-keyword"
+msgid "ホラー"
+msgstr "ホラー"
 
 #: app/routes/($lang)._main.promotion._index/components/promotion-guide-page.tsx
 msgid "投稿画面の下の方にある「宣伝作品」で「宣伝作品に設定する」にチェック"
@@ -7160,6 +7665,11 @@ msgstr "見た作品のタグをこの端末の中だけに覚えて、ホーム
 msgid "ポーズ"
 msgstr "ポーズ"
 
+#: app/lib/server-error-messages.ts
+msgctxt "server-error"
+msgid "予約生成の削除に失敗しました。"
+msgstr "予約生成の削除に失敗しました。"
+
 #: app/routes/($lang).settings.muted.users/components/mute-setting.tsx
 msgid "ミュートは自分の画面だけで表示を減らす機能です。検索結果・タグ経由の作品一覧・コメント欄のスタンプやコメント・スタンプ広場などで相手を見えにくくできます。ブロックはそれに加えて、相互の交流自体を強く制限します。"
 msgstr "ミュートは自分の画面だけで表示を減らす機能です。検索結果・タグ経由の作品一覧・コメント欄のスタンプやコメント・スタンプ広場などで相手を見えにくくできます。ブロックはそれに加えて、相互の交流自体を強く制限します。"
@@ -7248,6 +7758,11 @@ msgstr "名前を入力してください"
 #: app/routes/($lang).events.$event._index/route.tsx
 msgid "Xで告知する"
 msgstr "Xで告知する"
+
+#: app/lib/server-error-messages.ts
+msgctxt "server-error"
+msgid "タグは40文字以下で入力してください"
+msgstr "タグは40文字以下で入力してください"
 
 #: app/routes/($lang)._main.models.train/components/lora-training-page.tsx
 msgid "登録中"
@@ -7378,6 +7893,16 @@ msgstr "非公開"
 msgid "Push通知を設定するにはログインしてください。"
 msgstr "Push通知を設定するにはログインしてください。"
 
+#: app/lib/server-error-messages.ts
+msgctxt "server-error"
+msgid "画像が選択されていません"
+msgstr "画像が選択されていません"
+
+#: app/lib/server-error-messages.ts
+msgctxt "server-error"
+msgid "利用規約に反する投稿があったため、お題の提案・作成はできません。"
+msgstr "利用規約に反する投稿があったため、お題の提案・作成はできません。"
+
 #: app/routes/($lang).settings._index/components/settings-navigation.tsx
 msgid "フォロー・ミュート"
 msgstr "フォロー・ミュート"
@@ -7429,6 +7954,11 @@ msgstr "AI で画像を生成する"
 #: app/routes/($lang)._main.new.image/components/post-form-item-generation-params.tsx
 msgid "Noise"
 msgstr "Noise"
+
+#: app/lib/prompt-keyword-labels.ts
+msgctxt "prompt-keyword"
+msgid "機械"
+msgstr "機械"
 
 #: app/routes/($lang).generation._index/components/prompt-view/generation-mobile-prompt-composer.tsx
 msgid "プロンプトを入力"
@@ -7565,6 +8095,11 @@ msgctxt "Basic Information"
 msgid "基本情報"
 msgstr "基本情報"
 
+#: app/lib/server-error-messages.ts
+msgctxt "server-error"
+msgid "画像URLが無効です"
+msgstr "画像URLが無効です"
+
 #: app/routes/($lang).settings.push-notification/route.tsx
 msgid "いいね（同じ時間に続いたときは10分に1回まで）"
 msgstr "いいね（同じ時間に続いたときは10分に1回まで）"
@@ -7626,6 +8161,11 @@ msgstr "You can configure your password settings"
 msgid "照れ"
 msgstr "照れ"
 
+#: app/lib/server-error-messages.ts
+msgctxt "server-error"
+msgid "追加先のフォルダが見つかりませんでした。"
+msgstr "追加先のフォルダが見つかりませんでした。"
+
 #: app/lib/generation-sampler.ts
 msgid "turbo・lightning 系のモデル向け"
 msgstr "turbo・lightning 系のモデル向け"
@@ -7642,6 +8182,11 @@ msgstr "イベント一覧"
 #: app/routes/($lang)._main.new.settings._index/components/new-user-settings-form.tsx
 msgid "全年齢の作品に加えて表示するもの"
 msgstr "全年齢の作品に加えて表示するもの"
+
+#: app/lib/server-error-messages.ts
+msgctxt "server-error"
+msgid "他のアクセス状態から下書きには変更できません。"
+msgstr "他のアクセス状態から下書きには変更できません。"
 
 #: app/routes/($lang).generation._index/components/task-view/generation-task-details-view.tsx
 msgid "（Escape）"
@@ -7679,6 +8224,16 @@ msgstr "違反の通報"
 #: app/components/model-library/model-library.tsx
 msgid "生成時間は 1 枚の目安です。待ち人数による待ち時間は別にかかります"
 msgstr "生成時間は 1 枚の目安です。待ち人数による待ち時間は別にかかります"
+
+#: app/lib/server-error-messages.ts
+msgctxt "server-error"
+msgid "メッセージが見つかりません"
+msgstr "メッセージが見つかりません"
+
+#: app/lib/server-error-messages.ts
+msgctxt "server-error"
+msgid "表情データの取得に失敗しました"
+msgstr "表情データの取得に失敗しました"
 
 #: app/routes/($lang)._main._index/components/user-navigation-menu-content.tsx
 msgid "ログアウト"
@@ -7991,6 +8546,11 @@ msgstr "料金プランの詳細はこちら"
 msgid "紐付け済み"
 msgstr "紐付け済み"
 
+#: app/lib/prompt-keyword-labels.ts
+msgctxt "prompt-keyword"
+msgid "エルフ"
+msgstr "エルフ"
+
 #: app/components/support-button.tsx
 msgid "自分のお気に入りのクリエイターを支援・応援でき、送ったコインに応じて推し pt が加算されます。"
 msgstr "自分のお気に入りのクリエイターを支援・応援でき、送ったコインに応じて推し pt が加算されます。"
@@ -8064,6 +8624,11 @@ msgstr "入賞 {count} 回以上"
 #: app/routes/($lang)._main.new.image/hooks/use-post-image-draft.ts
 msgid "前回の投稿入力を復元しました"
 msgstr "前回の投稿入力を復元しました"
+
+#: app/lib/server-error-messages.ts
+msgctxt "server-error"
+msgid "AI判定の再依頼は現在できません"
+msgstr "AI判定の再依頼は現在できません"
 
 #. placeholder {0}: rows.length
 #: app/routes/($lang)._main.plus._index/components/plus-comparison-table.tsx
@@ -8182,6 +8747,11 @@ msgstr "R18作品を見られるようにする（18歳以上）"
 #: app/routes/($lang).generation._index/components/generation-seo-section.tsx
 msgid "生成ボタンを押す"
 msgstr "生成ボタンを押す"
+
+#: app/lib/prompt-keyword-labels.ts
+msgctxt "prompt-keyword"
+msgid "踊り子"
+msgstr "踊り子"
 
 #: app/routes/($lang).events/components/user-event-editor-page.tsx
 msgid "公開状態"
@@ -8311,6 +8881,11 @@ msgstr "人気のタグから探す"
 msgid "分からないことは、サポートや Discord のお問い合わせでお気軽にどうぞ。"
 msgstr "分からないことは、サポートや Discord のお問い合わせでお気軽にどうぞ。"
 
+#: app/lib/prompt-keyword-labels.ts
+msgctxt "prompt-keyword"
+msgid "赤目"
+msgstr "赤目"
+
 #: app/routes/($lang)._main.help._index/components/help-sections.ts
 msgid "自分の絵からスタンプを作れる"
 msgstr "自分の絵からスタンプを作れる"
@@ -8318,6 +8893,11 @@ msgstr "自分の絵からスタンプを作れる"
 #: app/routes/($lang).generation._index/components/config-view/config-model-button.tsx
 msgid "モデルの詳細"
 msgstr "モデルの詳細"
+
+#: app/lib/server-error-messages.ts
+msgctxt "server-error"
+msgid "サークルの ID が見つかりませんでした。FANZA 同人のサークルの作品一覧（URL に article=maker/id= が入ったページ）の URL を入力してください。"
+msgstr "サークルの ID が見つかりませんでした。FANZA 同人のサークルの作品一覧（URL に article=maker/id= が入ったページ）の URL を入力してください。"
 
 #: app/components/genre-works/genre-works-config.ts
 msgid "剣と魔法の世界"
@@ -8467,6 +9047,11 @@ msgstr "前回のお問い合わせは解決済みです。新しく書くと新
 msgid "毎月自動で更新{usd}"
 msgstr "毎月自動で更新{usd}"
 
+#: app/lib/prompt-keyword-labels.ts
+msgctxt "prompt-keyword"
+msgid "キッチン"
+msgstr "キッチン"
+
 #: app/routes/($lang).generation._index/components/task-view/generation-task-list-actions.tsx
 msgid "（保存期限切れ{lockedCount}件はダウンロード・投稿できません）"
 msgstr "（保存期限切れ{lockedCount}件はダウンロード・投稿できません）"
@@ -8475,6 +9060,11 @@ msgstr "（保存期限切れ{lockedCount}件はダウンロード・投稿で�
 #: app/routes/($lang).requests.plans.$plan/route.tsx
 msgid "{0} 回まで"
 msgstr "{0} 回まで"
+
+#: app/lib/prompt-keyword-labels.ts
+msgctxt "prompt-keyword"
+msgid "和風"
+msgstr "和風"
 
 #: app/routes/($lang)._main.contributors/components/contributors-view.tsx
 msgid "Aipictors（β版）"
@@ -8565,6 +9155,11 @@ msgstr "微変更"
 msgid "状態が変わりました。画面を更新してください"
 msgstr "状態が変わりました。画面を更新してください"
 
+#: app/lib/server-error-messages.ts
+msgctxt "server-error"
+msgid "AI判定のリクエストに失敗しました"
+msgstr "AI判定のリクエストに失敗しました"
+
 #: app/routes/($lang)._main.posts.$post._index/components/work-generation-recipe-button.tsx
 msgid "3Dスタジオで作った作品は、ポーズやカメラなどのシーンごとスタジオで開きます。"
 msgstr "3Dスタジオで作った作品は、ポーズやカメラなどのシーンごとスタジオで開きます。"
@@ -8613,6 +9208,11 @@ msgstr "申し込むとコインを運営が預かり、お断り・期限切れ
 msgid "今日だけ +100枚"
 msgstr "今日だけ +100枚"
 
+#: app/lib/prompt-keyword-labels.ts
+msgctxt "prompt-keyword"
+msgid "麦わら帽子"
+msgstr "麦わら帽子"
+
 #: app/routes/($lang).generation._index/components/task-view/generation-image-download-button.tsx
 msgid "ダウンロードを開始しました"
 msgstr "ダウンロードを開始しました"
@@ -8632,6 +9232,11 @@ msgstr "AIイラスト投稿サイトAipictors {userName}のマイページ"
 #: app/routes/($lang)._main.guideline/components/guideline-article.tsx
 msgid "技術的な悪用"
 msgstr "技術的な悪用"
+
+#: app/lib/prompt-keyword-labels.ts
+msgctxt "prompt-keyword"
+msgid "犬"
+msgstr "犬"
 
 #: app/components/list-like-count-menu-item.tsx
 msgid "一覧のいいね数を表示する"
@@ -8688,6 +9293,11 @@ msgstr "投稿された作品（累計）"
 #: app/routes/($lang)._main.help._index/components/help-quick-facts.tsx
 msgid "プレミアムコインの購入"
 msgstr "プレミアムコインの購入"
+
+#: app/lib/server-error-messages.ts
+msgctxt "server-error"
+msgid "この Google Play の購入は別の Aipictors アカウントに紐付いているため、このアカウントには反映できません"
+msgstr "この Google Play の購入は別の Aipictors アカウントに紐付いているため、このアカウントには反映できません"
 
 #: app/routes/($lang).generation_.studio/components/studio-pose-library.tsx
 msgid "はじめの役（左側の名前）"
@@ -8838,6 +9448,11 @@ msgstr "生成画像"
 msgid "初月半額は、今プランに入っていない方の月払いが対象です（年払い・自動更新なしのパスは対象外）"
 msgstr "初月半額は、今プランに入っていない方の月払いが対象です（年払い・自動更新なしのパスは対象外）"
 
+#: app/lib/prompt-keyword-labels.ts
+msgctxt "prompt-keyword"
+msgid "ピンク髪"
+msgstr "ピンク髪"
+
 #: app/routes/($lang)._main._index/components/user-navigation-menu-content.tsx
 #: app/routes/($lang).settings._index/components/settings-navigation.tsx
 msgid "アカウント"
@@ -8957,6 +9572,11 @@ msgstr "ごはん中"
 msgid "生成画面に戻る"
 msgstr "生成画面に戻る"
 
+#: app/lib/server-error-messages.ts
+msgctxt "server-error"
+msgid "自身の作成したスタンプではありません"
+msgstr "自身の作成したスタンプではありません"
+
 #: app/routes/($lang).settings/utils/support-receive-status.ts
 msgid "推しを受け付けていません（だれもあなたを推せません）"
 msgstr "推しを受け付けていません（だれもあなたを推せません）"
@@ -9024,6 +9644,11 @@ msgstr "確定枠"
 msgctxt "meta"
 msgid "画像投稿"
 msgstr "画像投稿"
+
+#: app/lib/server-error-messages.ts
+msgctxt "server-error"
+msgid "画像生成中にエラーが発生しました"
+msgstr "画像生成中にエラーが発生しました"
 
 #: app/routes/($lang)._main.help._index/components/help-sections.ts
 msgid "たくさんの人に届きますように！"
@@ -9127,6 +9752,11 @@ msgstr "同時生成枚数の上限です。"
 #: app/routes/($lang)._main.help._index/components/help-sections.ts
 msgid "作品も見てもらいやすくなる♪"
 msgstr "作品も見てもらいやすくなる♪"
+
+#: app/lib/server-error-messages.ts
+msgctxt "server-error"
+msgid "無効な画像URLです"
+msgstr "無効な画像URLです"
 
 #: app/routes/($lang)._main.new.image/validations/post-image-form.ts
 msgid "サムネイル画像を設定してください"
@@ -9284,6 +9914,11 @@ msgstr "11月21日"
 #: app/routes/($lang).events.$event._index/components/event-work-list.tsx
 msgid "見たい順に作品を切り替え"
 msgstr "見たい順に作品を切り替え"
+
+#: app/lib/prompt-keyword-labels.ts
+msgctxt "prompt-keyword"
+msgid "お嬢様"
+msgstr "お嬢様"
 
 #: app/routes/($lang).events.ai-idol-project/route.tsx
 msgid "企画内容"
@@ -9535,6 +10170,11 @@ msgstr "表示できるお知らせはありません"
 msgid "あてはまるものを選んでください"
 msgstr "あてはまるものを選んでください"
 
+#: app/lib/server-error-messages.ts
+msgctxt "server-error"
+msgid "画像生成結果の保存に失敗しました"
+msgstr "画像生成結果の保存に失敗しました"
+
 #: app/routes/($lang)._main._index/components/home-works-users-recommended-section.tsx
 msgid "おすすめをもっと見る"
 msgstr "おすすめをもっと見る"
@@ -9705,6 +10345,11 @@ msgctxt "Promoted"
 msgid "宣伝作品"
 msgstr "宣伝作品"
 
+#: app/lib/server-error-messages.ts
+msgctxt "server-error"
+msgid "画像のアップロードに失敗しました"
+msgstr "画像のアップロードに失敗しました"
+
 #: app/components/pictor-run/pictor-run-overlay.tsx
 msgid "あいさつ"
 msgstr "あいさつ"
@@ -9712,6 +10357,11 @@ msgstr "あいさつ"
 #: app/routes/($lang)._main.models.train/components/lora-training-page.tsx
 msgid "服装を覚えさせます。同じ服をいろいろな角度・ポーズで描いた画像をそろえてください"
 msgstr "服装を覚えさせます。同じ服をいろいろな角度・ポーズで描いた画像をそろえてください"
+
+#: app/lib/server-error-messages.ts
+msgctxt "server-error"
+msgid "お気に入り登録数が上限に達しています"
+msgstr "お気に入り登録数が上限に達しています"
 
 #: app/routes/($lang).settings.account.withdrawal/components/withdraw-account-form.tsx
 msgid "同じSNS連携を使って再登録する場合は、新しいアカウントとして作成されます。"
@@ -9785,6 +10435,11 @@ msgstr "髪の長さ"
 #: app/routes/($lang).my._index/components/my-home-contents.tsx
 msgid "イベントを作成"
 msgstr "イベントを作成"
+
+#: app/lib/prompt-keyword-labels.ts
+msgctxt "prompt-keyword"
+msgid "春"
+msgstr "春"
 
 #: app/routes/($lang)._main.users.$user.supports/route.tsx
 msgid "フリーコイン 1pt / プレミアムコイン 10pt で換算した累計ランキングです。"
@@ -9887,6 +10542,11 @@ msgctxt "gacha-prize"
 msgid "ほそ線リング"
 msgstr "ほそ線リング"
 
+#: app/lib/prompt-keyword-labels.ts
+msgctxt "prompt-keyword"
+msgid "星"
+msgstr "星"
+
 #: app/routes/($lang)._main.users.$user._index/components/user-mute-button.tsx
 msgid "ユーザーをミュートしました"
 msgstr "ユーザーをミュートしました"
@@ -9911,6 +10571,11 @@ msgstr "一括解除"
 msgctxt "gacha-prize"
 msgid "虹のしずく"
 msgstr "虹のしずく"
+
+#: app/lib/server-error-messages.ts
+msgctxt "server-error"
+msgid "ベース画像が設定されていません"
+msgstr "ベース画像が設定されていません"
 
 #: app/lib/legal-pages.ts
 msgid "R-18・R-18G は 18 歳以上の方だけが閲覧・投稿・生成できます。年齢区分は内容に合わせて必ず設定し、迷ったら厳しいほうを選びます。"
@@ -9983,6 +10648,11 @@ msgstr "プロフィール画像"
 msgid "毎日0時（日本時間）にフリーコインが届き、生成するとその分だけ使われます。使い切れなかったフリーコインはその日のうちに失効します。"
 msgstr "毎日0時（日本時間）にフリーコインが届き、生成するとその分だけ使われます。使い切れなかったフリーコインはその日のうちに失効します。"
 
+#: app/lib/prompt-keyword-labels.ts
+msgctxt "prompt-keyword"
+msgid "お風呂"
+msgstr "お風呂"
+
 #: app/routes/($lang)._main.new.profile._index/components/new-profile-editor-form.tsx
 #: app/routes/($lang).settings.profile/components/setting-profile-form.tsx
 msgid "Webサイト"
@@ -10039,6 +10709,11 @@ msgstr "前のスタンプも設定で使えるよ"
 msgctxt "Standard"
 msgid "スタンダードプラン"
 msgstr "スタンダードプラン"
+
+#: app/lib/server-error-messages.ts
+msgctxt "server-error"
+msgid "スタンプの更新に失敗しました。"
+msgstr "スタンプの更新に失敗しました。"
 
 #: app/routes/($lang)._main.generation.studio.scenes._index/components/studio-scenes-page.tsx
 msgid "全年齢・R15"
@@ -10200,6 +10875,11 @@ msgctxt "Prompts"
 msgid "呪文まとめ"
 msgstr "呪文まとめ"
 
+#: app/lib/server-error-messages.ts
+msgctxt "server-error"
+msgid "スタンプの追加に失敗しました。"
+msgstr "スタンプの追加に失敗しました。"
+
 #: app/components/pictor-run/pictor-run-lobby.ts
 msgid "またね"
 msgstr "またね"
@@ -10231,6 +10911,11 @@ msgstr "作成ツールや手元の画像からスタンプを作って、みん
 msgid "画像をアップロードするか、自分の作品を選んで提案します。1つの募集に1人3件まで。提案にはいいね・コメントができます。"
 msgstr "画像をアップロードするか、自分の作品を選んで提案します。1つの募集に1人3件まで。提案にはいいね・コメントができます。"
 
+#: app/lib/server-error-messages.ts
+msgctxt "server-error"
+msgid "いいねしていません。"
+msgstr "いいねしていません。"
+
 #: app/lib/requests-api.ts
 msgid "期限を過ぎています"
 msgstr "期限を過ぎています"
@@ -10261,6 +10946,11 @@ msgstr "今回の決済額は {0}円 です（{currentPassName}の残りの日�
 #: app/routes/($lang).settings.points/utils/coin-ledger.ts
 msgid "コインを受け取り"
 msgstr "コインを受け取り"
+
+#: app/lib/prompt-keyword-labels.ts
+msgctxt "prompt-keyword"
+msgid "【東方】レミリア・スカーレット"
+msgstr "【東方】レミリア・スカーレット"
 
 #: app/routes/($lang)._main.plus._index/components/plus-persona-benefits.tsx
 msgid "スタンダード以上は混んでいても最優先で生成・高速モード・予約生成"
@@ -10524,6 +11214,11 @@ msgctxt "meta"
 msgid "フォロワー"
 msgstr "フォロワー"
 
+#: app/lib/server-error-messages.ts
+msgctxt "server-error"
+msgid "保護済み履歴の設定可能数の上限に達しています。"
+msgstr "保護済み履歴の設定可能数の上限に達しています。"
+
 #: app/routes/($lang)._main.search/components/search-users-panel.tsx
 msgid "投稿数: 指定なし"
 msgstr "投稿数: 指定なし"
@@ -10539,6 +11234,16 @@ msgstr "推し（応援）"
 #: app/routes/($lang).requests.open._index/route.tsx
 msgid "みんなに募集しよう"
 msgstr "みんなに募集しよう"
+
+#: app/lib/server-error-messages.ts
+msgctxt "server-error"
+msgid "備考は500文字以下で入力してください"
+msgstr "備考は500文字以下で入力してください"
+
+#: app/lib/prompt-keyword-labels.ts
+msgctxt "prompt-keyword"
+msgid "妊婦"
+msgstr "妊婦"
 
 #: app/routes/($lang).settings.followed.tags/components/followed-tag-editor.tsx
 msgid "登録済みのタグです"
@@ -10647,6 +11352,11 @@ msgstr "キャラクターを覚えさせます。同じキャラをいろいろ
 #: app/routes/($lang).generation._index/components/generation-recipe-button.tsx
 msgid "コピーできませんでした"
 msgstr "コピーできませんでした"
+
+#: app/lib/server-error-messages.ts
+msgctxt "server-error"
+msgid "適用中のユーザーイベントタグ同士で対象年齢種別の共通設定がありません。イベントタグを見直してください。"
+msgstr "適用中のユーザーイベントタグ同士で対象年齢種別の共通設定がありません。イベントタグを見直してください。"
 
 #: app/routes/($lang).settings.discord/components/discord-link-page.tsx
 msgid "連携を始めたときと別の Aipictors アカウントでログインしています。同じアカウントでやり直してください"
@@ -10766,6 +11476,11 @@ msgstr "回"
 msgid "スタンプを使う"
 msgstr "スタンプを使う"
 
+#: app/lib/prompt-keyword-labels.ts
+msgctxt "prompt-keyword"
+msgid "花"
+msgstr "花"
+
 #: app/routes/($lang).requests.open.$id/route.tsx
 msgid "募集の一覧へ"
 msgstr "募集の一覧へ"
@@ -10834,6 +11549,11 @@ msgstr "完成した作品を、透かしを入れてクリエイターの実績
 #: app/components/genre-works/genre-works-config.ts
 msgid "肌や布、金属の質感を描き込みつつ、顔立ちはアニメに寄せた作品が多く、ファンタジーや和装のテーマとよく合います。"
 msgstr "肌や布、金属の質感を描き込みつつ、顔立ちはアニメに寄せた作品が多く、ファンタジーや和装のテーマとよく合います。"
+
+#: app/lib/prompt-keyword-labels.ts
+msgctxt "prompt-keyword"
+msgid "街"
+msgstr "街"
 
 #: app/routes/($lang)._main.posts.$post._index/components/work-article-badges.tsx
 #: app/routes/($lang)._main.posts.$post.draft/components/draft-work-article.tsx
@@ -10918,6 +11638,11 @@ msgstr "申し込み {0}"
 msgid "10件"
 msgstr "10件"
 
+#: app/lib/prompt-keyword-labels.ts
+msgctxt "prompt-keyword"
+msgid "ロゴやテキストを取り除く"
+msgstr "ロゴやテキストを取り除く"
+
 #: app/components/work/work-comment-section-final.tsx
 #: app/routes/($lang)._main._index/components/home-works-filter-panel.tsx
 #: app/routes/($lang)._main.notifications/components/notification-list-contents.tsx
@@ -10986,6 +11711,11 @@ msgstr "投稿した時期が古い記事は、今の機能と違うこともあ
 msgid "リクエスト{title}は納期を過ぎたため自動でキャンセルされました"
 msgstr "リクエスト{title}は納期を過ぎたため自動でキャンセルされました"
 
+#: app/lib/server-error-messages.ts
+msgctxt "server-error"
+msgid "FANZA のサークルは、FANZA（dmm.co.jp）のサークルのページの URL で入力してください。"
+msgstr "FANZA のサークルは、FANZA（dmm.co.jp）のサークルのページの URL で入力してください。"
+
 #: app/routes/($lang).generation_.studio/components/studio-page.tsx
 msgid "生成の準備ができませんでした。もう一度お試しください。"
 msgstr "生成の準備ができませんでした。もう一度お試しください。"
@@ -11031,6 +11761,11 @@ msgstr "動画生成は準備中です"
 #: app/lib/achievements/achievement-ui.ts
 msgid "シリーズを作る"
 msgstr "シリーズを作る"
+
+#: app/lib/server-error-messages.ts
+msgctxt "server-error"
+msgid "自分のシリーズにはいいねできません。"
+msgstr "自分のシリーズにはいいねできません。"
 
 #: app/routes/($lang).generation_.studio/components/studio-camera-controls.tsx
 msgid "左に回る"
@@ -11192,6 +11927,11 @@ msgstr ".safetensors ファイルか Civitai のモデルページの URL をこ
 msgid "「{tagLabel}」のR18 AIイラストについて"
 msgstr "「{tagLabel}」のR18 AIイラストについて"
 
+#: app/lib/server-error-messages.ts
+msgctxt "server-error"
+msgid "タグのミュートに失敗しました。"
+msgstr "タグのミュートに失敗しました。"
+
 #: app/routes/($lang).generation_.studio/components/studio-person-panel.tsx
 msgid "手首・足首・親指の向きなど（数値）"
 msgstr "手首・足首・親指の向きなど（数値）"
@@ -11220,6 +11960,11 @@ msgstr "生成例{0}"
 #: app/routes/($lang).generation_.studio/components/studio-layer-detail.tsx
 msgid "生成に使用（照明のプロンプトを足す）"
 msgstr "生成に使用（照明のプロンプトを足す）"
+
+#: app/lib/server-error-messages.ts
+msgctxt "server-error"
+msgid "規約違反により投稿が禁止されています"
+msgstr "規約違反により投稿が禁止されています"
 
 #: app/routes/($lang)._main.new.settings._index/components/new-user-settings-form.tsx
 msgid "表示する作品を選びましょう"
@@ -11281,6 +12026,11 @@ msgstr "3. バレンタインにまつわるメッセージやファンアート
 msgid "区切り線"
 msgstr "区切り線"
 
+#: app/lib/prompt-keyword-labels.ts
+msgctxt "prompt-keyword"
+msgid "緑髪"
+msgstr "緑髪"
+
 #: app/routes/($lang).my._index/components/albums-list.tsx
 msgid "シリーズだけを削除します。中の作品は消えません。"
 msgstr "シリーズだけを削除します。中の作品は消えません。"
@@ -11300,6 +12050,11 @@ msgstr "この回答で解決しましたか？"
 #: app/routes/($lang)._main.plus._index/components/plus-coin-uses.tsx
 msgid "プロフィールの「推す」や作品ページの「作者を推す」から、クリエイターをコインで応援。フリーコインもプレミアムコインも使え、推しランキングにも載ります（推しはユーザーへの推しだけで、作品への推しは終了しました）。"
 msgstr "プロフィールの「推す」や作品ページの「作者を推す」から、クリエイターをコインで応援。フリーコインもプレミアムコインも使え、推しランキングにも載ります（推しはユーザーへの推しだけで、作品への推しは終了しました）。"
+
+#: app/lib/server-error-messages.ts
+msgctxt "server-error"
+msgid "広告は月40件までです"
+msgstr "広告は月40件までです"
 
 #: app/components/model-library/model-library-items.tsx
 #: app/routes/($lang)._main.$user.albums.$album._index/components/album-article-header.tsx
@@ -11624,6 +12379,11 @@ msgstr "細い金の輪に、小さな星がひとつ"
 msgid "プロンプトを復元しました。"
 msgstr "プロンプトを復元しました。"
 
+#: app/lib/server-error-messages.ts
+msgctxt "server-error"
+msgid "この作品はすでにAI判定済みです"
+msgstr "この作品はすでにAI判定済みです"
+
 #: app/routes/($lang)._main.gacha.rates/route.tsx
 msgid "1 回引くごとに交換 pt が 1 たまります（10 連は 10、フリーコインで引いても 1）。{GACHA_EXCHANGE_POINTS} pt で、ラインナップの中からまだ持っていない景品を 1 つ選んでもらえます（UR も選べます。UUR は選べません）。UR が出ても pt は減りません。"
 msgstr "1 回引くごとに交換 pt が 1 たまります（10 連は 10、フリーコインで引いても 1）。{GACHA_EXCHANGE_POINTS} pt で、ラインナップの中からまだ持っていない景品を 1 つ選んでもらえます（UR も選べます。UUR は選べません）。UR が出ても pt は減りません。"
@@ -11652,6 +12412,11 @@ msgstr "通常生成（予約）"
 #: app/routes/($lang)._main.plus._index/components/plus-hero.tsx
 msgid "プランを選ぶ（初月¥{0}〜）"
 msgstr "プランを選ぶ（初月¥{0}〜）"
+
+#: app/lib/server-error-messages.ts
+msgctxt "server-error"
+msgid "ステータスの期限は31日先までの時刻にしてください"
+msgstr "ステータスの期限は31日先までの時刻にしてください"
 
 #: app/routes/($lang)._main.users.$user.models/route.tsx
 msgid "公開しているモデルはまだありません"
@@ -11698,6 +12463,11 @@ msgstr "まずは無料で生成してみる"
 msgid "いま反応が集まっている作品"
 msgstr "いま反応が集まっている作品"
 
+#: app/lib/server-error-messages.ts
+msgctxt "server-error"
+msgid "既に異議申し立てを送信しています。"
+msgstr "既に異議申し立てを送信しています。"
+
 #: app/routes/($lang)._main.new.image/components/post-image-form-uploader.tsx
 msgid "動画を優先して選択しました。画像は解除されます"
 msgstr "動画を優先して選択しました。画像は解除されます"
@@ -11739,6 +12509,11 @@ msgstr "描画（2D）"
 #: app/routes/($lang).generation_.studio/components/studio-shared-browser.tsx
 msgid "キーワード・タグで探す"
 msgstr "キーワード・タグで探す"
+
+#: app/lib/prompt-keyword-labels.ts
+msgctxt "prompt-keyword"
+msgid "オリジナルキャラ"
+msgstr "オリジナルキャラ"
 
 #: app/routes/($lang).generation._index/components/photo-composite/photo-placement-editor.tsx
 msgid "キャラの大きさ"
@@ -11982,6 +12757,11 @@ msgstr "設定を検索（例: パスワード、通知、R18）"
 msgid "プレミアムコインで払う"
 msgstr "プレミアムコインで払う"
 
+#: app/lib/prompt-keyword-labels.ts
+msgctxt "prompt-keyword"
+msgid "テイスト・構図"
+msgstr "テイスト・構図"
+
 #: app/routes/($lang).generation_.studio/utils/studio-catalog.ts
 msgid "箱"
 msgstr "箱"
@@ -12096,6 +12876,16 @@ msgctxt "gacha-prize"
 msgid "白い細い二重線と、ゆっくりめぐる小さな粒"
 msgstr "白い細い二重線と、ゆっくりめぐる小さな粒"
 
+#: app/lib/prompt-keyword-labels.ts
+msgctxt "prompt-keyword"
+msgid "長袖"
+msgstr "長袖"
+
+#: app/lib/prompt-keyword-labels.ts
+msgctxt "prompt-keyword"
+msgid "アイドル"
+msgstr "アイドル"
+
 #: app/routes/($lang)._main.invite/components/invite-reward-steps.tsx
 msgid "友だちがはじめてプランに加入"
 msgstr "友だちがはじめてプランに加入"
@@ -12152,6 +12942,16 @@ msgstr "今日はじめての公開投稿で、フリーコイン{coins}枚が�
 msgid "登録したら、あなたも友だちを招待できます"
 msgstr "登録したら、あなたも友だちを招待できます"
 
+#: app/lib/server-error-messages.ts
+msgctxt "server-error"
+msgid "ウェブ版（クレジットカード等）で加入中のプランがあるため、Google Play のプランを反映できませんでした。ウェブ版の［Aipictors+］ページでプランを解約してから、アプリで［購入を復元］してください。"
+msgstr "ウェブ版（クレジットカード等）で加入中のプランがあるため、Google Play のプランを反映できませんでした。ウェブ版の［Aipictors+］ページでプランを解約してから、アプリで［購入を復元］してください。"
+
+#: app/lib/server-error-messages.ts
+msgctxt "server-error"
+msgid "削除先のフォルダが見つかりませんでした。"
+msgstr "削除先のフォルダが見つかりませんでした。"
+
 #: app/routes/($lang).generation._index/components/generation-seo-section.tsx
 msgid "はい。ログインすると毎日100フリーコインが届き、1日10枚まで無料で生成できます（1回1枚）。もっと作りたいときは月額480円からのプランで、1回4枚・1日最大200枚まで生成できます。"
 msgstr "はい。ログインすると毎日100フリーコインが届き、1日10枚まで無料で生成できます（1回1枚）。もっと作りたいときは月額480円からのプランで、1回4枚・1日最大200枚まで生成できます。"
@@ -12159,6 +12959,11 @@ msgstr "はい。ログインすると毎日100フリーコインが届き、1�
 #: app/routes/($lang)._main.posts.$post.image.edit._index/route.tsx
 msgid "ダッシュボードへ"
 msgstr "ダッシュボードへ"
+
+#: app/lib/server-error-messages.ts
+msgctxt "server-error"
+msgid "シリーズの並び替え対象が不正です。"
+msgstr "シリーズの並び替え対象が不正です。"
 
 #: app/routes/($lang).generation._index/hooks/use-generation-coin-summary.ts
 msgid "本日の付与コインとして{grantedCoins}コインが付与されました。本日24:00まで有効です。"
@@ -12187,6 +12992,11 @@ msgstr "絵柄のベースになるモデル本体（最大 7.5GB、サブスク
 #: app/routes/($lang).requests.plans.$plan/route.tsx
 msgid "有料リクエスト規約"
 msgstr "有料リクエスト規約"
+
+#: app/lib/server-error-messages.ts
+msgctxt "server-error"
+msgid "参加方法は1000文字以下で入力してください"
+msgstr "参加方法は1000文字以下で入力してください"
 
 #: app/routes/($lang).requests.$request/route.tsx
 msgid "直してほしいところを具体的に"
@@ -12261,9 +13071,19 @@ msgstr "タグを付けると見つけてもらいやすいよ"
 msgid "お守りを持っている"
 msgstr "お守りを持っている"
 
+#: app/lib/server-error-messages.ts
+msgctxt "server-error"
+msgid "表情が見つかりません"
+msgstr "表情が見つかりません"
+
 #: app/routes/($lang).settings.profile/components/setting-profile-form.tsx
 msgid " の特典です。"
 msgstr " の特典です。"
+
+#: app/lib/server-error-messages.ts
+msgctxt "server-error"
+msgid "エラーが発生しました。時間をおいてもう一度お試しください。"
+msgstr "エラーが発生しました。時間をおいてもう一度お試しください。"
 
 #: app/routes/($lang).generation_.studio/components/studio-page.tsx
 msgid "構成で使われたモデルは、いまは生成に使えません"
@@ -12423,6 +13243,11 @@ msgstr "人物のモデル"
 #: app/components/user/follow-relation-view.tsx
 msgid "フォローされたのが古い順"
 msgstr "フォローされたのが古い順"
+
+#: app/lib/server-error-messages.ts
+msgctxt "server-error"
+msgid "この作品は自動判定で変更されていません"
+msgstr "この作品は自動判定で変更されていません"
 
 #: app/components/genre-works/genre-works-config.ts
 msgid "3D・実写風のAI画像"
@@ -12659,6 +13484,11 @@ msgstr "無効"
 msgid "ほかの LoRA を探す"
 msgstr "ほかの LoRA を探す"
 
+#: app/lib/server-error-messages.ts
+msgctxt "server-error"
+msgid "開催日時の設定が正しくありません"
+msgstr "開催日時の設定が正しくありません"
+
 #: app/routes/($lang).requests.open.$id/route.tsx
 msgid "募集を取り下げました。報酬は全額戻りました"
 msgstr "募集を取り下げました。報酬は全額戻りました"
@@ -12762,6 +13592,11 @@ msgstr "名前の横にバッジ"
 #: app/routes/($lang).settings.creator-rewards/components/creator-rewards-page.tsx
 msgid "登録が済んでいます"
 msgstr "登録が済んでいます"
+
+#: app/lib/prompt-keyword-labels.ts
+msgctxt "prompt-keyword"
+msgid "植物"
+msgstr "植物"
 
 #: app/routes/($lang).generation_.studio/components/studio-fidelity-chips.tsx
 #: app/routes/($lang).generation._index/components/config-view/generation-config-noise.tsx
@@ -12925,6 +13760,11 @@ msgstr "AIイラスト"
 msgid "どのくらい参考画像を反映するかです。"
 msgstr "どのくらい参考画像を反映するかです。"
 
+#: app/lib/server-error-messages.ts
+msgctxt "server-error"
+msgid "リンク名は3文字以上で入力してください"
+msgstr "リンク名は3文字以上で入力してください"
+
 #. placeholder {0}: item.rank
 #. placeholder {1}: item.user.name
 #: app/components/pictor-run/pictor-run-ranking.tsx
@@ -12953,6 +13793,11 @@ msgstr "リアクションできませんでした"
 #: app/routes/($lang).settings.notification/route.tsx
 msgid "通知・いいね"
 msgstr "通知・いいね"
+
+#: app/lib/prompt-keyword-labels.ts
+msgctxt "prompt-keyword"
+msgid "バレンタインデー"
+msgstr "バレンタインデー"
 
 #: app/routes/($lang).generation._index/components/submission-view/generation-plan-upgrade-dialog.tsx
 msgid "プランを変更 →"
@@ -13127,6 +13972,11 @@ msgstr "文字と表示"
 msgid "画像をコピーしました"
 msgstr "画像をコピーしました"
 
+#: app/lib/server-error-messages.ts
+msgctxt "server-error"
+msgid "対象コメントが見つかりません。"
+msgstr "対象コメントが見つかりません。"
+
 #: app/routes/($lang)._main.help._index/components/help-quick-facts.tsx
 msgid "コインの期限と使われる順"
 msgstr "コインの期限と使われる順"
@@ -13143,6 +13993,11 @@ msgstr "背景"
 #: app/routes/($lang)._main.themes._index/components/theme-proposal-cta.tsx
 msgid "あなたのアイデアがお題になるかも"
 msgstr "あなたのアイデアがお題になるかも"
+
+#: app/lib/server-error-messages.ts
+msgctxt "server-error"
+msgid "モデル名を入力してください"
+msgstr "モデル名を入力してください"
 
 #: app/routes/($lang).requests.my-plans/route.tsx
 msgid "受付停止"
@@ -13274,6 +14129,11 @@ msgstr "Camera Raw フィルター"
 msgid "設定できませんでした。時間をおいてもう一度お試しください。"
 msgstr "設定できませんでした。時間をおいてもう一度お試しください。"
 
+#: app/lib/prompt-keyword-labels.ts
+msgctxt "prompt-keyword"
+msgid "ポニーテール"
+msgstr "ポニーテール"
+
 #: app/routes/($lang)._main.models.train/components/lora-training-page.tsx
 msgid "上のルールと利用規約に同意します"
 msgstr "上のルールと利用規約に同意します"
@@ -13281,6 +14141,11 @@ msgstr "上のルールと利用規約に同意します"
 #: app/routes/($lang)._main.pictor-chan.run._index/components/pictor-run-landing.tsx
 msgid "遠くまで走る"
 msgstr "遠くまで走る"
+
+#: app/lib/prompt-keyword-labels.ts
+msgctxt "prompt-keyword"
+msgid "二人"
+msgstr "二人"
 
 #: app/routes/($lang).generation._index/components/config-view/generation-config-noise.tsx
 msgid "夜や水辺の、透明感のある青に"
@@ -13294,6 +14159,11 @@ msgstr "自分のモデルや LoRA を登録すると、生成で使えるよう
 msgctxt "meta"
 msgid "Aipictors の有料リクエスト（プラン）の規約・禁止事項・トラブルのときの扱い"
 msgstr "Aipictors の有料リクエスト（プラン）の規約・禁止事項・トラブルのときの扱い"
+
+#: app/lib/prompt-keyword-labels.ts
+msgctxt "prompt-keyword"
+msgid "茶髪"
+msgstr "茶髪"
 
 #: app/components/pictor-run/pictor-run-stages.ts
 msgid "星の世界"
@@ -13439,6 +14309,11 @@ msgstr "AI評価を作成できませんでした（作品ページでやり直�
 #: app/routes/($lang)._main.help._index/components/help-sections.ts
 msgid "毎月 10 日・25 日締め・3,000 円から振込{usd3000}"
 msgstr "毎月 10 日・25 日締め・3,000 円から振込{usd3000}"
+
+#: app/lib/prompt-keyword-labels.ts
+msgctxt "prompt-keyword"
+msgid "バイク"
+msgstr "バイク"
 
 #: app/routes/($lang)._main.help._index/components/help-sections.ts
 msgid "生成した画像はいつまで残りますか？"
@@ -13707,6 +14582,11 @@ msgctxt "meta"
 msgid "Aipictorsのよくある質問。生成の失敗とコイン、プランの解約・二重請求、コインの期限と使われる順、閲覧数の数え方、年齢区分、推し、ログイン、通報など。プラン・コイン・上限の早見表つき。"
 msgstr "Aipictorsのよくある質問。生成の失敗とコイン、プランの解約・二重請求、コインの期限と使われる順、閲覧数の数え方、年齢区分、推し、ログイン、通報など。プラン・コイン・上限の早見表つき。"
 
+#: app/lib/server-error-messages.ts
+msgctxt "server-error"
+msgid "退会処理に失敗しました。"
+msgstr "退会処理に失敗しました。"
+
 #: app/routes/($lang)._main.help._index/components/help-sections.ts
 msgid "投稿画面の「宣伝作品」の欄で、ホームでの見え方をプレビューできます。"
 msgstr "投稿画面の「宣伝作品」の欄で、ホームでの見え方をプレビューできます。"
@@ -13733,6 +14613,11 @@ msgstr "{0} 作品"
 msgctxt "meta"
 msgid "Aipictorsの作品ページ"
 msgstr "Aipictorsの作品ページ"
+
+#: app/lib/server-error-messages.ts
+msgctxt "server-error"
+msgid "ユーザーが見つかりませんでした。"
+msgstr "ユーザーが見つかりませんでした。"
 
 #: app/routes/($lang)._main.achievements._index/components/achievements-page.tsx
 msgid "プランに加入している間は、達成でもらえるフリーコインがすべて2倍になります"
@@ -13904,6 +14789,11 @@ msgstr "画像をダウンロード"
 msgid "学習のルール"
 msgstr "学習のルール"
 
+#: app/lib/prompt-keyword-labels.ts
+msgctxt "prompt-keyword"
+msgid "絶対領域"
+msgstr "絶対領域"
+
 #: app/routes/($lang)._main._index/components/follow-user-feed-contents.tsx
 msgid "ログインするとフォローできます"
 msgstr "ログインするとフォローできます"
@@ -13986,6 +14876,11 @@ msgstr "指定しない"
 #~ msgid "隠し付き：最初は伏せて表示され、押すと見えます"
 #~ msgstr "隠し付き：最初は伏せて表示され、押すと見えます"
 
+#: app/lib/prompt-keyword-labels.ts
+msgctxt "prompt-keyword"
+msgid "路地"
+msgstr "路地"
+
 #: app/routes/($lang)._main.tags._index/components/tag-action-other.tsx
 #: app/routes/($lang).my._index/components/my-collected-works.tsx
 #: app/routes/($lang).my._index/components/my-collection-card.tsx
@@ -13997,6 +14892,11 @@ msgstr "その他の操作"
 #: app/routes/($lang).generation_.studio/components/studio-body-map.tsx
 msgid "部位を選んでください"
 msgstr "部位を選んでください"
+
+#: app/lib/server-error-messages.ts
+msgctxt "server-error"
+msgid "タグが最大個数に達しています"
+msgstr "タグが最大個数に達しています"
 
 #: app/routes/($lang)._main.plus._index/components/trial-status-banner.tsx
 #: app/routes/($lang)._main.plus.success/route.tsx
@@ -14067,6 +14967,11 @@ msgstr "作品に戻る"
 msgid "企画・コンテスト一覧"
 msgstr "企画・コンテスト一覧"
 
+#: app/lib/server-error-messages.ts
+msgctxt "server-error"
+msgid "Google Play の購入情報を確認できませんでした（サーバーの設定またはGoogle側の問題です）。しばらくしてからアプリを開き直すか、［購入を復元］してください。反映できないままの購入は Google Play から自動で返金されます。"
+msgstr "Google Play の購入情報を確認できませんでした（サーバーの設定またはGoogle側の問題です）。しばらくしてからアプリを開き直すか、［購入を復元］してください。反映できないままの購入は Google Play から自動で返金されます。"
+
 #: app/components/gacha/gacha-prize-messages.ts
 msgctxt "gacha-prize"
 msgid "クレヨンの輪"
@@ -14088,6 +14993,11 @@ msgstr "準備中です"
 msgid "プレビュー"
 msgstr "プレビュー"
 
+#: app/lib/server-error-messages.ts
+msgctxt "server-error"
+msgid "Google アカウントが連携されていません。"
+msgstr "Google アカウントが連携されていません。"
+
 #: app/routes/($lang)._main.plus._index/components/plus-hero.tsx
 msgid "毎日のコインで推し・ガチャ"
 msgstr "毎日のコインで推し・ガチャ"
@@ -14095,6 +15005,11 @@ msgstr "毎日のコインで推し・ガチャ"
 #: app/routes/($lang)._main.help._index/components/help-sections.ts
 msgid "コインで推そう"
 msgstr "コインで推そう"
+
+#: app/lib/prompt-keyword-labels.ts
+msgctxt "prompt-keyword"
+msgid "メカ"
+msgstr "メカ"
 
 #: app/components/pictor-run/pictor-run-overlay.tsx
 #: app/routes/($lang)._main.posts.$post._index/components/work-video-view.tsx
@@ -14253,6 +15168,11 @@ msgctxt "gacha-prize"
 msgid "金の天球儀"
 msgstr "金の天球儀"
 
+#: app/lib/server-error-messages.ts
+msgctxt "server-error"
+msgid "対象ユーザIDを指定してください。"
+msgstr "対象ユーザIDを指定してください。"
+
 #. placeholder {0}: props.coinCost
 #. placeholder {1}: props.premiumBalance
 #: app/routes/($lang).generation._index/components/submission-view/generation-gemini-limit-dialog.tsx
@@ -14267,6 +15187,11 @@ msgstr "募集中"
 #: app/routes/($lang).events/components/user-event-editor-page.tsx
 msgid "文面を自動生成"
 msgstr "文面を自動生成"
+
+#: app/lib/server-error-messages.ts
+msgctxt "server-error"
+msgid "自身の作品以外は削除できません。"
+msgstr "自身の作品以外は削除できません。"
 
 #: app/routes/($lang).requests.new/route.tsx
 msgid "コインを購入して続ける"
@@ -14304,6 +15229,11 @@ msgstr "You can check your notification history"
 #: app/routes/($lang)._main.search/components/search-box.tsx
 msgid "タグ・キーワード・ユーザーを検索"
 msgstr "タグ・キーワード・ユーザーを検索"
+
+#: app/lib/server-error-messages.ts
+msgctxt "server-error"
+msgid "サブスクリプションユーザの場合、i2iを利用可能です。"
+msgstr "サブスクリプションユーザの場合、i2iを利用可能です。"
 
 #: app/routes/($lang)._main.tags.$tag._index/components/tag-page-view.tsx
 msgid "いま人気の作品は「{topWorkTitle}」などです。"
@@ -14351,6 +15281,11 @@ msgctxt "Generate"
 msgid "画像生成"
 msgstr "画像生成"
 
+#: app/lib/prompt-keyword-labels.ts
+msgctxt "prompt-keyword"
+msgid "【東方】十六夜咲夜"
+msgstr "【東方】十六夜咲夜"
+
 #: app/routes/($lang).generation_.studio/components/studio-scene-menu.tsx
 msgid "新しいシーン"
 msgstr "新しいシーン"
@@ -14362,6 +15297,11 @@ msgstr "合成：人形を人物に描き直します"
 #: app/routes/($lang)._main.help._index/components/help-sections.ts
 msgid "コメントやスタンプで感想を送る"
 msgstr "コメントやスタンプで感想を送る"
+
+#: app/lib/prompt-keyword-labels.ts
+msgctxt "prompt-keyword"
+msgid "競泳水着"
+msgstr "競泳水着"
 
 #: app/routes/($lang)._main.stickers.$sticker/components/sticker-article.tsx
 msgid "マイスタンプに追加しました"
@@ -14466,6 +15406,11 @@ msgstr "少し混み合っています。自動で読み込み直しています
 #: app/utils/leave-survey.ts
 msgid "特定の機能がうまく動かない"
 msgstr "特定の機能がうまく動かない"
+
+#: app/lib/server-error-messages.ts
+msgctxt "server-error"
+msgid "ブロック中のユーザーはフォローできません。"
+msgstr "ブロック中のユーザーはフォローできません。"
 
 #: app/routes/($lang).settings.profile/components/avatar-frame-studio.tsx
 #: app/routes/($lang).settings.profile/components/header-frame-setting.tsx
@@ -14637,6 +15582,11 @@ msgstr "あれば自由に書いてください"
 msgid "最近投稿した順"
 msgstr "最近投稿した順"
 
+#: app/lib/server-error-messages.ts
+msgctxt "server-error"
+msgid "モデルの確認に失敗しました。時間をおいて再度お試しください。"
+msgstr "モデルの確認に失敗しました。時間をおいて再度お試しください。"
+
 #: app/routes/($lang)._main.plus._index/components/plus-form.tsx
 msgid "すでに解約手続き済みです。次回更新日までは利用できます。"
 msgstr "すでに解約手続き済みです。次回更新日までは利用できます。"
@@ -14717,6 +15667,11 @@ msgstr "きらめく衣装と魔法"
 msgid "公開を許可しました"
 msgstr "公開を許可しました"
 
+#: app/lib/server-error-messages.ts
+msgctxt "server-error"
+msgid "AI判定の再依頼は前回依頼から24時間後に可能です"
+msgstr "AI判定の再依頼は前回依頼から24時間後に可能です"
+
 #: app/routes/($lang).generation._index/components/config-view/generation-config-seed.tsx
 msgid "ランダムなシード"
 msgstr "ランダムなシード"
@@ -14762,6 +15717,11 @@ msgstr "レイヤーを選択するとエフェクトを使えます"
 msgid "集計の読み込みに失敗しました"
 msgstr "集計の読み込みに失敗しました"
 
+#: app/lib/prompt-keyword-labels.ts
+msgctxt "prompt-keyword"
+msgid "妖精"
+msgstr "妖精"
+
 #: app/routes/($lang).video-generation._index/route.tsx
 msgid "Aipictors動画生成"
 msgstr "Aipictors動画生成"
@@ -14774,6 +15734,11 @@ msgstr "小さく表示"
 #: app/routes/($lang).settings.points/utils/coin-ledger.ts
 msgid "画像生成（予約）"
 msgstr "画像生成（予約）"
+
+#: app/lib/server-error-messages.ts
+msgctxt "server-error"
+msgid "素材画像IDが無効です"
+msgstr "素材画像IDが無効です"
 
 #: app/routes/($lang)._main.new.settings._index/components/new-user-settings-form.tsx
 msgid "18歳未満"
@@ -14795,6 +15760,11 @@ msgstr "カバー画像が設定されています。"
 #: app/routes/($lang).requests.open._index/route.tsx
 msgid "まだ募集がありません"
 msgstr "まだ募集がありません"
+
+#: app/lib/server-error-messages.ts
+msgctxt "server-error"
+msgid "かけらが足りません"
+msgstr "かけらが足りません"
 
 #: app/routes/($lang)._main.posts.$post.draft/components/draft-work-article.tsx
 msgctxt "Promotional work"
@@ -14821,6 +15791,11 @@ msgstr "夕焼けの海辺で笑う女の子、やわらかい光、アニメ風
 msgid "人形が小さすぎて、ポーズが伝わりにくい状態です"
 msgstr "人形が小さすぎて、ポーズが伝わりにくい状態です"
 
+#: app/lib/prompt-keyword-labels.ts
+msgctxt "prompt-keyword"
+msgid "月"
+msgstr "月"
+
 #: app/routes/($lang)._main.plus.cancel/route.tsx
 msgid "決済画面から戻りました。料金は請求されていません。プランはいつでも選び直せます。"
 msgstr "決済画面から戻りました。料金は請求されていません。プランはいつでも選び直せます。"
@@ -14832,6 +15807,11 @@ msgstr "自由に使ってよい"
 #: app/routes/($lang)._main.help._index/components/help-sections.ts
 msgid "対象は、あなた（ユーザー）への推しのうち購入したプレミアムコインの分（R18・R18G の作品を公開している人は対象外）と、有料リクエストの報酬です。権利者さんと作者さんへの配慮として、作品にお金がひもづかないようにしています（推しはユーザーへの推しだけで、作品への推しはありません）。フリーコインの推しは対象外です。"
 msgstr "対象は、あなた（ユーザー）への推しのうち購入したプレミアムコインの分（R18・R18G の作品を公開している人は対象外）と、有料リクエストの報酬です。権利者さんと作者さんへの配慮として、作品にお金がひもづかないようにしています（推しはユーザーへの推しだけで、作品への推しはありません）。フリーコインの推しは対象外です。"
+
+#: app/lib/server-error-messages.ts
+msgctxt "server-error"
+msgid "この購入は取り消されています"
+msgstr "この購入は取り消されています"
 
 #: app/routes/($lang)._main.contact/route.tsx
 msgid "営業日: 平日 9:00-18:00"
@@ -14849,6 +15829,11 @@ msgstr "このクリエイターへの承諾待ちのリクエストが多すぎ
 msgid "無料でできることが少ない"
 msgstr "無料でできることが少ない"
 
+#: app/lib/prompt-keyword-labels.ts
+msgctxt "prompt-keyword"
+msgid "チアガール"
+msgstr "チアガール"
+
 #: app/routes/($lang).generation._index/components/generation-seo-section.tsx
 #: app/routes/($lang).generation._index/components/generation-view/generation-mobile-view.tsx
 #: app/routes/($lang).settings.points/utils/coin-ledger.ts
@@ -14863,6 +15848,11 @@ msgstr "取り込みが完了しました"
 msgid "ログアウトしました。"
 msgstr "ログアウトしました。"
 
+#: app/lib/prompt-keyword-labels.ts
+msgctxt "prompt-keyword"
+msgid "晴れ"
+msgstr "晴れ"
+
 #: app/routes/($lang).settings.account._index/components/sns-connect-section.tsx
 msgid "いまログインに使えるアドレス: {currentEmail}"
 msgstr "いまログインに使えるアドレス: {currentEmail}"
@@ -14870,6 +15860,11 @@ msgstr "いまログインに使えるアドレス: {currentEmail}"
 #: app/routes/($lang).generation_.studio/components/studio-asset-panel.tsx
 msgid "カスタム"
 msgstr "カスタム"
+
+#: app/lib/server-error-messages.ts
+msgctxt "server-error"
+msgid "ユーザIDの解析に失敗しました。"
+msgstr "ユーザIDの解析に失敗しました。"
 
 #: app/routes/($lang).events.aipictors-4th-anniversary/route.tsx
 msgid "記念祭"
@@ -14911,6 +15906,11 @@ msgstr "おすすめ設定にしました"
 msgid "3 日以内に返事がない場合や、納期を 3 日過ぎた場合は、自動でキャンセルされてコインが全額戻ります。"
 msgstr "3 日以内に返事がない場合や、納期を 3 日過ぎた場合は、自動でキャンセルされてコインが全額戻ります。"
 
+#: app/lib/server-error-messages.ts
+msgctxt "server-error"
+msgid "パスの無効化に失敗しました"
+msgstr "パスの無効化に失敗しました"
+
 #: app/routes/($lang).generation._index/components/submission-view/gemini-image-modification-dialog.tsx
 msgid "AI画像修正"
 msgstr "AI画像修正"
@@ -14928,6 +15928,11 @@ msgstr "公開中"
 msgid "「{TAG}」タグを付けて投稿すると、ここに並びます"
 msgstr "「{TAG}」タグを付けて投稿すると、ここに並びます"
 
+#: app/lib/server-error-messages.ts
+msgctxt "server-error"
+msgid "FLUXのタスクはキャンセルできません"
+msgstr "FLUXのタスクはキャンセルできません"
+
 #: app/routes/($lang)._main.promotion._index/components/promotion-guide-page.tsx
 msgid "ルール"
 msgstr "ルール"
@@ -14935,6 +15940,11 @@ msgstr "ルール"
 #: app/routes/($lang).requests.showcase/route.tsx
 msgid "プランに戻る"
 msgstr "プランに戻る"
+
+#: app/lib/prompt-keyword-labels.ts
+msgctxt "prompt-keyword"
+msgid "女子高生"
+msgstr "女子高生"
 
 #. placeholder {0}: pull.shards
 #: app/routes/($lang)._main.gacha._index/components/special-gacha-page.tsx
@@ -14982,13 +15992,28 @@ msgstr "年齢制限：すべて"
 msgid "決済画面を開けませんでした。時間をおいてもう一度お試しください。"
 msgstr "決済画面を開けませんでした。時間をおいてもう一度お試しください。"
 
+#: app/lib/prompt-keyword-labels.ts
+msgctxt "prompt-keyword"
+msgid "結婚式"
+msgstr "結婚式"
+
 #: app/routes/($lang)._main.guideline/components/guideline-article.tsx
 msgid "オリジナルのAIイラスト"
 msgstr "オリジナルのAIイラスト"
 
+#: app/lib/server-error-messages.ts
+msgctxt "server-error"
+msgid "自作スタンプではありません"
+msgstr "自作スタンプではありません"
+
 #: app/routes/($lang)._main.archive._index/components/archive-page.tsx
 msgid "{year}年"
 msgstr "{year}年"
+
+#: app/lib/server-error-messages.ts
+msgctxt "server-error"
+msgid "ユーザーIDが無効です"
+msgstr "ユーザーIDが無効です"
 
 #: app/routes/($lang).events.vtuber-valentain-2025/route.tsx
 msgid "Step 3：投稿完了！"
@@ -15115,9 +16140,19 @@ msgstr "届いたコメントにはすべて返信しています"
 msgid "{0}枚中{1}枚を読み込みました（読み込めなかった画像はあとから追加できます）"
 msgstr "{0}枚中{1}枚を読み込みました（読み込めなかった画像はあとから追加できます）"
 
+#: app/lib/prompt-keyword-labels.ts
+msgctxt "prompt-keyword"
+msgid "学校屋上"
+msgstr "学校屋上"
+
 #: app/routes/($lang).events._index/components/app-event-card.tsx
 msgid "のこり"
 msgstr "のこり"
+
+#: app/lib/server-error-messages.ts
+msgctxt "server-error"
+msgid "システム内部でエラーが発生しました。"
+msgstr "システム内部でエラーが発生しました。"
 
 #: app/routes/($lang).albums._index/route.tsx
 #: app/routes/($lang).my._index/components/albums-settings.tsx
@@ -15221,6 +16256,11 @@ msgctxt "Failed to update event status"
 msgid "更新できませんでした"
 msgstr "更新できませんでした"
 
+#: app/lib/prompt-keyword-labels.ts
+msgctxt "prompt-keyword"
+msgid "バトル"
+msgstr "バトル"
+
 #: app/routes/($lang).generation._index/components/generation-view/generation-settings-panel.tsx
 #: app/routes/($lang).generation._index/components/submission-view/generation-submit-operation-parts.tsx
 msgid "生成の設定"
@@ -15318,6 +16358,11 @@ msgstr "プレスキット"
 msgid "ダウンロード"
 msgstr "ダウンロード"
 
+#: app/lib/server-error-messages.ts
+msgctxt "server-error"
+msgid "モデルが見つかりません"
+msgstr "モデルが見つかりません"
+
 #: app/routes/($lang).events._index/components/app-event-card.tsx
 #: app/routes/($lang).my.events/route.tsx
 msgid "参加者"
@@ -15334,6 +16379,11 @@ msgstr "プラン変更が完了しました。{nextPassName}に変更しまし�
 #: app/components/pictor-run/pictor-run-overlay.tsx
 msgid "🏆 ランキングを見る"
 msgstr "🏆 ランキングを見る"
+
+#: app/lib/server-error-messages.ts
+msgctxt "server-error"
+msgid "変更された項目はありません"
+msgstr "変更された項目はありません"
 
 #: app/routes/($lang).settings.creator-rewards/components/creator-rewards-page.tsx
 msgid "くわしい条件・よくある質問"
@@ -15355,6 +16405,11 @@ msgstr "連携ボーナスは受け取り済みです"
 #: app/routes/($lang)._main.contact/route.tsx
 msgid "利用規約を確認"
 msgstr "利用規約を確認"
+
+#: app/lib/server-error-messages.ts
+msgctxt "server-error"
+msgid "異議申し立ての内容を入力してください。"
+msgstr "異議申し立ての内容を入力してください。"
 
 #: app/routes/($lang).generation._index/components/generation-task-sheet-view-content.tsx
 msgid "元の文章"
@@ -15489,9 +16544,19 @@ msgstr "リクエスト{title}は期限までに承諾されなかったため�
 msgid "画像から作る"
 msgstr "画像から作る"
 
+#: app/lib/server-error-messages.ts
+msgctxt "server-error"
+msgid "配信終了日付"
+msgstr "配信終了日付"
+
 #: app/routes/($lang).generation_.studio/components/studio-person-panel.tsx
 msgid "指差し"
 msgstr "指差し"
+
+#: app/lib/server-error-messages.ts
+msgctxt "server-error"
+msgid "不明なエラーが発生しました"
+msgstr "不明なエラーが発生しました"
 
 #: app/routes/($lang).requests.open._index/route.tsx
 msgid "18 歳以上であることを確認してから表示します。あなたは 18 歳以上ですか？"
@@ -15635,6 +16700,11 @@ msgstr "ランキングを見る"
 #: app/routes/($lang)._main.posts.$post._index/components/ai-evaluation-radar-chart.tsx
 msgid "細部"
 msgstr "細部"
+
+#: app/lib/prompt-keyword-labels.ts
+msgctxt "prompt-keyword"
+msgid "星空"
+msgstr "星空"
 
 #: app/routes/($lang).generation_.studio/components/studio-share-dialog.tsx
 msgid "サムネイルなし"
@@ -15820,6 +16890,11 @@ msgstr "初月・2か月目から{0}/月"
 msgid "{overallScore}点"
 msgstr "{overallScore}点"
 
+#: app/lib/prompt-keyword-labels.ts
+msgctxt "prompt-keyword"
+msgid "城"
+msgstr "城"
+
 #: app/components/support-button.tsx
 msgid "フリーコインは 1 coin = 1pt、プレミアムコインは 1 coin = 10pt として反映されます。"
 msgstr "フリーコインは 1 coin = 1pt、プレミアムコインは 1 coin = 10pt として反映されます。"
@@ -15864,6 +16939,11 @@ msgstr "作品ページに宣伝の帯と関連リンクへのボタン、一覧
 #: app/routes/($lang).generation._index/components/generation-seo-section.tsx
 msgid "公式モデルに加えて、みんながアップロードしたモデルでも生成できます。"
 msgstr "公式モデルに加えて、みんながアップロードしたモデルでも生成できます。"
+
+#: app/lib/prompt-keyword-labels.ts
+msgctxt "prompt-keyword"
+msgid "お正月"
+msgstr "お正月"
 
 #: app/routes/($lang).settings.profile/components/setting-profile-form.tsx
 msgid "R18 用のリンク"
@@ -15960,6 +17040,11 @@ msgstr "AIによる作品の評価とコメントを受け取れます"
 #: app/routes/($lang)._main.plus._index/components/prepaid-pass-panel.tsx
 msgid "パスを延長する（今の期限: {0}）"
 msgstr "パスを延長する（今の期限: {0}）"
+
+#: app/lib/server-error-messages.ts
+msgctxt "server-error"
+msgid "日付の形式が不正です"
+msgstr "日付の形式が不正です"
 
 #: app/routes/($lang)._main.terms/route.tsx
 msgid "R18 / R18G作品の投稿・公開には専用の追加ルールがあります。必ずR18専用利用規約をご確認ください。"
@@ -16070,6 +17155,11 @@ msgstr "1,000円くらい"
 msgid "一覧から消え、元に戻せません。"
 msgstr "一覧から消え、元に戻せません。"
 
+#: app/lib/server-error-messages.ts
+msgctxt "server-error"
+msgid "素材画像の取得に失敗しました。"
+msgstr "素材画像の取得に失敗しました。"
+
 #: app/components/leave-survey-fields.tsx
 #: app/routes/($lang)._main.new.profile._index/components/new-profile-editor-form.tsx
 #: app/routes/($lang).events/components/user-event-editor-page.tsx
@@ -16136,6 +17226,11 @@ msgstr "2.5D・セミリアルのAIイラスト"
 #: app/routes/($lang)._main.posts.$post._index/components/work-comment.tsx
 msgid "報告したコメントです"
 msgstr "報告したコメントです"
+
+#: app/lib/server-error-messages.ts
+msgctxt "server-error"
+msgid "AI判定を再リクエストできない理由"
+msgstr "AI判定を再リクエストできない理由"
 
 #: app/routes/($lang).generation._index/utils/find-generation-submit-block.ts
 #: app/routes/($lang).generation.demonstration/components/submission-view/generation-demo-submit-view.tsx
@@ -16231,6 +17326,11 @@ msgstr "お知らせ"
 #: app/routes/($lang).generation_.studio/components/studio-page.tsx
 msgid "人物を用意しています…"
 msgstr "人物を用意しています…"
+
+#: app/lib/server-error-messages.ts
+msgctxt "server-error"
+msgid "コメントが見つかりませんでした。"
+msgstr "コメントが見つかりませんでした。"
 
 #: app/routes/($lang).app.privacy/route.tsx
 msgid "プライバシー・ポリシー"
@@ -16497,6 +17597,11 @@ msgstr "このブラウザではPush通知を使えません"
 msgid "デイリーランキング（{0}/{1}）"
 msgstr "デイリーランキング（{0}/{1}）"
 
+#: app/lib/server-error-messages.ts
+msgctxt "server-error"
+msgid "この作品はAI評価を利用していません"
+msgstr "この作品はAI評価を利用していません"
+
 #: app/components/pictor-run/pictor-run-wardrobe.ts
 msgid "ミントのシャツ"
 msgstr "ミントのシャツ"
@@ -16535,6 +17640,11 @@ msgstr "定番の人気モチーフ"
 #: app/routes/($lang)._main.models.train/components/lora-training-page.tsx
 msgid "プロンプトに書いて呼び出す言葉です。英小文字・数字・_・- の 3〜40 文字（ほかの言葉と重ならない名前にしてください）"
 msgstr "プロンプトに書いて呼び出す言葉です。英小文字・数字・_・- の 3〜40 文字（ほかの言葉と重ならない名前にしてください）"
+
+#: app/lib/server-error-messages.ts
+msgctxt "server-error"
+msgid "コメントの作成に失敗しました。"
+msgstr "コメントの作成に失敗しました。"
 
 #: app/routes/($lang).generation._index/components/config-view/generation-config-noise.tsx
 msgid "ノイズ法で画質アップ"
@@ -16592,6 +17702,11 @@ msgstr "受け取るのは Discord の ID・名前・アイコンだけです。
 msgid "お題を提案する"
 msgstr "お題を提案する"
 
+#: app/lib/server-error-messages.ts
+msgctxt "server-error"
+msgid "スタンプが見つかりません"
+msgstr "スタンプが見つかりません"
+
 #. placeholder {0}: props.worksCount.toLocaleString()
 #: app/routes/($lang)._main.tags.$tag._index/components/tag-page-view.tsx
 msgid "{0}件のAIイラスト・画像"
@@ -16618,6 +17733,11 @@ msgstr "写真を選びなおす"
 msgid "サイトについて"
 msgstr "サイトについて"
 
+#: app/lib/server-error-messages.ts
+msgctxt "server-error"
+msgid "決済URLの作成に失敗しました。"
+msgstr "決済URLの作成に失敗しました。"
+
 #: app/routes/($lang)._main.pictor-chan.run._index/components/pictor-run-landing.tsx
 msgid "Aipictors にログインして遊ぶと、記録が今週のランキングと累計のランキングにのります。ログインしなくても遊べます。"
 msgstr "Aipictors にログインして遊ぶと、記録が今週のランキングと累計のランキングにのります。ログインしなくても遊べます。"
@@ -16640,6 +17760,11 @@ msgstr "左の上腕"
 msgid "前の日"
 msgstr "前の日"
 
+#: app/lib/server-error-messages.ts
+msgctxt "server-error"
+msgid "ユーザが見つかりません"
+msgstr "ユーザが見つかりません"
+
 #: app/components/guides/guide-article-view.tsx
 #: app/components/seo-hubs/seo-hub-view.tsx
 msgid "生成してみる"
@@ -16660,6 +17785,11 @@ msgstr "口座を登録すると受け取れます"
 #: app/lib/pictor-chan/pictor-chan-3d.ts
 msgid "VRM 1.0（アバター・配信向け）"
 msgstr "VRM 1.0（アバター・配信向け）"
+
+#: app/lib/server-error-messages.ts
+msgctxt "server-error"
+msgid "自分の提案は通報できません。"
+msgstr "自分の提案は通報できません。"
 
 #: app/routes/($lang)._main.about._index/route.tsx
 msgid "Aipictorsのサービス概要、運営情報、各種ガイドラインについてご案内いたします。"
@@ -16750,6 +17880,11 @@ msgctxt "meta"
 msgid "You can configure your user block settings"
 msgstr "You can configure your user block settings"
 
+#: app/lib/server-error-messages.ts
+msgctxt "server-error"
+msgid "このイベントは運営により非表示になっています。お問い合わせからご連絡ください"
+msgstr "このイベントは運営により非表示になっています。お問い合わせからご連絡ください"
+
 #: app/routes/($lang).generation._index/components/submission-view/lite-day-trial-followup-dialog.tsx
 msgid "ライトプランなら、毎日1回4枚・1日50枚まで作れます。"
 msgstr "ライトプランなら、毎日1回4枚・1日50枚まで作れます。"
@@ -16774,6 +17909,11 @@ msgstr "コレクションを共有する"
 #: app/routes/($lang).generation._index/components/submission-view/generation-notice.tsx
 msgid "詳しく"
 msgstr "詳しく"
+
+#: app/lib/server-error-messages.ts
+msgctxt "server-error"
+msgid "予期しない不具合が発生しました。"
+msgstr "予期しない不具合が発生しました。"
 
 #: app/routes/($lang)._main.plus.success/route.tsx
 msgid "お試し中に解約すれば料金はかかりません（解約しても、お試しの終わりまで使えます）。解約はプランのページからいつでもできます。"
@@ -16874,9 +18014,19 @@ msgstr "元の縦横比のまま並べる"
 msgid "/help のガイド"
 msgstr "/help のガイド"
 
+#: app/lib/server-error-messages.ts
+msgctxt "server-error"
+msgid "ユーザの作成に失敗しました"
+msgstr "ユーザの作成に失敗しました"
+
 #: app/components/sensitive/sensitive-toggle.tsx
 msgid "これから表示されるコンテンツには、18歳未満の方には不適切な内容が含まれる可能性があります。"
 msgstr "これから表示されるコンテンツには、18歳未満の方には不適切な内容が含まれる可能性があります。"
+
+#: app/lib/prompt-keyword-labels.ts
+msgctxt "prompt-keyword"
+msgid "黒髪"
+msgstr "黒髪"
 
 #: app/routes/($lang).generation_.studio/components/studio-layer-panel.tsx
 msgid "上へ"
@@ -16916,6 +18066,11 @@ msgctxt "gacha-prize"
 msgid "葉の輪に咲くひまわり"
 msgstr "葉の輪に咲くひまわり"
 
+#: app/lib/prompt-keyword-labels.ts
+msgctxt "prompt-keyword"
+msgid "公園"
+msgstr "公園"
+
 #: app/routes/($lang).generation._index/components/generation-seo-section.tsx
 msgid "生成履歴に保存され、ダウンロードしたり、そのまま Aipictors に作品として投稿したりできます。同じ設定を復元して作り直すこともできます。"
 msgstr "生成履歴に保存され、ダウンロードしたり、そのまま Aipictors に作品として投稿したりできます。同じ設定を復元して作り直すこともできます。"
@@ -16935,6 +18090,11 @@ msgctxt "meta"
 msgid "チャットでAipictorsのサポートにお問い合わせいただけます。"
 msgstr "チャットでAipictorsのサポートにお問い合わせいただけます。"
 
+#: app/lib/server-error-messages.ts
+msgctxt "server-error"
+msgid "AI判定の再依頼は1日3回までです"
+msgstr "AI判定の再依頼は1日3回までです"
+
 #: app/routes/($lang).generation_.studio/components/studio-pose-library.tsx
 msgid "ふたり"
 msgstr "ふたり"
@@ -16948,6 +18108,11 @@ msgstr "無料より先に生成"
 #: app/lib/legal-pages.ts
 msgid "画像生成機能で禁止されている使い方をまとめた規約です。"
 msgstr "画像生成機能で禁止されている使い方をまとめた規約です。"
+
+#: app/lib/server-error-messages.ts
+msgctxt "server-error"
+msgid "GEMINIのタスクはキャンセルできません"
+msgstr "GEMINIのタスクはキャンセルできません"
 
 #: app/routes/($lang)._main.plus._index/components/plus-form.tsx
 msgid "次回更新日 {nextDateText} 以降は、年額 {renewalAmount}円 で継続されます。"
@@ -17147,6 +18312,11 @@ msgstr "入力を全てリセット"
 msgid "下書きに戻しますか？"
 msgstr "下書きに戻しますか？"
 
+#: app/lib/server-error-messages.ts
+msgctxt "server-error"
+msgid "ユーザ情報の取得に失敗しました"
+msgstr "ユーザ情報の取得に失敗しました"
+
 #: app/routes/($lang).requests.$request/route.tsx
 msgid "このメッセージの送信を取り消しますか？相手の画面からも消えます"
 msgstr "このメッセージの送信を取り消しますか？相手の画面からも消えます"
@@ -17212,6 +18382,11 @@ msgstr "未定"
 msgid "何枚かまとめて選べます（1回の編集で{TEXT_EDITOR_IMAGE_UPLOAD_LIMIT}枚まで）"
 msgstr "何枚かまとめて選べます（1回の編集で{TEXT_EDITOR_IMAGE_UPLOAD_LIMIT}枚まで）"
 
+#: app/lib/server-error-messages.ts
+msgctxt "server-error"
+msgid "同意に失敗しました。"
+msgstr "同意に失敗しました。"
+
 #: app/routes/($lang).settings.points/utils/coin-ledger.ts
 msgid "コメントで推した"
 msgstr "コメントで推した"
@@ -17245,6 +18420,11 @@ msgstr "再確認する"
 msgid "イベント特設ページはこちら"
 msgstr "イベント特設ページはこちら"
 
+#: app/lib/prompt-keyword-labels.ts
+msgctxt "prompt-keyword"
+msgid "性別"
+msgstr "性別"
+
 #: app/routes/($lang)._main.themes.proposals._index/route.tsx
 msgid "あなたの提案"
 msgstr "あなたの提案"
@@ -17256,6 +18436,11 @@ msgstr "達成した人"
 #: app/routes/($lang).generation_.studio/components/studio-page.tsx
 msgid "3D の画面で人物や物を押すと、ここで設定を変えられます"
 msgstr "3D の画面で人物や物を押すと、ここで設定を変えられます"
+
+#: app/lib/server-error-messages.ts
+msgctxt "server-error"
+msgid "お題や備考で他のユーザーを名指しすることはできません。内容を見直してください"
+msgstr "お題や備考で他のユーザーを名指しすることはできません。内容を見直してください"
 
 #: app/config.ts
 msgctxt "meta"
@@ -17306,6 +18491,11 @@ msgstr "プレミアムコインを購入する"
 #: app/components/genre-works/genre-works-config.ts
 msgid "投稿画面でテイストを「セミリアル」にすると、このページに載ります。"
 msgstr "投稿画面でテイストを「セミリアル」にすると、このページに載ります。"
+
+#: app/lib/server-error-messages.ts
+msgctxt "server-error"
+msgid "自動判定のため、間違っていることがあります。判定が違う場合は「判定が違う」から運営にお知らせください。"
+msgstr "自動判定のため、間違っていることがあります。判定が違う場合は「判定が違う」から運営にお知らせください。"
 
 #: app/routes/($lang)._main.themes.proposals._index/components/theme-proposal-card.tsx
 msgctxt "Submitted"
@@ -17358,6 +18548,11 @@ msgstr "推しで受け取った報酬の明細と、銀行口座への振込"
 #: app/routes/($lang)._main.guideline/components/guideline-article.tsx
 msgid "投稿ルール"
 msgstr "投稿ルール"
+
+#: app/lib/prompt-keyword-labels.ts
+msgctxt "prompt-keyword"
+msgid "弟"
+msgstr "弟"
 
 #: app/routes/($lang)._main.help._index/components/help-guide-meta.ts
 msgid "R18 の小説・コラムの一覧（/r/novels・/r/notes）を追加"
@@ -17710,6 +18905,11 @@ msgstr "対称（左右同時に曲げる）"
 msgid "自分の画面だけで相手を見えにくくします。検索結果・タグ経由の作品一覧・コメント欄のスタンプやコメント・スタンプ広場などから非表示にしやすくなります。相手には通知されず、交流制限はしません。"
 msgstr "自分の画面だけで相手を見えにくくします。検索結果・タグ経由の作品一覧・コメント欄のスタンプやコメント・スタンプ広場などから非表示にしやすくなります。相手には通知されず、交流制限はしません。"
 
+#: app/lib/server-error-messages.ts
+msgctxt "server-error"
+msgid "このイベントはまだ開始されていません。\\nイベント開始後に投稿してください。"
+msgstr "このイベントはまだ開始されていません。\\nイベント開始後に投稿してください。"
+
 #: app/routes/($lang)._main.new.image/components/image-generation-selector-dialog.tsx
 msgid "切り抜かずに全体を表示"
 msgstr "切り抜かずに全体を表示"
@@ -17762,6 +18962,11 @@ msgctxt "Generation Information"
 msgid "生成情報"
 msgstr "生成情報"
 
+#: app/lib/server-error-messages.ts
+msgctxt "server-error"
+msgid "画像が指定されていません"
+msgstr "画像が指定されていません"
+
 #: app/routes/($lang)._main.about._index/route.tsx
 msgid "個人情報の利用目的などについて"
 msgstr "個人情報の利用目的などについて"
@@ -17792,6 +18997,11 @@ msgstr "傘をたたんで空を見上げている"
 msgid "解決済みにしました。ご利用ありがとうございました"
 msgstr "解決済みにしました。ご利用ありがとうございました"
 
+#: app/lib/server-error-messages.ts
+msgctxt "server-error"
+msgid "空のコメントは出来ません。"
+msgstr "空のコメントは出来ません。"
+
 #: app/routes/($lang).generation._index/utils/photo-composite-catalog.ts
 msgid "本屋"
 msgstr "本屋"
@@ -17799,6 +19009,11 @@ msgstr "本屋"
 #: app/routes/($lang).generation._index/components/generation-view/generation-canvas-actions.tsx
 msgid "ほかのアプリで共有"
 msgstr "ほかのアプリで共有"
+
+#: app/lib/prompt-keyword-labels.ts
+msgctxt "prompt-keyword"
+msgid "緑目"
+msgstr "緑目"
 
 #: app/routes/($lang)._main._index/components/home-navigation-sections.tsx
 msgctxt "Post"
@@ -17954,6 +19169,11 @@ msgstr "二次創作の投稿と推し・クリエイター報酬についての
 msgid "イベント概要"
 msgstr "イベント概要"
 
+#: app/lib/prompt-keyword-labels.ts
+msgctxt "prompt-keyword"
+msgid "ショートヘア"
+msgstr "ショートヘア"
+
 #: app/components/model-library/model-library-upload-dialog.tsx
 msgid "{kindName} は {maxSize} までです"
 msgstr "{kindName} は {maxSize} までです"
@@ -18059,6 +19279,11 @@ msgctxt "meta"
 msgid "18歳以上の方向けのAIイラストのランキングです。毎日の人気作品を、作品とクリエイターの両方で見られます。"
 msgstr "18歳以上の方向けのAIイラストのランキングです。毎日の人気作品を、作品とクリエイターの両方で見られます。"
 
+#: app/lib/server-error-messages.ts
+msgctxt "server-error"
+msgid "複数の方から通報があったため、運営が確認するまで一時非公開にしています。ガイドラインに沿うよう直せる場合は、直してから公開の申請をしてください。"
+msgstr "複数の方から通報があったため、運営が確認するまで一時非公開にしています。ガイドラインに沿うよう直せる場合は、直してから公開の申請をしてください。"
+
 #: app/routes/($lang)._main.guideline/components/guideline-article.tsx
 msgid "相互尊重"
 msgstr "相互尊重"
@@ -18116,6 +19341,16 @@ msgstr "{feeCoinsText} コイン"
 msgid "イベントを作成しました"
 msgstr "イベントを作成しました"
 
+#: app/lib/server-error-messages.ts
+msgctxt "server-error"
+msgid "作品が存在しません"
+msgstr "作品が存在しません"
+
+#: app/lib/prompt-keyword-labels.ts
+msgctxt "prompt-keyword"
+msgid "スチームパンク"
+msgstr "スチームパンク"
+
 #: app/components/genre-works/genre-new-works.tsx
 #: app/components/works-index/reading-works-page.tsx
 msgctxt "Latest"
@@ -18145,6 +19380,16 @@ msgstr "写真の範囲の送信に失敗しました。もう一度お試しく
 #: app/routes/($lang).generation._index/components/scene-3d/scene-light-editor.tsx
 msgid "正面から"
 msgstr "正面から"
+
+#: app/lib/prompt-keyword-labels.ts
+msgctxt "prompt-keyword"
+msgid "アホ毛"
+msgstr "アホ毛"
+
+#: app/lib/server-error-messages.ts
+msgctxt "server-error"
+msgid "イベントIDが不正です"
+msgstr "イベントIDが不正です"
 
 #: app/routes/($lang).requests.my-plans/route.tsx
 msgctxt "days"
@@ -18383,6 +19628,11 @@ msgstr "バッジでコイン"
 msgid "プロフィールを共有"
 msgstr "プロフィールを共有"
 
+#: app/lib/server-error-messages.ts
+msgctxt "server-error"
+msgid "プランに加入中のため、ライト1日体験は使えません"
+msgstr "プランに加入中のため、ライト1日体験は使えません"
+
 #: app/components/app/app-development-page.tsx
 msgid "このページは開発中です。"
 msgstr "このページは開発中です。"
@@ -18544,6 +19794,16 @@ msgstr "反映まで少しお待ちください"
 msgid "できました"
 msgstr "できました"
 
+#: app/lib/prompt-keyword-labels.ts
+msgctxt "prompt-keyword"
+msgid "スカート"
+msgstr "スカート"
+
+#: app/lib/server-error-messages.ts
+msgctxt "server-error"
+msgid "メールアドレスの形式が正しくありません"
+msgstr "メールアドレスの形式が正しくありません"
+
 #: app/components/line-logged-in-with-url-button.tsx
 msgid "LINEログインのURLが取得できませんでした。"
 msgstr "LINEログインのURLが取得できませんでした。"
@@ -18613,6 +19873,11 @@ msgstr "推しの取り消しで返却"
 #: app/routes/($lang).generation._index/components/config-view/generation-config-transparent-background.tsx
 msgid "オン: 背景が透明な PNG で保存します"
 msgstr "オン: 背景が透明な PNG で保存します"
+
+#: app/lib/prompt-keyword-labels.ts
+msgctxt "prompt-keyword"
+msgid "料理"
+msgstr "料理"
 
 #: app/routes/($lang)._main.new.settings._index/components/new-user-settings-form.tsx
 msgid "ばっちり！"
@@ -18710,6 +19975,11 @@ msgstr "生成・投稿した人"
 msgid "広告掲載"
 msgstr "広告掲載"
 
+#: app/lib/prompt-keyword-labels.ts
+msgctxt "prompt-keyword"
+msgid "お題"
+msgstr "お題"
+
 #: app/routes/($lang)._main._index/components/home-works-users-recommended-section.tsx
 msgctxt "All recommended"
 msgid "もっと見る"
@@ -18802,6 +20072,11 @@ msgstr "開くと、生成画面に同じ生成設定（モデル・プロンプ
 #: app/routes/($lang).generation._index/components/config-view/generation-config-noise.tsx
 msgid "SDXL 系のモデル（Illustrious・NoobAI など）で使えます"
 msgstr "SDXL 系のモデル（Illustrious・NoobAI など）で使えます"
+
+#: app/lib/server-error-messages.ts
+msgctxt "server-error"
+msgid "ユーザ情報の作成に失敗しました。"
+msgstr "ユーザ情報の作成に失敗しました。"
 
 #: app/routes/($lang)._main.guideline/components/guideline-article.tsx
 msgid "年齢制限違反"
@@ -18902,6 +20177,11 @@ msgstr "背景にする（人形の上に落とすとその人のキャラ）"
 msgid "プライバシーポリシー"
 msgstr "プライバシーポリシー"
 
+#: app/lib/server-error-messages.ts
+msgctxt "server-error"
+msgid "短期間に沢山報告しています"
+msgstr "短期間に沢山報告しています"
+
 #: app/routes/($lang)._main.pictor-chan._index/components/pictor-chan-profile.tsx
 msgid "Discordで話す"
 msgstr "Discordで話す"
@@ -18919,9 +20199,19 @@ msgstr "よくある質問｜使い方ガイド"
 msgid "ファイルの確認中に入力できます。あとから編集もできます"
 msgstr "ファイルの確認中に入力できます。あとから編集もできます"
 
+#: app/lib/server-error-messages.ts
+msgctxt "server-error"
+msgid "R18 のプロフィールの更新に失敗しました。"
+msgstr "R18 のプロフィールの更新に失敗しました。"
+
 #: app/routes/($lang)._main.themes._index/components/user-hosted-themes-section.tsx
 msgid "開催中のお題はまだありません。最初のお題を立ててみませんか？"
 msgstr "開催中のお題はまだありません。最初のお題を立ててみませんか？"
+
+#: app/lib/prompt-keyword-labels.ts
+msgctxt "prompt-keyword"
+msgid "お祭り"
+msgstr "お祭り"
 
 #: app/lib/requests-api.ts
 msgid "アイコン"
@@ -18966,6 +20256,11 @@ msgstr "ユーザIDの変更に失敗しました"
 #: app/components/pictor-run/pictor-run-chat.tsx
 msgid "ログインが必要です。"
 msgstr "ログインが必要です。"
+
+#: app/lib/server-error-messages.ts
+msgctxt "server-error"
+msgid "Android アプリ（Google Play）で加入中のプランがあるため、App Store のプランを反映できませんでした。Google Play ストアの［定期購入］でプランを解約してから、アプリで［購入を復元］してください。"
+msgstr "Android アプリ（Google Play）で加入中のプランがあるため、App Store のプランを反映できませんでした。Google Play ストアの［定期購入］でプランを解約してから、アプリで［購入を復元］してください。"
 
 #: app/routes/($lang)._main._index/components/home-notification-row.tsx
 msgid "あなたのコメント"
@@ -19236,6 +20531,11 @@ msgctxt "meta"
 msgid "ブックマーク"
 msgstr "ブックマーク"
 
+#: app/lib/server-error-messages.ts
+msgctxt "server-error"
+msgid "フリーコインが足りません（設定でプレミアムコインを生成に使わないようにしています）。"
+msgstr "フリーコインが足りません（設定でプレミアムコインを生成に使わないようにしています）。"
+
 #: app/routes/($lang).generation._index/components/config-view/generation-lora-switch-dialog.tsx
 msgid "このモデルでは LoRA を使えません"
 msgstr "このモデルでは LoRA を使えません"
@@ -19243,6 +20543,11 @@ msgstr "このモデルでは LoRA を使えません"
 #: app/routes/($lang)._main.plus._index/components/plus-form.tsx
 msgid "プラン変更の確認"
 msgstr "プラン変更の確認"
+
+#: app/lib/server-error-messages.ts
+msgctxt "server-error"
+msgid "先頭がビックリマークのタグは編集、削除できません"
+msgstr "先頭がビックリマークのタグは編集、削除できません"
 
 #: app/components/book-reader/book-reader.tsx
 msgid "文字の大きさ"
@@ -19270,6 +20575,11 @@ msgstr "お題ページを見る"
 msgid "日本円（JPY・税込）です。このページのドルの金額は、1 米ドル＝約 ¥{yenPerUsd} での目安です。カード会社が自社のレートで換算し、海外事務手数料がかかることもあるため、明細の金額は少し違うことがあります。"
 msgstr "日本円（JPY・税込）です。このページのドルの金額は、1 米ドル＝約 ¥{yenPerUsd} での目安です。カード会社が自社のレートで換算し、海外事務手数料がかかることもあるため、明細の金額は少し違うことがあります。"
 
+#: app/lib/server-error-messages.ts
+msgctxt "server-error"
+msgid "この表情を編集する権限がありません"
+msgstr "この表情を編集する権限がありません"
+
 #: app/routes/($lang)._main.posts.$post._index/components/add-sticker-dialog.tsx
 msgid "画像を選んで、使う範囲を決めるだけで追加できます"
 msgstr "画像を選んで、使う範囲を決めるだけで追加できます"
@@ -19278,6 +20588,11 @@ msgstr "画像を選んで、使う範囲を決めるだけで追加できます
 #: app/routes/($lang).generation._index/components/submission-view/generation-coin-shortage-dialog.tsx
 msgid "1日{0}枚まで"
 msgstr "1日{0}枚まで"
+
+#: app/lib/prompt-keyword-labels.ts
+msgctxt "prompt-keyword"
+msgid "人物を取り除く"
+msgstr "人物を取り除く"
 
 #: app/routes/($lang)._main.models.$model/components/ai-model-works-toolbar.tsx
 msgid "その他の表示設定"
@@ -19318,6 +20633,11 @@ msgstr "作品数"
 #: app/routes/($lang).generation._index/components/generation-task-sheet-view.tsx
 msgid "クリップボードにコピーされました"
 msgstr "クリップボードにコピーされました"
+
+#: app/lib/server-error-messages.ts
+msgctxt "server-error"
+msgid "いまはモデルを追加できません"
+msgstr "いまはモデルを追加できません"
 
 #: app/routes/($lang).generation._index/components/generation-cutout-compare.tsx
 msgid "透過後"
@@ -19388,9 +20708,19 @@ msgctxt "gacha-prize"
 msgid "時計仕掛けの金環"
 msgstr "時計仕掛けの金環"
 
+#: app/lib/server-error-messages.ts
+msgctxt "server-error"
+msgid "違反が見つかりません"
+msgstr "違反が見つかりません"
+
 #: app/routes/($lang)._main.invite/components/invite-link-panel.tsx
 msgid "コピーできませんでした。リンクを長押しして選択してください。"
 msgstr "コピーできませんでした。リンクを長押しして選択してください。"
+
+#: app/lib/server-error-messages.ts
+msgctxt "server-error"
+msgid "他人のプライベートフォルダ数は取得することができません"
+msgstr "他人のプライベートフォルダ数は取得することができません"
 
 #: app/routes/($lang)._main.rankings.$year.$month._index/route.tsx
 msgctxt "Ranking period"
@@ -19645,6 +20975,11 @@ msgstr "プロンプトや使ったモデル・LoRAの名前も、URLを開い�
 msgid "ブックマークが少ない順"
 msgstr "ブックマークが少ない順"
 
+#: app/lib/prompt-keyword-labels.ts
+msgctxt "prompt-keyword"
+msgid "秋"
+msgstr "秋"
+
 #: app/routes/($lang).generation._index/components/generation-side-tabs-view/generation-coin-history-tab.tsx
 msgid "フリーコイン減少"
 msgstr "フリーコイン減少"
@@ -19697,6 +21032,11 @@ msgstr "Aipictorsの標準ロゴです。横長のレイアウトに適してい
 msgid "設定でアカウントを守ろう"
 msgstr "設定でアカウントを守ろう"
 
+#: app/lib/prompt-keyword-labels.ts
+msgctxt "prompt-keyword"
+msgid "双子"
+msgstr "双子"
+
 #: app/routes/($lang).generation._index/utils/find-generation-submit-block.ts
 msgid "スタンダード以上なら、待たずに続けて生成できます（優先生成つき）。今の生成が終わるのを待てば、無料のままでも次を作れます。"
 msgstr "スタンダード以上なら、待たずに続けて生成できます（優先生成つき）。今の生成が終わるのを待てば、無料のままでも次を作れます。"
@@ -19737,6 +21077,11 @@ msgstr "毎日のフリーコインはその日の 24 時（日本時間）に�
 #: app/routes/($lang)._main.users.$user.events/route.tsx
 msgid "このユーザーはまだ公開イベントを開催していません。"
 msgstr "このユーザーはまだ公開イベントを開催していません。"
+
+#: app/lib/server-error-messages.ts
+msgctxt "server-error"
+msgid "お題の提案とユーザー主催のお題の作成の停止を解除しました。"
+msgstr "お題の提案とユーザー主催のお題の作成の停止を解除しました。"
 
 #. placeholder {0}: deleteTargets.length
 #: app/routes/($lang).my._index/components/works-list.tsx
@@ -19810,6 +21155,11 @@ msgstr "保存"
 msgid "参加タグ"
 msgstr "参加タグ"
 
+#: app/lib/prompt-keyword-labels.ts
+msgctxt "prompt-keyword"
+msgid "空"
+msgstr "空"
+
 #: app/routes/($lang)._main.new.image/components/post-form-item-advertising.tsx
 msgid "トップの「おすすめ作品」での見え方（プレビュー）"
 msgstr "トップの「おすすめ作品」での見え方（プレビュー）"
@@ -19862,6 +21212,11 @@ msgstr "コイン・サポート"
 #: app/routes/($lang).settings/components/settings-login-prompt.tsx
 msgid "ログインして Discord と連携すると、サーバーの名前の横にレベルや実績のバッジが表示されます。"
 msgstr "ログインして Discord と連携すると、サーバーの名前の横にレベルや実績のバッジが表示されます。"
+
+#: app/lib/server-error-messages.ts
+msgctxt "server-error"
+msgid "対象コメントは審査待ちではありません。"
+msgstr "対象コメントは審査待ちではありません。"
 
 #: app/routes/($lang).events.aipictors-4th-anniversary/anniversary-4th-labels.ts
 msgctxt "4th anniversary stats"
@@ -20127,6 +21482,21 @@ msgstr "おまかせは、達成した中でいちばん上のランクのバッ
 msgid "作品を探す"
 msgstr "作品を探す"
 
+#: app/lib/server-error-messages.ts
+msgctxt "server-error"
+msgid "お試し生成が終了しました、画面更新して再度実行し本人確認（Google または LINE）を完了してください。"
+msgstr "お試し生成が終了しました、画面更新して再度実行し本人確認（Google または LINE）を完了してください。"
+
+#: app/lib/prompt-keyword-labels.ts
+msgctxt "prompt-keyword"
+msgid "【東方】博麗霊夢"
+msgstr "【東方】博麗霊夢"
+
+#: app/lib/server-error-messages.ts
+msgctxt "server-error"
+msgid "生成のキャンセルに失敗しました。"
+msgstr "生成のキャンセルに失敗しました。"
+
 #: app/routes/($lang).generation_.studio/components/studio-page.tsx
 msgid "今のシーンは置き換わります（「元に戻す」で戻せます）"
 msgstr "今のシーンは置き換わります（「元に戻す」で戻せます）"
@@ -20155,6 +21525,11 @@ msgstr "ガチャ好き"
 msgid "本"
 msgstr "本"
 
+#: app/lib/prompt-keyword-labels.ts
+msgctxt "prompt-keyword"
+msgid "教室"
+msgstr "教室"
+
 #: app/routes/($lang).generation._index/components/generation-perk-from-url.tsx
 msgid "プランが使えるようになりました"
 msgstr "プランが使えるようになりました"
@@ -20176,6 +21551,11 @@ msgstr "プロンプトを日本語で入力することができるようにな
 msgid "修正する"
 msgstr "修正する"
 
+#: app/lib/server-error-messages.ts
+msgctxt "server-error"
+msgid "アクセスが集中しています。少し待ってからもう一度お試しください。"
+msgstr "アクセスが集中しています。少し待ってからもう一度お試しください。"
+
 #: app/routes/($lang)._main.tags._index/route.tsx
 msgctxt "meta"
 msgid "AIイラストを人気のタグ・いま増えているタグから探せます。{sample}など、タグごとにAIイラスト・AI画像の一覧を見られます。"
@@ -20184,6 +21564,11 @@ msgstr "AIイラストを人気のタグ・いま増えているタグから探�
 #: app/routes/($lang)._main.new.image/components/post-form-auto-mosaic-bar.tsx
 msgid "モザイクが必要そうな所が見つかりました。押すとかかり、下のプレビューで確かめて鉛筆ボタンから直せます（範囲の追加・削除、種類、濃さ）。"
 msgstr "モザイクが必要そうな所が見つかりました。押すとかかり、下のプレビューで確かめて鉛筆ボタンから直せます（範囲の追加・削除、種類、濃さ）。"
+
+#: app/lib/server-error-messages.ts
+msgctxt "server-error"
+msgid "ランキング形式を選択してください"
+msgstr "ランキング形式を選択してください"
 
 #: app/routes/($lang)._main._index/components/home-guest-hero.tsx
 msgid "20万+"
@@ -20264,6 +21649,11 @@ msgstr "「{modelName}」を選択しました"
 #: app/routes/($lang).generation_.studio/components/studio-asset-panel.tsx
 msgid "オブジェクト"
 msgstr "オブジェクト"
+
+#: app/lib/prompt-keyword-labels.ts
+msgctxt "prompt-keyword"
+msgid "銃をもつ"
+msgstr "銃をもつ"
 
 #: app/routes/($lang)._main.models.u.$id/route.tsx
 msgctxt "meta"
@@ -20354,6 +21744,11 @@ msgstr "Aipictorsは、ここにいる {0} 人のみなさんに支えられて�
 #: app/routes/($lang).settings.profile/components/setting-profile-form.tsx
 msgid "R18 用の英語プロフィール"
 msgstr "R18 用の英語プロフィール"
+
+#: app/lib/server-error-messages.ts
+msgctxt "server-error"
+msgid "アニメーションのアイコン・ヘッダーは Aipictors+（有料プラン）の特典です。静止画を選ぶか、プランに加入してからお試しください。"
+msgstr "アニメーションのアイコン・ヘッダーは Aipictors+（有料プラン）の特典です。静止画を選ぶか、プランに加入してからお試しください。"
 
 #: app/routes/($lang).generation._index/components/config-view/generation-model-section.tsx
 msgid "アニメ風"
@@ -20504,6 +21899,11 @@ msgstr "1 枚目から見る"
 msgid "音も入ります"
 msgstr "音も入ります"
 
+#: app/lib/prompt-keyword-labels.ts
+msgctxt "prompt-keyword"
+msgid "うちの子"
+msgstr "うちの子"
+
 #: app/routes/($lang)._main.pictor-chan._index/components/pictor-chan-game-section.tsx
 msgid "ぴくたーちゃんランのページを見る"
 msgstr "ぴくたーちゃんランのページを見る"
@@ -20540,6 +21940,11 @@ msgstr "アニメ調・イラスト調のAI作品を集めました。今週の�
 #: app/routes/($lang).my._index/components/reported-list-container.tsx
 msgid "対応済み"
 msgstr "対応済み"
+
+#: app/lib/server-error-messages.ts
+msgctxt "server-error"
+msgid "プランの反映に失敗しました"
+msgstr "プランの反映に失敗しました"
 
 #: app/routes/($lang).generation._index/components/submission-view/generation-notice.tsx
 msgid "おかしな動きや、以前と違うところがあれば教えてください。確認して直します。"
@@ -20663,6 +22068,11 @@ msgstr "蒼氷の結晶陣"
 msgid "動画生成"
 msgstr "動画生成"
 
+#: app/lib/server-error-messages.ts
+msgctxt "server-error"
+msgid "デフォルトスタンプはマイスタンプに追加できません。"
+msgstr "デフォルトスタンプはマイスタンプに追加できません。"
+
 #: app/components/home-international-hero.tsx
 msgid "クレジットカードは不要です。プランは月 480 円（{price}）から、最初の月は半額です。"
 msgstr "クレジットカードは不要です。プランは月 480 円（{price}）から、最初の月は半額です。"
@@ -20725,6 +22135,11 @@ msgstr "カードの登録が必要（今日は請求なし）・{days}日後か
 msgid "この画像を差し替える"
 msgstr "この画像を差し替える"
 
+#: app/lib/prompt-keyword-labels.ts
+msgctxt "prompt-keyword"
+msgid "手の崩れ予防"
+msgstr "手の崩れ予防"
+
 #: app/routes/($lang)._main.stickers._index/route.tsx
 msgid "1. 気に入ったスタンプを選ぶ"
 msgstr "1. 気に入ったスタンプを選ぶ"
@@ -20756,6 +22171,11 @@ msgstr "本文を入力してください"
 #: app/routes/($lang).generation._index/components/generation-info-only-card.tsx
 msgid "長く保存"
 msgstr "長く保存"
+
+#: app/lib/server-error-messages.ts
+msgctxt "server-error"
+msgid "AI判定対象の画像が見つかりませんでした"
+msgstr "AI判定対象の画像が見つかりませんでした"
 
 #: app/routes/($lang).events.aipictors-4th-anniversary/anniversary-4th-labels.ts
 msgctxt "4th anniversary stats"
@@ -21289,6 +22709,11 @@ msgstr "{0}について"
 msgid "コイン履歴"
 msgstr "コイン履歴"
 
+#: app/lib/prompt-keyword-labels.ts
+msgctxt "prompt-keyword"
+msgid "白髪"
+msgstr "白髪"
+
 #: app/routes/($lang)._main.posts.$post._index/utils/work-meta-description.ts
 msgctxt "meta"
 msgid "「{title}」はAipictorsに投稿された{style}です。"
@@ -21714,6 +23139,11 @@ msgstr "新着"
 msgid "今日"
 msgstr "今日"
 
+#: app/lib/prompt-keyword-labels.ts
+msgctxt "prompt-keyword"
+msgid "アオリ"
+msgstr "アオリ"
+
 #: app/routes/($lang)._main.presskit._index/route.tsx
 msgid "・不適切な用途での使用はお控えください"
 msgstr "・不適切な用途での使用はお控えください"
@@ -21723,6 +23153,11 @@ msgstr "・不適切な用途での使用はお控えください"
 #: app/routes/($lang).settings.account.login/components/account-login-form.tsx
 msgid "ユーザID"
 msgstr "ユーザID"
+
+#: app/lib/server-error-messages.ts
+msgctxt "server-error"
+msgid "作品が見つかりません"
+msgstr "作品が見つかりません"
 
 #: app/routes/($lang).generation._index/components/submission-view/generation-notice.tsx
 msgid "生成機能のメンテナンス中です。終わるまで生成できません。終わりしだい再開します。"
@@ -21744,6 +23179,11 @@ msgstr "にじジャーニー"
 msgctxt "Total members"
 msgid "登録した人（累計）"
 msgstr "登録した人（累計）"
+
+#: app/lib/prompt-keyword-labels.ts
+msgctxt "prompt-keyword"
+msgid "オレンジ目"
+msgstr "オレンジ目"
 
 #: app/routes/($lang).my._index/components/works-list-container.tsx
 msgid "混み合っている可能性があります。少し待ってからお試しください。"
@@ -21893,6 +23333,11 @@ msgstr "追加した人"
 msgid "StableDiffusionなど"
 msgstr "StableDiffusionなど"
 
+#: app/lib/prompt-keyword-labels.ts
+msgctxt "prompt-keyword"
+msgid "女神"
+msgstr "女神"
+
 #: app/routes/($lang)._main.help._index/components/help-sections.ts
 msgid "/plus の「ご利用中のプラン」にある「サブスクをキャンセルする」から解約できます。画面に「解約予約中」と解約予定日が出ていれば手続きは終わっています。次の更新日までは特典を使え、そのあとは請求されません。アプリで購入したプランは、App Store / Google Play の定期購入の画面から解約してください。退会すると、ウェブで入ったプランは同時に解約されます。"
 msgstr "/plus の「ご利用中のプラン」にある「サブスクをキャンセルする」から解約できます。画面に「解約予約中」と解約予定日が出ていれば手続きは終わっています。次の更新日までは特典を使え、そのあとは請求されません。アプリで購入したプランは、App Store / Google Play の定期購入の画面から解約してください。退会すると、ウェブで入ったプランは同時に解約されます。"
@@ -21932,6 +23377,11 @@ msgstr "このお題を通報する"
 #: app/routes/($lang)._main.pictor-chan.run._index/route.tsx
 msgid "Aipictors のマスコット「ぴくたーちゃん」が走る、無料の 3D ランゲーム。ブラウザですぐ遊べます。"
 msgstr "Aipictors のマスコット「ぴくたーちゃん」が走る、無料の 3D ランゲーム。ブラウザですぐ遊べます。"
+
+#: app/lib/server-error-messages.ts
+msgctxt "server-error"
+msgid "対象年齢種別を1つ以上選択してください"
+msgstr "対象年齢種別を1つ以上選択してください"
 
 #: app/routes/($lang).generation._index/components/config-view/generation-config-i2i.tsx
 msgid "任意の画像から、画像生成することができます ※機能紹介動画"
@@ -22073,6 +23523,11 @@ msgstr "*タイトル"
 msgid "見つかりませんでした。言葉を短くするか、下の「困ったときは」から聞いてください。"
 msgstr "見つかりませんでした。言葉を短くするか、下の「困ったときは」から聞いてください。"
 
+#: app/lib/server-error-messages.ts
+msgctxt "server-error"
+msgid "引く回数が正しくありません"
+msgstr "引く回数が正しくありません"
+
 #: app/routes/($lang).generation._index/components/scene-3d/scene-3d-light-panel.tsx
 msgid "光源を足すと、見た目に陰影と影が出て、生成に照明の言葉が足されます（最大4つ）"
 msgstr "光源を足すと、見た目に陰影と影が出て、生成に照明の言葉が足されます（最大4つ）"
@@ -22129,6 +23584,11 @@ msgctxt "gacha-prize"
 msgid "回路を走る水色と桃色の光"
 msgstr "回路を走る水色と桃色の光"
 
+#: app/lib/prompt-keyword-labels.ts
+msgctxt "prompt-keyword"
+msgid "プール"
+msgstr "プール"
+
 #: app/routes/($lang)._main.support.chat/components/support-desk.tsx
 #: app/routes/($lang).settings.push-notification/components/setting-fcm-form.tsx
 msgid "確認しています…"
@@ -22163,6 +23623,11 @@ msgstr "現在、あなたは「{currentPassName}」をご利用中です。"
 #: app/lib/user-models/constants.ts
 msgid "権利侵害・無断転載"
 msgstr "権利侵害・無断転載"
+
+#: app/lib/server-error-messages.ts
+msgctxt "server-error"
+msgid "過去の日時は指定できません"
+msgstr "過去の日時は指定できません"
 
 #: app/routes/($lang)._main.new.image/components/post-form-item-video.tsx
 msgid "動画のサイズは{maxSizeLabel}以下にしてください"
@@ -22244,6 +23709,11 @@ msgstr "低画質（軽い）"
 #: app/components/user-models/user-model-limit-card.tsx
 msgid "1か月に登録できる容量：無料 {freeLimit}GB・ライト {liteLimit}GB・スタンダード {standardLimit}GB・プレミアム {premiumLimit}GB"
 msgstr "1か月に登録できる容量：無料 {freeLimit}GB・ライト {liteLimit}GB・スタンダード {standardLimit}GB・プレミアム {premiumLimit}GB"
+
+#: app/lib/prompt-keyword-labels.ts
+msgctxt "prompt-keyword"
+msgid "ベッド"
+msgstr "ベッド"
 
 #. placeholder {0}: responses.length
 #: app/routes/($lang).my.comments/components/my-comment-history.tsx
@@ -22423,6 +23893,11 @@ msgstr "同時に生成できる数"
 msgid "削除できませんでした"
 msgstr "削除できませんでした"
 
+#: app/lib/prompt-keyword-labels.ts
+msgctxt "prompt-keyword"
+msgid "異世界"
+msgstr "異世界"
+
 #: app/routes/($lang)._main.posts.$post._index/components/work-action-bookmark.tsx
 msgid "ブックマークから削除しました。"
 msgstr "ブックマークから削除しました。"
@@ -22491,9 +23966,19 @@ msgstr "2.5D・セミリアルのAIイラスト"
 msgid "はじめて投稿した人の作品です。いいねで応援しよう"
 msgstr "はじめて投稿した人の作品です。いいねで応援しよう"
 
+#: app/lib/prompt-keyword-labels.ts
+msgctxt "prompt-keyword"
+msgid "誕生日"
+msgstr "誕生日"
+
 #: app/routes/($lang).requests.$request/route.tsx
 msgid "修正をお願いしました"
 msgstr "修正をお願いしました"
+
+#: app/lib/prompt-keyword-labels.ts
+msgctxt "prompt-keyword"
+msgid "カフェ"
+msgstr "カフェ"
 
 #: app/routes/($lang).generation._index/components/config-view/generation-lora-switch-dialog.tsx
 msgid "LoRA をつけたまま切り替える"
@@ -22596,6 +24081,11 @@ msgstr "カメラの操作を開く"
 #: app/routes/($lang).settings.points/components/purchase-premium-coins-dialog.tsx
 msgid "いまの保有"
 msgstr "いまの保有"
+
+#: app/lib/server-error-messages.ts
+msgctxt "server-error"
+msgid "宣伝枠の購入を確認しています。しばらくしても出ないときはお問い合わせください"
+msgstr "宣伝枠の購入を確認しています。しばらくしても出ないときはお問い合わせください"
 
 #: app/routes/($lang)._main._index/route.tsx
 #: app/routes/($lang).r._index/route.tsx
@@ -22739,6 +24229,11 @@ msgstr "デフォルトのスタンプ"
 msgid "回転"
 msgstr "回転"
 
+#: app/lib/server-error-messages.ts
+msgctxt "server-error"
+msgid "有料プランの解約に失敗したため、退会できませんでした。時間をおいてもう一度お試しください。"
+msgstr "有料プランの解約に失敗したため、退会できませんでした。時間をおいてもう一度お試しください。"
+
 #: app/routes/($lang)._main.generation.about/components/generation-about-plan-section.tsx
 msgid "もっと生成するならプランがおすすめ"
 msgstr "もっと生成するならプランがおすすめ"
@@ -22751,6 +24246,11 @@ msgstr "コインの残高を見る"
 msgctxt "Favorite tags"
 msgid "お気に入りタグの管理"
 msgstr "お気に入りタグの管理"
+
+#: app/lib/server-error-messages.ts
+msgctxt "server-error"
+msgid "提案が見つかりません"
+msgstr "提案が見つかりません"
 
 #: app/routes/($lang).generation_.studio/utils/studio-catalog.ts
 msgid "一人掛けソファ"
@@ -22798,11 +24298,21 @@ msgctxt "Most Comments"
 msgid "コメント数"
 msgstr "コメント数"
 
+#: app/lib/server-error-messages.ts
+msgctxt "server-error"
+msgid "この枠の購入を確認しています。しばらくしても使えないときはお問い合わせください"
+msgstr "この枠の購入を確認しています。しばらくしても使えないときはお問い合わせください"
+
 #: app/routes/($lang)._main._index/components/home-feed-tab-content.tsx
 #: app/routes/($lang)._main._index/components/home-new-users-works-section.tsx
 #: app/routes/($lang).r._index/route.tsx
 msgid "新規クリエイターの初投稿作品"
 msgstr "新規クリエイターの初投稿作品"
+
+#: app/lib/server-error-messages.ts
+msgctxt "server-error"
+msgid "画像生成のモデルのレーティングは0~1の整数で指定してください"
+msgstr "画像生成のモデルのレーティングは0~1の整数で指定してください"
 
 #: app/components/genre-works/genre-works-config.ts
 msgid "このページは誰が見られますか？"
@@ -22983,6 +24493,11 @@ msgstr "細かいが少し時間がかかる"
 msgid "AI評価をリクエスト"
 msgstr "AI評価をリクエスト"
 
+#: app/lib/prompt-keyword-labels.ts
+msgctxt "prompt-keyword"
+msgid "バルコニー"
+msgstr "バルコニー"
+
 #: app/components/pictor-run/pictor-run-overlay.tsx
 msgid "表示を隠す"
 msgstr "表示を隠す"
@@ -23020,6 +24535,11 @@ msgstr "このスタンプを送る"
 #: app/components/page/login-page.tsx
 msgid "ログインしたら、続きをご案内しますね！"
 msgstr "ログインしたら、続きをご案内しますね！"
+
+#: app/lib/prompt-keyword-labels.ts
+msgctxt "prompt-keyword"
+msgid "目"
+msgstr "目"
 
 #: app/utils/leave-survey.ts
 msgid "不具合・エラーで使えなかった"
@@ -23060,6 +24580,11 @@ msgstr "「プロフィールに実績を表示しない」がオンのあいだ
 #: app/components/plan-upsell/member-limit-upsell.tsx
 msgid "{nextName}プランに変更します"
 msgstr "{nextName}プランに変更します"
+
+#: app/lib/server-error-messages.ts
+msgctxt "server-error"
+msgid "ユーザのフォローに失敗しました。"
+msgstr "ユーザのフォローに失敗しました。"
 
 #: app/routes/($lang).events.aipictors-4th-anniversary/route.tsx
 msgid " 作品"
@@ -23175,6 +24700,16 @@ msgstr "ツール"
 #: app/utils/leave-survey.ts
 msgid "生成した絵の品質が合わなかった"
 msgstr "生成した絵の品質が合わなかった"
+
+#: app/lib/server-error-messages.ts
+msgctxt "server-error"
+msgid "他人のプライベートフォルダは取得することができません"
+msgstr "他人のプライベートフォルダは取得することができません"
+
+#: app/lib/prompt-keyword-labels.ts
+msgctxt "prompt-keyword"
+msgid "プールサイド"
+msgstr "プールサイド"
 
 #: app/config.ts
 msgctxt "meta"
@@ -23376,6 +24911,11 @@ msgstr "削除すると一覧に表示されなくなり、生成にも使えな
 msgid "このモデルはまだ生成に使えません"
 msgstr "このモデルはまだ生成に使えません"
 
+#: app/lib/server-error-messages.ts
+msgctxt "server-error"
+msgid "ステップ数が上限を超えています、1以上30以下の値を入力してください。"
+msgstr "ステップ数が上限を超えています、1以上30以下の値を入力してください。"
+
 #. placeholder {0}: model.displayName
 #: app/routes/($lang)._main.models.$model/components/ai-model-related.tsx
 msgid "{0}で生成した作品の例"
@@ -23496,6 +25036,16 @@ msgstr "連携を解除しますか？"
 msgid "まだ応援コインの受け取り履歴はありません。"
 msgstr "まだ応援コインの受け取り履歴はありません。"
 
+#: app/lib/server-error-messages.ts
+msgctxt "server-error"
+msgid "ウェブ版（クレジットカード等）で加入中のプランがあるため、App Store のプランを反映できませんでした。ウェブ版の［Aipictors+］ページでプランを解約してから、アプリで［購入を復元］してください。"
+msgstr "ウェブ版（クレジットカード等）で加入中のプランがあるため、App Store のプランを反映できませんでした。ウェブ版の［Aipictors+］ページでプランを解約してから、アプリで［購入を復元］してください。"
+
+#: app/lib/server-error-messages.ts
+msgctxt "server-error"
+msgid "規約違反（複数アカウントでの生成、無修正画像の生成、児童ポルノの生成）が検出されたため生成停止しております。"
+msgstr "規約違反（複数アカウントでの生成、無修正画像の生成、児童ポルノの生成）が検出されたため生成停止しております。"
+
 #: app/utils/leave-survey.ts
 msgid "無断転載・なりすまし"
 msgstr "無断転載・なりすまし"
@@ -23529,6 +25079,11 @@ msgstr "タグからAIイラストを探す"
 msgid "モザイクが必要な部分が写っていたため、年齢種別を「R-18」にして投稿しました。"
 msgstr "モザイクが必要な部分が写っていたため、年齢種別を「R-18」にして投稿しました。"
 
+#: app/lib/prompt-keyword-labels.ts
+msgctxt "prompt-keyword"
+msgid "翼"
+msgstr "翼"
+
 #: app/routes/($lang).generation._index/components/submission-view/generation-notice.tsx
 msgid "生成の仕組みを新しくしました。以前と仕上がりが違ったり、うまく動かなかったりする場合があります。"
 msgstr "生成の仕組みを新しくしました。以前と仕上がりが違ったり、うまく動かなかったりする場合があります。"
@@ -23536,6 +25091,11 @@ msgstr "生成の仕組みを新しくしました。以前と仕上がりが違
 #: app/components/gacha/gacha-performance.tsx
 msgid "画像を準備中…"
 msgstr "画像を準備中…"
+
+#: app/lib/server-error-messages.ts
+msgctxt "server-error"
+msgid "この購入は別のアカウントに紐付いています"
+msgstr "この購入は別のアカウントに紐付いています"
 
 #: app/routes/($lang)._main.help._index/components/help-sections.ts
 msgid "応援・収益"
@@ -23696,6 +25256,11 @@ msgctxt "Creators you might like"
 msgid "おすすめのクリエイター"
 msgstr "おすすめのクリエイター"
 
+#: app/lib/prompt-keyword-labels.ts
+msgctxt "prompt-keyword"
+msgid "紫髪"
+msgstr "紫髪"
+
 #: app/routes/($lang)._main.models.$model/components/ai-model-works-layout.tsx
 msgid "条件をリセット"
 msgstr "条件をリセット"
@@ -23752,6 +25317,11 @@ msgstr "You can check your posting and editing history"
 #: app/routes/($lang).requests.$request/route.tsx
 msgid "取引が完了しました"
 msgstr "取引が完了しました"
+
+#: app/lib/prompt-keyword-labels.ts
+msgctxt "prompt-keyword"
+msgid "雪"
+msgstr "雪"
 
 #: app/routes/($lang).requests.manage/route.tsx
 msgid "進行中"
@@ -23810,6 +25380,11 @@ msgstr "このページをすべて選択"
 msgctxt "Replies"
 msgid "コメント"
 msgstr "コメント"
+
+#: app/lib/server-error-messages.ts
+msgctxt "server-error"
+msgid "公開状態のスタンプが見つかりませんでした。"
+msgstr "公開状態のスタンプが見つかりませんでした。"
 
 #: app/routes/($lang)._main.help._index/components/help-sections.ts
 msgid "もっと楽しむ"
@@ -23997,6 +25572,11 @@ msgctxt "gacha-prize"
 msgid "銀の三日月"
 msgstr "銀の三日月"
 
+#: app/lib/server-error-messages.ts
+msgctxt "server-error"
+msgid "フォルダのウォッチの解除に失敗しました。"
+msgstr "フォルダのウォッチの解除に失敗しました。"
+
 #: app/routes/($lang).generation._index/components/config-view/generation-config-scale.tsx
 msgid "CFG を下げる"
 msgstr "CFG を下げる"
@@ -24152,6 +25732,11 @@ msgstr "まだ記録がありません。最初の 1 位になりましょう！
 msgid "あと{hours}時間{minutes}分（月曜0時）で枠が戻ります"
 msgstr "あと{hours}時間{minutes}分（月曜0時）で枠が戻ります"
 
+#: app/lib/server-error-messages.ts
+msgctxt "server-error"
+msgid "フォルダの作品の削除に失敗しました。"
+msgstr "フォルダの作品の削除に失敗しました。"
+
 #: app/routes/($lang).generation_.studio/components/studio-layer-detail.tsx
 msgid "この素材は見つかりませんでした"
 msgstr "この素材は見つかりませんでした"
@@ -24180,9 +25765,19 @@ msgstr "フリーコイン・7日有効"
 msgid "第3指"
 msgstr "第3指"
 
+#: app/lib/server-error-messages.ts
+msgctxt "server-error"
+msgid "キャラクターが見つかりません"
+msgstr "キャラクターが見つかりません"
+
 #: app/routes/($lang)._main.models.u.$id/components/user-model-detail.tsx
 msgid "削除されたか、URL が間違っている可能性があります"
 msgstr "削除されたか、URL が間違っている可能性があります"
+
+#: app/lib/prompt-keyword-labels.ts
+msgctxt "prompt-keyword"
+msgid "メカ娘"
+msgstr "メカ娘"
 
 #: app/routes/($lang).my/components/my-contents.tsx
 msgctxt "Notices"
@@ -24324,6 +25919,16 @@ msgstr "ガチャを引く"
 msgid "成人体型の人形のポーズです。生成するときは R18 の設定・利用規約に従ってください"
 msgstr "成人体型の人形のポーズです。生成するときは R18 の設定・利用規約に従ってください"
 
+#: app/lib/server-error-messages.ts
+msgctxt "server-error"
+msgid "権限がありません"
+msgstr "権限がありません"
+
+#: app/lib/prompt-keyword-labels.ts
+msgctxt "prompt-keyword"
+msgid "夏"
+msgstr "夏"
+
 #: app/routes/($lang)._main._index/components/home-daily-theme-card.tsx
 msgid "参加してみよう"
 msgstr "参加してみよう"
@@ -24380,6 +25985,11 @@ msgstr "無料と比べるプラン"
 #: app/routes/($lang)._main.guideline/components/guideline-article.tsx
 msgid "コミュニティガイドライン"
 msgstr "コミュニティガイドライン"
+
+#: app/lib/server-error-messages.ts
+msgctxt "server-error"
+msgid "この作品に対する権限がありません"
+msgstr "この作品に対する権限がありません"
 
 #: app/routes/($lang)._main.presskit._index/route.tsx
 msgid "正方形ロゴ（パターン2）"
@@ -24640,6 +26250,11 @@ msgstr "内容調査"
 msgid "参考画像（任意）"
 msgstr "参考画像（任意）"
 
+#: app/lib/server-error-messages.ts
+msgctxt "server-error"
+msgid "作品への推しは終了しました"
+msgstr "作品への推しは終了しました"
+
 #: app/routes/($lang)._main.admin.ai-models/route.tsx
 msgid "表示中"
 msgstr "表示中"
@@ -24647,6 +26262,11 @@ msgstr "表示中"
 #: app/components/user-models/user-model-metadata-fields.tsx
 msgid "どんな絵柄になるか、おすすめの使い方、学習元の権利についてなど"
 msgstr "どんな絵柄になるか、おすすめの使い方、学習元の権利についてなど"
+
+#: app/lib/server-error-messages.ts
+msgctxt "server-error"
+msgid "コメント投稿が制限されています。"
+msgstr "コメント投稿が制限されています。"
 
 #: app/routes/($lang).generation._index/components/generation-task-sheet-view-content.tsx
 #: app/routes/($lang).generation._index/components/generation-view/generation-canvas-actions.tsx
@@ -24672,6 +26292,11 @@ msgstr "{0}さんの提案"
 msgctxt "meta"
 msgid "動画投稿"
 msgstr "動画投稿"
+
+#: app/lib/server-error-messages.ts
+msgctxt "server-error"
+msgid "Gemini Nano Banana / Gemini Nano Banana 2 はLite / Standard / Premiumプラン限定です。Liteプランは1日3回まで、Standard / Premiumプランは回数制限なしで利用できます。"
+msgstr "Gemini Nano Banana / Gemini Nano Banana 2 はLite / Standard / Premiumプラン限定です。Liteプランは1日3回まで、Standard / Premiumプランは回数制限なしで利用できます。"
 
 #: app/routes/($lang).settings.push-notification/components/setting-fcm-form.tsx
 msgid "ボタンを押してブラウザの確認で「許可」を選ぶと、すぐにテスト通知が届きます。"
@@ -24872,6 +26497,11 @@ msgstr "ライト"
 msgid "口座や本人確認の情報は、送金サービスの Stripe が管理します。Aipictors は口座番号を保存しません。"
 msgstr "口座や本人確認の情報は、送金サービスの Stripe が管理します。Aipictors は口座番号を保存しません。"
 
+#: app/lib/prompt-keyword-labels.ts
+msgctxt "prompt-keyword"
+msgid "【東方】パチュリー・ノーレッジ"
+msgstr "【東方】パチュリー・ノーレッジ"
+
 #: app/routes/($lang)._main.guideline/components/guideline-article.tsx
 msgid "他ユーザーの作品の無断転載"
 msgstr "他ユーザーの作品の無断転載"
@@ -24879,6 +26509,11 @@ msgstr "他ユーザーの作品の無断転載"
 #: app/routes/($lang).my.events/route.tsx
 msgid "終了する"
 msgstr "終了する"
+
+#: app/lib/server-error-messages.ts
+msgctxt "server-error"
+msgid "スタンプIDが空です。"
+msgstr "スタンプIDが空です。"
 
 #: app/config.ts
 msgctxt "meta"
@@ -24927,6 +26562,11 @@ msgstr "使えるスタンプはありません"
 #: app/routes/($lang).generation._index/components/generation-seo-section.tsx
 msgid "このほか、みんながアップロードした LoRA・チェックポイントも使えます。"
 msgstr "このほか、みんながアップロードした LoRA・チェックポイントも使えます。"
+
+#: app/lib/prompt-keyword-labels.ts
+msgctxt "prompt-keyword"
+msgid "図書館"
+msgstr "図書館"
 
 #: app/routes/($lang)._main.new.text/route.tsx
 msgid "破棄"
@@ -25023,9 +26663,19 @@ msgstr "画風"
 msgid "{importSource} から取り込み中です。完了すると生成に使えるようになります（大きなモデルは少し時間がかかります）"
 msgstr "{importSource} から取り込み中です。完了すると生成に使えるようになります（大きなモデルは少し時間がかかります）"
 
+#: app/lib/prompt-keyword-labels.ts
+msgctxt "prompt-keyword"
+msgid "ロボット"
+msgstr "ロボット"
+
 #: app/routes/($lang).generation._index/components/prompt-view/generation-mobile-prompt-composer.tsx
 msgid "プロンプトを編集"
 msgstr "プロンプトを編集"
+
+#: app/lib/server-error-messages.ts
+msgctxt "server-error"
+msgid "ユーザのミュートに失敗しました。"
+msgstr "ユーザのミュートに失敗しました。"
 
 #: app/routes/($lang)._main.help._index/components/help-sections.ts
 msgid "みんなのスタンプを保存して使える"
@@ -25186,6 +26836,11 @@ msgstr "プロンプトなし"
 msgid "サイト運営を手伝って頂いております。"
 msgstr "サイト運営を手伝って頂いております。"
 
+#: app/lib/server-error-messages.ts
+msgctxt "server-error"
+msgid "この年齢区分の宣伝枠はコインで購入済みです。終わってから宣伝してください。"
+msgstr "この年齢区分の宣伝枠はコインで購入済みです。終わってから宣伝してください。"
+
 #: app/components/auto-translated-text.tsx
 msgid "原文を表示"
 msgstr "原文を表示"
@@ -25229,6 +26884,11 @@ msgstr "リクエスト中..."
 msgid "高度な画像フィルター"
 msgstr "高度な画像フィルター"
 
+#: app/lib/server-error-messages.ts
+msgctxt "server-error"
+msgid "シリーズが見つかりませんでした。"
+msgstr "シリーズが見つかりませんでした。"
+
 #: app/routes/($lang)._main.invite/components/invite-guest-panel.tsx
 msgid "ログイン / 無料で登録"
 msgstr "ログイン / 無料で登録"
@@ -25270,6 +26930,11 @@ msgstr "女性"
 #: app/routes/($lang)._main._index/components/home-quick-preview-bar.tsx
 msgid "閉じる（新しいお知らせが来たらまた出ます）"
 msgstr "閉じる（新しいお知らせが来たらまた出ます）"
+
+#: app/lib/server-error-messages.ts
+msgctxt "server-error"
+msgid "セッションの作成に失敗しました。"
+msgstr "セッションの作成に失敗しました。"
 
 #: app/routes/($lang)._main.themes.proposals._index/components/theme-proposal-report-dialog.tsx
 #: app/routes/($lang).events.$event._index/components/user-event-report-dialog.tsx
@@ -25329,6 +26994,11 @@ msgstr "キーワード"
 msgid "金額"
 msgstr "金額"
 
+#: app/lib/server-error-messages.ts
+msgctxt "server-error"
+msgid "スタンプがマイスタンプ内に存在します。"
+msgstr "スタンプがマイスタンプ内に存在します。"
+
 #. placeholder {0}: props.inProgressNormalCount
 #: app/routes/($lang).generation._index/components/in-progress-generation-card.tsx
 msgid "優先生成：{0}人をスキップ中"
@@ -25341,6 +27011,11 @@ msgstr "強"
 #: app/routes/($lang)._main.help._index/components/help-sections.ts
 msgid "リクエストありがとう！描くね"
 msgstr "リクエストありがとう！描くね"
+
+#: app/lib/prompt-keyword-labels.ts
+msgctxt "prompt-keyword"
+msgid "【東方】フランドール・スカーレット"
+msgstr "【東方】フランドール・スカーレット"
 
 #: app/routes/($lang)._main.milestones/route.tsx
 msgid "Web版"
@@ -25507,6 +27182,16 @@ msgstr "超レア"
 msgid "準備しています…"
 msgstr "準備しています…"
 
+#: app/lib/server-error-messages.ts
+msgctxt "server-error"
+msgid "お題は2文字以上80文字以下で入力してください"
+msgstr "お題は2文字以上80文字以下で入力してください"
+
+#: app/lib/server-error-messages.ts
+msgctxt "server-error"
+msgid "生成メモの削除に失敗しました。"
+msgstr "生成メモの削除に失敗しました。"
+
 #: app/lib/achievements/achievement-ui.ts
 #: app/routes/($lang)._main.themes._index/components/theme-hero.tsx
 msgid "画像を生成する"
@@ -25641,6 +27326,11 @@ msgstr "AI illustration monthly ranking information"
 #: app/lib/requests-api.ts
 msgid "納品と修正のお願いは取り消せません"
 msgstr "納品と修正のお願いは取り消せません"
+
+#: app/lib/prompt-keyword-labels.ts
+msgctxt "prompt-keyword"
+msgid "濡れ髪"
+msgstr "濡れ髪"
 
 #: app/components/creator-reward-badge.tsx
 msgid "手続き中"
@@ -25831,6 +27521,11 @@ msgstr "画像を読み込めませんでした。通信の良い所でもう一
 msgid "理由を教えてください"
 msgstr "理由を教えてください"
 
+#: app/lib/server-error-messages.ts
+msgctxt "server-error"
+msgid "有料プランが自動で更新されます。一時停止の前に解約の予約をしてください（期間の終わりまでは使えます）。"
+msgstr "有料プランが自動で更新されます。一時停止の前に解約の予約をしてください（期間の終わりまでは使えます）。"
+
 #: app/routes/($lang).generation_.studio/components/studio-fidelity-chips.tsx
 msgid "ポーズの忠実さ"
 msgstr "ポーズの忠実さ"
@@ -25842,6 +27537,11 @@ msgstr "次の 1 回で好きな景品（UUR 以外）と交換！"
 #: app/routes/($lang).generation._index/components/scene-3d/scene-3d-editor.tsx
 msgid "人形を追加"
 msgstr "人形を追加"
+
+#: app/lib/server-error-messages.ts
+msgctxt "server-error"
+msgid "既に応答済みです"
+msgstr "既に応答済みです"
 
 #. placeholder {0}: free.dailyFreeCoins
 #. placeholder {1}: free.dailyImages
@@ -25913,6 +27613,16 @@ msgstr "最初に当てた 1 人だけが持てる枠です。当たった枠は
 msgid "Aipictorsアプリは、AIイラスト・AIフォト・AI小説を投稿できるSNSアプリです。"
 msgstr "Aipictorsアプリは、AIイラスト・AIフォト・AI小説を投稿できるSNSアプリです。"
 
+#: app/lib/server-error-messages.ts
+msgctxt "server-error"
+msgid "既にいいね済みです。"
+msgstr "既にいいね済みです。"
+
+#: app/lib/prompt-keyword-labels.ts
+msgctxt "prompt-keyword"
+msgid "動物"
+msgstr "動物"
+
 #: app/routes/($lang).settings.sticker/components/my-stickers-list.tsx
 msgid "まだ追加したスタンプはありません"
 msgstr "まだ追加したスタンプはありません"
@@ -25928,6 +27638,11 @@ msgstr "カバー画像を切り抜きました"
 #: app/routes/($lang)._main.posts.$post._index/components/comment-appeal-dialog.tsx
 msgid "コメント審査に異議申し立て"
 msgstr "コメント審査に異議申し立て"
+
+#: app/lib/server-error-messages.ts
+msgctxt "server-error"
+msgid "アカウントは一時停止中です。再開すると使えるようになります。"
+msgstr "アカウントは一時停止中です。再開すると使えるようになります。"
 
 #: app/components/gacha/gacha-prize-messages.ts
 msgctxt "gacha-prize"
@@ -25978,6 +27693,16 @@ msgstr "不明なエラーです。"
 #: app/routes/($lang)._main.plus._index/components/plus-faq.tsx
 msgid "使わない月だけ止められますか？"
 msgstr "使わない月だけ止められますか？"
+
+#: app/lib/server-error-messages.ts
+msgctxt "server-error"
+msgid "スタンプの作成に失敗しました。"
+msgstr "スタンプの作成に失敗しました。"
+
+#: app/lib/server-error-messages.ts
+msgctxt "server-error"
+msgid "権限のない操作です"
+msgstr "権限のない操作です"
 
 #: app/routes/($lang).generation_.studio/utils/studio-doll-shape.ts
 msgid "筋肉"
@@ -26140,6 +27865,11 @@ msgctxt "meta"
 msgid "有料リクエストのプランで作られ、依頼者が公開を許可した作品（透かし入り）"
 msgstr "有料リクエストのプランで作られ、依頼者が公開を許可した作品（透かし入り）"
 
+#: app/lib/server-error-messages.ts
+msgctxt "server-error"
+msgid "提案IDが不正です"
+msgstr "提案IDが不正です"
+
 #: app/routes/($lang)._main.posts.$post._index/components/add-sticker-dialog.tsx
 msgid "PNG・JPG・WebP・アニメーション（GIF / APNG / WebP）"
 msgstr "PNG・JPG・WebP・アニメーション（GIF / APNG / WebP）"
@@ -26204,6 +27934,11 @@ msgstr "回り込み"
 msgid "説明・カバー・年齢制限"
 msgstr "説明・カバー・年齢制限"
 
+#: app/lib/server-error-messages.ts
+msgctxt "server-error"
+msgid "フォルダの更新に失敗しました。"
+msgstr "フォルダの更新に失敗しました。"
+
 #: app/routes/($lang).generation._index/components/photo-composite/photo-composite-dialog.tsx
 msgid "服・動作・持ち物"
 msgstr "服・動作・持ち物"
@@ -26228,6 +27963,11 @@ msgstr "R18のモザイクを外す"
 #: app/routes/($lang).generation._index/components/generation-user-model-from-url.tsx
 msgid "LoRA「{modelName}」を追加しました"
 msgstr "LoRA「{modelName}」を追加しました"
+
+#: app/lib/server-error-messages.ts
+msgctxt "server-error"
+msgid "本文ファイルURLが空です"
+msgstr "本文ファイルURLが空です"
 
 #: app/routes/($lang).settings.push-notification/route.tsx
 msgid "ブラウザでこのサイトの通知を許可しているか"
@@ -26261,6 +28001,11 @@ msgstr "イベント専用ページはこちら"
 msgctxt "meta"
 msgid "R18 のタグ一覧"
 msgstr "R18 のタグ一覧"
+
+#: app/lib/server-error-messages.ts
+msgctxt "server-error"
+msgid "この App Store の購入は別の Aipictors アカウントに紐付いているため、このアカウントには反映できません"
+msgstr "この App Store の購入は別の Aipictors アカウントに紐付いているため、このアカウントには反映できません"
 
 #: app/routes/($lang)._main.help._index/components/help-sections.ts
 msgid "アイコン・ヘッダー・自己紹介はプロフィール設定から。公開するメールアドレスは任意で、ログイン用のメールとは別です。"
@@ -26432,6 +28177,11 @@ msgctxt "meta"
 msgid "コインの残高・履歴・有効期限を確認できます"
 msgstr "コインの残高・履歴・有効期限を確認できます"
 
+#: app/lib/prompt-keyword-labels.ts
+msgctxt "prompt-keyword"
+msgid "電車"
+msgstr "電車"
+
 #: app/routes/($lang)._main.themes.proposals._index/route.tsx
 msgid "絞り込みを変えるか、最初の提案をしてみましょう。"
 msgstr "絞り込みを変えるか、最初の提案をしてみましょう。"
@@ -26463,6 +28213,11 @@ msgstr "18歳以上の方だけがご覧いただけます。18歳未満の方�
 #: app/routes/($lang).generation_.studio/components/studio-pose-library.tsx
 msgid "R18 のポーズは成人体型の人形だけに使えます。選ぶと、成人体型の人形に切り替わります"
 msgstr "R18 のポーズは成人体型の人形だけに使えます。選ぶと、成人体型の人形に切り替わります"
+
+#: app/lib/server-error-messages.ts
+msgctxt "server-error"
+msgid "申し訳ございません、予約投稿は最大10件まで可能です。"
+msgstr "申し訳ございません、予約投稿は最大10件まで可能です。"
 
 #: app/routes/($lang)._main.support.chat/components/sender-message.tsx
 msgid "既読"
@@ -26546,6 +28301,11 @@ msgstr "変更できませんでした"
 msgid "簡単、本格生成。"
 msgstr "簡単、本格生成。"
 
+#: app/lib/server-error-messages.ts
+msgctxt "server-error"
+msgid "ユーザのプロフィールの作成に失敗しました。"
+msgstr "ユーザのプロフィールの作成に失敗しました。"
+
 #: app/routes/($lang).generation._index/components/config-view/generation-config-count.tsx
 msgid "続けて生成する回数（予約生成）"
 msgstr "続けて生成する回数（予約生成）"
@@ -26570,6 +28330,11 @@ msgstr "選んでいたモデルで生成する"
 msgctxt "Why are you reporting this?"
 msgid "通報の理由を書いてください"
 msgstr "通報の理由を書いてください"
+
+#: app/lib/server-error-messages.ts
+msgctxt "server-error"
+msgid "他のイベントで使用中の主タグは設定できません"
+msgstr "他のイベントで使用中の主タグは設定できません"
 
 #: app/routes/($lang)._main.guideline/components/guideline-article.tsx
 msgid "個人情報の無断公開"
@@ -26684,6 +28449,11 @@ msgstr "応援が報酬としてたまっていく♪"
 msgid "受け取る枚数"
 msgstr "受け取る枚数"
 
+#: app/lib/server-error-messages.ts
+msgctxt "server-error"
+msgid "非サブスクユーザーまたはプラン取得エラー、IP制限チェックを継続"
+msgstr "非サブスクユーザーまたはプラン取得エラー、IP制限チェックを継続"
+
 #: app/routes/($lang)._main.new.image/components/post-text-cover-crop-button.tsx
 msgid "画像を読み込めませんでした。もう一度お試しください"
 msgstr "画像を読み込めませんでした。もう一度お試しください"
@@ -26717,6 +28487,11 @@ msgstr "「{search}」に合うスタンプはありません"
 msgid "検索を閉じる"
 msgstr "検索を閉じる"
 
+#: app/lib/prompt-keyword-labels.ts
+msgctxt "prompt-keyword"
+msgid "リビング"
+msgstr "リビング"
+
 #: app/routes/($lang).generation_.studio/components/studio-camera-controls.tsx
 msgid "ズームアウト"
 msgstr "ズームアウト"
@@ -26746,9 +28521,19 @@ msgstr "年 ¥{yearlyPrice}（税込）をまとめてお支払い{yearlyUsd}"
 msgid "ランキング一覧"
 msgstr "ランキング一覧"
 
+#: app/lib/server-error-messages.ts
+msgctxt "server-error"
+msgid "申し訳ございません、年齢制限の変更はできません。"
+msgstr "申し訳ございません、年齢制限の変更はできません。"
+
 #: app/routes/($lang).generation._index/components/scene-3d/scene-3d-light-panel.tsx
 msgid "太陽"
 msgstr "太陽"
+
+#: app/lib/server-error-messages.ts
+msgctxt "server-error"
+msgid "Google Play に問い合わせできませんでした。時間をおいてもう一度お試しください"
+msgstr "Google Play に問い合わせできませんでした。時間をおいてもう一度お試しください"
 
 #: app/routes/($lang).generation_.studio/components/studio-camera-panel.tsx
 #: app/routes/($lang).generation._index/components/scene-3d/scene-3d-editor.tsx
@@ -26769,6 +28554,11 @@ msgstr "自動更新なしの1か月・1年のパスとプレミアムコイン�
 msgctxt "gacha-prize"
 msgid "黒曜の金環"
 msgstr "黒曜の金環"
+
+#: app/lib/server-error-messages.ts
+msgctxt "server-error"
+msgid "タグを1つ以上設定してください"
+msgstr "タグを1つ以上設定してください"
 
 #: app/routes/($lang)._main.gacha.rates/route.tsx
 msgid "上の表は、いまの UUR の残り数（{remaining} / {total}）での実際の割合です（読み込み中は全部残っているときの値）。"
@@ -27004,6 +28794,11 @@ msgstr "This page is displayed when the settings are completed"
 #~ msgid "AI画像投稿サイト・生成サイト"
 #~ msgstr "AI画像投稿サイト・生成サイト"
 
+#: app/lib/prompt-keyword-labels.ts
+msgctxt "prompt-keyword"
+msgid "フカン"
+msgstr "フカン"
+
 #: app/routes/($lang).settings._index/components/settings-navigation.tsx
 #: app/routes/($lang).settings._index/utils/settings-pages.ts
 #: app/routes/($lang).settings.advertisements/route.tsx
@@ -27180,6 +28975,11 @@ msgstr "スタンダードプラン"
 msgid "浮遊・手を伸ばす"
 msgstr "浮遊・手を伸ばす"
 
+#: app/lib/server-error-messages.ts
+msgctxt "server-error"
+msgid "操作するコイン数を指定してください。"
+msgstr "操作するコイン数を指定してください。"
+
 #: app/routes/($lang).video-generation._index/components/video-generation-page.tsx
 #~ msgid "今日 {usedToday} / {perDay} 本"
 #~ msgstr "今日 {usedToday} / {perDay} 本"
@@ -27188,6 +28988,11 @@ msgstr "浮遊・手を伸ばす"
 msgctxt "Previous"
 msgid "前の画像"
 msgstr "前の画像"
+
+#: app/lib/prompt-keyword-labels.ts
+msgctxt "prompt-keyword"
+msgid "学生"
+msgstr "学生"
 
 #: app/routes/($lang).requests.my-plans/route.tsx
 msgid "価格"
@@ -27223,6 +29028,11 @@ msgstr "日本語の文章からプロンプトを作って生成できます。
 #: app/routes/($lang)._main.new.image/components/image-generation-selector-dialog.tsx
 msgid "生成した画像がまだありません"
 msgstr "生成した画像がまだありません"
+
+#: app/lib/prompt-keyword-labels.ts
+msgctxt "prompt-keyword"
+msgid "パフ"
+msgstr "パフ"
 
 #: app/components/genre-works/genre-works-config.ts
 msgid "ネオンの未来都市"
@@ -27272,6 +29082,11 @@ msgstr "描いてほしいもの"
 #: app/routes/($lang).settings.creator-rewards/components/creator-rewards-page.tsx
 msgid "振込の記録"
 msgstr "振込の記録"
+
+#: app/lib/server-error-messages.ts
+msgctxt "server-error"
+msgid "商業用の広告や宣伝、勧誘を目的とする投稿は禁止とさせていただいています。詳細は規約をご確認ください。"
+msgstr "商業用の広告や宣伝、勧誘を目的とする投稿は禁止とさせていただいています。詳細は規約をご確認ください。"
 
 #: app/routes/($lang)._main.help._index/components/help-sections.ts
 msgctxt "Posting your work"
@@ -27333,6 +29148,11 @@ msgstr "登録の途中です。下のボタンから続きを入力してくだ
 msgid "宣伝枠の案内"
 msgstr "宣伝枠の案内"
 
+#: app/lib/prompt-keyword-labels.ts
+msgctxt "prompt-keyword"
+msgid "廃墟"
+msgstr "廃墟"
+
 #: app/utils/leave-survey.ts
 msgid "例: 名前を変えたいが、ID を変える方法が分からない"
 msgstr "例: 名前を変えたいが、ID を変える方法が分からない"
@@ -27352,9 +29172,19 @@ msgstr "確認メールを送りました"
 msgid "モデルをアップロード"
 msgstr "モデルをアップロード"
 
+#: app/lib/server-error-messages.ts
+msgctxt "server-error"
+msgid "パス情報が取得できませんでした"
+msgstr "パス情報が取得できませんでした"
+
 #: app/routes/($lang)._main._index/components/home-newcomer-reactions-card.tsx
 msgid "お知らせを見る"
 msgstr "お知らせを見る"
+
+#: app/lib/prompt-keyword-labels.ts
+msgctxt "prompt-keyword"
+msgid "社長"
+msgstr "社長"
 
 #: app/routes/($lang).generation_.studio/components/studio-doll-panel.tsx
 msgid "第4指"
@@ -27549,9 +29379,19 @@ msgctxt "Image"
 msgid "挿絵"
 msgstr "挿絵"
 
+#: app/lib/server-error-messages.ts
+msgctxt "server-error"
+msgid "フリーコインが足りません"
+msgstr "フリーコインが足りません"
+
 #: app/routes/($lang)._main._index/components/follow-tags-feed-contents.tsx
 msgid "登録したタグの新しい作品が、ここに届きます。"
 msgstr "登録したタグの新しい作品が、ここに届きます。"
+
+#: app/lib/server-error-messages.ts
+msgctxt "server-error"
+msgid "ユーザーが存在しません"
+msgstr "ユーザーが存在しません"
 
 #: app/routes/($lang).generation_.studio/components/studio-floating-toolbar.tsx
 msgid "吹き出しを表示"
@@ -27600,6 +29440,11 @@ msgstr "停止するとログアウトします。再開するときは、もう
 #: app/components/works-index/reading-works-page.tsx
 msgid "{countText}作品"
 msgstr "{countText}作品"
+
+#: app/lib/server-error-messages.ts
+msgctxt "server-error"
+msgid "今週の Gemini の枠を使い切りました。設定でプレミアムコインを生成に使わないようにしているため、毎週月曜 0 時に枠が戻るまで Gemini では作れません（ほかのモデルは今まで通り使えます）。"
+msgstr "今週の Gemini の枠を使い切りました。設定でプレミアムコインを生成に使わないようにしているため、毎週月曜 0 時に枠が戻るまで Gemini では作れません（ほかのモデルは今まで通り使えます）。"
 
 #: app/components/achievements/achievement-settings-card.tsx
 msgid "コメントの名前の横に出すもの"
@@ -27929,6 +29774,11 @@ msgstr "推してくれた人・受け取った履歴"
 msgid "ログアウトすると、再度ログインするまでアップロードやコメントができなくなります。"
 msgstr "ログアウトすると、再度ログインするまでアップロードやコメントができなくなります。"
 
+#: app/lib/prompt-keyword-labels.ts
+msgctxt "prompt-keyword"
+msgid "金髪"
+msgstr "金髪"
+
 #: app/routes/($lang).generation._index/components/submission-view/generation-submit-operation-parts.tsx
 msgid "プレミアムコインは生成に使いません"
 msgstr "プレミアムコインは生成に使いません"
@@ -28118,6 +29968,16 @@ msgstr "反応が来るとうれしい〜！"
 msgid "順位"
 msgstr "順位"
 
+#: app/lib/prompt-keyword-labels.ts
+msgctxt "prompt-keyword"
+msgid "モンスター"
+msgstr "モンスター"
+
+#: app/lib/server-error-messages.ts
+msgctxt "server-error"
+msgid "フォルダの削除に失敗しました。"
+msgstr "フォルダの削除に失敗しました。"
+
 #: app/config.ts
 msgctxt "meta"
 msgid "お題"
@@ -28299,6 +30159,11 @@ msgstr "作品の説明などに作者の名前を書いて使ってください
 msgid "スタンプの詳細"
 msgstr "スタンプの詳細"
 
+#: app/lib/server-error-messages.ts
+msgctxt "server-error"
+msgid "削除されたキャラクターの表情は再生成できません"
+msgstr "削除されたキャラクターの表情は再生成できません"
+
 #: app/routes/($lang).generation._index/components/photo-composite/photo-composite-dialog.tsx
 msgid "通り"
 msgstr "通り"
@@ -28328,6 +30193,11 @@ msgstr "元に戻す（Ctrl+Z）"
 #: app/routes/($lang)._main.themes.new/route.tsx
 msgid "どんな作品を募集したいか、決まりごとなど"
 msgstr "どんな作品を募集したいか、決まりごとなど"
+
+#: app/lib/server-error-messages.ts
+msgctxt "server-error"
+msgid "申し訳ございませんが、現在自動応答システムに問題が発生しております。後ほど担当者から回答いたします。"
+msgstr "申し訳ございませんが、現在自動応答システムに問題が発生しております。後ほど担当者から回答いたします。"
 
 #: app/routes/($lang)._main.guideline/components/guideline-article.tsx
 msgid "違反理由を選択し、詳細を記入"
@@ -28394,6 +30264,11 @@ msgstr "走っている間は切り替えられません"
 #: app/routes/($lang)._main.guideline/components/guideline-article.tsx
 msgid "報告方法"
 msgstr "報告方法"
+
+#: app/lib/server-error-messages.ts
+msgctxt "server-error"
+msgid "すでに運営にお知らせしています。確認までお待ちください"
+msgstr "すでに運営にお知らせしています。確認までお待ちください"
 
 #: app/routes/($lang).requests.my-plans/route.tsx
 msgid "プランを公開しました"
@@ -28595,6 +30470,11 @@ msgstr "生成サーバーの状況"
 msgid "{plan}・月払い {price}/月"
 msgstr "{plan}・月払い {price}/月"
 
+#: app/lib/prompt-keyword-labels.ts
+msgctxt "prompt-keyword"
+msgid "妹"
+msgstr "妹"
+
 #: app/routes/($lang)._main.stickers._index/components/sticker-creator.tsx
 msgid "スタンプ作成ツール"
 msgstr "スタンプ作成ツール"
@@ -28655,6 +30535,11 @@ msgstr "スタンプを送る"
 msgid "雪の街を駆ける犬"
 msgstr "雪の街を駆ける犬"
 
+#: app/lib/server-error-messages.ts
+msgctxt "server-error"
+msgid "画像を判定できませんでした"
+msgstr "画像を判定できませんでした"
+
 #: app/routes/($lang).ip._index/route.tsx
 msgid "この情報は外部のIPアドレス情報提供サービスから取得されています。個人を特定する情報は含まれておらず、この画面以外に保存されることはありません。"
 msgstr "この情報は外部のIPアドレス情報提供サービスから取得されています。個人を特定する情報は含まれておらず、この画面以外に保存されることはありません。"
@@ -28678,6 +30563,11 @@ msgstr "新着"
 msgid "他の人にも見せる"
 msgstr "他の人にも見せる"
 
+#: app/lib/server-error-messages.ts
+msgctxt "server-error"
+msgid "返信先のコメントが見つかりませんでした。"
+msgstr "返信先のコメントが見つかりませんでした。"
+
 #: app/routes/($lang)._main.models._index/route.tsx
 msgid "みんながアップロードした LoRA・チェックポイントを、そのまま画像生成に使えます。気に入ったモデルを開いて「このモデルで生成」を押すだけ。"
 msgstr "みんながアップロードした LoRA・チェックポイントを、そのまま画像生成に使えます。気に入ったモデルを開いて「このモデルで生成」を押すだけ。"
@@ -28685,6 +30575,11 @@ msgstr "みんながアップロードした LoRA・チェックポイントを�
 #: app/components/seo-hubs/seo-hub-view.tsx
 msgid "使われたモデル"
 msgstr "使われたモデル"
+
+#: app/lib/prompt-keyword-labels.ts
+msgctxt "prompt-keyword"
+msgid "剣"
+msgstr "剣"
 
 #: app/routes/($lang)._main.models.train/components/lora-training-page.tsx
 msgid "画像は自動で確認します。子どもに見える人物の性的な画像・実写の画像などは受け付けず、コインを返却します"
@@ -28749,9 +30644,19 @@ msgctxt "Find works"
 msgid "作品を探す"
 msgstr "作品を探す"
 
+#: app/lib/server-error-messages.ts
+msgctxt "server-error"
+msgid "有効なサブスク契約が見つかりません。"
+msgstr "有効なサブスク契約が見つかりません。"
+
 #: app/routes/($lang).generation._index/utils/controlnet-methods.ts
 msgid "ラフ絵"
 msgstr "ラフ絵"
+
+#: app/lib/prompt-keyword-labels.ts
+msgctxt "prompt-keyword"
+msgid "イケメン"
+msgstr "イケメン"
 
 #: app/routes/($lang)._main.plus._index/components/pass-plan-description.tsx
 msgid "年払いなら月あたり "
@@ -28781,9 +30686,19 @@ msgstr "画像・動画"
 msgid "「画像から生成」の画像があるときは使われません"
 msgstr "「画像から生成」の画像があるときは使われません"
 
+#: app/lib/server-error-messages.ts
+msgctxt "server-error"
+msgid "モデルとしては使えません"
+msgstr "モデルとしては使えません"
+
 #: app/routes/($lang).generation_.studio/utils/studio-catalog.ts
 msgid "学習椅子"
 msgstr "学習椅子"
+
+#: app/lib/server-error-messages.ts
+msgctxt "server-error"
+msgid "FANZA の販売ページの URL を入力してください。"
+msgstr "FANZA の販売ページの URL を入力してください。"
 
 #: app/routes/($lang)._main.promotion._index/components/promotion-guide-page.tsx
 msgid "トップのお知らせのすぐ下（見本）。宣伝の作品は先頭に<0/>の印付きで並びます"
@@ -29029,6 +30944,11 @@ msgstr "{0} / {1} 種を持っています。選ぶとすぐプロフィール�
 msgid "FLUXモデルは画像から生成を一時的に停止しています、申し訳ございません"
 msgstr "FLUXモデルは画像から生成を一時的に停止しています、申し訳ございません"
 
+#: app/lib/server-error-messages.ts
+msgctxt "server-error"
+msgid "申し訳ございません、モデル情報が取得できませんでした、別のモデルを選択してください"
+msgstr "申し訳ございません、モデル情報が取得できませんでした、別のモデルを選択してください"
+
 #. placeholder {0}: props.tag
 #: app/routes/($lang).events.$event._index/route.tsx
 msgid "「{0}」をコピーしました"
@@ -29080,6 +31000,11 @@ msgstr "達成された実績"
 msgid "50件"
 msgstr "50件"
 
+#: app/lib/server-error-messages.ts
+msgctxt "server-error"
+msgid "作品のブックマークの作成に失敗しました。"
+msgstr "作品のブックマークの作成に失敗しました。"
+
 #: app/routes/($lang).generation_.studio/components/studio-layer-detail.tsx
 msgid "割り当てるプロンプト"
 msgstr "割り当てるプロンプト"
@@ -29128,6 +31053,21 @@ msgctxt "gacha-prize"
 msgid "シャボン玉"
 msgstr "シャボン玉"
 
+#: app/lib/prompt-keyword-labels.ts
+msgctxt "prompt-keyword"
+msgid "ドラゴン"
+msgstr "ドラゴン"
+
+#: app/lib/prompt-keyword-labels.ts
+msgctxt "prompt-keyword"
+msgid "服装"
+msgstr "服装"
+
+#: app/lib/server-error-messages.ts
+msgctxt "server-error"
+msgid "プロフィールが取得できませんでした。"
+msgstr "プロフィールが取得できませんでした。"
+
 #: app/routes/($lang)._main.search/components/search-box.tsx
 msgid "検索する言葉（すべて含む）"
 msgstr "検索する言葉（すべて含む）"
@@ -29135,6 +31075,11 @@ msgstr "検索する言葉（すべて含む）"
 #: app/routes/($lang).settings.account.withdrawal/components/withdraw-account-form.tsx
 msgid "最終確認です。退会を実行すると、この操作は取り消せません。"
 msgstr "最終確認です。退会を実行すると、この操作は取り消せません。"
+
+#: app/lib/server-error-messages.ts
+msgctxt "server-error"
+msgid "FANZA の販売ページ（dmm.co.jp）の URL を入力してください。"
+msgstr "FANZA の販売ページ（dmm.co.jp）の URL を入力してください。"
 
 #: app/routes/($lang)._main.help._index/components/help-sections.ts
 msgid "以前のデフォルトのスタンプ（Love / Good など）は、スタンプの設定で「以前のデフォルトのスタンプも使う」をオンにすると出ます。"
@@ -29350,6 +31295,11 @@ msgstr "もうすぐ始まる"
 msgid "変更する"
 msgstr "変更する"
 
+#: app/lib/prompt-keyword-labels.ts
+msgctxt "prompt-keyword"
+msgid "銃"
+msgstr "銃"
+
 #. placeholder {0}: props.worksCount.toLocaleString()
 #: app/routes/($lang)._main.models.$model/components/ai-model-header.tsx
 #: app/routes/($lang).my._index/components/works-list.tsx
@@ -29364,6 +31314,11 @@ msgstr "前・後ろ"
 msgid "R15・R18・R18G を表示するかは、設定 → 表示するコンテンツ で選べます。苦手なタグはタグのミュートで隠せます。"
 msgstr "R15・R18・R18G を表示するかは、設定 → 表示するコンテンツ で選べます。苦手なタグはタグのミュートで隠せます。"
 
+#: app/lib/prompt-keyword-labels.ts
+msgctxt "prompt-keyword"
+msgid "兄"
+msgstr "兄"
+
 #: app/routes/($lang).generation_.studio/utils/studio-catalog.ts
 msgid "冷蔵庫"
 msgstr "冷蔵庫"
@@ -29371,6 +31326,11 @@ msgstr "冷蔵庫"
 #: app/routes/($lang).requests.my-plans/route.tsx
 msgid "下書きで保存"
 msgstr "下書きで保存"
+
+#: app/lib/prompt-keyword-labels.ts
+msgctxt "prompt-keyword"
+msgid "ジャージ"
+msgstr "ジャージ"
 
 #: app/routes/($lang).requests.$request/route.tsx
 #: app/routes/($lang).requests.manage/route.tsx
@@ -29548,6 +31508,11 @@ msgstr "着ける"
 msgid "ぽっちゃり"
 msgstr "ぽっちゃり"
 
+#: app/lib/server-error-messages.ts
+msgctxt "server-error"
+msgid "公式と誤認されるタグは使用できません"
+msgstr "公式と誤認されるタグは使用できません"
+
 #: app/components/pictor-run/pictor-run-overlay.tsx
 msgid "音: オン"
 msgstr "音: オン"
@@ -29684,6 +31649,11 @@ msgstr "解約はいつでもできますか？"
 msgid "形をほぼ変えずに塗りや画風だけ変えたいとき"
 msgstr "形をほぼ変えずに塗りや画風だけ変えたいとき"
 
+#: app/lib/server-error-messages.ts
+msgctxt "server-error"
+msgid "このバッジは選べません"
+msgstr "このバッジは選べません"
+
 #: app/components/gacha/gacha-prize-messages.ts
 msgctxt "gacha-prize"
 msgid "チョコミント"
@@ -29761,6 +31731,21 @@ msgstr "前の画像"
 #: app/components/plus-entry-notice.tsx
 msgid "見る"
 msgstr "見る"
+
+#: app/lib/server-error-messages.ts
+msgctxt "server-error"
+msgid "値段が変わりました。画面を更新してからもう一度お試しください"
+msgstr "値段が変わりました。画面を更新してからもう一度お試しください"
+
+#: app/lib/prompt-keyword-labels.ts
+msgctxt "prompt-keyword"
+msgid "髪型"
+msgstr "髪型"
+
+#: app/lib/prompt-keyword-labels.ts
+msgctxt "prompt-keyword"
+msgid "ピンク目"
+msgstr "ピンク目"
 
 #: app/routes/($lang)._main.invite/route.tsx
 msgctxt "meta"
@@ -29856,6 +31841,11 @@ msgstr "場面"
 #: app/routes/($lang)._main.rankings._index/components/rookie-ranking.tsx
 msgid "登録から{ROOKIE_DAYS}日以内のクリエイターと、まだランキングに入ったことがないクリエイターの作品だけで競う、毎日のランキングです。前日のいいね数で、1人1作品まで選ばれます。"
 msgstr "登録から{ROOKIE_DAYS}日以内のクリエイターと、まだランキングに入ったことがないクリエイターの作品だけで競う、毎日のランキングです。前日のいいね数で、1人1作品まで選ばれます。"
+
+#: app/lib/prompt-keyword-labels.ts
+msgctxt "prompt-keyword"
+msgid "魔法"
+msgstr "魔法"
 
 #: app/routes/($lang).my._index/components/works-list.tsx
 msgctxt "View"
@@ -29989,6 +31979,11 @@ msgstr "18歳以上の方向けに、自分の絵柄やこだわりを持って�
 msgid "運営に完了を報告しました"
 msgstr "運営に完了を報告しました"
 
+#: app/lib/prompt-keyword-labels.ts
+msgctxt "prompt-keyword"
+msgid "夜景"
+msgstr "夜景"
+
 #: app/routes/($lang).requests.open.$id/route.tsx
 msgid "{awardeeName}さんに報酬が届き、募集は終了します。採用は取り消せません。"
 msgstr "{awardeeName}さんに報酬が届き、募集は終了します。採用は取り消せません。"
@@ -29997,6 +31992,11 @@ msgstr "{awardeeName}さんに報酬が届き、募集は終了します。採�
 #: app/components/pictor-run/pictor-run-overlay.tsx
 msgid "いまプレイ中 {0}人"
 msgstr "いまプレイ中 {0}人"
+
+#: app/lib/server-error-messages.ts
+msgctxt "server-error"
+msgid "この枠はコインでは買えません"
+msgstr "この枠はコインでは買えません"
 
 #: app/routes/($lang).events.aipictors-4th-anniversary/route.tsx
 msgctxt " people"
@@ -30007,6 +32007,11 @@ msgstr "人"
 msgctxt "Untitled post"
 msgid "タイトルなし"
 msgstr "タイトルなし"
+
+#: app/lib/prompt-keyword-labels.ts
+msgctxt "prompt-keyword"
+msgid "ベッドルーム"
+msgstr "ベッドルーム"
 
 #: app/routes/($lang)._main.guideline/components/guideline-article.tsx
 msgid "システムの脆弱性を突く行為"
@@ -30095,6 +32100,11 @@ msgstr "さっそく生成する"
 #: app/routes/($lang)._main.stickers._index/components/sticker-search-form.tsx
 msgid "ありがとう"
 msgstr "ありがとう"
+
+#: app/lib/server-error-messages.ts
+msgctxt "server-error"
+msgid "対象コメントの審査情報が見つかりません。"
+msgstr "対象コメントの審査情報が見つかりません。"
 
 #: app/components/sensitive/sensitive-toggle.tsx
 msgid "R18コンテンツが表示されます"
@@ -30522,6 +32532,11 @@ msgstr "{plan}の1年パス {price}（自動更新なし）"
 msgid "プロンプトが公開されている作品は、生成のヒントになりますよ！"
 msgstr "プロンプトが公開されている作品は、生成のヒントになりますよ！"
 
+#: app/lib/server-error-messages.ts
+msgctxt "server-error"
+msgid "このユーザーは現在アカウントを一時停止しています。"
+msgstr "このユーザーは現在アカウントを一時停止しています。"
+
 #: app/routes/($lang)._main.help._index/components/help-quick-facts.tsx
 #: app/routes/($lang)._main.help._index/components/help-sections.ts
 msgid "プランを比べる"
@@ -30716,6 +32731,11 @@ msgstr "いくつかのブラウザで使っている"
 msgid "背景の絵と人形を合成した画像を「画像から生成」に設定しました"
 msgstr "背景の絵と人形を合成した画像を「画像から生成」に設定しました"
 
+#: app/lib/server-error-messages.ts
+msgctxt "server-error"
+msgid "自分の提案にはいいねできません"
+msgstr "自分の提案にはいいねできません"
+
 #: app/lib/open-requests-api.ts
 #: app/lib/requests-api.ts
 msgid "うまくいきませんでした。時間をおいてお試しください"
@@ -30762,6 +32782,11 @@ msgstr "Aipictors のマスコット「ぴくたーちゃん」が走る、3D �
 #: app/routes/($lang).generation._index/components/scene-3d/scene-light-editor.tsx
 msgid "高さ"
 msgstr "高さ"
+
+#: app/lib/server-error-messages.ts
+msgctxt "server-error"
+msgid "シリーズの並び替えに失敗しました。"
+msgstr "シリーズの並び替えに失敗しました。"
 
 #: app/routes/($lang)._main.posts.$post.image.edit._index/components/ai-evaluation-section.tsx
 msgid "AI評価はありません"
@@ -30931,6 +32956,11 @@ msgstr "サイトを開いていないときも、ブラウザの通知でお知
 msgid "プレミアムコインに期限はありません。これからは更新のたびに継続ボーナスとして{0}プレミアムコインもお届けします。"
 msgstr "プレミアムコインに期限はありません。これからは更新のたびに継続ボーナスとして{0}プレミアムコインもお届けします。"
 
+#: app/lib/prompt-keyword-labels.ts
+msgctxt "prompt-keyword"
+msgid "山"
+msgstr "山"
+
 #: app/components/book-reader/book-reader.tsx
 msgid "（挿絵など）"
 msgstr "（挿絵など）"
@@ -30964,9 +32994,19 @@ msgstr "この1年で投稿された作品"
 msgid "コイン・特典のため"
 msgstr "コイン・特典のため"
 
+#: app/lib/prompt-keyword-labels.ts
+msgctxt "prompt-keyword"
+msgid "Tシャツ"
+msgstr "Tシャツ"
+
 #: app/routes/($lang)._main.posts.$post._index/components/ai-evaluation-display.tsx
 msgid "AI評価は非公開設定です"
 msgstr "AI評価は非公開設定です"
+
+#: app/lib/server-error-messages.ts
+msgctxt "server-error"
+msgid "Bot採点のリクエストに失敗しました"
+msgstr "Bot採点のリクエストに失敗しました"
 
 #: app/components/gacha/gacha-prize-messages.ts
 msgctxt "gacha-prize"
@@ -31139,6 +33179,11 @@ msgstr "利用可能なシリーズがありません"
 msgid "この Google アカウントは別のアカウントで使われています。別の Google アカウントか LINE をお試しください。"
 msgstr "この Google アカウントは別のアカウントで使われています。別の Google アカウントか LINE をお試しください。"
 
+#: app/lib/prompt-keyword-labels.ts
+msgctxt "prompt-keyword"
+msgid "クリスマス"
+msgstr "クリスマス"
+
 #: app/routes/($lang)._main._index/components/recommended-feed-contents.tsx
 msgid "フォロー新着"
 msgstr "フォロー新着"
@@ -31204,6 +33249,11 @@ msgstr "非公開にすると自分だけが生成に使えます。あとから
 msgctxt "Font"
 msgid "丸み"
 msgstr "丸み"
+
+#: app/lib/server-error-messages.ts
+msgctxt "server-error"
+msgid "ライト1日体験は現在受け付けていません"
+msgstr "ライト1日体験は現在受け付けていません"
 
 #: app/routes/($lang)._main.help._index/components/help-sections.ts
 msgid "はじめての方へ"
@@ -31356,6 +33406,11 @@ msgstr "新しい描き方。Anima などのモデル向け"
 msgid "左のひじ"
 msgstr "左のひじ"
 
+#: app/lib/prompt-keyword-labels.ts
+msgctxt "prompt-keyword"
+msgid "二次創作"
+msgstr "二次創作"
+
 #. placeholder {0}: maxCount.toLocaleString()
 #: app/routes/($lang).my._index/components/folders-list-container.tsx
 msgid "{0}件のコレクション"
@@ -31385,6 +33440,11 @@ msgstr "休憩中"
 #: app/components/user/follow-relation-view.tsx
 msgid "相互"
 msgstr "相互"
+
+#: app/lib/server-error-messages.ts
+msgctxt "server-error"
+msgid "パスワードは8文字以上で入力してください"
+msgstr "パスワードは8文字以上で入力してください"
 
 #: app/lib/achievements/achievement-level-tier.ts
 msgid "ルビー"
@@ -31669,6 +33729,11 @@ msgstr "まだ投稿した作品がありません。作品を投稿してから
 msgid "ぴくたーちゃんと話そう"
 msgstr "ぴくたーちゃんと話そう"
 
+#: app/lib/prompt-keyword-labels.ts
+msgctxt "prompt-keyword"
+msgid "夜のビーチ"
+msgstr "夜のビーチ"
+
 #: app/routes/($lang).generation_.studio/components/studio-camera-controls.tsx
 #: app/routes/($lang).generation_.studio/components/studio-camera-panel.tsx
 #: app/routes/($lang).generation._index/components/scene-3d/scene-light-editor.tsx
@@ -31899,6 +33964,11 @@ msgstr "再開する"
 #: app/routes/($lang)._main.about._index/route.tsx
 msgid "サービスのご利用にあたって"
 msgstr "サービスのご利用にあたって"
+
+#: app/lib/server-error-messages.ts
+msgctxt "server-error"
+msgid "このアカウントはすでに退会済みです。"
+msgstr "このアカウントはすでに退会済みです。"
 
 #: app/components/like-button.tsx
 msgid "ブロック中のユーザーの作品にはいいねできません"
@@ -32151,6 +34221,11 @@ msgstr "美しさ"
 msgid "使えなくなったスタンプはありません"
 msgstr "使えなくなったスタンプはありません"
 
+#: app/lib/server-error-messages.ts
+msgctxt "server-error"
+msgid "作品の画像が見つかりませんでした"
+msgstr "作品の画像が見つかりませんでした"
+
 #: app/routes/($lang)._main.themes.proposals.new/route.tsx
 msgid "カレンダーからも選べます。"
 msgstr "カレンダーからも選べます。"
@@ -32204,6 +34279,11 @@ msgstr "おすすめ設定を使う"
 msgctxt "meta"
 msgid "プラン（出品メニュー）の作成とリクエストの受付"
 msgstr "プラン（出品メニュー）の作成とリクエストの受付"
+
+#: app/lib/server-error-messages.ts
+msgctxt "server-error"
+msgid "この作品のタグは編集できません"
+msgstr "この作品のタグは編集できません"
 
 #. placeholder {0}: lite.imagesPerRequest
 #. placeholder {1}: free.imagesPerRequest
@@ -32264,6 +34344,11 @@ msgstr "画像から背景の特徴を読めませんでした。言葉で入力
 msgid "マイスタンプに追加"
 msgstr "マイスタンプに追加"
 
+#: app/lib/prompt-keyword-labels.ts
+msgctxt "prompt-keyword"
+msgid "青髪"
+msgstr "青髪"
+
 #: app/routes/($lang).generation_.studio/components/studio-body-map.tsx
 #: app/routes/($lang).generation_.studio/components/studio-doll-panel.tsx
 msgid "右の足首"
@@ -32301,6 +34386,11 @@ msgstr "ユーザーを推した"
 #: app/routes/($lang)._main.themes.proposals.new/route.tsx
 msgid "込めた思いや、描くときのヒントを書けます。お題ページにも表示されます。"
 msgstr "込めた思いや、描くときのヒントを書けます。お題ページにも表示されます。"
+
+#: app/lib/server-error-messages.ts
+msgctxt "server-error"
+msgid "LoRAとしては使えません"
+msgstr "LoRAとしては使えません"
 
 #: app/routes/($lang)._main.new.image/validations/post-image-form.ts
 msgid "英語のタイトルは1000文字以内で入力してください"
@@ -32484,9 +34574,29 @@ msgstr "条件に合うモデルはありません"
 msgid "同時に{concurrentTasks}本まで"
 msgstr "同時に{concurrentTasks}本まで"
 
+#: app/lib/server-error-messages.ts
+msgctxt "server-error"
+msgid "メール認証リンクが無効です"
+msgstr "メール認証リンクが無効です"
+
+#: app/lib/server-error-messages.ts
+msgctxt "server-error"
+msgid "アカウントの作成に失敗しました。"
+msgstr "アカウントの作成に失敗しました。"
+
+#: app/lib/server-error-messages.ts
+msgctxt "server-error"
+msgid "ピックアップ作品に存在しない作品が含まれています。"
+msgstr "ピックアップ作品に存在しない作品が含まれています。"
+
 #: app/routes/($lang).generation_.studio/components/studio-doll-panel.tsx
 msgid "舌を出す"
 msgstr "舌を出す"
+
+#: app/lib/prompt-keyword-labels.ts
+msgctxt "prompt-keyword"
+msgid "昼"
+msgstr "昼"
 
 #: app/routes/($lang)._main.new.image/components/post-form-item-draggable-images.tsx
 msgid "{maxSizeLabel}以内の画像を選択してください"
@@ -32555,6 +34665,16 @@ msgstr "スマホ（電話番号に確認のメッセージが届きます）"
 msgid "距離"
 msgstr "距離"
 
+#: app/lib/prompt-keyword-labels.ts
+msgctxt "prompt-keyword"
+msgid "ナース"
+msgstr "ナース"
+
+#: app/lib/server-error-messages.ts
+msgctxt "server-error"
+msgid "既に報告済みです"
+msgstr "既に報告済みです"
+
 #. placeholder {0}: props.activeFilterCount
 #: app/routes/($lang)._main.search/components/search-query-summary.tsx
 msgid "絞り込み {0}"
@@ -32607,6 +34727,11 @@ msgstr "セミリアル"
 msgid "マイスタンプから外す"
 msgstr "マイスタンプから外す"
 
+#: app/lib/prompt-keyword-labels.ts
+msgctxt "prompt-keyword"
+msgid "桜"
+msgstr "桜"
+
 #: app/utils/leave-survey.ts
 msgid "料金が高い"
 msgstr "料金が高い"
@@ -32629,6 +34754,11 @@ msgstr "モデル名に URL は入れられません"
 msgid "キャラクター"
 msgstr "キャラクター"
 
+#: app/lib/prompt-keyword-labels.ts
+msgctxt "prompt-keyword"
+msgid "属性"
+msgstr "属性"
+
 #: app/routes/($lang).generation_.studio/utils/studio-pair-poses.ts
 msgid "肩を組む側"
 msgstr "肩を組む側"
@@ -32636,6 +34766,11 @@ msgstr "肩を組む側"
 #: app/utils/user-avatar-frame.ts
 msgid "炎・氷・宇宙"
 msgstr "炎・氷・宇宙"
+
+#: app/lib/server-error-messages.ts
+msgctxt "server-error"
+msgid "説明文の文字数が不正です"
+msgstr "説明文の文字数が不正です"
 
 #: app/routes/($lang)._main.themes.proposals._index/components/theme-proposal-card.tsx
 msgctxt "Sign in to like"
@@ -32806,9 +34941,19 @@ msgstr "AIデイリー入賞"
 msgid "上から"
 msgstr "上から"
 
+#: app/lib/server-error-messages.ts
+msgctxt "server-error"
+msgid "認証メールの送信に失敗しました"
+msgstr "認証メールの送信に失敗しました"
+
 #: app/components/model-library/model-library-items.tsx
 msgid "生成時間は1枚の目安です（待ち人数による待ち時間は含みません）"
 msgstr "生成時間は1枚の目安です（待ち人数による待ち時間は含みません）"
+
+#: app/lib/prompt-keyword-labels.ts
+msgctxt "prompt-keyword"
+msgid "ウィンク"
+msgstr "ウィンク"
 
 #: app/routes/($lang)._main.posts.$post._index/components/work-action-menu.tsx
 msgid "作品の非公開理由や修正依頼を入力してください"
@@ -32961,6 +35106,11 @@ msgstr "作品として投稿するかは自由です。投稿する場合は"
 msgid "メッセージを書いてください"
 msgstr "メッセージを書いてください"
 
+#: app/lib/server-error-messages.ts
+msgctxt "server-error"
+msgid "生成履歴の削除に失敗しました。"
+msgstr "生成履歴の削除に失敗しました。"
+
 #: app/routes/($lang)._main.plus._index/components/plus-faq.tsx
 msgid "日本以外で発行されたカードで払えますか？"
 msgstr "日本以外で発行されたカードで払えますか？"
@@ -32990,6 +35140,11 @@ msgstr "退会の記録として、ユーザー番号と退会日時だけを保
 #: app/utils/image-filter-utils.ts
 msgid "表現手法"
 msgstr "表現手法"
+
+#: app/lib/server-error-messages.ts
+msgctxt "server-error"
+msgid "作品が見つかりませんでした"
+msgstr "作品が見つかりませんでした"
 
 #: app/routes/($lang).generation._index/components/generation-view/generation-three-column-view.tsx
 msgid "画像生成に戻る"
@@ -33048,6 +35203,11 @@ msgstr "星雲の流れるふちに、角の惑星と小さな白金の王冠"
 #: app/routes/($lang)._main._index/components/home-for-you-shelf.tsx
 msgid "この機能をオフにする"
 msgstr "この機能をオフにする"
+
+#: app/lib/server-error-messages.ts
+msgctxt "server-error"
+msgid "画像のアップロードに失敗いたしました"
+msgstr "画像のアップロードに失敗いたしました"
 
 #: app/routes/($lang).requests.$request/route.tsx
 msgctxt "Sent request"
@@ -33146,6 +35306,11 @@ msgstr "ログインして提案する"
 msgctxt "gacha-prize"
 msgid "もこもこの白い雲でできたふち"
 msgstr "もこもこの白い雲でできたふち"
+
+#: app/lib/server-error-messages.ts
+msgctxt "server-error"
+msgid "素材画像の削除に失敗しました。"
+msgstr "素材画像の削除に失敗しました。"
 
 #: app/components/model-library/model-library-import-dialog.tsx
 msgid "URL からモデルを追加"
@@ -33379,6 +35544,11 @@ msgstr "画像を保存しました"
 msgid "もうすぐ始まるイベント"
 msgstr "もうすぐ始まるイベント"
 
+#: app/lib/prompt-keyword-labels.ts
+msgctxt "prompt-keyword"
+msgid "ミニスカート"
+msgstr "ミニスカート"
+
 #: app/components/model-library/model-library-import-dialog.tsx
 msgctxt "Check"
 msgid "確認"
@@ -33456,6 +35626,11 @@ msgstr "すごい"
 msgid "握る"
 msgstr "握る"
 
+#: app/lib/prompt-keyword-labels.ts
+msgctxt "prompt-keyword"
+msgid "汎用"
+msgstr "汎用"
+
 #: app/routes/($lang).requests.my-plans/route.tsx
 msgctxt "Hide"
 msgid "非公開"
@@ -33505,6 +35680,11 @@ msgstr "下へ"
 msgid "コラムの作品をすべて見る"
 msgstr "コラムの作品をすべて見る"
 
+#: app/lib/server-error-messages.ts
+msgctxt "server-error"
+msgid "プランの取得に失敗しました。"
+msgstr "プランの取得に失敗しました。"
+
 #: app/routes/($lang)._main.posts._index/components/posts-index-view.tsx
 msgid "{columnsCount}作品"
 msgstr "{columnsCount}作品"
@@ -33525,6 +35705,11 @@ msgstr "いつでも設定画面から変えられます。"
 #: app/routes/($lang)._main.plus._index/components/plus-form.tsx
 msgid "すでに解約手続きは完了しています"
 msgstr "すでに解約手続きは完了しています"
+
+#: app/lib/prompt-keyword-labels.ts
+msgctxt "prompt-keyword"
+msgid "赤髪"
+msgstr "赤髪"
 
 #: app/routes/($lang)._main.help._index/components/help-sections.ts
 msgctxt "Creator rewards"
@@ -33551,6 +35736,11 @@ msgstr "作品への推しを終了し、推しはユーザーへの推しだけ
 #: app/routes/($lang)._main.help._index/components/help-sections.ts
 msgid "作品への推しは、フリーコイン・プレミアムコインとも終了し、推しはユーザーへの推しだけになりました（11/27）。プロフィールの「推す」か、作品ページの作者の欄の「作者を推す」から、フリー・プレミアムとも推せます。これまでの作品経由の推しも、その作者への推しとして数えます。作品のコメントはふつうのコメントになり、過去の推し付きコメントも本文だけで表示します。フリーコインで推された分は、推した枚数の 2/3（切り捨て）が受け取った人のフリーコインになり、それもまた推しに使えます。推しを受け取らない設定と、推しを画面に出さない設定もできました。考え方は「二次創作と収益化」（/fan-works-policy）にまとめています。"
 msgstr "作品への推しは、フリーコイン・プレミアムコインとも終了し、推しはユーザーへの推しだけになりました（11/27）。プロフィールの「推す」か、作品ページの作者の欄の「作者を推す」から、フリー・プレミアムとも推せます。これまでの作品経由の推しも、その作者への推しとして数えます。作品のコメントはふつうのコメントになり、過去の推し付きコメントも本文だけで表示します。フリーコインで推された分は、推した枚数の 2/3（切り捨て）が受け取った人のフリーコインになり、それもまた推しに使えます。推しを受け取らない設定と、推しを画面に出さない設定もできました。考え方は「二次創作と収益化」（/fan-works-policy）にまとめています。"
+
+#: app/lib/server-error-messages.ts
+msgctxt "server-error"
+msgid "同時生成数の上限"
+msgstr "同時生成数の上限"
 
 #: app/routes/($lang)._main.plus._index/components/plus-form.tsx
 msgid "継続ボーナス"
@@ -33666,6 +35856,11 @@ msgctxt "meta"
 msgid "You can configure your support settings"
 msgstr "You can configure your support settings"
 
+#: app/lib/prompt-keyword-labels.ts
+msgctxt "prompt-keyword"
+msgid "紫目"
+msgstr "紫目"
+
 #: app/components/genre-works/genre-works-config.ts
 msgid "AIグラビアの作品は見られますか？"
 msgstr "AIグラビアの作品は見られますか？"
@@ -33679,6 +35874,11 @@ msgstr "AIグラビアの作品は見られますか？"
 #: app/routes/($lang).my._index/components/my-home-contents.tsx
 msgid "プレミアム"
 msgstr "プレミアム"
+
+#: app/lib/server-error-messages.ts
+msgctxt "server-error"
+msgid "理由を入力してください"
+msgstr "理由を入力してください"
 
 #: app/routes/($lang).generation_.studio/components/studio-page.tsx
 #: app/routes/($lang).generation._index/components/config-view/generation-config-control-net.tsx
@@ -33875,6 +36075,11 @@ msgstr "半目"
 msgid "振込済み"
 msgstr "振込済み"
 
+#: app/lib/server-error-messages.ts
+msgctxt "server-error"
+msgid "FANZA の販売ページの保存に失敗しました。作品は保存されています。"
+msgstr "FANZA の販売ページの保存に失敗しました。作品は保存されています。"
+
 #: app/components/style-gallery/style-gallery-view.tsx
 #: app/routes/($lang)._main.generation.studio.scenes._index/components/studio-scenes-page.tsx
 #: app/routes/($lang).generation_.studio/components/studio-shared-browser.tsx
@@ -33922,6 +36127,11 @@ msgstr "初投稿を見る"
 #: app/routes/($lang)._main.posts.$post._index/components/add-sticker-dialog.tsx
 msgid "追加する"
 msgstr "追加する"
+
+#: app/lib/server-error-messages.ts
+msgctxt "server-error"
+msgid "存在しない履歴です。"
+msgstr "存在しない履歴です。"
 
 #: app/routes/($lang)._main.invite/components/invite-reward-steps.tsx
 msgid "友だちがはじめて生成、または作品を投稿"
@@ -34091,6 +36301,11 @@ msgstr "お気に入りタグを追加"
 #: app/routes/($lang).generation._index/components/task-view/generation-task-rating-select.tsx
 msgid "お気に入り（星の数）で絞る"
 msgstr "お気に入り（星の数）で絞る"
+
+#: app/lib/prompt-keyword-labels.ts
+msgctxt "prompt-keyword"
+msgid "女騎士"
+msgstr "女騎士"
 
 #: app/components/achievements/achievement-share-dialog.tsx
 msgid "画像を保存できませんでした"
@@ -34470,6 +36685,11 @@ msgstr "プランの管理（解約はこちら）"
 msgid "宣伝枠"
 msgstr "宣伝枠"
 
+#: app/lib/prompt-keyword-labels.ts
+msgctxt "prompt-keyword"
+msgid "蝶"
+msgstr "蝶"
+
 #. placeholder {0}: props.status.activeCount
 #: app/routes/($lang).generation_.studio/components/studio-generation-status.tsx
 msgid "生成中 {0}件"
@@ -34648,6 +36868,11 @@ msgstr "ひみつの実績。ずっと前からAipictorsにいる人は…？"
 msgid "ご購入ありがとうございます。{passEndDate} までプランをご利用いただけます（自動更新はありません）。"
 msgstr "ご購入ありがとうございます。{passEndDate} までプランをご利用いただけます（自動更新はありません）。"
 
+#: app/lib/server-error-messages.ts
+msgctxt "server-error"
+msgid "パスの取得に失敗した"
+msgstr "パスの取得に失敗した"
+
 #: app/config.ts
 msgctxt "meta"
 msgid "自分の絵柄やこだわりを持って投稿しているAIイラストの作家を、水彩・厚塗り・リアル・ちびキャラ・白黒・漫画・風景・ケモノ・メカなどのテイストや、二次創作・ホラーなどのタグで探せます。最近アクティブな作家から、前に投稿していた作家まで見られます。"
@@ -34670,6 +36895,11 @@ msgstr "{0}件の作品を削除しました。反映まで少しかかること
 #: app/components/requests/request-showcase.tsx
 msgid "このプランを見る"
 msgstr "このプランを見る"
+
+#: app/lib/server-error-messages.ts
+msgctxt "server-error"
+msgid "スタンプの削除に失敗しました。"
+msgstr "スタンプの削除に失敗しました。"
 
 #: app/components/pictor-run/pictor-run-wardrobe.ts
 msgid "ランドセル"
@@ -34847,9 +37077,19 @@ msgctxt "{0} works"
 msgid "{0}件"
 msgstr "{0}件"
 
+#: app/lib/server-error-messages.ts
+msgctxt "server-error"
+msgid "このイベントを編集する権限がありません"
+msgstr "このイベントを編集する権限がありません"
+
 #: app/routes/($lang).generation._index/components/scene-3d/scene-light-editor.tsx
 msgid "好きな色"
 msgstr "好きな色"
+
+#: app/lib/server-error-messages.ts
+msgctxt "server-error"
+msgid "削除できない依頼です"
+msgstr "削除できない依頼です"
 
 #: app/routes/($lang).generation._index/components/generation-mode-switch.tsx
 msgid "生成のしかた"
@@ -34955,6 +37195,11 @@ msgstr "M字開脚"
 msgid "暴力的な表現を含む作品が一覧に出ます"
 msgstr "暴力的な表現を含む作品が一覧に出ます"
 
+#: app/lib/server-error-messages.ts
+msgctxt "server-error"
+msgid "Google Play の購入情報を確認できませんでした"
+msgstr "Google Play の購入情報を確認できませんでした"
+
 #: app/routes/($lang)._main.posts.$post._index/components/work-tag-input.tsx
 msgid "追加するタグを入力"
 msgstr "追加するタグを入力"
@@ -34970,6 +37215,11 @@ msgstr "ピンク髪ショート"
 #: app/routes/($lang)._main.new.image/components/post-form-item-draggable-images.tsx
 msgid "画像の大きさ"
 msgstr "画像の大きさ"
+
+#: app/lib/prompt-keyword-labels.ts
+msgctxt "prompt-keyword"
+msgid "デフォルメ"
+msgstr "デフォルメ"
 
 #: app/routes/($lang)._main.posts.$post._index/components/sticker-button.tsx
 #: app/routes/($lang)._main.posts.$post._index/components/work-comment-quick-stickers.tsx
@@ -34992,6 +37242,11 @@ msgstr "推し・推しランキングを表示しない設定（推しの表示
 msgid "音量と設定"
 msgstr "音量と設定"
 
+#: app/lib/prompt-keyword-labels.ts
+msgctxt "prompt-keyword"
+msgid "温泉"
+msgstr "温泉"
+
 #: app/components/seo-hubs/seo-hub-index-view.tsx
 msgid "さらに表示"
 msgstr "さらに表示"
@@ -34999,6 +37254,11 @@ msgstr "さらに表示"
 #: app/components/works-index/reading-works-config.ts
 msgid "すべてのコラム"
 msgstr "すべてのコラム"
+
+#: app/lib/server-error-messages.ts
+msgctxt "server-error"
+msgid "既に追加済みです。"
+msgstr "既に追加済みです。"
 
 #: app/components/button/follow-button.tsx
 msgid "フォローを解除できませんでした。もう一度お試しください"
@@ -35027,6 +37287,11 @@ msgstr "Google Driveで素材を見る"
 #: app/routes/($lang).generation_.studio/components/studio-hand-editor.tsx
 msgid "簡易"
 msgstr "簡易"
+
+#: app/lib/server-error-messages.ts
+msgctxt "server-error"
+msgid "ユーザのフォローの解除に失敗しました。"
+msgstr "ユーザのフォローの解除に失敗しました。"
 
 #: app/routes/($lang).generation._index/components/prompt-view/generation-mobile-prompt-card.tsx
 msgid "描きたいイラストの要素を英語のキーワードでカンマ区切りで書いてください。「キーワードから選ぶ」からも追加できます。"
@@ -35136,6 +37401,11 @@ msgstr "「{eventTitle}」に参加しました！{joinedTagText}"
 msgid "続けて表示"
 msgstr "続けて表示"
 
+#: app/lib/prompt-keyword-labels.ts
+msgctxt "prompt-keyword"
+msgid "お姉さん"
+msgstr "お姉さん"
+
 #. placeholder {0}: created.length
 #: app/routes/($lang).generation._index/hooks/use-generation-cutout.ts
 msgid "背景を透過しています（{0}枚）。できあがると履歴に出ます"
@@ -35213,6 +37483,11 @@ msgstr "返信済み・もう一度返信する"
 #: app/components/support-button.tsx
 msgid "{0}pt 推す"
 msgstr "{0}pt 推す"
+
+#: app/lib/server-error-messages.ts
+msgctxt "server-error"
+msgid "このイベントは終了しています。"
+msgstr "このイベントは終了しています。"
 
 #: app/routes/($lang)._main.generation.studio.scenes.$nanoid/components/studio-scene-detail-page.tsx
 msgid "理由（例: R18 なのに全年齢になっている）"
@@ -35313,6 +37588,16 @@ msgstr "{streakDays}日続けると、さらに{streakBonusCoins}枚（あと{da
 #: app/routes/($lang).settings.support-received/components/support-received-summary-page.tsx
 msgid "受け取り履歴"
 msgstr "受け取り履歴"
+
+#: app/lib/prompt-keyword-labels.ts
+msgctxt "prompt-keyword"
+msgid "物"
+msgstr "物"
+
+#: app/lib/server-error-messages.ts
+msgctxt "server-error"
+msgid "この内容は提案できません"
+msgstr "この内容は提案できません"
 
 #: app/routes/($lang).generation._index/components/submission-view/generation-coin-shortage-dialog.tsx
 msgctxt "Cancel anytime · charged in JPY"
@@ -35497,6 +37782,11 @@ msgctxt "Reversed"
 msgid "取り消し"
 msgstr "取り消し"
 
+#: app/lib/prompt-keyword-labels.ts
+msgctxt "prompt-keyword"
+msgid "魔法使い"
+msgstr "魔法使い"
+
 #: app/routes/($lang).requests.my-plans/route.tsx
 msgid "最低コイン"
 msgstr "最低コイン"
@@ -35562,6 +37852,11 @@ msgstr "無料のまま生成を続ける"
 msgid "例: 夜21時ごろ、SDXL で1枚に5分以上かかった"
 msgstr "例: 夜21時ごろ、SDXL で1枚に5分以上かかった"
 
+#: app/lib/server-error-messages.ts
+msgctxt "server-error"
+msgid "ほかの画面で引いています。少し待ってからお試しください"
+msgstr "ほかの画面で引いています。少し待ってからお試しください"
+
 #: app/routes/($lang)._main.support.chat/components/support-desk.tsx
 msgid "Enter で送信・Shift+Enter で改行。パスワードやカード番号は書かないでください"
 msgstr "Enter で送信・Shift+Enter で改行。パスワードやカード番号は書かないでください"
@@ -35625,6 +37920,11 @@ msgstr "解約する"
 #: app/routes/($lang).my._index/components/works-list.tsx
 msgid "グリッド"
 msgstr "グリッド"
+
+#: app/lib/server-error-messages.ts
+msgctxt "server-error"
+msgid "児童ポルノと誤認される恐れがあったため、非公開とさせていただきました。判断例については規約をご参照ください。"
+msgstr "児童ポルノと誤認される恐れがあったため、非公開とさせていただきました。判断例については規約をご参照ください。"
 
 #: app/routes/($lang)._main.plus._index/components/plus-form.tsx
 msgid "プランの変更・解約は、Google Play ストアアプリの［プロフィール］→［お支払いと定期購入］→［定期購入］から行えます。お支払いは Google が管理しているため、この画面からは変更・解約できません。"
@@ -35727,6 +38027,11 @@ msgstr "アンケート"
 msgid "高解像度: 縦横2倍の大きさで書き出します。大きく表示したいときや壁紙に。"
 msgstr "高解像度: 縦横2倍の大きさで書き出します。大きく表示したいときや壁紙に。"
 
+#: app/lib/server-error-messages.ts
+msgctxt "server-error"
+msgid "タイトルの文字数が不正です"
+msgstr "タイトルの文字数が不正です"
+
 #: app/lib/requests-api.ts
 msgid "リクエストの内容を書いてください"
 msgstr "リクエストの内容を書いてください"
@@ -35747,6 +38052,11 @@ msgstr "{useCount} 回"
 #: app/routes/($lang)._main.plus._index/components/pass-plan-description.tsx
 msgid "¥{0}おトク"
 msgstr "¥{0}おトク"
+
+#: app/lib/server-error-messages.ts
+msgctxt "server-error"
+msgid "ユーザのブロックに失敗しました。"
+msgstr "ユーザのブロックに失敗しました。"
 
 #: app/components/gacha/gacha-prize-messages.ts
 msgctxt "gacha-prize"
@@ -36006,6 +38316,11 @@ msgstr "歪み（Y）"
 msgid "シーンが大きすぎます（描画の線を減らしてください）"
 msgstr "シーンが大きすぎます（描画の線を減らしてください）"
 
+#: app/lib/prompt-keyword-labels.ts
+msgctxt "prompt-keyword"
+msgid "【東方】霧雨魔理沙"
+msgstr "【東方】霧雨魔理沙"
+
 #: app/routes/($lang).requests.$request/route.tsx
 msgid "リクエストを送りました"
 msgstr "リクエストを送りました"
@@ -36202,6 +38517,11 @@ msgstr "あと{days}日{hours}時間（月曜0時）で枠が戻ります"
 msgid "ユーザーページの「…」からミュートすると、ここに並びます。"
 msgstr "ユーザーページの「…」からミュートすると、ここに並びます。"
 
+#: app/lib/prompt-keyword-labels.ts
+msgctxt "prompt-keyword"
+msgid "【原神】クレー"
+msgstr "【原神】クレー"
+
 #: app/routes/($lang)._main.search/components/search-users-panel.tsx
 msgid "少ない順"
 msgstr "少ない順"
@@ -36210,9 +38530,19 @@ msgstr "少ない順"
 msgid "この条件で表示"
 msgstr "この条件で表示"
 
+#: app/lib/server-error-messages.ts
+msgctxt "server-error"
+msgid "素材画像のアップロードに失敗しました。"
+msgstr "素材画像のアップロードに失敗しました。"
+
 #: app/components/user-models/user-model-recommended-settings-fields.tsx
 msgid "例: lowres, bad anatomy, bad hands, watermark"
 msgstr "例: lowres, bad anatomy, bad hands, watermark"
+
+#: app/lib/server-error-messages.ts
+msgctxt "server-error"
+msgid "自分のイベントは通報できません"
+msgstr "自分のイベントは通報できません"
 
 #: app/components/gacha/gacha-achievements.ts
 msgid "ガチャを合計 500 回引く"
@@ -36229,6 +38559,11 @@ msgstr "サムネイルの見せ方"
 #: app/components/guides/guide-article-view.tsx
 msgid "ほかのガイド"
 msgstr "ほかのガイド"
+
+#: app/lib/server-error-messages.ts
+msgctxt "server-error"
+msgid "このヘッダー枠は持っていません"
+msgstr "このヘッダー枠は持っていません"
 
 #: app/routes/($lang).settings.profile/components/avatar-frame-studio.tsx
 msgid "明るい背景"
@@ -36248,9 +38583,19 @@ msgctxt "Model List"
 msgid "モデル一覧"
 msgstr "モデル一覧"
 
+#: app/lib/server-error-messages.ts
+msgctxt "server-error"
+msgid "審査中または承認済みのコメントには異議申し立てできません。"
+msgstr "審査中または承認済みのコメントには異議申し立てできません。"
+
 #: app/routes/($lang).generation._index/components/config-view/generation-config-transparent-background.tsx
 msgid "切り抜きに BEN3（MIT）と DINOv3 を使っています"
 msgstr "切り抜きに BEN3（MIT）と DINOv3 を使っています"
+
+#: app/lib/server-error-messages.ts
+msgctxt "server-error"
+msgid "素材画像が見つからないか、削除権限がありません。"
+msgstr "素材画像が見つからないか、削除権限がありません。"
 
 #: app/utils/image-filter-utils.ts
 msgid "ディープエメラルド"
@@ -36480,6 +38825,11 @@ msgstr "生成キャンセルの返却"
 msgid "もっとポーズ通りに"
 msgstr "もっとポーズ通りに"
 
+#: app/lib/server-error-messages.ts
+msgctxt "server-error"
+msgid "取引が多すぎます"
+msgstr "取引が多すぎます"
+
 #: app/routes/($lang)._main.models.train/components/lora-training-page.tsx
 msgid "サイト全体の受付: あと {siteLeft} 件"
 msgstr "サイト全体の受付: あと {siteLeft} 件"
@@ -36585,6 +38935,11 @@ msgctxt "Semi-realistic"
 msgid "セミリアル"
 msgstr "セミリアル"
 
+#: app/lib/server-error-messages.ts
+msgctxt "server-error"
+msgid "動画生成の処理に失敗しました。"
+msgstr "動画生成の処理に失敗しました。"
+
 #: app/routes/($lang)._main._index/components/home-navigation-sections.tsx
 #: app/routes/($lang)._main.posts._index/components/posts-index-view.tsx
 #: app/routes/($lang)._main.search/components/search-explore.tsx
@@ -36659,6 +39014,11 @@ msgstr "「{name}」を「{0}」に統合します。作品の使用AIは「{1}�
 #: app/routes/($lang).my.events/route.tsx
 msgid "終了日時が今の時刻になります。続けるには編集で日程を変え直す必要があります。"
 msgstr "終了日時が今の時刻になります。続けるには編集で日程を変え直す必要があります。"
+
+#: app/lib/server-error-messages.ts
+msgctxt "server-error"
+msgid "画像の取得中にエラーが発生しました"
+msgstr "画像の取得中にエラーが発生しました"
 
 #: app/routes/($lang)._main.themes.proposals.new/route.tsx
 msgid "提案を送りました！"
@@ -36744,6 +39104,11 @@ msgstr "サムネイルを調整"
 msgid "推しの表示"
 msgstr "推しの表示"
 
+#: app/lib/server-error-messages.ts
+msgctxt "server-error"
+msgid "ユーザのミュートの解除に失敗しました。"
+msgstr "ユーザのミュートの解除に失敗しました。"
+
 #: app/routes/($lang)._main.models.u.$id/components/user-model-detail.tsx
 msgid "{licenseLabel}: 可"
 msgstr "{licenseLabel}: 可"
@@ -36812,6 +39177,11 @@ msgstr "先"
 msgid "あまり使わなくなった"
 msgstr "あまり使わなくなった"
 
+#: app/lib/prompt-keyword-labels.ts
+msgctxt "prompt-keyword"
+msgid "雨"
+msgstr "雨"
+
 #: app/routes/($lang)._main.stickers._index/components/sticker-effects-controls.tsx
 #: app/routes/($lang)._main.stickers._index/components/sticker-image-controls.tsx
 #: app/routes/($lang).generation_.studio/components/studio-layer-detail.tsx
@@ -36843,6 +39213,11 @@ msgstr "推しランキングは「どれだけ応援されたか」、貢献度
 msgid "タップでスタート"
 msgstr "タップでスタート"
 
+#: app/lib/server-error-messages.ts
+msgctxt "server-error"
+msgid "申し訳ございません。予約投稿時間に作品が2つ集中しています。時間をずらしてご更新ください。"
+msgstr "申し訳ございません。予約投稿時間に作品が2つ集中しています。時間をずらしてご更新ください。"
+
 #: app/routes/($lang)._main.new.image/components/post-form-item-advertising.tsx
 msgid "作品のタイトル"
 msgstr "作品のタイトル"
@@ -36851,6 +39226,11 @@ msgstr "作品のタイトル"
 msgctxt "4th anniversary stats"
 msgid "生成機で使われたモデル（2025年7月〜）"
 msgstr "生成機で使われたモデル（2025年7月〜）"
+
+#: app/lib/server-error-messages.ts
+msgctxt "server-error"
+msgid "ユーザーの作成に失敗しました"
+msgstr "ユーザーの作成に失敗しました"
 
 #: app/utils/leave-survey.ts
 msgid "絵の品質"
@@ -37118,6 +39498,11 @@ msgstr "{0}件の生成情報をダウンロードしました"
 msgid "生成 約{generationSeconds}秒"
 msgstr "生成 約{generationSeconds}秒"
 
+#: app/lib/prompt-keyword-labels.ts
+msgctxt "prompt-keyword"
+msgid "悪魔"
+msgstr "悪魔"
+
 #: app/routes/($lang)._main.pictor-chan._index/components/pictor-chan-profile.tsx
 msgid "ぴくたーちゃんを生成するためのLoRAモデルをダウンロードできます（Google Drive）。"
 msgstr "ぴくたーちゃんを生成するためのLoRAモデルをダウンロードできます（Google Drive）。"
@@ -37259,9 +39644,19 @@ msgstr "作品一覧"
 msgid "次"
 msgstr "次"
 
+#: app/lib/prompt-keyword-labels.ts
+msgctxt "prompt-keyword"
+msgid "三つ編み"
+msgstr "三つ編み"
+
 #: app/routes/($lang).requests._index/route.tsx
 msgid "コインで描いてもらおう"
 msgstr "コインで描いてもらおう"
+
+#: app/lib/server-error-messages.ts
+msgctxt "server-error"
+msgid "スタンプが見つかりませんでした。"
+msgstr "スタンプが見つかりませんでした。"
 
 #: app/routes/($lang).generation_.studio/components/studio-side-nav.tsx
 msgid "3D の画面の上に線を描きます。描いた線は「描画」のレイヤーになります"
@@ -37297,6 +39692,11 @@ msgstr "2.5D（セミリアル）とは"
 #: app/routes/($lang).generation_.studio/components/studio-bottom-bar.tsx
 msgid "コイン不足（{0}必要・残り{1}）"
 msgstr "コイン不足（{0}必要・残り{1}）"
+
+#: app/lib/server-error-messages.ts
+msgctxt "server-error"
+msgid "ユーザが存在しません"
+msgstr "ユーザが存在しません"
 
 #: app/routes/($lang).generation._index/components/scene-3d/scene-3d-background-panel.tsx
 msgid "この絵をそのまま背景にする（合成）"
@@ -37483,6 +39883,11 @@ msgstr "新着非公開"
 #: app/routes/($lang)._main.posts.$post._index/components/comment-appeal-dialog.tsx
 msgid "内容を入力してください"
 msgstr "内容を入力してください"
+
+#: app/lib/server-error-messages.ts
+msgctxt "server-error"
+msgid "生成履歴の保護の上限"
+msgstr "生成履歴の保護の上限"
 
 #: app/components/model-library/model-library.tsx
 #: app/components/user-models/user-model-browser.tsx
@@ -37709,6 +40114,16 @@ msgstr "今日投稿"
 msgid "終了"
 msgstr "終了"
 
+#: app/lib/prompt-keyword-labels.ts
+msgctxt "prompt-keyword"
+msgid "コタツ"
+msgstr "コタツ"
+
+#: app/lib/server-error-messages.ts
+msgctxt "server-error"
+msgid "運営が確認済みです"
+msgstr "運営が確認済みです"
+
 #: app/utils/leave-survey.ts
 msgid "投稿・作品ページ"
 msgstr "投稿・作品ページ"
@@ -37773,6 +40188,11 @@ msgstr "2D"
 #: app/routes/($lang)._main.new.profile._index/components/new-profile-editor-form.tsx
 msgid "入力するとプロフィールに公開されます。ログイン用のメールアドレスとは別です。"
 msgstr "入力するとプロフィールに公開されます。ログイン用のメールアドレスとは別です。"
+
+#: app/lib/prompt-keyword-labels.ts
+msgctxt "prompt-keyword"
+msgid "魔法少女"
+msgstr "魔法少女"
 
 #: app/routes/($lang)._main.models.lora.$name/components/official-lora-article.tsx
 msgid "プロンプトに入れる例"
@@ -37985,6 +40405,11 @@ msgstr "見下ろし"
 msgid "登録メンバー"
 msgstr "登録メンバー"
 
+#: app/lib/server-error-messages.ts
+msgctxt "server-error"
+msgid "画像URLが指定されていません"
+msgstr "画像URLが指定されていません"
+
 #: app/routes/events.wakiaiai/route.tsx
 msgid "クラウドファンディング応援スポンサーさま✨"
 msgstr "クラウドファンディング応援スポンサーさま✨"
@@ -38014,6 +40439,16 @@ msgstr "例: 猫 雨"
 msgid "デイリー"
 msgstr "デイリー"
 
+#: app/lib/server-error-messages.ts
+msgctxt "server-error"
+msgid "回答の形が正しくありません。"
+msgstr "回答の形が正しくありません。"
+
+#: app/lib/prompt-keyword-labels.ts
+msgctxt "prompt-keyword"
+msgid "姉"
+msgstr "姉"
+
 #: app/routes/($lang)._main.about._index/route.tsx
 msgid "AI生成イラストのコミュニティに参加して、創作活動を楽しみましょう。"
 msgstr "AI生成イラストのコミュニティに参加して、創作活動を楽しみましょう。"
@@ -38021,6 +40456,16 @@ msgstr "AI生成イラストのコミュニティに参加して、創作活動�
 #: app/routes/($lang).generation._index/utils/controlnet-methods.ts
 msgid "強さ 0.5"
 msgstr "強さ 0.5"
+
+#: app/lib/server-error-messages.ts
+msgctxt "server-error"
+msgid "画像から表情差分生成中にエラーが発生しました"
+msgstr "画像から表情差分生成中にエラーが発生しました"
+
+#: app/lib/server-error-messages.ts
+msgctxt "server-error"
+msgid "フォローするユーザーが見つかりませんでした。"
+msgstr "フォローするユーザーが見つかりませんでした。"
 
 #: app/routes/($lang).generation._index/components/task-view/generation-task-details-view.tsx
 msgid "履歴詳細"
@@ -38108,6 +40553,10 @@ msgstr "ほかのモデル"
 #: app/routes/($lang).generation._index/components/generation-side-tabs-view/generation-coin-history-tab.tsx
 msgid "FLUX生成"
 msgstr "FLUX生成"
+
+#: app/routes/($lang).events.ai-idol-project/components/character-card.tsx
+msgid "プロンプトをクリップボードにコピーしました"
+msgstr "プロンプトをクリップボードにコピーしました"
 
 #: app/routes/($lang)._main.specified-commercial-transaction-act/route.tsx
 msgctxt "Specified Commercial Transaction Act Details"
@@ -38263,6 +40712,11 @@ msgstr "秋"
 msgid "3D のぴくたーちゃんが走るミニゲーム。ジャンプで障害物をよけて、コインを集めながら 15 のステージを走りぬけよう。"
 msgstr "3D のぴくたーちゃんが走るミニゲーム。ジャンプで障害物をよけて、コインを集めながら 15 のステージを走りぬけよう。"
 
+#: app/lib/server-error-messages.ts
+msgctxt "server-error"
+msgid "処理中にエラーが発生しました"
+msgstr "処理中にエラーが発生しました"
+
 #: app/routes/($lang).generation._index/components/scene-3d/scene-light-editor.tsx
 msgid "ネオン青"
 msgstr "ネオン青"
@@ -38324,6 +40778,16 @@ msgstr "まだ公開前のお題です"
 msgid "運営が確認してこの年齢区分に設定しました"
 msgstr "運営が確認してこの年齢区分に設定しました"
 
+#: app/lib/server-error-messages.ts
+msgctxt "server-error"
+msgid "コメントのいいねに失敗しました。"
+msgstr "コメントのいいねに失敗しました。"
+
+#: app/lib/server-error-messages.ts
+msgctxt "server-error"
+msgid "ただいま一時的に停止しております。"
+msgstr "ただいま一時的に停止しております。"
+
 #: app/routes/($lang)._main.themes.proposals.new/route.tsx
 msgid "この日はまだ受付前です（3か月先までの日を提案できます）"
 msgstr "この日はまだ受付前です（3か月先までの日を提案できます）"
@@ -38358,6 +40822,11 @@ msgstr "今月の無料枠: あと {freeLeft} 回（毎月 {freeSlots} 回）"
 #: app/routes/($lang).requests.open.new/route.tsx
 msgid "採用した作品を実績として公開してOK"
 msgstr "採用した作品を実績として公開してOK"
+
+#: app/lib/prompt-keyword-labels.ts
+msgctxt "prompt-keyword"
+msgid "黒目"
+msgstr "黒目"
 
 #: app/routes/($lang)._main.models.upload/components/user-model-upload-form.tsx
 msgid "アップロードしたモデルは全ユーザーが生成に使えるよう公開されます"
@@ -38457,6 +40926,11 @@ msgstr "年払い・割引があれば続けた"
 msgid "残り {remaining} / {totalCount}・1 回あたり合計 {totalRate}"
 msgstr "残り {remaining} / {totalCount}・1 回あたり合計 {totalRate}"
 
+#: app/lib/server-error-messages.ts
+msgctxt "server-error"
+msgid "プロモーション作品は1週間に1度までです。"
+msgstr "プロモーション作品は1週間に1度までです。"
+
 #: app/components/auto-translated-text.tsx
 msgid "翻訳済み"
 msgstr "翻訳済み"
@@ -38539,6 +41013,11 @@ msgstr "すべての小説"
 msgid "レトロ・昭和"
 msgstr "レトロ・昭和"
 
+#: app/lib/prompt-keyword-labels.ts
+msgctxt "prompt-keyword"
+msgid "屋上"
+msgstr "屋上"
+
 #: app/routes/($lang).events._index/route.tsx
 msgid "開催中のイベント・企画"
 msgstr "開催中のイベント・企画"
@@ -38608,6 +41087,11 @@ msgstr "本プランの特典は加入期間を過ぎると全て無効となり
 msgid "処理中…"
 msgstr "処理中…"
 
+#: app/lib/prompt-keyword-labels.ts
+msgctxt "prompt-keyword"
+msgid "道路"
+msgstr "道路"
+
 #: app/components/pictor-run/pictor-run-wardrobe.ts
 msgid "みずいろのシャツ"
 msgstr "みずいろのシャツ"
@@ -38660,6 +41144,11 @@ msgstr "続きを読む"
 #: app/routes/($lang).generation._index/components/photo-composite/photo-composite-dialog.tsx
 msgid "見た目だけを決めます。服・動作・持ち物は②の場面で入ります。空欄ならこのサンプルの女の子です。"
 msgstr "見た目だけを決めます。服・動作・持ち物は②の場面で入ります。空欄ならこのサンプルの女の子です。"
+
+#: app/lib/server-error-messages.ts
+msgctxt "server-error"
+msgid "元の画像が見つかりません"
+msgstr "元の画像が見つかりません"
 
 #: app/routes/($lang).generation._index/components/generation-config-restoration.tsx
 msgid "この作品はプロンプトが非公開のため、読み込める情報がありませんでした。"
@@ -38757,6 +41246,11 @@ msgstr "返信済みのコメントはありません"
 msgid "色彩"
 msgstr "色彩"
 
+#: app/lib/prompt-keyword-labels.ts
+msgctxt "prompt-keyword"
+msgid "ロング"
+msgstr "ロング"
+
 #: app/components/gacha/gacha-prize-messages.ts
 msgctxt "gacha-prize"
 msgid "水玉リング"
@@ -38769,6 +41263,11 @@ msgstr "タグに「小説」が付いていない小説も、こちらにまと
 #: app/routes/($lang).r._index/components/sensitive-home-about.tsx
 msgid "R18 シリーズ"
 msgstr "R18 シリーズ"
+
+#: app/lib/prompt-keyword-labels.ts
+msgctxt "prompt-keyword"
+msgid "カラフル"
+msgstr "カラフル"
 
 #: app/components/genre-works/genre-works-config.ts
 msgid "これまでに人気の R18 2.5D 作品"
@@ -38830,6 +41329,11 @@ msgstr "コメントを削除しますか？"
 msgid "ここからスタート"
 msgstr "ここからスタート"
 
+#: app/lib/server-error-messages.ts
+msgctxt "server-error"
+msgid "停止が見つかりません"
+msgstr "停止が見つかりません"
+
 #: app/routes/($lang)._main.themes._index/components/user-hosted-themes-section.tsx
 #: app/routes/($lang)._main.themes.new/route.tsx
 msgid "お題を立てる"
@@ -38838,6 +41342,11 @@ msgstr "お題を立てる"
 #: app/routes/($lang).generation._index/components/photo-composite/photo-composite-dialog.tsx
 msgid "位置と大きさ"
 msgstr "位置と大きさ"
+
+#: app/lib/server-error-messages.ts
+msgctxt "server-error"
+msgid "私のページも見に行ってくださいね、よろしくお願いします"
+msgstr "私のページも見に行ってくださいね、よろしくお願いします"
 
 #: app/components/button/follow-button.tsx
 msgid "解除する"
@@ -38912,9 +41421,19 @@ msgstr "あなた"
 msgid "紐付け解除"
 msgstr "紐付け解除"
 
+#: app/lib/prompt-keyword-labels.ts
+msgctxt "prompt-keyword"
+msgid "兄弟"
+msgstr "兄弟"
+
 #: app/routes/($lang)._main.settings.completed._index/components/new-settings-completed.tsx
 msgid "あなたの作品をたくさんの人に見てもらおう"
 msgstr "あなたの作品をたくさんの人に見てもらおう"
+
+#: app/lib/prompt-keyword-labels.ts
+msgctxt "prompt-keyword"
+msgid "カップル"
+msgstr "カップル"
 
 #: app/routes/($lang).settings.profile/components/setting-profile-form.tsx
 msgid "プロフィール画像やヘッダー画像にR-18画像は掲載できません。画像は保存すると反映されます。"
@@ -39205,6 +41724,11 @@ msgstr "推薦作品一覧"
 msgid "Enter で追加（例: 水彩, 背景）"
 msgstr "Enter で追加（例: 水彩, 背景）"
 
+#: app/lib/server-error-messages.ts
+msgctxt "server-error"
+msgid "メモ作成数の上限"
+msgstr "メモ作成数の上限"
+
 #: app/routes/($lang).generation.demonstration/components/submission-view/generation-demo-submit-operation-parts.tsx
 msgid "2枚消費"
 msgstr "2枚消費"
@@ -39441,6 +41965,11 @@ msgctxt "meta"
 msgid "最新・人気のAIフォト・3D作品の一覧です。実写風・3DのAI画像を、使われたモデルやプロンプトと一緒に探せます。"
 msgstr "最新・人気のAIフォト・3D作品の一覧です。実写風・3DのAI画像を、使われたモデルやプロンプトと一緒に探せます。"
 
+#: app/lib/prompt-keyword-labels.ts
+msgctxt "prompt-keyword"
+msgid "ツインテール"
+msgstr "ツインテール"
+
 #: app/routes/($lang)._main.posts.$post._index/components/report-dialog.tsx
 msgid "詳細（任意）"
 msgstr "詳細（任意）"
@@ -39521,9 +42050,19 @@ msgstr "サイズ"
 msgid "リクエストとプラン"
 msgstr "リクエストとプラン"
 
+#: app/lib/server-error-messages.ts
+msgctxt "server-error"
+msgid "開催期間は1か月以内に設定してください"
+msgstr "開催期間は1か月以内に設定してください"
+
 #: app/routes/($lang)._main.plus._index/components/plus-faq.tsx
 msgid "はい。生成機とこのプランのページは英語で表示され、プロンプトも英語で書けます。一部のアカウントの画面と、ほかのユーザーが書いた文は日本語のままです。"
 msgstr "はい。生成機とこのプランのページは英語で表示され、プロンプトも英語で書けます。一部のアカウントの画面と、ほかのユーザーが書いた文は日本語のままです。"
+
+#: app/lib/prompt-keyword-labels.ts
+msgctxt "prompt-keyword"
+msgid "天使"
+msgstr "天使"
 
 #: app/routes/($lang)._main.models.lora.$name/components/official-lora-article.tsx
 msgid "ほかの公式 LoRA"
@@ -39562,9 +42101,19 @@ msgstr "受け取りから 30 日（1 日 300 枚まで）"
 msgid "全年齢の作品が見つからないため、R18作品を表示しています。"
 msgstr "全年齢の作品が見つからないため、R18作品を表示しています。"
 
+#: app/lib/server-error-messages.ts
+msgctxt "server-error"
+msgid "コインが足りません"
+msgstr "コインが足りません"
+
 #: app/components/achievements/achievement-settings-card.tsx
 msgid "バッジ"
 msgstr "バッジ"
+
+#: app/lib/server-error-messages.ts
+msgctxt "server-error"
+msgid "画像の取得に失敗しました"
+msgstr "画像の取得に失敗しました"
 
 #: app/components/pictor-run/pictor-run-wardrobe.ts
 msgid "おうかん"
@@ -39618,6 +42167,11 @@ msgstr "年齢の確認"
 msgid "異議申し立てを受け付けています。確認をお待ちください。"
 msgstr "異議申し立てを受け付けています。確認をお待ちください。"
 
+#: app/lib/server-error-messages.ts
+msgctxt "server-error"
+msgid "この名前のモデルは追加できません"
+msgstr "この名前のモデルは追加できません"
+
 #: app/routes/($lang).generation_.studio/utils/studio-doll-shape.ts
 msgid "子ども"
 msgstr "子ども"
@@ -39653,6 +42207,11 @@ msgstr "表示できる推薦作品はまだありません。"
 #: app/routes/($lang).video-generation._index/components/video-settings.tsx
 msgid "縦 9:16"
 msgstr "縦 9:16"
+
+#: app/lib/server-error-messages.ts
+msgctxt "server-error"
+msgid "説明文は4000文字以下で入力してください"
+msgstr "説明文は4000文字以下で入力してください"
 
 #. placeholder {0}: Math.round(MEMBER_BONUS_RATE * 100)
 #: app/routes/($lang).settings.points/components/purchase-premium-coins-dialog.tsx
@@ -39718,6 +42277,11 @@ msgstr "ピース"
 #: app/routes/($lang)._main.plus._index/components/plus-coin-guide.tsx
 msgid "1回1枚・ライト以上"
 msgstr "1回1枚・ライト以上"
+
+#: app/lib/server-error-messages.ts
+msgctxt "server-error"
+msgid "タグは5個まで設定できます"
+msgstr "タグは5個まで設定できます"
 
 #: app/components/style-creators/style-names.ts
 msgid "ちびキャラ・デフォルメ"
@@ -39810,6 +42374,21 @@ msgstr "日本語で指示できますか？"
 #: app/routes/($lang)._main.stickers._index/route.tsx
 msgid "3. 自分でも作ってみる"
 msgstr "3. 自分でも作ってみる"
+
+#: app/lib/server-error-messages.ts
+msgctxt "server-error"
+msgid "タイトルは1文字以上80文字以下で入力してください"
+msgstr "タイトルは1文字以上80文字以下で入力してください"
+
+#: app/lib/server-error-messages.ts
+msgctxt "server-error"
+msgid "ユーザのブロックの解除に失敗しました。"
+msgstr "ユーザのブロックの解除に失敗しました。"
+
+#: app/lib/server-error-messages.ts
+msgctxt "server-error"
+msgid "トークンの生成に失敗した。"
+msgstr "トークンの生成に失敗した。"
 
 #: app/routes/($lang).settings.points/components/support-ranking-section.tsx
 msgid "週間貢献 pt"
@@ -39969,6 +42548,16 @@ msgstr "{0} に返信"
 msgid "トップの「おすすめ作品」の先頭に 7 日間表示されます"
 msgstr "トップの「おすすめ作品」の先頭に 7 日間表示されます"
 
+#: app/lib/server-error-messages.ts
+msgctxt "server-error"
+msgid "この作品はAI評価の対象外です"
+msgstr "この作品はAI評価の対象外です"
+
+#: app/lib/prompt-keyword-labels.ts
+msgctxt "prompt-keyword"
+msgid "主題"
+msgstr "主題"
+
 #: app/utils/pictor-chan-lines.ts
 msgid "作品の閲覧が趣味のわたしでも、このページは見たことがありません！"
 msgstr "作品の閲覧が趣味のわたしでも、このページは見たことがありません！"
@@ -40025,6 +42614,11 @@ msgctxt "meta"
 msgid "List of your bookmarked works"
 msgstr "List of your bookmarked works"
 
+#: app/lib/server-error-messages.ts
+msgctxt "server-error"
+msgid "生成されたメッセージが見つかりません"
+msgstr "生成されたメッセージが見つかりません"
+
 #: app/utils/login-flow.ts
 msgid "このアカウントは利用できません。お問い合わせください。"
 msgstr "このアカウントは利用できません。お問い合わせください。"
@@ -40079,9 +42673,19 @@ msgstr "該当する作品が見つかりませんでした"
 msgid "まずは無料で試してみてね"
 msgstr "まずは無料で試してみてね"
 
+#: app/lib/prompt-keyword-labels.ts
+msgctxt "prompt-keyword"
+msgid "狐娘"
+msgstr "狐娘"
+
 #: app/routes/($lang)._main.pictor-chan._index/components/pictor-chan-game-section.tsx
 msgid "草原、ネオン街、海の底、星の世界…走るほど景色が変わる"
 msgstr "草原、ネオン街、海の底、星の世界…走るほど景色が変わる"
+
+#: app/lib/server-error-messages.ts
+msgctxt "server-error"
+msgid "アップスケールサイズが不正です"
+msgstr "アップスケールサイズが不正です"
 
 #: app/routes/($lang).generation_.studio/utils/studio-pose-presets.ts
 #: app/routes/($lang).generation._index/utils/scene-3d.ts
@@ -40116,6 +42720,11 @@ msgstr "App版"
 #: app/routes/($lang)._main.help._index/components/help-sections.ts
 msgid "生成画面でプロンプト（呪文）を書く"
 msgstr "生成画面でプロンプト（呪文）を書く"
+
+#: app/lib/prompt-keyword-labels.ts
+msgctxt "prompt-keyword"
+msgid "朝"
+msgstr "朝"
 
 #: app/routes/($lang).generation_.studio/utils/studio-doll-shape.ts
 msgid "少女"
@@ -40169,6 +42778,11 @@ msgstr "英語プロフィール"
 #: app/routes/($lang)._main.plus._index/components/plus-coin-uses.tsx
 msgid "作品の宣伝枠や、クリエイターへのリクエストにも"
 msgstr "作品の宣伝枠や、クリエイターへのリクエストにも"
+
+#: app/lib/prompt-keyword-labels.ts
+msgctxt "prompt-keyword"
+msgid "【東方】魂魄妖夢"
+msgstr "【東方】魂魄妖夢"
 
 #. placeholder {0}: toDateTimeText(state.endsAt, locale)
 #: app/routes/($lang)._main.posts.$post._index/components/work-promotion-button.tsx
@@ -40240,6 +42854,16 @@ msgstr "R18 リアル"
 #: app/routes/($lang)._main.help._index/components/help-sections.ts
 msgid "閲覧・投稿・いいね・コメントは無料です。画像生成も毎日のフリーコインで無料で使えます。たくさん生成したい方向けに有料プランもあります。"
 msgstr "閲覧・投稿・いいね・コメントは無料です。画像生成も毎日のフリーコインで無料で使えます。たくさん生成したい方向けに有料プランもあります。"
+
+#: app/lib/prompt-keyword-labels.ts
+msgctxt "prompt-keyword"
+msgid "男の子"
+msgstr "男の子"
+
+#: app/lib/server-error-messages.ts
+msgctxt "server-error"
+msgid "FANZA の販売ページは https:// から始まる URL で入力してください。"
+msgstr "FANZA の販売ページは https:// から始まる URL で入力してください。"
 
 #: app/routes/($lang)._main.posts.$post._index/components/sticker-dialog-options.tsx
 msgid "固定"
@@ -40384,6 +43008,11 @@ msgstr "枠を選ぶ"
 msgid "いいねが多い作品が上位になります。上位の作品はこのページで王冠付きで紹介されます。"
 msgstr "いいねが多い作品が上位になります。上位の作品はこのページで王冠付きで紹介されます。"
 
+#: app/lib/prompt-keyword-labels.ts
+msgctxt "prompt-keyword"
+msgid "海"
+msgstr "海"
+
 #: app/routes/($lang)._main.presskit._index/route.tsx
 msgid "・当サービスが支援または推奨しているかのような印象を与える使用は禁止します"
 msgstr "・当サービスが支援または推奨しているかのような印象を与える使用は禁止します"
@@ -40425,6 +43054,11 @@ msgstr "「{tagLabel}」のAIイラストについて"
 #: app/routes/($lang)._main.help._index/components/help-sections.ts
 msgid "もっと生成したいなら"
 msgstr "もっと生成したいなら"
+
+#: app/lib/server-error-messages.ts
+msgctxt "server-error"
+msgid "ユーザの設定の更新に失敗しました。"
+msgstr "ユーザの設定の更新に失敗しました。"
 
 #: app/components/work/work-auto-moderation.tsx
 msgid "「判定が違う」と運営にお知らせしました。確認までお待ちください。"
@@ -40519,6 +43153,11 @@ msgstr "タグごとの作品"
 #: app/routes/($lang)._main.posts.$post.image.edit._index/components/edit-image-form-uploader.tsx
 msgid "PNG情報の取得と反映処理をいたしました、画像の種類によっては取得できていない場合があります"
 msgstr "PNG情報の取得と反映処理をいたしました、画像の種類によっては取得できていない場合があります"
+
+#: app/lib/server-error-messages.ts
+msgctxt "server-error"
+msgid "画像ファイルではありません"
+msgstr "画像ファイルではありません"
 
 #: app/routes/($lang).generation._index/components/generation-user-model-from-url.tsx
 msgid "モデルを読み込めませんでした。削除された可能性があります"
@@ -40660,6 +43299,11 @@ msgstr "高クオリティな作品を"
 msgctxt "meta"
 msgid "{title} - AIイラストのイベント・コンテスト"
 msgstr "{title} - AIイラストのイベント・コンテスト"
+
+#: app/lib/server-error-messages.ts
+msgctxt "server-error"
+msgid "必要個所のモザイクが規定より薄いか、無加工のため、モザイクの追加を実施しました。詳細は規約をご覧ください。"
+msgstr "必要個所のモザイクが規定より薄いか、無加工のため、モザイクの追加を実施しました。詳細は規約をご覧ください。"
 
 #: app/routes/($lang)._main.rankings._index/components/ranking-header.tsx
 msgid "最高いいね数で順位付け"
@@ -40837,6 +43481,11 @@ msgstr "まずは無料で生成"
 msgid "投稿から{holdMinutes}分たっても公開のままなら、フリーコイン{coins}枚が届きます。"
 msgstr "投稿から{holdMinutes}分たっても公開のままなら、フリーコイン{coins}枚が届きます。"
 
+#: app/lib/server-error-messages.ts
+msgctxt "server-error"
+msgid "スタンプの公開状態の変更に失敗しました"
+msgstr "スタンプの公開状態の変更に失敗しました"
+
 #: app/routes/($lang).generation_.studio/utils/studio-expression.ts
 msgid "お"
 msgstr "お"
@@ -40866,6 +43515,11 @@ msgstr "返事の期限"
 msgctxt "Invite program"
 msgid "招待特典"
 msgstr "招待特典"
+
+#: app/lib/prompt-keyword-labels.ts
+msgctxt "prompt-keyword"
+msgid "シチュエーション"
+msgstr "シチュエーション"
 
 #: app/routes/($lang)._main.themes.proposals.new/route.tsx
 #: app/routes/($lang).generation_.studio/components/studio-page.tsx
@@ -40933,6 +43587,11 @@ msgstr "条件に一致するシリーズはありません。"
 msgctxt "Tue"
 msgid "火"
 msgstr "火"
+
+#: app/lib/server-error-messages.ts
+msgctxt "server-error"
+msgid "同じ画像が既に投稿されています"
+msgstr "同じ画像が既に投稿されています"
 
 #: app/routes/($lang).my.histories/route.tsx
 msgid "運営の対応"
@@ -41126,6 +43785,11 @@ msgstr "作品を検索して参照生成できる！"
 msgid "公開されているモデルやプロンプトを参考にできます。"
 msgstr "公開されているモデルやプロンプトを参考にできます。"
 
+#: app/lib/prompt-keyword-labels.ts
+msgctxt "prompt-keyword"
+msgid "大人な男性"
+msgstr "大人な男性"
+
 #: app/routes/($lang).events.aipictors-4th-anniversary/route.tsx
 msgid "記念作品を投稿する"
 msgstr "記念作品を投稿する"
@@ -41133,6 +43797,11 @@ msgstr "記念作品を投稿する"
 #: app/routes/($lang).requests.plans.$plan/route.tsx
 msgid "このプランを通報"
 msgstr "このプランを通報"
+
+#: app/lib/prompt-keyword-labels.ts
+msgctxt "prompt-keyword"
+msgid "夫婦"
+msgstr "夫婦"
 
 #: app/routes/($lang).my.events/route.tsx
 msgid "イベントの状態を更新しました"
@@ -41145,6 +43814,11 @@ msgstr "やり込み"
 #: app/utils/leave-survey.ts
 msgid "アプリが落ちる・固まる"
 msgstr "アプリが落ちる・固まる"
+
+#: app/lib/server-error-messages.ts
+msgctxt "server-error"
+msgid "モデレータ情報が不正です。"
+msgstr "モデレータ情報が不正です。"
 
 #: app/routes/($lang)._main.posts.$post._index/components/ai-evaluation-display.tsx
 msgid "他のユーザーには表示されません"
@@ -41363,6 +44037,11 @@ msgstr "追加すると、作品のコメント欄のスタンプボタンから
 msgid "作りたい内容を書きます。英語のキーワードでも、日本語の文章でも大丈夫です。"
 msgstr "作りたい内容を書きます。英語のキーワードでも、日本語の文章でも大丈夫です。"
 
+#: app/lib/server-error-messages.ts
+msgctxt "server-error"
+msgid "ユーザー情報を確認できません"
+msgstr "ユーザー情報を確認できません"
+
 #: app/components/plus-member-notice.tsx
 msgid "1か月休む・プランを変える"
 msgstr "1か月休む・プランを変える"
@@ -41444,6 +44123,11 @@ msgctxt "Normal"
 msgid "標準"
 msgstr "標準"
 
+#: app/lib/server-error-messages.ts
+msgctxt "server-error"
+msgid "利用可能なコストが不足しています"
+msgstr "利用可能なコストが不足しています"
+
 #: app/routes/($lang)._main.help._index/components/help-sections.ts
 msgid "英語の表示は、メニューの言語の切り替えから選べます。"
 msgstr "英語の表示は、メニューの言語の切り替えから選べます。"
@@ -41518,6 +44202,11 @@ msgstr "専門チームが詳細確認"
 #: app/routes/($lang).generation_.studio/utils/studio-pair-poses.ts
 msgid "正常位"
 msgstr "正常位"
+
+#: app/lib/server-error-messages.ts
+msgctxt "server-error"
+msgid "IPアドレスの検証に失敗しました"
+msgstr "IPアドレスの検証に失敗しました"
 
 #: app/routes/($lang).generation._index/components/generation-task-sheet-view-content.tsx
 msgid "手や指など、気になるところだけ描き直せます"
@@ -41662,6 +44351,11 @@ msgstr "(詳細)"
 msgid "逆の順にする"
 msgstr "逆の順にする"
 
+#: app/lib/prompt-keyword-labels.ts
+msgctxt "prompt-keyword"
+msgid "水彩"
+msgstr "水彩"
+
 #: app/routes/($lang).generation._index/components/config-view/generation-config-output.tsx
 msgid "高解像度は1枚ずつ"
 msgstr "高解像度は1枚ずつ"
@@ -41678,6 +44372,11 @@ msgstr "スペシャル"
 #: app/routes/($lang)._main.help._index/components/help-sections.ts
 msgid "コインでイラストを依頼する・受ける流れと期限"
 msgstr "コインでイラストを依頼する・受ける流れと期限"
+
+#: app/lib/server-error-messages.ts
+msgctxt "server-error"
+msgid "申し訳ございません、スタイルの変更はできません。"
+msgstr "申し訳ございません、スタイルの変更はできません。"
 
 #: app/routes/($lang)._main.new.image/components/post-form-auto-mosaic-bar.tsx
 msgid "モザイクのおすすめ"
@@ -41722,6 +44421,11 @@ msgstr "{0} 獲得"
 #: app/routes/($lang)._main.models.train/components/lora-training-page.tsx
 msgid "LoRA の学習を使うにはログインしてください"
 msgstr "LoRA の学習を使うにはログインしてください"
+
+#: app/lib/server-error-messages.ts
+msgctxt "server-error"
+msgid "対象範囲が不正です。"
+msgstr "対象範囲が不正です。"
 
 #: app/components/pictor-run/pictor-run-wardrobe.ts
 msgid "ねこみみ"
@@ -41794,6 +44498,11 @@ msgstr "いいえ（18歳未満）"
 #: app/routes/($lang).r._index/components/sensitive-display-settings.tsx
 msgid "ユーザーのミュート"
 msgstr "ユーザーのミュート"
+
+#: app/lib/server-error-messages.ts
+msgctxt "server-error"
+msgid "公式・運営と紛らわしい名前は使えません。別の名前にしてください"
+msgstr "公式・運営と紛らわしい名前は使えません。別の名前にしてください"
 
 #: app/routes/($lang).generation._index/components/submission-view/lite-day-trial-followup-dialog.tsx
 msgid "今日は無料で作る"
@@ -41917,6 +44626,11 @@ msgstr "「{0}」"
 #: app/routes/($lang).my._index/components/works-series-add-button.tsx
 msgid "シリーズを作ってみましょう"
 msgstr "シリーズを作ってみましょう"
+
+#: app/lib/prompt-keyword-labels.ts
+msgctxt "prompt-keyword"
+msgid "複数人"
+msgstr "複数人"
 
 #: app/routes/($lang)._main.search/components/search-box.tsx
 msgid "すべての言葉を含む作品を検索"
@@ -42168,10 +44882,20 @@ msgstr "作品として投稿"
 msgid "作品画面の開発などにコントリビュート頂いております。"
 msgstr "作品画面の開発などにコントリビュート頂いております。"
 
+#: app/lib/server-error-messages.ts
+msgctxt "server-error"
+msgid "送信者が見つかりません"
+msgstr "送信者が見つかりません"
+
 #: app/routes/($lang)._main.models.$model/components/ai-model-detail-section.tsx
 #: app/routes/($lang)._main.models.lora.$name/components/official-lora-article.tsx
 msgid "特徴"
 msgstr "特徴"
+
+#: app/lib/prompt-keyword-labels.ts
+msgctxt "prompt-keyword"
+msgid "森"
+msgstr "森"
 
 #: app/routes/($lang).r._index/components/sensitive-display-settings.tsx
 msgid "タグのミュート"
@@ -42215,6 +44939,11 @@ msgstr "本日の残り回数: {0}"
 #: app/routes/($lang).events/components/user-event-editor-page.tsx
 msgid "日本時間で入力してください。開始日時より後、かつ開催期間が1か月以内になるように指定してください。"
 msgstr "日本時間で入力してください。開始日時より後、かつ開催期間が1か月以内になるように指定してください。"
+
+#: app/lib/server-error-messages.ts
+msgctxt "server-error"
+msgid "キャラクター自動作成付き表情差分生成中にエラーが発生しました"
+msgstr "キャラクター自動作成付き表情差分生成中にエラーが発生しました"
 
 #: app/routes/($lang)._main.models.train/components/lora-training-page.tsx
 msgid "1 件 20〜30 分ほどかかります"
@@ -42272,6 +45001,11 @@ msgctxt "Sideways"
 msgid "横"
 msgstr "横"
 
+#: app/lib/server-error-messages.ts
+msgctxt "server-error"
+msgid "統合先には表示中の別のモデルを選んでください"
+msgstr "統合先には表示中の別のモデルを選んでください"
+
 #: app/components/work/work-viewer-dialog.tsx
 #: app/routes/($lang)._main.posts.$post._index/components/work-images-end-card.tsx
 msgid "次の作品"
@@ -42307,6 +45041,11 @@ msgstr "2.5D"
 msgid "空いている日を探しています"
 msgstr "空いている日を探しています"
 
+#: app/lib/server-error-messages.ts
+msgctxt "server-error"
+msgid "赤十字マークの利用は法律で禁止されているため、投稿できません。色を変更するか、モザイクをかけるなどしてから再投稿をお願いします。詳細は規約をご覧ください。"
+msgstr "赤十字マークの利用は法律で禁止されているため、投稿できません。色を変更するか、モザイクをかけるなどしてから再投稿をお願いします。詳細は規約をご覧ください。"
+
 #: app/routes/($lang)._main.models.upload/components/user-model-upload-form.tsx
 msgid ".safetensors のみ（安全のため .ckpt / .pt は使えません）"
 msgstr ".safetensors のみ（安全のため .ckpt / .pt は使えません）"
@@ -42315,9 +45054,19 @@ msgstr ".safetensors のみ（安全のため .ckpt / .pt は使えません）"
 msgid "ユーザーページの項目"
 msgstr "ユーザーページの項目"
 
+#: app/lib/server-error-messages.ts
+msgctxt "server-error"
+msgid "作品の更新に失敗しました"
+msgstr "作品の更新に失敗しました"
+
 #: app/components/requests/user-request-plans-section.tsx
 msgid "内容を自由に決めてリクエスト"
 msgstr "内容を自由に決めてリクエスト"
+
+#: app/lib/server-error-messages.ts
+msgctxt "server-error"
+msgid "1日あたり3枚下書き、アーカイブできます。"
+msgstr "1日あたり3枚下書き、アーカイブできます。"
 
 #: app/routes/($lang).generation._index/components/config-view/generation-config-noise.tsx
 msgid "弱め: いつもの絵に近い"
@@ -42450,6 +45199,11 @@ msgstr "提案が届いたあとは取り下げられません"
 msgid "落書きやラフの線から仕上げる"
 msgstr "落書きやラフの線から仕上げる"
 
+#: app/lib/server-error-messages.ts
+msgctxt "server-error"
+msgid "上限"
+msgstr "上限"
+
 #: app/components/gacha/gacha-prize-messages.ts
 msgctxt "gacha-prize"
 msgid "ピンクのチェックの輪と、てっぺんのリボン"
@@ -42487,6 +45241,11 @@ msgstr "ろうそく"
 #: app/routes/($lang)._main.promotion._index/components/promotion-guide-page.tsx
 msgid "プランの特典で（週1作品）"
 msgstr "プランの特典で（週1作品）"
+
+#: app/lib/server-error-messages.ts
+msgctxt "server-error"
+msgid "申し訳ございません、1日あたり30枚まで投稿できます。翌日以降の予約投稿は可能です。"
+msgstr "申し訳ございません、1日あたり30枚まで投稿できます。翌日以降の予約投稿は可能です。"
 
 #: app/routes/($lang).video-generation._index/components/video-generation-page.tsx
 msgid "桜並木を走る女の子"
@@ -42582,10 +45341,20 @@ msgctxt "meta"
 msgid "推薦作品一覧"
 msgstr "推薦作品一覧"
 
+#: app/lib/server-error-messages.ts
+msgctxt "server-error"
+msgid "プロンプトが長すぎます"
+msgstr "プロンプトが長すぎます"
+
 #: app/config.ts
 msgctxt "meta"
 msgid "You can configure your tag mute settings"
 msgstr "You can configure your tag mute settings"
+
+#: app/lib/prompt-keyword-labels.ts
+msgctxt "prompt-keyword"
+msgid "姉妹"
+msgstr "姉妹"
 
 #: app/routes/($lang)._main.models.$model/components/ai-model-detail-section.tsx
 #: app/routes/($lang)._main.models.lora.$name/components/official-lora-article.tsx
@@ -42635,6 +45404,11 @@ msgstr "使い方ガイド｜ぴくたーちゃんの4コマでわかる投稿�
 #: app/routes/($lang)._main.help._index/components/help-sections.ts
 msgid "投稿した作品の年齢区分が R18 などに変わっていました"
 msgstr "投稿した作品の年齢区分が R18 などに変わっていました"
+
+#: app/lib/prompt-keyword-labels.ts
+msgctxt "prompt-keyword"
+msgid "女の子"
+msgstr "女の子"
 
 #: app/routes/($lang).requests.plans.$plan/route.tsx
 msgid "修正"
@@ -42710,6 +45484,11 @@ msgstr "規約"
 msgctxt "Premium"
 msgid "プレミアムプラン"
 msgstr "プレミアムプラン"
+
+#: app/lib/prompt-keyword-labels.ts
+msgctxt "prompt-keyword"
+msgid "コンサート"
+msgstr "コンサート"
 
 #: app/routes/($lang)._main.plus._index/components/plus-faq.tsx
 msgid "はい。月払いの方は、解約の画面から「1か月休止」を選べます。今の期間の終わりから1か月、請求もプランも止まり、1か月後に自動で再開します。休止の予約はこのページから取り消せます。"

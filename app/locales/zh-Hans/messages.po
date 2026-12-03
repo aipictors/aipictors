@@ -35,6 +35,11 @@ msgstr "热门"
 msgid "報酬は 100〜100,000 コインで指定してください"
 msgstr "报酬须在 100～100,000 金币之间"
 
+#: app/lib/prompt-keyword-labels.ts
+msgctxt "prompt-keyword"
+msgid "学校"
+msgstr "学校"
+
 #: app/routes/($lang)._main.users.$user._index/components/user-mute-button.tsx
 #: app/routes/($lang).settings.muted.users/components/muted-user.tsx
 msgid "ミュート解除"
@@ -177,6 +182,16 @@ msgstr "AI 插画专栏"
 msgid "AIイラストのコラム一覧"
 msgstr "AI 插画专栏"
 
+#: app/lib/prompt-keyword-labels.ts
+msgctxt "prompt-keyword"
+msgid "デルタもん(SDXL)"
+msgstr "Deltamon (SDXL)"
+
+#: app/lib/prompt-keyword-labels.ts
+msgctxt "prompt-keyword"
+msgid "デート"
+msgstr "约会"
+
 #: app/routes/($lang)._main.help._index/components/help-sections.ts
 msgid "新しいデフォルトのスタンプ（Thanks! など）"
 msgstr "新的默认贴纸（Thanks! 等）"
@@ -196,6 +211,11 @@ msgstr "全部类型"
 #: app/routes/($lang)._main.posts._index/components/posts-index-view.tsx
 msgid "いまは作品が見つかりませんでした…。少し待ってからまた来てくださいね！"
 msgstr "目前没有找到作品……请稍后再来看看吧！"
+
+#: app/lib/server-error-messages.ts
+msgctxt "server-error"
+msgid "通報に失敗しました。時間をおいてもう一度お試しください。"
+msgstr "举报失败。请稍后再试。"
 
 #: app/routes/($lang)._main.invite/components/invite-note-list.tsx
 msgid "紹介した人が特典を受け取れるのは、1か月に{monthlyLimit}人分までです（登録した友だちへの特典は、それを超えても届きます）。"
@@ -308,6 +328,11 @@ msgstr "- 出于对权利人和创作者的考虑，我们避免让金钱与作�
 msgid "準備ができました！"
 msgstr "准备就绪！"
 
+#: app/lib/server-error-messages.ts
+msgctxt "server-error"
+msgid "対象プランが不正です。"
+msgstr "无效方案。"
+
 #: app/routes/($lang)._main._index/components/home-discovery-links.tsx
 msgid "新規クリエイター"
 msgstr "新创作者"
@@ -374,6 +399,11 @@ msgstr "有 {0} 个贴纸因作者设为私密而无法继续使用"
 msgid "Aipictors 4周年記念祭"
 msgstr "Aipictors 4周年庆典"
 
+#: app/lib/server-error-messages.ts
+msgctxt "server-error"
+msgid "画像修正は Free / Lite プランでは1日3回までです。Standard / Premium プランは回数制限なしで利用できます。"
+msgstr "Free / Lite 方案每日仅可进行 3 次图片修正。Standard / Premium 方案无次数限制。"
+
 #: app/routes/($lang)._main.models.train/components/lora-training-page.tsx
 msgid "自分の絵柄を覚えさせます。いろいろな題材の自作の絵をそろえてください"
 msgstr "训练你的绘画风格。请准备各种主题的原创作品图片。"
@@ -385,6 +415,11 @@ msgstr "常用负面提示词"
 #: app/components/genre-works/genre-works-config.ts
 msgid "雨の夜の街"
 msgstr "雨夜街道"
+
+#: app/lib/prompt-keyword-labels.ts
+msgctxt "prompt-keyword"
+msgid "宇宙"
+msgstr "宇宙"
 
 #: app/routes/($lang)._main.models.$model/components/ai-model-works-layout.tsx
 msgid "このページには作品がありません"
@@ -407,6 +442,11 @@ msgstr "公告"
 msgid "生成がいちばん先"
 msgstr "生成优先排在最前"
 
+#: app/lib/server-error-messages.ts
+msgctxt "server-error"
+msgid "イベントが見つかりません"
+msgstr "未找到活动"
+
 #: app/routes/($lang)._main.models.upload/components/user-model-import-callout.tsx
 msgid "ファイルをダウンロードしなくても、モデルページの URL を貼るだけで取り込めます。ページを閉じても取り込みは続きます"
 msgstr "无需下载文件，只需粘贴模型页面的 URL 即可导入。即使关闭页面，导入也会继续"
@@ -422,6 +462,11 @@ msgstr "主题"
 #: app/routes/($lang).generation._index/components/photo-composite/photo-material-picker.tsx
 msgid "背景の写真を選ぶ"
 msgstr "选择背景照片"
+
+#: app/lib/server-error-messages.ts
+msgctxt "server-error"
+msgid "この作品のAI評価は作成中です"
+msgstr "该作品的 AI 评分正在生成中"
 
 #: app/routes/($lang).settings.advertisements/_components/setting-advertisements-form.tsx
 msgid "広告の配信期間（配信月）"
@@ -523,6 +568,11 @@ msgstr "每天 {0} 张、优先生成"
 msgid "今日 {0} / {1} 本"
 msgstr "今天 {0} / {1} 个"
 
+#: app/lib/server-error-messages.ts
+msgctxt "server-error"
+msgid "コインを反映できませんでした。時間をおいてもう一度お試しください"
+msgstr "无法更新金币。请稍后再试"
+
 #: app/routes/($lang).settings.advertisements/_components/setting-advertisements-form.tsx
 msgid "広告を更新しました"
 msgstr "广告已更新"
@@ -578,6 +628,11 @@ msgstr "请具体告诉我们不再使用的原因"
 #: app/routes/($lang).settings.discord/components/discord-link-page.tsx
 msgid "失効前のお知らせ（希望者）"
 msgstr "到期前提醒（可选）"
+
+#: app/lib/prompt-keyword-labels.ts
+msgctxt "prompt-keyword"
+msgid "魔女"
+msgstr "女巫"
 
 #: app/routes/($lang).albums._index/route.tsx
 msgid "「{searchWord}」に一致するシリーズは見つかりませんでした。別の言葉でお試しください。"
@@ -668,6 +723,11 @@ msgstr "请选择要下载的历史记录。"
 #: app/routes/($lang).settings.push-notification/components/setting-fcm-form.tsx
 msgid "このブラウザで通知を受け取る"
 msgstr "在此浏览器上接收通知"
+
+#: app/lib/prompt-keyword-labels.ts
+msgctxt "prompt-keyword"
+msgid "擬人化"
+msgstr "拟人化"
 
 #: app/routes/($lang)._main.guideline/components/guideline-article.tsx
 msgid "年齢制限の適切な設定"
@@ -907,6 +967,11 @@ msgstr "嘴部"
 msgid "報酬: クリエイター報酬に参加すると、あなたへの推しのうち有料のプレミアムコインの分が報酬として銀行口座へ振り込まれます（1,000 コインにつき 500 円。R18・R18G の作品を公開している人は対象外）。Amazon ギフト券への交換は終了しました。"
 msgstr "奖励：参加创作者奖励后，别人用购买的高级金币给你的应援将以奖励形式转入你的银行账户（每 1,000 枚金币 500 日元；发布 R18 / R18G 作品的创作者不在此列）。亚马逊礼品卡兑换已结束。"
 
+#: app/lib/prompt-keyword-labels.ts
+msgctxt "prompt-keyword"
+msgid "夕焼け"
+msgstr "夕阳"
+
 #: app/routes/($lang)._main.models.u.$id/components/user-model-detail.tsx
 msgid "元のモデル"
 msgstr "原始模型"
@@ -968,6 +1033,11 @@ msgstr "有提案"
 #: app/utils/leave-survey.ts
 msgid "見つけてもらう方法が分からない"
 msgstr "不知道如何被别人发现"
+
+#: app/lib/server-error-messages.ts
+msgctxt "server-error"
+msgid "画像コンテンツの生成に失敗しました"
+msgstr "图片内容生成失败"
 
 #: app/routes/($lang)._main.help._index/components/help-sections.ts
 msgid "いいねで気持ちが届く！"
@@ -1040,6 +1110,11 @@ msgstr "刷新"
 msgid "チェックすると、公開から7日間、トップの「おすすめ作品」の一覧の先頭に、PR の印付きで表示されます。作品ページには宣伝の帯と関連リンクへのボタン、一覧のサムネイルには PR のしるしが付きます。"
 msgstr "勾选后，你的作品将在发布后 7 天内带 PR 标记显示在首页“推荐作品”的最前面。作品页面会显示推广横幅和通往相关链接的按钮，缩略图会带有 PR 标记。"
 
+#: app/lib/prompt-keyword-labels.ts
+msgctxt "prompt-keyword"
+msgid "ファンタジー"
+msgstr "奇幻"
+
 #. placeholder {0}: props.fanWorkGroups.length - FAN_WORK_VISIBLE
 #: app/routes/($lang)._main.tags._index/components/tags-index-view.tsx
 msgid "ほかの作品も見る（{0}）"
@@ -1077,6 +1152,11 @@ msgstr "主题“{theme}”的 AI 插画（{date}）"
 #: app/utils/leave-survey.ts
 msgid "Midjourney"
 msgstr "Midjourney"
+
+#: app/lib/server-error-messages.ts
+msgctxt "server-error"
+msgid "すでに同じスラッグのシリーズが存在します。"
+msgstr "已存在相同别名的系列。"
 
 #: app/config.ts
 msgctxt "meta"
@@ -1327,6 +1407,11 @@ msgstr "在 3D 工作室中创建并发布场景"
 msgid "画面を閉じずにそのままお待ちください"
 msgstr "请保持此页面开启"
 
+#: app/lib/server-error-messages.ts
+msgctxt "server-error"
+msgid "フォローできるタグは20個までです"
+msgstr "最多可关注 20 个标签"
+
 #: app/routes/($lang)._main.achievements._index/components/achievements-page.tsx
 msgid "もうすぐ達成"
 msgstr "即将达成"
@@ -1441,6 +1526,11 @@ msgstr "看到太多R18作品"
 msgid "購入内容の反映に失敗しました。履歴を更新しても反映されない場合はお問い合わせください"
 msgstr "购买内容同步失败。如果刷新记录后仍未同步，请联系我们"
 
+#: app/lib/prompt-keyword-labels.ts
+msgctxt "prompt-keyword"
+msgid "ぴくたーちゃん（SD1モデル専用）"
+msgstr "Pictor-chan（仅限 SD1 模型）"
+
 #: app/routes/($lang)._main.guideline/components/guideline-article.tsx
 msgid "虚偽の報告は避けてください"
 msgstr "请勿虚假举报"
@@ -1506,6 +1596,11 @@ msgstr "收到应援金币"
 #: app/routes/($lang).settings.account.withdrawal/components/account-leave-flow.tsx
 msgid "作品・コイン・パスなどのデータは消えません。もう一度ログインすれば、いつでも元に戻せます（停止する前に非公開だった作品は非公開のまま）"
 msgstr "作品、金币、通行证等数据不会丢失。只要再次登录，随时可以恢复（停用前未公开的作品将保持未公开状态）"
+
+#: app/lib/server-error-messages.ts
+msgctxt "server-error"
+msgid "シリーズの作品の削除に失敗しました。"
+msgstr "从系列中删除作品失败。"
 
 #: app/components/home-international-hero.tsx
 msgid "アニメ風の AI アートを無料で生成して、好きな人たちと共有しよう"
@@ -1657,6 +1752,11 @@ msgstr "已使用"
 msgid "解約を取り消します。{date} に、通常の料金で自動更新されます。"
 msgstr "将撤销取消。你的方案将于 {date} 按原价自动续订。"
 
+#: app/lib/prompt-keyword-labels.ts
+msgctxt "prompt-keyword"
+msgid "冬"
+msgstr "冬天"
+
 #: app/routes/($lang).generation._index/components/photo-composite/photo-composite-dialog.tsx
 msgid "キャラの見た目"
 msgstr "角色外观"
@@ -1750,6 +1850,16 @@ msgstr "玻璃蝴蝶"
 #: app/routes/($lang).requests.new/route.tsx
 msgid "{minCoinsText} コインから"
 msgstr "{minCoinsText}金币起"
+
+#: app/lib/server-error-messages.ts
+msgctxt "server-error"
+msgid "現在のパスワードが間違っている"
+msgstr "当前密码不正确"
+
+#: app/lib/server-error-messages.ts
+msgctxt "server-error"
+msgid "公式イベントと重複するリンク名またはタグは使用できません"
+msgstr "无法使用与官方活动重名的链接名称或标签"
 
 #: app/routes/($lang)._main.models.train/components/lora-training-page.tsx
 #: app/routes/($lang)._main.posts.$post._index/components/add-sticker-dialog.tsx
@@ -1879,6 +1989,11 @@ msgstr "Aipictors 创作者奖励（根据收到的应援以银行转账支付�
 msgid "元画像重視（輪郭・構図が残りやすい）"
 msgstr "偏重原图（容易保留轮廓及构图）"
 
+#: app/lib/server-error-messages.ts
+msgctxt "server-error"
+msgid "スタンプが非公開です。"
+msgstr "该贴纸为私密。"
+
 #: app/routes/($lang).settings.support-received/components/support-received-summary-page.tsx
 msgid "推された累計"
 msgstr "累计获得应援"
@@ -1988,6 +2103,11 @@ msgstr "使用日语生成"
 #: app/routes/($lang).generation_.studio/components/studio-side-nav.tsx
 msgid "選んだものの設定（ポーズ・手・表情）"
 msgstr "所选项目的设置（姿势、手部、表情）"
+
+#: app/lib/server-error-messages.ts
+msgctxt "server-error"
+msgid "この日付はすでに採用済みのお題があるため提案できません"
+msgstr "该日期已有主题，无法提交建议"
 
 #: app/components/genre-works/genre-works-page.tsx
 #: app/routes/($lang)._main.users.$user._index/components/user-profile-name-icon.tsx
@@ -2195,6 +2315,11 @@ msgstr "敏感内容"
 msgid "今月の無料枠は使い切りました"
 msgstr "本月免费额度已用完"
 
+#: app/lib/prompt-keyword-labels.ts
+msgctxt "prompt-keyword"
+msgid "オッドアイ"
+msgstr "异色瞳"
+
 #: app/components/user-models/user-model-recommended-settings-fields.tsx
 msgid "このモデルに合う設定を入れておくと、生成画面で「おすすめ設定を使う」を押すだけで使えます。分からない項目は空欄のままで大丈夫です。"
 msgstr "填入适合该模型的设置后，在生成页面只需点击“使用推荐设置”即可使用。不清楚的项目可以留空。"
@@ -2283,10 +2408,20 @@ msgctxt "Paused"
 msgid "一時停止中"
 msgstr "已暂停"
 
+#: app/lib/server-error-messages.ts
+msgctxt "server-error"
+msgid "フォルダのウォッチに失敗しました。"
+msgstr "文件夹监控失败。"
+
 #: app/routes/($lang).events.aipictors-4th-anniversary/anniversary-4th-labels.ts
 msgctxt "4th anniversary stats"
 msgid "ブックマーク"
 msgstr "书签"
+
+#: app/lib/server-error-messages.ts
+msgctxt "server-error"
+msgid "タグのミュートの解除に失敗しました。"
+msgstr "取消屏蔽标签失败。"
 
 #: app/routes/($lang).generation_.studio/components/studio-scene-text.tsx
 msgid "シーン・背景（例: 夕方の教室、窓から光）"
@@ -2315,6 +2450,11 @@ msgstr "根据创作者发布时选择的风格（插画、半写实或写实）
 #: app/routes/($lang).generation_.studio/utils/studio-catalog.ts
 msgid "リビング"
 msgstr "客厅"
+
+#: app/lib/server-error-messages.ts
+msgctxt "server-error"
+msgid "いいねに失敗しました。"
+msgstr "点赞失败。"
 
 #: app/components/leave-survey-fields.tsx
 msgid "詳しい内容を書いてください"
@@ -2391,6 +2531,11 @@ msgstr "赠予从 2022 年起加入的伙伴的成就"
 msgid "最初の作品を見る"
 msgstr "查看第一件作品"
 
+#: app/lib/prompt-keyword-labels.ts
+msgctxt "prompt-keyword"
+msgid "サキュバス"
+msgstr "魅魔"
+
 #: app/components/sensitive/sensitive-toggle.tsx
 msgid "R18コンテンツは非表示です"
 msgstr "R18 内容已隐藏"
@@ -2408,9 +2553,19 @@ msgstr "法律禁止使用红十字标志。请更改颜色或使用马赛克遮
 msgid "ミュート・ブロック中のユーザーの作品"
 msgstr "已静音或已屏蔽用户的作品"
 
+#: app/lib/server-error-messages.ts
+msgctxt "server-error"
+msgid "キャラクター表情差分生成中にエラーが発生しました"
+msgstr "生成角色表情差分时发生错误"
+
 #: app/routes/($lang).settings.points/components/coin-history-tab.tsx
 msgid "まだ履歴はありません"
 msgstr "暂无记录"
+
+#: app/lib/server-error-messages.ts
+msgctxt "server-error"
+msgid "アカウントを一時停止した日時（UNIX 秒）。停止していなければ null"
+msgstr "账号封禁时间（UNIX 时间戳）。如未封禁则为 null"
 
 #: app/components/gacha/gacha-prize-messages.ts
 msgctxt "gacha-prize"
@@ -2508,6 +2663,11 @@ msgstr "环境光"
 msgid "3D のポーズ"
 msgstr "3D 姿势"
 
+#: app/lib/prompt-keyword-labels.ts
+msgctxt "prompt-keyword"
+msgid "青空"
+msgstr "蓝天"
+
 #: app/components/paint-canvas.tsx
 #: app/routes/($lang)._main.new.image/components/thumbnail-position-adjust-dialog.tsx
 #: app/routes/($lang).generation._index/components/config-view/generation-config-control-net.tsx
@@ -2579,6 +2739,11 @@ msgstr "应援排行榜"
 #: app/routes/($lang).generation_.studio/utils/studio-pair-poses.ts
 msgid "する側"
 msgstr "主动的一方"
+
+#: app/lib/server-error-messages.ts
+msgctxt "server-error"
+msgid "購入が多すぎます"
+msgstr "购买过于频繁"
 
 #: app/components/genre-works/genre-works-config.ts
 msgid "生成して選ぶ"
@@ -2805,6 +2970,11 @@ msgstr "四叶草"
 msgid "この日に選ばれなくても、空いている別の日の候補にします"
 msgstr "即使这一天未被选中，也可作为其他空闲日期的候选"
 
+#: app/lib/server-error-messages.ts
+msgctxt "server-error"
+msgid "推薦作品が見つかりませんでした。"
+msgstr "未找到推荐作品。"
+
 #: app/routes/($lang).generation._index/components/submission-view/gemini-image-modification-dialog.tsx
 msgid "権限がありません"
 msgstr "无权限"
@@ -2854,6 +3024,11 @@ msgstr "全部"
 #: app/components/works-index/reading-works-config.ts
 msgid "18歳以上の方向けの、成人向けのAI小説の一覧です。新着順・人気順で読めます。"
 msgstr "面向 18 岁以上用户的成人 AI 小说，可按最新或点赞数排序。"
+
+#: app/lib/server-error-messages.ts
+msgctxt "server-error"
+msgid "サイトで禁止されているコンテンツへの誘導は禁止とさせていただいています。詳細は規約をご確認ください。"
+msgstr "禁止引导至本站禁止的内容。详情请查阅使用条款。"
 
 #: app/components/coin-help-dialog.tsx
 msgid "コイン・pt・推しとは"
@@ -2919,6 +3094,11 @@ msgstr "前方的一方"
 #: app/routes/($lang).settings.sticker/components/my-sticker-dialog.tsx
 msgid "更新できませんでした"
 msgstr "更新失败"
+
+#: app/lib/prompt-keyword-labels.ts
+msgctxt "prompt-keyword"
+msgid "黄色目"
+msgstr "黄瞳"
 
 #: app/config.ts
 msgctxt "meta"
@@ -3226,6 +3406,11 @@ msgstr "约稿管理"
 msgid "終了後は 1回{0}枚・1日{1}枚の生成と広告なしが使えなくなります。続ける場合は、解約を取り消せます。"
 msgstr "之后你将失去每次 {0} 张、每天 {1} 张的生成以及无广告浏览。撤销取消即可保留这些权益。"
 
+#: app/lib/prompt-keyword-labels.ts
+msgctxt "prompt-keyword"
+msgid "ちびキャラ"
+msgstr "Q 版角色"
+
 #: app/routes/($lang)._main.new.image/components/post-form-item-rating.tsx
 msgid "18歳以上対象の成人向け内容"
 msgstr "面向 18 岁及以上的成人内容"
@@ -3239,6 +3424,11 @@ msgctxt "Search Works"
 msgid "作品検索"
 msgstr "搜索作品"
 
+#: app/lib/prompt-keyword-labels.ts
+msgctxt "prompt-keyword"
+msgid "夜"
+msgstr "夜晚"
+
 #: app/components/pictor-run/pictor-run-stages.ts
 msgid "夕やけの砂漠"
 msgstr "夕阳沙漠"
@@ -3246,6 +3436,11 @@ msgstr "夕阳沙漠"
 #: app/routes/($lang).generation._index/components/config-view/generation-config-noise.tsx
 msgid "選ぶ"
 msgstr "选择"
+
+#: app/lib/server-error-messages.ts
+msgctxt "server-error"
+msgid "AI応答の生成に失敗しました"
+msgstr "AI 回复生成失败"
 
 #: app/routes/($lang).generation_.studio/utils/studio-character-words.ts
 #: app/routes/($lang).generation_.studio/utils/studio-expression.ts
@@ -3301,6 +3496,11 @@ msgstr "运营团队已审核自动检查结果（分级：{0}）"
 msgid "この日にする"
 msgstr "选择这天"
 
+#: app/lib/server-error-messages.ts
+msgctxt "server-error"
+msgid "この提案はすでに取り消しできない状態です"
+msgstr "该提案已无法撤销"
+
 #: app/routes/($lang)._main.pictor-chan._index/components/pictor-chan-3d-section.tsx
 msgid "ぴくたーちゃんの 3D モデルも用意しています。個人・法人、商用を問わず使えます。"
 msgstr "我们还提供 Pictor-chan 的 3D 模型，个人、企业均可免费使用，包括商业用途。"
@@ -3351,6 +3551,11 @@ msgstr "从头开始"
 msgid "プロンプトとネガティブプロンプトを編集できます"
 msgstr "可以编辑提示词和负面提示词"
 
+#: app/lib/server-error-messages.ts
+msgctxt "server-error"
+msgid "予期しないエラーが発生しました"
+msgstr "发生意外错误"
+
 #: app/components/pictor-run/pictor-run-overlay.tsx
 msgid "走って集めたコインがたまります。コインと買ったものは、この端末に保存されます。"
 msgstr "奔跑中收集的金币会累积起来。金币和道具保存在此设备上。"
@@ -3364,6 +3569,11 @@ msgstr "登记账户"
 msgid "🏃 走行中"
 msgstr "🏃 奔跑中"
 
+#: app/lib/prompt-keyword-labels.ts
+msgctxt "prompt-keyword"
+msgid "ガーターベルト"
+msgstr "吊带袜"
+
 #: app/routes/($lang).settings.account.password/components/setting-password-form.tsx
 msgid "新しいログインパスワード"
 msgstr "新登录密码"
@@ -3372,6 +3582,11 @@ msgstr "新登录密码"
 #: app/routes/($lang).video-generation._index/components/video-price-panel.tsx
 msgid "プレミアムコインが足りません"
 msgstr "高级金币不足"
+
+#: app/lib/server-error-messages.ts
+msgctxt "server-error"
+msgid "運営へのお知らせに失敗しました"
+msgstr "通知运营失败"
 
 #: app/components/pictor-run/pictor-run-overlay.tsx
 msgid "💬 チャットをひらく"
@@ -3385,6 +3600,11 @@ msgstr "所选的 {tagCount} 个标签的新作品"
 msgid "右に回る"
 msgstr "向右转"
 
+#: app/lib/server-error-messages.ts
+msgctxt "server-error"
+msgid "パスの保存に失敗しました"
+msgstr "路径保存失败"
+
 #: app/routes/($lang).generation._index/components/generation-seo-section.tsx
 msgid "ブラウザだけで使える無料のAI画像生成。日本語のプロンプトからAIイラスト・アニメ絵・リアル系の画像を作れます。"
 msgstr "仅用浏览器即可免费生成 AI 图片。支持通过日语提示词生成 AI 插画、动漫和写实风格的图片。"
@@ -3396,6 +3616,11 @@ msgstr "将想作为背景的图片拖拽到此处，或点击选择"
 #: app/components/paint-canvas.tsx
 msgid "フィルターモードに切り替え"
 msgstr "切换至滤镜模式"
+
+#: app/lib/server-error-messages.ts
+msgctxt "server-error"
+msgid "生成の予約キャンセルに失敗しました。"
+msgstr "取消生成预约失败。"
 
 #: app/routes/($lang).generation._index/components/generation-seo-section.tsx
 msgid "プロンプトを書く"
@@ -3434,6 +3659,11 @@ msgstr "如果改变主意"
 #: app/components/work/work-auto-moderation.tsx
 msgid "年齢区分を「{0}」から「{1}」に変更しました。"
 msgstr "年龄分级已从 {0} 更改为 {1}。"
+
+#: app/lib/server-error-messages.ts
+msgctxt "server-error"
+msgid "このアカウントはすでに一時停止中です。"
+msgstr "该账号已被封禁。"
 
 #: app/config.ts
 msgctxt "meta"
@@ -3509,6 +3739,11 @@ msgstr "分享作品"
 msgid "イベントの参加作品"
 msgstr "活动参与作品"
 
+#: app/lib/server-error-messages.ts
+msgctxt "server-error"
+msgid "内容についてのご質問やご意見は、お問い合わせ（hello@aipictors.com）からお送りください。"
+msgstr "有关内容的疑问或建议，请发送邮件至联系邮箱 (hello@aipictors.com)。"
+
 #: app/routes/($lang).generation_.studio/components/studio-hand-editor.tsx
 msgid "握り具合"
 msgstr "抓握力度"
@@ -3579,6 +3814,16 @@ msgstr "排行榜或应援的氛围"
 #: app/routes/($lang).generation_.studio/components/studio-doll-panel.tsx
 msgid "左目"
 msgstr "左眼"
+
+#: app/lib/server-error-messages.ts
+msgctxt "server-error"
+msgid "フォルダの作成に失敗しました。"
+msgstr "文件夹创建失败。"
+
+#: app/lib/server-error-messages.ts
+msgctxt "server-error"
+msgid "すでに同じ画像、同じURLの広告が存在します"
+msgstr "已存在相同图片和 URL 的广告"
 
 #: app/components/sensitive/sensitive-toggle.tsx
 msgid "重要な警告"
@@ -3732,6 +3977,11 @@ msgstr "和 Pictor-chan 聊天"
 msgid "モデルが見つかりませんでした"
 msgstr "未找到模型"
 
+#: app/lib/prompt-keyword-labels.ts
+msgctxt "prompt-keyword"
+msgid "シスター"
+msgstr "修女"
+
 #: app/routes/($lang).albums._index/route.tsx
 msgid "シリーズ名・説明・タグで検索（空白で複数語）"
 msgstr "按系列名称、描述、标签搜索（空格分隔多个词）"
@@ -3753,6 +4003,11 @@ msgstr "日元"
 #: app/routes/($lang)._main.collections.$collection/components/collection-works-list.tsx
 msgid "このページに作品はありません"
 msgstr "此页面没有作品"
+
+#: app/lib/prompt-keyword-labels.ts
+msgctxt "prompt-keyword"
+msgid "【東方】チルノ"
+msgstr "【东方】琪露诺"
 
 #: app/routes/($lang).generation._index/components/submission-view/generation-gemini-limit-dialog.tsx
 msgid "毎週月曜0時に枠が戻ります"
@@ -3886,6 +4141,11 @@ msgstr "悄悄地支持♪"
 #: app/components/support-button.tsx
 msgid "推す"
 msgstr "应援"
+
+#: app/lib/prompt-keyword-labels.ts
+msgctxt "prompt-keyword"
+msgid "夜空"
+msgstr "夜空"
 
 #: app/routes/($lang).requests.showcase/route.tsx
 msgid "有料リクエストのプランで作られ、依頼者が公開を許可した作品です（透かし入り）。"
@@ -4032,6 +4292,16 @@ msgstr "这里是 Aipictors 的贡献者列表页面！"
 msgid "1枚 = 10pt"
 msgstr "1 枚 = 10pt"
 
+#: app/lib/prompt-keyword-labels.ts
+msgctxt "prompt-keyword"
+msgid "うさぎ"
+msgstr "兔子"
+
+#: app/lib/server-error-messages.ts
+msgctxt "server-error"
+msgid "FANZA のサークルは、サークルのページの URL か ID（数字）で入力してください。"
+msgstr "请输入 FANZA 社团页面的 URL 或 ID（数字）。"
+
 #: app/routes/($lang)._main.posts.$post._index/components/recommend-button.tsx
 msgid "推薦"
 msgstr "推荐"
@@ -4100,6 +4370,11 @@ msgstr "从银色圆环垂下的闪耀水晶水滴"
 msgid "このページにスタンプはありません"
 msgstr "此页面没有贴纸"
 
+#: app/lib/prompt-keyword-labels.ts
+msgctxt "prompt-keyword"
+msgid "青目"
+msgstr "蓝瞳"
+
 #. placeholder {0}: formatExpiry(lot.expiresAt, nowSeconds, i18n)
 #: app/routes/($lang).settings.points/components/coin-expiry-tab.tsx
 msgid "{0}<0> まで</0>"
@@ -4123,6 +4398,11 @@ msgstr "全年龄作品会出现在常规首页，R18 作品会出现在 R18 首
 msgid "ダークモード"
 msgstr "深色模式"
 
+#: app/lib/server-error-messages.ts
+msgctxt "server-error"
+msgid "最新メッセージがユーザからのものではありません"
+msgstr "最新消息并非来自用户"
+
 #: app/components/gacha/gacha-prize-messages.ts
 msgctxt "gacha-prize"
 msgid "宝石の首飾り"
@@ -4144,6 +4424,11 @@ msgstr "创建用户设置"
 #: app/components/login-dialog-content.tsx
 msgid "Xで続ける"
 msgstr "使用 X 继续"
+
+#: app/lib/prompt-keyword-labels.ts
+msgctxt "prompt-keyword"
+msgid "背景・天気"
+msgstr "背景、天气"
 
 #: app/routes/($lang)._main.models.u.$id/route.tsx
 msgid "{name}は{baseModel}向けの{kind}です。"
@@ -4191,6 +4476,11 @@ msgstr "/首月"
 msgid "人気のクリエイター"
 msgstr "热门创作者"
 
+#: app/lib/server-error-messages.ts
+msgctxt "server-error"
+msgid "モデル名に URL は入れられません"
+msgstr "模型名称中不能包含 URL"
+
 #: app/routes/($lang)._main.rankings._index/components/ranking-header.tsx
 msgid "第{weekNumber}週"
 msgstr "第{weekNumber}周"
@@ -4222,13 +4512,28 @@ msgstr "该历史记录无法选择"
 msgid "このユーザーには操作できません"
 msgstr "无法对该用户执行此操作"
 
+#: app/lib/prompt-keyword-labels.ts
+msgctxt "prompt-keyword"
+msgid "夕日"
+msgstr "夕阳"
+
 #: app/routes/($lang).generation_.studio/components/studio-page.tsx
 msgid "履歴を見る"
 msgstr "查看历史记录"
 
+#: app/lib/server-error-messages.ts
+msgctxt "server-error"
+msgid "このコメントに対して異議申し立てはできません。"
+msgstr "无法针对此评论提出异议。"
+
 #: app/routes/($lang)._main.invite/components/invite-page.tsx
 msgid "紹介リンクからの新しい登録と、特典のコインの付与を止めています。これまでに受け取ったコインはそのまま使えます。"
 msgstr "通过邀请链接的新注册和奖励金币发放已暂停。已收到的金币仍保留在你的余额中。"
+
+#: app/lib/server-error-messages.ts
+msgctxt "server-error"
+msgid "設定が存在しませんでした"
+msgstr "未找到设置。"
 
 #. placeholder {0}: props.searchText
 #: app/routes/($lang).posts.gallery._index/components/gallery-view.tsx
@@ -4304,6 +4609,11 @@ msgstr "无法登录、变成其他账号了"
 #: app/routes/($lang).settings.profile/components/setting-profile-form.tsx
 msgid "FANZA の販売作品"
 msgstr "FANZA 发售作品"
+
+#: app/lib/prompt-keyword-labels.ts
+msgctxt "prompt-keyword"
+msgid "髪色"
+msgstr "发色"
 
 #: app/routes/($lang)._main.help._index/components/help-sections.ts
 msgid "フリーコインとプレミアムコインの違いは？"
@@ -4405,6 +4715,11 @@ msgstr "夜景"
 msgid "{0}枚に自動でモザイクをかけて投稿しました。"
 msgstr "已自动为 {0} 张图片打码并发布。"
 
+#: app/lib/server-error-messages.ts
+msgctxt "server-error"
+msgid "特定の人やユーザーへの誹謗中傷・からかい・決めつけを含む内容は提案できません"
+msgstr "无法提交包含针对特定个人或用户的诽谤、嘲讽或主观定性的内容。"
+
 #: app/components/pictor-run/pictor-run-overlay.tsx
 msgid "BGM"
 msgstr "背景音乐"
@@ -4421,6 +4736,11 @@ msgstr "违反规则的模型，官方有权自行决定将其隐藏或删除"
 #: app/components/user-models/user-model-report-dialog.tsx
 msgid "「{0}」について、気になる点を運営に知らせます。通報したことは作者には伝わりません。"
 msgstr "将关于“{0}”的疑虑通知官方。举报内容不会透露给作者。"
+
+#: app/lib/server-error-messages.ts
+msgctxt "server-error"
+msgid "前回の結果を確認しています。しばらくしても反映されないときはお問い合わせください"
+msgstr "正在确认上次的结果。如果过了一段时间仍未反映，请联系我们。"
 
 #: app/routes/($lang)._main.plus._index/components/plus-hero.tsx
 msgid "4枚まとめて生成。"
@@ -4480,9 +4800,24 @@ msgctxt "Select images"
 msgid "画像を選んでください"
 msgstr "选择图片"
 
+#: app/lib/server-error-messages.ts
+msgctxt "server-error"
+msgid "タグのフォロー解除に失敗しました。"
+msgstr "取消关注标签失败。"
+
+#: app/lib/server-error-messages.ts
+msgctxt "server-error"
+msgid "画像修正はFreeプランでは1日3回まで、Liteプランでは1日5回までです。Standard / Premiumプランは回数制限なしで利用できます。"
+msgstr "Free 方案每天可进行 3 次图片修正，Lite 方案每天 5 次。Standard / Premium 方案无次数限制。"
+
 #: app/routes/($lang)._main.help._index/components/help-sections.ts
 msgid "登録すると、いいねも投稿も生成もできる！"
 msgstr "注册后就能点赞、发布和生成！"
+
+#: app/lib/server-error-messages.ts
+msgctxt "server-error"
+msgid "生成結果が見つかりませんでした"
+msgstr "未找到生成结果。"
 
 #: app/routes/($lang).settings.advertisements/_components/setting-advertisements-form.tsx
 msgid "※ 外部の画像URLを直接指定することも可能"
@@ -4580,6 +4915,11 @@ msgstr "举报时请注意"
 msgid "頬杖"
 msgstr "托腮"
 
+#: app/lib/prompt-keyword-labels.ts
+msgctxt "prompt-keyword"
+msgid "姫カット"
+msgstr "姬发式"
+
 #: app/routes/($lang)._main.new.text/hooks/use-post-text-submit.ts
 msgctxt "Failed to upload images"
 msgid "画像のアップロードに失敗しました"
@@ -4630,6 +4970,11 @@ msgstr "在首页的“推荐作品”中，推广作品带 PR 标记排在最�
 msgid "フォローの管理"
 msgstr "管理关注"
 
+#: app/lib/server-error-messages.ts
+msgctxt "server-error"
+msgid "App Store の購入情報を確認できませんでした"
+msgstr "无法确认 App Store 的购买信息。"
+
 #: app/routes/($lang)._main.terms/route.tsx
 msgid "本規約は日本語を正文とします。参考のために他の言語への翻訳文が作成されることがあっても、日本語の正文のみが効力を有します。"
 msgstr "本条款以日语为准。即使提供其他语言的翻译版本供参考，也仅有日语原文具有法律效力。"
@@ -4662,6 +5007,11 @@ msgstr "通过 Pictor-chan 主演的四格漫画了解 Aipictors：发布、AI �
 #: app/routes/($lang).generation._index/components/config-view/generation-config-noise.tsx
 msgid "暗め"
 msgstr "较暗"
+
+#: app/lib/prompt-keyword-labels.ts
+msgctxt "prompt-keyword"
+msgid "半袖"
+msgstr "短袖"
 
 #: app/components/login-dialog-button.tsx
 #: app/lib/achievements/achievement-ui.ts
@@ -4717,6 +5067,11 @@ msgstr "不显示"
 msgid "変更度"
 msgstr "修改程度"
 
+#: app/lib/prompt-keyword-labels.ts
+msgctxt "prompt-keyword"
+msgid "銀髪"
+msgstr "银发"
+
 #: app/routes/($lang)._main.help._index/components/help-sections.ts
 msgid "絵柄はモデルで変わるよ！"
 msgstr "换个模型，画风就会变！"
@@ -4760,6 +5115,16 @@ msgstr "稍后再选"
 #: app/routes/($lang).generation._index/components/config-view/image-model-card.tsx
 msgid "Nano Banana はLite以上、Nano Banana 2 はStandard以上限定です"
 msgstr "Nano Banana 限 Lite 及以上，Nano Banana 2 限 Standard 及以上"
+
+#: app/lib/server-error-messages.ts
+msgctxt "server-error"
+msgid "コイン残高が不足しています。"
+msgstr "金币余额不足。"
+
+#: app/lib/prompt-keyword-labels.ts
+msgctxt "prompt-keyword"
+msgid "満月"
+msgstr "满月"
 
 #: app/routes/($lang)._main.admin.ai-models/route.tsx
 msgid "利用者が追加したモデル"
@@ -4904,9 +5269,19 @@ msgstr "已消耗金币"
 msgid "値段の問題ではない"
 msgstr "不是价格的问题"
 
+#: app/lib/server-error-messages.ts
+msgctxt "server-error"
+msgid "このユーザーにはコメントやメッセージを送れません。"
+msgstr "无法向该用户发送评论或消息。"
+
 #: app/routes/($lang).my._index/components/my-home-contents.tsx
 msgid "お金を受け取る銀行口座を登録すると、毎月決まった日に自動で振り込まれます。"
 msgstr "绑定收款银行账户后，系统将在每月固定日期自动转账。"
+
+#: app/lib/server-error-messages.ts
+msgctxt "server-error"
+msgid "指定されたキャラクターが見つかりません"
+msgstr "未找到指定的角色。"
 
 #: app/routes/($lang)._main.plus._index/components/plus-faq.tsx
 msgid "自動更新なしの1か月・1年のパスとプレミアムコインは、PayPayで購入できるようにしています（現在、決済会社の審査中で、審査が終わりしだい決済画面にPayPayが出ます）。自動更新の月払い・年払いはクレジットカードのみです。パスは期限が来ると自動で終わり、期限の前にもう一度買うと期限が延びます。"
@@ -4924,6 +5299,11 @@ msgstr "使用用户 ID 和密码登录"
 #: app/lib/achievements/achievement-ui.ts
 msgid "投稿した日を増やす"
 msgstr "发布天数"
+
+#: app/lib/server-error-messages.ts
+msgctxt "server-error"
+msgid "このプロバイダーは紐付けられていません"
+msgstr "该网络服务提供商未绑定。"
 
 #: app/routes/($lang)._main.users.$user._index/components/user-profile-status.tsx
 msgid "4時間"
@@ -4986,6 +5366,11 @@ msgstr "非常感谢！"
 #: app/routes/($lang).settings._index/utils/settings-search.ts
 msgid "自分のモデル"
 msgstr "我的模型"
+
+#: app/lib/prompt-keyword-labels.ts
+msgctxt "prompt-keyword"
+msgid "巫女"
+msgstr "巫女"
 
 #: app/routes/($lang).generation._index/components/config-view/generation-config-reference-image.tsx
 msgid "元画像をベースに生成します（構図や雰囲気を引き継ぎたいとき）。"
@@ -5090,6 +5475,11 @@ msgstr "查看已发布的作品"
 msgid "開催中優先"
 msgstr "进行中优先"
 
+#: app/lib/prompt-keyword-labels.ts
+msgctxt "prompt-keyword"
+msgid "教会"
+msgstr "教堂"
+
 #: app/components/onboarding-steps.tsx
 msgid "好きなもの"
 msgstr "喜好"
@@ -5101,6 +5491,11 @@ msgstr "训练图片（{minImages}〜{maxImages} 张，当前 {count} 张）"
 #: app/routes/($lang).settings.sticker/components/my-stickers-list.tsx
 msgid "使えなくなったスタンプだけを表示しています。開いて「マイスタンプから外す」で整理できます"
 msgstr "仅显示无法使用的贴纸。点击打开并选择“从我的贴纸中移除”即可整理"
+
+#: app/lib/prompt-keyword-labels.ts
+msgctxt "prompt-keyword"
+msgid "サイバーパンク"
+msgstr "赛博朋克"
 
 #: app/routes/($lang)._main.new.image/components/post-form-item-advertising.tsx
 msgid "プランがなくても、公開した作品のページの「宣伝する」からプレミアムコイン500枚で7日間出せます"
@@ -5179,6 +5574,11 @@ msgstr "生成"
 #: app/components/mosaic-editor.tsx
 msgid "画像を書き出せませんでした"
 msgstr "图片导出失败"
+
+#: app/lib/prompt-keyword-labels.ts
+msgctxt "prompt-keyword"
+msgid "庭"
+msgstr "庭院"
 
 #: app/utils/leave-survey.ts
 msgid "どんな絵を作りたかったですか？"
@@ -5464,6 +5864,11 @@ msgstr "冒充他人"
 msgid "人形の骨格（棒人間）で、ポーズと配置を固定します。"
 msgstr "使用人形骨架（火柴人）固定姿势和位置。"
 
+#: app/lib/prompt-keyword-labels.ts
+msgctxt "prompt-keyword"
+msgid "メイド"
+msgstr "女仆"
+
 #: app/routes/($lang).requests.my-plans/route.tsx
 msgid "書きかけのプランは保存されません。閉じますか？"
 msgstr "未写完的方案不会被保存。要关闭吗？"
@@ -5498,6 +5903,11 @@ msgstr "仅限高级金币"
 #: app/routes/($lang).generation._index/components/generation-view/generation-canvas-actions.tsx
 msgid "共有できませんでした"
 msgstr "分享失败"
+
+#: app/lib/prompt-keyword-labels.ts
+msgctxt "prompt-keyword"
+msgid "大人な女性"
+msgstr "成熟女性"
 
 #: app/routes/($lang).requests.manage/route.tsx
 msgid "受けた依頼"
@@ -5734,6 +6144,11 @@ msgstr "无法上传图片"
 #: app/routes/($lang)._main.stickers.$sticker/route.tsx
 msgid "人気のスタンプ"
 msgstr "热门贴纸"
+
+#: app/lib/server-error-messages.ts
+msgctxt "server-error"
+msgid "ユーザのプロフィールの更新に失敗しました。"
+msgstr "更新用户个人资料失败。"
 
 #: app/routes/($lang).settings.sticker/components/my-stickers-list.tsx
 msgid "スタンプ広場を見る"
@@ -5984,6 +6399,11 @@ msgstr "本周 Gemini 的额度"
 msgid "作品やコメントを見えなくしたユーザー"
 msgstr "已屏蔽作品和评论的用户"
 
+#: app/lib/server-error-messages.ts
+msgctxt "server-error"
+msgid "ユーザー情報の取得に失敗しました。"
+msgstr "获取用户资料失败。"
+
 #: app/components/login-dialog-content.tsx
 msgid "Googleで続ける"
 msgstr "使用 Google 继续"
@@ -6023,6 +6443,11 @@ msgstr "庆祝达成（自愿选择）"
 #: app/routes/($lang)._main._index/components/home-notification-row.tsx
 msgid "さんが作品にコメントしました"
 msgstr " 评论了你的作品"
+
+#: app/lib/server-error-messages.ts
+msgctxt "server-error"
+msgid "主タグを入力してください"
+msgstr "请输入主标签。"
 
 #: app/components/app/app-error-page.tsx
 msgctxt "Reload"
@@ -6088,6 +6513,11 @@ msgstr "正在加载评论..."
 #: app/routes/($lang).requests.$request/route.tsx
 msgid "アニメーション画像（GIF / APNG / WebP）・動画（mp4 / webm / mov、32MBまで）も、そのままの形式で納品できます。"
 msgstr "动图（GIF / APNG / WebP）、视频（mp4 / webm / mov，最大32MB）也能以原格式交付。"
+
+#: app/lib/server-error-messages.ts
+msgctxt "server-error"
+msgid "1日の使用制限に達しました"
+msgstr "已达到每日使用限制。"
 
 #: app/routes/($lang).generation.realtime/components/update-realtime-canvas-confirm-dialog.tsx
 msgid "上書きする"
@@ -6198,6 +6628,11 @@ msgstr "提示词"
 msgid "月いくらなら続けたいですか？"
 msgstr "每月多少钱你会想继续使用？"
 
+#: app/lib/server-error-messages.ts
+msgctxt "server-error"
+msgid "モデルの指定が不正です"
+msgstr "指定的模型无效。"
+
 #: app/routes/($lang).generation._index/utils/photo-composite-catalog.ts
 msgid "海辺"
 msgstr "海边"
@@ -6230,6 +6665,11 @@ msgstr "无法加载余额"
 #: app/routes/($lang).requests._index/route.tsx
 msgid "依頼の流れ"
 msgstr "约稿流程"
+
+#: app/lib/server-error-messages.ts
+msgctxt "server-error"
+msgid "この作品はすでに評価済みです"
+msgstr "该作品已评分。"
 
 #: app/routes/($lang).settings.sticker/components/my-stickers-list.tsx
 msgid "このタブのスタンプはまだありません"
@@ -6277,6 +6717,11 @@ msgstr "3D 深度"
 msgctxt "gacha-prize"
 msgid "ぴくたーちゃんのだいすき"
 msgstr "Pictor-chan的最爱"
+
+#: app/lib/prompt-keyword-labels.ts
+msgctxt "prompt-keyword"
+msgid "レストラン"
+msgstr "餐厅"
 
 #: app/routes/($lang).generation_.studio/components/studio-mobile-sheet.tsx
 #~ msgid "物"
@@ -6334,6 +6779,11 @@ msgstr "设置个人资料"
 #: app/components/model-library/model-library-import-dialog.tsx
 msgid "Civitai のモデルページの URL を貼り付けると、ファイルを自分で用意しなくても取り込めます"
 msgstr "粘贴 Civitai 的模型页面 URL，无需自己准备文件即可导入"
+
+#: app/lib/prompt-keyword-labels.ts
+msgctxt "prompt-keyword"
+msgid "ビーチ"
+msgstr "沙滩"
 
 #: app/components/style-creators/style-names.ts
 msgid "リアル・実写調"
@@ -6443,6 +6893,11 @@ msgstr "简单来说"
 msgid "投稿数"
 msgstr "发布数"
 
+#: app/lib/server-error-messages.ts
+msgctxt "server-error"
+msgid "プレミアムコインが足りません"
+msgstr "高级金币不足。"
+
 #: app/routes/($lang)._main._index/route.tsx
 #: app/routes/($lang).r._index/route.tsx
 msgctxt "For you"
@@ -6519,9 +6974,19 @@ msgstr "本周排名"
 msgid "まだ提案がない日"
 msgstr "暂无提案的日期"
 
+#: app/lib/server-error-messages.ts
+msgctxt "server-error"
+msgid "採用・不採用が決まった提案の備考は編集できません"
+msgstr "无法编辑已采用或未采用提案的备注。"
+
 #: app/routes/($lang).generation._index/components/task-view/generation-work-list-actions.tsx
 msgid "検索ワード"
 msgstr "搜索词"
+
+#: app/lib/prompt-keyword-labels.ts
+msgctxt "prompt-keyword"
+msgid "ボブカット"
+msgstr "波波头"
 
 #: app/components/creator-reward-badge.tsx
 msgid "保留中"
@@ -6535,9 +7000,19 @@ msgstr "雨中街道"
 msgid "タイトル、タグ、説明文で検索"
 msgstr "按标题、标签、说明搜索"
 
+#: app/lib/prompt-keyword-labels.ts
+msgctxt "prompt-keyword"
+msgid "猫"
+msgstr "猫"
+
 #: app/routes/($lang)._main.posts._index/components/posts-index-view.tsx
 msgid "フォト・実写風"
 msgstr "照片、写实风"
+
+#: app/lib/server-error-messages.ts
+msgctxt "server-error"
+msgid "画像生成の種類は0~5の整数で指定してください"
+msgstr "请指定 0 到 5 之间的整数作为图片生成类型。"
 
 #: app/components/style-gallery/style-gallery-view.tsx
 #: app/routes/($lang).events._index/route.tsx
@@ -6585,6 +7060,11 @@ msgstr "当你对感兴趣的作品发表评论时，会显示在这里"
 #: app/components/responsive-pagination.tsx
 msgid "移動するページ番号"
 msgstr "页码"
+
+#: app/lib/prompt-keyword-labels.ts
+msgctxt "prompt-keyword"
+msgid "デルタもん(SDXL以外)"
+msgstr "Deltamon (非 SDXL)"
 
 #: app/routes/($lang)._main.themes.proposals.new/route.tsx
 msgid "いつのお題？"
@@ -6732,6 +7212,11 @@ msgstr "已设置为每次生成 4 张。"
 msgid "逆光"
 msgstr "逆光"
 
+#: app/lib/server-error-messages.ts
+msgctxt "server-error"
+msgid "契約に同意する必要があります、画面更新して再度生成を行ってください。"
+msgstr "你需要同意协议。请刷新页面后重新生成。"
+
 #: app/config.ts
 msgctxt "meta"
 msgid "AI評価週間ランキング"
@@ -6782,6 +7267,12 @@ msgstr "请输入模型名称"
 msgid "画像生成を開く"
 msgstr "打开生成器"
 
+#: app/lib/server-error-messages.ts
+msgctxt "server-error"
+msgid "予約公開日時がイベント開催期間外です。\\n開催期間内の日付を指定してください。"
+msgstr "预约公开时间不在活动期间内。\n"
+"请指定活动期间内的日期。"
+
 #: app/components/pictor-run/pictor-run-overlay.tsx
 #: app/routes/($lang)._main.posts.$post._index/components/work-comment-response.tsx
 #: app/routes/($lang)._main.posts.$post._index/components/work-comment.tsx
@@ -6829,6 +7320,11 @@ msgstr "免费开始生成"
 #: app/routes/($lang).generation_.studio/utils/studio-catalog.ts
 msgid "建築"
 msgstr "建筑"
+
+#: app/lib/prompt-keyword-labels.ts
+msgctxt "prompt-keyword"
+msgid "姫"
+msgstr "公主"
 
 #: app/routes/($lang).settings.discord/components/discord-link-page.tsx
 msgid "Discord に反映しました"
@@ -6884,6 +7380,11 @@ msgstr "列表显示"
 msgid "人物をなじませる"
 msgstr "使人物自然融入"
 
+#: app/lib/server-error-messages.ts
+msgctxt "server-error"
+msgid "他ユーザの作品は編集できません"
+msgstr "无法编辑其他用户的作品。"
+
 #: app/components/gacha/gacha-prize-messages.ts
 msgctxt "gacha-prize"
 msgid "夜空の輪に灯る提灯と蛍"
@@ -6912,6 +7413,11 @@ msgstr "浏览数是作品页面被打开的次数。仅在列表中显示不计
 #: app/routes/($lang)._main.plus._index/components/plus-form.tsx
 msgid "プランの更新のお支払いが完了していません"
 msgstr "方案续费付款未完成"
+
+#: app/lib/prompt-keyword-labels.ts
+msgctxt "prompt-keyword"
+msgid "ホラー"
+msgstr "恐怖"
 
 #: app/routes/($lang)._main.promotion._index/components/promotion-guide-page.tsx
 msgid "投稿画面の下の方にある「宣伝作品」で「宣伝作品に設定する」にチェック"
@@ -7159,6 +7665,11 @@ msgstr "是否要在本地设备上记忆你浏览过的作品标签，以便在
 msgid "ポーズ"
 msgstr "姿势"
 
+#: app/lib/server-error-messages.ts
+msgctxt "server-error"
+msgid "予約生成の削除に失敗しました。"
+msgstr "删除预约生成失败。"
+
 #: app/routes/($lang).settings.muted.users/components/mute-setting.tsx
 msgid "ミュートは自分の画面だけで表示を減らす機能です。検索結果・タグ経由の作品一覧・コメント欄のスタンプやコメント・スタンプ広場などで相手を見えにくくできます。ブロックはそれに加えて、相互の交流自体を強く制限します。"
 msgstr "静音是只在自己屏幕上减少显示的功能。可以在搜索结果、通过标签查看的作品列表、评论区的贴纸和评论、贴纸广场等地方减少对方的出现。拉黑除此以外，还会严格限制双方的互动本身。"
@@ -7247,6 +7758,11 @@ msgstr "请输入名称"
 #: app/routes/($lang).events.$event._index/route.tsx
 msgid "Xで告知する"
 msgstr "在 X 上发布公告"
+
+#: app/lib/server-error-messages.ts
+msgctxt "server-error"
+msgid "タグは40文字以下で入力してください"
+msgstr "请输入 40 个字符以内的标签。"
 
 #: app/routes/($lang)._main.models.train/components/lora-training-page.tsx
 msgid "登録中"
@@ -7377,6 +7893,16 @@ msgstr "私密"
 msgid "Push通知を設定するにはログインしてください。"
 msgstr "请登录以设置推送通知。"
 
+#: app/lib/server-error-messages.ts
+msgctxt "server-error"
+msgid "画像が選択されていません"
+msgstr "未选择图片。"
+
+#: app/lib/server-error-messages.ts
+msgctxt "server-error"
+msgid "利用規約に反する投稿があったため、お題の提案・作成はできません。"
+msgstr "由于存在违反使用条款的投稿，无法提案或创建主题。"
+
 #: app/routes/($lang).settings._index/components/settings-navigation.tsx
 msgid "フォロー・ミュート"
 msgstr "关注与屏蔽"
@@ -7428,6 +7954,11 @@ msgstr "用 AI 生成图片"
 #: app/routes/($lang)._main.new.image/components/post-form-item-generation-params.tsx
 msgid "Noise"
 msgstr "噪声"
+
+#: app/lib/prompt-keyword-labels.ts
+msgctxt "prompt-keyword"
+msgid "機械"
+msgstr "机械"
 
 #: app/routes/($lang).generation._index/components/prompt-view/generation-mobile-prompt-composer.tsx
 msgid "プロンプトを入力"
@@ -7564,6 +8095,11 @@ msgctxt "Basic Information"
 msgid "基本情報"
 msgstr "基本信息"
 
+#: app/lib/server-error-messages.ts
+msgctxt "server-error"
+msgid "画像URLが無効です"
+msgstr "图片链接无效。"
+
 #: app/routes/($lang).settings.push-notification/route.tsx
 msgid "いいね（同じ時間に続いたときは10分に1回まで）"
 msgstr "点赞（同一时间连续点赞时，每10分钟最多1次）"
@@ -7625,6 +8161,11 @@ msgstr "你可以管理你的密码设置"
 msgid "照れ"
 msgstr "害羞"
 
+#: app/lib/server-error-messages.ts
+msgctxt "server-error"
+msgid "追加先のフォルダが見つかりませんでした。"
+msgstr "未找到添加目标文件夹。"
+
 #: app/lib/generation-sampler.ts
 msgid "turbo・lightning 系のモデル向け"
 msgstr "适用于turbo、lightning系列模型"
@@ -7641,6 +8182,11 @@ msgstr "活动"
 #: app/routes/($lang)._main.new.settings._index/components/new-user-settings-form.tsx
 msgid "全年齢の作品に加えて表示するもの"
 msgstr "额外显示"
+
+#: app/lib/server-error-messages.ts
+msgctxt "server-error"
+msgid "他のアクセス状態から下書きには変更できません。"
+msgstr "无法从其他访问状态变更为草稿。"
 
 #: app/routes/($lang).generation._index/components/task-view/generation-task-details-view.tsx
 msgid "（Escape）"
@@ -7678,6 +8224,16 @@ msgstr "举报违规"
 #: app/components/model-library/model-library.tsx
 msgid "生成時間は 1 枚の目安です。待ち人数による待ち時間は別にかかります"
 msgstr "生成时间是 1 张图片的参考时间。根据排队人数，等待时间会另行计算。"
+
+#: app/lib/server-error-messages.ts
+msgctxt "server-error"
+msgid "メッセージが見つかりません"
+msgstr "未找到消息。"
+
+#: app/lib/server-error-messages.ts
+msgctxt "server-error"
+msgid "表情データの取得に失敗しました"
+msgstr "获取表情数据失败。"
 
 #: app/routes/($lang)._main._index/components/user-navigation-menu-content.tsx
 msgid "ログアウト"
@@ -7990,6 +8546,11 @@ msgstr "价格方案详情请看这里"
 msgid "紐付け済み"
 msgstr "已绑定"
 
+#: app/lib/prompt-keyword-labels.ts
+msgctxt "prompt-keyword"
+msgid "エルフ"
+msgstr "精灵"
+
 #: app/components/support-button.tsx
 msgid "自分のお気に入りのクリエイターを支援・応援でき、送ったコインに応じて推し pt が加算されます。"
 msgstr "你可以应援喜欢的创作者，送出的金币会换算成应援 pt。"
@@ -8063,6 +8624,11 @@ msgstr "获奖 {count} 次以上"
 #: app/routes/($lang)._main.new.image/hooks/use-post-image-draft.ts
 msgid "前回の投稿入力を復元しました"
 msgstr "已恢复上次的发布内容"
+
+#: app/lib/server-error-messages.ts
+msgctxt "server-error"
+msgid "AI判定の再依頼は現在できません"
+msgstr "目前无法重新申请 AI 评分。"
 
 #. placeholder {0}: rows.length
 #: app/routes/($lang)._main.plus._index/components/plus-comparison-table.tsx
@@ -8181,6 +8747,11 @@ msgstr "允许查看R18作品（18岁以上）"
 #: app/routes/($lang).generation._index/components/generation-seo-section.tsx
 msgid "生成ボタンを押す"
 msgstr "点击生成按钮"
+
+#: app/lib/prompt-keyword-labels.ts
+msgctxt "prompt-keyword"
+msgid "踊り子"
+msgstr "舞者"
 
 #: app/routes/($lang).events/components/user-event-editor-page.tsx
 msgid "公開状態"
@@ -8310,6 +8881,11 @@ msgstr "浏览热门标签"
 msgid "分からないことは、サポートや Discord のお問い合わせでお気軽にどうぞ。"
 msgstr "如有任何疑问，请随时联系客服或在Discord上咨询。"
 
+#: app/lib/prompt-keyword-labels.ts
+msgctxt "prompt-keyword"
+msgid "赤目"
+msgstr "红瞳"
+
 #: app/routes/($lang)._main.help._index/components/help-sections.ts
 msgid "自分の絵からスタンプを作れる"
 msgstr "用自己的作品制作贴纸"
@@ -8317,6 +8893,11 @@ msgstr "用自己的作品制作贴纸"
 #: app/routes/($lang).generation._index/components/config-view/config-model-button.tsx
 msgid "モデルの詳細"
 msgstr "模型详情"
+
+#: app/lib/server-error-messages.ts
+msgctxt "server-error"
+msgid "サークルの ID が見つかりませんでした。FANZA 同人のサークルの作品一覧（URL に article=maker/id= が入ったページ）の URL を入力してください。"
+msgstr "未找到社团 ID。请输入 FANZA 同人社团的作品列表 URL（URL 中包含 article=maker/id= 的页面）。"
 
 #: app/components/genre-works/genre-works-config.ts
 msgid "剣と魔法の世界"
@@ -8466,6 +9047,11 @@ msgstr "上次的咨询已解决。重新填写将发起新的咨询。"
 msgid "毎月自動で更新{usd}"
 msgstr "每月自动续费{usd}"
 
+#: app/lib/prompt-keyword-labels.ts
+msgctxt "prompt-keyword"
+msgid "キッチン"
+msgstr "厨房"
+
 #: app/routes/($lang).generation._index/components/task-view/generation-task-list-actions.tsx
 msgid "（保存期限切れ{lockedCount}件はダウンロード・投稿できません）"
 msgstr "（已过期的{lockedCount}项无法下载或发布）"
@@ -8474,6 +9060,11 @@ msgstr "（已过期的{lockedCount}项无法下载或发布）"
 #: app/routes/($lang).requests.plans.$plan/route.tsx
 msgid "{0} 回まで"
 msgstr "最多{0}次"
+
+#: app/lib/prompt-keyword-labels.ts
+msgctxt "prompt-keyword"
+msgid "和風"
+msgstr "和风"
 
 #: app/routes/($lang)._main.contributors/components/contributors-view.tsx
 msgid "Aipictors（β版）"
@@ -8564,6 +9155,11 @@ msgstr "微调"
 msgid "状態が変わりました。画面を更新してください"
 msgstr "状态已变更。请刷新页面"
 
+#: app/lib/server-error-messages.ts
+msgctxt "server-error"
+msgid "AI判定のリクエストに失敗しました"
+msgstr "AI 评分申请失败。"
+
 #: app/routes/($lang)._main.posts.$post._index/components/work-generation-recipe-button.tsx
 msgid "3Dスタジオで作った作品は、ポーズやカメラなどのシーンごとスタジオで開きます。"
 msgstr "对于使用 3D Studio 制作的作品，将以包含姿势和相机等场景的形式在工作室中打开。"
@@ -8612,6 +9208,11 @@ msgstr "约稿时金币由我们代为保管；若被拒绝、过期或取消，
 msgid "今日だけ +100枚"
 msgstr "仅限今天 +100 张"
 
+#: app/lib/prompt-keyword-labels.ts
+msgctxt "prompt-keyword"
+msgid "麦わら帽子"
+msgstr "草帽"
+
 #: app/routes/($lang).generation._index/components/task-view/generation-image-download-button.tsx
 msgid "ダウンロードを開始しました"
 msgstr "已开始下载"
@@ -8631,6 +9232,11 @@ msgstr "AI插画发布网站Aipictors {userName}的个人主页"
 #: app/routes/($lang)._main.guideline/components/guideline-article.tsx
 msgid "技術的な悪用"
 msgstr "技术滥用"
+
+#: app/lib/prompt-keyword-labels.ts
+msgctxt "prompt-keyword"
+msgid "犬"
+msgstr "狗"
 
 #: app/components/list-like-count-menu-item.tsx
 msgid "一覧のいいね数を表示する"
@@ -8687,6 +9293,11 @@ msgstr "已发布作品（累计）"
 #: app/routes/($lang)._main.help._index/components/help-quick-facts.tsx
 msgid "プレミアムコインの購入"
 msgstr "购买高级金币"
+
+#: app/lib/server-error-messages.ts
+msgctxt "server-error"
+msgid "この Google Play の購入は別の Aipictors アカウントに紐付いているため、このアカウントには反映できません"
+msgstr "此 Google Play 购买记录已绑定至其他 Aipictors 账号，无法在此账号上反映。"
 
 #: app/routes/($lang).generation_.studio/components/studio-pose-library.tsx
 msgid "はじめの役（左側の名前）"
@@ -8837,6 +9448,11 @@ msgstr "生成图片"
 msgid "初月半額は、今プランに入っていない方の月払いが対象です（年払い・自動更新なしのパスは対象外）"
 msgstr "首月半价适用于当前未订阅的用户选择按月支付（不适用于按年支付和一次性通行证）。"
 
+#: app/lib/prompt-keyword-labels.ts
+msgctxt "prompt-keyword"
+msgid "ピンク髪"
+msgstr "粉色头发"
+
 #: app/routes/($lang)._main._index/components/user-navigation-menu-content.tsx
 #: app/routes/($lang).settings._index/components/settings-navigation.tsx
 msgid "アカウント"
@@ -8956,6 +9572,11 @@ msgstr "吃饭中"
 msgid "生成画面に戻る"
 msgstr "返回生成画面"
 
+#: app/lib/server-error-messages.ts
+msgctxt "server-error"
+msgid "自身の作成したスタンプではありません"
+msgstr "这不是你创建的贴纸。"
+
 #: app/routes/($lang).settings/utils/support-receive-status.ts
 msgid "推しを受け付けていません（だれもあなたを推せません）"
 msgstr "不接受应援（任何人都无法为你应援）"
@@ -9023,6 +9644,11 @@ msgstr "保底位"
 msgctxt "meta"
 msgid "画像投稿"
 msgstr "发布图片"
+
+#: app/lib/server-error-messages.ts
+msgctxt "server-error"
+msgid "画像生成中にエラーが発生しました"
+msgstr "图片生成过程中发生错误。"
 
 #: app/routes/($lang)._main.help._index/components/help-sections.ts
 msgid "たくさんの人に届きますように！"
@@ -9126,6 +9752,11 @@ msgstr "已达到同时生成数量的上限。"
 #: app/routes/($lang)._main.help._index/components/help-sections.ts
 msgid "作品も見てもらいやすくなる♪"
 msgstr "更多人能看到你的作品♪"
+
+#: app/lib/server-error-messages.ts
+msgctxt "server-error"
+msgid "無効な画像URLです"
+msgstr "图片 URL 无效。"
 
 #: app/routes/($lang)._main.new.image/validations/post-image-form.ts
 msgid "サムネイル画像を設定してください"
@@ -9283,6 +9914,11 @@ msgstr "11月21日"
 #: app/routes/($lang).events.$event._index/components/event-work-list.tsx
 msgid "見たい順に作品を切り替え"
 msgstr "切换作品显示顺序"
+
+#: app/lib/prompt-keyword-labels.ts
+msgctxt "prompt-keyword"
+msgid "お嬢様"
+msgstr "大小姐"
 
 #: app/routes/($lang).events.ai-idol-project/route.tsx
 msgid "企画内容"
@@ -9534,6 +10170,11 @@ msgstr "没有可显示的公告"
 msgid "あてはまるものを選んでください"
 msgstr "请选择符合的选项"
 
+#: app/lib/server-error-messages.ts
+msgctxt "server-error"
+msgid "画像生成結果の保存に失敗しました"
+msgstr "保存图片生成结果失败。"
+
 #: app/routes/($lang)._main._index/components/home-works-users-recommended-section.tsx
 msgid "おすすめをもっと見る"
 msgstr "更多推荐"
@@ -9704,6 +10345,11 @@ msgctxt "Promoted"
 msgid "宣伝作品"
 msgstr "推广作品"
 
+#: app/lib/server-error-messages.ts
+msgctxt "server-error"
+msgid "画像のアップロードに失敗しました"
+msgstr "图片上传失败。"
+
 #: app/components/pictor-run/pictor-run-overlay.tsx
 msgid "あいさつ"
 msgstr "打招呼"
@@ -9711,6 +10357,11 @@ msgstr "打招呼"
 #: app/routes/($lang)._main.models.train/components/lora-training-page.tsx
 msgid "服装を覚えさせます。同じ服をいろいろな角度・ポーズで描いた画像をそろえてください"
 msgstr "训练服装。请准备同一服装在各种角度和姿势下的图片。"
+
+#: app/lib/server-error-messages.ts
+msgctxt "server-error"
+msgid "お気に入り登録数が上限に達しています"
+msgstr "书签数量已达上限。"
 
 #: app/routes/($lang).settings.account.withdrawal/components/withdraw-account-form.tsx
 msgid "同じSNS連携を使って再登録する場合は、新しいアカウントとして作成されます。"
@@ -9784,6 +10435,11 @@ msgstr "头发长度"
 #: app/routes/($lang).my._index/components/my-home-contents.tsx
 msgid "イベントを作成"
 msgstr "创建活动"
+
+#: app/lib/prompt-keyword-labels.ts
+msgctxt "prompt-keyword"
+msgid "春"
+msgstr "春天"
 
 #: app/routes/($lang)._main.users.$user.supports/route.tsx
 msgid "フリーコイン 1pt / プレミアムコイン 10pt で換算した累計ランキングです。"
@@ -9886,6 +10542,11 @@ msgctxt "gacha-prize"
 msgid "ほそ線リング"
 msgstr "细线圆环"
 
+#: app/lib/prompt-keyword-labels.ts
+msgctxt "prompt-keyword"
+msgid "星"
+msgstr "星星"
+
 #: app/routes/($lang)._main.users.$user._index/components/user-mute-button.tsx
 msgid "ユーザーをミュートしました"
 msgstr "已屏蔽该用户"
@@ -9910,6 +10571,11 @@ msgstr "全部取消"
 msgctxt "gacha-prize"
 msgid "虹のしずく"
 msgstr "彩虹水滴"
+
+#: app/lib/server-error-messages.ts
+msgctxt "server-error"
+msgid "ベース画像が設定されていません"
+msgstr "未设置基础图片。"
 
 #: app/lib/legal-pages.ts
 msgid "R-18・R-18G は 18 歳以上の方だけが閲覧・投稿・生成できます。年齢区分は内容に合わせて必ず設定し、迷ったら厳しいほうを選びます。"
@@ -9982,6 +10648,11 @@ msgstr "个人资料图片"
 msgid "毎日0時（日本時間）にフリーコインが届き、生成するとその分だけ使われます。使い切れなかったフリーコインはその日のうちに失効します。"
 msgstr "每天日本时间 0 点会发放免费金币，生成时按量消耗。免费金币不能结转，请当天用完。"
 
+#: app/lib/prompt-keyword-labels.ts
+msgctxt "prompt-keyword"
+msgid "お風呂"
+msgstr "洗澡"
+
 #: app/routes/($lang)._main.new.profile._index/components/new-profile-editor-form.tsx
 #: app/routes/($lang).settings.profile/components/setting-profile-form.tsx
 msgid "Webサイト"
@@ -10038,6 +10709,11 @@ msgstr "旧贴纸也可以在设置中使用"
 msgctxt "Standard"
 msgid "スタンダードプラン"
 msgstr "Standard方案"
+
+#: app/lib/server-error-messages.ts
+msgctxt "server-error"
+msgid "スタンプの更新に失敗しました。"
+msgstr "更新贴纸失败。"
 
 #: app/routes/($lang)._main.generation.studio.scenes._index/components/studio-scenes-page.tsx
 msgid "全年齢・R15"
@@ -10199,6 +10875,11 @@ msgctxt "Prompts"
 msgid "呪文まとめ"
 msgstr "提示词"
 
+#: app/lib/server-error-messages.ts
+msgctxt "server-error"
+msgid "スタンプの追加に失敗しました。"
+msgstr "添加贴纸失败。"
+
 #: app/components/pictor-run/pictor-run-lobby.ts
 msgid "またね"
 msgstr "再见"
@@ -10230,6 +10911,11 @@ msgstr "你可以使用制作工具或手头的图片制作贴纸，并公开发
 msgid "画像をアップロードするか、自分の作品を選んで提案します。1つの募集に1人3件まで。提案にはいいね・コメントができます。"
 msgstr "你可以上传图片或选择自己的作品进行提交。每个征稿每人最多提交3件。可以对提交的作品进行点赞和评论。"
 
+#: app/lib/server-error-messages.ts
+msgctxt "server-error"
+msgid "いいねしていません。"
+msgstr "尚未点赞。"
+
 #: app/lib/requests-api.ts
 msgid "期限を過ぎています"
 msgstr "已逾期"
@@ -10260,6 +10946,11 @@ msgstr "本次将扣款 ¥{0}（已扣除 {currentPassName} 剩余天数的费�
 #: app/routes/($lang).settings.points/utils/coin-ledger.ts
 msgid "コインを受け取り"
 msgstr "收到金币"
+
+#: app/lib/prompt-keyword-labels.ts
+msgctxt "prompt-keyword"
+msgid "【東方】レミリア・スカーレット"
+msgstr "【东方】蕾米莉亚·斯卡雷特"
 
 #: app/routes/($lang)._main.plus._index/components/plus-persona-benefits.tsx
 msgid "スタンダード以上は混んでいても最優先で生成・高速モード・予約生成"
@@ -10523,6 +11214,11 @@ msgctxt "meta"
 msgid "フォロワー"
 msgstr "粉丝"
 
+#: app/lib/server-error-messages.ts
+msgctxt "server-error"
+msgid "保護済み履歴の設定可能数の上限に達しています。"
+msgstr "受保护的历史记录已达可设置上限。"
+
 #: app/routes/($lang)._main.search/components/search-users-panel.tsx
 msgid "投稿数: 指定なし"
 msgstr "发布数：不限"
@@ -10538,6 +11234,16 @@ msgstr "应援创作者"
 #: app/routes/($lang).requests.open._index/route.tsx
 msgid "みんなに募集しよう"
 msgstr "向大家发起征稿吧"
+
+#: app/lib/server-error-messages.ts
+msgctxt "server-error"
+msgid "備考は500文字以下で入力してください"
+msgstr "备注请控制在 500 字以内"
+
+#: app/lib/prompt-keyword-labels.ts
+msgctxt "prompt-keyword"
+msgid "妊婦"
+msgstr "孕妇"
 
 #: app/routes/($lang).settings.followed.tags/components/followed-tag-editor.tsx
 msgid "登録済みのタグです"
@@ -10646,6 +11352,11 @@ msgstr "训练角色。请准备同一角色在各种表情、姿势和背景下
 #: app/routes/($lang).generation._index/components/generation-recipe-button.tsx
 msgid "コピーできませんでした"
 msgstr "复制失败"
+
+#: app/lib/server-error-messages.ts
+msgctxt "server-error"
+msgid "適用中のユーザーイベントタグ同士で対象年齢種別の共通設定がありません。イベントタグを見直してください。"
+msgstr "正在应用的用户活动标签之间没有共同的目标年龄段设置。请重新检查活动标签。"
 
 #: app/routes/($lang).settings.discord/components/discord-link-page.tsx
 msgid "連携を始めたときと別の Aipictors アカウントでログインしています。同じアカウントでやり直してください"
@@ -10765,6 +11476,11 @@ msgstr " 次"
 msgid "スタンプを使う"
 msgstr "使用贴纸"
 
+#: app/lib/prompt-keyword-labels.ts
+msgctxt "prompt-keyword"
+msgid "花"
+msgstr "花"
+
 #: app/routes/($lang).requests.open.$id/route.tsx
 msgid "募集の一覧へ"
 msgstr "前往征稿列表"
@@ -10833,6 +11549,11 @@ msgstr "完成的作品可添加水印并展示在创作者的约稿作品中（
 #: app/components/genre-works/genre-works-config.ts
 msgid "肌や布、金属の質感を描き込みつつ、顔立ちはアニメに寄せた作品が多く、ファンタジーや和装のテーマとよく合います。"
 msgstr "许多作品将细腻的皮肤、布料和金属质感与动漫风面孔相结合，很适合奇幻和传统题材。"
+
+#: app/lib/prompt-keyword-labels.ts
+msgctxt "prompt-keyword"
+msgid "街"
+msgstr "城市"
 
 #: app/routes/($lang)._main.posts.$post._index/components/work-article-badges.tsx
 #: app/routes/($lang)._main.posts.$post.draft/components/draft-work-article.tsx
@@ -10917,6 +11638,11 @@ msgstr "已申请 {0}"
 msgid "10件"
 msgstr "10个"
 
+#: app/lib/prompt-keyword-labels.ts
+msgctxt "prompt-keyword"
+msgid "ロゴやテキストを取り除く"
+msgstr "移除标志或文字"
+
 #: app/components/work/work-comment-section-final.tsx
 #: app/routes/($lang)._main._index/components/home-works-filter-panel.tsx
 #: app/routes/($lang)._main.notifications/components/notification-list-contents.tsx
@@ -10985,6 +11711,11 @@ msgstr "较早的文章可能与现在的功能不一致，请留意哦！"
 msgid "リクエスト{title}は納期を過ぎたため自動でキャンセルされました"
 msgstr "约稿{title}因逾期已被自动取消"
 
+#: app/lib/server-error-messages.ts
+msgctxt "server-error"
+msgid "FANZA のサークルは、FANZA（dmm.co.jp）のサークルのページの URL で入力してください。"
+msgstr "如果是 FANZA 圈子，请输入 FANZA (dmm.co.jp) 圈子页面的 URL。"
+
 #: app/routes/($lang).generation_.studio/components/studio-page.tsx
 msgid "生成の準備ができませんでした。もう一度お試しください。"
 msgstr "无法准备生成。请再试一次。"
@@ -11030,6 +11761,11 @@ msgstr "视频生成准备中"
 #: app/lib/achievements/achievement-ui.ts
 msgid "シリーズを作る"
 msgstr "创建系列"
+
+#: app/lib/server-error-messages.ts
+msgctxt "server-error"
+msgid "自分のシリーズにはいいねできません。"
+msgstr "不能点赞自己的系列。"
 
 #: app/routes/($lang).generation_.studio/components/studio-camera-controls.tsx
 msgid "左に回る"
@@ -11191,6 +11927,11 @@ msgstr "请将 .safetensors 文件或 Civitai 的模型页面 URL 拖放到此�
 msgid "「{tagLabel}」のR18 AIイラストについて"
 msgstr "关于“{tagLabel}”的R18 AI图片"
 
+#: app/lib/server-error-messages.ts
+msgctxt "server-error"
+msgid "タグのミュートに失敗しました。"
+msgstr "屏蔽标签失败。"
+
 #: app/routes/($lang).generation_.studio/components/studio-person-panel.tsx
 msgid "手首・足首・親指の向きなど（数値）"
 msgstr "手腕、脚踝、拇指朝向等（数值）"
@@ -11219,6 +11960,11 @@ msgstr "生成示例 {0}"
 #: app/routes/($lang).generation_.studio/components/studio-layer-detail.tsx
 msgid "生成に使用（照明のプロンプトを足す）"
 msgstr "用于生成（添加照明提示词）"
+
+#: app/lib/server-error-messages.ts
+msgctxt "server-error"
+msgid "規約違反により投稿が禁止されています"
+msgstr "因违反使用条款，禁止发布。"
 
 #: app/routes/($lang)._main.new.settings._index/components/new-user-settings-form.tsx
 msgid "表示する作品を選びましょう"
@@ -11280,6 +12026,11 @@ msgstr "3. 发布与情人节相关的消息或同人图，一起来活跃活动
 msgid "区切り線"
 msgstr "分隔线"
 
+#: app/lib/prompt-keyword-labels.ts
+msgctxt "prompt-keyword"
+msgid "緑髪"
+msgstr "绿色头发"
+
 #: app/routes/($lang).my._index/components/albums-list.tsx
 msgid "シリーズだけを削除します。中の作品は消えません。"
 msgstr "仅删除系列。其中的作品不会被删除。"
@@ -11299,6 +12050,11 @@ msgstr "这个回答解决你的问题了吗？"
 #: app/routes/($lang)._main.plus._index/components/plus-coin-uses.tsx
 msgid "プロフィールの「推す」や作品ページの「作者を推す」から、クリエイターをコインで応援。フリーコインもプレミアムコインも使え、推しランキングにも載ります（推しはユーザーへの推しだけで、作品への推しは終了しました）。"
 msgstr "在个人资料的“应援”或作品页面的“应援作者”中，用金币应援创作者。免费金币和高级金币都可使用，并会计入应援排行榜（应援仅限对用户，对作品的应援已结束）。"
+
+#: app/lib/server-error-messages.ts
+msgctxt "server-error"
+msgid "広告は月40件までです"
+msgstr "每月最多可投放 40 条广告"
 
 #: app/components/model-library/model-library-items.tsx
 #: app/routes/($lang)._main.$user.albums.$album._index/components/album-article-header.tsx
@@ -11623,6 +12379,11 @@ msgstr "细细的金环上，有一颗小星星"
 msgid "プロンプトを復元しました。"
 msgstr "已恢复提示词。"
 
+#: app/lib/server-error-messages.ts
+msgctxt "server-error"
+msgid "この作品はすでにAI判定済みです"
+msgstr "该作品已通过 AI 评分"
+
 #: app/routes/($lang)._main.gacha.rates/route.tsx
 msgid "1 回引くごとに交換 pt が 1 たまります（10 連は 10、フリーコインで引いても 1）。{GACHA_EXCHANGE_POINTS} pt で、ラインナップの中からまだ持っていない景品を 1 つ選んでもらえます（UR も選べます。UUR は選べません）。UR が出ても pt は減りません。"
 msgstr "每抽取 1 次可获得 1 兑换 pt（10 连为 10，使用免费金币抽取也是 1）。拥有 {GACHA_EXCHANGE_POINTS} pt，你可以从奖池中任选 1 个还未拥有的奖品（可以选择 UR。不能选择 UUR）。即使抽出 UR，pt 也不会减少。"
@@ -11651,6 +12412,11 @@ msgstr "正常生成（预约）"
 #: app/routes/($lang)._main.plus._index/components/plus-hero.tsx
 msgid "プランを選ぶ（初月¥{0}〜）"
 msgstr "查看方案（首月 ¥{0} 起）"
+
+#: app/lib/server-error-messages.ts
+msgctxt "server-error"
+msgid "ステータスの期限は31日先までの時刻にしてください"
+msgstr "状态期限请设置在 31 天内"
 
 #: app/routes/($lang)._main.users.$user.models/route.tsx
 msgid "公開しているモデルはまだありません"
@@ -11697,6 +12463,11 @@ msgstr "先免费生成试试"
 msgid "いま反応が集まっている作品"
 msgstr "正在获得回应的作品"
 
+#: app/lib/server-error-messages.ts
+msgctxt "server-error"
+msgid "既に異議申し立てを送信しています。"
+msgstr "已提交过申诉。"
+
 #: app/routes/($lang)._main.new.image/components/post-image-form-uploader.tsx
 msgid "動画を優先して選択しました。画像は解除されます"
 msgstr "已优先选择视频，图片已被取消选择。"
@@ -11738,6 +12509,11 @@ msgstr "绘图 (2D)"
 #: app/routes/($lang).generation_.studio/components/studio-shared-browser.tsx
 msgid "キーワード・タグで探す"
 msgstr "通过关键词或标签查找"
+
+#: app/lib/prompt-keyword-labels.ts
+msgctxt "prompt-keyword"
+msgid "オリジナルキャラ"
+msgstr "原创角色"
 
 #: app/routes/($lang).generation._index/components/photo-composite/photo-placement-editor.tsx
 msgid "キャラの大きさ"
@@ -11981,6 +12757,11 @@ msgstr "搜索设置（例：密码、通知、R18）"
 msgid "プレミアムコインで払う"
 msgstr "使用高级金币支付"
 
+#: app/lib/prompt-keyword-labels.ts
+msgctxt "prompt-keyword"
+msgid "テイスト・構図"
+msgstr "风格与构图"
+
 #: app/routes/($lang).generation_.studio/utils/studio-catalog.ts
 msgid "箱"
 msgstr "箱子"
@@ -12095,6 +12876,16 @@ msgctxt "gacha-prize"
 msgid "白い細い二重線と、ゆっくりめぐる小さな粒"
 msgstr "白色双细线和缓慢环绕的小颗粒"
 
+#: app/lib/prompt-keyword-labels.ts
+msgctxt "prompt-keyword"
+msgid "長袖"
+msgstr "长袖"
+
+#: app/lib/prompt-keyword-labels.ts
+msgctxt "prompt-keyword"
+msgid "アイドル"
+msgstr "偶像"
+
 #: app/routes/($lang)._main.invite/components/invite-reward-steps.tsx
 msgid "友だちがはじめてプランに加入"
 msgstr "好友首次订阅付费方案"
@@ -12151,6 +12942,16 @@ msgstr "今天首次公开投稿可获得 {coins} 枚免费代币。"
 msgid "登録したら、あなたも友だちを招待できます"
 msgstr "注册后，你也可以邀请好友"
 
+#: app/lib/server-error-messages.ts
+msgctxt "server-error"
+msgid "ウェブ版（クレジットカード等）で加入中のプランがあるため、Google Play のプランを反映できませんでした。ウェブ版の［Aipictors+］ページでプランを解約してから、アプリで［購入を復元］してください。"
+msgstr "检测到网页版（信用卡等）的有效方案，无法反映 Google Play 的方案。请在网页版的［Aipictors+］页面取消方案后，在 App 中点击［恢复购买］。"
+
+#: app/lib/server-error-messages.ts
+msgctxt "server-error"
+msgid "削除先のフォルダが見つかりませんでした。"
+msgstr "找不到目标删除文件夹。"
+
 #: app/routes/($lang).generation._index/components/generation-seo-section.tsx
 msgid "はい。ログインすると毎日100フリーコインが届き、1日10枚まで無料で生成できます（1回1枚）。もっと作りたいときは月額480円からのプランで、1回4枚・1日最大200枚まで生成できます。"
 msgstr "是的。登录后每天可获得100免费金币，每天可免费生成10张（每次1张）。如果想生成更多，可以选择每月480日元起的方案，每次4张，每天最多生成200张。"
@@ -12158,6 +12959,11 @@ msgstr "是的。登录后每天可获得100免费金币，每天可免费生成
 #: app/routes/($lang)._main.posts.$post.image.edit._index/route.tsx
 msgid "ダッシュボードへ"
 msgstr "前往仪表盘"
+
+#: app/lib/server-error-messages.ts
+msgctxt "server-error"
+msgid "シリーズの並び替え対象が不正です。"
+msgstr "系列排序目标无效。"
 
 #: app/routes/($lang).generation._index/hooks/use-generation-coin-summary.ts
 msgid "本日の付与コインとして{grantedCoins}コインが付与されました。本日24:00まで有効です。"
@@ -12186,6 +12992,11 @@ msgstr "决定画风基础的模型本体（最大 7.5GB，订阅用户 10GB）"
 #: app/routes/($lang).requests.plans.$plan/route.tsx
 msgid "有料リクエスト規約"
 msgstr "付费约稿条款"
+
+#: app/lib/server-error-messages.ts
+msgctxt "server-error"
+msgid "参加方法は1000文字以下で入力してください"
+msgstr "参与方法请控制在 1000 字以内"
 
 #: app/routes/($lang).requests.$request/route.tsx
 msgid "直してほしいところを具体的に"
@@ -12260,9 +13071,19 @@ msgstr "加上标签更容易被找到哦！"
 msgid "お守りを持っている"
 msgstr "拿着护身符"
 
+#: app/lib/server-error-messages.ts
+msgctxt "server-error"
+msgid "表情が見つかりません"
+msgstr "未找到表情"
+
 #: app/routes/($lang).settings.profile/components/setting-profile-form.tsx
 msgid " の特典です。"
 msgstr " 的特权。"
+
+#: app/lib/server-error-messages.ts
+msgctxt "server-error"
+msgid "エラーが発生しました。時間をおいてもう一度お試しください。"
+msgstr "发生错误。请稍后再试。"
 
 #: app/routes/($lang).generation_.studio/components/studio-page.tsx
 msgid "構成で使われたモデルは、いまは生成に使えません"
@@ -12422,6 +13243,11 @@ msgstr "人物模型"
 #: app/components/user/follow-relation-view.tsx
 msgid "フォローされたのが古い順"
 msgstr "最早的粉丝"
+
+#: app/lib/server-error-messages.ts
+msgctxt "server-error"
+msgid "この作品は自動判定で変更されていません"
+msgstr "该作品未通过自动评分进行变更"
 
 #: app/components/genre-works/genre-works-config.ts
 msgid "3D・実写風のAI画像"
@@ -12658,6 +13484,11 @@ msgstr "无效"
 msgid "ほかの LoRA を探す"
 msgstr "浏览更多 LoRA"
 
+#: app/lib/server-error-messages.ts
+msgctxt "server-error"
+msgid "開催日時の設定が正しくありません"
+msgstr "活动时间设置不正确"
+
 #: app/routes/($lang).requests.open.$id/route.tsx
 msgid "募集を取り下げました。報酬は全額戻りました"
 msgstr "已撤回征稿。奖励已全额退还"
@@ -12761,6 +13592,11 @@ msgstr "名字旁边的徽章"
 #: app/routes/($lang).settings.creator-rewards/components/creator-rewards-page.tsx
 msgid "登録が済んでいます"
 msgstr "已完成注册"
+
+#: app/lib/prompt-keyword-labels.ts
+msgctxt "prompt-keyword"
+msgid "植物"
+msgstr "植物"
 
 #: app/routes/($lang).generation_.studio/components/studio-fidelity-chips.tsx
 #: app/routes/($lang).generation._index/components/config-view/generation-config-noise.tsx
@@ -12924,6 +13760,11 @@ msgstr "AI 插画"
 msgid "どのくらい参考画像を反映するかです。"
 msgstr "控制参考图片的反映程度。"
 
+#: app/lib/server-error-messages.ts
+msgctxt "server-error"
+msgid "リンク名は3文字以上で入力してください"
+msgstr "链接名称至少需要 3 个字符"
+
 #. placeholder {0}: item.rank
 #. placeholder {1}: item.user.name
 #: app/components/pictor-run/pictor-run-ranking.tsx
@@ -12952,6 +13793,11 @@ msgstr "回应失败"
 #: app/routes/($lang).settings.notification/route.tsx
 msgid "通知・いいね"
 msgstr "通知、赞"
+
+#: app/lib/prompt-keyword-labels.ts
+msgctxt "prompt-keyword"
+msgid "バレンタインデー"
+msgstr "情人节"
 
 #: app/routes/($lang).generation._index/components/submission-view/generation-plan-upgrade-dialog.tsx
 msgid "プランを変更 →"
@@ -13126,6 +13972,11 @@ msgstr "显示"
 msgid "画像をコピーしました"
 msgstr "已复制图片"
 
+#: app/lib/server-error-messages.ts
+msgctxt "server-error"
+msgid "対象コメントが見つかりません。"
+msgstr "找不到目标评论。"
+
 #: app/routes/($lang)._main.help._index/components/help-quick-facts.tsx
 msgid "コインの期限と使われる順"
 msgstr "金币有效期与使用顺序"
@@ -13142,6 +13993,11 @@ msgstr "背景"
 #: app/routes/($lang)._main.themes._index/components/theme-proposal-cta.tsx
 msgid "あなたのアイデアがお題になるかも"
 msgstr "你的灵感可能会成为下一个主题"
+
+#: app/lib/server-error-messages.ts
+msgctxt "server-error"
+msgid "モデル名を入力してください"
+msgstr "请输入模型名称"
 
 #: app/routes/($lang).requests.my-plans/route.tsx
 msgid "受付停止"
@@ -13273,6 +14129,11 @@ msgstr "Camera Raw 滤镜"
 msgid "設定できませんでした。時間をおいてもう一度お試しください。"
 msgstr "设置失败。请稍后再试。"
 
+#: app/lib/prompt-keyword-labels.ts
+msgctxt "prompt-keyword"
+msgid "ポニーテール"
+msgstr "马尾辫"
+
 #: app/routes/($lang)._main.models.train/components/lora-training-page.tsx
 msgid "上のルールと利用規約に同意します"
 msgstr "我同意上述规则及使用条款"
@@ -13280,6 +14141,11 @@ msgstr "我同意上述规则及使用条款"
 #: app/routes/($lang)._main.pictor-chan.run._index/components/pictor-run-landing.tsx
 msgid "遠くまで走る"
 msgstr "尽可能跑得更远"
+
+#: app/lib/prompt-keyword-labels.ts
+msgctxt "prompt-keyword"
+msgid "二人"
+msgstr "两人"
 
 #: app/routes/($lang).generation._index/components/config-view/generation-config-noise.tsx
 msgid "夜や水辺の、透明感のある青に"
@@ -13293,6 +14159,11 @@ msgstr "注册自己的模型或 LoRA 后，即可在生成中使用"
 msgctxt "meta"
 msgid "Aipictors の有料リクエスト（プラン）の規約・禁止事項・トラブルのときの扱い"
 msgstr "Aipictors 付费约稿条款"
+
+#: app/lib/prompt-keyword-labels.ts
+msgctxt "prompt-keyword"
+msgid "茶髪"
+msgstr "棕色头发"
 
 #: app/components/pictor-run/pictor-run-stages.ts
 msgid "星の世界"
@@ -13438,6 +14309,11 @@ msgstr "无法生成 AI 评分（可在作品页面重试）"
 #: app/routes/($lang)._main.help._index/components/help-sections.ts
 msgid "毎月 10 日・25 日締め・3,000 円から振込{usd3000}"
 msgstr "每月10日、25日结算，3,000日元起转账{usd3000}"
+
+#: app/lib/prompt-keyword-labels.ts
+msgctxt "prompt-keyword"
+msgid "バイク"
+msgstr "摩托车"
 
 #: app/routes/($lang)._main.help._index/components/help-sections.ts
 msgid "生成した画像はいつまで残りますか？"
@@ -13706,6 +14582,11 @@ msgctxt "meta"
 msgid "Aipictorsのよくある質問。生成の失敗とコイン、プランの解約・二重請求、コインの期限と使われる順、閲覧数の数え方、年齢区分、推し、ログイン、通報など。プラン・コイン・上限の早見表つき。"
 msgstr "Aipictors 常见问题：生成失败与金币、取消方案与重复扣费、金币有效期、浏览数的计算方式、年龄分级、应援、登录和举报——附方案、金币和上限速查表。"
 
+#: app/lib/server-error-messages.ts
+msgctxt "server-error"
+msgid "退会処理に失敗しました。"
+msgstr "退会处理失败。"
+
 #: app/routes/($lang)._main.help._index/components/help-sections.ts
 msgid "投稿画面の「宣伝作品」の欄で、ホームでの見え方をプレビューできます。"
 msgstr "发布时可在“推广作品”栏预览在首页的显示效果。"
@@ -13732,6 +14613,11 @@ msgstr "{0} 部作品"
 msgctxt "meta"
 msgid "Aipictorsの作品ページ"
 msgstr "Aipictors的作品页面"
+
+#: app/lib/server-error-messages.ts
+msgctxt "server-error"
+msgid "ユーザーが見つかりませんでした。"
+msgstr "找不到用户。"
 
 #: app/routes/($lang)._main.achievements._index/components/achievements-page.tsx
 msgid "プランに加入している間は、達成でもらえるフリーコインがすべて2倍になります"
@@ -13903,6 +14789,11 @@ msgstr "下载图片"
 msgid "学習のルール"
 msgstr "训练规则"
 
+#: app/lib/prompt-keyword-labels.ts
+msgctxt "prompt-keyword"
+msgid "絶対領域"
+msgstr "绝对领域"
+
 #: app/routes/($lang)._main._index/components/follow-user-feed-contents.tsx
 msgid "ログインするとフォローできます"
 msgstr "登录后即可关注用户"
@@ -13985,6 +14876,11 @@ msgstr "不指定"
 #~ msgid "隠し付き：最初は伏せて表示され、押すと見えます"
 #~ msgstr "隐藏折叠：最初会被隐藏，点击后即可查看"
 
+#: app/lib/prompt-keyword-labels.ts
+msgctxt "prompt-keyword"
+msgid "路地"
+msgstr "小巷"
+
 #: app/routes/($lang)._main.tags._index/components/tag-action-other.tsx
 #: app/routes/($lang).my._index/components/my-collected-works.tsx
 #: app/routes/($lang).my._index/components/my-collection-card.tsx
@@ -13996,6 +14892,11 @@ msgstr "更多操作"
 #: app/routes/($lang).generation_.studio/components/studio-body-map.tsx
 msgid "部位を選んでください"
 msgstr "请选择部位"
+
+#: app/lib/server-error-messages.ts
+msgctxt "server-error"
+msgid "タグが最大個数に達しています"
+msgstr "标签已达最大数量"
 
 #: app/routes/($lang)._main.plus._index/components/trial-status-banner.tsx
 #: app/routes/($lang)._main.plus.success/route.tsx
@@ -14066,6 +14967,11 @@ msgstr "返回作品"
 msgid "企画・コンテスト一覧"
 msgstr "全部活动与比赛"
 
+#: app/lib/server-error-messages.ts
+msgctxt "server-error"
+msgid "Google Play の購入情報を確認できませんでした（サーバーの設定またはGoogle側の問題です）。しばらくしてからアプリを開き直すか、［購入を復元］してください。反映できないままの購入は Google Play から自動で返金されます。"
+msgstr "无法确认 Google Play 的购买信息（这是由于服务器设置或 Google 方面的问题导致的）。请稍后再试，或者选择［恢复购买］。未成功反映的购买将被 Google Play 自动退款。"
+
 #: app/components/gacha/gacha-prize-messages.ts
 msgctxt "gacha-prize"
 msgid "クレヨンの輪"
@@ -14087,6 +14993,11 @@ msgstr "正在准备中"
 msgid "プレビュー"
 msgstr "预览"
 
+#: app/lib/server-error-messages.ts
+msgctxt "server-error"
+msgid "Google アカウントが連携されていません。"
+msgstr "未绑定 Google 账号。"
+
 #: app/routes/($lang)._main.plus._index/components/plus-hero.tsx
 msgid "毎日のコインで推し・ガチャ"
 msgstr "每日金币可用于应援和扭蛋"
@@ -14094,6 +15005,11 @@ msgstr "每日金币可用于应援和扭蛋"
 #: app/routes/($lang)._main.help._index/components/help-sections.ts
 msgid "コインで推そう"
 msgstr "用金币应援"
+
+#: app/lib/prompt-keyword-labels.ts
+msgctxt "prompt-keyword"
+msgid "メカ"
+msgstr "机甲"
 
 #: app/components/pictor-run/pictor-run-overlay.tsx
 #: app/routes/($lang)._main.posts.$post._index/components/work-video-view.tsx
@@ -14252,6 +15168,11 @@ msgctxt "gacha-prize"
 msgid "金の天球儀"
 msgstr "黄金天球仪"
 
+#: app/lib/server-error-messages.ts
+msgctxt "server-error"
+msgid "対象ユーザIDを指定してください。"
+msgstr "请指定目标用户 ID。"
+
 #. placeholder {0}: props.coinCost
 #. placeholder {1}: props.premiumBalance
 #: app/routes/($lang).generation._index/components/submission-view/generation-gemini-limit-dialog.tsx
@@ -14266,6 +15187,11 @@ msgstr "征稿中"
 #: app/routes/($lang).events/components/user-event-editor-page.tsx
 msgid "文面を自動生成"
 msgstr "自动生成文案"
+
+#: app/lib/server-error-messages.ts
+msgctxt "server-error"
+msgid "自身の作品以外は削除できません。"
+msgstr "你只能删除自己的作品。"
 
 #: app/routes/($lang).requests.new/route.tsx
 msgid "コインを購入して続ける"
@@ -14303,6 +15229,11 @@ msgstr "你可以在 Aipictors 查看通知历史记录"
 #: app/routes/($lang)._main.search/components/search-box.tsx
 msgid "タグ・キーワード・ユーザーを検索"
 msgstr "搜索标签、关键词、用户"
+
+#: app/lib/server-error-messages.ts
+msgctxt "server-error"
+msgid "サブスクリプションユーザの場合、i2iを利用可能です。"
+msgstr "订阅用户可以使用 i2i。"
 
 #: app/routes/($lang)._main.tags.$tag._index/components/tag-page-view.tsx
 msgid "いま人気の作品は「{topWorkTitle}」などです。"
@@ -14350,6 +15281,11 @@ msgctxt "Generate"
 msgid "画像生成"
 msgstr "图片生成"
 
+#: app/lib/prompt-keyword-labels.ts
+msgctxt "prompt-keyword"
+msgid "【東方】十六夜咲夜"
+msgstr "【东方】十六夜咲夜"
+
 #: app/routes/($lang).generation_.studio/components/studio-scene-menu.tsx
 msgid "新しいシーン"
 msgstr "新建场景"
@@ -14361,6 +15297,11 @@ msgstr "合成：将人偶重新绘制成人物"
 #: app/routes/($lang)._main.help._index/components/help-sections.ts
 msgid "コメントやスタンプで感想を送る"
 msgstr "发送评论和贴纸"
+
+#: app/lib/prompt-keyword-labels.ts
+msgctxt "prompt-keyword"
+msgid "競泳水着"
+msgstr "竞速泳装"
 
 #: app/routes/($lang)._main.stickers.$sticker/components/sticker-article.tsx
 msgid "マイスタンプに追加しました"
@@ -14464,6 +15405,11 @@ msgstr "当前访问量较大，正在自动重新加载…"
 #: app/utils/leave-survey.ts
 msgid "特定の機能がうまく動かない"
 msgstr "特定功能无法正常运行"
+
+#: app/lib/server-error-messages.ts
+msgctxt "server-error"
+msgid "ブロック中のユーザーはフォローできません。"
+msgstr "无法关注已屏蔽的用户。"
 
 #: app/routes/($lang).settings.profile/components/avatar-frame-studio.tsx
 #: app/routes/($lang).settings.profile/components/header-frame-setting.tsx
@@ -14635,6 +15581,11 @@ msgstr "如有其他想告诉我们的，请随意填写"
 msgid "最近投稿した順"
 msgstr "最近发布"
 
+#: app/lib/server-error-messages.ts
+msgctxt "server-error"
+msgid "モデルの確認に失敗しました。時間をおいて再度お試しください。"
+msgstr "模型确认失败。请稍后再试。"
+
 #: app/routes/($lang)._main.plus._index/components/plus-form.tsx
 msgid "すでに解約手続き済みです。次回更新日までは利用できます。"
 msgstr "你已办理取消手续，在续费日之前仍可继续使用。"
@@ -14715,6 +15666,11 @@ msgstr "闪耀的魔法"
 msgid "公開を許可しました"
 msgstr "已允许公开"
 
+#: app/lib/server-error-messages.ts
+msgctxt "server-error"
+msgid "AI判定の再依頼は前回依頼から24時間後に可能です"
+msgstr "AI 评分在上次请求 24 小时后方可重新申请"
+
 #: app/routes/($lang).generation._index/components/config-view/generation-config-seed.tsx
 msgid "ランダムなシード"
 msgstr "随机种子"
@@ -14760,6 +15716,11 @@ msgstr "选择图层即可使用特效"
 msgid "集計の読み込みに失敗しました"
 msgstr "统计数据加载失败"
 
+#: app/lib/prompt-keyword-labels.ts
+msgctxt "prompt-keyword"
+msgid "妖精"
+msgstr "妖精"
+
 #: app/routes/($lang).video-generation._index/route.tsx
 msgid "Aipictors動画生成"
 msgstr "Aipictors 视频生成"
@@ -14772,6 +15733,11 @@ msgstr "缩小"
 #: app/routes/($lang).settings.points/utils/coin-ledger.ts
 msgid "画像生成（予約）"
 msgstr "图片生成（预约）"
+
+#: app/lib/server-error-messages.ts
+msgctxt "server-error"
+msgid "素材画像IDが無効です"
+msgstr "素材图片 ID 无效"
 
 #: app/routes/($lang)._main.new.settings._index/components/new-user-settings-form.tsx
 msgid "18歳未満"
@@ -14793,6 +15759,11 @@ msgstr "已设置封面图片。"
 #: app/routes/($lang).requests.open._index/route.tsx
 msgid "まだ募集がありません"
 msgstr "目前还没有征稿"
+
+#: app/lib/server-error-messages.ts
+msgctxt "server-error"
+msgid "かけらが足りません"
+msgstr "碎片不足"
 
 #: app/routes/($lang)._main.posts.$post.draft/components/draft-work-article.tsx
 msgctxt "Promotional work"
@@ -14819,6 +15790,11 @@ msgstr "夕阳下在海边微笑的女孩，柔和的光线，动漫风格"
 msgid "人形が小さすぎて、ポーズが伝わりにくい状態です"
 msgstr "人偶太小，导致难以看清姿势。"
 
+#: app/lib/prompt-keyword-labels.ts
+msgctxt "prompt-keyword"
+msgid "月"
+msgstr "月亮"
+
 #: app/routes/($lang)._main.plus.cancel/route.tsx
 msgid "決済画面から戻りました。料金は請求されていません。プランはいつでも選び直せます。"
 msgstr "你已从结账页面返回，未产生任何费用。随时可以重新选择方案。"
@@ -14830,6 +15806,11 @@ msgstr "可自由使用"
 #: app/routes/($lang)._main.help._index/components/help-sections.ts
 msgid "対象は、あなた（ユーザー）への推しのうち購入したプレミアムコインの分（R18・R18G の作品を公開している人は対象外）と、有料リクエストの報酬です。権利者さんと作者さんへの配慮として、作品にお金がひもづかないようにしています（推しはユーザーへの推しだけで、作品への推しはありません）。フリーコインの推しは対象外です。"
 msgstr "对象为你（作为用户）收到的、以已购高级金币进行的应援（公开 R18 / R18G 作品者不适用）以及付费约稿收入。出于对权利人和创作者的考虑，我们避免让金钱与作品挂钩（应援只面向用户，不面向作品）。免费金币应援不包括在内。"
+
+#: app/lib/server-error-messages.ts
+msgctxt "server-error"
+msgid "この購入は取り消されています"
+msgstr "此购买已被取消"
 
 #: app/routes/($lang)._main.contact/route.tsx
 msgid "営業日: 平日 9:00-18:00"
@@ -14847,6 +15828,11 @@ msgstr "你向这位创作者发出的待接受约稿过多"
 msgid "無料でできることが少ない"
 msgstr "免费能做的事太少"
 
+#: app/lib/prompt-keyword-labels.ts
+msgctxt "prompt-keyword"
+msgid "チアガール"
+msgstr "啦啦队员"
+
 #: app/routes/($lang).generation._index/components/generation-seo-section.tsx
 #: app/routes/($lang).generation._index/components/generation-view/generation-mobile-view.tsx
 #: app/routes/($lang).settings.points/utils/coin-ledger.ts
@@ -14861,6 +15847,11 @@ msgstr "导入已完成"
 msgid "ログアウトしました。"
 msgstr "已退出登录。"
 
+#: app/lib/prompt-keyword-labels.ts
+msgctxt "prompt-keyword"
+msgid "晴れ"
+msgstr "晴天"
+
 #: app/routes/($lang).settings.account._index/components/sns-connect-section.tsx
 msgid "いまログインに使えるアドレス: {currentEmail}"
 msgstr "当前可用于登录的邮箱：{currentEmail}"
@@ -14868,6 +15859,11 @@ msgstr "当前可用于登录的邮箱：{currentEmail}"
 #: app/routes/($lang).generation_.studio/components/studio-asset-panel.tsx
 msgid "カスタム"
 msgstr "自定义"
+
+#: app/lib/server-error-messages.ts
+msgctxt "server-error"
+msgid "ユーザIDの解析に失敗しました。"
+msgstr "用户 ID 解析失败。"
 
 #: app/routes/($lang).events.aipictors-4th-anniversary/route.tsx
 msgid "記念祭"
@@ -14909,6 +15905,11 @@ msgstr "已应用推荐设置"
 msgid "3 日以内に返事がない場合や、納期を 3 日過ぎた場合は、自動でキャンセルされてコインが全額戻ります。"
 msgstr "如果 3 天内未回复或超过交付期限 3 天，约稿将自动取消，金币全额退还。"
 
+#: app/lib/server-error-messages.ts
+msgctxt "server-error"
+msgid "パスの無効化に失敗しました"
+msgstr "路径失效处理失败"
+
 #: app/routes/($lang).generation._index/components/submission-view/gemini-image-modification-dialog.tsx
 msgid "AI画像修正"
 msgstr "AI 图片修正"
@@ -14926,6 +15927,11 @@ msgstr "公开中"
 msgid "「{TAG}」タグを付けて投稿すると、ここに並びます"
 msgstr "带上“{TAG}”标签发布后会显示在这里"
 
+#: app/lib/server-error-messages.ts
+msgctxt "server-error"
+msgid "FLUXのタスクはキャンセルできません"
+msgstr "无法取消 FLUX 任务"
+
 #: app/routes/($lang)._main.promotion._index/components/promotion-guide-page.tsx
 msgid "ルール"
 msgstr "规则"
@@ -14933,6 +15939,11 @@ msgstr "规则"
 #: app/routes/($lang).requests.showcase/route.tsx
 msgid "プランに戻る"
 msgstr "返回方案"
+
+#: app/lib/prompt-keyword-labels.ts
+msgctxt "prompt-keyword"
+msgid "女子高生"
+msgstr "女高中生"
 
 #. placeholder {0}: pull.shards
 #: app/routes/($lang)._main.gacha._index/components/special-gacha-page.tsx
@@ -14980,13 +15991,28 @@ msgstr "年龄限制：全部"
 msgid "決済画面を開けませんでした。時間をおいてもう一度お試しください。"
 msgstr "无法打开结账页面。请稍后再试。"
 
+#: app/lib/prompt-keyword-labels.ts
+msgctxt "prompt-keyword"
+msgid "結婚式"
+msgstr "婚礼"
+
 #: app/routes/($lang)._main.guideline/components/guideline-article.tsx
 msgid "オリジナルのAIイラスト"
 msgstr "原创 AI 插画"
 
+#: app/lib/server-error-messages.ts
+msgctxt "server-error"
+msgid "自作スタンプではありません"
+msgstr "不是自制贴纸"
+
 #: app/routes/($lang)._main.archive._index/components/archive-page.tsx
 msgid "{year}年"
 msgstr "{year}年"
+
+#: app/lib/server-error-messages.ts
+msgctxt "server-error"
+msgid "ユーザーIDが無効です"
+msgstr "用户 ID 无效"
 
 #: app/routes/($lang).events.vtuber-valentain-2025/route.tsx
 msgid "Step 3：投稿完了！"
@@ -15113,9 +16139,19 @@ msgstr "你已回复所有收到的评论"
 msgid "{0}枚中{1}枚を読み込みました（読み込めなかった画像はあとから追加できます）"
 msgstr "已读取 {0} 张中的 {1} 张（未能读取的图片可稍后添加）"
 
+#: app/lib/prompt-keyword-labels.ts
+msgctxt "prompt-keyword"
+msgid "学校屋上"
+msgstr "学校天台"
+
 #: app/routes/($lang).events._index/components/app-event-card.tsx
 msgid "のこり"
 msgstr "剩余"
+
+#: app/lib/server-error-messages.ts
+msgctxt "server-error"
+msgid "システム内部でエラーが発生しました。"
+msgstr "系统内部发生错误。"
 
 #: app/routes/($lang).albums._index/route.tsx
 #: app/routes/($lang).my._index/components/albums-settings.tsx
@@ -15219,6 +16255,11 @@ msgctxt "Failed to update event status"
 msgid "更新できませんでした"
 msgstr "更新失败"
 
+#: app/lib/prompt-keyword-labels.ts
+msgctxt "prompt-keyword"
+msgid "バトル"
+msgstr "战斗"
+
 #: app/routes/($lang).generation._index/components/generation-view/generation-settings-panel.tsx
 #: app/routes/($lang).generation._index/components/submission-view/generation-submit-operation-parts.tsx
 msgid "生成の設定"
@@ -15316,6 +16357,11 @@ msgstr "媒体资料包"
 msgid "ダウンロード"
 msgstr "下载"
 
+#: app/lib/server-error-messages.ts
+msgctxt "server-error"
+msgid "モデルが見つかりません"
+msgstr "未找到模型"
+
 #: app/routes/($lang).events._index/components/app-event-card.tsx
 #: app/routes/($lang).my.events/route.tsx
 msgid "参加者"
@@ -15332,6 +16378,11 @@ msgstr "方案已更改为 {nextPassName}。本次不会立即扣款，从下次
 #: app/components/pictor-run/pictor-run-overlay.tsx
 msgid "🏆 ランキングを見る"
 msgstr "🏆 查看排行榜"
+
+#: app/lib/server-error-messages.ts
+msgctxt "server-error"
+msgid "変更された項目はありません"
+msgstr "没有已更改的项目"
 
 #: app/routes/($lang).settings.creator-rewards/components/creator-rewards-page.tsx
 msgid "くわしい条件・よくある質問"
@@ -15353,6 +16404,11 @@ msgstr "已领取绑定奖励"
 #: app/routes/($lang)._main.contact/route.tsx
 msgid "利用規約を確認"
 msgstr "查看使用条款"
+
+#: app/lib/server-error-messages.ts
+msgctxt "server-error"
+msgid "異議申し立ての内容を入力してください。"
+msgstr "请输入异议内容。"
 
 #: app/routes/($lang).generation._index/components/generation-task-sheet-view-content.tsx
 msgid "元の文章"
@@ -15487,9 +16543,19 @@ msgstr "约稿{title}因在规定期限内未被接单而已被取消"
 msgid "画像から作る"
 msgstr "从图片创建"
 
+#: app/lib/server-error-messages.ts
+msgctxt "server-error"
+msgid "配信終了日付"
+msgstr "结束日期"
+
 #: app/routes/($lang).generation_.studio/components/studio-person-panel.tsx
 msgid "指差し"
 msgstr "指点"
+
+#: app/lib/server-error-messages.ts
+msgctxt "server-error"
+msgid "不明なエラーが発生しました"
+msgstr "发生未知错误"
 
 #: app/routes/($lang).requests.open._index/route.tsx
 msgid "18 歳以上であることを確認してから表示します。あなたは 18 歳以上ですか？"
@@ -15633,6 +16699,11 @@ msgstr "查看排行榜"
 #: app/routes/($lang)._main.posts.$post._index/components/ai-evaluation-radar-chart.tsx
 msgid "細部"
 msgstr "细节"
+
+#: app/lib/prompt-keyword-labels.ts
+msgctxt "prompt-keyword"
+msgid "星空"
+msgstr "星空"
 
 #: app/routes/($lang).generation_.studio/components/studio-share-dialog.tsx
 msgid "サムネイルなし"
@@ -15818,6 +16889,11 @@ msgstr "首月，之后 {0}/月"
 msgid "{overallScore}点"
 msgstr "{overallScore}分"
 
+#: app/lib/prompt-keyword-labels.ts
+msgctxt "prompt-keyword"
+msgid "城"
+msgstr "城堡"
+
 #: app/components/support-button.tsx
 msgid "フリーコインは 1 coin = 1pt、プレミアムコインは 1 coin = 10pt として反映されます。"
 msgstr "免费金币每枚计 1pt，高级金币每枚计 10pt。"
@@ -15862,6 +16938,11 @@ msgstr "作品页面将显示推广横幅及相关链接按钮，列表中的缩
 #: app/routes/($lang).generation._index/components/generation-seo-section.tsx
 msgid "公式モデルに加えて、みんながアップロードしたモデルでも生成できます。"
 msgstr "除了官方模型外，还可以使用大家上传的社区模型进行生成。"
+
+#: app/lib/prompt-keyword-labels.ts
+msgctxt "prompt-keyword"
+msgid "お正月"
+msgstr "新年"
 
 #: app/routes/($lang).settings.profile/components/setting-profile-form.tsx
 msgid "R18 用のリンク"
@@ -15958,6 +17039,11 @@ msgstr "可以接收 AI 对作品的评分与评论"
 #: app/routes/($lang)._main.plus._index/components/prepaid-pass-panel.tsx
 msgid "パスを延長する（今の期限: {0}）"
 msgstr "延长通行证（当前到期日：{0}）"
+
+#: app/lib/server-error-messages.ts
+msgctxt "server-error"
+msgid "日付の形式が不正です"
+msgstr "日期格式不正确"
 
 #: app/routes/($lang)._main.terms/route.tsx
 msgid "R18 / R18G作品の投稿・公開には専用の追加ルールがあります。必ずR18専用利用規約をご確認ください。"
@@ -16068,6 +17154,11 @@ msgstr "1000日元左右"
 msgid "一覧から消え、元に戻せません。"
 msgstr "将从列表中消失且无法恢复。"
 
+#: app/lib/server-error-messages.ts
+msgctxt "server-error"
+msgid "素材画像の取得に失敗しました。"
+msgstr "获取素材图片失败。"
+
 #: app/components/leave-survey-fields.tsx
 #: app/routes/($lang)._main.new.profile._index/components/new-profile-editor-form.tsx
 #: app/routes/($lang).events/components/user-event-editor-page.tsx
@@ -16134,6 +17225,11 @@ msgstr "2.5D 与半写实 AI 作品"
 #: app/routes/($lang)._main.posts.$post._index/components/work-comment.tsx
 msgid "報告したコメントです"
 msgstr "已举报的评论"
+
+#: app/lib/server-error-messages.ts
+msgctxt "server-error"
+msgid "AI判定を再リクエストできない理由"
+msgstr "无法重新申请 AI 评分的原因"
 
 #: app/routes/($lang).generation._index/utils/find-generation-submit-block.ts
 #: app/routes/($lang).generation.demonstration/components/submission-view/generation-demo-submit-view.tsx
@@ -16229,6 +17325,11 @@ msgstr "公告"
 #: app/routes/($lang).generation_.studio/components/studio-page.tsx
 msgid "人物を用意しています…"
 msgstr "正在准备角色……"
+
+#: app/lib/server-error-messages.ts
+msgctxt "server-error"
+msgid "コメントが見つかりませんでした。"
+msgstr "未找到评论。"
 
 #: app/routes/($lang).app.privacy/route.tsx
 msgid "プライバシー・ポリシー"
@@ -16495,6 +17596,11 @@ msgstr "该浏览器无法使用推送通知"
 msgid "デイリーランキング（{0}/{1}）"
 msgstr "每日排行榜（{0}/{1}）"
 
+#: app/lib/server-error-messages.ts
+msgctxt "server-error"
+msgid "この作品はAI評価を利用していません"
+msgstr "该作品未使用 AI 评分"
+
 #: app/components/pictor-run/pictor-run-wardrobe.ts
 msgid "ミントのシャツ"
 msgstr "薄荷色衬衫"
@@ -16533,6 +17639,11 @@ msgstr "经典人气题材"
 #: app/routes/($lang)._main.models.train/components/lora-training-page.tsx
 msgid "プロンプトに書いて呼び出す言葉です。英小文字・数字・_・- の 3〜40 文字（ほかの言葉と重ならない名前にしてください）"
 msgstr "在提示词中调用的词汇。3〜40 个字符，使用英文字母小写、数字、_ 或 -（请使用不会与其他词汇冲突的名称）。"
+
+#: app/lib/server-error-messages.ts
+msgctxt "server-error"
+msgid "コメントの作成に失敗しました。"
+msgstr "评论创建失败。"
 
 #: app/routes/($lang).generation._index/components/config-view/generation-config-noise.tsx
 msgid "ノイズ法で画質アップ"
@@ -16590,6 +17701,11 @@ msgstr "我们仅获取你的 Discord ID、昵称和头像。无法查看你的�
 msgid "お題を提案する"
 msgstr "推荐主题"
 
+#: app/lib/server-error-messages.ts
+msgctxt "server-error"
+msgid "スタンプが見つかりません"
+msgstr "未找到贴纸"
+
 #. placeholder {0}: props.worksCount.toLocaleString()
 #: app/routes/($lang)._main.tags.$tag._index/components/tag-page-view.tsx
 msgid "{0}件のAIイラスト・画像"
@@ -16616,6 +17732,11 @@ msgstr "重新选择照片"
 msgid "サイトについて"
 msgstr "关于"
 
+#: app/lib/server-error-messages.ts
+msgctxt "server-error"
+msgid "決済URLの作成に失敗しました。"
+msgstr "支付 URL 创建失败。"
+
 #: app/routes/($lang)._main.pictor-chan.run._index/components/pictor-run-landing.tsx
 msgid "Aipictors にログインして遊ぶと、記録が今週のランキングと累計のランキングにのります。ログインしなくても遊べます。"
 msgstr "登录 Aipictors 后游玩，成绩会计入本周排行榜和总排行榜。不登录也可以玩。"
@@ -16638,6 +17759,11 @@ msgstr "左上臂"
 msgid "前の日"
 msgstr "前一天"
 
+#: app/lib/server-error-messages.ts
+msgctxt "server-error"
+msgid "ユーザが見つかりません"
+msgstr "未找到用户"
+
 #: app/components/guides/guide-article-view.tsx
 #: app/components/seo-hubs/seo-hub-view.tsx
 msgid "生成してみる"
@@ -16658,6 +17784,11 @@ msgstr "绑定银行账户后即可收款"
 #: app/lib/pictor-chan/pictor-chan-3d.ts
 msgid "VRM 1.0（アバター・配信向け）"
 msgstr "VRM 1.0（虚拟形象、直播）"
+
+#: app/lib/server-error-messages.ts
+msgctxt "server-error"
+msgid "自分の提案は通報できません。"
+msgstr "无法举报自己的提议。"
 
 #: app/routes/($lang)._main.about._index/route.tsx
 msgid "Aipictorsのサービス概要、運営情報、各種ガイドラインについてご案内いたします。"
@@ -16748,6 +17879,11 @@ msgctxt "meta"
 msgid "You can configure your user block settings"
 msgstr "管理你的用户屏蔽设置"
 
+#: app/lib/server-error-messages.ts
+msgctxt "server-error"
+msgid "このイベントは運営により非表示になっています。お問い合わせからご連絡ください"
+msgstr "该活动已被运营方隐藏。请通过咨询联系我们"
+
 #: app/routes/($lang).generation._index/components/submission-view/lite-day-trial-followup-dialog.tsx
 msgid "ライトプランなら、毎日1回4枚・1日50枚まで作れます。"
 msgstr "如果使用Lite方案，每天可生成单次4张、上限50张图片。"
@@ -16772,6 +17908,11 @@ msgstr "分享此收藏夹"
 #: app/routes/($lang).generation._index/components/submission-view/generation-notice.tsx
 msgid "詳しく"
 msgstr "详情"
+
+#: app/lib/server-error-messages.ts
+msgctxt "server-error"
+msgid "予期しない不具合が発生しました。"
+msgstr "发生了意外错误。"
 
 #: app/routes/($lang)._main.plus.success/route.tsx
 msgid "お試し中に解約すれば料金はかかりません（解約しても、お試しの終わりまで使えます）。解約はプランのページからいつでもできます。"
@@ -16872,9 +18013,19 @@ msgstr "原始宽高比"
 msgid "/help のガイド"
 msgstr "/help 指南"
 
+#: app/lib/server-error-messages.ts
+msgctxt "server-error"
+msgid "ユーザの作成に失敗しました"
+msgstr "用户创建失败"
+
 #: app/components/sensitive/sensitive-toggle.tsx
 msgid "これから表示されるコンテンツには、18歳未満の方には不適切な内容が含まれる可能性があります。"
 msgstr "你即将查看的内容可能包含不适合未满 18 岁用户观看的内容。"
+
+#: app/lib/prompt-keyword-labels.ts
+msgctxt "prompt-keyword"
+msgid "黒髪"
+msgstr "黑发"
 
 #: app/routes/($lang).generation_.studio/components/studio-layer-panel.tsx
 msgid "上へ"
@@ -16914,6 +18065,11 @@ msgctxt "gacha-prize"
 msgid "葉の輪に咲くひまわり"
 msgstr "绽放于绿叶之环的向日葵"
 
+#: app/lib/prompt-keyword-labels.ts
+msgctxt "prompt-keyword"
+msgid "公園"
+msgstr "公园"
+
 #: app/routes/($lang).generation._index/components/generation-seo-section.tsx
 msgid "生成履歴に保存され、ダウンロードしたり、そのまま Aipictors に作品として投稿したりできます。同じ設定を復元して作り直すこともできます。"
 msgstr "已保存至生成历史记录，你可以进行下载、直接作为作品发布到 Aipictors，或者恢复相同设置重新生成。"
@@ -16933,6 +18089,11 @@ msgctxt "meta"
 msgid "チャットでAipictorsのサポートにお問い合わせいただけます。"
 msgstr "通过聊天功能联系 Aipictors 团队"
 
+#: app/lib/server-error-messages.ts
+msgctxt "server-error"
+msgid "AI判定の再依頼は1日3回までです"
+msgstr "AI 评分每天最多可重新申请 3 次"
+
 #: app/routes/($lang).generation_.studio/components/studio-pose-library.tsx
 msgid "ふたり"
 msgstr "两人"
@@ -16946,6 +18107,11 @@ msgstr "比免费用户优先生成"
 #: app/lib/legal-pages.ts
 msgid "画像生成機能で禁止されている使い方をまとめた規約です。"
 msgstr "使用图片生成功能时禁止的行为。"
+
+#: app/lib/server-error-messages.ts
+msgctxt "server-error"
+msgid "GEMINIのタスクはキャンセルできません"
+msgstr "无法取消 GEMINI 任务"
 
 #: app/routes/($lang)._main.plus._index/components/plus-form.tsx
 msgid "次回更新日 {nextDateText} 以降は、年額 {renewalAmount}円 で継続されます。"
@@ -17145,6 +18311,11 @@ msgstr "重置所有输入"
 msgid "下書きに戻しますか？"
 msgstr "是否恢复为草稿？"
 
+#: app/lib/server-error-messages.ts
+msgctxt "server-error"
+msgid "ユーザ情報の取得に失敗しました"
+msgstr "获取用户信息失败"
+
 #: app/routes/($lang).requests.$request/route.tsx
 msgid "このメッセージの送信を取り消しますか？相手の画面からも消えます"
 msgstr "是否撤回此消息？它也会从对方的屏幕上消失"
@@ -17210,6 +18381,11 @@ msgstr "待定"
 msgid "何枚かまとめて選べます（1回の編集で{TEXT_EDITOR_IMAGE_UPLOAD_LIMIT}枚まで）"
 msgstr "可一次选择多张（每次编辑最多 {TEXT_EDITOR_IMAGE_UPLOAD_LIMIT} 张）"
 
+#: app/lib/server-error-messages.ts
+msgctxt "server-error"
+msgid "同意に失敗しました。"
+msgstr "同意失败。"
+
 #: app/routes/($lang).settings.points/utils/coin-ledger.ts
 msgid "コメントで推した"
 msgstr "在评论中应援了"
@@ -17243,6 +18419,11 @@ msgstr "再次确认"
 msgid "イベント特設ページはこちら"
 msgstr "点击进入活动特设页面"
 
+#: app/lib/prompt-keyword-labels.ts
+msgctxt "prompt-keyword"
+msgid "性別"
+msgstr "性别"
+
 #: app/routes/($lang)._main.themes.proposals._index/route.tsx
 msgid "あなたの提案"
 msgstr "你的提案"
@@ -17254,6 +18435,11 @@ msgstr "达成者"
 #: app/routes/($lang).generation_.studio/components/studio-page.tsx
 msgid "3D の画面で人物や物を押すと、ここで設定を変えられます"
 msgstr "点击 3D 画面中的人物或物体，即可在此更改设置。"
+
+#: app/lib/server-error-messages.ts
+msgctxt "server-error"
+msgid "お題や備考で他のユーザーを名指しすることはできません。内容を見直してください"
+msgstr "在主题或备注中不得点名其他用户。请重新检查内容"
 
 #: app/config.ts
 msgctxt "meta"
@@ -17304,6 +18490,11 @@ msgstr "购买高级金币"
 #: app/components/genre-works/genre-works-config.ts
 msgid "投稿画面でテイストを「セミリアル」にすると、このページに載ります。"
 msgstr "发布时选择“半写实”风格，你的作品就会出现在此页面。"
+
+#: app/lib/server-error-messages.ts
+msgctxt "server-error"
+msgid "自動判定のため、間違っていることがあります。判定が違う場合は「判定が違う」から運営にお知らせください。"
+msgstr "此为自动判定，可能会有误。如果判定有误，请通过“判定有误”告知运营方。"
 
 #: app/routes/($lang)._main.themes.proposals._index/components/theme-proposal-card.tsx
 msgctxt "Submitted"
@@ -17356,6 +18547,11 @@ msgstr "来自应援的创作者奖励及银行提现"
 #: app/routes/($lang)._main.guideline/components/guideline-article.tsx
 msgid "投稿ルール"
 msgstr "发布规则"
+
+#: app/lib/prompt-keyword-labels.ts
+msgctxt "prompt-keyword"
+msgid "弟"
+msgstr "弟弟"
 
 #: app/routes/($lang)._main.help._index/components/help-guide-meta.ts
 msgid "R18 の小説・コラムの一覧（/r/novels・/r/notes）を追加"
@@ -17708,6 +18904,12 @@ msgstr "对称（同时弯曲左右两侧）"
 msgid "自分の画面だけで相手を見えにくくします。検索結果・タグ経由の作品一覧・コメント欄のスタンプやコメント・スタンプ広場などから非表示にしやすくなります。相手には通知されず、交流制限はしません。"
 msgstr "仅在你的界面中减少该用户的显示。在搜索结果、通过标签查看的作品列表、评论区的贴纸和评论、贴纸广场等地方将更容易隐藏该用户的内容。对方不会收到通知，也不会受到交流限制。"
 
+#: app/lib/server-error-messages.ts
+msgctxt "server-error"
+msgid "このイベントはまだ開始されていません。\\nイベント開始後に投稿してください。"
+msgstr "该活动尚未开始。\n"
+"请在活动开始后进行发布。"
+
 #: app/routes/($lang)._main.new.image/components/image-generation-selector-dialog.tsx
 msgid "切り抜かずに全体を表示"
 msgstr "显示完整图片"
@@ -17760,6 +18962,11 @@ msgctxt "Generation Information"
 msgid "生成情報"
 msgstr "生成信息"
 
+#: app/lib/server-error-messages.ts
+msgctxt "server-error"
+msgid "画像が指定されていません"
+msgstr "未指定图片"
+
 #: app/routes/($lang)._main.about._index/route.tsx
 msgid "個人情報の利用目的などについて"
 msgstr "关于个人信息的使用目的等"
@@ -17790,6 +18997,11 @@ msgstr "收起雨伞抬头看天"
 msgid "解決済みにしました。ご利用ありがとうございました"
 msgstr "已标记为已解决。感谢你的使用"
 
+#: app/lib/server-error-messages.ts
+msgctxt "server-error"
+msgid "空のコメントは出来ません。"
+msgstr "评论不能为空。"
+
 #: app/routes/($lang).generation._index/utils/photo-composite-catalog.ts
 msgid "本屋"
 msgstr "书店"
@@ -17797,6 +19009,11 @@ msgstr "书店"
 #: app/routes/($lang).generation._index/components/generation-view/generation-canvas-actions.tsx
 msgid "ほかのアプリで共有"
 msgstr "分享至其他应用"
+
+#: app/lib/prompt-keyword-labels.ts
+msgctxt "prompt-keyword"
+msgid "緑目"
+msgstr "绿眼"
 
 #: app/routes/($lang)._main._index/components/home-navigation-sections.tsx
 msgctxt "Post"
@@ -17952,6 +19169,11 @@ msgstr "Aipictors 如何看待同人创作以及来自应援和创作者奖励�
 msgid "イベント概要"
 msgstr "活动简介"
 
+#: app/lib/prompt-keyword-labels.ts
+msgctxt "prompt-keyword"
+msgid "ショートヘア"
+msgstr "短发"
+
 #: app/components/model-library/model-library-upload-dialog.tsx
 msgid "{kindName} は {maxSize} までです"
 msgstr "{kindName} 的大小上限为 {maxSize}"
@@ -18057,6 +19279,11 @@ msgctxt "meta"
 msgid "18歳以上の方向けのAIイラストのランキングです。毎日の人気作品を、作品とクリエイターの両方で見られます。"
 msgstr "面向 18 岁以上用户的成人 AI 插画排行榜，按作品和创作者排名。"
 
+#: app/lib/server-error-messages.ts
+msgctxt "server-error"
+msgid "複数の方から通報があったため、運営が確認するまで一時非公開にしています。ガイドラインに沿うよう直せる場合は、直してから公開の申請をしてください。"
+msgstr "因收到多人举报，该内容已设为非公开，待运营人员核实。如能修改以符合指南，请在修改后重新提交发布申请。"
+
 #: app/routes/($lang)._main.guideline/components/guideline-article.tsx
 msgid "相互尊重"
 msgstr "相互尊重"
@@ -18114,6 +19341,16 @@ msgstr "{feeCoinsText} 金币"
 msgid "イベントを作成しました"
 msgstr "已创建活动"
 
+#: app/lib/server-error-messages.ts
+msgctxt "server-error"
+msgid "作品が存在しません"
+msgstr "作品不存在"
+
+#: app/lib/prompt-keyword-labels.ts
+msgctxt "prompt-keyword"
+msgid "スチームパンク"
+msgstr "蒸汽朋克"
+
 #: app/components/genre-works/genre-new-works.tsx
 #: app/components/works-index/reading-works-page.tsx
 msgctxt "Latest"
@@ -18143,6 +19380,16 @@ msgstr "照片范围发送失败。请重试。"
 #: app/routes/($lang).generation._index/components/scene-3d/scene-light-editor.tsx
 msgid "正面から"
 msgstr "从正面"
+
+#: app/lib/prompt-keyword-labels.ts
+msgctxt "prompt-keyword"
+msgid "アホ毛"
+msgstr "呆毛"
+
+#: app/lib/server-error-messages.ts
+msgctxt "server-error"
+msgid "イベントIDが不正です"
+msgstr "活动 ID 无效"
 
 #: app/routes/($lang).requests.my-plans/route.tsx
 msgctxt "days"
@@ -18381,6 +19628,11 @@ msgstr "徽章与金币"
 msgid "プロフィールを共有"
 msgstr "分享个人资料"
 
+#: app/lib/server-error-messages.ts
+msgctxt "server-error"
+msgid "プランに加入中のため、ライト1日体験は使えません"
+msgstr "由于已有订阅中的方案，无法使用 Lite 1 日体验"
+
 #: app/components/app/app-development-page.tsx
 msgid "このページは開発中です。"
 msgstr "本页面正在开发中。"
@@ -18542,6 +19794,16 @@ msgstr "马上就好"
 msgid "できました"
 msgstr "已完成"
 
+#: app/lib/prompt-keyword-labels.ts
+msgctxt "prompt-keyword"
+msgid "スカート"
+msgstr "短裙"
+
+#: app/lib/server-error-messages.ts
+msgctxt "server-error"
+msgid "メールアドレスの形式が正しくありません"
+msgstr "电子邮箱格式错误"
+
 #: app/components/line-logged-in-with-url-button.tsx
 msgid "LINEログインのURLが取得できませんでした。"
 msgstr "无法获取 LINE 登录 URL。"
@@ -18611,6 +19873,11 @@ msgstr "取消应援后退还"
 #: app/routes/($lang).generation._index/components/config-view/generation-config-transparent-background.tsx
 msgid "オン: 背景が透明な PNG で保存します"
 msgstr "开启：保存为背景透明的 PNG 图片"
+
+#: app/lib/prompt-keyword-labels.ts
+msgctxt "prompt-keyword"
+msgid "料理"
+msgstr "烹饪"
 
 #: app/routes/($lang)._main.new.settings._index/components/new-user-settings-form.tsx
 msgid "ばっちり！"
@@ -18708,6 +19975,11 @@ msgstr "已开始创作"
 msgid "広告掲載"
 msgstr "广告投放"
 
+#: app/lib/prompt-keyword-labels.ts
+msgctxt "prompt-keyword"
+msgid "お題"
+msgstr "今日主题"
+
 #: app/routes/($lang)._main._index/components/home-works-users-recommended-section.tsx
 msgctxt "All recommended"
 msgid "もっと見る"
@@ -18800,6 +20072,11 @@ msgstr "打开后，生成界面将载入相同的生成设置（模型、提示
 #: app/routes/($lang).generation._index/components/config-view/generation-config-noise.tsx
 msgid "SDXL 系のモデル（Illustrious・NoobAI など）で使えます"
 msgstr "可用于 SDXL 系列模型（如 Illustrious、NoobAI 等）"
+
+#: app/lib/server-error-messages.ts
+msgctxt "server-error"
+msgid "ユーザ情報の作成に失敗しました。"
+msgstr "用户资料创建失败。"
 
 #: app/routes/($lang)._main.guideline/components/guideline-article.tsx
 msgid "年齢制限違反"
@@ -18900,6 +20177,11 @@ msgstr "设为背景（拖放到人偶上则成为该角色）"
 msgid "プライバシーポリシー"
 msgstr "隐私政策"
 
+#: app/lib/server-error-messages.ts
+msgctxt "server-error"
+msgid "短期間に沢山報告しています"
+msgstr "您在短时间内提交了大量举报"
+
 #: app/routes/($lang)._main.pictor-chan._index/components/pictor-chan-profile.tsx
 msgid "Discordで話す"
 msgstr "在 Discord 上聊天"
@@ -18917,9 +20199,19 @@ msgstr "常见问题 | 使用指南"
 msgid "ファイルの確認中に入力できます。あとから編集もできます"
 msgstr "可以在确认文件时输入。之后也可以进行编辑。"
 
+#: app/lib/server-error-messages.ts
+msgctxt "server-error"
+msgid "R18 のプロフィールの更新に失敗しました。"
+msgstr "R18 个人资料更新失败。"
+
 #: app/routes/($lang)._main.themes._index/components/user-hosted-themes-section.tsx
 msgid "開催中のお題はまだありません。最初のお題を立ててみませんか？"
 msgstr "目前还没有举办中的主题。要不要试着创建第一个主题？"
+
+#: app/lib/prompt-keyword-labels.ts
+msgctxt "prompt-keyword"
+msgid "お祭り"
+msgstr "祭典"
 
 #: app/lib/requests-api.ts
 msgid "アイコン"
@@ -18964,6 +20256,11 @@ msgstr "用户ID修改失败"
 #: app/components/pictor-run/pictor-run-chat.tsx
 msgid "ログインが必要です。"
 msgstr "请登录。"
+
+#: app/lib/server-error-messages.ts
+msgctxt "server-error"
+msgid "Android アプリ（Google Play）で加入中のプランがあるため、App Store のプランを反映できませんでした。Google Play ストアの［定期購入］でプランを解約してから、アプリで［購入を復元］してください。"
+msgstr "由于您在 Android 应用（Google Play）有正在订阅的方案，无法同步 App Store 的方案。请先在 Google Play 商店的“订阅”中取消方案，然后在应用内点击“恢复购买”。"
 
 #: app/routes/($lang)._main._index/components/home-notification-row.tsx
 msgid "あなたのコメント"
@@ -19234,6 +20531,11 @@ msgctxt "meta"
 msgid "ブックマーク"
 msgstr "书签"
 
+#: app/lib/server-error-messages.ts
+msgctxt "server-error"
+msgid "フリーコインが足りません（設定でプレミアムコインを生成に使わないようにしています）。"
+msgstr "免费金币不足（设置中已禁用将高级金币用于生成）。"
+
 #: app/routes/($lang).generation._index/components/config-view/generation-lora-switch-dialog.tsx
 msgid "このモデルでは LoRA を使えません"
 msgstr "该模型无法使用 LoRA"
@@ -19241,6 +20543,11 @@ msgstr "该模型无法使用 LoRA"
 #: app/routes/($lang)._main.plus._index/components/plus-form.tsx
 msgid "プラン変更の確認"
 msgstr "确认更改方案"
+
+#: app/lib/server-error-messages.ts
+msgctxt "server-error"
+msgid "先頭がビックリマークのタグは編集、削除できません"
+msgstr "以感叹号开头的标签无法编辑或删除"
 
 #: app/components/book-reader/book-reader.tsx
 msgid "文字の大きさ"
@@ -19268,6 +20575,11 @@ msgstr "查看主题页面"
 msgid "日本円（JPY・税込）です。このページのドルの金額は、1 米ドル＝約 ¥{yenPerUsd} での目安です。カード会社が自社のレートで換算し、海外事務手数料がかかることもあるため、明細の金額は少し違うことがあります。"
 msgstr "日元（JPY，含税）。本页显示的美元金额是以1美元≈¥{yenPerUsd}计算的估算值。由于发卡机构会使用自己的汇率进行换算，且可能会收取境外交易手续费，因此账单上的实际金额可能会略有不同。"
 
+#: app/lib/server-error-messages.ts
+msgctxt "server-error"
+msgid "この表情を編集する権限がありません"
+msgstr "您无权编辑此表情"
+
 #: app/routes/($lang)._main.posts.$post._index/components/add-sticker-dialog.tsx
 msgid "画像を選んで、使う範囲を決めるだけで追加できます"
 msgstr "只需选择图片并决定使用范围即可添加"
@@ -19276,6 +20588,11 @@ msgstr "只需选择图片并决定使用范围即可添加"
 #: app/routes/($lang).generation._index/components/submission-view/generation-coin-shortage-dialog.tsx
 msgid "1日{0}枚まで"
 msgstr "每天最多 {0} 张"
+
+#: app/lib/prompt-keyword-labels.ts
+msgctxt "prompt-keyword"
+msgid "人物を取り除く"
+msgstr "移除人物"
 
 #: app/routes/($lang)._main.models.$model/components/ai-model-works-toolbar.tsx
 msgid "その他の表示設定"
@@ -19316,6 +20633,11 @@ msgstr "作品数"
 #: app/routes/($lang).generation._index/components/generation-task-sheet-view.tsx
 msgid "クリップボードにコピーされました"
 msgstr "已复制到剪贴板"
+
+#: app/lib/server-error-messages.ts
+msgctxt "server-error"
+msgid "いまはモデルを追加できません"
+msgstr "当前无法添加模型"
 
 #: app/routes/($lang).generation._index/components/generation-cutout-compare.tsx
 msgid "透過後"
@@ -19386,9 +20708,19 @@ msgctxt "gacha-prize"
 msgid "時計仕掛けの金環"
 msgstr "发条金环"
 
+#: app/lib/server-error-messages.ts
+msgctxt "server-error"
+msgid "違反が見つかりません"
+msgstr "未发现违规"
+
 #: app/routes/($lang)._main.invite/components/invite-link-panel.tsx
 msgid "コピーできませんでした。リンクを長押しして選択してください。"
 msgstr "复制失败。请手动选择链接。"
+
+#: app/lib/server-error-messages.ts
+msgctxt "server-error"
+msgid "他人のプライベートフォルダ数は取得することができません"
+msgstr "无法获取他人私人文件夹的数量"
 
 #: app/routes/($lang)._main.rankings.$year.$month._index/route.tsx
 msgctxt "Ranking period"
@@ -19643,6 +20975,11 @@ msgstr "提示词以及所使用的模型或 LoRA 名称，也会被打开 URL �
 msgid "ブックマークが少ない順"
 msgstr "按书签数从少到多"
 
+#: app/lib/prompt-keyword-labels.ts
+msgctxt "prompt-keyword"
+msgid "秋"
+msgstr "秋天"
+
 #: app/routes/($lang).generation._index/components/generation-side-tabs-view/generation-coin-history-tab.tsx
 msgid "フリーコイン減少"
 msgstr "免费金币减少"
@@ -19695,6 +21032,11 @@ msgstr "Aipictors的标准Logo。适合横向排版。"
 msgid "設定でアカウントを守ろう"
 msgstr "在设置中保护你的账号"
 
+#: app/lib/prompt-keyword-labels.ts
+msgctxt "prompt-keyword"
+msgid "双子"
+msgstr "双子"
+
 #: app/routes/($lang).generation._index/utils/find-generation-submit-block.ts
 msgid "スタンダード以上なら、待たずに続けて生成できます（優先生成つき）。今の生成が終わるのを待てば、無料のままでも次を作れます。"
 msgstr "如果达到 Standard 或以上方案，则无需等待即可连续生成（带优先生成特权）。如果等待当前生成完成，即使免费也可以继续生成下一张。"
@@ -19735,6 +21077,11 @@ msgstr "每日免费金币在日本时间午夜失效，不会累积到次日。
 #: app/routes/($lang)._main.users.$user.events/route.tsx
 msgid "このユーザーはまだ公開イベントを開催していません。"
 msgstr "该用户尚未举办过公开活动。"
+
+#: app/lib/server-error-messages.ts
+msgctxt "server-error"
+msgid "お題の提案とユーザー主催のお題の作成の停止を解除しました。"
+msgstr "已解除对主题建议和创建用户主题的限制。"
 
 #. placeholder {0}: deleteTargets.length
 #: app/routes/($lang).my._index/components/works-list.tsx
@@ -19808,6 +21155,11 @@ msgstr "保存"
 msgid "参加タグ"
 msgstr "参与标签"
 
+#: app/lib/prompt-keyword-labels.ts
+msgctxt "prompt-keyword"
+msgid "空"
+msgstr "天空"
+
 #: app/routes/($lang)._main.new.image/components/post-form-item-advertising.tsx
 msgid "トップの「おすすめ作品」での見え方（プレビュー）"
 msgstr "在首页“推荐作品”中的预览"
@@ -19860,6 +21212,11 @@ msgstr "金币与支持"
 #: app/routes/($lang).settings/components/settings-login-prompt.tsx
 msgid "ログインして Discord と連携すると、サーバーの名前の横にレベルや実績のバッジが表示されます。"
 msgstr "登录并绑定 Discord 后，服务器中的名字旁边会显示等级和成就徽章。"
+
+#: app/lib/server-error-messages.ts
+msgctxt "server-error"
+msgid "対象コメントは審査待ちではありません。"
+msgstr "该评论不在审核中。"
 
 #: app/routes/($lang).events.aipictors-4th-anniversary/anniversary-4th-labels.ts
 msgctxt "4th anniversary stats"
@@ -20125,6 +21482,21 @@ msgstr "自动会显示你已获得的最高等级徽章"
 msgid "作品を探す"
 msgstr "查找作品"
 
+#: app/lib/server-error-messages.ts
+msgctxt "server-error"
+msgid "お試し生成が終了しました、画面更新して再度実行し本人確認（Google または LINE）を完了してください。"
+msgstr "试用生成已结束，请刷新页面后重新执行，并完成身份验证（Google 或 LINE）。"
+
+#: app/lib/prompt-keyword-labels.ts
+msgctxt "prompt-keyword"
+msgid "【東方】博麗霊夢"
+msgstr "【东方】博丽灵梦"
+
+#: app/lib/server-error-messages.ts
+msgctxt "server-error"
+msgid "生成のキャンセルに失敗しました。"
+msgstr "生成取消失败。"
+
 #: app/routes/($lang).generation_.studio/components/studio-page.tsx
 msgid "今のシーンは置き換わります（「元に戻す」で戻せます）"
 msgstr "当前的场景将被替换（可以通过“撤销”恢复）"
@@ -20153,6 +21525,11 @@ msgstr "扭蛋爱好者"
 msgid "本"
 msgstr "书籍"
 
+#: app/lib/prompt-keyword-labels.ts
+msgctxt "prompt-keyword"
+msgid "教室"
+msgstr "教室"
+
 #: app/routes/($lang).generation._index/components/generation-perk-from-url.tsx
 msgid "プランが使えるようになりました"
 msgstr "套餐已可使用"
@@ -20174,6 +21551,11 @@ msgstr "将可以使用日语输入提示词"
 msgid "修正する"
 msgstr "修改"
 
+#: app/lib/server-error-messages.ts
+msgctxt "server-error"
+msgid "アクセスが集中しています。少し待ってからもう一度お試しください。"
+msgstr "访问人数过多。请稍候再试。"
+
 #: app/routes/($lang)._main.tags._index/route.tsx
 msgctxt "meta"
 msgid "AIイラストを人気のタグ・いま増えているタグから探せます。{sample}など、タグごとにAIイラスト・AI画像の一覧を見られます。"
@@ -20182,6 +21564,11 @@ msgstr "可通过热门标签、上升趋势标签查找 AI 插画。可以按�
 #: app/routes/($lang)._main.new.image/components/post-form-auto-mosaic-bar.tsx
 msgid "モザイクが必要そうな所が見つかりました。押すとかかり、下のプレビューで確かめて鉛筆ボタンから直せます（範囲の追加・削除、種類、濃さ）。"
 msgstr "发现了可能需要打马赛克的区域。点击即可应用，然后查看预览并用铅笔按钮调整。"
+
+#: app/lib/server-error-messages.ts
+msgctxt "server-error"
+msgid "ランキング形式を選択してください"
+msgstr "请选择排行榜形式"
 
 #: app/routes/($lang)._main._index/components/home-guest-hero.tsx
 msgid "20万+"
@@ -20262,6 +21649,11 @@ msgstr "已选择“{modelName}”"
 #: app/routes/($lang).generation_.studio/components/studio-asset-panel.tsx
 msgid "オブジェクト"
 msgstr "物体"
+
+#: app/lib/prompt-keyword-labels.ts
+msgctxt "prompt-keyword"
+msgid "銃をもつ"
+msgstr "持枪"
 
 #: app/routes/($lang)._main.models.u.$id/route.tsx
 msgctxt "meta"
@@ -20352,6 +21744,11 @@ msgstr "Aipictors 由这 {0} 位朋友支持着。一直以来非常感谢！"
 #: app/routes/($lang).settings.profile/components/setting-profile-form.tsx
 msgid "R18 用の英語プロフィール"
 msgstr "R18 英文个人资料"
+
+#: app/lib/server-error-messages.ts
+msgctxt "server-error"
+msgid "アニメーションのアイコン・ヘッダーは Aipictors+（有料プラン）の特典です。静止画を選ぶか、プランに加入してからお試しください。"
+msgstr "动画头像/头部封面是 Aipictors+（付费方案）特权。请选择静态图片，或订阅方案后再试。"
 
 #: app/routes/($lang).generation._index/components/config-view/generation-model-section.tsx
 msgid "アニメ風"
@@ -20502,6 +21899,11 @@ msgstr "回到第一张"
 msgid "音も入ります"
 msgstr "也会有声音"
 
+#: app/lib/prompt-keyword-labels.ts
+msgctxt "prompt-keyword"
+msgid "うちの子"
+msgstr "原创角色"
+
 #: app/routes/($lang)._main.pictor-chan._index/components/pictor-chan-game-section.tsx
 msgid "ぴくたーちゃんランのページを見る"
 msgstr "了解 Pictor-chan 跑酷"
@@ -20538,6 +21940,11 @@ msgstr "汇集动漫风、插画风的 AI 作品。从本周热门作品和标�
 #: app/routes/($lang).my._index/components/reported-list-container.tsx
 msgid "対応済み"
 msgstr "已处理"
+
+#: app/lib/server-error-messages.ts
+msgctxt "server-error"
+msgid "プランの反映に失敗しました"
+msgstr "方案同步失败"
 
 #: app/routes/($lang).generation._index/components/submission-view/generation-notice.tsx
 msgid "おかしな動きや、以前と違うところがあれば教えてください。確認して直します。"
@@ -20661,6 +22068,11 @@ msgstr "苍冰结晶阵"
 msgid "動画生成"
 msgstr "视频生成"
 
+#: app/lib/server-error-messages.ts
+msgctxt "server-error"
+msgid "デフォルトスタンプはマイスタンプに追加できません。"
+msgstr "默认贴纸无法添加到我的贴纸中。"
+
 #: app/components/home-international-hero.tsx
 msgid "クレジットカードは不要です。プランは月 480 円（{price}）から、最初の月は半額です。"
 msgstr "无需信用卡。方案低至每月 480 日元（{price}），首月半价。"
@@ -20723,6 +22135,11 @@ msgstr "需绑定银行卡（今天不扣费）・{days} 天后以 ¥{price}/月
 msgid "この画像を差し替える"
 msgstr "替换此图片"
 
+#: app/lib/prompt-keyword-labels.ts
+msgctxt "prompt-keyword"
+msgid "手の崩れ予防"
+msgstr "防止手部崩坏"
+
 #: app/routes/($lang)._main.stickers._index/route.tsx
 msgid "1. 気に入ったスタンプを選ぶ"
 msgstr "1. 选择喜欢的贴纸"
@@ -20754,6 +22171,11 @@ msgstr "请输入正文"
 #: app/routes/($lang).generation._index/components/generation-info-only-card.tsx
 msgid "長く保存"
 msgstr "长期保存"
+
+#: app/lib/server-error-messages.ts
+msgctxt "server-error"
+msgid "AI判定対象の画像が見つかりませんでした"
+msgstr "未找到 AI 评分目标图片"
 
 #: app/routes/($lang).events.aipictors-4th-anniversary/anniversary-4th-labels.ts
 msgctxt "4th anniversary stats"
@@ -21287,6 +22709,11 @@ msgstr "关于 {0}"
 msgid "コイン履歴"
 msgstr "金币记录"
 
+#: app/lib/prompt-keyword-labels.ts
+msgctxt "prompt-keyword"
+msgid "白髪"
+msgstr "白发"
+
 #: app/routes/($lang)._main.posts.$post._index/utils/work-meta-description.ts
 msgctxt "meta"
 msgid "「{title}」はAipictorsに投稿された{style}です。"
@@ -21712,6 +23139,11 @@ msgstr "最新"
 msgid "今日"
 msgstr "今天"
 
+#: app/lib/prompt-keyword-labels.ts
+msgctxt "prompt-keyword"
+msgid "アオリ"
+msgstr "仰视"
+
 #: app/routes/($lang)._main.presskit._index/route.tsx
 msgid "・不適切な用途での使用はお控えください"
 msgstr "• 请勿用于不当用途"
@@ -21721,6 +23153,11 @@ msgstr "• 请勿用于不当用途"
 #: app/routes/($lang).settings.account.login/components/account-login-form.tsx
 msgid "ユーザID"
 msgstr "用户ID"
+
+#: app/lib/server-error-messages.ts
+msgctxt "server-error"
+msgid "作品が見つかりません"
+msgstr "未找到作品"
 
 #: app/routes/($lang).generation._index/components/submission-view/generation-notice.tsx
 msgid "生成機能のメンテナンス中です。終わるまで生成できません。終わりしだい再開します。"
@@ -21742,6 +23179,11 @@ msgstr "niji journey"
 msgctxt "Total members"
 msgid "登録した人（累計）"
 msgstr "注册人数（累计）"
+
+#: app/lib/prompt-keyword-labels.ts
+msgctxt "prompt-keyword"
+msgid "オレンジ目"
+msgstr "橙眼"
 
 #: app/routes/($lang).my._index/components/works-list-container.tsx
 msgid "混み合っている可能性があります。少し待ってからお試しください。"
@@ -21891,6 +23333,11 @@ msgstr "添加者"
 msgid "StableDiffusionなど"
 msgstr "包括 StableDiffusion"
 
+#: app/lib/prompt-keyword-labels.ts
+msgctxt "prompt-keyword"
+msgid "女神"
+msgstr "女神"
+
 #: app/routes/($lang)._main.help._index/components/help-sections.ts
 msgid "/plus の「ご利用中のプラン」にある「サブスクをキャンセルする」から解約できます。画面に「解約予約中」と解約予定日が出ていれば手続きは終わっています。次の更新日までは特典を使え、そのあとは請求されません。アプリで購入したプランは、App Store / Google Play の定期購入の画面から解約してください。退会すると、ウェブで入ったプランは同時に解約されます。"
 msgstr "在 /plus 的当前方案下点击“取消订阅”。如果页面显示已预约取消并附有结束日期，就表示操作完成了。你的权益会保留到下次续订日，之后不会再扣费。在应用中购买的方案必须在 App Store 或 Google Play 中取消。删除账号也会同时取消在网页上购买的方案。"
@@ -21930,6 +23377,11 @@ msgstr "举报此主题"
 #: app/routes/($lang)._main.pictor-chan.run._index/route.tsx
 msgid "Aipictors のマスコット「ぴくたーちゃん」が走る、無料の 3D ランゲーム。ブラウザですぐ遊べます。"
 msgstr "由 Aipictors 吉祥物 Pictor-chan 主演的免费 3D 跑酷游戏，在浏览器中即可立即游玩。"
+
+#: app/lib/server-error-messages.ts
+msgctxt "server-error"
+msgid "対象年齢種別を1つ以上選択してください"
+msgstr "请至少选择一种年龄分级"
 
 #: app/routes/($lang).generation._index/components/config-view/generation-config-i2i.tsx
 msgid "任意の画像から、画像生成することができます ※機能紹介動画"
@@ -22071,6 +23523,11 @@ msgstr "*标题"
 msgid "見つかりませんでした。言葉を短くするか、下の「困ったときは」から聞いてください。"
 msgstr "没有找到结果。试试减少关键词，或通过下方的“需要帮助？”联系我们。"
 
+#: app/lib/server-error-messages.ts
+msgctxt "server-error"
+msgid "引く回数が正しくありません"
+msgstr "抽奖次数无效"
+
 #: app/routes/($lang).generation._index/components/scene-3d/scene-3d-light-panel.tsx
 msgid "光源を足すと、見た目に陰影と影が出て、生成に照明の言葉が足されます（最大4つ）"
 msgstr "添加光源可以产生阴影和高光效果，并为生成添加照明相关的提示词（最多4个）"
@@ -22127,6 +23584,11 @@ msgctxt "gacha-prize"
 msgid "回路を走る水色と桃色の光"
 msgstr "电路中游走的水蓝色与粉红色光芒"
 
+#: app/lib/prompt-keyword-labels.ts
+msgctxt "prompt-keyword"
+msgid "プール"
+msgstr "游泳池"
+
 #: app/routes/($lang)._main.support.chat/components/support-desk.tsx
 #: app/routes/($lang).settings.push-notification/components/setting-fcm-form.tsx
 msgid "確認しています…"
@@ -22161,6 +23623,11 @@ msgstr "你当前使用的是“{currentPassName}”。"
 #: app/lib/user-models/constants.ts
 msgid "権利侵害・無断転載"
 msgstr "侵权、未经授权转载"
+
+#: app/lib/server-error-messages.ts
+msgctxt "server-error"
+msgid "過去の日時は指定できません"
+msgstr "无法指定过去的时间"
 
 #: app/routes/($lang)._main.new.image/components/post-form-item-video.tsx
 msgid "動画のサイズは{maxSizeLabel}以下にしてください"
@@ -22242,6 +23709,11 @@ msgstr "低画质（速度快）"
 #: app/components/user-models/user-model-limit-card.tsx
 msgid "1か月に登録できる容量：無料 {freeLimit}GB・ライト {liteLimit}GB・スタンダード {standardLimit}GB・プレミアム {premiumLimit}GB"
 msgstr "每月可注册的容量：免费 {freeLimit}GB、Lite {liteLimit}GB、Standard {standardLimit}GB、Premium {premiumLimit}GB"
+
+#: app/lib/prompt-keyword-labels.ts
+msgctxt "prompt-keyword"
+msgid "ベッド"
+msgstr "床"
 
 #. placeholder {0}: responses.length
 #: app/routes/($lang).my.comments/components/my-comment-history.tsx
@@ -22421,6 +23893,11 @@ msgstr "可同时生成的数量"
 msgid "削除できませんでした"
 msgstr "删除失败"
 
+#: app/lib/prompt-keyword-labels.ts
+msgctxt "prompt-keyword"
+msgid "異世界"
+msgstr "异世界"
+
 #: app/routes/($lang)._main.posts.$post._index/components/work-action-bookmark.tsx
 msgid "ブックマークから削除しました。"
 msgstr "已从书签中移除。"
@@ -22489,9 +23966,19 @@ msgstr "2.5D 与半写实 AI 插画"
 msgid "はじめて投稿した人の作品です。いいねで応援しよう"
 msgstr "新创作者的首次发布。点个赞为他们加油吧"
 
+#: app/lib/prompt-keyword-labels.ts
+msgctxt "prompt-keyword"
+msgid "誕生日"
+msgstr "生日"
+
 #: app/routes/($lang).requests.$request/route.tsx
 msgid "修正をお願いしました"
 msgstr "已请求修改"
+
+#: app/lib/prompt-keyword-labels.ts
+msgctxt "prompt-keyword"
+msgid "カフェ"
+msgstr "咖啡厅"
 
 #: app/routes/($lang).generation._index/components/config-view/generation-lora-switch-dialog.tsx
 msgid "LoRA をつけたまま切り替える"
@@ -22594,6 +24081,11 @@ msgstr "打开相机控制"
 #: app/routes/($lang).settings.points/components/purchase-premium-coins-dialog.tsx
 msgid "いまの保有"
 msgstr "当前持有"
+
+#: app/lib/server-error-messages.ts
+msgctxt "server-error"
+msgid "宣伝枠の購入を確認しています。しばらくしても出ないときはお問い合わせください"
+msgstr "正在确认推广位购买情况。若一段时间后仍未显示，请联系我们"
 
 #: app/routes/($lang)._main._index/route.tsx
 #: app/routes/($lang).r._index/route.tsx
@@ -22737,6 +24229,11 @@ msgstr "默认贴纸"
 msgid "回転"
 msgstr "旋转"
 
+#: app/lib/server-error-messages.ts
+msgctxt "server-error"
+msgid "有料プランの解約に失敗したため、退会できませんでした。時間をおいてもう一度お試しください。"
+msgstr "由于付费方案取消失败，无法注销账号。请稍候再试。"
+
 #: app/routes/($lang)._main.generation.about/components/generation-about-plan-section.tsx
 msgid "もっと生成するならプランがおすすめ"
 msgstr "订阅方案，生成更多"
@@ -22749,6 +24246,11 @@ msgstr "查看金币余额"
 msgctxt "Favorite tags"
 msgid "お気に入りタグの管理"
 msgstr "管理收藏标签"
+
+#: app/lib/server-error-messages.ts
+msgctxt "server-error"
+msgid "提案が見つかりません"
+msgstr "未找到建议"
 
 #: app/routes/($lang).generation_.studio/utils/studio-catalog.ts
 msgid "一人掛けソファ"
@@ -22796,11 +24298,21 @@ msgctxt "Most Comments"
 msgid "コメント数"
 msgstr "评论数"
 
+#: app/lib/server-error-messages.ts
+msgctxt "server-error"
+msgid "この枠の購入を確認しています。しばらくしても使えないときはお問い合わせください"
+msgstr "正在确认该槽位的购买信息。如果一段时间后仍无法使用，请联系我们。"
+
 #: app/routes/($lang)._main._index/components/home-feed-tab-content.tsx
 #: app/routes/($lang)._main._index/components/home-new-users-works-section.tsx
 #: app/routes/($lang).r._index/route.tsx
 msgid "新規クリエイターの初投稿作品"
 msgstr "新创作者的首个作品"
+
+#: app/lib/server-error-messages.ts
+msgctxt "server-error"
+msgid "画像生成のモデルのレーティングは0~1の整数で指定してください"
+msgstr "请将图像生成模型的评分指定为0至1之间的整数"
 
 #: app/components/genre-works/genre-works-config.ts
 msgid "このページは誰が見られますか？"
@@ -22981,6 +24493,11 @@ msgstr "更精细但耗时稍长"
 msgid "AI評価をリクエスト"
 msgstr "请求 AI 评分"
 
+#: app/lib/prompt-keyword-labels.ts
+msgctxt "prompt-keyword"
+msgid "バルコニー"
+msgstr "阳台"
+
 #: app/components/pictor-run/pictor-run-overlay.tsx
 msgid "表示を隠す"
 msgstr "隐藏界面"
@@ -23018,6 +24535,11 @@ msgstr "发送此贴纸"
 #: app/components/page/login-page.tsx
 msgid "ログインしたら、続きをご案内しますね！"
 msgstr "登录后我会继续为你带路！"
+
+#: app/lib/prompt-keyword-labels.ts
+msgctxt "prompt-keyword"
+msgid "目"
+msgstr "眼睛"
 
 #: app/utils/leave-survey.ts
 msgid "不具合・エラーで使えなかった"
@@ -23058,6 +24580,11 @@ msgstr "在个人资料中隐藏成就期间，评论中也不会显示"
 #: app/components/plan-upsell/member-limit-upsell.tsx
 msgid "{nextName}プランに変更します"
 msgstr "切换到 {nextName}"
+
+#: app/lib/server-error-messages.ts
+msgctxt "server-error"
+msgid "ユーザのフォローに失敗しました。"
+msgstr "关注用户失败。"
 
 #: app/routes/($lang).events.aipictors-4th-anniversary/route.tsx
 msgid " 作品"
@@ -23173,6 +24700,16 @@ msgstr "工具"
 #: app/utils/leave-survey.ts
 msgid "生成した絵の品質が合わなかった"
 msgstr "生成的图片质量未达到预期"
+
+#: app/lib/server-error-messages.ts
+msgctxt "server-error"
+msgid "他人のプライベートフォルダは取得することができません"
+msgstr "无法获取他人的私人文件夹"
+
+#: app/lib/prompt-keyword-labels.ts
+msgctxt "prompt-keyword"
+msgid "プールサイド"
+msgstr "池畔"
 
 #: app/config.ts
 msgctxt "meta"
@@ -23374,6 +24911,11 @@ msgstr "删除后将不再显示在列表中，也无法用于生成。注册数
 msgid "このモデルはまだ生成に使えません"
 msgstr "此模型目前还不能用于生成"
 
+#: app/lib/server-error-messages.ts
+msgctxt "server-error"
+msgid "ステップ数が上限を超えています、1以上30以下の値を入力してください。"
+msgstr "步数超过上限，请输入1到30之间的值。"
+
 #. placeholder {0}: model.displayName
 #: app/routes/($lang)._main.models.$model/components/ai-model-related.tsx
 msgid "{0}で生成した作品の例"
@@ -23494,6 +25036,16 @@ msgstr "要解除绑定吗？"
 msgid "まだ応援コインの受け取り履歴はありません。"
 msgstr "暂无应援金币接收记录。"
 
+#: app/lib/server-error-messages.ts
+msgctxt "server-error"
+msgid "ウェブ版（クレジットカード等）で加入中のプランがあるため、App Store のプランを反映できませんでした。ウェブ版の［Aipictors+］ページでプランを解約してから、アプリで［購入を復元］してください。"
+msgstr "由于网页版（信用卡等）已有正在生效的方案，因此无法反映 App Store 的方案。请先在网页版的［Aipictors+］页面解约方案，然后在应用内点击［恢复购买］。"
+
+#: app/lib/server-error-messages.ts
+msgctxt "server-error"
+msgid "規約違反（複数アカウントでの生成、無修正画像の生成、児童ポルノの生成）が検出されたため生成停止しております。"
+msgstr "由于检测到违规行为（多账号生成、生成未修正图片、生成儿童色情内容），生成功能已停止。"
+
 #: app/utils/leave-survey.ts
 msgid "無断転載・なりすまし"
 msgstr "未经授权转载、冒充"
@@ -23527,6 +25079,11 @@ msgstr "通过标签寻找AI图片"
 msgid "モザイクが必要な部分が写っていたため、年齢種別を「R-18」にして投稿しました。"
 msgstr "检测到需要打码的部分，因此已将年龄分级设为 R-18 发布。 "
 
+#: app/lib/prompt-keyword-labels.ts
+msgctxt "prompt-keyword"
+msgid "翼"
+msgstr "翅膀"
+
 #: app/routes/($lang).generation._index/components/submission-view/generation-notice.tsx
 msgid "生成の仕組みを新しくしました。以前と仕上がりが違ったり、うまく動かなかったりする場合があります。"
 msgstr "我们更新了生成机制。生成结果可能与以前不同，或出现无法正常运行的情况。"
@@ -23534,6 +25091,11 @@ msgstr "我们更新了生成机制。生成结果可能与以前不同，或出
 #: app/components/gacha/gacha-performance.tsx
 msgid "画像を準備中…"
 msgstr "图片准备中…"
+
+#: app/lib/server-error-messages.ts
+msgctxt "server-error"
+msgid "この購入は別のアカウントに紐付いています"
+msgstr "此购买信息已关联至其他账号"
 
 #: app/routes/($lang)._main.help._index/components/help-sections.ts
 msgid "応援・収益"
@@ -23694,6 +25256,11 @@ msgctxt "Creators you might like"
 msgid "おすすめのクリエイター"
 msgstr "你可能喜欢的创作者"
 
+#: app/lib/prompt-keyword-labels.ts
+msgctxt "prompt-keyword"
+msgid "紫髪"
+msgstr "紫发"
+
 #: app/routes/($lang)._main.models.$model/components/ai-model-works-layout.tsx
 msgid "条件をリセット"
 msgstr "重置筛选"
@@ -23750,6 +25317,11 @@ msgstr "可以查看发布和编辑的历史记录"
 #: app/routes/($lang).requests.$request/route.tsx
 msgid "取引が完了しました"
 msgstr "交易已完成"
+
+#: app/lib/prompt-keyword-labels.ts
+msgctxt "prompt-keyword"
+msgid "雪"
+msgstr "雪"
 
 #: app/routes/($lang).requests.manage/route.tsx
 msgid "進行中"
@@ -23808,6 +25380,11 @@ msgstr "全选本页"
 msgctxt "Replies"
 msgid "コメント"
 msgstr "回复"
+
+#: app/lib/server-error-messages.ts
+msgctxt "server-error"
+msgid "公開状態のスタンプが見つかりませんでした。"
+msgstr "未找到公开状态的贴纸。"
 
 #: app/routes/($lang)._main.help._index/components/help-sections.ts
 msgid "もっと楽しむ"
@@ -23995,6 +25572,11 @@ msgctxt "gacha-prize"
 msgid "銀の三日月"
 msgstr "银色新月"
 
+#: app/lib/server-error-messages.ts
+msgctxt "server-error"
+msgid "フォルダのウォッチの解除に失敗しました。"
+msgstr "取消关注文件夹失败。"
+
 #: app/routes/($lang).generation._index/components/config-view/generation-config-scale.tsx
 msgid "CFG を下げる"
 msgstr "调低 CFG"
@@ -24150,6 +25732,11 @@ msgstr "还没有记录。来争当第一名吧！"
 msgid "あと{hours}時間{minutes}分（月曜0時）で枠が戻ります"
 msgstr "还有{hours}小时{minutes}分（周一0点）即可恢复额度"
 
+#: app/lib/server-error-messages.ts
+msgctxt "server-error"
+msgid "フォルダの作品の削除に失敗しました。"
+msgstr "从文件夹中删除作品失败。"
+
 #: app/routes/($lang).generation_.studio/components/studio-layer-detail.tsx
 msgid "この素材は見つかりませんでした"
 msgstr "未找到该素材"
@@ -24178,9 +25765,19 @@ msgstr "免费金币，7 天有效"
 msgid "第3指"
 msgstr "第三指"
 
+#: app/lib/server-error-messages.ts
+msgctxt "server-error"
+msgid "キャラクターが見つかりません"
+msgstr "未找到角色"
+
 #: app/routes/($lang)._main.models.u.$id/components/user-model-detail.tsx
 msgid "削除されたか、URL が間違っている可能性があります"
 msgstr "可能已被删除，或 URL 有误"
+
+#: app/lib/prompt-keyword-labels.ts
+msgctxt "prompt-keyword"
+msgid "メカ娘"
+msgstr "机娘"
 
 #: app/routes/($lang).my/components/my-contents.tsx
 msgctxt "Notices"
@@ -24322,6 +25919,16 @@ msgstr "抽扭蛋"
 msgid "成人体型の人形のポーズです。生成するときは R18 の設定・利用規約に従ってください"
 msgstr "成人体型玩偶的姿势。生成时请遵守 R18 设置及使用条款。"
 
+#: app/lib/server-error-messages.ts
+msgctxt "server-error"
+msgid "権限がありません"
+msgstr "无权限"
+
+#: app/lib/prompt-keyword-labels.ts
+msgctxt "prompt-keyword"
+msgid "夏"
+msgstr "夏天"
+
 #: app/routes/($lang)._main._index/components/home-daily-theme-card.tsx
 msgid "参加してみよう"
 msgstr "去参加"
@@ -24378,6 +25985,11 @@ msgstr "与免费版对比的方案"
 #: app/routes/($lang)._main.guideline/components/guideline-article.tsx
 msgid "コミュニティガイドライン"
 msgstr "社区准则"
+
+#: app/lib/server-error-messages.ts
+msgctxt "server-error"
+msgid "この作品に対する権限がありません"
+msgstr "你没有访问此作品的权限"
 
 #: app/routes/($lang)._main.presskit._index/route.tsx
 msgid "正方形ロゴ（パターン2）"
@@ -24638,6 +26250,11 @@ msgstr "调查"
 msgid "参考画像（任意）"
 msgstr "参考图片（可选）"
 
+#: app/lib/server-error-messages.ts
+msgctxt "server-error"
+msgid "作品への推しは終了しました"
+msgstr "对该作品的应援已结束"
+
 #: app/routes/($lang)._main.admin.ai-models/route.tsx
 msgid "表示中"
 msgstr "显示中"
@@ -24645,6 +26262,11 @@ msgstr "显示中"
 #: app/components/user-models/user-model-metadata-fields.tsx
 msgid "どんな絵柄になるか、おすすめの使い方、学習元の権利についてなど"
 msgstr "会生成什么样的画风、推荐的使用方法、关于训练数据的版权等"
+
+#: app/lib/server-error-messages.ts
+msgctxt "server-error"
+msgid "コメント投稿が制限されています。"
+msgstr "评论功能受限。"
 
 #: app/routes/($lang).generation._index/components/generation-task-sheet-view-content.tsx
 #: app/routes/($lang).generation._index/components/generation-view/generation-canvas-actions.tsx
@@ -24670,6 +26292,11 @@ msgstr "{0}的提案"
 msgctxt "meta"
 msgid "動画投稿"
 msgstr "发布视频"
+
+#: app/lib/server-error-messages.ts
+msgctxt "server-error"
+msgid "Gemini Nano Banana / Gemini Nano Banana 2 はLite / Standard / Premiumプラン限定です。Liteプランは1日3回まで、Standard / Premiumプランは回数制限なしで利用できます。"
+msgstr "Gemini Nano Banana / Gemini Nano Banana 2 仅限 Lite / Standard / Premium 方案使用。Lite 方案用户每日可使用3次，Standard / Premium 方案用户无次数限制。"
 
 #: app/routes/($lang).settings.push-notification/components/setting-fcm-form.tsx
 msgid "ボタンを押してブラウザの確認で「許可」を選ぶと、すぐにテスト通知が届きます。"
@@ -24870,6 +26497,11 @@ msgstr "Lite"
 msgid "口座や本人確認の情報は、送金サービスの Stripe が管理します。Aipictors は口座番号を保存しません。"
 msgstr "你的银行和身份信息由支付服务 Stripe 保管。Aipictors 绝不会保存你的银行账号。"
 
+#: app/lib/prompt-keyword-labels.ts
+msgctxt "prompt-keyword"
+msgid "【東方】パチュリー・ノーレッジ"
+msgstr "【东方】帕秋莉·诺蕾姬"
+
 #: app/routes/($lang)._main.guideline/components/guideline-article.tsx
 msgid "他ユーザーの作品の無断転載"
 msgstr "未经许可转载其他用户的作品"
@@ -24877,6 +26509,11 @@ msgstr "未经许可转载其他用户的作品"
 #: app/routes/($lang).my.events/route.tsx
 msgid "終了する"
 msgstr "结束"
+
+#: app/lib/server-error-messages.ts
+msgctxt "server-error"
+msgid "スタンプIDが空です。"
+msgstr "贴纸ID为空。"
 
 #: app/config.ts
 msgctxt "meta"
@@ -24925,6 +26562,11 @@ msgstr "没有可用的贴纸"
 #: app/routes/($lang).generation._index/components/generation-seo-section.tsx
 msgid "このほか、みんながアップロードした LoRA・チェックポイントも使えます。"
 msgstr "此外，还可以使用大家上传的LoRA和检查点（Checkpoint）模型。"
+
+#: app/lib/prompt-keyword-labels.ts
+msgctxt "prompt-keyword"
+msgid "図書館"
+msgstr "图书馆"
 
 #: app/routes/($lang)._main.new.text/route.tsx
 msgid "破棄"
@@ -25021,9 +26663,19 @@ msgstr "画风"
 msgid "{importSource} から取り込み中です。完了すると生成に使えるようになります（大きなモデルは少し時間がかかります）"
 msgstr "正在从 {importSource} 导入。完成后即可用于生成（大型模型需要稍长时间）"
 
+#: app/lib/prompt-keyword-labels.ts
+msgctxt "prompt-keyword"
+msgid "ロボット"
+msgstr "机器人"
+
 #: app/routes/($lang).generation._index/components/prompt-view/generation-mobile-prompt-composer.tsx
 msgid "プロンプトを編集"
 msgstr "编辑提示词"
+
+#: app/lib/server-error-messages.ts
+msgctxt "server-error"
+msgid "ユーザのミュートに失敗しました。"
+msgstr "屏蔽用户失败。"
 
 #: app/routes/($lang)._main.help._index/components/help-sections.ts
 msgid "みんなのスタンプを保存して使える"
@@ -25184,6 +26836,11 @@ msgstr "无提示词"
 msgid "サイト運営を手伝って頂いております。"
 msgstr "协助网站运营。"
 
+#: app/lib/server-error-messages.ts
+msgctxt "server-error"
+msgid "この年齢区分の宣伝枠はコインで購入済みです。終わってから宣伝してください。"
+msgstr "该年龄段的推广位已使用金币购买。请在结束后再进行推广。"
+
 #: app/components/auto-translated-text.tsx
 msgid "原文を表示"
 msgstr "显示原文"
@@ -25227,6 +26884,11 @@ msgstr "请求中..."
 msgid "高度な画像フィルター"
 msgstr "高级图片滤镜"
 
+#: app/lib/server-error-messages.ts
+msgctxt "server-error"
+msgid "シリーズが見つかりませんでした。"
+msgstr "未找到系列。"
+
 #: app/routes/($lang)._main.invite/components/invite-guest-panel.tsx
 msgid "ログイン / 無料で登録"
 msgstr "登录 / 免费注册"
@@ -25268,6 +26930,11 @@ msgstr "女性"
 #: app/routes/($lang)._main._index/components/home-quick-preview-bar.tsx
 msgid "閉じる（新しいお知らせが来たらまた出ます）"
 msgstr "关闭"
+
+#: app/lib/server-error-messages.ts
+msgctxt "server-error"
+msgid "セッションの作成に失敗しました。"
+msgstr "创建会话失败。"
 
 #: app/routes/($lang)._main.themes.proposals._index/components/theme-proposal-report-dialog.tsx
 #: app/routes/($lang).events.$event._index/components/user-event-report-dialog.tsx
@@ -25327,6 +26994,11 @@ msgstr "关键词"
 msgid "金額"
 msgstr "金额"
 
+#: app/lib/server-error-messages.ts
+msgctxt "server-error"
+msgid "スタンプがマイスタンプ内に存在します。"
+msgstr "贴纸已存在于我的贴纸中。"
+
 #. placeholder {0}: props.inProgressNormalCount
 #: app/routes/($lang).generation._index/components/in-progress-generation-card.tsx
 msgid "優先生成：{0}人をスキップ中"
@@ -25339,6 +27011,11 @@ msgstr "强"
 #: app/routes/($lang)._main.help._index/components/help-sections.ts
 msgid "リクエストありがとう！描くね"
 msgstr "谢谢你的约稿！马上开画！"
+
+#: app/lib/prompt-keyword-labels.ts
+msgctxt "prompt-keyword"
+msgid "【東方】フランドール・スカーレット"
+msgstr "【东方】芙兰朵露·斯卡雷特"
 
 #: app/routes/($lang)._main.milestones/route.tsx
 msgid "Web版"
@@ -25505,6 +27182,16 @@ msgstr "超稀有"
 msgid "準備しています…"
 msgstr "准备中…"
 
+#: app/lib/server-error-messages.ts
+msgctxt "server-error"
+msgid "お題は2文字以上80文字以下で入力してください"
+msgstr "主题请输入2个以上、80个以下的字符"
+
+#: app/lib/server-error-messages.ts
+msgctxt "server-error"
+msgid "生成メモの削除に失敗しました。"
+msgstr "删除生成备注失败。"
+
 #: app/lib/achievements/achievement-ui.ts
 #: app/routes/($lang)._main.themes._index/components/theme-hero.tsx
 msgid "画像を生成する"
@@ -25639,6 +27326,11 @@ msgstr "AI 插画月度排行榜信息"
 #: app/lib/requests-api.ts
 msgid "納品と修正のお願いは取り消せません"
 msgstr "交付和修改请求无法撤回"
+
+#: app/lib/prompt-keyword-labels.ts
+msgctxt "prompt-keyword"
+msgid "濡れ髪"
+msgstr "湿发"
 
 #: app/components/creator-reward-badge.tsx
 msgid "手続き中"
@@ -25829,6 +27521,11 @@ msgstr "无法加载图片。请在网络状况较好时重试。"
 msgid "理由を教えてください"
 msgstr "请告诉我们理由"
 
+#: app/lib/server-error-messages.ts
+msgctxt "server-error"
+msgid "有料プランが自動で更新されます。一時停止の前に解約の予約をしてください（期間の終わりまでは使えます）。"
+msgstr "付费方案将自动续费。请在暂停前进行解约预约（在期间结束前仍可使用）。"
+
 #: app/routes/($lang).generation_.studio/components/studio-fidelity-chips.tsx
 msgid "ポーズの忠実さ"
 msgstr "姿势保真度"
@@ -25840,6 +27537,11 @@ msgstr "再抽 1 次即可兑换任意奖品（UUR 除外）！"
 #: app/routes/($lang).generation._index/components/scene-3d/scene-3d-editor.tsx
 msgid "人形を追加"
 msgstr "添加人偶"
+
+#: app/lib/server-error-messages.ts
+msgctxt "server-error"
+msgid "既に応答済みです"
+msgstr "已回复"
 
 #. placeholder {0}: free.dailyFreeCoins
 #. placeholder {1}: free.dailyImages
@@ -25911,6 +27613,16 @@ msgstr "只有第一个抽到的人才能拥有的边框。被抽中的边框将
 msgid "Aipictorsアプリは、AIイラスト・AIフォト・AI小説を投稿できるSNSアプリです。"
 msgstr "Aipictors 应用是一款可以发布 AI 插画、AI 照片和 AI 小说的社交应用。"
 
+#: app/lib/server-error-messages.ts
+msgctxt "server-error"
+msgid "既にいいね済みです。"
+msgstr "已点赞。"
+
+#: app/lib/prompt-keyword-labels.ts
+msgctxt "prompt-keyword"
+msgid "動物"
+msgstr "动物"
+
 #: app/routes/($lang).settings.sticker/components/my-stickers-list.tsx
 msgid "まだ追加したスタンプはありません"
 msgstr "暂未添加贴纸"
@@ -25926,6 +27638,11 @@ msgstr "封面图片已裁剪"
 #: app/routes/($lang)._main.posts.$post._index/components/comment-appeal-dialog.tsx
 msgid "コメント審査に異議申し立て"
 msgstr "对评论审核提出申诉"
+
+#: app/lib/server-error-messages.ts
+msgctxt "server-error"
+msgid "アカウントは一時停止中です。再開すると使えるようになります。"
+msgstr "账号处于暂停状态。恢复后即可使用。"
 
 #: app/components/gacha/gacha-prize-messages.ts
 msgctxt "gacha-prize"
@@ -25976,6 +27693,16 @@ msgstr "未知错误。"
 #: app/routes/($lang)._main.plus._index/components/plus-faq.tsx
 msgid "使わない月だけ止められますか？"
 msgstr "可以只暂停不用的月份吗？"
+
+#: app/lib/server-error-messages.ts
+msgctxt "server-error"
+msgid "スタンプの作成に失敗しました。"
+msgstr "创建贴纸失败。"
+
+#: app/lib/server-error-messages.ts
+msgctxt "server-error"
+msgid "権限のない操作です"
+msgstr "无效的操作权限"
 
 #: app/routes/($lang).generation_.studio/utils/studio-doll-shape.ts
 msgid "筋肉"
@@ -26138,6 +27865,11 @@ msgctxt "meta"
 msgid "有料リクエストのプランで作られ、依頼者が公開を許可した作品（透かし入り）"
 msgstr "通过付费约稿方案制作、经委托人许可展示的作品"
 
+#: app/lib/server-error-messages.ts
+msgctxt "server-error"
+msgid "提案IDが不正です"
+msgstr "提议ID无效"
+
 #: app/routes/($lang)._main.posts.$post._index/components/add-sticker-dialog.tsx
 msgid "PNG・JPG・WebP・アニメーション（GIF / APNG / WebP）"
 msgstr "PNG、JPG、WebP、动画（GIF / APNG / WebP）"
@@ -26202,6 +27934,11 @@ msgstr "环绕"
 msgid "説明・カバー・年齢制限"
 msgstr "说明、封面、年龄限制"
 
+#: app/lib/server-error-messages.ts
+msgctxt "server-error"
+msgid "フォルダの更新に失敗しました。"
+msgstr "更新文件夹失败。"
+
 #: app/routes/($lang).generation._index/components/photo-composite/photo-composite-dialog.tsx
 msgid "服・動作・持ち物"
 msgstr "服装、动作、持有物"
@@ -26226,6 +27963,11 @@ msgstr "去除 R18 马赛克"
 #: app/routes/($lang).generation._index/components/generation-user-model-from-url.tsx
 msgid "LoRA「{modelName}」を追加しました"
 msgstr "已添加 LoRA“{modelName}”"
+
+#: app/lib/server-error-messages.ts
+msgctxt "server-error"
+msgid "本文ファイルURLが空です"
+msgstr "正文文件URL为空"
 
 #: app/routes/($lang).settings.push-notification/route.tsx
 msgid "ブラウザでこのサイトの通知を許可しているか"
@@ -26259,6 +28001,11 @@ msgstr "活动专属页面在此"
 msgctxt "meta"
 msgid "R18 のタグ一覧"
 msgstr "R18 标签一览"
+
+#: app/lib/server-error-messages.ts
+msgctxt "server-error"
+msgid "この App Store の購入は別の Aipictors アカウントに紐付いているため、このアカウントには反映できません"
+msgstr "此 App Store 的购买信息已关联至其他 Aipictors 账号，无法反映到当前账号"
 
 #: app/routes/($lang)._main.help._index/components/help-sections.ts
 msgid "アイコン・ヘッダー・自己紹介はプロフィール設定から。公開するメールアドレスは任意で、ログイン用のメールとは別です。"
@@ -26430,6 +28177,11 @@ msgctxt "meta"
 msgid "コインの残高・履歴・有効期限を確認できます"
 msgstr "查看你的金币余额、记录和有效期"
 
+#: app/lib/prompt-keyword-labels.ts
+msgctxt "prompt-keyword"
+msgid "電車"
+msgstr "电车"
+
 #: app/routes/($lang)._main.themes.proposals._index/route.tsx
 msgid "絞り込みを変えるか、最初の提案をしてみましょう。"
 msgstr "更改筛选条件，或者进行第一个提案吧。"
@@ -26461,6 +28213,11 @@ msgstr "仅限 18 岁及以上用户。未满 18 岁请勿使用此版块。"
 #: app/routes/($lang).generation_.studio/components/studio-pose-library.tsx
 msgid "R18 のポーズは成人体型の人形だけに使えます。選ぶと、成人体型の人形に切り替わります"
 msgstr "R18 姿势仅适用于成人体型玩偶。选中后将自动切换为成人体型玩偶。"
+
+#: app/lib/server-error-messages.ts
+msgctxt "server-error"
+msgid "申し訳ございません、予約投稿は最大10件まで可能です。"
+msgstr "抱歉，预约发布最多可设置10条。"
 
 #: app/routes/($lang)._main.support.chat/components/sender-message.tsx
 msgid "既読"
@@ -26544,6 +28301,11 @@ msgstr "无法更改"
 msgid "簡単、本格生成。"
 msgstr "简单又专业的生成。"
 
+#: app/lib/server-error-messages.ts
+msgctxt "server-error"
+msgid "ユーザのプロフィールの作成に失敗しました。"
+msgstr "创建用户资料失败。"
+
 #: app/routes/($lang).generation._index/components/config-view/generation-config-count.tsx
 msgid "続けて生成する回数（予約生成）"
 msgstr "连续生成次数（预约生成）"
@@ -26568,6 +28330,11 @@ msgstr "用刚才选的模型生成"
 msgctxt "Why are you reporting this?"
 msgid "通報の理由を書いてください"
 msgstr "请填写举报理由"
+
+#: app/lib/server-error-messages.ts
+msgctxt "server-error"
+msgid "他のイベントで使用中の主タグは設定できません"
+msgstr "无法设置其他活动中正在使用的主标签"
 
 #: app/routes/($lang)._main.guideline/components/guideline-article.tsx
 msgid "個人情報の無断公開"
@@ -26682,6 +28449,11 @@ msgstr "应援会累积成奖励♪"
 msgid "受け取る枚数"
 msgstr "获得数量"
 
+#: app/lib/server-error-messages.ts
+msgctxt "server-error"
+msgid "非サブスクユーザーまたはプラン取得エラー、IP制限チェックを継続"
+msgstr "非订阅用户或方案获取错误，继续进行IP限制检查"
+
 #: app/routes/($lang)._main.new.image/components/post-text-cover-crop-button.tsx
 msgid "画像を読み込めませんでした。もう一度お試しください"
 msgstr "图片读取失败，请重试"
@@ -26715,6 +28487,11 @@ msgstr "没有与“{search}”匹配的贴纸"
 msgid "検索を閉じる"
 msgstr "关闭搜索"
 
+#: app/lib/prompt-keyword-labels.ts
+msgctxt "prompt-keyword"
+msgid "リビング"
+msgstr "客厅"
+
 #: app/routes/($lang).generation_.studio/components/studio-camera-controls.tsx
 msgid "ズームアウト"
 msgstr "缩小"
@@ -26744,9 +28521,19 @@ msgstr "每年一次性支付 ¥{yearlyPrice}（含税）{yearlyUsd}"
 msgid "ランキング一覧"
 msgstr "全部排行榜"
 
+#: app/lib/server-error-messages.ts
+msgctxt "server-error"
+msgid "申し訳ございません、年齢制限の変更はできません。"
+msgstr "抱歉，无法更改年龄限制。"
+
 #: app/routes/($lang).generation._index/components/scene-3d/scene-3d-light-panel.tsx
 msgid "太陽"
 msgstr "太阳"
+
+#: app/lib/server-error-messages.ts
+msgctxt "server-error"
+msgid "Google Play に問い合わせできませんでした。時間をおいてもう一度お試しください"
+msgstr "无法联系 Google Play。请稍后再试"
 
 #: app/routes/($lang).generation_.studio/components/studio-camera-panel.tsx
 #: app/routes/($lang).generation._index/components/scene-3d/scene-3d-editor.tsx
@@ -26767,6 +28554,11 @@ msgstr "不自动续费的 1 个月 / 1 年通行证和高级金币支持在日�
 msgctxt "gacha-prize"
 msgid "黒曜の金環"
 msgstr "黑曜金环"
+
+#: app/lib/server-error-messages.ts
+msgctxt "server-error"
+msgid "タグを1つ以上設定してください"
+msgstr "请至少设置一个标签"
 
 #: app/routes/($lang)._main.gacha.rates/route.tsx
 msgid "上の表は、いまの UUR の残り数（{remaining} / {total}）での実際の割合です（読み込み中は全部残っているときの値）。"
@@ -27002,6 +28794,11 @@ msgstr "你已成功完成设置！"
 #~ msgid "AI画像投稿サイト・生成サイト"
 #~ msgstr "AI 图片发布、生成网站"
 
+#: app/lib/prompt-keyword-labels.ts
+msgctxt "prompt-keyword"
+msgid "フカン"
+msgstr "俯瞰"
+
 #: app/routes/($lang).settings._index/components/settings-navigation.tsx
 #: app/routes/($lang).settings._index/utils/settings-pages.ts
 #: app/routes/($lang).settings.advertisements/route.tsx
@@ -27178,6 +28975,11 @@ msgstr "Standard 方案"
 msgid "浮遊・手を伸ばす"
 msgstr "悬浮・伸手"
 
+#: app/lib/server-error-messages.ts
+msgctxt "server-error"
+msgid "操作するコイン数を指定してください。"
+msgstr "请指定要操作的金币数量。"
+
 #: app/routes/($lang).video-generation._index/components/video-generation-page.tsx
 #~ msgid "今日 {usedToday} / {perDay} 本"
 #~ msgstr "今日 {usedToday} / {perDay} 个"
@@ -27186,6 +28988,11 @@ msgstr "悬浮・伸手"
 msgctxt "Previous"
 msgid "前の画像"
 msgstr "上一张"
+
+#: app/lib/prompt-keyword-labels.ts
+msgctxt "prompt-keyword"
+msgid "学生"
+msgstr "学生"
 
 #: app/routes/($lang).requests.my-plans/route.tsx
 msgid "価格"
@@ -27221,6 +29028,11 @@ msgstr "可以从日语句子生成提示词并进行图片生成。"
 #: app/routes/($lang)._main.new.image/components/image-generation-selector-dialog.tsx
 msgid "生成した画像がまだありません"
 msgstr "还没有生成的图片"
+
+#: app/lib/prompt-keyword-labels.ts
+msgctxt "prompt-keyword"
+msgid "パフ"
+msgstr "蓬松"
 
 #: app/components/genre-works/genre-works-config.ts
 msgid "ネオンの未来都市"
@@ -27270,6 +29082,11 @@ msgstr "希望绘制的内容"
 #: app/routes/($lang).settings.creator-rewards/components/creator-rewards-page.tsx
 msgid "振込の記録"
 msgstr "转账记录"
+
+#: app/lib/server-error-messages.ts
+msgctxt "server-error"
+msgid "商業用の広告や宣伝、勧誘を目的とする投稿は禁止とさせていただいています。詳細は規約をご確認ください。"
+msgstr "禁止发布以商业广告、宣传或诱导为目的的内容。详情请查看使用条款。"
 
 #: app/routes/($lang)._main.help._index/components/help-sections.ts
 msgctxt "Posting your work"
@@ -27331,6 +29148,11 @@ msgstr "注册尚未完成。请点击下方按钮继续输入。"
 msgid "宣伝枠の案内"
 msgstr "推广指南"
 
+#: app/lib/prompt-keyword-labels.ts
+msgctxt "prompt-keyword"
+msgid "廃墟"
+msgstr "废墟"
+
 #: app/utils/leave-survey.ts
 msgid "例: 名前を変えたいが、ID を変える方法が分からない"
 msgstr "例：想改名字，但不知道怎么修改 ID"
@@ -27350,9 +29172,19 @@ msgstr "请查收邮件"
 msgid "モデルをアップロード"
 msgstr "上传模型"
 
+#: app/lib/server-error-messages.ts
+msgctxt "server-error"
+msgid "パス情報が取得できませんでした"
+msgstr "无法获取路径信息"
+
 #: app/routes/($lang)._main._index/components/home-newcomer-reactions-card.tsx
 msgid "お知らせを見る"
 msgstr "查看公告"
+
+#: app/lib/prompt-keyword-labels.ts
+msgctxt "prompt-keyword"
+msgid "社長"
+msgstr "社长"
 
 #: app/routes/($lang).generation_.studio/components/studio-doll-panel.tsx
 msgid "第4指"
@@ -27547,9 +29379,19 @@ msgctxt "Image"
 msgid "挿絵"
 msgstr "插图"
 
+#: app/lib/server-error-messages.ts
+msgctxt "server-error"
+msgid "フリーコインが足りません"
+msgstr "免费金币不足"
+
 #: app/routes/($lang)._main._index/components/follow-tags-feed-contents.tsx
 msgid "登録したタグの新しい作品が、ここに届きます。"
 msgstr "带有你的标签的新作品会显示在这里。"
+
+#: app/lib/server-error-messages.ts
+msgctxt "server-error"
+msgid "ユーザーが存在しません"
+msgstr "用户不存在"
 
 #: app/routes/($lang).generation_.studio/components/studio-floating-toolbar.tsx
 msgid "吹き出しを表示"
@@ -27598,6 +29440,11 @@ msgstr "停用后将会退出登录。若要恢复使用，请再次登录。"
 #: app/components/works-index/reading-works-page.tsx
 msgid "{countText}作品"
 msgstr "{countText} 件作品"
+
+#: app/lib/server-error-messages.ts
+msgctxt "server-error"
+msgid "今週の Gemini の枠を使い切りました。設定でプレミアムコインを生成に使わないようにしているため、毎週月曜 0 時に枠が戻るまで Gemini では作れません（ほかのモデルは今まで通り使えます）。"
+msgstr "你已用尽本周的 Gemini 生成额度。由于你在设置中选择了不使用高级金币进行生成，因此在每周一 0 点额度重置前，无法使用 Gemini 进行生成（其他模型可正常使用）。"
 
 #: app/components/achievements/achievement-settings-card.tsx
 msgid "コメントの名前の横に出すもの"
@@ -27927,6 +29774,11 @@ msgstr "应援过你的人和接收记录"
 msgid "ログアウトすると、再度ログインするまでアップロードやコメントができなくなります。"
 msgstr "退出登录后，需重新登录才能上传或发表评论。"
 
+#: app/lib/prompt-keyword-labels.ts
+msgctxt "prompt-keyword"
+msgid "金髪"
+msgstr "金发"
+
 #: app/routes/($lang).generation._index/components/submission-view/generation-submit-operation-parts.tsx
 msgid "プレミアムコインは生成に使いません"
 msgstr "高级金币不用于生成"
@@ -28116,6 +29968,16 @@ msgstr "收到回应真开心！"
 msgid "順位"
 msgstr "排名"
 
+#: app/lib/prompt-keyword-labels.ts
+msgctxt "prompt-keyword"
+msgid "モンスター"
+msgstr "怪物"
+
+#: app/lib/server-error-messages.ts
+msgctxt "server-error"
+msgid "フォルダの削除に失敗しました。"
+msgstr "文件夹删除失败。"
+
 #: app/config.ts
 msgctxt "meta"
 msgid "お題"
@@ -28297,6 +30159,11 @@ msgstr "使用时请在作品说明中注明作者"
 msgid "スタンプの詳細"
 msgstr "贴纸详情"
 
+#: app/lib/server-error-messages.ts
+msgctxt "server-error"
+msgid "削除されたキャラクターの表情は再生成できません"
+msgstr "无法重新生成已删除角色的表情"
+
 #: app/routes/($lang).generation._index/components/photo-composite/photo-composite-dialog.tsx
 msgid "通り"
 msgstr "街道"
@@ -28326,6 +30193,11 @@ msgstr "撤销 (Ctrl+Z)"
 #: app/routes/($lang)._main.themes.new/route.tsx
 msgid "どんな作品を募集したいか、決まりごとなど"
 msgstr "想征集什么样的作品，以及相关规定等"
+
+#: app/lib/server-error-messages.ts
+msgctxt "server-error"
+msgid "申し訳ございませんが、現在自動応答システムに問題が発生しております。後ほど担当者から回答いたします。"
+msgstr "抱歉，自动回复系统目前出现故障。会有工作人员稍后为你解答。"
 
 #: app/routes/($lang)._main.guideline/components/guideline-article.tsx
 msgid "違反理由を選択し、詳細を記入"
@@ -28392,6 +30264,11 @@ msgstr "奔跑时无法更改"
 #: app/routes/($lang)._main.guideline/components/guideline-article.tsx
 msgid "報告方法"
 msgstr "举报方法"
+
+#: app/lib/server-error-messages.ts
+msgctxt "server-error"
+msgid "すでに運営にお知らせしています。確認までお待ちください"
+msgstr "已向运营团队反映。请等待核实结果"
 
 #: app/routes/($lang).requests.my-plans/route.tsx
 msgid "プランを公開しました"
@@ -28593,6 +30470,11 @@ msgstr "生成服务器状态"
 msgid "{plan}・月払い {price}/月"
 msgstr "{plan}・按月支付 {price}/月"
 
+#: app/lib/prompt-keyword-labels.ts
+msgctxt "prompt-keyword"
+msgid "妹"
+msgstr "妹妹"
+
 #: app/routes/($lang)._main.stickers._index/components/sticker-creator.tsx
 msgid "スタンプ作成ツール"
 msgstr "贴纸创建工具"
@@ -28653,6 +30535,11 @@ msgstr "发送贴纸"
 msgid "雪の街を駆ける犬"
 msgstr "在雪中街道奔跑的狗"
 
+#: app/lib/server-error-messages.ts
+msgctxt "server-error"
+msgid "画像を判定できませんでした"
+msgstr "无法判定该图片"
+
 #: app/routes/($lang).ip._index/route.tsx
 msgid "この情報は外部のIPアドレス情報提供サービスから取得されています。個人を特定する情報は含まれておらず、この画面以外に保存されることはありません。"
 msgstr "此信息从外部 IP 地址信息提供服务获取。不包含可识别个人的信息，且不会保存在此页面以外。"
@@ -28676,6 +30563,11 @@ msgstr "最新"
 msgid "他の人にも見せる"
 msgstr "对他人显示"
 
+#: app/lib/server-error-messages.ts
+msgctxt "server-error"
+msgid "返信先のコメントが見つかりませんでした。"
+msgstr "未找到回复目标评论。"
+
 #: app/routes/($lang)._main.models._index/route.tsx
 msgid "みんながアップロードした LoRA・チェックポイントを、そのまま画像生成に使えます。気に入ったモデルを開いて「このモデルで生成」を押すだけ。"
 msgstr "大家上传的 LoRA 和 Checkpoint 可直接用于生成图片。只需打开喜欢的模型并点击“使用此模型生成”。"
@@ -28683,6 +30575,11 @@ msgstr "大家上传的 LoRA 和 Checkpoint 可直接用于生成图片。只需
 #: app/components/seo-hubs/seo-hub-view.tsx
 msgid "使われたモデル"
 msgstr "使用的模型"
+
+#: app/lib/prompt-keyword-labels.ts
+msgctxt "prompt-keyword"
+msgid "剣"
+msgstr "剑"
 
 #: app/routes/($lang)._main.models.train/components/lora-training-page.tsx
 msgid "画像は自動で確認します。子どもに見える人物の性的な画像・実写の画像などは受け付けず、コインを返却します"
@@ -28747,9 +30644,19 @@ msgctxt "Find works"
 msgid "作品を探す"
 msgstr "寻找作品"
 
+#: app/lib/server-error-messages.ts
+msgctxt "server-error"
+msgid "有効なサブスク契約が見つかりません。"
+msgstr "未找到有效的订阅方案。"
+
 #: app/routes/($lang).generation._index/utils/controlnet-methods.ts
 msgid "ラフ絵"
 msgstr "草图"
+
+#: app/lib/prompt-keyword-labels.ts
+msgctxt "prompt-keyword"
+msgid "イケメン"
+msgstr "帅哥"
 
 #: app/routes/($lang)._main.plus._index/components/pass-plan-description.tsx
 msgid "年払いなら月あたり "
@@ -28779,9 +30686,19 @@ msgstr "图片 / 视频"
 msgid "「画像から生成」の画像があるときは使われません"
 msgstr "有“以图生图”的图片时不会被使用"
 
+#: app/lib/server-error-messages.ts
+msgctxt "server-error"
+msgid "モデルとしては使えません"
+msgstr "无法用作模型"
+
 #: app/routes/($lang).generation_.studio/utils/studio-catalog.ts
 msgid "学習椅子"
 msgstr "学习椅"
+
+#: app/lib/server-error-messages.ts
+msgctxt "server-error"
+msgid "FANZA の販売ページの URL を入力してください。"
+msgstr "请输入 FANZA 商品页面的 URL。"
 
 #: app/routes/($lang)._main.promotion._index/components/promotion-guide-page.tsx
 msgid "トップのお知らせのすぐ下（見本）。宣伝の作品は先頭に<0/>の印付きで並びます"
@@ -29027,6 +30944,11 @@ msgstr "已拥有 {0} / {1} 种。选中后将立即应用到个人资料中。"
 msgid "FLUXモデルは画像から生成を一時的に停止しています、申し訳ございません"
 msgstr "FLUX 模型暂时停止图生图功能，敬请谅解"
 
+#: app/lib/server-error-messages.ts
+msgctxt "server-error"
+msgid "申し訳ございません、モデル情報が取得できませんでした、別のモデルを選択してください"
+msgstr "抱歉，无法获取模型信息，请选择其他模型"
+
 #. placeholder {0}: props.tag
 #: app/routes/($lang).events.$event._index/route.tsx
 msgid "「{0}」をコピーしました"
@@ -29078,6 +31000,11 @@ msgstr "已达成成就"
 msgid "50件"
 msgstr "50 件"
 
+#: app/lib/server-error-messages.ts
+msgctxt "server-error"
+msgid "作品のブックマークの作成に失敗しました。"
+msgstr "作品书签创建失败。"
+
 #: app/routes/($lang).generation_.studio/components/studio-layer-detail.tsx
 msgid "割り当てるプロンプト"
 msgstr "分配提示词"
@@ -29126,6 +31053,21 @@ msgctxt "gacha-prize"
 msgid "シャボン玉"
 msgstr "肥皂泡"
 
+#: app/lib/prompt-keyword-labels.ts
+msgctxt "prompt-keyword"
+msgid "ドラゴン"
+msgstr "龙"
+
+#: app/lib/prompt-keyword-labels.ts
+msgctxt "prompt-keyword"
+msgid "服装"
+msgstr "服装"
+
+#: app/lib/server-error-messages.ts
+msgctxt "server-error"
+msgid "プロフィールが取得できませんでした。"
+msgstr "无法获取个人资料。"
+
 #: app/routes/($lang)._main.search/components/search-box.tsx
 msgid "検索する言葉（すべて含む）"
 msgstr "搜索关键词（包含全部）"
@@ -29133,6 +31075,11 @@ msgstr "搜索关键词（包含全部）"
 #: app/routes/($lang).settings.account.withdrawal/components/withdraw-account-form.tsx
 msgid "最終確認です。退会を実行すると、この操作は取り消せません。"
 msgstr "最终确认。注销账号后，此操作将无法撤销。"
+
+#: app/lib/server-error-messages.ts
+msgctxt "server-error"
+msgid "FANZA の販売ページ（dmm.co.jp）の URL を入力してください。"
+msgstr "请输入 FANZA 商品页面 (dmm.co.jp) 的 URL。"
 
 #: app/routes/($lang)._main.help._index/components/help-sections.ts
 msgid "以前のデフォルトのスタンプ（Love / Good など）は、スタンプの設定で「以前のデフォルトのスタンプも使う」をオンにすると出ます。"
@@ -29348,6 +31295,11 @@ msgstr "即将开始"
 msgid "変更する"
 msgstr "更改"
 
+#: app/lib/prompt-keyword-labels.ts
+msgctxt "prompt-keyword"
+msgid "銃"
+msgstr "枪"
+
 #. placeholder {0}: props.worksCount.toLocaleString()
 #: app/routes/($lang)._main.models.$model/components/ai-model-header.tsx
 #: app/routes/($lang).my._index/components/works-list.tsx
@@ -29362,6 +31314,11 @@ msgstr "前、后"
 msgid "R15・R18・R18G を表示するかは、設定 → 表示するコンテンツ で選べます。苦手なタグはタグのミュートで隠せます。"
 msgstr "在“设置 → 内容”中选择是否显示 R15、R18 和 R18G。不想看到的标签可以静音。"
 
+#: app/lib/prompt-keyword-labels.ts
+msgctxt "prompt-keyword"
+msgid "兄"
+msgstr "哥哥"
+
 #: app/routes/($lang).generation_.studio/utils/studio-catalog.ts
 msgid "冷蔵庫"
 msgstr "冰箱"
@@ -29369,6 +31326,11 @@ msgstr "冰箱"
 #: app/routes/($lang).requests.my-plans/route.tsx
 msgid "下書きで保存"
 msgstr "保存为草稿"
+
+#: app/lib/prompt-keyword-labels.ts
+msgctxt "prompt-keyword"
+msgid "ジャージ"
+msgstr "运动服"
 
 #: app/routes/($lang).requests.$request/route.tsx
 #: app/routes/($lang).requests.manage/route.tsx
@@ -29546,6 +31508,11 @@ msgstr "佩戴"
 msgid "ぽっちゃり"
 msgstr "丰满"
 
+#: app/lib/server-error-messages.ts
+msgctxt "server-error"
+msgid "公式と誤認されるタグは使用できません"
+msgstr "无法使用容易被误认为是官方的标签"
+
 #: app/components/pictor-run/pictor-run-overlay.tsx
 msgid "音: オン"
 msgstr "声音：开"
@@ -29682,6 +31649,11 @@ msgstr "可以随时取消吗？"
 msgid "形をほぼ変えずに塗りや画風だけ変えたいとき"
 msgstr "想在几乎不改变形状的情况下只改变涂色和画风时"
 
+#: app/lib/server-error-messages.ts
+msgctxt "server-error"
+msgid "このバッジは選べません"
+msgstr "无法选择此徽章"
+
 #: app/components/gacha/gacha-prize-messages.ts
 msgctxt "gacha-prize"
 msgid "チョコミント"
@@ -29759,6 +31731,21 @@ msgstr "上一张图片"
 #: app/components/plus-entry-notice.tsx
 msgid "見る"
 msgstr "查看方案"
+
+#: app/lib/server-error-messages.ts
+msgctxt "server-error"
+msgid "値段が変わりました。画面を更新してからもう一度お試しください"
+msgstr "价格已变更。请刷新页面后重试"
+
+#: app/lib/prompt-keyword-labels.ts
+msgctxt "prompt-keyword"
+msgid "髪型"
+msgstr "发型"
+
+#: app/lib/prompt-keyword-labels.ts
+msgctxt "prompt-keyword"
+msgid "ピンク目"
+msgstr "粉色眼睛"
 
 #: app/routes/($lang)._main.invite/route.tsx
 msgctxt "meta"
@@ -29854,6 +31841,11 @@ msgstr "场景"
 #: app/routes/($lang)._main.rankings._index/components/rookie-ranking.tsx
 msgid "登録から{ROOKIE_DAYS}日以内のクリエイターと、まだランキングに入ったことがないクリエイターの作品だけで競う、毎日のランキングです。前日のいいね数で、1人1作品まで選ばれます。"
 msgstr "这是专为注册不到{ROOKIE_DAYS}天的创作者、以及从未上榜的创作者作品设立的每日排行榜。根据前一日的点赞数评选，每人最多入选1部作品。"
+
+#: app/lib/prompt-keyword-labels.ts
+msgctxt "prompt-keyword"
+msgid "魔法"
+msgstr "魔法"
 
 #: app/routes/($lang).my._index/components/works-list.tsx
 msgctxt "View"
@@ -29987,6 +31979,11 @@ msgstr "面向 18 岁以上用户，通过品味和标签寻找发布 R18 AI 艺
 msgid "運営に完了を報告しました"
 msgstr "已向官方报告完成"
 
+#: app/lib/prompt-keyword-labels.ts
+msgctxt "prompt-keyword"
+msgid "夜景"
+msgstr "夜景"
+
 #: app/routes/($lang).requests.open.$id/route.tsx
 msgid "{awardeeName}さんに報酬が届き、募集は終了します。採用は取り消せません。"
 msgstr "奖励将发放给{awardeeName}，征稿随之结束。采用后无法撤销。"
@@ -29995,6 +31992,11 @@ msgstr "奖励将发放给{awardeeName}，征稿随之结束。采用后无法�
 #: app/components/pictor-run/pictor-run-overlay.tsx
 msgid "いまプレイ中 {0}人"
 msgstr "{0} 人正在游戏"
+
+#: app/lib/server-error-messages.ts
+msgctxt "server-error"
+msgid "この枠はコインでは買えません"
+msgstr "该位置无法使用金币购买"
 
 #: app/routes/($lang).events.aipictors-4th-anniversary/route.tsx
 msgctxt " people"
@@ -30005,6 +32007,11 @@ msgstr "人"
 msgctxt "Untitled post"
 msgid "タイトルなし"
 msgstr "无标题发布"
+
+#: app/lib/prompt-keyword-labels.ts
+msgctxt "prompt-keyword"
+msgid "ベッドルーム"
+msgstr "卧室"
 
 #: app/routes/($lang)._main.guideline/components/guideline-article.tsx
 msgid "システムの脆弱性を突く行為"
@@ -30093,6 +32100,11 @@ msgstr "立即生成"
 #: app/routes/($lang)._main.stickers._index/components/sticker-search-form.tsx
 msgid "ありがとう"
 msgstr "谢谢"
+
+#: app/lib/server-error-messages.ts
+msgctxt "server-error"
+msgid "対象コメントの審査情報が見つかりません。"
+msgstr "未找到目标评论的审核信息。"
 
 #: app/components/sensitive/sensitive-toggle.tsx
 msgid "R18コンテンツが表示されます"
@@ -30520,6 +32532,11 @@ msgstr "{plan} 1年通行证 {price}（不自动续费）"
 msgid "プロンプトが公開されている作品は、生成のヒントになりますよ！"
 msgstr "提示词公开的作品会成为你生成时的灵感哦！"
 
+#: app/lib/server-error-messages.ts
+msgctxt "server-error"
+msgid "このユーザーは現在アカウントを一時停止しています。"
+msgstr "该用户账号当前已被停用。"
+
 #: app/routes/($lang)._main.help._index/components/help-quick-facts.tsx
 #: app/routes/($lang)._main.help._index/components/help-sections.ts
 msgid "プランを比べる"
@@ -30714,6 +32731,11 @@ msgstr "在多个浏览器上使用"
 msgid "背景の絵と人形を合成した画像を「画像から生成」に設定しました"
 msgstr "已将合成背景和人偶的图片设置为“图生图”底图"
 
+#: app/lib/server-error-messages.ts
+msgctxt "server-error"
+msgid "自分の提案にはいいねできません"
+msgstr "不能赞自己的提案"
+
 #: app/lib/open-requests-api.ts
 #: app/lib/requests-api.ts
 msgid "うまくいきませんでした。時間をおいてお試しください"
@@ -30760,6 +32782,11 @@ msgstr "由 Aipictors 吉祥物 Pictor-chan 主演的 3D 跑酷游戏。跳跃�
 #: app/routes/($lang).generation._index/components/scene-3d/scene-light-editor.tsx
 msgid "高さ"
 msgstr "高度"
+
+#: app/lib/server-error-messages.ts
+msgctxt "server-error"
+msgid "シリーズの並び替えに失敗しました。"
+msgstr "系列排序失败。"
 
 #: app/routes/($lang)._main.posts.$post.image.edit._index/components/ai-evaluation-section.tsx
 msgid "AI評価はありません"
@@ -30929,6 +32956,11 @@ msgstr "即便没有打开网站，也会通过浏览器通知你。"
 msgid "プレミアムコインに期限はありません。これからは更新のたびに継続ボーナスとして{0}プレミアムコインもお届けします。"
 msgstr "高级金币永不过期。今后每次续订时，你还将获得 {0} 枚续订奖励金币。"
 
+#: app/lib/prompt-keyword-labels.ts
+msgctxt "prompt-keyword"
+msgid "山"
+msgstr "山"
+
 #: app/components/book-reader/book-reader.tsx
 msgid "（挿絵など）"
 msgstr "（插图）"
@@ -30962,9 +32994,19 @@ msgstr "最近1年内发布的作品"
 msgid "コイン・特典のため"
 msgstr "为了金币和特权"
 
+#: app/lib/prompt-keyword-labels.ts
+msgctxt "prompt-keyword"
+msgid "Tシャツ"
+msgstr "T恤"
+
 #: app/routes/($lang)._main.posts.$post._index/components/ai-evaluation-display.tsx
 msgid "AI評価は非公開設定です"
 msgstr "AI 评分已设为非公开"
+
+#: app/lib/server-error-messages.ts
+msgctxt "server-error"
+msgid "Bot採点のリクエストに失敗しました"
+msgstr "Bot评分请求失败"
 
 #: app/components/gacha/gacha-prize-messages.ts
 msgctxt "gacha-prize"
@@ -31137,6 +33179,11 @@ msgstr "没有可用的系列"
 msgid "この Google アカウントは別のアカウントで使われています。別の Google アカウントか LINE をお試しください。"
 msgstr "此 Google 账号已被其他账号使用。请尝试其他 Google 账号或 LINE。"
 
+#: app/lib/prompt-keyword-labels.ts
+msgctxt "prompt-keyword"
+msgid "クリスマス"
+msgstr "圣诞节"
+
 #: app/routes/($lang)._main._index/components/recommended-feed-contents.tsx
 msgid "フォロー新着"
 msgstr "来自你关注的人"
@@ -31202,6 +33249,11 @@ msgstr "设为私有后，仅你可以使用它进行生成。之后可以将其
 msgctxt "Font"
 msgid "丸み"
 msgstr "圆润"
+
+#: app/lib/server-error-messages.ts
+msgctxt "server-error"
+msgid "ライト1日体験は現在受け付けていません"
+msgstr "目前不接受 Lite 一日体验申请"
 
 #: app/routes/($lang)._main.help._index/components/help-sections.ts
 msgid "はじめての方へ"
@@ -31354,6 +33406,11 @@ msgstr "新绘制方式。适用于Anima等模型"
 msgid "左のひじ"
 msgstr "左手肘"
 
+#: app/lib/prompt-keyword-labels.ts
+msgctxt "prompt-keyword"
+msgid "二次創作"
+msgstr "二次创作"
+
 #. placeholder {0}: maxCount.toLocaleString()
 #: app/routes/($lang).my._index/components/folders-list-container.tsx
 msgid "{0}件のコレクション"
@@ -31383,6 +33440,11 @@ msgstr "休息中"
 #: app/components/user/follow-relation-view.tsx
 msgid "相互"
 msgstr "互相关注"
+
+#: app/lib/server-error-messages.ts
+msgctxt "server-error"
+msgid "パスワードは8文字以上で入力してください"
+msgstr "请确保密码长度至少为 8 位"
 
 #: app/lib/achievements/achievement-level-tier.ts
 msgid "ルビー"
@@ -31667,6 +33729,11 @@ msgstr "暂未发布任何作品。发布作品后即可创建系列。"
 msgid "ぴくたーちゃんと話そう"
 msgstr "和 Pictor-chan 聊天吧"
 
+#: app/lib/prompt-keyword-labels.ts
+msgctxt "prompt-keyword"
+msgid "夜のビーチ"
+msgstr "夜海滩"
+
 #: app/routes/($lang).generation_.studio/components/studio-camera-controls.tsx
 #: app/routes/($lang).generation_.studio/components/studio-camera-panel.tsx
 #: app/routes/($lang).generation._index/components/scene-3d/scene-light-editor.tsx
@@ -31897,6 +33964,11 @@ msgstr "恢复"
 #: app/routes/($lang)._main.about._index/route.tsx
 msgid "サービスのご利用にあたって"
 msgstr "使用本服务须知"
+
+#: app/lib/server-error-messages.ts
+msgctxt "server-error"
+msgid "このアカウントはすでに退会済みです。"
+msgstr "该账号已注销。"
 
 #: app/components/like-button.tsx
 msgid "ブロック中のユーザーの作品にはいいねできません"
@@ -32149,6 +34221,11 @@ msgstr "美观度"
 msgid "使えなくなったスタンプはありません"
 msgstr "没有无法使用的贴纸"
 
+#: app/lib/server-error-messages.ts
+msgctxt "server-error"
+msgid "作品の画像が見つかりませんでした"
+msgstr "未找到作品图片"
+
 #: app/routes/($lang)._main.themes.proposals.new/route.tsx
 msgid "カレンダーからも選べます。"
 msgstr "也可以从日历中选择。"
@@ -32202,6 +34279,11 @@ msgstr "使用推荐设置"
 msgctxt "meta"
 msgid "プラン（出品メニュー）の作成とリクエストの受付"
 msgstr "创建方案并管理约稿设置"
+
+#: app/lib/server-error-messages.ts
+msgctxt "server-error"
+msgid "この作品のタグは編集できません"
+msgstr "无法编辑此作品的标签"
 
 #. placeholder {0}: lite.imagesPerRequest
 #. placeholder {1}: free.imagesPerRequest
@@ -32262,6 +34344,11 @@ msgstr "无法从图片中读取背景特征。请用文字输入"
 msgid "マイスタンプに追加"
 msgstr "添加到我的贴纸"
 
+#: app/lib/prompt-keyword-labels.ts
+msgctxt "prompt-keyword"
+msgid "青髪"
+msgstr "蓝发"
+
 #: app/routes/($lang).generation_.studio/components/studio-body-map.tsx
 #: app/routes/($lang).generation_.studio/components/studio-doll-panel.tsx
 msgid "右の足首"
@@ -32299,6 +34386,11 @@ msgstr "应援了用户"
 #: app/routes/($lang)._main.themes.proposals.new/route.tsx
 msgid "込めた思いや、描くときのヒントを書けます。お題ページにも表示されます。"
 msgstr "可以写下蕴含的想法或绘画时的提示。也会显示在主题页面上。"
+
+#: app/lib/server-error-messages.ts
+msgctxt "server-error"
+msgid "LoRAとしては使えません"
+msgstr "无法用作 LoRA"
 
 #: app/routes/($lang)._main.new.image/validations/post-image-form.ts
 msgid "英語のタイトルは1000文字以内で入力してください"
@@ -32482,9 +34574,29 @@ msgstr "没有符合条件的模型"
 msgid "同時に{concurrentTasks}本まで"
 msgstr "最多同时进行{concurrentTasks}个"
 
+#: app/lib/server-error-messages.ts
+msgctxt "server-error"
+msgid "メール認証リンクが無効です"
+msgstr "邮件验证链接无效"
+
+#: app/lib/server-error-messages.ts
+msgctxt "server-error"
+msgid "アカウントの作成に失敗しました。"
+msgstr "账号创建失败。"
+
+#: app/lib/server-error-messages.ts
+msgctxt "server-error"
+msgid "ピックアップ作品に存在しない作品が含まれています。"
+msgstr "精选作品集中包含了不存在的作品。"
+
 #: app/routes/($lang).generation_.studio/components/studio-doll-panel.tsx
 msgid "舌を出す"
 msgstr "吐舌头"
+
+#: app/lib/prompt-keyword-labels.ts
+msgctxt "prompt-keyword"
+msgid "昼"
+msgstr "白天"
 
 #: app/routes/($lang)._main.new.image/components/post-form-item-draggable-images.tsx
 msgid "{maxSizeLabel}以内の画像を選択してください"
@@ -32553,6 +34665,16 @@ msgstr "手机（手机号将收到验证消息）"
 msgid "距離"
 msgstr "距离"
 
+#: app/lib/prompt-keyword-labels.ts
+msgctxt "prompt-keyword"
+msgid "ナース"
+msgstr "护士"
+
+#: app/lib/server-error-messages.ts
+msgctxt "server-error"
+msgid "既に報告済みです"
+msgstr "已完成举报"
+
 #. placeholder {0}: props.activeFilterCount
 #: app/routes/($lang)._main.search/components/search-query-summary.tsx
 msgid "絞り込み {0}"
@@ -32605,6 +34727,11 @@ msgstr "半写实"
 msgid "マイスタンプから外す"
 msgstr "从我的贴纸中移除"
 
+#: app/lib/prompt-keyword-labels.ts
+msgctxt "prompt-keyword"
+msgid "桜"
+msgstr "樱花"
+
 #: app/utils/leave-survey.ts
 msgid "料金が高い"
 msgstr "费用太高"
@@ -32627,6 +34754,11 @@ msgstr "模型名称不能包含 URL"
 msgid "キャラクター"
 msgstr "角色"
 
+#: app/lib/prompt-keyword-labels.ts
+msgctxt "prompt-keyword"
+msgid "属性"
+msgstr "属性"
+
 #: app/routes/($lang).generation_.studio/utils/studio-pair-poses.ts
 msgid "肩を組む側"
 msgstr "搭肩的一方"
@@ -32634,6 +34766,11 @@ msgstr "搭肩的一方"
 #: app/utils/user-avatar-frame.ts
 msgid "炎・氷・宇宙"
 msgstr "火、冰、宇宙"
+
+#: app/lib/server-error-messages.ts
+msgctxt "server-error"
+msgid "説明文の文字数が不正です"
+msgstr "说明文字的字符数不正确"
 
 #: app/routes/($lang)._main.themes.proposals._index/components/theme-proposal-card.tsx
 msgctxt "Sign in to like"
@@ -32804,9 +34941,19 @@ msgstr "AI 日榜获奖"
 msgid "上から"
 msgstr "从上方"
 
+#: app/lib/server-error-messages.ts
+msgctxt "server-error"
+msgid "認証メールの送信に失敗しました"
+msgstr "认证邮件发送失败"
+
 #: app/components/model-library/model-library-items.tsx
 msgid "生成時間は1枚の目安です（待ち人数による待ち時間は含みません）"
 msgstr "生成时间为1张的预估值（不包含排队等待时间）"
+
+#: app/lib/prompt-keyword-labels.ts
+msgctxt "prompt-keyword"
+msgid "ウィンク"
+msgstr "眨眼"
 
 #: app/routes/($lang)._main.posts.$post._index/components/work-action-menu.tsx
 msgid "作品の非公開理由や修正依頼を入力してください"
@@ -32959,6 +35106,11 @@ msgstr "是否将其作为作品发布由你决定。如果要发布，请使用
 msgid "メッセージを書いてください"
 msgstr "请输入消息"
 
+#: app/lib/server-error-messages.ts
+msgctxt "server-error"
+msgid "生成履歴の削除に失敗しました。"
+msgstr "删除生成记录失败。"
+
 #: app/routes/($lang)._main.plus._index/components/plus-faq.tsx
 msgid "日本以外で発行されたカードで払えますか？"
 msgstr "可以使用日本境外发行的银行卡支付吗？"
@@ -32988,6 +35140,11 @@ msgstr "作为注销记录，我们只保留你的用户编号和注销日期，
 #: app/utils/image-filter-utils.ts
 msgid "表現手法"
 msgstr "表现手法"
+
+#: app/lib/server-error-messages.ts
+msgctxt "server-error"
+msgid "作品が見つかりませんでした"
+msgstr "未找到作品"
 
 #: app/routes/($lang).generation._index/components/generation-view/generation-three-column-view.tsx
 msgid "画像生成に戻る"
@@ -33046,6 +35203,11 @@ msgstr "星云流动的边缘上，角落的行星与小小的白金王冠"
 #: app/routes/($lang)._main._index/components/home-for-you-shelf.tsx
 msgid "この機能をオフにする"
 msgstr "关闭此功能"
+
+#: app/lib/server-error-messages.ts
+msgctxt "server-error"
+msgid "画像のアップロードに失敗いたしました"
+msgstr "图片上传失败"
 
 #: app/routes/($lang).requests.$request/route.tsx
 msgctxt "Sent request"
@@ -33144,6 +35306,11 @@ msgstr "登录并提案"
 msgctxt "gacha-prize"
 msgid "もこもこの白い雲でできたふち"
 msgstr "毛茸茸的白云做成的边缘"
+
+#: app/lib/server-error-messages.ts
+msgctxt "server-error"
+msgid "素材画像の削除に失敗しました。"
+msgstr "删除素材图片失败。"
 
 #: app/components/model-library/model-library-import-dialog.tsx
 msgid "URL からモデルを追加"
@@ -33377,6 +35544,11 @@ msgstr "已保存图片"
 msgid "もうすぐ始まるイベント"
 msgstr "即将开始的活动"
 
+#: app/lib/prompt-keyword-labels.ts
+msgctxt "prompt-keyword"
+msgid "ミニスカート"
+msgstr "迷你裙"
+
 #: app/components/model-library/model-library-import-dialog.tsx
 msgctxt "Check"
 msgid "確認"
@@ -33454,6 +35626,11 @@ msgstr "太棒了"
 msgid "握る"
 msgstr "握住"
 
+#: app/lib/prompt-keyword-labels.ts
+msgctxt "prompt-keyword"
+msgid "汎用"
+msgstr "通用"
+
 #: app/routes/($lang).requests.my-plans/route.tsx
 msgctxt "Hide"
 msgid "非公開"
@@ -33503,6 +35680,11 @@ msgstr "向下滚动"
 msgid "コラムの作品をすべて見る"
 msgstr "查看专栏的所有作品"
 
+#: app/lib/server-error-messages.ts
+msgctxt "server-error"
+msgid "プランの取得に失敗しました。"
+msgstr "获取方案失败。"
+
 #: app/routes/($lang)._main.posts._index/components/posts-index-view.tsx
 msgid "{columnsCount}作品"
 msgstr "{columnsCount} 件作品"
@@ -33523,6 +35705,11 @@ msgstr "随时可以在设置中更改。"
 #: app/routes/($lang)._main.plus._index/components/plus-form.tsx
 msgid "すでに解約手続きは完了しています"
 msgstr "你的方案已取消"
+
+#: app/lib/prompt-keyword-labels.ts
+msgctxt "prompt-keyword"
+msgid "赤髪"
+msgstr "红发"
 
 #: app/routes/($lang)._main.help._index/components/help-sections.ts
 msgctxt "Creator rewards"
@@ -33549,6 +35736,11 @@ msgstr "作品应援已结束；应援现在只面向用户（免费金币或高
 #: app/routes/($lang)._main.help._index/components/help-sections.ts
 msgid "作品への推しは、フリーコイン・プレミアムコインとも終了し、推しはユーザーへの推しだけになりました（11/27）。プロフィールの「推す」か、作品ページの作者の欄の「作者を推す」から、フリー・プレミアムとも推せます。これまでの作品経由の推しも、その作者への推しとして数えます。作品のコメントはふつうのコメントになり、過去の推し付きコメントも本文だけで表示します。フリーコインで推された分は、推した枚数の 2/3（切り捨て）が受け取った人のフリーコインになり、それもまた推しに使えます。推しを受け取らない設定と、推しを画面に出さない設定もできました。考え方は「二次創作と収益化」（/fan-works-policy）にまとめています。"
 msgstr "作品应援已结束（免费金币和高级金币均适用），应援现在只面向用户（11 月 27 日起）。可以在个人主页点击“应援”，或在作品页面点击“应援创作者”，使用免费金币或高级金币应援。过去通过作品发送的应援计入该创作者。作品上的评论现在是普通评论，过去带应援的评论只显示文字。使用免费金币应援时，金额的 2/3（向下取整）会成为接收者的免费金币，这些免费金币也可以用于应援。现在你可以拒绝接收应援，也可以在界面上隐藏应援。我们的想法请参阅“同人创作与收益”页面（/fan-works-policy）。"
+
+#: app/lib/server-error-messages.ts
+msgctxt "server-error"
+msgid "同時生成数の上限"
+msgstr "已达到同时生成数量上限"
 
 #: app/routes/($lang)._main.plus._index/components/plus-form.tsx
 msgid "継続ボーナス"
@@ -33664,6 +35856,11 @@ msgctxt "meta"
 msgid "You can configure your support settings"
 msgstr "你可以配置应援设置"
 
+#: app/lib/prompt-keyword-labels.ts
+msgctxt "prompt-keyword"
+msgid "紫目"
+msgstr "紫瞳"
+
 #: app/components/genre-works/genre-works-config.ts
 msgid "AIグラビアの作品は見られますか？"
 msgstr "可以找到 AI 写真作品吗？"
@@ -33677,6 +35874,11 @@ msgstr "可以找到 AI 写真作品吗？"
 #: app/routes/($lang).my._index/components/my-home-contents.tsx
 msgid "プレミアム"
 msgstr "高级金币"
+
+#: app/lib/server-error-messages.ts
+msgctxt "server-error"
+msgid "理由を入力してください"
+msgstr "请输入理由"
 
 #: app/routes/($lang).generation_.studio/components/studio-page.tsx
 #: app/routes/($lang).generation._index/components/config-view/generation-config-control-net.tsx
@@ -33873,6 +36075,11 @@ msgstr "半睁眼"
 msgid "振込済み"
 msgstr "已汇款"
 
+#: app/lib/server-error-messages.ts
+msgctxt "server-error"
+msgid "FANZA の販売ページの保存に失敗しました。作品は保存されています。"
+msgstr "保存 FANZA 销售页面失败。作品已保存。"
+
 #: app/components/style-gallery/style-gallery-view.tsx
 #: app/routes/($lang)._main.generation.studio.scenes._index/components/studio-scenes-page.tsx
 #: app/routes/($lang).generation_.studio/components/studio-shared-browser.tsx
@@ -33920,6 +36127,11 @@ msgstr "查看首个作品"
 #: app/routes/($lang)._main.posts.$post._index/components/add-sticker-dialog.tsx
 msgid "追加する"
 msgstr "添加"
+
+#: app/lib/server-error-messages.ts
+msgctxt "server-error"
+msgid "存在しない履歴です。"
+msgstr "记录不存在。"
 
 #: app/routes/($lang)._main.invite/components/invite-reward-steps.tsx
 msgid "友だちがはじめて生成、または作品を投稿"
@@ -34089,6 +36301,11 @@ msgstr "添加收藏标签"
 #: app/routes/($lang).generation._index/components/task-view/generation-task-rating-select.tsx
 msgid "お気に入り（星の数）で絞る"
 msgstr "按收藏数（星级）筛选"
+
+#: app/lib/prompt-keyword-labels.ts
+msgctxt "prompt-keyword"
+msgid "女騎士"
+msgstr "女骑士"
 
 #: app/components/achievements/achievement-share-dialog.tsx
 msgid "画像を保存できませんでした"
@@ -34468,6 +36685,11 @@ msgstr "管理方案（点此取消）"
 msgid "宣伝枠"
 msgstr "推广位"
 
+#: app/lib/prompt-keyword-labels.ts
+msgctxt "prompt-keyword"
+msgid "蝶"
+msgstr "蝴蝶"
+
 #. placeholder {0}: props.status.activeCount
 #: app/routes/($lang).generation_.studio/components/studio-generation-status.tsx
 msgid "生成中 {0}件"
@@ -34646,6 +36868,11 @@ msgstr "隐藏成就。是很早以前就在Aipictors的用户吗……？"
 msgid "ご購入ありがとうございます。{passEndDate} までプランをご利用いただけます（自動更新はありません）。"
 msgstr "感谢你的购买。可以在 {passEndDate} 前使用该方案（不会自动续订）。"
 
+#: app/lib/server-error-messages.ts
+msgctxt "server-error"
+msgid "パスの取得に失敗した"
+msgstr "获取路径失败"
+
 #: app/config.ts
 msgctxt "meta"
 msgid "自分の絵柄やこだわりを持って投稿しているAIイラストの作家を、水彩・厚塗り・リアル・ちびキャラ・白黒・漫画・風景・ケモノ・メカなどのテイストや、二次創作・ホラーなどのタグで探せます。最近アクティブな作家から、前に投稿していた作家まで見られます。"
@@ -34668,6 +36895,11 @@ msgstr "已删除{0}件作品。可能需要一点时间才能生效。"
 #: app/components/requests/request-showcase.tsx
 msgid "このプランを見る"
 msgstr "查看此方案"
+
+#: app/lib/server-error-messages.ts
+msgctxt "server-error"
+msgid "スタンプの削除に失敗しました。"
+msgstr "删除贴纸失败。"
 
 #: app/components/pictor-run/pictor-run-wardrobe.ts
 msgid "ランドセル"
@@ -34845,9 +37077,19 @@ msgctxt "{0} works"
 msgid "{0}件"
 msgstr "{0} 件作品"
 
+#: app/lib/server-error-messages.ts
+msgctxt "server-error"
+msgid "このイベントを編集する権限がありません"
+msgstr "没有编辑此活动的权限"
+
 #: app/routes/($lang).generation._index/components/scene-3d/scene-light-editor.tsx
 msgid "好きな色"
 msgstr "自定义颜色"
+
+#: app/lib/server-error-messages.ts
+msgctxt "server-error"
+msgid "削除できない依頼です"
+msgstr "无法删除该约稿"
 
 #: app/routes/($lang).generation._index/components/generation-mode-switch.tsx
 msgid "生成のしかた"
@@ -34953,6 +37195,11 @@ msgstr "M字开腿"
 msgid "暴力的な表現を含む作品が一覧に出ます"
 msgstr "列表中将显示包含暴力表现的作品"
 
+#: app/lib/server-error-messages.ts
+msgctxt "server-error"
+msgid "Google Play の購入情報を確認できませんでした"
+msgstr "无法验证 Google Play 的购买信息"
+
 #: app/routes/($lang)._main.posts.$post._index/components/work-tag-input.tsx
 msgid "追加するタグを入力"
 msgstr "输入要添加的标签"
@@ -34968,6 +37215,11 @@ msgstr "粉色短发"
 #: app/routes/($lang)._main.new.image/components/post-form-item-draggable-images.tsx
 msgid "画像の大きさ"
 msgstr "缩略图大小"
+
+#: app/lib/prompt-keyword-labels.ts
+msgctxt "prompt-keyword"
+msgid "デフォルメ"
+msgstr "Q版"
 
 #: app/routes/($lang)._main.posts.$post._index/components/sticker-button.tsx
 #: app/routes/($lang)._main.posts.$post._index/components/work-comment-quick-stickers.tsx
@@ -34990,6 +37242,11 @@ msgstr "不显示应援、应援排行榜的设置（应援显示）在这里"
 msgid "音量と設定"
 msgstr "声音与设置"
 
+#: app/lib/prompt-keyword-labels.ts
+msgctxt "prompt-keyword"
+msgid "温泉"
+msgstr "温泉"
+
 #: app/components/seo-hubs/seo-hub-index-view.tsx
 msgid "さらに表示"
 msgstr "显示更多"
@@ -34997,6 +37254,11 @@ msgstr "显示更多"
 #: app/components/works-index/reading-works-config.ts
 msgid "すべてのコラム"
 msgstr "所有专栏"
+
+#: app/lib/server-error-messages.ts
+msgctxt "server-error"
+msgid "既に追加済みです。"
+msgstr "已添加。"
 
 #: app/components/button/follow-button.tsx
 msgid "フォローを解除できませんでした。もう一度お試しください"
@@ -35025,6 +37287,11 @@ msgstr "在Google Drive查看素材"
 #: app/routes/($lang).generation_.studio/components/studio-hand-editor.tsx
 msgid "簡易"
 msgstr "简易"
+
+#: app/lib/server-error-messages.ts
+msgctxt "server-error"
+msgid "ユーザのフォローの解除に失敗しました。"
+msgstr "取消关注用户失败。"
 
 #: app/routes/($lang).generation._index/components/prompt-view/generation-mobile-prompt-card.tsx
 msgid "描きたいイラストの要素を英語のキーワードでカンマ区切りで書いてください。「キーワードから選ぶ」からも追加できます。"
@@ -35134,6 +37401,11 @@ msgstr "已参加“{eventTitle}”！{joinedTagText}"
 msgid "続けて表示"
 msgstr "滚动"
 
+#: app/lib/prompt-keyword-labels.ts
+msgctxt "prompt-keyword"
+msgid "お姉さん"
+msgstr "大姐姐"
+
 #. placeholder {0}: created.length
 #: app/routes/($lang).generation._index/hooks/use-generation-cutout.ts
 msgid "背景を透過しています（{0}枚）。できあがると履歴に出ます"
@@ -35211,6 +37483,11 @@ msgstr "已回复，再次回复"
 #: app/components/support-button.tsx
 msgid "{0}pt 推す"
 msgstr "应援 {0}pt"
+
+#: app/lib/server-error-messages.ts
+msgctxt "server-error"
+msgid "このイベントは終了しています。"
+msgstr "该活动已结束。"
 
 #: app/routes/($lang)._main.generation.studio.scenes.$nanoid/components/studio-scene-detail-page.tsx
 msgid "理由（例: R18 なのに全年齢になっている）"
@@ -35311,6 +37588,16 @@ msgstr "连续 {streakDays} 天投稿可再获得 {streakBonusCoins} 枚（还�
 #: app/routes/($lang).settings.support-received/components/support-received-summary-page.tsx
 msgid "受け取り履歴"
 msgstr "接收记录"
+
+#: app/lib/prompt-keyword-labels.ts
+msgctxt "prompt-keyword"
+msgid "物"
+msgstr "物品"
+
+#: app/lib/server-error-messages.ts
+msgctxt "server-error"
+msgid "この内容は提案できません"
+msgstr "无法建议此内容"
 
 #: app/routes/($lang).generation._index/components/submission-view/generation-coin-shortage-dialog.tsx
 msgctxt "Cancel anytime · charged in JPY"
@@ -35495,6 +37782,11 @@ msgctxt "Reversed"
 msgid "取り消し"
 msgstr "已撤销"
 
+#: app/lib/prompt-keyword-labels.ts
+msgctxt "prompt-keyword"
+msgid "魔法使い"
+msgstr "魔法使"
+
 #: app/routes/($lang).requests.my-plans/route.tsx
 msgid "最低コイン"
 msgstr "最低金币"
@@ -35560,6 +37852,11 @@ msgstr "继续免费生成"
 msgid "例: 夜21時ごろ、SDXL で1枚に5分以上かかった"
 msgstr "例如：晚上21点左右，使用SDXL生成1张图花了5分钟以上"
 
+#: app/lib/server-error-messages.ts
+msgctxt "server-error"
+msgid "ほかの画面で引いています。少し待ってからお試しください"
+msgstr "正在其他页面进行抽奖。请稍等片刻后再试"
+
 #: app/routes/($lang)._main.support.chat/components/support-desk.tsx
 msgid "Enter で送信・Shift+Enter で改行。パスワードやカード番号は書かないでください"
 msgstr "按 Enter 发送，Shift+Enter 换行。请勿填写密码或银行卡号"
@@ -35623,6 +37920,11 @@ msgstr "取消方案"
 #: app/routes/($lang).my._index/components/works-list.tsx
 msgid "グリッド"
 msgstr "网格"
+
+#: app/lib/server-error-messages.ts
+msgctxt "server-error"
+msgid "児童ポルノと誤認される恐れがあったため、非公開とさせていただきました。判断例については規約をご参照ください。"
+msgstr "因可能被误认为儿童色情内容，已将其设为非公开。判断标准请参考使用条款。"
 
 #: app/routes/($lang)._main.plus._index/components/plus-form.tsx
 msgid "プランの変更・解約は、Google Play ストアアプリの［プロフィール］→［お支払いと定期購入］→［定期購入］から行えます。お支払いは Google が管理しているため、この画面からは変更・解約できません。"
@@ -35725,6 +38027,11 @@ msgstr "问卷调查"
 msgid "高解像度: 縦横2倍の大きさで書き出します。大きく表示したいときや壁紙に。"
 msgstr "高分辨率：以两倍长宽输出。适合需要放大显示或用作壁纸时。"
 
+#: app/lib/server-error-messages.ts
+msgctxt "server-error"
+msgid "タイトルの文字数が不正です"
+msgstr "标题字符数不正确"
+
 #: app/lib/requests-api.ts
 msgid "リクエストの内容を書いてください"
 msgstr "请描述你的约稿内容"
@@ -35745,6 +38052,11 @@ msgstr "{useCount} 次"
 #: app/routes/($lang)._main.plus._index/components/pass-plan-description.tsx
 msgid "¥{0}おトク"
 msgstr "节省 ¥{0}"
+
+#: app/lib/server-error-messages.ts
+msgctxt "server-error"
+msgid "ユーザのブロックに失敗しました。"
+msgstr "拉黑用户失败。"
 
 #: app/components/gacha/gacha-prize-messages.ts
 msgctxt "gacha-prize"
@@ -36004,6 +38316,11 @@ msgstr "倾斜（Y）"
 msgid "シーンが大きすぎます（描画の線を減らしてください）"
 msgstr "场景过大（请减少绘画线条）"
 
+#: app/lib/prompt-keyword-labels.ts
+msgctxt "prompt-keyword"
+msgid "【東方】霧雨魔理沙"
+msgstr "【东方】雾雨魔理沙"
+
 #: app/routes/($lang).requests.$request/route.tsx
 msgid "リクエストを送りました"
 msgstr "已发送约稿"
@@ -36200,6 +38517,11 @@ msgstr "还有 {days} 天 {hours} 小时（周一 0 点）恢复额度"
 msgid "ユーザーページの「…」からミュートすると、ここに並びます。"
 msgstr "从用户主页的“…”菜单将其静音后，会显示在此处。"
 
+#: app/lib/prompt-keyword-labels.ts
+msgctxt "prompt-keyword"
+msgid "【原神】クレー"
+msgstr "【原神】可莉"
+
 #: app/routes/($lang)._main.search/components/search-users-panel.tsx
 msgid "少ない順"
 msgstr "由少到多"
@@ -36208,9 +38530,19 @@ msgstr "由少到多"
 msgid "この条件で表示"
 msgstr "按此条件显示"
 
+#: app/lib/server-error-messages.ts
+msgctxt "server-error"
+msgid "素材画像のアップロードに失敗しました。"
+msgstr "素材图片上传失败。"
+
 #: app/components/user-models/user-model-recommended-settings-fields.tsx
 msgid "例: lowres, bad anatomy, bad hands, watermark"
 msgstr "例：lowres, bad anatomy, bad hands, watermark"
+
+#: app/lib/server-error-messages.ts
+msgctxt "server-error"
+msgid "自分のイベントは通報できません"
+msgstr "无法举报自己的活动"
 
 #: app/components/gacha/gacha-achievements.ts
 msgid "ガチャを合計 500 回引く"
@@ -36227,6 +38559,11 @@ msgstr "缩略图显示"
 #: app/components/guides/guide-article-view.tsx
 msgid "ほかのガイド"
 msgstr "其他指南"
+
+#: app/lib/server-error-messages.ts
+msgctxt "server-error"
+msgid "このヘッダー枠は持っていません"
+msgstr "你没有此页眉位的使用权"
 
 #: app/routes/($lang).settings.profile/components/avatar-frame-studio.tsx
 msgid "明るい背景"
@@ -36246,9 +38583,19 @@ msgctxt "Model List"
 msgid "モデル一覧"
 msgstr "模型列表"
 
+#: app/lib/server-error-messages.ts
+msgctxt "server-error"
+msgid "審査中または承認済みのコメントには異議申し立てできません。"
+msgstr "无法对审核中或已通过的评论提出异议。"
+
 #: app/routes/($lang).generation._index/components/config-view/generation-config-transparent-background.tsx
 msgid "切り抜きに BEN3（MIT）と DINOv3 を使っています"
 msgstr "抠图使用 BEN3 (MIT) 和 DINOv3 技术"
+
+#: app/lib/server-error-messages.ts
+msgctxt "server-error"
+msgid "素材画像が見つからないか、削除権限がありません。"
+msgstr "未找到素材图片，或没有删除权限。"
 
 #: app/utils/image-filter-utils.ts
 msgid "ディープエメラルド"
@@ -36478,6 +38825,11 @@ msgstr "取消生成的退还"
 msgid "もっとポーズ通りに"
 msgstr "更高的姿势还原度"
 
+#: app/lib/server-error-messages.ts
+msgctxt "server-error"
+msgid "取引が多すぎます"
+msgstr "交易过于频繁"
+
 #: app/routes/($lang)._main.models.train/components/lora-training-page.tsx
 msgid "サイト全体の受付: あと {siteLeft} 件"
 msgstr "全站剩余额度: {siteLeft} 个"
@@ -36583,6 +38935,11 @@ msgctxt "Semi-realistic"
 msgid "セミリアル"
 msgstr "半写实"
 
+#: app/lib/server-error-messages.ts
+msgctxt "server-error"
+msgid "動画生成の処理に失敗しました。"
+msgstr "视频生成处理失败。"
+
 #: app/routes/($lang)._main._index/components/home-navigation-sections.tsx
 #: app/routes/($lang)._main.posts._index/components/posts-index-view.tsx
 #: app/routes/($lang)._main.search/components/search-explore.tsx
@@ -36657,6 +39014,11 @@ msgstr "将“{name}”合并到“{0}”。作品的使用 AI 将变为“{1}�
 #: app/routes/($lang).my.events/route.tsx
 msgid "終了日時が今の時刻になります。続けるには編集で日程を変え直す必要があります。"
 msgstr "结束时间将变为当前时间。如需继续，需要通过编辑重新修改日程。"
+
+#: app/lib/server-error-messages.ts
+msgctxt "server-error"
+msgid "画像の取得中にエラーが発生しました"
+msgstr "获取图片时发生错误"
 
 #: app/routes/($lang)._main.themes.proposals.new/route.tsx
 msgid "提案を送りました！"
@@ -36742,6 +39104,11 @@ msgstr "调整缩略图"
 msgid "推しの表示"
 msgstr "应援显示"
 
+#: app/lib/server-error-messages.ts
+msgctxt "server-error"
+msgid "ユーザのミュートの解除に失敗しました。"
+msgstr "取消屏蔽用户失败。"
+
 #: app/routes/($lang)._main.models.u.$id/components/user-model-detail.tsx
 msgid "{licenseLabel}: 可"
 msgstr "{licenseLabel}: 允许"
@@ -36810,6 +39177,11 @@ msgstr "尖端"
 msgid "あまり使わなくなった"
 msgstr "不怎么用了"
 
+#: app/lib/prompt-keyword-labels.ts
+msgctxt "prompt-keyword"
+msgid "雨"
+msgstr "雨"
+
 #: app/routes/($lang)._main.stickers._index/components/sticker-effects-controls.tsx
 #: app/routes/($lang)._main.stickers._index/components/sticker-image-controls.tsx
 #: app/routes/($lang).generation_.studio/components/studio-layer-detail.tsx
@@ -36841,6 +39213,11 @@ msgstr "应援排行榜统计用户收到了多少应援，贡献排行榜统计
 msgid "タップでスタート"
 msgstr "点击开始"
 
+#: app/lib/server-error-messages.ts
+msgctxt "server-error"
+msgid "申し訳ございません。予約投稿時間に作品が2つ集中しています。時間をずらしてご更新ください。"
+msgstr "很抱歉，预约发布的两个作品时间冲突了。请错开时间后重新更新。"
+
 #: app/routes/($lang)._main.new.image/components/post-form-item-advertising.tsx
 msgid "作品のタイトル"
 msgstr "你的标题"
@@ -36849,6 +39226,11 @@ msgstr "你的标题"
 msgctxt "4th anniversary stats"
 msgid "生成機で使われたモデル（2025年7月〜）"
 msgstr "生成器中使用的模型（2025年7月起）"
+
+#: app/lib/server-error-messages.ts
+msgctxt "server-error"
+msgid "ユーザーの作成に失敗しました"
+msgstr "用户创建失败"
 
 #: app/utils/leave-survey.ts
 msgid "絵の品質"
@@ -37116,6 +39498,11 @@ msgstr "已下载{0}个生成信息"
 msgid "生成 約{generationSeconds}秒"
 msgstr "生成约{generationSeconds}秒"
 
+#: app/lib/prompt-keyword-labels.ts
+msgctxt "prompt-keyword"
+msgid "悪魔"
+msgstr "恶魔"
+
 #: app/routes/($lang)._main.pictor-chan._index/components/pictor-chan-profile.tsx
 msgid "ぴくたーちゃんを生成するためのLoRAモデルをダウンロードできます（Google Drive）。"
 msgstr "可下载用于生成 Pictor-chan 的 LoRA 模型（Google Drive）。"
@@ -37257,9 +39644,19 @@ msgstr "作品列表"
 msgid "次"
 msgstr "下一个"
 
+#: app/lib/prompt-keyword-labels.ts
+msgctxt "prompt-keyword"
+msgid "三つ編み"
+msgstr "麻花辫"
+
 #: app/routes/($lang).requests._index/route.tsx
 msgid "コインで描いてもらおう"
 msgstr "用金币约稿吧"
+
+#: app/lib/server-error-messages.ts
+msgctxt "server-error"
+msgid "スタンプが見つかりませんでした。"
+msgstr "未找到贴纸。"
 
 #: app/routes/($lang).generation_.studio/components/studio-side-nav.tsx
 msgid "3D の画面の上に線を描きます。描いた線は「描画」のレイヤーになります"
@@ -37295,6 +39692,11 @@ msgstr "什么是 2.5D（半写实）？"
 #: app/routes/($lang).generation_.studio/components/studio-bottom-bar.tsx
 msgid "コイン不足（{0}必要・残り{1}）"
 msgstr "金币不足（需要 {0} 枚，剩余 {1} 枚）"
+
+#: app/lib/server-error-messages.ts
+msgctxt "server-error"
+msgid "ユーザが存在しません"
+msgstr "用户不存在"
 
 #: app/routes/($lang).generation._index/components/scene-3d/scene-3d-background-panel.tsx
 msgid "この絵をそのまま背景にする（合成）"
@@ -37481,6 +39883,11 @@ msgstr "静默发布"
 #: app/routes/($lang)._main.posts.$post._index/components/comment-appeal-dialog.tsx
 msgid "内容を入力してください"
 msgstr "请输入内容"
+
+#: app/lib/server-error-messages.ts
+msgctxt "server-error"
+msgid "生成履歴の保護の上限"
+msgstr "已达到生成历史保护上限"
 
 #: app/components/model-library/model-library.tsx
 #: app/components/user-models/user-model-browser.tsx
@@ -37707,6 +40114,16 @@ msgstr "今日发布"
 msgid "終了"
 msgstr "已结束"
 
+#: app/lib/prompt-keyword-labels.ts
+msgctxt "prompt-keyword"
+msgid "コタツ"
+msgstr "被炉"
+
+#: app/lib/server-error-messages.ts
+msgctxt "server-error"
+msgid "運営が確認済みです"
+msgstr "已通过运营审核"
+
 #: app/utils/leave-survey.ts
 msgid "投稿・作品ページ"
 msgstr "发布、作品页面"
@@ -37771,6 +40188,11 @@ msgstr "2D"
 #: app/routes/($lang)._main.new.profile._index/components/new-profile-editor-form.tsx
 msgid "入力するとプロフィールに公開されます。ログイン用のメールアドレスとは別です。"
 msgstr "填写后会公开显示在个人资料中，与登录用的邮箱地址不同。"
+
+#: app/lib/prompt-keyword-labels.ts
+msgctxt "prompt-keyword"
+msgid "魔法少女"
+msgstr "魔法少女"
 
 #: app/routes/($lang)._main.models.lora.$name/components/official-lora-article.tsx
 msgid "プロンプトに入れる例"
@@ -37983,6 +40405,11 @@ msgstr "俯视"
 msgid "登録メンバー"
 msgstr "注册成员"
 
+#: app/lib/server-error-messages.ts
+msgctxt "server-error"
+msgid "画像URLが指定されていません"
+msgstr "未指定图片 URL"
+
 #: app/routes/events.wakiaiai/route.tsx
 msgid "クラウドファンディング応援スポンサーさま✨"
 msgstr "众筹应援赞助者✨"
@@ -38012,6 +40439,16 @@ msgstr "例：猫 雨"
 msgid "デイリー"
 msgstr "日榜"
 
+#: app/lib/server-error-messages.ts
+msgctxt "server-error"
+msgid "回答の形が正しくありません。"
+msgstr "回答格式不正确。"
+
+#: app/lib/prompt-keyword-labels.ts
+msgctxt "prompt-keyword"
+msgid "姉"
+msgstr "姐姐"
+
 #: app/routes/($lang)._main.about._index/route.tsx
 msgid "AI生成イラストのコミュニティに参加して、創作活動を楽しみましょう。"
 msgstr "加入 AI 生成插画社区，享受创作的乐趣吧。"
@@ -38019,6 +40456,16 @@ msgstr "加入 AI 生成插画社区，享受创作的乐趣吧。"
 #: app/routes/($lang).generation._index/utils/controlnet-methods.ts
 msgid "強さ 0.5"
 msgstr "权重 0.5"
+
+#: app/lib/server-error-messages.ts
+msgctxt "server-error"
+msgid "画像から表情差分生成中にエラーが発生しました"
+msgstr "从图片生成表情差分时发生错误"
+
+#: app/lib/server-error-messages.ts
+msgctxt "server-error"
+msgid "フォローするユーザーが見つかりませんでした。"
+msgstr "找不到要关注的用户。"
 
 #: app/routes/($lang).generation._index/components/task-view/generation-task-details-view.tsx
 msgid "履歴詳細"
@@ -38106,6 +40553,10 @@ msgstr "更多模型"
 #: app/routes/($lang).generation._index/components/generation-side-tabs-view/generation-coin-history-tab.tsx
 msgid "FLUX生成"
 msgstr "FLUX 生成"
+
+#: app/routes/($lang).events.ai-idol-project/components/character-card.tsx
+msgid "プロンプトをクリップボードにコピーしました"
+msgstr "提示词已复制到剪贴板"
 
 #: app/routes/($lang)._main.specified-commercial-transaction-act/route.tsx
 msgctxt "Specified Commercial Transaction Act Details"
@@ -38261,6 +40712,11 @@ msgstr "秋"
 msgid "3D のぴくたーちゃんが走るミニゲーム。ジャンプで障害物をよけて、コインを集めながら 15 のステージを走りぬけよう。"
 msgstr "3D Pictor-chan 奔跑的小游戏。跳跃躲避障碍、收集金币，跑完全部 15 个关卡吧。"
 
+#: app/lib/server-error-messages.ts
+msgctxt "server-error"
+msgid "処理中にエラーが発生しました"
+msgstr "处理过程中发生错误"
+
 #: app/routes/($lang).generation._index/components/scene-3d/scene-light-editor.tsx
 msgid "ネオン青"
 msgstr "霓虹蓝"
@@ -38322,6 +40778,16 @@ msgstr "这是尚未公开的主题"
 msgid "運営が確認してこの年齢区分に設定しました"
 msgstr "官方已确认并设置为此年龄分级"
 
+#: app/lib/server-error-messages.ts
+msgctxt "server-error"
+msgid "コメントのいいねに失敗しました。"
+msgstr "对评论点赞失败。"
+
+#: app/lib/server-error-messages.ts
+msgctxt "server-error"
+msgid "ただいま一時的に停止しております。"
+msgstr "目前处于暂时停用状态。"
+
 #: app/routes/($lang)._main.themes.proposals.new/route.tsx
 msgid "この日はまだ受付前です（3か月先までの日を提案できます）"
 msgstr "该日期暂未开放（最多可提前3个月提案）"
@@ -38356,6 +40822,11 @@ msgstr "本月免费名额：剩余 {freeLeft} 次（每月共 {freeSlots} 次�
 #: app/routes/($lang).requests.open.new/route.tsx
 msgid "採用した作品を実績として公開してOK"
 msgstr "允许将采纳的作品作为约稿作品公开"
+
+#: app/lib/prompt-keyword-labels.ts
+msgctxt "prompt-keyword"
+msgid "黒目"
+msgstr "黑瞳"
 
 #: app/routes/($lang)._main.models.upload/components/user-model-upload-form.tsx
 msgid "アップロードしたモデルは全ユーザーが生成に使えるよう公開されます"
@@ -38455,6 +40926,11 @@ msgstr "如果有年付或折扣的话会继续使用"
 msgid "残り {remaining} / {totalCount}・1 回あたり合計 {totalRate}"
 msgstr "剩余 {remaining} / {totalCount}、单次共计 {totalRate}"
 
+#: app/lib/server-error-messages.ts
+msgctxt "server-error"
+msgid "プロモーション作品は1週間に1度までです。"
+msgstr "推广作品每周仅限 1 次。"
+
 #: app/components/auto-translated-text.tsx
 msgid "翻訳済み"
 msgstr "已翻译"
@@ -38537,6 +41013,11 @@ msgstr "所有小说"
 msgid "レトロ・昭和"
 msgstr "复古、昭和风"
 
+#: app/lib/prompt-keyword-labels.ts
+msgctxt "prompt-keyword"
+msgid "屋上"
+msgstr "天台"
+
 #: app/routes/($lang).events._index/route.tsx
 msgid "開催中のイベント・企画"
 msgstr "进行中的活动与企划"
@@ -38606,6 +41087,11 @@ msgstr "订阅期结束后，本方案的所有权益均将失效。"
 msgid "処理中…"
 msgstr "处理中…"
 
+#: app/lib/prompt-keyword-labels.ts
+msgctxt "prompt-keyword"
+msgid "道路"
+msgstr "道路"
+
 #: app/components/pictor-run/pictor-run-wardrobe.ts
 msgid "みずいろのシャツ"
 msgstr "天蓝色衬衫"
@@ -38658,6 +41144,11 @@ msgstr "阅读更多"
 #: app/routes/($lang).generation._index/components/photo-composite/photo-composite-dialog.tsx
 msgid "見た目だけを決めます。服・動作・持ち物は②の場面で入ります。空欄ならこのサンプルの女の子です。"
 msgstr "仅决定外观。服装、动作、持有物将在②场景中加入。留空则使用此示例女孩。"
+
+#: app/lib/server-error-messages.ts
+msgctxt "server-error"
+msgid "元の画像が見つかりません"
+msgstr "找不到原图"
 
 #: app/routes/($lang).generation._index/components/generation-config-restoration.tsx
 msgid "この作品はプロンプトが非公開のため、読み込める情報がありませんでした。"
@@ -38755,6 +41246,11 @@ msgstr "还没有已回复的评论"
 msgid "色彩"
 msgstr "色彩"
 
+#: app/lib/prompt-keyword-labels.ts
+msgctxt "prompt-keyword"
+msgid "ロング"
+msgstr "长发"
+
 #: app/components/gacha/gacha-prize-messages.ts
 msgctxt "gacha-prize"
 msgid "水玉リング"
@@ -38767,6 +41263,11 @@ msgstr "标签中未带“小说”的小说也会一起显示在这里"
 #: app/routes/($lang).r._index/components/sensitive-home-about.tsx
 msgid "R18 シリーズ"
 msgstr "R18 系列"
+
+#: app/lib/prompt-keyword-labels.ts
+msgctxt "prompt-keyword"
+msgid "カラフル"
+msgstr "色彩斑斓"
 
 #: app/components/genre-works/genre-works-config.ts
 msgid "これまでに人気の R18 2.5D 作品"
@@ -38828,6 +41329,11 @@ msgstr "确定要删除这条评论吗？"
 msgid "ここからスタート"
 msgstr "从这里开始"
 
+#: app/lib/server-error-messages.ts
+msgctxt "server-error"
+msgid "停止が見つかりません"
+msgstr "找不到暂停信息"
+
 #: app/routes/($lang)._main.themes._index/components/user-hosted-themes-section.tsx
 #: app/routes/($lang)._main.themes.new/route.tsx
 msgid "お題を立てる"
@@ -38836,6 +41342,11 @@ msgstr "发起主题"
 #: app/routes/($lang).generation._index/components/photo-composite/photo-composite-dialog.tsx
 msgid "位置と大きさ"
 msgstr "位置与大小"
+
+#: app/lib/server-error-messages.ts
+msgctxt "server-error"
+msgid "私のページも見に行ってくださいね、よろしくお願いします"
+msgstr "也请去看看我的主页吧，请多关照"
 
 #: app/components/button/follow-button.tsx
 msgid "解除する"
@@ -38910,9 +41421,19 @@ msgstr "你"
 msgid "紐付け解除"
 msgstr "解除绑定"
 
+#: app/lib/prompt-keyword-labels.ts
+msgctxt "prompt-keyword"
+msgid "兄弟"
+msgstr "兄弟姐妹"
+
 #: app/routes/($lang)._main.settings.completed._index/components/new-settings-completed.tsx
 msgid "あなたの作品をたくさんの人に見てもらおう"
 msgstr "让更多人看到你的作品吧"
+
+#: app/lib/prompt-keyword-labels.ts
+msgctxt "prompt-keyword"
+msgid "カップル"
+msgstr "情侣"
 
 #: app/routes/($lang).settings.profile/components/setting-profile-form.tsx
 msgid "プロフィール画像やヘッダー画像にR-18画像は掲載できません。画像は保存すると反映されます。"
@@ -39203,6 +41724,11 @@ msgstr "推荐作品"
 msgid "Enter で追加（例: 水彩, 背景）"
 msgstr "按 Enter 添加（例：水彩，背景）"
 
+#: app/lib/server-error-messages.ts
+msgctxt "server-error"
+msgid "メモ作成数の上限"
+msgstr "笔记创建数上限"
+
 #: app/routes/($lang).generation.demonstration/components/submission-view/generation-demo-submit-operation-parts.tsx
 msgid "2枚消費"
 msgstr "消耗2张"
@@ -39439,6 +41965,11 @@ msgctxt "meta"
 msgid "最新・人気のAIフォト・3D作品の一覧です。実写風・3DのAI画像を、使われたモデルやプロンプトと一緒に探せます。"
 msgstr "浏览最新、最热门的 AI 照片和 3D 图片，以及所使用的模型和提示词。"
 
+#: app/lib/prompt-keyword-labels.ts
+msgctxt "prompt-keyword"
+msgid "ツインテール"
+msgstr "双马尾"
+
 #: app/routes/($lang)._main.posts.$post._index/components/report-dialog.tsx
 msgid "詳細（任意）"
 msgstr "详情（选填）"
@@ -39519,9 +42050,19 @@ msgstr "尺寸"
 msgid "リクエストとプラン"
 msgstr "约稿与方案"
 
+#: app/lib/server-error-messages.ts
+msgctxt "server-error"
+msgid "開催期間は1か月以内に設定してください"
+msgstr "举办期间请设置在 1 个月以内"
+
 #: app/routes/($lang)._main.plus._index/components/plus-faq.tsx
 msgid "はい。生成機とこのプランのページは英語で表示され、プロンプトも英語で書けます。一部のアカウントの画面と、ほかのユーザーが書いた文は日本語のままです。"
 msgstr "是的。生成器和该方案页面以英文显示，提示词也可以用英文编写。部分账号界面和其他用户写的文本仍为日语。"
+
+#: app/lib/prompt-keyword-labels.ts
+msgctxt "prompt-keyword"
+msgid "天使"
+msgstr "天使"
 
 #: app/routes/($lang)._main.models.lora.$name/components/official-lora-article.tsx
 msgid "ほかの公式 LoRA"
@@ -39560,9 +42101,19 @@ msgstr "自收到起 30 天（每天最多 300 枚）"
 msgid "全年齢の作品が見つからないため、R18作品を表示しています。"
 msgstr "未找到全年龄作品，因此显示R18作品。"
 
+#: app/lib/server-error-messages.ts
+msgctxt "server-error"
+msgid "コインが足りません"
+msgstr "金币不足"
+
 #: app/components/achievements/achievement-settings-card.tsx
 msgid "バッジ"
 msgstr "徽章"
+
+#: app/lib/server-error-messages.ts
+msgctxt "server-error"
+msgid "画像の取得に失敗しました"
+msgstr "获取图片失败"
 
 #: app/components/pictor-run/pictor-run-wardrobe.ts
 msgid "おうかん"
@@ -39616,6 +42167,11 @@ msgstr "年龄确认"
 msgid "異議申し立てを受け付けています。確認をお待ちください。"
 msgstr "已受理申诉，请等待审核。"
 
+#: app/lib/server-error-messages.ts
+msgctxt "server-error"
+msgid "この名前のモデルは追加できません"
+msgstr "无法添加此名称的模型"
+
 #: app/routes/($lang).generation_.studio/utils/studio-doll-shape.ts
 msgid "子ども"
 msgstr "儿童"
@@ -39651,6 +42207,11 @@ msgstr "还没有可显示的推荐作品。"
 #: app/routes/($lang).video-generation._index/components/video-settings.tsx
 msgid "縦 9:16"
 msgstr "竖向 9:16"
+
+#: app/lib/server-error-messages.ts
+msgctxt "server-error"
+msgid "説明文は4000文字以下で入力してください"
+msgstr "说明文请控制在 4000 字以内"
 
 #. placeholder {0}: Math.round(MEMBER_BONUS_RATE * 100)
 #: app/routes/($lang).settings.points/components/purchase-premium-coins-dialog.tsx
@@ -39716,6 +42277,11 @@ msgstr "剪刀手"
 #: app/routes/($lang)._main.plus._index/components/plus-coin-guide.tsx
 msgid "1回1枚・ライト以上"
 msgstr "每次 1 张，Lite 及以上"
+
+#: app/lib/server-error-messages.ts
+msgctxt "server-error"
+msgid "タグは5個まで設定できます"
+msgstr "最多可设置 5 个标签"
 
 #: app/components/style-creators/style-names.ts
 msgid "ちびキャラ・デフォルメ"
@@ -39808,6 +42374,21 @@ msgstr "可以用日语写提示词吗？"
 #: app/routes/($lang)._main.stickers._index/route.tsx
 msgid "3. 自分でも作ってみる"
 msgstr "3. 自己制作"
+
+#: app/lib/server-error-messages.ts
+msgctxt "server-error"
+msgid "タイトルは1文字以上80文字以下で入力してください"
+msgstr "标题请输入 1 到 80 个字符"
+
+#: app/lib/server-error-messages.ts
+msgctxt "server-error"
+msgid "ユーザのブロックの解除に失敗しました。"
+msgstr "解除用户屏蔽失败。"
+
+#: app/lib/server-error-messages.ts
+msgctxt "server-error"
+msgid "トークンの生成に失敗した。"
+msgstr "令牌生成失败。"
 
 #: app/routes/($lang).settings.points/components/support-ranking-section.tsx
 msgid "週間貢献 pt"
@@ -39967,6 +42548,16 @@ msgstr "回复 {0}"
 msgid "トップの「おすすめ作品」の先頭に 7 日間表示されます"
 msgstr "在首页“推荐作品”的最前面显示 7 天"
 
+#: app/lib/server-error-messages.ts
+msgctxt "server-error"
+msgid "この作品はAI評価の対象外です"
+msgstr "此作品不在 AI 评分范围内"
+
+#: app/lib/prompt-keyword-labels.ts
+msgctxt "prompt-keyword"
+msgid "主題"
+msgstr "主题"
+
 #: app/utils/pictor-chan-lines.ts
 msgid "作品の閲覧が趣味のわたしでも、このページは見たことがありません！"
 msgstr "就算是把看作品当爱好的我，也从没见过这个页面！"
@@ -40023,6 +42614,11 @@ msgctxt "meta"
 msgid "List of your bookmarked works"
 msgstr "书签作品列表"
 
+#: app/lib/server-error-messages.ts
+msgctxt "server-error"
+msgid "生成されたメッセージが見つかりません"
+msgstr "找不到已生成的消息"
+
 #: app/utils/login-flow.ts
 msgid "このアカウントは利用できません。お問い合わせください。"
 msgstr "此账号已禁用。请联系客服。"
@@ -40077,9 +42673,19 @@ msgstr "未找到符合条件的作品"
 msgid "まずは無料で試してみてね"
 msgstr "先免费试试吧！"
 
+#: app/lib/prompt-keyword-labels.ts
+msgctxt "prompt-keyword"
+msgid "狐娘"
+msgstr "狐娘"
+
 #: app/routes/($lang)._main.pictor-chan._index/components/pictor-chan-game-section.tsx
 msgid "草原、ネオン街、海の底、星の世界…走るほど景色が変わる"
 msgstr "草原、霓虹都市、海底、星空……跑得越远，风景越多变"
+
+#: app/lib/server-error-messages.ts
+msgctxt "server-error"
+msgid "アップスケールサイズが不正です"
+msgstr "超分辨率倍率无效"
 
 #: app/routes/($lang).generation_.studio/utils/studio-pose-presets.ts
 #: app/routes/($lang).generation._index/utils/scene-3d.ts
@@ -40114,6 +42720,11 @@ msgstr "应用版"
 #: app/routes/($lang)._main.help._index/components/help-sections.ts
 msgid "生成画面でプロンプト（呪文）を書く"
 msgstr "在生成界面写提示词"
+
+#: app/lib/prompt-keyword-labels.ts
+msgctxt "prompt-keyword"
+msgid "朝"
+msgstr "早晨"
 
 #: app/routes/($lang).generation_.studio/utils/studio-doll-shape.ts
 msgid "少女"
@@ -40167,6 +42778,11 @@ msgstr "英文个人资料"
 #: app/routes/($lang)._main.plus._index/components/plus-coin-uses.tsx
 msgid "作品の宣伝枠や、クリエイターへのリクエストにも"
 msgstr "还能用于作品推广和向创作者约稿"
+
+#: app/lib/prompt-keyword-labels.ts
+msgctxt "prompt-keyword"
+msgid "【東方】魂魄妖夢"
+msgstr "【东方】魂魄妖梦"
 
 #. placeholder {0}: toDateTimeText(state.endsAt, locale)
 #: app/routes/($lang)._main.posts.$post._index/components/work-promotion-button.tsx
@@ -40238,6 +42854,16 @@ msgstr "R18 写实"
 #: app/routes/($lang)._main.help._index/components/help-sections.ts
 msgid "閲覧・投稿・いいね・コメントは無料です。画像生成も毎日のフリーコインで無料で使えます。たくさん生成したい方向けに有料プランもあります。"
 msgstr "浏览、发布、点赞和评论都是免费的。使用每日免费金币也可以免费生成图片。如果想生成更多，还有付费方案可选。"
+
+#: app/lib/prompt-keyword-labels.ts
+msgctxt "prompt-keyword"
+msgid "男の子"
+msgstr "男孩"
+
+#: app/lib/server-error-messages.ts
+msgctxt "server-error"
+msgid "FANZA の販売ページは https:// から始まる URL で入力してください。"
+msgstr "FANZA 的销售页面请输入以 https:// 开头的 URL。"
 
 #: app/routes/($lang)._main.posts.$post._index/components/sticker-dialog-options.tsx
 msgid "固定"
@@ -40382,6 +43008,11 @@ msgstr "选择头像框"
 msgid "いいねが多い作品が上位になります。上位の作品はこのページで王冠付きで紹介されます。"
 msgstr "获赞较多的作品排名靠前。排名前列的作品将在本页带皇冠展示。"
 
+#: app/lib/prompt-keyword-labels.ts
+msgctxt "prompt-keyword"
+msgid "海"
+msgstr "大海"
+
 #: app/routes/($lang)._main.presskit._index/route.tsx
 msgid "・当サービスが支援または推奨しているかのような印象を与える使用は禁止します"
 msgstr "• 禁止以暗示本服务支持或推荐的方式使用"
@@ -40423,6 +43054,11 @@ msgstr "关于“{tagLabel}”的AI插画"
 #: app/routes/($lang)._main.help._index/components/help-sections.ts
 msgid "もっと生成したいなら"
 msgstr "想生成更多？"
+
+#: app/lib/server-error-messages.ts
+msgctxt "server-error"
+msgid "ユーザの設定の更新に失敗しました。"
+msgstr "更新用户设置失败。"
 
 #: app/components/work/work-auto-moderation.tsx
 msgid "「判定が違う」と運営にお知らせしました。確認までお待ちください。"
@@ -40517,6 +43153,11 @@ msgstr "按标签浏览作品"
 #: app/routes/($lang)._main.posts.$post.image.edit._index/components/edit-image-form-uploader.tsx
 msgid "PNG情報の取得と反映処理をいたしました、画像の種類によっては取得できていない場合があります"
 msgstr "已获取并应用PNG信息，某些类型的图片可能无法获取"
+
+#: app/lib/server-error-messages.ts
+msgctxt "server-error"
+msgid "画像ファイルではありません"
+msgstr "不是图片文件"
 
 #: app/routes/($lang).generation._index/components/generation-user-model-from-url.tsx
 msgid "モデルを読み込めませんでした。削除された可能性があります"
@@ -40658,6 +43299,11 @@ msgstr "高质量作品"
 msgctxt "meta"
 msgid "{title} - AIイラストのイベント・コンテスト"
 msgstr "{title} - AI插画活动与比赛"
+
+#: app/lib/server-error-messages.ts
+msgctxt "server-error"
+msgid "必要個所のモザイクが規定より薄いか、無加工のため、モザイクの追加を実施しました。詳細は規約をご覧ください。"
+msgstr "因必要部分的马赛克比规定更薄或未经处理，系统已自动追加马赛克。详情请参阅使用条款。"
 
 #: app/routes/($lang)._main.rankings._index/components/ranking-header.tsx
 msgid "最高いいね数で順位付け"
@@ -40835,6 +43481,11 @@ msgstr "免费试用"
 msgid "投稿から{holdMinutes}分たっても公開のままなら、フリーコイン{coins}枚が届きます。"
 msgstr "投稿 {holdMinutes} 分钟后仍保持公开，即可获得 {coins} 枚免费代币。"
 
+#: app/lib/server-error-messages.ts
+msgctxt "server-error"
+msgid "スタンプの公開状態の変更に失敗しました"
+msgstr "修改贴纸公开状态失败"
+
 #: app/routes/($lang).generation_.studio/utils/studio-expression.ts
 msgid "お"
 msgstr "哦"
@@ -40864,6 +43515,11 @@ msgstr "回复期限"
 msgctxt "Invite program"
 msgid "招待特典"
 msgstr "邀请计划"
+
+#: app/lib/prompt-keyword-labels.ts
+msgctxt "prompt-keyword"
+msgid "シチュエーション"
+msgstr "情境"
 
 #: app/routes/($lang)._main.themes.proposals.new/route.tsx
 #: app/routes/($lang).generation_.studio/components/studio-page.tsx
@@ -40931,6 +43587,11 @@ msgstr "没有符合条件的系列。"
 msgctxt "Tue"
 msgid "火"
 msgstr "周二"
+
+#: app/lib/server-error-messages.ts
+msgctxt "server-error"
+msgid "同じ画像が既に投稿されています"
+msgstr "相同图片已被发布"
 
 #: app/routes/($lang).my.histories/route.tsx
 msgid "運営の対応"
@@ -41124,6 +43785,11 @@ msgstr "搜索作品并参考生成！"
 msgid "公開されているモデルやプロンプトを参考にできます。"
 msgstr "你可以参考创作者公开的模型和提示词。"
 
+#: app/lib/prompt-keyword-labels.ts
+msgctxt "prompt-keyword"
+msgid "大人な男性"
+msgstr "成年男性"
+
 #: app/routes/($lang).events.aipictors-4th-anniversary/route.tsx
 msgid "記念作品を投稿する"
 msgstr "发布纪念作品"
@@ -41131,6 +43797,11 @@ msgstr "发布纪念作品"
 #: app/routes/($lang).requests.plans.$plan/route.tsx
 msgid "このプランを通報"
 msgstr "举报此方案"
+
+#: app/lib/prompt-keyword-labels.ts
+msgctxt "prompt-keyword"
+msgid "夫婦"
+msgstr "夫妻"
 
 #: app/routes/($lang).my.events/route.tsx
 msgid "イベントの状態を更新しました"
@@ -41143,6 +43814,11 @@ msgstr "精通"
 #: app/utils/leave-survey.ts
 msgid "アプリが落ちる・固まる"
 msgstr "应用崩溃或卡顿"
+
+#: app/lib/server-error-messages.ts
+msgctxt "server-error"
+msgid "モデレータ情報が不正です。"
+msgstr "管理员信息无效。"
 
 #: app/routes/($lang)._main.posts.$post._index/components/ai-evaluation-display.tsx
 msgid "他のユーザーには表示されません"
@@ -41361,6 +44037,11 @@ msgstr "添加后，即可从作品评论区的贴纸按钮中使用。"
 msgid "作りたい内容を書きます。英語のキーワードでも、日本語の文章でも大丈夫です。"
 msgstr "填写你想要生成的内容。使用英文关键词或日文句子都可以。"
 
+#: app/lib/server-error-messages.ts
+msgctxt "server-error"
+msgid "ユーザー情報を確認できません"
+msgstr "无法确认用户信息"
+
 #: app/components/plus-member-notice.tsx
 msgid "1か月休む・プランを変える"
 msgstr "暂停一个月或更换方案"
@@ -41442,6 +44123,11 @@ msgctxt "Normal"
 msgid "標準"
 msgstr "标准"
 
+#: app/lib/server-error-messages.ts
+msgctxt "server-error"
+msgid "利用可能なコストが不足しています"
+msgstr "可用余额不足"
+
 #: app/routes/($lang)._main.help._index/components/help-sections.ts
 msgid "英語の表示は、メニューの言語の切り替えから選べます。"
 msgstr "可在菜单中切换网站语言。"
@@ -41516,6 +44202,11 @@ msgstr "专业团队详细审核"
 #: app/routes/($lang).generation_.studio/utils/studio-pair-poses.ts
 msgid "正常位"
 msgstr "正常位"
+
+#: app/lib/server-error-messages.ts
+msgctxt "server-error"
+msgid "IPアドレスの検証に失敗しました"
+msgstr "IP 地址验证失败"
 
 #: app/routes/($lang).generation._index/components/generation-task-sheet-view-content.tsx
 msgid "手や指など、気になるところだけ描き直せます"
@@ -41660,6 +44351,11 @@ msgstr "（详情）"
 msgid "逆の順にする"
 msgstr "倒序"
 
+#: app/lib/prompt-keyword-labels.ts
+msgctxt "prompt-keyword"
+msgid "水彩"
+msgstr "水彩"
+
 #: app/routes/($lang).generation._index/components/config-view/generation-config-output.tsx
 msgid "高解像度は1枚ずつ"
 msgstr "高分辨率每次1张"
@@ -41676,6 +44372,11 @@ msgstr "特别"
 #: app/routes/($lang)._main.help._index/components/help-sections.ts
 msgid "コインでイラストを依頼する・受ける流れと期限"
 msgstr "用金币约稿和接稿：流程与期限"
+
+#: app/lib/server-error-messages.ts
+msgctxt "server-error"
+msgid "申し訳ございません、スタイルの変更はできません。"
+msgstr "抱歉，无法更改样式。"
 
 #: app/routes/($lang)._main.new.image/components/post-form-auto-mosaic-bar.tsx
 msgid "モザイクのおすすめ"
@@ -41720,6 +44421,11 @@ msgstr "{0} 获得"
 #: app/routes/($lang)._main.models.train/components/lora-training-page.tsx
 msgid "LoRA の学習を使うにはログインしてください"
 msgstr "请登录以使用 LoRA 训练功能"
+
+#: app/lib/server-error-messages.ts
+msgctxt "server-error"
+msgid "対象範囲が不正です。"
+msgstr "作用范围不正确。"
 
 #: app/components/pictor-run/pictor-run-wardrobe.ts
 msgid "ねこみみ"
@@ -41792,6 +44498,11 @@ msgstr "否（未满 18 岁）"
 #: app/routes/($lang).r._index/components/sensitive-display-settings.tsx
 msgid "ユーザーのミュート"
 msgstr "已屏蔽用户"
+
+#: app/lib/server-error-messages.ts
+msgctxt "server-error"
+msgid "公式・運営と紛らわしい名前は使えません。別の名前にしてください"
+msgstr "不能使用与官方或管理账号容易混淆的名字。请选择其他名称。"
 
 #: app/routes/($lang).generation._index/components/submission-view/lite-day-trial-followup-dialog.tsx
 msgid "今日は無料で作る"
@@ -41915,6 +44626,11 @@ msgstr "“{0}”"
 #: app/routes/($lang).my._index/components/works-series-add-button.tsx
 msgid "シリーズを作ってみましょう"
 msgstr "来创建一个系列吧"
+
+#: app/lib/prompt-keyword-labels.ts
+msgctxt "prompt-keyword"
+msgid "複数人"
+msgstr "多人"
 
 #: app/routes/($lang)._main.search/components/search-box.tsx
 msgid "すべての言葉を含む作品を検索"
@@ -42166,10 +44882,20 @@ msgstr "作为作品投稿"
 msgid "作品画面の開発などにコントリビュート頂いております。"
 msgstr "对作品页面的开发等工作做出了贡献。"
 
+#: app/lib/server-error-messages.ts
+msgctxt "server-error"
+msgid "送信者が見つかりません"
+msgstr "找不到发送者"
+
 #: app/routes/($lang)._main.models.$model/components/ai-model-detail-section.tsx
 #: app/routes/($lang)._main.models.lora.$name/components/official-lora-article.tsx
 msgid "特徴"
 msgstr "特点"
+
+#: app/lib/prompt-keyword-labels.ts
+msgctxt "prompt-keyword"
+msgid "森"
+msgstr "森林"
 
 #: app/routes/($lang).r._index/components/sensitive-display-settings.tsx
 msgid "タグのミュート"
@@ -42213,6 +44939,11 @@ msgstr "今日剩余次数：{0}"
 #: app/routes/($lang).events/components/user-event-editor-page.tsx
 msgid "日本時間で入力してください。開始日時より後、かつ開催期間が1か月以内になるように指定してください。"
 msgstr "请输入日本时间。指定的时间需在开始时间之后，且举办期间需在1个月以内。"
+
+#: app/lib/server-error-messages.ts
+msgctxt "server-error"
+msgid "キャラクター自動作成付き表情差分生成中にエラーが発生しました"
+msgstr "在生成附带角色自动创建的表情差分时发生错误。"
 
 #: app/routes/($lang)._main.models.train/components/lora-training-page.tsx
 msgid "1 件 20〜30 分ほどかかります"
@@ -42270,6 +45001,11 @@ msgctxt "Sideways"
 msgid "横"
 msgstr "横向"
 
+#: app/lib/server-error-messages.ts
+msgctxt "server-error"
+msgid "統合先には表示中の別のモデルを選んでください"
+msgstr "请选择当前显示的另一个模型作为合并目标。"
+
 #: app/components/work/work-viewer-dialog.tsx
 #: app/routes/($lang)._main.posts.$post._index/components/work-images-end-card.tsx
 msgid "次の作品"
@@ -42305,6 +45041,11 @@ msgstr "2.5D"
 msgid "空いている日を探しています"
 msgstr "正在寻找可用日期"
 
+#: app/lib/server-error-messages.ts
+msgctxt "server-error"
+msgid "赤十字マークの利用は法律で禁止されているため、投稿できません。色を変更するか、モザイクをかけるなどしてから再投稿をお願いします。詳細は規約をご覧ください。"
+msgstr "法律禁止使用红十字标志，因此无法发布。请在更改颜色或添加马赛克等修改后再次发布。详情请参阅使用条款。"
+
 #: app/routes/($lang)._main.models.upload/components/user-model-upload-form.tsx
 msgid ".safetensors のみ（安全のため .ckpt / .pt は使えません）"
 msgstr "仅限 .safetensors（出于安全原因，无法使用 .ckpt / .pt）"
@@ -42313,9 +45054,19 @@ msgstr "仅限 .safetensors（出于安全原因，无法使用 .ckpt / .pt）"
 msgid "ユーザーページの項目"
 msgstr "用户页面项目"
 
+#: app/lib/server-error-messages.ts
+msgctxt "server-error"
+msgid "作品の更新に失敗しました"
+msgstr "作品更新失败"
+
 #: app/components/requests/user-request-plans-section.tsx
 msgid "内容を自由に決めてリクエスト"
 msgstr "自定义约稿"
+
+#: app/lib/server-error-messages.ts
+msgctxt "server-error"
+msgid "1日あたり3枚下書き、アーカイブできます。"
+msgstr "每天可以存入3份草稿或存档。"
 
 #: app/routes/($lang).generation._index/components/config-view/generation-config-noise.tsx
 msgid "弱め: いつもの絵に近い"
@@ -42448,6 +45199,11 @@ msgstr "收到投稿后无法撤回"
 msgid "落書きやラフの線から仕上げる"
 msgstr "从涂鸦或草图线条完成作品"
 
+#: app/lib/server-error-messages.ts
+msgctxt "server-error"
+msgid "上限"
+msgstr "上限"
+
 #: app/components/gacha/gacha-prize-messages.ts
 msgctxt "gacha-prize"
 msgid "ピンクのチェックの輪と、てっぺんのリボン"
@@ -42485,6 +45241,11 @@ msgstr "烛光"
 #: app/routes/($lang)._main.promotion._index/components/promotion-guide-page.tsx
 msgid "プランの特典で（週1作品）"
 msgstr "方案专属特权（每周1部作品）"
+
+#: app/lib/server-error-messages.ts
+msgctxt "server-error"
+msgid "申し訳ございません、1日あたり30枚まで投稿できます。翌日以降の予約投稿は可能です。"
+msgstr "抱歉，每天最多可发布30份作品。你可以预约在次日以后发布。"
 
 #: app/routes/($lang).video-generation._index/components/video-generation-page.tsx
 msgid "桜並木を走る女の子"
@@ -42580,10 +45341,20 @@ msgctxt "meta"
 msgid "推薦作品一覧"
 msgstr "推荐作品列表"
 
+#: app/lib/server-error-messages.ts
+msgctxt "server-error"
+msgid "プロンプトが長すぎます"
+msgstr "提示词太长了"
+
 #: app/config.ts
 msgctxt "meta"
 msgid "You can configure your tag mute settings"
 msgstr "你可以配置标签屏蔽设置"
+
+#: app/lib/prompt-keyword-labels.ts
+msgctxt "prompt-keyword"
+msgid "姉妹"
+msgstr "姐妹"
 
 #: app/routes/($lang)._main.models.$model/components/ai-model-detail-section.tsx
 #: app/routes/($lang)._main.models.lora.$name/components/official-lora-article.tsx
@@ -42633,6 +45404,11 @@ msgstr "使用指南｜通过 Pictor-chan 的四格漫画了解发布、AI 生�
 #: app/routes/($lang)._main.help._index/components/help-sections.ts
 msgid "投稿した作品の年齢区分が R18 などに変わっていました"
 msgstr "我的作品的年龄分级被更改了（例如改为 R18）"
+
+#: app/lib/prompt-keyword-labels.ts
+msgctxt "prompt-keyword"
+msgid "女の子"
+msgstr "女孩"
 
 #: app/routes/($lang).requests.plans.$plan/route.tsx
 msgid "修正"
@@ -42708,6 +45484,11 @@ msgstr "条款"
 msgctxt "Premium"
 msgid "プレミアムプラン"
 msgstr "Premium 方案"
+
+#: app/lib/prompt-keyword-labels.ts
+msgctxt "prompt-keyword"
+msgid "コンサート"
+msgstr "演唱会"
 
 #: app/routes/($lang)._main.plus._index/components/plus-faq.tsx
 msgid "はい。月払いの方は、解約の画面から「1か月休止」を選べます。今の期間の終わりから1か月、請求もプランも止まり、1か月後に自動で再開します。休止の予約はこのページから取り消せます。"

@@ -33,6 +33,7 @@ import {
 import { getBase64FromImageUrl } from "~/utils/get-base64-from-image-url"
 import { toLocalizedErrorMessage } from "~/utils/localized-error-message"
 import { uploadPublicImage } from "~/utils/upload-public-image"
+import { getOriginalErrorMessage } from "~/lib/server-error-messages"
 
 type Props = {
   children: React.ReactNode
@@ -200,7 +201,7 @@ export function CreateAlbumDialog(props: Props) {
       props.refetch()
     } catch (error) {
       // 入力した内容は残したまま、ダイアログの中で理由を出す
-      const message = error instanceof Error ? error.message : ""
+      const message = getOriginalErrorMessage(error)
       if (message.includes("スラッグ")) {
         setIsSlugEditing(true)
         setSubmitError(

@@ -89,6 +89,7 @@ import {
   renderPhotoCompositeMask,
 } from "~/routes/($lang).generation._index/utils/photo-composite"
 import { uploadPublicImage } from "~/utils/upload-public-image"
+import { getOriginalErrorMessage } from "~/lib/server-error-messages"
 
 type Props = {
   termsText: string
@@ -674,11 +675,11 @@ export function GenerationSubmissionView(props: Props) {
           message: "onCreateTask threw",
           details: { name: error.name, message: error.message },
         })
-        if (error.message.includes("コイン残高が不足")) {
+        if (getOriginalErrorMessage(error).includes("コイン残高が不足")) {
           setIsCoinShortageOpen(true)
           return
         }
-        if (error.message.includes("Gemini の枠")) {
+        if (getOriginalErrorMessage(error).includes("Gemini の枠")) {
           setIsGeminiLimitOpen(true)
           return
         }

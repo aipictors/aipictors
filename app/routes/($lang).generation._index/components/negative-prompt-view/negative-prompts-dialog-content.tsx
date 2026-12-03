@@ -12,6 +12,8 @@ import {
   DialogFooter,
   DialogHeader,
 } from "~/components/ui/dialog"
+import { useLocale } from "~/hooks/use-locale"
+import { translatePromptKeywordLabel } from "~/lib/prompt-keyword-labels"
 import { ScrollArea } from "~/components/ui/scroll-area"
 import { NegativePromptCategoryIcon } from "~/routes/($lang).generation._index/components/negative-prompt-view/negative-prompt-category-icon"
 import type { PromptCategoryContextFragment } from "~/routes/($lang).generation._index/contexts/generation-query-context"
@@ -24,7 +26,8 @@ type Props = {
 }
 
 export function NegativePromptsDialogContent(props: Props) {
-  const { t } = useLingui()
+  const { t, i18n } = useLingui()
+  const locale = useLocale()
   const defaultOpenCategories = props.negativePromptCategories
     .filter((category) =>
       category.prompts.some((prompt) =>
@@ -49,7 +52,13 @@ export function NegativePromptsDialogContent(props: Props) {
                   <div className="flex flex-col space-y-2">
                     <div className="flex gap-x-4">
                       <NegativePromptCategoryIcon name={promptCategory.name} />
-                      <p>{promptCategory.name}</p>
+                      <p>
+                        {translatePromptKeywordLabel(
+                          i18n,
+                          locale,
+                          promptCategory.name,
+                        )}
+                      </p>
                     </div>
                   </div>
                 </AccordionTrigger>
@@ -67,7 +76,12 @@ export function NegativePromptsDialogContent(props: Props) {
                         props.onSelect(prompt.id)
                       }}
                     >
-                      {prompt.name}
+                      {translatePromptKeywordLabel(
+                        i18n,
+                        locale,
+                        prompt.name,
+                        prompt.words,
+                      )}
                     </Button>
                   ))}
                 </AccordionContent>

@@ -1,3 +1,4 @@
+import { useLingui } from "@lingui/react/macro"
 import { Button } from "~/components/ui/button"
 import { Card } from "~/components/ui/card"
 import { Link } from "~/lib/app/locale-router"
@@ -17,13 +18,14 @@ type Props = {
  * 作品の画像
  */
 export function CharacterCard (props: Props) {
+  const { t } = useLingui()
   if (!props.imageURL) {
     return null
   }
 
   const onCopyPrompt = () => {
     navigator.clipboard.writeText(props.prompt)
-    toast("プロンプトをクリップボードにコピーしました")
+    toast(t`プロンプトをクリップボードにコピーしました`)
   }
 
   const onMoveToGeneration = () => {

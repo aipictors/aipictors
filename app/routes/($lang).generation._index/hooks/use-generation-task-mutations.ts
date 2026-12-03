@@ -15,6 +15,7 @@ import {
   viewerCurrentPassQuery,
 } from "~/routes/($lang).generation._index/utils/generation-submit-queries"
 import { trackFunnelEvent } from "~/utils/track-funnel-event"
+import { getOriginalErrorMessage } from "~/lib/server-error-messages"
 
 /**
  * 生成タスクを作る mutation。失敗はトーストで伝える（コインの不足は案内を開く）
@@ -59,7 +60,7 @@ export function useGenerationTaskMutations(props: {
           reason: toGenerateErrorReason(error),
         })
         // コインが足りないときはトーストではなく、プラン・コイン購入の案内を出す
-        if (error.message.includes("コイン残高が不足")) {
+        if (getOriginalErrorMessage(error).includes("コイン残高が不足")) {
           setIsCoinShortageOpen(true)
           return
         }

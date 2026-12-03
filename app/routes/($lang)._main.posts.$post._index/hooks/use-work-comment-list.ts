@@ -36,6 +36,7 @@ import {
 } from "~/utils/sticker-recent"
 import { isSupportUserOnlyError } from "~/utils/support-user-only"
 import { withIconUrlFallback } from "~/utils/with-icon-url-fallback"
+import { getOriginalErrorMessage } from "~/lib/server-error-messages"
 
 export type WorkCommentListProps = {
   workId: string
@@ -309,7 +310,9 @@ export function useWorkCommentList(props: WorkCommentListProps) {
       }
     } catch (_e) {
       const errorMessage = getApolloErrorMessage(_e)
-      if (isSupportUserOnlyError({ message: errorMessage })) {
+      if (isSupportUserOnlyError({
+          message: getOriginalErrorMessage(_e) || errorMessage,
+        })) {
         toast(supportUserOnlyErrorText)
         return
       }

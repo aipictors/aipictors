@@ -23,6 +23,7 @@ import {
 } from "~/lib/i18n/locales"
 import { toWorkPromotionSlotState } from "~/routes/($lang)._main.posts.$post._index/utils/work-promotion-slot"
 import { LazyPurchasePremiumCoinsDialog as PurchasePremiumCoinsDialog } from "~/routes/($lang).settings.points/components/lazy-purchase-premium-coins-dialog"
+import { getOriginalErrorMessage } from "~/lib/server-error-messages"
 
 type Props = {
   workId: string
@@ -92,7 +93,7 @@ export function WorkPromotionButton(props: Props) {
       )
       setIsOpen(false)
     } catch (error) {
-      const message = error instanceof Error ? error.message : ""
+      const message = getOriginalErrorMessage(error)
       // コイン不足はサーバーのエラー文で見分ける（エラーのコードがないため）
       if (message.includes("プレミアムコインが足りません")) {
         setIsCoinPurchaseOpen(true)

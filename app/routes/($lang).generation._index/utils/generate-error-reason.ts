@@ -1,3 +1,5 @@
+import { getOriginalErrorMessage } from "~/lib/server-error-messages"
+
 /**
  * 生成タスクを作れなかった理由を、操作の記録（generate_error の reason）に残す短い種類にする。
  * 文言はサーバー（aipictors-system の create-image-generation-task / create-reserved-image-generation-task）が返すもの。
@@ -27,7 +29,7 @@ export function toGenerateErrorReason(error: {
   networkError?: unknown
 }): string {
   for (const [pattern, reason] of REASONS) {
-    if (error.message.includes(pattern)) return reason
+    if (getOriginalErrorMessage(error).includes(pattern)) return reason
   }
   // 通信が切れた・タイムアウト（スマホで画面を離れたときなど）
   if (error.networkError) return "network"
