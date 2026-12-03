@@ -774,7 +774,11 @@ function ThemePostBanSection(props: {
         <div className="flex flex-wrap items-center gap-2 text-sm">
           <Badge variant="destructive">停止中</Badge>
           <span className="text-slate-500">
-            {toDateTimeText(props.ban.createdAt)}
+            {/* theme_post_bans.created_at は日本時間をそのまま入れている */}
+            {props.ban.createdAt
+              .slice(0, 16)
+              .replace("T", " ")
+              .replace(/-/g, "/")}
           </span>
           <span className="min-w-0 flex-1 text-slate-400">
             {props.ban.reason}
