@@ -7353,6 +7353,10 @@ msgstr "閱讀章節"
 msgid "公開しているスタンプはありません"
 msgstr "沒有公開的貼圖"
 
+#: app/routes/($lang).generation._index/components/submission-view/gemini-image-modification-dialog.tsx
+msgid "気になるところだけ描き直せます。プランに入ると、すぐ使えます。画像の生成はこれまでどおり無料で使えます。"
+msgstr "只重畫想修改的地方。加入方案即可立即使用。圖片生成仍和以往一樣免費。"
+
 #: app/components/user-models/user-model-badges.tsx
 #: app/routes/($lang)._main.collections.$collection/components/collection-header.tsx
 #: app/routes/($lang)._main.generation.studio.scenes.$nanoid/components/studio-scene-detail-page.tsx
@@ -10837,6 +10841,10 @@ msgstr "關閉此訊息"
 msgid "解除"
 msgstr "清除"
 
+#: app/routes/($lang).generation._index/components/submission-view/gemini-image-modification-dialog.tsx
+msgid "AI画像修正はライト以上のプランの機能です。"
+msgstr "AI 圖片修改是 Lite 以上方案的功能。"
+
 #: app/components/gacha/gacha-prize-messages.ts
 msgctxt "gacha-prize"
 msgid "夜空の輪をめぐる金の星座"
@@ -13549,6 +13557,10 @@ msgstr "Standard 以上：每週 1 件作品會帶著 PR 標記，在首頁「�
 #: app/routes/($lang).generation._index/components/submission-view/in-painting-setting.tsx
 msgid "弱"
 msgstr "弱"
+
+#: app/routes/($lang).generation._index/components/task-view/generation-thumbnail-columns-buttons.tsx
+msgid "サムネイルサイズ"
+msgstr "縮圖大小"
 
 #: app/routes/($lang).requests._index/route.tsx
 msgid "納品を確認して「受け取り完了」で取引が完了します。"
@@ -16703,8 +16715,8 @@ msgid "{plan}の1か月パス {price}（自動更新なし）"
 msgstr "{plan} 1個月通行證 {price}（不自動續訂）"
 
 #: app/routes/($lang).generation._index/components/submission-view/gemini-image-modification-dialog.tsx
-msgid "画像修正はFreeプランでは1日3回まで、Liteプランでは1日5回まで、Standard / Premiumプランは回数制限なしです。"
-msgstr "圖片修改在 Free 方案每天最多 3 次、Lite 方案每天最多 5 次，Standard／Premium 方案無次數限制。"
+#~ msgid "画像修正はFreeプランでは1日3回まで、Liteプランでは1日5回まで、Standard / Premiumプランは回数制限なしです。"
+#~ msgstr "圖片修改在 Free 方案每天最多 3 次、Lite 方案每天最多 5 次，Standard／Premium 方案無次數限制。"
 
 #: app/config.ts
 msgctxt "meta"
@@ -29025,6 +29037,10 @@ msgstr "由於已存在相同的檔案，因此未進行上傳即完成登錄。
 msgid "公開したものは「みんなのシーン」に並び、ほかの人がスタジオに読み込んで使えます"
 msgstr "發布後將會顯示在「社群場景」中，其他人可以在工作室中載入並使用"
 
+#: app/routes/($lang).generation._index/components/submission-view/gemini-image-modification-dialog.tsx
+msgid "AI画像修正はライト以上のプランで使えます"
+msgstr "AI 圖片修改需要 Lite 以上方案"
+
 #: app/routes/($lang)._main.themes._index/components/theme-hero.tsx
 msgid "締め切りまで {minutes}分"
 msgstr "距離截止還有 {minutes} 分"
@@ -30801,6 +30817,10 @@ msgstr "高畫質不適用免費額度"
 #: app/routes/($lang)._main.presskit._index/route.tsx
 msgid "メインロゴ"
 msgstr "主標誌"
+
+#: app/routes/($lang).generation._index/components/submission-view/gemini-image-modification-dialog.tsx
+msgid "プランを見る（ライト以上）"
+msgstr "查看方案（Lite 以上）"
 
 #: app/components/genre-works/genre-works-config.ts
 msgid "絵柄・テーマから探す"

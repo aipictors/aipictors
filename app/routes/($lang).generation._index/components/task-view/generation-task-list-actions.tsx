@@ -181,7 +181,7 @@ export function GenerationTaskListActions(props: Props) {
   }
 
   return (
-    // スマホでも 1 列に収める（折り返さない。スマホでは列数ボタンを ◀ 列数 ▶ だけにする）
+    // スマホでも 1 列に収める（折り返さない。幅が足りない分はスライダーが縮む）
     <div className="flex min-h-9 items-center gap-2 px-2 pb-2 md:px-4">
       <Button
         title={t`複数選んで、まとめてダウンロード・投稿・削除できます`}
@@ -206,7 +206,7 @@ export function GenerationTaskListActions(props: Props) {
         />
       )}
       <div className="ml-auto flex min-w-0 flex-1 items-center justify-end gap-1">
-        {/* 表示列数（◀ 1 2 3 4 ▶） */}
+        {/* サムネイルサイズ（スライダー ＋ ◀ 1 2 3 4 ▶） */}
         <GenerationThumbnailColumnsButtons
           thumbnailSize={props.thumbnailSize}
           setThumbnailSize={props.setThumbnailSize}

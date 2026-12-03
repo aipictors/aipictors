@@ -7353,6 +7353,10 @@ msgstr "장 읽기"
 msgid "公開しているスタンプはありません"
 msgstr "공개 중인 스티커가 없어요"
 
+#: app/routes/($lang).generation._index/components/submission-view/gemini-image-modification-dialog.tsx
+msgid "気になるところだけ描き直せます。プランに入ると、すぐ使えます。画像の生成はこれまでどおり無料で使えます。"
+msgstr "고치고 싶은 부분만 다시 그릴 수 있어요. 플랜에 가입하면 바로 사용할 수 있어요. 이미지 생성은 지금처럼 무료로 쓸 수 있어요."
+
 #: app/components/user-models/user-model-badges.tsx
 #: app/routes/($lang)._main.collections.$collection/components/collection-header.tsx
 #: app/routes/($lang)._main.generation.studio.scenes.$nanoid/components/studio-scene-detail-page.tsx
@@ -10837,6 +10841,10 @@ msgstr "이 안내 닫기"
 msgid "解除"
 msgstr "해제"
 
+#: app/routes/($lang).generation._index/components/submission-view/gemini-image-modification-dialog.tsx
+msgid "AI画像修正はライト以上のプランの機能です。"
+msgstr "AI 이미지 수정은 라이트 이상 플랜의 기능이에요."
+
 #: app/components/gacha/gacha-prize-messages.ts
 msgctxt "gacha-prize"
 msgid "夜空の輪をめぐる金の星座"
@@ -13549,6 +13557,10 @@ msgstr "Standard 이상: 매주 1작품을 7일 동안 메인 페이지 ‘추�
 #: app/routes/($lang).generation._index/components/submission-view/in-painting-setting.tsx
 msgid "弱"
 msgstr "약함"
+
+#: app/routes/($lang).generation._index/components/task-view/generation-thumbnail-columns-buttons.tsx
+msgid "サムネイルサイズ"
+msgstr "썸네일 크기"
 
 #: app/routes/($lang).requests._index/route.tsx
 msgid "納品を確認して「受け取り完了」で取引が完了します。"
@@ -16703,8 +16715,8 @@ msgid "{plan}の1か月パス {price}（自動更新なし）"
 msgstr "{plan} 1개월 패스 {price} (자동 갱신 없음)"
 
 #: app/routes/($lang).generation._index/components/submission-view/gemini-image-modification-dialog.tsx
-msgid "画像修正はFreeプランでは1日3回まで、Liteプランでは1日5回まで、Standard / Premiumプランは回数制限なしです。"
-msgstr "이미지 수정은 Free 플랜은 하루 3회, Lite 플랜은 하루 5회까지이며, Standard / Premium 플랜은 횟수 제한이 없어요."
+#~ msgid "画像修正はFreeプランでは1日3回まで、Liteプランでは1日5回まで、Standard / Premiumプランは回数制限なしです。"
+#~ msgstr "이미지 수정은 Free 플랜은 하루 3회, Lite 플랜은 하루 5회까지이며, Standard / Premium 플랜은 횟수 제한이 없어요."
 
 #: app/config.ts
 msgctxt "meta"
@@ -29025,6 +29037,10 @@ msgstr "같은 파일이 이미 저장되어 있어, 전송하지 않고 등록�
 msgid "公開したものは「みんなのシーン」に並び、ほかの人がスタジオに読み込んで使えます"
 msgstr "공개한 항목은 ‘커뮤니티 장면’에 나열되어 다른 사람이 스튜디오에서 불러와 사용할 수 있습니다"
 
+#: app/routes/($lang).generation._index/components/submission-view/gemini-image-modification-dialog.tsx
+msgid "AI画像修正はライト以上のプランで使えます"
+msgstr "AI 이미지 수정은 라이트 이상 플랜에서 사용할 수 있어요"
+
 #: app/routes/($lang)._main.themes._index/components/theme-hero.tsx
 msgid "締め切りまで {minutes}分"
 msgstr "마감까지 {minutes}분"
@@ -30801,6 +30817,10 @@ msgstr "고화질은 무료 이용권 대상이 아니에요"
 #: app/routes/($lang)._main.presskit._index/route.tsx
 msgid "メインロゴ"
 msgstr "메인 로고"
+
+#: app/routes/($lang).generation._index/components/submission-view/gemini-image-modification-dialog.tsx
+msgid "プランを見る（ライト以上）"
+msgstr "플랜 보기 (라이트 이상)"
 
 #: app/components/genre-works/genre-works-config.ts
 msgid "絵柄・テーマから探す"

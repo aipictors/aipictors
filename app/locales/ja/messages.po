@@ -7354,6 +7354,10 @@ msgstr "章を読む"
 msgid "公開しているスタンプはありません"
 msgstr "公開しているスタンプはありません"
 
+#: app/routes/($lang).generation._index/components/submission-view/gemini-image-modification-dialog.tsx
+msgid "気になるところだけ描き直せます。プランに入ると、すぐ使えます。画像の生成はこれまでどおり無料で使えます。"
+msgstr "気になるところだけ描き直せます。プランに入ると、すぐ使えます。画像の生成はこれまでどおり無料で使えます。"
+
 #: app/components/user-models/user-model-badges.tsx
 #: app/routes/($lang)._main.collections.$collection/components/collection-header.tsx
 #: app/routes/($lang)._main.generation.studio.scenes.$nanoid/components/studio-scene-detail-page.tsx
@@ -10838,6 +10842,10 @@ msgstr "この案内を閉じる"
 msgid "解除"
 msgstr "解除"
 
+#: app/routes/($lang).generation._index/components/submission-view/gemini-image-modification-dialog.tsx
+msgid "AI画像修正はライト以上のプランの機能です。"
+msgstr "AI画像修正はライト以上のプランの機能です。"
+
 #: app/components/gacha/gacha-prize-messages.ts
 msgctxt "gacha-prize"
 msgid "夜空の輪をめぐる金の星座"
@@ -13550,6 +13558,10 @@ msgstr "スタンダード以上は毎週1作品、トップの「おすすめ�
 #: app/routes/($lang).generation._index/components/submission-view/in-painting-setting.tsx
 msgid "弱"
 msgstr "弱"
+
+#: app/routes/($lang).generation._index/components/task-view/generation-thumbnail-columns-buttons.tsx
+msgid "サムネイルサイズ"
+msgstr "サムネイルサイズ"
 
 #: app/routes/($lang).requests._index/route.tsx
 msgid "納品を確認して「受け取り完了」で取引が完了します。"
@@ -16705,8 +16717,8 @@ msgid "{plan}の1か月パス {price}（自動更新なし）"
 msgstr "{plan}の1か月パス {price}（自動更新なし）"
 
 #: app/routes/($lang).generation._index/components/submission-view/gemini-image-modification-dialog.tsx
-msgid "画像修正はFreeプランでは1日3回まで、Liteプランでは1日5回まで、Standard / Premiumプランは回数制限なしです。"
-msgstr "画像修正はFreeプランでは1日3回まで、Liteプランでは1日5回まで、Standard / Premiumプランは回数制限なしです。"
+#~ msgid "画像修正はFreeプランでは1日3回まで、Liteプランでは1日5回まで、Standard / Premiumプランは回数制限なしです。"
+#~ msgstr "画像修正はFreeプランでは1日3回まで、Liteプランでは1日5回まで、Standard / Premiumプランは回数制限なしです。"
 
 #: app/config.ts
 msgctxt "meta"
@@ -29027,6 +29039,10 @@ msgstr "同じファイルがすでに保存されていたため、転送せず
 msgid "公開したものは「みんなのシーン」に並び、ほかの人がスタジオに読み込んで使えます"
 msgstr "公開したものは「みんなのシーン」に並び、ほかの人がスタジオに読み込んで使えます"
 
+#: app/routes/($lang).generation._index/components/submission-view/gemini-image-modification-dialog.tsx
+msgid "AI画像修正はライト以上のプランで使えます"
+msgstr "AI画像修正はライト以上のプランで使えます"
+
 #: app/routes/($lang)._main.themes._index/components/theme-hero.tsx
 msgid "締め切りまで {minutes}分"
 msgstr "締め切りまで {minutes}分"
@@ -30803,6 +30819,10 @@ msgstr "高画質は無料枠の対象外です"
 #: app/routes/($lang)._main.presskit._index/route.tsx
 msgid "メインロゴ"
 msgstr "メインロゴ"
+
+#: app/routes/($lang).generation._index/components/submission-view/gemini-image-modification-dialog.tsx
+msgid "プランを見る（ライト以上）"
+msgstr "プランを見る（ライト以上）"
 
 #: app/components/genre-works/genre-works-config.ts
 msgid "絵柄・テーマから探す"

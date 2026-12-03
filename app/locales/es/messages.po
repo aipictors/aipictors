@@ -7353,6 +7353,10 @@ msgstr "Leer sección"
 msgid "公開しているスタンプはありません"
 msgstr "No hay stickers públicos"
 
+#: app/routes/($lang).generation._index/components/submission-view/gemini-image-modification-dialog.tsx
+msgid "気になるところだけ描き直せます。プランに入ると、すぐ使えます。画像の生成はこれまでどおり無料で使えます。"
+msgstr "Vuelve a dibujar solo las partes que quieras corregir. Con un plan puedes usarla de inmediato. La generación de imágenes sigue siendo gratuita."
+
 #: app/components/user-models/user-model-badges.tsx
 #: app/routes/($lang)._main.collections.$collection/components/collection-header.tsx
 #: app/routes/($lang)._main.generation.studio.scenes.$nanoid/components/studio-scene-detail-page.tsx
@@ -10837,6 +10841,10 @@ msgstr "Descartar este mensaje"
 msgid "解除"
 msgstr "Borrar"
 
+#: app/routes/($lang).generation._index/components/submission-view/gemini-image-modification-dialog.tsx
+msgid "AI画像修正はライト以上のプランの機能です。"
+msgstr "La modificación de imágenes con IA es una función del plan Lite o superior."
+
 #: app/components/gacha/gacha-prize-messages.ts
 msgctxt "gacha-prize"
 msgid "夜空の輪をめぐる金の星座"
@@ -13549,6 +13557,10 @@ msgstr "Standard o superior: una obra por semana mostrada primero en Obras recom
 #: app/routes/($lang).generation._index/components/submission-view/in-painting-setting.tsx
 msgid "弱"
 msgstr "Débil"
+
+#: app/routes/($lang).generation._index/components/task-view/generation-thumbnail-columns-buttons.tsx
+msgid "サムネイルサイズ"
+msgstr "Tamaño de las miniaturas"
 
 #: app/routes/($lang).requests._index/route.tsx
 msgid "納品を確認して「受け取り完了」で取引が完了します。"
@@ -16703,8 +16715,8 @@ msgid "{plan}の1か月パス {price}（自動更新なし）"
 msgstr "Pase de 1 mes {plan} {price} (sin renovación automática)"
 
 #: app/routes/($lang).generation._index/components/submission-view/gemini-image-modification-dialog.tsx
-msgid "画像修正はFreeプランでは1日3回まで、Liteプランでは1日5回まで、Standard / Premiumプランは回数制限なしです。"
-msgstr "La modificación de imagen está limitada a 3 al día en el plan Free y 5 al día en el plan Lite. En los planes Standard y Premium es ilimitada."
+#~ msgid "画像修正はFreeプランでは1日3回まで、Liteプランでは1日5回まで、Standard / Premiumプランは回数制限なしです。"
+#~ msgstr "La modificación de imagen está limitada a 3 al día en el plan Free y 5 al día en el plan Lite. En los planes Standard y Premium es ilimitada."
 
 #: app/config.ts
 msgctxt "meta"
@@ -29025,6 +29037,10 @@ msgstr "El mismo archivo ya estaba guardado, por lo que se registró sin volver 
 msgid "公開したものは「みんなのシーン」に並び、ほかの人がスタジオに読み込んで使えます"
 msgstr "Las publicaciones aparecerán en “Escenas de la comunidad” y otros usuarios podrán cargarlas y usarlas en su estudio"
 
+#: app/routes/($lang).generation._index/components/submission-view/gemini-image-modification-dialog.tsx
+msgid "AI画像修正はライト以上のプランで使えます"
+msgstr "La modificación de imágenes con IA está disponible desde el plan Lite"
+
 #: app/routes/($lang)._main.themes._index/components/theme-hero.tsx
 msgid "締め切りまで {minutes}分"
 msgstr "Faltan {minutes} min"
@@ -30801,6 +30817,10 @@ msgstr "La alta calidad no entra en el cupo gratuito"
 #: app/routes/($lang)._main.presskit._index/route.tsx
 msgid "メインロゴ"
 msgstr "Logo principal"
+
+#: app/routes/($lang).generation._index/components/submission-view/gemini-image-modification-dialog.tsx
+msgid "プランを見る（ライト以上）"
+msgstr "Ver planes (Lite o superior)"
 
 #: app/components/genre-works/genre-works-config.ts
 msgid "絵柄・テーマから探す"

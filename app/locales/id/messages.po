@@ -7354,6 +7354,10 @@ msgstr "Baca bagian"
 msgid "公開しているスタンプはありません"
 msgstr "Tidak ada stiker publik"
 
+#: app/routes/($lang).generation._index/components/submission-view/gemini-image-modification-dialog.tsx
+msgid "気になるところだけ描き直せます。プランに入ると、すぐ使えます。画像の生成はこれまでどおり無料で使えます。"
+msgstr "Gambar ulang hanya bagian yang ingin diperbaiki. Dengan berlangganan, langsung bisa dipakai. Pembuatan gambar tetap gratis seperti biasa."
+
 #: app/components/user-models/user-model-badges.tsx
 #: app/routes/($lang)._main.collections.$collection/components/collection-header.tsx
 #: app/routes/($lang)._main.generation.studio.scenes.$nanoid/components/studio-scene-detail-page.tsx
@@ -10838,6 +10842,10 @@ msgstr "Tutup pesan ini"
 msgid "解除"
 msgstr "Bersihkan"
 
+#: app/routes/($lang).generation._index/components/submission-view/gemini-image-modification-dialog.tsx
+msgid "AI画像修正はライト以上のプランの機能です。"
+msgstr "Modifikasi gambar AI adalah fitur paket Lite atau di atasnya."
+
 #: app/components/gacha/gacha-prize-messages.ts
 msgctxt "gacha-prize"
 msgid "夜空の輪をめぐる金の星座"
@@ -13550,6 +13558,10 @@ msgstr "Standard ke atas: satu karya per minggu ditampilkan pertama di \"Karya y
 #: app/routes/($lang).generation._index/components/submission-view/in-painting-setting.tsx
 msgid "弱"
 msgstr "Lemah"
+
+#: app/routes/($lang).generation._index/components/task-view/generation-thumbnail-columns-buttons.tsx
+msgid "サムネイルサイズ"
+msgstr "Ukuran thumbnail"
 
 #: app/routes/($lang).requests._index/route.tsx
 msgid "納品を確認して「受け取り完了」で取引が完了します。"
@@ -16705,8 +16717,8 @@ msgid "{plan}の1か月パス {price}（自動更新なし）"
 msgstr "Pass 1 bulan {plan} {price} (tanpa perpanjangan otomatis)"
 
 #: app/routes/($lang).generation._index/components/submission-view/gemini-image-modification-dialog.tsx
-msgid "画像修正はFreeプランでは1日3回まで、Liteプランでは1日5回まで、Standard / Premiumプランは回数制限なしです。"
-msgstr "Koreksi gambar dibatasi hingga 3 kali/hari untuk paket Free dan 5 kali/hari untuk paket Lite. Paket Standard / Premium tidak terbatas."
+#~ msgid "画像修正はFreeプランでは1日3回まで、Liteプランでは1日5回まで、Standard / Premiumプランは回数制限なしです。"
+#~ msgstr "Koreksi gambar dibatasi hingga 3 kali/hari untuk paket Free dan 5 kali/hari untuk paket Lite. Paket Standard / Premium tidak terbatas."
 
 #: app/config.ts
 msgctxt "meta"
@@ -29027,6 +29039,10 @@ msgstr "Karena file yang sama sudah tersimpan, pendaftaran dilakukan tanpa mengu
 msgid "公開したものは「みんなのシーン」に並び、ほかの人がスタジオに読み込んで使えます"
 msgstr "Item yang dipublikasikan akan muncul di “Adegan Komunitas” dan bisa dimuat serta digunakan oleh orang lain di studio"
 
+#: app/routes/($lang).generation._index/components/submission-view/gemini-image-modification-dialog.tsx
+msgid "AI画像修正はライト以上のプランで使えます"
+msgstr "Modifikasi gambar AI tersedia mulai paket Lite"
+
 #: app/routes/($lang)._main.themes._index/components/theme-hero.tsx
 msgid "締め切りまで {minutes}分"
 msgstr "Sisa {minutes} menit hingga tenggat waktu"
@@ -30803,6 +30819,10 @@ msgstr "Kualitas tinggi tidak termasuk jatah gratis"
 #: app/routes/($lang)._main.presskit._index/route.tsx
 msgid "メインロゴ"
 msgstr "Logo Utama"
+
+#: app/routes/($lang).generation._index/components/submission-view/gemini-image-modification-dialog.tsx
+msgid "プランを見る（ライト以上）"
+msgstr "Lihat paket (Lite ke atas)"
 
 #: app/components/genre-works/genre-works-config.ts
 msgid "絵柄・テーマから探す"

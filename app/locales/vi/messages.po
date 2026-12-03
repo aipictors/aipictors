@@ -7354,6 +7354,10 @@ msgstr "Đọc chương"
 msgid "公開しているスタンプはありません"
 msgstr "Không có sticker công khai"
 
+#: app/routes/($lang).generation._index/components/submission-view/gemini-image-modification-dialog.tsx
+msgid "気になるところだけ描き直せます。プランに入ると、すぐ使えます。画像の生成はこれまでどおり無料で使えます。"
+msgstr "Chỉ vẽ lại những chỗ bạn muốn sửa. Đăng ký gói là dùng được ngay. Tạo ảnh vẫn miễn phí như trước."
+
 #: app/components/user-models/user-model-badges.tsx
 #: app/routes/($lang)._main.collections.$collection/components/collection-header.tsx
 #: app/routes/($lang)._main.generation.studio.scenes.$nanoid/components/studio-scene-detail-page.tsx
@@ -10838,6 +10842,10 @@ msgstr "Đóng thông báo này"
 msgid "解除"
 msgstr "Xóa"
 
+#: app/routes/($lang).generation._index/components/submission-view/gemini-image-modification-dialog.tsx
+msgid "AI画像修正はライト以上のプランの機能です。"
+msgstr "Chỉnh sửa ảnh bằng AI là tính năng của gói Lite trở lên."
+
 #: app/components/gacha/gacha-prize-messages.ts
 msgctxt "gacha-prize"
 msgid "夜空の輪をめぐる金の星座"
@@ -13550,6 +13558,10 @@ msgstr "Từ gói Standard trở lên: 1 tác phẩm mỗi tuần sẽ được 
 #: app/routes/($lang).generation._index/components/submission-view/in-painting-setting.tsx
 msgid "弱"
 msgstr "Yếu"
+
+#: app/routes/($lang).generation._index/components/task-view/generation-thumbnail-columns-buttons.tsx
+msgid "サムネイルサイズ"
+msgstr "Kích thước ảnh thu nhỏ"
 
 #: app/routes/($lang).requests._index/route.tsx
 msgid "納品を確認して「受け取り完了」で取引が完了します。"
@@ -16705,8 +16717,8 @@ msgid "{plan}の1か月パス {price}（自動更新なし）"
 msgstr "Gói {plan} 1 tháng {price} (không tự động gia hạn)"
 
 #: app/routes/($lang).generation._index/components/submission-view/gemini-image-modification-dialog.tsx
-msgid "画像修正はFreeプランでは1日3回まで、Liteプランでは1日5回まで、Standard / Premiumプランは回数制限なしです。"
-msgstr "Sửa ảnh được giới hạn 3 lần/ngày với gói Free và 5 lần/ngày với gói Lite. Gói Standard và Premium không giới hạn số lần."
+#~ msgid "画像修正はFreeプランでは1日3回まで、Liteプランでは1日5回まで、Standard / Premiumプランは回数制限なしです。"
+#~ msgstr "Sửa ảnh được giới hạn 3 lần/ngày với gói Free và 5 lần/ngày với gói Lite. Gói Standard và Premium không giới hạn số lần."
 
 #: app/config.ts
 msgctxt "meta"
@@ -29027,6 +29039,10 @@ msgstr "Tệp giống hệt đã được lưu trước đó, nên đã được
 msgid "公開したものは「みんなのシーン」に並び、ほかの人がスタジオに読み込んで使えます"
 msgstr "Các mục đã công khai sẽ xuất hiện trong “Cảnh cộng đồng” và những người khác có thể tải xuống để sử dụng trong studio"
 
+#: app/routes/($lang).generation._index/components/submission-view/gemini-image-modification-dialog.tsx
+msgid "AI画像修正はライト以上のプランで使えます"
+msgstr "Chỉnh sửa ảnh bằng AI dùng được từ gói Lite trở lên"
+
 #: app/routes/($lang)._main.themes._index/components/theme-hero.tsx
 msgid "締め切りまで {minutes}分"
 msgstr "Còn {minutes} phút nữa là hết hạn"
@@ -30803,6 +30819,10 @@ msgstr "Chất lượng cao không thuộc hạn mức miễn phí"
 #: app/routes/($lang)._main.presskit._index/route.tsx
 msgid "メインロゴ"
 msgstr "Logo chính"
+
+#: app/routes/($lang).generation._index/components/submission-view/gemini-image-modification-dialog.tsx
+msgid "プランを見る（ライト以上）"
+msgstr "Xem các gói (từ Lite)"
 
 #: app/components/genre-works/genre-works-config.ts
 msgid "絵柄・テーマから探す"

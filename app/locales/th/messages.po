@@ -7354,6 +7354,10 @@ msgstr "อ่านส่วนนี้"
 msgid "公開しているスタンプはありません"
 msgstr "ไม่มีสติกเกอร์สาธารณะ"
 
+#: app/routes/($lang).generation._index/components/submission-view/gemini-image-modification-dialog.tsx
+msgid "気になるところだけ描き直せます。プランに入ると、すぐ使えます。画像の生成はこれまでどおり無料で使えます。"
+msgstr "วาดใหม่เฉพาะส่วนที่ต้องการแก้ เมื่อสมัครแพลนแล้วใช้ได้ทันที การสร้างภาพยังใช้ฟรีเหมือนเดิม"
+
 #: app/components/user-models/user-model-badges.tsx
 #: app/routes/($lang)._main.collections.$collection/components/collection-header.tsx
 #: app/routes/($lang)._main.generation.studio.scenes.$nanoid/components/studio-scene-detail-page.tsx
@@ -10838,6 +10842,10 @@ msgstr "ปิดข้อความนี้"
 msgid "解除"
 msgstr "ล้าง"
 
+#: app/routes/($lang).generation._index/components/submission-view/gemini-image-modification-dialog.tsx
+msgid "AI画像修正はライト以上のプランの機能です。"
+msgstr "การแก้ไขภาพด้วย AI เป็นฟีเจอร์ของแพลน Lite ขึ้นไป"
+
 #: app/components/gacha/gacha-prize-messages.ts
 msgctxt "gacha-prize"
 msgid "夜空の輪をめぐる金の星座"
@@ -13550,6 +13558,10 @@ msgstr "แพ็กเกจ Standard ขึ้นไป: แสดง 1 ผล
 #: app/routes/($lang).generation._index/components/submission-view/in-painting-setting.tsx
 msgid "弱"
 msgstr "อ่อน"
+
+#: app/routes/($lang).generation._index/components/task-view/generation-thumbnail-columns-buttons.tsx
+msgid "サムネイルサイズ"
+msgstr "ขนาดภาพย่อ"
 
 #: app/routes/($lang).requests._index/route.tsx
 msgid "納品を確認して「受け取り完了」で取引が完了します。"
@@ -16705,8 +16717,8 @@ msgid "{plan}の1か月パス {price}（自動更新なし）"
 msgstr "พาส {plan} 1 เดือน {price} (ไม่ต่ออายุอัตโนมัติ)"
 
 #: app/routes/($lang).generation._index/components/submission-view/gemini-image-modification-dialog.tsx
-msgid "画像修正はFreeプランでは1日3回まで、Liteプランでは1日5回まで、Standard / Premiumプランは回数制限なしです。"
-msgstr "การแก้ไขรูปภาพจำกัด 3 ครั้ง/วัน สำหรับแพ็กเกจ Free และ 5 ครั้ง/วัน สำหรับ Lite ส่วน Standard / Premium ไม่จำกัดจำนวนครั้ง"
+#~ msgid "画像修正はFreeプランでは1日3回まで、Liteプランでは1日5回まで、Standard / Premiumプランは回数制限なしです。"
+#~ msgstr "การแก้ไขรูปภาพจำกัด 3 ครั้ง/วัน สำหรับแพ็กเกจ Free และ 5 ครั้ง/วัน สำหรับ Lite ส่วน Standard / Premium ไม่จำกัดจำนวนครั้ง"
 
 #: app/config.ts
 msgctxt "meta"
@@ -29027,6 +29039,10 @@ msgstr "มีไฟล์เดียวกันถูกบันทึกไ
 msgid "公開したものは「みんなのシーン」に並び、ほかの人がスタジオに読み込んで使えます"
 msgstr "ผลงานที่เผยแพร่จะไปอยู่ใน \"ฉากของชุมชน\" ซึ่งคนอื่นสามารถนำไปโหลดใช้ในสตูดิโอได้"
 
+#: app/routes/($lang).generation._index/components/submission-view/gemini-image-modification-dialog.tsx
+msgid "AI画像修正はライト以上のプランで使えます"
+msgstr "การแก้ไขภาพด้วย AI ใช้ได้ตั้งแต่แพลน Lite ขึ้นไป"
+
 #: app/routes/($lang)._main.themes._index/components/theme-hero.tsx
 msgid "締め切りまで {minutes}分"
 msgstr "เหลือเวลา {minutes} นาที"
@@ -30803,6 +30819,10 @@ msgstr "คุณภาพสูงไม่อยู่ในโควตาฟ
 #: app/routes/($lang)._main.presskit._index/route.tsx
 msgid "メインロゴ"
 msgstr "โลโก้หลัก"
+
+#: app/routes/($lang).generation._index/components/submission-view/gemini-image-modification-dialog.tsx
+msgid "プランを見る（ライト以上）"
+msgstr "ดูแพลน (Lite ขึ้นไป)"
 
 #: app/components/genre-works/genre-works-config.ts
 msgid "絵柄・テーマから探す"

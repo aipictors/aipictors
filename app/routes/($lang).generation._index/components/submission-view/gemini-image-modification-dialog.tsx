@@ -2,7 +2,7 @@ import { useLingui } from "@lingui/react/macro"
 import { useMutation } from "@apollo/client/index"
 import { graphql } from "gql.tada"
 import { Loader2Icon } from "lucide-react"
-import { useEffect, useRef, useState } from "react"
+import { useContext, useEffect, useRef, useState } from "react"
 import { toast } from "sonner"
 import { Button } from "~/components/ui/button"
 import {
@@ -20,6 +20,12 @@ import {
 } from "~/components/ui/sheet"
 import { Textarea } from "~/components/ui/textarea"
 import { useIpAddress } from "~/hooks/use-ip-address"
+import { GenerationQueryContext } from "~/routes/($lang).generation._index/contexts/generation-query-context"
+import {
+  canUseAiImageModification,
+  isAiImageModificationPlanError,
+} from "~/routes/($lang).generation._index/utils/ai-image-modification-plan"
+import { openGenerationPlanUpgrade } from "~/routes/($lang).generation._index/utils/generation-plan-upgrade-store"
 import {
   logError,
   logInfo,
@@ -275,6 +281,20 @@ export function GeminiImageModificationDialog(props: Props) {
   const [isCreatingTask, setIsCreatingTask] = useState(false)
   const { t } = useLingui()
 
+  // 無料（プランなし）は使えない。押しても黙って失敗しないよう、ライト以上の案内を出す
+  const { currentPass } = useContext(GenerationQueryContext)
+  const isPlanLocked = !canUseAiImageModification(currentPass?.type ?? null)
+
+  const openPlanUpgrade = () => {
+    props.onClose()
+    openGenerationPlanUpgrade({
+      requiredPlan: "LITE",
+      title: t`AI画像修正はライト以上のプランで使えます`,
+      description: t`気になるところだけ描き直せます。プランに入ると、すぐ使えます。画像の生成はこれまでどおり無料で使えます。`,
+      source: "gemini",
+    })
+  }
+
   // IPアドレス取得（バックエンド側でスキーマ更新後に有効化）
   const { ipInfo } = useIpAddress()
 
@@ -444,6 +464,10 @@ export function GeminiImageModificationDialog(props: Props) {
         if (!shouldRetryWithBase64) {
           const message =
             details.graphQLErrors?.[0]?.message || details.networkErrorMessage
+          if (isAiImageModificationPlanError(message)) {
+            openPlanUpgrade()
+            return
+          }
           const friendly =
             code === "UNAUTHENTICATED"
               ? t`ログインが必要です`
@@ -526,6 +550,11 @@ export function GeminiImageModificationDialog(props: Props) {
         const message =
           details.graphQLErrors?.[0]?.message || details.networkErrorMessage
 
+        if (isAiImageModificationPlanError(message)) {
+          openPlanUpgrade()
+          return
+        }
+
         const friendly =
           code === "UNAUTHENTICATED"
             ? t`ログインが必要です`
@@ -563,7 +592,7 @@ export function GeminiImageModificationDialog(props: Props) {
             <SheetHeader className="border-b p-4">
               <SheetTitle>{t`AI画像修正`}</SheetTitle>
               <p className="pt-2 text-left text-amber-600 text-sm dark:text-amber-400">
-                {t`画像修正はFreeプランでは1日3回まで、Liteプランでは1日5回まで、Standard / Premiumプランは回数制限なしです。`}
+                {t`AI画像修正はライト以上のプランの機能です。`}
               </p>
             </SheetHeader>
             <div
@@ -609,13 +638,17 @@ export function GeminiImageModificationDialog(props: Props) {
                 {t`キャンセル`}
               </Button>
               <Button
-                onClick={handleSubmit}
-                disabled={isCreatingTask || !prompt.trim()}
+                onClick={isPlanLocked ? openPlanUpgrade : handleSubmit}
+                disabled={!isPlanLocked && (isCreatingTask || !prompt.trim())}
               >
                 {isCreatingTask && (
                   <Loader2Icon className="mr-2 h-4 w-4 animate-spin" />
                 )}
-                {isCreatingTask ? t`修正中...` : t`画像を修正(50コイン消費)`}
+                {isPlanLocked
+                  ? t`プランを見る（ライト以上）`
+                  : isCreatingTask
+                    ? t`修正中...`
+                    : t`画像を修正(50コイン消費)`}
               </Button>
             </div>
           </div>
@@ -636,7 +669,7 @@ export function GeminiImageModificationDialog(props: Props) {
 
         <div className="space-y-4">
           <p className="text-amber-600 text-sm dark:text-amber-400">
-            {t`画像修正はFreeプランでは1日3回まで、Liteプランでは1日5回まで、Standard / Premiumプランは回数制限なしです。`}
+            {t`AI画像修正はライト以上のプランの機能です。`}
           </p>
           {/* 元画像プレビュー */}
           <div className="flex justify-center">
@@ -673,13 +706,17 @@ export function GeminiImageModificationDialog(props: Props) {
               {t`キャンセル`}
             </Button>
             <Button
-              onClick={handleSubmit}
-              disabled={isCreatingTask || !prompt.trim()}
+              onClick={isPlanLocked ? openPlanUpgrade : handleSubmit}
+              disabled={!isPlanLocked && (isCreatingTask || !prompt.trim())}
             >
               {isCreatingTask && (
                 <Loader2Icon className="mr-2 h-4 w-4 animate-spin" />
               )}
-              {isCreatingTask ? t`修正中...` : t`画像を修正(50コイン消費)`}
+              {isPlanLocked
+                ? t`プランを見る（ライト以上）`
+                : isCreatingTask
+                  ? t`修正中...`
+                  : t`画像を修正(50コイン消費)`}
             </Button>
           </div>
         </div>
