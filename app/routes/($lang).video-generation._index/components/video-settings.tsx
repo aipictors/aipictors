@@ -1,4 +1,5 @@
 import { useLingui } from "@lingui/react/macro"
+import { Volume2Icon } from "lucide-react"
 import type { ReactNode } from "react"
 import { cn } from "~/lib/utils"
 import {
@@ -145,6 +146,10 @@ export function VideoSettings(props: Props) {
         </button>
       </Field>
 
+      <p className="flex items-center gap-1.5 text-muted-foreground text-xs">
+        <Volume2Icon className="size-4" />
+        {t`音も入ります`}
+      </p>
     </div>
   )
 }

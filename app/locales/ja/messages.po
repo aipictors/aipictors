@@ -15563,8 +15563,8 @@ msgid "生成 約{seconds}秒"
 msgstr "生成 約{seconds}秒"
 
 #: app/routes/($lang).video-generation._index/components/video-task-card.tsx
-msgid "ふつう3〜5分で完成します"
-msgstr "ふつう3〜5分で完成します"
+#~ msgid "ふつう3〜5分で完成します"
+#~ msgstr "ふつう3〜5分で完成します"
 
 #: app/routes/($lang).generation._index/components/task-view/generation-task-list.tsx
 msgid "2027年1月1日から、生成画像の保存期間は無料3か月・ライト6か月・スタンダード1年・プレミアム2年になります（保護した画像は消えません）。期限を過ぎた画像は30日間グレーで残り、プランに入ると戻せます。そのあと画像は消えますが、生成情報（プロンプト・設定）は履歴に残ります。"
@@ -17173,6 +17173,11 @@ msgstr "広告を非表示にする"
 #: app/components/daily-post-bonus/daily-post-bonus-card.tsx
 msgid "連続{streak}日"
 msgstr "連続{streak}日"
+
+#: app/routes/($lang).video-generation._index/components/video-generation-page.tsx
+#: app/routes/($lang).video-generation._index/components/video-task-card.tsx
+msgid "ふつう1分ほどで完成します"
+msgstr "ふつう1分ほどで完成します"
 
 #: app/routes/($lang)._main.milestones/route.tsx
 #: app/routes/($lang).generation._index/components/submission-view/generation-notice.tsx
@@ -20472,8 +20477,8 @@ msgid "1 枚目から見る"
 msgstr "1 枚目から見る"
 
 #: app/routes/($lang).video-generation._index/components/video-settings.tsx
-#~ msgid "音も入ります"
-#~ msgstr "音も入ります"
+msgid "音も入ります"
+msgstr "音も入ります"
 
 #: app/routes/($lang)._main.pictor-chan._index/components/pictor-chan-game-section.tsx
 msgid "ぴくたーちゃんランのページを見る"
@@ -30239,9 +30244,9 @@ msgid "風景・背景"
 msgstr "風景・背景"
 
 #: app/config.ts
-msgctxt "meta"
-msgid "画像や文章から、短いAI動画を作れます。毎月の無料枠あり。できた動画はそのまま作品として投稿できます。"
-msgstr "画像や文章から、短いAI動画を作れます。毎月の無料枠あり。できた動画はそのまま作品として投稿できます。"
+#~ msgctxt "meta"
+#~ msgid "画像や文章から、短いAI動画を作れます。毎月の無料枠あり。できた動画はそのまま作品として投稿できます。"
+#~ msgstr "画像や文章から、短いAI動画を作れます。毎月の無料枠あり。できた動画はそのまま作品として投稿できます。"
 
 #: app/components/mosaic-editor.tsx
 msgid "ブラシ"
@@ -35397,8 +35402,8 @@ msgid "スタンプのプレビュー"
 msgstr "スタンプのプレビュー"
 
 #: app/routes/($lang).video-generation._index/components/video-generation-page.tsx
-msgid "画像や文章から、短い動画を作れます。"
-msgstr "画像や文章から、短い動画を作れます。"
+#~ msgid "画像や文章から、短い動画を作れます。"
+#~ msgstr "画像や文章から、短い動画を作れます。"
 
 #: app/routes/($lang).settings._index/utils/settings-pages.ts
 msgid "ユーザー ID・パスワード・SNS の紐付け・退会"
@@ -35921,8 +35926,8 @@ msgid "{pageNumber}ページ"
 msgstr "{pageNumber}ページ"
 
 #: app/routes/($lang).video-generation._index/components/video-task-card.tsx
-msgid "高画質はふつう10〜15分で完成します"
-msgstr "高画質はふつう10〜15分で完成します"
+#~ msgid "高画質はふつう10〜15分で完成します"
+#~ msgstr "高画質はふつう10〜15分で完成します"
 
 #. placeholder {0}: REFERRAL_REWARDS.signup
 #: app/components/referral/referral-watcher.tsx
@@ -37040,8 +37045,8 @@ msgid "毎日もらえます"
 msgstr "毎日もらえます"
 
 #: app/routes/($lang).video-generation._index/components/video-generation-page.tsx
-#~ msgid "画像や文章から、音つきの動画を作れます。"
-#~ msgstr "画像や文章から、音つきの動画を作れます。"
+msgid "画像や文章から、音つきの動画を作れます。"
+msgstr "画像や文章から、音つきの動画を作れます。"
 
 #: app/routes/($lang)._main.plus.success/route.tsx
 msgid "ご購入ありがとうございます。プランをご利用いただけます（自動更新はありません）。"
@@ -41635,9 +41640,9 @@ msgid "モザイクのおすすめ"
 msgstr "モザイクのおすすめ"
 
 #: app/config.ts
-#~ msgctxt "meta"
-#~ msgid "画像や文章から、音つきのAI動画を作れます。毎月の無料枠あり。できた動画はそのまま作品として投稿できます。"
-#~ msgstr "画像や文章から、音つきのAI動画を作れます。毎月の無料枠あり。できた動画はそのまま作品として投稿できます。"
+msgctxt "meta"
+msgid "画像や文章から、音つきのAI動画を作れます。毎月の無料枠あり。できた動画はそのまま作品として投稿できます。"
+msgstr "画像や文章から、音つきのAI動画を作れます。毎月の無料枠あり。できた動画はそのまま作品として投稿できます。"
 
 #: app/routes/($lang).requests.$request/route.tsx
 msgid "納品する"
@@ -42242,8 +42247,8 @@ msgid "実在の人物に似せた画像は投稿できますか？"
 msgstr "実在の人物に似せた画像は投稿できますか？"
 
 #: app/routes/($lang).video-generation._index/components/video-generation-page.tsx
-msgid "ふつう3〜5分、高画質は10〜15分で完成します（混雑時はさらに待ちます）"
-msgstr "ふつう3〜5分、高画質は10〜15分で完成します（混雑時はさらに待ちます）"
+#~ msgid "ふつう3〜5分、高画質は10〜15分で完成します（混雑時はさらに待ちます）"
+#~ msgstr "ふつう3〜5分、高画質は10〜15分で完成します（混雑時はさらに待ちます）"
 
 #: app/routes/($lang)._main.help._index/components/help-sections.ts
 msgid "プランの特典（スタンダード・プレミアム）は投稿画面の「宣伝作品」から、コインの場合は自分の公開中の作品ページの「宣伝する」から使えます。ライトプランには宣伝枠の特典はありませんが、プレミアムコイン 500 枚で使えます。"

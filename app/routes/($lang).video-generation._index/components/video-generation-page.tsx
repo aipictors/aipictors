@@ -426,7 +426,7 @@ export function VideoGenerationPage() {
       <header>
         <h1 className="font-bold text-xl">{t`動画生成`}</h1>
         <p className="text-muted-foreground text-sm">
-          {t`画像や文章から、短い動画を作れます。`}
+          {t`画像や文章から、音つきの動画を作れます。`}
         </p>
       </header>
 
@@ -567,7 +567,7 @@ export function VideoGenerationPage() {
               <ShieldCheckIcon className="size-4 shrink-0" />
               {t`全年齢向けの画像・内容だけ動画にできます`}
             </p>
-            <p>{t`ふつう3〜5分、高画質は10〜15分で完成します（混雑時はさらに待ちます）`}</p>
+            <p>{t`ふつう1分ほどで完成します`}</p>
             <p>{t`完成したらこの画面でお知らせします`}</p>
             {config !== null && config.perDay > 0 && (
               <p>{t`今日 ${config.usedToday} / ${config.perDay} 本`}</p>

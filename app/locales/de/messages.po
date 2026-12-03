@@ -15561,8 +15561,8 @@ msgid "生成 約{seconds}秒"
 msgstr "Generierung ca. {seconds} Sek."
 
 #: app/routes/($lang).video-generation._index/components/video-task-card.tsx
-msgid "ふつう3〜5分で完成します"
-msgstr "Dauert meist 3–5 Minuten"
+#~ msgid "ふつう3〜5分で完成します"
+#~ msgstr "Dauert meist 3–5 Minuten"
 
 #: app/routes/($lang).generation._index/components/task-view/generation-task-list.tsx
 msgid "2027年1月1日から、生成画像の保存期間は無料3か月・ライト6か月・スタンダード1年・プレミアム2年になります（保護した画像は消えません）。期限を過ぎた画像は30日間グレーで残り、プランに入ると戻せます。そのあと画像は消えますが、生成情報（プロンプト・設定）は履歴に残ります。"
@@ -17171,6 +17171,11 @@ msgstr "Werbung entfernen"
 #: app/components/daily-post-bonus/daily-post-bonus-card.tsx
 msgid "連続{streak}日"
 msgstr "{streak} Tage in Folge"
+
+#: app/routes/($lang).video-generation._index/components/video-generation-page.tsx
+#: app/routes/($lang).video-generation._index/components/video-task-card.tsx
+msgid "ふつう1分ほどで完成します"
+msgstr "Meist in etwa einer Minute fertig"
 
 #: app/routes/($lang)._main.milestones/route.tsx
 #: app/routes/($lang).generation._index/components/submission-view/generation-notice.tsx
@@ -20470,8 +20475,8 @@ msgid "1 枚目から見る"
 msgstr "Zurück zum ersten Bild"
 
 #: app/routes/($lang).video-generation._index/components/video-settings.tsx
-#~ msgid "音も入ります"
-#~ msgstr "Mit Ton"
+msgid "音も入ります"
+msgstr "Mit Ton"
 
 #: app/routes/($lang)._main.pictor-chan._index/components/pictor-chan-game-section.tsx
 msgid "ぴくたーちゃんランのページを見る"
@@ -30237,9 +30242,9 @@ msgid "風景・背景"
 msgstr "Landschaften / Hintergründe"
 
 #: app/config.ts
-msgctxt "meta"
-msgid "画像や文章から、短いAI動画を作れます。毎月の無料枠あり。できた動画はそのまま作品として投稿できます。"
-msgstr "Erstelle kurze KI-Videos aus einem Bild oder Text. Jeden Monat kostenlose Videos. Veröffentliche dein Video direkt als Werk."
+#~ msgctxt "meta"
+#~ msgid "画像や文章から、短いAI動画を作れます。毎月の無料枠あり。できた動画はそのまま作品として投稿できます。"
+#~ msgstr "Erstelle kurze KI-Videos aus einem Bild oder Text. Jeden Monat kostenlose Videos. Veröffentliche dein Video direkt als Werk."
 
 #: app/components/mosaic-editor.tsx
 msgid "ブラシ"
@@ -35395,8 +35400,8 @@ msgid "スタンプのプレビュー"
 msgstr "Sticker-Vorschau"
 
 #: app/routes/($lang).video-generation._index/components/video-generation-page.tsx
-msgid "画像や文章から、短い動画を作れます。"
-msgstr "Erstelle kurze Videos aus einem Bild oder Text."
+#~ msgid "画像や文章から、短い動画を作れます。"
+#~ msgstr "Erstelle kurze Videos aus einem Bild oder Text."
 
 #: app/routes/($lang).settings._index/utils/settings-pages.ts
 msgid "ユーザー ID・パスワード・SNS の紐付け・退会"
@@ -35919,8 +35924,8 @@ msgid "{pageNumber}ページ"
 msgstr "Seite {pageNumber}"
 
 #: app/routes/($lang).video-generation._index/components/video-task-card.tsx
-msgid "高画質はふつう10〜15分で完成します"
-msgstr "Hohe Qualität dauert meist 10–15 Minuten"
+#~ msgid "高画質はふつう10〜15分で完成します"
+#~ msgstr "Hohe Qualität dauert meist 10–15 Minuten"
 
 #. placeholder {0}: REFERRAL_REWARDS.signup
 #: app/components/referral/referral-watcher.tsx
@@ -37038,8 +37043,8 @@ msgid "毎日もらえます"
 msgstr "Täglich gewährt"
 
 #: app/routes/($lang).video-generation._index/components/video-generation-page.tsx
-#~ msgid "画像や文章から、音つきの動画を作れます。"
-#~ msgstr "Erstelle Videos mit Ton aus Bildern oder Text."
+msgid "画像や文章から、音つきの動画を作れます。"
+msgstr "Erstelle Videos mit Ton aus Bildern oder Text."
 
 #: app/routes/($lang)._main.plus.success/route.tsx
 msgid "ご購入ありがとうございます。プランをご利用いただけます（自動更新はありません）。"
@@ -41633,9 +41638,9 @@ msgid "モザイクのおすすめ"
 msgstr "Mosaik-Vorschläge"
 
 #: app/config.ts
-#~ msgctxt "meta"
-#~ msgid "画像や文章から、音つきのAI動画を作れます。毎月の無料枠あり。できた動画はそのまま作品として投稿できます。"
-#~ msgstr "Erstelle KI-Videos mit Ton aus Bildern oder Text. Mit monatlichem Gratis-Kontingent. Fertige Videos kannst du direkt als Werk posten."
+msgctxt "meta"
+msgid "画像や文章から、音つきのAI動画を作れます。毎月の無料枠あり。できた動画はそのまま作品として投稿できます。"
+msgstr "Erstelle KI-Videos mit Ton aus Bildern oder Text. Mit monatlichem Gratis-Kontingent. Fertige Videos kannst du direkt als Werk posten."
 
 #: app/routes/($lang).requests.$request/route.tsx
 msgid "納品する"
@@ -42240,8 +42245,8 @@ msgid "実在の人物に似せた画像は投稿できますか？"
 msgstr "Darf ich Bilder realer Personen posten?"
 
 #: app/routes/($lang).video-generation._index/components/video-generation-page.tsx
-msgid "ふつう3〜5分、高画質は10〜15分で完成します（混雑時はさらに待ちます）"
-msgstr "Meist 3–5 Minuten, in hoher Qualität 10–15 Minuten (bei Andrang länger)"
+#~ msgid "ふつう3〜5分、高画質は10〜15分で完成します（混雑時はさらに待ちます）"
+#~ msgstr "Meist 3–5 Minuten, in hoher Qualität 10–15 Minuten (bei Andrang länger)"
 
 #: app/routes/($lang)._main.help._index/components/help-sections.ts
 msgid "プランの特典（スタンダード・プレミアム）は投稿画面の「宣伝作品」から、コインの場合は自分の公開中の作品ページの「宣伝する」から使えます。ライトプランには宣伝枠の特典はありませんが、プレミアムコイン 500 枚で使えます。"
