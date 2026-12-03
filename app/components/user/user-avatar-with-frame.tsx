@@ -13,6 +13,8 @@ type Props = {
   src?: string | null
   frame?: UserAvatarFramePresentation | null
   isAnimated?: boolean
+  /** アイコンの画像を動かす（動くアイコンは Aipictors+ の特典。プロフィールだけで使う）。ほかは 1 コマ目の静止画 */
+  isIconAnimated?: boolean
   /** 装飾を動かす（画像が重いので、プロフィールや枠選びなど 1 つだけ大きく出すところで使う） */
   isDecorationAnimated?: boolean
   frameClassName?: string
@@ -65,6 +67,7 @@ export function UserAvatarWithFrame(props: Props) {
         alt={props.alt}
         imageClassName={props.imageClassName}
         displaySize={displaySize}
+        animated={props.isIconAnimated}
       />
     )
   }
@@ -85,6 +88,7 @@ export function UserAvatarWithFrame(props: Props) {
           alt={props.alt}
           imageClassName={props.imageClassName}
           displaySize={displaySize}
+          animated={props.isIconAnimated}
         />
         <picture>
           {props.isDecorationAnimated && (
@@ -146,6 +150,7 @@ export function UserAvatarWithFrame(props: Props) {
         alt={props.alt}
         imageClassName={props.imageClassName}
         displaySize={displaySize}
+        animated={props.isIconAnimated}
       />
     </div>
   )
@@ -161,6 +166,7 @@ function PlainAvatar(props: {
   alt?: string
   imageClassName?: string
   displaySize: number
+  animated?: boolean
 }) {
   return (
     <span
@@ -176,6 +182,7 @@ function PlainAvatar(props: {
           srcSet={toResizedImageSrcSet(props.src, {
             minWidth: props.displaySize,
             maxWidth: 240,
+            still: !props.animated,
           })}
           sizes={`auto, ${props.displaySize}px`}
           alt={props.alt ?? ""}

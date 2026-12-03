@@ -154,7 +154,11 @@ export function UserProfileNameIcon(props: Props) {
           <UserProfileAvatar
             alt={user.name}
             frame={user.avatarFrame}
-            src={toIconImageUrl(user.iconUrl)}
+            // 動くアイコンは Aipictors+ に入っている間だけ動く（やめたら 1 コマ目の静止画。ファイルは消さない）
+            src={toIconImageUrl(user.iconUrl, 240, {
+              animated: Boolean(user.pass),
+            })}
+            isIconAnimated={Boolean(user.pass)}
             size="auto"
           />
           <UserProfileStatus statusText={user.statusText} isOwn={isMyPage} />

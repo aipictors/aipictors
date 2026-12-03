@@ -55,6 +55,7 @@ export function toPassFeatures(
       i18n._(msg`お気に入り履歴 ${favoriteHistories}件`),
       i18n._(msg`モデル登録 毎月${modelSlots}GBまで`),
       i18n._(msg`限定アイコン枠 ${avatarFrames}種`),
+      i18n._(msg`動くアイコン・ヘッダー（GIF・アニメーション WebP）`),
     ]
   }
 
@@ -88,6 +89,7 @@ export function toPassFeatures(
         : i18n._(
             msg`限定アイコン枠 ${avatarFrames}種（金の枠 2種はスタンダードから）`,
           ),
+      i18n._(msg`動くアイコン・ヘッダー（GIF・アニメーション WebP）`),
     ]
   }
 

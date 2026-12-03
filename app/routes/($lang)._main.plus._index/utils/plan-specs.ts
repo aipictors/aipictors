@@ -127,6 +127,11 @@ export function getPlanSpec(plan: PlanKey) {
     noAdvertisement: config.passFeature.noAdvertisement[key],
     badge: config.passFeature.badge[key],
     avatarFrames: AVATAR_FRAME_COUNTS[plan],
+    /**
+     * 動くアイコン・ヘッダー（GIF・APNG・アニメーション WebP）。サーバーの updateUserProfile で確かめる。
+     * やめるとプロフィールでは 1 コマ目の静止画になる（ファイルは残る）
+     */
+    animatedProfileImage: isPaid,
     video: getVideoUploadLimits(isPaid ? plan : null),
   }
 }

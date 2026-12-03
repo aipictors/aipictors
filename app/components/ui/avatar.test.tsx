@@ -38,6 +38,27 @@ test("R2 に縮小版が無いアイコンは縮小の Worker の URL で出す"
       await act(() => new Promise((resolve) => setTimeout(resolve, 5)))
     }
     expect(container.querySelector("img")?.getAttribute("src")).toBe(
+      "https://files.aipictors.com/_w/96/icon-1?still=1",
+    )
+  } finally {
+    window.Image = original
+  }
+})
+
+test("動くアイコンを動かす指定（プロフィール）では 1 コマ目の指定を付けない", async () => {
+  const original = window.Image
+  window.Image = FakeImage as unknown as typeof window.Image
+  try {
+    const { container } = render(
+      <Avatar>
+        <AvatarImage src={ICON} alt="icon" animated />
+        <AvatarFallback>?</AvatarFallback>
+      </Avatar>,
+    )
+    for (let i = 0; i < 5; i++) {
+      await act(() => new Promise((resolve) => setTimeout(resolve, 5)))
+    }
+    expect(container.querySelector("img")?.getAttribute("src")).toBe(
       "https://files.aipictors.com/_w/96/icon-1",
     )
   } finally {

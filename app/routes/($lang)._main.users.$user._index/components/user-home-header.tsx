@@ -20,7 +20,12 @@ type Props = {
  */
 export function UserHomeHeader(props: Props) {
   const user = readFragment(UserHomeHeaderFragment, props.user)
-  const headerImageUrl = props.headerImageUrl || user.headerImageUrl
+  const originalHeaderImageUrl = props.headerImageUrl || user.headerImageUrl
+  // 動くヘッダーは Aipictors+ に入っている間だけ動く。やめたら 1 コマ目の静止画にする（ファイルは消さない）
+  const headerImageUrl = user.pass
+    ? originalHeaderImageUrl
+    : (toResizedImageUrl(originalHeaderImageUrl, 1280, { still: true }) ??
+      originalHeaderImageUrl)
   // 読めないヘッダー画像（消えたファイル・画像でない中身）はリンク切れの印を出さず、アイコンの背景に切り替える
   const [brokenUrl, setBrokenUrl] = useState<string | null>(null)
   const headerRef = useRef<HTMLImageElement>(null)
@@ -57,7 +62,9 @@ export function UserHomeHeader(props: Props) {
           ) : (
             // ヘッダー画像がない・読めない人は、アイコンの色を広げて背景にする
             <img
-              src={toResizedImageUrl(withIconUrlFallback(user.iconUrl), 96)}
+              src={toResizedImageUrl(withIconUrlFallback(user.iconUrl), 96, {
+                still: true,
+              })}
               alt=""
               className="absolute inset-0 size-full scale-125 object-cover opacity-80 blur-3xl saturate-150"
               decoding="async"
@@ -80,6 +87,9 @@ export const UserHomeHeaderFragment = graphql(
     id
     headerImageUrl
     iconUrl
+    pass {
+      id
+    }
     headerFrame {
       slug
     }

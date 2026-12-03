@@ -6,6 +6,8 @@ type UserProfileAvatarProps = {
   alt: string
   frame?: UserAvatarFramePresentation | null
   src?: string
+  /** アイコンの画像を動かす（Aipictors+ の特典） */
+  isIconAnimated?: boolean
   size?: "sm" | "md" | "lg" | "auto"
 }
 
@@ -13,6 +15,7 @@ export function UserProfileAvatar({
   alt,
   frame,
   src,
+  isIconAnimated,
   size = "md",
 }: UserProfileAvatarProps) {
   const getSize = (size: "sm" | "md" | "lg" | "auto") => {
@@ -35,6 +38,7 @@ export function UserProfileAvatar({
       alt={alt}
       frame={frame}
       isDecorationAnimated
+      isIconAnimated={isIconAnimated}
       sizeClassName={cn(getSize(size))}
       src={src}
     />

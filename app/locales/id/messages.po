@@ -1039,6 +1039,10 @@ msgstr "Berhenti mengikuti"
 msgid "伝説級"
 msgstr "Legendaris"
 
+#: app/routes/($lang)._main.plus._index/utils/to-pass-features.ts
+msgid "動くアイコン・ヘッダー（GIF・アニメーション WebP）"
+msgstr "Ikon & header animasi (GIF, WebP animasi)"
+
 #: app/routes/($lang).generation_.studio/components/studio-generation-status.tsx
 msgid "生成履歴を見る"
 msgstr "Lihat riwayat pembuatan"
@@ -20672,6 +20676,10 @@ msgstr "Ditolak"
 #: app/routes/($lang)._main.help._index/components/help-sections.ts
 msgid "Nano Banana はライト以上、Nano Banana 2 はスタンダード以上で使えます。毎日のフリーコインで作れるのは週にライト 5 枚・スタンダード 20 枚・プレミアム 40 枚まで（Nano Banana 2 は 1 枚で 2 枚分）で、超えた分はプレミアムコインで作れます。枠は毎週月曜 0 時（日本時間）に戻ります。"
 msgstr "Nano Banana untuk Lite ke atas, Nano Banana 2 untuk Standard ke atas. Dengan koin gratis harian, Anda bisa membuat hingga 5 (Lite), 20 (Standard), atau 40 (Premium) gambar per minggu (1 gambar Nano Banana 2 dihitung 2); lebih dari itu, gunakan koin premium. Batas direset setiap Senin jam 00:00 JST."
+
+#: app/routes/($lang)._main.plus._index/components/plus-comparison-table.tsx
+msgid "動くアイコン・ヘッダー"
+msgstr "Ikon & header animasi"
 
 #: app/routes/($lang)._main.new.tags._index/components/new-follow-tags-form.tsx
 msgid "タグやクリエイターを選んでね"

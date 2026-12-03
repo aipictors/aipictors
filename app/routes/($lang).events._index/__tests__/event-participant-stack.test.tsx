@@ -24,7 +24,7 @@ describe("EventParticipantStack", () => {
       img.getAttribute("src"),
     )
     expect(srcs).toHaveLength(5)
-    expect(srcs[0]).toBe("https://variants.aipictors.com/v2/96/icon-1.webp")
+    expect(srcs[0]).toBe("https://variants.aipictors.com/v2/96/icon-1.webp?still=1")
     // アイコンが無い人は既定のアイコン
     expect(srcs[4]).toBe("https://assets.aipictors.com/no-profile.webp")
     expect(view.container.textContent).toBe("＋66人が参加中")

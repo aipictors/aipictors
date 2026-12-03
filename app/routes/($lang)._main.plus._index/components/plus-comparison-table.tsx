@@ -159,6 +159,10 @@ export function PlusComparisonTable() {
         spec.avatarFrames > 0 ? tl`${spec.avatarFrames}種` : false,
     },
     {
+      label: tl`動くアイコン・ヘッダー`,
+      value: (spec) => spec.animatedProfileImage,
+    },
+    {
       label: tl`動画投稿（1本 / 1日合計）`,
       value: (spec) =>
         tl`${spec.video.maxDurationSeconds}秒 / ${spec.video.dailyTotalDurationSeconds}秒`,

@@ -21,13 +21,16 @@ test("アイコンURLが有効な場合、そのURLを返す", () => {
   expect(result).toBe(validUrl)
 })
 
-test("画面に出すアイコンは縮小版（files.aipictors.com 以外とデフォルトはそのまま）", () => {
+test("画面に出すアイコンは縮小版（動くアイコンは 1 コマ目の指定つき。files.aipictors.com 以外とデフォルトはそのまま）", () => {
   expect(toIconImageUrl("https://files.aipictors.com/abc")).toBe(
-    "https://variants.aipictors.com/v2/240/abc",
+    "https://variants.aipictors.com/v2/240/abc?still=1",
   )
   expect(toIconImageUrl("https://files.aipictors.com/abc", 96)).toBe(
-    "https://variants.aipictors.com/v2/96/abc",
+    "https://variants.aipictors.com/v2/96/abc?still=1",
   )
+  expect(
+    toIconImageUrl("https://files.aipictors.com/abc", 240, { animated: true }),
+  ).toBe("https://variants.aipictors.com/v2/240/abc")
   expect(toIconImageUrl(null)).toBe(
     "https://assets.aipictors.com/no-profile.webp",
   )

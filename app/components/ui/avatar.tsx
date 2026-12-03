@@ -27,6 +27,8 @@ const AvatarImage = React.forwardRef<
   React.ComponentPropsWithoutRef<typeof AvatarPrimitive.Image> & {
     /** 縮小版の幅（px）。48px より大きく表示するアイコンは大きくする */
     resizeWidth?: number
+    /** 動くアイコン（Aipictors+ の特典）を動かす。一覧など小さい表示は 1 コマ目の静止画にする */
+    animated?: boolean
   }
 >(
   (
@@ -35,6 +37,7 @@ const AvatarImage = React.forwardRef<
       alt = "",
       src,
       resizeWidth = 96,
+      animated = false,
       onLoadingStatusChange,
       ...props
     },
@@ -42,7 +45,7 @@ const AvatarImage = React.forwardRef<
   ) => {
     // アイコンは小さく表示するので縮小版にする（元画像は 240px 前後・最大 70KB ほど）。
     // Radix は src を先に読み込んで確かめるので srcset ではなく src を差し替える
-    const resized = toResizedImageUrl(src, resizeWidth)
+    const resized = toResizedImageUrl(src, resizeWidth, { still: !animated })
     // Radix は読み込みに使う画像を DOM に置かないので、head の切り替え（RESIZED_IMAGE_FALLBACK_SCRIPT）が効かない。
     // 縮小版が R2 に無ければ縮小の Worker → 元の画像の順にここで切り替える
     const [fallback, setFallback] = React.useState<{

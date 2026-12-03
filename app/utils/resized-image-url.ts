@@ -32,6 +32,13 @@ const RESIZED_IMAGE_WIDTHS = [96, 240, 480, 640, 800, 1280] as const
  */
 const LARGE_RESIZED_IMAGE_WIDTHS = [1920, 2560] as const
 
+/**
+ * 動く画像（アニメーション WebP）の 1 コマ目がほしいとき（アイコン・ヘッダーの小さい表示）に URL へ付ける。
+ * 縮小版が R2 に無いときに縮小の Worker へ切り替わっても付いたままで、Worker が 1 コマ目の縮小版を返す。
+ * 動かない画像は今までと同じ縮小版が返る。作品の動く画像には付けない（Worker は still なしなら元をそのまま返す）
+ */
+const STILL_QUERY = "?still=1"
+
 function isResizable(url: string | null | undefined): url is string {
   if (!url?.startsWith(RESIZABLE_ORIGIN)) return false
   const key = url.slice(RESIZABLE_ORIGIN.length)
@@ -51,11 +58,12 @@ function pickWidth(
 export function toResizedImageUrl(
   url: string | null | undefined,
   width: number,
+  options: { still?: boolean } = {},
 ): string | undefined {
   if (!url) return undefined
   if (!isResizable(url)) return url
   const key = url.slice(RESIZABLE_ORIGIN.length)
-  return `${VARIANT_PREFIX}${pickWidth(width)}/${key}`
+  return `${VARIANT_PREFIX}${pickWidth(width)}/${key}${options.still ? STILL_QUERY : ""}`
 }
 
 /**
@@ -67,7 +75,10 @@ export function nextResizedImageUrl(url: string): string | null {
     return RESIZE_WORKER_PREFIX + url.slice(VARIANT_PREFIX.length)
   }
   if (url.startsWith(RESIZE_WORKER_PREFIX)) {
-    const key = url.slice(RESIZE_WORKER_PREFIX.length).replace(/^\d+\//, "")
+    const key = url
+      .slice(RESIZE_WORKER_PREFIX.length)
+      .replace(/^\d+\//, "")
+      .replace(/\?.*$/, "")
     return RESIZABLE_ORIGIN + key
   }
   return null
@@ -79,7 +90,7 @@ export function nextResizedImageUrl(url: string): string | null {
  * hydration 前の SSR の画像も扱えるように、React ではなく window の capture で受ける。
  * 差し替えたときはイベントを止める（各コンポーネントの onError は最後の元画像でも読めなかったときだけ動く）
  */
-export const RESIZED_IMAGE_FALLBACK_SCRIPT = `(function(){var V=${JSON.stringify(VARIANT_PREFIX)},W=${JSON.stringify(RESIZE_WORKER_PREFIX)},O=${JSON.stringify(RESIZABLE_ORIGIN)};function n(u){if(u.indexOf(V)===0)return W+u.slice(V.length);if(u.indexOf(W)===0)return O+u.slice(W.length).replace(/^\\d+\\//,"");return null}addEventListener("error",function(e){var t=e.target;if(!t||t.tagName!=="IMG")return;var u=t.currentSrc||t.src||"",x=n(u);if(!x)return;e.stopImmediatePropagation();var v=u.indexOf(V)===0;function f(el){var s=el.getAttribute("srcset");if(!s)return;if(v){if(s.indexOf(V)>=0)el.setAttribute("srcset",s.split(V).join(W))}else if(s.indexOf(W)>=0)el.removeAttribute("srcset")}var p=t.parentNode;if(p&&p.tagName==="PICTURE")for(var i=0;i<p.children.length;i++)if(p.children[i].tagName==="SOURCE")f(p.children[i]);f(t);var a=t.getAttribute("src")||"";if(!v)t.setAttribute("src",x);else if(a.indexOf(V)===0)t.setAttribute("src",n(a))},true)})()`
+export const RESIZED_IMAGE_FALLBACK_SCRIPT = `(function(){var V=${JSON.stringify(VARIANT_PREFIX)},W=${JSON.stringify(RESIZE_WORKER_PREFIX)},O=${JSON.stringify(RESIZABLE_ORIGIN)};function n(u){if(u.indexOf(V)===0)return W+u.slice(V.length);if(u.indexOf(W)===0)return O+u.slice(W.length).replace(/^\\d+\\//,"").replace(/\\?.*$/,"");return null}addEventListener("error",function(e){var t=e.target;if(!t||t.tagName!=="IMG")return;var u=t.currentSrc||t.src||"",x=n(u);if(!x)return;e.stopImmediatePropagation();var v=u.indexOf(V)===0;function f(el){var s=el.getAttribute("srcset");if(!s)return;if(v){if(s.indexOf(V)>=0)el.setAttribute("srcset",s.split(V).join(W))}else if(s.indexOf(W)>=0)el.removeAttribute("srcset")}var p=t.parentNode;if(p&&p.tagName==="PICTURE")for(var i=0;i<p.children.length;i++)if(p.children[i].tagName==="SOURCE")f(p.children[i]);f(t);var a=t.getAttribute("src")||"";if(!v)t.setAttribute("src",x);else if(a.indexOf(V)===0)t.setAttribute("src",n(a))},true)})()`
 
 /**
  * object-cover で枠いっぱいに切り抜くときの sizes。
@@ -114,7 +125,12 @@ export function toCoverImageSizes(
  */
 export function toResizedImageSrcSet(
   url: string | null | undefined,
-  options: { minWidth?: number; maxWidth?: number; large?: boolean } = {},
+  options: {
+    minWidth?: number
+    maxWidth?: number
+    large?: boolean
+    still?: boolean
+  } = {},
 ): string | undefined {
   if (!isResizable(url)) return undefined
   const minWidth = options.minWidth ?? 0
@@ -125,7 +141,7 @@ export function toResizedImageSrcSet(
       : RESIZED_IMAGE_WIDTHS
   const key = url.slice(RESIZABLE_ORIGIN.length)
   const toUrl = (w: number) =>
-    `${VARIANT_PREFIX}${pickWidth(w, allWidths)}/${key}`
+    `${VARIANT_PREFIX}${pickWidth(w, allWidths)}/${key}${options.still ? STILL_QUERY : ""}`
   const widths = allWidths.filter((w) => w >= minWidth && w < maxWidth)
   const entries = widths.map((w) => `${toUrl(w)} ${w}w`)
   // large で元画像が一番大きい幅より大きいときは、一番大きい縮小版（実際の幅で書いたもの）で終わりにする

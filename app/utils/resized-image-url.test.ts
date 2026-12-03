@@ -175,3 +175,14 @@ test("切り抜く枠より横長の絵は、描かれる幅の分だけ sizes �
     "(min-width: 768px) 300px, 50vw",
   )
 })
+
+test("still を付けた縮小版は縮小の Worker に切り替わっても付いたままで、元の画像には付けない", () => {
+  const stillUrl = toResizedImageUrl(URL, 240, { still: true })
+  expect(stillUrl).toBe(`${V}/240/abc-123?still=1`)
+  expect(nextResizedImageUrl(stillUrl as string)).toBe(
+    `${W}/240/abc-123?still=1`,
+  )
+  expect(nextResizedImageUrl(`${W}/240/abc-123?still=1`)).toBe(URL)
+  expect(toResizedImageSrcSet(URL, { minWidth: 96, maxWidth: 240, still: true }))
+    .toContain("/96/abc-123?still=1 96w")
+})
