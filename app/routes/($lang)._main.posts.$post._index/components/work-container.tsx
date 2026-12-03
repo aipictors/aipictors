@@ -121,20 +121,25 @@ export function WorkContainer(props: Props) {
     likedUsersData?.work?.likedUsers ?? workBase?.likedUsers ?? []
   const work = workBase ? { ...workBase, likedUsers } : workBase
 
-  // ログイン状態が分かる前に取ると未ログインとして返り、ミュート・ブロックした人のコメントがそのまま出る
+  // ログイン状態が分かる前に取ると未ログインとして返り、ミュート・ブロックした人のコメントがそのまま出る。
+  // 一度見た作品は前のコメントを先に出して取り直す（戻ったとき読み込み中の枠に縮んで、元の位置に戻した
+  // 下の一覧がコメントが届いてから画面ごと押し下げられていた。スマホの CLS）
   const {
     data: workCommentsRet,
     loading: isFetchingComments,
     refetch: refetchComments,
   } = useQuery(workCommentsQuery, {
     skip: authContext.isLoading,
-    fetchPolicy: "network-only",
+    fetchPolicy: "cache-and-network",
     ssr: false,
     variables: {
       workId: props.post,
     },
   })
-  const isLoadingComments = isFetchingComments || authContext.isLoading
+  // 前に読んだ分があれば取り直し中でも読み込み中の枠を出さない（0 件の作品で戻ると、読み込み中の枠が出てから縮んでいた）
+  const isLoadingComments =
+    (isFetchingComments && workCommentsRet === undefined) ||
+    authContext.isLoading
 
   // 開いている作品の通知などから同じ作品へ移ったときは画面が作り直されないので、コメントといいねを取り直す
   // （Discord の要望: 通知から飛ぶと、届いたコメントが再読み込みするまで出ない）
@@ -326,7 +331,9 @@ export function WorkContainer(props: Props) {
               className="border-t pt-4 md:hidden"
             />
             {work.user && authContext.isLoggedIn && (
-              <WorkLazySection>
+              <WorkLazySection
+                rememberKey={`follow-suggestions:${work.user.id}`}
+              >
                 <FollowSuggestions
                   userId={work.user.id}
                   userName={work.user.name}
