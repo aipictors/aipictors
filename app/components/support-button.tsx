@@ -25,6 +25,7 @@ import {
 } from "~/components/support-super-chat"
 import { Button } from "~/components/ui/button"
 import { Checkbox } from "~/components/ui/checkbox"
+import { Textarea } from "~/components/ui/textarea"
 import {
   Dialog,
   DialogContent,
@@ -46,6 +47,12 @@ import {
   toInitialSupportCoinAmount,
 } from "~/utils/support-coin-options"
 import { getSupportTier } from "~/utils/support-tier"
+import {
+  SUPPORT_MESSAGE_MAX_LENGTH,
+  countSupportMessageLength,
+  isSupportMessageErrorCode,
+  normalizeSupportMessage,
+} from "~/utils/support-message"
 import { isSupportUserOnlyError } from "~/utils/support-user-only"
 
 type Props = {
@@ -120,11 +127,21 @@ function SupportButtonContent({
 }: Props) {
   const { t } = useLingui()
   const supportUserOnlyErrorText = useSupportUserOnlyErrorText()
+  const supportMessageErrorText = (code: string) => {
+    if (code === "SUPPORT_MESSAGE_TOO_LONG") {
+      return t`メッセージは200文字までです`
+    }
+    if (code === "SUPPORT_MESSAGE_REJECTED") {
+      return t`メッセージに送れない言葉（リンク・宣伝・強い言葉・連絡先など）が含まれています`
+    }
+    return t`このユーザーにはメッセージを送れません`
+  }
   const [isOpen, setIsOpen] = useState(false)
   const [isInfoOpen, setIsInfoOpen] = useState(false)
   const [coinType, setCoinType] = useState<SupportCoinType>("FREE")
   const [coinAmount, setCoinAmount] = useState<string>("10")
   const [isAnonymous, setIsAnonymous] = useState(false)
+  const [supportMessage, setSupportMessage] = useState("")
   const [isLoading, setIsLoading] = useState(false)
   const [showCoinPurchase, setShowCoinPurchase] = useState(false)
   const [isSuccessOpen, setIsSuccessOpen] = useState(false)
@@ -283,8 +300,9 @@ function SupportButtonContent({
       })
       const requestId = crypto.randomUUID()
 
-      // フリーコインとプレミアムコインに分割して送信
+      // フリーコインとプレミアムコインに分割して送信（ひとことメッセージは先に通る 1 件にだけ付ける）
       const requests = []
+      const trimmedMessage = normalizeSupportMessage(supportMessage)
 
       if (breakdown.freeCoinsUsed > 0) {
         requests.push(
@@ -296,6 +314,7 @@ function SupportButtonContent({
               coinType: "FREE",
               amount: breakdown.freeCoinsUsed,
               isAnonymous,
+              message: trimmedMessage,
               source: `profile-support:${requestId}:FREE`,
             }),
           }),
@@ -312,6 +331,7 @@ function SupportButtonContent({
               coinType: "PREMIUM",
               amount: breakdown.premiumCoinsUsed,
               isAnonymous,
+              message: breakdown.freeCoinsUsed > 0 ? null : trimmedMessage,
               source: `profile-support:${requestId}:PREMIUM`,
             }),
           }),
@@ -339,6 +359,10 @@ function SupportButtonContent({
         const errorMsg = errorJson?.error
         if (errorMsg === "Insufficient coins") {
           setShowCoinPurchase(true)
+        }
+        if (errorJson && isSupportMessageErrorCode(errorJson.code)) {
+          toast.error(supportMessageErrorText(errorJson.code))
+          return
         }
         toast.error(
           errorJson &&
@@ -368,6 +392,7 @@ function SupportButtonContent({
       setIsSuccessOpen(true)
       setIsOpen(false)
       setIsAnonymous(false)
+      setSupportMessage("")
       onSuccess?.()
     } catch (e) {
       if (e instanceof Error) {
@@ -672,6 +697,34 @@ function SupportButtonContent({
                 />
                 {t`匿名で推す`}
               </label>
+
+              <div className="space-y-1.5">
+                <label
+                  htmlFor="support-message"
+                  className="font-medium text-sm"
+                >
+                  {t`ひとことメッセージ（任意）`}
+                </label>
+                <Textarea
+                  id="support-message"
+                  value={supportMessage}
+                  onChange={(event) =>
+                    setSupportMessage(
+                      Array.from(event.target.value)
+                        .slice(0, SUPPORT_MESSAGE_MAX_LENGTH)
+                        .join(""),
+                    )
+                  }
+                  rows={2}
+                  className="min-h-[64px] resize-none"
+                  placeholder={t`クリエイターに一言どうぞ（リンクは送れません）`}
+                  disabled={isLoading}
+                />
+                <p className="text-right text-muted-foreground text-xs">
+                  {countSupportMessageLength(supportMessage)}/
+                  {SUPPORT_MESSAGE_MAX_LENGTH}
+                </p>
+              </div>
 
               {isRewardTarget && <SupportRewardNote />}
 

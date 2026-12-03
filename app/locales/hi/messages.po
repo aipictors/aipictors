@@ -4835,6 +4835,10 @@ msgstr "अभी अपडेट करें"
 msgid "まだ依頼はありません"
 msgstr "अभी कोई कमीशन नहीं"
 
+#: app/components/support-button.tsx
+msgid "クリエイターに一言どうぞ（リンクは送れません）"
+msgstr "क्रिएटर के लिए एक छोटा संदेश लिखें (लिंक नहीं भेजे जा सकते)"
+
 #: app/components/genre-works/genre-works-config.ts
 msgid "年齢区分を正しく設定してください。児童の性的搾取を示唆する内容や、実在の人物の無断使用は禁止しています。詳しくはR18規約とガイドラインをご確認ください。"
 msgstr "सही उम्र रेटिंग सेट करें। बच्चों के यौन शोषण का संकेत देने वाली सामग्री और असली लोगों का बिना अनुमति इस्तेमाल मना है। R18 शर्तें और गाइडलाइंस देखें।"
@@ -10347,6 +10351,10 @@ msgstr "संपर्क करें"
 msgid "一緒に付けられることが多いタグは{relatedList}です。"
 msgstr "इसे अक्सर {relatedList} के साथ उपयोग किया जाता है।"
 
+#: app/components/support-button.tsx
+msgid "メッセージは200文字までです"
+msgstr "संदेश अधिकतम 200 अक्षरों का हो सकता है"
+
 #: app/config.ts
 msgctxt "meta"
 msgid "18歳以上の方向けの、成人向けのAI小説の一覧です。新着順・人気順で読めます。"
@@ -12045,6 +12053,10 @@ msgstr "अनुशंसित प्रॉम्प्ट का उपयो
 #: app/utils/leave-survey.ts
 msgid "どんなときに足りませんでしたか？"
 msgstr "आपके कॉइन कब कम पड़े?"
+
+#: app/components/support-button.tsx
+msgid "ひとことメッセージ（任意）"
+msgstr "संदेश (वैकल्पिक)"
 
 #: app/routes/($lang)._main.plus.success/route.tsx
 msgid "試す"
@@ -21333,6 +21345,10 @@ msgstr "शामिल हुए"
 msgid "歪み（X）"
 msgstr "स्क्यू (X)"
 
+#: app/components/support-button.tsx
+#~ msgid "メッセージは{SUPPORT_MESSAGE_MAX_LENGTH}文字までです"
+#~ msgstr ""
+
 #: app/routes/($lang).requests.plans.$plan/route.tsx
 msgid "{deliveryDays, plural, other {承諾から {deliveryDays} 日}}"
 msgstr "{deliveryDays, plural, one {स्वीकृति से {deliveryDays} दिन} other {स्वीकृति से {deliveryDays} दिन}}"
@@ -21377,6 +21393,10 @@ msgstr "जनरेशन की कोई जानकारी नहीं �
 #: app/components/seo-hubs/seo-hub-view.tsx
 msgid "ほかのキャラクター・タグ・モデルの呪文まとめ"
 msgstr "और प्रॉम्प्ट कलेक्शन"
+
+#: app/components/support-button.tsx
+msgid "このユーザーにはメッセージを送れません"
+msgstr "आप इस उपयोगकर्ता को संदेश नहीं भेज सकते"
 
 #: app/routes/($lang)._main.settings.completed._index/components/new-settings-completed.tsx
 msgid " から変えられます。"
@@ -32494,6 +32514,10 @@ msgstr "{months} महीने"
 #: app/routes/($lang)._main.new.image/components/text-editor.tsx
 msgid "{charCountText} 文字（原稿用紙 約 {manuscriptPages} 枚）"
 msgstr "{charCountText} वर्ण (लगभग {manuscriptPages} पेज)"
+
+#: app/components/support-button.tsx
+msgid "メッセージに送れない言葉（リンク・宣伝・強い言葉・連絡先など）が含まれています"
+msgstr "संदेश में ऐसे शब्द हैं जो भेजे नहीं जा सकते (लिंक, प्रचार, कठोर शब्द, संपर्क जानकारी आदि)"
 
 #: app/routes/($lang).events.aipictors-4th-anniversary/route.tsx
 msgid "ひみつ"

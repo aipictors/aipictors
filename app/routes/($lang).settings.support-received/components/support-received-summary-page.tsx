@@ -58,6 +58,8 @@ type ReceivedTransferHistoryItem = {
   coinAmount: number
   ptAmount: number
   createdAt: number
+  /** 推しに添えられたひとことメッセージ */
+  message?: string | null
 }
 
 type SupportSummaryResponse = {
@@ -314,48 +316,55 @@ export function SupportReceivedSummaryPage() {
                   (item, index) => (
                     <div
                       key={`${item.createdAt}-${item.senderUserId}-${index}`}
-                      className="flex flex-col gap-1 rounded-lg border p-3 sm:flex-row sm:items-center sm:justify-between"
+                      className="space-y-2 rounded-lg border p-3"
                     >
-                      <div className="flex min-w-0 items-center gap-3">
-                        <ReceivedTransferSender item={item} />
-                        <div className="min-w-0">
-                          <p className="font-medium text-sm">
-                            {item.coinType === "PREMIUM"
-                              ? t`プレミアム応援を受け取り`
-                              : t`フリー応援を受け取り`}
-                          </p>
-                          <p className="text-muted-foreground text-xs">
-                            {formatDateTime(item.createdAt)}
-                          </p>
+                      <div className="flex flex-col gap-1 sm:flex-row sm:items-center sm:justify-between">
+                        <div className="flex min-w-0 items-center gap-3">
+                          <ReceivedTransferSender item={item} />
+                          <div className="min-w-0">
+                            <p className="font-medium text-sm">
+                              {item.coinType === "PREMIUM"
+                                ? t`プレミアム応援を受け取り`
+                                : t`フリー応援を受け取り`}
+                            </p>
+                            <p className="text-muted-foreground text-xs">
+                              {formatDateTime(item.createdAt)}
+                            </p>
+                          </div>
+                        </div>
+                        <div className="flex flex-wrap items-center gap-x-4 gap-y-1 text-sm">
+                          {(() => {
+                            const earning =
+                              item.coinType === "PREMIUM"
+                                ? findCreatorRewardEarning(rewardEarnings, {
+                                    createdAt: Number(item.createdAt),
+                                  })
+                                : null
+                            return earning ? (
+                              <CreatorRewardBadge earning={earning} />
+                            ) : null
+                          })()}
+                          <SupportTierChip
+                            support={{
+                              // API は pt を文字列で返すことがある
+                              freeCoinAmount:
+                                item.coinType === "FREE"
+                                  ? Number(item.coinAmount)
+                                  : 0,
+                              premiumCoinAmount:
+                                item.coinType === "PREMIUM"
+                                  ? Number(item.coinAmount)
+                                  : 0,
+                              totalPt: Number(item.ptAmount),
+                            }}
+                          />
                         </div>
                       </div>
-                      <div className="flex flex-wrap items-center gap-x-4 gap-y-1 text-sm">
-                        {(() => {
-                          const earning =
-                            item.coinType === "PREMIUM"
-                              ? findCreatorRewardEarning(rewardEarnings, {
-                                  createdAt: Number(item.createdAt),
-                                })
-                              : null
-                          return earning ? (
-                            <CreatorRewardBadge earning={earning} />
-                          ) : null
-                        })()}
-                        <SupportTierChip
-                          support={{
-                            // API は pt を文字列で返すことがある
-                            freeCoinAmount:
-                              item.coinType === "FREE"
-                                ? Number(item.coinAmount)
-                                : 0,
-                            premiumCoinAmount:
-                              item.coinType === "PREMIUM"
-                                ? Number(item.coinAmount)
-                                : 0,
-                            totalPt: Number(item.ptAmount),
-                          }}
-                        />
-                      </div>
+                      {item.message ? (
+                        <p className="whitespace-pre-wrap break-words rounded-md bg-muted/60 px-3 py-2 text-sm leading-6">
+                          {item.message}
+                        </p>
+                      ) : null}
                     </div>
                   ),
                 )

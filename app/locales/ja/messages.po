@@ -4835,6 +4835,10 @@ msgstr "今すぐ反映"
 msgid "まだ依頼はありません"
 msgstr "まだ依頼はありません"
 
+#: app/components/support-button.tsx
+msgid "クリエイターに一言どうぞ（リンクは送れません）"
+msgstr "クリエイターに一言どうぞ（リンクは送れません）"
+
 #: app/components/genre-works/genre-works-config.ts
 msgid "年齢区分を正しく設定してください。児童の性的搾取を示唆する内容や、実在の人物の無断使用は禁止しています。詳しくはR18規約とガイドラインをご確認ください。"
 msgstr "年齢区分を正しく設定してください。児童の性的搾取を示唆する内容や、実在の人物の無断使用は禁止しています。詳しくはR18規約とガイドラインをご確認ください。"
@@ -10348,6 +10352,10 @@ msgstr "お問い合わせ"
 msgid "一緒に付けられることが多いタグは{relatedList}です。"
 msgstr "一緒に付けられることが多いタグは{relatedList}です。"
 
+#: app/components/support-button.tsx
+msgid "メッセージは200文字までです"
+msgstr "メッセージは200文字までです"
+
 #: app/config.ts
 msgctxt "meta"
 msgid "18歳以上の方向けの、成人向けのAI小説の一覧です。新着順・人気順で読めます。"
@@ -12046,6 +12054,10 @@ msgstr "おすすめのプロンプトも使う"
 #: app/utils/leave-survey.ts
 msgid "どんなときに足りませんでしたか？"
 msgstr "どんなときに足りませんでしたか？"
+
+#: app/components/support-button.tsx
+msgid "ひとことメッセージ（任意）"
+msgstr "ひとことメッセージ（任意）"
 
 #: app/routes/($lang)._main.plus.success/route.tsx
 msgid "試す"
@@ -21335,6 +21347,10 @@ msgstr "が参加"
 msgid "歪み（X）"
 msgstr "歪み（X）"
 
+#: app/components/support-button.tsx
+#~ msgid "メッセージは{SUPPORT_MESSAGE_MAX_LENGTH}文字までです"
+#~ msgstr "メッセージは{SUPPORT_MESSAGE_MAX_LENGTH}文字までです"
+
 #: app/routes/($lang).requests.plans.$plan/route.tsx
 msgid "{deliveryDays, plural, other {承諾から {deliveryDays} 日}}"
 msgstr "{deliveryDays, plural, other {承諾から {deliveryDays} 日}}"
@@ -21379,6 +21395,10 @@ msgstr "生成情報がありませんでした"
 #: app/components/seo-hubs/seo-hub-view.tsx
 msgid "ほかのキャラクター・タグ・モデルの呪文まとめ"
 msgstr "ほかのキャラクター・タグ・モデルの呪文まとめ"
+
+#: app/components/support-button.tsx
+msgid "このユーザーにはメッセージを送れません"
+msgstr "このユーザーにはメッセージを送れません"
 
 #: app/routes/($lang)._main.settings.completed._index/components/new-settings-completed.tsx
 msgid " から変えられます。"
@@ -32496,6 +32516,10 @@ msgstr "{months}か月"
 #: app/routes/($lang)._main.new.image/components/text-editor.tsx
 msgid "{charCountText} 文字（原稿用紙 約 {manuscriptPages} 枚）"
 msgstr "{charCountText} 文字（原稿用紙 約 {manuscriptPages} 枚）"
+
+#: app/components/support-button.tsx
+msgid "メッセージに送れない言葉（リンク・宣伝・強い言葉・連絡先など）が含まれています"
+msgstr "メッセージに送れない言葉（リンク・宣伝・強い言葉・連絡先など）が含まれています"
 
 #: app/routes/($lang).events.aipictors-4th-anniversary/route.tsx
 msgid "ひみつ"

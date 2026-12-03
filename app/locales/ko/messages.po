@@ -4835,6 +4835,10 @@ msgstr "지금 반영"
 msgid "まだ依頼はありません"
 msgstr "아직 의뢰가 없어요"
 
+#: app/components/support-button.tsx
+msgid "クリエイターに一言どうぞ（リンクは送れません）"
+msgstr "크리에이터에게 한마디를 남겨 보세요 (링크는 보낼 수 없어요)"
+
 #: app/components/genre-works/genre-works-config.ts
 msgid "年齢区分を正しく設定してください。児童の性的搾取を示唆する内容や、実在の人物の無断使用は禁止しています。詳しくはR18規約とガイドラインをご確認ください。"
 msgstr "연령 등급을 올바르게 설정해 주세요. 아동 성 착취를 암시하는 콘텐츠와 실존 인물의 무단 사용은 금지되어 있어요. R18 약관과 가이드라인을 확인해 주세요."
@@ -10347,6 +10351,10 @@ msgstr "문의하기"
 msgid "一緒に付けられることが多いタグは{relatedList}です。"
 msgstr "함께 자주 붙는 태그는 {relatedList}예요."
 
+#: app/components/support-button.tsx
+msgid "メッセージは200文字までです"
+msgstr "메시지는 200자까지 쓸 수 있어요"
+
 #: app/config.ts
 msgctxt "meta"
 msgid "18歳以上の方向けの、成人向けのAI小説の一覧です。新着順・人気順で読めます。"
@@ -12045,6 +12053,10 @@ msgstr "추천 프롬프트 사용"
 #: app/utils/leave-survey.ts
 msgid "どんなときに足りませんでしたか？"
 msgstr "어떤 때 부족했나요?"
+
+#: app/components/support-button.tsx
+msgid "ひとことメッセージ（任意）"
+msgstr "한마디 메시지 (선택)"
 
 #: app/routes/($lang)._main.plus.success/route.tsx
 msgid "試す"
@@ -21333,6 +21345,10 @@ msgstr "참여"
 msgid "歪み（X）"
 msgstr "왜곡(X)"
 
+#: app/components/support-button.tsx
+#~ msgid "メッセージは{SUPPORT_MESSAGE_MAX_LENGTH}文字までです"
+#~ msgstr ""
+
 #: app/routes/($lang).requests.plans.$plan/route.tsx
 msgid "{deliveryDays, plural, other {承諾から {deliveryDays} 日}}"
 msgstr "{deliveryDays, plural, other {수락 후 {deliveryDays}일}}"
@@ -21377,6 +21393,10 @@ msgstr "생성 정보가 없어요"
 #: app/components/seo-hubs/seo-hub-view.tsx
 msgid "ほかのキャラクター・タグ・モデルの呪文まとめ"
 msgstr "다른 캐릭터·태그·모델의 프롬프트 모음"
+
+#: app/components/support-button.tsx
+msgid "このユーザーにはメッセージを送れません"
+msgstr "이 사용자에게는 메시지를 보낼 수 없어요"
 
 #: app/routes/($lang)._main.settings.completed._index/components/new-settings-completed.tsx
 msgid " から変えられます。"
@@ -32494,6 +32514,10 @@ msgstr "{months}개월"
 #: app/routes/($lang)._main.new.image/components/text-editor.tsx
 msgid "{charCountText} 文字（原稿用紙 約 {manuscriptPages} 枚）"
 msgstr "{charCountText}자(원고지 약 {manuscriptPages}장)"
+
+#: app/components/support-button.tsx
+msgid "メッセージに送れない言葉（リンク・宣伝・強い言葉・連絡先など）が含まれています"
+msgstr "보낼 수 없는 내용(링크, 홍보, 거친 표현, 연락처 등)이 메시지에 포함되어 있어요"
 
 #: app/routes/($lang).events.aipictors-4th-anniversary/route.tsx
 msgid "ひみつ"

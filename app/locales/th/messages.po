@@ -4835,6 +4835,10 @@ msgstr "อัปเดตตอนนี้"
 msgid "まだ依頼はありません"
 msgstr "ยังไม่มีคอมมิชชัน"
 
+#: app/components/support-button.tsx
+msgid "クリエイターに一言どうぞ（リンクは送れません）"
+msgstr "ฝากข้อความสั้น ๆ ถึงครีเอเตอร์ (ส่งลิงก์ไม่ได้)"
+
 #: app/components/genre-works/genre-works-config.ts
 msgid "年齢区分を正しく設定してください。児童の性的搾取を示唆する内容や、実在の人物の無断使用は禁止しています。詳しくはR18規約とガイドラインをご確認ください。"
 msgstr "กรุณาตั้งค่าหมวดหมู่อายุให้ถูกต้อง ห้ามลงเนื้อหาที่สื่อถึงการแสวงหาผลประโยชน์ทางเพศจากเด็กและการใช้บุคคลที่มีอยู่จริงโดยไม่ได้รับอนุญาต ดูรายละเอียดเพิ่มเติมในข้อกำหนด R18 และหลักเกณฑ์"
@@ -10348,6 +10352,10 @@ msgstr "ติดต่อเรา"
 msgid "一緒に付けられることが多いタグは{relatedList}です。"
 msgstr "มักจะใช้ร่วมกับแท็ก {relatedList}"
 
+#: app/components/support-button.tsx
+msgid "メッセージは200文字までです"
+msgstr "ข้อความยาวได้ไม่เกิน 200 ตัวอักษร"
+
 #: app/config.ts
 msgctxt "meta"
 msgid "18歳以上の方向けの、成人向けのAI小説の一覧です。新着順・人気順で読めます。"
@@ -12046,6 +12054,10 @@ msgstr "ใช้พรอมต์แนะนำด้วย"
 #: app/utils/leave-survey.ts
 msgid "どんなときに足りませんでしたか？"
 msgstr "ไม่พอใช้ตอนไหน?"
+
+#: app/components/support-button.tsx
+msgid "ひとことメッセージ（任意）"
+msgstr "ข้อความ (ไม่บังคับ)"
 
 #: app/routes/($lang)._main.plus.success/route.tsx
 msgid "試す"
@@ -21335,6 +21347,10 @@ msgstr "เข้าร่วม"
 msgid "歪み（X）"
 msgstr "เอียง (X)"
 
+#: app/components/support-button.tsx
+#~ msgid "メッセージは{SUPPORT_MESSAGE_MAX_LENGTH}文字までです"
+#~ msgstr ""
+
 #: app/routes/($lang).requests.plans.$plan/route.tsx
 msgid "{deliveryDays, plural, other {承諾から {deliveryDays} 日}}"
 msgstr "{deliveryDays, plural, other {{deliveryDays} วันหลังจากยอมรับ}}"
@@ -21379,6 +21395,10 @@ msgstr "ไม่พบข้อมูลการสร้าง"
 #: app/components/seo-hubs/seo-hub-view.tsx
 msgid "ほかのキャラクター・タグ・モデルの呪文まとめ"
 msgstr "รวมพรอมต์ตัวละคร แท็ก และโมเดลอื่นๆ"
+
+#: app/components/support-button.tsx
+msgid "このユーザーにはメッセージを送れません"
+msgstr "ไม่สามารถส่งข้อความถึงผู้ใช้รายนี้ได้"
 
 #: app/routes/($lang)._main.settings.completed._index/components/new-settings-completed.tsx
 msgid " から変えられます。"
@@ -32496,6 +32516,10 @@ msgstr "{months} เดือน"
 #: app/routes/($lang)._main.new.image/components/text-editor.tsx
 msgid "{charCountText} 文字（原稿用紙 約 {manuscriptPages} 枚）"
 msgstr "{charCountText} ตัวอักษร (กระดาษต้นฉบับประมาณ {manuscriptPages} แผ่น)"
+
+#: app/components/support-button.tsx
+msgid "メッセージに送れない言葉（リンク・宣伝・強い言葉・連絡先など）が含まれています"
+msgstr "ข้อความมีสิ่งที่ส่งไม่ได้ (ลิงก์ โฆษณา คำรุนแรง ข้อมูลติดต่อ ฯลฯ)"
 
 #: app/routes/($lang).events.aipictors-4th-anniversary/route.tsx
 msgid "ひみつ"

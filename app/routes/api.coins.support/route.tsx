@@ -16,7 +16,9 @@ import { toJsonResponse } from "~/lib/server/json-response.server"
  * コインで推しを送るAPI
  * POST /api/coins/support
  *
- * body: { recipientUserId: string, coinType: "FREE" | "PREMIUM", amount: number, workId?: string }
+ * body: { recipientUserId: string, coinType: "FREE" | "PREMIUM", amount: number, workId?: string, message?: string }
+ *
+ * - message: 推しに添えるひとことメッセージ（任意、200 文字まで）。リンク・強い言葉・ブロック中は API が code 付きで断る
  *
  * - 推しはユーザーへの推し（workId が無い、プロフィール・作品ページの「作者を推す」）だけ。フリー・プレミアムとも。
  *   作品への推しは終了したので、workId 付きで送ると API が 403 { code: "SUPPORT_USER_ONLY" } を返す（その応答をそのまま返す）
@@ -35,6 +37,7 @@ const bodySchema = object({
   isAnonymous: optional(boolean()),
   source: optional(nullable(string())),
   workId: optional(nullable(string())),
+  message: optional(nullable(string())),
 })
 
 export async function action({ request, context }: ActionFunctionArgs) {
@@ -74,8 +77,15 @@ export async function action({ request, context }: ActionFunctionArgs) {
     return toJsonResponse({ error: "Invalid request body", data: null }, 400)
   }
 
-  const { recipientUserId, coinType, amount, isAnonymous, source, workId } =
-    parsedBody.output
+  const {
+    recipientUserId,
+    coinType,
+    amount,
+    isAnonymous,
+    source,
+    workId,
+    message,
+  } = parsedBody.output
 
   if (coinType !== "FREE" && coinType !== "PREMIUM") {
     return toJsonResponse(
@@ -124,6 +134,7 @@ export async function action({ request, context }: ActionFunctionArgs) {
       planType: viewer.currentPassType ?? "FREE",
       source: source ?? null,
       workId: workId ?? null,
+      message: message ?? null,
     }),
   })
 
@@ -145,7 +156,9 @@ export async function action({ request, context }: ActionFunctionArgs) {
         code: apiJson.code ?? null,
         data: null,
       },
-      apiResponse.status === 403 ? 403 : 502,
+      apiResponse.status === 403 || apiResponse.status === 400
+        ? apiResponse.status
+        : 502,
     )
   }
 

@@ -4835,6 +4835,10 @@ msgstr "Atualizar agora"
 msgid "まだ依頼はありません"
 msgstr "Nenhuma encomenda ainda"
 
+#: app/components/support-button.tsx
+msgid "クリエイターに一言どうぞ（リンクは送れません）"
+msgstr "Deixe um recado curto para o criador (links não podem ser enviados)"
+
 #: app/components/genre-works/genre-works-config.ts
 msgid "年齢区分を正しく設定してください。児童の性的搾取を示唆する内容や、実在の人物の無断使用は禁止しています。詳しくはR18規約とガイドラインをご確認ください。"
 msgstr "Defina a classificação etária correta. Conteúdo que sugira exploração sexual de crianças e o uso não autorizado de pessoas reais são proibidos. Consulte os termos R18 e as diretrizes."
@@ -10347,6 +10351,10 @@ msgstr "Contato"
 msgid "一緒に付けられることが多いタグは{relatedList}です。"
 msgstr "Geralmente é usado junto com {relatedList}."
 
+#: app/components/support-button.tsx
+msgid "メッセージは200文字までです"
+msgstr "A mensagem pode ter até 200 caracteres"
+
 #: app/config.ts
 msgctxt "meta"
 msgid "18歳以上の方向けの、成人向けのAI小説の一覧です。新着順・人気順で読めます。"
@@ -12045,6 +12053,10 @@ msgstr "Usar também prompts recomendados"
 #: app/utils/leave-survey.ts
 msgid "どんなときに足りませんでしたか？"
 msgstr "Quando você ficou sem?"
+
+#: app/components/support-button.tsx
+msgid "ひとことメッセージ（任意）"
+msgstr "Mensagem (opcional)"
 
 #: app/routes/($lang)._main.plus.success/route.tsx
 msgid "試す"
@@ -21333,6 +21345,10 @@ msgstr "participou"
 msgid "歪み（X）"
 msgstr "Distorção (X)"
 
+#: app/components/support-button.tsx
+#~ msgid "メッセージは{SUPPORT_MESSAGE_MAX_LENGTH}文字までです"
+#~ msgstr ""
+
 #: app/routes/($lang).requests.plans.$plan/route.tsx
 msgid "{deliveryDays, plural, other {承諾から {deliveryDays} 日}}"
 msgstr "{deliveryDays, plural, one {{deliveryDays} dia após a aceitação} other {{deliveryDays} dias após a aceitação}}"
@@ -21377,6 +21393,10 @@ msgstr "Nenhuma informação de geração encontrada"
 #: app/components/seo-hubs/seo-hub-view.tsx
 msgid "ほかのキャラクター・タグ・モデルの呪文まとめ"
 msgstr "Mais coleções de prompts"
+
+#: app/components/support-button.tsx
+msgid "このユーザーにはメッセージを送れません"
+msgstr "Você não pode enviar mensagem para este usuário"
 
 #: app/routes/($lang)._main.settings.completed._index/components/new-settings-completed.tsx
 msgid " から変えられます。"
@@ -32494,6 +32514,10 @@ msgstr "{months} meses"
 #: app/routes/($lang)._main.new.image/components/text-editor.tsx
 msgid "{charCountText} 文字（原稿用紙 約 {manuscriptPages} 枚）"
 msgstr "{charCountText} caracteres (aprox. {manuscriptPages} laudas)"
+
+#: app/components/support-button.tsx
+msgid "メッセージに送れない言葉（リンク・宣伝・強い言葉・連絡先など）が含まれています"
+msgstr "A mensagem contém conteúdo que não pode ser enviado (links, propaganda, palavras ofensivas, contatos etc.)"
 
 #: app/routes/($lang).events.aipictors-4th-anniversary/route.tsx
 msgid "ひみつ"

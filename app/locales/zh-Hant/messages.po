@@ -4835,6 +4835,10 @@ msgstr "立即同步"
 msgid "まだ依頼はありません"
 msgstr "還沒有委託"
 
+#: app/components/support-button.tsx
+msgid "クリエイターに一言どうぞ（リンクは送れません）"
+msgstr "給創作者留一句話吧（無法傳送連結）"
+
 #: app/components/genre-works/genre-works-config.ts
 msgid "年齢区分を正しく設定してください。児童の性的搾取を示唆する内容や、実在の人物の無断使用は禁止しています。詳しくはR18規約とガイドラインをご確認ください。"
 msgstr "請正確設定年齡分級。禁止暗示兒童性剝削的內容，以及未經授權使用真實人物。詳情請參閱 R18 條款與規範。"
@@ -10347,6 +10351,10 @@ msgstr "聯絡我們"
 msgid "一緒に付けられることが多いタグは{relatedList}です。"
 msgstr "經常一起使用的標籤有{relatedList}。"
 
+#: app/components/support-button.tsx
+msgid "メッセージは200文字までです"
+msgstr "留言最多 200 個字"
+
 #: app/config.ts
 msgctxt "meta"
 msgid "18歳以上の方向けの、成人向けのAI小説の一覧です。新着順・人気順で読めます。"
@@ -12045,6 +12053,10 @@ msgstr "同時使用推薦提示詞"
 #: app/utils/leave-survey.ts
 msgid "どんなときに足りませんでしたか？"
 msgstr "在什麼情況下不夠用？"
+
+#: app/components/support-button.tsx
+msgid "ひとことメッセージ（任意）"
+msgstr "留言（選填）"
 
 #: app/routes/($lang)._main.plus.success/route.tsx
 msgid "試す"
@@ -21333,6 +21345,10 @@ msgstr "已參加"
 msgid "歪み（X）"
 msgstr "傾斜（X）"
 
+#: app/components/support-button.tsx
+#~ msgid "メッセージは{SUPPORT_MESSAGE_MAX_LENGTH}文字までです"
+#~ msgstr ""
+
 #: app/routes/($lang).requests.plans.$plan/route.tsx
 msgid "{deliveryDays, plural, other {承諾から {deliveryDays} 日}}"
 msgstr "{deliveryDays, plural, other {接受後 {deliveryDays} 天}}"
@@ -21377,6 +21393,10 @@ msgstr "沒有生成資訊"
 #: app/components/seo-hubs/seo-hub-view.tsx
 msgid "ほかのキャラクター・タグ・モデルの呪文まとめ"
 msgstr "其他角色、標籤、模型的提示詞彙整"
+
+#: app/components/support-button.tsx
+msgid "このユーザーにはメッセージを送れません"
+msgstr "無法傳送留言給此使用者"
 
 #: app/routes/($lang)._main.settings.completed._index/components/new-settings-completed.tsx
 msgid " から変えられます。"
@@ -32494,6 +32514,10 @@ msgstr "{months} 個月"
 #: app/routes/($lang)._main.new.image/components/text-editor.tsx
 msgid "{charCountText} 文字（原稿用紙 約 {manuscriptPages} 枚）"
 msgstr "{charCountText} 字（約 {manuscriptPages} 張稿紙）"
+
+#: app/components/support-button.tsx
+msgid "メッセージに送れない言葉（リンク・宣伝・強い言葉・連絡先など）が含まれています"
+msgstr "留言包含無法傳送的內容（連結、推廣、過激言詞、聯絡方式等）"
 
 #: app/routes/($lang).events.aipictors-4th-anniversary/route.tsx
 msgid "ひみつ"
