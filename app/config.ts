@@ -1160,6 +1160,14 @@ export const META: { [key: string]: MetaData } = {
     image: "{{url}}",
     isIndex: true,
   },
+  LORA_TRAINING: {
+    title: msg({ message: "LoRA を学習する", context: "meta" }),
+    description: msg({
+      message: "自分の絵やキャラクターの画像から LoRA を作れます",
+      context: "meta",
+    }),
+    isIndex: false,
+  },
   USER_MODEL_UPLOAD: {
     title: msg({ message: "モデルをアップロード", context: "meta" }),
     description: msg({

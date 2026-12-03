@@ -370,6 +370,10 @@ msgstr "{0} figurinhas não podem mais ser usadas porque os criadores as tornara
 msgid "Aipictors 4周年記念祭"
 msgstr "Festival de 4º Aniversário do Aipictors"
 
+#: app/routes/($lang)._main.models.train/components/lora-training-page.tsx
+msgid "自分の絵柄を覚えさせます。いろいろな題材の自作の絵をそろえてください"
+msgstr "Ensina o seu próprio estilo de arte. Utilize desenhos de sua autoria com diversos temas."
+
 #: app/components/seo-hubs/seo-hub-view.tsx
 msgid "よく使われるネガティブプロンプト"
 msgstr "Prompts negativos comuns"
@@ -456,6 +460,7 @@ msgstr "Salvando"
 #: app/components/genre-works/genre-works-page.tsx
 #: app/routes/($lang)._main.models.$model/components/ai-model-header.tsx
 #: app/routes/($lang)._main.models.$model/route.tsx
+#: app/routes/($lang)._main.models.train/route.tsx
 #: app/routes/($lang)._main.models.upload/route.tsx
 msgid "モデル一覧"
 msgstr "Modelos"
@@ -1600,6 +1605,10 @@ msgstr "· 1 img, {0}x"
 msgid "最初のモデルをアップロードしてみませんか。"
 msgstr "Por que não enviar seu primeiro modelo?"
 
+#: app/routes/($lang)._main.models.train/components/lora-training-page.tsx
+msgid "モデル名"
+msgstr "Nome do modelo"
+
 #: app/components/support-button.tsx
 msgid "推すとは"
 msgstr "O que é apoiar"
@@ -1712,6 +1721,7 @@ msgstr "Borboleta de Vidro"
 msgid "{minCoinsText} コインから"
 msgstr "A partir de {minCoinsText} moedas"
 
+#: app/routes/($lang)._main.models.train/components/lora-training-page.tsx
 #: app/routes/($lang)._main.posts.$post._index/components/add-sticker-dialog.tsx
 #: app/routes/($lang).generation._index/components/prompt-view/generation-prompt-composer.tsx
 msgid "画像を外す"
@@ -1881,6 +1891,7 @@ msgstr "Remover {tag}"
 msgid "{0}は {1} コイン。いまの残高は {2} コインです。買ったらそのまま引けます。"
 msgstr "{0} custa {1} moedas. Seu saldo atual é de {2} moedas. Você pode girar imediatamente após comprar."
 
+#: app/routes/($lang)._main.models.train/components/lora-training-page.tsx
 #: app/routes/($lang).settings.creator-rewards/components/creator-rewards-page.tsx
 msgid "失敗"
 msgstr "Falhou"
@@ -3707,6 +3718,10 @@ msgstr "Trocar estilo"
 msgid "{0} 作品・{postedLabel}"
 msgstr "{0} obras • {postedLabel}"
 
+#: app/routes/($lang)._main.models.train/route.tsx
+msgid "自分の絵やキャラクターの画像から LoRA を作れます。できた LoRA はみんなのモデルに登録され、すぐ生成に使えます。"
+msgstr "Você pode criar um LoRA a partir de imagens das suas próprias obras ou personagens. O LoRA resultante será registrado em \"modelos da comunidade\" e poderá ser usado imediatamente para geração."
+
 #: app/routes/($lang)._main.help._index/components/help-parts.tsx
 msgid "チャットサポート（AI）"
 msgstr "Suporte por chat (IA)"
@@ -5000,6 +5015,10 @@ msgstr "Em andamento primeiro"
 #: app/components/onboarding-steps.tsx
 msgid "好きなもの"
 msgstr "Favoritos"
+
+#: app/routes/($lang)._main.models.train/components/lora-training-page.tsx
+msgid "学習する画像（{minImages}〜{maxImages} 枚、いま {count} 枚）"
+msgstr "Imagens para treinamento ({minImages} a {maxImages}, {count} atuais)"
 
 #: app/routes/($lang).settings.sticker/components/my-stickers-list.tsx
 msgid "使えなくなったスタンプだけを表示しています。開いて「マイスタンプから外す」で整理できます"
@@ -6540,6 +6559,10 @@ msgstr "A encomenda {title} foi cancelada pelo Aipictors"
 msgid "自動で完了"
 msgstr "Conclui automaticamente"
 
+#: app/routes/($lang)._main.models.train/components/lora-training-page.tsx
+msgid "トリガーワード: {trigger}"
+msgstr "Trigger word: {trigger}"
+
 #: app/routes/($lang).settings.notification/components/setting-notification-form.tsx
 msgid "Push通知の設定"
 msgstr "Configurações de notificações push"
@@ -7112,6 +7135,10 @@ msgstr "Insira um nome"
 msgid "Xで告知する"
 msgstr "Anunciar no X"
 
+#: app/routes/($lang)._main.models.train/components/lora-training-page.tsx
+msgid "登録中"
+msgstr "Registrando"
+
 #: app/routes/($lang)._main.help._index/components/help-parts.tsx
 msgid "プランやコインの状況を見て、AI がすぐに答えます（ログインが必要）。人のスタッフが答える窓口ではありません。"
 msgstr "Uma IA responde imediatamente com base no seu plano e situação das moedas (necessário entrar). Este canal não é atendido por humanos."
@@ -7405,6 +7432,10 @@ msgctxt "gacha-prize"
 msgid "虹翼の熾天使"
 msgstr "Serafim de Asas de Arco-íris"
 
+#: app/routes/($lang)._main.models.train/components/lora-training-page.tsx
+msgid "{cost} コインで学習を申し込む"
+msgstr "Solicitar treinamento por {cost} moedas"
+
 #: app/routes/($lang).r._index/components/sensitive-home-about.tsx
 msgid "Aipictors（AIピクターズ）の、18歳以上の方向けのAIイラストのコーナーです。プロンプトを公開している作品もあります。投稿された作品は新着、ランキング、タグ、シリーズから探せます。ログインすると、クリエイターやタグをフォローして新着を追えます。投稿にはガイドラインが適用され、児童の性的搾取を示唆する内容や実在の人物の無断使用は禁止されています。"
 msgstr "Esta é a seção de ilustrações de IA do Aipictors para maiores de 18 anos. Algumas obras possuem prompts públicos. Você pode encontrar as obras publicadas pelas mais recentes, rankings, tags e séries. Ao entrar, você pode seguir criadores e tags para acompanhar as novidades. As publicações estão sujeitas às diretrizes, sendo proibido conteúdo que sugira exploração sexual de crianças ou uso não autorizado de pessoas reais."
@@ -7417,6 +7448,11 @@ msgstr "Informações Básicas"
 #: app/routes/($lang).settings.push-notification/route.tsx
 msgid "いいね（同じ時間に続いたときは10分に1回まで）"
 msgstr "Curtidas (no máximo uma vez a cada 10 minutos se ocorrerem seguidas)"
+
+#. placeholder {0}: info.maxImages
+#: app/routes/($lang)._main.models.train/components/lora-training-page.tsx
+#~ msgid "画像は {0} 枚までです"
+#~ msgstr ""
 
 #: app/config.ts
 msgctxt "meta"
@@ -9528,6 +9564,10 @@ msgstr "Divulgada"
 msgid "あいさつ"
 msgstr "Cumprimentar"
 
+#: app/routes/($lang)._main.models.train/components/lora-training-page.tsx
+msgid "服装を覚えさせます。同じ服をいろいろな角度・ポーズで描いた画像をそろえてください"
+msgstr "Ensina um traje. Utilize imagens da mesma roupa em vários ângulos e poses."
+
 #: app/routes/($lang).settings.account.withdrawal/components/withdraw-account-form.tsx
 msgid "同じSNS連携を使って再登録する場合は、新しいアカウントとして作成されます。"
 msgstr "Se você se registrar novamente usando a mesma conta social depois, uma nova conta será criada."
@@ -10429,6 +10469,10 @@ msgstr "Compartilhar no X"
 msgid "今日の人気作品"
 msgstr "Obras populares de hoje"
 
+#: app/routes/($lang)._main.models.train/components/lora-training-page.tsx
+msgid "キャラクターを覚えさせます。同じキャラをいろいろな表情・ポーズ・背景で描いた画像をそろえてください"
+msgstr "Ensina um personagem. Utilize imagens do mesmo personagem com diversas expressões, poses e cenários."
+
 #: app/components/achievements/achievement-share-dialog.tsx
 #: app/routes/($lang)._main.models.u.$id/components/user-model-detail.tsx
 #: app/routes/($lang).generation._index/components/generation-recipe-button.tsx
@@ -10945,6 +10989,10 @@ msgstr "Ver e gerenciar suas obras denunciadas"
 msgid "おすすめ作品"
 msgstr "Obras recomendadas"
 
+#: app/routes/($lang)._main.models.train/components/lora-training-page.tsx
+msgid "コインは返却しました"
+msgstr "As moedas foram devolvidas"
+
 #: app/routes/($lang).generation._index/components/scene-3d/scene-3d-background-panel.tsx
 #: app/routes/($lang).generation._index/components/scene-3d/scene-3d-editor.tsx
 msgid "背景を読み取り中"
@@ -10953,6 +11001,10 @@ msgstr "Lendo o fundo"
 #: app/routes/($lang)._main.help._index/components/help-sections.ts
 msgid "いいね・フォロー・コメント"
 msgstr "Curtidas, seguidores e comentários"
+
+#: app/routes/($lang)._main.models.train/components/lora-training-page.tsx
+msgid "今日の残り"
+msgstr "Restante hoje"
 
 #: app/components/model-library/model-library.tsx
 msgid ".safetensors ファイルか Civitai のモデルページの URL をここにドラッグしてください。種類やベースモデルは自動で入ります。"
@@ -11649,6 +11701,10 @@ msgstr "Você pode restaurar as configurações de uma predefinição"
 msgctxt "All Ages"
 msgid "全年齢"
 msgstr "Livre"
+
+#: app/routes/($lang)._main.models.train/components/lora-training-page.tsx
+msgid "あと {userLeft} 回"
+msgstr "Mais {userLeft}"
 
 #: app/routes/($lang).generation._index/components/generation-retention-badges.tsx
 msgid "{planLabel}で復活"
@@ -12351,6 +12407,10 @@ msgstr "Recomende obras para dar-lhes mais visibilidade! Disponível apenas para
 msgid "この1週間"
 msgstr "Esta semana"
 
+#: app/routes/($lang)._main.models.train/components/lora-training-page.tsx
+msgid "{queue} 件"
+msgstr "{queue} na fila"
+
 #: app/routes/($lang).my._index/components/works-series-add-button.tsx
 msgid "連作やテーマごとに作品をまとめて、1つのページで見てもらえます"
 msgstr "Agrupe suas obras por série ou tema para exibi-las em uma única página."
@@ -13009,6 +13069,10 @@ msgstr "Filtro Camera Raw"
 msgid "設定できませんでした。時間をおいてもう一度お試しください。"
 msgstr "Não foi possível configurar as notificações. Tente novamente mais tarde."
 
+#: app/routes/($lang)._main.models.train/components/lora-training-page.tsx
+msgid "上のルールと利用規約に同意します"
+msgstr "Concordo com as regras acima e com os termos de uso"
+
 #: app/routes/($lang)._main.pictor-chan.run._index/components/pictor-run-landing.tsx
 msgid "遠くまで走る"
 msgstr "Corra o mais longe que puder"
@@ -13525,6 +13589,7 @@ msgstr "Obras, rankings e tags podem ser vistos sem criar uma conta."
 msgid "毎月1日"
 msgstr "dia 1º de cada mês"
 
+#: app/routes/($lang)._main.models.train/components/lora-training-page.tsx
 #: app/routes/($lang)._main.models.upload/route.tsx
 msgid "詳しくは<0>利用規約</0>をご確認ください。"
 msgstr "Confira os <0>Termos de uso</0> para mais detalhes."
@@ -13623,6 +13688,10 @@ msgstr "Você atingiu o limite deste mês. Você pode adicionar mais quando sua 
 #: app/routes/($lang).generation._index/components/generation-task-download-button.tsx
 msgid "画像をダウンロード"
 msgstr "Baixar imagem"
+
+#: app/routes/($lang)._main.models.train/components/lora-training-page.tsx
+msgid "学習のルール"
+msgstr "Regras de treinamento"
 
 #: app/routes/($lang)._main._index/components/follow-user-feed-contents.tsx
 msgid "ログインするとフォローできます"
@@ -15138,6 +15207,10 @@ msgstr "Crie um plano para exibi-lo no seu perfil e na lista de planos, e comece
 msgid "ブロック・ミュート、センシティブな画像のぼかし、匿名のいいねなど、気持ちよく使うための設定がそろっています。"
 msgstr "Bloqueio, silenciar, desfoque de imagens com conteúdo sensível, curtidas anônimas — configurações para uma experiência agradável."
 
+#: app/routes/($lang)._main.models.train/components/lora-training-page.tsx
+msgid "受け付けられませんでした"
+msgstr "Não foi aceito"
+
 #: app/utils/login-flow.ts
 msgid "このメールアドレスは別の方法で登録されています。前に使った方法（Google・X・メールなど）でログインしてください。"
 msgstr "Este e-mail está registrado com outro método. Entre com o método que você usou antes (Google, X, e-mail, etc.)."
@@ -15515,6 +15588,11 @@ msgstr "Entre na conta para abrir esta página"
 #: app/routes/($lang).generation._index/components/scene-3d/scene-3d-editor.tsx
 msgid "人形に合わせる"
 msgstr "Enquadrar bonecos"
+
+#: app/config.ts
+msgctxt "meta"
+msgid "自分の絵やキャラクターの画像から LoRA を作れます"
+msgstr "Você pode criar um LoRA a partir de imagens das suas próprias obras ou personagens"
 
 #: app/routes/($lang).generation._index/components/generation-task-editable-card.tsx
 msgid "リトライ対象が見つかりません。"
@@ -15947,6 +16025,10 @@ msgstr "Pausada em"
 msgid "モデル・LoRA が多い"
 msgstr "Muitos modelos/LoRAs"
 
+#: app/routes/($lang)._main.models.train/components/lora-training-page.tsx
+msgid "実在の人物の写真・似顔絵や、他の人の作品・絵柄をそのまま学習させることはできません"
+msgstr "Não é permitido treinar com fotos ou representações de pessoas reais, nem reproduzir obras ou estilos artísticos de terceiros"
+
 #: app/routes/($lang).generation._index/components/submission-view/generation-coin-shortage-dialog.tsx
 msgid "プランを比べる（年払いは2か月分おトク）"
 msgstr "Comparar planos (pagamento anual economiza 2 meses)"
@@ -16186,6 +16268,10 @@ msgstr "Faltam {remaining} giros para poder trocar por qualquer prêmio (exceto 
 #: app/components/genre-works/genre-works-config.ts
 msgid "定番の人気モチーフ"
 msgstr "Um clássico querido"
+
+#: app/routes/($lang)._main.models.train/components/lora-training-page.tsx
+msgid "プロンプトに書いて呼び出す言葉です。英小文字・数字・_・- の 3〜40 文字（ほかの言葉と重ならない名前にしてください）"
+msgstr "A palavra que você escreve no prompt para utilizar o LoRA. De 3 a 40 caracteres, incluindo letras minúsculas, números, _ e - (escolha um nome que não conflite com outras palavras)"
 
 #: app/routes/($lang).generation._index/components/config-view/generation-config-noise.tsx
 msgid "ノイズ法で画質アップ"
@@ -16609,6 +16695,10 @@ msgstr "A cobrança e os benefícios param por um mês depois que o período atu
 msgid "最近の使用"
 msgstr "Usado recentemente"
 
+#: app/routes/($lang)._main.models.train/components/lora-training-page.tsx
+msgid "待ち"
+msgstr "Aguardando"
+
 #: app/routes/($lang)._main.posts.$post._index/components/add-sticker-dialog.tsx
 msgid "みんなに公開"
 msgstr "Todos"
@@ -17009,6 +17099,10 @@ msgstr "Para um projeto (obras, doujinshi, etc.)"
 msgctxt "Back to first page"
 msgid "最初のページへ"
 msgstr "Voltar à primeira página"
+
+#: app/routes/($lang)._main.models.train/components/lora-training-page.tsx
+msgid "学習に失敗したとき・始まる前に取り消したときは、コインを返却します"
+msgstr "Se o treinamento falhar ou se você cancelar antes do início, as moedas serão devolvidas"
 
 #: app/routes/($lang)._main.new.profile._index/components/new-profile-editor-form.tsx
 msgid "Aipictorsへようこそ！"
@@ -18426,6 +18520,10 @@ msgstr "Violações de classificação de idade"
 #: app/routes/($lang)._main.new.image/components/post-form-item-advertising.tsx
 msgid "宣伝作品に設定する"
 msgstr "Definir como espaço de divulgação"
+
+#: app/routes/($lang)._main.models.train/components/lora-training-page.tsx
+msgid "自分で描いた・作った画像など、学習に使う権利のある画像だけを使ってください"
+msgstr "Utilize apenas imagens para as quais você possui direitos de treinamento, como desenhos ou artes feitos por você"
 
 #: app/config.ts
 msgctxt "meta"
@@ -21418,6 +21516,10 @@ msgstr "Força 1.0"
 msgid "今日のフリーコインの 1 回（{0} 枚）"
 msgstr "1 giro de hoje com moedas grátis ({0} moedas)"
 
+#: app/routes/($lang)._main.models.train/components/lora-training-page.tsx
+msgid "学習中"
+msgstr "Treinando"
+
 #: app/routes/($lang)._main.posts.$post._index/components/work-comment-response.tsx
 msgid "隠し付き（もしくはセンシティブ）な返信です"
 msgstr "Esta é uma resposta sensível"
@@ -22165,6 +22267,10 @@ msgstr "Diferença entre silenciar e bloquear"
 #: app/routes/($lang).my._index/components/works-list.tsx
 msgid "選択を解除"
 msgstr "Limpar seleção"
+
+#: app/routes/($lang)._main.models.train/components/lora-training-page.tsx
+msgid "画像を確認中"
+msgstr "Verificando imagens"
 
 #: app/routes/($lang)._main._index/components/home-notifications-panel.tsx
 #: app/routes/($lang)._main.notifications/components/notification-list-contents.tsx
@@ -22962,6 +23068,11 @@ msgctxt "AI photos"
 msgid "AIフォト"
 msgstr "Fotos de IA"
 
+#: app/config.ts
+msgctxt "meta"
+msgid "LoRA を学習する"
+msgstr "Treinar um LoRA"
+
 #: app/routes/($lang).settings.profile/components/setting-profile-form.tsx
 msgid "ログイン用のメールアドレスはこちら"
 msgstr "Gerencie o seu e-mail de login aqui"
@@ -23538,6 +23649,10 @@ msgstr "Diminuir CFG"
 #: app/routes/($lang).generation._index/components/submission-view/lite-day-trial-card.tsx
 msgid "ライト1日体験を始めました！今日の24時まで、1回4枚・あと40枚作れます"
 msgstr "O passe diário Lite começou! Até as 24h de hoje, você pode gerar 4 por vez e tem mais 40 imagens."
+
+#: app/routes/($lang)._main.models.train/components/lora-training-page.tsx
+msgid "画像は {limit} 枚までです"
+msgstr "O limite é de {limit} imagens"
 
 #: app/components/creator-rewards-notice.tsx
 msgid "Amazon ギフト券への交換は 2026年11月16日で終了しました。代わりに、あなた（ユーザー）への推しのうち有料のプレミアムコインの分について、1,000 コインにつき 500 円の報酬を銀行口座へ振り込む「クリエイター報酬」が始まりました（参加が必要です）。"
@@ -24536,6 +24651,7 @@ msgstr "Séries"
 msgid "2か月分おトク"
 msgstr "2 meses grátis"
 
+#: app/routes/($lang)._main.models.train/components/lora-training-page.tsx
 #: app/routes/($lang).generation._index/components/config-view/generation-styles-section.tsx
 msgid "画風"
 msgstr "Estilo de arte"
@@ -24609,6 +24725,10 @@ msgstr "Antes do Grátis"
 #: app/routes/($lang).generation.demonstration/components/submission-view/generation-demo-submit-view.tsx
 msgid "画面更新して再度お試し下さい。"
 msgstr "Atualize a página e tente novamente."
+
+#: app/routes/($lang)._main.models.train/components/lora-training-page.tsx
+msgid "服装"
+msgstr "Traje"
 
 #: app/routes/($lang)._main._index/route.tsx
 msgid "Aipictors（AIピクターズ）- AIイラスト・AI画像の投稿・生成サイト"
@@ -25066,6 +25186,10 @@ msgstr "Você pode selecionar até {0} obras."
 #: app/routes/($lang).generation.demonstration/components/negative-prompt-view/generation-demo-negative-prompt-view.tsx
 msgid "うまくつくれないときに、つくりたくない画像の言葉を入れてください"
 msgstr "Se os resultados não estiverem bons, insira as palavras do que você não quer na imagem"
+
+#: app/routes/($lang)._main.models.train/components/lora-training-page.tsx
+msgid "今日の受付は上限に達しました。明日またお試しください"
+msgstr "O limite de solicitações para hoje foi atingido. Tente novamente amanhã"
 
 #: app/routes/($lang).events.$event._index/route.tsx
 msgctxt "meta"
@@ -25800,6 +25924,7 @@ msgstr "Não lido"
 #: app/components/model-library/model-library-upload-dialog.tsx
 #: app/routes/($lang)._main._index/components/home-works-filter-panel.tsx
 #: app/routes/($lang)._main.gacha.rates/route.tsx
+#: app/routes/($lang)._main.models.train/components/lora-training-page.tsx
 #: app/routes/($lang)._main.new.image/components/post-form-item-text-type.tsx
 #: app/routes/($lang).generation._index/components/scene-3d/scene-light-editor.tsx
 #: app/routes/($lang).my._index/components/works-settings.tsx
@@ -26453,6 +26578,10 @@ msgstr "Recompensas para criadores (transferência bancária) e encomendas pagas
 msgctxt "Currently unavailable"
 msgid "いまは受け付けを止めています"
 msgstr "Indisponível no momento"
+
+#: app/routes/($lang)._main.models.train/components/lora-training-page.tsx
+msgid "取り消しました。コインを返却しました"
+msgstr "Cancelado. As moedas foram devolvidas"
 
 #: app/routes/($lang).my._index/components/my-home-contents.tsx
 msgid "口座の登録は完了しています"
@@ -27572,6 +27701,10 @@ msgstr "O URL da imagem e o URL do link são obrigatórios"
 msgid "{0} 個のタグをお気に入り中"
 msgstr "Seguindo {0} tags"
 
+#: app/routes/($lang)._main.models.train/components/lora-training-page.tsx
+msgid "あなたの学習"
+msgstr "Seu treinamento"
+
 #: app/components/gacha/gacha-prize-messages.ts
 msgctxt "gacha-prize"
 msgid "金の細糸と真珠"
@@ -28013,6 +28146,10 @@ msgstr "Corpo"
 msgid "自分のプランを出品する"
 msgstr "Listar seu próprio plano"
 
+#: app/routes/($lang)._main.models.train/route.tsx
+msgid "LoRA を学習する"
+msgstr "Treinar um LoRA"
+
 #: app/routes/($lang)._main.milestones/route.tsx
 #: app/routes/($lang).app._index/components/app-about-header.tsx
 msgid "Google Playで手に入れよう"
@@ -28137,6 +28274,10 @@ msgstr "Use os LoRAs e checkpoints enviados pela comunidade diretamente na gera�
 #: app/components/seo-hubs/seo-hub-view.tsx
 msgid "使われたモデル"
 msgstr "Modelos usados"
+
+#: app/routes/($lang)._main.models.train/components/lora-training-page.tsx
+msgid "画像は自動で確認します。子どもに見える人物の性的な画像・実写の画像などは受け付けず、コインを返却します"
+msgstr "As imagens são verificadas automaticamente. Imagens sexuais de pessoas que aparentam ser menores, fotografias e conteúdos similares não são aceitos; neste caso, as moedas serão devolvidas"
 
 #: app/routes/($lang).generation._index/utils/photo-composite-catalog.ts
 msgid "ポケットに手を入れて歩いている"
@@ -29999,6 +30140,10 @@ msgstr "Corrigir rostos automaticamente"
 msgid "IPアドレスをコピー"
 msgstr "Copiar endereço IP"
 
+#: app/routes/($lang)._main.models.train/components/lora-training-page.tsx
+msgid "LoRA の学習は準備中です。公開までお待ちください。"
+msgstr "O treinamento de LoRA está em preparação. Aguarde o lançamento."
+
 #: app/routes/($lang).my._index/components/select-created-works-dialog-with-ids.tsx
 msgctxt "Select works"
 msgid "作品を選ぶ"
@@ -30856,6 +31001,10 @@ msgstr "Limões fatiados e bolhas circulando um anel cor de refrigerante"
 msgid "高さ（床から）"
 msgstr "Altura (do chão)"
 
+#: app/routes/($lang)._main.models.train/components/lora-training-page.tsx
+msgid "できた LoRA はみんなのモデルにあなたのモデルとして登録され、公開されます。ルールに違反したモデルは非公開・削除することがあります"
+msgstr "O LoRA concluído será publicado na seção \"modelos da comunidade\" como seu modelo. Modelos que violarem as regras poderão ser ocultados ou excluídos"
+
 #: app/utils/leave-survey.ts
 msgid "移る先のサービス名と、そちらを選んだ理由を教えてください"
 msgstr "Qual o nome do serviço para o qual você vai mudar e por que o escolheu?"
@@ -31445,6 +31594,7 @@ msgstr "Você será cobrado em ¥{0} agora pelo Stripe — a diferença proporci
 msgid "納品を受け取る"
 msgstr "Receber a entrega"
 
+#: app/routes/($lang)._main.models.train/components/lora-training-page.tsx
 #: app/routes/($lang).settings.creator-rewards/components/creator-rewards-page.tsx
 msgid "取り消し"
 msgstr "Cancelada"
@@ -31810,6 +31960,7 @@ msgid "家具"
 msgstr "Mobiliário"
 
 #: app/routes/($lang)._main._index/components/follow-tags-feed-contents.tsx
+#: app/routes/($lang)._main.models.train/components/lora-training-page.tsx
 #: app/routes/($lang)._main.new.image/components/image-generation-selector-dialog.tsx
 #: app/routes/($lang)._main.posts.$post._index/components/sticker-publish-fields.tsx
 #: app/routes/($lang)._main.stickers._index/components/sticker-text-controls.tsx
@@ -32009,6 +32160,7 @@ msgstr "Nomes de modelo não podem conter URLs"
 
 #: app/components/seo-hubs/seo-hub-view.tsx
 #: app/lib/requests-api.ts
+#: app/routes/($lang)._main.models.train/components/lora-training-page.tsx
 msgid "キャラクター"
 msgstr "Personagem"
 
@@ -32038,6 +32190,7 @@ msgctxt "Basic details"
 msgid "基本情報"
 msgstr "Detalhes básicos"
 
+#: app/routes/($lang)._main.models.train/components/lora-training-page.tsx
 #: app/routes/($lang)._main.themes.proposals._index/components/theme-proposal-card.tsx
 msgid "取り消す"
 msgstr "Retirar"
@@ -32055,6 +32208,10 @@ msgstr "Topo da lista de contribuidores"
 msgctxt "Posts"
 msgid "投稿"
 msgstr "Publicações"
+
+#: app/routes/($lang)._main.models.train/components/lora-training-page.tsx
+msgid "1 日 4 回（日本時間 3 時・9 時・15 時・21 時）にまとめて学習します"
+msgstr "O treinamento ocorre em lotes 4 vezes ao dia (às 03:00, 09:00, 15:00 e 21:00, horário do Japão)"
 
 #: app/routes/($lang)._main.guideline/components/guideline-article.tsx
 msgid "具体的な違反内容を明記してください"
@@ -33523,6 +33680,7 @@ msgstr "Ao tocar, sua página de conquistas é aberta"
 #: app/components/user-models/user-model-metadata-fields.tsx
 #: app/routes/($lang)._main.models.$model/components/ai-model-detail-section.tsx
 #: app/routes/($lang)._main.models.lora.$name/components/official-lora-article.tsx
+#: app/routes/($lang)._main.models.train/components/lora-training-page.tsx
 #: app/routes/($lang)._main.models.u.$id/components/user-model-detail.tsx
 msgid "トリガーワード"
 msgstr "Palavras-gatilho"
@@ -33731,6 +33889,10 @@ msgstr "Temas populares"
 #: app/routes/($lang).settings.account._index/components/sns-connect-section.tsx
 msgid "{0}アカウントの紐付けを解除しました"
 msgstr "Conta do {0} desvinculada"
+
+#: app/routes/($lang)._main.models.train/components/lora-training-page.tsx
+msgid "モデルを見る"
+msgstr "Ver modelo"
 
 #: app/routes/($lang)._main.archive._index/components/archive-page.tsx
 msgid "夏"
@@ -34507,6 +34669,10 @@ msgstr "Removendo fundo ({0} imagens). Aparecerá no seu histórico quando termi
 msgid "Aipictors+"
 msgstr "Aipictors+"
 
+#: app/routes/($lang)._main.models.train/components/lora-training-page.tsx
+msgid "{position} 番目・{start} ごろ開始の見込み"
+msgstr "Nº {position} na fila, previsão de início por volta das {start}"
+
 #: app/utils/notify-rejected-files.ts
 msgid "「{name}」を追加できませんでした"
 msgstr "Não foi possível adicionar “{name}”."
@@ -35255,6 +35421,10 @@ msgstr "Mudar a imagem de capa R18"
 msgid "レベルを自動で反映"
 msgstr "Atualizar o nível automaticamente"
 
+#: app/routes/($lang)._main.models.train/components/lora-training-page.tsx
+msgid "申し込みました。画像の確認のあと、次の学習の時刻に順番に学習します"
+msgstr "Solicitação enviada. Após a verificação das imagens, o treinamento será realizado na próxima rodada programada"
+
 #: app/routes/($lang).generation_.studio/components/studio-page.tsx
 #: app/routes/($lang).generation._index/components/generation-config-restoration.tsx
 msgid "構成で使われたモデルを読み込めませんでした。削除された可能性があります"
@@ -35808,6 +35978,10 @@ msgstr "Reembolso por geração cancelada"
 #: app/routes/($lang).generation_.studio/components/studio-task-scene-badge.tsx
 msgid "もっとポーズ通りに"
 msgstr "Mais fidelidade de pose"
+
+#: app/routes/($lang)._main.models.train/components/lora-training-page.tsx
+msgid "サイト全体の受付: あと {siteLeft} 件"
+msgstr "Slots restantes no site: {siteLeft}"
 
 #: app/routes/($lang)._main.guideline/components/guideline-article.tsx
 msgid "禁止される行為"
@@ -37892,6 +38066,7 @@ msgstr "Bem-vindo de volta! E se você é novo por aqui, bem-vindo ao Aipictors!
 #: app/components/user-models/user-model-limit-card.tsx
 #: app/routes/($lang)._main.generation.about/components/generation-about-plan-section.tsx
 #: app/routes/($lang)._main.help._index/components/help-sections.ts
+#: app/routes/($lang)._main.models.train/components/lora-training-page.tsx
 #: app/routes/($lang)._main.new.profile._index/components/new-profile-editor-form.tsx
 #: app/routes/($lang)._main.promotion._index/components/promotion-guide-page.tsx
 #: app/routes/($lang).generation._index/components/config-view/generation-config-custom-size.tsx
@@ -38831,6 +39006,10 @@ msgstr "Mais LoRAs oficiais"
 #: app/routes/($lang)._main.guideline/components/guideline-article.tsx
 msgid "自動化ツールによる不正利用"
 msgstr "Uso não autorizado de ferramentas de automação"
+
+#: app/routes/($lang)._main.models.train/components/lora-training-page.tsx
+msgid "LoRA の学習は有料プランの方だけ使えます"
+msgstr "O treinamento de LoRA está disponível apenas para planos pagos"
 
 #: app/routes/($lang)._main._index/components/home-quick-links.tsx
 msgid "ランキングとプラン"
@@ -40175,6 +40354,10 @@ msgstr "Você pode verificar os pontos acumulados de apoio recebido, além do de
 msgid "宣伝枠を使うと、自分の作品が 7 日間、トップの「おすすめ作品」の一覧の先頭に、PR の印付きで表示されます。作品集やショップへのリンクボタンも付きます。"
 msgstr "Usar um espaço de divulgação exibe sua obra em primeiro nas “Obras recomendadas” da página inicial com uma marcação de PR por 7 dias. Também inclui um botão com link para sua coleção ou loja."
 
+#: app/routes/($lang)._main.models.train/components/lora-training-page.tsx
+msgid "完成"
+msgstr "Concluído"
+
 #: app/components/style-creators/style-names.ts
 msgid "ドット絵"
 msgstr "Pixel art"
@@ -40549,6 +40732,10 @@ msgstr "Primeiro"
 msgid "隠す"
 msgstr "Ocultar"
 
+#: app/routes/($lang)._main.models.train/components/lora-training-page.tsx
+msgid "学習中（次は {nextRun}）"
+msgstr "Treinando (próxima rodada: {nextRun})"
+
 #: app/routes/($lang).events.$event._index/route.tsx
 msgid "ランキング・入賞"
 msgstr "Ranking e prêmios"
@@ -40799,6 +40986,10 @@ msgstr "Não há eventos para mostrar"
 msgid "ぴくたーちゃんの4コマ"
 msgstr "Tirinha de 4 quadros da Pictor-chan"
 
+#: app/routes/($lang)._main.models.train/components/lora-training-page.tsx
+msgid "説明（任意）"
+msgstr "Descrição (opcional)"
+
 #: app/routes/($lang).settings.points/components/coin-expiry-tab.tsx
 msgid "失効予定のコインはありません"
 msgstr "Não há moedas com previsão de expirar"
@@ -40960,6 +41151,10 @@ msgstr "Registrar modelos até {0}GB por mês (quantidade ilimitada)"
 msgid "参加しています"
 msgstr "Você está participando"
 
+#: app/routes/($lang)._main.models.train/components/lora-training-page.tsx
+msgid "次の学習"
+msgstr "Próximo treinamento"
+
 #: app/components/pictor-run/pictor-run-overlay.tsx
 msgid "ステータスを付ける"
 msgstr "Definir status"
@@ -40973,6 +41168,10 @@ msgstr "Gerar ({0} moedas)"
 #: app/routes/($lang)._main.gacha._index/components/special-gacha-unique-prizes.tsx
 msgid "{0} 獲得"
 msgstr "Obtido em {0}"
+
+#: app/routes/($lang)._main.models.train/components/lora-training-page.tsx
+msgid "LoRA の学習を使うにはログインしてください"
+msgstr "Entre na sua conta para usar o treinamento de LoRA"
 
 #: app/components/pictor-run/pictor-run-wardrobe.ts
 msgid "ねこみみ"
@@ -41462,6 +41661,10 @@ msgstr "Pedidos restantes hoje: {0}"
 #: app/routes/($lang).events/components/user-event-editor-page.tsx
 msgid "日本時間で入力してください。開始日時より後、かつ開催期間が1か月以内になるように指定してください。"
 msgstr "Insira o horário no fuso JST. Escolha um horário posterior ao início e mantenha a duração do evento em até um mês."
+
+#: app/routes/($lang)._main.models.train/components/lora-training-page.tsx
+msgid "1 件 20〜30 分ほどかかります"
+msgstr "Cada processo leva cerca de 20 a 30 minutos"
 
 #: app/routes/($lang).generation._index/components/config-view/generation-config-i2i.tsx
 msgid "全モデルで画像から生成を利用できるのは"

@@ -370,6 +370,10 @@ msgstr "Có {0} sticker không thể sử dụng do tác giả đã chuyển san
 msgid "Aipictors 4周年記念祭"
 msgstr "Lễ kỷ niệm 4 năm Aipictors"
 
+#: app/routes/($lang)._main.models.train/components/lora-training-page.tsx
+msgid "自分の絵柄を覚えさせます。いろいろな題材の自作の絵をそろえてください"
+msgstr "Dạy phong cách vẽ của bạn. Hãy chuẩn bị các bức tranh tự vẽ với nhiều chủ đề khác nhau."
+
 #: app/components/seo-hubs/seo-hub-view.tsx
 msgid "よく使われるネガティブプロンプト"
 msgstr "Negative prompt thường dùng"
@@ -456,6 +460,7 @@ msgstr "Đang lưu"
 #: app/components/genre-works/genre-works-page.tsx
 #: app/routes/($lang)._main.models.$model/components/ai-model-header.tsx
 #: app/routes/($lang)._main.models.$model/route.tsx
+#: app/routes/($lang)._main.models.train/route.tsx
 #: app/routes/($lang)._main.models.upload/route.tsx
 msgid "モデル一覧"
 msgstr "Danh sách mô hình"
@@ -1600,6 +1605,10 @@ msgstr "• 1 ảnh, {0}x"
 msgid "最初のモデルをアップロードしてみませんか。"
 msgstr "Bạn có muốn tải lên mô hình đầu tiên của mình không?"
 
+#: app/routes/($lang)._main.models.train/components/lora-training-page.tsx
+msgid "モデル名"
+msgstr "Tên mô hình"
+
 #: app/components/support-button.tsx
 msgid "推すとは"
 msgstr "Ủng hộ là gì?"
@@ -1712,6 +1721,7 @@ msgstr "Bướm thủy tinh"
 msgid "{minCoinsText} コインから"
 msgstr "Từ {minCoinsText} xu"
 
+#: app/routes/($lang)._main.models.train/components/lora-training-page.tsx
 #: app/routes/($lang)._main.posts.$post._index/components/add-sticker-dialog.tsx
 #: app/routes/($lang).generation._index/components/prompt-view/generation-prompt-composer.tsx
 msgid "画像を外す"
@@ -1881,6 +1891,7 @@ msgstr "Xóa {tag}"
 msgid "{0}は {1} コイン。いまの残高は {2} コインです。買ったらそのまま引けます。"
 msgstr "{0} có giá {1} xu. Số dư hiện tại của bạn là {2} xu. Bạn có thể quay gacha ngay sau khi mua."
 
+#: app/routes/($lang)._main.models.train/components/lora-training-page.tsx
 #: app/routes/($lang).settings.creator-rewards/components/creator-rewards-page.tsx
 msgid "失敗"
 msgstr "Thất bại"
@@ -3707,6 +3718,10 @@ msgstr "Đổi phong cách"
 msgid "{0} 作品・{postedLabel}"
 msgstr "{0} tác phẩm • {postedLabel}"
 
+#: app/routes/($lang)._main.models.train/route.tsx
+msgid "自分の絵やキャラクターの画像から LoRA を作れます。できた LoRA はみんなのモデルに登録され、すぐ生成に使えます。"
+msgstr "Bạn có thể tạo LoRA từ hình ảnh tranh vẽ hoặc nhân vật của chính mình. LoRA hoàn thiện sẽ được đăng ký vào mô hình cộng đồng và có thể sử dụng để tạo ảnh ngay lập tức."
+
 #: app/routes/($lang)._main.help._index/components/help-parts.tsx
 msgid "チャットサポート（AI）"
 msgstr "Hỗ trợ qua chat (AI)"
@@ -5000,6 +5015,10 @@ msgstr "Ưu tiên đang diễn ra"
 #: app/components/onboarding-steps.tsx
 msgid "好きなもの"
 msgstr "Yêu thích"
+
+#: app/routes/($lang)._main.models.train/components/lora-training-page.tsx
+msgid "学習する画像（{minImages}〜{maxImages} 枚、いま {count} 枚）"
+msgstr "Hình ảnh để học ({minImages}〜{maxImages} ảnh, hiện có {count} ảnh)"
 
 #: app/routes/($lang).settings.sticker/components/my-stickers-list.tsx
 msgid "使えなくなったスタンプだけを表示しています。開いて「マイスタンプから外す」で整理できます"
@@ -6541,6 +6560,10 @@ msgstr "Đặt hàng {title} đã bị ban quản trị hủy"
 msgid "自動で完了"
 msgstr "Tự động hoàn thành"
 
+#: app/routes/($lang)._main.models.train/components/lora-training-page.tsx
+msgid "トリガーワード: {trigger}"
+msgstr "Từ khóa kích hoạt: {trigger}"
+
 #: app/routes/($lang).settings.notification/components/setting-notification-form.tsx
 msgid "Push通知の設定"
 msgstr "Cài đặt thông báo Push"
@@ -7113,6 +7136,10 @@ msgstr "Nhập tên"
 msgid "Xで告知する"
 msgstr "Thông báo trên X"
 
+#: app/routes/($lang)._main.models.train/components/lora-training-page.tsx
+msgid "登録中"
+msgstr "Đang đăng ký"
+
 #: app/routes/($lang)._main.help._index/components/help-parts.tsx
 msgid "プランやコインの状況を見て、AI がすぐに答えます（ログインが必要）。人のスタッフが答える窓口ではありません。"
 msgstr "AI sẽ trả lời ngay dựa trên trạng thái gói và xu của bạn (cần đăng nhập). Đây không phải là nhân viên hỗ trợ trực tiếp."
@@ -7406,6 +7433,10 @@ msgctxt "gacha-prize"
 msgid "虹翼の熾天使"
 msgstr "Thiên thần sáu cánh cầu vồng"
 
+#: app/routes/($lang)._main.models.train/components/lora-training-page.tsx
+msgid "{cost} コインで学習を申し込む"
+msgstr "Đăng ký học với {cost} xu"
+
 #: app/routes/($lang).r._index/components/sensitive-home-about.tsx
 msgid "Aipictors（AIピクターズ）の、18歳以上の方向けのAIイラストのコーナーです。プロンプトを公開している作品もあります。投稿された作品は新着、ランキング、タグ、シリーズから探せます。ログインすると、クリエイターやタグをフォローして新着を追えます。投稿にはガイドラインが適用され、児童の性的搾取を示唆する内容や実在の人物の無断使用は禁止されています。"
 msgstr "Đây là khu vực hình minh họa AI dành cho người từ 18 tuổi trở lên của Aipictors. Một số tác phẩm có công khai prompt. Bạn có thể tìm kiếm tác phẩm đã đăng từ mới nhất, bảng xếp hạng, thẻ và series. Khi đăng nhập, bạn có thể theo dõi nhà sáng tạo và thẻ để cập nhật bài mới. Bài đăng phải tuân thủ nguyên tắc cộng đồng, nghiêm cấm nội dung gợi ý bóc lột tình dục trẻ em và sử dụng người thật khi chưa được phép."
@@ -7418,6 +7449,11 @@ msgstr "Thông tin cơ bản"
 #: app/routes/($lang).settings.push-notification/route.tsx
 msgid "いいね（同じ時間に続いたときは10分に1回まで）"
 msgstr "Lượt thích (tối đa 1 lần/10 phút nếu liên tục cùng lúc)"
+
+#. placeholder {0}: info.maxImages
+#: app/routes/($lang)._main.models.train/components/lora-training-page.tsx
+#~ msgid "画像は {0} 枚までです"
+#~ msgstr ""
 
 #: app/config.ts
 msgctxt "meta"
@@ -9529,6 +9565,10 @@ msgstr "Tác phẩm quảng bá"
 msgid "あいさつ"
 msgstr "Chào hỏi"
 
+#: app/routes/($lang)._main.models.train/components/lora-training-page.tsx
+msgid "服装を覚えさせます。同じ服をいろいろな角度・ポーズで描いた画像をそろえてください"
+msgstr "Dạy về trang phục. Hãy chuẩn bị các hình ảnh cùng một bộ trang phục từ nhiều góc độ và tư thế khác nhau."
+
 #: app/routes/($lang).settings.account.withdrawal/components/withdraw-account-form.tsx
 msgid "同じSNS連携を使って再登録する場合は、新しいアカウントとして作成されます。"
 msgstr "Nếu bạn đăng ký lại bằng cùng một liên kết mạng xã hội, một tài khoản mới sẽ được tạo."
@@ -10430,6 +10470,10 @@ msgstr "Chia sẻ lên X"
 msgid "今日の人気作品"
 msgstr "Tác phẩm phổ biến hôm nay"
 
+#: app/routes/($lang)._main.models.train/components/lora-training-page.tsx
+msgid "キャラクターを覚えさせます。同じキャラをいろいろな表情・ポーズ・背景で描いた画像をそろえてください"
+msgstr "Dạy về nhân vật. Hãy chuẩn bị các hình ảnh cùng một nhân vật với nhiều biểu cảm, tư thế và bối cảnh khác nhau."
+
 #: app/components/achievements/achievement-share-dialog.tsx
 #: app/routes/($lang)._main.models.u.$id/components/user-model-detail.tsx
 #: app/routes/($lang).generation._index/components/generation-recipe-button.tsx
@@ -10946,6 +10990,10 @@ msgstr "Danh sách tác phẩm bạn đã báo cáo"
 msgid "おすすめ作品"
 msgstr "Tác phẩm đề xuất"
 
+#: app/routes/($lang)._main.models.train/components/lora-training-page.tsx
+msgid "コインは返却しました"
+msgstr "Đã hoàn trả xu"
+
 #: app/routes/($lang).generation._index/components/scene-3d/scene-3d-background-panel.tsx
 #: app/routes/($lang).generation._index/components/scene-3d/scene-3d-editor.tsx
 msgid "背景を読み取り中"
@@ -10954,6 +11002,10 @@ msgstr "Đang đọc nền"
 #: app/routes/($lang)._main.help._index/components/help-sections.ts
 msgid "いいね・フォロー・コメント"
 msgstr "Lượt thích, theo dõi và bình luận"
+
+#: app/routes/($lang)._main.models.train/components/lora-training-page.tsx
+msgid "今日の残り"
+msgstr "Còn lại hôm nay"
 
 #: app/components/model-library/model-library.tsx
 msgid ".safetensors ファイルか Civitai のモデルページの URL をここにドラッグしてください。種類やベースモデルは自動で入ります。"
@@ -11650,6 +11702,10 @@ msgstr "Bạn có thể khôi phục cài đặt từ preset"
 msgctxt "All Ages"
 msgid "全年齢"
 msgstr "Mọi lứa tuổi"
+
+#: app/routes/($lang)._main.models.train/components/lora-training-page.tsx
+msgid "あと {userLeft} 回"
+msgstr "Còn {userLeft} lần"
 
 #: app/routes/($lang).generation._index/components/generation-retention-badges.tsx
 msgid "{planLabel}で復活"
@@ -12352,6 +12408,10 @@ msgstr "Bạn có thể đề xuất tác phẩm để tăng độ chú ý! Ch�
 msgid "この1週間"
 msgstr "Tuần này"
 
+#: app/routes/($lang)._main.models.train/components/lora-training-page.tsx
+msgid "{queue} 件"
+msgstr "{queue} mục"
+
 #: app/routes/($lang).my._index/components/works-series-add-button.tsx
 msgid "連作やテーマごとに作品をまとめて、1つのページで見てもらえます"
 msgstr "Nhóm các tác phẩm của bạn theo series hoặc chủ đề để hiển thị chúng trên một trang duy nhất."
@@ -13010,6 +13070,10 @@ msgstr "Bộ lọc Camera Raw"
 msgid "設定できませんでした。時間をおいてもう一度お試しください。"
 msgstr "Không thể cài đặt. Vui lòng thử lại sau."
 
+#: app/routes/($lang)._main.models.train/components/lora-training-page.tsx
+msgid "上のルールと利用規約に同意します"
+msgstr "Tôi đồng ý với các quy tắc trên và Điều khoản sử dụng"
+
 #: app/routes/($lang)._main.pictor-chan.run._index/components/pictor-run-landing.tsx
 msgid "遠くまで走る"
 msgstr "Chạy thật xa"
@@ -13526,6 +13590,7 @@ msgstr "Bạn có thể xem tác phẩm, bảng xếp hạng và thẻ mà khôn
 msgid "毎月1日"
 msgstr "ngày 1 hàng tháng"
 
+#: app/routes/($lang)._main.models.train/components/lora-training-page.tsx
 #: app/routes/($lang)._main.models.upload/route.tsx
 msgid "詳しくは<0>利用規約</0>をご確認ください。"
 msgstr "Vui lòng xem <0>điều khoản sử dụng</0> để biết chi tiết."
@@ -13624,6 +13689,10 @@ msgstr "Bạn đã đạt giới hạn của tháng này. Bạn có thể thêm 
 #: app/routes/($lang).generation._index/components/generation-task-download-button.tsx
 msgid "画像をダウンロード"
 msgstr "Tải hình ảnh xuống"
+
+#: app/routes/($lang)._main.models.train/components/lora-training-page.tsx
+msgid "学習のルール"
+msgstr "Quy tắc học tập"
 
 #: app/routes/($lang)._main._index/components/follow-user-feed-contents.tsx
 msgid "ログインするとフォローできます"
@@ -15140,6 +15209,10 @@ msgstr "Khi tạo gói, gói sẽ hiện trên trang cá nhân và danh sách g�
 msgid "ブロック・ミュート、センシティブな画像のぼかし、匿名のいいねなど、気持ちよく使うための設定がそろっています。"
 msgstr "Chặn và làm câm, làm mờ hình ảnh nội dung nhạy cảm, thích ẩn danh — những cài đặt giúp bạn sử dụng thoải mái nhất."
 
+#: app/routes/($lang)._main.models.train/components/lora-training-page.tsx
+msgid "受け付けられませんでした"
+msgstr "Không thể chấp nhận"
+
 #: app/utils/login-flow.ts
 msgid "このメールアドレスは別の方法で登録されています。前に使った方法（Google・X・メールなど）でログインしてください。"
 msgstr "Địa chỉ email này đã được đăng ký bằng phương thức khác. Vui lòng đăng nhập bằng cách bạn đã sử dụng trước đây (Google, X, email...)."
@@ -15517,6 +15590,11 @@ msgstr "Vui lòng đăng nhập để mở trang này"
 #: app/routes/($lang).generation._index/components/scene-3d/scene-3d-editor.tsx
 msgid "人形に合わせる"
 msgstr "Căn chỉnh theo hình nhân"
+
+#: app/config.ts
+msgctxt "meta"
+msgid "自分の絵やキャラクターの画像から LoRA を作れます"
+msgstr "Bạn có thể tạo LoRA từ hình ảnh tranh vẽ hoặc nhân vật của chính mình"
 
 #: app/routes/($lang).generation._index/components/generation-task-editable-card.tsx
 msgid "リトライ対象が見つかりません。"
@@ -15949,6 +16027,10 @@ msgstr "Ngày tạm dừng"
 msgid "モデル・LoRA が多い"
 msgstr "Nhiều mô hình / LoRA"
 
+#: app/routes/($lang)._main.models.train/components/lora-training-page.tsx
+msgid "実在の人物の写真・似顔絵や、他の人の作品・絵柄をそのまま学習させることはできません"
+msgstr "Bạn không được phép huấn luyện từ ảnh chụp/tranh chân dung của người thật, hoặc các tác phẩm/phong cách vẽ của người khác"
+
 #: app/routes/($lang).generation._index/components/submission-view/generation-coin-shortage-dialog.tsx
 msgid "プランを比べる（年払いは2か月分おトク）"
 msgstr "So sánh các gói (trả hàng năm tiết kiệm 2 tháng)"
@@ -16188,6 +16270,10 @@ msgstr "Còn {remaining} lần nữa để đổi lấy phần thưởng bạn t
 #: app/components/genre-works/genre-works-config.ts
 msgid "定番の人気モチーフ"
 msgstr "Chủ đề phổ biến kinh điển"
+
+#: app/routes/($lang)._main.models.train/components/lora-training-page.tsx
+msgid "プロンプトに書いて呼び出す言葉です。英小文字・数字・_・- の 3〜40 文字（ほかの言葉と重ならない名前にしてください）"
+msgstr "Từ ngữ dùng để gọi LoRA trong prompt. 3-40 ký tự gồm chữ cái thường, số, _ và - (hãy chọn tên không trùng với các từ khác)"
 
 #: app/routes/($lang).generation._index/components/config-view/generation-config-noise.tsx
 msgid "ノイズ法で画質アップ"
@@ -16611,6 +16697,10 @@ msgstr "Thanh toán và quyền lợi của gói sẽ tạm dừng trong 1 thán
 msgid "最近の使用"
 msgstr "Dùng gần đây"
 
+#: app/routes/($lang)._main.models.train/components/lora-training-page.tsx
+msgid "待ち"
+msgstr "Đang chờ"
+
 #: app/routes/($lang)._main.posts.$post._index/components/add-sticker-dialog.tsx
 msgid "みんなに公開"
 msgstr "Mọi người"
@@ -17011,6 +17101,10 @@ msgstr "Để sáng tác (tác phẩm, doujinshi, v.v.)"
 msgctxt "Back to first page"
 msgid "最初のページへ"
 msgstr "Về trang đầu"
+
+#: app/routes/($lang)._main.models.train/components/lora-training-page.tsx
+msgid "学習に失敗したとき・始まる前に取り消したときは、コインを返却します"
+msgstr "Nếu việc học thất bại hoặc bạn hủy trước khi bắt đầu, xu sẽ được hoàn trả"
 
 #: app/routes/($lang)._main.new.profile._index/components/new-profile-editor-form.tsx
 msgid "Aipictorsへようこそ！"
@@ -18428,6 +18522,10 @@ msgstr "Vi phạm giới hạn độ tuổi"
 #: app/routes/($lang)._main.new.image/components/post-form-item-advertising.tsx
 msgid "宣伝作品に設定する"
 msgstr "Đặt làm tác phẩm quảng bá"
+
+#: app/routes/($lang)._main.models.train/components/lora-training-page.tsx
+msgid "自分で描いた・作った画像など、学習に使う権利のある画像だけを使ってください"
+msgstr "Chỉ sử dụng những hình ảnh bạn có quyền huấn luyện, chẳng hạn như hình ảnh bạn tự vẽ hoặc tạo ra"
 
 #: app/config.ts
 msgctxt "meta"
@@ -21420,6 +21518,10 @@ msgstr "Mức độ 1.0"
 msgid "今日のフリーコインの 1 回（{0} 枚）"
 msgstr "1 lần quay bằng xu miễn phí hôm nay ({0} xu)"
 
+#: app/routes/($lang)._main.models.train/components/lora-training-page.tsx
+msgid "学習中"
+msgstr "Đang học"
+
 #: app/routes/($lang)._main.posts.$post._index/components/work-comment-response.tsx
 msgid "隠し付き（もしくはセンシティブ）な返信です"
 msgstr "Đây là phản hồi bị ẩn (hoặc chứa nội dung nhạy cảm)"
@@ -22167,6 +22269,10 @@ msgstr "Sự khác biệt giữa tắt tiếng và chặn"
 #: app/routes/($lang).my._index/components/works-list.tsx
 msgid "選択を解除"
 msgstr "Bỏ chọn"
+
+#: app/routes/($lang)._main.models.train/components/lora-training-page.tsx
+msgid "画像を確認中"
+msgstr "Đang kiểm tra hình ảnh"
 
 #: app/routes/($lang)._main._index/components/home-notifications-panel.tsx
 #: app/routes/($lang)._main.notifications/components/notification-list-contents.tsx
@@ -22964,6 +23070,11 @@ msgctxt "AI photos"
 msgid "AIフォト"
 msgstr "Ảnh AI"
 
+#: app/config.ts
+msgctxt "meta"
+msgid "LoRA を学習する"
+msgstr "Huấn luyện LoRA"
+
 #: app/routes/($lang).settings.profile/components/setting-profile-form.tsx
 msgid "ログイン用のメールアドレスはこちら"
 msgstr "Quản lý email đăng nhập tại đây"
@@ -23540,6 +23651,10 @@ msgstr "Giảm CFG"
 #: app/routes/($lang).generation._index/components/submission-view/lite-day-trial-card.tsx
 msgid "ライト1日体験を始めました！今日の24時まで、1回4枚・あと40枚作れます"
 msgstr "Đã bắt đầu trải nghiệm Lite 1 ngày! Đến 24h hôm nay, bạn có thể tạo 4 ảnh mỗi lần và tối đa 40 ảnh"
+
+#: app/routes/($lang)._main.models.train/components/lora-training-page.tsx
+msgid "画像は {limit} 枚までです"
+msgstr "Giới hạn là {limit} ảnh"
 
 #: app/components/creator-rewards-notice.tsx
 msgid "Amazon ギフト券への交換は 2026年11月16日で終了しました。代わりに、あなた（ユーザー）への推しのうち有料のプレミアムコインの分について、1,000 コインにつき 500 円の報酬を銀行口座へ振り込む「クリエイター報酬」が始まりました（参加が必要です）。"
@@ -24538,6 +24653,7 @@ msgstr "Tác phẩm & Series"
 msgid "2か月分おトク"
 msgstr "Miễn phí 2 tháng"
 
+#: app/routes/($lang)._main.models.train/components/lora-training-page.tsx
 #: app/routes/($lang).generation._index/components/config-view/generation-styles-section.tsx
 msgid "画風"
 msgstr "Phong cách vẽ"
@@ -24611,6 +24727,10 @@ msgstr "Ưu tiên hơn Miễn phí"
 #: app/routes/($lang).generation.demonstration/components/submission-view/generation-demo-submit-view.tsx
 msgid "画面更新して再度お試し下さい。"
 msgstr "Vui lòng tải lại trang và thử lại."
+
+#: app/routes/($lang)._main.models.train/components/lora-training-page.tsx
+msgid "服装"
+msgstr "Trang phục"
 
 #: app/routes/($lang)._main._index/route.tsx
 msgid "Aipictors（AIピクターズ）- AIイラスト・AI画像の投稿・生成サイト"
@@ -25068,6 +25188,10 @@ msgstr "Bạn có thể chọn tối đa {0} tác phẩm."
 #: app/routes/($lang).generation.demonstration/components/negative-prompt-view/generation-demo-negative-prompt-view.tsx
 msgid "うまくつくれないときに、つくりたくない画像の言葉を入れてください"
 msgstr "Khi tạo không như ý, hãy nhập những từ mô tả hình ảnh bạn không muốn tạo"
+
+#: app/routes/($lang)._main.models.train/components/lora-training-page.tsx
+msgid "今日の受付は上限に達しました。明日またお試しください"
+msgstr "Đã đạt giới hạn hôm nay. Hãy thử lại vào ngày mai"
 
 #: app/routes/($lang).events.$event._index/route.tsx
 msgctxt "meta"
@@ -25802,6 +25926,7 @@ msgstr "Chưa đọc"
 #: app/components/model-library/model-library-upload-dialog.tsx
 #: app/routes/($lang)._main._index/components/home-works-filter-panel.tsx
 #: app/routes/($lang)._main.gacha.rates/route.tsx
+#: app/routes/($lang)._main.models.train/components/lora-training-page.tsx
 #: app/routes/($lang)._main.new.image/components/post-form-item-text-type.tsx
 #: app/routes/($lang).generation._index/components/scene-3d/scene-light-editor.tsx
 #: app/routes/($lang).my._index/components/works-settings.tsx
@@ -26455,6 +26580,10 @@ msgstr "Bắt đầu phần thưởng nhà sáng tạo (chuyển khoản ngân h
 msgctxt "Currently unavailable"
 msgid "いまは受け付けを止めています"
 msgstr "Hiện đang ngừng tiếp nhận"
+
+#: app/routes/($lang)._main.models.train/components/lora-training-page.tsx
+msgid "取り消しました。コインを返却しました"
+msgstr "Đã hủy. Xu đã được hoàn trả"
 
 #: app/routes/($lang).my._index/components/my-home-contents.tsx
 msgid "口座の登録は完了しています"
@@ -27574,6 +27703,10 @@ msgstr "Bắt buộc phải có URL hình ảnh và URL liên kết"
 msgid "{0} 個のタグをお気に入り中"
 msgstr "Đang theo dõi {0} thẻ"
 
+#: app/routes/($lang)._main.models.train/components/lora-training-page.tsx
+msgid "あなたの学習"
+msgstr "Việc học của bạn"
+
 #: app/components/gacha/gacha-prize-messages.ts
 msgctxt "gacha-prize"
 msgid "金の細糸と真珠"
@@ -28015,6 +28148,10 @@ msgstr "Nội dung chính"
 msgid "自分のプランを出品する"
 msgstr "Đăng bán gói của riêng bạn"
 
+#: app/routes/($lang)._main.models.train/route.tsx
+msgid "LoRA を学習する"
+msgstr "Huấn luyện LoRA"
+
 #: app/routes/($lang)._main.milestones/route.tsx
 #: app/routes/($lang).app._index/components/app-about-header.tsx
 msgid "Google Playで手に入れよう"
@@ -28139,6 +28276,10 @@ msgstr "Bạn có thể sử dụng trực tiếp LoRA và checkpoint do mọi n
 #: app/components/seo-hubs/seo-hub-view.tsx
 msgid "使われたモデル"
 msgstr "Mô hình đã sử dụng"
+
+#: app/routes/($lang)._main.models.train/components/lora-training-page.tsx
+msgid "画像は自動で確認します。子どもに見える人物の性的な画像・実写の画像などは受け付けず、コインを返却します"
+msgstr "Hình ảnh sẽ được kiểm tra tự động. Các hình ảnh nhạy cảm về trẻ em, ảnh chụp thực tế, v.v. sẽ không được chấp nhận và xu sẽ được hoàn trả"
 
 #: app/routes/($lang).generation._index/utils/photo-composite-catalog.ts
 msgid "ポケットに手を入れて歩いている"
@@ -30001,6 +30142,10 @@ msgstr "Tự động sửa khuôn mặt"
 msgid "IPアドレスをコピー"
 msgstr "Sao chép địa chỉ IP"
 
+#: app/routes/($lang)._main.models.train/components/lora-training-page.tsx
+msgid "LoRA の学習は準備中です。公開までお待ちください。"
+msgstr "Việc huấn luyện LoRA đang trong giai đoạn chuẩn bị. Vui lòng chờ đến khi ra mắt."
+
 #: app/routes/($lang).my._index/components/select-created-works-dialog-with-ids.tsx
 msgctxt "Select works"
 msgid "作品を選ぶ"
@@ -30858,6 +31003,10 @@ msgstr "Lát chanh và bong bóng xoay quanh vòng tròn màu soda"
 msgid "高さ（床から）"
 msgstr "Chiều cao (từ sàn)"
 
+#: app/routes/($lang)._main.models.train/components/lora-training-page.tsx
+msgid "できた LoRA はみんなのモデルにあなたのモデルとして登録され、公開されます。ルールに違反したモデルは非公開・削除することがあります"
+msgstr "LoRA hoàn thiện sẽ được đăng ký vào mô hình cộng đồng dưới tên của bạn và được công khai. Các mô hình vi phạm quy tắc có thể bị ẩn hoặc xóa"
+
 #: app/utils/leave-survey.ts
 msgid "移る先のサービス名と、そちらを選んだ理由を教えてください"
 msgstr "Vui lòng cho biết tên dịch vụ bạn sẽ chuyển đến và lý do bạn chọn dịch vụ đó"
@@ -31447,6 +31596,7 @@ msgstr "Khoản tiền thanh toán ngay lần này là {0} yên. Bạn sẽ đư
 msgid "納品を受け取る"
 msgstr "Nhận hàng"
 
+#: app/routes/($lang)._main.models.train/components/lora-training-page.tsx
 #: app/routes/($lang).settings.creator-rewards/components/creator-rewards-page.tsx
 msgid "取り消し"
 msgstr "Đã hủy"
@@ -31812,6 +31962,7 @@ msgid "家具"
 msgstr "Đồ nội thất"
 
 #: app/routes/($lang)._main._index/components/follow-tags-feed-contents.tsx
+#: app/routes/($lang)._main.models.train/components/lora-training-page.tsx
 #: app/routes/($lang)._main.new.image/components/image-generation-selector-dialog.tsx
 #: app/routes/($lang)._main.posts.$post._index/components/sticker-publish-fields.tsx
 #: app/routes/($lang)._main.stickers._index/components/sticker-text-controls.tsx
@@ -32011,6 +32162,7 @@ msgstr "Tên mô hình không được chứa URL"
 
 #: app/components/seo-hubs/seo-hub-view.tsx
 #: app/lib/requests-api.ts
+#: app/routes/($lang)._main.models.train/components/lora-training-page.tsx
 msgid "キャラクター"
 msgstr "Nhân vật"
 
@@ -32040,6 +32192,7 @@ msgctxt "Basic details"
 msgid "基本情報"
 msgstr "Thông tin cơ bản"
 
+#: app/routes/($lang)._main.models.train/components/lora-training-page.tsx
 #: app/routes/($lang)._main.themes.proposals._index/components/theme-proposal-card.tsx
 msgid "取り消す"
 msgstr "Rút lại"
@@ -32057,6 +32210,10 @@ msgstr "Đầu trang Danh sách người đóng góp"
 msgctxt "Posts"
 msgid "投稿"
 msgstr "Bài đăng"
+
+#: app/routes/($lang)._main.models.train/components/lora-training-page.tsx
+msgid "1 日 4 回（日本時間 3 時・9 時・15 時・21 時）にまとめて学習します"
+msgstr "Huấn luyện theo đợt 4 lần mỗi ngày (giờ Nhật Bản: 3:00, 9:00, 15:00, 21:00)"
 
 #: app/routes/($lang)._main.guideline/components/guideline-article.tsx
 msgid "具体的な違反内容を明記してください"
@@ -33525,6 +33682,7 @@ msgstr "Nhấn vào sẽ mở trang thành tích của bạn"
 #: app/components/user-models/user-model-metadata-fields.tsx
 #: app/routes/($lang)._main.models.$model/components/ai-model-detail-section.tsx
 #: app/routes/($lang)._main.models.lora.$name/components/official-lora-article.tsx
+#: app/routes/($lang)._main.models.train/components/lora-training-page.tsx
 #: app/routes/($lang)._main.models.u.$id/components/user-model-detail.tsx
 msgid "トリガーワード"
 msgstr "Từ kích hoạt"
@@ -33733,6 +33891,10 @@ msgstr "Các chủ đề phổ biến của mô hình này"
 #: app/routes/($lang).settings.account._index/components/sns-connect-section.tsx
 msgid "{0}アカウントの紐付けを解除しました"
 msgstr "Đã hủy liên kết tài khoản {0}"
+
+#: app/routes/($lang)._main.models.train/components/lora-training-page.tsx
+msgid "モデルを見る"
+msgstr "Xem mô hình"
 
 #: app/routes/($lang)._main.archive._index/components/archive-page.tsx
 msgid "夏"
@@ -34509,6 +34671,10 @@ msgstr "Đang xóa nền ({0} ảnh). Ảnh sẽ xuất hiện trong lịch sử
 msgid "Aipictors+"
 msgstr "Aipictors+"
 
+#: app/routes/($lang)._main.models.train/components/lora-training-page.tsx
+msgid "{position} 番目・{start} ごろ開始の見込み"
+msgstr "Vị trí {position}, dự kiến bắt đầu khoảng {start}"
+
 #: app/utils/notify-rejected-files.ts
 msgid "「{name}」を追加できませんでした"
 msgstr "Không thể thêm \"{name}\""
@@ -35257,6 +35423,10 @@ msgstr "Đổi ảnh bìa R18"
 msgid "レベルを自動で反映"
 msgstr "Tự động cập nhật cấp độ"
 
+#: app/routes/($lang)._main.models.train/components/lora-training-page.tsx
+msgid "申し込みました。画像の確認のあと、次の学習の時刻に順番に学習します"
+msgstr "Đã đăng ký. Sau khi kiểm tra hình ảnh, việc huấn luyện sẽ diễn ra theo thứ tự vào thời điểm huấn luyện tiếp theo"
+
 #: app/routes/($lang).generation_.studio/components/studio-page.tsx
 #: app/routes/($lang).generation._index/components/generation-config-restoration.tsx
 msgid "構成で使われたモデルを読み込めませんでした。削除された可能性があります"
@@ -35810,6 +35980,10 @@ msgstr "Hoàn xu do hủy tạo"
 #: app/routes/($lang).generation_.studio/components/studio-task-scene-badge.tsx
 msgid "もっとポーズ通りに"
 msgstr "Trung thực với tư thế hơn"
+
+#: app/routes/($lang)._main.models.train/components/lora-training-page.tsx
+msgid "サイト全体の受付: あと {siteLeft} 件"
+msgstr "Số lượng toàn trang web: còn {siteLeft} lượt"
 
 #: app/routes/($lang)._main.guideline/components/guideline-article.tsx
 msgid "禁止される行為"
@@ -37894,6 +38068,7 @@ msgstr "Chào mừng bạn trở lại! Nếu là người mới, chào mừng b
 #: app/components/user-models/user-model-limit-card.tsx
 #: app/routes/($lang)._main.generation.about/components/generation-about-plan-section.tsx
 #: app/routes/($lang)._main.help._index/components/help-sections.ts
+#: app/routes/($lang)._main.models.train/components/lora-training-page.tsx
 #: app/routes/($lang)._main.new.profile._index/components/new-profile-editor-form.tsx
 #: app/routes/($lang)._main.promotion._index/components/promotion-guide-page.tsx
 #: app/routes/($lang).generation._index/components/config-view/generation-config-custom-size.tsx
@@ -38833,6 +39008,10 @@ msgstr "LoRA chính thức khác"
 #: app/routes/($lang)._main.guideline/components/guideline-article.tsx
 msgid "自動化ツールによる不正利用"
 msgstr "Sử dụng trái phép công cụ tự động"
+
+#: app/routes/($lang)._main.models.train/components/lora-training-page.tsx
+msgid "LoRA の学習は有料プランの方だけ使えます"
+msgstr "Huấn luyện LoRA chỉ dành cho các gói trả phí"
 
 #: app/routes/($lang)._main._index/components/home-quick-links.tsx
 msgid "ランキングとプラン"
@@ -40177,6 +40356,10 @@ msgstr "Bạn có thể kiểm tra tổng pt xu ủng hộ đã nhận, cùng v�
 msgid "宣伝枠を使うと、自分の作品が 7 日間、トップの「おすすめ作品」の一覧の先頭に、PR の印付きで表示されます。作品集やショップへのリンクボタンも付きます。"
 msgstr "Khi dùng vị trí quảng bá, tác phẩm của bạn sẽ hiển thị trong 7 ngày ở đầu danh sách “Tác phẩm đề xuất” trên trang chủ, kèm theo dấu PR. Đồng thời cũng sẽ có nút liên kết tới bộ sưu tập hoặc cửa hàng."
 
+#: app/routes/($lang)._main.models.train/components/lora-training-page.tsx
+msgid "完成"
+msgstr "Hoàn tất"
+
 #: app/components/style-creators/style-names.ts
 msgid "ドット絵"
 msgstr "Pixel art"
@@ -40551,6 +40734,10 @@ msgstr "Ưu tiên nhất"
 msgid "隠す"
 msgstr "Ẩn"
 
+#: app/routes/($lang)._main.models.train/components/lora-training-page.tsx
+msgid "学習中（次は {nextRun}）"
+msgstr "Đang học (tiếp theo là {nextRun})"
+
 #: app/routes/($lang).events.$event._index/route.tsx
 msgid "ランキング・入賞"
 msgstr "Bảng xếp hạng & giải thưởng"
@@ -40801,6 +40988,10 @@ msgstr "Không có sự kiện nào để hiển thị"
 msgid "ぴくたーちゃんの4コマ"
 msgstr "Truyện 4 khung tranh của Pictor-chan"
 
+#: app/routes/($lang)._main.models.train/components/lora-training-page.tsx
+msgid "説明（任意）"
+msgstr "Mô tả (tùy chọn)"
+
 #: app/routes/($lang).settings.points/components/coin-expiry-tab.tsx
 msgid "失効予定のコインはありません"
 msgstr "Không có xu nào sắp hết hạn"
@@ -40962,6 +41153,10 @@ msgstr "Đăng ký mô hình lên đến {0}GB mỗi tháng (không giới hạn
 msgid "参加しています"
 msgstr "Bạn đã tham gia"
 
+#: app/routes/($lang)._main.models.train/components/lora-training-page.tsx
+msgid "次の学習"
+msgstr "Lần học tiếp theo"
+
 #: app/components/pictor-run/pictor-run-overlay.tsx
 msgid "ステータスを付ける"
 msgstr "Đặt trạng thái"
@@ -40975,6 +41170,10 @@ msgstr "Tạo ({0} xu)"
 #: app/routes/($lang)._main.gacha._index/components/special-gacha-unique-prizes.tsx
 msgid "{0} 獲得"
 msgstr "Đã nhận vào {0}"
+
+#: app/routes/($lang)._main.models.train/components/lora-training-page.tsx
+msgid "LoRA の学習を使うにはログインしてください"
+msgstr "Vui lòng đăng nhập để sử dụng tính năng huấn luyện LoRA"
 
 #: app/components/pictor-run/pictor-run-wardrobe.ts
 msgid "ねこみみ"
@@ -41464,6 +41663,10 @@ msgstr "Số lần còn lại hôm nay: {0}"
 #: app/routes/($lang).events/components/user-event-editor-page.tsx
 msgid "日本時間で入力してください。開始日時より後、かつ開催期間が1か月以内になるように指定してください。"
 msgstr "Vui lòng nhập theo giờ Nhật Bản. Hãy chọn thời gian kết thúc sau thời gian bắt đầu và thời gian diễn ra trong vòng 1 tháng."
+
+#: app/routes/($lang)._main.models.train/components/lora-training-page.tsx
+msgid "1 件 20〜30 分ほどかかります"
+msgstr "Mỗi lần mất khoảng 20-30 phút"
 
 #: app/routes/($lang).generation._index/components/config-view/generation-config-i2i.tsx
 msgid "全モデルで画像から生成を利用できるのは"

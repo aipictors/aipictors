@@ -49,13 +49,15 @@ export function useModelImageUploader() {
     fetchPolicy: "cache-first",
   })
 
-  const upload = async (file: File): Promise<string> => {
+  /** maxSize: 縮める最大辺（LoRA の学習の画像は大きめに送る） */
+  const upload = async (file: File, maxSize?: number): Promise<string> => {
     if (!file.type.startsWith("image/")) {
       throw new Error(t`画像ファイルを選択してください`)
     }
     const dataUrl = await fileToResizedDataUrl(
       file,
       t`画像を読み込めませんでした`,
+      maxSize,
     )
     return uploadPublicImage(dataUrl, data?.viewer?.token)
   }
