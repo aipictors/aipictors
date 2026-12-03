@@ -73,6 +73,10 @@ msgstr "ฉันก็หลงทางเหมือนกัน! ขอต�
 msgid "形ではなく、色づかいや雰囲気をまねる"
 msgstr "เลียนแบบสีและบรรยากาศแทนที่จะเป็นรูปร่าง"
 
+#: app/routes/($lang).generation._index/components/scene-3d/scene-3d-editor.tsx
+msgid "浮かせる高さ"
+msgstr "ความสูงที่ลอย"
+
 #: app/routes/($lang)._main.terms_.r18/route.tsx
 msgid "R18コンテンツ利用規約"
 msgstr "ข้อกำหนดการใช้งานเนื้อหา R18"
@@ -3803,6 +3807,10 @@ msgstr "แสดง"
 #: app/routes/($lang)._main.help._index/components/help-parts.tsx
 msgid "つながらない・障害のとき"
 msgstr "เชื่อมต่อไม่ได้ / ระบบมีปัญหา"
+
+#: app/routes/($lang).generation._index/utils/scene-3d.ts
+msgid "浮遊・あお向け"
+msgstr "ลอย: นอนหงาย"
 
 #: app/routes/($lang).generation._index/components/submission-view/generation-server-status-badge.tsx
 msgid "混雑"
@@ -20784,6 +20792,10 @@ msgstr "ยกเลิกโดยทีมงาน"
 msgid "本当にリセットしますか？"
 msgstr "แน่ใจหรือไม่ว่าต้องการรีเซ็ต?"
 
+#: app/routes/($lang).generation._index/utils/scene-3d.ts
+msgid "浮遊・ふんわり"
+msgstr "ลอย: เบาๆ"
+
 #: app/routes/($lang)._main.help._index/components/help-sections.ts
 msgid "イベントに参加するには？予約投稿でも参加できますか？"
 msgstr "จะเข้าร่วมอีเวนต์ได้อย่างไร? สามารถเข้าร่วมด้วยโพสต์ที่ตั้งเวลาไว้ได้หรือไม่?"
@@ -26879,6 +26891,10 @@ msgstr "แพ็กเกจ Standard ขึ้นไปจะสร้าง�
 #: app/routes/($lang).generation._index/components/generation-view/generation-mobile-view.tsx
 msgid "スタンダードプラン"
 msgstr "แพ็กเกจ Standard"
+
+#: app/routes/($lang).generation._index/utils/scene-3d.ts
+msgid "浮遊・手を伸ばす"
+msgstr "ลอย: ยื่นมือ"
 
 #: app/routes/($lang)._main.new.image/components/image-generation-selector-dialog.tsx
 msgctxt "Previous"

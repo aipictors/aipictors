@@ -73,6 +73,10 @@ msgstr "Я тоже заблудилась! Съем-ка картошку, чт
 msgid "形ではなく、色づかいや雰囲気をまねる"
 msgstr "Копирует цвета и атмосферу, а не форму"
 
+#: app/routes/($lang).generation._index/components/scene-3d/scene-3d-editor.tsx
+msgid "浮かせる高さ"
+msgstr "Высота парения"
+
 #: app/routes/($lang)._main.terms_.r18/route.tsx
 msgid "R18コンテンツ利用規約"
 msgstr "Пользовательское соглашение контента R18"
@@ -3803,6 +3807,10 @@ msgstr "Показать"
 #: app/routes/($lang)._main.help._index/components/help-parts.tsx
 msgid "つながらない・障害のとき"
 msgstr "Сайт не работает или сбои"
+
+#: app/routes/($lang).generation._index/utils/scene-3d.ts
+msgid "浮遊・あお向け"
+msgstr "Парение: на спине"
 
 #: app/routes/($lang).generation._index/components/submission-view/generation-server-status-badge.tsx
 msgid "混雑"
@@ -20782,6 +20790,10 @@ msgstr "Отменено администрацией"
 msgid "本当にリセットしますか？"
 msgstr "Вы действительно хотите сбросить?"
 
+#: app/routes/($lang).generation._index/utils/scene-3d.ts
+msgid "浮遊・ふんわり"
+msgstr "Парение: легко"
+
 #: app/routes/($lang)._main.help._index/components/help-sections.ts
 msgid "イベントに参加するには？予約投稿でも参加できますか？"
 msgstr "Как участвовать в событии? Можно ли участвовать с отложенной публикацией?"
@@ -26877,6 +26889,10 @@ msgstr "Standard и выше генерируются в первую очере
 #: app/routes/($lang).generation._index/components/generation-view/generation-mobile-view.tsx
 msgid "スタンダードプラン"
 msgstr "Тариф Standard"
+
+#: app/routes/($lang).generation._index/utils/scene-3d.ts
+msgid "浮遊・手を伸ばす"
+msgstr "Парение: тянется рукой"
 
 #: app/routes/($lang)._main.new.image/components/image-generation-selector-dialog.tsx
 msgctxt "Previous"

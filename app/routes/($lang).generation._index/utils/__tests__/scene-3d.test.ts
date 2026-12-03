@@ -3,6 +3,7 @@ import { Vector3 } from "three"
 import {
   computeSkeleton,
   createStandingPose,
+  findFloatingTags,
   findVisibleKeypoints,
   mirrorPose,
   posePresets,
@@ -88,6 +89,22 @@ describe("computeSkeleton", () => {
     }
   })
 
+  test("浮遊のポーズは全部が床から離れ、浮かせる高さだけ上がる", () => {
+    for (const id of ["float-reach", "float-soft", "float-back"]) {
+      const item = posePresets.find((preset) => preset.id === id)
+      if (item === undefined) throw new Error(`no preset ${id}`)
+      expect(item.lift ?? 0).toBeGreaterThan(0.3)
+      const onFloor = computeSkeleton(person({ pose: item.pose })).keypoints
+      const floating = computeSkeleton(
+        person({ pose: item.pose, lift: item.lift }),
+      ).keypoints
+      for (const [i, point] of floating.entries()) {
+        expect(point.y).toBeGreaterThan(0.3)
+        expect(point.y - onFloor[i].y).toBeCloseTo(item.lift ?? 0)
+      }
+    }
+  })
+
   test("全部のプリセットで点が NaN にならない", () => {
     for (const item of posePresets) {
       for (const pose of [item.pose, mirrorPose(item.pose)]) {
@@ -96,6 +113,23 @@ describe("computeSkeleton", () => {
         }
       }
     }
+  })
+})
+
+describe("findFloatingTags", () => {
+  test("浮かせた人形がいれば浮遊のタグ、床にいれば無し", () => {
+    expect(findFloatingTags([person()])).toEqual([])
+    expect(findFloatingTags([person({ lift: 0.05 })])).toEqual([])
+    expect(findFloatingTags([person(), person({ lift: 0.6 })])).toEqual([
+      "floating",
+      "midair",
+    ])
+  })
+
+  test("浮遊のタグはアングルと一緒に入れ替わる", () => {
+    expect(
+      replaceCameraAngleTags("1girl, floating, midair, smile", ["full body"]),
+    ).toBe("1girl, smile, full body")
   })
 })
 

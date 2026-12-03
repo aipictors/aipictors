@@ -73,6 +73,10 @@ msgstr "मैं भी खो गई! आलू खाकर शांत ह�
 msgid "形ではなく、色づかいや雰囲気をまねる"
 msgstr "आकार के बजाय रंगों और मूड की नकल करता है"
 
+#: app/routes/($lang).generation._index/components/scene-3d/scene-3d-editor.tsx
+msgid "浮かせる高さ"
+msgstr "हवा में ऊँचाई"
+
 #: app/routes/($lang)._main.terms_.r18/route.tsx
 msgid "R18コンテンツ利用規約"
 msgstr "R18 सामग्री की शर्तें"
@@ -3803,6 +3807,10 @@ msgstr "दिखाएँ"
 #: app/routes/($lang)._main.help._index/components/help-parts.tsx
 msgid "つながらない・障害のとき"
 msgstr "साइट बंद है या काम नहीं कर रही"
+
+#: app/routes/($lang).generation._index/utils/scene-3d.ts
+msgid "浮遊・あお向け"
+msgstr "तैरते हुए: पीठ के बल"
 
 #: app/routes/($lang).generation._index/components/submission-view/generation-server-status-badge.tsx
 msgid "混雑"
@@ -20782,6 +20790,10 @@ msgstr "स्टाफ़ ने कैंसिल किया"
 msgid "本当にリセットしますか？"
 msgstr "क्या आप वाकई रीसेट करना चाहते हैं?"
 
+#: app/routes/($lang).generation._index/utils/scene-3d.ts
+msgid "浮遊・ふんわり"
+msgstr "तैरते हुए: हल्के से"
+
 #: app/routes/($lang)._main.help._index/components/help-sections.ts
 msgid "イベントに参加するには？予約投稿でも参加できますか？"
 msgstr "मैं इवेंट में कैसे हिस्सा लूँ? क्या शेड्यूल्ड पोस्ट से हिस्सा ले सकता हूँ?"
@@ -26877,6 +26889,10 @@ msgstr "Standard और Premium कतार में सबसे पहले
 #: app/routes/($lang).generation._index/components/generation-view/generation-mobile-view.tsx
 msgid "スタンダードプラン"
 msgstr "Standard प्लान"
+
+#: app/routes/($lang).generation._index/utils/scene-3d.ts
+msgid "浮遊・手を伸ばす"
+msgstr "तैरते हुए: हाथ बढ़ाना"
 
 #: app/routes/($lang)._main.new.image/components/image-generation-selector-dialog.tsx
 msgctxt "Previous"

@@ -79,6 +79,8 @@ export type ScenePerson = {
   /** 身長（メートル） */
   height: number
   pose: Pose
+  /** 床から浮かせる高さ（メートル）。無ければ 0（床に着く） */
+  lift?: number
   /** キャラ（見た目のタグ）。無ければプロンプトのまま */
   character?: SceneCharacter | null
 }
@@ -109,7 +111,15 @@ export type PosePreset = {
   id: string
   label: MessageDescriptor
   pose: Pose
+  /** 選んだときの浮かせる高さ（メートル）。無ければ床に着ける */
+  lift?: number
 }
+
+/** 浮遊のポーズを選んだときの高さ */
+export const floatingPoseLift = 0.6
+
+/** これより高く浮かせたら、プロンプトに浮遊のタグを足す */
+export const floatingTagMinLift = 0.15
 
 const preset = (changes: Partial<Pose>): Pose => ({
   ...createStandingPose(),
@@ -250,7 +260,70 @@ export const posePresets: PosePreset[] = [
       leftUpperArm: rot(0, 30),
     }),
   },
+  {
+    // 体を斜めに傾け、片手を前へ伸ばし、ひざを後ろへ曲げて宙に浮く
+    id: "float-reach",
+    label: msg`浮遊・手を伸ばす`,
+    lift: floatingPoseLift,
+    pose: preset({
+      body: rot(-12, 22),
+      torso: rot(8, 0, 10),
+      head: rot(-8, 10),
+      rightUpperArm: rot(75, 25),
+      rightLowerArm: rot(8),
+      leftUpperArm: rot(10, 110),
+      leftLowerArm: rot(25),
+      rightUpperLeg: rot(35, 10),
+      rightLowerLeg: rot(-85),
+      leftUpperLeg: rot(-5, 14),
+      leftLowerLeg: rot(-55),
+    }),
+  },
+  {
+    // 両手を広げ、片足を後ろへ曲げて、ふんわり浮く
+    id: "float-soft",
+    label: msg`浮遊・ふんわり`,
+    lift: floatingPoseLift,
+    pose: preset({
+      body: rot(6, -10),
+      head: rot(5, -8),
+      rightUpperArm: rot(25, 70),
+      rightLowerArm: rot(35),
+      leftUpperArm: rot(45, 55),
+      leftLowerArm: rot(25),
+      rightUpperLeg: rot(10, 6),
+      rightLowerLeg: rot(-70),
+      leftUpperLeg: rot(28, 8),
+      leftLowerLeg: rot(-25),
+    }),
+  },
+  {
+    // あお向けで手足を広げ、宙に漂う
+    id: "float-back",
+    label: msg`浮遊・あお向け`,
+    lift: floatingPoseLift,
+    pose: preset({
+      body: rot(-65, 8),
+      head: rot(20, 0, 15),
+      rightUpperArm: rot(10, 85),
+      rightLowerArm: rot(20),
+      leftUpperArm: rot(-5, 70),
+      leftLowerArm: rot(30),
+      rightUpperLeg: rot(25, 10),
+      rightLowerLeg: rot(-45),
+      leftUpperLeg: rot(5, 6),
+      leftLowerLeg: rot(-15),
+    }),
+  },
 ]
+
+/**
+ * 浮遊のタグ（浮かせた人形がいれば足す）
+ */
+export const findFloatingTags = (people: ScenePerson[]): string[] =>
+  people.some((person) => (person.lift ?? 0) >= floatingTagMinLift)
+    ? ["floating", "midair"]
+    : []
 
 /**
  * 左右を入れ替えたポーズ
@@ -450,14 +523,14 @@ export const computeSkeleton = (person: ScenePerson): PersonSkeleton => {
     leftLeg.toe,
   ]
 
-  // 床に着ける（頭は球なので一番上と横も見る）
+  // 床に着ける（頭は球なので一番上と横も見る）。浮かせる高さがあればその分上げる
   const lowest = Math.min(
     ...keypoints.map((point) => point.y),
     ...extra.map((point) => point.y),
     headTop.y,
     headCenter.y - body.headRadius * s,
   )
-  const lift = 0.04 * s - lowest
+  const lift = 0.04 * s - lowest + Math.max(0, person.lift ?? 0)
   for (const point of [...keypoints, ...extra]) {
     point.y += lift
   }

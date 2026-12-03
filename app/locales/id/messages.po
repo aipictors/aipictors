@@ -73,6 +73,10 @@ msgstr "Aku juga tersesat! Biarkan aku menenangkan diri dengan makan kentang."
 msgid "形ではなく、色づかいや雰囲気をまねる"
 msgstr "Meniru warna dan suasana, bukan bentuknya"
 
+#: app/routes/($lang).generation._index/components/scene-3d/scene-3d-editor.tsx
+msgid "浮かせる高さ"
+msgstr "Tinggi melayang"
+
 #: app/routes/($lang)._main.terms_.r18/route.tsx
 msgid "R18コンテンツ利用規約"
 msgstr "Ketentuan Penggunaan Konten R18"
@@ -3803,6 +3807,10 @@ msgstr "Tampilkan"
 #: app/routes/($lang)._main.help._index/components/help-parts.tsx
 msgid "つながらない・障害のとき"
 msgstr "Situs mati atau tidak berfungsi"
+
+#: app/routes/($lang).generation._index/utils/scene-3d.ts
+msgid "浮遊・あお向け"
+msgstr "Melayang: telentang"
 
 #: app/routes/($lang).generation._index/components/submission-view/generation-server-status-badge.tsx
 msgid "混雑"
@@ -20784,6 +20792,10 @@ msgstr "Dibatalkan oleh staf"
 msgid "本当にリセットしますか？"
 msgstr "Anda yakin ingin menyetel ulang?"
 
+#: app/routes/($lang).generation._index/utils/scene-3d.ts
+msgid "浮遊・ふんわり"
+msgstr "Melayang: lembut"
+
 #: app/routes/($lang)._main.help._index/components/help-sections.ts
 msgid "イベントに参加するには？予約投稿でも参加できますか？"
 msgstr "Bagaimana cara ikut event? Bisakah ikut dengan postingan terjadwal?"
@@ -26879,6 +26891,10 @@ msgstr "Paket Standard dan Premium akan diprioritaskan untuk dibuat"
 #: app/routes/($lang).generation._index/components/generation-view/generation-mobile-view.tsx
 msgid "スタンダードプラン"
 msgstr "Paket Standard"
+
+#: app/routes/($lang).generation._index/utils/scene-3d.ts
+msgid "浮遊・手を伸ばす"
+msgstr "Melayang: mengulurkan tangan"
 
 #: app/routes/($lang)._main.new.image/components/image-generation-selector-dialog.tsx
 msgctxt "Previous"

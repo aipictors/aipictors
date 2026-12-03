@@ -73,6 +73,10 @@ msgstr "저도 길을 잃었어요! 감자를 먹고 진정할게요."
 msgid "形ではなく、色づかいや雰囲気をまねる"
 msgstr "형태가 아니라 색감과 분위기를 따라 해요"
 
+#: app/routes/($lang).generation._index/components/scene-3d/scene-3d-editor.tsx
+msgid "浮かせる高さ"
+msgstr "띄우는 높이"
+
 #: app/routes/($lang)._main.terms_.r18/route.tsx
 msgid "R18コンテンツ利用規約"
 msgstr "R18 콘텐츠 이용약관"
@@ -3803,6 +3807,10 @@ msgstr "표시"
 #: app/routes/($lang)._main.help._index/components/help-parts.tsx
 msgid "つながらない・障害のとき"
 msgstr "사이트 접속 불가 또는 장애"
+
+#: app/routes/($lang).generation._index/utils/scene-3d.ts
+msgid "浮遊・あお向け"
+msgstr "부유: 누운 자세"
 
 #: app/routes/($lang).generation._index/components/submission-view/generation-server-status-badge.tsx
 msgid "混雑"
@@ -20782,6 +20790,10 @@ msgstr "운영팀이 취소함"
 msgid "本当にリセットしますか？"
 msgstr "정말 초기화하시겠어요?"
 
+#: app/routes/($lang).generation._index/utils/scene-3d.ts
+msgid "浮遊・ふんわり"
+msgstr "부유: 둥실둥실"
+
 #: app/routes/($lang)._main.help._index/components/help-sections.ts
 msgid "イベントに参加するには？予約投稿でも参加できますか？"
 msgstr "이벤트에는 어떻게 참여하나요? 예약 게시로도 참여할 수 있나요?"
@@ -26877,6 +26889,10 @@ msgstr "Standard 이상은 최우선으로 생성"
 #: app/routes/($lang).generation._index/components/generation-view/generation-mobile-view.tsx
 msgid "スタンダードプラン"
 msgstr "Standard 플랜"
+
+#: app/routes/($lang).generation._index/utils/scene-3d.ts
+msgid "浮遊・手を伸ばす"
+msgstr "부유: 손 뻗기"
 
 #: app/routes/($lang)._main.new.image/components/image-generation-selector-dialog.tsx
 msgctxt "Previous"

@@ -73,6 +73,10 @@ msgstr "我也迷路了！让我吃个土豆冷静一下吧。"
 msgid "形ではなく、色づかいや雰囲気をまねる"
 msgstr "模仿色彩与氛围，而非形状"
 
+#: app/routes/($lang).generation._index/components/scene-3d/scene-3d-editor.tsx
+msgid "浮かせる高さ"
+msgstr "悬浮高度"
+
 #: app/routes/($lang)._main.terms_.r18/route.tsx
 msgid "R18コンテンツ利用規約"
 msgstr "R18 内容条款"
@@ -3803,6 +3807,10 @@ msgstr "显示"
 #: app/routes/($lang)._main.help._index/components/help-parts.tsx
 msgid "つながらない・障害のとき"
 msgstr "网站无法访问或出现故障"
+
+#: app/routes/($lang).generation._index/utils/scene-3d.ts
+msgid "浮遊・あお向け"
+msgstr "悬浮・仰躺"
 
 #: app/routes/($lang).generation._index/components/submission-view/generation-server-status-badge.tsx
 msgid "混雑"
@@ -20782,6 +20790,10 @@ msgstr "已被运营取消"
 msgid "本当にリセットしますか？"
 msgstr "确定要重置吗？"
 
+#: app/routes/($lang).generation._index/utils/scene-3d.ts
+msgid "浮遊・ふんわり"
+msgstr "悬浮・轻飘"
+
 #: app/routes/($lang)._main.help._index/components/help-sections.ts
 msgid "イベントに参加するには？予約投稿でも参加できますか？"
 msgstr "如何参加活动？可以用预约发布参加吗？"
@@ -26877,6 +26889,10 @@ msgstr "Standard 及以上方案优先生成"
 #: app/routes/($lang).generation._index/components/generation-view/generation-mobile-view.tsx
 msgid "スタンダードプラン"
 msgstr "Standard 方案"
+
+#: app/routes/($lang).generation._index/utils/scene-3d.ts
+msgid "浮遊・手を伸ばす"
+msgstr "悬浮・伸手"
 
 #: app/routes/($lang)._main.new.image/components/image-generation-selector-dialog.tsx
 msgctxt "Previous"

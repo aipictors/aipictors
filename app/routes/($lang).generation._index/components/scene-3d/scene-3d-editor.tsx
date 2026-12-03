@@ -39,6 +39,7 @@ import {
 } from "~/routes/($lang).generation._index/components/scene-3d/scene-3d-image-reader"
 import { Scene3dLightPanel } from "~/routes/($lang).generation._index/components/scene-3d/scene-3d-light-panel"
 import {
+  findFloatingTags,
   mirrorPose,
   type PoseJoint,
   poseJointLabels,
@@ -372,7 +373,10 @@ export default function Scene3dEditor(props: Props) {
       state.selectedLightId ?? null,
     )
     const angle = engine.findCameraAngle(state.selectedId)
-    setAngleTags(angle ? findCameraAngleTags(angle) : [])
+    setAngleTags([
+      ...(angle ? findCameraAngleTags(angle) : []),
+      ...findFloatingTags(state.people),
+    ])
     setHeadPositions(engine.findHeadPositions())
     setFramingIssue(findSceneFramingIssue(engine.findScreenKeypoints()))
   }, [
@@ -1100,7 +1104,12 @@ export default function Scene3dEditor(props: Props) {
                       <button
                         key={item.id}
                         type="button"
-                        onClick={() => updatePerson({ pose: item.pose })}
+                        onClick={() =>
+                          updatePerson({
+                            pose: item.pose,
+                            lift: item.lift ?? 0,
+                          })
+                        }
                         className={configChipClass({
                           isSelected: presetId === item.id,
                           className: "min-h-9 px-1 text-[11px]",
@@ -1110,6 +1119,15 @@ export default function Scene3dEditor(props: Props) {
                       </button>
                     ))}
                   </div>
+                  <LabeledSlider
+                    label={tl`浮かせる高さ`}
+                    value={selectedPerson.lift ?? 0}
+                    min={0}
+                    max={2}
+                    step={0.05}
+                    unit="m"
+                    onChange={(lift) => updatePerson({ lift })}
+                  />
                   <Button
                     size="sm"
                     variant="outline"

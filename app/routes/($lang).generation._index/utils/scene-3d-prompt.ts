@@ -34,6 +34,9 @@ export const cameraAngleTagList = [
   "fisheye",
   "wide-angle lens",
   "telephoto lens",
+  // 浮かせた人形（findFloatingTags）。アングルと一緒に入れ替える
+  "floating",
+  "midair",
 ] as const
 
 /**

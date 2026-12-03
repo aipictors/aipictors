@@ -80,6 +80,10 @@ msgstr "I got lost too! Let me calm down with a potato."
 msgid "形ではなく、色づかいや雰囲気をまねる"
 msgstr "Copies colors and mood rather than shapes"
 
+#: app/routes/($lang).generation._index/components/scene-3d/scene-3d-editor.tsx
+msgid "浮かせる高さ"
+msgstr "Float height"
+
 #: app/routes/($lang)._main.terms_.r18/route.tsx
 msgid "R18コンテンツ利用規約"
 msgstr "R18 Content Terms"
@@ -3799,6 +3803,10 @@ msgstr "Show"
 #: app/routes/($lang)._main.help._index/components/help-parts.tsx
 msgid "つながらない・障害のとき"
 msgstr "Site down or not working"
+
+#: app/routes/($lang).generation._index/utils/scene-3d.ts
+msgid "浮遊・あお向け"
+msgstr "Floating: on back"
 
 #: app/routes/($lang).generation._index/components/submission-view/generation-server-status-badge.tsx
 msgid "混雑"
@@ -20724,6 +20732,10 @@ msgstr "Canceled by staff"
 msgid "本当にリセットしますか？"
 msgstr "Are you sure you want to reset?"
 
+#: app/routes/($lang).generation._index/utils/scene-3d.ts
+msgid "浮遊・ふんわり"
+msgstr "Floating: gentle"
+
 #: app/routes/($lang)._main.help._index/components/help-sections.ts
 msgid "イベントに参加するには？予約投稿でも参加できますか？"
 msgstr "How do I join an event? Can I join with a scheduled post?"
@@ -26808,6 +26820,10 @@ msgstr "Standard and Premium go first in the queue"
 #: app/routes/($lang).generation._index/components/generation-view/generation-mobile-view.tsx
 msgid "スタンダードプラン"
 msgstr "STANDARD plan"
+
+#: app/routes/($lang).generation._index/utils/scene-3d.ts
+msgid "浮遊・手を伸ばす"
+msgstr "Floating: reaching out"
 
 #: app/routes/($lang)._main.new.image/components/image-generation-selector-dialog.tsx
 msgctxt "Previous"
