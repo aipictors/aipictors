@@ -1,13 +1,25 @@
 import { describe, expect, test } from "bun:test"
 import {
+  activeSuspendedUntil,
   findVideoCost,
   hasActiveVideoTask,
+  isAipictorsImageUrl,
   isSafeVideoUrl,
+  isVideoDurationAllowed,
+  parseVideoSearch,
+  planVideoPrice,
   toVideoAspect,
   toVideoErrorKind,
+  toVideoFromImagePath,
   toVideoPostPath,
   toVideoProgressPercent,
 } from "~/routes/($lang).video-generation._index/utils/video-generation-utils"
+
+const costs = [
+  { quality: "NORMAL" as const, durationSec: 5, coins: 100 },
+  { quality: "NORMAL" as const, durationSec: 10, coins: 200 },
+  { quality: "PRO" as const, durationSec: 5, coins: 160 },
+]
 
 describe("video-generation-utils", () => {
   test("toVideoAspect: 画像の縦横から向きを選ぶ", () => {
@@ -18,9 +30,42 @@ describe("video-generation-utils", () => {
   })
 
   test("findVideoCost: 該当がなければ null", () => {
-    const costs = [{ quality: "NORMAL" as const, durationSec: 5, coins: 100 }]
     expect(findVideoCost(costs, "NORMAL", 5)).toBe(100)
-    expect(findVideoCost(costs, "PRO", 5)).toBeNull()
+    expect(findVideoCost(costs, "PRO", 10)).toBeNull()
+  })
+
+  test("isVideoDurationAllowed: 高画質は maxSecPro まで", () => {
+    expect(isVideoDurationAllowed({ maxSecPro: 10 }, "PRO", 15)).toBe(false)
+    expect(isVideoDurationAllowed({ maxSecPro: 10 }, "PRO", 10)).toBe(true)
+    expect(isVideoDurationAllowed({ maxSecPro: 10 }, "NORMAL", 15)).toBe(true)
+  })
+
+  test("planVideoPrice: 無料枠は標準・短い・残りがあるときだけ", () => {
+    const config = {
+      costs,
+      freeSlotMaxSec: 5,
+      freePerMonth: 3,
+      freeLeftThisMonth: 2,
+    }
+    expect(planVideoPrice(config, "NORMAL", 5)).toEqual({
+      isFree: true,
+      coins: 100,
+      notFreeReason: null,
+    })
+    expect(planVideoPrice(config, "NORMAL", 5, false).isFree).toBe(false)
+    expect(planVideoPrice(config, "NORMAL", 10).notFreeReason).toBe("duration")
+    expect(planVideoPrice(config, "PRO", 5).notFreeReason).toBe("quality")
+    expect(
+      planVideoPrice({ ...config, freeLeftThisMonth: 0 }, "NORMAL", 5)
+        .notFreeReason,
+    ).toBe("used-up")
+    expect(
+      planVideoPrice(
+        { ...config, freePerMonth: 0, freeLeftThisMonth: 0 },
+        "NORMAL",
+        5,
+      ).notFreeReason,
+    ).toBe("none")
   })
 
   test("toVideoProgressPercent", () => {
@@ -45,10 +90,49 @@ describe("video-generation-utils", () => {
     )
   })
 
+  test("toVideoFromImagePath / isAipictorsImageUrl", () => {
+    const url = "https://generative-files.aipictors.com/a.png"
+    expect(toVideoFromImagePath(url)).toBe(
+      "/video-generation?imageUrl=https%3A%2F%2Fgenerative-files.aipictors.com%2Fa.png",
+    )
+    expect(isAipictorsImageUrl(url)).toBe(true)
+    expect(isAipictorsImageUrl("https://aipictors.com/a.png")).toBe(true)
+    expect(isAipictorsImageUrl("https://evilaipictors.com/a.png")).toBe(false)
+    expect(isAipictorsImageUrl("http://files.aipictors.com/a.png")).toBe(false)
+    expect(isAipictorsImageUrl(null)).toBe(false)
+  })
+
+  test("parseVideoSearch: imageUrl があれば画像から", () => {
+    const url = "https://files.aipictors.com/a.png"
+    expect(
+      parseVideoSearch(`?imageUrl=${encodeURIComponent(url)}&mode=t2v`),
+    ).toEqual({ mode: "I2V", imageUrl: url })
+    expect(parseVideoSearch("?mode=t2v")).toEqual({
+      mode: "T2V",
+      imageUrl: null,
+    })
+    expect(
+      parseVideoSearch("?imageUrl=https%3A%2F%2Fevil.test%2Fa.png"),
+    ).toEqual({
+      mode: null,
+      imageUrl: null,
+    })
+    expect(parseVideoSearch("")).toEqual({ mode: null, imageUrl: null })
+  })
+
   test("toVideoErrorKind", () => {
     expect(toVideoErrorKind("VIDEO_COIN_SHORTAGE")).toBe("coin")
     expect(toVideoErrorKind("VIDEO_DAILY_LIMIT")).toBe("daily")
+    expect(toVideoErrorKind("VIDEO_SUSPENDED")).toBe("suspended")
+    expect(toVideoErrorKind("PROMPT_NOT_ALLOWED")).toBe("prompt")
+    expect(toVideoErrorKind("INVALID_IMAGE")).toBe("image")
     expect(toVideoErrorKind("x")).toBe("unknown")
+  })
+
+  test("activeSuspendedUntil: 期限が先のときだけ", () => {
+    expect(activeSuspendedUntil(null, 1000)).toBeNull()
+    expect(activeSuspendedUntil(1, 2000)).toBeNull()
+    expect(activeSuspendedUntil(10, 2000)).toBe(10)
   })
 
   test("isSafeVideoUrl: https のみ", () => {

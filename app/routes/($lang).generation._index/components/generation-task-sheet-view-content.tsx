@@ -10,6 +10,7 @@ import {
   ArrowUpRightSquare,
   ChevronLeft,
   ChevronRight,
+  ClapperboardIcon,
   ClipboardCopy,
   LockKeyholeIcon,
   LockKeyholeOpenIcon,
@@ -25,7 +26,13 @@ import { Button } from "~/components/ui/button"
 import { ScrollArea } from "~/components/ui/scroll-area"
 import { Separator } from "~/components/ui/separator"
 import { Skeleton } from "~/components/ui/skeleton"
+import { useVideoGenerationEnabled } from "~/hooks/use-video-generation-enabled"
+import { useNavigate } from "~/lib/app/locale-router"
 import { cn } from "~/lib/utils"
+import {
+  isAipictorsImageUrl,
+  toVideoFromImagePath,
+} from "~/routes/($lang).video-generation._index/utils/video-generation-utils"
 import { CopyButton } from "~/routes/($lang).generation._index/components/copy-button"
 import { GenerationSourceImages } from "~/routes/($lang).generation._index/components/generation-source-images"
 import { GenerationImageDialogButton } from "~/routes/($lang).generation._index/components/generation-image-dialog-button"
@@ -84,6 +91,8 @@ type Props = {
 export function GenerationTaskSheetViewContent(props: Props) {
   const context = useGenerationContext()
   const { t } = useLingui()
+  const navigate = useNavigate()
+  const videoEnabled = useVideoGenerationEnabled()
 
   const originalImageUrl = props.task.imageUrl ?? ""
   // 背景を透過した画像のとき、元の履歴（元の画像と比べる）
@@ -368,6 +377,16 @@ export function GenerationTaskSheetViewContent(props: Props) {
                   className={props.rating > 0 ? "text-yellow-500" : undefined}
                 />
                 <GenerationTaskPostConfirmDialog onPost={props.onPost} />
+                {videoEnabled && isAipictorsImageUrl(props.task.imageUrl) && (
+                  <GenerationMenuButton
+                    title={t`この画像を動画にします`}
+                    onClick={() =>
+                      navigate(toVideoFromImagePath(props.task.imageUrl ?? ""))
+                    }
+                    text={t`動画にする`}
+                    icon={ClapperboardIcon}
+                  />
+                )}
                 {props.task.nanoid &&
                   props.task.imageUrl &&
                   !isTransparentBackground && (

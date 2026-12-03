@@ -253,6 +253,170 @@ html[data-aip-hide-list-likes] [data-list-like-count] {
   }
 }
 
+/* 動画生成「魔法をかける」演出。transform / opacity だけを動かして軽くする。動きを減らす設定では静止した光の縁だけを出す */
+.aip-magic-frame {
+  box-shadow:
+    0 0 0 1px rgb(217 70 239 / 0.45),
+    0 0 18px 2px rgb(167 139 250 / 0.4);
+}
+.aip-magic-star {
+  clip-path: polygon(50% 0, 62% 38%, 100% 50%, 62% 62%, 50% 100%, 38% 62%, 0 50%, 38% 38%);
+  background: radial-gradient(circle, #fff 0%, #f0abfc 35%, #a855f7 100%);
+  filter: drop-shadow(0 0 3px rgb(217 70 239 / 0.7));
+}
+@media (prefers-reduced-motion: no-preference) {
+  @keyframes aip-magic-twinkle {
+    0%,
+    100% {
+      transform: translate3d(0, 0, 0) scale(0.2) rotate(0deg);
+      opacity: 0;
+    }
+    35% {
+      opacity: 1;
+    }
+    60% {
+      transform: translate3d(var(--dx, 0), var(--dy, -10px), 0) scale(1)
+        rotate(90deg);
+      opacity: 0.9;
+    }
+  }
+  @keyframes aip-magic-spin {
+    to {
+      transform: rotate(360deg);
+    }
+  }
+  @keyframes aip-magic-spin-rev {
+    to {
+      transform: rotate(-360deg);
+    }
+  }
+  @keyframes aip-magic-glow {
+    0%,
+    100% {
+      box-shadow:
+        0 0 0 1px rgb(217 70 239 / 0.4),
+        0 0 14px 1px rgb(167 139 250 / 0.3);
+    }
+    50% {
+      box-shadow:
+        0 0 0 1px rgb(217 70 239 / 0.8),
+        0 0 28px 6px rgb(167 139 250 / 0.55);
+    }
+  }
+  @keyframes aip-magic-converge {
+    0% {
+      transform: translate3d(var(--sx), var(--sy), 0) scale(0.4);
+      opacity: 0;
+    }
+    25% {
+      opacity: 1;
+    }
+    100% {
+      transform: translate3d(0, 0, 0) scale(0);
+      opacity: 0;
+    }
+  }
+  @keyframes aip-magic-rise {
+    0% {
+      transform: scale(0.6) rotate(-30deg);
+      opacity: 0;
+    }
+    30% {
+      opacity: 1;
+    }
+    100% {
+      transform: scale(1.04) rotate(0deg);
+      opacity: 1;
+    }
+  }
+  @keyframes aip-magic-absorb {
+    0% {
+      transform: scale(1);
+      filter: brightness(1);
+    }
+    55% {
+      transform: scale(1.04);
+      filter: brightness(1.25) saturate(1.2);
+    }
+    100% {
+      transform: scale(1);
+      filter: brightness(1);
+    }
+  }
+  @keyframes aip-magic-veil {
+    0% {
+      opacity: 0;
+    }
+    20%,
+    80% {
+      opacity: 1;
+    }
+    100% {
+      opacity: 0.85;
+    }
+  }
+  @keyframes aip-magic-sweep {
+    0% {
+      transform: translateX(-130%) skewX(-18deg);
+    }
+    100% {
+      transform: translateX(330%) skewX(-18deg);
+    }
+  }
+  @keyframes aip-magic-burst {
+    0% {
+      transform: translate3d(0, 0, 0) scale(0.3);
+      opacity: 1;
+    }
+    100% {
+      transform: translate3d(var(--bx), var(--by), 0) scale(1.1);
+      opacity: 0;
+    }
+  }
+  @keyframes aip-magic-flash {
+    0% {
+      opacity: 0.9;
+    }
+    100% {
+      opacity: 0;
+    }
+  }
+  .aip-magic-glow {
+    animation: aip-magic-glow 2.6s ease-in-out infinite;
+  }
+  .aip-magic-twinkle {
+    animation: aip-magic-twinkle var(--dur, 3s) ease-in-out var(--delay, 0s)
+      infinite;
+  }
+  .aip-magic-spin {
+    animation: aip-magic-spin var(--dur, 6s) linear infinite;
+  }
+  .aip-magic-spin-rev {
+    animation: aip-magic-spin-rev var(--dur, 9s) linear infinite;
+  }
+  .aip-magic-converge {
+    animation: aip-magic-converge var(--dur, 1.5s) ease-in var(--delay, 0s) both;
+  }
+  .aip-magic-rise {
+    animation: aip-magic-rise 0.7s ease-out both;
+  }
+  .aip-magic-absorb {
+    animation: aip-magic-absorb 1.9s ease-in-out both;
+  }
+  .aip-magic-veil {
+    animation: aip-magic-veil 1.9s ease-in-out both;
+  }
+  .aip-magic-sweep {
+    animation: aip-magic-sweep 2.8s ease-in-out infinite;
+  }
+  .aip-magic-burst {
+    animation: aip-magic-burst 1s ease-out var(--delay, 0s) both;
+  }
+  .aip-magic-flash {
+    animation: aip-magic-flash 0.9s ease-out both;
+  }
+}
+
 /* スマホのトップのお知らせで、閉じた枠を最初の描画から隠す（<html> の属性は home-quick-preview-bar のスクリプトが付ける）。PC はいつも出す */
 @media (width < 48rem) {
   html[data-home-notice-hidden~="events"] [data-home-notice-card="events"],

@@ -8663,33 +8663,78 @@ enum VideoGenerationStatus {
   CANCELED
 }
 
+"""動画生成の依頼・結果"""
 type VideoGenerationTask {
-  id: ID! # nanoid と同じ値
-  nanoid: String!
-  mode: VideoGenerationMode!
-  quality: VideoGenerationQuality!
-  durationSec: Int! # 5 | 10
-  width: Int!
-  height: Int!
-  prompt: String!
-  status: VideoGenerationStatus!
-  progress: Float # 0..1（生成中のみ。分からなければ null）
+  """縦横"""
+  aspect: VideoGenerationAspect!
+
+  """使ったコイン"""
   costCoins: Int!
-  resultUrl: String # DONE のとき mp4
-  thumbUrl: String # DONE のとき jpeg
-  error: String
+
+  """依頼した時刻（unix 秒）"""
   createdAt: Int!
+
+  """長さ（秒）"""
+  durationSec: Int!
+  error: String
+  height: Int!
+
+  """nanoid と同じ値"""
+  id: ID!
+
+  """毎月の無料枠で作ったか"""
+  isFree: Boolean!
+
+  """画像から / 文章から"""
+  mode: VideoGenerationMode!
+  nanoid: String!
+
+  """進み具合（0〜1。生成中のみ。分からなければ null）"""
+  progress: Float
+  prompt: String!
+
+  """画質"""
+  quality: VideoGenerationQuality!
+
+  """完了したときの mp4"""
+  resultUrl: String
+
+  """状態"""
+  status: VideoGenerationStatus!
+
+  """完了したときのサムネイル"""
+  thumbUrl: String
+  width: Int!
 }
 
+"""動画生成の依頼"""
 input CreateVideoGenerationTaskInput {
-  mode: VideoGenerationMode!
-  quality: VideoGenerationQuality!
-  durationSec: Int!
+  """縦横"""
   aspect: VideoGenerationAspect!
-  prompt: String!
+
+  """長さ（秒。videoGenerationConfig.durations のどれか。高画質は maxSecPro まで）"""
+  durationSec: Int!
+
+  """画像から / 文章から"""
+  mode: VideoGenerationMode!
+
+  """ネガティブプロンプト"""
   negativePrompt: String
+
+  """プロンプト（文章からのときは必須）"""
+  prompt: String!
+
+  """画質（標準 720p / 高画質 1080p）"""
+  quality: VideoGenerationQuality!
+
+  """シード"""
   seed: Int
-  startImageUrl: String # I2V のとき必須（公開 URL。data: は不可）
+
+  """画像から作るときの画像（公開の https の URL。data: は不可）"""
+  startImageUrl: String
+
+  """毎月の無料枠を使うか（省略すると、対象の条件なら使う。false で使わずコインで払う）"""
+  useFreeSlot: Boolean
 }
 
 input CancelVideoGenerationTaskInput {
@@ -8713,16 +8758,61 @@ type VideoGenerationCost {
   coins: Int!
 }
 
+"""動画生成の設定（フロントの表示用。ログインしていれば本人の分も入る）"""
 type VideoGenerationConfig {
-  enabled: Boolean! # false なら「準備中」
-  limits: [VideoGenerationPlanLimit!]!
-  costs: [VideoGenerationCost!]!
-  maxPending: Int! # 同時に待てる本数（3）
-  usedToday: Int! # 自分の今日（JST）の本数
-  perDay: Int! # 自分の 1 日の上限（無料・未契約は 0）
-  canUse: Boolean! # 自分のプランで使えるか
+  """自分のプランで使えるか"""
+  canUse: Boolean!
+
+  """自分のプランで高画質が使えるか"""
   canUsePro: Boolean!
-  maxSec: Int! # 自分の最大秒数（使えないとき 0）
+
+  """コイン"""
+  costs: [VideoGenerationCost!]!
+
+  """選べる長さ（秒）"""
+  durations: [Int!]!
+
+  """false なら「準備中」"""
+  enabled: Boolean!
+
+  """自分の今月の無料枠の残り"""
+  freeLeftThisMonth: Int!
+
+  """自分の毎月の無料枠（本）"""
+  freePerMonth: Int!
+
+  """無料枠で作れる最大秒数（標準画質のみ）"""
+  freeSlotMaxSec: Int!
+
+  """自分が今月（JST）使った無料枠"""
+  freeUsedThisMonth: Int!
+
+  """プランごとの上限"""
+  limits: [VideoGenerationPlanLimit!]!
+
+  """同時に待てる本数"""
+  maxPending: Int!
+
+  """自分の最大秒数（使えないとき 0）"""
+  maxSec: Int!
+
+  """高画質で選べる最大秒数"""
+  maxSecPro: Int!
+
+  """自分の 1 日の上限（無料・未契約・未ログインは 0）"""
+  perDay: Int!
+
+  """払いはプレミアムコインだけか（日次のフリーコインは使えない）"""
+  premiumOnly: Boolean!
+
+  """いま順番を待っている本数（サイト全体）"""
+  queueLength: Int!
+
+  """内容の審査で続けて止められたため使えない期限（unix 秒）。使えるなら null"""
+  suspendedUntil: Int
+
+  """自分の今日（JST）の本数"""
+  usedToday: Int!
 }
 
 

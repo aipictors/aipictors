@@ -1227,7 +1227,7 @@ export const META: { [key: string]: MetaData } = {
     title: msg({ message: "AI動画生成（画像から・文章から）", context: "meta" }),
     description: msg({
       message:
-        "画像や文章から最大10秒のAI動画を作れます。有料プラン限定。できた動画はそのまま作品として投稿できます。",
+        "画像や文章から、音つきのAI動画を作れます。毎月の無料枠あり。できた動画はそのまま作品として投稿できます。",
       context: "meta",
     }),
     isIndex: false,

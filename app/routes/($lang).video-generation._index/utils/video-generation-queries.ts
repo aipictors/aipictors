@@ -12,6 +12,8 @@ export const VideoGenerationTaskFields = graphql(
     prompt
     status
     progress
+    aspect
+    isFree
     costCoins
     resultUrl
     thumbUrl
@@ -30,6 +32,15 @@ export const VideoGenerationConfigQuery = graphql(
       canUse
       canUsePro
       maxSec
+      maxSecPro
+      durations
+      freeSlotMaxSec
+      premiumOnly
+      queueLength
+      freePerMonth
+      freeUsedThisMonth
+      freeLeftThisMonth
+      suspendedUntil
       costs {
         quality
         durationSec

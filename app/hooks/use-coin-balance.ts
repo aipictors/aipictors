@@ -21,6 +21,7 @@ export function useCoinBalance() {
   const [balance, setBalance] = useState<CoinBalance | null>(null)
   const [isLoading, setIsLoading] = useState(true)
   const [error, setError] = useState<string | null>(null)
+  const [reloadKey, setReloadKey] = useState(0)
 
   useEffect(() => {
     const hasViewerSession = hasViewerRequestSession()
@@ -73,7 +74,9 @@ export function useCoinBalance() {
     }
 
     void load()
-  }, [authContext.isLoading, authContext.isNotLoggedIn])
+  }, [authContext.isLoading, authContext.isNotLoggedIn, reloadKey])
 
-  return { balance, isLoading, error }
+  const refresh = () => setReloadKey((key) => key + 1)
+
+  return { balance, isLoading, error, refresh }
 }
