@@ -39,9 +39,13 @@ jobs:
       - name: 💪 build + 🧪 lint / test (parallel)
         run: |
           set -euo pipefail
+          # Bun 1.2.2 はビルドと並べて走らせるとテストの後に落ちることがある（Segmentation fault）。落ちたときだけ 1 度やり直す
           ( bun x oxlint@1.53.0 --config .oxlintrc.json --jsx-a11y-plugin --react-perf-plugin . > /tmp/lint.log 2>&1 \
             && bun run i18n:check > /tmp/i18n.log 2>&1 \
-            && bun test > /tmp/test.log 2>&1 ) &
+            && { bun test > /tmp/test.log 2>&1 \
+              || { grep -q "Bun has crashed" /tmp/test.log \
+                && echo "Bun が落ちたのでテストをもう 1 度走らせる" \
+                && bun test > /tmp/test.log 2>&1; }; } ) &
           checks=$!
           bun remix vite:build
           bun scripts/write-build-version.mjs
