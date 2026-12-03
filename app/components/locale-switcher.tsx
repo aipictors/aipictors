@@ -1,6 +1,6 @@
 import { useLingui } from "@lingui/react/macro"
 import { CheckIcon, ChevronDownIcon, GlobeIcon } from "lucide-react"
-import { useState } from "react"
+import { useState, useSyncExternalStore } from "react"
 import { Button } from "~/components/ui/button"
 import {
   DropdownMenuItem,
@@ -163,51 +163,110 @@ type SubProps = {
 }
 
 /**
- * ヘッダーのメニュー（ログイン中・未ログイン）の中の言語。地球のアイコンと今の言語、開くと 2 列の一覧
+ * ヘッダーのメニューの中で言語の一覧をサブメニューにせず、メニューの中に開く画面の幅。
+ * スマホではメニューが画面の右端にあり、横に出すサブメニューが画面の左外にはみ出して左の列（日本語など）が選べなくなるため
+ */
+export const LOCALE_MENU_INLINE_QUERY = "(max-width: 767px)"
+
+function subscribeInlineQuery(onChange: () => void) {
+  const query = window.matchMedia(LOCALE_MENU_INLINE_QUERY)
+  query.addEventListener("change", onChange)
+  return () => query.removeEventListener("change", onChange)
+}
+
+function useIsLocaleMenuInline() {
+  return useSyncExternalStore(
+    subscribeInlineQuery,
+    () => window.matchMedia(LOCALE_MENU_INLINE_QUERY).matches,
+    () => false,
+  )
+}
+
+/**
+ * ヘッダーのメニュー（ログイン中・未ログイン）の中の言語。地球のアイコンと今の言語、開くと 2 列の一覧。
+ * PC では横のサブメニュー、スマホではメニューの中に開く
  */
 export function LocaleDropdownSub(props: SubProps) {
   const { t } = useLingui()
   const { locale, items, hrefFor, onLinkClick } = useLocaleSwitch()
   const { nativeName, hreflang } = getLocaleConfig(locale)
+  const isInline = useIsLocaleMenuInline()
+  const [isInlineOpen, setIsInlineOpen] = useState(false)
+
+  const triggerLabel = (
+    <>
+      <GlobeIcon
+        aria-hidden
+        className={props.iconClassName ?? "mr-2 inline-block w-4"}
+      />
+      <span className={cn("flex-1", props.textClassName)}>
+        {t`言語/Language`}
+      </span>
+      <span
+        lang={hreflang}
+        className="ml-3 max-w-[7rem] truncate text-muted-foreground text-xs"
+      >
+        {nativeName}
+      </span>
+    </>
+  )
+
+  const options = items.map((item) => {
+    const isCurrent = item.code === locale
+    return (
+      <DropdownMenuItem
+        key={item.code}
+        asChild
+        className={cn("gap-1.5", isCurrent && "font-semibold")}
+      >
+        <a
+          href={hrefFor(item.code)}
+          hrefLang={item.hreflang}
+          aria-current={isCurrent ? "true" : undefined}
+          onClick={onLinkClick(item.code)}
+        >
+          <LocaleOptionLabel item={item} isCurrent={isCurrent} />
+        </a>
+      </DropdownMenuItem>
+    )
+  })
+
+  if (isInline) {
+    return (
+      <>
+        <DropdownMenuItem
+          className={props.triggerClassName}
+          aria-expanded={isInlineOpen}
+          onSelect={(event) => {
+            // 押してもメニューを閉じずに、下に一覧を開く
+            event.preventDefault()
+            setIsInlineOpen((value) => !value)
+          }}
+        >
+          {triggerLabel}
+          <ChevronDownIcon
+            aria-hidden
+            className={cn(
+              "ml-1 size-3.5 shrink-0 opacity-60 transition-transform",
+              isInlineOpen && "rotate-180",
+            )}
+          />
+        </DropdownMenuItem>
+        {isInlineOpen && (
+          <div className="grid grid-cols-2 gap-0.5 py-1">{options}</div>
+        )}
+      </>
+    )
+  }
 
   return (
     <DropdownMenuSub>
       <DropdownMenuSubTrigger className={props.triggerClassName}>
-        <GlobeIcon
-          aria-hidden
-          className={props.iconClassName ?? "mr-2 inline-block w-4"}
-        />
-        <span className={cn("flex-1", props.textClassName)}>
-          {t`言語/Language`}
-        </span>
-        <span
-          lang={hreflang}
-          className="ml-3 max-w-[7rem] truncate text-muted-foreground text-xs"
-        >
-          {nativeName}
-        </span>
+        {triggerLabel}
       </DropdownMenuSubTrigger>
       <DropdownMenuPortal>
         <DropdownMenuSubContent className="grid max-h-[min(70vh,26rem)] w-[min(21rem,calc(100vw-1rem))] grid-cols-2 gap-0.5 overflow-y-auto p-1.5">
-          {items.map((item) => {
-            const isCurrent = item.code === locale
-            return (
-              <DropdownMenuItem
-                key={item.code}
-                asChild
-                className={cn("gap-1.5", isCurrent && "font-semibold")}
-              >
-                <a
-                  href={hrefFor(item.code)}
-                  hrefLang={item.hreflang}
-                  aria-current={isCurrent ? "true" : undefined}
-                  onClick={onLinkClick(item.code)}
-                >
-                  <LocaleOptionLabel item={item} isCurrent={isCurrent} />
-                </a>
-              </DropdownMenuItem>
-            )
-          })}
+          {options}
         </DropdownMenuSubContent>
       </DropdownMenuPortal>
     </DropdownMenuSub>
