@@ -4373,6 +4373,10 @@ msgstr "Tout effacer"
 msgid "迷ったら、今週の人気作品から見てみましょう！"
 msgstr "Vous ne savez pas par où commencer ? Jetez un œil aux œuvres populaires de la semaine !"
 
+#: app/routes/($lang)._main.models.train/components/lora-training-page.tsx
+msgid "学習に失敗したとき・始まる前に取り消したときは、コインを返却します（無料枠で申し込んだ分は枠に戻ります）"
+msgstr "Les pièces seront remboursées en cas d'échec de l'apprentissage ou d'annulation avant le début (les demandes effectuées avec des emplacements gratuits verront ces emplacements restaurés)."
+
 #: app/routes/($lang)._main.notifications/components/notification-list-contents.tsx
 #: app/routes/($lang).my.comments/components/my-comment-history.tsx
 msgid "返信済み"
@@ -6766,6 +6770,10 @@ msgstr "Marque-pages"
 #: app/components/genre-works/genre-works-config.ts
 msgid "写真のようなAI画像を作ってみる"
 msgstr "Créer une image IA semblable à une photo"
+
+#: app/routes/($lang)._main.models.train/components/lora-training-page.tsx
+msgid "取り消しました。無料枠を戻しました"
+msgstr "Annulé. L'emplacement gratuit a été restauré."
 
 #: app/components/user-models/user-model-limit-upgrade-dialog.tsx
 msgid "{resetText} に枠が戻ります。登録したモデルは削除できません。"
@@ -13863,6 +13871,10 @@ msgstr "2e place"
 msgid "プライバシー侵害"
 msgstr "Atteinte à la vie privée"
 
+#: app/routes/($lang)._main.models.train/components/lora-training-page.tsx
+msgid "ライトプランは毎月 1 回、スタンダード・プレミアムプランは毎月 2 回まで無料で学習できます"
+msgstr "L'offre Lite permet 1 apprentissage gratuit par mois, et les offres Standard et Premium permettent jusqu'à 2 apprentissages gratuits par mois."
+
 #: app/routes/($lang).generation._index/utils/controlnet-methods.ts
 msgid "抽出"
 msgstr "Extrait"
@@ -15442,6 +15454,10 @@ msgstr "Paiement par carte bancaire sur la page de paiement sécurisée de Strip
 msgctxt "Switch"
 msgid "変更する"
 msgstr "Changer"
+
+#: app/routes/($lang)._main.models.train/components/lora-training-page.tsx
+msgid "無料枠で学習を申し込む（今月あと {freeLeft} 回）"
+msgstr "Demander un apprentissage avec un emplacement gratuit ({freeLeft} restant ce mois-ci)"
 
 #: app/routes/($lang).requests.open.$id/route.tsx
 msgid "提案した画像はみんなが見られます。採用されると、手数料を引いた報酬が届きます。"
@@ -17129,8 +17145,8 @@ msgid "最初のページへ"
 msgstr "Retour à la première page"
 
 #: app/routes/($lang)._main.models.train/components/lora-training-page.tsx
-msgid "学習に失敗したとき・始まる前に取り消したときは、コインを返却します"
-msgstr "Si l'apprentissage échoue ou si vous annulez avant qu'il ne commence, vos pièces sont remboursées"
+#~ msgid "学習に失敗したとき・始まる前に取り消したときは、コインを返却します"
+#~ msgstr "Si l'apprentissage échoue ou si vous annulez avant qu'il ne commence, vos pièces sont remboursées"
 
 #: app/routes/($lang)._main.new.profile._index/components/new-profile-editor-form.tsx
 msgid "Aipictorsへようこそ！"
@@ -37888,6 +37904,10 @@ msgstr "Une fois par jour"
 msgid "コメント数"
 msgstr "Commentaires"
 
+#: app/routes/($lang)._main.models.train/components/lora-training-page.tsx
+msgid "今月の無料枠: あと {freeLeft} 回（毎月 {freeSlots} 回）"
+msgstr "Emplacements gratuits ce mois-ci : {freeLeft} restant ({freeSlots} par mois au total)"
+
 #: app/routes/($lang).requests.open.$id/route.tsx
 #: app/routes/($lang).requests.open.new/route.tsx
 msgid "採用した作品を実績として公開してOK"
@@ -39212,6 +39232,10 @@ msgstr "Aucun historique de ce type"
 #: app/routes/($lang).settings.sticker/components/my-stickers-list.tsx
 msgid "広場に並んでいて、誰でも追加して使えます。"
 msgstr "Listés sur la Place. Tout le monde peut les ajouter et les utiliser."
+
+#: app/routes/($lang)._main.models.train/components/lora-training-page.tsx
+msgid "無料枠は戻しました"
+msgstr "L'emplacement gratuit a été restauré."
 
 #: app/components/gacha/gacha-prize-messages.ts
 msgctxt "gacha-prize"

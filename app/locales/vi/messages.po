@@ -4373,6 +4373,10 @@ msgstr "Xóa tất cả"
 msgid "迷ったら、今週の人気作品から見てみましょう！"
 msgstr "Nếu chưa biết bắt đầu từ đâu, hãy thử xem các tác phẩm phổ biến tuần này!"
 
+#: app/routes/($lang)._main.models.train/components/lora-training-page.tsx
+msgid "学習に失敗したとき・始まる前に取り消したときは、コインを返却します（無料枠で申し込んだ分は枠に戻ります）"
+msgstr "Xu sẽ được hoàn lại nếu quá trình học thất bại hoặc bị hủy trước khi bắt đầu (các yêu cầu thực hiện bằng hạn mức miễn phí sẽ được khôi phục hạn mức)."
+
 #: app/routes/($lang)._main.notifications/components/notification-list-contents.tsx
 #: app/routes/($lang).my.comments/components/my-comment-history.tsx
 msgid "返信済み"
@@ -6766,6 +6770,10 @@ msgstr "Dấu trang"
 #: app/components/genre-works/genre-works-config.ts
 msgid "写真のようなAI画像を作ってみる"
 msgstr "Tạo thử ảnh AI chân thực như ảnh chụp"
+
+#: app/routes/($lang)._main.models.train/components/lora-training-page.tsx
+msgid "取り消しました。無料枠を戻しました"
+msgstr "Đã hủy. Hạn mức miễn phí đã được khôi phục."
 
 #: app/components/user-models/user-model-limit-upgrade-dialog.tsx
 msgid "{resetText} に枠が戻ります。登録したモデルは削除できません。"
@@ -13863,6 +13871,10 @@ msgstr "Hạng 2"
 msgid "プライバシー侵害"
 msgstr "Vi phạm quyền riêng tư"
 
+#: app/routes/($lang)._main.models.train/components/lora-training-page.tsx
+msgid "ライトプランは毎月 1 回、スタンダード・プレミアムプランは毎月 2 回まで無料で学習できます"
+msgstr "Gói Lite cho phép học miễn phí 1 lần mỗi tháng, gói Standard và Premium cho phép 2 lần mỗi tháng."
+
 #: app/routes/($lang).generation._index/utils/controlnet-methods.ts
 msgid "抽出"
 msgstr "Đã trích xuất"
@@ -15442,6 +15454,10 @@ msgstr "Thanh toán bằng thẻ tín dụng qua màn hình thanh toán của St
 msgctxt "Switch"
 msgid "変更する"
 msgstr "Thay đổi"
+
+#: app/routes/($lang)._main.models.train/components/lora-training-page.tsx
+msgid "無料枠で学習を申し込む（今月あと {freeLeft} 回）"
+msgstr "Đăng ký học bằng hạn mức miễn phí (còn {freeLeft} lần trong tháng này)"
 
 #: app/routes/($lang).requests.open.$id/route.tsx
 msgid "提案した画像はみんなが見られます。採用されると、手数料を引いた報酬が届きます。"
@@ -17129,8 +17145,8 @@ msgid "最初のページへ"
 msgstr "Về trang đầu"
 
 #: app/routes/($lang)._main.models.train/components/lora-training-page.tsx
-msgid "学習に失敗したとき・始まる前に取り消したときは、コインを返却します"
-msgstr "Nếu việc học thất bại hoặc bạn hủy trước khi bắt đầu, xu sẽ được hoàn trả"
+#~ msgid "学習に失敗したとき・始まる前に取り消したときは、コインを返却します"
+#~ msgstr "Nếu việc học thất bại hoặc bạn hủy trước khi bắt đầu, xu sẽ được hoàn trả"
 
 #: app/routes/($lang)._main.new.profile._index/components/new-profile-editor-form.tsx
 msgid "Aipictorsへようこそ！"
@@ -37888,6 +37904,10 @@ msgstr "Mỗi ngày 1 lần"
 msgid "コメント数"
 msgstr "Số bình luận"
 
+#: app/routes/($lang)._main.models.train/components/lora-training-page.tsx
+msgid "今月の無料枠: あと {freeLeft} 回（毎月 {freeSlots} 回）"
+msgstr "Hạn mức miễn phí tháng này: còn {freeLeft} lần (Tổng: {freeSlots} lần mỗi tháng)"
+
 #: app/routes/($lang).requests.open.$id/route.tsx
 #: app/routes/($lang).requests.open.new/route.tsx
 msgid "採用した作品を実績として公開してOK"
@@ -39212,6 +39232,10 @@ msgstr "Không có lịch sử loại này"
 #: app/routes/($lang).settings.sticker/components/my-stickers-list.tsx
 msgid "広場に並んでいて、誰でも追加して使えます。"
 msgstr "Được liệt kê trong Quảng trường. Bất kỳ ai cũng có thể thêm và sử dụng."
+
+#: app/routes/($lang)._main.models.train/components/lora-training-page.tsx
+msgid "無料枠は戻しました"
+msgstr "Đã khôi phục hạn mức miễn phí."
 
 #: app/components/gacha/gacha-prize-messages.ts
 msgctxt "gacha-prize"

@@ -89,7 +89,10 @@ export function LoraTrainingPage() {
         <LoraTrainingForm info={info} onCreated={reload} />
       ) : (
         <div className="rounded-xl border p-6 text-center text-sm">
-          <p className="mb-3">{t`LoRA の学習は有料プランの方だけ使えます`}</p>
+          <p className="mb-1">{t`LoRA の学習は有料プランの方だけ使えます`}</p>
+          <p className="mb-3 text-muted-foreground text-xs">
+            {t`ライトプランは毎月 1 回、スタンダード・プレミアムプランは毎月 2 回まで無料で学習できます`}
+          </p>
           <Button asChild>
             <Link to="/plus">{t`プランを見る`}</Link>
           </Button>
@@ -120,6 +123,8 @@ function LoraTrainingSchedule(props: { info: LoraTrainingInfo }) {
   const queue = info.queueLength
   const userLeft = Math.max(0, info.userDailyLimit - info.userUsedToday)
   const siteLeft = Math.max(0, info.siteDailyLimit - info.siteUsedToday)
+  const freeSlots = info.freeSlotsPerMonth ?? 0
+  const freeLeft = info.freeSlotsLeft ?? 0
   return (
     <section className="grid gap-3 rounded-xl border bg-muted/40 p-4 text-sm md:grid-cols-3">
       <div>
@@ -145,6 +150,11 @@ function LoraTrainingSchedule(props: { info: LoraTrainingInfo }) {
         <p className="text-muted-foreground text-xs">
           {t`サイト全体の受付: あと ${siteLeft} 件`}
         </p>
+        {freeSlots > 0 && (
+          <p className="font-semibold text-primary text-xs">
+            {t`今月の無料枠: あと ${freeLeft} 回（毎月 ${freeSlots} 回）`}
+          </p>
+        )}
       </div>
     </section>
   )
@@ -234,6 +244,7 @@ function LoraTrainingForm(props: {
   const maxImages = info.maxImages
   const count = imageUrls.length
   const cost = info.coinCost
+  const freeLeft = info.freeSlotsLeft ?? 0
 
   return (
     <section className="space-y-5 rounded-xl border p-4 md:p-6">
@@ -406,7 +417,7 @@ function LoraTrainingForm(props: {
             {t`公開を選んだ LoRA は「みんなのモデル」にあなたのモデルとして公開されます。非公開を選んだ LoRA は自分だけが使えます。一度公開した LoRA は非公開に戻せません。ルールに違反したモデルは非公開・削除することがあります`}
           </li>
           <li>
-            {t`学習に失敗したとき・始まる前に取り消したときは、コインを返却します`}
+            {t`学習に失敗したとき・始まる前に取り消したときは、コインを返却します（無料枠で申し込んだ分は枠に戻ります）`}
           </li>
         </ul>
         <p className="mt-2 text-muted-foreground text-xs">
@@ -433,7 +444,9 @@ function LoraTrainingForm(props: {
         onClick={() => void submit()}
       >
         {submitting && <Loader2Icon className="mr-1 size-4 animate-spin" />}
-        {t`${cost} コインで学習を申し込む`}
+        {freeLeft > 0
+          ? t`無料枠で学習を申し込む（今月あと ${freeLeft} 回）`
+          : t`${cost} コインで学習を申し込む`}
       </Button>
       {!limitOk && (
         <p className="text-muted-foreground text-xs">
@@ -472,11 +485,15 @@ function LoraTrainingJobs(props: {
     }
   }
 
-  const cancel = async (id: string) => {
+  const cancel = async (id: string, free: boolean) => {
     setCanceling(id)
     try {
       await cancelLoraTrainingJob(id)
-      toast(t`取り消しました。コインを返却しました`)
+      toast(
+        free
+          ? t`取り消しました。無料枠を戻しました`
+          : t`取り消しました。コインを返却しました`,
+      )
       await props.onChanged()
     } catch (error) {
       toast(error instanceof Error ? error.message : String(error))
@@ -523,7 +540,9 @@ function LoraTrainingJobs(props: {
                 )}
                 {job.refunded && (
                   <p className="text-muted-foreground text-xs">
-                    {t`コインは返却しました`}
+                    {job.coinCost === 0
+                      ? t`無料枠は戻しました`
+                      : t`コインは返却しました`}
                   </p>
                 )}
               </div>
@@ -538,7 +557,7 @@ function LoraTrainingJobs(props: {
                     size="sm"
                     variant="outline"
                     disabled={canceling === job.id}
-                    onClick={() => void cancel(job.id)}
+                    onClick={() => void cancel(job.id, job.coinCost === 0)}
                   >
                     {t`取り消す`}
                   </Button>

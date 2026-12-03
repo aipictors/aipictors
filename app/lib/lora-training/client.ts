@@ -48,6 +48,10 @@ export type LoraTrainingInfo = {
   /** 有料プランなら true */
   eligible: boolean
   coinCost: number
+  /** 毎月の無料枠（ライト 1・スタンダード 2・プレミアム 2）。失敗・取り消しの分は戻る */
+  freeSlotsPerMonth?: number
+  freeSlotsUsed?: number
+  freeSlotsLeft?: number
   minImages: number
   maxImages: number
   userDailyLimit: number

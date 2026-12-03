@@ -4373,6 +4373,10 @@ msgstr "모두 지우기"
 msgid "迷ったら、今週の人気作品から見てみましょう！"
 msgstr "고민된다면 이번 주 인기 작품부터 둘러보세요!"
 
+#: app/routes/($lang)._main.models.train/components/lora-training-page.tsx
+msgid "学習に失敗したとき・始まる前に取り消したときは、コインを返却します（無料枠で申し込んだ分は枠に戻ります）"
+msgstr "학습에 실패했거나 시작 전 취소했을 때 코인을 반환합니다(무료 슬롯으로 신청한 경우 슬롯이 복구됩니다)."
+
 #: app/routes/($lang)._main.notifications/components/notification-list-contents.tsx
 #: app/routes/($lang).my.comments/components/my-comment-history.tsx
 msgid "返信済み"
@@ -6765,6 +6769,10 @@ msgstr "책갈피"
 #: app/components/genre-works/genre-works-config.ts
 msgid "写真のようなAI画像を作ってみる"
 msgstr "사진 같은 AI 이미지 만들어 보기"
+
+#: app/routes/($lang)._main.models.train/components/lora-training-page.tsx
+msgid "取り消しました。無料枠を戻しました"
+msgstr "취소되었습니다. 무료 슬롯이 복구되었습니다."
 
 #: app/components/user-models/user-model-limit-upgrade-dialog.tsx
 msgid "{resetText} に枠が戻ります。登録したモデルは削除できません。"
@@ -13862,6 +13870,10 @@ msgstr "2위"
 msgid "プライバシー侵害"
 msgstr "사생활 침해"
 
+#: app/routes/($lang)._main.models.train/components/lora-training-page.tsx
+msgid "ライトプランは毎月 1 回、スタンダード・プレミアムプランは毎月 2 回まで無料で学習できます"
+msgstr "Lite 플랜은 매월 1회, Standard 및 Premium 플랜은 매월 2회까지 무료로 학습할 수 있습니다."
+
 #: app/routes/($lang).generation._index/utils/controlnet-methods.ts
 msgid "抽出"
 msgstr "추출"
@@ -15440,6 +15452,10 @@ msgstr "결제는 Stripe 결제 화면에서 신용카드로 진행돼요"
 msgctxt "Switch"
 msgid "変更する"
 msgstr "변경"
+
+#: app/routes/($lang)._main.models.train/components/lora-training-page.tsx
+msgid "無料枠で学習を申し込む（今月あと {freeLeft} 回）"
+msgstr "무료 슬롯으로 학습 신청하기(이번 달 남은 횟수: {freeLeft}회)"
 
 #: app/routes/($lang).requests.open.$id/route.tsx
 msgid "提案した画像はみんなが見られます。採用されると、手数料を引いた報酬が届きます。"
@@ -17127,8 +17143,8 @@ msgid "最初のページへ"
 msgstr "첫 페이지로"
 
 #: app/routes/($lang)._main.models.train/components/lora-training-page.tsx
-msgid "学習に失敗したとき・始まる前に取り消したときは、コインを返却します"
-msgstr "학습에 실패했거나 시작 전 취소한 경우, 코인을 반환합니다."
+#~ msgid "学習に失敗したとき・始まる前に取り消したときは、コインを返却します"
+#~ msgstr "학습에 실패했거나 시작 전 취소한 경우, 코인을 반환합니다."
 
 #: app/routes/($lang)._main.new.profile._index/components/new-profile-editor-form.tsx
 msgid "Aipictorsへようこそ！"
@@ -37886,6 +37902,10 @@ msgstr "1일 1회"
 msgid "コメント数"
 msgstr "댓글 수"
 
+#: app/routes/($lang)._main.models.train/components/lora-training-page.tsx
+msgid "今月の無料枠: あと {freeLeft} 回（毎月 {freeSlots} 回）"
+msgstr "이번 달 무료 슬롯: 남은 횟수 {freeLeft}회(매월 {freeSlots}회 제공)"
+
 #: app/routes/($lang).requests.open.$id/route.tsx
 #: app/routes/($lang).requests.open.new/route.tsx
 msgid "採用した作品を実績として公開してOK"
@@ -39210,6 +39230,10 @@ msgstr "이 유형의 기록이 없어요"
 #: app/routes/($lang).settings.sticker/components/my-stickers-list.tsx
 msgid "広場に並んでいて、誰でも追加して使えます。"
 msgstr "광장에 올라가 있어 누구나 추가해서 사용할 수 있어요."
+
+#: app/routes/($lang)._main.models.train/components/lora-training-page.tsx
+msgid "無料枠は戻しました"
+msgstr "무료 슬롯이 복구되었습니다."
 
 #: app/components/gacha/gacha-prize-messages.ts
 msgctxt "gacha-prize"

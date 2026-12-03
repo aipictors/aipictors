@@ -4373,6 +4373,10 @@ msgstr "全部清除"
 msgid "迷ったら、今週の人気作品から見てみましょう！"
 msgstr "如果不知道看什么，先来看看本周的热门作品吧！"
 
+#: app/routes/($lang)._main.models.train/components/lora-training-page.tsx
+msgid "学習に失敗したとき・始まる前に取り消したときは、コインを返却します（無料枠で申し込んだ分は枠に戻ります）"
+msgstr "训练失败或在开始前取消时，将返还金币（使用免费名额申请的部分将恢复名额）。"
+
 #: app/routes/($lang)._main.notifications/components/notification-list-contents.tsx
 #: app/routes/($lang).my.comments/components/my-comment-history.tsx
 msgid "返信済み"
@@ -6765,6 +6769,10 @@ msgstr "书签"
 #: app/components/genre-works/genre-works-config.ts
 msgid "写真のようなAI画像を作ってみる"
 msgstr "制作照片般的 AI 图片"
+
+#: app/routes/($lang)._main.models.train/components/lora-training-page.tsx
+msgid "取り消しました。無料枠を戻しました"
+msgstr "已取消。免费名额已恢复。"
 
 #: app/components/user-models/user-model-limit-upgrade-dialog.tsx
 msgid "{resetText} に枠が戻ります。登録したモデルは削除できません。"
@@ -13862,6 +13870,10 @@ msgstr "第 2 名"
 msgid "プライバシー侵害"
 msgstr "侵犯隐私"
 
+#: app/routes/($lang)._main.models.train/components/lora-training-page.tsx
+msgid "ライトプランは毎月 1 回、スタンダード・プレミアムプランは毎月 2 回まで無料で学習できます"
+msgstr "Lite 方案每月可免费训练 1 次，Standard 和 Premium 方案每月最多可免费训练 2 次。"
+
 #: app/routes/($lang).generation._index/utils/controlnet-methods.ts
 msgid "抽出"
 msgstr "提取"
@@ -15440,6 +15452,10 @@ msgstr "通过 Stripe 安全地使用信用卡付款，日本境外发行的卡�
 msgctxt "Switch"
 msgid "変更する"
 msgstr "切换"
+
+#: app/routes/($lang)._main.models.train/components/lora-training-page.tsx
+msgid "無料枠で学習を申し込む（今月あと {freeLeft} 回）"
+msgstr "使用免费名额申请训练（本月剩余 {freeLeft} 次）"
 
 #: app/routes/($lang).requests.open.$id/route.tsx
 msgid "提案した画像はみんなが見られます。採用されると、手数料を引いた報酬が届きます。"
@@ -17127,8 +17143,8 @@ msgid "最初のページへ"
 msgstr "返回第一页"
 
 #: app/routes/($lang)._main.models.train/components/lora-training-page.tsx
-msgid "学習に失敗したとき・始まる前に取り消したときは、コインを返却します"
-msgstr "如果训练失败或在开始前取消，金币将会退还。"
+#~ msgid "学習に失敗したとき・始まる前に取り消したときは、コインを返却します"
+#~ msgstr "如果训练失败或在开始前取消，金币将会退还。"
 
 #: app/routes/($lang)._main.new.profile._index/components/new-profile-editor-form.tsx
 msgid "Aipictorsへようこそ！"
@@ -37886,6 +37902,10 @@ msgstr "每天 1 次"
 msgid "コメント数"
 msgstr "评论数"
 
+#: app/routes/($lang)._main.models.train/components/lora-training-page.tsx
+msgid "今月の無料枠: あと {freeLeft} 回（毎月 {freeSlots} 回）"
+msgstr "本月免费名额：剩余 {freeLeft} 次（每月共 {freeSlots} 次）"
+
 #: app/routes/($lang).requests.open.$id/route.tsx
 #: app/routes/($lang).requests.open.new/route.tsx
 msgid "採用した作品を実績として公開してOK"
@@ -39210,6 +39230,10 @@ msgstr "没有该类型的历史记录"
 #: app/routes/($lang).settings.sticker/components/my-stickers-list.tsx
 msgid "広場に並んでいて、誰でも追加して使えます。"
 msgstr "在广场上展示，任何人都可以添加和使用。"
+
+#: app/routes/($lang)._main.models.train/components/lora-training-page.tsx
+msgid "無料枠は戻しました"
+msgstr "免费名额已恢复。"
 
 #: app/components/gacha/gacha-prize-messages.ts
 msgctxt "gacha-prize"
