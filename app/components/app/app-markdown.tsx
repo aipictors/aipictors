@@ -17,7 +17,8 @@ export function AppMarkdown (props: Props): React.ReactNode {
     return <>{props.children}</>
   }
 
-  const options = { breaks: props.breaks ?? false }
+  // lexer / parser に渡すオプションは既定値と混ざらないので、既定値（gfm など）を引き継ぐ。breaks だけ渡すと表が「|」のまま出る
+  const options = { ...marked.defaults, breaks: props.breaks ?? false }
   const tokens = marked.lexer(props.children, options)
   if (props.isDemotedHeading) {
     for (const token of tokens) {
