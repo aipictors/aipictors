@@ -1,4 +1,4 @@
-Last updated: October 27, 2026
+Last updated: December 3, 2026
 
 These terms apply in addition to the [Terms of Service](/terms) when you view, post or generate R-18 / R-18G works on Aipictors. Where they overlap, the stricter rule applies. The Japanese version is authoritative.
 
@@ -58,6 +58,8 @@ You may create one sub-account for R18. Image generation cannot be used on it, a
 ## 8. Image generation
 
 All generated images are reviewed, including deleted ones. Generating uncensored images or images that may be mistaken for child sexual abuse material will lead to suspension of the generation feature.
+
+These terms apply equally to LoRAs created with "LoRA training". Only illustrations you have the right to use may be used for training. Photographs, images that may be mistaken for child sexual abuse material, R-18G images and uncensored images are not accepted (they are checked automatically).
 
 ## 9. Enforcement and reports
 

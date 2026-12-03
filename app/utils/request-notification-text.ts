@@ -44,11 +44,23 @@ const toText = (i18n: I18n, text: string, title: string): string => {
   return i18n._(msg`リクエストに更新があります`)
 }
 
+/**
+ * LoRA の学習の通知（aipictors-api src/lib/lora-training）。有料リクエストと同じ種別（6）で入り、
+ * 「LoRA「…」」で始まり、文末に開く画面（/models/u/:id か /models/train）が付く
+ */
+const LORA_TRAINING_NOTIFICATION = /^LoRA「[\s\S]*?(\/models\/[A-Za-z0-9/_-]+)$/
+
+export const loraTrainingNotificationPath = (message: string | null | undefined) =>
+  message?.match(LORA_TRAINING_NOTIFICATION)?.[1] ?? null
+
 export const toRequestNotificationText = (
   message: string | null,
   i18n: I18n,
 ) => {
   const text = message ?? ""
+  // 学習の通知は日本語の文のまま出す（画面の言語にかかわらず）。文末の画面の場所は行のリンクに使う
+  const loraPath = loraTrainingNotificationPath(text)
+  if (loraPath !== null) return text.slice(0, text.length - loraPath.length).trim()
   if (i18n.locale === DEFAULT_LOCALE) return text
   const match = text.match(/「([^」]*)」/)
   const title = match ? `"${match[1]}"` : ""

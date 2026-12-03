@@ -1,4 +1,5 @@
 import { requestNotificationPath } from "~/lib/open-requests-api"
+import { loraTrainingNotificationPath } from "~/utils/request-notification-text"
 import type { NotificationPanelKind } from "~/routes/($lang)._main._index/components/home-notifications-panel-utils"
 import { isEmptyComment } from "~/utils/empty-comment"
 import { toPopularWorksPathFromNotification } from "~/utils/popular-works-date"
@@ -168,7 +169,10 @@ export const toRowHref = (item: PanelItem) => {
     return item.user ? `/users/${item.user.id}` : null
   }
   if (item.kind === "request") {
-    return requestNotificationPath(item.requestId)
+    return (
+      loraTrainingNotificationPath(item.message) ??
+      requestNotificationPath(item.requestId)
+    )
   }
   if (item.kind === "coin") {
     // 推しのお知らせは推してくれた人のページへ（匿名・送った人を記録する前のものは user がない）

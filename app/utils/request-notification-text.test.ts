@@ -1,7 +1,10 @@
 import { describe, expect, test } from "bun:test"
 import { createCatalogI18n } from "~/lib/i18n/__tests__/catalog-i18n"
 import { getLinguiI18n } from "~/lib/i18n/lingui"
-import { toRequestNotificationText } from "~/utils/request-notification-text"
+import {
+  loraTrainingNotificationPath,
+  toRequestNotificationText,
+} from "~/utils/request-notification-text"
 
 const en = createCatalogI18n("en")
 
@@ -72,5 +75,29 @@ describe("有料リクエストの通知を英語にする", () => {
       toRequestNotificationText("リクエスト「猫の絵」を承諾しました", ja),
     ).toBe("リクエスト「猫の絵」を承諾しました")
     expect(toRequestNotificationText(null, ja)).toBe("")
+  })
+})
+
+describe("LoRA の学習の通知", () => {
+  const done =
+    "LoRA「そらね」の学習が終わりました🎉 みんなのモデルに登録したので、すぐ生成に使えます。トリガーワード: sorane_aip /models/u/qcx789iqmntu"
+  test("文末の画面の場所をリンクにし、文からは外す（画面の言語にかかわらず日本語のまま）", () => {
+    expect(loraTrainingNotificationPath(done)).toBe("/models/u/qcx789iqmntu")
+    expect(toRequestNotificationText(done, en)).toBe(
+      "LoRA「そらね」の学習が終わりました🎉 みんなのモデルに登録したので、すぐ生成に使えます。トリガーワード: sorane_aip",
+    )
+    expect(
+      loraTrainingNotificationPath("LoRA「そらね」の学習に失敗しました。コインは返却しました。/models/train"),
+    ).toBe("/models/train")
+  })
+  test("失敗・却下の通知は /models/train を開く", () => {
+    expect(
+      loraTrainingNotificationPath(
+        "LoRA「そらね」の学習に失敗しました（x）。コインは返却しました。 /models/train",
+      ),
+    ).toBe("/models/train")
+  })
+  test("有料リクエストの通知には反応しない", () => {
+    expect(loraTrainingNotificationPath("あいさんがリクエスト「猫の絵」を承諾しました")).toBeNull()
   })
 })

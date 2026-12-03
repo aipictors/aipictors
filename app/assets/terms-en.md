@@ -112,7 +112,17 @@ Posting of copyrighted material by others without permission or altering it thro
 - Coins used for a request are held by us and returned in full as coins if the request is declined, expires or is canceled. On completion, the amount after our fee goes to the creator (as creator rewards where eligible).
 - Details, prohibited acts and dispute handling are set out in the [Paid Request Terms](/requests/terms) (Japanese).
 
+# LoRA training
+
+- While subscribed to a paid plan, users may use "LoRA training" to create a LoRA (an additional trained model) from their own images. Each use costs the stated amount of coins. Coins are returned if the training fails, if the images are not accepted in our check, or if the request is canceled before training starts.
+- Only images that the user has the right to use for training, such as images the user created, may be used. Training on photos or likenesses of real people, training that reproduces another person's works or art style as is, and any other training that infringes third-party rights is prohibited.
+- We automatically check the images used for training. Images that may be considered child pornography, photographs, R18G images and similar content are not accepted.
+- A LoRA created by training is registered and published in "Community models" as the user's model, and other users can use it for generation. Its age rating is determined from the check of the training images. Models that violate the rules may be hidden or deleted at our discretion.
+- Training runs in batches at fixed times each day. Depending on demand and capacity, training may start in a later batch.
+
 # Last updated
+
+December 3, 2026 (added "LoRA training")
 
 December 3, 2026 (clarified that sub-accounts may not propose themes or create user-hosted themes)
 

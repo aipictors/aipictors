@@ -130,11 +130,17 @@ export default function ModelsPage() {
               {t`みんながアップロードした LoRA・チェックポイントを、そのまま画像生成に使えます。気に入ったモデルを開いて「このモデルで生成」を押すだけ。`}
             </p>
           </div>
-          <div className="flex gap-2">
+          <div className="flex flex-wrap gap-2">
             <Button asChild variant="outline" className="rounded-full">
               <Link to="/models/library">
                 <FolderCogIcon className="mr-1.5 size-4" />
                 {t`モデルライブラリ`}
+              </Link>
+            </Button>
+            <Button asChild variant="outline" className="rounded-full">
+              <Link to="/models/train">
+                <SparklesIcon className="mr-1.5 size-4" />
+                {t`LoRA を学習する`}
               </Link>
             </Button>
             <Button asChild className="rounded-full">
