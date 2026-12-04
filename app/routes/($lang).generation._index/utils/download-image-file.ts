@@ -40,6 +40,15 @@ function createDownloadLink(url: string, filename?: string) {
   return linkNode
 }
 
+/**
+ * ダウンロードのリンクを押したあと、少し待ってから blob の URL を消す。
+ * すぐ消すと Safari（特に iPhone）は保存を始める前に URL を見失い、
+ * 白いページに「WebKitBlobResource error」と出て保存できないことがある。
+ */
+export function revokeObjectUrlLater(url: string, delayMs = 60000) {
+  setTimeout(() => URL.revokeObjectURL(url), delayMs)
+}
+
 async function canvasToBlob(
   canvas: HTMLCanvasElement,
   type: string,
@@ -184,7 +193,7 @@ export const downloadImageFile = async (
         document.body.appendChild(linkNode)
         linkNode.click()
         document.body.removeChild(linkNode)
-        URL.revokeObjectURL(objectUrl)
+        revokeObjectUrlLater(objectUrl)
         return
       }
 
@@ -201,7 +210,7 @@ export const downloadImageFile = async (
         document.body.appendChild(linkNode)
         linkNode.click()
         document.body.removeChild(linkNode)
-        URL.revokeObjectURL(objectUrl)
+        revokeObjectUrlLater(objectUrl)
         return
       }
 

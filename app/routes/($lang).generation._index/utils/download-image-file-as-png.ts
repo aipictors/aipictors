@@ -1,4 +1,5 @@
 import { createImageFileFromUrl } from "~/routes/($lang).generation._index/utils/create-image-file-from-url"
+import { revokeObjectUrlLater } from "~/routes/($lang).generation._index/utils/download-image-file"
 
 function sanitizeFileName(name: string): string {
   return name.replace(/[\\/:*?"<>|]/g, "_")
@@ -35,7 +36,7 @@ export const downloadImageFileAsPng = async (
     linkNode.click()
     document.body.removeChild(linkNode)
 
-    URL.revokeObjectURL(linkNode.href)
+    revokeObjectUrlLater(linkNode.href)
   } catch (error) {
     console.error(error)
   }

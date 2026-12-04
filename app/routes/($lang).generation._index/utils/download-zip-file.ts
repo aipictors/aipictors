@@ -1,3 +1,4 @@
+import { revokeObjectUrlLater } from "~/routes/($lang).generation._index/utils/download-image-file"
 import { formatDate } from "~/utils/format-date"
 
 interface FileObject {
@@ -49,7 +50,7 @@ export const downloadZipFile = async (props: Props): Promise<void> => {
 
     document.body.removeChild(linkNode)
 
-    URL.revokeObjectURL(linkNode.href)
+    revokeObjectUrlLater(linkNode.href)
   } catch (error) {
     console.error(error)
     // captureException(error)
