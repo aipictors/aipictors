@@ -87,7 +87,9 @@ export function GenerationModeSwitch(props: Props) {
           data-testid="mode-video"
         >
           <ClapperboardIcon className="size-4 shrink-0" />
-          <span className="truncate">{t`動画`}</span>
+          <span className="truncate">
+            {props.isCompact ? t`動画` : t`動画生成`}
+          </span>
         </span>
       ) : videoEnabled ? (
         <Link
@@ -97,7 +99,9 @@ export function GenerationModeSwitch(props: Props) {
           data-testid="mode-to-video"
         >
           <ClapperboardIcon className="size-4 shrink-0" />
-          <span className="truncate">{t`動画`}</span>
+          <span className="truncate">
+            {props.isCompact ? t`動画` : t`動画生成`}
+          </span>
         </Link>
       ) : null}
     </nav>

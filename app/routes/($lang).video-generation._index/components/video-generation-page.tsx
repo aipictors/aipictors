@@ -500,6 +500,7 @@ export function VideoGenerationPage() {
 
         <div className="flex flex-col gap-4 rounded-2xl border p-4">
           <VideoSettings
+            isImageMode={mode === "I2V"}
             aspect={aspect}
             onAspectChange={setAspect}
             durationSec={durationSec}

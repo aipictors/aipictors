@@ -2886,6 +2886,10 @@ msgstr "不想订阅？购买一次性通行证（支持 PayPay）"
 msgid "初月¥240で続ける"
 msgstr "首月 ¥240 继续"
 
+#: app/routes/($lang).video-generation._index/components/video-settings.tsx
+msgid "画像と同じ縦横になります"
+msgstr "与图片的长宽比相同"
+
 #: app/components/style-creators/style-names.ts
 msgid "ダーク・ホラー"
 msgstr "黑暗、恐怖"
@@ -17235,8 +17239,8 @@ msgid "プライバシー・ポリシー"
 msgstr "隐私政策"
 
 #: app/routes/($lang).video-generation._index/components/video-settings.tsx
-msgid "横 16:9"
-msgstr "横向 16:9"
+#~ msgid "横 16:9"
+#~ msgstr "横向 16:9"
 
 #: app/components/gacha/gacha-prize-messages.ts
 msgctxt "gacha-prize"
@@ -21944,6 +21948,8 @@ msgctxt "gacha-prize"
 msgid "蒼氷の結晶陣"
 msgstr "苍冰结晶阵"
 
+#: app/routes/($lang)._main._index/components/home-navigation-sections.tsx
+#: app/routes/($lang).generation._index/components/generation-mode-switch.tsx
 #: app/routes/($lang).video-generation._index/components/video-generation-page.tsx
 msgid "動画生成"
 msgstr "视频生成"
@@ -30737,6 +30743,7 @@ msgid "この設定を使う"
 msgstr "使用此设置"
 
 #: app/components/book-reader/book-reader.tsx
+#: app/routes/($lang).video-generation._index/components/video-task-card.tsx
 msgid "全画面"
 msgstr "全屏"
 
@@ -42015,8 +42022,8 @@ msgid "表示できる推薦作品はまだありません。"
 msgstr "还没有可显示的推荐作品。"
 
 #: app/routes/($lang).video-generation._index/components/video-settings.tsx
-msgid "縦 9:16"
-msgstr "竖向 9:16"
+#~ msgid "縦 9:16"
+#~ msgstr "竖向 9:16"
 
 #: app/lib/server-error-messages.ts
 msgctxt "server-error"
@@ -42317,7 +42324,6 @@ msgstr "使用高级金币（随时）"
 #: app/routes/($lang)._main.new.image/components/post-form-item-draggable-images.tsx
 #: app/routes/($lang)._main.new.image/components/post-text-cover-crop-button.tsx
 #: app/routes/($lang).generation._index/components/config-view/generation-config-size.tsx
-#: app/routes/($lang).video-generation._index/components/video-settings.tsx
 msgid "正方形"
 msgstr "正方形"
 

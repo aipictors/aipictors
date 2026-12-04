@@ -4,6 +4,7 @@ import type { ReactNode } from "react"
 import { cn } from "~/lib/utils"
 import {
   isVideoDurationAllowed,
+  VIDEO_ASPECT_OPTIONS,
   type VideoAspect,
   type VideoQuality,
 } from "~/routes/($lang).video-generation._index/utils/video-generation-utils"
@@ -31,27 +32,24 @@ function Field(props: {
   )
 }
 
-/** 縦横を形のアイコンで見せる */
-function AspectShape(props: { aspect: VideoAspect; className?: string }) {
-  const shape =
-    props.aspect === "LANDSCAPE"
-      ? "h-3.5 w-6"
-      : props.aspect === "PORTRAIT"
-        ? "h-6 w-3.5"
-        : "size-5"
+/** 縦横を形のアイコンで見せる（長い辺を 20px にそろえる） */
+function AspectShape(props: { w: number; h: number; className?: string }) {
+  const scale = 20 / Math.max(props.w, props.h)
   return (
     <span
       aria-hidden="true"
-      className={cn(
-        "inline-block rounded-[3px] border-2",
-        shape,
-        props.className,
-      )}
+      className={cn("inline-block rounded-[3px] border-2", props.className)}
+      style={{
+        width: Math.round(props.w * scale),
+        height: Math.round(props.h * scale),
+      }}
     />
   )
 }
 
 type Props = {
+  /** 画像からのときは画像と同じ縦横になるので選ばせない */
+  isImageMode: boolean
   aspect: VideoAspect
   onAspectChange: (aspect: VideoAspect) => void
   durationSec: number
@@ -67,31 +65,35 @@ type Props = {
  */
 export function VideoSettings(props: Props) {
   const { t } = useLingui()
-  const aspects: { value: VideoAspect; label: string }[] = [
-    { value: "LANDSCAPE", label: t`横 16:9` },
-    { value: "PORTRAIT", label: t`縦 9:16` },
-    { value: "SQUARE", label: t`正方形` },
-  ]
   const maxSecPro = props.maxSecPro
   return (
     <div className="flex flex-col gap-4">
-      <Field label={t`縦横`} testId="video-aspect">
-        {aspects.map((item) => (
-          <button
-            key={item.value}
-            type="button"
-            aria-pressed={item.value === props.aspect}
-            onClick={() => props.onAspectChange(item.value)}
-            className={cn(
-              chipClass(item.value === props.aspect),
-              "flex items-center gap-2",
-            )}
-          >
-            <AspectShape aspect={item.value} />
-            {item.label}
-          </button>
-        ))}
-      </Field>
+      {props.isImageMode ? (
+        <div className="flex flex-col gap-1.5" data-testid="video-aspect">
+          <span className="font-semibold text-sm">{t`縦横`}</span>
+          <p className="text-muted-foreground text-sm">{t`画像と同じ縦横になります`}</p>
+        </div>
+      ) : (
+        <Field label={t`縦横`} testId="video-aspect">
+          {VIDEO_ASPECT_OPTIONS.map((item) => (
+            <button
+              key={item.value}
+              type="button"
+              aria-pressed={item.value === props.aspect}
+              onClick={() => props.onAspectChange(item.value)}
+              className={cn(
+                chipClass(item.value === props.aspect),
+                "flex h-9 items-center gap-2 px-3 tabular-nums",
+              )}
+            >
+              <span className="flex size-5 items-center justify-center">
+                <AspectShape w={item.w} h={item.h} />
+              </span>
+              {item.label}
+            </button>
+          ))}
+        </Field>
+      )}
 
       <Field label={t`長さ`} testId="video-duration">
         {props.durations.map((sec) => {

@@ -22,11 +22,17 @@ const costs = [
 ]
 
 describe("video-generation-utils", () => {
-  test("toVideoAspect: 画像の縦横から向きを選ぶ", () => {
+  test("toVideoAspect: 画像の縦横からいちばん近い縦横を選ぶ", () => {
     expect(toVideoAspect(1920, 1080)).toBe("LANDSCAPE")
     expect(toVideoAspect(1080, 1920)).toBe("PORTRAIT")
     expect(toVideoAspect(1000, 1000)).toBe("SQUARE")
     expect(toVideoAspect(0, 0)).toBe("LANDSCAPE")
+    // よく使う 2:3（512x768 など）や 3:4 はそのまま選ぶ
+    expect(toVideoAspect(512, 768)).toBe("PORTRAIT_2_3")
+    expect(toVideoAspect(832, 1216)).toBe("PORTRAIT_2_3")
+    expect(toVideoAspect(768, 1024)).toBe("PORTRAIT_3_4")
+    expect(toVideoAspect(1216, 832)).toBe("LANDSCAPE_3_2")
+    expect(toVideoAspect(1024, 768)).toBe("LANDSCAPE_4_3")
   })
 
   test("findVideoCost: 該当がなければ null", () => {

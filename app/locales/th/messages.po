@@ -2886,6 +2886,10 @@ msgstr "ซื้อพาสแบบครั้งเดียว (ไม่�
 msgid "初月¥240で続ける"
 msgstr "ดำเนินการต่อด้วยราคา ¥240 ในเดือนแรก"
 
+#: app/routes/($lang).video-generation._index/components/video-settings.tsx
+msgid "画像と同じ縦横になります"
+msgstr "อัตราส่วนเดียวกับรูปภาพ"
+
 #: app/components/style-creators/style-names.ts
 msgid "ダーク・ホラー"
 msgstr "ดาร์ก / สยองขวัญ"
@@ -17237,8 +17241,8 @@ msgid "プライバシー・ポリシー"
 msgstr "นโยบายความเป็นส่วนตัว"
 
 #: app/routes/($lang).video-generation._index/components/video-settings.tsx
-msgid "横 16:9"
-msgstr "แนวนอน 16:9"
+#~ msgid "横 16:9"
+#~ msgstr "แนวนอน 16:9"
 
 #: app/components/gacha/gacha-prize-messages.ts
 msgctxt "gacha-prize"
@@ -21946,6 +21950,8 @@ msgctxt "gacha-prize"
 msgid "蒼氷の結晶陣"
 msgstr "ค่ายกลผลึกน้ำแข็งสีฟ้า"
 
+#: app/routes/($lang)._main._index/components/home-navigation-sections.tsx
+#: app/routes/($lang).generation._index/components/generation-mode-switch.tsx
 #: app/routes/($lang).video-generation._index/components/video-generation-page.tsx
 msgid "動画生成"
 msgstr "สร้างวิดีโอ"
@@ -30739,6 +30745,7 @@ msgid "この設定を使う"
 msgstr "ใช้การตั้งค่านี้"
 
 #: app/components/book-reader/book-reader.tsx
+#: app/routes/($lang).video-generation._index/components/video-task-card.tsx
 msgid "全画面"
 msgstr "เต็มหน้าจอ"
 
@@ -42017,8 +42024,8 @@ msgid "表示できる推薦作品はまだありません。"
 msgstr "ยังไม่มีผลงานแนะนำเพื่อแสดง"
 
 #: app/routes/($lang).video-generation._index/components/video-settings.tsx
-msgid "縦 9:16"
-msgstr "แนวตั้ง 9:16"
+#~ msgid "縦 9:16"
+#~ msgstr "แนวตั้ง 9:16"
 
 #: app/lib/server-error-messages.ts
 msgctxt "server-error"
@@ -42319,7 +42326,6 @@ msgstr "ด้วยเหรียญพรีเมียม (ทุกเม�
 #: app/routes/($lang)._main.new.image/components/post-form-item-draggable-images.tsx
 #: app/routes/($lang)._main.new.image/components/post-text-cover-crop-button.tsx
 #: app/routes/($lang).generation._index/components/config-view/generation-config-size.tsx
-#: app/routes/($lang).video-generation._index/components/video-settings.tsx
 msgid "正方形"
 msgstr "จัตุรัส"
 

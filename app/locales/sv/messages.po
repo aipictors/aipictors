@@ -2886,6 +2886,10 @@ msgstr "Föredrar du att inte prenumerera? Köp ett engångspass"
 msgid "初月¥240で続ける"
 msgstr "Fortsätt för 240 ¥"
 
+#: app/routes/($lang).video-generation._index/components/video-settings.tsx
+msgid "画像と同じ縦横になります"
+msgstr "Samma bildförhållande som bilden"
+
 #: app/components/style-creators/style-names.ts
 msgid "ダーク・ホラー"
 msgstr "Mörkt / Skräck"
@@ -17237,8 +17241,8 @@ msgid "プライバシー・ポリシー"
 msgstr "Integritetspolicy"
 
 #: app/routes/($lang).video-generation._index/components/video-settings.tsx
-msgid "横 16:9"
-msgstr "Liggande 16:9"
+#~ msgid "横 16:9"
+#~ msgstr "Liggande 16:9"
 
 #: app/components/gacha/gacha-prize-messages.ts
 msgctxt "gacha-prize"
@@ -21945,6 +21949,8 @@ msgctxt "gacha-prize"
 msgid "蒼氷の結晶陣"
 msgstr "Blå iskristallcirkel"
 
+#: app/routes/($lang)._main._index/components/home-navigation-sections.tsx
+#: app/routes/($lang).generation._index/components/generation-mode-switch.tsx
 #: app/routes/($lang).video-generation._index/components/video-generation-page.tsx
 msgid "動画生成"
 msgstr "Videogenerering"
@@ -30738,6 +30744,7 @@ msgid "この設定を使う"
 msgstr "Använd dessa inställningar"
 
 #: app/components/book-reader/book-reader.tsx
+#: app/routes/($lang).video-generation._index/components/video-task-card.tsx
 msgid "全画面"
 msgstr "Helskärm"
 
@@ -42016,8 +42023,8 @@ msgid "表示できる推薦作品はまだありません。"
 msgstr "Det finns inga rekommenderade verk att visa ännu."
 
 #: app/routes/($lang).video-generation._index/components/video-settings.tsx
-msgid "縦 9:16"
-msgstr "Stående 9:16"
+#~ msgid "縦 9:16"
+#~ msgstr "Stående 9:16"
 
 #: app/lib/server-error-messages.ts
 msgctxt "server-error"
@@ -42318,7 +42325,6 @@ msgstr "Med premiummynt (när som helst)"
 #: app/routes/($lang)._main.new.image/components/post-form-item-draggable-images.tsx
 #: app/routes/($lang)._main.new.image/components/post-text-cover-crop-button.tsx
 #: app/routes/($lang).generation._index/components/config-view/generation-config-size.tsx
-#: app/routes/($lang).video-generation._index/components/video-settings.tsx
 msgid "正方形"
 msgstr "Kvadrat"
 

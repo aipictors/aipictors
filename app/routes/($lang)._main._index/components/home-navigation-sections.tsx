@@ -6,6 +6,7 @@ import {
   BookImageIcon,
   BookOpenIcon,
   BoxesIcon,
+  ClapperboardIcon,
   GemIcon,
   HandCoinsIcon,
   HeartIcon,
@@ -17,7 +18,6 @@ import {
   InfoIcon,
   LibraryBigIcon,
   LightbulbIcon,
-  type LucideIcon,
   NewspaperIcon,
   PaletteIcon,
   RocketIcon,
@@ -29,6 +29,7 @@ import {
   TagIcon,
   UsersIcon,
   WandSparklesIcon,
+  type LucideIcon,
 } from "lucide-react"
 import type { LiteOffer } from "~/hooks/use-lite-offer"
 import type { PlusStatus } from "~/hooks/use-plus-status"
@@ -205,6 +206,13 @@ export function getHomeNavigationSections(
           href: "/generation",
           label: msg({ message: "画像生成", context: "Generate" }),
           icon: WandSparklesIcon,
+        },
+        // 画像生成の画面の中の切り替えからしか入れず、動画生成の入口が分かりにくかった
+        {
+          key: "video-generation",
+          href: "/video-generation",
+          label: msg`動画生成`,
+          icon: ClapperboardIcon,
         },
         {
           key: "post",

@@ -2,6 +2,7 @@ import { useLingui } from "@lingui/react/macro"
 import {
   Clapperboard,
   DownloadIcon,
+  Maximize2Icon,
   PlayIcon,
   Trash2Icon,
   Volume2Icon,
@@ -52,8 +53,19 @@ type Props = {
   onDelete: (nanoid: string) => void
 }
 
-/** 完成した動画。ホバー（PC）かタップで再生、ミュートが既定 */
-function VideoPlayer(props: { task: VideoTaskView; resultUrl: string }) {
+type FullscreenVideo = HTMLVideoElement & {
+  webkitEnterFullscreen?: () => void
+}
+
+/**
+ * 完成した動画。ホバー（PC）かタップで再生、ミュートが既定。
+ * できたばかりの動画はその場で動き出し、全画面では音つき・操作バーつきで見られる
+ */
+function VideoPlayer(props: {
+  task: VideoTaskView
+  resultUrl: string
+  autoPlay?: boolean
+}) {
   const { t } = useLingui()
   const ref = useRef<HTMLVideoElement>(null)
   const [isPlaying, setIsPlaying] = useState(false)
@@ -65,6 +77,42 @@ function VideoPlayer(props: { task: VideoTaskView; resultUrl: string }) {
     })
   }
   const pause = () => ref.current?.pause()
+
+  // 完成を見届けたら、押さなくても動いているところを見せる（再生できると分かるように）
+  useEffect(() => {
+    if (props.autoPlay) play()
+  }, [props.autoPlay])
+
+  const openFullscreen = () => {
+    const video = ref.current as FullscreenVideo | null
+    if (!video) return
+    video.controls = true
+    setIsMuted(false)
+    if (video.requestFullscreen) {
+      void video.requestFullscreen().then(play, () => {
+        video.controls = false
+      })
+    } else if (video.webkitEnterFullscreen) {
+      // iPhone の Safari は video 要素だけ全画面にできる
+      video.webkitEnterFullscreen()
+      play()
+    }
+  }
+
+  useEffect(() => {
+    const video = ref.current
+    if (!video) return
+    const onChange = () => {
+      if (document.fullscreenElement === video) return
+      video.controls = false
+    }
+    document.addEventListener("fullscreenchange", onChange)
+    video.addEventListener("webkitendfullscreen", onChange)
+    return () => {
+      document.removeEventListener("fullscreenchange", onChange)
+      video.removeEventListener("webkitendfullscreen", onChange)
+    }
+  }, [])
 
   return (
     <div
@@ -98,10 +146,21 @@ function VideoPlayer(props: { task: VideoTaskView; resultUrl: string }) {
         className="absolute inset-0 flex items-center justify-center"
       >
         {!isPlaying && (
-          <span className="flex size-12 items-center justify-center rounded-full bg-black/55 text-white shadow-lg backdrop-blur-sm">
-            <PlayIcon className="ml-0.5 size-6" />
+          <span className="flex items-center gap-1.5 rounded-full bg-black/60 py-2.5 pr-5 pl-4 font-semibold text-sm text-white shadow-lg backdrop-blur-sm transition-transform group-hover:scale-105">
+            <PlayIcon className="size-5 fill-current" />
+            {t`再生`}
           </span>
         )}
+      </button>
+      <button
+        type="button"
+        aria-label={t`全画面`}
+        title={t`全画面`}
+        onClick={openFullscreen}
+        className="absolute bottom-2 left-2 flex size-8 items-center justify-center rounded-full bg-black/55 text-white backdrop-blur-sm"
+        data-testid="video-fullscreen"
+      >
+        <Maximize2Icon className="size-4" />
       </button>
       <button
         type="button"
@@ -152,7 +211,11 @@ export function VideoTaskCard(props: Props) {
       >
         {task.status === "DONE" && task.resultUrl ? (
           <>
-            <VideoPlayer task={task} resultUrl={task.resultUrl} />
+            <VideoPlayer
+              task={task}
+              resultUrl={task.resultUrl}
+              autoPlay={props.justCompleted === true}
+            />
             {showBurst && <MagicBurst />}
           </>
         ) : isActive ? (

@@ -8701,7 +8701,11 @@ enum VideoGenerationQuality {
 
 enum VideoGenerationAspect {
   LANDSCAPE
+  LANDSCAPE_3_2
+  LANDSCAPE_4_3
   PORTRAIT
+  PORTRAIT_2_3
+  PORTRAIT_3_4
   SQUARE
 }
 

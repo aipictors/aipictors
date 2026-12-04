@@ -2886,6 +2886,10 @@ msgstr "सब्सक्राइब नहीं करना चाहते
 msgid "初月¥240で続ける"
 msgstr "¥240 में जारी रखें"
 
+#: app/routes/($lang).video-generation._index/components/video-settings.tsx
+msgid "画像と同じ縦横になります"
+msgstr "छवि जैसा ही आकार-अनुपात"
+
 #: app/components/style-creators/style-names.ts
 msgid "ダーク・ホラー"
 msgstr "डार्क / हॉरर"
@@ -17235,8 +17239,8 @@ msgid "プライバシー・ポリシー"
 msgstr "प्राइवेसी पॉलिसी"
 
 #: app/routes/($lang).video-generation._index/components/video-settings.tsx
-msgid "横 16:9"
-msgstr "चौड़ा 16:9"
+#~ msgid "横 16:9"
+#~ msgstr "चौड़ा 16:9"
 
 #: app/components/gacha/gacha-prize-messages.ts
 msgctxt "gacha-prize"
@@ -21943,6 +21947,8 @@ msgctxt "gacha-prize"
 msgid "蒼氷の結晶陣"
 msgstr "ब्लू आइस क्रिस्टल एरे"
 
+#: app/routes/($lang)._main._index/components/home-navigation-sections.tsx
+#: app/routes/($lang).generation._index/components/generation-mode-switch.tsx
 #: app/routes/($lang).video-generation._index/components/video-generation-page.tsx
 msgid "動画生成"
 msgstr "वीडियो जनरेशन"
@@ -30736,6 +30742,7 @@ msgid "この設定を使う"
 msgstr "इन सेटिंग्स का उपयोग करें"
 
 #: app/components/book-reader/book-reader.tsx
+#: app/routes/($lang).video-generation._index/components/video-task-card.tsx
 msgid "全画面"
 msgstr "फ़ुल स्क्रीन"
 
@@ -42014,8 +42021,8 @@ msgid "表示できる推薦作品はまだありません。"
 msgstr "दिखाने के लिए अभी कोई सुझाई गई कृति नहीं है।"
 
 #: app/routes/($lang).video-generation._index/components/video-settings.tsx
-msgid "縦 9:16"
-msgstr "खड़ा 9:16"
+#~ msgid "縦 9:16"
+#~ msgstr "खड़ा 9:16"
 
 #: app/lib/server-error-messages.ts
 msgctxt "server-error"
@@ -42316,7 +42323,6 @@ msgstr "प्रीमियम कॉइन से (कभी भी)"
 #: app/routes/($lang)._main.new.image/components/post-form-item-draggable-images.tsx
 #: app/routes/($lang)._main.new.image/components/post-text-cover-crop-button.tsx
 #: app/routes/($lang).generation._index/components/config-view/generation-config-size.tsx
-#: app/routes/($lang).video-generation._index/components/video-settings.tsx
 msgid "正方形"
 msgstr "चौकोर"
 

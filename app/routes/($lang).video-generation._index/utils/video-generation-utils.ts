@@ -2,7 +2,14 @@
 
 export type VideoMode = "I2V" | "T2V"
 export type VideoQuality = "NORMAL" | "PRO"
-export type VideoAspect = "LANDSCAPE" | "PORTRAIT" | "SQUARE"
+export type VideoAspect =
+  | "LANDSCAPE"
+  | "LANDSCAPE_3_2"
+  | "LANDSCAPE_4_3"
+  | "SQUARE"
+  | "PORTRAIT_3_4"
+  | "PORTRAIT_2_3"
+  | "PORTRAIT"
 export type VideoStatus = "WAIT" | "GENERATING" | "DONE" | "ERROR" | "CANCELED"
 
 /** config を取れる前の長さの候補 */
@@ -24,21 +31,45 @@ export const isActiveVideoStatus = (status: VideoStatus) =>
 export const hasActiveVideoTask = (tasks: { status: VideoStatus }[]) =>
   tasks.some((task) => isActiveVideoStatus(task.status))
 
-/** 画像の縦横から出力の向きを選ぶ */
+/** 選べる縦横（横長 → 縦長の順）。w / h は比 */
+export const VIDEO_ASPECT_OPTIONS: {
+  value: VideoAspect
+  label: string
+  w: number
+  h: number
+}[] = [
+  { value: "LANDSCAPE", label: "16:9", w: 16, h: 9 },
+  { value: "LANDSCAPE_3_2", label: "3:2", w: 3, h: 2 },
+  { value: "LANDSCAPE_4_3", label: "4:3", w: 4, h: 3 },
+  { value: "SQUARE", label: "1:1", w: 1, h: 1 },
+  { value: "PORTRAIT_3_4", label: "3:4", w: 3, h: 4 },
+  { value: "PORTRAIT_2_3", label: "2:3", w: 2, h: 3 },
+  { value: "PORTRAIT", label: "9:16", w: 9, h: 16 },
+]
+
+/** 画像の縦横から、いちばん近い出力の縦横を選ぶ */
 export const toVideoAspect = (width: number, height: number): VideoAspect => {
   if (width <= 0 || height <= 0) return "LANDSCAPE"
-  const ratio = width / height
-  if (ratio > 1.15) return "LANDSCAPE"
-  if (ratio < 0.87) return "PORTRAIT"
-  return "SQUARE"
+  const ratio = Math.log(width / height)
+  let best = VIDEO_ASPECT_OPTIONS[0]
+  for (const option of VIDEO_ASPECT_OPTIONS) {
+    if (
+      Math.abs(Math.log(option.w / option.h) - ratio) <
+      Math.abs(Math.log(best.w / best.h) - ratio)
+    ) {
+      best = option
+    }
+  }
+  return best.value
 }
 
-/** 向きごとの縦横比（プレビュー・空の枠の形に使う） */
-export const VIDEO_ASPECT_RATIOS: Record<VideoAspect, string> = {
-  LANDSCAPE: "16 / 9",
-  PORTRAIT: "9 / 16",
-  SQUARE: "1 / 1",
-}
+/** 縦横ごとの CSS の aspect-ratio（プレビュー・空の枠の形に使う） */
+export const VIDEO_ASPECT_RATIOS = Object.fromEntries(
+  VIDEO_ASPECT_OPTIONS.map((option) => [
+    option.value,
+    `${option.w} / ${option.h}`,
+  ]),
+) as Record<VideoAspect, string>
 
 export const findVideoCost = (
   costs: { quality: VideoQuality; durationSec: number; coins: number }[],
