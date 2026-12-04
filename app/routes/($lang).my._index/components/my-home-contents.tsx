@@ -31,6 +31,7 @@ import { useCoinBalance } from "~/hooks/use-coin-balance"
 import { useCreatorRewardSummary } from "~/hooks/use-creator-reward-earnings"
 import { useHideCoinSupport } from "~/hooks/use-hide-coin-support"
 import { useLocale } from "~/hooks/use-locale"
+import { formatYen, isPayoutAccountRequired } from "~/lib/creator-rewards"
 import { DEFAULT_LOCALE } from "~/lib/i18n/locales"
 import { Link } from "~/lib/app/locale-router"
 import { fetchMyUserModels } from "~/lib/user-models/client"
@@ -591,26 +592,34 @@ function CreatorRewardsCard(props: ReturnType<typeof useCreatorRewardSummary>) {
         locale === DEFAULT_LOCALE ? "日・" : " and ",
       )
     : ""
+  const minYenText = summary ? formatYen(summary.config.minYen, locale) : ""
   const step = !summary?.joined
     ? {
         title: tl`推しの応援を、円で受け取れます`,
         body: tl`ファンが買ったコインであなたを推してもらうと、1,000 コインにつき 500 円があなたの口座に振り込まれます。参加は無料です。`,
         action: tl`参加する`,
       }
-    : !summary.profile?.payoutReady
+    : !summary.profile?.payoutReady && !isPayoutAccountRequired(summary)
       ? {
-          title: tl`口座を登録すると受け取れます`,
-          body: tl`お金を受け取る銀行口座を登録すると、毎月決まった日に自動で振り込まれます。`,
-          action: tl({
-            message: `口座を登録する`,
-            context: "Register account",
-          }),
-        }
-      : {
-          title: tl`口座の登録は完了しています`,
-          body: tl`毎月 ${closeDays}日に締めて振り込みます。`,
+          // 振込の最低額に届くまでは口座の登録は任意
+          title: tl`推しの報酬を記録しています`,
+          body: tl`${minYenText} たまったら口座の登録をご案内します。いつでも先に登録しておけます。`,
           action: tl`明細を見る`,
         }
+      : !summary.profile?.payoutReady
+        ? {
+            title: tl`口座を登録すると受け取れます`,
+            body: tl`お金を受け取る銀行口座を登録すると、毎月決まった日に自動で振り込まれます。`,
+            action: tl({
+              message: `口座を登録する`,
+              context: "Register account",
+            }),
+          }
+        : {
+            title: tl`口座の登録は完了しています`,
+            body: tl`毎月 ${closeDays}日に締めて振り込みます。`,
+            action: tl`明細を見る`,
+          }
   return (
     <section>
       <Link

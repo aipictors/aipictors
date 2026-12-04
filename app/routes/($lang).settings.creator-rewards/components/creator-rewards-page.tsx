@@ -32,6 +32,7 @@ import {
   type CreatorRewardSummary,
   formatCloseDays,
   formatYen,
+  isPayoutAccountRequired,
 } from "~/lib/creator-rewards"
 import {
   DEFAULT_LOCALE,
@@ -191,6 +192,8 @@ export function CreatorRewardsPage() {
   // いまどこまで進んでいるか（1: 参加する → 2: 振込先を登録する → 3: あとは待つだけ）
   const step = !summary.joined ? 1 : profile?.payoutReady ? 3 : 2
   const needsMore = !!profile?.requirements?.disabledReason
+  // 口座の登録は、報酬が振込の最低額に届いてからお願いする（それまでは任意でいつでも登録できる）
+  const accountRequired = isPayoutAccountRequired(summary)
 
   return (
     <div className="space-y-4">
@@ -366,78 +369,106 @@ export function CreatorRewardsPage() {
                 </div>
               ) : step === 2 && summary.onboardingAvailable ? (
                 <div className="space-y-3">
-                  {needsMore && (
-                    <Alert variant="destructive">
-                      <AlertDescription>
-                        {tl`登録の途中です。下のボタンから続きを入力してください。`}
+                  {accountRequired ? (
+                    <Alert>
+                      <BanknoteIcon className="size-4" />
+                      <AlertDescription className="text-sm leading-6">
+                        {tl`振り込める金額（${minYenText} 以上）がたまりました。受け取るために、下のボタンから口座を登録してください。`}
                       </AlertDescription>
                     </Alert>
+                  ) : (
+                    <p className="text-sm leading-6">
+                      {tl`口座の登録は、報酬が振込の最低額（${minYenText}）に届いてからで大丈夫です。届いたらこの画面とマイページでご案内します。それまでの分もきちんと記録されます。`}
+                    </p>
                   )}
-                  <p className="text-muted-foreground text-sm leading-6">
-                    {tl`ボタンを押すと入力の画面に進みます。5〜10分ほどで終わります。`}
-                  </p>
-                  <div className="rounded-lg bg-muted/50 p-3 text-sm">
-                    <p className="font-semibold">{tl`用意するもの`}</p>
-                    <ul className="mt-2 space-y-1.5">
-                      <NeedItem icon={SmartphoneIcon}>
-                        {tl`スマホ（電話番号に確認のメッセージが届きます）`}
-                      </NeedItem>
-                      <NeedItem icon={LandmarkIcon}>
-                        {tl`日本の銀行口座（通帳かキャッシュカードがあると安心）`}
-                      </NeedItem>
-                      <NeedItem icon={IdCardIcon}>
-                        {tl`本人確認の書類（運転免許証・マイナンバーカードなど）`}
-                      </NeedItem>
-                    </ul>
-                  </div>
                   <details
-                    className="rounded-lg border p-3 text-sm"
-                    open={needsMore}
+                    className="space-y-3 rounded-lg border p-3"
+                    open={accountRequired || profile?.hasAccount}
                   >
-                    <summary className="cursor-pointer font-semibold">
-                      {tl`書類の写真が「ぼやけている」「読み取れない」と言われたら`}
+                    <summary className="cursor-pointer font-semibold text-sm">
+                      {accountRequired
+                        ? tl`口座の登録`
+                        : tl`今のうちに登録しておく（任意）`}
                     </summary>
-                    <ul className="mt-2 list-disc space-y-1 pl-5 text-muted-foreground leading-6">
-                      <li>
-                        {tl`明るい部屋で、書類を暗い色の机の上に置き、真上から撮ってください`}
-                      </li>
-                      <li>
-                        {tl`フラッシュは切り、光が反射して文字が白く飛ばないようにしてください`}
-                      </li>
-                      <li>
-                        {tl`書類の四隅がすべて写るようにし、指で隠さないでください`}
-                      </li>
-                      <li>
-                        {tl`撮ったらピントが合っているか拡大して確かめてください。スクリーンショットや加工した画像は通りません`}
-                      </li>
-                      <li>
-                        {tl`パソコンのカメラはぼやけやすいので、パソコンで進めているときはスマホで撮った写真を使ってください`}
-                      </li>
-                    </ul>
+                    <div className="mt-3 space-y-3">
+                      {needsMore && (
+                        <Alert variant="destructive">
+                          <AlertDescription>
+                            {tl`登録の途中です。下のボタンから続きを入力してください。`}
+                          </AlertDescription>
+                        </Alert>
+                      )}
+                      <p className="text-muted-foreground text-sm leading-6">
+                        {tl`ボタンを押すと入力の画面に進みます。5〜10分ほどで終わります。`}
+                      </p>
+                      <div className="rounded-lg bg-muted/50 p-3 text-sm">
+                        <p className="font-semibold">{tl`用意するもの`}</p>
+                        <ul className="mt-2 space-y-1.5">
+                          <NeedItem icon={SmartphoneIcon}>
+                            {tl`スマホ（電話番号に確認のメッセージが届きます）`}
+                          </NeedItem>
+                          <NeedItem icon={LandmarkIcon}>
+                            {tl`日本の銀行口座（通帳かキャッシュカードがあると安心）`}
+                          </NeedItem>
+                          <NeedItem icon={IdCardIcon}>
+                            {tl`本人確認の書類（運転免許証・マイナンバーカードなど）`}
+                          </NeedItem>
+                        </ul>
+                      </div>
+                      <details
+                        className="rounded-lg border p-3 text-sm"
+                        open={needsMore}
+                      >
+                        <summary className="cursor-pointer font-semibold">
+                          {tl`書類の写真が「ぼやけている」「読み取れない」と言われたら`}
+                        </summary>
+                        <ul className="mt-2 list-disc space-y-1 pl-5 text-muted-foreground leading-6">
+                          <li>
+                            {tl`明るい部屋で、書類を暗い色の机の上に置き、真上から撮ってください`}
+                          </li>
+                          <li>
+                            {tl`フラッシュは切り、光が反射して文字が白く飛ばないようにしてください`}
+                          </li>
+                          <li>
+                            {tl`書類の四隅がすべて写るようにし、指で隠さないでください`}
+                          </li>
+                          <li>
+                            {tl`撮ったらピントが合っているか拡大して確かめてください。スクリーンショットや加工した画像は通りません`}
+                          </li>
+                          <li>
+                            {tl`パソコンのカメラはぼやけやすいので、パソコンで進めているときはスマホで撮った写真を使ってください`}
+                          </li>
+                        </ul>
+                      </details>
+                      <Button
+                        size="lg"
+                        className="w-full md:w-auto"
+                        disabled={busy !== null}
+                        onClick={() => post("onboarding")}
+                      >
+                        {busy === "onboarding" && (
+                          <Loader2Icon className="mr-1 size-4 animate-spin" />
+                        )}
+                        {profile?.hasAccount
+                          ? tl`口座の登録を続ける`
+                          : tl`口座を登録する`}
+                        <ChevronRightIcon className="ml-1 size-4" />
+                      </Button>
+                      <p className="flex items-start gap-1.5 text-muted-foreground text-xs leading-5">
+                        <ShieldCheckIcon className="mt-0.5 size-4 shrink-0 text-emerald-600" />
+                        {tl`入力の画面は、世界中で使われている送金サービス「Stripe（ストライプ）」の安全なページです。英語のロゴが出ても大丈夫です。口座番号は Aipictors には保存されません。`}
+                      </p>
+                    </div>
                   </details>
-                  <Button
-                    size="lg"
-                    className="w-full md:w-auto"
-                    disabled={busy !== null}
-                    onClick={() => post("onboarding")}
-                  >
-                    {busy === "onboarding" && (
-                      <Loader2Icon className="mr-1 size-4 animate-spin" />
-                    )}
-                    {profile?.hasAccount
-                      ? tl`口座の登録を続ける`
-                      : tl`口座を登録する`}
-                    <ChevronRightIcon className="ml-1 size-4" />
-                  </Button>
-                  <p className="flex items-start gap-1.5 text-muted-foreground text-xs leading-5">
-                    <ShieldCheckIcon className="mt-0.5 size-4 shrink-0 text-emerald-600" />
-                    {tl`入力の画面は、世界中で使われている送金サービス「Stripe（ストライプ）」の安全なページです。英語のロゴが出ても大丈夫です。口座番号は Aipictors には保存されません。`}
-                  </p>
+                  <ManualPayoutNote />
                 </div>
               ) : step === 2 ? (
-                <p className="text-muted-foreground text-sm leading-6">
-                  {tl`口座の登録はもうすぐ始まります。それまでの分もきちんと記録され、登録したあとに振り込まれます。`}
-                </p>
+                <div className="space-y-3">
+                  <p className="text-muted-foreground text-sm leading-6">
+                    {tl`口座の登録はもうすぐ始まります。それまでの分もきちんと記録され、登録したあとに振り込まれます。`}
+                  </p>
+                  <ManualPayoutNote />
+                </div>
               ) : null}
             </StepItem>
 
@@ -479,6 +510,12 @@ export function CreatorRewardsPage() {
           </FaqItem>
           <FaqItem q={tl`差し引かれるお金はありますか？`}>
             {tl`振込のたびに手数料 ${feeYenText} がかかります。個人の方は、法律で決まった所得税（${withholdingPercent}%）を差し引き、Aipictors が代わりに国へ納めます（源泉徴収）。`}
+          </FaqItem>
+          <FaqItem q={tl`口座の登録はいつすればいいですか？`}>
+            {tl`報酬が ${minYenText} にたまったら、この画面でご案内します。それより前でも、いつでも登録しておけます。`}
+          </FaqItem>
+          <FaqItem q={tl`本人確認や口座の登録がうまくいかないときは？`}>
+            {tl`本人確認（Stripe）がどうしても通らない場合は、運営が個別に振り込みます。換金したいときに、お問い合わせからご連絡ください。`}
           </FaqItem>
           <FaqItem q={tl`口座の情報は安全ですか？`}>
             {tl`口座や本人確認の情報は、世界中のネットショップで使われている送金サービス Stripe が管理します。Aipictors は口座番号を保存しません。`}
@@ -539,6 +576,27 @@ export function JapanBankOnlyNotice() {
         </p>
       </AlertDescription>
     </Alert>
+  )
+}
+
+/**
+ * 本人確認（Stripe）がどうしても通らない人へ。運営が個別に振り込む（オーナーの方針）
+ */
+function ManualPayoutNote() {
+  const { t } = useLingui()
+  return (
+    <div className="rounded-lg border border-dashed p-3 text-sm leading-6">
+      <p className="font-semibold">{t`本人確認や口座の登録ができないときは`}</p>
+      <p className="text-muted-foreground">
+        {t`カメラの写真が通らない、登録の画面に進めないなどで、どうしても登録できない場合は、運営が個別に振り込みます。換金したいときに、お問い合わせからご連絡ください。`}{" "}
+        <Link
+          to="/support/chat"
+          className="text-blue-500 underline underline-offset-2"
+        >
+          {t`お問い合わせ`}
+        </Link>
+      </p>
+    </div>
   )
 }
 

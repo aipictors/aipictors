@@ -8725,6 +8725,10 @@ msgctxt "prompt-keyword"
 msgid "踊り子"
 msgstr "Penari"
 
+#: app/routes/($lang).settings.creator-rewards/components/creator-rewards-page.tsx
+msgid "本人確認（Stripe）がどうしても通らない場合は、運営が個別に振り込みます。換金したいときに、お問い合わせからご連絡ください。"
+msgstr "Jika verifikasi identitas (Stripe) Anda gagal, kami dapat memproses pembayaran secara manual. Hubungi kami melalui formulir kontak jika Anda ingin mencairkan dana."
+
 #: app/routes/($lang).events/components/user-event-editor-page.tsx
 msgid "公開状態"
 msgstr "Visibilitas"
@@ -9734,6 +9738,10 @@ msgstr "URL gambar tidak valid."
 msgid "サムネイル画像を設定してください"
 msgstr "Atur gambar thumbnail"
 
+#: app/routes/($lang).settings.creator-rewards/components/creator-rewards-page.tsx
+msgid "本人確認や口座の登録がうまくいかないときは？"
+msgstr "Apa yang harus dilakukan jika verifikasi identitas atau pendaftaran rekening gagal?"
+
 #: app/routes/($lang).settings.profile/components/avatar-frame-studio.tsx
 msgid "使える枠はまだありません。気になる枠を押すと試着できます"
 msgstr "Belum ada bingkai yang tersedia. Ketuk bingkai apa saja untuk mencobanya"
@@ -9900,6 +9908,10 @@ msgstr "Detail Proyek"
 #: app/routes/($lang).settings.profile/components/setting-profile-form.tsx
 msgid "X(旧Twitter)"
 msgstr "X (sebelumnya Twitter)"
+
+#: app/routes/($lang).settings.creator-rewards/components/creator-rewards-page.tsx
+msgid "報酬が {minYenText} にたまったら、この画面でご案内します。それより前でも、いつでも登録しておけます。"
+msgstr "Kami akan memberi tahu Anda di layar ini setelah jumlah hadiah mencapai {minYenText}. Anda juga bisa mendaftarkannya kapan saja sebelumnya."
 
 #: app/routes/($lang)._main.new.tags._index/components/new-follow-tags-form.tsx
 #: app/routes/($lang).settings.followed.tags/components/followed-tag-editor.tsx
@@ -11008,6 +11020,7 @@ msgstr "Pedoman"
 #: app/routes/($lang)._main.help._index/components/help-parts.tsx
 #: app/routes/($lang)._main.support.chat/components/support-desk.tsx
 #: app/routes/($lang).generation._index/components/generation-view/generation-mobile-view.tsx
+#: app/routes/($lang).settings.creator-rewards/components/creator-rewards-page.tsx
 msgid "お問い合わせ"
 msgstr "Kontak"
 
@@ -14651,6 +14664,10 @@ msgstr "Harap periksa <0>ketentuan penggunaan</0> untuk detailnya."
 #: app/routes/($lang)._main.posts.$post._index/components/work-comment-form.tsx
 msgid "ログインするとコメントできます"
 msgstr "Masuk untuk berkomentar"
+
+#: app/routes/($lang).settings.creator-rewards/components/creator-rewards-page.tsx
+msgid "振り込める金額（{minYenText} 以上）がたまりました。受け取るために、下のボタンから口座を登録してください。"
+msgstr "Jumlah yang dapat dicairkan (minimal {minYenText}) telah tercapai. Silakan daftar rekening bank Anda melalui tombol di bawah untuk menerima pembayaran."
 
 #: app/routes/($lang).requests.my-plans/route.tsx
 msgid "コイン相当（手数料 10% を引いた分）"
@@ -18878,6 +18895,10 @@ msgstr "Memberi ciuman"
 msgid "対称（左右同時に曲げる）"
 msgstr "Simetris (tekuk kedua sisi sekaligus)"
 
+#: app/routes/($lang).settings.creator-rewards/components/creator-rewards-page.tsx
+msgid "口座の登録は、報酬が振込の最低額（{minYenText}）に届いてからで大丈夫です。届いたらこの画面とマイページでご案内します。それまでの分もきちんと記録されます。"
+msgstr "Pendaftaran rekening bank bisa dilakukan setelah jumlah hadiah mencapai ambang batas minimum ({minYenText}). Jika sudah tercapai, kami akan memberi tahu Anda melalui layar ini dan halaman profil. Hadiah yang terkumpul sebelumnya akan tetap tercatat dengan aman."
+
 #: app/routes/($lang)._main.users.$user._index/components/user-action-other.tsx
 msgid "自分の画面だけで相手を見えにくくします。検索結果・タグ経由の作品一覧・コメント欄のスタンプやコメント・スタンプ広場などから非表示にしやすくなります。相手には通知されず、交流制限はしません。"
 msgstr "Sembunyikan pengguna ini hanya di layar Anda. Karya, stiker, dan komentarnya akan disembunyikan dari hasil pencarian, daftar karya berdasarkan tag, kolom komentar, alun-alun stiker, dll. Pengguna lain tidak akan diberi tahu dan interaksi tidak dibatasi."
@@ -22760,6 +22781,10 @@ msgstr "15 stage"
 msgid "が参加"
 msgstr "bergabung"
 
+#: app/routes/($lang).settings.creator-rewards/components/creator-rewards-page.tsx
+msgid "口座の登録"
+msgstr "Daftar rekening bank"
+
 #: app/routes/($lang)._main.stickers._index/components/sticker-image-controls.tsx
 msgid "歪み（X）"
 msgstr "Miring (X)"
@@ -25551,6 +25576,10 @@ msgstr "Dengan berlangganan paket, setiap pembuatan menghasilkan {imagesPerReque
 #: app/routes/($lang).generation._index/components/submission-view/generation-coin-shortage-dialog.tsx
 msgid "今日もっと作りたい日は、コインを足して続けられます。"
 msgstr "Ingin lanjut hari ini? Tambah koin dan teruskan."
+
+#: app/routes/($lang).settings.creator-rewards/components/creator-rewards-page.tsx
+msgid "今のうちに登録しておく（任意）"
+msgstr "Daftar sekarang (opsional)"
 
 #: app/routes/($lang).settings.push-notification/components/setting-fcm-form.tsx
 msgid "Push通知をオフにしました。"
@@ -32292,6 +32321,10 @@ msgstr "Gunakan mode perangkat"
 msgid "風景・背景"
 msgstr "Pemandangan / Latar belakang"
 
+#: app/routes/($lang).settings.creator-rewards/components/creator-rewards-page.tsx
+msgid "本人確認や口座の登録ができないときは"
+msgstr "Jika tidak bisa melakukan verifikasi identitas atau daftar rekening"
+
 #: app/components/mosaic-editor.tsx
 msgid "ブラシ"
 msgstr "Kuas"
@@ -33063,6 +33096,10 @@ msgstr "Rayakan pencapaian di server"
 msgid "公開をやめた作品や、移動したページかもしれません。検索で探してみましょう！"
 msgstr "Mungkin ini karya yang telah dihapus atau halaman yang dipindahkan. Mari coba mencari!"
 
+#: app/routes/($lang).settings.creator-rewards/components/creator-rewards-page.tsx
+msgid "カメラの写真が通らない、登録の画面に進めないなどで、どうしても登録できない場合は、運営が個別に振り込みます。換金したいときに、お問い合わせからご連絡ください。"
+msgstr "Jika Anda tidak dapat mendaftar karena masalah seperti kegagalan unggah foto atau error pada layar pendaftaran, kami dapat memproses pembayaran secara manual. Hubungi kami melalui formulir kontak jika Anda ingin mencairkan dana."
+
 #: app/components/gacha/gacha-prize-messages.ts
 msgctxt "gacha-prize"
 msgid "紫水晶の結晶"
@@ -33665,6 +33702,10 @@ msgstr "Lihat {planName}"
 #: app/routes/($lang).generation._index/utils/controlnet-methods.ts
 msgid "細かい輪郭線をそのまま写す"
 msgstr "Menyalin garis tepi yang halus apa adanya"
+
+#: app/routes/($lang).settings.creator-rewards/components/creator-rewards-page.tsx
+msgid "口座の登録はいつすればいいですか？"
+msgstr "Kapan saya harus mendaftarkan rekening bank?"
 
 #: app/components/genre-works/genre-works-page.tsx
 msgid "このテイストを作る"
@@ -41055,6 +41096,10 @@ msgstr "Beli koin"
 msgid "作品への具体的な感想"
 msgstr "Kesan spesifik pada karya"
 
+#: app/routes/($lang).my._index/components/my-home-contents.tsx
+msgid "{minYenText} たまったら口座の登録をご案内します。いつでも先に登録しておけます。"
+msgstr "Kami akan memandu Anda untuk mendaftarkan rekening bank setelah mencapai {minYenText}. Anda bisa mendaftarkannya kapan saja."
+
 #: app/routes/($lang).generation._index/components/scene-3d/scene-light-editor.tsx
 msgid "同じ人物・同じ構図で、光だけ変えた生成の見本です。押すとその光に合わせます"
 msgstr "Contoh karakter dan komposisi yang sama dengan pencahayaan berbeda. Klik untuk menerapkan pencahayaan tersebut."
@@ -41062,6 +41107,10 @@ msgstr "Contoh karakter dan komposisi yang sama dengan pencahayaan berbeda. Klik
 #: app/routes/($lang).generation_.studio/components/studio-body-map.tsx
 msgid "反対側へコピー"
 msgstr "Salin ke sisi berlawanan"
+
+#: app/routes/($lang).my._index/components/my-home-contents.tsx
+msgid "推しの報酬を記録しています"
+msgstr "Merekam hadiah dukungan"
 
 #: app/components/achievements/achievement-share-dialog.tsx
 msgid "このカードが X や Discord に大きく表示されます"

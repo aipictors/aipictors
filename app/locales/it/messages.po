@@ -8725,6 +8725,10 @@ msgctxt "prompt-keyword"
 msgid "踊り子"
 msgstr "Ballerina"
 
+#: app/routes/($lang).settings.creator-rewards/components/creator-rewards-page.tsx
+msgid "本人確認（Stripe）がどうしても通らない場合は、運営が個別に振り込みます。換金したいときに、お問い合わせからご連絡ください。"
+msgstr "Se la verifica dell'identità (Stripe) non dovesse andare a buon fine, provvederemo noi al versamento manualmente. Quando desideri riscuotere, contattaci tramite l'assistenza."
+
 #: app/routes/($lang).events/components/user-event-editor-page.tsx
 msgid "公開状態"
 msgstr "Visibilità"
@@ -9734,6 +9738,10 @@ msgstr "URL dell'immagine non valido."
 msgid "サムネイル画像を設定してください"
 msgstr "Imposta un'immagine di miniatura"
 
+#: app/routes/($lang).settings.creator-rewards/components/creator-rewards-page.tsx
+msgid "本人確認や口座の登録がうまくいかないときは？"
+msgstr "Cosa fare se la verifica dell'identità o la registrazione del conto non funzionano?"
+
 #: app/routes/($lang).settings.profile/components/avatar-frame-studio.tsx
 msgid "使える枠はまだありません。気になる枠を押すと試着できます"
 msgstr "Nessuna cornice disponibile. Tocca una cornice per provarla"
@@ -9900,6 +9908,10 @@ msgstr "Dettagli del progetto"
 #: app/routes/($lang).settings.profile/components/setting-profile-form.tsx
 msgid "X(旧Twitter)"
 msgstr "X (ex Twitter)"
+
+#: app/routes/($lang).settings.creator-rewards/components/creator-rewards-page.tsx
+msgid "報酬が {minYenText} にたまったら、この画面でご案内します。それより前でも、いつでも登録しておけます。"
+msgstr "Ti avviseremo su questa schermata non appena i tuoi compensi raggiungeranno {minYenText}. Puoi comunque registrarti in qualsiasi momento anche prima di raggiungere tale soglia."
 
 #: app/routes/($lang)._main.new.tags._index/components/new-follow-tags-form.tsx
 #: app/routes/($lang).settings.followed.tags/components/followed-tag-editor.tsx
@@ -11008,6 +11020,7 @@ msgstr "Linee guida"
 #: app/routes/($lang)._main.help._index/components/help-parts.tsx
 #: app/routes/($lang)._main.support.chat/components/support-desk.tsx
 #: app/routes/($lang).generation._index/components/generation-view/generation-mobile-view.tsx
+#: app/routes/($lang).settings.creator-rewards/components/creator-rewards-page.tsx
 msgid "お問い合わせ"
 msgstr "Contatti"
 
@@ -14651,6 +14664,10 @@ msgstr "Controlla i <0>termini di utilizzo</0> per i dettagli."
 #: app/routes/($lang)._main.posts.$post._index/components/work-comment-form.tsx
 msgid "ログインするとコメントできます"
 msgstr "Accedi per commentare"
+
+#: app/routes/($lang).settings.creator-rewards/components/creator-rewards-page.tsx
+msgid "振り込める金額（{minYenText} 以上）がたまりました。受け取るために、下のボタンから口座を登録してください。"
+msgstr "Hai raggiunto l'importo minimo prelevabile ({minYenText}). Per riscuotere, registra il tuo conto bancario utilizzando il pulsante qui sotto."
 
 #: app/routes/($lang).requests.my-plans/route.tsx
 msgid "コイン相当（手数料 10% を引いた分）"
@@ -18878,6 +18895,10 @@ msgstr "Bacio volante"
 msgid "対称（左右同時に曲げる）"
 msgstr "Simmetrico (piega entrambi i lati contemporaneamente)"
 
+#: app/routes/($lang).settings.creator-rewards/components/creator-rewards-page.tsx
+msgid "口座の登録は、報酬が振込の最低額（{minYenText}）に届いてからで大丈夫です。届いたらこの画面とマイページでご案内します。それまでの分もきちんと記録されます。"
+msgstr "Non è necessario registrare il conto bancario finché i compensi non raggiungono la soglia minima di versamento ({minYenText}). Una volta raggiunta, ti avviseremo qui e nella tua pagina personale. Tutto ciò che hai accumulato finora è correttamente registrato."
+
 #: app/routes/($lang)._main.users.$user._index/components/user-action-other.tsx
 msgid "自分の画面だけで相手を見えにくくします。検索結果・タグ経由の作品一覧・コメント欄のスタンプやコメント・スタンプ広場などから非表示にしやすくなります。相手には通知されず、交流制限はしません。"
 msgstr "Nasconde l’utente solo sul tuo schermo. Sarà più facile nascondere le sue opere dai risultati di ricerca, dagli elenchi tramite tag, dagli sticker e dai commenti nell’area commenti e nella piazza sticker. L’altro utente non riceverà notifiche e le interazioni non saranno limitate."
@@ -22761,6 +22782,10 @@ msgstr "15 livelli"
 msgid "が参加"
 msgstr "si è unito"
 
+#: app/routes/($lang).settings.creator-rewards/components/creator-rewards-page.tsx
+msgid "口座の登録"
+msgstr "Registrazione conto"
+
 #: app/routes/($lang)._main.stickers._index/components/sticker-image-controls.tsx
 msgid "歪み（X）"
 msgstr "Inclinazione (X)"
@@ -25552,6 +25577,10 @@ msgstr "Con un piano, puoi generare {imagesPerRequest} immagini alla volta (1 pe
 #: app/routes/($lang).generation._index/components/submission-view/generation-coin-shortage-dialog.tsx
 msgid "今日もっと作りたい日は、コインを足して続けられます。"
 msgstr "Vuoi creare di più oggi? Aggiungi monete e continua."
+
+#: app/routes/($lang).settings.creator-rewards/components/creator-rewards-page.tsx
+msgid "今のうちに登録しておく（任意）"
+msgstr "Registrati ora (facoltativo)"
 
 #: app/routes/($lang).settings.push-notification/components/setting-fcm-form.tsx
 msgid "Push通知をオフにしました。"
@@ -32293,6 +32322,10 @@ msgstr "Usa modalità dispositivo"
 msgid "風景・背景"
 msgstr "Paesaggi / Sfondi"
 
+#: app/routes/($lang).settings.creator-rewards/components/creator-rewards-page.tsx
+msgid "本人確認や口座の登録ができないときは"
+msgstr "Se non riesci a verificare l'identità o a registrare il conto"
+
 #: app/components/mosaic-editor.tsx
 msgid "ブラシ"
 msgstr "Pennello"
@@ -33064,6 +33097,10 @@ msgstr "Festeggia i traguardi nel server"
 msgid "公開をやめた作品や、移動したページかもしれません。検索で探してみましょう！"
 msgstr "Potrebbe essere un'opera rimossa o una pagina spostata. Prova a cercare!"
 
+#: app/routes/($lang).settings.creator-rewards/components/creator-rewards-page.tsx
+msgid "カメラの写真が通らない、登録の画面に進めないなどで、どうしても登録できない場合は、運営が個別に振り込みます。換金したいときに、お問い合わせからご連絡ください。"
+msgstr "Se non riesci a completare la procedura a causa di errori con le foto o problemi di accesso, provvederemo noi al versamento manualmente. Quando desideri riscuotere, contattaci tramite l'assistenza."
+
 #: app/components/gacha/gacha-prize-messages.ts
 msgctxt "gacha-prize"
 msgid "紫水晶の結晶"
@@ -33666,6 +33703,10 @@ msgstr "Vedi {planName}"
 #: app/routes/($lang).generation._index/utils/controlnet-methods.ts
 msgid "細かい輪郭線をそのまま写す"
 msgstr "Traccia i contorni sottili così come sono"
+
+#: app/routes/($lang).settings.creator-rewards/components/creator-rewards-page.tsx
+msgid "口座の登録はいつすればいいですか？"
+msgstr "Quando devo registrare il conto bancario?"
 
 #: app/components/genre-works/genre-works-page.tsx
 msgid "このテイストを作る"
@@ -41056,6 +41097,10 @@ msgstr "Acquista monete"
 msgid "作品への具体的な感想"
 msgstr "Impressioni specifiche sulle opere"
 
+#: app/routes/($lang).my._index/components/my-home-contents.tsx
+msgid "{minYenText} たまったら口座の登録をご案内します。いつでも先に登録しておけます。"
+msgstr "Ti indicheremo come registrare il conto una volta raggiunti {minYenText}. Puoi registrarti in anticipo in qualsiasi momento."
+
 #: app/routes/($lang).generation._index/components/scene-3d/scene-light-editor.tsx
 msgid "同じ人物・同じ構図で、光だけ変えた生成の見本です。押すとその光に合わせます"
 msgstr "Esempi dello stesso personaggio e composizione con illuminazioni diverse. Clicca per applicare l'illuminazione"
@@ -41063,6 +41108,10 @@ msgstr "Esempi dello stesso personaggio e composizione con illuminazioni diverse
 #: app/routes/($lang).generation_.studio/components/studio-body-map.tsx
 msgid "反対側へコピー"
 msgstr "Copia sul lato opposto"
+
+#: app/routes/($lang).my._index/components/my-home-contents.tsx
+msgid "推しの報酬を記録しています"
+msgstr "Stiamo registrando i compensi del supporto"
 
 #: app/components/achievements/achievement-share-dialog.tsx
 msgid "このカードが X や Discord に大きく表示されます"

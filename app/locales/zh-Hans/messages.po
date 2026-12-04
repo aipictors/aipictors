@@ -8724,6 +8724,10 @@ msgctxt "prompt-keyword"
 msgid "踊り子"
 msgstr "舞者"
 
+#: app/routes/($lang).settings.creator-rewards/components/creator-rewards-page.tsx
+msgid "本人確認（Stripe）がどうしても通らない場合は、運営が個別に振り込みます。換金したいときに、お問い合わせからご連絡ください。"
+msgstr "如果身份验证（Stripe）确实无法通过，运营方将通过人工方式为您汇款。若需要提现，请通过联系我们页面与我们取得联系。"
+
 #: app/routes/($lang).events/components/user-event-editor-page.tsx
 msgid "公開状態"
 msgstr "公开状态"
@@ -9733,6 +9737,10 @@ msgstr "图片 URL 无效。"
 msgid "サムネイル画像を設定してください"
 msgstr "请设置缩略图"
 
+#: app/routes/($lang).settings.creator-rewards/components/creator-rewards-page.tsx
+msgid "本人確認や口座の登録がうまくいかないときは？"
+msgstr "身份验证或账户注册失败时怎么办？"
+
 #: app/routes/($lang).settings.profile/components/avatar-frame-studio.tsx
 msgid "使える枠はまだありません。気になる枠を押すと試着できます"
 msgstr "暂无可用头像框。点击感兴趣的头像框即可试穿"
@@ -9899,6 +9907,10 @@ msgstr "活动内容"
 #: app/routes/($lang).settings.profile/components/setting-profile-form.tsx
 msgid "X(旧Twitter)"
 msgstr "X（原 Twitter）"
+
+#: app/routes/($lang).settings.creator-rewards/components/creator-rewards-page.tsx
+msgid "報酬が {minYenText} にたまったら、この画面でご案内します。それより前でも、いつでも登録しておけます。"
+msgstr "当您的奖励累计达到 {minYenText} 时，我们会在此页面引导您。在此之前，您也可以随时进行注册。"
 
 #: app/routes/($lang)._main.new.tags._index/components/new-follow-tags-form.tsx
 #: app/routes/($lang).settings.followed.tags/components/followed-tag-editor.tsx
@@ -11007,6 +11019,7 @@ msgstr "准则"
 #: app/routes/($lang)._main.help._index/components/help-parts.tsx
 #: app/routes/($lang)._main.support.chat/components/support-desk.tsx
 #: app/routes/($lang).generation._index/components/generation-view/generation-mobile-view.tsx
+#: app/routes/($lang).settings.creator-rewards/components/creator-rewards-page.tsx
 msgid "お問い合わせ"
 msgstr "联系我们"
 
@@ -14650,6 +14663,10 @@ msgstr "详情请查看<0>使用条款</0>。"
 #: app/routes/($lang)._main.posts.$post._index/components/work-comment-form.tsx
 msgid "ログインするとコメントできます"
 msgstr "登录后即可发表评论"
+
+#: app/routes/($lang).settings.creator-rewards/components/creator-rewards-page.tsx
+msgid "振り込める金額（{minYenText} 以上）がたまりました。受け取るために、下のボタンから口座を登録してください。"
+msgstr "您的奖励已达到可汇款金额（{minYenText} 以上）。为了接收款项，请点击下方按钮注册您的银行账户。"
 
 #: app/routes/($lang).requests.my-plans/route.tsx
 msgid "コイン相当（手数料 10% を引いた分）"
@@ -18876,6 +18893,10 @@ msgstr "飞吻"
 msgid "対称（左右同時に曲げる）"
 msgstr "对称（同时弯曲左右两侧）"
 
+#: app/routes/($lang).settings.creator-rewards/components/creator-rewards-page.tsx
+msgid "口座の登録は、報酬が振込の最低額（{minYenText}）に届いてからで大丈夫です。届いたらこの画面とマイページでご案内します。それまでの分もきちんと記録されます。"
+msgstr "奖励金额达到最低汇款额（{minYenText}）后再注册账户即可。届时，我们会在本页面及个人主页通知您。在此之前的收益也会被妥善记录。"
+
 #: app/routes/($lang)._main.users.$user._index/components/user-action-other.tsx
 msgid "自分の画面だけで相手を見えにくくします。検索結果・タグ経由の作品一覧・コメント欄のスタンプやコメント・スタンプ広場などから非表示にしやすくなります。相手には通知されず、交流制限はしません。"
 msgstr "仅在你的界面中减少该用户的显示。在搜索结果、通过标签查看的作品列表、评论区的贴纸和评论、贴纸广场等地方将更容易隐藏该用户的内容。对方不会收到通知，也不会受到交流限制。"
@@ -22759,6 +22780,10 @@ msgstr "全 15 关"
 msgid "が参加"
 msgstr "已加入"
 
+#: app/routes/($lang).settings.creator-rewards/components/creator-rewards-page.tsx
+msgid "口座の登録"
+msgstr "注册账户"
+
 #: app/routes/($lang)._main.stickers._index/components/sticker-image-controls.tsx
 msgid "歪み（X）"
 msgstr "倾斜（X）"
@@ -25550,6 +25575,10 @@ msgstr "加入方案后，每次生成可出图{imagesPerRequest}张（免费为
 #: app/routes/($lang).generation._index/components/submission-view/generation-coin-shortage-dialog.tsx
 msgid "今日もっと作りたい日は、コインを足して続けられます。"
 msgstr "如果今天想创作更多，可以补充金币继续生成。"
+
+#: app/routes/($lang).settings.creator-rewards/components/creator-rewards-page.tsx
+msgid "今のうちに登録しておく（任意）"
+msgstr "提前注册（可选）"
 
 #: app/routes/($lang).settings.push-notification/components/setting-fcm-form.tsx
 msgid "Push通知をオフにしました。"
@@ -32291,6 +32320,10 @@ msgstr "跟随设备"
 msgid "風景・背景"
 msgstr "风景、背景"
 
+#: app/routes/($lang).settings.creator-rewards/components/creator-rewards-page.tsx
+msgid "本人確認や口座の登録ができないときは"
+msgstr "如果无法进行身份验证或账户注册"
+
 #: app/components/mosaic-editor.tsx
 msgid "ブラシ"
 msgstr "画笔"
@@ -33062,6 +33095,10 @@ msgstr "在服务器中庆祝达成"
 msgid "公開をやめた作品や、移動したページかもしれません。検索で探してみましょう！"
 msgstr "可能是已停止公开的作品或已移动的页面。试着搜索一下吧！"
 
+#: app/routes/($lang).settings.creator-rewards/components/creator-rewards-page.tsx
+msgid "カメラの写真が通らない、登録の画面に進めないなどで、どうしても登録できない場合は、運営が個別に振り込みます。換金したいときに、お問い合わせからご連絡ください。"
+msgstr "如果因相机拍照无法通过、无法进入注册页面等原因导致确实无法注册，运营方将通过人工方式为您汇款。若需要提现，请通过联系我们页面与我们取得联系。"
+
 #: app/components/gacha/gacha-prize-messages.ts
 msgctxt "gacha-prize"
 msgid "紫水晶の結晶"
@@ -33664,6 +33701,10 @@ msgstr "查看 {planName}"
 #: app/routes/($lang).generation._index/utils/controlnet-methods.ts
 msgid "細かい輪郭線をそのまま写す"
 msgstr "原样复制细腻轮廓线"
+
+#: app/routes/($lang).settings.creator-rewards/components/creator-rewards-page.tsx
+msgid "口座の登録はいつすればいいですか？"
+msgstr "什么时候应该注册账户？"
 
 #: app/components/genre-works/genre-works-page.tsx
 msgid "このテイストを作る"
@@ -41054,6 +41095,10 @@ msgstr "购买金币"
 msgid "作品への具体的な感想"
 msgstr "对作品的具体感想"
 
+#: app/routes/($lang).my._index/components/my-home-contents.tsx
+msgid "{minYenText} たまったら口座の登録をご案内します。いつでも先に登録しておけます。"
+msgstr "当金额达到 {minYenText} 时，我们将引导您进行账户注册。您也可以随时提前注册。"
+
 #: app/routes/($lang).generation._index/components/scene-3d/scene-light-editor.tsx
 msgid "同じ人物・同じ構図で、光だけ変えた生成の見本です。押すとその光に合わせます"
 msgstr "这是在相同人物和构图下，仅改变照明的生成示例。点击即可应用该照明"
@@ -41061,6 +41106,10 @@ msgstr "这是在相同人物和构图下，仅改变照明的生成示例。点
 #: app/routes/($lang).generation_.studio/components/studio-body-map.tsx
 msgid "反対側へコピー"
 msgstr "复制到另一侧"
+
+#: app/routes/($lang).my._index/components/my-home-contents.tsx
+msgid "推しの報酬を記録しています"
+msgstr "正在记录您的应援奖励"
 
 #: app/components/achievements/achievement-share-dialog.tsx
 msgid "このカードが X や Discord に大きく表示されます"

@@ -104,6 +104,20 @@ export type CreatorRewardSummary = {
   payouts: CreatorRewardPayout[]
 }
 
+/**
+ * 口座（Stripe）の登録をお願いする段階か。まだ振り込まれていない報酬が振込の最低額に届いたとき。
+ * それまでは登録は任意（いつでも登録できる）にして、本人確認を先に求めない
+ */
+export const isPayoutAccountRequired = (
+  summary: Pick<CreatorRewardSummary, "joined" | "profile" | "balances"> & {
+    config: Pick<CreatorRewardSummary["config"], "minYen">
+  },
+) => {
+  if (!summary.joined || summary.profile?.payoutReady) return false
+  const b = summary.balances
+  return b.holdingYen + b.availableYen + b.inPayoutYen >= summary.config.minYen
+}
+
 /** 締めの日の表示（「10 日・25 日」） */
 export const formatCloseDays = (config: CreatorRewardSummary["config"]) =>
   (config.closeDays?.length ? config.closeDays : [config.closeDay]).join(

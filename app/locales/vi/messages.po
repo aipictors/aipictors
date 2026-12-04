@@ -8725,6 +8725,10 @@ msgctxt "prompt-keyword"
 msgid "踊り子"
 msgstr "Vũ công"
 
+#: app/routes/($lang).settings.creator-rewards/components/creator-rewards-page.tsx
+msgid "本人確認（Stripe）がどうしても通らない場合は、運営が個別に振り込みます。換金したいときに、お問い合わせからご連絡ください。"
+msgstr "Nếu bạn không thể hoàn tất xác minh danh tính (Stripe), ban quản trị sẽ hỗ trợ chuyển khoản riêng. Vui lòng liên hệ với chúng tôi qua trang liên hệ khi bạn muốn thực hiện đổi tiền."
+
 #: app/routes/($lang).events/components/user-event-editor-page.tsx
 msgid "公開状態"
 msgstr "Trạng thái hiển thị"
@@ -9734,6 +9738,10 @@ msgstr "URL hình ảnh không hợp lệ."
 msgid "サムネイル画像を設定してください"
 msgstr "Vui lòng thiết lập hình thu nhỏ"
 
+#: app/routes/($lang).settings.creator-rewards/components/creator-rewards-page.tsx
+msgid "本人確認や口座の登録がうまくいかないときは？"
+msgstr "Làm sao nếu xác minh danh tính hoặc đăng ký tài khoản ngân hàng không thành công?"
+
 #: app/routes/($lang).settings.profile/components/avatar-frame-studio.tsx
 msgid "使える枠はまだありません。気になる枠を押すと試着できます"
 msgstr "Chưa có khung nào để dùng. Nhấn vào khung bạn thích để dùng thử"
@@ -9900,6 +9908,10 @@ msgstr "Nội dung dự án"
 #: app/routes/($lang).settings.profile/components/setting-profile-form.tsx
 msgid "X(旧Twitter)"
 msgstr "X (trước đây là Twitter)"
+
+#: app/routes/($lang).settings.creator-rewards/components/creator-rewards-page.tsx
+msgid "報酬が {minYenText} にたまったら、この画面でご案内します。それより前でも、いつでも登録しておけます。"
+msgstr "Khi phần thưởng đạt đến {minYenText}, chúng tôi sẽ thông báo cho bạn trên màn hình này. Bạn cũng có thể đăng ký trước bất cứ lúc nào."
 
 #: app/routes/($lang)._main.new.tags._index/components/new-follow-tags-form.tsx
 #: app/routes/($lang).settings.followed.tags/components/followed-tag-editor.tsx
@@ -11008,6 +11020,7 @@ msgstr "Nguyên tắc cộng đồng"
 #: app/routes/($lang)._main.help._index/components/help-parts.tsx
 #: app/routes/($lang)._main.support.chat/components/support-desk.tsx
 #: app/routes/($lang).generation._index/components/generation-view/generation-mobile-view.tsx
+#: app/routes/($lang).settings.creator-rewards/components/creator-rewards-page.tsx
 msgid "お問い合わせ"
 msgstr "Liên hệ"
 
@@ -14651,6 +14664,10 @@ msgstr "Vui lòng xem <0>điều khoản sử dụng</0> để biết chi tiết
 #: app/routes/($lang)._main.posts.$post._index/components/work-comment-form.tsx
 msgid "ログインするとコメントできます"
 msgstr "Đăng nhập để bình luận"
+
+#: app/routes/($lang).settings.creator-rewards/components/creator-rewards-page.tsx
+msgid "振り込める金額（{minYenText} 以上）がたまりました。受け取るために、下のボタンから口座を登録してください。"
+msgstr "Bạn đã đạt đủ số dư để rút tiền (từ {minYenText} trở lên). Vui lòng nhấn vào nút bên dưới để đăng ký tài khoản ngân hàng và nhận thanh toán."
 
 #: app/routes/($lang).requests.my-plans/route.tsx
 msgid "コイン相当（手数料 10% を引いた分）"
@@ -18878,6 +18895,10 @@ msgstr "Gửi nụ hôn gió"
 msgid "対称（左右同時に曲げる）"
 msgstr "Đối xứng (uốn cong cả hai bên cùng lúc)"
 
+#: app/routes/($lang).settings.creator-rewards/components/creator-rewards-page.tsx
+msgid "口座の登録は、報酬が振込の最低額（{minYenText}）に届いてからで大丈夫です。届いたらこの画面とマイページでご案内します。それまでの分もきちんと記録されます。"
+msgstr "Bạn có thể đăng ký tài khoản ngân hàng sau khi phần thưởng đạt mức tối thiểu ({minYenText}). Khi đạt đến mức này, chúng tôi sẽ thông báo cho bạn tại đây và trên trang cá nhân. Mọi phần thưởng tích lũy trước đó đều được ghi lại đầy đủ."
+
 #: app/routes/($lang)._main.users.$user._index/components/user-action-other.tsx
 msgid "自分の画面だけで相手を見えにくくします。検索結果・タグ経由の作品一覧・コメント欄のスタンプやコメント・スタンプ広場などから非表示にしやすくなります。相手には通知されず、交流制限はしません。"
 msgstr "Chỉ ẩn người này trên màn hình của bạn. Các tác phẩm, sticker và bình luận của họ sẽ dễ bị ẩn khỏi kết quả tìm kiếm, danh sách tác phẩm theo thẻ, khu vực bình luận và quảng trường sticker. Người đó sẽ không nhận được thông báo và không bị hạn chế tương tác."
@@ -22760,6 +22781,10 @@ msgstr "Tổng cộng 15 màn"
 msgid "が参加"
 msgstr "đã tham gia"
 
+#: app/routes/($lang).settings.creator-rewards/components/creator-rewards-page.tsx
+msgid "口座の登録"
+msgstr "Đăng ký tài khoản"
+
 #: app/routes/($lang)._main.stickers._index/components/sticker-image-controls.tsx
 msgid "歪み（X）"
 msgstr "Độ xiên (X)"
@@ -25551,6 +25576,10 @@ msgstr "Khi tham gia gói, mỗi lần tạo được {imagesPerRequest} ảnh (
 #: app/routes/($lang).generation._index/components/submission-view/generation-coin-shortage-dialog.tsx
 msgid "今日もっと作りたい日は、コインを足して続けられます。"
 msgstr "Nếu muốn tạo thêm hôm nay, bạn có thể nạp thêm xu để tiếp tục."
+
+#: app/routes/($lang).settings.creator-rewards/components/creator-rewards-page.tsx
+msgid "今のうちに登録しておく（任意）"
+msgstr "Đăng ký ngay bây giờ (tùy chọn)"
 
 #: app/routes/($lang).settings.push-notification/components/setting-fcm-form.tsx
 msgid "Push通知をオフにしました。"
@@ -32292,6 +32321,10 @@ msgstr "Sử dụng chế độ thiết bị"
 msgid "風景・背景"
 msgstr "Phong cảnh / Ảnh nền"
 
+#: app/routes/($lang).settings.creator-rewards/components/creator-rewards-page.tsx
+msgid "本人確認や口座の登録ができないときは"
+msgstr "Nếu bạn không thể xác minh danh tính hoặc đăng ký tài khoản"
+
 #: app/components/mosaic-editor.tsx
 msgid "ブラシ"
 msgstr "Cọ"
@@ -33063,6 +33096,10 @@ msgstr "Ăn mừng mở khóa trên server"
 msgid "公開をやめた作品や、移動したページかもしれません。検索で探してみましょう！"
 msgstr "Có thể là tác phẩm đã bị gỡ hoặc trang đã chuyển đi. Hãy thử tìm kiếm!"
 
+#: app/routes/($lang).settings.creator-rewards/components/creator-rewards-page.tsx
+msgid "カメラの写真が通らない、登録の画面に進めないなどで、どうしても登録できない場合は、運営が個別に振り込みます。換金したいときに、お問い合わせからご連絡ください。"
+msgstr "Nếu bạn gặp khó khăn khi đăng ký như không tải được ảnh chụp hoặc không truy cập được màn hình đăng ký, ban quản trị sẽ hỗ trợ chuyển khoản riêng. Vui lòng liên hệ với chúng tôi qua trang liên hệ khi bạn muốn đổi tiền."
+
 #: app/components/gacha/gacha-prize-messages.ts
 msgctxt "gacha-prize"
 msgid "紫水晶の結晶"
@@ -33665,6 +33702,10 @@ msgstr "Xem {planName}"
 #: app/routes/($lang).generation._index/utils/controlnet-methods.ts
 msgid "細かい輪郭線をそのまま写す"
 msgstr "Giữ nguyên các đường viền chi tiết"
+
+#: app/routes/($lang).settings.creator-rewards/components/creator-rewards-page.tsx
+msgid "口座の登録はいつすればいいですか？"
+msgstr "Khi nào tôi nên đăng ký tài khoản ngân hàng?"
 
 #: app/components/genre-works/genre-works-page.tsx
 msgid "このテイストを作る"
@@ -41055,6 +41096,10 @@ msgstr "Mua xu"
 msgid "作品への具体的な感想"
 msgstr "Cảm nhận cụ thể về tác phẩm"
 
+#: app/routes/($lang).my._index/components/my-home-contents.tsx
+msgid "{minYenText} たまったら口座の登録をご案内します。いつでも先に登録しておけます。"
+msgstr "Khi tích lũy được {minYenText}, chúng tôi sẽ hướng dẫn bạn đăng ký tài khoản. Bạn có thể đăng ký trước bất cứ lúc nào."
+
 #: app/routes/($lang).generation._index/components/scene-3d/scene-light-editor.tsx
 msgid "同じ人物・同じ構図で、光だけ変えた生成の見本です。押すとその光に合わせます"
 msgstr "Đây là mẫu tạo ảnh với cùng một nhân vật và bố cục nhưng thay đổi ánh sáng. Nhấn vào để áp dụng ánh sáng đó"
@@ -41062,6 +41107,10 @@ msgstr "Đây là mẫu tạo ảnh với cùng một nhân vật và bố cục
 #: app/routes/($lang).generation_.studio/components/studio-body-map.tsx
 msgid "反対側へコピー"
 msgstr "Sao chép sang bên đối diện"
+
+#: app/routes/($lang).my._index/components/my-home-contents.tsx
+msgid "推しの報酬を記録しています"
+msgstr "Đang ghi lại phần thưởng từ người ủng hộ"
 
 #: app/components/achievements/achievement-share-dialog.tsx
 msgid "このカードが X や Discord に大きく表示されます"
