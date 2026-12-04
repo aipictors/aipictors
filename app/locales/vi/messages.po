@@ -2165,6 +2165,10 @@ msgstr "Sepia"
 msgid "プランを比べる（年払いあり）"
 msgstr "So sánh các gói (có thanh toán năm)"
 
+#: app/routes/($lang)._main.models.u.$id/components/user-model-detail.tsx
+msgid "生成した画像の販売は、作者が認めています"
+msgstr "Tác giả cho phép bán hình ảnh được tạo"
+
 #: app/components/genre-works/genre-works-config.ts
 msgid "写真のようなAIフォトや3D調の作品を集めました。ポートレートやグラビア風、料理、夜景まで、光と空気感を楽しめる一枚を探せます。"
 msgstr "Bộ sưu tập ảnh AI chân thực và tác phẩm 3D. Bạn có thể tìm thấy các bức ảnh chụp chân dung, phong cách gravure, ẩm thực, hay cảnh đêm với ánh sáng và bầu không khí tuyệt vời."
@@ -3153,6 +3157,10 @@ msgstr "Có thông báo từ ban quản trị"
 msgid "例: ふんわり水彩 LoRA"
 msgstr "VD: LoRA màu nước nhẹ nhàng"
 
+#: app/routes/($lang)._main.models.u.$id/components/user-model-detail.tsx
+msgid "これは作者の希望をまとめた参考情報で、Aipictors が法的な判断をするものではありません"
+msgstr "Đây là thông tin tham khảo tóm tắt nguyện vọng của tác giả và không phải là phán quyết pháp lý của Aipictors"
+
 #: app/routes/($lang)._main.help._index/components/help-quick-facts.tsx
 msgid "画像から生成・Nano Banana"
 msgstr "Tạo từ hình ảnh, Nano Banana"
@@ -3597,6 +3605,10 @@ msgstr "• Bạn sẽ được hoàn lại toàn bộ xu nếu đơn đặt hà
 #: app/routes/($lang)._main.users.$user._index/components/user-login-edit-dialog.tsx
 msgid "@ のうしろの ID です。変えるとプロフィールの URL も変わり、前の URL は開けなくなります。"
 msgstr "Là ID phía sau dấu @. Khi thay đổi, URL hồ sơ của bạn cũng sẽ thay đổi và URL cũ sẽ không hoạt động nữa."
+
+#: app/components/user-models/user-model-credit-notice.tsx
+msgid "生成情報を公開すると、作品ページに使ったモデル名・作者名・リンクが自動で表示されます。公開しないときは、キャプションにモデル名と作者名を書いてください"
+msgstr "Khi công khai thông tin tạo ảnh, tên mô hình, tên tác giả và liên kết được sử dụng sẽ tự động hiển thị trên trang tác phẩm. Nếu không muốn công khai, vui lòng viết tên mô hình và tên tác giả vào chú thích"
 
 #: app/lib/moderation/moderation-report-guide.ts
 msgid "著作権を侵害しているおそれがあります"
@@ -4894,6 +4906,10 @@ msgstr "LoRA chính thức. Khi chọn sẽ được thêm vào LoRA (có thể 
 msgid "バンザイ"
 msgstr "Giơ hai tay"
 
+#: app/routes/($lang)._main.models.u.$id/components/user-model-detail.tsx
+msgid "モデルのライセンス（FAIPL や CreativeML Open RAIL++-M など）と、作者が Civitai で設定した条件は別のことがあります。生成した画像をどう扱うかは、どちらも元のページで確認してください。迷ったときは、厳しいほうに合わせると安心です"
+msgstr "Giấy phép mô hình (như FAIPL, CreativeML Open RAIL++-M, v.v.) và các điều kiện tác giả thiết lập trên Civitai có thể khác nhau. Vui lòng kiểm tra trang gốc về cách xử lý hình ảnh được tạo. Khi phân vân, hãy tuân thủ hướng dẫn nghiêm ngặt hơn để đảm bảo an toàn"
+
 #: app/routes/($lang)._main._index/components/home-ranking-tab-content.tsx
 #: app/routes/($lang)._main.rankings._index/components/ranking-header.tsx
 msgid "マンスリー"
@@ -5868,6 +5884,10 @@ msgstr "Không thể chia sẻ"
 msgctxt "prompt-keyword"
 msgid "大人な女性"
 msgstr "Người phụ nữ trưởng thành"
+
+#: app/routes/($lang)._main.posts.$post._index/components/work-article-user-model-badges.tsx
+msgid "（作者がモデル名と作者名の記載を求めています）"
+msgstr "(Tác giả yêu cầu ghi tên mô hình và tên tác giả)"
 
 #: app/routes/($lang).requests.manage/route.tsx
 msgid "受けた依頼"
@@ -8648,8 +8668,8 @@ msgid "・二次創作を否定しません。投稿を一律に禁止するこ�
 msgstr "- Chúng tôi không từ chối các tác phẩm phái sinh và không cấm đăng chúng trên toàn hệ thống."
 
 #: app/routes/($lang)._main.models.u.$id/components/user-model-detail.tsx
-msgid "作者のライセンス"
-msgstr "Giấy phép của tác giả"
+#~ msgid "作者のライセンス"
+#~ msgstr "Giấy phép của tác giả"
 
 #: app/routes/($lang)._main.posts.$post._index/components/comment-report-dialog.tsx
 msgid "禁止コンテンツへの誘導"
@@ -14761,6 +14781,10 @@ msgctxt "server-error"
 msgid "タグが最大個数に達しています"
 msgstr "Đã đạt số lượng thẻ tối đa."
 
+#: app/routes/($lang)._main.models.u.$id/components/user-model-detail.tsx
+msgid "作品を公開するときは、モデル名と作者名の記載を作者が求めています"
+msgstr "Tác giả yêu cầu bạn ghi tên mô hình và tên tác giả khi chia sẻ tác phẩm"
+
 #: app/routes/($lang)._main.plus._index/components/trial-status-banner.tsx
 #: app/routes/($lang)._main.plus.success/route.tsx
 msgid "無料の期間"
@@ -15242,6 +15266,10 @@ msgstr "Mỗi ngày sẽ có chủ đề mới vào 0:00 (JST). Hãy đăng tác
 msgid "Aipictorsの生成機で使われたモデル"
 msgstr "Mô hình được dùng trong công cụ tạo ảnh Aipictors"
 
+#: app/routes/($lang)._main.models.u.$id/components/user-model-detail.tsx
+msgid "生成した画像の販売は、作者が認めていません"
+msgstr "Tác giả không cho phép bán hình ảnh được tạo"
+
 #: app/routes/($lang).generation_.studio/utils/studio-catalog.ts
 msgid "スタンドライト"
 msgstr "Đèn đứng"
@@ -15280,6 +15308,10 @@ msgstr "Không khung"
 #: app/components/pictor-run/pictor-run-chat.tsx
 msgid "背景を変える: {0}"
 msgstr "Đổi nền: {0}"
+
+#: app/routes/($lang)._main.models.u.$id/components/user-model-detail.tsx
+msgid "説明欄には商用利用が可能と書かれていますが、Civitai の設定では生成した画像の販売が認められていません。"
+msgstr "Phần mô tả ghi rằng có thể sử dụng thương mại, nhưng cài đặt trên Civitai lại không cho phép bán hình ảnh được tạo."
 
 #: app/routes/($lang).generation._index/components/generation-perk-from-url.tsx
 msgid "2048×2048 より大きいサイズも選べます。「比率」の指定から変えられます。"
@@ -15923,6 +15955,10 @@ msgstr "Tìm kiếm không bao gồm \"{word}\""
 msgid "Flux・Gemini などのコインが重い"
 msgstr "Tốn quá nhiều xu cho các mô hình như Flux, Gemini"
 
+#: app/routes/($lang)._main.models.u.$id/components/user-model-detail.tsx
+msgid "作品を公開するとき、作者名の記載は求められていません"
+msgstr "Không yêu cầu ghi tên tác giả khi chia sẻ tác phẩm"
+
 #: app/routes/($lang).events.aipictors-4th-anniversary/route.tsx
 msgid "4周年おめでとう！"
 msgstr "Chúc mừng kỷ niệm 4 năm!"
@@ -16029,8 +16065,8 @@ msgid "報告内容"
 msgstr "Nội dung báo cáo"
 
 #: app/routes/($lang)._main.models.u.$id/components/user-model-detail.tsx
-msgid "生成した画像の販売"
-msgstr "Bán hình ảnh đã tạo"
+#~ msgid "生成した画像の販売"
+#~ msgstr "Bán hình ảnh đã tạo"
 
 #: app/components/gacha/gacha-prize-messages.ts
 msgctxt "gacha-prize"
@@ -18179,8 +18215,8 @@ msgid "このメッセージの送信を取り消しますか？相手の画面�
 msgstr "Thu hồi tin nhắn này? Tin nhắn cũng sẽ biến mất trên màn hình của người kia"
 
 #: app/routes/($lang)._main.models.u.$id/components/user-model-detail.tsx
-msgid "作者名の表記なしで使う"
-msgstr "Dùng không cần ghi tên tác giả"
+#~ msgid "作者名の表記なしで使う"
+#~ msgstr "Dùng không cần ghi tên tác giả"
 
 #: app/lib/open-requests-api.ts
 msgctxt "Canceled by admin"
@@ -18505,8 +18541,8 @@ msgid "みんなの投稿した作品を検索して、参考にしながら生�
 msgstr "Bạn có thể tìm kiếm các tác phẩm mọi người đã đăng và dùng làm tài liệu tham khảo khi tạo ảnh! Nếu bạn tạo ra được tác phẩm ưng ý, hãy thử tự đăng lên nhé♪"
 
 #: app/routes/($lang)._main.models.u.$id/components/user-model-detail.tsx
-msgid "詳しい条件は元のモデルのページで確認してください"
-msgstr "Vui lòng xem trang mô hình gốc để biết chi tiết điều kiện."
+#~ msgid "詳しい条件は元のモデルのページで確認してください"
+#~ msgstr "Vui lòng xem trang mô hình gốc để biết chi tiết điều kiện."
 
 #: app/routes/($lang).generation_.studio/components/studio-doll-panel.tsx
 msgid "右の足指"
@@ -19459,6 +19495,11 @@ msgstr "Tìm kiếm cài đặt"
 #: app/routes/($lang).events.ai-idol-project/route.tsx
 msgid "アイプロのそれぞれのAIアイドルのプロンプトを公開して生成機能で生成できるような投稿企画を開催いたします。"
 msgstr "Chúng tôi đang tổ chức sự kiện phát hành prompt của từng idol AI từ AiPro để bạn có thể tạo nội dung bằng tính năng tạo ảnh."
+
+#. placeholder {0}: model.sourceCreator
+#: app/routes/($lang)._main.posts.$post._index/components/work-article-user-model-badges.tsx
+msgid "（作者: {0}）"
+msgstr "(Tác giả: {0})"
 
 #: app/routes/($lang).generation._index/components/config-view/generation-config-noise.tsx
 msgid "ノイズの種類を変える"
@@ -21917,6 +21958,10 @@ msgstr "Không thể thêm sticker mặc định vào My Stickers."
 msgid "クレジットカードは不要です。プランは月 480 円（{price}）から、最初の月は半額です。"
 msgstr "Không cần thẻ tín dụng. Gói chỉ từ ¥480/tháng ({price}), giảm nửa giá cho tháng đầu tiên."
 
+#: app/routes/($lang)._main.models.u.$id/components/user-model-detail.tsx
+msgid "マージなどの派生モデルは、作者が認めています"
+msgstr "Tác giả cho phép các mô hình phái sinh như trộn mô hình (merge)"
+
 #: app/routes/($lang)._main.plus._index/components/pass-plan-description.tsx
 #: app/routes/($lang).generation_.studio/components/studio-layer-detail.tsx
 #: app/routes/($lang).generation_.studio/components/studio-preview-strip.tsx
@@ -22073,8 +22118,8 @@ msgid "{0} の作品"
 msgstr "Tác phẩm của {0}"
 
 #: app/routes/($lang)._main.models.u.$id/components/user-model-detail.tsx
-msgid "{licenseLabel}: 不可"
-msgstr "{licenseLabel}: Không cho phép"
+#~ msgid "{licenseLabel}: 不可"
+#~ msgstr "{licenseLabel}: Không cho phép"
 
 #: app/routes/($lang).events.$event._index/route.tsx
 msgctxt "AI art event"
@@ -22275,8 +22320,8 @@ msgid "テスト通知を送る"
 msgstr "Gửi thông báo thử nghiệm"
 
 #: app/routes/($lang)._main.models.u.$id/components/user-model-detail.tsx
-msgid "マージなどの派生モデル"
-msgstr "Mô hình phái sinh như mô hình gộp"
+#~ msgid "マージなどの派生モデル"
+#~ msgstr "Mô hình phái sinh như mô hình gộp"
 
 #: app/lib/requests-api.ts
 msgid "運営がキャンセル"
@@ -25250,6 +25295,10 @@ msgstr "Ví dụ về cách hiển thị thực tế"
 #: app/routes/($lang).events.user-events._index/route.tsx
 msgid "企画を探す・並べ替え"
 msgstr "Tìm và sắp xếp sự kiện"
+
+#: app/components/user-models/user-model-credit-notice.tsx
+msgid "作品ページには使ったモデル名・作者名・リンクが自動で表示されます"
+msgstr "Tên mô hình, tên tác giả và liên kết được sử dụng sẽ tự động hiển thị trên trang tác phẩm"
 
 #: app/routes/($lang).requests.open._index/route.tsx
 msgid "描いてほしい絵を"
@@ -29689,6 +29738,7 @@ msgstr "Không rõ / Tổng thể"
 #: app/routes/($lang)._main.models.$model/components/ai-model-detail-section.tsx
 #: app/routes/($lang)._main.models.lora.$name/components/official-lora-article.tsx
 #: app/routes/($lang)._main.models.u.$id/components/user-model-detail.tsx
+#: app/routes/($lang)._main.posts.$post._index/components/work-article-user-model-badges.tsx
 msgid "作者"
 msgstr "Nhà sáng tạo"
 
@@ -34378,6 +34428,10 @@ msgstr "Vui lòng chọn hình ảnh có kích thước dưới {maxSizeLabel}"
 msgid "{0}のコレクション"
 msgstr "Bộ sưu tập của {0}"
 
+#: app/routes/($lang)._main.models.u.$id/components/user-model-detail.tsx
+msgid "説明欄には商用・営利の禁止が書かれていますが、Civitai の設定では生成した画像の販売が認められています。"
+msgstr "Phần mô tả ghi rằng cấm sử dụng thương mại/lợi nhuận, nhưng cài đặt trên Civitai lại cho phép bán hình ảnh được tạo."
+
 #: app/routes/($lang).generation._index/components/config-view/generation-config-i2i.tsx
 msgid "画像の影響度"
 msgstr "Độ mạnh hình ảnh"
@@ -35301,6 +35355,10 @@ msgstr "Đề xuất: làm mờ {0} hình ảnh"
 #: app/components/legal-page-nav.tsx
 msgid " を見てください。"
 msgstr " Vui lòng xem."
+
+#: app/components/user-models/user-model-credit-notice.tsx
+msgid "このモデルは作者名の記載を求めています"
+msgstr "Mô hình này yêu cầu ghi tên tác giả"
 
 #: app/components/creator-reward-badge.tsx
 msgid "あなたへの推しのうち購入したプレミアムコインの分は、クリエイター報酬に参加すると銀行振込の報酬になります（R18・R18G の作品を公開していない人）。"
@@ -37819,6 +37877,10 @@ msgstr "Tiết kiệm ¥{0}"
 msgid "モデルを追加"
 msgstr "Thêm mô hình"
 
+#: app/routes/($lang)._main.models.u.$id/components/user-model-detail.tsx
+msgid "マージなどの派生モデルは、作者が認めていません"
+msgstr "Tác giả không cho phép các mô hình phái sinh như trộn mô hình (merge)"
+
 #: app/lib/server-error-messages.ts
 msgctxt "server-error"
 msgid "ユーザのブロックに失敗しました。"
@@ -38086,6 +38148,11 @@ msgstr "Cảnh quá lớn (vui lòng giảm bớt các nét vẽ)"
 msgctxt "prompt-keyword"
 msgid "【東方】霧雨魔理沙"
 msgstr "[Touhou] Kirisame Marisa"
+
+#. placeholder {0}: sourceSiteName(model.sourceUrl ?? "https://civitai.com")
+#: app/routes/($lang)._main.models.u.$id/components/user-model-detail.tsx
+msgid "{0} で作者が設定した利用条件（参考）"
+msgstr "Điều kiện sử dụng do tác giả thiết lập trên {0} (Tham khảo)"
 
 #: app/routes/($lang).requests.$request/route.tsx
 msgid "リクエストを送りました"
@@ -38856,8 +38923,8 @@ msgid "ユーザのミュートの解除に失敗しました。"
 msgstr "Bỏ tắt tiếng người dùng thất bại."
 
 #: app/routes/($lang)._main.models.u.$id/components/user-model-detail.tsx
-msgid "{licenseLabel}: 可"
-msgstr "{licenseLabel}: Cho phép"
+#~ msgid "{licenseLabel}: 可"
+#~ msgstr "{licenseLabel}: Cho phép"
 
 #. placeholder {0}: support.premiumCoinAmount.toLocaleString()
 #: app/components/support-super-chat.tsx
@@ -39055,6 +39122,10 @@ msgstr "Tuần này"
 #: app/routes/($lang)._main.users.$user._index/components/user-pickup-edit-dialog.tsx
 msgid "ピックアップは {PICKUP_LIMIT} つまでです。先にどれかを外してください"
 msgstr "Tối đa {PICKUP_LIMIT} mục nổi bật. Vui lòng gỡ bỏ một mục trước."
+
+#: app/routes/($lang)._main.models.u.$id/components/user-model-detail.tsx
+msgid "説明欄と利用条件が食い違っています。元ページの条件を確認してください"
+msgstr "Phần mô tả và điều kiện sử dụng không khớp nhau. Vui lòng kiểm tra điều kiện trên trang gốc"
 
 #: app/routes/($lang)._main.plus._index/components/plus-form.tsx
 msgid "お支払い方法の変更画面を開けませんでした。"
@@ -45159,6 +45230,11 @@ msgstr "Chạm vào hình ảnh để chọn"
 msgctxt "View"
 msgid "見る"
 msgstr "Xem"
+
+#. placeholder {0}: sourceSiteName(model.sourceUrl)
+#: app/routes/($lang)._main.models.u.$id/components/user-model-detail.tsx
+msgid "{0} で元の条件を確認する"
+msgstr "Kiểm tra điều kiện gốc trên {0}"
 
 #: app/components/sensitive/sensitive-toggle.tsx
 msgid "この選択を記憶する（30日間、次回から確認をスキップ）"

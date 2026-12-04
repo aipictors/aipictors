@@ -5,6 +5,7 @@ import { useQueryClient } from "@tanstack/react-query"
 import {
   AlertTriangleIcon,
   CalendarIcon,
+  CheckIcon,
   ChevronRightIcon,
   CopyIcon,
   CrownIcon,
@@ -17,6 +18,7 @@ import {
   PlayIcon,
   Trash2Icon,
   WandSparklesIcon,
+  XIcon,
 } from "lucide-react"
 import { useContext, useEffect, useRef, useState } from "react"
 import { toast } from "sonner"
@@ -58,6 +60,11 @@ import {
   toUserLoraName,
 } from "~/lib/user-models/generation"
 import { unsupportedBaseNoteText } from "~/lib/user-models/import-utils"
+import {
+  civitaiCreatorUrl,
+  detectLicenseConflict,
+  sourceSiteName,
+} from "~/lib/user-models/license-notes"
 import type { UserModel } from "~/lib/user-models/types"
 import { cn } from "~/lib/utils"
 import { UserModelWorksSection } from "~/routes/($lang)._main.models.u.$id/components/user-model-works-section"
@@ -90,49 +97,64 @@ const copyText = async (i18n: I18n, text: string, label: string) => {
   }
 }
 
-const sourceSiteName = (url: string): string => {
-  try {
-    const host = new URL(url).hostname.replace(/^www\./, "")
-    return /^civitai\./.test(host) ? "Civitai" : host
-  } catch {
-    return url
-  }
-}
-
-const civitaiCreatorUrl = (
-  sourceUrl: string | null | undefined,
-  creator: string,
-) =>
-  sourceUrl && sourceSiteName(sourceUrl) === "Civitai"
-    ? `https://civitai.com/user/${encodeURIComponent(creator)}`
-    : null
-
 /**
- * 作者のライセンス（Civitai の許可の設定）の要点
+ * Civitai で作者が設定した利用条件を、使う人の行動の言葉で
  */
-const licenseItems = (license: NonNullable<UserModel["sourceLicense"]>) => {
-  const items: Array<{
-    key: string
-    label: MessageDescriptor
-    ok: boolean | null
-  }> = [
+const licenseItems = (
+  license: NonNullable<UserModel["sourceLicense"]>,
+  i18n: I18n,
+) => {
+  const items: Array<{ key: string; text: string; ok: boolean | null }> = [
     {
       key: "noCredit",
-      label: msg`作者名の表記なしで使う`,
+      text: license.allowNoCredit
+        ? i18n._(msg`作品を公開するとき、作者名の記載は求められていません`)
+        : i18n._(
+            msg`作品を公開するときは、モデル名と作者名の記載を作者が求めています`,
+          ),
       ok: license.allowNoCredit,
     },
     {
       key: "commercialImage",
-      label: msg`生成した画像の販売`,
+      text: license.allowCommercialUse.includes("Image")
+        ? i18n._(msg`生成した画像の販売は、作者が認めています`)
+        : i18n._(msg`生成した画像の販売は、作者が認めていません`),
       ok: license.allowCommercialUse.includes("Image"),
     },
     {
       key: "derivatives",
-      label: msg`マージなどの派生モデル`,
+      text: license.allowDerivatives
+        ? i18n._(msg`マージなどの派生モデルは、作者が認めています`)
+        : i18n._(msg`マージなどの派生モデルは、作者が認めていません`),
       ok: license.allowDerivatives,
     },
   ]
   return items.filter((item) => item.ok !== null)
+}
+
+/**
+ * 説明欄と利用条件の食い違いの注意（目立つ位置に出す）
+ */
+function UserModelLicenseConflictNote(props: { model: UserModel }) {
+  const { t } = useLingui()
+  const conflict = detectLicenseConflict(props.model)
+  if (!conflict) return null
+  return (
+    <div
+      role="alert"
+      className="space-y-1 rounded-xl border border-amber-500/50 bg-amber-500/10 px-3.5 py-3 text-amber-800 text-xs leading-relaxed dark:text-amber-300"
+    >
+      <p className="flex gap-1.5 font-semibold">
+        <AlertTriangleIcon className="mt-0.5 size-3.5 shrink-0" />
+        {t`説明欄と利用条件が食い違っています。元ページの条件を確認してください`}
+      </p>
+      <p className="pl-5">
+        {conflict === "DESCRIPTION_FORBIDS"
+          ? t`説明欄には商用・営利の禁止が書かれていますが、Civitai の設定では生成した画像の販売が認められています。`
+          : t`説明欄には商用利用が可能と書かれていますが、Civitai の設定では生成した画像の販売が認められていません。`}
+      </p>
+    </div>
+  )
 }
 
 /**
@@ -210,28 +232,46 @@ function UserModelSource(props: { model: UserModel; isOwner: boolean }) {
         </p>
       )}
       {model.sourceLicense && (
-        <div className="space-y-1">
-          <p className="text-muted-foreground">{t`作者のライセンス`}</p>
-          <ul className="flex flex-wrap gap-1.5">
-            {licenseItems(model.sourceLicense).map((item) => {
-              const licenseLabel = i18n._(item.label)
-              return (
-                <li
-                  key={item.key}
-                  className={cn(
-                    "rounded-full border px-2 py-0.5",
-                    item.ok
-                      ? "border-emerald-500/40 text-emerald-700 dark:text-emerald-400"
-                      : "border-rose-500/40 text-rose-700 dark:text-rose-400",
-                  )}
-                >
-                  {item.ok ? t`${licenseLabel}: 可` : t`${licenseLabel}: 不可`}
-                </li>
-              )
-            })}
+        <div className="space-y-1.5 border-t pt-2">
+          <p className="font-medium">
+            {t`${sourceSiteName(model.sourceUrl ?? "https://civitai.com")} で作者が設定した利用条件（参考）`}
+          </p>
+          <ul className="space-y-1">
+            {licenseItems(model.sourceLicense, i18n).map((item) => (
+              <li
+                key={item.key}
+                className={cn(
+                  "flex gap-1.5",
+                  item.ok
+                    ? "text-emerald-700 dark:text-emerald-400"
+                    : "text-rose-700 dark:text-rose-400",
+                )}
+              >
+                {item.ok ? (
+                  <CheckIcon className="mt-0.5 size-3.5 shrink-0" />
+                ) : (
+                  <XIcon className="mt-0.5 size-3.5 shrink-0" />
+                )}
+                <span>{item.text}</span>
+              </li>
+            ))}
           </ul>
           <p className="text-muted-foreground">
-            {t`詳しい条件は元のモデルのページで確認してください`}
+            {t`モデルのライセンス（FAIPL や CreativeML Open RAIL++-M など）と、作者が Civitai で設定した条件は別のことがあります。生成した画像をどう扱うかは、どちらも元のページで確認してください。迷ったときは、厳しいほうに合わせると安心です`}
+          </p>
+          {model.sourceUrl && (
+            <a
+              href={model.sourceUrl}
+              target="_blank"
+              rel="noopener noreferrer nofollow ugc"
+              className="inline-flex items-center gap-1 font-medium text-primary hover:underline"
+            >
+              <Trans>{sourceSiteName(model.sourceUrl)} で元の条件を確認する</Trans>
+              <ExternalLinkIcon className="size-3" />
+            </a>
+          )}
+          <p className="text-muted-foreground">
+            {t`これは作者の希望をまとめた参考情報で、Aipictors が法的な判断をするものではありません`}
           </p>
         </div>
       )}
@@ -490,6 +530,7 @@ export function UserModelDetail(props: Props) {
             <h1 className="break-words font-bold text-2xl leading-tight tracking-tight">
               {model.name}
             </h1>
+            <UserModelLicenseConflictNote model={model} />
             <UserModelSource model={model} isOwner={isOwner} />
           </div>
 

@@ -15,6 +15,7 @@ import { PostFormAutoTranslateNote } from "~/routes/($lang)._main.new.image/comp
 import { PostFormItemEvent } from "~/routes/($lang)._main.new.image/components/post-form-item-event"
 import { PostFormItemFanzaLink } from "~/routes/($lang)._main.new.image/components/post-form-item-fanza-link"
 import { PostFormItemFix } from "~/routes/($lang)._main.new.image/components/post-form-item-fix"
+import { UserModelCreditNotice } from "~/components/user-models/user-model-credit-notice"
 import { PostFormItemGenerationParams } from "~/routes/($lang)._main.new.image/components/post-form-item-generation-params"
 import { PostFormItemModel } from "~/routes/($lang)._main.new.image/components/post-form-item-model"
 import { PostFormItemRating } from "~/routes/($lang)._main.new.image/components/post-form-item-rating"
@@ -519,6 +520,15 @@ export function PostImageFormInput(props: Props) {
         </div>
       )}
 
+      {props.state.imageInformation && (
+        <UserModelCreditNotice
+          texts={[
+            props.state.imageInformation.params?.prompt,
+            props.state.imageInformation.params?.model,
+          ]}
+          isGenerationPublic={props.state.useGenerationParams}
+        />
+      )}
       {props.state.imageInformation && (
         <PostFormItemGenerationParams
           pngInfo={props.state.imageInformation}

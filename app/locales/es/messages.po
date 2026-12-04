@@ -2165,6 +2165,10 @@ msgstr "Sepia"
 msgid "プランを比べる（年払いあり）"
 msgstr "Comparar planes (pago anual disponible)"
 
+#: app/routes/($lang)._main.models.u.$id/components/user-model-detail.tsx
+msgid "生成した画像の販売は、作者が認めています"
+msgstr "El autor permite la venta de imágenes generadas"
+
 #: app/components/genre-works/genre-works-config.ts
 msgid "写真のようなAIフォトや3D調の作品を集めました。ポートレートやグラビア風、料理、夜景まで、光と空気感を楽しめる一枚を探せます。"
 msgstr "Una colección de imágenes con IA que parecen fotos y obras de estilo 3D: retratos, tomas estilo gravure, comida, vistas nocturnas y más."
@@ -3153,6 +3157,10 @@ msgstr "Tienes un aviso de administración"
 msgid "例: ふんわり水彩 LoRA"
 msgstr "Ej.: LoRA de acuarela suave"
 
+#: app/routes/($lang)._main.models.u.$id/components/user-model-detail.tsx
+msgid "これは作者の希望をまとめた参考情報で、Aipictors が法的な判断をするものではありません"
+msgstr "Esta es información de referencia que resume las peticiones del autor y no constituye un juicio legal por parte de Aipictors"
+
 #: app/routes/($lang)._main.help._index/components/help-quick-facts.tsx
 msgid "画像から生成・Nano Banana"
 msgstr "Imagen a imagen, Nano Banana"
@@ -3597,6 +3605,10 @@ msgstr "• Si se rechaza el encargo, no hay respuesta en 3 días o se pasa la f
 #: app/routes/($lang)._main.users.$user._index/components/user-login-edit-dialog.tsx
 msgid "@ のうしろの ID です。変えるとプロフィールの URL も変わり、前の URL は開けなくなります。"
 msgstr "Es el ID después del @. Si lo cambias, la URL de tu perfil también cambiará y la anterior dejará de funcionar."
+
+#: app/components/user-models/user-model-credit-notice.tsx
+msgid "生成情報を公開すると、作品ページに使ったモデル名・作者名・リンクが自動で表示されます。公開しないときは、キャプションにモデル名と作者名を書いてください"
+msgstr "Al hacer pública la información de generación, el nombre del modelo, el nombre del autor y el enlace se mostrarán automáticamente en la página de la obra. Si decides no publicarla, por favor incluye el nombre del modelo y del autor en la descripción"
 
 #: app/lib/moderation/moderation-report-guide.ts
 msgid "著作権を侵害しているおそれがあります"
@@ -4894,6 +4906,10 @@ msgstr "LoRA oficiales. Selecciónalos para añadirlos como LoRA (puedes ajustar
 msgid "バンザイ"
 msgstr "Brazos arriba"
 
+#: app/routes/($lang)._main.models.u.$id/components/user-model-detail.tsx
+msgid "モデルのライセンス（FAIPL や CreativeML Open RAIL++-M など）と、作者が Civitai で設定した条件は別のことがあります。生成した画像をどう扱うかは、どちらも元のページで確認してください。迷ったときは、厳しいほうに合わせると安心です"
+msgstr "Las licencias de los modelos (como FAIPL o CreativeML Open RAIL++-M) y las condiciones establecidas por el autor en Civitai pueden diferir. Por favor, revisa el sitio original para saber cómo tratar las imágenes generadas. En caso de duda, es más seguro seguir las directrices más estrictas"
+
 #: app/routes/($lang)._main._index/components/home-ranking-tab-content.tsx
 #: app/routes/($lang)._main.rankings._index/components/ranking-header.tsx
 msgid "マンスリー"
@@ -5868,6 +5884,10 @@ msgstr "No se pudo compartir"
 msgctxt "prompt-keyword"
 msgid "大人な女性"
 msgstr "Mujer adulta"
+
+#: app/routes/($lang)._main.posts.$post._index/components/work-article-user-model-badges.tsx
+msgid "（作者がモデル名と作者名の記載を求めています）"
+msgstr "(El autor solicita incluir el nombre del modelo y el nombre del autor)"
 
 #: app/routes/($lang).requests.manage/route.tsx
 msgid "受けた依頼"
@@ -8647,8 +8667,8 @@ msgid "・二次創作を否定しません。投稿を一律に禁止するこ�
 msgstr "- No rechazamos las fan works ni las prohibimos de forma general."
 
 #: app/routes/($lang)._main.models.u.$id/components/user-model-detail.tsx
-msgid "作者のライセンス"
-msgstr "Licencia del creador"
+#~ msgid "作者のライセンス"
+#~ msgstr "Licencia del creador"
 
 #: app/routes/($lang)._main.posts.$post._index/components/comment-report-dialog.tsx
 msgid "禁止コンテンツへの誘導"
@@ -14760,6 +14780,10 @@ msgctxt "server-error"
 msgid "タグが最大個数に達しています"
 msgstr "Se ha alcanzado el número máximo de etiquetas."
 
+#: app/routes/($lang)._main.models.u.$id/components/user-model-detail.tsx
+msgid "作品を公開するときは、モデル名と作者名の記載を作者が求めています"
+msgstr "El autor solicita que se mencione el nombre del modelo y el nombre del autor al publicar la obra"
+
 #: app/routes/($lang)._main.plus._index/components/trial-status-banner.tsx
 #: app/routes/($lang)._main.plus.success/route.tsx
 msgid "無料の期間"
@@ -15240,6 +15264,10 @@ msgstr "Un tema nuevo cada día a las 0:00 (JST). ¡Participa publicando una obr
 msgid "Aipictorsの生成機で使われたモデル"
 msgstr "Modelos utilizados en el generador de Aipictors"
 
+#: app/routes/($lang)._main.models.u.$id/components/user-model-detail.tsx
+msgid "生成した画像の販売は、作者が認めていません"
+msgstr "El autor no permite la venta de imágenes generadas"
+
 #: app/routes/($lang).generation_.studio/utils/studio-catalog.ts
 msgid "スタンドライト"
 msgstr "Lámpara de pie"
@@ -15278,6 +15306,10 @@ msgstr "Sin marco"
 #: app/components/pictor-run/pictor-run-chat.tsx
 msgid "背景を変える: {0}"
 msgstr "Fondo: {0}"
+
+#: app/routes/($lang)._main.models.u.$id/components/user-model-detail.tsx
+msgid "説明欄には商用利用が可能と書かれていますが、Civitai の設定では生成した画像の販売が認められていません。"
+msgstr "La descripción indica que el uso comercial está permitido, pero la configuración de Civitai no permite la venta de imágenes generadas."
 
 #: app/routes/($lang).generation._index/components/generation-perk-from-url.tsx
 msgid "2048×2048 より大きいサイズも選べます。「比率」の指定から変えられます。"
@@ -15921,6 +15953,10 @@ msgstr "Buscar sin “{word}”"
 msgid "Flux・Gemini などのコインが重い"
 msgstr "Modelos como Flux y Gemini cuestan demasiadas monedas"
 
+#: app/routes/($lang)._main.models.u.$id/components/user-model-detail.tsx
+msgid "作品を公開するとき、作者名の記載は求められていません"
+msgstr "No se requiere mencionar el nombre del autor al publicar la obra"
+
 #: app/routes/($lang).events.aipictors-4th-anniversary/route.tsx
 msgid "4周年おめでとう！"
 msgstr "¡Feliz 4º Aniversario!"
@@ -16027,8 +16063,8 @@ msgid "報告内容"
 msgstr "Motivo del reporte"
 
 #: app/routes/($lang)._main.models.u.$id/components/user-model-detail.tsx
-msgid "生成した画像の販売"
-msgstr "Vender imágenes generadas"
+#~ msgid "生成した画像の販売"
+#~ msgstr "Vender imágenes generadas"
 
 #: app/components/gacha/gacha-prize-messages.ts
 msgctxt "gacha-prize"
@@ -18177,8 +18213,8 @@ msgid "このメッセージの送信を取り消しますか？相手の画面�
 msgstr "¿Anular el envío de este mensaje? También desaparecerá para la otra persona."
 
 #: app/routes/($lang)._main.models.u.$id/components/user-model-detail.tsx
-msgid "作者名の表記なしで使う"
-msgstr "Usar sin acreditar al autor"
+#~ msgid "作者名の表記なしで使う"
+#~ msgstr "Usar sin acreditar al autor"
 
 #: app/lib/open-requests-api.ts
 msgctxt "Canceled by admin"
@@ -18503,8 +18539,8 @@ msgid "みんなの投稿した作品を検索して、参考にしながら生�
 msgstr "¡Busca las obras que todos publicaron y genera tomándolas como referencia! Si creas algo que te encante, ¡publícalo tú también!"
 
 #: app/routes/($lang)._main.models.u.$id/components/user-model-detail.tsx
-msgid "詳しい条件は元のモデルのページで確認してください"
-msgstr "Consulta la página original del modelo para ver las condiciones detalladas."
+#~ msgid "詳しい条件は元のモデルのページで確認してください"
+#~ msgstr "Consulta la página original del modelo para ver las condiciones detalladas."
 
 #: app/routes/($lang).generation_.studio/components/studio-doll-panel.tsx
 msgid "右の足指"
@@ -19457,6 +19493,11 @@ msgstr "Buscar ajustes"
 #: app/routes/($lang).events.ai-idol-project/route.tsx
 msgid "アイプロのそれぞれのAIアイドルのプロンプトを公開して生成機能で生成できるような投稿企画を開催いたします。"
 msgstr "Llevaremos a cabo un evento en el que publicaremos los prompts de cada idol de IA de AiPro para que los usuarios puedan generar contenido."
+
+#. placeholder {0}: model.sourceCreator
+#: app/routes/($lang)._main.posts.$post._index/components/work-article-user-model-badges.tsx
+msgid "（作者: {0}）"
+msgstr "(Autor: {0})"
 
 #: app/routes/($lang).generation._index/components/config-view/generation-config-noise.tsx
 msgid "ノイズの種類を変える"
@@ -21915,6 +21956,10 @@ msgstr "Los stickers predeterminados no pueden añadirse a Mis Stickers."
 msgid "クレジットカードは不要です。プランは月 480 円（{price}）から、最初の月は半額です。"
 msgstr "No necesitas tarjeta de crédito. Los planes empiezan desde ¥480/mes ({price}), y el primer mes es a mitad de precio."
 
+#: app/routes/($lang)._main.models.u.$id/components/user-model-detail.tsx
+msgid "マージなどの派生モデルは、作者が認めています"
+msgstr "El autor permite modelos derivados como fusiones (merges)"
+
 #: app/routes/($lang)._main.plus._index/components/pass-plan-description.tsx
 #: app/routes/($lang).generation_.studio/components/studio-layer-detail.tsx
 #: app/routes/($lang).generation_.studio/components/studio-preview-strip.tsx
@@ -22071,8 +22116,8 @@ msgid "{0} の作品"
 msgstr "Más de {0}"
 
 #: app/routes/($lang)._main.models.u.$id/components/user-model-detail.tsx
-msgid "{licenseLabel}: 不可"
-msgstr "{licenseLabel}: No permitido"
+#~ msgid "{licenseLabel}: 不可"
+#~ msgstr "{licenseLabel}: No permitido"
 
 #: app/routes/($lang).events.$event._index/route.tsx
 msgctxt "AI art event"
@@ -22273,8 +22318,8 @@ msgid "テスト通知を送る"
 msgstr "Enviar notificación de prueba"
 
 #: app/routes/($lang)._main.models.u.$id/components/user-model-detail.tsx
-msgid "マージなどの派生モデル"
-msgstr "Modelos derivados como fusiones"
+#~ msgid "マージなどの派生モデル"
+#~ msgstr "Modelos derivados como fusiones"
 
 #: app/lib/requests-api.ts
 msgid "運営がキャンセル"
@@ -25248,6 +25293,10 @@ msgstr "Ejemplo de cómo se verá"
 #: app/routes/($lang).events.user-events._index/route.tsx
 msgid "企画を探す・並べ替え"
 msgstr "Buscar y ordenar eventos"
+
+#: app/components/user-models/user-model-credit-notice.tsx
+msgid "作品ページには使ったモデル名・作者名・リンクが自動で表示されます"
+msgstr "El nombre del modelo, el nombre del autor y el enlace utilizados se mostrarán automáticamente en la página de la obra"
 
 #: app/routes/($lang).requests.open._index/route.tsx
 msgid "描いてほしい絵を"
@@ -29687,6 +29736,7 @@ msgstr "No estoy seguro / en general"
 #: app/routes/($lang)._main.models.$model/components/ai-model-detail-section.tsx
 #: app/routes/($lang)._main.models.lora.$name/components/official-lora-article.tsx
 #: app/routes/($lang)._main.models.u.$id/components/user-model-detail.tsx
+#: app/routes/($lang)._main.posts.$post._index/components/work-article-user-model-badges.tsx
 msgid "作者"
 msgstr "Creador"
 
@@ -34376,6 +34426,10 @@ msgstr "Elige una imagen de menos de {maxSizeLabel}"
 msgid "{0}のコレクション"
 msgstr "Colecciones de {0}"
 
+#: app/routes/($lang)._main.models.u.$id/components/user-model-detail.tsx
+msgid "説明欄には商用・営利の禁止が書かれていますが、Civitai の設定では生成した画像の販売が認められています。"
+msgstr "La descripción indica que el uso comercial o lucrativo está prohibido, pero la configuración de Civitai permite la venta de imágenes generadas."
+
 #: app/routes/($lang).generation._index/components/config-view/generation-config-i2i.tsx
 msgid "画像の影響度"
 msgstr "Fuerza de la imagen"
@@ -35299,6 +35353,10 @@ msgstr "Sugerencia: mosaico en {0} imagen(es)"
 #: app/components/legal-page-nav.tsx
 msgid " を見てください。"
 msgstr "."
+
+#: app/components/user-models/user-model-credit-notice.tsx
+msgid "このモデルは作者名の記載を求めています"
+msgstr "Este modelo requiere mencionar al autor"
 
 #: app/components/creator-reward-badge.tsx
 msgid "あなたへの推しのうち購入したプレミアムコインの分は、クリエイター報酬に参加すると銀行振込の報酬になります（R18・R18G の作品を公開していない人）。"
@@ -37817,6 +37875,10 @@ msgstr "Ahorra ¥{0}"
 msgid "モデルを追加"
 msgstr "Añadir modelo"
 
+#: app/routes/($lang)._main.models.u.$id/components/user-model-detail.tsx
+msgid "マージなどの派生モデルは、作者が認めていません"
+msgstr "El autor no permite modelos derivados como fusiones (merges)"
+
 #: app/lib/server-error-messages.ts
 msgctxt "server-error"
 msgid "ユーザのブロックに失敗しました。"
@@ -38084,6 +38146,11 @@ msgstr "La escena es demasiado grande (por favor reduce las líneas de dibujo)"
 msgctxt "prompt-keyword"
 msgid "【東方】霧雨魔理沙"
 msgstr "[Touhou] Marisa Kirisame"
+
+#. placeholder {0}: sourceSiteName(model.sourceUrl ?? "https://civitai.com")
+#: app/routes/($lang)._main.models.u.$id/components/user-model-detail.tsx
+msgid "{0} で作者が設定した利用条件（参考）"
+msgstr "Condiciones de uso establecidas por el autor en {0} (referencia)"
 
 #: app/routes/($lang).requests.$request/route.tsx
 msgid "リクエストを送りました"
@@ -38854,8 +38921,8 @@ msgid "ユーザのミュートの解除に失敗しました。"
 msgstr "Error al reactivar al usuario."
 
 #: app/routes/($lang)._main.models.u.$id/components/user-model-detail.tsx
-msgid "{licenseLabel}: 可"
-msgstr "{licenseLabel}: Permitido"
+#~ msgid "{licenseLabel}: 可"
+#~ msgstr "{licenseLabel}: Permitido"
 
 #. placeholder {0}: support.premiumCoinAmount.toLocaleString()
 #: app/components/support-super-chat.tsx
@@ -39053,6 +39120,10 @@ msgstr "Esta semana"
 #: app/routes/($lang)._main.users.$user._index/components/user-pickup-edit-dialog.tsx
 msgid "ピックアップは {PICKUP_LIMIT} つまでです。先にどれかを外してください"
 msgstr "Hasta {PICKUP_LIMIT} destacados. Quita uno primero."
+
+#: app/routes/($lang)._main.models.u.$id/components/user-model-detail.tsx
+msgid "説明欄と利用条件が食い違っています。元ページの条件を確認してください"
+msgstr "La descripción y las condiciones de uso entran en conflicto. Por favor, verifica las condiciones en la página original"
 
 #: app/routes/($lang)._main.plus._index/components/plus-form.tsx
 msgid "お支払い方法の変更画面を開けませんでした。"
@@ -45157,6 +45228,11 @@ msgstr "Toca las imágenes para seleccionar"
 msgctxt "View"
 msgid "見る"
 msgstr "Ver"
+
+#. placeholder {0}: sourceSiteName(model.sourceUrl)
+#: app/routes/($lang)._main.models.u.$id/components/user-model-detail.tsx
+msgid "{0} で元の条件を確認する"
+msgstr "Verificar las condiciones originales en {0}"
 
 #: app/components/sensitive/sensitive-toggle.tsx
 msgid "この選択を記憶する（30日間、次回から確認をスキップ）"
