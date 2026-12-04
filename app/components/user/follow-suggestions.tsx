@@ -9,7 +9,9 @@ import { FollowButton } from "~/components/button/follow-button"
 import { UserAvatarWithFrame } from "~/components/user/user-avatar-with-frame"
 import { AuthContext } from "~/contexts/auth-context"
 import { useContentText } from "~/hooks/use-content-text"
+import { useR18Allowed } from "~/hooks/use-r18-allowed"
 import { cn } from "~/lib/utils"
+import { pickFollowSuggestionThumbnails } from "~/utils/follow-suggestion-thumbnails"
 import { toIconImageUrl } from "~/utils/with-icon-url-fallback"
 
 type Props = {
@@ -29,17 +31,23 @@ type Props = {
 
 /**
  * フォローした直後に出す「こちらもおすすめ」
- * 作品のサムネイルを 3 枚ずつ見せて、その場でフォローできるようにする
+ * 作品のサムネイルを 3 枚ずつ見せて、その場でフォローできるようにする（R18 モードでは R18 の作品）
  */
 export function FollowSuggestions(props: Props) {
   const t = useContentText()
   const { t: tl } = useLingui()
 
   const authContext = useContext(AuthContext)
+  // R18 モード（ヘッダーの切り替え・/r のページ）では R18 の作品のサムネイルを出す
+  const isR18 = useR18Allowed()
 
   const { data } = useQuery(suggestedFollowUsersQuery, {
     skip: authContext.isNotLoggedIn,
-    variables: { userId: props.userId ?? null, limit: props.limit ?? 6 },
+    variables: {
+      userId: props.userId ?? null,
+      limit: props.limit ?? 6,
+      isR18,
+    },
     fetchPolicy: "cache-first",
   })
 
@@ -101,7 +109,11 @@ export function FollowSuggestions(props: Props) {
               className="grid grid-cols-3 gap-0.5 overflow-hidden rounded-md"
               tabIndex={-1}
             >
-              {user.works.slice(0, 3).map((work) => (
+              {pickFollowSuggestionThumbnails({
+                works: user.works,
+                sensitiveWorks: user.sensitiveWorks,
+                isR18,
+              }).map((work) => (
                 <img
                   key={work.id}
                   src={toResizedImageUrl(work.smallThumbnailImageURL, 240)}
@@ -126,7 +138,7 @@ export function FollowSuggestions(props: Props) {
 }
 
 const suggestedFollowUsersQuery = graphql(
-  `query SuggestedFollowUsers($userId: ID, $limit: Int) {
+  `query SuggestedFollowUsers($userId: ID, $limit: Int, $isR18: Boolean!) {
     suggestedFollowUsers(userId: $userId, limit: $limit) {
       id
       login
@@ -135,6 +147,14 @@ const suggestedFollowUsersQuery = graphql(
       isFollowee
       isFollower
       works(offset: 0, limit: 3, where: { ratings: [G] }) {
+        id
+        title
+        enTitle
+        titleTranslations { locale text }
+        sourceLocale
+        smallThumbnailImageURL
+      }
+      sensitiveWorks: works(offset: 0, limit: 3, where: { ratings: [R18, R18G] }) @include(if: $isR18) {
         id
         title
         enTitle
