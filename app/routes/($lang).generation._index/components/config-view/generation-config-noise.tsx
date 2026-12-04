@@ -261,31 +261,34 @@ function NoisePickerDialog(props: {
           </p>
           {props.value.preset !== null && (
             <div className="space-y-1.5">
-              <div className="flex items-center gap-2">
-                <p className="shrink-0 font-semibold text-xs">{t`ノイズの効き`}</p>
-                <div className="flex min-w-0 flex-1 justify-end gap-1">
-                  {GENERATION_NOISE_STRENGTH_PRESETS.map((preset) => (
-                    <Button
-                      key={preset.key}
-                      type="button"
-                      size="sm"
-                      variant="outline"
-                      className={cn(
-                        "h-7 rounded-full px-2.5 text-xs",
-                        Math.abs(strength - preset.value) < 0.005 &&
-                          configAccentSelected,
-                      )}
-                      onClick={() => props.onChange({ strength: preset.value })}
-                    >
+              {/* 1 行目: 見出しと値、2 行目: 3 つの目安を同じ幅で（スマホで見出しに重ならないように） */}
+              <div className="flex items-center justify-between gap-2">
+                <p className="font-semibold text-xs">{t`ノイズの効き`}</p>
+                <span className="font-bold text-xs tabular-nums">
+                  {strength.toFixed(2)}
+                </span>
+              </div>
+              <div className="grid grid-cols-3 gap-1.5">
+                {GENERATION_NOISE_STRENGTH_PRESETS.map((preset) => (
+                  <Button
+                    key={preset.key}
+                    type="button"
+                    size="sm"
+                    variant="outline"
+                    className={cn(
+                      "h-8 min-w-0 rounded-full px-1 text-xs",
+                      Math.abs(strength - preset.value) < 0.005 &&
+                        configAccentSelected,
+                    )}
+                    onClick={() => props.onChange({ strength: preset.value })}
+                  >
+                    <span className="truncate">
                       {preset.key === "strong" && t`強め`}
                       {preset.key === "normal" && t`ふつう（おすすめ）`}
                       {preset.key === "light" && t`弱め`}
-                    </Button>
-                  ))}
-                </div>
-                <span className="w-9 shrink-0 text-right font-bold text-xs tabular-nums">
-                  {strength.toFixed(2)}
-                </span>
+                    </span>
+                  </Button>
+                ))}
               </div>
               <Slider
                 aria-label={t`ノイズの効き`}
