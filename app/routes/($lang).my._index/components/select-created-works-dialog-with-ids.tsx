@@ -1,6 +1,7 @@
 import { useLingui } from "@lingui/react/macro"
 import { toResizedImageUrl } from "~/utils/resized-image-url"
 import { useQuery } from "@apollo/client/index"
+import { createPortal } from "react-dom"
 // ----- dnd-kit -----
 import {
   closestCenter,
@@ -431,23 +432,28 @@ export function SelectCreatedWorksDialogWithIds(props: Props) {
           </div>
         </SortableContext>
 
-        <DragOverlay adjustScale={false} style={{ transformOrigin: "0 0 " }}>
-          {activeDragItem && (
-            <div className="flex w-[min(100vw-2rem,32rem)] items-center gap-3 rounded-xl border bg-background p-3 shadow-lg">
-              <img
-                className="size-20 rounded-lg object-cover"
-                src={toResizedImageUrl(
-                  activeDragItem.smallThumbnailImageURL,
-                  240,
-                )}
-                alt=""
-              />
-              <p className="line-clamp-2 font-medium text-sm">
-                {activeDragItem.title}
-              </p>
-            </div>
+        {/* ダイアログは transform で中央に置いているので、中に置くと掴んだ作品がポインタから離れて出る。body に出す */}
+        {typeof document !== "undefined" &&
+          createPortal(
+            <DragOverlay adjustScale={false} style={{ transformOrigin: "0 0 " }}>
+              {activeDragItem && (
+                <div className="flex w-[min(100vw-2rem,32rem)] items-center gap-3 rounded-xl border bg-background p-3 shadow-lg">
+                  <img
+                    className="size-20 rounded-lg object-cover"
+                    src={toResizedImageUrl(
+                      activeDragItem.smallThumbnailImageURL,
+                      240,
+                    )}
+                    alt=""
+                  />
+                  <p className="line-clamp-2 font-medium text-sm">
+                    {activeDragItem.title}
+                  </p>
+                </div>
+              )}
+            </DragOverlay>,
+            document.body,
           )}
-        </DragOverlay>
       </DndContext>
     )
   }
