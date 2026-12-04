@@ -16097,6 +16097,10 @@ msgstr "{suggestedCount} immagini potrebbero avere aree che necessitano di un mo
 msgid "{0} さんのページを開く"
 msgstr "Apri la pagina di {0}"
 
+#: app/routes/($lang)._main.models.train/components/lora-training-showcase.tsx
+msgid "この LoRA で生成した作例"
+msgstr "Esempi generati con questo LoRA"
+
 #: app/routes/($lang).generation._index/components/generation-seo-section.tsx
 msgid "使えます。アプリのインストールは不要で、スマホ・PCのブラウザからそのまま生成できます。"
 msgstr "Sì. Non serve alcuna app; funziona nei browser da mobile e desktop."
@@ -20379,6 +20383,10 @@ msgstr "Dimensione testo"
 msgid "{remaining} 種（全 {total} 種）"
 msgstr "{remaining} tipi ({total} in totale)"
 
+#: app/routes/($lang)._main.models.train/components/lora-training-showcase.tsx
+msgid "こんな LoRA ができます"
+msgstr "Cosa può creare questo LoRA"
+
 #: app/config.ts
 msgctxt "meta"
 msgid "Information based on the Specified Commercial Transaction Law"
@@ -22304,6 +22312,10 @@ msgstr "Ruby: seleziona il testo, premi “Ruby”, quindi digita la lettura all
 msgctxt "meta"
 msgid "貢献者一覧"
 msgstr "Lista dei contributori"
+
+#: app/routes/($lang)._main.models.train/components/lora-training-showcase.tsx
+msgid "この画像から"
+msgstr "Da questa immagine"
 
 #: app/routes/($lang).generation._index/components/scene-3d/scene-3d-button.tsx
 #: app/routes/($lang).ip._index/route.tsx
@@ -24385,6 +24397,10 @@ msgstr "Impossibile seguire l'utente."
 #: app/routes/($lang).events.aipictors-4th-anniversary/route.tsx
 msgid " 作品"
 msgstr " opere"
+
+#: app/routes/($lang)._main.models.train/components/lora-training-showcase.tsx
+msgid "学習の例"
+msgstr "Esempio di addestramento"
 
 #: app/routes/($lang)._main.pictor-chan._index/components/pictor-chan-profile.tsx
 msgid "Aipictorsでみんなの作品を見ること"
@@ -27289,6 +27305,10 @@ msgstr "Scegli un file"
 #: app/routes/($lang).settings.sticker/components/my-stickers-list.tsx
 msgid "タイトルで検索"
 msgstr "Cerca per titolo"
+
+#: app/routes/($lang)._main.models.train/components/lora-training-showcase.tsx
+msgid "学習中…"
+msgstr "Addestramento in corso..."
 
 #: app/routes/($lang)._main.new.image/components/image-generation-selector-dialog.tsx
 msgid "画像を読み込めませんでした。通信の良い所でもう一度お試しください"
@@ -30963,6 +30983,10 @@ msgstr "Bonus d'invito"
 #: app/routes/($lang)._main.help._index/components/help-sections.ts
 msgid "作品ページの「宣伝する」から！"
 msgstr "Tocca “Promuovi” nella pagina della tua opera!"
+
+#: app/routes/($lang)._main.models.train/components/lora-training-showcase.tsx
+msgid "あなただけの LoRA が完成"
+msgstr "Il tuo LoRA unico è pronto"
 
 #: app/routes/($lang).generation._index/components/scene-3d/scene-3d-background-panel.tsx
 msgid "3D の画面での濃さ"
@@ -36078,6 +36102,7 @@ msgstr "Toccandolo si apre la tua pagina degli obiettivi"
 #: app/routes/($lang)._main.models.$model/components/ai-model-detail-section.tsx
 #: app/routes/($lang)._main.models.lora.$name/components/official-lora-article.tsx
 #: app/routes/($lang)._main.models.train/components/lora-training-page.tsx
+#: app/routes/($lang)._main.models.train/components/lora-training-showcase.tsx
 #: app/routes/($lang)._main.models.u.$id/components/user-model-detail.tsx
 msgid "トリガーワード"
 msgstr "Trigger word"

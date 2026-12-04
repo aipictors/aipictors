@@ -5,6 +5,7 @@ import { ClientOnly } from "remix-utils/client-only"
 import { Button } from "~/components/ui/button"
 import { config, META } from "~/config"
 import { Link } from "~/lib/app/locale-router"
+import { LoraTrainingShowcase } from "~/routes/($lang)._main.models.train/components/lora-training-showcase"
 import { LoraTrainingPage } from "~/routes/($lang)._main.models.train/components/lora-training-page"
 import { createMeta } from "~/utils/create-meta"
 
@@ -43,6 +44,9 @@ export default function LoraTrainingRoute() {
         <p className="text-muted-foreground text-sm">
           {t`自分の絵やキャラクターの画像から LoRA を作れます。できた LoRA はみんなのモデルに登録され、すぐ生成に使えます。`}
         </p>
+      </div>
+      <div className="mb-6">
+        <LoraTrainingShowcase />
       </div>
       <ClientOnly fallback={<div className="min-h-[60vh]" />}>
         {() => <LoraTrainingPage />}

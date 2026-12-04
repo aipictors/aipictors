@@ -16097,6 +16097,10 @@ msgstr "Phát hiện {suggestedCount} ảnh có thể cần làm mờ (chưa áp
 msgid "{0} さんのページを開く"
 msgstr "Mở trang của {0}"
 
+#: app/routes/($lang)._main.models.train/components/lora-training-showcase.tsx
+msgid "この LoRA で生成した作例"
+msgstr "Tác phẩm mẫu tạo bởi LoRA này"
+
 #: app/routes/($lang).generation._index/components/generation-seo-section.tsx
 msgid "使えます。アプリのインストールは不要で、スマホ・PCのブラウザからそのまま生成できます。"
 msgstr "Có thể sử dụng. Không cần cài đặt ứng dụng, bạn có thể tạo ảnh trực tiếp từ trình duyệt trên điện thoại hoặc máy tính."
@@ -20378,6 +20382,10 @@ msgstr "Cỡ chữ"
 msgid "{remaining} 種（全 {total} 種）"
 msgstr "{remaining} loại (tổng số {total} loại)"
 
+#: app/routes/($lang)._main.models.train/components/lora-training-showcase.tsx
+msgid "こんな LoRA ができます"
+msgstr "LoRA này có thể tạo ra những gì"
+
 #: app/config.ts
 msgctxt "meta"
 msgid "Information based on the Specified Commercial Transaction Law"
@@ -22303,6 +22311,10 @@ msgstr "Ruby: Chọn văn bản và nhấn “Ruby”, sau đó nhập cách đ�
 msgctxt "meta"
 msgid "貢献者一覧"
 msgstr "Danh sách người đóng góp"
+
+#: app/routes/($lang)._main.models.train/components/lora-training-showcase.tsx
+msgid "この画像から"
+msgstr "Từ hình ảnh này"
 
 #: app/routes/($lang).generation._index/components/scene-3d/scene-3d-button.tsx
 #: app/routes/($lang).ip._index/route.tsx
@@ -24384,6 +24396,10 @@ msgstr "Không thể theo dõi người dùng."
 #: app/routes/($lang).events.aipictors-4th-anniversary/route.tsx
 msgid " 作品"
 msgstr " tác phẩm"
+
+#: app/routes/($lang)._main.models.train/components/lora-training-showcase.tsx
+msgid "学習の例"
+msgstr "Ví dụ huấn luyện"
 
 #: app/routes/($lang)._main.pictor-chan._index/components/pictor-chan-profile.tsx
 msgid "Aipictorsでみんなの作品を見ること"
@@ -27288,6 +27304,10 @@ msgstr "Chọn một tệp"
 #: app/routes/($lang).settings.sticker/components/my-stickers-list.tsx
 msgid "タイトルで検索"
 msgstr "Tìm kiếm theo tiêu đề"
+
+#: app/routes/($lang)._main.models.train/components/lora-training-showcase.tsx
+msgid "学習中…"
+msgstr "Đang huấn luyện…"
 
 #: app/routes/($lang)._main.new.image/components/image-generation-selector-dialog.tsx
 msgid "画像を読み込めませんでした。通信の良い所でもう一度お試しください"
@@ -30962,6 +30982,10 @@ msgstr "Thưởng mời"
 #: app/routes/($lang)._main.help._index/components/help-sections.ts
 msgid "作品ページの「宣伝する」から！"
 msgstr "Từ nút \"Quảng bá\" trên trang tác phẩm!"
+
+#: app/routes/($lang)._main.models.train/components/lora-training-showcase.tsx
+msgid "あなただけの LoRA が完成"
+msgstr "LoRA riêng của bạn đã hoàn tất"
 
 #: app/routes/($lang).generation._index/components/scene-3d/scene-3d-background-panel.tsx
 msgid "3D の画面での濃さ"
@@ -36077,6 +36101,7 @@ msgstr "Nhấn vào sẽ mở trang thành tích của bạn"
 #: app/routes/($lang)._main.models.$model/components/ai-model-detail-section.tsx
 #: app/routes/($lang)._main.models.lora.$name/components/official-lora-article.tsx
 #: app/routes/($lang)._main.models.train/components/lora-training-page.tsx
+#: app/routes/($lang)._main.models.train/components/lora-training-showcase.tsx
 #: app/routes/($lang)._main.models.u.$id/components/user-model-detail.tsx
 msgid "トリガーワード"
 msgstr "Từ kích hoạt"

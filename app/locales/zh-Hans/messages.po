@@ -16095,6 +16095,10 @@ msgstr "{suggestedCount} 张图片中可能有需要打码的部分（尚未应�
 msgid "{0} さんのページを開く"
 msgstr "打开 {0} 的页面"
 
+#: app/routes/($lang)._main.models.train/components/lora-training-showcase.tsx
+msgid "この LoRA で生成した作例"
+msgstr "使用此 LoRA 生成的示例"
+
 #: app/routes/($lang).generation._index/components/generation-seo-section.tsx
 msgid "使えます。アプリのインストールは不要で、スマホ・PCのブラウザからそのまま生成できます。"
 msgstr "可以。无需安装应用，直接在手机或电脑的浏览器中即可生成。"
@@ -20377,6 +20381,10 @@ msgstr "字号"
 msgid "{remaining} 種（全 {total} 種）"
 msgstr "{remaining} 种（共 {total} 种）"
 
+#: app/routes/($lang)._main.models.train/components/lora-training-showcase.tsx
+msgid "こんな LoRA ができます"
+msgstr "可以创作出这样的 LoRA"
+
 #: app/config.ts
 msgctxt "meta"
 msgid "Information based on the Specified Commercial Transaction Law"
@@ -22302,6 +22310,10 @@ msgstr "注音：选择文字后点击“注音”，在《》中输入读音（
 msgctxt "meta"
 msgid "貢献者一覧"
 msgstr "贡献者列表"
+
+#: app/routes/($lang)._main.models.train/components/lora-training-showcase.tsx
+msgid "この画像から"
+msgstr "从此图片开始"
 
 #: app/routes/($lang).generation._index/components/scene-3d/scene-3d-button.tsx
 #: app/routes/($lang).ip._index/route.tsx
@@ -24383,6 +24395,10 @@ msgstr "关注用户失败。"
 #: app/routes/($lang).events.aipictors-4th-anniversary/route.tsx
 msgid " 作品"
 msgstr " 个作品"
+
+#: app/routes/($lang)._main.models.train/components/lora-training-showcase.tsx
+msgid "学習の例"
+msgstr "训练示例"
 
 #: app/routes/($lang)._main.pictor-chan._index/components/pictor-chan-profile.tsx
 msgid "Aipictorsでみんなの作品を見ること"
@@ -27287,6 +27303,10 @@ msgstr "请选择文件"
 #: app/routes/($lang).settings.sticker/components/my-stickers-list.tsx
 msgid "タイトルで検索"
 msgstr "按标题搜索"
+
+#: app/routes/($lang)._main.models.train/components/lora-training-showcase.tsx
+msgid "学習中…"
+msgstr "训练中……"
 
 #: app/routes/($lang)._main.new.image/components/image-generation-selector-dialog.tsx
 msgid "画像を読み込めませんでした。通信の良い所でもう一度お試しください"
@@ -30961,6 +30981,10 @@ msgstr "邀请奖励"
 #: app/routes/($lang)._main.help._index/components/help-sections.ts
 msgid "作品ページの「宣伝する」から！"
 msgstr "在作品页面点击“推广”！"
+
+#: app/routes/($lang)._main.models.train/components/lora-training-showcase.tsx
+msgid "あなただけの LoRA が完成"
+msgstr "专属于你的 LoRA 已完成"
 
 #: app/routes/($lang).generation._index/components/scene-3d/scene-3d-background-panel.tsx
 msgid "3D の画面での濃さ"
@@ -36076,6 +36100,7 @@ msgstr "点击可打开你的成就页面"
 #: app/routes/($lang)._main.models.$model/components/ai-model-detail-section.tsx
 #: app/routes/($lang)._main.models.lora.$name/components/official-lora-article.tsx
 #: app/routes/($lang)._main.models.train/components/lora-training-page.tsx
+#: app/routes/($lang)._main.models.train/components/lora-training-showcase.tsx
 #: app/routes/($lang)._main.models.u.$id/components/user-model-detail.tsx
 msgid "トリガーワード"
 msgstr "触发词"

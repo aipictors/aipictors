@@ -16095,6 +16095,10 @@ msgstr "{suggestedCount} इमेज में ऐसे हिस्से ह
 msgid "{0} さんのページを開く"
 msgstr "{0} का पेज खोलें"
 
+#: app/routes/($lang)._main.models.train/components/lora-training-showcase.tsx
+msgid "この LoRA で生成した作例"
+msgstr "इस LoRA के साथ जनरेट की गई इमेज"
+
 #: app/routes/($lang).generation._index/components/generation-seo-section.tsx
 msgid "使えます。アプリのインストールは不要で、スマホ・PCのブラウザからそのまま生成できます。"
 msgstr "हाँ। किसी ऐप की ज़रूरत नहीं है; यह मोबाइल और पीसी ब्राउज़र में काम करता है।"
@@ -20376,6 +20380,10 @@ msgstr "टेक्स्ट साइज़"
 msgid "{remaining} 種（全 {total} 種）"
 msgstr "{remaining} प्रकार (कुल {total})"
 
+#: app/routes/($lang)._main.models.train/components/lora-training-showcase.tsx
+msgid "こんな LoRA ができます"
+msgstr "यह LoRA क्या बना सकता है"
+
 #: app/config.ts
 msgctxt "meta"
 msgid "Information based on the Specified Commercial Transaction Law"
@@ -22301,6 +22309,10 @@ msgstr "रूबी: टेक्स्ट चुनें, रूबी दब
 msgctxt "meta"
 msgid "貢献者一覧"
 msgstr "योगदानकर्ताओं की सूची"
+
+#: app/routes/($lang)._main.models.train/components/lora-training-showcase.tsx
+msgid "この画像から"
+msgstr "इस इमेज से"
 
 #: app/routes/($lang).generation._index/components/scene-3d/scene-3d-button.tsx
 #: app/routes/($lang).ip._index/route.tsx
@@ -24382,6 +24394,10 @@ msgstr "यूज़र को फ़ॉलो करने में विफ�
 #: app/routes/($lang).events.aipictors-4th-anniversary/route.tsx
 msgid " 作品"
 msgstr " कृतियाँ"
+
+#: app/routes/($lang)._main.models.train/components/lora-training-showcase.tsx
+msgid "学習の例"
+msgstr "ट्रेनिंग का उदाहरण"
 
 #: app/routes/($lang)._main.pictor-chan._index/components/pictor-chan-profile.tsx
 msgid "Aipictorsでみんなの作品を見ること"
@@ -27286,6 +27302,10 @@ msgstr "फ़ाइल चुनें"
 #: app/routes/($lang).settings.sticker/components/my-stickers-list.tsx
 msgid "タイトルで検索"
 msgstr "टाइटल से खोजें"
+
+#: app/routes/($lang)._main.models.train/components/lora-training-showcase.tsx
+msgid "学習中…"
+msgstr "ट्रेनिंग चल रही है..."
 
 #: app/routes/($lang)._main.new.image/components/image-generation-selector-dialog.tsx
 msgid "画像を読み込めませんでした。通信の良い所でもう一度お試しください"
@@ -30960,6 +30980,10 @@ msgstr "इनवाइट बोनस"
 #: app/routes/($lang)._main.help._index/components/help-sections.ts
 msgid "作品ページの「宣伝する」から！"
 msgstr "अपनी कृति के पेज पर “प्रमोट करें” से!"
+
+#: app/routes/($lang)._main.models.train/components/lora-training-showcase.tsx
+msgid "あなただけの LoRA が完成"
+msgstr "आपका अपना LoRA तैयार है"
 
 #: app/routes/($lang).generation._index/components/scene-3d/scene-3d-background-panel.tsx
 msgid "3D の画面での濃さ"
@@ -36075,6 +36099,7 @@ msgstr "टैप करने पर आपका उपलब्धिया�
 #: app/routes/($lang)._main.models.$model/components/ai-model-detail-section.tsx
 #: app/routes/($lang)._main.models.lora.$name/components/official-lora-article.tsx
 #: app/routes/($lang)._main.models.train/components/lora-training-page.tsx
+#: app/routes/($lang)._main.models.train/components/lora-training-showcase.tsx
 #: app/routes/($lang)._main.models.u.$id/components/user-model-detail.tsx
 msgid "トリガーワード"
 msgstr "ट्रिगर शब्द"
