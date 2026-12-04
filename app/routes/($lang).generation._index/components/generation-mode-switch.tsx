@@ -6,14 +6,14 @@ import { cn } from "~/lib/utils"
 
 type Props = {
   /** いま開いている画面 */
-  current: "text" | "studio"
+  current: "text" | "studio" | "video"
   isCompact?: boolean
   className?: string
 }
 
 /**
- * 「テキストから生成 ／ 構図から生成（3Dスタジオ）」の切り替え。
- * 生成画面・かんたん入口・3Dスタジオのどれからも、もう一方へ行き来できる
+ * 「テキストから生成 ／ 構図から生成（3Dスタジオ）／ 動画」の切り替え。
+ * 生成画面・かんたん入口・3Dスタジオ・動画生成のどれからも、ほかへ行き来できる
  */
 export function GenerationModeSwitch(props: Props) {
   const { t } = useLingui()
@@ -80,7 +80,16 @@ export function GenerationModeSwitch(props: Props) {
           </span>
         </Link>
       )}
-      {videoEnabled && (
+      {props.current === "video" ? (
+        <span
+          aria-current="page"
+          className={cn(itemClass, active)}
+          data-testid="mode-video"
+        >
+          <ClapperboardIcon className="size-4 shrink-0" />
+          <span className="truncate">{t`動画`}</span>
+        </span>
+      ) : videoEnabled ? (
         <Link
           to="/video-generation"
           prefetch="intent"
@@ -90,7 +99,7 @@ export function GenerationModeSwitch(props: Props) {
           <ClapperboardIcon className="size-4 shrink-0" />
           <span className="truncate">{t`動画`}</span>
         </Link>
-      )}
+      ) : null}
     </nav>
   )
 }

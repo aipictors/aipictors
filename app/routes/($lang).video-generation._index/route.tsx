@@ -4,6 +4,7 @@ import { AppMobileTabBar } from "~/components/app/app-mobile-tab-bar"
 import { SidebarProvider } from "~/components/sidebar-provider"
 import { META } from "~/config"
 import HomeHeader from "~/routes/($lang)._main._index/components/home-header"
+import { GenerationModeSwitch } from "~/routes/($lang).generation._index/components/generation-mode-switch"
 import { VideoGenerationPage } from "~/routes/($lang).video-generation._index/components/video-generation-page"
 import { createMeta } from "~/utils/create-meta"
 
@@ -34,6 +35,10 @@ export default function VideoGenerationRoute() {
         title={t`Aipictors動画生成`}
       />
       <div className="container max-w-none px-4">
+        {/* 画像生成・3Dスタジオと同じ切り替え（テキスト／構図／動画）を上に出す */}
+        <div className="flex justify-center pt-3">
+          <GenerationModeSwitch current="video" isCompact />
+        </div>
         <VideoGenerationPage />
       </div>
       <AppMobileTabBar />
