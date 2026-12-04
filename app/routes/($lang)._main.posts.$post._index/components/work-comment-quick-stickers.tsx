@@ -18,6 +18,8 @@ type Props = {
   disabled?: boolean
   onSend: (stickerId: string) => void
   onOpenAll: () => void
+  /** 置き場所に合わせた余白（既定は通常のコメント欄の左寄せ） */
+  className?: string
 }
 
 /**
@@ -65,7 +67,10 @@ export function WorkCommentQuickStickers(props: Props) {
   return (
     <section
       aria-label={t`すぐ送れるスタンプ`}
-      className="mt-3 space-y-2 rounded-2xl bg-muted/50 px-2 pt-2 pb-1 md:ml-13"
+      className={cn(
+        "mt-3 space-y-2 rounded-2xl bg-muted/50 px-2 pt-2 pb-1",
+        props.className ?? "md:ml-13",
+      )}
     >
       <div className="flex items-center justify-between gap-2 px-1">
         <p className="text-[11px] text-muted-foreground">

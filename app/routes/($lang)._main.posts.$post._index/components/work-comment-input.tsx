@@ -16,6 +16,14 @@ import { AuthContext } from "~/contexts/auth-context"
 import type { Comment } from "~/routes/($lang)._main.posts.$post._index/components/work-comment-list-utils"
 import { WorkCommentFragment } from "~/routes/($lang)._main.posts.$post._index/components/work-comment-fragment"
 import { StickerDialog } from "~/routes/($lang)._main.posts.$post._index/components/sticker-dialog"
+import { StickerButtonFragment } from "~/routes/($lang)._main.posts.$post._index/components/sticker-button"
+import { WorkCommentQuickStickers } from "~/routes/($lang)._main.posts.$post._index/components/work-comment-quick-stickers"
+import { usePinnedStickers } from "~/hooks/use-pinned-stickers"
+import {
+  readRecentStickerIds,
+  recordRecentStickerId,
+  sortStickersByRecent,
+} from "~/utils/sticker-recent"
 import { UserAvatarWithFrame } from "~/components/user/user-avatar-with-frame"
 import { toIconImageUrl } from "~/utils/with-icon-url-fallback"
 import { getApolloErrorMessage } from "~/utils/get-apollo-error-message"
@@ -178,6 +186,27 @@ export function ReplyCommentInput(props: Props) {
     skip: authContext.isLoading || authContext.isNotLoggedIn,
   })
 
+  // 通常のコメント欄と同じ「ブックマーク／最近使った」のスタンプを入力欄の下に出す
+  const { data: stickerData = null } = useQuery(viewerQuickStickersQuery, {
+    skip: authContext.isLoading || authContext.isNotLoggedIn,
+  })
+  const { pinnedStickers } = usePinnedStickers()
+  const [recentStickerIds, setRecentStickerIds] = useState<string[]>([])
+  useEffect(() => {
+    setRecentStickerIds(readRecentStickerIds())
+  }, [])
+  const recentStickers = sortStickersByRecent(
+    stickerData?.viewer?.userStickers ?? [],
+    recentStickerIds,
+  ).filter(
+    (sticker) => !pinnedStickers.some((pinned) => pinned.id === sticker.id),
+  )
+
+  const onSendSticker = async (stickerId: string) => {
+    setRecentStickerIds(recordRecentStickerId(stickerId))
+    await sendComment(comment, props.targetCommentId, stickerId)
+  }
+
   const iconUrl = data?.viewer?.user?.iconUrl ?? ""
   const avatarFrame = data?.viewer?.user?.avatarFrame ?? null
   const isDisabled = !authContext.isLoggedIn || props.isWorkOwnerBlocked
@@ -232,6 +261,16 @@ export function ReplyCommentInput(props: Props) {
             )}
           </Button>
         </div>
+        {!isDisabled && (
+          <WorkCommentQuickStickers
+            className="mt-1 ml-10"
+            pinnedStickers={pinnedStickers}
+            recentStickers={recentStickers}
+            disabled={isCreatingReplyComment}
+            onSend={(stickerId) => void onSendSticker(stickerId)}
+            onOpenAll={onOpen}
+          />
+        )}
         {props.isWorkOwnerBlocked && (
           <p className="pl-10 text-amber-600 text-xs">
             {t`このユーザーをブロック中のため、コメントとスタンプは送信できません。`}
@@ -242,7 +281,7 @@ export function ReplyCommentInput(props: Props) {
         isOpen={isOpen}
         onClose={onClose}
         onSend={async (stickerId: string) => {
-          await sendComment(comment, props.targetCommentId, stickerId)
+          await onSendSticker(stickerId)
 
           setComment("")
 
@@ -280,4 +319,16 @@ const viewerUserQuery = graphql(
       }
     }
   }`,
+)
+
+const viewerQuickStickersQuery = graphql(
+  `query ReplyQuickStickers {
+    viewer {
+      id
+      userStickers(offset: 0, limit: 5, orderBy: DATE_USED) {
+        ...StickerButton
+      }
+    }
+  }`,
+  [StickerButtonFragment],
 )
