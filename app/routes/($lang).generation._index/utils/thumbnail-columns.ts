@@ -6,9 +6,6 @@ export const MIN_THUMBNAIL_COLUMNS = 1
 
 export const MAX_THUMBNAIL_COLUMNS = 9
 
-/** ボタンで直接選べる列数 */
-export const QUICK_THUMBNAIL_COLUMNS = [1, 2, 3, 4] as const
-
 const clampColumns = (columns: number) =>
   Math.min(
     MAX_THUMBNAIL_COLUMNS,

@@ -14323,8 +14323,8 @@ msgid "弱"
 msgstr "弱"
 
 #: app/routes/($lang).generation._index/components/task-view/generation-thumbnail-columns-buttons.tsx
-msgid "サムネイルサイズ"
-msgstr "缩略图大小"
+#~ msgid "サムネイルサイズ"
+#~ msgstr "缩略图大小"
 
 #: app/routes/($lang).requests._index/route.tsx
 msgid "納品を確認して「受け取り完了」で取引が完了します。"
