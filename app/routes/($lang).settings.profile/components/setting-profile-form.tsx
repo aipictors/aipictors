@@ -123,6 +123,8 @@ export function SettingProfileForm(props: Props) {
   const [profileImage, setProfileImage] = useState("")
   const [headerImage, setHeaderImage] = useState("")
   const [supportThankYouMessage, setSupportThankYouMessage] = useState("")
+  // 感謝コメントの英語の訳（日本語以外の画面で推してくれた人に出す）
+  const [supportThankYouMessageEn, setSupportThankYouMessageEn] = useState("")
   // R18 のプロフィール（R18 のページだけに出す。空の項目は全年齢のプロフィールを出す）
   const [sensitiveHeaderImage, setSensitiveHeaderImage] = useState("")
   const [isSensitiveHeaderCleared, setIsSensitiveHeaderCleared] =
@@ -211,6 +213,11 @@ export function SettingProfileForm(props: Props) {
     )
     setSupportThankYouMessage(
       avatarFrameSettingsData?.userSetting?.supportThankYouMessage ?? "",
+    )
+    setSupportThankYouMessageEn(
+      avatarFrameSettingsData?.userSetting?.supportThankYouMessageTranslations?.find(
+        (item) => item.locale === "en",
+      )?.message ?? "",
     )
   }, [avatarFrameSettingsData])
 
@@ -336,6 +343,9 @@ export function SettingProfileForm(props: Props) {
       variables: {
         input: {
           supportThankYouMessage,
+          supportThankYouMessageTranslations: [
+            { locale: "en", message: supportThankYouMessageEn },
+          ],
         },
       },
       refetchQueries: [{ query: profileAvatarFrameSettingsQuery }],
@@ -633,6 +643,21 @@ export function SettingProfileForm(props: Props) {
               placeholder={tl`未設定時はデフォルトの感謝コメントが表示されます。`}
               value={supportThankYouMessage}
               onChange={(e) => setSupportThankYouMessage(e.target.value)}
+            />
+          </SettingsField>
+          <SettingsField
+            htmlFor="supportThankYouMessageEn"
+            label={tl`英語の感謝コメント（任意）`}
+            count={{ value: supportThankYouMessageEn.length, max: 240 }}
+            hint={tl`日本語以外の画面で推してくれた人に出します。空なら日本語の感謝コメントを出します。`}
+          >
+            <AutoResizeTextarea
+              id="supportThankYouMessageEn"
+              className={textareaClassName}
+              maxLength={240}
+              placeholder="Thank you so much for your support!"
+              value={supportThankYouMessageEn}
+              onChange={(e) => setSupportThankYouMessageEn(e.target.value)}
             />
           </SettingsField>
         </div>
@@ -1032,6 +1057,10 @@ const profileAvatarFrameSettingsQuery = graphql(
     userSetting {
       id
       supportThankYouMessage
+      supportThankYouMessageTranslations {
+        locale
+        message
+      }
       selectedUserAvatarFrame {
         id
         name
@@ -1068,6 +1097,10 @@ const updateUserSettingMutation = graphql(
     updateUserSetting(input: $input) {
       id
       supportThankYouMessage
+      supportThankYouMessageTranslations {
+        locale
+        message
+      }
       selectedUserAvatarFrame {
         id
       }

@@ -125,7 +125,7 @@ function SupportButtonContent({
   showRewardNote = true,
   triggerLabel,
 }: Props) {
-  const { t } = useLingui()
+  const { t, i18n } = useLingui()
   const supportUserOnlyErrorText = useSupportUserOnlyErrorText()
   const supportMessageErrorText = (code: string) => {
     if (code === "SUPPORT_MESSAGE_TOO_LONG") {
@@ -175,6 +175,7 @@ function SupportButtonContent({
     skip: !isOpen && !isSuccessOpen,
     variables: {
       userId: targetUserId,
+      locale: i18n.locale,
     },
   })
 
@@ -182,8 +183,9 @@ function SupportButtonContent({
   const resolvedTargetUserName = resolvedTargetUser?.name ?? targetUserName
   const resolvedTargetUserIconUrl =
     resolvedTargetUser?.iconUrl ?? targetUserIconUrl
+  // 日本語以外の画面では、相手が付けた訳（なければ英語の訳 → 日本語の文）を出す。どれも無ければ既定の文を訳して出す
   const resolvedThankYouMessage =
-    resolvedTargetUser?.supportThankYouMessage ??
+    resolvedTargetUser?.supportThankYouMessageForLocale ??
     t`応援してくれてありがとう！みんなのためにこれからも頑張るね！`
 
   useEffect(() => {
@@ -774,12 +776,12 @@ function SupportButtonContent({
 }
 
 const targetSupportUserQuery = graphql(
-  `query TargetSupportUser($userId: ID!) {
+  `query TargetSupportUser($userId: ID!, $locale: String!) {
     user(id: $userId) {
       id
       name
       iconUrl
-      supportThankYouMessage
+      supportThankYouMessageForLocale(locale: $locale)
     }
   }`,
 )

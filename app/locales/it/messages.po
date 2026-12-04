@@ -12350,6 +12350,10 @@ msgstr "La data di scadenza dello stato deve essere entro 31 giorni."
 msgid "公開しているモデルはまだありません"
 msgstr "Nessun modello pubblico per ora"
 
+#: app/routes/($lang).settings.profile/components/setting-profile-form.tsx
+msgid "英語の感謝コメント（任意）"
+msgstr "Messaggio di ringraziamento in inglese (facoltativo)"
+
 #: app/routes/($lang).generation._index/components/config-view/generation-config-scale.tsx
 msgid "CFG Scale（プロンプトへの忠実さ）"
 msgstr "Scala CFG (fedeltà al prompt)"
@@ -42370,6 +42374,10 @@ msgstr "In cima alle Opere consigliate nella pagina principale per 7 giorni"
 msgctxt "server-error"
 msgid "この作品はAI評価の対象外です"
 msgstr "Questa opera non è idonea per la valutazione IA"
+
+#: app/routes/($lang).settings.profile/components/setting-profile-form.tsx
+msgid "日本語以外の画面で推してくれた人に出します。空なら日本語の感謝コメントを出します。"
+msgstr "Mostrato a chi ti sostiene usando il sito in una lingua diversa dal giapponese. Se vuoto, viene mostrato il messaggio in giapponese."
 
 #: app/lib/prompt-keyword-labels.ts
 msgctxt "prompt-keyword"

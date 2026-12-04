@@ -6122,6 +6122,24 @@ input SubmitSubscriptionCancelSurveyInput {
   reason: String!
 }
 
+"""感謝コメントの訳（日本語以外の画面で見る人に出す）"""
+type SupportThankYouMessageTranslation {
+  """言語（en など）"""
+  locale: String!
+
+  """訳した感謝コメント"""
+  message: String!
+}
+
+"""感謝コメントの訳"""
+input SupportThankYouMessageTranslationInput {
+  """言語（en など）"""
+  locale: String!
+
+  """訳した感謝コメント。空文字で消す"""
+  message: String!
+}
+
 """App Store で買ったコインを反映する"""
 input SyncAppStoreCoinPurchasesInput {
   """
@@ -6657,6 +6675,9 @@ input UpdateUserSettingInput {
 
   """推されたときに表示する感謝コメント"""
   supportThankYouMessage: String
+
+  """感謝コメントの訳（日本語以外の画面で見る人に出す）。渡した言語だけ変え、空文字で消す。省略すると変えない"""
+  supportThankYouMessageTranslations: [SupportThankYouMessageTranslationInput!]
 }
 
 input UpdateUserStatusInput {
@@ -7215,6 +7236,14 @@ type UserNode implements Node {
   """推されたときに表示する感謝コメント"""
   supportThankYouMessage: String!
 
+  """
+  見る人の言語に合わせた感謝コメント。日本語以外は、その言語の訳 → 英語の訳 → 日本語の文の順。どれも無ければ null（画面の既定の文を出す）
+  """
+  supportThankYouMessageForLocale(
+    """見る人の画面の言語（ja / en / zh-Hans など）"""
+    locale: String!
+  ): String
+
   """X"""
   twitterAccountId: String
 
@@ -7431,6 +7460,9 @@ type UserSettingNode implements Node {
 
   """推されたときに表示する感謝コメント"""
   supportThankYouMessage: String
+
+  """感謝コメントの訳（付けた言語だけ）"""
+  supportThankYouMessageTranslations: [SupportThankYouMessageTranslation!]!
 
   """ダークモードを使用する"""
   useDarkMode: Boolean!

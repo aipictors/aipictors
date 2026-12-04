@@ -12350,6 +12350,10 @@ msgstr "Batas waktu status harus dalam 31 hari ke depan."
 msgid "公開しているモデルはまだありません"
 msgstr "Belum ada model publik"
 
+#: app/routes/($lang).settings.profile/components/setting-profile-form.tsx
+msgid "英語の感謝コメント（任意）"
+msgstr "Pesan terima kasih dalam bahasa Inggris (opsional)"
+
 #: app/routes/($lang).generation._index/components/config-view/generation-config-scale.tsx
 msgid "CFG Scale（プロンプトへの忠実さ）"
 msgstr "Skala CFG (Kepatuhan terhadap prompt)"
@@ -42369,6 +42373,10 @@ msgstr "Ditampilkan pertama di Rekomendasi Karya pada halaman utama selama 7 har
 msgctxt "server-error"
 msgid "この作品はAI評価の対象外です"
 msgstr "Karya ini tidak memenuhi syarat untuk penilaian AI"
+
+#: app/routes/($lang).settings.profile/components/setting-profile-form.tsx
+msgid "日本語以外の画面で推してくれた人に出します。空なら日本語の感謝コメントを出します。"
+msgstr "Ditampilkan kepada pendukung yang melihat situs dalam bahasa selain Jepang. Jika kosong, pesan terima kasih bahasa Jepang Anda yang ditampilkan."
 
 #: app/lib/prompt-keyword-labels.ts
 msgctxt "prompt-keyword"

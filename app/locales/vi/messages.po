@@ -12350,6 +12350,10 @@ msgstr "Thời hạn trạng thái phải trong vòng 31 ngày tới."
 msgid "公開しているモデルはまだありません"
 msgstr "Chưa có mô hình nào được công khai"
 
+#: app/routes/($lang).settings.profile/components/setting-profile-form.tsx
+msgid "英語の感謝コメント（任意）"
+msgstr "Lời cảm ơn bằng tiếng Anh (không bắt buộc)"
+
 #: app/routes/($lang).generation._index/components/config-view/generation-config-scale.tsx
 msgid "CFG Scale（プロンプトへの忠実さ）"
 msgstr "CFG Scale (Mức độ bám sát prompt)"
@@ -42369,6 +42373,10 @@ msgstr "Sẽ hiển thị đầu tiên trong phần “Tác phẩm đề xuất�
 msgctxt "server-error"
 msgid "この作品はAI評価の対象外です"
 msgstr "Tác phẩm này không thuộc diện đánh giá AI"
+
+#: app/routes/($lang).settings.profile/components/setting-profile-form.tsx
+msgid "日本語以外の画面で推してくれた人に出します。空なら日本語の感謝コメントを出します。"
+msgstr "Hiển thị cho người ủng hộ xem trang bằng ngôn ngữ khác tiếng Nhật. Nếu để trống, lời cảm ơn tiếng Nhật của bạn sẽ được hiển thị."
 
 #: app/lib/prompt-keyword-labels.ts
 msgctxt "prompt-keyword"
