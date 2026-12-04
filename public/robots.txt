@@ -159,11 +159,8 @@ Disallow: /th/login
 Disallow: /th/logout
 
 # AI の検索・回答サービスからの参照を歓迎します（作品・タグ・モデルの公開ページ）
-User-agent: OAI-SearchBot
 User-agent: ChatGPT-User
-User-agent: Claude-SearchBot
 User-agent: Claude-User
-User-agent: PerplexityBot
 User-agent: Perplexity-User
 User-agent: Google-Extended
 User-agent: Applebot-Extended
@@ -175,6 +172,49 @@ Disallow: /my
 Disallow: /new/
 Disallow: /messages
 Disallow: /notifications
+
+# AI 検索の巡回ボットは日本語と英語のページだけ読む（言語違いの作品ページは 1 回の描画に 1.4〜2.2 秒かかり、
+# OAI-SearchBot と Claude-SearchBot だけでフロントの CPU の約 4 割を占めていた）。間隔も 10 秒空けてもらう
+User-agent: OAI-SearchBot
+User-agent: Claude-SearchBot
+User-agent: PerplexityBot
+Crawl-delay: 10
+Allow: /
+Disallow: /api/
+Disallow: /admin
+Disallow: /settings
+Disallow: /my
+Disallow: /new/
+Disallow: /messages
+Disallow: /notifications
+Disallow: /zh-hant/
+Disallow: /zh-hant$
+Disallow: /ko/
+Disallow: /ko$
+Disallow: /zh-hans/
+Disallow: /zh-hans$
+Disallow: /es/
+Disallow: /es$
+Disallow: /pt/
+Disallow: /pt$
+Disallow: /ru/
+Disallow: /ru$
+Disallow: /de/
+Disallow: /de$
+Disallow: /fr/
+Disallow: /fr$
+Disallow: /it/
+Disallow: /it$
+Disallow: /id/
+Disallow: /id$
+Disallow: /hi/
+Disallow: /hi$
+Disallow: /sv/
+Disallow: /sv$
+Disallow: /vi/
+Disallow: /vi$
+Disallow: /th/
+Disallow: /th$
 
 # Bing は 1 秒に約 1 ページ読みに来ていて、検索エンジンの巡回の半分を占める（流入は Google の 6 分の 1）。間隔を空けてもらう
 # 2 秒でも作品ページの CPU の 6 割（人の少ない拠点での起動が多い）を占めていたので 10 秒にする
