@@ -2790,6 +2790,10 @@ msgstr "带有此标签的作品即为参赛作品。不能使用其他主题已
 msgid "できた作品をみんなに見てほしい！"
 msgstr "想让大家看到我的作品！"
 
+#: app/components/plus-member-notice.tsx
+msgid "ターボモード（高速生成・順番優先）と予約生成が使えます"
+msgstr "可以使用涡轮模式（高速生成·优先排队）和预约生成"
+
 #: app/lib/generation-sampler.ts
 msgid "やわらかく細かい。少し時間がかかる"
 msgstr "柔和且细腻。需要一点时间"
@@ -4238,6 +4242,10 @@ msgstr "暂无奖励"
 #: app/routes/($lang).generation_.studio/utils/studio-pair-poses.ts
 msgid "壁ドン"
 msgstr "壁咚"
+
+#: app/components/plus-member-notice.tsx
+msgid "ターボモード（高速生成・順番優先）、画像から生成（i2i）、Nano Banana が使えます"
+msgstr "可以使用涡轮模式（高速生成·优先排队）、以图生图（i2i）和 Nano Banana"
 
 #: app/routes/($lang)._main.contributors/components/contributors-view.tsx
 msgid "AipictorsのContributors一覧ページです！"
@@ -8844,6 +8852,10 @@ msgstr "全年龄"
 msgid "{working} / {total}台"
 msgstr "{working} / {total}台"
 
+#: app/routes/($lang)._main.generation.about/components/generation-about-plan-section.tsx
+msgid "1回で4枚、毎日のフリーコインも増えます。広告の非表示・画像から生成・ターボモード（高速生成・順番優先）なども使えます。"
+msgstr "一次生成 4 张，每日免费金币也会增加。还可以隐藏广告、以图生图、使用涡轮模式（高速生成·优先排队）等。"
+
 #: app/components/genre-works/genre-works-config.ts
 msgid "絵画のような景色"
 msgstr "油画般的风景"
@@ -11821,6 +11833,11 @@ msgstr "关于“{tagLabel}”的R18 AI图片"
 msgctxt "server-error"
 msgid "タグのミュートに失敗しました。"
 msgstr "屏蔽标签失败。"
+
+#: app/routes/($lang)._main.plus._index/components/plus-comparison-table.tsx
+#: app/routes/($lang)._main.plus._index/utils/to-pass-features.ts
+msgid "ターボモード（高速生成・順番優先）"
+msgstr "涡轮模式（高速生成·优先排队）"
 
 #: app/routes/($lang).generation_.studio/components/studio-person-panel.tsx
 msgid "手首・足首・親指の向きなど（数値）"
@@ -20207,8 +20224,8 @@ msgid "プロフィール・作品・コメントは、ほかの人から見え�
 msgstr "你的个人资料、作品和评论已对其他人不可见。数据仍将保留。"
 
 #: app/routes/($lang)._main.plus._index/components/plus-comparison-table.tsx
-msgid "高速生成モード"
-msgstr "高速生成模式"
+#~ msgid "高速生成モード"
+#~ msgstr "高速生成模式"
 
 #: app/routes/($lang).generation._index/components/config-view/generation-config-sampling-presets.tsx
 msgid "「{presetName}」にしました"
@@ -21700,8 +21717,8 @@ msgid "Discord の名前の横にレベルや実績を表示"
 msgstr "在 Discord 名字旁边显示你的等级和成就"
 
 #: app/routes/($lang)._main.plus._index/utils/to-pass-features.ts
-msgid "高速生成モード⚡️"
-msgstr "高速生成模式⚡️"
+#~ msgid "高速生成モード⚡️"
+#~ msgstr "高速生成模式⚡️"
 
 #: app/components/images-preview.tsx
 msgid "1 枚目から見る"
@@ -22354,8 +22371,8 @@ msgid "横伸縮"
 msgstr "水平缩放"
 
 #: app/routes/($lang)._main.generation.about/components/generation-about-plan-section.tsx
-msgid "1回で4枚、毎日のフリーコインも増えます。広告の非表示・画像から生成・高速生成モードなども使えます。"
-msgstr "每次 4 张，每日免费金币也会增加。还可使用无广告、从图片生成、高速生成模式等功能。"
+#~ msgid "1回で4枚、毎日のフリーコインも増えます。広告の非表示・画像から生成・高速生成モードなども使えます。"
+#~ msgstr "每次 4 张，每日免费金币也会增加。还可使用无广告、从图片生成、高速生成模式等功能。"
 
 #: app/routes/($lang).requests.new/route.tsx
 msgid "自由リクエスト（金額と内容を自分で決める）"
@@ -26580,8 +26597,8 @@ msgid "セミリアル"
 msgstr "半写实"
 
 #: app/components/plus-member-notice.tsx
-msgid "高速生成モードと予約生成が使えます。順番も優先されます"
-msgstr "已解锁高速模式和预约生成，并享有排队优先"
+#~ msgid "高速生成モードと予約生成が使えます。順番も優先されます"
+#~ msgstr "已解锁高速模式和预约生成，并享有排队优先"
 
 #: app/components/genre-works/genre-works-config.ts
 msgid "新着の R18 2.5D 作品"
@@ -26739,8 +26756,8 @@ msgid "お気に入り解除"
 msgstr "取消收藏"
 
 #: app/routes/($lang)._main.plus._index/utils/to-pass-features.ts
-msgid "最優先で生成（ライト・無料の方より先）"
-msgstr "最优先生成（优先于 Lite 和免费用户）"
+#~ msgid "最優先で生成（ライト・無料の方より先）"
+#~ msgstr "最优先生成（优先于 Lite 和免费用户）"
 
 #: app/components/book-reader/book-reader-styles.ts
 msgctxt "eink"
@@ -30866,8 +30883,8 @@ msgid "R18 のリンクは https:// から始まる URL で入力してくださ
 msgstr "R18 链接请输入以 https:// 开头的 URL（{invalidLink}）"
 
 #: app/routes/($lang)._main.plus._index/utils/to-pass-features.ts
-msgid "無料の方より先に生成（混んでいるとき）"
-msgstr "繁忙时优先于免费用户生成"
+#~ msgid "無料の方より先に生成（混んでいるとき）"
+#~ msgstr "繁忙时优先于免费用户生成"
 
 #: app/components/sensitive/sensitive-toggle.tsx
 msgid "含まれる可能性のある内容"
@@ -38544,6 +38561,10 @@ msgstr "拎着野餐篮"
 msgid "（削除された作品）"
 msgstr "（已删除的作品）"
 
+#: app/routes/($lang)._main.plus._index/utils/to-pass-features.ts
+msgid "ターボモード⚡️（高速生成・順番優先）"
+msgstr "涡轮模式（高速生成·优先排队） ⚡️"
+
 #: app/components/work/work-auto-moderation.tsx
 msgid "運営が確認するまで、一時的に非公開にしました。"
 msgstr "在运营团队审核前，该作品暂时设为私密。"
@@ -39961,8 +39982,8 @@ msgid "サムネイル画像"
 msgstr "缩略图"
 
 #: app/components/plus-member-notice.tsx
-msgid "画像から生成（i2i）と Nano Banana が使えます。無料の人より先に生成されます"
-msgstr "已解锁图生图和 Nano Banana，排队时也会先于免费用户"
+#~ msgid "画像から生成（i2i）と Nano Banana が使えます。無料の人より先に生成されます"
+#~ msgstr "已解锁图生图和 Nano Banana，排队时也会先于免费用户"
 
 #: app/lib/requests-api.ts
 #: app/routes/($lang).generation._index/components/submission-view/generation-coin-shortage-dialog.tsx

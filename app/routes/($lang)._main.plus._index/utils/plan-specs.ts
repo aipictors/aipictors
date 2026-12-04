@@ -118,7 +118,8 @@ export function getPlanSpec(plan: PlanKey) {
     nanoBanana: isPaid,
     geminiWeeklyImages: GEMINI_WEEKLY_IMAGES[plan],
     nanoBanana2: isStandardOrAbove,
-    fastMode: isStandardOrAbove,
+    /** ターボモード（高速生成・順番優先）。有料プランはすべて。実体は pass.priority による生成の順番 */
+    fastMode: isPaid,
     /**
      * 生成の順番（ターボモード: 有料プランはすべて最優先 → 無料。aipictors-system の pass.priority と生成ワーカーの queue-policy）
      */

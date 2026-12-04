@@ -2790,6 +2790,10 @@ msgstr "Tác phẩm có thẻ này sẽ được tính là tác phẩm dự thi.
 msgid "できた作品をみんなに見てほしい！"
 msgstr "Tôi muốn mọi người xem tác phẩm của mình!"
 
+#: app/components/plus-member-notice.tsx
+msgid "ターボモード（高速生成・順番優先）と予約生成が使えます"
+msgstr "Dùng được Chế độ turbo (tạo nhanh, ưu tiên hàng đợi) và tạo ảnh theo lịch"
+
 #: app/lib/generation-sampler.ts
 msgid "やわらかく細かい。少し時間がかかる"
 msgstr "Mềm mại và chi tiết. Hơi tốn thời gian một chút"
@@ -4238,6 +4242,10 @@ msgstr "Chưa có phần thưởng nào"
 #: app/routes/($lang).generation_.studio/utils/studio-pair-poses.ts
 msgid "壁ドン"
 msgstr "Dồn vào tường"
+
+#: app/components/plus-member-notice.tsx
+msgid "ターボモード（高速生成・順番優先）、画像から生成（i2i）、Nano Banana が使えます"
+msgstr "Dùng được Chế độ turbo (tạo nhanh, ưu tiên hàng đợi), tạo từ ảnh (i2i) và Nano Banana"
 
 #: app/routes/($lang)._main.contributors/components/contributors-view.tsx
 msgid "AipictorsのContributors一覧ページです！"
@@ -8845,6 +8853,10 @@ msgstr "Mọi lứa tuổi"
 msgid "{working} / {total}台"
 msgstr "{working} / {total} máy"
 
+#: app/routes/($lang)._main.generation.about/components/generation-about-plan-section.tsx
+msgid "1回で4枚、毎日のフリーコインも増えます。広告の非表示・画像から生成・ターボモード（高速生成・順番優先）なども使えます。"
+msgstr "4 ảnh mỗi lần và nhiều xu hằng ngày hơn, cùng với ẩn quảng cáo, tạo từ ảnh, Chế độ turbo (tạo nhanh, ưu tiên hàng đợi) và nhiều hơn nữa."
+
 #: app/components/genre-works/genre-works-config.ts
 msgid "絵画のような景色"
 msgstr "Phong cảnh như tranh vẽ"
@@ -11822,6 +11834,11 @@ msgstr "Về ảnh AI R18 của \"{tagLabel}\""
 msgctxt "server-error"
 msgid "タグのミュートに失敗しました。"
 msgstr "Tắt thông báo thẻ không thành công."
+
+#: app/routes/($lang)._main.plus._index/components/plus-comparison-table.tsx
+#: app/routes/($lang)._main.plus._index/utils/to-pass-features.ts
+msgid "ターボモード（高速生成・順番優先）"
+msgstr "Chế độ turbo (tạo nhanh, ưu tiên hàng đợi)"
 
 #: app/routes/($lang).generation_.studio/components/studio-person-panel.tsx
 msgid "手首・足首・親指の向きなど（数値）"
@@ -20208,8 +20225,8 @@ msgid "プロフィール・作品・コメントは、ほかの人から見え�
 msgstr "Hồ sơ, tác phẩm và bình luận của bạn đã bị ẩn khỏi người khác. Dữ liệu của bạn vẫn được giữ nguyên."
 
 #: app/routes/($lang)._main.plus._index/components/plus-comparison-table.tsx
-msgid "高速生成モード"
-msgstr "Chế độ tạo nhanh"
+#~ msgid "高速生成モード"
+#~ msgstr "Chế độ tạo nhanh"
 
 #: app/routes/($lang).generation._index/components/config-view/generation-config-sampling-presets.tsx
 msgid "「{presetName}」にしました"
@@ -21701,8 +21718,8 @@ msgid "Discord の名前の横にレベルや実績を表示"
 msgstr "Hiển thị cấp độ và thành tích cạnh tên Discord"
 
 #: app/routes/($lang)._main.plus._index/utils/to-pass-features.ts
-msgid "高速生成モード⚡️"
-msgstr "Chế độ tạo nhanh⚡️"
+#~ msgid "高速生成モード⚡️"
+#~ msgstr "Chế độ tạo nhanh⚡️"
 
 #: app/components/images-preview.tsx
 msgid "1 枚目から見る"
@@ -22355,8 +22372,8 @@ msgid "横伸縮"
 msgstr "Kéo giãn ngang"
 
 #: app/routes/($lang)._main.generation.about/components/generation-about-plan-section.tsx
-msgid "1回で4枚、毎日のフリーコインも増えます。広告の非表示・画像から生成・高速生成モードなども使えます。"
-msgstr "Tạo 4 ảnh mỗi lần và tăng xu miễn phí mỗi ngày. Bạn cũng có thể ẩn quảng cáo, tạo từ hình ảnh, dùng chế độ tạo nhanh và nhiều tính năng khác."
+#~ msgid "1回で4枚、毎日のフリーコインも増えます。広告の非表示・画像から生成・高速生成モードなども使えます。"
+#~ msgstr "Tạo 4 ảnh mỗi lần và tăng xu miễn phí mỗi ngày. Bạn cũng có thể ẩn quảng cáo, tạo từ hình ảnh, dùng chế độ tạo nhanh và nhiều tính năng khác."
 
 #: app/routes/($lang).requests.new/route.tsx
 msgid "自由リクエスト（金額と内容を自分で決める）"
@@ -26581,8 +26598,8 @@ msgid "セミリアル"
 msgstr "Bán thực tế"
 
 #: app/components/plus-member-notice.tsx
-msgid "高速生成モードと予約生成が使えます。順番も優先されます"
-msgstr "Chế độ tạo tốc độ cao và tạo theo lịch được mở khóa, đồng thời được ưu tiên xếp hàng"
+#~ msgid "高速生成モードと予約生成が使えます。順番も優先されます"
+#~ msgstr "Chế độ tạo tốc độ cao và tạo theo lịch được mở khóa, đồng thời được ưu tiên xếp hàng"
 
 #: app/components/genre-works/genre-works-config.ts
 msgid "新着の R18 2.5D 作品"
@@ -26740,8 +26757,8 @@ msgid "お気に入り解除"
 msgstr "Bỏ yêu thích"
 
 #: app/routes/($lang)._main.plus._index/utils/to-pass-features.ts
-msgid "最優先で生成（ライト・無料の方より先）"
-msgstr "Ưu tiên tạo cao nhất (trước cả người dùng Lite và miễn phí)"
+#~ msgid "最優先で生成（ライト・無料の方より先）"
+#~ msgstr "Ưu tiên tạo cao nhất (trước cả người dùng Lite và miễn phí)"
 
 #: app/components/book-reader/book-reader-styles.ts
 msgctxt "eink"
@@ -30867,8 +30884,8 @@ msgid "R18 のリンクは https:// から始まる URL で入力してくださ
 msgstr "Vui lòng nhập liên kết R18 bằng URL bắt đầu bằng https:// ({invalidLink})"
 
 #: app/routes/($lang)._main.plus._index/utils/to-pass-features.ts
-msgid "無料の方より先に生成（混んでいるとき）"
-msgstr "Được tạo trước người dùng miễn phí (khi đông)"
+#~ msgid "無料の方より先に生成（混んでいるとき）"
+#~ msgstr "Được tạo trước người dùng miễn phí (khi đông)"
 
 #: app/components/sensitive/sensitive-toggle.tsx
 msgid "含まれる可能性のある内容"
@@ -38545,6 +38562,10 @@ msgstr "Đang cầm giỏ dã ngoại"
 msgid "（削除された作品）"
 msgstr "(tác phẩm đã xóa)"
 
+#: app/routes/($lang)._main.plus._index/utils/to-pass-features.ts
+msgid "ターボモード⚡️（高速生成・順番優先）"
+msgstr "Chế độ turbo (tạo nhanh, ưu tiên hàng đợi) ⚡️"
+
 #: app/components/work/work-auto-moderation.tsx
 msgid "運営が確認するまで、一時的に非公開にしました。"
 msgstr "Tạm thời ẩn cho đến khi ban quản trị kiểm duyệt."
@@ -39962,8 +39983,8 @@ msgid "サムネイル画像"
 msgstr "Ảnh thu nhỏ"
 
 #: app/components/plus-member-notice.tsx
-msgid "画像から生成（i2i）と Nano Banana が使えます。無料の人より先に生成されます"
-msgstr "Bạn có thể tạo từ hình ảnh (i2i) và sử dụng Nano Banana. Lượt tạo của bạn sẽ được ưu tiên hơn người dùng miễn phí"
+#~ msgid "画像から生成（i2i）と Nano Banana が使えます。無料の人より先に生成されます"
+#~ msgstr "Bạn có thể tạo từ hình ảnh (i2i) và sử dụng Nano Banana. Lượt tạo của bạn sẽ được ưu tiên hơn người dùng miễn phí"
 
 #: app/lib/requests-api.ts
 #: app/routes/($lang).generation._index/components/submission-view/generation-coin-shortage-dialog.tsx
