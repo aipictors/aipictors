@@ -390,6 +390,31 @@ export function CreatorRewardsPage() {
                       </NeedItem>
                     </ul>
                   </div>
+                  <details
+                    className="rounded-lg border p-3 text-sm"
+                    open={needsMore}
+                  >
+                    <summary className="cursor-pointer font-semibold">
+                      {tl`書類の写真が「ぼやけている」「読み取れない」と言われたら`}
+                    </summary>
+                    <ul className="mt-2 list-disc space-y-1 pl-5 text-muted-foreground leading-6">
+                      <li>
+                        {tl`明るい部屋で、書類を暗い色の机の上に置き、真上から撮ってください`}
+                      </li>
+                      <li>
+                        {tl`フラッシュは切り、光が反射して文字が白く飛ばないようにしてください`}
+                      </li>
+                      <li>
+                        {tl`書類の四隅がすべて写るようにし、指で隠さないでください`}
+                      </li>
+                      <li>
+                        {tl`撮ったらピントが合っているか拡大して確かめてください。スクリーンショットや加工した画像は通りません`}
+                      </li>
+                      <li>
+                        {tl`パソコンのカメラはぼやけやすいので、パソコンで進めているときはスマホで撮った写真を使ってください`}
+                      </li>
+                    </ul>
+                  </details>
                   <Button
                     size="lg"
                     className="w-full md:w-auto"

@@ -1,4 +1,6 @@
 import { useLingui } from "@lingui/react/macro"
+import { LightbulbIcon } from "lucide-react"
+import { Link } from "~/lib/app/locale-router"
 import { cn } from "~/lib/utils"
 import {
   LEAVE_SURVEY_MIN_TEXT,
@@ -7,10 +9,11 @@ import {
   leaveSurveyMissing,
   leaveSurveyReasons,
   visibleLeaveSurveyGroups,
+  visibleLeaveSurveyHints,
 } from "~/utils/leave-survey"
 
 /**
- * 解約・退会の理由のアンケート（主な理由 → 理由ごとの追加質問（複数選択・必須） → 詳しい説明（必須） → 改善してほしいこと（任意））
+ * 解約・退会の理由のアンケート（主な理由 → 理由ごとの追加質問（複数選択・必須） → やめなくても解決できる案内 → 詳しい説明（必須） → 改善してほしいこと（任意））
  * 質問の中身は app/utils/leave-survey.ts
  */
 export function LeaveSurveyFields(props: {
@@ -23,6 +26,7 @@ export function LeaveSurveyFields(props: {
   const reasons = leaveSurveyReasons(props.kind)
   const reason = reasons.find((item) => item.value === props.value.reason)
   const groups = visibleLeaveSurveyGroups(reason, props.value.choices)
+  const hints = visibleLeaveSurveyHints(reason, props.value.choices)
   const textLength = props.value.text.trim().length
   const missing = leaveSurveyMissing(props.kind, props.value)
 
@@ -107,6 +111,39 @@ export function LeaveSurveyFields(props: {
               </div>
             </div>
           ))}
+          {hints.length > 0 && (
+            <div className="grid gap-2 rounded-lg border border-amber-400/60 bg-amber-50/70 p-3 text-sm dark:bg-amber-950/20">
+              <p className="flex items-center gap-1.5 font-medium">
+                <LightbulbIcon className="size-4 text-amber-500" />
+                {tl`やめなくても解決できるかもしれません`}
+              </p>
+              {hints.map((hint) => (
+                <div
+                  key={hint.text.id ?? hint.text.message}
+                  className="grid gap-1"
+                >
+                  <p className="text-muted-foreground leading-6">
+                    {i18n._(hint.text)}
+                  </p>
+                  {hint.links && (
+                    <div className="flex flex-wrap gap-x-3 gap-y-1">
+                      {hint.links.map((link) => (
+                        <Link
+                          key={link.to}
+                          to={link.to}
+                          target="_blank"
+                          rel="noopener noreferrer"
+                          className="text-blue-500 underline-offset-2 hover:underline"
+                        >
+                          {i18n._(link.label)}
+                        </Link>
+                      ))}
+                    </div>
+                  )}
+                </div>
+              ))}
+            </div>
+          )}
           {reason.text && (
             <div className="grid gap-1.5">
               <p className="font-medium text-sm">
