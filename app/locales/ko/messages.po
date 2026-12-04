@@ -2790,10 +2790,6 @@ msgstr "이 태그가 붙은 작품이 참여 작품이 돼요. 다른 주제에
 msgid "できた作品をみんなに見てほしい！"
 msgstr "내 작품을 모두에게 보여 주고 싶어!"
 
-#: app/components/plus-member-notice.tsx
-msgid "ターボモード（高速生成・順番優先）と予約生成が使えます"
-msgstr "터보 모드(고속 생성·순서 우선)와 예약 생성을 사용할 수 있어요"
-
 #: app/lib/generation-sampler.ts
 msgid "やわらかく細かい。少し時間がかかる"
 msgstr "부드럽고 섬세해요. 시간이 조금 더 걸려요"
@@ -4242,10 +4238,6 @@ msgstr "아직 보상이 없어요"
 #: app/routes/($lang).generation_.studio/utils/studio-pair-poses.ts
 msgid "壁ドン"
 msgstr "벽치기"
-
-#: app/components/plus-member-notice.tsx
-msgid "ターボモード（高速生成・順番優先）、画像から生成（i2i）、Nano Banana が使えます"
-msgstr "터보 모드(고속 생성·순서 우선), 이미지로 생성(i2i), Nano Banana를 사용할 수 있어요"
 
 #: app/routes/($lang)._main.contributors/components/contributors-view.tsx
 msgid "AipictorsのContributors一覧ページです！"
@@ -8852,10 +8844,6 @@ msgstr "전체 이용가"
 msgid "{working} / {total}台"
 msgstr "{working} / {total}대"
 
-#: app/routes/($lang)._main.generation.about/components/generation-about-plan-section.tsx
-msgid "1回で4枚、毎日のフリーコインも増えます。広告の非表示・画像から生成・ターボモード（高速生成・順番優先）なども使えます。"
-msgstr "한 번에 4장, 매일 받는 프리 코인도 늘어나요. 광고 숨기기, 이미지로 생성, 터보 모드(고속 생성·순서 우선) 등도 사용할 수 있어요."
-
 #: app/components/genre-works/genre-works-config.ts
 msgid "絵画のような景色"
 msgstr "그림 같은 풍경"
@@ -11833,11 +11821,6 @@ msgstr "‘{tagLabel}’ R18 AI 일러스트 소개"
 msgctxt "server-error"
 msgid "タグのミュートに失敗しました。"
 msgstr "태그 뮤트(음소거)에 실패했습니다."
-
-#: app/routes/($lang)._main.plus._index/components/plus-comparison-table.tsx
-#: app/routes/($lang)._main.plus._index/utils/to-pass-features.ts
-msgid "ターボモード（高速生成・順番優先）"
-msgstr "터보 모드(고속 생성·순서 우선)"
 
 #: app/routes/($lang).generation_.studio/components/studio-person-panel.tsx
 msgid "手首・足首・親指の向きなど（数値）"
@@ -20223,8 +20206,8 @@ msgid "プロフィール・作品・コメントは、ほかの人から見え�
 msgstr "프로필, 작품, 댓글이 다른 사람에게 보이지 않게 되었어요. 데이터는 그대로 남아 있어요."
 
 #: app/routes/($lang)._main.plus._index/components/plus-comparison-table.tsx
-#~ msgid "高速生成モード"
-#~ msgstr "고속 생성 모드"
+msgid "高速生成モード"
+msgstr "고속 생성 모드"
 
 #: app/routes/($lang).generation._index/components/config-view/generation-config-sampling-presets.tsx
 msgid "「{presetName}」にしました"
@@ -21716,8 +21699,8 @@ msgid "Discord の名前の横にレベルや実績を表示"
 msgstr "Discord 이름 옆에 레벨과 업적을 표시해 보세요"
 
 #: app/routes/($lang)._main.plus._index/utils/to-pass-features.ts
-#~ msgid "高速生成モード⚡️"
-#~ msgstr "고속 생성 모드 ⚡️"
+msgid "高速生成モード⚡️"
+msgstr "고속 생성 모드 ⚡️"
 
 #: app/components/images-preview.tsx
 msgid "1 枚目から見る"
@@ -22370,8 +22353,8 @@ msgid "横伸縮"
 msgstr "가로 신축"
 
 #: app/routes/($lang)._main.generation.about/components/generation-about-plan-section.tsx
-#~ msgid "1回で4枚、毎日のフリーコインも増えます。広告の非表示・画像から生成・高速生成モードなども使えます。"
-#~ msgstr "1회 4장, 매일 받는 무료 코인도 늘어나요. 광고 숨기기, 이미지로 생성, 고속 생성 모드 등도 이용할 수 있어요."
+msgid "1回で4枚、毎日のフリーコインも増えます。広告の非表示・画像から生成・高速生成モードなども使えます。"
+msgstr "1회 4장, 매일 받는 무료 코인도 늘어나요. 광고 숨기기, 이미지로 생성, 고속 생성 모드 등도 이용할 수 있어요."
 
 #: app/routes/($lang).requests.new/route.tsx
 msgid "自由リクエスト（金額と内容を自分で決める）"
@@ -26596,8 +26579,8 @@ msgid "セミリアル"
 msgstr "세미리얼"
 
 #: app/components/plus-member-notice.tsx
-#~ msgid "高速生成モードと予約生成が使えます。順番も優先されます"
-#~ msgstr "고속 모드와 예약 생성을 사용할 수 있고, 대기열에서도 우선돼요"
+msgid "高速生成モードと予約生成が使えます。順番も優先されます"
+msgstr "고속 모드와 예약 생성을 사용할 수 있고, 대기열에서도 우선돼요"
 
 #: app/components/genre-works/genre-works-config.ts
 msgid "新着の R18 2.5D 作品"
@@ -26755,8 +26738,8 @@ msgid "お気に入り解除"
 msgstr "즐겨찾기 해제"
 
 #: app/routes/($lang)._main.plus._index/utils/to-pass-features.ts
-#~ msgid "最優先で生成（ライト・無料の方より先）"
-#~ msgstr "대기열 최우선, Lite와 무료 사용자보다 먼저"
+msgid "最優先で生成（ライト・無料の方より先）"
+msgstr "대기열 최우선, Lite와 무료 사용자보다 먼저"
 
 #: app/components/book-reader/book-reader-styles.ts
 msgctxt "eink"
@@ -30882,8 +30865,8 @@ msgid "R18 のリンクは https:// から始まる URL で入力してくださ
 msgstr "R18 링크는 https://로 시작하는 URL로 입력해 주세요({invalidLink})"
 
 #: app/routes/($lang)._main.plus._index/utils/to-pass-features.ts
-#~ msgid "無料の方より先に生成（混んでいるとき）"
-#~ msgstr "혼잡할 때 무료 사용자보다 먼저 생성"
+msgid "無料の方より先に生成（混んでいるとき）"
+msgstr "혼잡할 때 무료 사용자보다 먼저 생성"
 
 #: app/components/sensitive/sensitive-toggle.tsx
 msgid "含まれる可能性のある内容"
@@ -38560,10 +38543,6 @@ msgstr "피크닉 바구니를 들고 있는"
 msgid "（削除された作品）"
 msgstr "(삭제된 작품)"
 
-#: app/routes/($lang)._main.plus._index/utils/to-pass-features.ts
-msgid "ターボモード⚡️（高速生成・順番優先）"
-msgstr "터보 모드(고속 생성·순서 우선) ⚡️"
-
 #: app/components/work/work-auto-moderation.tsx
 msgid "運営が確認するまで、一時的に非公開にしました。"
 msgstr "운영팀이 검토할 때까지 작품이 비공개로 전환되었어요."
@@ -39981,8 +39960,8 @@ msgid "サムネイル画像"
 msgstr "썸네일 이미지"
 
 #: app/components/plus-member-notice.tsx
-#~ msgid "画像から生成（i2i）と Nano Banana が使えます。無料の人より先に生成されます"
-#~ msgstr "이미지로 생성(i2i)과 Nano Banana를 사용할 수 있고, 무료 사용자보다 먼저 생성돼요"
+msgid "画像から生成（i2i）と Nano Banana が使えます。無料の人より先に生成されます"
+msgstr "이미지로 생성(i2i)과 Nano Banana를 사용할 수 있고, 무료 사용자보다 먼저 생성돼요"
 
 #: app/lib/requests-api.ts
 #: app/routes/($lang).generation._index/components/submission-view/generation-coin-shortage-dialog.tsx

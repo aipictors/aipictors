@@ -2790,10 +2790,6 @@ msgstr "Werke mit diesem Tag werden zu Beiträgen. Tags, die für andere Themen 
 msgid "できた作品をみんなに見てほしい！"
 msgstr "Ich möchte, dass alle mein Werk sehen!"
 
-#: app/components/plus-member-notice.tsx
-msgid "ターボモード（高速生成・順番優先）と予約生成が使えます"
-msgstr "Turbo-Modus (schnell, bevorzugte Warteschlange) und geplante Generierung sind verfügbar"
-
 #: app/lib/generation-sampler.ts
 msgid "やわらかく細かい。少し時間がかかる"
 msgstr "Weich und detailliert. Etwas langsamer"
@@ -4242,10 +4238,6 @@ msgstr "Noch keine Belohnungen"
 #: app/routes/($lang).generation_.studio/utils/studio-pair-poses.ts
 msgid "壁ドン"
 msgstr "Wall-Pin"
-
-#: app/components/plus-member-notice.tsx
-msgid "ターボモード（高速生成・順番優先）、画像から生成（i2i）、Nano Banana が使えます"
-msgstr "Turbo-Modus (schnell, bevorzugte Warteschlange), Bild-zu-Bild (i2i) und Nano Banana sind verfügbar"
 
 #: app/routes/($lang)._main.contributors/components/contributors-view.tsx
 msgid "AipictorsのContributors一覧ページです！"
@@ -8852,10 +8844,6 @@ msgstr "Für alle Altersgruppen"
 msgid "{working} / {total}台"
 msgstr "{working} / {total}"
 
-#: app/routes/($lang)._main.generation.about/components/generation-about-plan-section.tsx
-msgid "1回で4枚、毎日のフリーコインも増えます。広告の非表示・画像から生成・ターボモード（高速生成・順番優先）なども使えます。"
-msgstr "4 Bilder pro Anfrage und mehr tägliche Coins, dazu werbefreies Surfen, Bild-zu-Bild, Turbo-Modus (schnell, bevorzugte Warteschlange) und mehr."
-
 #: app/components/genre-works/genre-works-config.ts
 msgid "絵画のような景色"
 msgstr "Malerische Landschaften"
@@ -11833,11 +11821,6 @@ msgstr "Über R18-KI-Bilder zu „{tagLabel}“"
 msgctxt "server-error"
 msgid "タグのミュートに失敗しました。"
 msgstr "Das Stummschalten des Tags ist fehlgeschlagen."
-
-#: app/routes/($lang)._main.plus._index/components/plus-comparison-table.tsx
-#: app/routes/($lang)._main.plus._index/utils/to-pass-features.ts
-msgid "ターボモード（高速生成・順番優先）"
-msgstr "Turbo-Modus (schnell, bevorzugte Warteschlange)"
 
 #: app/routes/($lang).generation_.studio/components/studio-person-panel.tsx
 msgid "手首・足首・親指の向きなど（数値）"
@@ -20224,8 +20207,8 @@ msgid "プロフィール・作品・コメントは、ほかの人から見え�
 msgstr "Dein Profil, deine Werke und Kommentare sind nun für andere verborgen. Deine Daten bleiben unverändert erhalten."
 
 #: app/routes/($lang)._main.plus._index/components/plus-comparison-table.tsx
-#~ msgid "高速生成モード"
-#~ msgstr "Schnellmodus"
+msgid "高速生成モード"
+msgstr "Schnellmodus"
 
 #: app/routes/($lang).generation._index/components/config-view/generation-config-sampling-presets.tsx
 msgid "「{presetName}」にしました"
@@ -21717,8 +21700,8 @@ msgid "Discord の名前の横にレベルや実績を表示"
 msgstr "Level und Erfolge neben deinem Discord-Namen anzeigen"
 
 #: app/routes/($lang)._main.plus._index/utils/to-pass-features.ts
-#~ msgid "高速生成モード⚡️"
-#~ msgstr "Schnellmodus ⚡️"
+msgid "高速生成モード⚡️"
+msgstr "Schnellmodus ⚡️"
 
 #: app/components/images-preview.tsx
 msgid "1 枚目から見る"
@@ -22371,8 +22354,8 @@ msgid "横伸縮"
 msgstr "Horizontale Skalierung"
 
 #: app/routes/($lang)._main.generation.about/components/generation-about-plan-section.tsx
-#~ msgid "1回で4枚、毎日のフリーコインも増えます。広告の非表示・画像から生成・高速生成モードなども使えます。"
-#~ msgstr "4 Bilder pro Generierung und mehr tägliche Gratis-Münzen, plus werbefreies Surfen, Bild-zu-Bild, Schnellmodus und mehr."
+msgid "1回で4枚、毎日のフリーコインも増えます。広告の非表示・画像から生成・高速生成モードなども使えます。"
+msgstr "4 Bilder pro Generierung und mehr tägliche Gratis-Münzen, plus werbefreies Surfen, Bild-zu-Bild, Schnellmodus und mehr."
 
 #: app/routes/($lang).requests.new/route.tsx
 msgid "自由リクエスト（金額と内容を自分で決める）"
@@ -26597,8 +26580,8 @@ msgid "セミリアル"
 msgstr "Semi-Real"
 
 #: app/components/plus-member-notice.tsx
-#~ msgid "高速生成モードと予約生成が使えます。順番も優先されます"
-#~ msgstr "Schnell-Generierung und geplante Generierung sind freigeschaltet, mit Warteschlangenpriorität"
+msgid "高速生成モードと予約生成が使えます。順番も優先されます"
+msgstr "Schnell-Generierung und geplante Generierung sind freigeschaltet, mit Warteschlangenpriorität"
 
 #: app/components/genre-works/genre-works-config.ts
 msgid "新着の R18 2.5D 作品"
@@ -26756,8 +26739,8 @@ msgid "お気に入り解除"
 msgstr "Aus Favoriten entfernen"
 
 #: app/routes/($lang)._main.plus._index/utils/to-pass-features.ts
-#~ msgid "最優先で生成（ライト・無料の方より先）"
-#~ msgstr "Zuerst in der Warteschlange, vor Lite- und Gratis-Nutzern"
+msgid "最優先で生成（ライト・無料の方より先）"
+msgstr "Zuerst in der Warteschlange, vor Lite- und Gratis-Nutzern"
 
 #: app/components/book-reader/book-reader-styles.ts
 msgctxt "eink"
@@ -30883,8 +30866,8 @@ msgid "R18 のリンクは https:// から始まる URL で入力してくださ
 msgstr "R18-Links müssen als URL eingegeben werden, die mit https:// beginnt ({invalidLink})"
 
 #: app/routes/($lang)._main.plus._index/utils/to-pass-features.ts
-#~ msgid "無料の方より先に生成（混んでいるとき）"
-#~ msgstr "Bei hoher Auslastung vor Gratis-Nutzern generiert"
+msgid "無料の方より先に生成（混んでいるとき）"
+msgstr "Bei hoher Auslastung vor Gratis-Nutzern generiert"
 
 #: app/components/sensitive/sensitive-toggle.tsx
 msgid "含まれる可能性のある内容"
@@ -38561,10 +38544,6 @@ msgstr "Einen Picknickkorb halten"
 msgid "（削除された作品）"
 msgstr "(Gelöschtes Werk)"
 
-#: app/routes/($lang)._main.plus._index/utils/to-pass-features.ts
-msgid "ターボモード⚡️（高速生成・順番優先）"
-msgstr "Turbo-Modus (schnell, bevorzugte Warteschlange) ⚡️"
-
 #: app/components/work/work-auto-moderation.tsx
 msgid "運営が確認するまで、一時的に非公開にしました。"
 msgstr "Vorübergehend verborgen, bis das Team es überprüft hat."
@@ -39982,8 +39961,8 @@ msgid "サムネイル画像"
 msgstr "Thumbnail-Bild"
 
 #: app/components/plus-member-notice.tsx
-#~ msgid "画像から生成（i2i）と Nano Banana が使えます。無料の人より先に生成されます"
-#~ msgstr "Generierung aus Bild (i2i) und Nano Banana sind verfügbar, und du bist vor kostenlosen Nutzern an der Reihe"
+msgid "画像から生成（i2i）と Nano Banana が使えます。無料の人より先に生成されます"
+msgstr "Generierung aus Bild (i2i) und Nano Banana sind verfügbar, und du bist vor kostenlosen Nutzern an der Reihe"
 
 #: app/lib/requests-api.ts
 #: app/routes/($lang).generation._index/components/submission-view/generation-coin-shortage-dialog.tsx

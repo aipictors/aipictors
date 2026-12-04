@@ -272,9 +272,9 @@ export function NewMemberGuide(props: { className?: string }) {
   const items = [
     tl`同時生成枚数を${spec.imagesPerRequest}枚にすると、1回で${spec.imagesPerRequest}枚まとめて作れます`,
     tl`毎日 ${spec.dailyFreeCoins.toLocaleString()} コイン（${spec.dailyImages}枚分）が届きます。使わなかった分は翌日に持ち越せません`,
-    spec.reservation
-      ? tl`ターボモード（高速生成・順番優先）と予約生成が使えます`
-      : tl`ターボモード（高速生成・順番優先）、画像から生成（i2i）、Nano Banana が使えます`,
+    spec.fastMode
+      ? tl`高速生成モードと予約生成が使えます。順番も優先されます`
+      : tl`画像から生成（i2i）と Nano Banana が使えます。無料の人より先に生成されます`,
   ]
 
   return (

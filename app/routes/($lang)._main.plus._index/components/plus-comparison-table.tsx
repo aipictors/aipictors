@@ -119,7 +119,7 @@ export function PlusComparisonTable() {
           : tl`現在は未対応`,
     },
     {
-      label: tl`ターボモード（高速生成・順番優先）`,
+      label: tl`高速生成モード`,
       value: (spec) => spec.fastMode,
     },
     {

@@ -2790,10 +2790,6 @@ msgstr "このタグが付いた作品が参加作品になります。ほかの
 msgid "できた作品をみんなに見てほしい！"
 msgstr "できた作品をみんなに見てほしい！"
 
-#: app/components/plus-member-notice.tsx
-msgid "ターボモード（高速生成・順番優先）と予約生成が使えます"
-msgstr "ターボモード（高速生成・順番優先）と予約生成が使えます"
-
 #: app/lib/generation-sampler.ts
 msgid "やわらかく細かい。少し時間がかかる"
 msgstr "やわらかく細かい。少し時間がかかる"
@@ -4242,10 +4238,6 @@ msgstr "まだ報酬はありません"
 #: app/routes/($lang).generation_.studio/utils/studio-pair-poses.ts
 msgid "壁ドン"
 msgstr "壁ドン"
-
-#: app/components/plus-member-notice.tsx
-msgid "ターボモード（高速生成・順番優先）、画像から生成（i2i）、Nano Banana が使えます"
-msgstr "ターボモード（高速生成・順番優先）、画像から生成（i2i）、Nano Banana が使えます"
 
 #: app/routes/($lang)._main.contributors/components/contributors-view.tsx
 msgid "AipictorsのContributors一覧ページです！"
@@ -8852,10 +8844,6 @@ msgstr "全年齢"
 msgid "{working} / {total}台"
 msgstr "{working} / {total}台"
 
-#: app/routes/($lang)._main.generation.about/components/generation-about-plan-section.tsx
-msgid "1回で4枚、毎日のフリーコインも増えます。広告の非表示・画像から生成・ターボモード（高速生成・順番優先）なども使えます。"
-msgstr "1回で4枚、毎日のフリーコインも増えます。広告の非表示・画像から生成・ターボモード（高速生成・順番優先）なども使えます。"
-
 #: app/components/genre-works/genre-works-config.ts
 msgid "絵画のような景色"
 msgstr "絵画のような景色"
@@ -11833,11 +11821,6 @@ msgstr "「{tagLabel}」のR18 AIイラストについて"
 msgctxt "server-error"
 msgid "タグのミュートに失敗しました。"
 msgstr "タグのミュートに失敗しました。"
-
-#: app/routes/($lang)._main.plus._index/components/plus-comparison-table.tsx
-#: app/routes/($lang)._main.plus._index/utils/to-pass-features.ts
-msgid "ターボモード（高速生成・順番優先）"
-msgstr "ターボモード（高速生成・順番優先）"
 
 #: app/routes/($lang).generation_.studio/components/studio-person-panel.tsx
 msgid "手首・足首・親指の向きなど（数値）"
@@ -20224,8 +20207,8 @@ msgid "プロフィール・作品・コメントは、ほかの人から見え�
 msgstr "プロフィール・作品・コメントは、ほかの人から見えなくなりました。データはそのまま残っています。"
 
 #: app/routes/($lang)._main.plus._index/components/plus-comparison-table.tsx
-#~ msgid "高速生成モード"
-#~ msgstr "高速生成モード"
+msgid "高速生成モード"
+msgstr "高速生成モード"
 
 #: app/routes/($lang).generation._index/components/config-view/generation-config-sampling-presets.tsx
 msgid "「{presetName}」にしました"
@@ -21717,8 +21700,8 @@ msgid "Discord の名前の横にレベルや実績を表示"
 msgstr "Discord の名前の横にレベルや実績を表示"
 
 #: app/routes/($lang)._main.plus._index/utils/to-pass-features.ts
-#~ msgid "高速生成モード⚡️"
-#~ msgstr "高速生成モード⚡️"
+msgid "高速生成モード⚡️"
+msgstr "高速生成モード⚡️"
 
 #: app/components/images-preview.tsx
 msgid "1 枚目から見る"
@@ -22371,8 +22354,8 @@ msgid "横伸縮"
 msgstr "横伸縮"
 
 #: app/routes/($lang)._main.generation.about/components/generation-about-plan-section.tsx
-#~ msgid "1回で4枚、毎日のフリーコインも増えます。広告の非表示・画像から生成・高速生成モードなども使えます。"
-#~ msgstr "1回で4枚、毎日のフリーコインも増えます。広告の非表示・画像から生成・高速生成モードなども使えます。"
+msgid "1回で4枚、毎日のフリーコインも増えます。広告の非表示・画像から生成・高速生成モードなども使えます。"
+msgstr "1回で4枚、毎日のフリーコインも増えます。広告の非表示・画像から生成・高速生成モードなども使えます。"
 
 #: app/routes/($lang).requests.new/route.tsx
 msgid "自由リクエスト（金額と内容を自分で決める）"
@@ -26597,8 +26580,8 @@ msgid "セミリアル"
 msgstr "セミリアル"
 
 #: app/components/plus-member-notice.tsx
-#~ msgid "高速生成モードと予約生成が使えます。順番も優先されます"
-#~ msgstr "高速生成モードと予約生成が使えます。順番も優先されます"
+msgid "高速生成モードと予約生成が使えます。順番も優先されます"
+msgstr "高速生成モードと予約生成が使えます。順番も優先されます"
 
 #: app/components/genre-works/genre-works-config.ts
 msgid "新着の R18 2.5D 作品"
@@ -26756,8 +26739,8 @@ msgid "お気に入り解除"
 msgstr "お気に入り解除"
 
 #: app/routes/($lang)._main.plus._index/utils/to-pass-features.ts
-#~ msgid "最優先で生成（ライト・無料の方より先）"
-#~ msgstr "最優先で生成（ライト・無料の方より先）"
+msgid "最優先で生成（ライト・無料の方より先）"
+msgstr "最優先で生成（ライト・無料の方より先）"
 
 #: app/components/book-reader/book-reader-styles.ts
 msgctxt "eink"
@@ -30883,8 +30866,8 @@ msgid "R18 のリンクは https:// から始まる URL で入力してくださ
 msgstr "R18 のリンクは https:// から始まる URL で入力してください（{invalidLink}）"
 
 #: app/routes/($lang)._main.plus._index/utils/to-pass-features.ts
-#~ msgid "無料の方より先に生成（混んでいるとき）"
-#~ msgstr "無料の方より先に生成（混んでいるとき）"
+msgid "無料の方より先に生成（混んでいるとき）"
+msgstr "無料の方より先に生成（混んでいるとき）"
 
 #: app/components/sensitive/sensitive-toggle.tsx
 msgid "含まれる可能性のある内容"
@@ -38561,10 +38544,6 @@ msgstr "ピクニックのバスケットを持っている"
 msgid "（削除された作品）"
 msgstr "（削除された作品）"
 
-#: app/routes/($lang)._main.plus._index/utils/to-pass-features.ts
-msgid "ターボモード⚡️（高速生成・順番優先）"
-msgstr "ターボモード⚡️（高速生成・順番優先）"
-
 #: app/components/work/work-auto-moderation.tsx
 msgid "運営が確認するまで、一時的に非公開にしました。"
 msgstr "運営が確認するまで、一時的に非公開にしました。"
@@ -39982,8 +39961,8 @@ msgid "サムネイル画像"
 msgstr "サムネイル画像"
 
 #: app/components/plus-member-notice.tsx
-#~ msgid "画像から生成（i2i）と Nano Banana が使えます。無料の人より先に生成されます"
-#~ msgstr "画像から生成（i2i）と Nano Banana が使えます。無料の人より先に生成されます"
+msgid "画像から生成（i2i）と Nano Banana が使えます。無料の人より先に生成されます"
+msgstr "画像から生成（i2i）と Nano Banana が使えます。無料の人より先に生成されます"
 
 #: app/lib/requests-api.ts
 #: app/routes/($lang).generation._index/components/submission-view/generation-coin-shortage-dialog.tsx

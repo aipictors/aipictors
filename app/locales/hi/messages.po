@@ -2790,10 +2790,6 @@ msgstr "इस टैग वाली कृतियाँ प्रविष�
 msgid "できた作品をみんなに見てほしい！"
 msgstr "मैं चाहती हूँ कि सब मेरी बनाई कृति देखें!"
 
-#: app/components/plus-member-notice.tsx
-msgid "ターボモード（高速生成・順番優先）と予約生成が使えます"
-msgstr "टर्बो मोड (तेज़ जनरेशन, प्राथमिकता कतार) और शेड्यूल्ड जनरेशन उपलब्ध हैं"
-
 #: app/lib/generation-sampler.ts
 msgid "やわらかく細かい。少し時間がかかる"
 msgstr "सॉफ़्ट और विस्तृत। थोड़ा धीमा"
@@ -4242,10 +4238,6 @@ msgstr "अभी तक कोई रिवॉर्ड नहीं"
 #: app/routes/($lang).generation_.studio/utils/studio-pair-poses.ts
 msgid "壁ドン"
 msgstr "वॉल पिन"
-
-#: app/components/plus-member-notice.tsx
-msgid "ターボモード（高速生成・順番優先）、画像から生成（i2i）、Nano Banana が使えます"
-msgstr "टर्बो मोड (तेज़ जनरेशन, प्राथमिकता कतार), इमेज-टू-इमेज (i2i) और Nano Banana उपलब्ध हैं"
 
 #: app/routes/($lang)._main.contributors/components/contributors-view.tsx
 msgid "AipictorsのContributors一覧ページです！"
@@ -8852,10 +8844,6 @@ msgstr "सभी उम्र"
 msgid "{working} / {total}台"
 msgstr "{working} / {total}"
 
-#: app/routes/($lang)._main.generation.about/components/generation-about-plan-section.tsx
-msgid "1回で4枚、毎日のフリーコインも増えます。広告の非表示・画像から生成・ターボモード（高速生成・順番優先）なども使えます。"
-msgstr "एक बार में 4 इमेज और रोज़ ज़्यादा कॉइन, साथ में विज्ञापन-मुक्त ब्राउज़िंग, इमेज-टू-इमेज, टर्बो मोड (तेज़ जनरेशन, प्राथमिकता कतार) और बहुत कुछ।"
-
 #: app/components/genre-works/genre-works-config.ts
 msgid "絵画のような景色"
 msgstr "पेंटिंग जैसे नज़ारे"
@@ -11833,11 +11821,6 @@ msgstr "\"{tagLabel}\" R18 AI कला के बारे में"
 msgctxt "server-error"
 msgid "タグのミュートに失敗しました。"
 msgstr "टैग म्यूट करने में विफल।"
-
-#: app/routes/($lang)._main.plus._index/components/plus-comparison-table.tsx
-#: app/routes/($lang)._main.plus._index/utils/to-pass-features.ts
-msgid "ターボモード（高速生成・順番優先）"
-msgstr "टर्बो मोड (तेज़ जनरेशन, प्राथमिकता कतार)"
 
 #: app/routes/($lang).generation_.studio/components/studio-person-panel.tsx
 msgid "手首・足首・親指の向きなど（数値）"
@@ -20223,8 +20206,8 @@ msgid "プロフィール・作品・コメントは、ほかの人から見え�
 msgstr "आपकी प्रोफ़ाइल, कृतियाँ और कमेंट अब दूसरों से छिपा दिए गए हैं। आपका डेटा वैसे ही सुरक्षित है।"
 
 #: app/routes/($lang)._main.plus._index/components/plus-comparison-table.tsx
-#~ msgid "高速生成モード"
-#~ msgstr "फ़ास्ट मोड"
+msgid "高速生成モード"
+msgstr "फ़ास्ट मोड"
 
 #: app/routes/($lang).generation._index/components/config-view/generation-config-sampling-presets.tsx
 msgid "「{presetName}」にしました"
@@ -21716,8 +21699,8 @@ msgid "Discord の名前の横にレベルや実績を表示"
 msgstr "अपने Discord नाम के आगे अपना लेवल और उपलब्धियाँ दिखाएँ"
 
 #: app/routes/($lang)._main.plus._index/utils/to-pass-features.ts
-#~ msgid "高速生成モード⚡️"
-#~ msgstr "फ़ास्ट मोड ⚡️"
+msgid "高速生成モード⚡️"
+msgstr "फ़ास्ट मोड ⚡️"
 
 #: app/components/images-preview.tsx
 msgid "1 枚目から見る"
@@ -22370,8 +22353,8 @@ msgid "横伸縮"
 msgstr "हॉरिज़ॉन्टल स्केल"
 
 #: app/routes/($lang)._main.generation.about/components/generation-about-plan-section.tsx
-#~ msgid "1回で4枚、毎日のフリーコインも増えます。広告の非表示・画像から生成・高速生成モードなども使えます。"
-#~ msgstr "एक बार में 4 इमेज और ज़्यादा दैनिक फ़्री कॉइन, साथ में विज्ञापन नहीं, इमेज से जनरेट, फ़ास्ट मोड और भी बहुत कुछ।"
+msgid "1回で4枚、毎日のフリーコインも増えます。広告の非表示・画像から生成・高速生成モードなども使えます。"
+msgstr "एक बार में 4 इमेज और ज़्यादा दैनिक फ़्री कॉइन, साथ में विज्ञापन नहीं, इमेज से जनरेट, फ़ास्ट मोड और भी बहुत कुछ।"
 
 #: app/routes/($lang).requests.new/route.tsx
 msgid "自由リクエスト（金額と内容を自分で決める）"
@@ -26596,8 +26579,8 @@ msgid "セミリアル"
 msgstr "सेमी-रियल"
 
 #: app/components/plus-member-notice.tsx
-#~ msgid "高速生成モードと予約生成が使えます。順番も優先されます"
-#~ msgstr "फ़ास्ट मोड और शेड्यूल्ड जनरेशन अनलॉक हो गए हैं, साथ में कतार में प्राथमिकता"
+msgid "高速生成モードと予約生成が使えます。順番も優先されます"
+msgstr "फ़ास्ट मोड और शेड्यूल्ड जनरेशन अनलॉक हो गए हैं, साथ में कतार में प्राथमिकता"
 
 #: app/components/genre-works/genre-works-config.ts
 msgid "新着の R18 2.5D 作品"
@@ -26755,8 +26738,8 @@ msgid "お気に入り解除"
 msgstr "पसंदीदा से हटाएँ"
 
 #: app/routes/($lang)._main.plus._index/utils/to-pass-features.ts
-#~ msgid "最優先で生成（ライト・無料の方より先）"
-#~ msgstr "कतार में सबसे पहले, Lite और फ़्री यूज़र्स से आगे"
+msgid "最優先で生成（ライト・無料の方より先）"
+msgstr "कतार में सबसे पहले, Lite और फ़्री यूज़र्स से आगे"
 
 #: app/components/book-reader/book-reader-styles.ts
 msgctxt "eink"
@@ -30882,8 +30865,8 @@ msgid "R18 のリンクは https:// から始まる URL で入力してくださ
 msgstr "R18 लिंक https:// से शुरू होने वाले URL होने चाहिए ({invalidLink})"
 
 #: app/routes/($lang)._main.plus._index/utils/to-pass-features.ts
-#~ msgid "無料の方より先に生成（混んでいるとき）"
-#~ msgstr "भीड़ होने पर फ़्री यूज़र्स से पहले जनरेट"
+msgid "無料の方より先に生成（混んでいるとき）"
+msgstr "भीड़ होने पर फ़्री यूज़र्स से पहले जनरेट"
 
 #: app/components/sensitive/sensitive-toggle.tsx
 msgid "含まれる可能性のある内容"
@@ -38560,10 +38543,6 @@ msgstr "पिकनिक बास्केट पकड़े हुए ह�
 msgid "（削除された作品）"
 msgstr "(हटा दी गई कृति)"
 
-#: app/routes/($lang)._main.plus._index/utils/to-pass-features.ts
-msgid "ターボモード⚡️（高速生成・順番優先）"
-msgstr "टर्बो मोड (तेज़ जनरेशन, प्राथमिकता कतार) ⚡️"
-
 #: app/components/work/work-auto-moderation.tsx
 msgid "運営が確認するまで、一時的に非公開にしました。"
 msgstr "टीम की समीक्षा तक इसे कुछ समय के लिए प्राइवेट कर दिया गया है।"
@@ -39981,8 +39960,8 @@ msgid "サムネイル画像"
 msgstr "थंबनेल इमेज"
 
 #: app/components/plus-member-notice.tsx
-#~ msgid "画像から生成（i2i）と Nano Banana が使えます。無料の人より先に生成されます"
-#~ msgstr "इमेज-टू-इमेज और Nano Banana अनलॉक हो गए हैं, और कतार में आप फ़्री यूज़र्स से आगे हैं"
+msgid "画像から生成（i2i）と Nano Banana が使えます。無料の人より先に生成されます"
+msgstr "इमेज-टू-इमेज और Nano Banana अनलॉक हो गए हैं, और कतार में आप फ़्री यूज़र्स से आगे हैं"
 
 #: app/lib/requests-api.ts
 #: app/routes/($lang).generation._index/components/submission-view/generation-coin-shortage-dialog.tsx

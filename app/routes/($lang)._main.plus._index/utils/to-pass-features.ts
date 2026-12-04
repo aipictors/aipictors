@@ -46,7 +46,7 @@ export function toPassFeatures(
     } = spec
     return [
       ...toBaseFeatures(spec, i18n),
-      i18n._(msg`ターボモード（高速生成・順番優先）`),
+      i18n._(msg`無料の方より先に生成（混んでいるとき）`),
       i18n._(msg`画像から生成（img2img・部分修正）`),
       i18n._(
         msg`Gemini Nano Banana（フリーコインで週${geminiWeeklyImages}枚まで）`,
@@ -72,7 +72,8 @@ export function toPassFeatures(
     return [
       ...toBaseFeatures(spec, i18n),
       i18n._(msg`同時に${concurrentTasks}件まで生成`),
-      i18n._(msg`ターボモード⚡️（高速生成・順番優先）`),
+      i18n._(msg`最優先で生成（ライト・無料の方より先）`),
+      i18n._(msg`高速生成モード⚡️`),
       i18n._(msg`予約生成機能`),
       i18n._(msg`画像から生成（img2img・部分修正）`),
       i18n._(

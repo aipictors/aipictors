@@ -34,7 +34,7 @@ export function GenerationAboutPlanSection() {
             {tl`もっと生成するならプランがおすすめ`}
           </p>
           <p className="text-muted-foreground text-sm">
-            {tl`1回で4枚、毎日のフリーコインも増えます。広告の非表示・画像から生成・ターボモード（高速生成・順番優先）なども使えます。`}
+            {tl`1回で4枚、毎日のフリーコインも増えます。広告の非表示・画像から生成・高速生成モードなども使えます。`}
           </p>
         </div>
         <div className="grid gap-3 md:grid-cols-3">
