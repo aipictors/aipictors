@@ -2640,6 +2640,10 @@ msgctxt "prompt-keyword"
 msgid "青空"
 msgstr "藍天"
 
+#: app/routes/($lang).settings.creator-rewards/components/creator-rewards-page.tsx
+msgid "登録の画面を開き直しています…"
+msgstr "正在重新開啟註冊頁面…"
+
 #: app/components/paint-canvas.tsx
 #: app/routes/($lang)._main.new.image/components/thumbnail-position-adjust-dialog.tsx
 #: app/routes/($lang).generation._index/components/config-view/generation-config-control-net.tsx
@@ -4181,6 +4185,10 @@ msgstr "（無標題）"
 #: app/routes/($lang).generation._index/utils/scene-3d.ts
 msgid "右のもも"
 msgstr "右大腿"
+
+#: app/routes/($lang).settings.creator-rewards/components/creator-rewards-page.tsx
+msgid "登録の画面の有効期限が切れました"
+msgstr "註冊頁面的有效期限已過"
 
 #: app/routes/($lang)._main._index/components/home-for-you-shelf.tsx
 msgid "この端末で見た作品のタグから並べています（サーバーには送りません）"
@@ -11913,6 +11921,10 @@ msgstr "今日剩餘次數"
 msgid ".safetensors ファイルか Civitai のモデルページの URL をここにドラッグしてください。種類やベースモデルは自動で入ります。"
 msgstr "請將 .safetensors 檔案或 Civitai 的模型頁面 URL 拖曳到這裡。種類和基礎模型會自動填入。"
 
+#: app/routes/($lang).settings.creator-rewards/components/creator-rewards-page.tsx
+msgid "Aipictors のアプリに戻り、「収益の受け取り」の画面で「口座の登録を続ける」を押してください。入力した内容は残っていて、続きから進められます。"
+msgstr "請回到 Aipictors 應用程式，並在「收益領取」頁面按下「繼續註冊帳戶」。您輸入的內容已儲存，可以繼續完成設定。"
+
 #: app/routes/($lang)._main.tags.$tag._index/components/tag-page-view.tsx
 msgid "「{tagLabel}」のR18 AIイラストについて"
 msgstr "關於「{tagLabel}」的 R18 AI 插畫"
@@ -19380,6 +19392,10 @@ msgstr "來自正面"
 msgctxt "prompt-keyword"
 msgid "アホ毛"
 msgstr "呆毛"
+
+#: app/routes/($lang).settings.creator-rewards/components/creator-rewards-page.tsx
+msgid "登録の画面の有効期限が切れたため、こちらに戻りました。入力した内容は残っているので、下の「口座の登録を続ける」から続きを進めてください。"
+msgstr "由於註冊頁面逾時，已將您導回此頁面。您輸入的內容已儲存，請從下方的「繼續註冊帳戶」繼續進行。"
 
 #: app/lib/server-error-messages.ts
 msgctxt "server-error"
@@ -36783,6 +36799,10 @@ msgstr "動漫風／R18"
 msgid "縦と横を入れ替える"
 msgstr "互換寬度與高度"
 
+#: app/routes/($lang).settings.creator-rewards/components/creator-rewards-page.tsx
+msgid "入力ありがとうございます"
+msgstr "感謝您的輸入"
+
 #. placeholder {0}: work.title
 #: app/routes/($lang)._main.users.$user._index/components/user-pickup-edit-dialog.tsx
 msgid "{0} を外す"
@@ -38669,6 +38689,10 @@ msgstr "多生成幾張，挑出最喜歡的一張吧。請遵守規範。"
 #: app/components/user-models/user-model-authorship-fields.tsx
 msgid "モデルのページに表示されます"
 msgstr "會顯示在模型頁面上"
+
+#: app/routes/($lang).settings.creator-rewards/components/creator-rewards-page.tsx
+msgid "Aipictors のアプリに戻ってください。登録の状態はアプリの「収益の受け取り」の画面で確かめられます。"
+msgstr "請回到 Aipictors 應用程式。您可以在應用程式的「收益領取」頁面查看註冊狀態。"
 
 #: app/routes/($lang).settings.creator-rewards/components/creator-rewards-page.tsx
 msgid "毎月 {closeDaysText} 日にまとめて、自動で口座に振り込みます。手続きはいりません。"

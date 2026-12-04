@@ -33,6 +33,7 @@ import {
   formatCloseDays,
   formatYen,
   isPayoutAccountRequired,
+  nextOnboardingReopenHistory,
 } from "~/lib/creator-rewards"
 import {
   DEFAULT_LOCALE,
@@ -52,6 +53,25 @@ const formatDate = (
         { timeZone: "Asia/Tokyo" },
       )
     : "-"
+
+const REOPEN_STORAGE_KEY = "creator-rewards-onboarding-reopen"
+
+/** 口座の登録画面から戻されたとき（?stripe=refresh）、開き直してよいか。sessionStorage に回数を残す */
+const takeOnboardingReopen = () => {
+  try {
+    const saved = JSON.parse(
+      window.sessionStorage.getItem(REOPEN_STORAGE_KEY) ?? "null",
+    )
+    const next = nextOnboardingReopenHistory(saved, Date.now())
+    window.sessionStorage.setItem(
+      REOPEN_STORAGE_KEY,
+      JSON.stringify(next.history),
+    )
+    return next.reopen
+  } catch {
+    return true
+  }
+}
 
 const authHeaders = async () => {
   const user = getAuth().currentUser
@@ -75,6 +95,11 @@ export function CreatorRewardsPage() {
   const [agreed, setAgreed] = useState(false)
   const [hasJapanBank, setHasJapanBank] = useState(false)
   const [busy, setBusy] = useState<string | null>(null)
+  // 口座の登録画面のリンクが切れて戻されたときに、新しいリンクで開き直している途中か / 開き直せなかったか
+  const [reopening, setReopening] = useState(false)
+  const [reopenFailed, setReopenFailed] = useState(false)
+  const stripeParam = searchParams.get("stripe")
+  const fromApp = searchParams.get("from") === "app"
 
   const load = async () => {
     try {
@@ -93,7 +118,8 @@ export function CreatorRewardsPage() {
     }
   }
 
-  const post = async (intent: string) => {
+  /** 処理する。登録画面などへ移るときは true */
+  const post = async (intent: string): Promise<boolean> => {
     setBusy(intent)
     try {
       const res = await fetch("/api/creator-rewards", {
@@ -112,9 +138,10 @@ export function CreatorRewardsPage() {
       if (!res.ok || body.error) throw new Error(body.error ?? "error")
       if (body.data?.url) {
         window.location.href = body.data.url
-        return
+        return true
       }
       await load()
+      return false
     } catch (e) {
       const code = e instanceof Error ? e.message : ""
       toast.error(
@@ -127,6 +154,7 @@ export function CreatorRewardsPage() {
             ? tl`口座の登録は準備中です。報酬の記録は続いています`
             : tl`うまくいきませんでした。時間をおいてもう一度押してください。続くときはお問い合わせからご連絡ください`,
       )
+      return false
     } finally {
       setBusy(null)
     }
@@ -135,12 +163,48 @@ export function CreatorRewardsPage() {
   useEffect(() => {
     if (authContext.isLoading || authContext.isNotLoggedIn) return
     // 口座の登録画面（Stripe）から戻ってきたときは口座の状態を取り直す
-    if (searchParams.get("stripe") === "return") {
+    if (stripeParam === "return") {
       post("refresh")
+    } else if (stripeParam === "refresh") {
+      // リンクが切れた・2 回目に開いた（スマホでカメラから戻ったときの読み込み直しなど）。新しいリンクで続きから開き直す
+      if (takeOnboardingReopen()) {
+        setReopening(true)
+        post("onboarding").then((moved) => {
+          if (!moved) {
+            setReopening(false)
+            setReopenFailed(true)
+            load()
+          }
+        })
+      } else {
+        setReopenFailed(true)
+        load()
+      }
     } else {
       load()
     }
   }, [authContext.isLoading, authContext.isNotLoggedIn])
+
+  // アプリから開いた登録画面はブラウザで開くので、戻り先のブラウザではログインしていないことが多い。アプリへ戻ってもらう
+  if (authContext.isNotLoggedIn && fromApp) {
+    return (
+      <Alert>
+        <SmartphoneIcon className="size-4" />
+        <AlertDescription className="space-y-1 text-sm leading-6">
+          <p className="font-semibold">
+            {stripeParam === "refresh"
+              ? tl`登録の画面の有効期限が切れました`
+              : tl`入力ありがとうございます`}
+          </p>
+          <p>
+            {stripeParam === "refresh"
+              ? tl`Aipictors のアプリに戻り、「収益の受け取り」の画面で「口座の登録を続ける」を押してください。入力した内容は残っていて、続きから進められます。`
+              : tl`Aipictors のアプリに戻ってください。登録の状態はアプリの「収益の受け取り」の画面で確かめられます。`}
+          </p>
+        </AlertDescription>
+      </Alert>
+    )
+  }
 
   if (authContext.isNotLoggedIn) {
     return (
@@ -158,10 +222,15 @@ export function CreatorRewardsPage() {
     )
   }
 
-  if (!summary) {
+  if (!summary || reopening) {
     return (
-      <div className="flex justify-center py-8">
+      <div className="flex flex-col items-center gap-2 py-8">
         <Loader2Icon className="size-6 animate-spin" />
+        {reopening && (
+          <p className="text-muted-foreground text-sm">
+            {tl`登録の画面を開き直しています…`}
+          </p>
+        )}
       </div>
     )
   }
@@ -369,6 +438,13 @@ export function CreatorRewardsPage() {
                 </div>
               ) : step === 2 && summary.onboardingAvailable ? (
                 <div className="space-y-3">
+                  {reopenFailed && (
+                    <Alert>
+                      <AlertDescription className="text-sm leading-6">
+                        {tl`登録の画面の有効期限が切れたため、こちらに戻りました。入力した内容は残っているので、下の「口座の登録を続ける」から続きを進めてください。`}
+                      </AlertDescription>
+                    </Alert>
+                  )}
                   {accountRequired ? (
                     <Alert>
                       <BanknoteIcon className="size-4" />
@@ -383,7 +459,9 @@ export function CreatorRewardsPage() {
                   )}
                   <details
                     className="space-y-3 rounded-lg border p-3"
-                    open={accountRequired || profile?.hasAccount}
+                    open={
+                      accountRequired || profile?.hasAccount || reopenFailed
+                    }
                   >
                     <summary className="cursor-pointer font-semibold text-sm">
                       {accountRequired

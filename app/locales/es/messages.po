@@ -2640,6 +2640,10 @@ msgctxt "prompt-keyword"
 msgid "青空"
 msgstr "Cielo azul"
 
+#: app/routes/($lang).settings.creator-rewards/components/creator-rewards-page.tsx
+msgid "登録の画面を開き直しています…"
+msgstr "Reabriendo la pantalla de registro…"
+
 #: app/components/paint-canvas.tsx
 #: app/routes/($lang)._main.new.image/components/thumbnail-position-adjust-dialog.tsx
 #: app/routes/($lang).generation._index/components/config-view/generation-config-control-net.tsx
@@ -4181,6 +4185,10 @@ msgstr "(Sin título)"
 #: app/routes/($lang).generation._index/utils/scene-3d.ts
 msgid "右のもも"
 msgstr "Muslo derecho"
+
+#: app/routes/($lang).settings.creator-rewards/components/creator-rewards-page.tsx
+msgid "登録の画面の有効期限が切れました"
+msgstr "La sesión de la pantalla de registro ha caducado."
 
 #: app/routes/($lang)._main._index/components/home-for-you-shelf.tsx
 msgid "この端末で見た作品のタグから並べています（サーバーには送りません）"
@@ -11913,6 +11921,10 @@ msgstr "Restante hoy"
 msgid ".safetensors ファイルか Civitai のモデルページの URL をここにドラッグしてください。種類やベースモデルは自動で入ります。"
 msgstr "Arrastra aquí un archivo .safetensors o una URL de la página del modelo de Civitai. El tipo y el modelo base se rellenarán automáticamente."
 
+#: app/routes/($lang).settings.creator-rewards/components/creator-rewards-page.tsx
+msgid "Aipictors のアプリに戻り、「収益の受け取り」の画面で「口座の登録を続ける」を押してください。入力した内容は残っていて、続きから進められます。"
+msgstr "Por favor, vuelve a la aplicación de Aipictors y pulsa en \"Continuar registro de cuenta\" en la pantalla de \"Recibir ingresos\". Lo que has introducido se ha guardado y puedes continuar desde donde lo dejaste."
+
 #: app/routes/($lang)._main.tags.$tag._index/components/tag-page-view.tsx
 msgid "「{tagLabel}」のR18 AIイラストについて"
 msgstr "Acerca del arte IA R18 de “{tagLabel}”"
@@ -19379,6 +19391,10 @@ msgstr "Desde el frente"
 msgctxt "prompt-keyword"
 msgid "アホ毛"
 msgstr "Ahoge"
+
+#: app/routes/($lang).settings.creator-rewards/components/creator-rewards-page.tsx
+msgid "登録の画面の有効期限が切れたため、こちらに戻りました。入力した内容は残っているので、下の「口座の登録を続ける」から続きを進めてください。"
+msgstr "La sesión de la pantalla de registro ha caducado, por lo que has vuelto a esta página. La información introducida se ha guardado, así que por favor continúa desde \"Continuar registro de cuenta\" a continuación."
 
 #: app/lib/server-error-messages.ts
 msgctxt "server-error"
@@ -36782,6 +36798,10 @@ msgstr "Estilo anime / R18"
 msgid "縦と横を入れ替える"
 msgstr "Intercambiar ancho y alto"
 
+#: app/routes/($lang).settings.creator-rewards/components/creator-rewards-page.tsx
+msgid "入力ありがとうございます"
+msgstr "Gracias por tu información."
+
 #. placeholder {0}: work.title
 #: app/routes/($lang)._main.users.$user._index/components/user-pickup-edit-dialog.tsx
 msgid "{0} を外す"
@@ -38668,6 +38688,10 @@ msgstr "Crea varias y elige tu favorita. Respeta las normas."
 #: app/components/user-models/user-model-authorship-fields.tsx
 msgid "モデルのページに表示されます"
 msgstr "Se muestra en la página del modelo"
+
+#: app/routes/($lang).settings.creator-rewards/components/creator-rewards-page.tsx
+msgid "Aipictors のアプリに戻ってください。登録の状態はアプリの「収益の受け取り」の画面で確かめられます。"
+msgstr "Por favor, vuelve a la aplicación de Aipictors. Puedes comprobar el estado del registro en la pantalla de \"Recibir ingresos\" dentro de la aplicación."
 
 #: app/routes/($lang).settings.creator-rewards/components/creator-rewards-page.tsx
 msgid "毎月 {closeDaysText} 日にまとめて、自動で口座に振り込みます。手続きはいりません。"

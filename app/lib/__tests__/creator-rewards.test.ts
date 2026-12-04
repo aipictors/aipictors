@@ -1,5 +1,8 @@
 import { describe, expect, test } from "bun:test"
-import { isPayoutAccountRequired } from "~/lib/creator-rewards"
+import {
+  isPayoutAccountRequired,
+  nextOnboardingReopenHistory,
+} from "~/lib/creator-rewards"
 
 const base = (
   balances: {
@@ -47,5 +50,31 @@ describe("isPayoutAccountRequired", () => {
     expect(
       isPayoutAccountRequired(base({ availableYen: 5000 }, { joined: false })),
     ).toBe(false)
+  })
+})
+
+describe("nextOnboardingReopenHistory", () => {
+  const now = 1_800_000_000_000
+  test("戻されたら開き直す（10 分で 3 回まで）", () => {
+    let h: unknown = null
+    for (let i = 0; i < 3; i++) {
+      const r = nextOnboardingReopenHistory(h, now + i * 1000)
+      expect(r.reopen).toBe(true)
+      h = r.history
+    }
+    expect(nextOnboardingReopenHistory(h, now + 5000).reopen).toBe(false)
+  })
+
+  test("10 分たった分は数えない・壊れた値は無視する", () => {
+    const old = [
+      now - 11 * 60 * 1000,
+      now - 12 * 60 * 1000,
+      now - 13 * 60 * 1000,
+    ]
+    expect(nextOnboardingReopenHistory(old, now)).toEqual({
+      reopen: true,
+      history: [now],
+    })
+    expect(nextOnboardingReopenHistory("x", now).reopen).toBe(true)
   })
 })

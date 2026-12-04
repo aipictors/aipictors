@@ -2640,6 +2640,10 @@ msgctxt "prompt-keyword"
 msgid "青空"
 msgstr "Bầu trời xanh"
 
+#: app/routes/($lang).settings.creator-rewards/components/creator-rewards-page.tsx
+msgid "登録の画面を開き直しています…"
+msgstr "Đang mở lại màn hình đăng ký..."
+
 #: app/components/paint-canvas.tsx
 #: app/routes/($lang)._main.new.image/components/thumbnail-position-adjust-dialog.tsx
 #: app/routes/($lang).generation._index/components/config-view/generation-config-control-net.tsx
@@ -4181,6 +4185,10 @@ msgstr "(Không có tiêu đề)"
 #: app/routes/($lang).generation._index/utils/scene-3d.ts
 msgid "右のもも"
 msgstr "Đùi phải"
+
+#: app/routes/($lang).settings.creator-rewards/components/creator-rewards-page.tsx
+msgid "登録の画面の有効期限が切れました"
+msgstr "Phiên làm việc của màn hình đăng ký đã hết hạn"
 
 #: app/routes/($lang)._main._index/components/home-for-you-shelf.tsx
 msgid "この端末で見た作品のタグから並べています（サーバーには送りません）"
@@ -11914,6 +11922,10 @@ msgstr "Còn lại hôm nay"
 msgid ".safetensors ファイルか Civitai のモデルページの URL をここにドラッグしてください。種類やベースモデルは自動で入ります。"
 msgstr "Kéo tệp .safetensors hoặc URL trang mô hình Civitai vào đây. Loại và mô hình cơ sở sẽ được tự động điền."
 
+#: app/routes/($lang).settings.creator-rewards/components/creator-rewards-page.tsx
+msgid "Aipictors のアプリに戻り、「収益の受け取り」の画面で「口座の登録を続ける」を押してください。入力した内容は残っていて、続きから進められます。"
+msgstr "Vui lòng quay lại ứng dụng Aipictors và nhấn \"Tiếp tục đăng ký tài khoản\" trên màn hình \"Nhận thu nhập\". Thông tin bạn đã nhập vẫn được lưu và bạn có thể tiếp tục từ đó."
+
 #: app/routes/($lang)._main.tags.$tag._index/components/tag-page-view.tsx
 msgid "「{tagLabel}」のR18 AIイラストについて"
 msgstr "Về ảnh AI R18 của \"{tagLabel}\""
@@ -19381,6 +19393,10 @@ msgstr "Từ phía trước"
 msgctxt "prompt-keyword"
 msgid "アホ毛"
 msgstr "Ahoge (tóc chỉ thiên)"
+
+#: app/routes/($lang).settings.creator-rewards/components/creator-rewards-page.tsx
+msgid "登録の画面の有効期限が切れたため、こちらに戻りました。入力した内容は残っているので、下の「口座の登録を続ける」から続きを進めてください。"
+msgstr "Phiên làm việc của màn hình đăng ký đã hết hạn nên bạn đã được đưa về trang này. Thông tin bạn đã nhập vẫn được lưu, vui lòng tiếp tục từ mục \"Tiếp tục đăng ký tài khoản\" bên dưới."
 
 #: app/lib/server-error-messages.ts
 msgctxt "server-error"
@@ -36784,6 +36800,10 @@ msgstr "Phong cách anime・R18"
 msgid "縦と横を入れ替える"
 msgstr "Đổi chỗ chiều rộng và chiều cao"
 
+#: app/routes/($lang).settings.creator-rewards/components/creator-rewards-page.tsx
+msgid "入力ありがとうございます"
+msgstr "Cảm ơn bạn đã nhập thông tin"
+
 #. placeholder {0}: work.title
 #: app/routes/($lang)._main.users.$user._index/components/user-pickup-edit-dialog.tsx
 msgid "{0} を外す"
@@ -38670,6 +38690,10 @@ msgstr "Hãy tạo vài tấm và chọn ra tấm bạn thích. Vui lòng tạo 
 #: app/components/user-models/user-model-authorship-fields.tsx
 msgid "モデルのページに表示されます"
 msgstr "Được hiển thị trên trang mô hình"
+
+#: app/routes/($lang).settings.creator-rewards/components/creator-rewards-page.tsx
+msgid "Aipictors のアプリに戻ってください。登録の状態はアプリの「収益の受け取り」の画面で確かめられます。"
+msgstr "Vui lòng quay lại ứng dụng Aipictors. Bạn có thể kiểm tra trạng thái đăng ký trên màn hình \"Nhận thu nhập\" trong ứng dụng."
 
 #: app/routes/($lang).settings.creator-rewards/components/creator-rewards-page.tsx
 msgid "毎月 {closeDaysText} 日にまとめて、自動で口座に振り込みます。手続きはいりません。"

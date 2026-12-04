@@ -118,6 +118,27 @@ export const isPayoutAccountRequired = (
   return b.holdingYen + b.availableYen + b.inPayoutYen >= summary.config.minYen
 }
 
+/**
+ * 口座の登録画面（Stripe）のリンクは 1 回だけ使えて数分で切れ、2 回目に開くと refresh_url（?stripe=refresh）へ戻される。
+ * スマホでカメラに切り替えたときなどに Safari がページを読み込み直すと起きるので、戻されたら新しいリンクで開き直す（Stripe の推奨）。
+ * 何かの理由で毎回戻される場合に行ったり来たりし続けないよう、直近 10 分で 3 回までにする
+ */
+export const ONBOARDING_REOPEN_LIMIT = 3
+export const ONBOARDING_REOPEN_WINDOW_MS = 10 * 60 * 1000
+
+export const nextOnboardingReopenHistory = (history: unknown, now: number) => {
+  const recent = (Array.isArray(history) ? history : []).filter(
+    (t): t is number =>
+      typeof t === "number" &&
+      now - t >= 0 &&
+      now - t < ONBOARDING_REOPEN_WINDOW_MS,
+  )
+  if (recent.length >= ONBOARDING_REOPEN_LIMIT) {
+    return { reopen: false, history: recent }
+  }
+  return { reopen: true, history: [...recent, now] }
+}
+
 /** 締めの日の表示（「10 日・25 日」） */
 export const formatCloseDays = (config: CreatorRewardSummary["config"]) =>
   (config.closeDays?.length ? config.closeDays : [config.closeDay]).join(

@@ -83,7 +83,8 @@ export async function action({ request, context }: ActionFunctionArgs) {
       return post("onboarding-link", {
         email: viewer.userEmail ?? undefined,
         returnUrl: `${page}?stripe=return${body.client === "app" ? "&from=app" : ""}`,
-        refreshUrl: `${page}?stripe=refresh`,
+        // アプリから開いたときは戻り先のブラウザで「アプリに戻って」と案内する（ブラウザではログインしていないことが多い）
+        refreshUrl: `${page}?stripe=refresh${body.client === "app" ? "&from=app" : ""}`,
       })
     case "dashboard":
       return post("dashboard-link", {})

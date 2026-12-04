@@ -2640,6 +2640,10 @@ msgctxt "prompt-keyword"
 msgid "青空"
 msgstr "푸른 하늘"
 
+#: app/routes/($lang).settings.creator-rewards/components/creator-rewards-page.tsx
+msgid "登録の画面を開き直しています…"
+msgstr "등록 화면을 다시 열고 있습니다…"
+
 #: app/components/paint-canvas.tsx
 #: app/routes/($lang)._main.new.image/components/thumbnail-position-adjust-dialog.tsx
 #: app/routes/($lang).generation._index/components/config-view/generation-config-control-net.tsx
@@ -4181,6 +4185,10 @@ msgstr "(제목 없음)"
 #: app/routes/($lang).generation._index/utils/scene-3d.ts
 msgid "右のもも"
 msgstr "오른쪽 허벅지"
+
+#: app/routes/($lang).settings.creator-rewards/components/creator-rewards-page.tsx
+msgid "登録の画面の有効期限が切れました"
+msgstr "등록 화면의 유효 기간이 만료되었습니다."
 
 #: app/routes/($lang)._main._index/components/home-for-you-shelf.tsx
 msgid "この端末で見た作品のタグから並べています（サーバーには送りません）"
@@ -11913,6 +11921,10 @@ msgstr "오늘 남은 횟수"
 msgid ".safetensors ファイルか Civitai のモデルページの URL をここにドラッグしてください。種類やベースモデルは自動で入ります。"
 msgstr ".safetensors 파일이나 Civitai 모델 페이지 URL을 여기로 드래그해 주세요. 종류와 베이스 모델은 자동으로 입력돼요."
 
+#: app/routes/($lang).settings.creator-rewards/components/creator-rewards-page.tsx
+msgid "Aipictors のアプリに戻り、「収益の受け取り」の画面で「口座の登録を続ける」を押してください。入力した内容は残っていて、続きから進められます。"
+msgstr "Aipictors 앱으로 돌아가 ‘수익 수령’ 화면에서 ‘계좌 등록 계속하기’를 눌러 주세요. 입력하신 내용은 저장되어 있으니 이어서 진행하실 수 있습니다."
+
 #: app/routes/($lang)._main.tags.$tag._index/components/tag-page-view.tsx
 msgid "「{tagLabel}」のR18 AIイラストについて"
 msgstr "‘{tagLabel}’ R18 AI 일러스트 소개"
@@ -19379,6 +19391,10 @@ msgstr "정면에서"
 msgctxt "prompt-keyword"
 msgid "アホ毛"
 msgstr "바보털"
+
+#: app/routes/($lang).settings.creator-rewards/components/creator-rewards-page.tsx
+msgid "登録の画面の有効期限が切れたため、こちらに戻りました。入力した内容は残っているので、下の「口座の登録を続ける」から続きを進めてください。"
+msgstr "등록 화면의 유효 기간이 만료되어 이 페이지로 돌아왔습니다. 입력하신 내용은 저장되어 있으니 아래의 ‘계좌 등록 계속하기’를 눌러 계속 진행해 주세요."
 
 #: app/lib/server-error-messages.ts
 msgctxt "server-error"
@@ -36782,6 +36798,10 @@ msgstr "애니메이션풍·R18"
 msgid "縦と横を入れ替える"
 msgstr "세로와 가로 바꾸기"
 
+#: app/routes/($lang).settings.creator-rewards/components/creator-rewards-page.tsx
+msgid "入力ありがとうございます"
+msgstr "입력해 주셔서 감사합니다."
+
 #. placeholder {0}: work.title
 #: app/routes/($lang)._main.users.$user._index/components/user-pickup-edit-dialog.tsx
 msgid "{0} を外す"
@@ -38668,6 +38688,10 @@ msgstr "몇 장 만들어 보고 가장 마음에 드는 것을 골라 보세요
 #: app/components/user-models/user-model-authorship-fields.tsx
 msgid "モデルのページに表示されます"
 msgstr "모델 페이지에 표시돼요"
+
+#: app/routes/($lang).settings.creator-rewards/components/creator-rewards-page.tsx
+msgid "Aipictors のアプリに戻ってください。登録の状態はアプリの「収益の受け取り」の画面で確かめられます。"
+msgstr "Aipictors 앱으로 돌아가 주세요. 등록 상태는 앱의 ‘수익 수령’ 화면에서 확인하실 수 있습니다."
 
 #: app/routes/($lang).settings.creator-rewards/components/creator-rewards-page.tsx
 msgid "毎月 {closeDaysText} 日にまとめて、自動で口座に振り込みます。手続きはいりません。"
