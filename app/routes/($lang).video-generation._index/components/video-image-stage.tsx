@@ -3,6 +3,7 @@ import { ImagePlusIcon, Loader2Icon, WandSparklesIcon } from "lucide-react"
 import { useRef, useState } from "react"
 import { Button } from "~/components/ui/button"
 import { cn } from "~/lib/utils"
+import { FILE_DROP_ZONE_ATTRIBUTE } from "~/utils/file-drop-zone"
 import {
   MagicCastOverlay,
   MagicSparkles,
@@ -71,6 +72,8 @@ export function VideoImageStage(props: Props) {
               "border-fuchsia-500 bg-fuchsia-100 dark:bg-fuchsia-950/60",
           )}
           data-testid="video-image-drop"
+          // ここへのドロップは root の「画像を落とすと投稿画面へ移る」処理に渡さない
+          {...{ [FILE_DROP_ZONE_ATTRIBUTE]: "" }}
         >
           <MagicSparkles count={9} />
           {props.isLoading ? (
