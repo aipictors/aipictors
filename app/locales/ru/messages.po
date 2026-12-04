@@ -935,6 +935,7 @@ msgstr "Вы можете сами создавать такие изображ�
 msgid "高解像度（1 回 1 枚）"
 msgstr "Высокое разрешение (1 за раз)"
 
+#: app/components/model-library/model-library-add-dialog.tsx
 #: app/routes/($lang)._main.new.image/components/post-form-item-model.tsx
 msgid "モデルを追加するにはログインしてください"
 msgstr "Войдите, чтобы добавить модель"
@@ -1026,6 +1027,10 @@ msgstr "Я не знаю, как сделать так, чтобы меня за
 msgctxt "server-error"
 msgid "画像コンテンツの生成に失敗しました"
 msgstr "Не удалось сгенерировать контент изображения"
+
+#: app/components/model-library/model-library-add-dialog.tsx
+msgid "Civitai のモデルページの URL を貼ってください"
+msgstr "Вставьте URL страницы модели Civitai"
 
 #: app/routes/($lang)._main.help._index/components/help-sections.ts
 msgid "いいねで気持ちが届く！"
@@ -5377,6 +5382,10 @@ msgstr "Название:"
 #: app/utils/login-flow.ts
 msgid "ログインできませんでした。別の方法もお試しください。"
 msgstr "Не удалось войти. Пожалуйста, попробуйте другой способ."
+
+#: app/components/model-library/model-library-add-dialog.tsx
+msgid "LoRA やチェックポイントを登録すると、Aipictors の生成ですぐ使えます。"
+msgstr "Добавьте LoRA или чекпоинт и сразу используйте его для генерации в Aipictors."
 
 #: app/routes/($lang).events.user-events._index/route.tsx
 msgid "すべての企画を見る"
@@ -10691,6 +10700,10 @@ msgstr "Продолжить"
 msgid "キャプション"
 msgstr "Подпись"
 
+#: app/components/model-library/model-library-add-dialog.tsx
+msgid "ここにドロップ"
+msgstr "Перетащите сюда"
+
 #: app/components/user-models/user-model-publish-dialog.tsx
 msgid "公開中…"
 msgstr "Публикация..."
@@ -10704,6 +10717,10 @@ msgstr "Подтверждение"
 msgctxt "meta"
 msgid "List of followers"
 msgstr "Список подписчиков"
+
+#: app/components/model-library/model-library-add-dialog.tsx
+msgid "または URL から"
+msgstr "или по URL"
 
 #: app/routes/($lang)._main.posts.$post._index/components/moderation-rating-report-dialog.tsx
 #: app/routes/($lang)._main.posts.$post._index/components/moderation-style-report-dialog.tsx
@@ -14326,6 +14343,7 @@ msgstr "Завершить оплату"
 msgid "「{item}」を消す"
 msgstr "Удалить «{item}»"
 
+#: app/components/model-library/model-library-add-dialog.tsx
 #: app/components/model-library/model-library.tsx
 #: app/routes/($lang)._main.models.upload/components/user-model-upload-form.tsx
 msgid "ファイルを選ぶ"
@@ -19326,6 +19344,7 @@ msgstr "Советы по использованию (необязательно
 msgid "このページの3Dは、投稿するときにテイスト「リアル」が選ばれた作品です。写真のように見えるAIフォトを中心に、3DCG調の作品も含まれます。"
 msgstr "«3D» здесь — это работы со стилем «Реализм»: в основном ИИ-изображения, похожие на фото, а также работы в стиле 3DCG."
 
+#: app/components/model-library/model-library-add-dialog.tsx
 #: app/components/model-library/model-library.tsx
 #: app/components/password-login-form.tsx
 #: app/components/pictor-run/pictor-run-chat.tsx
@@ -27493,6 +27512,10 @@ msgctxt "server-error"
 msgid "スタンプの作成に失敗しました。"
 msgstr "Не удалось создать стикер."
 
+#: app/components/model-library/model-library-add-dialog.tsx
+msgid "Civitai のモデルの URL"
+msgstr "URL модели на Civitai"
+
 #: app/lib/server-error-messages.ts
 msgctxt "server-error"
 msgid "権限のない操作です"
@@ -30420,6 +30443,10 @@ msgctxt "meta"
 msgid "推し設定"
 msgstr "Настройки поддержки"
 
+#: app/components/model-library/model-library-add-dialog.tsx
+msgid "プランに入ると、毎月もっと多くのモデルを登録できます。容量は毎月 1 日に戻ります。"
+msgstr "С подпиской можно добавлять больше моделей каждый месяц. Объём обновляется 1-го числа каждого месяца."
+
 #: app/routes/($lang)._main.themes.proposals._index/route.tsx
 msgid "日付で"
 msgstr "По дням"
@@ -32785,6 +32812,10 @@ msgstr "Толщина ног"
 msgid "押すとその場に置きます。右のパネルでポーズ・表情を付けます"
 msgstr "Нажмите, чтобы разместить на сцене. Используйте панель справа для настройки позы и мимики"
 
+#: app/components/model-library/model-library-add-dialog.tsx
+msgid "今月の登録容量を使い切りました"
+msgstr "Объём на этот месяц исчерпан"
+
 #: app/components/user-models/user-model-generate-flow.tsx
 msgid "気に入った画像の「投稿」を押すと、生成情報つきでそのまま投稿できます"
 msgstr "Нажмите «Опубликовать» на понравившемся изображении, чтобы сразу опубликовать его вместе с информацией о генерации."
@@ -34251,6 +34282,7 @@ msgstr "Недавние"
 msgid "家具"
 msgstr "Мебель"
 
+#: app/components/model-library/model-library-add-dialog.tsx
 #: app/routes/($lang)._main._index/components/follow-tags-feed-contents.tsx
 #: app/routes/($lang)._main.models.train/components/lora-training-page.tsx
 #: app/routes/($lang)._main.new.image/components/image-generation-selector-dialog.tsx
@@ -37596,6 +37628,7 @@ msgstr "Enter — отправить, Shift+Enter — перенос строк�
 msgid "フリーコインをもらおう。"
 msgstr "получите бесплатные монеты."
 
+#: app/components/model-library/model-library-add-dialog.tsx
 #: app/components/model-library/model-library.tsx
 #: app/routes/($lang)._main.models.upload/components/user-model-import-callout.tsx
 msgid "URL から追加"
@@ -37780,6 +37813,10 @@ msgstr "{useCount} раз"
 msgid "¥{0}おトク"
 msgstr "Экономия ¥{0}"
 
+#: app/components/model-library/model-library-add-dialog.tsx
+msgid "モデルを追加"
+msgstr "Добавить модель"
+
 #: app/lib/server-error-messages.ts
 msgctxt "server-error"
 msgid "ユーザのブロックに失敗しました。"
@@ -37802,6 +37839,10 @@ msgstr "Исправить изображение (50 монет)"
 msgctxt "Work"
 msgid "作品"
 msgstr "Работа"
+
+#: app/components/model-library/model-library-add-dialog.tsx
+msgid ".safetensors（LoRA・チェックポイント）。ドラッグ＆ドロップもできます"
+msgstr ".safetensors (LoRA / чекпоинт). Можно и перетащить"
 
 #: app/routes/($lang)._main.pictor-chan.run._index/components/pictor-run-landing.tsx
 msgid "操作方法は？"
@@ -38107,6 +38148,7 @@ msgctxt "related url"
 msgid "関連リンク"
 msgstr "Связанная ссылка"
 
+#: app/components/model-library/model-library-add-dialog.tsx
 #: app/components/model-library/model-library.tsx
 #: app/components/user-models/user-model-limit-card.tsx
 msgid "今月の登録容量"
@@ -40761,6 +40803,7 @@ msgid "おかえりなさい！はじめての方も、ようこそAipictorsへ�
 msgstr "С возвращением! А если вы здесь впервые — добро пожаловать в Aipictors!"
 
 #: app/components/home-international-hero.tsx
+#: app/components/model-library/model-library-add-dialog.tsx
 #: app/components/model-library/model-library-import-dialog.tsx
 #: app/components/model-library/model-library-upload-panel.tsx
 #: app/components/model-library/model-library-usage-meter.tsx

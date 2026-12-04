@@ -935,6 +935,7 @@ msgstr "Gör sådana här bilder själv — {0} om dagen gratis"
 msgid "高解像度（1 回 1 枚）"
 msgstr "Hög upplösning (1 per klick)"
 
+#: app/components/model-library/model-library-add-dialog.tsx
 #: app/routes/($lang)._main.new.image/components/post-form-item-model.tsx
 msgid "モデルを追加するにはログインしてください"
 msgstr "Logga in för att lägga till en modell"
@@ -1026,6 +1027,10 @@ msgstr "Jag vet inte hur man blir upptäckt"
 msgctxt "server-error"
 msgid "画像コンテンツの生成に失敗しました"
 msgstr "Misslyckades med att generera bildinnehåll"
+
+#: app/components/model-library/model-library-add-dialog.tsx
+msgid "Civitai のモデルページの URL を貼ってください"
+msgstr "Klistra in URL:en till en modellsida på Civitai"
 
 #: app/routes/($lang)._main.help._index/components/help-sections.ts
 msgid "いいねで気持ちが届く！"
@@ -5377,6 +5382,10 @@ msgstr "Titel:"
 #: app/utils/login-flow.ts
 msgid "ログインできませんでした。別の方法もお試しください。"
 msgstr "Kunde inte logga in. Prova en annan metod."
+
+#: app/components/model-library/model-library-add-dialog.tsx
+msgid "LoRA やチェックポイントを登録すると、Aipictors の生成ですぐ使えます。"
+msgstr "Lägg till en LoRA eller checkpoint och använd den direkt i Aipictors generering."
 
 #: app/routes/($lang).events.user-events._index/route.tsx
 msgid "すべての企画を見る"
@@ -10692,6 +10701,10 @@ msgstr "Fortsätt"
 msgid "キャプション"
 msgstr "Bildtext"
 
+#: app/components/model-library/model-library-add-dialog.tsx
+msgid "ここにドロップ"
+msgstr "Släpp här"
+
 #: app/components/user-models/user-model-publish-dialog.tsx
 msgid "公開中…"
 msgstr "Publicerar…"
@@ -10705,6 +10718,10 @@ msgstr "Bekräftelse"
 msgctxt "meta"
 msgid "List of followers"
 msgstr "Se och hantera dina följare"
+
+#: app/components/model-library/model-library-add-dialog.tsx
+msgid "または URL から"
+msgstr "eller från en URL"
 
 #: app/routes/($lang)._main.posts.$post._index/components/moderation-rating-report-dialog.tsx
 #: app/routes/($lang)._main.posts.$post._index/components/moderation-style-report-dialog.tsx
@@ -14327,6 +14344,7 @@ msgstr "Slutför betalning"
 msgid "「{item}」を消す"
 msgstr "Ta bort ”{item}”"
 
+#: app/components/model-library/model-library-add-dialog.tsx
 #: app/components/model-library/model-library.tsx
 #: app/routes/($lang)._main.models.upload/components/user-model-upload-form.tsx
 msgid "ファイルを選ぶ"
@@ -19328,6 +19346,7 @@ msgstr "Tips för användning (valfritt)"
 msgid "このページの3Dは、投稿するときにテイスト「リアル」が選ばれた作品です。写真のように見えるAIフォトを中心に、3DCG調の作品も含まれます。"
 msgstr "”3D” betyder här verk som publicerats med stilen ”Realistisk”: främst fotolika AI-bilder, tillsammans med verk i 3DCG-stil."
 
+#: app/components/model-library/model-library-add-dialog.tsx
 #: app/components/model-library/model-library.tsx
 #: app/components/password-login-form.tsx
 #: app/components/pictor-run/pictor-run-chat.tsx
@@ -27495,6 +27514,10 @@ msgctxt "server-error"
 msgid "スタンプの作成に失敗しました。"
 msgstr "Kunde inte skapa klistermärke."
 
+#: app/components/model-library/model-library-add-dialog.tsx
+msgid "Civitai のモデルの URL"
+msgstr "URL till Civitai-modell"
+
 #: app/lib/server-error-messages.ts
 msgctxt "server-error"
 msgid "権限のない操作です"
@@ -30422,6 +30445,10 @@ msgctxt "meta"
 msgid "推し設定"
 msgstr "Inställningar för stöd"
 
+#: app/components/model-library/model-library-add-dialog.tsx
+msgid "プランに入ると、毎月もっと多くのモデルを登録できます。容量は毎月 1 日に戻ります。"
+msgstr "Med en plan kan du lägga till fler modeller varje månad. Utrymmet återställs den 1:a varje månad."
+
 #: app/routes/($lang)._main.themes.proposals._index/route.tsx
 msgid "日付で"
 msgstr "Per dag"
@@ -32787,6 +32814,10 @@ msgstr "Bentjocklek"
 msgid "押すとその場に置きます。右のパネルでポーズ・表情を付けます"
 msgstr "Tryck för att placera i scenen. Använd panelen till höger för att justera poser och uttryck"
 
+#: app/components/model-library/model-library-add-dialog.tsx
+msgid "今月の登録容量を使い切りました"
+msgstr "Du har använt upp månadens utrymme"
+
 #: app/components/user-models/user-model-generate-flow.tsx
 msgid "気に入った画像の「投稿」を押すと、生成情報つきでそのまま投稿できます"
 msgstr "Klicka på ”Publicera” på en bild du gillar för att publicera den direkt med dess genereringsinformation."
@@ -34253,6 +34284,7 @@ msgstr "Senast använda"
 msgid "家具"
 msgstr "Möbler"
 
+#: app/components/model-library/model-library-add-dialog.tsx
 #: app/routes/($lang)._main._index/components/follow-tags-feed-contents.tsx
 #: app/routes/($lang)._main.models.train/components/lora-training-page.tsx
 #: app/routes/($lang)._main.new.image/components/image-generation-selector-dialog.tsx
@@ -37598,6 +37630,7 @@ msgstr "Enter för att skicka, Shift+Enter för ny rad. Skriv inga lösenord ell
 msgid "フリーコインをもらおう。"
 msgstr "få gratismynt."
 
+#: app/components/model-library/model-library-add-dialog.tsx
 #: app/components/model-library/model-library.tsx
 #: app/routes/($lang)._main.models.upload/components/user-model-import-callout.tsx
 msgid "URL から追加"
@@ -37782,6 +37815,10 @@ msgstr "{useCount} användningar"
 msgid "¥{0}おトク"
 msgstr "Spara ¥{0}"
 
+#: app/components/model-library/model-library-add-dialog.tsx
+msgid "モデルを追加"
+msgstr "Lägg till modell"
+
 #: app/lib/server-error-messages.ts
 msgctxt "server-error"
 msgid "ユーザのブロックに失敗しました。"
@@ -37804,6 +37841,10 @@ msgstr "Ändra bild (kostar 50 mynt)"
 msgctxt "Work"
 msgid "作品"
 msgstr "Verk"
+
+#: app/components/model-library/model-library-add-dialog.tsx
+msgid ".safetensors（LoRA・チェックポイント）。ドラッグ＆ドロップもできます"
+msgstr ".safetensors (LoRA / checkpoint). Dra och släpp fungerar också"
 
 #: app/routes/($lang)._main.pictor-chan.run._index/components/pictor-run-landing.tsx
 msgid "操作方法は？"
@@ -38109,6 +38150,7 @@ msgctxt "related url"
 msgid "関連リンク"
 msgstr "Relaterad länk"
 
+#: app/components/model-library/model-library-add-dialog.tsx
 #: app/components/model-library/model-library.tsx
 #: app/components/user-models/user-model-limit-card.tsx
 msgid "今月の登録容量"
@@ -40763,6 +40805,7 @@ msgid "おかえりなさい！はじめての方も、ようこそAipictorsへ�
 msgstr "Välkommen tillbaka! Och om du är ny, välkommen till Aipictors!"
 
 #: app/components/home-international-hero.tsx
+#: app/components/model-library/model-library-add-dialog.tsx
 #: app/components/model-library/model-library-import-dialog.tsx
 #: app/components/model-library/model-library-upload-panel.tsx
 #: app/components/model-library/model-library-usage-meter.tsx

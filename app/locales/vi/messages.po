@@ -935,6 +935,7 @@ msgstr "Bạn cũng có thể tự tạo những hình ảnh như thế này ({0
 msgid "高解像度（1 回 1 枚）"
 msgstr "Độ phân giải cao (1 ảnh / lần)"
 
+#: app/components/model-library/model-library-add-dialog.tsx
 #: app/routes/($lang)._main.new.image/components/post-form-item-model.tsx
 msgid "モデルを追加するにはログインしてください"
 msgstr "Vui lòng đăng nhập để thêm mô hình"
@@ -1026,6 +1027,10 @@ msgstr "Không biết cách để người khác tìm thấy mình"
 msgctxt "server-error"
 msgid "画像コンテンツの生成に失敗しました"
 msgstr "Tạo nội dung hình ảnh thất bại"
+
+#: app/components/model-library/model-library-add-dialog.tsx
+msgid "Civitai のモデルページの URL を貼ってください"
+msgstr "Dán URL trang mô hình Civitai"
 
 #: app/routes/($lang)._main.help._index/components/help-sections.ts
 msgid "いいねで気持ちが届く！"
@@ -5377,6 +5382,10 @@ msgstr "Tiêu đề:"
 #: app/utils/login-flow.ts
 msgid "ログインできませんでした。別の方法もお試しください。"
 msgstr "Không thể đăng nhập. Vui lòng thử phương pháp khác."
+
+#: app/components/model-library/model-library-add-dialog.tsx
+msgid "LoRA やチェックポイントを登録すると、Aipictors の生成ですぐ使えます。"
+msgstr "Thêm LoRA hoặc checkpoint để dùng ngay khi tạo ảnh trên Aipictors."
 
 #: app/routes/($lang).events.user-events._index/route.tsx
 msgid "すべての企画を見る"
@@ -10692,6 +10701,10 @@ msgstr "Tiếp tục"
 msgid "キャプション"
 msgstr "Chú thích"
 
+#: app/components/model-library/model-library-add-dialog.tsx
+msgid "ここにドロップ"
+msgstr "Thả vào đây"
+
 #: app/components/user-models/user-model-publish-dialog.tsx
 msgid "公開中…"
 msgstr "Đang công khai…"
@@ -10705,6 +10718,10 @@ msgstr "Xác nhận"
 msgctxt "meta"
 msgid "List of followers"
 msgstr "Danh sách người theo dõi"
+
+#: app/components/model-library/model-library-add-dialog.tsx
+msgid "または URL から"
+msgstr "hoặc từ URL"
 
 #: app/routes/($lang)._main.posts.$post._index/components/moderation-rating-report-dialog.tsx
 #: app/routes/($lang)._main.posts.$post._index/components/moderation-style-report-dialog.tsx
@@ -14327,6 +14344,7 @@ msgstr "Hoàn tất thanh toán"
 msgid "「{item}」を消す"
 msgstr "Xóa “{item}”"
 
+#: app/components/model-library/model-library-add-dialog.tsx
 #: app/components/model-library/model-library.tsx
 #: app/routes/($lang)._main.models.upload/components/user-model-upload-form.tsx
 msgid "ファイルを選ぶ"
@@ -19328,6 +19346,7 @@ msgstr "Mẹo sử dụng (tùy chọn)"
 msgid "このページの3Dは、投稿するときにテイスト「リアル」が選ばれた作品です。写真のように見えるAIフォトを中心に、3DCG調の作品も含まれます。"
 msgstr "Mục 3D trên trang này gồm các tác phẩm đã chọn phong cách “Thực tế” khi đăng. Chủ yếu là ảnh AI trông giống ảnh chụp, bao gồm cả các tác phẩm mang phong cách 3DCG."
 
+#: app/components/model-library/model-library-add-dialog.tsx
 #: app/components/model-library/model-library.tsx
 #: app/components/password-login-form.tsx
 #: app/components/pictor-run/pictor-run-chat.tsx
@@ -27495,6 +27514,10 @@ msgctxt "server-error"
 msgid "スタンプの作成に失敗しました。"
 msgstr "Không thể tạo sticker."
 
+#: app/components/model-library/model-library-add-dialog.tsx
+msgid "Civitai のモデルの URL"
+msgstr "URL mô hình Civitai"
+
 #: app/lib/server-error-messages.ts
 msgctxt "server-error"
 msgid "権限のない操作です"
@@ -30422,6 +30445,10 @@ msgctxt "meta"
 msgid "推し設定"
 msgstr "Cài đặt ủng hộ"
 
+#: app/components/model-library/model-library-add-dialog.tsx
+msgid "プランに入ると、毎月もっと多くのモデルを登録できます。容量は毎月 1 日に戻ります。"
+msgstr "Khi đăng ký gói, bạn có thể thêm nhiều mô hình hơn mỗi tháng. Dung lượng được đặt lại vào ngày 1 hằng tháng."
+
 #: app/routes/($lang)._main.themes.proposals._index/route.tsx
 msgid "日付で"
 msgstr "Theo ngày"
@@ -32787,6 +32814,10 @@ msgstr "Độ dày chân"
 msgid "押すとその場に置きます。右のパネルでポーズ・表情を付けます"
 msgstr "Nhấn để đặt vào cảnh. Sử dụng bảng điều khiển bên phải để chỉnh tư thế và biểu cảm"
 
+#: app/components/model-library/model-library-add-dialog.tsx
+msgid "今月の登録容量を使い切りました"
+msgstr "Bạn đã dùng hết dung lượng tháng này"
+
 #: app/components/user-models/user-model-generate-flow.tsx
 msgid "気に入った画像の「投稿」を押すと、生成情報つきでそのまま投稿できます"
 msgstr "Nhấp vào “Đăng” trên hình ảnh bạn thích để đăng ngay kèm thông tin tạo."
@@ -34253,6 +34284,7 @@ msgstr "Sử dụng gần đây"
 msgid "家具"
 msgstr "Đồ nội thất"
 
+#: app/components/model-library/model-library-add-dialog.tsx
 #: app/routes/($lang)._main._index/components/follow-tags-feed-contents.tsx
 #: app/routes/($lang)._main.models.train/components/lora-training-page.tsx
 #: app/routes/($lang)._main.new.image/components/image-generation-selector-dialog.tsx
@@ -37598,6 +37630,7 @@ msgstr "Nhấn Enter để gửi, Shift+Enter để xuống dòng. Vui lòng kh�
 msgid "フリーコインをもらおう。"
 msgstr "nhận xu miễn phí."
 
+#: app/components/model-library/model-library-add-dialog.tsx
 #: app/components/model-library/model-library.tsx
 #: app/routes/($lang)._main.models.upload/components/user-model-import-callout.tsx
 msgid "URL から追加"
@@ -37782,6 +37815,10 @@ msgstr "{useCount} lần"
 msgid "¥{0}おトク"
 msgstr "Tiết kiệm ¥{0}"
 
+#: app/components/model-library/model-library-add-dialog.tsx
+msgid "モデルを追加"
+msgstr "Thêm mô hình"
+
 #: app/lib/server-error-messages.ts
 msgctxt "server-error"
 msgid "ユーザのブロックに失敗しました。"
@@ -37804,6 +37841,10 @@ msgstr "Sửa hình ảnh (tốn 50 xu)"
 msgctxt "Work"
 msgid "作品"
 msgstr "Tác phẩm"
+
+#: app/components/model-library/model-library-add-dialog.tsx
+msgid ".safetensors（LoRA・チェックポイント）。ドラッグ＆ドロップもできます"
+msgstr ".safetensors (LoRA / checkpoint). Có thể kéo thả"
 
 #: app/routes/($lang)._main.pictor-chan.run._index/components/pictor-run-landing.tsx
 msgid "操作方法は？"
@@ -38109,6 +38150,7 @@ msgctxt "related url"
 msgid "関連リンク"
 msgstr "Liên kết liên quan"
 
+#: app/components/model-library/model-library-add-dialog.tsx
 #: app/components/model-library/model-library.tsx
 #: app/components/user-models/user-model-limit-card.tsx
 msgid "今月の登録容量"
@@ -40763,6 +40805,7 @@ msgid "おかえりなさい！はじめての方も、ようこそAipictorsへ�
 msgstr "Chào mừng bạn trở lại! Nếu là người mới, chào mừng bạn đến với Aipictors!"
 
 #: app/components/home-international-hero.tsx
+#: app/components/model-library/model-library-add-dialog.tsx
 #: app/components/model-library/model-library-import-dialog.tsx
 #: app/components/model-library/model-library-upload-panel.tsx
 #: app/components/model-library/model-library-usage-meter.tsx

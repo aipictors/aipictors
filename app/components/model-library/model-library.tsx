@@ -21,6 +21,7 @@ import {
 import { useContext, useEffect, useMemo, useRef, useState } from "react"
 import { toast } from "sonner"
 import { LoginDialogButton } from "~/components/login-dialog-button"
+import { ModelLibraryAddDialog } from "~/components/model-library/model-library-add-dialog"
 import { ModelLibraryImportDialog } from "~/components/model-library/model-library-import-dialog"
 import {
   canUseLibraryItem,
@@ -54,12 +55,6 @@ import {
   useModelLibraryViewMode,
 } from "~/components/model-library/model-library-utils"
 import { Button } from "~/components/ui/button"
-import {
-  DropdownMenu,
-  DropdownMenuContent,
-  DropdownMenuItem,
-  DropdownMenuTrigger,
-} from "~/components/ui/dropdown-menu"
 import {
   Select,
   SelectContent,
@@ -276,6 +271,8 @@ export function ModelLibrary(props: ModelLibraryProps) {
   const [isDragging, setIsDragging] = useState(false)
   // URL から追加するダイアログ（null で閉じる。文字列はドロップされた URL）
   const [importUrl, setImportUrl] = useState<string | null>(null)
+  // 「＋」で開く、その場で追加するダイアログ
+  const [isAddDialogOpen, setIsAddDialogOpen] = useState(false)
   const [editing, setEditing] = useState<UserModel | null>(null)
   const [deleting, setDeleting] = useState<UserModel | null>(null)
   const [recentVersion, setRecentVersion] = useState(0)
@@ -654,29 +651,17 @@ export function ModelLibrary(props: ModelLibraryProps) {
     return null
   }
 
-  const uploadMenuItems = (
-    <DropdownMenuContent align="end" className="w-48">
-      <DropdownMenuItem onSelect={openFilePicker}>
-        <FileUpIcon className="mr-2 size-4" />
-        {t`ファイルを選ぶ`}
-      </DropdownMenuItem>
-      <DropdownMenuItem onSelect={() => openImportDialog()}>
-        <LinkIcon className="mr-2 size-4" />
-        {t`URL から追加`}
-      </DropdownMenuItem>
-    </DropdownMenuContent>
-  )
+  // 「＋」はメニューを挟まず、その場で追加するダイアログを開く（ログイン・上限の案内もダイアログの中で出す）
+  const openAddDialog = () => setIsAddDialogOpen(true)
 
   const uploadButton = (
-    <DropdownMenu>
-      <DropdownMenuTrigger asChild>
-        <Button className="h-9 shrink-0 gap-1.5 rounded-full px-4">
-          <PlusIcon className="size-4" />
-          <span>{t`アップロード`}</span>
-        </Button>
-      </DropdownMenuTrigger>
-      {uploadMenuItems}
-    </DropdownMenu>
+    <Button
+      className="h-9 shrink-0 gap-1.5 rounded-full px-4"
+      onClick={openAddDialog}
+    >
+      <PlusIcon className="size-4" />
+      <span>{t`アップロード`}</span>
+    </Button>
   )
 
   const renderContent = () => {
@@ -794,7 +779,7 @@ export function ModelLibrary(props: ModelLibraryProps) {
           title={t`まだモデルがありません`}
           description={t`最初のモデルをアップロードしてみませんか。`}
         >
-          <Button onClick={openFilePicker}>
+          <Button onClick={openAddDialog}>
             <PlusIcon className="mr-1 size-4" />
             {t`アップロード`}
           </Button>
@@ -854,7 +839,10 @@ export function ModelLibrary(props: ModelLibraryProps) {
         type="file"
         accept=".safetensors"
         multiple
-        className="hidden"
+        // display:none の input は iPhone の Safari で click() してもファイル選択が開かないことがある
+        className="sr-only"
+        tabIndex={-1}
+        aria-hidden
         onChange={(event) => {
           addFiles([...(event.target.files ?? [])])
           event.target.value = ""
@@ -946,18 +934,15 @@ export function ModelLibrary(props: ModelLibraryProps) {
               )}
             </div>
             <div className="hidden sm:block">{uploadButton}</div>
-            <DropdownMenu>
-              <DropdownMenuTrigger asChild>
-                <Button
-                  size="icon"
-                  className="size-10 shrink-0 rounded-full sm:hidden"
-                  aria-label={t`アップロード`}
-                >
-                  <PlusIcon className="size-5" />
-                </Button>
-              </DropdownMenuTrigger>
-              {uploadMenuItems}
-            </DropdownMenu>
+            <Button
+              size="icon"
+              className="size-10 shrink-0 rounded-full sm:hidden"
+              aria-label={t`アップロード`}
+              onClick={openAddDialog}
+              data-testid="model-library-add-button"
+            >
+              <PlusIcon className="size-5" />
+            </Button>
           </div>
           <div className="flex items-center gap-2">
             <div className="-mx-3 flex min-w-0 flex-1 items-center gap-1.5 overflow-x-auto px-3 md:mx-0 md:px-0">
@@ -1160,6 +1145,36 @@ export function ModelLibrary(props: ModelLibraryProps) {
           setIsLimitDialogOpen(true)
         }}
         className={cn("absolute right-4 bottom-4", props.footer && "bottom-20")}
+      />
+
+      <ModelLibraryAddDialog
+        isOpen={isAddDialogOpen}
+        onOpenChange={setIsAddDialogOpen}
+        isLoggedIn={authContext.isLoggedIn}
+        usage={
+          mine.data
+            ? {
+                used: monthlyUsedOf(mine.data),
+                limit: monthlyLimitOf(mine.data),
+                resetsAt: mine.data.resetsAt,
+                planType: mine.data.planType,
+              }
+            : null
+        }
+        isLimitFull={isLimitFull}
+        onFiles={(files) => {
+          setIsAddDialogOpen(false)
+          addFiles(files)
+        }}
+        onUrl={(url) => {
+          setIsAddDialogOpen(false)
+          openImportDialog(url)
+        }}
+        onShowUpgrade={() => {
+          setIsAddDialogOpen(false)
+          setIsLimitDialogOpen(true)
+        }}
+        linkTarget={linkTarget}
       />
 
       <ModelLibraryImportDialog
