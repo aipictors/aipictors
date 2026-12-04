@@ -284,7 +284,15 @@ function NoisePickerDialog(props: {
                   >
                     <span className="truncate">
                       {preset.key === "strong" && t`強め`}
-                      {preset.key === "normal" && t`ふつう（おすすめ）`}
+                      {preset.key === "normal" && (
+                        <>
+                          {/* スマホは幅が足りないので「ふつう ★」と短く */}
+                          <span className="sm:hidden">{t`ふつう`} ★</span>
+                          <span className="hidden sm:inline">
+                            {t`ふつう（おすすめ）`}
+                          </span>
+                        </>
+                      )}
                       {preset.key === "light" && t`弱め`}
                     </span>
                   </Button>
