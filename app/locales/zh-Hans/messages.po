@@ -7881,6 +7881,10 @@ msgstr "这是通过活动发布按钮参与时会自动填写的基准标签，
 msgid "リリース済み（{0}件）"
 msgstr "已发布（{0}）"
 
+#: app/routes/($lang).settings.creator-rewards/components/creator-rewards-page.tsx
+msgid "フラッシュは切り、光が反射して文字が白く飛ばないようにしてください"
+msgstr "请关闭闪光灯，以免光线反射导致文字发白无法辨认。"
+
 #: app/routes/($lang)._main.plus._index/components/plus-form.tsx
 msgid "解約を取り消す（継続する）"
 msgstr "撤销取消（继续订阅）"
@@ -16611,6 +16615,10 @@ msgstr "在收到应征作品前可以取消征稿（报酬将全额退还）。
 msgid "ランキングを見る"
 msgstr "查看排行榜"
 
+#: app/routes/($lang).settings.creator-rewards/components/creator-rewards-page.tsx
+msgid "書類の四隅がすべて写るようにし、指で隠さないでください"
+msgstr "请确保证件的四个角全部出现在画面中，且不要用手指遮挡。"
+
 #: app/routes/($lang)._main.posts.$post._index/components/ai-evaluation-display.tsx
 #: app/routes/($lang)._main.posts.$post._index/components/ai-evaluation-radar-chart.tsx
 msgid "細部"
@@ -18493,6 +18501,10 @@ msgstr "用户名"
 #: app/routes/($lang)._main.plus._index/components/plus-note-list.tsx
 msgid "加入期間の途中で、本料金の金額が変更される場合があっても、本料金の日割り計算は行いません。"
 msgstr "即使在订阅期中途费用金额发生变更，也不会按天计算费用。"
+
+#: app/routes/($lang).settings.creator-rewards/components/creator-rewards-page.tsx
+msgid "書類の写真が「ぼやけている」「読み取れない」と言われたら"
+msgstr "若证件照片被提示“模糊”或“无法读取”时"
 
 #: app/lib/generation-sampler.ts
 msgid "標準。速くてきれい。迷ったらこれ"
@@ -22266,6 +22278,10 @@ msgstr "过度激烈的内容（包含排泄、暴力等）"
 msgid "この1年で{0}回出ています（このままでも送れます）"
 msgstr "在过去1年里出现了 {0} 次（保持原样也可提交）"
 
+#: app/utils/leave-survey.ts
+msgid "ユーザIDを変える"
+msgstr "更改用户 ID"
+
 #: app/routes/($lang).my._index/components/create-album-dialog.tsx
 msgid "カバー画像を削除"
 msgstr "删除封面图片"
@@ -23714,6 +23730,10 @@ msgstr "更改此设置"
 #: app/routes/($lang).settings.followed.tags/components/followed-tag-list.tsx
 msgid "戻せませんでした"
 msgstr "无法恢复"
+
+#: app/utils/leave-survey.ts
+msgid "ログインの方法が分からなくなったときや、別のブラウザ・端末で使いたいときは、アカウント設定の「SNS紐付け」で Google・X・メールを紐付けると、どの方法でも同じアカウントに入れます。"
+msgstr "如果你不清楚如何登录，或者想在其他浏览器或设备上使用，请在账号设置的“SNS 绑定”中绑定 Google、X 或电子邮箱。绑定后，无论使用哪种方式均可登录同一个账号。"
 
 #: app/routes/($lang)._main.posts.$post.image.edit._index/components/ai-evaluation-section.tsx
 msgid "採点のみ"
@@ -25546,6 +25566,10 @@ msgstr "启用后将会显示"
 #: app/components/genre-works/genre-works-config.ts
 msgid "被写体から探す"
 msgstr "按题材浏览"
+
+#: app/utils/leave-survey.ts
+msgid "生成の使い方"
+msgstr "如何生成图片"
 
 #: app/routes/($lang)._main.plus._index/components/plus-coin-uses.tsx
 msgid "プロフィールやコメントのアイコンを飾る枠をコインで。スペシャル枠はプレミアムコイン限定です。"
@@ -27454,6 +27478,10 @@ msgstr "使用方法已汇总在<0>帮助</0>中，方案和支付等信息也�
 msgid "{maxImageSizeLabel}以内の画像を選択してください"
 msgstr "请选择不超过 {maxImageSizeLabel} 的图片"
 
+#: app/components/leave-survey-fields.tsx
+msgid "やめなくても解決できるかもしれません"
+msgstr "也许无需离开也能解决问题"
+
 #: app/routes/($lang)._main.style-gallery.$slug/route.tsx
 msgid "同じ系統のスタイル"
 msgstr "同系列风格"
@@ -28303,6 +28331,7 @@ msgstr "填充"
 #: app/routes/($lang).settings._index/utils/settings-pages.ts
 #: app/routes/($lang).settings._index/utils/settings-search.ts
 #: app/routes/($lang).settings.account._index/route.tsx
+#: app/utils/leave-survey.ts
 msgid "アカウント設定"
 msgstr "账号设置"
 
@@ -28712,6 +28741,10 @@ msgstr "方案已更改。你现在使用的是 {nextPassName}，本次已扣款
 #: app/routes/($lang).generation_.studio/utils/studio-doll-shape.ts
 msgid "肉づき"
 msgstr "丰满度"
+
+#: app/routes/($lang).settings.creator-rewards/components/creator-rewards-page.tsx
+msgid "撮ったらピントが合っているか拡大して確かめてください。スクリーンショットや加工した画像は通りません"
+msgstr "拍摄后请放大确认是否对焦清晰。截图或经处理的图片将无法通过审核。"
 
 #: app/routes/($lang).generation._index/components/config-view/generation-config-noise.tsx
 msgid "やわらかく明るい、パステル寄り"
@@ -31454,6 +31487,10 @@ msgstr "你收到了{title}的修改请求"
 #: app/routes/($lang)._main._index/components/recommended-feed-contents.tsx
 msgid "ここ3日の新しい作品から、反応の多いものを選んでいます。"
 msgstr "过去 3 天的热门作品。"
+
+#: app/utils/leave-survey.ts
+msgid "ガイド"
+msgstr "指南"
 
 #: app/routes/($lang)._main.pictor-chan.license/route.tsx
 msgid "個人でも会社でも、商用でも、無料で使えます。申請はいりません。"
@@ -35843,6 +35880,10 @@ msgstr "可以自由分配到生成、应援、扭蛋等用途。每日免费金
 msgid "適切な情報開示"
 msgstr "适当的信息披露"
 
+#: app/utils/leave-survey.ts
+msgid "表示名・アイコンはプロフィール設定、ユーザIDはアカウント設定から、アカウントを残したまま変えられます。"
+msgstr "显示名称和头像可在个人资料设置中修改，用户 ID 可在账号设置中修改，无需注销账号。"
+
 #: app/routes/($lang)._main.help._index/components/help-sections.ts
 msgid "はい。設定 → 通知・いいね で、全年齢とセンシティブの作品それぞれについて、いいねを匿名にするか選べます。"
 msgstr "可以。在“设置 → 通知与点赞”中，可以分别为全年龄作品和敏感作品选择是否匿名点赞。"
@@ -37314,6 +37355,10 @@ msgstr "已申请"
 #: app/components/pictor-run/pictor-run-stages.ts
 msgid "空の美術館"
 msgstr "天空美术馆"
+
+#: app/routes/($lang).settings.creator-rewards/components/creator-rewards-page.tsx
+msgid "パソコンのカメラはぼやけやすいので、パソコンで進めているときはスマホで撮った写真を使ってください"
+msgstr "电脑摄像头容易拍摄模糊，若正在使用电脑进行操作，请使用手机拍摄的照片上传。"
 
 #: app/routes/($lang)._main.notifications/components/notification-list-contents.tsx
 msgid "返信済み・もう一度返信する"
@@ -40236,6 +40281,10 @@ msgstr "俯视"
 msgid "登録メンバー"
 msgstr "注册成员"
 
+#: app/routes/($lang).settings.creator-rewards/components/creator-rewards-page.tsx
+msgid "明るい部屋で、書類を暗い色の机の上に置き、真上から撮ってください"
+msgstr "请在明亮的房间内，将证件放在深色桌面上，并从正上方进行拍摄。"
+
 #: app/lib/server-error-messages.ts
 msgctxt "server-error"
 msgid "画像URLが指定されていません"
@@ -41269,6 +41318,10 @@ msgstr "个人资料头像或头图不能使用 R-18 图片。保存后图片即
 #: app/routes/($lang)._main.stickers._index/components/sticker-layer-list.tsx
 msgid "まだレイヤーがありません"
 msgstr "暂无图层"
+
+#: app/utils/leave-survey.ts
+msgid "画像生成の使い方は、ヘルプとガイドにまとめています。"
+msgstr "有关图片生成的用法，请查阅帮助与指南。"
 
 #: app/routes/($lang)._main.posts.$post._index/components/work-comment.tsx
 msgid "このコメントは審査により他のユーザーには表示されていません。"
@@ -42928,6 +42981,7 @@ msgid "モデルの情報を取得できませんでした"
 msgstr "无法获取模型信息"
 
 #: app/routes/($lang).settings.account._index/components/sns-connect-section.tsx
+#: app/utils/leave-survey.ts
 msgid "プロフィール設定"
 msgstr "个人资料设置"
 

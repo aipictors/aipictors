@@ -7881,6 +7881,10 @@ msgstr "Dies ist der Standard-Tag, der bei der Event-Teilnahme automatisch einge
 msgid "リリース済み（{0}件）"
 msgstr "Veröffentlicht ({0})"
 
+#: app/routes/($lang).settings.creator-rewards/components/creator-rewards-page.tsx
+msgid "フラッシュは切り、光が反射して文字が白く飛ばないようにしてください"
+msgstr "Schalte den Blitz aus, damit das Licht nicht reflektiert wird und der Text lesbar bleibt."
+
 #: app/routes/($lang)._main.plus._index/components/plus-form.tsx
 msgid "解約を取り消す（継続する）"
 msgstr "Kündigung rückgängig machen (Tarif behalten)"
@@ -16611,6 +16615,10 @@ msgstr "Du kannst diesen Auftrag stornieren, bis Vorschläge eintreffen (volle R
 msgid "ランキングを見る"
 msgstr "Ranking ansehen"
 
+#: app/routes/($lang).settings.creator-rewards/components/creator-rewards-page.tsx
+msgid "書類の四隅がすべて写るようにし、指で隠さないでください"
+msgstr "Stelle sicher, dass alle vier Ecken des Dokuments sichtbar sind und nicht von deinen Fingern verdeckt werden."
+
 #: app/routes/($lang)._main.posts.$post._index/components/ai-evaluation-display.tsx
 #: app/routes/($lang)._main.posts.$post._index/components/ai-evaluation-radar-chart.tsx
 msgid "細部"
@@ -18493,6 +18501,10 @@ msgstr "Benutzername"
 #: app/routes/($lang)._main.plus._index/components/plus-note-list.tsx
 msgid "加入期間の途中で、本料金の金額が変更される場合があっても、本料金の日割り計算は行いません。"
 msgstr "Auch wenn sich die Abonnementgebühr während der Laufzeit ändert, wird die Gebühr nicht anteilig berechnet."
+
+#: app/routes/($lang).settings.creator-rewards/components/creator-rewards-page.tsx
+msgid "書類の写真が「ぼやけている」「読み取れない」と言われたら"
+msgstr "Falls das Foto des Dokuments als „verschwommen“ oder „unleserlich“ abgelehnt wird"
 
 #: app/lib/generation-sampler.ts
 msgid "標準。速くてきれい。迷ったらこれ"
@@ -22266,6 +22278,10 @@ msgstr "Extremere Inhalte (einschließlich Ausscheidungen, Gewalt)"
 msgid "この1年で{0}回出ています（このままでも送れます）"
 msgstr "{0}-mal im letzten Jahr vorgekommen (du kannst es trotzdem senden)"
 
+#: app/utils/leave-survey.ts
+msgid "ユーザIDを変える"
+msgstr "Nutzer-ID ändern"
+
 #: app/routes/($lang).my._index/components/create-album-dialog.tsx
 msgid "カバー画像を削除"
 msgstr "Titelbild löschen"
@@ -23714,6 +23730,10 @@ msgstr "Diese Einstellung ändern"
 #: app/routes/($lang).settings.followed.tags/components/followed-tag-list.tsx
 msgid "戻せませんでした"
 msgstr "Fehlgeschlagen"
+
+#: app/utils/leave-survey.ts
+msgid "ログインの方法が分からなくなったときや、別のブラウザ・端末で使いたいときは、アカウント設定の「SNS紐付け」で Google・X・メールを紐付けると、どの方法でも同じアカウントに入れます。"
+msgstr "Wenn du dich nicht sicher bist, wie du dich anmelden sollst, oder einen anderen Browser oder ein anderes Gerät verwenden möchtest, verknüpfe unter „SNS-Verknüpfung“ in deinen Kontoeinstellungen dein Google-, X- oder E-Mail-Konto. So kannst du dich über jede dieser Methoden bei demselben Konto anmelden."
 
 #: app/routes/($lang)._main.posts.$post.image.edit._index/components/ai-evaluation-section.tsx
 msgid "採点のみ"
@@ -25546,6 +25566,10 @@ msgstr "Wenn dies aktiviert ist, wird die Werbung angezeigt"
 #: app/components/genre-works/genre-works-config.ts
 msgid "被写体から探す"
 msgstr "Nach Motiv stöbern"
+
+#: app/utils/leave-survey.ts
+msgid "生成の使い方"
+msgstr "So generierst du"
 
 #: app/routes/($lang)._main.plus._index/components/plus-coin-uses.tsx
 msgid "プロフィールやコメントのアイコンを飾る枠をコインで。スペシャル枠はプレミアムコイン限定です。"
@@ -27454,6 +27478,10 @@ msgstr "Die Nutzung ist in der <0>Hilfe</0> zusammengefasst, Tarife und Zahlunge
 msgid "{maxImageSizeLabel}以内の画像を選択してください"
 msgstr "Bitte wähle ein Bild unter {maxImageSizeLabel}"
 
+#: app/components/leave-survey-fields.tsx
+msgid "やめなくても解決できるかもしれません"
+msgstr "Vielleicht lässt sich dein Anliegen auch ohne ein Verlassen der Seite lösen."
+
 #: app/routes/($lang)._main.style-gallery.$slug/route.tsx
 msgid "同じ系統のスタイル"
 msgstr "Stile der gleichen Kategorie"
@@ -28303,6 +28331,7 @@ msgstr "Füllen"
 #: app/routes/($lang).settings._index/utils/settings-pages.ts
 #: app/routes/($lang).settings._index/utils/settings-search.ts
 #: app/routes/($lang).settings.account._index/route.tsx
+#: app/utils/leave-survey.ts
 msgid "アカウント設定"
 msgstr "Kontoeinstellungen"
 
@@ -28712,6 +28741,10 @@ msgstr "Tarif geändert. Du nutzt jetzt {nextPassName}, und es wurden ¥{charged
 #: app/routes/($lang).generation_.studio/utils/studio-doll-shape.ts
 msgid "肉づき"
 msgstr "Körperfülle"
+
+#: app/routes/($lang).settings.creator-rewards/components/creator-rewards-page.tsx
+msgid "撮ったらピントが合っているか拡大して確かめてください。スクリーンショットや加工した画像は通りません"
+msgstr "Prüfe nach der Aufnahme durch Vergrößern, ob das Bild scharf ist. Screenshots oder bearbeitete Bilder werden nicht akzeptiert."
 
 #: app/routes/($lang).generation._index/components/config-view/generation-config-noise.tsx
 msgid "やわらかく明るい、パステル寄り"
@@ -31454,6 +31487,10 @@ msgstr "Für {title} wurde eine Überarbeitung angefragt"
 #: app/routes/($lang)._main._index/components/recommended-feed-contents.tsx
 msgid "ここ3日の新しい作品から、反応の多いものを選んでいます。"
 msgstr "Beliebte Werke aus den neuen Werken der letzten 3 Tage."
+
+#: app/utils/leave-survey.ts
+msgid "ガイド"
+msgstr "Anleitung"
 
 #: app/routes/($lang)._main.pictor-chan.license/route.tsx
 msgid "個人でも会社でも、商用でも、無料で使えます。申請はいりません。"
@@ -35843,6 +35880,10 @@ msgstr "Teile sie beliebig auf Bilder, Unterstützung und Gacha auf. Tägliche G
 msgid "適切な情報開示"
 msgstr "Angemessene Offenlegung"
 
+#: app/utils/leave-survey.ts
+msgid "表示名・アイコンはプロフィール設定、ユーザIDはアカウント設定から、アカウントを残したまま変えられます。"
+msgstr "Du kannst deinen Anzeigenamen und dein Icon in den Profileinstellungen sowie deine Nutzer-ID in den Kontoeinstellungen ändern, ohne dein Konto zu löschen."
+
 #: app/routes/($lang)._main.help._index/components/help-sections.ts
 msgid "はい。設定 → 通知・いいね で、全年齢とセンシティブの作品それぞれについて、いいねを匿名にするか選べます。"
 msgstr "Ja. Unter Einstellungen → Benachrichtigungen & Likes kannst du wählen, ob Likes für Werke für alle Altersgruppen und für sensible Inhalte anonym sind."
@@ -37314,6 +37355,10 @@ msgstr "Angefragt"
 #: app/components/pictor-run/pictor-run-stages.ts
 msgid "空の美術館"
 msgstr "Himmelsgalerie"
+
+#: app/routes/($lang).settings.creator-rewards/components/creator-rewards-page.tsx
+msgid "パソコンのカメラはぼやけやすいので、パソコンで進めているときはスマホで撮った写真を使ってください"
+msgstr "Webcams am PC sind oft unscharf. Bitte verwende ein mit dem Smartphone aufgenommenes Foto, wenn du die Einrichtung am PC durchführst."
 
 #: app/routes/($lang)._main.notifications/components/notification-list-contents.tsx
 msgid "返信済み・もう一度返信する"
@@ -40236,6 +40281,10 @@ msgstr "Von oben"
 msgid "登録メンバー"
 msgstr "Registrierte Mitglieder"
 
+#: app/routes/($lang).settings.creator-rewards/components/creator-rewards-page.tsx
+msgid "明るい部屋で、書類を暗い色の机の上に置き、真上から撮ってください"
+msgstr "Lege das Dokument in einem hellen Raum auf einen dunklen Untergrund und fotografiere es direkt von oben."
+
 #: app/lib/server-error-messages.ts
 msgctxt "server-error"
 msgid "画像URLが指定されていません"
@@ -41269,6 +41318,10 @@ msgstr "R18-Bilder dürfen nicht als Profil- oder Header-Bilder verwendet werden
 #: app/routes/($lang)._main.stickers._index/components/sticker-layer-list.tsx
 msgid "まだレイヤーがありません"
 msgstr "Noch keine Ebenen"
+
+#: app/utils/leave-survey.ts
+msgid "画像生成の使い方は、ヘルプとガイドにまとめています。"
+msgstr "Informationen zur Bildgenerierung findest du in unserer Hilfe und Anleitung."
 
 #: app/routes/($lang)._main.posts.$post._index/components/work-comment.tsx
 msgid "このコメントは審査により他のユーザーには表示されていません。"
@@ -42928,6 +42981,7 @@ msgid "モデルの情報を取得できませんでした"
 msgstr "Modellinformationen konnten nicht abgerufen werden"
 
 #: app/routes/($lang).settings.account._index/components/sns-connect-section.tsx
+#: app/utils/leave-survey.ts
 msgid "プロフィール設定"
 msgstr "Profil-Einstellungen"
 

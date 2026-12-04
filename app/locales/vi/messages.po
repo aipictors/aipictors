@@ -7882,6 +7882,10 @@ msgstr "Đây là thẻ tiêu chuẩn được tự động điền khi bạn th
 msgid "リリース済み（{0}件）"
 msgstr "Đã phát hành ({0})"
 
+#: app/routes/($lang).settings.creator-rewards/components/creator-rewards-page.tsx
+msgid "フラッシュは切り、光が反射して文字が白く飛ばないようにしてください"
+msgstr "Tắt đèn flash để tránh ánh sáng phản chiếu khiến chữ bị lóa."
+
 #: app/routes/($lang)._main.plus._index/components/plus-form.tsx
 msgid "解約を取り消す（継続する）"
 msgstr "Hoàn tác hủy (tiếp tục sử dụng)"
@@ -16613,6 +16617,10 @@ msgstr "Bạn có thể hủy yêu cầu trước khi có đề xuất gửi đ�
 msgid "ランキングを見る"
 msgstr "Xem bảng xếp hạng"
 
+#: app/routes/($lang).settings.creator-rewards/components/creator-rewards-page.tsx
+msgid "書類の四隅がすべて写るようにし、指で隠さないでください"
+msgstr "Hãy đảm bảo cả bốn góc của tài liệu đều xuất hiện và không bị ngón tay che khuất."
+
 #: app/routes/($lang)._main.posts.$post._index/components/ai-evaluation-display.tsx
 #: app/routes/($lang)._main.posts.$post._index/components/ai-evaluation-radar-chart.tsx
 msgid "細部"
@@ -18495,6 +18503,10 @@ msgstr "Tên người dùng"
 #: app/routes/($lang)._main.plus._index/components/plus-note-list.tsx
 msgid "加入期間の途中で、本料金の金額が変更される場合があっても、本料金の日割り計算は行いません。"
 msgstr "Ngay cả khi mức phí thay đổi trong thời gian sử dụng gói, phí sẽ không được tính theo tỷ lệ ngày."
+
+#: app/routes/($lang).settings.creator-rewards/components/creator-rewards-page.tsx
+msgid "書類の写真が「ぼやけている」「読み取れない」と言われたら"
+msgstr "Nếu ảnh tài liệu của bạn bị báo là \"mờ\" hoặc \"không đọc được\""
 
 #: app/lib/generation-sampler.ts
 msgid "標準。速くてきれい。迷ったらこれ"
@@ -22267,6 +22279,10 @@ msgstr "Nội dung quá khích (bao gồm bài tiết, bạo lực)"
 msgid "この1年で{0}回出ています（このままでも送れます）"
 msgstr "Đã xuất hiện {0} lần trong 1 năm qua (bạn vẫn có thể gửi)"
 
+#: app/utils/leave-survey.ts
+msgid "ユーザIDを変える"
+msgstr "Thay đổi ID người dùng"
+
 #: app/routes/($lang).my._index/components/create-album-dialog.tsx
 msgid "カバー画像を削除"
 msgstr "Xóa ảnh bìa"
@@ -23715,6 +23731,10 @@ msgstr "Thay đổi cài đặt hiển thị"
 #: app/routes/($lang).settings.followed.tags/components/followed-tag-list.tsx
 msgid "戻せませんでした"
 msgstr "Không thể khôi phục"
+
+#: app/utils/leave-survey.ts
+msgid "ログインの方法が分からなくなったときや、別のブラウザ・端末で使いたいときは、アカウント設定の「SNS紐付け」で Google・X・メールを紐付けると、どの方法でも同じアカウントに入れます。"
+msgstr "Nếu bạn quên cách đăng nhập hoặc muốn sử dụng trên trình duyệt/thiết bị khác, hãy liên kết tài khoản Google, X hoặc email trong mục \"Liên kết tài khoản\" ở cài đặt tài khoản. Bạn sẽ có thể đăng nhập vào cùng một tài khoản bằng bất kỳ phương thức nào trong số đó."
 
 #: app/routes/($lang)._main.posts.$post.image.edit._index/components/ai-evaluation-section.tsx
 msgid "採点のみ"
@@ -25547,6 +25567,10 @@ msgstr "Bật tùy chọn này sẽ hiển thị quảng cáo"
 #: app/components/genre-works/genre-works-config.ts
 msgid "被写体から探す"
 msgstr "Tìm theo đối tượng"
+
+#: app/utils/leave-survey.ts
+msgid "生成の使い方"
+msgstr "Cách tạo ảnh"
 
 #: app/routes/($lang)._main.plus._index/components/plus-coin-uses.tsx
 msgid "プロフィールやコメントのアイコンを飾る枠をコインで。スペシャル枠はプレミアムコイン限定です。"
@@ -27455,6 +27479,10 @@ msgstr "Cách sử dụng có trong <0>Trợ giúp</0>, các gói và thanh toá
 msgid "{maxImageSizeLabel}以内の画像を選択してください"
 msgstr "Vui lòng chọn hình ảnh có kích thước dưới {maxImageSizeLabel}"
 
+#: app/components/leave-survey-fields.tsx
+msgid "やめなくても解決できるかもしれません"
+msgstr "Có thể bạn sẽ giải quyết được vấn đề mà không cần rời đi."
+
 #: app/routes/($lang)._main.style-gallery.$slug/route.tsx
 msgid "同じ系統のスタイル"
 msgstr "Các phong cách cùng hệ thống"
@@ -28304,6 +28332,7 @@ msgstr "Đổ màu"
 #: app/routes/($lang).settings._index/utils/settings-pages.ts
 #: app/routes/($lang).settings._index/utils/settings-search.ts
 #: app/routes/($lang).settings.account._index/route.tsx
+#: app/utils/leave-survey.ts
 msgid "アカウント設定"
 msgstr "Cài đặt tài khoản"
 
@@ -28713,6 +28742,10 @@ msgstr "Đổi gói hoàn tất. Đã chuyển ngay sang {nextPassName} và than
 #: app/routes/($lang).generation_.studio/utils/studio-doll-shape.ts
 msgid "肉づき"
 msgstr "Độ dày cơ thể"
+
+#: app/routes/($lang).settings.creator-rewards/components/creator-rewards-page.tsx
+msgid "撮ったらピントが合っているか拡大して確かめてください。スクリーンショットや加工した画像は通りません"
+msgstr "Sau khi chụp, hãy phóng to để kiểm tra xem ảnh đã lấy nét chưa. Ảnh chụp màn hình hoặc ảnh đã chỉnh sửa sẽ không được chấp nhận."
 
 #: app/routes/($lang).generation._index/components/config-view/generation-config-noise.tsx
 msgid "やわらかく明るい、パステル寄り"
@@ -31455,6 +31488,10 @@ msgstr "Có yêu cầu chỉnh sửa cho {title}"
 #: app/routes/($lang)._main._index/components/recommended-feed-contents.tsx
 msgid "ここ3日の新しい作品から、反応の多いものを選んでいます。"
 msgstr "Chọn lọc các tác phẩm nhận nhiều phản hồi từ những tác phẩm mới trong 3 ngày qua."
+
+#: app/utils/leave-survey.ts
+msgid "ガイド"
+msgstr "Hướng dẫn"
 
 #: app/routes/($lang)._main.pictor-chan.license/route.tsx
 msgid "個人でも会社でも、商用でも、無料で使えます。申請はいりません。"
@@ -35844,6 +35881,10 @@ msgstr "Bạn có thể thoải mái chia ra để sử dụng cho tạo ảnh, 
 msgid "適切な情報開示"
 msgstr "Công bố thông tin phù hợp"
 
+#: app/utils/leave-survey.ts
+msgid "表示名・アイコンはプロフィール設定、ユーザIDはアカウント設定から、アカウントを残したまま変えられます。"
+msgstr "Bạn có thể thay đổi tên hiển thị và ảnh đại diện trong phần cài đặt hồ sơ, còn ID người dùng nằm trong cài đặt tài khoản mà không cần xóa tài khoản."
+
 #: app/routes/($lang)._main.help._index/components/help-sections.ts
 msgid "はい。設定 → 通知・いいね で、全年齢とセンシティブの作品それぞれについて、いいねを匿名にするか選べます。"
 msgstr "Có. Trong Cài đặt → Thông báo & Lượt thích, bạn có thể chọn ẩn danh lượt thích cho từng tác phẩm mọi lứa tuổi và nội dung nhạy cảm."
@@ -37315,6 +37356,10 @@ msgstr "Đã đăng ký"
 #: app/components/pictor-run/pictor-run-stages.ts
 msgid "空の美術館"
 msgstr "Bảo tàng trên không"
+
+#: app/routes/($lang).settings.creator-rewards/components/creator-rewards-page.tsx
+msgid "パソコンのカメラはぼやけやすいので、パソコンで進めているときはスマホで撮った写真を使ってください"
+msgstr "Camera máy tính thường dễ bị mờ, vì vậy nếu đang thực hiện trên máy tính, bạn hãy sử dụng ảnh chụp bằng điện thoại."
 
 #: app/routes/($lang)._main.notifications/components/notification-list-contents.tsx
 msgid "返信済み・もう一度返信する"
@@ -40237,6 +40282,10 @@ msgstr "Từ trên xuống"
 msgid "登録メンバー"
 msgstr "thành viên đã đăng ký"
 
+#: app/routes/($lang).settings.creator-rewards/components/creator-rewards-page.tsx
+msgid "明るい部屋で、書類を暗い色の机の上に置き、真上から撮ってください"
+msgstr "Hãy đặt tài liệu trên mặt bàn tối màu trong phòng có đủ ánh sáng và chụp từ ngay phía trên."
+
 #: app/lib/server-error-messages.ts
 msgctxt "server-error"
 msgid "画像URLが指定されていません"
@@ -41270,6 +41319,10 @@ msgstr "Không thể dùng hình ảnh R18 làm ảnh hồ sơ hoặc ảnh bìa
 #: app/routes/($lang)._main.stickers._index/components/sticker-layer-list.tsx
 msgid "まだレイヤーがありません"
 msgstr "Chưa có lớp nào"
+
+#: app/utils/leave-survey.ts
+msgid "画像生成の使い方は、ヘルプとガイドにまとめています。"
+msgstr "Cách tạo ảnh đã được tổng hợp trong phần Trợ giúp và Hướng dẫn."
 
 #: app/routes/($lang)._main.posts.$post._index/components/work-comment.tsx
 msgid "このコメントは審査により他のユーザーには表示されていません。"
@@ -42929,6 +42982,7 @@ msgid "モデルの情報を取得できませんでした"
 msgstr "Không thể lấy thông tin mô hình"
 
 #: app/routes/($lang).settings.account._index/components/sns-connect-section.tsx
+#: app/utils/leave-survey.ts
 msgid "プロフィール設定"
 msgstr "Cài đặt hồ sơ"
 

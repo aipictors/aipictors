@@ -7881,6 +7881,10 @@ msgstr "यह वह मुख्य टैग है जो इवेंट �
 msgid "リリース済み（{0}件）"
 msgstr "रिलीज़ हुए ({0})"
 
+#: app/routes/($lang).settings.creator-rewards/components/creator-rewards-page.tsx
+msgid "フラッシュは切り、光が反射して文字が白く飛ばないようにしてください"
+msgstr "फ्लैश बंद रखें, ताकि रोशनी के प्रतिबिंब से अक्षर सफेद न हो जाएं।"
+
 #: app/routes/($lang)._main.plus._index/components/plus-form.tsx
 msgid "解約を取り消す（継続する）"
 msgstr "रद्द करना वापस लें (मेरा प्लान जारी रखें)"
@@ -16611,6 +16615,10 @@ msgstr "प्रस्ताव मिलने तक आप कमीशन �
 msgid "ランキングを見る"
 msgstr "रैंकिंग देखें"
 
+#: app/routes/($lang).settings.creator-rewards/components/creator-rewards-page.tsx
+msgid "書類の四隅がすべて写るようにし、指で隠さないでください"
+msgstr "सुनिश्चित करें कि दस्तावेज़ के चारों कोने दिखाई दे रहे हों और वे आपकी उंगलियों से न ढके हों।"
+
 #: app/routes/($lang)._main.posts.$post._index/components/ai-evaluation-display.tsx
 #: app/routes/($lang)._main.posts.$post._index/components/ai-evaluation-radar-chart.tsx
 msgid "細部"
@@ -18493,6 +18501,10 @@ msgstr "यूज़रनेम"
 #: app/routes/($lang)._main.plus._index/components/plus-note-list.tsx
 msgid "加入期間の途中で、本料金の金額が変更される場合があっても、本料金の日割り計算は行いません。"
 msgstr "भले ही सब्सक्रिप्शन अवधि के दौरान सब्सक्रिप्शन शुल्क बदल जाए, शुल्क का अनुपातिक हिसाब नहीं किया जाएगा।"
+
+#: app/routes/($lang).settings.creator-rewards/components/creator-rewards-page.tsx
+msgid "書類の写真が「ぼやけている」「読み取れない」と言われたら"
+msgstr "यदि दस्तावेज़ की फोटो को \"धुंधला\" या \"अपठनीय\" बताया जाता है"
 
 #: app/lib/generation-sampler.ts
 msgid "標準。速くてきれい。迷ったらこれ"
@@ -22265,6 +22277,10 @@ msgstr "ज़्यादा अश्लील कंटेंट (मल-म�
 msgid "この1年で{0}回出ています（このままでも送れます）"
 msgstr "पिछले एक साल में {0} बार इस्तेमाल हुआ (आप अभी भी सबमिट कर सकते हैं)"
 
+#: app/utils/leave-survey.ts
+msgid "ユーザIDを変える"
+msgstr "यूज़र ID बदलें"
+
 #: app/routes/($lang).my._index/components/create-album-dialog.tsx
 msgid "カバー画像を削除"
 msgstr "कवर इमेज हटाएँ"
@@ -23713,6 +23729,10 @@ msgstr "यह सेटिंग बदलें"
 #: app/routes/($lang).settings.followed.tags/components/followed-tag-list.tsx
 msgid "戻せませんでした"
 msgstr "वापस नहीं लाया जा सका"
+
+#: app/utils/leave-survey.ts
+msgid "ログインの方法が分からなくなったときや、別のブラウザ・端末で使いたいときは、アカウント設定の「SNS紐付け」で Google・X・メールを紐付けると、どの方法でも同じアカウントに入れます。"
+msgstr "यदि आप लॉग इन करने का तरीका भूल गए हैं या किसी अन्य ब्राउज़र/डिवाइस का उपयोग करना चाहते हैं, तो अकाउंट सेटिंग्स में \"SNS लिंक\" सेक्शन में जाकर Google, X या ईमेल को लिंक करें। इससे आप किसी भी तरीके से अपने उसी अकाउंट में प्रवेश कर सकेंगे।"
 
 #: app/routes/($lang)._main.posts.$post.image.edit._index/components/ai-evaluation-section.tsx
 msgid "採点のみ"
@@ -25545,6 +25565,10 @@ msgstr "इसे चालू करने पर विज्ञापन द�
 #: app/components/genre-works/genre-works-config.ts
 msgid "被写体から探す"
 msgstr "विषय के हिसाब से देखें"
+
+#: app/utils/leave-survey.ts
+msgid "生成の使い方"
+msgstr "जेनरेट करना कैसे सीखें"
 
 #: app/routes/($lang)._main.plus._index/components/plus-coin-uses.tsx
 msgid "プロフィールやコメントのアイコンを飾る枠をコインで。スペシャル枠はプレミアムコイン限定です。"
@@ -27453,6 +27477,10 @@ msgstr "उपयोग का तरीका <0>हेल्प</0> में 
 msgid "{maxImageSizeLabel}以内の画像を選択してください"
 msgstr "कृपया {maxImageSizeLabel} से छोटी इमेज चुनें"
 
+#: app/components/leave-survey-fields.tsx
+msgid "やめなくても解決できるかもしれません"
+msgstr "हो सकता है कि आप छोड़े बिना भी अपनी समस्या का समाधान कर सकें।"
+
 #: app/routes/($lang)._main.style-gallery.$slug/route.tsx
 msgid "同じ系統のスタイル"
 msgstr "समान कैटेगरी के स्टाइल"
@@ -28302,6 +28330,7 @@ msgstr "रंग भरें"
 #: app/routes/($lang).settings._index/utils/settings-pages.ts
 #: app/routes/($lang).settings._index/utils/settings-search.ts
 #: app/routes/($lang).settings.account._index/route.tsx
+#: app/utils/leave-survey.ts
 msgid "アカウント設定"
 msgstr "अकाउंट सेटिंग्स"
 
@@ -28711,6 +28740,10 @@ msgstr "प्लान बदल दिया गया। अब आप {nextP
 #: app/routes/($lang).generation_.studio/utils/studio-doll-shape.ts
 msgid "肉づき"
 msgstr "बॉडी थिकनेस"
+
+#: app/routes/($lang).settings.creator-rewards/components/creator-rewards-page.tsx
+msgid "撮ったらピントが合っているか拡大して確かめてください。スクリーンショットや加工した画像は通りません"
+msgstr "फोटो लेने के बाद, यह जांचने के लिए ज़ूम करें कि वह स्पष्ट है या नहीं। स्क्रीनशॉट या एडिट की गई इमेज स्वीकार नहीं की जाएगी।"
 
 #: app/routes/($lang).generation._index/components/config-view/generation-config-noise.tsx
 msgid "やわらかく明るい、パステル寄り"
@@ -31453,6 +31486,10 @@ msgstr "{title} के लिए संशोधन का अनुरोध �
 #: app/routes/($lang)._main._index/components/recommended-feed-contents.tsx
 msgid "ここ3日の新しい作品から、反応の多いものを選んでいます。"
 msgstr "पिछले 3 दिनों की नई कृतियों में से ज़्यादा रिएक्शन वाली कृतियाँ चुनी गई हैं।"
+
+#: app/utils/leave-survey.ts
+msgid "ガイド"
+msgstr "गाइड"
 
 #: app/routes/($lang)._main.pictor-chan.license/route.tsx
 msgid "個人でも会社でも、商用でも、無料で使えます。申請はいりません。"
@@ -35842,6 +35879,10 @@ msgstr "इन्हें इमेज, सपोर्ट और गाचा 
 msgid "適切な情報開示"
 msgstr "सही जानकारी देना"
 
+#: app/utils/leave-survey.ts
+msgid "表示名・アイコンはプロフィール設定、ユーザIDはアカウント設定から、アカウントを残したまま変えられます。"
+msgstr "आप अपना अकाउंट हटाए बिना प्रोफ़ाइल सेटिंग्स से अपना डिस्प्ले नाम और अवतार, और अकाउंट सेटिंग्स से यूज़र ID बदल सकते हैं।"
+
 #: app/routes/($lang)._main.help._index/components/help-sections.ts
 msgid "はい。設定 → 通知・いいね で、全年齢とセンシティブの作品それぞれについて、いいねを匿名にするか選べます。"
 msgstr "हाँ। सेटिंग्स → सूचना और लाइक में चुनें कि सभी उम्र और संवेदनशील कृतियों पर लाइक गुमनाम हों या नहीं।"
@@ -37313,6 +37354,10 @@ msgstr "आवेदन किया गया"
 #: app/components/pictor-run/pictor-run-stages.ts
 msgid "空の美術館"
 msgstr "आसमानी गैलरी"
+
+#: app/routes/($lang).settings.creator-rewards/components/creator-rewards-page.tsx
+msgid "パソコンのカメラはぼやけやすいので、パソコンで進めているときはスマホで撮った写真を使ってください"
+msgstr "कंप्यूटर का कैमरा अक्सर धुंधली तस्वीरें लेता है, इसलिए यदि आप कंप्यूटर पर काम कर रहे हैं, तो कृपया स्मार्टफ़ोन से ली गई फोटो का उपयोग करें।"
 
 #: app/routes/($lang)._main.notifications/components/notification-list-contents.tsx
 msgid "返信済み・もう一度返信する"
@@ -40235,6 +40280,10 @@ msgstr "ऊपर से"
 msgid "登録メンバー"
 msgstr "रजिस्टर्ड मेंबर्स"
 
+#: app/routes/($lang).settings.creator-rewards/components/creator-rewards-page.tsx
+msgid "明るい部屋で、書類を暗い色の机の上に置き、真上から撮ってください"
+msgstr "एक रोशन कमरे में, दस्तावेज़ को गहरे रंग की मेज़ पर रखें और ठीक ऊपर से फोटो लें।"
+
 #: app/lib/server-error-messages.ts
 msgctxt "server-error"
 msgid "画像URLが指定されていません"
@@ -41268,6 +41317,10 @@ msgstr "प्रोफ़ाइल या हेडर इमेज के ल�
 #: app/routes/($lang)._main.stickers._index/components/sticker-layer-list.tsx
 msgid "まだレイヤーがありません"
 msgstr "अभी कोई लेयर नहीं है"
+
+#: app/utils/leave-survey.ts
+msgid "画像生成の使い方は、ヘルプとガイドにまとめています。"
+msgstr "इमेज जनरेशन का उपयोग करने के निर्देश हेल्प और गाइड सेक्शन में दिए गए हैं।"
 
 #: app/routes/($lang)._main.posts.$post._index/components/work-comment.tsx
 msgid "このコメントは審査により他のユーザーには表示されていません。"
@@ -42927,6 +42980,7 @@ msgid "モデルの情報を取得できませんでした"
 msgstr "मॉडल की जानकारी नहीं मिल सकी"
 
 #: app/routes/($lang).settings.account._index/components/sns-connect-section.tsx
+#: app/utils/leave-survey.ts
 msgid "プロフィール設定"
 msgstr "प्रोफ़ाइल सेटिंग्स"
 

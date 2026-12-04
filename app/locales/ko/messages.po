@@ -7881,6 +7881,10 @@ msgstr "이벤트 게시 버튼으로 참여하면 자동 입력되는 기준 �
 msgid "リリース済み（{0}件）"
 msgstr "출시 완료 ({0})"
 
+#: app/routes/($lang).settings.creator-rewards/components/creator-rewards-page.tsx
+msgid "フラッシュは切り、光が反射して文字が白く飛ばないようにしてください"
+msgstr "플래시는 끄고, 빛이 반사되어 글자가 하얗게 날아가지 않도록 해주세요."
+
 #: app/routes/($lang)._main.plus._index/components/plus-form.tsx
 msgid "解約を取り消す（継続する）"
 msgstr "해지 취소(플랜 유지)"
@@ -16611,6 +16615,10 @@ msgstr "제안이 도착하기 전까지는 모집을 철회할 수 있어요(�
 msgid "ランキングを見る"
 msgstr "랭킹 보기"
 
+#: app/routes/($lang).settings.creator-rewards/components/creator-rewards-page.tsx
+msgid "書類の四隅がすべて写るようにし、指で隠さないでください"
+msgstr "서류의 네 모서리가 모두 보이게 하고, 손가락으로 가리지 않도록 해주세요."
+
 #: app/routes/($lang)._main.posts.$post._index/components/ai-evaluation-display.tsx
 #: app/routes/($lang)._main.posts.$post._index/components/ai-evaluation-radar-chart.tsx
 msgid "細部"
@@ -18493,6 +18501,10 @@ msgstr "사용자 이름"
 #: app/routes/($lang)._main.plus._index/components/plus-note-list.tsx
 msgid "加入期間の途中で、本料金の金額が変更される場合があっても、本料金の日割り計算は行いません。"
 msgstr "가입 기간 중 요금이 변경되더라도 요금은 일할 계산되지 않아요."
+
+#: app/routes/($lang).settings.creator-rewards/components/creator-rewards-page.tsx
+msgid "書類の写真が「ぼやけている」「読み取れない」と言われたら"
+msgstr "서류 사진이 ‘흐릿함’ ‘읽을 수 없음’으로 판정될 경우"
 
 #: app/lib/generation-sampler.ts
 msgid "標準。速くてきれい。迷ったらこれ"
@@ -22265,6 +22277,10 @@ msgstr "과격한 콘텐츠(배설, 폭력적인 내용 포함)"
 msgid "この1年で{0}回出ています（このままでも送れます）"
 msgstr "최근 1년간 {0}번 나왔어요 (그대로 보낼 수도 있어요)"
 
+#: app/utils/leave-survey.ts
+msgid "ユーザIDを変える"
+msgstr "사용자 ID 변경"
+
 #: app/routes/($lang).my._index/components/create-album-dialog.tsx
 msgid "カバー画像を削除"
 msgstr "커버 이미지 삭제"
@@ -23713,6 +23729,10 @@ msgstr "이 설정 변경하기"
 #: app/routes/($lang).settings.followed.tags/components/followed-tag-list.tsx
 msgid "戻せませんでした"
 msgstr "되돌리지 못했어요"
+
+#: app/utils/leave-survey.ts
+msgid "ログインの方法が分からなくなったときや、別のブラウザ・端末で使いたいときは、アカウント設定の「SNS紐付け」で Google・X・メールを紐付けると、どの方法でも同じアカウントに入れます。"
+msgstr "로그인 방법을 모르거나 다른 브라우저·기기에서 사용하고 싶을 때는, 계정 설정의 ‘SNS 연동’에서 Google, X, 이메일을 연동하세요. 어떤 방법으로든 같은 계정으로 로그인할 수 있습니다."
 
 #: app/routes/($lang)._main.posts.$post.image.edit._index/components/ai-evaluation-section.tsx
 msgid "採点のみ"
@@ -25545,6 +25565,10 @@ msgstr "활성화하면 표시돼요"
 #: app/components/genre-works/genre-works-config.ts
 msgid "被写体から探す"
 msgstr "피사체로 찾기"
+
+#: app/utils/leave-survey.ts
+msgid "生成の使い方"
+msgstr "생성 방법"
 
 #: app/routes/($lang)._main.plus._index/components/plus-coin-uses.tsx
 msgid "プロフィールやコメントのアイコンを飾る枠をコインで。スペシャル枠はプレミアムコイン限定です。"
@@ -27453,6 +27477,10 @@ msgstr "사용법은 <0>도움말</0>, 플랜 및 결제는 <1>Aipictors+ 페이
 msgid "{maxImageSizeLabel}以内の画像を選択してください"
 msgstr "{maxImageSizeLabel} 이하의 이미지를 선택해 주세요"
 
+#: app/components/leave-survey-fields.tsx
+msgid "やめなくても解決できるかもしれません"
+msgstr "탈퇴하지 않아도 문제가 해결될 수 있습니다."
+
 #: app/routes/($lang)._main.style-gallery.$slug/route.tsx
 msgid "同じ系統のスタイル"
 msgstr "같은 계열의 스타일"
@@ -28302,6 +28330,7 @@ msgstr "채우기"
 #: app/routes/($lang).settings._index/utils/settings-pages.ts
 #: app/routes/($lang).settings._index/utils/settings-search.ts
 #: app/routes/($lang).settings.account._index/route.tsx
+#: app/utils/leave-survey.ts
 msgid "アカウント設定"
 msgstr "계정 설정"
 
@@ -28711,6 +28740,10 @@ msgstr "플랜이 변경되었어요. 이제 {nextPassName}이며 ¥{chargedNowA
 #: app/routes/($lang).generation_.studio/utils/studio-doll-shape.ts
 msgid "肉づき"
 msgstr "살집"
+
+#: app/routes/($lang).settings.creator-rewards/components/creator-rewards-page.tsx
+msgid "撮ったらピントが合っているか拡大して確かめてください。スクリーンショットや加工した画像は通りません"
+msgstr "촬영 후 초점이 맞는지 확대해서 확인해주세요. 스크린샷이나 가공된 이미지는 인정되지 않습니다."
 
 #: app/routes/($lang).generation._index/components/config-view/generation-config-noise.tsx
 msgid "やわらかく明るい、パステル寄り"
@@ -31453,6 +31486,10 @@ msgstr "{title}에 수정 요청이 도착했어요"
 #: app/routes/($lang)._main._index/components/recommended-feed-contents.tsx
 msgid "ここ3日の新しい作品から、反応の多いものを選んでいます。"
 msgstr "최근 3일간의 새 작품 중 반응이 많은 작품을 골랐어요."
+
+#: app/utils/leave-survey.ts
+msgid "ガイド"
+msgstr "가이드"
 
 #: app/routes/($lang)._main.pictor-chan.license/route.tsx
 msgid "個人でも会社でも、商用でも、無料で使えます。申請はいりません。"
@@ -35842,6 +35879,10 @@ msgstr "생성, 응원, 가챠 등에 원하는 대로 나눠 쓸 수 있어요.
 msgid "適切な情報開示"
 msgstr "적절한 정보 공개"
 
+#: app/utils/leave-survey.ts
+msgid "表示名・アイコンはプロフィール設定、ユーザIDはアカウント設定から、アカウントを残したまま変えられます。"
+msgstr "표시 이름과 아이콘은 프로필 설정, 사용자 ID는 계정 설정에서 계정을 유지한 채로 변경할 수 있습니다."
+
 #: app/routes/($lang)._main.help._index/components/help-sections.ts
 msgid "はい。設定 → 通知・いいね で、全年齢とセンシティブの作品それぞれについて、いいねを匿名にするか選べます。"
 msgstr "네. 설정 → 알림 및 좋아요에서 전체 이용가 작품과 민감한 작품 각각에 대해 좋아요를 익명으로 할지 선택할 수 있어요."
@@ -37313,6 +37354,10 @@ msgstr "신청"
 #: app/components/pictor-run/pictor-run-stages.ts
 msgid "空の美術館"
 msgstr "하늘 미술관"
+
+#: app/routes/($lang).settings.creator-rewards/components/creator-rewards-page.tsx
+msgid "パソコンのカメラはぼやけやすいので、パソコンで進めているときはスマホで撮った写真を使ってください"
+msgstr "PC 카메라는 흐릿하게 찍히기 쉬우므로, PC로 진행 중일 때는 스마트폰으로 촬영한 사진을 사용해주세요."
 
 #: app/routes/($lang)._main.notifications/components/notification-list-contents.tsx
 msgid "返信済み・もう一度返信する"
@@ -40235,6 +40280,10 @@ msgstr "하이 앵글"
 msgid "登録メンバー"
 msgstr "등록 멤버"
 
+#: app/routes/($lang).settings.creator-rewards/components/creator-rewards-page.tsx
+msgid "明るい部屋で、書類を暗い色の机の上に置き、真上から撮ってください"
+msgstr "밝은 방에서 서류를 어두운 색 책상 위에 놓고, 바로 위에서 촬영해주세요."
+
 #: app/lib/server-error-messages.ts
 msgctxt "server-error"
 msgid "画像URLが指定されていません"
@@ -41268,6 +41317,10 @@ msgstr "프로필 이미지나 헤더 이미지에는 R-18 이미지를 사용�
 #: app/routes/($lang)._main.stickers._index/components/sticker-layer-list.tsx
 msgid "まだレイヤーがありません"
 msgstr "아직 레이어가 없어요"
+
+#: app/utils/leave-survey.ts
+msgid "画像生成の使い方は、ヘルプとガイドにまとめています。"
+msgstr "이미지 생성 사용 방법은 도움말과 가이드에 정리되어 있습니다."
 
 #: app/routes/($lang)._main.posts.$post._index/components/work-comment.tsx
 msgid "このコメントは審査により他のユーザーには表示されていません。"
@@ -42927,6 +42980,7 @@ msgid "モデルの情報を取得できませんでした"
 msgstr "모델 정보를 가져오지 못했어요"
 
 #: app/routes/($lang).settings.account._index/components/sns-connect-section.tsx
+#: app/utils/leave-survey.ts
 msgid "プロフィール設定"
 msgstr "프로필 설정"
 
