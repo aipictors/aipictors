@@ -99,7 +99,6 @@ export function CreatorRewardsPage() {
   const [reopening, setReopening] = useState(false)
   const [reopenFailed, setReopenFailed] = useState(false)
   const stripeParam = searchParams.get("stripe")
-  const fromApp = searchParams.get("from") === "app"
 
   const load = async () => {
     try {
@@ -184,27 +183,6 @@ export function CreatorRewardsPage() {
       load()
     }
   }, [authContext.isLoading, authContext.isNotLoggedIn])
-
-  // アプリから開いた登録画面はブラウザで開くので、戻り先のブラウザではログインしていないことが多い。アプリへ戻ってもらう
-  if (authContext.isNotLoggedIn && fromApp) {
-    return (
-      <Alert>
-        <SmartphoneIcon className="size-4" />
-        <AlertDescription className="space-y-1 text-sm leading-6">
-          <p className="font-semibold">
-            {stripeParam === "refresh"
-              ? tl`登録の画面の有効期限が切れました`
-              : tl`入力ありがとうございます`}
-          </p>
-          <p>
-            {stripeParam === "refresh"
-              ? tl`Aipictors のアプリに戻り、「収益の受け取り」の画面で「口座の登録を続ける」を押してください。入力した内容は残っていて、続きから進められます。`
-              : tl`Aipictors のアプリに戻ってください。登録の状態はアプリの「収益の受け取り」の画面で確かめられます。`}
-          </p>
-        </AlertDescription>
-      </Alert>
-    )
-  }
 
   if (authContext.isNotLoggedIn) {
     return (
@@ -633,6 +611,34 @@ export function CreatorRewardsPage() {
         </div>
       )}
     </div>
+  )
+}
+
+/**
+ * アプリから開いた登録画面（Stripe）はブラウザで開くので、戻り先のブラウザではログインしていないことが多い。
+ * 設定の「ログインしてください」の代わりに、アプリへ戻ってもらう案内を出す（settings-login-prompt から使う）
+ */
+export function CreatorRewardsAppReturnNotice(props: {
+  stripeParam: string | null
+}) {
+  const { t: tl } = useLingui()
+  const expired = props.stripeParam === "refresh"
+  return (
+    <Alert className="text-left">
+      <SmartphoneIcon className="size-4" />
+      <AlertDescription className="space-y-1 text-sm leading-6">
+        <p className="font-semibold">
+          {expired
+            ? tl`登録の画面の有効期限が切れました`
+            : tl`入力ありがとうございます`}
+        </p>
+        <p>
+          {expired
+            ? tl`Aipictors のアプリに戻り、「収益の受け取り」の画面で「口座の登録を続ける」を押してください。入力した内容は残っていて、続きから進められます。`
+            : tl`Aipictors のアプリに戻ってください。登録の状態はアプリの「収益の受け取り」の画面で確かめられます。`}
+        </p>
+      </AlertDescription>
+    </Alert>
   )
 }
 

@@ -2,6 +2,7 @@ import { useLingui } from "@lingui/react/macro"
 import { useLocation } from "@remix-run/react"
 import { LogInIcon } from "lucide-react"
 import { LoginDialogButton } from "~/components/login-dialog-button"
+import { CreatorRewardsAppReturnNotice } from "~/routes/($lang).settings.creator-rewards/components/creator-rewards-page"
 
 /**
  * 未ログインで設定のページを開いたとき。
@@ -11,9 +12,17 @@ export function SettingsLoginPrompt() {
   const { t } = useLingui()
   const location = useLocation()
   const isDiscordPage = location.pathname.includes("/settings/discord")
+  const search = new URLSearchParams(location.search)
+  // アプリから開いた口座の登録画面（Stripe）から、ログインしていないブラウザへ戻ってきたとき
+  const isCreatorRewardsFromApp =
+    location.pathname.includes("/settings/creator-rewards") &&
+    search.get("from") === "app"
 
   return (
     <div className="mx-auto w-full max-w-md space-y-4 py-16 text-center">
+      {isCreatorRewardsFromApp && (
+        <CreatorRewardsAppReturnNotice stripeParam={search.get("stripe")} />
+      )}
       <LogInIcon className="mx-auto size-10 text-muted-foreground" />
       <h1 className="font-bold text-xl">
         {t`このページを開くにはログインしてください`}
