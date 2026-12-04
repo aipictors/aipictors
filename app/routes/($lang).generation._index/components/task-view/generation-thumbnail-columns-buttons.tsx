@@ -18,7 +18,7 @@ type Props = {
 }
 
 /**
- * 生成履歴の表示列数の切り替え（スライダー ＋ ◀ 1 2 3 4 ▶）
+ * 生成履歴の表示列数の切り替え（PC はスライダー ＋ ◀ 1 2 3 4 ▶、スマホは ◀ 列数 ▶）
  * 1〜4 列はボタンで直接選び、5 列以上は ▶ で 1 列ずつ増やす
  */
 export function GenerationThumbnailColumnsButtons(props: Props) {
@@ -31,10 +31,15 @@ export function GenerationThumbnailColumnsButtons(props: Props) {
   )
 
   return (
-    <div className="flex min-w-0 items-center" title={t`表示列数`}>
-      {/* サムネイルの大きさのバー（右ほど大きく 1 列に近い）。ボタンと同じ thumbnailSize を動かす */}
+    // スマホは縮めない（縮めると ▶ が右の設定・更新ボタンの下に隠れる）。PC だけバーが縮む
+    <div
+      className="flex shrink-0 items-center md:min-w-0 md:shrink"
+      title={t`表示列数`}
+    >
+      {/* サムネイルの大きさのバー（右ほど大きく 1 列に近い）。ボタンと同じ thumbnailSize を動かす。
+          スマホは幅が足りず指でも動かしにくいので出さない（列数ボタンだけ） */}
       <Slider
-        className="color-pink mr-1 w-24 min-w-10 shrink"
+        className="color-pink mr-1 hidden w-24 min-w-10 shrink md:flex"
         aria-label={t`サムネイルサイズ`}
         title={t`サムネイルサイズ`}
         min={1}

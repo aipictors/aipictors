@@ -181,7 +181,7 @@ export function GenerationTaskListActions(props: Props) {
   }
 
   return (
-    // スマホでも 1 列に収める（折り返さない。幅が足りない分はスライダーが縮む）
+    // スマホでも 1 列に収める（折り返さない。スマホではスライダーを出さず ◀ 列数 ▶ だけにする）
     <div className="flex min-h-9 items-center gap-2 px-2 pb-2 md:px-4">
       <Button
         title={t`複数選んで、まとめてダウンロード・投稿・削除できます`}
