@@ -120,8 +120,8 @@ export function GenerationGeminiLimitDialog(props: Props) {
                   }
                 >
                   {props.passType === "LITE"
-                    ? tl`スタンダードなら1日4枚（Nano Banana 2 も）`
-                    : tl`プレミアムなら1日8枚`}
+                    ? tl`スタンダードなら週20枚（Nano Banana 2 も）`
+                    : tl`プレミアムなら週40枚`}
                   <ArrowRight className="size-4" />
                 </Link>
               </Button>

@@ -16056,6 +16056,11 @@ msgstr "人形"
 msgid "生成（{shortcutLabel}）"
 msgstr "生成（{shortcutLabel}）"
 
+#: app/lib/server-error-messages.ts
+msgctxt "server-error"
+msgid "Gemini Nano Banana / Gemini Nano Banana 2 はLite以上のプランの機能です（Nano Banana 2 はStandard以上）。無料プランでは現在ご利用いただけません。フリーコインで作れるのは週にLite 5枚・Standard 20枚・Premium 40枚までで、超えた分はプレミアムコインで作れます。"
+msgstr "Gemini Nano Banana / Gemini Nano Banana 2 はLite以上のプランの機能です（Nano Banana 2 はStandard以上）。無料プランでは現在ご利用いただけません。フリーコインで作れるのは週にLite 5枚・Standard 20枚・Premium 40枚までで、超えた分はプレミアムコインで作れます。"
+
 #: app/routes/($lang).generation_.studio/components/studio-layer-detail.tsx
 msgid "ラフ（線画）として使う"
 msgstr "ラフ（線画）として使う"
@@ -20782,6 +20787,10 @@ msgstr "宣伝枠の特典"
 msgid "プロンプトや使ったモデル・LoRAの名前も、URLを開いた人に見えます"
 msgstr "プロンプトや使ったモデル・LoRAの名前も、URLを開いた人に見えます"
 
+#: app/routes/($lang).generation._index/components/submission-view/generation-gemini-limit-dialog.tsx
+msgid "スタンダードなら週20枚（Nano Banana 2 も）"
+msgstr "スタンダードなら週20枚（Nano Banana 2 も）"
+
 #: app/routes/($lang).my._index/components/works-settings.tsx
 msgid "ブックマークが少ない順"
 msgstr "ブックマークが少ない順"
@@ -23374,6 +23383,10 @@ msgstr "回路を走る水色と桃色の光"
 msgctxt "prompt-keyword"
 msgid "プール"
 msgstr "プール"
+
+#: app/routes/($lang).generation._index/components/submission-view/generation-gemini-limit-dialog.tsx
+msgid "プレミアムなら週40枚"
+msgstr "プレミアムなら週40枚"
 
 #: app/routes/($lang)._main.support.chat/components/support-desk.tsx
 #: app/routes/($lang).settings.push-notification/components/setting-fcm-form.tsx
@@ -26066,9 +26079,9 @@ msgid "動画投稿"
 msgstr "動画投稿"
 
 #: app/lib/server-error-messages.ts
-msgctxt "server-error"
-msgid "Gemini Nano Banana / Gemini Nano Banana 2 はLite / Standard / Premiumプラン限定です。Liteプランは1日3回まで、Standard / Premiumプランは回数制限なしで利用できます。"
-msgstr "Gemini Nano Banana / Gemini Nano Banana 2 はLite / Standard / Premiumプラン限定です。Liteプランは1日3回まで、Standard / Premiumプランは回数制限なしで利用できます。"
+#~ msgctxt "server-error"
+#~ msgid "Gemini Nano Banana / Gemini Nano Banana 2 はLite / Standard / Premiumプラン限定です。Liteプランは1日3回まで、Standard / Premiumプランは回数制限なしで利用できます。"
+#~ msgstr "Gemini Nano Banana / Gemini Nano Banana 2 はLite / Standard / Premiumプラン限定です。Liteプランは1日3回まで、Standard / Premiumプランは回数制限なしで利用できます。"
 
 #: app/routes/($lang).settings.push-notification/components/setting-fcm-form.tsx
 msgid "ボタンを押してブラウザの確認で「許可」を選ぶと、すぐにテスト通知が届きます。"
@@ -31900,8 +31913,8 @@ msgid "ミニゲームであそぶ"
 msgstr "ミニゲームであそぶ"
 
 #: app/routes/($lang).generation._index/components/submission-view/generation-gemini-limit-dialog.tsx
-msgid "スタンダードなら1日4枚（Nano Banana 2 も）"
-msgstr "スタンダードなら1日4枚（Nano Banana 2 も）"
+#~ msgid "スタンダードなら1日4枚（Nano Banana 2 も）"
+#~ msgstr "スタンダードなら1日4枚（Nano Banana 2 も）"
 
 #: app/routes/($lang).my._index/components/select-created-sensitive-works-dialog.tsx
 #: app/routes/($lang).my._index/components/select-created-works-dialog.tsx
@@ -40283,6 +40296,10 @@ msgstr "SR 以上で、同じ名前のアイコン枠とヘッダー枠をそろ
 msgid "{0}を外す"
 msgstr "{0}を外す"
 
+#: app/routes/($lang)._main.plus._index/components/plus-comparison-table.tsx
+msgid "現在は未対応"
+msgstr "現在は未対応"
+
 #: app/routes/($lang).settings.followed.tags/components/followed-tag-list.tsx
 msgid "好きなタグを集めよう"
 msgstr "好きなタグを集めよう"
@@ -42986,8 +43003,8 @@ msgid "レモンソーダ"
 msgstr "レモンソーダ"
 
 #: app/routes/($lang).generation._index/components/submission-view/generation-gemini-limit-dialog.tsx
-msgid "プレミアムなら1日8枚"
-msgstr "プレミアムなら1日8枚"
+#~ msgid "プレミアムなら1日8枚"
+#~ msgstr "プレミアムなら1日8枚"
 
 #: app/routes/($lang)._main.new.image/components/post-form-item-date.tsx
 #: app/routes/($lang)._main.posts.$post._index/components/post-acess-type-banner.tsx

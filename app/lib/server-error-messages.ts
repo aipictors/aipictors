@@ -9,7 +9,7 @@ import { DEFAULT_LOCALE } from "~/lib/i18n/locales"
  * 日付・名前などの変わる部分を含む文は、変わらない部分だけで照合し、訳は変わる部分を含めない。
  */
 const knownMessages: readonly [key: string, descriptor: MessageDescriptor][] = [
-  ["Gemini Nano Banana / Gemini Nano Banana 2 はLite / Standard / Premiumプラン限定です。Liteプランは1日3回まで、Standard / Premiumプランは回数制限なしで利用できます", msg({ message: "Gemini Nano Banana / Gemini Nano Banana 2 はLite / Standard / Premiumプラン限定です。Liteプランは1日3回まで、Standard / Premiumプランは回数制限なしで利用できます。", context: "server-error" })],
+  ["Gemini Nano Banana / Gemini Nano Banana 2 はLite以上のプランの機能です（Nano Banana 2 はStandard以上）。無料プランでは現在ご利用いただけません。フリーコインで作れるのは週にLite 5枚・Standard 20枚・Premium 40枚までで、超えた分はプレミアムコインで作れます", msg({ message: "Gemini Nano Banana / Gemini Nano Banana 2 はLite以上のプランの機能です（Nano Banana 2 はStandard以上）。無料プランでは現在ご利用いただけません。フリーコインで作れるのは週にLite 5枚・Standard 20枚・Premium 40枚までで、超えた分はプレミアムコインで作れます。", context: "server-error" })],
   ["Google Play の購入情報を確認できませんでした（サーバーの設定またはGoogle側の問題です）。しばらくしてからアプリを開き直すか、［購入を復元］してください。反映できないままの購入は Google Play から自動で返金されます", msg({ message: "Google Play の購入情報を確認できませんでした（サーバーの設定またはGoogle側の問題です）。しばらくしてからアプリを開き直すか、［購入を復元］してください。反映できないままの購入は Google Play から自動で返金されます。", context: "server-error" })],
   ["Android アプリ（Google Play）で加入中のプランがあるため、App Store のプランを反映できませんでした。Google Play ストアの［定期購入］でプランを解約してから、アプリで［購入を復元］してください", msg({ message: "Android アプリ（Google Play）で加入中のプランがあるため、App Store のプランを反映できませんでした。Google Play ストアの［定期購入］でプランを解約してから、アプリで［購入を復元］してください。", context: "server-error" })],
   ["ウェブ版（クレジットカード等）で加入中のプランがあるため、Google Play のプランを反映できませんでした。ウェブ版の［Aipictors+］ページでプランを解約してから、アプリで［購入を復元］してください", msg({ message: "ウェブ版（クレジットカード等）で加入中のプランがあるため、Google Play のプランを反映できませんでした。ウェブ版の［Aipictors+］ページでプランを解約してから、アプリで［購入を復元］してください。", context: "server-error" })],

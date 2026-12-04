@@ -1327,7 +1327,7 @@ input CreateGeminiImageGenerationTaskInput {
   mimeType: String
 
   """
-  使用するGemini画像生成モデル（未指定の場合は gemini-2.5-flash-image を使用。Nano Banana / Nano Banana 2 は Lite / Standard / Premium プラン限定。Liteプランは1日3回まで）
+  使用するGemini画像生成モデル（未指定の場合は gemini-2.5-flash-image を使用。Nano Banana は Lite 以上、Nano Banana 2 は Standard 以上のプラン限定。無料プランは現在未対応。フリーコインで作れるのは週に Lite 5枚・Standard 20枚・Premium 40枚まで（Nano Banana 2 は半分）、超えた分はプレミアムコインで作れる）
   """
   model: GeminiImageModel
 
@@ -2449,12 +2449,12 @@ type GachaViewerState {
 
 enum GeminiImageModel {
   """
-  Gemini 2.5 Flash Image (Nano Banana, Lite / Standard / Premium限定。Liteは1日3回まで)
+  Gemini 2.5 Flash Image (Nano Banana, Lite以上限定。無料プランは現在未対応。フリーコインでは週にLite 5枚・Standard 20枚・Premium 40枚まで)
   """
   GEMINI_25_FLASH_IMAGE
 
   """
-  Gemini 3.1 Flash Image Preview (Nano Banana 2, Lite / Standard / Premium限定。Liteは1日3回まで)
+  Gemini 3.1 Flash Image Preview (Nano Banana 2, Standard以上限定。無料プランは現在未対応。フリーコインでは週にStandard 10枚・Premium 20枚まで)
   """
   GEMINI_31_FLASH_IMAGE_PREVIEW
 }

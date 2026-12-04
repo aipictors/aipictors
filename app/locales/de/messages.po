@@ -16055,6 +16055,11 @@ msgstr "Figuren"
 msgid "生成（{shortcutLabel}）"
 msgstr "Generieren ({shortcutLabel})"
 
+#: app/lib/server-error-messages.ts
+msgctxt "server-error"
+msgid "Gemini Nano Banana / Gemini Nano Banana 2 はLite以上のプランの機能です（Nano Banana 2 はStandard以上）。無料プランでは現在ご利用いただけません。フリーコインで作れるのは週にLite 5枚・Standard 20枚・Premium 40枚までで、超えた分はプレミアムコインで作れます。"
+msgstr "Gemini Nano Banana / Gemini Nano Banana 2 sind Funktionen ab dem Lite-Tarif (Nano Banana 2 ab Standard). Im kostenlosen Tarif sind sie derzeit nicht verfügbar. Mit Gratis-Münzen sind pro Woche bis zu 5 Bilder mit Lite, 20 mit Standard und 40 mit Premium möglich; darüber hinaus geht es mit Premium-Münzen weiter."
+
 #: app/routes/($lang).generation_.studio/components/studio-layer-detail.tsx
 msgid "ラフ（線画）として使う"
 msgstr "Als Entwurf (Strichzeichnung) verwenden"
@@ -20782,6 +20787,10 @@ msgstr "Vorteil des Werbeplatzes"
 msgid "プロンプトや使ったモデル・LoRAの名前も、URLを開いた人に見えます"
 msgstr "Der Prompt sowie die Namen der verwendeten Modelle oder LoRAs sind für jeden sichtbar, der die URL öffnet."
 
+#: app/routes/($lang).generation._index/components/submission-view/generation-gemini-limit-dialog.tsx
+msgid "スタンダードなら週20枚（Nano Banana 2 も）"
+msgstr "Standard: 20 Bilder pro Woche, auch mit Nano Banana 2"
+
 #: app/routes/($lang).my._index/components/works-settings.tsx
 msgid "ブックマークが少ない順"
 msgstr "Wenigste Lesezeichen"
@@ -23374,6 +23383,10 @@ msgstr "Hellblaue und rosa Lichter, die durch einen Stromkreis fließen"
 msgctxt "prompt-keyword"
 msgid "プール"
 msgstr "Schwimmbad"
+
+#: app/routes/($lang).generation._index/components/submission-view/generation-gemini-limit-dialog.tsx
+msgid "プレミアムなら週40枚"
+msgstr "Premium: 40 Bilder pro Woche"
 
 #: app/routes/($lang)._main.support.chat/components/support-desk.tsx
 #: app/routes/($lang).settings.push-notification/components/setting-fcm-form.tsx
@@ -26066,9 +26079,9 @@ msgid "動画投稿"
 msgstr "Video veröffentlichen"
 
 #: app/lib/server-error-messages.ts
-msgctxt "server-error"
-msgid "Gemini Nano Banana / Gemini Nano Banana 2 はLite / Standard / Premiumプラン限定です。Liteプランは1日3回まで、Standard / Premiumプランは回数制限なしで利用できます。"
-msgstr "Gemini Nano Banana / Gemini Nano Banana 2 sind exklusiv für die Tarife Lite / Standard / Premium verfügbar. Mit dem Lite-Tarif sind bis zu 3 Nutzungen pro Tag möglich, im Standard- / Premium-Tarif gibt es keine Begrenzung."
+#~ msgctxt "server-error"
+#~ msgid "Gemini Nano Banana / Gemini Nano Banana 2 はLite / Standard / Premiumプラン限定です。Liteプランは1日3回まで、Standard / Premiumプランは回数制限なしで利用できます。"
+#~ msgstr "Gemini Nano Banana / Gemini Nano Banana 2 sind exklusiv für die Tarife Lite / Standard / Premium verfügbar. Mit dem Lite-Tarif sind bis zu 3 Nutzungen pro Tag möglich, im Standard- / Premium-Tarif gibt es keine Begrenzung."
 
 #: app/routes/($lang).settings.push-notification/components/setting-fcm-form.tsx
 msgid "ボタンを押してブラウザの確認で「許可」を選ぶと、すぐにテスト通知が届きます。"
@@ -31900,8 +31913,8 @@ msgid "ミニゲームであそぶ"
 msgstr "Das Minispiel spielen"
 
 #: app/routes/($lang).generation._index/components/submission-view/generation-gemini-limit-dialog.tsx
-msgid "スタンダードなら1日4枚（Nano Banana 2 も）"
-msgstr "Standard: 4 Bilder am Tag (plus Nano Banana 2)"
+#~ msgid "スタンダードなら1日4枚（Nano Banana 2 も）"
+#~ msgstr "Standard: 4 Bilder am Tag (plus Nano Banana 2)"
 
 #: app/routes/($lang).my._index/components/select-created-sensitive-works-dialog.tsx
 #: app/routes/($lang).my._index/components/select-created-works-dialog.tsx
@@ -40283,6 +40296,10 @@ msgstr "Sammle einen passenden SR+-Iconrahmen und Header-Rahmen"
 msgid "{0}を外す"
 msgstr "{0} entfernen"
 
+#: app/routes/($lang)._main.plus._index/components/plus-comparison-table.tsx
+msgid "現在は未対応"
+msgstr "Derzeit nicht verfügbar"
+
 #: app/routes/($lang).settings.followed.tags/components/followed-tag-list.tsx
 msgid "好きなタグを集めよう"
 msgstr "Sammle deine Lieblings-Tags"
@@ -42986,8 +43003,8 @@ msgid "レモンソーダ"
 msgstr "Zitronenlimonade"
 
 #: app/routes/($lang).generation._index/components/submission-view/generation-gemini-limit-dialog.tsx
-msgid "プレミアムなら1日8枚"
-msgstr "Mit Premium 8 Bilder pro Tag"
+#~ msgid "プレミアムなら1日8枚"
+#~ msgstr "Mit Premium 8 Bilder pro Tag"
 
 #: app/routes/($lang)._main.new.image/components/post-form-item-date.tsx
 #: app/routes/($lang)._main.posts.$post._index/components/post-acess-type-banner.tsx

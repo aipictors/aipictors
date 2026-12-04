@@ -48,6 +48,14 @@ describe("translateServerErrorMessage", () => {
     expect(translate("en", "今日の上限に達しました、また明日")).toBe(fallback)
   })
 
+  test("Gemini のプラン制限の文は（サーバーの文のまま）照合され、代わりの文にならない", () => {
+    const serverMessage =
+      "Gemini Nano Banana / Gemini Nano Banana 2 はLite以上のプランの機能です（Nano Banana 2 はStandard以上）。無料プランでは現在ご利用いただけません。フリーコインで作れるのは週にLite 5枚・Standard 20枚・Premium 40枚までで、超えた分はプレミアムコインで作れます。"
+    const fallback = i18nOf("en")._(serverErrorFallbackMessage)
+    expect(translate("en", serverMessage)).not.toBe(fallback)
+    expect(translate("en", serverMessage)).toContain("無料プランでは現在")
+  })
+
   test("知らない日本語の文は代わりの文になる", () => {
     const fallback = i18nOf("en")._(serverErrorFallbackMessage)
     expect(translate("en", "まったく新しいエラーです")).toBe(fallback)

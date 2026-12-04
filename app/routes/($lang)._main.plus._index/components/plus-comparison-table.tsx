@@ -114,7 +114,9 @@ export function PlusComparisonTable() {
     {
       label: tl`Gemini をフリーコインで作れる枚数（週）`,
       value: (spec) =>
-        spec.geminiWeeklyImages > 0 ? tl`${spec.geminiWeeklyImages}枚` : false,
+        spec.geminiWeeklyImages > 0
+          ? tl`${spec.geminiWeeklyImages}枚`
+          : tl`現在は未対応`,
     },
     {
       label: tl`高速生成モード`,

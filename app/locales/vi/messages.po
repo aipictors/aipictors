@@ -16057,6 +16057,11 @@ msgstr "Hình nhân"
 msgid "生成（{shortcutLabel}）"
 msgstr "Tạo ({shortcutLabel})"
 
+#: app/lib/server-error-messages.ts
+msgctxt "server-error"
+msgid "Gemini Nano Banana / Gemini Nano Banana 2 はLite以上のプランの機能です（Nano Banana 2 はStandard以上）。無料プランでは現在ご利用いただけません。フリーコインで作れるのは週にLite 5枚・Standard 20枚・Premium 40枚までで、超えた分はプレミアムコインで作れます。"
+msgstr "Gemini Nano Banana / Gemini Nano Banana 2 là tính năng của gói Lite trở lên (Nano Banana 2 từ Standard). Hiện chưa dùng được ở gói Miễn phí. Với xu miễn phí, bạn tạo được tối đa 5 ảnh mỗi tuần ở Lite, 20 ở Standard và 40 ở Premium; phần vượt quá có thể tiếp tục bằng xu Premium."
+
 #: app/routes/($lang).generation_.studio/components/studio-layer-detail.tsx
 msgid "ラフ（線画）として使う"
 msgstr "Dùng làm bản nháp (nét vẽ)"
@@ -20783,6 +20788,10 @@ msgstr "Đặc quyền vị trí quảng bá"
 msgid "プロンプトや使ったモデル・LoRAの名前も、URLを開いた人に見えます"
 msgstr "Prompt và tên của các mô hình hoặc LoRA đã sử dụng sẽ hiển thị cho những người mở URL này."
 
+#: app/routes/($lang).generation._index/components/submission-view/generation-gemini-limit-dialog.tsx
+msgid "スタンダードなら週20枚（Nano Banana 2 も）"
+msgstr "Standard: 20 ảnh mỗi tuần, cả Nano Banana 2"
+
 #: app/routes/($lang).my._index/components/works-settings.tsx
 msgid "ブックマークが少ない順"
 msgstr "Ít dấu trang nhất"
@@ -23375,6 +23384,10 @@ msgstr "Ánh sáng xanh lam nhạt và hồng chạy qua mạch điện"
 msgctxt "prompt-keyword"
 msgid "プール"
 msgstr "Hồ bơi"
+
+#: app/routes/($lang).generation._index/components/submission-view/generation-gemini-limit-dialog.tsx
+msgid "プレミアムなら週40枚"
+msgstr "Premium: 40 ảnh mỗi tuần"
 
 #: app/routes/($lang)._main.support.chat/components/support-desk.tsx
 #: app/routes/($lang).settings.push-notification/components/setting-fcm-form.tsx
@@ -26067,9 +26080,9 @@ msgid "動画投稿"
 msgstr "Đăng video"
 
 #: app/lib/server-error-messages.ts
-msgctxt "server-error"
-msgid "Gemini Nano Banana / Gemini Nano Banana 2 はLite / Standard / Premiumプラン限定です。Liteプランは1日3回まで、Standard / Premiumプランは回数制限なしで利用できます。"
-msgstr "Gemini Nano Banana / Gemini Nano Banana 2 chỉ dành cho gói Lite / Standard / Premium. Thành viên gói Lite có thể sử dụng tối đa 3 lần mỗi ngày; thành viên Standard / Premium không giới hạn lượt sử dụng."
+#~ msgctxt "server-error"
+#~ msgid "Gemini Nano Banana / Gemini Nano Banana 2 はLite / Standard / Premiumプラン限定です。Liteプランは1日3回まで、Standard / Premiumプランは回数制限なしで利用できます。"
+#~ msgstr "Gemini Nano Banana / Gemini Nano Banana 2 chỉ dành cho gói Lite / Standard / Premium. Thành viên gói Lite có thể sử dụng tối đa 3 lần mỗi ngày; thành viên Standard / Premium không giới hạn lượt sử dụng."
 
 #: app/routes/($lang).settings.push-notification/components/setting-fcm-form.tsx
 msgid "ボタンを押してブラウザの確認で「許可」を選ぶと、すぐにテスト通知が届きます。"
@@ -31901,8 +31914,8 @@ msgid "ミニゲームであそぶ"
 msgstr "Chơi minigame"
 
 #: app/routes/($lang).generation._index/components/submission-view/generation-gemini-limit-dialog.tsx
-msgid "スタンダードなら1日4枚（Nano Banana 2 も）"
-msgstr "Gói Standard: 4 ảnh/ngày (kể cả Nano Banana 2)"
+#~ msgid "スタンダードなら1日4枚（Nano Banana 2 も）"
+#~ msgstr "Gói Standard: 4 ảnh/ngày (kể cả Nano Banana 2)"
 
 #: app/routes/($lang).my._index/components/select-created-sensitive-works-dialog.tsx
 #: app/routes/($lang).my._index/components/select-created-works-dialog.tsx
@@ -40284,6 +40297,10 @@ msgstr "Thu thập khung ảnh đại diện và khung tiêu đề SR+ cùng tê
 msgid "{0}を外す"
 msgstr "Gỡ bỏ {0}"
 
+#: app/routes/($lang)._main.plus._index/components/plus-comparison-table.tsx
+msgid "現在は未対応"
+msgstr "Hiện chưa hỗ trợ"
+
 #: app/routes/($lang).settings.followed.tags/components/followed-tag-list.tsx
 msgid "好きなタグを集めよう"
 msgstr "Thu thập các thẻ bạn yêu thích"
@@ -42987,8 +43004,8 @@ msgid "レモンソーダ"
 msgstr "Soda chanh"
 
 #: app/routes/($lang).generation._index/components/submission-view/generation-gemini-limit-dialog.tsx
-msgid "プレミアムなら1日8枚"
-msgstr "Premium: 8 ảnh một ngày"
+#~ msgid "プレミアムなら1日8枚"
+#~ msgstr "Premium: 8 ảnh một ngày"
 
 #: app/routes/($lang)._main.new.image/components/post-form-item-date.tsx
 #: app/routes/($lang)._main.posts.$post._index/components/post-acess-type-banner.tsx

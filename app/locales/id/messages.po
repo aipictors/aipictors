@@ -16057,6 +16057,11 @@ msgstr "Figur"
 msgid "生成（{shortcutLabel}）"
 msgstr "Buat ({shortcutLabel})"
 
+#: app/lib/server-error-messages.ts
+msgctxt "server-error"
+msgid "Gemini Nano Banana / Gemini Nano Banana 2 はLite以上のプランの機能です（Nano Banana 2 はStandard以上）。無料プランでは現在ご利用いただけません。フリーコインで作れるのは週にLite 5枚・Standard 20枚・Premium 40枚までで、超えた分はプレミアムコインで作れます。"
+msgstr "Gemini Nano Banana / Gemini Nano Banana 2 adalah fitur paket Lite ke atas (Nano Banana 2 mulai Standard). Saat ini belum tersedia di paket Gratis. Dengan koin gratis, kamu bisa membuat hingga 5 gambar per minggu di Lite, 20 di Standard, dan 40 di Premium; selebihnya bisa dilanjutkan dengan Koin Premium."
+
 #: app/routes/($lang).generation_.studio/components/studio-layer-detail.tsx
 msgid "ラフ（線画）として使う"
 msgstr "Gunakan sebagai draf (line art)"
@@ -20783,6 +20788,10 @@ msgstr "Keuntungan slot promosi"
 msgid "プロンプトや使ったモデル・LoRAの名前も、URLを開いた人に見えます"
 msgstr "Prompt serta nama model atau LoRA yang digunakan juga akan terlihat oleh siapa pun yang membuka URL tersebut."
 
+#: app/routes/($lang).generation._index/components/submission-view/generation-gemini-limit-dialog.tsx
+msgid "スタンダードなら週20枚（Nano Banana 2 も）"
+msgstr "Standard: 20 gambar per minggu, termasuk Nano Banana 2"
+
 #: app/routes/($lang).my._index/components/works-settings.tsx
 msgid "ブックマークが少ない順"
 msgstr "Markah paling sedikit"
@@ -23375,6 +23384,10 @@ msgstr "Cahaya biru muda dan merah muda yang mengalir di sirkuit"
 msgctxt "prompt-keyword"
 msgid "プール"
 msgstr "kolam renang"
+
+#: app/routes/($lang).generation._index/components/submission-view/generation-gemini-limit-dialog.tsx
+msgid "プレミアムなら週40枚"
+msgstr "Premium: 40 gambar per minggu"
 
 #: app/routes/($lang)._main.support.chat/components/support-desk.tsx
 #: app/routes/($lang).settings.push-notification/components/setting-fcm-form.tsx
@@ -26067,9 +26080,9 @@ msgid "動画投稿"
 msgstr "Posting video"
 
 #: app/lib/server-error-messages.ts
-msgctxt "server-error"
-msgid "Gemini Nano Banana / Gemini Nano Banana 2 はLite / Standard / Premiumプラン限定です。Liteプランは1日3回まで、Standard / Premiumプランは回数制限なしで利用できます。"
-msgstr "Gemini Nano Banana / Gemini Nano Banana 2 eksklusif untuk paket Lite / Standard / Premium. Anggota paket Lite dapat menggunakannya hingga 3 kali sehari; anggota paket Standard / Premium tidak memiliki batasan penggunaan."
+#~ msgctxt "server-error"
+#~ msgid "Gemini Nano Banana / Gemini Nano Banana 2 はLite / Standard / Premiumプラン限定です。Liteプランは1日3回まで、Standard / Premiumプランは回数制限なしで利用できます。"
+#~ msgstr "Gemini Nano Banana / Gemini Nano Banana 2 eksklusif untuk paket Lite / Standard / Premium. Anggota paket Lite dapat menggunakannya hingga 3 kali sehari; anggota paket Standard / Premium tidak memiliki batasan penggunaan."
 
 #: app/routes/($lang).settings.push-notification/components/setting-fcm-form.tsx
 msgid "ボタンを押してブラウザの確認で「許可」を選ぶと、すぐにテスト通知が届きます。"
@@ -31901,8 +31914,8 @@ msgid "ミニゲームであそぶ"
 msgstr "Mainkan mini game"
 
 #: app/routes/($lang).generation._index/components/submission-view/generation-gemini-limit-dialog.tsx
-msgid "スタンダードなら1日4枚（Nano Banana 2 も）"
-msgstr "Standard: 4 gambar per hari (termasuk Nano Banana 2)"
+#~ msgid "スタンダードなら1日4枚（Nano Banana 2 も）"
+#~ msgstr "Standard: 4 gambar per hari (termasuk Nano Banana 2)"
 
 #: app/routes/($lang).my._index/components/select-created-sensitive-works-dialog.tsx
 #: app/routes/($lang).my._index/components/select-created-works-dialog.tsx
@@ -40284,6 +40297,10 @@ msgstr "Kumpulkan bingkai ikon dan bingkai header SR+ yang serasi"
 msgid "{0}を外す"
 msgstr "Hapus {0}"
 
+#: app/routes/($lang)._main.plus._index/components/plus-comparison-table.tsx
+msgid "現在は未対応"
+msgstr "Belum tersedia"
+
 #: app/routes/($lang).settings.followed.tags/components/followed-tag-list.tsx
 msgid "好きなタグを集めよう"
 msgstr "Kumpulkan tag yang Anda sukai"
@@ -42987,8 +43004,8 @@ msgid "レモンソーダ"
 msgstr "Soda Lemon"
 
 #: app/routes/($lang).generation._index/components/submission-view/generation-gemini-limit-dialog.tsx
-msgid "プレミアムなら1日8枚"
-msgstr "Premium: 8 gambar sehari"
+#~ msgid "プレミアムなら1日8枚"
+#~ msgstr "Premium: 8 gambar sehari"
 
 #: app/routes/($lang)._main.new.image/components/post-form-item-date.tsx
 #: app/routes/($lang)._main.posts.$post._index/components/post-acess-type-banner.tsx
