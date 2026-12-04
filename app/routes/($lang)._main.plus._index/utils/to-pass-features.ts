@@ -32,6 +32,7 @@ export function toPassFeatures(
       i18n._(msg`みんなのモデルで生成`),
       i18n._(msg`LoRA ${loraModels}個まで`),
       i18n._(msg`モデル登録 毎月${modelSlots}GBまで`),
+      i18n._(msg`動画生成（プレミアムコインで）`),
     ]
   }
 
@@ -43,14 +44,18 @@ export function toPassFeatures(
       favoriteHistories,
       modelSlots,
       avatarFrames,
+      loraTrainingFreePerMonth,
     } = spec
+    const videoFreePerMonth = spec.videoGeneration.freePerMonth
     return [
       ...toBaseFeatures(spec, i18n),
       i18n._(msg`無料の方より先に生成（混んでいるとき）`),
-      i18n._(msg`画像から生成（img2img・部分修正）`),
+      i18n._(msg`画像から生成（img2img・部分修正）・AI画像修正`),
       i18n._(
         msg`Gemini Nano Banana（フリーコインで週${geminiWeeklyImages}枚まで）`,
       ),
+      i18n._(msg`動画生成 毎月${videoFreePerMonth}本無料`),
+      i18n._(msg`LoRA の学習 毎月${loraTrainingFreePerMonth}回無料`),
       i18n._(msg`LoRA ${loraModels}個まで`),
       i18n._(msg`お気に入り履歴 ${favoriteHistories}件`),
       i18n._(msg`モデル登録 毎月${modelSlots}GBまで`),
@@ -68,17 +73,21 @@ export function toPassFeatures(
       favoriteHistories,
       modelSlots,
       avatarFrames,
+      loraTrainingFreePerMonth,
     } = spec
+    const videoFreePerMonth = spec.videoGeneration.freePerMonth
     return [
       ...toBaseFeatures(spec, i18n),
       i18n._(msg`同時に${concurrentTasks}件まで生成`),
       i18n._(msg`最優先で生成（ライト・無料の方より先）`),
       i18n._(msg`高速生成モード⚡️`),
       i18n._(msg`予約生成機能`),
-      i18n._(msg`画像から生成（img2img・部分修正）`),
+      i18n._(msg`画像から生成（img2img・部分修正）・AI画像修正`),
       i18n._(
         msg`Gemini Nano Banana / Nano Banana 2（フリーコインで週${geminiWeeklyImages}枚まで）`,
       ),
+      i18n._(msg`動画生成 毎月${videoFreePerMonth}本無料`),
+      i18n._(msg`LoRA の学習 毎月${loraTrainingFreePerMonth}回無料`),
       i18n._(msg`LoRA ${loraModels}個まで`),
       i18n._(msg`お気に入り履歴 ${favoriteHistories}件`),
       i18n._(msg`モデル登録 毎月${modelSlots}GBまで`),

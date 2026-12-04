@@ -665,6 +665,10 @@ msgstr "Encarga arte con monedas"
 msgid "マンスリー入賞"
 msgstr "Ranking mensual"
 
+#: app/routes/($lang)._main.plus._index/utils/to-pass-features.ts
+msgid "画像から生成（img2img・部分修正）・AI画像修正"
+msgstr "Generación desde imagen (img2img/inpaint) y retoque de imágenes por IA"
+
 #: app/routes/($lang)._main._index/components/home-notifications-panel.tsx
 #: app/routes/($lang)._main.notifications/components/notification-list-contents.tsx
 #: app/routes/($lang)._main.users.$user._index/components/user-profile-name-icon.tsx
@@ -908,6 +912,10 @@ msgstr "Texto vertical, doble página, marcapáginas y tamaño de texto"
 #: app/routes/($lang)._main.styles._index/components/styles-page.tsx
 msgid "自分の絵柄やこだわりを持って投稿している作家を集めています。絵柄のまとまり・よく付けるタグ・作品へのいいねから選び、最近アクティブな作家ほど上に出ます。前に投稿していた作家もさかのぼって見られます。"
 msgstr "Reunimos a autores que publican con sus propios estilos y temáticas. Los clasificamos según la consistencia de su estilo, las etiquetas usadas frecuentemente y los «me gusta» en sus obras, mostrando primero a los autores activos recientemente. También puedes consultar a autores que publicaron en el pasado."
+
+#: app/routes/($lang)._main.plus._index/components/plus-benefit-highlights.tsx
+#~ msgid "広告0"
+#~ msgstr "Sin anuncios"
 
 #: app/routes/($lang)._main._index/components/home-view-mode-toggles.tsx
 msgid "作品ページに移動して開きます"
@@ -6384,6 +6392,11 @@ msgstr "Error al recuperar la información del usuario."
 msgid "Googleで続ける"
 msgstr "Continuar con Google"
 
+#: app/routes/($lang)._main.plus._index/components/plus-benefit-highlights.tsx
+msgctxt "Benefit badge: AI retouching"
+msgid "AI修正"
+msgstr "Retoque de IA"
+
 #: app/utils/leave-survey.ts
 msgid "有料プランが高い"
 msgstr "Los planes de pago son caros"
@@ -6608,6 +6621,10 @@ msgstr "El modelo especificado no es válido."
 #: app/routes/($lang).generation._index/utils/photo-composite-catalog.ts
 msgid "海辺"
 msgstr "Costa"
+
+#: app/routes/($lang)._main.plus._index/utils/to-pass-features.ts
+msgid "動画生成 毎月{videoFreePerMonth}本無料"
+msgstr "Generación de video: {videoFreePerMonth} gratis al mes"
 
 #. placeholder {0}: props.daysLeft
 #: app/routes/($lang).generation._index/components/generation-retention-badges.tsx
@@ -7226,6 +7243,10 @@ msgstr "Usuarios registrados"
 #: app/routes/($lang).settings/components/premium-coin-support-setting.tsx
 msgid "プレミアムコインでの推しを受け取らない"
 msgstr "No aceptar apoyo con monedas premium"
+
+#: app/routes/($lang)._main.plus._index/components/plus-benefit-highlights.tsx
+msgid "手持ちの画像をもとに生成したり、気になるところだけAIで描き直したりできます"
+msgstr "Puedes generar imágenes a partir de otras que ya tengas o usar la IA para corregir áreas específicas"
 
 #: app/routes/($lang)._main.new.image/components/post-form-item-model.tsx
 msgid "モデル名を入力してください"
@@ -8297,6 +8318,10 @@ msgstr "Puedes volver a solicitar el análisis de IA después del {0}."
 #: app/hooks/use-follow-nudge.ts
 msgid "{0}さんをフォローしました"
 msgstr "Ahora sigues a {0}"
+
+#: app/routes/($lang)._main.plus._index/components/plus-benefit-highlights.tsx
+msgid "毎月{liteVideoFree}〜{premiumVideoFree}本"
+msgstr "{liteVideoFree} a {premiumVideoFree} al mes"
 
 #: app/routes/($lang).generation._index/components/submission-view/generation-coin-shortage-dialog.tsx
 msgid "2か月目から{litePrice}/月（税込）{usd}"
@@ -9608,6 +9633,10 @@ msgstr "Original (verificada)"
 msgid "NovelAI"
 msgstr "NovelAI"
 
+#: app/routes/($lang)._main.plus._index/components/plus-benefit-highlights.tsx
+msgid "プラン限定の枠と認証マーク。GIF やアニメーション WebP のアイコン・ヘッダーも使えます"
+msgstr "Marcos exclusivos del plan y placa de verificación. También puedes usar archivos GIF o WebP animados en tus iconos y cabeceras"
+
 #: app/routes/($lang).settings.sticker/components/default-stickers-setting.tsx
 msgid "以前のデフォルトのスタンプも使う"
 msgstr "Usar también los stickers por defecto anteriores"
@@ -9895,6 +9924,10 @@ msgstr "¿Se puede usar en smartphones?"
 #: app/components/coin-help-content.tsx
 msgid "推しランキング・貢献度ランキングとは"
 msgstr "¿Qué son los rankings de apoyo y de contribución?"
+
+#: app/routes/($lang)._main.plus._index/components/plus-benefit-highlights.tsx
+msgid "Aipictors+ でできること"
+msgstr "Qué puedes hacer con Aipictors+"
 
 #: app/routes/($lang)._main.new.image/components/image-generation-selector-dialog.tsx
 #: app/routes/($lang)._main.new.image/components/post-image-form-uploader.tsx
@@ -10954,6 +10987,11 @@ msgstr "Imágenes por generación"
 msgid "写真に合成の設定を入れました。「生成」を押すと、枠の中にキャラが描かれます。"
 msgstr "Ajustes de composición con fotos aplicados. Presiona \"Generar\" para dibujar al personaje dentro del marco."
 
+#: app/routes/($lang)._main.plus._index/components/plus-benefit-highlights.tsx
+msgctxt "Benefit badge: zero ads"
+msgid "広告0"
+msgstr "Sin anuncios"
+
 #: app/components/genre-works/genre-works-page.tsx
 #: app/routes/($lang)._main.about._index/route.tsx
 #: app/routes/($lang)._main.help._index/components/help-sections.ts
@@ -11562,6 +11600,10 @@ msgstr "Convierte tu boceto en una obra terminada"
 msgid "ステータスを自分で書く"
 msgstr "Escribe tu propio estado"
 
+#: app/routes/($lang)._main.plus._index/components/plus-benefit-highlights.tsx
+msgid "画像や文章から音つきの短い動画を作れます。無料枠のあとはプレミアムコインで"
+msgstr "Crea videos cortos con audio a partir de imágenes o texto. Usa monedas premium después de agotar tu límite gratuito"
+
 #: app/routes/($lang).requests.$request/route.tsx
 #: app/routes/($lang).requests.manage/route.tsx
 msgid "自由リクエスト"
@@ -11867,6 +11909,10 @@ msgctxt "server-error"
 msgid "タグのミュートに失敗しました。"
 msgstr "Error al silenciar la etiqueta."
 
+#: app/routes/($lang)._main.plus._index/components/plus-comparison-table.tsx
+msgid "LoRA の学習（毎月の無料枠）"
+msgstr "Entrenamiento de LoRA (límite mensual gratuito)"
+
 #: app/routes/($lang).generation_.studio/components/studio-person-panel.tsx
 msgid "手首・足首・親指の向きなど（数値）"
 msgstr "Orientación de muñeca/tobillo/pulgar, etc. (numérico)"
@@ -12126,6 +12172,10 @@ msgstr "Detecta solo líneas rectas (edificios, habitaciones)"
 #: app/routes/($lang)._main.new.image/components/post-image-form-input.tsx
 msgid "お題がありません。"
 msgstr "No hay ningún tema disponible."
+
+#: app/routes/($lang)._main.plus._index/components/plus-persona-benefits.tsx
+msgid "動画生成は毎月{liteVideoFree}〜{premiumVideoFree}本、LoRA の学習は毎月{liteLoraTraining}〜{standardLoraTraining}回まで無料"
+msgstr "Genera hasta {liteVideoFree}–{premiumVideoFree} videos y realiza {liteLoraTraining}–{standardLoraTraining} entrenamientos de LoRA gratis al mes"
 
 #: app/routes/($lang).generation_.studio/utils/studio-pair-poses.ts
 msgid "される側"
@@ -12549,6 +12599,10 @@ msgstr "Historial de comentarios"
 msgctxt "meta"
 msgid "Aipictors の紹介特典。あなたの紹介リンクから登録した友だちにフリーコイン300枚、友だちがはじめて生成・投稿するとあなたに300枚、プランに加入すると2,000枚。"
 msgstr "Programa de invitaciones de Aipictors. Los amigos que se registren desde tu enlace reciben 300 monedas gratis. Tú recibes 300 cuando generan o publican por primera vez, y 2,000 cuando se unen a un plan."
+
+#: app/routes/($lang)._main.plus._index/components/plus-benefit-highlights.tsx
+msgid "スタンダードから"
+msgstr "Desde Standard"
 
 #: app/routes/($lang)._main.new.image/components/post-form-item-bot-grading.tsx
 msgctxt "AI grading"
@@ -13551,6 +13605,10 @@ msgctxt "meta"
 msgid "すべての作品"
 msgstr "Todas las obras"
 
+#: app/routes/($lang)._main.plus._index/components/plus-benefit-highlights.tsx
+msgid "毎週1作品"
+msgstr "1 obra por semana"
+
 #: app/routes/($lang).video-generation._index/components/video-generation-page.tsx
 msgid "いま動画生成は停止中です"
 msgstr "La generación de vídeo está suspendida por ahora"
@@ -13572,6 +13630,7 @@ msgid "Negative Prompts"
 msgstr "Prompts negativos"
 
 #: app/routes/($lang)._main.help._index/components/help-quick-facts.tsx
+#: app/routes/($lang)._main.plus._index/components/plus-comparison-table.tsx
 msgid "シリーズに入れられる作品"
 msgstr "Obras por serie"
 
@@ -14775,6 +14834,10 @@ msgctxt "prompt-keyword"
 msgid "路地"
 msgstr "Callejón"
 
+#: app/routes/($lang)._main.plus._index/components/plus-comparison-table.tsx
+msgid "コインで"
+msgstr "Con monedas"
+
 #: app/routes/($lang)._main.tags._index/components/tag-action-other.tsx
 #: app/routes/($lang).my._index/components/my-collected-works.tsx
 #: app/routes/($lang).my._index/components/my-collection-card.tsx
@@ -15816,6 +15879,7 @@ msgctxt "server-error"
 msgid "パスの無効化に失敗しました"
 msgstr "Error al invalidar la ruta"
 
+#: app/routes/($lang)._main.plus._index/components/plus-comparison-table.tsx
 #: app/routes/($lang).generation._index/components/submission-view/gemini-image-modification-dialog.tsx
 msgid "AI画像修正"
 msgstr "Modificación de imágenes con IA"
@@ -16328,6 +16392,10 @@ msgstr "Consultar los términos de servicio"
 msgctxt "server-error"
 msgid "異議申し立ての内容を入力してください。"
 msgstr "Por favor, introduce los detalles de tu objeción."
+
+#: app/routes/($lang)._main.plus._index/utils/to-pass-features.ts
+msgid "LoRA の学習 毎月{loraTrainingFreePerMonth}回無料"
+msgstr "Entrenamiento de LoRA: {loraTrainingFreePerMonth} gratis al mes"
 
 #: app/routes/($lang).generation._index/components/generation-task-sheet-view-content.tsx
 msgid "元の文章"
@@ -18481,6 +18549,10 @@ msgstr "¡Te damos la bienvenida a Aipictors!"
 #: app/routes/($lang)._main.pictor-chan.run._index/components/pictor-run-landing.tsx
 msgid "遊べます。スマホ・タブレット・PC のブラウザに対応しています。動きが重いときは、スタート画面の「軽量モード」をオンにしてください。"
 msgstr "Sí. Funciona en navegadores de celular, tableta y PC. Si va lento, activa el modo ligero en la pantalla de inicio."
+
+#: app/routes/($lang)._main.plus._index/components/plus-benefit-highlights.tsx
+msgid "1回のクリックで{imagesPerRequest}枚"
+msgstr "{imagesPerRequest} a la vez"
 
 #: app/routes/($lang).settings.creator-rewards/components/creator-rewards-page.tsx
 msgid "うまくいきませんでした。時間をおいてもう一度押してください。続くときはお問い合わせからご連絡ください"
@@ -21317,6 +21389,11 @@ msgctxt "meta"
 msgid "プレミアムコインの有効期限、利用条件、前払式支払手段に関する表示"
 msgstr "Vencimiento de las monedas premium, condiciones de uso y avisos sobre medios de pago prepagados"
 
+#: app/routes/($lang)._main.plus._index/components/plus-benefit-highlights.tsx
+msgctxt "Benefit badge: top queue priority"
+msgid "最優先"
+msgstr "Alta prioridad"
+
 #: app/routes/($lang)._main.new.image/components/post-form-item-draggable-images.tsx
 msgid "並べ替えは「並べ替え」を押すか、画像を長押し（PCはドラッグ）"
 msgstr "Para reordenar, toca Reordenar o mantén presionada una imagen (arrastra en PC)"
@@ -21945,6 +22022,10 @@ msgstr "No ha habido un tema del día idéntico en el último año"
 msgid "設定はブラウザのローカルストレージに保存されます"
 msgstr "Los ajustes se guardan en el almacenamiento local del navegador"
 
+#: app/routes/($lang)._main.plus._index/components/plus-benefit-highlights.tsx
+msgid "好きなキャラや絵柄を覚えたモデルを作れます。無料枠のあとは1回{loraTrainingCoins}コイン（1割引き）"
+msgstr "Puedes crear modelos que aprendan tus personajes o estilos artísticos favoritos. Después del límite gratuito, cuesta {loraTrainingCoins} monedas por sesión (10% de descuento)"
+
 #: app/routes/($lang).video-generation._index/components/video-generation-page.tsx
 msgid "例文"
 msgstr "Ejemplos"
@@ -22380,6 +22461,10 @@ msgstr "Eliminar"
 #: app/routes/($lang)._main.themes.new/route.tsx
 msgid "参加できる作品の対象年齢"
 msgstr "Clasificaciones permitidas"
+
+#: app/routes/($lang)._main.plus._index/components/plus-persona-benefits.tsx
+msgid "画像から生成・AI画像修正・Gemini Nano Banana"
+msgstr "Generación desde imagen, retoque de imágenes por IA y Gemini Nano Banana"
 
 #: app/config.ts
 msgctxt "meta"
@@ -24775,6 +24860,10 @@ msgstr "Obras recomendadas por miembros de Aipictors+"
 msgid "投稿した作品を開く"
 msgstr "Abrir la obra publicada"
 
+#: app/routes/($lang)._main.plus._index/components/plus-benefit-highlights.tsx
+msgid "サイトの広告がすべて消えて、作品をじっくり見られます"
+msgstr "Todos los anuncios del sitio desaparecen para que puedas ver las obras sin distracciones"
+
 #: app/components/pictor-run/pictor-run-chat.tsx
 msgid "返信をやめる"
 msgstr "Cancelar respuesta"
@@ -26804,6 +26893,10 @@ msgctxt "meta"
 msgid "You can manage your works"
 msgstr "Puedes gestionar tus obras"
 
+#: app/routes/($lang)._main.plus._index/components/plus-benefit-highlights.tsx
+msgid "画像から生成・AI画像修正"
+msgstr "Generación desde imagen y retoque de imágenes por IA"
+
 #: app/routes/($lang)._main.about._index/route.tsx
 msgid "Aipictorsを始めよう"
 msgstr "Empieza con Aipictors"
@@ -27198,6 +27291,10 @@ msgstr "Funciona bien con samplers tipo SDE"
 msgid "サイトを開いていないときや、別のタブを見ているときも届きます。"
 msgstr "Las recibirás incluso cuando no tengas la página abierta o estés en otra pestaña."
 
+#: app/routes/($lang)._main.plus._index/components/plus-benefit-highlights.tsx
+msgid "動画生成が無料で"
+msgstr "Generación de video gratuita"
+
 #: app/routes/($lang).generation._index/components/config-view/generation-lora-switch-dialog.tsx
 msgid "LoRA を外して切り替える"
 msgstr "Quitar LoRA y cambiar"
@@ -27252,6 +27349,10 @@ msgstr "Abrir"
 #: app/routes/($lang)._main.help._index/components/help-quick-facts.tsx
 msgid "月額（税込）"
 msgstr "Mensual (impuestos incl.)"
+
+#: app/routes/($lang)._main.plus._index/components/plus-benefit-highlights.tsx
+msgid "無料は1枚ずつ。毎日のフリーコインで1日最大{premiumDailyImages}枚まで作れます"
+msgstr "La versión gratuita genera una imagen a la vez. Puedes crear hasta {premiumDailyImages} al día con las monedas gratis diarias"
 
 #: app/routes/($lang).generation._index/components/submission-view/lite-day-trial-followup-dialog.tsx
 msgid "¥480/月"
@@ -27925,8 +28026,8 @@ msgid "{durationSec}秒"
 msgstr "{durationSec} s"
 
 #: app/routes/($lang)._main.plus._index/utils/to-pass-features.ts
-msgid "画像から生成（img2img・部分修正）"
-msgstr "Imagen a imagen e inpainting"
+#~ msgid "画像から生成（img2img・部分修正）"
+#~ msgstr "Imagen a imagen e inpainting"
 
 #: app/utils/leave-survey.ts
 msgid "あまり使わなかった"
@@ -27965,8 +28066,10 @@ msgstr "Tipo"
 msgid "推し: プレミアムコインも 1 枚から推せるように（よく使う枚数は 1・2・100・500・1,000）"
 msgstr "Apoyo: las monedas premium se pueden enviar de nuevo desde 1 (selecciones rápidas 1, 2, 100, 500, 1,000)"
 
+#. placeholder {0}: spec.loraTrainingFreePerMonth
 #. placeholder {0}: toDailyGachaPulls(spec.dailyFreeCoins)
 #: app/routes/($lang)._main.plus._index/components/plus-coin-uses.tsx
+#: app/routes/($lang)._main.plus._index/components/plus-comparison-table.tsx
 msgid "{0}回"
 msgstr "{0} tiradas"
 
@@ -29538,8 +29641,8 @@ msgid "どこでありましたか？"
 msgstr "¿Dónde ocurrió?"
 
 #: app/routes/($lang)._main.plus._index/components/plus-persona-benefits.tsx
-msgid "画像から生成・部分修正・Gemini Nano Banana"
-msgstr "Imagen a imagen, inpainting y Gemini Nano Banana"
+#~ msgid "画像から生成・部分修正・Gemini Nano Banana"
+#~ msgstr "Imagen a imagen, inpainting y Gemini Nano Banana"
 
 #: app/routes/($lang)._main.search/components/search-box.tsx
 #: app/routes/($lang)._main.search/components/search-query-summary.tsx
@@ -30817,6 +30920,11 @@ msgstr "Dos hilos finos de oro y una sola perla"
 msgid "リクエストに必要な情報が不足しています"
 msgstr "Falta información necesaria para la solicitud"
 
+#. placeholder {0}: spec.videoGeneration.freePerMonth
+#: app/routes/($lang)._main.plus._index/components/plus-comparison-table.tsx
+msgid "{0}本"
+msgstr "{0} videos"
+
 #: app/lib/achievements/achievement-share.ts
 msgid "Aipictorsで実績「{highlightName}」を達成しました🏅（実績 {unlockedCount}/{totalCount}・Lv.{level}）\n"
 "#Aipictors #Aipictors実績"
@@ -31714,6 +31822,10 @@ msgstr "No se encontraron eventos que coincidan con tus filtros. Prueba con otra
 #: app/routes/($lang).generation.demonstration/components/task-view/generation-demo-task-list-actions.tsx
 msgid "履歴一覧の全画面モード切替"
 msgstr "Alternar modo de pantalla completa para el historial"
+
+#: app/routes/($lang)._main.plus._index/components/plus-benefit-highlights.tsx
+msgid "同時に最大{premiumConcurrent}件まで生成、高速生成モード・予約生成も使えます"
+msgstr "Genera hasta {premiumConcurrent} elementos a la vez; también puedes usar el modo de generación rápida y la programación de generación"
 
 #: app/routes/($lang)._main.posts._index/components/posts-index-view.tsx
 msgid "歴代の人気作品"
@@ -33324,6 +33436,10 @@ msgctxt "server-error"
 msgid "パスワードは8文字以上で入力してください"
 msgstr "Por favor, introduce una contraseña de al menos 8 caracteres"
 
+#: app/routes/($lang)._main.plus._index/components/plus-benefit-highlights.tsx
+msgid "ライトから"
+msgstr "Desde Lite"
+
 #: app/lib/achievements/achievement-level-tier.ts
 msgid "ルビー"
 msgstr "Rubí"
@@ -33450,6 +33566,10 @@ msgstr "Error al cargar el resumen de apoyo recibido"
 msgctxt "meta"
 msgid "AI画像生成モデル一覧（LoRA・チェックポイント）"
 msgstr "Modelos de generación de imágenes con IA (LoRA y checkpoints)"
+
+#: app/routes/($lang)._main.plus._index/components/plus-benefit-highlights.tsx
+msgid "ライトから使える特典と、スタンダード以上の特典をひと目で。"
+msgstr "Un vistazo a las características disponibles desde Lite y desde Standard en adelante."
 
 #: app/routes/($lang)._main.posts.$post._index/components/work-action-bookmark.tsx
 msgid "ブックマークに追加"
@@ -33998,6 +34118,10 @@ msgstr "Se te cobrarán ¥{0} ahora a través de Stripe: la diferencia prorratea
 #: app/routes/($lang).requests._index/route.tsx
 msgid "納品を受け取る"
 msgstr "Recibir la entrega"
+
+#: app/routes/($lang)._main.plus._index/components/plus-comparison-table.tsx
+msgid "動画生成（毎月の無料枠）"
+msgstr "Generación de video (límite mensual gratuito)"
 
 #: app/routes/($lang)._main.models.train/components/lora-training-page.tsx
 #: app/routes/($lang).settings.creator-rewards/components/creator-rewards-page.tsx
@@ -34691,6 +34815,10 @@ msgstr "El entrenamiento se realiza en lotes 4 veces al día (a las 3:00, 9:00, 
 #: app/routes/($lang)._main.guideline/components/guideline-article.tsx
 msgid "具体的な違反内容を明記してください"
 msgstr "Indica la infracción concreta"
+
+#: app/routes/($lang)._main.plus._index/components/plus-benefit-highlights.tsx
+msgid "ホームの「おすすめ作品」の先頭に、PR の印付きで7日間出せます"
+msgstr "Puedes destacar una obra en la parte superior de la página de inicio con una etiqueta PR durante 7 días"
 
 #: app/routes/($lang).generation._index/components/generation-retention-badges.tsx
 msgid "保存期限が近づいています。プランに入ると保存期間が延びます"
@@ -36686,6 +36814,10 @@ msgstr "Solo se admiten videos MP4"
 msgid "傍点"
 msgstr "Puntos de énfasis"
 
+#: app/routes/($lang)._main.plus._index/components/plus-benefit-highlights.tsx
+msgid "{liteFrames}〜{premiumFrames}種"
+msgstr "{liteFrames} a {premiumFrames} tipos"
+
 #: app/routes/($lang).generation_.studio/utils/studio-pose-presets.ts
 msgid "前かがみ"
 msgstr "Inclinado hacia adelante"
@@ -38022,6 +38154,10 @@ msgstr "¡Animando a mi favorito!"
 msgid "色の塊で、構図や背景が大きく変わる"
 msgstr "Bloques de color, cambia considerablemente la composición y el fondo"
 
+#: app/routes/($lang)._main.plus._index/components/plus-benefit-highlights.tsx
+msgid "混んでいても先に生成"
+msgstr "Genera primero incluso cuando el sistema esté ocupado"
+
 #: app/routes/($lang).events._index/route.tsx
 #: app/routes/($lang).events.user-events._index/route.tsx
 msgid "企画を作る"
@@ -38529,6 +38665,10 @@ msgstr "El ranking de apoyo muestra a quién apoyaron más; el ranking de contri
 msgid "最近投稿された人気作品が表示されます"
 msgstr "Obras populares recientes"
 
+#: app/routes/($lang)._main.plus._index/components/plus-benefit-highlights.tsx
+msgid "毎月{liteLoraTraining}〜{standardLoraTraining}回"
+msgstr "{liteLoraTraining} a {standardLoraTraining} veces al mes"
+
 #: app/routes/($lang)._main.help._index/components/help-sections.ts
 msgid "上位の作品はやっぱりすごい！"
 msgstr "¡Las obras del top son increíbles!"
@@ -38732,6 +38872,10 @@ msgstr "Sosteniendo una cesta de picnic"
 #: app/routes/($lang).my._index/components/reported-list-container.tsx
 msgid "（削除された作品）"
 msgstr "(obra eliminada)"
+
+#: app/routes/($lang)._main.plus._index/components/plus-benefit-highlights.tsx
+msgid "{imagesPerRequest}枚"
+msgstr "{imagesPerRequest}"
 
 #: app/components/work/work-auto-moderation.tsx
 msgid "運営が確認するまで、一時的に非公開にしました。"
@@ -41187,6 +41331,10 @@ msgstr "Obras maestras del pasado (R18)"
 msgid "Aipictors では同じものとして扱っています。投稿時のテイストで「セミリアル」が選ばれた作品が2.5Dとしてこのページに並びます。"
 msgstr "En Aipictors, sí. Las obras publicadas con el estilo “Semirrealista” aparecen aquí como 2.5D."
 
+#: app/routes/($lang)._main.plus._index/components/plus-benefit-highlights.tsx
+msgid "トップで作品を宣伝"
+msgstr "Promociona tu obra en la página principal"
+
 #: app/routes/($lang).settings.points/utils/coin-ledger.ts
 msgid "運営による調整"
 msgstr "Ajuste de la administración"
@@ -41282,6 +41430,10 @@ msgstr "Búsqueda y rankings"
 #: app/routes/($lang)._main.gacha._index/components/special-gacha-unique-prizes.tsx
 msgid "世界でひとりだけの枠"
 msgstr "Marco único en el mundo"
+
+#: app/routes/($lang)._main.plus._index/utils/to-pass-features.ts
+msgid "動画生成（プレミアムコインで）"
+msgstr "Generación de video (con monedas premium)"
 
 #: app/components/pictor-run/pictor-run-overlay.tsx
 #: app/routes/($lang)._main.new.image/components/post-form-item-advertising.tsx
@@ -41406,6 +41558,10 @@ msgstr "Actualiza el título, la descripción y la clasificación visible de la 
 #: app/routes/($lang)._main.new.image/components/creating-work-dialog.tsx
 msgid "作品を作成"
 msgstr "Crear"
+
+#: app/routes/($lang)._main.plus._index/components/plus-benefit-highlights.tsx
+msgid "LoRA の学習が無料で"
+msgstr "Entrenamiento de LoRA gratuito"
 
 #: app/routes/($lang).generation_.studio/components/studio-layer-detail.tsx
 msgid "全部消す"
@@ -44341,6 +44497,7 @@ msgstr "Haz clic en la imagen para generar con el prompt indicado.\n"
 msgid "すべてのテイスト"
 msgstr "Todos los estilos"
 
+#: app/routes/($lang)._main.plus._index/components/plus-benefit-highlights.tsx
 #: app/routes/($lang)._main.plus._index/components/plus-comparison-table.tsx
 msgctxt "No ads"
 msgid "広告の非表示"
@@ -44794,6 +44951,10 @@ msgstr "Solicitudes restantes hoy: {0}"
 #: app/routes/($lang).events/components/user-event-editor-page.tsx
 msgid "日本時間で入力してください。開始日時より後、かつ開催期間が1か月以内になるように指定してください。"
 msgstr "Introduce la hora en JST (hora de Japón). Elige una fecha posterior a la de inicio y asegúrate de que el evento dure menos de un mes."
+
+#: app/routes/($lang)._main.plus._index/components/plus-benefit-highlights.tsx
+msgid "限定アイコン枠・動くアイコン"
+msgstr "Marcos de avatar exclusivos e iconos animados"
 
 #: app/lib/server-error-messages.ts
 msgctxt "server-error"

@@ -104,6 +104,10 @@ export function PlusComparisonTable() {
       value: (spec) => spec.imageToImage,
     },
     {
+      label: tl`AI画像修正`,
+      value: (spec) => spec.aiImageModification,
+    },
+    {
       label: "Gemini Nano Banana",
       value: (spec) => spec.nanoBanana,
     },
@@ -125,6 +129,20 @@ export function PlusComparisonTable() {
     {
       label: tl`予約生成`,
       value: (spec) => spec.reservation,
+    },
+    {
+      label: tl`動画生成（毎月の無料枠）`,
+      href: "/video-generation",
+      value: (spec) =>
+        spec.videoGeneration.freePerMonth > 0
+          ? tl`${spec.videoGeneration.freePerMonth}本`
+          : tl`コインで`,
+    },
+    {
+      label: tl`LoRA の学習（毎月の無料枠）`,
+      href: "/models/train",
+      value: (spec) =>
+        spec.loraTraining ? tl`${spec.loraTrainingFreePerMonth}回` : false,
     },
     {
       label: tl`LoRAモデル`,
@@ -168,6 +186,10 @@ export function PlusComparisonTable() {
       label: tl`動画投稿（1本 / 1日合計）`,
       value: (spec) =>
         tl`${spec.video.maxDurationSeconds}秒 / ${spec.video.dailyTotalDurationSeconds}秒`,
+    },
+    {
+      label: tl`シリーズに入れられる作品`,
+      value: (spec) => tl`${spec.albumWorksLimit}件`,
     },
   ]
 

@@ -1,5 +1,6 @@
 import { config } from "~/config"
 import { USER_MODEL_PLAN_LIMITS } from "~/lib/user-models/constants"
+import { getAlbumWorksLimit } from "~/utils/album-work-limit"
 import { getVideoUploadLimits } from "~/utils/video-upload-limit"
 
 export type PlanKey = "FREE" | "LITE" | "STANDARD" | "PREMIUM"
@@ -38,6 +39,30 @@ const AVATAR_FRAME_COUNTS = {
   STANDARD: 20,
   PREMIUM: 23,
 } as const
+
+/**
+ * 動画生成の毎月の無料枠（本。1 本 = 標準画質・5 秒）と 1 日の本数（aipictors-api の video-generation-config.ts の VIDEO_PLAN_LIMITS と同じ）
+ * 無料枠を超えた分・長い動画・高画質はプレミアムコインで作れる（無料プランも）
+ */
+const VIDEO_GENERATION = {
+  FREE: { freePerMonth: 0, perDay: 5 },
+  LITE: { freePerMonth: 3, perDay: 10 },
+  STANDARD: { freePerMonth: 10, perDay: 20 },
+  PREMIUM: { freePerMonth: 25, perDay: 30 },
+} as const
+
+/**
+ * LoRA の学習の毎月の無料枠（回。aipictors-api の lora-training の LORA_TRAINING_FREE_SLOTS_BY_PLAN と同じ）
+ * 学習できるのは有料プランだけ。無料枠を超えた分は 1 回 450 コイン（定価 500 の 1 割引き）
+ */
+const LORA_TRAINING_FREE_PER_MONTH = {
+  FREE: 0,
+  LITE: 1,
+  STANDARD: 2,
+  PREMIUM: 2,
+} as const
+
+export const LORA_TRAINING_PAID_PLAN_COINS = 450
 
 const configKey = {
   FREE: "free",
@@ -137,6 +162,23 @@ export function getPlanSpec(plan: PlanKey) {
      */
     animatedProfileImage: isPaid,
     video: getVideoUploadLimits(isPaid ? plan : null),
+    /**
+     * 動画生成（毎月の無料枠と 1 日の本数）
+     */
+    videoGeneration: VIDEO_GENERATION[plan],
+    /**
+     * LoRA の学習（有料プランだけ）。毎月の無料枠（回）
+     */
+    loraTraining: isPaid,
+    loraTrainingFreePerMonth: LORA_TRAINING_FREE_PER_MONTH[plan],
+    /**
+     * AI画像修正（Gemini で気になるところだけ描き直す。ライト以上）
+     */
+    aiImageModification: isPaid,
+    /**
+     * シリーズ 1 つに入れられる作品の数
+     */
+    albumWorksLimit: getAlbumWorksLimit(isPaid ? plan : null),
   }
 }
 

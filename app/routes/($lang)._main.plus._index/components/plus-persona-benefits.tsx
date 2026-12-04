@@ -39,6 +39,10 @@ export function PlusPersonaBenefits() {
   const dailyGachaPulls = toDailyGachaPulls(lite.dailyFreeCoins)
   const liteAvatarFrames = lite.avatarFrames
   const premiumAvatarFrames = premium.avatarFrames
+  const liteVideoFree = lite.videoGeneration.freePerMonth
+  const premiumVideoFree = premium.videoGeneration.freePerMonth
+  const liteLoraTraining = lite.loraTrainingFreePerMonth
+  const standardLoraTraining = standard.loraTrainingFreePerMonth
 
   const personas: Array<{
     id: PersonaId
@@ -57,7 +61,8 @@ export function PlusPersonaBenefits() {
       points: [
         tl`1回のクリックで${liteImagesPerRequest}枚（無料は1枚）、1日最大${premiumDailyImages}枚`,
         tl`スタンダード以上は混んでいても最優先で生成・高速モード・予約生成`,
-        tl`画像から生成・部分修正・Gemini Nano Banana`,
+        tl`画像から生成・AI画像修正・Gemini Nano Banana`,
+        tl`動画生成は毎月${liteVideoFree}〜${premiumVideoFree}本、LoRA の学習は毎月${liteLoraTraining}〜${standardLoraTraining}回まで無料`,
         tl`LoRA を最大${standardLoraModels}個、モデル登録は毎月最大${premiumModelSlots}GB`,
       ],
     },

@@ -18,6 +18,7 @@ import { useLiteOffer } from "~/hooks/use-lite-offer"
 import { usePlusStatus } from "~/hooks/use-plus-status"
 import { Link } from "~/lib/app/locale-router"
 import { DEFAULT_LOCALE } from "~/lib/i18n/locales"
+import { PlusBenefitHighlights } from "~/routes/($lang)._main.plus._index/components/plus-benefit-highlights"
 import { PlusAbout } from "~/routes/($lang)._main.plus._index/components/plus-about"
 import { PlusCoinGuide } from "~/routes/($lang)._main.plus._index/components/plus-coin-guide"
 import { PlusCoinUses } from "~/routes/($lang)._main.plus._index/components/plus-coin-uses"
@@ -120,6 +121,7 @@ export default function Plus() {
       {/* 決済を途中でやめた人への「お手続きの続き」（ダイアログ） */}
       <CheckoutRecoveryDialog source="plus" />
       <PlusHero />
+      <PlusBenefitHighlights />
       <section id="plans" className="scroll-mt-24 space-y-4">
         <div className="space-y-1">
           <h2 className="font-bold text-xl md:text-2xl">
