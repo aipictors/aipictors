@@ -76,7 +76,10 @@ export function StyleGalleryView(props: Props) {
   return (
     <div className="space-y-4">
       <div className="flex flex-wrap items-center gap-2">
-        <div className="flex gap-1 rounded-lg border bg-muted/40 p-1" role="tablist">
+        <div
+          className="flex gap-1 rounded-lg border bg-muted/40 p-1"
+          role="tablist"
+        >
           {models.map((item) => (
             <button
               key={item.id}
@@ -107,7 +110,9 @@ export function StyleGalleryView(props: Props) {
         </div>
         <select
           value={sort}
-          onChange={(event) => setSort(event.target.value as "library" | "kana")}
+          onChange={(event) =>
+            setSort(event.target.value as "library" | "kana")
+          }
           aria-label={t`並び順`}
           className="h-9 rounded-md border bg-background px-2 text-sm"
         >
@@ -144,7 +149,15 @@ export function StyleGalleryView(props: Props) {
         ))}
       </div>
 
-      <ul className="grid grid-cols-2 gap-3 sm:grid-cols-3 lg:grid-cols-4 xl:grid-cols-5">
+      <ul
+        className={cn(
+          "grid gap-3 sm:grid-cols-3 lg:grid-cols-4 xl:grid-cols-5",
+          // ダイアログ（picker）はスマホでも 3 列にして、一度に多く見比べられるようにする
+          props.mode === "picker"
+            ? "grid-cols-3 gap-2 sm:gap-3"
+            : "grid-cols-2",
+        )}
+      >
         {items.map((style, index) => {
           const body = (
             <>

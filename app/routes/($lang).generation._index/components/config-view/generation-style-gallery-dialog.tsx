@@ -107,10 +107,11 @@ export function GenerationStyleStrip() {
         </div>
       </div>
       <Dialog open={isOpen} onOpenChange={setIsOpen}>
-        <DialogContent className="max-h-[90vh] max-w-5xl overflow-y-auto">
-          <DialogHeader>
+        {/* 中身だけをスクロールさせ、× と見出しは上に固定する（スマホで × がスクロールで流れないように） */}
+        <DialogContent className="flex max-h-[calc(100dvh-2rem)] max-w-5xl flex-col gap-0 overflow-hidden p-0 sm:max-h-[90dvh]">
+          <DialogHeader className="shrink-0 border-b px-4 pt-4 pr-14 pb-3 text-left sm:px-6 sm:pt-6">
             <DialogTitle>{t`スタイル見本`}</DialogTitle>
-            <DialogDescription>
+            <DialogDescription className="text-xs sm:text-sm">
               {t`選んだスタイルのモデルとプロンプトを入れます。今のプロンプトは消えません。`}{" "}
               <Link
                 to="/style-gallery"
@@ -122,17 +123,19 @@ export function GenerationStyleStrip() {
               </Link>
             </DialogDescription>
           </DialogHeader>
-          {isOpen && (
-            <Suspense fallback={null}>
-              <StyleGalleryView
-                mode="picker"
-                onPick={(style, model) => {
-                  applyStyle(style, model)
-                  setIsOpen(false)
-                }}
-              />
-            </Suspense>
-          )}
+          <div className="min-h-0 flex-1 overflow-y-auto overscroll-contain px-4 pt-3 pb-[max(1rem,env(safe-area-inset-bottom))] sm:px-6">
+            {isOpen && (
+              <Suspense fallback={null}>
+                <StyleGalleryView
+                  mode="picker"
+                  onPick={(style, model) => {
+                    applyStyle(style, model)
+                    setIsOpen(false)
+                  }}
+                />
+              </Suspense>
+            )}
+          </div>
         </DialogContent>
       </Dialog>
     </>
