@@ -1311,6 +1311,7 @@ msgstr "問題のある投稿や行為の報告"
 msgid "作品一覧の全画面モード切替"
 msgstr "作品一覧の全画面モード切替"
 
+#: app/routes/($lang)._main.posts.$post._index/components/sticker-creator-groups.tsx
 #: app/routes/($lang)._main.rankings._index/components/featured-rankings-showcase.tsx
 msgid "不明なユーザー"
 msgstr "不明なユーザー"

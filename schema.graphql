@@ -5849,6 +5849,9 @@ type StickerNode implements Node {
   categories: [String!]!
   createdAt: Int!
 
+  """作成者（退会などで見つからなければ null。user は見つからないと一覧ごとエラーになるので、一覧ではこちらを使う）"""
+  creator: UserNode
+
   """ダウンロード数"""
   downloadsCount: Int!
 

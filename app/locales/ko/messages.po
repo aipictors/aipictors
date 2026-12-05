@@ -1311,6 +1311,7 @@ msgstr "문제가 있는 게시물이나 행위 신고"
 msgid "作品一覧の全画面モード切替"
 msgstr "작품 목록 전체 화면 전환"
 
+#: app/routes/($lang)._main.posts.$post._index/components/sticker-creator-groups.tsx
 #: app/routes/($lang)._main.rankings._index/components/featured-rankings-showcase.tsx
 msgid "不明なユーザー"
 msgstr "알 수 없는 사용자"

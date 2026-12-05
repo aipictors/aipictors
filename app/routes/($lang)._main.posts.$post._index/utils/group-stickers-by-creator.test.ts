@@ -1,9 +1,10 @@
 import { describe, expect, test } from "bun:test"
 import { groupStickersByCreator } from "~/routes/($lang)._main.posts.$post._index/utils/group-stickers-by-creator"
 
-const sticker = (id: string, userId: string, name: string) => ({
+const sticker = (id: string, userId: string, name: string | null) => ({
   id,
-  user: { id: userId, name },
+  userId,
+  creator: name === null ? null : { name },
 })
 
 describe("groupStickersByCreator", () => {
@@ -31,6 +32,20 @@ describe("groupStickersByCreator", () => {
     )
     expect(groups.map((group) => group.creatorName)).toEqual([null, "B"])
     expect(groups[0].stickers.map((s) => s.id)).toEqual(["3"])
+  })
+
+  test("作成者が見つからない（退会した）スタンプも作成者ごとにまとめ、名前は空", () => {
+    const groups = groupStickersByCreator([
+      sticker("1", "30", null),
+      sticker("2", "30", null),
+      sticker("3", "10", "A"),
+    ])
+    expect(
+      groups.map((group) => [group.creatorName, group.stickers.length]),
+    ).toEqual([
+      ["", 2],
+      ["A", 1],
+    ])
   })
 
   test("空なら空", () => {

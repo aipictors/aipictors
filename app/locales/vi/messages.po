@@ -1311,6 +1311,7 @@ msgstr "Báo cáo bài đăng hoặc hành vi có vấn đề"
 msgid "作品一覧の全画面モード切替"
 msgstr "Chuyển chế độ toàn màn hình"
 
+#: app/routes/($lang)._main.posts.$post._index/components/sticker-creator-groups.tsx
 #: app/routes/($lang)._main.rankings._index/components/featured-rankings-showcase.tsx
 msgid "不明なユーザー"
 msgstr "Người dùng không xác định"

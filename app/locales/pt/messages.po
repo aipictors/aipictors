@@ -1311,6 +1311,7 @@ msgstr "Denunciar publicações ou comportamentos problemáticos"
 msgid "作品一覧の全画面モード切替"
 msgstr "Alternar modo tela cheia"
 
+#: app/routes/($lang)._main.posts.$post._index/components/sticker-creator-groups.tsx
 #: app/routes/($lang)._main.rankings._index/components/featured-rankings-showcase.tsx
 msgid "不明なユーザー"
 msgstr "Usuário desconhecido"

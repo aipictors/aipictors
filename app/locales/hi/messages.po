@@ -1311,6 +1311,7 @@ msgstr "समस्या वाली पोस्ट या व्यवह�
 msgid "作品一覧の全画面モード切替"
 msgstr "फ़ुल स्क्रीन मोड टॉगल करें"
 
+#: app/routes/($lang)._main.posts.$post._index/components/sticker-creator-groups.tsx
 #: app/routes/($lang)._main.rankings._index/components/featured-rankings-showcase.tsx
 msgid "不明なユーザー"
 msgstr "अज्ञात यूज़र"

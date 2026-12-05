@@ -109,7 +109,7 @@ function StickerBulkPage(props: {
       <StickerCreatorGroups
         stickers={stickers}
         previousCreatorId={
-          previousPage?.viewer?.userStickers.at(-1)?.user?.id ?? null
+          previousPage?.viewer?.userStickers.at(-1)?.userId ?? null
         }
         renderSticker={props.renderSticker}
       />
@@ -125,7 +125,8 @@ const viewerUserStickersBulkQuery = graphql(
       id
       userStickers(offset: $offset, limit: $limit, orderBy: $orderBy) {
         ...StickerButton
-        user @include(if: $withCreator) {
+        userId @include(if: $withCreator)
+        creator @include(if: $withCreator) {
           id
           name
         }

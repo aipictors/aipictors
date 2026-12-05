@@ -454,7 +454,8 @@ const viewerUserStickersQuery = graphql(
       id
       userStickers(offset: $offset, limit: $limit, orderBy: $orderBy, where: $where) {
         ...StickerButton
-        user @include(if: $withCreator) {
+        userId @include(if: $withCreator)
+        creator @include(if: $withCreator) {
           id
           name
         }

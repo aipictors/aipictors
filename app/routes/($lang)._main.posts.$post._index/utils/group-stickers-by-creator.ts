@@ -1,11 +1,13 @@
 type CreatorSticker = {
   id: string
-  user?: { id: string; name: string } | null
+  userId?: string
+  /** 退会などで作成者が見つからなければ null */
+  creator?: { name: string } | null
 }
 
 export type StickerCreatorGroup<T> = {
   key: string
-  /** 作成者名。前のページから続くまとまりは見出しを出さないので null */
+  /** 作成者名（見つからなければ ""）。前のページから続くまとまりは見出しを出さないので null */
   creatorName: string | null
   stickers: T[]
 }
@@ -21,7 +23,7 @@ export const groupStickersByCreator = <T extends CreatorSticker>(
   const groups: StickerCreatorGroup<T>[] = []
   let lastCreatorId = previousCreatorId
   for (const sticker of stickers) {
-    const creatorId = sticker.user?.id ?? ""
+    const creatorId = sticker.userId ?? ""
     const current = groups.at(-1)
     if (current && creatorId === lastCreatorId) {
       current.stickers.push(sticker)
@@ -30,7 +32,7 @@ export const groupStickersByCreator = <T extends CreatorSticker>(
     groups.push({
       key: `${creatorId}-${sticker.id}`,
       creatorName:
-        creatorId === lastCreatorId ? null : (sticker.user?.name ?? ""),
+        creatorId === lastCreatorId ? null : (sticker.creator?.name ?? ""),
       stickers: [sticker],
     })
     lastCreatorId = creatorId
