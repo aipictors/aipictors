@@ -25,6 +25,7 @@ import { AuthContext } from "~/contexts/auth-context"
 import { cn } from "~/lib/utils"
 import { getViewerRequestHeaders } from "~/lib/viewer-request-headers"
 import { toLocalizedErrorMessage } from "~/utils/localized-error-message"
+import { shouldScrollToLatestMessage } from "../utils/support-letter-scroll"
 
 type SupportMessage = {
   id: string
@@ -131,6 +132,7 @@ export function SupportDesk() {
   const [isComposing, setIsComposing] = useState(false)
   const bottomRef = useRef<HTMLDivElement>(null)
   const textareaRef = useRef<HTMLTextAreaElement>(null)
+  const hasSentMessageRef = useRef(false)
 
   const ticket = thread?.ticket ?? null
   const messages = thread?.messages ?? []
@@ -185,8 +187,16 @@ export function SupportDesk() {
   }, [isWaitingStaff, ticket, load])
 
   useEffect(() => {
+    if (
+      !shouldScrollToLatestMessage({
+        focusedLetterId,
+        hasSentMessage: hasSentMessageRef.current,
+      })
+    ) {
+      return
+    }
     bottomRef.current?.scrollIntoView({ behavior: "smooth", block: "end" })
-  }, [messages.length, pendingText])
+  }, [messages.length, pendingText, focusedLetterId])
 
   const send = async (
     value: string,
@@ -198,6 +208,7 @@ export function SupportDesk() {
       toast.error(t`${MAX_LENGTH}文字以内で入力してください`)
       return
     }
+    hasSentMessageRef.current = true
     setIsSending(true)
     setPendingText(body)
     setText("")
@@ -618,6 +629,16 @@ function SupportLetters(props: {
 }) {
   const { t } = useLingui()
   const [isOpen, setIsOpen] = useState(props.focusedLetterId !== null)
+  const focusedRef = useRef<HTMLLIElement>(null)
+  const hasFocusedLetter = props.letters.some(
+    (letter) => letter.id === props.focusedLetterId,
+  )
+
+  // 通知から開いたときは、そのメッセージが見える位置まで動かす
+  useEffect(() => {
+    if (!hasFocusedLetter) return
+    focusedRef.current?.scrollIntoView({ block: "start" })
+  }, [hasFocusedLetter])
   const visible = isOpen ? props.letters : props.letters.slice(0, 1)
   const letterCount = props.letters.length
   return (
@@ -647,6 +668,7 @@ function SupportLetters(props: {
         {visible.map((letter) => (
           <li
             key={letter.id}
+            ref={letter.id === props.focusedLetterId ? focusedRef : undefined}
             className={cn(
               "rounded-lg bg-background p-2.5 text-sm",
               letter.id === props.focusedLetterId && "ring-2 ring-amber-400",
