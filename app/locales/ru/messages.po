@@ -9176,6 +9176,11 @@ msgstr "Новые аккаунты"
 msgid "1 日の生成枚数が増える"
 msgstr "Больше генераций в день"
 
+#: app/components/work/sticker-dialog.tsx
+#: app/routes/($lang)._main.posts.$post._index/components/sticker-dialog.tsx
+msgid "作成者別"
+msgstr "По авторам"
+
 #: app/routes/($lang)._main.help._index/components/help-sections.ts
 msgid "毎日の「今日のお題」や、公式・ユーザー企画のイベントに作品で参加できます。入賞作品には王冠が付きます。"
 msgstr "Участвуйте в ежедневной «теме дня», а также в официальных и пользовательских событиях. Работы-победители получают корону."

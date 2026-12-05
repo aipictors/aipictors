@@ -24,6 +24,7 @@ import {
   StickerButton,
   StickerButtonFragment,
 } from "~/routes/($lang)._main.posts.$post._index/components/sticker-button"
+import { StickerCreatorGroups } from "~/routes/($lang)._main.posts.$post._index/components/sticker-creator-groups"
 import {
   StickerDialogOptions,
   useStickerViewMode,
@@ -89,12 +90,20 @@ export function StickerDialog(props: Props) {
 
   const maxStickersPage = 120
 
+  const orderBy =
+    type === "RELATED"
+      ? "DATE_USED"
+      : type === "CREATOR"
+        ? "CREATOR"
+        : "DATE_CREATED"
+
   const { data: stickers = null, refetch } = useQuery(viewerUserStickersQuery, {
     skip: !props.isOpen || appContext.isNotLoggedIn || viewMode === "BULK",
     variables: {
       limit: maxStickersPage,
       offset: createdSortStickerPage * maxStickersPage,
-      orderBy: type === "RELATED" ? "DATE_USED" : "DATE_CREATED",
+      orderBy,
+      withCreator: orderBy === "CREATOR",
     },
     // 一度開いたら前回の一覧をすぐ出し、裏で新しくする
     fetchPolicy: "cache-and-network",
@@ -278,6 +287,15 @@ export function StickerDialog(props: Props) {
               >
                 {t`最近の使用`}
               </TabsTrigger>
+              <TabsTrigger
+                onClick={() => {
+                  setType("CREATOR")
+                }}
+                className="w-full"
+                value="CREATOR"
+              >
+                {t`作成者別`}
+              </TabsTrigger>
             </TabsList>
           </Tabs>
           <div className="flex items-center space-x-2">
@@ -308,7 +326,7 @@ export function StickerDialog(props: Props) {
             />
             {viewMode === "BULK" ? (
               <StickerBulkGrid
-                orderBy={type === "RELATED" ? "DATE_USED" : "DATE_CREATED"}
+                orderBy={orderBy}
                 maxCount={maxCount}
                 renderSticker={renderSticker}
               />
@@ -323,15 +341,22 @@ export function StickerDialog(props: Props) {
                       style={{ width: stickerSize, height: stickerSize }}
                     />
                   ))}
-                {/* 既定のスタンプもサーバーが日付の位置に並べて返す */}
-                {(stickers?.viewer?.userStickers ?? []).map((sticker) =>
-                  renderSticker(sticker),
+                {/* 既定のスタンプもサーバーが日付の位置（作成者別は作成者のまとまり）に並べて返す */}
+                {orderBy === "CREATOR" ? (
+                  <StickerCreatorGroups
+                    stickers={stickers?.viewer?.userStickers ?? []}
+                    renderSticker={renderSticker}
+                  />
+                ) : (
+                  (stickers?.viewer?.userStickers ?? []).map((sticker) =>
+                    renderSticker(sticker),
+                  )
                 )}
               </>
             )}
           </div>
         </ScrollArea>
-        {type === "CREATED" && viewMode === "PAGED" && (
+        {type !== "RELATED" && viewMode === "PAGED" && (
           <div className="mt-1 mb-1">
             <ResponsivePagination
               perPage={maxStickersPage}
@@ -376,11 +401,15 @@ export const prefetchViewerStickers = (client: ApolloClient<object>) =>
     .catch(() => {})
 
 const viewerUserStickersQuery = graphql(
-  `query ViewerUserStickers($offset: Int!, $limit: Int!, $orderBy: StickerOrderBy, $where: UserStickersWhereInput) {
+  `query ViewerUserStickers($offset: Int!, $limit: Int!, $orderBy: StickerOrderBy, $where: UserStickersWhereInput, $withCreator: Boolean = false) {
     viewer {
       id
       userStickers(offset: $offset, limit: $limit, orderBy: $orderBy, where: $where) {
         ...StickerButton
+        user @include(if: $withCreator) {
+          id
+          name
+        }
       }
     }
   }`,

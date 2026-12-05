@@ -20,6 +20,7 @@ import { useFocusTimeout } from "~/hooks/use-focus-timeout"
 import { usePinnedStickers } from "~/hooks/use-pinned-stickers"
 import { AddStickerButton } from "~/routes/($lang)._main.posts.$post._index/components/add-sticker-button"
 import { StickerBulkGrid } from "~/routes/($lang)._main.posts.$post._index/components/sticker-bulk-grid"
+import { StickerCreatorGroups } from "~/routes/($lang)._main.posts.$post._index/components/sticker-creator-groups"
 import {
   StickerButton,
   StickerButtonFragment,
@@ -87,12 +88,20 @@ export function StickerDialog(props: Props): React.ReactNode {
 
   const maxStickersPage = 120
 
+  const orderBy =
+    type === "RELATED"
+      ? "DATE_USED"
+      : type === "CREATOR"
+        ? "CREATOR"
+        : "DATE_CREATED"
+
   const { data: stickers = null, refetch } = useQuery(viewerUserStickersQuery, {
     skip: !props.isOpen || appContext.isNotLoggedIn,
     variables: {
       limit: maxStickersPage,
       offset: createdSortStickerPage * maxStickersPage,
-      orderBy: type === "RELATED" ? "DATE_USED" : "DATE_CREATED",
+      orderBy,
+      withCreator: orderBy === "CREATOR",
     },
     notifyOnNetworkStatusChange: true,
     errorPolicy: "all",
@@ -262,6 +271,24 @@ export function StickerDialog(props: Props): React.ReactNode {
     }
   }
 
+  const renderStickerButton = (sticker: {
+    id: string
+    title: string
+    imageUrl: string | null
+    isUsable?: boolean
+  }) => (
+    <StickerButton
+      key={sticker.id}
+      imageUrl={sticker.imageUrl ?? ""}
+      title={sticker.title}
+      onClick={() => onSelectSticker(sticker)}
+      size={stickerSize}
+      disabled={props.isTargetUserBlocked && !isPinEditing}
+      isPinned={isPinned(sticker.id)}
+      isUnusable={sticker.isUsable === false}
+    />
+  )
+
   const renderStickerSection = (
     title: string,
     sectionStickers: typeof allStickers,
@@ -325,6 +352,15 @@ export function StickerDialog(props: Props): React.ReactNode {
               >
                 {t`すべて`}
               </TabsTrigger>
+              <TabsTrigger
+                onClick={() => {
+                  setType("CREATOR")
+                }}
+                className="w-full"
+                value="CREATOR"
+              >
+                {t`作成者別`}
+              </TabsTrigger>
             </TabsList>
           </Tabs>
           <div className="flex items-center space-x-2">
@@ -364,38 +400,21 @@ export function StickerDialog(props: Props): React.ReactNode {
               </div>
             ) : viewMode === "BULK" ? (
               <StickerBulkGrid
-                orderBy="DATE_CREATED"
+                orderBy={orderBy}
                 maxCount={maxCount}
-                renderSticker={(sticker) => (
-                  <StickerButton
-                    key={sticker.id}
-                    imageUrl={sticker.imageUrl ?? ""}
-                    title={sticker.title}
-                    onClick={() => onSelectSticker(sticker)}
-                    size={stickerSize}
-                    disabled={props.isTargetUserBlocked && !isPinEditing}
-                    isPinned={isPinned(sticker.id)}
-                    isUnusable={sticker.isUsable === false}
-                  />
-                )}
+                renderSticker={renderStickerButton}
+              />
+            ) : orderBy === "CREATOR" ? (
+              <StickerCreatorGroups
+                stickers={allStickers}
+                renderSticker={renderStickerButton}
               />
             ) : (
-              allStickers.map((sticker) => (
-                <StickerButton
-                  key={sticker.id}
-                  imageUrl={sticker.imageUrl ?? ""}
-                  title={sticker.title}
-                  onClick={() => onSelectSticker(sticker)}
-                  size={stickerSize}
-                  disabled={props.isTargetUserBlocked && !isPinEditing}
-                  isPinned={isPinned(sticker.id)}
-                  isUnusable={sticker.isUsable === false}
-                />
-              ))
+              allStickers.map((sticker) => renderStickerButton(sticker))
             )}
           </div>
         </ScrollArea>
-        {type === "CREATED" && viewMode === "PAGED" && (
+        {type !== "RELATED" && viewMode === "PAGED" && (
           <div className="mt-1 mb-1">
             <ResponsivePagination
               perPage={maxStickersPage}
@@ -430,11 +449,15 @@ const viewerUserStickersCountQuery = graphql(
 )
 
 const viewerUserStickersQuery = graphql(
-  `query ViewerUserStickers($offset: Int!, $limit: Int!, $orderBy: StickerOrderBy, $where: UserStickersWhereInput) {
+  `query ViewerUserStickers($offset: Int!, $limit: Int!, $orderBy: StickerOrderBy, $where: UserStickersWhereInput, $withCreator: Boolean = false) {
     viewer {
       id
       userStickers(offset: $offset, limit: $limit, orderBy: $orderBy, where: $where) {
         ...StickerButton
+        user @include(if: $withCreator) {
+          id
+          name
+        }
       }
     }
   }`,

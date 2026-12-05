@@ -9177,6 +9177,11 @@ msgstr "บัญชีใหม่ล่าสุด"
 msgid "1 日の生成枚数が増える"
 msgstr "จำนวนรูปที่สร้างได้ต่อวันเพิ่มขึ้น"
 
+#: app/components/work/sticker-dialog.tsx
+#: app/routes/($lang)._main.posts.$post._index/components/sticker-dialog.tsx
+msgid "作成者別"
+msgstr "ตามผู้สร้าง"
+
 #: app/routes/($lang)._main.help._index/components/help-sections.ts
 msgid "毎日の「今日のお題」や、公式・ユーザー企画のイベントに作品で参加できます。入賞作品には王冠が付きます。"
 msgstr "ส่งผลงานเข้าร่วม 'หัวข้อประจำวัน' หรืออีเวนต์ที่เป็นทางการและจากคอมมูนิตี้ได้ ผลงานที่ชนะจะได้รับมงกุฎ"

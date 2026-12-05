@@ -5900,6 +5900,8 @@ type StickerNode implements Node {
 
 """ステッカーの並び順"""
 enum StickerOrderBy {
+  """作成者別（作成者ごとにまとめ、まとまりは保存日が新しい順、中は保存日の新しい順）"""
+  CREATOR
   DATE_CREATED
   DATE_DOWNLOADED
   DATE_USED

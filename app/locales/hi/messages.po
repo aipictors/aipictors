@@ -9176,6 +9176,11 @@ msgstr "सबसे नया अकाउंट"
 msgid "1 日の生成枚数が増える"
 msgstr "रोज़ ज़्यादा जनरेशन"
 
+#: app/components/work/sticker-dialog.tsx
+#: app/routes/($lang)._main.posts.$post._index/components/sticker-dialog.tsx
+msgid "作成者別"
+msgstr "क्रिएटर के अनुसार"
+
 #: app/routes/($lang)._main.help._index/components/help-sections.ts
 msgid "毎日の「今日のお題」や、公式・ユーザー企画のイベントに作品で参加できます。入賞作品には王冠が付きます。"
 msgstr "हर दिन की \"आज की थीम\" या आधिकारिक और यूज़र इवेंट में अपनी कृति के साथ हिस्सा लें। जीतने वाली कृतियों को मुकुट मिलता है।"

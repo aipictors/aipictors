@@ -2,6 +2,7 @@ import { useQuery } from "@apollo/client/index"
 import { graphql } from "gql.tada"
 import { type ReactNode, useEffect, useRef, useState } from "react"
 import { StickerButtonFragment } from "~/routes/($lang)._main.posts.$post._index/components/sticker-button"
+import { StickerCreatorGroups } from "~/routes/($lang)._main.posts.$post._index/components/sticker-creator-groups"
 
 const PER_PAGE = 120
 
@@ -13,7 +14,7 @@ type StickerItem = {
 }
 
 type Props = {
-  orderBy: "DATE_USED" | "DATE_CREATED"
+  orderBy: "DATE_USED" | "DATE_CREATED" | "CREATOR"
   maxCount: number
   renderSticker: (sticker: StickerItem) => ReactNode
 }
@@ -70,13 +71,28 @@ function StickerBulkPage(props: {
   orderBy: Props["orderBy"]
   renderSticker: Props["renderSticker"]
 }) {
+  const isCreatorOrder = props.orderBy === "CREATOR"
+
   const { data } = useQuery(viewerUserStickersBulkQuery, {
     variables: {
       limit: PER_PAGE,
       offset: props.offset,
       orderBy: props.orderBy,
+      withCreator: isCreatorOrder,
     },
     fetchPolicy: "cache-first",
+  })
+
+  // 作成者別: 前のページの最後と同じ作成者なら見出しを繰り返さない（前のページは読み込み済み）
+  const { data: previousPage } = useQuery(viewerUserStickersBulkQuery, {
+    skip: !isCreatorOrder || props.offset === 0,
+    variables: {
+      limit: PER_PAGE,
+      offset: props.offset - PER_PAGE,
+      orderBy: props.orderBy,
+      withCreator: true,
+    },
+    fetchPolicy: "cache-only",
   })
 
   const stickers = data?.viewer?.userStickers
@@ -88,15 +104,31 @@ function StickerBulkPage(props: {
     )
   }
 
+  if (isCreatorOrder) {
+    return (
+      <StickerCreatorGroups
+        stickers={stickers}
+        previousCreatorId={
+          previousPage?.viewer?.userStickers.at(-1)?.user?.id ?? null
+        }
+        renderSticker={props.renderSticker}
+      />
+    )
+  }
+
   return <>{stickers.map((sticker) => props.renderSticker(sticker))}</>
 }
 
 const viewerUserStickersBulkQuery = graphql(
-  `query ViewerUserStickersBulk($offset: Int!, $limit: Int!, $orderBy: StickerOrderBy) {
+  `query ViewerUserStickersBulk($offset: Int!, $limit: Int!, $orderBy: StickerOrderBy, $withCreator: Boolean = false) {
     viewer {
       id
       userStickers(offset: $offset, limit: $limit, orderBy: $orderBy) {
         ...StickerButton
+        user @include(if: $withCreator) {
+          id
+          name
+        }
       }
     }
   }`,
