@@ -1423,8 +1423,8 @@ msgid "このシーンを開く"
 msgstr "เปิดฉากนี้"
 
 #: app/routes/($lang).video-generation._index/components/video-task-card.tsx
-msgid "{cost}コイン"
-msgstr "{cost} เหรียญ"
+#~ msgid "{cost}コイン"
+#~ msgstr "{cost} เหรียญ"
 
 #: app/config.ts
 msgctxt "meta"
@@ -2998,6 +2998,7 @@ msgstr "วันหมดอายุของพาส"
 #: app/routes/($lang).settings.profile/components/avatar-frame-studio.tsx
 #: app/routes/($lang).settings.profile/components/frame-rarity-filter.tsx
 #: app/routes/($lang).settings.sticker/components/my-stickers-list.tsx
+#: app/routes/($lang).video-generation._index/components/video-generation-page.tsx
 #: app/utils/user-avatar-frame.ts
 msgid "すべて"
 msgstr "ทั้งหมด"
@@ -4135,6 +4136,10 @@ msgstr "สนับสนุน"
 msgctxt "prompt-keyword"
 msgid "夜空"
 msgstr "ท้องฟ้ายามค่ำคืน"
+
+#: app/routes/($lang).video-generation._index/components/video-task-detail-dialog.tsx
+msgid "動きの指示"
+msgstr "คำสั่งการเคลื่อนไหว"
 
 #: app/routes/($lang).requests.showcase/route.tsx
 msgid "有料リクエストのプランで作られ、依頼者が公開を許可した作品です（透かし入り）。"
@@ -6616,6 +6621,7 @@ msgstr "ไม่สามารถอัปโหลดโมเดลที่
 #: app/routes/($lang).posts.gallery.$workId/route.tsx
 #: app/routes/($lang).r._index/components/sensitive-works-filter-bar.tsx
 #: app/routes/($lang).video-generation._index/components/video-generation-page.tsx
+#: app/routes/($lang).video-generation._index/components/video-task-detail-dialog.tsx
 msgid "プロンプト"
 msgstr "พรอมต์"
 
@@ -7124,6 +7130,7 @@ msgid "生成したいイラストを言葉で入力してください。文章�
 msgstr "กรุณาระบุภาพประกอบที่ต้องการสร้างเป็นข้อความ AI จะสร้างพรอมต์จากข้อความให้โดยอัตโนมัติ"
 
 #: app/routes/($lang).video-generation._index/components/video-task-card.tsx
+#: app/routes/($lang).video-generation._index/components/video-task-detail-dialog.tsx
 msgid "キャンセルしました"
 msgstr "ยกเลิกแล้ว"
 
@@ -7220,6 +7227,10 @@ msgstr "อันดับคะแนน AI รายสัปดาห์"
 #: app/routes/($lang)._main.help.withdrawal/route.tsx
 msgid "退会時のログインID、表示名、メールアドレス、URL、登録日時"
 msgstr "ID เข้าสู่ระบบ ชื่อที่แสดง อีเมล URL และวันที่สมัครตอนที่ลบบัญชี"
+
+#: app/routes/($lang).video-generation._index/components/video-generation-page.tsx
+msgid "同じ内容を入れました。必要なら変えて作れます"
+msgstr "ใส่เนื้อหาเดียวกันแล้ว คุณสามารถแก้ไขได้หากต้องการ"
 
 #: app/routes/($lang).generation._index/components/photo-composite/photo-composite-dialog.tsx
 msgid "写真の読み込みに失敗しました。もう一度お試しください。"
@@ -9511,6 +9522,7 @@ msgstr "บีบอัดบรรทัดว่าง"
 #: app/routes/($lang).settings.advertisements/_components/settings-advertisements-delete-confirm-dialog.tsx
 #: app/routes/($lang).settings.sticker/components/my-sticker-dialog.tsx
 #: app/routes/($lang).video-generation._index/components/video-task-card.tsx
+#: app/routes/($lang).video-generation._index/components/video-task-detail-dialog.tsx
 msgid "削除"
 msgstr "ลบ"
 
@@ -10003,6 +10015,7 @@ msgid "最大いいね数"
 msgstr "ยอดถูกใจสูงสุด"
 
 #: app/routes/($lang).settings.points/components/coin-history-tab.tsx
+#: app/routes/($lang).video-generation._index/components/video-generation-page.tsx
 msgid "履歴の絞り込み"
 msgstr "กรองประวัติ"
 
@@ -10863,6 +10876,10 @@ msgstr "การตั้งค่าขั้นสูง"
 msgid "いつも"
 msgstr "เสมอ"
 
+#: app/routes/($lang).video-generation._index/components/video-generation-page.tsx
+msgid "元の画像を読み込めませんでした"
+msgstr "ไม่สามารถโหลดรูปภาพต้นฉบับได้"
+
 #: app/routes/($lang).settings.profile/components/setting-profile-form.tsx
 msgctxt "Basics"
 msgid "基本情報"
@@ -11355,6 +11372,7 @@ msgstr "ใช้สำหรับเรียนรู้ตัวละคร
 #: app/components/achievements/achievement-share-dialog.tsx
 #: app/routes/($lang)._main.models.u.$id/components/user-model-detail.tsx
 #: app/routes/($lang).generation._index/components/generation-recipe-button.tsx
+#: app/routes/($lang).video-generation._index/components/video-generation-page.tsx
 msgid "コピーできませんでした"
 msgstr "คัดลอกไม่สำเร็จ"
 
@@ -11875,6 +11893,7 @@ msgstr "รางวัลครีเอเตอร์ (ถอนเงิน)
 #: app/routes/($lang).generation_.studio/utils/studio-expression.ts
 #: app/routes/($lang).generation._index/components/config-view/generation-config-output.tsx
 #: app/routes/($lang).video-generation._index/components/video-settings.tsx
+#: app/routes/($lang).video-generation._index/components/video-task-detail-dialog.tsx
 msgid "標準"
 msgstr "มาตรฐาน"
 
@@ -12129,6 +12148,7 @@ msgstr "ใช้ได้เลย (ห้ามนำไปดัดแปล�
 #: app/routes/($lang).generation._index/components/task-view/generation-task-action-dropdown-menu.tsx
 #: app/routes/($lang).video-generation._index/components/video-settings.tsx
 #: app/routes/($lang).video-generation._index/components/video-task-card.tsx
+#: app/routes/($lang).video-generation._index/components/video-task-detail-dialog.tsx
 msgid "高画質"
 msgstr "คุณภาพสูง"
 
@@ -14354,7 +14374,10 @@ msgstr "รายการ"
 
 #: app/routes/($lang).generation._index/components/scene-3d/scene-3d-background-panel.tsx
 #: app/routes/($lang).generation._index/components/scene-3d/scene-3d-character-panel.tsx
+#: app/routes/($lang).video-generation._index/components/video-generation-page.tsx
 #: app/routes/($lang).video-generation._index/components/video-mode-tabs.tsx
+#: app/routes/($lang).video-generation._index/components/video-task-card.tsx
+#: app/routes/($lang).video-generation._index/components/video-task-detail-dialog.tsx
 msgid "画像から"
 msgstr "จากรูปภาพ"
 
@@ -14415,6 +14438,7 @@ msgstr "ข้อมูลที่อยู่ IP"
 #: app/routes/($lang).generation._index/components/generation-info-only-card.tsx
 #: app/routes/($lang).generation._index/components/task-view/generation-info-file-buttons.tsx
 #: app/routes/($lang).video-generation._index/components/video-task-card.tsx
+#: app/routes/($lang).video-generation._index/components/video-task-detail-dialog.tsx
 msgid "（プロンプトなし）"
 msgstr "(ไม่มีพรอมต์)"
 
@@ -14888,6 +14912,7 @@ msgstr "ด้วยเหรียญ"
 #: app/routes/($lang).my._index/components/my-collection-card.tsx
 #: app/routes/($lang).my._index/components/my-work-items.tsx
 #: app/routes/($lang).my.events/route.tsx
+#: app/routes/($lang).video-generation._index/components/video-task-card.tsx
 msgid "その他の操作"
 msgstr "การดำเนินการเพิ่มเติม"
 
@@ -15731,6 +15756,10 @@ msgstr "เลือกเลเยอร์เพื่อใช้เอฟเ
 msgid "集計の読み込みに失敗しました"
 msgstr "โหลดข้อมูลสรุปไม่สำเร็จ"
 
+#: app/routes/($lang).video-generation._index/components/video-task-detail-dialog.tsx
+msgid "次の動画"
+msgstr "วิดีโอถัดไป"
+
 #: app/lib/prompt-keyword-labels.ts
 msgctxt "prompt-keyword"
 msgid "妖精"
@@ -16253,6 +16282,7 @@ msgid "送信できませんでした"
 msgstr "ส่งไม่สำเร็จ"
 
 #: app/components/pictor-run/pictor-run-overlay.tsx
+#: app/routes/($lang).video-generation._index/components/video-task-card.tsx
 msgid "もう一度"
 msgstr "เล่นอีกครั้ง"
 
@@ -16383,6 +16413,7 @@ msgstr "Press Kit"
 #: app/routes/($lang).generation._index/components/generation-task-download-button.tsx
 #: app/routes/($lang).generation._index/components/generation-view/generation-canvas-actions.tsx
 #: app/routes/($lang).video-generation._index/components/video-task-card.tsx
+#: app/routes/($lang).video-generation._index/components/video-task-detail-dialog.tsx
 msgid "ダウンロード"
 msgstr "ดาวน์โหลด"
 
@@ -18191,6 +18222,7 @@ msgstr "สร้างจากองค์ประกอบภาพ (3D ส�
 #: app/routes/($lang).generation._index/components/copy-button.tsx
 #: app/routes/($lang).generation._index/components/generation-recipe-button.tsx
 #: app/routes/($lang).generation._index/components/generation-task-sheet-view-content.tsx
+#: app/routes/($lang).video-generation._index/components/video-task-detail-dialog.tsx
 msgid "コピー"
 msgstr "คัดลอก"
 
@@ -18491,6 +18523,10 @@ msgstr "เข้าร่วมได้ง่ายๆ แค่โพสต�
 #: app/routes/($lang)._main.new.image/components/post-form-item-view.tsx
 msgid "公開モード"
 msgstr "โหมดการเข้าถึง"
+
+#: app/routes/($lang).video-generation._index/components/video-task-detail-dialog.tsx
+msgid "同じ画像・内容でもう一度作る"
+msgstr "สร้างอีกครั้งด้วยรูปภาพและเนื้อหาเดิม"
 
 #: app/routes/($lang).requests.$request/route.tsx
 msgid "承諾しました。納期までに納品してください"
@@ -20472,6 +20508,10 @@ msgstr "ชื่อโฮสต์"
 msgid "次の画像"
 msgstr "รูปภาพถัดไป"
 
+#: app/routes/($lang).video-generation._index/components/video-task-card.tsx
+msgid "大きく見る"
+msgstr "ดูขนาดใหญ่"
+
 #: app/routes/($lang)._main.promotion._index/components/promotion-guide-page.tsx
 msgid "宣伝枠以外（作品の説明やコメントなど）での宣伝は規約違反です"
 msgstr "การโปรโมตนอกพื้นที่โปรโมต (เช่น ในคำอธิบายผลงาน หรือความคิดเห็น) ถือว่าผิดข้อกำหนด"
@@ -22276,6 +22316,10 @@ msgstr "โปรโมตผลงานของคุณที่นี่"
 #: app/routes/($lang)._main.posts.$post._index/components/work-related-list.tsx
 msgid "{0} の作品"
 msgstr "ผลงานเพิ่มเติมจาก {0}"
+
+#: app/routes/($lang).video-generation._index/components/video-task-detail-dialog.tsx
+msgid "指示と設定だけ使う（画像は選び直す）"
+msgstr "ใช้เฉพาะคำสั่งและการตั้งค่า (เลือกรูปภาพใหม่)"
 
 #: app/routes/($lang)._main.models.u.$id/components/user-model-detail.tsx
 #~ msgid "{licenseLabel}: 不可"
@@ -24120,6 +24164,10 @@ msgstr "ยอดคงเหลือและการซื้อเหรี
 #: app/routes/($lang)._main.models.upload/route.tsx
 msgid "自分が権利を持っている（再配布が許可されている）モデルのみアップロードできます"
 msgstr "อัปโหลดได้เฉพาะโมเดลที่คุณมีสิทธิ์เท่านั้น (อนุญาตให้แจกจ่ายซ้ำได้)"
+
+#: app/routes/($lang).video-generation._index/components/video-task-card.tsx
+msgid "プロンプトをコピー"
+msgstr "คัดลอกพรอมต์"
 
 #: app/components/user-models/user-model-metadata-fields.tsx
 msgid "生成画面でこのモデルを選ぶと、プロンプトに自動で追加されます"
@@ -26538,6 +26586,10 @@ msgstr "จะแสดงหลังจากยืนยันว่าคุ
 msgid "よくある相談"
 msgstr "คำถามที่พบบ่อย"
 
+#: app/routes/($lang).video-generation._index/components/video-task-detail-dialog.tsx
+msgid "生成した動画"
+msgstr "วิดีโอที่สร้าง"
+
 #: app/routes/($lang)._main.terms/route.tsx
 msgid "最後まで読んでくださって、ありがとうございます！いっしょに楽しい場所にしていきましょう。"
 msgstr "ขอบคุณที่อ่านจนจบ! มาร่วมสร้างพื้นที่ที่สนุกสนานไปด้วยกัน"
@@ -26904,6 +26956,7 @@ msgid "原文を表示"
 msgstr "แสดงต้นฉบับ"
 
 #: app/routes/($lang).video-generation._index/components/video-task-card.tsx
+#: app/routes/($lang).video-generation._index/components/video-task-detail-dialog.tsx
 msgid "無料枠"
 msgstr "โควตาฟรี"
 
@@ -26911,12 +26964,14 @@ msgstr "โควตาฟรี"
 msgid "天井まで"
 msgstr "ถึงเพดาน"
 
+#: app/routes/($lang).video-generation._index/components/video-generation-page.tsx
 #: app/routes/($lang).video-generation._index/components/video-mode-tabs.tsx
+#: app/routes/($lang).video-generation._index/components/video-task-card.tsx
+#: app/routes/($lang).video-generation._index/components/video-task-detail-dialog.tsx
 msgid "文章から"
 msgstr "จากข้อความ"
 
 #: app/components/gacha/gacha-performance.tsx
-#: app/routes/($lang).video-generation._index/components/video-task-card.tsx
 msgid "音を出す"
 msgstr "เปิดเสียง"
 
@@ -27178,6 +27233,10 @@ msgstr "แสดงรูปภาพเต็ม"
 #: app/routes/($lang)._main.help._index/components/help-sections.ts
 msgid "AI でお絵かき"
 msgstr "วาดรูปด้วย AI"
+
+#: app/routes/($lang).video-generation._index/components/video-task-detail-dialog.tsx
+msgid "前の動画"
+msgstr "วิดีโอก่อนหน้า"
 
 #: app/config.ts
 msgctxt "meta"
@@ -28093,8 +28152,8 @@ msgid "タイトルを入力してください"
 msgstr "ระบุชื่อเรื่อง"
 
 #: app/routes/($lang).video-generation._index/components/video-task-card.tsx
-msgid "{durationSec}秒"
-msgstr "{durationSec} วินาที"
+#~ msgid "{durationSec}秒"
+#~ msgstr "{durationSec} วินาที"
 
 #: app/routes/($lang)._main.plus._index/utils/to-pass-features.ts
 #~ msgid "画像から生成（img2img・部分修正）"
@@ -28515,7 +28574,6 @@ msgstr "หมู่บ้านหิมะ"
 #: app/components/model-library/model-library-upload-panel.tsx
 #: app/components/pictor-run/pictor-run-overlay.tsx
 #: app/routes/($lang)._main.models.upload/components/user-model-upload-form.tsx
-#: app/routes/($lang).video-generation._index/components/video-task-card.tsx
 msgid "一時停止"
 msgstr "หยุดชั่วคราว"
 
@@ -28527,6 +28585,12 @@ msgstr "เปิดต่อจากครั้งที่แล้ว (ห�
 #: app/routes/($lang)._main.help._index/components/help-sections.ts
 msgid "応援が報酬としてたまっていく♪"
 msgstr "การสนับสนุนจะสะสมเป็นรางวัล♪"
+
+#. placeholder {0}: task.durationSec
+#: app/routes/($lang).video-generation._index/components/video-task-card.tsx
+#: app/routes/($lang).video-generation._index/components/video-task-detail-dialog.tsx
+msgid "{0}秒"
+msgstr "{0} วินาที"
 
 #: app/routes/($lang).settings.points/components/purchase-premium-coins-dialog.tsx
 msgid "受け取る枚数"
@@ -30961,7 +31025,6 @@ msgid "この設定を使う"
 msgstr "ใช้การตั้งค่านี้"
 
 #: app/components/book-reader/book-reader.tsx
-#: app/routes/($lang).video-generation._index/components/video-task-card.tsx
 msgid "全画面"
 msgstr "เต็มหน้าจอ"
 
@@ -31451,6 +31514,7 @@ msgstr "สร้างงาน Gemini แล้ว ผลลัพธ์จะ
 
 #: app/routes/($lang).video-generation._index/components/video-generation-page.tsx
 #: app/routes/($lang).video-generation._index/components/video-task-card.tsx
+#: app/routes/($lang).video-generation._index/components/video-task-detail-dialog.tsx
 msgid "生成に失敗しました。コインは返却されます。"
 msgstr "สร้างไม่สำเร็จ เหรียญจะถูกคืนให้"
 
@@ -36794,6 +36858,10 @@ msgstr "กำลังสร้าง {0} รายการ"
 msgid "推しの応援を、円で受け取れます"
 msgstr "รับการสนับสนุนเป็นเงินสด"
 
+#: app/routes/($lang).video-generation._index/components/video-task-detail-dialog.tsx
+msgid "生成中です。完成したらここで再生できます"
+msgstr "กำลังสร้าง สามารถเล่นวิดีโอได้ที่นี่เมื่อเสร็จสิ้น"
+
 #. placeholder {0}: videoUploadLimits.maxDurationSeconds
 #. placeholder {1}: videoUploadLimits.dailyTotalDurationSeconds
 #: app/routes/($lang)._main.new.image/components/post-image-form-input.tsx
@@ -39646,8 +39714,8 @@ msgid "口座や本人確認の情報は、世界中のネットショップで�
 msgstr "ข้อมูลบัญชีและยืนยันตัวตนของคุณจะถูกจัดการโดย Stripe ซึ่งเป็นบริการชำระเงินที่ร้านค้าออนไลน์ทั่วโลกใช้ Aipictors จะไม่บันทึกหมายเลขบัญชีของคุณ"
 
 #: app/routes/($lang).video-generation._index/components/video-task-card.tsx
-msgid "再生"
-msgstr "เล่น"
+#~ msgid "再生"
+#~ msgstr "เล่น"
 
 #: app/components/verification-dialog.tsx
 msgid "毎日無料10枚生成が解放されました。"
@@ -39895,6 +39963,10 @@ msgstr "ข้อมูลตามกฎหมายธุรกรรมเช
 #: app/routes/($lang).generation._index/components/generation-config-restoration.tsx
 msgid "構成のURLを読み込めませんでした"
 msgstr "ไม่สามารถโหลด URL ของการตั้งค่าได้"
+
+#: app/routes/($lang).video-generation._index/components/video-generation-page.tsx
+msgid "プロンプトをコピーしました"
+msgstr "คัดลอกพรอมต์แล้ว"
 
 #: app/routes/($lang).my.comments/components/my-comment-history.tsx
 msgid "まだコメントしたことはありません"
@@ -40464,6 +40536,7 @@ msgid "並べ替え"
 msgstr "เรียงลำดับ"
 
 #: app/routes/($lang).generation._index/components/generation-cutout-compare.tsx
+#: app/routes/($lang).video-generation._index/components/video-task-detail-dialog.tsx
 msgid "元の画像"
 msgstr "รูปภาพต้นฉบับ"
 
@@ -41330,8 +41403,8 @@ msgid "サブスク"
 msgstr "แพ็กเกจ"
 
 #: app/routes/($lang).video-generation._index/components/video-task-card.tsx
-msgid "ミュートにする"
-msgstr "ปิดเสียง"
+#~ msgid "ミュートにする"
+#~ msgstr "ปิดเสียง"
 
 #: app/utils/leave-survey.ts
 msgid "どんなところが合わなかったか、具体的に教えてください"
@@ -41828,6 +41901,7 @@ msgstr "ลบแท็ก"
 #: app/routes/($lang)._main.plus._index/components/plus-coin-guide.tsx
 #: app/routes/($lang)._main.users.$user.supports/route.tsx
 #: app/routes/($lang).generation_.studio/components/studio-bottom-bar.tsx
+#: app/routes/($lang).video-generation._index/components/video-task-detail-dialog.tsx
 msgid "{0}コイン"
 msgstr "{0} เหรียญ"
 
@@ -42405,6 +42479,11 @@ msgstr "โควตาฟรีได้รับการคืนให้แ
 msgctxt "gacha-prize"
 msgid "ハートの点線"
 msgstr "เส้นประรูปหัวใจ"
+
+#: app/routes/($lang).video-generation._index/components/video-task-card.tsx
+#: app/routes/($lang).video-generation._index/components/video-task-detail-dialog.tsx
+msgid "この内容でもう一度作る"
+msgstr "สร้างอีกครั้งด้วยเนื้อหานี้"
 
 #: app/routes/($lang)._main.fan-works-policy/route.tsx
 msgid "二次創作の投稿や、推し・クリエイター報酬との関係について、運営の立場をまとめています。"
@@ -45008,6 +45087,7 @@ msgid "差別的発言やヘイトスピーチ"
 msgstr "คำพูดเหยียดหยามหรือสร้างความเกลียดชัง"
 
 #: app/routes/($lang).video-generation._index/components/video-task-card.tsx
+#: app/routes/($lang).video-generation._index/components/video-task-detail-dialog.tsx
 msgid "作品として投稿"
 msgstr "โพสต์เป็นผลงาน"
 
@@ -45643,6 +45723,10 @@ msgstr "เสื้อลายเลมอน"
 #: app/routes/($lang).generation._index/components/scene-3d/scene-3d-light-panel.tsx
 msgid "光源"
 msgstr "แหล่งกำเนิดแสง"
+
+#: app/routes/($lang).video-generation._index/components/video-generation-page.tsx
+msgid "指示と設定を入れました。画像を選んでください"
+msgstr "ใส่คำสั่งและการตั้งค่าแล้ว โปรดเลือกรูปภาพ"
 
 #: app/components/achievements/achievement-share-dialog.tsx
 msgid "達成した実績をシェア"

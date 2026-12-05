@@ -1,7 +1,9 @@
 import { describe, expect, test } from "bun:test"
 import {
   activeSuspendedUntil,
+  filterVideoTasks,
   findVideoCost,
+  formatVideoTaskTime,
   hasActiveVideoTask,
   isAipictorsImageUrl,
   isSafeVideoUrl,
@@ -13,6 +15,7 @@ import {
   toVideoFromImagePath,
   toVideoPostPath,
   toVideoProgressPercent,
+  toVideoReuse,
 } from "~/routes/($lang).video-generation._index/utils/video-generation-utils"
 
 const costs = [
@@ -146,5 +149,58 @@ describe("video-generation-utils", () => {
     expect(isSafeVideoUrl("http://a.test/v.mp4")).toBe(false)
     expect(isSafeVideoUrl("javascript:alert(1)")).toBe(false)
     expect(isSafeVideoUrl(null)).toBe(false)
+  })
+
+  test("filterVideoTasks: 画像から・文章からで絞る", () => {
+    const tasks = [
+      { nanoid: "a", mode: "I2V" as const },
+      { nanoid: "b", mode: "T2V" as const },
+    ]
+    expect(filterVideoTasks(tasks, "ALL").map((x) => x.nanoid)).toEqual([
+      "a",
+      "b",
+    ])
+    expect(filterVideoTasks(tasks, "T2V").map((x) => x.nanoid)).toEqual(["b"])
+  })
+
+  test("toVideoReuse: 画像からは元画像も入れる。指示だけのときや aipictors 以外の画像は入れない", () => {
+    const base = {
+      mode: "I2V" as const,
+      prompt: "髪が風でゆれる",
+      durationSec: 10,
+      quality: "PRO" as const,
+      aspect: "PORTRAIT_2_3" as const,
+      startImageUrl: "https://generative-files.aipictors.com/a.png",
+    }
+    expect(toVideoReuse(base, { withImage: true })).toEqual({
+      mode: "I2V",
+      prompt: "髪が風でゆれる",
+      durationSec: 10,
+      quality: "PRO",
+      aspect: "PORTRAIT_2_3",
+      imageUrl: "https://generative-files.aipictors.com/a.png",
+    })
+    expect(toVideoReuse(base, { withImage: false }).imageUrl).toBeNull()
+    expect(
+      toVideoReuse(
+        { ...base, startImageUrl: "https://example.com/a.png" },
+        { withImage: true },
+      ).imageUrl,
+    ).toBeNull()
+    expect(
+      toVideoReuse(
+        { ...base, mode: "T2V", startImageUrl: null },
+        { withImage: true },
+      ),
+    ).toMatchObject({ mode: "T2V", imageUrl: null, aspect: "PORTRAIT_2_3" })
+  })
+
+  test("formatVideoTaskTime: 今日は時刻だけ、別の日は日付も出す", () => {
+    const now = new Date(2026, 11, 6, 12, 0).getTime()
+    const today = new Date(2026, 11, 6, 9, 5).getTime() / 1000
+    const lastWeek = new Date(2026, 10, 30, 9, 5).getTime() / 1000
+    expect(formatVideoTaskTime(today, now, "ja")).toBe("09:05")
+    expect(formatVideoTaskTime(lastWeek, now, "ja")).toContain("11/30")
+    expect(formatVideoTaskTime(0, now, "ja")).toBe("")
   })
 })

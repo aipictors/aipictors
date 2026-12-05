@@ -17,6 +17,7 @@ export const VideoGenerationTaskFields = graphql(
     costCoins
     resultUrl
     thumbUrl
+    startImageUrl
     error
     createdAt
   }`,

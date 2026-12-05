@@ -8802,6 +8802,9 @@ type VideoGenerationTask {
   """完了したときの mp4"""
   resultUrl: String
 
+  """画像から作ったときの元画像（同じ画像からもう一度作るのに使う）"""
+  startImageUrl: String
+
   """状態"""
   status: VideoGenerationStatus!
 

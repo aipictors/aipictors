@@ -1423,8 +1423,8 @@ msgid "このシーンを開く"
 msgstr "Открыть эту сцену"
 
 #: app/routes/($lang).video-generation._index/components/video-task-card.tsx
-msgid "{cost}コイン"
-msgstr "{cost} монет"
+#~ msgid "{cost}コイン"
+#~ msgstr "{cost} монет"
 
 #: app/config.ts
 msgctxt "meta"
@@ -2998,6 +2998,7 @@ msgstr "Пропуск действует до"
 #: app/routes/($lang).settings.profile/components/avatar-frame-studio.tsx
 #: app/routes/($lang).settings.profile/components/frame-rarity-filter.tsx
 #: app/routes/($lang).settings.sticker/components/my-stickers-list.tsx
+#: app/routes/($lang).video-generation._index/components/video-generation-page.tsx
 #: app/utils/user-avatar-frame.ts
 msgid "すべて"
 msgstr "Все"
@@ -4135,6 +4136,10 @@ msgstr "Поддержать"
 msgctxt "prompt-keyword"
 msgid "夜空"
 msgstr "Ночное небо"
+
+#: app/routes/($lang).video-generation._index/components/video-task-detail-dialog.tsx
+msgid "動きの指示"
+msgstr "Инструкции по движению"
 
 #: app/routes/($lang).requests.showcase/route.tsx
 msgid "有料リクエストのプランで作られ、依頼者が公開を許可した作品です（透かし入り）。"
@@ -6615,6 +6620,7 @@ msgstr "Нельзя загружать модели, воссоздающие �
 #: app/routes/($lang).posts.gallery.$workId/route.tsx
 #: app/routes/($lang).r._index/components/sensitive-works-filter-bar.tsx
 #: app/routes/($lang).video-generation._index/components/video-generation-page.tsx
+#: app/routes/($lang).video-generation._index/components/video-task-detail-dialog.tsx
 msgid "プロンプト"
 msgstr "Промпт"
 
@@ -7123,6 +7129,7 @@ msgid "生成したいイラストを言葉で入力してください。文章�
 msgstr "Опишите иллюстрацию, которую хотите сгенерировать. ИИ автоматически сгенерирует промпт из текста."
 
 #: app/routes/($lang).video-generation._index/components/video-task-card.tsx
+#: app/routes/($lang).video-generation._index/components/video-task-detail-dialog.tsx
 msgid "キャンセルしました"
 msgstr "Отменено"
 
@@ -7219,6 +7226,10 @@ msgstr "Еженедельный рейтинг оценки ИИ"
 #: app/routes/($lang)._main.help.withdrawal/route.tsx
 msgid "退会時のログインID、表示名、メールアドレス、URL、登録日時"
 msgstr "Ваш логин, отображаемое имя, адрес электронной почты, URL и дата регистрации на момент удаления аккаунта"
+
+#: app/routes/($lang).video-generation._index/components/video-generation-page.tsx
+msgid "同じ内容を入れました。必要なら変えて作れます"
+msgstr "Содержимое добавлено. Вы можете изменить его при необходимости."
 
 #: app/routes/($lang).generation._index/components/photo-composite/photo-composite-dialog.tsx
 msgid "写真の読み込みに失敗しました。もう一度お試しください。"
@@ -9510,6 +9521,7 @@ msgstr "Сжимать пустые строки"
 #: app/routes/($lang).settings.advertisements/_components/settings-advertisements-delete-confirm-dialog.tsx
 #: app/routes/($lang).settings.sticker/components/my-sticker-dialog.tsx
 #: app/routes/($lang).video-generation._index/components/video-task-card.tsx
+#: app/routes/($lang).video-generation._index/components/video-task-detail-dialog.tsx
 msgid "削除"
 msgstr "Удалить"
 
@@ -10002,6 +10014,7 @@ msgid "最大いいね数"
 msgstr "Максимум лайков"
 
 #: app/routes/($lang).settings.points/components/coin-history-tab.tsx
+#: app/routes/($lang).video-generation._index/components/video-generation-page.tsx
 msgid "履歴の絞り込み"
 msgstr "Фильтр истории"
 
@@ -10862,6 +10875,10 @@ msgstr "Расширенные настройки"
 msgid "いつも"
 msgstr "Всегда"
 
+#: app/routes/($lang).video-generation._index/components/video-generation-page.tsx
+msgid "元の画像を読み込めませんでした"
+msgstr "Не удалось загрузить исходное изображение"
+
 #: app/routes/($lang).settings.profile/components/setting-profile-form.tsx
 msgctxt "Basics"
 msgid "基本情報"
@@ -11354,6 +11371,7 @@ msgstr "Обучите модель персонажу. Подготовьте �
 #: app/components/achievements/achievement-share-dialog.tsx
 #: app/routes/($lang)._main.models.u.$id/components/user-model-detail.tsx
 #: app/routes/($lang).generation._index/components/generation-recipe-button.tsx
+#: app/routes/($lang).video-generation._index/components/video-generation-page.tsx
 msgid "コピーできませんでした"
 msgstr "Не удалось скопировать"
 
@@ -11874,6 +11892,7 @@ msgstr "Вознаграждение авторов (вывод средств)"
 #: app/routes/($lang).generation_.studio/utils/studio-expression.ts
 #: app/routes/($lang).generation._index/components/config-view/generation-config-output.tsx
 #: app/routes/($lang).video-generation._index/components/video-settings.tsx
+#: app/routes/($lang).video-generation._index/components/video-task-detail-dialog.tsx
 msgid "標準"
 msgstr "Стандарт"
 
@@ -12128,6 +12147,7 @@ msgstr "Пожалуйста, используйте как есть (не пу�
 #: app/routes/($lang).generation._index/components/task-view/generation-task-action-dropdown-menu.tsx
 #: app/routes/($lang).video-generation._index/components/video-settings.tsx
 #: app/routes/($lang).video-generation._index/components/video-task-card.tsx
+#: app/routes/($lang).video-generation._index/components/video-task-detail-dialog.tsx
 msgid "高画質"
 msgstr "Высокое качество"
 
@@ -14353,7 +14373,10 @@ msgstr "шт."
 
 #: app/routes/($lang).generation._index/components/scene-3d/scene-3d-background-panel.tsx
 #: app/routes/($lang).generation._index/components/scene-3d/scene-3d-character-panel.tsx
+#: app/routes/($lang).video-generation._index/components/video-generation-page.tsx
 #: app/routes/($lang).video-generation._index/components/video-mode-tabs.tsx
+#: app/routes/($lang).video-generation._index/components/video-task-card.tsx
+#: app/routes/($lang).video-generation._index/components/video-task-detail-dialog.tsx
 msgid "画像から"
 msgstr "Из изображения"
 
@@ -14414,6 +14437,7 @@ msgstr "Информация об IP-адресе"
 #: app/routes/($lang).generation._index/components/generation-info-only-card.tsx
 #: app/routes/($lang).generation._index/components/task-view/generation-info-file-buttons.tsx
 #: app/routes/($lang).video-generation._index/components/video-task-card.tsx
+#: app/routes/($lang).video-generation._index/components/video-task-detail-dialog.tsx
 msgid "（プロンプトなし）"
 msgstr "(без промпта)"
 
@@ -14887,6 +14911,7 @@ msgstr "За монеты"
 #: app/routes/($lang).my._index/components/my-collection-card.tsx
 #: app/routes/($lang).my._index/components/my-work-items.tsx
 #: app/routes/($lang).my.events/route.tsx
+#: app/routes/($lang).video-generation._index/components/video-task-card.tsx
 msgid "その他の操作"
 msgstr "Другие действия"
 
@@ -15729,6 +15754,10 @@ msgstr "Выберите слой, чтобы использовать эффе�
 msgid "集計の読み込みに失敗しました"
 msgstr "Не удалось загрузить сводку"
 
+#: app/routes/($lang).video-generation._index/components/video-task-detail-dialog.tsx
+msgid "次の動画"
+msgstr "Следующее видео"
+
 #: app/lib/prompt-keyword-labels.ts
 msgctxt "prompt-keyword"
 msgid "妖精"
@@ -16251,6 +16280,7 @@ msgid "送信できませんでした"
 msgstr "Не удалось отправить"
 
 #: app/components/pictor-run/pictor-run-overlay.tsx
+#: app/routes/($lang).video-generation._index/components/video-task-card.tsx
 msgid "もう一度"
 msgstr "Ещё раз"
 
@@ -16381,6 +16411,7 @@ msgstr "Пресс-кит"
 #: app/routes/($lang).generation._index/components/generation-task-download-button.tsx
 #: app/routes/($lang).generation._index/components/generation-view/generation-canvas-actions.tsx
 #: app/routes/($lang).video-generation._index/components/video-task-card.tsx
+#: app/routes/($lang).video-generation._index/components/video-task-detail-dialog.tsx
 msgid "ダウンロード"
 msgstr "Скачать"
 
@@ -18189,6 +18220,7 @@ msgstr "Генерация по композиции (3D-студия)"
 #: app/routes/($lang).generation._index/components/copy-button.tsx
 #: app/routes/($lang).generation._index/components/generation-recipe-button.tsx
 #: app/routes/($lang).generation._index/components/generation-task-sheet-view-content.tsx
+#: app/routes/($lang).video-generation._index/components/video-task-detail-dialog.tsx
 msgid "コピー"
 msgstr "Копировать"
 
@@ -18489,6 +18521,10 @@ msgstr "Присоединяйтесь, просто публикуя с тег�
 #: app/routes/($lang)._main.new.image/components/post-form-item-view.tsx
 msgid "公開モード"
 msgstr "Режим доступа"
+
+#: app/routes/($lang).video-generation._index/components/video-task-detail-dialog.tsx
+msgid "同じ画像・内容でもう一度作る"
+msgstr "Создать снова с теми же изображением и настройками"
 
 #: app/routes/($lang).requests.$request/route.tsx
 msgid "承諾しました。納期までに納品してください"
@@ -20469,6 +20505,10 @@ msgstr "Имя хоста"
 msgid "次の画像"
 msgstr "Следующее изображение"
 
+#: app/routes/($lang).video-generation._index/components/video-task-card.tsx
+msgid "大きく見る"
+msgstr "Увеличить"
+
 #: app/routes/($lang)._main.promotion._index/components/promotion-guide-page.tsx
 msgid "宣伝枠以外（作品の説明やコメントなど）での宣伝は規約違反です"
 msgstr "Реклама вне рекламного места (в описании, комментариях и т.д.) является нарушением правил"
@@ -22273,6 +22313,10 @@ msgstr "Продвигайте свою работу здесь"
 #: app/routes/($lang)._main.posts.$post._index/components/work-related-list.tsx
 msgid "{0} の作品"
 msgstr "Работы от {0}"
+
+#: app/routes/($lang).video-generation._index/components/video-task-detail-dialog.tsx
+msgid "指示と設定だけ使う（画像は選び直す）"
+msgstr "Использовать только инструкции и настройки (выбрать другое изображение)"
 
 #: app/routes/($lang)._main.models.u.$id/components/user-model-detail.tsx
 #~ msgid "{licenseLabel}: 不可"
@@ -24117,6 +24161,10 @@ msgstr "Баланс и покупка монет"
 #: app/routes/($lang)._main.models.upload/route.tsx
 msgid "自分が権利を持っている（再配布が許可されている）モデルのみアップロードできます"
 msgstr "Вы можете загружать только те модели, на которые у вас есть права (с разрешением на распространение)."
+
+#: app/routes/($lang).video-generation._index/components/video-task-card.tsx
+msgid "プロンプトをコピー"
+msgstr "Скопировать промпт"
 
 #: app/components/user-models/user-model-metadata-fields.tsx
 msgid "生成画面でこのモデルを選ぶと、プロンプトに自動で追加されます"
@@ -26535,6 +26583,10 @@ msgstr "Отображается после подтверждения, что �
 msgid "よくある相談"
 msgstr "Частые вопросы"
 
+#: app/routes/($lang).video-generation._index/components/video-task-detail-dialog.tsx
+msgid "生成した動画"
+msgstr "Сгенерированное видео"
+
 #: app/routes/($lang)._main.terms/route.tsx
 msgid "最後まで読んでくださって、ありがとうございます！いっしょに楽しい場所にしていきましょう。"
 msgstr "Спасибо, что дочитали до конца! Давайте вместе сделаем это место еще лучше."
@@ -26901,6 +26953,7 @@ msgid "原文を表示"
 msgstr "Показать оригинал"
 
 #: app/routes/($lang).video-generation._index/components/video-task-card.tsx
+#: app/routes/($lang).video-generation._index/components/video-task-detail-dialog.tsx
 msgid "無料枠"
 msgstr "Бесплатный лимит"
 
@@ -26908,12 +26961,14 @@ msgstr "Бесплатный лимит"
 msgid "天井まで"
 msgstr "До потолка"
 
+#: app/routes/($lang).video-generation._index/components/video-generation-page.tsx
 #: app/routes/($lang).video-generation._index/components/video-mode-tabs.tsx
+#: app/routes/($lang).video-generation._index/components/video-task-card.tsx
+#: app/routes/($lang).video-generation._index/components/video-task-detail-dialog.tsx
 msgid "文章から"
 msgstr "По тексту"
 
 #: app/components/gacha/gacha-performance.tsx
-#: app/routes/($lang).video-generation._index/components/video-task-card.tsx
 msgid "音を出す"
 msgstr "Включить звук"
 
@@ -27175,6 +27230,10 @@ msgstr "Показывать изображение целиком без обр
 #: app/routes/($lang)._main.help._index/components/help-sections.ts
 msgid "AI でお絵かき"
 msgstr "Рисование с помощью ИИ"
+
+#: app/routes/($lang).video-generation._index/components/video-task-detail-dialog.tsx
+msgid "前の動画"
+msgstr "Предыдущее видео"
 
 #: app/config.ts
 msgctxt "meta"
@@ -28090,8 +28149,8 @@ msgid "タイトルを入力してください"
 msgstr "Введите название"
 
 #: app/routes/($lang).video-generation._index/components/video-task-card.tsx
-msgid "{durationSec}秒"
-msgstr "{durationSec} с"
+#~ msgid "{durationSec}秒"
+#~ msgstr "{durationSec} с"
 
 #: app/routes/($lang)._main.plus._index/utils/to-pass-features.ts
 #~ msgid "画像から生成（img2img・部分修正）"
@@ -28512,7 +28571,6 @@ msgstr "Снежная деревня"
 #: app/components/model-library/model-library-upload-panel.tsx
 #: app/components/pictor-run/pictor-run-overlay.tsx
 #: app/routes/($lang)._main.models.upload/components/user-model-upload-form.tsx
-#: app/routes/($lang).video-generation._index/components/video-task-card.tsx
 msgid "一時停止"
 msgstr "Пауза"
 
@@ -28524,6 +28582,12 @@ msgstr "Продолжено со страницы {0}"
 #: app/routes/($lang)._main.help._index/components/help-sections.ts
 msgid "応援が報酬としてたまっていく♪"
 msgstr "Поддержка накапливается в виде вознаграждения♪"
+
+#. placeholder {0}: task.durationSec
+#: app/routes/($lang).video-generation._index/components/video-task-card.tsx
+#: app/routes/($lang).video-generation._index/components/video-task-detail-dialog.tsx
+msgid "{0}秒"
+msgstr "{0} с"
 
 #: app/routes/($lang).settings.points/components/purchase-premium-coins-dialog.tsx
 msgid "受け取る枚数"
@@ -30958,7 +31022,6 @@ msgid "この設定を使う"
 msgstr "Использовать эти настройки"
 
 #: app/components/book-reader/book-reader.tsx
-#: app/routes/($lang).video-generation._index/components/video-task-card.tsx
 msgid "全画面"
 msgstr "Полный экран"
 
@@ -31448,6 +31511,7 @@ msgstr "Задача Gemini создана. Результат появится 
 
 #: app/routes/($lang).video-generation._index/components/video-generation-page.tsx
 #: app/routes/($lang).video-generation._index/components/video-task-card.tsx
+#: app/routes/($lang).video-generation._index/components/video-task-detail-dialog.tsx
 msgid "生成に失敗しました。コインは返却されます。"
 msgstr "Не удалось создать видео. Монеты будут возвращены."
 
@@ -36791,6 +36855,10 @@ msgstr "В процессе: {0}"
 msgid "推しの応援を、円で受け取れます"
 msgstr "Получайте поддержку деньгами"
 
+#: app/routes/($lang).video-generation._index/components/video-task-detail-dialog.tsx
+msgid "生成中です。完成したらここで再生できます"
+msgstr "Идет генерация. Как только видео будет готово, вы сможете его здесь воспроизвести."
+
 #. placeholder {0}: videoUploadLimits.maxDurationSeconds
 #. placeholder {1}: videoUploadLimits.dailyTotalDurationSeconds
 #: app/routes/($lang)._main.new.image/components/post-image-form-input.tsx
@@ -39643,8 +39711,8 @@ msgid "口座や本人確認の情報は、世界中のネットショップで�
 msgstr "Ваши банковские данные и данные удостоверения личности хранятся в платежной системе Stripe, используемой интернет-магазинами по всему миру. Aipictors никогда не сохраняет номер вашего счета."
 
 #: app/routes/($lang).video-generation._index/components/video-task-card.tsx
-msgid "再生"
-msgstr "Воспроизвести"
+#~ msgid "再生"
+#~ msgstr "Воспроизвести"
 
 #: app/components/verification-dialog.tsx
 msgid "毎日無料10枚生成が解放されました。"
@@ -39892,6 +39960,10 @@ msgstr "Закон о коммерческих сделках"
 #: app/routes/($lang).generation._index/components/generation-config-restoration.tsx
 msgid "構成のURLを読み込めませんでした"
 msgstr "Не удалось загрузить URL рецепта."
+
+#: app/routes/($lang).video-generation._index/components/video-generation-page.tsx
+msgid "プロンプトをコピーしました"
+msgstr "Промпт скопирован"
 
 #: app/routes/($lang).my.comments/components/my-comment-history.tsx
 msgid "まだコメントしたことはありません"
@@ -40461,6 +40533,7 @@ msgid "並べ替え"
 msgstr "Изменить порядок"
 
 #: app/routes/($lang).generation._index/components/generation-cutout-compare.tsx
+#: app/routes/($lang).video-generation._index/components/video-task-detail-dialog.tsx
 msgid "元の画像"
 msgstr "Исходное изображение"
 
@@ -41327,8 +41400,8 @@ msgid "サブスク"
 msgstr "Тариф"
 
 #: app/routes/($lang).video-generation._index/components/video-task-card.tsx
-msgid "ミュートにする"
-msgstr "Выключить звук"
+#~ msgid "ミュートにする"
+#~ msgstr "Выключить звук"
 
 #: app/utils/leave-survey.ts
 msgid "どんなところが合わなかったか、具体的に教えてください"
@@ -41825,6 +41898,7 @@ msgstr "Удалить тег"
 #: app/routes/($lang)._main.plus._index/components/plus-coin-guide.tsx
 #: app/routes/($lang)._main.users.$user.supports/route.tsx
 #: app/routes/($lang).generation_.studio/components/studio-bottom-bar.tsx
+#: app/routes/($lang).video-generation._index/components/video-task-detail-dialog.tsx
 msgid "{0}コイン"
 msgstr "Монет: {0}"
 
@@ -42402,6 +42476,11 @@ msgstr "Бесплатный слот возвращен."
 msgctxt "gacha-prize"
 msgid "ハートの点線"
 msgstr "Пунктирная линия с сердечками"
+
+#: app/routes/($lang).video-generation._index/components/video-task-card.tsx
+#: app/routes/($lang).video-generation._index/components/video-task-detail-dialog.tsx
+msgid "この内容でもう一度作る"
+msgstr "Создать снова с этими настройками"
 
 #: app/routes/($lang)._main.fan-works-policy/route.tsx
 msgid "二次創作の投稿や、推し・クリエイター報酬との関係について、運営の立場をまとめています。"
@@ -45005,6 +45084,7 @@ msgid "差別的発言やヘイトスピーチ"
 msgstr "Дискриминационные высказывания или язык вражды"
 
 #: app/routes/($lang).video-generation._index/components/video-task-card.tsx
+#: app/routes/($lang).video-generation._index/components/video-task-detail-dialog.tsx
 msgid "作品として投稿"
 msgstr "Опубликовать как работу"
 
@@ -45640,6 +45720,10 @@ msgstr "Лимонная рубашка"
 #: app/routes/($lang).generation._index/components/scene-3d/scene-3d-light-panel.tsx
 msgid "光源"
 msgstr "Источник света"
+
+#: app/routes/($lang).video-generation._index/components/video-generation-page.tsx
+msgid "指示と設定を入れました。画像を選んでください"
+msgstr "Инструкции и настройки добавлены. Пожалуйста, выберите изображение."
 
 #: app/components/achievements/achievement-share-dialog.tsx
 msgid "達成した実績をシェア"

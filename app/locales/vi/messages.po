@@ -1423,8 +1423,8 @@ msgid "このシーンを開く"
 msgstr "Mở cảnh này"
 
 #: app/routes/($lang).video-generation._index/components/video-task-card.tsx
-msgid "{cost}コイン"
-msgstr "{cost} xu"
+#~ msgid "{cost}コイン"
+#~ msgstr "{cost} xu"
 
 #: app/config.ts
 msgctxt "meta"
@@ -2998,6 +2998,7 @@ msgstr "Hạn của vé"
 #: app/routes/($lang).settings.profile/components/avatar-frame-studio.tsx
 #: app/routes/($lang).settings.profile/components/frame-rarity-filter.tsx
 #: app/routes/($lang).settings.sticker/components/my-stickers-list.tsx
+#: app/routes/($lang).video-generation._index/components/video-generation-page.tsx
 #: app/utils/user-avatar-frame.ts
 msgid "すべて"
 msgstr "Tất cả"
@@ -4135,6 +4136,10 @@ msgstr "Ủng hộ"
 msgctxt "prompt-keyword"
 msgid "夜空"
 msgstr "Bầu trời đêm"
+
+#: app/routes/($lang).video-generation._index/components/video-task-detail-dialog.tsx
+msgid "動きの指示"
+msgstr "Chỉ dẫn chuyển động"
 
 #: app/routes/($lang).requests.showcase/route.tsx
 msgid "有料リクエストのプランで作られ、依頼者が公開を許可した作品です（透かし入り）。"
@@ -6616,6 +6621,7 @@ msgstr "Không thể tải lên mô hình tái tạo người thật."
 #: app/routes/($lang).posts.gallery.$workId/route.tsx
 #: app/routes/($lang).r._index/components/sensitive-works-filter-bar.tsx
 #: app/routes/($lang).video-generation._index/components/video-generation-page.tsx
+#: app/routes/($lang).video-generation._index/components/video-task-detail-dialog.tsx
 msgid "プロンプト"
 msgstr "Prompt"
 
@@ -7124,6 +7130,7 @@ msgid "生成したいイラストを言葉で入力してください。文章�
 msgstr "Vui lòng nhập hình ảnh bạn muốn tạo bằng chữ. AI sẽ tự động tạo prompt từ đoạn văn bản."
 
 #: app/routes/($lang).video-generation._index/components/video-task-card.tsx
+#: app/routes/($lang).video-generation._index/components/video-task-detail-dialog.tsx
 msgid "キャンセルしました"
 msgstr "Đã hủy"
 
@@ -7220,6 +7227,10 @@ msgstr "Bảng xếp hạng đánh giá AI hàng tuần"
 #: app/routes/($lang)._main.help.withdrawal/route.tsx
 msgid "退会時のログインID、表示名、メールアドレス、URL、登録日時"
 msgstr "ID đăng nhập, tên hiển thị, địa chỉ email, URL và ngày đăng ký tại thời điểm xóa tài khoản"
+
+#: app/routes/($lang).video-generation._index/components/video-generation-page.tsx
+msgid "同じ内容を入れました。必要なら変えて作れます"
+msgstr "Đã nhập nội dung tương tự. Bạn có thể chỉnh sửa nếu cần."
 
 #: app/routes/($lang).generation._index/components/photo-composite/photo-composite-dialog.tsx
 msgid "写真の読み込みに失敗しました。もう一度お試しください。"
@@ -9511,6 +9522,7 @@ msgstr "Thu gọn dòng trống"
 #: app/routes/($lang).settings.advertisements/_components/settings-advertisements-delete-confirm-dialog.tsx
 #: app/routes/($lang).settings.sticker/components/my-sticker-dialog.tsx
 #: app/routes/($lang).video-generation._index/components/video-task-card.tsx
+#: app/routes/($lang).video-generation._index/components/video-task-detail-dialog.tsx
 msgid "削除"
 msgstr "Xóa"
 
@@ -10003,6 +10015,7 @@ msgid "最大いいね数"
 msgstr "Lượt thích tối đa"
 
 #: app/routes/($lang).settings.points/components/coin-history-tab.tsx
+#: app/routes/($lang).video-generation._index/components/video-generation-page.tsx
 msgid "履歴の絞り込み"
 msgstr "Lọc lịch sử"
 
@@ -10863,6 +10876,10 @@ msgstr "Cài đặt nâng cao"
 msgid "いつも"
 msgstr "Luôn luôn"
 
+#: app/routes/($lang).video-generation._index/components/video-generation-page.tsx
+msgid "元の画像を読み込めませんでした"
+msgstr "Không thể tải hình ảnh gốc"
+
 #: app/routes/($lang).settings.profile/components/setting-profile-form.tsx
 msgctxt "Basics"
 msgid "基本情報"
@@ -11355,6 +11372,7 @@ msgstr "Dạy về nhân vật. Hãy chuẩn bị các hình ảnh cùng một n
 #: app/components/achievements/achievement-share-dialog.tsx
 #: app/routes/($lang)._main.models.u.$id/components/user-model-detail.tsx
 #: app/routes/($lang).generation._index/components/generation-recipe-button.tsx
+#: app/routes/($lang).video-generation._index/components/video-generation-page.tsx
 msgid "コピーできませんでした"
 msgstr "Không thể sao chép"
 
@@ -11875,6 +11893,7 @@ msgstr "Phần thưởng nhà sáng tạo (rút tiền)"
 #: app/routes/($lang).generation_.studio/utils/studio-expression.ts
 #: app/routes/($lang).generation._index/components/config-view/generation-config-output.tsx
 #: app/routes/($lang).video-generation._index/components/video-settings.tsx
+#: app/routes/($lang).video-generation._index/components/video-task-detail-dialog.tsx
 msgid "標準"
 msgstr "Tiêu chuẩn"
 
@@ -12129,6 +12148,7 @@ msgstr "Vui lòng sử dụng nguyên trạng (không chia sẻ các bản chỉ
 #: app/routes/($lang).generation._index/components/task-view/generation-task-action-dropdown-menu.tsx
 #: app/routes/($lang).video-generation._index/components/video-settings.tsx
 #: app/routes/($lang).video-generation._index/components/video-task-card.tsx
+#: app/routes/($lang).video-generation._index/components/video-task-detail-dialog.tsx
 msgid "高画質"
 msgstr "Chất lượng cao"
 
@@ -14354,7 +14374,10 @@ msgstr "ảnh"
 
 #: app/routes/($lang).generation._index/components/scene-3d/scene-3d-background-panel.tsx
 #: app/routes/($lang).generation._index/components/scene-3d/scene-3d-character-panel.tsx
+#: app/routes/($lang).video-generation._index/components/video-generation-page.tsx
 #: app/routes/($lang).video-generation._index/components/video-mode-tabs.tsx
+#: app/routes/($lang).video-generation._index/components/video-task-card.tsx
+#: app/routes/($lang).video-generation._index/components/video-task-detail-dialog.tsx
 msgid "画像から"
 msgstr "Từ hình ảnh"
 
@@ -14415,6 +14438,7 @@ msgstr "Thông tin địa chỉ IP"
 #: app/routes/($lang).generation._index/components/generation-info-only-card.tsx
 #: app/routes/($lang).generation._index/components/task-view/generation-info-file-buttons.tsx
 #: app/routes/($lang).video-generation._index/components/video-task-card.tsx
+#: app/routes/($lang).video-generation._index/components/video-task-detail-dialog.tsx
 msgid "（プロンプトなし）"
 msgstr "(không có prompt)"
 
@@ -14888,6 +14912,7 @@ msgstr "Bằng xu"
 #: app/routes/($lang).my._index/components/my-collection-card.tsx
 #: app/routes/($lang).my._index/components/my-work-items.tsx
 #: app/routes/($lang).my.events/route.tsx
+#: app/routes/($lang).video-generation._index/components/video-task-card.tsx
 msgid "その他の操作"
 msgstr "Thao tác khác"
 
@@ -15731,6 +15756,10 @@ msgstr "Chọn một lớp để dùng hiệu ứng"
 msgid "集計の読み込みに失敗しました"
 msgstr "Không thể tải tổng hợp"
 
+#: app/routes/($lang).video-generation._index/components/video-task-detail-dialog.tsx
+msgid "次の動画"
+msgstr "Video tiếp theo"
+
 #: app/lib/prompt-keyword-labels.ts
 msgctxt "prompt-keyword"
 msgid "妖精"
@@ -16253,6 +16282,7 @@ msgid "送信できませんでした"
 msgstr "Không thể gửi"
 
 #: app/components/pictor-run/pictor-run-overlay.tsx
+#: app/routes/($lang).video-generation._index/components/video-task-card.tsx
 msgid "もう一度"
 msgstr "Chơi lại"
 
@@ -16383,6 +16413,7 @@ msgstr "Press Kit"
 #: app/routes/($lang).generation._index/components/generation-task-download-button.tsx
 #: app/routes/($lang).generation._index/components/generation-view/generation-canvas-actions.tsx
 #: app/routes/($lang).video-generation._index/components/video-task-card.tsx
+#: app/routes/($lang).video-generation._index/components/video-task-detail-dialog.tsx
 msgid "ダウンロード"
 msgstr "Tải xuống"
 
@@ -18191,6 +18222,7 @@ msgstr "Tạo từ bố cục (Studio 3D)"
 #: app/routes/($lang).generation._index/components/copy-button.tsx
 #: app/routes/($lang).generation._index/components/generation-recipe-button.tsx
 #: app/routes/($lang).generation._index/components/generation-task-sheet-view-content.tsx
+#: app/routes/($lang).video-generation._index/components/video-task-detail-dialog.tsx
 msgid "コピー"
 msgstr "Sao chép"
 
@@ -18491,6 +18523,10 @@ msgstr "Chỉ cần đăng bài kèm thẻ chủ đề hoặc sự kiện để 
 #: app/routes/($lang)._main.new.image/components/post-form-item-view.tsx
 msgid "公開モード"
 msgstr "Chế độ công khai"
+
+#: app/routes/($lang).video-generation._index/components/video-task-detail-dialog.tsx
+msgid "同じ画像・内容でもう一度作る"
+msgstr "Tạo lại với cùng hình ảnh và cài đặt"
 
 #: app/routes/($lang).requests.$request/route.tsx
 msgid "承諾しました。納期までに納品してください"
@@ -20471,6 +20507,10 @@ msgstr "Tên máy chủ"
 msgid "次の画像"
 msgstr "Hình ảnh tiếp theo"
 
+#: app/routes/($lang).video-generation._index/components/video-task-card.tsx
+msgid "大きく見る"
+msgstr "Xem lớn hơn"
+
 #: app/routes/($lang)._main.promotion._index/components/promotion-guide-page.tsx
 msgid "宣伝枠以外（作品の説明やコメントなど）での宣伝は規約違反です"
 msgstr "Quảng bá bên ngoài vị trí quảng bá (trong mô tả tác phẩm, bình luận, v.v.) là vi phạm điều khoản"
@@ -22275,6 +22315,10 @@ msgstr "Quảng bá tác phẩm của bạn tại đây"
 #: app/routes/($lang)._main.posts.$post._index/components/work-related-list.tsx
 msgid "{0} の作品"
 msgstr "Tác phẩm của {0}"
+
+#: app/routes/($lang).video-generation._index/components/video-task-detail-dialog.tsx
+msgid "指示と設定だけ使う（画像は選び直す）"
+msgstr "Chỉ dùng chỉ dẫn và cài đặt (chọn lại hình ảnh)"
 
 #: app/routes/($lang)._main.models.u.$id/components/user-model-detail.tsx
 #~ msgid "{licenseLabel}: 不可"
@@ -24119,6 +24163,10 @@ msgstr "Số dư và mua xu"
 #: app/routes/($lang)._main.models.upload/route.tsx
 msgid "自分が権利を持っている（再配布が許可されている）モデルのみアップロードできます"
 msgstr "Bạn chỉ có thể tải lên các mô hình mà bạn có quyền sở hữu (được phép phân phối lại)."
+
+#: app/routes/($lang).video-generation._index/components/video-task-card.tsx
+msgid "プロンプトをコピー"
+msgstr "Sao chép prompt"
 
 #: app/components/user-models/user-model-metadata-fields.tsx
 msgid "生成画面でこのモデルを選ぶと、プロンプトに自動で追加されます"
@@ -26537,6 +26585,10 @@ msgstr "Sẽ hiển thị sau khi xác nhận bạn từ 18 tuổi trở lên"
 msgid "よくある相談"
 msgstr "Câu hỏi thường gặp"
 
+#: app/routes/($lang).video-generation._index/components/video-task-detail-dialog.tsx
+msgid "生成した動画"
+msgstr "Video đã tạo"
+
 #: app/routes/($lang)._main.terms/route.tsx
 msgid "最後まで読んでくださって、ありがとうございます！いっしょに楽しい場所にしていきましょう。"
 msgstr "Cảm ơn bạn đã đọc đến cuối! Hãy cùng nhau giữ cho nơi này luôn thú vị nhé."
@@ -26903,6 +26955,7 @@ msgid "原文を表示"
 msgstr "Hiển thị bản gốc"
 
 #: app/routes/($lang).video-generation._index/components/video-task-card.tsx
+#: app/routes/($lang).video-generation._index/components/video-task-detail-dialog.tsx
 msgid "無料枠"
 msgstr "Hạn mức miễn phí"
 
@@ -26910,12 +26963,14 @@ msgstr "Hạn mức miễn phí"
 msgid "天井まで"
 msgstr "Đạt trần"
 
+#: app/routes/($lang).video-generation._index/components/video-generation-page.tsx
 #: app/routes/($lang).video-generation._index/components/video-mode-tabs.tsx
+#: app/routes/($lang).video-generation._index/components/video-task-card.tsx
+#: app/routes/($lang).video-generation._index/components/video-task-detail-dialog.tsx
 msgid "文章から"
 msgstr "Từ văn bản"
 
 #: app/components/gacha/gacha-performance.tsx
-#: app/routes/($lang).video-generation._index/components/video-task-card.tsx
 msgid "音を出す"
 msgstr "Bật âm thanh"
 
@@ -27177,6 +27232,10 @@ msgstr "Hiển thị toàn bộ ảnh"
 #: app/routes/($lang)._main.help._index/components/help-sections.ts
 msgid "AI でお絵かき"
 msgstr "Vẽ bằng AI"
+
+#: app/routes/($lang).video-generation._index/components/video-task-detail-dialog.tsx
+msgid "前の動画"
+msgstr "Video trước"
 
 #: app/config.ts
 msgctxt "meta"
@@ -28092,8 +28151,8 @@ msgid "タイトルを入力してください"
 msgstr "Vui lòng nhập tiêu đề"
 
 #: app/routes/($lang).video-generation._index/components/video-task-card.tsx
-msgid "{durationSec}秒"
-msgstr "{durationSec} giây"
+#~ msgid "{durationSec}秒"
+#~ msgstr "{durationSec} giây"
 
 #: app/routes/($lang)._main.plus._index/utils/to-pass-features.ts
 #~ msgid "画像から生成（img2img・部分修正）"
@@ -28514,7 +28573,6 @@ msgstr "Làng tuyết"
 #: app/components/model-library/model-library-upload-panel.tsx
 #: app/components/pictor-run/pictor-run-overlay.tsx
 #: app/routes/($lang)._main.models.upload/components/user-model-upload-form.tsx
-#: app/routes/($lang).video-generation._index/components/video-task-card.tsx
 msgid "一時停止"
 msgstr "Tạm dừng"
 
@@ -28526,6 +28584,12 @@ msgstr "Tiếp tục từ lần trước (trang {0})"
 #: app/routes/($lang)._main.help._index/components/help-sections.ts
 msgid "応援が報酬としてたまっていく♪"
 msgstr "Ủng hộ sẽ được tích lũy thành phần thưởng♪"
+
+#. placeholder {0}: task.durationSec
+#: app/routes/($lang).video-generation._index/components/video-task-card.tsx
+#: app/routes/($lang).video-generation._index/components/video-task-detail-dialog.tsx
+msgid "{0}秒"
+msgstr "{0} giây"
 
 #: app/routes/($lang).settings.points/components/purchase-premium-coins-dialog.tsx
 msgid "受け取る枚数"
@@ -30960,7 +31024,6 @@ msgid "この設定を使う"
 msgstr "Sử dụng cài đặt này"
 
 #: app/components/book-reader/book-reader.tsx
-#: app/routes/($lang).video-generation._index/components/video-task-card.tsx
 msgid "全画面"
 msgstr "Toàn màn hình"
 
@@ -31450,6 +31513,7 @@ msgstr "Đã tạo tác vụ Gemini. Kết quả sẽ hiển thị sau khi hoàn
 
 #: app/routes/($lang).video-generation._index/components/video-generation-page.tsx
 #: app/routes/($lang).video-generation._index/components/video-task-card.tsx
+#: app/routes/($lang).video-generation._index/components/video-task-detail-dialog.tsx
 msgid "生成に失敗しました。コインは返却されます。"
 msgstr "Tạo video thất bại. Xu sẽ được hoàn lại."
 
@@ -36793,6 +36857,10 @@ msgstr "Đang tạo {0} mục"
 msgid "推しの応援を、円で受け取れます"
 msgstr "Nhận ủng hộ bằng tiền mặt"
 
+#: app/routes/($lang).video-generation._index/components/video-task-detail-dialog.tsx
+msgid "生成中です。完成したらここで再生できます"
+msgstr "Đang tạo. Bạn có thể phát tại đây sau khi hoàn tất."
+
 #. placeholder {0}: videoUploadLimits.maxDurationSeconds
 #. placeholder {1}: videoUploadLimits.dailyTotalDurationSeconds
 #: app/routes/($lang)._main.new.image/components/post-image-form-input.tsx
@@ -39645,8 +39713,8 @@ msgid "口座や本人確認の情報は、世界中のネットショップで�
 msgstr "Thông tin tài khoản và xác minh danh tính của bạn sẽ do Stripe, dịch vụ thanh toán được dùng tại các cửa hàng trực tuyến trên toàn thế giới, quản lý. Aipictors không lưu trữ số tài khoản của bạn."
 
 #: app/routes/($lang).video-generation._index/components/video-task-card.tsx
-msgid "再生"
-msgstr "Phát"
+#~ msgid "再生"
+#~ msgstr "Phát"
 
 #: app/components/verification-dialog.tsx
 msgid "毎日無料10枚生成が解放されました。"
@@ -39894,6 +39962,10 @@ msgstr "Thông tin theo Luật Giao dịch Thương mại Đặc định"
 #: app/routes/($lang).generation._index/components/generation-config-restoration.tsx
 msgid "構成のURLを読み込めませんでした"
 msgstr "Không thể tải URL cấu hình."
+
+#: app/routes/($lang).video-generation._index/components/video-generation-page.tsx
+msgid "プロンプトをコピーしました"
+msgstr "Đã sao chép prompt"
 
 #: app/routes/($lang).my.comments/components/my-comment-history.tsx
 msgid "まだコメントしたことはありません"
@@ -40463,6 +40535,7 @@ msgid "並べ替え"
 msgstr "Sắp xếp lại"
 
 #: app/routes/($lang).generation._index/components/generation-cutout-compare.tsx
+#: app/routes/($lang).video-generation._index/components/video-task-detail-dialog.tsx
 msgid "元の画像"
 msgstr "Ảnh gốc"
 
@@ -41329,8 +41402,8 @@ msgid "サブスク"
 msgstr "Gói"
 
 #: app/routes/($lang).video-generation._index/components/video-task-card.tsx
-msgid "ミュートにする"
-msgstr "Tắt tiếng"
+#~ msgid "ミュートにする"
+#~ msgstr "Tắt tiếng"
 
 #: app/utils/leave-survey.ts
 msgid "どんなところが合わなかったか、具体的に教えてください"
@@ -41827,6 +41900,7 @@ msgstr "Gỡ thẻ"
 #: app/routes/($lang)._main.plus._index/components/plus-coin-guide.tsx
 #: app/routes/($lang)._main.users.$user.supports/route.tsx
 #: app/routes/($lang).generation_.studio/components/studio-bottom-bar.tsx
+#: app/routes/($lang).video-generation._index/components/video-task-detail-dialog.tsx
 msgid "{0}コイン"
 msgstr "{0} xu"
 
@@ -42404,6 +42478,11 @@ msgstr "Đã khôi phục hạn mức miễn phí."
 msgctxt "gacha-prize"
 msgid "ハートの点線"
 msgstr "Đường chấm tim"
+
+#: app/routes/($lang).video-generation._index/components/video-task-card.tsx
+#: app/routes/($lang).video-generation._index/components/video-task-detail-dialog.tsx
+msgid "この内容でもう一度作る"
+msgstr "Tạo lại với nội dung này"
 
 #: app/routes/($lang)._main.fan-works-policy/route.tsx
 msgid "二次創作の投稿や、推し・クリエイター報酬との関係について、運営の立場をまとめています。"
@@ -45007,6 +45086,7 @@ msgid "差別的発言やヘイトスピーチ"
 msgstr "Phát ngôn phân biệt đối xử hoặc thù ghét"
 
 #: app/routes/($lang).video-generation._index/components/video-task-card.tsx
+#: app/routes/($lang).video-generation._index/components/video-task-detail-dialog.tsx
 msgid "作品として投稿"
 msgstr "Đăng làm tác phẩm"
 
@@ -45642,6 +45722,10 @@ msgstr "Áo hình quả chanh"
 #: app/routes/($lang).generation._index/components/scene-3d/scene-3d-light-panel.tsx
 msgid "光源"
 msgstr "Nguồn sáng"
+
+#: app/routes/($lang).video-generation._index/components/video-generation-page.tsx
+msgid "指示と設定を入れました。画像を選んでください"
+msgstr "Đã nhập chỉ dẫn và cài đặt. Vui lòng chọn hình ảnh."
 
 #: app/components/achievements/achievement-share-dialog.tsx
 msgid "達成した実績をシェア"

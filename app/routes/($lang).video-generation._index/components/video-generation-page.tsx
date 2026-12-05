@@ -6,7 +6,7 @@ import {
   ShieldCheckIcon,
   WandSparklesIcon,
 } from "lucide-react"
-import { useContext, useEffect, useRef, useState } from "react"
+import { useCallback, useContext, useEffect, useRef, useState } from "react"
 import { toast } from "sonner"
 import { Button } from "~/components/ui/button"
 import { Textarea } from "~/components/ui/textarea"
@@ -14,6 +14,7 @@ import { AuthContext } from "~/contexts/auth-context"
 import { useCoinBalance } from "~/hooks/use-coin-balance"
 import { Link } from "~/lib/app/locale-router"
 import { cn } from "~/lib/utils"
+import { openPostPage } from "~/routes/($lang).generation._index/utils/open-post-page"
 import { ViewerTokenQuery } from "~/routes/($lang).generation._index/utils/generation-submit-queries"
 import { LazyPurchasePremiumCoinsDialog } from "~/routes/($lang).settings.points/components/lazy-purchase-premium-coins-dialog"
 import {
@@ -27,6 +28,7 @@ import {
   VideoTaskCard,
   type VideoTaskView,
 } from "~/routes/($lang).video-generation._index/components/video-task-card"
+import { VideoTaskDetailDialog } from "~/routes/($lang).video-generation._index/components/video-task-detail-dialog"
 import {
   CancelVideoGenerationTaskMutation,
   CreateVideoGenerationTaskMutation,
@@ -37,6 +39,8 @@ import {
 import {
   activeSuspendedUntil,
   DEFAULT_VIDEO_DURATIONS,
+  filterVideoTasks,
+  formatVideoTaskTime,
   hasActiveVideoTask,
   isActiveVideoStatus,
   isVideoDurationAllowed,
@@ -45,10 +49,13 @@ import {
   readStoredVideoMode,
   toVideoAspect,
   toVideoErrorKind,
+  toVideoPostPath,
+  toVideoReuse,
   VIDEO_CAST_MIN_MS,
   VIDEO_HISTORY_LIMIT,
   VIDEO_POLL_MS,
   type VideoAspect,
+  type VideoHistoryFilter,
   type VideoMode,
   type VideoQuality,
   writeStoredVideoMode,
@@ -103,7 +110,13 @@ export function VideoGenerationPage() {
   const [busyNanoid, setBusyNanoid] = useState<string | null>(null)
   const [previews, setPreviews] = useState<Record<string, string>>({})
   const [justCompleted, setJustCompleted] = useState<Record<string, true>>({})
+  const [historyFilter, setHistoryFilter] = useState<VideoHistoryFilter>("ALL")
+  const [openNanoid, setOpenNanoid] = useState<string | null>(null)
+  const [isTouch, setIsTouch] = useState(false)
+  // スマホで画面に入っている完成済みの動画（最後に入ったものを動かす）
+  const [visibleNanoids, setVisibleNanoids] = useState<string[]>([])
   const historyRef = useRef<HTMLElement>(null)
+  const formRef = useRef<HTMLDivElement>(null)
   const stageRef = useRef<HTMLDivElement>(null)
   const seenStatuses = useRef<Map<string, string> | null>(null)
 
@@ -385,6 +398,72 @@ export function VideoGenerationPage() {
     }
   }
 
+  // マウスのない端末では、画面に入った動画を押さなくても動かす（動きを減らす設定のときは動かさない）
+  useEffect(() => {
+    const coarse = window.matchMedia("(hover: none) and (pointer: coarse)")
+    const reduce = window.matchMedia("(prefers-reduced-motion: reduce)")
+    const update = () => setIsTouch(coarse.matches && !reduce.matches)
+    update()
+    coarse.addEventListener("change", update)
+    return () => coarse.removeEventListener("change", update)
+  }, [])
+
+  const onVisibleChange = useCallback((nanoid: string, visible: boolean) => {
+    setVisibleNanoids((current) => {
+      const rest = current.filter((id) => id !== nanoid)
+      return visible ? [...rest, nanoid] : rest
+    })
+  }, [])
+
+  const onCopyPrompt = async (task: VideoTaskView) => {
+    try {
+      await navigator.clipboard.writeText(task.prompt)
+      toast(t`プロンプトをコピーしました`)
+    } catch {
+      toast(t`コピーできませんでした`)
+    }
+  }
+
+  const onPost = (task: VideoTaskView) => {
+    if (task.resultUrl) openPostPage(toVideoPostPath(task.resultUrl))
+  }
+
+  /** 履歴の内容をフォームに入れる（画像からは元画像も読み込む） */
+  const onReuse = (task: VideoTaskView, withImage = true) => {
+    const reuse = toVideoReuse(task, { withImage })
+    setOpenNanoid(null)
+    onModeChange(reuse.mode)
+    if (reuse.mode === "I2V") {
+      setPromptI2V(reuse.prompt)
+    } else {
+      setPromptT2V(reuse.prompt)
+      setAspect(reuse.aspect)
+    }
+    setQuality(reuse.quality)
+    setDurationSec(reuse.durationSec)
+    if (reuse.mode === "I2V") {
+      if (reuse.imageUrl) {
+        const remoteUrl = reuse.imageUrl
+        setIsImageLoading(true)
+        readImageSize(remoteUrl)
+          .then((size) => {
+            setImage({ src: remoteUrl, remoteUrl, ...size })
+            setAspect(toVideoAspect(size.width, size.height))
+          })
+          .catch(() => toast(t`元の画像を読み込めませんでした`))
+          .finally(() => setIsImageLoading(false))
+      } else if (!withImage) {
+        setImage(null)
+      }
+    }
+    toast(
+      reuse.mode === "I2V" && !reuse.imageUrl
+        ? t`指示と設定を入れました。画像を選んでください`
+        : t`同じ内容を入れました。必要なら変えて作れます`,
+    )
+    formRef.current?.scrollIntoView({ behavior: "smooth", block: "start" })
+  }
+
   if (auth.isLoading) {
     return (
       <div className="flex justify-center p-16">
@@ -420,6 +499,24 @@ export function VideoGenerationPage() {
   }
 
   const queueLength = config?.queueLength ?? 0
+  const hasBothModes =
+    tasks.some((task) => task.mode === "I2V") &&
+    tasks.some((task) => task.mode === "T2V")
+  // 片方だけになったら絞り込みは外す（空の一覧にしない）
+  const visibleTasks = filterVideoTasks(
+    tasks,
+    hasBothModes ? historyFilter : "ALL",
+  )
+  const historyFilters: { value: VideoHistoryFilter; label: string }[] = [
+    { value: "ALL", label: t`すべて` },
+    { value: "I2V", label: t`画像から` },
+    { value: "T2V", label: t`文章から` },
+  ]
+  const openIndex = visibleTasks.findIndex((task) => task.nanoid === openNanoid)
+  const openTask = openIndex >= 0 ? (visibleTasks[openIndex] ?? null) : null
+  const autoPlayNanoid = visibleNanoids[visibleNanoids.length - 1] ?? null
+  // 日時の表示は描画ごとの現在時刻でよい（今日かどうかの目安）
+  const nowMs = Date.now()
 
   return (
     <div className="mx-auto flex max-w-5xl flex-col gap-5 py-4">
@@ -439,6 +536,7 @@ export function VideoGenerationPage() {
         </div>
       )}
 
+      <div ref={formRef} className="-mt-2 scroll-mt-20" />
       <VideoModeTabs
         value={mode}
         onChange={onModeChange}
@@ -577,21 +675,66 @@ export function VideoGenerationPage() {
         </div>
       </section>
 
-      <section ref={historyRef} className="flex flex-col gap-3">
-        <h2 className="font-semibold">{t`生成履歴`}</h2>
+      <section
+        ref={historyRef}
+        className="flex scroll-mt-20 flex-col gap-3"
+        data-testid="video-history"
+      >
+        <div className="flex flex-wrap items-center justify-between gap-2">
+          <h2 className="font-semibold">
+            {t`生成履歴`}
+            {tasks.length > 0 && (
+              <span className="ml-1.5 font-normal text-muted-foreground text-sm">
+                {visibleTasks.length}
+              </span>
+            )}
+          </h2>
+          {hasBothModes && (
+            <div
+              className="flex gap-1 rounded-full bg-muted p-1"
+              role="tablist"
+              aria-label={t`履歴の絞り込み`}
+            >
+              {historyFilters.map((option) => (
+                <button
+                  key={option.value}
+                  type="button"
+                  role="tab"
+                  aria-selected={historyFilter === option.value}
+                  onClick={() => setHistoryFilter(option.value)}
+                  className={cn(
+                    "rounded-full px-3 py-1 text-xs transition-colors",
+                    historyFilter === option.value
+                      ? "bg-background font-semibold shadow-sm"
+                      : "text-muted-foreground hover:text-foreground",
+                  )}
+                >
+                  {option.label}
+                </button>
+              ))}
+            </div>
+          )}
+        </div>
         {tasks.length === 0 ? (
           <p className="text-muted-foreground text-sm">
             {t`まだ動画はありません。`}
           </p>
         ) : (
-          <div className="grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
-            {tasks.map((task) => (
+          <div className="grid grid-cols-2 gap-2.5 sm:grid-cols-3 sm:gap-3 lg:grid-cols-4">
+            {visibleTasks.map((task) => (
               <VideoTaskCard
                 key={task.nanoid}
                 task={task}
                 previewSrc={previews[task.nanoid]}
                 justCompleted={justCompleted[task.nanoid] === true}
+                isAutoPlaying={isTouch && autoPlayNanoid === task.nanoid}
+                onVisibleChange={isTouch ? onVisibleChange : undefined}
+                timeLabel={formatVideoTaskTime(task.createdAt, nowMs, i18n.locale)}
                 isBusy={busyNanoid === task.nanoid}
+                onOpen={setOpenNanoid}
+                onReuse={(item) => onReuse(item)}
+                onPost={onPost}
+                onCopyPrompt={(item) => void onCopyPrompt(item)}
                 onCancel={onCancel}
                 onDelete={onDelete}
               />
@@ -599,6 +742,33 @@ export function VideoGenerationPage() {
           </div>
         )}
       </section>
+
+      <VideoTaskDetailDialog
+        task={openTask}
+        timeLabel={
+          openTask
+            ? new Date(openTask.createdAt * 1000).toLocaleString(i18n.locale)
+            : ""
+        }
+        onClose={() => setOpenNanoid(null)}
+        onPrev={
+          openIndex > 0
+            ? () => setOpenNanoid(visibleTasks[openIndex - 1]?.nanoid ?? null)
+            : null
+        }
+        onNext={
+          openIndex >= 0 && openIndex < visibleTasks.length - 1
+            ? () => setOpenNanoid(visibleTasks[openIndex + 1]?.nanoid ?? null)
+            : null
+        }
+        onReuse={onReuse}
+        onPost={onPost}
+        onCopyPrompt={(item) => void onCopyPrompt(item)}
+        onDelete={(nanoid) => {
+          setOpenNanoid(null)
+          void onDelete(nanoid)
+        }}
+      />
 
       <LazyPurchasePremiumCoinsDialog
         currentBalance={premiumBalance ?? 0}

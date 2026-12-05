@@ -245,3 +245,61 @@ export const activeSuspendedUntil = (
   suspendedUntil * 1000 > nowMs
     ? suspendedUntil
     : null
+
+/** 履歴の絞り込み */
+export type VideoHistoryFilter = "ALL" | VideoMode
+
+export const filterVideoTasks = <T extends { mode: VideoMode }>(
+  tasks: T[],
+  filter: VideoHistoryFilter,
+) => (filter === "ALL" ? tasks : tasks.filter((task) => task.mode === filter))
+
+/** 履歴の 1 件から、フォームに入れ直す内容（参照して作る）。withImage のときだけ元画像も入れる */
+export const toVideoReuse = (
+  task: {
+    mode: VideoMode
+    prompt: string
+    durationSec: number
+    quality: VideoQuality
+    aspect: VideoAspect
+    startImageUrl?: string | null
+  },
+  options: { withImage: boolean },
+) => {
+  const imageUrl =
+    options.withImage &&
+    task.mode === "I2V" &&
+    isAipictorsImageUrl(task.startImageUrl)
+      ? (task.startImageUrl ?? null)
+      : null
+  return {
+    mode: task.mode,
+    prompt: task.prompt,
+    durationSec: task.durationSec,
+    quality: task.quality,
+    aspect: task.aspect,
+    imageUrl,
+  }
+}
+
+/** 履歴に出す日時（今日は時刻だけ、今年は月日と時刻） */
+export const formatVideoTaskTime = (
+  createdAtSec: number,
+  nowMs: number,
+  locale: string,
+) => {
+  if (!createdAtSec) return ""
+  const date = new Date(createdAtSec * 1000)
+  const now = new Date(nowMs)
+  const sameDay = date.toDateString() === now.toDateString()
+  const sameYear = date.getFullYear() === now.getFullYear()
+  return date.toLocaleString(locale, {
+    ...(sameDay
+      ? {}
+      : sameYear
+        ? { month: "numeric", day: "numeric" }
+        : { year: "numeric", month: "numeric", day: "numeric" }),
+    hour: "2-digit",
+    minute: "2-digit",
+  })
+}
