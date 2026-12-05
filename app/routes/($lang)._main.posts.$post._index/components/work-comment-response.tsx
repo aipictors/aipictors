@@ -86,6 +86,8 @@ type Props = {
   onCreateCommentLike: () => void
   onDeleteCommentLike: () => void
   isWorkOwnerBlocked?: boolean
+  /** 返信のツリーの中（字下げは外側の枠で付ける） */
+  isNested?: boolean
 }
 
 /**
@@ -194,7 +196,8 @@ export function WorkCommentResponse(props: Props) {
       <div
         className={cn(
           // 親のコメントの本文の位置より右に下げて、コメントと返信の差をはっきりさせる
-          "ml-5 flex items-start gap-3 border-border border-l-2 pl-4 md:ml-[52px]",
+          "flex items-start gap-3 border-border border-l-2 pl-4",
+          !props.isNested && "ml-5 md:ml-[52px]",
           props.isMuted &&
             "border-gray-300 border-l-2 pl-[66px] opacity-60 dark:border-gray-700",
         )}
@@ -424,6 +427,7 @@ export function WorkCommentResponse(props: Props) {
       {!props.isMine && openReplyInput && (
         <ReplyCommentInput
           targetCommentId={props.targetCommentId}
+          replyToCommentId={props.replyId}
           onReplyCompleted={(reply) => {
             props.onReplyCompleted?.(reply)
           }}

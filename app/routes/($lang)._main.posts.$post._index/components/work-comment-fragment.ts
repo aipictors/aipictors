@@ -50,5 +50,6 @@ export const WorkCommentFragment = graphql(
     }
     isMuted
     isSensitive
+    replyToCommentId
   }`,
 )

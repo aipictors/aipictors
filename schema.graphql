@@ -1039,6 +1039,9 @@ type CommentNode implements Node {
   """いいね数"""
   likesCount: Int!
 
+  """返信への返信のとき、返した先の返信の ID（最初のコメントへの返信・最初のコメントは null）"""
+  replyToCommentId: ID
+
   """レスポンス"""
   responses(limit: Int!, offset: Int!): [CommentNode!]
 
@@ -1591,12 +1594,16 @@ input CreateReservedImageGenerationTaskInput {
 }
 
 input CreateResponseCommentInput {
+  """スレッドの最初のコメント（返信への返信でも最初のコメントを渡す）"""
   commentId: ID!
 
   """センシティブなコメントかどうか"""
   isSensitive: Boolean
   stickerId: ID
   text: String!
+
+  """返信への返信のとき、返した先の返信（同じスレッドの返信だけ。省略すると最初のコメントへの返信）"""
+  replyToCommentId: ID
 }
 
 input CreateStickerInput {

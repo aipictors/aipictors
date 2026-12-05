@@ -1,7 +1,7 @@
 import type { FragmentOf } from "gql.tada"
 import { WorkComment } from "~/routes/($lang)._main.posts.$post._index/components/work-comment"
 import type { CommentListItemFragment } from "~/routes/($lang)._main.posts.$post._index/components/work-comment-list-queries"
-import { WorkCommentResponse } from "~/routes/($lang)._main.posts.$post._index/components/work-comment-response"
+import { WorkCommentReplies } from "~/routes/($lang)._main.posts.$post._index/components/work-comment-replies"
 import type {
   WorkCommentListProps,
   WorkCommentListState,
@@ -49,9 +49,6 @@ export function WorkCommentExpandedThread(
     onDeleteComment,
     onDeleteCommentLike,
     setNewReplyComments,
-    showNewReplyComments,
-    userIcon,
-    hideCommentIds,
   } = props
 
   return (
@@ -99,116 +96,8 @@ export function WorkCommentExpandedThread(
           ])
         }}
       />
-      {/* 新しく追加した返信への返信 */}
-      {showNewReplyComments?.map((newReply) =>
-        newReply.replyTargetId !== comment.id ? null : (
-          <WorkCommentResponse
-            key={newReply.id}
-            userId={newReply.user?.id ?? ""}
-            userIsWithdrawn={newReply.user?.isWithdrawn}
-            isMine={newReply.user?.id === appContext.userId}
-            createdAt={newReply.createdAt}
-            stickerImageURL={newReply.sticker?.imageUrl ?? ""}
-            stickerTitle={newReply.sticker?.title}
-            stickerEnTitle={newReply.sticker?.enTitle}
-            stickerId={newReply.sticker?.id}
-            stickerAccessType={newReply.sticker?.accessType}
-            isStickerDownloadable={newReply.sticker?.isDownloaded}
-            text={newReply.text}
-            iconUrl={withIconUrlFallback(userIcon)}
-            isWorkOwnerLiked={newReply.isWorkOwnerLiked}
-            isNowLiked={likedCommentIds.includes(newReply.id)}
-            workOwnerIconImageURL={withIconUrlFallback(
-              props.workOwnerIconImageURL,
-            )}
-            userIconImageURL={withIconUrlFallback(newReply.user?.iconUrl)}
-            userAvatarFrame={newReply.user?.avatarFrame}
-            isLiked={
-              newReply.isLiked && !canceledCommentIds.includes(newReply.id)
-            }
-            isMuted={newReply.isMuted}
-            isSensitive={newReply.isSensitive}
-            moderationSummary={moderationSummaryMap.get(newReply.id) ?? null}
-            likesCount={
-              newReply.likesCount -
-              (canceledCommentIds.includes(newReply.id) ? 1 : 0)
-            }
-            onCreateCommentLike={() => onCreateCommentLike(newReply.id)}
-            onDeleteCommentLike={() => onDeleteCommentLike(newReply.id)}
-            userName={newReply.user?.name}
-            userEnName={newReply.user?.enName}
-            userIsOfficial={newReply.user?.isOfficial}
-            userIsModerator={newReply.user?.isModerator}
-            userCommentBadge={newReply.user?.commentBadge}
-            replyId={newReply.id}
-            targetCommentId={comment.id}
-            replyToUserName={comment.user?.name}
-            onDeleteComment={() => {
-              onDeleteComment(newReply.id)
-            }}
-            isWorkOwnerBlocked={props.isWorkOwnerBlocked}
-          />
-        ),
-      )}
-      {/* コメントへの返信 */}
-      {comment.responses !== null &&
-        comment.responses?.length !== 0 &&
-        comment.responses
-          // .sort((a, b) => a.createdAt - b.createdAt)
-          .filter((reply) => !hideCommentIds.includes(reply.id))
-          .map((reply) => (
-            <WorkCommentResponse
-              key={reply.id}
-              userId={reply.user?.id ?? ""}
-              userIsWithdrawn={reply.user?.isWithdrawn}
-              isMine={reply.user?.id === appContext.userId}
-              createdAt={reply.createdAt}
-              stickerImageURL={reply.sticker?.imageUrl ?? ""}
-              stickerTitle={reply.sticker?.title}
-              stickerEnTitle={reply.sticker?.enTitle}
-              stickerId={reply.sticker?.id}
-              stickerAccessType={reply.sticker?.accessType}
-              isStickerDownloadable={reply.sticker?.isDownloaded}
-              isDisabledCommentLike={!appContext.isLoggedIn}
-              isWorkOwnerLiked={reply.isWorkOwnerLiked}
-              workOwnerIconImageURL={withIconUrlFallback(
-                props.workOwnerIconImageURL,
-              )}
-              isNowLiked={likedCommentIds.includes(reply.id)}
-              isLiked={reply.isLiked && !canceledCommentIds.includes(reply.id)}
-              isMuted={Boolean(reply.isMuted)}
-              isSensitive={Boolean(reply.isSensitive)}
-              moderationSummary={moderationSummaryMap.get(reply.id) ?? null}
-              likesCount={
-                reply.likesCount -
-                (canceledCommentIds.includes(reply.id) ? 1 : 0)
-              }
-              onCreateCommentLike={() => onCreateCommentLike(reply.id)}
-              onDeleteCommentLike={() => onDeleteCommentLike(reply.id)}
-              text={reply.text}
-              userIconImageURL={withIconUrlFallback(reply.user?.iconUrl)}
-              userAvatarFrame={reply.user?.avatarFrame}
-              userName={reply.user?.name}
-              userEnName={reply.user?.enName}
-              userIsOfficial={reply.user?.isOfficial}
-              userIsModerator={reply.user?.isModerator}
-              userCommentBadge={reply.user?.commentBadge}
-              replyId={reply.id}
-              targetCommentId={comment.id}
-              replyToUserName={comment.user?.name}
-              iconUrl={withIconUrlFallback(userIcon)}
-              onDeleteComment={() => {
-                onDeleteComment(reply.id)
-              }}
-              isWorkOwnerBlocked={props.isWorkOwnerBlocked}
-              onReplyCompleted={(reply) => {
-                setNewReplyComments([
-                  ...newReplyComments,
-                  { ...reply, replyTargetId: comment.id },
-                ])
-              }}
-            />
-          ))}
+      {/* 返信（返信への返信はツリーで、古い順に下へ） */}
+      <WorkCommentReplies {...props} />
     </div>
   )
 }

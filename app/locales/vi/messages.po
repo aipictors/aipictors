@@ -3875,6 +3875,10 @@ msgstr "🎉 Chúc mừng bài đăng đầu tiên của bạn!"
 msgid "公式"
 msgstr "Chính thức"
 
+#: app/routes/($lang)._main.posts.$post._index/components/work-comment-replies.tsx
+msgid "返信を非表示（{total}件）"
+msgstr "Ẩn phản hồi ({total})"
+
 #: app/components/work/work-promotion.tsx
 msgid "あなたの作品も宣伝できます"
 msgstr "Bạn cũng có thể quảng bá tác phẩm của mình"
@@ -28341,6 +28345,10 @@ msgctxt "meta"
 msgid "コインの残高・履歴・有効期限を確認できます"
 msgstr "Bạn có thể kiểm tra số dư, lịch sử và hạn sử dụng của xu"
 
+#: app/routes/($lang)._main.posts.$post._index/components/work-comment-replies.tsx
+msgid "返信を表示（{total}件）"
+msgstr "Xem phản hồi ({total})"
+
 #: app/lib/prompt-keyword-labels.ts
 msgctxt "prompt-keyword"
 msgid "電車"
@@ -36864,6 +36872,10 @@ msgstr "Ví dụ:\n"
 #: app/routes/($lang)._main.about._index/route.tsx
 msgid "Aipictors株式会社が運営しております。お問い合わせは aipictors@gmail.com からお願い致します。"
 msgstr "Được điều hành bởi Aipictors Inc. Mọi thắc mắc, vui lòng liên hệ aipictors@gmail.com."
+
+#: app/routes/($lang)._main.posts.$post._index/components/work-comment-replies.tsx
+msgid "続きを見る（残り{rest}件）"
+msgstr "Xem thêm ({rest} phản hồi còn lại)"
 
 #: app/routes/($lang)._main.plus.success/route.tsx
 msgid "プランの管理（解約はこちら）"

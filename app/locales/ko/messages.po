@@ -3875,6 +3875,10 @@ msgstr "🎉 첫 게시를 축하해요!"
 msgid "公式"
 msgstr "공식"
 
+#: app/routes/($lang)._main.posts.$post._index/components/work-comment-replies.tsx
+msgid "返信を非表示（{total}件）"
+msgstr "답글 숨기기({total}개)"
+
 #: app/components/work/work-promotion.tsx
 msgid "あなたの作品も宣伝できます"
 msgstr "내 작품도 홍보해 보세요"
@@ -28339,6 +28343,10 @@ msgctxt "meta"
 msgid "コインの残高・履歴・有効期限を確認できます"
 msgstr "코인 잔액, 내역, 유효기간을 확인할 수 있어요."
 
+#: app/routes/($lang)._main.posts.$post._index/components/work-comment-replies.tsx
+msgid "返信を表示（{total}件）"
+msgstr "답글 보기({total}개)"
+
 #: app/lib/prompt-keyword-labels.ts
 msgctxt "prompt-keyword"
 msgid "電車"
@@ -36862,6 +36870,10 @@ msgstr "예)\n"
 #: app/routes/($lang)._main.about._index/route.tsx
 msgid "Aipictors株式会社が運営しております。お問い合わせは aipictors@gmail.com からお願い致します。"
 msgstr "Aipictors 주식회사가 운영하고 있어요. 문의는 aipictors@gmail.com으로 보내 주세요."
+
+#: app/routes/($lang)._main.posts.$post._index/components/work-comment-replies.tsx
+msgid "続きを見る（残り{rest}件）"
+msgstr "더 보기(남은 답글 {rest}개)"
 
 #: app/routes/($lang)._main.plus.success/route.tsx
 msgid "プランの管理（解約はこちら）"

@@ -30,6 +30,8 @@ import { getApolloErrorMessage } from "~/utils/get-apollo-error-message"
 
 type Props = {
   targetCommentId: string
+  /** 返信への返信のとき、返した先の返信 */
+  replyToCommentId?: string
   iconUrl: string
   onReplyCompleted: (reply: Comment) => void
   isWorkOwnerBlocked?: boolean
@@ -50,7 +52,7 @@ export function ReplyCommentInput(props: Props) {
 
   const [comment, setComment] = useState("")
 
-  const replyDraftStorageKey = `aipictors:reply-comment-draft:${props.targetCommentId}`
+  const replyDraftStorageKey = `aipictors:reply-comment-draft:${props.replyToCommentId ?? props.targetCommentId}`
   const skipNextDraftPersistRef = useRef(true)
 
   const clearReplyDraft = () => {
@@ -144,6 +146,7 @@ export function ReplyCommentInput(props: Props) {
           variables: {
             input: {
               commentId: targetCommentId,
+              replyToCommentId: props.replyToCommentId,
               text: text,
               stickerId: stickerId,
             },

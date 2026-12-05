@@ -3875,6 +3875,10 @@ msgstr "🎉 Glückwunsch zu deinem ersten Beitrag!"
 msgid "公式"
 msgstr "Offiziell"
 
+#: app/routes/($lang)._main.posts.$post._index/components/work-comment-replies.tsx
+msgid "返信を非表示（{total}件）"
+msgstr "Antworten ausblenden ({total})"
+
 #: app/components/work/work-promotion.tsx
 msgid "あなたの作品も宣伝できます"
 msgstr "Bewirb dein Werk"
@@ -28340,6 +28344,10 @@ msgctxt "meta"
 msgid "コインの残高・履歴・有効期限を確認できます"
 msgstr "Überprüfe deinen Münzen-Kontostand, Verlauf und Gültigkeit"
 
+#: app/routes/($lang)._main.posts.$post._index/components/work-comment-replies.tsx
+msgid "返信を表示（{total}件）"
+msgstr "Antworten anzeigen ({total})"
+
 #: app/lib/prompt-keyword-labels.ts
 msgctxt "prompt-keyword"
 msgid "電車"
@@ -36863,6 +36871,10 @@ msgstr "Z. B.\n"
 #: app/routes/($lang)._main.about._index/route.tsx
 msgid "Aipictors株式会社が運営しております。お問い合わせは aipictors@gmail.com からお願い致します。"
 msgstr "Betrieben durch Aipictors Inc. Für Anfragen kontaktiere bitte aipictors@gmail.com."
+
+#: app/routes/($lang)._main.posts.$post._index/components/work-comment-replies.tsx
+msgid "続きを見る（残り{rest}件）"
+msgstr "Mehr anzeigen ({rest} verbleibend)"
 
 #: app/routes/($lang)._main.plus.success/route.tsx
 msgid "プランの管理（解約はこちら）"
