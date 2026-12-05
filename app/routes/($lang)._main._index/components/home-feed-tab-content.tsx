@@ -34,6 +34,8 @@ import type { HomePromotionWorkFragment } from "~/routes/($lang)._main._index/co
 import { HomeWorksUsersRecommendedSection } from "~/routes/($lang)._main._index/components/home-works-users-recommended-section"
 import type { HomeLoaderData } from "~/routes/($lang)._main._index/home-loader.server"
 import type { HomePageState } from "~/routes/($lang)._main._index/hooks/use-home-page-state"
+import { useLocale } from "~/hooks/use-locale"
+import { DEFAULT_LOCALE } from "~/lib/i18n/locales"
 
 /**
  * 画面の外にある一覧は、近づくまでレイアウト・描画を省く（content-visibility: auto）。
@@ -63,6 +65,8 @@ export function HomeFeedTabContent(
   > & { data: HomeLoaderData },
 ) {
   const { t } = useLingui()
+  // 日本語以外のページでは、お知らせ（中身は日本の利用者向けが多い）より作品を先に出す
+  const isDefaultLocale = useLocale() === DEFAULT_LOCALE
   const {
     authContext,
     data,
@@ -94,12 +98,14 @@ export function HomeFeedTabContent(
       )}
       <div className="block space-y-4 md:flex md:space-x-6 md:space-y-0">
         <div className="flex w-full min-w-0 flex-col space-y-6 md:max-w-[calc(100%_-_286px)] md:space-y-8">
-          {/* お知らせ（開催中のイベント・サイトのお知らせ）は一番上 */}
-          <HomeQuickPreviewBar
-            events={data.eventPreviews}
-            featuredReleases={data.featuredReleaseList}
-            releaseList={data.releaseList}
-          />
+          {/* お知らせ（開催中のイベント・サイトのお知らせ）は一番上（日本語以外はおすすめ作品の下） */}
+          {isDefaultLocale && (
+            <HomeQuickPreviewBar
+              events={data.eventPreviews}
+              featuredReleases={data.featuredReleaseList}
+              releaseList={data.releaseList}
+            />
+          )}
           {/* おすすめ作品（先頭に宣伝中の作品を PR の印付きで、残りをおすすめで埋める）とユーザからの推薦は、お知らせのすぐ下で一番目立つ位置に。
               おすすめの先頭の作品をここに使う（その作品は下の推薦・ほかのおすすめには出さない） */}
           <ShelfTracker name="home_picks">
@@ -111,6 +117,13 @@ export function HomeFeedTabContent(
               )}
             />
           </ShelfTracker>
+          {!isDefaultLocale && (
+            <HomeQuickPreviewBar
+              events={data.eventPreviews}
+              featuredReleases={data.featuredReleaseList}
+              releaseList={data.releaseList}
+            />
+          )}
           {/* おすすめ作品（ユーザからの推薦）。サーバーで取った一覧をすぐ出す（スクロールやログイン確認を待たない） */}
           <HomeWorksUsersRecommendedSection
             works={

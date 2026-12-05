@@ -141,8 +141,8 @@ msgid "最近アクティブ"
 msgstr "Activo recientemente"
 
 #: app/components/home-international-hero.tsx
-msgid "毎日の無料の生成枚数"
-msgstr "imágenes gratis cada día"
+#~ msgid "毎日の無料の生成枚数"
+#~ msgstr "imágenes gratis cada día"
 
 #: app/components/genre-works/genre-works-config.ts
 msgid "雲の上のお城"
@@ -6484,6 +6484,7 @@ msgstr "Aipictors es una comunidad japonesa de arte IA para publicar y ver ilust
 msgid "プランの機能を試してみませんか"
 msgstr "¿Quieres probar las funciones de tu plan?"
 
+#: app/components/home-international-hero.tsx
 #: app/routes/($lang)._main._index/components/home-guest-hero.tsx
 msgid "毎日10枚"
 msgstr "10 al día"
@@ -7079,6 +7080,7 @@ msgstr "Deltamon (no SDXL)"
 msgid "いつのお題？"
 msgstr "¿De qué día?"
 
+#: app/components/home-international-hero.tsx
 #: app/routes/($lang)._main._index/components/home-guest-hero.tsx
 msgid "70万+"
 msgstr "700K+"
@@ -7332,8 +7334,8 @@ msgid "（個人）"
 msgstr "(individual)"
 
 #: app/components/home-international-hero.tsx
-msgid "無料で生成を始める"
-msgstr "Comenzar a generar gratis"
+#~ msgid "無料で生成を始める"
+#~ msgstr "Comenzar a generar gratis"
 
 #: app/routes/($lang).generation_.studio/utils/studio-catalog.ts
 msgid "建築"
@@ -13718,6 +13720,7 @@ msgstr "Ninguno"
 msgid "削除しています… {0} / {1}"
 msgstr "Eliminando… {0} / {1}"
 
+#: app/components/home-international-hero.tsx
 #: app/routes/($lang)._main._index/components/home-guest-hero.tsx
 msgid "登録ユーザー"
 msgstr "miembros"
@@ -21227,6 +21230,7 @@ msgstr "No fue aceptado antes de la fecha límite."
 msgid "{name}さんが実績「{highlightName}」を達成しました！投稿・いいね・毎日のログインでバッジを集めよう"
 msgstr "¡{name} ha conseguido el logro “{highlightName}”! Colecciona insignias publicando, dando me gusta e iniciando sesión todos los días"
 
+#: app/components/home-international-hero.tsx
 #: app/routes/($lang)._main._index/components/home-guest-hero.tsx
 msgid "無料で生成する"
 msgstr "Genera gratis"
@@ -21673,6 +21677,7 @@ msgctxt "server-error"
 msgid "ランキング形式を選択してください"
 msgstr "Por favor, selecciona un formato de ranking"
 
+#: app/components/home-international-hero.tsx
 #: app/routes/($lang)._main._index/components/home-guest-hero.tsx
 msgid "20万+"
 msgstr "200K+"
@@ -22751,6 +22756,7 @@ msgstr "Ejemplo de estilo"
 msgid "最終更新: 2026年11月"
 msgstr "Última actualización: noviembre de 2026"
 
+#: app/components/home-international-hero.tsx
 #: app/routes/($lang)._main._index/components/home-guest-hero.tsx
 msgid "見る・つくる・投稿する"
 msgstr "comparte arte IA"
@@ -27179,6 +27185,7 @@ msgstr "Versión web"
 msgid "サウンド"
 msgstr "Sonido"
 
+#: app/components/home-international-hero.tsx
 #: app/routes/($lang)._main._index/components/home-guest-hero.tsx
 msgid "AIイラストを、"
 msgstr "Mira, crea y "
@@ -37686,8 +37693,8 @@ msgid "登録用画像の生成に失敗しました"
 msgstr "Error al generar la imagen para el registro"
 
 #: app/components/home-international-hero.tsx
-msgid "プロンプト付きの AI 作品"
-msgstr "Obras de IA con prompts"
+#~ msgid "プロンプト付きの AI 作品"
+#~ msgstr "Obras de IA con prompts"
 
 #: app/lib/achievements/achievement-level-tier.ts
 #: app/lib/achievements/achievement-ui.ts
@@ -40653,8 +40660,8 @@ msgid "見下ろし"
 msgstr "Desde arriba"
 
 #: app/components/home-international-hero.tsx
-msgid "登録メンバー"
-msgstr "miembros registrados"
+#~ msgid "登録メンバー"
+#~ msgstr "miembros registrados"
 
 #: app/routes/($lang).settings.creator-rewards/components/creator-rewards-page.tsx
 msgid "明るい部屋で、書類を暗い色の机の上に置き、真上から撮ってください"
@@ -41824,6 +41831,7 @@ msgstr "Perfil, marco de avatar y marco de encabezado"
 msgid "ブックマークを変更できませんでした"
 msgstr "No se pudieron actualizar los marcadores"
 
+#: app/components/home-international-hero.tsx
 #: app/routes/($lang)._main._index/components/home-guest-hero.tsx
 msgid "無料で生成"
 msgstr "imágenes gratis"
@@ -42712,6 +42720,7 @@ msgctxt "Pickups"
 msgid "ピックアップ"
 msgstr "Destacados"
 
+#: app/components/home-international-hero.tsx
 #: app/routes/($lang)._main._index/components/home-guest-hero.tsx
 msgid "投稿作品"
 msgstr "obras"

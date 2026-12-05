@@ -105,8 +105,13 @@ export function HomeIndexPage(props: HomeIndexPageProps = {}) {
         onValueChange={handleTabChange}
         className="space-y-3"
       >
-        <HomeInternationalHero />
-        {currentTab === "home" && !isRankingOpen && <HomeGuestHero />}
+        {/* はじめての人への入口は「ホーム」タブだけ（ほかのタブでは作品を上に出す） */}
+        {currentTab === "home" && !isRankingOpen && (
+          <>
+            <HomeInternationalHero />
+            <HomeGuestHero />
+          </>
+        )}
         {/* ヘッダー部分: タブ */}
         <div className="-mx-4 bg-background/98 px-4 py-1">
           <div className="flex items-center justify-between gap-x-3 md:gap-x-6">
