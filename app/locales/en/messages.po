@@ -9816,6 +9816,10 @@ msgstr " selected"
 msgid "もらったいいね"
 msgstr "Likes received"
 
+#: app/components/user/follow-relation-view.tsx
+msgid "相互のみ"
+msgstr "Mutuals only"
+
 #: app/routes/($lang).my._index/components/select-created-works-dialog-with-ids.tsx
 msgid "作品を選択解除"
 msgstr "Deselect work"
@@ -14832,6 +14836,10 @@ msgstr "No bookmarked posts yet"
 #: app/routes/($lang)._main.models.upload/components/user-model-upload-form.tsx
 msgid "モデルページを見る"
 msgstr "View model page"
+
+#: app/components/user/follow-relation-view.tsx
+msgid "条件に合うユーザーはいません"
+msgstr "No users match the criteria"
 
 #: app/routes/($lang)._main.themes.new/route.tsx
 msgid "お題に戻る"
@@ -22334,6 +22342,10 @@ msgstr "Prompts of popular works are aggregated by character, tag, and model."
 #: app/routes/($lang).generation_.studio/components/studio-page.tsx
 msgid "人物は {maxStudioPeople} 人まで置けます"
 msgstr "You can place up to {maxStudioPeople} people."
+
+#: app/components/user/follow-relation-view.tsx
+msgid "相互フォローで絞り込む"
+msgstr "Filter by mutual follows"
 
 #: app/config.ts
 msgctxt "meta"
@@ -40112,6 +40124,10 @@ msgstr "Post a request"
 msgid "開催期間"
 msgstr "Event period"
 
+#: app/components/user/follow-relation-view.tsx
+msgid "相互でない人"
+msgstr "Non-mutuals"
+
 #: app/lib/generation-sampler.ts
 msgid "ER SDE や新しいモデル向け"
 msgstr "For ER SDE and newer models"
@@ -40842,6 +40858,11 @@ msgstr "Enlarge this generation result"
 #: app/components/model-library/model-library-upload-dialog.tsx
 msgid "「{jobName}」をアップロードしました"
 msgstr "Uploaded \"{jobName}\""
+
+#: app/components/user/follow-relation-view.tsx
+msgctxt "All users"
+msgid "すべて"
+msgstr "All"
 
 #. placeholder {0}: recommended.qualityPrompt
 #: app/routes/($lang).generation._index/components/config-view/generation-model-section.tsx

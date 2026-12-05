@@ -9809,6 +9809,10 @@ msgstr " कृतियाँ चयनित"
 msgid "もらったいいね"
 msgstr "मिले लाइक"
 
+#: app/components/user/follow-relation-view.tsx
+msgid "相互のみ"
+msgstr "सिर्फ़ म्युचुअल"
+
 #: app/routes/($lang).my._index/components/select-created-works-dialog-with-ids.tsx
 msgid "作品を選択解除"
 msgstr "कृति को अचयनित करें"
@@ -14825,6 +14829,10 @@ msgstr "अभी तक कोई पोस्ट बुकमार्क न�
 #: app/routes/($lang)._main.models.upload/components/user-model-upload-form.tsx
 msgid "モデルページを見る"
 msgstr "मॉडल पेज देखें"
+
+#: app/components/user/follow-relation-view.tsx
+msgid "条件に合うユーザーはいません"
+msgstr "शर्तों से मेल खाने वाला कोई यूज़र नहीं है"
 
 #: app/routes/($lang)._main.themes.new/route.tsx
 msgid "お題に戻る"
@@ -22326,6 +22334,10 @@ msgstr "लोकप्रिय कृतियों के प्रॉम्
 #: app/routes/($lang).generation_.studio/components/studio-page.tsx
 msgid "人物は {maxStudioPeople} 人まで置けます"
 msgstr "आप {maxStudioPeople} लोगों तक को रख सकते हैं"
+
+#: app/components/user/follow-relation-view.tsx
+msgid "相互フォローで絞り込む"
+msgstr "म्युचुअल फ़ॉलो के आधार पर फ़िल्टर करें"
 
 #: app/config.ts
 msgctxt "meta"
@@ -40104,6 +40116,10 @@ msgstr "ओपन कमीशन पोस्ट करें"
 msgid "開催期間"
 msgstr "इवेंट की अवधि"
 
+#: app/components/user/follow-relation-view.tsx
+msgid "相互でない人"
+msgstr "जो म्युचुअल नहीं हैं"
+
 #: app/lib/generation-sampler.ts
 msgid "ER SDE や新しいモデル向け"
 msgstr "ER SDE और नए मॉडलों के लिए"
@@ -40834,6 +40850,11 @@ msgstr "इस जनरेशन रिज़ल्ट को बड़ा क�
 #: app/components/model-library/model-library-upload-dialog.tsx
 msgid "「{jobName}」をアップロードしました"
 msgstr "\"{jobName}\" अपलोड किया गया"
+
+#: app/components/user/follow-relation-view.tsx
+msgctxt "All users"
+msgid "すべて"
+msgstr "सभी"
 
 #. placeholder {0}: recommended.qualityPrompt
 #: app/routes/($lang).generation._index/components/config-view/generation-model-section.tsx

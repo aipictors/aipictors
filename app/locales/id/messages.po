@@ -9810,6 +9810,10 @@ msgstr " karya dipilih"
 msgid "もらったいいね"
 msgstr "Suka yang diterima"
 
+#: app/components/user/follow-relation-view.tsx
+msgid "相互のみ"
+msgstr "Hanya mutual"
+
 #: app/routes/($lang).my._index/components/select-created-works-dialog-with-ids.tsx
 msgid "作品を選択解除"
 msgstr "Batal pilih karya"
@@ -14826,6 +14830,10 @@ msgstr "Belum ada karya yang dimarkah"
 #: app/routes/($lang)._main.models.upload/components/user-model-upload-form.tsx
 msgid "モデルページを見る"
 msgstr "Lihat halaman model"
+
+#: app/components/user/follow-relation-view.tsx
+msgid "条件に合うユーザーはいません"
+msgstr "Tidak ada pengguna yang sesuai dengan kriteria"
 
 #: app/routes/($lang)._main.themes.new/route.tsx
 msgid "お題に戻る"
@@ -22328,6 +22336,10 @@ msgstr "Prompt dari karya populer diagregat berdasarkan karakter, tag, dan model
 #: app/routes/($lang).generation_.studio/components/studio-page.tsx
 msgid "人物は {maxStudioPeople} 人まで置けます"
 msgstr "Anda dapat menempatkan hingga {maxStudioPeople} orang."
+
+#: app/components/user/follow-relation-view.tsx
+msgid "相互フォローで絞り込む"
+msgstr "Filter berdasarkan mutual"
 
 #: app/config.ts
 msgctxt "meta"
@@ -40106,6 +40118,10 @@ msgstr "Buka komisi"
 msgid "開催期間"
 msgstr "Periode event"
 
+#: app/components/user/follow-relation-view.tsx
+msgid "相互でない人"
+msgstr "Bukan mutual"
+
 #: app/lib/generation-sampler.ts
 msgid "ER SDE や新しいモデル向け"
 msgstr "Untuk ER SDE dan model baru"
@@ -40836,6 +40852,11 @@ msgstr "Perbesar hasil pembuatan ini"
 #: app/components/model-library/model-library-upload-dialog.tsx
 msgid "「{jobName}」をアップロードしました"
 msgstr "Telah mengunggah “{jobName}”"
+
+#: app/components/user/follow-relation-view.tsx
+msgctxt "All users"
+msgid "すべて"
+msgstr "Semua"
 
 #. placeholder {0}: recommended.qualityPrompt
 #: app/routes/($lang).generation._index/components/config-view/generation-model-section.tsx

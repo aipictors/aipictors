@@ -9810,6 +9810,10 @@ msgstr " valda verk"
 msgid "もらったいいね"
 msgstr "Mottagna gilla-markeringar"
 
+#: app/components/user/follow-relation-view.tsx
+msgid "相互のみ"
+msgstr "Endast ömsesidiga"
+
 #: app/routes/($lang).my._index/components/select-created-works-dialog-with-ids.tsx
 msgid "作品を選択解除"
 msgstr "Avmarkera verk"
@@ -14826,6 +14830,10 @@ msgstr "Inga bokmärkta verk ännu"
 #: app/routes/($lang)._main.models.upload/components/user-model-upload-form.tsx
 msgid "モデルページを見る"
 msgstr "Visa modellsida"
+
+#: app/components/user/follow-relation-view.tsx
+msgid "条件に合うユーザーはいません"
+msgstr "Inga användare matchar kriterierna"
 
 #: app/routes/($lang)._main.themes.new/route.tsx
 msgid "お題に戻る"
@@ -22328,6 +22336,10 @@ msgstr "Prompter från populära verk sammanställs efter karaktär, tagg och mo
 #: app/routes/($lang).generation_.studio/components/studio-page.tsx
 msgid "人物は {maxStudioPeople} 人まで置けます"
 msgstr "Du kan placera upp till {maxStudioPeople} personer."
+
+#: app/components/user/follow-relation-view.tsx
+msgid "相互フォローで絞り込む"
+msgstr "Filtrera efter ömsesidiga följare"
 
 #: app/config.ts
 msgctxt "meta"
@@ -40106,6 +40118,10 @@ msgstr "Publicera en beställning"
 msgid "開催期間"
 msgstr "Evenemangsperiod"
 
+#: app/components/user/follow-relation-view.tsx
+msgid "相互でない人"
+msgstr "Ej ömsesidiga"
+
 #: app/lib/generation-sampler.ts
 msgid "ER SDE や新しいモデル向け"
 msgstr "För ER SDE och nyare modeller"
@@ -40836,6 +40852,11 @@ msgstr "Förstora detta genereringsresultat"
 #: app/components/model-library/model-library-upload-dialog.tsx
 msgid "「{jobName}」をアップロードしました"
 msgstr "Laddade upp ”{jobName}”"
+
+#: app/components/user/follow-relation-view.tsx
+msgctxt "All users"
+msgid "すべて"
+msgstr "Alla"
 
 #. placeholder {0}: recommended.qualityPrompt
 #: app/routes/($lang).generation._index/components/config-view/generation-model-section.tsx

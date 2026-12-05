@@ -9810,6 +9810,10 @@ msgstr " selezionate"
 msgid "もらったいいね"
 msgstr "Mi piace ricevuti"
 
+#: app/components/user/follow-relation-view.tsx
+msgid "相互のみ"
+msgstr "Solo utenti seguiti reciprocamente"
+
 #: app/routes/($lang).my._index/components/select-created-works-dialog-with-ids.tsx
 msgid "作品を選択解除"
 msgstr "Deseleziona opera"
@@ -14826,6 +14830,10 @@ msgstr "Nessuna opera nei segnalibri"
 #: app/routes/($lang)._main.models.upload/components/user-model-upload-form.tsx
 msgid "モデルページを見る"
 msgstr "Vedi la pagina del modello"
+
+#: app/components/user/follow-relation-view.tsx
+msgid "条件に合うユーザーはいません"
+msgstr "Nessun utente soddisfa i criteri"
 
 #: app/routes/($lang)._main.themes.new/route.tsx
 msgid "お題に戻る"
@@ -22329,6 +22337,10 @@ msgstr "I prompt delle opere popolari sono raggruppati per personaggio, tag e mo
 #: app/routes/($lang).generation_.studio/components/studio-page.tsx
 msgid "人物は {maxStudioPeople} 人まで置けます"
 msgstr "Puoi posizionare fino a {maxStudioPeople} persone."
+
+#: app/components/user/follow-relation-view.tsx
+msgid "相互フォローで絞り込む"
+msgstr "Filtra per utenti seguiti reciprocamente"
 
 #: app/config.ts
 msgctxt "meta"
@@ -40107,6 +40119,10 @@ msgstr "Pubblica una commissione"
 msgid "開催期間"
 msgstr "Durata dell'evento"
 
+#: app/components/user/follow-relation-view.tsx
+msgid "相互でない人"
+msgstr "Non seguiti reciprocamente"
+
 #: app/lib/generation-sampler.ts
 msgid "ER SDE や新しいモデル向け"
 msgstr "Per ER SDE e modelli più recenti"
@@ -40837,6 +40853,11 @@ msgstr "Ingrandisci questo risultato di generazione"
 #: app/components/model-library/model-library-upload-dialog.tsx
 msgid "「{jobName}」をアップロードしました"
 msgstr "Hai caricato “{jobName}”"
+
+#: app/components/user/follow-relation-view.tsx
+msgctxt "All users"
+msgid "すべて"
+msgstr "Tutti"
 
 #. placeholder {0}: recommended.qualityPrompt
 #: app/routes/($lang).generation._index/components/config-view/generation-model-section.tsx

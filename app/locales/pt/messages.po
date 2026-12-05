@@ -9809,6 +9809,10 @@ msgstr " selecionadas"
 msgid "もらったいいね"
 msgstr "Curtidas recebidas"
 
+#: app/components/user/follow-relation-view.tsx
+msgid "相互のみ"
+msgstr "Apenas mútuos"
+
 #: app/routes/($lang).my._index/components/select-created-works-dialog-with-ids.tsx
 msgid "作品を選択解除"
 msgstr "Desmarcar obra"
@@ -14825,6 +14829,10 @@ msgstr "Ainda não há obras nos favoritos"
 #: app/routes/($lang)._main.models.upload/components/user-model-upload-form.tsx
 msgid "モデルページを見る"
 msgstr "Ver página do modelo"
+
+#: app/components/user/follow-relation-view.tsx
+msgid "条件に合うユーザーはいません"
+msgstr "Nenhum usuário corresponde aos critérios"
 
 #: app/routes/($lang)._main.themes.new/route.tsx
 msgid "お題に戻る"
@@ -22327,6 +22335,10 @@ msgstr "Prompts de obras populares são agregados por personagem, tag e modelo."
 #: app/routes/($lang).generation_.studio/components/studio-page.tsx
 msgid "人物は {maxStudioPeople} 人まで置けます"
 msgstr "Você pode colocar até {maxStudioPeople} pessoas."
+
+#: app/components/user/follow-relation-view.tsx
+msgid "相互フォローで絞り込む"
+msgstr "Filtrar por seguidores mútuos"
 
 #: app/config.ts
 msgctxt "meta"
@@ -40105,6 +40117,10 @@ msgstr "Publicar encomenda"
 msgid "開催期間"
 msgstr "Período do evento"
 
+#: app/components/user/follow-relation-view.tsx
+msgid "相互でない人"
+msgstr "Não mútuos"
+
 #: app/lib/generation-sampler.ts
 msgid "ER SDE や新しいモデル向け"
 msgstr "Para ER SDE e modelos mais recentes"
@@ -40835,6 +40851,11 @@ msgstr "Ampliar este resultado de geração"
 #: app/components/model-library/model-library-upload-dialog.tsx
 msgid "「{jobName}」をアップロードしました"
 msgstr "Upload de “{jobName}” concluído"
+
+#: app/components/user/follow-relation-view.tsx
+msgctxt "All users"
+msgid "すべて"
+msgstr "Todos"
 
 #. placeholder {0}: recommended.qualityPrompt
 #: app/routes/($lang).generation._index/components/config-view/generation-model-section.tsx

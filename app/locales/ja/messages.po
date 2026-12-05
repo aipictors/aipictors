@@ -9809,6 +9809,10 @@ msgstr " 作品を選択中"
 msgid "もらったいいね"
 msgstr "もらったいいね"
 
+#: app/components/user/follow-relation-view.tsx
+msgid "相互のみ"
+msgstr "相互のみ"
+
 #: app/routes/($lang).my._index/components/select-created-works-dialog-with-ids.tsx
 msgid "作品を選択解除"
 msgstr "作品を選択解除"
@@ -14825,6 +14829,10 @@ msgstr "ブックマークした作品はまだありません"
 #: app/routes/($lang)._main.models.upload/components/user-model-upload-form.tsx
 msgid "モデルページを見る"
 msgstr "モデルページを見る"
+
+#: app/components/user/follow-relation-view.tsx
+msgid "条件に合うユーザーはいません"
+msgstr "条件に合うユーザーはいません"
 
 #: app/routes/($lang)._main.themes.new/route.tsx
 msgid "お題に戻る"
@@ -22327,6 +22335,10 @@ msgstr "キャラクター・タグ・モデルごとに、人気作品の呪文
 #: app/routes/($lang).generation_.studio/components/studio-page.tsx
 msgid "人物は {maxStudioPeople} 人まで置けます"
 msgstr "人物は {maxStudioPeople} 人まで置けます"
+
+#: app/components/user/follow-relation-view.tsx
+msgid "相互フォローで絞り込む"
+msgstr "相互フォローで絞り込む"
 
 #: app/config.ts
 msgctxt "meta"
@@ -40105,6 +40117,10 @@ msgstr "募集する"
 msgid "開催期間"
 msgstr "開催期間"
 
+#: app/components/user/follow-relation-view.tsx
+msgid "相互でない人"
+msgstr "相互でない人"
+
 #: app/lib/generation-sampler.ts
 msgid "ER SDE や新しいモデル向け"
 msgstr "ER SDE や新しいモデル向け"
@@ -40835,6 +40851,11 @@ msgstr "この生成結果を拡大して表示"
 #: app/components/model-library/model-library-upload-dialog.tsx
 msgid "「{jobName}」をアップロードしました"
 msgstr "「{jobName}」をアップロードしました"
+
+#: app/components/user/follow-relation-view.tsx
+msgctxt "All users"
+msgid "すべて"
+msgstr "すべて"
 
 #. placeholder {0}: recommended.qualityPrompt
 #: app/routes/($lang).generation._index/components/config-view/generation-model-section.tsx

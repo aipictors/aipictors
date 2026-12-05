@@ -9810,6 +9810,10 @@ msgstr " tác phẩm được chọn"
 msgid "もらったいいね"
 msgstr "Lượt thích đã nhận"
 
+#: app/components/user/follow-relation-view.tsx
+msgid "相互のみ"
+msgstr "Chỉ những người theo dõi lẫn nhau"
+
 #: app/routes/($lang).my._index/components/select-created-works-dialog-with-ids.tsx
 msgid "作品を選択解除"
 msgstr "Bỏ chọn tác phẩm"
@@ -14826,6 +14830,10 @@ msgstr "Chưa có tác phẩm nào được đánh dấu trang"
 #: app/routes/($lang)._main.models.upload/components/user-model-upload-form.tsx
 msgid "モデルページを見る"
 msgstr "Xem trang mô hình"
+
+#: app/components/user/follow-relation-view.tsx
+msgid "条件に合うユーザーはいません"
+msgstr "Không có người dùng nào khớp với tiêu chí"
 
 #: app/routes/($lang)._main.themes.new/route.tsx
 msgid "お題に戻る"
@@ -22328,6 +22336,10 @@ msgstr "Prompt của các tác phẩm phổ biến được tổng hợp theo nh
 #: app/routes/($lang).generation_.studio/components/studio-page.tsx
 msgid "人物は {maxStudioPeople} 人まで置けます"
 msgstr "Bạn có thể đặt tối đa {maxStudioPeople} người."
+
+#: app/components/user/follow-relation-view.tsx
+msgid "相互フォローで絞り込む"
+msgstr "Lọc theo người theo dõi lẫn nhau"
 
 #: app/config.ts
 msgctxt "meta"
@@ -40106,6 +40118,10 @@ msgstr "Đăng yêu cầu"
 msgid "開催期間"
 msgstr "Thời gian diễn ra"
 
+#: app/components/user/follow-relation-view.tsx
+msgid "相互でない人"
+msgstr "Người không theo dõi lẫn nhau"
+
 #: app/lib/generation-sampler.ts
 msgid "ER SDE や新しいモデル向け"
 msgstr "Dành cho ER SDE và các mô hình mới hơn"
@@ -40836,6 +40852,11 @@ msgstr "Phóng to kết quả tạo này"
 #: app/components/model-library/model-library-upload-dialog.tsx
 msgid "「{jobName}」をアップロードしました"
 msgstr "Đã tải lên “{jobName}”"
+
+#: app/components/user/follow-relation-view.tsx
+msgctxt "All users"
+msgid "すべて"
+msgstr "Tất cả"
 
 #. placeholder {0}: recommended.qualityPrompt
 #: app/routes/($lang).generation._index/components/config-view/generation-model-section.tsx

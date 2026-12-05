@@ -9809,6 +9809,10 @@ msgstr " 件作品已選取"
 msgid "もらったいいね"
 msgstr "獲得的讚"
 
+#: app/components/user/follow-relation-view.tsx
+msgid "相互のみ"
+msgstr "僅限互追"
+
 #: app/routes/($lang).my._index/components/select-created-works-dialog-with-ids.tsx
 msgid "作品を選択解除"
 msgstr "取消選擇作品"
@@ -14825,6 +14829,10 @@ msgstr "還沒有加入書籤的作品"
 #: app/routes/($lang)._main.models.upload/components/user-model-upload-form.tsx
 msgid "モデルページを見る"
 msgstr "查看模型頁面"
+
+#: app/components/user/follow-relation-view.tsx
+msgid "条件に合うユーザーはいません"
+msgstr "沒有符合條件的使用者"
 
 #: app/routes/($lang)._main.themes.new/route.tsx
 msgid "お題に戻る"
@@ -22327,6 +22335,10 @@ msgstr "依據角色、標籤、模型，彙整了熱門作品的提示詞"
 #: app/routes/($lang).generation_.studio/components/studio-page.tsx
 msgid "人物は {maxStudioPeople} 人まで置けます"
 msgstr "最多可放置 {maxStudioPeople} 人"
+
+#: app/components/user/follow-relation-view.tsx
+msgid "相互フォローで絞り込む"
+msgstr "以互追對象篩選"
 
 #: app/config.ts
 msgctxt "meta"
@@ -40105,6 +40117,10 @@ msgstr "發布徵稿"
 msgid "開催期間"
 msgstr "舉辦期間"
 
+#: app/components/user/follow-relation-view.tsx
+msgid "相互でない人"
+msgstr "非互追對象"
+
 #: app/lib/generation-sampler.ts
 msgid "ER SDE や新しいモデル向け"
 msgstr "適用 ER SDE 與較新的模型"
@@ -40835,6 +40851,11 @@ msgstr "放大檢視此生成結果"
 #: app/components/model-library/model-library-upload-dialog.tsx
 msgid "「{jobName}」をアップロードしました"
 msgstr "已上傳「{jobName}」"
+
+#: app/components/user/follow-relation-view.tsx
+msgctxt "All users"
+msgid "すべて"
+msgstr "全部"
 
 #. placeholder {0}: recommended.qualityPrompt
 #: app/routes/($lang).generation._index/components/config-view/generation-model-section.tsx

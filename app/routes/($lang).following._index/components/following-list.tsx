@@ -25,7 +25,10 @@ export function FollowingList() {
       where: {
         orderBy: params.orderBy,
         sort: params.sort,
+        isMutual: params.isMutual,
       },
+      isMutual: params.isMutual,
+      isFiltered: params.isMutual !== undefined,
     },
   })
 
@@ -38,6 +41,7 @@ export function FollowingList() {
       users={user?.followees}
       followingCount={user?.followeesCount}
       followersCount={user?.followersCount}
+      filteredCount={user?.filteredFolloweesCount}
       isLoading={loading}
       hasError={error !== undefined}
       onRefresh={() => refetch()}
@@ -52,12 +56,15 @@ const followingListQuery = graphql(
     $limit: Int!,
     $withWorks: Boolean!,
     $worksWhere: UserWorksWhereInput,
-    $where: FolloweesWhereInput
+    $where: FolloweesWhereInput,
+    $isMutual: Boolean,
+    $isFiltered: Boolean!
   ) {
     user(id: $userId) {
       id
       followeesCount
       followersCount
+      filteredFolloweesCount(isMutual: $isMutual) @include(if: $isFiltered)
       followees(offset: $offset, limit: $limit, where: $where) {
         id
         ...FollowRelationUser

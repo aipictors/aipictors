@@ -9,6 +9,12 @@ import {
 } from "lucide-react"
 import { useContext } from "react"
 import { FollowButton } from "~/components/button/follow-button"
+import {
+  MUTUAL_FILTER_OPTIONS,
+  type MutualFilter,
+  toIsMutual,
+  toMutualFilter,
+} from "~/components/user/follow-relation-mutual-filter"
 import { LikeButton } from "~/components/like-button"
 import { LoginDialogButton } from "~/components/login-dialog-button"
 import { ResponsivePagination } from "~/components/responsive-pagination"
@@ -122,6 +128,8 @@ export function useFollowRelationParams() {
         option.sort === searchParams.get("sort"),
     ) ?? SORT_OPTIONS[0]
 
+  const mutualFilter = toMutualFilter(searchParams.get("mutual"))
+
   const isSensitivePage = /(^|\/)r(\/|$)/.test(location.pathname)
 
   const update = (values: Record<string, string>) => {
@@ -138,6 +146,8 @@ export function useFollowRelationParams() {
     perPage,
     orderBy: sortOption.orderBy,
     sort: sortOption.sort,
+    mutualFilter,
+    isMutual: toIsMutual(mutualFilter),
     isSensitivePage,
     worksWhere: {
       ratings: isSensitivePage
@@ -147,6 +157,8 @@ export function useFollowRelationParams() {
     setMode: (value: Mode) => update({ mode: value }),
     setPage: (value: number) => update({ page: value.toString() }),
     setPerPage: (value: string) => update({ perPage: value, page: "0" }),
+    setMutualFilter: (value: MutualFilter) =>
+      update({ mutual: value, page: "0" }),
     setSortValue: (value: string) => {
       const [orderBy, sort] = value.split(":")
       update({ orderBy, sort, page: "0" })
@@ -160,6 +172,10 @@ type Props = {
   users: RelationUser[] | undefined
   followingCount: number | undefined
   followersCount: number | undefined
+  /**
+   * 相互フォローで絞り込んだときの人数（絞り込んでいないときは undefined）
+   */
+  filteredCount: number | undefined
   isLoading: boolean
   hasError: boolean
   onRefresh: () => void
@@ -173,11 +189,36 @@ export function FollowRelationView(props: Props) {
   const authContext = useContext(AuthContext)
   const { kind, params, users } = props
 
+  const isFiltered = params.mutualFilter !== "all"
+
   const total =
-    (kind === "following" ? props.followingCount : props.followersCount) ?? 0
+    (isFiltered
+      ? props.filteredCount
+      : kind === "following"
+        ? props.followingCount
+        : props.followersCount) ?? 0
 
   const prefix = params.isSensitivePage ? "/r" : ""
-  const modeQuery = params.mode === "simple" ? "?mode=simple" : ""
+  const tabSearchParams = new URLSearchParams()
+  if (params.mode === "simple") {
+    tabSearchParams.set("mode", "simple")
+  }
+  if (params.mutualFilter !== "all") {
+    tabSearchParams.set("mutual", params.mutualFilter)
+  }
+  const modeQuery =
+    tabSearchParams.size > 0 ? `?${tabSearchParams.toString()}` : ""
+
+  const mutualFilterLabel = (filter: MutualFilter) => {
+    switch (filter) {
+      case "mutual":
+        return t`相互のみ`
+      case "notMutual":
+        return t`相互でない人`
+      default:
+        return t({ message: `すべて`, context: "All users" })
+    }
+  }
 
   const sortLabel = (option: { orderBy: OrderBy; sort: Sort }) => {
     switch (toSortValue(option)) {
@@ -237,6 +278,26 @@ export function FollowRelationView(props: Props) {
           isActive={kind === "followers"}
         />
       </nav>
+
+      <div
+        className="flex gap-1.5 pt-3"
+        role="group"
+        aria-label={t`相互フォローで絞り込む`}
+      >
+        {MUTUAL_FILTER_OPTIONS.map((filter) => (
+          <Button
+            key={filter}
+            type="button"
+            size="sm"
+            variant={params.mutualFilter === filter ? "default" : "secondary"}
+            className="h-8 rounded-full px-3 text-xs"
+            aria-pressed={params.mutualFilter === filter}
+            onClick={() => params.setMutualFilter(filter)}
+          >
+            {mutualFilterLabel(filter)}
+          </Button>
+        ))}
+      </div>
 
       <div className="flex items-center gap-2 py-3">
         <Select
@@ -322,15 +383,19 @@ export function FollowRelationView(props: Props) {
         </div>
       )}
 
-      {users !== undefined && total === 0 && (
+      {users !== undefined &&
+        total === 0 &&
+        !(isFiltered && props.filteredCount === undefined) && (
         <div className="flex flex-col items-center gap-3 py-20 text-center">
           <UsersIcon className="size-10 text-muted-foreground" />
           <p className="text-muted-foreground text-sm">
-            {kind === "following"
-              ? t`まだ誰もフォローしていません`
-              : t`まだフォロワーはいません`}
+            {isFiltered
+              ? t`条件に合うユーザーはいません`
+              : kind === "following"
+                ? t`まだ誰もフォローしていません`
+                : t`まだフォロワーはいません`}
           </p>
-          {kind === "following" && (
+          {kind === "following" && !isFiltered && (
             <Button asChild variant="secondary">
               <Link to="/">
                 {t({ message: `作品を見に行く`, context: "Explore works" })}

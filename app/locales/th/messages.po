@@ -9810,6 +9810,10 @@ msgstr " ผลงานที่เลือก"
 msgid "もらったいいね"
 msgstr "ถูกใจที่ได้รับ"
 
+#: app/components/user/follow-relation-view.tsx
+msgid "相互のみ"
+msgstr "เฉพาะคนที่ติดตามกันและกัน"
+
 #: app/routes/($lang).my._index/components/select-created-works-dialog-with-ids.tsx
 msgid "作品を選択解除"
 msgstr "ยกเลิกการเลือกผลงาน"
@@ -14826,6 +14830,10 @@ msgstr "ยังไม่มีผลงานที่บุ๊กมาร์
 #: app/routes/($lang)._main.models.upload/components/user-model-upload-form.tsx
 msgid "モデルページを見る"
 msgstr "ดูหน้าโมเดล"
+
+#: app/components/user/follow-relation-view.tsx
+msgid "条件に合うユーザーはいません"
+msgstr "ไม่พบผู้ใช้ที่ตรงกับเงื่อนไข"
 
 #: app/routes/($lang)._main.themes.new/route.tsx
 msgid "お題に戻る"
@@ -22329,6 +22337,10 @@ msgstr "รวบรวมพรอมต์ของผลงานยอดน
 #: app/routes/($lang).generation_.studio/components/studio-page.tsx
 msgid "人物は {maxStudioPeople} 人まで置けます"
 msgstr "วางตัวละครได้สูงสุด {maxStudioPeople} คน"
+
+#: app/components/user/follow-relation-view.tsx
+msgid "相互フォローで絞り込む"
+msgstr "กรองเฉพาะคนที่ติดตามกันและกัน"
 
 #: app/config.ts
 msgctxt "meta"
@@ -40107,6 +40119,10 @@ msgstr "โพสต์คอมมิชชัน"
 msgid "開催期間"
 msgstr "ระยะเวลาอีเวนต์"
 
+#: app/components/user/follow-relation-view.tsx
+msgid "相互でない人"
+msgstr "คนที่ไม่ได้ติดตามกันและกัน"
+
 #: app/lib/generation-sampler.ts
 msgid "ER SDE や新しいモデル向け"
 msgstr "สำหรับ ER SDE และโมเดลใหม่ๆ"
@@ -40837,6 +40853,11 @@ msgstr "ขยายผลลัพธ์การสร้างนี้"
 #: app/components/model-library/model-library-upload-dialog.tsx
 msgid "「{jobName}」をアップロードしました"
 msgstr "อัปโหลด “{jobName}” แล้ว"
+
+#: app/components/user/follow-relation-view.tsx
+msgctxt "All users"
+msgid "すべて"
+msgstr "ทั้งหมด"
 
 #. placeholder {0}: recommended.qualityPrompt
 #: app/routes/($lang).generation._index/components/config-view/generation-model-section.tsx

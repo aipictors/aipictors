@@ -9809,6 +9809,10 @@ msgstr " 개 작품 선택 중"
 msgid "もらったいいね"
 msgstr "받은 좋아요"
 
+#: app/components/user/follow-relation-view.tsx
+msgid "相互のみ"
+msgstr "맞팔로우만"
+
 #: app/routes/($lang).my._index/components/select-created-works-dialog-with-ids.tsx
 msgid "作品を選択解除"
 msgstr "작품 선택 해제"
@@ -14825,6 +14829,10 @@ msgstr "북마크한 작품이 아직 없어요"
 #: app/routes/($lang)._main.models.upload/components/user-model-upload-form.tsx
 msgid "モデルページを見る"
 msgstr "모델 페이지 보기"
+
+#: app/components/user/follow-relation-view.tsx
+msgid "条件に合うユーザーはいません"
+msgstr "조건에 맞는 사용자가 없습니다"
 
 #: app/routes/($lang)._main.themes.new/route.tsx
 msgid "お題に戻る"
@@ -22326,6 +22334,10 @@ msgstr "캐릭터, 태그, 모델별로 인기 작품의 프롬프트를 집계�
 #: app/routes/($lang).generation_.studio/components/studio-page.tsx
 msgid "人物は {maxStudioPeople} 人まで置けます"
 msgstr "인물은 {maxStudioPeople}명까지 배치할 수 있습니다."
+
+#: app/components/user/follow-relation-view.tsx
+msgid "相互フォローで絞り込む"
+msgstr "맞팔로우로 필터링"
 
 #: app/config.ts
 msgctxt "meta"
@@ -40104,6 +40116,10 @@ msgstr "모집하기"
 msgid "開催期間"
 msgstr "개최 기간"
 
+#: app/components/user/follow-relation-view.tsx
+msgid "相互でない人"
+msgstr "맞팔로우가 아닌 사람"
+
 #: app/lib/generation-sampler.ts
 msgid "ER SDE や新しいモデル向け"
 msgstr "ER SDE나 새로운 모델용"
@@ -40834,6 +40850,11 @@ msgstr "이 생성 결과 확대 보기"
 #: app/components/model-library/model-library-upload-dialog.tsx
 msgid "「{jobName}」をアップロードしました"
 msgstr "‘{jobName}’을(를) 업로드했어요"
+
+#: app/components/user/follow-relation-view.tsx
+msgctxt "All users"
+msgid "すべて"
+msgstr "전체"
 
 #. placeholder {0}: recommended.qualityPrompt
 #: app/routes/($lang).generation._index/components/config-view/generation-model-section.tsx

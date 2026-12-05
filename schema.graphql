@@ -2313,6 +2313,9 @@ enum FolloweeOrderBy {
 }
 
 input FolloweesWhereInput {
+  """相互フォローで絞り込む（true: 相互の人だけ、false: 相互でない人だけ、未指定: すべて）"""
+  isMutual: Boolean
+
   """ソート"""
   orderBy: FolloweeOrderBy
 
@@ -2336,6 +2339,9 @@ enum FollowerOrderBy {
 }
 
 input FollowerWhereInput {
+  """相互フォローで絞り込む（true: 相互の人だけ、false: 相互でない人だけ、未指定: すべて）"""
+  isMutual: Boolean
+
   """ソート"""
   orderBy: FollowerOrderBy
 
@@ -7047,6 +7053,12 @@ type UserNode implements Node {
 
   """ピックアップ作品"""
   featuredWorks: [WorkNode!]
+
+  """相互フォローの絞り込みを足したフォロー中の人数（退会した人は数えない）"""
+  filteredFolloweesCount(isMutual: Boolean): Int!
+
+  """相互フォローの絞り込みを足したフォロワーの人数（退会した人は数えない）"""
+  filteredFollowersCount(isMutual: Boolean): Int!
 
   """最終投稿日時"""
   finalPostedAt: Int
