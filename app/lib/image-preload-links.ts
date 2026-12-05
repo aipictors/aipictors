@@ -15,9 +15,11 @@ const attr = (tag: string, name: string): string | undefined => {
 }
 
 /**
- * Link ヘッダーの値（1 枚につき 1 つ）。最大 limit 枚
+ * Link ヘッダーの値（1 枚につき 1 つ）。最大 limit 枚。
+ * ほとんどのページの優先画像は 1・2 枚。海外版のトップはスマホの最初の画面におすすめの 2 段目まで入り、
+ * 一番大きく見えるのが 3・4 枚目（大きいカード）なので 4 枚まで入れる
  */
-export const toImagePreloadLinks = (html: string, limit = 2): string[] => {
+export const toImagePreloadLinks = (html: string, limit = 4): string[] => {
   const links: string[] = []
   for (const match of html.matchAll(IMG_TAG)) {
     if (links.length >= limit) break
