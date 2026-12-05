@@ -1,5 +1,5 @@
 import { type FragmentOf, graphql } from "gql.tada"
-import { PhotoAlbumWorkFragment } from "~/components/responsive-photo-works-album"
+import { PhotoAlbumListWorkFragment } from "~/components/responsive-photo-works-album"
 import {
   StyleCreatorFragment,
   type StyleCreatorItem,
@@ -33,7 +33,7 @@ const workDiscoverySharedQuery = graphql(
     $tagLocales: [String!]
   ) {
     newWorks: works(offset: 0, limit: 24, where: $newWhere) {
-      ...PhotoAlbumWork
+      ...PhotoAlbumListWork
     }
     hotTags @skip(if: $isSensitive) {
       name
@@ -54,35 +54,35 @@ const workDiscoverySharedQuery = graphql(
     workAwards(offset: 0, limit: 20, where: $awardsWhere) {
       id
       work {
-        ...PhotoAlbumWork
+        ...PhotoAlbumListWork
       }
     }
     olderWorkAwards: workAwards(offset: 0, limit: 20, where: $olderAwardsWhere) {
       id
       work {
-        ...PhotoAlbumWork
+        ...PhotoAlbumListWork
       }
     }
   }`,
-  [PhotoAlbumWorkFragment],
+  [PhotoAlbumListWorkFragment],
 )
 
 const workDiscoveryTagQuery = graphql(
   `query WorkDiscoveryTag($where: WorksWhereInput!) {
     tagWorks(offset: 0, limit: 32, where: $where) {
-      ...PhotoAlbumWork
+      ...PhotoAlbumListWork
     }
   }`,
-  [PhotoAlbumWorkFragment],
+  [PhotoAlbumListWorkFragment],
 )
 
 const workDiscoveryThemeQuery = graphql(
   `query WorkDiscoveryTheme($where: WorksWhereInput!) {
     works(offset: 0, limit: 16, where: $where) {
-      ...PhotoAlbumWork
+      ...PhotoAlbumListWork
     }
   }`,
-  [PhotoAlbumWorkFragment],
+  [PhotoAlbumListWorkFragment],
 )
 
 const workDiscoveryModelQuery = graphql(
@@ -90,11 +90,11 @@ const workDiscoveryModelQuery = graphql(
     # works の modelNames は並び順を付けると効かないので、モデルのページと同じ aiModel.works で取る
     aiModel(where: { search: $modelName }) {
       works(offset: 0, limit: 24, where: $where) {
-        ...PhotoAlbumWork
+        ...PhotoAlbumListWork
       }
     }
   }`,
-  [PhotoAlbumWorkFragment],
+  [PhotoAlbumListWorkFragment],
 )
 
 const workDiscoveryStyleQuery = graphql(
@@ -106,7 +106,7 @@ const workDiscoveryStyleQuery = graphql(
   [StyleCreatorFragment],
 )
 
-type DiscoveryWork = FragmentOf<typeof PhotoAlbumWorkFragment>
+type DiscoveryWork = FragmentOf<typeof PhotoAlbumListWorkFragment>
 
 type DiscoveryTarget = {
   id: string

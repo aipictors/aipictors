@@ -27,6 +27,7 @@ import {
   sensitiveWorkArticleFragment,
   type workArticleFragment,
 } from "~/routes/($lang)._main.posts.$post._index/components/work-article"
+import { trimDiscoveryTranslations } from "~/routes/($lang)._main.posts.$post._index/utils/work-discovery"
 import { fetchWorkDiscovery } from "~/routes/($lang)._main.posts.$post._index/utils/work-discovery.server"
 import { buildWorkMetaDescription } from "~/routes/($lang)._main.posts.$post._index/utils/work-meta-description"
 import { SensitiveWorkContainer } from "~/routes/($lang)._main.r.posts.$post._index/components/sensitive-work-container"
@@ -139,7 +140,10 @@ export async function loader(props: LoaderFunctionArgs) {
     {
       post: props.params.post,
       work: workResp.data.work,
-      discovery: discoveryResult.discovery,
+      discovery: trimDiscoveryTranslations(
+        discoveryResult.discovery,
+        toLocaleFromLang(props.params.lang),
+      ),
     },
     {
       headers: {

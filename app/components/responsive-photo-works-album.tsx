@@ -27,7 +27,7 @@ import { toResizedImageSrcSet } from "~/utils/resized-image-url"
 import { toIconImageUrl } from "~/utils/with-icon-url-fallback"
 
 type Props = {
-  works: FragmentOf<typeof PhotoAlbumWorkFragment>[]
+  works: FragmentOf<typeof PhotoAlbumListWorkFragment>[]
   targetRowHeight?: number
   direction?: "rows" | "columns"
   priorityCount?: number
@@ -55,7 +55,7 @@ type Props = {
    * fillRows のとき、最後の行の穴を埋めるのに使う作品（推薦が少ないときのおすすめなど）。
    * 画面幅ごとに足りない分だけ後ろに出す
    */
-  padWorks?: FragmentOf<typeof PhotoAlbumWorkFragment>[]
+  padWorks?: FragmentOf<typeof PhotoAlbumListWorkFragment>[]
   /** 作品の画像の上に重ねるもの（おすすめの「興味なし」など） */
   renderItemOverlay?: (workId: string) => React.ReactNode
   /**
@@ -78,7 +78,7 @@ const SQUARE_GRID_CLASS =
 const SQUARE_GRID_SIZES =
   "(min-width: 1536px) 15vw, (min-width: 1280px) 18vw, (min-width: 768px) 23vw, (min-width: 640px) 31vw, 48vw"
 
-const isSensitiveWork = (work: FragmentOf<typeof PhotoAlbumWorkFragment>) =>
+const isSensitiveWork = (work: FragmentOf<typeof PhotoAlbumListWorkFragment>) =>
   isR18Work(work)
 
 /**
@@ -601,6 +601,64 @@ export const PhotoAlbumWorkFragment = graphql(
       id
       imageUrl
     }
+    isCommentsEditable
+    isLiked
+    isPromotion
+    isGeneration
+    updatedAt
+    nanoid
+  }`,
+)
+
+/**
+ * 一覧に出すだけの軽い版（説明・各国語の説明・サブ画像を持たない）。作品ページの下の一覧のように
+ * 1 ページに百件以上並べるときに使う（説明の訳だけで 1 ページ 約 120KB だった）
+ */
+export const PhotoAlbumListWorkFragment = graphql(
+  `fragment PhotoAlbumListWork on WorkNode @_unmask {
+    id
+    title
+    mdUrl
+    accessType
+    type
+    adminAccessType
+    promptAccessType
+    rating
+    isSensitive
+    enTitle
+    titleTranslations { locale text }
+    sourceLocale
+    imageURL
+    largeThumbnailImageURL
+    largeThumbnailImageWidth
+    largeThumbnailImageHeight
+    smallThumbnailImageURL
+    smallThumbnailImageWidth
+    smallThumbnailImageHeight
+    thumbnailImagePosition
+    subWorksCount
+    url
+    streamUid
+    isDeleted
+    user {
+      id
+      login
+      nanoid
+      name
+      iconUrl
+      avatarFrame {
+        id
+        frameType
+        backgroundStyle
+        overlayImageUrl
+        borderPadding
+      }
+    }
+    tagNames
+    createdAt
+    likesCount
+    viewsCount
+    commentsCount
     isCommentsEditable
     isLiked
     isPromotion

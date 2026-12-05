@@ -1,7 +1,7 @@
 import type { FragmentOf } from "gql.tada"
 import { CroppedWorkSquare } from "~/components/cropped-work-square"
 import { LikeButton } from "~/components/like-button"
-import type { PhotoAlbumWorkFragment } from "~/components/responsive-photo-works-album"
+import type { PhotoAlbumListWorkFragment } from "~/components/responsive-photo-works-album"
 import { WorkPromotionMark } from "~/components/work/work-promotion"
 import { useLayoutVariant } from "~/hooks/use-layout-variant"
 import { useContentText } from "~/hooks/use-content-text"
@@ -17,7 +17,7 @@ import {
 import { withIconUrlFallback } from "~/utils/with-icon-url-fallback"
 
 type Props = {
-  works: FragmentOf<typeof PhotoAlbumWorkFragment>[]
+  works: FragmentOf<typeof PhotoAlbumListWorkFragment>[]
   isRanking?: boolean
   isShowProfile?: boolean
   hasReferenceButton?: boolean
@@ -37,7 +37,7 @@ type Props = {
   renderItemOverlay?: (workId: string) => React.ReactNode
 }
 
-const isSensitiveWork = (work: FragmentOf<typeof PhotoAlbumWorkFragment>) =>
+const isSensitiveWork = (work: FragmentOf<typeof PhotoAlbumListWorkFragment>) =>
   isR18Work(work)
 
 /**
@@ -65,7 +65,7 @@ export function HomeCroppedWorks(props: Props) {
   )
 
   const renderMobileItem = (
-    work: FragmentOf<typeof PhotoAlbumWorkFragment>,
+    work: FragmentOf<typeof PhotoAlbumListWorkFragment>,
     index: number,
     aspectRatio?: number,
     displayWidth?: string,

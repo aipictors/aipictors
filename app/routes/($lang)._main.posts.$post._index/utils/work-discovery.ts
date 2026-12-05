@@ -1,5 +1,7 @@
 import type { FragmentOf } from "gql.tada"
-import type { PhotoAlbumWorkFragment } from "~/components/responsive-photo-works-album"
+import type { PhotoAlbumListWorkFragment } from "~/components/responsive-photo-works-album"
+import { trimTitleTranslations } from "~/utils/trim-title-translations"
+import type { SupportedLocale } from "~/lib/i18n/locales"
 import type { StyleCreatorItem } from "~/components/style-creators/style-creator-card"
 
 /**
@@ -8,7 +10,7 @@ import type { StyleCreatorItem } from "~/components/style-creators/style-creator
 
 export type DiscoveryRating = "G" | "R15" | "R18" | "R18G"
 
-type DiscoveryWork = FragmentOf<typeof PhotoAlbumWorkFragment>
+type DiscoveryWork = FragmentOf<typeof PhotoAlbumListWorkFragment>
 
 export type WorkDiscovery = {
   tagName: string | null
@@ -55,3 +57,20 @@ export function toDiscoveryRatings(
   if (rating === "R15") return ["G", "R15"]
   return ["G"]
 }
+
+/** 一覧の作品の題名の訳を、この画面の言語と英語の分だけにする（HTML に 16 言語分を載せない） */
+export const trimDiscoveryTranslations = (
+  discovery: WorkDiscovery,
+  locale: SupportedLocale,
+): WorkDiscovery => ({
+  ...discovery,
+  tagWorks: trimTitleTranslations(discovery.tagWorks, locale),
+  awardWorks: trimTitleTranslations(discovery.awardWorks, locale),
+  themeWorks: trimTitleTranslations(discovery.themeWorks, locale),
+  modelWorks: trimTitleTranslations(discovery.modelWorks, locale),
+  newWorks: trimTitleTranslations(discovery.newWorks, locale),
+  styleCreators: discovery.styleCreators?.map((creator) => ({
+    ...creator,
+    works: trimTitleTranslations(creator.works, locale),
+  })),
+})

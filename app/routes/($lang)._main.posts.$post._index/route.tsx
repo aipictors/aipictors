@@ -23,6 +23,7 @@ import { config, META } from "~/config"
 import { ParamsError } from "~/errors/params-error"
 import { useContentText } from "~/hooks/use-content-text"
 import { loaderClient } from "~/lib/loader-client"
+import { trimTitleTranslations } from "~/utils/trim-title-translations"
 import { homeAwardWorksQuery } from "~/routes/($lang)._main._index/components/home-award-works"
 import { HomeNewCommentsFragment } from "~/routes/($lang)._main._index/components/home-new-comments"
 import { workArticleFragment } from "~/routes/($lang)._main.posts.$post._index/components/work-article"
@@ -32,6 +33,7 @@ import {
   buildLocalizedWorkMetaDescription,
   buildWorkMetaDescription,
 } from "~/routes/($lang)._main.posts.$post._index/utils/work-meta-description"
+import { trimDiscoveryTranslations } from "~/routes/($lang)._main.posts.$post._index/utils/work-discovery"
 import { fetchWorkDiscovery } from "~/routes/($lang)._main.posts.$post._index/utils/work-discovery.server"
 import { redirectToWorkRatingPath } from "~/utils/work-rating-redirect"
 import { createMeta } from "~/utils/create-meta"
@@ -194,11 +196,27 @@ export async function loader(props: LoaderFunctionArgs) {
     toLocaleFromLang(props.params.lang),
   )
 
+  // 一覧の作品の題名の訳は、この画面の言語と英語の分だけ HTML に載せる（キャッシュには全言語分を持つ）
+  const pageLocale = toLocaleFromLang(props.params.lang)
+  const trimmedDiscovery = trimDiscoveryTranslations(
+    discoveryResult.discovery,
+    pageLocale,
+  )
+  const trimmedWork = work.user
+    ? {
+        ...work,
+        user: {
+          ...work.user,
+          works: trimTitleTranslations(work.user.works, pageLocale),
+        },
+      }
+    : work
+
   return json(
     {
       post: props.params.post,
-      work,
-      discovery: discoveryResult.discovery,
+      work: trimmedWork,
+      discovery: trimmedDiscovery,
       indexedLocales,
     },
     {
