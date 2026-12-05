@@ -8782,6 +8782,7 @@ msgstr "Usa per la generazione"
 #: app/routes/($lang)._main.themes.proposals._index/components/theme-proposal-note-edit-dialog.tsx
 #: app/routes/($lang).generation._index/components/config-view/generation-config-memo-saving-contents.tsx
 #: app/routes/($lang).generation._index/components/config-view/generation-config-memo-update-contents.tsx
+#: app/routes/($lang).generation._index/utils/download-image-file.ts
 #: app/routes/($lang).requests.my-plans/route.tsx
 #: app/routes/($lang).settings/components/settings-save-bar.tsx
 msgid "保存する"
@@ -16855,6 +16856,10 @@ msgstr "Hai esaurito il limite di Gemini per questa settimana. Nelle impostazion
 #: app/routes/($lang).generation_.studio/components/studio-doll-panel.tsx
 msgid "親指を向き合わせる"
 msgstr "Punta i pollici l'uno verso l'altro"
+
+#: app/routes/($lang).generation._index/utils/download-image-file.ts
+msgid "もう一度お試しいただくか、画像を大きく表示して長押しで保存してください"
+msgstr "Riprova, oppure visualizza l'immagine a schermo intero e tieni premuto per salvarla."
 
 #. placeholder {0}: (price - payableBalance).toLocaleString()
 #. placeholder {1}: payableBalance.toLocaleString()
@@ -28577,6 +28582,10 @@ msgstr "Come elimino il mio account?"
 msgid "年 ¥{yearlyPrice}（税込）をまとめてお支払い{yearlyUsd}"
 msgstr "¥{yearlyPrice} fatturati annualmente · {yearlyUsd}/anno"
 
+#: app/routes/($lang).generation._index/utils/download-image-file.ts
+msgid "画像の保存の準備ができました"
+msgstr "L'immagine è pronta per essere salvata."
+
 #: app/components/home-footer.tsx
 msgid "ランキング一覧"
 msgstr "Tutte le classifiche"
@@ -29508,6 +29517,10 @@ msgstr "Accanto al mio nome nei commenti"
 #: app/routes/($lang).generation_.studio/utils/studio-hand-pose.ts
 msgid "中指"
 msgstr "Dito medio"
+
+#: app/routes/($lang).generation._index/utils/download-image-file.ts
+msgid "保存が始まらないときは「保存する」を押してください"
+msgstr "Se il salvataggio non parte, premi \"Salva\"."
 
 #: app/routes/($lang)._main.pictor-chan._index/components/pictor-chan-lobby-section.tsx
 msgid " ともつながっています。"
@@ -36370,6 +36383,7 @@ msgid "女騎士"
 msgstr "Cavaliere donna"
 
 #: app/components/achievements/achievement-share-dialog.tsx
+#: app/routes/($lang).generation._index/utils/download-image-file.ts
 msgid "画像を保存できませんでした"
 msgstr "Impossibile salvare l'immagine"
 

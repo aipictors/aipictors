@@ -92,6 +92,7 @@ export function GenerationCanvasActions(props: Props) {
     void downloadImageFile(fileName, imageUrl, {
       convertToPng: true,
       pngParameters: toPngParametersText(task),
+      i18n,
     })
   }
 

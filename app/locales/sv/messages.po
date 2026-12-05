@@ -8782,6 +8782,7 @@ msgstr "Använd för generering"
 #: app/routes/($lang)._main.themes.proposals._index/components/theme-proposal-note-edit-dialog.tsx
 #: app/routes/($lang).generation._index/components/config-view/generation-config-memo-saving-contents.tsx
 #: app/routes/($lang).generation._index/components/config-view/generation-config-memo-update-contents.tsx
+#: app/routes/($lang).generation._index/utils/download-image-file.ts
 #: app/routes/($lang).requests.my-plans/route.tsx
 #: app/routes/($lang).settings/components/settings-save-bar.tsx
 msgid "保存する"
@@ -16855,6 +16856,10 @@ msgstr "Du har förbrukat veckans Gemini-kvot. Premiummynt är inaktiverade för
 #: app/routes/($lang).generation_.studio/components/studio-doll-panel.tsx
 msgid "親指を向き合わせる"
 msgstr "Peka tummarna mot varandra"
+
+#: app/routes/($lang).generation._index/utils/download-image-file.ts
+msgid "もう一度お試しいただくか、画像を大きく表示して長押しで保存してください"
+msgstr "Försök igen, eller visa bilden i full storlek och håll ned för att spara."
 
 #. placeholder {0}: (price - payableBalance).toLocaleString()
 #. placeholder {1}: payableBalance.toLocaleString()
@@ -28576,6 +28581,10 @@ msgstr "Hur raderar jag mitt konto?"
 msgid "年 ¥{yearlyPrice}（税込）をまとめてお支払い{yearlyUsd}"
 msgstr "Årlig debitering på ¥{yearlyPrice} (inkl. moms) {yearlyUsd}"
 
+#: app/routes/($lang).generation._index/utils/download-image-file.ts
+msgid "画像の保存の準備ができました"
+msgstr "Bilden är redo att sparas."
+
 #: app/components/home-footer.tsx
 msgid "ランキング一覧"
 msgstr "Alla topplistor"
@@ -29507,6 +29516,10 @@ msgstr "Bredvid mitt namn i kommentarer"
 #: app/routes/($lang).generation_.studio/utils/studio-hand-pose.ts
 msgid "中指"
 msgstr "Långfinger"
+
+#: app/routes/($lang).generation._index/utils/download-image-file.ts
+msgid "保存が始まらないときは「保存する」を押してください"
+msgstr "Om nedladdningen inte startar, tryck på \"Spara\"."
 
 #: app/routes/($lang)._main.pictor-chan._index/components/pictor-chan-lobby-section.tsx
 msgid " ともつながっています。"
@@ -36369,6 +36382,7 @@ msgid "女騎士"
 msgstr "Kvinnlig riddare"
 
 #: app/components/achievements/achievement-share-dialog.tsx
+#: app/routes/($lang).generation._index/utils/download-image-file.ts
 msgid "画像を保存できませんでした"
 msgstr "Det gick inte att spara bilden"
 

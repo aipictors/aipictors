@@ -121,6 +121,7 @@ export function GenerationTaskSheetView(props: Props) {
       skipGenerativeNormalization: isFallback,
       convertToPng: true,
       pngParameters: imageElement?.dataset.generationParameters,
+      i18n,
     })
   }
 

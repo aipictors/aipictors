@@ -1,3 +1,6 @@
+import type { I18n } from "@lingui/core"
+import { msg } from "@lingui/core/macro"
+import { toast } from "sonner"
 import { getDownloadProxyUrl } from "~/routes/($lang).generation._index/utils/get-download-proxy-url"
 import { addPngParameters } from "~/routes/($lang).generation._index/utils/png-generation-parameters"
 import { fetchPublic } from "~/utils/fetch-public"
@@ -17,6 +20,10 @@ type Options = {
    * PNG に生成情報が無いときに書き込む生成情報（convertToPng のときだけ使う）
    */
   pngParameters?: string
+  /**
+   * 渡すと、iPhone で保存が止められたときの「保存する」ボタンと、失敗したときのお知らせを出す
+   */
+  i18n?: I18n
 }
 
 async function withPngParameters(blob: Blob, parameters?: string) {
@@ -47,6 +54,67 @@ function createDownloadLink(url: string, filename?: string) {
  */
 export function revokeObjectUrlLater(url: string, delayMs = 60000) {
   setTimeout(() => URL.revokeObjectURL(url), delayMs)
+}
+
+/**
+ * iPhone・iPad（iOS の Safari・Chrome などはどれも WebKit）か
+ */
+export function isAppleTouchDevice(
+  userAgent: string = navigator.userAgent,
+  maxTouchPoints: number = navigator.maxTouchPoints ?? 0,
+): boolean {
+  if (/iP(hone|ad|od)/.test(userAgent)) return true
+  // iPadOS の Safari は Mac の UA を名乗るので、タッチ対応かで見分ける
+  return userAgent.includes("Macintosh") && maxTouchPoints > 1
+}
+
+/**
+ * iOS の WebKit は、ボタンを押してから約 1 秒を過ぎて始めた保存（a.click）を
+ * 押した操作によるものとみなさず、何も表示せずに止めることがある。画像の取得と生成情報の
+ * 書き込みがこれより長くかかったら、押し直し用の「保存する」ボタンを出す
+ */
+export const USER_GESTURE_WINDOW_MS = 800
+
+export function shouldOfferManualSave(
+  startedAt: number,
+  now: number,
+  isAppleTouch: boolean,
+): boolean {
+  return isAppleTouch && now - startedAt > USER_GESTURE_WINDOW_MS
+}
+
+function clickDownloadLink(url: string, filename?: string) {
+  const linkNode = createDownloadLink(url, filename)
+  document.body.appendChild(linkNode)
+  linkNode.click()
+  document.body.removeChild(linkNode)
+}
+
+/**
+ * 保存を始める。iPhone で準備に時間がかかったときは、保存を試したうえで
+ * 「保存する」ボタン付きのお知らせを出す（ボタンを押した操作の中で保存し直すので止められない）
+ */
+function startDownload(
+  url: string,
+  filename: string | undefined,
+  startedAt: number,
+  i18n: I18n | undefined,
+) {
+  clickDownloadLink(url, filename)
+  if (!i18n) return
+  if (!shouldOfferManualSave(startedAt, Date.now(), isAppleTouchDevice())) {
+    return
+  }
+  toast(i18n._(msg`画像の保存の準備ができました`), {
+    description: i18n._(
+      msg`保存が始まらないときは「保存する」を押してください`,
+    ),
+    duration: 30000,
+    action: {
+      label: i18n._(msg`保存する`),
+      onClick: () => clickDownloadLink(url, filename),
+    },
+  })
 }
 
 async function canvasToBlob(
@@ -144,6 +212,9 @@ export const downloadImageFile = async (
     return
   }
 
+  const startedAt = Date.now()
+  const i18n = options?.i18n
+
   try {
     const downloadUrl = getDownloadProxyUrl(imageUrl, options)
 
@@ -165,13 +236,7 @@ export const downloadImageFile = async (
             .trim()
 
           if (contentType.startsWith("image/png")) {
-            const linkNode = createDownloadLink(
-              downloadUrl,
-              `${safeBaseName}.png`,
-            )
-            document.body.appendChild(linkNode)
-            linkNode.click()
-            document.body.removeChild(linkNode)
+            startDownload(downloadUrl, `${safeBaseName}.png`, startedAt, i18n)
             return
           }
         } catch {
@@ -189,10 +254,7 @@ export const downloadImageFile = async (
         const objectUrl = URL.createObjectURL(
           await withPngParameters(blob, options?.pngParameters),
         )
-        const linkNode = createDownloadLink(objectUrl, `${safeBaseName}.png`)
-        document.body.appendChild(linkNode)
-        linkNode.click()
-        document.body.removeChild(linkNode)
+        startDownload(objectUrl, `${safeBaseName}.png`, startedAt, i18n)
         revokeObjectUrlLater(objectUrl)
         return
       }
@@ -206,19 +268,13 @@ export const downloadImageFile = async (
         const objectUrl = URL.createObjectURL(
           await withPngParameters(pngBlob, options?.pngParameters),
         )
-        const linkNode = createDownloadLink(objectUrl, `${safeBaseName}.png`)
-        document.body.appendChild(linkNode)
-        linkNode.click()
-        document.body.removeChild(linkNode)
+        startDownload(objectUrl, `${safeBaseName}.png`, startedAt, i18n)
         revokeObjectUrlLater(objectUrl)
         return
       }
 
       // Unexpected content: fallback to default download (Content-Disposition)
-      const linkNode = createDownloadLink(downloadUrl)
-      document.body.appendChild(linkNode)
-      linkNode.click()
-      document.body.removeChild(linkNode)
+      startDownload(downloadUrl, undefined, startedAt, i18n)
       return
     }
 
@@ -231,6 +287,13 @@ export const downloadImageFile = async (
     document.body.removeChild(linkNode)
   } catch (error) {
     console.error(error)
-    // 必要に応じてUI上のエラーメッセージ表示
+    // 今までは何も出さずに終わり、押しても反応がないように見えていた
+    if (i18n) {
+      toast(i18n._(msg`画像を保存できませんでした`), {
+        description: i18n._(
+          msg`もう一度お試しいただくか、画像を大きく表示して長押しで保存してください`,
+        ),
+      })
+    }
   }
 }

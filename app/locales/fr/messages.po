@@ -8782,6 +8782,7 @@ msgstr "Utiliser pour la génération"
 #: app/routes/($lang)._main.themes.proposals._index/components/theme-proposal-note-edit-dialog.tsx
 #: app/routes/($lang).generation._index/components/config-view/generation-config-memo-saving-contents.tsx
 #: app/routes/($lang).generation._index/components/config-view/generation-config-memo-update-contents.tsx
+#: app/routes/($lang).generation._index/utils/download-image-file.ts
 #: app/routes/($lang).requests.my-plans/route.tsx
 #: app/routes/($lang).settings/components/settings-save-bar.tsx
 msgid "保存する"
@@ -16855,6 +16856,10 @@ msgstr "Vous avez utilisé votre quota Gemini de cette semaine. L'utilisation de
 #: app/routes/($lang).generation_.studio/components/studio-doll-panel.tsx
 msgid "親指を向き合わせる"
 msgstr "Pointer les pouces l'un vers l'autre"
+
+#: app/routes/($lang).generation._index/utils/download-image-file.ts
+msgid "もう一度お試しいただくか、画像を大きく表示して長押しで保存してください"
+msgstr "Veuillez réessayer, ou affichez l'image en taille réelle et effectuez un appui long pour l'enregistrer."
 
 #. placeholder {0}: (price - payableBalance).toLocaleString()
 #. placeholder {1}: payableBalance.toLocaleString()
@@ -28576,6 +28581,10 @@ msgstr "Comment supprimer mon compte ?"
 msgid "年 ¥{yearlyPrice}（税込）をまとめてお支払い{yearlyUsd}"
 msgstr "{yearlyPrice} ¥ TTC facturés une fois par an · {yearlyUsd}/an"
 
+#: app/routes/($lang).generation._index/utils/download-image-file.ts
+msgid "画像の保存の準備ができました"
+msgstr "L'image est prête à être enregistrée."
+
 #: app/components/home-footer.tsx
 msgid "ランキング一覧"
 msgstr "Tous les classements"
@@ -29507,6 +29516,10 @@ msgstr "À côté de mon nom dans les commentaires"
 #: app/routes/($lang).generation_.studio/utils/studio-hand-pose.ts
 msgid "中指"
 msgstr "Majeur"
+
+#: app/routes/($lang).generation._index/utils/download-image-file.ts
+msgid "保存が始まらないときは「保存する」を押してください"
+msgstr "Si le téléchargement ne démarre pas, veuillez appuyer sur « Enregistrer »."
 
 #: app/routes/($lang)._main.pictor-chan._index/components/pictor-chan-lobby-section.tsx
 msgid " ともつながっています。"
@@ -36369,6 +36382,7 @@ msgid "女騎士"
 msgstr "Femme chevalier"
 
 #: app/components/achievements/achievement-share-dialog.tsx
+#: app/routes/($lang).generation._index/utils/download-image-file.ts
 msgid "画像を保存できませんでした"
 msgstr "Impossible d'enregistrer l'image"
 

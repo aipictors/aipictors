@@ -17,7 +17,7 @@ type Props = {
  * PC はカーソルを乗せたとき、スマホは常に表示する
  */
 export function GenerationTaskDownloadButton(props: Props) {
-  const { t } = useLingui()
+  const { t, i18n } = useLingui()
 
   const [isDownloading, setIsDownloading] = useState(false)
 
@@ -48,6 +48,7 @@ export function GenerationTaskDownloadButton(props: Props) {
         skipGenerativeNormalization: isFallback,
         convertToPng: true,
         pngParameters: imageElement?.dataset.generationParameters,
+        i18n,
       })
     } finally {
       setIsDownloading(false)

@@ -8781,6 +8781,7 @@ msgstr "생성에 사용"
 #: app/routes/($lang)._main.themes.proposals._index/components/theme-proposal-note-edit-dialog.tsx
 #: app/routes/($lang).generation._index/components/config-view/generation-config-memo-saving-contents.tsx
 #: app/routes/($lang).generation._index/components/config-view/generation-config-memo-update-contents.tsx
+#: app/routes/($lang).generation._index/utils/download-image-file.ts
 #: app/routes/($lang).requests.my-plans/route.tsx
 #: app/routes/($lang).settings/components/settings-save-bar.tsx
 msgid "保存する"
@@ -16853,6 +16854,10 @@ msgstr "이번 주 Gemini 한도를 다 사용했어요. 설정에서 프리미�
 #: app/routes/($lang).generation_.studio/components/studio-doll-panel.tsx
 msgid "親指を向き合わせる"
 msgstr "엄지손가락 마주 보기"
+
+#: app/routes/($lang).generation._index/utils/download-image-file.ts
+msgid "もう一度お試しいただくか、画像を大きく表示して長押しで保存してください"
+msgstr "다시 시도하거나 이미지를 크게 표시한 후 길게 눌러 저장해 주세요."
 
 #. placeholder {0}: (price - payableBalance).toLocaleString()
 #. placeholder {1}: payableBalance.toLocaleString()
@@ -28574,6 +28579,10 @@ msgstr "계정은 어떻게 삭제하나요?"
 msgid "年 ¥{yearlyPrice}（税込）をまとめてお支払い{yearlyUsd}"
 msgstr "연 ¥{yearlyPrice}(세금 포함) 일괄 결제{yearlyUsd}"
 
+#: app/routes/($lang).generation._index/utils/download-image-file.ts
+msgid "画像の保存の準備ができました"
+msgstr "이미지를 저장할 준비가 되었습니다."
+
 #: app/components/home-footer.tsx
 msgid "ランキング一覧"
 msgstr "모든 랭킹"
@@ -29505,6 +29514,10 @@ msgstr "댓글에서 내 이름 옆에 표시할 항목"
 #: app/routes/($lang).generation_.studio/utils/studio-hand-pose.ts
 msgid "中指"
 msgstr "중지"
+
+#: app/routes/($lang).generation._index/utils/download-image-file.ts
+msgid "保存が始まらないときは「保存する」を押してください"
+msgstr "저장이 시작되지 않으면 ‘저장하기’를 눌러 주세요."
 
 #: app/routes/($lang)._main.pictor-chan._index/components/pictor-chan-lobby-section.tsx
 msgid " ともつながっています。"
@@ -36367,6 +36380,7 @@ msgid "女騎士"
 msgstr "여기사"
 
 #: app/components/achievements/achievement-share-dialog.tsx
+#: app/routes/($lang).generation._index/utils/download-image-file.ts
 msgid "画像を保存できませんでした"
 msgstr "이미지를 저장하지 못했어요"
 
