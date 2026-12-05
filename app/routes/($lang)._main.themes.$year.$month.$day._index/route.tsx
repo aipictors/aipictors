@@ -1,7 +1,8 @@
-import type {
-  HeadersFunction,
-  LoaderFunctionArgs,
-  MetaFunction,
+import {
+  type HeadersFunction,
+  json,
+  type LoaderFunctionArgs,
+  type MetaFunction,
 } from "@remix-run/cloudflare"
 import { useLoaderData } from "@remix-run/react"
 import { graphql } from "gql.tada"
@@ -12,6 +13,7 @@ import { ThemeContainer } from "~/routes/($lang)._main.themes._index/components/
 import { ThemeWorkFragment } from "~/routes/($lang)._main.themes.$year.$month.$day._index/components/theme-article"
 import { createMeta } from "~/utils/create-meta"
 import { getJstDate } from "~/utils/jst-date"
+import { isOngoingThemeDay } from "~/utils/ongoing-theme-day"
 import { createThemeDayMeta } from "~/utils/theme-meta"
 import { toListWorks } from "~/utils/to-list-works"
 
@@ -145,27 +147,35 @@ export async function loader(props: LoaderFunctionArgs) {
     },
   })
 
-  return {
-    dailyTheme,
-    worksResp: {
-      ...worksResp,
-      data: { ...worksResp.data, works: toListWorks(worksResp.data.works) },
+  // 作品が増えている途中の日（今日・昨日）は短く。HTML とページ移動のデータで同じ長さにして、ページ数がずれないようにする
+  const cacheControl = isOngoingThemeDay(year, month, day)
+    ? config.cacheControl.oneMinute
+    : config.cacheControl.oneDay
+
+  return json(
+    {
+      dailyTheme,
+      worksResp: {
+        ...worksResp,
+        data: { ...worksResp.data, works: toListWorks(worksResp.data.works) },
+      },
+      year,
+      month,
+      day,
+      page,
+      monthlyThemes,
+      dailyBeforeThemes,
+      afterSevenDayThemes: afterSevenDayThemesResp.data.dailyThemes,
+      dailyThemes: dailyThemesResp.data.dailyThemes,
+      todayTheme: todayThemesResp.data.dailyThemes.length
+        ? todayThemesResp.data.dailyThemes[0]
+        : null,
+      targetThemesResp: targetThemesResp.data.dailyThemes,
+      tab,
+      themeId: Number(targetThemesResp.data.dailyThemes[0].id),
     },
-    year,
-    month,
-    day,
-    page,
-    monthlyThemes,
-    dailyBeforeThemes,
-    afterSevenDayThemes: afterSevenDayThemesResp.data.dailyThemes,
-    dailyThemes: dailyThemesResp.data.dailyThemes,
-    todayTheme: todayThemesResp.data.dailyThemes.length
-      ? todayThemesResp.data.dailyThemes[0]
-      : null,
-    targetThemesResp: targetThemesResp.data.dailyThemes,
-    tab,
-    themeId: Number(targetThemesResp.data.dailyThemes[0].id),
-  }
+    { headers: { "Cache-Control": cacheControl } },
+  )
 }
 
 export const meta: MetaFunction<typeof loader> = (props) => {
@@ -188,8 +198,9 @@ export const meta: MetaFunction<typeof loader> = (props) => {
   })
 }
 
-export const headers: HeadersFunction = () => ({
-  "Cache-Control": config.cacheControl.oneDay,
+export const headers: HeadersFunction = (props) => ({
+  "Cache-Control":
+    props.loaderHeaders.get("Cache-Control") ?? config.cacheControl.oneDay,
 })
 
 export default function SensitiveDayThemePage() {

@@ -18,6 +18,7 @@ import {
   type SupportedLocale,
 } from "~/lib/i18n/locales"
 import { getGridLayout } from "~/utils/grid-layout"
+import { isOngoingThemeDayPath } from "~/utils/ongoing-theme-day"
 import { getLayoutHint } from "~/utils/layout-hint"
 import { toLocaleFromAcceptLanguage } from "~/utils/locale-path"
 
@@ -170,7 +171,8 @@ const LATEST_PAGE_PATH = new RegExp(
 const LATEST_PAGE_SWR_SECONDS = 60 * 10
 
 export const getSwrSeconds = (pathname: string, swr: number | null) => {
-  if (LATEST_PAGE_PATH.test(pathname)) {
+  // 今日・昨日のお題の日も作品が増え続けるので、新着と同じく古いものは 10 分まで
+  if (LATEST_PAGE_PATH.test(pathname) || isOngoingThemeDayPath(pathname)) {
     return Math.min(swr ?? DEFAULT_SWR_SECONDS, LATEST_PAGE_SWR_SECONDS)
   }
   return Math.max(swr ?? DEFAULT_SWR_SECONDS, MIN_SWR_SECONDS)
