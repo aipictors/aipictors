@@ -17,6 +17,7 @@ import {
   MORE_REPLIES_STEP,
   type ReplyTreeNode,
 } from "~/routes/($lang)._main.posts.$post._index/utils/comment-reply-tree"
+import { cn } from "~/lib/utils"
 import { withIconUrlFallback } from "~/utils/with-icon-url-fallback"
 
 type Props = Pick<
@@ -92,14 +93,19 @@ function ReplyList(props: ListProps) {
 
   return (
     <div
-      className={indent ? "ml-5 md:ml-[52px]" : undefined}
+      className={cn(
+        // 上（親のコメント・返信）との間と、下（返信）との間を同じにする
+        "flex flex-col",
+        props.depth === 0 ? "gap-4" : "gap-3",
+        indent && "ml-5 md:ml-[52px]",
+      )}
       data-testid="comment-reply-list"
       data-depth={props.depth}
     >
       <button
         type="button"
         onClick={() => setIsOpen((value) => !value)}
-        className="mb-2 flex items-center gap-1 font-semibold text-foreground text-xs hover:underline"
+        className="flex w-fit items-center gap-1 text-foreground text-xs hover:underline"
         aria-expanded={isOpen}
         data-testid="comment-replies-toggle"
       >
@@ -119,7 +125,7 @@ function ReplyList(props: ListProps) {
             <button
               type="button"
               onClick={() => setLimit((value) => value + MORE_REPLIES_STEP)}
-              className="flex items-center gap-1 pl-4 font-semibold text-foreground text-xs hover:underline"
+              className="flex items-center gap-1 pl-4 text-foreground text-xs hover:underline"
               data-testid="comment-replies-more"
             >
               <ChevronDownIcon className="size-3.5" />
