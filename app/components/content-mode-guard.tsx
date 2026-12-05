@@ -2,9 +2,11 @@ import { useLocation } from "@remix-run/react"
 import { useNavigate } from "~/lib/app/locale-router"
 import { useEffect, useLayoutEffect, useRef } from "react"
 import {
+  ALL_AGES_SWITCH_LINK_ATTRIBUTE,
   isR18ModeSwitchPath,
   isR18Path,
   readContentMode,
+  resolveGuardedLink,
   toR18Path,
   writeContentMode,
 } from "~/utils/content-mode"
@@ -58,9 +60,21 @@ export function ContentModeGuard() {
       if (!(anchor instanceof HTMLAnchorElement)) return null
       if (anchor.origin !== window.location.origin) return null
       if (anchor.hasAttribute("download")) return null
-      const target = toR18Path(anchor.pathname, anchor.search)
-      if (target === null) return null
-      return { anchor, target: `${target}${anchor.hash}` }
+      const result = resolveGuardedLink({
+        mode: "r18",
+        pathname: anchor.pathname,
+        search: anchor.search,
+        isAllAgesSwitchLink: anchor.hasAttribute(
+          ALL_AGES_SWITCH_LINK_ATTRIBUTE,
+        ),
+      })
+      // 全年齢への切り替えのリンクは、押したときに全年齢にして、そのまま開く
+      if (result === "switch-to-all") {
+        if (event.type === "click") writeContentMode("all")
+        return null
+      }
+      if (result === "keep") return null
+      return { anchor, target: `${result}${anchor.hash}` }
     }
 
     // 新しいタブで開く・リンクをコピーするときのために、触った時点で href も置き換える

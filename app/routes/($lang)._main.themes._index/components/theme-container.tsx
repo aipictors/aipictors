@@ -190,6 +190,8 @@ export function ThemeContainer(props: Props) {
           >
             <Link
               to={`/themes/${datePath}`}
+              // R18 で見ていても押したら全年齢に切り替える（ALL_AGES_SWITCH_LINK_ATTRIBUTE）
+              data-content-mode-all=""
               aria-current={isSensitive ? undefined : "page"}
               className={cn(
                 "rounded-full px-3 py-1 text-xs transition md:px-4 md:py-1.5 md:text-sm",

@@ -118,6 +118,27 @@ const R18_HOME_TABS: Record<string, string> = {
 }
 
 /**
+ * リンクに付けると「全年齢に切り替える」リンクになる属性（ページ内の全年齢／センシティブの切り替えなど）。
+ * R18 のままだと ContentModeGuard が全年齢のリンクを /r に置き換え、押しても R18 のページに戻っていた
+ */
+export const ALL_AGES_SWITCH_LINK_ATTRIBUTE = "data-content-mode-all"
+
+/**
+ * ContentModeGuard がリンクを押されたときにすること。
+ * "switch-to-all": 全年齢に切り替えて、リンクはそのまま開く／"keep": 何もしない／それ以外: 置き換える先
+ */
+export const resolveGuardedLink = (props: {
+  mode: ContentMode
+  pathname: string
+  search: string
+  isAllAgesSwitchLink: boolean
+}): "switch-to-all" | "keep" | string => {
+  if (props.mode !== "r18") return "keep"
+  if (props.isAllAgesSwitchLink) return "switch-to-all"
+  return toR18Path(props.pathname, props.search) ?? "keep"
+}
+
+/**
  * 全年齢のパスに対応する R18 のパス。/r のページがなければ null（生成・設定・作品ページなど）
  */
 export const toR18Path = (pathname: string, search = ""): string | null => {
