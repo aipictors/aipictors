@@ -154,6 +154,16 @@ const HOT_TAGS_COUNT = 20
 /** 一覧を拠点のキャッシュに置く時間（秒）。作品ページの HTML は 1 時間キャッシュするので、それより短く */
 const SECTION_CACHE_SECONDS = 10 * 60
 
+/**
+ * 作品ページごとに変わる一覧（同じタグ・お題・モデル）の時間（秒）。
+ * 拠点ごとに 4,000 以上のタグ・1,000 以上のお題に分かれるので、10 分では 2 割しか当たらず、
+ * 外れの約 4 割は期限切れだった（system の CPU の 1 割ほどがこの問い合わせ）
+ */
+const PER_PAGE_SECTION_CACHE_SECONDS = 30 * 60
+
+/** この絵柄が好きなら（絵柄でさがすの 3 時間ごとの集計なので、1 時間置いても中身はほぼ同じ） */
+const STYLE_SECTION_CACHE_SECONDS = 60 * 60
+
 const SECTION_CACHE_ORIGIN = "https://www.aipictors.com/__work-discovery/v1"
 
 /**
@@ -162,6 +172,7 @@ const SECTION_CACHE_ORIGIN = "https://www.aipictors.com/__work-discovery/v1"
 async function withSectionCache<T>(
   path: string,
   load: () => Promise<Section<T>>,
+  maxAgeSeconds: number = SECTION_CACHE_SECONDS,
 ): Promise<Section<T>> {
   const cache = typeof caches === "undefined" ? null : caches.default
   const cacheKey = new Request(`${SECTION_CACHE_ORIGIN}/${path}`)
@@ -178,7 +189,7 @@ async function withSectionCache<T>(
         new Response(JSON.stringify(section.data), {
           headers: {
             "content-type": "application/json",
-            "cache-control": `public, max-age=${SECTION_CACHE_SECONDS}`,
+            "cache-control": `public, max-age=${maxAgeSeconds}`,
           },
         }),
       )
@@ -278,133 +289,143 @@ export async function fetchWorkDiscovery(
   const authorUserId = work.authorUserId ?? null
   const [shared, tagSection, themeSection, modelSection, styleSection] =
     await Promise.all([
-    guarded(emptyShared, () =>
-      withSectionCache(`shared/${ratingsKey}/${awardDateKey}`, async () => {
-        const resp = await loaderClient.query({
-          query: workDiscoverySharedQuery,
-          variables: {
-            newWhere: {
-              ratings,
-              orderBy: "DATE_CREATED",
-              isNowCreatedAt: true,
-              // 「公開（新着無）」の作品は新着に出さない（トップの新着と同じ）
-              accessTypes: ["PUBLIC"],
-              ...(isSensitive && { isSensitive: true }),
-            },
-            isSensitive,
-            awardsWhere: { ...awardDate, isSensitive },
-            olderAwardsWhere: { ...olderAwardDate, isSensitive },
-            tagLocales: LOCALES.map((locale) => locale.code),
-          },
-        })
-        const hotTags = isSensitive
-          ? (resp.data.hotSensitiveTags ?? [])
-          : (resp.data.hotTags ?? [])
-        return {
-          data: {
-            newWorks: toWorks(resp.data.newWorks),
-            hotTagNames: hotTags.map((tag) => tag.name),
-            hotTagEnNames: hotTags.map((tag) => tag.enName ?? null),
-            hotTagTranslations: hotTags.map(
-              (tag) => tag.nameTranslations ?? null,
-            ),
-            awardWorks: toWorks(
-              (resp.data.workAwards ?? []).map((award) => award.work),
-            ),
-            olderAwardWorks: toWorks(
-              (resp.data.olderWorkAwards ?? []).map((award) => award.work),
-            ),
-          },
-          ok: !resp.errors?.length,
-        }
-      }),
-    ),
-    tagName === null
-      ? skipped<DiscoveryWork[]>([])
-      : guarded<DiscoveryWork[]>([], () =>
-          withSectionCache(
-            `tag/${ratingsKey}/${encodeURIComponent(tagName)}`,
-            async () => {
-              const resp = await loaderClient.query({
-                query: workDiscoveryTagQuery,
-                variables: {
-                  where: {
-                    tagNames: [tagName],
-                    ratings,
-                    isNowCreatedAt: true,
-                    ...(isSensitive && { isSensitive: true }),
-                  },
-                },
-              })
-              return {
-                data: toWorks(resp.data.tagWorks),
-                ok: !resp.errors?.length,
-              }
-            },
-          ),
-        ),
-    !hasTheme
-      ? skipped<DiscoveryWork[]>([])
-      : guarded<DiscoveryWork[]>([], () =>
-          withSectionCache(`theme/${ratingsKey}/${themeId}`, async () => {
-            const resp = await loaderClient.query({
-              query: workDiscoveryThemeQuery,
-              variables: {
-                where: {
-                  subjectId: themeId,
-                  ratings,
-                  orderBy: "DATE_CREATED",
-                  isNowCreatedAt: true,
-                  ...(isSensitive && { isSensitive: true }),
-                },
+      guarded(emptyShared, () =>
+        withSectionCache(`shared/${ratingsKey}/${awardDateKey}`, async () => {
+          const resp = await loaderClient.query({
+            query: workDiscoverySharedQuery,
+            variables: {
+              newWhere: {
+                ratings,
+                orderBy: "DATE_CREATED",
+                isNowCreatedAt: true,
+                // 「公開（新着無）」の作品は新着に出さない（トップの新着と同じ）
+                accessTypes: ["PUBLIC"],
+                ...(isSensitive && { isSensitive: true }),
               },
-            })
-            return { data: toWorks(resp.data.works), ok: !resp.errors?.length }
-          }),
-        ),
-    !hasModel
-      ? skipped<DiscoveryWork[]>([])
-      : guarded<DiscoveryWork[]>([], () =>
-          withSectionCache(
-            `model/${ratingsKey}/${encodeURIComponent(modelName)}`,
-            async () => {
-              const resp = await loaderClient.query({
-                query: workDiscoveryModelQuery,
-                variables: {
-                  modelName,
-                  where: {
-                    ratings,
-                    orderBy: "DATE_CREATED",
-                    isSensitive,
+              isSensitive,
+              awardsWhere: { ...awardDate, isSensitive },
+              olderAwardsWhere: { ...olderAwardDate, isSensitive },
+              tagLocales: LOCALES.map((locale) => locale.code),
+            },
+          })
+          const hotTags = isSensitive
+            ? (resp.data.hotSensitiveTags ?? [])
+            : (resp.data.hotTags ?? [])
+          return {
+            data: {
+              newWorks: toWorks(resp.data.newWorks),
+              hotTagNames: hotTags.map((tag) => tag.name),
+              hotTagEnNames: hotTags.map((tag) => tag.enName ?? null),
+              hotTagTranslations: hotTags.map(
+                (tag) => tag.nameTranslations ?? null,
+              ),
+              awardWorks: toWorks(
+                (resp.data.workAwards ?? []).map((award) => award.work),
+              ),
+              olderAwardWorks: toWorks(
+                (resp.data.olderWorkAwards ?? []).map((award) => award.work),
+              ),
+            },
+            ok: !resp.errors?.length,
+          }
+        }),
+      ),
+      tagName === null
+        ? skipped<DiscoveryWork[]>([])
+        : guarded<DiscoveryWork[]>([], () =>
+            withSectionCache(
+              `tag/${ratingsKey}/${encodeURIComponent(tagName)}`,
+              async () => {
+                const resp = await loaderClient.query({
+                  query: workDiscoveryTagQuery,
+                  variables: {
+                    where: {
+                      tagNames: [tagName],
+                      ratings,
+                      isNowCreatedAt: true,
+                      ...(isSensitive && { isSensitive: true }),
+                    },
                   },
-                },
-              })
-              return {
-                data: toWorks(resp.data.aiModel?.works),
-                ok: !resp.errors?.length,
-              }
-            },
+                })
+                return {
+                  data: toWorks(resp.data.tagWorks),
+                  ok: !resp.errors?.length,
+                }
+              },
+              PER_PAGE_SECTION_CACHE_SECONDS,
+            ),
           ),
-        ),
-    // この絵柄が好きなら: 絵柄でさがすの 3 時間ごとの集計（作家どうしの似ている度合い）をそのまま使う。作者ごとに同じ
-    authorUserId === null
-      ? skipped<StyleCreatorItem[]>([])
-      : guarded<StyleCreatorItem[]>([], () =>
-          withSectionCache(
-            `style/${isSensitive ? "R18" : "G"}/${encodeURIComponent(authorUserId)}`,
-            async () => {
-              const resp = await loaderClient.query({
-                query: workDiscoveryStyleQuery,
-                variables: { userId: authorUserId, isSensitive },
-              })
-              return {
-                data: resp.data.similarStyleCreators ?? [],
-                ok: !resp.errors?.length,
-              }
-            },
+      !hasTheme
+        ? skipped<DiscoveryWork[]>([])
+        : guarded<DiscoveryWork[]>([], () =>
+            withSectionCache(
+              `theme/${ratingsKey}/${themeId}`,
+              async () => {
+                const resp = await loaderClient.query({
+                  query: workDiscoveryThemeQuery,
+                  variables: {
+                    where: {
+                      subjectId: themeId,
+                      ratings,
+                      orderBy: "DATE_CREATED",
+                      isNowCreatedAt: true,
+                      ...(isSensitive && { isSensitive: true }),
+                    },
+                  },
+                })
+                return {
+                  data: toWorks(resp.data.works),
+                  ok: !resp.errors?.length,
+                }
+              },
+              PER_PAGE_SECTION_CACHE_SECONDS,
+            ),
           ),
-        ),
-  ])
+      !hasModel
+        ? skipped<DiscoveryWork[]>([])
+        : guarded<DiscoveryWork[]>([], () =>
+            withSectionCache(
+              `model/${ratingsKey}/${encodeURIComponent(modelName)}`,
+              async () => {
+                const resp = await loaderClient.query({
+                  query: workDiscoveryModelQuery,
+                  variables: {
+                    modelName,
+                    where: {
+                      ratings,
+                      orderBy: "DATE_CREATED",
+                      isSensitive,
+                    },
+                  },
+                })
+                return {
+                  data: toWorks(resp.data.aiModel?.works),
+                  ok: !resp.errors?.length,
+                }
+              },
+              PER_PAGE_SECTION_CACHE_SECONDS,
+            ),
+          ),
+      // この絵柄が好きなら: 絵柄でさがすの 3 時間ごとの集計（作家どうしの似ている度合い）をそのまま使う。作者ごとに同じ
+      authorUserId === null
+        ? skipped<StyleCreatorItem[]>([])
+        : guarded<StyleCreatorItem[]>([], () =>
+            withSectionCache(
+              `style/${isSensitive ? "R18" : "G"}/${encodeURIComponent(authorUserId)}`,
+              async () => {
+                const resp = await loaderClient.query({
+                  query: workDiscoveryStyleQuery,
+                  variables: { userId: authorUserId, isSensitive },
+                })
+                return {
+                  data: resp.data.similarStyleCreators ?? [],
+                  ok: !resp.errors?.length,
+                }
+              },
+              STYLE_SECTION_CACHE_SECONDS,
+            ),
+          ),
+    ])
 
   const withoutSelf = (works: DiscoveryWork[]) =>
     works.filter((item) => item.id !== work.id)
