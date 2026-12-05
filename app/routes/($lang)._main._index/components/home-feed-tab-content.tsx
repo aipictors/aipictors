@@ -111,6 +111,7 @@ export function HomeFeedTabContent(
           <ShelfTracker name="home_picks">
             <HomePromotionWorksSection
               initialWorks={data.promotionPickWorks}
+              priorityCount={isDefaultLocale ? 2 : 4}
               fillWorks={(data.promotionFillWorks ?? []).slice(
                 0,
                 HOME_PICKS_FILL_COUNT,

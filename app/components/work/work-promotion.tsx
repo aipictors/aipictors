@@ -13,7 +13,10 @@ import { useViewerRatings } from "~/hooks/use-viewer-ratings"
 import { Link } from "~/lib/app/locale-router"
 import { cn } from "~/lib/utils"
 import { filterWorksByHiddenUsers } from "~/utils/hidden-user-works"
-import { toResizedImageUrl } from "~/utils/resized-image-url"
+import {
+  toResizedImageSrcSet,
+  toResizedImageUrl,
+} from "~/utils/resized-image-url"
 import { filterWorksByRatings } from "~/utils/viewer-ratings"
 import { withIconUrlFallback } from "~/utils/with-icon-url-fallback"
 
@@ -105,6 +108,9 @@ export function PromotionWorkCard(props: {
   isPlain?: boolean
   /** トップの最初に見える画像（先に読み込む） */
   isPriority?: boolean
+  /** 画面の幅に合わせた候補（sizes と一緒に渡す） */
+  srcSet?: string
+  sizes?: string
   /** 作者をフォローしているか（宣伝の作品だけ、作者の横にフォローボタンを出す） */
   isFollowee?: boolean
   className?: string
@@ -114,6 +120,8 @@ export function PromotionWorkCard(props: {
   const image = props.imageUrl ? (
     <img
       src={props.imageUrl}
+      srcSet={props.srcSet}
+      sizes={props.srcSet ? props.sizes : undefined}
       alt={props.title}
       loading={props.isPriority ? "eager" : "lazy"}
       fetchPriority={props.isPriority ? "high" : undefined}
@@ -355,8 +363,22 @@ export function toHomePicksLayout(
  * 残りをおすすめ作品で埋めて、どの画面幅でも「段の数 × 列数」ぴったりにする（空きマスを出さない）。
  * 宣伝ではない作品は PR の印も宣伝の枠も付けない。宣伝が 0 件でもおすすめだけで出す
  */
+/**
+ * トップのおすすめ作品の画像の候補（スマホの 2 列は 480px、iPhone など画素の細かい画面と PC は 640px）。
+ * 以前はどの画面でも 640px で、スマホの最初の画面の画像（LCP）が重かった
+ */
+const HOME_PICKS_IMAGE_SIZES =
+  "(min-width: 1280px) 25vw, (min-width: 1024px) 30vw, 50vw"
+const toHomePicksSrcSet = (url: string | null | undefined) =>
+  toResizedImageSrcSet(url, { minWidth: 480, maxWidth: 640 })
+
 export function HomePromotionWorksSection(props: {
   isSensitive?: boolean
+  /**
+   * 先に読み込む（loading="eager"・fetchpriority="high"）カードの数（宣伝とおすすめを合わせた先頭から）。
+   * 海外版は入口が短く、スマホの最初の画面に 2 段目（おすすめの大きいカード）まで入るので 4
+   */
+  priorityCount?: number
   fillWorks?: PromotionFillWork[]
   /**
    * サーバーで取った宣伝の作品（未ログインとして）。ログインの確認のあとで取り直すまでこれを出す。
@@ -392,6 +414,7 @@ export function HomePromotionWorksSection(props: {
       : viewerRatings.normalRatings,
   ).filter((work) => !promotionIds.has(work.id))
   const layout = toHomePicksLayout(works.length, fillWorks.length)
+  const priorityCount = props.priorityCount ?? 2
 
   if (layout.isEmpty) {
     return null
@@ -425,6 +448,8 @@ export function HomePromotionWorksSection(props: {
             isFollowee={work.user?.isFollowee}
             workId={work.id}
             imageUrl={toResizedImageUrl(work.largeThumbnailImageURL, 640)}
+            srcSet={toHomePicksSrcSet(work.largeThumbnailImageURL)}
+            sizes={HOME_PICKS_IMAGE_SIZES}
             title={t.workTitle(work.title, work.enTitle, work)}
             userLogin={work.user?.login}
             userName={work.user?.name}
@@ -432,7 +457,7 @@ export function HomePromotionWorksSection(props: {
             userId={work.user?.id}
             relatedUrl={work.relatedUrl}
             // 宣伝の作品はサーバーの HTML から出るので、先頭がトップの最初に見える画像になる
-            isPriority={index < 2}
+            isPriority={index < priorityCount}
           />
         ))}
         {fillWorks.slice(0, layout.fillCount).map((work, index) => (
@@ -442,13 +467,15 @@ export function HomePromotionWorksSection(props: {
             className={layout.hiddenClassName(works.length + index)}
             workId={work.id}
             imageUrl={toResizedImageUrl(work.largeThumbnailImageURL, 640)}
+            srcSet={toHomePicksSrcSet(work.largeThumbnailImageURL)}
+            sizes={HOME_PICKS_IMAGE_SIZES}
             title={t.workTitle(work.title, work.enTitle, work)}
             userLogin={work.user?.login}
             userName={work.user?.name}
             userIconUrl={work.user?.iconUrl}
             userId={work.user?.id}
-            // 宣伝が無いときは先頭のおすすめがトップの最初に見える画像になる
-            isPriority={works.length === 0 && index < 2}
+            // 宣伝が少ないときは、先頭のおすすめもトップの最初に見える画像になる
+            isPriority={works.length + index < priorityCount}
           />
         ))}
         {Array.from({ length: layout.inviteCount }, (_, index) => (
