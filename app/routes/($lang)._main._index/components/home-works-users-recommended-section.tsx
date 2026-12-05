@@ -118,8 +118,9 @@ export function HomeWorksUsersRecommendedSection(props: Props) {
           fillRows={true}
           padWorks={padWorks}
           autoPlayVideoPreview={true}
-          // ホームで最初に見える画像（スマホの LCP）。lazy のままだと読み込みが後回しになっていた
-          priorityCount={2}
+          // 上におすすめ作品（宣伝）の一覧ができたので、ここはスマホでも PC でも最初の画面の外。
+          // 先に読む（fetchpriority="high"）と、最初の画面のおすすめ作品の画像（LCP）と回線を取り合うので、先に読まない
+          priorityCount={0}
           onSelect={props.onSelect}
         />
       )}
