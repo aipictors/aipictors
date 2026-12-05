@@ -115,18 +115,39 @@ describe("video-generation-utils", () => {
     const url = "https://files.aipictors.com/a.png"
     expect(
       parseVideoSearch(`?imageUrl=${encodeURIComponent(url)}&mode=t2v`),
-    ).toEqual({ mode: "I2V", imageUrl: url })
-    expect(parseVideoSearch("?mode=t2v")).toEqual({
+    ).toMatchObject({ mode: "I2V", imageUrl: url })
+    expect(parseVideoSearch("?mode=t2v")).toMatchObject({
       mode: "T2V",
       imageUrl: null,
     })
     expect(
       parseVideoSearch("?imageUrl=https%3A%2F%2Fevil.test%2Fa.png"),
-    ).toEqual({
+    ).toMatchObject({
       mode: null,
       imageUrl: null,
     })
-    expect(parseVideoSearch("")).toEqual({ mode: null, imageUrl: null })
+    expect(parseVideoSearch("")).toEqual({
+      mode: null,
+      imageUrl: null,
+      prompt: null,
+      durationSec: null,
+      quality: null,
+      aspect: null,
+    })
+  })
+
+  test("parseVideoSearch: 参照生成のプロンプト・長さ・画質・縦横", () => {
+    expect(
+      parseVideoSearch("?mode=t2v&prompt=%E7%8C%AB&sec=10&quality=pro&aspect=2%3A3"),
+    ).toEqual({
+      mode: "T2V",
+      imageUrl: null,
+      prompt: "猫",
+      durationSec: 10,
+      quality: "PRO",
+      aspect: "PORTRAIT_2_3",
+    })
+    expect(parseVideoSearch("?sec=abc&quality=x").durationSec).toBeNull()
   })
 
   test("toVideoErrorKind", () => {

@@ -38,6 +38,7 @@ import {
   VideoTaskCard,
   type VideoTaskView,
 } from "~/routes/($lang).video-generation._index/components/video-task-card"
+import { encodeVideoGenerationInfo } from "~/routes/($lang).video-generation._index/utils/video-generation-info"
 import { VideoTaskDetailDialog } from "~/routes/($lang).video-generation._index/components/video-task-detail-dialog"
 import {
   CancelVideoGenerationTaskMutation,
@@ -164,7 +165,16 @@ export function VideoGenerationPage() {
   // 最後に使ったモード・URL の ?mode= / ?imageUrl= で開く（hydration のあとで決める）
   useEffect(() => {
     const parsed = parseVideoSearch(window.location.search)
-    setMode(parsed.mode ?? readStoredVideoMode() ?? "I2V")
+    const nextMode = parsed.mode ?? readStoredVideoMode() ?? "I2V"
+    setMode(nextMode)
+    // 作品ページの参照生成: 同じプロンプト・長さ・画質・縦横を入れる
+    if (parsed.prompt) {
+      if (nextMode === "I2V") setPromptI2V(parsed.prompt)
+      else setPromptT2V(parsed.prompt)
+    }
+    if (parsed.durationSec !== null) setDurationSec(parsed.durationSec)
+    if (parsed.quality !== null) setQuality(parsed.quality)
+    if (parsed.aspect !== null) setAspect(parsed.aspect)
     if (!parsed.imageUrl) return
     const remoteUrl = parsed.imageUrl
     setIsImageLoading(true)
@@ -467,7 +477,22 @@ export function VideoGenerationPage() {
   }
 
   const onPost = (task: VideoTaskView) => {
-    if (task.resultUrl) openPostPage(toVideoPostPath(task.resultUrl))
+    if (!task.resultUrl) return
+    // プロンプト・参照画像・設定も投稿画面へ渡して、作品の生成情報に残す
+    openPostPage(
+      toVideoPostPath(
+        task.resultUrl,
+        encodeVideoGenerationInfo({
+          mode: task.mode,
+          prompt: task.prompt,
+          durationSec: task.durationSec,
+          aspect: task.aspect,
+          quality: task.quality,
+          referenceImageUrl:
+            task.mode === "I2V" ? (task.startImageUrl ?? null) : null,
+        }),
+      ),
+    )
   }
 
   /** 履歴の内容をフォームに入れる（画像からは元画像も読み込む） */

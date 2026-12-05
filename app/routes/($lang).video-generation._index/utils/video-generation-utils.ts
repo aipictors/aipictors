@@ -138,8 +138,10 @@ export const toVideoProgressPercent = (progress: number | null | undefined) => {
 }
 
 /** 投稿画面（動画）へ生成した動画の URL を渡す */
-export const toVideoPostPath = (resultUrl: string) =>
-  `/new/image?media=video&videoUrl=${encodeURIComponent(resultUrl)}`
+export const toVideoPostPath = (resultUrl: string, videoGen?: string) =>
+  `/new/image?media=video&videoUrl=${encodeURIComponent(resultUrl)}${
+    videoGen ? `&videoGen=${encodeURIComponent(videoGen)}` : ""
+  }`
 
 /** 生成履歴の画像から動画生成を開く URL */
 export const toVideoFromImagePath = (imageUrl: string) =>
@@ -160,9 +162,21 @@ export const isAipictorsImageUrl = (value: string | null | undefined) => {
   }
 }
 
-/** URL の ?mode=t2v / ?imageUrl=... を読む（imageUrl があれば画像から） */
+/**
+ * URL の ?mode=t2v / ?imageUrl=... を読む（imageUrl があれば画像から）。
+ * 作品ページの参照生成からは ?prompt=・?sec=・?quality=normal|pro・?aspect=2:3 も来る
+ */
 export const parseVideoSearch = (search: string) => {
   const params = new URLSearchParams(search)
+  const prompt = params.get("prompt")?.slice(0, 1000) ?? null
+  const sec = Number(params.get("sec"))
+  const durationSec = Number.isInteger(sec) && sec > 0 ? sec : null
+  const rawQuality = params.get("quality")?.toLowerCase()
+  const quality: VideoQuality | null =
+    rawQuality === "pro" ? "PRO" : rawQuality === "normal" ? "NORMAL" : null
+  const aspect =
+    VIDEO_ASPECT_OPTIONS.find((option) => option.label === params.get("aspect"))
+      ?.value ?? null
   const rawImageUrl = params.get("imageUrl")
   const imageUrl = isAipictorsImageUrl(rawImageUrl) ? rawImageUrl : null
   const rawMode = params.get("mode")?.toLowerCase()
@@ -173,7 +187,7 @@ export const parseVideoSearch = (search: string) => {
       : rawMode === "i2v"
         ? "I2V"
         : null
-  return { mode, imageUrl }
+  return { mode, imageUrl, prompt, durationSec, quality, aspect }
 }
 
 export const readStoredVideoMode = (): VideoMode | null => {

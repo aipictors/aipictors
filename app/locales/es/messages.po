@@ -5556,6 +5556,7 @@ msgstr "Tareas reservadas eliminadas"
 
 #: app/components/user-models/user-model-publish-dialog.tsx
 #: app/routes/($lang)._main.models.u.$id/components/user-model-detail.tsx
+#: app/routes/($lang)._main.new.image/components/post-form-item-video-generation.tsx
 #: app/routes/($lang).generation_.studio/components/studio-share-dialog.tsx
 #: app/routes/($lang).my.events/route.tsx
 #: app/routes/($lang).requests.my-plans/route.tsx
@@ -11256,6 +11257,10 @@ msgstr "Apoyar a creadores"
 msgid "みんなに募集しよう"
 msgstr "y permite que todos envíen"
 
+#: app/routes/($lang)._main.new.image/components/post-form-item-video-generation.tsx
+msgid "動画の生成情報"
+msgstr "Información de generación de video"
+
 #: app/lib/server-error-messages.ts
 msgctxt "server-error"
 msgid "備考は500文字以下で入力してください"
@@ -14438,6 +14443,7 @@ msgctxt "meta"
 msgid "IPアドレス情報"
 msgstr "Información de dirección IP"
 
+#: app/routes/($lang)._main.new.image/components/post-form-item-video-generation.tsx
 #: app/routes/($lang).generation._index/components/generation-info-only-card.tsx
 #: app/routes/($lang).generation._index/components/task-view/generation-info-file-buttons.tsx
 #: app/routes/($lang).video-generation._index/components/video-task-detail-dialog.tsx
@@ -18020,6 +18026,10 @@ msgstr "Esta página contiene obras para adultos (18+). ¿Tienes 18 años o más
 #: app/routes/($lang).generation._index/components/config-view/generation-lora-section.tsx
 msgid "画風やキャラクターを足せます"
 msgstr "Añadir estilos o personajes"
+
+#: app/routes/($lang)._main.new.image/components/post-form-item-video-generation.tsx
+msgid "作品ページにプロンプトと参照画像が載り、見た人が同じ画像・プロンプトで動画を参照生成できます。"
+msgstr "El prompt y la imagen de referencia se mostrarán en la página de la obra, lo que permitirá que otros usuarios generen videos utilizando la misma imagen y el mismo prompt."
 
 #: app/routes/($lang)._main.settings.completed._index/components/new-settings-completed.tsx
 msgid "AIで画像を作ってみる"
@@ -26446,6 +26456,10 @@ msgstr "Las publicaciones se abren a las 0:00 de ese día. ¡Adelántate!"
 #: app/routes/($lang)._main.users.$user._index/components/user-profile-mode-switch.tsx
 msgid "プロフィールの切り替え"
 msgstr "Cambio de perfil"
+
+#: app/routes/($lang)._main.posts.$post._index/components/work-article.tsx
+msgid "同じ画像・プロンプトで動画を作る"
+msgstr "Crear video con la misma imagen y prompt"
 
 #: app/components/app/app-mobile-tab-bar.tsx
 #: app/routes/($lang)._main._index/components/user-navigation-menu-content.tsx
@@ -35498,6 +35512,8 @@ msgstr "Aún no has desbloqueado logros"
 msgid "報告いたしました、ご協力ありがとうございます。"
 msgstr "Se envió tu reporte. Gracias por tu colaboración."
 
+#: app/routes/($lang)._main.new.image/components/post-form-item-video-generation.tsx
+#: app/routes/($lang)._main.posts.$post._index/components/work-article.tsx
 #: app/routes/($lang).generation_.studio/components/studio-layer-detail.tsx
 #: app/routes/($lang).generation._index/components/config-view/generation-config-reference-image.tsx
 msgid "参照画像"
@@ -40559,6 +40575,10 @@ msgstr "2 años"
 msgid "人形を置いてポーズを付け、カメラを回して構図を決めます。"
 msgstr "Coloca y pon en pose a las figuras, luego gira la cámara para encuadrar la toma."
 
+#: app/routes/($lang)._main.posts.$post._index/components/work-article.tsx
+msgid "同じプロンプトで動画を作る"
+msgstr "Crear video con el mismo prompt"
+
 #: app/components/app/app-mobile-tab-bar.tsx
 #: app/components/genre-works/genre-works-page.tsx
 #: app/components/guides/guide-article-view.tsx
@@ -40756,6 +40776,10 @@ msgstr "Tamaño del busto"
 #: app/components/user-models/user-model-pickup-banner.tsx
 msgid "ほかのモデル"
 msgstr "Más modelos"
+
+#: app/routes/($lang)._main.new.image/components/post-form-item-video-generation.tsx
+msgid "生成情報は作品に載せません。"
+msgstr "No mostrar información de generación en la obra."
 
 #: app/routes/($lang).generation._index/components/generation-side-tabs-view/generation-coin-history-tab.tsx
 msgid "FLUX生成"

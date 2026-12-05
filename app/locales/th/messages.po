@@ -5556,6 +5556,7 @@ msgstr "ลบงานที่จองไว้แล้ว"
 
 #: app/components/user-models/user-model-publish-dialog.tsx
 #: app/routes/($lang)._main.models.u.$id/components/user-model-detail.tsx
+#: app/routes/($lang)._main.new.image/components/post-form-item-video-generation.tsx
 #: app/routes/($lang).generation_.studio/components/studio-share-dialog.tsx
 #: app/routes/($lang).my.events/route.tsx
 #: app/routes/($lang).requests.my-plans/route.tsx
@@ -11257,6 +11258,10 @@ msgstr "สนับสนุน"
 msgid "みんなに募集しよう"
 msgstr "เปิดรับผลงานจากทุกคน"
 
+#: app/routes/($lang)._main.new.image/components/post-form-item-video-generation.tsx
+msgid "動画の生成情報"
+msgstr "ข้อมูลการสร้างวิดีโอ"
+
 #: app/lib/server-error-messages.ts
 msgctxt "server-error"
 msgid "備考は500文字以下で入力してください"
@@ -14439,6 +14444,7 @@ msgctxt "meta"
 msgid "IPアドレス情報"
 msgstr "ข้อมูลที่อยู่ IP"
 
+#: app/routes/($lang)._main.new.image/components/post-form-item-video-generation.tsx
 #: app/routes/($lang).generation._index/components/generation-info-only-card.tsx
 #: app/routes/($lang).generation._index/components/task-view/generation-info-file-buttons.tsx
 #: app/routes/($lang).video-generation._index/components/video-task-detail-dialog.tsx
@@ -18022,6 +18028,10 @@ msgstr "หน้านี้มีผลงานสำหรับผู้ท
 #: app/routes/($lang).generation._index/components/config-view/generation-lora-section.tsx
 msgid "画風やキャラクターを足せます"
 msgstr "เพิ่มสไตล์หรือตัวละคร"
+
+#: app/routes/($lang)._main.new.image/components/post-form-item-video-generation.tsx
+msgid "作品ページにプロンプトと参照画像が載り、見た人が同じ画像・プロンプトで動画を参照生成できます。"
+msgstr "พรอมต์และรูปภาพอ้างอิงจะถูกแสดงบนหน้าผลงาน เพื่อให้ผู้อื่นสามารถนำไปสร้างวิดีโอด้วยรูปภาพและพรอมต์เดียวกันได้"
 
 #: app/routes/($lang)._main.settings.completed._index/components/new-settings-completed.tsx
 msgid "AIで画像を作ってみる"
@@ -26449,6 +26459,10 @@ msgstr "สามารถโพสต์ได้ตั้งแต่เวล
 #: app/routes/($lang)._main.users.$user._index/components/user-profile-mode-switch.tsx
 msgid "プロフィールの切り替え"
 msgstr "สลับโปรไฟล์"
+
+#: app/routes/($lang)._main.posts.$post._index/components/work-article.tsx
+msgid "同じ画像・プロンプトで動画を作る"
+msgstr "สร้างวิดีโอด้วยรูปภาพและพรอมต์เดียวกัน"
 
 #: app/components/app/app-mobile-tab-bar.tsx
 #: app/routes/($lang)._main._index/components/user-navigation-menu-content.tsx
@@ -35501,6 +35515,8 @@ msgstr "ยังไม่มีความสำเร็จที่ปลด
 msgid "報告いたしました、ご協力ありがとうございます。"
 msgstr "ส่งรายงานแล้ว ขอบคุณสำหรับความร่วมมือ"
 
+#: app/routes/($lang)._main.new.image/components/post-form-item-video-generation.tsx
+#: app/routes/($lang)._main.posts.$post._index/components/work-article.tsx
 #: app/routes/($lang).generation_.studio/components/studio-layer-detail.tsx
 #: app/routes/($lang).generation._index/components/config-view/generation-config-reference-image.tsx
 msgid "参照画像"
@@ -40562,6 +40578,10 @@ msgstr "2 ปี"
 msgid "人形を置いてポーズを付け、カメラを回して構図を決めます。"
 msgstr "วางและจัดท่าหุ่น จากนั้นหมุนกล้องเพื่อจัดองค์ประกอบภาพ"
 
+#: app/routes/($lang)._main.posts.$post._index/components/work-article.tsx
+msgid "同じプロンプトで動画を作る"
+msgstr "สร้างวิดีโอด้วยพรอมต์เดียวกัน"
+
 #: app/components/app/app-mobile-tab-bar.tsx
 #: app/components/genre-works/genre-works-page.tsx
 #: app/components/guides/guide-article-view.tsx
@@ -40759,6 +40779,10 @@ msgstr "ขนาดหน้าอก"
 #: app/components/user-models/user-model-pickup-banner.tsx
 msgid "ほかのモデル"
 msgstr "โมเดลอื่นๆ"
+
+#: app/routes/($lang)._main.new.image/components/post-form-item-video-generation.tsx
+msgid "生成情報は作品に載せません。"
+msgstr "ไม่แสดงข้อมูลการสร้างบนผลงาน"
 
 #: app/routes/($lang).generation._index/components/generation-side-tabs-view/generation-coin-history-tab.tsx
 msgid "FLUX生成"

@@ -10,6 +10,7 @@ import {
 import { Loader2Icon } from "lucide-react"
 import {
   useCallback,
+  useMemo,
   useContext,
   useEffect,
   useReducer,
@@ -52,6 +53,8 @@ import { usePostImageDraft } from "~/routes/($lang)._main.new.image/hooks/use-po
 import { usePostImageGenerationResults } from "~/routes/($lang)._main.new.image/hooks/use-post-image-generation-results"
 import { usePostImageSearchParams } from "~/routes/($lang)._main.new.image/hooks/use-post-image-search-params"
 import type { PostStage } from "~/routes/($lang)._main.new.image/hooks/use-post-image-submit"
+import { PostFormItemVideoGeneration } from "~/routes/($lang)._main.new.image/components/post-form-item-video-generation"
+import { decodeVideoGenerationInfo } from "~/routes/($lang).video-generation._index/utils/video-generation-info"
 import { usePostImageSubmit } from "~/routes/($lang)._main.new.image/hooks/use-post-image-submit"
 import { postImageFormInputReducer } from "~/routes/($lang)._main.new.image/reducers/post-image-form-input-reducer"
 import { postImageFormReducer } from "~/routes/($lang)._main.new.image/reducers/post-image-form-reducer"
@@ -96,6 +99,12 @@ export default function NewImage() {
     searchParams.get("media") === "video" ? "video" : "image"
 
   const ref = searchParams.get("generation")
+  // 動画生成の「作品として投稿」: プロンプト・参照画像・設定（作品の生成情報に残す）
+  const videoGenerationInfo = useMemo(
+    () => decodeVideoGenerationInfo(searchParams.get("videoGen")),
+    [searchParams],
+  )
+  const [isVideoGenerationPublic, setIsVideoGenerationPublic] = useState(true)
   const generationNanoids = ref?.split("|").filter(Boolean) ?? []
   const eventSlug = searchParams.get("event")
 
@@ -341,6 +350,10 @@ export default function NewImage() {
     isPostingRef,
     i18n,
     pickup,
+    videoGeneration:
+      mediaType === "video" && isVideoGenerationPublic
+        ? videoGenerationInfo
+        : null,
     generationUsesPickup:
       pickup !== undefined &&
       pickup !== null &&
@@ -627,6 +640,13 @@ export default function NewImage() {
             })}
           />
         </div>
+        {mediaType === "video" && videoGenerationInfo !== null && (
+          <PostFormItemVideoGeneration
+            info={videoGenerationInfo}
+            isPublic={isVideoGenerationPublic}
+            onIsPublicChange={setIsVideoGenerationPublic}
+          />
+        )}
         <PostImageFormInput
           imageInformation={inputState.imageInformation}
           mediaType={mediaType}

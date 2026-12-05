@@ -3,7 +3,7 @@ import { UserNameReading } from "~/components/user-name-reading"
 import { WorkGenerationRecipeButton } from "~/routes/($lang)._main.posts.$post._index/components/work-generation-recipe-button"
 import { useQuery } from "@apollo/client/index"
 import { type FragmentOf, graphql } from "gql.tada"
-import { Heart, ShieldAlert, ShoppingCartIcon } from "lucide-react"
+import { Clapperboard, Heart, ShieldAlert, ShoppingCartIcon } from "lucide-react"
 import type React from "react"
 import { startTransition, useContext, useEffect, useState } from "react"
 import { AutoTranslationToggle } from "~/components/auto-translated-text"
@@ -40,6 +40,10 @@ import { WorkImageView } from "~/routes/($lang)._main.posts.$post._index/compone
 import { WorkImagesEndCard } from "~/routes/($lang)._main.posts.$post._index/components/work-images-end-card"
 import { WorkLikedUser } from "~/routes/($lang)._main.posts.$post._index/components/work-liked-user"
 import { WorkVideoView } from "~/routes/($lang)._main.posts.$post._index/components/work-video-view"
+import {
+  parseVideoGenerationParams,
+  toVideoReferencePath,
+} from "~/routes/($lang).video-generation._index/utils/video-generation-info"
 import { fetchMarkdownText } from "~/utils/fetch-markdown-text"
 import { toDateTimeText } from "~/utils/to-date-time-text"
 import { toIconImageUrl } from "~/utils/with-icon-url-fallback"
@@ -102,6 +106,15 @@ export function WorkArticle(props: Props) {
 
   const t = useContentText()
   const { t: tl } = useLingui()
+
+  // 動画生成で作って投稿した動画（生成情報が公開のときだけ読める）
+  const videoGeneration =
+    props.work.type === "VIDEO"
+      ? parseVideoGenerationParams(
+          props.work.otherGenerationParams,
+          props.work.prompt,
+        )
+      : null
 
   const [markdownContent, setMarkdownContent] = useState<string>("")
 
@@ -262,10 +275,26 @@ export function WorkArticle(props: Props) {
           />
         )}
         {/* 参照生成。生成履歴から投稿した作品（生成情報が公開）は「この構成で生成」に置き換わる */}
-        <WorkGenerationRecipeButton
-          workId={props.work.id}
-          canUseRecipe={props.work.promptAccessType !== "PRIVATE"}
-        />
+        {videoGeneration ? (
+          // 動画生成で作った動画: 同じ参照画像・プロンプト・設定で動画生成を開く
+          <Link to={toVideoReferencePath(videoGeneration)}>
+            <Button
+              variant={"secondary"}
+              className="w-full gap-2"
+              data-testid="work-video-reference-button"
+            >
+              <Clapperboard className="size-4" />
+              {videoGeneration.referenceImageUrl
+                ? tl`同じ画像・プロンプトで動画を作る`
+                : tl`同じプロンプトで動画を作る`}
+            </Button>
+          </Link>
+        ) : (
+          <WorkGenerationRecipeButton
+            workId={props.work.id}
+            canUseRecipe={props.work.promptAccessType !== "PRIVATE"}
+          />
+        )}
         <h1 className="break-words font-bold text-xl leading-snug tracking-tight md:text-2xl">
           {displayTitle}
         </h1>
@@ -406,6 +435,27 @@ export function WorkArticle(props: Props) {
               <p>{tl`生成情報は非公開状態です、ご自身のみ閲覧可能です`}</p>
             </p>
           )}
+        {videoGeneration?.referenceImageUrl && (
+          <div
+            className="flex flex-col gap-1.5"
+            data-testid="work-video-reference-image"
+          >
+            <p className="font-bold text-sm">{tl`参照画像`}</p>
+            <a
+              href={videoGeneration.referenceImageUrl}
+              target="_blank"
+              rel="noopener noreferrer"
+              className="w-fit"
+            >
+              <img
+                src={videoGeneration.referenceImageUrl}
+                alt={tl`参照画像`}
+                loading="lazy"
+                className="max-h-48 w-auto max-w-full rounded-md border object-contain"
+              />
+            </a>
+          </div>
+        )}
         <WorkArticleGenerationParameters
           prompt={props.work.prompt}
           negativePrompt={props.work.negativePrompt}

@@ -5556,6 +5556,7 @@ msgstr "예약 작업을 삭제했어요"
 
 #: app/components/user-models/user-model-publish-dialog.tsx
 #: app/routes/($lang)._main.models.u.$id/components/user-model-detail.tsx
+#: app/routes/($lang)._main.new.image/components/post-form-item-video-generation.tsx
 #: app/routes/($lang).generation_.studio/components/studio-share-dialog.tsx
 #: app/routes/($lang).my.events/route.tsx
 #: app/routes/($lang).requests.my-plans/route.tsx
@@ -11256,6 +11257,10 @@ msgstr "크리에이터 응원"
 msgid "みんなに募集しよう"
 msgstr "모두에게 모집해 보세요"
 
+#: app/routes/($lang)._main.new.image/components/post-form-item-video-generation.tsx
+msgid "動画の生成情報"
+msgstr "동영상 생성 정보"
+
 #: app/lib/server-error-messages.ts
 msgctxt "server-error"
 msgid "備考は500文字以下で入力してください"
@@ -14438,6 +14443,7 @@ msgctxt "meta"
 msgid "IPアドレス情報"
 msgstr "IP 주소 정보"
 
+#: app/routes/($lang)._main.new.image/components/post-form-item-video-generation.tsx
 #: app/routes/($lang).generation._index/components/generation-info-only-card.tsx
 #: app/routes/($lang).generation._index/components/task-view/generation-info-file-buttons.tsx
 #: app/routes/($lang).video-generation._index/components/video-task-detail-dialog.tsx
@@ -18020,6 +18026,10 @@ msgstr "이 페이지에는 성인(만 18세 이상)용 작품이 포함되어 �
 #: app/routes/($lang).generation._index/components/config-view/generation-lora-section.tsx
 msgid "画風やキャラクターを足せます"
 msgstr "그림체나 캐릭터를 추가할 수 있어요"
+
+#: app/routes/($lang)._main.new.image/components/post-form-item-video-generation.tsx
+msgid "作品ページにプロンプトと参照画像が載り、見た人が同じ画像・プロンプトで動画を参照生成できます。"
+msgstr "작품 페이지에 프롬프트와 참조 이미지가 게시되며, 이를 본 다른 사용자가 동일한 이미지와 프롬프트로 동영상을 참조 생성할 수 있게 됩니다."
 
 #: app/routes/($lang)._main.settings.completed._index/components/new-settings-completed.tsx
 msgid "AIで画像を作ってみる"
@@ -26446,6 +26456,10 @@ msgstr "당일 0시부터 게시할 수 있어요. 지금 미리 만들어 두�
 #: app/routes/($lang)._main.users.$user._index/components/user-profile-mode-switch.tsx
 msgid "プロフィールの切り替え"
 msgstr "프로필 전환"
+
+#: app/routes/($lang)._main.posts.$post._index/components/work-article.tsx
+msgid "同じ画像・プロンプトで動画を作る"
+msgstr "같은 이미지·프롬프트로 동영상 만들기"
 
 #: app/components/app/app-mobile-tab-bar.tsx
 #: app/routes/($lang)._main._index/components/user-navigation-menu-content.tsx
@@ -35498,6 +35512,8 @@ msgstr "아직 달성한 업적이 없어요"
 msgid "報告いたしました、ご協力ありがとうございます。"
 msgstr "신고했어요. 협조해 주셔서 감사해요."
 
+#: app/routes/($lang)._main.new.image/components/post-form-item-video-generation.tsx
+#: app/routes/($lang)._main.posts.$post._index/components/work-article.tsx
 #: app/routes/($lang).generation_.studio/components/studio-layer-detail.tsx
 #: app/routes/($lang).generation._index/components/config-view/generation-config-reference-image.tsx
 msgid "参照画像"
@@ -40559,6 +40575,10 @@ msgstr "2년"
 msgid "人形を置いてポーズを付け、カメラを回して構図を決めます。"
 msgstr "인형을 놓고 포즈를 준 뒤, 카메라를 돌려 구도를 정해요."
 
+#: app/routes/($lang)._main.posts.$post._index/components/work-article.tsx
+msgid "同じプロンプトで動画を作る"
+msgstr "같은 프롬프트로 동영상 만들기"
+
 #: app/components/app/app-mobile-tab-bar.tsx
 #: app/components/genre-works/genre-works-page.tsx
 #: app/components/guides/guide-article-view.tsx
@@ -40756,6 +40776,10 @@ msgstr "가슴 크기"
 #: app/components/user-models/user-model-pickup-banner.tsx
 msgid "ほかのモデル"
 msgstr "다른 모델"
+
+#: app/routes/($lang)._main.new.image/components/post-form-item-video-generation.tsx
+msgid "生成情報は作品に載せません。"
+msgstr "생성 정보를 작품에 게시하지 않습니다."
 
 #: app/routes/($lang).generation._index/components/generation-side-tabs-view/generation-coin-history-tab.tsx
 msgid "FLUX生成"

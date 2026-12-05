@@ -105,7 +105,7 @@ describe("toImageWorkInput", () => {
 })
 
 describe("toVideoWorkInput", () => {
-  test("生成情報は送らず、動画とサムネイルを送る", () => {
+  test("生成情報がなければ送らず、動画とサムネイルを送る", () => {
     const input = toVideoWorkInput({
       ...common,
       state: { ...state, videoDurationSeconds: 12 },
@@ -122,5 +122,29 @@ describe("toVideoWorkInput", () => {
     expect(input.streamUid).toBe("uid")
     expect(input.videoDurationSeconds).toBe(12)
     expect(input.accessGenerationType).toBe("PUBLIC")
+  })
+
+  test("動画生成から投稿したときはプロンプトと参照画像・設定を生成情報に入れる", () => {
+    const input = toVideoWorkInput({
+      ...common,
+      state,
+      thumbnailUrl: "thumb",
+      smallThumbnailUrl: "small",
+      largeThumbnailUrl: "large",
+      ogpBase64Url: null,
+      uploadedVideo: { url: "video", uid: "uid" },
+      videoGeneration: {
+        mode: "I2V",
+        prompt: "メガネをくいっとする",
+        durationSec: 5,
+        aspect: "SQUARE",
+        quality: "NORMAL",
+        referenceImageUrl: "https://files.aipictors.com/ref.webp",
+      },
+    })
+    expect(input.prompt).toBe("メガネをくいっとする")
+    expect(input.otherGenerationParams).toBe(
+      "Aipictors 動画生成（画像から・5秒・1:1・標準）\n参照画像: https://files.aipictors.com/ref.webp",
+    )
   })
 })

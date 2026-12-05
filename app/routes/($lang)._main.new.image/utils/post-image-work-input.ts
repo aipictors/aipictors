@@ -5,6 +5,10 @@ import type { PostImageFormState } from "~/routes/($lang)._main.new.image/reduce
 import { toCreateFanzaUrl } from "~/routes/($lang)._main.new.image/utils/fanza-url-input"
 import type { CreateWorkMutation } from "~/routes/($lang)._main.new.image/utils/new-image-queries"
 import type { vPostImageForm } from "~/routes/($lang)._main.new.image/validations/post-image-form"
+import {
+  formatVideoGenerationParams,
+  type VideoGenerationInfo,
+} from "~/routes/($lang).video-generation._index/utils/video-generation-info"
 
 type CreateWorkInput = VariablesOf<typeof CreateWorkMutation>["input"]
 
@@ -31,9 +35,12 @@ export const toVideoWorkInput = (
     largeThumbnailUrl: string
     ogpBase64Url: string | null
     uploadedVideo: { url: string; uid: string | null }
+    /** 動画生成から投稿したときの生成情報（公開するときだけ渡す） */
+    videoGeneration?: VideoGenerationInfo | null
   },
 ): CreateWorkInput => {
   const { form, inputState, state } = props
+  const generation = props.videoGeneration ?? null
 
   return {
     title: form.title,
@@ -41,7 +48,7 @@ export const toVideoWorkInput = (
     explanation: form.caption,
     enExplanation: form.enCaption,
     rating: inputState.ratingRestriction || "G",
-    prompt: null,
+    prompt: generation?.prompt || null,
     negativePrompt: null,
     seed: null,
     sampler: null,
@@ -49,7 +56,9 @@ export const toVideoWorkInput = (
     noise: null,
     modelName: null,
     modelHash: null,
-    otherGenerationParams: null,
+    otherGenerationParams: generation
+      ? formatVideoGenerationParams(generation)
+      : null,
     pngInfo: null,
     imageStyle: inputState.imageStyle,
     relatedUrl: inputState.link,

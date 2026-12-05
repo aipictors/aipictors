@@ -38,7 +38,8 @@ import { deleteUploadedImage } from "~/utils/delete-uploaded-image"
 import { getSizeFromBase64 } from "~/utils/get-size-from-base64"
 import { resizeImage, resizeThumbnail } from "~/utils/resize-image"
 import { sha256 } from "~/utils/sha256"
-import { uploadPublicImage } from "~/utils/upload-public-image"
+import type { VideoGenerationInfo } from "~/routes/($lang).video-generation._index/utils/video-generation-info"
+import { uploadPublicFile, uploadPublicImage } from "~/utils/upload-public-image"
 import { uploadPublicVideo } from "~/utils/upload-public-video"
 
 type Props = {
@@ -59,6 +60,32 @@ type Props = {
   generationUsesPickup?: boolean
   /** 投稿の段階が変わったとき（処理中・完了の表示に使う） */
   onStageChange?: (stage: PostStage) => void
+  /** 動画生成から投稿したときの生成情報（公開しないときは null） */
+  videoGeneration?: VideoGenerationInfo | null
+}
+
+/**
+ * 参照画像を作品用に写しておく（生成履歴の画像は履歴を消すと消えるため）。
+ * 写せなかったときは元の URL のまま
+ */
+export const copyVideoReferenceImage = async (
+  info: VideoGenerationInfo,
+  token: string | null | undefined,
+  deps: {
+    fetch: typeof fetch
+    upload: (blob: Blob, token: string | null | undefined) => Promise<string>
+  } = { fetch, upload: uploadPublicFile },
+): Promise<VideoGenerationInfo> => {
+  if (!info.referenceImageUrl) return info
+  try {
+    const response = await deps.fetch(info.referenceImageUrl)
+    if (!response.ok) return info
+    const blob = await response.blob()
+    const url = await deps.upload(blob, token)
+    return { ...info, referenceImageUrl: url }
+  } catch {
+    return info
+  }
 }
 
 /** 投稿の段階（処理中・完了の画面に出す） */
@@ -344,10 +371,15 @@ export function usePostImageSubmit(props: Props) {
           throw new Error(i18n._(msg`動画のアップロードに失敗しました`))
         }
 
+        const videoGeneration = props.videoGeneration
+          ? await copyVideoReferenceImage(props.videoGeneration, token)
+          : null
+
         setStage({ kind: "create" })
         const work = await createWork({
           variables: {
             input: toVideoWorkInput({
+              videoGeneration,
               form: formResult.output,
               inputState,
               state,
