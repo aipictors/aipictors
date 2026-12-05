@@ -9,6 +9,7 @@ import { WorkCommentForm } from "~/routes/($lang)._main.posts.$post._index/compo
 import { WorkCommentNewList } from "~/routes/($lang)._main.posts.$post._index/components/work-comment-new-list"
 import { WorkCommentPremiumResultDialog } from "~/routes/($lang)._main.posts.$post._index/components/work-comment-premium-result-dialog"
 import { WorkCommentQuickStickers } from "~/routes/($lang)._main.posts.$post._index/components/work-comment-quick-stickers"
+import { WorkCommentSortMenu } from "~/routes/($lang)._main.posts.$post._index/components/work-comment-sort-menu"
 import { WorkCommentThread } from "~/routes/($lang)._main.posts.$post._index/components/work-comment-thread"
 import {
   useWorkCommentList,
@@ -29,11 +30,13 @@ export function WorkCommentList(props: WorkCommentListProps) {
   const {
     coinBalances,
     comment,
+    commentSort,
     isOpen,
     isPremiumPurchaseDialogOpen,
     location,
     onClose,
     sendComment,
+    setCommentSort,
     setIsPremiumPurchaseDialogOpen,
     setRecentStickerIds,
     showComments,
@@ -75,6 +78,12 @@ export function WorkCommentList(props: WorkCommentListProps) {
                 ? ""
                 : showComments.length + (showNewComments?.length ?? 0)}
             </span>
+            {showComments.length > 1 && (
+              <WorkCommentSortMenu
+                value={commentSort}
+                onChange={setCommentSort}
+              />
+            )}
           </h2>
         </div>
         {props.isWorkOwnerBlocked && (

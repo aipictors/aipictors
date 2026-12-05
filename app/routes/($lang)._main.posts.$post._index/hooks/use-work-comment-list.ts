@@ -27,6 +27,10 @@ import {
   type ReplyComment,
 } from "~/routes/($lang)._main.posts.$post._index/components/work-comment-list-utils"
 import { usePremiumCheckoutConfirmation } from "~/routes/($lang)._main.posts.$post._index/hooks/use-premium-checkout-confirmation"
+import {
+  sortWorkComments,
+  type WorkCommentSort,
+} from "~/routes/($lang)._main.posts.$post._index/utils/sort-work-comments"
 import { isEmptyComment } from "~/utils/empty-comment"
 import { logEvent } from "~/utils/event-log"
 import { getApolloErrorMessage } from "~/utils/get-apollo-error-message"
@@ -107,14 +111,24 @@ export function useWorkCommentList(props: WorkCommentListProps) {
 
   const [hideCommentIds, setHideCommentIds] = useState<string[]>([])
 
-  const showComments = props.comments.filter(
-    (comment) =>
-      !hideCommentIds.includes(comment.id) &&
-      // 中身のないコメント（本文・スタンプのない、過去の推しだけのもの）は出さない。返信が付いていれば残す
-      !(isEmptyComment(comment) && (comment.responses?.length ?? 0) === 0),
-  )
+  // 並べ替えは画面の中だけで持つ（別の作品に移ったら標準に戻す）
+  const [commentSort, setCommentSort] = useState<WorkCommentSort>("DEFAULT")
+  useEffect(() => {
+    setCommentSort("DEFAULT")
+  }, [props.workId])
 
   const authContext = useContext(AuthContext)
+
+  const showComments = sortWorkComments(
+    props.comments.filter(
+      (comment) =>
+        !hideCommentIds.includes(comment.id) &&
+        // 中身のないコメント（本文・スタンプのない、過去の推しだけのもの）は出さない。返信が付いていれば残す
+        !(isEmptyComment(comment) && (comment.responses?.length ?? 0) === 0),
+    ),
+    commentSort,
+    authContext.userId,
+  )
   const isOwnWork =
     authContext.userId !== null &&
     props.workOwnerId !== null &&
@@ -404,6 +418,7 @@ export function useWorkCommentList(props: WorkCommentListProps) {
     clearPremiumCheckoutSearchParams,
     coinBalances,
     comment,
+    commentSort,
     confirmedPremiumCoins,
     hideCommentIds,
     isConfirmingPremiumPurchase,
@@ -429,6 +444,7 @@ export function useWorkCommentList(props: WorkCommentListProps) {
     reloadCoinSummary,
     sendComment,
     setComment,
+    setCommentSort,
     setIsPremiumPurchaseDialogOpen,
     setIsPremiumPurchaseResultDialogOpen,
     setNewComments,

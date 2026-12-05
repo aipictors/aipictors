@@ -10308,6 +10308,7 @@ msgstr "Scale"
 #: app/components/pictor-run/pictor-run-sticker-panel.tsx
 #: app/components/user-works/user-works-tab-layout.tsx
 #: app/routes/($lang)._main.$user.albums.$album._index/components/album-work-list.tsx
+#: app/routes/($lang)._main.posts.$post._index/components/work-comment-sort-menu.tsx
 #: app/routes/($lang)._main.search/components/search-filter-bar.tsx
 #: app/routes/($lang).my._index/components/albums-settings.tsx
 #: app/routes/($lang).my._index/components/folders-list-container.tsx
@@ -11901,6 +11902,7 @@ msgid "クリエイター報酬（換金）"
 msgstr "크리에이터 보상 (현금화)"
 
 #: app/lib/generation-sampler.ts
+#: app/routes/($lang)._main.posts.$post._index/components/work-comment-sort-menu.tsx
 #: app/routes/($lang).generation_.studio/utils/studio-doll-shape.ts
 #: app/routes/($lang).generation_.studio/utils/studio-expression.ts
 #: app/routes/($lang).generation._index/components/config-view/generation-config-output.tsx
@@ -16590,6 +16592,7 @@ msgstr "이 이메일 주소는 다른 방법으로 등록되어 있어요. 이�
 #: app/components/model-library/model-library.tsx
 #: app/components/user-models/user-model-browser.tsx
 #: app/components/user-works/user-works-tab-layout.tsx
+#: app/routes/($lang)._main.posts.$post._index/components/work-comment-sort-menu.tsx
 #: app/routes/($lang)._main.search/components/search-filter-bar.tsx
 #: app/routes/($lang).events._index/route.tsx
 #: app/routes/($lang).events.posts._index/route.tsx
@@ -18877,6 +18880,7 @@ msgid "AIで画像を生成する"
 msgstr "AI로 이미지 생성하기"
 
 #: app/routes/($lang)._main.$user.albums.$album._index/components/album-work-list.tsx
+#: app/routes/($lang)._main.posts.$post._index/components/work-comment-sort-menu.tsx
 #: app/routes/($lang)._main.search/components/search-filter-bar.tsx
 #: app/routes/($lang)._main.stickers._index/utils/sticker-list-params.ts
 #: app/routes/($lang).my._index/components/albums-settings.tsx
@@ -32939,6 +32943,10 @@ msgstr "칼럼"
 #: app/routes/($lang).events.vtuber-valentain-2025/route.tsx
 msgid "Step 2：以下のいずれかで投稿"
 msgstr "Step 2: 다음 중 하나로 게시"
+
+#: app/routes/($lang)._main.posts.$post._index/components/work-comment-sort-menu.tsx
+msgid "コメントの並べ替え"
+msgstr "댓글 정렬"
 
 #: app/components/gacha/gacha-prize-messages.ts
 msgctxt "gacha-prize"
