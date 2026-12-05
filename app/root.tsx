@@ -1,4 +1,5 @@
 import { useLingui } from "@lingui/react/macro"
+import { HeartGlyphSprite } from "~/components/heart-glyph"
 import { msg } from "@lingui/core/macro"
 import {
   CONTENT_MODE_INLINE_SCRIPT,
@@ -809,6 +810,8 @@ export function Layout(props: Props): React.ReactNode {
         className={cn("margin-0 min-h-screen font-sans antialiased")}
         style={{ margin: "0 !important" }}
       >
+        {/* 作品カードのハートの図形（各カードは <use> で参照する。app/components/heart-glyph.tsx） */}
+        <HeartGlyphSprite />
         <ThemeProvider
           defaultTheme={"system"}
           themes={[

@@ -379,6 +379,11 @@ export function HomePromotionWorksSection(props: {
    * 海外版は入口が短く、スマホの最初の画面に 2 段目（おすすめの大きいカード）まで入るので 4
    */
   priorityCount?: number
+  /**
+   * スマホでは見出しの下の「PR の印の説明」を出さず、見出しと「宣伝できます」を 1 行にする（海外版。作品を上に出すため）。
+   * 宣伝の作品には各カードに PR の印が付いたまま
+   */
+  compactHeader?: boolean
   fillWorks?: PromotionFillWork[]
   /**
    * サーバーで取った宣伝の作品（未ログインとして）。ログインの確認のあとで取り直すまでこれを出す。
@@ -426,7 +431,12 @@ export function HomePromotionWorksSection(props: {
         <div className="min-w-0 space-y-0.5">
           <h2 className="font-bold text-lg">{tl`おすすめ作品`}</h2>
           {works.length > 0 && (
-            <p className="flex items-center gap-1.5 text-muted-foreground text-xs">
+            <p
+              className={cn(
+                "flex items-center gap-1.5 text-muted-foreground text-xs",
+                props.compactHeader && "hidden md:flex",
+              )}
+            >
               <WorkPromotionMark />
               {tl`の付いた作品はクリエイターの宣伝です`}
             </p>

@@ -1,7 +1,7 @@
 import { useLingui } from "@lingui/react/macro"
 import { useApolloClient, useMutation } from "@apollo/client/index"
 import { graphql } from "gql.tada"
-import { Heart } from "lucide-react"
+import { HeartGlyph } from "~/components/heart-glyph"
 import { useCallback, useContext, useEffect, useRef, useState } from "react"
 import { LoginDialogButton } from "~/components/login-dialog-button"
 import { AuthContext } from "~/contexts/auth-context"
@@ -322,7 +322,7 @@ export function LikeButton(props: Props): React.ReactNode {
                 marginRight: displayText ? "0" : "0",
               }}
             >
-              <Heart
+              <HeartGlyph
                 className={cn(
                   clicked
                     ? isLiked
@@ -386,7 +386,7 @@ export function LikeButton(props: Props): React.ReactNode {
           marginRight: displayText ? "0" : "0",
         }}
       >
-        <Heart
+        <HeartGlyph
           className={cn(
             clicked ? (isLiked ? "like-animation" : "like-animation-end") : "",
           )}

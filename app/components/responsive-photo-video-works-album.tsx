@@ -6,7 +6,7 @@ import { useViewerHiddenUserIds } from "~/hooks/use-viewer-hidden-user-ids"
 import { filterWorksByHiddenUsers } from "~/utils/hidden-user-works"
 import { toResizedImageUrl } from "~/utils/resized-image-url"
 import "react-photo-album/rows.css"
-import { Heart } from "lucide-react"
+import { HeartGlyph } from "~/components/heart-glyph"
 import { LikeButton } from "~/components/like-button"
 import { Avatar, AvatarFallback, AvatarImage } from "~/components/ui/avatar"
 import { Badge } from "~/components/ui/badge"
@@ -122,7 +122,7 @@ export function ResponsivePhotoVideoWorksAlbum(props: Props): React.ReactNode {
                         data-list-like-count
                         className="flex items-center space-x-1"
                       >
-                        <Heart className="size-3 fill-gray-400 text-gray-400" />
+                        <HeartGlyph className="size-3 fill-gray-400 text-gray-400" />
                         <span className="text-xs">
                           {photo.context.likesCount}
                         </span>

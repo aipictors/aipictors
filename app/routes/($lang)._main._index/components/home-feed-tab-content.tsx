@@ -112,6 +112,7 @@ export function HomeFeedTabContent(
             <HomePromotionWorksSection
               initialWorks={data.promotionPickWorks}
               priorityCount={isDefaultLocale ? 2 : 4}
+              compactHeader={!isDefaultLocale}
               fillWorks={(data.promotionFillWorks ?? []).slice(
                 0,
                 HOME_PICKS_FILL_COUNT,

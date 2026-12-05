@@ -1,5 +1,6 @@
 import { useLingui } from "@lingui/react/macro"
-import { HeartIcon, LightbulbIcon } from "lucide-react"
+import { LightbulbIcon } from "lucide-react"
+import { HeartGlyph } from "~/components/heart-glyph"
 import { useEffect, useState } from "react"
 import { LikeButton } from "~/components/like-button"
 import { Skeleton } from "~/components/ui/skeleton"
@@ -195,7 +196,7 @@ export function HomeWorksShelf(props: {
                       </span>
                     )}
                     <span className="absolute right-1.5 bottom-1.5 flex items-center gap-0.5 rounded-full bg-black/55 px-1.5 py-0.5 font-bold text-[11px] text-white tabular-nums">
-                      <HeartIcon className="size-3 fill-pink-500 text-pink-500" />
+                      <HeartGlyph className="size-3 fill-pink-500 text-pink-500" />
                       {work.likesCount}
                     </span>
                   </div>

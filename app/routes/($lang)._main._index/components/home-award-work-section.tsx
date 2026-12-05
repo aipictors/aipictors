@@ -1,7 +1,7 @@
 import { useLingui } from "@lingui/react/macro"
 import { useQuery } from "@apollo/client/index"
 import { type FragmentOf, graphql } from "gql.tada"
-import { Heart } from "lucide-react"
+import { HeartGlyph } from "~/components/heart-glyph"
 import { useContext } from "react"
 import { CroppedWorkSquare } from "~/components/cropped-work-square"
 import { LikeButton } from "~/components/like-button"
@@ -139,7 +139,7 @@ export function HomeAwardWorkSection(props: Props) {
                       data-list-like-count
                       className="flex items-center space-x-1"
                     >
-                      <Heart className="size-3 fill-gray-400 text-gray-400" />
+                      <HeartGlyph className="size-3 fill-gray-400 text-gray-400" />
                       <span className="text-xs">{work.work?.likesCount}</span>
                     </div>
                   </div>

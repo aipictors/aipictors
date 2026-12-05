@@ -13,9 +13,9 @@ import { DEFAULT_LOCALE } from "~/lib/i18n/locales"
  * 日本語以外の言語で初めて来た人への入口（ログインしていない人だけ）。
  * 日本語のページには HomeGuestHero を出すので、ここの日本語の文は画面に出ない（訳の元）
  *
- * スマホでは見出し・ボタン・数字をそれぞれ 1〜2 行に収め、最初の画面に作品が入るようにする
+ * スマホは見出しと「無料で生成する」の 1 段だけにして、最初の画面に作品が入るようにする
  * （以前は説明文と大きな数字の箱で、スマホの最初の画面が英語の文字だけになっていた）。
- * 説明文と料金の一文は PC だけ。
+ * 説明文・2 つ目のボタン・数字・料金の一文は PC だけ。
  * 出す・隠すは html の data-aip-auth（描画前に head のスクリプトが入れる）で切り替える。
  * ログインの確認を待ってから消すと、ログイン中の人の画面が毎回ずれるため
  */
@@ -38,28 +38,38 @@ export function HomeInternationalHero() {
   const price = toApproxUsdText(480, locale)
 
   return (
-    <section className="hidden overflow-hidden rounded-2xl border bg-linear-to-br from-violet-500/10 via-fuchsia-500/10 to-sky-500/10 px-4 py-4 md:p-8 [html[data-aip-auth=out]_&]:block">
-      <p className="flex items-center gap-1.5 font-semibold text-violet-600 text-xs md:text-sm dark:text-violet-300">
-        <SparklesIcon className="size-3.5 md:size-4" />
+    <section className="hidden overflow-hidden rounded-2xl border bg-linear-to-br from-violet-500/10 via-fuchsia-500/10 to-sky-500/10 px-3 py-2.5 md:p-8 [html[data-aip-auth=out]_&]:block">
+      <p className="hidden items-center gap-1.5 font-semibold text-sm text-violet-600 md:flex dark:text-violet-300">
+        <SparklesIcon className="size-4" />
         {t`日本発の AI アートのコミュニティ`}
       </p>
-      <h2 className="mt-1 font-extrabold text-xl leading-snug tracking-tight md:mt-2 md:text-4xl md:leading-tight">
-        <span className="md:hidden">
-          {t`AIイラストを、`}
-          {t`見る・つくる・投稿する`}
-        </span>
-        <span className="hidden md:inline">
-          {t`アニメ風の AI アートを無料で生成して、好きな人たちと共有しよう`}
-        </span>
-      </h2>
-      <p className="mt-3 hidden max-w-2xl text-muted-foreground text-base leading-relaxed md:block">
-        {t`モデルを選び、英語でプロンプトを書けば、数秒で画像ができます。プロンプト付きの作品を見て、気に入った設定を使い回し、自分の作品も投稿できます。コメントは自動で翻訳されます。`}
-      </p>
-      <div className="mt-3 flex gap-2 md:mt-5">
+      {/* スマホは見出しと「無料で生成する」だけを 1 段に並べる（作品を最初の画面に多く入れるため） */}
+      <div className="flex items-center gap-3 md:block">
+        <h2 className="min-w-0 flex-1 font-extrabold text-base leading-snug tracking-tight md:mt-2 md:text-4xl md:leading-tight">
+          <span className="md:hidden">
+            {t`AIイラストを、`}
+            {t`見る・つくる・投稿する`}
+          </span>
+          <span className="hidden md:inline">
+            {t`アニメ風の AI アートを無料で生成して、好きな人たちと共有しよう`}
+          </span>
+        </h2>
         <Button
           asChild
-          className="flex-1 gap-1.5 rounded-full px-2 font-bold md:h-11 md:flex-none md:px-8"
+          size="sm"
+          className="shrink-0 gap-1.5 rounded-full px-3 font-bold md:hidden"
         >
+          <Link to="/generation">
+            <WandSparklesIcon className="size-4" />
+            {t`無料で生成する`}
+          </Link>
+        </Button>
+      </div>
+      <p className="mt-3 hidden max-w-2xl text-base text-muted-foreground leading-relaxed md:block">
+        {t`モデルを選び、英語でプロンプトを書けば、数秒で画像ができます。プロンプト付きの作品を見て、気に入った設定を使い回し、自分の作品も投稿できます。コメントは自動で翻訳されます。`}
+      </p>
+      <div className="mt-5 hidden gap-2 md:flex">
+        <Button asChild className="h-11 gap-1.5 rounded-full px-8 font-bold">
           <Link to="/generation">
             <WandSparklesIcon className="size-4" />
             {t`無料で生成する`}
@@ -68,7 +78,7 @@ export function HomeInternationalHero() {
         <Button
           asChild
           variant="outline"
-          className="flex-1 gap-1.5 rounded-full bg-background/70 px-2 font-bold md:h-11 md:flex-none md:px-8"
+          className="h-11 gap-1.5 rounded-full bg-background/70 px-8 font-bold"
         >
           <Link to="/posts">
             <ImagesIcon className="size-4" />
@@ -76,15 +86,14 @@ export function HomeInternationalHero() {
           </Link>
         </Button>
       </div>
-      {/* スマホでは 1 行に並べる。PC は箱で */}
-      <ul className="mt-3 flex flex-wrap justify-between gap-x-3 gap-y-1 md:mt-5 md:grid md:max-w-xl md:grid-cols-3 md:gap-2">
+      <ul className="mt-5 hidden max-w-xl grid-cols-3 gap-2 md:grid">
         {points.map((point) => (
           <li
             key={point.label}
-            className="flex items-baseline gap-1 md:block md:rounded-xl md:border md:bg-background/70 md:px-2 md:py-2.5 md:text-center"
+            className="rounded-xl border bg-background/70 px-2 py-2.5 text-center"
           >
-            <p className="font-extrabold text-xs md:text-xl">{point.value}</p>
-            <p className="text-[11px] text-muted-foreground leading-tight md:text-xs">
+            <p className="font-extrabold text-xl">{point.value}</p>
+            <p className="text-muted-foreground text-xs leading-tight">
               {point.label}
             </p>
           </li>

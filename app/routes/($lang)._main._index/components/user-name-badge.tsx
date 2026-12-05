@@ -1,4 +1,4 @@
-import { Heart } from "lucide-react"
+import { HeartGlyph } from "~/components/heart-glyph"
 import { UserAvatarWithFrame } from "~/components/user/user-avatar-with-frame"
 import { Link } from "~/lib/app/locale-router"
 import { cn } from "~/lib/utils"
@@ -64,7 +64,7 @@ export function UserNameBadge(props: Props) {
         {props.likesCount !== undefined && (
           <div className="ml-auto shrink-0 items-center pl-1">
             <div data-list-like-count className="flex items-center space-x-1">
-              <Heart className="size-3 fill-gray-400 text-gray-400" />
+              <HeartGlyph className="size-3 fill-gray-400 text-gray-400" />
               <span className="text-xs">{props.likesCount}</span>
               {props.snapshotLikedCount && (
                 <span className="text-xs opacity-80">
