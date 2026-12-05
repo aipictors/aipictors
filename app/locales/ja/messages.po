@@ -16774,6 +16774,10 @@ msgstr "提案が届くまでは募集を取り下げられます（報酬は全
 msgid "ランキングを見る"
 msgstr "ランキングを見る"
 
+#: app/routes/($lang)._main.plus._index/components/plus-form.tsx
+msgid "ライト（480円）で続ける"
+msgstr "ライト（480円）で続ける"
+
 #: app/routes/($lang).settings.creator-rewards/components/creator-rewards-page.tsx
 msgid "書類の四隅がすべて写るようにし、指で隠さないでください"
 msgstr "書類の四隅がすべて写るようにし、指で隠さないでください"

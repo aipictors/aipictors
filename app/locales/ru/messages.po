@@ -16773,6 +16773,10 @@ msgstr "Вы можете отменить этот заказ до получе
 msgid "ランキングを見る"
 msgstr "Смотреть рейтинг"
 
+#: app/routes/($lang)._main.plus._index/components/plus-form.tsx
+msgid "ライト（480円）で続ける"
+msgstr "Продолжить с тарифом Lite (480 иен)"
+
 #: app/routes/($lang).settings.creator-rewards/components/creator-rewards-page.tsx
 msgid "書類の四隅がすべて写るようにし、指で隠さないでください"
 msgstr "Убедитесь, что все четыре угла документа видны и не перекрыты пальцами."

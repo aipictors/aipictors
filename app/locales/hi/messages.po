@@ -16773,6 +16773,10 @@ msgstr "प्रस्ताव मिलने तक आप कमीशन �
 msgid "ランキングを見る"
 msgstr "रैंकिंग देखें"
 
+#: app/routes/($lang)._main.plus._index/components/plus-form.tsx
+msgid "ライト（480円）で続ける"
+msgstr "Lite (480 येन) के साथ जारी रखें"
+
 #: app/routes/($lang).settings.creator-rewards/components/creator-rewards-page.tsx
 msgid "書類の四隅がすべて写るようにし、指で隠さないでください"
 msgstr "सुनिश्चित करें कि दस्तावेज़ के चारों कोने दिखाई दे रहे हों और वे आपकी उंगलियों से न ढके हों।"

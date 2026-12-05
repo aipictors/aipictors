@@ -16775,6 +16775,10 @@ msgstr "Vous pouvez annuler cette commande jusqu'à ce que des propositions arri
 msgid "ランキングを見る"
 msgstr "Voir les classements"
 
+#: app/routes/($lang)._main.plus._index/components/plus-form.tsx
+msgid "ライト（480円）で続ける"
+msgstr "Continuer avec l'offre Lite (480 JPY)"
+
 #: app/routes/($lang).settings.creator-rewards/components/creator-rewards-page.tsx
 msgid "書類の四隅がすべて写るようにし、指で隠さないでください"
 msgstr "Assurez-vous que les quatre coins du document sont visibles et ne sont pas cachés par vos doigts."

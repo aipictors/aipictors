@@ -16773,6 +16773,10 @@ msgstr "Você pode cancelar este pedido até que cheguem propostas (reembolso to
 msgid "ランキングを見る"
 msgstr "Ver ranking"
 
+#: app/routes/($lang)._main.plus._index/components/plus-form.tsx
+msgid "ライト（480円）で続ける"
+msgstr "Continuar com Lite (480 JPY)"
+
 #: app/routes/($lang).settings.creator-rewards/components/creator-rewards-page.tsx
 msgid "書類の四隅がすべて写るようにし、指で隠さないでください"
 msgstr "Certifique-se de que todos os quatro cantos do documento estejam visíveis e não cobertos pelos seus dedos."

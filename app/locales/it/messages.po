@@ -16775,6 +16775,10 @@ msgstr "Puoi annullare questa commissione fino all'arrivo di una proposta (rimbo
 msgid "ランキングを見る"
 msgstr "Vedi classifica"
 
+#: app/routes/($lang)._main.plus._index/components/plus-form.tsx
+msgid "ライト（480円）で続ける"
+msgstr "Continua con Lite (480 JPY)"
+
 #: app/routes/($lang).settings.creator-rewards/components/creator-rewards-page.tsx
 msgid "書類の四隅がすべて写るようにし、指で隠さないでください"
 msgstr "Assicurati che tutti e quattro gli angoli del documento siano visibili e non coperti dalle dita."

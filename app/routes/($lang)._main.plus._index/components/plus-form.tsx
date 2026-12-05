@@ -994,6 +994,22 @@ export function PlusForm() {
                       {tl`サブスクをキャンセルする`}
                     </Button>
                   )}
+                  {/* 解約予約中のスタンダード・プレミアム → ライトに変えて続ける（プラン変更で解約の予約も取り消される。終わる 3 日前のメールからも案内） */}
+                  {isCancelScheduled &&
+                    (currentPass.type === "STANDARD" ||
+                      currentPass.type === "PREMIUM") && (
+                      <Button
+                        className="w-full"
+                        variant="outline"
+                        onClick={() => {
+                          trackGrowthEvent("resume_lite", currentPass.type)
+                          openPlanChangeDialog("LITE", currentPass.type)
+                        }}
+                        disabled={isSubmitting}
+                      >
+                        {tl`ライト（480円）で続ける`}
+                      </Button>
+                    )}
                   {!isCancelScheduled && currentPass.type === "LITE" && (
                     <Button
                       className={planCtaClassName}
@@ -1226,24 +1242,32 @@ function RetentionSuggestion(props: {
       </div>
     ) : null
 
+  // スタンダード・プレミアムの人には、やめる代わりにライトで残る道を出す（1,980 円で入って翌日に解約する人が多い）
+  const downgradeCard = canDowngrade ? (
+    <div className="rounded-lg border border-sky-500/40 bg-sky-500/5 p-3 text-sm">
+      <p className="font-bold">
+        {t`ライト（月額480円）に変えるのはいかがですか？`}
+      </p>
+      <p className="mt-1 text-muted-foreground text-xs">
+        {t`毎日500コイン（1日50枚）・1回4枚の生成・広告なしを、料金を抑えたまま続けられます。変更前に請求の内容を確認できます。`}
+      </p>
+      <Button size="sm" className="mt-2" onClick={props.onDowngrade}>
+        {t`ライトに変更する`}
+      </Button>
+    </div>
+  ) : null
+
   if (
-    (props.reason === "price" || props.reason === "not_using") &&
+    (props.reason === "price" ||
+      props.reason === "not_using" ||
+      props.reason === "other_service" ||
+      props.reason === "other") &&
     canDowngrade
   ) {
     return (
       <div className="space-y-2">
         {pauseCard}
-        <div className="rounded-lg border border-sky-500/40 bg-sky-500/5 p-3 text-sm">
-          <p className="font-bold">
-            {t`ライト（月額480円）に変えるのはいかがですか？`}
-          </p>
-          <p className="mt-1 text-muted-foreground text-xs">
-            {t`毎日500コイン（1日50枚）・1回4枚の生成・広告なしを、料金を抑えたまま続けられます。変更前に請求の内容を確認できます。`}
-          </p>
-          <Button size="sm" className="mt-2" onClick={props.onDowngrade}>
-            {t`ライトに変更する`}
-          </Button>
-        </div>
+        {downgradeCard}
       </div>
     )
   }
@@ -1286,6 +1310,7 @@ function RetentionSuggestion(props: {
     return (
       <div className="space-y-2">
         {pauseCard}
+        {downgradeCard}
         <div className="rounded-lg bg-muted p-3 text-muted-foreground text-xs">
           {t`解約しても期間の終わりまでは使えます。終わる少し前にメールでお知らせするので、続けたくなったらそこから取り消せます。`}
         </div>

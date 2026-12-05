@@ -16773,6 +16773,10 @@ msgstr "在收到应征作品前可以取消征稿（报酬将全额退还）。
 msgid "ランキングを見る"
 msgstr "查看排行榜"
 
+#: app/routes/($lang)._main.plus._index/components/plus-form.tsx
+msgid "ライト（480円）で続ける"
+msgstr "以 Lite（480 日元）继续"
+
 #: app/routes/($lang).settings.creator-rewards/components/creator-rewards-page.tsx
 msgid "書類の四隅がすべて写るようにし、指で隠さないでください"
 msgstr "请确保证件的四个角全部出现在画面中，且不要用手指遮挡。"

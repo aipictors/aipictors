@@ -16775,6 +16775,10 @@ msgstr "Bạn có thể hủy yêu cầu trước khi có đề xuất gửi đ�
 msgid "ランキングを見る"
 msgstr "Xem bảng xếp hạng"
 
+#: app/routes/($lang)._main.plus._index/components/plus-form.tsx
+msgid "ライト（480円）で続ける"
+msgstr "Tiếp tục với Lite (480 Yên)"
+
 #: app/routes/($lang).settings.creator-rewards/components/creator-rewards-page.tsx
 msgid "書類の四隅がすべて写るようにし、指で隠さないでください"
 msgstr "Hãy đảm bảo cả bốn góc của tài liệu đều xuất hiện và không bị ngón tay che khuất."

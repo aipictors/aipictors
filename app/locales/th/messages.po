@@ -16775,6 +16775,10 @@ msgstr "สามารถยกเลิกได้จนกว่าจะม
 msgid "ランキングを見る"
 msgstr "ดูอันดับ"
 
+#: app/routes/($lang)._main.plus._index/components/plus-form.tsx
+msgid "ライト（480円）で続ける"
+msgstr "ดำเนินการต่อด้วย Lite (480 เยน)"
+
 #: app/routes/($lang).settings.creator-rewards/components/creator-rewards-page.tsx
 msgid "書類の四隅がすべて写るようにし、指で隠さないでください"
 msgstr "ถ่ายให้เห็นมุมทั้งสี่ของเอกสารครบถ้วน และไม่ใช้มือปิดบัง"

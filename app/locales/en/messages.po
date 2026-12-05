@@ -16780,6 +16780,10 @@ msgstr "You can cancel this request until entries arrive (full refund)."
 msgid "ランキングを見る"
 msgstr "See rankings"
 
+#: app/routes/($lang)._main.plus._index/components/plus-form.tsx
+msgid "ライト（480円）で続ける"
+msgstr "Continue with Lite (480 JPY)"
+
 #: app/routes/($lang).settings.creator-rewards/components/creator-rewards-page.tsx
 msgid "書類の四隅がすべて写るようにし、指で隠さないでください"
 msgstr "Make sure all four corners of the document are visible and not covered by your fingers."

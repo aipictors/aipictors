@@ -16773,6 +16773,10 @@ msgstr "Du kannst diesen Auftrag stornieren, bis Vorschläge eintreffen (volle R
 msgid "ランキングを見る"
 msgstr "Ranking ansehen"
 
+#: app/routes/($lang)._main.plus._index/components/plus-form.tsx
+msgid "ライト（480円）で続ける"
+msgstr "Mit Lite (480 JPY) fortfahren"
+
 #: app/routes/($lang).settings.creator-rewards/components/creator-rewards-page.tsx
 msgid "書類の四隅がすべて写るようにし、指で隠さないでください"
 msgstr "Stelle sicher, dass alle vier Ecken des Dokuments sichtbar sind und nicht von deinen Fingern verdeckt werden."

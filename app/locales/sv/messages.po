@@ -16775,6 +16775,10 @@ msgstr "Du kan avbryta den här beställningen tills bidrag kommer in (full åte
 msgid "ランキングを見る"
 msgstr "Se topplistor"
 
+#: app/routes/($lang)._main.plus._index/components/plus-form.tsx
+msgid "ライト（480円）で続ける"
+msgstr "Fortsätt med Lite (480 JPY)"
+
 #: app/routes/($lang).settings.creator-rewards/components/creator-rewards-page.tsx
 msgid "書類の四隅がすべて写るようにし、指で隠さないでください"
 msgstr "Se till att alla fyra hörn av dokumentet syns och att de inte täcks av dina fingrar."

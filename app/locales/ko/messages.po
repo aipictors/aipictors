@@ -16773,6 +16773,10 @@ msgstr "제안이 도착하기 전까지는 모집을 철회할 수 있어요(�
 msgid "ランキングを見る"
 msgstr "랭킹 보기"
 
+#: app/routes/($lang)._main.plus._index/components/plus-form.tsx
+msgid "ライト（480円）で続ける"
+msgstr "Lite(480엔)로 계속하기"
+
 #: app/routes/($lang).settings.creator-rewards/components/creator-rewards-page.tsx
 msgid "書類の四隅がすべて写るようにし、指で隠さないでください"
 msgstr "서류의 네 모서리가 모두 보이게 하고, 손가락으로 가리지 않도록 해주세요."
