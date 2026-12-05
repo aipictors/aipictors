@@ -25,6 +25,9 @@ export const VIDEO_CAST_MIN_MS = 1900
 
 export const VIDEO_MODE_STORAGE_KEY = "aipictors.videoGeneration.mode"
 
+export const VIDEO_HISTORY_COLUMNS_STORAGE_KEY =
+  "aipictors.videoGeneration.historyColumns"
+
 export const isActiveVideoStatus = (status: VideoStatus) =>
   status === "WAIT" || status === "GENERATING"
 
@@ -179,6 +182,34 @@ export const readStoredVideoMode = (): VideoMode | null => {
     return value === "I2V" || value === "T2V" ? value : null
   } catch {
     return null
+  }
+}
+
+/** 履歴の列数（PC・スマホで別に覚える。1〜9） */
+export const readStoredVideoHistoryColumns = (
+  device: "pc" | "sp",
+): number | null => {
+  try {
+    const value = Number(
+      window.localStorage.getItem(`${VIDEO_HISTORY_COLUMNS_STORAGE_KEY}.${device}`),
+    )
+    return Number.isInteger(value) && value >= 1 && value <= 9 ? value : null
+  } catch {
+    return null
+  }
+}
+
+export const writeStoredVideoHistoryColumns = (
+  device: "pc" | "sp",
+  columns: number,
+) => {
+  try {
+    window.localStorage.setItem(
+      `${VIDEO_HISTORY_COLUMNS_STORAGE_KEY}.${device}`,
+      String(columns),
+    )
+  } catch {
+    // 保存できない環境では覚えないだけ
   }
 }
 

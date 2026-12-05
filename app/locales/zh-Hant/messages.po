@@ -6101,8 +6101,8 @@ msgid "作品をぼかす"
 msgstr "模糊作品"
 
 #: app/routes/($lang).video-generation._index/components/video-generation-page.tsx
-msgid "完成したらこの画面でお知らせします"
-msgstr "完成後會在這個畫面通知你"
+#~ msgid "完成したらこの画面でお知らせします"
+#~ msgstr "完成後會在這個畫面通知你"
 
 #: app/routes/($lang)._main.help._index/components/help-sections.ts
 msgid "生成が進まない・待ちが長いときは？"
@@ -6121,6 +6121,10 @@ msgstr "發布圖片"
 #: app/routes/($lang).requests.open.new/route.tsx
 msgid "募集する | 募集リクエスト | Aipictors"
 msgstr "發起徵稿 | 公開徵稿 | Aipictors"
+
+#: app/routes/($lang).video-generation._index/components/video-generation-page.tsx
+msgid "作る"
+msgstr "生成"
 
 #: app/components/style-creators/style-creator-card.tsx
 msgid "{years}年前に投稿"
@@ -14436,7 +14440,6 @@ msgstr "IP 位址資訊"
 
 #: app/routes/($lang).generation._index/components/generation-info-only-card.tsx
 #: app/routes/($lang).generation._index/components/task-view/generation-info-file-buttons.tsx
-#: app/routes/($lang).video-generation._index/components/video-task-card.tsx
 #: app/routes/($lang).video-generation._index/components/video-task-detail-dialog.tsx
 msgid "（プロンプトなし）"
 msgstr "（無提示詞）"
@@ -16280,7 +16283,6 @@ msgid "送信できませんでした"
 msgstr "無法送出"
 
 #: app/components/pictor-run/pictor-run-overlay.tsx
-#: app/routes/($lang).video-generation._index/components/video-task-card.tsx
 msgid "もう一度"
 msgstr "再玩一次"
 
@@ -18423,7 +18425,6 @@ msgstr "移除廣告"
 msgid "連続{streak}日"
 msgstr "連續 {streak} 天"
 
-#: app/routes/($lang).video-generation._index/components/video-generation-page.tsx
 #: app/routes/($lang).video-generation._index/components/video-task-card.tsx
 msgid "ふつう1分ほどで完成します"
 msgstr "通常約 1 分鐘即可完成"
@@ -19391,6 +19392,10 @@ msgstr "保底（兌換 pt）／重複（碎片）"
 msgid "フリー 1 枚 = 1pt、プレミアム 1 枚 = 10pt"
 msgstr "免費金幣 1 枚 = 1pt，進階金幣 1 枚 = 10pt"
 
+#: app/routes/($lang).video-generation._index/components/video-generation-page.tsx
+msgid "履歴（生成中 {activeCount}）"
+msgstr "歷史紀錄（生成中 {activeCount}）"
+
 #: app/routes/($lang).events/components/user-event-editor-page.tsx
 msgid "説明文"
 msgstr "說明"
@@ -20056,6 +20061,10 @@ msgstr "主題"
 msgctxt "All recommended"
 msgid "もっと見る"
 msgstr "查看全部推薦"
+
+#: app/routes/($lang).video-generation._index/components/video-generation-page.tsx
+msgid "作った動画はここに並びます"
+msgstr "生成的影片會顯示在這裡"
 
 #: app/routes/($lang)._main._index/components/home-notifications-menu.tsx
 msgid "通知（未読 {total} 件）"
@@ -25229,6 +25238,11 @@ msgstr "此時間段尚無資料"
 #: app/components/achievements/achievement-settings-card.tsx
 msgid "「{selectedBadgeName}」のバッジが出ます"
 msgstr "將顯示「{selectedBadgeName}」徽章"
+
+#. placeholder {0}: tasks.length
+#: app/routes/($lang).video-generation._index/components/video-generation-page.tsx
+msgid "履歴 {0}"
+msgstr "歷史紀錄 {0}"
 
 #: app/routes/($lang)._main.admin.ai-models/route.tsx
 msgid "統合する"
@@ -45453,6 +45467,10 @@ msgstr "抱歉，每天最多可發布 30 個項目。您可以預約明日以�
 #: app/routes/($lang).video-generation._index/components/video-generation-page.tsx
 msgid "桜並木を走る女の子"
 msgstr "在櫻花樹道上奔跑的女孩"
+
+#: app/routes/($lang).video-generation._index/components/video-generation-page.tsx
+msgid "ふつう1分ほどで完成します。完成したらこの画面でお知らせします"
+msgstr "通常約 1 分鐘即可完成。完成後會在此畫面通知你"
 
 #: app/routes/($lang).generation._index/components/config-view/generation-config-i2i.tsx
 msgid "大きく変える"

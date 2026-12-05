@@ -6102,8 +6102,8 @@ msgid "作品をぼかす"
 msgstr "Làm mờ tác phẩm"
 
 #: app/routes/($lang).video-generation._index/components/video-generation-page.tsx
-msgid "完成したらこの画面でお知らせします"
-msgstr "Chúng tôi sẽ báo trên màn hình này khi hoàn thành"
+#~ msgid "完成したらこの画面でお知らせします"
+#~ msgstr "Chúng tôi sẽ báo trên màn hình này khi hoàn thành"
 
 #: app/routes/($lang)._main.help._index/components/help-sections.ts
 msgid "生成が進まない・待ちが長いときは？"
@@ -6122,6 +6122,10 @@ msgstr "Đăng hình ảnh"
 #: app/routes/($lang).requests.open.new/route.tsx
 msgid "募集する | 募集リクエスト | Aipictors"
 msgstr "Đăng yêu cầu | Đặt hàng đang mở | Aipictors"
+
+#: app/routes/($lang).video-generation._index/components/video-generation-page.tsx
+msgid "作る"
+msgstr "Tạo"
 
 #: app/components/style-creators/style-creator-card.tsx
 msgid "{years}年前に投稿"
@@ -14437,7 +14441,6 @@ msgstr "Thông tin địa chỉ IP"
 
 #: app/routes/($lang).generation._index/components/generation-info-only-card.tsx
 #: app/routes/($lang).generation._index/components/task-view/generation-info-file-buttons.tsx
-#: app/routes/($lang).video-generation._index/components/video-task-card.tsx
 #: app/routes/($lang).video-generation._index/components/video-task-detail-dialog.tsx
 msgid "（プロンプトなし）"
 msgstr "(không có prompt)"
@@ -16282,7 +16285,6 @@ msgid "送信できませんでした"
 msgstr "Không thể gửi"
 
 #: app/components/pictor-run/pictor-run-overlay.tsx
-#: app/routes/($lang).video-generation._index/components/video-task-card.tsx
 msgid "もう一度"
 msgstr "Chơi lại"
 
@@ -18425,7 +18427,6 @@ msgstr "Ẩn quảng cáo"
 msgid "連続{streak}日"
 msgstr "Chuỗi {streak} ngày"
 
-#: app/routes/($lang).video-generation._index/components/video-generation-page.tsx
 #: app/routes/($lang).video-generation._index/components/video-task-card.tsx
 msgid "ふつう1分ほどで完成します"
 msgstr "Thường hoàn thành trong khoảng 1 phút"
@@ -19392,6 +19393,10 @@ msgstr "Mức trần (Điểm đổi) / Trùng lặp (Mảnh)"
 msgid "フリー 1 枚 = 1pt、プレミアム 1 枚 = 10pt"
 msgstr "1 xu miễn phí = 1pt, 1 xu premium = 10pt"
 
+#: app/routes/($lang).video-generation._index/components/video-generation-page.tsx
+msgid "履歴（生成中 {activeCount}）"
+msgstr "Lịch sử (đang tạo {activeCount})"
+
 #: app/routes/($lang).events/components/user-event-editor-page.tsx
 msgid "説明文"
 msgstr "Mô tả"
@@ -20057,6 +20062,10 @@ msgstr "Chủ đề"
 msgctxt "All recommended"
 msgid "もっと見る"
 msgstr "Xem thêm"
+
+#: app/routes/($lang).video-generation._index/components/video-generation-page.tsx
+msgid "作った動画はここに並びます"
+msgstr "Video bạn đã tạo sẽ xuất hiện ở đây"
 
 #: app/routes/($lang)._main._index/components/home-notifications-menu.tsx
 msgid "通知（未読 {total} 件）"
@@ -25230,6 +25239,11 @@ msgstr "Chưa có dữ liệu cho khoảng thời gian này"
 #: app/components/achievements/achievement-settings-card.tsx
 msgid "「{selectedBadgeName}」のバッジが出ます"
 msgstr "Hiển thị huy hiệu \"{selectedBadgeName}\""
+
+#. placeholder {0}: tasks.length
+#: app/routes/($lang).video-generation._index/components/video-generation-page.tsx
+msgid "履歴 {0}"
+msgstr "Lịch sử {0}"
 
 #: app/routes/($lang)._main.admin.ai-models/route.tsx
 msgid "統合する"
@@ -45454,6 +45468,10 @@ msgstr "Rất tiếc, bạn chỉ có thể đăng tối đa 30 bài mỗi ngày
 #: app/routes/($lang).video-generation._index/components/video-generation-page.tsx
 msgid "桜並木を走る女の子"
 msgstr "Cô bé chạy dưới hàng cây hoa anh đào"
+
+#: app/routes/($lang).video-generation._index/components/video-generation-page.tsx
+msgid "ふつう1分ほどで完成します。完成したらこの画面でお知らせします"
+msgstr "Thông thường mất khoảng 1 phút để hoàn tất. Chúng tôi sẽ thông báo cho bạn trên màn hình này khi hoàn thành."
 
 #: app/routes/($lang).generation._index/components/config-view/generation-config-i2i.tsx
 msgid "大きく変える"

@@ -9,12 +9,22 @@ import {
 import { useCallback, useContext, useEffect, useRef, useState } from "react"
 import { toast } from "sonner"
 import { Button } from "~/components/ui/button"
+import { ResizablePanelWithMemory } from "~/components/resizable-panel-with-memory"
+import {
+  ResizableHandle,
+  ResizablePanelGroup,
+} from "~/components/ui/resizable"
 import { Textarea } from "~/components/ui/textarea"
 import { AuthContext } from "~/contexts/auth-context"
 import { useCoinBalance } from "~/hooks/use-coin-balance"
 import { Link } from "~/lib/app/locale-router"
 import { cn } from "~/lib/utils"
+import { GenerationThumbnailColumnsButtons } from "~/routes/($lang).generation._index/components/task-view/generation-thumbnail-columns-buttons"
 import { openPostPage } from "~/routes/($lang).generation._index/utils/open-post-page"
+import {
+  columnsToThumbnailSize,
+  thumbnailSizeToColumns,
+} from "~/routes/($lang).generation._index/utils/thumbnail-columns"
 import { ViewerTokenQuery } from "~/routes/($lang).generation._index/utils/generation-submit-queries"
 import { LazyPurchasePremiumCoinsDialog } from "~/routes/($lang).settings.points/components/lazy-purchase-premium-coins-dialog"
 import {
@@ -46,6 +56,7 @@ import {
   isVideoDurationAllowed,
   parseVideoSearch,
   planVideoPrice,
+  readStoredVideoHistoryColumns,
   readStoredVideoMode,
   toVideoAspect,
   toVideoErrorKind,
@@ -58,6 +69,7 @@ import {
   type VideoHistoryFilter,
   type VideoMode,
   type VideoQuality,
+  writeStoredVideoHistoryColumns,
   writeStoredVideoMode,
 } from "~/routes/($lang).video-generation._index/utils/video-generation-utils"
 import { uploadPublicImage } from "~/utils/upload-public-image"
@@ -113,6 +125,10 @@ export function VideoGenerationPage() {
   const [historyFilter, setHistoryFilter] = useState<VideoHistoryFilter>("ALL")
   const [openNanoid, setOpenNanoid] = useState<string | null>(null)
   const [isTouch, setIsTouch] = useState(false)
+  const [isDesktop, setIsDesktop] = useState(false)
+  // スマホは「作る」「履歴」を切り替えて見る（縦に長いフォームの下まで送らなくても履歴が見られる）
+  const [mobileTab, setMobileTab] = useState<"create" | "history">("create")
+  const [historyColumns, setHistoryColumnsState] = useState(4)
   // スマホで画面に入っている完成済みの動画（最後に入ったものを動かす）
   const [visibleNanoids, setVisibleNanoids] = useState<string[]>([])
   const historyRef = useRef<HTMLElement>(null)
@@ -361,7 +377,13 @@ export function VideoGenerationPage() {
       toast(t`動画の生成を受け付けました`)
       await Promise.all([refetchTasks(), refetchConfig()])
       coin.refresh()
-      historyRef.current?.scrollIntoView({ behavior: "smooth", block: "start" })
+      setMobileTab("history")
+      requestAnimationFrame(() =>
+        historyRef.current?.scrollIntoView({
+          behavior: "smooth",
+          block: "start",
+        }),
+      )
     } catch (error) {
       const code = (
         error as { graphQLErrors?: { extensions?: { code?: unknown } }[] }
@@ -407,6 +429,26 @@ export function VideoGenerationPage() {
     coarse.addEventListener("change", update)
     return () => coarse.removeEventListener("change", update)
   }, [])
+
+  // PC（md 以上）は 2 カラム。列数は PC・スマホで別に覚える
+  useEffect(() => {
+    const query = window.matchMedia("(min-width: 768px)")
+    const update = () => {
+      setIsDesktop(query.matches)
+      setHistoryColumnsState(
+        readStoredVideoHistoryColumns(query.matches ? "pc" : "sp") ??
+          (query.matches ? 4 : 2),
+      )
+    }
+    update()
+    query.addEventListener("change", update)
+    return () => query.removeEventListener("change", update)
+  }, [])
+
+  const setHistoryColumns = (columns: number) => {
+    setHistoryColumnsState(columns)
+    writeStoredVideoHistoryColumns(isDesktop ? "pc" : "sp", columns)
+  }
 
   const onVisibleChange = useCallback((nanoid: string, visible: boolean) => {
     setVisibleNanoids((current) => {
@@ -461,7 +503,11 @@ export function VideoGenerationPage() {
         ? t`指示と設定を入れました。画像を選んでください`
         : t`同じ内容を入れました。必要なら変えて作れます`,
     )
-    formRef.current?.scrollIntoView({ behavior: "smooth", block: "start" })
+    setMobileTab("create")
+    // スマホはタブを切り替えた後の描画を待ってから送る
+    requestAnimationFrame(() =>
+      formRef.current?.scrollIntoView({ behavior: "smooth", block: "start" }),
+    )
   }
 
   if (auth.isLoading) {
@@ -514,234 +560,339 @@ export function VideoGenerationPage() {
   ]
   const openIndex = visibleTasks.findIndex((task) => task.nanoid === openNanoid)
   const openTask = openIndex >= 0 ? (visibleTasks[openIndex] ?? null) : null
+  const activeCount = tasks.filter((task) =>
+    isActiveVideoStatus(task.status),
+  ).length
   const autoPlayNanoid = visibleNanoids[visibleNanoids.length - 1] ?? null
   // 日時の表示は描画ごとの現在時刻でよい（今日かどうかの目安）
   const nowMs = Date.now()
 
-  return (
-    <div className="mx-auto flex max-w-5xl flex-col gap-5 py-4">
-      <header>
-        <h1 className="font-bold text-xl">{t`動画生成`}</h1>
-        <p className="text-muted-foreground text-sm">
-          {t`画像や文章から、音つきの動画を作れます。`}
-        </p>
-      </header>
+  const header = (
+    <header className="flex flex-col gap-0.5">
+      <h1 className="font-bold text-lg">{t`動画生成`}</h1>
+      <p className="text-muted-foreground text-xs">
+        {t`画像や文章から、音つきの動画を作れます。`}
+      </p>
+    </header>
+  )
 
-      {suspendedUntil !== null && (
+  const suspendedNotice = suspendedUntil !== null && (
+    <div
+      className="rounded-lg border border-destructive/40 bg-destructive/10 p-3 text-sm"
+      data-testid="video-suspended"
+    >
+      {t`動画生成は${new Date(suspendedUntil * 1000).toLocaleString(i18n.locale)}まで停止しています。全年齢向けではない内容の依頼が続いたためです。`}
+    </div>
+  )
+
+  const submitArea = (
+    <div className="flex flex-col gap-2">
+      {queueLength > 0 && (
         <div
-          className="rounded-lg border border-destructive/40 bg-destructive/10 p-4 text-sm"
-          data-testid="video-suspended"
+          className="flex items-center justify-center gap-2 rounded-xl border border-fuchsia-300 bg-fuchsia-50 px-3 py-1.5 font-bold text-fuchsia-700 text-xs dark:border-fuchsia-800 dark:bg-fuchsia-950/40 dark:text-fuchsia-200"
+          data-testid="video-queue"
         >
-          {t`動画生成は${new Date(suspendedUntil * 1000).toLocaleString(i18n.locale)}まで停止しています。全年齢向けではない内容の依頼が続いたためです。`}
+          <HourglassIcon className="size-4" />
+          {t`順番待ち ${queueLength}本`}
         </div>
       )}
+      <Button
+        size="lg"
+        disabled={!canSubmit}
+        onClick={onSubmit}
+        data-testid="video-submit"
+        className={cn(
+          "h-12 w-full text-base",
+          mode === "I2V" &&
+            "bg-gradient-to-r from-fuchsia-500 via-violet-500 to-sky-500 text-white hover:opacity-90",
+        )}
+      >
+        {isSubmitting ? (
+          <Loader2Icon className="mr-2 size-5 animate-spin" />
+        ) : (
+          mode === "I2V" && <WandSparklesIcon className="mr-2 size-5" />
+        )}
+        {isSubmitting
+          ? t`受け付けています…`
+          : mode === "I2V"
+            ? t`魔法をかける（動画にする）`
+            : t`動画を生成`}
+      </Button>
+      {isDailyLimit && (
+        <p className="text-destructive text-xs">
+          {t`今日の動画生成の上限に達しました`}
+        </p>
+      )}
+    </div>
+  )
 
-      <div ref={formRef} className="-mt-2 scroll-mt-20" />
+  const form = (
+    <div className="flex flex-col gap-4">
+      <div ref={formRef} className="-mb-4 scroll-mt-32 md:scroll-mt-4" />
       <VideoModeTabs
         value={mode}
         onChange={onModeChange}
         disabled={isSubmitting}
       />
 
-      <section className="grid gap-5 lg:grid-cols-[minmax(0,1.15fr)_minmax(0,1fr)]">
-        <div className="flex flex-col gap-4 rounded-2xl border p-4">
-          {mode === "I2V" && (
-            <div ref={stageRef}>
-              <VideoImageStage
-                image={image}
-                isLoading={isImageLoading}
-                isCasting={isCasting}
-                onPickFile={(file) => void onPickFile(file)}
-                onClear={() => setImage(null)}
-              />
-            </div>
-          )}
-
-          <div className="flex flex-col gap-2">
-            <label htmlFor="video-prompt" className="font-semibold text-sm">
-              {mode === "I2V" ? t`動きの指示（任意）` : t`プロンプト`}
-            </label>
-            <Textarea
-              id="video-prompt"
-              value={prompt}
-              maxLength={1000}
-              rows={mode === "I2V" ? 3 : 5}
-              onChange={(event) => setPrompt(event.target.value)}
-              placeholder={
-                mode === "I2V"
-                  ? t`例: 髪が風でゆれる、カメラがゆっくり近づく`
-                  : t`例: 夕焼けの海辺を歩く猫、アニメ調`
-              }
-            />
-            {mode === "T2V" && (
-              <div
-                className="flex flex-col gap-1.5"
-                data-testid="video-examples"
-              >
-                <span className="text-muted-foreground text-xs">{t`例文`}</span>
-                <div className="flex flex-wrap gap-2">
-                  {examples.map((example) => (
-                    <button
-                      key={example}
-                      type="button"
-                      onClick={() => setPrompt(example)}
-                      className="rounded-full border bg-background px-3 py-1 text-xs transition-colors hover:border-fuchsia-400 hover:bg-fuchsia-50 dark:hover:bg-fuchsia-950/40"
-                    >
-                      {example}
-                    </button>
-                  ))}
-                </div>
-              </div>
-            )}
-          </div>
-        </div>
-
-        <div className="flex flex-col gap-4 rounded-2xl border p-4">
-          <VideoSettings
-            isImageMode={mode === "I2V"}
-            aspect={aspect}
-            onAspectChange={setAspect}
-            durationSec={durationSec}
-            onDurationChange={setDurationSec}
-            durations={durations}
-            quality={quality}
-            onQualityChange={setQuality}
-            maxSecPro={maxSecPro}
+      {mode === "I2V" && (
+        <div ref={stageRef}>
+          <VideoImageStage
+            image={image}
+            isLoading={isImageLoading}
+            isCasting={isCasting}
+            onPickFile={(file) => void onPickFile(file)}
+            onClear={() => setImage(null)}
           />
-
-          {plan !== null && config !== null && (
-            <VideoPricePanel
-              plan={plan}
-              freeLeft={config.freeLeftThisMonth}
-              freeSlotMaxSec={config.freeSlotMaxSec}
-              wantsFree={wantsFree}
-              onWantsFreeChange={setWantsFree}
-              balance={premiumBalance}
-              isBalanceLoading={coin.isLoading && premiumBalance === null}
-              onBuyCoins={() => setIsCoinDialogOpen(true)}
-            />
-          )}
-
-          {queueLength > 0 && (
-            <div
-              className="flex items-center justify-center gap-2 rounded-xl border border-fuchsia-300 bg-fuchsia-50 px-3 py-2 font-bold text-fuchsia-700 text-sm dark:border-fuchsia-800 dark:bg-fuchsia-950/40 dark:text-fuchsia-200"
-              data-testid="video-queue"
-            >
-              <HourglassIcon className="size-4" />
-              {t`順番待ち ${queueLength}本`}
-            </div>
-          )}
-
-          <Button
-            size="lg"
-            disabled={!canSubmit}
-            onClick={onSubmit}
-            data-testid="video-submit"
-            className={cn(
-              "h-12 text-base",
-              mode === "I2V" &&
-                "bg-gradient-to-r from-fuchsia-500 via-violet-500 to-sky-500 text-white hover:opacity-90",
-            )}
-          >
-            {isSubmitting ? (
-              <Loader2Icon className="mr-2 size-5 animate-spin" />
-            ) : (
-              mode === "I2V" && <WandSparklesIcon className="mr-2 size-5" />
-            )}
-            {isSubmitting
-              ? t`受け付けています…`
-              : mode === "I2V"
-                ? t`魔法をかける（動画にする）`
-                : t`動画を生成`}
-          </Button>
-
-          {isDailyLimit && (
-            <p className="text-destructive text-xs">
-              {t`今日の動画生成の上限に達しました`}
-            </p>
-          )}
-
-          <div className="flex flex-col gap-1 text-muted-foreground text-xs">
-            <p className="flex items-center gap-1.5">
-              <ShieldCheckIcon className="size-4 shrink-0" />
-              {t`全年齢向けの画像・内容だけ動画にできます`}
-            </p>
-            <p>{t`ふつう1分ほどで完成します`}</p>
-            <p>{t`完成したらこの画面でお知らせします`}</p>
-            {config !== null && config.perDay > 0 && (
-              <p>{t`今日 ${config.usedToday} / ${config.perDay} 本`}</p>
-            )}
-          </div>
         </div>
-      </section>
+      )}
 
-      <section
-        ref={historyRef}
-        className="flex scroll-mt-20 flex-col gap-3"
-        data-testid="video-history"
-      >
-        <div className="flex flex-wrap items-center justify-between gap-2">
-          <h2 className="font-semibold">
-            {t`生成履歴`}
-            {tasks.length > 0 && (
-              <span className="ml-1.5 font-normal text-muted-foreground text-sm">
-                {visibleTasks.length}
-              </span>
-            )}
-          </h2>
-          {hasBothModes && (
-            <div
-              className="flex gap-1 rounded-full bg-muted p-1"
-              role="tablist"
-              aria-label={t`履歴の絞り込み`}
-            >
-              {historyFilters.map((option) => (
+      <div className="flex flex-col gap-2">
+        <label htmlFor="video-prompt" className="font-semibold text-sm">
+          {mode === "I2V" ? t`動きの指示（任意）` : t`プロンプト`}
+        </label>
+        <Textarea
+          id="video-prompt"
+          value={prompt}
+          maxLength={1000}
+          rows={mode === "I2V" ? 3 : 5}
+          onChange={(event) => setPrompt(event.target.value)}
+          placeholder={
+            mode === "I2V"
+              ? t`例: 髪が風でゆれる、カメラがゆっくり近づく`
+              : t`例: 夕焼けの海辺を歩く猫、アニメ調`
+          }
+        />
+        {mode === "T2V" && (
+          <div className="flex flex-col gap-1.5" data-testid="video-examples">
+            <span className="text-muted-foreground text-xs">{t`例文`}</span>
+            <div className="flex flex-wrap gap-2">
+              {examples.map((example) => (
                 <button
-                  key={option.value}
+                  key={example}
                   type="button"
-                  role="tab"
-                  aria-selected={historyFilter === option.value}
-                  onClick={() => setHistoryFilter(option.value)}
-                  className={cn(
-                    "rounded-full px-3 py-1 text-xs transition-colors",
-                    historyFilter === option.value
-                      ? "bg-background font-semibold shadow-sm"
-                      : "text-muted-foreground hover:text-foreground",
-                  )}
+                  onClick={() => setPrompt(example)}
+                  className="rounded-full border bg-background px-3 py-1 text-xs transition-colors hover:border-fuchsia-400 hover:bg-fuchsia-50 dark:hover:bg-fuchsia-950/40"
                 >
-                  {option.label}
+                  {example}
                 </button>
               ))}
             </div>
+          </div>
+        )}
+      </div>
+
+      <VideoSettings
+        isImageMode={mode === "I2V"}
+        aspect={aspect}
+        onAspectChange={setAspect}
+        durationSec={durationSec}
+        onDurationChange={setDurationSec}
+        durations={durations}
+        quality={quality}
+        onQualityChange={setQuality}
+        maxSecPro={maxSecPro}
+      />
+
+      {plan !== null && config !== null && (
+        <VideoPricePanel
+          plan={plan}
+          freeLeft={config.freeLeftThisMonth}
+          freeSlotMaxSec={config.freeSlotMaxSec}
+          wantsFree={wantsFree}
+          onWantsFreeChange={setWantsFree}
+          balance={premiumBalance}
+          isBalanceLoading={coin.isLoading && premiumBalance === null}
+          onBuyCoins={() => setIsCoinDialogOpen(true)}
+        />
+      )}
+
+      <div className="flex flex-col gap-1 text-muted-foreground text-xs">
+        <p className="flex items-center gap-1.5">
+          <ShieldCheckIcon className="size-4 shrink-0" />
+          {t`全年齢向けの画像・内容だけ動画にできます`}
+        </p>
+        <p>{t`ふつう1分ほどで完成します。完成したらこの画面でお知らせします`}</p>
+        {config !== null && config.perDay > 0 && (
+          <p>{t`今日 ${config.usedToday} / ${config.perDay} 本`}</p>
+        )}
+      </div>
+    </div>
+  )
+
+  const history = (
+    <section
+      ref={historyRef}
+      className="flex min-h-0 scroll-mt-32 flex-col md:scroll-mt-0"
+      data-testid="video-history"
+    >
+      <div className="sticky top-[6.5rem] z-10 flex flex-wrap items-center gap-2 bg-background/95 py-2 backdrop-blur md:top-0 md:pt-0.5">
+        <h2 className="mr-auto font-semibold">
+          {t`生成履歴`}
+          {tasks.length > 0 && (
+            <span className="ml-1.5 font-normal text-muted-foreground text-sm">
+              {visibleTasks.length}
+            </span>
           )}
-        </div>
-        {tasks.length === 0 ? (
-          <p className="text-muted-foreground text-sm">
-            {t`まだ動画はありません。`}
-          </p>
-        ) : (
-          <div className="grid grid-cols-2 gap-2.5 sm:grid-cols-3 sm:gap-3 lg:grid-cols-4">
-            {visibleTasks.map((task) => (
-              <VideoTaskCard
-                key={task.nanoid}
-                task={task}
-                previewSrc={previews[task.nanoid]}
-                justCompleted={justCompleted[task.nanoid] === true}
-                isAutoPlaying={isTouch && autoPlayNanoid === task.nanoid}
-                onVisibleChange={isTouch ? onVisibleChange : undefined}
-                timeLabel={formatVideoTaskTime(task.createdAt, nowMs, i18n.locale)}
-                isBusy={busyNanoid === task.nanoid}
-                onOpen={setOpenNanoid}
-                onReuse={(item) => onReuse(item)}
-                onPost={onPost}
-                onCopyPrompt={(item) => void onCopyPrompt(item)}
-                onCancel={onCancel}
-                onDelete={onDelete}
-              />
+        </h2>
+        {hasBothModes && (
+          <div
+            className="flex gap-0.5 rounded-full bg-muted p-0.5"
+            role="tablist"
+            aria-label={t`履歴の絞り込み`}
+          >
+            {historyFilters.map((option) => (
+              <button
+                key={option.value}
+                type="button"
+                role="tab"
+                aria-selected={historyFilter === option.value}
+                onClick={() => setHistoryFilter(option.value)}
+                className={cn(
+                  "rounded-full px-2.5 py-1 text-xs transition-colors",
+                  historyFilter === option.value
+                    ? "bg-background font-semibold shadow-sm"
+                    : "text-muted-foreground hover:text-foreground",
+                )}
+              >
+                {option.label}
+              </button>
             ))}
           </div>
         )}
-      </section>
+        {tasks.length > 0 && (
+          <GenerationThumbnailColumnsButtons
+            thumbnailSize={columnsToThumbnailSize(historyColumns)}
+            setThumbnailSize={(size) =>
+              setHistoryColumns(thumbnailSizeToColumns(size))
+            }
+          />
+        )}
+      </div>
+      {tasks.length === 0 ? (
+        <div className="flex flex-1 flex-col items-center justify-center gap-2 rounded-xl border border-dashed p-10 text-center text-muted-foreground text-sm">
+          <WandSparklesIcon className="size-8 opacity-50" />
+          <p>{t`まだ動画はありません。`}</p>
+          <p className="text-xs">{t`作った動画はここに並びます`}</p>
+        </div>
+      ) : (
+        <div
+          className="grid gap-1.5 sm:gap-2"
+          style={{
+            gridTemplateColumns: `repeat(${historyColumns}, minmax(0, 1fr))`,
+          }}
+        >
+          {visibleTasks.map((task) => (
+            <VideoTaskCard
+              key={task.nanoid}
+              task={task}
+              previewSrc={previews[task.nanoid]}
+              justCompleted={justCompleted[task.nanoid] === true}
+              isAutoPlaying={isTouch && autoPlayNanoid === task.nanoid}
+              onVisibleChange={isTouch ? onVisibleChange : undefined}
+              timeLabel={formatVideoTaskTime(task.createdAt, nowMs, i18n.locale)}
+              isBusy={busyNanoid === task.nanoid}
+              onOpen={setOpenNanoid}
+              onReuse={(item) => onReuse(item)}
+              onPost={onPost}
+              onCopyPrompt={(item) => void onCopyPrompt(item)}
+              onCancel={onCancel}
+              onDelete={onDelete}
+            />
+          ))}
+        </div>
+      )}
+    </section>
+  )
+
+  return (
+    <>
+      {isDesktop ? (
+        // PC: 左に生成フォーム、右に履歴。境目をドラッグして幅を変えられる（幅は覚える）
+        <div className="flex h-[calc(100dvh-7.25rem)] min-h-[480px] flex-col gap-2 pt-3 pb-3">
+          {suspendedNotice}
+          <ResizablePanelGroup direction="horizontal" className="min-h-0 flex-1">
+            <ResizablePanelWithMemory
+              id="video-generation-form-column"
+              defaultSize={36}
+              minSize={24}
+              className="flex min-w-[340px] flex-col"
+            >
+              <div className="flex min-h-0 flex-1 flex-col overflow-hidden rounded-2xl border bg-card">
+                <div className="min-h-0 flex-1 overflow-y-auto p-4">
+                  <div className="flex flex-col gap-4">
+                    {header}
+                    {form}
+                  </div>
+                </div>
+                {/* 生成ボタンは下に固定（設定を下まで見なくても押せる） */}
+                <div className="border-t bg-card/95 p-3 backdrop-blur">
+                  {submitArea}
+                </div>
+              </div>
+            </ResizablePanelWithMemory>
+            <ResizableHandle withHandle className="mx-2" />
+            <ResizablePanelWithMemory
+              id="video-generation-history-column"
+              defaultSize={64}
+              minSize={30}
+              className="flex min-w-[280px] flex-col"
+            >
+              <div className="min-h-0 flex-1 overflow-y-auto pr-1">
+                {history}
+              </div>
+            </ResizablePanelWithMemory>
+          </ResizablePanelGroup>
+        </div>
+      ) : (
+        // スマホ: 「作る」「履歴」のタブで切り替える
+        <div className="flex flex-col gap-3 py-3 pb-24">
+          {suspendedNotice}
+          <div
+            className="sticky top-14 z-20 grid grid-cols-2 gap-1 rounded-full border bg-background/95 p-1 shadow-sm backdrop-blur"
+            role="tablist"
+            aria-label={t`動画生成`}
+          >
+            {(
+              [
+                { value: "create", label: t`作る` },
+                {
+                  value: "history",
+                  label:
+                    activeCount > 0
+                      ? t`履歴（生成中 ${activeCount}）`
+                      : t`履歴 ${tasks.length}`,
+                },
+              ] as const
+            ).map((tab) => (
+              <button
+                key={tab.value}
+                type="button"
+                role="tab"
+                aria-selected={mobileTab === tab.value}
+                onClick={() => setMobileTab(tab.value)}
+                className={cn(
+                  "rounded-full py-2 font-semibold text-sm transition-colors",
+                  mobileTab === tab.value
+                    ? "bg-gradient-to-r from-fuchsia-500 to-violet-500 text-white shadow"
+                    : "text-muted-foreground",
+                )}
+                data-testid={`video-mobile-tab-${tab.value}`}
+              >
+                {tab.label}
+              </button>
+            ))}
+          </div>
+          {mobileTab === "create" ? (
+            <div className="flex flex-col gap-4 rounded-2xl border bg-card p-3">
+              {form}
+              {submitArea}
+            </div>
+          ) : (
+            history
+          )}
+        </div>
+      )}
 
       <VideoTaskDetailDialog
         task={openTask}
@@ -786,6 +937,6 @@ export function VideoGenerationPage() {
         cancelPath="/video-generation"
         hideTrigger
       />
-    </div>
+    </>
   )
 }

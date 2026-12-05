@@ -18,6 +18,10 @@ type Props = React.ComponentProps<
   typeof ResizablePrimitive.PanelResizeHandle
 > & {
   withHandle?: boolean
+  /** Cookie に覚えた幅がないときの幅（%） */
+  defaultSize?: number
+  /** いちばん狭くしたときの幅（%） */
+  minSize?: number
 }
 
 /**
@@ -56,7 +60,8 @@ function ResizablePanelWithMemoryInner(
 
   return (
     <LazyResizablePanel
-      defaultSize={getCookieValue()}
+      defaultSize={getCookieValue() ?? props.defaultSize}
+      minSize={props.minSize}
       onResize={handleResizeStop}
       className={cn(props.className)}
     >

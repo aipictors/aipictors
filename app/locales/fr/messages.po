@@ -6102,8 +6102,8 @@ msgid "作品をぼかす"
 msgstr "Flouter les œuvres"
 
 #: app/routes/($lang).video-generation._index/components/video-generation-page.tsx
-msgid "完成したらこの画面でお知らせします"
-msgstr "Nous vous préviendrons sur cet écran dès que c'est terminé"
+#~ msgid "完成したらこの画面でお知らせします"
+#~ msgstr "Nous vous préviendrons sur cet écran dès que c'est terminé"
 
 #: app/routes/($lang)._main.help._index/components/help-sections.ts
 msgid "生成が進まない・待ちが長いときは？"
@@ -6122,6 +6122,10 @@ msgstr "Publier une image"
 #: app/routes/($lang).requests.open.new/route.tsx
 msgid "募集する | 募集リクエスト | Aipictors"
 msgstr "Lancer une commande | Commandes ouvertes | Aipictors"
+
+#: app/routes/($lang).video-generation._index/components/video-generation-page.tsx
+msgid "作る"
+msgstr "Générer"
 
 #: app/components/style-creators/style-creator-card.tsx
 msgid "{years}年前に投稿"
@@ -14437,7 +14441,6 @@ msgstr "Informations sur l'adresse IP"
 
 #: app/routes/($lang).generation._index/components/generation-info-only-card.tsx
 #: app/routes/($lang).generation._index/components/task-view/generation-info-file-buttons.tsx
-#: app/routes/($lang).video-generation._index/components/video-task-card.tsx
 #: app/routes/($lang).video-generation._index/components/video-task-detail-dialog.tsx
 msgid "（プロンプトなし）"
 msgstr "(aucun prompt)"
@@ -16282,7 +16285,6 @@ msgid "送信できませんでした"
 msgstr "Envoi impossible"
 
 #: app/components/pictor-run/pictor-run-overlay.tsx
-#: app/routes/($lang).video-generation._index/components/video-task-card.tsx
 msgid "もう一度"
 msgstr "Rejouer"
 
@@ -18425,7 +18427,6 @@ msgstr "Supprimer les publicités"
 msgid "連続{streak}日"
 msgstr "{streak} jours de suite"
 
-#: app/routes/($lang).video-generation._index/components/video-generation-page.tsx
 #: app/routes/($lang).video-generation._index/components/video-task-card.tsx
 msgid "ふつう1分ほどで完成します"
 msgstr "Prêt en général en une minute environ"
@@ -19392,6 +19393,10 @@ msgstr "Plafond (pt d'échange) / Doublons (fragments)"
 msgid "フリー 1 枚 = 1pt、プレミアム 1 枚 = 10pt"
 msgstr "1 pièce gratuite = 1 pt, 1 pièce premium = 10 pts"
 
+#: app/routes/($lang).video-generation._index/components/video-generation-page.tsx
+msgid "履歴（生成中 {activeCount}）"
+msgstr "Historique (en cours {activeCount})"
+
 #: app/routes/($lang).events/components/user-event-editor-page.tsx
 msgid "説明文"
 msgstr "Description"
@@ -20057,6 +20062,10 @@ msgstr "Thème"
 msgctxt "All recommended"
 msgid "もっと見る"
 msgstr "Tout voir"
+
+#: app/routes/($lang).video-generation._index/components/video-generation-page.tsx
+msgid "作った動画はここに並びます"
+msgstr "Vos vidéos générées apparaîtront ici"
 
 #: app/routes/($lang)._main._index/components/home-notifications-menu.tsx
 msgid "通知（未読 {total} 件）"
@@ -25230,6 +25239,11 @@ msgstr "Aucune donnée pour cette période pour le moment"
 #: app/components/achievements/achievement-settings-card.tsx
 msgid "「{selectedBadgeName}」のバッジが出ます"
 msgstr "Affiché : « {selectedBadgeName} »"
+
+#. placeholder {0}: tasks.length
+#: app/routes/($lang).video-generation._index/components/video-generation-page.tsx
+msgid "履歴 {0}"
+msgstr "Historique {0}"
 
 #: app/routes/($lang)._main.admin.ai-models/route.tsx
 msgid "統合する"
@@ -45454,6 +45468,10 @@ msgstr "Nous vous prions de nous excuser, mais vous pouvez publier jusqu'à 30 �
 #: app/routes/($lang).video-generation._index/components/video-generation-page.tsx
 msgid "桜並木を走る女の子"
 msgstr "Une fille qui court sous une allée de cerisiers"
+
+#: app/routes/($lang).video-generation._index/components/video-generation-page.tsx
+msgid "ふつう1分ほどで完成します。完成したらこの画面でお知らせします"
+msgstr "La génération prend généralement une minute. Nous vous informerons sur cet écran une fois terminée."
 
 #: app/routes/($lang).generation._index/components/config-view/generation-config-i2i.tsx
 msgid "大きく変える"

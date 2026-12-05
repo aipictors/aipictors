@@ -6101,8 +6101,8 @@ msgid "作品をぼかす"
 msgstr "Размыть работы"
 
 #: app/routes/($lang).video-generation._index/components/video-generation-page.tsx
-msgid "完成したらこの画面でお知らせします"
-msgstr "Мы сообщим на этом экране, когда всё будет готово"
+#~ msgid "完成したらこの画面でお知らせします"
+#~ msgstr "Мы сообщим на этом экране, когда всё будет готово"
 
 #: app/routes/($lang)._main.help._index/components/help-sections.ts
 msgid "生成が進まない・待ちが長いときは？"
@@ -6121,6 +6121,10 @@ msgstr "Опубликовать изображение"
 #: app/routes/($lang).requests.open.new/route.tsx
 msgid "募集する | 募集リクエスト | Aipictors"
 msgstr "Опубликовать заказ | Открытые заказы | Aipictors"
+
+#: app/routes/($lang).video-generation._index/components/video-generation-page.tsx
+msgid "作る"
+msgstr "Сгенерировать"
 
 #: app/components/style-creators/style-creator-card.tsx
 msgid "{years}年前に投稿"
@@ -14436,7 +14440,6 @@ msgstr "Информация об IP-адресе"
 
 #: app/routes/($lang).generation._index/components/generation-info-only-card.tsx
 #: app/routes/($lang).generation._index/components/task-view/generation-info-file-buttons.tsx
-#: app/routes/($lang).video-generation._index/components/video-task-card.tsx
 #: app/routes/($lang).video-generation._index/components/video-task-detail-dialog.tsx
 msgid "（プロンプトなし）"
 msgstr "(без промпта)"
@@ -16280,7 +16283,6 @@ msgid "送信できませんでした"
 msgstr "Не удалось отправить"
 
 #: app/components/pictor-run/pictor-run-overlay.tsx
-#: app/routes/($lang).video-generation._index/components/video-task-card.tsx
 msgid "もう一度"
 msgstr "Ещё раз"
 
@@ -18423,7 +18425,6 @@ msgstr "Убрать рекламу"
 msgid "連続{streak}日"
 msgstr "Серия: {streak} дн."
 
-#: app/routes/($lang).video-generation._index/components/video-generation-page.tsx
 #: app/routes/($lang).video-generation._index/components/video-task-card.tsx
 msgid "ふつう1分ほどで完成します"
 msgstr "Обычно готово примерно за минуту"
@@ -19390,6 +19391,10 @@ msgstr "Гарант (очки обмена) / Дубликаты (осколк�
 msgid "フリー 1 枚 = 1pt、プレミアム 1 枚 = 10pt"
 msgstr "Бесплатная монета = 1pt, премиум-монета = 10pt"
 
+#: app/routes/($lang).video-generation._index/components/video-generation-page.tsx
+msgid "履歴（生成中 {activeCount}）"
+msgstr "История (генерация: {activeCount})"
+
 #: app/routes/($lang).events/components/user-event-editor-page.tsx
 msgid "説明文"
 msgstr "Описание"
@@ -20055,6 +20060,10 @@ msgstr "Тема"
 msgctxt "All recommended"
 msgid "もっと見る"
 msgstr "Показать все"
+
+#: app/routes/($lang).video-generation._index/components/video-generation-page.tsx
+msgid "作った動画はここに並びます"
+msgstr "Здесь появятся ваши сгенерированные видео"
 
 #: app/routes/($lang)._main._index/components/home-notifications-menu.tsx
 msgid "通知（未読 {total} 件）"
@@ -25228,6 +25237,11 @@ msgstr "За этот период данных пока нет"
 #: app/components/achievements/achievement-settings-card.tsx
 msgid "「{selectedBadgeName}」のバッジが出ます"
 msgstr "Показывается «{selectedBadgeName}»"
+
+#. placeholder {0}: tasks.length
+#: app/routes/($lang).video-generation._index/components/video-generation-page.tsx
+msgid "履歴 {0}"
+msgstr "История {0}"
 
 #: app/routes/($lang)._main.admin.ai-models/route.tsx
 msgid "統合する"
@@ -45452,6 +45466,10 @@ msgstr "К сожалению, вы можете публиковать не б�
 #: app/routes/($lang).video-generation._index/components/video-generation-page.tsx
 msgid "桜並木を走る女の子"
 msgstr "Девочка бежит по аллее цветущей сакуры"
+
+#: app/routes/($lang).video-generation._index/components/video-generation-page.tsx
+msgid "ふつう1分ほどで完成します。完成したらこの画面でお知らせします"
+msgstr "Обычно создание занимает около минуты. Мы сообщим вам на этом экране, когда всё будет готово."
 
 #: app/routes/($lang).generation._index/components/config-view/generation-config-i2i.tsx
 msgid "大きく変える"

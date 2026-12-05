@@ -6102,8 +6102,8 @@ msgid "作品をぼかす"
 msgstr "Buramkan karya"
 
 #: app/routes/($lang).video-generation._index/components/video-generation-page.tsx
-msgid "完成したらこの画面でお知らせします"
-msgstr "Kami akan memberi tahu Anda di layar ini setelah selesai"
+#~ msgid "完成したらこの画面でお知らせします"
+#~ msgstr "Kami akan memberi tahu Anda di layar ini setelah selesai"
 
 #: app/routes/($lang)._main.help._index/components/help-sections.ts
 msgid "生成が進まない・待ちが長いときは？"
@@ -6122,6 +6122,10 @@ msgstr "Posting gambar"
 #: app/routes/($lang).requests.open.new/route.tsx
 msgid "募集する | 募集リクエスト | Aipictors"
 msgstr "Buka komisi | Komisi terbuka | Aipictors"
+
+#: app/routes/($lang).video-generation._index/components/video-generation-page.tsx
+msgid "作る"
+msgstr "Buat"
 
 #: app/components/style-creators/style-creator-card.tsx
 msgid "{years}年前に投稿"
@@ -14437,7 +14441,6 @@ msgstr "Informasi Alamat IP"
 
 #: app/routes/($lang).generation._index/components/generation-info-only-card.tsx
 #: app/routes/($lang).generation._index/components/task-view/generation-info-file-buttons.tsx
-#: app/routes/($lang).video-generation._index/components/video-task-card.tsx
 #: app/routes/($lang).video-generation._index/components/video-task-detail-dialog.tsx
 msgid "（プロンプトなし）"
 msgstr "(tanpa prompt)"
@@ -16282,7 +16285,6 @@ msgid "送信できませんでした"
 msgstr "Tidak dapat mengirim"
 
 #: app/components/pictor-run/pictor-run-overlay.tsx
-#: app/routes/($lang).video-generation._index/components/video-task-card.tsx
 msgid "もう一度"
 msgstr "Main lagi"
 
@@ -18425,7 +18427,6 @@ msgstr "Hapus iklan"
 msgid "連続{streak}日"
 msgstr "Beruntun {streak} hari"
 
-#: app/routes/($lang).video-generation._index/components/video-generation-page.tsx
 #: app/routes/($lang).video-generation._index/components/video-task-card.tsx
 msgid "ふつう1分ほどで完成します"
 msgstr "Biasanya selesai dalam sekitar satu menit"
@@ -19392,6 +19393,10 @@ msgstr "Pity (Poin tukar) / Duplikat (Pecahan)"
 msgid "フリー 1 枚 = 1pt、プレミアム 1 枚 = 10pt"
 msgstr "1 koin gratis = 1pt, 1 koin premium = 10pt"
 
+#: app/routes/($lang).video-generation._index/components/video-generation-page.tsx
+msgid "履歴（生成中 {activeCount}）"
+msgstr "Riwayat (sedang dibuat {activeCount})"
+
 #: app/routes/($lang).events/components/user-event-editor-page.tsx
 msgid "説明文"
 msgstr "Deskripsi"
@@ -20057,6 +20062,10 @@ msgstr "tema"
 msgctxt "All recommended"
 msgid "もっと見る"
 msgstr "Lihat lebih banyak"
+
+#: app/routes/($lang).video-generation._index/components/video-generation-page.tsx
+msgid "作った動画はここに並びます"
+msgstr "Video yang dibuat akan muncul di sini"
 
 #: app/routes/($lang)._main._index/components/home-notifications-menu.tsx
 msgid "通知（未読 {total} 件）"
@@ -25230,6 +25239,11 @@ msgstr "Belum ada data untuk periode ini"
 #: app/components/achievements/achievement-settings-card.tsx
 msgid "「{selectedBadgeName}」のバッジが出ます"
 msgstr "Menampilkan \"{selectedBadgeName}\""
+
+#. placeholder {0}: tasks.length
+#: app/routes/($lang).video-generation._index/components/video-generation-page.tsx
+msgid "履歴 {0}"
+msgstr "Riwayat {0}"
 
 #: app/routes/($lang)._main.admin.ai-models/route.tsx
 msgid "統合する"
@@ -45454,6 +45468,10 @@ msgstr "Mohon maaf, Anda hanya dapat memposting hingga 30 item per hari. Anda da
 #: app/routes/($lang).video-generation._index/components/video-generation-page.tsx
 msgid "桜並木を走る女の子"
 msgstr "Seorang gadis berlari di jalan yang diapit pohon sakura"
+
+#: app/routes/($lang).video-generation._index/components/video-generation-page.tsx
+msgid "ふつう1分ほどで完成します。完成したらこの画面でお知らせします"
+msgstr "Biasanya selesai dalam sekitar 1 menit. Kami akan memberi tahu Anda di layar ini jika sudah selesai."
 
 #: app/routes/($lang).generation._index/components/config-view/generation-config-i2i.tsx
 msgid "大きく変える"

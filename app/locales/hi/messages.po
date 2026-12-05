@@ -6101,8 +6101,8 @@ msgid "作品をぼかす"
 msgstr "कृतियाँ ब्लर करें"
 
 #: app/routes/($lang).video-generation._index/components/video-generation-page.tsx
-msgid "完成したらこの画面でお知らせします"
-msgstr "पूरा होने पर इसी स्क्रीन पर आपको बताया जाएगा"
+#~ msgid "完成したらこの画面でお知らせします"
+#~ msgstr "पूरा होने पर इसी स्क्रीन पर आपको बताया जाएगा"
 
 #: app/routes/($lang)._main.help._index/components/help-sections.ts
 msgid "生成が進まない・待ちが長いときは？"
@@ -6121,6 +6121,10 @@ msgstr "इमेज पोस्ट करें"
 #: app/routes/($lang).requests.open.new/route.tsx
 msgid "募集する | 募集リクエスト | Aipictors"
 msgstr "कमीशन पोस्ट करें | ओपन कमीशन | Aipictors"
+
+#: app/routes/($lang).video-generation._index/components/video-generation-page.tsx
+msgid "作る"
+msgstr "जनरेट करें"
 
 #: app/components/style-creators/style-creator-card.tsx
 msgid "{years}年前に投稿"
@@ -14436,7 +14440,6 @@ msgstr "IP एड्रेस की जानकारी"
 
 #: app/routes/($lang).generation._index/components/generation-info-only-card.tsx
 #: app/routes/($lang).generation._index/components/task-view/generation-info-file-buttons.tsx
-#: app/routes/($lang).video-generation._index/components/video-task-card.tsx
 #: app/routes/($lang).video-generation._index/components/video-task-detail-dialog.tsx
 msgid "（プロンプトなし）"
 msgstr "(कोई प्रॉम्प्ट नहीं)"
@@ -16280,7 +16283,6 @@ msgid "送信できませんでした"
 msgstr "सबमिट नहीं किया जा सका"
 
 #: app/components/pictor-run/pictor-run-overlay.tsx
-#: app/routes/($lang).video-generation._index/components/video-task-card.tsx
 msgid "もう一度"
 msgstr "फिर से खेलें"
 
@@ -18423,7 +18425,6 @@ msgstr "विज्ञापन हटाएँ"
 msgid "連続{streak}日"
 msgstr "लगातार {streak} दिन"
 
-#: app/routes/($lang).video-generation._index/components/video-generation-page.tsx
 #: app/routes/($lang).video-generation._index/components/video-task-card.tsx
 msgid "ふつう1分ほどで完成します"
 msgstr "आमतौर पर लगभग एक मिनट में तैयार"
@@ -19390,6 +19391,10 @@ msgstr "पिटी (एक्सचेंज pt) / डुप्लीकेट
 msgid "フリー 1 枚 = 1pt、プレミアム 1 枚 = 10pt"
 msgstr "फ़्री कॉइन = 1pt, प्रीमियम कॉइन = 10pt"
 
+#: app/routes/($lang).video-generation._index/components/video-generation-page.tsx
+msgid "履歴（生成中 {activeCount}）"
+msgstr "हिस्ट्री (जनरेट हो रहा है {activeCount})"
+
 #: app/routes/($lang).events/components/user-event-editor-page.tsx
 msgid "説明文"
 msgstr "विवरण"
@@ -20055,6 +20060,10 @@ msgstr "थीम"
 msgctxt "All recommended"
 msgid "もっと見る"
 msgstr "सभी सुझाए गए"
+
+#: app/routes/($lang).video-generation._index/components/video-generation-page.tsx
+msgid "作った動画はここに並びます"
+msgstr "आपके द्वारा जनरेट किए गए वीडियो यहाँ दिखाई देंगे"
 
 #: app/routes/($lang)._main._index/components/home-notifications-menu.tsx
 msgid "通知（未読 {total} 件）"
@@ -25228,6 +25237,11 @@ msgstr "इस अवधि का डेटा अभी उपलब्ध न
 #: app/components/achievements/achievement-settings-card.tsx
 msgid "「{selectedBadgeName}」のバッジが出ます"
 msgstr "\"{selectedBadgeName}\" दिख रहा है"
+
+#. placeholder {0}: tasks.length
+#: app/routes/($lang).video-generation._index/components/video-generation-page.tsx
+msgid "履歴 {0}"
+msgstr "हिस्ट्री {0}"
 
 #: app/routes/($lang)._main.admin.ai-models/route.tsx
 msgid "統合する"
@@ -45452,6 +45466,10 @@ msgstr "हमें खेद है, लेकिन आप प्रति �
 #: app/routes/($lang).video-generation._index/components/video-generation-page.tsx
 msgid "桜並木を走る女の子"
 msgstr "चेरी ब्लॉसम के पेड़ों की कतार में दौड़ती लड़की"
+
+#: app/routes/($lang).video-generation._index/components/video-generation-page.tsx
+msgid "ふつう1分ほどで完成します。完成したらこの画面でお知らせします"
+msgstr "इसे पूरा होने में आमतौर पर 1 मिनट का समय लगता है। पूरा होने पर हम आपको इसी स्क्रीन पर सूचित करेंगे"
 
 #: app/routes/($lang).generation._index/components/config-view/generation-config-i2i.tsx
 msgid "大きく変える"

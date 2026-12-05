@@ -6102,8 +6102,8 @@ msgid "作品をぼかす"
 msgstr "Oskärpa verk"
 
 #: app/routes/($lang).video-generation._index/components/video-generation-page.tsx
-msgid "完成したらこの画面でお知らせします"
-msgstr "Hotas klart får du besked på den här skärmen"
+#~ msgid "完成したらこの画面でお知らせします"
+#~ msgstr "Hotas klart får du besked på den här skärmen"
 
 #: app/routes/($lang)._main.help._index/components/help-sections.ts
 msgid "生成が進まない・待ちが長いときは？"
@@ -6122,6 +6122,10 @@ msgstr "Publicera en bild"
 #: app/routes/($lang).requests.open.new/route.tsx
 msgid "募集する | 募集リクエスト | Aipictors"
 msgstr "Gör en beställning | Öppna beställningar | Aipictors"
+
+#: app/routes/($lang).video-generation._index/components/video-generation-page.tsx
+msgid "作る"
+msgstr "Generera"
 
 #: app/components/style-creators/style-creator-card.tsx
 msgid "{years}年前に投稿"
@@ -14437,7 +14441,6 @@ msgstr "IP-adressinformation"
 
 #: app/routes/($lang).generation._index/components/generation-info-only-card.tsx
 #: app/routes/($lang).generation._index/components/task-view/generation-info-file-buttons.tsx
-#: app/routes/($lang).video-generation._index/components/video-task-card.tsx
 #: app/routes/($lang).video-generation._index/components/video-task-detail-dialog.tsx
 msgid "（プロンプトなし）"
 msgstr "(ingen prompt)"
@@ -16282,7 +16285,6 @@ msgid "送信できませんでした"
 msgstr "Kunde inte skicka"
 
 #: app/components/pictor-run/pictor-run-overlay.tsx
-#: app/routes/($lang).video-generation._index/components/video-task-card.tsx
 msgid "もう一度"
 msgstr "Spela igen"
 
@@ -18425,7 +18427,6 @@ msgstr "Ta bort annonser"
 msgid "連続{streak}日"
 msgstr "{streak} dagar i rad"
 
-#: app/routes/($lang).video-generation._index/components/video-generation-page.tsx
 #: app/routes/($lang).video-generation._index/components/video-task-card.tsx
 msgid "ふつう1分ほどで完成します"
 msgstr "Klar på ungefär en minut"
@@ -19392,6 +19393,10 @@ msgstr "Tak (bytespoäng) / dubbletter (skärvor)"
 msgid "フリー 1 枚 = 1pt、プレミアム 1 枚 = 10pt"
 msgstr "Gratismynt = 1pt, premiummynt = 10pt"
 
+#: app/routes/($lang).video-generation._index/components/video-generation-page.tsx
+msgid "履歴（生成中 {activeCount}）"
+msgstr "Historik (genererar {activeCount})"
+
 #: app/routes/($lang).events/components/user-event-editor-page.tsx
 msgid "説明文"
 msgstr "Beskrivning"
@@ -20057,6 +20062,10 @@ msgstr "Tema"
 msgctxt "All recommended"
 msgid "もっと見る"
 msgstr "Visa alla rekommendationer"
+
+#: app/routes/($lang).video-generation._index/components/video-generation-page.tsx
+msgid "作った動画はここに並びます"
+msgstr "Dina genererade videor visas här"
 
 #: app/routes/($lang)._main._index/components/home-notifications-menu.tsx
 msgid "通知（未読 {total} 件）"
@@ -25230,6 +25239,11 @@ msgstr "Inga data för den här perioden ännu"
 #: app/components/achievements/achievement-settings-card.tsx
 msgid "「{selectedBadgeName}」のバッジが出ます"
 msgstr "Visar ”{selectedBadgeName}”"
+
+#. placeholder {0}: tasks.length
+#: app/routes/($lang).video-generation._index/components/video-generation-page.tsx
+msgid "履歴 {0}"
+msgstr "Historik {0}"
 
 #: app/routes/($lang)._main.admin.ai-models/route.tsx
 msgid "統合する"
@@ -45454,6 +45468,10 @@ msgstr "Vi ber om ursäkt, men du kan publicera upp till 30 objekt per dag. Du k
 #: app/routes/($lang).video-generation._index/components/video-generation-page.tsx
 msgid "桜並木を走る女の子"
 msgstr "En flicka som springer längs en körsbärsallé"
+
+#: app/routes/($lang).video-generation._index/components/video-generation-page.tsx
+msgid "ふつう1分ほどで完成します。完成したらこの画面でお知らせします"
+msgstr "Det tar vanligtvis cirka en minut att slutföra. Vi meddelar dig på den här skärmen när det är klart."
 
 #: app/routes/($lang).generation._index/components/config-view/generation-config-i2i.tsx
 msgid "大きく変える"
