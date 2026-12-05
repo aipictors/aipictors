@@ -99,7 +99,7 @@ function ReplyList(props: ListProps) {
       <button
         type="button"
         onClick={() => setIsOpen((value) => !value)}
-        className="mb-2 flex items-center gap-1 font-semibold text-sky-600 text-xs hover:underline dark:text-sky-400"
+        className="mb-2 flex items-center gap-1 font-semibold text-foreground text-xs hover:underline"
         aria-expanded={isOpen}
         data-testid="comment-replies-toggle"
       >
@@ -119,7 +119,7 @@ function ReplyList(props: ListProps) {
             <button
               type="button"
               onClick={() => setLimit((value) => value + MORE_REPLIES_STEP)}
-              className="flex items-center gap-1 pl-4 font-semibold text-sky-600 text-xs hover:underline dark:text-sky-400"
+              className="flex items-center gap-1 pl-4 font-semibold text-foreground text-xs hover:underline"
               data-testid="comment-replies-more"
             >
               <ChevronDownIcon className="size-3.5" />
