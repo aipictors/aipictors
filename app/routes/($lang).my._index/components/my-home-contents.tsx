@@ -138,6 +138,14 @@ export function DashboardHomeContents() {
   const models = useMyUserModels(!skip)
   const rewards = useCreatorRewardSummary(!skip)
 
+  // 動くヘッダーは Aipictors+ に入っている間だけ動かす（ユーザーページと同じ）
+  const headerImageUrl = user?.headerImageUrl
+    ? pass
+      ? user.headerImageUrl
+      : (toResizedImageUrl(user.headerImageUrl, 1280, { still: true }) ??
+        user.headerImageUrl)
+    : null
+
   const passName = pass?.type ? PASS_NAMES[pass.type] : undefined
   const planName = pass?.type
     ? passName
@@ -149,14 +157,20 @@ export function DashboardHomeContents() {
     <div className="space-y-8 pb-12">
       {/* プロフィール */}
       <section className="overflow-hidden rounded-2xl border bg-card">
-        <div
-          className="h-24 bg-gradient-to-r from-sky-400/40 via-violet-400/40 to-pink-400/40 bg-center bg-cover md:h-32"
-          style={
-            user?.headerImageUrl
-              ? { backgroundImage: `url("${user.headerImageUrl}")` }
-              : undefined
-          }
-        />
+        {/* ヘッダー画像はユーザーページと同じ 3:1（設定画面の切り抜き 1200×400 と同じ比率）。
+            以前は高さを決め打ちにしていて、画像の上下が大きく切れていた */}
+        <div className="relative aspect-[3/1] w-full overflow-hidden bg-gradient-to-r from-sky-400/40 via-violet-400/40 to-pink-400/40">
+          {headerImageUrl && (
+            <img
+              src={headerImageUrl}
+              alt=""
+              className="absolute inset-0 size-full object-cover"
+              width={1200}
+              height={400}
+              decoding="async"
+            />
+          )}
+        </div>
         <div className="flex flex-col gap-4 px-4 pb-4 md:flex-row md:items-end md:justify-between md:px-6">
           {/* アイコンだけをヘッダー画像に重ね、名前は必ず画像の下に置く（スマホで名前が画像と重なって読みにくかった） */}
           <div className="flex items-end gap-3">
