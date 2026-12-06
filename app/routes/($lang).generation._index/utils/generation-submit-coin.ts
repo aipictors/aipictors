@@ -9,10 +9,10 @@ const geminiNanoBanana2CoinCost = 100
 const fluxSchnellCoinCost = 30
 const fluxProCoinCost = 50
 /**
- * MOSS Image 系（公式の MOSS Image・みんなのモデルの MOSS）は 1 枚 3 倍
- * （サーバーの lib/image-generation-coins.ts の mossImageGenerationCoinMultiplier と同じ）
+ * MOSS Image 系（公式の MOSS Image・みんなのモデルの MOSS）は 1 枚 6 倍（60 コイン）
+ * （サーバーの lib/image-generation-coins.ts の mossImageGenerationCoinMultiplier と同じ。2026-12-06 に 3 → 6）
  */
-export const mossImageGenerationCoinMultiplier = 3
+export const mossImageGenerationCoinMultiplier = 6
 
 /**
  * MOSS Image 系か。みんなのモデルのチェックポイントを選んでいるときはそのベースモデル
@@ -31,9 +31,10 @@ export const isMossCoinModel = (props: {
 
 /**
  * モデルごとの 1 枚の倍率。1 枚にかかる生成時間に合わせる（サーバーの getGenerationModelCoinMultiplier と同じ）
- * - SD1.5・SDXL 系（約 10〜20 秒）: 1 倍（10 コイン）
- * - Jib Mix Moss（約 40 秒）: 2 倍（20 コイン）
- * - MOSS Image（約 75 秒）・みんなのモデルの MOSS（約 60 秒）・Z-Image Turbo（約 90 秒）: 3 倍（30 コイン）
+ * - SD1.5・SDXL 系（約 10〜25 秒）: 1 倍（10 コイン）
+ * - Jib Mix Moss（約 45 秒）: 2 倍（20 コイン）
+ * - Z-Image Turbo（約 80 秒）: 3 倍（30 コイン）
+ * - MOSS Image（約 160 秒）・みんなのモデルの MOSS（約 175 秒）: 6 倍（60 コイン）
  */
 export const getGenerationModelCoinMultiplier = (props: {
   modelName: string | null | undefined

@@ -81,18 +81,18 @@ describe("toGenerationCoinBalance", () => {
 })
 
 describe("生成時間のかかるモデルは倍率がかかる", () => {
-  test("MOSS Image・Z-Image Turbo は 30、Jib Mix Moss は 20", () => {
-    expect(cost("moss_image")).toBe(30)
-    expect(cost("moss_image.safetensors")).toBe(30)
+  test("MOSS Image は 60、Z-Image Turbo は 30、Jib Mix Moss は 20", () => {
+    expect(cost("moss_image")).toBe(60)
+    expect(cost("moss_image.safetensors")).toBe(60)
     expect(cost("z_image_turbo")).toBe(30)
     expect(cost("moss_jibmix_v3")).toBe(20)
-    expect(cost("moss_image", { upscaleSize: 2 })).toBe(60)
+    expect(cost("moss_image", { upscaleSize: 2 })).toBe(120)
     expect(cost("moss_jibmix_v3", { upscaleSize: 2 })).toBe(40)
   })
 
   test("みんなのモデルはベースモデルで見る", () => {
     expect(cost("moss_image", { userCheckpointBaseModel: "SDXL" })).toBe(10)
-    expect(cost("animagine-xl", { userCheckpointBaseModel: "MOSS" })).toBe(30)
+    expect(cost("animagine-xl", { userCheckpointBaseModel: "MOSS" })).toBe(60)
   })
 
   test("ほかのモデル・画像から生成は今までどおり", () => {

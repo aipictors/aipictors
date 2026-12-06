@@ -50,19 +50,19 @@ describe("toLibraryItemGenerationCost", () => {
   test("公式のチェックポイントはモデルごとのコインと生成時間", () => {
     expect(toLibraryItemGenerationCost(official("moss_image", "SDXL"))).toEqual(
       {
-        coins: 30,
-        seconds: 75,
+        coins: 60,
+        seconds: 160,
       },
     )
     expect(
       toLibraryItemGenerationCost(official("z_image_turbo", "SDXL")),
-    ).toEqual({ coins: 30, seconds: 90 })
+    ).toEqual({ coins: 30, seconds: 80 })
     expect(
       toLibraryItemGenerationCost(official("moss_jibmix_v3", "SDXL")),
-    ).toEqual({ coins: 20, seconds: 40 })
+    ).toEqual({ coins: 20, seconds: 45 })
     expect(
       toLibraryItemGenerationCost(official("visionaryIllustrious_v3", "SDXL")),
-    ).toEqual({ coins: 10, seconds: 20 })
+    ).toEqual({ coins: 10, seconds: 25 })
     expect(toLibraryItemGenerationCost(official("kimix", "SD1"))).toEqual({
       coins: 10,
       seconds: 10,
@@ -71,12 +71,12 @@ describe("toLibraryItemGenerationCost", () => {
 
   test("みんなのモデルはベースモデル、LoRA・外部モデルは出さない", () => {
     expect(toLibraryItemGenerationCost(userCheckpoint("MOSS"))).toEqual({
-      coins: 30,
-      seconds: 60,
+      coins: 60,
+      seconds: 175,
     })
     expect(toLibraryItemGenerationCost(userCheckpoint("ILLUSTRIOUS"))).toEqual({
       coins: 10,
-      seconds: 20,
+      seconds: 25,
     })
     expect(
       toLibraryItemGenerationCost(official("flux.1 pro", "FLUX")),
