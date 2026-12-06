@@ -23,6 +23,7 @@ const NIGHT_ENDPOINT_KEY = "gpu:night-endpoint"
 const FREE_ENDPOINT_KEY = "gpu:free-endpoint"
 const PAID_ENDPOINT_KEY = "gpu:paid-endpoint"
 const FOURTH_ENDPOINT_KEY = "gpu:fourth-endpoint"
+const FIFTH_ENDPOINT_KEY = "gpu:fifth-endpoint"
 const EXTRA_ENDPOINT_CACHE_MS = 60_000
 
 type ExtraEndpoints = {
@@ -31,6 +32,8 @@ type ExtraEndpoints = {
   paid?: string | null
   /** とても混んでいるときだけ動く 4 台目（生成ワーカーの instance 2） */
   fourth?: string | null
+  /** 4 台目でも足りないときだけ動く 5 台目（生成ワーカーの instance 7） */
+  fifth?: string | null
 }
 
 let extraEndpointCache: (ExtraEndpoints & { at: number }) | null = null
@@ -56,7 +59,7 @@ export function mergeSdEndpoints(
   }
   replaceAt(0, extra.free)
   replaceAt(1, extra.paid)
-  for (const url of [extra.night, extra.fourth]) {
+  for (const url of [extra.night, extra.fourth, extra.fifth]) {
     if (url != null && !merged.includes(url)) {
       merged.push(url)
     }
@@ -80,20 +83,26 @@ export async function getActiveSdEndpoints(
     ) {
       const kv = (context as { cloudflare?: { env?: { PAGE_CACHE?: KvLike } } })
         ?.cloudflare?.env?.PAGE_CACHE
-      const [night, free, paid, fourth] = await Promise.all(
+      const [night, free, paid, fourth, fifth] = await Promise.all(
         [
           NIGHT_ENDPOINT_KEY,
           FREE_ENDPOINT_KEY,
           PAID_ENDPOINT_KEY,
           FOURTH_ENDPOINT_KEY,
-        ].map(
-          async (key) => {
-            const url = (await kv?.get(key)) ?? null
-            return url === null ? null : url.trim().replace(/\/+$/, "") || null
-          },
-        ),
+          FIFTH_ENDPOINT_KEY,
+        ].map(async (key) => {
+          const url = (await kv?.get(key)) ?? null
+          return url === null ? null : url.trim().replace(/\/+$/, "") || null
+        }),
       )
-      extraEndpointCache = { night, free, paid, fourth, at: Date.now() }
+      extraEndpointCache = {
+        night,
+        free,
+        paid,
+        fourth,
+        fifth,
+        at: Date.now(),
+      }
     }
   } catch {
     return endpoints

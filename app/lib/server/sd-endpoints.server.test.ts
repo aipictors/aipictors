@@ -62,4 +62,17 @@ describe("mergeSdEndpoints", () => {
       mergeSdEndpoints([FREE, PAID], { night: null, free: null, fourth: null }),
     ).toEqual([FREE, PAID])
   })
+
+  test("5 台目も数える", () => {
+    const FOURTH = "https://fourth-8000.proxy.runpod.net"
+    const FIFTH = "https://fifth-8000.proxy.runpod.net"
+    expect(
+      mergeSdEndpoints([FREE, PAID], {
+        night: NIGHT,
+        free: null,
+        fourth: FOURTH,
+        fifth: FIFTH,
+      }),
+    ).toEqual([FREE, PAID, NIGHT, FOURTH, FIFTH])
+  })
 })
