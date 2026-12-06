@@ -12250,6 +12250,10 @@ msgstr "Ảnh AI R18 phong cách 2.5D và bán thực tế"
 msgid "検索ページで探す"
 msgstr "Tìm kiếm trên trang tìm kiếm"
 
+#: app/components/viewer-rating-toggle.tsx
+msgid "R-15作品を表示中（押すと隠します）"
+msgstr "Đang hiển thị tác phẩm R15 (nhấn để ẩn)"
+
 #: app/routes/($lang)._main.pictor-chan.run._index/components/pictor-run-landing.tsx
 msgid "はい、無料です。ブラウザですぐ遊べて、アプリのインストールや会員登録はいりません。"
 msgstr "Vâng, hoàn toàn miễn phí. Bạn có thể chơi ngay trên trình duyệt mà không cần cài đặt ứng dụng hay đăng ký tài khoản."
@@ -13790,6 +13794,10 @@ msgstr "Quay 1 lần bằng xu premium (trả phí)"
 #: app/components/achievements/user-achievement-showcase.tsx
 msgid "実績 {0}"
 msgstr "{0} thành tích"
+
+#: app/components/viewer-rating-toggle.tsx
+msgid "閲覧制限の設定で、R-15作品を表示しないようにしています。"
+msgstr "Cài đặt hiển thị của bạn đang ẩn các tác phẩm R15."
 
 #: app/routes/($lang).settings.account._index/components/sns-connect-section.tsx
 msgid "紐付け解除に失敗しました"
@@ -15670,6 +15678,10 @@ msgstr "Bánh răng xoay, mặt đồng hồ và viên ngọc bốn màu"
 #: app/routes/($lang)._main.specified-commercial-transaction-act/route.tsx
 msgid "住所"
 msgstr "Địa chỉ"
+
+#: app/components/viewer-rating-toggle.tsx
+msgid "R-15作品を隠しています（押すと表示します）"
+msgstr "Đang ẩn tác phẩm R15 (nhấn để hiển thị)"
 
 #: app/routes/($lang).events/components/user-event-editor-page.tsx
 msgid "開催日時を設定してください"
@@ -18778,6 +18790,10 @@ msgstr "Ngày bắt đầu"
 msgid "{0} 円"
 msgstr "¥{0}"
 
+#: app/components/viewer-rating-toggle.tsx
+msgid "R18G作品を隠しています（押すと表示します）"
+msgstr "Đang ẩn tác phẩm R18G (nhấn để hiển thị)"
+
 #: app/components/user-models/user-model-recommended-settings-fields.tsx
 msgid "おすすめの Schedule type"
 msgstr "Schedule type được đề xuất"
@@ -19091,6 +19107,10 @@ msgstr "Không được phép thương mại"
 #: app/components/achievements/achievement-watcher.tsx
 msgid "ほか {0} 件"
 msgstr "Thêm {0} nữa"
+
+#: app/components/viewer-rating-toggle.tsx
+msgid "R18G作品は設定で非表示になっています"
+msgstr "Tác phẩm R18G đang bị ẩn theo cài đặt của bạn"
 
 #: app/routes/($lang).events.aipictors-4th-anniversary/route.tsx
 msgid "3周年のページ"
@@ -20203,6 +20223,10 @@ msgstr "Đăng tác phẩm đầu tiên"
 #: app/routes/($lang).my._index/components/works-settings.tsx
 msgid "閲覧が少ない順"
 msgstr "Ít lượt xem nhất"
+
+#: app/components/viewer-rating-toggle.tsx
+msgid "閲覧制限の設定で、R18G作品を表示しないようにしています。"
+msgstr "Cài đặt hiển thị của bạn đang ẩn các tác phẩm R18G."
 
 #: app/routes/($lang).requests.manage/route.tsx
 msgid "まだ依頼していません"
@@ -27862,6 +27886,10 @@ msgstr "Thời gian tự động xóa"
 msgid "最初に当てた 1 人だけが持てる枠です。当たった枠はガチャから抜け、残りの枠で同じ割合を分けます。交換 pt・かけらでは交換できません。"
 msgstr "Đây là khung chỉ dành cho 1 người rút trúng đầu tiên. Khung đã trúng sẽ bị loại khỏi gacha, các khung còn lại chia đều tỷ lệ. Không thể dùng điểm đổi hay mảnh vỡ để đổi."
 
+#: app/components/viewer-rating-toggle.tsx
+msgid "R18G作品を表示中（押すと隠します）"
+msgstr "Đang hiển thị tác phẩm R18G (nhấn để ẩn)"
+
 #: app/routes/($lang).app._index/components/app-footer.tsx
 msgid "Aipictorsアプリは、AIイラスト・AIフォト・AI小説を投稿できるSNSアプリです。"
 msgstr "Ứng dụng Aipictors là một mạng xã hội nơi bạn có thể đăng minh họa AI, ảnh AI và truyện AI."
@@ -29790,6 +29818,10 @@ msgstr "Phong cách"
 #: app/routes/($lang).my._index/components/my-home-contents.tsx
 msgid "今月のモデル枠"
 msgstr "Chỗ trống mô hình tháng này"
+
+#: app/components/viewer-rating-toggle.tsx
+msgid "設定を変更する"
+msgstr "Thay đổi cài đặt"
 
 #: app/routes/($lang)._main.posts.$post._index/components/sticker-dialog-options.tsx
 msgid "スタンプを押すと、コメント欄に固定／解除できます（編集中は送信されません）"
@@ -44354,6 +44386,10 @@ msgstr "Bảng xếp hạng & giải thưởng"
 #: app/routes/($lang).settings.creator-rewards/components/creator-rewards-page.tsx
 msgid "口座の登録を続ける"
 msgstr "Tiếp tục đăng ký tài khoản"
+
+#: app/components/viewer-rating-toggle.tsx
+msgid "R-15作品は設定で非表示になっています"
+msgstr "Tác phẩm R15 đang bị ẩn theo cài đặt của bạn"
 
 #: app/routes/($lang)._main.stickers._index/components/sticker-image-controls.tsx
 msgid "指定色を透過"

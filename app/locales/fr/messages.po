@@ -12250,6 +12250,10 @@ msgstr "Art IA 2.5D et semi-réaliste R18"
 msgid "検索ページで探す"
 msgstr "Rechercher dans la page de recherche"
 
+#: app/components/viewer-rating-toggle.tsx
+msgid "R-15作品を表示中（押すと隠します）"
+msgstr "Affichage des œuvres R-15 (cliquez pour masquer)"
+
 #: app/routes/($lang)._main.pictor-chan.run._index/components/pictor-run-landing.tsx
 msgid "はい、無料です。ブラウザですぐ遊べて、アプリのインストールや会員登録はいりません。"
 msgstr "Oui, c'est gratuit. Vous pouvez jouer immédiatement dans votre navigateur, sans installation d'application ni inscription."
@@ -13790,6 +13794,10 @@ msgstr "1 tirage avec des pièces premium (payantes)"
 #: app/components/achievements/user-achievement-showcase.tsx
 msgid "実績 {0}"
 msgstr "{0} succès"
+
+#: app/components/viewer-rating-toggle.tsx
+msgid "閲覧制限の設定で、R-15作品を表示しないようにしています。"
+msgstr "Vos paramètres de contenu sont configurés pour masquer les œuvres R-15."
 
 #: app/routes/($lang).settings.account._index/components/sns-connect-section.tsx
 msgid "紐付け解除に失敗しました"
@@ -15670,6 +15678,10 @@ msgstr "Engrenages tournants, cadran d'horloge, et bijoux de quatre couleurs"
 #: app/routes/($lang)._main.specified-commercial-transaction-act/route.tsx
 msgid "住所"
 msgstr "Adresse"
+
+#: app/components/viewer-rating-toggle.tsx
+msgid "R-15作品を隠しています（押すと表示します）"
+msgstr "Les œuvres R-15 sont masquées (cliquez pour afficher)"
 
 #: app/routes/($lang).events/components/user-event-editor-page.tsx
 msgid "開催日時を設定してください"
@@ -18778,6 +18790,10 @@ msgstr "Date de début"
 msgid "{0} 円"
 msgstr "{0} ¥"
 
+#: app/components/viewer-rating-toggle.tsx
+msgid "R18G作品を隠しています（押すと表示します）"
+msgstr "Les œuvres R18G sont masquées (cliquez pour afficher)"
+
 #: app/components/user-models/user-model-recommended-settings-fields.tsx
 msgid "おすすめの Schedule type"
 msgstr "Schedule type recommandé"
@@ -19091,6 +19107,10 @@ msgstr "Usage commercial interdit"
 #: app/components/achievements/achievement-watcher.tsx
 msgid "ほか {0} 件"
 msgstr "+{0} de plus"
+
+#: app/components/viewer-rating-toggle.tsx
+msgid "R18G作品は設定で非表示になっています"
+msgstr "Les œuvres R18G sont masquées par vos paramètres"
 
 #: app/routes/($lang).events.aipictors-4th-anniversary/route.tsx
 msgid "3周年のページ"
@@ -20203,6 +20223,10 @@ msgstr "Publier votre première œuvre"
 #: app/routes/($lang).my._index/components/works-settings.tsx
 msgid "閲覧が少ない順"
 msgstr "Moins de vues"
+
+#: app/components/viewer-rating-toggle.tsx
+msgid "閲覧制限の設定で、R18G作品を表示しないようにしています。"
+msgstr "Vos paramètres de contenu sont configurés pour masquer les œuvres R18G."
 
 #: app/routes/($lang).requests.manage/route.tsx
 msgid "まだ依頼していません"
@@ -27862,6 +27886,10 @@ msgstr "Effacer après"
 msgid "最初に当てた 1 人だけが持てる枠です。当たった枠はガチャから抜け、残りの枠で同じ割合を分けます。交換 pt・かけらでは交換できません。"
 msgstr "Ce cadre est réservé à la première personne qui l'obtient. Une fois gagné, il est retiré du gacha et les cadres restants se partagent les mêmes probabilités. Ne peut être échangé avec des pts d'échange ou des fragments."
 
+#: app/components/viewer-rating-toggle.tsx
+msgid "R18G作品を表示中（押すと隠します）"
+msgstr "Affichage des œuvres R18G (cliquez pour masquer)"
+
 #: app/routes/($lang).app._index/components/app-footer.tsx
 msgid "Aipictorsアプリは、AIイラスト・AIフォト・AI小説を投稿できるSNSアプリです。"
 msgstr "L'application Aipictors est un réseau social où vous pouvez publier des illustrations IA, des photos IA et des romans IA."
@@ -29790,6 +29818,10 @@ msgstr "Style"
 #: app/routes/($lang).my._index/components/my-home-contents.tsx
 msgid "今月のモデル枠"
 msgstr "Stockage de modèles ce mois-ci"
+
+#: app/components/viewer-rating-toggle.tsx
+msgid "設定を変更する"
+msgstr "Modifier les paramètres"
 
 #: app/routes/($lang)._main.posts.$post._index/components/sticker-dialog-options.tsx
 msgid "スタンプを押すと、コメント欄に固定／解除できます（編集中は送信されません）"
@@ -44354,6 +44386,10 @@ msgstr "Classements et récompenses"
 #: app/routes/($lang).settings.creator-rewards/components/creator-rewards-page.tsx
 msgid "口座の登録を続ける"
 msgstr "Continuer l'enregistrement"
+
+#: app/components/viewer-rating-toggle.tsx
+msgid "R-15作品は設定で非表示になっています"
+msgstr "Les œuvres R-15 sont masquées par vos paramètres"
 
 #: app/routes/($lang)._main.stickers._index/components/sticker-image-controls.tsx
 msgid "指定色を透過"

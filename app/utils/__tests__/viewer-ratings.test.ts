@@ -3,6 +3,7 @@ import {
   filterWorksByRatings,
   toNormalModeRatings,
   toSensitiveModeRatings,
+  withoutHiddenRatings,
 } from "~/utils/viewer-ratings"
 
 describe("toNormalModeRatings", () => {
@@ -77,5 +78,31 @@ describe("filterWorksByRatings", () => {
     expect(
       filterWorksByRatings(works, ["G", "R15"]).map((w) => w.id),
     ).toEqual(["1", "2", "3"])
+  })
+})
+
+describe("withoutHiddenRatings", () => {
+  const none = { isR15Hidden: false, isR18gHidden: false }
+
+  test("隠していなければそのまま", () => {
+    expect(withoutHiddenRatings(["G", "R15"], none)).toEqual(["G", "R15"])
+    expect(withoutHiddenRatings(["R18", "R18G"], none)).toEqual(["R18", "R18G"])
+  })
+
+  test("R-15 を隠すと G だけ", () => {
+    expect(
+      withoutHiddenRatings(["G", "R15"], { ...none, isR15Hidden: true }),
+    ).toEqual(["G"])
+  })
+
+  test("R18G を隠すと R18 だけ", () => {
+    expect(
+      withoutHiddenRatings(["R18", "R18G"], { ...none, isR18gHidden: true }),
+    ).toEqual(["R18"])
+  })
+
+  test("設定で出さない区分は増やさない", () => {
+    expect(withoutHiddenRatings(["G"], none)).toEqual(["G"])
+    expect(withoutHiddenRatings(["R18"], none)).toEqual(["R18"])
   })
 })

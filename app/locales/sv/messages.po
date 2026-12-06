@@ -12250,6 +12250,10 @@ msgstr "R18 2.5D och semirealistisk AI-konst"
 msgid "検索ページで探す"
 msgstr "Sök på söksidan"
 
+#: app/components/viewer-rating-toggle.tsx
+msgid "R-15作品を表示中（押すと隠します）"
+msgstr "Visar R-15-verk (klicka för att dölja)"
+
 #: app/routes/($lang)._main.pictor-chan.run._index/components/pictor-run-landing.tsx
 msgid "はい、無料です。ブラウザですぐ遊べて、アプリのインストールや会員登録はいりません。"
 msgstr "Ja, det är gratis. Du kan spela direkt i webbläsaren utan appinstallation eller registrering."
@@ -13790,6 +13794,10 @@ msgstr "1 dragning med premiummynt (betalda)"
 #: app/components/achievements/user-achievement-showcase.tsx
 msgid "実績 {0}"
 msgstr "{0} prestationer"
+
+#: app/components/viewer-rating-toggle.tsx
+msgid "閲覧制限の設定で、R-15作品を表示しないようにしています。"
+msgstr "Dina innehållsinställningar är konfigurerade för att dölja R-15-verk."
 
 #: app/routes/($lang).settings.account._index/components/sns-connect-section.tsx
 msgid "紐付け解除に失敗しました"
@@ -15670,6 +15678,10 @@ msgstr "Snurrande kugghjul, en urtavla och fyrfärgade juveler"
 #: app/routes/($lang)._main.specified-commercial-transaction-act/route.tsx
 msgid "住所"
 msgstr "Adress"
+
+#: app/components/viewer-rating-toggle.tsx
+msgid "R-15作品を隠しています（押すと表示します）"
+msgstr "R-15-verk är dolda (klicka för att visa)"
 
 #: app/routes/($lang).events/components/user-event-editor-page.tsx
 msgid "開催日時を設定してください"
@@ -18778,6 +18790,10 @@ msgstr "Startdatum"
 msgid "{0} 円"
 msgstr "¥{0}"
 
+#: app/components/viewer-rating-toggle.tsx
+msgid "R18G作品を隠しています（押すと表示します）"
+msgstr "R18G-verk är dolda (klicka för att visa)"
+
 #: app/components/user-models/user-model-recommended-settings-fields.tsx
 msgid "おすすめの Schedule type"
 msgstr "Rekommenderad Schedule type"
@@ -19091,6 +19107,10 @@ msgstr "Kommersiellt bruk ej tillåtet"
 #: app/components/achievements/achievement-watcher.tsx
 msgid "ほか {0} 件"
 msgstr "+{0} till"
+
+#: app/components/viewer-rating-toggle.tsx
+msgid "R18G作品は設定で非表示になっています"
+msgstr "R18G-verk är dolda enligt dina inställningar"
 
 #: app/routes/($lang).events.aipictors-4th-anniversary/route.tsx
 msgid "3周年のページ"
@@ -20203,6 +20223,10 @@ msgstr "Publicera ditt första verk"
 #: app/routes/($lang).my._index/components/works-settings.tsx
 msgid "閲覧が少ない順"
 msgstr "Minst antal visningar"
+
+#: app/components/viewer-rating-toggle.tsx
+msgid "閲覧制限の設定で、R18G作品を表示しないようにしています。"
+msgstr "Dina innehållsinställningar är konfigurerade för att dölja R18G-verk."
 
 #: app/routes/($lang).requests.manage/route.tsx
 msgid "まだ依頼していません"
@@ -27862,6 +27886,10 @@ msgstr "Rensa efter"
 msgid "最初に当てた 1 人だけが持てる枠です。当たった枠はガチャから抜け、残りの枠で同じ割合を分けます。交換 pt・かけらでは交換できません。"
 msgstr "Detta är en ram som bara den första som vinner den kan äga. När ramen har vunnits tas den bort från gachan, och resten av ramarna delar på samma sannolikhet. Kan inte bytas till sig med bytespoäng eller skärvor."
 
+#: app/components/viewer-rating-toggle.tsx
+msgid "R18G作品を表示中（押すと隠します）"
+msgstr "Visar R18G-verk (klicka för att dölja)"
+
 #: app/routes/($lang).app._index/components/app-footer.tsx
 msgid "Aipictorsアプリは、AIイラスト・AIフォト・AI小説を投稿できるSNSアプリです。"
 msgstr "Aipictors-appen är en app för sociala medier där du kan publicera AI-illustrationer, AI-foton och AI-noveller."
@@ -29790,6 +29818,10 @@ msgstr "Stil"
 #: app/routes/($lang).my._index/components/my-home-contents.tsx
 msgid "今月のモデル枠"
 msgstr "Modellutrymme denna månad"
+
+#: app/components/viewer-rating-toggle.tsx
+msgid "設定を変更する"
+msgstr "Ändra inställningar"
 
 #: app/routes/($lang)._main.posts.$post._index/components/sticker-dialog-options.tsx
 msgid "スタンプを押すと、コメント欄に固定／解除できます（編集中は送信されません）"
@@ -44354,6 +44386,10 @@ msgstr "Topplista & utmärkelser"
 #: app/routes/($lang).settings.creator-rewards/components/creator-rewards-page.tsx
 msgid "口座の登録を続ける"
 msgstr "Fortsätt registreringen"
+
+#: app/components/viewer-rating-toggle.tsx
+msgid "R-15作品は設定で非表示になっています"
+msgstr "R-15-verk är dolda enligt dina inställningar"
 
 #: app/routes/($lang)._main.stickers._index/components/sticker-image-controls.tsx
 msgid "指定色を透過"

@@ -2,7 +2,7 @@ import { useLingui } from "@lingui/react/macro"
 import { useQuery } from "@apollo/client/index"
 import { graphql } from "gql.tada"
 import { ArrowDown, ArrowUp } from "lucide-react"
-import { type ReactNode, useContext } from "react"
+import { type ReactNode, useContext, useMemo } from "react"
 import {
   appPillRowClassName,
   appPillTabClassName,
@@ -12,12 +12,15 @@ import {
   PhotoAlbumWorkFragment,
   ResponsivePhotoWorksAlbum,
 } from "~/components/responsive-photo-works-album"
+import { ViewerRatingToggle } from "~/components/viewer-rating-toggle"
 import { AuthContext } from "~/contexts/auth-context"
+import { useViewerRatings } from "~/hooks/use-viewer-ratings"
 import { useNavigate } from "~/lib/app/locale-router"
 import type { IntrospectionEnum } from "~/lib/introspection-enum"
 import { cn } from "~/lib/utils"
 import { EventWorksListSortableSetting } from "~/routes/($lang).events.$event._index/components/event-works-list-sortable-setting"
 import type { SortType } from "~/types/sort-type"
+import { filterWorksByRatings } from "~/utils/viewer-ratings"
 
 const DEFAULT_EVENT_WORK_RATINGS: IntrospectionEnum<"Rating">[] = [
   "G",
@@ -40,6 +43,8 @@ type Props = {
   rating: IntrospectionEnum<"Rating"> | null
   /** 年齢区分を指定しないときに出す区分（省略時は R18・R18G も含めたすべて） */
   defaultRatings?: IntrospectionEnum<"Rating">[]
+  /** R18 版のページか（一覧の上のボタンを R-15 ではなく R18G にする） */
+  isSensitivePage?: boolean
   sumWorksCount: number
   isHideSortableSetting?: boolean
   setWorkType: (workType: IntrospectionEnum<"WorkType"> | null) => void
@@ -76,15 +81,32 @@ export function EventWorkList(props: Props) {
 
   const authContext = useContext(AuthContext)
 
+  // 閲覧制限の設定と一覧の上のボタンで出さない区分を外す
+  // （全年齢版は R-15、R18 版は R18G。全年齢版にモザイク付きで出す R18・R18G はそのまま）
+  const viewerRatings = useViewerRatings()
+  const isR15Shown = viewerRatings.normalRatings.includes("R15")
+  const isR18gShown =
+    !props.isSensitivePage || viewerRatings.sensitiveRatings.includes("R18G")
+  const defaultRatings = useMemo(
+    () =>
+      (props.defaultRatings ?? DEFAULT_EVENT_WORK_RATINGS).filter(
+        (rating) =>
+          !(rating === "R15" && !isR15Shown) &&
+          !(rating === "R18G" && !isR18gShown),
+      ),
+    [props.defaultRatings, isR15Shown, isR18gShown],
+  )
+
   const { data: resp } = useQuery(query, {
-    skip: authContext.isLoading || authContext.isNotLoggedIn,
+    skip:
+      authContext.isLoading ||
+      authContext.isNotLoggedIn ||
+      !viewerRatings.isReady,
     variables: {
       offset: props.page * 64,
       limit: 64,
       where: {
-        ratings: props.rating
-          ? [props.rating]
-          : (props.defaultRatings ?? DEFAULT_EVENT_WORK_RATINGS),
+        ratings: props.rating ? [props.rating] : defaultRatings,
         orderBy: props.orderBy,
         sort: props.sort,
       },
@@ -92,10 +114,19 @@ export function EventWorkList(props: Props) {
     },
   })
 
-  const works =
+  const sourceWorks =
     props.eventSource === "OFFICIAL"
       ? (resp?.appEvent?.works ?? props.works)
       : (resp?.userEvent?.works ?? props.works)
+
+  // ログインしていない人（とログイン中の人の取得前）はサーバーで取った一覧から外す
+  const works = useMemo(
+    () =>
+      props.rating
+        ? sourceWorks
+        : filterWorksByRatings(sourceWorks ?? [], defaultRatings),
+    [sourceWorks, props.rating, defaultRatings],
+  )
 
   const allSortType = [
     "LIKES_COUNT",
@@ -155,7 +186,12 @@ export function EventWorkList(props: Props) {
               )
             })}
           </div>
-          {props.toolbarEnd}
+          <div className="flex shrink-0 flex-wrap items-center gap-3">
+            <ViewerRatingToggle
+              mode={props.isSensitivePage ? "sensitive" : "normal"}
+            />
+            {props.toolbarEnd}
+          </div>
         </div>
       )}
       {!props.isHideSortableSetting && props.sortVariant !== "chips" && (

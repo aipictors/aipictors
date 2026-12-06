@@ -6,6 +6,7 @@ import {
   toNormalModeRatings,
   toSensitiveModeRatings,
   type ViewerRating,
+  withoutHiddenRatings,
 } from "~/utils/viewer-ratings"
 
 type Result = {
@@ -21,6 +22,22 @@ type Result = {
    * センシティブモードの一覧で使うレーティング
    */
   sensitiveRatings: ViewerRating[]
+  /**
+   * 設定で R-15 を出せるか（全年齢の一覧の「R-15」ボタンを押せるか）
+   */
+  canShowR15: boolean
+  /**
+   * 設定で R18G を出せるか（R18 の一覧の「R18G」ボタンを押せるか）
+   */
+  canShowR18g: boolean
+  /**
+   * 一覧の上のボタンで R-15 を一時的に隠しているか（この端末に記憶）
+   */
+  isR15Hidden: boolean
+  /**
+   * 一覧の上のボタンで R18G を一時的に隠しているか（この端末に記憶）
+   */
+  isR18gHidden: boolean
 }
 
 const ANONYMOUS_R18G_KEY = "showR18G"
@@ -53,6 +70,53 @@ export function setAnonymousR18gEnabled(isEnabled: boolean): void {
     // 保存できない環境では変わらない
   }
   window.dispatchEvent(new Event(ANONYMOUS_R18G_EVENT))
+}
+
+const HIDDEN_RATINGS_EVENT = "aipictors:hidden-ratings"
+const HIDE_R15_KEY = "aipictors:hide-r15"
+const HIDE_R18G_KEY = "aipictors:hide-r18g"
+
+const readFlag = (key: string) => {
+  try {
+    return localStorage.getItem(key) === "true"
+  } catch {
+    return false
+  }
+}
+
+const readHideR15 = () => readFlag(HIDE_R15_KEY)
+const readHideR18g = () => readFlag(HIDE_R18G_KEY)
+
+const subscribeHiddenRatings = (onChange: () => void) => {
+  window.addEventListener("storage", onChange)
+  window.addEventListener(HIDDEN_RATINGS_EVENT, onChange)
+  return () => {
+    window.removeEventListener("storage", onChange)
+    window.removeEventListener(HIDDEN_RATINGS_EVENT, onChange)
+  }
+}
+
+const writeFlag = (key: string, value: boolean) => {
+  try {
+    localStorage.setItem(key, value ? "true" : "false")
+  } catch {
+    // 保存できない環境では変わらない
+  }
+  window.dispatchEvent(new Event(HIDDEN_RATINGS_EVENT))
+}
+
+/**
+ * 一覧の上の「R-15」ボタン: 全年齢の一覧で R-15 を一時的に隠す（設定は変えない。この端末に記憶）
+ */
+export function setR15Hidden(isHidden: boolean): void {
+  writeFlag(HIDE_R15_KEY, isHidden)
+}
+
+/**
+ * 一覧の上の「R18G」ボタン: R18 の一覧で R18G を一時的に隠す（設定は変えない。この端末に記憶）
+ */
+export function setR18gHidden(isHidden: boolean): void {
+  writeFlag(HIDE_R18G_KEY, isHidden)
 }
 
 const PREFERENCE_RATING_KEY = "aipictors:preference-rating"
@@ -91,6 +155,18 @@ export function useViewerRatings(): Result {
     () => false,
   )
 
+  const isR15Hidden = useSyncExternalStore(
+    subscribeHiddenRatings,
+    readHideR15,
+    () => false,
+  )
+
+  const isR18gHidden = useSyncExternalStore(
+    subscribeHiddenRatings,
+    readHideR18g,
+    () => false,
+  )
+
   const isLoggedIn = authContext.isLoggedIn
 
   // 前回の設定で一覧の取得を先に始める（設定の取得を待つと一覧が 1 往復遅れる）
@@ -124,17 +200,44 @@ export function useViewerRatings(): Result {
     authContext.isNotLoggedIn ||
     (authContext.isLoggedIn && (!loading || cachedPreference !== null))
 
-  const normalRatings = useMemo(
+  // 設定で出せる区分（ボタンで隠す前）
+  const allowedNormalRatings = useMemo(
     () => toNormalModeRatings({ isLoggedIn, preferenceRating }),
     [isLoggedIn, preferenceRating],
   )
 
-  const sensitiveRatings = useMemo(
+  const allowedSensitiveRatings = useMemo(
     () => toSensitiveModeRatings({ isLoggedIn, preferenceRating }),
     [isLoggedIn, preferenceRating],
   )
 
-  return { isReady, normalRatings, sensitiveRatings }
+  const normalRatings = useMemo(
+    () =>
+      withoutHiddenRatings(allowedNormalRatings, {
+        isR15Hidden,
+        isR18gHidden,
+      }),
+    [allowedNormalRatings, isR15Hidden, isR18gHidden],
+  )
+
+  const sensitiveRatings = useMemo(
+    () =>
+      withoutHiddenRatings(allowedSensitiveRatings, {
+        isR15Hidden,
+        isR18gHidden,
+      }),
+    [allowedSensitiveRatings, isR15Hidden, isR18gHidden],
+  )
+
+  return {
+    isReady,
+    normalRatings,
+    sensitiveRatings,
+    canShowR15: allowedNormalRatings.includes("R15"),
+    canShowR18g: allowedSensitiveRatings.includes("R18G"),
+    isR15Hidden,
+    isR18gHidden,
+  }
 }
 
 export const viewerPreferenceRatingQuery = graphql(`

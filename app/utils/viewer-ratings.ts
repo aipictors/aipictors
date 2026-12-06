@@ -43,6 +43,23 @@ export function toSensitiveModeRatings(props: {
 }
 
 /**
+ * 一覧の上の「R-15」「R18G」ボタンで一時的に隠した区分を外す。
+ * 設定で出さない区分はもともと入っていないので、ここでは減らすだけ（設定を超えて増やさない）
+ * @param ratings 設定から決まる区分（toNormalModeRatings・toSensitiveModeRatings の結果）
+ * @param hidden ボタンで隠している区分
+ */
+export function withoutHiddenRatings(
+  ratings: ViewerRating[],
+  hidden: { isR15Hidden: boolean; isR18gHidden: boolean },
+): ViewerRating[] {
+  return ratings.filter(
+    (rating) =>
+      !(rating === "R15" && hidden.isR15Hidden) &&
+      !(rating === "R18G" && hidden.isR18gHidden),
+  )
+}
+
+/**
  * 決まった区分で取った一覧（サーバーで未ログインとして取りキャッシュした分など）から、
  * 閲覧者の設定で出さない区分の作品を外す。区分が分からない作品はそのまま残す
  * @param works

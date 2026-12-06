@@ -89,6 +89,7 @@ import {
   SensitiveWorksQuery,
 } from "~/routes/($lang).r._index/components/home-pagination-sensitive-works-section"
 import { SensitiveContinueBanner } from "~/routes/($lang).r._index/components/sensitive-continue-banner"
+import { ViewerRatingToggle } from "~/components/viewer-rating-toggle"
 import { SensitiveDisplaySettings } from "~/routes/($lang).r._index/components/sensitive-display-settings"
 import { SensitiveHomeAbout } from "~/routes/($lang).r._index/components/sensitive-home-about"
 import { SensitiveWorksFilterBar } from "~/routes/($lang).r._index/components/sensitive-works-filter-bar"
@@ -648,7 +649,11 @@ export default function SensitiveHomeIndexPage() {
                   variant="pill"
                 />
               </div>
-              <SensitiveDisplaySettings isCompact />
+              <div className="flex shrink-0 items-center gap-1.5">
+                {/* 一覧の R18G をその場で出す・隠す（閲覧制限の設定で出せるときだけ押せる） */}
+                {!isRankingOpen && <ViewerRatingToggle mode="sensitive" />}
+                <SensitiveDisplaySettings isCompact />
+              </div>
             </div>
           </div>
 

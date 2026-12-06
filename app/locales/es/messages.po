@@ -12249,6 +12249,10 @@ msgstr "Arte con IA R18 2.5D y semirrealista"
 msgid "検索ページで探す"
 msgstr "Buscar en la página de búsqueda"
 
+#: app/components/viewer-rating-toggle.tsx
+msgid "R-15作品を表示中（押すと隠します）"
+msgstr "Mostrando obras R-15 (presiona para ocultar)"
+
 #: app/routes/($lang)._main.pictor-chan.run._index/components/pictor-run-landing.tsx
 msgid "はい、無料です。ブラウザですぐ遊べて、アプリのインストールや会員登録はいりません。"
 msgstr "Sí. Funciona en tu navegador sin instalar nada y sin registro."
@@ -13789,6 +13793,10 @@ msgstr "1 tirada con monedas premium (de pago)"
 #: app/components/achievements/user-achievement-showcase.tsx
 msgid "実績 {0}"
 msgstr "{0} logros"
+
+#: app/components/viewer-rating-toggle.tsx
+msgid "閲覧制限の設定で、R-15作品を表示しないようにしています。"
+msgstr "Tu configuración de contenido está ajustada para ocultar obras R-15."
 
 #: app/routes/($lang).settings.account._index/components/sns-connect-section.tsx
 msgid "紐付け解除に失敗しました"
@@ -15668,6 +15676,10 @@ msgstr "Engranajes giratorios, esfera de reloj y joyas de cuatro colores"
 #: app/routes/($lang)._main.specified-commercial-transaction-act/route.tsx
 msgid "住所"
 msgstr "Dirección"
+
+#: app/components/viewer-rating-toggle.tsx
+msgid "R-15作品を隠しています（押すと表示します）"
+msgstr "Obras R-15 ocultas (presiona para mostrar)"
 
 #: app/routes/($lang).events/components/user-event-editor-page.tsx
 msgid "開催日時を設定してください"
@@ -18776,6 +18788,10 @@ msgstr "Inicio"
 msgid "{0} 円"
 msgstr "{0} ¥"
 
+#: app/components/viewer-rating-toggle.tsx
+msgid "R18G作品を隠しています（押すと表示します）"
+msgstr "Obras R18G ocultas (presiona para mostrar)"
+
 #: app/components/user-models/user-model-recommended-settings-fields.tsx
 msgid "おすすめの Schedule type"
 msgstr "Schedule type recomendado"
@@ -19089,6 +19105,10 @@ msgstr "Uso comercial prohibido"
 #: app/components/achievements/achievement-watcher.tsx
 msgid "ほか {0} 件"
 msgstr "+{0} más"
+
+#: app/components/viewer-rating-toggle.tsx
+msgid "R18G作品は設定で非表示になっています"
+msgstr "Las obras R18G están ocultas según tu configuración"
 
 #: app/routes/($lang).events.aipictors-4th-anniversary/route.tsx
 msgid "3周年のページ"
@@ -20201,6 +20221,10 @@ msgstr "Publicar tu primera obra"
 #: app/routes/($lang).my._index/components/works-settings.tsx
 msgid "閲覧が少ない順"
 msgstr "Menos vistas"
+
+#: app/components/viewer-rating-toggle.tsx
+msgid "閲覧制限の設定で、R18G作品を表示しないようにしています。"
+msgstr "Tu configuración de contenido está ajustada para ocultar obras R18G."
 
 #: app/routes/($lang).requests.manage/route.tsx
 msgid "まだ依頼していません"
@@ -27860,6 +27884,10 @@ msgstr "Borrar después de"
 msgid "最初に当てた 1 人だけが持てる枠です。当たった枠はガチャから抜け、残りの枠で同じ割合を分けます。交換 pt・かけらでは交換できません。"
 msgstr "Solo puede tenerlo la primera persona que lo consiga. Una vez obtenido, el marco se retira del gacha y los marcos restantes se reparten la misma probabilidad. No se puede canjear con pt de intercambio ni con fragmentos."
 
+#: app/components/viewer-rating-toggle.tsx
+msgid "R18G作品を表示中（押すと隠します）"
+msgstr "Mostrando obras R18G (presiona para ocultar)"
+
 #: app/routes/($lang).app._index/components/app-footer.tsx
 msgid "Aipictorsアプリは、AIイラスト・AIフォト・AI小説を投稿できるSNSアプリです。"
 msgstr "La app Aipictors es una red social donde puedes publicar ilustraciones de IA, fotos IA y relatos de IA."
@@ -29788,6 +29816,10 @@ msgstr "Estilo"
 #: app/routes/($lang).my._index/components/my-home-contents.tsx
 msgid "今月のモデル枠"
 msgstr "Almacenamiento de modelos este mes"
+
+#: app/components/viewer-rating-toggle.tsx
+msgid "設定を変更する"
+msgstr "Cambiar ajustes"
 
 #: app/routes/($lang)._main.posts.$post._index/components/sticker-dialog-options.tsx
 msgid "スタンプを押すと、コメント欄に固定／解除できます（編集中は送信されません）"
@@ -44352,6 +44384,10 @@ msgstr "Ranking y premios"
 #: app/routes/($lang).settings.creator-rewards/components/creator-rewards-page.tsx
 msgid "口座の登録を続ける"
 msgstr "Continuar registro"
+
+#: app/components/viewer-rating-toggle.tsx
+msgid "R-15作品は設定で非表示になっています"
+msgstr "Las obras R-15 están ocultas según tu configuración"
 
 #: app/routes/($lang)._main.stickers._index/components/sticker-image-controls.tsx
 msgid "指定色を透過"

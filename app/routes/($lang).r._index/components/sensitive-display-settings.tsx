@@ -38,8 +38,8 @@ export function SensitiveDisplaySettings(props: {
   const [isOpen, setIsOpen] = useState(false)
 
   const { isBlurred, setIsBlurred } = useSensitiveBlur()
-  const { sensitiveRatings } = useViewerRatings()
-  const isR18gEnabled = sensitiveRatings.includes("R18G")
+  // ボタンで一時的に隠しているときも、ここは設定そのものを見せる
+  const { canShowR18g: isR18gEnabled } = useViewerRatings()
 
   const [updateUserSetting, { loading: isUpdating }] = useMutation(
     updateSensitivePreferenceRatingMutation,

@@ -12249,6 +12249,10 @@ msgstr "R18 2.5D 与半写实 AI 作品"
 msgid "検索ページで探す"
 msgstr "在搜索页面查找"
 
+#: app/components/viewer-rating-toggle.tsx
+msgid "R-15作品を表示中（押すと隠します）"
+msgstr "正在显示 R-15 作品（点击隐藏）"
+
 #: app/routes/($lang)._main.pictor-chan.run._index/components/pictor-run-landing.tsx
 msgid "はい、無料です。ブラウザですぐ遊べて、アプリのインストールや会員登録はいりません。"
 msgstr "是的，完全免费。在浏览器中即可直接游玩，无需安装应用或注册会员。"
@@ -13789,6 +13793,10 @@ msgstr "使用高级金币（付费）抽取 1 次"
 #: app/components/achievements/user-achievement-showcase.tsx
 msgid "実績 {0}"
 msgstr "{0} 个成就"
+
+#: app/components/viewer-rating-toggle.tsx
+msgid "閲覧制限の設定で、R-15作品を表示しないようにしています。"
+msgstr "你已在内容设置中配置为不显示 R-15 作品。"
 
 #: app/routes/($lang).settings.account._index/components/sns-connect-section.tsx
 msgid "紐付け解除に失敗しました"
@@ -15668,6 +15676,10 @@ msgstr "旋转的齿轮与表盘，四色宝石"
 #: app/routes/($lang)._main.specified-commercial-transaction-act/route.tsx
 msgid "住所"
 msgstr "地址"
+
+#: app/components/viewer-rating-toggle.tsx
+msgid "R-15作品を隠しています（押すと表示します）"
+msgstr "已隐藏 R-15 作品（点击显示）"
 
 #: app/routes/($lang).events/components/user-event-editor-page.tsx
 msgid "開催日時を設定してください"
@@ -18776,6 +18788,10 @@ msgstr "开始日期"
 msgid "{0} 円"
 msgstr "{0} 日元"
 
+#: app/components/viewer-rating-toggle.tsx
+msgid "R18G作品を隠しています（押すと表示します）"
+msgstr "已隐藏 R18G 作品（点击显示）"
+
 #: app/components/user-models/user-model-recommended-settings-fields.tsx
 msgid "おすすめの Schedule type"
 msgstr "推荐的 Schedule type"
@@ -19090,6 +19106,10 @@ msgstr "禁止商用"
 #: app/components/achievements/achievement-watcher.tsx
 msgid "ほか {0} 件"
 msgstr "还有 {0} 个"
+
+#: app/components/viewer-rating-toggle.tsx
+msgid "R18G作品は設定で非表示になっています"
+msgstr "R18G 作品已被设置隐藏"
 
 #: app/routes/($lang).events.aipictors-4th-anniversary/route.tsx
 msgid "3周年のページ"
@@ -20202,6 +20222,10 @@ msgstr "发布第一个作品"
 #: app/routes/($lang).my._index/components/works-settings.tsx
 msgid "閲覧が少ない順"
 msgstr "浏览量从少到多"
+
+#: app/components/viewer-rating-toggle.tsx
+msgid "閲覧制限の設定で、R18G作品を表示しないようにしています。"
+msgstr "你已在内容设置中配置为不显示 R18G 作品。"
 
 #: app/routes/($lang).requests.manage/route.tsx
 msgid "まだ依頼していません"
@@ -27861,6 +27885,10 @@ msgstr "自动清除时间"
 msgid "最初に当てた 1 人だけが持てる枠です。当たった枠はガチャから抜け、残りの枠で同じ割合を分けます。交換 pt・かけらでは交換できません。"
 msgstr "只有第一个抽到的人才能拥有的边框。被抽中的边框将从扭蛋中移除，剩余的边框将平分其概率。无法用兑换点数或碎片兑换。"
 
+#: app/components/viewer-rating-toggle.tsx
+msgid "R18G作品を表示中（押すと隠します）"
+msgstr "正在显示 R18G 作品（点击隐藏）"
+
 #: app/routes/($lang).app._index/components/app-footer.tsx
 msgid "Aipictorsアプリは、AIイラスト・AIフォト・AI小説を投稿できるSNSアプリです。"
 msgstr "Aipictors 应用是一款可以发布 AI 插画、AI 照片和 AI 小说的社交应用。"
@@ -29789,6 +29817,10 @@ msgstr "风格"
 #: app/routes/($lang).my._index/components/my-home-contents.tsx
 msgid "今月のモデル枠"
 msgstr "本月的模型空间"
+
+#: app/components/viewer-rating-toggle.tsx
+msgid "設定を変更する"
+msgstr "更改设置"
 
 #: app/routes/($lang)._main.posts.$post._index/components/sticker-dialog-options.tsx
 msgid "スタンプを押すと、コメント欄に固定／解除できます（編集中は送信されません）"
@@ -44353,6 +44385,10 @@ msgstr "排行榜及获奖"
 #: app/routes/($lang).settings.creator-rewards/components/creator-rewards-page.tsx
 msgid "口座の登録を続ける"
 msgstr "继续绑定收款账户"
+
+#: app/components/viewer-rating-toggle.tsx
+msgid "R-15作品は設定で非表示になっています"
+msgstr "R-15 作品已被设置隐藏"
 
 #: app/routes/($lang)._main.stickers._index/components/sticker-image-controls.tsx
 msgid "指定色を透過"

@@ -1503,6 +1503,7 @@ export default function EventDetailPage() {
           <EventWorkList
             works={event.works}
             basePath={isSensitivePage ? "/r/events" : "/events"}
+            isSensitivePage={isSensitivePage}
             defaultRatings={
               isSensitivePage
                 ? SENSITIVE_EVENT_WORK_RATINGS

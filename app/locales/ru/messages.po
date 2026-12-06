@@ -12249,6 +12249,10 @@ msgstr "R18 ИИ-арт в стиле 2.5D и полуреализм"
 msgid "検索ページで探す"
 msgstr "Найти на странице поиска"
 
+#: app/components/viewer-rating-toggle.tsx
+msgid "R-15作品を表示中（押すと隠します）"
+msgstr "Отображаются работы R-15 (нажмите, чтобы скрыть)"
+
 #: app/routes/($lang)._main.pictor-chan.run._index/components/pictor-run-landing.tsx
 msgid "はい、無料です。ブラウザですぐ遊べて、アプリのインストールや会員登録はいりません。"
 msgstr "Да. Игра работает в браузере — без установки и регистрации."
@@ -13789,6 +13793,10 @@ msgstr "1 раз за премиум-монеты (платные)"
 #: app/components/achievements/user-achievement-showcase.tsx
 msgid "実績 {0}"
 msgstr "Достижений: {0}"
+
+#: app/components/viewer-rating-toggle.tsx
+msgid "閲覧制限の設定で、R-15作品を表示しないようにしています。"
+msgstr "В настройках фильтрации контента установлено скрытие работ R-15."
 
 #: app/routes/($lang).settings.account._index/components/sns-connect-section.tsx
 msgid "紐付け解除に失敗しました"
@@ -15668,6 +15676,10 @@ msgstr "Вращающиеся шестеренки, циферблат часо
 #: app/routes/($lang)._main.specified-commercial-transaction-act/route.tsx
 msgid "住所"
 msgstr "Адрес"
+
+#: app/components/viewer-rating-toggle.tsx
+msgid "R-15作品を隠しています（押すと表示します）"
+msgstr "Работы R-15 скрыты (нажмите, чтобы отобразить)"
 
 #: app/routes/($lang).events/components/user-event-editor-page.tsx
 msgid "開催日時を設定してください"
@@ -18776,6 +18788,10 @@ msgstr "Дата начала"
 msgid "{0} 円"
 msgstr "¥{0}"
 
+#: app/components/viewer-rating-toggle.tsx
+msgid "R18G作品を隠しています（押すと表示します）"
+msgstr "Работы R18G скрыты (нажмите, чтобы отобразить)"
+
 #: app/components/user-models/user-model-recommended-settings-fields.tsx
 msgid "おすすめの Schedule type"
 msgstr "Рекомендуемый Schedule type"
@@ -19089,6 +19105,10 @@ msgstr "Коммерческое использование запрещено"
 #: app/components/achievements/achievement-watcher.tsx
 msgid "ほか {0} 件"
 msgstr "и ещё {0}"
+
+#: app/components/viewer-rating-toggle.tsx
+msgid "R18G作品は設定で非表示になっています"
+msgstr "Работы R18G скрыты согласно вашим настройкам"
 
 #: app/routes/($lang).events.aipictors-4th-anniversary/route.tsx
 msgid "3周年のページ"
@@ -20201,6 +20221,10 @@ msgstr "Опубликовать первую работу"
 #: app/routes/($lang).my._index/components/works-settings.tsx
 msgid "閲覧が少ない順"
 msgstr "Меньше просмотров"
+
+#: app/components/viewer-rating-toggle.tsx
+msgid "閲覧制限の設定で、R18G作品を表示しないようにしています。"
+msgstr "В настройках фильтрации контента установлено скрытие работ R18G."
 
 #: app/routes/($lang).requests.manage/route.tsx
 msgid "まだ依頼していません"
@@ -27860,6 +27884,10 @@ msgstr "Очистить через"
 msgid "最初に当てた 1 人だけが持てる枠です。当たった枠はガチャから抜け、残りの枠で同じ割合を分けます。交換 pt・かけらでは交換できません。"
 msgstr "Эту рамку получает только первый выбивший. После получения она убирается из гачи, а ее вероятность распределяется между оставшимися рамками. Нельзя обменять за очки обмена или осколки."
 
+#: app/components/viewer-rating-toggle.tsx
+msgid "R18G作品を表示中（押すと隠します）"
+msgstr "Отображаются работы R18G (нажмите, чтобы скрыть)"
+
 #: app/routes/($lang).app._index/components/app-footer.tsx
 msgid "Aipictorsアプリは、AIイラスト・AIフォト・AI小説を投稿できるSNSアプリです。"
 msgstr "Приложение Aipictors — это соцсеть, где вы можете публиковать ИИ-иллюстрации, ИИ-фото и ИИ-рассказы."
@@ -29788,6 +29816,10 @@ msgstr "Стиль"
 #: app/routes/($lang).my._index/components/my-home-contents.tsx
 msgid "今月のモデル枠"
 msgstr "Лимит моделей в этом месяце"
+
+#: app/components/viewer-rating-toggle.tsx
+msgid "設定を変更する"
+msgstr "Изменить настройки"
 
 #: app/routes/($lang)._main.posts.$post._index/components/sticker-dialog-options.tsx
 msgid "スタンプを押すと、コメント欄に固定／解除できます（編集中は送信されません）"
@@ -44352,6 +44384,10 @@ msgstr "Рейтинг и награды"
 #: app/routes/($lang).settings.creator-rewards/components/creator-rewards-page.tsx
 msgid "口座の登録を続ける"
 msgstr "Продолжить регистрацию реквизитов"
+
+#: app/components/viewer-rating-toggle.tsx
+msgid "R-15作品は設定で非表示になっています"
+msgstr "Работы R-15 скрыты согласно вашим настройкам"
 
 #: app/routes/($lang)._main.stickers._index/components/sticker-image-controls.tsx
 msgid "指定色を透過"

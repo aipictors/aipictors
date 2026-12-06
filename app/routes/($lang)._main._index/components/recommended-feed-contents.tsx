@@ -19,6 +19,7 @@ import {
 import { AuthContext } from "~/contexts/auth-context"
 import { useGridLayout } from "~/hooks/use-grid-layout"
 import { useViewerHiddenUserIds } from "~/hooks/use-viewer-hidden-user-ids"
+import { filterWorksByRatings } from "~/utils/viewer-ratings"
 import { useViewerRatings } from "~/hooks/use-viewer-ratings"
 import { Link } from "~/lib/app/locale-router"
 import { HomeGuestJoinCard } from "~/routes/($lang)._main._index/components/home-guest-join-card"
@@ -143,11 +144,16 @@ export function RecommendedFeedContents(props: Props) {
   const isUsingInitial = isSensitive
     ? !isPersonal
     : !isPersonal || (personalWorks === undefined && !isShowingSnapshot)
+  // サーバーの一覧は G と R15。一覧の上のボタンで R-15 を隠しているときは外す
+  const initialWorks = useMemo(
+    () => filterWorksByRatings(props.initialWorks, viewerRatings.normalRatings),
+    [props.initialWorks, viewerRatings.normalRatings],
+  )
   const baseWorks = isShowingSnapshot
     ? (snapshotWorks ?? NO_WORKS)
     : isSensitive || !isUsingInitial
       ? (personalWorks ?? NO_WORKS)
-      : props.initialWorks
+      : initialWorks
 
   // 並びが入れ替わったら、続きの読み込みもやり直す
   // biome-ignore lint/correctness/useExhaustiveDependencies: 入れ替わったときだけ

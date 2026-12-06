@@ -46,8 +46,10 @@ export function HomePaginationWorksSection(props: Props) {
 
   // SSR の初期作品は未ログイン状態で取得し CDN にキャッシュされているため、
   // ミュート・ブロック・R15表示設定が反映されていない。ログイン中は使わない。
+  // 一覧の上のボタンで R-15 を隠しているときも使わない（サーバーの一覧は G と R15）
   const canUseInitialWorks =
     !appContext.isLoggedIn &&
+    viewerRatings.normalRatings.includes("R15") &&
     props.page === 0 &&
     props.workType === null &&
     props.isPromptPublic === null &&

@@ -1,7 +1,7 @@
 import { useLingui } from "@lingui/react/macro"
 import { getJstDate } from "~/utils/jst-date"
 import { getRenderNow } from "~/utils/render-now"
-import { useContext, useEffect, useState } from "react"
+import { useContext, useEffect, useMemo, useState } from "react"
 import { useSearchParams } from "@remix-run/react"
 import { Link, useNavigate } from "~/lib/app/locale-router"
 import { useQuery } from "@apollo/client/index"
@@ -13,6 +13,9 @@ import { Button } from "~/components/ui/button"
 import { Input } from "~/components/ui/input"
 import { Tabs, TabsList, TabsTrigger, TabsContent } from "~/components/ui/tabs"
 import { AuthContext } from "~/contexts/auth-context"
+import { ViewerRatingToggle } from "~/components/viewer-rating-toggle"
+import { useViewerRatings } from "~/hooks/use-viewer-ratings"
+import { filterWorksByRatings } from "~/utils/viewer-ratings"
 import {
   type ThemeListItemFragment,
   ThemeList,
@@ -103,24 +106,36 @@ export function ThemeContainer(props: Props) {
 
   const { t } = useLingui()
 
+  // 閲覧制限の設定と、一覧の上の R-15・R18G ボタンに合わせる
+  const viewerRatings = useViewerRatings()
+  const ratings = isSensitive
+    ? viewerRatings.sensitiveRatings
+    : viewerRatings.normalRatings
+
   const { data: resp } = useQuery(themeWorksQuery, {
     skip:
       authContext.isLoading ||
       authContext.isNotLoggedIn ||
+      !viewerRatings.isReady ||
       props.themeId === null,
     variables: {
       offset: props.page * PER_PAGE,
       limit: PER_PAGE,
       where: {
         subjectId: props.themeId ?? 0,
-        ratings: isSensitive ? ["R18", "R18G"] : ["G", "R15"],
+        ratings,
         orderBy: "DATE_CREATED",
         isNowCreatedAt: true,
       },
     },
   })
 
-  const works = resp?.works ?? props.works
+  // ログインしていない人（とログイン中の人の取得前）はサーバーで取った一覧から外す
+  const sourceWorks = resp?.works ?? props.works
+  const works = useMemo(
+    () => filterWorksByRatings(sourceWorks ?? [], ratings),
+    [sourceWorks, ratings],
+  )
 
   useEffect(() => {
     setDate(toInputDate(viewDate))
@@ -271,7 +286,10 @@ export function ThemeContainer(props: Props) {
               {t`カレンダー`}
             </TabsTrigger>
           </TabsList>
-          <div className="flex items-center gap-2">
+          <div className="flex flex-wrap items-center gap-2">
+            {tab === "list" && (
+              <ViewerRatingToggle mode={isSensitive ? "sensitive" : "normal"} />
+            )}
             <Input
               type="date"
               aria-label={t({ message: `日付を選ぶ`, context: "Pick a date" })}
