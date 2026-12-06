@@ -1,4 +1,5 @@
 import { Badge } from "~/components/ui/badge"
+import { TextWorkRatingChip } from "~/components/work/text-work-rating-chip"
 import { Link } from "~/lib/app/locale-router"
 
 type Props = {
@@ -7,6 +8,8 @@ type Props = {
   title: string
   text: string
   tags: string[]
+  /** R-15・R-18G なら表紙に目印を出す */
+  rating?: string | null
 }
 
 /**
@@ -19,6 +22,10 @@ export function NovelWorkPreviewItem(props: Props) {
       className="relative transition-all duration-300 ease-in-out hover:opacity-80"
     >
       <div className={"relative overflow-hidden rounded"}>
+        <TextWorkRatingChip
+          rating={props.rating}
+          className="top-1.5 left-1.5"
+        />
         <img
           src={props.imageUrl}
           alt="novel work preview"

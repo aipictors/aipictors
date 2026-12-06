@@ -67,6 +67,7 @@ export function UserNoteList(props: Props) {
             description={work.description ?? null}
             thumbnailUrl={work.smallThumbnailImageURL}
             likesCount={work.likesCount}
+            rating={work.rating}
           />
         ))}
       </div>
@@ -78,6 +79,7 @@ export const UserNotesItemFragment = graphql(
   `fragment UserNotesItem on WorkNode @_unmask {
     id
     smallThumbnailImageURL
+    rating
     isLiked
     title
     enTitle

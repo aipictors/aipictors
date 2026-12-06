@@ -1,4 +1,5 @@
 import { HeartIcon } from "lucide-react"
+import { TextWorkRatingChip } from "~/components/work/text-work-rating-chip"
 import { Link } from "~/lib/app/locale-router"
 
 type Props = {
@@ -8,6 +9,8 @@ type Props = {
   thumbnailUrl: string
   likesCount?: number | null
   createdAt?: number | null
+  /** R-15・R-18G なら表紙に目印を出す */
+  rating?: string | null
 }
 
 /**
@@ -21,6 +24,7 @@ export function TextWorkCard(props: Props) {
       className="group flex gap-4 rounded-2xl border bg-card p-3 transition-colors hover:bg-muted/50"
     >
       <div className="relative aspect-[3/4] w-20 shrink-0 overflow-hidden rounded-lg bg-muted md:w-24">
+        <TextWorkRatingChip rating={props.rating} />
         {props.thumbnailUrl && (
           <img
             src={props.thumbnailUrl}

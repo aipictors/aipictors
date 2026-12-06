@@ -51,6 +51,7 @@ export function HomeNovelsWorksSection(props: Props) {
                   sourceLocale: work.sourceLocale,
                 })}
                 tags={[]}
+                rating={work.rating}
               />
             </div>
             {work.user && (
@@ -93,6 +94,7 @@ export const HomeNovelsWorkListItemFragment = graphql(
     enDescription
     descriptionTranslations { locale text }
     smallThumbnailImageURL
+    rating
     isLiked
     user {
       id

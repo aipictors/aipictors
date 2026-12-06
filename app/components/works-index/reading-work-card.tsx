@@ -1,6 +1,7 @@
 import { graphql, type ResultOf } from "gql.tada"
 import { BookOpenIcon, Heart, MessageCircle } from "lucide-react"
 import { OptimizedImage } from "~/components/optimized-image"
+import { TextWorkRatingChip } from "~/components/work/text-work-rating-chip"
 import { useContentText } from "~/hooks/use-content-text"
 import { Link } from "~/lib/app/locale-router"
 import {
@@ -66,6 +67,7 @@ export function ReadingWorkCard(props: Props) {
         aria-hidden={true}
         className="relative block aspect-[3/4] w-20 shrink-0 self-start overflow-hidden rounded-lg bg-muted md:w-24"
       >
+        <TextWorkRatingChip rating={work.rating} />
         {imageUrl ? (
           <OptimizedImage
             src={toResizedImageUrl(imageUrl, 240) ?? imageUrl}

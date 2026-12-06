@@ -67,6 +67,7 @@ export function UserNovelList(props: Props) {
             description={work.description ?? null}
             thumbnailUrl={work.smallThumbnailImageURL}
             likesCount={work.likesCount}
+            rating={work.rating}
           />
         ))}
       </div>
@@ -78,6 +79,7 @@ export const UserNovelsItemFragment = graphql(
   `fragment UserNovelsItem on WorkNode @_unmask {
     id
     smallThumbnailImageURL
+    rating
     title
     enTitle
     titleTranslations { locale text }
