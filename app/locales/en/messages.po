@@ -2988,7 +2988,6 @@ msgstr "Pass ends"
 #: app/routes/($lang)._main.styles._index/components/styles-page.tsx
 #: app/routes/($lang)._main.tags.$tag._index/components/tag-page-view.tsx
 #: app/routes/($lang)._main.themes.proposals._index/route.tsx
-#: app/routes/($lang).albums._index/route.tsx
 #: app/routes/($lang).events._index/route.tsx
 #: app/routes/($lang).events.user-events._index/route.tsx
 #: app/routes/($lang).generation_.studio/components/studio-shared-browser.tsx
@@ -2999,7 +2998,6 @@ msgstr "Pass ends"
 #: app/routes/($lang).my.comments/components/my-comment-history.tsx
 #: app/routes/($lang).my.events/route.tsx
 #: app/routes/($lang).my.histories/route.tsx
-#: app/routes/($lang).r.albums._index/route.tsx
 #: app/routes/($lang).requests._index/route.tsx
 #: app/routes/($lang).settings.advertisements/_components/setting-advertisements-form.tsx
 #: app/routes/($lang).settings.points/components/coin-history-tab.tsx
@@ -16110,8 +16108,8 @@ msgid "横長 16:9"
 msgstr "Landscape 16:9"
 
 #: app/routes/($lang).albums._index/route.tsx
-msgid "年齢制限：すべて"
-msgstr "Rating: all"
+#~ msgid "年齢制限：すべて"
+#~ msgstr "Rating: all"
 
 #: app/hooks/use-pass-checkout.ts
 msgid "決済画面を開けませんでした。時間をおいてもう一度お試しください。"
@@ -21563,7 +21561,6 @@ msgstr "Bend joints (On): Drag limbs in the 3D view"
 msgid "今日のお題"
 msgstr "Today's theme"
 
-#: app/routes/($lang).albums._index/route.tsx
 #: app/routes/($lang).my._index/components/albums-settings.tsx
 #: app/routes/($lang).my._index/components/create-album-dialog.tsx
 #: app/routes/($lang).my._index/components/works-settings.tsx
@@ -26352,8 +26349,8 @@ msgid "作者・出典が登録されていません。登録者がこのモデ�
 msgstr "No author or source is registered. The uploader may not be the author of this model"
 
 #: app/routes/($lang).r.albums._index/route.tsx
-msgid "すべての年齢制限"
-msgstr "All age ratings"
+#~ msgid "すべての年齢制限"
+#~ msgstr "All age ratings"
 
 #: app/routes/($lang)._main.posts.$post._index/utils/work-meta-description.ts
 msgctxt "meta"
@@ -40322,8 +40319,8 @@ msgid "名前の横の表示はサーバーの中で付きます。参加する�
 msgstr "Badges appear inside the server and are applied automatically when you join."
 
 #. placeholder {0}: albums.length
-#. placeholder {0}: data.albumsCount
 #. placeholder {0}: data.counts.awarded
+#. placeholder {0}: group.worksCount.toLocaleString()
 #: app/components/requests/user-open-request-awards-section.tsx
 #: app/routes/($lang)._main.plus._index/components/plus-comparison-table.tsx
 #: app/routes/($lang)._main.tags._index/components/tags-index-view.tsx

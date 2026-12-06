@@ -117,10 +117,13 @@ export default function SensitiveAlbumsIndex() {
     needsViewerList && viewerAlbumsResp?.albums
       ? viewerAlbumsResp.albums
       : data.albums
-  const albumsCount =
-    needsViewerList && viewerCountResp
-      ? viewerCountResp.albumsCount
-      : data.albumsCount
+  // 件数の文言は全年齢のシリーズ一覧などと同じ「{0}件」を使う
+  const list = {
+    albumsCount:
+      needsViewerList && viewerCountResp
+        ? viewerCountResp.albumsCount
+        : data.albumsCount,
+  }
 
   const updateSearchParams = (updates: Record<string, string | null>) => {
     const nextSearchParams = new URLSearchParams(searchParams)
@@ -141,7 +144,7 @@ export default function SensitiveAlbumsIndex() {
       <h1 className="font-bold text-2xl md:text-3xl">{t`R18 のシリーズ`}</h1>
       <div className="flex items-center justify-between gap-4">
         <p className="text-muted-foreground text-sm">
-          <Trans>{albumsCount}件</Trans>
+          <Trans>{list.albumsCount}件</Trans>
         </p>
         {/* 作品の一覧と同じ、R18G をその場で出す・隠すボタン（以前の年齢制限の選択の代わり） */}
         <ViewerRatingToggle mode="sensitive" />
@@ -151,7 +154,7 @@ export default function SensitiveAlbumsIndex() {
       </div>
       <ResponsivePagination
         perPage={PER_PAGE}
-        maxCount={albumsCount}
+        maxCount={list.albumsCount}
         currentPage={data.page}
         onPageChange={(page) => {
           updateSearchParams({ page: String(page) })

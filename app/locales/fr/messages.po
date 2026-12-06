@@ -2981,7 +2981,6 @@ msgstr "Expiration du pass"
 #: app/routes/($lang)._main.styles._index/components/styles-page.tsx
 #: app/routes/($lang)._main.tags.$tag._index/components/tag-page-view.tsx
 #: app/routes/($lang)._main.themes.proposals._index/route.tsx
-#: app/routes/($lang).albums._index/route.tsx
 #: app/routes/($lang).events._index/route.tsx
 #: app/routes/($lang).events.user-events._index/route.tsx
 #: app/routes/($lang).generation_.studio/components/studio-shared-browser.tsx
@@ -2992,7 +2991,6 @@ msgstr "Expiration du pass"
 #: app/routes/($lang).my.comments/components/my-comment-history.tsx
 #: app/routes/($lang).my.events/route.tsx
 #: app/routes/($lang).my.histories/route.tsx
-#: app/routes/($lang).r.albums._index/route.tsx
 #: app/routes/($lang).requests._index/route.tsx
 #: app/routes/($lang).settings.advertisements/_components/setting-advertisements-form.tsx
 #: app/routes/($lang).settings.points/components/coin-history-tab.tsx
@@ -16105,8 +16103,8 @@ msgid "横長 16:9"
 msgstr "Paysage 16:9"
 
 #: app/routes/($lang).albums._index/route.tsx
-msgid "年齢制限：すべて"
-msgstr "Classification : tout public"
+#~ msgid "年齢制限：すべて"
+#~ msgstr "Classification : tout public"
 
 #: app/hooks/use-pass-checkout.ts
 msgid "決済画面を開けませんでした。時間をおいてもう一度お試しください。"
@@ -21557,7 +21555,6 @@ msgstr "Plier les articulations (Activé) : faites glisser les membres dans la v
 msgid "今日のお題"
 msgstr "Thème du jour"
 
-#: app/routes/($lang).albums._index/route.tsx
 #: app/routes/($lang).my._index/components/albums-settings.tsx
 #: app/routes/($lang).my._index/components/create-album-dialog.tsx
 #: app/routes/($lang).my._index/components/works-settings.tsx
@@ -26346,8 +26343,8 @@ msgid "作者・出典が登録されていません。登録者がこのモデ�
 msgstr "Aucun auteur ou source n'est enregistré. L'utilisateur qui l'a mis en ligne n'est peut-être pas l'auteur de ce modèle"
 
 #: app/routes/($lang).r.albums._index/route.tsx
-msgid "すべての年齢制限"
-msgstr "Toutes tranches d'âge"
+#~ msgid "すべての年齢制限"
+#~ msgstr "Toutes tranches d'âge"
 
 #: app/routes/($lang)._main.posts.$post._index/utils/work-meta-description.ts
 msgctxt "meta"
@@ -40316,8 +40313,8 @@ msgid "名前の横の表示はサーバーの中で付きます。参加する�
 msgstr "Les badges s'affichent à côté de votre nom sur le serveur. Ils sont automatiquement appliqués lorsque vous le rejoignez."
 
 #. placeholder {0}: albums.length
-#. placeholder {0}: data.albumsCount
 #. placeholder {0}: data.counts.awarded
+#. placeholder {0}: group.worksCount.toLocaleString()
 #: app/components/requests/user-open-request-awards-section.tsx
 #: app/routes/($lang)._main.plus._index/components/plus-comparison-table.tsx
 #: app/routes/($lang)._main.tags._index/components/tags-index-view.tsx
