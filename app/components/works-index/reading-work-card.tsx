@@ -33,7 +33,7 @@ export const ReadingWorkFragment = graphql(
 
 export type ReadingWork = Omit<
   ResultOf<typeof ReadingWorkFragment>,
-  "description" | "createdAt" | "rating"
+  "description" | "createdAt"
 > & {
   /** 説明の抜粋 */
   excerpt: string

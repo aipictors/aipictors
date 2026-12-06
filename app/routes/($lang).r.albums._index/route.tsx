@@ -4,6 +4,7 @@ import type {
   LoaderFunctionArgs,
   MetaFunction,
 } from "@remix-run/cloudflare"
+import { useQuery } from "@apollo/client/index"
 import { useLoaderData, useSearchParams } from "@remix-run/react"
 import { useNavigate } from "~/lib/app/locale-router"
 import { graphql } from "gql.tada"
@@ -12,18 +13,14 @@ import {
   PublicAlbumListItemFragment,
 } from "~/components/album/public-album-list"
 import { ResponsivePagination } from "~/components/responsive-pagination"
-import {
-  Select,
-  SelectContent,
-  SelectItem,
-  SelectTrigger,
-  SelectValue,
-} from "~/components/ui/select"
+import { ViewerRatingToggle } from "~/components/viewer-rating-toggle"
 import { config, META } from "~/config"
-import type { IntrospectionEnum } from "~/lib/introspection-enum"
+import { useViewerRatings } from "~/hooks/use-viewer-ratings"
 import { loaderClient } from "~/lib/loader-client"
+import { SERVER_SENSITIVE_ALBUMS_RATINGS } from "~/routes/($lang).albums._index/albums-rating"
+import { cn } from "~/lib/utils"
 import { createSensitiveMeta } from "~/utils/create-sensitive-meta"
-import { toRatingText } from "~/utils/work/to-rating-text"
+import { isSameRatings } from "~/utils/viewer-ratings"
 
 const PER_PAGE = 24
 
@@ -37,23 +34,13 @@ const toPage = (value: string | null) => {
   return page
 }
 
-const toRating = (
-  value: string | null,
-): IntrospectionEnum<"AlbumRating"> | null => {
-  if (value === "R18" || value === "R18G") {
-    return value
-  }
-
-  return null
-}
-
 export async function loader(props: LoaderFunctionArgs) {
   const url = new URL(props.request.url)
   const page = toPage(url.searchParams.get("page"))
-  const rating = toRating(url.searchParams.get("rating"))
 
+  // だれにでも同じ HTML を返すので R18 だけ。R18G は画面で、見る人の設定と「R18G」ボタンに合わせて取り直す
   const where = {
-    ...(rating ? { ratings: [rating] } : { isSensitive: true }),
+    ratings: SERVER_SENSITIVE_ALBUMS_RATINGS,
     needsThumbnailImage: true,
     needInspected: false,
   }
@@ -77,7 +64,6 @@ export async function loader(props: LoaderFunctionArgs) {
     albums: albumsResp.data.albums ?? [],
     albumsCount: countResp.data.albumsCount,
     page,
-    rating,
   }
 }
 
@@ -86,15 +72,8 @@ export const headers: HeadersFunction = () => ({
 })
 
 export const meta: MetaFunction = (props) => {
-  // R18G の絞り込みは検索エンジンに載せない
-  const isR18g =
-    new URL(`https://a.test${props.location.search}`).searchParams.get(
-      "rating",
-    ) === "R18G"
   return createSensitiveMeta(
-    isR18g
-      ? { ...META.SENSITIVE_ALBUMS, isIndex: false }
-      : META.SENSITIVE_ALBUMS,
+    META.SENSITIVE_ALBUMS,
     undefined,
     props.params.lang,
   )
@@ -105,6 +84,43 @@ export default function SensitiveAlbumsIndex() {
   const navigate = useNavigate()
   const { t } = useLingui()
   const [searchParams] = useSearchParams()
+
+  // 見る人の設定で R18G を出す・「R18G」ボタンで隠すときは、その区分で取り直す
+  const viewerRatings = useViewerRatings()
+  const listRatings = viewerRatings.sensitiveRatings
+  const needsViewerList =
+    viewerRatings.isReady &&
+    !isSameRatings(listRatings, SERVER_SENSITIVE_ALBUMS_RATINGS)
+  const viewerWhere = {
+    ratings: listRatings,
+    needsThumbnailImage: true,
+    needInspected: false,
+  }
+  const { data: viewerAlbumsResp, loading: isAlbumsLoading } = useQuery(
+    albumsQuery,
+    {
+      skip: !needsViewerList,
+      errorPolicy: "all",
+      variables: {
+        offset: data.page * PER_PAGE,
+        limit: PER_PAGE,
+        where: viewerWhere,
+      },
+    },
+  )
+  const { data: viewerCountResp } = useQuery(albumsCountQuery, {
+    skip: !needsViewerList,
+    errorPolicy: "all",
+    variables: { where: viewerWhere },
+  })
+  const albums =
+    needsViewerList && viewerAlbumsResp?.albums
+      ? viewerAlbumsResp.albums
+      : data.albums
+  const albumsCount =
+    needsViewerList && viewerCountResp
+      ? viewerCountResp.albumsCount
+      : data.albumsCount
 
   const updateSearchParams = (updates: Record<string, string | null>) => {
     const nextSearchParams = new URLSearchParams(searchParams)
@@ -125,33 +141,17 @@ export default function SensitiveAlbumsIndex() {
       <h1 className="font-bold text-2xl md:text-3xl">{t`R18 のシリーズ`}</h1>
       <div className="flex items-center justify-between gap-4">
         <p className="text-muted-foreground text-sm">
-          <Trans>{data.albumsCount}件</Trans>
+          <Trans>{albumsCount}件</Trans>
         </p>
-        <div className="w-48">
-          <Select
-            value={data.rating ?? "ALL"}
-            onValueChange={(value) => {
-              updateSearchParams({
-                rating: value === "ALL" ? null : value,
-                page: null,
-              })
-            }}
-          >
-            <SelectTrigger>
-              <SelectValue placeholder={t`すべての年齢制限`} />
-            </SelectTrigger>
-            <SelectContent>
-              <SelectItem value="ALL">{t`すべて`}</SelectItem>
-              <SelectItem value="R18">{toRatingText("R18")}</SelectItem>
-              <SelectItem value="R18G">{toRatingText("R18G")}</SelectItem>
-            </SelectContent>
-          </Select>
-        </div>
+        {/* 作品の一覧と同じ、R18G をその場で出す・隠すボタン（以前の年齢制限の選択の代わり） */}
+        <ViewerRatingToggle mode="sensitive" />
       </div>
-      <PublicAlbumList albums={data.albums} />
+      <div className={cn(isAlbumsLoading && "opacity-60 transition-opacity")}>
+        <PublicAlbumList albums={albums} />
+      </div>
       <ResponsivePagination
         perPage={PER_PAGE}
-        maxCount={data.albumsCount}
+        maxCount={albumsCount}
         currentPage={data.page}
         onPageChange={(page) => {
           updateSearchParams({ page: String(page) })

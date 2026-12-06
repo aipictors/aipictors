@@ -26,12 +26,14 @@ import {
   SelectTrigger,
   SelectValue,
 } from "~/components/ui/select"
+import { ViewerRatingToggle } from "~/components/viewer-rating-toggle"
 import { config } from "~/config"
 import { AuthContext } from "~/contexts/auth-context"
+import { useViewerRatings } from "~/hooks/use-viewer-ratings"
 import { loaderClient } from "~/lib/loader-client"
-import { toAlbumsRating } from "~/routes/($lang).albums._index/albums-rating"
+import { SERVER_ALBUMS_RATINGS } from "~/routes/($lang).albums._index/albums-rating"
 import { createMeta } from "~/utils/create-meta"
-import { toRatingText } from "~/utils/work/to-rating-text"
+import { isSameRatings } from "~/utils/viewer-ratings"
 
 const PER_PAGE = 24
 
@@ -67,7 +69,6 @@ const toSearch = (value: string | null) => {
 export async function loader(props: LoaderFunctionArgs) {
   const url = new URL(props.request.url)
   const page = toPage(url.searchParams.get("page"))
-  const rating = toAlbumsRating(url.searchParams.get("rating"))
   const orderBy = toOrderBy(url.searchParams.get("orderBy"))
   const followingOnly = toBooleanSearchFlag(url.searchParams.get("following"))
   const favoritesOnly = toBooleanSearchFlag(url.searchParams.get("favorites"))
@@ -76,7 +77,7 @@ export async function loader(props: LoaderFunctionArgs) {
   const needsViewerFilters = followingOnly || favoritesOnly
 
   const where = {
-    ...(rating && { ratings: [rating] }),
+    ratings: SERVER_ALBUMS_RATINGS,
     ...(search && { search }),
     orderBy,
     sort: "DESC",
@@ -89,7 +90,6 @@ export async function loader(props: LoaderFunctionArgs) {
       albums: [],
       albumsCount: 0,
       page,
-      rating,
       search,
       orderBy,
       followingOnly,
@@ -116,7 +116,6 @@ export async function loader(props: LoaderFunctionArgs) {
     albums: albumsResp.data.albums ?? [],
     albumsCount: countResp.data.albumsCount,
     page,
-    rating,
     search,
     orderBy,
     followingOnly,
@@ -158,13 +157,20 @@ export default function AlbumsIndex() {
 
   const needsViewerFilters = data.followingOnly || data.favoritesOnly
 
+  // サーバーの一覧は全年齢＋R-15。一覧の上の「R-15」ボタンや閲覧の設定で区分が変わるときは画面で取り直す
+  const viewerRatings = useViewerRatings()
+  const listRatings = viewerRatings.normalRatings
+  const needsRatingList =
+    viewerRatings.isReady && !isSameRatings(listRatings, SERVER_ALBUMS_RATINGS)
+  const needsClientList = authContext.isLoggedIn || needsRatingList
+
   useEffect(() => {
     setSearchText(data.search ?? "")
   }, [data.search])
 
   const clientWhere = useMemo(
     () => ({
-      ...(data.rating && { ratings: [data.rating] }),
+      ratings: listRatings,
       ...(data.search && { search: data.search }),
       orderBy: data.orderBy,
       sort: "DESC",
@@ -177,17 +183,17 @@ export default function AlbumsIndex() {
       data.favoritesOnly,
       data.followingOnly,
       data.orderBy,
-      data.rating,
+      listRatings,
       data.search,
     ],
   )
 
   useEffect(() => {
-    if (authContext.isLoading) {
+    if (authContext.isLoading || !viewerRatings.isReady) {
       return
     }
 
-    if (!authContext.isLoggedIn) {
+    if (!needsClientList) {
       setViewerAlbums(data.albums)
       setViewerAlbumsCount(data.albumsCount)
       setIsViewerQueryLoading(false)
@@ -213,15 +219,16 @@ export default function AlbumsIndex() {
           fetchPolicy: "network-only",
         })
 
-        const countResp = needsViewerFilters
-          ? await apolloClient.query({
-              query: albumsCountQuery,
-              variables: {
-                where: clientWhere as never,
-              },
-              fetchPolicy: "network-only",
-            })
-          : null
+        const countResp =
+          needsViewerFilters || needsRatingList
+            ? await apolloClient.query({
+                query: albumsCountQuery,
+                variables: {
+                  where: clientWhere as never,
+                },
+                fetchPolicy: "network-only",
+              })
+            : null
 
         if (isCancelled) {
           return
@@ -255,25 +262,27 @@ export default function AlbumsIndex() {
   }, [
     apolloClient,
     authContext.isLoading,
-    authContext.isLoggedIn,
     clientWhere,
     data.albums,
     data.albumsCount,
     data.page,
+    needsClientList,
+    needsRatingList,
     needsViewerFilters,
+    viewerRatings.isReady,
   ])
 
   const albums =
     needsViewerFilters && !authContext.isLoggedIn && authContext.isNotLoading
       ? []
-      : authContext.isLoggedIn
+      : needsClientList
         ? viewerAlbums
         : data.albums
 
   const albumsCount =
     needsViewerFilters && !authContext.isLoggedIn && authContext.isNotLoading
       ? 0
-      : authContext.isLoggedIn
+      : needsClientList
         ? viewerAlbumsCount
         : data.albumsCount
 
@@ -354,19 +363,8 @@ export default function AlbumsIndex() {
     )
   }
 
-  const ratingOptions = [
-    { value: "ALL", label: tl`すべて` },
-    { value: "G", label: toRatingText("G") },
-    { value: "R15", label: toRatingText("R15") },
-    { value: "R18", label: toRatingText("R18") },
-    { value: "R18G", label: toRatingText("R18G") },
-  ]
-
   const hasFilters =
-    data.search !== null ||
-    data.rating !== "G" ||
-    data.followingOnly ||
-    data.favoritesOnly
+    data.search !== null || data.followingOnly || data.favoritesOnly
 
   return (
     <div className="mx-auto w-full max-w-7xl space-y-5">
@@ -434,7 +432,7 @@ export default function AlbumsIndex() {
             icon: <Bookmark className="size-4" />,
             paramKey: "favorites",
           })}
-          <div className="ml-auto flex flex-wrap gap-2">
+          <div className="ml-auto flex flex-wrap items-center gap-2">
             <Select
               value={data.orderBy}
               onValueChange={(value) => {
@@ -461,32 +459,8 @@ export default function AlbumsIndex() {
                 </SelectItem>
               </SelectContent>
             </Select>
-            <Select
-              value={data.rating ?? "ALL"}
-              onValueChange={(value) => {
-                updateSearchParams({
-                  // 既定の全年齢は URL に出さない
-                  rating: value === "G" ? null : value,
-                  page: null,
-                })
-              }}
-            >
-              <SelectTrigger
-                className="h-9 w-44 rounded-full bg-background"
-                aria-label={tl`年齢制限`}
-              >
-                <SelectValue />
-              </SelectTrigger>
-              <SelectContent>
-                {ratingOptions.map((option) => (
-                  <SelectItem key={option.value} value={option.value}>
-                    {option.value === "ALL"
-                      ? tl`年齢制限：すべて`
-                      : option.label}
-                  </SelectItem>
-                ))}
-              </SelectContent>
-            </Select>
+            {/* 作品の一覧と同じ、R-15 をその場で出す・隠すボタン（以前の年齢制限の選択の代わり） */}
+            <ViewerRatingToggle mode="normal" />
           </div>
         </div>
       </header>

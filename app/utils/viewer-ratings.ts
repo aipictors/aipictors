@@ -73,3 +73,15 @@ export function filterWorksByRatings<T extends { rating?: string | null }>(
     (work) => !work.rating || (ratings as string[]).includes(work.rating),
   )
 }
+
+/**
+ * 年齢制限の組み合わせが同じか（順番は問わない）
+ * @param a
+ * @param b
+ */
+export function isSameRatings(
+  a: readonly string[],
+  b: readonly string[],
+): boolean {
+  return a.length === b.length && a.every((rating) => b.includes(rating))
+}

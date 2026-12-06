@@ -1,6 +1,7 @@
 import type { MessageDescriptor } from "@lingui/core"
 import { msg } from "@lingui/core/macro"
 import { useLingui } from "@lingui/react/macro"
+import { useQuery } from "@apollo/client/index"
 import { Form, useLocation } from "@remix-run/react"
 import { Link } from "~/lib/app/locale-router"
 import { ArrowRightIcon, SearchIcon } from "lucide-react"
@@ -16,15 +17,26 @@ import {
   type ReadingSort,
 } from "~/components/works-index/reading-works-config"
 import type { ReadingWorksData } from "~/components/works-index/reading-works-loader.server"
+import {
+  ReadingWorksQuery,
+  toReadingWorks,
+  toReadingWorksVariables,
+  toServerReadingRatings,
+} from "~/components/works-index/reading-works-query"
 import { WorksIndexPagination } from "~/components/works-index/works-index-pagination"
 import {
+  toLastPage,
   toWorksIndexSearch,
   WORKS_INDEX_PER_PAGE,
 } from "~/components/works-index/works-index-params"
 import { WorksIndexSortTabs } from "~/components/works-index/works-index-sort-tabs"
+import { ViewerRatingToggle } from "~/components/viewer-rating-toggle"
 import { config as siteConfig } from "~/config"
 import { useContentText } from "~/hooks/use-content-text"
+import { useViewerRatings } from "~/hooks/use-viewer-ratings"
 import { DEFAULT_LOCALE, getLocaleConfig } from "~/lib/i18n/locales"
+import { cn } from "~/lib/utils"
+import { isSameRatings } from "~/utils/viewer-ratings"
 import { getPathLocale, toLocalePathPrefix } from "~/utils/locale-path"
 
 type Props = {
@@ -47,6 +59,46 @@ export function ReadingWorksPage(props: Props) {
   const { data } = props
   const reading = READING_CONFIGS[data.kind]
 
+  // サーバーの一覧は全年齢＋R-15（R18 は R18 だけ）。一覧の上の「R-15」「R18G」ボタンや
+  // 閲覧の設定で区分が変わるときだけ、画面でその区分の一覧を取り直す
+  const viewerRatings = useViewerRatings()
+  const serverRatings = toServerReadingRatings(data.isSensitive)
+  const listRatings = data.isSensitive
+    ? viewerRatings.sensitiveRatings
+    : viewerRatings.normalRatings
+  const needsViewerList =
+    viewerRatings.isReady && !isSameRatings(listRatings, serverRatings)
+  const { data: viewerResp, loading: isViewerListLoading } = useQuery(
+    ReadingWorksQuery,
+    {
+      skip: !needsViewerList,
+      errorPolicy: "all",
+      variables: toReadingWorksVariables({
+        kind: data.kind,
+        page: data.page,
+        sort: data.sort,
+        q: data.q,
+        ratings: listRatings,
+      }),
+    },
+  )
+  const viewerWorks =
+    needsViewerList && viewerResp
+      ? toReadingWorks(viewerResp.works, listRatings)
+      : null
+  // 取り直している間は、サーバーの一覧から出さない区分だけ外して出す
+  const works =
+    viewerWorks ??
+    (needsViewerList
+      ? data.works.filter((work) =>
+          (listRatings as string[]).includes(work.rating ?? ""),
+        )
+      : data.works)
+  const count =
+    needsViewerList && viewerResp ? viewerResp.worksCount : data.count
+  const lastPage =
+    needsViewerList && viewerResp ? toLastPage(count) : data.lastPage
+
   const locale = getPathLocale(location.pathname)
   const localePrefix = toLocalePathPrefix(locale)
   /** 一覧・作品・作者のページ。R18 の一覧では /r のページへつなぐ（全年齢へ移らない） */
@@ -62,9 +114,7 @@ export function ReadingWorksPage(props: Props) {
   const query = data.q
   const name = text(reading.name)
   const countText =
-    i18n.locale === DEFAULT_LOCALE
-      ? data.count.toLocaleString()
-      : String(data.count)
+    i18n.locale === DEFAULT_LOCALE ? count.toLocaleString() : String(count)
 
   const sortParam = data.sort === reading.defaultSort ? null : data.sort
   const toHref = (page: number) =>
@@ -176,18 +226,24 @@ export function ReadingWorksPage(props: Props) {
             <SearchIcon className="size-4" />
           </Button>
         </Form>
-        <WorksIndexSortTabs
-          label={tl`並び順`}
-          current={data.sort}
-          items={sorts.map((value) => ({
-            value,
-            label: SORT_LABELS[value],
-            href: `${toPath(reading.path)}${toWorksIndexSearch({
-              q: data.q,
-              sort: value === reading.defaultSort ? null : value,
-            })}`,
-          }))}
-        />
+        <div className="flex items-center justify-end gap-2">
+          {/* 作品の一覧と同じ、R-15（R18 の一覧では R18G）をその場で出す・隠すボタン */}
+          <ViewerRatingToggle
+            mode={data.isSensitive ? "sensitive" : "normal"}
+          />
+          <WorksIndexSortTabs
+            label={tl`並び順`}
+            current={data.sort}
+            items={sorts.map((value) => ({
+              value,
+              label: SORT_LABELS[value],
+              href: `${toPath(reading.path)}${toWorksIndexSearch({
+                q: data.q,
+                sort: value === reading.defaultSort ? null : value,
+              })}`,
+            }))}
+          />
+        </div>
       </div>
 
       <h2 className="flex flex-wrap items-baseline gap-x-2 font-bold text-base md:text-lg">
@@ -205,13 +261,18 @@ export function ReadingWorksPage(props: Props) {
         )}
       </h2>
 
-      {data.works.length === 0 ? (
+      {works.length === 0 && !isViewerListLoading ? (
         <div className="flex justify-center rounded-xl border border-dashed px-4 py-10">
           <PictorChanHint lines={READING_EMPTY_HINTS} />
         </div>
       ) : (
-        <ul className="grid grid-cols-1 gap-2.5 lg:grid-cols-2 lg:gap-3">
-          {data.works.map((work, index) => (
+        <ul
+          className={cn(
+            "grid grid-cols-1 gap-2.5 lg:grid-cols-2 lg:gap-3",
+            isViewerListLoading && "opacity-60 transition-opacity",
+          )}
+        >
+          {works.map((work, index) => (
             <li key={work.id} className="min-w-0">
               <ReadingWorkCard
                 work={work}
@@ -226,7 +287,7 @@ export function ReadingWorksPage(props: Props) {
 
       <WorksIndexPagination
         page={data.page}
-        lastPage={data.lastPage}
+        lastPage={lastPage}
         toHref={toHref}
       />
 
