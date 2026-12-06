@@ -89,7 +89,6 @@ import {
   SensitiveWorksQuery,
 } from "~/routes/($lang).r._index/components/home-pagination-sensitive-works-section"
 import { SensitiveContinueBanner } from "~/routes/($lang).r._index/components/sensitive-continue-banner"
-import { ViewerRatingToggle } from "~/components/viewer-rating-toggle"
 import { SensitiveDisplaySettings } from "~/routes/($lang).r._index/components/sensitive-display-settings"
 import { SensitiveHomeAbout } from "~/routes/($lang).r._index/components/sensitive-home-about"
 import { SensitiveWorksFilterBar } from "~/routes/($lang).r._index/components/sensitive-works-filter-bar"
@@ -649,14 +648,8 @@ export default function SensitiveHomeIndexPage() {
                   variant="pill"
                 />
               </div>
-              <div className="flex shrink-0 items-center gap-1.5">
-                {/* 一覧の R18G をその場で出す・隠す（閲覧制限の設定で出せるときだけ押せる）。
-                    一覧のあるタブでは一覧の上の表示の切り替えと同じ行に置くので、ここはホームだけ */}
-                {!isRankingOpen && currentTab === "home" && (
-                  <ViewerRatingToggle mode="sensitive" />
-                )}
-                <SensitiveDisplaySettings isCompact />
-              </div>
+              {/* R18G の出し隠しは一覧のあるタブの一覧の上（表示の切り替えの行）だけ。ホームのタブの横には置かない（オーナー 12/7「邪魔」） */}
+              <SensitiveDisplaySettings isCompact />
             </div>
           </div>
 

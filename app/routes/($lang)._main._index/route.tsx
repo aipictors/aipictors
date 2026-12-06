@@ -30,7 +30,6 @@ import {
   type HomeTab,
 } from "~/routes/($lang)._main._index/utils/home-tabs"
 import { createMeta } from "~/utils/create-meta"
-import { ViewerRatingToggle } from "~/components/viewer-rating-toggle"
 
 export const meta: MetaFunction = (props) => {
   return createMeta(META.HOME, undefined, props.params.lang)
@@ -183,11 +182,6 @@ export function HomeIndexPage(props: HomeIndexPageProps = {}) {
                 variant="pill"
               />
             </div>
-            {/* 一覧の R-15 をその場で出す・隠す（閲覧制限の設定で出せるときだけ押せる）。
-                一覧のあるタブでは一覧の上の表示の切り替えと同じ行に置くので、ここはホームだけ */}
-            {!isRankingOpen && currentTab === "home" && (
-              <ViewerRatingToggle mode="normal" />
-            )}
           </div>
         </div>
         {/* ---------------------- タブ: ランキング（ページを移らずに出す） ---------------------- */}
