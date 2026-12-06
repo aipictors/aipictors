@@ -4957,6 +4957,8 @@ type PostedGenerationLink {
 }
 
 type PostedGenerationWork {
+  """作品の投稿日時（unix 秒）"""
+  createdAt: Int
   prompt: String
   seed: String
   workId: ID

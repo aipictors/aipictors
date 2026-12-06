@@ -70,4 +70,57 @@ describe("生成履歴の投稿済み", () => {
     })
     expect(map.size).toBe(0)
   })
+
+  test("生成中（順番待ちを含む）は Seed とプロンプトが同じでも投稿済みにしない（設定を再利用したとき）", () => {
+    const map = toPostedWorkMap(
+      [
+        { ...task("a", 123, "cat"), status: "PENDING", completedAt: null },
+        { ...task("b", 123, "cat"), status: "IN_PROGRESS", completedAt: null },
+        { ...task("c", 123, "cat"), status: "DONE", completedAt: 100 },
+      ],
+      {
+        links: [],
+        works: [{ workId: "9", seed: "123", prompt: "cat", createdAt: 200 }],
+      },
+    )
+    expect(map.has("a")).toBe(false)
+    expect(map.has("b")).toBe(false)
+    expect(map.get("c")).toBe("9")
+  })
+
+  test("作品の投稿より後にできた生成は投稿済みにしない", () => {
+    const map = toPostedWorkMap(
+      [{ ...task("a", 123, "cat"), status: "DONE", completedAt: 300 }],
+      {
+        links: [],
+        works: [{ workId: "9", seed: "123", prompt: "cat", createdAt: 200 }],
+      },
+    )
+    expect(map.has("a")).toBe(false)
+  })
+
+  test("同じ Seed・プロンプトの作品が複数あれば、生成より後に投稿したものを使う", () => {
+    const map = toPostedWorkMap(
+      [{ ...task("a", 123, "cat"), status: "DONE", completedAt: 300 }],
+      {
+        links: [],
+        works: [
+          { workId: "10", seed: "123", prompt: "cat", createdAt: 400 },
+          { workId: "9", seed: "123", prompt: "cat", createdAt: 200 },
+        ],
+      },
+    )
+    expect(map.get("a")).toBe("10")
+  })
+
+  test("投稿日時が分からない作品は今まで通り Seed とプロンプトで決める", () => {
+    const map = toPostedWorkMap(
+      [{ ...task("a", 123, "cat"), status: "DONE", completedAt: 300 }],
+      {
+        links: [],
+        works: [{ workId: "9", seed: "123", prompt: "cat", createdAt: null }],
+      },
+    )
+    expect(map.get("a")).toBe("9")
+  })
 })

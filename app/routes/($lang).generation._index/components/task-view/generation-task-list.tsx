@@ -271,6 +271,8 @@ export function GenerationTaskList(props: Props) {
     nanoid?: string | null
     seed?: number | null
     prompt?: string | null
+    status?: string | null
+    completedAt?: number | null
   }[]
   const postedNanoids = postedTargets.flatMap((task) =>
     task.nanoid ? [task.nanoid] : [],
@@ -500,6 +502,7 @@ const PostedGenerationsQuery = graphql(
         workId
         seed
         prompt
+        createdAt
       }
     }
   }`,
