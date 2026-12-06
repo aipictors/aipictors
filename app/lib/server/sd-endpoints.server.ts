@@ -18,16 +18,19 @@ export function getSdEndpoints(context: unknown): string[] {
   ).slice(0, 8)
 }
 
-// cron-gpu-night が KV に書く。夜だけ動く GPU と、無料用・有料用の GPU を安いものに置き換えたときの行き先
+// cron-gpu-night が KV に書く。夜だけ動く GPU・とても混んでいるときの 4 台目と、無料用・有料用の GPU を安いものに置き換えたときの行き先
 const NIGHT_ENDPOINT_KEY = "gpu:night-endpoint"
 const FREE_ENDPOINT_KEY = "gpu:free-endpoint"
 const PAID_ENDPOINT_KEY = "gpu:paid-endpoint"
+const FOURTH_ENDPOINT_KEY = "gpu:fourth-endpoint"
 const EXTRA_ENDPOINT_CACHE_MS = 60_000
 
 type ExtraEndpoints = {
   night: string | null
   free: string | null
   paid?: string | null
+  /** とても混んでいるときだけ動く 4 台目（生成ワーカーの instance 2） */
+  fourth?: string | null
 }
 
 let extraEndpointCache: (ExtraEndpoints & { at: number }) | null = null
@@ -53,8 +56,10 @@ export function mergeSdEndpoints(
   }
   replaceAt(0, extra.free)
   replaceAt(1, extra.paid)
-  if (extra.night !== null && !merged.includes(extra.night)) {
-    merged.push(extra.night)
+  for (const url of [extra.night, extra.fourth]) {
+    if (url != null && !merged.includes(url)) {
+      merged.push(url)
+    }
   }
   return merged
 }
@@ -75,15 +80,20 @@ export async function getActiveSdEndpoints(
     ) {
       const kv = (context as { cloudflare?: { env?: { PAGE_CACHE?: KvLike } } })
         ?.cloudflare?.env?.PAGE_CACHE
-      const [night, free, paid] = await Promise.all(
-        [NIGHT_ENDPOINT_KEY, FREE_ENDPOINT_KEY, PAID_ENDPOINT_KEY].map(
+      const [night, free, paid, fourth] = await Promise.all(
+        [
+          NIGHT_ENDPOINT_KEY,
+          FREE_ENDPOINT_KEY,
+          PAID_ENDPOINT_KEY,
+          FOURTH_ENDPOINT_KEY,
+        ].map(
           async (key) => {
             const url = (await kv?.get(key)) ?? null
             return url === null ? null : url.trim().replace(/\/+$/, "") || null
           },
         ),
       )
-      extraEndpointCache = { night, free, paid, at: Date.now() }
+      extraEndpointCache = { night, free, paid, fourth, at: Date.now() }
     }
   } catch {
     return endpoints
