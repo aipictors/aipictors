@@ -1889,8 +1889,8 @@ msgid "List of contributors to Aipictors"
 msgstr "Danh sách người đóng góp cho Aipictors"
 
 #: app/routes/($lang).settings.color/route.tsx
-msgid "タブ1"
-msgstr "Thẻ 1"
+#~ msgid "タブ1"
+#~ msgstr "Thẻ 1"
 
 #. placeholder {0}: user.worksCount
 #. placeholder {1}: user.awardsCount
@@ -3369,8 +3369,8 @@ msgid "合成をやめる"
 msgstr "Hủy ghép ảnh"
 
 #: app/routes/($lang).settings.color/route.tsx
-msgid "入力済み"
-msgstr "Đã nhập"
+#~ msgid "入力済み"
+#~ msgstr "Đã nhập"
 
 #: app/components/requests/request-showcase.tsx
 #: app/components/sensitive/sensitive-age-gate.tsx
@@ -11072,6 +11072,10 @@ msgstr "Số lượng tạo cùng lúc"
 msgid "写真に合成の設定を入れました。「生成」を押すと、枠の中にキャラが描かれます。"
 msgstr "Đã áp dụng cài đặt ghép ảnh. Nhấn \"Tạo\" để vẽ nhân vật vào trong khung."
 
+#: app/routes/($lang).settings.color/route.tsx
+msgid "サブのボタン"
+msgstr "Nút phụ"
+
 #: app/routes/($lang)._main.plus._index/components/plus-benefit-highlights.tsx
 msgctxt "Benefit badge: zero ads"
 msgid "広告0"
@@ -14603,6 +14607,10 @@ msgstr "Đã liên kết! Bạn nhận được {bonus} xu miễn phí"
 #: app/routes/($lang)._main.login/components/login-form.tsx
 msgid "メール認証に失敗しました。"
 msgstr "Xác thực email thất bại."
+
+#: app/routes/($lang).settings.color/route.tsx
+msgid "枠のボタン"
+msgstr "Nút khung"
 
 #: app/routes/($lang).settings.discord/components/discord-link-page.tsx
 msgid "連携するとできること"
@@ -18821,6 +18829,10 @@ msgstr "Áp dụng bộ lọc"
 msgid "イベント一覧"
 msgstr "Danh sách sự kiện"
 
+#: app/routes/($lang).settings.color/route.tsx
+msgid "削除のボタン"
+msgstr "Nút xóa"
+
 #: app/routes/($lang).generation._index/components/generation-task-sheet-view-content.tsx
 msgid "AIで画像を修正(50コイン消費)する"
 msgstr "Chỉnh sửa ảnh bằng AI (tiêu thụ 50 xu)"
@@ -21609,6 +21621,7 @@ msgid "今日まで"
 msgstr "Kết thúc hôm nay"
 
 #: app/routes/($lang).generation._index/components/config-view/generation-config-control-net.tsx
+#: app/routes/($lang).settings.color/route.tsx
 msgid "見本"
 msgstr "Ví dụ"
 
@@ -23116,8 +23129,8 @@ msgid "特典をすべて見る"
 msgstr "Xem toàn bộ đặc quyền"
 
 #: app/routes/($lang).settings.color/route.tsx
-msgid "ghost"
-msgstr "Ghost"
+#~ msgid "ghost"
+#~ msgstr "Ghost"
 
 #: app/components/button/tag-follow-button.tsx
 msgid "タグのついた新着作品をタイムラインでチェックできるようになります"
@@ -24529,8 +24542,8 @@ msgid "マイスタンプに追加済み"
 msgstr "Đã thêm vào Sticker của tôi"
 
 #: app/routes/($lang).settings.color/route.tsx
-msgid "link"
-msgstr "Liên kết"
+#~ msgid "link"
+#~ msgstr "Liên kết"
 
 #: app/components/gallery-search-filters.tsx
 msgid "プロンプト検索"
@@ -32210,8 +32223,8 @@ msgid "無料のAI画像生成・AIイラスト生成（日本語OK）"
 msgstr "Trình tạo hình ảnh và minh họa AI miễn phí (hỗ trợ tiếng Nhật)"
 
 #: app/routes/($lang).settings.color/route.tsx
-msgid "secondary"
-msgstr "Phụ"
+#~ msgid "secondary"
+#~ msgstr "Phụ"
 
 #: app/components/plus-entry-notice.tsx
 #: app/components/plus-upsell-card.tsx
@@ -36354,6 +36367,10 @@ msgstr "Danh sách prompt"
 msgid "詳細設定（描き方・仕上がり）"
 msgstr "Cài đặt chi tiết"
 
+#: app/routes/($lang).settings.color/route.tsx
+msgid "入力欄"
+msgstr "Ô nhập liệu"
+
 #: app/routes/($lang).generation._index/components/photo-composite/photo-composite-dialog.tsx
 msgid "セットしたら、あとは「生成」を押すだけです。"
 msgstr "Sau khi thiết lập, bạn chỉ cần nhấn \"Tạo\"."
@@ -37355,8 +37372,8 @@ msgid "人とAIが互いに理解し合うことを目的に未来からやっ�
 msgstr "Deltamon, đến từ tương lai với mục đích giúp con người và AI thấu hiểu lẫn nhau."
 
 #: app/routes/($lang).settings.color/route.tsx
-msgid "プレースホルダー"
-msgstr "Văn bản mẫu"
+#~ msgid "プレースホルダー"
+#~ msgstr "Văn bản mẫu"
 
 #: app/lib/legal-pages.ts
 msgid "対象は参加者への推し（作品を通さない推し）に使われた、有料で購入されたプレミアムコインなどで、コイン 1,000 枚につき 500 円です。R18・R18G の作品を公開している方は対象外です。"
@@ -38705,8 +38722,8 @@ msgid "つま先の上げ下げ"
 msgstr "Nâng/hạ mũi chân"
 
 #: app/routes/($lang).settings.color/route.tsx
-msgid "destructive"
-msgstr "Phá huỷ"
+#~ msgid "destructive"
+#~ msgstr "Phá huỷ"
 
 #: app/routes/($lang)._main.posts.$post._index/components/work-article.tsx
 msgctxt "related url"
@@ -42700,8 +42717,8 @@ msgid "大見出し"
 msgstr "Tiêu đề lớn"
 
 #: app/routes/($lang).settings.color/route.tsx
-msgid "outline"
-msgstr "Viền ngoài"
+#~ msgid "outline"
+#~ msgstr "Viền ngoài"
 
 #: app/routes/($lang)._main.rankings._index/components/ranking-sensitive-user-list.tsx
 #: app/routes/($lang)._main.rankings._index/components/ranking-user-list.tsx
@@ -43825,8 +43842,8 @@ msgid "足りています。依頼後のフリーコインは {remainingText} �
 msgstr "Đã đủ. Xu miễn phí sau khi đặt hàng là {remainingText}"
 
 #: app/routes/($lang).settings.color/route.tsx
-msgid "タブ3"
-msgstr "Tab 3"
+#~ msgid "タブ3"
+#~ msgstr "Tab 3"
 
 #: app/routes/($lang).generation_.studio/components/studio-camera-controls.tsx
 #: app/routes/($lang).generation_.studio/components/studio-camera-panel.tsx
@@ -44666,8 +44683,8 @@ msgid "本人確認できませんでした。しばらくしてからお試し�
 msgstr "Không thể xác minh danh tính. Vui lòng thử lại sau."
 
 #: app/routes/($lang).settings.color/route.tsx
-msgid "タブ2"
-msgstr "Tab 2"
+#~ msgid "タブ2"
+#~ msgstr "Tab 2"
 
 #: app/components/user-models/user-model-pickup-banner.tsx
 msgid "制作"

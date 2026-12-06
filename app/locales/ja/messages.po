@@ -1889,8 +1889,8 @@ msgid "List of contributors to Aipictors"
 msgstr "List of contributors to Aipictors"
 
 #: app/routes/($lang).settings.color/route.tsx
-msgid "タブ1"
-msgstr "タブ1"
+#~ msgid "タブ1"
+#~ msgstr "タブ1"
 
 #. placeholder {0}: user.worksCount
 #. placeholder {1}: user.awardsCount
@@ -3369,8 +3369,8 @@ msgid "合成をやめる"
 msgstr "合成をやめる"
 
 #: app/routes/($lang).settings.color/route.tsx
-msgid "入力済み"
-msgstr "入力済み"
+#~ msgid "入力済み"
+#~ msgstr "入力済み"
 
 #: app/components/requests/request-showcase.tsx
 #: app/components/sensitive/sensitive-age-gate.tsx
@@ -11071,6 +11071,10 @@ msgstr "同時生成枚数"
 msgid "写真に合成の設定を入れました。「生成」を押すと、枠の中にキャラが描かれます。"
 msgstr "写真に合成の設定を入れました。「生成」を押すと、枠の中にキャラが描かれます。"
 
+#: app/routes/($lang).settings.color/route.tsx
+msgid "サブのボタン"
+msgstr "サブのボタン"
+
 #: app/routes/($lang)._main.plus._index/components/plus-benefit-highlights.tsx
 msgctxt "Benefit badge: zero ads"
 msgid "広告0"
@@ -14602,6 +14606,10 @@ msgstr "連携しました！フリーコイン {bonus} 枚をプレゼントし
 #: app/routes/($lang)._main.login/components/login-form.tsx
 msgid "メール認証に失敗しました。"
 msgstr "メール認証に失敗しました。"
+
+#: app/routes/($lang).settings.color/route.tsx
+msgid "枠のボタン"
+msgstr "枠のボタン"
 
 #: app/routes/($lang).settings.discord/components/discord-link-page.tsx
 msgid "連携するとできること"
@@ -18820,6 +18828,10 @@ msgstr "フィルターを適用"
 msgid "イベント一覧"
 msgstr "イベント一覧"
 
+#: app/routes/($lang).settings.color/route.tsx
+msgid "削除のボタン"
+msgstr "削除のボタン"
+
 #: app/routes/($lang).generation._index/components/generation-task-sheet-view-content.tsx
 msgid "AIで画像を修正(50コイン消費)する"
 msgstr "AIで画像を修正(50コイン消費)する"
@@ -21608,6 +21620,7 @@ msgid "今日まで"
 msgstr "今日まで"
 
 #: app/routes/($lang).generation._index/components/config-view/generation-config-control-net.tsx
+#: app/routes/($lang).settings.color/route.tsx
 msgid "見本"
 msgstr "見本"
 
@@ -23115,8 +23128,8 @@ msgid "特典をすべて見る"
 msgstr "特典をすべて見る"
 
 #: app/routes/($lang).settings.color/route.tsx
-msgid "ghost"
-msgstr "ghost"
+#~ msgid "ghost"
+#~ msgstr "ghost"
 
 #: app/components/button/tag-follow-button.tsx
 msgid "タグのついた新着作品をタイムラインでチェックできるようになります"
@@ -24528,8 +24541,8 @@ msgid "マイスタンプに追加済み"
 msgstr "マイスタンプに追加済み"
 
 #: app/routes/($lang).settings.color/route.tsx
-msgid "link"
-msgstr "link"
+#~ msgid "link"
+#~ msgstr "link"
 
 #: app/components/gallery-search-filters.tsx
 msgid "プロンプト検索"
@@ -32209,8 +32222,8 @@ msgid "無料のAI画像生成・AIイラスト生成（日本語OK）"
 msgstr "無料のAI画像生成・AIイラスト生成（日本語OK）"
 
 #: app/routes/($lang).settings.color/route.tsx
-msgid "secondary"
-msgstr "secondary"
+#~ msgid "secondary"
+#~ msgstr "secondary"
 
 #: app/components/plus-entry-notice.tsx
 #: app/components/plus-upsell-card.tsx
@@ -36353,6 +36366,10 @@ msgstr "プロンプトの一覧"
 msgid "詳細設定（描き方・仕上がり）"
 msgstr "詳細設定（描き方・仕上がり）"
 
+#: app/routes/($lang).settings.color/route.tsx
+msgid "入力欄"
+msgstr "入力欄"
+
 #: app/routes/($lang).generation._index/components/photo-composite/photo-composite-dialog.tsx
 msgid "セットしたら、あとは「生成」を押すだけです。"
 msgstr "セットしたら、あとは「生成」を押すだけです。"
@@ -37354,8 +37371,8 @@ msgid "人とAIが互いに理解し合うことを目的に未来からやっ�
 msgstr "人とAIが互いに理解し合うことを目的に未来からやってきたデルタもん。"
 
 #: app/routes/($lang).settings.color/route.tsx
-msgid "プレースホルダー"
-msgstr "プレースホルダー"
+#~ msgid "プレースホルダー"
+#~ msgstr "プレースホルダー"
 
 #: app/lib/legal-pages.ts
 msgid "対象は参加者への推し（作品を通さない推し）に使われた、有料で購入されたプレミアムコインなどで、コイン 1,000 枚につき 500 円です。R18・R18G の作品を公開している方は対象外です。"
@@ -38704,8 +38721,8 @@ msgid "つま先の上げ下げ"
 msgstr "つま先の上げ下げ"
 
 #: app/routes/($lang).settings.color/route.tsx
-msgid "destructive"
-msgstr "destructive"
+#~ msgid "destructive"
+#~ msgstr "destructive"
 
 #: app/routes/($lang)._main.posts.$post._index/components/work-article.tsx
 msgctxt "related url"
@@ -42699,8 +42716,8 @@ msgid "大見出し"
 msgstr "大見出し"
 
 #: app/routes/($lang).settings.color/route.tsx
-msgid "outline"
-msgstr "outline"
+#~ msgid "outline"
+#~ msgstr "outline"
 
 #: app/routes/($lang)._main.rankings._index/components/ranking-sensitive-user-list.tsx
 #: app/routes/($lang)._main.rankings._index/components/ranking-user-list.tsx
@@ -43824,8 +43841,8 @@ msgid "足りています。依頼後のフリーコインは {remainingText} �
 msgstr "足りています。依頼後のフリーコインは {remainingText} です"
 
 #: app/routes/($lang).settings.color/route.tsx
-msgid "タブ3"
-msgstr "タブ3"
+#~ msgid "タブ3"
+#~ msgstr "タブ3"
 
 #: app/routes/($lang).generation_.studio/components/studio-camera-controls.tsx
 #: app/routes/($lang).generation_.studio/components/studio-camera-panel.tsx
@@ -44665,8 +44682,8 @@ msgid "本人確認できませんでした。しばらくしてからお試し�
 msgstr "本人確認できませんでした。しばらくしてからお試しください。"
 
 #: app/routes/($lang).settings.color/route.tsx
-msgid "タブ2"
-msgstr "タブ2"
+#~ msgid "タブ2"
+#~ msgstr "タブ2"
 
 #: app/components/user-models/user-model-pickup-banner.tsx
 msgid "制作"

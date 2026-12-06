@@ -1889,8 +1889,8 @@ msgid "List of contributors to Aipictors"
 msgstr "Aipictors के योगदानकर्ताओं की सूची देखें"
 
 #: app/routes/($lang).settings.color/route.tsx
-msgid "タブ1"
-msgstr "टैब 1"
+#~ msgid "タブ1"
+#~ msgstr "टैब 1"
 
 #. placeholder {0}: user.worksCount
 #. placeholder {1}: user.awardsCount
@@ -3369,8 +3369,8 @@ msgid "合成をやめる"
 msgstr "कंपोज़िशन रद्द करें"
 
 #: app/routes/($lang).settings.color/route.tsx
-msgid "入力済み"
-msgstr "भरा हुआ"
+#~ msgid "入力済み"
+#~ msgstr "भरा हुआ"
 
 #: app/components/requests/request-showcase.tsx
 #: app/components/sensitive/sensitive-age-gate.tsx
@@ -11071,6 +11071,10 @@ msgstr "प्रति जनरेशन इमेज"
 msgid "写真に合成の設定を入れました。「生成」を押すと、枠の中にキャラが描かれます。"
 msgstr "फोटो कंपोज़िशन सेटिंग्स लागू हो गई हैं। \"जनरेट\" दबाने पर फ्रेम के अंदर कैरेक्टर बन जाएगा।"
 
+#: app/routes/($lang).settings.color/route.tsx
+msgid "サブのボタン"
+msgstr "सेकेंडरी बटन"
+
 #: app/routes/($lang)._main.plus._index/components/plus-benefit-highlights.tsx
 msgctxt "Benefit badge: zero ads"
 msgid "広告0"
@@ -14602,6 +14606,10 @@ msgstr "लिंक हो गया! आपको {bonus} फ़्री क�
 #: app/routes/($lang)._main.login/components/login-form.tsx
 msgid "メール認証に失敗しました。"
 msgstr "ईमेल ऑथेंटिकेशन नहीं हो सका।"
+
+#: app/routes/($lang).settings.color/route.tsx
+msgid "枠のボタン"
+msgstr "बॉर्डर बटन"
 
 #: app/routes/($lang).settings.discord/components/discord-link-page.tsx
 msgid "連携するとできること"
@@ -18819,6 +18827,10 @@ msgstr "फ़िल्टर लागू करें"
 msgid "イベント一覧"
 msgstr "सभी इवेंट"
 
+#: app/routes/($lang).settings.color/route.tsx
+msgid "削除のボタン"
+msgstr "डिलीट बटन"
+
 #: app/routes/($lang).generation._index/components/generation-task-sheet-view-content.tsx
 msgid "AIで画像を修正(50コイン消費)する"
 msgstr "AI से इमेज में बदलाव करें (50 कॉइन खर्च)"
@@ -21607,6 +21619,7 @@ msgid "今日まで"
 msgstr "आज समाप्त"
 
 #: app/routes/($lang).generation._index/components/config-view/generation-config-control-net.tsx
+#: app/routes/($lang).settings.color/route.tsx
 msgid "見本"
 msgstr "उदाहरण"
 
@@ -23114,8 +23127,8 @@ msgid "特典をすべて見る"
 msgstr "देखें क्या शामिल है"
 
 #: app/routes/($lang).settings.color/route.tsx
-msgid "ghost"
-msgstr "गोस्ट"
+#~ msgid "ghost"
+#~ msgstr "गोस्ट"
 
 #: app/components/button/tag-follow-button.tsx
 msgid "タグのついた新着作品をタイムラインでチェックできるようになります"
@@ -24527,8 +24540,8 @@ msgid "マイスタンプに追加済み"
 msgstr "मेरे स्टिकर में जोड़ा गया"
 
 #: app/routes/($lang).settings.color/route.tsx
-msgid "link"
-msgstr "लिंक"
+#~ msgid "link"
+#~ msgstr "लिंक"
 
 #: app/components/gallery-search-filters.tsx
 msgid "プロンプト検索"
@@ -32208,8 +32221,8 @@ msgid "無料のAI画像生成・AIイラスト生成（日本語OK）"
 msgstr "फ़्री AI इमेज जनरेटर (AI आर्ट, एनीमे और रियलिस्टिक)"
 
 #: app/routes/($lang).settings.color/route.tsx
-msgid "secondary"
-msgstr "सेकेंडरी"
+#~ msgid "secondary"
+#~ msgstr "सेकेंडरी"
 
 #: app/components/plus-entry-notice.tsx
 #: app/components/plus-upsell-card.tsx
@@ -36352,6 +36365,10 @@ msgstr "प्रॉम्प्ट लिस्ट"
 msgid "詳細設定（描き方・仕上がり）"
 msgstr "विस्तृत सेटिंग्स"
 
+#: app/routes/($lang).settings.color/route.tsx
+msgid "入力欄"
+msgstr "इनपुट फ़ील्ड"
+
 #: app/routes/($lang).generation._index/components/photo-composite/photo-composite-dialog.tsx
 msgid "セットしたら、あとは「生成」を押すだけです。"
 msgstr "एक बार सेट हो जाने पर, बस \"जनरेट\" दबाएँ।"
@@ -37353,8 +37370,8 @@ msgid "人とAIが互いに理解し合うことを目的に未来からやっ�
 msgstr "Deltamon, जो भविष्य से इंसानों और AI को एक-दूसरे को समझने में मदद करने के उद्देश्य से आया है।"
 
 #: app/routes/($lang).settings.color/route.tsx
-msgid "プレースホルダー"
-msgstr "प्लेसहोल्डर"
+#~ msgid "プレースホルダー"
+#~ msgstr "प्लेसहोल्डर"
 
 #: app/lib/legal-pages.ts
 msgid "対象は参加者への推し（作品を通さない推し）に使われた、有料で購入されたプレミアムコインなどで、コイン 1,000 枚につき 500 円です。R18・R18G の作品を公開している方は対象外です。"
@@ -38703,8 +38720,8 @@ msgid "つま先の上げ下げ"
 msgstr "पंजों को ऊपर-नीचे करना"
 
 #: app/routes/($lang).settings.color/route.tsx
-msgid "destructive"
-msgstr "विनाशकारी"
+#~ msgid "destructive"
+#~ msgstr "विनाशकारी"
 
 #: app/routes/($lang)._main.posts.$post._index/components/work-article.tsx
 msgctxt "related url"
@@ -42698,8 +42715,8 @@ msgid "大見出し"
 msgstr "हेडिंग 1"
 
 #: app/routes/($lang).settings.color/route.tsx
-msgid "outline"
-msgstr "आउटलाइन"
+#~ msgid "outline"
+#~ msgstr "आउटलाइन"
 
 #: app/routes/($lang)._main.rankings._index/components/ranking-sensitive-user-list.tsx
 #: app/routes/($lang)._main.rankings._index/components/ranking-user-list.tsx
@@ -43823,8 +43840,8 @@ msgid "足りています。依頼後のフリーコインは {remainingText} �
 msgstr "आपके पास पर्याप्त है। आपके पास {remainingText} फ़्री कॉइन बचेंगे"
 
 #: app/routes/($lang).settings.color/route.tsx
-msgid "タブ3"
-msgstr "टैब 3"
+#~ msgid "タブ3"
+#~ msgstr "टैब 3"
 
 #: app/routes/($lang).generation_.studio/components/studio-camera-controls.tsx
 #: app/routes/($lang).generation_.studio/components/studio-camera-panel.tsx
@@ -44664,8 +44681,8 @@ msgid "本人確認できませんでした。しばらくしてからお試し�
 msgstr "आपका अकाउंट वेरिफ़ाई नहीं हो सका। कृपया थोड़ी देर बाद फिर कोशिश करें।"
 
 #: app/routes/($lang).settings.color/route.tsx
-msgid "タブ2"
-msgstr "टैब 2"
+#~ msgid "タブ2"
+#~ msgstr "टैब 2"
 
 #: app/components/user-models/user-model-pickup-banner.tsx
 msgid "制作"

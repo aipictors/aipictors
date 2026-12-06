@@ -13,7 +13,6 @@ import { Input } from "~/components/ui/input"
 import { RadioGroup, RadioGroupItem } from "~/components/ui/radio-group"
 import { Separator } from "~/components/ui/separator"
 import { Switch } from "~/components/ui/switch"
-import { Tabs, TabsList, TabsTrigger } from "~/components/ui/tabs"
 import { config, META } from "~/config"
 import { useListLikeCountHidden } from "~/hooks/use-list-like-count-hidden"
 import { cn } from "~/lib/utils"
@@ -41,13 +40,10 @@ export const headers: HeadersFunction = () => ({
 
 export default function SettingColor() {
   const { t: tl } = useLingui()
-  const [activeTab, setActiveTab] = useState<string>("sampleTab1")
   const [activePage, setActivePage] = useState<number>(1)
   const { theme, setTheme } = useTheme()
   const [isListLikeCountHidden, setIsListLikeCountHidden] =
     useListLikeCountHidden()
-
-  const handleTabClick = (value: string) => setActiveTab(value)
 
   const setColorTheme = (mode: string, color: string) => {
     setTheme(
@@ -196,56 +192,20 @@ export default function SettingColor() {
                 {themeRadioColor("violet", tl`バイオレット`, "bg-violet-500")}
               </div>
             </RadioGroup>
-            <div className="mt-4 flex flex-wrap gap-2">
+            {/* 選んだ色の見本（前は開発用の英語の部品名が並んでいて分かりにくかった） */}
+            <p className="mt-4 text-muted-foreground text-xs">{tl`見本`}</p>
+            <div className="flex flex-wrap gap-2">
               <Button variant="default">{tl`ボタン`}</Button>
-              <Button variant="destructive">{tl`destructive`}</Button>
-              <Button variant="outline">{tl`outline`}</Button>
-              <Button variant="secondary">{tl`secondary`}</Button>
-              <Button variant="ghost">{tl`ghost`}</Button>
-              <Button variant="link">{tl`link`}</Button>
+              <Button variant="secondary">{tl`サブのボタン`}</Button>
+              <Button variant="outline">{tl`枠のボタン`}</Button>
+              <Button variant="destructive">{tl`削除のボタン`}</Button>
             </div>
-            <div className="mt-4 space-y-2">
-              <Input
-                className="mx-2 w-80"
-                id="sampleText1"
-                placeholder={tl`プレースホルダー`}
-                onChange={(_e) => {}}
-              />
-              <Input
-                className="mx-2 w-80"
-                id="sampleText2"
-                placeholder=""
-                value={tl`入力済み`}
-                onChange={(_e) => {}}
-              />
-            </div>
-            <Tabs>
-              <div className="border-b">
-                <TabsList className="flex space-x-2">
-                  <TabsTrigger
-                    value="sampleTab1"
-                    onClick={() => handleTabClick("sampleTab1")}
-                    className={activeTab === "sampleTab1" ? "active-tab" : ""}
-                  >
-                    {tl`タブ1`}
-                  </TabsTrigger>
-                  <TabsTrigger
-                    value="sampleTab2"
-                    onClick={() => handleTabClick("sampleTab2")}
-                    className={activeTab === "sampleTab2" ? "active-tab" : ""}
-                  >
-                    {tl`タブ2`}
-                  </TabsTrigger>
-                  <TabsTrigger
-                    value="sampleTab3"
-                    onClick={() => handleTabClick("sampleTab3")}
-                    className={activeTab === "sampleTab3" ? "active-tab" : ""}
-                  >
-                    {tl`タブ3`}
-                  </TabsTrigger>
-                </TabsList>
-              </div>
-            </Tabs>
+            <Input
+              className="w-full max-w-80"
+              id="sampleText1"
+              placeholder={tl`入力欄`}
+              onChange={(_e) => {}}
+            />
             <ResponsivePagination
               perPage={32}
               maxCount={200}

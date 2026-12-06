@@ -1889,8 +1889,8 @@ msgid "List of contributors to Aipictors"
 msgstr "Aipictors贡献者名单"
 
 #: app/routes/($lang).settings.color/route.tsx
-msgid "タブ1"
-msgstr "标签页1"
+#~ msgid "タブ1"
+#~ msgstr "标签页1"
 
 #. placeholder {0}: user.worksCount
 #. placeholder {1}: user.awardsCount
@@ -3369,8 +3369,8 @@ msgid "合成をやめる"
 msgstr "取消合成"
 
 #: app/routes/($lang).settings.color/route.tsx
-msgid "入力済み"
-msgstr "已填写"
+#~ msgid "入力済み"
+#~ msgstr "已填写"
 
 #: app/components/requests/request-showcase.tsx
 #: app/components/sensitive/sensitive-age-gate.tsx
@@ -11071,6 +11071,10 @@ msgstr "同时生成张数"
 msgid "写真に合成の設定を入れました。「生成」を押すと、枠の中にキャラが描かれます。"
 msgstr "已应用合成到照片的设置。点击“生成”即可将角色绘制在框内。"
 
+#: app/routes/($lang).settings.color/route.tsx
+msgid "サブのボタン"
+msgstr "次要按钮"
+
 #: app/routes/($lang)._main.plus._index/components/plus-benefit-highlights.tsx
 msgctxt "Benefit badge: zero ads"
 msgid "広告0"
@@ -14602,6 +14606,10 @@ msgstr "已绑定！赠送你 {bonus} 枚免费金币"
 #: app/routes/($lang)._main.login/components/login-form.tsx
 msgid "メール認証に失敗しました。"
 msgstr "邮件验证失败。"
+
+#: app/routes/($lang).settings.color/route.tsx
+msgid "枠のボタン"
+msgstr "边框按钮"
 
 #: app/routes/($lang).settings.discord/components/discord-link-page.tsx
 msgid "連携するとできること"
@@ -18819,6 +18827,10 @@ msgstr "应用滤镜"
 msgid "イベント一覧"
 msgstr "活动列表"
 
+#: app/routes/($lang).settings.color/route.tsx
+msgid "削除のボタン"
+msgstr "删除按钮"
+
 #: app/routes/($lang).generation._index/components/generation-task-sheet-view-content.tsx
 msgid "AIで画像を修正(50コイン消費)する"
 msgstr "使用 AI 修正图片（消耗 50 金币）"
@@ -21608,6 +21620,7 @@ msgid "今日まで"
 msgstr "今天截止"
 
 #: app/routes/($lang).generation._index/components/config-view/generation-config-control-net.tsx
+#: app/routes/($lang).settings.color/route.tsx
 msgid "見本"
 msgstr "示例"
 
@@ -23115,8 +23128,8 @@ msgid "特典をすべて見る"
 msgstr "查看全部权益"
 
 #: app/routes/($lang).settings.color/route.tsx
-msgid "ghost"
-msgstr "幽灵"
+#~ msgid "ghost"
+#~ msgstr "幽灵"
 
 #: app/components/button/tag-follow-button.tsx
 msgid "タグのついた新着作品をタイムラインでチェックできるようになります"
@@ -24528,8 +24541,8 @@ msgid "マイスタンプに追加済み"
 msgstr "已添加至我的贴纸"
 
 #: app/routes/($lang).settings.color/route.tsx
-msgid "link"
-msgstr "链接"
+#~ msgid "link"
+#~ msgstr "链接"
 
 #: app/components/gallery-search-filters.tsx
 msgid "プロンプト検索"
@@ -32209,8 +32222,8 @@ msgid "無料のAI画像生成・AIイラスト生成（日本語OK）"
 msgstr "免费 AI 图片生成器（AI 插画、动漫与写实）"
 
 #: app/routes/($lang).settings.color/route.tsx
-msgid "secondary"
-msgstr "次要"
+#~ msgid "secondary"
+#~ msgstr "次要"
 
 #: app/components/plus-entry-notice.tsx
 #: app/components/plus-upsell-card.tsx
@@ -36353,6 +36366,10 @@ msgstr "提示词列表"
 msgid "詳細設定（描き方・仕上がり）"
 msgstr "详细设置（画法、效果）"
 
+#: app/routes/($lang).settings.color/route.tsx
+msgid "入力欄"
+msgstr "输入框"
+
 #: app/routes/($lang).generation._index/components/photo-composite/photo-composite-dialog.tsx
 msgid "セットしたら、あとは「生成」を押すだけです。"
 msgstr "设置完成后，点击“生成”即可。"
@@ -37354,8 +37371,8 @@ msgid "人とAIが互いに理解し合うことを目的に未来からやっ�
 msgstr "Deltamon 是为了让人类与 AI 互相理解而从未来穿越而来的。"
 
 #: app/routes/($lang).settings.color/route.tsx
-msgid "プレースホルダー"
-msgstr "占位符"
+#~ msgid "プレースホルダー"
+#~ msgstr "占位符"
 
 #: app/lib/legal-pages.ts
 msgid "対象は参加者への推し（作品を通さない推し）に使われた、有料で購入されたプレミアムコインなどで、コイン 1,000 枚につき 500 円です。R18・R18G の作品を公開している方は対象外です。"
@@ -38704,8 +38721,8 @@ msgid "つま先の上げ下げ"
 msgstr "抬起/放下脚尖"
 
 #: app/routes/($lang).settings.color/route.tsx
-msgid "destructive"
-msgstr "破坏性"
+#~ msgid "destructive"
+#~ msgstr "破坏性"
 
 #: app/routes/($lang)._main.posts.$post._index/components/work-article.tsx
 msgctxt "related url"
@@ -42699,8 +42716,8 @@ msgid "大見出し"
 msgstr "大标题"
 
 #: app/routes/($lang).settings.color/route.tsx
-msgid "outline"
-msgstr "轮廓"
+#~ msgid "outline"
+#~ msgstr "轮廓"
 
 #: app/routes/($lang)._main.rankings._index/components/ranking-sensitive-user-list.tsx
 #: app/routes/($lang)._main.rankings._index/components/ranking-user-list.tsx
@@ -43824,8 +43841,8 @@ msgid "足りています。依頼後のフリーコインは {remainingText} �
 msgstr "余额充足。约稿后剩余免费金币为 {remainingText}"
 
 #: app/routes/($lang).settings.color/route.tsx
-msgid "タブ3"
-msgstr "标签页3"
+#~ msgid "タブ3"
+#~ msgstr "标签页3"
 
 #: app/routes/($lang).generation_.studio/components/studio-camera-controls.tsx
 #: app/routes/($lang).generation_.studio/components/studio-camera-panel.tsx
@@ -44665,8 +44682,8 @@ msgid "本人確認できませんでした。しばらくしてからお試し�
 msgstr "无法验证你的账号。请稍后再试。"
 
 #: app/routes/($lang).settings.color/route.tsx
-msgid "タブ2"
-msgstr "标签页2"
+#~ msgid "タブ2"
+#~ msgstr "标签页2"
 
 #: app/components/user-models/user-model-pickup-banner.tsx
 msgid "制作"
