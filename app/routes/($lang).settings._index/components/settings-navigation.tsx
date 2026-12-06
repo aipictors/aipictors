@@ -48,7 +48,66 @@ export function SettingsNavigation() {
   const location = useLocation()
   const activeHref = findSettingsPageHref(location.pathname)
 
+  // まとまりは「探す人がまず思い浮かべる言葉」で分ける。項目名は中身が分かる名前にする
+  // （「一覧のいいね数」がカラーテーマの中にあって見つからない、という声があった）
   const groups = [
+    {
+      title: t`表示`,
+      items: [
+        {
+          // 一覧のいいね数・ライト／ダーク・テーマの色（URL は前の「カラーテーマ」のまま）
+          href: "/settings/color",
+          icon: PaletteIcon,
+          label: t`画面の表示・テーマ`,
+        },
+        {
+          href: "/settings/restriction",
+          icon: EyeIcon,
+          label: t`年齢制限（R15・R18）`,
+        },
+        {
+          // 推しを見たくない人が「応援コイン受け取り」の中から探さなくて済むよう、独立した項目にする
+          href: "/settings/oshi-display",
+          icon: EyeOffIcon,
+          label: t`推しの表示`,
+        },
+      ],
+    },
+    {
+      title: t`通知`,
+      items: [
+        {
+          href: "/settings/notification",
+          icon: BellIcon,
+          label: t`通知・匿名いいね`,
+        },
+      ],
+    },
+    {
+      title: t`フォロー・ミュート`,
+      items: [
+        {
+          href: "/settings/followed/tags",
+          icon: TagIcon,
+          label: t({ message: `お気に入りタグ`, context: "Followed Tags" }),
+        },
+        {
+          href: "/settings/muted/tags",
+          icon: BookmarkXIcon,
+          label: t`タグのミュート`,
+        },
+        {
+          href: "/settings/muted/users",
+          icon: UserXIcon,
+          label: t`ユーザーのミュート`,
+        },
+        {
+          href: "/settings/blocked/users",
+          icon: UserXIcon,
+          label: t`ユーザーのブロック`,
+        },
+      ],
+    },
     {
       title: t`アカウント`,
       items: [
@@ -60,7 +119,7 @@ export function SettingsNavigation() {
         {
           href: "/settings/account",
           icon: UserRoundCogIcon,
-          label: t`アカウント設定`,
+          label: t`ログイン・パスワード・退会`,
         },
         {
           href: "/settings/discord",
@@ -70,7 +129,7 @@ export function SettingsNavigation() {
       ],
     },
     {
-      title: t`コイン・サポート`,
+      title: t`コイン・収益`,
       items: [
         {
           href: "/settings/points",
@@ -80,7 +139,7 @@ export function SettingsNavigation() {
         {
           href: "/settings/support-received",
           icon: Gift,
-          label: t`応援コイン受け取り`,
+          label: t`応援コインの受け取り`,
         },
         {
           href: "/settings/creator-rewards",
@@ -102,57 +161,6 @@ export function SettingsNavigation() {
               },
             ]
           : []),
-      ],
-    },
-    {
-      title: t`表示・通知`,
-      items: [
-        {
-          href: "/settings/notification",
-          icon: BellIcon,
-          label: t`通知・いいね`,
-        },
-        {
-          href: "/settings/restriction",
-          icon: EyeIcon,
-          label: t`表示コンテンツ`,
-        },
-        {
-          // 推しを見たくない人が「応援コイン受け取り」の中から探さなくて済むよう、独立した項目にする
-          href: "/settings/oshi-display",
-          icon: EyeOffIcon,
-          label: t`推しの表示`,
-        },
-        {
-          href: "/settings/color",
-          icon: PaletteIcon,
-          label: t`カラーテーマ`,
-        },
-      ],
-    },
-    {
-      title: t`フォロー・ミュート`,
-      items: [
-        {
-          href: "/settings/followed/tags",
-          icon: TagIcon,
-          label: t({ message: `お気に入りタグ`, context: "Followed Tags" }),
-        },
-        {
-          href: "/settings/muted/users",
-          icon: UserXIcon,
-          label: t`ユーザミュート`,
-        },
-        {
-          href: "/settings/blocked/users",
-          icon: UserXIcon,
-          label: t`ユーザブロック`,
-        },
-        {
-          href: "/settings/muted/tags",
-          icon: BookmarkXIcon,
-          label: t`タグミュート`,
-        },
       ],
     },
     {

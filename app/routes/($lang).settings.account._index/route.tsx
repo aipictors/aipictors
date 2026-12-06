@@ -22,7 +22,7 @@ export default function Account() {
   return (
     <div className="w-full space-y-4">
       <div className="block md:hidden">
-        <SettingsHeader title={t`アカウント設定`} />
+        <SettingsHeader title={t`ログイン・パスワード・退会`} />
       </div>
       <AccountSettingsContainer />
     </div>

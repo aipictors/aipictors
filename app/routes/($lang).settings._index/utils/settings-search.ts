@@ -91,8 +91,8 @@ const PAGES: Page[] = [
   },
   {
     href: "/settings/account",
-    label: msg`アカウント設定`,
-    keywords: ["あかうんと", "account"],
+    label: msg`ログイン・パスワード・退会`,
+    keywords: ["アカウント設定", "あかうんと", "ろぐいん", "account", "login"],
     itemHrefs: {
       ユーザID: "/settings/account/login",
       パスワード: "/settings/account/password",
@@ -180,8 +180,9 @@ const PAGES: Page[] = [
   },
   {
     href: "/settings/support-received",
-    label: msg`応援コイン受け取り`,
+    label: msg`応援コインの受け取り`,
     keywords: [
+      "応援コイン受け取り",
       "おうえん",
       "うけとり",
       "受取",
@@ -262,8 +263,8 @@ const PAGES: Page[] = [
   },
   {
     href: "/settings/notification",
-    label: msg`通知・いいね`,
-    keywords: ["つうち", "おしらせ", "お知らせ", "notification"],
+    label: msg`通知・匿名いいね`,
+    keywords: ["つうち", "おしらせ", "お知らせ", "とくめい", "notification"],
     items: [
       {
         label: msg({
@@ -316,8 +317,18 @@ const PAGES: Page[] = [
   },
   {
     href: "/settings/restriction",
-    label: msg`表示コンテンツ`,
-    keywords: ["ひょうじ", "こんてんつ", "年齢制限", "ねんれい", "display"],
+    label: msg`年齢制限（R15・R18）`,
+    keywords: [
+      "ねんれいせいげん",
+      "表示コンテンツ",
+      "ひょうじこんてんつ",
+      "ねんれい",
+      "R15",
+      "R18",
+      "センシティブ",
+      "age",
+      "content",
+    ],
     items: [
       {
         label: msg({
@@ -408,9 +419,41 @@ const PAGES: Page[] = [
   },
   {
     href: "/settings/color",
-    label: msg`カラーテーマ`,
-    keywords: ["からー", "色", "いろ", "テーマ", "theme", "color", "colour"],
+    label: msg`画面の表示・テーマ`,
+    keywords: [
+      "がめんのひょうじ",
+      "ひょうじ",
+      "表示",
+      "カラーテーマ",
+      "からー",
+      "色",
+      "いろ",
+      "テーマ",
+      "display",
+      "theme",
+      "color",
+      "colour",
+    ],
     items: [
+      {
+        label: msg`作品一覧にいいね数を表示する`,
+        keywords: [
+          "いいね数",
+          "いいねすう",
+          "いいねの数",
+          "いいね",
+          "数",
+          "かず",
+          "一覧",
+          "いちらん",
+          "カウント",
+          "表示しない",
+          "非表示",
+          "隠す",
+          "like count",
+          "likes",
+        ],
+      },
       {
         label: msg`ダークモード`,
         keywords: ["だーく", "黒", "くろ", "暗い", "くらい", "夜", "dark"],
@@ -428,8 +471,9 @@ const PAGES: Page[] = [
   },
   {
     href: "/settings/muted/users",
-    label: msg`ユーザミュート`,
+    label: msg`ユーザーのミュート`,
     keywords: [
+      "ユーザミュート",
       "ゆーざー",
       "ユーザー",
       "みゅーと",
@@ -441,8 +485,9 @@ const PAGES: Page[] = [
   },
   {
     href: "/settings/blocked/users",
-    label: msg`ユーザブロック`,
+    label: msg`ユーザーのブロック`,
     keywords: [
+      "ユーザブロック",
       "ゆーざー",
       "ユーザー",
       "ぶろっく",
@@ -454,8 +499,16 @@ const PAGES: Page[] = [
   },
   {
     href: "/settings/muted/tags",
-    label: msg`タグミュート`,
-    keywords: ["たぐ", "みゅーと", "非表示", "ひひょうじ", "mute", "tag"],
+    label: msg`タグのミュート`,
+    keywords: [
+      "タグミュート",
+      "たぐ",
+      "みゅーと",
+      "非表示",
+      "ひひょうじ",
+      "mute",
+      "tag",
+    ],
   },
   {
     href: "/settings/sticker",

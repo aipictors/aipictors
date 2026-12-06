@@ -33,7 +33,7 @@ export default function SettingBlockedUsers() {
   return (
     <div className="w-full space-y-4">
       <div className="block md:hidden">
-        <SettingsHeader title={t`ブロックしているユーザ`} />
+        <SettingsHeader title={t`ユーザーのブロック`} />
       </div>
       <BlockedUserList />
     </div>

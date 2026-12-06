@@ -33,7 +33,7 @@ export default function SettingRestriction() {
   return (
     <div className="w-full space-y-4">
       <div className="block md:hidden">
-        <SettingsHeader title={t`表示するコンテンツ`} />
+        <SettingsHeader title={t`年齢制限（R15・R18）`} />
       </div>
       <SettingRestrictionForm />
     </div>

@@ -17,8 +17,8 @@ const SETTINGS_PAGES: {
   },
   {
     href: "/settings/account",
-    label: msg`アカウント設定`,
-    description: msg`ユーザー ID・パスワード・SNS の紐付け・退会`,
+    label: msg`ログイン・パスワード・退会`,
+    description: msg`ユーザー ID・パスワード・メールアドレス・SNS の紐付け・退会`,
   },
   {
     href: "/settings/discord",
@@ -32,7 +32,7 @@ const SETTINGS_PAGES: {
   },
   {
     href: "/settings/support-received",
-    label: msg`応援コイン受け取り`,
+    label: msg`応援コインの受け取り`,
     description: msg`推してもらったコインと応援してくれた人・推しの受け取り`,
   },
   {
@@ -47,8 +47,8 @@ const SETTINGS_PAGES: {
   },
   {
     href: "/settings/notification",
-    label: msg`通知・いいね`,
-    description: msg`受け取る通知と、いいねしたときの名前の出し方`,
+    label: msg`通知・匿名いいね`,
+    description: msg`受け取る通知（コメント・いいね・Push 通知）と、いいねを匿名にするか`,
   },
   {
     href: "/settings/push-notification",
@@ -57,8 +57,8 @@ const SETTINGS_PAGES: {
   },
   {
     href: "/settings/restriction",
-    label: msg`表示コンテンツ`,
-    description: msg`見る作品の年齢制限と表示のしかた`,
+    label: msg`年齢制限（R15・R18）`,
+    description: msg`R15・R18・R18G の作品を見るかどうかと、ヘッダーの「全年齢／R18」の切り替え`,
   },
   {
     href: "/settings/oshi-display",
@@ -67,8 +67,8 @@ const SETTINGS_PAGES: {
   },
   {
     href: "/settings/color",
-    label: msg`カラーテーマ`,
-    description: msg`ライト・ダークとテーマの色`,
+    label: msg`画面の表示・テーマ`,
+    description: msg`作品一覧のいいね数の表示と、ライト・ダーク・テーマの色`,
   },
   {
     href: "/settings/followed/tags",
@@ -77,17 +77,17 @@ const SETTINGS_PAGES: {
   },
   {
     href: "/settings/muted/users",
-    label: msg`ユーザミュート`,
+    label: msg`ユーザーのミュート`,
     description: msg`作品やコメントを見えなくしたユーザー`,
   },
   {
     href: "/settings/blocked/users",
-    label: msg`ユーザブロック`,
+    label: msg`ユーザーのブロック`,
     description: msg`あなたに関われないようにしたユーザー`,
   },
   {
     href: "/settings/muted/tags",
-    label: msg`タグミュート`,
+    label: msg`タグのミュート`,
     description: msg`このタグが付いた作品を見えなくします`,
   },
   {

@@ -372,7 +372,7 @@ const RENAME_HINT: LeaveSurveyHint = {
 /** ログインの方法を増やせば同じアカウントに入れる（退会理由: 別のブラウザに移る・連携先が分からず別のアカウントを作った など） */
 const LOGIN_METHOD_HINT: LeaveSurveyHint = {
   text: msg`ログインの方法が分からなくなったときや、別のブラウザ・端末で使いたいときは、アカウント設定の「SNS紐付け」で Google・X・メールを紐付けると、どの方法でも同じアカウントに入れます。`,
-  links: [{ to: "/settings/account", label: msg`アカウント設定` }],
+  links: [{ to: "/settings/account", label: msg`ログイン・パスワード・退会` }],
 }
 
 /** 使い方の案内（退会理由: 使い方が分からない） */

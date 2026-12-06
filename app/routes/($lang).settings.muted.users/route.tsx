@@ -34,7 +34,7 @@ export default function SettingMutedUsers() {
   return (
     <div className="w-full space-y-4">
       <div className="block md:hidden">
-        <SettingsHeader title={t`ミュートしているユーザ`} />
+        <SettingsHeader title={t`ユーザーのミュート`} />
       </div>
       <MuteSetting />
       <MutedUserList />

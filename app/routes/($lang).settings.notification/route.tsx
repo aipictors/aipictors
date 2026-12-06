@@ -36,7 +36,7 @@ export default function SettingNotification() {
   return (
     <div className="w-full space-y-4">
       <div className="block md:hidden">
-        <SettingsHeader title={t`通知・いいね`} />
+        <SettingsHeader title={t`通知・匿名いいね`} />
       </div>
       <SettingNotificationForm />
     </div>

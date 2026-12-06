@@ -1587,9 +1587,9 @@ export const META: { [key: string]: MetaData } = {
     isIndex: false,
   },
   SETTINGS_COLOR: {
-    title: msg({ message: "カラー設定", context: "meta" }),
+    title: msg({ message: "画面の表示・テーマ", context: "meta" }),
     description: msg({
-      message: "You can configure your color settings",
+      message: "作品一覧のいいね数の表示と、ライト・ダーク・テーマの色の設定",
       context: "meta",
     }),
     isIndex: false,

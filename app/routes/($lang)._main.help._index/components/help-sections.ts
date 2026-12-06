@@ -1134,10 +1134,7 @@ export const HELP_SECTIONS: HelpSection[] = [
       },
       {
         to: "/settings/restriction",
-        label: msg({
-          message: `表示するコンテンツ`,
-          context: "Content settings",
-        }),
+        label: msg`年齢制限（R15・R18）`,
       },
       { to: "/guideline", label: msg`ガイドライン` },
       {

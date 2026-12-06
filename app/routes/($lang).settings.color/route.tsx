@@ -4,6 +4,7 @@ import type {
   LoaderFunctionArgs,
   MetaFunction,
 } from "@remix-run/cloudflare"
+import { LayoutGridIcon, PaletteIcon } from "lucide-react"
 import { useState } from "react"
 import { ResponsivePagination } from "~/components/responsive-pagination"
 import { useTheme } from "~/components/theme-provider"
@@ -17,6 +18,7 @@ import { config, META } from "~/config"
 import { useListLikeCountHidden } from "~/hooks/use-list-like-count-hidden"
 import { cn } from "~/lib/utils"
 import { SettingsHeader } from "~/routes/($lang).settings/components/settings-header"
+import { SettingsSection } from "~/routes/($lang).settings/components/settings-section"
 import { createMeta } from "~/utils/create-meta"
 
 export const meta: MetaFunction = (props) => {
@@ -120,121 +122,139 @@ export default function SettingColor() {
   )
 
   return (
-    <div className="flex flex-col space-y-2">
+    <div className="flex flex-col space-y-4">
       <div className="block md:hidden">
-        <SettingsHeader title={tl`カラーテーマ`} />
+        <SettingsHeader title={tl`画面の表示・テーマ`} />
       </div>
-      <label
-        htmlFor="list-like-count"
-        className="flex cursor-pointer items-center justify-between gap-4 rounded-lg border p-3"
+      {/* 一覧のいいね数はカラーテーマの中にあって見つからないという声があったので、見出しを分けて先頭に置く */}
+      <SettingsSection
+        id="list-display"
+        icon={<LayoutGridIcon />}
+        title={tl`一覧の表示`}
+        description={tl`新着・お題・検索などの作品一覧の見え方です。この端末（ブラウザ）だけの設定です。`}
       >
-        <span className="space-y-1">
-          <span className="block font-medium text-sm">
-            {tl`作品一覧にいいね数を表示する`}
-          </span>
-          <span className="block text-muted-foreground text-xs">
-            {tl`オフにすると、新着・お題・検索などの一覧でいいね数を隠します。作品を開いたときやランキングでは表示されます。この端末だけの設定です。`}
-          </span>
-        </span>
-        <Switch
-          id="list-like-count"
-          checked={!isListLikeCountHidden}
-          onCheckedChange={(isShown) => setIsListLikeCountHidden(!isShown)}
-        />
-      </label>
-      <Separator />
-      <RadioGroup
-        value={mode}
-        name="mode"
-        onValueChange={(value) => setColorTheme(value, colorSchema)}
-        className="space-y-2"
-      >
-        <div className="space-y-2">
-          {themeRadio("system", tl`デバイスのモードを使用する`)}
-          {themeRadio("light", tl`ライトモード`)}
-          {themeRadio("dark", tl`ダークモード`)}
-        </div>
-        <p className="text-sm">
-          {tl`ライトかダークを選択すると色も選べます。`}
-        </p>
-        <Separator />
-      </RadioGroup>
-      <div className={cn("space-y-2", { "opacity-20": theme === "system" })}>
-        <RadioGroup
-          value={colorSchema}
-          name="colorSchema"
-          onValueChange={(value) => setColorTheme(mode, value)}
-          className="space-y-2"
+        <label
+          htmlFor="list-like-count"
+          className="flex cursor-pointer items-center justify-between gap-4 px-4 py-3.5 md:px-5"
         >
-          <div className="grid grid-cols-2 gap-2 md:grid-cols-3">
-            {themeRadioColor("none", tl`デフォルト`, "bg-gray-100")}
-            {themeRadioColor("gray", tl`グレー`, "bg-gray-500")}
-            {themeRadioColor("red", tl`レッド`, "bg-red-500")}
-            {themeRadioColor("pink", tl`ピンク`, "bg-pink-500")}
-            {themeRadioColor("orange", tl`オレンジ`, "bg-orange-500")}
-            {themeRadioColor("green", tl`グリーン`, "bg-green-500")}
-            {themeRadioColor("blue", tl`ブルー`, "bg-blue-500")}
-            {themeRadioColor("yellow", tl`イエロー`, "bg-yellow-500")}
-            {themeRadioColor("violet", tl`バイオレット`, "bg-violet-500")}
-          </div>
-        </RadioGroup>
-        <div className="mt-4 flex flex-wrap gap-2">
-          <Button variant="default">{tl`ボタン`}</Button>
-          <Button variant="destructive">{tl`destructive`}</Button>
-          <Button variant="outline">{tl`outline`}</Button>
-          <Button variant="secondary">{tl`secondary`}</Button>
-          <Button variant="ghost">{tl`ghost`}</Button>
-          <Button variant="link">{tl`link`}</Button>
-        </div>
-        <div className="mt-4 space-y-2">
-          <Input
-            className="mx-2 w-80"
-            id="sampleText1"
-            placeholder={tl`プレースホルダー`}
-            onChange={(_e) => {}}
+          <span className="space-y-1">
+            <span className="block font-medium text-sm">
+              {tl`作品一覧にいいね数を表示する`}
+            </span>
+            <span className="block text-muted-foreground text-xs">
+              {tl`オフにすると、新着・お題・検索などの一覧でいいね数を隠します。作品を開いたときやランキングでは表示されます。この端末だけの設定です。`}
+            </span>
+          </span>
+          <Switch
+            id="list-like-count"
+            checked={!isListLikeCountHidden}
+            onCheckedChange={(isShown) => setIsListLikeCountHidden(!isShown)}
           />
-          <Input
-            className="mx-2 w-80"
-            id="sampleText2"
-            placeholder=""
-            value={tl`入力済み`}
-            onChange={(_e) => {}}
-          />
-        </div>
-        <Tabs>
-          <div className="border-b">
-            <TabsList className="flex space-x-2">
-              <TabsTrigger
-                value="sampleTab1"
-                onClick={() => handleTabClick("sampleTab1")}
-                className={activeTab === "sampleTab1" ? "active-tab" : ""}
-              >
-                {tl`タブ1`}
-              </TabsTrigger>
-              <TabsTrigger
-                value="sampleTab2"
-                onClick={() => handleTabClick("sampleTab2")}
-                className={activeTab === "sampleTab2" ? "active-tab" : ""}
-              >
-                {tl`タブ2`}
-              </TabsTrigger>
-              <TabsTrigger
-                value="sampleTab3"
-                onClick={() => handleTabClick("sampleTab3")}
-                className={activeTab === "sampleTab3" ? "active-tab" : ""}
-              >
-                {tl`タブ3`}
-              </TabsTrigger>
-            </TabsList>
+        </label>
+      </SettingsSection>
+      <SettingsSection
+        id="theme"
+        icon={<PaletteIcon />}
+        title={tl`テーマ`}
+        description={tl`ライト・ダークと、ボタンなどの色です`}
+      >
+        <div className="space-y-2 px-4 py-3.5 md:px-5">
+          <RadioGroup
+            value={mode}
+            name="mode"
+            onValueChange={(value) => setColorTheme(value, colorSchema)}
+            className="space-y-2"
+          >
+            <div className="space-y-2">
+              {themeRadio("system", tl`デバイスのモードを使用する`)}
+              {themeRadio("light", tl`ライトモード`)}
+              {themeRadio("dark", tl`ダークモード`)}
+            </div>
+            <p className="text-sm">
+              {tl`ライトかダークを選択すると色も選べます。`}
+            </p>
+            <Separator />
+          </RadioGroup>
+          <div
+            className={cn("space-y-2", { "opacity-20": theme === "system" })}
+          >
+            <RadioGroup
+              value={colorSchema}
+              name="colorSchema"
+              onValueChange={(value) => setColorTheme(mode, value)}
+              className="space-y-2"
+            >
+              <div className="grid grid-cols-2 gap-2 md:grid-cols-3">
+                {themeRadioColor("none", tl`デフォルト`, "bg-gray-100")}
+                {themeRadioColor("gray", tl`グレー`, "bg-gray-500")}
+                {themeRadioColor("red", tl`レッド`, "bg-red-500")}
+                {themeRadioColor("pink", tl`ピンク`, "bg-pink-500")}
+                {themeRadioColor("orange", tl`オレンジ`, "bg-orange-500")}
+                {themeRadioColor("green", tl`グリーン`, "bg-green-500")}
+                {themeRadioColor("blue", tl`ブルー`, "bg-blue-500")}
+                {themeRadioColor("yellow", tl`イエロー`, "bg-yellow-500")}
+                {themeRadioColor("violet", tl`バイオレット`, "bg-violet-500")}
+              </div>
+            </RadioGroup>
+            <div className="mt-4 flex flex-wrap gap-2">
+              <Button variant="default">{tl`ボタン`}</Button>
+              <Button variant="destructive">{tl`destructive`}</Button>
+              <Button variant="outline">{tl`outline`}</Button>
+              <Button variant="secondary">{tl`secondary`}</Button>
+              <Button variant="ghost">{tl`ghost`}</Button>
+              <Button variant="link">{tl`link`}</Button>
+            </div>
+            <div className="mt-4 space-y-2">
+              <Input
+                className="mx-2 w-80"
+                id="sampleText1"
+                placeholder={tl`プレースホルダー`}
+                onChange={(_e) => {}}
+              />
+              <Input
+                className="mx-2 w-80"
+                id="sampleText2"
+                placeholder=""
+                value={tl`入力済み`}
+                onChange={(_e) => {}}
+              />
+            </div>
+            <Tabs>
+              <div className="border-b">
+                <TabsList className="flex space-x-2">
+                  <TabsTrigger
+                    value="sampleTab1"
+                    onClick={() => handleTabClick("sampleTab1")}
+                    className={activeTab === "sampleTab1" ? "active-tab" : ""}
+                  >
+                    {tl`タブ1`}
+                  </TabsTrigger>
+                  <TabsTrigger
+                    value="sampleTab2"
+                    onClick={() => handleTabClick("sampleTab2")}
+                    className={activeTab === "sampleTab2" ? "active-tab" : ""}
+                  >
+                    {tl`タブ2`}
+                  </TabsTrigger>
+                  <TabsTrigger
+                    value="sampleTab3"
+                    onClick={() => handleTabClick("sampleTab3")}
+                    className={activeTab === "sampleTab3" ? "active-tab" : ""}
+                  >
+                    {tl`タブ3`}
+                  </TabsTrigger>
+                </TabsList>
+              </div>
+            </Tabs>
+            <ResponsivePagination
+              perPage={32}
+              maxCount={200}
+              currentPage={activePage}
+              onPageChange={(page: number) => setActivePage(page)}
+            />
           </div>
-        </Tabs>
-        <ResponsivePagination
-          perPage={32}
-          maxCount={200}
-          currentPage={activePage}
-          onPageChange={(page: number) => setActivePage(page)}
-        />
-      </div>
+        </div>
+      </SettingsSection>
     </div>
   )
 }

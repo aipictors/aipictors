@@ -49,7 +49,7 @@ export default function SettingSupportReceived() {
       <div className="block md:hidden">
         <SettingsHeader
           title={t({
-            message: `応援コイン受け取り`,
+            message: `応援コインの受け取り`,
             context: "Received support coins",
           })}
         />

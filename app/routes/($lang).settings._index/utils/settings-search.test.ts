@@ -31,6 +31,19 @@ describe("設定の検索", () => {
     expect(firstHref("notification")).toBe("/settings/notification")
   })
 
+  test("一覧のいいね数は「いいね数」「いいねの数」「一覧」で見つかる（画面の表示・テーマの中）", () => {
+    expect(firstJa("いいね数")).toBe("作品一覧にいいね数を表示する")
+    expect(firstHref("いいね数")).toBe("/settings/color")
+    expect(firstHref("いいねの数")).toBe("/settings/color")
+    expect(firstHref("like count")).toBe("/settings/color")
+  })
+
+  test("前の名前（表示コンテンツ・カラーテーマ・アカウント設定）でも見つかる", () => {
+    expect(firstHref("表示コンテンツ")).toBe("/settings/restriction")
+    expect(firstHref("カラーテーマ")).toBe("/settings/color")
+    expect(firstHref("アカウント設定")).toBe("/settings/account")
+  })
+
   test("ページの中の項目でも見つかり、下の階層の URL に飛ぶ", () => {
     expect(firstHref("パスワード")).toBe("/settings/account/password")
     expect(firstHref("password")).toBe("/settings/account/password")
